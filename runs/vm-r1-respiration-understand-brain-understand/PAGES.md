@@ -1,0 +1,3423 @@
+# Pages · 12. Respiration in Plants
+
+## Page 1 · passed after 2 round(s)
+
+Living organisms require energy for life activities. Food oxidation releases usable energy; photosynthesis stores light energy as chemical energy in carbohydrates. Not all plant cells photosynthesise, so food must reach non-green parts for oxidation.
+
+- **p001-i1** · heading · none · both
+  - CHAPTER 12
+RESPIRATION IN PLANTS
+- **p001-i2** · heading · none · both
+  - 12.1 Do Plants Breathe?
+12.2 Glycolysis
+12.3 Fermentation
+12.4 Aerobic Respiration
+12.5 The Respiratory Balance Sheet
+12.6 Amphibolic Pathway
+12.7 Respiratory Quotient
+- **p001-i3** · question · none · both · exam medium
+  - All of us breathe to live, but why is breathing so essential to life? What happens when we breathe? Also, do all living organisms, including plants and microbes, breathe? If so, how?
+    - what: What problem does the chapter open with? → It asks why breathing matters for life and whether plants and microbes also have a corresponding process.
+    - how: How should a teacher clarify the word 'breathe' across different organisms? → Human breathing moves air into and out of lungs. Plants and microbes do not need this lung-based movement to exchange gases or carry out cellular respiration. Gas exchange and cellular energy release must therefore be distinguished from breathing movements. _(outside the book)_
+      - why: Why should respiration not simply be defined as taking in oxygen? → Respiration concerns cellular energy release, and some energy-releasing pathways operate without oxygen. Oxygen uptake alone is therefore not a sufficient definition. _(outside the book)_
+  - prerequisites: Living organisms are made of cells; Human breathing involves lungs
+- **p001-i4** · paragraph · cause_effect · both · exam medium
+  - All living organisms need energy for carrying out daily life activities, be it absorption, transport, movement, reproduction or even breathing.
+    - why: Why must the study of respiration begin with the need for energy? → Organisms need energy to perform life activities, including absorption, transport, movement, reproduction and breathing. Respiration is introduced to address this continuing requirement.
+      - how: How do apparently different activities create an energy requirement? → Moving substances against gradients, moving body parts and building new cellular material involve work. Cells couple such work to energy-supplying reactions, commonly through ATP. _(outside the book)_
+      - why: Why is an apparently motionless plant not free of energy needs? → Visible movement is only one kind of work. Living plant cells also maintain transport, growth and synthesis, even when the whole plant remains in one place. _(outside the book)_
+  - **khola (unpack):**
+    - absorption yaani किसी चीज़ को अंदर लेना · image: आँत से खाने के पोषक पदार्थ अंदर जाना
+    - transport yaani पदार्थ को एक जगह से दूसरी जगह पहुँचाना · image: घर में पानी की पाइप अलग कमरों तक पानी पहुँचाती है
+    - reproduction yaani नए जीव बनाना · image: एक पौधे से बीज बनना और नया पौधा उगना
+    - kyon: Living organisms must perform activities that maintain and continue life. _[book]_ → These activities require energy even when no whole-body movement is visible. _[standard]_ → The next problem is to identify the source of that energy. _[book]_
+    - example / jagah: A rooted plant still absorbs materials and transports them between its parts.
+    - aage: Lack of locomotion does not mean lack of respiration or energy demand.
+    - screen par: Connect an energy supply to icons for absorption, transport, movement, reproduction and breathing.
+    - is level ke liye: ATP is explanatory background here; the page does not yet describe its production.
+  - prerequisites: Cells carry out life activities; Energy is needed to do work
+- **p001-i5** · question · none · both · exam medium
+  - Where does all this energy come from? We know we eat food for energy – but how is this energy taken from food? How is this energy utilised? Do all foods give the same amount of energy? Do plants ‘eat’? Where do plants get their energy from? And micro-organisms – for their energy requirements, do they eat ‘food’?
+    - what: Which linked problems do these questions identify? → They ask about the source, release and use of food energy, differences among foods, and how plants and micro-organisms meet their energy needs.
+    - how: How does the page begin answering where plant energy comes from? → It states that photosynthesis captures light energy in food and that oxidation of food provides energy for life processes.
+      - compare: Do all foods provide the same energy per unit mass? → No. Their chemical composition differs; fats generally provide more energy per unit mass than carbohydrates or proteins. No numerical energy values are supplied on this page. _(outside the book)_
+      - how: How can a plant obtain food without eating like an animal? → Preparing food by photosynthesis is different from ingesting it. The plant can make organic food and subsequently use it for cellular energy release. _(outside the book)_
+      - which: Do all micro-organisms obtain their energy in the same way? → No. Some, such as cyanobacteria, photosynthesise, whereas others obtain organic nutrients from their surroundings; some use energy from inorganic chemical reactions. 'Micro-organism' does not identify a single nutritional method. _(outside the book)_
+  - prerequisites: Food contains chemical energy; Plants and micro-organisms are living organisms
+- **p001-i6** · paragraph · cause_effect · both · exam high
+  - You may wonder at the several questions raised above – they may seem to be very disconnected. But in reality, the process of breathing is very much connected to the process of release of energy from food. Let us try and understand how this happens.
+    - why: Why are questions about breathing and food considered connected? → The page identifies breathing as closely connected with the release of energy from food, so the questions address related aspects of the same energy problem.
+      - how: How does breathing support energy release in a familiar aerobic example? → In humans, breathing enables gas exchange: oxygen enters the body and carbon dioxide leaves. Oxygen supports aerobic cellular respiration, in which oxidation of food is coupled to ATP production. _(outside the book)_
+        - difference: What distinction prevents a misleading explanation of this connection? → Breathing is air movement, gas exchange is movement of gases across surfaces, and cellular respiration is a set of chemical reactions. They are connected in humans but are not identical processes. _(outside the book)_
+  - **khola (unpack):**
+    - breathing yaani इंसान में हवा अंदर लेना और बाहर निकालना · image: साँस लेते समय छाती का उठना और गिरना
+    - kyon: Cells require energy from food to perform work. _[book]_ → In aerobic respiration, oxygen supports the reactions releasing that energy. _[standard]_ → Breathing helps supply oxygen in humans, connecting air movement with cellular energy release. _[standard]_
+    - example / jagah: Zoom from human lungs to blood and then to a working body cell.
+    - aage: The chapter moves from the visible act of breathing to chemical energy release inside cells.
+    - screen par: Link lungs to a cell, while keeping gas movement and chemical reactions in separate panels.
+    - is level ke liye: Do not generalise lung ventilation to plants or make oxygen essential to every energy-releasing pathway.
+  - prerequisites: Human breathing; Cells require energy from food
+- **p001-i7** · paragraph · cause_effect · both · exam high
+  - All the energy required for ‘life’ processes is obtained by oxidation of some macromolecules that we call ‘food’.
+    - why: Why is merely possessing food not enough to supply usable energy? → The page identifies oxidation of food, rather than its mere presence, as the means of obtaining energy for life processes.
+      - how: How should oxidation be understood at this level? → Oxidation involves loss of electrons, often represented in biological reactions by removal of hydrogen. During cellular respiration, controlled reactions transfer energy from food into usable forms such as ATP. _(outside the book)_
+        - why: Why should a teacher avoid saying that breaking a food bond alone releases energy? → Breaking a chemical bond requires energy. Net energy release depends on the complete reaction, including formation of new bonds and transfer of electrons to lower-energy arrangements. _(outside the book)_
+  - **khola (unpack):**
+    - oxidation yaani ऐसी chemical प्रक्रिया जिसमें पदार्थ electrons खोता है; food से energy निकालने की reactions में यह होता है · image: भीगे बीज में जमा food धीरे-धीरे इस्तेमाल होना
+    - macromolecules yaani बहुत बड़े molecules · image: छोटी कड़ियों से बनी लंबी माला
+    - kyon: Life processes require an energy supply. _[book]_ → Food supplies this energy through oxidation. _[book]_ → Cells couple controlled energy-releasing reactions to ATP formation and cellular work. _[standard]_
+    - example / jagah: Stored food being used by a germinating seed before it develops photosynthetic leaves.
+    - aage: The next question is how plants obtain the food that they oxidise.
+    - screen par: Transfer energy from a food-reaction pathway to ATP and then to cellular work.
+    - is level ke liye: The term macromolecule describes large molecules; glucose itself is a small molecule, while starch is a macromolecule.
+  - prerequisites: Food contains organic molecules; Chemical reactions rearrange matter; Cells need usable energy
+- **p001-i8** · paragraph · process · both · exam high
+  - Green plants and cyanobacteria can prepare their own food; by the process of photosynthesis they trap light energy and convert it into chemical energy that is stored in the bonds of carbohydrates like glucose, sucrose and starch.
+    - how: How is light energy made available as food energy? → Green plants and cyanobacteria capture light through photosynthesis and convert it into chemical energy stored in carbohydrates. The examples given are glucose, sucrose and starch.
+    - when: When does this light-to-chemical energy conversion occur? → It occurs during photosynthesis when suitable light and the other required conditions are available; stored food can subsequently be used even when light is absent. _(outside the book)_
+      - compare: How does photosynthesis differ from food oxidation in the preceding statement? → Photosynthesis captures light energy and stores it as chemical energy in food. Food oxidation supplies energy required for life processes.
+      - difference: How do the three carbohydrate examples differ? → Glucose is a monosaccharide, sucrose is a disaccharide and starch is a polysaccharide. Thus the listed energy-containing carbohydrates are not all the same molecular size. _(outside the book)_
+      - exception: Does photosynthesis in cyanobacteria imply that they contain chloroplasts? → No. Cyanobacteria are prokaryotes and lack chloroplasts; their photosynthetic machinery is associated with internal membranes. The later chloroplast statement on this page concerns green plant cells. _(outside the book)_
+  - **khola (unpack):**
+    - photosynthesis yaani रोशनी की energy से अपना food बनाने की प्रक्रिया · image: धूप में पत्ती food बनाती है
+    - cyanobacteria yaani photosynthesis करने वाले bacteria का एक समूह · image: तालाब में दिखने वाली कुछ नीली-हरी परतें
+    - chemical energy yaani पदार्थ की chemical बनावट से जुड़ी energy · image: खाने में मौजूद energy बाद में शरीर के काम आती है
+    - carbohydrates yaani glucose, sucrose और starch जैसे पदार्थों का समूह · image: चीनी और चावल में मिलने वाले carbohydrates
+    - glucose yaani एक सरल sugar · image: glucose powder का पैकेट
+    - sucrose yaani घर की साधारण चीनी में मिलने वाली sugar · image: चीनी का चम्मच
+    - starch yaani कई glucose इकाइयों से बना food जमा करने वाला पदार्थ · image: आलू में जमा starch
+    - kyon: A plant needs food that can later be oxidised for life processes. _[book]_ → Photosynthesis captures light energy and converts it into chemical energy in carbohydrates. _[book]_ → Food production and food oxidation therefore serve different, connected roles. _[standard]_
+    - example / jagah: Sunlight reaches a green leaf; carbohydrate made there becomes an energy source for the plant.
+    - aage: Being able to photosynthesise does not remove a plant's requirement for food oxidation.
+    - screen par: Convert incoming light into labelled glucose, sucrose and starch stores.
+    - is level ke liye: NEET trap: photosynthetic does not necessarily mean chloroplast-containing; cyanobacteria lack chloroplasts.
+  - prerequisites: Light is a form of energy; Food contains chemical energy; Carbohydrates are organic compounds
+- **p001-i9** · paragraph · structure · both · exam high
+  - We must remember that in green plants too, not all cells, tissues and organs photosynthesise; only cells containing chloroplasts, that are most often located in the superficial layers, carry out photosynthesis.
+    - what: What is the relevant structural condition for photosynthesis in green plant cells? → The page restricts photosynthesis to chloroplast-containing cells rather than attributing it to every cell of a green plant.
+    - where: Where are these photosynthetic cells most often located? → They are most often in superficial layers, meaning layers near the plant's surface.
+      - why: Why is a position near the surface useful? → Light enters from outside and is absorbed as it passes through tissues. Near-surface positions can therefore improve access to the light required for photosynthesis. _(outside the book)_
+      - how: How should the distinction between a green plant and its individual cells be taught? → A whole plant is called green because it has photosynthetic parts; that description does not mean that every root, internal tissue or individual cell contains chloroplasts. _(outside the book)_
+  - **khola (unpack):**
+    - chloroplasts yaani plant cells के अंदर photosynthesis करने वाले हरे हिस्से · image: पत्ती के cell में छोटे हरे food बनाने वाले केंद्र
+    - superficial layers yaani बाहरी सतह के पास की परतें · image: रोटी की ऊपरी परत, बीच का हिस्सा नहीं
+    - tissues yaani मिलकर काम करने वाले cells के समूह · image: एक काम के लिए साथ लगी टीम
+    - organs yaani पौधे के अलग काम करने वाले हिस्से · image: पत्ती, जड़ और तना
+    - kyon: Calling an entire plant green can suggest incorrectly that every part makes food. _[standard]_ → Within green plants, photosynthesis is restricted to chloroplast-containing cells, most often near the surface. _[book]_ → Other cells must obtain food without making it by photosynthesis themselves. _[book]_
+    - example / jagah: Zoom from a plant to a green leaf and then to chloroplast-containing leaf cells; contrast a typical non-green root.
+    - aage: The spatial restriction of photosynthesis creates a need to distribute food.
+    - screen par: Zoom into a plant and highlight only chloroplast-containing cells.
+    - is level ke liye: Do not interpret superficial as necessarily the epidermis; typical leaf mesophyll beneath it is photosynthetic.
+  - prerequisites: Cells form tissues and organs; Chloroplasts are plant-cell organelles; Photosynthesis requires light
+- **p001-i10** · paragraph · cause_effect · both · exam high
+  - Hence, even in green plants all other organs, tissues and cells that are non-green, need food for oxidation. Hence, food has to be translocated to all non-green parts.
+    - why: Why must non-green parts receive food? → They still require food for oxidation even though they do not make it by photosynthesis. Food must therefore be moved to them.
+    - how: How does a plant meet the needs of cells away from its photosynthetic regions? → Food is translocated to all non-green parts, connecting regions that produce food with those that need it for oxidation.
+      - how: What transport mechanism makes this distribution understandable? → In vascular plants, phloem transports organic food, commonly sucrose, from sources to sinks. A photosynthetic leaf can be a source and a growing root can be a sink. _(outside the book)_
+      - consequence: What follows for the relation between photosynthesis and respiration? → A cell can depend on respiration without photosynthesising. Non-green living cells remain metabolically active and depend on supplied or stored food. _(outside the book)_
+  - **khola (unpack):**
+    - non-green parts yaani पौधे के वे हिस्से जो हरे नहीं हैं और यहाँ अपना food नहीं बना रहे · image: मिट्टी के अंदर की साधारण जड़ें
+    - translocated yaani एक हिस्से से दूसरे हिस्से तक पहुँचाया गया · image: रसोई में बना खाना दूसरे कमरे तक पहुँचाना
+    - kyon: Non-green living parts need energy but do not prepare food by photosynthesis. _[book]_ → They require food for oxidation. _[book]_ → Food must therefore be translocated to them. _[book]_
+    - example / jagah: Follow food from a photosynthetic leaf to a growing root tip.
+    - aage: Food production, transport and oxidation form one connected plant-wide system.
+    - screen par: Move labelled food packets from green leaves toward non-green roots and other sinks.
+    - is level ke liye: Phloem and source–sink terminology explain the statement but are not named on this page.
+  - prerequisites: Food oxidation supplies energy; Not all plant cells contain chloroplasts; Plant organs are connected by transport tissues
+- **p001-i11** · definition · definition · both · exam medium
+  - Animals are heterotrophic, i.e., they obtain food from plants
+    - what: What does heterotrophic mean in the visible statement? → It identifies animals as organisms that obtain food from other organisms rather than preparing it as green plants do; the visible line begins by identifying plants as their food source. _(outside the book)_
+    - evidence: What does this page explicitly state about animal nutrition? → It calls animals heterotrophic and begins the explanation that they obtain food from plants. The sentence is incomplete at the page boundary.
+      - how: How can an animal that does not eat plants still depend on plant food production? → In a plant-based food chain, an animal may eat another animal that obtained its food from plants. This is indirect dependence, not evidence that every animal directly eats plants. _(outside the book)_
+  - **khola (unpack):**
+    - heterotrophic yaani food के लिए दूसरे जीवों पर निर्भर · image: गाय घास खाकर अपना food लेती है
+    - kyon: Animals need organic food to meet their energy requirements. _[standard]_ → They obtain this food from other organisms rather than making it by photosynthesis. _[standard]_ → This dependence is called heterotrophic nutrition. _[standard]_
+    - example / jagah: A cow eating grass illustrates direct dependence on plant food.
+    - aage: The chapter begins contrasting food-producing organisms with organisms dependent on an external food supply.
+    - screen par: Trace food from grass to a grazing cow.
+    - is level ke liye: Hetero means other; troph refers to nourishment. Retain the unfinished boundary rather than inventing the next page's wording.
+  - prerequisites: Green plants can prepare food; Animals obtain food by feeding
+
+## Page 2 · passed after 2 round(s)
+
+Respiratory food ultimately comes from photosynthesis. Cellular respiration oxidises food substrates through controlled steps, captures energy in ATP and supplies carbon skeletons for biosynthesis. Plants exchange respiratory gases through stomata and lenticels without specialised respiratory organs; local gas exchange, low respiratory demand and oxygen released during photosynthesis help explain this.
+
+- **p002-i1** · paragraph · cause_effect · both · exam medium
+  - directly (herbivores) or indirectly (carnivores). Saprophytes like fungi are dependent on dead and decaying matter. What is important to recognise is that ultimately all the food that is respired for life processes comes from photosynthesis.
+    - why: Why begin respiration by recalling photosynthesis and feeding relationships? → The food used in respiration ultimately comes from photosynthesis, even when the organism obtains it indirectly or from dead and decaying matter.
+    - how: How do the feeding routes named here differ? → Herbivores depend directly on plant food, carnivores indirectly, and saprophytes such as fungi depend on dead and decaying matter.
+      - how: How can food eaten by a carnivore trace back to photosynthesis? → For example, grass makes organic food, a herbivore consumes the grass, and a carnivore consumes the herbivore. Food passes along the feeding chain rather than being made by the carnivore. _(outside the book)_
+  - **khola (unpack):**
+    - herbivores yaani पौधों को खाने वाले जानवर · image: घास खाती गाय
+    - carnivores yaani दूसरे जानवरों को खाने वाले जानवर · image: हिरन का शिकार करता शेर
+    - Saprophytes yaani मरे और सड़ते substances से खाना पाने वाले जीव · image: बासी रोटी पर उगी fungus
+    - kyon: Life processes require food that can be respired. _[book]_ → Food reaches consumers directly, indirectly or through dead matter. _[book]_ → The page traces this respiratory food ultimately to photosynthesis. _[book]_
+    - example / jagah: Grass → herbivore → carnivore is a standard illustration of indirect dependence.
+    - aage: The next question is how a cell releases usable energy from this food.
+    - screen par: trace food backwards
+    - is level ke liye: Distinguish making food from obtaining food and from releasing energy from food.
+  - prerequisites: photosynthesis makes organic food; plant–herbivore–carnivore feeding relationships
+- **p002-i2** · definition · definition · both · exam high
+  - This chapter deals with cellular respiration or the mechanism of breakdown of food materials within the cell to release energy, and the trapping of this energy for synthesis of ATP.
+    - what: What problem does cellular respiration solve? → It releases energy from food materials within cells and traps that energy for ATP synthesis.
+    - evidence: Which parts of the description show that respiration is more than food breakdown? → The description includes both release of energy and trapping of that energy for synthesis of ATP.
+      - how: How is cellular respiration different from digestion? → Digestion breaks food into absorbable components; cellular respiration involves cellular chemical pathways that release energy from substrates and support ATP production. _(outside the book)_
+  - **khola (unpack):**
+    - cellular respiration yaani cell के अंदर खाने से energy निकालकर काम में लेने लायक बनाने का तरीका · image: रसोई में रखे सामान से काम की चीज़ तैयार करना
+    - ATP yaani cell में energy के लेन-देन में काम आने वाला molecule · image: ज़रूरत पर खर्च होने वाले छोटे पैसे
+    - kyon: A cell needs energy for life processes. _[standard]_ → Food breakdown releases energy within the cell. _[book]_ → Energy is trapped for ATP synthesis rather than merely released. _[book]_
+    - example / jagah: Zoom from an organism to an individual living cell.
+    - aage: Introduces both the breakdown pathway and its usable-energy product.
+    - screen par: break down and capture
+    - is level ke liye: ATP stands for adenosine triphosphate; this expansion is standard outside clarification.
+  - prerequisites: cells carry out life processes; food contains chemical energy
+- **p002-i3** · paragraph · comparison · both · exam high
+  - Photosynthesis, of course, takes place within the chloroplasts (in the eukaryotes), whereas the breakdown of complex molecules to yield energy takes place in the cytoplasm and in the mitochondria (also only in eukaryotes).
+    - compare: Compare the cellular locations of photosynthesis and respiratory breakdown in eukaryotes. → Photosynthesis occurs in chloroplasts; energy-yielding breakdown occurs in the cytoplasm and mitochondria.
+    - difference: What location error should a student avoid? → Respiratory breakdown is not confined to mitochondria: the page includes the cytoplasm as well.
+      - how: How should the phrase 'also only in eukaryotes' be understood? → Mitochondria are found in eukaryotes, not prokaryotes. It does not mean that prokaryotes cannot respire or lack cytoplasm; prokaryotic respiratory functions use the cytoplasm and cell membrane rather than mitochondria. _(outside the book)_
+  - **khola (unpack):**
+    - chloroplasts yaani हरे plant cells के अंदर photosynthesis करने वाले हिस्से · image: पत्ते के अंदर छोटी solar kitchen
+    - cytoplasm yaani cell के अंदर nucleus के बाहर का भाग जहाँ कई reactions होती हैं · image: कमरे में अलग-अलग कामों के लिए फैली जगह
+    - mitochondria yaani eukaryotic cell के वे हिस्से जहाँ respiration के कई steps होते हैं · image: कारखाने का energy बनाने वाला विभाग
+    - kyon: Food production and energy-yielding breakdown require different cellular machinery. _[standard]_ → Photosynthesis is located in chloroplasts in eukaryotes. _[book]_ → Respiratory breakdown involves both cytoplasm and mitochondria. _[book]_
+    - example / jagah: Zoom into a green leaf cell and highlight chloroplasts, cytoplasm and mitochondria separately.
+    - aage: Plants possess machinery for respiration as well as photosynthesis.
+    - screen par: locate and contrast
+    - is level ke liye: Interpret the eukaryote qualification as applying to the organelles, not as denying prokaryotic respiration.
+  - prerequisites: eukaryotic and prokaryotic cells; cytoplasm; chloroplasts and mitochondria
+- **p002-i4** · definition · definition · both · exam high
+  - The breaking of the C-C bonds of complex compounds through oxidation within the cells, leading to release of considerable amount of energy is called respiration.
+    - what: What does respiration mean in this passage? → It means cellular oxidative breakdown of complex compounds with release of considerable energy, rather than simply movement of air.
+    - evidence: Which features distinguish the book's definition from a definition of breathing? → It specifies C-C bonds, oxidation, occurrence within cells and energy release.
+      - what: What does C-C denote? → C denotes carbon and C-C denotes a bond between two carbon atoms. It is a structural notation, not a quantity with a unit. _(outside the book)_
+      - how: How should energy release be understood without the misconception that breaking a bond alone releases energy? → Breaking a chemical bond requires energy. Respiratory oxidation releases energy overall because the complete set of reactions, including formation of product bonds and electron transfers, gives a net energy release. _(outside the book)_
+  - **khola (unpack):**
+    - C-C bonds yaani दो carbon atoms को जोड़ने वाले chemical जोड़ · image: माला में दो मोतियों के बीच का जोड़
+    - oxidation yaani ऐसा chemical बदलाव जिसमें electrons या hydrogen निकलते हैं · image: एक चीज़ से दूसरी तक electron का छोटा token पहुँचना
+    - kyon: Cells need access to the chemical energy of complex food compounds. _[standard]_ → Respiratory oxidation breaks down these compounds within cells. _[book]_ → The overall reactions release energy; individual bond breaking itself costs energy. _[standard]_
+    - example / jagah: Oxidation of a carbohydrate within a living cell.
+    - aage: The next term identifies the compounds undergoing this oxidation.
+    - screen par: rearrange bonds and transfer electrons
+    - is level ke liye: Separate the book's shorthand about C-C bond breaking from the energetics of the overall reaction.
+  - prerequisites: chemical bonds join atoms; carbon compounds; oxidation as loss of electrons or hydrogen
+- **p002-i5** · definition · definition · both · exam high
+  - The compounds that are oxidised during this process are known as respiratory substrates. Usually carbohydrates are oxidised to release energy, but proteins, fats and even organic acids can be used as respiratory substances in some plants, under certain conditions.
+    - what: What makes a compound a respiratory substrate? → Its role in being oxidised during respiration makes it a respiratory substrate; the term identifies what the respiratory reactions act upon.
+    - evidence: What evidence on this page rules out carbohydrates as the exclusive respiratory substrates? → The page also names proteins, fats and organic acids as respiratory substances in some plants under certain conditions.
+      - why: Why can substances other than carbohydrates contribute to respiration? → Their breakdown products can enter respiratory pathways after suitable chemical conversion, so different food reserves can contribute to energy production. _(outside the book)_
+  - **khola (unpack):**
+    - respiratory substrates yaani वे compounds जिन पर respiration की reactions काम करती हैं · image: चूल्हे में काम आने वाला fuel
+    - organic acids yaani carbon वाले acid compounds जो कुछ हालात में respiration में काम आ सकते हैं · image: नींबू के citric acid से organic acid का परिचित उदाहरण
+    - kyon: Energy release needs a compound to be oxidised. _[book]_ → That compound is called a respiratory substrate. _[book]_ → Carbohydrates are usual substrates, but the named alternatives can also be used under the stated conditions. _[book]_
+    - example / jagah: Carbohydrates, proteins, fats and organic acids in plant metabolism.
+    - aage: Respiration is defined by the role of oxidation, not by a requirement to use one food class alone.
+    - screen par: feed alternative substrates into a pathway
+    - is level ke liye: The lemon example explains the term organic acid; it is not evidence that this page specifies citric acid as a respiratory fuel.
+  - prerequisites: oxidation in respiration; carbohydrates, proteins and fats are organic compounds
+- **p002-i6** · paragraph · cause_effect · both · exam high
+  - During oxidation within a cell, all the energy contained in respiratory substrates is not released free into the cell, or in a single step. It is released in a series of slow step-wise reactions controlled by enzymes, and it is trapped as chemical energy in the form of ATP. Hence, it is important to understand that the energy released by oxidation in respiration is not (or rather cannot be) used directly but is used to synthesise ATP, which is broken down whenever (and wherever) energy needs to be utilised. Hence, ATP acts as the energy currency of the cell.
+    - why: Why is respiration described as controlled, step-wise energy release rather than one burst? → Energy is released through a series of slow reactions controlled by enzymes and trapped chemically in ATP, rather than all being released freely in a single step.
+    - how: How does energy move from respiratory substrates to an energy-requiring cellular process? → Oxidation supplies energy for ATP synthesis; ATP is then broken down whenever and wherever energy needs to be used.
+      - why: Why does this make ATP an energy currency? → ATP links the energy released from substrate oxidation to the energy used in different cellular processes, serving as the intermediate energy carrier.
+        - how: How does controlled energy capture help a cell? → A sequence of enzyme-catalysed reactions allows energy transfer to be coupled to useful chemical changes instead of losing the energy in an uncontrolled burst. Some energy is still dissipated as heat; ATP capture is not complete conversion of all substrate energy. _(outside the book)_
+  - **khola (unpack):**
+    - step-wise reactions yaani एक साथ नहीं, छोटे-छोटे क्रम में होने वाले बदलाव · image: ऊँचाई से कूदने के बजाय सीढ़ियाँ उतरना
+    - enzymes yaani cell की reactions को तेज़ करने वाले biological catalysts · image: हर station पर अलग काम करने वाला मददगार
+    - energy currency yaani energy को अलग-अलग कामों तक पहुँचाने का चलने वाला माध्यम · image: चीज़ बेचकर मिले पैसे दूसरी ज़रूरत पर खर्च करना
+    - kyon: Cellular processes require energy at different times and places. _[book]_ → Enzyme-controlled oxidation releases energy step by step and supports ATP synthesis. _[book]_ → ATP breakdown supplies usable energy where and when it is required. _[book]_
+    - example / jagah: Standard example: ATP produced through metabolism helps power active transport across a cell membrane.
+    - aage: ATP connects energy-yielding reactions with energy-requiring activities.
+    - screen par: capture, carry and spend
+    - is level ke liye: ATP synthesis and ATP breakdown are opposite sides of energy transfer; ATP is not simply another name for food.
+  - prerequisites: enzymes control cellular reactions; respiratory oxidation; ATP as a molecule
+- **p002-i7** · paragraph · cause_effect · both · exam high
+  - This energy trapped in ATP is utilised in various energy-requiring processes of the organisms, and the carbon skeleton produced during respiration is used as precursors for biosynthesis of other molecules in the cell.
+    - why: Why is respiration useful beyond merely supplying energy? → Besides ATP energy for cellular processes, respiration provides carbon skeletons used as precursors for biosynthesis of other molecules.
+    - how: How do carbon skeletons differ from ATP in their contribution? → ATP supplies energy for energy-requiring processes; carbon skeletons supply starting material for making other cellular molecules.
+      - what: What does 'carbon skeleton' mean here? → It is the carbon-atom framework of an organic molecule or metabolic intermediate, not a literal skeleton. Such frameworks can be modified to build other compounds. _(outside the book)_
+  - **khola (unpack):**
+    - carbon skeleton yaani molecule में carbon atoms का मूल ढाँचा · image: नए model के लिए बचा हुआ building-block ढाँचा
+    - precursors yaani जिन शुरुआती चीज़ों से आगे नई चीज़ बनती है · image: आटे से रोटी बनना
+    - biosynthesis yaani जीव के अंदर नए molecules बनना · image: घर की workshop में सामान जोड़कर नई चीज़ बनाना
+    - kyon: Cells need both energy and material to build molecules. _[standard]_ → Respiration supplies ATP energy and carbon skeletons. _[book]_ → The skeletons act as precursors for biosynthesis. _[book]_
+    - example / jagah: Within a cell, show one branch carrying ATP energy and another carrying carbon frameworks.
+    - aage: Respiratory breakdown is linked to cellular construction as well as cellular work.
+    - screen par: branch and rebuild
+    - is level ke liye: Do not confuse an energy carrier with a material precursor.
+  - prerequisites: ATP supplies usable energy; organic molecules contain carbon frameworks
+- **p002-i8** · heading · none · both
+  - 12.1 Do Plants Breathe?
+- **p002-i9** · paragraph · comparison · both · exam high
+  - Well, the answer to this question is not quite so direct. Yes, plants require O₂ for respiration to occur and they also give out CO₂. Hence, plants have systems in place that ensure the availability of O₂. Plants, unlike animals, have no specialised organs for gaseous exchange but they have stomata and lenticels for this purpose.
+    - compare: Compare the need for gas exchange with the way plants and animals meet it. → Plants require oxygen for respiration and give out carbon dioxide, but unlike animals they have no specialised gas-exchange organs; they use stomata and lenticels.
+    - difference: Why is 'plants do not have respiratory organs' different from 'plants do not respire'? → The absence of specialised organs does not remove the respiratory gas requirement. The page identifies stomata and lenticels as structures serving gaseous exchange.
+      - how: How do stomata and lenticels help gases reach plant tissues? → Stomata are pores in the epidermis, especially of leaves, and lenticels are openings in the periderm of woody organs. They allow gases to diffuse between outside air and internal spaces. _(outside the book)_
+    - what: What do O₂ and CO₂ represent? → O₂ is molecular oxygen, with two oxygen atoms per molecule; CO₂ is carbon dioxide, with one carbon and two oxygen atoms per molecule. The subscripts count atoms, not measurement units. _(outside the book)_
+      - why: Why should respiratory gas exchange not be confused with a leaf's net gas exchange in light? → Photosynthesis and respiration can occur together. In sufficient light, photosynthetic gas exchange can exceed respiratory exchange, so net oxygen release does not mean respiration has stopped. _(outside the book)_
+  - **khola (unpack):**
+    - gaseous exchange yaani बाहर और अंदर के बीच gases का आना-जाना · image: खिड़की से हवा का आना-जाना
+    - stomata yaani पत्ते की सतह के छोटे pores जिनसे gases आती-जाती हैं · image: छोटी खुलने-बंद होने वाली खिड़कियाँ
+    - lenticels yaani woody हिस्सों की बाहरी परत में gas आने-जाने के openings · image: तने पर दिखने वाले छोटे हवादार धब्बे
+    - kyon: Plant respiration requires O₂ and releases CO₂. _[book]_ → Plants therefore need arrangements that maintain oxygen availability. _[book]_ → Stomata and lenticels serve gas exchange without specialised respiratory organs. _[book]_
+    - example / jagah: Zoom from a leaf to an epidermal stoma, then from a woody stem to a lenticel; locations are standard clarification.
+    - aage: Raises the next question: why are these arrangements sufficient?
+    - screen par: diffuse through openings
+    - is level ke liye: O₂ and CO₂ directions here describe respiration, not necessarily the plant's net exchange during photosynthesis.
+  - prerequisites: cellular respiration; diffusion of gases; leaf epidermis
+- **p002-i10** · list_point · cause_effect · both · exam high
+  - There are several reasons why plants can get along without respiratory organs. First, each plant part takes care of its own gas-exchange needs. There is very little transport of gases from one plant part to another.
+    - why: What is the first reason plants can manage without respiratory organs? → Each plant part meets its own gas-exchange needs, so there is very little transport of gases between different parts.
+    - how: How does local exchange reduce the need for a central respiratory organ? → When tissues obtain gases from nearby surroundings, their oxygen supply does not depend on a single organ taking in gases and distributing them throughout the plant. _(outside the book)_
+      - difference: Does 'very little transport' mean that no gas ever moves within a plant? → No. The text says there is very little transport from one plant part to another; it does not say that internal gas movement is absent.
+  - **khola (unpack):**
+    - its own gas-exchange needs yaani हर plant part अपनी ज़रूरत की gases का इंतज़ाम पास से करता है · image: हर कमरे की अपनी खिड़की
+    - kyon: Living plant parts need access to respiratory gases. _[standard]_ → Each part meets its own gas-exchange needs. _[book]_ → Very little inter-part gas transport is needed, helping plants manage without respiratory organs. _[book]_
+    - example / jagah: Show root, stem and leaf with separate local exchange arrows rather than one central gas-supply route.
+    - aage: Local supply explains one part of the absence of specialised respiratory organs.
+    - screen par: exchange locally
+    - is level ke liye: Do not confuse long-distance transport of water and food with transport of respiratory gases.
+  - prerequisites: plants have roots, stems and leaves; diffusion and local gas exchange
+- **p002-i11** · list_point · cause_effect · both · exam high
+  - Second, plants do not present great demands for gas exchange. Roots, stems and leaves respire at rates far lower than animals do. Only during photosynthesis are large volumes of gases exchanged and, each leaf is well adapted to take care of its own needs during these periods. When cells photosynthesise, availability of O₂ is not a problem in these cells since O₂ is released within the cell. Third, the
+    - why: What is the second reason specialised respiratory organs are unnecessary in plants? → Plants have relatively low gas-exchange demands: roots, stems and leaves respire at rates far lower than animals do.
+    - how: How does the page account for the larger exchanges during photosynthesis? → Each leaf is adapted to meet its own needs, and photosynthesising cells release oxygen internally, helping ensure oxygen availability in those cells.
+      - when: When does the page identify large-volume gas exchange? → It identifies photosynthesis as the period of large-volume gas exchange, contrasting it with the relatively low respiratory demands of plant parts.
+      - exception: Can the explanation about internally released oxygen be applied to every plant cell at every time? → No. This explanation is conditional on cells photosynthesising. Non-photosynthetic cells and photosynthetic cells in darkness cannot rely on ongoing photosynthetic oxygen production. _(outside the book)_
+      - how: How much of the third reason is available here? → Only the opening words 'Third, the' are present, so the page does not yet supply the third explanation.
+  - **khola (unpack):**
+    - rates yaani किसी काम की एक तय समय में होने की रफ़्तार · image: एक मिनट में धीरे या तेज़ चलने के कदम
+    - When cells photosynthesise yaani जब वे cells सच में photosynthesis कर रहे हों · image: solar panel से बिजली तभी मिलना जब उसे रोशनी मिले
+    - kyon: A specialised supply system is less necessary when gas demand is low. _[standard]_ → Roots, stems and leaves have far lower respiratory rates than animals. _[book]_ → During photosynthesis, leaves handle larger exchange and photosynthesising cells release O₂ internally. _[book]_
+    - example / jagah: Compare a root, stem and leaf, then zoom into a photosynthesising leaf cell.
+    - aage: Low respiratory demand and local oxygen production complement local gas exchange; the third reason continues on the next page.
+    - screen par: contrast flow sizes and release oxygen
+    - is level ke liye: Keep respiratory rate, photosynthetic exchange and net gas exchange conceptually separate.
+  - prerequisites: respiration occurs in roots, stems and leaves; photosynthesis releases oxygen; local gas exchange
+
+## Page 3 · passed after 2 round(s)
+
+Living tissues near plant surfaces, lenticels and interconnected air spaces keep gas-diffusion distances short. Complete glucose oxidation releases energy, but cells oxidise glucose in small steps to couple energy release to ATP synthesis. The page introduces anaerobic adaptations and glycolysis: the cytoplasmic EMP pathway in which glucose is partially oxidised to two molecules of pyruvic acid.
+
+- **p003-i1** · paragraph · structure · both · exam medium
+  - distance that gases must diffuse even in large, bulky plants is not great. Each living cell in a plant is located quite close to the surface of the plant.
+    - what: What feature of plant organisation limits the distance gases must travel? → The page places living cells quite close to the plant surface, so even a bulky plant need not have a long gas-diffusion path to its living cells.
+    - where: Where are the living cells positioned relative to the plant surface? → They are described as quite close to the surface rather than uniformly occupying a solid, living interior.
+      - why: Why is a short diffusion distance important? → Diffusion is effective over short distances; increasing the distance greatly increases the time needed for molecules to spread. Plant size alone therefore does not determine the gas-exchange distance. _(outside the book)_
+  - **khola (unpack):**
+    - diffuse yaani gas के molecules का ज़्यादा concentration से कम concentration की ओर फैलना · image: कमरे में अगरबत्ती की खुशबू फैलना
+    - kyon: Living cells need exchange with surrounding gases. _[standard]_ → The page places living cells near the plant surface, keeping their diffusion paths short. _[book]_
+    - example / jagah: Zoom from a large plant to the thin living tissues near its surface.
+    - aage: The next question is how this arrangement works in thick woody organs.
+    - screen par: Zoom in and shorten the gas-travel path.
+    - is level ke liye: Distinguish whole-plant bulk from the actual distance between a living cell and an air supply.
+  - prerequisites: Diffusion as net movement down a concentration gradient; Living cells require gas exchange
+- **p003-i2** · question · none · both · exam medium
+  - ‘This is true for leaves’, you may ask, ‘but what about thick, woody stems and roots?’
+    - what: What apparent difficulty does the question raise? → A thin leaf readily suggests short gas-diffusion paths, whereas a thick woody organ seems to place cells far from external air. _(outside the book)_
+      - how: How does the page resolve this difficulty? → It describes living cells in thin layers inside and beneath bark, openings called lenticels, dead supporting cells in the interior and interconnected air spaces.
+  - prerequisites: Thin leaves versus thick woody organs; Short diffusion distances
+- **p003-i3** · paragraph · structure · both · exam high
+  - In stems, the ‘living’ cells are organised in thin layers inside and beneath the bark. They also have openings called lenticels. The cells in the interior are dead and provide only mechanical support.
+    - what: What structural features explain gas access in woody stems? → Living cells are arranged in thin layers inside and beneath bark, and the stems have openings called lenticels. The interior is described as dead supporting tissue.
+    - where: Where are the living layers and the supporting cells? → The living layers lie inside and beneath the bark; the dead cells described in the passage occupy the interior.
+      - how: How do lenticels help these living layers? → Lenticels provide routes for gas movement through the outer tissues of woody stems, linking external air with internal gas spaces. _(outside the book)_
+      - why: Why does a dead supporting interior matter for respiratory demand? → Dead cells do not carry out cellular respiration, so the entire woody bulk does not need oxygen for its own metabolism. _(outside the book)_
+        - exception: Should the statement mean that every internal cell in every woody stem is dead? → No. Woody stems can contain living internal parenchyma, including ray cells. Read the passage as a simplified explanation of the large contribution of dead supporting tissue, not an exhaustive anatomical inventory. _(outside the book)_
+  - **khola (unpack):**
+    - bark yaani लकड़ी वाले stem की बाहर की covering · image: पेड़ के तने की खुरदरी बाहरी परत
+    - lenticels yaani woody stem की बाहरी covering में gas आने-जाने की जगहें · image: बंद कमरे की छोटी हवादार खिड़कियाँ
+    - mechanical support yaani plant को मज़बूती देकर खड़ा रखने का काम · image: घर को थामने वाले खंभे
+    - kyon: A thick woody stem seems to create a long route from air to living cells. _[standard]_ → Thin living layers lie near bark, and lenticels provide openings. _[book]_ → Much of the supporting woody interior does not itself add living-cell respiratory demand. _[standard]_
+    - example / jagah: A cross-section through a woody stem, from bark inward.
+    - aage: Thickness of a trunk does not mean all of its volume consists of actively respiring cells.
+    - screen par: Peel back bark, highlight living layers and open lenticel passages.
+    - is level ke liye: Do not confuse lenticels with stomata or interpret the simplified interior statement as a complete account of wood anatomy.
+  - prerequisites: Bark as outer tissue of woody stems; Living versus dead plant cells; Mechanical support
+- **p003-i4** · paragraph · cause_effect · both · exam high
+  - Thus, most cells of a plant have at least a part of their surface in contact with air. This is also facilitated by the loose packing of parenchyma cells in leaves, stems and roots, which provide an interconnected network of air spaces.
+    - why: Why does loose cell packing favour gas exchange? → Loose packing of parenchyma leaves interconnected air spaces, helping most plant cells have at least part of their surface in contact with air.
+    - how: How can air contact cells that are not on the external surface? → Internal air spaces provide a connected gas phase between cells. Contact with air therefore does not require every cell to be directly exposed on the outside of the plant. _(outside the book)_
+    - where: Which organs are included in this air-space explanation? → The page explicitly lists leaves, stems and roots.
+  - **khola (unpack):**
+    - parenchyma yaani plant का living tissue जिसके cells के बीच जगह हो सकती है · image: ढीले रखे अंगूरों के बीच बची जगह
+    - interconnected network of air spaces yaani आपस में जुड़ी खाली जगहें जिनमें हवा होती है · image: एक-दूसरे से जुड़े कमरों और गलियारों का रास्ता
+    - kyon: Internal living cells also need access to gases. _[standard]_ → Loose parenchyma packing provides connected air spaces in leaves, stems and roots. _[book]_ → These spaces bring air near cell surfaces, reducing the final diffusion distance. _[standard]_
+    - example / jagah: Zoom into the spaces between parenchyma cells in a leaf, stem and root.
+    - aage: Internal air spaces complement surface proximity and lenticels.
+    - screen par: Trace gas through connected gaps to cell surfaces.
+    - is level ke liye: Separate external plant surface from the surface of an individual cell bordering an internal air space.
+  - prerequisites: Parenchyma as living plant tissue; Intercellular spaces; Diffusion
+- **p003-i5** · paragraph · cause_effect · both · exam medium
+  - The complete combustion of glucose, which produces CO₂ and H₂O as end products, yields energy most of which is given out as heat.
+    - what: What does complete combustion of glucose produce? → Carbon dioxide and water are the end products, and energy is released, most of it as heat.
+    - why: Why does this introduce a problem for a living cell? → The cell needs to use released energy to synthesise required molecules, so it needs a strategy that does not let all the liberated energy escape as heat.
+      - how: How is useful cellular energy different from simply warming the surroundings? → Cells require energy transfer into chemical reactions. Capturing energy in ATP supplies a usable chemical link between energy-releasing and energy-requiring reactions. _(outside the book)_
+  - **khola (unpack):**
+    - complete combustion yaani glucose का oxygen के साथ पूरी तरह reaction करके CO₂ और H₂O बनाना · image: ईंधन जलने पर गरमी निकलना
+    - kyon: A cell needs energy to make required molecules. _[book]_ → Complete combustion releases much of its energy as heat. _[book]_ → The cell therefore needs controlled energy release linked to useful chemical work. _[standard]_
+    - example / jagah: Contrast burning a fuel with controlled fuel breakdown inside a cell.
+    - aage: Introduces the need for stepwise respiration and ATP synthesis.
+    - screen par: Release heat outward, then contrast with energy captured inside a cell.
+    - is level ke liye: Do not equate cellular respiration with a flame-like burning process.
+  - prerequisites: Glucose as an organic fuel; Chemical reactions release or require energy
+- **p003-i6** · equation · facts_numbers · both · exam high
+  - C₆H₁₂O₆ + 6O₂ → 6CO₂ + 6H₂O + Energy
+    - what: What does each part of the equation mean? → C₆H₁₂O₆ is glucose, O₂ is oxygen, CO₂ is carbon dioxide and H₂O is water. The plus signs join reactants or products, and the arrow means 'yields'. The coefficients give one glucose to six oxygen to six carbon dioxide to six water; Energy denotes released energy. _(outside the book)_
+    - evidence: What evidence in the printed equation identifies the reactants and products? → Glucose and oxygen are printed on the left of the arrow; carbon dioxide, water and energy are printed on the right.
+      - how: How can the equation be checked for atom balance? → Both sides contain six carbon atoms, twelve hydrogen atoms and eighteen oxygen atoms. The coefficients are dimensionless ratios and can represent molecule counts or mole ratios. The equation gives no numerical energy value or energy unit. _(outside the book)_
+      - why: Why must a coefficient not be confused with a subscript? → The coefficient 6 in 6O₂ counts six oxygen molecules; the subscript 2 means two oxygen atoms in each molecule. Changing a subscript changes the substance, whereas a coefficient changes its quantity. _(outside the book)_
+  - **khola (unpack):**
+    - C₆H₁₂O₆ yaani glucose का formula: एक molecule में 6 C, 12 H और 6 O atoms · image: एक पैकेट के अंदर तय गिनती में रखे अलग-अलग रंग के मोती
+    - 6O₂ yaani oxygen के 6 molecules; हर molecule में 2 O atoms · image: दो-दो गेंदों की 6 जोड़ियाँ
+    - 6CO₂ + 6H₂O yaani carbon dioxide के 6 और water के 6 molecules · image: reaction के बाद दो अलग trays में गिने हुए products
+    - Energy yaani reaction से निकलने वाली energy; यहाँ इसकी मात्रा नहीं दी है · image: गरम बर्तन से आसपास जाती गरमी
+    - kyon: An overall reaction must account for the atoms entering and leaving. _[standard]_ → The printed coefficients balance glucose oxidation to carbon dioxide and water. _[standard]_ → The equation summarises the overall change but not the small energy-conserving steps. _[standard]_
+    - example / jagah: Count atoms on either side of the highlighted reaction.
+    - aage: The following paragraph supplies what this overall equation leaves out: controlled ATP-linked steps.
+    - screen par: Count and regroup atoms across the arrow.
+    - is level ke liye: No ATP yield or energy quantity is specified here; do not invent one from this equation.
+  - prerequisites: Chemical formulae and element symbols C, H and O; Coefficients versus subscripts; Conservation of atoms
+- **p003-i7** · paragraph · cause_effect · both · exam high
+  - If this energy is to be useful to the cell, it should be able to utilise it to synthesise other molecules that the cell requires. The strategy that the plant cell uses is to catabolise the glucose molecule in such a way that not all the liberated energy goes out as heat. The key is to oxidise glucose not in one step but in several small steps enabling some steps to be just large enough such that the energy released can be coupled to ATP synthesis. How this is done is, essentially, the story of respiration.
+    - why: Why is glucose not oxidised in one uncontrolled step inside the cell? → The cell must use the released energy for synthesis rather than lose it all as heat. Several small steps allow energy released at suitable steps to be coupled to ATP synthesis.
+    - how: How does respiration connect glucose breakdown with the cell's synthetic needs? → Glucose is catabolised through small oxidation steps, with energy from some steps coupled to ATP synthesis instead of all being liberated as heat.
+      - what: What do catabolism, synthesis and coupling mean here? → Catabolism is breakdown of complex molecules; synthesis is building molecules. Coupling connects an energy-releasing reaction with an energy-requiring reaction so that the former can drive the latter. _(outside the book)_
+        - how: How does ATP make released energy useful later? → ATP, adenosine triphosphate, can transfer usable energy through coupled reactions when it is hydrolysed. Its synthesis captures part of the energy released by fuel breakdown for subsequent cellular work. _(outside the book)_
+      - exception: Does stepwise oxidation mean no heat is released, or that every step makes ATP? → No. The page says that not all energy escapes as heat and that some steps permit coupling to ATP synthesis; it does not claim complete capture or ATP production at every step.
+  - **khola (unpack):**
+    - catabolise yaani बड़े molecule को छोटे molecules में तोड़ना · image: बड़े टुकड़े को छोटे हिस्सों में बाँटना
+    - synthesise yaani ज़रूरी molecule को जोड़कर बनाना · image: अलग-अलग blocks जोड़कर मॉडल बनाना
+    - coupled yaani दो reactions को ऐसे जोड़ना कि एक की निकली energy दूसरे को चला सके · image: बहते पानी से जुड़ा पहिया घूमना
+    - ATP yaani adenosine triphosphate, जो cell के कामों में usable energy transfer करने में मदद करता है · image: चार्ज होकर फिर काम चलाने वाली rechargeable battery
+    - kyon: Cells need released fuel energy to synthesise required molecules. _[book]_ → They oxidise glucose in several small steps rather than release all its energy at once. _[book]_ → Suitable steps can be coupled to ATP synthesis, conserving part of the energy for cellular work. _[book]_
+    - example / jagah: Inside a plant cell: connect glucose breakdown to ATP formation, then to molecular synthesis.
+    - aage: Respiration must be understood as a regulated pathway, not merely its overall balanced equation.
+    - screen par: Descend small energy steps and divert part of the release into ATP.
+    - is level ke liye: Name the trap explicitly: smaller steps do not mean zero heat loss or one ATP-producing event at every step.
+  - prerequisites: Complete oxidation of glucose releases energy; Cells synthesise molecules; ATP as a cellular energy carrier
+- **p003-i8** · paragraph · process · both · exam high
+  - During the process of respiration, oxygen is utilised, and carbon dioxide, water and energy are released as products. The combustion reaction requires oxygen. But some cells live where oxygen may or may not be available.
+    - how: How does the oxygen-using process described here change its starting materials? → It uses oxygen and releases carbon dioxide, water and energy as products.
+    - when: When does the limitation of this oxygen-requiring description become important? → It becomes important for cells living where oxygen is unavailable or its availability varies.
+      - why: Why should the opening sentence not be read as saying every respiratory pathway uses oxygen? → The passage is moving from aerobic respiration to oxygen-independent metabolism. Glycolysis itself does not require oxygen, so oxygen use is not a defining requirement of every stage of respiration. _(outside the book)_
+  - **khola (unpack):**
+    - oxygen is utilised yaani reaction में oxygen इस्तेमाल होती है · image: खाना बनाने में सामग्री का इस्तेमाल होकर नया रूप लेना
+    - kyon: The complete combustion reaction needs oxygen. _[book]_ → Some cells encounter conditions where oxygen may be absent. _[book]_ → Their metabolism therefore requires an oxygen-independent route for obtaining some energy from glucose. _[standard]_
+    - example / jagah: Contrast an oxygen-supplied cell with a cell in an oxygen-poor environment.
+    - aage: Leads to anaerobic adaptations and the shared glycolytic pathway.
+    - screen par: Remove the oxygen supply while keeping the cell's energy need visible.
+    - is level ke liye: Read this as an aerobic description followed by its limit, not as a universal oxygen requirement.
+  - prerequisites: Oxygen-using complete glucose oxidation; Cells need usable energy
+- **p003-i9** · question · none · both · exam medium
+  - Can you think of such situations (and organisms) where O₂ is not available?
+    - what: What situations and organisms can illustrate oxygen-poor or anaerobic conditions? → Waterlogged soils and deeper mud can become oxygen-poor. Yeast can ferment when oxygen is unavailable, and methanogens live in anaerobic settings such as the rumen of cattle. _(outside the book)_
+      - why: Why can waterlogging reduce oxygen availability to roots? → Water replaces much of the air in soil pores, slowing oxygen supply, while roots and microorganisms continue consuming the available oxygen. _(outside the book)_
+      - how: How should the examples be stated without exaggeration? → Waterlogged soil is not necessarily oxygen-free everywhere; local oxygen availability varies. The example illustrates restricted oxygen supply and the possibility of anaerobic microenvironments. _(outside the book)_
+  - prerequisites: Oxygen is present in soil air spaces; Respiring cells consume oxygen
+- **p003-i10** · paragraph · facts_numbers · both · exam medium
+  - There are sufficient reasons to believe that the first cells on this planet lived in an atmosphere that lacked oxygen. Even among present-day living organisms, we know of several that are adapted to anaerobic conditions.
+    - what: What does the page say about oxygen availability for the earliest cells? → It says there are sufficient reasons to believe that the first cells lived in an atmosphere lacking oxygen.
+    - evidence: Does this page present the evidence supporting its claim about the first cells? → No specific evidence is presented here; the page states the inference and notes that several present-day organisms are adapted to anaerobic conditions.
+      - why: Why is this historical statement relevant to the transition into glycolysis? → If early cells lived without atmospheric oxygen, their energy metabolism could not have depended on oxygen as a requirement. This gives context for an oxygen-independent pathway shared widely among organisms. _(outside the book)_
+  - **khola (unpack):**
+    - anaerobic conditions yaani ऐसी हालत जहाँ usable oxygen उपलब्ध नहीं होती · image: हवा से कटे कीचड़ के भीतर का हिस्सा
+    - kyon: Cells must obtain energy even if their surroundings lack oxygen. _[standard]_ → The page associates the earliest cells with an oxygen-lacking atmosphere. _[book]_ → It also notes modern organisms adapted to anaerobic conditions. _[book]_
+    - example / jagah: A brief contrast between the early atmosphere and modern anaerobic habitats.
+    - aage: Oxygen-independent metabolism is not merely a hypothetical exception.
+    - screen par: Contrast early Earth with present-day anaerobic habitats.
+    - is level ke liye: Do not invent dates or treat the existence of modern anaerobes alone as proof of the earliest atmosphere.
+  - prerequisites: Cells require energy; Atmospheric conditions can change over Earth's history
+- **p003-i11** · paragraph · comparison · both · exam high
+  - Some of these organisms are facultative anaerobes, while in others the requirement for anaerobic condition is obligate.
+    - compare: What common feature connects the organisms being compared? → Both groups are introduced among organisms adapted to anaerobic conditions; their distinction concerns whether such conditions are optional or required.
+    - difference: How does a facultative anaerobe differ from an obligate anaerobe? → A facultative anaerobe can grow with or without oxygen, using suitable metabolism for the conditions. An obligate anaerobe requires anaerobic conditions and does not tolerate oxygen sufficiently for normal growth. _(outside the book)_
+      - why: Why does oxygen availability affect these groups differently? → Their metabolic and oxygen-protection capacities differ. Facultative anaerobes can use oxygen-dependent metabolism when oxygen is available, whereas oxygen can damage essential systems in obligate anaerobes. _(outside the book)_
+  - **khola (unpack):**
+    - facultative anaerobes yaani ऐसे organisms जो oxygen हो या न हो, दोनों हालात में रह सकते हैं · image: ऐसा उपकरण जो mains या battery, दोनों से चल सके
+    - obligate yaani जिस condition का होना ज़रूरी है, सिर्फ विकल्प नहीं · image: ऐसा उपकरण जो सिर्फ एक तय supply पर चले
+    - kyon: Anaerobic survival does not tell us whether an organism can also tolerate oxygen. _[standard]_ → Facultative anaerobes can function with or without oxygen. _[standard]_ → Obligate anaerobes require anaerobic conditions, so the two terms must not be interchanged. _[book]_
+    - example / jagah: Use yeast as a standard facultative example and methanogens as a standard obligately anaerobic example.
+    - aage: The next idea identifies a glucose-breakdown route that does not itself require oxygen.
+    - screen par: Toggle oxygen on and off beside the two organism categories.
+    - is level ke liye: Learn the contrast by oxygen requirement, not merely by memorising two names.
+  - prerequisites: Anaerobic conditions; Metabolic pathways can differ between organisms
+- **p003-i12** · definition · definition · both · exam high
+  - In any case, all living organisms retain the enzymatic machinery to partially oxidise glucose without the help of oxygen. This breakdown of glucose to pyruvic acid is called glycolysis.
+    - what: What is glycolysis as defined on this page? → It is the breakdown of glucose to pyruvic acid through partial oxidation, without requiring oxygen.
+    - evidence: Which printed features distinguish glycolysis from complete glucose combustion? → The page calls the oxidation partial, identifies pyruvic acid rather than carbon dioxide and water as its endpoint, and states that it occurs without the help of oxygen.
+      - how: How can glucose be oxidised without directly using oxygen gas? → Oxidation means loss of electrons or hydrogen, not necessarily direct reaction with O₂. During glycolysis, NAD⁺ accepts electrons and hydrogen in a dehydrogenation step. _(outside the book)_
+      - why: Why is oxidation only partial at the pyruvic acid stage? → Pyruvic acid still contains an organic carbon skeleton and retains chemical energy; glucose carbon has not yet been completely converted to carbon dioxide. _(outside the book)_
+  - **khola (unpack):**
+    - enzymatic machinery yaani reactions करवाने वाले enzymes का पूरा काम करने वाला समूह · image: एक काम के अलग हिस्से करने वाले औज़ारों का set
+    - partial oxidation yaani fuel का कुछ हद तक oxidation होना, पूरा CO₂ तक नहीं · image: ऐसी battery जिसमें कुछ charge इस्तेमाल हुआ हो, पर energy बाकी हो
+    - pyruvic acid yaani glycolysis के आखिर में बनने वाला 3-carbon molecule · image: छह हिस्सों वाली पट्टी से बने दो तीन-तीन हिस्सों के टुकड़े
+    - glycolysis yaani glucose को pyruvic acid तक तोड़ने वाला pathway · image: एक बड़े टुकड़े को छोटे हिस्सों में बदलती कई कामों वाली line
+    - kyon: Glucose breakdown must be possible even without oxygen. _[standard]_ → The page identifies retained enzymes for oxygen-independent partial oxidation. _[book]_ → The route ending in pyruvic acid is named glycolysis. _[book]_
+    - example / jagah: Follow glucose into glycolysis and stop at pyruvic acid, not at carbon dioxide.
+    - aage: Introduces the common initial glucose-breakdown pathway before later fates of pyruvic acid.
+    - screen par: Transform glucose to pyruvic acid while leaving oxygen outside the pathway.
+    - is level ke liye: The book's universal wording is its course-level formulation. Distinguish the absence of an O₂ requirement from the absence of oxidation.
+  - prerequisites: Glucose as a six-carbon molecule; Enzymes catalyse metabolic reactions; Oxidation is broader than direct oxygen addition
+- **p003-i13** · heading · none · both
+  - 12.2 GLYCOLYSIS
+- **p003-i14** · paragraph · facts_numbers · both · exam high
+  - The term glycolysis has originated from the Greek words, glycos for sugar, and lysis for splitting. The scheme of glycolysis was given by Gustav Embden, Otto Meyerhof, and J. Parnas, and is often referred to as the EMP pathway.
+    - what: What do the roots of glycolysis mean, and what is its other name? → Glycos means sugar and lysis means splitting. Glycolysis is also called the EMP pathway.
+    - evidence: Which names on the page explain the abbreviation EMP? → The page credits Gustav Embden, Otto Meyerhof and J. Parnas; their surnames supply E, M and P.
+      - how: How do the word roots help recall the process rather than just its spelling? → Sugar plus splitting points back to glucose breakdown into smaller products, linking the name to the conversion already defined. _(outside the book)_
+  - **khola (unpack):**
+    - glycos yaani Greek शब्द जिसका मतलब sugar है · image: चीनी की डिब्बी पर sugar लिखा label
+    - lysis yaani splitting, यानी हिस्सों में टूटना · image: एक पट्टी को दो हिस्सों में काटना
+    - EMP pathway yaani glycolysis का दूसरा नाम, तीन scientists के surnames से बना · image: तीन नामों के पहले अक्षरों से बना छोटा नाम
+    - kyon: A pathway's name can be difficult to remember in isolation. _[standard]_ → Sugar and splitting connect glycolysis to its function. _[book]_ → The credited surnames explain its alternative name EMP. _[book]_
+    - example / jagah: Write Embden, Meyerhof and Parnas beneath E, M and P beside the glucose-splitting route.
+    - aage: Two names now identify the same pathway rather than two different processes.
+    - screen par: Split the word into roots and align surnames with initials.
+    - is level ke liye: NEET synonym trap: glycolysis and EMP pathway are not separate pathways.
+  - prerequisites: Glycolysis as glucose breakdown to pyruvic acid
+- **p003-i15** · paragraph · process · both · exam high
+  - In anaerobic organisms, it is the only process in respiration. Glycolysis occurs in the cytoplasm of the cell and is present in all living organisms. In this process, glucose undergoes partial oxidation to form two molecules of pyruvic acid.
+    - how: How is glucose transformed in glycolysis? → Glucose undergoes partial oxidation and forms two molecules of pyruvic acid.
+    - when: When can glycolysis operate with respect to oxygen availability? → It does not require oxygen, so it can operate whether oxygen is present or absent. _(outside the book)_
+    - where: Where does glycolysis occur, and how widely does the page say it occurs? → It occurs in the cytoplasm, and the page describes it as present in all living organisms.
+      - why: Why are two molecules of pyruvic acid formed per glucose? → Glucose has six carbon atoms and each pyruvic acid molecule has three. Glycolysis divides the six-carbon input into two three-carbon products without releasing carbon dioxide in the pathway. _(outside the book)_
+      - what: How should the line 'the only process in respiration' be understood without extending it too far? → It is the book's introductory contrast with the oxygen-dependent stages of aerobic respiration. Anaerobic metabolism can also require later reactions, such as fermentation reactions that regenerate NAD⁺, and is not universally limited to glycolysis alone. _(outside the book)_
+      - difference: Is glycolysis restricted to anaerobic organisms or to mitochondria? → No. The page locates it in the cytoplasm and describes its occurrence in all living organisms, not merely anaerobes.
+  - **khola (unpack):**
+    - cytoplasm yaani cell के अंदर का वह हिस्सा जहाँ glycolysis के reactions होते हैं; mitochondria के अंदर नहीं · image: कमरे के भीतर की जगह, किसी अलग अलमारी के अंदर की जगह नहीं
+    - two molecules of pyruvic acid yaani एक glucose से बनने वाले दो 3-carbon products · image: 6 मोतियों की एक लड़ी से 3-3 मोतियों की दो लड़ियाँ
+    - kyon: Cells need a glucose-breakdown route that does not depend on oxygen. _[standard]_ → Glycolysis performs partial oxidation in the cytoplasm. _[book]_ → Its six-carbon glucose input yields two three-carbon pyruvic acid products. _[standard]_
+    - example / jagah: Zoom into the cytoplasm of a plant cell, keeping the mitochondrion visibly separate.
+    - aage: The pyruvic acid products retain carbon and chemical energy for subsequent metabolism.
+    - screen par: Split six carbon markers into two groups of three inside the cytoplasm.
+    - is level ke liye: Trap checks: cytoplasm, not mitochondrial matrix; no oxygen requirement; two pyruvic acid molecules, not one; no CO₂ release within glycolysis.
+  - prerequisites: Cytoplasm versus mitochondria; Glucose contains six carbon atoms; Oxygen-independent partial oxidation
+- **p003-i16** · paragraph · process · both · exam medium
+  - In plants, this glucose is derived from sucrose, which is the end product of photosynthesis, or from storage
+    - what: What sources of plant glucose are introduced here? → The page names sucrose, described as the end product of photosynthesis, and begins to mention a storage source. The sentence stops at 'storage'.
+    - how: How can sucrose supply glucose for glycolysis? → Sucrose is a disaccharide that can be broken down to glucose and fructose; its breakdown therefore provides sugars that can enter cellular carbohydrate metabolism. _(outside the book)_
+    - when: When does this supply link become relevant? → Before glucose enters glycolysis, a plant cell must obtain it from available carbohydrate sources. The line connects photosynthetic carbohydrate production and stored resources to respiratory fuel supply. _(outside the book)_
+      - why: Why is this source statement important in a chapter on respiration? → It connects the formation and availability of plant carbohydrates with their subsequent breakdown for energy, rather than treating photosynthesis and respiration as unrelated processes. _(outside the book)_
+  - **khola (unpack):**
+    - sucrose yaani glucose और fructose से बनी sugar, जो plant में glucose का source बन सकती है · image: घर की साधारण चीनी
+    - storage yaani बाद में इस्तेमाल करने के लिए रखा carbohydrate का भंडार; यहाँ वाक्य आगे जारी है · image: ज़रूरत के लिए डिब्बे में बचाकर रखा राशन
+    - kyon: Glycolysis needs a supply of glucose. _[standard]_ → The page connects plant glucose supply to sucrose from photosynthesis and begins a storage-source explanation. _[book]_ → Carbohydrate supply therefore links photosynthesis and reserves with respiratory metabolism. _[standard]_
+    - example / jagah: Trace carbohydrate supply into the cytoplasm before the glycolytic pathway begins.
+    - aage: The following page must complete the source and preparation of sugars for glycolysis.
+    - screen par: Feed a sucrose-derived glucose stream toward glycolysis and leave the storage branch open.
+    - is level ke liye: Separate the sugar supplying the pathway from the actual glucose substrate being broken down.
+  - prerequisites: Photosynthesis produces carbohydrates; Sucrose is a sugar; Glycolysis uses glucose
+
+## Page 4 · passed after 3 round(s)
+
+Glycolysis converts one six-carbon glucose into two three-carbon pyruvic acid molecules through ten enzyme-controlled reactions. Two ATP are invested, four ATP are directly synthesised, and two NADH are formed per glucose. Figure 12.1 maps the intermediates, ATP/ADP exchanges, NAD⁺ reduction and water release.
+
+- **p004-i1** · paragraph · process · both · exam high
+  - carbohydrates. Sucrose is converted into glucose and fructose by the enzyme, invertase, and these two monosaccharides readily enter the glycolytic pathway. Glucose and fructose are phosphorylated to give rise to glucose-6-phosphate by the activity of the enzyme hexokinase. This phosphorylated form of glucose then isomerises to produce fructose-6-phosphate. Subsequent steps of metabolism of glucose and fructose are same. The various steps of glycolysis are depicted in Figure 12.1.
+    - how: How can sucrose supply substrates for glycolysis? → Invertase converts sucrose into glucose and fructose, the two monosaccharides that enter the glycolytic pathway.
+    - when: When does glucose become fructose-6-phosphate in the sequence described? → After glucose is phosphorylated to glucose-6-phosphate, that phosphorylated glucose is isomerised to fructose-6-phosphate.
+      - why: Why does isomerisation not change the carbon count? → Isomerisation rearranges a molecule's structure without adding or removing its carbon atoms; the glucose and fructose phosphates both retain six carbons. _(outside the book)_
+      - exception: What clarification is needed for the statement about phosphorylation of fructose? → In the standard hexokinase route, glucose gives glucose-6-phosphate whereas fructose gives fructose-6-phosphate. Fructose should not be taught as directly giving glucose-6-phosphate through hexokinase. _(outside the book)_
+  - **khola (unpack):**
+    - invertase yaani sucrose को glucose और fructose में बाँटने वाला enzyme · image: जुड़ी हुई दो मोतियों की जोड़ी खोलना
+    - phosphorylated yaani जिस molecule पर phosphate जुड़ गया हो · image: किसी सामान पर एक नया टैग लगना
+    - isomerises yaani उतने ही atoms को नए ढंग से सजाना · image: उन्हीं खिलौना blocks से दूसरा आकार बनाना
+    - hexokinase yaani छह-carbon sugar पर phosphate लगाने वाला enzyme · image: एक काम के लिए तय मशीन
+    - kyon: Sucrose must supply smaller sugars before joining the sequence; invertase produces glucose and fructose. _[book]_ → Glucose is phosphorylated and its phosphate form rearranges to fructose-6-phosphate. _[book]_ → The sugars converge into a common downstream pathway instead of requiring separate complete pathways. _[book]_
+    - example / jagah: Sugar entry into glycolysis in a plant cell; standard location: cytosol.
+    - aage: The learner can start the figure with a six-carbon phosphorylated sugar.
+    - screen par: split sucrose, attach phosphate, rearrange
+    - is level ke liye: NEET: distinguish hydrolysis of sucrose, phosphorylation and isomerisation.
+  - prerequisites: sucrose contains two monosaccharide units; enzymes catalyse reactions; ATP can donate phosphate
+- **p004-i2** · paragraph · process · both · exam high
+  - In glycolysis, a chain of ten reactions, under the control of different enzymes, takes place to produce pyruvate from glucose.
+    - how: How is glucose converted to pyruvate? → It passes through a chain of ten reactions controlled by different enzymes rather than being converted in a single reaction.
+    - when: When is pyruvate reached in this pathway? → It is the endpoint of the glycolytic reaction sequence beginning with glucose.
+      - why: Why is a multistep pathway useful? → Separate enzyme-controlled steps allow energy to be captured in ATP and reduced carriers and allow regulation of the conversion. _(outside the book)_
+  - **khola (unpack):**
+    - glycolysis yaani glucose को छोटे molecules तक तोड़ने की reactions की कड़ी · image: एक सामान का कई काम की मेज़ों से होकर गुजरना
+    - kyon: Glucose conversion must be controlled rather than treated as one unexplained jump. _[standard]_ → Ten enzyme-controlled reactions lead from glucose to pyruvate. _[book]_
+    - example / jagah: Inside a plant cell, with the standard cellular location being the cytosol.
+    - aage: The figure is a connected pathway, not a set of unrelated names.
+    - screen par: trace ten reaction steps
+    - is level ke liye: Count reactions, not merely the number of rows in the simplified diagram.
+  - prerequisites: enzyme catalysis; glucose is a six-carbon sugar
+- **p004-i3** · paragraph · process · both · exam high
+  - While studying the steps of glycolysis, please note the steps at which utilisation or synthesis of ATP or (in this case) NADH + H⁺ take place.
+    - how: How should a student read the energy annotations in the pathway? → Identify where ATP is used, where ATP is made and where NADH + H⁺ is formed, rather than tracing carbon compounds alone.
+    - when: When should the ATP and NAD annotations be checked? → At each conversion where the diagram shows ATP/ADP or NAD⁺/NADH + H⁺ beside the main arrow.
+      - difference: How does ATP differ from NADH in this accounting? → ATP records directly transferable phosphate-linked energy; NADH is a reduced electron carrier. NADH formation is not itself direct ATP synthesis. _(outside the book)_
+  - **khola (unpack):**
+    - ATP yaani काम कराने के लिए energy देने वाला molecule · image: खर्च करने लायक भरा हुआ recharge
+    - NADH + H⁺ yaani NAD⁺ के reduction के बाद दिखाया गया NADH और अलग H⁺ · image: एक carrier पर सामान लदना और एक चीज़ बाहर बचना
+    - kyon: Carbon flow alone does not show what energy the cell gains or spends. _[standard]_ → Mark ATP consumption, ATP formation and NADH formation alongside the reactions. _[book]_
+    - example / jagah: Side arrows in Figure 12.1.
+    - aage: Sets up a correct energy balance.
+    - screen par: highlight energy exchanges
+    - is level ke liye: ATP = adenosine triphosphate; ADP = adenosine diphosphate; NAD⁺ = oxidised nicotinamide adenine dinucleotide; H⁺ is a proton. These are molecule/ion symbols, not measurement units.
+  - prerequisites: ATP and ADP; oxidation and reduction
+- **p004-i4** · paragraph · process · both · exam high
+  - ATP is utilised at two steps: first in the conversion of glucose into glucose 6-phosphate and second in the conversion of fructose 6-phosphate to fructose 1, 6-bisphosphate.
+    - how: How is ATP spent before the sugar splits? → ATP is used once as glucose becomes glucose 6-phosphate and once as fructose 6-phosphate becomes fructose 1, 6-bisphosphate.
+    - when: When does the pathway incur its ATP investment? → At the two phosphorylation steps before fructose 1, 6-bisphosphate is split into trioses.
+      - why: Why is an ATP-producing pathway spending ATP first? → The early phosphorylations prepare the sugar for later breakdown and energy recovery; an initial investment can therefore precede a larger ATP return. _(outside the book)_
+  - **khola (unpack):**
+    - bisphosphate yaani दो अलग positions पर phosphate groups लगे होना · image: एक कपड़े पर अलग जगह लगे दो बटन
+    - kyon: The sugar needs preparation before splitting. _[standard]_ → Two ATP-dependent phosphorylations produce the phosphorylated intermediates. _[book]_ → These two ATP must later be subtracted from gross ATP formation. _[standard]_
+    - example / jagah: The two orange ATP → ADP side arrows at the top of the figure.
+    - aage: The investment ledger is −2 ATP per glucose.
+    - screen par: transfer two phosphates and debit two ATP
+    - is level ke liye: Standard enzyme names: hexokinase at the first step and phosphofructokinase at the second.
+  - prerequisites: phosphate transfer from ATP; six-carbon intermediates
+- **p004-i5** · paragraph · process · both · exam high
+  - The fructose 1, 6-bisphosphate is split into dihydroxyacetone phosphate and 3-phosphoglyceraldehyde (PGAL).
+    - how: How does one six-carbon sugar supply two three-carbon streams? → Fructose 1, 6-bisphosphate splits into dihydroxyacetone phosphate and 3-phosphoglyceraldehyde; the figure shows interconversion of these triose phosphates.
+    - when: When must the later reactions be counted twice? → After the split and conversion of dihydroxyacetone phosphate into glyceraldehyde-3-phosphate, two three-carbon molecules proceed down the same sequence. _(outside the book)_
+      - why: Why is the side branch not a loss of half the glucose carbon? → Dihydroxyacetone phosphate can isomerise to glyceraldehyde-3-phosphate, so both three-carbon portions contribute to the downstream products. _(outside the book)_
+  - **khola (unpack):**
+    - triose phosphate yaani तीन carbons वाला phosphate लगा sugar · image: छह मोतियों की डोरी के दो तीन-मोती हिस्से
+    - PGAL yaani तीन-carbon glyceraldehyde पर phosphate लगा molecule · image: दो रास्तों से आकर एक ही लाइन में लगते हिस्से
+    - kyon: A six-carbon molecule must become smaller carbon units. _[standard]_ → Fructose 1, 6-bisphosphate splits into two triose phosphates. _[book]_ → Interconversion feeds two PGAL molecules into the payoff phase. _[standard]_
+    - example / jagah: The side-to-side orange arrows between the triose phosphates in Figure 12.1.
+    - aage: All subsequent per-triose yields are doubled per glucose.
+    - screen par: split six into three plus three, then merge streams
+    - is level ke liye: Carbon accounting, not just memorised doubling, explains two pyruvates, two NADH and four gross ATP.
+  - prerequisites: six carbons in glucose; isomerisation; conservation of atoms
+- **p004-i6** · paragraph · process · both · exam high
+  - We find that there is one step where NADH + H⁺ is formed from NAD⁺; this is when 3-phosphoglyceraldehyde (PGAL) is converted to 1, 3-bisphosphoglycerate (BPGA). Two redox-equivalents are removed (in the form of two hydrogen atoms) from PGAL and transferred to a molecule of NAD⁺. PGAL is oxidised and with inorganic phosphate to get converted into BPGA.
+    - how: How are PGAL oxidation and NADH formation connected? → During conversion to BPGA, PGAL is oxidised and redox-equivalents are transferred to NAD⁺, forming NADH + H⁺; inorganic phosphate is involved in making BPGA.
+    - when: When is NAD⁺ reduced in glycolysis on this page? → At the PGAL to 1, 3-bisphosphoglycerate conversion.
+      - why: Why does 'one step' not mean one NADH per glucose? → There is one kind of NAD⁺-reducing reaction, but it acts on two PGAL molecules per glucose, yielding two NADH and two H⁺ overall. _(outside the book)_
+      - how: How should the hydrogen-transfer wording be understood precisely? → NAD⁺ accepts a hydride equivalent, containing two electrons and one proton; another proton appears in solution. The product notation is therefore NADH + H⁺, not NADH₂. _(outside the book)_
+      - difference: Where does the additional phosphate come from here? → It comes from inorganic phosphate rather than an ATP molecule. Oxidation is coupled to formation of the energy-rich intermediate. _(outside the book)_
+  - **khola (unpack):**
+    - redox-equivalents yaani electron transfer के रूप में गिनी जाने वाली reducing क्षमता · image: एक carrier से दूसरे carrier तक पहुँचता सामान
+    - inorganic phosphate yaani अलग उपलब्ध phosphate, जो अभी sugar या ATP में नहीं जुड़ा है · image: लगाने के लिए अलग रखा बटन
+    - BPGA yaani तीन-carbon glycerate जिसके positions 1 और 3 पर phosphate हैं · image: दो अलग जगह टैग लगा छोटा पैकेट
+    - kyon: Energy released in sugar oxidation needs to be captured. _[standard]_ → PGAL oxidation reduces NAD⁺ and incorporates inorganic phosphate into BPGA. _[book]_ → Two PGAL molecules mean this capture occurs twice per glucose. _[standard]_
+    - example / jagah: The NAD⁺ → NADH + H⁺ side arrow alongside triose oxidation.
+    - aage: Reducing power and an energy-rich phosphate intermediate become available.
+    - screen par: transfer electrons and attach inorganic phosphate
+    - is level ke liye: Standard equation per triose: PGAL + Pi + NAD⁺ → BPGA + NADH + H⁺. Pi means inorganic phosphate, not a unit.
+  - prerequisites: oxidation is electron loss; reduction is electron gain; two PGAL per glucose; inorganic phosphate
+- **p004-i7** · paragraph · process · both · exam high
+  - The conversion of BPGA to 3-phosphoglyceric acid (PGA), is also an energy yielding process; this energy is trapped by the formation of ATP. Another ATP is synthesised during the conversion of PEP to pyruvic acid.
+    - how: How is ATP directly formed at the two payoff reactions? → Energy is captured as ATP during BPGA to PGA conversion and again during PEP to pyruvic acid conversion.
+    - when: When do these ATP-forming steps occur relative to the split? → Both occur after the six-carbon sugar has split, in the three-carbon part of the pathway.
+      - how: How is this ATP synthesis classified? → It is substrate-level phosphorylation: a phosphate is transferred directly from a phosphorylated intermediate to ADP. _(outside the book)_
+      - why: Why does each listed ATP-forming stage yield two ATP per glucose? → Each stage processes two three-carbon molecules from the original glucose, so one ATP per molecule becomes two ATP per stage. _(outside the book)_
+  - **khola (unpack):**
+    - PGA yaani 3-phosphoglyceric acid, तीन-carbon वाला अगला intermediate · image: एक टैग देने के बाद बचा पैकेट
+    - PEP yaani phosphoenolpyruvate, pyruvate से ठीक पहले phosphate वाला intermediate · image: आखिरी मेज़ पर सामान सौंपने के लिए तैयार carrier
+    - kyon: The initial ATP spending needs to be recovered. _[standard]_ → BPGA and PEP conversions capture energy as ATP. _[book]_ → Each conversion occurs twice per glucose, giving four ATP in total. _[standard]_
+    - example / jagah: The two ADP → ATP side arrows in the lower part of Figure 12.1.
+    - aage: Gross ATP production exceeds the two-ATP investment.
+    - screen par: hand phosphate to ADP and tally ATP
+    - is level ke liye: Standard enzyme names: phosphoglycerate kinase and pyruvate kinase, respectively.
+  - prerequisites: ADP receives phosphate to form ATP; two trioses per glucose; energy-rich intermediates
+- **p004-i8** · diagram · figure · image · exam high
+  - Figure 12.1 shows a downward blue-arrow pathway: Glucose (6C) → Glucose-6-phosphate (6C) → Fructose-6-phosphate (6C) → Fructose1, 6-bisphosphate (6C) → Triose phosphate (glyceraldehyde-3-phosphate) (3C). The glyceraldehyde-3-phosphate and the right-hand Triose phosphate (Dihydroxy acetone phosphate) (3C) are connected by opposing orange arrows. Downstream are 2 × Triose bisphosphate (1,3 bisphosphoglyceric acid) (3C) → 2 × Triose phosphate (3-phosphoglyceric acid) (3C) → 2 × 2-phosphoglycerate → 2 × phosphoenolpyruvate → 2 × Pyruvic acid (3C). Orange side arrows show ATP → ADP at the first and third main conversions, NAD⁺ → NADH+H⁺ during triose oxidation, ADP → ATP at bisphosphoglycerate conversion and the final pyruvate-forming conversion, and H₂O leaving during phosphoenolpyruvate formation.
+    - what: What does the complete figure let us track simultaneously? → The sequence of carbon intermediates, the change from one six-carbon molecule to two three-carbon products, and ATP, NAD and water exchanges.
+    - which: Which visual features distinguish the main pathway from associated exchanges? → Blue downward arrows connect the main intermediates; orange side arrows show energy-carrier changes, water release and triose interconversion.
+      - how: How should the repeated 2 × labels be read? → They count two molecules, each with three carbons. They do not describe a single six-carbon downstream molecule. _(outside the book)_
+  - **khola (unpack):**
+    - 6C / 3C / 2 × yaani 6C या 3C एक molecule में carbons की गिनती है; 2 × दो molecules बताता है · image: तीन-तीन गेंदों वाली दो थैलियाँ
+    - kyon: A list of names can hide both carbon conservation and energy changes. _[standard]_ → Trace the main arrows and separately record each side exchange. _[book]_ → Keep two three-carbon molecules in view after the split. _[standard]_
+    - example / jagah: Figure 12.1, Steps of glycolysis.
+    - aage: One integrated map supports sequence questions and yield calculations.
+    - screen par: build pathway and run two parallel trioses
+    - is level ke liye: The diagram condenses the split/interconversion; use the accompanying text to identify both cleavage products.
+  - prerequisites: reaction arrows; carbon atom counting; ATP/ADP; oxidation and reduction
+- **p004-i9** · diagram_label · figure · both · exam high
+  - Glucose (6C): the starting molecule at the top of the downward pathway.
+    - what: What does 6C describe? → The glucose molecule has six carbon atoms.
+    - which: Which compound is the starting point shown? → Glucose is above the first phosphorylation arrow.
+      - how: How does this label help check the endpoint? → Its six carbons can be accounted for as two three-carbon pyruvate molecules. _(outside the book)_
+  - **khola (unpack):**
+    - Glucose yaani यहाँ शुरुआत में लिया गया छह-carbon sugar · image: छह मोतियों वाला एक पैकेट
+    - kyon: To check carbon conservation, begin with one six-carbon glucose. _[standard]_ → The figure ends with two three-carbon products. _[book]_
+    - example / jagah: Top of Figure 12.1.
+    - aage: Establishes the per-glucose counting unit.
+    - screen par: count six carbon markers
+  - prerequisites: carbon atoms in molecules
+- **p004-i10** · diagram_label · figure · both · exam high
+  - ATP: input to the conversion of glucose to glucose-6-phosphate.
+    - what: What does this ATP label mark? → ATP use at the first phosphorylation.
+    - which: Which main reaction is it beside? → Glucose becoming glucose-6-phosphate.
+      - how: How does ATP participate? → It donates phosphate and becomes ADP. _(outside the book)_
+  - **khola (unpack):**
+    - kyon: Glucose must be phosphorylated. _[book]_ → ATP provides the phosphate at an energy cost. _[standard]_
+    - example / jagah: First orange exchange.
+    - aage: Debit one ATP.
+    - screen par: move phosphate from ATP
+  - prerequisites: ATP donates phosphate
+- **p004-i11** · diagram_label · figure · both · exam medium
+  - ADP: product of ATP utilisation during glucose phosphorylation.
+    - what: What is the ADP shown here? → The ATP-utilisation product beside the first phosphorylation.
+    - which: Which ATP label is paired with it? → The ATP input next to glucose at the top.
+      - how: How is ADP different from ATP? → ADP has two phosphate groups rather than ATP's three. _(outside the book)_
+  - **khola (unpack):**
+    - ADP yaani ATP से एक phosphate निकलने पर बचने वाला molecule · image: तीन टोकन में से एक देने के बाद दो बचना
+    - kyon: Phosphate is needed on glucose. _[book]_ → Its transfer leaves ADP behind. _[standard]_
+    - example / jagah: First ATP/ADP pair.
+    - aage: Confirms the direction of ATP spending.
+    - screen par: change ATP to ADP
+  - prerequisites: ATP phosphate groups
+- **p004-i12** · diagram_label · figure · both · exam high
+  - Glucose-6-phosphate (6C): product of the first phosphorylation and precursor of fructose-6-phosphate.
+    - what: What has changed from glucose? → The product is glucose with a phosphate and still has six carbons.
+    - which: Which intermediate follows it? → Fructose-6-phosphate follows the downward arrow.
+      - how: How should the 6 in the name differ from 6C? → The name's 6 locates phosphate on carbon 6; 6C gives the total number of carbon atoms. _(outside the book)_
+  - **khola (unpack):**
+    - Glucose-6-phosphate yaani glucose के carbon 6 पर phosphate जुड़ा है · image: छठे हुक पर लगा टैग
+    - kyon: Track where phosphate is attached, not only how many carbons remain. _[standard]_ → This six-carbon intermediate then isomerises. _[book]_
+    - example / jagah: Second main compound in the figure.
+    - aage: Prepares the isomerisation step.
+    - screen par: tag carbon six
+  - prerequisites: phosphorylation; carbon numbering
+- **p004-i13** · diagram_label · figure · both · exam high
+  - Fructose-6-phosphate (6C): six-carbon isomerisation product of glucose-6-phosphate.
+    - what: What does this intermediate retain? → It retains the six-carbon count shown for glucose-6-phosphate.
+    - which: Which phosphorylation follows? → Its conversion to fructose 1, 6-bisphosphate uses ATP.
+      - how: How is its formation different from the next reaction? → Its formation is structural rearrangement; the next reaction adds another phosphate using ATP. _(outside the book)_
+  - **khola (unpack):**
+    - kyon: The sugar's arrangement must change before the next phosphorylation. _[standard]_ → Glucose-6-phosphate isomerises to fructose-6-phosphate. _[book]_
+    - example / jagah: Third main compound in Figure 12.1.
+    - aage: Leads to the second ATP investment.
+    - screen par: rearrange without changing carbon count
+  - prerequisites: isomerisation; ATP-dependent phosphorylation
+- **p004-i14** · diagram_label · figure · both · exam high
+  - ATP: input during fructose-6-phosphate → fructose1, 6-bisphosphate.
+    - what: What does this ATP mark? → The second ATP-consuming step.
+    - which: Which substrate receives the additional phosphate? → Fructose-6-phosphate is converted to fructose 1, 6-bisphosphate.
+      - how: How does this affect the investment total? → One ATP here plus one at glucose phosphorylation gives two ATP spent per glucose. _(outside the book)_
+  - **khola (unpack):**
+    - kyon: The sugar needs a second phosphate before cleavage. _[standard]_ → A second ATP is used at this conversion. _[book]_
+    - example / jagah: Second orange ATP → ADP arrow.
+    - aage: Investment totals two ATP.
+    - screen par: debit second ATP
+  - prerequisites: first ATP investment
+- **p004-i15** · diagram_label · figure · both · exam medium
+  - ADP: product paired with ATP use during fructose-6-phosphate phosphorylation.
+    - what: What exchange is completed by this ADP label? → The second ATP → ADP exchange in the preparatory sequence.
+    - which: Which sugar product lies beside it? → Fructose 1, 6-bisphosphate.
+      - how: How does the arrow distinguish investment from payoff? → ATP becomes ADP here, whereas at payoff ADP becomes ATP. _(outside the book)_
+  - **khola (unpack):**
+    - kyon: A phosphate must be supplied to the sugar. _[standard]_ → ATP donation leaves ADP at this second investment. _[standard]_
+    - example / jagah: Beside fructose 1, 6-bisphosphate formation.
+    - aage: Completes the ATP-spending ledger.
+    - screen par: reverse-highlight spending versus earning
+  - prerequisites: ATP and ADP interconversion
+- **p004-i16** · diagram_label · figure · both · exam high
+  - Fructose1, 6-bisphosphate (6C): six-carbon intermediate before splitting into triose phosphates.
+    - what: What do 1 and 6 signify? → They identify the two carbon positions carrying separate phosphate groups. _(outside the book)_
+    - which: Which cleavage products come from this intermediate? → Dihydroxyacetone phosphate and 3-phosphoglyceraldehyde.
+      - how: How is carbon preserved in its cleavage? → One six-carbon molecule becomes two three-carbon molecules. _(outside the book)_
+  - **khola (unpack):**
+    - kyon: The six-carbon sugar must now produce smaller units. _[standard]_ → This bisphosphate splits into two triose phosphates. _[book]_
+    - example / jagah: Just above the triose branch.
+    - aage: The molecular count changes from one to two.
+    - screen par: cleave six-carbon chain
+    - is level ke liye: Bisphosphate means separate phosphate attachments, not a diphosphate chain.
+  - prerequisites: bisphosphate; conservation of carbon
+- **p004-i17** · diagram_label · figure · both · exam high
+  - Triose phosphate (glyceraldehyde-3-phosphate) (3C): the triose on the main downward route, interconvertible with dihydroxyacetone phosphate.
+    - what: What other name does the text use for this molecule? → 3-phosphoglyceraldehyde, abbreviated PGAL.
+    - which: Which triose continues toward bisphosphoglycerate? → Glyceraldehyde-3-phosphate is on the continuing main arrow.
+      - how: How can two copies enter the next reaction? → The DHAP portion can rearrange into another glyceraldehyde-3-phosphate molecule. _(outside the book)_
+  - **khola (unpack):**
+    - kyon: Both carbon halves need to continue through the payoff route. _[standard]_ → Triose interconversion supplies the glyceraldehyde-3-phosphate route. _[standard]_
+    - example / jagah: Main three-carbon route at the branch.
+    - aage: Feeds oxidation and NADH formation.
+    - screen par: feed two identical trioses downward
+    - is level ke liye: G3P is another standard abbreviation.
+  - prerequisites: triose cleavage; isomerisation
+- **p004-i18** · diagram_label · figure · both · exam high
+  - Triose phosphate (Dihydroxy acetone phosphate) (3C): right-hand triose connected to glyceraldehyde-3-phosphate by opposing arrows.
+    - what: What does this branch label identify? → Dihydroxyacetone phosphate, the other three-carbon product of fructose 1, 6-bisphosphate cleavage.
+    - which: Which label is connected to it by two opposing arrows? → Glyceraldehyde-3-phosphate.
+      - how: How does this branch contribute to glycolysis? → It isomerises into glyceraldehyde-3-phosphate so its carbon can proceed through the same downstream reactions. _(outside the book)_
+  - **khola (unpack):**
+    - Dihydroxy acetone phosphate yaani तीन-carbon वाला दूसरा triose phosphate, जिसे DHAP कहते हैं · image: मुख्य सड़क में मिलती बगल की गली
+    - kyon: The second carbon half must not be left out of the yield calculation. _[standard]_ → Its conversion into PGAL brings it into the common downstream route. _[standard]_
+    - example / jagah: Right side of the triose branch.
+    - aage: Explains the downstream 2 × labels.
+    - screen par: merge branch into main route
+  - prerequisites: isomers; three-carbon sugars
+- **p004-i19** · diagram_label · figure · both · exam high
+  - NAD⁺: oxidised carrier entering the PGAL-to-bisphosphoglycerate conversion.
+    - what: What role does NAD⁺ have at this arrow? → It receives the redox-equivalents removed from PGAL.
+    - which: Which conversion is accompanied by its reduction? → PGAL to BPGA.
+      - how: How does its carrier role differ from ATP's role? → NAD⁺ accepts reducing equivalents rather than donating a phosphate to the sugar. _(outside the book)_
+  - **khola (unpack):**
+    - NAD⁺ yaani electrons लेने के लिए तैयार oxidised carrier · image: सामान लेने आया खाली carrier
+    - kyon: PGAL oxidation releases reducing equivalents. _[book]_ → NAD⁺ accepts them and becomes reduced. _[book]_
+    - example / jagah: Triose oxidation side arrow.
+    - aage: Links sugar oxidation to NADH formation.
+    - screen par: load electron carrier
+    - is level ke liye: The superscript + is part of the oxidised carrier notation.
+  - prerequisites: electron acceptor; oxidation
+- **p004-i20** · diagram_label · figure · both · exam high
+  - NADH+H⁺: products indicated beside conversion of PGAL to triose bisphosphate.
+    - what: What does NADH+H⁺ represent? → The reduced carrier and proton shown as products of NAD⁺ reduction during PGAL oxidation.
+    - which: Which side exchange produces this label? → The NAD⁺ exchange alongside formation of BPGA.
+      - how: How much NADH is formed per glucose? → Two NADH, because two PGAL molecules pass through this reaction. _(outside the book)_
+  - **khola (unpack):**
+    - kyon: Oxidation needs an accepting carrier. _[standard]_ → NAD⁺ reduction stores reducing power as NADH. _[standard]_
+    - example / jagah: Green-highlighted NADH+H⁺ beside triose oxidation.
+    - aage: Add two reduced carriers to the per-glucose ledger.
+    - screen par: count two loaded carriers
+    - is level ke liye: The ordinary + separates NADH from H⁺; the superscript + identifies proton charge.
+  - prerequisites: NAD⁺ reduction; two trioses per glucose
+- **p004-i21** · diagram_label · figure · both · exam high
+  - 2 × Triose bisphosphate (1,3 bisphosphoglyceric acid) (3C): two three-carbon molecules formed after triose oxidation.
+    - what: What does this combined label count? → Two molecules of the three-carbon bisphosphate intermediate.
+    - which: Which abbreviation does the text use? → BPGA, for 1, 3-bisphosphoglycerate.
+      - how: How does it link oxidation to ATP formation? → Its energy-rich phosphate can be transferred to ADP in the next reaction. _(outside the book)_
+  - **khola (unpack):**
+    - kyon: Oxidation energy needs an intermediate form before ATP capture. _[standard]_ → BPGA formation is followed by ATP-producing conversion to PGA. _[book]_
+    - example / jagah: First explicitly doubled intermediate in the diagram.
+    - aage: Two substrates are available for the first ATP payoff.
+    - screen par: duplicate the energy-rich intermediate
+    - is level ke liye: Acid and corresponding anion names identify the same pathway intermediate at this level.
+  - prerequisites: PGAL oxidation; inorganic phosphate incorporation
+- **p004-i22** · diagram_label · figure · both · exam high
+  - ADP: input beside 1,3 bisphosphoglyceric acid → 3-phosphoglyceric acid.
+    - what: What is ADP doing here? → It is the input to the ATP-forming side exchange.
+    - which: Which substrate conversion supplies this exchange? → BPGA to PGA.
+      - how: How does ADP become ATP here? → It receives a phosphate directly from the substrate. _(outside the book)_
+  - **khola (unpack):**
+    - kyon: The cell needs to capture the energy available from BPGA. _[standard]_ → ADP receives phosphate and ATP is formed. _[standard]_
+    - example / jagah: Side arrow immediately below BPGA.
+    - aage: Begins ATP recovery.
+    - screen par: attach phosphate to ADP
+  - prerequisites: ADP phosphorylation
+- **p004-i23** · diagram_label · figure · both · exam high
+  - ATP: product beside BPGA → PGA.
+    - what: What does this ATP label record? → Energy captured as ATP during conversion of BPGA to PGA.
+    - which: Which earlier labels have the opposite energy direction? → The ATP inputs at glucose and fructose-6-phosphate phosphorylation.
+      - how: How many ATP does this stage make per glucose? → Two, because two BPGA molecules are converted. _(outside the book)_
+  - **khola (unpack):**
+    - kyon: Two ATP were spent earlier. _[book]_ → This reaction makes two ATP per glucose, matching that investment before the final payoff. _[standard]_
+    - example / jagah: Green ATP label beside PGA formation.
+    - aage: Gross ATP tally reaches two.
+    - screen par: credit two ATP
+  - prerequisites: two BPGA per glucose
+- **p004-i24** · diagram_label · figure · both · exam high
+  - 2 × Triose phosphate (3-phosphoglyceric acid) (3C): two three-carbon PGA molecules after the first ATP-forming conversion.
+    - what: What does this intermediate label identify? → Two molecules of 3-phosphoglyceric acid, each with three carbons.
+    - which: Which intermediate follows? → 2-phosphoglycerate.
+      - how: How is PGA different from the preceding BPGA? → PGA has one phosphate group remaining after a phosphate has been transferred to ADP. _(outside the book)_
+  - **khola (unpack):**
+    - kyon: A phosphate has been used to make ATP. _[standard]_ → The remaining three-carbon intermediate is PGA and continues to 2-phosphoglycerate. _[book]_
+    - example / jagah: Middle-lower part of the pathway.
+    - aage: Carbon continues despite the energy transfer.
+    - screen par: retain three carbons after phosphate donation
+    - is level ke liye: PGA is 3-phosphoglycerate; it is not glyceraldehyde-3-phosphate.
+  - prerequisites: BPGA phosphate transfer
+- **p004-i25** · diagram_label · figure · both · exam high
+  - 2 × 2-phosphoglycerate: two molecules between 3-phosphoglyceric acid and phosphoenolpyruvate.
+    - what: What do the two occurrences of 2 mean here? → The 2 × counts molecules; the 2 in 2-phosphoglycerate identifies the phosphate-bearing carbon position. _(outside the book)_
+    - which: Which compound follows this intermediate? → Phosphoenolpyruvate.
+      - how: How is it formed from 3-phosphoglycerate? → The phosphate position is rearranged from carbon 3 to carbon 2 without changing the three-carbon skeleton. _(outside the book)_
+  - **khola (unpack):**
+    - 2-phosphoglycerate yaani carbon 2 पर phosphate वाला glycerate · image: एक ही डोरी पर टैग तीसरे से दूसरे हुक पर खिसकना
+    - kyon: The intermediate must be prepared for PEP formation. _[standard]_ → Phosphate rearrangement produces 2-phosphoglycerate before water loss. _[standard]_
+    - example / jagah: Between PGA and PEP.
+    - aage: Leads to the dehydration step.
+    - screen par: shift phosphate position
+    - is level ke liye: Standard enzyme: phosphoglycerate mutase.
+  - prerequisites: carbon positions; molecule counts
+- **p004-i26** · diagram_label · figure · both · exam high
+  - H₂O: water leaving during 2-phosphoglycerate → phosphoenolpyruvate.
+    - what: What does H₂O identify? → Water, with two hydrogen atoms and one oxygen atom per molecule. _(outside the book)_
+    - which: Which conversion has the water-release annotation? → 2-phosphoglycerate to phosphoenolpyruvate.
+      - how: How is this reaction described chemically? → It is dehydration, a reaction involving removal of water. _(outside the book)_
+  - **khola (unpack):**
+    - dehydration yaani reaction में water अलग निकलना · image: भीगे कपड़े से पानी बाहर निकलना, केवल removal की उपमा
+    - kyon: The pathway needs to form PEP before the final ATP-producing step. _[standard]_ → Water is removed as 2-phosphoglycerate becomes PEP. _[book]_
+    - example / jagah: Orange side arrow in the lower figure.
+    - aage: Two water molecules are released at this reaction per glucose.
+    - screen par: release water
+    - is level ke liye: Standard enzyme: enolase. The subscript 2 counts H atoms, not water molecules.
+  - prerequisites: chemical formula subscripts
+- **p004-i27** · diagram_label · figure · both · exam high
+  - 2 × phosphoenolpyruvate: two PEP molecules before the final ATP-forming conversion.
+    - what: What is the abbreviation for phosphoenolpyruvate? → PEP, the intermediate immediately before pyruvic acid.
+    - which: Which energy exchange accompanies its conversion? → ADP becomes ATP while PEP becomes pyruvic acid.
+      - how: How does PEP support ATP formation? → Its phosphate can be transferred directly to ADP, yielding ATP and pyruvate. _(outside the book)_
+  - **khola (unpack):**
+    - kyon: A final energy recovery remains before the endpoint. _[standard]_ → PEP conversion to pyruvic acid produces ATP. _[book]_
+    - example / jagah: Immediately above the final ADP/ATP pair.
+    - aage: Supplies two more ATP per glucose.
+    - screen par: donate PEP phosphate
+  - prerequisites: substrate-level phosphorylation
+- **p004-i28** · diagram_label · figure · both · exam high
+  - ADP: input to ATP formation during PEP → pyruvic acid.
+    - what: What does ADP receive at this stage? → It receives phosphate from PEP. _(outside the book)_
+    - which: Which main conversion is beside this ADP? → Phosphoenolpyruvate to pyruvic acid.
+      - how: How many ADP molecules are phosphorylated at this stage per glucose? → Two, one for each PEP molecule. _(outside the book)_
+  - **khola (unpack):**
+    - kyon: PEP's available phosphate can support energy capture. _[standard]_ → ADP is converted into ATP at the final reaction. _[book]_
+    - example / jagah: Last orange side exchange.
+    - aage: Completes direct ATP synthesis.
+    - screen par: phosphorylate two ADP
+  - prerequisites: two PEP molecules; phosphate transfer
+- **p004-i29** · diagram_label · figure · both · exam high
+  - ATP: output during PEP → pyruvic acid.
+    - what: What does this final ATP label add to the energy tally? → It marks the second ATP-producing reaction type.
+    - which: Which earlier ATP-forming reaction pairs with this one? → BPGA to PGA.
+      - how: How does the final stage affect gross and net yield? → It adds two ATP per glucose, bringing gross production to four and net gain after investment to two. _(outside the book)_
+  - **khola (unpack):**
+    - kyon: Counting reaction types alone would undercount ATP. _[standard]_ → The final ATP-producing reaction occurs for both PEP molecules. _[standard]_
+    - example / jagah: Lowest green ATP label.
+    - aage: Final direct-production tally is four ATP.
+    - screen par: credit final two ATP
+  - prerequisites: gross versus net; two ATP invested
+- **p004-i30** · diagram_label · figure · both · exam high
+  - 2 × Pyruvic acid (3C): two three-carbon molecules at the end of the glycolytic pathway.
+    - what: What is the carbon-containing endpoint shown? → Two pyruvic acid molecules, each containing three carbons.
+    - which: Which intermediate immediately precedes it? → Phosphoenolpyruvate.
+      - how: How does this endpoint check the starting carbon count? → Two times three carbons equals the six carbons of the initial glucose; glycolysis itself does not release CO₂. _(outside the book)_
+  - **khola (unpack):**
+    - Pyruvic acid yaani glycolysis के अंत का तीन-carbon product · image: छह चीज़ों के शुरू के पैकेट से बने तीन-तीन के दो पैकेट
+    - kyon: Check whether glucose carbon has been accounted for. _[standard]_ → The figure ends with two three-carbon pyruvic acid molecules. _[book]_
+    - example / jagah: Bottom endpoint of Figure 12.1.
+    - aage: Carbon remains available for further metabolism.
+    - screen par: balance six against two times three
+    - is level ke liye: Pyruvate is the ionised form commonly present in cells; the book uses both names.
+  - prerequisites: six-carbon glucose; conservation of carbon
+- **p004-i31** · caption · figure · both
+  - Figure 12.1 Steps of glycolysis
+- **p004-i32** · question · facts_numbers · both · exam high
+  - Can you then calculate how many ATP molecules are directly synthesised in this pathway from one glucose molecule?
+    - what: What is the answer to the printed question? → Four ATP molecules are directly synthesised per glucose molecule. _(outside the book)_
+    - evidence: What evidence in the figure supports the calculation? → The figure shows ADP → ATP at both the BPGA-to-PGA stage and the PEP-to-pyruvic-acid stage. Both stages lie in the part of the pathway labelled 2 ×, indicating two molecules passing through each ATP-producing stage.
+      - how: How is four obtained? → BPGA → PGA produces one ATP for each of two molecules, giving two ATP. PEP → pyruvate gives another two. Thus 2 + 2 = 4 ATP directly formed. _(outside the book)_
+      - difference: How would the answer change if net ATP gain were asked? → Subtract the two ATP used initially: 4 − 2 = 2 ATP net. NADH is not included in direct ATP synthesis. _(outside the book)_
+  - prerequisites: two trioses per glucose; ATP-producing stages; two ATP investment
+- **p004-i33** · paragraph · cause_effect · both · exam medium
+  - Pyruvic acid is then the key product of glycolysis. What is the metabolic fate of pyruvate? This depends on the cellular need.
+    - why: Why is the fate of pyruvate introduced as a new question? → Pyruvic acid is glycolysis's key product, but what happens to it next depends on the cell's need.
+    - how: How should the transition be understood without assuming one fixed fate? → Treat glycolysis as the shared route to pyruvate and leave its next metabolic use conditional on cellular requirements.
+      - what: What does 'metabolic fate' mean? → It means the subsequent chemical pathway or use of a molecule in the cell, not its physical movement out of the cell. _(outside the book)_
+  - **khola (unpack):**
+    - metabolic fate yaani cell किसी molecule के साथ आगे कौन-सी reactions चलाता है · image: एक चौराहे से जरूरत के हिसाब से आगे का रास्ता चुनना
+    - kyon: Reaching pyruvate does not by itself settle its next use. _[standard]_ → Its subsequent fate depends on cellular need. _[book]_
+    - example / jagah: Pyruvate inside a plant cell after glycolysis.
+    - aage: Connects this common pathway to the next section's discussion.
+    - screen par: pause at pyruvate and show a conditional junction
+    - is level ke liye: Do not assume that completion of glycolysis is complete oxidation of glucose.
+  - prerequisites: glycolysis ends in pyruvate; cells have different metabolic requirements
+
+## Page 5 · passed after 2 round(s)
+
+Pyruvic acid from glycolysis can undergo lactic acid fermentation, alcoholic fermentation or aerobic respiration. Fermentation regenerates NAD⁺ without requiring oxygen but releases less than seven per cent of glucose's energy and yields only two net ATP per glucose through glycolysis. Yeast alcohol production is limited by toxicity near 13 per cent. Figure 12.2 traces the shared glycolytic pathway and its two fermentation branches.
+
+- **p005-i1** · paragraph · classification · both · exam high
+  - There are three major ways in which different cells handle pyruvic acid produced by glycolysis. These are lactic acid fermentation, alcoholic fermentation and aerobic respiration. Fermentation takes place under anaerobic conditions in many prokaryotes and unicellular eukaryotes.
+    - which: After glycolysis, which three routes can pyruvic acid follow? → It can enter lactic acid fermentation, alcoholic fermentation or aerobic respiration; fermentation occurs under anaerobic conditions in many prokaryotes and unicellular eukaryotes.
+    - difference: What distinguishes the fermentation routes from aerobic respiration here? → Fermentation operates under anaerobic conditions, whereas the complete oxidation route requires an O₂ supply.
+      - why: Why start this classification with pyruvic acid rather than with three unrelated pathways? → Glycolysis supplies a common product, pyruvic acid; its subsequent processing depends on cellular machinery and the availability of oxygen. _(outside the book)_
+  - **khola (unpack):**
+    - anaerobic conditions yaani ऐसी हालत जिसमें oxygen का इस्तेमाल किए बिना काम चलता है · image: oxygen कम होने पर भी काम करती muscle
+    - unicellular eukaryotes yaani एक ही cell के जीव जिनमें nucleus होता है · image: yeast का एक छोटा cell
+    - kyon: Glycolysis leaves the cell with pyruvic acid that must be processed further. _[standard]_ → Cells use three major routes, including fermentation under anaerobic conditions. _[book]_
+    - example / jagah: Many prokaryotes and unicellular eukaryotes; yeast is introduced below.
+    - aage: The common starting point allows the two fermentation branches to be compared.
+    - screen par: branch from pyruvic acid into three routes
+    - is level ke liye: Do not equate fermentation with the complete oxidation of glucose.
+  - prerequisites: glycolysis produces pyruvic acid; prokaryotic and eukaryotic cells; oxygen availability
+- **p005-i2** · paragraph · process · both · exam high
+  - For the complete oxidation of glucose to CO₂ and H₂O, however, organisms adopt Krebs’ cycle which is also called as aerobic respiration. This requires O₂ supply.
+    - how: How does the page contrast complete oxidation with fermentation? → Complete oxidation converts glucose to CO₂ and H₂O through the aerobic route associated here with Krebs’ cycle, and requires O₂ supply.
+    - when: What condition is required for this aerobic route? → An O₂ supply is required.
+      - why: Why should Krebs’ cycle not be treated as the whole of aerobic respiration? → Aerobic respiration also includes glycolysis, pyruvate oxidation and electron transport. Oxygen is the terminal electron acceptor in electron transport, rather than a direct substrate of Krebs’ cycle. _(outside the book)_
+    - what: What do CO₂, H₂O and O₂ denote? → CO₂ is carbon dioxide, H₂O is water and O₂ is molecular oxygen. The subscripts count atoms in a molecule; they are not measurement units. _(outside the book)_
+  - **khola (unpack):**
+    - complete oxidation yaani glucose को तोड़कर उसके carbon को CO₂ तक पहुँचा देना · image: ईंधन में बची energy को और निकालना
+    - kyon: Fermentation does not completely oxidise glucose. _[book]_ → Complete oxidation to CO₂ and H₂O requires the oxygen-dependent aerobic route. _[book]_ → Krebs’ cycle belongs within this larger route; electron transport accounts for the direct oxygen requirement. _[standard]_
+    - example / jagah: Aerobically respiring cells.
+    - aage: The low yield of fermentation motivates the next section on aerobic respiration.
+    - screen par: contrast partial breakdown with complete oxidation
+    - is level ke liye: Name the book's wording but avoid the misconception that Krebs’ cycle alone is aerobic respiration.
+  - prerequisites: oxidation of glucose; glycolysis; chemical formula subscripts
+- **p005-i3** · heading · none · both
+  - 12.3 FERMENTATION
+- **p005-i4** · paragraph · process · both · exam high
+  - In fermentation, say by yeast, the incomplete oxidation of glucose is achieved under anaerobic conditions by sets of reactions where pyruvic acid is converted to CO₂ and ethanol. The enzymes, pyruvic acid decarboxylase and alcohol dehydrogenase catalyse these reactions.
+    - how: How does yeast process pyruvic acid during fermentation? → It converts pyruvic acid to CO₂ and ethanol through reactions catalysed by pyruvic acid decarboxylase and alcohol dehydrogenase.
+    - when: Under what conditions does this incomplete oxidation occur? → It occurs under anaerobic conditions.
+      - how: Which enzyme acts at each step of alcoholic fermentation? → Pyruvic acid decarboxylase removes CO₂ from three-carbon pyruvate to form two-carbon acetaldehyde. Alcohol dehydrogenase reduces acetaldehyde to ethanol using NADH+H⁺. _(outside the book)_
+      - why: Why is the oxidation called incomplete even though CO₂ is released? → Only part of the carbon leaves as CO₂; much remains in ethanol, which still contains chemical energy. _(outside the book)_
+  - **khola (unpack):**
+    - fermentation yaani oxygen के बिना glucose से energy पाने का अधूरा breakdown · image: yeast से फूलता आटा
+    - pyruvic acid decarboxylase yaani pyruvic acid से CO₂ हटाने वाला enzyme · image: तीन हिस्सों की चीज़ से एक हिस्सा अलग होना
+    - alcohol dehydrogenase yaani यहाँ acetaldehyde को ethanol बनाने वाला enzyme · image: अगले पड़ाव तक पहुँचाने वाला अलग worker
+    - kyon: Without oxygen, the cell needs another way to process products of glycolysis. _[standard]_ → Yeast converts pyruvic acid to CO₂ and ethanol using two enzymes. _[book]_ → Energy remains in ethanol, so glucose oxidation is incomplete. _[standard]_
+    - example / jagah: Yeast cells during alcoholic fermentation.
+    - aage: This branch releases CO₂ and regenerates NAD⁺ rather than completely oxidising glucose.
+    - screen par: remove CO₂, then reduce acetaldehyde
+    - is level ke liye: For NEET, insert acetaldehyde between pyruvate and ethanol; the figure compresses this step.
+  - prerequisites: pyruvic acid from glycolysis; enzymes catalyse reactions; oxidation and reduction
+- **p005-i5** · paragraph · process · both · exam high
+  - Other organisms like some bacteria produce lactic acid from pyruvic acid. The steps involved are shown in Figure 12.2. In animal cells also, like muscles during exercise, when oxygen is inadequate for cellular respiration pyruvic acid is reduced to lactic acid by lactate dehydrogenase.
+    - how: How is lactic acid formed in the muscle example? → Lactate dehydrogenase reduces pyruvic acid to lactic acid.
+    - when: When does the page describe this occurring in animal muscles? → During exercise when oxygen is inadequate for cellular respiration.
+    - where: Which other organisms are named for lactic acid production? → Some bacteria produce lactic acid from pyruvic acid.
+      - why: Why does this route help an exercising muscle? → Reduction of pyruvate reoxidises NADH to NAD⁺, allowing glycolysis to continue providing ATP when oxidative supply is insufficient. _(outside the book)_
+      - difference: How does its carbon outcome differ from alcoholic fermentation? → Pyruvate's three-carbon skeleton is retained in lactate, whereas alcoholic fermentation removes CO₂ and produces two-carbon ethanol. _(outside the book)_
+  - **khola (unpack):**
+    - lactate dehydrogenase yaani pyruvic acid को lactic acid में बदलने में मदद करने वाला enzyme · image: दौड़ते समय काम करती पैर की muscle
+    - reduced yaani electron या hydrogen लेकर बदला हुआ · image: खाली हाथ में सामान आ जाना
+    - kyon: Exercising muscle may have inadequate oxygen for cellular respiration. _[book]_ → Lactate dehydrogenase reduces pyruvic acid to lactic acid. _[book]_ → This regenerates NAD⁺ so glycolysis can continue. _[standard]_
+    - example / jagah: Leg muscles during exercise; also some bacteria.
+    - aage: A second fermentation branch shares coenzyme recycling with alcoholic fermentation.
+    - screen par: redirect pyruvate upward to lactic acid
+    - is level ke liye: Do not add CO₂ as a product of the pyruvate-to-lactate reaction.
+  - prerequisites: muscle energy demand during exercise; pyruvic acid; reduction
+- **p005-i6** · paragraph · process · both · exam high
+  - The reducing agent is NADH+H⁺ which is reoxidised to NAD⁺ in both the processes.
+    - how: How does the reducing agent change in the two fermentation pathways? → NADH+H⁺ acts as the reducing agent and is reoxidised to NAD⁺ in both processes.
+    - when: At what stage is this coenzyme recycling associated with fermentation? → It accompanies reduction of pyruvate to lactate or reduction of acetaldehyde to ethanol. _(outside the book)_
+      - why: Why is NAD⁺ regeneration essential rather than a minor side effect? → Glycolysis needs NAD⁺ to oxidise glyceraldehyde 3-phosphate. If reduced NADH were not reoxidised, the supply of NAD⁺ would become limiting and sustained glycolytic ATP production would stop. _(outside the book)_
+    - what: What do the symbols NAD⁺ and NADH+H⁺ mean? → NAD is nicotinamide adenine dinucleotide. NAD⁺ is its oxidised form; NADH is its reduced form, shown with H⁺, a proton. Superscript + denotes charge, whereas the + between NADH and H⁺ joins two species. These symbols have no measurement unit. _(outside the book)_
+  - **khola (unpack):**
+    - reducing agent yaani दूसरे molecule को electron देने वाला · image: सामान देकर खुद खाली होता carrier
+    - reoxidised yaani फिर से electron देकर पहले वाली oxidised हालत में लौटना · image: सामान उतारकर दोबारा लेने जाता वाहन
+    - kyon: Glycolysis needs oxidised NAD⁺ to keep accepting electrons. _[standard]_ → Fermentation uses NADH+H⁺ as a reducing agent and restores NAD⁺. _[book]_ → Recycled NAD⁺ enables continued glycolytic ATP production. _[standard]_
+    - example / jagah: Both yeast alcoholic fermentation and muscle lactic acid formation.
+    - aage: The diagram should be read as a carbon pathway coupled to a recycling coenzyme pathway.
+    - screen par: cycle NAD⁺ to NADH and back
+    - is level ke liye: Distinguish substrate reduction from simultaneous NADH oxidation.
+  - prerequisites: oxidation and reduction; NAD⁺ accepts reducing equivalents in glycolysis
+- **p005-i7** · paragraph · facts_numbers · both · exam high
+  - In both lactic acid and alcohol fermentation not much energy is released; less than seven per cent of the energy in glucose is released and not all of it is trapped as high energy bonds of ATP.
+    - what: How much of glucose's energy is released during fermentation? → Less than seven per cent is released, and not all of that released energy is trapped in ATP.
+    - evidence: What wording prevents interpreting seven per cent as the ATP-capture efficiency? → The page separates energy released from energy trapped: it says less than seven per cent is released and then says not all of it is trapped as ATP.
+      - why: Why does so much energy remain unavailable in fermentation? → Its end products, ethanol or lactate, retain substantial chemical energy because glucose has not been completely oxidised. _(outside the book)_
+  - **khola (unpack):**
+    - high energy bonds of ATP yaani ATP में ऐसा energy सम्बन्ध जिसे reactions चलाने से जोड़ा जाता है · image: काम में लग सकने वाला छोटा charged battery
+    - kyon: A cell needs usable energy, not merely breakdown products. _[standard]_ → Fermentation releases less than seven per cent of glucose's energy. _[book]_ → Only part of this released energy is conserved in ATP. _[book]_
+    - example / jagah: Both lactic acid and alcohol fermentation.
+    - aage: Low energy recovery leads directly to the net-ATP calculation and the need for aerobic oxidation.
+    - screen par: split released energy from ATP-captured energy
+    - is level ke liye: Avoid saying bond breaking alone releases energy; net ATP hydrolysis can drive coupled reactions.
+  - prerequisites: ATP as an energy carrier; incomplete oxidation
+- **p005-i8** · paragraph · cause_effect · both · exam medium
+  - Also, the processes are hazardous – either acid or alcohol is produced.
+    - why: Why does the book call these processes hazardous? → They produce acid or alcohol, products that can harm the producing system when they accumulate. _(outside the book)_
+    - how: How does the page identify the source of the hazard? → It attributes the hazard to acid production in one route and alcohol production in the other.
+      - how: How can accumulated products disturb cells? → Acid accumulation can alter pH, and sufficient ethanol can disrupt membranes and protein function. _(outside the book)_
+  - **khola (unpack):**
+    - hazardous yaani जिससे नुकसान होने का खतरा हो · image: अपना बनाया waste पास में जमा होना
+    - kyon: Cells must tolerate the products of their own metabolism. _[standard]_ → Fermentation produces acid or alcohol. _[book]_ → Accumulation can interfere with cell function. _[standard]_
+    - example / jagah: Yeast accumulating ethanol in the surrounding liquid.
+    - aage: The next statement gives a specific alcohol-toxicity limit.
+    - screen par: accumulate products around cells
+    - is level ke liye: Do not translate this into a claim that every amount of acid or ethanol kills a cell.
+  - prerequisites: pH and acidity; fermentation products
+- **p005-i9** · question · none · both · exam high
+  - What is the net ATPs that is synthesised (calculate how many ATP are synthesised and deduct the number of ATP utilised during glycolysis) when one molecule of glucose is fermented to alcohol or lactic acid?
+    - what: What is the net ATP yield per glucose for either fermentation route? → Two ATP per glucose: glycolysis produces four ATP and uses two, so net ATP = 4 − 2 = 2. _(outside the book)_
+      - how: How should the calculation avoid double-counting? → The two three-carbon molecules together produce four ATP in glycolysis. Subtract the initial investment of two ATP once per glucose; the conversion of pyruvate to ethanol or lactate adds no ATP. _(outside the book)_
+  - prerequisites: ATP investment and payoff phases of glycolysis; one glucose produces two three-carbon products
+- **p005-i10** · paragraph · facts_numbers · both · exam high
+  - Yeasts poison themselves to death when the concentration of alcohol reaches about 13 per cent.
+    - what: What approximate alcohol concentration becomes lethal to yeast in the book's account? → About 13 per cent.
+    - evidence: What evidence on the page supports a limit to fermentation? → The page states that yeasts poison themselves to death when the alcohol concentration reaches about 13 per cent.
+      - why: Why can producing ethanol eventually stop yeast from producing more? → Accumulated ethanol becomes toxic to the producer, so living yeast cannot sustain fermentation indefinitely as ethanol rises. _(outside the book)_
+  - **khola (unpack):**
+    - concentration yaani कुल mixture में किसी चीज़ का कितना हिस्सा है · image: शरबत में चीनी का हिस्सा बढ़ना
+    - kyon: Alcohol accumulates as yeast ferments. _[standard]_ → At about 13 per cent alcohol, the book says yeast poison themselves to death. _[book]_ → The product therefore limits further fermentation. _[standard]_
+    - example / jagah: A naturally fermenting beverage.
+    - aage: This supplies the reasoning for the two beverage questions.
+    - screen par: raise an alcohol gauge until yeast activity stops
+    - is level ke liye: Treat 13% as the approximate NCERT value, not an exact universal strain-independent threshold.
+  - prerequisites: yeast produces ethanol; concentration as a percentage
+- **p005-i11** · question · none · both · exam high
+  - What then would be the maximum concentration of alcohol in beverages that are naturally fermented?
+    - what: What maximum concentration is expected using the page's premise? → About 13 per cent alcohol. _(outside the book)_
+      - why: Why does the predicted maximum follow from yeast toxicity? → Natural fermentation depends on living yeast; once accumulated alcohol becomes lethal, continued biological production is limited. _(outside the book)_
+  - prerequisites: alcohol toxicity near 13 per cent
+- **p005-i12** · question · none · both · exam medium
+  - How do you think alcoholic beverages of alcohol content greater than this concentration are obtained?
+    - how: How can alcohol concentration be increased beyond the fermentation limit? → By distillation of fermented liquid, which concentrates ethanol rather than requiring yeast to produce it at that final concentration. _(outside the book)_
+      - why: Why does this not contradict the yeast-toxicity statement? → Distillation is a physical separation after fermentation, not continued fermentation by yeast in the stronger alcoholic liquid. _(outside the book)_
+  - prerequisites: fermentation toxicity limit; separation by distillation
+- **p005-i13** · diagram · figure · image · exam high
+  - Glucose proceeds down a condensed glycolytic sequence to Glyceraldehyde 3-Phosphate, then to 3-Phosphoglyceric acid, then Phosphoenol Pyruvic acid [phosphoenolpyruvic acid], and diagonally upward to Pyruvic acid. Along the glyceraldehyde 3-phosphate-to-3-phosphoglyceric acid segment, NAD⁺ becomes NADH+H⁺. Pyruvic acid branches upward to Lactic acid and downward to Ethanol+CO₂. Each branch shows NADH+H⁺ becoming NAD⁺. Multiple outlined arrows indicate condensed stages, not all intermediate reactions.
+    - what: What overall relationship does Figure 12.2 show? → A common glycolytic route supplies pyruvic acid, which can form lactic acid or ethanol plus CO₂; NAD⁺ is reduced in the common route and regenerated in either fermentation branch.
+    - which: Which arrows must be distinguished to read the figure correctly? → The main arrows track carbon-containing compounds; curved side arrows track changes between NAD⁺ and NADH+H⁺.
+      - how: How should the condensed segments be interpreted? → They omit intermediates. For example, 1,3-bisphosphoglycerate lies between glyceraldehyde 3-phosphate and 3-phosphoglycerate, and acetaldehyde lies between pyruvate and ethanol. _(outside the book)_
+      - why: Why should the branches not be drawn as a single compulsory chain? → They are alternative fates of pyruvate, not a sequence in which lactate must turn into ethanol. _(outside the book)_
+  - **khola (unpack):**
+    - major pathways yaani मुख्य रास्ते जिनसे reactions आगे बढ़ती हैं · image: एक साझा सड़क से निकलते दो रास्ते
+    - kyon: The learner needs to connect glycolysis with the two end-product routes. _[standard]_ → The figure joins both branches at pyruvic acid. _[book]_ → Opposite coenzyme conversions explain how fermentation supports continued glycolysis. _[standard]_
+    - example / jagah: Yeast and oxygen-limited muscle cells illustrate the alternative branches.
+    - aage: Carbon flow and coenzyme recycling can be recalled as one connected map.
+    - screen par: build the shared trunk, split branches, loop coenzymes
+    - is level ke liye: The figure is schematic: neither all intermediates nor ATP accounting are shown.
+  - prerequisites: glycolysis; arrow direction in pathways; NAD⁺ and NADH; alternative metabolic branches
+- **p005-i14** · diagram_label · figure · both · exam high
+  - Glucose — starting compound at the top of the downward pathway.
+    - what: What does the top label identify? → Glucose is the starting compound of the illustrated pathway.
+    - which: Which label follows glucose in the simplified drawing? → Glyceraldehyde 3-Phosphate.
+      - how: How does one glucose account for the three-carbon route shown? → Glycolysis splits one six-carbon glucose into two three-carbon units, so the later sequence runs twice per glucose. _(outside the book)_
+  - **khola (unpack):**
+    - Glucose yaani छह carbon वाली sugar जिससे यह रास्ता शुरू होता है · image: खाने से मिलने वाला fuel
+    - example / jagah: Top of Figure 12.2.
+    - aage: One glucose supplies two pyruvate molecules.
+    - screen par: split one six-carbon unit into two three-carbon units
+  - prerequisites: glucose is a six-carbon sugar
+- **p005-i15** · diagram_label · figure · both · exam high
+  - Glyceraldehyde 3-Phosphate — the three-carbon intermediate below glucose and before the NAD⁺-reducing segment.
+    - what: What compound is named by the two-line label? → The two lines form one name, Glyceraldehyde 3-Phosphate.
+    - which: Which coenzyme change lies beside its onward pathway? → NAD⁺ becomes NADH+H⁺.
+      - how: How is this intermediate linked to fermentation's need to regenerate NAD⁺? → Its oxidation in glycolysis consumes NAD⁺; continued glycolysis therefore needs a route that restores oxidised NAD⁺. _(outside the book)_
+  - **khola (unpack):**
+    - Glyceraldehyde 3-Phosphate yaani glycolysis का तीन carbon वाला बीच का molecule · image: छह हिस्सों के fuel से बना तीन हिस्सों का टुकड़ा
+    - example / jagah: Common trunk of Figure 12.2.
+    - aage: Connects glycolytic oxidation to the NAD⁺ requirement.
+    - screen par: transfer reducing equivalents to NAD⁺
+    - is level ke liye: The 3 identifies a carbon position, not three phosphate groups.
+  - prerequisites: three-carbon glycolytic intermediates; NAD⁺ as an electron acceptor
+- **p005-i16** · diagram_label · figure · both · exam high
+  - NAD⁺ — oxidised coenzyme entering the curved arrow beside the glyceraldehyde 3-phosphate segment.
+    - what: What does this NAD⁺ label represent? → The oxidised coenzyme at the start of the side-arrow conversion. _(outside the book)_
+    - which: Which product does its arrow point toward? → NADH+H⁺.
+      - how: How does NAD⁺ change here? → It accepts reducing equivalents during glycolytic oxidation and becomes reduced NADH. _(outside the book)_
+  - **khola (unpack):**
+    - kyon: Glycolytic oxidation needs an electron acceptor. _[standard]_ → NAD⁺ becomes NADH+H⁺ in the illustrated segment. _[book]_
+    - example / jagah: Left side of the shared pathway.
+    - aage: Creates reduced coenzyme that fermentation reoxidises.
+    - screen par: fill the coenzyme carrier
+  - prerequisites: oxidised and reduced coenzymes
+- **p005-i17** · diagram_label · figure · image · exam high
+  - NADH+H⁺ — reduced-coenzyme notation at the end of the curved arrow from NAD⁺.
+    - what: What does this label identify? → The reduced coenzyme notation produced from NAD⁺ in the common glycolytic segment. _(outside the book)_
+    - which: Which pathway segment produces this displayed change? → The segment between glyceraldehyde 3-phosphate and 3-phosphoglyceric acid.
+      - why: Why must its reducing equivalents subsequently be passed on? → Passing them to a fermentation substrate regenerates NAD⁺ for further glycolysis. _(outside the book)_
+  - **khola (unpack):**
+    - example / jagah: Curved arrow in the shared glycolytic trunk.
+    - aage: Links the common pathway to the reducing agent used by both branches.
+    - screen par: carry reducing equivalents toward a branch
+  - prerequisites: NADH carries reducing equivalents
+- **p005-i18** · diagram_label · figure · both · exam medium
+  - 3-Phosphoglyceric acid — the intermediate below glyceraldehyde 3-phosphate and above phosphoenolpyruvic acid.
+    - what: What compound does this two-line label name? → 3-Phosphoglyceric acid, an intermediate in the common pathway.
+    - which: Which labelled compound follows it? → Phosphoenol Pyruvic acid, conventionally written phosphoenolpyruvic acid.
+      - how: How should the gap between these labels be interpreted? → The diagram condenses reactions; 2-phosphoglycerate occurs before phosphoenolpyruvate. _(outside the book)_
+  - **khola (unpack):**
+    - 3-Phosphoglyceric acid yaani glycolysis में आगे बनने वाला तीन carbon का molecule · image: एक ही रास्ते का अगला पड़ाव
+    - example / jagah: Common trunk of Figure 12.2.
+    - aage: Continues toward phosphoenolpyruvate and pyruvate.
+    - screen par: advance through the intermediate
+    - is level ke liye: The 3 denotes phosphate position.
+  - prerequisites: glycolytic intermediates; schematic pathway arrows
+- **p005-i19** · diagram_label · figure · both · exam high
+  - Phosphoenol Pyruvic acid [phosphoenolpyruvic acid] — the labelled intermediate connected by a diagonal upward arrow to pyruvic acid.
+    - what: What compound is represented by this label? → Phosphoenolpyruvic acid, usually called phosphoenolpyruvate or PEP. _(outside the book)_
+    - which: Which compound does the diagonal arrow lead to? → Pyruvic acid, the branch point.
+      - how: How is its conversion to pyruvate related to ATP production? → Its phosphate is transferred to ADP by pyruvate kinase, forming ATP by substrate-level phosphorylation. _(outside the book)_
+  - **khola (unpack):**
+    - Phosphoenol Pyruvic acid yaani pyruvic acid बनने से ठीक पहले का phosphate वाला molecule · image: अगले worker को phosphate सौंपता carrier
+    - example / jagah: Lower left of Figure 12.2.
+    - aage: Connects ATP-producing glycolysis to the fermentation branch point.
+    - screen par: move diagonally to pyruvate
+    - is level ke liye: Standard abbreviation: PEP.
+  - prerequisites: ADP and ATP; glycolysis
+- **p005-i20** · diagram_label · figure · both · exam high
+  - Pyruvic acid — the shared branch point receiving the arrow from phosphoenolpyruvic acid and giving arrows toward lactic acid and ethanol plus CO₂.
+    - what: What role does pyruvic acid play in the figure? → It is the common product feeding the two alternative fermentation branches.
+    - which: Which two labelled outcomes leave this point? → Lactic acid and ethanol plus CO₂.
+      - why: Why is this the most useful point for comparing the branches? → Both begin from the same three-carbon substrate, so differences in enzymes, carbon loss and end products can be compared directly. _(outside the book)_
+  - **khola (unpack):**
+    - Pyruvic acid yaani glycolysis के अंत में बनने वाला तीन carbon का molecule · image: दो रास्तों वाला चौराहा
+    - example / jagah: Branch junction in Figure 12.2.
+    - aage: Directs comparison of lactic and alcoholic fermentation.
+    - screen par: split at the junction
+    - is level ke liye: Pyruvate is the commonly used ionised form of the name.
+  - prerequisites: pyruvate as the product of glycolysis
+- **p005-i21** · diagram_label · figure · both · exam high
+  - Lactic acid — endpoint of the upward arrow from pyruvic acid.
+    - what: What is the upper branch product? → Lactic acid.
+    - which: Which enzyme in the text produces this change? → Lactate dehydrogenase.
+      - how: How does this branch conserve the carbon skeleton? → Reduction changes pyruvate to lactate without removing a carbon as CO₂. _(outside the book)_
+  - **khola (unpack):**
+    - Lactic acid yaani इस branch में pyruvic acid से बनने वाला तीन carbon का product · image: oxygen कम पड़ने पर काम करती muscle का product
+    - example / jagah: Some bacteria and oxygen-limited animal muscles.
+    - aage: Pairs with NAD⁺ regeneration on the adjoining curved arrow.
+    - screen par: reduce pyruvate upward to lactate
+    - is level ke liye: Lactate is the usual physiological form.
+  - prerequisites: pyruvate reduction
+- **p005-i22** · diagram_label · figure · image · exam high
+  - NADH+H⁺ — reducing-agent input to the curved arrow alongside pyruvic acid → lactic acid.
+    - what: What does this coenzyme label supply to the lactic branch? → It identifies NADH+H⁺, the reducing agent.
+    - which: Which side-arrow product follows it? → NAD⁺.
+      - how: How is its change coupled to pyruvate reduction? → NADH donates reducing equivalents while pyruvate accepts them to become lactate. _(outside the book)_
+  - **khola (unpack):**
+    - example / jagah: Lactic acid branch.
+    - aage: Regenerates the oxidised coenzyme needed by glycolysis.
+    - screen par: donate reducing equivalents to pyruvate
+  - prerequisites: reducing agent; NADH oxidation
+- **p005-i23** · diagram_label · figure · both · exam high
+  - NAD⁺ — product of the curved coenzyme arrow alongside lactic acid formation.
+    - what: What coenzyme is regenerated beside lactic acid formation? → NAD⁺.
+    - which: Which coenzyme form supplies this regenerated NAD⁺? → NADH+H⁺.
+      - why: Why is this product metabolically useful? → It can again accept reducing equivalents during glycolysis. _(outside the book)_
+  - **khola (unpack):**
+    - example / jagah: Upper fermentation branch.
+    - aage: Closes the NAD recycling relationship.
+    - screen par: return NAD⁺ to glycolysis
+  - prerequisites: NAD⁺ requirement of glycolysis
+- **p005-i24** · diagram_label · figure · both · exam high
+  - Ethanol+CO₂ — products at the end of the downward branch from pyruvic acid. The acid fragment in native block b9010 belongs to the neighbouring pyruvic acid label.
+    - what: What products terminate the lower branch? → Ethanol and CO₂.
+    - which: Which organism in the text illustrates this branch? → Yeast.
+      - how: How is pyruvate carbon divided between these products? → Each three-carbon pyruvate forms one two-carbon ethanol and one CO₂. Thus one glucose can yield two ethanol and two CO₂ molecules. _(outside the book)_
+  - **khola (unpack):**
+    - Ethanol+CO₂ yaani ethanol और carbon dioxide, दोनों products · image: yeast वाला आटा फूलने में gas के बुलबुले
+    - example / jagah: Yeast alcoholic fermentation.
+    - aage: Shows incomplete oxidation with carbon retained in ethanol.
+    - screen par: separate a CO₂ unit from an ethanol unit
+    - is level ke liye: The + joins products; it is not an electrical charge.
+  - prerequisites: carbon counts of glucose and pyruvate; alcoholic fermentation
+- **p005-i25** · diagram_label · figure · image · exam high
+  - NADH+H⁺ — input to the curved coenzyme arrow associated with ethanol formation.
+    - what: What reducing agent is labelled beside ethanol formation? → NADH+H⁺.
+    - which: Which coenzyme form appears at the arrow's end? → NAD⁺.
+      - how: How is this reducing agent used in the full alcoholic pathway? → Alcohol dehydrogenase uses it to reduce acetaldehyde to ethanol after pyruvate has lost CO₂. _(outside the book)_
+  - **khola (unpack):**
+    - example / jagah: Alcoholic branch of Figure 12.2.
+    - aage: Provides the reducing equivalents for ethanol formation.
+    - screen par: reduce acetaldehyde while oxidising NADH
+    - is level ke liye: The condensed diagram must not be mistaken for direct one-step pyruvate reduction to ethanol.
+  - prerequisites: acetaldehyde intermediate; NADH as reducing agent
+- **p005-i26** · diagram_label · figure · image · exam high
+  - NAD⁺ — regenerated coenzyme at the end of the curved arrow beside ethanol formation.
+    - what: What coenzyme is regenerated in the ethanol branch? → NAD⁺.
+    - which: Which other branch shows the same coenzyme outcome? → The lactic acid branch.
+      - why: Why is the same outcome important despite different carbon products? → Both routes restore the oxidised coenzyme needed to sustain glycolysis. _(outside the book)_
+  - **khola (unpack):**
+    - example / jagah: Lower fermentation branch.
+    - aage: Unifies alcoholic and lactic acid fermentation by their redox function.
+    - screen par: loop regenerated NAD⁺ back to the trunk
+  - prerequisites: NAD⁺ recycling
+- **p005-i27** · caption · figure · both
+  - Figure 12.2 Major pathways of anaerobic respiration
+- **p005-i28** · question · none · both · exam medium
+  - What then is the process by which organisms can carry out complete oxidation of glucose and extract the energy stored to
+    - what: What process answers the visible part of this transition question? → Aerobic respiration provides the route for complete oxidation of glucose. _(outside the book)_
+      - why: Why is this question raised after fermentation? → Fermentation leaves energy-rich products and recovers little of glucose's energy, motivating a route that completes oxidation and conserves more usable energy. _(outside the book)_
+  - prerequisites: incomplete oxidation; low energy release during fermentation; aerobic respiration requires oxygen
+
+## Page 6 · passed after 2 round(s)
+
+Aerobic respiration completes oxidation using oxygen. Pyruvate moves from cytoplasm to mitochondria, undergoes matrix oxidative decarboxylation to acetyl CoA, and generates NADH. Acetyl CoA enters the TCA cycle by condensation with OAA; citrate then becomes isocitrate before decarboxylation reactions.
+
+- **p006-i1** · question · none · both · exam medium
+  - synthesise a larger number of ATP molecules needed for cellular metabolism?
+    - what: What problem introduces aerobic respiration? → The question asks how cells can obtain a larger supply of ATP for cellular metabolism.
+      - why: Why continue beyond glycolysis? → Pyruvate still contains usable chemical energy; further oxidation can support additional ATP production. _(outside the book)_
+  - prerequisites: ATP as an energy carrier; glycolysis produces pyruvate
+- **p006-i2** · definition · definition · both · exam high
+  - In eukaryotes these steps take place within the mitochondria and this requires O₂. Aerobic respiration is the process that leads to a complete oxidation of organic substances in the presence of oxygen, and releases CO₂, water and a large amount of energy present in the substrate. This type of respiration is most common in higher organisms. We will look at these processes in the next section.
+    - what: What makes respiration aerobic? → Organic substances undergo complete oxidation in the presence of oxygen, releasing carbon dioxide, water and a large amount of their stored energy.
+    - evidence: Which stated features identify this form of respiration? → The page specifies oxygen requirement, complete oxidation, CO₂ and water release, mitochondrial steps in eukaryotes, and prevalence in higher organisms.
+      - why: Why does complete oxidation allow a larger energy release? → Glycolysis leaves considerable energy in pyruvate. Continuing oxidation transfers more of this energy into forms that can support ATP synthesis; not all released energy becomes ATP. _(outside the book)_
+  - **khola (unpack):**
+    - Aerobic respiration yaani oxygen की मौजूदगी में भोजन का पूरा oxidation करके energy निकालना · image: जैसे किसी चीज़ में बची energy को आगे के चरणों में निकालना
+    - substrate yaani वह substance जिस पर reaction काम कर रही है · image: रसोई में जिस सामग्री पर काम हो रहा है
+    - O₂, CO₂, water yaani O₂ oxygen है, CO₂ carbon dioxide है और water पानी है · image: साँस की हवा में gases और पानी की बूँदें
+    - kyon: Cells need ATP, while glycolysis leaves energy in pyruvate. _[standard]_ → Oxygen-dependent complete oxidation releases more substrate energy. _[book]_ → The following section explains the mitochondrial stages. _[book]_
+    - example / jagah: Eukaryotic cell → mitochondrion; the book calls this common in higher organisms.
+    - aage: Introduces pyruvate oxidation and electron transfer as linked stages.
+    - screen par: zoom into mitochondrion and release products
+    - is level ke liye: O₂ and CO₂ are molecular formulae, not ATP yields; water is H₂O. No quantitative energy yield is given here.
+  - prerequisites: glycolysis; mitochondria; ATP and cellular work
+- **p006-i3** · heading · none · both
+  - 12.4 AEROBIC RESPIRATION
+- **p006-i4** · paragraph · process · both · exam high
+  - For aerobic respiration to take place within the mitochondria, the final product of glycolysis, pyruvate is transported from the cytoplasm into the mitochondria. The crucial events in aerobic respiration are:
+    - how: How are glycolysis and mitochondrial respiration connected? → Their connecting product is pyruvate: it is formed by glycolysis in the cytoplasm and transported into mitochondria.
+    - when: When does pyruvate enter mitochondria in this sequence? → After glycolysis has produced it and before its mitochondrial oxidation.
+      - why: Why is transport necessary? → Pyruvate production and its subsequent oxidation occur in different cellular compartments, so the substrate must reach the enzymes that use it. _(outside the book)_
+  - **khola (unpack):**
+    - pyruvate yaani glycolysis के अंत में बना तीन-carbon वाला substance · image: एक बड़े सामान से बने दो छोटे पैकेट
+    - cytoplasm yaani cell के अंदर nucleus के बाहर का हिस्सा · image: घर में अलग कमरे के बाहर की काम करने की जगह
+    - kyon: Glycolysis supplies pyruvate outside mitochondria. _[book]_ → Mitochondrial reactions need this substrate inside. _[standard]_ → Transport connects the two stages. _[book]_
+    - example / jagah: Cell → cytoplasm → mitochondrion → matrix.
+    - aage: Makes pyruvate available for oxidative decarboxylation.
+    - screen par: move pyruvate across mitochondrial boundaries
+    - is level ke liye: Do not relocate glycolysis to mitochondria.
+  - prerequisites: glycolysis in cytosol; mitochondrial compartments
+- **p006-i5** · list_point · process · both · exam high
+  - The complete oxidation of pyruvate by the stepwise removal of all the hydrogen atoms, leaving three molecules of CO₂.
+    - how: How does the page describe complete pyruvate oxidation? → Hydrogen atoms are removed step by step, and the carbon skeleton ultimately leaves as three CO₂ molecules.
+    - when: When is the three-CO₂ total reached? → It describes complete oxidation of one pyruvate, not the single reaction that converts it into acetyl CoA. _(outside the book)_
+      - why: Why distinguish complete oxidation from the link reaction? → A three-carbon pyruvate first loses one carbon as CO₂, leaving a two-carbon acetyl group; the remaining oxidation belongs to subsequent metabolism. _(outside the book)_
+  - **khola (unpack):**
+    - oxidation yaani यहाँ hydrogen और उसके electrons का निकलना · image: एक पैकेट से चीज़ें थोड़ी-थोड़ी निकालना
+    - kyon: Energy must be extracted from pyruvate in controlled stages. _[standard]_ → Stepwise hydrogen removal accompanies oxidation. _[book]_ → Complete oxidation leaves three CO₂ molecules per pyruvate. _[book]_
+    - example / jagah: Mitochondrial matrix, across pyruvate oxidation and the TCA pathway.
+    - aage: Removed electrons must subsequently be transferred to oxygen.
+    - screen par: strip hydrogen stepwise and track three carbon markers
+    - is level ke liye: Track carbon separately from electrons; one glucose supplies two pyruvates.
+  - prerequisites: pyruvate has three carbons; oxidation and reduction
+- **p006-i6** · list_point · process · both · exam high
+  - The passing on of the electrons removed as part of the hydrogen atoms to molecular O₂ with simultaneous synthesis of ATP.
+    - how: How is electron removal linked to ATP formation? → The removed electrons are passed onward to molecular oxygen while ATP is synthesised.
+    - when: When does oxygen receive these electrons? → It receives them at the end of the respiratory electron-transfer pathway rather than directly in each substrate-oxidation reaction. _(outside the book)_
+      - how: How does electron transfer support ATP synthesis? → Energy released during electron transport helps establish a proton gradient across the inner membrane; ATP synthase uses that gradient to make ATP. _(outside the book)_
+  - **khola (unpack):**
+    - molecular O₂ yaani दो oxygen atoms से बना oxygen molecule · image: दो जुड़े हुए गोल बिंदु
+    - ATP yaani adenosine triphosphate, cell के कामों के लिए energy देने वाला molecule · image: काम चलाने के लिए भरी हुई छोटी battery
+    - kyon: Oxidation removes electrons that need an onward route. _[standard]_ → They pass to molecular oxygen. _[book]_ → Electron transfer is coupled to ATP synthesis. _[book]_
+    - example / jagah: Mitochondrion → inner membrane.
+    - aage: Connects substrate oxidation to ATP supply and oxygen requirement.
+    - screen par: relay electrons and build ATP
+    - is level ke liye: The proton-gradient explanation is a standard explanatory preview, not a mechanism detailed on this page.
+  - prerequisites: electrons in oxidation-reduction; ATP; mitochondrial inner membrane
+- **p006-i7** · paragraph · comparison · both · exam high
+  - What is interesting to note is that the first process takes place in the matrix of the mitochondria while the second process is located on the inner membrane of the mitochondria.
+    - compare: Compare the sites of the two crucial events. → Pyruvate oxidation occurs in the mitochondrial matrix, whereas electron transfer associated with ATP synthesis is located on the inner mitochondrial membrane.
+    - difference: What spatial difference should a student visualise? → The matrix is the internal compartment; the inner membrane is the boundary enclosing it, not the same location. _(outside the book)_
+      - why: Why do the two events use different locations? → Matrix enzymes carry out substrate reactions, while membrane-embedded electron carriers and ATP synthase organise energy coupling across a membrane. _(outside the book)_
+  - **khola (unpack):**
+    - matrix yaani mitochondrion की inner membrane के अंदर का भरा हुआ हिस्सा · image: कमरे की अंदर वाली जगह
+    - inner membrane yaani mitochondrion के अंदर वाली membrane · image: कमरे को घेरने वाली अंदर की दीवार
+    - kyon: Two linked jobs must be placed inside one organelle. _[standard]_ → Substrate oxidation is assigned to the matrix. _[book]_ → Electron transfer and ATP synthesis are assigned to the inner membrane. _[book]_
+    - example / jagah: Cell → mitochondrion → label matrix separately from inner membrane.
+    - aage: The next pyruvate reaction must be placed in the matrix.
+    - screen par: highlight interior then trace membrane
+    - is level ke liye: Do not select outer membrane or intermembrane space for these stated locations.
+  - prerequisites: mitochondrial matrix; inner mitochondrial membrane; two crucial events of aerobic respiration
+- **p006-i8** · paragraph · process · both · exam high
+  - Pyruvate, which is formed by the glycolytic catabolism of carbohydrates in the cytosol, after it enters mitochondrial matrix undergoes oxidative decarboxylation by a complex set of reactions catalysed by pyruvic dehydrogenase. The reactions catalysed by pyruvic dehydrogenase require the participation of several coenzymes, including NAD⁺ and Coenzyme A.
+    - how: How is pyruvate prepared for entry into the cyclic pathway? → A complex set of reactions catalysed by pyruvic dehydrogenase carries out oxidative decarboxylation, with coenzymes including NAD⁺ and Coenzyme A.
+    - when: When and where does this occur? → After cytosolic glycolysis and transport into the mitochondrial matrix.
+      - what: What do the two parts of oxidative decarboxylation mean? → Decarboxylation removes a carbon as CO₂; oxidation removes reducing equivalents, which are accepted by NAD⁺. The remaining acetyl group is attached to CoA. _(outside the book)_
+      - why: Why are coenzymes needed as well as the enzyme complex? → The reaction requires chemical-group and electron transfers: NAD⁺ accepts reducing equivalents and CoA carries the acetyl group. _(outside the book)_
+  - **khola (unpack):**
+    - glycolytic catabolism yaani glycolysis में carbohydrate का छोटे substances में टूटना · image: बड़े पैकेट से छोटे पैकेट बनना
+    - oxidative decarboxylation yaani एक ही reaction क्रम में oxidation होना और CO₂ निकलना · image: एक तीन-बिंदु वाली लड़ी से एक बिंदु अलग होना और electron का पैकेट निकलना
+    - pyruvic dehydrogenase yaani pyruvate की इस reaction को चलाने वाला enzyme complex · image: मिलकर काम करने वाली workers की team
+    - coenzymes yaani enzyme के काम में chemical मदद देने वाले छोटे organic molecules · image: काम में साथ देने वाले छोटे औज़ार
+    - kyon: Pyruvate must be converted into the form used by the cyclic pathway. _[standard]_ → Matrix oxidative decarboxylation removes CO₂ and transfers reducing equivalents. _[standard]_ → The enzyme complex and coenzymes generate acetyl CoA for the next stage. _[book]_
+    - example / jagah: Cytosol-derived pyruvate entering mitochondrial matrix.
+    - aage: Creates the acetyl CoA and NADH shown in the reaction.
+    - screen par: remove one carbon and load the remaining acetyl group
+    - is level ke liye: This is the link reaction between glycolysis and the TCA cycle; the page names only some of the required coenzymes.
+  - prerequisites: glycolysis; enzyme catalysis; oxidation-reduction; carbon dioxide
+- **p006-i9** · equation · process · both · exam high
+  - Pyruvic acid + CoA + NAD⁺ —[Mg²⁺ above arrow; Pyruvate dehydrogenase below arrow]→ Acetyl CoA + CO₂ + NADH + H⁺
+    - how: How should the reaction be read? → Pyruvic acid reacts with CoA and NAD⁺ to form acetyl CoA, CO₂, NADH and H⁺. The arrow is labelled with Mg²⁺ and pyruvate dehydrogenase.
+    - when: When is this equation used in the respiratory sequence? → After pyruvate enters the matrix and before acetyl CoA enters the TCA cycle.
+      - what: What do all the symbols and abbreviations mean? → CoA is Coenzyme A; acetyl CoA is its acetyl-bearing form. NAD⁺ is oxidised nicotinamide adenine dinucleotide and NADH its reduced form. CO₂ is carbon dioxide, H⁺ a proton and Mg²⁺ a magnesium ion carrying two positive charges. Plus signs separate participants and the arrow indicates conversion. No measurement units are specified. _(outside the book)_
+      - how: How does the equation reveal both oxidation and decarboxylation? → NAD⁺ becoming NADH records reduction of the electron carrier while CO₂ release records carbon removal; the three-carbon substrate leaves a two-carbon acetyl group. _(outside the book)_
+  - **khola (unpack):**
+    - NAD⁺ / NADH yaani electron लेने से पहले और लेने के बाद के carrier के रूप · image: खाली और भरी हुई delivery गाड़ी
+    - CoA / Acetyl CoA yaani acetyl group को उठाने वाला carrier और उसका भरा हुआ रूप · image: खाली हाथ और दो-बिंदु वाला पैकेट पकड़े हाथ
+    - Mg²⁺ yaani दो positive charge वाला magnesium ion · image: छोटे गोले पर दो plus निशान
+    - H⁺ yaani positive charge वाला hydrogen ion, यानी proton · image: छोटे गोले पर एक plus निशान
+    - kyon: The three-carbon substrate must supply a two-carbon acetyl group. _[standard]_ → One carbon exits as CO₂ while NAD⁺ becomes NADH. _[book]_ → CoA carries the acetyl group into the next pathway. _[standard]_
+    - example / jagah: One pyruvic acid molecule undergoing the matrix link reaction.
+    - aage: Provides the basis for doubling yields per glucose.
+    - screen par: balance carbon markers and fill NAD carrier
+    - is level ke liye: O₂ is absent from this equation despite the pathway's aerobic dependence.
+  - prerequisites: reaction arrows; NAD⁺/NADH pair; three-carbon pyruvate
+- **p006-i10** · paragraph · facts_numbers · both · exam high
+  - During this process, two molecules of NADH are produced from the metabolism of two molecules of pyruvic acid (produced from one glucose molecule during glycolysis).
+    - what: What is the NADH yield of this process per glucose? → Two NADH molecules, because the process acts on the two pyruvic acid molecules derived from one glucose.
+    - evidence: What on the page supports the doubling? → The displayed reaction yields one NADH per pyruvic acid, and the following paragraph states that one glucose supplies two pyruvic acid molecules.
+      - how: How should a student scale the entire reaction per glucose? → Run the reaction twice: two pyruvates produce two acetyl CoA, two CO₂ and two NADH. These are link-reaction yields, not totals for complete glucose respiration. _(outside the book)_
+  - **khola (unpack):**
+    - two molecules of NADH yaani एक glucose से मिले दोनों pyruvate की reaction से कुल दो NADH · image: दो खाली गाड़ियों में एक-एक पैकेट भरना
+    - kyon: One glucose gives two pyruvic acid molecules. _[book]_ → Each reaction generates one NADH. _[book]_ → Two reactions therefore yield two NADH. _[book]_
+    - example / jagah: Follow the pair of pyruvates originating from a single glucose.
+    - aage: Correctly sets the starting count of acetyl CoA entering the TCA pathway.
+    - screen par: duplicate the reaction and count carriers
+    - is level ke liye: State the accounting basis aloud before every yield: per pyruvate or per glucose.
+  - prerequisites: one glucose produces two pyruvates; one NADH per link reaction
+- **p006-i11** · paragraph · process · both · exam high
+  - The acetyl CoA then enters a cyclic pathway, tricarboxylic acid cycle, more commonly called as Krebs’ cycle after the scientist Hans Krebs who first elucidated it.
+    - how: How does acetyl CoA connect to the next pathway? → It enters the cyclic pathway called the tricarboxylic acid cycle, also named Krebs’ cycle.
+    - when: When does entry occur? → After acetyl CoA has been formed from pyruvate.
+    - who: Who is commemorated by the name Krebs’ cycle? → Hans Krebs, whom the page credits with first elucidating the pathway.
+      - why: Why call it a cycle rather than a one-way chain? → Its sequence regenerates the acceptor oxaloacetic acid, allowing another acetyl group to enter. _(outside the book)_
+  - **khola (unpack):**
+    - tricarboxylic acid cycle yaani reactions का ऐसा चक्कर जिसका शुरू का acceptor फिर बन जाता है · image: गोल रास्ते पर घूमकर फिर शुरुआत पर पहुँचना
+    - Krebs’ cycle yaani Hans Krebs के नाम पर TCA cycle का दूसरा नाम · image: एक ही जगह के दो नाम
+    - kyon: The acetyl group needs a further oxidation pathway. _[standard]_ → Acetyl CoA enters the TCA pathway. _[book]_ → Regeneration of its acceptor allows repeated entry. _[standard]_
+    - example / jagah: Mitochondrial matrix after the pyruvate dehydrogenase reaction.
+    - aage: Leads to the initial acetyl-group condensation reaction.
+    - screen par: feed acetyl group into a loop
+    - is level ke liye: Citric acid cycle is another standard name; tricarboxylic refers to three carboxyl groups in citric acid, not three carbons.
+  - prerequisites: acetyl CoA formation; sequence versus cycle
+- **p006-i12** · heading · none · both
+  - 12.4.1 Tricarboxylic Acid Cycle
+- **p006-i13** · paragraph · process · both · exam high
+  - The TCA cycle starts with the condensation of acetyl group with oxaloacetic acid (OAA) and water to yield citric acid (Figure 12.3). The reaction is catalysed by the enzyme citrate synthase and a molecule of CoA is released.
+    - how: How does the TCA cycle begin? → The acetyl group condenses with oxaloacetic acid and water to yield citric acid. Citrate synthase catalyses the reaction and CoA is released.
+    - when: When is CoA released? → During the initial citrate-forming reaction, after acetyl CoA has supplied its acetyl group.
+      - how: How can the first reaction be checked by counting carbons? → The two-carbon acetyl group combines with four-carbon OAA to form six-carbon citrate; this first combination does not release CO₂. _(outside the book)_
+      - why: Why does the book say acetyl group rather than the whole CoA enters citrate? → CoA is the carrier. Its acetyl group is transferred into the product and the carrier is released for reuse. _(outside the book)_
+  - **khola (unpack):**
+    - oxaloacetic acid (OAA) yaani चार-carbon वाला substance जो acetyl group को स्वीकार करता है · image: चार बिंदुओं की लड़ी में दो बिंदु और जुड़ना
+    - condensation yaani यहाँ दो हिस्सों का जुड़कर बड़ा product बनाना · image: दो छोटे building blocks जोड़ना
+    - citrate synthase yaani citrate बनने की reaction चलाने वाला enzyme · image: दो हिस्सों को जोड़ने वाला worker
+    - citric acid yaani इस शुरुआत में बनने वाला छह-carbon वाला substance · image: चार और दो बिंदु मिलकर छह की लड़ी
+    - kyon: The acetyl group needs an acceptor to enter the cyclic sequence. _[standard]_ → It joins OAA with water to form citric acid. _[book]_ → CoA is released while the carbon group proceeds in the pathway. _[book]_
+    - example / jagah: Mitochondrial matrix → first TCA reaction.
+    - aage: Produces citrate for isomerisation to isocitrate.
+    - screen par: join two carbon markers to four and detach CoA
+    - is level ke liye: Water participates here; do not assume the term condensation means water must be released in this particular reaction.
+  - prerequisites: acetyl CoA carries a two-carbon group; enzyme catalysis; mitochondrial matrix
+- **p006-i14** · paragraph · process · both · exam high
+  - Citrate is then isomerised to isocitrate. It is followed by two successive steps of decarboxylation, leading to the formation of α-ketoglutaric acid
+    - how: How does the sequence proceed after citrate formation? → Citrate is isomerised to isocitrate, after which the text introduces two successive decarboxylation steps and begins naming their products with α-ketoglutaric acid. The sentence continues on the next page.
+    - when: When does isomerisation occur relative to decarboxylation? → Isomerisation of citrate to isocitrate comes before the stated decarboxylation sequence.
+      - difference: How does isomerisation differ from decarboxylation? → Isomerisation rearranges a molecule without changing its carbon count; decarboxylation removes carbon as CO₂. _(outside the book)_
+      - how: How should α-ketoglutaric acid be placed without misreading the page break? → Six-carbon isocitrate undergoes the first oxidative decarboxylation to five-carbon α-ketoglutaric acid. The second decarboxylation is a later step, so α-ketoglutaric acid is not the product after both carbon losses. _(outside the book)_
+  - **khola (unpack):**
+    - isomerised yaani atoms की गिनती वही रखकर अंदर की व्यवस्था बदलना · image: उन्हीं blocks को नए ढंग से लगाना
+    - isocitrate yaani citrate की व्यवस्था बदलने से बना अगला substance · image: उतने ही छह blocks का अलग जोड़
+    - α-ketoglutaric acid yaani पहले decarboxylation के बाद बनने वाला पाँच-carbon substance; α को alpha पढ़ते हैं · image: छह-बिंदु वाली लड़ी से एक बिंदु अलग होकर पाँच बचना
+    - kyon: Citrate must be rearranged before the subsequent oxidation sequence. _[standard]_ → It becomes isocitrate before successive decarboxylations. _[book]_ → Carbon loss must be tracked separately from rearrangement. _[standard]_
+    - example / jagah: Early TCA reactions in the mitochondrial matrix.
+    - aage: Continues into the next page's account of the decarboxylation sequence.
+    - screen par: rearrange six markers then release one as CO₂
+    - is level ke liye: The final printed sentence is incomplete; do not teach α-ketoglutaric acid as the end product of both decarboxylations.
+  - prerequisites: citrate formation; carbon counting; decarboxylation
+
+## Page 7 · passed after 1 round(s)
+
+Succinyl-CoA oxidation regenerates OAA; the TCA cycle produces GTP, three NADH and one FADH₂ per turn. Continued operation requires OAA and oxidised coenzymes. The summary equation includes pyruvate oxidation. ETS then oxidises reduced coenzymes, passes electrons to O₂ to form water, and occurs in the inner mitochondrial membrane.
+
+- **p007-i1** · paragraph · process · both · exam high
+  - and then succinyl-CoA. In the remaining steps of citric acid cycle, succinyl-CoA is oxidised to OAA allowing the cycle to continue.
+    - how: How does the pathway become a cycle rather than stop? → The remaining reactions convert succinyl-CoA to OAA, returning the molecule needed for continued cycling.
+    - when: When is OAA restored? → It is restored during the remaining steps after succinyl-CoA formation.
+      - why: Why does restoring OAA matter? → OAA accepts the next acetyl group; regeneration lets a small pool participate repeatedly rather than being consumed once. _(outside the book)_
+  - **khola (unpack):**
+    - OAA yaani oxaloacetic acid का छोटा नाम; cycle में दोबारा मिलने वाला 4-carbon molecule · image: हर चक्कर के बाद फिर शुरुआती मोड़ पर पहुँचना
+    - kyon: Another acetyl group needs an acceptor. _[standard]_ → The later cycle reactions regenerate OAA. _[book]_
+    - example / jagah: Mitochondrial matrix.
+    - aage: The next turn can begin.
+    - screen par: close the loop
+    - is level ke liye: Distinguish regeneration from net synthesis.
+  - prerequisites: acetyl-CoA entry into the TCA cycle; oxidation
+- **p007-i2** · paragraph · process · both · exam high
+  - During the conversion of succinyl-CoA to succinic acid a molecule of GTP is synthesised. This is a substrate level phosphorylation. In a coupled reaction GTP is converted to GDP with the simultaneous synthesis of ATP from ADP.
+    - when: At which conversion is GTP formed? → The succinyl-CoA-to-succinic-acid conversion produces one GTP.
+    - how: How does this yield ATP? → GTP conversion to GDP is coupled to ADP conversion to ATP.
+      - why: Why is this substrate level phosphorylation rather than oxidative phosphorylation? → Phosphorylation is directly coupled to a substrate reaction, not driven by the respiratory proton gradient and ATP synthase. _(outside the book)_
+  - **khola (unpack):**
+    - substrate level phosphorylation yaani किसी substrate की reaction से सीधे जुड़कर phosphate लगना · image: एक हाथ से दूसरे हाथ में सीधे सिक्का देना
+    - GTP yaani guanosine triphosphate; तीन phosphate वाला energy-transfer molecule · image: भरी हुई छोटी battery
+    - GDP yaani guanosine diphosphate; दो phosphate वाला रूप · image: एक charge दे चुकी battery
+    - kyon: Energy from the substrate conversion can be conserved. _[standard]_ → GTP is formed during succinyl-CoA conversion. _[book]_ → Coupled conversion of GTP to GDP produces ATP from ADP. _[book]_
+    - example / jagah: Succinyl-CoA → succinic acid in the TCA cycle.
+    - aage: One ATP equivalent is captured directly per turn.
+    - screen par: transfer phosphate
+    - is level ke liye: Do not add GTP and its equivalent ATP as separate yields.
+  - prerequisites: ATP and ADP; phosphate transfer; succinyl-CoA
+- **p007-i3** · paragraph · process · both · exam high
+  - Also there are three points in the cycle where NAD⁺ is reduced to NADH + H⁺ and one point where FAD⁺ is reduced to FADH₂.
+    - when: When are reduced coenzymes formed within one turn? → NAD⁺ is reduced at three points and the printed FAD⁺ at one point.
+    - how: How does reduction conserve energy? → Electron carriers accept electrons during substrate oxidation and can subsequently donate them to the respiratory chain. _(outside the book)_
+      - what: How should the FAD notation be understood? → Standard biochemical notation uses FAD for the oxidised carrier and FADH₂ for its reduced form; the page prints FAD⁺. _(outside the book)_
+  - **khola (unpack):**
+    - NAD⁺ yaani nicotinamide adenine dinucleotide का electrons लेने वाला रूप · image: सामान लेने को तैयार खाली थैला
+    - NADH + H⁺ yaani NAD⁺ के reduced होने पर दिखाया गया रूप और साथ का proton · image: सामान भरकर आगे जाने वाला थैला
+    - FADH₂ yaani flavin adenine dinucleotide का reduced रूप · image: दूसरी तरह का भरा carrier
+    - kyon: Oxidation releases electrons that need carriers. _[standard]_ → Three NAD reductions and one FAD reduction occur per cycle. _[book]_ → Their stored energy is used through ETS. _[book]_
+    - example / jagah: TCA cycle.
+    - aage: Most captured energy still resides in reduced coenzymes.
+    - screen par: load carriers
+    - is level ke liye: Keep counts per acetyl-CoA separate from counts per pyruvate.
+  - prerequisites: oxidation and reduction; electron carriers
+- **p007-i4** · paragraph · cause_effect · both · exam high
+  - The continued oxidation of acetyl CoA via the TCA cycle requires the continued replenishment of oxaloacetic acid, the first member of the cycle. In addition it also requires regeneration of NAD⁺ and FAD⁺ from NADH and FADH₂ respectively. The summary equation for this phase of respiration may be written as follows:
+    - why: Why must OAA and oxidised carriers remain available? → Continued acetyl-CoA oxidation requires replenishment of OAA and regeneration of NAD⁺ and FAD⁺.
+    - how: How does regeneration of carriers sustain oxidation? → After accepting electrons, carriers must be oxidised again so they can accept electrons in subsequent reactions. _(outside the book)_
+      - consequence: What if reduced carriers are not reoxidised? → The supply of electron acceptors declines and carrier-dependent oxidation slows. _(outside the book)_
+  - **khola (unpack):**
+    - regeneration yaani काम के बाद molecule को फिर इस्तेमाल लायक रूप में लाना · image: डिलीवरी के बाद खाली थैला फिर दुकान पर लौटना
+    - kyon: A continuing cycle needs its acceptor and electron carriers available again. _[standard]_ → OAA must be replenished and reduced carriers reoxidised. _[book]_ → ETS supplies the route for carrier oxidation. _[book]_
+    - example / jagah: OAA in the matrix and the respiratory electron transport system.
+    - aage: TCA and ETS are functionally linked.
+    - screen par: recycle
+    - is level ke liye: OAA recycling and coenzyme reoxidation are different requirements.
+  - prerequisites: OAA regeneration; reduced and oxidised coenzymes
+- **p007-i5** · diagram · figure · image · exam high
+  - Pyruvate (3C) enters a link reaction: CoA enters, NAD⁺ becomes NADH+H⁺, and CO₂ leaves, giving acetyl coenzyme A (2C). Its acetyl group joins oxaloacetic acid (4C) to form citric acid (6C). Clockwise flow proceeds to α-ketoglutaric acid (5C), succinic acid (4C), malic acid (4C), and oxaloacetic acid (4C). Citric acid-to-α-ketoglutaric acid and α-ketoglutaric-acid-to-succinic-acid sectors each show CO₂ release and NAD⁺ reduction; the latter also shows GDP → GTP. Succinic-acid-to-malic-acid sector shows FAD⁺ → FADH₂; malic acid-to-OAA shows NAD⁺ → NADH+H⁺. Dashed stretches abbreviate intervening reactions.
+    - what: What two connected processes are pictured? → The diagram shows pyruvate conversion to acetyl coenzyme A above the citric acid cycle.
+    - which: Which outputs belong inside the cycle? → The cycle shows two CO₂ releases, three NADH+H⁺ formations, one FADH₂ formation and one GTP formation.
+      - how: How should the abbreviated arrows be read? → They show the overall direction between named intermediates, not necessarily single reactions; succinyl-CoA mentioned in the prose is omitted from the drawing. _(outside the book)_
+  - **khola (unpack):**
+    - C yaani molecule में carbon atoms की गिनती · image: मोतियों की माला में मोती गिनना
+    - kyon: Separate the entry reaction from the cycle to avoid double counting. _[standard]_ → Pyruvate loses one CO₂ before entry and the cycle releases two more. _[book]_ → OAA returns while reduced carriers leave with captured energy. _[book]_
+    - example / jagah: Figure 12.3.
+    - aage: The diagram explains the summary equation's larger totals.
+    - screen par: trace clockwise
+    - is level ke liye: Do not assume dashed sectors represent single enzyme reactions.
+  - prerequisites: carbon atoms in molecules; electron carriers; cyclic pathways
+- **p007-i6** · diagram_label · figure · both · exam high
+  - Pyruvate (3C): starting molecule above the link-reaction arrow.
+    - what: What enters the pictured pathway? → A three-carbon pyruvate enters above acetyl coenzyme A.
+    - which: Which product has fewer carbons? → Acetyl coenzyme A is marked 2C.
+      - how: How is the carbon difference accounted for? → The entry arrow shows one carbon leaving as CO₂.
+  - **khola (unpack):**
+    - Pyruvate yaani glycolysis से मिलने वाला 3-carbon molecule · image: तीन मोतियों की छोटी माला
+    - example / jagah: Link reaction.
+    - aage: One carbon is removed before cycle entry.
+    - screen par: remove one carbon
+  - prerequisites: glycolysis produces pyruvate
+- **p007-i7** · diagram_label · figure · both · exam medium
+  - CoA: enters the pyruvate-to-acetyl coenzyme A reaction.
+    - what: What does CoA denote? → CoA denotes coenzyme A. _(outside the book)_
+    - which: Which reaction receives CoA? → The arrow places CoA at pyruvate conversion to acetyl coenzyme A.
+      - how: How does CoA participate? → It carries the acetyl group in acetyl-CoA. _(outside the book)_
+  - **khola (unpack):**
+    - CoA yaani acetyl group पकड़कर ले जाने वाला coenzyme A · image: सामान पकड़ने वाला हैंडल
+    - example / jagah: Link reaction.
+    - aage: Acetyl-CoA is formed.
+    - screen par: attach
+  - prerequisites: acetyl groups
+- **p007-i8** · diagram_label · figure · both · exam high
+  - NAD⁺: oxidised carrier entering the link reaction.
+    - what: What is the entering carrier? → NAD⁺ is shown entering the link reaction.
+    - which: Which output is paired with it? → The outgoing carrier is NADH+H⁺.
+      - how: How does this carrier change? → It accepts electrons during pyruvate oxidation. _(outside the book)_
+  - **khola (unpack):**
+    - example / jagah: Pyruvate oxidation.
+    - aage: One extra reduced carrier is formed before TCA.
+    - screen par: accept electrons
+  - prerequisites: redox carriers
+- **p007-i9** · diagram_label · figure · both · exam high
+  - NADH+H⁺: reduced-carrier output of pyruvate oxidation.
+    - what: What carrier product leaves this reaction? → NADH+H⁺ leaves the pyruvate oxidation step.
+    - which: Which later system uses this stored energy? → The electron transport system oxidises reduced carriers.
+      - how: How does it link oxidation to later energy release? → It transports electrons acquired in the earlier reaction to the respiratory chain. _(outside the book)_
+  - **khola (unpack):**
+    - example / jagah: Link reaction.
+    - aage: Part of the four NADH per pyruvate total.
+    - screen par: carry away
+  - prerequisites: NAD⁺ reduction
+- **p007-i10** · diagram_label · figure · both · exam high
+  - CO₂: carbon dioxide released during pyruvate conversion to acetyl coenzyme A.
+    - what: What leaves at this branch? → Carbon dioxide leaves before acetyl-CoA enters the cycle.
+    - which: Which carbon-count change accompanies it? → The diagram changes from 3C pyruvate to a 2C acetyl group.
+      - how: How is this CO₂ different from cycle CO₂? → It is released in the preceding link reaction, so it is additional to the two cycle releases.
+  - **khola (unpack):**
+    - CO₂ yaani एक carbon और दो oxygen atoms वाला carbon dioxide · image: साँस में बाहर निकलने वाली gas का एक हिस्सा
+    - example / jagah: Link reaction.
+    - aage: Only a two-carbon acetyl group enters TCA.
+    - screen par: branch off
+  - prerequisites: carbon accounting
+- **p007-i11** · diagram_label · figure · both · exam high
+  - Acetyl coenzyme A (2C): entry molecule whose acetyl group joins oxaloacetic acid.
+    - what: What enters the cycle from above? → Acetyl coenzyme A supplies the two-carbon entry group.
+    - which: Which molecule joins it? → The entry joins the OAA-to-citric-acid sector.
+      - why: Why is 2C not the carbon count of the entire coenzyme complex? → It counts the acetyl group delivered to the cycle, not the carbon atoms of CoA. _(outside the book)_
+  - **khola (unpack):**
+    - Acetyl coenzyme A yaani CoA पर लगा दो-carbon acetyl group · image: हैंडल से पकड़ा दो मोतियों का टुकड़ा
+    - example / jagah: TCA entry.
+    - aage: Citric acid forms.
+    - screen par: join
+    - is level ke liye: 2C refers to the acetyl group.
+  - prerequisites: CoA carries acetyl groups
+- **p007-i12** · diagram_label · figure · both · exam high
+  - Oxaloacetic acid (4C): regenerated four-carbon acceptor at cycle entry.
+    - what: What does OAA contribute? → It is the four-carbon molecule at the junction receiving the acetyl group.
+    - which: Which preceding intermediate leads back to it? → Malic acid leads to oxaloacetic acid.
+      - why: Why does this label mark closure of the cycle? → The original acceptor is restored and can receive another acetyl group. _(outside the book)_
+  - **khola (unpack):**
+    - example / jagah: TCA entry and return junction.
+    - aage: The acceptor is reused.
+    - screen par: return
+  - prerequisites: cyclic regeneration
+- **p007-i13** · diagram_label · figure · both · exam high
+  - Citric acid (6C): six-carbon intermediate formed at entry.
+    - what: What is the first six-carbon intermediate shown? → Citric acid is the 6C compound after entry.
+    - which: Which two carbon groups produce its count? → The figure joins 2C acetyl entry with 4C OAA.
+      - how: How does its count change in the next named product? → CO₂ release accompanies progression to 5C α-ketoglutaric acid.
+  - **khola (unpack):**
+    - Citric acid yaani cycle में acetyl group और OAA के मिलने से बना 6-carbon molecule · image: दो और चार मोती जोड़कर छह बनाना
+    - example / jagah: Beginning of the TCA turn.
+    - aage: Subsequent carbon loss begins from the 6C stage.
+    - screen par: combine
+  - prerequisites: acetyl group and OAA
+- **p007-i14** · diagram_label · figure · both · exam high
+  - CO₂: release in the citric-acid-to-α-ketoglutaric-acid sector.
+    - what: What leaves this sector? → A CO₂ molecule is shown leaving.
+    - which: Which carbon counts bracket this release? → The named compounds change from 6C to 5C.
+      - how: How does CO₂ explain the difference? → One carbon exits in carbon dioxide, lowering the intermediate's count by one. _(outside the book)_
+  - **khola (unpack):**
+    - example / jagah: 6C-to-5C sector.
+    - aage: A five-carbon intermediate remains.
+    - screen par: release
+  - prerequisites: CO₂ contains one carbon
+- **p007-i15** · diagram_label · figure · both · exam high
+  - NAD⁺: carrier input in the citric-acid-to-α-ketoglutaric-acid sector.
+    - what: What carrier enters here? → NAD⁺ enters the upper-right redox branch.
+    - which: Which output is paired with it? → NADH+H⁺ appears at the output.
+      - how: How does this support substrate oxidation? → NAD⁺ provides an acceptor for electrons removed during oxidation. _(outside the book)_
+  - **khola (unpack):**
+    - example / jagah: Upper-right TCA sector.
+    - aage: A reduced carrier forms.
+    - screen par: receive electrons
+  - prerequisites: NAD⁺ reduction
+- **p007-i16** · diagram_label · figure · both · exam high
+  - NADH+H⁺: reduced-carrier output in the citric-acid-to-α-ketoglutaric-acid sector.
+    - what: What is captured here? → A reduced NAD carrier is formed alongside the first cycle CO₂ release shown.
+    - which: Which input gives this product? → The paired input is NAD⁺.
+      - how: How is its energy later used? → ETS oxidises the reduced carrier and transfers its electrons onward.
+  - **khola (unpack):**
+    - example / jagah: 6C-to-5C sector.
+    - aage: Energy is retained for ETS.
+    - screen par: load
+  - prerequisites: redox carriers
+- **p007-i17** · diagram_label · figure · both · exam high
+  - α-ketoglutaric acid (5C): five-carbon intermediate between citric acid and the succinic acid sector.
+    - what: What is the 5C intermediate? → It is α-ketoglutaric acid.
+    - which: Which named compound precedes it? → Citric acid precedes it in the clockwise flow.
+      - how: How does the pathway next reach a 4C compound? → The following sector shows another CO₂ release before succinic acid.
+  - **khola (unpack):**
+    - α-ketoglutaric acid yaani पहला CO₂ निकलने के बाद आने वाला 5-carbon intermediate · image: छह मोतियों में से एक हटाकर पाँच बचना
+    - example / jagah: Middle of the carbon-loss sequence.
+    - aage: A further decarboxylation leads towards 4C intermediates.
+    - screen par: count five
+    - is level ke liye: α is read alpha.
+  - prerequisites: carbon accounting
+- **p007-i18** · diagram_label · figure · both · exam high
+  - CO₂: release in the α-ketoglutaric-acid-to-succinic-acid sector.
+    - what: What leaves the 5C-to-4C sector? → The figure shows CO₂ leaving.
+    - which: Which release is this within the cycle? → It is the second cycle CO₂ release shown.
+      - how: How does this affect the carbon count? → Loss of one carbon changes the pathway from a five-carbon to a four-carbon intermediate. _(outside the book)_
+  - **khola (unpack):**
+    - example / jagah: 5C-to-4C sector.
+    - aage: The remaining named intermediates are 4C.
+    - screen par: subtract one
+  - prerequisites: one carbon in CO₂
+- **p007-i19** · diagram_label · figure · both · exam high
+  - NAD⁺: input to the redox branch after α-ketoglutaric acid.
+    - what: What carrier enters this branch? → NAD⁺ enters the branch below α-ketoglutaric acid.
+    - which: Which output matches it? → NADH+H⁺ is shown leaving.
+      - how: How does it act as an acceptor? → Its reduction allows electrons removed from the substrate to be captured. _(outside the book)_
+  - **khola (unpack):**
+    - example / jagah: α-Ketoglutaric acid oxidation sector.
+    - aage: Another NADH is formed.
+    - screen par: accept
+  - prerequisites: electron acceptance
+- **p007-i20** · diagram_label · figure · both · exam high
+  - NADH+H⁺: reduced output of the redox branch after α-ketoglutaric acid.
+    - what: What leaves this redox branch? → A reduced NAD carrier leaves alongside the lower CO₂-release sector.
+    - which: Which precursor carrier is shown? → NAD⁺ is the input.
+      - how: How is it recycled? → ETS oxidises reduced NAD carriers, making the oxidised form available again.
+  - **khola (unpack):**
+    - example / jagah: Lower-right TCA sector.
+    - aage: More energy reaches ETS in carrier form.
+    - screen par: carry
+  - prerequisites: carrier regeneration
+- **p007-i21** · diagram_label · figure · both · exam high
+  - GDP: input to the GDP → GTP branch near succinic acid.
+    - what: What nucleotide enters this branch? → GDP is shown as the input.
+    - which: Which product forms? → The arrow leads to GTP.
+      - how: How does GDP differ from GTP? → GDP has two phosphate groups, while GTP has three. _(outside the book)_
+  - **khola (unpack):**
+    - example / jagah: Succinyl-CoA-to-succinate reaction described in the prose.
+    - aage: Direct energy conservation as GTP.
+    - screen par: add phosphate
+  - prerequisites: phosphorylation
+- **p007-i22** · diagram_label · figure · both · exam high
+  - GTP: product of the GDP → GTP branch.
+    - what: What energy-rich nucleotide is highlighted? → GTP is highlighted in green.
+    - which: Which ATP-forming route does it represent? → The prose identifies this formation as substrate level phosphorylation.
+      - how: How is GTP linked to ATP? → GTP conversion to GDP is coupled to ATP synthesis from ADP.
+  - **khola (unpack):**
+    - example / jagah: TCA substrate-level phosphorylation.
+    - aage: Explains the cycle's small direct ATP yield.
+    - screen par: highlight energy transfer
+  - prerequisites: GTP and GDP
+- **p007-i23** · diagram_label · figure · both · exam high
+  - Succinic acid (4C): four-carbon intermediate at the bottom of the cycle.
+    - what: What compound lies at the bottom? → Succinic acid is labelled 4C.
+    - which: Which carrier reduction follows this sector? → The route towards malic acid shows FAD⁺ reduction to FADH₂.
+      - how: How does the prose connect its formation to GTP? → GTP is synthesised as succinyl-CoA is converted to succinic acid.
+  - **khola (unpack):**
+    - Succinic acid yaani succinyl-CoA के बाद बनने वाला 4-carbon molecule; succinate भी कहते हैं · image: चार मोतियों की बची माला
+    - example / jagah: Bottom of Figure 12.3.
+    - aage: Further oxidation proceeds without the shown carbon count decreasing.
+    - screen par: continue clockwise
+  - prerequisites: succinyl-CoA
+- **p007-i24** · diagram_label · figure · both · exam high
+  - FAD⁺: printed oxidised-carrier input in the succinic-acid-to-malic-acid sector; standard notation is FAD.
+    - what: What carrier is printed here? → The figure prints FAD⁺ at the input.
+    - which: Which reduced product follows? → FADH₂ is the labelled output.
+      - how: How should the notation be learned? → Use FAD/FADH₂ as the conventional oxidised/reduced pair while recognising the page's FAD⁺ printing. _(outside the book)_
+  - **khola (unpack):**
+    - FAD yaani flavin adenine dinucleotide; electrons लेने वाला दूसरा carrier · image: अलग आकार का खाली थैला
+    - example / jagah: Succinate oxidation sector.
+    - aage: FADH₂ is produced.
+    - screen par: receive
+    - is level ke liye: Standard notation omits the plus on FAD.
+  - prerequisites: oxidised and reduced carriers
+- **p007-i25** · diagram_label · figure · both · exam high
+  - FADH₂: reduced-carrier output between succinic acid and malic acid.
+    - what: What reduced carrier is formed here? → FADH₂ is formed at the lower-left redox branch.
+    - which: Which cycle carrier product appears once rather than three times? → FADH₂ appears once per turn, whereas NADH forms at three points.
+      - how: How is its energy subsequently used? → ETS oxidises it as part of releasing and utilising reduced-carrier energy.
+  - **khola (unpack):**
+    - example / jagah: Lower-left TCA sector.
+    - aage: Energy is carried towards ETS.
+    - screen par: load carrier
+  - prerequisites: FAD reduction
+- **p007-i26** · diagram_label · figure · both · exam high
+  - Malic acid (4C): four-carbon intermediate leading back to oxaloacetic acid.
+    - what: What is the left-side 4C compound? → Malic acid is labelled on the returning side.
+    - which: Which compound follows it? → Oxaloacetic acid follows malic acid.
+      - how: How is this conversion linked to a carrier? → The final branch pairs NAD⁺ input with NADH+H⁺ output.
+  - **khola (unpack):**
+    - Malic acid yaani OAA बनने से पहले का 4-carbon molecule; malate भी कहते हैं · image: शुरुआती मोड़ से ठीक पहले का पड़ाव
+    - example / jagah: Returning side of TCA.
+    - aage: OAA is regenerated without carbon loss in this step.
+    - screen par: return to start
+  - prerequisites: OAA regeneration
+- **p007-i27** · diagram_label · figure · both · exam high
+  - NAD⁺: carrier entering the malic-acid-to-oxaloacetic-acid redox branch.
+    - what: What accepts electrons in the return sector? → NAD⁺ is the input carrier shown.
+    - which: Which conversion is beside it? → The branch lies between malic acid and OAA.
+      - how: How does its change indicate oxidation of the substrate? → Reduction of NAD⁺ captures electrons removed from malate as OAA forms. _(outside the book)_
+  - **khola (unpack):**
+    - example / jagah: Malate-to-OAA reaction.
+    - aage: The last cycle NADH forms.
+    - screen par: accept electrons
+  - prerequisites: coupled oxidation and reduction
+- **p007-i28** · diagram_label · figure · both · exam high
+  - NADH+H⁺: reduced-carrier output accompanying malic acid conversion to OAA.
+    - what: What leaves the final redox branch? → NADH+H⁺ is formed as the loop returns to OAA.
+    - which: Which total does it complete? → It completes the three NADH-forming points within the cycle.
+      - how: How is this carrier reused? → Oxidation through ETS restores the oxidised carrier for further reactions.
+  - **khola (unpack):**
+    - example / jagah: Final TCA redox sector.
+    - aage: Regeneration of OAA also captures energy.
+    - screen par: complete count
+  - prerequisites: carrier recycling
+- **p007-i29** · diagram_label · figure · both · exam medium
+  - CITRIC ACID CYCLE
+    - what: What does the central label name? → It names the cyclic pathway surrounding it.
+    - which: Which other name appears in the prose? → The prose also calls it the TCA cycle.
+      - why: Why is it called a cycle? → Its return reactions regenerate OAA, permitting another turn.
+  - **khola (unpack):**
+    - TCA cycle yaani tricarboxylic acid cycle; यही citric acid cycle का दूसरा नाम है · image: एक ही गोल रास्ते के दो नाम
+    - example / jagah: Mitochondrial matrix.
+    - aage: Recognise equivalent pathway names.
+    - screen par: encircle
+    - is level ke liye: Also known as the Krebs cycle in standard terminology.
+  - prerequisites: OAA regeneration
+- **p007-i30** · caption · none · both
+  - Figure 12.3 The Citric acid cycle
+- **p007-i31** · equation · facts_numbers · both · exam high
+  - Pyruvic acid + 4NAD⁺ + FAD⁺ + 2H₂O + ADP + Pi —Mitochondrial Matrix→ 3CO₂ + 4NADH + 4H⁺ + FADH₂ + ATP
+    - what: What quantities does this equation summarise? → For one pyruvic acid it shows four NAD⁺, one printed FAD⁺, two waters, ADP and Pi on the left; three CO₂, four NADH, four H⁺, one FADH₂ and one ATP on the right, in the mitochondrial matrix.
+    - evidence: What shows that the entry reaction is included? → The diagram shows one CO₂ and one NADH before entry, followed by two CO₂ and three NADH within the cycle; together these match the boxed totals.
+      - how: How should the symbols and coefficients be read? → Coefficients are relative molecule counts, or molar ratios, not concentrations. H₂O is water; CO₂ carbon dioxide; H⁺ a proton; Pi inorganic phosphate; ADP adenosine diphosphate; ATP adenosine triphosphate. NAD⁺/NADH and FAD/FADH₂ are oxidised/reduced carrier pairs. Plus signs separate participants and the arrow gives net direction; the words above it name the location. _(outside the book)_
+      - why: Why must this not be memorised as the yield of one TCA turn alone? → It starts from pyruvic acid, not acetyl-CoA; including its prior oxidation adds one NADH and one CO₂. _(outside the book)_
+  - **khola (unpack):**
+    - Pi yaani अलग उपलब्ध inorganic phosphate, जो ADP पर लग सकता है · image: खाली जगह पर लगने वाला एक टुकड़ा
+    - Mitochondrial Matrix yaani mitochondrion की inner membrane के अंदर का हिस्सा · image: भीतरी दीवार से घिरा कमरा
+    - ATP yaani adenosine triphosphate; काम में energy देने वाला molecule · image: काम चलाने वाली छोटी battery
+    - ADP yaani adenosine diphosphate; phosphate जुड़ने पर ATP बन सकता है · image: फिर भरने के लिए तैयार battery
+    - H⁺ yaani positive charge वाला proton; ऊपर का plus charge बताता है · image: positive निशान लगा छोटा कण
+    - kyon: The yield depends on where accounting begins. _[standard]_ → Starting at pyruvate includes the link reaction and one cycle turn. _[standard]_ → Their outputs total four NADH and three CO₂. _[book]_
+    - example / jagah: Mitochondrial matrix.
+    - aage: Provides the correct basis for doubling to one glucose.
+    - screen par: add entry and cycle totals
+    - is level ke liye: The yellow box is an equation, not a table; retain printed FAD⁺ notation.
+  - prerequisites: link reaction; one TCA turn; chemical equation coefficients
+- **p007-i32** · paragraph · facts_numbers · both · exam high
+  - We have till now seen that glucose has been broken down to release CO₂ and eight molecules of NADH + H⁺ and two of FADH₂ have been synthesised besides just two molecules of ATP in TCA cycle.
+    - what: What totals are stated here? → The recap states eight NADH+H⁺, two FADH₂ and two ATP in the TCA accounting for glucose.
+    - evidence: How do these numbers connect to the preceding equation? → Doubling its four NADH, one FADH₂ and one ATP gives the recap's eight, two and two.
+      - why: Why is the NADH total not six? → The eight includes two NADH from oxidation of two pyruvates to acetyl-CoA plus six from two TCA turns; glycolytic NADH is not included in this eight. _(outside the book)_
+      - how: How does one glucose lead to these doubled totals? → Glycolysis yields two pyruvates per glucose, giving two link reactions and two TCA turns. _(outside the book)_
+  - **khola (unpack):**
+    - kyon: One glucose supplies two pyruvates. _[standard]_ → Double the boxed per-pyruvate outputs. _[standard]_ → The resulting small direct ATP yield leaves an energy-use puzzle. _[book]_
+    - example / jagah: Accounting for one glucose.
+    - aage: Sets up the need for ETS and oxidative phosphorylation.
+    - screen par: double
+    - is level ke liye: Keep glycolysis, link reaction and TCA columns separate when counting NADH.
+  - prerequisites: two pyruvates per glucose; per-pyruvate yield
+- **p007-i33** · question · none · both · exam high
+  - You may be wondering why we have been discussing respiration at all – neither O₂ has come into the picture nor the promised large number of ATP has yet been synthesised. Also what is the role of the NADH + H⁺ and FADH₂ that is synthesised? Let us now understand the role of O₂ in respiration and how ATP is synthesised.
+    - why: Why has much ATP not yet appeared? → Much of the captured energy remains in NADH+H⁺ and FADH₂; the following steps release and utilise it.
+    - how: How does O₂ finally enter the explanation? → ETS passes electrons to O₂, resulting in water formation.
+      - why: Does no direct use of O₂ in TCA mean TCA can remain independent of oxygen? → No. In aerobic respiration oxygen permits electron transport and hence regeneration of oxidised carriers needed by earlier oxidation reactions. _(outside the book)_
+  - prerequisites: small direct TCA ATP yield; energy stored in reduced carriers
+- **p007-i34** · heading · none · both
+  - 12.4.2 Electron Transport System (ETS) and Oxidative Phosphorylation
+- **p007-i35** · paragraph · process · both · exam high
+  - The following steps in the respiratory process are to release and utilise the energy stored in NADH+H⁺ and FADH₂. This is accomplished when they are oxidised through the electron transport system and the electrons are passed on to O₂ resulting in the formation of H₂O.
+    - how: How is reduced-carrier energy made available? → NADH+H⁺ and FADH₂ are oxidised through ETS, and their electrons pass to O₂ to form water.
+    - when: When does water form in this sequence? → Water forms when electrons are finally passed to oxygen.
+      - why: Why distinguish electron transport from ATP formation? → Electron transport supplies energy for a proton gradient; ATP synthase uses that gradient to phosphorylate ADP. Electrons do not directly turn into ATP. _(outside the book)_
+      - what: What do O₂ and H₂O mean? → O₂ is molecular oxygen with two oxygen atoms; H₂O is water with two hydrogen atoms and one oxygen atom. _(outside the book)_
+  - **khola (unpack):**
+    - oxidised yaani electrons देकर वापस oxidised रूप में आना · image: भरा थैला सामान उतारकर खाली होना
+    - Oxidative Phosphorylation yaani carrier oxidation से मिली energy की मदद से ADP से ATP बनना · image: बहते पानी की energy से मशीन चलना
+    - kyon: The reduced carriers hold energy not yet utilised for the larger ATP yield. _[book]_ → ETS oxidises them and passes their electrons onward. _[book]_ → O₂ receives electrons and water forms. _[book]_
+    - example / jagah: Respiratory electron transport system.
+    - aage: Connects carbon oxidation, oxygen consumption and later ATP synthesis.
+    - screen par: pass electrons to oxygen
+    - is level ke liye: Name oxygen's acceptor role without treating TCA as a direct oxygen-consuming reaction.
+  - prerequisites: reduced coenzymes; oxidation releases electrons; ATP synthesis
+- **p007-i36** · definition · definition · both · exam high
+  - The metabolic pathway through which the electron passes from one carrier to another, is called the electron transport system (ETS) (Figure 12.4) and it is
+    - what: What is ETS? → It is the metabolic pathway that transfers electrons successively between carriers.
+    - evidence: What defining feature is given here? → The definition emphasises transfer from one carrier to another, not movement of a single carbon substrate around a cycle.
+      - why: Why use successive carriers? → Stepwise electron transfer permits controlled energy release that can be coupled to proton transport. _(outside the book)_
+  - **khola (unpack):**
+    - electron transport system yaani carriers की ऐसी कड़ी जिसमें electrons एक से अगले को दिए जाते हैं · image: लाइन में खड़े लोग एक बाल्टी आगे बढ़ाते हैं
+    - kyon: Electrons from reduced carriers need an onward route. _[standard]_ → ETS transfers them between successive carriers. _[book]_ → They ultimately reach O₂. _[book]_
+    - example / jagah: Inner mitochondrial membrane.
+    - aage: Provides the route joining carrier oxidation to oxygen reduction.
+    - screen par: relay
+    - is level ke liye: Electron transport chain is a standard alternative name.
+  - prerequisites: electron carriers; metabolic pathways
+- **p007-i37** · paragraph · structure · both · exam high
+  - present in the inner mitochondrial membrane. Electrons from NADH
+    - what: What is located in the inner membrane? → The electron transport system is located there.
+    - where: Where precisely is mitochondrial ETS? → It is in the inner mitochondrial membrane, not the matrix or outer membrane.
+      - why: Why does the membrane location matter? → A membrane can separate compartments, allowing respiratory energy to establish a proton gradient for ATP synthesis. _(outside the book)_
+  - **khola (unpack):**
+    - inner mitochondrial membrane yaani mitochondrion की अंदर वाली membrane, जो matrix को घेरती है · image: दो दीवारों वाले कमरे की अंदर की दीवार
+    - kyon: Energy coupling requires separated compartments. _[standard]_ → ETS is embedded in the inner mitochondrial membrane. _[book]_ → This arrangement supports a proton gradient. _[standard]_
+    - example / jagah: Zoom from a plant cell to a mitochondrion, then its inner membrane.
+    - aage: Prepares the spatial framework for oxidative phosphorylation.
+    - screen par: zoom and locate
+    - is level ke liye: The final NADH phrase is incomplete; no unseen continuation is inferred.
+  - prerequisites: mitochondrion has inner and outer membranes; matrix
+
+## Page 8 · passed after 1 round(s)
+
+NADH supplies electrons through complex I and FADH₂ through complex II to ubiquinone. Electrons proceed through complex III, mobile cytochrome c and complex IV to oxygen. Complexes I, III and IV establish a proton gradient used by F₀–F₁ ATP synthase. The text gives yields of 3 ATP per NADH and 2 per FADH₂ and distinguishes redox-driven oxidative phosphorylation from light-driven photophosphorylation.
+
+- **p008-i1** · paragraph · process · both · exam high
+  - produced in the mitochondrial matrix during citric acid cycle are oxidised by an NADH dehydrogenase (complex I), and electrons are then transferred to ubiquinone located within the inner membrane. Ubiquinone also receives reducing equivalents via FADH₂ (complex II) that is generated during oxidation of succinate in the citric acid cycle.
+    - how: How do the two electron-donor routes join the ETS? → NADH is oxidised through NADH dehydrogenase, complex I, and electrons reach ubiquinone. Reducing equivalents from FADH₂ enter through complex II and also reach ubiquinone.
+    - when: When is the succinate-linked donor generated? → It is generated during oxidation of succinate in the citric acid cycle.
+      - why: Why begin by recalling reduced coenzymes? → They carry electrons removed during fuel oxidation. Electron transport provides a route for transferring those electrons onward and regenerating oxidised carriers. _(outside the book)_
+    - where: Where are the donor source and common acceptor located? → The opening continuation identifies the mitochondrial matrix as the source during the citric acid cycle; ubiquinone lies within the inner membrane.
+  - **khola (unpack):**
+    - reducing equivalents yaani आगे दिए जा सकने वाले electrons की क्षमता · image: चार्ज हुई battery में देने लायक charge
+    - ubiquinone yaani inner membrane में electrons लेने और आगे पहुँचाने वाला carrier · image: दो रास्तों से सामान लेने वाला साझा delivery point
+    - kyon: Reduced coenzymes need to pass on the electrons collected during substrate oxidation. _[standard]_ → Complex I and complex II feed those electrons into the common ubiquinone route. _[book]_ → The common route connects both donors to downstream electron transport. _[book]_
+    - example / jagah: Plant cell → mitochondrion → matrix beside the inner membrane.
+    - aage: Different entry points explain why the donors do not support identical ATP yields.
+    - screen par: Merge two electron paths into ubiquinone.
+    - is level ke liye: Do not draw FADH₂ electrons passing through complex I.
+  - prerequisites: Oxidation as loss of electrons; NADH and FADH₂ as reduced coenzymes; Citric acid cycle; Mitochondrial matrix and inner membrane
+- **p008-i2** · paragraph · process · both · exam high
+  - The reduced ubiquinone (ubiquinol) is then oxidised with the transfer of electrons to cytochrome c via cytochrome bc₁ complex (complex III).
+    - how: How do electrons leave reduced ubiquinone? → Ubiquinol is oxidised, and its electrons are transferred through complex III, the cytochrome bc₁ complex, to cytochrome c.
+    - when: When does ubiquinol occur in this sequence? → It is the reduced form formed after ubiquinone receives reducing equivalents and before electrons pass to complex III.
+      - why: Why call this carrier oxidation? → Giving up electrons is oxidation; the receiving carrier is reduced. Thus successive oxidation–reduction events relay electrons along the chain. _(outside the book)_
+  - **khola (unpack):**
+    - ubiquinol yaani electrons लेने के बाद ubiquinone का reduced रूप · image: सामान से भरी delivery गाड़ी
+    - kyon: Electrons arriving at ubiquinone need a downstream route. _[book]_ → Ubiquinol gives them through complex III to cytochrome c. _[book]_
+    - example / jagah: Within and alongside the mitochondrial inner membrane.
+    - aage: Both entry routes now share the complex III → cytochrome c route.
+    - screen par: Hand electrons from UQH₂ through III to cytochrome c.
+    - is level ke liye: Distinguish the bc₁ complex from the separate mobile cytochrome c.
+  - prerequisites: Oxidation and reduction; Ubiquinone as common electron acceptor
+- **p008-i3** · paragraph · structure · both · exam high
+  - Cytochrome c is a small protein attached to the outer surface of the inner membrane and acts as a mobile carrier for transfer of electrons between complex III and IV.
+    - what: What is cytochrome c? → It is a small mobile protein electron carrier connecting complexes III and IV.
+    - where: Where is cytochrome c attached? → To the outer surface of the inner mitochondrial membrane, not to the outer mitochondrial membrane.
+      - how: How does its mobility help electron transfer? → It can accept electrons at complex III and deliver them to complex IV rather than forming a permanently fixed bridge. _(outside the book)_
+  - **khola (unpack):**
+    - mobile carrier yaani चलकर एक जगह से दूसरी जगह electrons पहुँचाने वाला · image: दो counters के बीच चलता courier
+    - kyon: Electrons must move from complex III to IV. _[book]_ → Mobile cytochrome c provides that transfer on the outer face of the inner membrane. _[book]_
+    - example / jagah: Mitochondrion → inner membrane → face toward inter-membrane space.
+    - aage: Spatial location explains why the diagram places cytochrome c outside the membrane band.
+    - screen par: Shuttle a small carrier between III and IV.
+    - is level ke liye: Do not confuse cytochrome c with cytochrome c oxidase.
+  - prerequisites: Two mitochondrial membranes; Complex III and complex IV
+- **p008-i4** · definition · definition · both · exam high
+  - Complex IV refers to cytochrome c oxidase complex containing cytochromes a and a₃, and two copper centres.
+    - what: What is complex IV? → It is the cytochrome c oxidase complex; the named components are cytochromes a and a₃ and two copper centres.
+    - evidence: Which components identify IV in the figure? → The red IV complex carries labels CuA, Cyt a, Cyt a₃ and CuB, matching the text's cytochromes and copper centres.
+      - how: How does IV fit the electron route? → The figure shows cytochrome c delivering electrons to IV and oxygen being converted to water at this terminal complex.
+  - **khola (unpack):**
+    - cytochrome c oxidase yaani cytochrome c से electrons लेकर आखिरी transfer कराने वाला complex · image: relay की आखिरी चौकी
+    - kyon: The carrier chain needs a terminal transfer to oxygen. _[book]_ → Complex IV provides the terminal machinery shown next to water formation. _[book]_
+    - example / jagah: Inner mitochondrial membrane at the oxygen-reduction end of ETS.
+    - aage: Connects the carrier sequence to oxygen's essential terminal role.
+    - screen par: Zoom into IV and highlight a, a₃ and two copper centres.
+    - is level ke liye: The enzyme name does not mean cytochrome c itself is complex IV.
+  - prerequisites: Cytochrome c; Electron carriers
+- **p008-i5** · paragraph · process · both · exam high
+  - When the electrons pass from one carrier to another via complex I to IV in the electron transport chain, they are coupled to ATP synthase (complex V) for the production of ATP from ADP and inorganic phosphate.
+    - how: How is carrier-to-carrier electron transport linked to ATP production? → The page couples electron transport through complexes I–IV to ATP synthase, complex V, which produces ATP from ADP and inorganic phosphate.
+    - when: When can the gradient drive ATP synthesis? → When electron transport has established an electrochemical proton gradient and protons return through ATP synthase. _(outside the book)_
+      - how: Does complex V receive the electrons as the next electron carrier? → No. Electron-transfer energy drives proton translocation, and proton return powers ATP synthase. The coupling is through the gradient, not direct electron transfer to ATP synthase. _(outside the book)_
+  - **khola (unpack):**
+    - coupled yaani एक काम से मिली energy को दूसरे काम से जोड़ना · image: बहता पानी turbine से जुड़कर काम करता है
+    - inorganic phosphate yaani ADP से जुड़कर ATP बनाने वाला अलग phosphate, Pᵢ · image: जुड़ने के लिए तैयार एक अलग टुकड़ा
+    - kyon: ATP formation requires an energy source. _[standard]_ → Electron-transfer energy builds a proton gradient across the inner membrane. _[standard]_ → Proton return through ATP synthase powers ATP formation from ADP and Pᵢ. _[standard]_
+    - example / jagah: Inner mitochondrial membrane with ATP synthase projecting toward matrix.
+    - aage: Provides the mechanism behind oxidative phosphorylation.
+    - screen par: Pump protons outward, then channel their return through ATP synthase.
+    - is level ke liye: The diagram shows pumping at I, III and IV, not at II.
+  - prerequisites: ADP and ATP; Inorganic phosphate; Proton gradient; Electron transport
+- **p008-i6** · paragraph · comparison · both · exam high
+  - The number of ATP molecules synthesised depends on the nature of the electron donor. Oxidation of one molecule of NADH gives rise to 3 molecules of ATP, while that of one molecule of FADH₂ produces 2 molecules of ATP.
+    - compare: Compare the ATP yields stated for the two donors. → The page assigns 3 ATP to oxidation of one NADH and 2 ATP to oxidation of one FADH₂.
+    - difference: What is the stated numerical difference? → On the page's accounting, one NADH yields one more ATP molecule than one FADH₂.
+      - why: Why does donor identity affect the yield? → FADH₂ electrons enter through complex II and bypass proton-pumping complex I, so they support less proton translocation than electrons entering through NADH. _(outside the book)_
+  - **khola (unpack):**
+    - electron donor yaani electrons देने वाला molecule · image: relay शुरू करने वाला खिलाड़ी
+    - kyon: Different donors enter the chain at different complexes. _[book]_ → FADH₂ bypasses the pumping contribution of I. _[standard]_ → The page therefore presents donor-dependent ATP yields, 3 versus 2. _[book]_
+    - example / jagah: Compare one NADH with one FADH₂ in the same mitochondrion.
+    - aage: Donor counts matter when using the book's respiratory ATP accounting.
+    - screen par: Trace two entry routes beside counters marked 3 ATP and 2 ATP.
+    - is level ke liye: Treat the numbers as the text's yield convention, not an invariant experimental measurement.
+  - prerequisites: Electron-entry points at I and II; Proton-gradient coupling
+- **p008-i7** · paragraph · cause_effect · both · exam high
+  - Although the aerobic process of respiration takes place only in the presence of oxygen, the role of oxygen is limited to the terminal stage of the process. Yet, the presence of oxygen is vital, since it drives the whole process by removing hydrogen from the system. Oxygen acts as the final hydrogen acceptor.
+    - why: Why is oxygen essential if its direct role comes only at the end? → The page says oxygen removes hydrogen from the system as the final hydrogen acceptor, thereby driving the whole process.
+    - how: How does the figure express the removal of hydrogen? → At complex IV, oxygen and protons are shown forming water alongside the terminal electron-transfer machinery.
+      - consequence: What happens to the chain if this terminal acceptance cannot occur? → Carriers upstream cannot continue being reoxidised normally, so sustained electron flow and the associated proton-gradient-driven ATP production are curtailed. _(outside the book)_
+      - how: How should 'final hydrogen acceptor' be understood at electron level? → Oxygen is reduced by accepting electrons and combining with protons to form water; electrons and protons need not travel together as intact hydrogen atoms through the chain. _(outside the book)_
+  - **khola (unpack):**
+    - final hydrogen acceptor yaani अंत में electrons और H⁺ लेकर पानी बनाने वाला oxygen · image: कतार के आखिरी सिरे पर सामान निकालने वाला निकास
+    - kyon: A continuing carrier chain needs an outlet for electrons. _[standard]_ → Oxygen provides terminal acceptance with water formation. _[book]_ → This terminal removal allows the overall process to continue. _[book]_
+    - example / jagah: Complex IV on the inner mitochondrial membrane.
+    - aage: Terminal does not mean optional; oxygen availability supports upstream electron flow.
+    - screen par: Remove electrons at the terminal sink, then freeze upstream flow when the sink is absent.
+    - is level ke liye: Do not claim molecular oxygen is directly consumed at every stage of respiration.
+  - prerequisites: Oxidised and reduced carriers; Complex IV; Water formation
+- **p008-i8** · diagram · figure · image · exam high
+  - Figure 12.4 shows ETS across the inner mitochondrial membrane: inter-membrane space at left, blue membrane centrally, matrix at right. NADH + H⁺ supplies 2e⁻ through FMN and Fe-S at complex I to UQ; succinate oxidation to fumarate supplies electrons through FAD and Fe-S at complex II to UQ. UQ/UQH₂ links these entries to complex III (Cyt b, Fe-S, Cyt C₁). Mobile Cyt c links III to IV, labelled CuA, Cyt a, Cyt a₃ and CuB. At IV, oxygen plus protons forms water. Red arrows show outward pumping of 4H⁺ at I, 4H⁺ at III and 2H⁺ at IV. A red return route passes through F₀ of ATP synthase, whose F₁ head lies on the matrix side and is associated with ADP + Pᵢ → ATP. The base marks an electrochemical gradient, with positive charges on the inter-membrane side.
+    - what: What overall mechanism does this figure connect? → It connects membrane electron-transfer pathways with proton pumping, an electrochemical gradient and ATP formation at ATP synthase.
+    - which: Which arrows must be distinguished? → Dotted electron routes connect carriers, while red proton arrows cross from matrix toward inter-membrane space at I, III and IV and return through ATP synthase.
+      - how: How should a student build the figure rather than memorise its layout? → First mark the two sides and membrane, then trace the two electron entries and common exit, then add outward proton pumping and the separate return through ATP synthase. _(outside the book)_
+  - **khola (unpack):**
+    - Electron Transport System (ETS) yaani एक carrier से अगले carrier तक electrons पहुँचाने की व्यवस्था · image: हाथों-हाथ बाल्टी आगे बढ़ाती कतार
+    - kyon: Reduced donors contain transferable electrons whose energy must be coupled to ATP formation. _[standard]_ → The carrier chain supports proton pumping across the inner membrane. _[book]_ → The gradient is linked to ATP synthase at the bottom of the figure. _[book]_
+    - example / jagah: A zoom into the inner mitochondrial membrane of a respiring plant cell.
+    - aage: Unifies carrier identities, compartment orientation and energy coupling.
+    - screen par: Build the membrane map, trace electrons, pump protons and show their return.
+    - is level ke liye: Avoid interpreting the drawing as an obligatory I → II → III → IV sequence.
+  - prerequisites: Mitochondrial compartments; Electrons and protons; ATP synthesis
+- **p008-i9** · diagram_label · structure · both · exam high
+  - Inter-membrane space: bracket over the compartment left of the inner membrane.
+    - what: What region is labelled inter-membrane space? → The compartment on the left side of the inner membrane in this drawing.
+    - where: Where is it in the mitochondrion? → Between the outer and inner mitochondrial membranes. _(outside the book)_
+      - how: How is it involved in the drawn proton circuit? → It receives the protons pumped outward at I, III and IV.
+  - **khola (unpack):**
+    - Inter-membrane space yaani दो mitochondrial membranes के बीच की जगह · image: दो दीवारों के बीच का खाली हिस्सा
+    - example / jagah: Left side of this figure.
+    - aage: Identifies the proton-receiving compartment.
+    - screen par: Shade the gap.
+  - prerequisites: Two mitochondrial membranes
+- **p008-i10** · diagram_label · structure · both · exam high
+  - Inner Mitochondrial membrane: bracket over the blue vertical band containing the complexes.
+    - what: What does the blue band represent? → The inner mitochondrial membrane containing the pictured electron-transfer complexes and ATP synthase.
+    - where: Where does it lie in this figure? → Between inter-membrane space on the left and matrix on the right.
+      - why: Why is a membrane needed for chemiosmotic coupling? → It separates two compartments so a proton electrochemical difference can be maintained rather than immediately dissipating. _(outside the book)_
+  - **khola (unpack):**
+    - Inner Mitochondrial membrane yaani mitochondrion की अंदर वाली membrane · image: पानी के दो हिस्से अलग करती दीवार
+    - example / jagah: Central blue strip.
+    - aage: Provides the barrier and platform for coupling.
+    - screen par: Outline the membrane.
+  - prerequisites: Membranes separate compartments
+- **p008-i11** · diagram_label · structure · image · exam high
+  - Matrix: bracket over the compartment to the right of the inner membrane.
+    - what: What does Matrix identify? → The compartment on the inner side of the inner mitochondrial membrane. _(outside the book)_
+    - where: Where is matrix in this orientation? → On the right, beside donor oxidation, water formation and the F₁ head.
+      - how: How does the matrix participate in the proton circuit? → The red arrows show pumping away from the matrix and proton return toward it through ATP synthase.
+  - **khola (unpack):**
+    - Matrix yaani inner membrane के अंदर का भरा हुआ हिस्सा · image: भीतरी कमरे का अंदरूनी भाग
+    - example / jagah: Right of the membrane.
+    - aage: Locates F₁ and the return side of proton movement.
+    - screen par: Tint the right compartment.
+  - prerequisites: Mitochondrial compartments
+- **p008-i12** · diagram_label · structure · both · exam high
+  - I; Complex I (NADH dehydrogenase): yellow membrane complex receiving electrons from NADH + H⁺.
+    - what: What does I name? → NADH dehydrogenase, the NADH-linked entry complex.
+    - where: Where is it shown? → At the top of the blue inner membrane band.
+      - how: How does its route connect onward? → Electrons pass through FMN and Fe-S to ubiquinone, while the red arrow shows 4H⁺ moving outward.
+  - **khola (unpack):**
+    - NADH dehydrogenase yaani NADH से electrons लेकर आगे देने वाला enzyme complex · image: पहले counter पर सामान उतरना
+    - example / jagah: Inner mitochondrial membrane.
+    - aage: Starts the NADH route.
+    - screen par: Light up I as NADH gives electrons.
+  - prerequisites: NADH; Ubiquinone
+- **p008-i13** · diagram_label · figure · image · exam high
+  - NADH + H⁺; NAD⁺: donor and oxidised carrier at complex I. H⁺ is a proton; + denotes positive charge; the H in NADH denotes its reduced form. These are molecular labels, not measurements with physical units.
+    - what: What change do these donor labels show? → The reduced donor NADH is shown entering the complex I reaction and NAD⁺ emerging.
+    - which: Which label represents the oxidised carrier? → NAD⁺ is the oxidised member of the NAD⁺/NADH pair. _(outside the book)_
+      - how: How does this connect to oxidation? → NADH gives electrons to the chain and is thereby converted back to NAD⁺. _(outside the book)_
+  - **khola (unpack):**
+    - NAD⁺ yaani NADH से electrons निकलने के बाद वाला oxidised carrier · image: सामान उतार चुकी गाड़ी
+    - example / jagah: Matrix-facing side of I.
+    - aage: Shows donor reoxidation.
+    - screen par: Change NADH to NAD⁺ as electrons depart.
+  - prerequisites: Reduced and oxidised coenzymes
+- **p008-i14** · diagram_label · figure · image · exam medium
+  - FMN: labelled between incoming 2e⁻ and (Fe-S), with arrows leading toward Fe-S.
+    - what: What is FMN? → FMN means flavin mononucleotide, an electron-accepting cofactor of complex I. _(outside the book)_
+    - which: Which route includes FMN here? → The NADH-linked route in complex I, before Fe-S.
+      - how: How is FMN placed in electron flow? → The incoming two-electron arrow reaches FMN and then leads toward Fe-S.
+  - **khola (unpack):**
+    - FMN yaani complex I में electrons लेने वाला flavin mononucleotide · image: relay का पहला हाथ
+    - example / jagah: Inside complex I.
+    - aage: Adds the internal carrier step before ubiquinone.
+    - screen par: Pass electrons through FMN.
+  - prerequisites: Complex I electron entry
+- **p008-i15** · diagram_label · figure · image · exam medium
+  - (Fe-S) in I; Fe-S in III; (Fe-S) in II: iron–sulphur carrier centres along the drawn electron paths. Fe means iron and S means sulphur; these labels have no measurement unit.
+    - what: What does Fe-S mean? → It denotes iron–sulphur centres that participate in electron transfer. _(outside the book)_
+    - which: Which complexes visibly contain this label? → I, II and III contain Fe-S labels in the figure.
+      - how: How are they represented functionally? → They lie on the dotted electron-transfer routes inside the complexes.
+  - **khola (unpack):**
+    - Fe-S yaani iron और sulphur वाला electron-transfer centre · image: बीच की relay चौकी
+    - example / jagah: I, II and III in the inner membrane.
+    - aage: Shows that complexes contain several internal transfer centres.
+    - screen par: Highlight each Fe-S centre as an electron passes.
+  - prerequisites: Electron carriers; Chemical element symbols
+- **p008-i16** · diagram_label · figure · image · exam high
+  - 2e⁻ at the NADH entry; repeated e⁻ along carrier-transfer routes. e⁻ denotes an electron, − its negative charge, and 2e⁻ two electrons; these are particle counts rather than physical measurement units.
+    - what: What do e⁻ and 2e⁻ mark? → They mark electron transfer, with 2e⁻ explicitly showing a pair at NADH entry.
+    - which: Which flow should not be confused with these labels? → The red H⁺ arrows mark proton movement rather than the dotted carrier-to-carrier electron path.
+      - how: How should one follow the e⁻ labels? → Follow arrowheads through the carriers toward complex IV, not through ATP synthase.
+  - **khola (unpack):**
+    - e⁻ yaani negative charge वाला electron · image: एक रास्ते से आगे बढ़ता छोटा token
+    - example / jagah: Dotted paths across the ETS.
+    - aage: Prevents confusing chemical transfer with membrane proton transport.
+    - screen par: Animate electrons separately from protons.
+  - prerequisites: Electron and proton charges
+- **p008-i17** · diagram_label · figure · image · exam high
+  - UQ and UQH₂: repeated orange carrier labels between I/II and III. UQ is ubiquinone; UQH₂ is reduced ubiquinone, ubiquinol; subscript 2 denotes two hydrogen atoms in this carrier notation.
+    - what: What are UQ and UQH₂? → They denote ubiquinone and its reduced form ubiquinol.
+    - which: Which paths converge here? → The complex I and complex II donor routes converge on the ubiquinone carrier system before III.
+      - how: How should repeated orange ovals be interpreted? → They depict the shared carrier in oxidised and reduced states along the two entry routes, not two unrelated terminal chains. _(outside the book)_
+  - **khola (unpack):**
+    - UQH₂ yaani hydrogen और electrons लेकर reduced हुआ UQ · image: भरी हुई shuttle गाड़ी
+    - example / jagah: Within the inner membrane.
+    - aage: Merges both donor routes before III.
+    - screen par: Switch UQ to UQH₂ and shuttle it toward III.
+  - prerequisites: Ubiquinone reduction; Complexes I–III
+- **p008-i18** · diagram_label · structure · both · exam high
+  - III; Complex III (Cytochrome bc₁): green membrane complex receiving electrons from UQH₂ and passing them to Cyt c.
+    - what: What is the green complex? → Complex III, the cytochrome bc₁ complex.
+    - where: Where is III connected? → It is embedded in the inner membrane between ubiquinol and mobile cytochrome c in the electron route.
+      - how: How does III contribute to the gradient? → A red arrow beside III shows 4H⁺ moving to the inter-membrane side.
+  - **khola (unpack):**
+    - Cytochrome bc₁ yaani UQH₂ से Cyt c तक electrons पहुँचाने वाला complex III · image: दो couriers के बीच का transfer counter
+    - example / jagah: Green inner-membrane complex.
+    - aage: Connects common ubiquinone flow to cytochrome c.
+    - screen par: Transfer electrons through III while pumping protons.
+  - prerequisites: Ubiquinol; Cytochrome c
+- **p008-i19** · diagram_label · figure · image · exam medium
+  - Cyt b: internal carrier at the right side of complex III.
+    - what: What does Cyt b abbreviate? → Cytochrome b, an internal component of complex III. _(outside the book)_
+    - which: Which complex contains the label? → The green complex III, not the mobile Cyt c ovals.
+      - how: How is Cyt b connected visually? → Dotted electron-transfer paths connect it with the ubiquinone-linked routes inside III.
+  - **khola (unpack):**
+    - Cyt b yaani complex III के अंदर का cytochrome b · image: एक बड़े counter के अंदर की छोटी चौकी
+    - example / jagah: Right inside III.
+    - aage: Names one component of bc₁.
+    - screen par: Highlight Cyt b.
+  - prerequisites: Complex III
+- **p008-i20** · diagram_label · figure · image · exam medium
+  - Cyt C₁: internal cytochrome label at the left of complex III, linked by arrows from Fe-S and toward Cyt c.
+    - what: What carrier does Cyt C₁ identify? → Cytochrome c₁, a component within complex III. _(outside the book)_
+    - which: Which similarly named carrier is separate? → The small yellow Cyt c ovals outside III represent the mobile carrier between III and IV.
+      - how: How is Cyt C₁ linked in the figure? → The internal arrow leads from Fe-S toward Cyt C₁, and the outgoing route leads toward mobile Cyt c.
+  - **khola (unpack):**
+    - Cyt C₁ yaani complex III का अंदर वाला cytochrome c₁ · image: counter का कर्मचारी, बाहर चलता courier नहीं
+    - example / jagah: Left inside III.
+    - aage: Clarifies the distinction between c₁ and c.
+    - screen par: Contrast internal c₁ with external c.
+  - prerequisites: Complex III; Cytochrome c
+- **p008-i21** · diagram_label · figure · image · exam high
+  - Cyt c: two positions of the mobile cytochrome c carrier along the dotted electron route from III to IV.
+    - what: What do the two Cyt c ovals show? → The mobile electron carrier connecting III with IV.
+    - which: Which membrane face carries these labels? → The outer, inter-membrane-space-facing surface of the inner membrane.
+      - how: How do the arrows show its job? → They lead from III to Cyt c and downward toward IV, marking electron delivery between the complexes.
+  - **khola (unpack):**
+    - example / jagah: Outer face of inner membrane.
+    - aage: Shows the mobile bridge to IV.
+    - screen par: Move the oval from III to IV.
+    - is level ke liye: Keep Cyt c outside the blue membrane band.
+  - prerequisites: Cytochrome c mobility
+- **p008-i22** · diagram_label · structure · both · exam high
+  - II; Complex II (Succinate dehydrogenase): purple membrane complex containing FAD and (Fe-S), beside succinate → fumarate.
+    - what: What is complex II called? → Succinate dehydrogenase.
+    - where: Where does its electron route join? → It connects to ubiquinone in the inner membrane.
+      - how: How does its proton role differ from I? → Unlike I, II has no outward proton-pumping arrow in this figure.
+  - **khola (unpack):**
+    - Succinate dehydrogenase yaani succinate को oxidise करके electrons आगे देने वाला enzyme · image: एक ही दरवाज़ा दो कमरों को जोड़ता है
+    - example / jagah: Inner membrane beside matrix succinate.
+    - aage: Explains the alternative entry bypassing I.
+    - screen par: Feed II electrons into UQ without pumping protons.
+  - prerequisites: Succinate oxidation; FADH₂ entry
+- **p008-i23** · diagram_label · figure · image · exam high
+  - FAD: carrier inside complex II, with electron-transfer arrow toward (Fe-S).
+    - what: What is FAD? → Flavin adenine dinucleotide, the coenzyme whose reduced form is FADH₂. _(outside the book)_
+    - which: Which complex contains FAD in this diagram? → Complex II, next to the succinate/fumarate reaction.
+      - how: How does it relate to the electron route? → The diagram directs electrons from the FAD region through Fe-S toward ubiquinone.
+  - **khola (unpack):**
+    - FAD yaani electrons और hydrogen लेकर FADH₂ बन सकने वाला coenzyme · image: भरने के लिए तैयार carrier
+    - example / jagah: Complex II.
+    - aage: Distinguishes the flavin carriers at the two entry points.
+    - screen par: Highlight FAD, then trace toward Fe-S.
+  - prerequisites: FAD and FADH₂; Complex II
+- **p008-i24** · diagram_label · figure · both · exam high
+  - Succinate: substrate entering the reaction beside complex II.
+    - what: What does Succinate label? → The citric-acid-cycle substrate oxidised at the complex II-associated step.
+    - which: Which enzyme is beside it? → Succinate dehydrogenase, complex II.
+      - how: How does this oxidation feed ETS? → It supplies reducing equivalents through FADH₂ to the complex II route and then ubiquinone.
+  - **khola (unpack):**
+    - Succinate yaani citric acid cycle का वह molecule जो इस step पर oxidise होता है · image: machine में जाने वाला input
+    - example / jagah: Matrix-facing side of II.
+    - aage: Links cycle oxidation to electron entry.
+    - screen par: Move succinate into the reaction.
+  - prerequisites: Citric acid cycle
+- **p008-i25** · diagram_label · figure · both · exam high
+  - Fumarate: product leaving the succinate-linked reaction beside complex II.
+    - what: What is fumarate in this drawing? → The product shown after the succinate reaction at complex II.
+    - which: Which substrate precedes it? → Succinate.
+      - how: How does this conversion relate to FAD? → Oxidation of succinate to fumarate reduces enzyme-associated FAD, linking the substrate reaction to electron transfer. _(outside the book)_
+  - **khola (unpack):**
+    - Fumarate yaani succinate के oxidise होने पर बना product · image: machine से बाहर निकला बदला हुआ सामान
+    - example / jagah: Beside complex II.
+    - aage: Completes the labelled substrate–product pair.
+    - screen par: Transform succinate into fumarate.
+  - prerequisites: Succinate; Oxidation and reduction
+- **p008-i26** · diagram_label · structure · both · exam high
+  - IV; Complex IV (Cytochrome c oxidase): red terminal complex connected to Cyt c and to oxygen/water conversion.
+    - what: What does IV identify? → The cytochrome c oxidase complex.
+    - where: Where does it stand in the electron route? → After mobile cytochrome c and at the oxygen-reduction end.
+      - how: How is IV linked to the proton gradient? → A red 2H⁺ arrow points outward from its level.
+  - **khola (unpack):**
+    - example / jagah: Inner membrane at terminal electron exit.
+    - aage: Places oxygen use and proton pumping at IV.
+    - screen par: Deliver electrons to IV and form water.
+  - prerequisites: Cytochrome c; Oxygen acceptance
+- **p008-i27** · diagram_label · figure · image · exam medium
+  - CuA: copper centre at the incoming Cyt c electron route; Cu is the chemical symbol for copper and A identifies the centre, not a unit.
+    - what: What does CuA label? → One of the two copper centres in complex IV.
+    - which: Which incoming carrier leads toward it? → The dotted route from mobile Cyt c enters IV near CuA.
+      - how: How does a copper centre help electron transfer? → Changes in the metal centre's oxidation state allow it to accept and pass on electrons. _(outside the book)_
+  - **khola (unpack):**
+    - CuA yaani complex IV का एक copper centre · image: electron relay की धातु वाली चौकी
+    - example / jagah: Upper left inside IV.
+    - aage: Accounts for one named copper centre.
+    - screen par: Highlight CuA at electron entry.
+  - prerequisites: Metal centres as electron carriers
+- **p008-i28** · diagram_label · figure · image · exam high
+  - Cyt a: internal cytochrome label on the arrowed route toward Cyt a₃.
+    - what: What is Cyt a? → Cytochrome a, one of the cytochromes named for complex IV.
+    - which: Which internal label follows it in the drawn route? → Cyt a₃.
+      - how: How is its carrier role shown? → A dotted arrow leads from Cyt a toward Cyt a₃ within IV.
+  - **khola (unpack):**
+    - Cyt a yaani complex IV का cytochrome a · image: आखिरी relay की एक चौकी
+    - example / jagah: Inside IV.
+    - aage: Names one of IV's two stated cytochromes.
+    - screen par: Trace through Cyt a.
+  - prerequisites: Complex IV
+- **p008-i29** · diagram_label · figure · image · exam high
+  - Cyt a₃: internal cytochrome label between Cyt a and CuB.
+    - what: What does Cyt a₃ identify? → Cytochrome a₃, the second cytochrome specifically named in the text for IV.
+    - which: Which labels flank it? → Cyt a on the left and CuB on the right.
+      - how: How does a₃ relate to terminal oxygen reduction? → It forms part of the terminal oxygen-reducing machinery together with the CuB centre. _(outside the book)_
+  - **khola (unpack):**
+    - Cyt a₃ yaani complex IV का a₃ नाम वाला cytochrome · image: नाम के साथ लगा पहचान number
+    - example / jagah: Inside IV near its terminal machinery.
+    - aage: Completes the a/a₃ pair.
+    - screen par: Highlight a₃ beside CuB.
+  - prerequisites: Complex IV terminal role
+- **p008-i30** · diagram_label · figure · image · exam medium
+  - CuB: second copper-centre label, to the right of Cyt a₃. B identifies the centre and is not a physical unit.
+    - what: What does CuB label? → The other copper centre shown in complex IV.
+    - which: Which label lies immediately before it in the drawn path? → Cyt a₃.
+      - how: How should the copper labels be counted? → CuA and CuB account for the text's two copper centres; they are components within IV, not extra complexes.
+  - **khola (unpack):**
+    - CuB yaani complex IV का दूसरा copper centre · image: दो चौकियों में B नाम वाली चौकी
+    - example / jagah: Right side within IV.
+    - aage: Completes the pair of copper centres.
+    - screen par: Count CuA and CuB.
+  - prerequisites: Copper centres in IV
+- **p008-i31** · diagram_label · figure · image · exam high
+  - 4H⁺ at I; 4H⁺ at III; 2H⁺ at IV. Red arrows point from the matrix side toward the inter-membrane space. Coefficients count protons; H⁺ is a positively charged hydrogen ion.
+    - what: What do the three numbered red arrows show? → Outward proton translocation of 4H⁺ at I, 4H⁺ at III and 2H⁺ at IV as drawn.
+    - which: Which electron-entry complex lacks such an arrow? → Complex II.
+      - how: How does the full NADH path compare with the II-entry path? → The pictured I–III–IV path totals 10 outward protons, whereas entry through II followed by III and IV includes the pictured 6-proton contribution.
+  - **khola (unpack):**
+    - H⁺ yaani positive charge वाला hydrogen ion, यानी proton · image: दीवार के एक तरफ जमा होते छोटे tokens
+    - kyon: ATP synthesis needs a transmembrane energy difference. _[standard]_ → I, III and IV move protons toward the inter-membrane side. _[book]_ → This establishes the gradient used on proton return. _[book]_
+    - example / jagah: Across the inner membrane, right to left here.
+    - aage: Separates the energy-conserving steps from mere electron entry.
+    - screen par: Count proton groups crossing at each pump.
+    - is level ke liye: Do not equate proton counts directly with the text's ATP yields.
+  - prerequisites: Compartment orientation; I versus II entry
+- **p008-i32** · equation · figure · image · exam high
+  - ½O₂ + 2H⁺ → H₂O is the printed substrate/product annotation beside IV; the electron route enters the complex separately. A separate red 2H⁺ label marks proton pumping. O₂ denotes molecular oxygen, ½O₂ half an oxygen molecule per water formed, 2H⁺ two protons, and H₂O water. Stoichiometric coefficients and subscripts are particle ratios, not measurement units.
+    - what: What conversion is annotated beside IV? → Oxygen and protons are shown leading to water at the terminal complex.
+    - which: Which extra input is needed for a complete balanced reduction reaction? → Two electrons: ½O₂ + 2H⁺ + 2e⁻ → H₂O. _(outside the book)_
+      - how: How do the consumed protons differ from the pumped protons? → Protons used to make water enter a chemical product; pumped protons are moved across the membrane to contribute to the gradient. _(outside the book)_
+  - **khola (unpack):**
+    - ½O₂ yaani एक H₂O बनाने के हिसाब में आधा O₂ · image: दो पानी molecules के लिए एक oxygen molecule का हिसाब
+    - kyon: Electrons require a terminal acceptor. _[standard]_ → Oxygen accepts electrons and combines with protons to form water. _[standard]_
+    - example / jagah: Matrix-facing terminal machinery at IV.
+    - aage: Makes oxygen's terminal role chemically explicit.
+    - screen par: Combine oxygen, electrons and protons into water beside a separate pump arrow.
+    - is level ke liye: The printed annotation is not a complete standalone balanced redox equation.
+  - prerequisites: Chemical equation coefficients; Electron acceptance by oxygen
+- **p008-i33** · diagram_label · structure · image · exam high
+  - F₀: membrane-embedded portion of ATP synthase crossed by the red proton-return path; subscript 0 identifies the component, not a quantity or unit.
+    - what: What does F₀ mark? → The membrane portion of ATP synthase through which the diagram routes proton return.
+    - where: Where is F₀ placed? → In the inner membrane, beside the matrix-facing F₁ head.
+      - how: How does F₀ link the gradient to synthesis? → Proton movement through F₀ drives mechanical changes coupled to the ATP-forming activity of F₁. _(outside the book)_
+  - **khola (unpack):**
+    - F₀ yaani ATP synthase का membrane में लगा proton वाला रास्ता · image: बाँध में लगा पानी गुजरने का रास्ता
+    - example / jagah: At the base of the blue band.
+    - aage: Provides controlled proton return.
+    - screen par: Route protons through F₀.
+  - prerequisites: ATP synthase; Proton gradient
+- **p008-i34** · diagram_label · structure · both · exam high
+  - F₁; ATP synthase: matrix-facing head beside F₀, associated with ADP + Pᵢ and ATP. Subscript 1 is a component identifier.
+    - what: What does F₁ identify? → The matrix-facing head of ATP synthase shown beside ATP formation.
+    - where: Where does it project? → Toward the matrix, on the right of F₀ in this orientation.
+      - how: How does its role differ from F₀? → F₁ contains the ATP-forming catalytic sites; F₀ provides the membrane proton pathway coupled to it. _(outside the book)_
+  - **khola (unpack):**
+    - F₁ yaani ATP synthase का matrix की ओर निकला ATP बनाने वाला सिरा · image: turbine से जुड़ी काम करने वाली machine
+    - example / jagah: Matrix face at figure bottom.
+    - aage: Locates ATP synthesis on the matrix side.
+    - screen par: Zoom into the F₁ head as ATP forms.
+  - prerequisites: F₀; ADP and ATP
+- **p008-i35** · diagram_label · figure · image · exam high
+  - ADP + Pᵢ; ATP: input and product labels connected beside ATP synthase. ADP = adenosine diphosphate; Pᵢ = inorganic phosphate, with i meaning inorganic; ATP = adenosine triphosphate. + means combined inputs, not electric charge here.
+    - what: What input–product relation is shown? → ADP and inorganic phosphate are used to produce ATP at ATP synthase.
+    - which: Which label denotes free inorganic phosphate? → Pᵢ. _(outside the book)_
+      - how: How is this energetically possible? → Proton-gradient energy is coupled through ATP synthase to the otherwise energy-requiring phosphorylation of ADP. _(outside the book)_
+  - **khola (unpack):**
+    - phosphorylation yaani ADP जैसे molecule में phosphate जोड़ना · image: एक हिस्सा जोड़कर नया पूरा बनाना
+    - example / jagah: Beside F₁ in matrix.
+    - aage: Identifies the chemical output of the proton circuit.
+    - screen par: Join ADP and Pᵢ into ATP.
+  - prerequisites: ATP and ADP; Phosphorylation
+- **p008-i36** · diagram_label · figure · image · exam high
+  - H⁺: red proton-return arrow through ATP synthase toward the matrix, distinct from outward pumping arrows.
+    - what: What does this lower H⁺ arrow show? → Return of protons through ATP synthase toward the matrix.
+    - which: Which direction contrasts with the pump arrows? → This return is inter-membrane space → matrix, opposite the pumping direction.
+      - how: How does return make useful energy available? → Protons move down their electrochemical gradient through the synthase, and this movement is coupled to ATP formation. _(outside the book)_
+  - **khola (unpack):**
+    - example / jagah: Through F₀ toward matrix.
+    - aage: Closes the proton circuit.
+    - screen par: Return protons through the synthase.
+    - is level ke liye: The single H⁺ label does not state an ATP-per-proton ratio.
+  - prerequisites: Proton pumping; ATP synthase
+- **p008-i37** · diagram_label · figure · image · exam high
+  - Electrochemical gradient: horizontal arrow across the membrane band, with repeated + marks on the inter-membrane side and − marks on the matrix side. The signs denote relative charge separation, not absolute absence of either kind of ion.
+    - what: What does the gradient label summarise? → The membrane-spanning difference associated with proton separation and represented by opposing charge signs.
+    - which: Which two components make it electrochemical? → A proton concentration difference and an electrical potential difference. _(outside the book)_
+      - why: Why is it more than a pile of protons? → Protons carry charge, so moving them affects both concentration and voltage; both contribute to the tendency for proton return. _(outside the book)_
+  - **khola (unpack):**
+    - Electrochemical gradient yaani दो तरफ H⁺ की मात्रा और charge का फर्क · image: ऊँचाई के फर्क वाला पानी, साथ में charge का भी खिंचाव
+    - kyon: Electron-transfer energy needs a usable intermediate store. _[standard]_ → Proton pumping stores it as concentration and electrical differences. _[standard]_ → Return through ATP synthase makes that stored energy available for ATP formation. _[standard]_
+    - example / jagah: Across the inner mitochondrial membrane.
+    - aage: Names the link between oxidation and phosphorylation.
+    - screen par: Build a proton imbalance and opposing charge signs.
+    - is level ke liye: Charge signs are relative; they do not indicate compartments containing only one charge type.
+  - prerequisites: Ion concentration; Electrical charge; Membrane separation
+- **p008-i38** · caption · figure · both
+  - Figure 12.4 Electron Transport System (ETS)
+- **p008-i39** · paragraph · comparison · both · exam high
+  - Unlike photophosphorylation where it is the light energy that is utilised for the production of proton gradient required for phosphorylation, in respiration it is the energy of oxidation-reduction utilised for the same process.
+    - compare: What common mechanism links the two forms of phosphorylation? → Both use a proton gradient required for phosphorylation.
+    - difference: What differs in the source used to produce that gradient? → Photophosphorylation uses light energy; respiratory phosphorylation uses energy of oxidation–reduction.
+      - how: How should this comparison prevent a plant-cell misconception? → A plant cell can use mitochondrial respiration without light directly powering its mitochondrial gradient; photosynthetic light-driven gradient formation is a different system. _(outside the book)_
+  - **khola (unpack):**
+    - photophosphorylation yaani light से मिली energy की मदद से ATP बनना · image: धूप से चलने वाली machine, वही काम अलग power से
+    - kyon: Both systems need energy to establish a proton gradient. _[book]_ → Light provides it in photophosphorylation; redox reactions provide it in respiration. _[book]_ → The gradient can then support phosphorylation in each system. _[book]_
+    - example / jagah: Compare chloroplast photophosphorylation with mitochondrial respiration.
+    - aage: The energy-source difference explains the name oxidative phosphorylation.
+    - screen par: Hold the gradient mechanism fixed and switch the source from light to redox.
+    - is level ke liye: Do not say plants perform only photophosphorylation.
+  - prerequisites: Photophosphorylation; Proton gradient; Oxidation–reduction
+- **p008-i40** · definition · definition · both · exam high
+  - It is for this reason that the process is called oxidative phosphorylation.
+    - what: What is oxidative phosphorylation in this context? → ATP-forming phosphorylation linked to a proton gradient produced using the energy of respiratory oxidation–reduction.
+    - evidence: What preceding contrast explains the word oxidative? → The page contrasts redox energy in respiration with light energy in photophosphorylation.
+      - why: Why does the name include two parts? → 'Oxidative' identifies the energy-providing oxidation processes, while 'phosphorylation' identifies adding phosphate to ADP to make ATP. _(outside the book)_
+  - **khola (unpack):**
+    - oxidative phosphorylation yaani oxidation से मिली energy को gradient के रास्ते ATP बनाने में लगाना · image: पहले पानी ऊँचा चढ़ाओ, फिर उसके लौटने से काम लो
+    - kyon: ATP formation needs energy. _[standard]_ → Respiratory redox energy produces the proton gradient required for phosphorylation. _[book]_
+    - example / jagah: Mitochondrial inner membrane.
+    - aage: Names the overall coupling taught on this page.
+    - screen par: Connect oxidation → gradient → ATP with one bracket.
+    - is level ke liye: Oxygen is the terminal acceptor, not a phosphate donor.
+  - prerequisites: ADP phosphorylation; Redox-driven proton gradient
+- **p008-i41** · paragraph · process · both · exam high
+  - You have already studied about the mechanism of membrane-linked ATP synthesis as explained by chemiosmotic hypothesis in the earlier chapter. As mentioned earlier, the energy released during the electron
+    - how: How does the recalled chemiosmotic hypothesis connect to this page? → It is invoked as the explanation of membrane-linked ATP synthesis.
+    - when: When can a membrane-linked gradient support ATP synthesis? → When an electrochemical proton difference is maintained and protons return through a functioning ATP synthase. _(outside the book)_
+      - why: Why recall this before reading further? → It supplies the missing conceptual bridge between energy released by electron transfer and ATP production, so the two need not be imagined as a direct chemical handoff. _(outside the book)_
+  - **khola (unpack):**
+    - chemiosmotic hypothesis yaani membrane के पार H⁺ के फर्क और उनके लौटने से ATP बनने की समझ · image: अलग रखे पानी को तय रास्ते से लौटाकर turbine चलाना
+    - kyon: Electron transport alone does not specify how ADP becomes ATP. _[standard]_ → The proton gradient provides an intermediate energy store. _[standard]_ → Proton return through ATP synthase links this store to ATP production. _[standard]_
+    - example / jagah: Recall the photosynthesis mechanism, then map the same coupling principle onto mitochondria.
+    - aage: Prepares the detailed continuation of ATP synthesis on the next page.
+    - screen par: Recall the gradient–synthase bridge and overlay it on the mitochondrial map.
+    - is level ke liye: This is prior-learning recall, not an account of the history of the hypothesis.
+  - prerequisites: Chemiosmotic hypothesis from photosynthesis; Membrane proton gradient; ATP synthase
+
+## Page 9 · passed after 2 round(s)
+
+ATP synthase (complex V) contains membrane-embedded F₀ and a peripheral F₁ catalytic headpiece. Proton flow from the intermembrane space into the matrix drives ATP formation; the page specifies 4H⁺ per ATP. A theoretical net yield of 38 ATP per glucose depends on four simplifying assumptions that do not fully describe living systems.
+
+- **p009-i1** · paragraph · structure · both · exam high
+  - transport system is utilised in synthesising ATP with the help of ATP synthase (complex V). This complex consists of two major components, F₁ and F₀ (Figure 12.5). The F₁ headpiece is a peripheral membrane protein complex and contains the site for synthesis of ATP from ADP and inorganic phosphate. F₀ is an integral membrane protein complex that forms the channel through which protons cross the inner membrane.
+    - what: What apparatus converts the available energy into ATP? → ATP synthase, also called complex V, has two major components: F₀ supplies the proton channel and F₁ contains the ATP-synthesising site.
+    - where: Where are its two components located relative to the membrane? → F₀ is integral to the inner mitochondrial membrane; F₁ is a peripheral headpiece. The diagram places the headpiece on the matrix side.
+      - how: How do integral and peripheral describe different arrangements? → An integral protein complex is embedded in the membrane, whereas a peripheral complex is attached at its surface rather than forming the membrane-spanning channel. _(outside the book)_
+      - difference: How do F₀ and F₁ differ in function? → F₀ allows protons to cross the inner membrane; F₁ provides the catalytic site where ADP and inorganic phosphate form ATP.
+  - **khola (unpack):**
+    - ATP synthase (complex V) yaani ATP बनाने वाला protein complex · image: energy से काम करने वाली छोटी मशीन
+    - F₁ headpiece yaani ऊपर लगा हिस्सा जहाँ ADP और phosphate से ATP बनता है · image: मशीन का काम करने वाला सिरा
+    - peripheral membrane protein complex yaani membrane की सतह से जुड़ा protein समूह · image: दीवार पर लगा उपकरण
+    - integral membrane protein complex yaani membrane के अंदर धँसा protein समूह · image: दीवार में फिट पाइप
+    - inorganic phosphate yaani अलग उपलब्ध phosphate, जिसे ADP के साथ जोड़ते हैं · image: जोड़ने के लिए तैयार छोटा टुकड़ा
+    - kyon: Stored gradient energy needs an apparatus that can connect membrane crossing with ATP formation. _[standard]_ → F₀ forms the proton channel, while F₁ contains the ATP-synthesis site. _[book]_ → Separating the two jobs explains why identifying the channel is not the same as identifying the catalytic site. _[standard]_
+    - example / jagah: Zoom into a plant cell mitochondrion, then its inner membrane and matrix-facing ATP synthase.
+    - aage: The next step is to connect proton passage through F₀ with catalysis at F₁.
+    - screen par: embed F₀ and attach F₁
+    - is level ke liye: NEET trap: F₀ is the channel; F₁ is the catalytic headpiece. Neither is interchangeable with the other.
+  - prerequisites: inner mitochondrial membrane and matrix; ATP and ADP; proteins as enzymes; proton gradient
+- **p009-i2** · paragraph · process · both · exam high
+  - The passage of protons through the channel is coupled to the catalytic site of the F₁ component for the production of ATP.
+    - how: How is proton passage related to ATP production? → Passage through the F₀ channel is coupled to the catalytic site of F₁, allowing ATP to be produced.
+    - when: When can this mechanism drive ATP synthesis? → When a suitable proton electrochemical gradient drives protons through ATP synthase and ADP and phosphate are available. _(outside the book)_
+      - how: What does 'coupled' mean mechanistically? → Proton flow drives rotation within ATP synthase, producing changes in its catalytic components that support ATP synthesis and release. Protons do not become phosphate groups in ATP. _(outside the book)_
+  - **khola (unpack):**
+    - coupled yaani दो काम ऐसे जुड़े हों कि एक दूसरे को चलाए · image: पानी का बहाव चक्की घुमाता है
+    - catalytic site yaani enzyme का वह हिस्सा जहाँ बनाने की क्रिया होती है · image: कारखाने का जोड़ने वाला स्टेशन
+    - kyon: A proton gradient by itself is not an ATP molecule; its energy must be transferred. _[standard]_ → Proton passage through the channel is coupled to the F₁ catalytic site. _[book]_ → This coupling makes gradient-driven ATP production possible. _[standard]_
+    - example / jagah: ATP synthase across the inner mitochondrial membrane.
+    - aage: Explains how the energy associated with proton movement can be captured in ATP.
+    - screen par: flow, rotate and assemble
+    - is level ke liye: Use rotation only as a standard explanatory mechanism; the page itself states coupling without detailing rotation.
+  - prerequisites: F₀ channel and F₁ catalytic head; ADP plus phosphate; electrochemical proton gradient
+- **p009-i3** · paragraph · facts_numbers · both · exam high
+  - For each ATP produced, 4H⁺ pass through F₀ from the intermembrane space to the matrix down the electrochemical proton gradient.
+    - what: What ratio and direction does this page state? → For each ATP produced, four protons pass through F₀ from the intermembrane space to the mitochondrial matrix.
+    - evidence: How is the numerical statement represented on the page? → The paragraph states 4H⁺ per ATP, and Figure 12.5 labels the membrane-crossing arrow 4H⁺.
+      - why: Why is the direction called down an electrochemical gradient? → Both proton concentration difference and electrical potential contribute to the drive for proton movement. Flow down this combined gradient can supply energy for ATP synthesis. _(outside the book)_
+      - what: What does 4H⁺ mean here? → H⁺ denotes a proton with one positive elementary charge; 4 is the number of protons in the stated ratio. It is a particle count, not a concentration unit. _(outside the book)_
+  - **khola (unpack):**
+    - electrochemical proton gradient yaani H⁺ की मात्रा और charge के फर्क से बना धक्का · image: ऊँचाई पर जमा पानी नीचे बहना चाहता है
+    - intermembrane space yaani mitochondrion की दोनों membranes के बीच की जगह · image: दो दीवारों के बीच का गलियारा
+    - matrix yaani inner membrane के अंदर की जगह · image: अंदर वाला कमरा
+    - kyon: ATP production requires an energy source rather than merely available ADP. _[standard]_ → Protons move down the electrochemical gradient through F₀ into the matrix. _[book]_ → The page associates passage of four protons with production of each ATP. _[book]_
+    - example / jagah: Across the inner mitochondrial membrane, from the intermembrane space into the matrix.
+    - aage: Provides the numerical and directional reading of the figure.
+    - screen par: count four protons crossing inward
+    - is level ke liye: Do not reverse the ATP-synthesising flow with the proton-pumping direction of the electron transport system.
+  - prerequisites: intermembrane space versus matrix; proton charge; concentration and electrical gradients
+- **p009-i4** · diagram · figure · image · exam high
+  - A vertical blue inner mitochondrial membrane separates the outer side on the left from the matrix on the right. Yellow F₀ is embedded in the membrane and connected to the rounded F₁ headpiece on the matrix side. A rightward arrow labelled 4H⁺ passes through the complex toward the matrix. ADP and Pi enter the reaction shown beneath F₁; an upward arrow leads to ATP above F₁.
+    - what: What relationship does Figure 12.5 show? → It links proton crossing through membrane-associated ATP synthase with conversion of ADP and Pi into ATP on the matrix side.
+    - which: Which visual features distinguish the two components? → F₀ lies within the blue membrane; F₁ is the larger rounded head extending into the matrix.
+      - how: How should the arrows be read without confusing the two flows? → The horizontal arrow represents proton movement toward the matrix. The separate upward reaction arrow represents ATP formation from the labelled ADP and Pi, not proton conversion into ATP.
+  - **khola (unpack):**
+    - kyon: A list of component names can obscure which side performs ATP synthesis. _[standard]_ → Place F₀ in the membrane and F₁ on the matrix side. _[book]_ → Trace proton movement separately from the ADP + Pi to ATP reaction. _[book]_
+    - example / jagah: Figure 12.5, inner mitochondrial membrane.
+    - aage: Spatial layout and energy coupling become one readable mechanism.
+    - screen par: build the membrane, place components and trace arrows
+    - is level ke liye: The label 'Outer side' means the outer side of the inner membrane, not the outer mitochondrial membrane.
+  - prerequisites: ATP synthase components; mitochondrial compartments; ADP and inorganic phosphate
+- **p009-i5** · diagram_label · structure · both · exam medium
+  - Outer side — the side to the left of the inner mitochondrial membrane, corresponding to the intermembrane-space side.
+    - what: What does 'Outer side' identify? → It identifies the side outside the matrix-facing surface of the inner membrane, from which the proton arrow begins.
+    - where: Where is this region in the mitochondrion? → The prose identifies the starting compartment as the intermembrane space.
+      - why: Why should it not be read as 'outer membrane'? → The label names a side of the depicted inner membrane, not a second membrane structure.
+  - **khola (unpack):**
+    - kyon: To follow proton entry, identify its starting side before tracing the arrow. _[standard]_ → Here the starting side corresponds to the intermembrane space. _[book]_
+    - example / jagah: Left of the blue membrane in Figure 12.5.
+    - aage: Fixes the direction of ATP-synthesising proton flow.
+    - screen par: highlight the starting compartment
+  - prerequisites: two mitochondrial membranes
+- **p009-i6** · diagram_label · figure · both · exam high
+  - ATP — product at the upper end of the reaction arrow.
+    - what: What does ATP represent at the arrow tip? → It is the product formed using the labelled ADP and inorganic phosphate at F₁.
+    - which: Which arrow leads to ATP? → The upward reaction arrow through the F₁ region, rather than the horizontal proton-flow arrow.
+      - how: How should the abbreviation be expanded? → ATP means adenosine triphosphate; it is the product molecule, not a unit or a membrane component. _(outside the book)_
+  - **khola (unpack):**
+    - ATP yaani cell के कामों में energy देने वाला molecule · image: खर्च करने को तैयार energy का पैकेट
+    - kyon: The reaction must be read from inputs to product. _[standard]_ → The ADP and Pi inputs lead to ATP above F₁. _[book]_
+    - example / jagah: Upper reaction-arrow tip in Figure 12.5.
+    - aage: Separates the product from the proton energy source.
+    - screen par: follow the product arrow
+  - prerequisites: ATP versus ADP
+- **p009-i7** · diagram_label · figure · image · exam high
+  - 4H⁺ — four protons moving rightward through F₀ toward the matrix.
+    - what: What does 4H⁺ label? → The proton flow associated on this page with production of one ATP.
+    - which: Which way does its arrow point? → From the outer side of the inner membrane toward the matrix.
+      - how: How is this flow used? → Passage through F₀ is coupled to ATP production at F₁.
+  - **khola (unpack):**
+    - kyon: An arrow alone does not specify the particle or amount. _[standard]_ → 4H⁺ specifies four protons, with movement toward the matrix. _[book]_
+    - example / jagah: Horizontal arrow in Figure 12.5.
+    - aage: Connects the visual arrow with the stated proton-to-ATP ratio.
+    - screen par: move four proton markers rightward
+  - prerequisites: H⁺ as a proton; proton gradient
+- **p009-i8** · diagram_label · structure · image · exam high
+  - F₀ — the membrane-embedded proton-channel component of ATP synthase.
+    - what: What is the labelled F₀ part? → The integral membrane protein complex that forms the proton channel.
+    - where: Where is F₀ drawn? → Embedded in the blue inner mitochondrial membrane.
+      - how: How does its location support its function? → Its membrane-spanning arrangement provides a route for protons to cross the membrane. _(outside the book)_
+  - **khola (unpack):**
+    - kyon: Protons need a route across the inner membrane. _[standard]_ → The embedded F₀ supplies the channel. _[book]_
+    - example / jagah: Yellow component crossing the blue membrane.
+    - aage: Recognise F₀ from position even if its label is removed.
+    - screen par: outline the embedded channel
+  - prerequisites: integral membrane protein
+- **p009-i9** · diagram_label · structure · image · exam high
+  - F₁ — the peripheral catalytic headpiece on the matrix side.
+    - what: What does the F₁ label identify? → The headpiece containing the ATP-synthesis site.
+    - where: Where is it relative to the membrane? → It projects from the membrane into the matrix side.
+      - how: How does its job differ from that of F₀? → F₁ provides the catalytic site for ATP formation; F₀ forms the proton channel.
+  - **khola (unpack):**
+    - kyon: A proton channel alone does not identify where ATP is made. _[standard]_ → The matrix-facing F₁ headpiece contains the synthesis site. _[book]_
+    - example / jagah: Rounded yellow head to the right of the membrane.
+    - aage: Distinguishes the catalytic head from the channel.
+    - screen par: highlight the catalytic head
+  - prerequisites: peripheral membrane protein; catalytic site
+- **p009-i10** · diagram_label · structure · both · exam high
+  - Inner mitochondrial membrane — the blue vertical band containing F₀.
+    - what: What does the blue band represent? → The inner mitochondrial membrane, crossed by the F₀ channel.
+    - where: Where is this membrane relative to the matrix? → It forms the boundary around the matrix; the drawing shows the matrix to its right.
+      - why: Why does a membrane boundary matter here? → Maintaining separate compartments allows an electrochemical proton gradient to exist across the membrane. _(outside the book)_
+  - **khola (unpack):**
+    - kyon: A gradient needs two separated sides. _[standard]_ → The inner membrane separates the matrix from the intermembrane-space side. _[standard]_
+    - example / jagah: Inside the mitochondrion, surrounding the matrix.
+    - aage: Provides the spatial boundary required to interpret chemiosmosis.
+    - screen par: trace the separating membrane
+  - prerequisites: mitochondrial compartments
+- **p009-i11** · diagram_label · figure · both · exam medium
+  - ADP — one input to ATP synthesis at F₁.
+    - what: What does ADP represent? → It is the substrate that combines with inorganic phosphate in ATP synthesis.
+    - which: Which other labelled input accompanies ADP? → Pi, inorganic phosphate, accompanies ADP beneath F₁.
+      - how: How does ADP differ from ATP in its name? → ADP is adenosine diphosphate, with two phosphate groups; ATP is adenosine triphosphate, with three. _(outside the book)_
+  - **khola (unpack):**
+    - ADP yaani दो phosphate वाला molecule, जिससे ATP बनता है · image: एक हिस्सा जुड़ने का इंतज़ार करता ढाँचा
+    - kyon: ATP formation needs starting material. _[standard]_ → The diagram supplies ADP together with Pi to the F₁ reaction. _[book]_
+    - example / jagah: Left lower branch of the ATP reaction arrow.
+    - aage: Identifies the material input separately from the proton flow.
+    - screen par: feed ADP toward F₁
+  - prerequisites: ATP and phosphate groups
+- **p009-i12** · diagram_label · figure · image · exam medium
+  - Pi — inorganic phosphate, the other input alongside ADP.
+    - what: What does Pi stand for? → It denotes inorganic phosphate, named in the paragraph as a substrate for ATP synthesis.
+    - which: Which reaction uses the labelled Pi? → The ADP-to-ATP synthesis reaction associated with F₁.
+      - how: How should Pi be read as a symbol? → It is a biochemical abbreviation for inorganic phosphate, not the mathematical constant π or a measurement unit. _(outside the book)_
+  - **khola (unpack):**
+    - kyon: ADP needs an additional phosphate to form ATP. _[standard]_ → The Pi input supplies inorganic phosphate to the reaction. _[book]_
+    - example / jagah: Right lower branch beneath F₁.
+    - aage: Completes the identification of the ATP-synthesis inputs.
+    - screen par: bring phosphate beside ADP
+  - prerequisites: ADP and ATP; phosphate groups
+- **p009-i13** · diagram_label · structure · both · exam high
+  - Matrix — the compartment to the right of the inner membrane, containing the projecting F₁ headpiece.
+    - what: What region does Matrix label? → The internal compartment on the F₁ side of the inner mitochondrial membrane.
+    - where: Where does the proton arrow end? → It points into the matrix, matching the direction stated in the paragraph.
+      - how: How does the matrix label help orient ATP synthase? → It locates F₁ on the matrix-facing side and distinguishes the receiving compartment from the intermembrane-space starting side.
+  - **khola (unpack):**
+    - kyon: A directional arrow needs a named destination. _[standard]_ → The matrix label identifies both the proton destination and the F₁-facing side. _[book]_
+    - example / jagah: Mitochondrial interior enclosed by the inner membrane.
+    - aage: Prevents reversal of compartment names.
+    - screen par: shade the matrix side
+  - prerequisites: inner membrane and intermembrane space
+- **p009-i14** · caption · none · both
+  - Figure 12.5 Diagramatic [Diagrammatic] presentation of ATP synthesis in mitochondria
+- **p009-i15** · heading · none · both
+  - 12.5 THE RESPIRATORY BALANCE SHEET
+- **p009-i16** · paragraph · cause_effect · both · exam high
+  - It is possible to make calculations of the net gain of ATP for every glucose molecule oxidised; but in reality this can remain only a theoretical exercise. These calculations can be made only on certain assumptions that:
+    - why: Why does a respiratory ATP balance sheet require assumptions? → A fixed calculated net ATP gain per glucose is a theoretical exercise; the book therefore specifies conditions under which the calculation is made.
+    - how: How should a student interpret net gain? → Net gain is ATP production after subtracting ATP used in the accounting, rather than simply adding every ATP-producing event. _(outside the book)_
+      - consequence: What follows from calling this a theoretical exercise? → The calculated yield should be interpreted together with its assumptions, not as a guaranteed yield for every glucose molecule in a living cell.
+  - **khola (unpack):**
+    - net gain yaani बना हुआ ATP में से खर्च हुआ ATP घटाने पर बचत · image: कमाई में से खर्च घटाकर बचा पैसा
+    - assumptions yaani हिसाब करने के लिए पहले से मानी गई शर्तें · image: यात्रा का समय निकालते हुए मानना कि रास्ते में रुकेंगे नहीं
+    - kyon: We want one ATP total for one glucose molecule. _[book]_ → A fixed total requires simplified conditions about how the pathways operate. _[book]_ → Therefore the total is a theoretical balance, to be read with its conditions. _[book]_
+    - example / jagah: An accounting model of aerobic glucose respiration in a cell.
+    - aage: Introduces four assumptions that must be checked before using the final number.
+    - screen par: open an ATP ledger and attach conditions
+    - is level ke liye: Do not introduce an unsupported detailed ATP subtotal table: this page supplies assumptions and the final total, not the full calculation.
+  - prerequisites: glucose oxidation; ATP investment and production; glycolysis, TCA cycle and ETS
+- **p009-i17** · list_point · process · both · exam high
+  - There is a sequential, orderly pathway functioning, with one substrate forming the next and with glycolysis, TCA cycle and ETS pathway following one after another.
+    - how: How does the calculation assume respiration proceeds? → It treats glycolysis, the TCA cycle and ETS as an orderly sequence, with one substrate giving rise to the next.
+    - when: When is this strict sequential picture being used? → It is used as an assumption for the theoretical ATP calculation, not as a literal description of the timing of all pathways in a living system.
+      - why: Why does this simplify the calculation? → It permits products and energy carriers from one stage to be followed into the next stage in a single accounting route. _(outside the book)_
+  - **khola (unpack):**
+    - substrate yaani वह पदार्थ जिस पर किसी step में काम होता है · image: अगले स्टेशन पर जाने वाला कच्चा माल
+    - sequential yaani एक के बाद अगला, तय क्रम में · image: एक लाइन में लगे काम के स्टेशन
+    - TCA cycle yaani respiration का tricarboxylic acid cycle, जिसे Krebs cycle भी कहते हैं · image: गोल रास्ते पर बार-बार लौटता काम
+    - ETS yaani electron transport system, जहाँ electrons आगे पहुँचाए जाते हैं · image: एक से दूसरे हाथ तक पहुँचती गेंद
+    - kyon: An ATP total needs a traceable route through respiration. _[standard]_ → The model orders glycolysis, TCA cycle and ETS one after another. _[book]_ → This is an accounting simplification; living pathways operate simultaneously. _[book]_
+    - example / jagah: Theoretical sequence glycolysis → TCA cycle → ETS.
+    - aage: Sets up the contrast with real, simultaneous pathway operation.
+    - screen par: line up stages, then overlap them
+    - is level ke liye: Do not read this abbreviated sequence as a complete map of every connecting reaction.
+  - prerequisites: substrate and product; glycolysis; TCA cycle; electron transport system
+- **p009-i18** · list_point · process · both · exam high
+  - The NADH synthesised in glycolysis is transferred into the mitochondria and undergoes oxidative phosphorylation.
+    - how: How is glycolytic NADH treated in this theoretical account? → It is assumed to be transferred into mitochondria and to undergo oxidative phosphorylation, so its contribution is included in the ATP account.
+    - when: When does this assumption become relevant? → When the total ATP gain includes the contribution of NADH formed during glycolysis.
+      - why: Why does transfer require care rather than a literal picture of unrestricted NADH passage? → Glycolysis occurs in the cytosol, and the inner mitochondrial membrane does not freely admit cytosolic NADH. Shuttle systems transfer its reducing equivalents; the bullet is a simplifying accounting assumption. _(outside the book)_
+      - what: What is oxidative phosphorylation? → It is ATP formation coupled to electron transport and the resulting proton gradient, rather than direct transfer of a phosphate from a metabolic substrate to ADP. _(outside the book)_
+  - **khola (unpack):**
+    - NADH yaani energy वाले electrons लेकर चलने वाला reduced carrier · image: energy का सामान लेकर चलती गाड़ी
+    - oxidative phosphorylation yaani electron flow से बने proton gradient की मदद से ATP बनना · image: बहाव से चलती मशीन का काम
+    - kyon: Glycolytic NADH contains reducing power that the ATP account must address. _[standard]_ → The book assumes its mitochondrial transfer and oxidative phosphorylation. _[book]_ → In an actual cell, transfer of reducing equivalents requires shuttle arrangements, so the assumption is not unrestricted NADH diffusion. _[standard]_
+    - example / jagah: From cytosolic glycolysis to mitochondrial oxidative phosphorylation.
+    - aage: Explains why handling glycolytic NADH matters to the theoretical ATP total.
+    - screen par: trace reducing power across compartments
+    - is level ke liye: Separate the book's wording from the standard shuttle explanation; no shuttle-specific ATP numbers are needed here.
+  - prerequisites: cytosolic glycolysis; NADH as a reduced electron carrier; oxidative phosphorylation; inner mitochondrial membrane
+- **p009-i19** · list_point · cause_effect · both · exam high
+  - None of the intermediates in the pathway are utilised to synthesise any other compound.
+    - why: Why assume that intermediates are not used to make other compounds? → Keeping intermediates in the respiratory route makes it possible to count the yield of the assumed complete route rather than a route with material withdrawn. _(outside the book)_
+    - how: How is this condition expressed in the model? → No respiratory intermediate is diverted to synthesis of another compound.
+      - consequence: What happens to the accounting if an intermediate is withdrawn? → The material no longer follows the complete assumed respiratory route, so its downstream ATP contribution cannot simply be counted as though it remained. _(outside the book)_
+  - **khola (unpack):**
+    - intermediates yaani शुरुआत और आखिरी product के बीच बनने वाले पदार्थ · image: यात्रा के बीच के स्टेशन
+    - kyon: A fixed yield assumes material continues along the counted route. _[standard]_ → The calculation excludes intermediate withdrawal for other synthesis. _[book]_ → Real withdrawal changes the material available for downstream energy extraction. _[standard]_
+    - example / jagah: Branch points along cellular respiratory pathways.
+    - aage: Links the theoretical account to the later statement that substrates are withdrawn when needed.
+    - screen par: close a side branch, then reopen it
+    - is level ke liye: The assumption concerns use of intermediates, not whether intermediates exist.
+  - prerequisites: intermediates as products between pathway steps; biosynthesis
+- **p009-i20** · list_point · cause_effect · both · exam high
+  - Only glucose is being respired – no other alternative substrates are entering in the pathway at any of the intermediary stages.
+    - why: Why exclude alternative respiratory substrates? → The total is being assigned to one glucose molecule; inputs from other fuels would add material and energy not supplied by that glucose. _(outside the book)_
+    - how: How does the model keep the input restricted? → It assumes only glucose is respired and that no alternative substrates enter at intermediary stages.
+      - difference: How is this different from the previous assumption? → The previous assumption prevents material leaving the counted pathway for synthesis; this one prevents additional fuel entering it.
+  - **khola (unpack):**
+    - alternative substrates yaani glucose के अलावा respiration में काम आने वाले दूसरे पदार्थ · image: एक चूल्हे में डाले जा सकने वाले अलग ईंधन
+    - kyon: The calculation asks for ATP attributable to one glucose molecule. _[book]_ → It therefore excludes entry of other respiratory substrates. _[book]_ → Otherwise the total would mix contributions from different inputs. _[standard]_
+    - example / jagah: Entry points into a cell's respiratory pathways.
+    - aage: Completes the model's closed accounting boundary: no extra fuel enters and no intermediates leave.
+    - screen par: block extra input arrows
+    - is level ke liye: This is a calculation condition, not a claim that living cells respire glucose exclusively.
+  - prerequisites: respiratory substrates; pathway inputs and intermediates
+- **p009-i21** · paragraph · cause_effect · both · exam high
+  - But this kind of assumptions are not really valid in a living system; all pathways work simultaneously and do not take place one after another; substrates enter the pathways and are withdrawn from it as and when necessary; ATP is utilised as and when needed; enzymatic rates are controlled by multiple means.
+    - why: Why are the balance-sheet assumptions not fully valid in living systems? → Pathways operate simultaneously; substrates enter or leave as needed; ATP is used when required; and enzymatic rates are controlled in multiple ways.
+    - how: How does real metabolism differ from a closed sequential production line? → Its pathways run together with adjustable entry, withdrawal, energy use and reaction rates, rather than following one isolated fixed route.
+      - why: Why must rates and ATP use adjust to need? → Cells face changing demands for energy and building materials. Enzyme regulation adjusts metabolic flux to those demands rather than enforcing a constant production schedule. _(outside the book)_
+      - difference: Does simultaneous operation mean individual reactions have no order? → No. Reactions retain biochemical dependencies, but many molecules and pathway stages can be processed at the same time. Pathway order is not a rule that the whole cell must finish one pathway before starting another. _(outside the book)_
+  - **khola (unpack):**
+    - simultaneously yaani एक ही समय पर कई काम चलते रहना · image: रसोई में एक साथ सब्ज़ी पकना और रोटी बनना
+    - enzymatic rates yaani enzyme की मदद वाली reactions कितनी तेजी से चलती हैं · image: ज़रूरत के हिसाब से धीमी या तेज चलती मशीन
+    - kyon: A living cell needs energy and other compounds while respiration is running. _[standard]_ → Its pathways overlap, exchange substrates and supply ATP for current use. _[book]_ → Multiple controls on enzyme rates make the living network unlike the fixed theoretical account. _[book]_
+    - example / jagah: The interacting metabolic pathways of a living plant cell.
+    - aage: Explains why the final theoretical ATP number is not a guaranteed measured yield in every living situation.
+    - screen par: overlap pathways, open branches and vary flow rates
+    - is level ke liye: Distinguish ATP yield per assumed route, current ATP use and the speed of ATP production; they are related but not identical quantities.
+  - prerequisites: four balance-sheet assumptions; enzyme-controlled reactions; ATP use by cells
+- **p009-i22** · paragraph · facts_numbers · both · exam high
+  - Yet, it is useful to do this exercise to appreciate the beauty and efficiency of the living system in extraction and storing energy. Hence, there can be a net gain of 38 ATP molecules during aerobic respiration of one molecule of glucose.
+    - what: What net ATP yield does this page give? → It gives a possible theoretical net gain of 38 ATP molecules during aerobic respiration of one glucose molecule under the stated assumptions.
+    - evidence: What on the page qualifies the number 38? → The opening calls the calculation theoretical, the four bullets give assumptions, and the following paragraph explains why those assumptions do not fully hold in a living system.
+      - why: Why retain the exercise despite its limitations? → The book says it helps students appreciate the efficiency of living systems in extracting and storing energy.
+      - how: How should the numerical statement be expressed precisely? → State 38 ATP molecules per glucose molecule as this book's theoretical net yield for aerobic respiration, not as an unconditional output of every respiring cell.
+  - **khola (unpack):**
+    - aerobic respiration yaani oxygen की मदद से चलने वाली respiration · image: हवा मिलने पर ईंधन से energy निकालना; यह सिर्फ तुलना है, cell में आग नहीं जलती
+    - kyon: We want a useful overall measure of energy extraction from glucose. _[book]_ → The simplified accounting allows a net gain of 38 ATP per glucose. _[book]_ → Because the assumptions do not fully describe living systems, the number remains a theoretical result. _[book]_
+    - example / jagah: The respiratory balance sheet for aerobic oxidation of one glucose molecule.
+    - aage: Closes the page by combining the numerical result with its biological limits.
+    - screen par: display 1 glucose → net 38 ATP with an assumptions bracket
+    - is level ke liye: The page does not supply the stagewise arithmetic; do not invent subtotals or present 38 as a universal experimental value.
+  - prerequisites: net versus gross ATP; aerobic glucose respiration; four assumptions and their limitations
+
+## Page 10 · passed after 1 round(s)
+
+Fermentation incompletely breaks down glucose, yields only two net ATP per glucose and is described as oxidising NADH more slowly than aerobic respiration. Different respiratory substrates enter at different intermediates. Because these intermediates also supply biosynthesis, the respiratory pathway is amphibolic.
+
+- **p010-i1** · paragraph · none · both
+  - Now let us compare fermentation and aerobic respiration:
+- **p010-i2** · list_point · comparison · both · exam high
+  - • Fermentation accounts for only a partial breakdown of glucose whereas in aerobic respiration it is completely degraded to CO₂ and H₂O.
+    - compare: Does using glucose mean that both processes break it down equally completely? → No. Fermentation produces only a partial breakdown, whereas aerobic respiration completely degrades glucose to CO₂ and H₂O.
+    - difference: What is the important distinction between their final products? → Fermentation products such as ethanol or lactic acid retain organic carbon and chemical energy; complete aerobic oxidation produces carbon dioxide and water. _(outside the book)_
+      - why: Why does incomplete breakdown matter for energy recovery? → Energy remains in the organic products, so less of the original glucose energy is available for capture as ATP. _(outside the book)_
+    - what: What do the product formulae mean? → CO₂ is carbon dioxide, with one carbon and two oxygen atoms per molecule; H₂O is water, with two hydrogen and one oxygen atom. These formulae denote composition, not measured quantities, and have no units. _(outside the book)_
+  - **khola (unpack):**
+    - partial breakdown yaani glucose का पूरा नहीं, कुछ हद तक टूटना · image: लकड़ी जलने के बाद कुछ कोयला बच जाना; यह सिर्फ अधूरे इस्तेमाल की उपमा है
+    - completely degraded yaani glucose का टूटकर CO₂ और H₂O तक पहुँच जाना · image: काम को बीच में छोड़ने के बजाय अंतिम पड़ाव तक ले जाना
+    - kyon: Compare how far the same glucose fuel is broken down, not merely whether it is used. _[standard]_ → Fermentation stops at partial breakdown; aerobic respiration reaches CO₂ and H₂O. _[book]_ → Organic fermentation products retain energy, helping explain the lower ATP yield. _[standard]_
+    - example / jagah: Standard examples: yeast fermentation and aerobic respiration in plant cells.
+    - aage: The extent of breakdown prepares the explanation of ATP yield.
+    - screen par: Branch one glucose molecule into an incomplete route and a complete route.
+    - is level ke liye: NEET trap: alcoholic fermentation can release CO₂ without completely oxidising glucose.
+  - prerequisites: glucose as a respiratory fuel; fermentation; aerobic respiration
+- **p010-i3** · list_point · comparison · both · exam high
+  - • In fermentation there is a net gain of only two molecules of ATP for each molecule of glucose degraded to pyruvic acid whereas many more molecules of ATP are generated under aerobic conditions.
+    - compare: Using one glucose molecule as the common starting point, how do ATP gains compare? → Fermentation gives a net gain of two ATP molecules; aerobic conditions generate many more.
+    - difference: How is net ATP different from total ATP formed? → Net ATP is ATP formed minus ATP invested. Glycolysis forms four ATP but uses two, leaving two net ATP per glucose. _(outside the book)_
+      - how: How can aerobic respiration generate additional ATP beyond glycolysis? → Further oxidation supplies reduced electron carriers whose electrons pass through the electron transport system, supporting oxidative phosphorylation. Fermentation does not add ATP through that system. _(outside the book)_
+    - what: What does ATP stand for? → ATP is adenosine triphosphate, a molecule used to transfer usable energy in cells; the stated yield is a count of molecules per glucose molecule. _(outside the book)_
+  - **khola (unpack):**
+    - net gain yaani बने ATP में से खर्च हुए ATP घटाने पर बची मात्रा · image: कमाई में से खर्च घटाकर बची रकम
+    - pyruvic acid yaani glycolysis में glucose टूटने पर बनने वाला तीन-carbon का पदार्थ · image: एक छह हिस्सों की पट्टी से बनी दो तीन-हिस्सों वाली पट्टियाँ
+    - ATP yaani cell के काम में इस्तेमाल होने वाली energy पहुँचाने वाला molecule · image: काम चलाने के लिए बार-बार charge होने वाली छोटी battery
+    - kyon: A fair energy comparison needs the same starting amount: one glucose molecule. _[standard]_ → Fermentation leaves only two net ATP, while aerobic conditions yield many more. _[book]_ → Additional aerobic energy capture uses further oxidation and oxidative phosphorylation. _[standard]_
+    - example / jagah: Follow one glucose through glycolysis, then compare fermentation with the aerobic route.
+    - aage: Fuel use and useful ATP recovery are not the same thing.
+    - screen par: Subtract two invested ATP from four formed ATP, then extend the aerobic branch.
+    - is level ke liye: This page does not specify an exact aerobic ATP total; do not insert one into the book statement.
+  - prerequisites: glycolysis converts glucose to pyruvic acid; ATP investment and production; partial versus complete glucose breakdown
+- **p010-i4** · list_point · comparison · both · exam high
+  - • NADH is oxidised to NAD⁺ rather slowly in fermentation, however the reaction is very vigorous in case of aerobic respiration.
+    - compare: How does the book compare NADH oxidation in the two routes? → It describes oxidation of NADH to NAD⁺ as rather slow in fermentation and very vigorous in aerobic respiration.
+    - difference: What receives the electrons in fermentation versus aerobic respiration? → In fermentation an organic acceptor receives electrons from NADH. In aerobic respiration electrons enter an electron transport system and ultimately reduce oxygen. _(outside the book)_
+      - why: Why must NADH be converted back to NAD⁺? → Glycolysis needs NAD⁺ as an electron acceptor. Regeneration prevents the available NAD⁺ pool from becoming exhausted. _(outside the book)_
+    - what: What do NADH and NAD⁺ represent? → They are the reduced and oxidised forms of nicotinamide adenine dinucleotide. The superscript plus indicates charge, not an instruction to add; the symbols have no measurement units. _(outside the book)_
+  - **khola (unpack):**
+    - NADH yaani electrons लेकर चलने वाला NAD का reduced रूप · image: सामान लेकर लौटती delivery गाड़ी
+    - NAD⁺ yaani electrons लेने के लिए उपलब्ध NAD का oxidised रूप · image: अगला सामान लेने को तैयार खाली गाड़ी
+    - oxidised yaani electrons छोड़कर oxidised रूप में बदलना · image: गाड़ी का अपना सामान उतार देना
+    - kyon: Glycolysis needs a renewed supply of NAD⁺ to keep accepting electrons. _[standard]_ → Oxidising NADH regenerates that NAD⁺. _[standard]_ → The page contrasts slow regeneration in fermentation with vigorous oxidation in aerobic respiration. _[book]_
+    - example / jagah: Compare the NADH-to-NAD⁺ return step on the two respiratory branches.
+    - aage: Regeneration of an electron carrier is distinct from the amount of ATP produced.
+    - screen par: Unload an electron carrier and return it to glycolysis.
+    - is level ke liye: The rate wording is qualitative; it supplies no universal rate constant or numerical comparison.
+  - prerequisites: oxidation and reduction as electron transfer; NAD⁺ reduction during glycolysis; electron carriers
+- **p010-i5** · heading · none · both
+  - 12.6 AMPHIBOLIC PATHWAY
+- **p010-i6** · paragraph · process · both · exam high
+  - Glucose is the favoured substrate for respiration. All carbohydrates are usually first converted into glucose before they are used for respiration.
+    - how: How are carbohydrates usually prepared for respiration? → They are first converted into glucose, the favoured respiratory substrate.
+    - when: When does this conversion occur in relation to respiratory use? → It usually precedes their use in respiration.
+      - why: Why is conversion to glucose a useful organising idea? → It connects different carbohydrate sources to the familiar glycolytic route instead of requiring a separate full respiratory pathway for each source. _(outside the book)_
+  - **khola (unpack):**
+    - substrate yaani वह पदार्थ जिस पर कोई reaction या pathway काम करता है · image: चक्की में डाला जाने वाला अनाज
+    - favoured yaani जिसका इस्तेमाल सामान्य तौर पर पसंद किया जाता है · image: कई रास्तों में रोज़ इस्तेमाल होने वाला मुख्य रास्ता
+    - kyon: Respiration must obtain usable fuel from different carbohydrates. _[standard]_ → Carbohydrates are usually converted to glucose before respiratory use. _[book]_ → This leads into the already familiar glycolytic entry route. _[standard]_
+    - example / jagah: Standard example: stored starch in a germinating seed can supply sugars for respiration.
+    - aage: The next question is how non-carbohydrate fuels join the same pathway.
+    - screen par: Funnel carbohydrate sources into glucose.
+    - is level ke liye: Do not replace 'usually' with an absolute claim about every carbohydrate route.
+  - prerequisites: carbohydrates include sugars and starch; glucose enters glycolysis
+- **p010-i7** · paragraph · process · both · exam high
+  - Other substrates can also be respired, as has been mentioned earlier, but then they do not enter the respiratory pathway at the first step. See Figure 12.6 to see the points of entry of different substrates in the respiratory pathway.
+    - how: How can respiration use fuels other than glucose? → Other substrates enter at different points of the respiratory pathway rather than at its first step.
+    - when: When do these substrates join the pathway? → They join after being converted into compounds that correspond to particular respiratory intermediates. _(outside the book)_
+      - why: Why need they not all become glucose first? → A pathway can accept a suitable intermediate at a later reaction; a substrate need not pass through steps before its entry compound. _(outside the book)_
+    - where: Where does the book direct the reader to see the entry map? → Figure 12.6; that figure is referenced but not displayed on this page.
+  - **khola (unpack):**
+    - points of entry yaani pathway में अलग-अलग पदार्थों के जुड़ने की जगहें · image: मुख्य सड़क में बीच-बीच से जुड़ती गलियाँ
+    - kyon: Cells may need to respire fuels other than glucose. _[book]_ → Those fuels join at different entry points rather than the first step. _[book]_ → Conversion into a suitable intermediate makes that later entry possible. _[standard]_
+    - example / jagah: The following examples map fats and proteins onto the respiratory pathway.
+    - aage: Build a shared route with several entry junctions, not several unrelated complete routes.
+    - screen par: Merge side routes into different junctions of one pathway.
+    - is level ke liye: The referenced figure is absent; no unseen labels or arrows are asserted.
+  - prerequisites: a metabolic pathway consists of linked reactions; glycolysis and Krebs’ cycle have intermediates
+- **p010-i8** · paragraph · process · both · exam high
+  - Fats would need to be broken down into glycerol and fatty acids first. If fatty acids were to be respired they would first be degraded to acetyl CoA and enter the pathway. Glycerol would enter the pathway after being converted to PGAL.
+    - how: How do the two components of fats enter respiration? → Fats first yield glycerol and fatty acids. Fatty acids are degraded to acetyl CoA, whereas glycerol is converted to PGAL before entry.
+    - when: When can fatty acids and glycerol enter the shared respiratory pathway? → Fatty acids enter after conversion to acetyl CoA, and glycerol after conversion to PGAL.
+      - why: Why must the two branches be kept distinct? → Their different chemical structures require different conversions: fatty-acid breakdown supplies acetyl units, while glycerol can supply a three-carbon glycolytic intermediate. _(outside the book)_
+    - what: What are acetyl CoA and PGAL? → Acetyl CoA is acetyl coenzyme A, carrying a two-carbon acetyl group. PGAL is phosphoglyceraldehyde, also called glyceraldehyde-3-phosphate, a three-carbon glycolytic intermediate. These names are not numerical formulae and carry no units. _(outside the book)_
+  - **khola (unpack):**
+    - glycerol yaani fat का तीन-carbon वाला हिस्सा, जिससे fatty acids जुड़े होते हैं · image: कई लटकनों को जोड़कर रखने वाला छोटा holder
+    - fatty acids yaani fat के लंबे carbon-chain वाले हिस्से · image: holder से जुड़ी लंबी डोरियाँ
+    - acetyl CoA yaani दो-carbon acetyl हिस्सा लेकर चलने वाला coenzyme A · image: दो टुकड़ों का सामान लेकर जंक्शन पर आती गाड़ी
+    - PGAL yaani glycolysis में मिलने वाला तीन-carbon phosphate वाला पदार्थ · image: मुख्य रास्ते के बीच में मौजूद तीन हिस्सों वाला पड़ाव
+    - kyon: A fat molecule cannot simply enter glycolysis intact. _[standard]_ → It is first separated into glycerol and fatty acids. _[book]_ → The branches become PGAL and acetyl CoA respectively, providing different entry points. _[book]_
+    - example / jagah: Follow one fat molecule into two branches; standard application: use of stored fat in an oil-rich germinating seed.
+    - aage: Acetyl CoA will next serve as the key example of an intermediate also used for synthesis.
+    - screen par: Split fat and merge its two branches at separate junctions.
+    - is level ke liye: Recognise PGAL as glyceraldehyde-3-phosphate; fatty-acid conversion to acetyl CoA is explained by β-oxidation at standard textbook level.
+  - prerequisites: fats contain glycerol and fatty acids; glycolysis intermediates; acetyl CoA links fuel breakdown to Krebs’ cycle
+- **p010-i9** · paragraph · process · both · exam high
+  - The proteins would be degraded by proteases and the individual amino acids (after deamination) depending on their structure would enter the pathway at some stage within the Krebs’ cycle or even as pyruvate or acetyl CoA.
+    - how: How does protein become respiratory fuel? → Proteases degrade proteins to individual amino acids. After deamination, their structure determines entry within the Krebs’ cycle or as pyruvate or acetyl CoA.
+    - when: When does deamination occur in this sequence? → After amino acids are obtained from protein and before their remaining carbon framework is used through respiratory entry routes. _(outside the book)_
+      - why: Why do different amino acids have different entry points? → After removal of the amino group, their carbon skeletons differ and are converted to different respiratory intermediates. _(outside the book)_
+    - what: What do proteases and deamination mean? → Proteases are enzymes that break peptide bonds in proteins. Deamination removes an amino group from an amino acid; it is not the same step as protein digestion. _(outside the book)_
+  - **khola (unpack):**
+    - proteases yaani protein को छोटे टुकड़ों में तोड़ने वाले enzymes · image: मोती की माला के जोड़ काटने वाली कैंची
+    - deamination yaani amino acid से amino group हटाना · image: मुख्य ढाँचा बचाकर उससे जुड़ा एक tag निकालना
+    - Krebs’ cycle yaani respiration की reactions का चक्कर, जिसमें कई intermediate पदार्थ बनते हैं · image: गोल सड़क जिसमें अलग-अलग जगहों पर रास्ते जुड़ते हैं
+    - pyruvate yaani glycolysis के अंत में मिलने वाला तीन-carbon पदार्थ; pyruvic acid का ion वाला रूप · image: glucose टूटने के बाद का तीन हिस्सों वाला पैकेट
+    - kyon: Protein must be converted into usable smaller components before respiratory use. _[standard]_ → Proteases release amino acids, which undergo deamination. _[book]_ → Their structures determine entry as pyruvate, acetyl CoA or Krebs’ cycle intermediates. _[book]_
+    - example / jagah: Trace a protein chain to separate amino acids, then fan their carbon skeletons into the three stated entry possibilities.
+    - aage: Protein metabolism joins the same shared intermediate network used by carbohydrates and fats.
+    - screen par: Cut a chain, remove amino-group tags and route the remaining skeletons.
+    - is level ke liye: NEET trap: proteolysis and deamination are distinct; amino acids do not share one compulsory entry point.
+  - prerequisites: proteins are made of amino acids; enzymes catalyse reactions; pyruvate, acetyl CoA and Krebs’ cycle
+- **p010-i10** · paragraph · cause_effect · both · exam high
+  - Since respiration involves breakdown of substrates, the respiratory process has traditionally been considered a catabolic process and the respiratory pathway as a catabolic pathway.
+    - why: Why does respiration initially appear to be a catabolic pathway? → Its familiar role is the breakdown of respiratory substrates, so it has traditionally been described as catabolic.
+    - how: How should a learner test whether this description is sufficient? → Check whether the pathway only breaks substances down or also supplies compounds for their synthesis. _(outside the book)_
+  - **khola (unpack):**
+    - catabolic process yaani बड़े पदार्थों को छोटे पदार्थों में तोड़ने का काम · image: बड़ी बनी चीज़ खोलकर उसके छोटे हिस्से अलग करना
+    - kyon: We need a name for the substrate-breaking role of respiration. _[standard]_ → Because it breaks down substrates, respiration has traditionally been called catabolic. _[book]_ → That description must be checked against its additional role in synthesis. _[standard]_
+    - example / jagah: Recall fatty-acid breakdown to acetyl CoA.
+    - aage: Sets up the book's challenge to an exclusively catabolic description.
+    - screen par: Label the breakdown side, then leave space for another function.
+    - is level ke liye: Do not reject the catabolic role; reject the claim that it is the whole story.
+  - prerequisites: respiration breaks down fuels; respiratory substrates enter at different intermediates
+- **p010-i11** · question · none · both · exam high
+  - But is this understanding correct?
+    - what: What understanding is the book asking us to reconsider? → The view that the respiratory pathway should be described as catabolic rather than recognising its involvement in both breakdown and synthesis.
+    - why: Why is the traditional description incomplete? → Respiratory intermediates are also withdrawn for synthesis, so the pathway participates in anabolism as well as catabolism.
+  - prerequisites: catabolism means breakdown; respiratory intermediates
+- **p010-i12** · paragraph · cause_effect · both · exam high
+  - We have discussed above, at which points in the respiratory pathway different substrates would enter if they were to be respired and used to derive energy. What is important to recognise is that it is these very compounds that would be withdrawn from the respiratory pathway for the synthesis of the said substrates.
+    - why: Why does the substrate-entry map also matter for synthesis? → The compounds involved at entry points can also be withdrawn from the respiratory pathway to supply synthesis of those substrates.
+    - how: How does withdrawal turn an energy pathway into a source of building material? → An intermediate can be diverted from continued respiratory processing into a biosynthetic route, providing a starting carbon framework for a larger molecule. _(outside the book)_
+      - exception: Does this mean a biosynthetic pathway simply reverses every breakdown reaction? → No. Sharing an intermediate does not mean that the complete degradative and synthetic pathways use identical enzymes or are exact reversals. _(outside the book)_
+  - **khola (unpack):**
+    - withdrawn yaani pathway से किसी पदार्थ को निकालकर दूसरे काम में लगाना · image: रसोई की रखी सामग्री में से थोड़ा हिस्सा दूसरी dish के लिए निकालना
+    - synthesis yaani छोटे पदार्थ जोड़कर नया या बड़ा पदार्थ बनाना · image: अलग हिस्सों को जोड़कर खिलौना बनाना
+    - kyon: An organism needs building materials as well as energy. _[standard]_ → Compounds at respiratory entry points can be withdrawn for synthesis. _[book]_ → The respiratory network therefore links fuel use with construction of molecules. _[book]_
+    - example / jagah: The following acetyl CoA example makes the withdrawal idea concrete.
+    - aage: The pathway must be classified by both its degradative and biosynthetic roles.
+    - screen par: Divert an intermediate from the main route into a synthesis branch.
+    - is level ke liye: A shared intermediate is not evidence that every reaction reverses.
+  - prerequisites: different respiratory entry compounds; a metabolic intermediate is a compound between pathway steps; breakdown versus synthesis
+- **p010-i13** · example · cause_effect · both · exam high
+  - Hence, fatty acids would be broken down to acetyl CoA before entering the respiratory pathway when it is used as a substrate. But when the organism needs to synthesise fatty acids, acetyl CoA would be withdrawn from the respiratory pathway for it. Hence, the respiratory pathway comes into the picture both during breakdown and synthesis of fatty acids. Similarly, during breakdown and synthesis of protein too, respiratory intermediates form the link.
+    - why: Why is acetyl CoA a convincing example of the pathway's dual role? → Fatty-acid breakdown supplies acetyl CoA for respiration, whereas fatty-acid synthesis uses acetyl CoA withdrawn from the respiratory pathway.
+    - how: How does the direction of use depend on the organism's need? → When fatty acids are respiratory fuel, their breakdown feeds acetyl CoA into the pathway. When fatty acids are needed for synthesis, acetyl CoA is taken from the pathway.
+      - how: How is protein metabolism linked to the same idea? → The page states that respiratory intermediates link both protein breakdown and protein synthesis.
+        - why: Why can respiratory intermediates help make protein without being proteins themselves? → Their carbon frameworks can help form amino acids, which can then be assembled into proteins. Amino-acid synthesis also requires a nitrogen source. _(outside the book)_
+  - **khola (unpack):**
+    - respiratory intermediates yaani respiration के बीच के पड़ावों पर बनने और इस्तेमाल होने वाले पदार्थ · image: एक काम के बीच में तैयार हिस्से, जो दूसरे काम में भी लग सकते हैं
+    - kyon: The organism may need either energy from fatty acids or new fatty acids. _[book]_ → Breakdown supplies acetyl CoA, while synthesis draws acetyl CoA from the pathway. _[book]_ → Protein breakdown and synthesis are likewise linked by respiratory intermediates. _[book]_
+    - example / jagah: Hold acetyl CoA fixed as the central junction and change the need from fuel breakdown to fatty-acid synthesis.
+    - aage: The same network supports both breakdown and construction; this justifies the term amphibolic.
+    - screen par: Feed acetyl CoA into the junction, then divert it out toward synthesis.
+    - is level ke liye: The two directions represent different metabolic uses, not a claim that all reactions occur simultaneously or simply reverse.
+  - prerequisites: fatty acids enter as acetyl CoA; proteins are assembled from amino acids; withdrawal of metabolic intermediates
+- **p010-i14** · definition · definition · both · exam high
+  - Breaking down processes within the living organism is catabolism, and synthesis is anabolism. Because the respiratory pathway is involved in both anabolism and catabolism, it would hence be better to consider the respiratory pathway as an amphibolic pathway rather than as a catabolic one.
+    - what: What do catabolism, anabolism and amphibolic pathway mean? → Catabolism means breakdown within a living organism; anabolism means synthesis. A pathway involved in both, as respiration is, is described as amphibolic.
+    - evidence: What evidence on this page supports calling respiration amphibolic? → Fatty acids supply acetyl CoA during breakdown, but acetyl CoA is withdrawn for their synthesis. Respiratory intermediates also link protein breakdown and synthesis.
+      - why: Why is amphibolic more complete than simply catabolic? → It includes both demonstrated functions of the respiratory pathway rather than naming only substrate breakdown.
+      - difference: How should these three terms be kept distinct in an exam? → Catabolic identifies breakdown, anabolic identifies synthesis, and amphibolic identifies participation in both. Amphibolic does not mean that every individual reaction performs both jobs. _(outside the book)_
+  - **khola (unpack):**
+    - catabolism yaani जीव में पदार्थों को तोड़ने वाले काम · image: बनी हुई माला खोलकर मोती अलग करना
+    - anabolism yaani जीव में पदार्थ बनाने वाले काम · image: अलग मोतियों से माला बनाना
+    - amphibolic pathway yaani ऐसा pathway जो तोड़ने और बनाने, दोनों कामों से जुड़ा हो · image: एक साझा workshop जहाँ सामान खोला भी जाता है और नए काम के लिए हिस्से दिए भी जाते हैं
+    - kyon: A breakdown-only label cannot describe a pathway that also supplies synthesis. _[standard]_ → Respiration participates in catabolism and anabolism. _[book]_ → Therefore amphibolic is the better description of its complete role. _[book]_
+    - example / jagah: Use the acetyl CoA junction as the evidence before introducing the name amphibolic.
+    - aage: Respiration is understood as part of an interconnected metabolic network, not merely an ATP-producing breakdown line.
+    - screen par: Bracket breakdown and synthesis together under amphibolic.
+    - is level ke liye: Memory cue: 'amphi' suggests both; classify the pathway's roles, not every reaction separately.
+  - prerequisites: breakdown and synthesis of biological molecules; acetyl CoA links fatty-acid breakdown and synthesis; respiratory intermediates can be withdrawn
+
+## Page 11 · passed after 2 round(s)
+
+Different organic substrates converge on glycolysis, pyruvic acid, acetyl CoA and the Krebs' cycle. Respiratory quotient is the volume of CO₂ evolved divided by the volume of O₂ consumed; it depends on the substrate and equals 1 for completely oxidised carbohydrates.
+
+- **p011-i1** · diagram · figure · image · exam high
+  - A common upper connector spans Fats, Carbohydrates and Proteins. Fats → Fatty acids and glycerol; the left branch descends and turns right into Acetyl CoA, while additional downward arrows below the fats breakdown box point towards the triose-phosphate level without a drawn junction. Carbohydrates → Simple sugars e.g. Glucose → Glucose 6-phosphate → Fructose 1,6 biphosphate [fructose 1,6-bisphosphate] → triose-phosphate level. Dihydroxy Acetone Phosphate ⇌ Glyceraldehyde 3-phosphate; downward arrows from Glyceraldehyde 3-phosphate lead to Pyruvic acid → Acetyl CoA → Krebs' cycle. Proteins → Amino acids; a line descends on the right and turns left into Pyruvic acid. Curved arrows leave Krebs' cycle towards H₂O and CO₂. Intermediate reactions are abbreviated by unlabelled arrows.
+    - what: If glucose is not the available fuel, can other food molecules connect with respiration? → The figure connects fats, carbohydrates and proteins with shared respiratory intermediates rather than showing three isolated final pathways.
+    - which: Which entry points are shown for the different substrates? → Carbohydrates enter through simple sugars and sugar phosphates; the fats branch reaches acetyl CoA; amino acids are shown reaching pyruvic acid. Pyruvic acid then leads to acetyl CoA and the Krebs' cycle.
+      - how: How should the fats branch be understood beyond the abbreviated drawing? → Fatty acids are broken down through β-oxidation to acetyl CoA; glycerol can be converted into a triose-phosphate intermediate that connects with glycolysis. _(outside the book)_
+      - why: Why must the final product arrows not be treated as a complete account of Krebs' cycle chemistry? → The diagram summarises respiration as a whole. Respiratory water is formed chiefly when oxygen is reduced at the end of electron transport; the cycle itself includes both water-consuming and water-producing reactions. _(outside the book)_
+  - **khola (unpack):**
+    - metabolic pathways yaani cell में एक के बाद एक होने वाले chemical बदलावों के रास्ते · image: अलग गलियों से एक मुख्य सड़क पर पहुँचना
+    - kyon: Cells can use different organic molecules as respiratory substrates, so their breakdown routes must be connected. _[book]_ → The diagram shows different entry routes converging on common intermediates. _[book]_ → Shared intermediates allow different fuels to feed the same downstream respiratory machinery. _[standard]_
+    - example / jagah: Respiring plant cells using stored carbohydrate, fat or protein.
+    - aage: The identity of the fuel can change while much of the downstream pathway remains shared; this prepares the question of substrate-dependent RQ.
+    - screen par: Trace three coloured routes and merge them at common intermediates.
+    - is level ke liye: Treat the figure as a schematic, not an exhaustive map of amino-acid entry or water chemistry. The printed 'biphosphate' intends the standard term fructose 1,6-bisphosphate.
+  - prerequisites: glycolysis converts glucose to pyruvate; acetyl CoA connects pyruvate oxidation to the Krebs' cycle
+- **p011-i2** · diagram_label · figure · image · exam high
+  - Fats — boxed substrate label above Fatty acids and glycerol, joined by a downward arrow.
+    - what: What does Fats identify here? → It identifies a starting organic substrate whose breakdown is linked to respiration.
+    - which: Which products follow this box? → The next box contains fatty acids and glycerol.
+      - how: How are these products released from stored fats? → Hydrolysis breaks the ester links of triglycerides, releasing fatty acids and glycerol. _(outside the book)_
+  - **khola (unpack):**
+    - Fats yaani तेल जैसे energy सँभालकर रखने वाले पदार्थ · image: बीज से निकलने वाला तेल
+    - kyon: Stored fat must be broken into usable components before entering respiratory pathways. _[standard]_ → The figure first separates fats into fatty acids and glycerol. _[book]_
+    - example / jagah: Oil stored in an oilseed.
+    - aage: Introduces two components that need different entry routes.
+    - screen par: Split the fat box into its components.
+    - is level ke liye: Do not send intact fat directly into glycolysis.
+  - prerequisites: fats contain fatty acids and glycerol
+- **p011-i3** · diagram_label · figure · both · exam high
+  - Carbohydrates — boxed substrate label leading down to Simple sugars e.g. Glucose.
+    - what: What starting material occupies the central route? → Carbohydrates supply the central sugar-breakdown route.
+    - which: Which simpler molecules follow carbohydrates? → Simple sugars, with glucose as the example, follow this label.
+      - why: Why show simple sugars before glycolysis? → Complex carbohydrates need breakdown into smaller sugars that can be converted into glycolytic intermediates. _(outside the book)_
+  - **khola (unpack):**
+    - Carbohydrates yaani sugar और starch जैसे पदार्थ जिनसे energy मिल सकती है · image: आलू में जमा starch
+    - kyon: A stored carbohydrate cannot be read as an intact molecule moving through every glycolytic step. _[standard]_ → The figure inserts simple sugars before sugar-phosphate intermediates. _[book]_
+    - example / jagah: Stored starch supplying sugars in a germinating seed.
+    - aage: Provides the substrate class used to explain RQ = 1.
+    - screen par: Break a carbohydrate chain into sugar units.
+    - is level ke liye: Distinguish the substrate class from its glucose example.
+  - prerequisites: complex carbohydrates can be broken into sugars
+- **p011-i4** · diagram_label · figure · image · exam high
+  - Proteins — boxed substrate label with a downward arrow to Amino acids.
+    - what: What does the protein branch add to the map? → It shows that protein breakdown can also supply material to respiration.
+    - which: Which smaller units follow proteins? → The branch first leads to amino acids.
+      - how: How do proteins yield these smaller units? → Hydrolysis of peptide bonds releases amino acids. _(outside the book)_
+  - **khola (unpack):**
+    - Proteins yaani amino acids की जुड़ी हुई लंबी chains · image: मोतियों की माला
+    - kyon: To use a protein's carbon framework, its chain must first be broken down. _[standard]_ → The diagram places amino acids between proteins and respiratory intermediates. _[book]_
+    - example / jagah: Protein breakdown in a plant cell.
+    - aage: Leads to the question of how amino-acid carbon enters respiration.
+    - screen par: Separate a chain into amino-acid units.
+    - is level ke liye: Do not confuse protein breakdown with direct entry of intact protein into the Krebs' cycle.
+  - prerequisites: proteins are built from amino acids
+- **p011-i5** · diagram_label · figure · both · exam high
+  - Fatty acids and glycerol — products below Fats; the left descending line reaches Acetyl CoA, and additional downward arrows below the box are schematic.
+    - what: What does this combined box contain? → It groups the two kinds of components obtained from fat breakdown: fatty acids and glycerol.
+    - which: Which downstream junction does the long left branch reach? → It reaches acetyl CoA, below pyruvic acid.
+      - how: How do the two components differ in their entry routes? → Fatty acids yield acetyl CoA through β-oxidation. Glycerol is converted through phosphorylated intermediates to a triose phosphate, connecting it with glycolysis. _(outside the book)_
+  - **khola (unpack):**
+    - Fatty acids yaani fat के लंबे carbon-chain वाले हिस्से · image: एक लंबे धागे जैसे हिस्से
+    - glycerol yaani fat का तीन carbon वाला जोड़ने वाला हिस्सा · image: तीन जगह पकड़ वाला छोटा जोड़
+    - kyon: Fat breakdown gives chemically different components, so one identical entry route would be misleading. _[standard]_ → Fatty acids supply acetyl CoA while glycerol can supply a triose-phosphate intermediate. _[standard]_
+    - example / jagah: Fat reserves mobilised in an oilseed.
+    - aage: Shows that a substrate can enter below the beginning of glycolysis.
+    - screen par: Fork the two components and join them at different levels.
+    - is level ke liye: The printed arrows abbreviate reactions; do not invent a visible junction for the floating arrows.
+  - prerequisites: fat composition; glycolysis; acetyl CoA
+- **p011-i6** · diagram_label · figure · image · exam high
+  - Simple sugars e.g. Glucose — boxed label between Carbohydrates and Glucose 6-phosphate.
+    - what: What example of a simple sugar is named? → Glucose is the example used to follow carbohydrate breakdown.
+    - which: Which labelled intermediate follows it? → Glucose 6-phosphate is immediately below it.
+      - how: How does glucose become glucose 6-phosphate? → A phosphate group is transferred from ATP to glucose in a phosphorylation reaction. _(outside the book)_
+  - **khola (unpack):**
+    - Glucose yaani छह carbon वाला एक simple sugar · image: energy के लिए इस्तेमाल होने वाला छोटा fuel packet
+    - kyon: To follow carbohydrate use, choose a named sugar rather than an unspecified mixture. _[standard]_ → The figure uses glucose and then shows its phosphorylated form. _[book]_
+    - example / jagah: Glycolysis in the cytoplasm of a plant cell.
+    - aage: Starts the labelled glycolytic sequence.
+    - screen par: Attach a phosphate marker to glucose.
+    - is level ke liye: Glucose is an example of simple sugars, not a synonym for every carbohydrate.
+  - prerequisites: glucose is a simple sugar; ATP transfers phosphate
+- **p011-i7** · diagram_label · figure · image · exam high
+  - Amino acids — boxed label whose right-side descending line turns left into Pyruvic acid.
+    - what: What material links protein breakdown to the respiratory route? → Amino acids are shown between proteins and pyruvic acid.
+    - which: Which junction does their arrow reach in this figure? → The drawn arrow reaches pyruvic acid.
+      - how: How can amino acids become respiratory substrates? → After removal of their amino group, their carbon skeletons can enter respiration as pyruvate, acetyl CoA or Krebs' cycle intermediates, depending on the amino acid. _(outside the book)_
+  - **khola (unpack):**
+    - Amino acids yaani protein बनाने वाली छोटी units जिनमें amino group होता है · image: माला से अलग हुए मोती
+    - kyon: Amino-acid carbon can be used for energy, but the nitrogen-containing group requires removal. _[standard]_ → The remaining carbon skeleton can connect with respiratory intermediates. _[standard]_
+    - example / jagah: Amino-acid breakdown in a respiring cell.
+    - aage: Explains the protein branch without claiming a universal pyruvate entry.
+    - screen par: Remove an amino-group marker and merge the carbon skeleton.
+    - is level ke liye: NEET distinction: diagrammatic entry versus the range of possible biochemical entries.
+  - prerequisites: amino acids contain amino groups and carbon skeletons
+- **p011-i8** · diagram_label · figure · both · exam medium
+  - Glucose 6-phosphate — between Simple sugars e.g. Glucose and Fructose 1,6 biphosphate [fructose 1,6-bisphosphate].
+    - what: What does the name glucose 6-phosphate indicate? → It names glucose carrying a phosphate group on carbon 6. _(outside the book)_
+    - which: Which labelled compound follows it? → The next named compound is the fructose intermediate printed as 'Fructose 1,6 biphosphate', with intermediate arrows between them.
+      - how: How should the arrows between these labels be read? → They abbreviate multiple reactions, including conversion to fructose 6-phosphate before a second phosphorylation produces fructose 1,6-bisphosphate. _(outside the book)_
+  - **khola (unpack):**
+    - Glucose 6-phosphate yaani glucose जिसके carbon 6 पर phosphate लगा है · image: छठे स्थान पर लगा छोटा tag
+    - kyon: To track changes to a sugar, the position of its phosphate must be identified. _[standard]_ → The number 6 identifies the carbon bearing that group. _[standard]_
+    - example / jagah: Early glycolysis in the cytoplasm.
+    - aage: Connects glucose to the later bisphosphate stage.
+    - screen par: Highlight carbon 6 and its phosphate.
+    - is level ke liye: Keep glucose 6-phosphate distinct from fructose 6-phosphate.
+  - prerequisites: carbon numbering in sugars; phosphorylation
+- **p011-i9** · diagram_label · figure · both · exam high
+  - Fructose 1,6 biphosphate [fructose 1,6-bisphosphate] — below Glucose 6-phosphate and above the triose-phosphate level.
+    - what: What is the intended standard term, and what do 1,6 and bisphosphate mean? → The intended term is fructose 1,6-bisphosphate: two separate phosphate groups are attached at carbons 1 and 6 of fructose. The printed 'biphosphate' is a typo. _(outside the book)_
+    - which: Which labelled level follows this compound? → The figure next shows dihydroxy acetone phosphate and glyceraldehyde 3-phosphate.
+      - how: How does this six-carbon compound connect to those products? → It is cleaved into two three-carbon sugar phosphates. _(outside the book)_
+  - **khola (unpack):**
+    - Fructose 1,6 biphosphate [fructose 1,6-bisphosphate] yaani fructose जिसके carbon 1 और 6 पर अलग-अलग phosphate हैं; सही standard नाम में bisphosphate आता है · image: दो अलग जगह लगे दो tags
+    - kyon: The pathway needs to connect a six-carbon sugar with smaller three-carbon units. _[standard]_ → Cleavage of fructose 1,6-bisphosphate produces the two triose phosphates. _[standard]_
+    - example / jagah: The cleavage stage of glycolysis.
+    - aage: Explains the two neighbouring triose labels.
+    - screen par: Split a six-carbon chain into two three-carbon chains.
+    - is level ke liye: Bisphosphate indicates separate phosphate positions; retain both carbon numbers. Explicitly distinguish the standard term from the printed 'biphosphate'.
+  - prerequisites: six-carbon and three-carbon sugars; phosphate groups
+- **p011-i10** · diagram_label · figure · both · exam high
+  - Dihydroxy Acetone Phosphate [Dihydroxyacetone phosphate] — left triose-phosphate label, linked reversibly to Glyceraldehyde 3-phosphate.
+    - what: What does this left-hand label identify? → It identifies the triose phosphate paired with glyceraldehyde 3-phosphate by two opposing arrows.
+    - which: Which label is its interconversion partner? → Glyceraldehyde 3-phosphate is its partner.
+      - how: How does this branch continue towards pyruvate? → Dihydroxyacetone phosphate is isomerised to glyceraldehyde 3-phosphate, which enters the subsequent glycolytic reactions. _(outside the book)_
+  - **khola (unpack):**
+    - Dihydroxyacetone phosphate yaani तीन carbon वाला sugar phosphate, जिसे DHAP भी कहते हैं · image: मुख्य सड़क से जुड़ती एक छोटी side lane
+    - kyon: Cleavage makes two different triose phosphates, but the downstream route uses glyceraldehyde 3-phosphate. _[standard]_ → Interconversion allows the DHAP carbon to join that same route. _[standard]_
+    - example / jagah: Glycolysis after the six-carbon sugar splits.
+    - aage: Both three-carbon portions can contribute to pyruvate formation.
+    - screen par: Move a three-carbon unit across the reversible arrows.
+    - is level ke liye: DHAP is the standard abbreviation; the printed label separates the words unusually.
+  - prerequisites: three-carbon sugar phosphates; reversible reactions
+- **p011-i11** · diagram_label · figure · both · exam high
+  - Glyceraldehyde 3-phosphate — right triose-phosphate label; opposing horizontal arrows connect it to Dihydroxy Acetone Phosphate, and downward arrows lead to Pyruvic acid.
+    - what: What is the role of this labelled junction? → It connects the reversible triose-phosphate pair with the downward pathway to pyruvic acid.
+    - which: Which final glycolytic product lies below it? → Pyruvic acid lies below the series of downward arrows.
+      - how: How does this compound lead to pyruvate? → Several glycolytic reactions oxidise and rearrange the three-carbon intermediate, generating NADH and ATP before pyruvate is formed. _(outside the book)_
+  - **khola (unpack):**
+    - Glyceraldehyde 3-phosphate yaani तीन carbon वाला sugar जिसके carbon 3 पर phosphate है · image: आगे के रास्ते में प्रवेश करता तीन हिस्सों वाला packet
+    - kyon: The two triose products need a shared continuation towards pyruvate. _[standard]_ → The diagram places the downward continuation at glyceraldehyde 3-phosphate. _[book]_
+    - example / jagah: The energy-yielding part of glycolysis.
+    - aage: Connects carbohydrate and possible glycerol entry with pyruvate.
+    - screen par: Merge the triose routes and follow the downward arrows.
+    - is level ke liye: Also called GAP or PGAL in standard terminology; keep distinct from DHAP.
+  - prerequisites: glycolysis; ATP and NADH
+- **p011-i12** · diagram_label · figure · both · exam high
+  - Pyruvic acid — receives downward arrows from the glyceraldehyde 3-phosphate route and a leftward arrow from the amino-acid branch; leads down to Acetyl CoA.
+    - what: What makes pyruvic acid a junction in this drawing? → Both the central sugar route and the right amino-acid route reach it before the pathway continues to acetyl CoA.
+    - which: Which compound follows it? → Acetyl CoA follows pyruvic acid.
+      - how: How is pyruvate converted to acetyl CoA? → Oxidative decarboxylation removes one carbon as CO₂, reduces NAD⁺ to NADH and joins the remaining two-carbon acetyl group to coenzyme A. _(outside the book)_
+  - **khola (unpack):**
+    - Pyruvic acid yaani glycolysis के अंत में बनने वाला तीन carbon का पदार्थ · image: दो रास्तों के मिलने वाला चौराहा
+    - kyon: Sugar breakdown must connect with the acetyl entry stage. _[standard]_ → The figure places pyruvic acid immediately before acetyl CoA. _[book]_ → Loss of one carbon leaves the two-carbon acetyl group. _[standard]_
+    - example / jagah: Pyruvate is formed by glycolysis in the cytoplasm and oxidised in mitochondria in aerobic plant cells.
+    - aage: Connects glycolytic carbon to the Krebs' cycle through acetyl CoA.
+    - screen par: Merge arrows, remove one carbon, and pass the remaining pair onward.
+    - is level ke liye: Pyruvate is the commonly used name for the ionised form.
+  - prerequisites: glycolysis produces a three-carbon product; decarboxylation releases CO₂
+- **p011-i13** · diagram_label · figure · both · exam high
+  - Acetyl CoA — receives the arrow from Pyruvic acid and the long left branch from fat breakdown; points down into Krebs' cycle.
+    - what: What is acetyl CoA? → It is a two-carbon acetyl group carried by coenzyme A. _(outside the book)_
+    - which: Which routes converge at this label? → The pyruvic-acid route and the long fat-breakdown branch converge before the Krebs' cycle.
+      - how: How does the acetyl group enter the cycle? → It combines with oxaloacetate to form citrate, releasing coenzyme A. _(outside the book)_
+  - **khola (unpack):**
+    - Acetyl CoA yaani coenzyme A से जुड़ा दो carbon वाला acetyl हिस्सा · image: दो सामान लेकर आया carrier
+    - kyon: Different fuels need a common form for feeding the cycle. _[standard]_ → The figure converges the pyruvate and fat routes at acetyl CoA. _[book]_
+    - example / jagah: Mitochondrial matrix in aerobic plant cells.
+    - aage: Makes the common downstream pathway visible.
+    - screen par: Join two input arrows at one carrier.
+    - is level ke liye: CoA means coenzyme A; the acetyl group, not the entire carrier, supplies the two carbons.
+  - prerequisites: two-carbon acetyl group; Krebs' cycle
+- **p011-i14** · diagram_label · figure · image · exam high
+  - Krebs' cycle — circular pathway receiving the downward arrow from Acetyl CoA, with curved arrows towards H₂O and CO₂.
+    - what: What does the circular label represent? → It represents the shared cyclic pathway downstream of acetyl CoA.
+    - which: Which labelled input reaches it? → Acetyl CoA reaches the cycle from above.
+      - why: Why is the pathway called a cycle? → Its reactions regenerate oxaloacetate, which can accept another acetyl group. _(outside the book)_
+  - **khola (unpack):**
+    - Krebs' cycle yaani reactions का ऐसा चक्कर जिसमें acetyl हिस्सा टूटता है और acceptor फिर बनता है · image: बार-बार वापस शुरुआती जगह पहुँचती घूमती सवारी
+    - kyon: Incoming acetyl groups need continued processing. _[standard]_ → The acceptor is regenerated, allowing repeated operation of the pathway. _[standard]_
+    - example / jagah: Mitochondrial matrix of a respiring plant cell.
+    - aage: Feeds reduced carriers into electron transport and contributes CO₂ to respiratory gas output.
+    - screen par: Rotate around the cycle and regenerate the acceptor.
+    - is level ke liye: The page is a pathway overview; detailed cycle reactions are not newly listed here.
+  - prerequisites: acetyl CoA; a cycle regenerates a starting acceptor
+- **p011-i15** · diagram_label · figure · image · exam medium
+  - H₂O — water, shown at the end of a curved arrow leaving the Krebs' cycle region. The subscript 2 indicates two hydrogen atoms per water molecule; O denotes oxygen.
+    - what: What molecule does H₂O represent? → It represents water, one of the final products named in the figure's overview of respiration.
+    - which: Which visual mark associates it with the pathway? → A curved outward arrow from the cycle region points towards the H₂O label.
+      - how: How is respiratory water formed in the detailed aerobic pathway? → Oxygen accepts electrons and protons at the end of electron transport and is reduced to water. _(outside the book)_
+  - **khola (unpack):**
+    - H₂O yaani पानी का chemical formula · image: पानी की एक बूँद
+    - kyon: An overall breakdown map must show the final products. _[standard]_ → The figure names water alongside carbon dioxide. _[book]_
+    - example / jagah: Water formation at the end of mitochondrial electron transport.
+    - aage: Water is a product but is not the numerator of RQ.
+    - screen par: Reveal water as an overall output.
+    - is level ke liye: RQ compares CO₂ and O₂, not H₂O.
+  - prerequisites: chemical subscripts; oxygen is the terminal electron acceptor
+- **p011-i16** · diagram_label · figure · image · exam high
+  - CO₂ — carbon dioxide, at the end of the curved arrow to the right of Krebs' cycle. C denotes carbon; O denotes oxygen; the subscript 2 indicates two oxygen atoms per molecule.
+    - what: What output does CO₂ identify? → It identifies carbon dioxide released during respiratory breakdown.
+    - which: Which later measurement uses this output? → The volume of CO₂ evolved is the numerator of respiratory quotient.
+      - how: How is carbon dioxide released in the pathway? → Decarboxylation reactions release carbon as CO₂, including during pyruvate oxidation and the Krebs' cycle. _(outside the book)_
+  - **khola (unpack):**
+    - CO₂ yaani एक carbon और दो oxygen atoms वाली gas · image: बाहर निकलती gas को नापने वाला cylinder
+    - kyon: To compare fuels, respiration needs a measurable output. _[standard]_ → The page uses evolved CO₂ volume as one part of RQ. _[book]_
+    - example / jagah: CO₂ released by respiring germinating seeds.
+    - aage: Bridges the metabolic map and the next section's gas ratio.
+    - screen par: Collect outgoing CO₂ in a marked volume.
+    - is level ke liye: CO₂ is released; O₂ is consumed.
+  - prerequisites: chemical formula subscripts; decarboxylation
+- **p011-i17** · caption · figure · both · exam medium
+  - Figure 12.6 Interrelationship among metabolic pathways showing respiration mediated breakdown of different organic molecules to CO₂ and H₂O
+    - what: What is the figure's central message? → Respiratory breakdown of different organic molecules is interconnected and leads to carbon dioxide and water.
+    - which: Which organic-molecule classes illustrate this relationship? → Fats, carbohydrates and proteins provide the three illustrated starting classes.
+      - why: Why call these pathways interrelated? → Their branches join shared intermediates, particularly pyruvic acid and acetyl CoA, rather than remaining separate throughout.
+  - **khola (unpack):**
+    - Interrelationship yaani अलग रास्तों का आपस में जुड़ना · image: अलग गलियों का एक सड़क में मिलना
+    - kyon: A list of fuels alone does not explain how one cell uses them. _[standard]_ → The connected map shows their common respiratory destinations. _[book]_
+    - example / jagah: Figure 12.6 as a whole.
+    - aage: Summarises pathway convergence before comparing respiratory gas volumes.
+    - screen par: Zoom out to reveal the connected network.
+    - is level ke liye: Keep the overall-product interpretation distinct from individual reaction stoichiometry.
+  - prerequisites: respiratory substrates; shared metabolic intermediates
+- **p011-i18** · heading · none · both
+  - 12.7 RESPIRATORY QUOTIENT
+- **p011-i19** · paragraph · process · both · exam high
+  - Let us now look at another aspect of respiration. As you know, during aerobic respiration, O₂ is consumed and CO₂ is released.
+    - how: Before defining a ratio, which two gas changes should we recall? → Oxygen is consumed and carbon dioxide is released during aerobic respiration.
+    - when: When is this gas exchange being discussed? → The statement refers to aerobic respiration.
+      - why: Why does aerobic respiration consume oxygen? → Oxygen acts as the terminal electron acceptor in the electron transport system and is reduced to water. _(outside the book)_
+      - how: How is CO₂ release different from oxygen consumption? → CO₂ is released through decarboxylation of carbon compounds, whereas oxygen is used at the end of electron transport; they are not simply opposite sides of one gas-conversion reaction. _(outside the book)_
+  - **khola (unpack):**
+    - O₂ yaani दो oxygen atoms वाली oxygen gas जो यहाँ खर्च होती है · image: अंदर जाता gas का तीर
+    - evolved yaani बनकर बाहर निकली हुई · image: बाहर इकट्ठी होती gas
+    - kyon: To compare respiration using gases, first identify the gas used and the gas released. _[standard]_ → The page identifies O₂ consumption and CO₂ release during aerobic respiration. _[book]_
+    - example / jagah: Aerobically respiring germinating seeds.
+    - aage: Supplies the two quantities needed to define RQ.
+    - screen par: Draw O₂ arrows inward and CO₂ arrows outward.
+    - is level ke liye: The subscript 2 counts atoms in each molecule; it is not a measured gas volume.
+  - prerequisites: aerobic respiration; electron transport; carbon dioxide release
+- **p011-i20** · definition · definition · both · exam high
+  - The ratio of the volume of CO₂ evolved to the volume of O₂ consumed in respiration is called the respiratory quotient (RQ) or respiratory ratio.
+    - what: How can the outgoing and incoming respiratory gases be compared in one number? → Respiratory quotient compares the volume of carbon dioxide evolved with the volume of oxygen consumed, in that order.
+    - evidence: What wording fixes the order and alternative name? → The definition says CO₂ evolved 'to' O₂ consumed and explicitly calls the quantity respiratory quotient or respiratory ratio.
+      - how: How should the two gas volumes be made comparable? → Use matching volume units, the same observation interval and comparable temperature and pressure conditions. _(outside the book)_
+      - why: Why is RQ not simply the amount of CO₂ released? → It expresses CO₂ output relative to oxygen uptake. A larger CO₂ volume alone does not determine the quotient unless oxygen consumption is also known. _(outside the book)_
+  - **khola (unpack):**
+    - respiratory quotient (RQ) yaani निकली CO₂ के volume को खर्च हुई O₂ के volume से भाग देने पर मिला number · image: बाहर और अंदर की दो gas syringes की readings का भाग
+    - volume yaani gas कितनी जगह घेरती है · image: syringe में gas की mL reading
+    - kyon: Two gas measurements need a common comparison rather than two separate totals. _[standard]_ → The book defines CO₂ volume divided by O₂ volume as RQ. _[book]_ → This ratio can then be related to the respiratory substrate. _[book]_
+    - example / jagah: Gas measurements from a set of respiring seeds.
+    - aage: Turns gas exchange into a substrate-dependent numerical measure.
+    - screen par: Place outgoing CO₂ above incoming O₂ in a fraction.
+    - is level ke liye: RQ has no unit when the two volumes use the same units.
+  - prerequisites: a ratio means division; gas volume; CO₂ release and O₂ uptake
+- **p011-i21** · equation · facts_numbers · both · exam high
+  - RQ = (volume of CO₂ evolved)/(volume of O₂ consumed)
+    - what: What does each term in the boxed formula mean and what are its units? → RQ is respiratory quotient. The numerator is the volume of carbon dioxide released and the denominator is the volume of oxygen used. Each volume can be in mL or L, using the same unit; their ratio is dimensionless. _(outside the book)_
+    - evidence: Which gas occupies each position in the printed fraction? → The box places volume of CO₂ evolved above the fraction line and volume of O₂ consumed below it.
+      - how: How would RQ be calculated for an illustrative 10 mL CO₂ output and 10 mL O₂ consumption? → RQ = 10 mL/10 mL = 1; the volume units cancel. _(outside the book)_
+      - why: Why must matching volume units be used? → The numbers must represent the same scale before division; otherwise a unit conversion difference would be mistaken for a biological difference. _(outside the book)_
+  - **khola (unpack):**
+    - RQ yaani दो gas volumes का unit-रहित ratio · image: एक जैसी दो readings को काटकर बचा 1
+    - kyon: A definition must be turned into a calculation without reversing the gases. _[standard]_ → Put CO₂ released in the numerator and O₂ used in the denominator. _[book]_ → Use matching units so the units cancel. _[standard]_
+    - example / jagah: Illustrative calculation: 10 mL CO₂ ÷ 10 mL O₂ = 1, not book-supplied experimental data.
+    - aage: Allows the statement RQ = 1 to be understood as equality of gas volumes.
+    - screen par: Insert readings into the fraction and cancel mL.
+    - is level ke liye: Volume ratios can be related to gaseous stoichiometric coefficients at the same temperature and pressure.
+  - prerequisites: division; matching measurement units; RQ definition
+- **p011-i22** · paragraph · cause_effect · both · exam high
+  - The respiratory quotient depends upon the type of respiratory substrate used during respiration.
+    - why: Why should RQ not be treated as one fixed number for respiration? → The page states that its value depends on the type of respiratory substrate being used.
+    - how: How can substrate chemistry change this gas ratio? → Different substrates differ in carbon, hydrogen and oxygen composition, so complete oxidation can require different oxygen uptake relative to carbon dioxide output. _(outside the book)_
+      - what: What does respiratory substrate mean here? → It is the organic material being broken down and oxidised to supply energy during respiration. _(outside the book)_
+  - **khola (unpack):**
+    - respiratory substrate yaani वह पदार्थ जिसे respiration में तोड़कर energy ली जा रही है · image: चूल्हे में डाला जा रहा अलग-अलग fuel
+    - kyon: Different fuels enter respiration, so ask whether their gas requirements are identical. _[standard]_ → Their chemical compositions differ, changing oxygen demand relative to CO₂ production. _[standard]_ → Therefore the page makes RQ dependent on substrate type. _[book]_
+    - example / jagah: Carbohydrate use is the first case developed in the following paragraph.
+    - aage: Prepares a conditional value rather than the false rule that every RQ equals 1.
+    - screen par: Change the fuel card while retaining the same gas-volume fraction.
+    - is level ke liye: Substrate identity is the variable emphasised on this page; do not infer a fuel from CO₂ output alone.
+  - prerequisites: RQ formula; different organic substrates have different compositions
+- **p011-i23** · paragraph · cause_effect · both · exam high
+  - When carbohydrates are used as substrate and are completely oxidised, the RQ will be 1, because equal amounts of CO₂ and O₂ are evolved and consumed, respectively, as shown in the equation below :
+    - why: Why is the stated RQ equal to 1 for carbohydrates? → Under the stated condition of complete oxidation, equal amounts of CO₂ are evolved and O₂ consumed, so the numerator equals the denominator.
+    - how: How does the equality produce the numerical result? → Dividing equal nonzero gas volumes gives 1, irrespective of the common volume scale. _(outside the book)_
+      - evidence: What standard glucose equation illustrates the equality? → C₆H₁₂O₆ + 6O₂ → 6CO₂ + 6H₂O. The coefficients give equal oxygen consumption and carbon dioxide production; at comparable conditions the gas-volume ratio is 6/6 = 1. _(outside the book)_
+      - exception: What condition must not be dropped from this statement? → The carbohydrate must be completely oxidised. The page does not state that every kind of respiration using carbohydrate has RQ = 1.
+  - **khola (unpack):**
+    - completely oxidised yaani fuel का carbon अंत तक CO₂ में बदल जाना · image: अधूरा टुकड़ा छोड़े बिना पूरी प्रक्रिया खत्म करना
+    - kyon: To find RQ for one fuel class, specify both the substrate and completeness of oxidation. _[standard]_ → The book states equal CO₂ evolution and O₂ consumption for complete carbohydrate oxidation. _[book]_ → Equal numerator and denominator give RQ = 1. _[standard]_
+    - example / jagah: Complete aerobic oxidation of glucose; the standard equation supplied in the explanation is outside support, not an equation visible on this page.
+    - aage: Establishes the carbohydrate reference value for later comparisons with other substrates.
+    - screen par: Balance equal gas-volume columns and simplify their fraction to 1.
+    - is level ke liye: NEET traps: reversing the gases, using their masses, or omitting complete oxidation. In the supporting equation C, H and O denote carbon, hydrogen and oxygen; subscripts count atoms and coefficients count stoichiometric molecular or mole amounts.
+  - prerequisites: RQ is CO₂ volume divided by O₂ volume; complete oxidation; balanced chemical equations
+
+## Page 12 · passed after 2 round(s)
+
+Glucose has RQ 1.0, tripalmitin approximately 0.7 and proteins approximately 0.9; organisms commonly use mixed respiratory substrates. The summary reviews diffusion-based gas exchange in plants, cellular respiration, cytoplasmic glycolysis, anaerobic fermentation and mitochondrial oxidation leading towards ATP synthesis.
+
+- **p012-i1** · equation · facts_numbers · both · exam high
+  - C₆H₁₂O₆ + 6O₂ → 6CO₂ + 6H₂O + Energy
+RQ = 6CO₂/6O₂ = 1.0
+    - what: What does this reaction say about glucose respiration? → One glucose reacts with six oxygen molecules to produce six carbon dioxide molecules, six water molecules and released energy.
+    - evidence: What numerical evidence gives RQ 1.0? → The carbon dioxide and oxygen coefficients are both six, so their ratio is 6/6 = 1.0.
+      - how: How should the symbols and units in the RQ expression be interpreted? → C₆H₁₂O₆ is glucose, O₂ oxygen, CO₂ carbon dioxide and H₂O water; the arrow indicates conversion into products. Coefficients express molecular or molar proportions. RQ means respiratory quotient: carbon dioxide evolved divided by oxygen consumed, measured in matching gas-volume or molar units. Those units cancel, making RQ dimensionless; water and energy do not enter the ratio. _(outside the book)_
+  - **khola (unpack):**
+    - RQ yaani बनी CO₂ और खर्च हुई O₂ का अनुपात · image: एक हिसाब में बाहर आई gas को अंदर गई gas से भाग देना
+    - kyon: To compare respiratory fuels, compare carbon dioxide output with oxygen input. _[standard]_ → Glucose produces six CO₂ for six O₂ consumed, giving RQ 1.0. _[book]_
+    - example / jagah: The glucose oxidation equation in the top panel.
+    - aage: Provides the reference value against which fats and proteins are compared.
+    - screen par: Count six gas units on each side, then divide.
+    - is level ke liye: RQ is dimensionless and is not the energy yield.
+  - prerequisites: chemical reaction coefficients; oxygen consumption and carbon dioxide evolution
+- **p012-i2** · example · facts_numbers · both · exam high
+  - When fats are used in respiration, the RQ is less than 1. Calculations for a fatty acid [triglyceride], tripalmitin, if used as a substrate is shown:
+2(C₅₁H₉₈O₆) + 145O₂ → 102CO₂ + 98H₂O + energy
+Tripalmitin
+RQ = 102CO₂/145O₂ = 0.7
+    - what: What do the tripalmitin equation and its symbols represent? → Two units of tripalmitin, C₅₁H₉₈O₆, consume 145 O₂ and produce 102 CO₂ and 98 H₂O with energy release. The arrow separates reactants from products.
+    - evidence: What shows that the RQ is below one? → There are fewer CO₂ units produced than O₂ units consumed: 102/145 is approximately 0.7.
+      - why: Why do fats require proportionally more external oxygen than glucose? → Fats contain relatively little oxygen compared with their carbon and hydrogen. Oxidising them completely therefore requires proportionally more oxygen uptake, lowering CO₂/O₂. _(outside the book)_
+      - how: How should the printed fatty-acid description and rounded ratio be handled? → Tripalmitin is a triglyceride formed from glycerol and palmitic acid, not itself a fatty acid. The gas ratio is about 0.703, printed to one decimal place as 0.7, and has no unit. _(outside the book)_
+  - **khola (unpack):**
+    - substrate yaani वह पदार्थ जिसे reaction में इस्तेमाल करके बदला जाता है · image: चूल्हे में जलने वाला ईंधन
+    - Tripalmitin yaani एक fat, जो glycerol और palmitic acid से बनता है · image: एक पकड़ से जुड़ी तीन लंबी डोरियाँ
+    - kyon: A different fuel may need a different oxygen input for complete oxidation. _[standard]_ → Tripalmitin consumes 145 O₂ while releasing 102 CO₂. _[book]_ → Dividing output by input gives a value below one, approximately 0.7. _[book]_
+    - example / jagah: Tripalmitin oxidation in the second yellow panel.
+    - aage: Oxygen consumption need not equal carbon dioxide production.
+    - screen par: Compare unequal gas counters and divide 102 by 145.
+    - is level ke liye: Do not use the substrate coefficient 2 or the water coefficient 98 in RQ.
+  - prerequisites: RQ as CO₂ evolved/O₂ consumed; chemical coefficients; carbohydrates and fats
+- **p012-i3** · paragraph · facts_numbers · both · exam high
+  - When proteins are respiratory substrates the ratio would be about 0.9.
+    - what: What RQ is associated with proteins here? → The page assigns proteins an approximate RQ of 0.9.
+    - evidence: Does the page derive the protein value? → It states about 0.9 without supplying a protein oxidation equation or calculation.
+      - how: How does this fit the substrate comparison? → The stated protein value lies between tripalmitin's 0.7 and glucose's 1.0.
+  - **khola (unpack):**
+    - proteins yaani amino acids से बने बड़े पदार्थ, जिनसे energy भी मिल सकती है · image: मोतियों की लंबी माला
+    - kyon: RQ comparison must include fuels other than glucose and fat. _[standard]_ → For proteins the page gives approximately 0.9. _[book]_
+    - example / jagah: Protein used as a respiratory substrate.
+    - aage: Completes the glucose–fat–protein RQ comparison.
+    - screen par: Place 0.9 between 0.7 and 1.0.
+    - is level ke liye: The word 'about' matters; no universal protein equation is provided.
+  - prerequisites: RQ; proteins as organic molecules
+- **p012-i4** · paragraph · cause_effect · both · exam high
+  - What is important to recognise is that in living organisms, respiratory substrates are often more than one; pure proteins or fats are never used as respiratory substrates.
+    - what: What qualification follows the ideal fuel calculations? → Living organisms often use more than one respiratory substrate; the text says pure proteins or fats are never used as respiratory substrates.
+    - why: Why does this not contradict the fat and protein examples? → Those examples isolate the contribution of one fuel for calculation. They do not establish that an entire organism is respiring exclusively on that fuel. _(outside the book)_
+      - how: How is RQ interpreted when fuels are mixed? → Total CO₂ output is divided by total O₂ uptake. It is not generally the simple arithmetic mean of individual fuel RQs; their oxygen-use contributions matter. _(outside the book)_
+  - **khola (unpack):**
+    - pure proteins or fats yaani यहाँ मतलब है सिर्फ protein या सिर्फ fat को अकेला respiratory fuel मानना · image: मिश्रित खाने को केवल एक चीज़ का खाना न समझना
+    - kyon: A single-fuel calculation can be mistaken for the whole organism's behaviour. _[standard]_ → The book says organisms often use more than one substrate. _[book]_ → Consequently, separate textbook fuel values need not describe a mixed whole-organism measurement exactly. _[standard]_
+    - example / jagah: Living organisms using mixed respiratory substrates.
+    - aage: Distinguishes model equations from biological fuel mixtures.
+    - screen par: Merge fuel streams into one respiration pathway.
+    - is level ke liye: Resolve the apparent contradiction with the preceding equations explicitly.
+  - prerequisites: individual substrate RQ values; ratios
+- **p012-i5** · heading · none · both
+  - SUMMARY
+- **p012-i6** · paragraph · comparison · both · exam high
+  - Plants unlike animals have no special systems for breathing or gaseous exchange. Stomata and lenticels allow gaseous exchange by diffusion. Almost all living cells in a plant have their surfaces exposed to air.
+    - compare: What plant–animal contrast does the summary make? → Plants lack the special breathing or gaseous-exchange systems contrasted here with those of animals.
+    - difference: What arrangement supports gas exchange in plants instead? → Stomata and lenticels permit diffusion, and almost all living plant cells have surfaces exposed to air.
+      - how: How can internal cells be exposed to air without being on the plant's outer surface? → Air in interconnected intercellular spaces contacts internal cell surfaces. Gases move down concentration gradients, so 'exposed to air' need not mean directly exposed to the atmosphere. _(outside the book)_
+      - where: Where should the student locate stomata and lenticels? → Stomata occur in the epidermis of leaves and many young green organs; lenticels are openings in the periderm of woody organs such as stems. _(outside the book)_
+  - **khola (unpack):**
+    - Stomata yaani leaf की सतह पर छोटे खुलने-बंद होने वाले pores · image: कमरे की छोटी खिड़कियाँ
+    - lenticels yaani woody हिस्सों की बाहरी परत में gas आने-जाने के openings · image: दरवाज़े में हवा के लिए बनी जाली
+    - diffusion yaani कणों का अधिक concentration से कम concentration की ओर फैलना · image: कमरे में perfume की खुशबू फैलना
+    - kyon: Respiring plant cells need gas exchange despite lacking a special breathing system. _[book]_ → Stomata and lenticels provide diffusion routes and living cells contact air. _[book]_ → Intercellular air spaces shorten the path between the atmosphere and internal cells. _[standard]_
+    - example / jagah: Zoom from a leaf stoma or a woody stem lenticel to air around living cells.
+    - aage: Gas exchange and cellular respiration must not be treated as identical processes.
+    - screen par: Diffuse gas through pores into intercellular spaces.
+    - is level ke liye: Retain 'almost all'; do not convert it into an absolute statement.
+  - prerequisites: diffusion down a concentration gradient; plant intercellular spaces; leaf and stem
+- **p012-i7** · definition · definition · both · exam high
+  - The breaking of C-C bonds of complex organic molecules by oxidation leading to the release of a lot of energy is called cellular respiration.
+    - what: What process does the book call cellular respiration? → It describes oxidative breakdown of complex organic molecules, including their carbon–carbon bonds, with substantial energy release.
+    - evidence: Which parts of the definition distinguish respiration from breathing? → The definition concerns organic molecules, oxidation and energy release rather than movement of air.
+      - why: Why should this not be understood as bond breaking alone releasing energy? → Breaking a chemical bond requires energy. The complete set of respiratory reactions releases net energy because formation of product bonds and associated transfers more than compensates for energy invested in breaking bonds. _(outside the book)_
+  - **khola (unpack):**
+    - cellular respiration yaani cell में organic fuel को तोड़-बदलकर energy निकालने की reactions · image: घर के काम चलाने के लिए ईंधन से energy लेना
+    - oxidation yaani ऐसा chemical बदलाव जिसमें electrons निकलते हैं; अक्सर hydrogen भी हटता है · image: एक हाथ से दूसरे हाथ को चीज़ सौंपना
+    - kyon: Cells need usable energy for their work. _[standard]_ → Organic molecules undergo oxidative breakdown during cellular respiration. _[book]_ → The overall reaction sequence releases energy; breaking a bond alone does not. _[standard]_
+    - example / jagah: Glucose oxidation in living cells.
+    - aage: Introduces how fuel breakdown is linked to ATP production.
+    - screen par: Rearrange molecular bonds while transferring energy.
+    - is level ke liye: Separate net reaction energy from the energy cost of individual bond breaking.
+  - prerequisites: organic molecules; chemical bonds; oxidation
+- **p012-i8** · paragraph · facts_numbers · both · exam high
+  - Glucose is the favoured substrate for respiration. Fats and proteins can also be broken down to yield energy.
+    - what: Which fuels does the summary identify? → Glucose is favoured, while fats and proteins can also supply energy through breakdown.
+    - evidence: What excludes the idea that glucose is the only respiratory fuel? → The summary explicitly includes fats and proteins as energy-yielding substrates.
+      - how: How can different fuels join respiration? → Their breakdown products enter respiratory pathways at suitable stages; for example, glycerol can enter carbohydrate breakdown and fatty acids supply acetyl CoA. _(outside the book)_
+  - **khola (unpack):**
+    - favoured substrate yaani पसंदीदा fuel, लेकिन अकेला संभव fuel नहीं · image: पसंदीदा खाना होना, पर दूसरे खाने से भी energy मिलना
+    - kyon: Energy supply need not depend on a single organic fuel. _[standard]_ → The book names glucose as favoured and fats and proteins as additional sources. _[book]_
+    - example / jagah: Links back to the three substrate RQ examples.
+    - aage: Prepares the learner to follow glucose first without excluding other substrates.
+    - screen par: Feed three fuel routes into respiration.
+    - is level ke liye: Connect this statement to mixed-substrate respiration above.
+  - prerequisites: glucose, fats and proteins; respiratory substrate
+- **p012-i9** · paragraph · process · both · exam high
+  - The initial stage of cellular respiration takes place in the cytoplasm. Each glucose molecule is broken through a series of enzyme catalysed reactions into two molecules of pyruvic acid. This process is called glycolysis.
+    - how: How does the initial respiratory stage process glucose? → A series of enzyme-catalysed reactions converts each glucose molecule into two pyruvic acid molecules; this sequence is glycolysis.
+    - when: When and where does this stage occur? → It is the initial stage of cellular respiration and occurs in the cytoplasm.
+      - why: Why are two pyruvate molecules formed from one glucose? → Glucose has six carbon atoms, whereas each pyruvate has three. Glycolysis divides the six-carbon framework into two three-carbon products. _(outside the book)_
+  - **khola (unpack):**
+    - glycolysis yaani glucose को reactions से दो pyruvate में बदलने का शुरुआती रास्ता · image: छह मोतियों को तीन-तीन की दो लड़ियों में बाँटना
+    - enzyme catalysed yaani enzyme की मदद से तेज़ होने वाली reaction · image: काम को आसान बनाने वाला औज़ार
+    - cytoplasm yaani cell के अंदर nucleus के बाहर का हिस्सा · image: घर में अलग कमरे के बाहर काम करने की जगह
+    - kyon: Glucose must first be converted into smaller intermediates. _[standard]_ → Cytoplasmic enzyme reactions generate two pyruvic acid molecules per glucose. _[book]_ → These products can then follow different pathways. _[book]_
+    - example / jagah: Zoom into the cytoplasm of a living plant cell.
+    - aage: Pyruvate becomes the branch point for subsequent pathways.
+    - screen par: Split a six-carbon chain into two three-carbon chains.
+    - is level ke liye: Glycolysis does not directly require oxygen, so it can precede either respiratory fate.
+  - prerequisites: cytoplasm; enzyme catalysis; carbon atoms in glucose
+- **p012-i10** · paragraph · process · both · exam high
+  - The fate of the pyruvate depends on the availability of oxygen and the organism. Under anaerobic conditions either lactic acid fermentation or alcohol fermentation occurs. Fermentation takes place under anaerobic conditions in many prokaryotes, unicellular eukaryotes and in germinating seeds.
+    - how: How is the next pathway selected after glycolysis? → Pyruvate's fate depends on both oxygen availability and the organism; under anaerobic conditions the summary identifies lactic acid or alcohol fermentation.
+    - when: When and in which organisms does the page place fermentation? → Under anaerobic conditions, in many prokaryotes, unicellular eukaryotes and germinating seeds.
+      - why: Why is fermentation useful when oxygen is unavailable? → It regenerates NAD⁺ from NADH, allowing glycolysis to continue producing a limited ATP supply. _(outside the book)_
+      - difference: How do the two named fermentation routes differ? → Lactic acid fermentation forms lactate; alcohol fermentation forms ethanol and carbon dioxide. Different organisms possess the enzyme sets for different routes. _(outside the book)_
+  - **khola (unpack):**
+    - anaerobic conditions yaani ऐसी स्थिति जहाँ इस रास्ते के लिए oxygen उपलब्ध नहीं है · image: हवा कम पहुँचने वाली भीगी, बंद जगह
+    - fermentation yaani oxygen के बिना pyruvate को बदलकर glycolysis जारी रखने में मदद करने वाला रास्ता · image: yeast से फूलता आटा
+    - unicellular eukaryotes yaani एक cell वाले जीव जिनमें nucleus होता है · image: एक छोटे कमरे में पूरा घर का काम
+    - kyon: After glycolysis, pyruvate still needs a metabolic fate. _[standard]_ → Without oxygen, the organism can direct it into one of the named fermentation routes. _[book]_ → Regenerating NAD⁺ lets glycolysis continue. _[standard]_
+    - example / jagah: Many prokaryotes, unicellular eukaryotes and germinating seeds under anaerobic conditions.
+    - aage: Creates the contrast with oxygen-supported mitochondrial respiration.
+    - screen par: Branch pyruvate towards lactate or alcohol.
+    - is level ke liye: Do not assume oxygen absence alone specifies which fermentation product forms.
+  - prerequisites: glycolysis and pyruvate; oxygen availability; NAD⁺/NADH
+- **p012-i11** · paragraph · process · both · exam high
+  - In eukaryotic organisms aerobic respiration occurs in the presence of oxygen. Pyruvic acid is transported into the mitochondria where it is converted into acetyl CoA with the release of CO₂.
+    - when: Under what condition does the summary place aerobic respiration? → It occurs in the presence of oxygen in eukaryotic organisms.
+    - how: How does pyruvate connect glycolysis to the mitochondrial pathway? → Pyruvic acid is transported into mitochondria and converted into acetyl CoA, releasing CO₂.
+      - why: Why is carbon dioxide released in this conversion? → Three-carbon pyruvate loses one carbon as CO₂, leaving a two-carbon acetyl group that attaches to coenzyme A. This oxidative decarboxylation is the link reaction. _(outside the book)_
+  - **khola (unpack):**
+    - acetyl CoA yaani coenzyme A से जुड़ा दो-carbon वाला acetyl हिस्सा · image: छोटा सामान पकड़े हुए carrier
+    - mitochondria yaani cell के organelles जहाँ aerobic respiration के मुख्य अगले चरण होते हैं · image: बड़े काम के लिए अलग workroom
+    - kyon: Cytoplasmic pyruvate must connect to mitochondrial oxidation. _[standard]_ → It enters mitochondria and forms acetyl CoA while releasing CO₂. _[book]_ → Acetyl CoA supplies the entry unit for the next cycle. _[book]_
+    - example / jagah: From plant-cell cytoplasm into a mitochondrion; conversion occurs in its matrix.
+    - aage: Prepares acetyl CoA for the tricarboxylic acid pathway.
+    - screen par: Transport pyruvate, remove CO₂ and attach CoA.
+    - is level ke liye: CoA means coenzyme A; CO₂ is carbon dioxide. Oxygen is not a direct reactant of this conversion.
+  - prerequisites: glycolysis produces pyruvate; mitochondrion; carbon accounting
+- **p012-i12** · paragraph · process · both · exam high
+  - Acetyl CoA then enters the tricarboxylic acid pathway or Krebs’ cycle operating in the matrix of the mitochondria. NADH + H⁺ and FADH₂ are generated in the Krebs’ cycle.
+    - how: How does the mitochondrial sequence proceed after acetyl CoA formation? → Acetyl CoA enters the tricarboxylic acid pathway, also called Krebs’ cycle, in the mitochondrial matrix; the cycle generates NADH + H⁺ and FADH₂.
+    - when: When does this cycle occur in the sequence described? → It follows mitochondrial conversion of pyruvic acid into acetyl CoA.
+      - why: Why are NADH + H⁺ and FADH₂ important outputs? → They are reduced electron carriers that retain energy from substrate oxidation for subsequent ATP-generating reactions. _(outside the book)_
+  - **khola (unpack):**
+    - matrix yaani mitochondrion की inner membrane के अंदर का भरा हुआ हिस्सा · image: चारदीवारी के अंदर काम करने की जगह
+    - NADH + H⁺ yaani reduced NAD carrier के साथ दिखाया गया hydrogen ion · image: energy आगे पहुँचाने के लिए भरा हुआ carrier
+    - FADH₂ yaani FAD का reduced रूप, जो electrons आगे ले जाता है · image: सामान लेकर अगली जगह जाती गाड़ी
+    - kyon: Acetyl units still contain energy that can be transferred during oxidation. _[standard]_ → The matrix cycle generates NADH + H⁺ and FADH₂. _[book]_ → Their stored energy contributes to ATP synthesis. _[book]_
+    - example / jagah: Zoom inside the mitochondrial inner membrane to the matrix.
+    - aage: Links carbon oxidation to the reduced carriers used for ATP production.
+    - screen par: Cycle acetyl input while filling electron carriers.
+    - is level ke liye: NAD is nicotinamide adenine dinucleotide; FAD is flavin adenine dinucleotide. H⁺ denotes a hydrogen ion, not an energy unit.
+  - prerequisites: acetyl CoA formation; mitochondrial matrix; oxidation and reduction
+- **p012-i13** · paragraph · process · both · exam high
+  - The energy in these molecules as well as that in the NADH + H⁺ synthesised during glycolysis are used to synthesise ATP. This is accomplished through a
+    - how: How do the stages described converge on ATP synthesis? → Energy in the reduced carriers generated in the Krebs’ cycle and in NADH + H⁺ synthesised during glycolysis is used to synthesise ATP.
+    - when: When is the energy in these carriers put to use? → After the carriers have been reduced during fuel breakdown, their electrons can feed the subsequent energy-conversion machinery. _(outside the book)_
+      - why: Why distinguish reduced carriers from ATP? → Reduced carriers mainly transfer electrons, whereas ATP supplies energy directly to many cellular reactions. In aerobic respiration, electron transport drives a proton gradient that powers ATP synthesis. _(outside the book)_
+    - evidence: What limit does this page place on the explanation? → The page ends after 'through a', before naming the mechanism in the continuing sentence.
+  - **khola (unpack):**
+    - ATP yaani adenosine triphosphate, जो cell के कामों को energy देने में इस्तेमाल होता है · image: ज़रूरत के समय खर्च होने वाला छोटा energy packet
+    - kyon: Energy captured in electron carriers must become usable for cellular work. _[standard]_ → The book links carriers from both glycolysis and the Krebs’ cycle to ATP synthesis. _[book]_ → Electron transport and a proton gradient provide the standard mechanistic bridge. _[standard]_
+    - example / jagah: Aerobic eukaryotic respiration; the ATP-generating machinery is associated with the mitochondrial inner membrane.
+    - aage: Sets up the continued explanation on the following page.
+    - screen par: Converge carrier streams towards ATP synthesis.
+    - is level ke liye: Do not invent an ATP yield or complete the missing printed sentence.
+  - prerequisites: NADH and FADH₂ as reduced carriers; glycolysis; Krebs’ cycle; ATP
+
+## Page 13 · failed after 3 round(s)
+
+ETS lies on the inner mitochondrial membrane; electron transfer provides energy for ATP synthesis, and oxygen is reduced to water. Respiration is amphibolic, and RQ depends on substrate. Twelve exercises revise respiratory pathways, comparisons, ATP accounting and energy conservation.
+
+Open problems:
+
+- [reviewer] shallow i13: The assumptions are accurately listed and motivated, but the idealised ATP balance is not concretely opened: all unpack fields are empty. Explain it as a fixed-route accounting model, with a simple image such as counting output from an uninterrupted production line, then show how diverting one intermediate invalidates later ATP credits. Distinguish the textbook transfer assumption from literal transport of NADH molecules.
+- [reviewer] shallow i17: The answers explain the benefit of stages, but there is no everyday image or concrete worked respiratory example, and every unpack field is empty. Open controlled energy conservation through an image, then connect a named oxidation step to NADH formation and subsequent gradient-driven ATP synthesis. This would make the significance teachable rather than leave it as general mechanism prose.
+
+- **p013-i1** · paragraph · structure · both · exam high
+  - system of electron carriers called electron transport system (ETS) located on the inner membrane of the mitochondria.
+    - what: What is ETS? → ETS is a system of electron carriers: electrons pass through this organised set rather than moving directly to their final acceptor.
+    - where: Where is the mitochondrial ETS located? → On the inner membrane of the mitochondria, not the outer membrane or freely in the matrix.
+      - why: Why does its membrane location matter? → The membrane supports organised electron-transfer complexes and separates the matrix from the intermembrane space, allowing a proton gradient to be established. _(outside the book)_
+  - **khola (unpack):**
+    - electron transport system (ETS) yaani electron को एक से दूसरे carrier तक पहुँचाने वाली व्यवस्था · image: कतार में लोग एक-दूसरे को सामान देते हैं
+    - inner membrane yaani mitochondrion की अंदर वाली membrane · image: दो परत वाले थैले की अंदर की परत
+    - kyon: Reduced carriers contain electrons whose energy must be transferred in a controlled way. _[standard]_ → An organised carrier system on the inner mitochondrial membrane passes these electrons onward. _[book]_ → Membrane organisation permits electron transfer to drive proton separation. _[standard]_
+    - example / jagah: Plant cell → mitochondrion → folded inner membrane.
+    - aage: Provides the structural setting for oxidative phosphorylation.
+    - screen par: zoom into the inner membrane and pass electrons between carriers
+    - is level ke liye: Recall cristae; do not locate ETS in the mitochondrial matrix.
+  - prerequisites: mitochondrial inner and outer membranes; electrons and electron carriers
+- **p013-i2** · paragraph · process · both · exam high
+  - The electrons, as they move through the system, release enough energy that are trapped to synthesise ATP. This is called oxidative phosphorylation. In this process O₂ is the ultimate acceptor of electrons and it gets reduced to water.
+    - how: How is electron movement linked to ATP formation? → The page states that energy released as electrons move through ETS is trapped to synthesise ATP; this is oxidative phosphorylation.
+    - when: When does oxygen enter this account? → At terminal electron acceptance: O₂ is the ultimate acceptor and is reduced to water.
+      - how: What connects electron-transfer energy to ATP synthesis mechanistically? → Electron transfer powers proton pumping from the matrix into the intermembrane space. Proton return through ATP synthase drives ADP plus inorganic phosphate to ATP; electrons do not directly attach phosphate to ADP. _(outside the book)_
+      - why: Why is oxygen's reduction important? → Removing electrons at the end permits continued electron flow and regeneration of oxidised carriers. Without oxygen, the mitochondrial aerobic chain cannot continue normally. _(outside the book)_
+    - what: What do the chemical symbols mean? → O₂ is molecular oxygen, consisting of two oxygen atoms; ATP is adenosine triphosphate. Water has formula H₂O. These name molecules, not measurement units. _(outside the book)_
+  - **khola (unpack):**
+    - oxidative phosphorylation yaani electron transfer से मिली energy की मदद से ATP बनना · image: पानी का बहाव चक्की चलाता है, फिर चक्की काम करती है
+    - ultimate acceptor yaani electron लेने वाला आखिरी substance · image: कतार के अंत में सामान लेने वाला व्यक्ति
+    - reduced yaani electron हासिल करने वाला · image: किसी के हाथ में नया सामान आना
+    - ATP yaani cell के काम में energy देने वाला molecule · image: काम के लिए इस्तेमाल होने वाली चार्ज battery
+    - kyon: The cell needs to conserve respiratory energy in a usable form. _[standard]_ → Electron transfer releases energy that can support ATP synthesis. _[book]_ → A proton gradient couples electron transfer to ATP synthase, while oxygen removes terminal electrons as water. _[standard]_
+    - example / jagah: Across the inner membrane of a plant-cell mitochondrion.
+    - aage: Connects oxidation of reduced carriers with ATP production and water formation.
+    - screen par: pump protons, return them through ATP synthase, and reduce oxygen
+    - is level ke liye: Separate oxidation, proton pumping and phosphorylation; oxygen is not consumed directly in glycolysis.
+  - prerequisites: ETS on the inner mitochondrial membrane; oxidation and reduction; ATP and ADP; proton gradients
+- **p013-i3** · paragraph · definition · both · exam high
+  - The respiratory pathway is an amphibolic pathway as it involves both anabolism and catabolism.
+    - what: What does amphibolic mean here? → The respiratory pathway has both breakdown and biosynthetic roles, rather than serving only catabolism.
+    - evidence: What reason does the page give for calling respiration amphibolic? → It explicitly states that respiration involves both anabolism and catabolism.
+      - how: How can a breakdown pathway support synthesis? → Respiratory intermediates can be withdrawn as building material. For example, α-ketoglutarate can provide a carbon skeleton for amino-acid synthesis; breakdown of other nutrients can also feed intermediates into respiration. _(outside the book)_
+  - **khola (unpack):**
+    - amphibolic yaani तोड़ने और बनाने, दोनों कामों से जुड़ा · image: एक सड़क से सामान कारखाने में भी आता है और बाहर भी जाता है
+    - anabolism yaani छोटे substances जोड़कर बड़े substances बनाना · image: ईंटों से दीवार बनाना
+    - catabolism yaani बड़े substance को छोटे हिस्सों में तोड़ना · image: बड़े ढाँचे को खोलकर हिस्से निकालना
+    - kyon: A cell needs both usable energy and material for making its components. _[standard]_ → Respiration breaks substrates down, while its intermediates also supply biosynthesis. _[standard]_ → Because both roles occur, the page calls the pathway amphibolic. _[book]_
+    - example / jagah: Krebs’ cycle intermediates supplying carbon skeletons for amino acids.
+    - aage: A fixed ATP balance is an idealisation when intermediates are diverted.
+    - screen par: branch a respiratory intermediate toward biosynthesis
+    - is level ke liye: Use a two-way metabolic junction, not the claim that ATP production itself makes respiration anabolic.
+  - prerequisites: breakdown of respiratory substrates; biosynthesis; respiratory intermediates
+- **p013-i4** · paragraph · cause_effect · both · exam high
+  - The respiratory quotient depends upon the type of respiratory substance used during respiration.
+    - why: Why does RQ vary with substrate? → Different substrates have different chemical compositions and therefore different oxygen requirements relative to carbon dioxide production during oxidation. _(outside the book)_
+    - how: How is that dependence expressed? → RQ is CO₂ evolved divided by O₂ consumed, using comparable gas volumes or molar amounts over the same interval. Complete aerobic oxidation of carbohydrate gives about 1; fats generally give less than 1. _(outside the book)_
+    - what: What dependency is explicitly stated on this page? → The type of respiratory substance used determines the respiratory quotient.
+  - **khola (unpack):**
+    - respiratory quotient yaani निकली CO₂ और इस्तेमाल हुई O₂ का अनुपात · image: एक ही समय में बाहर और अंदर गए सामान का हिसाब
+    - respiratory substance yaani जिस substance को तोड़कर respiration में energy मिलती है · image: चूल्हे में इस्तेमाल होने वाला अलग-अलग ईंधन
+    - kyon: Gas exchange must be interpreted in relation to the fuel being oxidised. _[standard]_ → Different fuels require different O₂ amounts for a given CO₂ output. _[standard]_ → Consequently RQ depends on the respiratory substance. _[book]_
+    - example / jagah: Compare carbohydrate oxidation with fat oxidation.
+    - aage: Introduces exercise 10 on RQ for fats.
+    - screen par: compare CO₂-output and O₂-input counters
+    - is level ke liye: RQ is dimensionless; equal-condition gas volumes or molar amounts must be compared.
+  - prerequisites: respiratory substrates; oxygen consumption; carbon dioxide release; ratios
+- **p013-i5** · heading · none · both
+  - EXERCISES
+- **p013-i6** · question · comparison · both · exam high
+  - 1. Differentiate between
+(a) Respiration and Combustion
+(b) Glycolysis and Krebs’ cycle
+(c) Aerobic respiration and Fermentation
+    - compare: How do respiration and combustion compare? → Both release energy by oxidation. Cellular respiration is enzyme-controlled, occurs through successive reactions under cellular conditions, and conserves some energy in ATP. Ordinary burning releases energy rapidly, chiefly as heat and often light, without ATP conservation. _(outside the book)_
+    - difference: How do glycolysis and Krebs’ cycle differ? → Glycolysis is a linear cytosolic pathway converting one glucose to two pyruvate, with net two ATP and two NADH. Krebs’ cycle is a cyclic mitochondrial-matrix pathway in eukaryotes; each acetyl-CoA yields two CO₂, three NADH, one FADH₂ and one GTP or ATP equivalent, while oxaloacetate is regenerated. _(outside the book)_
+    - compare: How do aerobic respiration and fermentation compare? → Aerobic respiration uses oxygen as terminal acceptor and can completely oxidise glucose to CO₂ and water, conserving much more ATP. Fermentation is incomplete breakdown with organic end products such as ethanol or lactate; glycolysis supplies net two ATP per glucose, with no additional ATP from the fermentation reactions. _(outside the book)_
+      - why: Why does fermentation yield much less ATP? → Its end products retain substantial chemical energy, and it does not use the aerobic electron transport chain to support oxidative phosphorylation. _(outside the book)_
+  - prerequisites: glucose and pyruvate; cytosol and mitochondrial matrix; substrate-level and oxidative phosphorylation
+- **p013-i7** · question · definition · both · exam high
+  - 2. What are respiratory substrates? Name the most common respiratory substrate.
+    - what: What are respiratory substrates, and which is most common? → Respiratory substrates are substances oxidised during respiration to release energy. Glucose is the most common; fats, proteins and other carbohydrates can also contribute. _(outside the book)_
+    - evidence: What qualifies glucose as a respiratory substrate? → Its carbon skeleton undergoes respiratory breakdown, and its oxidation supplies energy that can be conserved in ATP. Merely being present in a cell does not make a substance a respiratory substrate. _(outside the book)_
+      - why: Why does a cell need an oxidisable substrate? → Activities such as transport and synthesis require usable energy. Oxidation of a fuel supplies energy that can be coupled to ATP production; the substrate supplies the fuel, whereas ATP transfers usable energy to cellular work. _(outside the book)_
+      - how: How does glucose breakdown supply usable energy, and where can other fuels enter? → Glycolysis converts glucose to pyruvate while producing ATP and NADH. During aerobic respiration, subsequent oxidation and electron transport conserve more energy as ATP. Fatty acids can supply acetyl-CoA, glycerol can enter glycolysis after conversion, and amino-acid carbon skeletons can enter at suitable intermediates. _(outside the book)_
+  - **khola (unpack):**
+    - respiratory substrates yaani वे substances जिन्हें respiration में तोड़कर और oxidise करके energy मिलती है · image: चूल्हे को काम करने के लिए ईंधन चाहिए; cell को भी काम के लिए fuel चाहिए
+    - glucose yaani एक छह-carbon sugar, जो respiration का सबसे आम fuel है · image: रसोई में रोज़ इस्तेमाल होने वाला मुख्य ईंधन
+    - kyon: A cell needs usable energy for transport, synthesis and other work. _[standard]_ → Glucose oxidation releases energy in controlled reactions; glycolysis already captures some in ATP and NADH. _[standard]_ → Further aerobic oxidation supports more ATP production, linking substrate breakdown to cellular work. _[standard]_
+    - example / jagah: Plant cell: cytoplasmic glucose breakdown followed by mitochondrial aerobic oxidation.
+    - aage: Fuel identity affects both its entry point into respiration and the respiratory quotient.
+    - screen par: follow glucose into breakdown and channel released energy toward ATP
+    - is level ke liye: Distinguish the fuel, glucose, from the immediate energy-transfer molecule, ATP; fats and proteins can also supply respiratory carbon.
+  - prerequisites: oxidation of food molecules; glucose; ATP as an energy carrier; fats and proteins
+- **p013-i8** · question · process · both · exam high
+  - 3. Give the schematic representation of glycolysis?
+    - how: What should the glycolysis schematic contain? → Glucose → glucose-6-phosphate → fructose-6-phosphate → fructose-1,6-bisphosphate → glyceraldehyde-3-phosphate plus dihydroxyacetone phosphate. Convert the latter to glyceraldehyde-3-phosphate; the two resulting three-carbon molecules each proceed through 1,3-bisphosphoglycerate → 3-phosphoglycerate → 2-phosphoglycerate → phosphoenolpyruvate → pyruvate. Mark ATP use at glucose and fructose-6-phosphate phosphorylation, NADH production at glyceraldehyde-3-phosphate oxidation, and ATP production at the 1,3-bisphosphoglycerate and phosphoenolpyruvate steps. _(outside the book)_
+    - when: When do investment and payoff occur? → Two ATP are invested before cleavage. After cleavage the payoff reactions run twice per glucose, producing four ATP and two NADH; net ATP gain is two. _(outside the book)_
+      - why: Why invest ATP before obtaining ATP? → Phosphorylation and rearrangement prepare the six-carbon sugar for cleavage and subsequent energy-yielding reactions. The initial energy investment enables later recovery; it is not an immediate net gain. _(outside the book)_
+      - how: How do splitting, oxidation and energy capture fit together? → The six-carbon compound splits into two three-carbon phosphates, which are brought to the same form, glyceraldehyde-3-phosphate. Their oxidation reduces NAD⁺ to NADH and forms 1,3-bisphosphoglycerate. Later phosphate transfers to ADP produce ATP directly; rearrangement and water removal prepare the second ATP-forming step. Both three-carbon streams finish as pyruvate. _(outside the book)_
+      - why: Why must the three-carbon branch be doubled? → One six-carbon glucose produces two three-carbon molecules, so subsequent product counts must include both branches. _(outside the book)_
+  - **khola (unpack):**
+    - glycolysis yaani glucose को दो pyruvate में तोड़ने वाला रास्ता · image: एक छह-डिब्बों वाली कतार को दो तीन-डिब्बों वाली कतारों में बाँटना
+    - glucose-6-phosphate; fructose-6-phosphate yaani छह-carbon sugars जिनके carbon 6 पर phosphate लगा है; sugar की बनावट बदलती है · image: एक ही छह हिस्सों की पट्टी को मोड़ना, लगे हुए tag को साथ रखना
+    - fructose-1,6-bisphosphate yaani छह-carbon sugar जिसके carbon 1 और 6 पर अलग-अलग phosphate लगे हैं · image: लंबी पट्टी के दोनों सिरों पर एक-एक tag
+    - glyceraldehyde-3-phosphate; dihydroxyacetone phosphate yaani टूटने पर बने दो अलग बनावट वाले तीन-carbon phosphates; दूसरे को पहले जैसा बनाया जाता है · image: दो टेढ़े टुकड़ों को एक जैसे आकार में तैयार करना
+    - 1,3-bisphosphoglycerate yaani तीन-carbon intermediate जिसमें अलग जगहों पर दो phosphate हैं और जिससे ADP को phosphate दिया जा सकता है · image: दो tags वाला टुकड़ा जो एक tag आगे दे देता है
+    - 3-phosphoglycerate; 2-phosphoglycerate yaani तीन-carbon intermediates जिनमें phosphate की जगह carbon 3 से carbon 2 होती है · image: एक पट्टी पर clip को एक खाने से दूसरे खाने में खिसकाना
+    - phosphoenolpyruvate yaani pyruvate बनने से पहले का intermediate जो ADP को phosphate देकर ATP बनाने में मदद करता है · image: अंतिम स्टेशन पर अपना tag सौंपता यात्री
+    - pyruvate yaani glycolysis के अंत में बनने वाला तीन-carbon product · image: दो छोटी कतारों का आखिरी पड़ाव
+    - NADH yaani NAD⁺ का electron लेकर बना रूप, जो आगे electron दे सकता है · image: सामान लेकर आगे जाने वाली गाड़ी
+    - kyon: The cell needs to extract useful energy from glucose through manageable reactions rather than one abrupt breakdown. _[standard]_ → ATP investment prepares a six-carbon sugar for splitting into two three-carbon streams. _[standard]_ → Oxidation loads NADH, and direct phosphate transfers produce ATP as both streams become pyruvate. _[standard]_
+    - example / jagah: Cytoplasm: draw one six-carbon track, split it into two three-carbon tracks, and place energy counters beside the reactions.
+    - aage: Two ATP invested and four formed give net two ATP; two NADH and two pyruvate connect glycolysis to subsequent metabolism.
+    - screen par: attach phosphate tags, split the sugar, load carriers and transfer phosphate to ADP
+    - is level ke liye: Separate carbon tracking from ATP accounting. 'Bisphosphate' marks two separately attached phosphates; glycolysis does not directly consume O₂.
+  - prerequisites: six-carbon and three-carbon compounds; ATP and ADP; phosphate transfer; NAD⁺ reduction
+- **p013-i9** · question · process · both · exam high
+  - 4. What are the main steps in aerobic respiration? Where does it take place?
+    - how: What sequence and locations should an answer show? → For a eukaryotic cell: glycolysis in the cytoplasm produces pyruvate; oxidative decarboxylation of pyruvate in the mitochondrial matrix forms acetyl-CoA; Krebs’ cycle in the matrix oxidises acetyl groups; ETS and oxidative phosphorylation operate on the inner mitochondrial membrane. Succinate dehydrogenase is an inner-membrane-bound Krebs’ cycle enzyme. _(outside the book)_
+    - when: When can sustained aerobic oxidation proceed? → It requires oxygen to accept terminal electrons and permit continued reoxidation of reduced carriers; glycolysis itself does not directly require oxygen. _(outside the book)_
+      - why: Why is 'in mitochondria' not a complete location answer? → It omits cytoplasmic glycolysis and fails to distinguish matrix reactions from inner-membrane reactions. _(outside the book)_
+  - prerequisites: glycolysis; acetyl-CoA; mitochondrial compartments
+- **p013-i10** · question · process · both · exam high
+  - 5. Give the schematic representation of an overall view of Krebs’ cycle.
+    - how: What overall cycle should be drawn? → Acetyl-CoA (2C) combines with oxaloacetate (4C) to form citrate (6C); citrate → isocitrate → α-ketoglutarate (5C) → succinyl-CoA (4C) → succinate → fumarate → malate → oxaloacetate. Mark CO₂ and NADH formation at isocitrate and α-ketoglutarate oxidation, GTP formation at succinyl-CoA conversion, FADH₂ at succinate oxidation, and NADH at malate oxidation. Per turn: two CO₂, three NADH, one FADH₂ and one GTP. _(outside the book)_
+    - when: When is one turn complete? → When the four-carbon acceptor oxaloacetate is regenerated after processing one acetyl-CoA. Two turns correspond to the two acetyl-CoA derived from one glucose. _(outside the book)_
+      - why: Why join a two-carbon acetyl group to a four-carbon acceptor? → Entry into a six-carbon compound permits a sequence of enzyme-controlled rearrangements and oxidations. These reactions conserve energy in reduced carriers and a nucleotide triphosphate while releasing carbon dioxide. _(outside the book)_
+      - how: How do carbon loss and acceptor regeneration explain the cycle? → The carbon count changes from six to five to four through two CO₂-releasing reactions. Further reactions retain four carbons and regenerate oxaloacetate, allowing another acetyl group to enter. The two released CO₂ molecules should not be assumed to contain the newly entering acetyl carbons during the first turn. _(outside the book)_
+      - why: Why show reduced carriers leaving the cycle? → Much of the conserved energy leaves in NADH and FADH₂ rather than directly as ATP. Their electrons subsequently feed the respiratory chain, connecting the cycle to oxidative phosphorylation. _(outside the book)_
+  - **khola (unpack):**
+    - acetyl-CoA yaani CoA के साथ आया दो-carbon acetyl group, जो cycle में प्रवेश करता है · image: दो हिस्सों का सामान लेकर आया delivery carrier
+    - oxaloacetate yaani चार-carbon acceptor जो acetyl group लेता है और cycle के अंत में फिर बनता है · image: हर चक्कर के बाद फिर तैयार होने वाली चार-सीटों की गाड़ी
+    - citrate; isocitrate yaani छह-carbon intermediates; citrate की बनावट बदलकर isocitrate बनता है · image: छह blocks का जोड़, फिर उन्हीं blocks की नई जमावट
+    - α-ketoglutarate yaani पहला CO₂ निकलने के बाद बचा पाँच-carbon intermediate · image: छह blocks में से एक हटे तो पाँच बचे
+    - succinyl-CoA yaani दूसरा CO₂ निकलने के बाद बना चार-carbon intermediate, जिससे अगला बदलाव GTP बनाने से जुड़ा है · image: चार blocks वाला पैकेट खोलते समय काम की energy पकड़ना
+    - succinate; fumarate; malate yaani चार-carbon intermediates जो electron निकलने और पानी जुड़ने जैसे बदलावों से acceptor दोबारा बनाते हैं · image: वही चार हिस्से अलग-अलग पड़ावों पर फिर तैयार होते हैं
+    - NADH; FADH₂ yaani electron लेकर बने carriers जो आगे respiratory chain को electron देते हैं · image: दो तरह की भरी हुई delivery गाड़ियाँ
+    - GTP yaani ATP जैसा energy-transfer molecule, जो cycle के एक step में बनता है · image: काम के लिए इस्तेमाल हो सकने वाला दूसरा energy token
+    - kyon: The cell must process acetyl groups while conserving their oxidation energy. _[standard]_ → A regenerated four-carbon acceptor enables acetyl entry; oxidation and carbon loss produce reduced carriers, CO₂ and GTP. _[standard]_ → Regenerating the acceptor permits another turn, while reduced carriers connect this cycle to ETS. _[standard]_
+    - example / jagah: Mitochondrial matrix; succinate dehydrogenase is the inner-membrane-bound enzyme exception.
+    - aage: Per acetyl-CoA, the cycle produces three NADH, one FADH₂, one GTP and two CO₂, and restores its acceptor.
+    - screen par: dock the acetyl group, release carbon counters, load electron carriers and regenerate the acceptor
+    - is level ke liye: Track 2C + 4C → 6C → 5C → 4C, not the immediate identity of released carbon atoms; distinguish one turn from the two turns per glucose.
+  - prerequisites: acetyl-CoA formation; carbon counting; NADH and FADH₂; oxidation and reduction
+- **p013-i11** · question · process · both · exam high
+  - 6. Explain ETS.
+    - how: How should ETS be explained beyond its expansion? → NADH supplies electrons through complex I; electrons from succinate oxidation enter through complex II. Ubiquinone carries electrons to complex III, cytochrome c carries them to complex IV, and oxygen accepts terminal electrons to form water. Complexes I, III and IV contribute to proton pumping; complex II does not. _(outside the book)_
+    - when: When does electron transfer support ATP formation? → As electron transfer establishes a proton gradient, proton return through ATP synthase, also called complex V, can drive ATP synthesis. Oxygen must remain available for sustained mitochondrial aerobic electron flow. _(outside the book)_
+      - how: How are fixed complexes and mobile carriers arranged? → Complexes I–IV are membrane-associated protein assemblies that carry out successive electron-transfer reactions. Ubiquinone moves within the inner membrane between complexes I or II and III. Cytochrome c moves along the intermembrane-space-facing surface between complexes III and IV. These mobile carriers connect assemblies rather than forming one rigid row. _(outside the book)_
+      - where: Where do protons accumulate and return? → Protons are pumped from the matrix into the intermembrane space. They return toward the matrix through the F₀ channel of ATP synthase; this drives changes in its matrix-facing F₁ portion that catalyse ATP synthesis from ADP and inorganic phosphate. _(outside the book)_
+      - why: Why separate electron flow from proton return? → Electron-transfer energy is conserved by building an electrochemical proton gradient across a membrane. Controlled proton return through ATP synthase converts this stored energy into ATP; electrons do not directly phosphorylate ADP. _(outside the book)_
+  - **khola (unpack):**
+    - complexes I–IV yaani inner membrane पर लगी protein assemblies जो electron transfer करती हैं · image: दीवार में लगे अलग-अलग काम के स्थिर stations
+    - complex I yaani NADH से electron लेने और proton pump करने वाला पहला entry station · image: पहले दरवाज़े पर सामान लेकर pump चलाने वाला station
+    - complex II yaani succinate oxidation से electron पहुँचाने वाला entry station, जो proton pump नहीं करता · image: दूसरा प्रवेश-द्वार जहाँ सामान आता है, पर pump नहीं चलता
+    - ubiquinone yaani membrane के अंदर घूमकर electron को complex I या II से III तक ले जाने वाला carrier · image: दो स्थिर stations के बीच चलती छोटी delivery गाड़ी
+    - complex III; complex IV yaani आगे के electron-transfer stations; दोनों proton pumping में योगदान देते हैं और IV पर O₂ electron लेता है · image: आगे के दो stations, जिनमें आखिरी पर सामान सौंप दिया जाता है
+    - cytochrome c yaani membrane की intermembrane-space वाली सतह पर III से IV तक electron ले जाने वाला छोटा protein · image: दीवार के किनारे चलकर संदेश पहुँचाता runner
+    - proton gradient yaani membrane के दोनों तरफ H⁺ की मात्रा और charge में फर्क · image: बाँध के दोनों तरफ पानी के स्तर का फर्क
+    - ATP synthase; complex V yaani H⁺ की वापसी से मिली energy से ATP बनाने वाली membrane machine · image: बाँध से लौटते पानी से चलती turbine
+    - F₀; F₁ yaani ATP synthase का membrane में H⁺ गुजरने वाला हिस्सा और matrix की ओर ATP बनाने वाला हिस्सा · image: turbine का रास्ता और उससे चलने वाला काम का हिस्सा
+    - kyon: The cell needs to conserve electron-transfer energy rather than lose it as heat. _[standard]_ → Fixed complexes and mobile carriers transfer electrons while proton pumps build a gradient from matrix to intermembrane space. _[standard]_ → Protons return through ATP synthase to the matrix, coupling stored gradient energy to ATP synthesis. _[standard]_
+    - example / jagah: Zoom into the mitochondrial inner membrane: matrix on one side, intermembrane space on the other; show mobile carriers between fixed assemblies.
+    - aage: Electron transfer, proton separation and ATP formation become linked but distinguishable processes.
+    - screen par: shuttle electrons, pump protons outward and return protons through ATP synthase
+    - is level ke liye: Complex II does not pump protons. Complex V uses the gradient rather than carrying electrons along the chain; ubiquinone and cytochrome c occupy different membrane locations.
+  - prerequisites: inner mitochondrial membrane; matrix and intermembrane space; NADH; redox carriers; ATP and ADP
+- **p013-i12** · question · comparison · both · exam high
+  - 7. Distinguish between the following:
+(a) Aerobic respiration and Anaerobic respiration
+(b) Glycolysis and Fermentation
+(c) Glycolysis and Citric acid Cycle
+    - compare: How should aerobic and anaerobic respiration be distinguished for this chapter? → Aerobic respiration uses oxygen as terminal electron acceptor and supports complete glucose oxidation with high ATP conservation. In the chapter's simplified comparison, anaerobic breakdown refers to fermentation: no oxygen requirement, incomplete breakdown, ethanol plus CO₂ or lactate, and net two ATP per glucose. Strictly, anaerobic respiration can use an electron transport chain with a non-oxygen terminal acceptor and is distinct from fermentation. _(outside the book)_
+    - difference: How does glycolysis differ from fermentation? → Glycolysis converts glucose to pyruvate in the cytoplasm and generates net two ATP and two NADH. The subsequent fermentation reactions convert pyruvate or its derivative to lactate or ethanol, regenerating NAD⁺ without additional ATP production. In broader usage, fermentation includes glycolysis plus these NAD⁺-regenerating reactions. _(outside the book)_
+    - compare: How do glycolysis and the citric acid cycle differ? → Glycolysis is linear and cytosolic, starts with glucose and ends with pyruvate, with no CO₂ release. The citric acid cycle is cyclic, mainly in the mitochondrial matrix, accepts acetyl-CoA, releases CO₂ and regenerates oxaloacetate; it produces NADH, FADH₂ and a GTP or ATP equivalent. _(outside the book)_
+      - why: Why does fermentation regenerate NAD⁺? → Glycolysis needs oxidised NAD⁺ for glyceraldehyde-3-phosphate oxidation. Transfer of reducing equivalents to an organic acceptor restores NAD⁺, permitting glycolytic ATP production to continue. _(outside the book)_
+  - prerequisites: glycolysis; fermentation end products; NAD⁺ recycling; citric acid cycle
+- **p013-i13** · question · facts_numbers · both · exam high
+  - 8. What are the assumptions made during the calculation of net gain of ATP?
+    - what: Which assumptions should be listed? → Assume an orderly sequential pathway with glycolysis, TCA cycle and ETS following one another; glycolytic NADH is transferred into mitochondria and undergoes oxidative phosphorylation; intermediates are not diverted for synthesis; and glucose alone is respired, with no alternative substrates entering at intermediate stages. _(outside the book)_
+    - evidence: What makes this an idealised rather than an exact cellular ATP balance? → Real cells run pathways concurrently, withdraw and supply intermediates, and use different substrates. Transfer and coupling conditions also affect ATP recovery. _(outside the book)_
+      - why: Why does withdrawal of an intermediate alter the calculation? → Material withdrawn for synthesis no longer follows the assumed complete oxidation route, so the predicted later reduced carriers and ATP cannot all be credited. _(outside the book)_
+  - prerequisites: ATP accounting; NADH oxidation; interconnected metabolic pathways
+- **p013-i14** · question · cause_effect · both · exam high
+  - 9. Discuss “The respiratory pathway is an amphibolic pathway.”
+    - why: Why is amphibolic a better description than purely catabolic? → Respiration breaks fuels down for energy, but its intermediates also connect to pathways that build cell constituents. Its role therefore includes both degradation and synthesis. _(outside the book)_
+      - how: How can examples establish the two-way connection? → Fatty-acid breakdown supplies acetyl-CoA to respiration, whereas acetyl-CoA can also supply fatty-acid synthesis. Krebs’ cycle intermediates provide carbon skeletons for amino-acid synthesis, while amino-acid breakdown can return carbon skeletons to respiratory metabolism. _(outside the book)_
+  - prerequisites: anabolism; catabolism; acetyl-CoA and Krebs’ cycle intermediates
+- **p013-i15** · question · facts_numbers · both · exam high
+  - 10. Define RQ. What is its value for fats?
+    - what: What is RQ and its usual value for fats? → Respiratory quotient, RQ = volume of CO₂ evolved / volume of O₂ consumed under comparable conditions. It is dimensionless. For fats it is less than 1, commonly about 0.7. _(outside the book)_
+    - evidence: How can the value be checked using a balanced fat-oxidation equation? → For tripalmitin, 2 C₅₁H₉₈O₆ + 145 O₂ → 102 CO₂ + 98 H₂O. Thus RQ = 102/145 ≈ 0.70. The coefficients compare molar amounts, and hence gas volumes under the same conditions. _(outside the book)_
+      - why: Why is fat RQ below 1? → Fats contain relatively little oxygen and require substantial external oxygen to oxidise their carbon and hydrogen fully; oxygen consumed therefore exceeds carbon dioxide released. _(outside the book)_
+  - prerequisites: gas-volume ratios; balanced oxidation equations; fat composition
+- **p013-i16** · question · definition · both · exam high
+  - 11. What is oxidative phosphorylation?
+    - what: What definition should be given? → Oxidative phosphorylation is ATP synthesis from ADP and inorganic phosphate coupled to oxidation of reduced coenzymes through the respiratory electron transport system. _(outside the book)_
+    - evidence: What distinguishes it from substrate-level phosphorylation? → Oxidative phosphorylation uses an electron-transfer-generated proton gradient and ATP synthase; substrate-level phosphorylation transfers phosphate from a metabolic substrate directly to ADP or GDP. _(outside the book)_
+      - how: How are oxidation and phosphorylation coupled? → Electron transport builds the proton gradient across the inner mitochondrial membrane; proton return through ATP synthase drives ATP formation. _(outside the book)_
+  - prerequisites: ADP and inorganic phosphate; electron transport; proton gradient
+- **p013-i17** · question · cause_effect · both · exam high
+  - 12. What is the significance of step-wise release of energy in respiration?
+    - why: Why is step-wise energy release useful? → Releasing energy in controlled stages permits part of it to be conserved in ATP and reduced carriers rather than dissipating it in one large, uncontrolled heat release. It also permits regulation and use of intermediates in other pathways. _(outside the book)_
+      - how: How do stages help conserve energy? → Specific enzyme-catalysed reactions couple favourable chemical changes to carrier reduction or substrate-level phosphorylation. Later, electron transfer conserves energy through a proton gradient used for ATP synthesis; some energy is still released as heat. _(outside the book)_
+  - prerequisites: enzyme-controlled reactions; ATP as an energy carrier; oxidative phosphorylation

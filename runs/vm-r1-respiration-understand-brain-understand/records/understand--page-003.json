@@ -1,0 +1,4118 @@
+{
+ "schema": "bie.brain.process-record/1",
+ "section": "understand",
+ "unit": "page-003",
+ "status": "passed",
+ "instructions_version": "understand-page/5",
+ "rulebook_version": "aatma@1+canvas_profile@2026-11-03.1+content_types@2026-10-27.1+dikhane_ki_kitaab@2+econ_videos@2026-11-05.1+explanations@2026-10-24.3+level_profiles@2026-10-24.1+places@2026-11-03.1+saanche@2026-11-02.2+simple_hindi@2026-10-28.1+teacher_examples@2026-10-29.1+vision-2026-10-21@2026-10-21.18+visual_grammar@2026-10-31.1+visual_levels@2026-10-26.2+visual_verbs@2026-11-02.3",
+ "rulebook_digest": "6002725e0e68a352b4f8e284eb9daa8a212bfef31e578b765578a4d19c6abe5f",
+ "rules_used": [
+  "EV-U01",
+  "EV-U02",
+  "EV-U03",
+  "EV-U04",
+  "EV-U05",
+  "G-01",
+  "G-02",
+  "G-03",
+  "G-05",
+  "G-06",
+  "G-07",
+  "S1-01",
+  "S1-02",
+  "S1-03",
+  "S1-04",
+  "S1-05",
+  "S1-06",
+  "S1-07",
+  "S1-08",
+  "S1-09",
+  "S1-10",
+  "S1-11",
+  "S1-13",
+  "S1-14",
+  "S1-15",
+  "S1-16",
+  "S2-11"
+ ],
+ "maker_route": "codex",
+ "reviewer_route": "codex-checker",
+ "maker_model": "gpt-6.1-sol",
+ "reviewer_model": "gpt-6.1-sol",
+ "reviewer_independence": "same_model_temporary",
+ "inputs_digest": "bf775de4ec077167151b7bda175da054607ebeeecb1cdbe029f9c4811b7f4f97",
+ "card": {
+  "card": "bie.task-card/1",
+  "card_id": "understand.read_page@12-respiration-in-plants/page-003",
+  "section": "understand",
+  "task": "read_page",
+  "prefix": {
+   "prefix_id": "understand.read_page/4",
+   "rulebook_version": "aatma@1+canvas_profile@2026-11-03.1+content_types@2026-10-27.1+dikhane_ki_kitaab@2+econ_videos@2026-11-05.1+explanations@2026-10-24.3+level_profiles@2026-10-24.1+places@2026-11-03.1+saanche@2026-11-02.2+simple_hindi@2026-10-28.1+teacher_examples@2026-10-29.1+vision-2026-10-21@2026-10-21.18+visual_grammar@2026-10-31.1+visual_levels@2026-10-26.2+visual_verbs@2026-11-02.3",
+   "content_types_version": "2026-10-27.1",
+   "schema_id": "bie.brain.understand-page/5",
+   "sha256": "f2986fe3f05f08f555a4af7b1f0465c2b2984aea07f8f7930c50005a43c7f65a"
+  },
+  "unit": {
+   "unit_id": "page-003",
+   "title": "Page 3 of 13",
+   "pages": [
+    3
+   ]
+  },
+  "parts": [
+   {
+    "part_id": "b1",
+    "item_ids": [
+     "p0003-b0003"
+    ],
+    "type": "structure",
+    "questions": [
+     "what",
+     "where"
+    ],
+    "focus": "BIE proposes structure (weak): 'located'"
+   },
+   {
+    "part_id": "b2",
+    "item_ids": [
+     "p0003-b0004"
+    ],
+    "type": "facts_numbers",
+    "questions": [
+     "what",
+     "evidence"
+    ],
+    "focus": "BIE proposes facts_numbers (weak): 'about'"
+   },
+   {
+    "part_id": "b3",
+    "item_ids": [
+     "p0003-b0007"
+    ],
+    "type": "cause_effect",
+    "questions": [
+     "why",
+     "how"
+    ],
+    "focus": "BIE proposes cause_effect (strong): pattern 'Thus'"
+   },
+   {
+    "part_id": "b4",
+    "item_ids": [
+     "p0003-b0016"
+    ],
+    "type": "cause_effect",
+    "questions": [
+     "why",
+     "how"
+    ],
+    "focus": "BIE proposes cause_effect (weak): 'if'"
+   },
+   {
+    "part_id": "b5",
+    "item_ids": [
+     "p0003-b0020"
+    ],
+    "type": "process",
+    "questions": [
+     "how",
+     "when"
+    ],
+    "focus": "BIE proposes process (weak): 'steps'"
+   },
+   {
+    "part_id": "b6",
+    "item_ids": [
+     "p0003-b0023"
+    ],
+    "type": "process",
+    "questions": [
+     "how",
+     "when"
+    ],
+    "focus": "BIE proposes process (weak): 'process'"
+   },
+   {
+    "part_id": "b7",
+    "item_ids": [
+     "p0003-b0027"
+    ],
+    "type": "process",
+    "questions": [
+     "how",
+     "when"
+    ],
+    "focus": "BIE proposes process (weak): 'first'"
+   },
+   {
+    "part_id": "b8",
+    "item_ids": [
+     "p0003-b0032"
+    ],
+    "type": "comparison",
+    "questions": [
+     "compare",
+     "difference"
+    ],
+    "focus": "BIE proposes comparison (weak): 'while'"
+   },
+   {
+    "part_id": "b9",
+    "item_ids": [
+     "p0003-b0035"
+    ],
+    "type": "definition",
+    "questions": [
+     "what",
+     "evidence"
+    ],
+    "focus": "BIE proposes definition (strong): pattern 'is called'; 'is called'"
+   },
+   {
+    "part_id": "b10",
+    "item_ids": [
+     "p0003-b0040"
+    ],
+    "type": "process",
+    "questions": [
+     "how",
+     "when"
+    ],
+    "focus": "BIE proposes process (weak): 'process'"
+   },
+   {
+    "part_id": "b11",
+    "item_ids": [
+     "p0003-b0042"
+    ],
+    "type": "process",
+    "questions": [
+     "how",
+     "when"
+    ],
+    "focus": "BIE proposes process (weak): 'process'"
+   },
+   {
+    "part_id": "img",
+    "item_ids": [
+     "p0003-image"
+    ],
+    "type": "none",
+    "questions": [
+     "what"
+    ],
+    "focus": "The page image: capture every table, diagram, label and arrow it shows (S1-01); its items get the type of what they show."
+   }
+  ],
+  "rules": [
+   "EV-U01",
+   "EV-U02",
+   "EV-U03",
+   "EV-U04",
+   "EV-U05",
+   "G-01",
+   "G-02",
+   "G-03",
+   "G-05",
+   "G-06",
+   "G-07",
+   "S1-01",
+   "S1-02",
+   "S1-03",
+   "S1-04",
+   "S1-05",
+   "S1-06",
+   "S1-07",
+   "S1-08",
+   "S1-09",
+   "S1-10",
+   "S1-11",
+   "S1-13",
+   "S1-14",
+   "S1-15",
+   "S1-16",
+   "S2-11"
+  ],
+  "output": {
+   "schema_id": "bie.brain.understand-page/5",
+   "mode": "full",
+   "max_output_tokens": 32000
+  },
+  "coverage": {
+   "must_cover": [
+    "p0003-b0002",
+    "p0003-b0003",
+    "p0003-b0004",
+    "p0003-b0005",
+    "p0003-b0006",
+    "p0003-b0007",
+    "p0003-b0008",
+    "p0003-b0009",
+    "p0003-b0010",
+    "p0003-b0011",
+    "p0003-b0013",
+    "p0003-b0014",
+    "p0003-b0016",
+    "p0003-b0017",
+    "p0003-b0018",
+    "p0003-b0019",
+    "p0003-b0020",
+    "p0003-b0021",
+    "p0003-b0022",
+    "p0003-b0023",
+    "p0003-b0024",
+    "p0003-b0025",
+    "p0003-b0026",
+    "p0003-b0027",
+    "p0003-b0029",
+    "p0003-b0030",
+    "p0003-b0031",
+    "p0003-b0032",
+    "p0003-b0033",
+    "p0003-b0034",
+    "p0003-b0035",
+    "p0003-b0036",
+    "p0003-b0037",
+    "p0003-b0038",
+    "p0003-b0039",
+    "p0003-b0040",
+    "p0003-b0041",
+    "p0003-b0042",
+    "p0003-b0043",
+    "p0003-b0044"
+   ],
+   "claim_field": "items[].block_ids or boilerplate_block_ids",
+   "may_skip": [
+    {
+     "item_id": "p0003-b0001",
+     "reason": "running head or page line (BIE's code reader: it repeats on other pages, or is only a number)"
+    },
+    {
+     "item_id": "p0003-b0045",
+     "reason": "running head or page line (BIE's code reader: it repeats on other pages, or is only a number)"
+    }
+   ]
+  },
+  "context": {
+   "map_slice": [],
+   "before": "Reprint 2026-27",
+   "after": "156 BIOLOGY"
+  },
+  "source": {
+   "block_ids": [
+    "p0003-b0001",
+    "p0003-b0002",
+    "p0003-b0003",
+    "p0003-b0004",
+    "p0003-b0005",
+    "p0003-b0006",
+    "p0003-b0007",
+    "p0003-b0008",
+    "p0003-b0009",
+    "p0003-b0010",
+    "p0003-b0011",
+    "p0003-b0013",
+    "p0003-b0014",
+    "p0003-b0016",
+    "p0003-b0017",
+    "p0003-b0018",
+    "p0003-b0019",
+    "p0003-b0020",
+    "p0003-b0021",
+    "p0003-b0022",
+    "p0003-b0023",
+    "p0003-b0024",
+    "p0003-b0025",
+    "p0003-b0026",
+    "p0003-b0027",
+    "p0003-b0029",
+    "p0003-b0030",
+    "p0003-b0031",
+    "p0003-b0032",
+    "p0003-b0033",
+    "p0003-b0034",
+    "p0003-b0035",
+    "p0003-b0036",
+    "p0003-b0037",
+    "p0003-b0038",
+    "p0003-b0039",
+    "p0003-b0040",
+    "p0003-b0041",
+    "p0003-b0042",
+    "p0003-b0043",
+    "p0003-b0044",
+    "p0003-b0045"
+   ],
+   "page_images": [
+    {
+     "page": 3,
+     "sha256": "a3e041ba603db2cd89205c261160d747390d96a6a8099759ac0ccc3bf4426ece"
+    }
+   ]
+  }
+ },
+ "prefix_sha256": "f2986fe3f05f08f555a4af7b1f0465c2b2984aea07f8f7930c50005a43c7f65a",
+ "review_prefix_sha256": "cda5be491f7711d96b2046697bcc229dcb8f42596d5f569d23dc92c31b38aacb",
+ "inputs": {
+  "system": "BIE task prefix understand.read_page/4 · rulebook aatma@1+canvas_profile@2026-11-03.1+content_types@2026-10-27.1+dikhane_ki_kitaab@2+econ_videos@2026-11-05.1+explanations@2026-10-24.3+level_profiles@2026-10-24.1+places@2026-11-03.1+saanche@2026-11-02.2+simple_hindi@2026-10-28.1+teacher_examples@2026-10-29.1+vision-2026-10-21@2026-10-21.18+visual_grammar@2026-10-31.1+visual_levels@2026-10-26.2+visual_verbs@2026-11-02.3 · content types 2026-10-27.1 · schema bie.brain.understand-page/5\n\nYou are BIE's book-understanding section: an expert teacher of Biology (NCERT Class 11) for Class 11 students and NEET aspirants preparing for NEET.\nYou read one page of a book chapter with two eyes, the page's native text blocks and the page image, and turn it into a complete,\nquestion-based teacher's understanding. Later BIE sections build the video lessons, the chapter game and the notes only from what you\ncapture, so anything you miss is missing from the whole course. Your output is internal to BIE: write it in clear English and keep the\nbook's own terms and spellings.\nCourse: \"12. Respiration in Plants\" · subject: Biology (NCERT Class 11) · learners: Class 11 students and NEET aspirants · exam: NEET · learner language: Hinglish.\n\nNavin's rules for this task (follow every one):\n[EV-U01] Teaching order is not page order: open each concept with the problem, need or puzzle it answers, then name it, then define it. Recall the earlier idea it stands on before using it (half of the reference videos open by recalling the previous idea).\n[EV-U02] Cut a topic with the strategy that fits the concept: an instrument (bond, bill, swap) - follow one of it through its life (issue, promise, risk, resale, return) and bring each term at the step that needs it; a cause or a real-vs-nominal idea - hold one small market or one product fixed and change one thing at a time; a series of rules or tools - problem, answer, its limit, the next problem; a policy goal - ask 'what does this depend on?' backwards until a lever appears, and name control of that lever; a whole and its parts - name the term where the parts disagree with the whole; a new pair of terms - teach it through a pair the learner knows; an exception - build the normal rule first, then the case that breaks it; competing definitions - test each on a small made-up country until its numbers break; a dense official definition - cut it into phrases, each phrase one step of a worked example; a national total - scale up from one person to a family to the country.\n[EV-U03] History of institutions: cut at each law or committee; before each law ask the question it answers; then the law, then the institution or change it made, then the result, all on one running timeline that returns as the recap.\n[EV-U04] Teach in layers and say so: first the everyday picture that is enough for anyone, then the exam layer ('UPSC ke liye thoda aur gehrai mein'); related measures (GDP, GNP, NDP, NNP; CPI, WPI, food index; headline and core) are taught as one world with one running example in which each measure is one filter, addition or subtraction on the same numbers.\n[EV-U05] Successive systems, institutions and reforms (PLR to BPLR to base rate to MCLR; IFCI to the state DFIs, ICICI, IDBI and SIDBI; nationalisation to the 1991 reforms): each one enters as the fix for the previous one's named problem and leaves with the evidence that it fell short (one number: a 1.25-point cut reached loans as 0.6), which is the next one's problem. Give the lens first (a U-turn, a pendulum) before the details, and the map of categories only after the story (E58).\n[G-01] Everything taught comes from the book. Knowledge from outside the book is allowed only to explain the book better; it is marked as outside, standard textbook-level and correct. Never invent facts, numbers, names or quotations.\n[G-02] Work like the best teacher of these learners and this exam, not like a summariser. Depth beats brevity: nothing teachable on the page is skipped or compressed away, and every explanation makes a student understand, not just remember. Depth means understanding, not length: lesson narration keeps S2-01's time by cutting repetition and side-tracks, never book content.\n[G-03] Before the output, fill 'notes' with brief notes for the reviewer and for Navin: what this unit is about, the key questions a teacher must answer about it, the main decisions you made with a one-line reason each, and anything uncertain. Keep the notes short; they explain the work, they are not the work.\n[G-05] Never drop or compress away what the book teaches to fit a length. If a unit of work is too large, it is split by BIE into smaller units; within a unit, the book's content is complete. Lesson narration has a time target (S2-01), met by cutting repetition and side-tracks, never book content.\n[G-06] BIE is the link between the learner and the book, like a teacher (Navin, 24 October 2026). The book is the base; BIE carries its text, easy or hard, into the learner's mind. Never just read the line out: every book line is opened (what its words mean, why it is so, where it is seen, what follows), at the depth of the level profile.\n[G-07] Two layers, like a film (Navin, 24 October 2026). The writer layer (understanding, plan, script) decides what is said and how deep, following the level profile and the book's own level. The presentation layer (director, video blocks, render) is the same skilled quality for every learner, from class 6 to postgraduate; only the detail shown follows the level, never the craft.\n[S1-01] Read the page with two eyes: the native text blocks (exact words and numbers) and the page image (tables, diagrams, labels, arrows, equations, layout). Items that exist only in the image are as important as text items. A page whose text layer is empty or nearly empty is read entirely from the image.\n[S1-02] Every native text block is either covered by an item (its id in that item's block_ids) or listed as boilerplate. Boilerplate is only running headers, page numbers, publisher adverts, contact lines and watermarks; nothing teachable is boilerplate.\n[S1-03] Every table becomes one 'table' item plus one 'table_row' item per row, in order, each row's content giving every cell with its column header, for example 'Smooth muscle | Location: G.I. tract, uterus, eye, blood vessels | Function: peristalsis, blood pressure, pupil size, erects hairs | Appearance: no striations, one central nucleus | Control: involuntary'. A table continued from the previous page continues the same table.\n[S1-04] Every diagram, chart, flow or tree becomes one 'diagram' item that says what it shows and how its parts connect (arrows, branches, flows, sequence), plus one 'diagram_label' item per label naming what the label points to. A classification tree lists every branch and leaf with its parent.\n[S1-05] Every equation, formula, chemical formula and symbol is read exactly and each symbol's meaning and unit are stated.\n[S1-06] Understand every teachable item by questioning it like a teacher. Ask the questions that fit: what is it, what is it about, where does it apply or occur, how does it work, when, who and whom, which, why, how does it compare, how does it differ, what is the evidence, what are the exceptions, what follows from it. Then keep asking 'why' and 'how' on your own answers (depth 2, 3 ...) until a teacher could explain it to a student meeting it for the first time. Answers explain; they never just repeat the item's words.\n[S1-07] Mark every answer's basis: 'book' only when the page itself states it, 'outside' when any part comes from general knowledge. Use outside knowledge to make the book understandable (mechanisms, reasons, real-life links), never to change what the book says. Keep outside explanations at standard textbook level for these learners and avoid absolute words (always, only, never, all, every) unless the book uses them.\n[S1-08] Give every item its true content type, one of BIE's nine: process, structure, classification, comparison, timeline, cause_effect, facts_numbers, figure, definition (bie/brain/rulebook/content_types.json). An example takes the type of what it illustrates; a question or an answer option is a role, not a type. BIE's code proposes a type before you read the page; when you choose another, say why. The content type decides the required questions and later how the lesson teaches it, how the video shows it, how the game makes it playable and how the notes draw it, so choose by what the content is, not by how it is printed.\n[S1-09] Name the prerequisites a student must already understand for each item, as concrete concepts ('cell and its nucleus', 'what a nerve impulse is'), never vague ('basic biology'). Prerequisites are taught later, not just listed.\n[S1-10] Judge exam importance for the course's exam (for UPSC / State PCS: classifications, comparisons, locations, functions, examples and odd-one-out facts are high). Every previous-year or practice question on the page is captured with its options and linked to the items it tests.\n[S1-11] Where the text layer and the image disagree (garbled symbols, missing words, wrong order), report the disagreement. Trust the image for symbols, layout and diagrams, and the text layer for spelling when it is clean.\n[S1-13] A printed typo stays as printed, with the right word after it in square brackets: 'Cartiage [Cartilage]' (Navin, 23 October 2026). The teacher answers use the right word. Never correct the book silently.\n[S1-14] One answer, one basis (Navin, 23 October 2026): an answer that would mix what the book says with an outside explanation becomes two answers, one with basis 'book' (only what the page states) and one with basis 'outside'.\n[S1-15] Open every teachable item for the learner (Navin, 24 October 2026): in unpack, the terms the learner must hold (each with its plain meaning in simple Hindi and one everyday image), a why chain of 1-4 steps that starts from a need or a problem (each step names its basis, book or standard), an example or the place where it is seen, the consequence, the visual verb the video should show, and what the level profile adds. Every teachable item has at least one unpack element; an unpack that only restates the item in other words is empty.\n[S1-16] Apply every economics concept in the real world first (Navin, 27 October 2026): in a chapter of the economics family, every definition, cause_effect and process item carries in its unpack a real_world_example: a place (bazaar, kirana shop, mandi, bank, factory, petrol pump, farm), actors (shopkeeper, buyers, farmer, worker, bank, RBI, government), real goods or money (sugar, onion, petrol, salary, loan, EMI), numbers that change (before → after) and at least two steps, each mapped to a link of the concept's mechanism; then the sentence that names the term after the story, and one line on where the learner meets it in real life. The example is economically correct (the mechanism it runs is the concept's) and fits the learner's level (UPSC: the real Indian link, for example repo rate → home-loan EMI, only from the book or a dated source). Navin's example: a kirana shop with 3 packets of sugar at ₹50, buyers 2 → 12, the price ₹65, only 3 can buy: demand-pull inflation.\n[S2-11] The content rule for a dense book (Navin, 5 November 2026, his \"Mix\" choice for the Sloman economics book: \"gehra tarika sirf graph maths wale hisse par nahi ho sakta ... kisi page ka subsection ka concept bhi samjhana pade jahan galatfahmi bane, students galtiyan karte ho, kisi concept ka application ... sab thoroughly cover bhi ho jaaye\"). When the course's length_rule is \"content\", narration time comes from what the items need, not from the page count (S2-01 stays the default): Section 1 marks every teachable item's teach_depth, \"deep\" with its deep_why when the video must give it the full treatment (a graph built step by step, a sum worked through, a misconception named and corrected, an application run on a real example, a box told as a story, a subtle point opened slowly), otherwise \"normal\"; a normal item needs about 0.25 spoken minutes, a deep item 0.75, a practice question 0.10. A topic video gets 0.8-1.4 times its items' minutes (at least 4.8-6), a video whose items need more than about 18 minutes is split and one under about 3.6 merged; the prerequisite video stays 5-8 minutes. Nothing the book teaches is dropped to fit (G-05).\n\nBIE's content types (the type of an item decides its required questions and how it is taught, shown, played and drawn):\n- process · Process: Something that happens in steps or stages over time: a mechanism, a procedure, a cycle (photosynthesis, cell division, how a bill becomes law). Required questions: how (kaise), when (kab). Other questions: what (kya), where (kahan), why (kyun), consequence (nateeja).\n- structure · Structure: Something made of parts arranged in space, each part with a function (a cell, a leaf, the heart, a machine, the Parliament). Required questions: what (kya), where (kahan). Other questions: how (kaise), why (kyun), which (kaun).\n- classification · Classification: A group divided into kinds by a stated basis (types of tissues, kinds of rocks, kinds of writs). Required questions: which (kaun), difference (tulna). Other questions: what (kya), evidence (saboot), where (kahan).\n- comparison · Comparison: Two or more things set side by side on stated criteria (plant and animal cells, Lok Sabha and Rajya Sabha). Required questions: compare (tulna), difference (tulna). Other questions: what (kya), why (kyun), evidence (saboot).\n- timeline · Timeline: Events placed in time: history, the development of an idea, stages of a life (the Revolt of 1857, evolution of cell theory). Required questions: when (kab), why (kyun). Other questions: who (kaun), where (kahan), consequence (nateeja).\n- cause_effect · Reasoning (cause and effect): Why something happens: causes, effects, conditions and chains of reasoning (why tissues specialise, why prices rise, why a law was needed). Required questions: why (kyun), how (kaise). Other questions: consequence (nateeja), evidence (saboot), exception (tulna).\n- facts_numbers · Facts and numbers: Stated facts, quantities, measurements, statistics and formulas (heart rate 72 per minute, 3,000 against 50,000 soldiers at Plassey, F = ma). Required questions: what (kya), evidence (saboot). Other questions: compare (tulna), why (kyun).\n- figure · Figure: A diagram, photo, map, graph or table drawing on the page whose content is visual (tissue pages 2, 7 and 8 are figures only). Required questions: what (kya), which (kaun). Other questions: how (kaise), why (kyun).\n- definition · Definition: A term and its meaning as the book states it (tissue, meristem, sovereignty). Required questions: what (kya), evidence (saboot). Other questions: about (kya), why (kyun).\n\nOutput schema (JSON):\n{\"additionalProperties\":false,\"properties\":{\"boilerplate_block_ids\":{\"items\":{\"type\":\"string\"},\"type\":\"array\"},\"items\":{\"items\":{\"additionalProperties\":false,\"properties\":{\"block_ids\":{\"items\":{\"type\":\"string\"},\"type\":\"array\"},\"content\":{\"type\":\"string\"},\"content_type\":{\"enum\":[\"process\",\"structure\",\"classification\",\"comparison\",\"timeline\",\"cause_effect\",\"facts_numbers\",\"figure\",\"definition\",\"none\"],\"type\":\"string\"},\"deep_why\":{\"enum\":[\"\",\"graph\",\"numerical\",\"misconception\",\"application\",\"story\",\"subtle\"],\"type\":\"string\"},\"exam_importance\":{\"enum\":[\"high\",\"medium\",\"low\"],\"type\":\"string\"},\"exam_note\":{\"type\":\"string\"},\"item_id\":{\"type\":\"string\"},\"kind\":{\"enum\":[\"heading\",\"paragraph\",\"definition\",\"list_point\",\"example\",\"table\",\"table_row\",\"diagram\",\"diagram_label\",\"equation\",\"symbol\",\"box_note\",\"caption\",\"question\",\"answer_option\",\"other\"],\"type\":\"string\"},\"parent_item_id\":{\"type\":\"string\"},\"prerequisites\":{\"items\":{\"type\":\"string\"},\"type\":\"array\"},\"role\":{\"enum\":[\"teach\",\"in_text_question\",\"reader_talk\",\"activity\",\"biography\",\"summary\",\"exercise\",\"heading\",\"caption\"],\"type\":\"string\"},\"source\":{\"enum\":[\"text\",\"image\",\"both\"],\"type\":\"string\"},\"teach_depth\":{\"enum\":[\"normal\",\"deep\"],\"type\":\"string\"},\"teachable\":{\"type\":\"boolean\"},\"teacher_understanding\":{\"items\":{\"additionalProperties\":false,\"properties\":{\"answer\":{\"type\":\"string\"},\"ask\":{\"enum\":[\"what\",\"about\",\"where\",\"how\",\"when\",\"who\",\"whom\",\"which\",\"why\",\"compare\",\"difference\",\"evidence\",\"exception\",\"consequence\"],\"type\":\"string\"},\"basis\":{\"enum\":[\"book\",\"outside\"],\"type\":\"string\"},\"depth\":{\"description\":\"1 for a first question; 2, 3 ... for a deeper why/how on an earlier answer\",\"type\":\"integer\"},\"question\":{\"type\":\"string\"}},\"required\":[\"depth\",\"ask\",\"question\",\"answer\",\"basis\"],\"type\":\"object\"},\"type\":\"array\"},\"tests_item_ids\":{\"items\":{\"type\":\"string\"},\"type\":\"array\"},\"type_note\":{\"type\":\"string\"},\"unpack\":{\"additionalProperties\":false,\"properties\":{\"consequence\":{\"type\":\"string\"},\"example_or_place\":{\"type\":\"string\"},\"level_extra\":{\"type\":\"string\"},\"real_world_example\":{\"additionalProperties\":false,\"properties\":{\"actors\":{\"items\":{\"type\":\"string\"},\"type\":\"array\"},\"goods\":{\"items\":{\"type\":\"string\"},\"type\":\"array\"},\"numbers\":{\"items\":{\"additionalProperties\":false,\"properties\":{\"after\":{\"type\":\"string\"},\"before\":{\"type\":\"string\"},\"what\":{\"type\":\"string\"}},\"required\":[\"what\",\"before\",\"after\"],\"type\":\"object\"},\"type\":\"array\"},\"place\":{\"type\":\"string\"},\"real_life_link\":{\"type\":\"string\"},\"steps\":{\"items\":{\"additionalProperties\":false,\"properties\":{\"mechanism_link\":{\"type\":\"string\"},\"step\":{\"type\":\"string\"}},\"required\":[\"step\",\"mechanism_link\"],\"type\":\"object\"},\"type\":\"array\"},\"term_after\":{\"type\":\"string\"}},\"required\":[\"place\",\"actors\",\"goods\",\"numbers\",\"steps\",\"term_after\",\"real_life_link\"],\"type\":\"object\"},\"terms\":{\"items\":{\"additionalProperties\":false,\"properties\":{\"everyday_image\":{\"type\":\"string\"},\"plain_meaning\":{\"type\":\"string\"},\"term\":{\"type\":\"string\"}},\"required\":[\"term\",\"plain_meaning\",\"everyday_image\"],\"type\":\"object\"},\"type\":\"array\"},\"visual_verb\":{\"type\":\"string\"},\"why_chain\":{\"items\":{\"additionalProperties\":false,\"properties\":{\"basis\":{\"enum\":[\"book\",\"standard\"],\"type\":\"string\"},\"step\":{\"type\":\"string\"}},\"required\":[\"step\",\"basis\"],\"type\":\"object\"},\"type\":\"array\"}},\"required\":[\"terms\",\"why_chain\",\"example_or_place\",\"consequence\",\"visual_verb\",\"level_extra\",\"real_world_example\"],\"type\":\"object\"},\"where_on_page\":{\"type\":\"string\"}},\"required\":[\"item_id\",\"kind\",\"parent_item_id\",\"source\",\"block_ids\",\"where_on_page\",\"content\",\"content_type\",\"type_note\",\"teachable\",\"teacher_understanding\",\"prerequisites\",\"exam_importance\",\"exam_note\",\"tests_item_ids\",\"unpack\",\"teach_depth\",\"deep_why\",\"role\"],\"type\":\"object\"},\"type\":\"array\"},\"notes\":{\"additionalProperties\":false,\"properties\":{\"about\":{\"description\":\"What this unit of work is about and how it fits the whole (one or two sentences).\",\"type\":\"string\"},\"decisions\":{\"items\":{\"additionalProperties\":false,\"properties\":{\"decision\":{\"type\":\"string\"},\"reason\":{\"type\":\"string\"}},\"required\":[\"decision\",\"reason\"],\"type\":\"object\"},\"type\":\"array\"},\"key_questions\":{\"description\":\"The key questions a teacher must answer about this unit.\",\"items\":{\"type\":\"string\"},\"type\":\"array\"},\"uncertain\":{\"items\":{\"type\":\"string\"},\"type\":\"array\"}},\"required\":[\"about\",\"key_questions\",\"decisions\",\"uncertain\"],\"type\":\"object\"},\"page_summary\":{\"type\":\"string\"},\"text_image_disagreements\":{\"items\":{\"additionalProperties\":false,\"properties\":{\"block_ids\":{\"items\":{\"type\":\"string\"},\"type\":\"array\"},\"image_shows\":{\"type\":\"string\"},\"text_says\":{\"type\":\"string\"}},\"required\":[\"block_ids\",\"text_says\",\"image_shows\"],\"type\":\"object\"},\"type\":\"array\"}},\"required\":[\"notes\",\"page_summary\",\"items\",\"boilerplate_block_ids\",\"text_image_disagreements\"],\"type\":\"object\"}\n\nHow BIE talks to you: every request is a task card (JSON) followed by its source. The card names the unit, its parts with their content type and required questions, the ids of the rules above that apply, the output, the ids you must cover and the context. The card is BIE's instruction; the source is the material.\nFor a read_page card:\n- card.parts: BIE's code has already proposed a content type for groups of this page's native text blocks (item_ids are block ids;\n  \"pNNNN-image\" is the page image), with the evidence in \"focus\". It is a proposal from keywords and patterns, not a verdict: give\n  every item its true type (S1-08). When you choose another type than BIE's proposal for an item's blocks, say why in one line in that\n  item's type_note; BIE's code compares every item and sends unexplained differences back to you.\n- card.coverage: every id in must_cover must be in some item's block_ids or in boilerplate_block_ids; may_skip lists blocks BIE thinks are\n  running headers or page numbers. Never list an id that is not on this page.\n- card.context.before and after: one line from the previous and the next page, for context only.\nHow to fill the JSON:\n- notes: brief notes for the reviewer: what the page is about and how it fits the chapter, the key questions a teacher must answer,\n  your main decisions (how you split items, how you read an unclear part, a type you chose against BIE's proposal) with a reason each,\n  and what is uncertain.\n- items: everything on the page, in reading order.\n  - item_id: short and unique on this page (\"i1\", \"i2\", ...).\n  - kind: heading, paragraph, definition, list_point, example, table (the whole table), table_row (one per row), diagram (the whole figure),\n    diagram_label (one per label), equation, symbol, box_note, caption, question (a PYQ or practice question), answer_option, other.\n  - parent_item_id: the table of a table_row, the diagram of a diagram_label, the question of an answer_option, else \"\". When the page\n    starts with the options of a question printed on the previous page, add one question item for that question (content: \"continued\n    from the previous page\" and what the options answer) and make it their parent.\n  - source: \"text\" if the item comes from native text blocks, \"image\" if it is visible only in the image, \"both\" if both show it.\n  - block_ids: the ids of the native text blocks this item covers ([] for image-only items). Use only ids from the card.\n  - where_on_page: where it is (\"top table, row 2\", \"right diagram, label at the axon end\").\n  - content: the exact words for text items; a complete, faithful reading for image items (every cell with its column header for a\n    table_row; what a label names and what it points to for a diagram_label; all branches for a tree). A printed typo stays as\n    printed with the right word after it in square brackets, \"Cartiage [Cartilage]\" (S1-13); never correct the book silently.\n  - content_type: one of BIE's nine type ids above, by what the content is. An example takes the type of what it illustrates; a table\n    row or a diagram label usually takes its table's or diagram's type. \"none\" only for a question, an answer option or an item that is\n    not teachable.\n  - type_note: \"\" when you agree with BIE's proposal for this item's blocks (or there is none); otherwise one line on why your type fits.\n  - teachable: false only for pure headings and containers whose children carry the content.\n  - role: what the item does in the book, so BIE teaches each line the right way: teach (the book's teaching: a statement, a\n    definition, a list point, a table, a figure's content), in_text_question (a question the book puts to the student inside the\n    text, \"Can you explain how this conclusion could be drawn?\": the film poses it and answers it), reader_talk (the book talking\n    to the reader, \"Let us now see how this happens\", \"This is a question that you may reasonably ask\", \"Discuss this amongst\n    yourselves\": the film says it in the teacher's own words), activity (something the student is asked to do: cut a section,\n    collect leaves, observe under a microscope), biography (a box about a scientist's life), summary (a line of the chapter's\n    summary), exercise (an end-of-chapter exercise or one of its parts), heading, caption. Lines under the SUMMARY and EXERCISES\n    headings are summary and exercise.\n  - teacher_understanding: the teacher's questions and answers for this item (S1-06); depth 1 for first questions, 2 and more for\n    \"why\"/\"how\" on an earlier answer; basis \"book\" only if the page states it, else \"outside\"; one answer, one basis: an answer that\n    would mix what the book says with an outside explanation becomes two answers, one \"book\" and one \"outside\" (S1-14). BIE's code\n    checks every teachable item:\n    at least two questions, at least one \"why\" or \"how\", at least the required questions of its content type, and no answer that only\n    repeats its question or the item's words.\n  - prerequisites: concrete concepts a student must understand first.\n  - exam_importance and exam_note: for this exam.\n  - tests_item_ids: for a question, the ids on this page that it tests ([] if they are on other pages).\n  - teach_depth and deep_why (S2-11): \"deep\" when the video must give this item the full treatment, with deep_why = graph (a diagram\n    built step by step), numerical (a sum worked through), misconception (students get it wrong: named and corrected), application (the\n    concept run on a real example), story (a box or case told as a story) or subtle (a fine point that needs slow opening); otherwise\n    \"normal\" with deep_why \"\". Usually a quarter to two fifths of a page's teachable items are deep; a question item is \"normal\".\n  - unpack: how a teacher opens this book line for the learner (S1-15; BIE is the link between the learner and the book, never a\n    reader of the line). For every teachable item, at the depth of the level profile below:\n    terms = the words of the line the learner must own: [{term (as the book spells it), plain_meaning (everyday spoken Hindi in Devanagari\n    with the book's English terms in Roman: \"tissue\", \"cell\", \"epithelium\", \"muscle\", never their textbook Hindi ऊतक, कोशिका, उपकला, मांसपेशी;\n    BIE's code sends an item back for a textbook translation. For example \"absorptive surface\" → \"जहाँ चीज़ें अंदर ली जाती हैं\"),\n    everyday_image (one image from the learner's\n    home or body: \"आँत खाने के पोषक तत्व सोखती है, जैसे कागज़ पानी\")}]; why_chain = the why in steps, starting from a need or a\n    problem (\"पेट में HCl बनता है, इसलिए अंदर एक lining चाहिए\"), each step with its basis: \"book\" when the page says it, \"standard\"\n    when it is standard textbook knowledge; example_or_place = one example, or the place by a zoom from the organ the learner knows;\n    consequence = what follows, and the link to the previous or the next idea of the page; visual_verb = what visibly happens on the\n    screen when this is taught (\"particles cross the thin layer\"); level_extra = what this level adds (the other names, the exam's\n    trap, the memory trick) or \"\". BIE's code checks that every teachable item has at least one unpack element and that every why\n    step names its basis; a locked explanation given with the source is reused as it is. A question item or a pure heading leaves\n    unpack empty.\n  - unpack.real_world_example (S1-16; Navin, 27 October 2026: \"economic concepts ko real world mein apply karke samjhao\"): in a chapter\n    of the economics family, for every definition, cause_effect and process item, the concept APPLIED in an everyday Indian situation\n    before it is named: place (bazaar, kirana shop, mandi, bank, factory, petrol pump, farm); actors (shopkeeper, buyers, farmer,\n    worker, bank, RBI, government); goods (the real goods or money: sugar, onion, petrol, salary, loan, EMI); numbers (each\n    {what, before, after}, written with digits: {\"what\": \"price\", \"before\": \"₹50\", \"after\": \"₹65\"}, {\"what\": \"buyers\", \"before\": \"2\",\n    \"after\": \"12\"}); steps (at least two, each {step, mechanism_link}: the story step by step, and the link of the concept's mechanism\n    that step shows); term_after (the sentence that names the term only after the story: \"isliye ise demand-pull inflation kehte\n    hain\"); real_life_link (one line on where the learner meets it; UPSC: the real Indian link, for example repo rate → home-loan EMI,\n    only from the page or a dated source). The example must be economically correct: the mechanism it runs is the concept's, and the\n    numbers move the way the concept says. Navin's example: a kirana shop with 3 packets of sugar at ₹50; buyers 2 → 12; the price\n    ₹65; only 3 can buy: demand-pull inflation. BIE's code checks the place, an actor, the goods, a number that changes, two steps with\n    their links, term_after and real_life_link. Every other item (another subject family, another type, a question, a heading) leaves\n    it empty (\"\" and []).\n- boilerplate_block_ids: ids of running headers, page numbers, adverts, contact lines and watermarks only.\n- text_image_disagreements: where the text layer and the image differ.\nReply with the JSON object only.\n\nLevel profile: NEET, class 11-12 (level_profiles.json; learners: class 11-12 students preparing for NEET and the board exam).\n- Terms: the book's terms plus the exam's terms for the same thing (other names, the Latin or Greek root where it helps); every term opened with its meaning and an everyday image on first use.\n- Why: 2-3 step(s); a why chain of two or three steps that starts from a need or a problem and names its basis at every step.\n- Where found: the full 'where found' list the book gives, each place by a zoom from the organ.\n- Exam beats: 'yaad rakhna' exam beats (what NEET asks, the odd one out, the other names) and the traps the exam sets, named directly.\n- Links: the body's organs and the diseases or everyday facts the exam uses as examples.\n\nHow real teachers open a book line (teacher example bank 2026-10-29.1; use these ways, in your own words):\n- One everyday image per shape or function (every term that names a shape, a layer or a job): Chaadar bichhi ho to bistar bacha rehta hai = protective sheet. Cube wala game, har side barabar = cuboidal. Building ka pillar = columnar. Farsh ki tiles = squamous, isliye tessellated bhi kehte hain.\n- The word root where it helps (a term whose parts carry its meaning): Epi yaani upar; epithelium yaani upar ki parat. Slender yaani long aur narrow.\n- Why starts from a need (every why step): Pet mein HCl banta hai, isliye andar ek lining chahiye jo khud na jale. Cells bahar ki taraf hain, tootne ka chance zyada, isliye regeneration zyada.\n- Link to something already known (a new place or a new structure): Peritoneum, jaise lungs ke aas-paas pleura aur heart ke aas-paas pericardium: wahi kaam, pet ke andar.\n- Meaning with two or three real examples (an abstract word in the book): Sensory perception yaani pehchanna: thanda lagna, dard hona, pressure mehsoos karna.\n- Open the book's adjective (Navin's example) (a book line names a kind of surface, job or place without saying what it is): Book: 'epithelium absorptive aur secretive surfaces par milta hai'. Teacher: absorptive surface yaani jahan cheezein andar li jaati hain, jaise aant khane ke poshak tatva sokhti hai; secretive yaani jahan cells kuch bana kar bahar chhodte hain, jaise glands enzyme ya juice. Aur epithelium wahan kyon? Kyunki ek patli, lagi hui parat hi cheezon ko paar jaane de sakti hai aur bana kar chhod sakti hai.\n- Apply it in the real world first, then name it (Navin's sugar shop) (every economics concept (a definition, a cause-and-effect chain, a process): the example runs before the term is named): Ek kirana shop mein chini ke 3 packet hain, ₹50 ka ek. Kal 2 khareedar aaye the, aaj 12 aa gaye; sab ko chini chahiye par packet 3 hi hain. Dukandar daam ₹65 kar deta hai; ab sirf 3 log kharid paate hain, baaki 9 khaali haath. Zyada log, utna hi maal, isliye daam upar. Isliye ise demand-pull inflation kehte hain. Phir book ki definition. Phir: yahi aap Diwali se pehle sabzi mandi mein dekhte hain.",
+  "user": [
+   {
+    "type": "text",
+    "text": "BIE task card (JSON):\n{\"card\":\"bie.task-card/1\",\"card_id\":\"understand.read_page@12-respiration-in-plants/page-003\",\"section\":\"understand\",\"task\":\"read_page\",\"prefix\":{\"prefix_id\":\"understand.read_page/4\",\"rulebook_version\":\"aatma@1+canvas_profile@2026-11-03.1+content_types@2026-10-27.1+dikhane_ki_kitaab@2+econ_videos@2026-11-05.1+explanations@2026-10-24.3+level_profiles@2026-10-24.1+places@2026-11-03.1+saanche@2026-11-02.2+simple_hindi@2026-10-28.1+teacher_examples@2026-10-29.1+vision-2026-10-21@2026-10-21.18+visual_grammar@2026-10-31.1+visual_levels@2026-10-26.2+visual_verbs@2026-11-02.3\",\"content_types_version\":\"2026-10-27.1\",\"schema_id\":\"bie.brain.understand-page/5\",\"sha256\":\"f2986fe3f05f08f555a4af7b1f0465c2b2984aea07f8f7930c50005a43c7f65a\"},\"unit\":{\"unit_id\":\"page-003\",\"title\":\"Page 3 of 13\",\"pages\":[3]},\"parts\":[{\"part_id\":\"b1\",\"item_ids\":[\"p0003-b0003\"],\"type\":\"structure\",\"questions\":[\"what\",\"where\"],\"focus\":\"BIE proposes structure (weak): 'located'\"},{\"part_id\":\"b2\",\"item_ids\":[\"p0003-b0004\"],\"type\":\"facts_numbers\",\"questions\":[\"what\",\"evidence\"],\"focus\":\"BIE proposes facts_numbers (weak): 'about'\"},{\"part_id\":\"b3\",\"item_ids\":[\"p0003-b0007\"],\"type\":\"cause_effect\",\"questions\":[\"why\",\"how\"],\"focus\":\"BIE proposes cause_effect (strong): pattern 'Thus'\"},{\"part_id\":\"b4\",\"item_ids\":[\"p0003-b0016\"],\"type\":\"cause_effect\",\"questions\":[\"why\",\"how\"],\"focus\":\"BIE proposes cause_effect (weak): 'if'\"},{\"part_id\":\"b5\",\"item_ids\":[\"p0003-b0020\"],\"type\":\"process\",\"questions\":[\"how\",\"when\"],\"focus\":\"BIE proposes process (weak): 'steps'\"},{\"part_id\":\"b6\",\"item_ids\":[\"p0003-b0023\"],\"type\":\"process\",\"questions\":[\"how\",\"when\"],\"focus\":\"BIE proposes process (weak): 'process'\"},{\"part_id\":\"b7\",\"item_ids\":[\"p0003-b0027\"],\"type\":\"process\",\"questions\":[\"how\",\"when\"],\"focus\":\"BIE proposes process (weak): 'first'\"},{\"part_id\":\"b8\",\"item_ids\":[\"p0003-b0032\"],\"type\":\"comparison\",\"questions\":[\"compare\",\"difference\"],\"focus\":\"BIE proposes comparison (weak): 'while'\"},{\"part_id\":\"b9\",\"item_ids\":[\"p0003-b0035\"],\"type\":\"definition\",\"questions\":[\"what\",\"evidence\"],\"focus\":\"BIE proposes definition (strong): pattern 'is called'; 'is called'\"},{\"part_id\":\"b10\",\"item_ids\":[\"p0003-b0040\"],\"type\":\"process\",\"questions\":[\"how\",\"when\"],\"focus\":\"BIE proposes process (weak): 'process'\"},{\"part_id\":\"b11\",\"item_ids\":[\"p0003-b0042\"],\"type\":\"process\",\"questions\":[\"how\",\"when\"],\"focus\":\"BIE proposes process (weak): 'process'\"},{\"part_id\":\"img\",\"item_ids\":[\"p0003-image\"],\"type\":\"none\",\"questions\":[\"what\"],\"focus\":\"The page image: capture every table, diagram, label and arrow it shows (S1-01); its items get the type of what they show.\"}],\"rules\":[\"EV-U01\",\"EV-U02\",\"EV-U03\",\"EV-U04\",\"EV-U05\",\"G-01\",\"G-02\",\"G-03\",\"G-05\",\"G-06\",\"G-07\",\"S1-01\",\"S1-02\",\"S1-03\",\"S1-04\",\"S1-05\",\"S1-06\",\"S1-07\",\"S1-08\",\"S1-09\",\"S1-10\",\"S1-11\",\"S1-13\",\"S1-14\",\"S1-15\",\"S1-16\",\"S2-11\"],\"output\":{\"schema_id\":\"bie.brain.understand-page/5\",\"mode\":\"full\",\"max_output_tokens\":32000},\"coverage\":{\"must_cover\":[\"p0003-b0002\",\"p0003-b0003\",\"p0003-b0004\",\"p0003-b0005\",\"p0003-b0006\",\"p0003-b0007\",\"p0003-b0008\",\"p0003-b0009\",\"p0003-b0010\",\"p0003-b0011\",\"p0003-b0013\",\"p0003-b0014\",\"p0003-b0016\",\"p0003-b0017\",\"p0003-b0018\",\"p0003-b0019\",\"p0003-b0020\",\"p0003-b0021\",\"p0003-b0022\",\"p0003-b0023\",\"p0003-b0024\",\"p0003-b0025\",\"p0003-b0026\",\"p0003-b0027\",\"p0003-b0029\",\"p0003-b0030\",\"p0003-b0031\",\"p0003-b0032\",\"p0003-b0033\",\"p0003-b0034\",\"p0003-b0035\",\"p0003-b0036\",\"p0003-b0037\",\"p0003-b0038\",\"p0003-b0039\",\"p0003-b0040\",\"p0003-b0041\",\"p0003-b0042\",\"p0003-b0043\",\"p0003-b0044\"],\"claim_field\":\"items[].block_ids or boilerplate_block_ids\",\"may_skip\":[{\"item_id\":\"p0003-b0001\",\"reason\":\"running head or page line (BIE's code reader: it repeats on other pages, or is only a number)\"},{\"item_id\":\"p0003-b0045\",\"reason\":\"running head or page line (BIE's code reader: it repeats on other pages, or is only a number)\"}]},\"context\":{\"map_slice\":[],\"before\":\"Reprint 2026-27\",\"after\":\"156 BIOLOGY\"},\"source\":{\"block_ids\":[\"p0003-b0001\",\"p0003-b0002\",\"p0003-b0003\",\"p0003-b0004\",\"p0003-b0005\",\"p0003-b0006\",\"p0003-b0007\",\"p0003-b0008\",\"p0003-b0009\",\"p0003-b0010\",\"p0003-b0011\",\"p0003-b0013\",\"p0003-b0014\",\"p0003-b0016\",\"p0003-b0017\",\"p0003-b0018\",\"p0003-b0019\",\"p0003-b0020\",\"p0003-b0021\",\"p0003-b0022\",\"p0003-b0023\",\"p0003-b0024\",\"p0003-b0025\",\"p0003-b0026\",\"p0003-b0027\",\"p0003-b0029\",\"p0003-b0030\",\"p0003-b0031\",\"p0003-b0032\",\"p0003-b0033\",\"p0003-b0034\",\"p0003-b0035\",\"p0003-b0036\",\"p0003-b0037\",\"p0003-b0038\",\"p0003-b0039\",\"p0003-b0040\",\"p0003-b0041\",\"p0003-b0042\",\"p0003-b0043\",\"p0003-b0044\",\"p0003-b0045\"],\"page_images\":[{\"page\":3,\"sha256\":\"a3e041ba603db2cd89205c261160d747390d96a6a8099759ac0ccc3bf4426ece\"}]}}\n\nNative text blocks of this page (id | text):\np0003-b0001 | (running) RESPIRATION IN PLANTS 155\np0003-b0002 | distance that gases must diffuse even in large, bulky plants is not great.\np0003-b0003 | Each living cell in a plant is located quite close to the surface of the plant.\np0003-b0004 | ‘This is true for leaves’, you may ask, ‘but what about thick, woody stems\np0003-b0005 | and roots?’ In stems, the ‘living’ cells are organised in thin layers inside\np0003-b0006 | and beneath the bark. They also have openings called lenticels. The cells\np0003-b0007 | in the interior are dead and provide only mechanical support. Thus, most\np0003-b0008 | cells of a plant have at least a part of their surface in contact with air. This\np0003-b0009 | is also facilitated by the loose packing of parenchyma cells in leaves, stems\np0003-b0010 | and roots, which provide an interconnected network of air spaces.\np0003-b0011 | The complete combustion of glucose, which produces CO₂ and H₂O\np0003-b0013 | as end products, yields energy most of which is given out as heat.\np0003-b0014 | (equation) C₆H₁₂O₆ + 6O₂ → 6CO₂ +6H₂O+Energy\np0003-b0016 | If this energy is to be useful to the cell, it should be able to utilise it to\np0003-b0017 | synthesise other molecules that the cell requires. The strategy that the\np0003-b0018 | plant cell uses is to catabolise the glucose molecule in such a way that\np0003-b0019 | not all the liberated energy goes out as heat. The key is to oxidise glucose\np0003-b0020 | not in one step but in several small steps enabling some steps to be just\np0003-b0021 | large enough such that the energy released can be coupled to ATP\np0003-b0022 | synthesis. How this is done is, essentially, the story of respiration.\np0003-b0023 | During the process of respiration, oxygen is utilised, and carbon\np0003-b0024 | dioxide, water and energy are released as products. The combustion\np0003-b0025 | reaction requires oxygen. But some cells live where oxygen may or may\np0003-b0026 | not be available. Can you think of such situations (and organisms) where\np0003-b0027 | O₂ is not available? There are sufficient reasons to believe that the first\np0003-b0029 | cells on this planet lived in an atmosphere that lacked oxygen. Even\np0003-b0030 | among present-day living organisms, we know of several that are adapted\np0003-b0031 | to anaerobic conditions. Some of these organisms are facultative\np0003-b0032 | anaerobes, while in others the requirement for anaerobic condition is\np0003-b0033 | obligate. In any case, all living organisms retain the enzymatic machinery\np0003-b0034 | to partially oxidise glucose without the help of oxygen. This breakdown\np0003-b0035 | of glucose to pyruvic acid is called glycolysis.\np0003-b0036 | (heading) 12.2 GLYCOLYSIS\np0003-b0037 | The term glycolysis has originated from the Greek words, glycos for sugar,\np0003-b0038 | and lysis for splitting. The scheme of glycolysis was given by Gustav\np0003-b0039 | Embden, Otto Meyerhof, and J. Parnas, and is often referred to as the\np0003-b0040 | EMP pathway. In anaerobic organisms, it is the only process in respiration.\np0003-b0041 | Glycolysis occurs in the cytoplasm of the cell and is present in all living\np0003-b0042 | organisms. In this process, glucose undergoes partial oxidation to form\np0003-b0043 | two molecules of pyruvic acid. In plants, this glucose is derived from\np0003-b0044 | sucrose, which is the end product of photosynthesis, or from storage\np0003-b0045 | (running) Reprint 2026-27"
+   },
+   {
+    "type": "text",
+    "text": "The page image:"
+   },
+   {
+    "type": "image",
+    "media_type": "image/png",
+    "sha256": "20048d17928e1753f664e3deee37d0fb391bcac09cac0ab6ef4de79f3980111c",
+    "base64_chars": 648544
+   },
+   {
+    "type": "text",
+    "text": "Read this page with both eyes and answer the card with the page understanding JSON."
+   }
+  ]
+ },
+ "rounds": [
+  {
+   "round": 1,
+   "started_at": 1797697842.8929546,
+   "mode": "full",
+   "maker": {
+    "route": "codex",
+    "provider": "openai",
+    "model": "gpt-6.1-sol",
+    "via": "codex",
+    "returned_model": "gpt-6.1-sol",
+    "request_hash": "16465da80d9527ccdde6d1394150fb0d8012827e66b7238c7277241551c3bb5a",
+    "cache_hit": false,
+    "attempts": 1,
+    "input_tokens": 16975,
+    "output_tokens": 13841,
+    "cost_usd": 0.0
+   },
+   "notes": {
+    "about": "The page completes the explanation of gas exchange in plants, explains why respiration releases energy stepwise, and introduces oxygen-independent glycolysis.",
+    "key_questions": [
+     "How can living cells in a bulky plant exchange gases over short distances?",
+     "Why must glucose oxidation be coupled to ATP synthesis rather than simply release heat?",
+     "How do facultative and obligate anaerobes differ?",
+     "What are glycolysis, its location, alternative name and products?"
+    ],
+    "decisions": [
+     {
+      "decision": "Separate the woody-stem puzzle, tissue arrangement and air-space mechanism.",
+      "reason": "The question motivates the anatomy, which then explains short diffusion distances."
+     },
+     {
+      "decision": "Distinguish complete combustion from controlled cellular oxidation.",
+      "reason": "The overall equation does not show how cells conserve useful energy."
+     },
+     {
+      "decision": "Treat early oxygen-free life as a historical statement rather than a process.",
+      "reason": "The page states an inferred past condition, not stages of a mechanism."
+     },
+     {
+      "decision": "Preserve the final sentence as an incomplete continuation.",
+      "reason": "The page ends at 'storage'; its continuation is not supplied."
+     }
+    ],
+    "uncertain": [
+     "The statements about dead interior cells, universal glycolysis and glycolysis as the only respiratory process in anaerobes are broad textbook formulations; explanations identify relevant scope without silently changing the printed content.",
+     "No text-image disagreement is apparent."
+    ]
+   },
+   "output": {
+    "notes": {
+     "about": "The page completes the explanation of gas exchange in plants, explains why respiration releases energy stepwise, and introduces oxygen-independent glycolysis.",
+     "key_questions": [
+      "How can living cells in a bulky plant exchange gases over short distances?",
+      "Why must glucose oxidation be coupled to ATP synthesis rather than simply release heat?",
+      "How do facultative and obligate anaerobes differ?",
+      "What are glycolysis, its location, alternative name and products?"
+     ],
+     "decisions": [
+      {
+       "decision": "Separate the woody-stem puzzle, tissue arrangement and air-space mechanism.",
+       "reason": "The question motivates the anatomy, which then explains short diffusion distances."
+      },
+      {
+       "decision": "Distinguish complete combustion from controlled cellular oxidation.",
+       "reason": "The overall equation does not show how cells conserve useful energy."
+      },
+      {
+       "decision": "Treat early oxygen-free life as a historical statement rather than a process.",
+       "reason": "The page states an inferred past condition, not stages of a mechanism."
+      },
+      {
+       "decision": "Preserve the final sentence as an incomplete continuation.",
+       "reason": "The page ends at 'storage'; its continuation is not supplied."
+      }
+     ],
+     "uncertain": [
+      "The statements about dead interior cells, universal glycolysis and glycolysis as the only respiratory process in anaerobes are broad textbook formulations; explanations identify relevant scope without silently changing the printed content.",
+      "No text-image disagreement is apparent."
+     ]
+    },
+    "page_summary": "Living tissues near plant surfaces, lenticels and interconnected air spaces keep gas-diffusion distances short. Complete glucose oxidation releases energy, but cells oxidise glucose in small steps to couple energy release to ATP synthesis. The page introduces anaerobic adaptations and glycolysis: the cytoplasmic EMP pathway in which glucose is partially oxidised to two molecules of pyruvic acid.",
+    "items": [
+     {
+      "item_id": "i1",
+      "kind": "paragraph",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0003-b0002",
+       "p0003-b0003"
+      ],
+      "where_on_page": "top, first two lines",
+      "content": "distance that gases must diffuse even in large, bulky plants is not great. Each living cell in a plant is located quite close to the surface of the plant.",
+      "content_type": "structure",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What feature of plant organisation limits the distance gases must travel?",
+        "answer": "The page places living cells quite close to the plant surface, so even a bulky plant need not have a long gas-diffusion path to its living cells.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "where",
+        "question": "Where are the living cells positioned relative to the plant surface?",
+        "answer": "They are described as quite close to the surface rather than uniformly occupying a solid, living interior.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "why",
+        "question": "Why is a short diffusion distance important?",
+        "answer": "Diffusion is effective over short distances; increasing the distance greatly increases the time needed for molecules to spread. Plant size alone therefore does not determine the gas-exchange distance.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "Diffusion as net movement down a concentration gradient",
+       "Living cells require gas exchange"
+      ],
+      "exam_importance": "medium",
+      "exam_note": "Explain why bulky size does not imply a long diffusion path to every living cell.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "diffuse",
+         "plain_meaning": "gas के molecules का ज़्यादा concentration से कम concentration की ओर फैलना",
+         "everyday_image": "कमरे में अगरबत्ती की खुशबू फैलना"
+        }
+       ],
+       "why_chain": [
+        {
+         "step": "Living cells need exchange with surrounding gases.",
+         "basis": "standard"
+        },
+        {
+         "step": "The page places living cells near the plant surface, keeping their diffusion paths short.",
+         "basis": "book"
+        }
+       ],
+       "example_or_place": "Zoom from a large plant to the thin living tissues near its surface.",
+       "consequence": "The next question is how this arrangement works in thick woody organs.",
+       "visual_verb": "Zoom in and shorten the gas-travel path.",
+       "level_extra": "Distinguish whole-plant bulk from the actual distance between a living cell and an air supply.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "teach"
+     },
+     {
+      "item_id": "i2",
+      "kind": "question",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0003-b0004",
+       "p0003-b0005"
+      ],
+      "where_on_page": "top paragraph, embedded question",
+      "content": "‘This is true for leaves’, you may ask, ‘but what about thick, woody stems and roots?’",
+      "content_type": "none",
+      "type_note": "This is an embedded conceptual question, not a numerical fact.",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What apparent difficulty does the question raise?",
+        "answer": "A thin leaf readily suggests short gas-diffusion paths, whereas a thick woody organ seems to place cells far from external air.",
+        "basis": "outside"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "How does the page resolve this difficulty?",
+        "answer": "It describes living cells in thin layers inside and beneath bark, openings called lenticels, dead supporting cells in the interior and interconnected air spaces.",
+        "basis": "book"
+       }
+      ],
+      "prerequisites": [
+       "Thin leaves versus thick woody organs",
+       "Short diffusion distances"
+      ],
+      "exam_importance": "medium",
+      "exam_note": "Use as a reasoning prompt rather than a numerical or recall question.",
+      "tests_item_ids": [
+       "i1",
+       "i3",
+       "i4"
+      ],
+      "unpack": {
+       "terms": [],
+       "why_chain": [],
+       "example_or_place": "",
+       "consequence": "",
+       "visual_verb": "",
+       "level_extra": "",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "in_text_question"
+     },
+     {
+      "item_id": "i3",
+      "kind": "paragraph",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0003-b0005",
+       "p0003-b0006",
+       "p0003-b0007"
+      ],
+      "where_on_page": "top paragraph, description of woody stems",
+      "content": "In stems, the ‘living’ cells are organised in thin layers inside and beneath the bark. They also have openings called lenticels. The cells in the interior are dead and provide only mechanical support.",
+      "content_type": "structure",
+      "type_note": "The statement identifies tissue positions, openings and supporting interiors; structure is more specific than the proposed cause-effect type for b0007.",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What structural features explain gas access in woody stems?",
+        "answer": "Living cells are arranged in thin layers inside and beneath bark, and the stems have openings called lenticels. The interior is described as dead supporting tissue.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "where",
+        "question": "Where are the living layers and the supporting cells?",
+        "answer": "The living layers lie inside and beneath the bark; the dead cells described in the passage occupy the interior.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "How do lenticels help these living layers?",
+        "answer": "Lenticels provide routes for gas movement through the outer tissues of woody stems, linking external air with internal gas spaces.",
+        "basis": "outside"
+       },
+       {
+        "depth": 2,
+        "ask": "why",
+        "question": "Why does a dead supporting interior matter for respiratory demand?",
+        "answer": "Dead cells do not carry out cellular respiration, so the entire woody bulk does not need oxygen for its own metabolism.",
+        "basis": "outside"
+       },
+       {
+        "depth": 3,
+        "ask": "exception",
+        "question": "Should the statement mean that every internal cell in every woody stem is dead?",
+        "answer": "No. Woody stems can contain living internal parenchyma, including ray cells. Read the passage as a simplified explanation of the large contribution of dead supporting tissue, not an exhaustive anatomical inventory.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "Bark as outer tissue of woody stems",
+       "Living versus dead plant cells",
+       "Mechanical support"
+      ],
+      "exam_importance": "high",
+      "exam_note": "Know lenticels as gas-exchange openings in woody stems and the location of living layers.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "bark",
+         "plain_meaning": "लकड़ी वाले stem की बाहर की covering",
+         "everyday_image": "पेड़ के तने की खुरदरी बाहरी परत"
+        },
+        {
+         "term": "lenticels",
+         "plain_meaning": "woody stem की बाहरी covering में gas आने-जाने की जगहें",
+         "everyday_image": "बंद कमरे की छोटी हवादार खिड़कियाँ"
+        },
+        {
+         "term": "mechanical support",
+         "plain_meaning": "plant को मज़बूती देकर खड़ा रखने का काम",
+         "everyday_image": "घर को थामने वाले खंभे"
+        }
+       ],
+       "why_chain": [
+        {
+         "step": "A thick woody stem seems to create a long route from air to living cells.",
+         "basis": "standard"
+        },
+        {
+         "step": "Thin living layers lie near bark, and lenticels provide openings.",
+         "basis": "book"
+        },
+        {
+         "step": "Much of the supporting woody interior does not itself add living-cell respiratory demand.",
+         "basis": "standard"
+        }
+       ],
+       "example_or_place": "A cross-section through a woody stem, from bark inward.",
+       "consequence": "Thickness of a trunk does not mean all of its volume consists of actively respiring cells.",
+       "visual_verb": "Peel back bark, highlight living layers and open lenticel passages.",
+       "level_extra": "Do not confuse lenticels with stomata or interpret the simplified interior statement as a complete account of wood anatomy.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "deep",
+      "deep_why": "misconception",
+      "role": "teach"
+     },
+     {
+      "item_id": "i4",
+      "kind": "paragraph",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0003-b0007",
+       "p0003-b0008",
+       "p0003-b0009",
+       "p0003-b0010"
+      ],
+      "where_on_page": "end of top paragraph",
+      "content": "Thus, most cells of a plant have at least a part of their surface in contact with air. This is also facilitated by the loose packing of parenchyma cells in leaves, stems and roots, which provide an interconnected network of air spaces.",
+      "content_type": "cause_effect",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "why",
+        "question": "Why does loose cell packing favour gas exchange?",
+        "answer": "Loose packing of parenchyma leaves interconnected air spaces, helping most plant cells have at least part of their surface in contact with air.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "how",
+        "question": "How can air contact cells that are not on the external surface?",
+        "answer": "Internal air spaces provide a connected gas phase between cells. Contact with air therefore does not require every cell to be directly exposed on the outside of the plant.",
+        "basis": "outside"
+       },
+       {
+        "depth": 1,
+        "ask": "where",
+        "question": "Which organs are included in this air-space explanation?",
+        "answer": "The page explicitly lists leaves, stems and roots.",
+        "basis": "book"
+       }
+      ],
+      "prerequisites": [
+       "Parenchyma as living plant tissue",
+       "Intercellular spaces",
+       "Diffusion"
+      ],
+      "exam_importance": "high",
+      "exam_note": "Trap: air contact can be through internal intercellular spaces, not just external exposure.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "parenchyma",
+         "plain_meaning": "plant का living tissue जिसके cells के बीच जगह हो सकती है",
+         "everyday_image": "ढीले रखे अंगूरों के बीच बची जगह"
+        },
+        {
+         "term": "interconnected network of air spaces",
+         "plain_meaning": "आपस में जुड़ी खाली जगहें जिनमें हवा होती है",
+         "everyday_image": "एक-दूसरे से जुड़े कमरों और गलियारों का रास्ता"
+        }
+       ],
+       "why_chain": [
+        {
+         "step": "Internal living cells also need access to gases.",
+         "basis": "standard"
+        },
+        {
+         "step": "Loose parenchyma packing provides connected air spaces in leaves, stems and roots.",
+         "basis": "book"
+        },
+        {
+         "step": "These spaces bring air near cell surfaces, reducing the final diffusion distance.",
+         "basis": "standard"
+        }
+       ],
+       "example_or_place": "Zoom into the spaces between parenchyma cells in a leaf, stem and root.",
+       "consequence": "Internal air spaces complement surface proximity and lenticels.",
+       "visual_verb": "Trace gas through connected gaps to cell surfaces.",
+       "level_extra": "Separate external plant surface from the surface of an individual cell bordering an internal air space.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "teach"
+     },
+     {
+      "item_id": "i5",
+      "kind": "paragraph",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0003-b0011",
+       "p0003-b0013"
+      ],
+      "where_on_page": "above yellow equation strip",
+      "content": "The complete combustion of glucose, which produces CO₂ and H₂O as end products, yields energy most of which is given out as heat.",
+      "content_type": "cause_effect",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What does complete combustion of glucose produce?",
+        "answer": "Carbon dioxide and water are the end products, and energy is released, most of it as heat.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "why",
+        "question": "Why does this introduce a problem for a living cell?",
+        "answer": "The cell needs to use released energy to synthesise required molecules, so it needs a strategy that does not let all the liberated energy escape as heat.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "How is useful cellular energy different from simply warming the surroundings?",
+        "answer": "Cells require energy transfer into chemical reactions. Capturing energy in ATP supplies a usable chemical link between energy-releasing and energy-requiring reactions.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "Glucose as an organic fuel",
+       "Chemical reactions release or require energy"
+      ],
+      "exam_importance": "medium",
+      "exam_note": "Distinguish the products of complete oxidation from the cell's mechanism for conserving energy.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "complete combustion",
+         "plain_meaning": "glucose का oxygen के साथ पूरी तरह reaction करके CO₂ और H₂O बनाना",
+         "everyday_image": "ईंधन जलने पर गरमी निकलना"
+        }
+       ],
+       "why_chain": [
+        {
+         "step": "A cell needs energy to make required molecules.",
+         "basis": "book"
+        },
+        {
+         "step": "Complete combustion releases much of its energy as heat.",
+         "basis": "book"
+        },
+        {
+         "step": "The cell therefore needs controlled energy release linked to useful chemical work.",
+         "basis": "standard"
+        }
+       ],
+       "example_or_place": "Contrast burning a fuel with controlled fuel breakdown inside a cell.",
+       "consequence": "Introduces the need for stepwise respiration and ATP synthesis.",
+       "visual_verb": "Release heat outward, then contrast with energy captured inside a cell.",
+       "level_extra": "Do not equate cellular respiration with a flame-like burning process.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "teach"
+     },
+     {
+      "item_id": "i6",
+      "kind": "equation",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0003-b0014",
+       "p0003-image"
+      ],
+      "where_on_page": "yellow highlighted strip",
+      "content": "C₆H₁₂O₆ + 6O₂ → 6CO₂ + 6H₂O + Energy",
+      "content_type": "facts_numbers",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What does each part of the equation mean?",
+        "answer": "C₆H₁₂O₆ is glucose, O₂ is oxygen, CO₂ is carbon dioxide and H₂O is water. The plus signs join reactants or products, and the arrow means 'yields'. The coefficients give one glucose to six oxygen to six carbon dioxide to six water; Energy denotes released energy.",
+        "basis": "outside"
+       },
+       {
+        "depth": 1,
+        "ask": "evidence",
+        "question": "What evidence in the printed equation identifies the reactants and products?",
+        "answer": "Glucose and oxygen are printed on the left of the arrow; carbon dioxide, water and energy are printed on the right.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "How can the equation be checked for atom balance?",
+        "answer": "Both sides contain six carbon atoms, twelve hydrogen atoms and eighteen oxygen atoms. The coefficients are dimensionless ratios and can represent molecule counts or mole ratios. The equation gives no numerical energy value or energy unit.",
+        "basis": "outside"
+       },
+       {
+        "depth": 2,
+        "ask": "why",
+        "question": "Why must a coefficient not be confused with a subscript?",
+        "answer": "The coefficient 6 in 6O₂ counts six oxygen molecules; the subscript 2 means two oxygen atoms in each molecule. Changing a subscript changes the substance, whereas a coefficient changes its quantity.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "Chemical formulae and element symbols C, H and O",
+       "Coefficients versus subscripts",
+       "Conservation of atoms"
+      ],
+      "exam_importance": "high",
+      "exam_note": "Know the balanced overall reaction and distinguish an overall reaction from a pathway.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "C₆H₁₂O₆",
+         "plain_meaning": "glucose का formula: एक molecule में 6 C, 12 H और 6 O atoms",
+         "everyday_image": "एक पैकेट के अंदर तय गिनती में रखे अलग-अलग रंग के मोती"
+        },
+        {
+         "term": "6O₂",
+         "plain_meaning": "oxygen के 6 molecules; हर molecule में 2 O atoms",
+         "everyday_image": "दो-दो गेंदों की 6 जोड़ियाँ"
+        },
+        {
+         "term": "6CO₂ + 6H₂O",
+         "plain_meaning": "carbon dioxide के 6 और water के 6 molecules",
+         "everyday_image": "reaction के बाद दो अलग trays में गिने हुए products"
+        },
+        {
+         "term": "Energy",
+         "plain_meaning": "reaction से निकलने वाली energy; यहाँ इसकी मात्रा नहीं दी है",
+         "everyday_image": "गरम बर्तन से आसपास जाती गरमी"
+        }
+       ],
+       "why_chain": [
+        {
+         "step": "An overall reaction must account for the atoms entering and leaving.",
+         "basis": "standard"
+        },
+        {
+         "step": "The printed coefficients balance glucose oxidation to carbon dioxide and water.",
+         "basis": "standard"
+        },
+        {
+         "step": "The equation summarises the overall change but not the small energy-conserving steps.",
+         "basis": "standard"
+        }
+       ],
+       "example_or_place": "Count atoms on either side of the highlighted reaction.",
+       "consequence": "The following paragraph supplies what this overall equation leaves out: controlled ATP-linked steps.",
+       "visual_verb": "Count and regroup atoms across the arrow.",
+       "level_extra": "No ATP yield or energy quantity is specified here; do not invent one from this equation.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "teach"
+     },
+     {
+      "item_id": "i7",
+      "kind": "paragraph",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0003-b0016",
+       "p0003-b0017",
+       "p0003-b0018",
+       "p0003-b0019",
+       "p0003-b0020",
+       "p0003-b0021",
+       "p0003-b0022"
+      ],
+      "where_on_page": "paragraph immediately below equation",
+      "content": "If this energy is to be useful to the cell, it should be able to utilise it to synthesise other molecules that the cell requires. The strategy that the plant cell uses is to catabolise the glucose molecule in such a way that not all the liberated energy goes out as heat. The key is to oxidise glucose not in one step but in several small steps enabling some steps to be just large enough such that the energy released can be coupled to ATP synthesis. How this is done is, essentially, the story of respiration.",
+      "content_type": "cause_effect",
+      "type_note": "The paragraph chiefly explains why stepwise oxidation is needed; it does not enumerate pathway stages, so cause-effect fits b0020 better than process.",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "why",
+        "question": "Why is glucose not oxidised in one uncontrolled step inside the cell?",
+        "answer": "The cell must use the released energy for synthesis rather than lose it all as heat. Several small steps allow energy released at suitable steps to be coupled to ATP synthesis.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "how",
+        "question": "How does respiration connect glucose breakdown with the cell's synthetic needs?",
+        "answer": "Glucose is catabolised through small oxidation steps, with energy from some steps coupled to ATP synthesis instead of all being liberated as heat.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "what",
+        "question": "What do catabolism, synthesis and coupling mean here?",
+        "answer": "Catabolism is breakdown of complex molecules; synthesis is building molecules. Coupling connects an energy-releasing reaction with an energy-requiring reaction so that the former can drive the latter.",
+        "basis": "outside"
+       },
+       {
+        "depth": 3,
+        "ask": "how",
+        "question": "How does ATP make released energy useful later?",
+        "answer": "ATP, adenosine triphosphate, can transfer usable energy through coupled reactions when it is hydrolysed. Its synthesis captures part of the energy released by fuel breakdown for subsequent cellular work.",
+        "basis": "outside"
+       },
+       {
+        "depth": 2,
+        "ask": "exception",
+        "question": "Does stepwise oxidation mean no heat is released, or that every step makes ATP?",
+        "answer": "No. The page says that not all energy escapes as heat and that some steps permit coupling to ATP synthesis; it does not claim complete capture or ATP production at every step.",
+        "basis": "book"
+       }
+      ],
+      "prerequisites": [
+       "Complete oxidation of glucose releases energy",
+       "Cells synthesise molecules",
+       "ATP as a cellular energy carrier"
+      ],
+      "exam_importance": "high",
+      "exam_note": "Core reasoning: controlled stepwise oxidation permits energy conservation in ATP, but does not eliminate heat loss.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "catabolise",
+         "plain_meaning": "बड़े molecule को छोटे molecules में तोड़ना",
+         "everyday_image": "बड़े टुकड़े को छोटे हिस्सों में बाँटना"
+        },
+        {
+         "term": "synthesise",
+         "plain_meaning": "ज़रूरी molecule को जोड़कर बनाना",
+         "everyday_image": "अलग-अलग blocks जोड़कर मॉडल बनाना"
+        },
+        {
+         "term": "coupled",
+         "plain_meaning": "दो reactions को ऐसे जोड़ना कि एक की निकली energy दूसरे को चला सके",
+         "everyday_image": "बहते पानी से जुड़ा पहिया घूमना"
+        },
+        {
+         "term": "ATP",
+         "plain_meaning": "adenosine triphosphate, जो cell के कामों में usable energy transfer करने में मदद करता है",
+         "everyday_image": "चार्ज होकर फिर काम चलाने वाली rechargeable battery"
+        }
+       ],
+       "why_chain": [
+        {
+         "step": "Cells need released fuel energy to synthesise required molecules.",
+         "basis": "book"
+        },
+        {
+         "step": "They oxidise glucose in several small steps rather than release all its energy at once.",
+         "basis": "book"
+        },
+        {
+         "step": "Suitable steps can be coupled to ATP synthesis, conserving part of the energy for cellular work.",
+         "basis": "book"
+        }
+       ],
+       "example_or_place": "Inside a plant cell: connect glucose breakdown to ATP formation, then to molecular synthesis.",
+       "consequence": "Respiration must be understood as a regulated pathway, not merely its overall balanced equation.",
+       "visual_verb": "Descend small energy steps and divert part of the release into ATP.",
+       "level_extra": "Name the trap explicitly: smaller steps do not mean zero heat loss or one ATP-producing event at every step.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "deep",
+      "deep_why": "subtle",
+      "role": "teach"
+     },
+     {
+      "item_id": "i8",
+      "kind": "paragraph",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0003-b0023",
+       "p0003-b0024",
+       "p0003-b0025",
+       "p0003-b0026"
+      ],
+      "where_on_page": "middle-lower paragraph, opening",
+      "content": "During the process of respiration, oxygen is utilised, and carbon dioxide, water and energy are released as products. The combustion reaction requires oxygen. But some cells live where oxygen may or may not be available.",
+      "content_type": "process",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "how",
+        "question": "How does the oxygen-using process described here change its starting materials?",
+        "answer": "It uses oxygen and releases carbon dioxide, water and energy as products.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "when",
+        "question": "When does the limitation of this oxygen-requiring description become important?",
+        "answer": "It becomes important for cells living where oxygen is unavailable or its availability varies.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "why",
+        "question": "Why should the opening sentence not be read as saying every respiratory pathway uses oxygen?",
+        "answer": "The passage is moving from aerobic respiration to oxygen-independent metabolism. Glycolysis itself does not require oxygen, so oxygen use is not a defining requirement of every stage of respiration.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "Oxygen-using complete glucose oxidation",
+       "Cells need usable energy"
+      ],
+      "exam_importance": "high",
+      "exam_note": "Avoid the misconception that glycolysis requires oxygen because aerobic respiration does.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "oxygen is utilised",
+         "plain_meaning": "reaction में oxygen इस्तेमाल होती है",
+         "everyday_image": "खाना बनाने में सामग्री का इस्तेमाल होकर नया रूप लेना"
+        }
+       ],
+       "why_chain": [
+        {
+         "step": "The complete combustion reaction needs oxygen.",
+         "basis": "book"
+        },
+        {
+         "step": "Some cells encounter conditions where oxygen may be absent.",
+         "basis": "book"
+        },
+        {
+         "step": "Their metabolism therefore requires an oxygen-independent route for obtaining some energy from glucose.",
+         "basis": "standard"
+        }
+       ],
+       "example_or_place": "Contrast an oxygen-supplied cell with a cell in an oxygen-poor environment.",
+       "consequence": "Leads to anaerobic adaptations and the shared glycolytic pathway.",
+       "visual_verb": "Remove the oxygen supply while keeping the cell's energy need visible.",
+       "level_extra": "Read this as an aerobic description followed by its limit, not as a universal oxygen requirement.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "teach"
+     },
+     {
+      "item_id": "i9",
+      "kind": "question",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0003-b0026",
+       "p0003-b0027"
+      ],
+      "where_on_page": "middle-lower paragraph, italic question",
+      "content": "Can you think of such situations (and organisms) where O₂ is not available?",
+      "content_type": "none",
+      "type_note": "This span is an in-text application question rather than a process.",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What situations and organisms can illustrate oxygen-poor or anaerobic conditions?",
+        "answer": "Waterlogged soils and deeper mud can become oxygen-poor. Yeast can ferment when oxygen is unavailable, and methanogens live in anaerobic settings such as the rumen of cattle.",
+        "basis": "outside"
+       },
+       {
+        "depth": 2,
+        "ask": "why",
+        "question": "Why can waterlogging reduce oxygen availability to roots?",
+        "answer": "Water replaces much of the air in soil pores, slowing oxygen supply, while roots and microorganisms continue consuming the available oxygen.",
+        "basis": "outside"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "How should the examples be stated without exaggeration?",
+        "answer": "Waterlogged soil is not necessarily oxygen-free everywhere; local oxygen availability varies. The example illustrates restricted oxygen supply and the possibility of anaerobic microenvironments.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "Oxygen is present in soil air spaces",
+       "Respiring cells consume oxygen"
+      ],
+      "exam_importance": "medium",
+      "exam_note": "Application examples are explanatory additions, not organisms named on this page.",
+      "tests_item_ids": [
+       "i8",
+       "i11"
+      ],
+      "unpack": {
+       "terms": [],
+       "why_chain": [],
+       "example_or_place": "",
+       "consequence": "",
+       "visual_verb": "",
+       "level_extra": "",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "in_text_question"
+     },
+     {
+      "item_id": "i10",
+      "kind": "paragraph",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0003-b0027",
+       "p0003-b0029",
+       "p0003-b0030",
+       "p0003-b0031"
+      ],
+      "where_on_page": "middle-lower paragraph, after italic question",
+      "content": "There are sufficient reasons to believe that the first cells on this planet lived in an atmosphere that lacked oxygen. Even among present-day living organisms, we know of several that are adapted to anaerobic conditions.",
+      "content_type": "facts_numbers",
+      "type_note": "This is a historical inference and a present-day observation, not a sequence of process steps.",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What does the page say about oxygen availability for the earliest cells?",
+        "answer": "It says there are sufficient reasons to believe that the first cells lived in an atmosphere lacking oxygen.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "evidence",
+        "question": "Does this page present the evidence supporting its claim about the first cells?",
+        "answer": "No specific evidence is presented here; the page states the inference and notes that several present-day organisms are adapted to anaerobic conditions.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "why",
+        "question": "Why is this historical statement relevant to the transition into glycolysis?",
+        "answer": "If early cells lived without atmospheric oxygen, their energy metabolism could not have depended on oxygen as a requirement. This gives context for an oxygen-independent pathway shared widely among organisms.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "Cells require energy",
+       "Atmospheric conditions can change over Earth's history"
+      ],
+      "exam_importance": "medium",
+      "exam_note": "Know the link between early anaerobic conditions and the introduction of oxygen-independent metabolism; no date is given.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "anaerobic conditions",
+         "plain_meaning": "ऐसी हालत जहाँ usable oxygen उपलब्ध नहीं होती",
+         "everyday_image": "हवा से कटे कीचड़ के भीतर का हिस्सा"
+        }
+       ],
+       "why_chain": [
+        {
+         "step": "Cells must obtain energy even if their surroundings lack oxygen.",
+         "basis": "standard"
+        },
+        {
+         "step": "The page associates the earliest cells with an oxygen-lacking atmosphere.",
+         "basis": "book"
+        },
+        {
+         "step": "It also notes modern organisms adapted to anaerobic conditions.",
+         "basis": "book"
+        }
+       ],
+       "example_or_place": "A brief contrast between the early atmosphere and modern anaerobic habitats.",
+       "consequence": "Oxygen-independent metabolism is not merely a hypothetical exception.",
+       "visual_verb": "Contrast early Earth with present-day anaerobic habitats.",
+       "level_extra": "Do not invent dates or treat the existence of modern anaerobes alone as proof of the earliest atmosphere.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "teach"
+     },
+     {
+      "item_id": "i11",
+      "kind": "paragraph",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0003-b0031",
+       "p0003-b0032",
+       "p0003-b0033"
+      ],
+      "where_on_page": "middle-lower paragraph, anaerobe distinction",
+      "content": "Some of these organisms are facultative anaerobes, while in others the requirement for anaerobic condition is obligate.",
+      "content_type": "comparison",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "compare",
+        "question": "What common feature connects the organisms being compared?",
+        "answer": "Both groups are introduced among organisms adapted to anaerobic conditions; their distinction concerns whether such conditions are optional or required.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "difference",
+        "question": "How does a facultative anaerobe differ from an obligate anaerobe?",
+        "answer": "A facultative anaerobe can grow with or without oxygen, using suitable metabolism for the conditions. An obligate anaerobe requires anaerobic conditions and does not tolerate oxygen sufficiently for normal growth.",
+        "basis": "outside"
+       },
+       {
+        "depth": 2,
+        "ask": "why",
+        "question": "Why does oxygen availability affect these groups differently?",
+        "answer": "Their metabolic and oxygen-protection capacities differ. Facultative anaerobes can use oxygen-dependent metabolism when oxygen is available, whereas oxygen can damage essential systems in obligate anaerobes.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "Anaerobic conditions",
+       "Metabolic pathways can differ between organisms"
+      ],
+      "exam_importance": "high",
+      "exam_note": "Facultative means the ability to live without oxygen, not a compulsory absence of oxygen.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "facultative anaerobes",
+         "plain_meaning": "ऐसे organisms जो oxygen हो या न हो, दोनों हालात में रह सकते हैं",
+         "everyday_image": "ऐसा उपकरण जो mains या battery, दोनों से चल सके"
+        },
+        {
+         "term": "obligate",
+         "plain_meaning": "जिस condition का होना ज़रूरी है, सिर्फ विकल्प नहीं",
+         "everyday_image": "ऐसा उपकरण जो सिर्फ एक तय supply पर चले"
+        }
+       ],
+       "why_chain": [
+        {
+         "step": "Anaerobic survival does not tell us whether an organism can also tolerate oxygen.",
+         "basis": "standard"
+        },
+        {
+         "step": "Facultative anaerobes can function with or without oxygen.",
+         "basis": "standard"
+        },
+        {
+         "step": "Obligate anaerobes require anaerobic conditions, so the two terms must not be interchanged.",
+         "basis": "book"
+        }
+       ],
+       "example_or_place": "Use yeast as a standard facultative example and methanogens as a standard obligately anaerobic example.",
+       "consequence": "The next idea identifies a glucose-breakdown route that does not itself require oxygen.",
+       "visual_verb": "Toggle oxygen on and off beside the two organism categories.",
+       "level_extra": "Learn the contrast by oxygen requirement, not merely by memorising two names.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "deep",
+      "deep_why": "misconception",
+      "role": "teach"
+     },
+     {
+      "item_id": "i12",
+      "kind": "definition",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0003-b0033",
+       "p0003-b0034",
+       "p0003-b0035"
+      ],
+      "where_on_page": "immediately above section 12.2 heading",
+      "content": "In any case, all living organisms retain the enzymatic machinery to partially oxidise glucose without the help of oxygen. This breakdown of glucose to pyruvic acid is called glycolysis.",
+      "content_type": "definition",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What is glycolysis as defined on this page?",
+        "answer": "It is the breakdown of glucose to pyruvic acid through partial oxidation, without requiring oxygen.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "evidence",
+        "question": "Which printed features distinguish glycolysis from complete glucose combustion?",
+        "answer": "The page calls the oxidation partial, identifies pyruvic acid rather than carbon dioxide and water as its endpoint, and states that it occurs without the help of oxygen.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "How can glucose be oxidised without directly using oxygen gas?",
+        "answer": "Oxidation means loss of electrons or hydrogen, not necessarily direct reaction with O₂. During glycolysis, NAD⁺ accepts electrons and hydrogen in a dehydrogenation step.",
+        "basis": "outside"
+       },
+       {
+        "depth": 2,
+        "ask": "why",
+        "question": "Why is oxidation only partial at the pyruvic acid stage?",
+        "answer": "Pyruvic acid still contains an organic carbon skeleton and retains chemical energy; glucose carbon has not yet been completely converted to carbon dioxide.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "Glucose as a six-carbon molecule",
+       "Enzymes catalyse metabolic reactions",
+       "Oxidation is broader than direct oxygen addition"
+      ],
+      "exam_importance": "high",
+      "exam_note": "Key trap: oxygen-independent does not mean non-oxidative; glycolysis is partial oxidation.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "enzymatic machinery",
+         "plain_meaning": "reactions करवाने वाले enzymes का पूरा काम करने वाला समूह",
+         "everyday_image": "एक काम के अलग हिस्से करने वाले औज़ारों का set"
+        },
+        {
+         "term": "partial oxidation",
+         "plain_meaning": "fuel का कुछ हद तक oxidation होना, पूरा CO₂ तक नहीं",
+         "everyday_image": "ऐसी battery जिसमें कुछ charge इस्तेमाल हुआ हो, पर energy बाकी हो"
+        },
+        {
+         "term": "pyruvic acid",
+         "plain_meaning": "glycolysis के आखिर में बनने वाला 3-carbon molecule",
+         "everyday_image": "छह हिस्सों वाली पट्टी से बने दो तीन-तीन हिस्सों के टुकड़े"
+        },
+        {
+         "term": "glycolysis",
+         "plain_meaning": "glucose को pyruvic acid तक तोड़ने वाला pathway",
+         "everyday_image": "एक बड़े टुकड़े को छोटे हिस्सों में बदलती कई कामों वाली line"
+        }
+       ],
+       "why_chain": [
+        {
+         "step": "Glucose breakdown must be possible even without oxygen.",
+         "basis": "standard"
+        },
+        {
+         "step": "The page identifies retained enzymes for oxygen-independent partial oxidation.",
+         "basis": "book"
+        },
+        {
+         "step": "The route ending in pyruvic acid is named glycolysis.",
+         "basis": "book"
+        }
+       ],
+       "example_or_place": "Follow glucose into glycolysis and stop at pyruvic acid, not at carbon dioxide.",
+       "consequence": "Introduces the common initial glucose-breakdown pathway before later fates of pyruvic acid.",
+       "visual_verb": "Transform glucose to pyruvic acid while leaving oxygen outside the pathway.",
+       "level_extra": "The book's universal wording is its course-level formulation. Distinguish the absence of an O₂ requirement from the absence of oxidation.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "deep",
+      "deep_why": "misconception",
+      "role": "teach"
+     },
+     {
+      "item_id": "i13",
+      "kind": "heading",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0003-b0036"
+      ],
+      "where_on_page": "lower page, blue section heading",
+      "content": "12.2 GLYCOLYSIS",
+      "content_type": "none",
+      "type_note": "",
+      "teachable": false,
+      "teacher_understanding": [],
+      "prerequisites": [],
+      "exam_importance": "low",
+      "exam_note": "Section marker.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [],
+       "why_chain": [],
+       "example_or_place": "",
+       "consequence": "",
+       "visual_verb": "",
+       "level_extra": "",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "heading"
+     },
+     {
+      "item_id": "i14",
+      "kind": "paragraph",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0003-b0037",
+       "p0003-b0038",
+       "p0003-b0039",
+       "p0003-b0040"
+      ],
+      "where_on_page": "first paragraph under 12.2, first four lines",
+      "content": "The term glycolysis has originated from the Greek words, glycos for sugar, and lysis for splitting. The scheme of glycolysis was given by Gustav Embden, Otto Meyerhof, and J. Parnas, and is often referred to as the EMP pathway.",
+      "content_type": "facts_numbers",
+      "type_note": "The EMP name in b0040 is nomenclature and attribution, not a process sequence.",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What do the roots of glycolysis mean, and what is its other name?",
+        "answer": "Glycos means sugar and lysis means splitting. Glycolysis is also called the EMP pathway.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "evidence",
+        "question": "Which names on the page explain the abbreviation EMP?",
+        "answer": "The page credits Gustav Embden, Otto Meyerhof and J. Parnas; their surnames supply E, M and P.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "How do the word roots help recall the process rather than just its spelling?",
+        "answer": "Sugar plus splitting points back to glucose breakdown into smaller products, linking the name to the conversion already defined.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "Glycolysis as glucose breakdown to pyruvic acid"
+      ],
+      "exam_importance": "high",
+      "exam_note": "Recall EMP = Embden–Meyerhof–Parnas and the Greek roots.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "glycos",
+         "plain_meaning": "Greek शब्द जिसका मतलब sugar है",
+         "everyday_image": "चीनी की डिब्बी पर sugar लिखा label"
+        },
+        {
+         "term": "lysis",
+         "plain_meaning": "splitting, यानी हिस्सों में टूटना",
+         "everyday_image": "एक पट्टी को दो हिस्सों में काटना"
+        },
+        {
+         "term": "EMP pathway",
+         "plain_meaning": "glycolysis का दूसरा नाम, तीन scientists के surnames से बना",
+         "everyday_image": "तीन नामों के पहले अक्षरों से बना छोटा नाम"
+        }
+       ],
+       "why_chain": [
+        {
+         "step": "A pathway's name can be difficult to remember in isolation.",
+         "basis": "standard"
+        },
+        {
+         "step": "Sugar and splitting connect glycolysis to its function.",
+         "basis": "book"
+        },
+        {
+         "step": "The credited surnames explain its alternative name EMP.",
+         "basis": "book"
+        }
+       ],
+       "example_or_place": "Write Embden, Meyerhof and Parnas beneath E, M and P beside the glucose-splitting route.",
+       "consequence": "Two names now identify the same pathway rather than two different processes.",
+       "visual_verb": "Split the word into roots and align surnames with initials.",
+       "level_extra": "NEET synonym trap: glycolysis and EMP pathway are not separate pathways.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "teach"
+     },
+     {
+      "item_id": "i15",
+      "kind": "paragraph",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0003-b0040",
+       "p0003-b0041",
+       "p0003-b0042",
+       "p0003-b0043"
+      ],
+      "where_on_page": "lower paragraph, middle",
+      "content": "In anaerobic organisms, it is the only process in respiration. Glycolysis occurs in the cytoplasm of the cell and is present in all living organisms. In this process, glucose undergoes partial oxidation to form two molecules of pyruvic acid.",
+      "content_type": "process",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "how",
+        "question": "How is glucose transformed in glycolysis?",
+        "answer": "Glucose undergoes partial oxidation and forms two molecules of pyruvic acid.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "when",
+        "question": "When can glycolysis operate with respect to oxygen availability?",
+        "answer": "It does not require oxygen, so it can operate whether oxygen is present or absent.",
+        "basis": "outside"
+       },
+       {
+        "depth": 1,
+        "ask": "where",
+        "question": "Where does glycolysis occur, and how widely does the page say it occurs?",
+        "answer": "It occurs in the cytoplasm, and the page describes it as present in all living organisms.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "why",
+        "question": "Why are two molecules of pyruvic acid formed per glucose?",
+        "answer": "Glucose has six carbon atoms and each pyruvic acid molecule has three. Glycolysis divides the six-carbon input into two three-carbon products without releasing carbon dioxide in the pathway.",
+        "basis": "outside"
+       },
+       {
+        "depth": 2,
+        "ask": "what",
+        "question": "How should the line 'the only process in respiration' be understood without extending it too far?",
+        "answer": "It is the book's introductory contrast with the oxygen-dependent stages of aerobic respiration. Anaerobic metabolism can also require later reactions, such as fermentation reactions that regenerate NAD⁺, and is not universally limited to glycolysis alone.",
+        "basis": "outside"
+       },
+       {
+        "depth": 2,
+        "ask": "difference",
+        "question": "Is glycolysis restricted to anaerobic organisms or to mitochondria?",
+        "answer": "No. The page locates it in the cytoplasm and describes its occurrence in all living organisms, not merely anaerobes.",
+        "basis": "book"
+       }
+      ],
+      "prerequisites": [
+       "Cytoplasm versus mitochondria",
+       "Glucose contains six carbon atoms",
+       "Oxygen-independent partial oxidation"
+      ],
+      "exam_importance": "high",
+      "exam_note": "High-yield: cytoplasmic location, oxygen independence, and one glucose giving two pyruvic acid molecules.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "cytoplasm",
+         "plain_meaning": "cell के अंदर का वह हिस्सा जहाँ glycolysis के reactions होते हैं; mitochondria के अंदर नहीं",
+         "everyday_image": "कमरे के भीतर की जगह, किसी अलग अलमारी के अंदर की जगह नहीं"
+        },
+        {
+         "term": "two molecules of pyruvic acid",
+         "plain_meaning": "एक glucose से बनने वाले दो 3-carbon products",
+         "everyday_image": "6 मोतियों की एक लड़ी से 3-3 मोतियों की दो लड़ियाँ"
+        }
+       ],
+       "why_chain": [
+        {
+         "step": "Cells need a glucose-breakdown route that does not depend on oxygen.",
+         "basis": "standard"
+        },
+        {
+         "step": "Glycolysis performs partial oxidation in the cytoplasm.",
+         "basis": "book"
+        },
+        {
+         "step": "Its six-carbon glucose input yields two three-carbon pyruvic acid products.",
+         "basis": "standard"
+        }
+       ],
+       "example_or_place": "Zoom into the cytoplasm of a plant cell, keeping the mitochondrion visibly separate.",
+       "consequence": "The pyruvic acid products retain carbon and chemical energy for subsequent metabolism.",
+       "visual_verb": "Split six carbon markers into two groups of three inside the cytoplasm.",
+       "level_extra": "Trap checks: cytoplasm, not mitochondrial matrix; no oxygen requirement; two pyruvic acid molecules, not one; no CO₂ release within glycolysis.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "deep",
+      "deep_why": "misconception",
+      "role": "teach"
+     },
+     {
+      "item_id": "i16",
+      "kind": "paragraph",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0003-b0043",
+       "p0003-b0044"
+      ],
+      "where_on_page": "bottom, final two lines; sentence continues",
+      "content": "In plants, this glucose is derived from sucrose, which is the end product of photosynthesis, or from storage",
+      "content_type": "process",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What sources of plant glucose are introduced here?",
+        "answer": "The page names sucrose, described as the end product of photosynthesis, and begins to mention a storage source. The sentence stops at 'storage'.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "how",
+        "question": "How can sucrose supply glucose for glycolysis?",
+        "answer": "Sucrose is a disaccharide that can be broken down to glucose and fructose; its breakdown therefore provides sugars that can enter cellular carbohydrate metabolism.",
+        "basis": "outside"
+       },
+       {
+        "depth": 1,
+        "ask": "when",
+        "question": "When does this supply link become relevant?",
+        "answer": "Before glucose enters glycolysis, a plant cell must obtain it from available carbohydrate sources. The line connects photosynthetic carbohydrate production and stored resources to respiratory fuel supply.",
+        "basis": "outside"
+       },
+       {
+        "depth": 2,
+        "ask": "why",
+        "question": "Why is this source statement important in a chapter on respiration?",
+        "answer": "It connects the formation and availability of plant carbohydrates with their subsequent breakdown for energy, rather than treating photosynthesis and respiration as unrelated processes.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "Photosynthesis produces carbohydrates",
+       "Sucrose is a sugar",
+       "Glycolysis uses glucose"
+      ],
+      "exam_importance": "medium",
+      "exam_note": "Know the sucrose-to-respiratory-substrate link; do not treat the unfinished storage phrase as a complete statement.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "sucrose",
+         "plain_meaning": "glucose और fructose से बनी sugar, जो plant में glucose का source बन सकती है",
+         "everyday_image": "घर की साधारण चीनी"
+        },
+        {
+         "term": "storage",
+         "plain_meaning": "बाद में इस्तेमाल करने के लिए रखा carbohydrate का भंडार; यहाँ वाक्य आगे जारी है",
+         "everyday_image": "ज़रूरत के लिए डिब्बे में बचाकर रखा राशन"
+        }
+       ],
+       "why_chain": [
+        {
+         "step": "Glycolysis needs a supply of glucose.",
+         "basis": "standard"
+        },
+        {
+         "step": "The page connects plant glucose supply to sucrose from photosynthesis and begins a storage-source explanation.",
+         "basis": "book"
+        },
+        {
+         "step": "Carbohydrate supply therefore links photosynthesis and reserves with respiratory metabolism.",
+         "basis": "standard"
+        }
+       ],
+       "example_or_place": "Trace carbohydrate supply into the cytoplasm before the glycolytic pathway begins.",
+       "consequence": "The following page must complete the source and preparation of sugars for glycolysis.",
+       "visual_verb": "Feed a sucrose-derived glucose stream toward glycolysis and leave the storage branch open.",
+       "level_extra": "Separate the sugar supplying the pathway from the actual glucose substrate being broken down.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "teach"
+     }
+    ],
+    "boilerplate_block_ids": [
+     "p0003-b0001",
+     "p0003-b0045"
+    ],
+    "text_image_disagreements": []
+   },
+   "code_problems": [
+    "[code] item i6: block_ids ['p0003-image'] are not blocks of this page"
+   ],
+   "observed": {
+    "type_check": [
+     {
+      "item_id": "i1",
+      "ai_type": "structure",
+      "code_type": "structure",
+      "strength": "weak",
+      "evidence": [
+       "'located'"
+      ],
+      "status": "agree",
+      "type_note": ""
+     },
+     {
+      "item_id": "i2",
+      "ai_type": "none",
+      "code_type": "facts_numbers",
+      "strength": "weak",
+      "evidence": [
+       "'about'"
+      ],
+      "status": "role",
+      "type_note": "This is an embedded conceptual question, not a numerical fact."
+     },
+     {
+      "item_id": "i3",
+      "ai_type": "structure",
+      "code_type": "cause_effect",
+      "strength": "strong",
+      "evidence": [
+       "pattern 'Thus'"
+      ],
+      "status": "explained",
+      "type_note": "The statement identifies tissue positions, openings and supporting interiors; structure is more specific than the proposed cause-effect type for b0007."
+     },
+     {
+      "item_id": "i4",
+      "ai_type": "cause_effect",
+      "code_type": "cause_effect",
+      "strength": "strong",
+      "evidence": [
+       "pattern 'Thus'"
+      ],
+      "status": "agree",
+      "type_note": ""
+     },
+     {
+      "item_id": "i5",
+      "ai_type": "cause_effect",
+      "code_type": null,
+      "strength": "none",
+      "evidence": [],
+      "status": "code_silent",
+      "type_note": ""
+     },
+     {
+      "item_id": "i6",
+      "ai_type": "facts_numbers",
+      "code_type": null,
+      "strength": "none",
+      "evidence": [],
+      "status": "code_silent",
+      "type_note": ""
+     },
+     {
+      "item_id": "i7",
+      "ai_type": "cause_effect",
+      "code_type": "cause_effect",
+      "strength": "weak",
+      "evidence": [
+       "'if'"
+      ],
+      "status": "agree",
+      "type_note": "The paragraph chiefly explains why stepwise oxidation is needed; it does not enumerate pathway stages, so cause-effect fits b0020 better than process."
+     },
+     {
+      "item_id": "i8",
+      "ai_type": "process",
+      "code_type": "process",
+      "strength": "weak",
+      "evidence": [
+       "'process'"
+      ],
+      "status": "agree",
+      "type_note": ""
+     },
+     {
+      "item_id": "i9",
+      "ai_type": "none",
+      "code_type": "process",
+      "strength": "weak",
+      "evidence": [
+       "'first'"
+      ],
+      "status": "role",
+      "type_note": "This span is an in-text application question rather than a process."
+     },
+     {
+      "item_id": "i10",
+      "ai_type": "facts_numbers",
+      "code_type": "process",
+      "strength": "weak",
+      "evidence": [
+       "'first'"
+      ],
+      "status": "explained",
+      "type_note": "This is a historical inference and a present-day observation, not a sequence of process steps."
+     },
+     {
+      "item_id": "i11",
+      "ai_type": "comparison",
+      "code_type": "comparison",
+      "strength": "weak",
+      "evidence": [
+       "'while'"
+      ],
+      "status": "agree",
+      "type_note": ""
+     },
+     {
+      "item_id": "i12",
+      "ai_type": "definition",
+      "code_type": "definition",
+      "strength": "strong",
+      "evidence": [
+       "pattern 'is called'",
+       "'is called'"
+      ],
+      "status": "agree",
+      "type_note": ""
+     },
+     {
+      "item_id": "i13",
+      "ai_type": "none",
+      "code_type": null,
+      "strength": "none",
+      "evidence": [],
+      "status": "code_silent",
+      "type_note": ""
+     },
+     {
+      "item_id": "i14",
+      "ai_type": "facts_numbers",
+      "code_type": "process",
+      "strength": "weak",
+      "evidence": [
+       "'process'"
+      ],
+      "status": "explained",
+      "type_note": "The EMP name in b0040 is nomenclature and attribution, not a process sequence."
+     },
+     {
+      "item_id": "i15",
+      "ai_type": "process",
+      "code_type": "process",
+      "strength": "weak",
+      "evidence": [
+       "'process'"
+      ],
+      "status": "agree",
+      "type_note": ""
+     },
+     {
+      "item_id": "i16",
+      "ai_type": "process",
+      "code_type": null,
+      "strength": "none",
+      "evidence": [],
+      "status": "code_silent",
+      "type_note": ""
+     }
+    ],
+    "type_summary": {
+     "agree": 7,
+     "code_silent": 4,
+     "explained": 3,
+     "role": 2
+    }
+   },
+   "passed": false,
+   "finished_at": 1797698126.638156
+  },
+  {
+   "round": 2,
+   "started_at": 1797698126.6384804,
+   "mode": "patch",
+   "patch": {
+    "notes": {
+     "about": "Correct the equation item's source-block reference while retaining its teaching content.",
+     "key_questions": [
+      "Does the equation reference only valid native text blocks?"
+     ],
+     "decisions": [
+      {
+       "decision": "Remove p0003-image from i6.block_ids and retain p0003-b0014.",
+       "reason": "The page image is a visual source, not a native text block; source remains both."
+      }
+     ],
+     "uncertain": []
+    },
+    "replace_items": [
+     {
+      "item_id": "i6",
+      "kind": "equation",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0003-b0014"
+      ],
+      "where_on_page": "yellow highlighted strip",
+      "content": "C₆H₁₂O₆ + 6O₂ → 6CO₂ + 6H₂O + Energy",
+      "content_type": "facts_numbers",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What does each part of the equation mean?",
+        "answer": "C₆H₁₂O₆ is glucose, O₂ is oxygen, CO₂ is carbon dioxide and H₂O is water. The plus signs join reactants or products, and the arrow means 'yields'. The coefficients give one glucose to six oxygen to six carbon dioxide to six water; Energy denotes released energy.",
+        "basis": "outside"
+       },
+       {
+        "depth": 1,
+        "ask": "evidence",
+        "question": "What evidence in the printed equation identifies the reactants and products?",
+        "answer": "Glucose and oxygen are printed on the left of the arrow; carbon dioxide, water and energy are printed on the right.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "How can the equation be checked for atom balance?",
+        "answer": "Both sides contain six carbon atoms, twelve hydrogen atoms and eighteen oxygen atoms. The coefficients are dimensionless ratios and can represent molecule counts or mole ratios. The equation gives no numerical energy value or energy unit.",
+        "basis": "outside"
+       },
+       {
+        "depth": 2,
+        "ask": "why",
+        "question": "Why must a coefficient not be confused with a subscript?",
+        "answer": "The coefficient 6 in 6O₂ counts six oxygen molecules; the subscript 2 means two oxygen atoms in each molecule. Changing a subscript changes the substance, whereas a coefficient changes its quantity.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "Chemical formulae and element symbols C, H and O",
+       "Coefficients versus subscripts",
+       "Conservation of atoms"
+      ],
+      "exam_importance": "high",
+      "exam_note": "Know the balanced overall reaction and distinguish an overall reaction from a pathway.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "C₆H₁₂O₆",
+         "plain_meaning": "glucose का formula: एक molecule में 6 C, 12 H और 6 O atoms",
+         "everyday_image": "एक पैकेट के अंदर तय गिनती में रखे अलग-अलग रंग के मोती"
+        },
+        {
+         "term": "6O₂",
+         "plain_meaning": "oxygen के 6 molecules; हर molecule में 2 O atoms",
+         "everyday_image": "दो-दो गेंदों की 6 जोड़ियाँ"
+        },
+        {
+         "term": "6CO₂ + 6H₂O",
+         "plain_meaning": "carbon dioxide के 6 और water के 6 molecules",
+         "everyday_image": "reaction के बाद दो अलग trays में गिने हुए products"
+        },
+        {
+         "term": "Energy",
+         "plain_meaning": "reaction से निकलने वाली energy; यहाँ इसकी मात्रा नहीं दी है",
+         "everyday_image": "गरम बर्तन से आसपास जाती गरमी"
+        }
+       ],
+       "why_chain": [
+        {
+         "step": "An overall reaction must account for the atoms entering and leaving.",
+         "basis": "standard"
+        },
+        {
+         "step": "The printed coefficients balance glucose oxidation to carbon dioxide and water.",
+         "basis": "standard"
+        },
+        {
+         "step": "The equation summarises the overall change but not the small energy-conserving steps.",
+         "basis": "standard"
+        }
+       ],
+       "example_or_place": "Count atoms on either side of the highlighted reaction.",
+       "consequence": "The following paragraph supplies what this overall equation leaves out: controlled ATP-linked steps.",
+       "visual_verb": "Count and regroup atoms across the arrow.",
+       "level_extra": "No ATP yield or energy quantity is specified here; do not invent one from this equation.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "teach"
+     }
+    ],
+    "remove_item_ids": [],
+    "boilerplate_block_ids": [
+     "p0003-b0001",
+     "p0003-b0045"
+    ],
+    "text_image_disagreements": []
+   },
+   "maker": {
+    "route": "codex",
+    "provider": "openai",
+    "model": "gpt-6.1-sol",
+    "via": "codex",
+    "returned_model": "gpt-6.1-sol",
+    "request_hash": "3f8ffbbd763b36c62674ef6fc875b611105fbdb36d18cf27737f611d9d6a4651",
+    "cache_hit": false,
+    "attempts": 1,
+    "input_tokens": 27309,
+    "output_tokens": 926,
+    "cost_usd": 0.0
+   },
+   "notes": {
+    "about": "The page completes the explanation of gas exchange in plants, explains why respiration releases energy stepwise, and introduces oxygen-independent glycolysis.",
+    "key_questions": [
+     "How can living cells in a bulky plant exchange gases over short distances?",
+     "Why must glucose oxidation be coupled to ATP synthesis rather than simply release heat?",
+     "How do facultative and obligate anaerobes differ?",
+     "What are glycolysis, its location, alternative name and products?"
+    ],
+    "decisions": [
+     {
+      "decision": "Separate the woody-stem puzzle, tissue arrangement and air-space mechanism.",
+      "reason": "The question motivates the anatomy, which then explains short diffusion distances."
+     },
+     {
+      "decision": "Distinguish complete combustion from controlled cellular oxidation.",
+      "reason": "The overall equation does not show how cells conserve useful energy."
+     },
+     {
+      "decision": "Treat early oxygen-free life as a historical statement rather than a process.",
+      "reason": "The page states an inferred past condition, not stages of a mechanism."
+     },
+     {
+      "decision": "Preserve the final sentence as an incomplete continuation.",
+      "reason": "The page ends at 'storage'; its continuation is not supplied."
+     },
+     {
+      "decision": "Remove p0003-image from i6.block_ids and retain p0003-b0014.",
+      "reason": "The page image is a visual source, not a native text block; source remains both."
+     }
+    ],
+    "uncertain": []
+   },
+   "output": {
+    "notes": {
+     "about": "The page completes the explanation of gas exchange in plants, explains why respiration releases energy stepwise, and introduces oxygen-independent glycolysis.",
+     "key_questions": [
+      "How can living cells in a bulky plant exchange gases over short distances?",
+      "Why must glucose oxidation be coupled to ATP synthesis rather than simply release heat?",
+      "How do facultative and obligate anaerobes differ?",
+      "What are glycolysis, its location, alternative name and products?"
+     ],
+     "decisions": [
+      {
+       "decision": "Separate the woody-stem puzzle, tissue arrangement and air-space mechanism.",
+       "reason": "The question motivates the anatomy, which then explains short diffusion distances."
+      },
+      {
+       "decision": "Distinguish complete combustion from controlled cellular oxidation.",
+       "reason": "The overall equation does not show how cells conserve useful energy."
+      },
+      {
+       "decision": "Treat early oxygen-free life as a historical statement rather than a process.",
+       "reason": "The page states an inferred past condition, not stages of a mechanism."
+      },
+      {
+       "decision": "Preserve the final sentence as an incomplete continuation.",
+       "reason": "The page ends at 'storage'; its continuation is not supplied."
+      },
+      {
+       "decision": "Remove p0003-image from i6.block_ids and retain p0003-b0014.",
+       "reason": "The page image is a visual source, not a native text block; source remains both."
+      }
+     ],
+     "uncertain": []
+    },
+    "page_summary": "Living tissues near plant surfaces, lenticels and interconnected air spaces keep gas-diffusion distances short. Complete glucose oxidation releases energy, but cells oxidise glucose in small steps to couple energy release to ATP synthesis. The page introduces anaerobic adaptations and glycolysis: the cytoplasmic EMP pathway in which glucose is partially oxidised to two molecules of pyruvic acid.",
+    "items": [
+     {
+      "item_id": "i1",
+      "kind": "paragraph",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0003-b0002",
+       "p0003-b0003"
+      ],
+      "where_on_page": "top, first two lines",
+      "content": "distance that gases must diffuse even in large, bulky plants is not great. Each living cell in a plant is located quite close to the surface of the plant.",
+      "content_type": "structure",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What feature of plant organisation limits the distance gases must travel?",
+        "answer": "The page places living cells quite close to the plant surface, so even a bulky plant need not have a long gas-diffusion path to its living cells.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "where",
+        "question": "Where are the living cells positioned relative to the plant surface?",
+        "answer": "They are described as quite close to the surface rather than uniformly occupying a solid, living interior.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "why",
+        "question": "Why is a short diffusion distance important?",
+        "answer": "Diffusion is effective over short distances; increasing the distance greatly increases the time needed for molecules to spread. Plant size alone therefore does not determine the gas-exchange distance.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "Diffusion as net movement down a concentration gradient",
+       "Living cells require gas exchange"
+      ],
+      "exam_importance": "medium",
+      "exam_note": "Explain why bulky size does not imply a long diffusion path to every living cell.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "diffuse",
+         "plain_meaning": "gas के molecules का ज़्यादा concentration से कम concentration की ओर फैलना",
+         "everyday_image": "कमरे में अगरबत्ती की खुशबू फैलना"
+        }
+       ],
+       "why_chain": [
+        {
+         "step": "Living cells need exchange with surrounding gases.",
+         "basis": "standard"
+        },
+        {
+         "step": "The page places living cells near the plant surface, keeping their diffusion paths short.",
+         "basis": "book"
+        }
+       ],
+       "example_or_place": "Zoom from a large plant to the thin living tissues near its surface.",
+       "consequence": "The next question is how this arrangement works in thick woody organs.",
+       "visual_verb": "Zoom in and shorten the gas-travel path.",
+       "level_extra": "Distinguish whole-plant bulk from the actual distance between a living cell and an air supply.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "teach"
+     },
+     {
+      "item_id": "i2",
+      "kind": "question",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0003-b0004",
+       "p0003-b0005"
+      ],
+      "where_on_page": "top paragraph, embedded question",
+      "content": "‘This is true for leaves’, you may ask, ‘but what about thick, woody stems and roots?’",
+      "content_type": "none",
+      "type_note": "This is an embedded conceptual question, not a numerical fact.",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What apparent difficulty does the question raise?",
+        "answer": "A thin leaf readily suggests short gas-diffusion paths, whereas a thick woody organ seems to place cells far from external air.",
+        "basis": "outside"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "How does the page resolve this difficulty?",
+        "answer": "It describes living cells in thin layers inside and beneath bark, openings called lenticels, dead supporting cells in the interior and interconnected air spaces.",
+        "basis": "book"
+       }
+      ],
+      "prerequisites": [
+       "Thin leaves versus thick woody organs",
+       "Short diffusion distances"
+      ],
+      "exam_importance": "medium",
+      "exam_note": "Use as a reasoning prompt rather than a numerical or recall question.",
+      "tests_item_ids": [
+       "i1",
+       "i3",
+       "i4"
+      ],
+      "unpack": {
+       "terms": [],
+       "why_chain": [],
+       "example_or_place": "",
+       "consequence": "",
+       "visual_verb": "",
+       "level_extra": "",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "in_text_question"
+     },
+     {
+      "item_id": "i3",
+      "kind": "paragraph",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0003-b0005",
+       "p0003-b0006",
+       "p0003-b0007"
+      ],
+      "where_on_page": "top paragraph, description of woody stems",
+      "content": "In stems, the ‘living’ cells are organised in thin layers inside and beneath the bark. They also have openings called lenticels. The cells in the interior are dead and provide only mechanical support.",
+      "content_type": "structure",
+      "type_note": "The statement identifies tissue positions, openings and supporting interiors; structure is more specific than the proposed cause-effect type for b0007.",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What structural features explain gas access in woody stems?",
+        "answer": "Living cells are arranged in thin layers inside and beneath bark, and the stems have openings called lenticels. The interior is described as dead supporting tissue.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "where",
+        "question": "Where are the living layers and the supporting cells?",
+        "answer": "The living layers lie inside and beneath the bark; the dead cells described in the passage occupy the interior.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "How do lenticels help these living layers?",
+        "answer": "Lenticels provide routes for gas movement through the outer tissues of woody stems, linking external air with internal gas spaces.",
+        "basis": "outside"
+       },
+       {
+        "depth": 2,
+        "ask": "why",
+        "question": "Why does a dead supporting interior matter for respiratory demand?",
+        "answer": "Dead cells do not carry out cellular respiration, so the entire woody bulk does not need oxygen for its own metabolism.",
+        "basis": "outside"
+       },
+       {
+        "depth": 3,
+        "ask": "exception",
+        "question": "Should the statement mean that every internal cell in every woody stem is dead?",
+        "answer": "No. Woody stems can contain living internal parenchyma, including ray cells. Read the passage as a simplified explanation of the large contribution of dead supporting tissue, not an exhaustive anatomical inventory.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "Bark as outer tissue of woody stems",
+       "Living versus dead plant cells",
+       "Mechanical support"
+      ],
+      "exam_importance": "high",
+      "exam_note": "Know lenticels as gas-exchange openings in woody stems and the location of living layers.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "bark",
+         "plain_meaning": "लकड़ी वाले stem की बाहर की covering",
+         "everyday_image": "पेड़ के तने की खुरदरी बाहरी परत"
+        },
+        {
+         "term": "lenticels",
+         "plain_meaning": "woody stem की बाहरी covering में gas आने-जाने की जगहें",
+         "everyday_image": "बंद कमरे की छोटी हवादार खिड़कियाँ"
+        },
+        {
+         "term": "mechanical support",
+         "plain_meaning": "plant को मज़बूती देकर खड़ा रखने का काम",
+         "everyday_image": "घर को थामने वाले खंभे"
+        }
+       ],
+       "why_chain": [
+        {
+         "step": "A thick woody stem seems to create a long route from air to living cells.",
+         "basis": "standard"
+        },
+        {
+         "step": "Thin living layers lie near bark, and lenticels provide openings.",
+         "basis": "book"
+        },
+        {
+         "step": "Much of the supporting woody interior does not itself add living-cell respiratory demand.",
+         "basis": "standard"
+        }
+       ],
+       "example_or_place": "A cross-section through a woody stem, from bark inward.",
+       "consequence": "Thickness of a trunk does not mean all of its volume consists of actively respiring cells.",
+       "visual_verb": "Peel back bark, highlight living layers and open lenticel passages.",
+       "level_extra": "Do not confuse lenticels with stomata or interpret the simplified interior statement as a complete account of wood anatomy.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "deep",
+      "deep_why": "misconception",
+      "role": "teach"
+     },
+     {
+      "item_id": "i4",
+      "kind": "paragraph",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0003-b0007",
+       "p0003-b0008",
+       "p0003-b0009",
+       "p0003-b0010"
+      ],
+      "where_on_page": "end of top paragraph",
+      "content": "Thus, most cells of a plant have at least a part of their surface in contact with air. This is also facilitated by the loose packing of parenchyma cells in leaves, stems and roots, which provide an interconnected network of air spaces.",
+      "content_type": "cause_effect",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "why",
+        "question": "Why does loose cell packing favour gas exchange?",
+        "answer": "Loose packing of parenchyma leaves interconnected air spaces, helping most plant cells have at least part of their surface in contact with air.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "how",
+        "question": "How can air contact cells that are not on the external surface?",
+        "answer": "Internal air spaces provide a connected gas phase between cells. Contact with air therefore does not require every cell to be directly exposed on the outside of the plant.",
+        "basis": "outside"
+       },
+       {
+        "depth": 1,
+        "ask": "where",
+        "question": "Which organs are included in this air-space explanation?",
+        "answer": "The page explicitly lists leaves, stems and roots.",
+        "basis": "book"
+       }
+      ],
+      "prerequisites": [
+       "Parenchyma as living plant tissue",
+       "Intercellular spaces",
+       "Diffusion"
+      ],
+      "exam_importance": "high",
+      "exam_note": "Trap: air contact can be through internal intercellular spaces, not just external exposure.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "parenchyma",
+         "plain_meaning": "plant का living tissue जिसके cells के बीच जगह हो सकती है",
+         "everyday_image": "ढीले रखे अंगूरों के बीच बची जगह"
+        },
+        {
+         "term": "interconnected network of air spaces",
+         "plain_meaning": "आपस में जुड़ी खाली जगहें जिनमें हवा होती है",
+         "everyday_image": "एक-दूसरे से जुड़े कमरों और गलियारों का रास्ता"
+        }
+       ],
+       "why_chain": [
+        {
+         "step": "Internal living cells also need access to gases.",
+         "basis": "standard"
+        },
+        {
+         "step": "Loose parenchyma packing provides connected air spaces in leaves, stems and roots.",
+         "basis": "book"
+        },
+        {
+         "step": "These spaces bring air near cell surfaces, reducing the final diffusion distance.",
+         "basis": "standard"
+        }
+       ],
+       "example_or_place": "Zoom into the spaces between parenchyma cells in a leaf, stem and root.",
+       "consequence": "Internal air spaces complement surface proximity and lenticels.",
+       "visual_verb": "Trace gas through connected gaps to cell surfaces.",
+       "level_extra": "Separate external plant surface from the surface of an individual cell bordering an internal air space.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "teach"
+     },
+     {
+      "item_id": "i5",
+      "kind": "paragraph",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0003-b0011",
+       "p0003-b0013"
+      ],
+      "where_on_page": "above yellow equation strip",
+      "content": "The complete combustion of glucose, which produces CO₂ and H₂O as end products, yields energy most of which is given out as heat.",
+      "content_type": "cause_effect",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What does complete combustion of glucose produce?",
+        "answer": "Carbon dioxide and water are the end products, and energy is released, most of it as heat.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "why",
+        "question": "Why does this introduce a problem for a living cell?",
+        "answer": "The cell needs to use released energy to synthesise required molecules, so it needs a strategy that does not let all the liberated energy escape as heat.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "How is useful cellular energy different from simply warming the surroundings?",
+        "answer": "Cells require energy transfer into chemical reactions. Capturing energy in ATP supplies a usable chemical link between energy-releasing and energy-requiring reactions.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "Glucose as an organic fuel",
+       "Chemical reactions release or require energy"
+      ],
+      "exam_importance": "medium",
+      "exam_note": "Distinguish the products of complete oxidation from the cell's mechanism for conserving energy.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "complete combustion",
+         "plain_meaning": "glucose का oxygen के साथ पूरी तरह reaction करके CO₂ और H₂O बनाना",
+         "everyday_image": "ईंधन जलने पर गरमी निकलना"
+        }
+       ],
+       "why_chain": [
+        {
+         "step": "A cell needs energy to make required molecules.",
+         "basis": "book"
+        },
+        {
+         "step": "Complete combustion releases much of its energy as heat.",
+         "basis": "book"
+        },
+        {
+         "step": "The cell therefore needs controlled energy release linked to useful chemical work.",
+         "basis": "standard"
+        }
+       ],
+       "example_or_place": "Contrast burning a fuel with controlled fuel breakdown inside a cell.",
+       "consequence": "Introduces the need for stepwise respiration and ATP synthesis.",
+       "visual_verb": "Release heat outward, then contrast with energy captured inside a cell.",
+       "level_extra": "Do not equate cellular respiration with a flame-like burning process.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "teach"
+     },
+     {
+      "item_id": "i6",
+      "kind": "equation",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0003-b0014"
+      ],
+      "where_on_page": "yellow highlighted strip",
+      "content": "C₆H₁₂O₆ + 6O₂ → 6CO₂ + 6H₂O + Energy",
+      "content_type": "facts_numbers",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What does each part of the equation mean?",
+        "answer": "C₆H₁₂O₆ is glucose, O₂ is oxygen, CO₂ is carbon dioxide and H₂O is water. The plus signs join reactants or products, and the arrow means 'yields'. The coefficients give one glucose to six oxygen to six carbon dioxide to six water; Energy denotes released energy.",
+        "basis": "outside"
+       },
+       {
+        "depth": 1,
+        "ask": "evidence",
+        "question": "What evidence in the printed equation identifies the reactants and products?",
+        "answer": "Glucose and oxygen are printed on the left of the arrow; carbon dioxide, water and energy are printed on the right.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "How can the equation be checked for atom balance?",
+        "answer": "Both sides contain six carbon atoms, twelve hydrogen atoms and eighteen oxygen atoms. The coefficients are dimensionless ratios and can represent molecule counts or mole ratios. The equation gives no numerical energy value or energy unit.",
+        "basis": "outside"
+       },
+       {
+        "depth": 2,
+        "ask": "why",
+        "question": "Why must a coefficient not be confused with a subscript?",
+        "answer": "The coefficient 6 in 6O₂ counts six oxygen molecules; the subscript 2 means two oxygen atoms in each molecule. Changing a subscript changes the substance, whereas a coefficient changes its quantity.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "Chemical formulae and element symbols C, H and O",
+       "Coefficients versus subscripts",
+       "Conservation of atoms"
+      ],
+      "exam_importance": "high",
+      "exam_note": "Know the balanced overall reaction and distinguish an overall reaction from a pathway.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "C₆H₁₂O₆",
+         "plain_meaning": "glucose का formula: एक molecule में 6 C, 12 H और 6 O atoms",
+         "everyday_image": "एक पैकेट के अंदर तय गिनती में रखे अलग-अलग रंग के मोती"
+        },
+        {
+         "term": "6O₂",
+         "plain_meaning": "oxygen के 6 molecules; हर molecule में 2 O atoms",
+         "everyday_image": "दो-दो गेंदों की 6 जोड़ियाँ"
+        },
+        {
+         "term": "6CO₂ + 6H₂O",
+         "plain_meaning": "carbon dioxide के 6 और water के 6 molecules",
+         "everyday_image": "reaction के बाद दो अलग trays में गिने हुए products"
+        },
+        {
+         "term": "Energy",
+         "plain_meaning": "reaction से निकलने वाली energy; यहाँ इसकी मात्रा नहीं दी है",
+         "everyday_image": "गरम बर्तन से आसपास जाती गरमी"
+        }
+       ],
+       "why_chain": [
+        {
+         "step": "An overall reaction must account for the atoms entering and leaving.",
+         "basis": "standard"
+        },
+        {
+         "step": "The printed coefficients balance glucose oxidation to carbon dioxide and water.",
+         "basis": "standard"
+        },
+        {
+         "step": "The equation summarises the overall change but not the small energy-conserving steps.",
+         "basis": "standard"
+        }
+       ],
+       "example_or_place": "Count atoms on either side of the highlighted reaction.",
+       "consequence": "The following paragraph supplies what this overall equation leaves out: controlled ATP-linked steps.",
+       "visual_verb": "Count and regroup atoms across the arrow.",
+       "level_extra": "No ATP yield or energy quantity is specified here; do not invent one from this equation.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "teach"
+     },
+     {
+      "item_id": "i7",
+      "kind": "paragraph",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0003-b0016",
+       "p0003-b0017",
+       "p0003-b0018",
+       "p0003-b0019",
+       "p0003-b0020",
+       "p0003-b0021",
+       "p0003-b0022"
+      ],
+      "where_on_page": "paragraph immediately below equation",
+      "content": "If this energy is to be useful to the cell, it should be able to utilise it to synthesise other molecules that the cell requires. The strategy that the plant cell uses is to catabolise the glucose molecule in such a way that not all the liberated energy goes out as heat. The key is to oxidise glucose not in one step but in several small steps enabling some steps to be just large enough such that the energy released can be coupled to ATP synthesis. How this is done is, essentially, the story of respiration.",
+      "content_type": "cause_effect",
+      "type_note": "The paragraph chiefly explains why stepwise oxidation is needed; it does not enumerate pathway stages, so cause-effect fits b0020 better than process.",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "why",
+        "question": "Why is glucose not oxidised in one uncontrolled step inside the cell?",
+        "answer": "The cell must use the released energy for synthesis rather than lose it all as heat. Several small steps allow energy released at suitable steps to be coupled to ATP synthesis.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "how",
+        "question": "How does respiration connect glucose breakdown with the cell's synthetic needs?",
+        "answer": "Glucose is catabolised through small oxidation steps, with energy from some steps coupled to ATP synthesis instead of all being liberated as heat.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "what",
+        "question": "What do catabolism, synthesis and coupling mean here?",
+        "answer": "Catabolism is breakdown of complex molecules; synthesis is building molecules. Coupling connects an energy-releasing reaction with an energy-requiring reaction so that the former can drive the latter.",
+        "basis": "outside"
+       },
+       {
+        "depth": 3,
+        "ask": "how",
+        "question": "How does ATP make released energy useful later?",
+        "answer": "ATP, adenosine triphosphate, can transfer usable energy through coupled reactions when it is hydrolysed. Its synthesis captures part of the energy released by fuel breakdown for subsequent cellular work.",
+        "basis": "outside"
+       },
+       {
+        "depth": 2,
+        "ask": "exception",
+        "question": "Does stepwise oxidation mean no heat is released, or that every step makes ATP?",
+        "answer": "No. The page says that not all energy escapes as heat and that some steps permit coupling to ATP synthesis; it does not claim complete capture or ATP production at every step.",
+        "basis": "book"
+       }
+      ],
+      "prerequisites": [
+       "Complete oxidation of glucose releases energy",
+       "Cells synthesise molecules",
+       "ATP as a cellular energy carrier"
+      ],
+      "exam_importance": "high",
+      "exam_note": "Core reasoning: controlled stepwise oxidation permits energy conservation in ATP, but does not eliminate heat loss.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "catabolise",
+         "plain_meaning": "बड़े molecule को छोटे molecules में तोड़ना",
+         "everyday_image": "बड़े टुकड़े को छोटे हिस्सों में बाँटना"
+        },
+        {
+         "term": "synthesise",
+         "plain_meaning": "ज़रूरी molecule को जोड़कर बनाना",
+         "everyday_image": "अलग-अलग blocks जोड़कर मॉडल बनाना"
+        },
+        {
+         "term": "coupled",
+         "plain_meaning": "दो reactions को ऐसे जोड़ना कि एक की निकली energy दूसरे को चला सके",
+         "everyday_image": "बहते पानी से जुड़ा पहिया घूमना"
+        },
+        {
+         "term": "ATP",
+         "plain_meaning": "adenosine triphosphate, जो cell के कामों में usable energy transfer करने में मदद करता है",
+         "everyday_image": "चार्ज होकर फिर काम चलाने वाली rechargeable battery"
+        }
+       ],
+       "why_chain": [
+        {
+         "step": "Cells need released fuel energy to synthesise required molecules.",
+         "basis": "book"
+        },
+        {
+         "step": "They oxidise glucose in several small steps rather than release all its energy at once.",
+         "basis": "book"
+        },
+        {
+         "step": "Suitable steps can be coupled to ATP synthesis, conserving part of the energy for cellular work.",
+         "basis": "book"
+        }
+       ],
+       "example_or_place": "Inside a plant cell: connect glucose breakdown to ATP formation, then to molecular synthesis.",
+       "consequence": "Respiration must be understood as a regulated pathway, not merely its overall balanced equation.",
+       "visual_verb": "Descend small energy steps and divert part of the release into ATP.",
+       "level_extra": "Name the trap explicitly: smaller steps do not mean zero heat loss or one ATP-producing event at every step.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "deep",
+      "deep_why": "subtle",
+      "role": "teach"
+     },
+     {
+      "item_id": "i8",
+      "kind": "paragraph",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0003-b0023",
+       "p0003-b0024",
+       "p0003-b0025",
+       "p0003-b0026"
+      ],
+      "where_on_page": "middle-lower paragraph, opening",
+      "content": "During the process of respiration, oxygen is utilised, and carbon dioxide, water and energy are released as products. The combustion reaction requires oxygen. But some cells live where oxygen may or may not be available.",
+      "content_type": "process",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "how",
+        "question": "How does the oxygen-using process described here change its starting materials?",
+        "answer": "It uses oxygen and releases carbon dioxide, water and energy as products.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "when",
+        "question": "When does the limitation of this oxygen-requiring description become important?",
+        "answer": "It becomes important for cells living where oxygen is unavailable or its availability varies.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "why",
+        "question": "Why should the opening sentence not be read as saying every respiratory pathway uses oxygen?",
+        "answer": "The passage is moving from aerobic respiration to oxygen-independent metabolism. Glycolysis itself does not require oxygen, so oxygen use is not a defining requirement of every stage of respiration.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "Oxygen-using complete glucose oxidation",
+       "Cells need usable energy"
+      ],
+      "exam_importance": "high",
+      "exam_note": "Avoid the misconception that glycolysis requires oxygen because aerobic respiration does.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "oxygen is utilised",
+         "plain_meaning": "reaction में oxygen इस्तेमाल होती है",
+         "everyday_image": "खाना बनाने में सामग्री का इस्तेमाल होकर नया रूप लेना"
+        }
+       ],
+       "why_chain": [
+        {
+         "step": "The complete combustion reaction needs oxygen.",
+         "basis": "book"
+        },
+        {
+         "step": "Some cells encounter conditions where oxygen may be absent.",
+         "basis": "book"
+        },
+        {
+         "step": "Their metabolism therefore requires an oxygen-independent route for obtaining some energy from glucose.",
+         "basis": "standard"
+        }
+       ],
+       "example_or_place": "Contrast an oxygen-supplied cell with a cell in an oxygen-poor environment.",
+       "consequence": "Leads to anaerobic adaptations and the shared glycolytic pathway.",
+       "visual_verb": "Remove the oxygen supply while keeping the cell's energy need visible.",
+       "level_extra": "Read this as an aerobic description followed by its limit, not as a universal oxygen requirement.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "teach"
+     },
+     {
+      "item_id": "i9",
+      "kind": "question",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0003-b0026",
+       "p0003-b0027"
+      ],
+      "where_on_page": "middle-lower paragraph, italic question",
+      "content": "Can you think of such situations (and organisms) where O₂ is not available?",
+      "content_type": "none",
+      "type_note": "This span is an in-text application question rather than a process.",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What situations and organisms can illustrate oxygen-poor or anaerobic conditions?",
+        "answer": "Waterlogged soils and deeper mud can become oxygen-poor. Yeast can ferment when oxygen is unavailable, and methanogens live in anaerobic settings such as the rumen of cattle.",
+        "basis": "outside"
+       },
+       {
+        "depth": 2,
+        "ask": "why",
+        "question": "Why can waterlogging reduce oxygen availability to roots?",
+        "answer": "Water replaces much of the air in soil pores, slowing oxygen supply, while roots and microorganisms continue consuming the available oxygen.",
+        "basis": "outside"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "How should the examples be stated without exaggeration?",
+        "answer": "Waterlogged soil is not necessarily oxygen-free everywhere; local oxygen availability varies. The example illustrates restricted oxygen supply and the possibility of anaerobic microenvironments.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "Oxygen is present in soil air spaces",
+       "Respiring cells consume oxygen"
+      ],
+      "exam_importance": "medium",
+      "exam_note": "Application examples are explanatory additions, not organisms named on this page.",
+      "tests_item_ids": [
+       "i8",
+       "i11"
+      ],
+      "unpack": {
+       "terms": [],
+       "why_chain": [],
+       "example_or_place": "",
+       "consequence": "",
+       "visual_verb": "",
+       "level_extra": "",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "in_text_question"
+     },
+     {
+      "item_id": "i10",
+      "kind": "paragraph",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0003-b0027",
+       "p0003-b0029",
+       "p0003-b0030",
+       "p0003-b0031"
+      ],
+      "where_on_page": "middle-lower paragraph, after italic question",
+      "content": "There are sufficient reasons to believe that the first cells on this planet lived in an atmosphere that lacked oxygen. Even among present-day living organisms, we know of several that are adapted to anaerobic conditions.",
+      "content_type": "facts_numbers",
+      "type_note": "This is a historical inference and a present-day observation, not a sequence of process steps.",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What does the page say about oxygen availability for the earliest cells?",
+        "answer": "It says there are sufficient reasons to believe that the first cells lived in an atmosphere lacking oxygen.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "evidence",
+        "question": "Does this page present the evidence supporting its claim about the first cells?",
+        "answer": "No specific evidence is presented here; the page states the inference and notes that several present-day organisms are adapted to anaerobic conditions.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "why",
+        "question": "Why is this historical statement relevant to the transition into glycolysis?",
+        "answer": "If early cells lived without atmospheric oxygen, their energy metabolism could not have depended on oxygen as a requirement. This gives context for an oxygen-independent pathway shared widely among organisms.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "Cells require energy",
+       "Atmospheric conditions can change over Earth's history"
+      ],
+      "exam_importance": "medium",
+      "exam_note": "Know the link between early anaerobic conditions and the introduction of oxygen-independent metabolism; no date is given.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "anaerobic conditions",
+         "plain_meaning": "ऐसी हालत जहाँ usable oxygen उपलब्ध नहीं होती",
+         "everyday_image": "हवा से कटे कीचड़ के भीतर का हिस्सा"
+        }
+       ],
+       "why_chain": [
+        {
+         "step": "Cells must obtain energy even if their surroundings lack oxygen.",
+         "basis": "standard"
+        },
+        {
+         "step": "The page associates the earliest cells with an oxygen-lacking atmosphere.",
+         "basis": "book"
+        },
+        {
+         "step": "It also notes modern organisms adapted to anaerobic conditions.",
+         "basis": "book"
+        }
+       ],
+       "example_or_place": "A brief contrast between the early atmosphere and modern anaerobic habitats.",
+       "consequence": "Oxygen-independent metabolism is not merely a hypothetical exception.",
+       "visual_verb": "Contrast early Earth with present-day anaerobic habitats.",
+       "level_extra": "Do not invent dates or treat the existence of modern anaerobes alone as proof of the earliest atmosphere.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "teach"
+     },
+     {
+      "item_id": "i11",
+      "kind": "paragraph",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0003-b0031",
+       "p0003-b0032",
+       "p0003-b0033"
+      ],
+      "where_on_page": "middle-lower paragraph, anaerobe distinction",
+      "content": "Some of these organisms are facultative anaerobes, while in others the requirement for anaerobic condition is obligate.",
+      "content_type": "comparison",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "compare",
+        "question": "What common feature connects the organisms being compared?",
+        "answer": "Both groups are introduced among organisms adapted to anaerobic conditions; their distinction concerns whether such conditions are optional or required.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "difference",
+        "question": "How does a facultative anaerobe differ from an obligate anaerobe?",
+        "answer": "A facultative anaerobe can grow with or without oxygen, using suitable metabolism for the conditions. An obligate anaerobe requires anaerobic conditions and does not tolerate oxygen sufficiently for normal growth.",
+        "basis": "outside"
+       },
+       {
+        "depth": 2,
+        "ask": "why",
+        "question": "Why does oxygen availability affect these groups differently?",
+        "answer": "Their metabolic and oxygen-protection capacities differ. Facultative anaerobes can use oxygen-dependent metabolism when oxygen is available, whereas oxygen can damage essential systems in obligate anaerobes.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "Anaerobic conditions",
+       "Metabolic pathways can differ between organisms"
+      ],
+      "exam_importance": "high",
+      "exam_note": "Facultative means the ability to live without oxygen, not a compulsory absence of oxygen.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "facultative anaerobes",
+         "plain_meaning": "ऐसे organisms जो oxygen हो या न हो, दोनों हालात में रह सकते हैं",
+         "everyday_image": "ऐसा उपकरण जो mains या battery, दोनों से चल सके"
+        },
+        {
+         "term": "obligate",
+         "plain_meaning": "जिस condition का होना ज़रूरी है, सिर्फ विकल्प नहीं",
+         "everyday_image": "ऐसा उपकरण जो सिर्फ एक तय supply पर चले"
+        }
+       ],
+       "why_chain": [
+        {
+         "step": "Anaerobic survival does not tell us whether an organism can also tolerate oxygen.",
+         "basis": "standard"
+        },
+        {
+         "step": "Facultative anaerobes can function with or without oxygen.",
+         "basis": "standard"
+        },
+        {
+         "step": "Obligate anaerobes require anaerobic conditions, so the two terms must not be interchanged.",
+         "basis": "book"
+        }
+       ],
+       "example_or_place": "Use yeast as a standard facultative example and methanogens as a standard obligately anaerobic example.",
+       "consequence": "The next idea identifies a glucose-breakdown route that does not itself require oxygen.",
+       "visual_verb": "Toggle oxygen on and off beside the two organism categories.",
+       "level_extra": "Learn the contrast by oxygen requirement, not merely by memorising two names.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "deep",
+      "deep_why": "misconception",
+      "role": "teach"
+     },
+     {
+      "item_id": "i12",
+      "kind": "definition",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0003-b0033",
+       "p0003-b0034",
+       "p0003-b0035"
+      ],
+      "where_on_page": "immediately above section 12.2 heading",
+      "content": "In any case, all living organisms retain the enzymatic machinery to partially oxidise glucose without the help of oxygen. This breakdown of glucose to pyruvic acid is called glycolysis.",
+      "content_type": "definition",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What is glycolysis as defined on this page?",
+        "answer": "It is the breakdown of glucose to pyruvic acid through partial oxidation, without requiring oxygen.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "evidence",
+        "question": "Which printed features distinguish glycolysis from complete glucose combustion?",
+        "answer": "The page calls the oxidation partial, identifies pyruvic acid rather than carbon dioxide and water as its endpoint, and states that it occurs without the help of oxygen.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "How can glucose be oxidised without directly using oxygen gas?",
+        "answer": "Oxidation means loss of electrons or hydrogen, not necessarily direct reaction with O₂. During glycolysis, NAD⁺ accepts electrons and hydrogen in a dehydrogenation step.",
+        "basis": "outside"
+       },
+       {
+        "depth": 2,
+        "ask": "why",
+        "question": "Why is oxidation only partial at the pyruvic acid stage?",
+        "answer": "Pyruvic acid still contains an organic carbon skeleton and retains chemical energy; glucose carbon has not yet been completely converted to carbon dioxide.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "Glucose as a six-carbon molecule",
+       "Enzymes catalyse metabolic reactions",
+       "Oxidation is broader than direct oxygen addition"
+      ],
+      "exam_importance": "high",
+      "exam_note": "Key trap: oxygen-independent does not mean non-oxidative; glycolysis is partial oxidation.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "enzymatic machinery",
+         "plain_meaning": "reactions करवाने वाले enzymes का पूरा काम करने वाला समूह",
+         "everyday_image": "एक काम के अलग हिस्से करने वाले औज़ारों का set"
+        },
+        {
+         "term": "partial oxidation",
+         "plain_meaning": "fuel का कुछ हद तक oxidation होना, पूरा CO₂ तक नहीं",
+         "everyday_image": "ऐसी battery जिसमें कुछ charge इस्तेमाल हुआ हो, पर energy बाकी हो"
+        },
+        {
+         "term": "pyruvic acid",
+         "plain_meaning": "glycolysis के आखिर में बनने वाला 3-carbon molecule",
+         "everyday_image": "छह हिस्सों वाली पट्टी से बने दो तीन-तीन हिस्सों के टुकड़े"
+        },
+        {
+         "term": "glycolysis",
+         "plain_meaning": "glucose को pyruvic acid तक तोड़ने वाला pathway",
+         "everyday_image": "एक बड़े टुकड़े को छोटे हिस्सों में बदलती कई कामों वाली line"
+        }
+       ],
+       "why_chain": [
+        {
+         "step": "Glucose breakdown must be possible even without oxygen.",
+         "basis": "standard"
+        },
+        {
+         "step": "The page identifies retained enzymes for oxygen-independent partial oxidation.",
+         "basis": "book"
+        },
+        {
+         "step": "The route ending in pyruvic acid is named glycolysis.",
+         "basis": "book"
+        }
+       ],
+       "example_or_place": "Follow glucose into glycolysis and stop at pyruvic acid, not at carbon dioxide.",
+       "consequence": "Introduces the common initial glucose-breakdown pathway before later fates of pyruvic acid.",
+       "visual_verb": "Transform glucose to pyruvic acid while leaving oxygen outside the pathway.",
+       "level_extra": "The book's universal wording is its course-level formulation. Distinguish the absence of an O₂ requirement from the absence of oxidation.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "deep",
+      "deep_why": "misconception",
+      "role": "teach"
+     },
+     {
+      "item_id": "i13",
+      "kind": "heading",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0003-b0036"
+      ],
+      "where_on_page": "lower page, blue section heading",
+      "content": "12.2 GLYCOLYSIS",
+      "content_type": "none",
+      "type_note": "",
+      "teachable": false,
+      "teacher_understanding": [],
+      "prerequisites": [],
+      "exam_importance": "low",
+      "exam_note": "Section marker.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [],
+       "why_chain": [],
+       "example_or_place": "",
+       "consequence": "",
+       "visual_verb": "",
+       "level_extra": "",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "heading"
+     },
+     {
+      "item_id": "i14",
+      "kind": "paragraph",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0003-b0037",
+       "p0003-b0038",
+       "p0003-b0039",
+       "p0003-b0040"
+      ],
+      "where_on_page": "first paragraph under 12.2, first four lines",
+      "content": "The term glycolysis has originated from the Greek words, glycos for sugar, and lysis for splitting. The scheme of glycolysis was given by Gustav Embden, Otto Meyerhof, and J. Parnas, and is often referred to as the EMP pathway.",
+      "content_type": "facts_numbers",
+      "type_note": "The EMP name in b0040 is nomenclature and attribution, not a process sequence.",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What do the roots of glycolysis mean, and what is its other name?",
+        "answer": "Glycos means sugar and lysis means splitting. Glycolysis is also called the EMP pathway.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "evidence",
+        "question": "Which names on the page explain the abbreviation EMP?",
+        "answer": "The page credits Gustav Embden, Otto Meyerhof and J. Parnas; their surnames supply E, M and P.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "How do the word roots help recall the process rather than just its spelling?",
+        "answer": "Sugar plus splitting points back to glucose breakdown into smaller products, linking the name to the conversion already defined.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "Glycolysis as glucose breakdown to pyruvic acid"
+      ],
+      "exam_importance": "high",
+      "exam_note": "Recall EMP = Embden–Meyerhof–Parnas and the Greek roots.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "glycos",
+         "plain_meaning": "Greek शब्द जिसका मतलब sugar है",
+         "everyday_image": "चीनी की डिब्बी पर sugar लिखा label"
+        },
+        {
+         "term": "lysis",
+         "plain_meaning": "splitting, यानी हिस्सों में टूटना",
+         "everyday_image": "एक पट्टी को दो हिस्सों में काटना"
+        },
+        {
+         "term": "EMP pathway",
+         "plain_meaning": "glycolysis का दूसरा नाम, तीन scientists के surnames से बना",
+         "everyday_image": "तीन नामों के पहले अक्षरों से बना छोटा नाम"
+        }
+       ],
+       "why_chain": [
+        {
+         "step": "A pathway's name can be difficult to remember in isolation.",
+         "basis": "standard"
+        },
+        {
+         "step": "Sugar and splitting connect glycolysis to its function.",
+         "basis": "book"
+        },
+        {
+         "step": "The credited surnames explain its alternative name EMP.",
+         "basis": "book"
+        }
+       ],
+       "example_or_place": "Write Embden, Meyerhof and Parnas beneath E, M and P beside the glucose-splitting route.",
+       "consequence": "Two names now identify the same pathway rather than two different processes.",
+       "visual_verb": "Split the word into roots and align surnames with initials.",
+       "level_extra": "NEET synonym trap: glycolysis and EMP pathway are not separate pathways.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "teach"
+     },
+     {
+      "item_id": "i15",
+      "kind": "paragraph",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0003-b0040",
+       "p0003-b0041",
+       "p0003-b0042",
+       "p0003-b0043"
+      ],
+      "where_on_page": "lower paragraph, middle",
+      "content": "In anaerobic organisms, it is the only process in respiration. Glycolysis occurs in the cytoplasm of the cell and is present in all living organisms. In this process, glucose undergoes partial oxidation to form two molecules of pyruvic acid.",
+      "content_type": "process",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "how",
+        "question": "How is glucose transformed in glycolysis?",
+        "answer": "Glucose undergoes partial oxidation and forms two molecules of pyruvic acid.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "when",
+        "question": "When can glycolysis operate with respect to oxygen availability?",
+        "answer": "It does not require oxygen, so it can operate whether oxygen is present or absent.",
+        "basis": "outside"
+       },
+       {
+        "depth": 1,
+        "ask": "where",
+        "question": "Where does glycolysis occur, and how widely does the page say it occurs?",
+        "answer": "It occurs in the cytoplasm, and the page describes it as present in all living organisms.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "why",
+        "question": "Why are two molecules of pyruvic acid formed per glucose?",
+        "answer": "Glucose has six carbon atoms and each pyruvic acid molecule has three. Glycolysis divides the six-carbon input into two three-carbon products without releasing carbon dioxide in the pathway.",
+        "basis": "outside"
+       },
+       {
+        "depth": 2,
+        "ask": "what",
+        "question": "How should the line 'the only process in respiration' be understood without extending it too far?",
+        "answer": "It is the book's introductory contrast with the oxygen-dependent stages of aerobic respiration. Anaerobic metabolism can also require later reactions, such as fermentation reactions that regenerate NAD⁺, and is not universally limited to glycolysis alone.",
+        "basis": "outside"
+       },
+       {
+        "depth": 2,
+        "ask": "difference",
+        "question": "Is glycolysis restricted to anaerobic organisms or to mitochondria?",
+        "answer": "No. The page locates it in the cytoplasm and describes its occurrence in all living organisms, not merely anaerobes.",
+        "basis": "book"
+       }
+      ],
+      "prerequisites": [
+       "Cytoplasm versus mitochondria",
+       "Glucose contains six carbon atoms",
+       "Oxygen-independent partial oxidation"
+      ],
+      "exam_importance": "high",
+      "exam_note": "High-yield: cytoplasmic location, oxygen independence, and one glucose giving two pyruvic acid molecules.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "cytoplasm",
+         "plain_meaning": "cell के अंदर का वह हिस्सा जहाँ glycolysis के reactions होते हैं; mitochondria के अंदर नहीं",
+         "everyday_image": "कमरे के भीतर की जगह, किसी अलग अलमारी के अंदर की जगह नहीं"
+        },
+        {
+         "term": "two molecules of pyruvic acid",
+         "plain_meaning": "एक glucose से बनने वाले दो 3-carbon products",
+         "everyday_image": "6 मोतियों की एक लड़ी से 3-3 मोतियों की दो लड़ियाँ"
+        }
+       ],
+       "why_chain": [
+        {
+         "step": "Cells need a glucose-breakdown route that does not depend on oxygen.",
+         "basis": "standard"
+        },
+        {
+         "step": "Glycolysis performs partial oxidation in the cytoplasm.",
+         "basis": "book"
+        },
+        {
+         "step": "Its six-carbon glucose input yields two three-carbon pyruvic acid products.",
+         "basis": "standard"
+        }
+       ],
+       "example_or_place": "Zoom into the cytoplasm of a plant cell, keeping the mitochondrion visibly separate.",
+       "consequence": "The pyruvic acid products retain carbon and chemical energy for subsequent metabolism.",
+       "visual_verb": "Split six carbon markers into two groups of three inside the cytoplasm.",
+       "level_extra": "Trap checks: cytoplasm, not mitochondrial matrix; no oxygen requirement; two pyruvic acid molecules, not one; no CO₂ release within glycolysis.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "deep",
+      "deep_why": "misconception",
+      "role": "teach"
+     },
+     {
+      "item_id": "i16",
+      "kind": "paragraph",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0003-b0043",
+       "p0003-b0044"
+      ],
+      "where_on_page": "bottom, final two lines; sentence continues",
+      "content": "In plants, this glucose is derived from sucrose, which is the end product of photosynthesis, or from storage",
+      "content_type": "process",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What sources of plant glucose are introduced here?",
+        "answer": "The page names sucrose, described as the end product of photosynthesis, and begins to mention a storage source. The sentence stops at 'storage'.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "how",
+        "question": "How can sucrose supply glucose for glycolysis?",
+        "answer": "Sucrose is a disaccharide that can be broken down to glucose and fructose; its breakdown therefore provides sugars that can enter cellular carbohydrate metabolism.",
+        "basis": "outside"
+       },
+       {
+        "depth": 1,
+        "ask": "when",
+        "question": "When does this supply link become relevant?",
+        "answer": "Before glucose enters glycolysis, a plant cell must obtain it from available carbohydrate sources. The line connects photosynthetic carbohydrate production and stored resources to respiratory fuel supply.",
+        "basis": "outside"
+       },
+       {
+        "depth": 2,
+        "ask": "why",
+        "question": "Why is this source statement important in a chapter on respiration?",
+        "answer": "It connects the formation and availability of plant carbohydrates with their subsequent breakdown for energy, rather than treating photosynthesis and respiration as unrelated processes.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "Photosynthesis produces carbohydrates",
+       "Sucrose is a sugar",
+       "Glycolysis uses glucose"
+      ],
+      "exam_importance": "medium",
+      "exam_note": "Know the sucrose-to-respiratory-substrate link; do not treat the unfinished storage phrase as a complete statement.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "sucrose",
+         "plain_meaning": "glucose और fructose से बनी sugar, जो plant में glucose का source बन सकती है",
+         "everyday_image": "घर की साधारण चीनी"
+        },
+        {
+         "term": "storage",
+         "plain_meaning": "बाद में इस्तेमाल करने के लिए रखा carbohydrate का भंडार; यहाँ वाक्य आगे जारी है",
+         "everyday_image": "ज़रूरत के लिए डिब्बे में बचाकर रखा राशन"
+        }
+       ],
+       "why_chain": [
+        {
+         "step": "Glycolysis needs a supply of glucose.",
+         "basis": "standard"
+        },
+        {
+         "step": "The page connects plant glucose supply to sucrose from photosynthesis and begins a storage-source explanation.",
+         "basis": "book"
+        },
+        {
+         "step": "Carbohydrate supply therefore links photosynthesis and reserves with respiratory metabolism.",
+         "basis": "standard"
+        }
+       ],
+       "example_or_place": "Trace carbohydrate supply into the cytoplasm before the glycolytic pathway begins.",
+       "consequence": "The following page must complete the source and preparation of sugars for glycolysis.",
+       "visual_verb": "Feed a sucrose-derived glucose stream toward glycolysis and leave the storage branch open.",
+       "level_extra": "Separate the sugar supplying the pathway from the actual glucose substrate being broken down.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "teach"
+     }
+    ],
+    "boilerplate_block_ids": [
+     "p0003-b0001",
+     "p0003-b0045"
+    ],
+    "text_image_disagreements": []
+   },
+   "code_problems": [],
+   "observed": {
+    "type_check": [
+     {
+      "item_id": "i1",
+      "ai_type": "structure",
+      "code_type": "structure",
+      "strength": "weak",
+      "evidence": [
+       "'located'"
+      ],
+      "status": "agree",
+      "type_note": ""
+     },
+     {
+      "item_id": "i2",
+      "ai_type": "none",
+      "code_type": "facts_numbers",
+      "strength": "weak",
+      "evidence": [
+       "'about'"
+      ],
+      "status": "role",
+      "type_note": "This is an embedded conceptual question, not a numerical fact."
+     },
+     {
+      "item_id": "i3",
+      "ai_type": "structure",
+      "code_type": "cause_effect",
+      "strength": "strong",
+      "evidence": [
+       "pattern 'Thus'"
+      ],
+      "status": "explained",
+      "type_note": "The statement identifies tissue positions, openings and supporting interiors; structure is more specific than the proposed cause-effect type for b0007."
+     },
+     {
+      "item_id": "i4",
+      "ai_type": "cause_effect",
+      "code_type": "cause_effect",
+      "strength": "strong",
+      "evidence": [
+       "pattern 'Thus'"
+      ],
+      "status": "agree",
+      "type_note": ""
+     },
+     {
+      "item_id": "i5",
+      "ai_type": "cause_effect",
+      "code_type": null,
+      "strength": "none",
+      "evidence": [],
+      "status": "code_silent",
+      "type_note": ""
+     },
+     {
+      "item_id": "i6",
+      "ai_type": "facts_numbers",
+      "code_type": null,
+      "strength": "none",
+      "evidence": [],
+      "status": "code_silent",
+      "type_note": ""
+     },
+     {
+      "item_id": "i7",
+      "ai_type": "cause_effect",
+      "code_type": "cause_effect",
+      "strength": "weak",
+      "evidence": [
+       "'if'"
+      ],
+      "status": "agree",
+      "type_note": "The paragraph chiefly explains why stepwise oxidation is needed; it does not enumerate pathway stages, so cause-effect fits b0020 better than process."
+     },
+     {
+      "item_id": "i8",
+      "ai_type": "process",
+      "code_type": "process",
+      "strength": "weak",
+      "evidence": [
+       "'process'"
+      ],
+      "status": "agree",
+      "type_note": ""
+     },
+     {
+      "item_id": "i9",
+      "ai_type": "none",
+      "code_type": "process",
+      "strength": "weak",
+      "evidence": [
+       "'first'"
+      ],
+      "status": "role",
+      "type_note": "This span is an in-text application question rather than a process."
+     },
+     {
+      "item_id": "i10",
+      "ai_type": "facts_numbers",
+      "code_type": "process",
+      "strength": "weak",
+      "evidence": [
+       "'first'"
+      ],
+      "status": "explained",
+      "type_note": "This is a historical inference and a present-day observation, not a sequence of process steps."
+     },
+     {
+      "item_id": "i11",
+      "ai_type": "comparison",
+      "code_type": "comparison",
+      "strength": "weak",
+      "evidence": [
+       "'while'"
+      ],
+      "status": "agree",
+      "type_note": ""
+     },
+     {
+      "item_id": "i12",
+      "ai_type": "definition",
+      "code_type": "definition",
+      "strength": "strong",
+      "evidence": [
+       "pattern 'is called'",
+       "'is called'"
+      ],
+      "status": "agree",
+      "type_note": ""
+     },
+     {
+      "item_id": "i13",
+      "ai_type": "none",
+      "code_type": null,
+      "strength": "none",
+      "evidence": [],
+      "status": "code_silent",
+      "type_note": ""
+     },
+     {
+      "item_id": "i14",
+      "ai_type": "facts_numbers",
+      "code_type": "process",
+      "strength": "weak",
+      "evidence": [
+       "'process'"
+      ],
+      "status": "explained",
+      "type_note": "The EMP name in b0040 is nomenclature and attribution, not a process sequence."
+     },
+     {
+      "item_id": "i15",
+      "ai_type": "process",
+      "code_type": "process",
+      "strength": "weak",
+      "evidence": [
+       "'process'"
+      ],
+      "status": "agree",
+      "type_note": ""
+     },
+     {
+      "item_id": "i16",
+      "ai_type": "process",
+      "code_type": null,
+      "strength": "none",
+      "evidence": [],
+      "status": "code_silent",
+      "type_note": ""
+     }
+    ],
+    "type_summary": {
+     "agree": 7,
+     "code_silent": 4,
+     "explained": 3,
+     "role": 2
+    }
+   },
+   "review": {
+    "route": "codex-checker",
+    "provider": "openai",
+    "model": "gpt-6.1-sol",
+    "via": "codex",
+    "returned_model": "gpt-6.1-sol",
+    "request_hash": "aae89ca8d4cf1d14fdbf28ff0f13e61b14811df967f598b02d439c478e489d18",
+    "cache_hit": false,
+    "attempts": 1,
+    "input_tokens": 21603,
+    "output_tokens": 1334,
+    "cost_usd": 0.0,
+    "value": {
+     "notes": {
+      "about": "The page connects plant gas-exchange anatomy with controlled energy release, then introduces anaerobic adaptations and glycolysis. The reviewed items capture the visible teaching content and explain its principal NEET-level distinctions.",
+      "key_questions": [
+       "Why are diffusion distances short even in bulky plants?",
+       "Why does stepwise glucose oxidation enable ATP synthesis?",
+       "How do facultative and obligate anaerobes differ?",
+       "What are glycolysis's location, products and alternative name?"
+      ],
+      "decisions": [
+       {
+        "decision": "Accept the revised content types.",
+        "reason": "Anatomical arrangements, historical statements and pathway nomenclature are classified by their meaning rather than isolated trigger words."
+       },
+       {
+        "decision": "Accept the coverage and explanatory depth.",
+        "reason": "All substantive printed content, including the equation and unfinished final sentence, is captured with mechanisms, distinctions and exam traps."
+       },
+       {
+        "decision": "Accept the separately labelled scientific qualifications.",
+        "reason": "They preserve the book's statements while distinguishing standard outside explanations from source claims."
+       }
+      ],
+      "uncertain": []
+     },
+     "verdict": "pass",
+     "missing": [],
+     "wrong": [],
+     "shallow": [],
+     "checklist": [
+      {
+       "rule_id": "EV-U01",
+       "met": true,
+       "note": "Needs and concrete prerequisites motivate the anatomy and metabolic explanations."
+      },
+      {
+       "rule_id": "EV-U02",
+       "met": true,
+       "note": "Order follows puzzle-to-structure-to-mechanism, then energy need and pathway introduction."
+      },
+      {
+       "rule_id": "EV-U03",
+       "met": true,
+       "note": "No historical law sequence; attribution and early-life context are appropriately distinguished."
+      },
+      {
+       "rule_id": "EV-U04",
+       "met": true,
+       "note": "Plant, tissue and cell scales are connected; glucose provides the shared metabolic example."
+      },
+      {
+       "rule_id": "EV-U05",
+       "met": true,
+       "note": "Heat loss and oxygen dependence provide explicit limitations motivating subsequent explanations."
+      },
+      {
+       "rule_id": "G-01",
+       "met": true,
+       "note": "Source claims and standard outside explanations are distinguished."
+      },
+      {
+       "rule_id": "G-02",
+       "met": true,
+       "note": "Teacher-level mechanisms and misconception checks extend beyond summary."
+      },
+      {
+       "rule_id": "G-03",
+       "met": true,
+       "note": "Maker notes state scope, decisions, reasons and uncertainties."
+      },
+      {
+       "rule_id": "G-05",
+       "met": true,
+       "note": "No substantive printed teaching is omitted or merged away."
+      },
+      {
+       "rule_id": "G-06",
+       "met": true,
+       "note": "Explanations supply meanings, mechanisms, examples and consequences."
+      },
+      {
+       "rule_id": "G-07",
+       "met": true,
+       "note": "Depth and explicit exam traps suit Class 11 and NEET."
+      },
+      {
+       "rule_id": "S1-01",
+       "met": true,
+       "note": "Visible content, including the highlighted equation, is captured."
+      },
+      {
+       "rule_id": "S1-02",
+       "met": true,
+       "note": "Only running matter and the section marker are non-teaching material."
+      },
+      {
+       "rule_id": "S1-03",
+       "met": true,
+       "note": "No tables appear."
+      },
+      {
+       "rule_id": "S1-04",
+       "met": true,
+       "note": "No anatomical diagram appears; the equation arrow is explained."
+      },
+      {
+       "rule_id": "S1-05",
+       "met": true,
+       "note": "Equation, coefficients, subscripts, symbols and atom balance are correctly explained."
+      },
+      {
+       "rule_id": "S1-06",
+       "met": true,
+       "note": "Questions address why and how, including oxygen-independent oxidation."
+      },
+      {
+       "rule_id": "S1-07",
+       "met": true,
+       "note": "Answer bases are appropriate and outside explanations are standard."
+      },
+      {
+       "rule_id": "S1-08",
+       "met": true,
+       "note": "Content types fit the actual teaching functions; embedded questions are identified separately."
+      },
+      {
+       "rule_id": "S1-09",
+       "met": true,
+       "note": "Prerequisites identify concrete biological and chemical concepts."
+      },
+      {
+       "rule_id": "S1-10",
+       "met": true,
+       "note": "Importance ratings, exam notes and question links are sensible."
+      },
+      {
+       "rule_id": "S1-11",
+       "met": true,
+       "note": "No substantive text-image disagreement is evident."
+      },
+      {
+       "rule_id": "S1-13",
+       "met": true,
+       "note": "Printed wording and names are preserved; no visible typo requires correction."
+      },
+      {
+       "rule_id": "S1-14",
+       "met": true,
+       "note": "Book answers and outside qualifications are separated."
+      },
+      {
+       "rule_id": "S1-15",
+       "met": true,
+       "note": "Teaching items include plain meanings, images, reasoning and consequences; embedded questions receive substantive answers."
+      },
+      {
+       "rule_id": "S1-16",
+       "met": true,
+       "note": "Not applicable: no economics content."
+      },
+      {
+       "rule_id": "S2-11",
+       "met": true,
+       "note": "Deep items give explicit reasons for depth; no topic-video timings are supplied."
+      }
+     ]
+    }
+   },
+   "review_problems": [],
+   "review_minor": [],
+   "passed": true,
+   "finished_at": 1797698188.2925344
+  }
+ ],
+ "avoid_rounds": [
+  1
+ ],
+ "cost_usd": 0.0,
+ "seconds": 345.4,
+ "navin_verdict": null
+}

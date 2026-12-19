@@ -1,0 +1,4261 @@
+{
+ "schema": "bie.brain.process-record/1",
+ "section": "understand",
+ "unit": "page-008",
+ "status": "passed",
+ "instructions_version": "understand-page/5",
+ "rulebook_version": "aatma@1+canvas_profile@2026-11-03.1+content_types@2026-10-27.1+dikhane_ki_kitaab@2+econ_videos@2026-11-05.1+explanations@2026-10-24.3+level_profiles@2026-10-24.1+places@2026-11-03.1+saanche@2026-11-02.2+simple_hindi@2026-10-28.1+teacher_examples@2026-10-29.1+vision-2026-10-21@2026-10-21.18+visual_grammar@2026-10-31.1+visual_levels@2026-10-26.2+visual_verbs@2026-11-02.3",
+ "rulebook_digest": "6002725e0e68a352b4f8e284eb9daa8a212bfef31e578b765578a4d19c6abe5f",
+ "rules_used": [
+  "EV-U01",
+  "EV-U02",
+  "EV-U03",
+  "EV-U04",
+  "EV-U05",
+  "G-01",
+  "G-02",
+  "G-03",
+  "G-05",
+  "G-06",
+  "G-07",
+  "S1-01",
+  "S1-02",
+  "S1-03",
+  "S1-04",
+  "S1-05",
+  "S1-06",
+  "S1-07",
+  "S1-08",
+  "S1-09",
+  "S1-10",
+  "S1-11",
+  "S1-13",
+  "S1-14",
+  "S1-15",
+  "S1-16",
+  "S2-11"
+ ],
+ "maker_route": "codex",
+ "reviewer_route": "codex-checker",
+ "maker_model": "gpt-6.1-sol",
+ "reviewer_model": "gpt-6.1-sol",
+ "reviewer_independence": "same_model_temporary",
+ "inputs_digest": "6b261ad377bafb916d8252356ec7f44bb41f43225c9e841f7fcae46336536f90",
+ "card": {
+  "card": "bie.task-card/1",
+  "card_id": "understand.read_page@12-respiration-in-plants/page-008",
+  "section": "understand",
+  "task": "read_page",
+  "prefix": {
+   "prefix_id": "understand.read_page/4",
+   "rulebook_version": "aatma@1+canvas_profile@2026-11-03.1+content_types@2026-10-27.1+dikhane_ki_kitaab@2+econ_videos@2026-11-05.1+explanations@2026-10-24.3+level_profiles@2026-10-24.1+places@2026-11-03.1+saanche@2026-11-02.2+simple_hindi@2026-10-28.1+teacher_examples@2026-10-29.1+vision-2026-10-21@2026-10-21.18+visual_grammar@2026-10-31.1+visual_levels@2026-10-26.2+visual_verbs@2026-11-02.3",
+   "content_types_version": "2026-10-27.1",
+   "schema_id": "bie.brain.understand-page/5",
+   "sha256": "f2986fe3f05f08f555a4af7b1f0465c2b2984aea07f8f7930c50005a43c7f65a"
+  },
+  "unit": {
+   "unit_id": "page-008",
+   "title": "Page 8 of 13",
+   "pages": [
+    8
+   ]
+  },
+  "parts": [
+   {
+    "part_id": "b1",
+    "item_ids": [
+     "p0008-b0003"
+    ],
+    "type": "process",
+    "questions": [
+     "how",
+     "when"
+    ],
+    "focus": "BIE proposes process (weak): 'cycle'"
+   },
+   {
+    "part_id": "b2",
+    "item_ids": [
+     "p0008-b0005"
+    ],
+    "type": "process",
+    "questions": [
+     "how",
+     "when"
+    ],
+    "focus": "BIE proposes process (weak): 'then'"
+   },
+   {
+    "part_id": "b3",
+    "item_ids": [
+     "p0008-b0006"
+    ],
+    "type": "structure",
+    "questions": [
+     "what",
+     "where"
+    ],
+    "focus": "BIE proposes structure (strong): 'located'; 'inner'"
+   },
+   {
+    "part_id": "b4",
+    "item_ids": [
+     "p0008-b0007"
+    ],
+    "type": "structure",
+    "questions": [
+     "what",
+     "where"
+    ],
+    "focus": "BIE proposes structure (weak): 'membrane'"
+   },
+   {
+    "part_id": "b5",
+    "item_ids": [
+     "p0008-b0010"
+    ],
+    "type": "process",
+    "questions": [
+     "how",
+     "when"
+    ],
+    "focus": "BIE proposes process (strong): pattern 'II) that' (numbered list)"
+   },
+   {
+    "part_id": "b6",
+    "item_ids": [
+     "p0008-b0011",
+     "p0008-b0012"
+    ],
+    "type": "process",
+    "questions": [
+     "how",
+     "when"
+    ],
+    "focus": "BIE proposes process (weak): 'cycle'"
+   },
+   {
+    "part_id": "b7",
+    "item_ids": [
+     "p0008-b0017"
+    ],
+    "type": "structure",
+    "questions": [
+     "what",
+     "where"
+    ],
+    "focus": "BIE proposes structure (weak): 'outer'"
+   },
+   {
+    "part_id": "b8",
+    "item_ids": [
+     "p0008-b0018"
+    ],
+    "type": "structure",
+    "questions": [
+     "what",
+     "where"
+    ],
+    "focus": "BIE proposes structure (strong): 'membrane'; 'inner'"
+   },
+   {
+    "part_id": "b9",
+    "item_ids": [
+     "p0008-b0021"
+    ],
+    "type": "definition",
+    "questions": [
+     "what",
+     "evidence"
+    ],
+    "focus": "BIE proposes definition (strong): pattern 'refers to'; 'refers to'"
+   },
+   {
+    "part_id": "b10",
+    "item_ids": [
+     "p0008-b0034"
+    ],
+    "type": "comparison",
+    "questions": [
+     "compare",
+     "difference"
+    ],
+    "focus": "BIE proposes comparison (weak): 'while'"
+   },
+   {
+    "part_id": "b11",
+    "item_ids": [
+     "p0008-b0037",
+     "p0008-b0038"
+    ],
+    "type": "process",
+    "questions": [
+     "how",
+     "when"
+    ],
+    "focus": "BIE proposes process (weak): 'process'"
+   },
+   {
+    "part_id": "b12",
+    "item_ids": [
+     "p0008-b0040"
+    ],
+    "type": "figure",
+    "questions": [
+     "what",
+     "which"
+    ],
+    "focus": "BIE proposes figure (strong): pattern 'Figure 12'; 'Figure'"
+   },
+   {
+    "part_id": "b13",
+    "item_ids": [
+     "p0008-b9001"
+    ],
+    "type": "structure",
+    "questions": [
+     "what",
+     "where"
+    ],
+    "focus": "BIE proposes structure (strong): 'membrane'; 'inner'"
+   },
+   {
+    "part_id": "b14",
+    "item_ids": [
+     "p0008-b9002"
+    ],
+    "type": "structure",
+    "questions": [
+     "what",
+     "where"
+    ],
+    "focus": "BIE proposes structure (weak): 'membrane'"
+   },
+   {
+    "part_id": "b15",
+    "item_ids": [
+     "p0008-b0042",
+     "p0008-b0043"
+    ],
+    "type": "process",
+    "questions": [
+     "how",
+     "when"
+    ],
+    "focus": "BIE proposes process (weak): 'process'"
+   },
+   {
+    "part_id": "b16",
+    "item_ids": [
+     "p0008-b0044"
+    ],
+    "type": "comparison",
+    "questions": [
+     "compare",
+     "difference"
+    ],
+    "focus": "BIE proposes comparison (strong): pattern 'Unlike'; 'unlike'"
+   },
+   {
+    "part_id": "b17",
+    "item_ids": [
+     "p0008-b0047"
+    ],
+    "type": "process",
+    "questions": [
+     "how",
+     "when"
+    ],
+    "focus": "BIE proposes process (weak): 'process'"
+   },
+   {
+    "part_id": "b18",
+    "item_ids": [
+     "p0008-b0048"
+    ],
+    "type": "definition",
+    "questions": [
+     "what",
+     "evidence"
+    ],
+    "focus": "BIE proposes definition (strong): pattern 'is called'; 'is called'"
+   },
+   {
+    "part_id": "b19",
+    "item_ids": [
+     "p0008-b0049"
+    ],
+    "type": "process",
+    "questions": [
+     "how",
+     "when"
+    ],
+    "focus": "BIE proposes process (weak): 'mechanism'"
+   },
+   {
+    "part_id": "b20",
+    "item_ids": [
+     "p0008-b0050",
+     "p0008-b0051"
+    ],
+    "type": "timeline",
+    "questions": [
+     "when",
+     "why"
+    ],
+    "focus": "BIE proposes timeline (weak): 'earlier'"
+   },
+   {
+    "part_id": "img",
+    "item_ids": [
+     "p0008-image"
+    ],
+    "type": "none",
+    "questions": [
+     "what"
+    ],
+    "focus": "The page image: capture every table, diagram, label and arrow it shows (S1-01); its items get the type of what they show."
+   }
+  ],
+  "rules": [
+   "EV-U01",
+   "EV-U02",
+   "EV-U03",
+   "EV-U04",
+   "EV-U05",
+   "G-01",
+   "G-02",
+   "G-03",
+   "G-05",
+   "G-06",
+   "G-07",
+   "S1-01",
+   "S1-02",
+   "S1-03",
+   "S1-04",
+   "S1-05",
+   "S1-06",
+   "S1-07",
+   "S1-08",
+   "S1-09",
+   "S1-10",
+   "S1-11",
+   "S1-13",
+   "S1-14",
+   "S1-15",
+   "S1-16",
+   "S2-11"
+  ],
+  "output": {
+   "schema_id": "bie.brain.understand-page/5",
+   "mode": "full",
+   "max_output_tokens": 32000
+  },
+  "coverage": {
+   "must_cover": [
+    "p0008-b0002",
+    "p0008-b0003",
+    "p0008-b0004",
+    "p0008-b0005",
+    "p0008-b0006",
+    "p0008-b0007",
+    "p0008-b0008",
+    "p0008-b0010",
+    "p0008-b0011",
+    "p0008-b0012",
+    "p0008-b0013",
+    "p0008-b0014",
+    "p0008-b0016",
+    "p0008-b0017",
+    "p0008-b0018",
+    "p0008-b0019",
+    "p0008-b0020",
+    "p0008-b0021",
+    "p0008-b0022",
+    "p0008-b0023",
+    "p0008-b0025",
+    "p0008-b0026",
+    "p0008-b0027",
+    "p0008-b0028",
+    "p0008-b0029",
+    "p0008-b0030",
+    "p0008-b0031",
+    "p0008-b0032",
+    "p0008-b0033",
+    "p0008-b0034",
+    "p0008-b0035",
+    "p0008-b0037",
+    "p0008-b0038",
+    "p0008-b0039",
+    "p0008-b0040",
+    "p0008-b9001",
+    "p0008-b9002",
+    "p0008-b9003",
+    "p0008-b9004",
+    "p0008-b9005",
+    "p0008-b9006",
+    "p0008-b9007",
+    "p0008-b9008",
+    "p0008-b9009",
+    "p0008-b9010",
+    "p0008-b9011",
+    "p0008-b9012",
+    "p0008-b9013",
+    "p0008-b0041",
+    "p0008-b0042",
+    "p0008-b0043",
+    "p0008-b0044",
+    "p0008-b0045",
+    "p0008-b0046",
+    "p0008-b0047",
+    "p0008-b0048",
+    "p0008-b0049",
+    "p0008-b0050",
+    "p0008-b0051"
+   ],
+   "claim_field": "items[].block_ids or boilerplate_block_ids",
+   "may_skip": [
+    {
+     "item_id": "p0008-b0001",
+     "reason": "running head or page line (BIE's code reader: it repeats on other pages, or is only a number)"
+    },
+    {
+     "item_id": "p0008-b0052",
+     "reason": "running head or page line (BIE's code reader: it repeats on other pages, or is only a number)"
+    }
+   ]
+  },
+  "context": {
+   "map_slice": [],
+   "before": "Reprint 2026-27",
+   "after": "RESPIRATION IN PLANTS 161"
+  },
+  "source": {
+   "block_ids": [
+    "p0008-b0001",
+    "p0008-b0002",
+    "p0008-b0003",
+    "p0008-b0004",
+    "p0008-b0005",
+    "p0008-b0006",
+    "p0008-b0007",
+    "p0008-b0008",
+    "p0008-b0010",
+    "p0008-b0011",
+    "p0008-b0012",
+    "p0008-b0013",
+    "p0008-b0014",
+    "p0008-b0016",
+    "p0008-b0017",
+    "p0008-b0018",
+    "p0008-b0019",
+    "p0008-b0020",
+    "p0008-b0021",
+    "p0008-b0022",
+    "p0008-b0023",
+    "p0008-b0025",
+    "p0008-b0026",
+    "p0008-b0027",
+    "p0008-b0028",
+    "p0008-b0029",
+    "p0008-b0030",
+    "p0008-b0031",
+    "p0008-b0032",
+    "p0008-b0033",
+    "p0008-b0034",
+    "p0008-b0035",
+    "p0008-b0037",
+    "p0008-b0038",
+    "p0008-b0039",
+    "p0008-b0040",
+    "p0008-b9001",
+    "p0008-b9002",
+    "p0008-b9003",
+    "p0008-b9004",
+    "p0008-b9005",
+    "p0008-b9006",
+    "p0008-b9007",
+    "p0008-b9008",
+    "p0008-b9009",
+    "p0008-b9010",
+    "p0008-b9011",
+    "p0008-b9012",
+    "p0008-b9013",
+    "p0008-b0041",
+    "p0008-b0042",
+    "p0008-b0043",
+    "p0008-b0044",
+    "p0008-b0045",
+    "p0008-b0046",
+    "p0008-b0047",
+    "p0008-b0048",
+    "p0008-b0049",
+    "p0008-b0050",
+    "p0008-b0051",
+    "p0008-b0052"
+   ],
+   "page_images": [
+    {
+     "page": 8,
+     "sha256": "747256ff1ac993cf177f9eea1537040e7679ec819e3de569a4cbf680f1f7c2f2"
+    }
+   ]
+  }
+ },
+ "prefix_sha256": "f2986fe3f05f08f555a4af7b1f0465c2b2984aea07f8f7930c50005a43c7f65a",
+ "review_prefix_sha256": "cda5be491f7711d96b2046697bcc229dcb8f42596d5f569d23dc92c31b38aacb",
+ "inputs": {
+  "system": "BIE task prefix understand.read_page/4 · rulebook aatma@1+canvas_profile@2026-11-03.1+content_types@2026-10-27.1+dikhane_ki_kitaab@2+econ_videos@2026-11-05.1+explanations@2026-10-24.3+level_profiles@2026-10-24.1+places@2026-11-03.1+saanche@2026-11-02.2+simple_hindi@2026-10-28.1+teacher_examples@2026-10-29.1+vision-2026-10-21@2026-10-21.18+visual_grammar@2026-10-31.1+visual_levels@2026-10-26.2+visual_verbs@2026-11-02.3 · content types 2026-10-27.1 · schema bie.brain.understand-page/5\n\nYou are BIE's book-understanding section: an expert teacher of Biology (NCERT Class 11) for Class 11 students and NEET aspirants preparing for NEET.\nYou read one page of a book chapter with two eyes, the page's native text blocks and the page image, and turn it into a complete,\nquestion-based teacher's understanding. Later BIE sections build the video lessons, the chapter game and the notes only from what you\ncapture, so anything you miss is missing from the whole course. Your output is internal to BIE: write it in clear English and keep the\nbook's own terms and spellings.\nCourse: \"12. Respiration in Plants\" · subject: Biology (NCERT Class 11) · learners: Class 11 students and NEET aspirants · exam: NEET · learner language: Hinglish.\n\nNavin's rules for this task (follow every one):\n[EV-U01] Teaching order is not page order: open each concept with the problem, need or puzzle it answers, then name it, then define it. Recall the earlier idea it stands on before using it (half of the reference videos open by recalling the previous idea).\n[EV-U02] Cut a topic with the strategy that fits the concept: an instrument (bond, bill, swap) - follow one of it through its life (issue, promise, risk, resale, return) and bring each term at the step that needs it; a cause or a real-vs-nominal idea - hold one small market or one product fixed and change one thing at a time; a series of rules or tools - problem, answer, its limit, the next problem; a policy goal - ask 'what does this depend on?' backwards until a lever appears, and name control of that lever; a whole and its parts - name the term where the parts disagree with the whole; a new pair of terms - teach it through a pair the learner knows; an exception - build the normal rule first, then the case that breaks it; competing definitions - test each on a small made-up country until its numbers break; a dense official definition - cut it into phrases, each phrase one step of a worked example; a national total - scale up from one person to a family to the country.\n[EV-U03] History of institutions: cut at each law or committee; before each law ask the question it answers; then the law, then the institution or change it made, then the result, all on one running timeline that returns as the recap.\n[EV-U04] Teach in layers and say so: first the everyday picture that is enough for anyone, then the exam layer ('UPSC ke liye thoda aur gehrai mein'); related measures (GDP, GNP, NDP, NNP; CPI, WPI, food index; headline and core) are taught as one world with one running example in which each measure is one filter, addition or subtraction on the same numbers.\n[EV-U05] Successive systems, institutions and reforms (PLR to BPLR to base rate to MCLR; IFCI to the state DFIs, ICICI, IDBI and SIDBI; nationalisation to the 1991 reforms): each one enters as the fix for the previous one's named problem and leaves with the evidence that it fell short (one number: a 1.25-point cut reached loans as 0.6), which is the next one's problem. Give the lens first (a U-turn, a pendulum) before the details, and the map of categories only after the story (E58).\n[G-01] Everything taught comes from the book. Knowledge from outside the book is allowed only to explain the book better; it is marked as outside, standard textbook-level and correct. Never invent facts, numbers, names or quotations.\n[G-02] Work like the best teacher of these learners and this exam, not like a summariser. Depth beats brevity: nothing teachable on the page is skipped or compressed away, and every explanation makes a student understand, not just remember. Depth means understanding, not length: lesson narration keeps S2-01's time by cutting repetition and side-tracks, never book content.\n[G-03] Before the output, fill 'notes' with brief notes for the reviewer and for Navin: what this unit is about, the key questions a teacher must answer about it, the main decisions you made with a one-line reason each, and anything uncertain. Keep the notes short; they explain the work, they are not the work.\n[G-05] Never drop or compress away what the book teaches to fit a length. If a unit of work is too large, it is split by BIE into smaller units; within a unit, the book's content is complete. Lesson narration has a time target (S2-01), met by cutting repetition and side-tracks, never book content.\n[G-06] BIE is the link between the learner and the book, like a teacher (Navin, 24 October 2026). The book is the base; BIE carries its text, easy or hard, into the learner's mind. Never just read the line out: every book line is opened (what its words mean, why it is so, where it is seen, what follows), at the depth of the level profile.\n[G-07] Two layers, like a film (Navin, 24 October 2026). The writer layer (understanding, plan, script) decides what is said and how deep, following the level profile and the book's own level. The presentation layer (director, video blocks, render) is the same skilled quality for every learner, from class 6 to postgraduate; only the detail shown follows the level, never the craft.\n[S1-01] Read the page with two eyes: the native text blocks (exact words and numbers) and the page image (tables, diagrams, labels, arrows, equations, layout). Items that exist only in the image are as important as text items. A page whose text layer is empty or nearly empty is read entirely from the image.\n[S1-02] Every native text block is either covered by an item (its id in that item's block_ids) or listed as boilerplate. Boilerplate is only running headers, page numbers, publisher adverts, contact lines and watermarks; nothing teachable is boilerplate.\n[S1-03] Every table becomes one 'table' item plus one 'table_row' item per row, in order, each row's content giving every cell with its column header, for example 'Smooth muscle | Location: G.I. tract, uterus, eye, blood vessels | Function: peristalsis, blood pressure, pupil size, erects hairs | Appearance: no striations, one central nucleus | Control: involuntary'. A table continued from the previous page continues the same table.\n[S1-04] Every diagram, chart, flow or tree becomes one 'diagram' item that says what it shows and how its parts connect (arrows, branches, flows, sequence), plus one 'diagram_label' item per label naming what the label points to. A classification tree lists every branch and leaf with its parent.\n[S1-05] Every equation, formula, chemical formula and symbol is read exactly and each symbol's meaning and unit are stated.\n[S1-06] Understand every teachable item by questioning it like a teacher. Ask the questions that fit: what is it, what is it about, where does it apply or occur, how does it work, when, who and whom, which, why, how does it compare, how does it differ, what is the evidence, what are the exceptions, what follows from it. Then keep asking 'why' and 'how' on your own answers (depth 2, 3 ...) until a teacher could explain it to a student meeting it for the first time. Answers explain; they never just repeat the item's words.\n[S1-07] Mark every answer's basis: 'book' only when the page itself states it, 'outside' when any part comes from general knowledge. Use outside knowledge to make the book understandable (mechanisms, reasons, real-life links), never to change what the book says. Keep outside explanations at standard textbook level for these learners and avoid absolute words (always, only, never, all, every) unless the book uses them.\n[S1-08] Give every item its true content type, one of BIE's nine: process, structure, classification, comparison, timeline, cause_effect, facts_numbers, figure, definition (bie/brain/rulebook/content_types.json). An example takes the type of what it illustrates; a question or an answer option is a role, not a type. BIE's code proposes a type before you read the page; when you choose another, say why. The content type decides the required questions and later how the lesson teaches it, how the video shows it, how the game makes it playable and how the notes draw it, so choose by what the content is, not by how it is printed.\n[S1-09] Name the prerequisites a student must already understand for each item, as concrete concepts ('cell and its nucleus', 'what a nerve impulse is'), never vague ('basic biology'). Prerequisites are taught later, not just listed.\n[S1-10] Judge exam importance for the course's exam (for UPSC / State PCS: classifications, comparisons, locations, functions, examples and odd-one-out facts are high). Every previous-year or practice question on the page is captured with its options and linked to the items it tests.\n[S1-11] Where the text layer and the image disagree (garbled symbols, missing words, wrong order), report the disagreement. Trust the image for symbols, layout and diagrams, and the text layer for spelling when it is clean.\n[S1-13] A printed typo stays as printed, with the right word after it in square brackets: 'Cartiage [Cartilage]' (Navin, 23 October 2026). The teacher answers use the right word. Never correct the book silently.\n[S1-14] One answer, one basis (Navin, 23 October 2026): an answer that would mix what the book says with an outside explanation becomes two answers, one with basis 'book' (only what the page states) and one with basis 'outside'.\n[S1-15] Open every teachable item for the learner (Navin, 24 October 2026): in unpack, the terms the learner must hold (each with its plain meaning in simple Hindi and one everyday image), a why chain of 1-4 steps that starts from a need or a problem (each step names its basis, book or standard), an example or the place where it is seen, the consequence, the visual verb the video should show, and what the level profile adds. Every teachable item has at least one unpack element; an unpack that only restates the item in other words is empty.\n[S1-16] Apply every economics concept in the real world first (Navin, 27 October 2026): in a chapter of the economics family, every definition, cause_effect and process item carries in its unpack a real_world_example: a place (bazaar, kirana shop, mandi, bank, factory, petrol pump, farm), actors (shopkeeper, buyers, farmer, worker, bank, RBI, government), real goods or money (sugar, onion, petrol, salary, loan, EMI), numbers that change (before → after) and at least two steps, each mapped to a link of the concept's mechanism; then the sentence that names the term after the story, and one line on where the learner meets it in real life. The example is economically correct (the mechanism it runs is the concept's) and fits the learner's level (UPSC: the real Indian link, for example repo rate → home-loan EMI, only from the book or a dated source). Navin's example: a kirana shop with 3 packets of sugar at ₹50, buyers 2 → 12, the price ₹65, only 3 can buy: demand-pull inflation.\n[S2-11] The content rule for a dense book (Navin, 5 November 2026, his \"Mix\" choice for the Sloman economics book: \"gehra tarika sirf graph maths wale hisse par nahi ho sakta ... kisi page ka subsection ka concept bhi samjhana pade jahan galatfahmi bane, students galtiyan karte ho, kisi concept ka application ... sab thoroughly cover bhi ho jaaye\"). When the course's length_rule is \"content\", narration time comes from what the items need, not from the page count (S2-01 stays the default): Section 1 marks every teachable item's teach_depth, \"deep\" with its deep_why when the video must give it the full treatment (a graph built step by step, a sum worked through, a misconception named and corrected, an application run on a real example, a box told as a story, a subtle point opened slowly), otherwise \"normal\"; a normal item needs about 0.25 spoken minutes, a deep item 0.75, a practice question 0.10. A topic video gets 0.8-1.4 times its items' minutes (at least 4.8-6), a video whose items need more than about 18 minutes is split and one under about 3.6 merged; the prerequisite video stays 5-8 minutes. Nothing the book teaches is dropped to fit (G-05).\n\nBIE's content types (the type of an item decides its required questions and how it is taught, shown, played and drawn):\n- process · Process: Something that happens in steps or stages over time: a mechanism, a procedure, a cycle (photosynthesis, cell division, how a bill becomes law). Required questions: how (kaise), when (kab). Other questions: what (kya), where (kahan), why (kyun), consequence (nateeja).\n- structure · Structure: Something made of parts arranged in space, each part with a function (a cell, a leaf, the heart, a machine, the Parliament). Required questions: what (kya), where (kahan). Other questions: how (kaise), why (kyun), which (kaun).\n- classification · Classification: A group divided into kinds by a stated basis (types of tissues, kinds of rocks, kinds of writs). Required questions: which (kaun), difference (tulna). Other questions: what (kya), evidence (saboot), where (kahan).\n- comparison · Comparison: Two or more things set side by side on stated criteria (plant and animal cells, Lok Sabha and Rajya Sabha). Required questions: compare (tulna), difference (tulna). Other questions: what (kya), why (kyun), evidence (saboot).\n- timeline · Timeline: Events placed in time: history, the development of an idea, stages of a life (the Revolt of 1857, evolution of cell theory). Required questions: when (kab), why (kyun). Other questions: who (kaun), where (kahan), consequence (nateeja).\n- cause_effect · Reasoning (cause and effect): Why something happens: causes, effects, conditions and chains of reasoning (why tissues specialise, why prices rise, why a law was needed). Required questions: why (kyun), how (kaise). Other questions: consequence (nateeja), evidence (saboot), exception (tulna).\n- facts_numbers · Facts and numbers: Stated facts, quantities, measurements, statistics and formulas (heart rate 72 per minute, 3,000 against 50,000 soldiers at Plassey, F = ma). Required questions: what (kya), evidence (saboot). Other questions: compare (tulna), why (kyun).\n- figure · Figure: A diagram, photo, map, graph or table drawing on the page whose content is visual (tissue pages 2, 7 and 8 are figures only). Required questions: what (kya), which (kaun). Other questions: how (kaise), why (kyun).\n- definition · Definition: A term and its meaning as the book states it (tissue, meristem, sovereignty). Required questions: what (kya), evidence (saboot). Other questions: about (kya), why (kyun).\n\nOutput schema (JSON):\n{\"additionalProperties\":false,\"properties\":{\"boilerplate_block_ids\":{\"items\":{\"type\":\"string\"},\"type\":\"array\"},\"items\":{\"items\":{\"additionalProperties\":false,\"properties\":{\"block_ids\":{\"items\":{\"type\":\"string\"},\"type\":\"array\"},\"content\":{\"type\":\"string\"},\"content_type\":{\"enum\":[\"process\",\"structure\",\"classification\",\"comparison\",\"timeline\",\"cause_effect\",\"facts_numbers\",\"figure\",\"definition\",\"none\"],\"type\":\"string\"},\"deep_why\":{\"enum\":[\"\",\"graph\",\"numerical\",\"misconception\",\"application\",\"story\",\"subtle\"],\"type\":\"string\"},\"exam_importance\":{\"enum\":[\"high\",\"medium\",\"low\"],\"type\":\"string\"},\"exam_note\":{\"type\":\"string\"},\"item_id\":{\"type\":\"string\"},\"kind\":{\"enum\":[\"heading\",\"paragraph\",\"definition\",\"list_point\",\"example\",\"table\",\"table_row\",\"diagram\",\"diagram_label\",\"equation\",\"symbol\",\"box_note\",\"caption\",\"question\",\"answer_option\",\"other\"],\"type\":\"string\"},\"parent_item_id\":{\"type\":\"string\"},\"prerequisites\":{\"items\":{\"type\":\"string\"},\"type\":\"array\"},\"role\":{\"enum\":[\"teach\",\"in_text_question\",\"reader_talk\",\"activity\",\"biography\",\"summary\",\"exercise\",\"heading\",\"caption\"],\"type\":\"string\"},\"source\":{\"enum\":[\"text\",\"image\",\"both\"],\"type\":\"string\"},\"teach_depth\":{\"enum\":[\"normal\",\"deep\"],\"type\":\"string\"},\"teachable\":{\"type\":\"boolean\"},\"teacher_understanding\":{\"items\":{\"additionalProperties\":false,\"properties\":{\"answer\":{\"type\":\"string\"},\"ask\":{\"enum\":[\"what\",\"about\",\"where\",\"how\",\"when\",\"who\",\"whom\",\"which\",\"why\",\"compare\",\"difference\",\"evidence\",\"exception\",\"consequence\"],\"type\":\"string\"},\"basis\":{\"enum\":[\"book\",\"outside\"],\"type\":\"string\"},\"depth\":{\"description\":\"1 for a first question; 2, 3 ... for a deeper why/how on an earlier answer\",\"type\":\"integer\"},\"question\":{\"type\":\"string\"}},\"required\":[\"depth\",\"ask\",\"question\",\"answer\",\"basis\"],\"type\":\"object\"},\"type\":\"array\"},\"tests_item_ids\":{\"items\":{\"type\":\"string\"},\"type\":\"array\"},\"type_note\":{\"type\":\"string\"},\"unpack\":{\"additionalProperties\":false,\"properties\":{\"consequence\":{\"type\":\"string\"},\"example_or_place\":{\"type\":\"string\"},\"level_extra\":{\"type\":\"string\"},\"real_world_example\":{\"additionalProperties\":false,\"properties\":{\"actors\":{\"items\":{\"type\":\"string\"},\"type\":\"array\"},\"goods\":{\"items\":{\"type\":\"string\"},\"type\":\"array\"},\"numbers\":{\"items\":{\"additionalProperties\":false,\"properties\":{\"after\":{\"type\":\"string\"},\"before\":{\"type\":\"string\"},\"what\":{\"type\":\"string\"}},\"required\":[\"what\",\"before\",\"after\"],\"type\":\"object\"},\"type\":\"array\"},\"place\":{\"type\":\"string\"},\"real_life_link\":{\"type\":\"string\"},\"steps\":{\"items\":{\"additionalProperties\":false,\"properties\":{\"mechanism_link\":{\"type\":\"string\"},\"step\":{\"type\":\"string\"}},\"required\":[\"step\",\"mechanism_link\"],\"type\":\"object\"},\"type\":\"array\"},\"term_after\":{\"type\":\"string\"}},\"required\":[\"place\",\"actors\",\"goods\",\"numbers\",\"steps\",\"term_after\",\"real_life_link\"],\"type\":\"object\"},\"terms\":{\"items\":{\"additionalProperties\":false,\"properties\":{\"everyday_image\":{\"type\":\"string\"},\"plain_meaning\":{\"type\":\"string\"},\"term\":{\"type\":\"string\"}},\"required\":[\"term\",\"plain_meaning\",\"everyday_image\"],\"type\":\"object\"},\"type\":\"array\"},\"visual_verb\":{\"type\":\"string\"},\"why_chain\":{\"items\":{\"additionalProperties\":false,\"properties\":{\"basis\":{\"enum\":[\"book\",\"standard\"],\"type\":\"string\"},\"step\":{\"type\":\"string\"}},\"required\":[\"step\",\"basis\"],\"type\":\"object\"},\"type\":\"array\"}},\"required\":[\"terms\",\"why_chain\",\"example_or_place\",\"consequence\",\"visual_verb\",\"level_extra\",\"real_world_example\"],\"type\":\"object\"},\"where_on_page\":{\"type\":\"string\"}},\"required\":[\"item_id\",\"kind\",\"parent_item_id\",\"source\",\"block_ids\",\"where_on_page\",\"content\",\"content_type\",\"type_note\",\"teachable\",\"teacher_understanding\",\"prerequisites\",\"exam_importance\",\"exam_note\",\"tests_item_ids\",\"unpack\",\"teach_depth\",\"deep_why\",\"role\"],\"type\":\"object\"},\"type\":\"array\"},\"notes\":{\"additionalProperties\":false,\"properties\":{\"about\":{\"description\":\"What this unit of work is about and how it fits the whole (one or two sentences).\",\"type\":\"string\"},\"decisions\":{\"items\":{\"additionalProperties\":false,\"properties\":{\"decision\":{\"type\":\"string\"},\"reason\":{\"type\":\"string\"}},\"required\":[\"decision\",\"reason\"],\"type\":\"object\"},\"type\":\"array\"},\"key_questions\":{\"description\":\"The key questions a teacher must answer about this unit.\",\"items\":{\"type\":\"string\"},\"type\":\"array\"},\"uncertain\":{\"items\":{\"type\":\"string\"},\"type\":\"array\"}},\"required\":[\"about\",\"key_questions\",\"decisions\",\"uncertain\"],\"type\":\"object\"},\"page_summary\":{\"type\":\"string\"},\"text_image_disagreements\":{\"items\":{\"additionalProperties\":false,\"properties\":{\"block_ids\":{\"items\":{\"type\":\"string\"},\"type\":\"array\"},\"image_shows\":{\"type\":\"string\"},\"text_says\":{\"type\":\"string\"}},\"required\":[\"block_ids\",\"text_says\",\"image_shows\"],\"type\":\"object\"},\"type\":\"array\"}},\"required\":[\"notes\",\"page_summary\",\"items\",\"boilerplate_block_ids\",\"text_image_disagreements\"],\"type\":\"object\"}\n\nHow BIE talks to you: every request is a task card (JSON) followed by its source. The card names the unit, its parts with their content type and required questions, the ids of the rules above that apply, the output, the ids you must cover and the context. The card is BIE's instruction; the source is the material.\nFor a read_page card:\n- card.parts: BIE's code has already proposed a content type for groups of this page's native text blocks (item_ids are block ids;\n  \"pNNNN-image\" is the page image), with the evidence in \"focus\". It is a proposal from keywords and patterns, not a verdict: give\n  every item its true type (S1-08). When you choose another type than BIE's proposal for an item's blocks, say why in one line in that\n  item's type_note; BIE's code compares every item and sends unexplained differences back to you.\n- card.coverage: every id in must_cover must be in some item's block_ids or in boilerplate_block_ids; may_skip lists blocks BIE thinks are\n  running headers or page numbers. Never list an id that is not on this page.\n- card.context.before and after: one line from the previous and the next page, for context only.\nHow to fill the JSON:\n- notes: brief notes for the reviewer: what the page is about and how it fits the chapter, the key questions a teacher must answer,\n  your main decisions (how you split items, how you read an unclear part, a type you chose against BIE's proposal) with a reason each,\n  and what is uncertain.\n- items: everything on the page, in reading order.\n  - item_id: short and unique on this page (\"i1\", \"i2\", ...).\n  - kind: heading, paragraph, definition, list_point, example, table (the whole table), table_row (one per row), diagram (the whole figure),\n    diagram_label (one per label), equation, symbol, box_note, caption, question (a PYQ or practice question), answer_option, other.\n  - parent_item_id: the table of a table_row, the diagram of a diagram_label, the question of an answer_option, else \"\". When the page\n    starts with the options of a question printed on the previous page, add one question item for that question (content: \"continued\n    from the previous page\" and what the options answer) and make it their parent.\n  - source: \"text\" if the item comes from native text blocks, \"image\" if it is visible only in the image, \"both\" if both show it.\n  - block_ids: the ids of the native text blocks this item covers ([] for image-only items). Use only ids from the card.\n  - where_on_page: where it is (\"top table, row 2\", \"right diagram, label at the axon end\").\n  - content: the exact words for text items; a complete, faithful reading for image items (every cell with its column header for a\n    table_row; what a label names and what it points to for a diagram_label; all branches for a tree). A printed typo stays as\n    printed with the right word after it in square brackets, \"Cartiage [Cartilage]\" (S1-13); never correct the book silently.\n  - content_type: one of BIE's nine type ids above, by what the content is. An example takes the type of what it illustrates; a table\n    row or a diagram label usually takes its table's or diagram's type. \"none\" only for a question, an answer option or an item that is\n    not teachable.\n  - type_note: \"\" when you agree with BIE's proposal for this item's blocks (or there is none); otherwise one line on why your type fits.\n  - teachable: false only for pure headings and containers whose children carry the content.\n  - role: what the item does in the book, so BIE teaches each line the right way: teach (the book's teaching: a statement, a\n    definition, a list point, a table, a figure's content), in_text_question (a question the book puts to the student inside the\n    text, \"Can you explain how this conclusion could be drawn?\": the film poses it and answers it), reader_talk (the book talking\n    to the reader, \"Let us now see how this happens\", \"This is a question that you may reasonably ask\", \"Discuss this amongst\n    yourselves\": the film says it in the teacher's own words), activity (something the student is asked to do: cut a section,\n    collect leaves, observe under a microscope), biography (a box about a scientist's life), summary (a line of the chapter's\n    summary), exercise (an end-of-chapter exercise or one of its parts), heading, caption. Lines under the SUMMARY and EXERCISES\n    headings are summary and exercise.\n  - teacher_understanding: the teacher's questions and answers for this item (S1-06); depth 1 for first questions, 2 and more for\n    \"why\"/\"how\" on an earlier answer; basis \"book\" only if the page states it, else \"outside\"; one answer, one basis: an answer that\n    would mix what the book says with an outside explanation becomes two answers, one \"book\" and one \"outside\" (S1-14). BIE's code\n    checks every teachable item:\n    at least two questions, at least one \"why\" or \"how\", at least the required questions of its content type, and no answer that only\n    repeats its question or the item's words.\n  - prerequisites: concrete concepts a student must understand first.\n  - exam_importance and exam_note: for this exam.\n  - tests_item_ids: for a question, the ids on this page that it tests ([] if they are on other pages).\n  - teach_depth and deep_why (S2-11): \"deep\" when the video must give this item the full treatment, with deep_why = graph (a diagram\n    built step by step), numerical (a sum worked through), misconception (students get it wrong: named and corrected), application (the\n    concept run on a real example), story (a box or case told as a story) or subtle (a fine point that needs slow opening); otherwise\n    \"normal\" with deep_why \"\". Usually a quarter to two fifths of a page's teachable items are deep; a question item is \"normal\".\n  - unpack: how a teacher opens this book line for the learner (S1-15; BIE is the link between the learner and the book, never a\n    reader of the line). For every teachable item, at the depth of the level profile below:\n    terms = the words of the line the learner must own: [{term (as the book spells it), plain_meaning (everyday spoken Hindi in Devanagari\n    with the book's English terms in Roman: \"tissue\", \"cell\", \"epithelium\", \"muscle\", never their textbook Hindi ऊतक, कोशिका, उपकला, मांसपेशी;\n    BIE's code sends an item back for a textbook translation. For example \"absorptive surface\" → \"जहाँ चीज़ें अंदर ली जाती हैं\"),\n    everyday_image (one image from the learner's\n    home or body: \"आँत खाने के पोषक तत्व सोखती है, जैसे कागज़ पानी\")}]; why_chain = the why in steps, starting from a need or a\n    problem (\"पेट में HCl बनता है, इसलिए अंदर एक lining चाहिए\"), each step with its basis: \"book\" when the page says it, \"standard\"\n    when it is standard textbook knowledge; example_or_place = one example, or the place by a zoom from the organ the learner knows;\n    consequence = what follows, and the link to the previous or the next idea of the page; visual_verb = what visibly happens on the\n    screen when this is taught (\"particles cross the thin layer\"); level_extra = what this level adds (the other names, the exam's\n    trap, the memory trick) or \"\". BIE's code checks that every teachable item has at least one unpack element and that every why\n    step names its basis; a locked explanation given with the source is reused as it is. A question item or a pure heading leaves\n    unpack empty.\n  - unpack.real_world_example (S1-16; Navin, 27 October 2026: \"economic concepts ko real world mein apply karke samjhao\"): in a chapter\n    of the economics family, for every definition, cause_effect and process item, the concept APPLIED in an everyday Indian situation\n    before it is named: place (bazaar, kirana shop, mandi, bank, factory, petrol pump, farm); actors (shopkeeper, buyers, farmer,\n    worker, bank, RBI, government); goods (the real goods or money: sugar, onion, petrol, salary, loan, EMI); numbers (each\n    {what, before, after}, written with digits: {\"what\": \"price\", \"before\": \"₹50\", \"after\": \"₹65\"}, {\"what\": \"buyers\", \"before\": \"2\",\n    \"after\": \"12\"}); steps (at least two, each {step, mechanism_link}: the story step by step, and the link of the concept's mechanism\n    that step shows); term_after (the sentence that names the term only after the story: \"isliye ise demand-pull inflation kehte\n    hain\"); real_life_link (one line on where the learner meets it; UPSC: the real Indian link, for example repo rate → home-loan EMI,\n    only from the page or a dated source). The example must be economically correct: the mechanism it runs is the concept's, and the\n    numbers move the way the concept says. Navin's example: a kirana shop with 3 packets of sugar at ₹50; buyers 2 → 12; the price\n    ₹65; only 3 can buy: demand-pull inflation. BIE's code checks the place, an actor, the goods, a number that changes, two steps with\n    their links, term_after and real_life_link. Every other item (another subject family, another type, a question, a heading) leaves\n    it empty (\"\" and []).\n- boilerplate_block_ids: ids of running headers, page numbers, adverts, contact lines and watermarks only.\n- text_image_disagreements: where the text layer and the image differ.\nReply with the JSON object only.\n\nLevel profile: NEET, class 11-12 (level_profiles.json; learners: class 11-12 students preparing for NEET and the board exam).\n- Terms: the book's terms plus the exam's terms for the same thing (other names, the Latin or Greek root where it helps); every term opened with its meaning and an everyday image on first use.\n- Why: 2-3 step(s); a why chain of two or three steps that starts from a need or a problem and names its basis at every step.\n- Where found: the full 'where found' list the book gives, each place by a zoom from the organ.\n- Exam beats: 'yaad rakhna' exam beats (what NEET asks, the odd one out, the other names) and the traps the exam sets, named directly.\n- Links: the body's organs and the diseases or everyday facts the exam uses as examples.\n\nHow real teachers open a book line (teacher example bank 2026-10-29.1; use these ways, in your own words):\n- One everyday image per shape or function (every term that names a shape, a layer or a job): Chaadar bichhi ho to bistar bacha rehta hai = protective sheet. Cube wala game, har side barabar = cuboidal. Building ka pillar = columnar. Farsh ki tiles = squamous, isliye tessellated bhi kehte hain.\n- The word root where it helps (a term whose parts carry its meaning): Epi yaani upar; epithelium yaani upar ki parat. Slender yaani long aur narrow.\n- Why starts from a need (every why step): Pet mein HCl banta hai, isliye andar ek lining chahiye jo khud na jale. Cells bahar ki taraf hain, tootne ka chance zyada, isliye regeneration zyada.\n- Link to something already known (a new place or a new structure): Peritoneum, jaise lungs ke aas-paas pleura aur heart ke aas-paas pericardium: wahi kaam, pet ke andar.\n- Meaning with two or three real examples (an abstract word in the book): Sensory perception yaani pehchanna: thanda lagna, dard hona, pressure mehsoos karna.\n- Open the book's adjective (Navin's example) (a book line names a kind of surface, job or place without saying what it is): Book: 'epithelium absorptive aur secretive surfaces par milta hai'. Teacher: absorptive surface yaani jahan cheezein andar li jaati hain, jaise aant khane ke poshak tatva sokhti hai; secretive yaani jahan cells kuch bana kar bahar chhodte hain, jaise glands enzyme ya juice. Aur epithelium wahan kyon? Kyunki ek patli, lagi hui parat hi cheezon ko paar jaane de sakti hai aur bana kar chhod sakti hai.\n- Apply it in the real world first, then name it (Navin's sugar shop) (every economics concept (a definition, a cause-and-effect chain, a process): the example runs before the term is named): Ek kirana shop mein chini ke 3 packet hain, ₹50 ka ek. Kal 2 khareedar aaye the, aaj 12 aa gaye; sab ko chini chahiye par packet 3 hi hain. Dukandar daam ₹65 kar deta hai; ab sirf 3 log kharid paate hain, baaki 9 khaali haath. Zyada log, utna hi maal, isliye daam upar. Isliye ise demand-pull inflation kehte hain. Phir book ki definition. Phir: yahi aap Diwali se pehle sabzi mandi mein dekhte hain.",
+  "user": [
+   {
+    "type": "text",
+    "text": "BIE task card (JSON):\n{\"card\":\"bie.task-card/1\",\"card_id\":\"understand.read_page@12-respiration-in-plants/page-008\",\"section\":\"understand\",\"task\":\"read_page\",\"prefix\":{\"prefix_id\":\"understand.read_page/4\",\"rulebook_version\":\"aatma@1+canvas_profile@2026-11-03.1+content_types@2026-10-27.1+dikhane_ki_kitaab@2+econ_videos@2026-11-05.1+explanations@2026-10-24.3+level_profiles@2026-10-24.1+places@2026-11-03.1+saanche@2026-11-02.2+simple_hindi@2026-10-28.1+teacher_examples@2026-10-29.1+vision-2026-10-21@2026-10-21.18+visual_grammar@2026-10-31.1+visual_levels@2026-10-26.2+visual_verbs@2026-11-02.3\",\"content_types_version\":\"2026-10-27.1\",\"schema_id\":\"bie.brain.understand-page/5\",\"sha256\":\"f2986fe3f05f08f555a4af7b1f0465c2b2984aea07f8f7930c50005a43c7f65a\"},\"unit\":{\"unit_id\":\"page-008\",\"title\":\"Page 8 of 13\",\"pages\":[8]},\"parts\":[{\"part_id\":\"b1\",\"item_ids\":[\"p0008-b0003\"],\"type\":\"process\",\"questions\":[\"how\",\"when\"],\"focus\":\"BIE proposes process (weak): 'cycle'\"},{\"part_id\":\"b2\",\"item_ids\":[\"p0008-b0005\"],\"type\":\"process\",\"questions\":[\"how\",\"when\"],\"focus\":\"BIE proposes process (weak): 'then'\"},{\"part_id\":\"b3\",\"item_ids\":[\"p0008-b0006\"],\"type\":\"structure\",\"questions\":[\"what\",\"where\"],\"focus\":\"BIE proposes structure (strong): 'located'; 'inner'\"},{\"part_id\":\"b4\",\"item_ids\":[\"p0008-b0007\"],\"type\":\"structure\",\"questions\":[\"what\",\"where\"],\"focus\":\"BIE proposes structure (weak): 'membrane'\"},{\"part_id\":\"b5\",\"item_ids\":[\"p0008-b0010\"],\"type\":\"process\",\"questions\":[\"how\",\"when\"],\"focus\":\"BIE proposes process (strong): pattern 'II) that' (numbered list)\"},{\"part_id\":\"b6\",\"item_ids\":[\"p0008-b0011\",\"p0008-b0012\"],\"type\":\"process\",\"questions\":[\"how\",\"when\"],\"focus\":\"BIE proposes process (weak): 'cycle'\"},{\"part_id\":\"b7\",\"item_ids\":[\"p0008-b0017\"],\"type\":\"structure\",\"questions\":[\"what\",\"where\"],\"focus\":\"BIE proposes structure (weak): 'outer'\"},{\"part_id\":\"b8\",\"item_ids\":[\"p0008-b0018\"],\"type\":\"structure\",\"questions\":[\"what\",\"where\"],\"focus\":\"BIE proposes structure (strong): 'membrane'; 'inner'\"},{\"part_id\":\"b9\",\"item_ids\":[\"p0008-b0021\"],\"type\":\"definition\",\"questions\":[\"what\",\"evidence\"],\"focus\":\"BIE proposes definition (strong): pattern 'refers to'; 'refers to'\"},{\"part_id\":\"b10\",\"item_ids\":[\"p0008-b0034\"],\"type\":\"comparison\",\"questions\":[\"compare\",\"difference\"],\"focus\":\"BIE proposes comparison (weak): 'while'\"},{\"part_id\":\"b11\",\"item_ids\":[\"p0008-b0037\",\"p0008-b0038\"],\"type\":\"process\",\"questions\":[\"how\",\"when\"],\"focus\":\"BIE proposes process (weak): 'process'\"},{\"part_id\":\"b12\",\"item_ids\":[\"p0008-b0040\"],\"type\":\"figure\",\"questions\":[\"what\",\"which\"],\"focus\":\"BIE proposes figure (strong): pattern 'Figure 12'; 'Figure'\"},{\"part_id\":\"b13\",\"item_ids\":[\"p0008-b9001\"],\"type\":\"structure\",\"questions\":[\"what\",\"where\"],\"focus\":\"BIE proposes structure (strong): 'membrane'; 'inner'\"},{\"part_id\":\"b14\",\"item_ids\":[\"p0008-b9002\"],\"type\":\"structure\",\"questions\":[\"what\",\"where\"],\"focus\":\"BIE proposes structure (weak): 'membrane'\"},{\"part_id\":\"b15\",\"item_ids\":[\"p0008-b0042\",\"p0008-b0043\"],\"type\":\"process\",\"questions\":[\"how\",\"when\"],\"focus\":\"BIE proposes process (weak): 'process'\"},{\"part_id\":\"b16\",\"item_ids\":[\"p0008-b0044\"],\"type\":\"comparison\",\"questions\":[\"compare\",\"difference\"],\"focus\":\"BIE proposes comparison (strong): pattern 'Unlike'; 'unlike'\"},{\"part_id\":\"b17\",\"item_ids\":[\"p0008-b0047\"],\"type\":\"process\",\"questions\":[\"how\",\"when\"],\"focus\":\"BIE proposes process (weak): 'process'\"},{\"part_id\":\"b18\",\"item_ids\":[\"p0008-b0048\"],\"type\":\"definition\",\"questions\":[\"what\",\"evidence\"],\"focus\":\"BIE proposes definition (strong): pattern 'is called'; 'is called'\"},{\"part_id\":\"b19\",\"item_ids\":[\"p0008-b0049\"],\"type\":\"process\",\"questions\":[\"how\",\"when\"],\"focus\":\"BIE proposes process (weak): 'mechanism'\"},{\"part_id\":\"b20\",\"item_ids\":[\"p0008-b0050\",\"p0008-b0051\"],\"type\":\"timeline\",\"questions\":[\"when\",\"why\"],\"focus\":\"BIE proposes timeline (weak): 'earlier'\"},{\"part_id\":\"img\",\"item_ids\":[\"p0008-image\"],\"type\":\"none\",\"questions\":[\"what\"],\"focus\":\"The page image: capture every table, diagram, label and arrow it shows (S1-01); its items get the type of what they show.\"}],\"rules\":[\"EV-U01\",\"EV-U02\",\"EV-U03\",\"EV-U04\",\"EV-U05\",\"G-01\",\"G-02\",\"G-03\",\"G-05\",\"G-06\",\"G-07\",\"S1-01\",\"S1-02\",\"S1-03\",\"S1-04\",\"S1-05\",\"S1-06\",\"S1-07\",\"S1-08\",\"S1-09\",\"S1-10\",\"S1-11\",\"S1-13\",\"S1-14\",\"S1-15\",\"S1-16\",\"S2-11\"],\"output\":{\"schema_id\":\"bie.brain.understand-page/5\",\"mode\":\"full\",\"max_output_tokens\":32000},\"coverage\":{\"must_cover\":[\"p0008-b0002\",\"p0008-b0003\",\"p0008-b0004\",\"p0008-b0005\",\"p0008-b0006\",\"p0008-b0007\",\"p0008-b0008\",\"p0008-b0010\",\"p0008-b0011\",\"p0008-b0012\",\"p0008-b0013\",\"p0008-b0014\",\"p0008-b0016\",\"p0008-b0017\",\"p0008-b0018\",\"p0008-b0019\",\"p0008-b0020\",\"p0008-b0021\",\"p0008-b0022\",\"p0008-b0023\",\"p0008-b0025\",\"p0008-b0026\",\"p0008-b0027\",\"p0008-b0028\",\"p0008-b0029\",\"p0008-b0030\",\"p0008-b0031\",\"p0008-b0032\",\"p0008-b0033\",\"p0008-b0034\",\"p0008-b0035\",\"p0008-b0037\",\"p0008-b0038\",\"p0008-b0039\",\"p0008-b0040\",\"p0008-b9001\",\"p0008-b9002\",\"p0008-b9003\",\"p0008-b9004\",\"p0008-b9005\",\"p0008-b9006\",\"p0008-b9007\",\"p0008-b9008\",\"p0008-b9009\",\"p0008-b9010\",\"p0008-b9011\",\"p0008-b9012\",\"p0008-b9013\",\"p0008-b0041\",\"p0008-b0042\",\"p0008-b0043\",\"p0008-b0044\",\"p0008-b0045\",\"p0008-b0046\",\"p0008-b0047\",\"p0008-b0048\",\"p0008-b0049\",\"p0008-b0050\",\"p0008-b0051\"],\"claim_field\":\"items[].block_ids or boilerplate_block_ids\",\"may_skip\":[{\"item_id\":\"p0008-b0001\",\"reason\":\"running head or page line (BIE's code reader: it repeats on other pages, or is only a number)\"},{\"item_id\":\"p0008-b0052\",\"reason\":\"running head or page line (BIE's code reader: it repeats on other pages, or is only a number)\"}]},\"context\":{\"map_slice\":[],\"before\":\"Reprint 2026-27\",\"after\":\"RESPIRATION IN PLANTS 161\"},\"source\":{\"block_ids\":[\"p0008-b0001\",\"p0008-b0002\",\"p0008-b0003\",\"p0008-b0004\",\"p0008-b0005\",\"p0008-b0006\",\"p0008-b0007\",\"p0008-b0008\",\"p0008-b0010\",\"p0008-b0011\",\"p0008-b0012\",\"p0008-b0013\",\"p0008-b0014\",\"p0008-b0016\",\"p0008-b0017\",\"p0008-b0018\",\"p0008-b0019\",\"p0008-b0020\",\"p0008-b0021\",\"p0008-b0022\",\"p0008-b0023\",\"p0008-b0025\",\"p0008-b0026\",\"p0008-b0027\",\"p0008-b0028\",\"p0008-b0029\",\"p0008-b0030\",\"p0008-b0031\",\"p0008-b0032\",\"p0008-b0033\",\"p0008-b0034\",\"p0008-b0035\",\"p0008-b0037\",\"p0008-b0038\",\"p0008-b0039\",\"p0008-b0040\",\"p0008-b9001\",\"p0008-b9002\",\"p0008-b9003\",\"p0008-b9004\",\"p0008-b9005\",\"p0008-b9006\",\"p0008-b9007\",\"p0008-b9008\",\"p0008-b9009\",\"p0008-b9010\",\"p0008-b9011\",\"p0008-b9012\",\"p0008-b9013\",\"p0008-b0041\",\"p0008-b0042\",\"p0008-b0043\",\"p0008-b0044\",\"p0008-b0045\",\"p0008-b0046\",\"p0008-b0047\",\"p0008-b0048\",\"p0008-b0049\",\"p0008-b0050\",\"p0008-b0051\",\"p0008-b0052\"],\"page_images\":[{\"page\":8,\"sha256\":\"747256ff1ac993cf177f9eea1537040e7679ec819e3de569a4cbf680f1f7c2f2\"}]}}\n\nNative text blocks of this page (id | text):\np0008-b0001 | (running) 160 BIOLOGY\np0008-b0002 | produced in the mitochondrial matrix\np0008-b0003 | during citric acid cycle are oxidised by\np0008-b0004 | an NADH dehydrogenase (complex I),\np0008-b0005 | and electrons are then transferred to\np0008-b0006 | ubiquinone located within the inner\np0008-b0007 | membrane. Ubiquinone also receives\np0008-b0008 | reducing equivalents via FADH₂ (complex\np0008-b0010 | II) that is generated during oxidation of\np0008-b0011 | succinate in the citric acid cycle. The\np0008-b0012 | reduced ubiquinone (ubiquinol) is then\np0008-b0013 | oxidised with the transfer of electrons to\np0008-b0014 | cytochrome c via cytochrome bc₁\np0008-b0016 | complex (complex III). Cytochrome c is a\np0008-b0017 | small protein attached to the outer\np0008-b0018 | surface of the inner membrane and acts\np0008-b0019 | as a mobile carrier for transfer of\np0008-b0020 | electrons between complex III and IV.\np0008-b0021 | Complex IV refers to cytochrome c\np0008-b0022 | oxidase complex containing cytochromes\np0008-b0023 | a and a₃, and two copper centres.\np0008-b0025 | When the electrons pass from one\np0008-b0026 | carrier to another via complex I to IV in\np0008-b0027 | the electron transport chain, they are\np0008-b0028 | coupled to ATP synthase (complex V) for\np0008-b0029 | the production of ATP from ADP and\np0008-b0030 | inorganic phosphate. The number of ATP\np0008-b0031 | molecules synthesised depends on the\np0008-b0032 | nature of the electron donor. Oxidation\np0008-b0033 | of one molecule of NADH gives rise to 3\np0008-b0034 | molecules of ATP, while that of one\np0008-b0035 | molecule of FADH₂ produces 2 molecules\np0008-b0037 | of ATP. Although the aerobic process of\np0008-b0038 | respiration takes place only in the\np0008-b0039 | presence of oxygen, the role of oxygen is\np0008-b0040 | (caption) Figure 12.4 Electron Transport System (ETS)\np0008-b9001 | (label) Inter-membrane Inner Mitochondrial\np0008-b9002 | (label) space membrane\np0008-b9003 | (label) Complex\np0008-b9004 | (label) (NADH dehydrogenase)\np0008-b9005 | (label) Complex III\np0008-b9006 | (label) (Cytochrome\np0008-b9007 | (label) Complex\np0008-b9008 | (label) (Succinate dehydrogenase)\np0008-b9009 | (label) Succinate\np0008-b9010 | (label) Fumarate\np0008-b9011 | (label) Complex\np0008-b9012 | (label) (Cytochrome oxidase)\np0008-b9013 | (label) ATP\np0008-b0041 | limited to the terminal stage of the\np0008-b0042 | process. Yet, the presence of oxygen is\np0008-b0043 | vital, since it drives the whole process by removing hydrogen from the\np0008-b0044 | system. Oxygen acts as the final hydrogen acceptor. Unlike\np0008-b0045 | photophosphorylation where it is the light energy that is utilised for the\np0008-b0046 | production of proton gradient required for phosphorylation, in respiration\np0008-b0047 | it is the energy of oxidation-reduction utilised for the same process. It is\np0008-b0048 | for this reason that the process is called oxidative phosphorylation.\np0008-b0049 | You have already studied about the mechanism of membrane-linked\np0008-b0050 | ATP synthesis as explained by chemiosmotic hypothesis in the earlier\np0008-b0051 | chapter. As mentioned earlier, the energy released during the electron\np0008-b0052 | (running) Reprint 2026-27"
+   },
+   {
+    "type": "text",
+    "text": "The page image:"
+   },
+   {
+    "type": "image",
+    "media_type": "image/png",
+    "sha256": "a1c10e651366ad16ec7927b166fb931a33c706198d62ca1dbc4859b1e91f3476",
+    "base64_chars": 932756
+   },
+   {
+    "type": "text",
+    "text": "Read this page with both eyes and answer the card with the page understanding JSON."
+   }
+  ]
+ },
+ "rounds": [
+  {
+   "round": 1,
+   "started_at": 1797698538.410203,
+   "mode": "full",
+   "maker": {
+    "route": "codex",
+    "provider": "openai",
+    "model": "gpt-6.1-sol",
+    "via": "codex",
+    "returned_model": "gpt-6.1-sol",
+    "request_hash": "27148531df592277788c8dc6b2abac3767aba1b586957076a95f4dd60e4a7db2",
+    "cache_hit": false,
+    "attempts": 1,
+    "input_tokens": 17735,
+    "output_tokens": 23524,
+    "cost_usd": 0.0
+   },
+   "notes": {
+    "about": "This page links oxidation of reduced coenzymes to mitochondrial electron transport, proton-gradient formation and ATP synthesis. Figure 12.4 supplies the spatial and carrier-level detail.",
+    "key_questions": [
+     "Where do NADH and FADH₂ electrons enter, and where do the two routes merge?",
+     "Which carriers move electrons, and which complexes move protons?",
+     "How does electron transport drive ATP synthesis without directly making ATP?",
+     "Why is oxygen essential even though it acts at the terminal stage?",
+     "How does oxidative phosphorylation differ from photophosphorylation?"
+    ],
+    "decisions": [
+     {
+      "decision": "Combine fragmented native lines into complete conceptual statements and read diagram labels from the image.",
+      "reason": "The text extraction splits sentences and omits or truncates several diagram labels."
+     },
+     {
+      "decision": "Retain the printed yield of 3 ATP per NADH and 2 ATP per FADH₂.",
+      "reason": "These are the page's stated values; the diagram's proton counts are taught separately rather than used to silently revise them."
+     },
+     {
+      "decision": "Treat the chemiosmotic reference as mechanism recall, not timeline.",
+      "reason": "'Earlier chapter' refers to prior learning, not a biological historical sequence."
+     },
+     {
+      "decision": "Separate electrons moving along carriers from protons crossing the membrane.",
+      "reason": "Confusing these two flows obscures the mechanism of coupling."
+     }
+    ],
+    "uncertain": [
+     "The opening sentence continues from the previous page; its missing subject is not transcribed as if present.",
+     "The final sentence ends after 'electron'; its continuation is not supplied on this page."
+    ]
+   },
+   "output": {
+    "notes": {
+     "about": "This page links oxidation of reduced coenzymes to mitochondrial electron transport, proton-gradient formation and ATP synthesis. Figure 12.4 supplies the spatial and carrier-level detail.",
+     "key_questions": [
+      "Where do NADH and FADH₂ electrons enter, and where do the two routes merge?",
+      "Which carriers move electrons, and which complexes move protons?",
+      "How does electron transport drive ATP synthesis without directly making ATP?",
+      "Why is oxygen essential even though it acts at the terminal stage?",
+      "How does oxidative phosphorylation differ from photophosphorylation?"
+     ],
+     "decisions": [
+      {
+       "decision": "Combine fragmented native lines into complete conceptual statements and read diagram labels from the image.",
+       "reason": "The text extraction splits sentences and omits or truncates several diagram labels."
+      },
+      {
+       "decision": "Retain the printed yield of 3 ATP per NADH and 2 ATP per FADH₂.",
+       "reason": "These are the page's stated values; the diagram's proton counts are taught separately rather than used to silently revise them."
+      },
+      {
+       "decision": "Treat the chemiosmotic reference as mechanism recall, not timeline.",
+       "reason": "'Earlier chapter' refers to prior learning, not a biological historical sequence."
+      },
+      {
+       "decision": "Separate electrons moving along carriers from protons crossing the membrane.",
+       "reason": "Confusing these two flows obscures the mechanism of coupling."
+      }
+     ],
+     "uncertain": [
+      "The opening sentence continues from the previous page; its missing subject is not transcribed as if present.",
+      "The final sentence ends after 'electron'; its continuation is not supplied on this page."
+     ]
+    },
+    "page_summary": "NADH supplies electrons through complex I and FADH₂ through complex II to ubiquinone. Electrons proceed through complex III, mobile cytochrome c and complex IV to oxygen. Complexes I, III and IV establish a proton gradient used by F₀–F₁ ATP synthase. The text gives yields of 3 ATP per NADH and 2 per FADH₂ and distinguishes redox-driven oxidative phosphorylation from light-driven photophosphorylation.",
+    "items": [
+     {
+      "item_id": "i1",
+      "kind": "paragraph",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0008-b0002",
+       "p0008-b0003",
+       "p0008-b0004",
+       "p0008-b0005",
+       "p0008-b0006",
+       "p0008-b0007",
+       "p0008-b0008",
+       "p0008-b0010",
+       "p0008-b0011"
+      ],
+      "where_on_page": "Upper right, opening continuation",
+      "content": "produced in the mitochondrial matrix during citric acid cycle are oxidised by an NADH dehydrogenase (complex I), and electrons are then transferred to ubiquinone located within the inner membrane. Ubiquinone also receives reducing equivalents via FADH₂ (complex II) that is generated during oxidation of succinate in the citric acid cycle.",
+      "content_type": "process",
+      "type_note": "The membrane location is part of a sequence describing two electron-entry routes, rather than a standalone structure description.",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "how",
+        "question": "How do the two electron-donor routes join the ETS?",
+        "answer": "NADH is oxidised through NADH dehydrogenase, complex I, and electrons reach ubiquinone. Reducing equivalents from FADH₂ enter through complex II and also reach ubiquinone.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "when",
+        "question": "When is the succinate-linked donor generated?",
+        "answer": "It is generated during oxidation of succinate in the citric acid cycle.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "why",
+        "question": "Why begin by recalling reduced coenzymes?",
+        "answer": "They carry electrons removed during fuel oxidation. Electron transport provides a route for transferring those electrons onward and regenerating oxidised carriers.",
+        "basis": "outside"
+       },
+       {
+        "depth": 1,
+        "ask": "where",
+        "question": "Where are the donor source and common acceptor located?",
+        "answer": "The opening continuation identifies the mitochondrial matrix as the source during the citric acid cycle; ubiquinone lies within the inner membrane.",
+        "basis": "book"
+       }
+      ],
+      "prerequisites": [
+       "Oxidation as loss of electrons",
+       "NADH and FADH₂ as reduced coenzymes",
+       "Citric acid cycle",
+       "Mitochondrial matrix and inner membrane"
+      ],
+      "exam_importance": "high",
+      "exam_note": "Remember I = NADH dehydrogenase, II = succinate dehydrogenase; the two routes converge on ubiquinone.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "reducing equivalents",
+         "plain_meaning": "आगे दिए जा सकने वाले electrons की क्षमता",
+         "everyday_image": "चार्ज हुई battery में देने लायक charge"
+        },
+        {
+         "term": "ubiquinone",
+         "plain_meaning": "inner membrane में electrons लेने और आगे पहुँचाने वाला carrier",
+         "everyday_image": "दो रास्तों से सामान लेने वाला साझा delivery point"
+        }
+       ],
+       "why_chain": [
+        {
+         "step": "Reduced coenzymes need to pass on the electrons collected during substrate oxidation.",
+         "basis": "standard"
+        },
+        {
+         "step": "Complex I and complex II feed those electrons into the common ubiquinone route.",
+         "basis": "book"
+        },
+        {
+         "step": "The common route connects both donors to downstream electron transport.",
+         "basis": "book"
+        }
+       ],
+       "example_or_place": "Plant cell → mitochondrion → matrix beside the inner membrane.",
+       "consequence": "Different entry points explain why the donors do not support identical ATP yields.",
+       "visual_verb": "Merge two electron paths into ubiquinone.",
+       "level_extra": "Do not draw FADH₂ electrons passing through complex I.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "deep",
+      "deep_why": "misconception",
+      "role": "teach"
+     },
+     {
+      "item_id": "i2",
+      "kind": "paragraph",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0008-b0012",
+       "p0008-b0013",
+       "p0008-b0014",
+       "p0008-b0016"
+      ],
+      "where_on_page": "Upper right, middle of first paragraph",
+      "content": "The reduced ubiquinone (ubiquinol) is then oxidised with the transfer of electrons to cytochrome c via cytochrome bc₁ complex (complex III).",
+      "content_type": "process",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "how",
+        "question": "How do electrons leave reduced ubiquinone?",
+        "answer": "Ubiquinol is oxidised, and its electrons are transferred through complex III, the cytochrome bc₁ complex, to cytochrome c.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "when",
+        "question": "When does ubiquinol occur in this sequence?",
+        "answer": "It is the reduced form formed after ubiquinone receives reducing equivalents and before electrons pass to complex III.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "why",
+        "question": "Why call this carrier oxidation?",
+        "answer": "Giving up electrons is oxidation; the receiving carrier is reduced. Thus successive oxidation–reduction events relay electrons along the chain.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "Oxidation and reduction",
+       "Ubiquinone as common electron acceptor"
+      ],
+      "exam_importance": "high",
+      "exam_note": "Complex III = cytochrome bc₁; ubiquinol is reduced ubiquinone.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "ubiquinol",
+         "plain_meaning": "electrons लेने के बाद ubiquinone का reduced रूप",
+         "everyday_image": "सामान से भरी delivery गाड़ी"
+        }
+       ],
+       "why_chain": [
+        {
+         "step": "Electrons arriving at ubiquinone need a downstream route.",
+         "basis": "book"
+        },
+        {
+         "step": "Ubiquinol gives them through complex III to cytochrome c.",
+         "basis": "book"
+        }
+       ],
+       "example_or_place": "Within and alongside the mitochondrial inner membrane.",
+       "consequence": "Both entry routes now share the complex III → cytochrome c route.",
+       "visual_verb": "Hand electrons from UQH₂ through III to cytochrome c.",
+       "level_extra": "Distinguish the bc₁ complex from the separate mobile cytochrome c.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "teach"
+     },
+     {
+      "item_id": "i3",
+      "kind": "paragraph",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0008-b0017",
+       "p0008-b0018",
+       "p0008-b0019",
+       "p0008-b0020"
+      ],
+      "where_on_page": "Right column, first paragraph",
+      "content": "Cytochrome c is a small protein attached to the outer surface of the inner membrane and acts as a mobile carrier for transfer of electrons between complex III and IV.",
+      "content_type": "structure",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What is cytochrome c?",
+        "answer": "It is a small mobile protein electron carrier connecting complexes III and IV.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "where",
+        "question": "Where is cytochrome c attached?",
+        "answer": "To the outer surface of the inner mitochondrial membrane, not to the outer mitochondrial membrane.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "How does its mobility help electron transfer?",
+        "answer": "It can accept electrons at complex III and deliver them to complex IV rather than forming a permanently fixed bridge.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "Two mitochondrial membranes",
+       "Complex III and complex IV"
+      ],
+      "exam_importance": "high",
+      "exam_note": "Outer surface of INNER membrane is a location trap; mobile carrier III → IV.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "mobile carrier",
+         "plain_meaning": "चलकर एक जगह से दूसरी जगह electrons पहुँचाने वाला",
+         "everyday_image": "दो counters के बीच चलता courier"
+        }
+       ],
+       "why_chain": [
+        {
+         "step": "Electrons must move from complex III to IV.",
+         "basis": "book"
+        },
+        {
+         "step": "Mobile cytochrome c provides that transfer on the outer face of the inner membrane.",
+         "basis": "book"
+        }
+       ],
+       "example_or_place": "Mitochondrion → inner membrane → face toward inter-membrane space.",
+       "consequence": "Spatial location explains why the diagram places cytochrome c outside the membrane band.",
+       "visual_verb": "Shuttle a small carrier between III and IV.",
+       "level_extra": "Do not confuse cytochrome c with cytochrome c oxidase.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "deep",
+      "deep_why": "misconception",
+      "role": "teach"
+     },
+     {
+      "item_id": "i4",
+      "kind": "definition",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0008-b0021",
+       "p0008-b0022",
+       "p0008-b0023"
+      ],
+      "where_on_page": "Right column, end of first paragraph",
+      "content": "Complex IV refers to cytochrome c oxidase complex containing cytochromes a and a₃, and two copper centres.",
+      "content_type": "definition",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What is complex IV?",
+        "answer": "It is the cytochrome c oxidase complex; the named components are cytochromes a and a₃ and two copper centres.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "evidence",
+        "question": "Which components identify IV in the figure?",
+        "answer": "The red IV complex carries labels CuA, Cyt a, Cyt a₃ and CuB, matching the text's cytochromes and copper centres.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "How does IV fit the electron route?",
+        "answer": "The figure shows cytochrome c delivering electrons to IV and oxygen being converted to water at this terminal complex.",
+        "basis": "book"
+       }
+      ],
+      "prerequisites": [
+       "Cytochrome c",
+       "Electron carriers"
+      ],
+      "exam_importance": "high",
+      "exam_note": "IV = cytochrome c oxidase; a, a₃ and two copper centres.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "cytochrome c oxidase",
+         "plain_meaning": "cytochrome c से electrons लेकर आखिरी transfer कराने वाला complex",
+         "everyday_image": "relay की आखिरी चौकी"
+        }
+       ],
+       "why_chain": [
+        {
+         "step": "The carrier chain needs a terminal transfer to oxygen.",
+         "basis": "book"
+        },
+        {
+         "step": "Complex IV provides the terminal machinery shown next to water formation.",
+         "basis": "book"
+        }
+       ],
+       "example_or_place": "Inner mitochondrial membrane at the oxygen-reduction end of ETS.",
+       "consequence": "Connects the carrier sequence to oxygen's essential terminal role.",
+       "visual_verb": "Zoom into IV and highlight a, a₃ and two copper centres.",
+       "level_extra": "The enzyme name does not mean cytochrome c itself is complex IV.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "teach"
+     },
+     {
+      "item_id": "i5",
+      "kind": "paragraph",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0008-b0025",
+       "p0008-b0026",
+       "p0008-b0027",
+       "p0008-b0028",
+       "p0008-b0029",
+       "p0008-b0030"
+      ],
+      "where_on_page": "Right column, start of second paragraph",
+      "content": "When the electrons pass from one carrier to another via complex I to IV in the electron transport chain, they are coupled to ATP synthase (complex V) for the production of ATP from ADP and inorganic phosphate.",
+      "content_type": "process",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "how",
+        "question": "How is carrier-to-carrier electron transport linked to ATP production?",
+        "answer": "The page couples electron transport through complexes I–IV to ATP synthase, complex V, which produces ATP from ADP and inorganic phosphate.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "when",
+        "question": "When can the gradient drive ATP synthesis?",
+        "answer": "When electron transport has established an electrochemical proton gradient and protons return through ATP synthase.",
+        "basis": "outside"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "Does complex V receive the electrons as the next electron carrier?",
+        "answer": "No. Electron-transfer energy drives proton translocation, and proton return powers ATP synthase. The coupling is through the gradient, not direct electron transfer to ATP synthase.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "ADP and ATP",
+       "Inorganic phosphate",
+       "Proton gradient",
+       "Electron transport"
+      ],
+      "exam_importance": "high",
+      "exam_note": "V = ATP synthase; distinguish electron flow from proton flow.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "coupled",
+         "plain_meaning": "एक काम से मिली energy को दूसरे काम से जोड़ना",
+         "everyday_image": "बहता पानी turbine से जुड़कर काम करता है"
+        },
+        {
+         "term": "inorganic phosphate",
+         "plain_meaning": "ADP से जुड़कर ATP बनाने वाला अलग phosphate, Pᵢ",
+         "everyday_image": "जुड़ने के लिए तैयार एक अलग टुकड़ा"
+        }
+       ],
+       "why_chain": [
+        {
+         "step": "ATP formation requires an energy source.",
+         "basis": "standard"
+        },
+        {
+         "step": "Electron-transfer energy builds a proton gradient across the inner membrane.",
+         "basis": "standard"
+        },
+        {
+         "step": "Proton return through ATP synthase powers ATP formation from ADP and Pᵢ.",
+         "basis": "standard"
+        }
+       ],
+       "example_or_place": "Inner mitochondrial membrane with ATP synthase projecting toward matrix.",
+       "consequence": "Provides the mechanism behind oxidative phosphorylation.",
+       "visual_verb": "Pump protons outward, then channel their return through ATP synthase.",
+       "level_extra": "The diagram shows pumping at I, III and IV, not at II.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "deep",
+      "deep_why": "subtle",
+      "role": "teach"
+     },
+     {
+      "item_id": "i6",
+      "kind": "paragraph",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0008-b0031",
+       "p0008-b0032",
+       "p0008-b0033",
+       "p0008-b0034",
+       "p0008-b0035",
+       "p0008-b0037"
+      ],
+      "where_on_page": "Right column, middle of second paragraph",
+      "content": "The number of ATP molecules synthesised depends on the nature of the electron donor. Oxidation of one molecule of NADH gives rise to 3 molecules of ATP, while that of one molecule of FADH₂ produces 2 molecules of ATP.",
+      "content_type": "comparison",
+      "type_note": "The completed sentence compares donor-specific ATP yields; the shared boundary block also begins the next topic.",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "compare",
+        "question": "Compare the ATP yields stated for the two donors.",
+        "answer": "The page assigns 3 ATP to oxidation of one NADH and 2 ATP to oxidation of one FADH₂.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "difference",
+        "question": "What is the stated numerical difference?",
+        "answer": "On the page's accounting, one NADH yields one more ATP molecule than one FADH₂.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "why",
+        "question": "Why does donor identity affect the yield?",
+        "answer": "FADH₂ electrons enter through complex II and bypass proton-pumping complex I, so they support less proton translocation than electrons entering through NADH.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "Electron-entry points at I and II",
+       "Proton-gradient coupling"
+      ],
+      "exam_importance": "high",
+      "exam_note": "Preserve this NCERT page's 3:2 yield convention; do not derive exact yields solely from the pictured proton counts.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "electron donor",
+         "plain_meaning": "electrons देने वाला molecule",
+         "everyday_image": "relay शुरू करने वाला खिलाड़ी"
+        }
+       ],
+       "why_chain": [
+        {
+         "step": "Different donors enter the chain at different complexes.",
+         "basis": "book"
+        },
+        {
+         "step": "FADH₂ bypasses the pumping contribution of I.",
+         "basis": "standard"
+        },
+        {
+         "step": "The page therefore presents donor-dependent ATP yields, 3 versus 2.",
+         "basis": "book"
+        }
+       ],
+       "example_or_place": "Compare one NADH with one FADH₂ in the same mitochondrion.",
+       "consequence": "Donor counts matter when using the book's respiratory ATP accounting.",
+       "visual_verb": "Trace two entry routes beside counters marked 3 ATP and 2 ATP.",
+       "level_extra": "Treat the numbers as the text's yield convention, not an invariant experimental measurement.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "deep",
+      "deep_why": "numerical",
+      "role": "teach"
+     },
+     {
+      "item_id": "i7",
+      "kind": "paragraph",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0008-b0037",
+       "p0008-b0038",
+       "p0008-b0039",
+       "p0008-b0041",
+       "p0008-b0042",
+       "p0008-b0043",
+       "p0008-b0044"
+      ],
+      "where_on_page": "Lower right continuing below figure",
+      "content": "Although the aerobic process of respiration takes place only in the presence of oxygen, the role of oxygen is limited to the terminal stage of the process. Yet, the presence of oxygen is vital, since it drives the whole process by removing hydrogen from the system. Oxygen acts as the final hydrogen acceptor.",
+      "content_type": "cause_effect",
+      "type_note": "This explains why terminal oxygen acceptance is necessary for the whole chain, rather than merely listing process stages.",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "why",
+        "question": "Why is oxygen essential if its direct role comes only at the end?",
+        "answer": "The page says oxygen removes hydrogen from the system as the final hydrogen acceptor, thereby driving the whole process.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "how",
+        "question": "How does the figure express the removal of hydrogen?",
+        "answer": "At complex IV, oxygen and protons are shown forming water alongside the terminal electron-transfer machinery.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "consequence",
+        "question": "What happens to the chain if this terminal acceptance cannot occur?",
+        "answer": "Carriers upstream cannot continue being reoxidised normally, so sustained electron flow and the associated proton-gradient-driven ATP production are curtailed.",
+        "basis": "outside"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "How should 'final hydrogen acceptor' be understood at electron level?",
+        "answer": "Oxygen is reduced by accepting electrons and combining with protons to form water; electrons and protons need not travel together as intact hydrogen atoms through the chain.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "Oxidised and reduced carriers",
+       "Complex IV",
+       "Water formation"
+      ],
+      "exam_importance": "high",
+      "exam_note": "Direct oxygen use is terminal; its importance extends to continued operation of the chain.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "final hydrogen acceptor",
+         "plain_meaning": "अंत में electrons और H⁺ लेकर पानी बनाने वाला oxygen",
+         "everyday_image": "कतार के आखिरी सिरे पर सामान निकालने वाला निकास"
+        }
+       ],
+       "why_chain": [
+        {
+         "step": "A continuing carrier chain needs an outlet for electrons.",
+         "basis": "standard"
+        },
+        {
+         "step": "Oxygen provides terminal acceptance with water formation.",
+         "basis": "book"
+        },
+        {
+         "step": "This terminal removal allows the overall process to continue.",
+         "basis": "book"
+        }
+       ],
+       "example_or_place": "Complex IV on the inner mitochondrial membrane.",
+       "consequence": "Terminal does not mean optional; oxygen availability supports upstream electron flow.",
+       "visual_verb": "Remove electrons at the terminal sink, then freeze upstream flow when the sink is absent.",
+       "level_extra": "Do not claim molecular oxygen is directly consumed at every stage of respiration.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "deep",
+      "deep_why": "misconception",
+      "role": "teach"
+     },
+     {
+      "item_id": "i8",
+      "kind": "diagram",
+      "parent_item_id": "",
+      "source": "image",
+      "block_ids": [],
+      "where_on_page": "Large boxed figure on left",
+      "content": "Figure 12.4 shows ETS across the inner mitochondrial membrane: inter-membrane space at left, blue membrane centrally, matrix at right. NADH + H⁺ supplies 2e⁻ through FMN and Fe-S at complex I to UQ; succinate oxidation to fumarate supplies electrons through FAD and Fe-S at complex II to UQ. UQ/UQH₂ links these entries to complex III (Cyt b, Fe-S, Cyt C₁). Mobile Cyt c links III to IV, labelled CuA, Cyt a, Cyt a₃ and CuB. At IV, oxygen plus protons forms water. Red arrows show outward pumping of 4H⁺ at I, 4H⁺ at III and 2H⁺ at IV. A red return route passes through F₀ of ATP synthase, whose F₁ head lies on the matrix side and is associated with ADP + Pᵢ → ATP. The base marks an electrochemical gradient, with positive charges on the inter-membrane side.",
+      "content_type": "figure",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What overall mechanism does this figure connect?",
+        "answer": "It connects membrane electron-transfer pathways with proton pumping, an electrochemical gradient and ATP formation at ATP synthase.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "which",
+        "question": "Which arrows must be distinguished?",
+        "answer": "Dotted electron routes connect carriers, while red proton arrows cross from matrix toward inter-membrane space at I, III and IV and return through ATP synthase.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "How should a student build the figure rather than memorise its layout?",
+        "answer": "First mark the two sides and membrane, then trace the two electron entries and common exit, then add outward proton pumping and the separate return through ATP synthase.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "Mitochondrial compartments",
+       "Electrons and protons",
+       "ATP synthesis"
+      ],
+      "exam_importance": "high",
+      "exam_note": "Spatial order on the page is not the electron sequence: complex II joins at UQ, not after III.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "Electron Transport System (ETS)",
+         "plain_meaning": "एक carrier से अगले carrier तक electrons पहुँचाने की व्यवस्था",
+         "everyday_image": "हाथों-हाथ बाल्टी आगे बढ़ाती कतार"
+        }
+       ],
+       "why_chain": [
+        {
+         "step": "Reduced donors contain transferable electrons whose energy must be coupled to ATP formation.",
+         "basis": "standard"
+        },
+        {
+         "step": "The carrier chain supports proton pumping across the inner membrane.",
+         "basis": "book"
+        },
+        {
+         "step": "The gradient is linked to ATP synthase at the bottom of the figure.",
+         "basis": "book"
+        }
+       ],
+       "example_or_place": "A zoom into the inner mitochondrial membrane of a respiring plant cell.",
+       "consequence": "Unifies carrier identities, compartment orientation and energy coupling.",
+       "visual_verb": "Build the membrane map, trace electrons, pump protons and show their return.",
+       "level_extra": "Avoid interpreting the drawing as an obligatory I → II → III → IV sequence.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "deep",
+      "deep_why": "graph",
+      "role": "teach"
+     },
+     {
+      "item_id": "i9",
+      "kind": "diagram_label",
+      "parent_item_id": "i8",
+      "source": "both",
+      "block_ids": [
+       "p0008-b9001",
+       "p0008-b9002"
+      ],
+      "where_on_page": "Figure top, left bracket",
+      "content": "Inter-membrane space: bracket over the compartment left of the inner membrane.",
+      "content_type": "structure",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What region is labelled inter-membrane space?",
+        "answer": "The compartment on the left side of the inner membrane in this drawing.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "where",
+        "question": "Where is it in the mitochondrion?",
+        "answer": "Between the outer and inner mitochondrial membranes.",
+        "basis": "outside"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "How is it involved in the drawn proton circuit?",
+        "answer": "It receives the protons pumped outward at I, III and IV.",
+        "basis": "book"
+       }
+      ],
+      "prerequisites": [
+       "Two mitochondrial membranes"
+      ],
+      "exam_importance": "high",
+      "exam_note": "Protons accumulate on this side.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "Inter-membrane space",
+         "plain_meaning": "दो mitochondrial membranes के बीच की जगह",
+         "everyday_image": "दो दीवारों के बीच का खाली हिस्सा"
+        }
+       ],
+       "why_chain": [],
+       "example_or_place": "Left side of this figure.",
+       "consequence": "Identifies the proton-receiving compartment.",
+       "visual_verb": "Shade the gap.",
+       "level_extra": "",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "teach"
+     },
+     {
+      "item_id": "i10",
+      "kind": "diagram_label",
+      "parent_item_id": "i8",
+      "source": "both",
+      "block_ids": [
+       "p0008-b9001",
+       "p0008-b9002"
+      ],
+      "where_on_page": "Figure top, central bracket",
+      "content": "Inner Mitochondrial membrane: bracket over the blue vertical band containing the complexes.",
+      "content_type": "structure",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What does the blue band represent?",
+        "answer": "The inner mitochondrial membrane containing the pictured electron-transfer complexes and ATP synthase.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "where",
+        "question": "Where does it lie in this figure?",
+        "answer": "Between inter-membrane space on the left and matrix on the right.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "why",
+        "question": "Why is a membrane needed for chemiosmotic coupling?",
+        "answer": "It separates two compartments so a proton electrochemical difference can be maintained rather than immediately dissipating.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "Membranes separate compartments"
+      ],
+      "exam_importance": "high",
+      "exam_note": "ETS is associated with inner, not outer, mitochondrial membrane.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "Inner Mitochondrial membrane",
+         "plain_meaning": "mitochondrion की अंदर वाली membrane",
+         "everyday_image": "पानी के दो हिस्से अलग करती दीवार"
+        }
+       ],
+       "why_chain": [],
+       "example_or_place": "Central blue strip.",
+       "consequence": "Provides the barrier and platform for coupling.",
+       "visual_verb": "Outline the membrane.",
+       "level_extra": "",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "teach"
+     },
+     {
+      "item_id": "i11",
+      "kind": "diagram_label",
+      "parent_item_id": "i8",
+      "source": "image",
+      "block_ids": [],
+      "where_on_page": "Figure top, right bracket",
+      "content": "Matrix: bracket over the compartment to the right of the inner membrane.",
+      "content_type": "structure",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What does Matrix identify?",
+        "answer": "The compartment on the inner side of the inner mitochondrial membrane.",
+        "basis": "outside"
+       },
+       {
+        "depth": 1,
+        "ask": "where",
+        "question": "Where is matrix in this orientation?",
+        "answer": "On the right, beside donor oxidation, water formation and the F₁ head.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "How does the matrix participate in the proton circuit?",
+        "answer": "The red arrows show pumping away from the matrix and proton return toward it through ATP synthase.",
+        "basis": "book"
+       }
+      ],
+      "prerequisites": [
+       "Mitochondrial compartments"
+      ],
+      "exam_importance": "high",
+      "exam_note": "Use the bracket to orient all arrows.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "Matrix",
+         "plain_meaning": "inner membrane के अंदर का भरा हुआ हिस्सा",
+         "everyday_image": "भीतरी कमरे का अंदरूनी भाग"
+        }
+       ],
+       "why_chain": [],
+       "example_or_place": "Right of the membrane.",
+       "consequence": "Locates F₁ and the return side of proton movement.",
+       "visual_verb": "Tint the right compartment.",
+       "level_extra": "",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "teach"
+     },
+     {
+      "item_id": "i12",
+      "kind": "diagram_label",
+      "parent_item_id": "i8",
+      "source": "both",
+      "block_ids": [
+       "p0008-b9003",
+       "p0008-b9004"
+      ],
+      "where_on_page": "Figure upper yellow complex",
+      "content": "I; Complex I (NADH dehydrogenase): yellow membrane complex receiving electrons from NADH + H⁺.",
+      "content_type": "structure",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What does I name?",
+        "answer": "NADH dehydrogenase, the NADH-linked entry complex.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "where",
+        "question": "Where is it shown?",
+        "answer": "At the top of the blue inner membrane band.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "How does its route connect onward?",
+        "answer": "Electrons pass through FMN and Fe-S to ubiquinone, while the red arrow shows 4H⁺ moving outward.",
+        "basis": "book"
+       }
+      ],
+      "prerequisites": [
+       "NADH",
+       "Ubiquinone"
+      ],
+      "exam_importance": "high",
+      "exam_note": "I is a proton-pumping NADH entry complex.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "NADH dehydrogenase",
+         "plain_meaning": "NADH से electrons लेकर आगे देने वाला enzyme complex",
+         "everyday_image": "पहले counter पर सामान उतरना"
+        }
+       ],
+       "why_chain": [],
+       "example_or_place": "Inner mitochondrial membrane.",
+       "consequence": "Starts the NADH route.",
+       "visual_verb": "Light up I as NADH gives electrons.",
+       "level_extra": "",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "teach"
+     },
+     {
+      "item_id": "i13",
+      "kind": "diagram_label",
+      "parent_item_id": "i8",
+      "source": "image",
+      "block_ids": [],
+      "where_on_page": "Figure, matrix side of I",
+      "content": "NADH + H⁺; NAD⁺: donor and oxidised carrier at complex I. H⁺ is a proton; + denotes positive charge; the H in NADH denotes its reduced form. These are molecular labels, not measurements with physical units.",
+      "content_type": "figure",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What change do these donor labels show?",
+        "answer": "The reduced donor NADH is shown entering the complex I reaction and NAD⁺ emerging.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "which",
+        "question": "Which label represents the oxidised carrier?",
+        "answer": "NAD⁺ is the oxidised member of the NAD⁺/NADH pair.",
+        "basis": "outside"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "How does this connect to oxidation?",
+        "answer": "NADH gives electrons to the chain and is thereby converted back to NAD⁺.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "Reduced and oxidised coenzymes"
+      ],
+      "exam_importance": "high",
+      "exam_note": "Do not mistake NAD⁺ for the reduced donor.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "NAD⁺",
+         "plain_meaning": "NADH से electrons निकलने के बाद वाला oxidised carrier",
+         "everyday_image": "सामान उतार चुकी गाड़ी"
+        }
+       ],
+       "why_chain": [],
+       "example_or_place": "Matrix-facing side of I.",
+       "consequence": "Shows donor reoxidation.",
+       "visual_verb": "Change NADH to NAD⁺ as electrons depart.",
+       "level_extra": "",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "teach"
+     },
+     {
+      "item_id": "i14",
+      "kind": "diagram_label",
+      "parent_item_id": "i8",
+      "source": "image",
+      "block_ids": [],
+      "where_on_page": "Within complex I",
+      "content": "FMN: labelled between incoming 2e⁻ and (Fe-S), with arrows leading toward Fe-S.",
+      "content_type": "figure",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What is FMN?",
+        "answer": "FMN means flavin mononucleotide, an electron-accepting cofactor of complex I.",
+        "basis": "outside"
+       },
+       {
+        "depth": 1,
+        "ask": "which",
+        "question": "Which route includes FMN here?",
+        "answer": "The NADH-linked route in complex I, before Fe-S.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "How is FMN placed in electron flow?",
+        "answer": "The incoming two-electron arrow reaches FMN and then leads toward Fe-S.",
+        "basis": "book"
+       }
+      ],
+      "prerequisites": [
+       "Complex I electron entry"
+      ],
+      "exam_importance": "medium",
+      "exam_note": "FMN belongs to the pictured complex I route.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "FMN",
+         "plain_meaning": "complex I में electrons लेने वाला flavin mononucleotide",
+         "everyday_image": "relay का पहला हाथ"
+        }
+       ],
+       "why_chain": [],
+       "example_or_place": "Inside complex I.",
+       "consequence": "Adds the internal carrier step before ubiquinone.",
+       "visual_verb": "Pass electrons through FMN.",
+       "level_extra": "",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "teach"
+     },
+     {
+      "item_id": "i15",
+      "kind": "diagram_label",
+      "parent_item_id": "i8",
+      "source": "image",
+      "block_ids": [],
+      "where_on_page": "Inside complexes I, III and II",
+      "content": "(Fe-S) in I; Fe-S in III; (Fe-S) in II: iron–sulphur carrier centres along the drawn electron paths. Fe means iron and S means sulphur; these labels have no measurement unit.",
+      "content_type": "figure",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What does Fe-S mean?",
+        "answer": "It denotes iron–sulphur centres that participate in electron transfer.",
+        "basis": "outside"
+       },
+       {
+        "depth": 1,
+        "ask": "which",
+        "question": "Which complexes visibly contain this label?",
+        "answer": "I, II and III contain Fe-S labels in the figure.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "How are they represented functionally?",
+        "answer": "They lie on the dotted electron-transfer routes inside the complexes.",
+        "basis": "book"
+       }
+      ],
+      "prerequisites": [
+       "Electron carriers",
+       "Chemical element symbols"
+      ],
+      "exam_importance": "medium",
+      "exam_note": "Read the repeated symbol in each of its three locations.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "Fe-S",
+         "plain_meaning": "iron और sulphur वाला electron-transfer centre",
+         "everyday_image": "बीच की relay चौकी"
+        }
+       ],
+       "why_chain": [],
+       "example_or_place": "I, II and III in the inner membrane.",
+       "consequence": "Shows that complexes contain several internal transfer centres.",
+       "visual_verb": "Highlight each Fe-S centre as an electron passes.",
+       "level_extra": "",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "teach"
+     },
+     {
+      "item_id": "i16",
+      "kind": "diagram_label",
+      "parent_item_id": "i8",
+      "source": "image",
+      "block_ids": [],
+      "where_on_page": "Dotted routes throughout figure",
+      "content": "2e⁻ at the NADH entry; repeated e⁻ along carrier-transfer routes. e⁻ denotes an electron, − its negative charge, and 2e⁻ two electrons; these are particle counts rather than physical measurement units.",
+      "content_type": "figure",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What do e⁻ and 2e⁻ mark?",
+        "answer": "They mark electron transfer, with 2e⁻ explicitly showing a pair at NADH entry.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "which",
+        "question": "Which flow should not be confused with these labels?",
+        "answer": "The red H⁺ arrows mark proton movement rather than the dotted carrier-to-carrier electron path.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "How should one follow the e⁻ labels?",
+        "answer": "Follow arrowheads through the carriers toward complex IV, not through ATP synthase.",
+        "basis": "book"
+       }
+      ],
+      "prerequisites": [
+       "Electron and proton charges"
+      ],
+      "exam_importance": "high",
+      "exam_note": "Electron flow and proton flow are distinct.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "e⁻",
+         "plain_meaning": "negative charge वाला electron",
+         "everyday_image": "एक रास्ते से आगे बढ़ता छोटा token"
+        }
+       ],
+       "why_chain": [],
+       "example_or_place": "Dotted paths across the ETS.",
+       "consequence": "Prevents confusing chemical transfer with membrane proton transport.",
+       "visual_verb": "Animate electrons separately from protons.",
+       "level_extra": "",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "teach"
+     },
+     {
+      "item_id": "i17",
+      "kind": "diagram_label",
+      "parent_item_id": "i8",
+      "source": "image",
+      "block_ids": [],
+      "where_on_page": "Orange carriers within blue membrane",
+      "content": "UQ and UQH₂: repeated orange carrier labels between I/II and III. UQ is ubiquinone; UQH₂ is reduced ubiquinone, ubiquinol; subscript 2 denotes two hydrogen atoms in this carrier notation.",
+      "content_type": "figure",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What are UQ and UQH₂?",
+        "answer": "They denote ubiquinone and its reduced form ubiquinol.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "which",
+        "question": "Which paths converge here?",
+        "answer": "The complex I and complex II donor routes converge on the ubiquinone carrier system before III.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "How should repeated orange ovals be interpreted?",
+        "answer": "They depict the shared carrier in oxidised and reduced states along the two entry routes, not two unrelated terminal chains.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "Ubiquinone reduction",
+       "Complexes I–III"
+      ],
+      "exam_importance": "high",
+      "exam_note": "UQ is membrane-associated; cytochrome c is on its outer surface.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "UQH₂",
+         "plain_meaning": "hydrogen और electrons लेकर reduced हुआ UQ",
+         "everyday_image": "भरी हुई shuttle गाड़ी"
+        }
+       ],
+       "why_chain": [],
+       "example_or_place": "Within the inner membrane.",
+       "consequence": "Merges both donor routes before III.",
+       "visual_verb": "Switch UQ to UQH₂ and shuttle it toward III.",
+       "level_extra": "",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "teach"
+     },
+     {
+      "item_id": "i18",
+      "kind": "diagram_label",
+      "parent_item_id": "i8",
+      "source": "both",
+      "block_ids": [
+       "p0008-b9005",
+       "p0008-b9006"
+      ],
+      "where_on_page": "Green complex, upper middle",
+      "content": "III; Complex III (Cytochrome bc₁): green membrane complex receiving electrons from UQH₂ and passing them to Cyt c.",
+      "content_type": "structure",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What is the green complex?",
+        "answer": "Complex III, the cytochrome bc₁ complex.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "where",
+        "question": "Where is III connected?",
+        "answer": "It is embedded in the inner membrane between ubiquinol and mobile cytochrome c in the electron route.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "How does III contribute to the gradient?",
+        "answer": "A red arrow beside III shows 4H⁺ moving to the inter-membrane side.",
+        "basis": "book"
+       }
+      ],
+      "prerequisites": [
+       "Ubiquinol",
+       "Cytochrome c"
+      ],
+      "exam_importance": "high",
+      "exam_note": "III = bc₁, not cytochrome c oxidase.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "Cytochrome bc₁",
+         "plain_meaning": "UQH₂ से Cyt c तक electrons पहुँचाने वाला complex III",
+         "everyday_image": "दो couriers के बीच का transfer counter"
+        }
+       ],
+       "why_chain": [],
+       "example_or_place": "Green inner-membrane complex.",
+       "consequence": "Connects common ubiquinone flow to cytochrome c.",
+       "visual_verb": "Transfer electrons through III while pumping protons.",
+       "level_extra": "",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "teach"
+     },
+     {
+      "item_id": "i19",
+      "kind": "diagram_label",
+      "parent_item_id": "i8",
+      "source": "image",
+      "block_ids": [],
+      "where_on_page": "Inside complex III, right",
+      "content": "Cyt b: internal carrier at the right side of complex III.",
+      "content_type": "figure",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What does Cyt b abbreviate?",
+        "answer": "Cytochrome b, an internal component of complex III.",
+        "basis": "outside"
+       },
+       {
+        "depth": 1,
+        "ask": "which",
+        "question": "Which complex contains the label?",
+        "answer": "The green complex III, not the mobile Cyt c ovals.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "How is Cyt b connected visually?",
+        "answer": "Dotted electron-transfer paths connect it with the ubiquinone-linked routes inside III.",
+        "basis": "book"
+       }
+      ],
+      "prerequisites": [
+       "Complex III"
+      ],
+      "exam_importance": "medium",
+      "exam_note": "Cyt means cytochrome.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "Cyt b",
+         "plain_meaning": "complex III के अंदर का cytochrome b",
+         "everyday_image": "एक बड़े counter के अंदर की छोटी चौकी"
+        }
+       ],
+       "why_chain": [],
+       "example_or_place": "Right inside III.",
+       "consequence": "Names one component of bc₁.",
+       "visual_verb": "Highlight Cyt b.",
+       "level_extra": "",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "teach"
+     },
+     {
+      "item_id": "i20",
+      "kind": "diagram_label",
+      "parent_item_id": "i8",
+      "source": "image",
+      "block_ids": [],
+      "where_on_page": "Inside complex III, left",
+      "content": "Cyt C₁: internal cytochrome label at the left of complex III, linked by arrows from Fe-S and toward Cyt c.",
+      "content_type": "figure",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What carrier does Cyt C₁ identify?",
+        "answer": "Cytochrome c₁, a component within complex III.",
+        "basis": "outside"
+       },
+       {
+        "depth": 1,
+        "ask": "which",
+        "question": "Which similarly named carrier is separate?",
+        "answer": "The small yellow Cyt c ovals outside III represent the mobile carrier between III and IV.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "How is Cyt C₁ linked in the figure?",
+        "answer": "The internal arrow leads from Fe-S toward Cyt C₁, and the outgoing route leads toward mobile Cyt c.",
+        "basis": "book"
+       }
+      ],
+      "prerequisites": [
+       "Complex III",
+       "Cytochrome c"
+      ],
+      "exam_importance": "medium",
+      "exam_note": "c₁ inside III is not the mobile cytochrome c.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "Cyt C₁",
+         "plain_meaning": "complex III का अंदर वाला cytochrome c₁",
+         "everyday_image": "counter का कर्मचारी, बाहर चलता courier नहीं"
+        }
+       ],
+       "why_chain": [],
+       "example_or_place": "Left inside III.",
+       "consequence": "Clarifies the distinction between c₁ and c.",
+       "visual_verb": "Contrast internal c₁ with external c.",
+       "level_extra": "",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "teach"
+     },
+     {
+      "item_id": "i21",
+      "kind": "diagram_label",
+      "parent_item_id": "i8",
+      "source": "image",
+      "block_ids": [],
+      "where_on_page": "Two yellow ovals left of membrane, between III and IV",
+      "content": "Cyt c: two positions of the mobile cytochrome c carrier along the dotted electron route from III to IV.",
+      "content_type": "figure",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What do the two Cyt c ovals show?",
+        "answer": "The mobile electron carrier connecting III with IV.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "which",
+        "question": "Which membrane face carries these labels?",
+        "answer": "The outer, inter-membrane-space-facing surface of the inner membrane.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "How do the arrows show its job?",
+        "answer": "They lead from III to Cyt c and downward toward IV, marking electron delivery between the complexes.",
+        "basis": "book"
+       }
+      ],
+      "prerequisites": [
+       "Cytochrome c mobility"
+      ],
+      "exam_importance": "high",
+      "exam_note": "Repeated ovals illustrate the carrier route, not extra numbered complexes.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [],
+       "why_chain": [],
+       "example_or_place": "Outer face of inner membrane.",
+       "consequence": "Shows the mobile bridge to IV.",
+       "visual_verb": "Move the oval from III to IV.",
+       "level_extra": "Keep Cyt c outside the blue membrane band.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "teach"
+     },
+     {
+      "item_id": "i22",
+      "kind": "diagram_label",
+      "parent_item_id": "i8",
+      "source": "both",
+      "block_ids": [
+       "p0008-b9007",
+       "p0008-b9008"
+      ],
+      "where_on_page": "Purple complex in middle-lower figure",
+      "content": "II; Complex II (Succinate dehydrogenase): purple membrane complex containing FAD and (Fe-S), beside succinate → fumarate.",
+      "content_type": "structure",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What is complex II called?",
+        "answer": "Succinate dehydrogenase.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "where",
+        "question": "Where does its electron route join?",
+        "answer": "It connects to ubiquinone in the inner membrane.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "How does its proton role differ from I?",
+        "answer": "Unlike I, II has no outward proton-pumping arrow in this figure.",
+        "basis": "book"
+       }
+      ],
+      "prerequisites": [
+       "Succinate oxidation",
+       "FADH₂ entry"
+      ],
+      "exam_importance": "high",
+      "exam_note": "II links the citric acid cycle to ETS and is not a proton pump.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "Succinate dehydrogenase",
+         "plain_meaning": "succinate को oxidise करके electrons आगे देने वाला enzyme",
+         "everyday_image": "एक ही दरवाज़ा दो कमरों को जोड़ता है"
+        }
+       ],
+       "why_chain": [],
+       "example_or_place": "Inner membrane beside matrix succinate.",
+       "consequence": "Explains the alternative entry bypassing I.",
+       "visual_verb": "Feed II electrons into UQ without pumping protons.",
+       "level_extra": "",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "teach"
+     },
+     {
+      "item_id": "i23",
+      "kind": "diagram_label",
+      "parent_item_id": "i8",
+      "source": "image",
+      "block_ids": [],
+      "where_on_page": "Inside II at right",
+      "content": "FAD: carrier inside complex II, with electron-transfer arrow toward (Fe-S).",
+      "content_type": "figure",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What is FAD?",
+        "answer": "Flavin adenine dinucleotide, the coenzyme whose reduced form is FADH₂.",
+        "basis": "outside"
+       },
+       {
+        "depth": 1,
+        "ask": "which",
+        "question": "Which complex contains FAD in this diagram?",
+        "answer": "Complex II, next to the succinate/fumarate reaction.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "How does it relate to the electron route?",
+        "answer": "The diagram directs electrons from the FAD region through Fe-S toward ubiquinone.",
+        "basis": "book"
+       }
+      ],
+      "prerequisites": [
+       "FAD and FADH₂",
+       "Complex II"
+      ],
+      "exam_importance": "high",
+      "exam_note": "FAD at II; FMN at I.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "FAD",
+         "plain_meaning": "electrons और hydrogen लेकर FADH₂ बन सकने वाला coenzyme",
+         "everyday_image": "भरने के लिए तैयार carrier"
+        }
+       ],
+       "why_chain": [],
+       "example_or_place": "Complex II.",
+       "consequence": "Distinguishes the flavin carriers at the two entry points.",
+       "visual_verb": "Highlight FAD, then trace toward Fe-S.",
+       "level_extra": "",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "teach"
+     },
+     {
+      "item_id": "i24",
+      "kind": "diagram_label",
+      "parent_item_id": "i8",
+      "source": "both",
+      "block_ids": [
+       "p0008-b9009"
+      ],
+      "where_on_page": "Matrix side of II, upper substrate label",
+      "content": "Succinate: substrate entering the reaction beside complex II.",
+      "content_type": "figure",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What does Succinate label?",
+        "answer": "The citric-acid-cycle substrate oxidised at the complex II-associated step.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "which",
+        "question": "Which enzyme is beside it?",
+        "answer": "Succinate dehydrogenase, complex II.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "How does this oxidation feed ETS?",
+        "answer": "It supplies reducing equivalents through FADH₂ to the complex II route and then ubiquinone.",
+        "basis": "book"
+       }
+      ],
+      "prerequisites": [
+       "Citric acid cycle"
+      ],
+      "exam_importance": "high",
+      "exam_note": "Succinate is the substrate, not the product.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "Succinate",
+         "plain_meaning": "citric acid cycle का वह molecule जो इस step पर oxidise होता है",
+         "everyday_image": "machine में जाने वाला input"
+        }
+       ],
+       "why_chain": [],
+       "example_or_place": "Matrix-facing side of II.",
+       "consequence": "Links cycle oxidation to electron entry.",
+       "visual_verb": "Move succinate into the reaction.",
+       "level_extra": "",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "teach"
+     },
+     {
+      "item_id": "i25",
+      "kind": "diagram_label",
+      "parent_item_id": "i8",
+      "source": "both",
+      "block_ids": [
+       "p0008-b9010"
+      ],
+      "where_on_page": "Matrix side of II, lower substrate/product label",
+      "content": "Fumarate: product leaving the succinate-linked reaction beside complex II.",
+      "content_type": "figure",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What is fumarate in this drawing?",
+        "answer": "The product shown after the succinate reaction at complex II.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "which",
+        "question": "Which substrate precedes it?",
+        "answer": "Succinate.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "How does this conversion relate to FAD?",
+        "answer": "Oxidation of succinate to fumarate reduces enzyme-associated FAD, linking the substrate reaction to electron transfer.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "Succinate",
+       "Oxidation and reduction"
+      ],
+      "exam_importance": "high",
+      "exam_note": "Read the direction succinate → fumarate.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "Fumarate",
+         "plain_meaning": "succinate के oxidise होने पर बना product",
+         "everyday_image": "machine से बाहर निकला बदला हुआ सामान"
+        }
+       ],
+       "why_chain": [],
+       "example_or_place": "Beside complex II.",
+       "consequence": "Completes the labelled substrate–product pair.",
+       "visual_verb": "Transform succinate into fumarate.",
+       "level_extra": "",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "teach"
+     },
+     {
+      "item_id": "i26",
+      "kind": "diagram_label",
+      "parent_item_id": "i8",
+      "source": "both",
+      "block_ids": [
+       "p0008-b9011",
+       "p0008-b9012"
+      ],
+      "where_on_page": "Red lower membrane complex",
+      "content": "IV; Complex IV (Cytochrome c oxidase): red terminal complex connected to Cyt c and to oxygen/water conversion.",
+      "content_type": "structure",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What does IV identify?",
+        "answer": "The cytochrome c oxidase complex.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "where",
+        "question": "Where does it stand in the electron route?",
+        "answer": "After mobile cytochrome c and at the oxygen-reduction end.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "How is IV linked to the proton gradient?",
+        "answer": "A red 2H⁺ arrow points outward from its level.",
+        "basis": "book"
+       }
+      ],
+      "prerequisites": [
+       "Cytochrome c",
+       "Oxygen acceptance"
+      ],
+      "exam_importance": "high",
+      "exam_note": "Terminal electron-transfer complex is IV; ATP synthase is V.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [],
+       "why_chain": [],
+       "example_or_place": "Inner membrane at terminal electron exit.",
+       "consequence": "Places oxygen use and proton pumping at IV.",
+       "visual_verb": "Deliver electrons to IV and form water.",
+       "level_extra": "",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "teach"
+     },
+     {
+      "item_id": "i27",
+      "kind": "diagram_label",
+      "parent_item_id": "i8",
+      "source": "image",
+      "block_ids": [],
+      "where_on_page": "Inside IV, upper left",
+      "content": "CuA: copper centre at the incoming Cyt c electron route; Cu is the chemical symbol for copper and A identifies the centre, not a unit.",
+      "content_type": "figure",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What does CuA label?",
+        "answer": "One of the two copper centres in complex IV.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "which",
+        "question": "Which incoming carrier leads toward it?",
+        "answer": "The dotted route from mobile Cyt c enters IV near CuA.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "How does a copper centre help electron transfer?",
+        "answer": "Changes in the metal centre's oxidation state allow it to accept and pass on electrons.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "Metal centres as electron carriers"
+      ],
+      "exam_importance": "medium",
+      "exam_note": "Count two copper centres in IV.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "CuA",
+         "plain_meaning": "complex IV का एक copper centre",
+         "everyday_image": "electron relay की धातु वाली चौकी"
+        }
+       ],
+       "why_chain": [],
+       "example_or_place": "Upper left inside IV.",
+       "consequence": "Accounts for one named copper centre.",
+       "visual_verb": "Highlight CuA at electron entry.",
+       "level_extra": "",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "teach"
+     },
+     {
+      "item_id": "i28",
+      "kind": "diagram_label",
+      "parent_item_id": "i8",
+      "source": "image",
+      "block_ids": [],
+      "where_on_page": "Inside IV, lower left",
+      "content": "Cyt a: internal cytochrome label on the arrowed route toward Cyt a₃.",
+      "content_type": "figure",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What is Cyt a?",
+        "answer": "Cytochrome a, one of the cytochromes named for complex IV.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "which",
+        "question": "Which internal label follows it in the drawn route?",
+        "answer": "Cyt a₃.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "How is its carrier role shown?",
+        "answer": "A dotted arrow leads from Cyt a toward Cyt a₃ within IV.",
+        "basis": "book"
+       }
+      ],
+      "prerequisites": [
+       "Complex IV"
+      ],
+      "exam_importance": "high",
+      "exam_note": "a and a₃ belong to IV.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "Cyt a",
+         "plain_meaning": "complex IV का cytochrome a",
+         "everyday_image": "आखिरी relay की एक चौकी"
+        }
+       ],
+       "why_chain": [],
+       "example_or_place": "Inside IV.",
+       "consequence": "Names one of IV's two stated cytochromes.",
+       "visual_verb": "Trace through Cyt a.",
+       "level_extra": "",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "teach"
+     },
+     {
+      "item_id": "i29",
+      "kind": "diagram_label",
+      "parent_item_id": "i8",
+      "source": "image",
+      "block_ids": [],
+      "where_on_page": "Inside IV, lower middle",
+      "content": "Cyt a₃: internal cytochrome label between Cyt a and CuB.",
+      "content_type": "figure",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What does Cyt a₃ identify?",
+        "answer": "Cytochrome a₃, the second cytochrome specifically named in the text for IV.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "which",
+        "question": "Which labels flank it?",
+        "answer": "Cyt a on the left and CuB on the right.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "How does a₃ relate to terminal oxygen reduction?",
+        "answer": "It forms part of the terminal oxygen-reducing machinery together with the CuB centre.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "Complex IV terminal role"
+      ],
+      "exam_importance": "high",
+      "exam_note": "Subscript 3 is part of the carrier name, not three molecules.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "Cyt a₃",
+         "plain_meaning": "complex IV का a₃ नाम वाला cytochrome",
+         "everyday_image": "नाम के साथ लगा पहचान number"
+        }
+       ],
+       "why_chain": [],
+       "example_or_place": "Inside IV near its terminal machinery.",
+       "consequence": "Completes the a/a₃ pair.",
+       "visual_verb": "Highlight a₃ beside CuB.",
+       "level_extra": "",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "teach"
+     },
+     {
+      "item_id": "i30",
+      "kind": "diagram_label",
+      "parent_item_id": "i8",
+      "source": "image",
+      "block_ids": [],
+      "where_on_page": "Inside IV, lower right",
+      "content": "CuB: second copper-centre label, to the right of Cyt a₃. B identifies the centre and is not a physical unit.",
+      "content_type": "figure",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What does CuB label?",
+        "answer": "The other copper centre shown in complex IV.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "which",
+        "question": "Which label lies immediately before it in the drawn path?",
+        "answer": "Cyt a₃.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "How should the copper labels be counted?",
+        "answer": "CuA and CuB account for the text's two copper centres; they are components within IV, not extra complexes.",
+        "basis": "book"
+       }
+      ],
+      "prerequisites": [
+       "Copper centres in IV"
+      ],
+      "exam_importance": "medium",
+      "exam_note": "A and B name the two copper centres.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "CuB",
+         "plain_meaning": "complex IV का दूसरा copper centre",
+         "everyday_image": "दो चौकियों में B नाम वाली चौकी"
+        }
+       ],
+       "why_chain": [],
+       "example_or_place": "Right side within IV.",
+       "consequence": "Completes the pair of copper centres.",
+       "visual_verb": "Count CuA and CuB.",
+       "level_extra": "",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "teach"
+     },
+     {
+      "item_id": "i31",
+      "kind": "diagram_label",
+      "parent_item_id": "i8",
+      "source": "image",
+      "block_ids": [],
+      "where_on_page": "Red outward arrows left of I, III and IV",
+      "content": "4H⁺ at I; 4H⁺ at III; 2H⁺ at IV. Red arrows point from the matrix side toward the inter-membrane space. Coefficients count protons; H⁺ is a positively charged hydrogen ion.",
+      "content_type": "figure",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What do the three numbered red arrows show?",
+        "answer": "Outward proton translocation of 4H⁺ at I, 4H⁺ at III and 2H⁺ at IV as drawn.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "which",
+        "question": "Which electron-entry complex lacks such an arrow?",
+        "answer": "Complex II.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "How does the full NADH path compare with the II-entry path?",
+        "answer": "The pictured I–III–IV path totals 10 outward protons, whereas entry through II followed by III and IV includes the pictured 6-proton contribution.",
+        "basis": "book"
+       }
+      ],
+      "prerequisites": [
+       "Compartment orientation",
+       "I versus II entry"
+      ],
+      "exam_importance": "high",
+      "exam_note": "4 + 4 + 2 = 10 in the pictured NADH route; II is not a pump.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "H⁺",
+         "plain_meaning": "positive charge वाला hydrogen ion, यानी proton",
+         "everyday_image": "दीवार के एक तरफ जमा होते छोटे tokens"
+        }
+       ],
+       "why_chain": [
+        {
+         "step": "ATP synthesis needs a transmembrane energy difference.",
+         "basis": "standard"
+        },
+        {
+         "step": "I, III and IV move protons toward the inter-membrane side.",
+         "basis": "book"
+        },
+        {
+         "step": "This establishes the gradient used on proton return.",
+         "basis": "book"
+        }
+       ],
+       "example_or_place": "Across the inner membrane, right to left here.",
+       "consequence": "Separates the energy-conserving steps from mere electron entry.",
+       "visual_verb": "Count proton groups crossing at each pump.",
+       "level_extra": "Do not equate proton counts directly with the text's ATP yields.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "deep",
+      "deep_why": "numerical",
+      "role": "teach"
+     },
+     {
+      "item_id": "i32",
+      "kind": "equation",
+      "parent_item_id": "i8",
+      "source": "image",
+      "block_ids": [],
+      "where_on_page": "Matrix side of IV",
+      "content": "½O₂ + 2H⁺ → H₂O is the printed substrate/product annotation beside IV; the electron route enters the complex separately. A separate red 2H⁺ label marks proton pumping. O₂ denotes molecular oxygen, ½O₂ half an oxygen molecule per water formed, 2H⁺ two protons, and H₂O water. Stoichiometric coefficients and subscripts are particle ratios, not measurement units.",
+      "content_type": "figure",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What conversion is annotated beside IV?",
+        "answer": "Oxygen and protons are shown leading to water at the terminal complex.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "which",
+        "question": "Which extra input is needed for a complete balanced reduction reaction?",
+        "answer": "Two electrons: ½O₂ + 2H⁺ + 2e⁻ → H₂O.",
+        "basis": "outside"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "How do the consumed protons differ from the pumped protons?",
+        "answer": "Protons used to make water enter a chemical product; pumped protons are moved across the membrane to contribute to the gradient.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "Chemical equation coefficients",
+       "Electron acceptance by oxygen"
+      ],
+      "exam_importance": "high",
+      "exam_note": "Do not treat water-forming protons as the same arrow as outward pumping.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "½O₂",
+         "plain_meaning": "एक H₂O बनाने के हिसाब में आधा O₂",
+         "everyday_image": "दो पानी molecules के लिए एक oxygen molecule का हिसाब"
+        }
+       ],
+       "why_chain": [
+        {
+         "step": "Electrons require a terminal acceptor.",
+         "basis": "standard"
+        },
+        {
+         "step": "Oxygen accepts electrons and combines with protons to form water.",
+         "basis": "standard"
+        }
+       ],
+       "example_or_place": "Matrix-facing terminal machinery at IV.",
+       "consequence": "Makes oxygen's terminal role chemically explicit.",
+       "visual_verb": "Combine oxygen, electrons and protons into water beside a separate pump arrow.",
+       "level_extra": "The printed annotation is not a complete standalone balanced redox equation.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "deep",
+      "deep_why": "subtle",
+      "role": "teach"
+     },
+     {
+      "item_id": "i33",
+      "kind": "diagram_label",
+      "parent_item_id": "i8",
+      "source": "image",
+      "block_ids": [],
+      "where_on_page": "Bottom of figure, green membrane portion",
+      "content": "F₀: membrane-embedded portion of ATP synthase crossed by the red proton-return path; subscript 0 identifies the component, not a quantity or unit.",
+      "content_type": "structure",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What does F₀ mark?",
+        "answer": "The membrane portion of ATP synthase through which the diagram routes proton return.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "where",
+        "question": "Where is F₀ placed?",
+        "answer": "In the inner membrane, beside the matrix-facing F₁ head.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "How does F₀ link the gradient to synthesis?",
+        "answer": "Proton movement through F₀ drives mechanical changes coupled to the ATP-forming activity of F₁.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "ATP synthase",
+       "Proton gradient"
+      ],
+      "exam_importance": "high",
+      "exam_note": "F₀ is the membrane proton-translocating portion.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "F₀",
+         "plain_meaning": "ATP synthase का membrane में लगा proton वाला रास्ता",
+         "everyday_image": "बाँध में लगा पानी गुजरने का रास्ता"
+        }
+       ],
+       "why_chain": [],
+       "example_or_place": "At the base of the blue band.",
+       "consequence": "Provides controlled proton return.",
+       "visual_verb": "Route protons through F₀.",
+       "level_extra": "",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "teach"
+     },
+     {
+      "item_id": "i34",
+      "kind": "diagram_label",
+      "parent_item_id": "i8",
+      "source": "both",
+      "block_ids": [
+       "p0008-b9013"
+      ],
+      "where_on_page": "Bottom figure, pink matrix-facing head",
+      "content": "F₁; ATP synthase: matrix-facing head beside F₀, associated with ADP + Pᵢ and ATP. Subscript 1 is a component identifier.",
+      "content_type": "structure",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What does F₁ identify?",
+        "answer": "The matrix-facing head of ATP synthase shown beside ATP formation.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "where",
+        "question": "Where does it project?",
+        "answer": "Toward the matrix, on the right of F₀ in this orientation.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "How does its role differ from F₀?",
+        "answer": "F₁ contains the ATP-forming catalytic sites; F₀ provides the membrane proton pathway coupled to it.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "F₀",
+       "ADP and ATP"
+      ],
+      "exam_importance": "high",
+      "exam_note": "F₁ faces matrix; ATP synthase is complex V.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "F₁",
+         "plain_meaning": "ATP synthase का matrix की ओर निकला ATP बनाने वाला सिरा",
+         "everyday_image": "turbine से जुड़ी काम करने वाली machine"
+        }
+       ],
+       "why_chain": [],
+       "example_or_place": "Matrix face at figure bottom.",
+       "consequence": "Locates ATP synthesis on the matrix side.",
+       "visual_verb": "Zoom into the F₁ head as ATP forms.",
+       "level_extra": "",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "teach"
+     },
+     {
+      "item_id": "i35",
+      "kind": "diagram_label",
+      "parent_item_id": "i8",
+      "source": "image",
+      "block_ids": [],
+      "where_on_page": "Right of ATP synthase",
+      "content": "ADP + Pᵢ; ATP: input and product labels connected beside ATP synthase. ADP = adenosine diphosphate; Pᵢ = inorganic phosphate, with i meaning inorganic; ATP = adenosine triphosphate. + means combined inputs, not electric charge here.",
+      "content_type": "figure",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What input–product relation is shown?",
+        "answer": "ADP and inorganic phosphate are used to produce ATP at ATP synthase.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "which",
+        "question": "Which label denotes free inorganic phosphate?",
+        "answer": "Pᵢ.",
+        "basis": "outside"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "How is this energetically possible?",
+        "answer": "Proton-gradient energy is coupled through ATP synthase to the otherwise energy-requiring phosphorylation of ADP.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "ATP and ADP",
+       "Phosphorylation"
+      ],
+      "exam_importance": "high",
+      "exam_note": "ATP synthase uses ADP + Pᵢ, not AMP as the pictured substrate.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "phosphorylation",
+         "plain_meaning": "ADP जैसे molecule में phosphate जोड़ना",
+         "everyday_image": "एक हिस्सा जोड़कर नया पूरा बनाना"
+        }
+       ],
+       "why_chain": [],
+       "example_or_place": "Beside F₁ in matrix.",
+       "consequence": "Identifies the chemical output of the proton circuit.",
+       "visual_verb": "Join ADP and Pᵢ into ATP.",
+       "level_extra": "",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "teach"
+     },
+     {
+      "item_id": "i36",
+      "kind": "diagram_label",
+      "parent_item_id": "i8",
+      "source": "image",
+      "block_ids": [],
+      "where_on_page": "Bottom right, red arrow after ATP synthase",
+      "content": "H⁺: red proton-return arrow through ATP synthase toward the matrix, distinct from outward pumping arrows.",
+      "content_type": "figure",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What does this lower H⁺ arrow show?",
+        "answer": "Return of protons through ATP synthase toward the matrix.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "which",
+        "question": "Which direction contrasts with the pump arrows?",
+        "answer": "This return is inter-membrane space → matrix, opposite the pumping direction.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "How does return make useful energy available?",
+        "answer": "Protons move down their electrochemical gradient through the synthase, and this movement is coupled to ATP formation.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "Proton pumping",
+       "ATP synthase"
+      ],
+      "exam_importance": "high",
+      "exam_note": "Proton return, not outward pumping through V, powers synthesis.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [],
+       "why_chain": [],
+       "example_or_place": "Through F₀ toward matrix.",
+       "consequence": "Closes the proton circuit.",
+       "visual_verb": "Return protons through the synthase.",
+       "level_extra": "The single H⁺ label does not state an ATP-per-proton ratio.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "teach"
+     },
+     {
+      "item_id": "i37",
+      "kind": "diagram_label",
+      "parent_item_id": "i8",
+      "source": "image",
+      "block_ids": [],
+      "where_on_page": "Figure bottom below synthase",
+      "content": "Electrochemical gradient: horizontal arrow across the membrane band, with repeated + marks on the inter-membrane side and − marks on the matrix side. The signs denote relative charge separation, not absolute absence of either kind of ion.",
+      "content_type": "figure",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What does the gradient label summarise?",
+        "answer": "The membrane-spanning difference associated with proton separation and represented by opposing charge signs.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "which",
+        "question": "Which two components make it electrochemical?",
+        "answer": "A proton concentration difference and an electrical potential difference.",
+        "basis": "outside"
+       },
+       {
+        "depth": 2,
+        "ask": "why",
+        "question": "Why is it more than a pile of protons?",
+        "answer": "Protons carry charge, so moving them affects both concentration and voltage; both contribute to the tendency for proton return.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "Ion concentration",
+       "Electrical charge",
+       "Membrane separation"
+      ],
+      "exam_importance": "high",
+      "exam_note": "Electrochemical includes concentration and electrical components.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "Electrochemical gradient",
+         "plain_meaning": "दो तरफ H⁺ की मात्रा और charge का फर्क",
+         "everyday_image": "ऊँचाई के फर्क वाला पानी, साथ में charge का भी खिंचाव"
+        }
+       ],
+       "why_chain": [
+        {
+         "step": "Electron-transfer energy needs a usable intermediate store.",
+         "basis": "standard"
+        },
+        {
+         "step": "Proton pumping stores it as concentration and electrical differences.",
+         "basis": "standard"
+        },
+        {
+         "step": "Return through ATP synthase makes that stored energy available for ATP formation.",
+         "basis": "standard"
+        }
+       ],
+       "example_or_place": "Across the inner mitochondrial membrane.",
+       "consequence": "Names the link between oxidation and phosphorylation.",
+       "visual_verb": "Build a proton imbalance and opposing charge signs.",
+       "level_extra": "Charge signs are relative; they do not indicate compartments containing only one charge type.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "deep",
+      "deep_why": "subtle",
+      "role": "teach"
+     },
+     {
+      "item_id": "i38",
+      "kind": "caption",
+      "parent_item_id": "i8",
+      "source": "both",
+      "block_ids": [
+       "p0008-b0040"
+      ],
+      "where_on_page": "Below boxed figure",
+      "content": "Figure 12.4 Electron Transport System (ETS)",
+      "content_type": "figure",
+      "type_note": "",
+      "teachable": false,
+      "teacher_understanding": [],
+      "prerequisites": [],
+      "exam_importance": "low",
+      "exam_note": "Figure identification; mechanism is captured in its diagram and labels.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [],
+       "why_chain": [],
+       "example_or_place": "",
+       "consequence": "",
+       "visual_verb": "",
+       "level_extra": "",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "caption"
+     },
+     {
+      "item_id": "i39",
+      "kind": "paragraph",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0008-b0044",
+       "p0008-b0045",
+       "p0008-b0046",
+       "p0008-b0047"
+      ],
+      "where_on_page": "Below figure, full-width text",
+      "content": "Unlike photophosphorylation where it is the light energy that is utilised for the production of proton gradient required for phosphorylation, in respiration it is the energy of oxidation-reduction utilised for the same process.",
+      "content_type": "comparison",
+      "type_note": "Both clauses form one comparison of energy sources for proton-gradient production.",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "compare",
+        "question": "What common mechanism links the two forms of phosphorylation?",
+        "answer": "Both use a proton gradient required for phosphorylation.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "difference",
+        "question": "What differs in the source used to produce that gradient?",
+        "answer": "Photophosphorylation uses light energy; respiratory phosphorylation uses energy of oxidation–reduction.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "How should this comparison prevent a plant-cell misconception?",
+        "answer": "A plant cell can use mitochondrial respiration without light directly powering its mitochondrial gradient; photosynthetic light-driven gradient formation is a different system.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "Photophosphorylation",
+       "Proton gradient",
+       "Oxidation–reduction"
+      ],
+      "exam_importance": "high",
+      "exam_note": "Common gradient principle, different initiating energy source.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "photophosphorylation",
+         "plain_meaning": "light से मिली energy की मदद से ATP बनना",
+         "everyday_image": "धूप से चलने वाली machine, वही काम अलग power से"
+        }
+       ],
+       "why_chain": [
+        {
+         "step": "Both systems need energy to establish a proton gradient.",
+         "basis": "book"
+        },
+        {
+         "step": "Light provides it in photophosphorylation; redox reactions provide it in respiration.",
+         "basis": "book"
+        },
+        {
+         "step": "The gradient can then support phosphorylation in each system.",
+         "basis": "book"
+        }
+       ],
+       "example_or_place": "Compare chloroplast photophosphorylation with mitochondrial respiration.",
+       "consequence": "The energy-source difference explains the name oxidative phosphorylation.",
+       "visual_verb": "Hold the gradient mechanism fixed and switch the source from light to redox.",
+       "level_extra": "Do not say plants perform only photophosphorylation.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "teach"
+     },
+     {
+      "item_id": "i40",
+      "kind": "definition",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0008-b0047",
+       "p0008-b0048"
+      ],
+      "where_on_page": "Lower full-width paragraph, final sentence",
+      "content": "It is for this reason that the process is called oxidative phosphorylation.",
+      "content_type": "definition",
+      "type_note": "The sentence names the process by the redox energy source explained immediately before it.",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What is oxidative phosphorylation in this context?",
+        "answer": "ATP-forming phosphorylation linked to a proton gradient produced using the energy of respiratory oxidation–reduction.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "evidence",
+        "question": "What preceding contrast explains the word oxidative?",
+        "answer": "The page contrasts redox energy in respiration with light energy in photophosphorylation.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "why",
+        "question": "Why does the name include two parts?",
+        "answer": "'Oxidative' identifies the energy-providing oxidation processes, while 'phosphorylation' identifies adding phosphate to ADP to make ATP.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "ADP phosphorylation",
+       "Redox-driven proton gradient"
+      ],
+      "exam_importance": "high",
+      "exam_note": "Distinguish this indirect gradient-linked mechanism from substrate-level phosphorylation.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "oxidative phosphorylation",
+         "plain_meaning": "oxidation से मिली energy को gradient के रास्ते ATP बनाने में लगाना",
+         "everyday_image": "पहले पानी ऊँचा चढ़ाओ, फिर उसके लौटने से काम लो"
+        }
+       ],
+       "why_chain": [
+        {
+         "step": "ATP formation needs energy.",
+         "basis": "standard"
+        },
+        {
+         "step": "Respiratory redox energy produces the proton gradient required for phosphorylation.",
+         "basis": "book"
+        }
+       ],
+       "example_or_place": "Mitochondrial inner membrane.",
+       "consequence": "Names the overall coupling taught on this page.",
+       "visual_verb": "Connect oxidation → gradient → ATP with one bracket.",
+       "level_extra": "Oxygen is the terminal acceptor, not a phosphate donor.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "teach"
+     },
+     {
+      "item_id": "i41",
+      "kind": "paragraph",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0008-b0049",
+       "p0008-b0050",
+       "p0008-b0051"
+      ],
+      "where_on_page": "Bottom, final incomplete paragraph",
+      "content": "You have already studied about the mechanism of membrane-linked ATP synthesis as explained by chemiosmotic hypothesis in the earlier chapter. As mentioned earlier, the energy released during the electron",
+      "content_type": "process",
+      "type_note": "This recalls the mechanism of membrane-linked ATP synthesis; 'earlier' does not establish a timeline. The final sentence is incomplete.",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "how",
+        "question": "How does the recalled chemiosmotic hypothesis connect to this page?",
+        "answer": "It is invoked as the explanation of membrane-linked ATP synthesis.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "when",
+        "question": "When can a membrane-linked gradient support ATP synthesis?",
+        "answer": "When an electrochemical proton difference is maintained and protons return through a functioning ATP synthase.",
+        "basis": "outside"
+       },
+       {
+        "depth": 2,
+        "ask": "why",
+        "question": "Why recall this before reading further?",
+        "answer": "It supplies the missing conceptual bridge between energy released by electron transfer and ATP production, so the two need not be imagined as a direct chemical handoff.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "Chemiosmotic hypothesis from photosynthesis",
+       "Membrane proton gradient",
+       "ATP synthase"
+      ],
+      "exam_importance": "high",
+      "exam_note": "Recall chemiosmosis; do not invent the unfinished sentence's continuation.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "chemiosmotic hypothesis",
+         "plain_meaning": "membrane के पार H⁺ के फर्क और उनके लौटने से ATP बनने की समझ",
+         "everyday_image": "अलग रखे पानी को तय रास्ते से लौटाकर turbine चलाना"
+        }
+       ],
+       "why_chain": [
+        {
+         "step": "Electron transport alone does not specify how ADP becomes ATP.",
+         "basis": "standard"
+        },
+        {
+         "step": "The proton gradient provides an intermediate energy store.",
+         "basis": "standard"
+        },
+        {
+         "step": "Proton return through ATP synthase links this store to ATP production.",
+         "basis": "standard"
+        }
+       ],
+       "example_or_place": "Recall the photosynthesis mechanism, then map the same coupling principle onto mitochondria.",
+       "consequence": "Prepares the detailed continuation of ATP synthesis on the next page.",
+       "visual_verb": "Recall the gradient–synthase bridge and overlay it on the mitochondrial map.",
+       "level_extra": "This is prior-learning recall, not an account of the history of the hypothesis.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "reader_talk"
+     }
+    ],
+    "boilerplate_block_ids": [
+     "p0008-b0001",
+     "p0008-b0052"
+    ],
+    "text_image_disagreements": [
+     {
+      "block_ids": [
+       "p0008-b9001",
+       "p0008-b9002"
+      ],
+      "text_says": "Inter-membrane Inner Mitochondrial / space membrane",
+      "image_shows": "Two separate bracketed labels: Inter-membrane space and Inner Mitochondrial membrane. A third bracket is labelled Matrix."
+     },
+     {
+      "block_ids": [
+       "p0008-b9003",
+       "p0008-b9004",
+       "p0008-b9005",
+       "p0008-b9006",
+       "p0008-b9007",
+       "p0008-b9008",
+       "p0008-b9011",
+       "p0008-b9012"
+      ],
+      "text_says": "Several complex numbers and enzyme labels are truncated, including Complex and (Cytochrome.",
+      "image_shows": "Complete labels are Complex I (NADH dehydrogenase), Complex III (Cytochrome bc₁), Complex II (Succinate dehydrogenase), and Complex IV (Cytochrome c oxidase)."
+     },
+     {
+      "block_ids": [
+       "p0008-b9013"
+      ],
+      "text_says": "ATP",
+      "image_shows": "ATP synthase within the F₁ head; separate ADP + Pᵢ and ATP labels occur beside it."
+     }
+    ]
+   },
+   "code_problems": [],
+   "observed": {
+    "type_check": [
+     {
+      "item_id": "i1",
+      "ai_type": "process",
+      "code_type": "process",
+      "strength": "weak",
+      "evidence": [
+       "its blocks point to process, structure"
+      ],
+      "status": "agree",
+      "type_note": "The membrane location is part of a sequence describing two electron-entry routes, rather than a standalone structure description."
+     },
+     {
+      "item_id": "i2",
+      "ai_type": "process",
+      "code_type": "process",
+      "strength": "weak",
+      "evidence": [
+       "'then'"
+      ],
+      "status": "agree",
+      "type_note": ""
+     },
+     {
+      "item_id": "i3",
+      "ai_type": "structure",
+      "code_type": "structure",
+      "strength": "strong",
+      "evidence": [
+       "'membrane'",
+       "'inner'"
+      ],
+      "status": "agree",
+      "type_note": ""
+     },
+     {
+      "item_id": "i4",
+      "ai_type": "definition",
+      "code_type": "definition",
+      "strength": "strong",
+      "evidence": [
+       "pattern 'refers to'",
+       "'refers to'"
+      ],
+      "status": "agree",
+      "type_note": ""
+     },
+     {
+      "item_id": "i5",
+      "ai_type": "process",
+      "code_type": null,
+      "strength": "none",
+      "evidence": [],
+      "status": "code_silent",
+      "type_note": ""
+     },
+     {
+      "item_id": "i6",
+      "ai_type": "comparison",
+      "code_type": "comparison",
+      "strength": "weak",
+      "evidence": [
+       "'while'"
+      ],
+      "status": "agree",
+      "type_note": "The completed sentence compares donor-specific ATP yields; the shared boundary block also begins the next topic."
+     },
+     {
+      "item_id": "i7",
+      "ai_type": "cause_effect",
+      "code_type": "comparison",
+      "strength": "strong",
+      "evidence": [
+       "pattern 'Unlike'",
+       "'unlike'"
+      ],
+      "status": "explained",
+      "type_note": "This explains why terminal oxygen acceptance is necessary for the whole chain, rather than merely listing process stages."
+     },
+     {
+      "item_id": "i8",
+      "ai_type": "figure",
+      "code_type": null,
+      "strength": "none",
+      "evidence": [],
+      "status": "code_silent",
+      "type_note": ""
+     },
+     {
+      "item_id": "i9",
+      "ai_type": "structure",
+      "code_type": "structure",
+      "strength": "strong",
+      "evidence": [
+       "'membrane'",
+       "'inner'"
+      ],
+      "status": "follows_parent",
+      "type_note": ""
+     },
+     {
+      "item_id": "i10",
+      "ai_type": "structure",
+      "code_type": "structure",
+      "strength": "strong",
+      "evidence": [
+       "'membrane'",
+       "'inner'"
+      ],
+      "status": "follows_parent",
+      "type_note": ""
+     },
+     {
+      "item_id": "i11",
+      "ai_type": "structure",
+      "code_type": null,
+      "strength": "none",
+      "evidence": [],
+      "status": "follows_parent",
+      "type_note": ""
+     },
+     {
+      "item_id": "i12",
+      "ai_type": "structure",
+      "code_type": null,
+      "strength": "none",
+      "evidence": [],
+      "status": "follows_parent",
+      "type_note": ""
+     },
+     {
+      "item_id": "i13",
+      "ai_type": "figure",
+      "code_type": null,
+      "strength": "none",
+      "evidence": [],
+      "status": "follows_parent",
+      "type_note": ""
+     },
+     {
+      "item_id": "i14",
+      "ai_type": "figure",
+      "code_type": null,
+      "strength": "none",
+      "evidence": [],
+      "status": "follows_parent",
+      "type_note": ""
+     },
+     {
+      "item_id": "i15",
+      "ai_type": "figure",
+      "code_type": null,
+      "strength": "none",
+      "evidence": [],
+      "status": "follows_parent",
+      "type_note": ""
+     },
+     {
+      "item_id": "i16",
+      "ai_type": "figure",
+      "code_type": null,
+      "strength": "none",
+      "evidence": [],
+      "status": "follows_parent",
+      "type_note": ""
+     },
+     {
+      "item_id": "i17",
+      "ai_type": "figure",
+      "code_type": null,
+      "strength": "none",
+      "evidence": [],
+      "status": "follows_parent",
+      "type_note": ""
+     },
+     {
+      "item_id": "i18",
+      "ai_type": "structure",
+      "code_type": null,
+      "strength": "none",
+      "evidence": [],
+      "status": "follows_parent",
+      "type_note": ""
+     },
+     {
+      "item_id": "i19",
+      "ai_type": "figure",
+      "code_type": null,
+      "strength": "none",
+      "evidence": [],
+      "status": "follows_parent",
+      "type_note": ""
+     },
+     {
+      "item_id": "i20",
+      "ai_type": "figure",
+      "code_type": null,
+      "strength": "none",
+      "evidence": [],
+      "status": "follows_parent",
+      "type_note": ""
+     },
+     {
+      "item_id": "i21",
+      "ai_type": "figure",
+      "code_type": null,
+      "strength": "none",
+      "evidence": [],
+      "status": "follows_parent",
+      "type_note": ""
+     },
+     {
+      "item_id": "i22",
+      "ai_type": "structure",
+      "code_type": null,
+      "strength": "none",
+      "evidence": [],
+      "status": "follows_parent",
+      "type_note": ""
+     },
+     {
+      "item_id": "i23",
+      "ai_type": "figure",
+      "code_type": null,
+      "strength": "none",
+      "evidence": [],
+      "status": "follows_parent",
+      "type_note": ""
+     },
+     {
+      "item_id": "i24",
+      "ai_type": "figure",
+      "code_type": null,
+      "strength": "none",
+      "evidence": [],
+      "status": "follows_parent",
+      "type_note": ""
+     },
+     {
+      "item_id": "i25",
+      "ai_type": "figure",
+      "code_type": null,
+      "strength": "none",
+      "evidence": [],
+      "status": "follows_parent",
+      "type_note": ""
+     },
+     {
+      "item_id": "i26",
+      "ai_type": "structure",
+      "code_type": null,
+      "strength": "none",
+      "evidence": [],
+      "status": "follows_parent",
+      "type_note": ""
+     },
+     {
+      "item_id": "i27",
+      "ai_type": "figure",
+      "code_type": null,
+      "strength": "none",
+      "evidence": [],
+      "status": "follows_parent",
+      "type_note": ""
+     },
+     {
+      "item_id": "i28",
+      "ai_type": "figure",
+      "code_type": null,
+      "strength": "none",
+      "evidence": [],
+      "status": "follows_parent",
+      "type_note": ""
+     },
+     {
+      "item_id": "i29",
+      "ai_type": "figure",
+      "code_type": null,
+      "strength": "none",
+      "evidence": [],
+      "status": "follows_parent",
+      "type_note": ""
+     },
+     {
+      "item_id": "i30",
+      "ai_type": "figure",
+      "code_type": null,
+      "strength": "none",
+      "evidence": [],
+      "status": "follows_parent",
+      "type_note": ""
+     },
+     {
+      "item_id": "i31",
+      "ai_type": "figure",
+      "code_type": null,
+      "strength": "none",
+      "evidence": [],
+      "status": "follows_parent",
+      "type_note": ""
+     },
+     {
+      "item_id": "i32",
+      "ai_type": "figure",
+      "code_type": null,
+      "strength": "none",
+      "evidence": [],
+      "status": "code_silent",
+      "type_note": ""
+     },
+     {
+      "item_id": "i33",
+      "ai_type": "structure",
+      "code_type": null,
+      "strength": "none",
+      "evidence": [],
+      "status": "follows_parent",
+      "type_note": ""
+     },
+     {
+      "item_id": "i34",
+      "ai_type": "structure",
+      "code_type": null,
+      "strength": "none",
+      "evidence": [],
+      "status": "follows_parent",
+      "type_note": ""
+     },
+     {
+      "item_id": "i35",
+      "ai_type": "figure",
+      "code_type": null,
+      "strength": "none",
+      "evidence": [],
+      "status": "follows_parent",
+      "type_note": ""
+     },
+     {
+      "item_id": "i36",
+      "ai_type": "figure",
+      "code_type": null,
+      "strength": "none",
+      "evidence": [],
+      "status": "follows_parent",
+      "type_note": ""
+     },
+     {
+      "item_id": "i37",
+      "ai_type": "figure",
+      "code_type": null,
+      "strength": "none",
+      "evidence": [],
+      "status": "follows_parent",
+      "type_note": ""
+     },
+     {
+      "item_id": "i38",
+      "ai_type": "figure",
+      "code_type": "figure",
+      "strength": "strong",
+      "evidence": [
+       "pattern 'Figure 12'",
+       "'Figure'"
+      ],
+      "status": "agree",
+      "type_note": ""
+     },
+     {
+      "item_id": "i39",
+      "ai_type": "comparison",
+      "code_type": "comparison",
+      "strength": "strong",
+      "evidence": [
+       "pattern 'Unlike'",
+       "'unlike'"
+      ],
+      "status": "agree",
+      "type_note": "Both clauses form one comparison of energy sources for proton-gradient production."
+     },
+     {
+      "item_id": "i40",
+      "ai_type": "definition",
+      "code_type": "definition",
+      "strength": "strong",
+      "evidence": [
+       "pattern 'is called'",
+       "'is called'"
+      ],
+      "status": "agree",
+      "type_note": "The sentence names the process by the redox energy source explained immediately before it."
+     },
+     {
+      "item_id": "i41",
+      "ai_type": "process",
+      "code_type": "process",
+      "strength": "weak",
+      "evidence": [
+       "'mechanism'"
+      ],
+      "status": "agree",
+      "type_note": "This recalls the mechanism of membrane-linked ATP synthesis; 'earlier' does not establish a timeline. The final sentence is incomplete."
+     }
+    ],
+    "type_summary": {
+     "agree": 9,
+     "code_silent": 3,
+     "explained": 1,
+     "follows_parent": 28
+    }
+   },
+   "review": {
+    "route": "codex-checker",
+    "provider": "openai",
+    "model": "gpt-6.1-sol",
+    "via": "codex",
+    "returned_model": "gpt-6.1-sol",
+    "request_hash": "f704aaff6b7780bb3f3be29eef0fa103b17db40db4e07d03a592542fab248efb",
+    "cache_hit": false,
+    "attempts": 1,
+    "input_tokens": 30619,
+    "output_tokens": 1460,
+    "cost_usd": 0.0,
+    "value": {
+     "notes": {
+      "about": "This unit explains mitochondrial electron transport and its coupling to ATP synthesis. The review covers the prose, Figure 12.4 and the incomplete page-boundary sentences.",
+      "key_questions": [
+       "Are the electron-entry routes, mobile carriers and terminal oxygen acceptance correctly distinguished?",
+       "Are proton pumping, proton return and ATP synthesis explained separately?",
+       "Are all visible diagram components and printed numerical conventions preserved?"
+      ],
+      "decisions": [
+       {
+        "decision": "Pass the understanding.",
+        "reason": "The supplied items cover the visible teaching content with appropriate mechanisms, spatial interpretation and NEET misconception checks."
+       },
+       {
+        "decision": "Accept the combined sentence-level items and separate diagram-label items.",
+        "reason": "They reconstruct fragmented extraction without losing teachable content or confusing visual placement with electron-transfer order."
+       },
+       {
+        "decision": "Accept the printed ATP yields and separately explained proton counts.",
+        "reason": "The understanding preserves the textbook's accounting without incorrectly deriving exact ATP yields from the diagram."
+       }
+      ],
+      "uncertain": [
+       "The opening subject and final sentence continuation are outside this page; the maker appropriately identifies these limits.",
+       "No topic-video durations are supplied, so duration fit cannot be assessed."
+      ]
+     },
+     "verdict": "pass",
+     "missing": [],
+     "wrong": [],
+     "shallow": [],
+     "checklist": [
+      {
+       "rule_id": "EV-U01",
+       "met": true,
+       "note": "Prerequisites are concrete; need-led explanations establish electron disposal, energy coupling and terminal acceptance."
+      },
+      {
+       "rule_id": "EV-U02",
+       "met": true,
+       "note": "Order follows electron entry, shared transport, coupling, yields and oxygen dependence, followed by diagram detail and synthesis."
+      },
+      {
+       "rule_id": "EV-U03",
+       "met": true,
+       "note": "No historical account; prior-learning references are correctly not treated as history."
+      },
+      {
+       "rule_id": "EV-U04",
+       "met": true,
+       "note": "The diagram-reading answer announces compartments, electron routes and proton flow as successive layers on one mitochondrial map."
+      },
+      {
+       "rule_id": "EV-U05",
+       "met": true,
+       "note": "No sequence of replacement systems requiring shortfall evidence is taught."
+      },
+      {
+       "rule_id": "G-01",
+       "met": true,
+       "note": "Book-derived claims and standard explanatory additions are appropriately distinguished."
+      },
+      {
+       "rule_id": "G-02",
+       "met": true,
+       "note": "Includes mechanisms, compartment orientation, numerical interpretation and relevant misconceptions rather than merely summarising."
+      },
+      {
+       "rule_id": "G-03",
+       "met": true,
+       "note": "Maker notes explain scope, decisions, reasons and page-boundary uncertainties."
+      },
+      {
+       "rule_id": "G-05",
+       "met": true,
+       "note": "No visible teaching content is merged away or prematurely completed."
+      },
+      {
+       "rule_id": "G-06",
+       "met": true,
+       "note": "Textual statements are opened through meanings, mechanisms, locations and consequences."
+      },
+      {
+       "rule_id": "G-07",
+       "met": true,
+       "note": "Depth and exam traps suit Class 11 and NEET."
+      },
+      {
+       "rule_id": "S1-01",
+       "met": true,
+       "note": "Prose, caption, compartments, carrier labels, arrows, charges and reaction annotations are captured."
+      },
+      {
+       "rule_id": "S1-02",
+       "met": true,
+       "note": "Only running matter is boilerplate; the caption's substantive meaning is taught in the figure item."
+      },
+      {
+       "rule_id": "S1-03",
+       "met": true,
+       "note": "No table appears."
+      },
+      {
+       "rule_id": "S1-04",
+       "met": true,
+       "note": "Diagram labels and routes are located and interpreted, including both entry branches and the separate proton circuit."
+      },
+      {
+       "rule_id": "S1-05",
+       "met": true,
+       "note": "Symbols, charges, coefficients and carrier subscripts are explained; the oxygen annotation is distinguished from the complete balanced reaction."
+      },
+      {
+       "rule_id": "S1-06",
+       "met": true,
+       "note": "Questions explain why and how at appropriate depth, including indirect coupling and oxygen dependence."
+      },
+      {
+       "rule_id": "S1-07",
+       "met": true,
+       "note": "Answer bases are appropriate; outside explanations are standard and correct."
+      },
+      {
+       "rule_id": "S1-08",
+       "met": true,
+       "note": "Content types fit the reconstructed concepts; departures from weak proposals are justified."
+      },
+      {
+       "rule_id": "S1-09",
+       "met": true,
+       "note": "Prerequisites identify specific biochemical and spatial concepts."
+      },
+      {
+       "rule_id": "S1-10",
+       "met": true,
+       "note": "Exam priorities and questions sensibly target carrier identities, locations, yields and flow-direction traps; no separate test links are supplied."
+      },
+      {
+       "rule_id": "S1-11",
+       "met": true,
+       "note": "Extraction omissions and truncated diagram labels are explicitly reported."
+      },
+      {
+       "rule_id": "S1-13",
+       "met": true,
+       "note": "No substantive printed typo is silently corrected; incomplete sentences remain identified as incomplete."
+      },
+      {
+       "rule_id": "S1-14",
+       "met": true,
+       "note": "Book and outside explanations are separated into individual answers."
+      },
+      {
+       "rule_id": "S1-15",
+       "met": true,
+       "note": "Terms and mechanisms receive plain meanings, useful images, locations and consequences; repeated labels build on earlier explanations."
+      },
+      {
+       "rule_id": "S1-16",
+       "met": true,
+       "note": "Not applicable: no economics items."
+      },
+      {
+       "rule_id": "S2-11",
+       "met": true,
+       "note": "Deep items include why explanations; no video durations are provided for assessment."
+      }
+     ]
+    }
+   },
+   "review_problems": [],
+   "review_minor": [],
+   "passed": true,
+   "finished_at": 1797699049.8511105
+  }
+ ],
+ "avoid_rounds": [],
+ "cost_usd": 0.0,
+ "seconds": 511.4,
+ "navin_verdict": null
+}

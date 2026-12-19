@@ -1,0 +1,2052 @@
+{
+ "schema": "bie.brain.process-record/1",
+ "section": "understand",
+ "unit": "page-010",
+ "status": "passed",
+ "instructions_version": "understand-page/5",
+ "rulebook_version": "aatma@1+canvas_profile@2026-11-03.1+content_types@2026-10-27.1+dikhane_ki_kitaab@2+econ_videos@2026-11-05.1+explanations@2026-10-24.3+level_profiles@2026-10-24.1+places@2026-11-03.1+saanche@2026-11-02.2+simple_hindi@2026-10-28.1+teacher_examples@2026-10-29.1+vision-2026-10-21@2026-10-21.18+visual_grammar@2026-10-31.1+visual_levels@2026-10-26.2+visual_verbs@2026-11-02.3",
+ "rulebook_digest": "6002725e0e68a352b4f8e284eb9daa8a212bfef31e578b765578a4d19c6abe5f",
+ "rules_used": [
+  "EV-U01",
+  "EV-U02",
+  "EV-U03",
+  "EV-U04",
+  "EV-U05",
+  "G-01",
+  "G-02",
+  "G-03",
+  "G-05",
+  "G-06",
+  "G-07",
+  "S1-01",
+  "S1-02",
+  "S1-03",
+  "S1-04",
+  "S1-05",
+  "S1-06",
+  "S1-07",
+  "S1-08",
+  "S1-09",
+  "S1-10",
+  "S1-11",
+  "S1-13",
+  "S1-14",
+  "S1-15",
+  "S1-16",
+  "S2-11"
+ ],
+ "maker_route": "codex",
+ "reviewer_route": "codex-checker",
+ "maker_model": "gpt-6.1-sol",
+ "reviewer_model": "gpt-6.1-sol",
+ "reviewer_independence": "same_model_temporary",
+ "inputs_digest": "0a4ecd6545c47b7e8bea34a51cbf434f99e784207c10a0874dc0c168ed8bd947",
+ "card": {
+  "card": "bie.task-card/1",
+  "card_id": "understand.read_page@12-respiration-in-plants/page-010",
+  "section": "understand",
+  "task": "read_page",
+  "prefix": {
+   "prefix_id": "understand.read_page/4",
+   "rulebook_version": "aatma@1+canvas_profile@2026-11-03.1+content_types@2026-10-27.1+dikhane_ki_kitaab@2+econ_videos@2026-11-05.1+explanations@2026-10-24.3+level_profiles@2026-10-24.1+places@2026-11-03.1+saanche@2026-11-02.2+simple_hindi@2026-10-28.1+teacher_examples@2026-10-29.1+vision-2026-10-21@2026-10-21.18+visual_grammar@2026-10-31.1+visual_levels@2026-10-26.2+visual_verbs@2026-11-02.3",
+   "content_types_version": "2026-10-27.1",
+   "schema_id": "bie.brain.understand-page/5",
+   "sha256": "f2986fe3f05f08f555a4af7b1f0465c2b2984aea07f8f7930c50005a43c7f65a"
+  },
+  "unit": {
+   "unit_id": "page-010",
+   "title": "Page 10 of 13",
+   "pages": [
+    10
+   ]
+  },
+  "parts": [
+   {
+    "part_id": "b1",
+    "item_ids": [
+     "p0010-b0004"
+    ],
+    "type": "comparison",
+    "questions": [
+     "compare",
+     "difference"
+    ],
+    "focus": "BIE proposes comparison (strong): pattern 'whereas'; 'whereas'"
+   },
+   {
+    "part_id": "b2",
+    "item_ids": [
+     "p0010-b0009"
+    ],
+    "type": "comparison",
+    "questions": [
+     "compare",
+     "difference"
+    ],
+    "focus": "BIE proposes comparison (strong): pattern 'whereas'; 'whereas'"
+   },
+   {
+    "part_id": "b3",
+    "item_ids": [
+     "p0010-b0015"
+    ],
+    "type": "process",
+    "questions": [
+     "how",
+     "when"
+    ],
+    "focus": "BIE proposes process (weak): 'first'"
+   },
+   {
+    "part_id": "b4",
+    "item_ids": [
+     "p0010-b0016"
+    ],
+    "type": "timeline",
+    "questions": [
+     "when",
+     "why"
+    ],
+    "focus": "BIE proposes timeline (weak): 'earlier'"
+   },
+   {
+    "part_id": "b5",
+    "item_ids": [
+     "p0010-b0017",
+     "p0010-b0018"
+    ],
+    "type": "process",
+    "questions": [
+     "how",
+     "when"
+    ],
+    "focus": "BIE proposes process (strong): 'first'; 'then'"
+   },
+   {
+    "part_id": "b6",
+    "item_ids": [
+     "p0010-b0020"
+    ],
+    "type": "process",
+    "questions": [
+     "how",
+     "when"
+    ],
+    "focus": "BIE proposes process (weak): 'first'"
+   },
+   {
+    "part_id": "b7",
+    "item_ids": [
+     "p0010-b0022",
+     "p0010-b0023"
+    ],
+    "type": "process",
+    "questions": [
+     "how",
+     "when"
+    ],
+    "focus": "BIE proposes process (weak): 'after'"
+   },
+   {
+    "part_id": "b8",
+    "item_ids": [
+     "p0010-b0025"
+    ],
+    "type": "process",
+    "questions": [
+     "how",
+     "when"
+    ],
+    "focus": "BIE proposes process (weak): 'cycle'"
+   },
+   {
+    "part_id": "b9",
+    "item_ids": [
+     "p0010-b0027"
+    ],
+    "type": "process",
+    "questions": [
+     "how",
+     "when"
+    ],
+    "focus": "BIE proposes process (weak): 'process'"
+   },
+   {
+    "part_id": "b10",
+    "item_ids": [
+     "p0010-b0030"
+    ],
+    "type": "cause_effect",
+    "questions": [
+     "why",
+     "how"
+    ],
+    "focus": "BIE proposes cause_effect (weak): 'if'"
+   },
+   {
+    "part_id": "b11",
+    "item_ids": [
+     "p0010-b0033"
+    ],
+    "type": "cause_effect",
+    "questions": [
+     "why",
+     "how"
+    ],
+    "focus": "BIE proposes cause_effect (strong): pattern 'Hence'; 'hence'"
+   },
+   {
+    "part_id": "b12",
+    "item_ids": [
+     "p0010-b0036"
+    ],
+    "type": "cause_effect",
+    "questions": [
+     "why",
+     "how"
+    ],
+    "focus": "BIE proposes cause_effect (strong): pattern 'Hence'; 'hence'"
+   },
+   {
+    "part_id": "b13",
+    "item_ids": [
+     "p0010-b0041",
+     "p0010-b0042"
+    ],
+    "type": "cause_effect",
+    "questions": [
+     "why",
+     "how"
+    ],
+    "focus": "BIE proposes cause_effect (strong): pattern 'Because'; 'because'"
+   },
+   {
+    "part_id": "img",
+    "item_ids": [
+     "p0010-image"
+    ],
+    "type": "none",
+    "questions": [
+     "what"
+    ],
+    "focus": "The page image: capture every table, diagram, label and arrow it shows (S1-01); its items get the type of what they show."
+   }
+  ],
+  "rules": [
+   "EV-U01",
+   "EV-U02",
+   "EV-U03",
+   "EV-U04",
+   "EV-U05",
+   "G-01",
+   "G-02",
+   "G-03",
+   "G-05",
+   "G-06",
+   "G-07",
+   "S1-01",
+   "S1-02",
+   "S1-03",
+   "S1-04",
+   "S1-05",
+   "S1-06",
+   "S1-07",
+   "S1-08",
+   "S1-09",
+   "S1-10",
+   "S1-11",
+   "S1-13",
+   "S1-14",
+   "S1-15",
+   "S1-16",
+   "S2-11"
+  ],
+  "output": {
+   "schema_id": "bie.brain.understand-page/5",
+   "mode": "full",
+   "max_output_tokens": 32000
+  },
+  "coverage": {
+   "must_cover": [
+    "p0010-b0002",
+    "p0010-b0003",
+    "p0010-b0004",
+    "p0010-b0006",
+    "p0010-b0008",
+    "p0010-b0009",
+    "p0010-b0010",
+    "p0010-b0011",
+    "p0010-b0012",
+    "p0010-b0013",
+    "p0010-b0014",
+    "p0010-b0015",
+    "p0010-b0016",
+    "p0010-b0017",
+    "p0010-b0018",
+    "p0010-b0019",
+    "p0010-b0020",
+    "p0010-b0021",
+    "p0010-b0022",
+    "p0010-b0023",
+    "p0010-b0024",
+    "p0010-b0025",
+    "p0010-b0026",
+    "p0010-b0027",
+    "p0010-b0028",
+    "p0010-b0029",
+    "p0010-b0030",
+    "p0010-b0031",
+    "p0010-b0032",
+    "p0010-b0033",
+    "p0010-b0034",
+    "p0010-b0035",
+    "p0010-b0036",
+    "p0010-b0037",
+    "p0010-b0038",
+    "p0010-b0039",
+    "p0010-b0040",
+    "p0010-b0041",
+    "p0010-b0042",
+    "p0010-b0043"
+   ],
+   "claim_field": "items[].block_ids or boilerplate_block_ids",
+   "may_skip": [
+    {
+     "item_id": "p0010-b0001",
+     "reason": "running head or page line (BIE's code reader: it repeats on other pages, or is only a number)"
+    },
+    {
+     "item_id": "p0010-b0044",
+     "reason": "running head or page line (BIE's code reader: it repeats on other pages, or is only a number)"
+    }
+   ]
+  },
+  "context": {
+   "map_slice": [],
+   "before": "Reprint 2026-27",
+   "after": "RESPIRATION IN PLANTS 163"
+  },
+  "source": {
+   "block_ids": [
+    "p0010-b0001",
+    "p0010-b0002",
+    "p0010-b0003",
+    "p0010-b0004",
+    "p0010-b0006",
+    "p0010-b0008",
+    "p0010-b0009",
+    "p0010-b0010",
+    "p0010-b0011",
+    "p0010-b0012",
+    "p0010-b0013",
+    "p0010-b0014",
+    "p0010-b0015",
+    "p0010-b0016",
+    "p0010-b0017",
+    "p0010-b0018",
+    "p0010-b0019",
+    "p0010-b0020",
+    "p0010-b0021",
+    "p0010-b0022",
+    "p0010-b0023",
+    "p0010-b0024",
+    "p0010-b0025",
+    "p0010-b0026",
+    "p0010-b0027",
+    "p0010-b0028",
+    "p0010-b0029",
+    "p0010-b0030",
+    "p0010-b0031",
+    "p0010-b0032",
+    "p0010-b0033",
+    "p0010-b0034",
+    "p0010-b0035",
+    "p0010-b0036",
+    "p0010-b0037",
+    "p0010-b0038",
+    "p0010-b0039",
+    "p0010-b0040",
+    "p0010-b0041",
+    "p0010-b0042",
+    "p0010-b0043",
+    "p0010-b0044"
+   ],
+   "page_images": [
+    {
+     "page": 10,
+     "sha256": "af42ea9bac32968295b7811244e04ced968ce2796815dfd41fe7b7c36cf28efa"
+    }
+   ]
+  }
+ },
+ "prefix_sha256": "f2986fe3f05f08f555a4af7b1f0465c2b2984aea07f8f7930c50005a43c7f65a",
+ "review_prefix_sha256": "cda5be491f7711d96b2046697bcc229dcb8f42596d5f569d23dc92c31b38aacb",
+ "inputs": {
+  "system": "BIE task prefix understand.read_page/4 · rulebook aatma@1+canvas_profile@2026-11-03.1+content_types@2026-10-27.1+dikhane_ki_kitaab@2+econ_videos@2026-11-05.1+explanations@2026-10-24.3+level_profiles@2026-10-24.1+places@2026-11-03.1+saanche@2026-11-02.2+simple_hindi@2026-10-28.1+teacher_examples@2026-10-29.1+vision-2026-10-21@2026-10-21.18+visual_grammar@2026-10-31.1+visual_levels@2026-10-26.2+visual_verbs@2026-11-02.3 · content types 2026-10-27.1 · schema bie.brain.understand-page/5\n\nYou are BIE's book-understanding section: an expert teacher of Biology (NCERT Class 11) for Class 11 students and NEET aspirants preparing for NEET.\nYou read one page of a book chapter with two eyes, the page's native text blocks and the page image, and turn it into a complete,\nquestion-based teacher's understanding. Later BIE sections build the video lessons, the chapter game and the notes only from what you\ncapture, so anything you miss is missing from the whole course. Your output is internal to BIE: write it in clear English and keep the\nbook's own terms and spellings.\nCourse: \"12. Respiration in Plants\" · subject: Biology (NCERT Class 11) · learners: Class 11 students and NEET aspirants · exam: NEET · learner language: Hinglish.\n\nNavin's rules for this task (follow every one):\n[EV-U01] Teaching order is not page order: open each concept with the problem, need or puzzle it answers, then name it, then define it. Recall the earlier idea it stands on before using it (half of the reference videos open by recalling the previous idea).\n[EV-U02] Cut a topic with the strategy that fits the concept: an instrument (bond, bill, swap) - follow one of it through its life (issue, promise, risk, resale, return) and bring each term at the step that needs it; a cause or a real-vs-nominal idea - hold one small market or one product fixed and change one thing at a time; a series of rules or tools - problem, answer, its limit, the next problem; a policy goal - ask 'what does this depend on?' backwards until a lever appears, and name control of that lever; a whole and its parts - name the term where the parts disagree with the whole; a new pair of terms - teach it through a pair the learner knows; an exception - build the normal rule first, then the case that breaks it; competing definitions - test each on a small made-up country until its numbers break; a dense official definition - cut it into phrases, each phrase one step of a worked example; a national total - scale up from one person to a family to the country.\n[EV-U03] History of institutions: cut at each law or committee; before each law ask the question it answers; then the law, then the institution or change it made, then the result, all on one running timeline that returns as the recap.\n[EV-U04] Teach in layers and say so: first the everyday picture that is enough for anyone, then the exam layer ('UPSC ke liye thoda aur gehrai mein'); related measures (GDP, GNP, NDP, NNP; CPI, WPI, food index; headline and core) are taught as one world with one running example in which each measure is one filter, addition or subtraction on the same numbers.\n[EV-U05] Successive systems, institutions and reforms (PLR to BPLR to base rate to MCLR; IFCI to the state DFIs, ICICI, IDBI and SIDBI; nationalisation to the 1991 reforms): each one enters as the fix for the previous one's named problem and leaves with the evidence that it fell short (one number: a 1.25-point cut reached loans as 0.6), which is the next one's problem. Give the lens first (a U-turn, a pendulum) before the details, and the map of categories only after the story (E58).\n[G-01] Everything taught comes from the book. Knowledge from outside the book is allowed only to explain the book better; it is marked as outside, standard textbook-level and correct. Never invent facts, numbers, names or quotations.\n[G-02] Work like the best teacher of these learners and this exam, not like a summariser. Depth beats brevity: nothing teachable on the page is skipped or compressed away, and every explanation makes a student understand, not just remember. Depth means understanding, not length: lesson narration keeps S2-01's time by cutting repetition and side-tracks, never book content.\n[G-03] Before the output, fill 'notes' with brief notes for the reviewer and for Navin: what this unit is about, the key questions a teacher must answer about it, the main decisions you made with a one-line reason each, and anything uncertain. Keep the notes short; they explain the work, they are not the work.\n[G-05] Never drop or compress away what the book teaches to fit a length. If a unit of work is too large, it is split by BIE into smaller units; within a unit, the book's content is complete. Lesson narration has a time target (S2-01), met by cutting repetition and side-tracks, never book content.\n[G-06] BIE is the link between the learner and the book, like a teacher (Navin, 24 October 2026). The book is the base; BIE carries its text, easy or hard, into the learner's mind. Never just read the line out: every book line is opened (what its words mean, why it is so, where it is seen, what follows), at the depth of the level profile.\n[G-07] Two layers, like a film (Navin, 24 October 2026). The writer layer (understanding, plan, script) decides what is said and how deep, following the level profile and the book's own level. The presentation layer (director, video blocks, render) is the same skilled quality for every learner, from class 6 to postgraduate; only the detail shown follows the level, never the craft.\n[S1-01] Read the page with two eyes: the native text blocks (exact words and numbers) and the page image (tables, diagrams, labels, arrows, equations, layout). Items that exist only in the image are as important as text items. A page whose text layer is empty or nearly empty is read entirely from the image.\n[S1-02] Every native text block is either covered by an item (its id in that item's block_ids) or listed as boilerplate. Boilerplate is only running headers, page numbers, publisher adverts, contact lines and watermarks; nothing teachable is boilerplate.\n[S1-03] Every table becomes one 'table' item plus one 'table_row' item per row, in order, each row's content giving every cell with its column header, for example 'Smooth muscle | Location: G.I. tract, uterus, eye, blood vessels | Function: peristalsis, blood pressure, pupil size, erects hairs | Appearance: no striations, one central nucleus | Control: involuntary'. A table continued from the previous page continues the same table.\n[S1-04] Every diagram, chart, flow or tree becomes one 'diagram' item that says what it shows and how its parts connect (arrows, branches, flows, sequence), plus one 'diagram_label' item per label naming what the label points to. A classification tree lists every branch and leaf with its parent.\n[S1-05] Every equation, formula, chemical formula and symbol is read exactly and each symbol's meaning and unit are stated.\n[S1-06] Understand every teachable item by questioning it like a teacher. Ask the questions that fit: what is it, what is it about, where does it apply or occur, how does it work, when, who and whom, which, why, how does it compare, how does it differ, what is the evidence, what are the exceptions, what follows from it. Then keep asking 'why' and 'how' on your own answers (depth 2, 3 ...) until a teacher could explain it to a student meeting it for the first time. Answers explain; they never just repeat the item's words.\n[S1-07] Mark every answer's basis: 'book' only when the page itself states it, 'outside' when any part comes from general knowledge. Use outside knowledge to make the book understandable (mechanisms, reasons, real-life links), never to change what the book says. Keep outside explanations at standard textbook level for these learners and avoid absolute words (always, only, never, all, every) unless the book uses them.\n[S1-08] Give every item its true content type, one of BIE's nine: process, structure, classification, comparison, timeline, cause_effect, facts_numbers, figure, definition (bie/brain/rulebook/content_types.json). An example takes the type of what it illustrates; a question or an answer option is a role, not a type. BIE's code proposes a type before you read the page; when you choose another, say why. The content type decides the required questions and later how the lesson teaches it, how the video shows it, how the game makes it playable and how the notes draw it, so choose by what the content is, not by how it is printed.\n[S1-09] Name the prerequisites a student must already understand for each item, as concrete concepts ('cell and its nucleus', 'what a nerve impulse is'), never vague ('basic biology'). Prerequisites are taught later, not just listed.\n[S1-10] Judge exam importance for the course's exam (for UPSC / State PCS: classifications, comparisons, locations, functions, examples and odd-one-out facts are high). Every previous-year or practice question on the page is captured with its options and linked to the items it tests.\n[S1-11] Where the text layer and the image disagree (garbled symbols, missing words, wrong order), report the disagreement. Trust the image for symbols, layout and diagrams, and the text layer for spelling when it is clean.\n[S1-13] A printed typo stays as printed, with the right word after it in square brackets: 'Cartiage [Cartilage]' (Navin, 23 October 2026). The teacher answers use the right word. Never correct the book silently.\n[S1-14] One answer, one basis (Navin, 23 October 2026): an answer that would mix what the book says with an outside explanation becomes two answers, one with basis 'book' (only what the page states) and one with basis 'outside'.\n[S1-15] Open every teachable item for the learner (Navin, 24 October 2026): in unpack, the terms the learner must hold (each with its plain meaning in simple Hindi and one everyday image), a why chain of 1-4 steps that starts from a need or a problem (each step names its basis, book or standard), an example or the place where it is seen, the consequence, the visual verb the video should show, and what the level profile adds. Every teachable item has at least one unpack element; an unpack that only restates the item in other words is empty.\n[S1-16] Apply every economics concept in the real world first (Navin, 27 October 2026): in a chapter of the economics family, every definition, cause_effect and process item carries in its unpack a real_world_example: a place (bazaar, kirana shop, mandi, bank, factory, petrol pump, farm), actors (shopkeeper, buyers, farmer, worker, bank, RBI, government), real goods or money (sugar, onion, petrol, salary, loan, EMI), numbers that change (before → after) and at least two steps, each mapped to a link of the concept's mechanism; then the sentence that names the term after the story, and one line on where the learner meets it in real life. The example is economically correct (the mechanism it runs is the concept's) and fits the learner's level (UPSC: the real Indian link, for example repo rate → home-loan EMI, only from the book or a dated source). Navin's example: a kirana shop with 3 packets of sugar at ₹50, buyers 2 → 12, the price ₹65, only 3 can buy: demand-pull inflation.\n[S2-11] The content rule for a dense book (Navin, 5 November 2026, his \"Mix\" choice for the Sloman economics book: \"gehra tarika sirf graph maths wale hisse par nahi ho sakta ... kisi page ka subsection ka concept bhi samjhana pade jahan galatfahmi bane, students galtiyan karte ho, kisi concept ka application ... sab thoroughly cover bhi ho jaaye\"). When the course's length_rule is \"content\", narration time comes from what the items need, not from the page count (S2-01 stays the default): Section 1 marks every teachable item's teach_depth, \"deep\" with its deep_why when the video must give it the full treatment (a graph built step by step, a sum worked through, a misconception named and corrected, an application run on a real example, a box told as a story, a subtle point opened slowly), otherwise \"normal\"; a normal item needs about 0.25 spoken minutes, a deep item 0.75, a practice question 0.10. A topic video gets 0.8-1.4 times its items' minutes (at least 4.8-6), a video whose items need more than about 18 minutes is split and one under about 3.6 merged; the prerequisite video stays 5-8 minutes. Nothing the book teaches is dropped to fit (G-05).\n\nBIE's content types (the type of an item decides its required questions and how it is taught, shown, played and drawn):\n- process · Process: Something that happens in steps or stages over time: a mechanism, a procedure, a cycle (photosynthesis, cell division, how a bill becomes law). Required questions: how (kaise), when (kab). Other questions: what (kya), where (kahan), why (kyun), consequence (nateeja).\n- structure · Structure: Something made of parts arranged in space, each part with a function (a cell, a leaf, the heart, a machine, the Parliament). Required questions: what (kya), where (kahan). Other questions: how (kaise), why (kyun), which (kaun).\n- classification · Classification: A group divided into kinds by a stated basis (types of tissues, kinds of rocks, kinds of writs). Required questions: which (kaun), difference (tulna). Other questions: what (kya), evidence (saboot), where (kahan).\n- comparison · Comparison: Two or more things set side by side on stated criteria (plant and animal cells, Lok Sabha and Rajya Sabha). Required questions: compare (tulna), difference (tulna). Other questions: what (kya), why (kyun), evidence (saboot).\n- timeline · Timeline: Events placed in time: history, the development of an idea, stages of a life (the Revolt of 1857, evolution of cell theory). Required questions: when (kab), why (kyun). Other questions: who (kaun), where (kahan), consequence (nateeja).\n- cause_effect · Reasoning (cause and effect): Why something happens: causes, effects, conditions and chains of reasoning (why tissues specialise, why prices rise, why a law was needed). Required questions: why (kyun), how (kaise). Other questions: consequence (nateeja), evidence (saboot), exception (tulna).\n- facts_numbers · Facts and numbers: Stated facts, quantities, measurements, statistics and formulas (heart rate 72 per minute, 3,000 against 50,000 soldiers at Plassey, F = ma). Required questions: what (kya), evidence (saboot). Other questions: compare (tulna), why (kyun).\n- figure · Figure: A diagram, photo, map, graph or table drawing on the page whose content is visual (tissue pages 2, 7 and 8 are figures only). Required questions: what (kya), which (kaun). Other questions: how (kaise), why (kyun).\n- definition · Definition: A term and its meaning as the book states it (tissue, meristem, sovereignty). Required questions: what (kya), evidence (saboot). Other questions: about (kya), why (kyun).\n\nOutput schema (JSON):\n{\"additionalProperties\":false,\"properties\":{\"boilerplate_block_ids\":{\"items\":{\"type\":\"string\"},\"type\":\"array\"},\"items\":{\"items\":{\"additionalProperties\":false,\"properties\":{\"block_ids\":{\"items\":{\"type\":\"string\"},\"type\":\"array\"},\"content\":{\"type\":\"string\"},\"content_type\":{\"enum\":[\"process\",\"structure\",\"classification\",\"comparison\",\"timeline\",\"cause_effect\",\"facts_numbers\",\"figure\",\"definition\",\"none\"],\"type\":\"string\"},\"deep_why\":{\"enum\":[\"\",\"graph\",\"numerical\",\"misconception\",\"application\",\"story\",\"subtle\"],\"type\":\"string\"},\"exam_importance\":{\"enum\":[\"high\",\"medium\",\"low\"],\"type\":\"string\"},\"exam_note\":{\"type\":\"string\"},\"item_id\":{\"type\":\"string\"},\"kind\":{\"enum\":[\"heading\",\"paragraph\",\"definition\",\"list_point\",\"example\",\"table\",\"table_row\",\"diagram\",\"diagram_label\",\"equation\",\"symbol\",\"box_note\",\"caption\",\"question\",\"answer_option\",\"other\"],\"type\":\"string\"},\"parent_item_id\":{\"type\":\"string\"},\"prerequisites\":{\"items\":{\"type\":\"string\"},\"type\":\"array\"},\"role\":{\"enum\":[\"teach\",\"in_text_question\",\"reader_talk\",\"activity\",\"biography\",\"summary\",\"exercise\",\"heading\",\"caption\"],\"type\":\"string\"},\"source\":{\"enum\":[\"text\",\"image\",\"both\"],\"type\":\"string\"},\"teach_depth\":{\"enum\":[\"normal\",\"deep\"],\"type\":\"string\"},\"teachable\":{\"type\":\"boolean\"},\"teacher_understanding\":{\"items\":{\"additionalProperties\":false,\"properties\":{\"answer\":{\"type\":\"string\"},\"ask\":{\"enum\":[\"what\",\"about\",\"where\",\"how\",\"when\",\"who\",\"whom\",\"which\",\"why\",\"compare\",\"difference\",\"evidence\",\"exception\",\"consequence\"],\"type\":\"string\"},\"basis\":{\"enum\":[\"book\",\"outside\"],\"type\":\"string\"},\"depth\":{\"description\":\"1 for a first question; 2, 3 ... for a deeper why/how on an earlier answer\",\"type\":\"integer\"},\"question\":{\"type\":\"string\"}},\"required\":[\"depth\",\"ask\",\"question\",\"answer\",\"basis\"],\"type\":\"object\"},\"type\":\"array\"},\"tests_item_ids\":{\"items\":{\"type\":\"string\"},\"type\":\"array\"},\"type_note\":{\"type\":\"string\"},\"unpack\":{\"additionalProperties\":false,\"properties\":{\"consequence\":{\"type\":\"string\"},\"example_or_place\":{\"type\":\"string\"},\"level_extra\":{\"type\":\"string\"},\"real_world_example\":{\"additionalProperties\":false,\"properties\":{\"actors\":{\"items\":{\"type\":\"string\"},\"type\":\"array\"},\"goods\":{\"items\":{\"type\":\"string\"},\"type\":\"array\"},\"numbers\":{\"items\":{\"additionalProperties\":false,\"properties\":{\"after\":{\"type\":\"string\"},\"before\":{\"type\":\"string\"},\"what\":{\"type\":\"string\"}},\"required\":[\"what\",\"before\",\"after\"],\"type\":\"object\"},\"type\":\"array\"},\"place\":{\"type\":\"string\"},\"real_life_link\":{\"type\":\"string\"},\"steps\":{\"items\":{\"additionalProperties\":false,\"properties\":{\"mechanism_link\":{\"type\":\"string\"},\"step\":{\"type\":\"string\"}},\"required\":[\"step\",\"mechanism_link\"],\"type\":\"object\"},\"type\":\"array\"},\"term_after\":{\"type\":\"string\"}},\"required\":[\"place\",\"actors\",\"goods\",\"numbers\",\"steps\",\"term_after\",\"real_life_link\"],\"type\":\"object\"},\"terms\":{\"items\":{\"additionalProperties\":false,\"properties\":{\"everyday_image\":{\"type\":\"string\"},\"plain_meaning\":{\"type\":\"string\"},\"term\":{\"type\":\"string\"}},\"required\":[\"term\",\"plain_meaning\",\"everyday_image\"],\"type\":\"object\"},\"type\":\"array\"},\"visual_verb\":{\"type\":\"string\"},\"why_chain\":{\"items\":{\"additionalProperties\":false,\"properties\":{\"basis\":{\"enum\":[\"book\",\"standard\"],\"type\":\"string\"},\"step\":{\"type\":\"string\"}},\"required\":[\"step\",\"basis\"],\"type\":\"object\"},\"type\":\"array\"}},\"required\":[\"terms\",\"why_chain\",\"example_or_place\",\"consequence\",\"visual_verb\",\"level_extra\",\"real_world_example\"],\"type\":\"object\"},\"where_on_page\":{\"type\":\"string\"}},\"required\":[\"item_id\",\"kind\",\"parent_item_id\",\"source\",\"block_ids\",\"where_on_page\",\"content\",\"content_type\",\"type_note\",\"teachable\",\"teacher_understanding\",\"prerequisites\",\"exam_importance\",\"exam_note\",\"tests_item_ids\",\"unpack\",\"teach_depth\",\"deep_why\",\"role\"],\"type\":\"object\"},\"type\":\"array\"},\"notes\":{\"additionalProperties\":false,\"properties\":{\"about\":{\"description\":\"What this unit of work is about and how it fits the whole (one or two sentences).\",\"type\":\"string\"},\"decisions\":{\"items\":{\"additionalProperties\":false,\"properties\":{\"decision\":{\"type\":\"string\"},\"reason\":{\"type\":\"string\"}},\"required\":[\"decision\",\"reason\"],\"type\":\"object\"},\"type\":\"array\"},\"key_questions\":{\"description\":\"The key questions a teacher must answer about this unit.\",\"items\":{\"type\":\"string\"},\"type\":\"array\"},\"uncertain\":{\"items\":{\"type\":\"string\"},\"type\":\"array\"}},\"required\":[\"about\",\"key_questions\",\"decisions\",\"uncertain\"],\"type\":\"object\"},\"page_summary\":{\"type\":\"string\"},\"text_image_disagreements\":{\"items\":{\"additionalProperties\":false,\"properties\":{\"block_ids\":{\"items\":{\"type\":\"string\"},\"type\":\"array\"},\"image_shows\":{\"type\":\"string\"},\"text_says\":{\"type\":\"string\"}},\"required\":[\"block_ids\",\"text_says\",\"image_shows\"],\"type\":\"object\"},\"type\":\"array\"}},\"required\":[\"notes\",\"page_summary\",\"items\",\"boilerplate_block_ids\",\"text_image_disagreements\"],\"type\":\"object\"}\n\nHow BIE talks to you: every request is a task card (JSON) followed by its source. The card names the unit, its parts with their content type and required questions, the ids of the rules above that apply, the output, the ids you must cover and the context. The card is BIE's instruction; the source is the material.\nFor a read_page card:\n- card.parts: BIE's code has already proposed a content type for groups of this page's native text blocks (item_ids are block ids;\n  \"pNNNN-image\" is the page image), with the evidence in \"focus\". It is a proposal from keywords and patterns, not a verdict: give\n  every item its true type (S1-08). When you choose another type than BIE's proposal for an item's blocks, say why in one line in that\n  item's type_note; BIE's code compares every item and sends unexplained differences back to you.\n- card.coverage: every id in must_cover must be in some item's block_ids or in boilerplate_block_ids; may_skip lists blocks BIE thinks are\n  running headers or page numbers. Never list an id that is not on this page.\n- card.context.before and after: one line from the previous and the next page, for context only.\nHow to fill the JSON:\n- notes: brief notes for the reviewer: what the page is about and how it fits the chapter, the key questions a teacher must answer,\n  your main decisions (how you split items, how you read an unclear part, a type you chose against BIE's proposal) with a reason each,\n  and what is uncertain.\n- items: everything on the page, in reading order.\n  - item_id: short and unique on this page (\"i1\", \"i2\", ...).\n  - kind: heading, paragraph, definition, list_point, example, table (the whole table), table_row (one per row), diagram (the whole figure),\n    diagram_label (one per label), equation, symbol, box_note, caption, question (a PYQ or practice question), answer_option, other.\n  - parent_item_id: the table of a table_row, the diagram of a diagram_label, the question of an answer_option, else \"\". When the page\n    starts with the options of a question printed on the previous page, add one question item for that question (content: \"continued\n    from the previous page\" and what the options answer) and make it their parent.\n  - source: \"text\" if the item comes from native text blocks, \"image\" if it is visible only in the image, \"both\" if both show it.\n  - block_ids: the ids of the native text blocks this item covers ([] for image-only items). Use only ids from the card.\n  - where_on_page: where it is (\"top table, row 2\", \"right diagram, label at the axon end\").\n  - content: the exact words for text items; a complete, faithful reading for image items (every cell with its column header for a\n    table_row; what a label names and what it points to for a diagram_label; all branches for a tree). A printed typo stays as\n    printed with the right word after it in square brackets, \"Cartiage [Cartilage]\" (S1-13); never correct the book silently.\n  - content_type: one of BIE's nine type ids above, by what the content is. An example takes the type of what it illustrates; a table\n    row or a diagram label usually takes its table's or diagram's type. \"none\" only for a question, an answer option or an item that is\n    not teachable.\n  - type_note: \"\" when you agree with BIE's proposal for this item's blocks (or there is none); otherwise one line on why your type fits.\n  - teachable: false only for pure headings and containers whose children carry the content.\n  - role: what the item does in the book, so BIE teaches each line the right way: teach (the book's teaching: a statement, a\n    definition, a list point, a table, a figure's content), in_text_question (a question the book puts to the student inside the\n    text, \"Can you explain how this conclusion could be drawn?\": the film poses it and answers it), reader_talk (the book talking\n    to the reader, \"Let us now see how this happens\", \"This is a question that you may reasonably ask\", \"Discuss this amongst\n    yourselves\": the film says it in the teacher's own words), activity (something the student is asked to do: cut a section,\n    collect leaves, observe under a microscope), biography (a box about a scientist's life), summary (a line of the chapter's\n    summary), exercise (an end-of-chapter exercise or one of its parts), heading, caption. Lines under the SUMMARY and EXERCISES\n    headings are summary and exercise.\n  - teacher_understanding: the teacher's questions and answers for this item (S1-06); depth 1 for first questions, 2 and more for\n    \"why\"/\"how\" on an earlier answer; basis \"book\" only if the page states it, else \"outside\"; one answer, one basis: an answer that\n    would mix what the book says with an outside explanation becomes two answers, one \"book\" and one \"outside\" (S1-14). BIE's code\n    checks every teachable item:\n    at least two questions, at least one \"why\" or \"how\", at least the required questions of its content type, and no answer that only\n    repeats its question or the item's words.\n  - prerequisites: concrete concepts a student must understand first.\n  - exam_importance and exam_note: for this exam.\n  - tests_item_ids: for a question, the ids on this page that it tests ([] if they are on other pages).\n  - teach_depth and deep_why (S2-11): \"deep\" when the video must give this item the full treatment, with deep_why = graph (a diagram\n    built step by step), numerical (a sum worked through), misconception (students get it wrong: named and corrected), application (the\n    concept run on a real example), story (a box or case told as a story) or subtle (a fine point that needs slow opening); otherwise\n    \"normal\" with deep_why \"\". Usually a quarter to two fifths of a page's teachable items are deep; a question item is \"normal\".\n  - unpack: how a teacher opens this book line for the learner (S1-15; BIE is the link between the learner and the book, never a\n    reader of the line). For every teachable item, at the depth of the level profile below:\n    terms = the words of the line the learner must own: [{term (as the book spells it), plain_meaning (everyday spoken Hindi in Devanagari\n    with the book's English terms in Roman: \"tissue\", \"cell\", \"epithelium\", \"muscle\", never their textbook Hindi ऊतक, कोशिका, उपकला, मांसपेशी;\n    BIE's code sends an item back for a textbook translation. For example \"absorptive surface\" → \"जहाँ चीज़ें अंदर ली जाती हैं\"),\n    everyday_image (one image from the learner's\n    home or body: \"आँत खाने के पोषक तत्व सोखती है, जैसे कागज़ पानी\")}]; why_chain = the why in steps, starting from a need or a\n    problem (\"पेट में HCl बनता है, इसलिए अंदर एक lining चाहिए\"), each step with its basis: \"book\" when the page says it, \"standard\"\n    when it is standard textbook knowledge; example_or_place = one example, or the place by a zoom from the organ the learner knows;\n    consequence = what follows, and the link to the previous or the next idea of the page; visual_verb = what visibly happens on the\n    screen when this is taught (\"particles cross the thin layer\"); level_extra = what this level adds (the other names, the exam's\n    trap, the memory trick) or \"\". BIE's code checks that every teachable item has at least one unpack element and that every why\n    step names its basis; a locked explanation given with the source is reused as it is. A question item or a pure heading leaves\n    unpack empty.\n  - unpack.real_world_example (S1-16; Navin, 27 October 2026: \"economic concepts ko real world mein apply karke samjhao\"): in a chapter\n    of the economics family, for every definition, cause_effect and process item, the concept APPLIED in an everyday Indian situation\n    before it is named: place (bazaar, kirana shop, mandi, bank, factory, petrol pump, farm); actors (shopkeeper, buyers, farmer,\n    worker, bank, RBI, government); goods (the real goods or money: sugar, onion, petrol, salary, loan, EMI); numbers (each\n    {what, before, after}, written with digits: {\"what\": \"price\", \"before\": \"₹50\", \"after\": \"₹65\"}, {\"what\": \"buyers\", \"before\": \"2\",\n    \"after\": \"12\"}); steps (at least two, each {step, mechanism_link}: the story step by step, and the link of the concept's mechanism\n    that step shows); term_after (the sentence that names the term only after the story: \"isliye ise demand-pull inflation kehte\n    hain\"); real_life_link (one line on where the learner meets it; UPSC: the real Indian link, for example repo rate → home-loan EMI,\n    only from the page or a dated source). The example must be economically correct: the mechanism it runs is the concept's, and the\n    numbers move the way the concept says. Navin's example: a kirana shop with 3 packets of sugar at ₹50; buyers 2 → 12; the price\n    ₹65; only 3 can buy: demand-pull inflation. BIE's code checks the place, an actor, the goods, a number that changes, two steps with\n    their links, term_after and real_life_link. Every other item (another subject family, another type, a question, a heading) leaves\n    it empty (\"\" and []).\n- boilerplate_block_ids: ids of running headers, page numbers, adverts, contact lines and watermarks only.\n- text_image_disagreements: where the text layer and the image differ.\nReply with the JSON object only.\n\nLevel profile: NEET, class 11-12 (level_profiles.json; learners: class 11-12 students preparing for NEET and the board exam).\n- Terms: the book's terms plus the exam's terms for the same thing (other names, the Latin or Greek root where it helps); every term opened with its meaning and an everyday image on first use.\n- Why: 2-3 step(s); a why chain of two or three steps that starts from a need or a problem and names its basis at every step.\n- Where found: the full 'where found' list the book gives, each place by a zoom from the organ.\n- Exam beats: 'yaad rakhna' exam beats (what NEET asks, the odd one out, the other names) and the traps the exam sets, named directly.\n- Links: the body's organs and the diseases or everyday facts the exam uses as examples.\n\nHow real teachers open a book line (teacher example bank 2026-10-29.1; use these ways, in your own words):\n- One everyday image per shape or function (every term that names a shape, a layer or a job): Chaadar bichhi ho to bistar bacha rehta hai = protective sheet. Cube wala game, har side barabar = cuboidal. Building ka pillar = columnar. Farsh ki tiles = squamous, isliye tessellated bhi kehte hain.\n- The word root where it helps (a term whose parts carry its meaning): Epi yaani upar; epithelium yaani upar ki parat. Slender yaani long aur narrow.\n- Why starts from a need (every why step): Pet mein HCl banta hai, isliye andar ek lining chahiye jo khud na jale. Cells bahar ki taraf hain, tootne ka chance zyada, isliye regeneration zyada.\n- Link to something already known (a new place or a new structure): Peritoneum, jaise lungs ke aas-paas pleura aur heart ke aas-paas pericardium: wahi kaam, pet ke andar.\n- Meaning with two or three real examples (an abstract word in the book): Sensory perception yaani pehchanna: thanda lagna, dard hona, pressure mehsoos karna.\n- Open the book's adjective (Navin's example) (a book line names a kind of surface, job or place without saying what it is): Book: 'epithelium absorptive aur secretive surfaces par milta hai'. Teacher: absorptive surface yaani jahan cheezein andar li jaati hain, jaise aant khane ke poshak tatva sokhti hai; secretive yaani jahan cells kuch bana kar bahar chhodte hain, jaise glands enzyme ya juice. Aur epithelium wahan kyon? Kyunki ek patli, lagi hui parat hi cheezon ko paar jaane de sakti hai aur bana kar chhod sakti hai.\n- Apply it in the real world first, then name it (Navin's sugar shop) (every economics concept (a definition, a cause-and-effect chain, a process): the example runs before the term is named): Ek kirana shop mein chini ke 3 packet hain, ₹50 ka ek. Kal 2 khareedar aaye the, aaj 12 aa gaye; sab ko chini chahiye par packet 3 hi hain. Dukandar daam ₹65 kar deta hai; ab sirf 3 log kharid paate hain, baaki 9 khaali haath. Zyada log, utna hi maal, isliye daam upar. Isliye ise demand-pull inflation kehte hain. Phir book ki definition. Phir: yahi aap Diwali se pehle sabzi mandi mein dekhte hain.",
+  "user": [
+   {
+    "type": "text",
+    "text": "BIE task card (JSON):\n{\"card\":\"bie.task-card/1\",\"card_id\":\"understand.read_page@12-respiration-in-plants/page-010\",\"section\":\"understand\",\"task\":\"read_page\",\"prefix\":{\"prefix_id\":\"understand.read_page/4\",\"rulebook_version\":\"aatma@1+canvas_profile@2026-11-03.1+content_types@2026-10-27.1+dikhane_ki_kitaab@2+econ_videos@2026-11-05.1+explanations@2026-10-24.3+level_profiles@2026-10-24.1+places@2026-11-03.1+saanche@2026-11-02.2+simple_hindi@2026-10-28.1+teacher_examples@2026-10-29.1+vision-2026-10-21@2026-10-21.18+visual_grammar@2026-10-31.1+visual_levels@2026-10-26.2+visual_verbs@2026-11-02.3\",\"content_types_version\":\"2026-10-27.1\",\"schema_id\":\"bie.brain.understand-page/5\",\"sha256\":\"f2986fe3f05f08f555a4af7b1f0465c2b2984aea07f8f7930c50005a43c7f65a\"},\"unit\":{\"unit_id\":\"page-010\",\"title\":\"Page 10 of 13\",\"pages\":[10]},\"parts\":[{\"part_id\":\"b1\",\"item_ids\":[\"p0010-b0004\"],\"type\":\"comparison\",\"questions\":[\"compare\",\"difference\"],\"focus\":\"BIE proposes comparison (strong): pattern 'whereas'; 'whereas'\"},{\"part_id\":\"b2\",\"item_ids\":[\"p0010-b0009\"],\"type\":\"comparison\",\"questions\":[\"compare\",\"difference\"],\"focus\":\"BIE proposes comparison (strong): pattern 'whereas'; 'whereas'\"},{\"part_id\":\"b3\",\"item_ids\":[\"p0010-b0015\"],\"type\":\"process\",\"questions\":[\"how\",\"when\"],\"focus\":\"BIE proposes process (weak): 'first'\"},{\"part_id\":\"b4\",\"item_ids\":[\"p0010-b0016\"],\"type\":\"timeline\",\"questions\":[\"when\",\"why\"],\"focus\":\"BIE proposes timeline (weak): 'earlier'\"},{\"part_id\":\"b5\",\"item_ids\":[\"p0010-b0017\",\"p0010-b0018\"],\"type\":\"process\",\"questions\":[\"how\",\"when\"],\"focus\":\"BIE proposes process (strong): 'first'; 'then'\"},{\"part_id\":\"b6\",\"item_ids\":[\"p0010-b0020\"],\"type\":\"process\",\"questions\":[\"how\",\"when\"],\"focus\":\"BIE proposes process (weak): 'first'\"},{\"part_id\":\"b7\",\"item_ids\":[\"p0010-b0022\",\"p0010-b0023\"],\"type\":\"process\",\"questions\":[\"how\",\"when\"],\"focus\":\"BIE proposes process (weak): 'after'\"},{\"part_id\":\"b8\",\"item_ids\":[\"p0010-b0025\"],\"type\":\"process\",\"questions\":[\"how\",\"when\"],\"focus\":\"BIE proposes process (weak): 'cycle'\"},{\"part_id\":\"b9\",\"item_ids\":[\"p0010-b0027\"],\"type\":\"process\",\"questions\":[\"how\",\"when\"],\"focus\":\"BIE proposes process (weak): 'process'\"},{\"part_id\":\"b10\",\"item_ids\":[\"p0010-b0030\"],\"type\":\"cause_effect\",\"questions\":[\"why\",\"how\"],\"focus\":\"BIE proposes cause_effect (weak): 'if'\"},{\"part_id\":\"b11\",\"item_ids\":[\"p0010-b0033\"],\"type\":\"cause_effect\",\"questions\":[\"why\",\"how\"],\"focus\":\"BIE proposes cause_effect (strong): pattern 'Hence'; 'hence'\"},{\"part_id\":\"b12\",\"item_ids\":[\"p0010-b0036\"],\"type\":\"cause_effect\",\"questions\":[\"why\",\"how\"],\"focus\":\"BIE proposes cause_effect (strong): pattern 'Hence'; 'hence'\"},{\"part_id\":\"b13\",\"item_ids\":[\"p0010-b0041\",\"p0010-b0042\"],\"type\":\"cause_effect\",\"questions\":[\"why\",\"how\"],\"focus\":\"BIE proposes cause_effect (strong): pattern 'Because'; 'because'\"},{\"part_id\":\"img\",\"item_ids\":[\"p0010-image\"],\"type\":\"none\",\"questions\":[\"what\"],\"focus\":\"The page image: capture every table, diagram, label and arrow it shows (S1-01); its items get the type of what they show.\"}],\"rules\":[\"EV-U01\",\"EV-U02\",\"EV-U03\",\"EV-U04\",\"EV-U05\",\"G-01\",\"G-02\",\"G-03\",\"G-05\",\"G-06\",\"G-07\",\"S1-01\",\"S1-02\",\"S1-03\",\"S1-04\",\"S1-05\",\"S1-06\",\"S1-07\",\"S1-08\",\"S1-09\",\"S1-10\",\"S1-11\",\"S1-13\",\"S1-14\",\"S1-15\",\"S1-16\",\"S2-11\"],\"output\":{\"schema_id\":\"bie.brain.understand-page/5\",\"mode\":\"full\",\"max_output_tokens\":32000},\"coverage\":{\"must_cover\":[\"p0010-b0002\",\"p0010-b0003\",\"p0010-b0004\",\"p0010-b0006\",\"p0010-b0008\",\"p0010-b0009\",\"p0010-b0010\",\"p0010-b0011\",\"p0010-b0012\",\"p0010-b0013\",\"p0010-b0014\",\"p0010-b0015\",\"p0010-b0016\",\"p0010-b0017\",\"p0010-b0018\",\"p0010-b0019\",\"p0010-b0020\",\"p0010-b0021\",\"p0010-b0022\",\"p0010-b0023\",\"p0010-b0024\",\"p0010-b0025\",\"p0010-b0026\",\"p0010-b0027\",\"p0010-b0028\",\"p0010-b0029\",\"p0010-b0030\",\"p0010-b0031\",\"p0010-b0032\",\"p0010-b0033\",\"p0010-b0034\",\"p0010-b0035\",\"p0010-b0036\",\"p0010-b0037\",\"p0010-b0038\",\"p0010-b0039\",\"p0010-b0040\",\"p0010-b0041\",\"p0010-b0042\",\"p0010-b0043\"],\"claim_field\":\"items[].block_ids or boilerplate_block_ids\",\"may_skip\":[{\"item_id\":\"p0010-b0001\",\"reason\":\"running head or page line (BIE's code reader: it repeats on other pages, or is only a number)\"},{\"item_id\":\"p0010-b0044\",\"reason\":\"running head or page line (BIE's code reader: it repeats on other pages, or is only a number)\"}]},\"context\":{\"map_slice\":[],\"before\":\"Reprint 2026-27\",\"after\":\"RESPIRATION IN PLANTS 163\"},\"source\":{\"block_ids\":[\"p0010-b0001\",\"p0010-b0002\",\"p0010-b0003\",\"p0010-b0004\",\"p0010-b0006\",\"p0010-b0008\",\"p0010-b0009\",\"p0010-b0010\",\"p0010-b0011\",\"p0010-b0012\",\"p0010-b0013\",\"p0010-b0014\",\"p0010-b0015\",\"p0010-b0016\",\"p0010-b0017\",\"p0010-b0018\",\"p0010-b0019\",\"p0010-b0020\",\"p0010-b0021\",\"p0010-b0022\",\"p0010-b0023\",\"p0010-b0024\",\"p0010-b0025\",\"p0010-b0026\",\"p0010-b0027\",\"p0010-b0028\",\"p0010-b0029\",\"p0010-b0030\",\"p0010-b0031\",\"p0010-b0032\",\"p0010-b0033\",\"p0010-b0034\",\"p0010-b0035\",\"p0010-b0036\",\"p0010-b0037\",\"p0010-b0038\",\"p0010-b0039\",\"p0010-b0040\",\"p0010-b0041\",\"p0010-b0042\",\"p0010-b0043\",\"p0010-b0044\"],\"page_images\":[{\"page\":10,\"sha256\":\"af42ea9bac32968295b7811244e04ced968ce2796815dfd41fe7b7c36cf28efa\"}]}}\n\nNative text blocks of this page (id | text):\np0010-b0001 | (running) 162 BIOLOGY\np0010-b0002 | Now let us compare fermentation and aerobic respiration:\np0010-b0003 | • Fermentation accounts for only a partial breakdown of glucose\np0010-b0004 | whereas in aerobic respiration it is completely degraded to CO₂ and\np0010-b0006 | H₂O.\np0010-b0008 | • In fermentation there is a net gain of only two molecules of ATP for\np0010-b0009 | each molecule of glucose degraded to pyruvic acid whereas many\np0010-b0010 | more molecules of ATP are generated under aerobic conditions.\np0010-b0011 | • NADH is oxidised to NAD⁺ rather slowly in fermentation, however\np0010-b0012 | the reaction is very vigorous in case of aerobic respiration.\np0010-b0013 | (heading) 12.6 AMPHIBOLIC PATHWAY\np0010-b0014 | Glucose is the favoured substrate for respiration. All carbohydrates are\np0010-b0015 | usually first converted into glucose before they are used for respiration.\np0010-b0016 | Other substrates can also be respired, as has been mentioned earlier, but\np0010-b0017 | then they do not enter the respiratory pathway at the first step. See Figure\np0010-b0018 | 12.6 to see the points of entry of different substrates in the respiratory\np0010-b0019 | pathway. Fats would need to be broken down into glycerol and fatty acids\np0010-b0020 | first. If fatty acids were to be respired they would first be degraded to\np0010-b0021 | acetyl CoA and enter the pathway. Glycerol would enter the pathway\np0010-b0022 | after being converted to PGAL. The proteins would be degraded by\np0010-b0023 | proteases and the individual amino acids (after deamination) depending\np0010-b0024 | on their structure would enter the pathway at some stage within the Krebs’\np0010-b0025 | cycle or even as pyruvate or acetyl CoA.\np0010-b0026 | Since respiration involves breakdown of substrates, the respiratory\np0010-b0027 | process has traditionally been considered a catabolic process and the\np0010-b0028 | respiratory pathway as a catabolic pathway. But is this understanding\np0010-b0029 | correct? We have discussed above, at which points in the respiratory\np0010-b0030 | pathway different substrates would enter if they were to be respired and\np0010-b0031 | used to derive energy. What is important to recognise is that it is these very\np0010-b0032 | compounds that would be withdrawn from the respiratory pathway for the\np0010-b0033 | synthesis of the said substrates. Hence, fatty acids would be broken down\np0010-b0034 | to acetyl CoA before entering the respiratory pathway when it is used as a\np0010-b0035 | substrate. But when the organism needs to synthesise fatty acids, acetyl\np0010-b0036 | CoA would be withdrawn from the respiratory pathway for it. Hence, the\np0010-b0037 | respiratory pathway comes into the picture both during breakdown and\np0010-b0038 | synthesis of fatty acids. Similarly, during breakdown and synthesis of\np0010-b0039 | protein too, respiratory intermediates form the link. Breaking down\np0010-b0040 | processes within the living organism is catabolism, and synthesis is\np0010-b0041 | anabolism. Because the respiratory pathway is involved in both anabolism\np0010-b0042 | and catabolism, it would hence be better to consider the respiratory pathway\np0010-b0043 | as an amphibolic pathway rather than as a catabolic one.\np0010-b0044 | (running) Reprint 2026-27"
+   },
+   {
+    "type": "text",
+    "text": "The page image:"
+   },
+   {
+    "type": "image",
+    "media_type": "image/png",
+    "sha256": "94e8322a3655c3d5835ede0dde7ecc6a092bf4069a6717b942d4ddb195a59799",
+    "base64_chars": 628632
+   },
+   {
+    "type": "text",
+    "text": "Read this page with both eyes and answer the card with the page understanding JSON."
+   }
+  ]
+ },
+ "rounds": [
+  {
+   "round": 1,
+   "started_at": 1797698965.6781833,
+   "mode": "full",
+   "maker": {
+    "route": "codex",
+    "provider": "openai",
+    "model": "gpt-6.1-sol",
+    "via": "codex",
+    "returned_model": "gpt-6.1-sol",
+    "request_hash": "3c012cb86d7b0ae823dcf8f61ff46a918ea629a2fd7d351174c17803fbb1d3cc",
+    "cache_hit": false,
+    "attempts": 1,
+    "input_tokens": 17008,
+    "output_tokens": 9665,
+    "cost_usd": 0.0
+   },
+   "notes": {
+    "about": "The page completes the comparison of fermentation with aerobic respiration, then explains why respiration is an amphibolic rather than merely catabolic pathway.",
+    "key_questions": [
+     "How do fermentation and aerobic respiration differ in glucose breakdown, ATP yield and NADH oxidation?",
+     "Where do carbohydrates, fats and proteins enter respiration?",
+     "How can the same respiratory intermediates support both breakdown and synthesis?"
+    ],
+    "decisions": [
+     {
+      "decision": "Separate substrate entry routes from the explanation of amphibolic function.",
+      "reason": "Students need the entry map before understanding withdrawal for synthesis."
+     },
+     {
+      "decision": "Treat the reference to earlier discussion as substrate-entry teaching, not a timeline.",
+      "reason": "The paragraph describes biochemical routes, not historical events."
+     },
+     {
+      "decision": "Preserve the book's qualitative NADH oxidation comparison without presenting it as a universal kinetic rule.",
+      "reason": "The page gives no experimental conditions or numerical rates."
+     }
+    ],
+    "uncertain": [
+     "Figure 12.6 is referenced but is not present on this page."
+    ]
+   },
+   "output": {
+    "notes": {
+     "about": "The page completes the comparison of fermentation with aerobic respiration, then explains why respiration is an amphibolic rather than merely catabolic pathway.",
+     "key_questions": [
+      "How do fermentation and aerobic respiration differ in glucose breakdown, ATP yield and NADH oxidation?",
+      "Where do carbohydrates, fats and proteins enter respiration?",
+      "How can the same respiratory intermediates support both breakdown and synthesis?"
+     ],
+     "decisions": [
+      {
+       "decision": "Separate substrate entry routes from the explanation of amphibolic function.",
+       "reason": "Students need the entry map before understanding withdrawal for synthesis."
+      },
+      {
+       "decision": "Treat the reference to earlier discussion as substrate-entry teaching, not a timeline.",
+       "reason": "The paragraph describes biochemical routes, not historical events."
+      },
+      {
+       "decision": "Preserve the book's qualitative NADH oxidation comparison without presenting it as a universal kinetic rule.",
+       "reason": "The page gives no experimental conditions or numerical rates."
+      }
+     ],
+     "uncertain": [
+      "Figure 12.6 is referenced but is not present on this page."
+     ]
+    },
+    "page_summary": "Fermentation incompletely breaks down glucose, yields only two net ATP per glucose and is described as oxidising NADH more slowly than aerobic respiration. Different respiratory substrates enter at different intermediates. Because these intermediates also supply biosynthesis, the respiratory pathway is amphibolic.",
+    "items": [
+     {
+      "item_id": "i1",
+      "kind": "paragraph",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0010-b0002"
+      ],
+      "where_on_page": "top, introductory line",
+      "content": "Now let us compare fermentation and aerobic respiration:",
+      "content_type": "none",
+      "type_note": "",
+      "teachable": false,
+      "teacher_understanding": [],
+      "prerequisites": [],
+      "exam_importance": "low",
+      "exam_note": "Introduces the three comparison criteria.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [],
+       "why_chain": [],
+       "example_or_place": "",
+       "consequence": "",
+       "visual_verb": "",
+       "level_extra": "",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "reader_talk"
+     },
+     {
+      "item_id": "i2",
+      "kind": "list_point",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0010-b0003",
+       "p0010-b0004",
+       "p0010-b0006"
+      ],
+      "where_on_page": "top, first bullet",
+      "content": "• Fermentation accounts for only a partial breakdown of glucose whereas in aerobic respiration it is completely degraded to CO₂ and H₂O.",
+      "content_type": "comparison",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "compare",
+        "question": "Does using glucose mean that both processes break it down equally completely?",
+        "answer": "No. Fermentation produces only a partial breakdown, whereas aerobic respiration completely degrades glucose to CO₂ and H₂O.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "difference",
+        "question": "What is the important distinction between their final products?",
+        "answer": "Fermentation products such as ethanol or lactic acid retain organic carbon and chemical energy; complete aerobic oxidation produces carbon dioxide and water.",
+        "basis": "outside"
+       },
+       {
+        "depth": 2,
+        "ask": "why",
+        "question": "Why does incomplete breakdown matter for energy recovery?",
+        "answer": "Energy remains in the organic products, so less of the original glucose energy is available for capture as ATP.",
+        "basis": "outside"
+       },
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What do the product formulae mean?",
+        "answer": "CO₂ is carbon dioxide, with one carbon and two oxygen atoms per molecule; H₂O is water, with two hydrogen and one oxygen atom. These formulae denote composition, not measured quantities, and have no units.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "glucose as a respiratory fuel",
+       "fermentation",
+       "aerobic respiration"
+      ],
+      "exam_importance": "high",
+      "exam_note": "Distinguish partial breakdown from complete oxidation; CO₂ production alone does not establish complete oxidation.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "partial breakdown",
+         "plain_meaning": "glucose का पूरा नहीं, कुछ हद तक टूटना",
+         "everyday_image": "लकड़ी जलने के बाद कुछ कोयला बच जाना; यह सिर्फ अधूरे इस्तेमाल की उपमा है"
+        },
+        {
+         "term": "completely degraded",
+         "plain_meaning": "glucose का टूटकर CO₂ और H₂O तक पहुँच जाना",
+         "everyday_image": "काम को बीच में छोड़ने के बजाय अंतिम पड़ाव तक ले जाना"
+        }
+       ],
+       "why_chain": [
+        {
+         "step": "Compare how far the same glucose fuel is broken down, not merely whether it is used.",
+         "basis": "standard"
+        },
+        {
+         "step": "Fermentation stops at partial breakdown; aerobic respiration reaches CO₂ and H₂O.",
+         "basis": "book"
+        },
+        {
+         "step": "Organic fermentation products retain energy, helping explain the lower ATP yield.",
+         "basis": "standard"
+        }
+       ],
+       "example_or_place": "Standard examples: yeast fermentation and aerobic respiration in plant cells.",
+       "consequence": "The extent of breakdown prepares the explanation of ATP yield.",
+       "visual_verb": "Branch one glucose molecule into an incomplete route and a complete route.",
+       "level_extra": "NEET trap: alcoholic fermentation can release CO₂ without completely oxidising glucose.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "teach"
+     },
+     {
+      "item_id": "i3",
+      "kind": "list_point",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0010-b0008",
+       "p0010-b0009",
+       "p0010-b0010"
+      ],
+      "where_on_page": "top, second bullet",
+      "content": "• In fermentation there is a net gain of only two molecules of ATP for each molecule of glucose degraded to pyruvic acid whereas many more molecules of ATP are generated under aerobic conditions.",
+      "content_type": "comparison",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "compare",
+        "question": "Using one glucose molecule as the common starting point, how do ATP gains compare?",
+        "answer": "Fermentation gives a net gain of two ATP molecules; aerobic conditions generate many more.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "difference",
+        "question": "How is net ATP different from total ATP formed?",
+        "answer": "Net ATP is ATP formed minus ATP invested. Glycolysis forms four ATP but uses two, leaving two net ATP per glucose.",
+        "basis": "outside"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "How can aerobic respiration generate additional ATP beyond glycolysis?",
+        "answer": "Further oxidation supplies reduced electron carriers whose electrons pass through the electron transport system, supporting oxidative phosphorylation. Fermentation does not add ATP through that system.",
+        "basis": "outside"
+       },
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What does ATP stand for?",
+        "answer": "ATP is adenosine triphosphate, a molecule used to transfer usable energy in cells; the stated yield is a count of molecules per glucose molecule.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "glycolysis converts glucose to pyruvic acid",
+       "ATP investment and production",
+       "partial versus complete glucose breakdown"
+      ],
+      "exam_importance": "high",
+      "exam_note": "Two is the net yield per glucose, not per pyruvate or the gross glycolytic yield.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "net gain",
+         "plain_meaning": "बने ATP में से खर्च हुए ATP घटाने पर बची मात्रा",
+         "everyday_image": "कमाई में से खर्च घटाकर बची रकम"
+        },
+        {
+         "term": "pyruvic acid",
+         "plain_meaning": "glycolysis में glucose टूटने पर बनने वाला तीन-carbon का पदार्थ",
+         "everyday_image": "एक छह हिस्सों की पट्टी से बनी दो तीन-हिस्सों वाली पट्टियाँ"
+        },
+        {
+         "term": "ATP",
+         "plain_meaning": "cell के काम में इस्तेमाल होने वाली energy पहुँचाने वाला molecule",
+         "everyday_image": "काम चलाने के लिए बार-बार charge होने वाली छोटी battery"
+        }
+       ],
+       "why_chain": [
+        {
+         "step": "A fair energy comparison needs the same starting amount: one glucose molecule.",
+         "basis": "standard"
+        },
+        {
+         "step": "Fermentation leaves only two net ATP, while aerobic conditions yield many more.",
+         "basis": "book"
+        },
+        {
+         "step": "Additional aerobic energy capture uses further oxidation and oxidative phosphorylation.",
+         "basis": "standard"
+        }
+       ],
+       "example_or_place": "Follow one glucose through glycolysis, then compare fermentation with the aerobic route.",
+       "consequence": "Fuel use and useful ATP recovery are not the same thing.",
+       "visual_verb": "Subtract two invested ATP from four formed ATP, then extend the aerobic branch.",
+       "level_extra": "This page does not specify an exact aerobic ATP total; do not insert one into the book statement.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "deep",
+      "deep_why": "numerical",
+      "role": "teach"
+     },
+     {
+      "item_id": "i4",
+      "kind": "list_point",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0010-b0011",
+       "p0010-b0012"
+      ],
+      "where_on_page": "upper middle, third bullet",
+      "content": "• NADH is oxidised to NAD⁺ rather slowly in fermentation, however the reaction is very vigorous in case of aerobic respiration.",
+      "content_type": "comparison",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "compare",
+        "question": "How does the book compare NADH oxidation in the two routes?",
+        "answer": "It describes oxidation of NADH to NAD⁺ as rather slow in fermentation and very vigorous in aerobic respiration.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "difference",
+        "question": "What receives the electrons in fermentation versus aerobic respiration?",
+        "answer": "In fermentation an organic acceptor receives electrons from NADH. In aerobic respiration electrons enter an electron transport system and ultimately reduce oxygen.",
+        "basis": "outside"
+       },
+       {
+        "depth": 2,
+        "ask": "why",
+        "question": "Why must NADH be converted back to NAD⁺?",
+        "answer": "Glycolysis needs NAD⁺ as an electron acceptor. Regeneration prevents the available NAD⁺ pool from becoming exhausted.",
+        "basis": "outside"
+       },
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What do NADH and NAD⁺ represent?",
+        "answer": "They are the reduced and oxidised forms of nicotinamide adenine dinucleotide. The superscript plus indicates charge, not an instruction to add; the symbols have no measurement units.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "oxidation and reduction as electron transfer",
+       "NAD⁺ reduction during glycolysis",
+       "electron carriers"
+      ],
+      "exam_importance": "high",
+      "exam_note": "Know the NCERT wording and that NAD⁺ regeneration allows glycolysis to continue.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "NADH",
+         "plain_meaning": "electrons लेकर चलने वाला NAD का reduced रूप",
+         "everyday_image": "सामान लेकर लौटती delivery गाड़ी"
+        },
+        {
+         "term": "NAD⁺",
+         "plain_meaning": "electrons लेने के लिए उपलब्ध NAD का oxidised रूप",
+         "everyday_image": "अगला सामान लेने को तैयार खाली गाड़ी"
+        },
+        {
+         "term": "oxidised",
+         "plain_meaning": "electrons छोड़कर oxidised रूप में बदलना",
+         "everyday_image": "गाड़ी का अपना सामान उतार देना"
+        }
+       ],
+       "why_chain": [
+        {
+         "step": "Glycolysis needs a renewed supply of NAD⁺ to keep accepting electrons.",
+         "basis": "standard"
+        },
+        {
+         "step": "Oxidising NADH regenerates that NAD⁺.",
+         "basis": "standard"
+        },
+        {
+         "step": "The page contrasts slow regeneration in fermentation with vigorous oxidation in aerobic respiration.",
+         "basis": "book"
+        }
+       ],
+       "example_or_place": "Compare the NADH-to-NAD⁺ return step on the two respiratory branches.",
+       "consequence": "Regeneration of an electron carrier is distinct from the amount of ATP produced.",
+       "visual_verb": "Unload an electron carrier and return it to glycolysis.",
+       "level_extra": "The rate wording is qualitative; it supplies no universal rate constant or numerical comparison.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "teach"
+     },
+     {
+      "item_id": "i5",
+      "kind": "heading",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0010-b0013"
+      ],
+      "where_on_page": "middle, blue section heading",
+      "content": "12.6 AMPHIBOLIC PATHWAY",
+      "content_type": "none",
+      "type_note": "",
+      "teachable": false,
+      "teacher_understanding": [],
+      "prerequisites": [],
+      "exam_importance": "high",
+      "exam_note": "Section introducing the dual metabolic role of respiration.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [],
+       "why_chain": [],
+       "example_or_place": "",
+       "consequence": "",
+       "visual_verb": "",
+       "level_extra": "",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "heading"
+     },
+     {
+      "item_id": "i6",
+      "kind": "paragraph",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0010-b0014",
+       "p0010-b0015"
+      ],
+      "where_on_page": "middle, opening of section 12.6",
+      "content": "Glucose is the favoured substrate for respiration. All carbohydrates are usually first converted into glucose before they are used for respiration.",
+      "content_type": "process",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "how",
+        "question": "How are carbohydrates usually prepared for respiration?",
+        "answer": "They are first converted into glucose, the favoured respiratory substrate.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "when",
+        "question": "When does this conversion occur in relation to respiratory use?",
+        "answer": "It usually precedes their use in respiration.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "why",
+        "question": "Why is conversion to glucose a useful organising idea?",
+        "answer": "It connects different carbohydrate sources to the familiar glycolytic route instead of requiring a separate full respiratory pathway for each source.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "carbohydrates include sugars and starch",
+       "glucose enters glycolysis"
+      ],
+      "exam_importance": "high",
+      "exam_note": "Glucose is favoured, not the only respiratory substrate; retain the qualifier 'usually'.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "substrate",
+         "plain_meaning": "वह पदार्थ जिस पर कोई reaction या pathway काम करता है",
+         "everyday_image": "चक्की में डाला जाने वाला अनाज"
+        },
+        {
+         "term": "favoured",
+         "plain_meaning": "जिसका इस्तेमाल सामान्य तौर पर पसंद किया जाता है",
+         "everyday_image": "कई रास्तों में रोज़ इस्तेमाल होने वाला मुख्य रास्ता"
+        }
+       ],
+       "why_chain": [
+        {
+         "step": "Respiration must obtain usable fuel from different carbohydrates.",
+         "basis": "standard"
+        },
+        {
+         "step": "Carbohydrates are usually converted to glucose before respiratory use.",
+         "basis": "book"
+        },
+        {
+         "step": "This leads into the already familiar glycolytic entry route.",
+         "basis": "standard"
+        }
+       ],
+       "example_or_place": "Standard example: stored starch in a germinating seed can supply sugars for respiration.",
+       "consequence": "The next question is how non-carbohydrate fuels join the same pathway.",
+       "visual_verb": "Funnel carbohydrate sources into glucose.",
+       "level_extra": "Do not replace 'usually' with an absolute claim about every carbohydrate route.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "teach"
+     },
+     {
+      "item_id": "i7",
+      "kind": "paragraph",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0010-b0016",
+       "p0010-b0017",
+       "p0010-b0018",
+       "p0010-b0019"
+      ],
+      "where_on_page": "middle, substrate-entry introduction",
+      "content": "Other substrates can also be respired, as has been mentioned earlier, but then they do not enter the respiratory pathway at the first step. See Figure 12.6 to see the points of entry of different substrates in the respiratory pathway.",
+      "content_type": "process",
+      "type_note": "The reference to earlier discussion is not a timeline; the content concerns entry into a metabolic pathway.",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "how",
+        "question": "How can respiration use fuels other than glucose?",
+        "answer": "Other substrates enter at different points of the respiratory pathway rather than at its first step.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "when",
+        "question": "When do these substrates join the pathway?",
+        "answer": "They join after being converted into compounds that correspond to particular respiratory intermediates.",
+        "basis": "outside"
+       },
+       {
+        "depth": 2,
+        "ask": "why",
+        "question": "Why need they not all become glucose first?",
+        "answer": "A pathway can accept a suitable intermediate at a later reaction; a substrate need not pass through steps before its entry compound.",
+        "basis": "outside"
+       },
+       {
+        "depth": 1,
+        "ask": "where",
+        "question": "Where does the book direct the reader to see the entry map?",
+        "answer": "Figure 12.6; that figure is referenced but not displayed on this page.",
+        "basis": "book"
+       }
+      ],
+      "prerequisites": [
+       "a metabolic pathway consists of linked reactions",
+       "glycolysis and Krebs’ cycle have intermediates"
+      ],
+      "exam_importance": "high",
+      "exam_note": "Respiration is not restricted to glucose or entry at the beginning of glycolysis.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "points of entry",
+         "plain_meaning": "pathway में अलग-अलग पदार्थों के जुड़ने की जगहें",
+         "everyday_image": "मुख्य सड़क में बीच-बीच से जुड़ती गलियाँ"
+        }
+       ],
+       "why_chain": [
+        {
+         "step": "Cells may need to respire fuels other than glucose.",
+         "basis": "book"
+        },
+        {
+         "step": "Those fuels join at different entry points rather than the first step.",
+         "basis": "book"
+        },
+        {
+         "step": "Conversion into a suitable intermediate makes that later entry possible.",
+         "basis": "standard"
+        }
+       ],
+       "example_or_place": "The following examples map fats and proteins onto the respiratory pathway.",
+       "consequence": "Build a shared route with several entry junctions, not several unrelated complete routes.",
+       "visual_verb": "Merge side routes into different junctions of one pathway.",
+       "level_extra": "The referenced figure is absent; no unseen labels or arrows are asserted.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "teach"
+     },
+     {
+      "item_id": "i8",
+      "kind": "paragraph",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0010-b0019",
+       "p0010-b0020",
+       "p0010-b0021",
+       "p0010-b0022"
+      ],
+      "where_on_page": "middle, fat and glycerol entry routes",
+      "content": "Fats would need to be broken down into glycerol and fatty acids first. If fatty acids were to be respired they would first be degraded to acetyl CoA and enter the pathway. Glycerol would enter the pathway after being converted to PGAL.",
+      "content_type": "process",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "how",
+        "question": "How do the two components of fats enter respiration?",
+        "answer": "Fats first yield glycerol and fatty acids. Fatty acids are degraded to acetyl CoA, whereas glycerol is converted to PGAL before entry.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "when",
+        "question": "When can fatty acids and glycerol enter the shared respiratory pathway?",
+        "answer": "Fatty acids enter after conversion to acetyl CoA, and glycerol after conversion to PGAL.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "why",
+        "question": "Why must the two branches be kept distinct?",
+        "answer": "Their different chemical structures require different conversions: fatty-acid breakdown supplies acetyl units, while glycerol can supply a three-carbon glycolytic intermediate.",
+        "basis": "outside"
+       },
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What are acetyl CoA and PGAL?",
+        "answer": "Acetyl CoA is acetyl coenzyme A, carrying a two-carbon acetyl group. PGAL is phosphoglyceraldehyde, also called glyceraldehyde-3-phosphate, a three-carbon glycolytic intermediate. These names are not numerical formulae and carry no units.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "fats contain glycerol and fatty acids",
+       "glycolysis intermediates",
+       "acetyl CoA links fuel breakdown to Krebs’ cycle"
+      ],
+      "exam_importance": "high",
+      "exam_note": "Match fatty acids → acetyl CoA and glycerol → PGAL; do not reverse them.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "glycerol",
+         "plain_meaning": "fat का तीन-carbon वाला हिस्सा, जिससे fatty acids जुड़े होते हैं",
+         "everyday_image": "कई लटकनों को जोड़कर रखने वाला छोटा holder"
+        },
+        {
+         "term": "fatty acids",
+         "plain_meaning": "fat के लंबे carbon-chain वाले हिस्से",
+         "everyday_image": "holder से जुड़ी लंबी डोरियाँ"
+        },
+        {
+         "term": "acetyl CoA",
+         "plain_meaning": "दो-carbon acetyl हिस्सा लेकर चलने वाला coenzyme A",
+         "everyday_image": "दो टुकड़ों का सामान लेकर जंक्शन पर आती गाड़ी"
+        },
+        {
+         "term": "PGAL",
+         "plain_meaning": "glycolysis में मिलने वाला तीन-carbon phosphate वाला पदार्थ",
+         "everyday_image": "मुख्य रास्ते के बीच में मौजूद तीन हिस्सों वाला पड़ाव"
+        }
+       ],
+       "why_chain": [
+        {
+         "step": "A fat molecule cannot simply enter glycolysis intact.",
+         "basis": "standard"
+        },
+        {
+         "step": "It is first separated into glycerol and fatty acids.",
+         "basis": "book"
+        },
+        {
+         "step": "The branches become PGAL and acetyl CoA respectively, providing different entry points.",
+         "basis": "book"
+        }
+       ],
+       "example_or_place": "Follow one fat molecule into two branches; standard application: use of stored fat in an oil-rich germinating seed.",
+       "consequence": "Acetyl CoA will next serve as the key example of an intermediate also used for synthesis.",
+       "visual_verb": "Split fat and merge its two branches at separate junctions.",
+       "level_extra": "Recognise PGAL as glyceraldehyde-3-phosphate; fatty-acid conversion to acetyl CoA is explained by β-oxidation at standard textbook level.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "deep",
+      "deep_why": "application",
+      "role": "teach"
+     },
+     {
+      "item_id": "i9",
+      "kind": "paragraph",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0010-b0022",
+       "p0010-b0023",
+       "p0010-b0024",
+       "p0010-b0025"
+      ],
+      "where_on_page": "middle, end of first section paragraph",
+      "content": "The proteins would be degraded by proteases and the individual amino acids (after deamination) depending on their structure would enter the pathway at some stage within the Krebs’ cycle or even as pyruvate or acetyl CoA.",
+      "content_type": "process",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "how",
+        "question": "How does protein become respiratory fuel?",
+        "answer": "Proteases degrade proteins to individual amino acids. After deamination, their structure determines entry within the Krebs’ cycle or as pyruvate or acetyl CoA.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "when",
+        "question": "When does deamination occur in this sequence?",
+        "answer": "After amino acids are obtained from protein and before their remaining carbon framework is used through respiratory entry routes.",
+        "basis": "outside"
+       },
+       {
+        "depth": 2,
+        "ask": "why",
+        "question": "Why do different amino acids have different entry points?",
+        "answer": "After removal of the amino group, their carbon skeletons differ and are converted to different respiratory intermediates.",
+        "basis": "outside"
+       },
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What do proteases and deamination mean?",
+        "answer": "Proteases are enzymes that break peptide bonds in proteins. Deamination removes an amino group from an amino acid; it is not the same step as protein digestion.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "proteins are made of amino acids",
+       "enzymes catalyse reactions",
+       "pyruvate, acetyl CoA and Krebs’ cycle"
+      ],
+      "exam_importance": "high",
+      "exam_note": "Remember all three listed entry possibilities and the requirement for deamination.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "proteases",
+         "plain_meaning": "protein को छोटे टुकड़ों में तोड़ने वाले enzymes",
+         "everyday_image": "मोती की माला के जोड़ काटने वाली कैंची"
+        },
+        {
+         "term": "deamination",
+         "plain_meaning": "amino acid से amino group हटाना",
+         "everyday_image": "मुख्य ढाँचा बचाकर उससे जुड़ा एक tag निकालना"
+        },
+        {
+         "term": "Krebs’ cycle",
+         "plain_meaning": "respiration की reactions का चक्कर, जिसमें कई intermediate पदार्थ बनते हैं",
+         "everyday_image": "गोल सड़क जिसमें अलग-अलग जगहों पर रास्ते जुड़ते हैं"
+        },
+        {
+         "term": "pyruvate",
+         "plain_meaning": "glycolysis के अंत में मिलने वाला तीन-carbon पदार्थ; pyruvic acid का ion वाला रूप",
+         "everyday_image": "glucose टूटने के बाद का तीन हिस्सों वाला पैकेट"
+        }
+       ],
+       "why_chain": [
+        {
+         "step": "Protein must be converted into usable smaller components before respiratory use.",
+         "basis": "standard"
+        },
+        {
+         "step": "Proteases release amino acids, which undergo deamination.",
+         "basis": "book"
+        },
+        {
+         "step": "Their structures determine entry as pyruvate, acetyl CoA or Krebs’ cycle intermediates.",
+         "basis": "book"
+        }
+       ],
+       "example_or_place": "Trace a protein chain to separate amino acids, then fan their carbon skeletons into the three stated entry possibilities.",
+       "consequence": "Protein metabolism joins the same shared intermediate network used by carbohydrates and fats.",
+       "visual_verb": "Cut a chain, remove amino-group tags and route the remaining skeletons.",
+       "level_extra": "NEET trap: proteolysis and deamination are distinct; amino acids do not share one compulsory entry point.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "teach"
+     },
+     {
+      "item_id": "i10",
+      "kind": "paragraph",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0010-b0026",
+       "p0010-b0027",
+       "p0010-b0028"
+      ],
+      "where_on_page": "lower half, start of second paragraph",
+      "content": "Since respiration involves breakdown of substrates, the respiratory process has traditionally been considered a catabolic process and the respiratory pathway as a catabolic pathway.",
+      "content_type": "cause_effect",
+      "type_note": "The statement explains why respiration was considered catabolic, rather than giving a sequence of process steps.",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "why",
+        "question": "Why does respiration initially appear to be a catabolic pathway?",
+        "answer": "Its familiar role is the breakdown of respiratory substrates, so it has traditionally been described as catabolic.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "how",
+        "question": "How should a learner test whether this description is sufficient?",
+        "answer": "Check whether the pathway only breaks substances down or also supplies compounds for their synthesis.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "respiration breaks down fuels",
+       "respiratory substrates enter at different intermediates"
+      ],
+      "exam_importance": "high",
+      "exam_note": "Catabolism describes a genuine role of respiration but not its complete metabolic role.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "catabolic process",
+         "plain_meaning": "बड़े पदार्थों को छोटे पदार्थों में तोड़ने का काम",
+         "everyday_image": "बड़ी बनी चीज़ खोलकर उसके छोटे हिस्से अलग करना"
+        }
+       ],
+       "why_chain": [
+        {
+         "step": "We need a name for the substrate-breaking role of respiration.",
+         "basis": "standard"
+        },
+        {
+         "step": "Because it breaks down substrates, respiration has traditionally been called catabolic.",
+         "basis": "book"
+        },
+        {
+         "step": "That description must be checked against its additional role in synthesis.",
+         "basis": "standard"
+        }
+       ],
+       "example_or_place": "Recall fatty-acid breakdown to acetyl CoA.",
+       "consequence": "Sets up the book's challenge to an exclusively catabolic description.",
+       "visual_verb": "Label the breakdown side, then leave space for another function.",
+       "level_extra": "Do not reject the catabolic role; reject the claim that it is the whole story.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "teach"
+     },
+     {
+      "item_id": "i11",
+      "kind": "question",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0010-b0028",
+       "p0010-b0029"
+      ],
+      "where_on_page": "lower half, rhetorical question in second paragraph",
+      "content": "But is this understanding correct?",
+      "content_type": "none",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What understanding is the book asking us to reconsider?",
+        "answer": "The view that the respiratory pathway should be described as catabolic rather than recognising its involvement in both breakdown and synthesis.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "why",
+        "question": "Why is the traditional description incomplete?",
+        "answer": "Respiratory intermediates are also withdrawn for synthesis, so the pathway participates in anabolism as well as catabolism.",
+        "basis": "book"
+       }
+      ],
+      "prerequisites": [
+       "catabolism means breakdown",
+       "respiratory intermediates"
+      ],
+      "exam_importance": "high",
+      "exam_note": "Conceptual prompt answered by the amphibolic conclusion.",
+      "tests_item_ids": [
+       "i10",
+       "i12",
+       "i13",
+       "i14"
+      ],
+      "unpack": {
+       "terms": [],
+       "why_chain": [],
+       "example_or_place": "",
+       "consequence": "",
+       "visual_verb": "",
+       "level_extra": "",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "in_text_question"
+     },
+     {
+      "item_id": "i12",
+      "kind": "paragraph",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0010-b0029",
+       "p0010-b0030",
+       "p0010-b0031",
+       "p0010-b0032",
+       "p0010-b0033"
+      ],
+      "where_on_page": "lower half, explanation after rhetorical question",
+      "content": "We have discussed above, at which points in the respiratory pathway different substrates would enter if they were to be respired and used to derive energy. What is important to recognise is that it is these very compounds that would be withdrawn from the respiratory pathway for the synthesis of the said substrates.",
+      "content_type": "cause_effect",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "why",
+        "question": "Why does the substrate-entry map also matter for synthesis?",
+        "answer": "The compounds involved at entry points can also be withdrawn from the respiratory pathway to supply synthesis of those substrates.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "how",
+        "question": "How does withdrawal turn an energy pathway into a source of building material?",
+        "answer": "An intermediate can be diverted from continued respiratory processing into a biosynthetic route, providing a starting carbon framework for a larger molecule.",
+        "basis": "outside"
+       },
+       {
+        "depth": 2,
+        "ask": "exception",
+        "question": "Does this mean a biosynthetic pathway simply reverses every breakdown reaction?",
+        "answer": "No. Sharing an intermediate does not mean that the complete degradative and synthetic pathways use identical enzymes or are exact reversals.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "different respiratory entry compounds",
+       "a metabolic intermediate is a compound between pathway steps",
+       "breakdown versus synthesis"
+      ],
+      "exam_importance": "high",
+      "exam_note": "The key evidence for amphibolic function is withdrawal of intermediates for biosynthesis.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "withdrawn",
+         "plain_meaning": "pathway से किसी पदार्थ को निकालकर दूसरे काम में लगाना",
+         "everyday_image": "रसोई की रखी सामग्री में से थोड़ा हिस्सा दूसरी dish के लिए निकालना"
+        },
+        {
+         "term": "synthesis",
+         "plain_meaning": "छोटे पदार्थ जोड़कर नया या बड़ा पदार्थ बनाना",
+         "everyday_image": "अलग हिस्सों को जोड़कर खिलौना बनाना"
+        }
+       ],
+       "why_chain": [
+        {
+         "step": "An organism needs building materials as well as energy.",
+         "basis": "standard"
+        },
+        {
+         "step": "Compounds at respiratory entry points can be withdrawn for synthesis.",
+         "basis": "book"
+        },
+        {
+         "step": "The respiratory network therefore links fuel use with construction of molecules.",
+         "basis": "book"
+        }
+       ],
+       "example_or_place": "The following acetyl CoA example makes the withdrawal idea concrete.",
+       "consequence": "The pathway must be classified by both its degradative and biosynthetic roles.",
+       "visual_verb": "Divert an intermediate from the main route into a synthesis branch.",
+       "level_extra": "A shared intermediate is not evidence that every reaction reverses.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "deep",
+      "deep_why": "subtle",
+      "role": "teach"
+     },
+     {
+      "item_id": "i13",
+      "kind": "example",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0010-b0033",
+       "p0010-b0034",
+       "p0010-b0035",
+       "p0010-b0036",
+       "p0010-b0037",
+       "p0010-b0038",
+       "p0010-b0039"
+      ],
+      "where_on_page": "lower half, fatty-acid and protein examples",
+      "content": "Hence, fatty acids would be broken down to acetyl CoA before entering the respiratory pathway when it is used as a substrate. But when the organism needs to synthesise fatty acids, acetyl CoA would be withdrawn from the respiratory pathway for it. Hence, the respiratory pathway comes into the picture both during breakdown and synthesis of fatty acids. Similarly, during breakdown and synthesis of protein too, respiratory intermediates form the link.",
+      "content_type": "cause_effect",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "why",
+        "question": "Why is acetyl CoA a convincing example of the pathway's dual role?",
+        "answer": "Fatty-acid breakdown supplies acetyl CoA for respiration, whereas fatty-acid synthesis uses acetyl CoA withdrawn from the respiratory pathway.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "how",
+        "question": "How does the direction of use depend on the organism's need?",
+        "answer": "When fatty acids are respiratory fuel, their breakdown feeds acetyl CoA into the pathway. When fatty acids are needed for synthesis, acetyl CoA is taken from the pathway.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "How is protein metabolism linked to the same idea?",
+        "answer": "The page states that respiratory intermediates link both protein breakdown and protein synthesis.",
+        "basis": "book"
+       },
+       {
+        "depth": 3,
+        "ask": "why",
+        "question": "Why can respiratory intermediates help make protein without being proteins themselves?",
+        "answer": "Their carbon frameworks can help form amino acids, which can then be assembled into proteins. Amino-acid synthesis also requires a nitrogen source.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "fatty acids enter as acetyl CoA",
+       "proteins are assembled from amino acids",
+       "withdrawal of metabolic intermediates"
+      ],
+      "exam_importance": "high",
+      "exam_note": "Use fatty acids ↔ acetyl CoA as the explicit NCERT example; protein metabolism provides the parallel link.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "respiratory intermediates",
+         "plain_meaning": "respiration के बीच के पड़ावों पर बनने और इस्तेमाल होने वाले पदार्थ",
+         "everyday_image": "एक काम के बीच में तैयार हिस्से, जो दूसरे काम में भी लग सकते हैं"
+        }
+       ],
+       "why_chain": [
+        {
+         "step": "The organism may need either energy from fatty acids or new fatty acids.",
+         "basis": "book"
+        },
+        {
+         "step": "Breakdown supplies acetyl CoA, while synthesis draws acetyl CoA from the pathway.",
+         "basis": "book"
+        },
+        {
+         "step": "Protein breakdown and synthesis are likewise linked by respiratory intermediates.",
+         "basis": "book"
+        }
+       ],
+       "example_or_place": "Hold acetyl CoA fixed as the central junction and change the need from fuel breakdown to fatty-acid synthesis.",
+       "consequence": "The same network supports both breakdown and construction; this justifies the term amphibolic.",
+       "visual_verb": "Feed acetyl CoA into the junction, then divert it out toward synthesis.",
+       "level_extra": "The two directions represent different metabolic uses, not a claim that all reactions occur simultaneously or simply reverse.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "deep",
+      "deep_why": "application",
+      "role": "teach"
+     },
+     {
+      "item_id": "i14",
+      "kind": "definition",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0010-b0039",
+       "p0010-b0040",
+       "p0010-b0041",
+       "p0010-b0042",
+       "p0010-b0043"
+      ],
+      "where_on_page": "bottom, concluding lines",
+      "content": "Breaking down processes within the living organism is catabolism, and synthesis is anabolism. Because the respiratory pathway is involved in both anabolism and catabolism, it would hence be better to consider the respiratory pathway as an amphibolic pathway rather than as a catabolic one.",
+      "content_type": "definition",
+      "type_note": "The concluding reasoning establishes the meanings of catabolism, anabolism and amphibolic pathway; definition is the primary teaching function.",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What do catabolism, anabolism and amphibolic pathway mean?",
+        "answer": "Catabolism means breakdown within a living organism; anabolism means synthesis. A pathway involved in both, as respiration is, is described as amphibolic.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "evidence",
+        "question": "What evidence on this page supports calling respiration amphibolic?",
+        "answer": "Fatty acids supply acetyl CoA during breakdown, but acetyl CoA is withdrawn for their synthesis. Respiratory intermediates also link protein breakdown and synthesis.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "why",
+        "question": "Why is amphibolic more complete than simply catabolic?",
+        "answer": "It includes both demonstrated functions of the respiratory pathway rather than naming only substrate breakdown.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "difference",
+        "question": "How should these three terms be kept distinct in an exam?",
+        "answer": "Catabolic identifies breakdown, anabolic identifies synthesis, and amphibolic identifies participation in both. Amphibolic does not mean that every individual reaction performs both jobs.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "breakdown and synthesis of biological molecules",
+       "acetyl CoA links fatty-acid breakdown and synthesis",
+       "respiratory intermediates can be withdrawn"
+      ],
+      "exam_importance": "high",
+      "exam_note": "Core NEET conclusion: the respiratory pathway is amphibolic, not exclusively catabolic.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "catabolism",
+         "plain_meaning": "जीव में पदार्थों को तोड़ने वाले काम",
+         "everyday_image": "बनी हुई माला खोलकर मोती अलग करना"
+        },
+        {
+         "term": "anabolism",
+         "plain_meaning": "जीव में पदार्थ बनाने वाले काम",
+         "everyday_image": "अलग मोतियों से माला बनाना"
+        },
+        {
+         "term": "amphibolic pathway",
+         "plain_meaning": "ऐसा pathway जो तोड़ने और बनाने, दोनों कामों से जुड़ा हो",
+         "everyday_image": "एक साझा workshop जहाँ सामान खोला भी जाता है और नए काम के लिए हिस्से दिए भी जाते हैं"
+        }
+       ],
+       "why_chain": [
+        {
+         "step": "A breakdown-only label cannot describe a pathway that also supplies synthesis.",
+         "basis": "standard"
+        },
+        {
+         "step": "Respiration participates in catabolism and anabolism.",
+         "basis": "book"
+        },
+        {
+         "step": "Therefore amphibolic is the better description of its complete role.",
+         "basis": "book"
+        }
+       ],
+       "example_or_place": "Use the acetyl CoA junction as the evidence before introducing the name amphibolic.",
+       "consequence": "Respiration is understood as part of an interconnected metabolic network, not merely an ATP-producing breakdown line.",
+       "visual_verb": "Bracket breakdown and synthesis together under amphibolic.",
+       "level_extra": "Memory cue: 'amphi' suggests both; classify the pathway's roles, not every reaction separately.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "teach"
+     }
+    ],
+    "boilerplate_block_ids": [
+     "p0010-b0001",
+     "p0010-b0044"
+    ],
+    "text_image_disagreements": []
+   },
+   "code_problems": [],
+   "observed": {
+    "type_check": [
+     {
+      "item_id": "i1",
+      "ai_type": "none",
+      "code_type": null,
+      "strength": "none",
+      "evidence": [],
+      "status": "code_silent",
+      "type_note": ""
+     },
+     {
+      "item_id": "i2",
+      "ai_type": "comparison",
+      "code_type": "comparison",
+      "strength": "strong",
+      "evidence": [
+       "pattern 'whereas'",
+       "'whereas'"
+      ],
+      "status": "agree",
+      "type_note": ""
+     },
+     {
+      "item_id": "i3",
+      "ai_type": "comparison",
+      "code_type": "comparison",
+      "strength": "strong",
+      "evidence": [
+       "pattern 'whereas'",
+       "'whereas'"
+      ],
+      "status": "agree",
+      "type_note": ""
+     },
+     {
+      "item_id": "i4",
+      "ai_type": "comparison",
+      "code_type": null,
+      "strength": "none",
+      "evidence": [],
+      "status": "code_silent",
+      "type_note": ""
+     },
+     {
+      "item_id": "i5",
+      "ai_type": "none",
+      "code_type": null,
+      "strength": "none",
+      "evidence": [],
+      "status": "code_silent",
+      "type_note": ""
+     },
+     {
+      "item_id": "i6",
+      "ai_type": "process",
+      "code_type": "process",
+      "strength": "weak",
+      "evidence": [
+       "'first'"
+      ],
+      "status": "agree",
+      "type_note": ""
+     },
+     {
+      "item_id": "i7",
+      "ai_type": "process",
+      "code_type": "process",
+      "strength": "strong",
+      "evidence": [
+       "'first'",
+       "'then'"
+      ],
+      "status": "agree",
+      "type_note": "The reference to earlier discussion is not a timeline; the content concerns entry into a metabolic pathway."
+     },
+     {
+      "item_id": "i8",
+      "ai_type": "process",
+      "code_type": "process",
+      "strength": "weak",
+      "evidence": [
+       "'first'"
+      ],
+      "status": "agree",
+      "type_note": ""
+     },
+     {
+      "item_id": "i9",
+      "ai_type": "process",
+      "code_type": "process",
+      "strength": "weak",
+      "evidence": [
+       "'after'"
+      ],
+      "status": "agree",
+      "type_note": ""
+     },
+     {
+      "item_id": "i10",
+      "ai_type": "cause_effect",
+      "code_type": "process",
+      "strength": "weak",
+      "evidence": [
+       "'process'"
+      ],
+      "status": "explained",
+      "type_note": "The statement explains why respiration was considered catabolic, rather than giving a sequence of process steps."
+     },
+     {
+      "item_id": "i11",
+      "ai_type": "none",
+      "code_type": null,
+      "strength": "none",
+      "evidence": [],
+      "status": "role",
+      "type_note": ""
+     },
+     {
+      "item_id": "i12",
+      "ai_type": "cause_effect",
+      "code_type": "cause_effect",
+      "strength": "strong",
+      "evidence": [
+       "pattern 'Hence'",
+       "'hence'"
+      ],
+      "status": "agree",
+      "type_note": ""
+     },
+     {
+      "item_id": "i13",
+      "ai_type": "cause_effect",
+      "code_type": "cause_effect",
+      "strength": "strong",
+      "evidence": [
+       "pattern 'Hence'",
+       "'hence'"
+      ],
+      "status": "agree",
+      "type_note": ""
+     },
+     {
+      "item_id": "i14",
+      "ai_type": "definition",
+      "code_type": "cause_effect",
+      "strength": "strong",
+      "evidence": [
+       "pattern 'Because'",
+       "'because'"
+      ],
+      "status": "explained",
+      "type_note": "The concluding reasoning establishes the meanings of catabolism, anabolism and amphibolic pathway; definition is the primary teaching function."
+     }
+    ],
+    "type_summary": {
+     "agree": 8,
+     "code_silent": 3,
+     "explained": 2,
+     "role": 1
+    }
+   },
+   "review": {
+    "route": "codex-checker",
+    "provider": "openai",
+    "model": "gpt-6.1-sol",
+    "via": "codex",
+    "returned_model": "gpt-6.1-sol",
+    "request_hash": "e885552ca6360e6cdf4add7698e063e7bf28f0097598759da9072783fa33d195",
+    "cache_hit": false,
+    "attempts": 1,
+    "input_tokens": 19749,
+    "output_tokens": 1273,
+    "cost_usd": 0.0,
+    "value": {
+     "notes": {
+      "about": "The unit compares fermentation with aerobic respiration, maps alternative substrate entry routes, and explains respiration's amphibolic role.",
+      "key_questions": [
+       "How do the two respiratory routes differ in breakdown, ATP yield and NADH oxidation?",
+       "How do fats and proteins enter respiration?",
+       "Why does withdrawal of intermediates establish an amphibolic role?"
+      ],
+      "decisions": [
+       {
+        "decision": "Pass the understanding.",
+        "reason": "All visible teaching content is captured and explained at an appropriate NEET level."
+       },
+       {
+        "decision": "Accept the revised content types.",
+        "reason": "The substrate-entry discussion is biochemical, not historical; the concluding definition includes its supporting reasoning."
+       }
+      ],
+      "uncertain": [
+       "Figure 12.6 is not visible on this page, so its contents cannot be reviewed."
+      ]
+     },
+     "verdict": "pass",
+     "missing": [],
+     "wrong": [],
+     "shallow": [],
+     "checklist": [
+      {
+       "rule_id": "EV-U01",
+       "met": true,
+       "note": "Questions establish the comparison or metabolic need; concrete prerequisites accompany each concept."
+      },
+      {
+       "rule_id": "EV-U02",
+       "met": true,
+       "note": "Comparison proceeds by criteria, followed by entry routes, withdrawal and classification."
+      },
+      {
+       "rule_id": "EV-U03",
+       "met": true,
+       "note": "No historical teaching; 'earlier' correctly does not generate a timeline."
+      },
+      {
+       "rule_id": "EV-U04",
+       "met": true,
+       "note": "Entry and withdrawal layers are distinguished, with acetyl CoA as their shared example."
+      },
+      {
+       "rule_id": "EV-U05",
+       "met": true,
+       "note": "The catabolic interpretation is introduced and its insufficiency demonstrated."
+      },
+      {
+       "rule_id": "G-01",
+       "met": true,
+       "note": "Book statements and standard supplementary explanations are distinguished."
+      },
+      {
+       "rule_id": "G-02",
+       "met": true,
+       "note": "Mechanisms, terminology, examples and exam traps provide teacher-level depth."
+      },
+      {
+       "rule_id": "G-03",
+       "met": true,
+       "note": "Maker notes include scope, decisions with reasons and uncertainty."
+      },
+      {
+       "rule_id": "G-05",
+       "met": true,
+       "note": "No substantive source teaching is truncated or merged away."
+      },
+      {
+       "rule_id": "G-06",
+       "met": true,
+       "note": "Explanations connect source statements to meaning, mechanism and consequences."
+      },
+      {
+       "rule_id": "G-07",
+       "met": true,
+       "note": "Depth and exam guidance suit Class 11 and NEET."
+      },
+      {
+       "rule_id": "S1-01",
+       "met": true,
+       "note": "All visible substantive text is captured; no diagram appears on this page."
+      },
+      {
+       "rule_id": "S1-02",
+       "met": true,
+       "note": "Only running matter is boilerplate; the heading and introduction remain captured."
+      },
+      {
+       "rule_id": "S1-03",
+       "met": true,
+       "note": "No table is present."
+      },
+      {
+       "rule_id": "S1-04",
+       "met": true,
+       "note": "The absent referenced figure is not fabricated."
+      },
+      {
+       "rule_id": "S1-05",
+       "met": true,
+       "note": "CO₂, H₂O, NADH and NAD⁺ are preserved and explained."
+      },
+      {
+       "rule_id": "S1-06",
+       "met": true,
+       "note": "Questions address why, how, sequence and conceptual distinctions."
+      },
+      {
+       "rule_id": "S1-07",
+       "met": true,
+       "note": "Answer bases are appropriate; outside explanations are standard and correct."
+      },
+      {
+       "rule_id": "S1-08",
+       "met": true,
+       "note": "Types match their teaching functions; deviations are justified."
+      },
+      {
+       "rule_id": "S1-09",
+       "met": true,
+       "note": "Prerequisites name concrete biochemical concepts."
+      },
+      {
+       "rule_id": "S1-10",
+       "met": true,
+       "note": "Exam priorities and rhetorical-question links are sensible."
+      },
+      {
+       "rule_id": "S1-11",
+       "met": true,
+       "note": "No substantive text-image disagreement is apparent."
+      },
+      {
+       "rule_id": "S1-13",
+       "met": true,
+       "note": "Printed wording is retained; no relevant printed typo requires correction."
+      },
+      {
+       "rule_id": "S1-14",
+       "met": true,
+       "note": "Book and outside explanations occupy separate answers."
+      },
+      {
+       "rule_id": "S1-15",
+       "met": true,
+       "note": "Substantive concepts receive plain meanings, images, reasoning and consequences; the rhetorical question links to these explanations."
+      },
+      {
+       "rule_id": "S1-16",
+       "met": true,
+       "note": "Not applicable: no economics content."
+      },
+      {
+       "rule_id": "S2-11",
+       "met": true,
+       "note": "Deep items explain why; no topic-video durations are supplied for review."
+      }
+     ]
+    }
+   },
+   "review_problems": [],
+   "review_minor": [],
+   "passed": true,
+   "finished_at": 1797699196.8099828
+  }
+ ],
+ "avoid_rounds": [],
+ "cost_usd": 0.0,
+ "seconds": 231.1,
+ "navin_verdict": null
+}

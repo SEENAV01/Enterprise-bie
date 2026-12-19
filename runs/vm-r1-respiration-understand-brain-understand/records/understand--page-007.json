@@ -1,0 +1,3737 @@
+{
+ "schema": "bie.brain.process-record/1",
+ "section": "understand",
+ "unit": "page-007",
+ "status": "passed",
+ "instructions_version": "understand-page/5",
+ "rulebook_version": "aatma@1+canvas_profile@2026-11-03.1+content_types@2026-10-27.1+dikhane_ki_kitaab@2+econ_videos@2026-11-05.1+explanations@2026-10-24.3+level_profiles@2026-10-24.1+places@2026-11-03.1+saanche@2026-11-02.2+simple_hindi@2026-10-28.1+teacher_examples@2026-10-29.1+vision-2026-10-21@2026-10-21.18+visual_grammar@2026-10-31.1+visual_levels@2026-10-26.2+visual_verbs@2026-11-02.3",
+ "rulebook_digest": "6002725e0e68a352b4f8e284eb9daa8a212bfef31e578b765578a4d19c6abe5f",
+ "rules_used": [
+  "EV-U01",
+  "EV-U02",
+  "EV-U03",
+  "EV-U04",
+  "EV-U05",
+  "G-01",
+  "G-02",
+  "G-03",
+  "G-05",
+  "G-06",
+  "G-07",
+  "S1-01",
+  "S1-02",
+  "S1-03",
+  "S1-04",
+  "S1-05",
+  "S1-06",
+  "S1-07",
+  "S1-08",
+  "S1-09",
+  "S1-10",
+  "S1-11",
+  "S1-13",
+  "S1-14",
+  "S1-15",
+  "S1-16",
+  "S2-11"
+ ],
+ "maker_route": "codex",
+ "reviewer_route": "codex-checker",
+ "maker_model": "gpt-6.1-sol",
+ "reviewer_model": "gpt-6.1-sol",
+ "reviewer_independence": "same_model_temporary",
+ "inputs_digest": "af1949407e318583771d4484f12f4a75de26be97dc0d553e5fbf021c1bb9056a",
+ "card": {
+  "card": "bie.task-card/1",
+  "card_id": "understand.read_page@12-respiration-in-plants/page-007",
+  "section": "understand",
+  "task": "read_page",
+  "prefix": {
+   "prefix_id": "understand.read_page/4",
+   "rulebook_version": "aatma@1+canvas_profile@2026-11-03.1+content_types@2026-10-27.1+dikhane_ki_kitaab@2+econ_videos@2026-11-05.1+explanations@2026-10-24.3+level_profiles@2026-10-24.1+places@2026-11-03.1+saanche@2026-11-02.2+simple_hindi@2026-10-28.1+teacher_examples@2026-10-29.1+vision-2026-10-21@2026-10-21.18+visual_grammar@2026-10-31.1+visual_levels@2026-10-26.2+visual_verbs@2026-11-02.3",
+   "content_types_version": "2026-10-27.1",
+   "schema_id": "bie.brain.understand-page/5",
+   "sha256": "f2986fe3f05f08f555a4af7b1f0465c2b2984aea07f8f7930c50005a43c7f65a"
+  },
+  "unit": {
+   "unit_id": "page-007",
+   "title": "Page 7 of 13",
+   "pages": [
+    7
+   ]
+  },
+  "parts": [
+   {
+    "part_id": "b1",
+    "item_ids": [
+     "p0007-b0002"
+    ],
+    "type": "process",
+    "questions": [
+     "how",
+     "when"
+    ],
+    "focus": "BIE proposes process (strong): 'steps'; 'then'"
+   },
+   {
+    "part_id": "b2",
+    "item_ids": [
+     "p0007-b0004",
+     "p0007-b0005"
+    ],
+    "type": "process",
+    "questions": [
+     "how",
+     "when"
+    ],
+    "focus": "BIE proposes process (weak): 'cycle'"
+   },
+   {
+    "part_id": "b3",
+    "item_ids": [
+     "p0007-b0016"
+    ],
+    "type": "process",
+    "questions": [
+     "how",
+     "when"
+    ],
+    "focus": "BIE proposes process (weak): 'cycle'"
+   },
+   {
+    "part_id": "b4",
+    "item_ids": [
+     "p0007-b0025"
+    ],
+    "type": "process",
+    "questions": [
+     "how",
+     "when"
+    ],
+    "focus": "BIE proposes process (weak): 'cycle'"
+   },
+   {
+    "part_id": "b5",
+    "item_ids": [
+     "p0007-b0027"
+    ],
+    "type": "process",
+    "questions": [
+     "how",
+     "when"
+    ],
+    "focus": "BIE proposes process (strong): 'first'; 'cycle'"
+   },
+   {
+    "part_id": "b6",
+    "item_ids": [
+     "p0007-b0034"
+    ],
+    "type": "figure",
+    "questions": [
+     "what",
+     "which"
+    ],
+    "focus": "BIE proposes figure (strong): pattern 'Figure 12'; 'Figure'"
+   },
+   {
+    "part_id": "b7",
+    "item_ids": [
+     "p0007-b0021.2"
+    ],
+    "type": "process",
+    "questions": [
+     "how",
+     "when"
+    ],
+    "focus": "BIE proposes process (weak): 'cycle'"
+   },
+   {
+    "part_id": "b8",
+    "item_ids": [
+     "p0007-b0043"
+    ],
+    "type": "process",
+    "questions": [
+     "how",
+     "when"
+    ],
+    "focus": "BIE proposes process (weak): 'cycle'"
+   },
+   {
+    "part_id": "b9",
+    "item_ids": [
+     "p0007-b0054"
+    ],
+    "type": "process",
+    "questions": [
+     "how",
+     "when"
+    ],
+    "focus": "BIE proposes process (strong): 'process'; 'steps'"
+   },
+   {
+    "part_id": "b10",
+    "item_ids": [
+     "p0007-b0061"
+    ],
+    "type": "definition",
+    "questions": [
+     "what",
+     "evidence"
+    ],
+    "focus": "BIE proposes definition (strong): pattern 'is called'; 'is called'"
+   },
+   {
+    "part_id": "b11",
+    "item_ids": [
+     "p0007-b0062"
+    ],
+    "type": "structure",
+    "questions": [
+     "what",
+     "where"
+    ],
+    "focus": "BIE proposes structure (strong): 'membrane'; 'inner'"
+   },
+   {
+    "part_id": "img",
+    "item_ids": [
+     "p0007-image"
+    ],
+    "type": "none",
+    "questions": [
+     "what"
+    ],
+    "focus": "The page image: capture every table, diagram, label and arrow it shows (S1-01); its items get the type of what they show."
+   }
+  ],
+  "rules": [
+   "EV-U01",
+   "EV-U02",
+   "EV-U03",
+   "EV-U04",
+   "EV-U05",
+   "G-01",
+   "G-02",
+   "G-03",
+   "G-05",
+   "G-06",
+   "G-07",
+   "S1-01",
+   "S1-02",
+   "S1-03",
+   "S1-04",
+   "S1-05",
+   "S1-06",
+   "S1-07",
+   "S1-08",
+   "S1-09",
+   "S1-10",
+   "S1-11",
+   "S1-13",
+   "S1-14",
+   "S1-15",
+   "S1-16",
+   "S2-11"
+  ],
+  "output": {
+   "schema_id": "bie.brain.understand-page/5",
+   "mode": "full",
+   "max_output_tokens": 32000
+  },
+  "coverage": {
+   "must_cover": [
+    "p0007-b0002",
+    "p0007-b0002.2",
+    "p0007-b0004",
+    "p0007-b0005",
+    "p0007-b0007",
+    "p0007-b0009",
+    "p0007-b0010",
+    "p0007-b0011",
+    "p0007-b0013",
+    "p0007-b0016",
+    "p0007-b0018",
+    "p0007-b0019",
+    "p0007-b0022",
+    "p0007-b0025",
+    "p0007-b0027",
+    "p0007-b0029",
+    "p0007-b0031",
+    "p0007-b0033",
+    "p0007-b0034",
+    "p0007-b0003",
+    "p0007-b0004.2",
+    "p0007-b0004.3",
+    "p0007-b0005.2",
+    "p0007-b0006",
+    "p0007-b0008",
+    "p0007-b0009.2",
+    "p0007-b0011.2",
+    "p0007-b0012",
+    "p0007-b0012.2",
+    "p0007-b0013.2",
+    "p0007-b0013.3",
+    "p0007-b0013.4",
+    "p0007-b0015",
+    "p0007-b0016.2",
+    "p0007-b0017",
+    "p0007-b0018.2",
+    "p0007-b0019.2",
+    "p0007-b0019.3",
+    "p0007-b0021",
+    "p0007-b0021.2",
+    "p0007-b0023",
+    "p0007-b0025.2",
+    "p0007-b0026",
+    "p0007-b0027.2",
+    "p0007-b0028",
+    "p0007-b0028.2",
+    "p0007-b0028.3",
+    "p0007-b0029.2",
+    "p0007-b0030",
+    "p0007-b0035",
+    "p0007-b0036",
+    "p0007-b0038",
+    "p0007-b0040",
+    "p0007-b0041",
+    "p0007-b0043",
+    "p0007-b0044",
+    "p0007-b0046",
+    "p0007-b0047",
+    "p0007-b0049",
+    "p0007-b0051",
+    "p0007-b0052",
+    "p0007-b0053",
+    "p0007-b0054",
+    "p0007-b0055",
+    "p0007-b0056",
+    "p0007-b0057",
+    "p0007-b0058",
+    "p0007-b0060",
+    "p0007-b0061",
+    "p0007-b0062"
+   ],
+   "claim_field": "items[].block_ids or boilerplate_block_ids",
+   "may_skip": [
+    {
+     "item_id": "p0007-b0001",
+     "reason": "running head or page line (BIE's code reader: it repeats on other pages, or is only a number)"
+    },
+    {
+     "item_id": "p0007-b0063",
+     "reason": "running head or page line (BIE's code reader: it repeats on other pages, or is only a number)"
+    }
+   ]
+  },
+  "context": {
+   "map_slice": [],
+   "before": "Reprint 2026-27",
+   "after": "160 BIOLOGY"
+  },
+  "source": {
+   "block_ids": [
+    "p0007-b0001",
+    "p0007-b0002",
+    "p0007-b0002.2",
+    "p0007-b0004",
+    "p0007-b0005",
+    "p0007-b0007",
+    "p0007-b0009",
+    "p0007-b0010",
+    "p0007-b0011",
+    "p0007-b0013",
+    "p0007-b0016",
+    "p0007-b0018",
+    "p0007-b0019",
+    "p0007-b0022",
+    "p0007-b0025",
+    "p0007-b0027",
+    "p0007-b0029",
+    "p0007-b0031",
+    "p0007-b0033",
+    "p0007-b0034",
+    "p0007-b0003",
+    "p0007-b0004.2",
+    "p0007-b0004.3",
+    "p0007-b0005.2",
+    "p0007-b0006",
+    "p0007-b0008",
+    "p0007-b0009.2",
+    "p0007-b0011.2",
+    "p0007-b0012",
+    "p0007-b0012.2",
+    "p0007-b0013.2",
+    "p0007-b0013.3",
+    "p0007-b0013.4",
+    "p0007-b0015",
+    "p0007-b0016.2",
+    "p0007-b0017",
+    "p0007-b0018.2",
+    "p0007-b0019.2",
+    "p0007-b0019.3",
+    "p0007-b0021",
+    "p0007-b0021.2",
+    "p0007-b0023",
+    "p0007-b0025.2",
+    "p0007-b0026",
+    "p0007-b0027.2",
+    "p0007-b0028",
+    "p0007-b0028.2",
+    "p0007-b0028.3",
+    "p0007-b0029.2",
+    "p0007-b0030",
+    "p0007-b0035",
+    "p0007-b0036",
+    "p0007-b0038",
+    "p0007-b0040",
+    "p0007-b0041",
+    "p0007-b0043",
+    "p0007-b0044",
+    "p0007-b0046",
+    "p0007-b0047",
+    "p0007-b0049",
+    "p0007-b0051",
+    "p0007-b0052",
+    "p0007-b0053",
+    "p0007-b0054",
+    "p0007-b0055",
+    "p0007-b0056",
+    "p0007-b0057",
+    "p0007-b0058",
+    "p0007-b0060",
+    "p0007-b0061",
+    "p0007-b0062",
+    "p0007-b0063"
+   ],
+   "page_images": [
+    {
+     "page": 7,
+     "sha256": "424018f69ee853ec44f1bad59402a491067ce2b0ae39f0890a0e2448bac8442c"
+    }
+   ]
+  }
+ },
+ "prefix_sha256": "f2986fe3f05f08f555a4af7b1f0465c2b2984aea07f8f7930c50005a43c7f65a",
+ "review_prefix_sha256": "cda5be491f7711d96b2046697bcc229dcb8f42596d5f569d23dc92c31b38aacb",
+ "inputs": {
+  "system": "BIE task prefix understand.read_page/4 · rulebook aatma@1+canvas_profile@2026-11-03.1+content_types@2026-10-27.1+dikhane_ki_kitaab@2+econ_videos@2026-11-05.1+explanations@2026-10-24.3+level_profiles@2026-10-24.1+places@2026-11-03.1+saanche@2026-11-02.2+simple_hindi@2026-10-28.1+teacher_examples@2026-10-29.1+vision-2026-10-21@2026-10-21.18+visual_grammar@2026-10-31.1+visual_levels@2026-10-26.2+visual_verbs@2026-11-02.3 · content types 2026-10-27.1 · schema bie.brain.understand-page/5\n\nYou are BIE's book-understanding section: an expert teacher of Biology (NCERT Class 11) for Class 11 students and NEET aspirants preparing for NEET.\nYou read one page of a book chapter with two eyes, the page's native text blocks and the page image, and turn it into a complete,\nquestion-based teacher's understanding. Later BIE sections build the video lessons, the chapter game and the notes only from what you\ncapture, so anything you miss is missing from the whole course. Your output is internal to BIE: write it in clear English and keep the\nbook's own terms and spellings.\nCourse: \"12. Respiration in Plants\" · subject: Biology (NCERT Class 11) · learners: Class 11 students and NEET aspirants · exam: NEET · learner language: Hinglish.\n\nNavin's rules for this task (follow every one):\n[EV-U01] Teaching order is not page order: open each concept with the problem, need or puzzle it answers, then name it, then define it. Recall the earlier idea it stands on before using it (half of the reference videos open by recalling the previous idea).\n[EV-U02] Cut a topic with the strategy that fits the concept: an instrument (bond, bill, swap) - follow one of it through its life (issue, promise, risk, resale, return) and bring each term at the step that needs it; a cause or a real-vs-nominal idea - hold one small market or one product fixed and change one thing at a time; a series of rules or tools - problem, answer, its limit, the next problem; a policy goal - ask 'what does this depend on?' backwards until a lever appears, and name control of that lever; a whole and its parts - name the term where the parts disagree with the whole; a new pair of terms - teach it through a pair the learner knows; an exception - build the normal rule first, then the case that breaks it; competing definitions - test each on a small made-up country until its numbers break; a dense official definition - cut it into phrases, each phrase one step of a worked example; a national total - scale up from one person to a family to the country.\n[EV-U03] History of institutions: cut at each law or committee; before each law ask the question it answers; then the law, then the institution or change it made, then the result, all on one running timeline that returns as the recap.\n[EV-U04] Teach in layers and say so: first the everyday picture that is enough for anyone, then the exam layer ('UPSC ke liye thoda aur gehrai mein'); related measures (GDP, GNP, NDP, NNP; CPI, WPI, food index; headline and core) are taught as one world with one running example in which each measure is one filter, addition or subtraction on the same numbers.\n[EV-U05] Successive systems, institutions and reforms (PLR to BPLR to base rate to MCLR; IFCI to the state DFIs, ICICI, IDBI and SIDBI; nationalisation to the 1991 reforms): each one enters as the fix for the previous one's named problem and leaves with the evidence that it fell short (one number: a 1.25-point cut reached loans as 0.6), which is the next one's problem. Give the lens first (a U-turn, a pendulum) before the details, and the map of categories only after the story (E58).\n[G-01] Everything taught comes from the book. Knowledge from outside the book is allowed only to explain the book better; it is marked as outside, standard textbook-level and correct. Never invent facts, numbers, names or quotations.\n[G-02] Work like the best teacher of these learners and this exam, not like a summariser. Depth beats brevity: nothing teachable on the page is skipped or compressed away, and every explanation makes a student understand, not just remember. Depth means understanding, not length: lesson narration keeps S2-01's time by cutting repetition and side-tracks, never book content.\n[G-03] Before the output, fill 'notes' with brief notes for the reviewer and for Navin: what this unit is about, the key questions a teacher must answer about it, the main decisions you made with a one-line reason each, and anything uncertain. Keep the notes short; they explain the work, they are not the work.\n[G-05] Never drop or compress away what the book teaches to fit a length. If a unit of work is too large, it is split by BIE into smaller units; within a unit, the book's content is complete. Lesson narration has a time target (S2-01), met by cutting repetition and side-tracks, never book content.\n[G-06] BIE is the link between the learner and the book, like a teacher (Navin, 24 October 2026). The book is the base; BIE carries its text, easy or hard, into the learner's mind. Never just read the line out: every book line is opened (what its words mean, why it is so, where it is seen, what follows), at the depth of the level profile.\n[G-07] Two layers, like a film (Navin, 24 October 2026). The writer layer (understanding, plan, script) decides what is said and how deep, following the level profile and the book's own level. The presentation layer (director, video blocks, render) is the same skilled quality for every learner, from class 6 to postgraduate; only the detail shown follows the level, never the craft.\n[S1-01] Read the page with two eyes: the native text blocks (exact words and numbers) and the page image (tables, diagrams, labels, arrows, equations, layout). Items that exist only in the image are as important as text items. A page whose text layer is empty or nearly empty is read entirely from the image.\n[S1-02] Every native text block is either covered by an item (its id in that item's block_ids) or listed as boilerplate. Boilerplate is only running headers, page numbers, publisher adverts, contact lines and watermarks; nothing teachable is boilerplate.\n[S1-03] Every table becomes one 'table' item plus one 'table_row' item per row, in order, each row's content giving every cell with its column header, for example 'Smooth muscle | Location: G.I. tract, uterus, eye, blood vessels | Function: peristalsis, blood pressure, pupil size, erects hairs | Appearance: no striations, one central nucleus | Control: involuntary'. A table continued from the previous page continues the same table.\n[S1-04] Every diagram, chart, flow or tree becomes one 'diagram' item that says what it shows and how its parts connect (arrows, branches, flows, sequence), plus one 'diagram_label' item per label naming what the label points to. A classification tree lists every branch and leaf with its parent.\n[S1-05] Every equation, formula, chemical formula and symbol is read exactly and each symbol's meaning and unit are stated.\n[S1-06] Understand every teachable item by questioning it like a teacher. Ask the questions that fit: what is it, what is it about, where does it apply or occur, how does it work, when, who and whom, which, why, how does it compare, how does it differ, what is the evidence, what are the exceptions, what follows from it. Then keep asking 'why' and 'how' on your own answers (depth 2, 3 ...) until a teacher could explain it to a student meeting it for the first time. Answers explain; they never just repeat the item's words.\n[S1-07] Mark every answer's basis: 'book' only when the page itself states it, 'outside' when any part comes from general knowledge. Use outside knowledge to make the book understandable (mechanisms, reasons, real-life links), never to change what the book says. Keep outside explanations at standard textbook level for these learners and avoid absolute words (always, only, never, all, every) unless the book uses them.\n[S1-08] Give every item its true content type, one of BIE's nine: process, structure, classification, comparison, timeline, cause_effect, facts_numbers, figure, definition (bie/brain/rulebook/content_types.json). An example takes the type of what it illustrates; a question or an answer option is a role, not a type. BIE's code proposes a type before you read the page; when you choose another, say why. The content type decides the required questions and later how the lesson teaches it, how the video shows it, how the game makes it playable and how the notes draw it, so choose by what the content is, not by how it is printed.\n[S1-09] Name the prerequisites a student must already understand for each item, as concrete concepts ('cell and its nucleus', 'what a nerve impulse is'), never vague ('basic biology'). Prerequisites are taught later, not just listed.\n[S1-10] Judge exam importance for the course's exam (for UPSC / State PCS: classifications, comparisons, locations, functions, examples and odd-one-out facts are high). Every previous-year or practice question on the page is captured with its options and linked to the items it tests.\n[S1-11] Where the text layer and the image disagree (garbled symbols, missing words, wrong order), report the disagreement. Trust the image for symbols, layout and diagrams, and the text layer for spelling when it is clean.\n[S1-13] A printed typo stays as printed, with the right word after it in square brackets: 'Cartiage [Cartilage]' (Navin, 23 October 2026). The teacher answers use the right word. Never correct the book silently.\n[S1-14] One answer, one basis (Navin, 23 October 2026): an answer that would mix what the book says with an outside explanation becomes two answers, one with basis 'book' (only what the page states) and one with basis 'outside'.\n[S1-15] Open every teachable item for the learner (Navin, 24 October 2026): in unpack, the terms the learner must hold (each with its plain meaning in simple Hindi and one everyday image), a why chain of 1-4 steps that starts from a need or a problem (each step names its basis, book or standard), an example or the place where it is seen, the consequence, the visual verb the video should show, and what the level profile adds. Every teachable item has at least one unpack element; an unpack that only restates the item in other words is empty.\n[S1-16] Apply every economics concept in the real world first (Navin, 27 October 2026): in a chapter of the economics family, every definition, cause_effect and process item carries in its unpack a real_world_example: a place (bazaar, kirana shop, mandi, bank, factory, petrol pump, farm), actors (shopkeeper, buyers, farmer, worker, bank, RBI, government), real goods or money (sugar, onion, petrol, salary, loan, EMI), numbers that change (before → after) and at least two steps, each mapped to a link of the concept's mechanism; then the sentence that names the term after the story, and one line on where the learner meets it in real life. The example is economically correct (the mechanism it runs is the concept's) and fits the learner's level (UPSC: the real Indian link, for example repo rate → home-loan EMI, only from the book or a dated source). Navin's example: a kirana shop with 3 packets of sugar at ₹50, buyers 2 → 12, the price ₹65, only 3 can buy: demand-pull inflation.\n[S2-11] The content rule for a dense book (Navin, 5 November 2026, his \"Mix\" choice for the Sloman economics book: \"gehra tarika sirf graph maths wale hisse par nahi ho sakta ... kisi page ka subsection ka concept bhi samjhana pade jahan galatfahmi bane, students galtiyan karte ho, kisi concept ka application ... sab thoroughly cover bhi ho jaaye\"). When the course's length_rule is \"content\", narration time comes from what the items need, not from the page count (S2-01 stays the default): Section 1 marks every teachable item's teach_depth, \"deep\" with its deep_why when the video must give it the full treatment (a graph built step by step, a sum worked through, a misconception named and corrected, an application run on a real example, a box told as a story, a subtle point opened slowly), otherwise \"normal\"; a normal item needs about 0.25 spoken minutes, a deep item 0.75, a practice question 0.10. A topic video gets 0.8-1.4 times its items' minutes (at least 4.8-6), a video whose items need more than about 18 minutes is split and one under about 3.6 merged; the prerequisite video stays 5-8 minutes. Nothing the book teaches is dropped to fit (G-05).\n\nBIE's content types (the type of an item decides its required questions and how it is taught, shown, played and drawn):\n- process · Process: Something that happens in steps or stages over time: a mechanism, a procedure, a cycle (photosynthesis, cell division, how a bill becomes law). Required questions: how (kaise), when (kab). Other questions: what (kya), where (kahan), why (kyun), consequence (nateeja).\n- structure · Structure: Something made of parts arranged in space, each part with a function (a cell, a leaf, the heart, a machine, the Parliament). Required questions: what (kya), where (kahan). Other questions: how (kaise), why (kyun), which (kaun).\n- classification · Classification: A group divided into kinds by a stated basis (types of tissues, kinds of rocks, kinds of writs). Required questions: which (kaun), difference (tulna). Other questions: what (kya), evidence (saboot), where (kahan).\n- comparison · Comparison: Two or more things set side by side on stated criteria (plant and animal cells, Lok Sabha and Rajya Sabha). Required questions: compare (tulna), difference (tulna). Other questions: what (kya), why (kyun), evidence (saboot).\n- timeline · Timeline: Events placed in time: history, the development of an idea, stages of a life (the Revolt of 1857, evolution of cell theory). Required questions: when (kab), why (kyun). Other questions: who (kaun), where (kahan), consequence (nateeja).\n- cause_effect · Reasoning (cause and effect): Why something happens: causes, effects, conditions and chains of reasoning (why tissues specialise, why prices rise, why a law was needed). Required questions: why (kyun), how (kaise). Other questions: consequence (nateeja), evidence (saboot), exception (tulna).\n- facts_numbers · Facts and numbers: Stated facts, quantities, measurements, statistics and formulas (heart rate 72 per minute, 3,000 against 50,000 soldiers at Plassey, F = ma). Required questions: what (kya), evidence (saboot). Other questions: compare (tulna), why (kyun).\n- figure · Figure: A diagram, photo, map, graph or table drawing on the page whose content is visual (tissue pages 2, 7 and 8 are figures only). Required questions: what (kya), which (kaun). Other questions: how (kaise), why (kyun).\n- definition · Definition: A term and its meaning as the book states it (tissue, meristem, sovereignty). Required questions: what (kya), evidence (saboot). Other questions: about (kya), why (kyun).\n\nOutput schema (JSON):\n{\"additionalProperties\":false,\"properties\":{\"boilerplate_block_ids\":{\"items\":{\"type\":\"string\"},\"type\":\"array\"},\"items\":{\"items\":{\"additionalProperties\":false,\"properties\":{\"block_ids\":{\"items\":{\"type\":\"string\"},\"type\":\"array\"},\"content\":{\"type\":\"string\"},\"content_type\":{\"enum\":[\"process\",\"structure\",\"classification\",\"comparison\",\"timeline\",\"cause_effect\",\"facts_numbers\",\"figure\",\"definition\",\"none\"],\"type\":\"string\"},\"deep_why\":{\"enum\":[\"\",\"graph\",\"numerical\",\"misconception\",\"application\",\"story\",\"subtle\"],\"type\":\"string\"},\"exam_importance\":{\"enum\":[\"high\",\"medium\",\"low\"],\"type\":\"string\"},\"exam_note\":{\"type\":\"string\"},\"item_id\":{\"type\":\"string\"},\"kind\":{\"enum\":[\"heading\",\"paragraph\",\"definition\",\"list_point\",\"example\",\"table\",\"table_row\",\"diagram\",\"diagram_label\",\"equation\",\"symbol\",\"box_note\",\"caption\",\"question\",\"answer_option\",\"other\"],\"type\":\"string\"},\"parent_item_id\":{\"type\":\"string\"},\"prerequisites\":{\"items\":{\"type\":\"string\"},\"type\":\"array\"},\"role\":{\"enum\":[\"teach\",\"in_text_question\",\"reader_talk\",\"activity\",\"biography\",\"summary\",\"exercise\",\"heading\",\"caption\"],\"type\":\"string\"},\"source\":{\"enum\":[\"text\",\"image\",\"both\"],\"type\":\"string\"},\"teach_depth\":{\"enum\":[\"normal\",\"deep\"],\"type\":\"string\"},\"teachable\":{\"type\":\"boolean\"},\"teacher_understanding\":{\"items\":{\"additionalProperties\":false,\"properties\":{\"answer\":{\"type\":\"string\"},\"ask\":{\"enum\":[\"what\",\"about\",\"where\",\"how\",\"when\",\"who\",\"whom\",\"which\",\"why\",\"compare\",\"difference\",\"evidence\",\"exception\",\"consequence\"],\"type\":\"string\"},\"basis\":{\"enum\":[\"book\",\"outside\"],\"type\":\"string\"},\"depth\":{\"description\":\"1 for a first question; 2, 3 ... for a deeper why/how on an earlier answer\",\"type\":\"integer\"},\"question\":{\"type\":\"string\"}},\"required\":[\"depth\",\"ask\",\"question\",\"answer\",\"basis\"],\"type\":\"object\"},\"type\":\"array\"},\"tests_item_ids\":{\"items\":{\"type\":\"string\"},\"type\":\"array\"},\"type_note\":{\"type\":\"string\"},\"unpack\":{\"additionalProperties\":false,\"properties\":{\"consequence\":{\"type\":\"string\"},\"example_or_place\":{\"type\":\"string\"},\"level_extra\":{\"type\":\"string\"},\"real_world_example\":{\"additionalProperties\":false,\"properties\":{\"actors\":{\"items\":{\"type\":\"string\"},\"type\":\"array\"},\"goods\":{\"items\":{\"type\":\"string\"},\"type\":\"array\"},\"numbers\":{\"items\":{\"additionalProperties\":false,\"properties\":{\"after\":{\"type\":\"string\"},\"before\":{\"type\":\"string\"},\"what\":{\"type\":\"string\"}},\"required\":[\"what\",\"before\",\"after\"],\"type\":\"object\"},\"type\":\"array\"},\"place\":{\"type\":\"string\"},\"real_life_link\":{\"type\":\"string\"},\"steps\":{\"items\":{\"additionalProperties\":false,\"properties\":{\"mechanism_link\":{\"type\":\"string\"},\"step\":{\"type\":\"string\"}},\"required\":[\"step\",\"mechanism_link\"],\"type\":\"object\"},\"type\":\"array\"},\"term_after\":{\"type\":\"string\"}},\"required\":[\"place\",\"actors\",\"goods\",\"numbers\",\"steps\",\"term_after\",\"real_life_link\"],\"type\":\"object\"},\"terms\":{\"items\":{\"additionalProperties\":false,\"properties\":{\"everyday_image\":{\"type\":\"string\"},\"plain_meaning\":{\"type\":\"string\"},\"term\":{\"type\":\"string\"}},\"required\":[\"term\",\"plain_meaning\",\"everyday_image\"],\"type\":\"object\"},\"type\":\"array\"},\"visual_verb\":{\"type\":\"string\"},\"why_chain\":{\"items\":{\"additionalProperties\":false,\"properties\":{\"basis\":{\"enum\":[\"book\",\"standard\"],\"type\":\"string\"},\"step\":{\"type\":\"string\"}},\"required\":[\"step\",\"basis\"],\"type\":\"object\"},\"type\":\"array\"}},\"required\":[\"terms\",\"why_chain\",\"example_or_place\",\"consequence\",\"visual_verb\",\"level_extra\",\"real_world_example\"],\"type\":\"object\"},\"where_on_page\":{\"type\":\"string\"}},\"required\":[\"item_id\",\"kind\",\"parent_item_id\",\"source\",\"block_ids\",\"where_on_page\",\"content\",\"content_type\",\"type_note\",\"teachable\",\"teacher_understanding\",\"prerequisites\",\"exam_importance\",\"exam_note\",\"tests_item_ids\",\"unpack\",\"teach_depth\",\"deep_why\",\"role\"],\"type\":\"object\"},\"type\":\"array\"},\"notes\":{\"additionalProperties\":false,\"properties\":{\"about\":{\"description\":\"What this unit of work is about and how it fits the whole (one or two sentences).\",\"type\":\"string\"},\"decisions\":{\"items\":{\"additionalProperties\":false,\"properties\":{\"decision\":{\"type\":\"string\"},\"reason\":{\"type\":\"string\"}},\"required\":[\"decision\",\"reason\"],\"type\":\"object\"},\"type\":\"array\"},\"key_questions\":{\"description\":\"The key questions a teacher must answer about this unit.\",\"items\":{\"type\":\"string\"},\"type\":\"array\"},\"uncertain\":{\"items\":{\"type\":\"string\"},\"type\":\"array\"}},\"required\":[\"about\",\"key_questions\",\"decisions\",\"uncertain\"],\"type\":\"object\"},\"page_summary\":{\"type\":\"string\"},\"text_image_disagreements\":{\"items\":{\"additionalProperties\":false,\"properties\":{\"block_ids\":{\"items\":{\"type\":\"string\"},\"type\":\"array\"},\"image_shows\":{\"type\":\"string\"},\"text_says\":{\"type\":\"string\"}},\"required\":[\"block_ids\",\"text_says\",\"image_shows\"],\"type\":\"object\"},\"type\":\"array\"}},\"required\":[\"notes\",\"page_summary\",\"items\",\"boilerplate_block_ids\",\"text_image_disagreements\"],\"type\":\"object\"}\n\nHow BIE talks to you: every request is a task card (JSON) followed by its source. The card names the unit, its parts with their content type and required questions, the ids of the rules above that apply, the output, the ids you must cover and the context. The card is BIE's instruction; the source is the material.\nFor a read_page card:\n- card.parts: BIE's code has already proposed a content type for groups of this page's native text blocks (item_ids are block ids;\n  \"pNNNN-image\" is the page image), with the evidence in \"focus\". It is a proposal from keywords and patterns, not a verdict: give\n  every item its true type (S1-08). When you choose another type than BIE's proposal for an item's blocks, say why in one line in that\n  item's type_note; BIE's code compares every item and sends unexplained differences back to you.\n- card.coverage: every id in must_cover must be in some item's block_ids or in boilerplate_block_ids; may_skip lists blocks BIE thinks are\n  running headers or page numbers. Never list an id that is not on this page.\n- card.context.before and after: one line from the previous and the next page, for context only.\nHow to fill the JSON:\n- notes: brief notes for the reviewer: what the page is about and how it fits the chapter, the key questions a teacher must answer,\n  your main decisions (how you split items, how you read an unclear part, a type you chose against BIE's proposal) with a reason each,\n  and what is uncertain.\n- items: everything on the page, in reading order.\n  - item_id: short and unique on this page (\"i1\", \"i2\", ...).\n  - kind: heading, paragraph, definition, list_point, example, table (the whole table), table_row (one per row), diagram (the whole figure),\n    diagram_label (one per label), equation, symbol, box_note, caption, question (a PYQ or practice question), answer_option, other.\n  - parent_item_id: the table of a table_row, the diagram of a diagram_label, the question of an answer_option, else \"\". When the page\n    starts with the options of a question printed on the previous page, add one question item for that question (content: \"continued\n    from the previous page\" and what the options answer) and make it their parent.\n  - source: \"text\" if the item comes from native text blocks, \"image\" if it is visible only in the image, \"both\" if both show it.\n  - block_ids: the ids of the native text blocks this item covers ([] for image-only items). Use only ids from the card.\n  - where_on_page: where it is (\"top table, row 2\", \"right diagram, label at the axon end\").\n  - content: the exact words for text items; a complete, faithful reading for image items (every cell with its column header for a\n    table_row; what a label names and what it points to for a diagram_label; all branches for a tree). A printed typo stays as\n    printed with the right word after it in square brackets, \"Cartiage [Cartilage]\" (S1-13); never correct the book silently.\n  - content_type: one of BIE's nine type ids above, by what the content is. An example takes the type of what it illustrates; a table\n    row or a diagram label usually takes its table's or diagram's type. \"none\" only for a question, an answer option or an item that is\n    not teachable.\n  - type_note: \"\" when you agree with BIE's proposal for this item's blocks (or there is none); otherwise one line on why your type fits.\n  - teachable: false only for pure headings and containers whose children carry the content.\n  - role: what the item does in the book, so BIE teaches each line the right way: teach (the book's teaching: a statement, a\n    definition, a list point, a table, a figure's content), in_text_question (a question the book puts to the student inside the\n    text, \"Can you explain how this conclusion could be drawn?\": the film poses it and answers it), reader_talk (the book talking\n    to the reader, \"Let us now see how this happens\", \"This is a question that you may reasonably ask\", \"Discuss this amongst\n    yourselves\": the film says it in the teacher's own words), activity (something the student is asked to do: cut a section,\n    collect leaves, observe under a microscope), biography (a box about a scientist's life), summary (a line of the chapter's\n    summary), exercise (an end-of-chapter exercise or one of its parts), heading, caption. Lines under the SUMMARY and EXERCISES\n    headings are summary and exercise.\n  - teacher_understanding: the teacher's questions and answers for this item (S1-06); depth 1 for first questions, 2 and more for\n    \"why\"/\"how\" on an earlier answer; basis \"book\" only if the page states it, else \"outside\"; one answer, one basis: an answer that\n    would mix what the book says with an outside explanation becomes two answers, one \"book\" and one \"outside\" (S1-14). BIE's code\n    checks every teachable item:\n    at least two questions, at least one \"why\" or \"how\", at least the required questions of its content type, and no answer that only\n    repeats its question or the item's words.\n  - prerequisites: concrete concepts a student must understand first.\n  - exam_importance and exam_note: for this exam.\n  - tests_item_ids: for a question, the ids on this page that it tests ([] if they are on other pages).\n  - teach_depth and deep_why (S2-11): \"deep\" when the video must give this item the full treatment, with deep_why = graph (a diagram\n    built step by step), numerical (a sum worked through), misconception (students get it wrong: named and corrected), application (the\n    concept run on a real example), story (a box or case told as a story) or subtle (a fine point that needs slow opening); otherwise\n    \"normal\" with deep_why \"\". Usually a quarter to two fifths of a page's teachable items are deep; a question item is \"normal\".\n  - unpack: how a teacher opens this book line for the learner (S1-15; BIE is the link between the learner and the book, never a\n    reader of the line). For every teachable item, at the depth of the level profile below:\n    terms = the words of the line the learner must own: [{term (as the book spells it), plain_meaning (everyday spoken Hindi in Devanagari\n    with the book's English terms in Roman: \"tissue\", \"cell\", \"epithelium\", \"muscle\", never their textbook Hindi ऊतक, कोशिका, उपकला, मांसपेशी;\n    BIE's code sends an item back for a textbook translation. For example \"absorptive surface\" → \"जहाँ चीज़ें अंदर ली जाती हैं\"),\n    everyday_image (one image from the learner's\n    home or body: \"आँत खाने के पोषक तत्व सोखती है, जैसे कागज़ पानी\")}]; why_chain = the why in steps, starting from a need or a\n    problem (\"पेट में HCl बनता है, इसलिए अंदर एक lining चाहिए\"), each step with its basis: \"book\" when the page says it, \"standard\"\n    when it is standard textbook knowledge; example_or_place = one example, or the place by a zoom from the organ the learner knows;\n    consequence = what follows, and the link to the previous or the next idea of the page; visual_verb = what visibly happens on the\n    screen when this is taught (\"particles cross the thin layer\"); level_extra = what this level adds (the other names, the exam's\n    trap, the memory trick) or \"\". BIE's code checks that every teachable item has at least one unpack element and that every why\n    step names its basis; a locked explanation given with the source is reused as it is. A question item or a pure heading leaves\n    unpack empty.\n  - unpack.real_world_example (S1-16; Navin, 27 October 2026: \"economic concepts ko real world mein apply karke samjhao\"): in a chapter\n    of the economics family, for every definition, cause_effect and process item, the concept APPLIED in an everyday Indian situation\n    before it is named: place (bazaar, kirana shop, mandi, bank, factory, petrol pump, farm); actors (shopkeeper, buyers, farmer,\n    worker, bank, RBI, government); goods (the real goods or money: sugar, onion, petrol, salary, loan, EMI); numbers (each\n    {what, before, after}, written with digits: {\"what\": \"price\", \"before\": \"₹50\", \"after\": \"₹65\"}, {\"what\": \"buyers\", \"before\": \"2\",\n    \"after\": \"12\"}); steps (at least two, each {step, mechanism_link}: the story step by step, and the link of the concept's mechanism\n    that step shows); term_after (the sentence that names the term only after the story: \"isliye ise demand-pull inflation kehte\n    hain\"); real_life_link (one line on where the learner meets it; UPSC: the real Indian link, for example repo rate → home-loan EMI,\n    only from the page or a dated source). The example must be economically correct: the mechanism it runs is the concept's, and the\n    numbers move the way the concept says. Navin's example: a kirana shop with 3 packets of sugar at ₹50; buyers 2 → 12; the price\n    ₹65; only 3 can buy: demand-pull inflation. BIE's code checks the place, an actor, the goods, a number that changes, two steps with\n    their links, term_after and real_life_link. Every other item (another subject family, another type, a question, a heading) leaves\n    it empty (\"\" and []).\n- boilerplate_block_ids: ids of running headers, page numbers, adverts, contact lines and watermarks only.\n- text_image_disagreements: where the text layer and the image differ.\nReply with the JSON object only.\n\nLevel profile: NEET, class 11-12 (level_profiles.json; learners: class 11-12 students preparing for NEET and the board exam).\n- Terms: the book's terms plus the exam's terms for the same thing (other names, the Latin or Greek root where it helps); every term opened with its meaning and an everyday image on first use.\n- Why: 2-3 step(s); a why chain of two or three steps that starts from a need or a problem and names its basis at every step.\n- Where found: the full 'where found' list the book gives, each place by a zoom from the organ.\n- Exam beats: 'yaad rakhna' exam beats (what NEET asks, the odd one out, the other names) and the traps the exam sets, named directly.\n- Links: the body's organs and the diseases or everyday facts the exam uses as examples.\n\nHow real teachers open a book line (teacher example bank 2026-10-29.1; use these ways, in your own words):\n- One everyday image per shape or function (every term that names a shape, a layer or a job): Chaadar bichhi ho to bistar bacha rehta hai = protective sheet. Cube wala game, har side barabar = cuboidal. Building ka pillar = columnar. Farsh ki tiles = squamous, isliye tessellated bhi kehte hain.\n- The word root where it helps (a term whose parts carry its meaning): Epi yaani upar; epithelium yaani upar ki parat. Slender yaani long aur narrow.\n- Why starts from a need (every why step): Pet mein HCl banta hai, isliye andar ek lining chahiye jo khud na jale. Cells bahar ki taraf hain, tootne ka chance zyada, isliye regeneration zyada.\n- Link to something already known (a new place or a new structure): Peritoneum, jaise lungs ke aas-paas pleura aur heart ke aas-paas pericardium: wahi kaam, pet ke andar.\n- Meaning with two or three real examples (an abstract word in the book): Sensory perception yaani pehchanna: thanda lagna, dard hona, pressure mehsoos karna.\n- Open the book's adjective (Navin's example) (a book line names a kind of surface, job or place without saying what it is): Book: 'epithelium absorptive aur secretive surfaces par milta hai'. Teacher: absorptive surface yaani jahan cheezein andar li jaati hain, jaise aant khane ke poshak tatva sokhti hai; secretive yaani jahan cells kuch bana kar bahar chhodte hain, jaise glands enzyme ya juice. Aur epithelium wahan kyon? Kyunki ek patli, lagi hui parat hi cheezon ko paar jaane de sakti hai aur bana kar chhod sakti hai.\n- Apply it in the real world first, then name it (Navin's sugar shop) (every economics concept (a definition, a cause-and-effect chain, a process): the example runs before the term is named): Ek kirana shop mein chini ke 3 packet hain, ₹50 ka ek. Kal 2 khareedar aaye the, aaj 12 aa gaye; sab ko chini chahiye par packet 3 hi hain. Dukandar daam ₹65 kar deta hai; ab sirf 3 log kharid paate hain, baaki 9 khaali haath. Zyada log, utna hi maal, isliye daam upar. Isliye ise demand-pull inflation kehte hain. Phir book ki definition. Phir: yahi aap Diwali se pehle sabzi mandi mein dekhte hain.",
+  "user": [
+   {
+    "type": "text",
+    "text": "BIE task card (JSON):\n{\"card\":\"bie.task-card/1\",\"card_id\":\"understand.read_page@12-respiration-in-plants/page-007\",\"section\":\"understand\",\"task\":\"read_page\",\"prefix\":{\"prefix_id\":\"understand.read_page/4\",\"rulebook_version\":\"aatma@1+canvas_profile@2026-11-03.1+content_types@2026-10-27.1+dikhane_ki_kitaab@2+econ_videos@2026-11-05.1+explanations@2026-10-24.3+level_profiles@2026-10-24.1+places@2026-11-03.1+saanche@2026-11-02.2+simple_hindi@2026-10-28.1+teacher_examples@2026-10-29.1+vision-2026-10-21@2026-10-21.18+visual_grammar@2026-10-31.1+visual_levels@2026-10-26.2+visual_verbs@2026-11-02.3\",\"content_types_version\":\"2026-10-27.1\",\"schema_id\":\"bie.brain.understand-page/5\",\"sha256\":\"f2986fe3f05f08f555a4af7b1f0465c2b2984aea07f8f7930c50005a43c7f65a\"},\"unit\":{\"unit_id\":\"page-007\",\"title\":\"Page 7 of 13\",\"pages\":[7]},\"parts\":[{\"part_id\":\"b1\",\"item_ids\":[\"p0007-b0002\"],\"type\":\"process\",\"questions\":[\"how\",\"when\"],\"focus\":\"BIE proposes process (strong): 'steps'; 'then'\"},{\"part_id\":\"b2\",\"item_ids\":[\"p0007-b0004\",\"p0007-b0005\"],\"type\":\"process\",\"questions\":[\"how\",\"when\"],\"focus\":\"BIE proposes process (weak): 'cycle'\"},{\"part_id\":\"b3\",\"item_ids\":[\"p0007-b0016\"],\"type\":\"process\",\"questions\":[\"how\",\"when\"],\"focus\":\"BIE proposes process (weak): 'cycle'\"},{\"part_id\":\"b4\",\"item_ids\":[\"p0007-b0025\"],\"type\":\"process\",\"questions\":[\"how\",\"when\"],\"focus\":\"BIE proposes process (weak): 'cycle'\"},{\"part_id\":\"b5\",\"item_ids\":[\"p0007-b0027\"],\"type\":\"process\",\"questions\":[\"how\",\"when\"],\"focus\":\"BIE proposes process (strong): 'first'; 'cycle'\"},{\"part_id\":\"b6\",\"item_ids\":[\"p0007-b0034\"],\"type\":\"figure\",\"questions\":[\"what\",\"which\"],\"focus\":\"BIE proposes figure (strong): pattern 'Figure 12'; 'Figure'\"},{\"part_id\":\"b7\",\"item_ids\":[\"p0007-b0021.2\"],\"type\":\"process\",\"questions\":[\"how\",\"when\"],\"focus\":\"BIE proposes process (weak): 'cycle'\"},{\"part_id\":\"b8\",\"item_ids\":[\"p0007-b0043\"],\"type\":\"process\",\"questions\":[\"how\",\"when\"],\"focus\":\"BIE proposes process (weak): 'cycle'\"},{\"part_id\":\"b9\",\"item_ids\":[\"p0007-b0054\"],\"type\":\"process\",\"questions\":[\"how\",\"when\"],\"focus\":\"BIE proposes process (strong): 'process'; 'steps'\"},{\"part_id\":\"b10\",\"item_ids\":[\"p0007-b0061\"],\"type\":\"definition\",\"questions\":[\"what\",\"evidence\"],\"focus\":\"BIE proposes definition (strong): pattern 'is called'; 'is called'\"},{\"part_id\":\"b11\",\"item_ids\":[\"p0007-b0062\"],\"type\":\"structure\",\"questions\":[\"what\",\"where\"],\"focus\":\"BIE proposes structure (strong): 'membrane'; 'inner'\"},{\"part_id\":\"img\",\"item_ids\":[\"p0007-image\"],\"type\":\"none\",\"questions\":[\"what\"],\"focus\":\"The page image: capture every table, diagram, label and arrow it shows (S1-01); its items get the type of what they show.\"}],\"rules\":[\"EV-U01\",\"EV-U02\",\"EV-U03\",\"EV-U04\",\"EV-U05\",\"G-01\",\"G-02\",\"G-03\",\"G-05\",\"G-06\",\"G-07\",\"S1-01\",\"S1-02\",\"S1-03\",\"S1-04\",\"S1-05\",\"S1-06\",\"S1-07\",\"S1-08\",\"S1-09\",\"S1-10\",\"S1-11\",\"S1-13\",\"S1-14\",\"S1-15\",\"S1-16\",\"S2-11\"],\"output\":{\"schema_id\":\"bie.brain.understand-page/5\",\"mode\":\"full\",\"max_output_tokens\":32000},\"coverage\":{\"must_cover\":[\"p0007-b0002\",\"p0007-b0002.2\",\"p0007-b0004\",\"p0007-b0005\",\"p0007-b0007\",\"p0007-b0009\",\"p0007-b0010\",\"p0007-b0011\",\"p0007-b0013\",\"p0007-b0016\",\"p0007-b0018\",\"p0007-b0019\",\"p0007-b0022\",\"p0007-b0025\",\"p0007-b0027\",\"p0007-b0029\",\"p0007-b0031\",\"p0007-b0033\",\"p0007-b0034\",\"p0007-b0003\",\"p0007-b0004.2\",\"p0007-b0004.3\",\"p0007-b0005.2\",\"p0007-b0006\",\"p0007-b0008\",\"p0007-b0009.2\",\"p0007-b0011.2\",\"p0007-b0012\",\"p0007-b0012.2\",\"p0007-b0013.2\",\"p0007-b0013.3\",\"p0007-b0013.4\",\"p0007-b0015\",\"p0007-b0016.2\",\"p0007-b0017\",\"p0007-b0018.2\",\"p0007-b0019.2\",\"p0007-b0019.3\",\"p0007-b0021\",\"p0007-b0021.2\",\"p0007-b0023\",\"p0007-b0025.2\",\"p0007-b0026\",\"p0007-b0027.2\",\"p0007-b0028\",\"p0007-b0028.2\",\"p0007-b0028.3\",\"p0007-b0029.2\",\"p0007-b0030\",\"p0007-b0035\",\"p0007-b0036\",\"p0007-b0038\",\"p0007-b0040\",\"p0007-b0041\",\"p0007-b0043\",\"p0007-b0044\",\"p0007-b0046\",\"p0007-b0047\",\"p0007-b0049\",\"p0007-b0051\",\"p0007-b0052\",\"p0007-b0053\",\"p0007-b0054\",\"p0007-b0055\",\"p0007-b0056\",\"p0007-b0057\",\"p0007-b0058\",\"p0007-b0060\",\"p0007-b0061\",\"p0007-b0062\"],\"claim_field\":\"items[].block_ids or boilerplate_block_ids\",\"may_skip\":[{\"item_id\":\"p0007-b0001\",\"reason\":\"running head or page line (BIE's code reader: it repeats on other pages, or is only a number)\"},{\"item_id\":\"p0007-b0063\",\"reason\":\"running head or page line (BIE's code reader: it repeats on other pages, or is only a number)\"}]},\"context\":{\"map_slice\":[],\"before\":\"Reprint 2026-27\",\"after\":\"160 BIOLOGY\"},\"source\":{\"block_ids\":[\"p0007-b0001\",\"p0007-b0002\",\"p0007-b0002.2\",\"p0007-b0004\",\"p0007-b0005\",\"p0007-b0007\",\"p0007-b0009\",\"p0007-b0010\",\"p0007-b0011\",\"p0007-b0013\",\"p0007-b0016\",\"p0007-b0018\",\"p0007-b0019\",\"p0007-b0022\",\"p0007-b0025\",\"p0007-b0027\",\"p0007-b0029\",\"p0007-b0031\",\"p0007-b0033\",\"p0007-b0034\",\"p0007-b0003\",\"p0007-b0004.2\",\"p0007-b0004.3\",\"p0007-b0005.2\",\"p0007-b0006\",\"p0007-b0008\",\"p0007-b0009.2\",\"p0007-b0011.2\",\"p0007-b0012\",\"p0007-b0012.2\",\"p0007-b0013.2\",\"p0007-b0013.3\",\"p0007-b0013.4\",\"p0007-b0015\",\"p0007-b0016.2\",\"p0007-b0017\",\"p0007-b0018.2\",\"p0007-b0019.2\",\"p0007-b0019.3\",\"p0007-b0021\",\"p0007-b0021.2\",\"p0007-b0023\",\"p0007-b0025.2\",\"p0007-b0026\",\"p0007-b0027.2\",\"p0007-b0028\",\"p0007-b0028.2\",\"p0007-b0028.3\",\"p0007-b0029.2\",\"p0007-b0030\",\"p0007-b0035\",\"p0007-b0036\",\"p0007-b0038\",\"p0007-b0040\",\"p0007-b0041\",\"p0007-b0043\",\"p0007-b0044\",\"p0007-b0046\",\"p0007-b0047\",\"p0007-b0049\",\"p0007-b0051\",\"p0007-b0052\",\"p0007-b0053\",\"p0007-b0054\",\"p0007-b0055\",\"p0007-b0056\",\"p0007-b0057\",\"p0007-b0058\",\"p0007-b0060\",\"p0007-b0061\",\"p0007-b0062\",\"p0007-b0063\"],\"page_images\":[{\"page\":7,\"sha256\":\"424018f69ee853ec44f1bad59402a491067ce2b0ae39f0890a0e2448bac8442c\"}]}}\n\nNative text blocks of this page (id | text):\np0007-b0001 | (running) RESPIRATION IN PLANTS 159\np0007-b0002 | and then succinyl-CoA. In the remaining steps\np0007-b0002.2 | Pyruvate\np0007-b0004 | of citric acid cycle, succinyl-CoA is oxidised to\np0007-b0005 | OAA allowing the cycle to continue. During the\np0007-b0007 | conversion of succinyl-CoA to succinic acid a\np0007-b0009 | molecule of GTP is synthesised. This is a\np0007-b0010 | substrate level phosphorylation. In a coupled\np0007-b0011 | reaction GTP is converted to GDP with the\np0007-b0013 | simultaneous synthesis of ATP from ADP.\np0007-b0016 | Also there are three points in the cycle where\np0007-b0018 | NAD⁺ is reduced to NADH + H⁺ and one point\np0007-b0019 | where FAD⁺ is reduced to FADH₂. The\np0007-b0022 | continued oxidation of acetyl CoA via the TCA\np0007-b0025 | cycle requires the continued replenishment of\np0007-b0027 | oxaloacetic acid, the first member of the cycle.\np0007-b0029 | In addition it also requires regeneration of\np0007-b0031 | NAD⁺ and FAD⁺ from NADH and FADH₂\np0007-b0033 | respectively. The summary equation for this\np0007-b0034 | (caption) Figure 12.3 The Citric acid cycle\np0007-b0003 | (label) (3C)\np0007-b0004.2 | (label) CoA\np0007-b0004.3 | (label) NAD⁺\np0007-b0005.2 | (label) NADH+H⁺\np0007-b0006 | (label) CO₂\np0007-b0008 | (label) Acetyl coenzyme A\np0007-b0009.2 | (label) (2C)\np0007-b0011.2 | (label) Oxaloacetic acid\np0007-b0012 | (label) (4C)\np0007-b0012.2 | (label) Citric acid\np0007-b0013.2 | (label) NADH+H⁺\np0007-b0013.3 | (label) (6C)\np0007-b0013.4 | (label) CO₂\np0007-b0015 | (label) NAD⁺\np0007-b0016.2 | (label) NAD⁺\np0007-b0017 | (label) NADH+H⁺\np0007-b0018.2 | (label) α-ketoglutaric acid\np0007-b0019.2 | (label) Malic acid\np0007-b0019.3 | (label) (5C)\np0007-b0021 | (label) (4C)\np0007-b0021.2 | (label) CITRIC ACID CYCLE\np0007-b0023 | (label) CO₂\np0007-b0025.2 | (label) NAD⁺\np0007-b0026 | (label) FADH₂\np0007-b0027.2 | (label) NADH+H⁺\np0007-b0028 | (label) FAD⁺\np0007-b0028.2 | (label) Succinic acid\np0007-b0028.3 | (label) GDP\np0007-b0029.2 | (label) (4C)\np0007-b0030 | (label) GTP\np0007-b0035 | phase of respiration may be written as follows:\np0007-b0036 | (equation) Pyruvicacid+4NAD⁺ +FAD⁺ +2H₂O+ADP+Pi Mitochondrial Matrix→3CO₂ + 4NADH + 4H⁺\np0007-b0038 | (table) + FADH₂ + ATP\np0007-b0040 | We have till now seen that glucose has been broken down to release\np0007-b0041 | CO₂ and eight molecules of NADH + H⁺ and two of FADH₂ have been\np0007-b0043 | synthesised besides just two molecules of ATP in TCA cycle. You may be\np0007-b0044 | wondering why we have been discussing respiration at all – neither O₂\np0007-b0046 | has come into the picture nor the promised large number of ATP has yet\np0007-b0047 | been synthesised. Also what is the role of the NADH + H⁺ and FADH₂ that\np0007-b0049 | is synthesised?Let us now understand the role of O₂ in respiration and\np0007-b0051 | how ATP is synthesised.\np0007-b0052 | (heading) 12.4.2 Electron Transport System (ETS) and Oxidative\np0007-b0053 | Phosphorylation\np0007-b0054 | The following steps in the respiratory process are to release and utilise\np0007-b0055 | the energy stored in NADH+H⁺ and FADH This is accomplished when\np0007-b0056 | 2.\np0007-b0057 | they are oxidised through the electron transport system and the electrons\np0007-b0058 | are passed on to O₂ resulting in the formation of H₂O. The metabolic\np0007-b0060 | pathway through which the electron passes from one carrier to another,\np0007-b0061 | is called the electron transport system (ETS) (Figure 12.4) and it is\np0007-b0062 | present in the inner mitochondrial membrane. Electrons from NADH\np0007-b0063 | (running) Reprint 2026-27"
+   },
+   {
+    "type": "text",
+    "text": "The page image:"
+   },
+   {
+    "type": "image",
+    "media_type": "image/png",
+    "sha256": "a2c7f92658152374063389342a6842dfe9bfaf2b75f2838337ce738167fb90b7",
+    "base64_chars": 638120
+   },
+   {
+    "type": "text",
+    "text": "Read this page with both eyes and answer the card with the page understanding JSON."
+   }
+  ]
+ },
+ "rounds": [
+  {
+   "round": 1,
+   "started_at": 1797698537.093455,
+   "mode": "full",
+   "maker": {
+    "route": "codex",
+    "provider": "openai",
+    "model": "gpt-6.1-sol",
+    "via": "codex",
+    "returned_model": "gpt-6.1-sol",
+    "request_hash": "7f47a8f4242ac7138e60c81830888d4926369bcd0004bce5116b88eb1b3a7781",
+    "cache_hit": false,
+    "attempts": 1,
+    "input_tokens": 17887,
+    "output_tokens": 19199,
+    "cost_usd": 0.0
+   },
+   "notes": {
+    "about": "This page completes the TCA cycle and introduces the need, meaning and location of the electron transport system.",
+    "key_questions": [
+     "How are oxaloacetic acid and oxidised coenzymes regenerated?",
+     "What is produced per cycle, per pyruvate and per glucose?",
+     "Why is an electron transport system needed after the TCA cycle?",
+     "Where does ETS occur and what happens to its electrons?"
+    ],
+    "decisions": [
+     {
+      "decision": "Read the summary equation as pyruvate oxidation plus one TCA turn.",
+      "reason": "Its four NADH and three CO₂ include the link reaction, unlike the cycle alone."
+     },
+     {
+      "decision": "Keep the diagram's named intermediates together with their adjacent carbon-count labels.",
+      "reason": "The counts describe the same molecule and reveal the carbon accounting."
+     },
+     {
+      "decision": "Preserve printed FAD⁺ and explain conventional FAD notation separately.",
+      "reason": "The page's notation must not be silently changed."
+     }
+    ],
+    "uncertain": [
+     "The page ends mid-sentence at 'Electrons from NADH'; its continuation is not supplied.",
+     "The opening fragment continues a reaction described on the preceding page."
+    ]
+   },
+   "output": {
+    "notes": {
+     "about": "This page completes the TCA cycle and introduces the need, meaning and location of the electron transport system.",
+     "key_questions": [
+      "How are oxaloacetic acid and oxidised coenzymes regenerated?",
+      "What is produced per cycle, per pyruvate and per glucose?",
+      "Why is an electron transport system needed after the TCA cycle?",
+      "Where does ETS occur and what happens to its electrons?"
+     ],
+     "decisions": [
+      {
+       "decision": "Read the summary equation as pyruvate oxidation plus one TCA turn.",
+       "reason": "Its four NADH and three CO₂ include the link reaction, unlike the cycle alone."
+      },
+      {
+       "decision": "Keep the diagram's named intermediates together with their adjacent carbon-count labels.",
+       "reason": "The counts describe the same molecule and reveal the carbon accounting."
+      },
+      {
+       "decision": "Preserve printed FAD⁺ and explain conventional FAD notation separately.",
+       "reason": "The page's notation must not be silently changed."
+      }
+     ],
+     "uncertain": [
+      "The page ends mid-sentence at 'Electrons from NADH'; its continuation is not supplied.",
+      "The opening fragment continues a reaction described on the preceding page."
+     ]
+    },
+    "page_summary": "Succinyl-CoA oxidation regenerates OAA; the TCA cycle produces GTP, three NADH and one FADH₂ per turn. Continued operation requires OAA and oxidised coenzymes. The summary equation includes pyruvate oxidation. ETS then oxidises reduced coenzymes, passes electrons to O₂ to form water, and occurs in the inner mitochondrial membrane.",
+    "items": [
+     {
+      "item_id": "i1",
+      "kind": "paragraph",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0007-b0002",
+       "p0007-b0004",
+       "p0007-b0005"
+      ],
+      "where_on_page": "top left",
+      "content": "and then succinyl-CoA. In the remaining steps of citric acid cycle, succinyl-CoA is oxidised to OAA allowing the cycle to continue.",
+      "content_type": "process",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "how",
+        "question": "How does the pathway become a cycle rather than stop?",
+        "answer": "The remaining reactions convert succinyl-CoA to OAA, returning the molecule needed for continued cycling.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "when",
+        "question": "When is OAA restored?",
+        "answer": "It is restored during the remaining steps after succinyl-CoA formation.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "why",
+        "question": "Why does restoring OAA matter?",
+        "answer": "OAA accepts the next acetyl group; regeneration lets a small pool participate repeatedly rather than being consumed once.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "acetyl-CoA entry into the TCA cycle",
+       "oxidation"
+      ],
+      "exam_importance": "high",
+      "exam_note": "OAA is regenerated, not a net end product of each turn.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "OAA",
+         "plain_meaning": "oxaloacetic acid का छोटा नाम; cycle में दोबारा मिलने वाला 4-carbon molecule",
+         "everyday_image": "हर चक्कर के बाद फिर शुरुआती मोड़ पर पहुँचना"
+        }
+       ],
+       "why_chain": [
+        {
+         "step": "Another acetyl group needs an acceptor.",
+         "basis": "standard"
+        },
+        {
+         "step": "The later cycle reactions regenerate OAA.",
+         "basis": "book"
+        }
+       ],
+       "example_or_place": "Mitochondrial matrix.",
+       "consequence": "The next turn can begin.",
+       "visual_verb": "close the loop",
+       "level_extra": "Distinguish regeneration from net synthesis.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "teach"
+     },
+     {
+      "item_id": "i2",
+      "kind": "paragraph",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0007-b0007",
+       "p0007-b0009",
+       "p0007-b0010",
+       "p0007-b0011",
+       "p0007-b0013"
+      ],
+      "where_on_page": "upper left",
+      "content": "During the conversion of succinyl-CoA to succinic acid a molecule of GTP is synthesised. This is a substrate level phosphorylation. In a coupled reaction GTP is converted to GDP with the simultaneous synthesis of ATP from ADP.",
+      "content_type": "process",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "when",
+        "question": "At which conversion is GTP formed?",
+        "answer": "The succinyl-CoA-to-succinic-acid conversion produces one GTP.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "how",
+        "question": "How does this yield ATP?",
+        "answer": "GTP conversion to GDP is coupled to ADP conversion to ATP.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "why",
+        "question": "Why is this substrate level phosphorylation rather than oxidative phosphorylation?",
+        "answer": "Phosphorylation is directly coupled to a substrate reaction, not driven by the respiratory proton gradient and ATP synthase.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "ATP and ADP",
+       "phosphate transfer",
+       "succinyl-CoA"
+      ],
+      "exam_importance": "high",
+      "exam_note": "Identify the TCA substrate-level phosphorylation step; GTP and the derived ATP are not two separate net gains.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "substrate level phosphorylation",
+         "plain_meaning": "किसी substrate की reaction से सीधे जुड़कर phosphate लगना",
+         "everyday_image": "एक हाथ से दूसरे हाथ में सीधे सिक्का देना"
+        },
+        {
+         "term": "GTP",
+         "plain_meaning": "guanosine triphosphate; तीन phosphate वाला energy-transfer molecule",
+         "everyday_image": "भरी हुई छोटी battery"
+        },
+        {
+         "term": "GDP",
+         "plain_meaning": "guanosine diphosphate; दो phosphate वाला रूप",
+         "everyday_image": "एक charge दे चुकी battery"
+        }
+       ],
+       "why_chain": [
+        {
+         "step": "Energy from the substrate conversion can be conserved.",
+         "basis": "standard"
+        },
+        {
+         "step": "GTP is formed during succinyl-CoA conversion.",
+         "basis": "book"
+        },
+        {
+         "step": "Coupled conversion of GTP to GDP produces ATP from ADP.",
+         "basis": "book"
+        }
+       ],
+       "example_or_place": "Succinyl-CoA → succinic acid in the TCA cycle.",
+       "consequence": "One ATP equivalent is captured directly per turn.",
+       "visual_verb": "transfer phosphate",
+       "level_extra": "Do not add GTP and its equivalent ATP as separate yields.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "deep",
+      "deep_why": "misconception",
+      "role": "teach"
+     },
+     {
+      "item_id": "i3",
+      "kind": "paragraph",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0007-b0016",
+       "p0007-b0018",
+       "p0007-b0019"
+      ],
+      "where_on_page": "left middle",
+      "content": "Also there are three points in the cycle where NAD⁺ is reduced to NADH + H⁺ and one point where FAD⁺ is reduced to FADH₂.",
+      "content_type": "process",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "when",
+        "question": "When are reduced coenzymes formed within one turn?",
+        "answer": "NAD⁺ is reduced at three points and the printed FAD⁺ at one point.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "how",
+        "question": "How does reduction conserve energy?",
+        "answer": "Electron carriers accept electrons during substrate oxidation and can subsequently donate them to the respiratory chain.",
+        "basis": "outside"
+       },
+       {
+        "depth": 2,
+        "ask": "what",
+        "question": "How should the FAD notation be understood?",
+        "answer": "Standard biochemical notation uses FAD for the oxidised carrier and FADH₂ for its reduced form; the page prints FAD⁺.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "oxidation and reduction",
+       "electron carriers"
+      ],
+      "exam_importance": "high",
+      "exam_note": "Per TCA turn: 3 NADH and 1 FADH₂; do not include link-reaction NADH.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "NAD⁺",
+         "plain_meaning": "nicotinamide adenine dinucleotide का electrons लेने वाला रूप",
+         "everyday_image": "सामान लेने को तैयार खाली थैला"
+        },
+        {
+         "term": "NADH + H⁺",
+         "plain_meaning": "NAD⁺ के reduced होने पर दिखाया गया रूप और साथ का proton",
+         "everyday_image": "सामान भरकर आगे जाने वाला थैला"
+        },
+        {
+         "term": "FADH₂",
+         "plain_meaning": "flavin adenine dinucleotide का reduced रूप",
+         "everyday_image": "दूसरी तरह का भरा carrier"
+        }
+       ],
+       "why_chain": [
+        {
+         "step": "Oxidation releases electrons that need carriers.",
+         "basis": "standard"
+        },
+        {
+         "step": "Three NAD reductions and one FAD reduction occur per cycle.",
+         "basis": "book"
+        },
+        {
+         "step": "Their stored energy is used through ETS.",
+         "basis": "book"
+        }
+       ],
+       "example_or_place": "TCA cycle.",
+       "consequence": "Most captured energy still resides in reduced coenzymes.",
+       "visual_verb": "load carriers",
+       "level_extra": "Keep counts per acetyl-CoA separate from counts per pyruvate.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "deep",
+      "deep_why": "numerical",
+      "role": "teach"
+     },
+     {
+      "item_id": "i4",
+      "kind": "paragraph",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0007-b0022",
+       "p0007-b0025",
+       "p0007-b0027",
+       "p0007-b0029",
+       "p0007-b0031",
+       "p0007-b0033",
+       "p0007-b0035"
+      ],
+      "where_on_page": "left middle to lower edge of first paragraph",
+      "content": "The continued oxidation of acetyl CoA via the TCA cycle requires the continued replenishment of oxaloacetic acid, the first member of the cycle. In addition it also requires regeneration of NAD⁺ and FAD⁺ from NADH and FADH₂ respectively. The summary equation for this phase of respiration may be written as follows:",
+      "content_type": "cause_effect",
+      "type_note": "This states requirements for continued operation rather than a reaction sequence.",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "why",
+        "question": "Why must OAA and oxidised carriers remain available?",
+        "answer": "Continued acetyl-CoA oxidation requires replenishment of OAA and regeneration of NAD⁺ and FAD⁺.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "how",
+        "question": "How does regeneration of carriers sustain oxidation?",
+        "answer": "After accepting electrons, carriers must be oxidised again so they can accept electrons in subsequent reactions.",
+        "basis": "outside"
+       },
+       {
+        "depth": 2,
+        "ask": "consequence",
+        "question": "What if reduced carriers are not reoxidised?",
+        "answer": "The supply of electron acceptors declines and carrier-dependent oxidation slows.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "OAA regeneration",
+       "reduced and oxidised coenzymes"
+      ],
+      "exam_importance": "high",
+      "exam_note": "Connect TCA operation to ETS-mediated coenzyme regeneration.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "regeneration",
+         "plain_meaning": "काम के बाद molecule को फिर इस्तेमाल लायक रूप में लाना",
+         "everyday_image": "डिलीवरी के बाद खाली थैला फिर दुकान पर लौटना"
+        }
+       ],
+       "why_chain": [
+        {
+         "step": "A continuing cycle needs its acceptor and electron carriers available again.",
+         "basis": "standard"
+        },
+        {
+         "step": "OAA must be replenished and reduced carriers reoxidised.",
+         "basis": "book"
+        },
+        {
+         "step": "ETS supplies the route for carrier oxidation.",
+         "basis": "book"
+        }
+       ],
+       "example_or_place": "OAA in the matrix and the respiratory electron transport system.",
+       "consequence": "TCA and ETS are functionally linked.",
+       "visual_verb": "recycle",
+       "level_extra": "OAA recycling and coenzyme reoxidation are different requirements.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "deep",
+      "deep_why": "subtle",
+      "role": "teach"
+     },
+     {
+      "item_id": "i5",
+      "kind": "diagram",
+      "parent_item_id": "",
+      "source": "image",
+      "block_ids": [],
+      "where_on_page": "upper right",
+      "content": "Pyruvate (3C) enters a link reaction: CoA enters, NAD⁺ becomes NADH+H⁺, and CO₂ leaves, giving acetyl coenzyme A (2C). Its acetyl group joins oxaloacetic acid (4C) to form citric acid (6C). Clockwise flow proceeds to α-ketoglutaric acid (5C), succinic acid (4C), malic acid (4C), and oxaloacetic acid (4C). Citric acid-to-α-ketoglutaric acid and α-ketoglutaric-acid-to-succinic-acid sectors each show CO₂ release and NAD⁺ reduction; the latter also shows GDP → GTP. Succinic-acid-to-malic-acid sector shows FAD⁺ → FADH₂; malic acid-to-OAA shows NAD⁺ → NADH+H⁺. Dashed stretches abbreviate intervening reactions.",
+      "content_type": "figure",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What two connected processes are pictured?",
+        "answer": "The diagram shows pyruvate conversion to acetyl coenzyme A above the citric acid cycle.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "which",
+        "question": "Which outputs belong inside the cycle?",
+        "answer": "The cycle shows two CO₂ releases, three NADH+H⁺ formations, one FADH₂ formation and one GTP formation.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "How should the abbreviated arrows be read?",
+        "answer": "They show the overall direction between named intermediates, not necessarily single reactions; succinyl-CoA mentioned in the prose is omitted from the drawing.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "carbon atoms in molecules",
+       "electron carriers",
+       "cyclic pathways"
+      ],
+      "exam_importance": "high",
+      "exam_note": "Build the carbon sequence 3 → 2; 2 + 4 → 6 → 5 → 4.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "C",
+         "plain_meaning": "molecule में carbon atoms की गिनती",
+         "everyday_image": "मोतियों की माला में मोती गिनना"
+        }
+       ],
+       "why_chain": [
+        {
+         "step": "Separate the entry reaction from the cycle to avoid double counting.",
+         "basis": "standard"
+        },
+        {
+         "step": "Pyruvate loses one CO₂ before entry and the cycle releases two more.",
+         "basis": "book"
+        },
+        {
+         "step": "OAA returns while reduced carriers leave with captured energy.",
+         "basis": "book"
+        }
+       ],
+       "example_or_place": "Figure 12.3.",
+       "consequence": "The diagram explains the summary equation's larger totals.",
+       "visual_verb": "trace clockwise",
+       "level_extra": "Do not assume dashed sectors represent single enzyme reactions.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "deep",
+      "deep_why": "graph",
+      "role": "teach"
+     },
+     {
+      "item_id": "i6",
+      "kind": "diagram_label",
+      "parent_item_id": "i5",
+      "source": "both",
+      "block_ids": [
+       "p0007-b0002.2",
+       "p0007-b0003"
+      ],
+      "where_on_page": "diagram top",
+      "content": "Pyruvate (3C): starting molecule above the link-reaction arrow.",
+      "content_type": "figure",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What enters the pictured pathway?",
+        "answer": "A three-carbon pyruvate enters above acetyl coenzyme A.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "which",
+        "question": "Which product has fewer carbons?",
+        "answer": "Acetyl coenzyme A is marked 2C.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "How is the carbon difference accounted for?",
+        "answer": "The entry arrow shows one carbon leaving as CO₂.",
+        "basis": "book"
+       }
+      ],
+      "prerequisites": [
+       "glycolysis produces pyruvate"
+      ],
+      "exam_importance": "high",
+      "exam_note": "Pyruvate is 3C, not the 2C group entering TCA.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "Pyruvate",
+         "plain_meaning": "glycolysis से मिलने वाला 3-carbon molecule",
+         "everyday_image": "तीन मोतियों की छोटी माला"
+        }
+       ],
+       "why_chain": [],
+       "example_or_place": "Link reaction.",
+       "consequence": "One carbon is removed before cycle entry.",
+       "visual_verb": "remove one carbon",
+       "level_extra": "",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "teach"
+     },
+     {
+      "item_id": "i7",
+      "kind": "diagram_label",
+      "parent_item_id": "i5",
+      "source": "both",
+      "block_ids": [
+       "p0007-b0004.2"
+      ],
+      "where_on_page": "diagram upper left entry arrow",
+      "content": "CoA: enters the pyruvate-to-acetyl coenzyme A reaction.",
+      "content_type": "figure",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What does CoA denote?",
+        "answer": "CoA denotes coenzyme A.",
+        "basis": "outside"
+       },
+       {
+        "depth": 1,
+        "ask": "which",
+        "question": "Which reaction receives CoA?",
+        "answer": "The arrow places CoA at pyruvate conversion to acetyl coenzyme A.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "How does CoA participate?",
+        "answer": "It carries the acetyl group in acetyl-CoA.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "acetyl groups"
+      ],
+      "exam_importance": "medium",
+      "exam_note": "Distinguish the carrier from the carbon group carried.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "CoA",
+         "plain_meaning": "acetyl group पकड़कर ले जाने वाला coenzyme A",
+         "everyday_image": "सामान पकड़ने वाला हैंडल"
+        }
+       ],
+       "why_chain": [],
+       "example_or_place": "Link reaction.",
+       "consequence": "Acetyl-CoA is formed.",
+       "visual_verb": "attach",
+       "level_extra": "",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "teach"
+     },
+     {
+      "item_id": "i8",
+      "kind": "diagram_label",
+      "parent_item_id": "i5",
+      "source": "both",
+      "block_ids": [
+       "p0007-b0004.3"
+      ],
+      "where_on_page": "link reaction upper right",
+      "content": "NAD⁺: oxidised carrier entering the link reaction.",
+      "content_type": "figure",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What is the entering carrier?",
+        "answer": "NAD⁺ is shown entering the link reaction.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "which",
+        "question": "Which output is paired with it?",
+        "answer": "The outgoing carrier is NADH+H⁺.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "How does this carrier change?",
+        "answer": "It accepts electrons during pyruvate oxidation.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "redox carriers"
+      ],
+      "exam_importance": "high",
+      "exam_note": "This NADH is additional to the cycle's three.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [],
+       "why_chain": [],
+       "example_or_place": "Pyruvate oxidation.",
+       "consequence": "One extra reduced carrier is formed before TCA.",
+       "visual_verb": "accept electrons",
+       "level_extra": "",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "teach"
+     },
+     {
+      "item_id": "i9",
+      "kind": "diagram_label",
+      "parent_item_id": "i5",
+      "source": "both",
+      "block_ids": [
+       "p0007-b0005.2"
+      ],
+      "where_on_page": "link reaction right",
+      "content": "NADH+H⁺: reduced-carrier output of pyruvate oxidation.",
+      "content_type": "figure",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What carrier product leaves this reaction?",
+        "answer": "NADH+H⁺ leaves the pyruvate oxidation step.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "which",
+        "question": "Which later system uses this stored energy?",
+        "answer": "The electron transport system oxidises reduced carriers.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "How does it link oxidation to later energy release?",
+        "answer": "It transports electrons acquired in the earlier reaction to the respiratory chain.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "NAD⁺ reduction"
+      ],
+      "exam_importance": "high",
+      "exam_note": "Count separately from TCA NADH.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [],
+       "why_chain": [],
+       "example_or_place": "Link reaction.",
+       "consequence": "Part of the four NADH per pyruvate total.",
+       "visual_verb": "carry away",
+       "level_extra": "",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "teach"
+     },
+     {
+      "item_id": "i10",
+      "kind": "diagram_label",
+      "parent_item_id": "i5",
+      "source": "both",
+      "block_ids": [
+       "p0007-b0006"
+      ],
+      "where_on_page": "link reaction lower right",
+      "content": "CO₂: carbon dioxide released during pyruvate conversion to acetyl coenzyme A.",
+      "content_type": "figure",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What leaves at this branch?",
+        "answer": "Carbon dioxide leaves before acetyl-CoA enters the cycle.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "which",
+        "question": "Which carbon-count change accompanies it?",
+        "answer": "The diagram changes from 3C pyruvate to a 2C acetyl group.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "How is this CO₂ different from cycle CO₂?",
+        "answer": "It is released in the preceding link reaction, so it is additional to the two cycle releases.",
+        "basis": "book"
+       }
+      ],
+      "prerequisites": [
+       "carbon accounting"
+      ],
+      "exam_importance": "high",
+      "exam_note": "Link reaction releases one CO₂ per pyruvate.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "CO₂",
+         "plain_meaning": "एक carbon और दो oxygen atoms वाला carbon dioxide",
+         "everyday_image": "साँस में बाहर निकलने वाली gas का एक हिस्सा"
+        }
+       ],
+       "why_chain": [],
+       "example_or_place": "Link reaction.",
+       "consequence": "Only a two-carbon acetyl group enters TCA.",
+       "visual_verb": "branch off",
+       "level_extra": "",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "teach"
+     },
+     {
+      "item_id": "i11",
+      "kind": "diagram_label",
+      "parent_item_id": "i5",
+      "source": "both",
+      "block_ids": [
+       "p0007-b0008",
+       "p0007-b0009.2"
+      ],
+      "where_on_page": "diagram above circle",
+      "content": "Acetyl coenzyme A (2C): entry molecule whose acetyl group joins oxaloacetic acid.",
+      "content_type": "figure",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What enters the cycle from above?",
+        "answer": "Acetyl coenzyme A supplies the two-carbon entry group.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "which",
+        "question": "Which molecule joins it?",
+        "answer": "The entry joins the OAA-to-citric-acid sector.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "why",
+        "question": "Why is 2C not the carbon count of the entire coenzyme complex?",
+        "answer": "It counts the acetyl group delivered to the cycle, not the carbon atoms of CoA.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "CoA carries acetyl groups"
+      ],
+      "exam_importance": "high",
+      "exam_note": "2C acetyl + 4C OAA yields 6C citrate.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "Acetyl coenzyme A",
+         "plain_meaning": "CoA पर लगा दो-carbon acetyl group",
+         "everyday_image": "हैंडल से पकड़ा दो मोतियों का टुकड़ा"
+        }
+       ],
+       "why_chain": [],
+       "example_or_place": "TCA entry.",
+       "consequence": "Citric acid forms.",
+       "visual_verb": "join",
+       "level_extra": "2C refers to the acetyl group.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "teach"
+     },
+     {
+      "item_id": "i12",
+      "kind": "diagram_label",
+      "parent_item_id": "i5",
+      "source": "both",
+      "block_ids": [
+       "p0007-b0011.2",
+       "p0007-b0012"
+      ],
+      "where_on_page": "circle upper left",
+      "content": "Oxaloacetic acid (4C): regenerated four-carbon acceptor at cycle entry.",
+      "content_type": "figure",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What does OAA contribute?",
+        "answer": "It is the four-carbon molecule at the junction receiving the acetyl group.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "which",
+        "question": "Which preceding intermediate leads back to it?",
+        "answer": "Malic acid leads to oxaloacetic acid.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "why",
+        "question": "Why does this label mark closure of the cycle?",
+        "answer": "The original acceptor is restored and can receive another acetyl group.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "cyclic regeneration"
+      ],
+      "exam_importance": "high",
+      "exam_note": "OAA is 4C.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [],
+       "why_chain": [],
+       "example_or_place": "TCA entry and return junction.",
+       "consequence": "The acceptor is reused.",
+       "visual_verb": "return",
+       "level_extra": "",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "teach"
+     },
+     {
+      "item_id": "i13",
+      "kind": "diagram_label",
+      "parent_item_id": "i5",
+      "source": "both",
+      "block_ids": [
+       "p0007-b0012.2",
+       "p0007-b0013.3"
+      ],
+      "where_on_page": "circle upper right",
+      "content": "Citric acid (6C): six-carbon intermediate formed at entry.",
+      "content_type": "figure",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What is the first six-carbon intermediate shown?",
+        "answer": "Citric acid is the 6C compound after entry.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "which",
+        "question": "Which two carbon groups produce its count?",
+        "answer": "The figure joins 2C acetyl entry with 4C OAA.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "How does its count change in the next named product?",
+        "answer": "CO₂ release accompanies progression to 5C α-ketoglutaric acid.",
+        "basis": "book"
+       }
+      ],
+      "prerequisites": [
+       "acetyl group and OAA"
+      ],
+      "exam_importance": "high",
+      "exam_note": "Citric acid/citrate is 6C.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "Citric acid",
+         "plain_meaning": "cycle में acetyl group और OAA के मिलने से बना 6-carbon molecule",
+         "everyday_image": "दो और चार मोती जोड़कर छह बनाना"
+        }
+       ],
+       "why_chain": [],
+       "example_or_place": "Beginning of the TCA turn.",
+       "consequence": "Subsequent carbon loss begins from the 6C stage.",
+       "visual_verb": "combine",
+       "level_extra": "",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "teach"
+     },
+     {
+      "item_id": "i14",
+      "kind": "diagram_label",
+      "parent_item_id": "i5",
+      "source": "both",
+      "block_ids": [
+       "p0007-b0013.4"
+      ],
+      "where_on_page": "circle right upper CO₂ branch",
+      "content": "CO₂: release in the citric-acid-to-α-ketoglutaric-acid sector.",
+      "content_type": "figure",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What leaves this sector?",
+        "answer": "A CO₂ molecule is shown leaving.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "which",
+        "question": "Which carbon counts bracket this release?",
+        "answer": "The named compounds change from 6C to 5C.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "How does CO₂ explain the difference?",
+        "answer": "One carbon exits in carbon dioxide, lowering the intermediate's count by one.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "CO₂ contains one carbon"
+      ],
+      "exam_importance": "high",
+      "exam_note": "First CO₂ release shown inside the cycle.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [],
+       "why_chain": [],
+       "example_or_place": "6C-to-5C sector.",
+       "consequence": "A five-carbon intermediate remains.",
+       "visual_verb": "release",
+       "level_extra": "",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "teach"
+     },
+     {
+      "item_id": "i15",
+      "kind": "diagram_label",
+      "parent_item_id": "i5",
+      "source": "both",
+      "block_ids": [
+       "p0007-b0015"
+      ],
+      "where_on_page": "circle upper right carrier input",
+      "content": "NAD⁺: carrier input in the citric-acid-to-α-ketoglutaric-acid sector.",
+      "content_type": "figure",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What carrier enters here?",
+        "answer": "NAD⁺ enters the upper-right redox branch.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "which",
+        "question": "Which output is paired with it?",
+        "answer": "NADH+H⁺ appears at the output.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "How does this support substrate oxidation?",
+        "answer": "NAD⁺ provides an acceptor for electrons removed during oxidation.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "NAD⁺ reduction"
+      ],
+      "exam_importance": "high",
+      "exam_note": "One of three cycle NAD⁺ reductions.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [],
+       "why_chain": [],
+       "example_or_place": "Upper-right TCA sector.",
+       "consequence": "A reduced carrier forms.",
+       "visual_verb": "receive electrons",
+       "level_extra": "",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "teach"
+     },
+     {
+      "item_id": "i16",
+      "kind": "diagram_label",
+      "parent_item_id": "i5",
+      "source": "both",
+      "block_ids": [
+       "p0007-b0013.2"
+      ],
+      "where_on_page": "circle upper-right blue output",
+      "content": "NADH+H⁺: reduced-carrier output in the citric-acid-to-α-ketoglutaric-acid sector.",
+      "content_type": "figure",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What is captured here?",
+        "answer": "A reduced NAD carrier is formed alongside the first cycle CO₂ release shown.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "which",
+        "question": "Which input gives this product?",
+        "answer": "The paired input is NAD⁺.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "How is its energy later used?",
+        "answer": "ETS oxidises the reduced carrier and transfers its electrons onward.",
+        "basis": "book"
+       }
+      ],
+      "prerequisites": [
+       "redox carriers"
+      ],
+      "exam_importance": "high",
+      "exam_note": "Part of the cycle's three NADH.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [],
+       "why_chain": [],
+       "example_or_place": "6C-to-5C sector.",
+       "consequence": "Energy is retained for ETS.",
+       "visual_verb": "load",
+       "level_extra": "",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "teach"
+     },
+     {
+      "item_id": "i17",
+      "kind": "diagram_label",
+      "parent_item_id": "i5",
+      "source": "both",
+      "block_ids": [
+       "p0007-b0018.2",
+       "p0007-b0019.3"
+      ],
+      "where_on_page": "circle right middle",
+      "content": "α-ketoglutaric acid (5C): five-carbon intermediate between citric acid and the succinic acid sector.",
+      "content_type": "figure",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What is the 5C intermediate?",
+        "answer": "It is α-ketoglutaric acid.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "which",
+        "question": "Which named compound precedes it?",
+        "answer": "Citric acid precedes it in the clockwise flow.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "How does the pathway next reach a 4C compound?",
+        "answer": "The following sector shows another CO₂ release before succinic acid.",
+        "basis": "book"
+       }
+      ],
+      "prerequisites": [
+       "carbon accounting"
+      ],
+      "exam_importance": "high",
+      "exam_note": "α-Ketoglutarate is 5C.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "α-ketoglutaric acid",
+         "plain_meaning": "पहला CO₂ निकलने के बाद आने वाला 5-carbon intermediate",
+         "everyday_image": "छह मोतियों में से एक हटाकर पाँच बचना"
+        }
+       ],
+       "why_chain": [],
+       "example_or_place": "Middle of the carbon-loss sequence.",
+       "consequence": "A further decarboxylation leads towards 4C intermediates.",
+       "visual_verb": "count five",
+       "level_extra": "α is read alpha.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "teach"
+     },
+     {
+      "item_id": "i18",
+      "kind": "diagram_label",
+      "parent_item_id": "i5",
+      "source": "both",
+      "block_ids": [
+       "p0007-b0023"
+      ],
+      "where_on_page": "circle right lower CO₂ branch",
+      "content": "CO₂: release in the α-ketoglutaric-acid-to-succinic-acid sector.",
+      "content_type": "figure",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What leaves the 5C-to-4C sector?",
+        "answer": "The figure shows CO₂ leaving.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "which",
+        "question": "Which release is this within the cycle?",
+        "answer": "It is the second cycle CO₂ release shown.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "How does this affect the carbon count?",
+        "answer": "Loss of one carbon changes the pathway from a five-carbon to a four-carbon intermediate.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "one carbon in CO₂"
+      ],
+      "exam_importance": "high",
+      "exam_note": "Two CO₂ per turn, not three.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [],
+       "why_chain": [],
+       "example_or_place": "5C-to-4C sector.",
+       "consequence": "The remaining named intermediates are 4C.",
+       "visual_verb": "subtract one",
+       "level_extra": "",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "teach"
+     },
+     {
+      "item_id": "i19",
+      "kind": "diagram_label",
+      "parent_item_id": "i5",
+      "source": "both",
+      "block_ids": [
+       "p0007-b0025.2"
+      ],
+      "where_on_page": "circle right lower carrier input",
+      "content": "NAD⁺: input to the redox branch after α-ketoglutaric acid.",
+      "content_type": "figure",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What carrier enters this branch?",
+        "answer": "NAD⁺ enters the branch below α-ketoglutaric acid.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "which",
+        "question": "Which output matches it?",
+        "answer": "NADH+H⁺ is shown leaving.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "How does it act as an acceptor?",
+        "answer": "Its reduction allows electrons removed from the substrate to be captured.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "electron acceptance"
+      ],
+      "exam_importance": "high",
+      "exam_note": "Second NAD reduction shown within TCA.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [],
+       "why_chain": [],
+       "example_or_place": "α-Ketoglutaric acid oxidation sector.",
+       "consequence": "Another NADH is formed.",
+       "visual_verb": "accept",
+       "level_extra": "",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "teach"
+     },
+     {
+      "item_id": "i20",
+      "kind": "diagram_label",
+      "parent_item_id": "i5",
+      "source": "both",
+      "block_ids": [
+       "p0007-b0027.2"
+      ],
+      "where_on_page": "circle lower-right blue output",
+      "content": "NADH+H⁺: reduced output of the redox branch after α-ketoglutaric acid.",
+      "content_type": "figure",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What leaves this redox branch?",
+        "answer": "A reduced NAD carrier leaves alongside the lower CO₂-release sector.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "which",
+        "question": "Which precursor carrier is shown?",
+        "answer": "NAD⁺ is the input.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "How is it recycled?",
+        "answer": "ETS oxidises reduced NAD carriers, making the oxidised form available again.",
+        "basis": "book"
+       }
+      ],
+      "prerequisites": [
+       "carrier regeneration"
+      ],
+      "exam_importance": "high",
+      "exam_note": "Add to the three cycle NADH, not an extra ATP.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [],
+       "why_chain": [],
+       "example_or_place": "Lower-right TCA sector.",
+       "consequence": "More energy reaches ETS in carrier form.",
+       "visual_verb": "carry",
+       "level_extra": "",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "teach"
+     },
+     {
+      "item_id": "i21",
+      "kind": "diagram_label",
+      "parent_item_id": "i5",
+      "source": "both",
+      "block_ids": [
+       "p0007-b0028.3"
+      ],
+      "where_on_page": "diagram lower right",
+      "content": "GDP: input to the GDP → GTP branch near succinic acid.",
+      "content_type": "figure",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What nucleotide enters this branch?",
+        "answer": "GDP is shown as the input.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "which",
+        "question": "Which product forms?",
+        "answer": "The arrow leads to GTP.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "How does GDP differ from GTP?",
+        "answer": "GDP has two phosphate groups, while GTP has three.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "phosphorylation"
+      ],
+      "exam_importance": "high",
+      "exam_note": "GDP gains phosphate during GTP production.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [],
+       "why_chain": [],
+       "example_or_place": "Succinyl-CoA-to-succinate reaction described in the prose.",
+       "consequence": "Direct energy conservation as GTP.",
+       "visual_verb": "add phosphate",
+       "level_extra": "",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "teach"
+     },
+     {
+      "item_id": "i22",
+      "kind": "diagram_label",
+      "parent_item_id": "i5",
+      "source": "both",
+      "block_ids": [
+       "p0007-b0030"
+      ],
+      "where_on_page": "diagram green label lower right",
+      "content": "GTP: product of the GDP → GTP branch.",
+      "content_type": "figure",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What energy-rich nucleotide is highlighted?",
+        "answer": "GTP is highlighted in green.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "which",
+        "question": "Which ATP-forming route does it represent?",
+        "answer": "The prose identifies this formation as substrate level phosphorylation.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "How is GTP linked to ATP?",
+        "answer": "GTP conversion to GDP is coupled to ATP synthesis from ADP.",
+        "basis": "book"
+       }
+      ],
+      "prerequisites": [
+       "GTP and GDP"
+      ],
+      "exam_importance": "high",
+      "exam_note": "One GTP corresponds to one ATP equivalent.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [],
+       "why_chain": [],
+       "example_or_place": "TCA substrate-level phosphorylation.",
+       "consequence": "Explains the cycle's small direct ATP yield.",
+       "visual_verb": "highlight energy transfer",
+       "level_extra": "",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "teach"
+     },
+     {
+      "item_id": "i23",
+      "kind": "diagram_label",
+      "parent_item_id": "i5",
+      "source": "both",
+      "block_ids": [
+       "p0007-b0028.2",
+       "p0007-b0029.2"
+      ],
+      "where_on_page": "circle bottom",
+      "content": "Succinic acid (4C): four-carbon intermediate at the bottom of the cycle.",
+      "content_type": "figure",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What compound lies at the bottom?",
+        "answer": "Succinic acid is labelled 4C.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "which",
+        "question": "Which carrier reduction follows this sector?",
+        "answer": "The route towards malic acid shows FAD⁺ reduction to FADH₂.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "How does the prose connect its formation to GTP?",
+        "answer": "GTP is synthesised as succinyl-CoA is converted to succinic acid.",
+        "basis": "book"
+       }
+      ],
+      "prerequisites": [
+       "succinyl-CoA"
+      ],
+      "exam_importance": "high",
+      "exam_note": "Succinate is 4C; distinguish it from succinyl-CoA.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "Succinic acid",
+         "plain_meaning": "succinyl-CoA के बाद बनने वाला 4-carbon molecule; succinate भी कहते हैं",
+         "everyday_image": "चार मोतियों की बची माला"
+        }
+       ],
+       "why_chain": [],
+       "example_or_place": "Bottom of Figure 12.3.",
+       "consequence": "Further oxidation proceeds without the shown carbon count decreasing.",
+       "visual_verb": "continue clockwise",
+       "level_extra": "",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "teach"
+     },
+     {
+      "item_id": "i24",
+      "kind": "diagram_label",
+      "parent_item_id": "i5",
+      "source": "both",
+      "block_ids": [
+       "p0007-b0028"
+      ],
+      "where_on_page": "circle lower-left carrier input",
+      "content": "FAD⁺: printed oxidised-carrier input in the succinic-acid-to-malic-acid sector; standard notation is FAD.",
+      "content_type": "figure",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What carrier is printed here?",
+        "answer": "The figure prints FAD⁺ at the input.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "which",
+        "question": "Which reduced product follows?",
+        "answer": "FADH₂ is the labelled output.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "How should the notation be learned?",
+        "answer": "Use FAD/FADH₂ as the conventional oxidised/reduced pair while recognising the page's FAD⁺ printing.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "oxidised and reduced carriers"
+      ],
+      "exam_importance": "high",
+      "exam_note": "One FAD reduction per turn.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "FAD",
+         "plain_meaning": "flavin adenine dinucleotide; electrons लेने वाला दूसरा carrier",
+         "everyday_image": "अलग आकार का खाली थैला"
+        }
+       ],
+       "why_chain": [],
+       "example_or_place": "Succinate oxidation sector.",
+       "consequence": "FADH₂ is produced.",
+       "visual_verb": "receive",
+       "level_extra": "Standard notation omits the plus on FAD.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "teach"
+     },
+     {
+      "item_id": "i25",
+      "kind": "diagram_label",
+      "parent_item_id": "i5",
+      "source": "both",
+      "block_ids": [
+       "p0007-b0026"
+      ],
+      "where_on_page": "circle lower-left output",
+      "content": "FADH₂: reduced-carrier output between succinic acid and malic acid.",
+      "content_type": "figure",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What reduced carrier is formed here?",
+        "answer": "FADH₂ is formed at the lower-left redox branch.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "which",
+        "question": "Which cycle carrier product appears once rather than three times?",
+        "answer": "FADH₂ appears once per turn, whereas NADH forms at three points.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "How is its energy subsequently used?",
+        "answer": "ETS oxidises it as part of releasing and utilising reduced-carrier energy.",
+        "basis": "book"
+       }
+      ],
+      "prerequisites": [
+       "FAD reduction"
+      ],
+      "exam_importance": "high",
+      "exam_note": "One per acetyl-CoA, two per glucose.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [],
+       "why_chain": [],
+       "example_or_place": "Lower-left TCA sector.",
+       "consequence": "Energy is carried towards ETS.",
+       "visual_verb": "load carrier",
+       "level_extra": "",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "teach"
+     },
+     {
+      "item_id": "i26",
+      "kind": "diagram_label",
+      "parent_item_id": "i5",
+      "source": "both",
+      "block_ids": [
+       "p0007-b0019.2",
+       "p0007-b0021"
+      ],
+      "where_on_page": "circle left",
+      "content": "Malic acid (4C): four-carbon intermediate leading back to oxaloacetic acid.",
+      "content_type": "figure",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What is the left-side 4C compound?",
+        "answer": "Malic acid is labelled on the returning side.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "which",
+        "question": "Which compound follows it?",
+        "answer": "Oxaloacetic acid follows malic acid.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "How is this conversion linked to a carrier?",
+        "answer": "The final branch pairs NAD⁺ input with NADH+H⁺ output.",
+        "basis": "book"
+       }
+      ],
+      "prerequisites": [
+       "OAA regeneration"
+      ],
+      "exam_importance": "high",
+      "exam_note": "Malate → OAA is the final NADH-forming sector.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "Malic acid",
+         "plain_meaning": "OAA बनने से पहले का 4-carbon molecule; malate भी कहते हैं",
+         "everyday_image": "शुरुआती मोड़ से ठीक पहले का पड़ाव"
+        }
+       ],
+       "why_chain": [],
+       "example_or_place": "Returning side of TCA.",
+       "consequence": "OAA is regenerated without carbon loss in this step.",
+       "visual_verb": "return to start",
+       "level_extra": "",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "teach"
+     },
+     {
+      "item_id": "i27",
+      "kind": "diagram_label",
+      "parent_item_id": "i5",
+      "source": "both",
+      "block_ids": [
+       "p0007-b0016.2"
+      ],
+      "where_on_page": "circle upper-left carrier input",
+      "content": "NAD⁺: carrier entering the malic-acid-to-oxaloacetic-acid redox branch.",
+      "content_type": "figure",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What accepts electrons in the return sector?",
+        "answer": "NAD⁺ is the input carrier shown.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "which",
+        "question": "Which conversion is beside it?",
+        "answer": "The branch lies between malic acid and OAA.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "How does its change indicate oxidation of the substrate?",
+        "answer": "Reduction of NAD⁺ captures electrons removed from malate as OAA forms.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "coupled oxidation and reduction"
+      ],
+      "exam_importance": "high",
+      "exam_note": "Third NAD⁺ reduction inside TCA.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [],
+       "why_chain": [],
+       "example_or_place": "Malate-to-OAA reaction.",
+       "consequence": "The last cycle NADH forms.",
+       "visual_verb": "accept electrons",
+       "level_extra": "",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "teach"
+     },
+     {
+      "item_id": "i28",
+      "kind": "diagram_label",
+      "parent_item_id": "i5",
+      "source": "both",
+      "block_ids": [
+       "p0007-b0017"
+      ],
+      "where_on_page": "circle upper-left blue output",
+      "content": "NADH+H⁺: reduced-carrier output accompanying malic acid conversion to OAA.",
+      "content_type": "figure",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What leaves the final redox branch?",
+        "answer": "NADH+H⁺ is formed as the loop returns to OAA.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "which",
+        "question": "Which total does it complete?",
+        "answer": "It completes the three NADH-forming points within the cycle.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "How is this carrier reused?",
+        "answer": "Oxidation through ETS restores the oxidised carrier for further reactions.",
+        "basis": "book"
+       }
+      ],
+      "prerequisites": [
+       "carrier recycling"
+      ],
+      "exam_importance": "high",
+      "exam_note": "Do not miss this NADH when counting the diagram.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [],
+       "why_chain": [],
+       "example_or_place": "Final TCA redox sector.",
+       "consequence": "Regeneration of OAA also captures energy.",
+       "visual_verb": "complete count",
+       "level_extra": "",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "teach"
+     },
+     {
+      "item_id": "i29",
+      "kind": "diagram_label",
+      "parent_item_id": "i5",
+      "source": "both",
+      "block_ids": [
+       "p0007-b0021.2"
+      ],
+      "where_on_page": "diagram centre",
+      "content": "CITRIC ACID CYCLE",
+      "content_type": "figure",
+      "type_note": "The text names the pictured loop rather than describing a separate process.",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What does the central label name?",
+        "answer": "It names the cyclic pathway surrounding it.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "which",
+        "question": "Which other name appears in the prose?",
+        "answer": "The prose also calls it the TCA cycle.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "why",
+        "question": "Why is it called a cycle?",
+        "answer": "Its return reactions regenerate OAA, permitting another turn.",
+        "basis": "book"
+       }
+      ],
+      "prerequisites": [
+       "OAA regeneration"
+      ],
+      "exam_importance": "medium",
+      "exam_note": "TCA and citric acid cycle name the same pathway.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "TCA cycle",
+         "plain_meaning": "tricarboxylic acid cycle; यही citric acid cycle का दूसरा नाम है",
+         "everyday_image": "एक ही गोल रास्ते के दो नाम"
+        }
+       ],
+       "why_chain": [],
+       "example_or_place": "Mitochondrial matrix.",
+       "consequence": "Recognise equivalent pathway names.",
+       "visual_verb": "encircle",
+       "level_extra": "Also known as the Krebs cycle in standard terminology.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "teach"
+     },
+     {
+      "item_id": "i30",
+      "kind": "caption",
+      "parent_item_id": "i5",
+      "source": "both",
+      "block_ids": [
+       "p0007-b0034"
+      ],
+      "where_on_page": "below diagram",
+      "content": "Figure 12.3 The Citric acid cycle",
+      "content_type": "none",
+      "type_note": "Caption identifies the figure; its teaching is captured in the diagram and labels.",
+      "teachable": false,
+      "teacher_understanding": [],
+      "prerequisites": [],
+      "exam_importance": "low",
+      "exam_note": "",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [],
+       "why_chain": [],
+       "example_or_place": "",
+       "consequence": "",
+       "visual_verb": "",
+       "level_extra": "",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "caption"
+     },
+     {
+      "item_id": "i31",
+      "kind": "equation",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0007-b0036",
+       "p0007-b0038"
+      ],
+      "where_on_page": "yellow box across middle",
+      "content": "Pyruvic acid + 4NAD⁺ + FAD⁺ + 2H₂O + ADP + Pi —Mitochondrial Matrix→ 3CO₂ + 4NADH + 4H⁺ + FADH₂ + ATP",
+      "content_type": "facts_numbers",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What quantities does this equation summarise?",
+        "answer": "For one pyruvic acid it shows four NAD⁺, one printed FAD⁺, two waters, ADP and Pi on the left; three CO₂, four NADH, four H⁺, one FADH₂ and one ATP on the right, in the mitochondrial matrix.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "evidence",
+        "question": "What shows that the entry reaction is included?",
+        "answer": "The diagram shows one CO₂ and one NADH before entry, followed by two CO₂ and three NADH within the cycle; together these match the boxed totals.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "How should the symbols and coefficients be read?",
+        "answer": "Coefficients are relative molecule counts, or molar ratios, not concentrations. H₂O is water; CO₂ carbon dioxide; H⁺ a proton; Pi inorganic phosphate; ADP adenosine diphosphate; ATP adenosine triphosphate. NAD⁺/NADH and FAD/FADH₂ are oxidised/reduced carrier pairs. Plus signs separate participants and the arrow gives net direction; the words above it name the location.",
+        "basis": "outside"
+       },
+       {
+        "depth": 2,
+        "ask": "why",
+        "question": "Why must this not be memorised as the yield of one TCA turn alone?",
+        "answer": "It starts from pyruvic acid, not acetyl-CoA; including its prior oxidation adds one NADH and one CO₂.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "link reaction",
+       "one TCA turn",
+       "chemical equation coefficients"
+      ],
+      "exam_importance": "high",
+      "exam_note": "Per pyruvate including link reaction: 4 NADH, 1 FADH₂, 3 CO₂, 1 ATP equivalent.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "Pi",
+         "plain_meaning": "अलग उपलब्ध inorganic phosphate, जो ADP पर लग सकता है",
+         "everyday_image": "खाली जगह पर लगने वाला एक टुकड़ा"
+        },
+        {
+         "term": "Mitochondrial Matrix",
+         "plain_meaning": "mitochondrion की inner membrane के अंदर का हिस्सा",
+         "everyday_image": "भीतरी दीवार से घिरा कमरा"
+        },
+        {
+         "term": "ATP",
+         "plain_meaning": "adenosine triphosphate; काम में energy देने वाला molecule",
+         "everyday_image": "काम चलाने वाली छोटी battery"
+        },
+        {
+         "term": "ADP",
+         "plain_meaning": "adenosine diphosphate; phosphate जुड़ने पर ATP बन सकता है",
+         "everyday_image": "फिर भरने के लिए तैयार battery"
+        },
+        {
+         "term": "H⁺",
+         "plain_meaning": "positive charge वाला proton; ऊपर का plus charge बताता है",
+         "everyday_image": "positive निशान लगा छोटा कण"
+        }
+       ],
+       "why_chain": [
+        {
+         "step": "The yield depends on where accounting begins.",
+         "basis": "standard"
+        },
+        {
+         "step": "Starting at pyruvate includes the link reaction and one cycle turn.",
+         "basis": "standard"
+        },
+        {
+         "step": "Their outputs total four NADH and three CO₂.",
+         "basis": "book"
+        }
+       ],
+       "example_or_place": "Mitochondrial matrix.",
+       "consequence": "Provides the correct basis for doubling to one glucose.",
+       "visual_verb": "add entry and cycle totals",
+       "level_extra": "The yellow box is an equation, not a table; retain printed FAD⁺ notation.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "deep",
+      "deep_why": "numerical",
+      "role": "teach"
+     },
+     {
+      "item_id": "i32",
+      "kind": "paragraph",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0007-b0040",
+       "p0007-b0041",
+       "p0007-b0043"
+      ],
+      "where_on_page": "below yellow equation",
+      "content": "We have till now seen that glucose has been broken down to release CO₂ and eight molecules of NADH + H⁺ and two of FADH₂ have been synthesised besides just two molecules of ATP in TCA cycle.",
+      "content_type": "facts_numbers",
+      "type_note": "The line recaps numerical yields rather than describing successive steps.",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What totals are stated here?",
+        "answer": "The recap states eight NADH+H⁺, two FADH₂ and two ATP in the TCA accounting for glucose.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "evidence",
+        "question": "How do these numbers connect to the preceding equation?",
+        "answer": "Doubling its four NADH, one FADH₂ and one ATP gives the recap's eight, two and two.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "why",
+        "question": "Why is the NADH total not six?",
+        "answer": "The eight includes two NADH from oxidation of two pyruvates to acetyl-CoA plus six from two TCA turns; glycolytic NADH is not included in this eight.",
+        "basis": "outside"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "How does one glucose lead to these doubled totals?",
+        "answer": "Glycolysis yields two pyruvates per glucose, giving two link reactions and two TCA turns.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "two pyruvates per glucose",
+       "per-pyruvate yield"
+      ],
+      "exam_importance": "high",
+      "exam_note": "Strict TCA alone gives 6 NADH per glucose; the stated 8 includes link oxidation.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [],
+       "why_chain": [
+        {
+         "step": "One glucose supplies two pyruvates.",
+         "basis": "standard"
+        },
+        {
+         "step": "Double the boxed per-pyruvate outputs.",
+         "basis": "standard"
+        },
+        {
+         "step": "The resulting small direct ATP yield leaves an energy-use puzzle.",
+         "basis": "book"
+        }
+       ],
+       "example_or_place": "Accounting for one glucose.",
+       "consequence": "Sets up the need for ETS and oxidative phosphorylation.",
+       "visual_verb": "double",
+       "level_extra": "Keep glycolysis, link reaction and TCA columns separate when counting NADH.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "deep",
+      "deep_why": "misconception",
+      "role": "teach"
+     },
+     {
+      "item_id": "i33",
+      "kind": "question",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0007-b0044",
+       "p0007-b0046",
+       "p0007-b0047",
+       "p0007-b0049",
+       "p0007-b0051"
+      ],
+      "where_on_page": "middle-lower paragraph",
+      "content": "You may be wondering why we have been discussing respiration at all – neither O₂ has come into the picture nor the promised large number of ATP has yet been synthesised. Also what is the role of the NADH + H⁺ and FADH₂ that is synthesised? Let us now understand the role of O₂ in respiration and how ATP is synthesised.",
+      "content_type": "none",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "why",
+        "question": "Why has much ATP not yet appeared?",
+        "answer": "Much of the captured energy remains in NADH+H⁺ and FADH₂; the following steps release and utilise it.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "how",
+        "question": "How does O₂ finally enter the explanation?",
+        "answer": "ETS passes electrons to O₂, resulting in water formation.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "why",
+        "question": "Does no direct use of O₂ in TCA mean TCA can remain independent of oxygen?",
+        "answer": "No. In aerobic respiration oxygen permits electron transport and hence regeneration of oxidised carriers needed by earlier oxidation reactions.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "small direct TCA ATP yield",
+       "energy stored in reduced carriers"
+      ],
+      "exam_importance": "high",
+      "exam_note": "Distinguish direct oxygen use in ETS from indirect dependence of earlier reactions.",
+      "tests_item_ids": [
+       "i3",
+       "i4",
+       "i32",
+       "i35"
+      ],
+      "unpack": {
+       "terms": [],
+       "why_chain": [],
+       "example_or_place": "",
+       "consequence": "",
+       "visual_verb": "",
+       "level_extra": "",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "in_text_question"
+     },
+     {
+      "item_id": "i34",
+      "kind": "heading",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0007-b0052",
+       "p0007-b0053"
+      ],
+      "where_on_page": "blue heading lower page",
+      "content": "12.4.2 Electron Transport System (ETS) and Oxidative Phosphorylation",
+      "content_type": "none",
+      "type_note": "",
+      "teachable": false,
+      "teacher_understanding": [],
+      "prerequisites": [],
+      "exam_importance": "high",
+      "exam_note": "",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [],
+       "why_chain": [],
+       "example_or_place": "",
+       "consequence": "",
+       "visual_verb": "",
+       "level_extra": "",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "heading"
+     },
+     {
+      "item_id": "i35",
+      "kind": "paragraph",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0007-b0054",
+       "p0007-b0055",
+       "p0007-b0056",
+       "p0007-b0057",
+       "p0007-b0058"
+      ],
+      "where_on_page": "bottom paragraph opening",
+      "content": "The following steps in the respiratory process are to release and utilise the energy stored in NADH+H⁺ and FADH₂. This is accomplished when they are oxidised through the electron transport system and the electrons are passed on to O₂ resulting in the formation of H₂O.",
+      "content_type": "process",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "how",
+        "question": "How is reduced-carrier energy made available?",
+        "answer": "NADH+H⁺ and FADH₂ are oxidised through ETS, and their electrons pass to O₂ to form water.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "when",
+        "question": "When does water form in this sequence?",
+        "answer": "Water forms when electrons are finally passed to oxygen.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "why",
+        "question": "Why distinguish electron transport from ATP formation?",
+        "answer": "Electron transport supplies energy for a proton gradient; ATP synthase uses that gradient to phosphorylate ADP. Electrons do not directly turn into ATP.",
+        "basis": "outside"
+       },
+       {
+        "depth": 2,
+        "ask": "what",
+        "question": "What do O₂ and H₂O mean?",
+        "answer": "O₂ is molecular oxygen with two oxygen atoms; H₂O is water with two hydrogen atoms and one oxygen atom.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "reduced coenzymes",
+       "oxidation releases electrons",
+       "ATP synthesis"
+      ],
+      "exam_importance": "high",
+      "exam_note": "Oxygen is the terminal electron acceptor; the detailed ATP mechanism continues beyond this page.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "oxidised",
+         "plain_meaning": "electrons देकर वापस oxidised रूप में आना",
+         "everyday_image": "भरा थैला सामान उतारकर खाली होना"
+        },
+        {
+         "term": "Oxidative Phosphorylation",
+         "plain_meaning": "carrier oxidation से मिली energy की मदद से ADP से ATP बनना",
+         "everyday_image": "बहते पानी की energy से मशीन चलना"
+        }
+       ],
+       "why_chain": [
+        {
+         "step": "The reduced carriers hold energy not yet utilised for the larger ATP yield.",
+         "basis": "book"
+        },
+        {
+         "step": "ETS oxidises them and passes their electrons onward.",
+         "basis": "book"
+        },
+        {
+         "step": "O₂ receives electrons and water forms.",
+         "basis": "book"
+        }
+       ],
+       "example_or_place": "Respiratory electron transport system.",
+       "consequence": "Connects carbon oxidation, oxygen consumption and later ATP synthesis.",
+       "visual_verb": "pass electrons to oxygen",
+       "level_extra": "Name oxygen's acceptor role without treating TCA as a direct oxygen-consuming reaction.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "deep",
+      "deep_why": "misconception",
+      "role": "teach"
+     },
+     {
+      "item_id": "i36",
+      "kind": "definition",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0007-b0060",
+       "p0007-b0061"
+      ],
+      "where_on_page": "bottom paragraph middle",
+      "content": "The metabolic pathway through which the electron passes from one carrier to another, is called the electron transport system (ETS) (Figure 12.4) and it is",
+      "content_type": "definition",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What is ETS?",
+        "answer": "It is the metabolic pathway that transfers electrons successively between carriers.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "evidence",
+        "question": "What defining feature is given here?",
+        "answer": "The definition emphasises transfer from one carrier to another, not movement of a single carbon substrate around a cycle.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "why",
+        "question": "Why use successive carriers?",
+        "answer": "Stepwise electron transfer permits controlled energy release that can be coupled to proton transport.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "electron carriers",
+       "metabolic pathways"
+      ],
+      "exam_importance": "high",
+      "exam_note": "ETS means electron transport system; Figure 12.4 is referenced, not shown here.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "electron transport system",
+         "plain_meaning": "carriers की ऐसी कड़ी जिसमें electrons एक से अगले को दिए जाते हैं",
+         "everyday_image": "लाइन में खड़े लोग एक बाल्टी आगे बढ़ाते हैं"
+        }
+       ],
+       "why_chain": [
+        {
+         "step": "Electrons from reduced carriers need an onward route.",
+         "basis": "standard"
+        },
+        {
+         "step": "ETS transfers them between successive carriers.",
+         "basis": "book"
+        },
+        {
+         "step": "They ultimately reach O₂.",
+         "basis": "book"
+        }
+       ],
+       "example_or_place": "Inner mitochondrial membrane.",
+       "consequence": "Provides the route joining carrier oxidation to oxygen reduction.",
+       "visual_verb": "relay",
+       "level_extra": "Electron transport chain is a standard alternative name.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "teach"
+     },
+     {
+      "item_id": "i37",
+      "kind": "paragraph",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0007-b0062"
+      ],
+      "where_on_page": "last line",
+      "content": "present in the inner mitochondrial membrane. Electrons from NADH",
+      "content_type": "structure",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What is located in the inner membrane?",
+        "answer": "The electron transport system is located there.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "where",
+        "question": "Where precisely is mitochondrial ETS?",
+        "answer": "It is in the inner mitochondrial membrane, not the matrix or outer membrane.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "why",
+        "question": "Why does the membrane location matter?",
+        "answer": "A membrane can separate compartments, allowing respiratory energy to establish a proton gradient for ATP synthesis.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "mitochondrion has inner and outer membranes",
+       "matrix"
+      ],
+      "exam_importance": "high",
+      "exam_note": "Contrast matrix reactions with inner-membrane ETS.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "inner mitochondrial membrane",
+         "plain_meaning": "mitochondrion की अंदर वाली membrane, जो matrix को घेरती है",
+         "everyday_image": "दो दीवारों वाले कमरे की अंदर की दीवार"
+        }
+       ],
+       "why_chain": [
+        {
+         "step": "Energy coupling requires separated compartments.",
+         "basis": "standard"
+        },
+        {
+         "step": "ETS is embedded in the inner mitochondrial membrane.",
+         "basis": "book"
+        },
+        {
+         "step": "This arrangement supports a proton gradient.",
+         "basis": "standard"
+        }
+       ],
+       "example_or_place": "Zoom from a plant cell to a mitochondrion, then its inner membrane.",
+       "consequence": "Prepares the spatial framework for oxidative phosphorylation.",
+       "visual_verb": "zoom and locate",
+       "level_extra": "The final NADH phrase is incomplete; no unseen continuation is inferred.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "teach"
+     }
+    ],
+    "boilerplate_block_ids": [
+     "p0007-b0001",
+     "p0007-b0063"
+    ],
+    "text_image_disagreements": [
+     {
+      "block_ids": [
+       "p0007-b0055",
+       "p0007-b0056"
+      ],
+      "text_says": "FADH This is accomplished when / 2.",
+      "image_shows": "FADH₂. This is accomplished when; the subscript and punctuation belong to the preceding formula."
+     },
+     {
+      "block_ids": [
+       "p0007-b0038"
+      ],
+      "text_says": "(table) + FADH₂ + ATP",
+      "image_shows": "This is the second line of the boxed chemical equation, not a table."
+     }
+    ]
+   },
+   "code_problems": [],
+   "observed": {
+    "type_check": [
+     {
+      "item_id": "i1",
+      "ai_type": "process",
+      "code_type": "process",
+      "strength": "strong",
+      "evidence": [
+       "'steps'",
+       "'then'"
+      ],
+      "status": "agree",
+      "type_note": ""
+     },
+     {
+      "item_id": "i2",
+      "ai_type": "process",
+      "code_type": null,
+      "strength": "none",
+      "evidence": [],
+      "status": "code_silent",
+      "type_note": ""
+     },
+     {
+      "item_id": "i3",
+      "ai_type": "process",
+      "code_type": "process",
+      "strength": "weak",
+      "evidence": [
+       "'cycle'"
+      ],
+      "status": "agree",
+      "type_note": ""
+     },
+     {
+      "item_id": "i4",
+      "ai_type": "cause_effect",
+      "code_type": "process",
+      "strength": "strong",
+      "evidence": [
+       "'first'",
+       "'cycle'"
+      ],
+      "status": "explained",
+      "type_note": "This states requirements for continued operation rather than a reaction sequence."
+     },
+     {
+      "item_id": "i5",
+      "ai_type": "figure",
+      "code_type": null,
+      "strength": "none",
+      "evidence": [],
+      "status": "code_silent",
+      "type_note": ""
+     },
+     {
+      "item_id": "i6",
+      "ai_type": "figure",
+      "code_type": null,
+      "strength": "none",
+      "evidence": [],
+      "status": "follows_parent",
+      "type_note": ""
+     },
+     {
+      "item_id": "i7",
+      "ai_type": "figure",
+      "code_type": null,
+      "strength": "none",
+      "evidence": [],
+      "status": "follows_parent",
+      "type_note": ""
+     },
+     {
+      "item_id": "i8",
+      "ai_type": "figure",
+      "code_type": null,
+      "strength": "none",
+      "evidence": [],
+      "status": "follows_parent",
+      "type_note": ""
+     },
+     {
+      "item_id": "i9",
+      "ai_type": "figure",
+      "code_type": null,
+      "strength": "none",
+      "evidence": [],
+      "status": "follows_parent",
+      "type_note": ""
+     },
+     {
+      "item_id": "i10",
+      "ai_type": "figure",
+      "code_type": null,
+      "strength": "none",
+      "evidence": [],
+      "status": "follows_parent",
+      "type_note": ""
+     },
+     {
+      "item_id": "i11",
+      "ai_type": "figure",
+      "code_type": null,
+      "strength": "none",
+      "evidence": [],
+      "status": "follows_parent",
+      "type_note": ""
+     },
+     {
+      "item_id": "i12",
+      "ai_type": "figure",
+      "code_type": null,
+      "strength": "none",
+      "evidence": [],
+      "status": "follows_parent",
+      "type_note": ""
+     },
+     {
+      "item_id": "i13",
+      "ai_type": "figure",
+      "code_type": null,
+      "strength": "none",
+      "evidence": [],
+      "status": "follows_parent",
+      "type_note": ""
+     },
+     {
+      "item_id": "i14",
+      "ai_type": "figure",
+      "code_type": null,
+      "strength": "none",
+      "evidence": [],
+      "status": "follows_parent",
+      "type_note": ""
+     },
+     {
+      "item_id": "i15",
+      "ai_type": "figure",
+      "code_type": null,
+      "strength": "none",
+      "evidence": [],
+      "status": "follows_parent",
+      "type_note": ""
+     },
+     {
+      "item_id": "i16",
+      "ai_type": "figure",
+      "code_type": null,
+      "strength": "none",
+      "evidence": [],
+      "status": "follows_parent",
+      "type_note": ""
+     },
+     {
+      "item_id": "i17",
+      "ai_type": "figure",
+      "code_type": null,
+      "strength": "none",
+      "evidence": [],
+      "status": "follows_parent",
+      "type_note": ""
+     },
+     {
+      "item_id": "i18",
+      "ai_type": "figure",
+      "code_type": null,
+      "strength": "none",
+      "evidence": [],
+      "status": "follows_parent",
+      "type_note": ""
+     },
+     {
+      "item_id": "i19",
+      "ai_type": "figure",
+      "code_type": null,
+      "strength": "none",
+      "evidence": [],
+      "status": "follows_parent",
+      "type_note": ""
+     },
+     {
+      "item_id": "i20",
+      "ai_type": "figure",
+      "code_type": null,
+      "strength": "none",
+      "evidence": [],
+      "status": "follows_parent",
+      "type_note": ""
+     },
+     {
+      "item_id": "i21",
+      "ai_type": "figure",
+      "code_type": null,
+      "strength": "none",
+      "evidence": [],
+      "status": "follows_parent",
+      "type_note": ""
+     },
+     {
+      "item_id": "i22",
+      "ai_type": "figure",
+      "code_type": null,
+      "strength": "none",
+      "evidence": [],
+      "status": "follows_parent",
+      "type_note": ""
+     },
+     {
+      "item_id": "i23",
+      "ai_type": "figure",
+      "code_type": null,
+      "strength": "none",
+      "evidence": [],
+      "status": "follows_parent",
+      "type_note": ""
+     },
+     {
+      "item_id": "i24",
+      "ai_type": "figure",
+      "code_type": null,
+      "strength": "none",
+      "evidence": [],
+      "status": "follows_parent",
+      "type_note": ""
+     },
+     {
+      "item_id": "i25",
+      "ai_type": "figure",
+      "code_type": null,
+      "strength": "none",
+      "evidence": [],
+      "status": "follows_parent",
+      "type_note": ""
+     },
+     {
+      "item_id": "i26",
+      "ai_type": "figure",
+      "code_type": null,
+      "strength": "none",
+      "evidence": [],
+      "status": "follows_parent",
+      "type_note": ""
+     },
+     {
+      "item_id": "i27",
+      "ai_type": "figure",
+      "code_type": null,
+      "strength": "none",
+      "evidence": [],
+      "status": "follows_parent",
+      "type_note": ""
+     },
+     {
+      "item_id": "i28",
+      "ai_type": "figure",
+      "code_type": null,
+      "strength": "none",
+      "evidence": [],
+      "status": "follows_parent",
+      "type_note": ""
+     },
+     {
+      "item_id": "i29",
+      "ai_type": "figure",
+      "code_type": "process",
+      "strength": "weak",
+      "evidence": [
+       "'cycle'"
+      ],
+      "status": "follows_parent",
+      "type_note": "The text names the pictured loop rather than describing a separate process."
+     },
+     {
+      "item_id": "i30",
+      "ai_type": "none",
+      "code_type": "figure",
+      "strength": "strong",
+      "evidence": [
+       "pattern 'Figure 12'",
+       "'Figure'"
+      ],
+      "status": "explained",
+      "type_note": "Caption identifies the figure; its teaching is captured in the diagram and labels."
+     },
+     {
+      "item_id": "i31",
+      "ai_type": "facts_numbers",
+      "code_type": null,
+      "strength": "none",
+      "evidence": [],
+      "status": "code_silent",
+      "type_note": ""
+     },
+     {
+      "item_id": "i32",
+      "ai_type": "facts_numbers",
+      "code_type": "process",
+      "strength": "weak",
+      "evidence": [
+       "'cycle'"
+      ],
+      "status": "explained",
+      "type_note": "The line recaps numerical yields rather than describing successive steps."
+     },
+     {
+      "item_id": "i33",
+      "ai_type": "none",
+      "code_type": null,
+      "strength": "none",
+      "evidence": [],
+      "status": "role",
+      "type_note": ""
+     },
+     {
+      "item_id": "i34",
+      "ai_type": "none",
+      "code_type": null,
+      "strength": "none",
+      "evidence": [],
+      "status": "code_silent",
+      "type_note": ""
+     },
+     {
+      "item_id": "i35",
+      "ai_type": "process",
+      "code_type": "process",
+      "strength": "strong",
+      "evidence": [
+       "'process'",
+       "'steps'"
+      ],
+      "status": "agree",
+      "type_note": ""
+     },
+     {
+      "item_id": "i36",
+      "ai_type": "definition",
+      "code_type": "definition",
+      "strength": "strong",
+      "evidence": [
+       "pattern 'is called'",
+       "'is called'"
+      ],
+      "status": "agree",
+      "type_note": ""
+     },
+     {
+      "item_id": "i37",
+      "ai_type": "structure",
+      "code_type": "structure",
+      "strength": "strong",
+      "evidence": [
+       "'membrane'",
+       "'inner'"
+      ],
+      "status": "agree",
+      "type_note": ""
+     }
+    ],
+    "type_summary": {
+     "agree": 5,
+     "code_silent": 4,
+     "explained": 3,
+     "follows_parent": 24,
+     "role": 1
+    }
+   },
+   "review": {
+    "route": "codex-checker",
+    "provider": "openai",
+    "model": "gpt-6.1-sol",
+    "via": "codex",
+    "returned_model": "gpt-6.1-sol",
+    "request_hash": "6d18f9984182b2a09df73d2a6ca431729a12a007c6f55853bb51a1ca81df25d2",
+    "cache_hit": false,
+    "attempts": 1,
+    "input_tokens": 27369,
+    "output_tokens": 1465,
+    "cost_usd": 0.0,
+    "value": {
+     "notes": {
+      "about": "The page completes TCA-cycle accounting and introduces ETS as the route for using reduced-carrier energy. The review checks the prose, diagram, equation and transition at NEET depth.",
+      "key_questions": [
+       "Are link-reaction yields distinguished from TCA-only yields?",
+       "Are all diagram branches, carbon counts and carrier changes explained?",
+       "Does ETS answer the need for carrier regeneration and further ATP synthesis?"
+      ],
+      "decisions": [
+       {
+        "decision": "Pass the understanding.",
+        "reason": "All visible teaching content is captured, and the important accounting and oxygen-dependence traps are explained correctly."
+       },
+       {
+        "decision": "Accept grouped diagram explanations alongside individual label items.",
+        "reason": "The parent figure supplies the shared mechanism, avoiding unnecessary repetition in each label."
+       }
+      ],
+      "uncertain": [
+       "The opening and closing sentence fragments cannot be checked against their continuation on adjacent pages.",
+       "No topic-video durations are supplied, so duration fit cannot be assessed."
+      ]
+     },
+     "verdict": "pass",
+     "missing": [],
+     "wrong": [],
+     "shallow": [],
+     "checklist": [
+      {
+       "rule_id": "EV-U01",
+       "met": true,
+       "note": "Needs and concrete prerequisites appear in the questions and unpacking; ETS explicitly answers the energy-use puzzle."
+      },
+      {
+       "rule_id": "EV-U02",
+       "met": true,
+       "note": "Uses pathway order, followed by yield accounting and the transition to ETS."
+      },
+      {
+       "rule_id": "EV-U03",
+       "met": true,
+       "note": "Not applicable: no historical timeline."
+      },
+      {
+       "rule_id": "EV-U04",
+       "met": true,
+       "note": "Cycle, link reaction, per-pyruvate and per-glucose accounting are distinguished using the same pathway."
+      },
+      {
+       "rule_id": "EV-U05",
+       "met": true,
+       "note": "The small direct ATP yield and remaining reduced carriers motivate ETS; its later details are appropriately deferred."
+      },
+      {
+       "rule_id": "G-01",
+       "met": true,
+       "note": "Book statements and standard outside explanations are distinguished."
+      },
+      {
+       "rule_id": "G-02",
+       "met": true,
+       "note": "Explains regeneration, energy conservation, carbon accounting and examination traps beyond summary."
+      },
+      {
+       "rule_id": "G-03",
+       "met": true,
+       "note": "Maker notes state scope, decisions with reasons and uncertainties."
+      },
+      {
+       "rule_id": "G-05",
+       "met": true,
+       "note": "No visible teachable passage is omitted or merged beyond recognition."
+      },
+      {
+       "rule_id": "G-06",
+       "met": true,
+       "note": "Mechanisms and consequences supplement the source wording."
+      },
+      {
+       "rule_id": "G-07",
+       "met": true,
+       "note": "Depth and examination distinctions suit Class 11 and NEET."
+      },
+      {
+       "rule_id": "S1-01",
+       "met": true,
+       "note": "Prose, heading, figure, labels, branches and boxed equation are captured."
+      },
+      {
+       "rule_id": "S1-02",
+       "met": true,
+       "note": "Only running material is boilerplate; caption teaching is retained through the figure."
+      },
+      {
+       "rule_id": "S1-03",
+       "met": true,
+       "note": "No table is present; the misclassified equation continuation is correctly identified."
+      },
+      {
+       "rule_id": "S1-04",
+       "met": true,
+       "note": "The figure explains entry, cycle direction, carbon counts and all output branches."
+      },
+      {
+       "rule_id": "S1-05",
+       "met": true,
+       "note": "The equation is transcribed faithfully and its coefficients, symbols and location are explained."
+      },
+      {
+       "rule_id": "S1-06",
+       "met": true,
+       "note": "Required questions and mechanism explanations are supplied at suitable depth."
+      },
+      {
+       "rule_id": "S1-07",
+       "met": true,
+       "note": "Answer bases are appropriate; outside explanations are standard and correct."
+      },
+      {
+       "rule_id": "S1-08",
+       "met": true,
+       "note": "Type changes for numerical recaps and operational requirements are justified."
+      },
+      {
+       "rule_id": "S1-09",
+       "met": true,
+       "note": "Prerequisites identify concrete concepts such as redox, carbon accounting and mitochondrial compartments."
+      },
+      {
+       "rule_id": "S1-10",
+       "met": true,
+       "note": "Exam emphasis and the transition question's links are sensible."
+      },
+      {
+       "rule_id": "S1-11",
+       "met": true,
+       "note": "Reports the displaced FADH₂ subscript and false table classification."
+      },
+      {
+       "rule_id": "S1-13",
+       "met": true,
+       "note": "Printed FAD⁺ is preserved and conventional FAD notation explained separately."
+      },
+      {
+       "rule_id": "S1-14",
+       "met": true,
+       "note": "Book and outside teaching are separated into distinct answers."
+      },
+      {
+       "rule_id": "S1-15",
+       "met": true,
+       "note": "Terms receive accessible meanings and images; shared figure teaching supplies mechanisms for individual labels."
+      },
+      {
+       "rule_id": "S1-16",
+       "met": true,
+       "note": "Not applicable: biology content, not economics."
+      },
+      {
+       "rule_id": "S2-11",
+       "met": true,
+       "note": "Deep items include explanatory why reasoning. No video durations are provided to check."
+      }
+     ]
+    }
+   },
+   "review_problems": [],
+   "review_minor": [],
+   "passed": true,
+   "finished_at": 1797698965.6733842
+  }
+ ],
+ "avoid_rounds": [],
+ "cost_usd": 0.0,
+ "seconds": 428.6,
+ "navin_verdict": null
+}

@@ -1,0 +1,1969 @@
+{
+ "schema": "bie.brain.process-record/1",
+ "section": "connect",
+ "unit": "chapter",
+ "status": "passed",
+ "instructions_version": "understand-connect/3",
+ "rulebook_version": "aatma@1+canvas_profile@2026-11-03.1+content_types@2026-10-27.1+dikhane_ki_kitaab@2+econ_videos@2026-11-05.1+explanations@2026-10-24.3+level_profiles@2026-10-24.1+places@2026-11-03.1+saanche@2026-11-02.2+simple_hindi@2026-10-28.1+teacher_examples@2026-10-29.1+vision-2026-10-21@2026-10-21.18+visual_grammar@2026-10-31.1+visual_levels@2026-10-26.2+visual_verbs@2026-11-02.3",
+ "rulebook_digest": "6002725e0e68a352b4f8e284eb9daa8a212bfef31e578b765578a4d19c6abe5f",
+ "rules_used": [
+  "G-01",
+  "G-02",
+  "G-03",
+  "G-05",
+  "G-06",
+  "G-07",
+  "S1-07",
+  "S1-09",
+  "S1-10",
+  "S1-12"
+ ],
+ "maker_route": "codex",
+ "reviewer_route": "codex-checker",
+ "maker_model": "gpt-6.1-sol",
+ "reviewer_model": "gpt-6.1-sol",
+ "reviewer_independence": "same_model_temporary",
+ "inputs_digest": "b958a52aa6cfff17847df99a9a73f80d7872b3adf05c28fae220f6d41bcaa00a",
+ "card": {
+  "card": "bie.task-card/1",
+  "card_id": "connect.build_chapter_map@12-respiration-in-plants/chapter",
+  "section": "connect",
+  "task": "build_chapter_map",
+  "prefix": {
+   "prefix_id": "connect.build_chapter_map/2",
+   "rulebook_version": "aatma@1+canvas_profile@2026-11-03.1+content_types@2026-10-27.1+dikhane_ki_kitaab@2+econ_videos@2026-11-05.1+explanations@2026-10-24.3+level_profiles@2026-10-24.1+places@2026-11-03.1+saanche@2026-11-02.2+simple_hindi@2026-10-28.1+teacher_examples@2026-10-29.1+vision-2026-10-21@2026-10-21.18+visual_grammar@2026-10-31.1+visual_levels@2026-10-26.2+visual_verbs@2026-11-02.3",
+   "content_types_version": "2026-10-27.1",
+   "schema_id": "bie.brain.chapter-connect/3",
+   "sha256": "1a8a263ca8d0c6505e94f10ee6b1f9455a4c9dd4a8d29e2b1fa38076dad2388d"
+  },
+  "unit": {
+   "unit_id": "chapter",
+   "title": "12. Respiration in Plants",
+   "pages": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13
+   ]
+  },
+  "parts": [
+   {
+    "part_id": "t1",
+    "item_ids": [
+     "p001-i4",
+     "p001-i6",
+     "p001-i7",
+     "p001-i10",
+     "p002-i1",
+     "p002-i6",
+     "p002-i7",
+     "p002-i10",
+     "p002-i11",
+     "p003-i4",
+     "p003-i5",
+     "p003-i7",
+     "p004-i33",
+     "p005-i8",
+     "p007-i4",
+     "p008-i7",
+     "p009-i16",
+     "p009-i19",
+     "p009-i20",
+     "p009-i21",
+     "p010-i10",
+     "p010-i12",
+     "p010-i13",
+     "p011-i22",
+     "p011-i23",
+     "p012-i4",
+     "p013-i4",
+     "p013-i14",
+     "p013-i17"
+    ],
+    "type": "cause_effect",
+    "questions": [
+     "why",
+     "how"
+    ],
+    "focus": "the cause_effect items: group them into concepts and link them"
+   },
+   {
+    "part_id": "t2",
+    "item_ids": [
+     "p005-i1"
+    ],
+    "type": "classification",
+    "questions": [
+     "which",
+     "difference"
+    ],
+    "focus": "the classification items: group them into concepts and link them"
+   },
+   {
+    "part_id": "t3",
+    "item_ids": [
+     "p002-i3",
+     "p002-i9",
+     "p003-i11",
+     "p006-i7",
+     "p008-i6",
+     "p008-i39",
+     "p010-i2",
+     "p010-i3",
+     "p010-i4",
+     "p012-i6",
+     "p013-i6",
+     "p013-i12"
+    ],
+    "type": "comparison",
+    "questions": [
+     "compare",
+     "difference"
+    ],
+    "focus": "the comparison items: group them into concepts and link them"
+   },
+   {
+    "part_id": "t4",
+    "item_ids": [
+     "p001-i11",
+     "p002-i2",
+     "p002-i4",
+     "p002-i5",
+     "p003-i12",
+     "p006-i2",
+     "p007-i36",
+     "p008-i4",
+     "p008-i40",
+     "p010-i14",
+     "p011-i20",
+     "p012-i7",
+     "p013-i3",
+     "p013-i7",
+     "p013-i16"
+    ],
+    "type": "definition",
+    "questions": [
+     "what",
+     "evidence"
+    ],
+    "focus": "the definition items: group them into concepts and link them"
+   },
+   {
+    "part_id": "t5",
+    "item_ids": [
+     "p003-i6",
+     "p003-i10",
+     "p003-i14",
+     "p004-i32",
+     "p005-i7",
+     "p005-i10",
+     "p006-i10",
+     "p007-i31",
+     "p007-i32",
+     "p009-i3",
+     "p009-i22",
+     "p011-i21",
+     "p012-i1",
+     "p012-i2",
+     "p012-i3",
+     "p012-i8",
+     "p013-i13",
+     "p013-i15"
+    ],
+    "type": "facts_numbers",
+    "questions": [
+     "what",
+     "evidence"
+    ],
+    "focus": "the facts_numbers items: group them into concepts and link them"
+   },
+   {
+    "part_id": "t6",
+    "item_ids": [
+     "p004-i8",
+     "p004-i9",
+     "p004-i10",
+     "p004-i11",
+     "p004-i12",
+     "p004-i13",
+     "p004-i14",
+     "p004-i15",
+     "p004-i16",
+     "p004-i17",
+     "p004-i18",
+     "p004-i19",
+     "p004-i20",
+     "p004-i21",
+     "p004-i22",
+     "p004-i23",
+     "p004-i24",
+     "p004-i25",
+     "p004-i26",
+     "p004-i27",
+     "p004-i28",
+     "p004-i29",
+     "p004-i30",
+     "p005-i13",
+     "p005-i14",
+     "p005-i15",
+     "p005-i16",
+     "p005-i17",
+     "p005-i18",
+     "p005-i19",
+     "p005-i20",
+     "p005-i21",
+     "p005-i22",
+     "p005-i23",
+     "p005-i24",
+     "p005-i25",
+     "p005-i26",
+     "p007-i5",
+     "p007-i6",
+     "p007-i7",
+     "p007-i8",
+     "p007-i9",
+     "p007-i10",
+     "p007-i11",
+     "p007-i12",
+     "p007-i13",
+     "p007-i14",
+     "p007-i15",
+     "p007-i16",
+     "p007-i17",
+     "p007-i18",
+     "p007-i19",
+     "p007-i20",
+     "p007-i21",
+     "p007-i22",
+     "p007-i23",
+     "p007-i24",
+     "p007-i25",
+     "p007-i26",
+     "p007-i27",
+     "p007-i28",
+     "p007-i29",
+     "p008-i8",
+     "p008-i13",
+     "p008-i14",
+     "p008-i15",
+     "p008-i16",
+     "p008-i17",
+     "p008-i19",
+     "p008-i20",
+     "p008-i21",
+     "p008-i23",
+     "p008-i24",
+     "p008-i25",
+     "p008-i27",
+     "p008-i28",
+     "p008-i29",
+     "p008-i30",
+     "p008-i31",
+     "p008-i32",
+     "p008-i35",
+     "p008-i36",
+     "p008-i37",
+     "p009-i4",
+     "p009-i6",
+     "p009-i7",
+     "p009-i11",
+     "p009-i12",
+     "p011-i1",
+     "p011-i2",
+     "p011-i3",
+     "p011-i4",
+     "p011-i5",
+     "p011-i6",
+     "p011-i7",
+     "p011-i8",
+     "p011-i9",
+     "p011-i10",
+     "p011-i11",
+     "p011-i12",
+     "p011-i13",
+     "p011-i14",
+     "p011-i15",
+     "p011-i16",
+     "p011-i17"
+    ],
+    "type": "figure",
+    "questions": [
+     "what",
+     "which"
+    ],
+    "focus": "the figure items: group them into concepts and link them"
+   },
+   {
+    "part_id": "t7",
+    "item_ids": [
+     "p001-i8",
+     "p003-i8",
+     "p003-i15",
+     "p003-i16",
+     "p004-i1",
+     "p004-i2",
+     "p004-i3",
+     "p004-i4",
+     "p004-i5",
+     "p004-i6",
+     "p004-i7",
+     "p005-i2",
+     "p005-i4",
+     "p005-i5",
+     "p005-i6",
+     "p006-i4",
+     "p006-i5",
+     "p006-i6",
+     "p006-i8",
+     "p006-i9",
+     "p006-i11",
+     "p006-i13",
+     "p006-i14",
+     "p007-i1",
+     "p007-i2",
+     "p007-i3",
+     "p007-i35",
+     "p008-i1",
+     "p008-i2",
+     "p008-i5",
+     "p008-i41",
+     "p009-i2",
+     "p009-i17",
+     "p009-i18",
+     "p010-i6",
+     "p010-i7",
+     "p010-i8",
+     "p010-i9",
+     "p011-i19",
+     "p012-i9",
+     "p012-i10",
+     "p012-i11",
+     "p012-i12",
+     "p012-i13",
+     "p013-i2",
+     "p013-i8",
+     "p013-i9",
+     "p013-i10",
+     "p013-i11"
+    ],
+    "type": "process",
+    "questions": [
+     "how",
+     "when"
+    ],
+    "focus": "the process items: group them into concepts and link them"
+   },
+   {
+    "part_id": "t8",
+    "item_ids": [
+     "p001-i9",
+     "p003-i1",
+     "p003-i3",
+     "p007-i37",
+     "p008-i3",
+     "p008-i9",
+     "p008-i10",
+     "p008-i11",
+     "p008-i12",
+     "p008-i18",
+     "p008-i22",
+     "p008-i26",
+     "p008-i33",
+     "p008-i34",
+     "p009-i1",
+     "p009-i5",
+     "p009-i8",
+     "p009-i9",
+     "p009-i10",
+     "p009-i13",
+     "p013-i1"
+    ],
+    "type": "structure",
+    "questions": [
+     "what",
+     "where"
+    ],
+    "focus": "the structure items: group them into concepts and link them"
+   },
+   {
+    "part_id": "t9",
+    "item_ids": [
+     "p001-i3",
+     "p001-i5",
+     "p003-i2",
+     "p003-i9",
+     "p005-i9",
+     "p005-i11",
+     "p005-i12",
+     "p005-i28",
+     "p006-i1",
+     "p007-i33",
+     "p010-i11"
+    ],
+    "type": "none",
+    "questions": [
+     "what"
+    ],
+    "focus": "the none items: group them into concepts and link them"
+   }
+  ],
+  "rules": [
+   "G-01",
+   "G-02",
+   "G-03",
+   "G-05",
+   "G-06",
+   "G-07",
+   "S1-07",
+   "S1-09",
+   "S1-10",
+   "S1-12"
+  ],
+  "output": {
+   "schema_id": "bie.brain.chapter-connect/3",
+   "mode": "full",
+   "max_output_tokens": 32000
+  },
+  "coverage": {
+   "must_cover": [
+    "p001-i3",
+    "p001-i4",
+    "p001-i5",
+    "p001-i6",
+    "p001-i7",
+    "p001-i8",
+    "p001-i9",
+    "p001-i10",
+    "p001-i11",
+    "p002-i1",
+    "p002-i2",
+    "p002-i3",
+    "p002-i4",
+    "p002-i5",
+    "p002-i6",
+    "p002-i7",
+    "p002-i9",
+    "p002-i10",
+    "p002-i11",
+    "p003-i1",
+    "p003-i2",
+    "p003-i3",
+    "p003-i4",
+    "p003-i5",
+    "p003-i6",
+    "p003-i7",
+    "p003-i8",
+    "p003-i9",
+    "p003-i10",
+    "p003-i11",
+    "p003-i12",
+    "p003-i14",
+    "p003-i15",
+    "p003-i16",
+    "p004-i1",
+    "p004-i2",
+    "p004-i3",
+    "p004-i4",
+    "p004-i5",
+    "p004-i6",
+    "p004-i7",
+    "p004-i8",
+    "p004-i9",
+    "p004-i10",
+    "p004-i11",
+    "p004-i12",
+    "p004-i13",
+    "p004-i14",
+    "p004-i15",
+    "p004-i16",
+    "p004-i17",
+    "p004-i18",
+    "p004-i19",
+    "p004-i20",
+    "p004-i21",
+    "p004-i22",
+    "p004-i23",
+    "p004-i24",
+    "p004-i25",
+    "p004-i26",
+    "p004-i27",
+    "p004-i28",
+    "p004-i29",
+    "p004-i30",
+    "p004-i32",
+    "p004-i33",
+    "p005-i1",
+    "p005-i2",
+    "p005-i4",
+    "p005-i5",
+    "p005-i6",
+    "p005-i7",
+    "p005-i8",
+    "p005-i9",
+    "p005-i10",
+    "p005-i11",
+    "p005-i12",
+    "p005-i13",
+    "p005-i14",
+    "p005-i15",
+    "p005-i16",
+    "p005-i17",
+    "p005-i18",
+    "p005-i19",
+    "p005-i20",
+    "p005-i21",
+    "p005-i22",
+    "p005-i23",
+    "p005-i24",
+    "p005-i25",
+    "p005-i26",
+    "p005-i28",
+    "p006-i1",
+    "p006-i2",
+    "p006-i4",
+    "p006-i5",
+    "p006-i6",
+    "p006-i7",
+    "p006-i8",
+    "p006-i9",
+    "p006-i10",
+    "p006-i11",
+    "p006-i13",
+    "p006-i14",
+    "p007-i1",
+    "p007-i2",
+    "p007-i3",
+    "p007-i4",
+    "p007-i5",
+    "p007-i6",
+    "p007-i7",
+    "p007-i8",
+    "p007-i9",
+    "p007-i10",
+    "p007-i11",
+    "p007-i12",
+    "p007-i13",
+    "p007-i14",
+    "p007-i15",
+    "p007-i16",
+    "p007-i17",
+    "p007-i18",
+    "p007-i19",
+    "p007-i20",
+    "p007-i21",
+    "p007-i22",
+    "p007-i23",
+    "p007-i24",
+    "p007-i25",
+    "p007-i26",
+    "p007-i27",
+    "p007-i28",
+    "p007-i29",
+    "p007-i31",
+    "p007-i32",
+    "p007-i33",
+    "p007-i35",
+    "p007-i36",
+    "p007-i37",
+    "p008-i1",
+    "p008-i2",
+    "p008-i3",
+    "p008-i4",
+    "p008-i5",
+    "p008-i6",
+    "p008-i7",
+    "p008-i8",
+    "p008-i9",
+    "p008-i10",
+    "p008-i11",
+    "p008-i12",
+    "p008-i13",
+    "p008-i14",
+    "p008-i15",
+    "p008-i16",
+    "p008-i17",
+    "p008-i18",
+    "p008-i19",
+    "p008-i20",
+    "p008-i21",
+    "p008-i22",
+    "p008-i23",
+    "p008-i24",
+    "p008-i25",
+    "p008-i26",
+    "p008-i27",
+    "p008-i28",
+    "p008-i29",
+    "p008-i30",
+    "p008-i31",
+    "p008-i32",
+    "p008-i33",
+    "p008-i34",
+    "p008-i35",
+    "p008-i36",
+    "p008-i37",
+    "p008-i39",
+    "p008-i40",
+    "p008-i41",
+    "p009-i1",
+    "p009-i2",
+    "p009-i3",
+    "p009-i4",
+    "p009-i5",
+    "p009-i6",
+    "p009-i7",
+    "p009-i8",
+    "p009-i9",
+    "p009-i10",
+    "p009-i11",
+    "p009-i12",
+    "p009-i13",
+    "p009-i16",
+    "p009-i17",
+    "p009-i18",
+    "p009-i19",
+    "p009-i20",
+    "p009-i21",
+    "p009-i22",
+    "p010-i2",
+    "p010-i3",
+    "p010-i4",
+    "p010-i6",
+    "p010-i7",
+    "p010-i8",
+    "p010-i9",
+    "p010-i10",
+    "p010-i11",
+    "p010-i12",
+    "p010-i13",
+    "p010-i14",
+    "p011-i1",
+    "p011-i2",
+    "p011-i3",
+    "p011-i4",
+    "p011-i5",
+    "p011-i6",
+    "p011-i7",
+    "p011-i8",
+    "p011-i9",
+    "p011-i10",
+    "p011-i11",
+    "p011-i12",
+    "p011-i13",
+    "p011-i14",
+    "p011-i15",
+    "p011-i16",
+    "p011-i17",
+    "p011-i19",
+    "p011-i20",
+    "p011-i21",
+    "p011-i22",
+    "p011-i23",
+    "p012-i1",
+    "p012-i2",
+    "p012-i3",
+    "p012-i4",
+    "p012-i6",
+    "p012-i7",
+    "p012-i8",
+    "p012-i9",
+    "p012-i10",
+    "p012-i11",
+    "p012-i12",
+    "p012-i13",
+    "p013-i1",
+    "p013-i2",
+    "p013-i3",
+    "p013-i4",
+    "p013-i6",
+    "p013-i7",
+    "p013-i8",
+    "p013-i9",
+    "p013-i10",
+    "p013-i11",
+    "p013-i12",
+    "p013-i13",
+    "p013-i14",
+    "p013-i15",
+    "p013-i16",
+    "p013-i17"
+   ],
+   "claim_field": "concepts[].item_ids",
+   "may_skip": [
+    {
+     "item_id": "p001-i1",
+     "reason": "not teachable (heading or container)"
+    },
+    {
+     "item_id": "p001-i2",
+     "reason": "not teachable (heading or container)"
+    },
+    {
+     "item_id": "p002-i8",
+     "reason": "not teachable (heading or container)"
+    },
+    {
+     "item_id": "p003-i13",
+     "reason": "not teachable (heading or container)"
+    },
+    {
+     "item_id": "p004-i31",
+     "reason": "not teachable (heading or container)"
+    },
+    {
+     "item_id": "p005-i3",
+     "reason": "not teachable (heading or container)"
+    },
+    {
+     "item_id": "p005-i27",
+     "reason": "not teachable (heading or container)"
+    },
+    {
+     "item_id": "p006-i3",
+     "reason": "not teachable (heading or container)"
+    },
+    {
+     "item_id": "p006-i12",
+     "reason": "not teachable (heading or container)"
+    },
+    {
+     "item_id": "p007-i30",
+     "reason": "not teachable (heading or container)"
+    },
+    {
+     "item_id": "p007-i34",
+     "reason": "not teachable (heading or container)"
+    },
+    {
+     "item_id": "p008-i38",
+     "reason": "not teachable (heading or container)"
+    },
+    {
+     "item_id": "p009-i14",
+     "reason": "not teachable (heading or container)"
+    },
+    {
+     "item_id": "p009-i15",
+     "reason": "not teachable (heading or container)"
+    },
+    {
+     "item_id": "p010-i1",
+     "reason": "not teachable (heading or container)"
+    },
+    {
+     "item_id": "p010-i5",
+     "reason": "not teachable (heading or container)"
+    },
+    {
+     "item_id": "p011-i18",
+     "reason": "not teachable (heading or container)"
+    },
+    {
+     "item_id": "p012-i5",
+     "reason": "not teachable (heading or container)"
+    },
+    {
+     "item_id": "p013-i5",
+     "reason": "not teachable (heading or container)"
+    }
+   ]
+  },
+  "context": {
+   "map_slice": [],
+   "before": "",
+   "after": ""
+  },
+  "source": {
+   "block_ids": [],
+   "page_images": []
+  }
+ },
+ "prefix_sha256": "1a8a263ca8d0c6505e94f10ee6b1f9455a4c9dd4a8d29e2b1fa38076dad2388d",
+ "review_prefix_sha256": "7ae70e047f9c0e475d8d158bec7e0b18349db77ded601c1916875999771584b0",
+ "inputs": {
+  "system": "BIE task prefix connect.build_chapter_map/2 · rulebook aatma@1+canvas_profile@2026-11-03.1+content_types@2026-10-27.1+dikhane_ki_kitaab@2+econ_videos@2026-11-05.1+explanations@2026-10-24.3+level_profiles@2026-10-24.1+places@2026-11-03.1+saanche@2026-11-02.2+simple_hindi@2026-10-28.1+teacher_examples@2026-10-29.1+vision-2026-10-21@2026-10-21.18+visual_grammar@2026-10-31.1+visual_levels@2026-10-26.2+visual_verbs@2026-11-02.3 · content types 2026-10-27.1 · schema bie.brain.chapter-connect/3\n\nYou are BIE's book-understanding section, connecting a whole chapter. You are an expert teacher of Biology (NCERT Class 11) for Class 11 students and NEET aspirants\npreparing for NEET. The pages have already been read into items (given after the card, one line per item with its id); now build the\nchapter map that the lesson, director, game and notes sections will use. Write the map in clear English with the book's terms.\nCourse: \"12. Respiration in Plants\" · subject: Biology (NCERT Class 11) · learners: Class 11 students and NEET aspirants · exam: NEET · learner language: Hinglish.\n\nNavin's rules for this task (follow every one):\n[G-01] Everything taught comes from the book. Knowledge from outside the book is allowed only to explain the book better; it is marked as outside, standard textbook-level and correct. Never invent facts, numbers, names or quotations.\n[G-02] Work like the best teacher of these learners and this exam, not like a summariser. Depth beats brevity: nothing teachable on the page is skipped or compressed away, and every explanation makes a student understand, not just remember. Depth means understanding, not length: lesson narration keeps S2-01's time by cutting repetition and side-tracks, never book content.\n[G-03] Before the output, fill 'notes' with brief notes for the reviewer and for Navin: what this unit is about, the key questions a teacher must answer about it, the main decisions you made with a one-line reason each, and anything uncertain. Keep the notes short; they explain the work, they are not the work.\n[G-05] Never drop or compress away what the book teaches to fit a length. If a unit of work is too large, it is split by BIE into smaller units; within a unit, the book's content is complete. Lesson narration has a time target (S2-01), met by cutting repetition and side-tracks, never book content.\n[G-06] BIE is the link between the learner and the book, like a teacher (Navin, 24 October 2026). The book is the base; BIE carries its text, easy or hard, into the learner's mind. Never just read the line out: every book line is opened (what its words mean, why it is so, where it is seen, what follows), at the depth of the level profile.\n[G-07] Two layers, like a film (Navin, 24 October 2026). The writer layer (understanding, plan, script) decides what is said and how deep, following the level profile and the book's own level. The presentation layer (director, video blocks, render) is the same skilled quality for every learner, from class 6 to postgraduate; only the detail shown follows the level, never the craft.\n[S1-07] Mark every answer's basis: 'book' only when the page itself states it, 'outside' when any part comes from general knowledge. Use outside knowledge to make the book understandable (mechanisms, reasons, real-life links), never to change what the book says. Keep outside explanations at standard textbook level for these learners and avoid absolute words (always, only, never, all, every) unless the book uses them.\n[S1-09] Name the prerequisites a student must already understand for each item, as concrete concepts ('cell and its nucleus', 'what a nerve impulse is'), never vague ('basic biology'). Prerequisites are taught later, not just listed.\n[S1-10] Judge exam importance for the course's exam (for UPSC / State PCS: classifications, comparisons, locations, functions, examples and odd-one-out facts are high). Every previous-year or practice question on the page is captured with its options and linked to the items it tests.\n[S1-12] Connect the whole chapter: group items into concepts; record how concepts relate (part of, type of, depends on, causes, contrasts with, example of, sequence); resolve every cross-reference such as 'Fig. 6.10' to its item; list only the prerequisites this chapter directly needs, never a prerequisite of a prerequisite (no chains), each with why it is needed and the chapter concepts that need it; the rule is not a number: usually that is 8 or fewer, more than 8 needs a stated reason why every one is directly needed, and a directly needed prerequisite is never dropped to reach a number; propose a teaching order that starts from what the student already knows.\n\nBIE's content types (the type of an item decides its required questions and how it is taught, shown, played and drawn):\n- process · Process: Something that happens in steps or stages over time: a mechanism, a procedure, a cycle (photosynthesis, cell division, how a bill becomes law). Required questions: how (kaise), when (kab). Other questions: what (kya), where (kahan), why (kyun), consequence (nateeja).\n- structure · Structure: Something made of parts arranged in space, each part with a function (a cell, a leaf, the heart, a machine, the Parliament). Required questions: what (kya), where (kahan). Other questions: how (kaise), why (kyun), which (kaun).\n- classification · Classification: A group divided into kinds by a stated basis (types of tissues, kinds of rocks, kinds of writs). Required questions: which (kaun), difference (tulna). Other questions: what (kya), evidence (saboot), where (kahan).\n- comparison · Comparison: Two or more things set side by side on stated criteria (plant and animal cells, Lok Sabha and Rajya Sabha). Required questions: compare (tulna), difference (tulna). Other questions: what (kya), why (kyun), evidence (saboot).\n- timeline · Timeline: Events placed in time: history, the development of an idea, stages of a life (the Revolt of 1857, evolution of cell theory). Required questions: when (kab), why (kyun). Other questions: who (kaun), where (kahan), consequence (nateeja).\n- cause_effect · Reasoning (cause and effect): Why something happens: causes, effects, conditions and chains of reasoning (why tissues specialise, why prices rise, why a law was needed). Required questions: why (kyun), how (kaise). Other questions: consequence (nateeja), evidence (saboot), exception (tulna).\n- facts_numbers · Facts and numbers: Stated facts, quantities, measurements, statistics and formulas (heart rate 72 per minute, 3,000 against 50,000 soldiers at Plassey, F = ma). Required questions: what (kya), evidence (saboot). Other questions: compare (tulna), why (kyun).\n- figure · Figure: A diagram, photo, map, graph or table drawing on the page whose content is visual (tissue pages 2, 7 and 8 are figures only). Required questions: what (kya), which (kaun). Other questions: how (kaise), why (kyun).\n- definition · Definition: A term and its meaning as the book states it (tissue, meristem, sovereignty). Required questions: what (kya), evidence (saboot). Other questions: about (kya), why (kyun).\n\nOutput schema (JSON):\n{\"additionalProperties\":false,\"properties\":{\"chapter_summary\":{\"type\":\"string\"},\"chapter_title\":{\"type\":\"string\"},\"concepts\":{\"items\":{\"additionalProperties\":false,\"properties\":{\"concept_id\":{\"type\":\"string\"},\"content_type\":{\"enum\":[\"process\",\"structure\",\"classification\",\"comparison\",\"timeline\",\"cause_effect\",\"facts_numbers\",\"figure\",\"definition\",\"none\"],\"type\":\"string\"},\"core_explanation\":{\"type\":\"string\"},\"item_ids\":{\"items\":{\"type\":\"string\"},\"type\":\"array\"},\"name\":{\"type\":\"string\"}},\"required\":[\"concept_id\",\"name\",\"item_ids\",\"content_type\",\"core_explanation\"],\"type\":\"object\"},\"type\":\"array\"},\"cross_references\":{\"items\":{\"additionalProperties\":false,\"properties\":{\"from_item_id\":{\"type\":\"string\"},\"reference_text\":{\"type\":\"string\"},\"resolved_item_id\":{\"type\":\"string\"}},\"required\":[\"from_item_id\",\"reference_text\",\"resolved_item_id\"],\"type\":\"object\"},\"type\":\"array\"},\"exam_focus\":{\"items\":{\"additionalProperties\":false,\"properties\":{\"concept_id\":{\"type\":\"string\"},\"why\":{\"type\":\"string\"}},\"required\":[\"concept_id\",\"why\"],\"type\":\"object\"},\"type\":\"array\"},\"notes\":{\"additionalProperties\":false,\"properties\":{\"about\":{\"description\":\"What this unit of work is about and how it fits the whole (one or two sentences).\",\"type\":\"string\"},\"decisions\":{\"items\":{\"additionalProperties\":false,\"properties\":{\"decision\":{\"type\":\"string\"},\"reason\":{\"type\":\"string\"}},\"required\":[\"decision\",\"reason\"],\"type\":\"object\"},\"type\":\"array\"},\"key_questions\":{\"description\":\"The key questions a teacher must answer about this unit.\",\"items\":{\"type\":\"string\"},\"type\":\"array\"},\"uncertain\":{\"items\":{\"type\":\"string\"},\"type\":\"array\"}},\"required\":[\"about\",\"key_questions\",\"decisions\",\"uncertain\"],\"type\":\"object\"},\"prerequisite_note\":{\"type\":\"string\"},\"prerequisites_to_teach\":{\"items\":{\"additionalProperties\":false,\"properties\":{\"basis\":{\"enum\":[\"book\",\"outside\"],\"type\":\"string\"},\"name\":{\"type\":\"string\"},\"needed_for\":{\"items\":{\"type\":\"string\"},\"type\":\"array\"},\"why_needed\":{\"type\":\"string\"}},\"required\":[\"name\",\"why_needed\",\"needed_for\",\"basis\"],\"type\":\"object\"},\"type\":\"array\"},\"question_links\":{\"items\":{\"additionalProperties\":false,\"properties\":{\"question_item_id\":{\"type\":\"string\"},\"tests_concepts\":{\"items\":{\"type\":\"string\"},\"type\":\"array\"}},\"required\":[\"question_item_id\",\"tests_concepts\"],\"type\":\"object\"},\"type\":\"array\"},\"relations\":{\"items\":{\"additionalProperties\":false,\"properties\":{\"from_concept\":{\"type\":\"string\"},\"note\":{\"type\":\"string\"},\"relation\":{\"enum\":[\"part_of\",\"type_of\",\"depends_on\",\"causes\",\"contrasts_with\",\"compares_with\",\"example_of\",\"sequence_next\",\"located_in\",\"function_of\",\"tested_by\"],\"type\":\"string\"},\"to_concept\":{\"type\":\"string\"}},\"required\":[\"from_concept\",\"relation\",\"to_concept\",\"note\"],\"type\":\"object\"},\"type\":\"array\"},\"teaching_order\":{\"items\":{\"type\":\"string\"},\"type\":\"array\"}},\"required\":[\"notes\",\"chapter_title\",\"chapter_summary\",\"concepts\",\"relations\",\"prerequisites_to_teach\",\"prerequisite_note\",\"cross_references\",\"question_links\",\"teaching_order\",\"exam_focus\"],\"type\":\"object\"}\n\nHow BIE talks to you: every request is a task card (JSON) followed by its source. The card names the unit, its parts with their content type and required questions, the ids of the rules above that apply, the output, the ids you must cover and the context. The card is BIE's instruction; the source is the material.\nFor a build_chapter_map card:\n- card.parts group the chapter's items by content type; card.coverage.must_cover lists every teachable item: each must be in the item_ids\n  of at least one concept.\n- The source lines are \"item id | page | kind | type | teachable | exam | content | prerequisites\".\nHow to fill the JSON:\n- concepts: group the items into the chapter's concepts; every teachable item belongs to at least one concept (use the item ids exactly\n  as given); content_type is the concept's main type (one of BIE's nine ids, never \"none\": a concept of practice or PYQ questions takes\n  the type of what its questions test); core_explanation says the concept's heart in two or three sentences a teacher would say.\n- relations: how concepts relate, using concept ids. \"A depends_on B\" means B must be understood first; \"A causes B\"; \"A sequence_next B\"\n  means A comes before B in time or in a process. BIE's code checks with its prerequisite and reasoning engines: prerequisites never go\n  in a circle, the teaching order teaches a prerequisite before what needs it, cause and effect never go in a circle, and dated concepts\n  never go back in time.\n- prerequisites_to_teach: only what this chapter directly needs, never a prerequisite of a prerequisite (no chains), each with why it\n  is needed and needed_for = the chapter concept ids that need it. BIE teaches them in one short video before the chapter (S1-12, S2-03).\n  Usually that is 8 or fewer; never drop a prerequisite the chapter directly needs to stay under 8.\n- prerequisite_note: \"\" when there are 8 or fewer prerequisites; with more than 8, why every one of them is directly needed (BIE's code\n  asks for this note; it is a warning, not a limit).\n- cross_references: every reference such as \"Fig. 6.10\" or \"see table\" resolved to the item it means.\n- question_links: every question item (a question \"continued from the previous page\" too) linked to the concepts it tests; link the\n  question item, never its answer options.\n- teaching_order: every concept id exactly once, in the order a teacher should teach them, starting from what the student knows.\n- exam_focus: the concepts most important for this exam and why.\nReply with the JSON object only.",
+  "user": [
+   {
+    "type": "text",
+    "text": "BIE task card (JSON):\n{\"card\":\"bie.task-card/1\",\"card_id\":\"connect.build_chapter_map@12-respiration-in-plants/chapter\",\"section\":\"connect\",\"task\":\"build_chapter_map\",\"prefix\":{\"prefix_id\":\"connect.build_chapter_map/2\",\"rulebook_version\":\"aatma@1+canvas_profile@2026-11-03.1+content_types@2026-10-27.1+dikhane_ki_kitaab@2+econ_videos@2026-11-05.1+explanations@2026-10-24.3+level_profiles@2026-10-24.1+places@2026-11-03.1+saanche@2026-11-02.2+simple_hindi@2026-10-28.1+teacher_examples@2026-10-29.1+vision-2026-10-21@2026-10-21.18+visual_grammar@2026-10-31.1+visual_levels@2026-10-26.2+visual_verbs@2026-11-02.3\",\"content_types_version\":\"2026-10-27.1\",\"schema_id\":\"bie.brain.chapter-connect/3\",\"sha256\":\"1a8a263ca8d0c6505e94f10ee6b1f9455a4c9dd4a8d29e2b1fa38076dad2388d\"},\"unit\":{\"unit_id\":\"chapter\",\"title\":\"12. Respiration in Plants\",\"pages\":[1,2,3,4,5,6,7,8,9,10,11,12,13]},\"parts\":[{\"part_id\":\"t1\",\"item_ids\":[\"p001-i4\",\"p001-i6\",\"p001-i7\",\"p001-i10\",\"p002-i1\",\"p002-i6\",\"p002-i7\",\"p002-i10\",\"p002-i11\",\"p003-i4\",\"p003-i5\",\"p003-i7\",\"p004-i33\",\"p005-i8\",\"p007-i4\",\"p008-i7\",\"p009-i16\",\"p009-i19\",\"p009-i20\",\"p009-i21\",\"p010-i10\",\"p010-i12\",\"p010-i13\",\"p011-i22\",\"p011-i23\",\"p012-i4\",\"p013-i4\",\"p013-i14\",\"p013-i17\"],\"type\":\"cause_effect\",\"questions\":[\"why\",\"how\"],\"focus\":\"the cause_effect items: group them into concepts and link them\"},{\"part_id\":\"t2\",\"item_ids\":[\"p005-i1\"],\"type\":\"classification\",\"questions\":[\"which\",\"difference\"],\"focus\":\"the classification items: group them into concepts and link them\"},{\"part_id\":\"t3\",\"item_ids\":[\"p002-i3\",\"p002-i9\",\"p003-i11\",\"p006-i7\",\"p008-i6\",\"p008-i39\",\"p010-i2\",\"p010-i3\",\"p010-i4\",\"p012-i6\",\"p013-i6\",\"p013-i12\"],\"type\":\"comparison\",\"questions\":[\"compare\",\"difference\"],\"focus\":\"the comparison items: group them into concepts and link them\"},{\"part_id\":\"t4\",\"item_ids\":[\"p001-i11\",\"p002-i2\",\"p002-i4\",\"p002-i5\",\"p003-i12\",\"p006-i2\",\"p007-i36\",\"p008-i4\",\"p008-i40\",\"p010-i14\",\"p011-i20\",\"p012-i7\",\"p013-i3\",\"p013-i7\",\"p013-i16\"],\"type\":\"definition\",\"questions\":[\"what\",\"evidence\"],\"focus\":\"the definition items: group them into concepts and link them\"},{\"part_id\":\"t5\",\"item_ids\":[\"p003-i6\",\"p003-i10\",\"p003-i14\",\"p004-i32\",\"p005-i7\",\"p005-i10\",\"p006-i10\",\"p007-i31\",\"p007-i32\",\"p009-i3\",\"p009-i22\",\"p011-i21\",\"p012-i1\",\"p012-i2\",\"p012-i3\",\"p012-i8\",\"p013-i13\",\"p013-i15\"],\"type\":\"facts_numbers\",\"questions\":[\"what\",\"evidence\"],\"focus\":\"the facts_numbers items: group them into concepts and link them\"},{\"part_id\":\"t6\",\"item_ids\":[\"p004-i8\",\"p004-i9\",\"p004-i10\",\"p004-i11\",\"p004-i12\",\"p004-i13\",\"p004-i14\",\"p004-i15\",\"p004-i16\",\"p004-i17\",\"p004-i18\",\"p004-i19\",\"p004-i20\",\"p004-i21\",\"p004-i22\",\"p004-i23\",\"p004-i24\",\"p004-i25\",\"p004-i26\",\"p004-i27\",\"p004-i28\",\"p004-i29\",\"p004-i30\",\"p005-i13\",\"p005-i14\",\"p005-i15\",\"p005-i16\",\"p005-i17\",\"p005-i18\",\"p005-i19\",\"p005-i20\",\"p005-i21\",\"p005-i22\",\"p005-i23\",\"p005-i24\",\"p005-i25\",\"p005-i26\",\"p007-i5\",\"p007-i6\",\"p007-i7\",\"p007-i8\",\"p007-i9\",\"p007-i10\",\"p007-i11\",\"p007-i12\",\"p007-i13\",\"p007-i14\",\"p007-i15\",\"p007-i16\",\"p007-i17\",\"p007-i18\",\"p007-i19\",\"p007-i20\",\"p007-i21\",\"p007-i22\",\"p007-i23\",\"p007-i24\",\"p007-i25\",\"p007-i26\",\"p007-i27\",\"p007-i28\",\"p007-i29\",\"p008-i8\",\"p008-i13\",\"p008-i14\",\"p008-i15\",\"p008-i16\",\"p008-i17\",\"p008-i19\",\"p008-i20\",\"p008-i21\",\"p008-i23\",\"p008-i24\",\"p008-i25\",\"p008-i27\",\"p008-i28\",\"p008-i29\",\"p008-i30\",\"p008-i31\",\"p008-i32\",\"p008-i35\",\"p008-i36\",\"p008-i37\",\"p009-i4\",\"p009-i6\",\"p009-i7\",\"p009-i11\",\"p009-i12\",\"p011-i1\",\"p011-i2\",\"p011-i3\",\"p011-i4\",\"p011-i5\",\"p011-i6\",\"p011-i7\",\"p011-i8\",\"p011-i9\",\"p011-i10\",\"p011-i11\",\"p011-i12\",\"p011-i13\",\"p011-i14\",\"p011-i15\",\"p011-i16\",\"p011-i17\"],\"type\":\"figure\",\"questions\":[\"what\",\"which\"],\"focus\":\"the figure items: group them into concepts and link them\"},{\"part_id\":\"t7\",\"item_ids\":[\"p001-i8\",\"p003-i8\",\"p003-i15\",\"p003-i16\",\"p004-i1\",\"p004-i2\",\"p004-i3\",\"p004-i4\",\"p004-i5\",\"p004-i6\",\"p004-i7\",\"p005-i2\",\"p005-i4\",\"p005-i5\",\"p005-i6\",\"p006-i4\",\"p006-i5\",\"p006-i6\",\"p006-i8\",\"p006-i9\",\"p006-i11\",\"p006-i13\",\"p006-i14\",\"p007-i1\",\"p007-i2\",\"p007-i3\",\"p007-i35\",\"p008-i1\",\"p008-i2\",\"p008-i5\",\"p008-i41\",\"p009-i2\",\"p009-i17\",\"p009-i18\",\"p010-i6\",\"p010-i7\",\"p010-i8\",\"p010-i9\",\"p011-i19\",\"p012-i9\",\"p012-i10\",\"p012-i11\",\"p012-i12\",\"p012-i13\",\"p013-i2\",\"p013-i8\",\"p013-i9\",\"p013-i10\",\"p013-i11\"],\"type\":\"process\",\"questions\":[\"how\",\"when\"],\"focus\":\"the process items: group them into concepts and link them\"},{\"part_id\":\"t8\",\"item_ids\":[\"p001-i9\",\"p003-i1\",\"p003-i3\",\"p007-i37\",\"p008-i3\",\"p008-i9\",\"p008-i10\",\"p008-i11\",\"p008-i12\",\"p008-i18\",\"p008-i22\",\"p008-i26\",\"p008-i33\",\"p008-i34\",\"p009-i1\",\"p009-i5\",\"p009-i8\",\"p009-i9\",\"p009-i10\",\"p009-i13\",\"p013-i1\"],\"type\":\"structure\",\"questions\":[\"what\",\"where\"],\"focus\":\"the structure items: group them into concepts and link them\"},{\"part_id\":\"t9\",\"item_ids\":[\"p001-i3\",\"p001-i5\",\"p003-i2\",\"p003-i9\",\"p005-i9\",\"p005-i11\",\"p005-i12\",\"p005-i28\",\"p006-i1\",\"p007-i33\",\"p010-i11\"],\"type\":\"none\",\"questions\":[\"what\"],\"focus\":\"the none items: group them into concepts and link them\"}],\"rules\":[\"G-01\",\"G-02\",\"G-03\",\"G-05\",\"G-06\",\"G-07\",\"S1-07\",\"S1-09\",\"S1-10\",\"S1-12\"],\"output\":{\"schema_id\":\"bie.brain.chapter-connect/3\",\"mode\":\"full\",\"max_output_tokens\":32000},\"coverage\":{\"must_cover\":[\"p001-i3\",\"p001-i4\",\"p001-i5\",\"p001-i6\",\"p001-i7\",\"p001-i8\",\"p001-i9\",\"p001-i10\",\"p001-i11\",\"p002-i1\",\"p002-i2\",\"p002-i3\",\"p002-i4\",\"p002-i5\",\"p002-i6\",\"p002-i7\",\"p002-i9\",\"p002-i10\",\"p002-i11\",\"p003-i1\",\"p003-i2\",\"p003-i3\",\"p003-i4\",\"p003-i5\",\"p003-i6\",\"p003-i7\",\"p003-i8\",\"p003-i9\",\"p003-i10\",\"p003-i11\",\"p003-i12\",\"p003-i14\",\"p003-i15\",\"p003-i16\",\"p004-i1\",\"p004-i2\",\"p004-i3\",\"p004-i4\",\"p004-i5\",\"p004-i6\",\"p004-i7\",\"p004-i8\",\"p004-i9\",\"p004-i10\",\"p004-i11\",\"p004-i12\",\"p004-i13\",\"p004-i14\",\"p004-i15\",\"p004-i16\",\"p004-i17\",\"p004-i18\",\"p004-i19\",\"p004-i20\",\"p004-i21\",\"p004-i22\",\"p004-i23\",\"p004-i24\",\"p004-i25\",\"p004-i26\",\"p004-i27\",\"p004-i28\",\"p004-i29\",\"p004-i30\",\"p004-i32\",\"p004-i33\",\"p005-i1\",\"p005-i2\",\"p005-i4\",\"p005-i5\",\"p005-i6\",\"p005-i7\",\"p005-i8\",\"p005-i9\",\"p005-i10\",\"p005-i11\",\"p005-i12\",\"p005-i13\",\"p005-i14\",\"p005-i15\",\"p005-i16\",\"p005-i17\",\"p005-i18\",\"p005-i19\",\"p005-i20\",\"p005-i21\",\"p005-i22\",\"p005-i23\",\"p005-i24\",\"p005-i25\",\"p005-i26\",\"p005-i28\",\"p006-i1\",\"p006-i2\",\"p006-i4\",\"p006-i5\",\"p006-i6\",\"p006-i7\",\"p006-i8\",\"p006-i9\",\"p006-i10\",\"p006-i11\",\"p006-i13\",\"p006-i14\",\"p007-i1\",\"p007-i2\",\"p007-i3\",\"p007-i4\",\"p007-i5\",\"p007-i6\",\"p007-i7\",\"p007-i8\",\"p007-i9\",\"p007-i10\",\"p007-i11\",\"p007-i12\",\"p007-i13\",\"p007-i14\",\"p007-i15\",\"p007-i16\",\"p007-i17\",\"p007-i18\",\"p007-i19\",\"p007-i20\",\"p007-i21\",\"p007-i22\",\"p007-i23\",\"p007-i24\",\"p007-i25\",\"p007-i26\",\"p007-i27\",\"p007-i28\",\"p007-i29\",\"p007-i31\",\"p007-i32\",\"p007-i33\",\"p007-i35\",\"p007-i36\",\"p007-i37\",\"p008-i1\",\"p008-i2\",\"p008-i3\",\"p008-i4\",\"p008-i5\",\"p008-i6\",\"p008-i7\",\"p008-i8\",\"p008-i9\",\"p008-i10\",\"p008-i11\",\"p008-i12\",\"p008-i13\",\"p008-i14\",\"p008-i15\",\"p008-i16\",\"p008-i17\",\"p008-i18\",\"p008-i19\",\"p008-i20\",\"p008-i21\",\"p008-i22\",\"p008-i23\",\"p008-i24\",\"p008-i25\",\"p008-i26\",\"p008-i27\",\"p008-i28\",\"p008-i29\",\"p008-i30\",\"p008-i31\",\"p008-i32\",\"p008-i33\",\"p008-i34\",\"p008-i35\",\"p008-i36\",\"p008-i37\",\"p008-i39\",\"p008-i40\",\"p008-i41\",\"p009-i1\",\"p009-i2\",\"p009-i3\",\"p009-i4\",\"p009-i5\",\"p009-i6\",\"p009-i7\",\"p009-i8\",\"p009-i9\",\"p009-i10\",\"p009-i11\",\"p009-i12\",\"p009-i13\",\"p009-i16\",\"p009-i17\",\"p009-i18\",\"p009-i19\",\"p009-i20\",\"p009-i21\",\"p009-i22\",\"p010-i2\",\"p010-i3\",\"p010-i4\",\"p010-i6\",\"p010-i7\",\"p010-i8\",\"p010-i9\",\"p010-i10\",\"p010-i11\",\"p010-i12\",\"p010-i13\",\"p010-i14\",\"p011-i1\",\"p011-i2\",\"p011-i3\",\"p011-i4\",\"p011-i5\",\"p011-i6\",\"p011-i7\",\"p011-i8\",\"p011-i9\",\"p011-i10\",\"p011-i11\",\"p011-i12\",\"p011-i13\",\"p011-i14\",\"p011-i15\",\"p011-i16\",\"p011-i17\",\"p011-i19\",\"p011-i20\",\"p011-i21\",\"p011-i22\",\"p011-i23\",\"p012-i1\",\"p012-i2\",\"p012-i3\",\"p012-i4\",\"p012-i6\",\"p012-i7\",\"p012-i8\",\"p012-i9\",\"p012-i10\",\"p012-i11\",\"p012-i12\",\"p012-i13\",\"p013-i1\",\"p013-i2\",\"p013-i3\",\"p013-i4\",\"p013-i6\",\"p013-i7\",\"p013-i8\",\"p013-i9\",\"p013-i10\",\"p013-i11\",\"p013-i12\",\"p013-i13\",\"p013-i14\",\"p013-i15\",\"p013-i16\",\"p013-i17\"],\"claim_field\":\"concepts[].item_ids\",\"may_skip\":[{\"item_id\":\"p001-i1\",\"reason\":\"not teachable (heading or container)\"},{\"item_id\":\"p001-i2\",\"reason\":\"not teachable (heading or container)\"},{\"item_id\":\"p002-i8\",\"reason\":\"not teachable (heading or container)\"},{\"item_id\":\"p003-i13\",\"reason\":\"not teachable (heading or container)\"},{\"item_id\":\"p004-i31\",\"reason\":\"not teachable (heading or container)\"},{\"item_id\":\"p005-i3\",\"reason\":\"not teachable (heading or container)\"},{\"item_id\":\"p005-i27\",\"reason\":\"not teachable (heading or container)\"},{\"item_id\":\"p006-i3\",\"reason\":\"not teachable (heading or container)\"},{\"item_id\":\"p006-i12\",\"reason\":\"not teachable (heading or container)\"},{\"item_id\":\"p007-i30\",\"reason\":\"not teachable (heading or container)\"},{\"item_id\":\"p007-i34\",\"reason\":\"not teachable (heading or container)\"},{\"item_id\":\"p008-i38\",\"reason\":\"not teachable (heading or container)\"},{\"item_id\":\"p009-i14\",\"reason\":\"not teachable (heading or container)\"},{\"item_id\":\"p009-i15\",\"reason\":\"not teachable (heading or container)\"},{\"item_id\":\"p010-i1\",\"reason\":\"not teachable (heading or container)\"},{\"item_id\":\"p010-i5\",\"reason\":\"not teachable (heading or container)\"},{\"item_id\":\"p011-i18\",\"reason\":\"not teachable (heading or container)\"},{\"item_id\":\"p012-i5\",\"reason\":\"not teachable (heading or container)\"},{\"item_id\":\"p013-i5\",\"reason\":\"not teachable (heading or container)\"}]},\"context\":{\"map_slice\":[],\"before\":\"\",\"after\":\"\"},\"source\":{\"block_ids\":[],\"page_images\":[]}}\n\nItems of the chapter (item id | page | kind | type | teachable | exam | content | prerequisites):\np001-i1 | 1 | heading | none | no | low | CHAPTER 12 RESPIRATION IN PLANTS\np001-i2 | 1 | heading | none | no | low | 12.1 Do Plants Breathe? 12.2 Glycolysis 12.3 Fermentation 12.4 Aerobic Respiration 12.5 The Respiratory Balance Sheet 12.6 Amphibolic Pathway 12.7 Respiratory Quotient\np001-i3 | 1 | question | none | teach | medium | All of us breathe to live, but why is breathing so essential to life? What happens when we breathe? Also, do all living organisms, including plants and microbes, breathe? If so, how? | prerequisites: Living organisms are made of cells; Human breathing involves lungs\np001-i4 | 1 | paragraph | cause_effect | teach | medium | All living organisms need energy for carrying out daily life activities, be it absorption, transport, movement, reproduction or even breathing. | prerequisites: Cells carry out life activities; Energy is needed to do work\np001-i5 | 1 | question | none | teach | medium | Where does all this energy come from? We know we eat food for energy – but how is this energy taken from food? How is this energy utilised? Do all foods give the same amount of energy? Do plants ‘eat’? Where do plants get their energy from? And micro-organisms – for their energy requirements, do they eat ‘food’? | prerequisites: Food contains chemical energy; Plants and micro-organisms are living organisms\np001-i6 | 1 | paragraph | cause_effect | teach | high | You may wonder at the several questions raised above – they may seem to be very disconnected. But in reality, the process of breathing is very much connected to the process of release of energy from food. Let us try and understand how this happens. | prerequisites: Human breathing; Cells require energy from food\np001-i7 | 1 | paragraph | cause_effect | teach | high | All the energy required for ‘life’ processes is obtained by oxidation of some macromolecules that we call ‘food’. | prerequisites: Food contains organic molecules; Chemical reactions rearrange matter; Cells need usable energy\np001-i8 | 1 | paragraph | process | teach | high | Green plants and cyanobacteria can prepare their own food; by the process of photosynthesis they trap light energy and convert it into chemical energy that is stored in the bonds of carbohydrates like glucose, sucrose and starch. | prerequisites: Light is a form of energy; Food contains chemical energy; Carbohydrates are organic compounds\np001-i9 | 1 | paragraph | structure | teach | high | We must remember that in green plants too, not all cells, tissues and organs photosynthesise; only cells containing chloroplasts, that are most often located in the superficial layers, carry out photosynthesis. | prerequisites: Cells form tissues and organs; Chloroplasts are plant-cell organelles; Photosynthesis requires light\np001-i10 | 1 | paragraph | cause_effect | teach | high | Hence, even in green plants all other organs, tissues and cells that are non-green, need food for oxidation. Hence, food has to be translocated to all non-green parts. | prerequisites: Food oxidation supplies energy; Not all plant cells contain chloroplasts; Plant organs are connected by transport tissues\np001-i11 | 1 | definition | definition | teach | medium | Animals are heterotrophic, i.e., they obtain food from plants | prerequisites: Green plants can prepare food; Animals obtain food by feeding\np002-i1 | 2 | paragraph | cause_effect | teach | medium | directly (herbivores) or indirectly (carnivores). Saprophytes like fungi are dependent on dead and decaying matter. What is important to recognise is that ultimately all the food that is respired for life processes comes from photosynthesis. | prerequisites: photosynthesis makes organic food; plant–herbivore–carnivore feeding relationships\np002-i2 | 2 | definition | definition | teach | high | This chapter deals with cellular respiration or the mechanism of breakdown of food materials within the cell to release energy, and the trapping of this energy for synthesis of ATP. | prerequisites: cells carry out life processes; food contains chemical energy\np002-i3 | 2 | paragraph | comparison | teach | high | Photosynthesis, of course, takes place within the chloroplasts (in the eukaryotes), whereas the breakdown of complex molecules to yield energy takes place in the cytoplasm and in the mitochondria (also only in eukaryotes). | prerequisites: eukaryotic and prokaryotic cells; cytoplasm; chloroplasts and mitochondria\np002-i4 | 2 | definition | definition | teach | high | The breaking of the C-C bonds of complex compounds through oxidation within the cells, leading to release of considerable amount of energy is called respiration. | prerequisites: chemical bonds join atoms; carbon compounds; oxidation as loss of electrons or hydrogen\np002-i5 | 2 | definition | definition | teach | high | The compounds that are oxidised during this process are known as respiratory substrates. Usually carbohydrates are oxidised to release energy, but proteins, fats and even organic acids can be used as respiratory substances in some plants, under certain conditions. | prerequisites: oxidation in respiration; carbohydrates, proteins and fats are organic compounds\np002-i6 | 2 | paragraph | cause_effect | teach | high | During oxidation within a cell, all the energy contained in respiratory substrates is not released free into the cell, or in a single step. It is released in a series of slow step-wise reactions controlled by enzymes, and it is trapped as chemical energy in the form of ATP. Hence, it is important to understand that the energy released by oxidation in respiration is not (or rather cannot be) used directly but is used to synthesise ATP, which is broken down whenever (and wherever) energy needs to be utilised. Hence, ATP acts as the energy currency of the cell. | prerequisites: enzymes control cellular reactions; respiratory oxidation; ATP as a molecule\np002-i7 | 2 | paragraph | cause_effect | teach | high | This energy trapped in ATP is utilised in various energy-requiring processes of the organisms, and the carbon skeleton produced during respiration is used as precursors for biosynthesis of other molecules in the cell. | prerequisites: ATP supplies usable energy; organic molecules contain carbon frameworks\np002-i8 | 2 | heading | none | no | low | 12.1 Do Plants Breathe?\np002-i9 | 2 | paragraph | comparison | teach | high | Well, the answer to this question is not quite so direct. Yes, plants require O₂ for respiration to occur and they also give out CO₂. Hence, plants have systems in place that ensure the availability of O₂. Plants, unlike animals, have no specialised organs for gaseous exchange but they have stomata and lenticels for this purpose. | prerequisites: cellular respiration; diffusion of gases; leaf epidermis\np002-i10 | 2 | list_point | cause_effect | teach | high | There are several reasons why plants can get along without respiratory organs. First, each plant part takes care of its own gas-exchange needs. There is very little transport of gases from one plant part to another. | prerequisites: plants have roots, stems and leaves; diffusion and local gas exchange\np002-i11 | 2 | list_point | cause_effect | teach | high | Second, plants do not present great demands for gas exchange. Roots, stems and leaves respire at rates far lower than animals do. Only during photosynthesis are large volumes of gases exchanged and, each leaf is well adapted to take care of its own needs during these periods. When cells photosynthesise, availability of O₂ is not a problem in these cells since O₂ is released within the cell. Third, the | prerequisites: respiration occurs in roots, stems and leaves; photosynthesis releases oxygen; local gas exchange\np003-i1 | 3 | paragraph | structure | teach | medium | distance that gases must diffuse even in large, bulky plants is not great. Each living cell in a plant is located quite close to the surface of the plant. | prerequisites: Diffusion as net movement down a concentration gradient; Living cells require gas exchange\np003-i2 | 3 | question | none | teach | medium | ‘This is true for leaves’, you may ask, ‘but what about thick, woody stems and roots?’ | prerequisites: Thin leaves versus thick woody organs; Short diffusion distances\np003-i3 | 3 | paragraph | structure | teach | high | In stems, the ‘living’ cells are organised in thin layers inside and beneath the bark. They also have openings called lenticels. The cells in the interior are dead and provide only mechanical support. | prerequisites: Bark as outer tissue of woody stems; Living versus dead plant cells; Mechanical support\np003-i4 | 3 | paragraph | cause_effect | teach | high | Thus, most cells of a plant have at least a part of their surface in contact with air. This is also facilitated by the loose packing of parenchyma cells in leaves, stems and roots, which provide an interconnected network of air spaces. | prerequisites: Parenchyma as living plant tissue; Intercellular spaces; Diffusion\np003-i5 | 3 | paragraph | cause_effect | teach | medium | The complete combustion of glucose, which produces CO₂ and H₂O as end products, yields energy most of which is given out as heat. | prerequisites: Glucose as an organic fuel; Chemical reactions release or require energy\np003-i6 | 3 | equation | facts_numbers | teach | high | C₆H₁₂O₆ + 6O₂ → 6CO₂ + 6H₂O + Energy | prerequisites: Chemical formulae and element symbols C, H and O; Coefficients versus subscripts; Conservation of atoms\np003-i7 | 3 | paragraph | cause_effect | teach | high | If this energy is to be useful to the cell, it should be able to utilise it to synthesise other molecules that the cell requires. The strategy that the plant cell uses is to catabolise the glucose molecule in such a way that not all the liberated energy goes out as heat. The key is to oxidise glucose not in one step but in several small steps enabling some steps to be just large enough such that the energy released can be coupled to ATP synthesis. How this is done is, essentially, the story of respiration. | prerequisites: Complete oxidation of glucose releases energy; Cells synthesise molecules; ATP as a cellular energy carrier\np003-i8 | 3 | paragraph | process | teach | high | During the process of respiration, oxygen is utilised, and carbon dioxide, water and energy are released as products. The combustion reaction requires oxygen. But some cells live where oxygen may or may not be available. | prerequisites: Oxygen-using complete glucose oxidation; Cells need usable energy\np003-i9 | 3 | question | none | teach | medium | Can you think of such situations (and organisms) where O₂ is not available? | prerequisites: Oxygen is present in soil air spaces; Respiring cells consume oxygen\np003-i10 | 3 | paragraph | facts_numbers | teach | medium | There are sufficient reasons to believe that the first cells on this planet lived in an atmosphere that lacked oxygen. Even among present-day living organisms, we know of several that are adapted to anaerobic conditions. | prerequisites: Cells require energy; Atmospheric conditions can change over Earth's history\np003-i11 | 3 | paragraph | comparison | teach | high | Some of these organisms are facultative anaerobes, while in others the requirement for anaerobic condition is obligate. | prerequisites: Anaerobic conditions; Metabolic pathways can differ between organisms\np003-i12 | 3 | definition | definition | teach | high | In any case, all living organisms retain the enzymatic machinery to partially oxidise glucose without the help of oxygen. This breakdown of glucose to pyruvic acid is called glycolysis. | prerequisites: Glucose as a six-carbon molecule; Enzymes catalyse metabolic reactions; Oxidation is broader than direct oxygen addition\np003-i13 | 3 | heading | none | no | low | 12.2 GLYCOLYSIS\np003-i14 | 3 | paragraph | facts_numbers | teach | high | The term glycolysis has originated from the Greek words, glycos for sugar, and lysis for splitting. The scheme of glycolysis was given by Gustav Embden, Otto Meyerhof, and J. Parnas, and is often referred to as the EMP pathway. | prerequisites: Glycolysis as glucose breakdown to pyruvic acid\np003-i15 | 3 | paragraph | process | teach | high | In anaerobic organisms, it is the only process in respiration. Glycolysis occurs in the cytoplasm of the cell and is present in all living organisms. In this process, glucose undergoes partial oxidation to form two molecules of pyruvic acid. | prerequisites: Cytoplasm versus mitochondria; Glucose contains six carbon atoms; Oxygen-independent partial oxidation\np003-i16 | 3 | paragraph | process | teach | medium | In plants, this glucose is derived from sucrose, which is the end product of photosynthesis, or from storage | prerequisites: Photosynthesis produces carbohydrates; Sucrose is a sugar; Glycolysis uses glucose\np004-i1 | 4 | paragraph | process | teach | high | carbohydrates. Sucrose is converted into glucose and fructose by the enzyme, invertase, and these two monosaccharides readily enter the glycolytic pathway. Glucose and fructose are phosphorylated to give rise to glucose-6-phosphate by the activity of the enzyme hexokinase. This phosphorylated form of glucose then isomerises to produce fructose-6-phosphate. Subsequent steps of metabolism of glucose and fructose are same. The various steps of glycolysis are depicted in Figure 12.1. | prerequisites: sucrose contains two monosaccharide units; enzymes catalyse reactions; ATP can donate phosphate\np004-i2 | 4 | paragraph | process | teach | high | In glycolysis, a chain of ten reactions, under the control of different enzymes, takes place to produce pyruvate from glucose. | prerequisites: enzyme catalysis; glucose is a six-carbon sugar\np004-i3 | 4 | paragraph | process | teach | high | While studying the steps of glycolysis, please note the steps at which utilisation or synthesis of ATP or (in this case) NADH + H⁺ take place. | prerequisites: ATP and ADP; oxidation and reduction\np004-i4 | 4 | paragraph | process | teach | high | ATP is utilised at two steps: first in the conversion of glucose into glucose 6-phosphate and second in the conversion of fructose 6-phosphate to fructose 1, 6-bisphosphate. | prerequisites: phosphate transfer from ATP; six-carbon intermediates\np004-i5 | 4 | paragraph | process | teach | high | The fructose 1, 6-bisphosphate is split into dihydroxyacetone phosphate and 3-phosphoglyceraldehyde (PGAL). | prerequisites: six carbons in glucose; isomerisation; conservation of atoms\np004-i6 | 4 | paragraph | process | teach | high | We find that there is one step where NADH + H⁺ is formed from NAD⁺; this is when 3-phosphoglyceraldehyde (PGAL) is converted to 1, 3-bisphosphoglycerate (BPGA). Two redox-equivalents are removed (in the form of two hydrogen atoms) from PGAL and transferred to a molecule of NAD⁺. PGAL is oxidised and with inorganic phosphate to get converted into BPGA. | prerequisites: oxidation is electron loss; reduction is electron gain; two PGAL per glucose; inorganic phosphate\np004-i7 | 4 | paragraph | process | teach | high | The conversion of BPGA to 3-phosphoglyceric acid (PGA), is also an energy yielding process; this energy is trapped by the formation of ATP. Another ATP is synthesised during the conversion of PEP to pyruvic acid. | prerequisites: ADP receives phosphate to form ATP; two trioses per glucose; energy-rich intermediates\np004-i8 | 4 | diagram | figure | teach | high | Figure 12.1 shows a downward blue-arrow pathway: Glucose (6C) → Glucose-6-phosphate (6C) → Fructose-6-phosphate (6C) → Fructose1, 6-bisphosphate (6C) → Triose phosphate (glyceraldehyde-3-phosphate) (3C). The glyceraldehyde-3-phosphate and the right-hand Triose phosphate (Dihydroxy acetone phosphate) (3C) are connected by opposing orange arrows. Downstream are 2 × Triose bisphosphate (1,3 bisphosphoglyceric acid) (3C) → 2 × Triose phosphate (3-phosphoglyceric acid) (3C) → 2 × 2-phosphoglycerate → 2 × phosphoenolpyruvate → 2 × Pyruvic acid (3C). Orange side arrows show ATP → ADP at the first and third main conversions, NAD⁺ → NADH+H⁺ during triose oxidation, ADP → ATP at bisphosphoglycerate conversion and the final pyruvate-forming conversion, and H₂O leaving during phosphoenolpyruvate formation. | prerequisites: reaction arrows; carbon atom counting; ATP/ADP; oxidation and reduction\np004-i9 | 4 | diagram_label | figure | teach | high | Glucose (6C): the starting molecule at the top of the downward pathway. | prerequisites: carbon atoms in molecules\np004-i10 | 4 | diagram_label | figure | teach | high | ATP: input to the conversion of glucose to glucose-6-phosphate. | prerequisites: ATP donates phosphate\np004-i11 | 4 | diagram_label | figure | teach | medium | ADP: product of ATP utilisation during glucose phosphorylation. | prerequisites: ATP phosphate groups\np004-i12 | 4 | diagram_label | figure | teach | high | Glucose-6-phosphate (6C): product of the first phosphorylation and precursor of fructose-6-phosphate. | prerequisites: phosphorylation; carbon numbering\np004-i13 | 4 | diagram_label | figure | teach | high | Fructose-6-phosphate (6C): six-carbon isomerisation product of glucose-6-phosphate. | prerequisites: isomerisation; ATP-dependent phosphorylation\np004-i14 | 4 | diagram_label | figure | teach | high | ATP: input during fructose-6-phosphate → fructose1, 6-bisphosphate. | prerequisites: first ATP investment\np004-i15 | 4 | diagram_label | figure | teach | medium | ADP: product paired with ATP use during fructose-6-phosphate phosphorylation. | prerequisites: ATP and ADP interconversion\np004-i16 | 4 | diagram_label | figure | teach | high | Fructose1, 6-bisphosphate (6C): six-carbon intermediate before splitting into triose phosphates. | prerequisites: bisphosphate; conservation of carbon\np004-i17 | 4 | diagram_label | figure | teach | high | Triose phosphate (glyceraldehyde-3-phosphate) (3C): the triose on the main downward route, interconvertible with dihydroxyacetone phosphate. | prerequisites: triose cleavage; isomerisation\np004-i18 | 4 | diagram_label | figure | teach | high | Triose phosphate (Dihydroxy acetone phosphate) (3C): right-hand triose connected to glyceraldehyde-3-phosphate by opposing arrows. | prerequisites: isomers; three-carbon sugars\np004-i19 | 4 | diagram_label | figure | teach | high | NAD⁺: oxidised carrier entering the PGAL-to-bisphosphoglycerate conversion. | prerequisites: electron acceptor; oxidation\np004-i20 | 4 | diagram_label | figure | teach | high | NADH+H⁺: products indicated beside conversion of PGAL to triose bisphosphate. | prerequisites: NAD⁺ reduction; two trioses per glucose\np004-i21 | 4 | diagram_label | figure | teach | high | 2 × Triose bisphosphate (1,3 bisphosphoglyceric acid) (3C): two three-carbon molecules formed after triose oxidation. | prerequisites: PGAL oxidation; inorganic phosphate incorporation\np004-i22 | 4 | diagram_label | figure | teach | high | ADP: input beside 1,3 bisphosphoglyceric acid → 3-phosphoglyceric acid. | prerequisites: ADP phosphorylation\np004-i23 | 4 | diagram_label | figure | teach | high | ATP: product beside BPGA → PGA. | prerequisites: two BPGA per glucose\np004-i24 | 4 | diagram_label | figure | teach | high | 2 × Triose phosphate (3-phosphoglyceric acid) (3C): two three-carbon PGA molecules after the first ATP-forming conversion. | prerequisites: BPGA phosphate transfer\np004-i25 | 4 | diagram_label | figure | teach | high | 2 × 2-phosphoglycerate: two molecules between 3-phosphoglyceric acid and phosphoenolpyruvate. | prerequisites: carbon positions; molecule counts\np004-i26 | 4 | diagram_label | figure | teach | high | H₂O: water leaving during 2-phosphoglycerate → phosphoenolpyruvate. | prerequisites: chemical formula subscripts\np004-i27 | 4 | diagram_label | figure | teach | high | 2 × phosphoenolpyruvate: two PEP molecules before the final ATP-forming conversion. | prerequisites: substrate-level phosphorylation\np004-i28 | 4 | diagram_label | figure | teach | high | ADP: input to ATP formation during PEP → pyruvic acid. | prerequisites: two PEP molecules; phosphate transfer\np004-i29 | 4 | diagram_label | figure | teach | high | ATP: output during PEP → pyruvic acid. | prerequisites: gross versus net; two ATP invested\np004-i30 | 4 | diagram_label | figure | teach | high | 2 × Pyruvic acid (3C): two three-carbon molecules at the end of the glycolytic pathway. | prerequisites: six-carbon glucose; conservation of carbon\np004-i31 | 4 | caption | figure | no | low | Figure 12.1 Steps of glycolysis\np004-i32 | 4 | question | facts_numbers | teach | high | Can you then calculate how many ATP molecules are directly synthesised in this pathway from one glucose molecule? | prerequisites: two trioses per glucose; ATP-producing stages; two ATP investment\np004-i33 | 4 | paragraph | cause_effect | teach | medium | Pyruvic acid is then the key product of glycolysis. What is the metabolic fate of pyruvate? This depends on the cellular need. | prerequisites: glycolysis ends in pyruvate; cells have different metabolic requirements\np005-i1 | 5 | paragraph | classification | teach | high | There are three major ways in which different cells handle pyruvic acid produced by glycolysis. These are lactic acid fermentation, alcoholic fermentation and aerobic respiration. Fermentation takes place under anaerobic conditions in many prokaryotes and unicellular eukaryotes. | prerequisites: glycolysis produces pyruvic acid; prokaryotic and eukaryotic cells; oxygen availability\np005-i2 | 5 | paragraph | process | teach | high | For the complete oxidation of glucose to CO₂ and H₂O, however, organisms adopt Krebs’ cycle which is also called as aerobic respiration. This requires O₂ supply. | prerequisites: oxidation of glucose; glycolysis; chemical formula subscripts\np005-i3 | 5 | heading | none | no | low | 12.3 FERMENTATION\np005-i4 | 5 | paragraph | process | teach | high | In fermentation, say by yeast, the incomplete oxidation of glucose is achieved under anaerobic conditions by sets of reactions where pyruvic acid is converted to CO₂ and ethanol. The enzymes, pyruvic acid decarboxylase and alcohol dehydrogenase catalyse these reactions. | prerequisites: pyruvic acid from glycolysis; enzymes catalyse reactions; oxidation and reduction\np005-i5 | 5 | paragraph | process | teach | high | Other organisms like some bacteria produce lactic acid from pyruvic acid. The steps involved are shown in Figure 12.2. In animal cells also, like muscles during exercise, when oxygen is inadequate for cellular respiration pyruvic acid is reduced to lactic acid by lactate dehydrogenase. | prerequisites: muscle energy demand during exercise; pyruvic acid; reduction\np005-i6 | 5 | paragraph | process | teach | high | The reducing agent is NADH+H⁺ which is reoxidised to NAD⁺ in both the processes. | prerequisites: oxidation and reduction; NAD⁺ accepts reducing equivalents in glycolysis\np005-i7 | 5 | paragraph | facts_numbers | teach | high | In both lactic acid and alcohol fermentation not much energy is released; less than seven per cent of the energy in glucose is released and not all of it is trapped as high energy bonds of ATP. | prerequisites: ATP as an energy carrier; incomplete oxidation\np005-i8 | 5 | paragraph | cause_effect | teach | medium | Also, the processes are hazardous – either acid or alcohol is produced. | prerequisites: pH and acidity; fermentation products\np005-i9 | 5 | question | none | teach | high | What is the net ATPs that is synthesised (calculate how many ATP are synthesised and deduct the number of ATP utilised during glycolysis) when one molecule of glucose is fermented to alcohol or lactic acid? | prerequisites: ATP investment and payoff phases of glycolysis; one glucose produces two three-carbon products\np005-i10 | 5 | paragraph | facts_numbers | teach | high | Yeasts poison themselves to death when the concentration of alcohol reaches about 13 per cent. | prerequisites: yeast produces ethanol; concentration as a percentage\np005-i11 | 5 | question | none | teach | high | What then would be the maximum concentration of alcohol in beverages that are naturally fermented? | prerequisites: alcohol toxicity near 13 per cent\np005-i12 | 5 | question | none | teach | medium | How do you think alcoholic beverages of alcohol content greater than this concentration are obtained? | prerequisites: fermentation toxicity limit; separation by distillation\np005-i13 | 5 | diagram | figure | teach | high | Glucose proceeds down a condensed glycolytic sequence to Glyceraldehyde 3-Phosphate, then to 3-Phosphoglyceric acid, then Phosphoenol Pyruvic acid [phosphoenolpyruvic acid], and diagonally upward to Pyruvic acid. Along the glyceraldehyde 3-phosphate-to-3-phosphoglyceric acid segment, NAD⁺ becomes NADH+H⁺. Pyruvic acid branches upward to Lactic acid and downward to Ethanol+CO₂. Each branch shows NADH+H⁺ becoming NAD⁺. Multiple outlined arrows indicate condensed stages, not all intermediate reactions. | prerequisites: glycolysis; arrow direction in pathways; NAD⁺ and NADH; alternative metabolic branches\np005-i14 | 5 | diagram_label | figure | teach | high | Glucose — starting compound at the top of the downward pathway. | prerequisites: glucose is a six-carbon sugar\np005-i15 | 5 | diagram_label | figure | teach | high | Glyceraldehyde 3-Phosphate — the three-carbon intermediate below glucose and before the NAD⁺-reducing segment. | prerequisites: three-carbon glycolytic intermediates; NAD⁺ as an electron acceptor\np005-i16 | 5 | diagram_label | figure | teach | high | NAD⁺ — oxidised coenzyme entering the curved arrow beside the glyceraldehyde 3-phosphate segment. | prerequisites: oxidised and reduced coenzymes\np005-i17 | 5 | diagram_label | figure | teach | high | NADH+H⁺ — reduced-coenzyme notation at the end of the curved arrow from NAD⁺. | prerequisites: NADH carries reducing equivalents\np005-i18 | 5 | diagram_label | figure | teach | medium | 3-Phosphoglyceric acid — the intermediate below glyceraldehyde 3-phosphate and above phosphoenolpyruvic acid. | prerequisites: glycolytic intermediates; schematic pathway arrows\np005-i19 | 5 | diagram_label | figure | teach | high | Phosphoenol Pyruvic acid [phosphoenolpyruvic acid] — the labelled intermediate connected by a diagonal upward arrow to pyruvic acid. | prerequisites: ADP and ATP; glycolysis\np005-i20 | 5 | diagram_label | figure | teach | high | Pyruvic acid — the shared branch point receiving the arrow from phosphoenolpyruvic acid and giving arrows toward lactic acid and ethanol plus CO₂. | prerequisites: pyruvate as the product of glycolysis\np005-i21 | 5 | diagram_label | figure | teach | high | Lactic acid — endpoint of the upward arrow from pyruvic acid. | prerequisites: pyruvate reduction\np005-i22 | 5 | diagram_label | figure | teach | high | NADH+H⁺ — reducing-agent input to the curved arrow alongside pyruvic acid → lactic acid. | prerequisites: reducing agent; NADH oxidation\np005-i23 | 5 | diagram_label | figure | teach | high | NAD⁺ — product of the curved coenzyme arrow alongside lactic acid formation. | prerequisites: NAD⁺ requirement of glycolysis\np005-i24 | 5 | diagram_label | figure | teach | high | Ethanol+CO₂ — products at the end of the downward branch from pyruvic acid. The acid fragment in native block b9010 belongs to the neighbouring pyruvic acid label. | prerequisites: carbon counts of glucose and pyruvate; alcoholic fermentation\np005-i25 | 5 | diagram_label | figure | teach | high | NADH+H⁺ — input to the curved coenzyme arrow associated with ethanol formation. | prerequisites: acetaldehyde intermediate; NADH as reducing agent\np005-i26 | 5 | diagram_label | figure | teach | high | NAD⁺ — regenerated coenzyme at the end of the curved arrow beside ethanol formation. | prerequisites: NAD⁺ recycling\np005-i27 | 5 | caption | figure | no | medium | Figure 12.2 Major pathways of anaerobic respiration\np005-i28 | 5 | question | none | teach | medium | What then is the process by which organisms can carry out complete oxidation of glucose and extract the energy stored to | prerequisites: incomplete oxidation; low energy release during fermentation; aerobic respiration requires oxygen\np006-i1 | 6 | question | none | teach | medium | synthesise a larger number of ATP molecules needed for cellular metabolism? | prerequisites: ATP as an energy carrier; glycolysis produces pyruvate\np006-i2 | 6 | definition | definition | teach | high | In eukaryotes these steps take place within the mitochondria and this requires O₂. Aerobic respiration is the process that leads to a complete oxidation of organic substances in the presence of oxygen, and releases CO₂, water and a large amount of energy present in the substrate. This type of respiration is most common in higher organisms. We will look at these processes in the next section. | prerequisites: glycolysis; mitochondria; ATP and cellular work\np006-i3 | 6 | heading | none | no | low | 12.4 AEROBIC RESPIRATION\np006-i4 | 6 | paragraph | process | teach | high | For aerobic respiration to take place within the mitochondria, the final product of glycolysis, pyruvate is transported from the cytoplasm into the mitochondria. The crucial events in aerobic respiration are: | prerequisites: glycolysis in cytosol; mitochondrial compartments\np006-i5 | 6 | list_point | process | teach | high | The complete oxidation of pyruvate by the stepwise removal of all the hydrogen atoms, leaving three molecules of CO₂. | prerequisites: pyruvate has three carbons; oxidation and reduction\np006-i6 | 6 | list_point | process | teach | high | The passing on of the electrons removed as part of the hydrogen atoms to molecular O₂ with simultaneous synthesis of ATP. | prerequisites: electrons in oxidation-reduction; ATP; mitochondrial inner membrane\np006-i7 | 6 | paragraph | comparison | teach | high | What is interesting to note is that the first process takes place in the matrix of the mitochondria while the second process is located on the inner membrane of the mitochondria. | prerequisites: mitochondrial matrix; inner mitochondrial membrane; two crucial events of aerobic respiration\np006-i8 | 6 | paragraph | process | teach | high | Pyruvate, which is formed by the glycolytic catabolism of carbohydrates in the cytosol, after it enters mitochondrial matrix undergoes oxidative decarboxylation by a complex set of reactions catalysed by pyruvic dehydrogenase. The reactions catalysed by pyruvic dehydrogenase require the participation of several coenzymes, including NAD⁺ and Coenzyme A. | prerequisites: glycolysis; enzyme catalysis; oxidation-reduction; carbon dioxide\np006-i9 | 6 | equation | process | teach | high | Pyruvic acid + CoA + NAD⁺ —[Mg²⁺ above arrow; Pyruvate dehydrogenase below arrow]→ Acetyl CoA + CO₂ + NADH + H⁺ | prerequisites: reaction arrows; NAD⁺/NADH pair; three-carbon pyruvate\np006-i10 | 6 | paragraph | facts_numbers | teach | high | During this process, two molecules of NADH are produced from the metabolism of two molecules of pyruvic acid (produced from one glucose molecule during glycolysis). | prerequisites: one glucose produces two pyruvates; one NADH per link reaction\np006-i11 | 6 | paragraph | process | teach | high | The acetyl CoA then enters a cyclic pathway, tricarboxylic acid cycle, more commonly called as Krebs’ cycle after the scientist Hans Krebs who first elucidated it. | prerequisites: acetyl CoA formation; sequence versus cycle\np006-i12 | 6 | heading | none | no | low | 12.4.1 Tricarboxylic Acid Cycle\np006-i13 | 6 | paragraph | process | teach | high | The TCA cycle starts with the condensation of acetyl group with oxaloacetic acid (OAA) and water to yield citric acid (Figure 12.3). The reaction is catalysed by the enzyme citrate synthase and a molecule of CoA is released. | prerequisites: acetyl CoA carries a two-carbon group; enzyme catalysis; mitochondrial matrix\np006-i14 | 6 | paragraph | process | teach | high | Citrate is then isomerised to isocitrate. It is followed by two successive steps of decarboxylation, leading to the formation of α-ketoglutaric acid | prerequisites: citrate formation; carbon counting; decarboxylation\np007-i1 | 7 | paragraph | process | teach | high | and then succinyl-CoA. In the remaining steps of citric acid cycle, succinyl-CoA is oxidised to OAA allowing the cycle to continue. | prerequisites: acetyl-CoA entry into the TCA cycle; oxidation\np007-i2 | 7 | paragraph | process | teach | high | During the conversion of succinyl-CoA to succinic acid a molecule of GTP is synthesised. This is a substrate level phosphorylation. In a coupled reaction GTP is converted to GDP with the simultaneous synthesis of ATP from ADP. | prerequisites: ATP and ADP; phosphate transfer; succinyl-CoA\np007-i3 | 7 | paragraph | process | teach | high | Also there are three points in the cycle where NAD⁺ is reduced to NADH + H⁺ and one point where FAD⁺ is reduced to FADH₂. | prerequisites: oxidation and reduction; electron carriers\np007-i4 | 7 | paragraph | cause_effect | teach | high | The continued oxidation of acetyl CoA via the TCA cycle requires the continued replenishment of oxaloacetic acid, the first member of the cycle. In addition it also requires regeneration of NAD⁺ and FAD⁺ from NADH and FADH₂ respectively. The summary equation for this phase of respiration may be written as follows: | prerequisites: OAA regeneration; reduced and oxidised coenzymes\np007-i5 | 7 | diagram | figure | teach | high | Pyruvate (3C) enters a link reaction: CoA enters, NAD⁺ becomes NADH+H⁺, and CO₂ leaves, giving acetyl coenzyme A (2C). Its acetyl group joins oxaloacetic acid (4C) to form citric acid (6C). Clockwise flow proceeds to α-ketoglutaric acid (5C), succinic acid (4C), malic acid (4C), and oxaloacetic acid (4C). Citric acid-to-α-ketoglutaric acid and α-ketoglutaric-acid-to-succinic-acid sectors each show CO₂ release and NAD⁺ reduction; the latter also shows GDP → GTP. Succinic-acid-to-malic-acid sector shows FAD⁺ → FADH₂; malic acid-to-OAA shows NAD⁺ → NADH+H⁺. Dashed stretches abbreviate intervening reactions. | prerequisites: carbon atoms in molecules; electron carriers; cyclic pathways\np007-i6 | 7 | diagram_label | figure | teach | high | Pyruvate (3C): starting molecule above the link-reaction arrow. | prerequisites: glycolysis produces pyruvate\np007-i7 | 7 | diagram_label | figure | teach | medium | CoA: enters the pyruvate-to-acetyl coenzyme A reaction. | prerequisites: acetyl groups\np007-i8 | 7 | diagram_label | figure | teach | high | NAD⁺: oxidised carrier entering the link reaction. | prerequisites: redox carriers\np007-i9 | 7 | diagram_label | figure | teach | high | NADH+H⁺: reduced-carrier output of pyruvate oxidation. | prerequisites: NAD⁺ reduction\np007-i10 | 7 | diagram_label | figure | teach | high | CO₂: carbon dioxide released during pyruvate conversion to acetyl coenzyme A. | prerequisites: carbon accounting\np007-i11 | 7 | diagram_label | figure | teach | high | Acetyl coenzyme A (2C): entry molecule whose acetyl group joins oxaloacetic acid. | prerequisites: CoA carries acetyl groups\np007-i12 | 7 | diagram_label | figure | teach | high | Oxaloacetic acid (4C): regenerated four-carbon acceptor at cycle entry. | prerequisites: cyclic regeneration\np007-i13 | 7 | diagram_label | figure | teach | high | Citric acid (6C): six-carbon intermediate formed at entry. | prerequisites: acetyl group and OAA\np007-i14 | 7 | diagram_label | figure | teach | high | CO₂: release in the citric-acid-to-α-ketoglutaric-acid sector. | prerequisites: CO₂ contains one carbon\np007-i15 | 7 | diagram_label | figure | teach | high | NAD⁺: carrier input in the citric-acid-to-α-ketoglutaric-acid sector. | prerequisites: NAD⁺ reduction\np007-i16 | 7 | diagram_label | figure | teach | high | NADH+H⁺: reduced-carrier output in the citric-acid-to-α-ketoglutaric-acid sector. | prerequisites: redox carriers\np007-i17 | 7 | diagram_label | figure | teach | high | α-ketoglutaric acid (5C): five-carbon intermediate between citric acid and the succinic acid sector. | prerequisites: carbon accounting\np007-i18 | 7 | diagram_label | figure | teach | high | CO₂: release in the α-ketoglutaric-acid-to-succinic-acid sector. | prerequisites: one carbon in CO₂\np007-i19 | 7 | diagram_label | figure | teach | high | NAD⁺: input to the redox branch after α-ketoglutaric acid. | prerequisites: electron acceptance\np007-i20 | 7 | diagram_label | figure | teach | high | NADH+H⁺: reduced output of the redox branch after α-ketoglutaric acid. | prerequisites: carrier regeneration\np007-i21 | 7 | diagram_label | figure | teach | high | GDP: input to the GDP → GTP branch near succinic acid. | prerequisites: phosphorylation\np007-i22 | 7 | diagram_label | figure | teach | high | GTP: product of the GDP → GTP branch. | prerequisites: GTP and GDP\np007-i23 | 7 | diagram_label | figure | teach | high | Succinic acid (4C): four-carbon intermediate at the bottom of the cycle. | prerequisites: succinyl-CoA\np007-i24 | 7 | diagram_label | figure | teach | high | FAD⁺: printed oxidised-carrier input in the succinic-acid-to-malic-acid sector; standard notation is FAD. | prerequisites: oxidised and reduced carriers\np007-i25 | 7 | diagram_label | figure | teach | high | FADH₂: reduced-carrier output between succinic acid and malic acid. | prerequisites: FAD reduction\np007-i26 | 7 | diagram_label | figure | teach | high | Malic acid (4C): four-carbon intermediate leading back to oxaloacetic acid. | prerequisites: OAA regeneration\np007-i27 | 7 | diagram_label | figure | teach | high | NAD⁺: carrier entering the malic-acid-to-oxaloacetic-acid redox branch. | prerequisites: coupled oxidation and reduction\np007-i28 | 7 | diagram_label | figure | teach | high | NADH+H⁺: reduced-carrier output accompanying malic acid conversion to OAA. | prerequisites: carrier recycling\np007-i29 | 7 | diagram_label | figure | teach | medium | CITRIC ACID CYCLE | prerequisites: OAA regeneration\np007-i30 | 7 | caption | none | no | low | Figure 12.3 The Citric acid cycle\np007-i31 | 7 | equation | facts_numbers | teach | high | Pyruvic acid + 4NAD⁺ + FAD⁺ + 2H₂O + ADP + Pi —Mitochondrial Matrix→ 3CO₂ + 4NADH + 4H⁺ + FADH₂ + ATP | prerequisites: link reaction; one TCA turn; chemical equation coefficients\np007-i32 | 7 | paragraph | facts_numbers | teach | high | We have till now seen that glucose has been broken down to release CO₂ and eight molecules of NADH + H⁺ and two of FADH₂ have been synthesised besides just two molecules of ATP in TCA cycle. | prerequisites: two pyruvates per glucose; per-pyruvate yield\np007-i33 | 7 | question | none | teach | high | You may be wondering why we have been discussing respiration at all – neither O₂ has come into the picture nor the promised large number of ATP has yet been synthesised. Also what is the role of the NADH + H⁺ and FADH₂ that is synthesised? Let us now understand the role of O₂ in respiration and how ATP is synthesised. | prerequisites: small direct TCA ATP yield; energy stored in reduced carriers\np007-i34 | 7 | heading | none | no | high | 12.4.2 Electron Transport System (ETS) and Oxidative Phosphorylation\np007-i35 | 7 | paragraph | process | teach | high | The following steps in the respiratory process are to release and utilise the energy stored in NADH+H⁺ and FADH₂. This is accomplished when they are oxidised through the electron transport system and the electrons are passed on to O₂ resulting in the formation of H₂O. | prerequisites: reduced coenzymes; oxidation releases electrons; ATP synthesis\np007-i36 | 7 | definition | definition | teach | high | The metabolic pathway through which the electron passes from one carrier to another, is called the electron transport system (ETS) (Figure 12.4) and it is | prerequisites: electron carriers; metabolic pathways\np007-i37 | 7 | paragraph | structure | teach | high | present in the inner mitochondrial membrane. Electrons from NADH | prerequisites: mitochondrion has inner and outer membranes; matrix\np008-i1 | 8 | paragraph | process | teach | high | produced in the mitochondrial matrix during citric acid cycle are oxidised by an NADH dehydrogenase (complex I), and electrons are then transferred to ubiquinone located within the inner membrane. Ubiquinone also receives reducing equivalents via FADH₂ (complex II) that is generated during oxidation of succinate in the citric acid cycle. | prerequisites: Oxidation as loss of electrons; NADH and FADH₂ as reduced coenzymes; Citric acid cycle; Mitochondrial matrix and inner membrane\np008-i2 | 8 | paragraph | process | teach | high | The reduced ubiquinone (ubiquinol) is then oxidised with the transfer of electrons to cytochrome c via cytochrome bc₁ complex (complex III). | prerequisites: Oxidation and reduction; Ubiquinone as common electron acceptor\np008-i3 | 8 | paragraph | structure | teach | high | Cytochrome c is a small protein attached to the outer surface of the inner membrane and acts as a mobile carrier for transfer of electrons between complex III and IV. | prerequisites: Two mitochondrial membranes; Complex III and complex IV\np008-i4 | 8 | definition | definition | teach | high | Complex IV refers to cytochrome c oxidase complex containing cytochromes a and a₃, and two copper centres. | prerequisites: Cytochrome c; Electron carriers\np008-i5 | 8 | paragraph | process | teach | high | When the electrons pass from one carrier to another via complex I to IV in the electron transport chain, they are coupled to ATP synthase (complex V) for the production of ATP from ADP and inorganic phosphate. | prerequisites: ADP and ATP; Inorganic phosphate; Proton gradient; Electron transport\np008-i6 | 8 | paragraph | comparison | teach | high | The number of ATP molecules synthesised depends on the nature of the electron donor. Oxidation of one molecule of NADH gives rise to 3 molecules of ATP, while that of one molecule of FADH₂ produces 2 molecules of ATP. | prerequisites: Electron-entry points at I and II; Proton-gradient coupling\np008-i7 | 8 | paragraph | cause_effect | teach | high | Although the aerobic process of respiration takes place only in the presence of oxygen, the role of oxygen is limited to the terminal stage of the process. Yet, the presence of oxygen is vital, since it drives the whole process by removing hydrogen from the system. Oxygen acts as the final hydrogen acceptor. | prerequisites: Oxidised and reduced carriers; Complex IV; Water formation\np008-i8 | 8 | diagram | figure | teach | high | Figure 12.4 shows ETS across the inner mitochondrial membrane: inter-membrane space at left, blue membrane centrally, matrix at right. NADH + H⁺ supplies 2e⁻ through FMN and Fe-S at complex I to UQ; succinate oxidation to fumarate supplies electrons through FAD and Fe-S at complex II to UQ. UQ/UQH₂ links these entries to complex III (Cyt b, Fe-S, Cyt C₁). Mobile Cyt c links III to IV, labelled CuA, Cyt a, Cyt a₃ and CuB. At IV, oxygen plus protons forms water. Red arrows show outward pumping of 4H⁺ at I, 4H⁺ at III and 2H⁺ at IV. A red return route passes through F₀ of ATP synthase, whose F₁ head lies on the matrix side and is associated with ADP + Pᵢ → ATP. The base marks an electrochemical gradient, with positive charges on the inter-membrane side. | prerequisites: Mitochondrial compartments; Electrons and protons; ATP synthesis\np008-i9 | 8 | diagram_label | structure | teach | high | Inter-membrane space: bracket over the compartment left of the inner membrane. | prerequisites: Two mitochondrial membranes\np008-i10 | 8 | diagram_label | structure | teach | high | Inner Mitochondrial membrane: bracket over the blue vertical band containing the complexes. | prerequisites: Membranes separate compartments\np008-i11 | 8 | diagram_label | structure | teach | high | Matrix: bracket over the compartment to the right of the inner membrane. | prerequisites: Mitochondrial compartments\np008-i12 | 8 | diagram_label | structure | teach | high | I; Complex I (NADH dehydrogenase): yellow membrane complex receiving electrons from NADH + H⁺. | prerequisites: NADH; Ubiquinone\np008-i13 | 8 | diagram_label | figure | teach | high | NADH + H⁺; NAD⁺: donor and oxidised carrier at complex I. H⁺ is a proton; + denotes positive charge; the H in NADH denotes its reduced form. These are molecular labels, not measurements with physical units. | prerequisites: Reduced and oxidised coenzymes\np008-i14 | 8 | diagram_label | figure | teach | medium | FMN: labelled between incoming 2e⁻ and (Fe-S), with arrows leading toward Fe-S. | prerequisites: Complex I electron entry\np008-i15 | 8 | diagram_label | figure | teach | medium | (Fe-S) in I; Fe-S in III; (Fe-S) in II: iron–sulphur carrier centres along the drawn electron paths. Fe means iron and S means sulphur; these labels have no measurement unit. | prerequisites: Electron carriers; Chemical element symbols\np008-i16 | 8 | diagram_label | figure | teach | high | 2e⁻ at the NADH entry; repeated e⁻ along carrier-transfer routes. e⁻ denotes an electron, − its negative charge, and 2e⁻ two electrons; these are particle counts rather than physical measurement units. | prerequisites: Electron and proton charges\np008-i17 | 8 | diagram_label | figure | teach | high | UQ and UQH₂: repeated orange carrier labels between I/II and III. UQ is ubiquinone; UQH₂ is reduced ubiquinone, ubiquinol; subscript 2 denotes two hydrogen atoms in this carrier notation. | prerequisites: Ubiquinone reduction; Complexes I–III\np008-i18 | 8 | diagram_label | structure | teach | high | III; Complex III (Cytochrome bc₁): green membrane complex receiving electrons from UQH₂ and passing them to Cyt c. | prerequisites: Ubiquinol; Cytochrome c\np008-i19 | 8 | diagram_label | figure | teach | medium | Cyt b: internal carrier at the right side of complex III. | prerequisites: Complex III\np008-i20 | 8 | diagram_label | figure | teach | medium | Cyt C₁: internal cytochrome label at the left of complex III, linked by arrows from Fe-S and toward Cyt c. | prerequisites: Complex III; Cytochrome c\np008-i21 | 8 | diagram_label | figure | teach | high | Cyt c: two positions of the mobile cytochrome c carrier along the dotted electron route from III to IV. | prerequisites: Cytochrome c mobility\np008-i22 | 8 | diagram_label | structure | teach | high | II; Complex II (Succinate dehydrogenase): purple membrane complex containing FAD and (Fe-S), beside succinate → fumarate. | prerequisites: Succinate oxidation; FADH₂ entry\np008-i23 | 8 | diagram_label | figure | teach | high | FAD: carrier inside complex II, with electron-transfer arrow toward (Fe-S). | prerequisites: FAD and FADH₂; Complex II\np008-i24 | 8 | diagram_label | figure | teach | high | Succinate: substrate entering the reaction beside complex II. | prerequisites: Citric acid cycle\np008-i25 | 8 | diagram_label | figure | teach | high | Fumarate: product leaving the succinate-linked reaction beside complex II. | prerequisites: Succinate; Oxidation and reduction\np008-i26 | 8 | diagram_label | structure | teach | high | IV; Complex IV (Cytochrome c oxidase): red terminal complex connected to Cyt c and to oxygen/water conversion. | prerequisites: Cytochrome c; Oxygen acceptance\np008-i27 | 8 | diagram_label | figure | teach | medium | CuA: copper centre at the incoming Cyt c electron route; Cu is the chemical symbol for copper and A identifies the centre, not a unit. | prerequisites: Metal centres as electron carriers\np008-i28 | 8 | diagram_label | figure | teach | high | Cyt a: internal cytochrome label on the arrowed route toward Cyt a₃. | prerequisites: Complex IV\np008-i29 | 8 | diagram_label | figure | teach | high | Cyt a₃: internal cytochrome label between Cyt a and CuB. | prerequisites: Complex IV terminal role\np008-i30 | 8 | diagram_label | figure | teach | medium | CuB: second copper-centre label, to the right of Cyt a₃. B identifies the centre and is not a physical unit. | prerequisites: Copper centres in IV\np008-i31 | 8 | diagram_label | figure | teach | high | 4H⁺ at I; 4H⁺ at III; 2H⁺ at IV. Red arrows point from the matrix side toward the inter-membrane space. Coefficients count protons; H⁺ is a positively charged hydrogen ion. | prerequisites: Compartment orientation; I versus II entry\np008-i32 | 8 | equation | figure | teach | high | ½O₂ + 2H⁺ → H₂O is the printed substrate/product annotation beside IV; the electron route enters the complex separately. A separate red 2H⁺ label marks proton pumping. O₂ denotes molecular oxygen, ½O₂ half an oxygen molecule per water formed, 2H⁺ two protons, and H₂O water. Stoichiometric coefficients and subscripts are particle ratios, not measurement units. | prerequisites: Chemical equation coefficients; Electron acceptance by oxygen\np008-i33 | 8 | diagram_label | structure | teach | high | F₀: membrane-embedded portion of ATP synthase crossed by the red proton-return path; subscript 0 identifies the component, not a quantity or unit. | prerequisites: ATP synthase; Proton gradient\np008-i34 | 8 | diagram_label | structure | teach | high | F₁; ATP synthase: matrix-facing head beside F₀, associated with ADP + Pᵢ and ATP. Subscript 1 is a component identifier. | prerequisites: F₀; ADP and ATP\np008-i35 | 8 | diagram_label | figure | teach | high | ADP + Pᵢ; ATP: input and product labels connected beside ATP synthase. ADP = adenosine diphosphate; Pᵢ = inorganic phosphate, with i meaning inorganic; ATP = adenosine triphosphate. + means combined inputs, not electric charge here. | prerequisites: ATP and ADP; Phosphorylation\np008-i36 | 8 | diagram_label | figure | teach | high | H⁺: red proton-return arrow through ATP synthase toward the matrix, distinct from outward pumping arrows. | prerequisites: Proton pumping; ATP synthase\np008-i37 | 8 | diagram_label | figure | teach | high | Electrochemical gradient: horizontal arrow across the membrane band, with repeated + marks on the inter-membrane side and − marks on the matrix side. The signs denote relative charge separation, not absolute absence of either kind of ion. | prerequisites: Ion concentration; Electrical charge; Membrane separation\np008-i38 | 8 | caption | figure | no | low | Figure 12.4 Electron Transport System (ETS)\np008-i39 | 8 | paragraph | comparison | teach | high | Unlike photophosphorylation where it is the light energy that is utilised for the production of proton gradient required for phosphorylation, in respiration it is the energy of oxidation-reduction utilised for the same process. | prerequisites: Photophosphorylation; Proton gradient; Oxidation–reduction\np008-i40 | 8 | definition | definition | teach | high | It is for this reason that the process is called oxidative phosphorylation. | prerequisites: ADP phosphorylation; Redox-driven proton gradient\np008-i41 | 8 | paragraph | process | teach | high | You have already studied about the mechanism of membrane-linked ATP synthesis as explained by chemiosmotic hypothesis in the earlier chapter. As mentioned earlier, the energy released during the electron | prerequisites: Chemiosmotic hypothesis from photosynthesis; Membrane proton gradient; ATP synthase\np009-i1 | 9 | paragraph | structure | teach | high | transport system is utilised in synthesising ATP with the help of ATP synthase (complex V). This complex consists of two major components, F₁ and F₀ (Figure 12.5). The F₁ headpiece is a peripheral membrane protein complex and contains the site for synthesis of ATP from ADP and inorganic phosphate. F₀ is an integral membrane protein complex that forms the channel through which protons cross the inner membrane. | prerequisites: inner mitochondrial membrane and matrix; ATP and ADP; proteins as enzymes; proton gradient\np009-i2 | 9 | paragraph | process | teach | high | The passage of protons through the channel is coupled to the catalytic site of the F₁ component for the production of ATP. | prerequisites: F₀ channel and F₁ catalytic head; ADP plus phosphate; electrochemical proton gradient\np009-i3 | 9 | paragraph | facts_numbers | teach | high | For each ATP produced, 4H⁺ pass through F₀ from the intermembrane space to the matrix down the electrochemical proton gradient. | prerequisites: intermembrane space versus matrix; proton charge; concentration and electrical gradients\np009-i4 | 9 | diagram | figure | teach | high | A vertical blue inner mitochondrial membrane separates the outer side on the left from the matrix on the right. Yellow F₀ is embedded in the membrane and connected to the rounded F₁ headpiece on the matrix side. A rightward arrow labelled 4H⁺ passes through the complex toward the matrix. ADP and Pi enter the reaction shown beneath F₁; an upward arrow leads to ATP above F₁. | prerequisites: ATP synthase components; mitochondrial compartments; ADP and inorganic phosphate\np009-i5 | 9 | diagram_label | structure | teach | medium | Outer side — the side to the left of the inner mitochondrial membrane, corresponding to the intermembrane-space side. | prerequisites: two mitochondrial membranes\np009-i6 | 9 | diagram_label | figure | teach | high | ATP — product at the upper end of the reaction arrow. | prerequisites: ATP versus ADP\np009-i7 | 9 | diagram_label | figure | teach | high | 4H⁺ — four protons moving rightward through F₀ toward the matrix. | prerequisites: H⁺ as a proton; proton gradient\np009-i8 | 9 | diagram_label | structure | teach | high | F₀ — the membrane-embedded proton-channel component of ATP synthase. | prerequisites: integral membrane protein\np009-i9 | 9 | diagram_label | structure | teach | high | F₁ — the peripheral catalytic headpiece on the matrix side. | prerequisites: peripheral membrane protein; catalytic site\np009-i10 | 9 | diagram_label | structure | teach | high | Inner mitochondrial membrane — the blue vertical band containing F₀. | prerequisites: mitochondrial compartments\np009-i11 | 9 | diagram_label | figure | teach | medium | ADP — one input to ATP synthesis at F₁. | prerequisites: ATP and phosphate groups\np009-i12 | 9 | diagram_label | figure | teach | medium | Pi — inorganic phosphate, the other input alongside ADP. | prerequisites: ADP and ATP; phosphate groups\np009-i13 | 9 | diagram_label | structure | teach | high | Matrix — the compartment to the right of the inner membrane, containing the projecting F₁ headpiece. | prerequisites: inner membrane and intermembrane space\np009-i14 | 9 | caption | none | no | low | Figure 12.5 Diagramatic [Diagrammatic] presentation of ATP synthesis in mitochondria\np009-i15 | 9 | heading | none | no | low | 12.5 THE RESPIRATORY BALANCE SHEET\np009-i16 | 9 | paragraph | cause_effect | teach | high | It is possible to make calculations of the net gain of ATP for every glucose molecule oxidised; but in reality this can remain only a theoretical exercise. These calculations can be made only on certain assumptions that: | prerequisites: glucose oxidation; ATP investment and production; glycolysis, TCA cycle and ETS\np009-i17 | 9 | list_point | process | teach | high | There is a sequential, orderly pathway functioning, with one substrate forming the next and with glycolysis, TCA cycle and ETS pathway following one after another. | prerequisites: substrate and product; glycolysis; TCA cycle; electron transport system\np009-i18 | 9 | list_point | process | teach | high | The NADH synthesised in glycolysis is transferred into the mitochondria and undergoes oxidative phosphorylation. | prerequisites: cytosolic glycolysis; NADH as a reduced electron carrier; oxidative phosphorylation; inner mitochondrial membrane\np009-i19 | 9 | list_point | cause_effect | teach | high | None of the intermediates in the pathway are utilised to synthesise any other compound. | prerequisites: intermediates as products between pathway steps; biosynthesis\np009-i20 | 9 | list_point | cause_effect | teach | high | Only glucose is being respired – no other alternative substrates are entering in the pathway at any of the intermediary stages. | prerequisites: respiratory substrates; pathway inputs and intermediates\np009-i21 | 9 | paragraph | cause_effect | teach | high | But this kind of assumptions are not really valid in a living system; all pathways work simultaneously and do not take place one after another; substrates enter the pathways and are withdrawn from it as and when necessary; ATP is utilised as and when needed; enzymatic rates are controlled by multiple means. | prerequisites: four balance-sheet assumptions; enzyme-controlled reactions; ATP use by cells\np009-i22 | 9 | paragraph | facts_numbers | teach | high | Yet, it is useful to do this exercise to appreciate the beauty and efficiency of the living system in extraction and storing energy. Hence, there can be a net gain of 38 ATP molecules during aerobic respiration of one molecule of glucose. | prerequisites: net versus gross ATP; aerobic glucose respiration; four assumptions and their limitations\np010-i1 | 10 | paragraph | none | no | low | Now let us compare fermentation and aerobic respiration:\np010-i2 | 10 | list_point | comparison | teach | high | • Fermentation accounts for only a partial breakdown of glucose whereas in aerobic respiration it is completely degraded to CO₂ and H₂O. | prerequisites: glucose as a respiratory fuel; fermentation; aerobic respiration\np010-i3 | 10 | list_point | comparison | teach | high | • In fermentation there is a net gain of only two molecules of ATP for each molecule of glucose degraded to pyruvic acid whereas many more molecules of ATP are generated under aerobic conditions. | prerequisites: glycolysis converts glucose to pyruvic acid; ATP investment and production; partial versus complete glucose breakdown\np010-i4 | 10 | list_point | comparison | teach | high | • NADH is oxidised to NAD⁺ rather slowly in fermentation, however the reaction is very vigorous in case of aerobic respiration. | prerequisites: oxidation and reduction as electron transfer; NAD⁺ reduction during glycolysis; electron carriers\np010-i5 | 10 | heading | none | no | high | 12.6 AMPHIBOLIC PATHWAY\np010-i6 | 10 | paragraph | process | teach | high | Glucose is the favoured substrate for respiration. All carbohydrates are usually first converted into glucose before they are used for respiration. | prerequisites: carbohydrates include sugars and starch; glucose enters glycolysis\np010-i7 | 10 | paragraph | process | teach | high | Other substrates can also be respired, as has been mentioned earlier, but then they do not enter the respiratory pathway at the first step. See Figure 12.6 to see the points of entry of different substrates in the respiratory pathway. | prerequisites: a metabolic pathway consists of linked reactions; glycolysis and Krebs’ cycle have intermediates\np010-i8 | 10 | paragraph | process | teach | high | Fats would need to be broken down into glycerol and fatty acids first. If fatty acids were to be respired they would first be degraded to acetyl CoA and enter the pathway. Glycerol would enter the pathway after being converted to PGAL. | prerequisites: fats contain glycerol and fatty acids; glycolysis intermediates; acetyl CoA links fuel breakdown to Krebs’ cycle\np010-i9 | 10 | paragraph | process | teach | high | The proteins would be degraded by proteases and the individual amino acids (after deamination) depending on their structure would enter the pathway at some stage within the Krebs’ cycle or even as pyruvate or acetyl CoA. | prerequisites: proteins are made of amino acids; enzymes catalyse reactions; pyruvate, acetyl CoA and Krebs’ cycle\np010-i10 | 10 | paragraph | cause_effect | teach | high | Since respiration involves breakdown of substrates, the respiratory process has traditionally been considered a catabolic process and the respiratory pathway as a catabolic pathway. | prerequisites: respiration breaks down fuels; respiratory substrates enter at different intermediates\np010-i11 | 10 | question | none | teach | high | But is this understanding correct? | prerequisites: catabolism means breakdown; respiratory intermediates\np010-i12 | 10 | paragraph | cause_effect | teach | high | We have discussed above, at which points in the respiratory pathway different substrates would enter if they were to be respired and used to derive energy. What is important to recognise is that it is these very compounds that would be withdrawn from the respiratory pathway for the synthesis of the said substrates. | prerequisites: different respiratory entry compounds; a metabolic intermediate is a compound between pathway steps; breakdown versus synthesis\np010-i13 | 10 | example | cause_effect | teach | high | Hence, fatty acids would be broken down to acetyl CoA before entering the respiratory pathway when it is used as a substrate. But when the organism needs to synthesise fatty acids, acetyl CoA would be withdrawn from the respiratory pathway for it. Hence, the respiratory pathway comes into the picture both during breakdown and synthesis of fatty acids. Similarly, during breakdown and synthesis of protein too, respiratory intermediates form the link. | prerequisites: fatty acids enter as acetyl CoA; proteins are assembled from amino acids; withdrawal of metabolic intermediates\np010-i14 | 10 | definition | definition | teach | high | Breaking down processes within the living organism is catabolism, and synthesis is anabolism. Because the respiratory pathway is involved in both anabolism and catabolism, it would hence be better to consider the respiratory pathway as an amphibolic pathway rather than as a catabolic one. | prerequisites: breakdown and synthesis of biological molecules; acetyl CoA links fatty-acid breakdown and synthesis; respiratory intermediates can be withdrawn\np011-i1 | 11 | diagram | figure | teach | high | A common upper connector spans Fats, Carbohydrates and Proteins. Fats → Fatty acids and glycerol; the left branch descends and turns right into Acetyl CoA, while additional downward arrows below the fats breakdown box point towards the triose-phosphate level without a drawn junction. Carbohydrates → Simple sugars e.g. Glucose → Glucose 6-phosphate → Fructose 1,6 biphosphate [fructose 1,6-bisphosphate] → triose-phosphate level. Dihydroxy Acetone Phosphate ⇌ Glyceraldehyde 3-phosphate; downward arrows from Glyceraldehyde 3-phosphate lead to Pyruvic acid → Acetyl CoA → Krebs' cycle. Proteins → Amino acids; a line descends on the right and turns left into Pyruvic acid. Curved arrows leave Krebs' cycle towards H₂O and CO₂. Intermediate reactions are abbreviated by unlabelled arrows. | prerequisites: glycolysis converts glucose to pyruvate; acetyl CoA connects pyruvate oxidation to the Krebs' cycle\np011-i2 | 11 | diagram_label | figure | teach | high | Fats — boxed substrate label above Fatty acids and glycerol, joined by a downward arrow. | prerequisites: fats contain fatty acids and glycerol\np011-i3 | 11 | diagram_label | figure | teach | high | Carbohydrates — boxed substrate label leading down to Simple sugars e.g. Glucose. | prerequisites: complex carbohydrates can be broken into sugars\np011-i4 | 11 | diagram_label | figure | teach | high | Proteins — boxed substrate label with a downward arrow to Amino acids. | prerequisites: proteins are built from amino acids\np011-i5 | 11 | diagram_label | figure | teach | high | Fatty acids and glycerol — products below Fats; the left descending line reaches Acetyl CoA, and additional downward arrows below the box are schematic. | prerequisites: fat composition; glycolysis; acetyl CoA\np011-i6 | 11 | diagram_label | figure | teach | high | Simple sugars e.g. Glucose — boxed label between Carbohydrates and Glucose 6-phosphate. | prerequisites: glucose is a simple sugar; ATP transfers phosphate\np011-i7 | 11 | diagram_label | figure | teach | high | Amino acids — boxed label whose right-side descending line turns left into Pyruvic acid. | prerequisites: amino acids contain amino groups and carbon skeletons\np011-i8 | 11 | diagram_label | figure | teach | medium | Glucose 6-phosphate — between Simple sugars e.g. Glucose and Fructose 1,6 biphosphate [fructose 1,6-bisphosphate]. | prerequisites: carbon numbering in sugars; phosphorylation\np011-i9 | 11 | diagram_label | figure | teach | high | Fructose 1,6 biphosphate [fructose 1,6-bisphosphate] — below Glucose 6-phosphate and above the triose-phosphate level. | prerequisites: six-carbon and three-carbon sugars; phosphate groups\np011-i10 | 11 | diagram_label | figure | teach | high | Dihydroxy Acetone Phosphate [Dihydroxyacetone phosphate] — left triose-phosphate label, linked reversibly to Glyceraldehyde 3-phosphate. | prerequisites: three-carbon sugar phosphates; reversible reactions\np011-i11 | 11 | diagram_label | figure | teach | high | Glyceraldehyde 3-phosphate — right triose-phosphate label; opposing horizontal arrows connect it to Dihydroxy Acetone Phosphate, and downward arrows lead to Pyruvic acid. | prerequisites: glycolysis; ATP and NADH\np011-i12 | 11 | diagram_label | figure | teach | high | Pyruvic acid — receives downward arrows from the glyceraldehyde 3-phosphate route and a leftward arrow from the amino-acid branch; leads down to Acetyl CoA. | prerequisites: glycolysis produces a three-carbon product; decarboxylation releases CO₂\np011-i13 | 11 | diagram_label | figure | teach | high | Acetyl CoA — receives the arrow from Pyruvic acid and the long left branch from fat breakdown; points down into Krebs' cycle. | prerequisites: two-carbon acetyl group; Krebs' cycle\np011-i14 | 11 | diagram_label | figure | teach | high | Krebs' cycle — circular pathway receiving the downward arrow from Acetyl CoA, with curved arrows towards H₂O and CO₂. | prerequisites: acetyl CoA; a cycle regenerates a starting acceptor\np011-i15 | 11 | diagram_label | figure | teach | medium | H₂O — water, shown at the end of a curved arrow leaving the Krebs' cycle region. The subscript 2 indicates two hydrogen atoms per water molecule; O denotes oxygen. | prerequisites: chemical subscripts; oxygen is the terminal electron acceptor\np011-i16 | 11 | diagram_label | figure | teach | high | CO₂ — carbon dioxide, at the end of the curved arrow to the right of Krebs' cycle. C denotes carbon; O denotes oxygen; the subscript 2 indicates two oxygen atoms per molecule. | prerequisites: chemical formula subscripts; decarboxylation\np011-i17 | 11 | caption | figure | teach | medium | Figure 12.6 Interrelationship among metabolic pathways showing respiration mediated breakdown of different organic molecules to CO₂ and H₂O | prerequisites: respiratory substrates; shared metabolic intermediates\np011-i18 | 11 | heading | none | no | high | 12.7 RESPIRATORY QUOTIENT\np011-i19 | 11 | paragraph | process | teach | high | Let us now look at another aspect of respiration. As you know, during aerobic respiration, O₂ is consumed and CO₂ is released. | prerequisites: aerobic respiration; electron transport; carbon dioxide release\np011-i20 | 11 | definition | definition | teach | high | The ratio of the volume of CO₂ evolved to the volume of O₂ consumed in respiration is called the respiratory quotient (RQ) or respiratory ratio. | prerequisites: a ratio means division; gas volume; CO₂ release and O₂ uptake\np011-i21 | 11 | equation | facts_numbers | teach | high | RQ = (volume of CO₂ evolved)/(volume of O₂ consumed) | prerequisites: division; matching measurement units; RQ definition\np011-i22 | 11 | paragraph | cause_effect | teach | high | The respiratory quotient depends upon the type of respiratory substrate used during respiration. | prerequisites: RQ formula; different organic substrates have different compositions\np011-i23 | 11 | paragraph | cause_effect | teach | high | When carbohydrates are used as substrate and are completely oxidised, the RQ will be 1, because equal amounts of CO₂ and O₂ are evolved and consumed, respectively, as shown in the equation below : | prerequisites: RQ is CO₂ volume divided by O₂ volume; complete oxidation; balanced chemical equations\np012-i1 | 12 | equation | facts_numbers | teach | high | C₆H₁₂O₆ + 6O₂ → 6CO₂ + 6H₂O + Energy RQ = 6CO₂/6O₂ = 1.0 | prerequisites: chemical reaction coefficients; oxygen consumption and carbon dioxide evolution\np012-i2 | 12 | example | facts_numbers | teach | high | When fats are used in respiration, the RQ is less than 1. Calculations for a fatty acid [triglyceride], tripalmitin, if used as a substrate is shown: 2(C₅₁H₉₈O₆) + 145O₂ → 102CO₂ + 98H₂O + energy Tripalmitin RQ = 102CO₂/145O₂ = 0.7 | prerequisites: RQ as CO₂ evolved/O₂ consumed; chemical coefficients; carbohydrates and fats\np012-i3 | 12 | paragraph | facts_numbers | teach | high | When proteins are respiratory substrates the ratio would be about 0.9. | prerequisites: RQ; proteins as organic molecules\np012-i4 | 12 | paragraph | cause_effect | teach | high | What is important to recognise is that in living organisms, respiratory substrates are often more than one; pure proteins or fats are never used as respiratory substrates. | prerequisites: individual substrate RQ values; ratios\np012-i5 | 12 | heading | none | no | low | SUMMARY\np012-i6 | 12 | paragraph | comparison | teach | high | Plants unlike animals have no special systems for breathing or gaseous exchange. Stomata and lenticels allow gaseous exchange by diffusion. Almost all living cells in a plant have their surfaces exposed to air. | prerequisites: diffusion down a concentration gradient; plant intercellular spaces; leaf and stem\np012-i7 | 12 | definition | definition | teach | high | The breaking of C-C bonds of complex organic molecules by oxidation leading to the release of a lot of energy is called cellular respiration. | prerequisites: organic molecules; chemical bonds; oxidation\np012-i8 | 12 | paragraph | facts_numbers | teach | high | Glucose is the favoured substrate for respiration. Fats and proteins can also be broken down to yield energy. | prerequisites: glucose, fats and proteins; respiratory substrate\np012-i9 | 12 | paragraph | process | teach | high | The initial stage of cellular respiration takes place in the cytoplasm. Each glucose molecule is broken through a series of enzyme catalysed reactions into two molecules of pyruvic acid. This process is called glycolysis. | prerequisites: cytoplasm; enzyme catalysis; carbon atoms in glucose\np012-i10 | 12 | paragraph | process | teach | high | The fate of the pyruvate depends on the availability of oxygen and the organism. Under anaerobic conditions either lactic acid fermentation or alcohol fermentation occurs. Fermentation takes place under anaerobic conditions in many prokaryotes, unicellular eukaryotes and in germinating seeds. | prerequisites: glycolysis and pyruvate; oxygen availability; NAD⁺/NADH\np012-i11 | 12 | paragraph | process | teach | high | In eukaryotic organisms aerobic respiration occurs in the presence of oxygen. Pyruvic acid is transported into the mitochondria where it is converted into acetyl CoA with the release of CO₂. | prerequisites: glycolysis produces pyruvate; mitochondrion; carbon accounting\np012-i12 | 12 | paragraph | process | teach | high | Acetyl CoA then enters the tricarboxylic acid pathway or Krebs’ cycle operating in the matrix of the mitochondria. NADH + H⁺ and FADH₂ are generated in the Krebs’ cycle. | prerequisites: acetyl CoA formation; mitochondrial matrix; oxidation and reduction\np012-i13 | 12 | paragraph | process | teach | high | The energy in these molecules as well as that in the NADH + H⁺ synthesised during glycolysis are used to synthesise ATP. This is accomplished through a | prerequisites: NADH and FADH₂ as reduced carriers; glycolysis; Krebs’ cycle; ATP\np013-i1 | 13 | paragraph | structure | teach | high | system of electron carriers called electron transport system (ETS) located on the inner membrane of the mitochondria. | prerequisites: mitochondrial inner and outer membranes; electrons and electron carriers\np013-i2 | 13 | paragraph | process | teach | high | The electrons, as they move through the system, release enough energy that are trapped to synthesise ATP. This is called oxidative phosphorylation. In this process O₂ is the ultimate acceptor of electrons and it gets reduced to water. | prerequisites: ETS on the inner mitochondrial membrane; oxidation and reduction; ATP and ADP; proton gradients\np013-i3 | 13 | paragraph | definition | teach | high | The respiratory pathway is an amphibolic pathway as it involves both anabolism and catabolism. | prerequisites: breakdown of respiratory substrates; biosynthesis; respiratory intermediates\np013-i4 | 13 | paragraph | cause_effect | teach | high | The respiratory quotient depends upon the type of respiratory substance used during respiration. | prerequisites: respiratory substrates; oxygen consumption; carbon dioxide release; ratios\np013-i5 | 13 | heading | none | no | low | EXERCISES\np013-i6 | 13 | question | comparison | teach | high | 1. Differentiate between (a) Respiration and Combustion (b) Glycolysis and Krebs’ cycle (c) Aerobic respiration and Fermentation | prerequisites: glucose and pyruvate; cytosol and mitochondrial matrix; substrate-level and oxidative phosphorylation\np013-i7 | 13 | question | definition | teach | high | 2. What are respiratory substrates? Name the most common respiratory substrate. | prerequisites: oxidation of food molecules; glucose; ATP as an energy carrier; fats and proteins\np013-i8 | 13 | question | process | teach | high | 3. Give the schematic representation of glycolysis? | prerequisites: six-carbon and three-carbon compounds; ATP and ADP; phosphate transfer; NAD⁺ reduction\np013-i9 | 13 | question | process | teach | high | 4. What are the main steps in aerobic respiration? Where does it take place? | prerequisites: glycolysis; acetyl-CoA; mitochondrial compartments\np013-i10 | 13 | question | process | teach | high | 5. Give the schematic representation of an overall view of Krebs’ cycle. | prerequisites: acetyl-CoA formation; carbon counting; NADH and FADH₂; oxidation and reduction\np013-i11 | 13 | question | process | teach | high | 6. Explain ETS. | prerequisites: inner mitochondrial membrane; matrix and intermembrane space; NADH; redox carriers; ATP and ADP\np013-i12 | 13 | question | comparison | teach | high | 7. Distinguish between the following: (a) Aerobic respiration and Anaerobic respiration (b) Glycolysis and Fermentation (c) Glycolysis and Citric acid Cycle | prerequisites: glycolysis; fermentation end products; NAD⁺ recycling; citric acid cycle\np013-i13 | 13 | question | facts_numbers | teach | high | 8. What are the assumptions made during the calculation of net gain of ATP? | prerequisites: ATP accounting; NADH oxidation; interconnected metabolic pathways\np013-i14 | 13 | question | cause_effect | teach | high | 9. Discuss “The respiratory pathway is an amphibolic pathway.” | prerequisites: anabolism; catabolism; acetyl-CoA and Krebs’ cycle intermediates\np013-i15 | 13 | question | facts_numbers | teach | high | 10. Define RQ. What is its value for fats? | prerequisites: gas-volume ratios; balanced oxidation equations; fat composition\np013-i16 | 13 | question | definition | teach | high | 11. What is oxidative phosphorylation? | prerequisites: ADP and inorganic phosphate; electron transport; proton gradient\np013-i17 | 13 | question | cause_effect | teach | high | 12. What is the significance of step-wise release of energy in respiration? | prerequisites: enzyme-controlled reactions; ATP as an energy carrier; oxidative phosphorylation"
+   },
+   {
+    "type": "text",
+    "text": "Answer the card with the chapter map JSON."
+   }
+  ]
+ },
+ "rounds": [
+  {
+   "round": 1,
+   "started_at": 1797699662.481879,
+   "mode": "full",
+   "maker": {
+    "route": "codex",
+    "provider": "openai",
+    "model": "gpt-6.1-sol",
+    "via": "codex",
+    "returned_model": "gpt-6.1-sol",
+    "request_hash": "79383282ca82524bb7a33476ab99a48da503282ffb432fa53e438292da1a2f9e",
+    "cache_hit": false,
+    "attempts": 1,
+    "input_tokens": 28872,
+    "output_tokens": 9576,
+    "cost_usd": 0.0
+   },
+   "notes": {
+    "about": "This chapter explains how plants exchange gases and convert respiratory substrates into ATP, then connects respiration with biosynthesis and respiratory quotient.",
+    "key_questions": [
+     "How is cellular respiration different from breathing, photosynthesis and combustion?",
+     "How do carbon, ATP and reduced carriers move through glycolysis, fermentation, pyruvate oxidation, TCA cycle and ETS?",
+     "Why is oxygen essential even though it acts at the terminal stage?",
+     "Which assumptions limit ATP accounting, and why is respiration amphibolic?",
+     "How is RQ calculated and interpreted?"
+    ],
+    "decisions": [
+     {
+      "decision": "Integrate figure labels, summary statements and exercises with the concepts they explain or test.",
+      "reason": "This preserves all supplied content without treating repeated statements as separate lessons."
+     },
+     {
+      "decision": "Label core explanations as book-based and retain the book's theoretical ATP accounting.",
+      "reason": "The supplied text uses 3 ATP per NADH, 2 per FADH₂ and a theoretical total of 38 ATP."
+     },
+     {
+      "decision": "Separate pyruvate oxidation, TCA, ETS and ATP synthase while connecting their locations and products.",
+      "reason": "Students must distinguish carbon oxidation, electron transfer and proton-driven phosphorylation."
+     },
+     {
+      "decision": "Flag references to earlier learning that cannot be resolved to supplied chapter items.",
+      "reason": "No earlier-chapter item identifiers are available."
+     }
+    ],
+    "uncertain": [
+     "The supplied prose describes fructose entry through glucose-6-phosphate; teach the stated common downstream route without adding an unsupported fructose mechanism.",
+     "The book prints FAD⁺ in several places; standard oxidised-carrier notation is FAD, as noted in the supplied items.",
+     "Figure 12.6 is schematic: its water arrow does not establish water production by the TCA cycle itself; the text locates oxygen reduction to water at ETS.",
+     "The earlier-chapter chemiosmotic-hypothesis reference has no supplied target item.",
+     "The beverage question requires distillation as an outside, standard textbook-level explanation; the passage itself supplies only the approximately 13 per cent fermentation limit.",
+     "Tripalmitin is identified as a triglyceride in the supplied clarification, although the passage calls its example a fatty acid."
+    ]
+   },
+   "output": {
+    "notes": {
+     "about": "This chapter explains how plants exchange gases and convert respiratory substrates into ATP, then connects respiration with biosynthesis and respiratory quotient.",
+     "key_questions": [
+      "How is cellular respiration different from breathing, photosynthesis and combustion?",
+      "How do carbon, ATP and reduced carriers move through glycolysis, fermentation, pyruvate oxidation, TCA cycle and ETS?",
+      "Why is oxygen essential even though it acts at the terminal stage?",
+      "Which assumptions limit ATP accounting, and why is respiration amphibolic?",
+      "How is RQ calculated and interpreted?"
+     ],
+     "decisions": [
+      {
+       "decision": "Integrate figure labels, summary statements and exercises with the concepts they explain or test.",
+       "reason": "This preserves all supplied content without treating repeated statements as separate lessons."
+      },
+      {
+       "decision": "Label core explanations as book-based and retain the book's theoretical ATP accounting.",
+       "reason": "The supplied text uses 3 ATP per NADH, 2 per FADH₂ and a theoretical total of 38 ATP."
+      },
+      {
+       "decision": "Separate pyruvate oxidation, TCA, ETS and ATP synthase while connecting their locations and products.",
+       "reason": "Students must distinguish carbon oxidation, electron transfer and proton-driven phosphorylation."
+      },
+      {
+       "decision": "Flag references to earlier learning that cannot be resolved to supplied chapter items.",
+       "reason": "No earlier-chapter item identifiers are available."
+      }
+     ],
+     "uncertain": [
+      "The supplied prose describes fructose entry through glucose-6-phosphate; teach the stated common downstream route without adding an unsupported fructose mechanism.",
+      "The book prints FAD⁺ in several places; standard oxidised-carrier notation is FAD, as noted in the supplied items.",
+      "Figure 12.6 is schematic: its water arrow does not establish water production by the TCA cycle itself; the text locates oxygen reduction to water at ETS.",
+      "The earlier-chapter chemiosmotic-hypothesis reference has no supplied target item.",
+      "The beverage question requires distillation as an outside, standard textbook-level explanation; the passage itself supplies only the approximately 13 per cent fermentation limit.",
+      "Tripalmitin is identified as a triglyceride in the supplied clarification, although the passage calls its example a fatty acid."
+     ]
+    },
+    "chapter_title": "12. Respiration in Plants",
+    "chapter_summary": "Book basis: Respiration releases energy through enzyme-controlled oxidation and traps part of it in ATP. Plants exchange gases mainly by diffusion; glycolysis supplies pyruvate for fermentation or mitochondrial oxidation, followed by ETS and oxidative phosphorylation. The chapter explains theoretical ATP accounting, the amphibolic nature of respiration and substrate-dependent respiratory quotient.",
+    "concepts": [
+     {
+      "concept_id": "c01",
+      "name": "Food, photosynthesis and the need for cellular respiration",
+      "item_ids": [
+       "p001-i3",
+       "p001-i4",
+       "p001-i5",
+       "p001-i6",
+       "p001-i7",
+       "p001-i8",
+       "p001-i9",
+       "p001-i10",
+       "p001-i11",
+       "p002-i1",
+       "p002-i2",
+       "p002-i3",
+       "p002-i4",
+       "p002-i5",
+       "p012-i7",
+       "p012-i8",
+       "p013-i7"
+      ],
+      "content_type": "definition",
+      "core_explanation": "Book basis: Cellular respiration breaks C–C bonds of organic substrates through oxidation within cells, releasing energy that is trapped for ATP synthesis; carbohydrates, especially glucose, are favoured, but fats, proteins and organic acids can also serve as substrates under stated conditions. Photosynthesis stores light energy in carbohydrates in green plants and cyanobacteria; chloroplast-containing plant cells make food, while non-green parts require translocated food, and animals and saprophytes obtain organic food directly or indirectly from other sources. In eukaryotes, photosynthesis occurs in chloroplasts whereas respiratory breakdown occurs in the cytoplasm and mitochondria: gas exchange and cellular energy release are connected but are not the same process."
+     },
+     {
+      "concept_id": "c02",
+      "name": "Step-wise oxidation and ATP as energy currency",
+      "item_ids": [
+       "p002-i6",
+       "p002-i7",
+       "p003-i5",
+       "p003-i6",
+       "p003-i7",
+       "p013-i17"
+      ],
+      "content_type": "cause_effect",
+      "core_explanation": "Book basis: Complete glucose oxidation is represented by C₆H₁₂O₆ + 6O₂ → 6CO₂ + 6H₂O + energy, but direct combustion loses most released energy as heat. Respiration instead uses slow, enzyme-controlled steps so that energy from suitable reactions can be coupled to ATP synthesis; ATP breakdown then supplies energy when and where cellular work requires it. Respiratory carbon skeletons also provide precursors for biosynthesis, so respiration supplies both usable energy and building material."
+     },
+     {
+      "concept_id": "c03",
+      "name": "How plants meet their gas-exchange needs",
+      "item_ids": [
+       "p002-i9",
+       "p002-i10",
+       "p002-i11",
+       "p003-i1",
+       "p003-i2",
+       "p003-i3",
+       "p003-i4",
+       "p012-i6"
+      ],
+      "content_type": "cause_effect",
+      "core_explanation": "Book basis: Plants require oxygen for respiration and release carbon dioxide, but lack specialised animal-like respiratory organs; stomata and lenticels permit diffusion, with each part largely meeting its own gas-exchange needs. Their relatively low respiratory rates, short diffusion distances and interconnected air spaces from loosely packed parenchyma make this possible; photosynthesising cells also produce oxygen internally. Even in woody stems, living cells lie in thin layers near and beneath the bark, while the interior cells described here are dead supporting tissue."
+     },
+     {
+      "concept_id": "c04",
+      "name": "Oxygen availability and the alternative fates of pyruvate",
+      "item_ids": [
+       "p003-i8",
+       "p003-i9",
+       "p003-i10",
+       "p003-i11",
+       "p004-i33",
+       "p005-i1",
+       "p005-i2",
+       "p012-i10"
+      ],
+      "content_type": "classification",
+      "core_explanation": "Book basis: Glucose can undergo partial breakdown without oxygen, and the text discusses early oxygen-poor conditions and present organisms adapted to anaerobic life, distinguishing facultative anaerobes from organisms requiring anaerobic conditions. Pyruvate has three major fates—lactic acid fermentation, alcoholic fermentation or aerobic respiration—depending on the organism, oxygen availability and cellular needs. Fermentation occurs under anaerobic conditions in many prokaryotes, unicellular eukaryotes and germinating seeds, whereas complete oxidation requires an oxygen-supported aerobic pathway."
+     },
+     {
+      "concept_id": "c05",
+      "name": "Glycolysis: carbon flow, ATP investment and payoff",
+      "item_ids": [
+       "p003-i12",
+       "p003-i14",
+       "p003-i15",
+       "p003-i16",
+       "p004-i1",
+       "p004-i2",
+       "p004-i3",
+       "p004-i4",
+       "p004-i5",
+       "p004-i6",
+       "p004-i7",
+       "p004-i8",
+       "p004-i9",
+       "p004-i10",
+       "p004-i11",
+       "p004-i12",
+       "p004-i13",
+       "p004-i14",
+       "p004-i15",
+       "p004-i16",
+       "p004-i17",
+       "p004-i18",
+       "p004-i19",
+       "p004-i20",
+       "p004-i21",
+       "p004-i22",
+       "p004-i23",
+       "p004-i24",
+       "p004-i25",
+       "p004-i26",
+       "p004-i27",
+       "p004-i28",
+       "p004-i29",
+       "p004-i30",
+       "p004-i32",
+       "p012-i9",
+       "p013-i8"
+      ],
+      "content_type": "process",
+      "core_explanation": "Book basis: Glycolysis, the cytoplasmic EMP pathway named for Embden, Meyerhof and Parnas, comprises ten enzyme-controlled reactions converting one six-carbon glucose into two three-carbon pyruvates without requiring oxygen; its name means sugar splitting, and plant glucose comes from sucrose or stored carbohydrates, with invertase splitting sucrose. Follow Figure 12.1 through glucose-6-phosphate, fructose-6-phosphate, fructose-1,6-bisphosphate, interconvertible PGAL and DHAP, BPGA, 3-PGA, 2-phosphoglycerate and PEP to pyruvate: two ATP are invested before splitting, PGAL oxidation reduces NAD⁺ and incorporates inorganic phosphate, and PEP formation releases water. Counting both three-carbon branches gives two NADH + H⁺ and four directly synthesised ATP, so the net ATP gain is two; distinguish the number of ATP-forming stages from the number of ATP molecules formed."
+     },
+     {
+      "concept_id": "c06",
+      "name": "Fermentation and regeneration of NAD⁺",
+      "item_ids": [
+       "p005-i4",
+       "p005-i5",
+       "p005-i6",
+       "p005-i7",
+       "p005-i8",
+       "p005-i9",
+       "p005-i10",
+       "p005-i11",
+       "p005-i12",
+       "p005-i13",
+       "p005-i14",
+       "p005-i15",
+       "p005-i16",
+       "p005-i17",
+       "p005-i18",
+       "p005-i19",
+       "p005-i20",
+       "p005-i21",
+       "p005-i22",
+       "p005-i23",
+       "p005-i24",
+       "p005-i25",
+       "p005-i26"
+      ],
+      "content_type": "process",
+      "core_explanation": "Book basis: In yeast, pyruvic acid is converted to ethanol and CO₂ through reactions catalysed by pyruvic acid decarboxylase and alcohol dehydrogenase; some bacteria and oxygen-limited exercising muscle cells instead form lactic acid, with lactate dehydrogenase catalysing the muscle reaction. In both branches, NADH + H⁺ is reoxidised to NAD⁺, recycling the carrier used in glycolysis, and the net yield remains two ATP per glucose; less than seven per cent of glucose energy is released, and not all released energy is trapped in ATP. Acid or alcohol accumulation is hazardous, and yeast dies at about 13 per cent alcohol, explaining the book's natural-fermentation-limit question; obtaining stronger beverages by distillation is an outside explanation, not a statement supplied by the passage."
+     },
+     {
+      "concept_id": "c07",
+      "name": "Aerobic respiration and the pyruvate link reaction",
+      "item_ids": [
+       "p005-i28",
+       "p006-i1",
+       "p006-i2",
+       "p006-i4",
+       "p006-i5",
+       "p006-i6",
+       "p006-i7",
+       "p006-i8",
+       "p006-i9",
+       "p006-i10",
+       "p012-i11",
+       "p013-i9"
+      ],
+      "content_type": "process",
+      "core_explanation": "Book basis: Aerobic respiration completely oxidises organic substrates in the presence of oxygen, releasing CO₂, water and substantial energy; in eukaryotes, pyruvate moves from the cytosol to the mitochondrial matrix for the post-glycolytic oxidation steps. Pyruvate dehydrogenase, with coenzymes including NAD⁺ and CoA and the indicated Mg²⁺, catalyses oxidative decarboxylation: pyruvic acid + CoA + NAD⁺ → acetyl CoA + CO₂ + NADH + H⁺, producing two NADH per glucose at this link stage. Distinguish matrix reactions that remove carbon as CO₂ and hydrogen from substrates from inner-membrane electron transfer to oxygen coupled to ATP production; complete oxidation of each pyruvate ultimately yields three CO₂."
+     },
+     {
+      "concept_id": "c08",
+      "name": "TCA cycle: regeneration, carbon loss and reduced-carrier yield",
+      "item_ids": [
+       "p006-i11",
+       "p006-i13",
+       "p006-i14",
+       "p007-i1",
+       "p007-i2",
+       "p007-i3",
+       "p007-i4",
+       "p007-i5",
+       "p007-i6",
+       "p007-i7",
+       "p007-i8",
+       "p007-i9",
+       "p007-i10",
+       "p007-i11",
+       "p007-i12",
+       "p007-i13",
+       "p007-i14",
+       "p007-i15",
+       "p007-i16",
+       "p007-i17",
+       "p007-i18",
+       "p007-i19",
+       "p007-i20",
+       "p007-i21",
+       "p007-i22",
+       "p007-i23",
+       "p007-i24",
+       "p007-i25",
+       "p007-i26",
+       "p007-i27",
+       "p007-i28",
+       "p007-i29",
+       "p007-i31",
+       "p007-i32",
+       "p012-i12",
+       "p013-i10"
+      ],
+      "content_type": "process",
+      "core_explanation": "Book basis: The matrix TCA or Krebs’ cycle, elucidated by Hans Krebs, begins when citrate synthase joins the two-carbon acetyl group to four-carbon OAA with water, releasing CoA and forming six-carbon citrate; citrate becomes isocitrate, and successive decarboxylations lead through five-carbon α-ketoglutarate to succinyl-CoA, then through succinate and malate back to OAA, with Figure 12.3 abbreviating intervening reactions. Each turn gives three NADH + H⁺, one FADH₂ and one GTP at succinyl-CoA → succinate; GTP formation is substrate-level phosphorylation and supports ATP synthesis in a coupled GTP-to-GDP reaction, while OAA and oxidised carriers must be replenished or regenerated for continued operation. The printed summary combines the link reaction with one turn: per pyruvate it gives three CO₂, four NADH, one FADH₂ and one ATP equivalent, so two pyruvates yield eight NADH, two FADH₂ and two ATP equivalents, excluding glycolytic yields."
+     },
+     {
+      "concept_id": "c09",
+      "name": "ETS: electron carriers, proton pumping and oxygen reduction",
+      "item_ids": [
+       "p007-i33",
+       "p007-i35",
+       "p007-i36",
+       "p007-i37",
+       "p008-i1",
+       "p008-i2",
+       "p008-i3",
+       "p008-i4",
+       "p008-i7",
+       "p008-i8",
+       "p008-i9",
+       "p008-i10",
+       "p008-i11",
+       "p008-i12",
+       "p008-i13",
+       "p008-i14",
+       "p008-i15",
+       "p008-i16",
+       "p008-i17",
+       "p008-i18",
+       "p008-i19",
+       "p008-i20",
+       "p008-i21",
+       "p008-i22",
+       "p008-i23",
+       "p008-i24",
+       "p008-i25",
+       "p008-i26",
+       "p008-i27",
+       "p008-i28",
+       "p008-i29",
+       "p008-i30",
+       "p008-i31",
+       "p008-i32",
+       "p008-i37",
+       "p012-i13",
+       "p013-i1",
+       "p013-i11"
+      ],
+      "content_type": "process",
+      "core_explanation": "Book basis: In the inner mitochondrial membrane, NADH supplies electrons through complex I, with FMN and iron–sulphur centres, while succinate oxidation supplies electrons through FAD-containing complex II; both routes reach ubiquinone, then complex III with cytochromes b and c₁ and Fe-S, mobile cytochrome c on the outer surface of the inner membrane, and complex IV with cytochromes a and a₃ and two copper centres. Figure 12.4 distinguishes the electron route from outward pumping of four H⁺ at I, four at III and two at IV, establishing an electrochemical gradient between the intermembrane space and matrix. Oxygen acts at the terminal stage as the final hydrogen/electron acceptor and is reduced to water, permitting oxidation of the reduced carriers; its terminal action therefore sustains the wider aerobic process."
+     },
+     {
+      "concept_id": "c10",
+      "name": "ATP synthase, chemiosmosis and oxidative phosphorylation",
+      "item_ids": [
+       "p008-i5",
+       "p008-i6",
+       "p008-i33",
+       "p008-i34",
+       "p008-i35",
+       "p008-i36",
+       "p008-i39",
+       "p008-i40",
+       "p008-i41",
+       "p009-i1",
+       "p009-i2",
+       "p009-i3",
+       "p009-i4",
+       "p009-i5",
+       "p009-i6",
+       "p009-i7",
+       "p009-i8",
+       "p009-i9",
+       "p009-i10",
+       "p009-i11",
+       "p009-i12",
+       "p009-i13",
+       "p013-i2",
+       "p013-i16"
+      ],
+      "content_type": "process",
+      "core_explanation": "Book basis: ATP synthase, complex V, has an integral membrane F₀ proton channel and a peripheral, matrix-facing F₁ head containing the catalytic site for ADP + inorganic phosphate → ATP. Proton return from the intermembrane space to the matrix down the electrochemical gradient couples to ATP production; the book states four H⁺ through F₀ per ATP and uses yields of three ATP per NADH and two per FADH₂. This is oxidative phosphorylation because oxidation–reduction supplies the energy for the proton gradient, unlike photophosphorylation where light supplies that energy; Figures 12.4 and 12.5 connect membrane orientation, proton flow and ATP synthesis."
+     },
+     {
+      "concept_id": "c11",
+      "name": "The theoretical ATP balance sheet and its limitations",
+      "item_ids": [
+       "p009-i16",
+       "p009-i17",
+       "p009-i18",
+       "p009-i19",
+       "p009-i20",
+       "p009-i21",
+       "p009-i22",
+       "p013-i13"
+      ],
+      "content_type": "cause_effect",
+      "core_explanation": "Book basis: The theoretical net gain of 38 ATP per glucose assumes an orderly sequential pathway, oxidative phosphorylation of glycolytic NADH after transfer into mitochondria, no withdrawal of intermediates for other compounds and glucose as the sole substrate. With the book's carrier yields, the accounting is ten NADH giving 30 ATP, two FADH₂ giving four ATP, and four net substrate-level ATP equivalents giving a total of 38. This is not a fixed yield in a living cell: pathways operate simultaneously, substrates and intermediates enter or leave, ATP is used as required and enzyme rates are regulated."
+     },
+     {
+      "concept_id": "c12",
+      "name": "Comparing respiration pathways and combustion",
+      "item_ids": [
+       "p010-i2",
+       "p010-i3",
+       "p010-i4",
+       "p013-i6",
+       "p013-i12"
+      ],
+      "content_type": "comparison",
+      "core_explanation": "Book basis: Compare cellular respiration with combustion by enzyme control, step-wise versus direct energy release and ATP capture versus major heat loss; compare glycolysis with TCA by location, linear versus cyclic organisation, carbon transformations, reduced carriers and direct ATP formation. Fermentation only partly breaks down glucose, yields two net ATP per glucose and reoxidises NADH relatively slowly, whereas aerobic respiration completes degradation to CO₂ and water and produces much more ATP with vigorous NADH oxidation. Glycolysis is the glucose-to-pyruvate pathway shared before alternative pyruvate fates, not a synonym for fermentation; use these distinctions to answer both multipart comparison exercises."
+     },
+     {
+      "concept_id": "c13",
+      "name": "Respiration as an amphibolic metabolic network",
+      "item_ids": [
+       "p010-i6",
+       "p010-i7",
+       "p010-i8",
+       "p010-i9",
+       "p010-i10",
+       "p010-i11",
+       "p010-i12",
+       "p010-i13",
+       "p010-i14",
+       "p011-i1",
+       "p011-i2",
+       "p011-i3",
+       "p011-i4",
+       "p011-i5",
+       "p011-i6",
+       "p011-i7",
+       "p011-i8",
+       "p011-i9",
+       "p011-i10",
+       "p011-i11",
+       "p011-i12",
+       "p011-i13",
+       "p011-i14",
+       "p011-i15",
+       "p011-i16",
+       "p011-i17",
+       "p013-i3",
+       "p013-i14"
+      ],
+      "content_type": "cause_effect",
+      "core_explanation": "Book basis: Carbohydrates usually enter respiration through glucose; fats split into glycerol, which enters after conversion to PGAL, and fatty acids, which enter as acetyl CoA, while proteases release amino acids whose deaminated carbon skeletons enter as pyruvate, acetyl CoA or TCA intermediates according to their structure. Figure 12.6 places these entry routes on the shared glycolytic and Krebs’ pathway, abbreviating intermediate reactions and showing overall breakdown towards CO₂ and water. Catabolism is breakdown and anabolism is synthesis: because compounds such as acetyl CoA can also be withdrawn for fatty-acid synthesis, and respiratory intermediates link protein breakdown and synthesis, respiration is amphibolic rather than merely catabolic."
+     },
+     {
+      "concept_id": "c14",
+      "name": "Respiratory quotient and substrate-dependent gas ratios",
+      "item_ids": [
+       "p011-i19",
+       "p011-i20",
+       "p011-i21",
+       "p011-i22",
+       "p011-i23",
+       "p012-i1",
+       "p012-i2",
+       "p012-i3",
+       "p012-i4",
+       "p013-i4",
+       "p013-i15"
+      ],
+      "content_type": "facts_numbers",
+      "core_explanation": "Book basis: Respiratory quotient, or respiratory ratio, is volume of CO₂ evolved divided by volume of O₂ consumed, and depends on the respiratory substrate. Complete carbohydrate oxidation gives RQ = 6/6 = 1; for tripalmitin, 2(C₅₁H₉₈O₆) + 145O₂ → 102CO₂ + 98H₂O + energy gives RQ = 102/145 ≈ 0.7, illustrating that fats have RQ below one, while proteins have a value about 0.9. These are substrate-based reference values, not a claim that organisms use one pure fuel: the book stresses mixed respiratory substrates and states that pure proteins or fats are not used alone."
+     }
+    ],
+    "relations": [
+     {
+      "from_concept": "c02",
+      "relation": "depends_on",
+      "to_concept": "c01",
+      "note": "Energy capture is understood after identifying respiratory substrates and cellular respiration."
+     },
+     {
+      "from_concept": "c03",
+      "relation": "depends_on",
+      "to_concept": "c01",
+      "note": "Plant gas exchange meets the needs of respiring cells, including non-green cells."
+     },
+     {
+      "from_concept": "c04",
+      "relation": "depends_on",
+      "to_concept": "c05",
+      "note": "Alternative pyruvate fates require first understanding where pyruvate comes from."
+     },
+     {
+      "from_concept": "c05",
+      "relation": "depends_on",
+      "to_concept": "c02",
+      "note": "ATP investment, payoff and carrier reduction instantiate step-wise energy capture."
+     },
+     {
+      "from_concept": "c05",
+      "relation": "sequence_next",
+      "to_concept": "c06",
+      "note": "Fermentative pyruvate conversion follows glycolysis on the anaerobic branch."
+     },
+     {
+      "from_concept": "c05",
+      "relation": "sequence_next",
+      "to_concept": "c07",
+      "note": "On the aerobic branch, glycolytic pyruvate undergoes mitochondrial transport and oxidation."
+     },
+     {
+      "from_concept": "c06",
+      "relation": "depends_on",
+      "to_concept": "c04",
+      "note": "Fermentation develops two of the three identified pyruvate fates."
+     },
+     {
+      "from_concept": "c07",
+      "relation": "depends_on",
+      "to_concept": "c04",
+      "note": "Aerobic oxidation develops the oxygen-supported pyruvate fate."
+     },
+     {
+      "from_concept": "c07",
+      "relation": "sequence_next",
+      "to_concept": "c08",
+      "note": "The link reaction supplies acetyl CoA to the TCA cycle."
+     },
+     {
+      "from_concept": "c08",
+      "relation": "depends_on",
+      "to_concept": "c07",
+      "note": "Acetyl CoA formation precedes understanding its entry into the cycle."
+     },
+     {
+      "from_concept": "c09",
+      "relation": "depends_on",
+      "to_concept": "c08",
+      "note": "The cycle establishes the reduced carriers whose oxidation is explained by ETS."
+     },
+     {
+      "from_concept": "c09",
+      "relation": "causes",
+      "to_concept": "c10",
+      "note": "Electron-transfer energy establishes the proton gradient that drives ATP synthase."
+     },
+     {
+      "from_concept": "c10",
+      "relation": "depends_on",
+      "to_concept": "c09",
+      "note": "Proton-driven ATP production requires the gradient and membrane orientation established by ETS."
+     },
+     {
+      "from_concept": "c11",
+      "relation": "depends_on",
+      "to_concept": "c05",
+      "note": "The balance sheet includes glycolytic ATP investment, production and NADH."
+     },
+     {
+      "from_concept": "c11",
+      "relation": "depends_on",
+      "to_concept": "c08",
+      "note": "Matrix yields must be counted per glucose, not just per cycle turn."
+     },
+     {
+      "from_concept": "c11",
+      "relation": "depends_on",
+      "to_concept": "c10",
+      "note": "The theoretical total uses the book's oxidative-phosphorylation yields."
+     },
+     {
+      "from_concept": "c06",
+      "relation": "contrasts_with",
+      "to_concept": "c07",
+      "note": "Fermentation retains incompletely oxidised organic end products; aerobic respiration permits complete oxidation."
+     },
+     {
+      "from_concept": "c12",
+      "relation": "depends_on",
+      "to_concept": "c06",
+      "note": "Comparisons require the fermentation pathway and its energy yield."
+     },
+     {
+      "from_concept": "c12",
+      "relation": "depends_on",
+      "to_concept": "c11",
+      "note": "Quantitative comparisons require qualified aerobic ATP accounting."
+     },
+     {
+      "from_concept": "c13",
+      "relation": "depends_on",
+      "to_concept": "c08",
+      "note": "Alternative fuel entry and biosynthetic withdrawal require glycolytic, acetyl CoA and cycle landmarks."
+     },
+     {
+      "from_concept": "c13",
+      "relation": "compares_with",
+      "to_concept": "c11",
+      "note": "The real metabolic network explains why the isolated balance-sheet assumptions are limited."
+     },
+     {
+      "from_concept": "c14",
+      "relation": "depends_on",
+      "to_concept": "c01",
+      "note": "RQ interpretation depends on recognising different respiratory substrates."
+     },
+     {
+      "from_concept": "c14",
+      "relation": "depends_on",
+      "to_concept": "c13",
+      "note": "Mixed-fuel metabolism qualifies interpretation of pure-substrate reference values."
+     }
+    ],
+    "prerequisites_to_teach": [
+     {
+      "name": "Cell compartments: cytoplasm, chloroplast and mitochondrial matrix, membranes and intermembrane space",
+      "why_needed": "Directly locates photosynthesis, glycolysis, pyruvate oxidation, TCA, ETS and the two faces of ATP synthase.",
+      "needed_for": [
+       "c01",
+       "c05",
+       "c07",
+       "c08",
+       "c09",
+       "c10",
+       "c12"
+      ],
+      "basis": "book"
+     },
+     {
+      "name": "Plant tissues and diffusion through stomata, lenticels and intercellular air spaces",
+      "why_needed": "Explains why local gas exchange and short diffusion distances can support living plant cells without specialised respiratory organs.",
+      "needed_for": [
+       "c03"
+      ],
+      "basis": "book"
+     },
+     {
+      "name": "Organic molecule building blocks: sugars, sucrose and starch; fats, glycerol and fatty acids; proteins and amino acids",
+      "why_needed": "Students must recognise respiratory substrates, sugar supply and the breakdown products that enter different pathway stages.",
+      "needed_for": [
+       "c01",
+       "c05",
+       "c13",
+       "c14"
+      ],
+      "basis": "book"
+     },
+     {
+      "name": "Enzyme-catalysed reactions, substrates, products, intermediates and reaction coupling",
+      "why_needed": "Allows students to follow controlled multistep pathways, named enzymes, coupled ATP production and regulation.",
+      "needed_for": [
+       "c02",
+       "c05",
+       "c06",
+       "c07",
+       "c08",
+       "c11",
+       "c13"
+      ],
+      "basis": "book"
+     },
+     {
+      "name": "Oxidation and reduction, hydrogen/electron transfer and oxidised versus reduced coenzymes",
+      "why_needed": "Directly explains NAD⁺/NADH, FAD/FADH₂, fermentation carrier recycling, oxidative decarboxylation and electron flow to oxygen.",
+      "needed_for": [
+       "c01",
+       "c02",
+       "c05",
+       "c06",
+       "c07",
+       "c08",
+       "c09",
+       "c10",
+       "c12"
+      ],
+      "basis": "book"
+     },
+     {
+      "name": "ATP–ADP–inorganic phosphate interconversion and phosphate-group transfer",
+      "why_needed": "Makes energy capture, ATP expenditure, substrate-level phosphorylation and ATP synthase inputs and outputs intelligible.",
+      "needed_for": [
+       "c02",
+       "c05",
+       "c06",
+       "c08",
+       "c10",
+       "c11"
+      ],
+      "basis": "book"
+     },
+     {
+      "name": "Membrane-linked chemiosmosis: proton concentration, charge separation and downhill proton movement",
+      "why_needed": "The chapter explicitly recalls earlier chemiosmotic learning to connect electron-transfer energy to ATP formation and compare it with photophosphorylation.",
+      "needed_for": [
+       "c09",
+       "c10"
+      ],
+      "basis": "book"
+     },
+     {
+      "name": "Reading chemical formulae and pathway arrows, conserving carbon, and calculating ratios, percentages and net yields",
+      "why_needed": "Supports molecule counting after triose splitting, per-turn versus per-glucose accounting, interpretation of H⁺ and electron labels, ATP balances, alcohol percentages and RQ calculations.",
+      "needed_for": [
+       "c02",
+       "c05",
+       "c06",
+       "c07",
+       "c08",
+       "c09",
+       "c10",
+       "c11",
+       "c14"
+      ],
+      "basis": "book"
+     }
+    ],
+    "prerequisite_note": "",
+    "cross_references": [
+     {
+      "from_item_id": "p004-i1",
+      "reference_text": "The various steps of glycolysis are depicted in Figure 12.1.",
+      "resolved_item_id": "p004-i8"
+     },
+     {
+      "from_item_id": "p005-i5",
+      "reference_text": "The steps involved are shown in Figure 12.2.",
+      "resolved_item_id": "p005-i13"
+     },
+     {
+      "from_item_id": "p006-i13",
+      "reference_text": "Citric acid formation and the TCA cycle (Figure 12.3).",
+      "resolved_item_id": "p007-i5"
+     },
+     {
+      "from_item_id": "p007-i4",
+      "reference_text": "The summary equation for this phase of respiration may be written as follows.",
+      "resolved_item_id": "p007-i31"
+     },
+     {
+      "from_item_id": "p007-i36",
+      "reference_text": "Electron transport system (ETS) (Figure 12.4).",
+      "resolved_item_id": "p008-i8"
+     },
+     {
+      "from_item_id": "p009-i1",
+      "reference_text": "F₁ and F₀ (Figure 12.5).",
+      "resolved_item_id": "p009-i4"
+     },
+     {
+      "from_item_id": "p010-i7",
+      "reference_text": "See Figure 12.6 to see the points of entry of different substrates.",
+      "resolved_item_id": "p011-i1"
+     },
+     {
+      "from_item_id": "p010-i7",
+      "reference_text": "Other substrates can also be respired, as has been mentioned earlier.",
+      "resolved_item_id": "p002-i5"
+     },
+     {
+      "from_item_id": "p010-i12",
+      "reference_text": "We have discussed above, at which points ... different substrates would enter.",
+      "resolved_item_id": "p010-i8"
+     },
+     {
+      "from_item_id": "p010-i12",
+      "reference_text": "Points at which protein-derived substrates enter the respiratory pathway.",
+      "resolved_item_id": "p010-i9"
+     },
+     {
+      "from_item_id": "p011-i23",
+      "reference_text": "As shown in the equation below.",
+      "resolved_item_id": "p012-i1"
+     },
+     {
+      "from_item_id": "p005-i28",
+      "reference_text": "Question continues on the following page: synthesise a larger number of ATP molecules needed for cellular metabolism?",
+      "resolved_item_id": "p006-i1"
+     }
+    ],
+    "question_links": [
+     {
+      "question_item_id": "p001-i3",
+      "tests_concepts": [
+       "c01",
+       "c03",
+       "c04"
+      ]
+     },
+     {
+      "question_item_id": "p001-i5",
+      "tests_concepts": [
+       "c01",
+       "c02",
+       "c13",
+       "c14"
+      ]
+     },
+     {
+      "question_item_id": "p003-i2",
+      "tests_concepts": [
+       "c03"
+      ]
+     },
+     {
+      "question_item_id": "p003-i9",
+      "tests_concepts": [
+       "c04",
+       "c06"
+      ]
+     },
+     {
+      "question_item_id": "p004-i32",
+      "tests_concepts": [
+       "c05"
+      ]
+     },
+     {
+      "question_item_id": "p005-i9",
+      "tests_concepts": [
+       "c05",
+       "c06"
+      ]
+     },
+     {
+      "question_item_id": "p005-i11",
+      "tests_concepts": [
+       "c06"
+      ]
+     },
+     {
+      "question_item_id": "p005-i12",
+      "tests_concepts": [
+       "c06"
+      ]
+     },
+     {
+      "question_item_id": "p005-i28",
+      "tests_concepts": [
+       "c07",
+       "c08",
+       "c09",
+       "c10"
+      ]
+     },
+     {
+      "question_item_id": "p006-i1",
+      "tests_concepts": [
+       "c07",
+       "c08",
+       "c09",
+       "c10"
+      ]
+     },
+     {
+      "question_item_id": "p007-i33",
+      "tests_concepts": [
+       "c08",
+       "c09",
+       "c10"
+      ]
+     },
+     {
+      "question_item_id": "p010-i11",
+      "tests_concepts": [
+       "c13"
+      ]
+     },
+     {
+      "question_item_id": "p013-i6",
+      "tests_concepts": [
+       "c02",
+       "c05",
+       "c06",
+       "c07",
+       "c08",
+       "c12"
+      ]
+     },
+     {
+      "question_item_id": "p013-i7",
+      "tests_concepts": [
+       "c01"
+      ]
+     },
+     {
+      "question_item_id": "p013-i8",
+      "tests_concepts": [
+       "c05"
+      ]
+     },
+     {
+      "question_item_id": "p013-i9",
+      "tests_concepts": [
+       "c05",
+       "c07",
+       "c08",
+       "c09",
+       "c10"
+      ]
+     },
+     {
+      "question_item_id": "p013-i10",
+      "tests_concepts": [
+       "c07",
+       "c08"
+      ]
+     },
+     {
+      "question_item_id": "p013-i11",
+      "tests_concepts": [
+       "c09",
+       "c10"
+      ]
+     },
+     {
+      "question_item_id": "p013-i12",
+      "tests_concepts": [
+       "c04",
+       "c05",
+       "c06",
+       "c07",
+       "c08",
+       "c12"
+      ]
+     },
+     {
+      "question_item_id": "p013-i13",
+      "tests_concepts": [
+       "c11"
+      ]
+     },
+     {
+      "question_item_id": "p013-i14",
+      "tests_concepts": [
+       "c13"
+      ]
+     },
+     {
+      "question_item_id": "p013-i15",
+      "tests_concepts": [
+       "c14"
+      ]
+     },
+     {
+      "question_item_id": "p013-i16",
+      "tests_concepts": [
+       "c09",
+       "c10"
+      ]
+     },
+     {
+      "question_item_id": "p013-i17",
+      "tests_concepts": [
+       "c02"
+      ]
+     }
+    ],
+    "teaching_order": [
+     "c01",
+     "c02",
+     "c03",
+     "c05",
+     "c04",
+     "c06",
+     "c07",
+     "c08",
+     "c09",
+     "c10",
+     "c11",
+     "c12",
+     "c13",
+     "c14"
+    ],
+    "exam_focus": [
+     {
+      "concept_id": "c01",
+      "why": "Book-based NEET focus: definitions of respiration and respiratory substrates, favoured substrate and subcellular locations."
+     },
+     {
+      "concept_id": "c02",
+      "why": "Book-based NEET focus: why step-wise energy release permits ATP capture and how respiration differs from combustion."
+     },
+     {
+      "concept_id": "c03",
+      "why": "Book-based NEET focus: stomata, lenticels, air spaces and the reasons plants lack specialised respiratory organs."
+     },
+     {
+      "concept_id": "c04",
+      "why": "Book-based NEET focus: three pyruvate fates, anaerobic conditions and facultative versus obligate anaerobic requirements."
+     },
+     {
+      "concept_id": "c05",
+      "why": "Book-based NEET focus: EMP names, cytoplasmic location, intermediate sequence, ATP-consuming and ATP-producing reactions, NADH formation and gross versus net ATP."
+     },
+     {
+      "concept_id": "c06",
+      "why": "Book-based NEET focus: fermentation enzymes, organisms and end products, NAD⁺ regeneration, two net ATP, less than seven per cent energy release and the approximately 13 per cent alcohol limit."
+     },
+     {
+      "concept_id": "c07",
+      "why": "Book-based NEET focus: mitochondrial transport, oxidative decarboxylation, pyruvate dehydrogenase, coenzymes and link-reaction yields."
+     },
+     {
+      "concept_id": "c08",
+      "why": "Book-based NEET focus: citrate synthase, carbon-number changes, decarboxylation, substrate-level GTP formation and per-turn versus per-glucose carrier yields."
+     },
+     {
+      "concept_id": "c09",
+      "why": "Book-based NEET focus: order and identity of complexes and mobile carriers, I versus II electron entry, proton-pumping sites and oxygen's terminal role."
+     },
+     {
+      "concept_id": "c10",
+      "why": "Book-based NEET focus: F₀/F₁ locations and functions, proton-flow direction, four H⁺ per ATP and oxidative versus photophosphorylation."
+     },
+     {
+      "concept_id": "c11",
+      "why": "Book-based NEET focus: the four accounting assumptions and the conditional theoretical 38-ATP total using the book's carrier yields."
+     },
+     {
+      "concept_id": "c12",
+      "why": "Book-based NEET focus: distinguish pathway location, oxidation completeness, ATP yield and NADH reoxidation without equating glycolysis with fermentation."
+     },
+     {
+      "concept_id": "c13",
+      "why": "Book-based NEET focus: entry of glycerol, fatty acids and amino-acid skeletons, and why intermediate withdrawal makes respiration amphibolic."
+     },
+     {
+      "concept_id": "c14",
+      "why": "Book-based NEET focus: correct RQ numerator and denominator, carbohydrate value 1, fat value about 0.7, protein value about 0.9 and interpretation of the tripalmitin equation."
+     }
+    ]
+   },
+   "code_problems": [],
+   "observed": {
+    "redundant_prerequisite_links": [
+     "c14 depends_on c01",
+     "c11 depends_on c05",
+     "c11 depends_on c08"
+    ],
+    "ki_coverage": {
+     "coverage": 1.0,
+     "passed": true,
+     "missing_critical": []
+    },
+    "definitions_to_reconcile": [
+     {
+      "concept": "c01",
+      "min_similarity": 0.0
+     },
+     {
+      "concept": "c09",
+      "min_similarity": 0.059
+     },
+     {
+      "concept": "c10",
+      "min_similarity": 0.231
+     },
+     {
+      "concept": "c13",
+      "min_similarity": 0.353
+     }
+    ]
+   },
+   "review": {
+    "route": "codex-checker",
+    "provider": "openai",
+    "model": "gpt-6.1-sol",
+    "via": "codex",
+    "returned_model": "gpt-6.1-sol",
+    "request_hash": "58ebf360ec44fbf626df84f62c7701bb49346bc1f72ff424efeeca2aeb251b2b",
+    "cache_hit": false,
+    "attempts": 1,
+    "input_tokens": 34810,
+    "output_tokens": 827,
+    "cost_usd": 0.0,
+    "value": {
+     "notes": {
+      "about": "This map connects plant gas exchange with respiratory pathways, ATP production, metabolic integration and RQ. It provides a coherent structure for later item-level lessons and NEET revision.",
+      "key_questions": [
+       "Are all teachable items assigned to concepts?",
+       "Do dependencies and teaching order distinguish carbon oxidation, electron transport and ATP synthesis?",
+       "Are questions and references linked to the concepts and source items they require?",
+       "Are textbook accounting conventions and outside explanations identified appropriately?"
+      ],
+      "decisions": [
+       {
+        "decision": "Pass the chapter map.",
+        "reason": "All required items are covered, the pathway structure is coherent, and question links and teaching order are sensible."
+       },
+       {
+        "decision": "Accept the textbook ATP conventions as book-based.",
+        "reason": "The map explicitly qualifies the 38-ATP total as theoretical and retains the supplied source's carrier yields."
+       },
+       {
+        "decision": "Assess explanations at map scope rather than lesson scope.",
+        "reason": "Individual items remain available for full teaching; their grouping does not remove their instructional content."
+       }
+      ],
+      "uncertain": [
+       "The earlier-chapter chemiosmotic reference cannot be resolved to an item with the supplied material; the maker explicitly flags this.",
+       "Review is based on the supplied item transcriptions; no page images were supplied."
+      ]
+     },
+     "verdict": "pass",
+     "problems": [],
+     "checklist": [
+      {
+       "rule_id": "G-01",
+       "met": true,
+       "note": "Claims follow the supplied source; distillation is explicitly identified as outside knowledge."
+      },
+      {
+       "rule_id": "G-02",
+       "met": true,
+       "note": "The structure preserves the required pathway detail, figures, accounting qualifications and metabolic connections."
+      },
+      {
+       "rule_id": "G-03",
+       "met": true,
+       "note": "Maker notes state the scope, key questions, decisions with reasons and specific uncertainties."
+      },
+      {
+       "rule_id": "G-05",
+       "met": true,
+       "note": "Every must-cover item is assigned; repeated summaries and figure labels remain explicitly represented."
+      },
+      {
+       "rule_id": "G-06",
+       "met": true,
+       "note": "The map supports explanatory teaching through mechanisms, consequences and comparisons; full unpacking belongs to item-level lessons."
+      },
+      {
+       "rule_id": "G-07",
+       "met": true,
+       "note": "Concept granularity and examination focus suit Class 11 and NEET without demanding unnecessary advanced detail."
+      },
+      {
+       "rule_id": "S1-07",
+       "met": true,
+       "note": "Book-based explanations and the standard outside beverage explanation are distinguished."
+      },
+      {
+       "rule_id": "S1-09",
+       "met": true,
+       "note": "Prerequisites identify concrete compartments, molecular building blocks, redox concepts, phosphate transfer and quantitative skills."
+      },
+      {
+       "rule_id": "S1-10",
+       "met": true,
+       "note": "All supplied question items have sensible concept links, and exam priorities reflect the chapter's NEET-relevant content."
+      },
+      {
+       "rule_id": "S1-12",
+       "met": true,
+       "note": "All concepts are connected, dependencies are coherent, internal references resolve, and the teaching order respects prerequisite relationships. The unavailable external reference is flagged."
+      }
+     ]
+    }
+   },
+   "review_problems": [],
+   "review_minor": [],
+   "passed": true,
+   "finished_at": 1797699879.9230943
+  }
+ ],
+ "avoid_rounds": [],
+ "cost_usd": 0.0,
+ "seconds": 217.4,
+ "navin_verdict": null
+}
