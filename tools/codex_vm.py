@@ -141,7 +141,7 @@ def validate(job: dict) -> dict:
     allowed = {"job", "id", "section", "source", "chapter_map", "from_run", "resume_from", "library", "pages", "videos", "course",
                "maker", "reviewer", "reviewer_model", "models", "routes", "max_inr", "workers", "max_rounds", "language",
                "with_visual", "with_canvas", "with_show", "render", "fake", "note", "prompts", "request", "max_images", "stage",
-               "pyqs", "reference", "max_lines", "look", "fresh", "url", "sha256", "tokens", "verdict", "verdicts", "keep",
+               "pyqs", "reference", "max_lines", "look", "fresh", "url", "sha256", "tokens", "verdict", "verdicts", "fixes", "keep",
                "keep_from",
                "per_window", "plan", "voice_from", "review", "film_from", "redo", "mp4", "tall", "writer_model", "effort",
                "chhaya",
@@ -254,8 +254,9 @@ def validate(job: dict) -> dict:
     # so far one heading per file, the heading written into a file of its own; the writer's cost experiment of 18 December
     # 2026, NIYAM S-18)
     if "layout" in out:
-        if out["maker"] != "claude" or out.get("stage") != "script" or "verdict" in out or "verdicts" in out:
-            raise JobError("layout: only for studio script with maker claude, not with verdict or verdicts")
+        if (out["maker"] != "claude" or out.get("stage") != "script" or "verdict" in out or "verdicts" in out
+                or "fixes" in out):
+            raise JobError("layout: only for studio script with maker claude, not with verdict, verdicts or fixes")
         if out["layout"] not in ("file", "per_heading"):
             raise JobError("layout: file or per_heading")
     # verdicts: Navin's verdicts on several headings after a review of the whole chapter (4 December 2026), each with the
@@ -272,6 +273,21 @@ def validate(job: dict) -> dict:
                     or not 20 <= len(item["verdict"].strip()) <= 3000 or not isinstance(lines, list)
                     or not 1 <= len(lines) <= 120 or not all(isinstance(x, str) and 0 < len(x.strip()) <= 600 for x in lines)):
                 raise JobError(f"verdicts: {key}: his words (20 to 3000 characters) and 1 to 120 exact lines")
+    # fixes: an independent science check's findings on headings of from_run, each with the exact lines it is about, fixed
+    # by the writer under the same line guard as his verdicts (Navin, 20 December 2026: "Independent science verification
+    # for every heading"); the writer is told they are a checker's findings, not his words
+    if "fixes" in out:
+        if out["maker"] != "claude" or out.get("stage") != "script" or "verdict" in out or "verdicts" in out:
+            raise JobError("fixes: only for studio script with maker claude, not with verdict or verdicts")
+        items = out["fixes"]
+        if not isinstance(items, dict) or not 1 <= len(items) <= 40 or not out.get("from_run"):
+            raise JobError("fixes: 1 to 40 headings of from_run (the run that was checked)")
+        for key, item in items.items():
+            lines = item.get("lines") if isinstance(item, dict) else None
+            if (not isinstance(item, dict) or not isinstance(item.get("finding"), str)
+                    or not 20 <= len(item["finding"].strip()) <= 6000 or not isinstance(lines, list)
+                    or not 1 <= len(lines) <= 120 or not all(isinstance(x, str) and 0 < len(x.strip()) <= 600 for x in lines)):
+                raise JobError(f"fixes: {key}: the finding (20 to 6000 characters) and 1 to 120 exact lines")
     # chapter: the chapter's headings by the taught chat; keep: the headings Navin chose (from keep_from where that run
     # holds them), never rewritten; per_window: headings in one of the plan's five-hour windows
     if out["section"] == "studio" and out.get("stage") == "chapter":
@@ -384,6 +400,8 @@ def argv(job: dict, out: Path, python: str = sys.executable) -> list:
                 cmd += ["--" + name.replace("_", "-"), str(job[name])]
         if job.get("verdicts"):
             cmd += ["--verdicts", json.dumps(job["verdicts"], ensure_ascii=False)]
+        if job.get("fixes"):
+            cmd += ["--fixes", json.dumps(job["fixes"], ensure_ascii=False)]
         return cmd
     if job["section"] == "studio":
         cmd = [python, "-B", str(ROOT / "tools" / "vm_studio.py"), "--stage", job.get("stage") or "questions",
