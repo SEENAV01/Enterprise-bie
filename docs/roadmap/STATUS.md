@@ -44,9 +44,10 @@ chapter end to end, for the real baseline. Books and courses work only where a s
   (job m1): every word kept, only tool outputs cut; 15.9 M → 4.5 M characters but 369.7 → 300.9 thousand tokens
   (−18 %): the chat's own words, not the files it read, are most of its memory. Heading 11.7.1 by the slim copy (m2): 73
   model calls, 32.1 M, 23.8 minutes, 0 problems (more turns than A's runs: turns vary 38-73 calls from run to run).
-  **Navin's blind verdict (card, test 2, with the book's lines beside each point): "X behtar", X being the slim copy's
-  heading** against w1a2 (today's way with the whole memory, his pick in test 1). The production writer is unchanged
-  until he says otherwise.
+  Blind test 2 (the slim copy's heading against w1a2, the book's lines beside each point): **no verdict yet**; his
+  first tap was withdrawn by him the same morning (11:40: "mujhe laga blindtest wali file pehale wali hi hai isiliye x
+  chun diya yeh abhi maine dekhi nhi hai"). It is to be shown again with the new-session writer's heading as a third,
+  all three blind on one page. The production writer is unchanged.
 - **The goal measured (19 December):** a heading costs about 23 M for its script (9-32 M over 5 runs), about 2 M for
   its chhaya, about 10 M per film part and about 25 M for its game; the book (about 265 heading parts) about 6-7 weeks of
   Max 5x, about 4.5 with every cut found so far. **Navin's card: "3: design badlaav ka research"**: a writer from a new
