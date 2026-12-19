@@ -23,6 +23,15 @@ and asks it three questions. Only a copy that answers from the chat's memory, wi
 the size the job states), stays in use; otherwise the copy in use before comes back. The answers stay on this machine
 (``copy-test.txt``); the run folder holds only the checks and numbers, never the chat's words.
 
+A slim copy for a test (Navin, 19 December 2026, cards "Haan, test karo" and his security yes "Haan, karo"): stage
+``copy`` with ``--slim`` makes, beside the copy in use, a second copy of the taught chat in which every word of Navin's
+and every reply of the chat stays as it is and only the long outputs of the tools it used (files it read, commands it
+ran; they can be read again) are cut to their first ``SLIM_KEEP`` characters. It gets a session id of its own
+(``SLIM_SESSION``); the copy in use, ``BASE_SESSION`` and its file are never touched, so every job runs as before. Only a
+script job that asks for it (``--memory slim``) forks the slim copy instead, to be judged blind beside the whole one
+(NIYAM S-18: the production writer keeps its whole memory until his verdict). The slim copy never leaves this machine;
+the run folder holds only its numbers.
+
 What the writer may read (Navin, 27 November 2026, plan point 5): the repository and its work folder only; this
 machine's Claude and Codex sign-ins, the copy and its key, the deploy key and ``/etc`` are refused, so no text in a book
 can make it copy a secret into a script that is published. Each job's own copy of the chat is deleted after the job
@@ -73,6 +82,8 @@ COPY_SOURCE = "https://raw.githubusercontent.com/SEENAV01/Enterprise-bie/"
 COPY_QUESTION = ("Teen chhote jawab do: (1) gold script kis heading ki hai aur Navin ne use pass karte waqt kya kaha? "
                  "(2) niyam B8 kya kehta hai? (3) script likhte waqt sabse pehle kiski baat maanoge?")
 COPY_WARN_TOKENS = 750_000          # beyond this a job's reading and writing may not fit beside the memory (plan point 3)
+SLIM_KEEP = 2000                    # characters of one tool output the slim copy keeps (19 December 2026)
+MEMORIES = ("whole", "slim")        # which copy a script job forks: the whole one in use, or the slim one for a test
 MAKER = "claude (Claude Code on Navin's Claude plan, the bie-script-writer skill)"
 # The first words a job gives the taught chat (Navin, 26 November 2026, "haan likh do"): that chat already knows his
 # words and how the gold standard was made, so the skill must not pull it away from what he told it.
@@ -342,12 +353,14 @@ def model_of(env: dict) -> str:
 
 
 def prune_forks(env: dict, keep: int = KEEP_FORKS) -> list:
-    """Delete the job copies of the chat beyond the newest ``keep`` (plan point 4); the copy in use is never touched."""
+    """Delete the job copies of the chat beyond the newest ``keep`` (plan point 4); the copy in use and the slim copy are
+    never touched."""
     folder = project_dir(env)
     if not folder.is_dir():
         return []
-    base = base_session(env)
-    forks = sorted((p for p in folder.glob("*.jsonl") if p.stem != base), key=lambda p: p.stat().st_mtime, reverse=True)
+    keep_ids = {base_session(env), slim_session(env)} - {""}
+    forks = sorted((p for p in folder.glob("*.jsonl") if p.stem not in keep_ids), key=lambda p: p.stat().st_mtime,
+                   reverse=True)
     gone = []
     for path in forks[keep:]:
         path.unlink(missing_ok=True)
@@ -380,6 +393,12 @@ def login_status(*, run=subprocess.run, binary: str = "") -> dict:
 
 def base_session(env: dict) -> str:
     path = Path(env["CLAUDE_CONFIG_DIR"]) / "BASE_SESSION"
+    return path.read_text(encoding="utf-8").strip() if path.exists() else ""
+
+
+def slim_session(env: dict) -> str:
+    """The slim copy's session id, when a copy job with ``--slim`` made one (never the copy in use)."""
+    path = Path(env["CLAUDE_CONFIG_DIR"]) / "SLIM_SESSION"
     return path.read_text(encoding="utf-8").strip() if path.exists() else ""
 
 
@@ -669,10 +688,16 @@ def script(args, *, run=subprocess.run, binary: str = "") -> dict:
         (work / "script.json").write_text(studio_script.dump(so_far), encoding="utf-8")
         env = environment()
         binary = binary or shutil.which("claude") or "claude"
-        base = base_session(env)
+        memory = getattr(args, "memory", "") or "whole"
+        if memory not in MEMORIES:
+            raise SystemExit("memory: one of " + ", ".join(MEMORIES))
+        base = base_session(env) if memory == "whole" else slim_session(env)
+        if memory == "slim" and not base:
+            raise SystemExit("memory slim: no slim copy on this machine yet (a studio copy job with \"slim\": true)")
         if not base and not getattr(args, "fresh", False):
             raise SystemExit("the chat Navin taught is not on this machine yet (sudo bie-claude-setup, step 3); "
                              "a job without it needs \"fresh\": true")
+        summary["memory"] = memory
         verdict = (getattr(args, "verdict", "") or "").strip()
         if verdict and (len(wanted) != 1 or not any(p.get("section") == wanted[0] for p in so_far.get("parts") or [])):
             raise SystemExit("verdict: one heading, written in the run it judges (from_run)")
@@ -1119,6 +1144,138 @@ def ask(binary: str, sid: str, model: str, env: dict, run) -> dict:
     return result
 
 
+def _cut(text: str, keep: int) -> tuple:
+    """A tool output's text cut to ``keep`` characters with a note of what was left out; (text, cut or not)."""
+    if len(text) <= keep:
+        return text, False
+    return text[:keep] + f"\n[slim copy: {len(text) - keep} more characters of this tool output left out; the file or " \
+                         "command can be read or run again]", True
+
+
+def _slim_result(content, keep: int) -> tuple:
+    """A tool result's content in the slim copy: its text cut, its pictures named; (content, cut, pictures)."""
+    if isinstance(content, str):
+        text, cut = _cut(content, keep)
+        return text, int(cut), 0
+    if not isinstance(content, list):
+        return content, 0, 0
+    out, room, cut, pictures = [], keep, 0, 0
+    for item in content:
+        if isinstance(item, dict) and item.get("type") == "image":
+            out.append({"type": "text", "text": "[slim copy: a picture left out]"})
+            pictures += 1
+        elif isinstance(item, dict) and item.get("type") == "text" and isinstance(item.get("text"), str):
+            text, was_cut = _cut(item["text"], max(room, 200))
+            room = max(0, room - len(item["text"]))
+            out.append(dict(item, text=text))
+            cut += int(was_cut)
+        else:
+            out.append(item)
+    return out, cut, pictures
+
+
+def _slim_value(value, keep: int):
+    """The record Claude Code keeps beside a tool result (``toolUseResult``), its long strings cut the same way."""
+    if isinstance(value, str):
+        return _cut(value, keep)[0]
+    if isinstance(value, list):
+        return [_slim_value(v, keep) for v in value]
+    if isinstance(value, dict):
+        return {k: _slim_value(v, keep) for k, v in value.items()}
+    return value
+
+
+def slim_copy(text: str, sid: str, keep: int = SLIM_KEEP) -> tuple:
+    """The slim copy of the taught chat (see the module text) under session id ``sid``, and its counts. Every line stays
+    in its place; Navin's words and the chat's replies, thinking and tool calls are kept as they are; only the outputs of
+    tools (and the record Claude Code keeps beside them) are cut to ``keep`` characters, and pictures in them named."""
+    counts = {"lines": 0, "tool_outputs_cut": 0, "pictures_left_out": 0, "characters_before": len(text)}
+    out = []
+    for line in text.splitlines():
+        counts["lines"] += 1
+        try:
+            entry = json.loads(line)
+        except json.JSONDecodeError:
+            out.append(line)
+            continue
+        if not isinstance(entry, dict):
+            out.append(line)
+            continue
+        if "sessionId" in entry:
+            entry["sessionId"] = sid
+        message = entry.get("message")
+        if isinstance(message, dict) and message.get("role") == "user" and isinstance(message.get("content"), list):
+            for block in message["content"]:
+                if isinstance(block, dict) and block.get("type") == "tool_result":
+                    block["content"], cut, pictures = _slim_result(block.get("content"), keep)
+                    counts["tool_outputs_cut"] += cut
+                    counts["pictures_left_out"] += pictures
+        if "toolUseResult" in entry:
+            entry["toolUseResult"] = _slim_value(entry["toolUseResult"], keep)
+        out.append(json.dumps(entry, ensure_ascii=False))
+    slim = "\n".join(out) + "\n"
+    counts["characters_after"] = len(slim)
+    return slim, counts
+
+
+def install_slim(args, *, run=subprocess.run, binary: str = "", new_id=None) -> dict:
+    """Stage ``copy --slim``: a slim copy of the copy in use, beside it, for a test (see the module text). The copy in
+    use and ``BASE_SESSION`` are never touched; an earlier slim copy is moved to ``archive/``, never deleted."""
+    import uuid
+    out = Path(args.out)
+    out.mkdir(parents=True, exist_ok=True)
+    started = time.time()
+    summary = {"schema": "bie.studio-run/1", "section": "studio", "stage": "copy", "slim": True, "status": "failed",
+               "maker": MAKER, "cost": {"total_inr": 0.0}, "error": None, "keep_characters": SLIM_KEEP}
+    env = environment()
+    conf, folder = conf_dir(env), project_dir(env)
+    binary = binary or shutil.which("claude") or "claude"
+    sid, old_slim, moved = "", slim_session(env), None
+    try:
+        base = base_session(env)
+        if not base or not (folder / f"{base}.jsonl").exists():
+            raise SystemExit("no copy of the taught chat is in use on this machine (BASE_SESSION and its file)")
+        whole = (folder / f"{base}.jsonl").read_text(encoding="utf-8")
+        sid = str((new_id or uuid.uuid4)())
+        slim, counts = slim_copy(whole, sid)
+        summary.update(counts=counts, session=sid, whole_session=base)
+        if old_slim and (folder / f"{old_slim}.jsonl").exists():             # an earlier slim copy: kept, never deleted
+            (conf / "archive").mkdir(exist_ok=True)
+            stamp = time.strftime("%Y%m%dT%H%M%SZ", time.gmtime())
+            moved = conf / "archive" / f"{stamp}-slim-{old_slim[:8]}.jsonl"
+            shutil.move(str(folder / f"{old_slim}.jsonl"), moved)
+            summary["archived"] = moved.name
+        (folder / f"{sid}.jsonl").write_text(slim, encoding="utf-8")
+        (conf / "SLIM_SESSION").write_text(sid + "\n", encoding="utf-8")
+        answer = ask(binary, sid, model_of(env), env, run)
+        if answer.get("session_id"):                                          # the test's own copy goes at once
+            (folder / f"{answer['session_id']}.jsonl").unlink(missing_ok=True)
+        reply = str(answer.get("result") or "")
+        (conf / "slim-test.txt").write_text(reply, encoding="utf-8")          # the chat's words stay on this machine
+        checks = {"answered": not answer.get("is_error"), "knows_the_gold": "11.6.3" in reply,
+                  "smaller": counts["characters_after"] < counts["characters_before"]}
+        summary.update(tokens=answer["tokens"], checks=checks)
+        if not all(checks.values()):
+            raise SystemExit("the slim copy did not pass its test: " + ", ".join(k for k, ok in checks.items() if not ok))
+        if (conf / "BASE_SESSION").read_text(encoding="utf-8").strip() != base:
+            raise SystemExit("BASE_SESSION changed while the slim copy was made")   # never expected; never hidden
+        summary["status"] = "ok"
+    except SystemExit as exc:
+        summary["error"] = str(exc)
+    except Exception as exc:
+        summary["error"] = f"{type(exc).__name__}: {str(exc)[:300]}"
+    if summary["status"] != "ok" and sid:                                     # the earlier slim copy (if any) comes back
+        (folder / f"{sid}.jsonl").unlink(missing_ok=True)
+        if moved is not None:
+            shutil.move(str(moved), folder / f"{old_slim}.jsonl")
+            (conf / "SLIM_SESSION").write_text(old_slim + "\n", encoding="utf-8")
+        else:
+            (conf / "SLIM_SESSION").unlink(missing_ok=True)
+    summary["minutes"] = round((time.time() - started) / 60, 1)
+    (out / "SUMMARY.json").write_text(json.dumps(summary, ensure_ascii=False, indent=1, default=str), encoding="utf-8")
+    return summary
+
+
 def install_copy(args, *, run=subprocess.run, binary: str = "") -> dict:
     """Stage ``copy``: put a newer copy of the taught chat in use, only if it passes its test (see the module text)."""
     out = Path(args.out)
@@ -1208,6 +1365,8 @@ def main(argv=None) -> int:
     parser.add_argument("--url", default="")                 # stage copy: the locked copy of the taught chat
     parser.add_argument("--sha256", default="")
     parser.add_argument("--tokens", default="0")
+    parser.add_argument("--slim", action="store_true")       # stage copy: a slim copy beside the copy in use, for a test
+    parser.add_argument("--memory", default="whole", choices=list(MEMORIES))   # stage script: whole, or the slim copy
     parser.add_argument("--verdict", default="")              # stage script: Navin's verdict on one heading of from_run
     parser.add_argument("--verdicts", default="")             # stage script: his verdicts on several headings (JSON, S-12)
     parser.add_argument("--layout", default="file", choices=list(LAYOUTS))   # stage script: the material per heading
@@ -1229,7 +1388,7 @@ def main(argv=None) -> int:
     parser.add_argument("--out", required=True)
     args = parser.parse_args(argv)
     if args.stage == "copy":
-        summary = install_copy(args)
+        summary = install_slim(args) if args.slim else install_copy(args)
         print(json.dumps({k: summary.get(k) for k in ("status", "error", "minutes", "tokens", "checks")}, ensure_ascii=False))
         return 0 if summary["status"] == "ok" else 1
     if args.stage == "film":                     # tools/vm_claude_film.py (Navin, 2 December 2026, 22:47)

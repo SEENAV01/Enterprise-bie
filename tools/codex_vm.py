@@ -145,7 +145,7 @@ def validate(job: dict) -> dict:
                "keep_from",
                "per_window", "plan", "voice_from", "review", "film_from", "redo", "mp4", "tall", "writer_model", "effort",
                "chhaya",
-               "form", "form_again", "commit", "action", "layout"}
+               "form", "form_again", "commit", "action", "layout", "slim", "memory"}
     unknown = sorted(set(job) - allowed)
     if unknown:
         raise JobError("unknown fields: " + ", ".join(unknown))
@@ -221,7 +221,18 @@ def validate(job: dict) -> dict:
         raise JobError("maker claude: only for studio " + ", ".join(CLAUDE_STAGES))
     if "fresh" in out and (out["maker"] != "claude" or not isinstance(out["fresh"], bool)):
         raise JobError("fresh: true or false, only with maker claude (a new session instead of the taught chat)")
-    if out["section"] == "studio" and out.get("stage") == "copy":
+    # slim: a slim copy of the taught chat beside the copy in use, for a blind test only (Navin, 19 December 2026, his
+    # security yes "Haan, karo"); memory: which copy a script job forks ("whole", the copy in use, or "slim")
+    if "slim" in out and (out.get("slim") is not True or out.get("stage") != "copy" or out["section"] != "studio"
+                          or any(name in out for name in ("url", "sha256", "tokens"))):
+        raise JobError("slim: true, only for studio copy, without url, sha256 and tokens")
+    if "memory" in out and (out["maker"] != "claude" or out.get("stage") != "script" or out["memory"] not in ("whole", "slim")
+                            or out.get("fresh")):
+        raise JobError("memory: whole or slim, only for studio script with maker claude, not with fresh")
+    if out["section"] == "studio" and out.get("stage") == "copy" and out.get("slim") is True:
+        if out["maker"] != "claude":
+            raise JobError("studio copy: only with maker claude")
+    elif out["section"] == "studio" and out.get("stage") == "copy":
         if out["maker"] != "claude":
             raise JobError("studio copy: only with maker claude")
         if not str(out.get("url") or "").startswith(COPY_URL) or not re.fullmatch(r"[0-9a-f]{64}", str(out.get("sha256") or "")):
@@ -349,6 +360,10 @@ def argv(job: dict, out: Path, python: str = sys.executable) -> list:
                 cmd += ["--" + name.replace("_", "-"), str(job[name])]
         if job.get("fresh"):
             cmd.append("--fresh")
+        if job.get("slim") is True and job.get("stage") == "copy":          # a slim copy for a test (19 December 2026)
+            cmd.append("--slim")
+        if job.get("memory") in ("whole", "slim") and job.get("stage") == "script":
+            cmd += ["--memory", job["memory"]]
         if job.get("mp4") is True and job.get("stage") == "film":    # the film recorded as an MP4 too (asked for)
             cmd.append("--mp4")
             if job.get("tall") is True:                              # and the 9:16 page recorded too (asked for)

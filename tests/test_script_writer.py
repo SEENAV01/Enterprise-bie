@@ -1070,6 +1070,123 @@ class WriterCopy(WriterBase):
             codex_vm.validate({"job": codex_vm.JOB_SCHEMA, "id": "c9-bad", "section": "studio", "stage": "script",
                                "maker": "claude", "from_run": "https://x/r", "url": codex_vm.COPY_URL + "a"})
 
+    # the slim copy for a test (Navin, 19 December 2026: "Haan, test karo", then his security yes "Haan, karo")
+    def chat_lines(self, sid):
+        long_file = "x" * 9000
+        return [{"type": "user", "sessionId": sid, "uuid": "u1", "message": {"role": "user", "content": "Navin: " + "s" * 5000}},
+                {"type": "assistant", "sessionId": sid, "uuid": "a1", "message": {"role": "assistant", "content": [
+                    {"type": "text", "text": "Claude ka jawab " + "r" * 5000},
+                    {"type": "tool_use", "id": "t1", "name": "Write", "input": {"file_path": "/w/s.json", "content": "w" * 6000}}]}},
+                {"type": "user", "sessionId": sid, "uuid": "u2", "message": {"role": "user", "content": [
+                    {"type": "tool_result", "tool_use_id": "t1", "content": long_file},
+                    {"type": "tool_result", "tool_use_id": "t2", "content": [{"type": "text", "text": long_file},
+                                                                            {"type": "image", "source": {"data": "Zm9v"}}]}]},
+                 "toolUseResult": {"file": {"content": long_file, "numLines": 3}}},
+                {"type": "summary", "summary": "kept as it is"}]
+
+    def test_the_slim_copy_keeps_every_word_and_cuts_only_tool_outputs(self):
+        sid = "aaaaaaaa-1111-2222-3333-444444444444"
+        text = "\n".join(json.dumps(x) for x in self.chat_lines(sid)) + "\n"
+        slim, counts = self.vm_claude.slim_copy(text, "cccccccc-1111-2222-3333-444444444444", keep=2000)
+        lines = [json.loads(x) for x in slim.splitlines()]
+        self.assertEqual(len(lines), 4)
+        self.assertEqual({x.get("sessionId") for x in lines if "sessionId" in x}, {"cccccccc-1111-2222-3333-444444444444"})
+        before = self.chat_lines(sid)
+        self.assertEqual(lines[0]["message"], before[0]["message"])             # Navin's words as they are
+        self.assertEqual(lines[1]["message"], before[1]["message"])             # the chat's reply and its tool call too
+        self.assertEqual(lines[3], before[3])
+        results = lines[2]["message"]["content"]
+        self.assertTrue(results[0]["content"].startswith("x" * 2000))
+        self.assertIn("slim copy: 7000 more characters", results[0]["content"])
+        self.assertLess(len(results[0]["content"]), 2200)
+        self.assertEqual(results[1]["content"][1], {"type": "text", "text": "[slim copy: a picture left out]"})
+        self.assertLess(len(lines[2]["toolUseResult"]["file"]["content"]), 2200)
+        self.assertEqual(lines[2]["toolUseResult"]["file"]["numLines"], 3)
+        self.assertEqual((counts["tool_outputs_cut"], counts["pictures_left_out"], counts["lines"]), (2, 1, 4))
+        self.assertLess(counts["characters_after"], counts["characters_before"])
+
+    def test_the_slim_copy_sits_beside_the_copy_in_use_which_is_never_touched(self):
+        base = "aaaaaaaa-1111-2222-3333-444444444444"
+        whole = "\n".join(json.dumps(x) for x in self.chat_lines(base)) + "\n"
+        (self.project / f"{base}.jsonl").write_text(whole)
+        (self.conf / "BASE_SESSION").write_text(base + "\n")
+        (self.conf / "MODEL").write_text("opus\n")
+        from types import SimpleNamespace
+        new_id = "dddddddd-1111-2222-3333-444444444444"
+        args = SimpleNamespace(out=str(Path(self.folder.name) / "sout"), slim=True)
+        summary = self.vm_claude.install_slim(args, binary=str(self.fake), new_id=lambda: new_id)
+        self.assertEqual(summary["status"], "ok", summary.get("error"))
+        self.assertEqual((self.conf / "BASE_SESSION").read_text().strip(), base)        # the copy in use: unchanged
+        self.assertEqual((self.project / f"{base}.jsonl").read_text(), whole)
+        self.assertEqual((self.conf / "SLIM_SESSION").read_text().strip(), new_id)
+        self.assertTrue((self.project / f"{new_id}.jsonl").exists())
+        self.assertEqual(summary["checks"], {"answered": True, "knows_the_gold": True, "smaller": True})
+        published = (Path(self.folder.name) / "sout" / "SUMMARY.json").read_text()
+        for words in ("bilkul passed", "Navin: sss", "Claude ka jawab"):
+            self.assertNotIn(words, published)                                      # only numbers leave the machine
+        call = self.call()
+        self.assertEqual(call["args"][call["args"].index("--resume") + 1], new_id)
+        self.assertIn("--fork-session", call["args"])
+        self.assertEqual(sorted(self.vm_claude.prune_forks(self.vm_claude.environment(), keep=0)), [])  # both kept
+        # a script job forks the slim copy only when it asks; every other job keeps the copy in use
+        summary = self.vm_claude.script(self.args(memory="slim"), binary=str(self.fake))
+        self.assertEqual(summary["memory"], "slim")
+        self.assertEqual(self.call()["args"][self.call()["args"].index("--resume") + 1], new_id)
+        summary = self.vm_claude.script(self.args(), binary=str(self.fake))
+        self.assertEqual(summary["memory"], "whole")
+        self.assertEqual(self.call()["args"][self.call()["args"].index("--resume") + 1], base)
+
+    def test_a_slim_copy_that_fails_its_test_is_removed_and_the_one_before_comes_back(self):
+        import os
+        base = "aaaaaaaa-1111-2222-3333-444444444444"
+        (self.project / f"{base}.jsonl").write_text("\n".join(json.dumps(x) for x in self.chat_lines(base)) + "\n")
+        (self.conf / "BASE_SESSION").write_text(base + "\n")
+        old = "eeeeeeee-1111-2222-3333-444444444444"
+        (self.project / f"{old}.jsonl").write_text("old slim\n")
+        (self.conf / "SLIM_SESSION").write_text(old + "\n")
+        os.environ["FAKE_COPY_ONLY_1M"] = "1"                                   # the slim copy's test answers with an error
+        from types import SimpleNamespace
+        args = SimpleNamespace(out=str(Path(self.folder.name) / "sout"), slim=True)
+        summary = self.vm_claude.install_slim(args, binary=str(self.fake), new_id=lambda: "ffffffff-1111-2222-3333-444444444444")
+        self.assertEqual(summary["status"], "failed")
+        self.assertIn("answered", summary["error"])
+        self.assertEqual((self.conf / "SLIM_SESSION").read_text().strip(), old)
+        self.assertEqual((self.project / f"{old}.jsonl").read_text(), "old slim\n")
+        self.assertFalse((self.project / "ffffffff-1111-2222-3333-444444444444.jsonl").exists())
+        self.assertEqual((self.conf / "BASE_SESSION").read_text().strip(), base)
+
+    def test_without_a_copy_in_use_no_slim_copy_is_made_and_a_slim_job_stops(self):
+        from types import SimpleNamespace
+        summary = self.vm_claude.install_slim(SimpleNamespace(out=str(Path(self.folder.name) / "sout"), slim=True),
+                                              binary=str(self.fake))
+        self.assertIn("no copy of the taught chat", summary["error"])
+        self.assertFalse((self.conf / "SLIM_SESSION").exists())
+        summary = self.vm_claude.script(self.args(memory="slim"), binary=str(self.fake))
+        self.assertEqual(summary["status"], "failed")
+        self.assertIn("no slim copy", summary["error"])
+
+    def test_the_slim_and_memory_fields_are_checked_and_routed(self):
+        import codex_vm
+        job = codex_vm.validate({"job": codex_vm.JOB_SCHEMA, "id": "m1-slim-copy", "section": "studio", "stage": "copy",
+                                 "maker": "claude", "slim": True})
+        cmd = codex_vm.argv(job, Path("/tmp/o"))
+        self.assertEqual(cmd[3], "copy")
+        self.assertIn("--slim", cmd)
+        self.assertNotIn("--url", cmd)
+        job = codex_vm.validate({"job": codex_vm.JOB_SCHEMA, "id": "m2-slim-script", "section": "studio", "stage": "script",
+                                 "maker": "claude", "from_run": "https://x/r", "videos": "h11-7-1", "memory": "slim"})
+        cmd = codex_vm.argv(job, Path("/tmp/o"))
+        self.assertEqual(cmd[cmd.index("--memory") + 1], "slim")
+        base = {"job": codex_vm.JOB_SCHEMA, "id": "m3-bad", "section": "studio", "maker": "claude"}
+        for bad in ({"stage": "copy", "slim": True, "url": codex_vm.COPY_URL + "a/chat.enc", "sha256": "a" * 64},
+                    {"stage": "copy", "slim": "yes"},
+                    {"stage": "script", "from_run": "https://x/r", "slim": True},
+                    {"stage": "script", "from_run": "https://x/r", "memory": "half"},
+                    {"stage": "script", "from_run": "https://x/r", "memory": "slim", "fresh": True},
+                    {"stage": "tags", "from_run": "https://x/r", "memory": "slim"}):
+            with self.assertRaises(codex_vm.JobError):
+                codex_vm.validate(dict(base, **bad))
+
 
 class SelfCheckS10(unittest.TestCase):
     def test_the_self_check_lists_the_book_figure_lines(self):
