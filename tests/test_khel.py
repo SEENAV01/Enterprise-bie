@@ -620,10 +620,66 @@ class TheScreensEye(unittest.TestCase):
     def test_every_shot_goes_through_the_eye_and_it_never_decides_the_pass(self):
         src = (ROOT / "tools" / "khel_play.py").read_text(encoding="utf-8")
         self.assertNotIn("pg.screenshot(path=", src.replace("    pg.screenshot(path=str(path))", ""))
-        self.assertIn('report["eye"] = eye(out, report, size)', src)
-        ok = src[src.index('report["ok"] = not report["stuck"]'):src.index('report["eye"] = eye(out, report, size)')]
+        self.assertIn('report["eye"] = eye(out, report, size, form)', src)
+        ok = src[src.index('report["ok"] = not report["stuck"]'):src.index('report["eye"] = eye(out, report, size, form)')]
         self.assertNotIn("eye", ok.replace('if shots:', ''))
 
+    # the eye on the game's things (19 December 2026, Navin's goal: code in place of the game's picture review wherever
+    # code is shown to catch as much; most of the 52 faults the reviews of kh1, kh3, kh5 and kh6 fixed were a thing hidden
+    # by another, a thing cut by the screen's edge or blank paper)
+    FORM = {"world": {"places": {"pepcase": {"name": "PEPcase"}, "pd": {"name": "Plasmodesmata", "aliases": ["plasmodesmata"]}},
+                      "regions": {"air": {"name": "Air space"}}},
+            "cast": {"rubisco": {"name": "RuBisCO"}}, "things": {"mal": {"name": "Malic acid"}}}
+
+    def faults(self, things, talk="", speakers=(), picture=(0, 0, 844, 390), text=()):
+        sys.path.insert(0, str(ROOT / "tools"))
+        import khel_play
+        scene = {"things": [list(t) for t in things], "talk": talk, "speakers": list(speakers), "picture": list(picture),
+                 "text": list(text)}
+        return khel_play.scene_faults(scene, (844, 390), khel_play.names_of(self.FORM))
+
+    def test_a_thing_the_shot_is_about_hidden_by_a_bubble_a_bead_or_a_chip_is_named(self):
+        got = self.faults([("face", "pepcase", 400, 100, 40, 30), ("bubble", "bubble", 390, 95, 200, 60),
+                           ("chip", "pd", 600, 200, 90, 24), ("bead", "3", 610, 201, 40, 22),
+                           ("face", "rubisco", 100, 100, 40, 30), ("bubble", "bubble", 90, 95, 200, 60)],
+                          talk="PEPcase | How many carbons? Plasmodesmata: 3")
+        self.assertIn(["hidden", "face pepcase", "bubble bubble"], got)
+        self.assertIn(["hidden", "chip pd", "bead 3"], got)
+        self.assertNotIn("face rubisco", " ".join(f[1] for f in got))     # not talked about in this shot: not judged
+        got = self.faults([("face", "rubisco", 100, 100, 40, 30), ("bubble", "bubble", 90, 95, 200, 60)], speakers=["RuBisCO"])
+        self.assertIn(["hidden", "face rubisco", "bubble bubble"], got)    # a speaker's own face counts
+
+    def test_a_things_own_name_or_body_by_its_face_and_a_trays_tiles_are_not_faults(self):
+        got = self.faults([("face", "mal", 300, 200, 30, 20), ("item", "mal", 290, 190, 60, 40), ("chip", "mal", 295, 205, 50, 20),
+                           ("tile", "co2", 700, 50, 60, 60), ("tray", "tray", 690, 40, 80, 90)], talk="Malic acid goes where?")
+        self.assertEqual(got, [])
+
+    def test_a_cut_face_chip_or_pad_blank_paper_and_text_that_shows_code_are_named(self):
+        got = self.faults([("face", "pepcase", 820, 100, 40, 30), ("pad", "air", 44, 360, 82, 82)], talk="PEPcase asks",
+                          picture=(300, 0, 1200, 390), text=['3 carbons" style="--tc:#2b8a3e">PEP'])
+        rules = sorted((f[0], f[1]) for f in got)
+        self.assertIn(("cut", "face pepcase"), rules)
+        self.assertIn(("cut", "pad air"), rules)
+        self.assertIn(("markup", '3 carbons" style="--tc:#2b8a3e">PEP'), rules)
+        self.assertTrue(any(f[0] == "paper" for f in got))                  # the left 300 px show no picture
+        covered = self.faults([("panel", "panel", 0, 0, 310, 390)], picture=(300, 0, 1200, 390))
+        self.assertEqual(covered, [])                                       # a panel over the paper is the design
+
+
+    def test_the_eyes_own_test_sets_a_path_and_counts_only_a_new_finding(self):
+        sys.path.insert(0, str(ROOT / "tools"))
+        import khel_eye_test
+        form = {"world": {"places": {"pd": {"label": [1, 2]}}, "cams": {"meso": [0, 0, 10, 10]}}}
+        khel_eye_test.put(form, "/world/places/pd/label", [432.0, 305.5])
+        khel_eye_test.put(form, "/world/cams/meso/2", 99)
+        self.assertEqual((form["world"]["places"]["pd"]["label"], form["world"]["cams"]["meso"]), ([432.0, 305.5], [0, 0, 99, 10]))
+        m = {"kind": "hidden", "target": "face pepcase"}
+        base = {("r1.png", "hidden", "face pepcase", "bubble bubble")}
+        got = base | {("r2.png", "hidden", "face pepcase", "chip pd")}
+        self.assertEqual(khel_eye_test.caught(m, base, got), {"caught": True, "shots": ["r2.png"], "already_there": False})
+        self.assertEqual(khel_eye_test.caught(m, base, base), {"caught": False, "shots": [], "already_there": True})
+        plan = json.loads((ROOT / "tests" / "fixtures" / "khel_eye" / "kh6_mutations.json").read_text(encoding="utf-8"))
+        self.assertEqual({m["kind"] for m in plan["mutations"]}, {"hidden", "cut", "paper"})
 
 if __name__ == "__main__":
     unittest.main()
