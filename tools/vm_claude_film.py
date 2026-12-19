@@ -471,8 +471,9 @@ def command(task: str, work: Path, *, binary: str, python: str, env: dict, sessi
     refused = vm_claude.refused(env)
     for path in hold:
         refused += [f"Read(/{path}/**)", f"Read(/{path})"]
-    cmd = [binary, "-p", task, "--model", vm_claude.MODEL, "--effort", vm_claude.EFFORT, "--output-format", "json",
-           "--permission-mode", "dontAsk", "--add-dir", str(work),
+    # stream-json: the step's turns come back with its result as a turn log (no words), to see where a film's share goes
+    cmd = [binary, "-p", task, "--model", vm_claude.MODEL, "--effort", vm_claude.EFFORT,
+           "--output-format", "stream-json", "--verbose", "--permission-mode", "dontAsk", "--add-dir", str(work),
            "--allowedTools", f"Read(/{ROOT}/**)", f"Read(/{work}/**)", "Glob", "Grep", f"Write(/{work}/**)",
            f"Edit(/{work}/**)", f"Bash({python} tools/film_check.py *)",
            "--disallowedTools", *refused]
@@ -1099,6 +1100,7 @@ def run_film(args, *, run=subprocess.run, binary: str = "", client=None, image_r
                 summary["notional_usd"] = round(float(summary.get("notional_usd") or 0) + float(notional), 4)
             summary["steps"].append({"step": name, "reply": str(result.get("result") or "")[-600:],
                                      "turns": result.get("num_turns"), "usage": got,
+                                     "turn_log": result.get("turn_log") or {},
                                      "notional_usd": notional if isinstance(notional, (int, float)) else None,
                                      "split": {k: int(raw.get(k) or 0) for k in ("input_tokens", "cache_read_input_tokens",
                                                                                  "cache_creation_input_tokens", "output_tokens")}})
