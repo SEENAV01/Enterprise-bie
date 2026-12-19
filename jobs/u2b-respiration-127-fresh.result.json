@@ -1,0 +1,23 @@
+{
+ "cost_inr": 0.0,
+ "error": "the writer stopped at the plan's limit: You've hit your 5-hour limit \u00b7 resets 10:40pm (UTC)",
+ "exit_code": 1,
+ "failed_parts": null,
+ "finished_at": 1797718846.2679763,
+ "ganit": {
+  "ready": true
+ },
+ "job": "u2b-respiration-127-fresh",
+ "map_status": null,
+ "minutes": 8.5,
+ "ocr": {
+  "how": "unpacked earlier",
+  "version": "tesseract 5.3.4"
+ },
+ "plan_usage_after": null,
+ "quality": null,
+ "results": "blindtest-results:runs/vm-u2b-respiration-127-fresh-brain-studio",
+ "started_at": 1797718334.5759783,
+ "status": "failed",
+ "stop_reason": null
+}
