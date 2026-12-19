@@ -1,0 +1,23 @@
+{
+ "cost_inr": 0.0,
+ "error": "the writer stopped at the plan's limit: You've hit your 5-hour limit \u00b7 resets 10:40pm (UTC)",
+ "exit_code": 1,
+ "failed_parts": null,
+ "finished_at": 1797720884.955748,
+ "ganit": {
+  "ready": true
+ },
+ "job": "u4a-respiration-124-taught",
+ "map_status": null,
+ "minutes": 24.4,
+ "ocr": {
+  "how": "unpacked earlier",
+  "version": "tesseract 5.3.4"
+ },
+ "plan_usage_after": null,
+ "quality": null,
+ "results": "blindtest-results:runs/vm-u4a-respiration-124-taught-brain-studio",
+ "started_at": 1797719420.757815,
+ "status": "failed",
+ "stop_reason": null
+}
