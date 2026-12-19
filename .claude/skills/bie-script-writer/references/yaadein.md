@@ -294,3 +294,17 @@ session. When it grows past about 300 lines, fold old entries into the skill or 
   Mitchell's own sense, but a Class 11 child knows osmosis as water crossing a membrane, so the line must say "yeh paani
   wala osmosis nahi". Read every true line once more as the child: what could they take away wrongly? (NIYAM S-17;
   fixed by job fx12; the self-check's R18 register now flags this kind of line.)
+
+## 2026-12-19 · Heading 11.7.1 written three times on isolated copies, two blind tests (Navin's verdicts)
+
+- Test 1, today's way against the material laid out per heading: "X behtar", X being today's way (the jasoos and the laal
+  topi). Test 2, today's writer against a slim copy of its memory: "meri final choice Y hai, lekin bahut bade antar se
+  nahi", Y again today's writer. Both other ways stay out.
+- His words on test 2, as a teacher and as a Class 11 student: "Y storytelling, curiosity, conceptual flow aur natural
+  teaching mein behtar hai. Y ki sabse badi khoobi hai ki pehle bachche ke mann ki asli uljhan suljhati hai, phir
+  terminology samjhati hai ... Y mein jasoos aur laal topi wali kahani poore concept ko ek dhaage mein baandhkar rakhti
+  hai. X mein maala, bus stop aur tiffin ki alag-alag misaalon se thoda flow toot raha hai. X ki ek khoobi zaroor hai ki
+  woh experiment ke zariye samjhati hai ki vaigyanikon ne RuBP ko kaise pehchana."
+- Learned: untangle the child's own confusion first, then give the term; one running misaal carries the whole heading
+  (several small ones break the flow); and keep what X did well: the experiment that shows how the scientists found it,
+  with the numbers worked.
