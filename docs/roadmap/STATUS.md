@@ -40,6 +40,25 @@ chapter end to end, for the real baseline. Books and courses work only where a s
   code (started: the game's AI review, 16.5 M of a game's 25 M, against code checks); a smaller copy of the writer's
   memory tested blind on an isolated copy (Navin, 19 December, card: "Haan, test karo"; S-18 kept for production);
   the plan or the days, his decision after these are measured (card: "Naap aane ke baad").
+- **The memory test (19 December, PR #501 with Navin's security yes "Haan, karo"):** a slim copy beside the copy in use
+  (job m1): every word kept, only tool outputs cut; 15.9 M → 4.5 M characters but 369.7 → 300.9 thousand tokens
+  (−18 %): the chat's own words, not the files it read, are most of its memory. Heading 11.7.1 by the slim copy (m2): 73
+  model calls, 32.1 M, 23.8 minutes, 0 problems (more turns than A's runs: turns vary 38-73 calls from run to run).
+  **Navin's blind verdict (card, test 2, with the book's lines beside each point): "X behtar", X being the slim copy's
+  heading** against w1a2 (today's way with the whole memory, his pick in test 1). The production writer is unchanged
+  until he says otherwise.
+- **The goal measured (19 December):** a heading costs about 23 M for its script (9-32 M over 5 runs), about 2 M for
+  its chhaya, about 10 M per film part and about 25 M for its game; the book (about 265 heading parts) about 6-7 weeks of
+  Max 5x, about 4.5 with every cut found so far. **Navin's card: "3: design badlaav ka research"**: a writer from a new
+  session (the skill, the gold standard, the benchmarks and yaadein, without the taught chat's memory), tested blind with
+  his yes, the production writer unchanged (job n1, heading 11.7.1); films and games made mostly by code. Not chosen
+  now: production at today's pace, a bigger plan or more VMs.
+- **The game's eye (PR #502, merged; IMPLEMENTED):** the play-tester reads each shot's things and names a thing the shot
+  is about hidden by another, a face, chip or pad cut by the screen's edge, blank paper and text that shows code; its own
+  mutation test (`tools/khel_eye_test.py`) caught 5 of 5 faults put into the passed kh6 (one more was already there),
+  and found real faults the review let through in kh6 itself. Of the 52 faults the reviews of kh1, kh3, kh5 and kh6
+  fixed, about 38 are of these kinds. The picture review (about 16.5 M of a game's 25 M) stays until code is shown to
+  catch as much on a real game (Navin, 15 December).
 - **Also merged (18-19 December):** the line guard tells places apart (#492, S-12: a text may lose only as many places
   as it is named; replayed on all 82 headings of fx1 to fx12, the same verdict on each); the writer's daave line field
   taken out of production tagging (#496, `sawaal_suchi.json` 1.5; the tag task as it was before #486).
