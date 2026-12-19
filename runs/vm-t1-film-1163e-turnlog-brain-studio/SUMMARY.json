@@ -1,0 +1,21 @@
+{
+ "schema": "bie.studio-run/1",
+ "section": "studio",
+ "stage": "film",
+ "status": "failed",
+ "maker": "claude (Claude Code on Navin's Claude plan, the bie-scene-planner skill); pictures by Codex image_gen",
+ "brain": "claude",
+ "model": "opus, effort xhigh",
+ "cost": {
+  "total_inr": 0.0
+ },
+ "error": "chhaya: its lines are not the script's 31 lines in order",
+ "steps": [],
+ "made": {
+  "schema": "bie.claude-film-made/1",
+  "done": [],
+  "pictures": [],
+  "ids": {}
+ },
+ "minutes": 0.0
+}
