@@ -342,3 +342,19 @@ session. When it grows past about 300 lines, fold old entries into the skill or 
   benchmarks) instead of reading BIE's code; read the headings you need once; fix the self-check's findings together,
   not one edit at a time.
 
+## 2026-12-19 · What two outside reviewers found in 11.4 and 11.8 (both versions), checked line by line
+
+- Science slips to never repeat:
+  - green light is not "mostly reflected" by a leaf; most of it is still absorbed, only a part comes back;
+  - the light-needing step in making chlorophyll is not its last step;
+  - chlorophyll a is in every organism whose photosynthesis gives oxygen, not in "every" photosynthesis;
+  - do not say chlorophyll a "catches the most light" when the figure shows chlorophyll b's blue peak taller;
+  - Tsvet's first chromatography used a column, not paper;
+  - "never", "every", "at all" need proof: a C₄ leaf lacks CO₂ far less, not never; the mesophyll does not run the
+    Calvin cycle, which is not the same as "makes no sugar at all".
+- Teaching both reviewers praised: open with the child's own puzzle and say why it matters before the name (the harm
+  of photorespiration, then its name); answer a gap the graph leaves (why there is still photosynthesis at 550 nm:
+  light passes many cell layers and chlorophyll takes a little at each); a "what if it stopped?" puzzle (if PEPcase
+  stops, does the bundle sheath's Calvin cycle go on?); close a cause fully (more CO₂ at RuBisCO, so less O₂ is
+  joined, so little photorespiration). Both said the main misaal came in mid-heading: bring it in from the start.
+
