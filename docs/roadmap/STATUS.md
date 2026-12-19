@@ -96,6 +96,32 @@ chapter end to end, for the real baseline. Books and courses work only where a s
   writers write three headings of Chapter 12 (Respiration in Plants), which has no script anywhere, judged blind;
   **the rule: "Main khud dekh kar tay karunga"**, his own decision after the results. Job r1 (BIE's understanding of
   Chapter 12, Codex) queued; then the map, then 12.1, 12.4.2 and 12.5 by each writer.
+- **Chapter 12, the clean test (19-20 December, jobs r1-r5b, PR #518).** Both writers wrote 12.1, 12.4.2 and 12.5
+  from a blank script (Chapter 12 had no script anywhere; r1 its understanding by Codex, r2 the naksha). Tokens: today's
+  writer 22.2 / 26.6 / 31.5 M = 80.3 M; the new-session writer 10.8 / 13.8 / 9.7 M = 34.3 M (−57 %); writer time 78 and
+  76 minutes; the VM ran two jobs side by side. Blind pages with the book's lines (S-16), each read by Gemini and by
+  ChatGPT (Astra) with the same message: 12.1 Gemini "barabar", ChatGPT Y slightly; 12.4.2 both X; 12.5 Gemini Y
+  slightly, ChatGPT X slightly (X was today's writer on all three pages, each drawn at random). Both reviewers found real
+  science slips in both writers' scripts that Claude's own check had missed, among them today's writer: sugar charring
+  on a spoon beside "complete combustion", "enzymes are proteins", methanogens said to break glucose, "is hisaab se"
+  3 ATP after 4 H⁺ per ATP, "the intermediates' whole energy into ATP"; the new writer: "light does not reach
+  mitochondria", "an electron and two hydrogens" for ubiquinol, air spaces "through the whole plant". **Navin left the
+  verdict to Claude (card, 20 December): "Meri taraf se is review ka kaam tumhara".** Claude's verdict: 12.1 equal, 12.4.2
+  today's writer better, 12.5 equal: the new writer is much cheaper, not better. A map slip (the ★ of O₂ on 12.7, of
+  acetyl CoA on 12.6) had sent both writers' 12.5 back as `needs_fix`; PR #518 judges a later heading's terms by the
+  book's own text (5 → 0 and 8 → 1 findings).
+- **Navin's decision (20 December, card, option 3): "Production writer abhi change mat karo."** Six more challenging
+  headings by both writers, blind, each with an independent science check and a repair, the total counted with them:
+  12.4.1 (diagram and mechanism), 12.7 (numerical), 12.2 (multi-step), 12.4 (abstract), 12.6 (an earlier chapter's
+  prerequisites), 12.3 (misconceptions); judged on science, NCERT coverage, depth and clarity, active reasoning, analogy
+  accuracy, misconceptions, NEET readiness, repetition and tokens. "Do not permanently replace the existing trained
+  writer until comparative evidence justifies the decision." His aim: the new writer, made cheaper by innovation
+  without loss of quality ("agar naye writer se bachaye token review mein kharch kar diye to kya fayda hoga to innvation
+  laao aur kharcha aur bhi kam karo"); shorter only where truly needless. **The goal: a chapter's script in about one
+  hour on 1-2 % of the week's limit, teaching as good or better.** Jobs u1a-u6b queued (20 December, 03:30 IST). PR #519
+  (open): job fields `fixes` (a checker's findings applied under the S-12 line guard, said to the writer as a checker's,
+  not his words) and `lean` (the new writer's few-turns way: its heading's card, the JSON form, whole writes, batched
+  fixes), to be tried beside the plain new writer and judged blind.
 - **A film part's tokens (19 December, jobs t1b and t1c, 11.6.3e):** plan 4.9 M (36 calls), place 4.4 M (18 calls, each
   carrying the plan session's 206 thousand tokens). Placing in a new session (PR #512, `place_fresh`) was tried and
   rejected: 7.0 M in 51 calls, the new session re-reading BIE's code to learn the maps' form; the plan itself ran 8.0 M

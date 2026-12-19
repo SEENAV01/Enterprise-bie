@@ -7309,3 +7309,24 @@ Research record (register form, in proportion).
   removes findings.
 - **Measured.** 12.5 as written in the test: 5 findings to 0 (one writer), 8 to 1 (the other; the one left is a real
   repetition finding). 12.1 and 12.4.2 had none either way.
+
+## 19-20 December 2026: the clean writer test on Chapter 12, and what three readers found
+
+- **Test.** Chapter 12 had no script anywhere, so neither writer could see a passed version (the flaw Navin found in the
+  rewrite tests). Both wrote 12.1, 12.4.2 and 12.5 alone, from a blank script. Tokens: today's writer 80.3 M, the
+  new-session writer 34.3 M (−57 %); time the same. Read blind by Gemini and ChatGPT (Astra): one heading for today's
+  writer (12.4.2, both), the other two split or equal. Claude's verdict, asked of it by Navin: the new writer is much
+  cheaper, not better.
+- **Failure kept as evidence: Claude's own science check.** On all three headings the outside readers found real
+  slips Claude had missed (about a dozen), and each reader also found slips the other missed. One check is not enough.
+  From their findings Claude wrote a checklist (fact, reason, sure words, recomputed numbers, two textbooks, an
+  analogy beside a claim it contradicts, a line against an earlier line, electrons versus hydrogen, energy versus speed,
+  scope, the book's own word for the exam) and a code sort of the lines that make sure claims, give numbers or carry
+  an analogy, for the six-heading test.
+- **Where the new writer's turns go** (turn log, #514): about 60 turns a heading; 13-25 searches of chapter_map.json and
+  naksha.json for its own heading; 2-4 reads of BIE's script code to learn the form; on two headings 39 and 50 one-line
+  edits after its self-check. Its context grows from 33 thousand to 280-460 thousand tokens. Today's writer starts every
+  turn at about 372 thousand. The lever tried next (#519, `lean`): the heading's card, the JSON form, whole writes.
+- **Length.** Both writers write 2,700-4,000 words for book headings of 200-800 words; both readers called both too long
+  and repetitive in places (the same summary twice, the question repeated word for word before its answer). Not cut
+  yet: Navin, 20 December: shorter only where truly needless, never at the cost of the teaching he wants.
