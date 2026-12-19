@@ -1,0 +1,1227 @@
+{
+ "chapter_title": "12. Respiration in Plants",
+ "parts": [
+  {
+   "section": "12.3",
+   "goal": "Bina oxygen ke yeast ghanton tak glucose todti rehti hai; toh uska ginti ka NAD⁺ khatam kyun nahi hota?",
+   "misaal": "rasoi aur ginti ki thaaliyan: glycolysis rasoi, NAD⁺ saaf thaali, hydrogen jhoothan, NADH + H⁺ jhoothi thaali, ATP rasoi ki kamaai; oxygen wala dhulai-ghar band ho toh jhoothan pyruvic acid wale kooday par utaar kar thaali saaf karna fermentation hai, ethanol aur lactic acid kooda",
+   "facts": [
+    {
+     "id": "f1",
+     "item": "p005-i4",
+     "kind": "base",
+     "term": "glycolysis",
+     "fact": "Glycolysis (pichhli heading): cytoplasm mein ek glucose (6 carbon) se pyruvic acid ke 2 molecule (3-3 carbon); 4 ATP bane, 2 kharch, net 2; 2 NAD⁺ hydrogen lekar 2 NADH + H⁺ bane."
+    },
+    {
+     "id": "f2",
+     "item": "p005-i4",
+     "kind": "base",
+     "term": "NAD⁺",
+     "fact": "NAD⁺ hydrogen pakadne wala molecule hai (electron acceptor); hydrogen lekar NADH + H⁺ banta hai; glycolysis khaali NAD⁺ ke bina aage nahi badhta."
+    },
+    {
+     "id": "f3",
+     "item": "p005-i6",
+     "kind": "extra",
+     "term": "",
+     "fact": "Cell mein NAD⁺ ke molecule ginti ke hote hain; har glucose 2 NAD⁺ ko NADH bana deta hai, toh wapas bane bina NAD⁺ jaldi khatam ho jaaye aur glycolysis ruk jaaye."
+    },
+    {
+     "id": "f4",
+     "item": "p005-i4",
+     "kind": "base",
+     "term": "aerobic respiration",
+     "fact": "Pyruvic acid ke teen raaste (pichhli heading): lactic acid fermentation, alcoholic fermentation aur aerobic respiration; pehle do bina oxygen ke."
+    },
+    {
+     "id": "f5",
+     "item": "p005-i4",
+     "kind": "base",
+     "term": "yeast",
+     "fact": "Yeast (khameer) ek koshiki fungus hai, eukaryote (asli nucleus); bread aur bhature ka aata phulaati hai."
+    },
+    {
+     "id": "f6",
+     "item": "p005-i4",
+     "kind": "word",
+     "term": "anaerobic",
+     "fact": "Anaerobic: an = bina, aerobic = oxygen wala; anaerobic yaani bina oxygen ke."
+    },
+    {
+     "id": "f7",
+     "item": "p005-i4",
+     "kind": "book",
+     "term": "ethanol",
+     "fact": "Fermentation mein, jaise yeast mein, anaerobic haalat mein glucose ka incomplete oxidation reactions ki kadiyon (sets of reactions) se hota hai, jinme pyruvic acid CO₂ aur ethanol mein badalta hai."
+    },
+    {
+     "id": "f8",
+     "item": "p005-i4",
+     "kind": "word",
+     "term": "ethanol",
+     "fact": "Ethanol: do carbon wala alcohol, wahi jo spirit lamp mein jalta hai."
+    },
+    {
+     "id": "f9",
+     "item": "p005-i4",
+     "kind": "extra",
+     "term": "",
+     "fact": "Aata CO₂ ke bulbulon se phoolta hai; bread ke chhote chhed inhi ke hain; ethanol sekte waqt udd jaata hai."
+    },
+    {
+     "id": "f10",
+     "item": "p005-i4",
+     "kind": "base",
+     "term": "enzyme",
+     "fact": "Enzyme cell ka protein hai jo reaction ko tez chalata hai aur khud kharch nahi hota; catalyse karna = reaction tez karana."
+    },
+    {
+     "id": "f11",
+     "item": "p005-i4",
+     "kind": "book",
+     "term": "pyruvic acid decarboxylase",
+     "fact": "Yeh reactions do enzyme chalate (catalyse karte) hain: pyruvic acid decarboxylase aur alcohol dehydrogenase."
+    },
+    {
+     "id": "f12",
+     "item": "p005-i4",
+     "kind": "extra",
+     "term": "acetaldehyde",
+     "fact": "Pehle kadam mein pyruvic acid (3 carbon) se ek carbon CO₂ bankar nikalta hai aur do carbon wala acetaldehyde bachta hai; doosre kadam mein acetaldehyde hydrogen lekar ethanol banta hai; yeh hydrogen NADH + H⁺ se aata hai. Lactic acid wale raaste mein hydrogen seedhe pyruvic acid leta hai."
+    },
+    {
+     "id": "f13",
+     "item": "p005-i4",
+     "kind": "word",
+     "term": "pyruvic acid decarboxylase",
+     "fact": "Decarboxylase: de = hatana, carboxyl = woh group jisse CO₂ banta hai, ase = enzyme; CO₂ nikaalne wala enzyme."
+    },
+    {
+     "id": "f14",
+     "item": "p005-i4",
+     "kind": "word",
+     "term": "alcohol dehydrogenase",
+     "fact": "Dehydrogenase: de = hatana + hydrogen + ase; naam alcohol se hydrogen hatane wale kaam se pada; enzyme dono disha mein chalta hai, yahan hydrogen jodkar ethanol banata hai."
+    },
+    {
+     "id": "f15",
+     "item": "p005-i4",
+     "kind": "word",
+     "term": "incomplete oxidation",
+     "fact": "Oxidation yahan hydrogen (electron ke saath) ka nikalna hai (class 10); poore oxidation mein glucose ke saare carbon CO₂ aur saare hydrogen paani ban jaate; incomplete mein ethanol jaisi cheez bachti hai jisme energy baaki hai."
+    },
+    {
+     "id": "f16",
+     "item": "p005-i4",
+     "kind": "word",
+     "term": "fermentation",
+     "fact": "Fermentation: bina oxygen ke glucose ko adhoora todkar energy nikalna; yeast wala raasta alcoholic fermentation; naam latin fervere (ubalna) se, CO₂ ke bulbulon ki wajah se."
+    },
+    {
+     "id": "f17",
+     "item": "p005-i5",
+     "kind": "book",
+     "term": "lactic acid",
+     "fact": "Kuch bacteria pyruvic acid se lactic acid banate hain."
+    },
+    {
+     "id": "f18",
+     "item": "p005-i5",
+     "kind": "extra",
+     "term": "",
+     "fact": "Dahi Lactobacillus jaise bacteria ke banaye lactic acid se jamta aur khatta hota hai."
+    },
+    {
+     "id": "f19",
+     "item": "p005-i5",
+     "kind": "book",
+     "term": "lactate dehydrogenase",
+     "fact": "Jaanwaron ki cells mein bhi, jaise exercise ke samay muscles mein, jab cellular respiration ke liye oxygen kam pade, pyruvic acid lactate dehydrogenase se reduced hokar lactic acid banta hai."
+    },
+    {
+     "id": "f20",
+     "item": "p005-i5",
+     "kind": "extra",
+     "term": "",
+     "fact": "Exercise mein muscle ki oxygen khatam nahi hoti, zaroorat se kam padti hai; jo pyruvic acid oxygen wale raaste mein nahi ja paata, uska ek hissa lactic acid banta hai."
+    },
+    {
+     "id": "f21",
+     "item": "p005-i5",
+     "kind": "word",
+     "term": "lactate dehydrogenase",
+     "fact": "Lactate = lactic acid ka doosra naam (pyruvate = pyruvic acid); naam hydrogen hatane wale kaam se, yahan yeh hydrogen jodta hai."
+    },
+    {
+     "id": "f22",
+     "item": "p005-i5",
+     "kind": "word",
+     "term": "reduced",
+     "fact": "Reduced hona = hydrogen ke saath electron lena; roz ki bhasha wala 'kam hona' nahi."
+    },
+    {
+     "id": "f23",
+     "item": "p005-i5",
+     "kind": "extra",
+     "term": "",
+     "fact": "Lactic acid wale raaste mein CO₂ nahi nikalta; pyruvic acid ke teeno carbon lactic acid mein rehte hain."
+    },
+    {
+     "id": "f24",
+     "item": "p005-i5",
+     "kind": "extra",
+     "term": "",
+     "fact": "Insaan ke laal rakt kan (RBC) mein mitochondria nahi hote; woh hamesha lactic acid wale raaste se ATP banate hain."
+    },
+    {
+     "id": "f25",
+     "item": "p005-i6",
+     "kind": "book",
+     "term": "NADH + H⁺",
+     "fact": "Reducing agent NADH + H⁺ hai, jo dono prakriyaon mein phir se oxidise hokar (reoxidised) NAD⁺ ban jaata hai."
+    },
+    {
+     "id": "f26",
+     "item": "p005-i6",
+     "kind": "word",
+     "term": "reducing agent",
+     "fact": "Reducing agent: jo doosre ko hydrogen ke saath electron dekar use reduce kare."
+    },
+    {
+     "id": "f27",
+     "item": "p005-i6",
+     "kind": "word",
+     "term": "reoxidised",
+     "fact": "Reoxidised: re = phir se; NAD⁺ ne hydrogen liya tha, ab dekar phir se oxidised roop NAD⁺ mein laut aaya."
+    },
+    {
+     "id": "f28",
+     "item": "p005-i6",
+     "kind": "extra",
+     "term": "",
+     "fact": "Pyruvic acid ko ethanol ya lactic acid banane wale kadam mein koi ATP nahi banta; uska kaam NAD⁺ wapas lana hai, taaki glycolysis chalta rahe; glycolysis mein 2 NAD⁺ se 2 NADH + H⁺, fermentation mein 2 NAD⁺ wapas."
+    },
+    {
+     "id": "f29",
+     "item": "p005-i13",
+     "kind": "book",
+     "term": "",
+     "fact": "Figure: glucose glycolysis ke samete hue kadmon se Glyceraldehyde 3-Phosphate, 3-Phosphoglyceric acid aur Phosphoenol Pyruvic acid hokar Pyruvic acid banta hai; Glyceraldehyde 3-Phosphate se 3-Phosphoglyceric acid wale hisse mein NAD⁺ se NADH + H⁺ banta hai; pyruvic acid se do shakhein: Lactic acid, aur Ethanol + CO₂; dono shakhon mein NADH + H⁺ se NAD⁺."
+    },
+    {
+     "id": "f30",
+     "item": "p005-i13",
+     "kind": "word",
+     "term": "major pathways",
+     "fact": "Major pathways: mukhya raaste; figure ka naam hai anaerobic respiration ke major pathways."
+    },
+    {
+     "id": "f31",
+     "item": "p005-i13",
+     "kind": "label",
+     "term": "Glucose",
+     "fact": "Sabse upar: kahani ki shuruaat."
+    },
+    {
+     "id": "f32",
+     "item": "p005-i13",
+     "kind": "label",
+     "term": "Glyceraldehyde 3-Phosphate",
+     "fact": "Teen carbon wali sugar, jiske teesre carbon par phosphate; pichhli heading ka PGAL (3-phosphoglyceraldehyde) yahi hai."
+    },
+    {
+     "id": "f33",
+     "item": "p005-i13",
+     "kind": "label",
+     "term": "NAD⁺",
+     "fact": "Upar ke hisse mein hydrogen leta hai; dono shakhon mein wapas banta hai."
+    },
+    {
+     "id": "f34",
+     "item": "p005-i13",
+     "kind": "label",
+     "term": "NADH",
+     "fact": "NADH+H⁺: hydrogen lekar bana roop; dono shakhon mein hydrogen dekar NAD⁺ banta hai."
+    },
+    {
+     "id": "f35",
+     "item": "p005-i13",
+     "kind": "label",
+     "term": "3-Phosphoglyceric acid",
+     "fact": "3-PGA; wahi molecule jo Calvin cycle (chapter 11) mein tha."
+    },
+    {
+     "id": "f36",
+     "item": "p005-i13",
+     "kind": "label",
+     "term": "Phosphoenol Pyruvic acid",
+     "fact": "PEP: pyruvic acid ka phosphate laga roop; phosphate ADP par jaakar ATP banata hai (figure mein ATP nahi dikhaya)."
+    },
+    {
+     "id": "f37",
+     "item": "p005-i13",
+     "kind": "label",
+     "term": "Pyruvic acid",
+     "fact": "Do shakhon ka mod."
+    },
+    {
+     "id": "f38",
+     "item": "p005-i13",
+     "kind": "label",
+     "term": "Lactic acid",
+     "fact": "Upar ki shakh: muscles aur kuch bacteria."
+    },
+    {
+     "id": "f39",
+     "item": "p005-i13",
+     "kind": "label",
+     "term": "Ethanol",
+     "fact": "Ethanol + CO₂: neeche ki shakh, yeast."
+    },
+    {
+     "id": "f40",
+     "item": "p005-i13",
+     "kind": "extra",
+     "term": "",
+     "fact": "Mote khokhle teer: kai kadam ek teer mein samete gaye hain."
+    },
+    {
+     "id": "f41",
+     "item": "p005-i9",
+     "kind": "book",
+     "term": "",
+     "fact": "Sawaal: ek glucose alcohol ya lactic acid mein ferment ho toh net ATPs kitne? Bane ATP gino aur glycolysis mein lage ATP ghatao: 4 − 2 = 2; fermentation ke kadam ATP nahi dete; dono mein net 2 ATP."
+    },
+    {
+     "id": "f42",
+     "item": "p005-i9",
+     "kind": "word",
+     "term": "net",
+     "fact": "Net: jitne bane unme se jitne lage, woh ghatakar jo bache."
+    },
+    {
+     "id": "f43",
+     "item": "p005-i9",
+     "kind": "extra",
+     "term": "",
+     "fact": "Carbon ka hisaab: 1 glucose (6 carbon) se 2 ethanol (4 carbon) + 2 CO₂ (2 carbon), ya 2 lactic acid (6 carbon)."
+    },
+    {
+     "id": "f44",
+     "item": "p005-i7",
+     "kind": "book",
+     "term": "",
+     "fact": "Lactic acid aur alcohol, dono fermentation mein zyada energy nahi nikalti: glucose ki energy ka seven per cent se kam (lagbhag sau mein saat hissa)."
+    },
+    {
+     "id": "f45",
+     "item": "p005-i7",
+     "kind": "book",
+     "term": "high energy bonds",
+     "fact": "Jo energy nikalti hai, woh bhi saari ATP ke high energy bonds mein nahi pakdi jaati; ek hissa garmi ban jaata hai."
+    },
+    {
+     "id": "f46",
+     "item": "p005-i7",
+     "kind": "word",
+     "term": "high energy bonds",
+     "fact": "Exam ka naam; asal mein ATP jab paani ke saath reaction karke ADP aur phosphate banta hai, tab kaam ki achhi energy milti hai."
+    },
+    {
+     "id": "f47",
+     "item": "p005-i7",
+     "kind": "extra",
+     "term": "",
+     "fact": "Glucose ki zyadatar energy ethanol ya lactic acid mein band rehti hai (ethanol jalta hai); muscle ka lactic acid khoon se liver jaata hai, jahan usse phir glucose banta hai."
+    },
+    {
+     "id": "f48",
+     "item": "p005-i8",
+     "kind": "book",
+     "term": "",
+     "fact": "Dono prakriyaen khatarnaak (hazardous) hain: ya acid banta hai ya alcohol."
+    },
+    {
+     "id": "f49",
+     "item": "p005-i8",
+     "kind": "extra",
+     "term": "",
+     "fact": "Lactic acid se cell mein khatas badhti hai aur enzymes theek se kaam nahi karte; alcohol ek seema ke baad cell ke liye zehar hai."
+    },
+    {
+     "id": "f50",
+     "item": "p005-i10",
+     "kind": "book",
+     "term": "",
+     "fact": "Alcohol ki concentration lagbhag 13 per cent hone par yeast apne hi alcohol se mar jaati hai."
+    },
+    {
+     "id": "f51",
+     "item": "p005-i10",
+     "kind": "word",
+     "term": "concentration",
+     "fact": "Concentration: ghol mein kisi cheez ki matra; 13 per cent = sau hisson mein lagbhag 13 hissa."
+    },
+    {
+     "id": "f52",
+     "item": "p005-i11",
+     "kind": "book",
+     "term": "",
+     "fact": "Sawaal: kudrati fermentation se bane peya padarthon mein alcohol zyada se zyada kitna? Jawab: lagbhag 13 per cent."
+    },
+    {
+     "id": "f53",
+     "item": "p005-i12",
+     "kind": "book",
+     "term": "distillation",
+     "fact": "Sawaal: isse zyada alcohol wale peya kaise bante hain? Jawab: distillation se; alcohol lagbhag 78 °C par aur paani 100 °C par ubalta hai, bhaap thandi karke alcohol zyada."
+    },
+    {
+     "id": "f54",
+     "item": "p005-i12",
+     "kind": "base",
+     "term": "distillation",
+     "fact": "Distillation (class 9): ghol garam karke uski bhaap ko thanda karke alag karna."
+    },
+    {
+     "id": "f55",
+     "item": "p005-i28",
+     "kind": "book",
+     "term": "",
+     "fact": "Sawaal: kaunsi prakriya glucose ka poora oxidation karke usme band energy nikaalti hai aur cell ke metabolism ke liye kahin zyada ATP banati hai?"
+    },
+    {
+     "id": "f56",
+     "item": "p006-i1",
+     "kind": "book",
+     "term": "metabolism",
+     "fact": "Sawaal ka baaki hissa: cell ke metabolism ke liye zyada ATP molecules banana."
+    },
+    {
+     "id": "f57",
+     "item": "p006-i1",
+     "kind": "word",
+     "term": "metabolism",
+     "fact": "Metabolism: cell ke andar cheezon ke banne aur tootne ke saare kaam."
+    },
+    {
+     "id": "f58",
+     "item": "p006-i2",
+     "kind": "book",
+     "term": "mitochondria",
+     "fact": "Eukaryotes mein yeh kadam mitochondria ke andar hote hain, aur isme O₂ lagti hai."
+    },
+    {
+     "id": "f59",
+     "item": "p006-i2",
+     "kind": "book",
+     "term": "aerobic respiration",
+     "fact": "Aerobic respiration: oxygen ki maujoodgi mein organic padarthon ka poora (complete) oxidation, jisse CO₂, paani aur substrate ki bahut saari energy nikalti hai."
+    },
+    {
+     "id": "f60",
+     "item": "p006-i2",
+     "kind": "book",
+     "term": "higher organisms",
+     "fact": "Yeh respiration bade, oonche (higher) jeevon mein sabse aam hai; iske kadam agle hisse mein."
+    },
+    {
+     "id": "f61",
+     "item": "p006-i2",
+     "kind": "word",
+     "term": "eukaryotes",
+     "fact": "Eukaryotes: eu = sachcha, karyon = kendrak (nucleus); asli, membrane se ghire nucleus wali cells: paudhe, jaanwar, fungi, yeast."
+    },
+    {
+     "id": "f62",
+     "item": "p006-i2",
+     "kind": "word",
+     "term": "substrate",
+     "fact": "Substrate: jo cheez todi ja rahi hai; yahan glucose."
+    },
+    {
+     "id": "f63",
+     "item": "p006-i2",
+     "kind": "extra",
+     "term": "",
+     "fact": "Bacteria mein mitochondria nahi hote; oxygen se respiration karne wale bacteria mein yeh kaam cell ki membrane par hota hai."
+    },
+    {
+     "id": "f64",
+     "item": "p005-i6",
+     "kind": "extra",
+     "term": "",
+     "fact": "Fermentation ke saare kadam cytoplasm mein hote hain; mitochondria ki zaroorat nahi."
+    },
+    {
+     "id": "f65",
+     "item": "p005-i8",
+     "kind": "word",
+     "term": "hazardous",
+     "fact": "Hazardous: khatarnaak, nuksaan pahunchane wala."
+    },
+    {
+     "id": "f66",
+     "item": "p006-i2",
+     "kind": "word",
+     "term": "Aerobic respiration",
+     "fact": "Aerobic respiration: aero = hawa (oxygen); oxygen ke saath hone wala respiration."
+    },
+    {
+     "id": "f67",
+     "item": "p006-i2",
+     "kind": "word",
+     "term": "O₂, CO₂, water",
+     "fact": "O₂: oxygen gas jo aerobic respiration mein lagti hai; CO₂ aur water (paani): jo isme bante hain."
+    },
+    {
+     "id": "f68",
+     "item": "p005-i8",
+     "kind": "base",
+     "term": "pH aur acidity",
+     "fact": "pH aur acidity (class 10): acid badhne par khatas (acidity) badhti hai aur pH girta hai; enzymes ek khaas pH par hi theek kaam karte hain."
+    },
+    {
+     "id": "f69",
+     "item": "p005-i13",
+     "kind": "base",
+     "term": "arrow direction",
+     "fact": "Figure ke arrow (teer) ki direction batati hai ki kaun si cheez kis mein badalti hai; pathways yaani raaste."
+    },
+    {
+     "id": "f70",
+     "item": "p006-i2",
+     "kind": "base",
+     "term": "mitochondria",
+     "fact": "Mitochondria (class 9): cell ka power house; eukaryotic cells mein hote hain."
+    }
+   ],
+   "points": [
+    {
+     "id": "12.3-k1",
+     "kind": "overview",
+     "teaches": [],
+     "recalls": [],
+     "says": [
+      "Pichhli film mein humne glycolysis dekha: cytoplasm mein ek glucose tootkar pyruvic acid ke do molecule banata hai.",
+      "Aapne dekha, is safar mein chaar ATP bane aur do kharch hue; haath aaye do ATP.",
+      "Saath mein do NAD⁺ ne hydrogen pakda, aur woh do NADH + H⁺ ban gaye.",
+      "Yaad rakhein: glycolysis tabhi aage badhta hai jab hydrogen pakadne ke liye khaali NAD⁺ maujood ho.",
+      "Aage hum dekhenge ki oxygen na ho, toh isi NAD⁺ par museebat aa jaati hai.",
+      "Ab socho: cell mein NAD⁺ ke molecule ginti ke hote hain, aur har glucose unme se do ko NADH bana deta hai.",
+      "Phir bhi yeast bina oxygen ke ghanton tak glucose todti rehti hai, jaise phoolte hue aate mein.",
+      "Toh bina oxygen ke yeast ka ginti ka NAD⁺ khatam kyun nahi hota?",
+      "Yeast ka NAD⁺ khatam kyun nahi hota, yeh samajhne ke liye ek rasoi ki misaal lete hain.",
+      "Socho ek rasoi, jisme thaaliyan ginti ki hain; har glucose pakane mein usme do saaf thaaliyan lagti hain.",
+      "Samjho, yahan rasoi glycolysis hai, saaf thaali NAD⁺ hai, aur thaali par lagi jhoothan hydrogen hai.",
+      "Jhoothan lagi thaali hi NADH + H⁺ hai, aur har glucose par rasoi ki kamaai hai do ATP.",
+      "Oxygen ho, toh jhoothi thaaliyan ek bade dhulai-ghar mein dhulne jaati hain. Woh dhulai-ghar kahan hai, yeh hum aage dekhenge.",
+      "Par oxygen na ho, toh yeh dhulai-ghar band rehta hai.",
+      "Tab saaf thaaliyan jaldi khatam ho jaani chahiye, aur rasoi ruk jaani chahiye. Par yeast ki rasoi rukti nahi.",
+      "Iska raaz glycolysis ke baad ke ek aakhri kaam mein hai; woh kaam pyruvic acid ke saath, bina oxygen ke hota hai.",
+      "Yaad karo, pichhli film mein pyruvic acid ke teen raaste the: lactic acid fermentation, alcoholic fermentation aur aerobic respiration.",
+      "Inme se pehle do bina oxygen ke chalte hain, aur aaj hum inhi do raaston ko kholenge."
+     ],
+     "roles": [
+      "known",
+      "known",
+      "known",
+      "known",
+      "link",
+      "plain",
+      "plain",
+      "ask",
+      "answer",
+      "picture",
+      "picture",
+      "picture",
+      "picture",
+      "plain",
+      "why",
+      "link",
+      "known",
+      "plain"
+     ],
+     "uses": [
+      "f1",
+      "f2",
+      "f3",
+      "f4",
+      "f5"
+     ],
+     "screen": "Pichhli film ka chhota drishya: cytoplasm mein glucose (6 moti) do pyruvic acid (3-3 moti) mein tootta; ATP ki ginti 4 bane, 2 kharch, haath mein 2; do NAD⁺ hydrogen lekar NADH + H⁺ bante; neeche 'Yaad rakhein: glycolysis ko khaali NAD⁺ chahiye'. Phir khameer se uthta aata aur sawaal 'bina oxygen ke NAD⁺ khatam kyun nahi hota?'. Phir rasoi: shelf par ginti ki saaf thaaliyan (NAD⁺), har glucose par do thaali jhoothi (NADH + H⁺), rasoi ki gullak mein 2 ATP; bagal mein bada dhulai-ghar jis par taala ('oxygen nahi'); aakhir mein pyruvic acid se teen raaste, do par 'bina oxygen'.",
+     "terms": [],
+     "outside_book": "Rasoi aur thaaliyon ki misaal, aur yeh baat ki cell mein NAD⁺ ke molecule ginti ke hote hain: teacher ka jod, paheli samjhane ke liye.",
+     "prepares": [],
+     "answer": "",
+     "watch_out": ""
+    },
+    {
+     "id": "12.3-k2",
+     "kind": "explain",
+     "teaches": [
+      "p005-i4"
+     ],
+     "recalls": [],
+     "says": [
+      "Pehle yeast ko pehchano: ise Hindi mein khameer kehte hain. Bread aur bhature ka aata isi se phoolta hai.",
+      "Yeast ek koshiki fungus hai; uski cell mein hamari tarah asli nucleus hota hai.",
+      "Gundhe aate ke andar oxygen bahut kam hoti hai, phir bhi yeast wahan glucose todti rehti hai.",
+      "Oxygen ke bina hone wale kaam ko anaerobic kehte hain. An yaani bina, aur aerobic yaani oxygen wala.",
+      "Toh dekho, anaerobic haalat mein yeast pyruvic acid ko do cheezon mein badal deti hai: CO₂ aur ethanol.",
+      "Aata isi CO₂ ke bulbulon se phoolta hai. Bread ke chhote chhed inhi bulbulon ke hain, aur ethanol sekte waqt udd jaata hai.",
+      "Ethanol wahi alcohol hai jo spirit lamp mein jalta hai, aur iske molecule mein do carbon hote hain.",
+      "Yeh badlaav ek jhatke mein nahi, reactions ki kadiyon mein hota hai. Pehle glycolysis ki kadi, phir pyruvic acid ke do kadam.",
+      "Yaad karo, har kadam ek enzyme chalata hai. Enzyme cell ka protein hai jo reaction tez karta hai, aur khud kharch nahi hota. Reaction tez karane ko catalyse karna kehte hain.",
+      "Ab dekho, pyruvic acid mein teen carbon hain. Pehle kadam mein ek carbon CO₂ bankar nikal jaata hai, aur bachta hai do carbon wala acetaldehyde.",
+      "Yeh kaam karta hai pyruvic acid decarboxylase. Naam todo: de yaani hatana, carboxyl ek group hai jisse CO₂ banta hai, aur ase yaani enzyme.",
+      "Ab doosra kadam dekho: acetaldehyde ko hydrogen milta hai, aur woh ethanol ban jaata hai.",
+      "Ab socho, yeh hydrogen aaya kahan se?",
+      "Yeh hydrogen aaya NADH + H⁺ se, yaani rasoi ki usi jhoothi thaali se. Is baat ko pakad kar rakho; paheli ka jawab isi mein chhupa hai.",
+      "Yeh doosra kaam karta hai alcohol dehydrogenase, aur yahan exam ki ek baareek baat hai.",
+      "Dehydrogenase ka matlab hai hydrogen hatane wala, kyunki de yaani hatana. Par yahan yeh enzyme hydrogen jod raha hai.",
+      "Aisa isliye, kyunki yeh enzyme dono disha mein kaam kar sakta hai, aur iska naam ulte kaam par pada: alcohol se hydrogen hatana.",
+      "Is poore kaam mein glucose poora nahi jalta. Ethanol mein abhi bhi kaafi energy bachi hai, tabhi toh woh lamp mein jalta hai.",
+      "Class 10 mein aapne padha tha ki hydrogen ka nikalna bhi oxidation hai. Poora oxidation tab hota, jab glucose ke saare carbon CO₂ aur saare hydrogen paani ban jaate.",
+      "Yahan woh kaam adhoora reh gaya, isliye ise glucose ka incomplete oxidation kehte hain.",
+      "Bina oxygen ke glucose ko aise adhoora todkar energy nikaalne ko fermentation kehte hain. Yeast wala raasta alcoholic fermentation hai.",
+      "Fermentation shabd latin ke fervere se bana hai, yaani ubalna. Ferment hote ras mein CO₂ ke bulbule aise uthte hain, jaise woh ubal raha ho.",
+      "Rasoi ki zubaan mein, ethanol is rasoi ka kooda hai, jisme abhi bhi khaana bacha hua hai."
+     ],
+     "roles": [
+      "known",
+      "known",
+      "plain",
+      "term",
+      "fact",
+      "plain",
+      "term",
+      "plain",
+      "known",
+      "plain",
+      "term",
+      "plain",
+      "ask",
+      "answer",
+      "term",
+      "fact",
+      "why",
+      "why",
+      "known",
+      "term",
+      "term",
+      "fact",
+      "picture"
+     ],
+     "uses": [
+      "f5",
+      "f6",
+      "f7",
+      "f8",
+      "f9",
+      "f10",
+      "f11",
+      "f12",
+      "f13",
+      "f14",
+      "f15",
+      "f16"
+     ],
+     "screen": "Khameer se phoolta aata aur kati hui bread ke andar ke chhed (bulbule); 'an + aerobic = bina oxygen'; yeast ki cell (asli nucleus ke saath) ke cytoplasm mein pyruvic acid (3 moti); pehla kadam: ek moti CO₂ bankar udta, 2 moti wala acetaldehyde bachta, enzyme par naam 'pyruvic acid decarboxylase' aur uske hisse de + carboxyl + ase; doosra kadam: jhoothi thaali (NADH + H⁺) se hydrogen acetaldehyde par, ethanol (2 moti) banta, enzyme 'alcohol dehydrogenase'; 'dehydrogenase = hydrogen hatana, yahan jodna' ke neeche dono taraf ka teer; jalta spirit lamp; 'poora oxidation: saare carbon CO₂, saare hydrogen paani' banaam 'incomplete: ethanol bacha'; 'fermentation' shabd ke neeche ubalte ras jaise bulbule (fervere = ubalna); rasoi ka kooday ka dabba jisme khaana bacha.",
+     "terms": [
+      {
+       "term": "anaerobic",
+       "meaning": "bina oxygen ke (an = bina, aerobic = oxygen wala)"
+      },
+      {
+       "term": "ethanol",
+       "meaning": "do carbon wala alcohol, jo spirit lamp mein jalta hai"
+      },
+      {
+       "term": "catalyse",
+       "meaning": "enzyme ka reaction ko tez karana"
+      },
+      {
+       "term": "pyruvic acid decarboxylase",
+       "meaning": "pyruvic acid se CO₂ nikaalne wala enzyme (de = hatana, carboxyl = CO₂ dene wala group, ase = enzyme)"
+      },
+      {
+       "term": "alcohol dehydrogenase",
+       "meaning": "naam hydrogen hatane se pada; yahan hydrogen jodkar ethanol banata hai"
+      },
+      {
+       "term": "incomplete oxidation",
+       "meaning": "glucose ka adhoora oxidation, jisme ethanol jaisi energy wali cheez bach jaati hai"
+      },
+      {
+       "term": "fermentation",
+       "meaning": "bina oxygen ke glucose ko adhoora todkar energy nikalna"
+      }
+     ],
+     "outside_book": "Acetaldehyde ka beech ka kadam, khameer aur bread ke chhed, 'fervere' ka arth, aur dehydrogenase ka naam ulte kaam se: kitab se aage, NCERT ki line saaf karne ke liye.",
+     "prepares": [],
+     "answer": "",
+     "watch_out": ""
+    },
+    {
+     "id": "12.3-k3",
+     "kind": "explain",
+     "teaches": [
+      "p005-i5"
+     ],
+     "recalls": [],
+     "says": [
+      "Ab doosra raasta dekho: ghar mein doodh se dahi jamta hai, aur dahi khatta hota hai.",
+      "Yeh khatas lactic acid ki hai, jo doodh mein Lactobacillus jaise kuch bacteria banate hain.",
+      "Yaani kuch bacteria pyruvic acid se lactic acid banate hain.",
+      "Ab apni muscles ko socho: tez daud mein unhe ek dum bahut saari energy chahiye.",
+      "Saans aur dhadkan tez ho jaati hain, phir bhi us pal jitni oxygen chahiye, utni muscles tak nahi pahunchti.",
+      "Aksar log sochte hain ki exercise mein muscles ki oxygen bilkul khatam ho jaati hai. Par aisa nahi hai: oxygen aati rehti hai, bas zaroorat se kam padti hai.",
+      "Toh oxygen kam pade, tab muscle energy kaise nikaale?",
+      "Oxygen kam pade, tab bhi muscle ruk nahi sakti, kyunki us pal use energy chahiye hi. Isliye woh glycolysis se jitna ho sake ATP nikaalti hai.",
+      "Jab cellular respiration ke liye oxygen kam pade, toh saara pyruvic acid oxygen wale raaste mein nahi ja paata. Uska ek hissa lactic acid ban jaata hai.",
+      "Muscle mein yeh kaam lactate dehydrogenase naam ka enzyme karta hai; lactate, lactic acid ka hi doosra naam hai.",
+      "Exam mein dono tarah ke naam milenge: pyruvate yaani pyruvic acid, aur lactate yaani lactic acid.",
+      "Aur alcohol dehydrogenase ki tarah, yeh enzyme bhi yahan hydrogen hatata nahi, jodta hai.",
+      "Dekho, pyruvic acid ko NADH + H⁺ se hydrogen milta hai, aur woh lactic acid ban jaata hai.",
+      "Class 10 mein aapne padha tha ki hydrogen lena reduction hai; isliye kehte hain ki pyruvic acid reduced hokar lactic acid banta hai.",
+      "Dhyan rahe, yahan reduced ka matlab kam hona nahi hai; reduced yaani hydrogen ke saath electron lena.",
+      "Ek aur farq yaad rakho: is raaste mein CO₂ nahi nikalta, aur pyruvic acid ke teeno carbon lactic acid mein hi rehte hain.",
+      "Hamare khoon ke laal kan, yaani RBC, mein mitochondria hote hi nahi. Isliye woh hamesha isi lactic acid wale raaste se ATP banate hain.",
+      "Rasoi ki zubaan mein yahan bhi wahi hua: jhoothan pyruvic acid par utri, aur lactic acid ban gaya kooda."
+     ],
+     "roles": [
+      "known",
+      "plain",
+      "fact",
+      "known",
+      "plain",
+      "galat",
+      "ask",
+      "why",
+      "fact",
+      "term",
+      "fact",
+      "fact",
+      "plain",
+      "term",
+      "fact",
+      "fact",
+      "fact",
+      "picture"
+     ],
+     "uses": [
+      "f17",
+      "f18",
+      "f19",
+      "f20",
+      "f21",
+      "f22",
+      "f23",
+      "f24"
+     ],
+     "screen": "Katori mein jamta dahi, paas se chhadon jaise Lactobacillus bacteria aur 'khatta = lactic acid'; tez daudta khiladi, saans aur dhadkan ki lehrein tez, khoon se muscle tak oxygen ke kam moti; 'oxygen khatam?' par kaata nishaan, 'oxygen kam' sahi; muscle cell ke cytoplasm mein pyruvic acid ka ek hissa oxygen wale raaste ki taraf, baaki lactic acid ki taraf; enzyme 'lactate dehydrogenase', NADH + H⁺ se hydrogen pyruvic acid par; chhoti patti 'pyruvate = pyruvic acid, lactate = lactic acid'; 'reduced = hydrogen ke saath electron lena, kam hona nahi'; teeno carbon lactic acid mein, CO₂ ka khaana khaali; khoon ke laal kan bina mitochondria ke; rasoi ke kooday mein lactic acid.",
+     "terms": [
+      {
+       "term": "lactate dehydrogenase",
+       "meaning": "pyruvic acid ko hydrogen dekar lactic acid banane wala enzyme; lactate = lactic acid"
+      },
+      {
+       "term": "reduced",
+       "meaning": "hydrogen ke saath electron lena; kam hona nahi"
+      }
+     ],
+     "outside_book": "Dahi aur Lactobacillus, exercise mein oxygen ka khatam nahi balki kam padna, aur RBC mein mitochondria na hona: kitab se aage, line saaf karne ke liye.",
+     "prepares": [],
+     "answer": "",
+     "watch_out": ""
+    },
+    {
+     "id": "12.3-k4",
+     "kind": "explain",
+     "teaches": [
+      "p005-i6"
+     ],
+     "recalls": [],
+     "says": [
+      "Ab dono raaston ko saath rakh kar dekho: yeast mein ethanol bana, aur muscles aur bacteria mein lactic acid.",
+      "Kya aapne dekha, dono raaston mein ek baat bilkul same thi?",
+      "Haan, dono raaston mein aakhri kadam ka hydrogen NADH + H⁺ se aaya.",
+      "Jo doosre ko hydrogen ke saath electron dekar use reduce kare, use reducing agent kehte hain. Toh yahan reducing agent NADH + H⁺ hai.",
+      "Socho, hydrogen dete hi NADH + H⁺ phir se NAD⁺ ban jaata hai, yaani thaali phir se saaf.",
+      "Glycolysis mein NAD⁺ ne hydrogen liya tha; ab use dekar woh pehle roop mein laut aaya. Hydrogen dena oxidation hai, isliye ise reoxidised hona kehte hain: re yaani phir se.",
+      "Yeh dono raaston mein hota hai: alcohol wale mein bhi aur lactic acid wale mein bhi.",
+      "Ek baareek baat: muscle mein hydrogen seedhe pyruvic acid leta hai, par yeast mein pehle CO₂ nikalta hai, aur hydrogen acetaldehyde leta hai.",
+      "Rasoi ki zubaan mein: dhulai-ghar band tha, toh jhoothan kooday par utaar di gayi, aur thaali phir kaam ki ho gayi.",
+      "Saaf thaali milti rahi, isliye glycolysis chalta raha, aur har glucose par do ATP milte rahe.",
+      "Aksar hum sochte hain ki pyruvic acid ko ethanol ya lactic acid banane wala kadam bhi ATP deta hai. Par aisa nahi hai: us kadam mein ek bhi ATP nahi banta.",
+      "Uska asli kaam hai NAD⁺ ko wapas lana, taaki glycolysis na ruke.",
+      "Hisaab dekho: glycolysis mein do NADH + H⁺ bane, aur fermentation ne dono ko wapas NAD⁺ bana diya. Ant mein ek bhi NADH nahi bachta.",
+      "Aur yeh saara kaam cytoplasm mein hi hota hai; ise mitochondria ki zaroorat nahi padti."
+     ],
+     "roles": [
+      "known",
+      "ask",
+      "answer",
+      "term",
+      "plain",
+      "term",
+      "fact",
+      "fact",
+      "picture",
+      "why",
+      "galat",
+      "why",
+      "fact",
+      "fact"
+     ],
+     "uses": [
+      "f25",
+      "f26",
+      "f27",
+      "f28",
+      "f12",
+      "f3",
+      "f64"
+     ],
+     "screen": "Dono raaste aamne-saamne: yeast (pyruvic acid se CO₂ aur acetaldehyde, phir ethanol) aur muscle ya bacteria (pyruvic acid se lactic acid); dono mein NADH + H⁺ se hydrogen ka teer aakhri molecule par, 'reducing agent = NADH + H⁺'; NADH + H⁺ phir NAD⁺ ('re = phir se', reoxidised); rasoi mein jhoothi thaali kooday par khurachi jaati, saaf thaali wapas rasoi ki shelf par; 'aakhri kadam: 0 ATP' aur 'kaam: NAD⁺ wapas'; ginti 2 NAD⁺ se 2 NADH + H⁺, phir 2 NAD⁺; poora drishya cytoplasm ke andar, mitochondria ek taraf alag.",
+     "terms": [
+      {
+       "term": "reducing agent",
+       "meaning": "jo doosre ko hydrogen ke saath electron dekar reduce kare; yahan NADH + H⁺"
+      },
+      {
+       "term": "reoxidised",
+       "meaning": "phir se oxidise hona: NADH + H⁺ hydrogen dekar phir NAD⁺"
+      }
+     ],
+     "outside_book": "Yeast mein hydrogen acetaldehyde leta hai aur muscle mein pyruvic acid; aakhri kadam mein ATP nahi banta; sab cytoplasm mein: teacher ka jod.",
+     "prepares": [],
+     "answer": "",
+     "watch_out": ""
+    },
+    {
+     "id": "12.3-k5",
+     "kind": "checkpoint",
+     "teaches": [],
+     "recalls": [],
+     "says": [
+      "Ab ek clue pakdo: yeast mein thaali saaf karne ka kaam alcohol dehydrogenase karta hai, jab woh ethanol banata hai.",
+      "Ruko, pehle khud socho: oxygen na ho, aur yeast ka alcohol dehydrogenase kaam karna band kar de, toh kya glycolysis chalti rahegi?",
+      "Aapne socha hoga ki glycolysis ruk jaayegi, aur yahi sahi hai.",
+      "Ethanol nahi banega, toh NADH + H⁺ apna hydrogen kisi ko de hi nahi paayega.",
+      "NAD⁺ wapas nahi banega, saaf thaaliyan khatam ho jaayengi, aur rasoi, yaani glycolysis, ruk jaayegi.",
+      "Glycolysis ruki, toh woh do ATP bhi band, aur bina oxygen ke yeast ki energy ka mukhya raasta hi band ho gaya.",
+      "Isliye ethanol banana yeast ke liye bekaar kaam nahi hai, chahe usse seedha ek bhi ATP na mile."
+     ],
+     "roles": [
+      "plain",
+      "ask",
+      "answer",
+      "why",
+      "why",
+      "fact",
+      "plain"
+     ],
+     "uses": [
+      "f28",
+      "f14",
+      "f25",
+      "f3"
+     ],
+     "screen": "Sawaal screen par, '?' aur ek chhoti ghadi (3 second ka thehraav); yeast ki cell mein alcohol dehydrogenase par kaata nishaan; acetaldehyde ke paas NADH + H⁺ ki jhoothi thaaliyan jama hoti; shelf par saaf thaaliyan (NAD⁺) ek-ek karke khatam; glycolysis ki rasoi ka chulha bujhta, ATP ki gullak khaali; aakhir mein 'ethanol = thaali saaf karne ka kaam'.",
+     "terms": [],
+     "outside_book": "Socho-sawaal: enzyme band hone par kya hoga, teacher ka banaya hua.",
+     "prepares": [],
+     "answer": "Glycolysis ruk jaayegi: ethanol na bane toh NADH + H⁺ ka hydrogen kahin nahi jaata, NAD⁺ wapas nahi banta, aur khaali NAD⁺ ke bina glycolysis aur uske 2 ATP band ho jaate hain. Isliye ATP na dene wala aakhri kadam bhi yeast ke liye zaroori hai.",
+     "watch_out": "Galat soch: ethanol banne se koi ATP nahi milta, toh uske ruk jaane se koi farak nahi padega. Asal mein wahi kadam NAD⁺ wapas lata hai; uske bina glycolysis hi ruk jaata hai."
+    },
+    {
+     "id": "12.3-k6",
+     "kind": "figure",
+     "teaches": [
+      "p005-i13"
+     ],
+     "recalls": [],
+     "says": [
+      "Chalo, is figure mein ek-ek hissa par chalte hue samajhte hain. Is figure ka naam hai: anaerobic respiration ke major pathways, yaani mukhya raaste.",
+      "Anaerobic respiration yaani bina oxygen ke glucose se energy nikalna; yahan iske do raaste hain, alcohol wala aur lactic acid wala.",
+      "Sabse upar Glucose hai; yahin se kahani shuru hoti hai.",
+      "Yaad rakho, har teer ki disha batati hai ki kaun si cheez kis mein badalti hai.",
+      "Glucose se neeche ek mota, khokhla teer aata hai. Aise teer ka matlab hai ki kai kadam ek hi teer mein samet diye gaye hain.",
+      "Pehla padaav hai Glyceraldehyde 3-Phosphate: teen carbon wali sugar, jiske teesre carbon par phosphate juda hai.",
+      "Pichhli film ka PGAL, yaani 3-phosphoglyceraldehyde, yahi molecule hai; ek hi cheez ke do naam.",
+      "Iske aage wale hisse mein ek mudi teer hai: NAD⁺ andar aata hai, aur NADH + H⁺ bankar nikalta hai.",
+      "Rasoi ki zubaan mein, yahi woh jagah hai jahan saaf thaali jhoothi hoti hai.",
+      "Phir aata hai 3-Phosphoglyceric acid, chhote mein 3-PGA.",
+      "Yeh wahi 3-PGA hai jo aapne photosynthesis ke Calvin cycle mein dekha tha. Wahan woh sugar banne ka padaav tha, yahan sugar tootne ka.",
+      "Uske neeche Phosphoenol Pyruvic acid hai, yaani PEP: pyruvic acid ka woh roop, jisme abhi ek phosphate laga hai.",
+      "PEP se ek teer tirchha upar Pyruvic acid tak jaata hai. Is kadam mein PEP ka phosphate ADP par chala jaata hai, aur ATP banta hai.",
+      "Is figure mein ATP nahi dikhaya gaya, par yaad rakho, glycolysis ke inhi kadmon mein chaar ATP bante hain.",
+      "Ab Pyruvic acid par kya hota hai? Pyruvic acid par raasta do shakhon mein bant jaata hai.",
+      "Upar ki shakh Lactic acid tak jaati hai; yeh muscles aur kuch bacteria ka raasta hai.",
+      "Dekho, is shakh ke saath bhi ek mudi teer hai: NADH + H⁺ andar jaata hai, aur NAD⁺ bahar aata hai.",
+      "Neeche ki shakh Ethanol aur CO₂ tak jaati hai; yeh yeast ka raasta hai.",
+      "Iske saath bhi wahi mudi teer hai: NADH + H⁺ jaata hai, aur NAD⁺ lautta hai.",
+      "Ab poora figure ek nazar mein dekho. Upar NAD⁺ hydrogen lekar NADH + H⁺ banta hai, aur neeche dono shakhon mein phir NAD⁺ ban jaata hai. Isi chakkar se glycolysis bina oxygen ke bhi chalta rehta hai."
+     ],
+     "roles": [
+      "link",
+      "plain",
+      "fact",
+      "known",
+      "plain",
+      "fact",
+      "fact",
+      "fact",
+      "picture",
+      "fact",
+      "link",
+      "fact",
+      "fact",
+      "known",
+      "fact",
+      "fact",
+      "fact",
+      "fact",
+      "fact",
+      "why"
+     ],
+     "uses": [
+      "f1",
+      "f29",
+      "f30",
+      "f31",
+      "f32",
+      "f33",
+      "f34",
+      "f35",
+      "f36",
+      "f37",
+      "f38",
+      "f39",
+      "f40",
+      "f69"
+     ],
+     "screen": "BIE ka apna figure, har hissa tabhi jab line uska naam le: upar naam 'anaerobic respiration ke major pathways (mukhya raaste)'; Glucose; teeron ki disha ka chhota nishaan; neeche mota khokhla teer aur chhoti patti 'kai kadam ek teer mein'; Glyceraldehyde 3-Phosphate (saath mein '= PGAL'); mudi teer NAD⁺ se NADH + H⁺ (kone mein jhoothi hoti thaali); 3-Phosphoglyceric acid (3-PGA, kone mein Calvin cycle ka chhota chakkar); Phosphoenol Pyruvic acid (PEP) aur tirchha teer Pyruvic acid tak, BIE ka chhota jod: phosphate ADP par jaakar ATP; Pyruvic acid par do shakhein: upar Lactic acid (mudi teer NADH + H⁺ se NAD⁺), neeche Ethanol + CO₂ (mudi teer NADH + H⁺ se NAD⁺); aakhir mein NAD⁺ ka poora chakkar chamakta hai.",
+     "terms": [
+      {
+       "term": "major pathways",
+       "meaning": "mukhya raaste"
+      }
+     ],
+     "outside_book": "PGAL aur Glyceraldehyde 3-Phosphate ek hi molecule; 3-PGA ka Calvin cycle se jod; PEP ke kadam mein ATP: figure ko saaf karne ke liye teacher ka jod.",
+     "prepares": [],
+     "answer": "",
+     "watch_out": ""
+    },
+    {
+     "id": "12.3-k7",
+     "kind": "example",
+     "teaches": [
+      "p005-i9"
+     ],
+     "recalls": [],
+     "says": [
+      "Ab exam ka ek sawaal: ek glucose alcohol ya lactic acid tak ferment ho, toh net kitne ATPs bante hain?",
+      "Net kitne ATPs bante hain, yeh jaanne ke liye chalo, ek glucose ko shuru se ant tak ginte hain.",
+      "Net yaani jitne bane, unme se jitne lage, woh ghatakar jo bache.",
+      "Yaad karo, glucose mein chhe carbon hain, aur glycolysis use teen-teen carbon ke do pyruvic acid mein tod deta hai.",
+      "Ab ATP gino: shuruaat mein do ATP kharch hote hain, aur aage ke kadmon mein chaar ATP bante hain.",
+      "Toh glycolysis se chaar mein se do ghatakar, do ATP haath aate hain.",
+      "Ab fermentation ke aakhri kadam dekho. Yeast mein do pyruvic acid se do CO₂ aur do ethanol bante hain; muscle mein do lactic acid.",
+      "In kadmon mein ek bhi naya ATP nahi banta.",
+      "Isliye ek glucose ke fermentation se, chahe alcohol bane ya lactic acid, net do hi ATP milte hain.",
+      "Ab carbon ka hisaab dekho: do ethanol ke chaar carbon aur do CO₂ ke do, kul chhe; ya do lactic acid ke chhe carbon.",
+      "Aur NAD⁺ ka hisaab: glycolysis mein do gaye, fermentation mein do laute, bilkul barabar.",
+      "Rasoi ki zubaan mein: kamaai sirf rasoi ki hai, do ATP; kooda phenkne se koi kamaai nahi hoti."
+     ],
+     "roles": [
+      "ask",
+      "answer",
+      "plain",
+      "plain",
+      "fact",
+      "fact",
+      "plain",
+      "fact",
+      "fact",
+      "plain",
+      "plain",
+      "picture"
+     ],
+     "uses": [
+      "f41",
+      "f42",
+      "f43",
+      "f28"
+     ],
+     "screen": "Ek glucose (6 moti) ka safar ek kataar mein: glycolysis ki shuruaat mein −2 ATP, aage +4 ATP, jod 'net = 2'; do pyruvic acid (3+3 moti); do shakhein: yeast mein 2 CO₂ (2 moti) aur 2 ethanol (2+2 moti), muscle mein 2 lactic acid (3+3 moti), dono par 'naye ATP: 0'; neeche bada jawab 'net 2 ATP'; carbon ki ginti 6 = 6; NAD⁺ ka hisaab '2 gaye, 2 laute'; rasoi ki gullak mein 2 ATP, kooday ke dabbe par 0.",
+     "terms": [],
+     "outside_book": "Carbon aur NAD⁺ ki ginti: teacher ka jod, hisaab pakka karne ke liye.",
+     "prepares": [],
+     "answer": "",
+     "watch_out": ""
+    },
+    {
+     "id": "12.3-k8",
+     "kind": "explain",
+     "teaches": [
+      "p005-i7"
+     ],
+     "recalls": [],
+     "says": [
+      "Ab socho, glucose mein jitni energy band hai, usme se fermentation kitni nikaal paata hai?",
+      "Glucose ki energy mein se fermentation bahut thodi nikaal paata hai, sau mein se lagbhag saat hissa hi.",
+      "Yeh baat dono fermentation par lagti hai, lactic acid wale par bhi aur alcohol wale par bhi. Exam ki bhasha mein: glucose ki energy ka seven per cent se bhi kam.",
+      "Toh baaki energy gayi kahan?",
+      "Baaki energy kahin nahi gayi; glucose poora toota hi nahi, isliye zyadatar energy ethanol ya lactic acid mein band reh gayi.",
+      "Yaad karo, ethanol jalta hai; yahi saboot hai ki usme abhi bhi energy bachi hai.",
+      "Aur jo thodi energy nikalti hai, woh bhi saari ATP mein nahi pakdi jaati; uska ek hissa garmi bankar nikal jaata hai.",
+      "Exam mein kehte hain ki yeh energy ATP ke high energy bonds mein pakdi jaati hai.",
+      "Matlab yeh: ATP paani ke saath reaction karke ADP aur phosphate banta hai. Isi reaction mein cell ko kaam ki achhi energy milti hai.",
+      "Rasoi ki zubaan mein: khaane ka bada hissa kooday mein chala gaya, aur pakaate waqt kuch garmi chulhe se bhi nikal gayi.",
+      "Isiliye body muscle ka lactic acid phenkti nahi: khoon use liver tak le jaata hai, jahan usse phir glucose banta hai."
+     ],
+     "roles": [
+      "ask",
+      "answer",
+      "fact",
+      "ask",
+      "why",
+      "known",
+      "fact",
+      "term",
+      "plain",
+      "picture",
+      "fact"
+     ],
+     "uses": [
+      "f44",
+      "f45",
+      "f46",
+      "f47"
+     ],
+     "screen": "Glucose ki energy ek lambi bhari patti jaisi; usme se fermentation se nikla chhota tukda (lagbhag 7 %), us tukde ka ek hissa ATP mein aur baaki garmi ki lehrein; bacha bada hissa ethanol aur lactic acid ke molecule mein chamakta; jalta spirit lamp; ATP + paani se ADP + phosphate aur kaam ki energy ka teer; rasoi ka kooda jisme khaana bacha aur chulhe se uthti garmi; muscle se khoon mein lactic acid liver tak, liver mein phir glucose.",
+     "terms": [
+      {
+       "term": "high energy bonds",
+       "meaning": "exam ka naam: ATP ke ADP aur phosphate banne par kaam ki achhi energy milti hai"
+      }
+     ],
+     "outside_book": "'Lagbhag saat hissa' (dono fermentation ke liye anumaan), garmi bankar energy ka jaana, ethanol ka jalna aur liver mein lactic acid se phir glucose: kitab se aage, line saaf karne ke liye.",
+     "prepares": [],
+     "answer": "",
+     "watch_out": ""
+    },
+    {
+     "id": "12.3-k9",
+     "kind": "explain",
+     "teaches": [
+      "p005-i8",
+      "p005-i10",
+      "p005-i11",
+      "p005-i12"
+     ],
+     "recalls": [],
+     "says": [
+      "Kam energy ke alawa fermentation mein ek aur museebat hai.",
+      "Yeh hazardous, yaani khatarnaak, hai: isme ya toh acid banta hai, ya alcohol.",
+      "Class 10 mein aapne pH padha tha: acid badhe toh acidity, yaani khatas, badhti hai, aur pH girta hai.",
+      "Lactic acid jama ho, toh cell mein khatas badhti hai, aur enzymes theek se kaam nahi kar paate.",
+      "Aur yeh bhi jaan lo, alcohol ek seema ke baad cell ke liye zehar ban jaata hai.",
+      "Socho, kooda rasoi mein hi jama hota jaaye, toh ek din rasoi chalana mushkil ho jaata hai.",
+      "Yeast ke saath yahi hota hai. Ghol mein alcohol ki concentration lagbhag 13 per cent hote hi, yeast apne hi alcohol se mar jaati hai.",
+      "Concentration yaani ghol mein kisi cheez ki matra; 13 per cent yaani sau hisson mein lagbhag terah hissa alcohol.",
+      "Toh socho, sirf kudrati fermentation se bane peya padarthon mein alcohol zyada se zyada kitna ho sakta hai?",
+      "Kudrati fermentation se bane peya padarthon mein alcohol lagbhag 13 per cent se zyada nahi ho sakta, kyunki usse pehle hi yeast mar jaati hai.",
+      "Phir isse zyada alcohol wale peya padarth bante kaise hain?",
+      "Zyada alcohol wale peya padarth distillation se bante hain, jo aapne class 9 mein padha tha. Isme ghol ko garam karke uski bhaap ko thanda karke alag kiya jaata hai.",
+      "Alcohol lagbhag 78 degree Celsius par ubalta hai, aur paani 100 par.",
+      "Isliye garam karne par alcohol ki bhaap zyada uthti hai, aur us bhaap ko thanda karke jama kiya jaaye, toh usme alcohol kahin zyada hota hai."
+     ],
+     "roles": [
+      "plain",
+      "term",
+      "known",
+      "why",
+      "why",
+      "picture",
+      "fact",
+      "term",
+      "ask",
+      "answer",
+      "ask",
+      "answer",
+      "fact",
+      "why"
+     ],
+     "uses": [
+      "f48",
+      "f49",
+      "f50",
+      "f51",
+      "f52",
+      "f53",
+      "f54",
+      "f65",
+      "f68"
+     ],
+     "screen": "Do chetaavni ke nishaan: acid (cell ke andar khatas badhti, pH girta) aur alcohol (zehar); rasoi mein kooday ka dher badhta; fermentation ka bartan jisme alcohol ka meter 13 % tak chadhta aur yeast cells murjhaati; '13 % = sau mein 13 hissa'; sawaal 'kudrati peya mein alcohol kitna?' aur jawab 'lagbhag 13 % tak'; phir distillation ka saada set: garam bartan, 78 °C par alcohol ki bhaap, 100 °C paani, thandi nali mein bhaap se zyada alcohol wala dravya.",
+     "terms": [
+      {
+       "term": "hazardous",
+       "meaning": "khatarnaak, nuksaan pahunchane wala"
+      },
+      {
+       "term": "concentration",
+       "meaning": "ghol mein kisi cheez ki matra; 13 per cent = sau mein 13 hissa"
+      }
+     ],
+     "outside_book": "Khatas se enzymes ka bigadna, aur distillation mein alcohol ka 78 degree Celsius par ubalna: kitab ke sawaalon ka jawab dene ke liye teacher ka jod.",
+     "prepares": [],
+     "answer": "",
+     "watch_out": ""
+    },
+    {
+     "id": "12.3-k10",
+     "kind": "explain",
+     "teaches": [
+      "p005-i28",
+      "p006-i1",
+      "p006-i2"
+     ],
+     "recalls": [],
+     "says": [
+      "Ab tak ki kahani: bina oxygen ke glucose adhoora toota, aur sirf do ATP mile. Zyadatar energy ethanol ya lactic acid mein band reh gayi.",
+      "Toh woh kaun sa tareeka hai jisse jeev glucose ka poora oxidation karke usme band energy nikaal lein, aur kahin zyada ATP bana lein?",
+      "Glucose ka poora oxidation karke zyada ATP banane wala yeh tareeka aerobic respiration hai, yaani oxygen wala respiration.",
+      "Zyada ATP isliye chahiye, kyunki cell ka metabolism lagataar energy maangta hai. Metabolism yaani cell ke andar cheezon ke banne aur tootne ke saare kaam.",
+      "Rasoi ki zubaan mein, yahi woh bada dhulai-ghar hai, jahan jhoothi thaaliyan oxygen ke saath dhulti hain. Aur dhulai se hi khoob kamaai hoti hai.",
+      "Yaad karo, class 9 mein aapne mitochondria ko cell ka power house padha tha.",
+      "Eukaryotes mein yeh kaam mitochondria ke andar hota hai, aur isme O₂ lagti hai.",
+      "Eukaryotes woh jeev hain jinki cell mein asli, membrane se ghira nucleus hota hai. Eu yaani sachcha, aur karyon yaani nucleus; paudhe, jaanwar aur yeast, sab eukaryotes hain.",
+      "Bacteria mein mitochondria hote hi nahi. Jo bacteria oxygen se respiration karte hain, unme yeh kaam cell ki membrane par hota hai.",
+      "Aerobic respiration mein, oxygen ki maujoodgi mein, glucose jaise organic padarth poore oxidise hote hain.",
+      "Teen naam yaad rakho, O₂, CO₂, water: O₂ lagti hai, aur CO₂ aur water, yaani paani, nikalte hain. Saath mein bahut saari energy nikalti hai.",
+      "Jo cheez todi ja rahi hai, use substrate kehte hain. Yahan substrate glucose hai, aur uski energy ka bada hissa bahar aata hai.",
+      "Bade, oonche jeevon mein, jaise paudhon aur hum jaanwaron mein, respiration ka yahi tareeka sabse aam hai.",
+      "Is raaste ke kadam kis kram mein chalte hain, yeh hum agle hisse mein dekhenge."
+     ],
+     "roles": [
+      "known",
+      "ask",
+      "answer",
+      "why",
+      "picture",
+      "known",
+      "fact",
+      "term",
+      "fact",
+      "term",
+      "term",
+      "term",
+      "fact",
+      "link"
+     ],
+     "uses": [
+      "f41",
+      "f44",
+      "f55",
+      "f56",
+      "f57",
+      "f58",
+      "f59",
+      "f60",
+      "f61",
+      "f62",
+      "f63",
+      "f66",
+      "f67",
+      "f70"
+     ],
+     "screen": "Kahani ki ek patti: glucose adhoora, 2 ATP, energy ethanol aur lactic acid mein; sawaal 'poora oxidation, zyada ATP kaise?'; jawab 'aerobic respiration = oxygen wala'; cell ke kaamon ki chhoti tasveerein (metabolism: banna aur tootna); rasoi ka bada dhulai-ghar khulta, jhoothi thaaliyan oxygen ke saath dhulti, gullak bharti; paudhe ki cell mein mitochondria ('power house') aur andar jaati O₂; 'eu = sachcha, karyon = nucleus' ke saath paudha, jaanwar, yeast; bacteria ki cell bina mitochondria, membrane par chamak; teen naam O₂ (andar), CO₂ aur water (bahar); glucose (substrate) se energy ka mota teer; paudha aur jaanwar par 'sabse aam'.",
+     "terms": [
+      {
+       "term": "aerobic respiration",
+       "meaning": "oxygen ki maujoodgi mein glucose jaise padarth ka poora oxidation, jisse CO₂, paani aur bahut energy nikalti hai"
+      },
+      {
+       "term": "metabolism",
+       "meaning": "cell ke andar cheezon ke banne aur tootne ke saare kaam"
+      },
+      {
+       "term": "eukaryotes",
+       "meaning": "asli, membrane se ghire nucleus wali cells ke jeev (eu = sachcha, karyon = nucleus)"
+      },
+      {
+       "term": "O₂, CO₂, water",
+       "meaning": "O₂ lagti hai; CO₂ aur water (paani) bante hain"
+      },
+      {
+       "term": "substrate",
+       "meaning": "jo cheez todi ja rahi hai; yahan glucose"
+      }
+     ],
+     "outside_book": "Bacteria mein mitochondria nahi aur unme yeh kaam cell ki membrane par; eu aur karyon ka arth: teacher ka jod, taaki 'sirf mitochondria' ki galat soch na bane.",
+     "prepares": [
+      "p013-i6",
+      "p013-i12"
+     ],
+     "answer": "",
+     "watch_out": ""
+    },
+    {
+     "id": "12.3-k11",
+     "kind": "retell",
+     "teaches": [],
+     "recalls": [],
+     "says": [
+      "Chalo, ab poora fermentation ek baar shuru se ant tak dohra lete hain.",
+      "Cytoplasm mein glycolysis glucose ko do pyruvic acid mein todta hai. Do ATP haath aate hain, aur do NAD⁺ hydrogen lekar NADH + H⁺ ban jaate hain.",
+      "Oxygen na ho, toh yeast mein pyruvic acid decarboxylase CO₂ nikaalta hai, aur alcohol dehydrogenase ethanol banata hai.",
+      "Kuch bacteria aur oxygen ki kami jheelti muscles mein lactate dehydrogenase pyruvic acid ko lactic acid bana deta hai.",
+      "Aur yaad rakho, dono raaston mein NADH + H⁺ apna hydrogen dekar wapas NAD⁺ ban jaata hai, aur glycolysis chalta rehta hai.",
+      "Ab wahi shuruaati paheli: oxygen nahi, phir bhi yeast ke ginti ke NAD⁺ kabhi khatam kyun nahi hote?",
+      "Yeast ke NAD⁺ isliye khatam nahi hote, kyunki fermentation har NADH + H⁺ ka hydrogen utaar deta hai. Muscle mein yeh hydrogen pyruvic acid leta hai, yeast mein acetaldehyde, aur NAD⁺ phir ban jaata hai.",
+      "Rasoi chalti rehti hai, par kamaai bas do ATP ki, aur kooda, yaani alcohol ya acid, jama hota jaata hai.",
+      "Par mitochondria mein, oxygen ke saath, pyruvic acid ka kya hota hai aur itne ATP kaise bante hain, yeh aage hum dekhenge."
+     ],
+     "roles": [
+      "plain",
+      "plain",
+      "plain",
+      "plain",
+      "plain",
+      "ask",
+      "answer",
+      "picture",
+      "link"
+     ],
+     "uses": [
+      "f1",
+      "f11",
+      "f17",
+      "f19",
+      "f25",
+      "f3",
+      "f28",
+      "f41",
+      "f48"
+     ],
+     "screen": "Poora fermentation ek patti par chalta: cytoplasm mein glucose se 2 pyruvic acid (2 ATP, 2 NAD⁺ se 2 NADH + H⁺); do shakhein: yeast (CO₂ aur ethanol, dono enzymon ke naam) aur bacteria ya muscle (lactic acid, lactate dehydrogenase); dono shakhon se NAD⁺ ka teer wapas upar glycolysis tak, chakkar poora; shuruaat ka sawaal phir screen par aur jawab 'NAD⁺ phir banta hai'; rasoi chalti, gullak mein 2 ATP, kooday ka dher; aakhir mein mitochondria ka band darwaza, us par oxygen ka nishaan aur '?', sawaal khula.",
+     "terms": [],
+     "outside_book": "",
+     "prepares": [
+      "p013-i6",
+      "p013-i12"
+     ],
+     "answer": "",
+     "watch_out": ""
+    }
+   ],
+   "bridge": "Oxygen ke saath mitochondria mein pyruvic acid ka kya hota hai, yeh aage hum dekhenge."
+  }
+ ]
+}
