@@ -7288,4 +7288,9 @@ Research record (register form, in proportion).
   its formats; the turn log now keeps what they search for (#514), to aim a format card at it.
 - **The game's eye (#502, #508):** the first play's findings are kept apart from the review (`eye-first.json`), to be
   set beside the review's fixes on the next real game.
+- **A flaw in the writer tests, found by Navin (19 December):** a script job hands the writer the earlier run's whole
+  script, so a rewritten heading's passed version is in the folder; n3 and n4 read it (shared lines). Comparisons of a
+  rewrite against the passed heading are not first-draft comparisons. The clean test is a chapter with no script
+  (Chapter 12, both writers, blind); a test mode that withholds the heading's earlier version is to be built before any
+  further rewrite test.
 

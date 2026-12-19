@@ -81,6 +81,21 @@ chapter end to end, for the real baseline. Books and courses work only where a s
   production writer stays the taught chat until his verdict. The turn log: the new writer's context grows from 33
   thousand to about 550 thousand tokens on a big heading (script.json read about 20 times, BIE's script code 4-6
   times to learn the format, about 33 small edits from its self-check), the next thing to make cheaper.
+- **The four outside reviews of 11.4 and 11.8, and what they cannot prove (19 December).** ChatGPT and Gemini, each
+  given the blind pages with the same message, chose X, the new-session writer, on both headings (each "by a small
+  margin"); Y, Navin's passed fx13, was called easier for a weak first reader. Their science findings, checked one by
+  one: real slips in the new writer's 11.4 (green light "mostly reflected", the light-needing step of chlorophyll
+  made the last one, chlorophyll a "wherever there is photosynthesis", the 550 nm answer incomplete) and an overstated
+  line in 11.8 ("C₄ never lacks CO₂"); in fx13, "chlorophyll a catches the most light" against Figure 11.3a, the
+  mesophyll that "cannot make sugar at all", Tsvet's method called paper chromatography. Claude had reported no
+  science error in the new writer's headings; that was wrong. **Navin then found the flaw in the test (21:31, card):
+  "is chapter ki to script thi yaadein thi"**: the writer's folder held the whole passed script, the heading being
+  rewritten included (job script stage: `so_far` is the earlier run's script), and lines show it was read ("chief ka
+  matlab akela nahi hota" in both). So 11.4 and 11.8 show a rewrite with the passed heading in view, not a first draft;
+  blind test 3 was fair between the two writers but both had fx13's 11.7.1. **Navin: option 2** (21:57): both
+  writers write three headings of Chapter 12 (Respiration in Plants), which has no script anywhere, judged blind;
+  **the rule: "Main khud dekh kar tay karunga"**, his own decision after the results. Job r1 (BIE's understanding of
+  Chapter 12, Codex) queued; then the map, then 12.1, 12.4.2 and 12.5 by each writer.
 - **A film part's tokens (19 December, jobs t1b and t1c, 11.6.3e):** plan 4.9 M (36 calls), place 4.4 M (18 calls, each
   carrying the plan session's 206 thousand tokens). Placing in a new session (PR #512, `place_fresh`) was tried and
   rejected: 7.0 M in 51 calls, the new session re-reading BIE's code to learn the maps' form; the plan itself ran 8.0 M
