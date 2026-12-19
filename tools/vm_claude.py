@@ -559,10 +559,11 @@ CHECKS = ("script_writer_check", "film_check", "khel_check")     # the stages' o
 
 def turn_log(events: list) -> dict:
     """What the turns of one Claude Code call did, from its stream-json events, without any of their words: the calls
-    of each tool, the files read (and how many reads each took), the edits and writes by file, the self-check runs,
-    and the context each turn carried (input, cache read and cache creation tokens of each model call, in order)."""
+    of each tool, the files read (and how many reads each took, and how many of them in pieces), what was searched for
+    and where, the edits and writes by file, the self-check runs, and the context each turn carried (input, cache read and cache creation tokens of each model call, in order)."""
     import collections
     tools, reads, writes, contexts, seen = collections.Counter(), collections.Counter(), collections.Counter(), [], set()
+    searches, parts = collections.Counter(), collections.Counter()
     checks = 0
     for event in events:
         if event.get("type") != "assistant":
@@ -583,12 +584,17 @@ def turn_log(events: list) -> dict:
             target = next((str(given[k]) for k in TOOL_TARGETS if given.get(k)), "")
             if name == "Read":
                 reads[_short(target)] += 1
+                if given.get("offset") or given.get("limit"):            # a file read in pieces
+                    parts[_short(target)] += 1
+            elif name == "Grep":                                         # what was hunted for, and where (19 Dec)
+                searches[f"{str(given.get('pattern') or '')[:60]} @ {_short(str(given.get('path') or '.'))}"] += 1
             elif name in ("Edit", "Write", "MultiEdit"):
                 writes[f"{name} {_short(target)}"] += 1
             elif name == "Bash" and any(check in target for check in CHECKS):
                 checks += 1
     return {"calls": len(contexts), "tools": dict(tools.most_common()), "reads": dict(reads.most_common(25)),
             "writes": dict(writes.most_common(15)), "checks": checks,
+            "searches": dict(searches.most_common(25)), "read_in_pieces": dict(parts.most_common(15)),
             "context": {"first": contexts[0] if contexts else 0, "last": contexts[-1] if contexts else 0,
                         "max": max(contexts, default=0), "per_call": contexts}}
 

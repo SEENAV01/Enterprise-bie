@@ -498,6 +498,20 @@ class VmClaude(WriterBase):
         for words in ("the chat's own words", "a file's words", "old_string"):
             self.assertNotIn(words, text)
 
+    def test_the_turn_log_names_what_was_searched_for_and_what_was_read_in_pieces(self):
+        # job t1c (19 December 2026): makers read BIE's code again and again; the log now says what they hunted for
+        root = str(self.vm_claude.ROOT)
+        uses = [("Grep", {"pattern": "def maps_of", "path": root + "/bie/brain/chhaya_film.py"}),
+                ("Grep", {"pattern": "def maps_of", "path": root + "/bie/brain/chhaya_film.py"}),
+                ("Read", {"file_path": "/x/work/script.json", "offset": 400, "limit": 80}),
+                ("Read", {"file_path": "/x/work/script.json"})]
+        events = [{"type": "assistant", "message": {"id": "m1", "usage": {"input_tokens": 5},
+                                                    "content": [{"type": "tool_use", "name": n, "input": g} for n, g in uses]}}]
+        log = self.vm_claude.turn_log(events)
+        self.assertEqual(log["searches"], {"def maps_of @ bie/brain/chhaya_film.py": 2})
+        self.assertEqual(log["read_in_pieces"], {"work/script.json": 1})
+        self.assertEqual(log["reads"], {"work/script.json": 2})
+
     def test_one_json_object_is_still_read(self):
         self.assertEqual(self.vm_claude.read_result('{"result": "ok", "num_turns": 2}'), {"result": "ok", "num_turns": 2})
         self.assertEqual(self.vm_claude.read_result("not json at all")["result"], "not json at all")
