@@ -1,0 +1,3035 @@
+{
+ "A": {
+  "shape": "A",
+  "chapter_flow": "Food ki chemical energy se local plant gas exchange, glycolysis aur pyruvate ke alternative fates tak chalenge. Phir mitochondrial link reaction, TCA, ETS aur ATP synthase; aakhir mein conditional ATP balance, amphibolic network aur substrate-dependent RQ. Worked examples har film ke story mein explicitly diye hain.",
+  "films": [
+   {
+    "id": "a01",
+    "section": "",
+    "title": "Paudha khana banata hai, phir respiration kyun?",
+    "question": "Plants, animals aur microbes ko food ki energy kyun chahiye?",
+    "teaches": [
+     "p001-i1",
+     "p001-i2",
+     "p001-i3",
+     "p001-i4",
+     "p001-i5",
+     "p001-i6",
+     "p001-i7",
+     "p001-i8",
+     "p001-i9",
+     "p001-i10",
+     "p001-i11",
+     "p002-i1"
+    ],
+    "recalls": [],
+    "builds_on": [],
+    "prerequisite": "Cells perform life activities; food contains chemical energy; humans breathe using lungs.",
+    "opens_with": "Scene: ek rooted plant stationary hai—kya iska energy bill zero hoga?",
+    "recall_line": "",
+    "next_question": "Food ki energy cell ke andar usable kaise banti hai?",
+    "story": [
+     "Chapter map dikhao; breathing aur food wale saare opening questions pose karke jawab do. Absorption, transport aur reproduction ko energy chahiye, chahe organism chale ya nahi.",
+     "Breathing aur food oxidation connect karo, lekin air movement ko cellular chemical reactions mat bolo. Different foods ki energy equal assume nahi karenge; exact calorific values yahan nahi di hain.",
+     "Green plants aur cyanobacteria photosynthesis se light energy carbohydrates mein conserve karte hain; cyanobacteria ko chloroplast mat do.",
+     "Chapter ka ek hi plant-to-leaf-to-cell-to-chloroplast zoom yahin karo: usually superficial chloroplast-containing cells photosynthesise karte hain, har plant cell nahi.",
+     "Worked example: leaf mein bana food growing non-green root tip tak translocate karo; root ki absorption aur growth ke liye food oxidation ki need explain karo.",
+     "Cow eating grass, carnivore aur dead matter par fungus se direct, indirect aur saprophytic food dependence samjhao; book ke narrative ko photosynthesis tak trace karo."
+    ],
+    "analogy": {
+     "for": "Food production versus food use",
+     "picture": "School garden ka produce alag rooms tak pahunchta hai.",
+     "why_it_fits": "Production aur consumption ki locations alag ho sakti hain; transport unhe jodta hai."
+    },
+    "examples": [
+     "Leaf-made carbohydrate ka growing root tip tak translocation aur wahan energy use."
+    ],
+    "real_world": [
+     "Growing non-green root tips receive food made in green parts.",
+     "Fungi obtain nourishment from dead and decaying matter."
+    ],
+    "terms": [
+     "absorption",
+     "transport",
+     "reproduction",
+     "breathing",
+     "oxidation",
+     "macromolecules",
+     "photosynthesis",
+     "cyanobacteria",
+     "chemical energy",
+     "carbohydrates",
+     "glucose",
+     "sucrose",
+     "starch",
+     "chloroplasts",
+     "superficial layers",
+     "tissues",
+     "organs",
+     "non-green parts",
+     "translocated",
+     "heterotrophic",
+     "herbivores",
+     "carnivores",
+     "Saprophytes"
+    ],
+    "outside_book": [],
+    "saman": [
+     {
+      "id": "s1",
+      "shows": "Stationary plant, energy-demand icons and chapter route",
+      "kind": "diagram",
+      "for_items": [
+       "p001-i1",
+       "p001-i2",
+       "p001-i3",
+       "p001-i4",
+       "p001-i5",
+       "p001-i6",
+       "p001-i7"
+      ],
+      "why": "Contrasts visible stillness with cellular work.",
+      "reuse_of": ""
+     },
+     {
+      "id": "s2",
+      "shows": "Single plant–leaf–cell–chloroplast zoom, carbohydrate stores and leaf-to-root arrows; separate cyanobacterium",
+      "kind": "cutaway",
+      "for_items": [
+       "p001-i8",
+       "p001-i9",
+       "p001-i10"
+      ],
+      "why": "Separates food-making cells from dependent parts.",
+      "reuse_of": ""
+     },
+     {
+      "id": "s3",
+      "shows": "Grass, cow, carnivore and decomposer food connections",
+      "kind": "diagram",
+      "for_items": [
+       "p001-i11",
+       "p002-i1"
+      ],
+      "why": "Shows direct, indirect and dead-matter dependence.",
+      "reuse_of": ""
+     }
+    ],
+    "minutes": 8
+   },
+   {
+    "id": "a02",
+    "section": "",
+    "title": "Food se ATP aur building material",
+    "question": "Cellular respiration breathing se alag kya karti hai?",
+    "teaches": [
+     "p002-i2",
+     "p002-i3",
+     "p002-i4",
+     "p002-i5",
+     "p002-i6",
+     "p002-i7"
+    ],
+    "recalls": [
+     "p001-i7",
+     "p001-i10"
+    ],
+    "builds_on": [
+     "a01"
+    ],
+    "prerequisite": "Organic molecules, enzyme catalysis and ATP–ADP phosphate interconversion.",
+    "opens_with": "Puzzle: food ki energy ko cell seedha har kaam mein kyun nahi laga deti?",
+    "recall_line": "Food banana, pahunchana aur oxidise karna alag jobs nikle the.",
+    "next_question": "Respiring plant cells tak oxygen bina lungs ke kaise pahunchti hai?",
+    "story": [
+     "Cellular respiration ko intracellular oxidative breakdown aur ATP synthesis mein energy capture ke saath define karo.",
+     "Established cell map par chloroplast ko photosynthesis, cytoplasm aur mitochondria ko respiratory breakdown se match karo; naya leaf zoom nahi.",
+     "C-C bond definition overall oxidative reactions ke sense mein samjhao: isolated bond breaking energy leta hai.",
+     "Usual carbohydrates aur conditional proteins, fats, organic acids ko respiratory substrates bolo.",
+     "Worked example: membrane ke across ATP-supported active transport mein substrate oxidation → ATP synthesis → ATP breakdown → cellular work trace karo.",
+     "Step-wise enzyme control aur incomplete ATP capture explain karo; carbon skeletons ko biosynthetic precursors ki branch do."
+    ],
+    "analogy": {
+     "for": "ATP as energy currency",
+     "picture": "Common payment token jo alag services par spend hota hai.",
+     "why_it_fits": "Different cellular jobs share an energy-transfer intermediate."
+    },
+    "examples": [
+     "ATP-supported active transport: food oxidation ki energy ATP ke through membrane transport tak follow karna."
+    ],
+    "real_world": [
+     "ATP supports active transport across living cell membranes."
+    ],
+    "terms": [
+     "cellular respiration",
+     "ATP",
+     "cytoplasm",
+     "mitochondria",
+     "C-C bonds",
+     "respiratory substrates",
+     "organic acids",
+     "step-wise reactions",
+     "enzymes",
+     "energy currency",
+     "carbon skeleton",
+     "precursors",
+     "biosynthesis"
+    ],
+    "outside_book": [
+     {
+      "what": "ATP-supported active transport as the worked cellular case",
+      "why": "Makes ATP expenditure concrete."
+     }
+    ],
+    "saman": [
+     {
+      "id": "s1",
+      "shows": "Compartment comparison, substrate oxidation, ATP formation and cellular work",
+      "kind": "diagram",
+      "for_items": [
+       "p002-i2",
+       "p002-i3",
+       "p002-i4",
+       "p002-i5",
+       "p002-i6"
+      ],
+      "why": "Separates location, fuel and energy transfer.",
+      "reuse_of": ""
+     },
+     {
+      "id": "s2",
+      "shows": "ATP-powered transport and carbon-skeleton biosynthesis branches",
+      "kind": "diagram",
+      "for_items": [
+       "p002-i6",
+       "p002-i7"
+      ],
+      "why": "Shows energetic and material outcomes.",
+      "reuse_of": ""
+     }
+    ],
+    "minutes": 6
+   },
+   {
+    "id": "a03",
+    "section": "12.1",
+    "title": "Bina lungs ke plant gas exchange",
+    "question": "Bade plant ko respiratory organs ki zaroorat kyun nahi padti?",
+    "teaches": [
+     "p002-i8",
+     "p002-i9",
+     "p002-i10",
+     "p002-i11",
+     "p003-i1",
+     "p003-i2",
+     "p003-i3",
+     "p003-i4"
+    ],
+    "recalls": [
+     "p002-i2"
+    ],
+    "builds_on": [
+     "a02"
+    ],
+    "prerequisite": "Diffusion, living versus dead tissues, and plant organ surfaces.",
+    "opens_with": "Question: mote tree trunk mein oxygen centre tak kaise pahunchegi?",
+    "recall_line": "Cellular respiration energy release karti hai; ab plant ke gas supply arrangements dekhenge.",
+    "next_question": "Glucose ko jalane ke bajaye small steps mein kyun todna hai?",
+    "story": [
+     "Stomata aur lenticels locate karo: specialised respiratory organs ke bina bhi plant gas exchange karta hai.",
+     "Local exchange with very little inter-part transport, lower respiratory demand aur short diffusion distance ko three reasons banao.",
+     "Photosynthesis ke large gas exchange aur internal oxygen release ko sirf actively photosynthesising cells ke liye qualify karo.",
+     "Woody stems aur roots wala in-text objection pose karo. Worked example mein woody stem cross-section par bark ke paas thin living layers aur lenticels se jawab do.",
+     "Supporting woody interior ko uniformly living respiratory tissue mat samjho.",
+     "Loose parenchyma ke interconnected air spaces se cell surfaces tak diffusion trace karo."
+    ],
+    "analogy": {
+     "for": "Internal air spaces",
+     "picture": "Connected corridors jo har room ke paas pahunchte hain.",
+     "why_it_fits": "Internal surfaces tak access clear hota hai, active air pumping imply nahi hoti."
+    },
+    "examples": [
+     "Woody stem cross-section mein lenticel se bark ke paas living cells tak short diffusion path trace karna."
+    ],
+    "real_world": [
+     "Woody stems exchange gases through lenticels.",
+     "Leaves exchange gases through stomata and intercellular spaces."
+    ],
+    "terms": [
+     "gaseous exchange",
+     "stomata",
+     "lenticels",
+     "its own gas-exchange needs",
+     "rates",
+     "When cells photosynthesise",
+     "diffuse",
+     "bark",
+     "mechanical support",
+     "parenchyma",
+     "interconnected network of air spaces"
+    ],
+    "outside_book": [],
+    "saman": [
+     {
+      "id": "s1",
+      "shows": "Woody stem cross-section with bark, lenticel, living layers and supporting interior",
+      "kind": "cutaway",
+      "for_items": [
+       "p002-i8",
+       "p002-i9",
+       "p003-i1",
+       "p003-i2",
+       "p003-i3"
+      ],
+      "why": "Answers the thick-organ puzzle.",
+      "reuse_of": ""
+     },
+     {
+      "id": "s2",
+      "shows": "Local root, stem and leaf exchange, relative demand and parenchyma air spaces",
+      "kind": "diagram",
+      "for_items": [
+       "p002-i10",
+       "p002-i11",
+       "p003-i4"
+      ],
+      "why": "Connects local supply, low demand and short paths.",
+      "reuse_of": ""
+     }
+    ],
+    "minutes": 7
+   },
+   {
+    "id": "a04",
+    "section": "12.1",
+    "title": "Glucose ko small steps mein kyun todte hain?",
+    "question": "Oxygen na ho toh bhi glucose breakdown shuru ho sakta hai?",
+    "teaches": [
+     "p003-i5",
+     "p003-i6",
+     "p003-i7",
+     "p003-i8",
+     "p003-i9",
+     "p003-i10",
+     "p003-i11",
+     "p003-i12"
+    ],
+    "recalls": [
+     "p002-i6"
+    ],
+    "builds_on": [
+     "a03"
+    ],
+    "prerequisite": "Formulae, coefficients, atom conservation and oxidation–reduction.",
+    "opens_with": "Experiment comparison: burning fuel ki heat mein se cell useful energy kaise bachaye?",
+    "recall_line": "Plants local diffusion se gases lete hain; ab fuel breakdown ka logic dekhenge.",
+    "next_question": "Glycolysis reactions mein sugar aur energy carriers ke saath kya hota hai?",
+    "story": [
+     "Worked example: glucose oxidation equation ke dono sides par six C, twelve H aur eighteen O atoms count karo.",
+     "Earlier ATP principle recall karke suitable small oxidation steps aur ATP coupling explain karo; heat loss eliminate nahi hota.",
+     "Oxygen-poor situations ka question pose karke waterlogged soil ka illustrative answer do.",
+     "Early oxygen-lacking atmosphere aur present anaerobic adaptations discuss karo.",
+     "Yeast aur methanogens se facultative versus obligate anaerobic requirement distinguish karo.",
+     "Glycolysis ko oxygen-independent partial oxidation ending at pyruvic acid define karo; oxygen-free ka matlab oxidation-free nahi."
+    ],
+    "analogy": {
+     "for": "Step-wise energy conservation",
+     "picture": "Ek bade jump ke bajaye seedhi ke manageable steps.",
+     "why_it_fits": "Controlled changes samajh aate hain, bina har step par ATP imply kiye."
+    },
+    "examples": [
+     "C₆H₁₂O₆ + 6O₂ → 6CO₂ + 6H₂O mein C, H aur O atoms ka balanced count."
+    ],
+    "real_world": [
+     "Waterlogging reduces oxygen availability around roots."
+    ],
+    "terms": [
+     "complete combustion",
+     "C₆H₁₂O₆",
+     "6O₂",
+     "6CO₂ + 6H₂O",
+     "Energy",
+     "catabolise",
+     "synthesise",
+     "coupled",
+     "oxygen is utilised",
+     "anaerobic conditions",
+     "facultative anaerobes",
+     "obligate",
+     "enzymatic machinery",
+     "partial oxidation",
+     "pyruvic acid",
+     "glycolysis"
+    ],
+    "outside_book": [
+     {
+      "what": "Waterlogged soil as an oxygen-poor situation",
+      "why": "Answers the open question in a plant setting."
+     },
+     {
+      "what": "Yeast as facultative and methanogens as obligately anaerobic examples",
+      "why": "Anchors the organism categories."
+     }
+    ],
+    "saman": [
+     {
+      "id": "s1",
+      "shows": "Glucose equation with atom counters, heat loss and ATP-coupled steps",
+      "kind": "molecule",
+      "for_items": [
+       "p003-i5",
+       "p003-i6",
+       "p003-i7"
+      ],
+      "why": "Separates overall balance from pathway organisation.",
+      "reuse_of": ""
+     },
+     {
+      "id": "s2",
+      "shows": "Oxygen-poor habitats, anaerobe categories and glucose-to-pyruvate endpoint",
+      "kind": "diagram",
+      "for_items": [
+       "p003-i8",
+       "p003-i9",
+       "p003-i10",
+       "p003-i11",
+       "p003-i12"
+      ],
+      "why": "Connects oxygen availability to adaptations and glycolysis.",
+      "reuse_of": ""
+     }
+    ],
+    "minutes": 7
+   },
+   {
+    "id": "a05",
+    "section": "12.2",
+    "title": "Glycolysis ka investment aur sugar split",
+    "question": "Glucose todne se pehle cell ATP kyun kharch karti hai?",
+    "teaches": [
+     "p003-i13",
+     "p003-i14",
+     "p003-i15",
+     "p003-i16",
+     "p004-i1",
+     "p004-i2",
+     "p004-i3",
+     "p004-i4",
+     "p004-i5"
+    ],
+    "recalls": [
+     "p003-i12"
+    ],
+    "builds_on": [
+     "a04"
+    ],
+    "prerequisite": "ATP phosphate donation, sugar carbon counts and isomerisation.",
+    "opens_with": "Word puzzle: glycos, lysis aur EMP—kya alag pathways hain?",
+    "recall_line": "Glycolysis oxygen ke bina glucose ko pyruvic acid tak partially oxidise karti hai.",
+    "next_question": "Do triose molecules se ATP aur NADH ki kitni recovery hoti hai?",
+    "story": [
+     "Greek roots aur Embden–Meyerhof–Parnas se EMP decode karo; cytoplasmic pathway mein ten enzyme-controlled reactions hain.",
+     "Anaerobic-organism wording ko glycolysis ki ATP-supplying role ke context mein padho; following fermentation reactions ko erase mat karo.",
+     "Worked example: one sucrose ko invertase se glucose aur fructose mein split karo; storage carbohydrates ko doosra supply source dikhao.",
+     "Glucose → glucose-6-phosphate → fructose-6-phosphate trace karo; fructose ke downstream convergence ko direct fructose-to-glucose-6-phosphate reaction mat samjho.",
+     "Reader invitation ko marking task banao: ATP spending, ATP formation aur NADH formation alag track karo.",
+     "Two investment steps par two ATP debit karo; fructose-1,6-bisphosphate se PGAL aur DHAP, phir interconversion se two PGAL streams banao."
+    ],
+    "analogy": {
+     "for": "ATP investment",
+     "picture": "Beej bone ka initial input, return se pehle lagta hai.",
+     "why_it_fits": "Early expenditure aur later payoff separate rehte hain."
+    },
+    "examples": [
+     "One sucrose molecule ko invertase se glucose aur fructose mein split karke glycolytic sugar entry trace karna."
+    ],
+    "real_world": [
+     "Plant sucrose and stored carbohydrates supply respiratory sugars."
+    ],
+    "terms": [
+     "glycos",
+     "lysis",
+     "EMP pathway",
+     "two molecules of pyruvic acid",
+     "storage",
+     "invertase",
+     "phosphorylated",
+     "isomerises",
+     "hexokinase",
+     "NADH + H⁺",
+     "bisphosphate",
+     "triose phosphate",
+     "PGAL"
+    ],
+    "outside_book": [
+     {
+      "what": "Fructose feeds appropriate phosphorylated downstream intermediates, not a direct hexokinase conversion into glucose-6-phosphate",
+      "why": "Prevents a misleading literal reading of compressed wording."
+     }
+    ],
+    "saman": [
+     {
+      "id": "s1",
+      "shows": "Greek roots, EMP surnames and cytoplasmic pathway badge",
+      "kind": "table",
+      "for_items": [
+       "p003-i13",
+       "p003-i14",
+       "p003-i15"
+      ],
+      "why": "Links names, attribution and location.",
+      "reuse_of": ""
+     },
+     {
+      "id": "s2",
+      "shows": "Sucrose entry, upper glycolysis, two ATP debits and two PGAL streams",
+      "kind": "molecule",
+      "for_items": [
+       "p003-i16",
+       "p004-i1",
+       "p004-i2",
+       "p004-i3",
+       "p004-i4",
+       "p004-i5"
+      ],
+      "why": "Shows preparation and the switch to two streams.",
+      "reuse_of": ""
+     }
+    ],
+    "minutes": 8
+   },
+   {
+    "id": "a06",
+    "section": "12.2",
+    "title": "Four ATP bane, net two kyun?",
+    "question": "Ek glucose ka pyruvate, ATP aur NADH account kya hai?",
+    "teaches": [
+     "p004-i6",
+     "p004-i7",
+     "p004-i8",
+     "p004-i31",
+     "p004-i32",
+     "p004-i33",
+     "p005-i1",
+     "p005-i2"
+    ],
+    "recalls": [
+     "p004-i4",
+     "p004-i5"
+    ],
+    "builds_on": [
+     "a05"
+    ],
+    "prerequisite": "NAD⁺ reduction, inorganic phosphate and two PGAL per glucose.",
+    "opens_with": "Number challenge: two ATP-forming reaction types ka matlab sirf two ATP?",
+    "recall_line": "Two ATP invest hue aur ab two PGAL streams chal rahe hain.",
+    "next_question": "Fermentation glycolysis ko kaise chalaye rakhti hai?",
+    "story": [
+     "Worked example: two PGAL ki oxidation se two BPGA aur two NADH + H⁺ count karo; inorganic phosphate judta hai, ATP spend nahi hota.",
+     "BPGA → PGA aur PEP → pyruvate par ATP formation twice each count karo.",
+     "Figure 12.1 ke saare labels, carbon counts, DHAP exchange, 2-phosphoglycerate aur PEP formation ka water release padho; upper pathway recall context hai.",
+     "Direct ATP question pose aur answer karo: four gross minus two invested equals two net; two NADH aur two pyruvate separate outputs hain.",
+     "Metabolic fate ko three-way pyruvate junction se introduce karo: lactic fermentation, alcoholic fermentation aur aerobic respiration.",
+     "Anaerobic fermentation ke organism groups bolo; complete oxidation ko oxygen-supported aerobic route se jodo, Krebs ko poori aerobic respiration mat bolo."
+    ],
+    "analogy": {
+     "for": "Post-split counting",
+     "picture": "Ek ticket par two rides, har ride ka reward total mein count hota hai.",
+     "why_it_fits": "Downstream events ko two trioses ke liye double karta hai."
+    },
+    "examples": [
+     "Two PGAL streams ka payoff: two NADH, four gross ATP aur investment subtract karke two net ATP."
+    ],
+    "real_world": [],
+    "terms": [
+     "redox-equivalents",
+     "inorganic phosphate",
+     "BPGA",
+     "PGA",
+     "PEP",
+     "6C / 3C / 2 ×",
+     "metabolic fate",
+     "unicellular eukaryotes",
+     "complete oxidation"
+    ],
+    "outside_book": [],
+    "saman": [
+     {
+      "id": "s1",
+      "shows": "Two payoff streams with NADH and ATP counters",
+      "kind": "molecule",
+      "for_items": [
+       "p004-i6",
+       "p004-i7",
+       "p004-i32"
+      ],
+      "why": "Derives yields from duplicated reactions.",
+      "reuse_of": ""
+     },
+     {
+      "id": "s2",
+      "shows": "Complete Figure 12.1 with every supplied label and gross/net ledger",
+      "kind": "diagram",
+      "for_items": [
+       "p004-i8",
+       "p004-i31"
+      ],
+      "why": "Integrates sequence and energy exchanges.",
+      "reuse_of": ""
+     },
+     {
+      "id": "s3",
+      "shows": "Three pyruvate fates with conditions and organism groups",
+      "kind": "diagram",
+      "for_items": [
+       "p004-i33",
+       "p005-i1",
+       "p005-i2"
+      ],
+      "why": "Establishes alternatives without premature reaction detail.",
+      "reuse_of": ""
+     }
+    ],
+    "minutes": 9
+   },
+   {
+    "id": "a07",
+    "section": "12.3",
+    "title": "Fermentation: NAD⁺ wapas lao",
+    "question": "Yeast aur oxygen-limited muscle ko fermentation se kya milta hai?",
+    "teaches": [
+     "p005-i3",
+     "p005-i4",
+     "p005-i5",
+     "p005-i6",
+     "p005-i7",
+     "p005-i8",
+     "p005-i9",
+     "p005-i10",
+     "p005-i11",
+     "p005-i12",
+     "p005-i13",
+     "p005-i27",
+     "p005-i28",
+     "p006-i1",
+     "p006-i2"
+    ],
+    "recalls": [
+     "p004-i6",
+     "p004-i32"
+    ],
+    "builds_on": [
+     "a06"
+    ],
+    "prerequisite": "Pyruvate, NAD⁺/NADH and net glycolytic ATP.",
+    "opens_with": "Scene: ethanol banati yeast apne product se khud kyun ruk jaati hai?",
+    "recall_line": "Glycolysis ne two net ATP, two NADH aur two pyruvate diye.",
+    "next_question": "Cytoplasmic pyruvate mitochondrial aerobic reactions se kaise judta hai?",
+    "story": [
+     "Worked example: yeast mein pyruvate → acetaldehyde + CO₂ → ethanol trace karo; pyruvic acid decarboxylase aur alcohol dehydrogenase match karo.",
+     "Some bacteria aur inadequately oxygen-supplied muscle mein lactate dehydrogenase route dikhao; exercise automatically oxygen absence nahi hai.",
+     "Dono branches mein NADH + H⁺ reducing agent aur NAD⁺ regeneration explain karo; Figure 12.2 ke every label aur condensed arrows padho.",
+     "Net ATP question ka answer four minus two equals two do; fermentation branches extra ATP nahi deti. Less than seven per cent energy release aur ATP capture alag rakho.",
+     "Acid/alcohol hazards aur about 13 per cent yeast limit samjhao. Natural fermentation maximum ka approximate answer do; stronger beverages ke question par distillation ko outside explanation bolo.",
+     "Page-break question ko ek saath pose aur answer karo: oxygen-supported aerobic oxidation more energy release karti hai; eukaryotic post-glycolytic steps mitochondria mein honge."
+    ],
+    "analogy": {
+     "for": "NAD⁺ regeneration",
+     "picture": "Reusable collection tray unload karke wapas bhejna.",
+     "why_it_fits": "Carrier recycling ko ATP production se separate rakhta hai."
+    },
+    "examples": [
+     "Yeast pyruvate ko acetaldehyde aur phir ethanol mein badalte hue NADH ko NAD⁺ mein recycle karti hai."
+    ],
+    "real_world": [
+     "Yeast produces ethanol and carbon dioxide.",
+     "Oxygen-limited exercising muscle can form lactate.",
+     "Alcohol accumulation limits natural fermentation."
+    ],
+    "terms": [
+     "fermentation",
+     "pyruvic acid decarboxylase",
+     "alcohol dehydrogenase",
+     "lactate dehydrogenase",
+     "reduced",
+     "reducing agent",
+     "reoxidised",
+     "high energy bonds of ATP",
+     "hazardous",
+     "concentration",
+     "major pathways",
+     "Aerobic respiration",
+     "substrate",
+     "O₂, CO₂, water"
+    ],
+    "outside_book": [
+     {
+      "what": "Distillation can concentrate ethanol beyond the natural fermentation limit",
+      "why": "Answers the explicit question without practical instructions."
+     }
+    ],
+    "saman": [
+     {
+      "id": "s1",
+      "shows": "Yeast liquid and approximate 13 per cent alcohol gauge",
+      "kind": "diagram",
+      "for_items": [
+       "p005-i3",
+       "p005-i8",
+       "p005-i10",
+       "p005-i11",
+       "p005-i12"
+      ],
+      "why": "Explains toxicity and beverage questions.",
+      "reuse_of": ""
+     },
+     {
+      "id": "s2",
+      "shows": "Figure 12.2 with every label, enzyme annotations and NAD recycling",
+      "kind": "diagram",
+      "for_items": [
+       "p005-i4",
+       "p005-i5",
+       "p005-i6",
+       "p005-i13",
+       "p005-i27"
+      ],
+      "why": "Connects carbon endpoints to carrier recycling.",
+      "reuse_of": ""
+     },
+     {
+      "id": "s3",
+      "shows": "Net ATP, energy release percentage and aerobic destination",
+      "kind": "table",
+      "for_items": [
+       "p005-i7",
+       "p005-i9",
+       "p005-i28",
+       "p006-i1",
+       "p006-i2"
+      ],
+      "why": "Separates ATP yield from released energy.",
+      "reuse_of": ""
+     }
+    ],
+    "minutes": 11
+   },
+   {
+    "id": "a08",
+    "section": "12.4",
+    "title": "Pyruvate se acetyl CoA",
+    "question": "Mitochondrion mein pyruvate ka pehla badlav kya hai?",
+    "teaches": [
+     "p006-i3",
+     "p006-i4",
+     "p006-i5",
+     "p006-i6",
+     "p006-i7",
+     "p006-i8",
+     "p006-i9",
+     "p006-i10",
+     "p006-i11"
+    ],
+    "recalls": [
+     "p006-i2",
+     "p003-i15"
+    ],
+    "builds_on": [
+     "a07"
+    ],
+    "prerequisite": "Mitochondrial compartments, three-carbon pyruvate and redox transfer.",
+    "opens_with": "Molecular scene: three-carbon pyruvate ko cycle mein kis form mein entry milegi?",
+    "recall_line": "Ab oxygen-supported complete oxidation ka mitochondrial route shuru karte hain.",
+    "next_question": "Acetyl group cycle mein enter karke OAA ko wapas kaise banata hai?",
+    "story": [
+     "Local mitochondrial view mein pyruvate transport dikhao; whole plant zoom repeat nahi.",
+     "Matrix substrate oxidation aur inner-membrane electron transfer with ATP coupling separate jobs hain.",
+     "Complete pyruvate oxidation ultimately three CO₂ deti hai; link reaction akeli nahi.",
+     "Worked example: one pyruvate + CoA + NAD⁺ → acetyl CoA + CO₂ + NADH + H⁺; Mg²⁺ aur enzyme arrow conditions hain.",
+     "Oxidative decarboxylation aur coenzyme roles kholo; two pyruvates se two NADH aur two acetyl CoA count karo.",
+     "Acetyl CoA ko TCA/Krebs doorway do; Hans Krebs ka naam explain karo."
+    ],
+    "analogy": {
+     "for": "Link-reaction carbon conversion",
+     "picture": "Three-part parcel ka one part alag, remaining two-part cargo carrier par load.",
+     "why_it_fits": "CO₂ removal aur acetyl carriage separate dikhte hain."
+    },
+    "examples": [
+     "One three-carbon pyruvate ki link reaction: one CO₂, one two-carbon acetyl CoA aur one NADH."
+    ],
+    "real_world": [],
+    "terms": [
+     "pyruvate",
+     "molecular O₂",
+     "matrix",
+     "inner membrane",
+     "glycolytic catabolism",
+     "oxidative decarboxylation",
+     "pyruvic dehydrogenase",
+     "coenzymes",
+     "NAD⁺ / NADH",
+     "CoA / Acetyl CoA",
+     "Mg²⁺",
+     "H⁺",
+     "two molecules of NADH",
+     "tricarboxylic acid cycle",
+     "Krebs’ cycle"
+    ],
+    "outside_book": [],
+    "saman": [
+     {
+      "id": "s1",
+      "shows": "Pyruvate transport and mitochondrial compartment jobs",
+      "kind": "cutaway",
+      "for_items": [
+       "p006-i3",
+       "p006-i4",
+       "p006-i5",
+       "p006-i6",
+       "p006-i7"
+      ],
+      "why": "Separates oxidation from membrane electron transfer.",
+      "reuse_of": ""
+     },
+     {
+      "id": "s2",
+      "shows": "Carbon-balanced link reaction and doubled per-glucose outputs",
+      "kind": "molecule",
+      "for_items": [
+       "p006-i8",
+       "p006-i9",
+       "p006-i10",
+       "p006-i11"
+      ],
+      "why": "Explains entry and accounting units.",
+      "reuse_of": ""
+     }
+    ],
+    "minutes": 7
+   },
+   {
+    "id": "a09",
+    "section": "12.4.1",
+    "title": "Carbon nikla, OAA wapas aaya",
+    "question": "Krebs cycle ka har turn kya banata aur regenerate karta hai?",
+    "teaches": [
+     "p006-i12",
+     "p006-i13",
+     "p006-i14",
+     "p007-i1",
+     "p007-i2",
+     "p007-i3",
+     "p007-i4",
+     "p007-i5",
+     "p007-i30",
+     "p007-i31",
+     "p007-i32",
+     "p007-i33"
+    ],
+    "recalls": [
+     "p006-i9",
+     "p006-i10"
+    ],
+    "builds_on": [
+     "a08"
+    ],
+    "prerequisite": "Acetyl CoA, carbon counting, redox carriers and phosphorylation.",
+    "opens_with": "Carbon puzzle: 2C plus 4C se 6C bana—end par 4C kaise wapas?",
+    "recall_line": "Link reaction ne acetyl CoA banaya; ab acetyl group matrix cycle mein enter karega.",
+    "next_question": "Reduced carriers se oxygen aur large ATP yield kaise judte hain?",
+    "story": [
+     "Worked example: one turn mein acetyl + OAA + water ko citrate synthase se citrate banao, CoA release karo.",
+     "Citrate → isocitrate ke baad 6C → 5C α-ketoglutarate → 4C succinyl-CoA trace karo.",
+     "Succinyl-CoA → succinate par GTP substrate-level phosphorylation; coupled ATP ko second separate gain mat count karo.",
+     "Malate se OAA regeneration aur per turn three NADH, one FADH₂ mark karo; printed FAD⁺ ka standard FAD notation clarify karo.",
+     "Figure 12.3 ke every label aur dashed abbreviated stretches padho; link reaction cycle se bahar rakho. OAA aur oxidised carriers ki availability zaroori hai.",
+     "Per pyruvate link plus cycle: three CO₂, four NADH, one FADH₂, one ATP equivalent. Per glucose double; strict TCA alone six NADH deta hai.",
+     "Oxygen aur missing ATP wala book question pose karo; next ETS film uska mechanistic answer degi."
+    ],
+    "analogy": {
+     "for": "OAA regeneration",
+     "picture": "Reusable mould har batch ke baad next batch ke liye available.",
+     "why_it_fits": "Regenerated acceptor ko net accumulated product se distinguish karta hai."
+    },
+    "examples": [
+     "One acetyl CoA ka TCA turn: OAA regeneration ke saath two CO₂, three NADH, one FADH₂ aur one GTP."
+    ],
+    "real_world": [],
+    "terms": [
+     "oxaloacetic acid (OAA)",
+     "condensation",
+     "citrate synthase",
+     "citric acid",
+     "isomerised",
+     "isocitrate",
+     "α-ketoglutaric acid",
+     "OAA",
+     "substrate level phosphorylation",
+     "GTP",
+     "GDP",
+     "NAD⁺",
+     "FADH₂",
+     "regeneration",
+     "C",
+     "Pi",
+     "Mitochondrial Matrix",
+     "ADP"
+    ],
+    "outside_book": [
+     {
+      "what": "Standard oxidised flavin notation is FAD rather than printed FAD⁺",
+      "why": "Avoids inventing another carrier species."
+     }
+    ],
+    "saman": [
+     {
+      "id": "s1",
+      "shows": "Figure 12.3 with every label, carbon counts and distinct link boundary",
+      "kind": "diagram",
+      "for_items": [
+       "p006-i12",
+       "p006-i13",
+       "p006-i14",
+       "p007-i1",
+       "p007-i3",
+       "p007-i4",
+       "p007-i5",
+       "p007-i30"
+      ],
+      "why": "Shows carbon loss and acceptor regeneration.",
+      "reuse_of": ""
+     },
+     {
+      "id": "s2",
+      "shows": "GTP capture and coupled ATP formation",
+      "kind": "molecule",
+      "for_items": [
+       "p007-i2"
+      ],
+      "why": "Explains one ATP-equivalent gain.",
+      "reuse_of": ""
+     },
+     {
+      "id": "s3",
+      "shows": "Per-turn, link-plus-turn and per-glucose yield columns",
+      "kind": "table",
+      "for_items": [
+       "p007-i31",
+       "p007-i32",
+       "p007-i33"
+      ],
+      "why": "Prevents double counting.",
+      "reuse_of": ""
+     }
+    ],
+    "minutes": 12
+   },
+   {
+    "id": "a10",
+    "section": "12.4.2",
+    "title": "Electrons oxygen tak kaise jaate hain?",
+    "question": "ETS carriers aur proton pumping ka order kya hai?",
+    "teaches": [
+     "p007-i34",
+     "p007-i35",
+     "p007-i36",
+     "p007-i37",
+     "p008-i1",
+     "p008-i2",
+     "p008-i3",
+     "p008-i4",
+     "p008-i5",
+     "p008-i6",
+     "p008-i7",
+     "p008-i8",
+     "p008-i32",
+     "p008-i38"
+    ],
+    "recalls": [
+     "p007-i3",
+     "p007-i33"
+    ],
+    "builds_on": [
+     "a09"
+    ],
+    "prerequisite": "Reduced carriers, electrons versus protons and mitochondrial compartments.",
+    "opens_with": "Route puzzle: complex II ke electrons I se guzarte hain ya common carrier par milte hain?",
+    "recall_line": "Reduced carriers ban gaye; oxygen ka direct role aur most ATP ab samjhenge.",
+    "next_question": "Proton gradient ko ATP synthase ATP mein kaise convert karti hai?",
+    "story": [
+     "Inner membrane par open karo. Worked example: one NADH ke electrons I → UQ → III → cytochrome c → IV → oxygen trace karo.",
+     "Succinate-linked FAD electrons ko II se UQ par merge karo; I NADH dehydrogenase aur II succinate dehydrogenase hain.",
+     "UQ/UQH₂, III ke bc₁ components aur mobile cytochrome c ka outer face of inner membrane location kholo.",
+     "IV ke a, a₃ aur two copper centres; Figure 12.4 ke FMN, Fe-S aur every supplied label padho.",
+     "Separate proton arrows: I four, III four, IV two outward; II pump nahi karta. Gradient-to-V coupling bridge do.",
+     "Printed donor conventions NADH three ATP aur FADH₂ two ATP batao; pictured proton counts se exact yield derive mat karo.",
+     "Terminal oxygen upstream carrier regeneration sustain karta hai. Half O₂ + two H⁺ + two electrons → water explain karo; chemical protons aur pumped protons separate hain."
+    ],
+    "analogy": {
+     "for": "ETS sequence",
+     "picture": "Relay race jahan alternative entry team common track par join karti hai.",
+     "why_it_fits": "Sequential transfer aur converging entry clear hain; proton flow separate rahta hai."
+    },
+    "examples": [
+     "One NADH ka electron pair complex I se UQ, III, cytochrome c aur IV ke through oxygen tak follow karna."
+    ],
+    "real_world": [],
+    "terms": [
+     "oxidised",
+     "Oxidative Phosphorylation",
+     "electron transport system",
+     "inner mitochondrial membrane",
+     "reducing equivalents",
+     "ubiquinone",
+     "ubiquinol",
+     "mobile carrier",
+     "cytochrome c oxidase",
+     "electron donor",
+     "final hydrogen acceptor",
+     "Electron Transport System (ETS)",
+     "½O₂"
+    ],
+    "outside_book": [
+     {
+      "what": "Explicit electrons in the balanced terminal oxygen-reduction equation",
+      "why": "The figure draws the electron route separately from its shortened annotation."
+     }
+    ],
+    "saman": [
+     {
+      "id": "s1",
+      "shows": "Two entry routes, carrier identities and UQ convergence",
+      "kind": "diagram",
+      "for_items": [
+       "p007-i34",
+       "p007-i35",
+       "p007-i36",
+       "p007-i37",
+       "p008-i1",
+       "p008-i2",
+       "p008-i3",
+       "p008-i4"
+      ],
+      "why": "Clarifies electron sequence and mobility.",
+      "reuse_of": ""
+     },
+     {
+      "id": "s2",
+      "shows": "Complete Figure 12.4 with every label, pumps and ATP synthase",
+      "kind": "diagram",
+      "for_items": [
+       "p008-i5",
+       "p008-i6",
+       "p008-i7",
+       "p008-i8",
+       "p008-i38"
+      ],
+      "why": "Integrates electron and proton routes without conflation.",
+      "reuse_of": ""
+     },
+     {
+      "id": "s3",
+      "shows": "Terminal oxygen reduction versus outward pumping",
+      "kind": "molecule",
+      "for_items": [
+       "p008-i32"
+      ],
+      "why": "Separates water chemistry from proton pumping.",
+      "reuse_of": ""
+     }
+    ],
+    "minutes": 12
+   },
+   {
+    "id": "a11",
+    "section": "12.4.2",
+    "title": "F₀ se protons, F₁ par ATP",
+    "question": "Oxidative phosphorylation ka actual mechanism kya hai?",
+    "teaches": [
+     "p008-i39",
+     "p008-i40",
+     "p008-i41",
+     "p009-i1",
+     "p009-i2",
+     "p009-i3",
+     "p009-i4",
+     "p009-i14"
+    ],
+    "recalls": [
+     "p008-i5",
+     "p008-i8"
+    ],
+    "builds_on": [
+     "a10"
+    ],
+    "prerequisite": "Chemiosmosis, concentration and charge gradients, ADP and Pi.",
+    "opens_with": "Comparison: light-driven aur redox-driven gradients ka common bridge kya hai?",
+    "recall_line": "ETS ne proton gradient banaya aur oxygen ko terminal electrons diye.",
+    "next_question": "One glucose ka theoretical ATP balance kitna banta hai?",
+    "story": [
+     "Light versus redox energy source explain karke oxidative phosphorylation ka naam justify karo.",
+     "Reader invitation ko apne words mein chemiosmotic bridge recall banao.",
+     "Integral F₀ channel aur peripheral matrix-facing F₁ catalytic head ke jobs separate karo.",
+     "Worked example: book ke four H⁺ intermembrane space se F₀ ke through matrix mein pass karao; F₁ par ADP + Pi → one ATP.",
+     "Figure 12.5 ke every label aur distinct proton/reaction arrows padho.",
+     "Four H⁺ per ATP ko book-specific statement rakho; donor yields dobara teach mat karo."
+    ],
+    "analogy": {
+     "for": "Gradient-driven synthesis",
+     "picture": "Dam ka stored height difference channelled flow se turbine ka kaam chalata hai.",
+     "why_it_fits": "Stored gradient, downhill flow aur coupling connect hote hain."
+    },
+    "examples": [
+     "Four H⁺ ki F₀ se inward passage ko F₁ par one ATP formation se couple karna, NCERT statement ke mutabik."
+    ],
+    "real_world": [],
+    "terms": [
+     "photophosphorylation",
+     "chemiosmotic hypothesis",
+     "ATP synthase (complex V)",
+     "F₁ headpiece",
+     "peripheral membrane protein complex",
+     "integral membrane protein complex",
+     "catalytic site",
+     "electrochemical proton gradient",
+     "intermembrane space"
+    ],
+    "outside_book": [],
+    "saman": [
+     {
+      "id": "s1",
+      "shows": "Light versus redox feeding a common gradient principle",
+      "kind": "table",
+      "for_items": [
+       "p008-i39",
+       "p008-i40",
+       "p008-i41"
+      ],
+      "why": "Explains energy-source comparison.",
+      "reuse_of": ""
+     },
+     {
+      "id": "s2",
+      "shows": "Figure 12.5 with every label and four-proton return",
+      "kind": "cutaway",
+      "for_items": [
+       "p009-i1",
+       "p009-i2",
+       "p009-i3",
+       "p009-i4",
+       "p009-i14"
+      ],
+      "why": "Locates channel, catalytic site and flow direction.",
+      "reuse_of": ""
+     }
+    ],
+    "minutes": 7
+   },
+   {
+    "id": "a12",
+    "section": "12.5",
+    "title": "38 ATP: model, guarantee nahi",
+    "question": "38 ATP ka hisaab kin assumptions par tikta hai?",
+    "teaches": [
+     "p009-i15",
+     "p009-i16",
+     "p009-i17",
+     "p009-i18",
+     "p009-i19",
+     "p009-i20",
+     "p009-i21",
+     "p009-i22",
+     "p010-i1",
+     "p010-i2",
+     "p010-i3",
+     "p010-i4"
+    ],
+    "recalls": [
+     "p004-i32",
+     "p007-i32",
+     "p008-i6",
+     "p005-i6"
+    ],
+    "builds_on": [
+     "a11"
+    ],
+    "prerequisite": "Per-glucose yields, net ATP and book carrier-yield convention.",
+    "opens_with": "Ledger challenge: 30 + 4 + 4 = 38—har living cell ki yahi receipt?",
+    "recall_line": "ATP synthesis clear hai; direct ATP aur carrier-derived ATP ab jodenge.",
+    "next_question": "Alternative fuels kahaan enter aur intermediates kahaan withdraw hote hain?",
+    "story": [
+     "Four assumptions kholo: orderly sequence, glycolytic NADH ka oxidative use, no withdrawal aur only glucose input.",
+     "NADH-transfer wording ko unrestricted membrane diffusion mat samjho; actual reducing-equivalent transfer shuttle arrangements se hota hai.",
+     "Real simultaneous pathways, input/withdrawal, ongoing ATP use aur enzyme regulation contrast karo.",
+     "Worked example: ten NADH × three = thirty; two FADH₂ × two = four; net substrate-level equivalents two plus two = four; theoretical total thirty-eight.",
+     "Reader-talk ko matched fermentation/aerobic comparison banao: partial versus complete breakdown, two net ATP versus many more.",
+     "Slow fermentation versus vigorous aerobic NADH oxidation ki book wording state karo, universal rate law nahi.",
+     "Conditional theoretical result ko guaranteed physiological yield se separate conclude karo."
+    ],
+    "analogy": {
+     "for": "Theoretical account",
+     "picture": "Ideal travel budget jisme route fixed aur extra stops nahi.",
+     "why_it_fits": "Useful model total aur changing real conditions ka difference dikhata hai."
+    },
+    "examples": [
+     "One glucose ka NCERT ledger: 10×3 + 2×2 + 2 + 2 = theoretical 38 ATP."
+    ],
+    "real_world": [],
+    "terms": [
+     "net gain",
+     "assumptions",
+     "sequential",
+     "TCA cycle",
+     "ETS",
+     "NADH",
+     "intermediates",
+     "alternative substrates",
+     "simultaneously",
+     "enzymatic rates",
+     "partial breakdown",
+     "completely degraded"
+    ],
+    "outside_book": [
+     {
+      "what": "Reducing-equivalent shuttle arrangements rather than free inner-membrane NADH diffusion",
+      "why": "Clarifies the accounting assumption."
+     }
+    ],
+    "saman": [
+     {
+      "id": "s1",
+      "shows": "Per-glucose ATP ledger",
+      "kind": "table",
+      "for_items": [
+       "p009-i15",
+       "p009-i16",
+       "p009-i22"
+      ],
+      "why": "Derives the conditional 38 total.",
+      "reuse_of": ""
+     },
+     {
+      "id": "s2",
+      "shows": "Four assumptions beside real network behaviour",
+      "kind": "diagram",
+      "for_items": [
+       "p009-i17",
+       "p009-i18",
+       "p009-i19",
+       "p009-i20",
+       "p009-i21"
+      ],
+      "why": "Makes limitations explicit.",
+      "reuse_of": ""
+     },
+     {
+      "id": "s3",
+      "shows": "Fermentation/aerobic comparison on matched criteria",
+      "kind": "table",
+      "for_items": [
+       "p010-i1",
+       "p010-i2",
+       "p010-i3",
+       "p010-i4"
+      ],
+      "why": "Organises completeness, ATP and NADH contrasts.",
+      "reuse_of": ""
+     }
+    ],
+    "minutes": 9
+   },
+   {
+    "id": "a13",
+    "section": "12.6",
+    "title": "Respiration sirf breakdown nahi",
+    "question": "Entry-exit network respiration ko amphibolic kaise banata hai?",
+    "teaches": [
+     "p010-i5",
+     "p010-i6",
+     "p010-i7",
+     "p010-i8",
+     "p010-i9",
+     "p010-i10",
+     "p010-i11",
+     "p010-i12",
+     "p010-i13",
+     "p010-i14",
+     "p011-i1",
+     "p011-i17"
+    ],
+    "recalls": [
+     "p009-i19",
+     "p009-i20",
+     "p002-i7"
+    ],
+    "builds_on": [
+     "a12"
+    ],
+    "prerequisite": "Fat/protein building blocks and respiratory landmarks.",
+    "opens_with": "Need-switch puzzle: fatty acids jalani nahi, banani hain—acetyl CoA ka kya hoga?",
+    "recall_line": "Ideal ATP model mein branches band the; real metabolism mein unhe kholenge.",
+    "next_question": "Different fuels oxygen aur carbon dioxide ratio kaise badalte hain?",
+    "story": [
+     "Glucose favoured, exclusive nahi; carbohydrates usually glucose ke through enter karte hain.",
+     "Worked example: oil-rich germinating seed ke fat se glycerol → PGAL aur fatty acids → acetyl CoA routes trace karo.",
+     "Proteases se amino acids, deamination ke baad structure-dependent pyruvate, acetyl CoA ya TCA entry dikhao.",
+     "Traditional catabolic label ke baad book question pose karo: breakdown role correct, exclusive description incomplete.",
+     "Acetyl CoA ko fatty-acid synthesis ke liye withdraw karke opening solve karo; protein synthesis/breakdown links bhi dikhao.",
+     "Evidence ke baad catabolism, anabolism aur amphibolic define karo.",
+     "Figure 12.6 ke every label aur schematic arrows padho; protein-to-pyruvate only possibility nahi, cycle ke paas water arrow overall respiration shorthand hai."
+    ],
+    "analogy": {
+     "for": "Shared intermediates",
+     "picture": "Rail junction par routes merge aur destination ke liye divert hote hain.",
+     "why_it_fits": "Entry aur withdrawal samjhata hai, whole-pathway reversal imply nahi karta."
+    },
+    "examples": [
+     "Oil-rich germinating seed ke stored fat ki two entry branches: glycerol via PGAL aur fatty acids via acetyl CoA."
+    ],
+    "real_world": [
+     "Oil-rich germinating seeds can use stored fats for metabolism and growth."
+    ],
+    "terms": [
+     "favoured",
+     "points of entry",
+     "glycerol",
+     "fatty acids",
+     "acetyl CoA",
+     "proteases",
+     "deamination",
+     "catabolic process",
+     "withdrawn",
+     "synthesis",
+     "respiratory intermediates",
+     "catabolism",
+     "anabolism",
+     "amphibolic pathway",
+     "metabolic pathways",
+     "Interrelationship"
+    ],
+    "outside_book": [
+     {
+      "what": "Oil-rich germinating seed as the fat-use setting",
+      "why": "Provides a concrete plant case."
+     }
+    ],
+    "saman": [
+     {
+      "id": "s1",
+      "shows": "Acetyl CoA input versus biosynthetic withdrawal",
+      "kind": "diagram",
+      "for_items": [
+       "p010-i5",
+       "p010-i10",
+       "p010-i11",
+       "p010-i12",
+       "p010-i13",
+       "p010-i14"
+      ],
+      "why": "Provides evidence for amphibolic function.",
+      "reuse_of": ""
+     },
+     {
+      "id": "s2",
+      "shows": "Figure 12.6 with every label and clarified alternative entry routes",
+      "kind": "diagram",
+      "for_items": [
+       "p010-i6",
+       "p010-i7",
+       "p010-i8",
+       "p010-i9",
+       "p011-i1",
+       "p011-i17"
+      ],
+      "why": "Shows convergence without overreading schematic arrows.",
+      "reuse_of": ""
+     }
+    ],
+    "minutes": 10
+   },
+   {
+    "id": "a14",
+    "section": "12.7",
+    "title": "RQ se fuel ka gas signature",
+    "question": "CO₂ output/O₂ input ratio substrate ke saath kyun badalta hai?",
+    "teaches": [
+     "p011-i18",
+     "p011-i19",
+     "p011-i20",
+     "p011-i21",
+     "p011-i22",
+     "p011-i23",
+     "p012-i1",
+     "p012-i2",
+     "p012-i3",
+     "p012-i4"
+    ],
+    "recalls": [
+     "p010-i8",
+     "p010-i9"
+    ],
+    "builds_on": [
+     "a13"
+    ],
+    "prerequisite": "Matching gas-volume units, coefficients and division.",
+    "opens_with": "Measurement puzzle: glucose ke six/six aur tripalmitin ke 102/145 ka ratio same?",
+    "recall_line": "Respiration mixed-fuel network hai; ab gas-volume ratio compare karenge.",
+    "next_question": "",
+    "story": [
+     "Oxygen consumed aur CO₂ evolved establish karke respiratory quotient/ratio define karo.",
+     "CO₂ volume numerator, O₂ volume denominator; matching units cancel, mass ratio nahi.",
+     "Complete carbohydrate oxidation ki condition ke saath glucose equation se six/six equals one calculate karo.",
+     "Worked example: tripalmitin equation se 102/145 approximately 0.7; tripalmitin triglyceride hai, single fatty acid nahi.",
+     "Fat below one aur protein about 0.9 compare karo; fuel composition oxygen requirement badalti hai.",
+     "Mixed-substrate qualifier se close karo: single-fuel reference values compulsory organism-wide exact values nahi; fats/proteins respiration mein participate kar sakte hain."
+    ],
+    "analogy": {
+     "for": "RQ direction",
+     "picture": "Output-per-input ratio: product upar, consumed resource neeche.",
+     "why_it_fits": "Orientation yaad rehti hai bina RQ ko ATP efficiency banaye."
+    },
+    "examples": [
+     "Tripalmitin oxidation mein 102 CO₂/145 O₂ = approximately 0.7 calculate karna."
+    ],
+    "real_world": [
+     "Mixed respiratory fuels mean whole-organism gas ratios need not equal pure-substrate reference values."
+    ],
+    "terms": [
+     "O₂",
+     "evolved",
+     "respiratory quotient (RQ)",
+     "volume",
+     "RQ",
+     "respiratory substrate",
+     "completely oxidised",
+     "Tripalmitin",
+     "proteins",
+     "pure proteins or fats"
+    ],
+    "outside_book": [
+     {
+      "what": "Comparable temperature and pressure for gas-volume comparisons",
+      "why": "Makes coefficient-to-volume interpretation explicit."
+     }
+    ],
+    "saman": [
+     {
+      "id": "s1",
+      "shows": "CO₂/O₂ fraction and matching-unit cancellation",
+      "kind": "diagram",
+      "for_items": [
+       "p011-i18",
+       "p011-i19",
+       "p011-i20",
+       "p011-i21",
+       "p011-i22"
+      ],
+      "why": "Establishes orientation and dimensionless result.",
+      "reuse_of": ""
+     },
+     {
+      "id": "s2",
+      "shows": "Glucose and tripalmitin equations, protein reference and mixed-fuel qualifier",
+      "kind": "table",
+      "for_items": [
+       "p011-i23",
+       "p012-i1",
+       "p012-i2",
+       "p012-i3",
+       "p012-i4"
+      ],
+      "why": "Derives and qualifies reference values.",
+      "reuse_of": ""
+     }
+    ],
+    "minutes": 7
+   }
+  ],
+  "practice": [
+   {
+    "item": "p013-i6",
+    "films": [
+     "a02",
+     "a04",
+     "a05",
+     "a06",
+     "a07",
+     "a09",
+     "a12"
+    ]
+   },
+   {
+    "item": "p013-i7",
+    "films": [
+     "a02",
+     "a13"
+    ]
+   },
+   {
+    "item": "p013-i8",
+    "films": [
+     "a05",
+     "a06"
+    ]
+   },
+   {
+    "item": "p013-i9",
+    "films": [
+     "a08",
+     "a09",
+     "a10",
+     "a11"
+    ]
+   },
+   {
+    "item": "p013-i10",
+    "films": [
+     "a08",
+     "a09",
+     "a10"
+    ]
+   },
+   {
+    "item": "p013-i11",
+    "films": [
+     "a10",
+     "a11"
+    ]
+   },
+   {
+    "item": "p013-i12",
+    "films": [
+     "a04",
+     "a05",
+     "a06",
+     "a07",
+     "a09",
+     "a12"
+    ]
+   },
+   {
+    "item": "p013-i13",
+    "films": [
+     "a12"
+    ]
+   },
+   {
+    "item": "p013-i14",
+    "films": [
+     "a13"
+    ]
+   },
+   {
+    "item": "p013-i15",
+    "films": [
+     "a14"
+    ]
+   },
+   {
+    "item": "p013-i16",
+    "films": [
+     "a10",
+     "a11"
+    ]
+   },
+   {
+    "item": "p013-i17",
+    "films": [
+     "a02",
+     "a04"
+    ]
+   }
+  ],
+  "recap": [
+   {
+    "item": "p012-i6",
+    "film": "a03"
+   },
+   {
+    "item": "p012-i7",
+    "film": "a02"
+   },
+   {
+    "item": "p012-i8",
+    "film": "a13"
+   },
+   {
+    "item": "p012-i9",
+    "film": "a06"
+   },
+   {
+    "item": "p012-i10",
+    "film": "a07"
+   },
+   {
+    "item": "p012-i11",
+    "film": "a08"
+   },
+   {
+    "item": "p012-i12",
+    "film": "a09"
+   },
+   {
+    "item": "p012-i13",
+    "film": "a11"
+   },
+   {
+    "item": "p013-i1",
+    "film": "a10"
+   },
+   {
+    "item": "p013-i2",
+    "film": "a11"
+   },
+   {
+    "item": "p013-i3",
+    "film": "a13"
+   },
+   {
+    "item": "p013-i4",
+    "film": "a14"
+   }
+  ]
+ },
+ "B": {
+  "shape": "B",
+  "chapter_flow": "b01 mein food se cellular energy ka sawaal aur plant-to-cell compartment journey ek baar; b02 mein local gas exchange aur oxygen-independent breakdown ki zaroorat; b03 mein glycolysis; b04 mein fermentation; b05 mein mitochondrial link reaction; b06 mein TCA; b07 mein ETS aur ATP synthase; b08 mein conditional ATP balance; b09 mein amphibolic network; b10 mein substrate-dependent RQ. Har film apne numbered section ki lines ko book order mein aage badhati hai.",
+  "films": [
+   {
+    "id": "b01",
+    "section": "",
+    "title": "Food ki energy cell ke kaam tak kaise pahunchti hai?",
+    "question": "Plants food banate hain, phir unhe respiration kyun chahiye?",
+    "teaches": [
+     "p001-i3",
+     "p001-i4",
+     "p001-i5",
+     "p001-i6",
+     "p001-i7",
+     "p001-i8",
+     "p001-i9",
+     "p001-i10",
+     "p001-i11",
+     "p002-i1",
+     "p002-i2",
+     "p002-i3",
+     "p002-i4",
+     "p002-i5",
+     "p002-i6",
+     "p002-i7"
+    ],
+    "recalls": [],
+    "builds_on": [],
+    "prerequisite": "Cells life activities karti hain; organic food mein chemical energy hoti hai; enzymes reactions control karte hain; oxidation mein electrons ka transfer hota hai.",
+    "opens_with": "Ek rooted plant hilta nahi—phir uske root tip ko energy kis kaam ke liye chahiye?",
+    "recall_line": "",
+    "next_question": "Plants ke paas lungs nahi hain, toh unke living cells ko respiratory gases kaise milti hain?",
+    "story": [
+     "Hum chapter ke opening par hain: breathing kyun essential hai aur plants-microbes kaise energy paate hain—saare opening sawaal saamne rakho.",
+     "Absorption, transport aur reproduction se dikhao ki movement na dikhne par bhi energy demand hoti hai; food oxidation energy ka source hai.",
+     "Photosynthesis light energy ko glucose, sucrose aur starch ki chemical energy mein store karti hai; green plants aur cyanobacteria ko include karo, cyanobacteria ko chloroplast mat do.",
+     "Ek hi spatial journey karo: plant → leaf → chloroplast-containing cell; typical non-green root se contrast karke food translocation ka worked example chalao.",
+     "Cow eating grass, carnivore ki indirect dependence aur dead matter par fungi se book ka photosynthetic food-source connection banao; plants aur microbes ke food wale sawaal answer karo. Different substrates ka energy yield same maanna zaroori nahi.",
+     "Isi cell map par chloroplast mein photosynthesis aur cytoplasm-mitochondria mein respiratory breakdown locate karo; breathing, digestion aur cellular respiration ko alag rakho.",
+     "Respiration aur respiratory substrates define karo: usual carbohydrates, lekin stated conditions mein fats, proteins aur organic acids bhi; overall oxidation energy release karti hai, isolated bond breaking nahi.",
+     "Enzyme-controlled steps → ATP synthesis → ATP breakdown → cellular work trace karo; har energy unit ATP mein trap nahi hoti. Carbon skeletons ko biosynthesis ki branch do."
+    ],
+    "analogy": {
+     "for": "ATP as energy currency",
+     "picture": "Food se mili value ko cell ki chalti currency ATP mein badalna, phir zaroorat ki jagah kharch karna.",
+     "why_it_fits": "Energy-yielding reactions aur energy-requiring work ke beech ATP ka transferable role clear hota hai; ATP ko permanent energy store nahi banata."
+    },
+    "examples": [
+     "Green leaf mein bana food growing non-green root tip tak follow karo; root cells us food ki oxidation se ATP paakar absorption aur growth ke kaam chalati hain."
+    ],
+    "real_world": [
+     "Growing root tips receive food made in green leaves.",
+     "Grazing cattle depend directly on plant food; fungi use dead and decaying matter."
+    ],
+    "terms": [
+     "absorption",
+     "transport",
+     "reproduction",
+     "breathing",
+     "oxidation",
+     "macromolecules",
+     "photosynthesis",
+     "cyanobacteria",
+     "chemical energy",
+     "carbohydrates",
+     "glucose",
+     "sucrose",
+     "starch",
+     "chloroplasts",
+     "superficial layers",
+     "tissues",
+     "organs",
+     "non-green parts",
+     "translocated",
+     "heterotrophic",
+     "herbivores",
+     "carnivores",
+     "Saprophytes",
+     "cellular respiration",
+     "ATP",
+     "cytoplasm",
+     "mitochondria",
+     "C-C bonds",
+     "respiratory substrates",
+     "organic acids",
+     "step-wise reactions",
+     "enzymes",
+     "energy currency",
+     "carbon skeleton",
+     "precursors",
+     "biosynthesis"
+    ],
+    "outside_book": [],
+    "saman": [
+     {
+      "id": "s1",
+      "shows": "Rooted plant with absorption, transport and reproduction linked to an energy requirement; separate human breathing panel.",
+      "kind": "diagram",
+      "for_items": [
+       "p001-i3",
+       "p001-i4",
+       "p001-i5",
+       "p001-i6"
+      ],
+      "why": "Visible stillness is separated from cellular activity, and breathing from energy release.",
+      "reuse_of": ""
+     },
+     {
+      "id": "s2",
+      "shows": "Single plant-to-leaf-to-cell cutaway locating chloroplast, cytoplasm and mitochondria; carbohydrate movement to a non-green root.",
+      "kind": "cutaway",
+      "for_items": [
+       "p001-i7",
+       "p001-i8",
+       "p001-i9",
+       "p001-i10",
+       "p002-i3"
+      ],
+      "why": "Establishes the chapter's spatial map once and explains food distribution.",
+      "reuse_of": ""
+     },
+     {
+      "id": "s3",
+      "shows": "Plant food flowing to herbivore, carnivore and dead matter to fungi; cyanobacteria shown separately.",
+      "kind": "diagram",
+      "for_items": [
+       "p001-i8",
+       "p001-i11",
+       "p002-i1"
+      ],
+      "why": "Traces the book's direct, indirect and decomposer food dependencies.",
+      "reuse_of": ""
+     },
+     {
+      "id": "s4",
+      "shows": "Alternative respiratory substrates feeding enzyme-controlled oxidation; energy branch through ATP to work and carbon-skeleton branch to synthesis.",
+      "kind": "diagram",
+      "for_items": [
+       "p002-i2",
+       "p002-i4",
+       "p002-i5",
+       "p002-i6",
+       "p002-i7"
+      ],
+      "why": "Connects respiration's definition with both usable energy and biosynthetic material.",
+      "reuse_of": ""
+     }
+    ],
+    "minutes": 11
+   },
+   {
+    "id": "b02",
+    "section": "12.1",
+    "title": "Lungs ke bina plant ka gas exchange",
+    "question": "Plants bina specialised respiratory organs ke kaise respire karte hain?",
+    "teaches": [
+     "p002-i9",
+     "p002-i10",
+     "p002-i11",
+     "p003-i1",
+     "p003-i2",
+     "p003-i3",
+     "p003-i4",
+     "p003-i5",
+     "p003-i6",
+     "p003-i7",
+     "p003-i8",
+     "p003-i9",
+     "p003-i10",
+     "p003-i11",
+     "p003-i12"
+    ],
+    "recalls": [
+     "p002-i2",
+     "p002-i6"
+    ],
+    "builds_on": [
+     "b01"
+    ],
+    "prerequisite": "Diffusion concentration gradient ke along hoti hai; living aur dead tissues alag hain; chemical equations mein coefficients aur subscripts alag hote hain.",
+    "opens_with": "Ek mote woody trunk ka cross-section dekho: kya oxygen ko centre tak har cell ke liye jaana padega?",
+    "recall_line": "Pichhli film mein food oxidation ko ATP aur cellular work se joda tha; ab us respiration ki gas supply dekhenge.",
+    "next_question": "Oxygen ke bina glucose se pyruvic acid banane wali glycolysis ke ten steps mein kya hota hai?",
+    "story": [
+     "Hum 12.1 mein hain: plants ko O₂ chahiye aur CO₂ nikalti hai, lekin stomata aur lenticels gas exchange karte hain, lungs nahi.",
+     "Teen reasons assemble karo: largely local gas exchange, animals se lower respiratory demand, aur short diffusion distances; photosynthesising cells mein internal O₂ release ki condition rakho.",
+     "Thick stems-roots wala in-text objection pose karo; woody stem ke thin living layers, bark, lenticels aur supporting dead interior se book ka answer samjhao, har interior cell dead hone ka universal rule mat banao.",
+     "Loose parenchyma ki interconnected air spaces se internal air contact dikhao; very little inter-part gas transport ko zero mat bolo.",
+     "Worked example: glucose equation mein dono taraf 6 C, 12 H aur 18 O count karo. Combustion ki major heat loss ko controlled small energy steps aur ATP coupling se contrast karo, pehle ka ATP mechanism repeat nahi.",
+     "O₂ unavailable situations ka sawaal pose karke oxygen-poor habitat answer do; early oxygen-poor Earth aur modern anaerobic adaptations ko connect karo.",
+     "Facultative aur obligately anaerobic requirements distinguish karo; glucose ka oxygen-independent partial oxidation pyruvic acid tak glycolysis ke naam se introduce karo, detailed pathway agle section mein."
+    ],
+    "analogy": {
+     "for": "Short local diffusion paths",
+     "picture": "Ek bade building mein har room ke paas opening ho, toh ek central air-delivery route par dependence kam hoti hai.",
+     "why_it_fits": "Local access ka point clear karta hai; plant mein fans ya active gas pumping imply nahi karta."
+    },
+    "examples": [
+     "C₆H₁₂O₆ + 6O₂ → 6CO₂ + 6H₂O mein reactants aur products par 6 carbon, 12 hydrogen aur 18 oxygen atoms count karke equation balance verify karo."
+    ],
+    "real_world": [
+     "Gas exchange through lenticels in woody stems.",
+     "Waterlogged soil can limit oxygen availability around roots."
+    ],
+    "terms": [
+     "gaseous exchange",
+     "stomata",
+     "lenticels",
+     "its own gas-exchange needs",
+     "rates",
+     "When cells photosynthesise",
+     "diffuse",
+     "bark",
+     "mechanical support",
+     "parenchyma",
+     "interconnected network of air spaces",
+     "complete combustion",
+     "C₆H₁₂O₆",
+     "6O₂",
+     "6CO₂ + 6H₂O",
+     "Energy",
+     "catabolise",
+     "synthesise",
+     "coupled",
+     "oxygen is utilised",
+     "anaerobic conditions",
+     "facultative anaerobes",
+     "obligate",
+     "enzymatic machinery",
+     "partial oxidation",
+     "pyruvic acid",
+     "glycolysis"
+    ],
+    "outside_book": [
+     {
+      "what": "Waterlogged soil as an oxygen-poor situation.",
+      "why": "Answers the book's open question with a concrete plant-related case."
+     },
+     {
+      "what": "Local-opening building analogy.",
+      "why": "Clarifies short diffusion distances without introducing a new biological mechanism."
+     }
+    ],
+    "saman": [
+     {
+      "id": "s1",
+      "shows": "Woody stem cross-section with bark, lenticels, thin living regions and supporting interior.",
+      "kind": "cutaway",
+      "for_items": [
+       "p002-i9",
+       "p003-i1",
+       "p003-i2",
+       "p003-i3"
+      ],
+      "why": "Resolves the thick-organ diffusion puzzle directly.",
+      "reuse_of": ""
+     },
+     {
+      "id": "s2",
+      "shows": "Local exchange arrows at leaf, stem and root; low respiratory flow, photosynthetic O₂ and connected parenchyma air spaces.",
+      "kind": "diagram",
+      "for_items": [
+       "p002-i10",
+       "p002-i11",
+       "p003-i4"
+      ],
+      "why": "Makes all three reasons for managing without respiratory organs visible.",
+      "reuse_of": ""
+     },
+     {
+      "id": "s3",
+      "shows": "Balanced glucose oxidation with atom counters, heat release and small ATP-coupled energy steps.",
+      "kind": "diagram",
+      "for_items": [
+       "p003-i5",
+       "p003-i6",
+       "p003-i7"
+      ],
+      "why": "Distinguishes the overall equation from the controlled pathway.",
+      "reuse_of": ""
+     },
+     {
+      "id": "s4",
+      "shows": "Oxygen-rich versus oxygen-poor settings, early Earth, facultative/obligate condition cards and glucose-to-pyruvate endpoint.",
+      "kind": "diagram",
+      "for_items": [
+       "p003-i8",
+       "p003-i9",
+       "p003-i10",
+       "p003-i11",
+       "p003-i12"
+      ],
+      "why": "Introduces oxygen-independent partial oxidation without pre-teaching its reactions.",
+      "reuse_of": ""
+     }
+    ],
+    "minutes": 11
+   },
+   {
+    "id": "b03",
+    "section": "12.2",
+    "title": "Glycolysis: 6 carbons, do trioses aur ATP ka hisaab",
+    "question": "Glycolysis glucose ko pyruvate mein badalte hue kya spend aur capture karti hai?",
+    "teaches": [
+     "p003-i14",
+     "p003-i15",
+     "p003-i16",
+     "p004-i1",
+     "p004-i2",
+     "p004-i3",
+     "p004-i4",
+     "p004-i5",
+     "p004-i6",
+     "p004-i7",
+     "p004-i8",
+     "p004-i32",
+     "p004-i33",
+     "p005-i1",
+     "p005-i2"
+    ],
+    "recalls": [
+     "p003-i12"
+    ],
+    "builds_on": [
+     "b02"
+    ],
+    "prerequisite": "ATP phosphate donate kar sakta hai; NAD⁺ reduction electrons capture karti hai; carbon counts aur molecule counts alag hain.",
+    "opens_with": "Number puzzle: do ATP kharch karke glycolysis chaar ATP banaye, toh direct synthesis aur net gain kya honge?",
+    "recall_line": "Hum glucose se pyruvic acid tak oxygen-independent partial oxidation ka naam glycolysis rakh chuke hain.",
+    "next_question": "Fermentation pyruvate ko process karke NAD⁺ kaise wapas deti hai?",
+    "story": [
+     "Hum 12.2 ke cytoplasm mein hain: glycos aur lysis se naam kholo; Embden, Meyerhof aur Parnas se EMP naam yaad karao.",
+     "Plants mein sucrose aur storage carbohydrates supply dete hain; invertase sucrose ko glucose-fructose mein split karta hai. Hexokinase aur glucose → glucose-6-phosphate → fructose-6-phosphate sequence establish karo.",
+     "Fructose wali printed wording ko literal fructose → glucose-6-phosphate direct reaction mat banao; sugar entries downstream converge karti hain.",
+     "Teacher invitation ko task banao: Figure 12.1 chalte waqt ATP use, ATP synthesis aur NADH formation ke side arrows mark karo.",
+     "Worked example: ek glucose ke ten reactions chalao; do ATP investment, fructose-1,6-bisphosphate splitting, DHAP-PGAL interconversion aur do PGAL streams track karo.",
+     "PGAL oxidation mein inorganic phosphate add aur NAD⁺ reduce hota hai; BPGA → PGA aur PEP → pyruvate par phosphate ADP ko milta hai. 2-PGA aur PEP formation ki water loss bhi figure mein padho.",
+     "In-text calculation answer karo: four ATP directly synthesised, minus two invested = two net; two NADH aur two pyruvate alag outputs hain.",
+     "Pyruvate ke cellular-need-dependent three fates identify karo: lactic acid fermentation, alcoholic fermentation aur aerobic respiration. Complete oxidation ke oxygen-supported route mein Krebs cycle ek component hai, poora aerobic respiration ka synonym nahi."
+    ],
+    "analogy": {
+     "for": "Post-split doubling",
+     "picture": "Ek six-bead string do three-bead strings bane; ab neeche ka har operation dono strings par hota hai.",
+     "why_it_fits": "Per-reaction type aur per-glucose molecule yield ka difference visible rehta hai."
+    },
+    "examples": [
+     "Ek glucose ko Figure 12.1 ke ten reactions mein follow karo: 2 ATP invest, 2 PGAL ki oxidation se 2 NADH, aur dono ATP-forming reaction types ki do-do occurrences se 4 gross ATP; net gain 2 ATP aur endpoint 2 pyruvate."
+    ],
+    "real_world": [
+     "Plants use sucrose-derived sugars and stored carbohydrates to supply respiratory metabolism."
+    ],
+    "terms": [
+     "glycos",
+     "lysis",
+     "EMP pathway",
+     "two molecules of pyruvic acid",
+     "storage",
+     "invertase",
+     "phosphorylated",
+     "isomerises",
+     "hexokinase",
+     "NADH + H⁺",
+     "bisphosphate",
+     "triose phosphate",
+     "PGAL",
+     "redox-equivalents",
+     "inorganic phosphate",
+     "BPGA",
+     "PGA",
+     "PEP",
+     "6C / 3C / 2 ×",
+     "metabolic fate",
+     "unicellular eukaryotes",
+     "complete oxidation"
+    ],
+    "outside_book": [
+     {
+      "what": "Clarification of fructose entry: do not read the wording as a direct fructose-to-glucose-6-phosphate reaction.",
+      "why": "Prevents learning an incorrect sugar conversion while retaining the book's convergence point."
+     },
+     {
+      "what": "Bead-string analogy.",
+      "why": "Makes the doubling after triose formation explicit."
+     }
+    ],
+    "saman": [
+     {
+      "id": "s1",
+      "shows": "ATP puzzle counters and EMP scientist-name initials.",
+      "kind": "table",
+      "for_items": [
+       "p003-i14",
+       "p004-i32"
+      ],
+      "why": "Separates the name recall from gross/net calculation.",
+      "reuse_of": ""
+     },
+     {
+      "id": "s2",
+      "shows": "Sucrose cleavage and carbohydrate supply feeding the cytoplasmic pathway, with qualified fructose entry.",
+      "kind": "diagram",
+      "for_items": [
+       "p003-i15",
+       "p003-i16",
+       "p004-i1"
+      ],
+      "why": "Explains where plant glycolytic sugar comes from.",
+      "reuse_of": ""
+     },
+     {
+      "id": "s3",
+      "shows": "Complete Figure 12.1 sequence and all labels, carbon counts, ATP/ADP, NAD⁺/NADH + H⁺ and H₂O side arrows; doubled lower stream.",
+      "kind": "diagram",
+      "for_items": [
+       "p004-i2",
+       "p004-i3",
+       "p004-i4",
+       "p004-i5",
+       "p004-i6",
+       "p004-i7",
+       "p004-i8",
+       "p004-i32"
+      ],
+      "why": "Integrates ten reactions with investment, redox capture and payoff without losing either triose.",
+      "reuse_of": ""
+     },
+     {
+      "id": "s4",
+      "shows": "Pyruvate junction with three named fates and partial versus complete oxidation endpoints.",
+      "kind": "diagram",
+      "for_items": [
+       "p004-i33",
+       "p005-i1",
+       "p005-i2"
+      ],
+      "why": "Leaves detailed branch chemistry for the following sections.",
+      "reuse_of": ""
+     }
+    ],
+    "minutes": 12
+   },
+   {
+    "id": "b04",
+    "section": "12.3",
+    "title": "Fermentation: NAD⁺ ki wapsi, ATP ki chhoti kamai",
+    "question": "Fermentation mein pyruvate aur NADH ka kya hota hai?",
+    "teaches": [
+     "p005-i4",
+     "p005-i5",
+     "p005-i6",
+     "p005-i7",
+     "p005-i8",
+     "p005-i9",
+     "p005-i10",
+     "p005-i11",
+     "p005-i12",
+     "p005-i13",
+     "p005-i28",
+     "p006-i1",
+     "p006-i2"
+    ],
+    "recalls": [
+     "p004-i32",
+     "p005-i1"
+    ],
+    "builds_on": [
+     "b03"
+    ],
+    "prerequisite": "NAD⁺ electron acceptor hai; NADH reducing agent ho sakta hai; glycolysis ka net ATP aur pyruvate output maloom hai.",
+    "opens_with": "Naturally fermenting liquid mein alcohol badhta jaaye, toh yeast hamesha zinda rehkar aur alcohol bana sakti hai?",
+    "recall_line": "Glycolysis ne do pyruvate, do NADH aur do net ATP diye; ab anaerobic pyruvate branches kholte hain.",
+    "next_question": "Aerobic route mein pyruvate mitochondrion ke andar pahunchkar acetyl CoA kaise banta hai?",
+    "story": [
+     "Hum 12.3 mein hain: yeast ka worked example lo—pyruvate decarboxylase se CO₂ removal, phir alcohol dehydrogenase se ethanol formation; acetaldehyde ko connecting intermediate dikhao.",
+     "Some bacteria aur oxygen-inadequate exercising muscle mein lactate dehydrogenase pyruvate ko lactic acid mein reduce karta hai; exercise ka matlab automatically oxygen absence nahi.",
+     "Figure 12.2 ke condensed trunk aur dono branches padho: NADH + H⁺ reducing agent hai aur NAD⁺ regenerate hota hai. Naya ATP fermentation branch se add nahi hota.",
+     "ATP question pose aur answer karo: 4 formed − 2 spent = 2 net per glucose, dono branches mein; less than 7% energy released aur uska bhi sab ATP mein trap nahi.",
+     "Acid/alcohol accumulation hazardous hai. Book ke about 13% alcohol par yeast death se natural-fermentation maximum ka approximate answer nikalo.",
+     "Higher-alcohol beverage question ka conceptual answer distillation do, preparation instructions nahi; ise outside-book explanation mark karo.",
+     "Zyada ATP aur complete oxidation wala split-page question poora padhkar answer karo: aerobic respiration oxygen ki presence mein complete oxidation karti hai; post-glycolytic eukaryotic steps mitochondria mein honge. Spatial journey dobara mat karo."
+    ],
+    "analogy": {
+     "for": "NAD⁺ regeneration",
+     "picture": "Electron uthane wala reusable carrier load dekar khaali hota hai, phir glycolysis mein dobara load le sakta hai.",
+     "why_it_fits": "Fermentation ki carrier-recycling need ko ATP production se alag rakhta hai."
+    },
+    "examples": [
+     "Yeast mein ek pyruvate se decarboxylase CO₂ hata kar acetaldehyde banata hai; alcohol dehydrogenase ke step par NADH + H⁺ reducing power deta hai, ethanol banta hai aur NAD⁺ glycolysis ke liye regenerate hota hai."
+    ],
+    "real_world": [
+     "Alcohol accumulation limits natural yeast fermentation.",
+     "Oxygen-limited exercising muscles can form lactate."
+    ],
+    "terms": [
+     "fermentation",
+     "pyruvic acid decarboxylase",
+     "alcohol dehydrogenase",
+     "lactate dehydrogenase",
+     "reduced",
+     "reducing agent",
+     "reoxidised",
+     "high energy bonds of ATP",
+     "hazardous",
+     "concentration",
+     "major pathways",
+     "Aerobic respiration",
+     "substrate",
+     "O₂, CO₂, water"
+    ],
+    "outside_book": [
+     {
+      "what": "Distillation can concentrate alcohol beyond natural fermentation levels.",
+      "why": "Answers the book's open beverage question without treating this as a printed statement."
+     },
+     {
+      "what": "Reusable loaded/empty carrier analogy.",
+      "why": "Explains why NAD⁺ regeneration supports continued glycolysis."
+     }
+    ],
+    "saman": [
+     {
+      "id": "s1",
+      "shows": "Fermenting liquid with yeast activity and an approximate 13% alcohol threshold.",
+      "kind": "graph",
+      "for_items": [
+       "p005-i8",
+       "p005-i10",
+       "p005-i11",
+       "p005-i12"
+      ],
+      "why": "Connects product accumulation to the natural-fermentation limit; threshold is the book's approximation, not experimental data.",
+      "reuse_of": ""
+     },
+     {
+      "id": "s2",
+      "shows": "Figure 12.2 with every label, condensed glycolytic arrows, lactate and ethanol + CO₂ branches, enzyme annotations and NADH-to-NAD⁺ recycling.",
+      "kind": "diagram",
+      "for_items": [
+       "p005-i4",
+       "p005-i5",
+       "p005-i6",
+       "p005-i13"
+      ],
+      "why": "Links carbon fate with the opposite coenzyme transformations.",
+      "reuse_of": ""
+     },
+     {
+      "id": "s3",
+      "shows": "Two-net-ATP tally, less-than-7% released-energy bracket, and contrast with complete aerobic oxidation.",
+      "kind": "table",
+      "for_items": [
+       "p005-i7",
+       "p005-i9",
+       "p005-i28",
+       "p006-i1",
+       "p006-i2"
+      ],
+      "why": "Distinguishes energy release, ATP capture and the motivation for aerobic respiration.",
+      "reuse_of": ""
+     }
+    ],
+    "minutes": 10
+   },
+   {
+    "id": "b05",
+    "section": "12.4",
+    "title": "Pyruvate se acetyl CoA: matrix ka entry step",
+    "question": "Aerobic respiration ke do crucial events kya hain aur pyruvate ka entry reaction kaise hota hai?",
+    "teaches": [
+     "p006-i4",
+     "p006-i5",
+     "p006-i6",
+     "p006-i7",
+     "p006-i8",
+     "p006-i9",
+     "p006-i10",
+     "p006-i11"
+    ],
+    "recalls": [
+     "p006-i2",
+     "p003-i15"
+    ],
+    "builds_on": [
+     "b03",
+     "b04"
+    ],
+    "prerequisite": "Pyruvate three-carbon hai; mitochondrial compartments aur NAD⁺ reduction maloom hain.",
+    "opens_with": "Matrix ke entry par ek 3-carbon pyruvate aaya—2-carbon acetyl group banega toh teesra carbon kahan jaayega?",
+    "recall_line": "Fermentation ke baad humne complete oxidation aur zyada ATP ke liye oxygen-supported aerobic route khola tha.",
+    "next_question": "Acetyl CoA ka two-carbon group TCA cycle mein enter karke acceptor ko kaise regenerate karta hai?",
+    "story": [
+     "Hum 12.4 mein hain: cytoplasmic pyruvate ka mitochondrial transport dikhao; camera organelle par hi rahe.",
+     "Do crucial jobs separate karo: matrix mein substrate oxidation aur total three CO₂ per completely oxidised pyruvate; inner membrane par electrons ko O₂ tak transfer karke ATP synthesis.",
+     "Worked molecule: one pyruvate ki oxidative decarboxylation mein one CO₂ nikalo, remaining acetyl group CoA ko do aur NAD⁺ ko NADH + H⁺ banao.",
+     "Pyruvic/pyruvate dehydrogenase enzyme complex, several coenzymes including NAD⁺ aur CoA, aur arrow par Mg²⁺ read karao; Mg²⁺ product nahi.",
+     "Per-pyruvate output ko do pyruvates per glucose se double karo: two acetyl CoA, two CO₂, two NADH; total three CO₂ ko link reaction ka yield mat samjho.",
+     "Hans Krebs ka short naming moment do; acetyl CoA ko cyclic TCA/Krebs route ke entrance par chhodo, cycle ka mechanism agle sub-heading mein."
+    ],
+    "analogy": {
+     "for": "CoA carrying an acetyl group",
+     "picture": "CoA ek detachable holder hai jo two-carbon acetyl group ko agle reaction tak lekar jaata hai.",
+     "why_it_fits": "Acetyl group aur carrier ko ek hi carbon fuel samajhne ki galti rokta hai."
+    },
+    "examples": [
+     "Matrix mein ek 3-carbon pyruvate ka link reaction work through karo: 1 CO₂ release, 1 two-carbon acetyl CoA aur 1 NADH; ek glucose ke dono pyruvates ke liye outputs double karo."
+    ],
+    "real_world": [],
+    "terms": [
+     "pyruvate",
+     "molecular O₂",
+     "matrix",
+     "inner membrane",
+     "glycolytic catabolism",
+     "oxidative decarboxylation",
+     "pyruvic dehydrogenase",
+     "coenzymes",
+     "NAD⁺ / NADH",
+     "CoA / Acetyl CoA",
+     "Mg²⁺",
+     "H⁺",
+     "two molecules of NADH",
+     "tricarboxylic acid cycle",
+     "Krebs’ cycle"
+    ],
+    "outside_book": [
+     {
+      "what": "Detachable-holder analogy for CoA.",
+      "why": "Separates the acetyl cargo from its carrier."
+     }
+    ],
+    "saman": [
+     {
+      "id": "s1",
+      "shows": "Pyruvate at mitochondrial transport boundary and matrix reaction site; inner membrane marked as a separate functional region.",
+      "kind": "cutaway",
+      "for_items": [
+       "p006-i4",
+       "p006-i5",
+       "p006-i6",
+       "p006-i7"
+      ],
+      "why": "Locates the two crucial aerobic events without repeating the whole-plant zoom.",
+      "reuse_of": ""
+     },
+     {
+      "id": "s2",
+      "shows": "Link-reaction equation with three carbon markers splitting into acetyl CoA and CO₂; NAD reduction, CoA and Mg²⁺ correctly positioned.",
+      "kind": "molecule",
+      "for_items": [
+       "p006-i8",
+       "p006-i9"
+      ],
+      "why": "Explains oxidative decarboxylation rather than merely naming it.",
+      "reuse_of": ""
+     },
+     {
+      "id": "s3",
+      "shows": "One-versus-two-pyruvate yield table and acetyl CoA entering an unopened TCA loop labelled Hans Krebs.",
+      "kind": "table",
+      "for_items": [
+       "p006-i10",
+       "p006-i11"
+      ],
+      "why": "Prevents per-glucose counting errors and establishes the next pathway's name.",
+      "reuse_of": ""
+     }
+    ],
+    "minutes": 6
+   },
+   {
+    "id": "b06",
+    "section": "12.4.1",
+    "title": "TCA: carbon nikalta hai, OAA laut aata hai",
+    "question": "Krebs’ cycle mein carbon aur energy carriers ka kya hisaab hai?",
+    "teaches": [
+     "p006-i13",
+     "p006-i14",
+     "p007-i1",
+     "p007-i2",
+     "p007-i3",
+     "p007-i4",
+     "p007-i5",
+     "p007-i31",
+     "p007-i32",
+     "p007-i33"
+    ],
+    "recalls": [
+     "p006-i9",
+     "p006-i10"
+    ],
+    "builds_on": [
+     "b05"
+    ],
+    "prerequisite": "Acetyl group two-carbon hai; oxidation loads electron carriers; ATP-equivalent aur carrier molecule counts alag hain.",
+    "opens_with": "Cycle puzzle: 2-carbon acetyl group aata hai, do CO₂ nikalte hain—phir 4-carbon OAA har turn ke liye kaise bachta hai?",
+    "recall_line": "Link reaction ne acetyl CoA aur NADH diye the; ab acetyl group matrix ke TCA cycle mein enter karega.",
+    "next_question": "NADH aur FADH₂ ki stored energy ATP mein kaise badlegi, aur oxygen exactly kahan use hogi?",
+    "story": [
+     "Hum 12.4.1 mein hain: acetyl group + OAA + water ko citrate synthase se citric acid mein jodo; CoA release aur 2 + 4 = 6 count dikhao.",
+     "Citrate → isocitrate rearrangement, phir successive decarboxylations se α-ketoglutaric acid aur succinyl-CoA tak jao; rearrangement mein carbon loss nahi.",
+     "Succinyl-CoA → succinic acid par GTP substrate-level phosphorylation samjhao; GTP-to-GDP coupling se ATP banta hai, dono ko separate gains mat gino.",
+     "Figure 12.3 ke abbreviated stretches, succinic acid, malic acid aur OAA return trace karo; three NAD reductions aur one FAD reduction ke sites mark karo. Printed FAD⁺ ko standard oxidised FAD notation se clarify karo.",
+     "Worked example: one acetyl entry ke liye 2 CO₂, 3 NADH, 1 FADH₂, 1 GTP/ATP equivalent; OAA regenerated hai, net product nahi.",
+     "OAA availability aur NAD⁺/FAD regeneration ki need samjhao. Printed pyruvate-start equation mein link reaction include karke 3 CO₂, 4 NADH, 1 FADH₂ aur 1 ATP equivalent nikalo.",
+     "One glucose ke two pyruvates par matrix totals double karo: 8 NADH, 2 FADH₂, 2 ATP equivalents; strict TCA-only NADH 6 hain, glycolytic NADH yahan included nahi.",
+     "In-text puzzle pose aur answer ka bridge do: oxygen directly abhi nahi aayi aur bulk energy carriers mein hai; unka oxidation aur ATP synthesis agle section mein."
+    ],
+    "analogy": {
+     "for": "Regenerated OAA",
+     "picture": "Roundabout ka entry junction har gaadi ke baad phir available hota hai; junction ko har arrival ka net output nahi ginte.",
+     "why_it_fits": "Cyclic acceptor regeneration samjhata hai, incoming acetyl carbons ki exact first-turn identity ka claim nahi karta."
+    },
+    "examples": [
+     "Ek acetyl CoA ke cycle turn mein 2C + 4C → 6C → 5C → 4C carbon sequence trace karo; 2 CO₂, 3 NADH, 1 FADH₂ aur 1 GTP count karo, aur regenerated OAA ko net output se alag rakho."
+    ],
+    "real_world": [],
+    "terms": [
+     "oxaloacetic acid (OAA)",
+     "condensation",
+     "citrate synthase",
+     "citric acid",
+     "isomerised",
+     "isocitrate",
+     "α-ketoglutaric acid",
+     "OAA",
+     "substrate level phosphorylation",
+     "GTP",
+     "GDP",
+     "NAD⁺",
+     "FADH₂",
+     "regeneration",
+     "C",
+     "Pi",
+     "Mitochondrial Matrix",
+     "ADP"
+    ],
+    "outside_book": [
+     {
+      "what": "Standard oxidised flavin notation is FAD rather than the printed FAD⁺.",
+      "why": "Keeps the book figure recognisable without teaching the superscript as standard notation."
+     },
+     {
+      "what": "Roundabout-junction analogy.",
+      "why": "Clarifies regeneration of an acceptor rather than its net production."
+     }
+    ],
+    "saman": [
+     {
+      "id": "s1",
+      "shows": "OAA-carbon puzzle and acetyl + OAA condensation with water, citrate synthase and CoA release.",
+      "kind": "molecule",
+      "for_items": [
+       "p006-i13"
+      ],
+      "why": "Makes the first acceptor, product and enzyme concrete.",
+      "reuse_of": ""
+     },
+     {
+      "id": "s2",
+      "shows": "Figure 12.3 with all labels and abbreviated stretches; link reaction visually outside the loop; carbon counts, NAD/FAD and GDP/GTP arrows.",
+      "kind": "diagram",
+      "for_items": [
+       "p006-i14",
+       "p007-i1",
+       "p007-i2",
+       "p007-i3",
+       "p007-i4",
+       "p007-i5"
+      ],
+      "why": "Integrates carbon loss, carrier capture, direct phosphorylation and OAA return.",
+      "reuse_of": ""
+     },
+     {
+      "id": "s3",
+      "shows": "Separate columns for one TCA turn, link-plus-turn per pyruvate, and matrix totals per glucose; printed summary equation alongside.",
+      "kind": "table",
+      "for_items": [
+       "p007-i31",
+       "p007-i32",
+       "p007-i33"
+      ],
+      "why": "Exposes accounting boundaries and the remaining reduced-carrier energy puzzle.",
+      "reuse_of": ""
+     }
+    ],
+    "minutes": 11
+   },
+   {
+    "id": "b07",
+    "section": "12.4.2",
+    "title": "ETS se proton gradient, gradient se ATP",
+    "question": "Electrons oxygen tak jaate hue ATP synthesis ko kaise power karte hain?",
+    "teaches": [
+     "p007-i35",
+     "p007-i36",
+     "p007-i37",
+     "p008-i1",
+     "p008-i2",
+     "p008-i3",
+     "p008-i4",
+     "p008-i5",
+     "p008-i6",
+     "p008-i7",
+     "p008-i8",
+     "p008-i32",
+     "p008-i39",
+     "p008-i40",
+     "p008-i41",
+     "p009-i1",
+     "p009-i2",
+     "p009-i3",
+     "p009-i4"
+    ],
+    "recalls": [
+     "p007-i3",
+     "p007-i33"
+    ],
+    "builds_on": [
+     "b06"
+    ],
+    "prerequisite": "Redox carriers electrons dete-lete hain; membrane compartments separated hain; earlier chemiosmotic principle mein concentration aur charge difference energy store karte hain.",
+    "opens_with": "Inner membrane par NADH aur FADH₂ ke do entry arrows dikhao: dono ek route par milenge, phir bhi ATP yields different kyun?",
+    "recall_line": "TCA ke baad bulk captured energy NADH aur FADH₂ mein thi, aur oxygen ka direct role abhi explain hona baaki tha.",
+    "next_question": "Ab saare stages ke outputs jodkar ek glucose ka theoretical ATP balance kya banega?",
+    "story": [
+     "Hum 12.4.2 ki inner mitochondrial membrane par hain, leaf se dobara zoom nahi: ETS ko successive carrier transfer define karo.",
+     "Worked example mein NADH ke two electrons I ke FMN/Fe-S se UQ tak follow karo; succinate → fumarate se II ke FAD/Fe-S wali entry common UQ route par merge karo. II ko I ke baad serial station mat banao.",
+     "Ubiquinol → III ke Cyt b, Fe-S, Cyt c₁ → mobile cytochrome c → IV trace karo; cytochrome c inner membrane ki outer surface par hai. IV mein a, a₃ aur two copper centres identify karo.",
+     "Electron energy, outward proton pumping aur ATP synthase coupling connect karo; NCERT donor convention 3 ATP/NADH aur 2 ATP/FADH₂ ko stated convention rakho, pictured H⁺ counts se exact ratio force mat karo.",
+     "Oxygen ka terminal-but-essential role answer karo: electron acceptance plus protons se water; terminal sink rukne par upstream carrier oxidation bhi rukti hai.",
+     "Figure 12.4 ke saare labels aur arrows read karo: I par 4H⁺, III par 4H⁺, IV par 2H⁺ outward; II pumping nahi. Water formation mein electrons include karo aur chemical protons ko pumping arrow se alag rakho.",
+     "Photophosphorylation se sirf energy-source comparison karo: light versus respiratory redox energy; teacher ki chemiosmosis recall invitation ko apne shabdon mein gradient-to-synthase connection banao.",
+     "Figure 12.5 par F₀ integral proton channel aur F₁ peripheral matrix-facing catalytic head distinguish karo; proton return ko ADP + Pi → ATP se couple karo.",
+     "Book ke 4H⁺ per ATP ko intermembrane space → matrix count karao; electrons ATP synthase se nahi guzarte aur F₀ ATP-synthesis catalytic site nahi."
+    ],
+    "analogy": {
+     "for": "Chemiosmotic coupling",
+     "picture": "Dam ke across jama paani ki potential energy aur controlled return se turbine ka chalna.",
+     "why_it_fits": "Electron transfer gradient banata hai aur proton return ATP synthesis chalata hai; electron aur proton paths alag rehte hain."
+    },
+    "examples": [
+     "Ek NADH ke two electrons ko complex I → UQ → III → cytochrome c → IV → oxygen tak follow karo; saath outward proton pumping mark karo, phir alag arrows se F₀ ke through proton return aur F₁ par ATP synthesis dikhao."
+    ],
+    "real_world": [
+     "Respiratory oxygen consumption ends in water formation, connecting oxygen supply with continued aerobic ATP production."
+    ],
+    "terms": [
+     "oxidised",
+     "Oxidative Phosphorylation",
+     "electron transport system",
+     "inner mitochondrial membrane",
+     "reducing equivalents",
+     "ubiquinone",
+     "ubiquinol",
+     "mobile carrier",
+     "cytochrome c oxidase",
+     "electron donor",
+     "final hydrogen acceptor",
+     "Electron Transport System (ETS)",
+     "½O₂",
+     "photophosphorylation",
+     "chemiosmotic hypothesis",
+     "ATP synthase (complex V)",
+     "F₁ headpiece",
+     "peripheral membrane protein complex",
+     "integral membrane protein complex",
+     "catalytic site",
+     "electrochemical proton gradient",
+     "intermembrane space",
+     "FMN",
+     "Fe-S",
+     "UQ/UQH₂",
+     "cytochrome c",
+     "complexes I–IV",
+     "F₀",
+     "CuA",
+     "CuB"
+    ],
+    "outside_book": [
+     {
+      "what": "Dam-and-turbine analogy for gradient-driven work.",
+      "why": "Explains the intermediate energy store and its controlled return flow."
+     },
+     {
+      "what": "Electron-balanced terminal reaction: ½O₂ + 2H⁺ + 2e⁻ → H₂O.",
+      "why": "Makes explicit the electrons shown entering IV separately in the printed diagram."
+     }
+    ],
+    "saman": [
+     {
+      "id": "s1",
+      "shows": "Two donor-entry routes at I and II converging on UQ, with book-convention 3-versus-2 ATP counters.",
+      "kind": "diagram",
+      "for_items": [
+       "p007-i35",
+       "p007-i36",
+       "p007-i37",
+       "p008-i1",
+       "p008-i6"
+      ],
+      "why": "Establishes donor-dependent entry without a repeated organelle journey.",
+      "reuse_of": ""
+     },
+     {
+      "id": "s2",
+      "shows": "Complete Figure 12.4, all complexes, internal and mobile carriers, compartments, electron arrows, charge separation and outward proton counts.",
+      "kind": "diagram",
+      "for_items": [
+       "p008-i2",
+       "p008-i3",
+       "p008-i4",
+       "p008-i5",
+       "p008-i7",
+       "p008-i8",
+       "p008-i32"
+      ],
+      "why": "Separates electron movement, pumped protons and water-forming chemistry while preserving all figure labels.",
+      "reuse_of": ""
+     },
+     {
+      "id": "s3",
+      "shows": "Light-driven versus redox-driven gradient formation with a shared gradient-to-ATP connection.",
+      "kind": "table",
+      "for_items": [
+       "p008-i39",
+       "p008-i40",
+       "p008-i41"
+      ],
+      "why": "Explains the name oxidative phosphorylation without retelling photosynthesis.",
+      "reuse_of": ""
+     },
+     {
+      "id": "s4",
+      "shows": "Figure 12.5 enlarged with all labels: outer side/intermembrane space, inner membrane, matrix, F₀, F₁, 4H⁺, ADP, Pi and ATP.",
+      "kind": "cutaway",
+      "for_items": [
+       "p009-i1",
+       "p009-i2",
+       "p009-i3",
+       "p009-i4"
+      ],
+      "why": "Distinguishes channel location, catalytic site and proton-return direction.",
+      "reuse_of": ""
+     }
+    ],
+    "minutes": 12
+   },
+   {
+    "id": "b08",
+    "section": "12.5",
+    "title": "38 ATP: theoretical balance, fixed promise nahi",
+    "question": "Respiratory balance sheet ka total kin assumptions par depend karta hai?",
+    "teaches": [
+     "p009-i16",
+     "p009-i17",
+     "p009-i18",
+     "p009-i19",
+     "p009-i20",
+     "p009-i21",
+     "p009-i22",
+     "p010-i1",
+     "p010-i2",
+     "p010-i3",
+     "p010-i4"
+    ],
+    "recalls": [
+     "p008-i6",
+     "p007-i32",
+     "p004-i32"
+    ],
+    "builds_on": [
+     "b03",
+     "b04",
+     "b06",
+     "b07"
+    ],
+    "prerequisite": "Gross/net distinction, stage-wise carrier totals aur NCERT ke 3 ATP/NADH, 2 ATP/FADH₂ conventions maloom hain.",
+    "opens_with": "Ek ATP balance sheet par 38 likha hai—kya har living cell ko har glucose se exactly itne ATP milte hain?",
+    "recall_line": "ETS aur ATP synthase ne carrier energy ko ATP se jod diya; ab poore glucose ka conditional account ban sakta hai.",
+    "next_question": "Respiratory intermediates agar andar bhi aate aur bahar bhi jaate hain, toh respiration sirf breakdown pathway kaise ho sakti hai?",
+    "story": [
+     "Hum 12.5 mein hain: total ko pehle theoretical exercise label karo, phir four assumptions ki boundary banao.",
+     "Sequential orderly pathway; glycolytic NADH ki mitochondrial oxidative phosphorylation; no intermediate withdrawal; only glucose input—har assumption ko alag visual condition do.",
+     "NADH transfer wali assumption ko unrestricted inner-membrane NADH diffusion mat samjhao; reducing equivalents ke shuttle transfer ka short clarification do.",
+     "Living network contrast karo: pathways simultaneously active, substrates enter/leave, ATP used as needed, enzymatic rates multiple controls mein. Reaction dependencies phir bhi rehti hain.",
+     "Worked calculation: 10 NADH × 3 = 30; 2 FADH₂ × 2 = 4; glycolysis ke 2 net aur TCA ke 2 direct ATP equivalents = 4; total theoretical 38.",
+     "Teacher invitation ko comparison task banao: fermentation partial versus aerobic complete breakdown; two net ATP versus many more; NCERT wording mein NADH oxidation relatively slow versus vigorous.",
+     "Same one-glucose basis rakho; CO₂ production alone complete oxidation prove nahi karti. Ye comparison earlier pathways ko dobara teach nahi, unke differences organise karta hai."
+    ],
+    "analogy": {
+     "for": "Conditional ATP accounting",
+     "picture": "Closed-budget estimate jahan extra income aur side spending dono ko zero maan kar total nikala gaya ho.",
+     "why_it_fits": "Alternative substrate entry aur intermediate withdrawal ko accounting assumptions se connect karta hai."
+    },
+    "examples": [
+     "Four assumptions ke andar one-glucose balance solve karo: 10 NADH × 3 ATP + 2 FADH₂ × 2 ATP + 2 net glycolytic ATP + 2 TCA ATP equivalents = theoretical 38 ATP."
+    ],
+    "real_world": [],
+    "terms": [
+     "net gain",
+     "assumptions",
+     "sequential",
+     "TCA cycle",
+     "ETS",
+     "NADH",
+     "intermediates",
+     "alternative substrates",
+     "simultaneously",
+     "enzymatic rates",
+     "partial breakdown",
+     "completely degraded"
+    ],
+    "outside_book": [
+     {
+      "what": "Reducing-equivalent shuttles qualify the glycolytic-NADH transfer assumption.",
+      "why": "Prevents inferring unrestricted NADH diffusion across the inner membrane."
+     },
+     {
+      "what": "Closed-budget analogy.",
+      "why": "Explains why a theoretical total needs controlled inputs and withdrawals."
+     }
+    ],
+    "saman": [
+     {
+      "id": "s1",
+      "shows": "38 ATP claim with four explicit assumption checkboxes.",
+      "kind": "table",
+      "for_items": [
+       "p009-i16",
+       "p009-i17",
+       "p009-i18",
+       "p009-i19",
+       "p009-i20"
+      ],
+      "why": "Makes the numerical answer conditional from the start.",
+      "reuse_of": ""
+     },
+     {
+      "id": "s2",
+      "shows": "Closed accounting pathway contrasted with simultaneous living pathways, side inputs, withdrawals, ATP use and variable rates.",
+      "kind": "diagram",
+      "for_items": [
+       "p009-i21"
+      ],
+      "why": "Shows exactly why the simplified assumptions do not fully describe living metabolism.",
+      "reuse_of": ""
+     },
+     {
+      "id": "s3",
+      "shows": "Per-glucose arithmetic: 30 + 4 + 4 = 38 ATP under the book's conventions.",
+      "kind": "table",
+      "for_items": [
+       "p009-i22"
+      ],
+      "why": "Keeps reduced-carrier counts distinct from direct ATP equivalents.",
+      "reuse_of": ""
+     },
+     {
+      "id": "s4",
+      "shows": "Fermentation/aerobic comparison by oxidation completeness, net ATP and relative NADH oxidation.",
+      "kind": "table",
+      "for_items": [
+       "p010-i1",
+       "p010-i2",
+       "p010-i3",
+       "p010-i4"
+      ],
+      "why": "Answers the reader invitation with matching comparison criteria.",
+      "reuse_of": ""
+     }
+    ],
+    "minutes": 8
+   },
+   {
+    "id": "b09",
+    "section": "12.6",
+    "title": "Respiration: todna bhi, banana bhi",
+    "question": "Respiratory pathway ko amphibolic kyun kehte hain?",
+    "teaches": [
+     "p010-i6",
+     "p010-i7",
+     "p010-i8",
+     "p010-i9",
+     "p010-i10",
+     "p010-i11",
+     "p010-i12",
+     "p010-i13",
+     "p010-i14",
+     "p011-i1",
+     "p011-i17"
+    ],
+    "recalls": [
+     "p009-i19",
+     "p009-i20",
+     "p009-i21"
+    ],
+    "builds_on": [
+     "b08"
+    ],
+    "prerequisite": "Glycolytic PGAL, pyruvate, acetyl CoA aur TCA landmarks; fats aur proteins ke building blocks maloom hain.",
+    "opens_with": "Acetyl CoA junction par do arrows rakho: fatty acid se andar, fatty acid banane ke liye bahar—dono sahi kaise?",
+    "recall_line": "Balance sheet ne extra fuel entry aur intermediate withdrawal ko exclude kiya tha; living cells dono karte hain.",
+    "next_question": "Alag respiratory fuels use hon toh CO₂ output aur O₂ input ka ratio kaise badalta hai?",
+    "story": [
+     "Hum 12.6 mein hain: glucose favoured hai aur carbohydrates usually glucose ban kar enter karte hain, lekin har fuel first glycolytic step se nahi aata.",
+     "Worked example: one fat ko glycerol aur fatty acids mein split karo; fatty acids → acetyl CoA aur glycerol → PGAL entry ko separate trace karo.",
+     "Proteases protein ko amino acids dete hain; deamination ke baad structure ke hisaab se pyruvate, acetyl CoA ya TCA intermediates par entry hoti hai.",
+     "Traditional catabolic label rakhkar in-text sawaal 'kya yeh poori understanding hai?' pose karo; intermediate withdrawal se answer develop karo.",
+     "Acetyl CoA junction par need switch karo: fuel breakdown ke liye fatty acids se entry, synthesis ke liye acetyl CoA withdrawal; protein breakdown-synthesis ka parallel link samjhao.",
+     "Catabolism aur anabolism define karke evidence se amphibolic conclusion nikalo.",
+     "Figure 12.6 ke saare labels aur schematic shortcuts read karo; amino-acid arrow ko only possible entry mat maano, fat ko pehle glucose banane ka inference mat karo, aur H₂O ko sirf TCA mein formation ka claim mat banao.",
+     "Caption ke interrelationship shabd ko closing map mein kholo; naya caption film nahi."
+    ],
+    "analogy": {
+     "for": "Amphibolic intermediate junction",
+     "picture": "Rail junction par material alag routes se aa bhi sakta hai aur construction destination ke liye divert bhi ho sakta hai.",
+     "why_it_fits": "Common intermediates ko sirf one-way fuel breakdown ka hissa samajhne se rokta hai."
+    },
+    "examples": [
+     "Ek fat ke glycerol ko PGAL aur fatty acids ko acetyl CoA tak route karo; phir cell ki need fatty-acid synthesis par switch karke acetyl CoA withdrawal dikhao. Isi junction se catabolic aur anabolic dono roles establish karo."
+    ],
+    "real_world": [
+     "Stored fats in oil-rich germinating seeds can supply respiratory substrates."
+    ],
+    "terms": [
+     "favoured",
+     "points of entry",
+     "glycerol",
+     "fatty acids",
+     "acetyl CoA",
+     "proteases",
+     "deamination",
+     "catabolic process",
+     "withdrawn",
+     "synthesis",
+     "respiratory intermediates",
+     "catabolism",
+     "anabolism",
+     "amphibolic pathway",
+     "metabolic pathways",
+     "Interrelationship"
+    ],
+    "outside_book": [
+     {
+      "what": "Oil-rich germinating seed as an application of stored-fat use.",
+      "why": "Gives a plant-life context for the book's fat-entry route."
+     },
+     {
+      "what": "Rail-junction analogy.",
+      "why": "Clarifies convergent entry and biosynthetic withdrawal."
+     }
+    ],
+    "saman": [
+     {
+      "id": "s1",
+      "shows": "Acetyl CoA junction with fatty-acid breakdown input and fatty-acid synthesis withdrawal.",
+      "kind": "diagram",
+      "for_items": [
+       "p010-i10",
+       "p010-i11",
+       "p010-i12",
+       "p010-i13",
+       "p010-i14"
+      ],
+      "why": "Provides explicit evidence for the amphibolic classification.",
+      "reuse_of": ""
+     },
+     {
+      "id": "s2",
+      "shows": "Figure 12.6 with all substrate, sugar, triose, pyruvate, acetyl CoA, Krebs-cycle and product labels; text-based qualifications to schematic entry arrows.",
+      "kind": "diagram",
+      "for_items": [
+       "p010-i6",
+       "p010-i7",
+       "p010-i8",
+       "p010-i9",
+       "p011-i1",
+       "p011-i17"
+      ],
+      "why": "Maps different fuels onto common landmarks while preventing over-literal readings of abbreviated routes.",
+      "reuse_of": ""
+     }
+    ],
+    "minutes": 8
+   },
+   {
+    "id": "b10",
+    "section": "12.7",
+    "title": "RQ: gas ratio se fuel ka connection",
+    "question": "Respiratory quotient kya batata hai aur substrate badalne par kyun badalta hai?",
+    "teaches": [
+     "p011-i19",
+     "p011-i20",
+     "p011-i21",
+     "p011-i22",
+     "p011-i23",
+     "p012-i1",
+     "p012-i2",
+     "p012-i3",
+     "p012-i4"
+    ],
+    "recalls": [
+     "p010-i8",
+     "p010-i9",
+     "p010-i14"
+    ],
+    "builds_on": [
+     "b09"
+    ],
+    "prerequisite": "Gas volumes matching units aur conditions mein compare hote hain; equation coefficients molecular ratios dete hain; division aur approximations maloom hain.",
+    "opens_with": "Tripalmitin ke liye 102 CO₂ nikle aur 145 O₂ lage—ratio 1 se kam hoga ya zyada?",
+    "recall_line": "Respiration ek shared amphibolic network hai jisme different fuels enter karte hain; ab un fuels ka gas-ratio signature dekhenge.",
+    "next_question": "",
+    "story": [
+     "Hum final section 12.7 mein hain: O₂ consumed aur CO₂ evolved direction se shuru karo.",
+     "Respiratory quotient/respiratory ratio define karo: CO₂ volume numerator, O₂ volume denominator; matching units cancel hoke dimensionless ratio banta hai.",
+     "Substrate ki chemical composition badalne par oxygen demand aur CO₂ output ka relation badalta hai; RQ har respiration ke liye 1 nahi.",
+     "Glucose worked reference: complete carbohydrate oxidation ke balanced equation se RQ = 6/6 = 1; equal gas volumes ka matlab equal masses nahi.",
+     "Tripalmitin worked example: 2(C₅₁H₉₈O₆) + 145O₂ → 102CO₂ + 98H₂O; RQ = 102/145 ≈ 0.7. Tripalmitin fat/triglyceride hai, free fatty acid nahi.",
+     "Protein reference about 0.9 ko carbohydrate 1 aur fat about 0.7 ke saath compare karo.",
+     "Book ka mixed-substrate caveat end par rakho: organisms often multiple fuels use karte hain; pure fat/protein alone wali model reading mat lagao. Fats-proteins participate nahi karte, aisa bhi mat samjho."
+    ],
+    "analogy": {
+     "for": "RQ numerator and denominator",
+     "picture": "Output/input scorecard: bahar nikli CO₂ ko upar, andar use hui O₂ ko neeche.",
+     "why_it_fits": "Ratio ki direction yaad rehti hai bina fuel identity ko uniquely prove karne ka claim kiye."
+    },
+    "examples": [
+     "Tripalmitin ke printed oxidation equation se gas coefficients nikalo: CO₂ output 102, O₂ input 145; RQ = 102/145 ≈ 0.703, yani about 0.7. Water coefficient ko ratio mein include mat karo."
+    ],
+    "real_world": [
+     "Respiring organisms commonly use mixtures of fuels, so measured gas ratios need not match a single pure-substrate reference exactly."
+    ],
+    "terms": [
+     "O₂",
+     "evolved",
+     "respiratory quotient (RQ)",
+     "volume",
+     "RQ",
+     "respiratory substrate",
+     "completely oxidised",
+     "Tripalmitin",
+     "proteins",
+     "pure proteins or fats"
+    ],
+    "outside_book": [
+     {
+      "what": "Tripalmitin is a triglyceride, not a free fatty acid.",
+      "why": "Clarifies the printed wording without changing its supplied equation."
+     },
+     {
+      "what": "Output/input scorecard analogy.",
+      "why": "Prevents reversing the RQ fraction."
+     }
+    ],
+    "saman": [
+     {
+      "id": "s1",
+      "shows": "Tripalmitin gas counters, CO₂ outward and O₂ inward, arranged as 102/145.",
+      "kind": "diagram",
+      "for_items": [
+       "p011-i19",
+       "p011-i20",
+       "p011-i21",
+       "p012-i2"
+      ],
+      "why": "Makes numerator, denominator and below-one prediction concrete.",
+      "reuse_of": ""
+     },
+     {
+      "id": "s2",
+      "shows": "Glucose and tripalmitin equations with only gas coefficients highlighted; water excluded from RQ.",
+      "kind": "table",
+      "for_items": [
+       "p011-i22",
+       "p011-i23",
+       "p012-i1",
+       "p012-i2"
+      ],
+      "why": "Explains substrate-dependent ratios through balanced equations.",
+      "reuse_of": ""
+     },
+     {
+      "id": "s3",
+      "shows": "Reference RQ values carbohydrate 1, fat approximately 0.7, protein approximately 0.9, beside a mixed-fuel caveat.",
+      "kind": "table",
+      "for_items": [
+       "p012-i3",
+       "p012-i4"
+      ],
+      "why": "Distinguishes textbook reference values from whole-organism mixed metabolism.",
+      "reuse_of": ""
+     }
+    ],
+    "minutes": 7
+   }
+  ],
+  "practice": [
+   {
+    "item": "p013-i6",
+    "films": [
+     "b01",
+     "b02",
+     "b03",
+     "b04",
+     "b06",
+     "b07",
+     "b08"
+    ]
+   },
+   {
+    "item": "p013-i7",
+    "films": [
+     "b01",
+     "b09"
+    ]
+   },
+   {
+    "item": "p013-i8",
+    "films": [
+     "b03"
+    ]
+   },
+   {
+    "item": "p013-i9",
+    "films": [
+     "b05",
+     "b06",
+     "b07"
+    ]
+   },
+   {
+    "item": "p013-i10",
+    "films": [
+     "b05",
+     "b06"
+    ]
+   },
+   {
+    "item": "p013-i11",
+    "films": [
+     "b07"
+    ]
+   },
+   {
+    "item": "p013-i12",
+    "films": [
+     "b02",
+     "b03",
+     "b04",
+     "b05",
+     "b06",
+     "b08"
+    ]
+   },
+   {
+    "item": "p013-i13",
+    "films": [
+     "b08"
+    ]
+   },
+   {
+    "item": "p013-i14",
+    "films": [
+     "b09"
+    ]
+   },
+   {
+    "item": "p013-i15",
+    "films": [
+     "b10"
+    ]
+   },
+   {
+    "item": "p013-i16",
+    "films": [
+     "b07"
+    ]
+   },
+   {
+    "item": "p013-i17",
+    "films": [
+     "b01",
+     "b02",
+     "b03",
+     "b07"
+    ]
+   }
+  ],
+  "recap": [
+   {
+    "item": "p012-i6",
+    "film": "b02"
+   },
+   {
+    "item": "p012-i7",
+    "film": "b01"
+   },
+   {
+    "item": "p012-i8",
+    "film": "b09"
+   },
+   {
+    "item": "p012-i9",
+    "film": "b03"
+   },
+   {
+    "item": "p012-i10",
+    "film": "b04"
+   },
+   {
+    "item": "p012-i11",
+    "film": "b05"
+   },
+   {
+    "item": "p012-i12",
+    "film": "b06"
+   },
+   {
+    "item": "p012-i13",
+    "film": "b07"
+   },
+   {
+    "item": "p013-i1",
+    "film": "b07"
+   },
+   {
+    "item": "p013-i2",
+    "film": "b07"
+   },
+   {
+    "item": "p013-i3",
+    "film": "b09"
+   },
+   {
+    "item": "p013-i4",
+    "film": "b10"
+   }
+  ]
+ }
+}
