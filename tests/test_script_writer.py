@@ -542,6 +542,19 @@ class VmClaude(WriterBase):
             with self.assertRaises(codex_vm.JobError):
                 codex_vm.validate(bad)
 
+    def test_fresh_means_a_new_session_even_where_the_taught_chat_is(self):
+        # job n1 (19 December 2026): "fresh": true still forked the copy in use, so the new-session test was not one
+        (Path(self.env["CLAUDE_CONFIG_DIR"]) / "BASE_SESSION").write_text("session-taught\n")
+        summary = self.vm_claude.script(self.args(fresh=True), binary=str(self.fake))
+        self.assertIn(summary["status"], ("ok", "needs_fix"), summary.get("error"))
+        call = self.call()
+        self.assertNotIn("--resume", call["args"])
+        self.assertFalse(summary["base_session"])
+        task = call["args"][call["args"].index("-p") + 1]
+        self.assertNotIn("You are the chat Navin taught", task)
+        summary = self.vm_claude.script(self.args(), binary=str(self.fake))          # every other job: the copy in use
+        self.assertEqual(self.call()["args"][self.call()["args"].index("--resume") + 1], "session-taught")
+
     def test_without_the_taught_chat_a_job_stops_unless_it_says_fresh(self):
         summary = self.vm_claude.script(self.args(), binary=str(self.fake))       # Navin, 26 November: the writer is that chat
         self.assertEqual(summary["status"], "failed")
