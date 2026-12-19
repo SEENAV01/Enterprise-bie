@@ -29,9 +29,17 @@ chapter end to end, for the real baseline. Books and courses work only where a s
   lay the material out one heading per file and take the heading back from a file of its own (`"layout": "per_heading"`;
   nothing is withheld, NIYAM S-18; Navin's 27 November "no packet" kept). Heading 11.7.1 written twice from fx13's script
   on an isolated copy (the chapter's script of record is unchanged): w1a2, today's way, 93 turns, 30.5 M input tokens,
-  19.0 minutes; w1b, per heading, 77 turns, 22.6 M (−26 %), 10.7 minutes (−44 %); both 0 problems. Navin's blind verdict
-  is pending (page "Heading 11.7.1 blind test"). The saving is smaller than hoped, so the script stage now logs how its
-  turns go, without any of their words (PR #498), before the next cut.
+  19.0 minutes; w1b, per heading, 77 turns, 22.6 M (−26 %), 10.7 minutes (−44 %); both 0 problems. Each way run once
+  more with the turn log (PR #498): w1d, today's way, 38 model calls, 16.7 M, 11.1 minutes; w1c, per heading, 19 calls,
+  9.1 M, 10.5 minutes; on average −33 %. Today's way hunts through the 1 MB files (22 Greps) and makes 17 small edits
+  in script.json. **Navin's blind verdict (19 December, card): "X behtar", X being today's way (w1a2): the per-heading
+  layout stays out of production.** The turn log's main finding: every model call of the writer starts at about 372
+  thousand tokens (the taught chat's memory and the task), so a heading costs at least about 8-9 M. **Navin's plan is
+  Max 5x (19 December, card).** On it, by c3's measure, the book's scripts alone take about 2.5 weeks of the plan and
+  its films and games about 4 more: about 20 times the goal. Three ways, together: films and games made mostly by
+  code (started: the game's AI review, 16.5 M of a game's 25 M, against code checks); a smaller copy of the writer's
+  memory tested blind on an isolated copy (Navin, 19 December, card: "Haan, test karo"; S-18 kept for production);
+  the plan or the days, his decision after these are measured (card: "Naap aane ke baad").
 - **Also merged (18-19 December):** the line guard tells places apart (#492, S-12: a text may lose only as many places
   as it is named; replayed on all 82 headings of fx1 to fx12, the same verdict on each); the writer's daave line field
   taken out of production tagging (#496, `sawaal_suchi.json` 1.5; the tag task as it was before #486).
