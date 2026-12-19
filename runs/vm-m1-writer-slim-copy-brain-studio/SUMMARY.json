@@ -1,0 +1,29 @@
+{
+ "schema": "bie.studio-run/1",
+ "section": "studio",
+ "stage": "copy",
+ "slim": true,
+ "status": "ok",
+ "maker": "claude (Claude Code on Navin's Claude plan, the bie-script-writer skill)",
+ "cost": {
+  "total_inr": 0.0
+ },
+ "error": null,
+ "keep_characters": 2000,
+ "counts": {
+  "lines": 3249,
+  "tool_outputs_cut": 20,
+  "pictures_left_out": 12,
+  "characters_before": 15937598,
+  "characters_after": 4454728
+ },
+ "session": "ed3dddfa-3289-4208-af3c-9c4b509a5c70",
+ "whole_session": "2458773c-72c0-5c80-9ef5-9b5df2cc93b9",
+ "tokens": 300900,
+ "checks": {
+  "answered": true,
+  "knows_the_gold": true,
+  "smaller": true
+ },
+ "minutes": 0.4
+}
