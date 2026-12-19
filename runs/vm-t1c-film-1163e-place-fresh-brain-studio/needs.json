@@ -1,0 +1,122 @@
+{
+ "Ginti ka board": {
+  "names": [
+   "2 paani",
+   "Electron",
+   "FNR",
+   "hydrogen atom",
+   "H⁺",
+   "kam",
+   "kam wali taraf",
+   "Lumen",
+   "lumen ke andar paani",
+   "NADPH",
+   "Paani",
+   "PQ",
+   "stroma",
+   "zyada",
+   "zyada wali taraf"
+  ],
+  "people": false,
+  "parts": [],
+  "levels": false,
+  "air": false,
+  "flow": "",
+  "dive_from": "",
+  "turn_after": ""
+ },
+ "Thylakoid (Figure 11.7)": {
+  "names": [
+   "ADP",
+   "ATP",
+   "ATP synthase",
+   "Baandh ka paani",
+   "CF₁ ka sir",
+   "dhalaan ki lakeer",
+   "H⁺",
+   "kam",
+   "kam wali taraf",
+   "Lumen",
+   "lumen ki H⁺ dhalaan",
+   "Pᵢ",
+   "stroma",
+   "stroma (bahar, upar)",
+   "zyada",
+   "zyada wali taraf"
+  ],
+  "people": false,
+  "parts": [
+   "ATP synthase ka sir"
+  ],
+  "levels": true,
+  "air": false,
+  "flow": "roshni padti rahe to electron kadi par PS II se FNR tak halke chalte rehte",
+  "dive_from": "",
+  "turn_after": "Baandh"
+ },
+ "Baandh": {
+  "names": [
+   "Baandh ka paani",
+   "Baandh ki deewaar",
+   "bijli",
+   "Bijli ka bulb",
+   "daraar",
+   "deewaar",
+   "deewaar ka peeche upar ka paani",
+   "deewaar ke peeche upar ka paani",
+   "gate aur nali",
+   "meter ki bijli",
+   "neeche ka paani",
+   "pump",
+   "Turbine"
+  ],
+  "people": false,
+  "parts": [
+   "Turbine"
+  ],
+  "levels": false,
+  "air": false,
+  "flow": "jab gate khula ho, upar ka paani nali se turbine par neeche behta rehta",
+  "dive_from": "",
+  "turn_after": ""
+ },
+ "Membrane ki tel jaisi parat": {
+  "names": [
+   "H⁺",
+   "lipid parat",
+   "lumen",
+   "Thylakoid"
+  ],
+  "people": false,
+  "parts": [],
+  "levels": false,
+  "air": false,
+  "flow": "lumen ke H⁺ parat se takra kar wapas laut-te rehte",
+  "dive_from": "",
+  "turn_after": ""
+ },
+ "ATP synthase, paas se": {
+  "names": [
+   "ATP synthase",
+   "CF₀",
+   "CF₀ ki nali",
+   "H⁺",
+   "kam",
+   "kam wali taraf",
+   "lumen",
+   "membrane ka aar-paar teer",
+   "Membrane ki tel jaisi parat",
+   "stroma",
+   "Thylakoid membrane",
+   "zyada",
+   "zyada wali taraf"
+  ],
+  "people": false,
+  "parts": [],
+  "levels": true,
+  "air": false,
+  "flow": "H⁺ lumen se CF₀ ki nali hokar stroma mein bahte rehte, aur CF₀ ghoomta rehta",
+  "dive_from": "",
+  "turn_after": ""
+ }
+}

@@ -1,0 +1,696 @@
+{
+ "schema": "bie.picture-card/1",
+ "id": "7f260edb943b92883962935ffcc04b49d6591ebc",
+ "picture": "lipid-parat",
+ "world": "Membrane ki tel jaisi parat",
+ "size": [
+  1672,
+  941
+ ],
+ "prompt": "16:9 photoreal structural-biology close-up of a small patch of one thylakoid membrane, seen from the side with a slight tilt from above so a little of its top surface shows. The lipid bilayer runs across the whole picture at y 34 to y 60: an upper row and a lower row of round deep teal phospholipid heads, each head about 3 % of the picture wide, and between the two rows a paler teal-green, oily layer of wavy fatty tails filling the middle (y 40 to 54), the tails packed close. The bilayer is unbroken from side to side: no proteins, no pores, no gaps and no openings anywhere in it. Above it the ivory stroma (y 3 to 32), open and empty. Below it a deep band of warm golden lumen (y 62 to 84), open and empty, and plain golden below y 84. Matte, natural biological textures: soft, slightly irregular, faintly translucent surfaces, as in a scientific illustration in a university biology textbook; gentle natural light with soft shadows and a little depth; never waxy, never a product render. Everything sharp. No loose molecules or ions. No text, no letters, no numbers, no labels, no arrows, no logos anywhere. Placement key for BIE's own labels (BIE writes every word later; draw none of these words): lipid parat: the oily tail layer, x 50 y 47. Thylakoid: the membrane's top surface, x 80 y 36. lumen: x 50 y 74. H⁺: the lumen just under the lower row of heads, x 34 y 66.",
+ "naksha": {
+  "people": [],
+  "clear": {
+   "big": [
+    {
+     "at": [
+      78.1,
+      55.6
+     ],
+     "box": [
+      60.9,
+      50.0,
+      95.3,
+      61.1
+     ],
+     "busy": 0.115
+    },
+    {
+     "at": [
+      79.7,
+      66.7
+     ],
+     "box": [
+      62.5,
+      61.1,
+      96.9,
+      72.2
+     ],
+     "busy": 0.115
+    },
+    {
+     "at": [
+      35.9,
+      75.0
+     ],
+     "box": [
+      18.8,
+      69.4,
+      53.1,
+      80.6
+     ],
+     "busy": 0.116
+    },
+    {
+     "at": [
+      23.4,
+      61.1
+     ],
+     "box": [
+      6.2,
+      55.6,
+      40.6,
+      66.7
+     ],
+     "busy": 0.12
+    }
+   ],
+   "label": [
+    {
+     "at": [
+      46.9,
+      76.4
+     ],
+     "box": [
+      39.1,
+      72.2,
+      54.7,
+      80.6
+     ],
+     "busy": 0.104
+    },
+    {
+     "at": [
+      84.4,
+      68.1
+     ],
+     "box": [
+      76.6,
+      63.9,
+      92.2,
+      72.2
+     ],
+     "busy": 0.106
+    },
+    {
+     "at": [
+      60.9,
+      59.7
+     ],
+     "box": [
+      53.1,
+      55.6,
+      68.8,
+      63.9
+     ],
+     "busy": 0.108
+    },
+    {
+     "at": [
+      89.1,
+      59.7
+     ],
+     "box": [
+      81.2,
+      55.6,
+      96.9,
+      63.9
+     ],
+     "busy": 0.109
+    }
+   ],
+   "mark": [
+    {
+     "at": [
+      57.0,
+      62.5
+     ],
+     "box": [
+      53.1,
+      58.3,
+      60.9,
+      66.7
+     ],
+     "busy": 0.097
+    },
+    {
+     "at": [
+      80.5,
+      70.8
+     ],
+     "box": [
+      76.6,
+      66.7,
+      84.4,
+      75.0
+     ],
+     "busy": 0.097
+    },
+    {
+     "at": [
+      22.7,
+      56.9
+     ],
+     "box": [
+      18.8,
+      52.8,
+      26.6,
+      61.1
+     ],
+     "busy": 0.099
+    },
+    {
+     "at": [
+      91.4,
+      68.1
+     ],
+     "box": [
+      87.5,
+      63.9,
+      95.3,
+      72.2
+     ],
+     "busy": 0.099
+    }
+   ]
+  },
+  "at": {
+   "lipid parat": [
+    50,
+    27
+   ],
+   "Thylakoid": [
+    80,
+    16
+   ],
+   "lumen": [
+    50,
+    64
+   ],
+   "H⁺": [
+    34,
+    49
+   ]
+  },
+  "flow": {
+   "what": "H+",
+   "points": [
+    [
+     22,
+     51
+    ],
+    [
+     28,
+     43.5
+    ],
+    [
+     34,
+     51
+    ],
+    [
+     40,
+     43.5
+    ],
+    [
+     46,
+     51
+    ],
+    [
+     52,
+     43.5
+    ],
+    [
+     58,
+     51
+    ]
+   ]
+  },
+  "type": "cutaway",
+  "areas": {
+   "lipid parat": {
+    "poly": [
+     [
+      0.0,
+      21.9
+     ],
+     [
+      0.0,
+      34.4
+     ],
+     [
+      4.4,
+      36.1
+     ],
+     [
+      26.7,
+      33.6
+     ],
+     [
+      35.2,
+      36.1
+     ],
+     [
+      91.2,
+      35.8
+     ],
+     [
+      92.2,
+      33.6
+     ],
+     [
+      97.8,
+      35.8
+     ],
+     [
+      99.8,
+      33.6
+     ],
+     [
+      99.7,
+      20.8
+     ],
+     [
+      96.9,
+      23.1
+     ],
+     [
+      90.5,
+      20.3
+     ],
+     [
+      86.2,
+      22.8
+     ],
+     [
+      84.7,
+      19.7
+     ],
+     [
+      82.5,
+      22.2
+     ],
+     [
+      77.2,
+      20.0
+     ],
+     [
+      76.6,
+      22.5
+     ],
+     [
+      71.1,
+      19.7
+     ],
+     [
+      68.9,
+      22.2
+     ],
+     [
+      62.7,
+      20.3
+     ],
+     [
+      62.0,
+      22.8
+     ],
+     [
+      59.4,
+      20.0
+     ],
+     [
+      58.1,
+      22.5
+     ],
+     [
+      57.3,
+      19.7
+     ],
+     [
+      51.7,
+      22.5
+     ],
+     [
+      37.5,
+      19.7
+     ],
+     [
+      34.2,
+      23.3
+     ],
+     [
+      32.7,
+      20.6
+     ],
+     [
+      24.2,
+      19.7
+     ],
+     [
+      23.0,
+      21.9
+     ],
+     [
+      22.0,
+      19.7
+     ],
+     [
+      20.6,
+      21.9
+     ]
+    ],
+    "box": [
+     0.0,
+     19.7,
+     99.8,
+     36.1
+    ],
+    "share": 12.5,
+    "by": "grow"
+   },
+   "Thylakoid": {
+    "poly": [
+     [
+      0.0,
+      14.7
+     ],
+     [
+      0.0,
+      19.7
+     ],
+     [
+      14.5,
+      18.3
+     ],
+     [
+      19.5,
+      20.8
+     ],
+     [
+      21.4,
+      18.3
+     ],
+     [
+      22.8,
+      20.6
+     ],
+     [
+      25.2,
+      18.3
+     ],
+     [
+      33.3,
+      20.8
+     ],
+     [
+      38.3,
+      18.3
+     ],
+     [
+      51.9,
+      21.1
+     ],
+     [
+      53.6,
+      18.6
+     ],
+     [
+      55.0,
+      20.8
+     ],
+     [
+      60.2,
+      18.6
+     ],
+     [
+      61.7,
+      21.1
+     ],
+     [
+      70.8,
+      18.3
+     ],
+     [
+      76.6,
+      20.8
+     ],
+     [
+      77.7,
+      18.6
+     ],
+     [
+      88.1,
+      18.9
+     ],
+     [
+      89.7,
+      21.4
+     ],
+     [
+      90.9,
+      18.9
+     ],
+     [
+      99.8,
+      20.0
+     ],
+     [
+      99.8,
+      15.0
+     ],
+     [
+      69.7,
+      14.2
+     ],
+     [
+      64.2,
+      16.4
+     ],
+     [
+      59.7,
+      14.2
+     ],
+     [
+      54.4,
+      16.1
+     ],
+     [
+      50.3,
+      14.2
+     ],
+     [
+      48.8,
+      16.4
+     ],
+     [
+      48.0,
+      14.4
+     ]
+    ],
+    "box": [
+     0.0,
+     14.2,
+     99.8,
+     21.4
+    ],
+    "share": 4.6,
+    "by": "grow"
+   },
+   "H⁺": {
+    "poly": [
+     [
+      99.8,
+      42.5
+     ],
+     [
+      0.0,
+      44.4
+     ],
+     [
+      0.0,
+      68.9
+     ],
+     [
+      5.0,
+      71.7
+     ],
+     [
+      1.2,
+      75.3
+     ],
+     [
+      2.0,
+      79.7
+     ],
+     [
+      0.0,
+      77.5
+     ],
+     [
+      0.0,
+      82.2
+     ],
+     [
+      8.8,
+      79.7
+     ],
+     [
+      11.9,
+      87.2
+     ],
+     [
+      9.7,
+      91.7
+     ],
+     [
+      12.5,
+      94.7
+     ],
+     [
+      23.6,
+      82.8
+     ],
+     [
+      28.0,
+      85.8
+     ],
+     [
+      30.8,
+      80.3
+     ],
+     [
+      39.1,
+      93.3
+     ],
+     [
+      41.7,
+      93.3
+     ],
+     [
+      41.7,
+      88.3
+     ],
+     [
+      47.5,
+      88.3
+     ],
+     [
+      47.8,
+      84.2
+     ],
+     [
+      53.4,
+      88.3
+     ],
+     [
+      48.8,
+      91.9
+     ],
+     [
+      49.8,
+      96.4
+     ],
+     [
+      59.8,
+      96.4
+     ],
+     [
+      63.9,
+      91.4
+     ],
+     [
+      61.1,
+      88.9
+     ],
+     [
+      61.7,
+      81.1
+     ],
+     [
+      50.6,
+      81.9
+     ],
+     [
+      49.4,
+      79.4
+     ],
+     [
+      52.7,
+      75.8
+     ],
+     [
+      50.3,
+      70.0
+     ],
+     [
+      43.9,
+      71.4
+     ],
+     [
+      48.9,
+      67.2
+     ],
+     [
+      46.2,
+      60.6
+     ],
+     [
+      52.2,
+      61.4
+     ],
+     [
+      57.0,
+      69.4
+     ],
+     [
+      62.8,
+      62.2
+     ],
+     [
+      68.9,
+      66.1
+     ],
+     [
+      68.8,
+      71.1
+     ],
+     [
+      80.2,
+      66.1
+     ],
+     [
+      83.8,
+      53.9
+     ],
+     [
+      87.8,
+      60.8
+     ],
+     [
+      99.8,
+      53.9
+     ]
+    ],
+    "box": [
+     0.0,
+     42.5,
+     99.8,
+     96.4
+    ],
+    "share": 29.4,
+    "by": "grow"
+   }
+  },
+  "areas_v": 5
+ },
+ "source": {
+  "faces": "aankh",
+  "clear": "aankh",
+  "at": "ai-place",
+  "flow": "ai-place",
+  "type": "ai-place",
+  "areas": "aankh"
+ },
+ "used_in": [],
+ "verdicts": [],
+ "file": "pictures/lipid-parat.jpg"
+}

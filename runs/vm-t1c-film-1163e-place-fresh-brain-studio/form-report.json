@@ -1,0 +1,79 @@
+{
+ "gaps": [
+  "line 1: ginna, but no counter in the badlaav or no place to count at",
+  "line 5: judna, but its badlaav names nothing made ('4 e⁻ + 2 NADP⁺ + 2 H⁺ → 2 NADPH; stroma −2')",
+  "line 8: screen words '≠': no table says how to show them",
+  "line 14: screen words 'neeche bahe?': no table says how to show them",
+  "line 16: screen words 'jama taakat': no table says how to show them",
+  "line 20: bharna-khaali, but the map has none of the places ['H⁺']",
+  "line 21: ginna, but no counter in the badlaav or no place to count at"
+ ],
+ "shots": 7,
+ "lines": 28,
+ "jagah": [
+  "L11: H+ leaves stroma ([80.0, 16.0] -> [80.0, 42.0])",
+  "L11: H+ leaves stroma ([76.0, 30.0] -> [87.1, 41.6])",
+  "L11: H+ leaves stroma ([92.0, 24.0] -> [96.0, 34.5])",
+  "L11: H+ leaves stroma ([68.0, 10.0] -> [68.0, 42.0])",
+  "L11: H+ ends apart ([80.0, 70.4] -> [84.0, 64.4])",
+  "L11: H+ ends apart ([70.0, 80.4] -> [68.0, 74.4])",
+  "L11: H+ ends apart ([90.0, 80.4] -> [96.0, 72.4])",
+  "L11: H+ ends apart ([68.0, 66.4] -> [74.0, 64.4])",
+  "L19: H+ ends apart ([74.5, 36.0] -> [77.9, 36.0])",
+  "L19: H+ ends apart ([74.5, 36.0] -> [71.1, 36.0])",
+  "L27: H+ ends apart ([70.0, 32.0] -> [73.4, 32.0])"
+ ],
+ "missing_voices": 0,
+ "checks": {
+  "problems": [
+   "S1: its lines talk about molecule but its picture is a whole-structure view (\"16:9 photoreal structural-biology cutaway of one thylakoid membrane, u ...\"); a picture shows what its lines talk about: draw that part close up here, or say these lines on the shot that shows it",
+   "S6: its lines talk about ATP synthase, channel but its picture is a whole-structure view (\"16:9 photoreal structural-biology close-up, side view with a slight ti ...\"); a picture shows what its lines talk about: draw that part close up here, or say these lines on the shot that shows it",
+   "S2: the image_prompt asks for a crowd of molecules or ions (\"...umen, the side with many H⁺). Baandh ka paani (the ana...\"); the picture draws none, BIE moves a few over it: write that the space is left clear",
+   "S6: the image_prompt asks for a crowd of molecules or ions (\"...umen, the side with many H⁺). stroma: x 78 y 24. kam:...\"); the picture draws none, BIE moves a few over it: write that the space is left clear",
+   "S2 sentence 1: e- moves but the line neither names it nor speaks of moving (rule E8); remove the move: the light, labels and camera keep the picture alive",
+   "S4 sentence 1: e- moves but the line neither names it nor speaks of moving (rule E8); remove the move: the light, labels and camera keep the picture alive",
+   "S4 sentence 3: H+ moves but the line neither names it nor speaks of moving (rule E8); remove the move: the light, labels and camera keep the picture alive",
+   "S4 sentence 3: H+ moves but the line neither names it nor speaks of moving (rule E8); remove the move: the light, labels and camera keep the picture alive",
+   "S4 sentence 3: H+ moves but the line neither names it nor speaks of moving (rule E8); remove the move: the light, labels and camera keep the picture alive",
+   "S4 sentence 3: H+ moves but the line neither names it nor speaks of moving (rule E8); remove the move: the light, labels and camera keep the picture alive",
+   "no sentence is a prerequisite (what the learner must know first); every film has at least one",
+   "S1 sentence 2: O takes part in the meeting but the line does not name it; name every molecule as it meets",
+   "S1 sentence 2: e- takes part in the meeting but the line does not name it; name every molecule as it meets",
+   "S1 sentence 10: H2O takes part in the meeting but the line does not name it; name every molecule as it meets",
+   "S1 sentence 10: H takes part in the meeting but the line does not name it; name every molecule as it meets",
+   "S1 sentence 10: H takes part in the meeting but the line does not name it; name every molecule as it meets",
+   "S1 sentence 10: O takes part in the meeting but the line does not name it; name every molecule as it meets",
+   "S1 sentence 10: H takes part in the meeting but the line does not name it; name every molecule as it meets",
+   "S1 sentence 10: e- takes part in the meeting but the line does not name it; name every molecule as it meets",
+   "S1 sentence 10: H+ takes part in the meeting but the line does not name it; name every molecule as it meets",
+   "S4 sentence 2: ADP takes part in the meeting but the line does not name it; name every molecule as it meets",
+   "S4 sentence 2: Pi takes part in the meeting but the line does not name it; name every molecule as it meets"
+  ]
+ },
+ "fixes": [
+  "line 2 badlaav: '2 paani toote: 4 H⁺; lumen +4' -> '2 paani toote: har paani se 2 H aur 1 O; H se electron nikla aur proton bacha: 4 H⁺ seedhe lumen mein, 4 electron PS II mein, saath mein O₂; lumen 0 → 4'",
+  "line 2 dekhna: 'do paani toote, chaar H⁺ seedhe lumen mein aayein; lumen counter +4' -> 'PS II ke lumen wale sire par do paani toote: har paani 2 H aur 1 O mein; H se electron nikle aur proton (H⁺) bache; chaar H⁺ seedhe lumen mein aayein, chaar electron PS II mein jaayein; lumen counter 0 → 4'",
+  "line 2 cheezein: ['Paani', 'H⁺', 'Lumen'] -> ['Paani', 'H⁺', 'Electron', 'Lumen']",
+  "line 10 badlaav: 'lumen ke andar paani toot kar 4 H⁺' -> 'lumen ke andar paani toota: 2 H aur 1 O; H se electron nikla aur proton bacha: wahi 4 H⁺ lumen ke andar; koi naya H⁺ nahi, lumen 8 hi'",
+  "line 10 dekhna: 'lumen ke andar paani toot kar wahin chaar H⁺ bane' -> 'PS II ke lumen wale sire par, lumen ke andar hi, paani toote; H se electron nikle aur proton (H⁺) wahin lumen mein bache: wahi chaar H⁺ jo pichhli line mein alag chamke; stroma ki taraf se koi teer nahi; lumen counter 8 hi rahe'",
+  "line 10 cheezein: ['Paani', 'H⁺', 'Lumen'] -> ['Paani', 'H⁺', 'Electron', 'Lumen']",
+  "line 21 raasta: 'lumen → stroma' -> 'lumen → ATP synthase → stroma'",
+  "line 21 dekhna: \"lumen ke H⁺ stroma mein jaayein; kul ginti ka counter wahi rahe, 'nasht' par ✕; dono taraf ka farq ghate\" -> \"lumen ke H⁺ ATP synthase se hokar stroma mein jaayein; kul ginti ka counter wahi rahe, 'nasht' par ✕; dono taraf ka farq ghate\"",
+  "line 21 cheezein: ['H⁺', 'Lumen', 'Stroma'] -> ['H⁺', 'Lumen', 'Stroma', 'ATP synthase']"
+ ],
+ "sawaal": {
+  "asked": 23,
+  "passed": 15,
+  "failed": [
+   "L1: H2O gathers in Lumen — 0 of 0 H2O end inside Lumen",
+   "L2: the split happens in Lumen — 1 of 7 outside Lumen",
+   "L8: a question waits (its flow pauses, or nothing new sets off) — H+ sets off on a question",
+   "L10: the split happens in Lumen — 1 of 7 outside Lumen",
+   "L11: H+ gathers in Lumen — 4 of 8 H+ end inside Lumen",
+   "L14: 'neeche bahe?' is on the screen — 'neeche bahe?' not shown",
+   "L16: 'jama taakat' is on the screen — 'jama taakat' not shown",
+   "L21: H+ gathers in Lumen — 0 of 0 H+ end inside Lumen"
+  ],
+  "unchecked": 47
+ }
+}

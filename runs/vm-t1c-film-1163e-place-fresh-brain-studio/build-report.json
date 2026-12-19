@@ -1,0 +1,43 @@
+{
+ "page": "/var/lib/bie/runs/t1c-film-1163e-place-fresh/work/built/film.html",
+ "tall": "/var/lib/bie/runs/t1c-film-1163e-place-fresh/work/built/tall.html",
+ "voice": "kokoro hf_alpha",
+ "problems": [
+  "S1: its lines talk about molecule but its picture is a whole-structure view (\"16:9 photoreal structural-biology cutaway of one thylakoid membrane, u ...\"); a picture shows what its lines talk about: draw that part close up here, or say these lines on the shot that shows it",
+  "S6: its lines talk about ATP synthase, channel but its picture is a whole-structure view (\"16:9 photoreal structural-biology close-up, side view with a slight ti ...\"); a picture shows what its lines talk about: draw that part close up here, or say these lines on the shot that shows it",
+  "S2: the image_prompt asks for a crowd of molecules or ions (\"...umen, the side with many H⁺). Baandh ka paani (the ana...\"); the picture draws none, BIE moves a few over it: write that the space is left clear",
+  "S6: the image_prompt asks for a crowd of molecules or ions (\"...umen, the side with many H⁺). stroma: x 78 y 24. kam:...\"); the picture draws none, BIE moves a few over it: write that the space is left clear",
+  "S2 sentence 1: e- moves but the line neither names it nor speaks of moving (rule E8); remove the move: the light, labels and camera keep the picture alive",
+  "S4 sentence 1: e- moves but the line neither names it nor speaks of moving (rule E8); remove the move: the light, labels and camera keep the picture alive",
+  "S4 sentence 3: H+ moves but the line neither names it nor speaks of moving (rule E8); remove the move: the light, labels and camera keep the picture alive",
+  "S4 sentence 3: H+ moves but the line neither names it nor speaks of moving (rule E8); remove the move: the light, labels and camera keep the picture alive",
+  "S4 sentence 3: H+ moves but the line neither names it nor speaks of moving (rule E8); remove the move: the light, labels and camera keep the picture alive",
+  "S4 sentence 3: H+ moves but the line neither names it nor speaks of moving (rule E8); remove the move: the light, labels and camera keep the picture alive",
+  "no sentence is a prerequisite (what the learner must know first); every film has at least one",
+  "S1 sentence 2: O takes part in the meeting but the line does not name it; name every molecule as it meets",
+  "S1 sentence 2: e- takes part in the meeting but the line does not name it; name every molecule as it meets",
+  "S1 sentence 10: H2O takes part in the meeting but the line does not name it; name every molecule as it meets",
+  "S1 sentence 10: H takes part in the meeting but the line does not name it; name every molecule as it meets",
+  "S1 sentence 10: H takes part in the meeting but the line does not name it; name every molecule as it meets",
+  "S1 sentence 10: O takes part in the meeting but the line does not name it; name every molecule as it meets",
+  "S1 sentence 10: H takes part in the meeting but the line does not name it; name every molecule as it meets",
+  "S1 sentence 10: e- takes part in the meeting but the line does not name it; name every molecule as it meets",
+  "S1 sentence 10: H+ takes part in the meeting but the line does not name it; name every molecule as it meets",
+  "S4 sentence 2: ADP takes part in the meeting but the line does not name it; name every molecule as it meets",
+  "S4 sentence 2: Pi takes part in the meeting but the line does not name it; name every molecule as it meets"
+ ],
+ "dream_problems": [],
+ "missing": [],
+ "no_english": [],
+ "parts": {
+  "wanted": 3,
+  "cut": 3,
+  "problems": []
+ },
+ "side_voices": 1,
+ "flip_books": 0,
+ "jumps": {},
+ "cuts": [],
+ "minutes": 2.5,
+ "page_mb": 3.7
+}
