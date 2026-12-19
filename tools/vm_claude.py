@@ -1386,6 +1386,7 @@ def main(argv=None) -> int:
     parser.add_argument("--tall", action="store_true")        # with --mp4: also the 9:16 page, recorded and measured
     parser.add_argument("--chhaya", default="")              # stage film: a stage tags run, the film made from its chhaya
     parser.add_argument("--form", default="")                # stage film with chhaya: "code", BIE's code writes the form
+    parser.add_argument("--place-fresh", action="store_true")  # stage film: the place step in its own session (t1b)
     parser.add_argument("--no-review", action="store_true")  # stage film with form code: no review step (padav 5, kadam 3)
     parser.add_argument("--form-again", default="")          # stage film with resume_from: the passed film's shots formed again
     parser.add_argument("--writer-model", default="")        # stage tags: the writer's model (opus, sonnet, haiku)

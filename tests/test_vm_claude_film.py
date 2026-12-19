@@ -1073,7 +1073,7 @@ class AlmaariFilm(ChhayaRuns, unittest.TestCase):
             Image.new("RGB", (160, 90), (200, 40, 40)).save(png)
             self.assertEqual(vm_claude_film._jpeg(png), aankh.jpeg_bytes(png))
 
-    def _run(self, tmp, out, *, resume="", no_review=False, shelf=None, said=None, form_again=""):
+    def _run(self, tmp, out, *, resume="", no_review=False, shelf=None, said=None, form_again="", place_fresh=False):
         """One film run with stand-ins: the maker plans and maps two worlds, the pictures are plain, the eyes run here."""
         from bie.brain import aankh
         run_dir, n = self._script_run(tmp) if not (tmp / "run").exists() else (tmp / "run", None)
@@ -1084,6 +1084,7 @@ class AlmaariFilm(ChhayaRuns, unittest.TestCase):
             if cmd[0] == "claude":
                 task, work = cmd[2], out / "work"
                 said["tasks"].append(task)
+                said.setdefault("cmds", []).append(list(cmd))
                 if "Step 1 of 3" in task:
                     shots = json.loads((work / "shots.json").read_text(encoding="utf-8"))
                     lines = [l.split(". ", 1)[1] for l in (work / "lines.md").read_text().splitlines() if l]
@@ -1137,11 +1138,38 @@ class AlmaariFilm(ChhayaRuns, unittest.TestCase):
         venv.mkdir(parents=True, exist_ok=True)
         args = argparse.Namespace(out=str(out), from_run=str(run_dir), chapter_map="", videos="h11-6", course="NEET",
                                   language="Hinglish", chhaya=str(tags_dir), form="code", resume_from=resume, redo="",
-                                  no_review=no_review, form_again=form_again)
+                                  no_review=no_review, form_again=form_again, place_fresh=place_fresh)
         summary = vm_claude_film.run_film(args, run=fake_run, binary="claude", image_run=fake_draw, build=fake_build,
                                           look=fake_look, python=str(venv / "python"),
                                           measure_pair=lambda a, b: {"jump": 4.0, "face": None})
         return summary, said
+
+    def test_place_fresh_runs_the_place_step_in_a_session_of_its_own(self):
+        # job t1b (19 December 2026): the place step began each call with the plan's 206 thousand tokens
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp = Path(tmp)
+            summary, said = self._run(tmp, tmp / "out", place_fresh=True)
+            self.assertIsNone(summary["error"], summary)
+            self.assertTrue(summary["place_fresh"])
+            place = next(c for c in said["cmds"] if "Step 2 of 3" in c[2])
+            self.assertNotIn("--resume", place)                                   # a new session for placing
+            self.assertTrue(place[2].startswith(vm_claude_film.PLACE_FRESH[:60]))
+            self.assertNotIn("planned and placed", place[2])                      # not the resumed run's preface
+            review = next(c for c in said["cmds"] if "Step 3 of 3" in c[2])
+            self.assertEqual(review[review.index("--resume") + 1], "s1")          # the review goes on from placing
+            plain, said2 = self._run(tmp, tmp / "out2")
+            place2 = next(c for c in said2["cmds"] if "Step 2 of 3" in c[2])
+            self.assertIn("--resume", place2)                                     # as before when not asked
+            self.assertNotIn("place_fresh", plain)
+
+    def test_the_job_field_place_fresh_is_for_a_claude_film(self):
+        out = codex_vm.validate(job(chhaya="https://example.org/tags-run", form="code", place_fresh=True))
+        self.assertIn("--place-fresh", codex_vm.argv(out, Path("/tmp/out"), python="py"))
+        self.assertNotIn("--place-fresh", codex_vm.argv(codex_vm.validate(job()), Path("/tmp/out"), python="py"))
+        for bad in (job(place_fresh="yes"), job(maker="codex", place_fresh=True),
+                    {**job(), "stage": "khel", "place_fresh": True}):
+            with self.assertRaises(codex_vm.JobError):
+                codex_vm.validate(bad)
 
     def test_a_new_picture_gets_a_card_and_the_next_run_takes_it_from_the_almaari_with_no_ai(self):
         with tempfile.TemporaryDirectory() as tmp:

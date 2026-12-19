@@ -145,7 +145,7 @@ def validate(job: dict) -> dict:
                "keep_from",
                "per_window", "plan", "voice_from", "review", "film_from", "redo", "mp4", "tall", "writer_model", "effort",
                "chhaya",
-               "form", "form_again", "commit", "action", "layout", "slim", "memory"}
+               "form", "form_again", "commit", "action", "layout", "slim", "memory", "place_fresh"}
     unknown = sorted(set(job) - allowed)
     if unknown:
         raise JobError("unknown fields: " + ", ".join(unknown))
@@ -311,6 +311,9 @@ def validate(job: dict) -> dict:
         raise JobError("review false: only for a studio film with form code (the film built from code's own form)")
     if "mp4" in out and (not isinstance(out["mp4"], bool) or not (out["section"] == "studio" and out.get("stage") == "film")):
         raise JobError("mp4: true or false, only for studio film (the film is its HTML page; an MP4 only when asked)")
+    if "place_fresh" in out and (not isinstance(out["place_fresh"], bool) or not (
+            out["section"] == "studio" and out.get("stage") == "film" and (out.get("maker") or "claude") == "claude")):
+        raise JobError("place_fresh: true or false, only for a studio film made by Claude (the place step in its own session)")
     if "tall" in out and (not isinstance(out["tall"], bool) or out.get("mp4") is not True):
         raise JobError("tall: true or false, only with mp4 true (the 9:16 MP4 and its look only when asked)")
     if out.get("redo") and not (out["section"] == "studio" and out.get("stage") == "film" and out.get("resume_from")
@@ -370,6 +373,8 @@ def argv(job: dict, out: Path, python: str = sys.executable) -> list:
                 cmd.append("--tall")
         if job.get("review") is False and job.get("stage") == "film":   # padav 5, kadam 3: no review step
             cmd.append("--no-review")
+        if job.get("place_fresh") is True and job.get("stage") == "film":   # 19 December 2026: place in its own session
+            cmd.append("--place-fresh")
         if job.get("stage") == "tags":       # the tag writer's model and effort, when the job names them
             for name in ("writer_model", "effort"):
                 if job.get(name):
