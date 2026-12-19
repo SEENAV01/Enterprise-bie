@@ -7294,3 +7294,18 @@ Research record (register form, in proportion).
   (Chapter 12, both writers, blind); a test mode that withholds the heading's earlier version is to be built before any
   further rewrite test.
 
+
+## 20 December 2026: a later heading's terms are judged by the book's own text (PR `writer-check-later-terms`)
+
+- **Problem.** In the Chapter 12 writer test (six jobs, three headings written alone from a blank script), both writers'
+  12.5 ended `needs_fix`: BIE's check sent back every "O₂" and "acetyl CoA" as a term "the chapter opens in a later
+  heading". The chapter map (r2, made by Codex) had put the ★ of O₂ on 12.7 and of acetyl CoA on 12.6, though the book
+  uses them in 12.1 and 12.4. In a whole-chapter run the earlier headings' script hides the slip; a heading written
+  alone, or headings written side by side (the road to a book in days), meets it every time.
+- **Change.** `studio_script.later_terms(heads, n)`: a ★ term of a later heading is not a later term when the book's text
+  of this heading or an earlier one already uses it. Code, not AI; one helper now serves the three places that built the
+  list (`write`, `tools/vm_claude.py bie_checks`, `tools/script_writer_check.py`). Tests: the helper's own test, the
+  script and writer suites and every passed heading (`test_every_passed_heading_still_passes`) pass; the change only
+  removes findings.
+- **Measured.** 12.5 as written in the test: 5 findings to 0 (one writer), 8 to 1 (the other; the one left is a real
+  repetition finding). 12.1 and 12.4.2 had none either way.

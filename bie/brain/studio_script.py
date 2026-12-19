@@ -658,6 +658,17 @@ def first_terms(heading: dict) -> list:
     return [(t["term"], row["id"]) for row in heading["rows"] for t in row.get("terms") or [] if t.get("first_here")]
 
 
+def later_terms(heads: list, n: int) -> list:
+    """The technical terms the chapter opens (★) in the headings after ``heads[n]``, less those the book's own text
+    already uses in ``heads[n]`` or a heading before it. The ★ comes from the chapter map, and a map can put it on a later
+    heading for a term the book used earlier: the Chapter 12 map of 19 December 2026 marked O₂ first in 12.7 and acetyl
+    CoA first in 12.6, though 12.1 and 12.4 use them. When a heading is written without the headings before it (a heading
+    written alone, or headings written side by side), nothing in the script has opened such a term yet, and the check sent
+    back every use of O₂ in 12.5 as "a later heading's term" (the writer test of 19 December 2026)."""
+    said = " ".join(str(row.get("content") or "") for h in heads[:n + 1] for row in h["rows"])
+    return [t for h in heads[n + 1:] for t, _ in first_terms(h) if _technical(t) and not _term_in(t, said)]
+
+
 def _technical(term: str) -> bool:
     """A short form or formula (PS II, ATP, RuBP, 3-PGA, CO₂, H⁺) in a term of at most three words: it must be opened
     with its meaning and never used before. Section 1 also marks plain words as first terms ("regenerated", "turn"); those
@@ -1539,7 +1550,7 @@ def write(client, model: str, chapter: dict, *, course: dict, naksha: dict | Non
     heads = headings(chapter)
     later = {}
     for n, heading in enumerate(heads):
-        later[n] = [t for h in heads[n + 1:] for t, _ in first_terms(h) if _technical(t)]
+        later[n] = later_terms(heads, n)
     wanted = {str(x).strip() for x in only or [] if str(x).strip()}
     kept = {(part.get("section") or ""): part for part in earlier or []}
     parts, rounds, usage, left = [], [], {"input_tokens": 0, "output_tokens": 0}, {}
