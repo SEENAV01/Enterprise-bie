@@ -81,6 +81,10 @@ chapter end to end, for the real baseline. Books and courses work only where a s
   production writer stays the taught chat until his verdict. The turn log: the new writer's context grows from 33
   thousand to about 550 thousand tokens on a big heading (script.json read about 20 times, BIE's script code 4-6
   times to learn the format, about 33 small edits from its self-check), the next thing to make cheaper.
+- **A film part's tokens (19 December, jobs t1b and t1c, 11.6.3e):** plan 4.9 M (36 calls), place 4.4 M (18 calls, each
+  carrying the plan session's 206 thousand tokens). Placing in a new session (PR #512, `place_fresh`) was tried and
+  rejected: 7.0 M in 51 calls, the new session re-reading BIE's code to learn the maps' form; the plan itself ran 8.0 M
+  that time. `place_fresh` stays off. Next: see what the makers search for (#514), then hand them the formats up front.
 - **The goal measured (19 December):** a heading costs about 23 M for its script (9-32 M over 5 runs), about 2 M for
   its chhaya, about 10 M per film part and about 25 M for its game; the book (about 265 heading parts) about 6-7 weeks of
   Max 5x, about 4.5 with every cut found so far. **Navin's card: "3: design badlaav ka research"**: a writer from a new
