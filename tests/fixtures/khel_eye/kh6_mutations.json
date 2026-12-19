@@ -1,0 +1,151 @@
+{
+ "about": "Faults of the kinds the AI reviews of kh1, kh3, kh5 and kh6 fixed, put one at a time into the passed 11.8 game (kh6, blindtest-results:runs/vm-kh6-khel-118-v2-brain-studio/KHEL.html); tools/khel_eye_test.py",
+ "mutations": [
+  {
+   "name": "chip_on_face",
+   "kind": "hidden",
+   "target": "face pepcase",
+   "like": "kh3 #8, kh6 #1: a name chip on another thing",
+   "set": {
+    "/world/places/pd/label": [
+     432.0,
+     305.5
+    ]
+   }
+  },
+  {
+   "name": "beads_on_chip",
+   "kind": "hidden",
+   "target": "chip pepcase",
+   "like": "kh1 #4, kh5 #4, kh6 #4-5: a molecule on a name chip",
+   "set": {
+    "/world/regions/pool/at": [
+     432.0,
+     414.0
+    ],
+    "/world/regions/pool/points": [
+     [
+      432.0,
+      414.0
+     ]
+    ],
+    "/world/regions/pool/slots": [
+     [
+      392.0,
+      404.0
+     ],
+     [
+      412.0,
+      404.0
+     ],
+     [
+      432.0,
+      404.0
+     ],
+     [
+      452.0,
+      404.0
+     ],
+     [
+      472.0,
+      404.0
+     ],
+     [
+      392.0,
+      422.0
+     ],
+     [
+      412.0,
+      422.0
+     ],
+     [
+      432.0,
+      422.0
+     ],
+     [
+      452.0,
+      422.0
+     ],
+     [
+      472.0,
+      422.0
+     ],
+     [
+      392.0,
+      440.0
+     ],
+     [
+      412.0,
+      440.0
+     ],
+     [
+      432.0,
+      440.0
+     ],
+     [
+      452.0,
+      440.0
+     ]
+    ]
+   }
+  },
+  {
+   "name": "pad_cut",
+   "kind": "cut",
+   "target": "pad air",
+   "like": "kh3 #7, kh5 #5-6: a pad off the screen",
+   "set": {
+    "/world/regions/air/at": [
+     8.0,
+     892.0
+    ],
+    "/world/regions/air/points": [
+     [
+      8.0,
+      892.0
+     ]
+    ]
+   }
+  },
+  {
+   "name": "paper",
+   "kind": "paper",
+   "target": "",
+   "like": "kh1 #15, kh6 #9: a view with blank paper",
+   "set": {
+    "/world/cams/meso": [
+     -420,
+     228,
+     1292,
+     466
+    ]
+   }
+  },
+  {
+   "name": "face_cut",
+   "kind": "cut",
+   "target": "face bs",
+   "like": "kh3 #13, kh1 #10: a thing cut by the screen's edge",
+   "set": {
+    "/world/faces/bs": [
+     857.6,
+     896.0,
+     1.45
+    ]
+   }
+  },
+  {
+   "name": "face_at_top",
+   "kind": "cut",
+   "target": "face pepcase",
+   "like": "kh3 #9: under the top bar",
+   "set": {
+    "/world/faces/pepcase": [
+     432.0,
+     236.0,
+     0.96
+    ]
+   }
+  }
+ ]
+}

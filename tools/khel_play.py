@@ -25,6 +25,7 @@ import argparse
 import functools
 import http.server
 import json
+import re
 import shutil
 import subprocess
 import sys
@@ -153,18 +154,155 @@ WORDS_JS = r"""() => { const out = [], blocks = new Map();
   return out; }"""
 EYE_OPAQUE = 0.95      # a word is judged for its contrast only when fully shown (a shot can catch a card fading in)
 
+# what the eye needs of the game's things in each shot (18-19 December 2026, Navin's goal: the game's AI review, 16.5 M of
+# a game's 25 M tokens, is to give way to code wherever code is shown to catch as much; his rule of 15 December keeps the
+# review until then). Of the 52 faults the reviews of kh1-kh6 fixed, most were one thing hiding another: a bubble over a
+# face or a name, a molecule on a name chip, a chip on another thing's face, a pad or a badge cut by the screen's edge,
+# a view that left blank paper. Each thing the learner must see, as [kind, owner, x, y, w, h], in screen pixels:
+# face (a talking thing's face, owner its name), chip (a place's name), pad, tile (a tray's or a basket's molecule),
+# item, bead, carrier; and what can hide them: bubble, panel, tray, basket, card, hud (the top bar's own parts), mthing (a
+# molecule floating to be picked). "picture": the world picture's box; "text": every visible text that looks like
+# markup (a molecule's formula once wrote itself inside an attribute and showed `" style="...` in a bubble, kh6).
+SCENE_JS = r"""() => { const out = {things: [], picture: null, text: []};
+  const shown = e => { for (let x = e; x && x !== document.documentElement; x = x.parentElement) {
+      const cs = getComputedStyle(x); if (cs.display === 'none' || cs.visibility === 'hidden' || +cs.opacity < .5) return false; }
+    return true; };
+  const add = (kind, owner, e) => { if (!e || !shown(e)) return; const r = e.getBoundingClientRect();
+    if (r.width < 3 || r.height < 3) return;
+    out.things.push([kind, String(owner || '').slice(0, 40), Math.round(r.left), Math.round(r.top), Math.round(r.width), Math.round(r.height)]); };
+  document.querySelectorAll('g.cface').forEach(e => add('face', e.getAttribute('data-who'), e));
+  document.querySelectorAll('#kLabels [data-l]').forEach(e => add('chip', e.getAttribute('data-l'), e));
+  document.querySelectorAll('#kPads > *').forEach((e, i) => add('pad', e.getAttribute('data-pad') || e.textContent.trim() || i, e));
+  document.querySelectorAll('#kItems > [data-item]').forEach(e => add('item', e.getAttribute('data-item'), e));
+  document.querySelectorAll('#kBeads > g').forEach((e, i) => add('bead', i, e));
+  document.querySelectorAll('#kCarriers [data-carrier]').forEach(e => add('carrier', e.getAttribute('data-carrier'), e));
+  document.querySelectorAll('.tile').forEach(e => add('tile', e.getAttribute('data-item'), e));
+  for (const [sel, kind] of [['.bubble', 'bubble'], ['.panel', 'panel'], ['.tray', 'tray'], ['.basket', 'basket'],
+                             ['.card', 'card'], ['.mthing', 'mthing'], ['#hud > *', 'hud']])
+    document.querySelectorAll(sel).forEach(e => add(kind, e.className && e.className.baseVal === undefined ? e.className : '', e));
+  out.talk = [...document.querySelectorAll('.bubble, .panel, .card, .tray, .basket, #screen p, #screen button')]
+    .filter(shown).map(e => e.textContent.replace(/\s+/g, ' ').trim()).join(' | ').slice(0, 2000);
+  out.speakers = [...document.querySelectorAll('.bubble .who, .panel .who')].filter(shown).map(e => e.textContent.trim());
+  const pic = document.querySelector('#world svg image[width="1600"]');
+  if (pic && shown(pic)) { const r = pic.getBoundingClientRect(); out.picture = [Math.round(r.left), Math.round(r.top), Math.round(r.width), Math.round(r.height)]; }
+  const walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  for (let n = walk.nextNode(); n; n = walk.nextNode()) { const t = n.textContent; const e = n.parentElement;
+    if (!e || e.closest('script,style,noscript,title') || !shown(e)) continue;
+    if (/[a-z-]+="[^"]*"|\bstyle=|\bdata-[a-z]+=|<\/?[a-z]+[\s>]|&(lt|gt|quot|amp);/i.test(t)) out.text.push(t.trim().slice(0, 80)); }
+  return out; }"""
+# the eye's numbers, set on the passed game kh6 (its final play reads clean) and on its mutated copies
+# (tools/khel_eye_test.py)
+COVER_FACE = 0.35      # a face this much under one other thing is hidden (a bubble, a molecule, a chip, a panel)
+COVER_CHIP = 0.30      # a name chip this much under one other thing cannot be read
+COVERS = ("bubble", "panel", "tray", "basket", "mthing", "hud", "bead", "item", "tile", "chip", "pad")
+PAPER = 0.20           # blank paper (no picture and no panel or card over it) on more than this share of the screen
+
+
+def _said(talk: str, names) -> bool:
+    words = talk.casefold()
+    return any(n and len(n) > 1 and re.search(r"(?<![\w])" + re.escape(n.casefold()) + r"(?![\w])", words) for n in names)
+
 
 def _shot(pg, path: Path, report: dict) -> None:
-    """A picture of the screen for the review, and what the screen's eye needs from it (``WORDS_JS``)."""
+    """A picture of the screen for the review, and what the screen's eye needs from it (``WORDS_JS``, ``SCENE_JS``)."""
     pg.screenshot(path=str(path))
     report["shots"].append(path.name)
     try:
         report.setdefault("words", {})[path.name] = pg.evaluate(WORDS_JS)
     except Exception:                      # the eye is advice: a page it cannot read is still played and shot
         pass
+    try:
+        report.setdefault("scene", {})[path.name] = pg.evaluate(SCENE_JS)
+    except Exception:
+        pass
 
 
-def eye(out: Path, report: dict, size=(844, 390)) -> dict:
+def _area(a) -> float:
+    return max(0, a[2]) * max(0, a[3])
+
+
+def _over(a, b) -> float:
+    """How much of box a (x, y, w, h) box b covers, as a share of a."""
+    w = min(a[0] + a[2], b[0] + b[2]) - max(a[0], b[0])
+    h = min(a[1] + a[3], b[1] + b[3]) - max(a[1], b[1])
+    return (w * h) / _area(a) if w > 0 and h > 0 and _area(a) else 0.0
+
+
+def names_of(form: dict) -> dict:
+    """{owner key: the names the game says it by}: places, regions, the cast and the things (``form``)."""
+    world = form.get("world") or {}
+    out = {}
+    for group in ("places", "regions"):
+        for key, v in (world.get(group) or {}).items():
+            out.setdefault(key, set()).update([v.get("name") or ""] + list(v.get("aliases") or []))
+    for key, v in (form.get("cast") or {}).items():
+        out.setdefault(key, set()).add((v or {}).get("name") or "")
+    for key, v in (form.get("things") or {}).items():
+        if isinstance(v, dict):
+            out.setdefault(key, set()).update([v.get("name") or "", v.get("label") or "", v.get("formula") or ""])
+    return {k: {n for n in v if n} for k, v in out.items()}
+
+
+def must_see(scene: dict, names: dict) -> set:
+    """The owners this shot is about: the ones its talk (bubbles, panels, the question, a tray) names, and its speakers."""
+    talk = str(scene.get("talk") or "")
+    said = {key for key, ns in names.items() if _said(talk, ns | {key})}
+    speakers = {str(s).casefold() for s in scene.get("speakers") or []}
+    said |= {key for key, ns in names.items() if {n.casefold() for n in ns} & speakers}
+    return said
+
+
+def _blank_paper(pic, covers, size, step: int = 8) -> float:
+    """The share of the screen that shows neither the picture nor a panel or card over it (sampled on a grid)."""
+    total = blank = 0
+    for y in range(step // 2, size[1], step):
+        for x in range(step // 2, size[0], step):
+            total += 1
+            inside = lambda b: b[0] <= x < b[0] + b[2] and b[1] <= y < b[1] + b[3]  # noqa: E731
+            if not inside(pic) and not any(inside(c) for c in covers):
+                blank += 1
+    return blank / total if total else 0.0
+
+
+def scene_faults(scene: dict, size=(844, 390), names: dict | None = None) -> list:
+    """One shot's things hiding a thing the learner must see: [rule, what, by what] (``SCENE_JS``). A thing must be seen
+    when the shot's talk names it or it speaks (``must_see``); a pad or a tile to answer with always."""
+    out = []
+    things = [t for t in scene.get("things") or [] if len(t) >= 6]
+    about = must_see(scene, names or {}) if names is not None else None
+    for a in things:
+        kind, owner, box = a[0], a[1], a[2:6]
+        if kind in ("face", "chip", "item") and about is not None and owner not in about:
+            continue
+        if kind not in ("face", "chip", "item", "pad", "tile"):
+            continue
+        x, y, w, h = box
+        if kind in ("face", "chip", "pad") and (x < -1 or y < -1 or x + w > size[0] + 1 or y + h > size[1] + 1):
+            out.append(["cut", f"{kind} {owner}", "the screen's edge"])
+        limit = COVER_FACE if kind == "face" else COVER_CHIP
+        for b in things:
+            if b is a or b[0] not in COVERS:
+                continue
+            if b[0] == kind == "chip" or (b[0] in ("chip", "item") and b[1] == owner):
+                continue                    # two chips are the words' own check; a thing's own name or body by its face is meant
+            if kind in ("tile", "item") and b[0] in ("tile", "item", "tray", "basket", "mthing"):
+                continue                    # a tray's molecules sit in their tray by design
+            if kind == "pad" and b[0] in ("pad",):
+                continue
+            share = _over(box, b[2:6])
+            if share >= limit:
+                out.append(["hidden", f"{kind} {owner}", f"{b[0]} {b[1]}".strip()])
+    pic = scene.get("picture")
+    if pic and len(pic) == 4:
+        blank = _blank_paper(pic, [t[2:6] for t in things if t[0] in ("panel", "card", "tray", "basket")], size)
+        if blank > PAPER:
+            out.append(["paper", f"{round(100 * blank)} % of the screen is blank paper", "the view"])
+    for t in scene.get("text") or []:
+        out.append(["markup", t, "text that shows code"])
+    return out
+
+
+def eye(out: Path, report: dict, size=(844, 390), form: dict | None = None) -> dict:
     """The screen's eye on the shots (advice for the review, never the game's pass): words that cover words of another
     block (``film_faults.covering_words``), words cut by the screen's edge, and words that stand out too little from
     what lies around their letters (``film_faults.word_contrast``, judged at the word's middle ratio over the shots it
@@ -198,9 +336,14 @@ def eye(out: Path, report: dict, size=(844, 390)) -> dict:
         rs = sorted(r for r, _ in got if r is not None)
         if rs and rs[len(rs) // 2] < film_faults.WORD_CONTRAST:
             weak.append([word, rs[len(rs) // 2], sorted({n for _, n in got})[:3]])
+    things, names = {}, (names_of(form) if form else None)
+    for name, scene in sorted((report.get("scene") or {}).items()):
+        for rule, what, by in scene_faults(scene, size, names):
+            things.setdefault((rule, what, by), []).append(name)
     return {"covering": [[a, b, sorted(set(n))[:3]] for (a, b), n in sorted(covering.items())],
             "cut": [[w, sorted(set(n))[:3]] for w, n in sorted(cut.items())],
-            "weak": sorted(weak, key=lambda x: x[1])}
+            "weak": sorted(weak, key=lambda x: x[1]),
+            "things": [[rule, what, by, sorted(set(n))[:3], len(set(n))] for (rule, what, by), n in sorted(things.items())]}
 
 
 def _serve(folder: Path) -> tuple:
@@ -251,7 +394,7 @@ def play(page: Path, form: dict, out: Path, *, size=(844, 390), wrong=False, sho
     report["ok"] = not report["stuck"] and not report["errors"] and not report["missing"] and \
         all(v.get("ended") for v in report["rounds"].values())
     if shots:                                    # advice for the review; the game's pass stays as above
-        report["eye"] = eye(out, report, size)
+        report["eye"] = eye(out, report, size, form)
     (out / "report.json").write_text(json.dumps(report, ensure_ascii=False, indent=1), encoding="utf-8")
     return report
 
@@ -562,13 +705,15 @@ def play_parallel(page: Path, form_path: Path, out: Path, *, size=(844, 390), wr
                 report["shots"].append(name)
                 if name in (got.get("words") or {}):
                     report.setdefault("words", {})[name] = got["words"][name]
+                if name in (got.get("scene") or {}):
+                    report.setdefault("scene", {})[name] = got["scene"][name]
         shutil.rmtree(part, ignore_errors=True)
     report["seconds"]["all"] = round(time.time() - t0, 1)
     report["shots"].sort()
     report["ok"] = not report["stuck"] and not report["errors"] and not report["missing"] and len(report["rounds"]) == len(parts) \
         and all(v.get("ended") for v in report["rounds"].values())
     if shots:
-        report["eye"] = eye(out, report, size)
+        report["eye"] = eye(out, report, size, form)
     (out / "report.json").write_text(json.dumps(report, ensure_ascii=False, indent=1), encoding="utf-8")
     return report
 
