@@ -195,6 +195,12 @@ class Stage(unittest.TestCase):
                     elif "Step 2 of 2" in task:
                         steps.append("review")
                         self.assertTrue((work / "play" / "report.json").exists())
+                        # the eye's findings on things are kept from the review, the rest of its report is not
+                        for folder in ("play", "play-tablet"):
+                            seen = json.loads((work / folder / "report.json").read_text(encoding="utf-8"))
+                            self.assertNotIn("things", seen["eye"])
+                            self.assertIn("covering", seen["eye"])
+                        self.assertFalse(list(work.rglob("eye-first.json")))
                         (work / "review.md").write_text("r1_05: the bubble covered PQ; moved the view", encoding="utf-8")
                     else:
                         steps.append("fix")
@@ -210,8 +216,11 @@ class Stage(unittest.TestCase):
                     folder = Path(cmd[cmd.index("--out") + 1])
                     folder.mkdir(parents=True, exist_ok=True)
                     Image.new("RGB", (84, 39)).save(folder / "r1_01_light.png")
+                    things = [["hidden", f"pad ps2 ({len(played)})", "bubble", ["r1_01"], 1]]
                     (folder / "report.json").write_text(json.dumps({"ok": True, "stuck": [], "missing": [], "errors": [],
-                                                                    "seconds": {"1": 9}}), encoding="utf-8")
+                                                                    "seconds": {"1": 9},
+                                                                    "eye": {"covering": [], "cut": [], "weak": [],
+                                                                            "things": things}}), encoding="utf-8")
                     played.append(folder.name)
                     return SimpleNamespace(returncode=0, stdout="{}", stderr="")
                 raise AssertionError(f"unexpected command: {joined[:200]}")
@@ -230,6 +239,11 @@ class Stage(unittest.TestCase):
                 self.assertTrue((out / name).exists(), name)
             built = json.loads((out / "KHEL.form.json").read_text(encoding="utf-8"))
             self.assertEqual(built["world"]["places"]["ps2"]["name"], "PS II")
+            first = json.loads((out / "eye-first.json").read_text(encoding="utf-8"))   # the first play's, not the second's
+            self.assertEqual(sorted(first), ["play", "play-tablet"])
+            self.assertTrue(all("(0)" in f["things"][0][1] or "(1)" in f["things"][0][1] for f in first.values()))
+            self.assertEqual(summary["eye 1"], {"things": 1, "by_rule": {"hidden": 1}, "tablet_things": 1})
+            self.assertIn("things", json.loads((out / "play" / "report.json").read_text(encoding="utf-8"))["eye"])
 
     def test_files_with_problems_are_not_built(self):
         with tempfile.TemporaryDirectory() as tmp:
