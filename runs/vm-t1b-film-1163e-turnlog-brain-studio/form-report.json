@@ -1,0 +1,71 @@
+{
+ "gaps": [
+  "line 1: ginna, but no counter in the badlaav or no place to count at",
+  "line 5: judna, but its badlaav names nothing made ('4 e⁻ + 2 NADP⁺ + 2 H⁺ → 2 NADPH; stroma −2')",
+  "line 8: screen words '≠': no table says how to show them",
+  "line 14: screen words 'neeche bahe?': no table says how to show them",
+  "line 16: screen words 'jama taakat': no table says how to show them",
+  "line 20: bharna-khaali, but the map has none of the places ['H⁺']",
+  "line 21: ginna, but no counter in the badlaav or no place to count at"
+ ],
+ "shots": 7,
+ "lines": 28,
+ "jagah": [
+  "L8: H+ ends apart ([36.0, 74.0] -> [34.0, 80.3])",
+  "L11: H+ leaves stroma ([32.0, 20.0] -> [32.0, 44.0])",
+  "L11: H+ leaves stroma ([18.0, 20.0] -> [18.0, 45.0])",
+  "L11: H+ leaves stroma ([32.0, 6.0] -> [32.0, 44.0])",
+  "L11: H+ leaves stroma ([32.0, 34.0] -> [24.5, 42.1])",
+  "L11: H+ ends apart ([46.0, 76.3] -> [40.0, 74.3])",
+  "L11: H+ ends apart ([58.0, 70.3] -> [64.0, 76.3])",
+  "L11: H+ ends apart ([34.0, 72.3] -> [30.0, 80.3])",
+  "L11: H+ ends apart ([56.0, 80.3] -> [68.0, 78.3])",
+  "L11: H+ ends apart ([32.0, 44.0] -> [35.4, 47.4])",
+  "L19: H+ ends apart ([53.0, 78.0] -> [58.0, 80.6])",
+  "L19: H+ ends apart ([53.0, 78.0] -> [58.0, 72.6])",
+  "L19: H+ ends apart ([53.0, 78.0] -> [46.0, 72.6])",
+  "L27: H+ ends apart ([70.0, 38.0] -> [73.4, 38.0])"
+ ],
+ "missing_voices": 0,
+ "checks": {
+  "problems": [
+   "S2 sentence 1: e- moves but the line neither names it nor speaks of moving (rule E8); remove the move: the light, labels and camera keep the picture alive",
+   "S4 sentence 1: e- moves but the line neither names it nor speaks of moving (rule E8); remove the move: the light, labels and camera keep the picture alive",
+   "S4 sentence 3: H+ moves but the line neither names it nor speaks of moving (rule E8); remove the move: the light, labels and camera keep the picture alive",
+   "S4 sentence 3: H+ moves but the line neither names it nor speaks of moving (rule E8); remove the move: the light, labels and camera keep the picture alive",
+   "S4 sentence 3: H+ moves but the line neither names it nor speaks of moving (rule E8); remove the move: the light, labels and camera keep the picture alive",
+   "S4 sentence 3: H+ moves but the line neither names it nor speaks of moving (rule E8); remove the move: the light, labels and camera keep the picture alive",
+   "no sentence is a prerequisite (what the learner must know first); every film has at least one",
+   "S1 sentence 2: O takes part in the meeting but the line does not name it; name every molecule as it meets",
+   "S1 sentence 10: H2O takes part in the meeting but the line does not name it; name every molecule as it meets",
+   "S1 sentence 10: H takes part in the meeting but the line does not name it; name every molecule as it meets",
+   "S1 sentence 10: H takes part in the meeting but the line does not name it; name every molecule as it meets",
+   "S1 sentence 10: O takes part in the meeting but the line does not name it; name every molecule as it meets",
+   "S4 sentence 2: ADP takes part in the meeting but the line does not name it; name every molecule as it meets",
+   "S4 sentence 2: Pi takes part in the meeting but the line does not name it; name every molecule as it meets"
+  ]
+ },
+ "fixes": [
+  "line 2 badlaav: '2 paani toote: 4 H⁺; lumen +4' -> '2 paani toote: O₂ + 4 H⁺ + 4 e⁻; 4 H⁺ seedhe lumen mein (lumen +4), 4 electron PS II mein'",
+  "line 2 dekhna: 'do paani toote, chaar H⁺ seedhe lumen mein aayein; lumen counter +4' -> 'do paani PS II ke paas toote: chaar H⁺ seedhe lumen mein aayein, chaar electron PS II mein jaayein, O₂ nikle; lumen counter +4'",
+  "line 2 cheezein: ['Paani', 'H⁺', 'Lumen'] -> ['Paani', 'H⁺', 'Electron', 'Lumen']",
+  "line 5 raasta: '' -> 'PQ → FNR'",
+  "line 5 dekhna: 'chaar electron FNR par pahunch kar do NADPH banayein, har NADPH stroma ka ek H⁺ le; stroma counter −2' -> 'wahi chaar electron PQ se kadi par aage chal kar FNR par pahunchein aur do NADPH banayein, har NADPH stroma ka ek H⁺ le; stroma counter −2'",
+  "line 21 raasta: 'lumen → stroma' -> 'lumen → ATP synthase → stroma'",
+  "line 21 dekhna: \"lumen ke H⁺ stroma mein jaayein; kul ginti ka counter wahi rahe, 'nasht' par ✕; dono taraf ka farq ghate\" -> \"lumen ke H⁺ ATP synthase se hokar stroma mein jaayein; kul ginti ka counter wahi rahe, 'nasht' par ✕; dono taraf ka farq ghate\"",
+  "line 21 cheezein: ['H⁺', 'Lumen', 'Stroma'] -> ['H⁺', 'Lumen', 'Stroma', 'ATP synthase']"
+ ],
+ "sawaal": {
+  "asked": 24,
+  "passed": 18,
+  "failed": [
+   "L1: H2O gathers in Lumen — 0 of 0 H2O end inside Lumen",
+   "L8: a question waits (its flow pauses, or nothing new sets off) — H+ sets off on a question",
+   "L11: H+ gathers in Lumen — 4 of 8 H+ end inside Lumen",
+   "L14: 'neeche bahe?' is on the screen — 'neeche bahe?' not shown",
+   "L16: 'jama taakat' is on the screen — 'jama taakat' not shown",
+   "L21: H+ gathers in Lumen — 0 of 0 H+ end inside Lumen"
+  ],
+  "unchecked": 42
+ }
+}

@@ -1,0 +1,986 @@
+{
+ "schema": "bie.world-map/1",
+ "look": "Thylakoid membrane deep teal, stroma ivory, lumen gold; PS II forest green, PQ amber, cytochrome b6f copper, PC cyan, PS I blue-green, Fd rust, FNR violet; ATP synthase: CF0 ring amber, stalk copper, six-lobed CF1 head violet; electrons blue, H+ gold-orange, water blue-white, NADPH white; proteins in their structural-biology shapes, matte; the dam as a museum-model cutaway in natural colours, its turbine face-on.",
+ "worlds": {
+  "Ginti ka board": {
+   "picture": "ginti-board",
+   "type": "cutaway",
+   "at": {
+    "Paani": [
+     9,
+     70
+    ],
+    "2 paani": [
+     16,
+     72
+    ],
+    "lumen ke andar paani": [
+     24,
+     78
+    ],
+    "PS II": [
+     11,
+     50
+    ],
+    "Electron": [
+     11,
+     50
+    ],
+    "PQ": [
+     21,
+     51
+    ],
+    "hydrogen atom": [
+     23,
+     45
+    ],
+    "membrane": [
+     72,
+     51
+    ],
+    "H⁺": [
+     36,
+     74
+    ],
+    "FNR": [
+     57,
+     37
+    ],
+    "NADPH": [
+     58,
+     24
+    ],
+    "stroma": [
+     32,
+     20
+    ],
+    "stroma (upar)": [
+     32,
+     20
+    ],
+    "Lumen": [
+     46,
+     77
+    ],
+    "lumen (neeche)": [
+     46,
+     77
+    ],
+    "kam": [
+     84,
+     20
+    ],
+    "kam wali taraf": [
+     72,
+     30
+    ],
+    "zyada": [
+     84,
+     75
+    ],
+    "zyada wali taraf": [
+     72,
+     68
+    ]
+   },
+   "paths": {
+    "PQ → FNR": [
+     [
+      21,
+      51
+     ],
+     [
+      29,
+      52
+     ],
+     [
+      35,
+      63
+     ],
+     [
+      44,
+      52
+     ],
+     [
+      49,
+      40
+     ],
+     [
+      57,
+      37
+     ]
+    ],
+    "stroma → PQ → lumen": [
+     [
+      24,
+      26
+     ],
+     [
+      21,
+      51
+     ],
+     [
+      22,
+      72
+     ]
+    ]
+   },
+   "painted": [
+    "PQ"
+   ],
+   "clear": [
+    [
+     44,
+     12
+    ],
+    [
+     70,
+     12
+    ],
+    [
+     60,
+     80
+    ]
+   ]
+  },
+  "Thylakoid (Figure 11.7)": {
+   "picture": "thylakoid",
+   "type": "cutaway",
+   "at": {
+    "stroma": [
+     28,
+     18
+    ],
+    "stroma (bahar, upar)": [
+     50,
+     10
+    ],
+    "kam": [
+     12,
+     26
+    ],
+    "kam wali taraf": [
+     40,
+     24
+    ],
+    "thylakoid membrane": [
+     64,
+     52
+    ],
+    "Lumen": [
+     46,
+     76
+    ],
+    "lumen (andar)": [
+     46,
+     76
+    ],
+    "zyada": [
+     22,
+     78
+    ],
+    "Baandh ka paani": [
+     34,
+     80
+    ],
+    "zyada wali taraf": [
+     56,
+     78
+    ],
+    "lumen ki H⁺ dhalaan": [
+     66,
+     71
+    ],
+    "H⁺": [
+     78,
+     70
+    ],
+    "PS II": [
+     12,
+     52
+    ],
+    "PQ": [
+     22,
+     54
+    ],
+    "Cytochrome b6f": [
+     29,
+     52
+    ],
+    "PC": [
+     35,
+     62
+    ],
+    "PS I": [
+     44,
+     51
+    ],
+    "Fd": [
+     49,
+     40
+    ],
+    "FNR": [
+     55,
+     39
+    ],
+    "ATP synthase": [
+     78,
+     40
+    ],
+    "CF₁ ka sir": [
+     78,
+     23
+    ],
+    "ADP": [
+     65,
+     14
+    ],
+    "Pᵢ": [
+     65,
+     26
+    ],
+    "ATP": [
+     91,
+     24
+    ],
+    "dhalaan ki lakeer": [
+     [
+      62,
+      72
+     ],
+     [
+      62,
+      36
+     ]
+    ]
+   },
+   "levels": {
+    "Lumen": 72,
+    "stroma": 34
+   },
+   "painted": [
+    "PQ"
+   ],
+   "clear": [
+    [
+     20,
+     8
+    ],
+    [
+     36,
+     34
+    ],
+    [
+     92,
+     38
+    ]
+   ],
+   "parts": [
+    {
+     "id": "cf1-sir",
+     "name": "ATP synthase ka sir",
+     "seen": "side",
+     "looks": "the violet six-lobed CF1 head of the ATP synthase, up in the stroma on its copper stalk, seen a little from above (70-87 x, 10-36 y)",
+     "box": [
+      70,
+      10,
+      87,
+      36
+     ],
+     "inside": [
+      [
+       78,
+       23
+      ],
+      [
+       74,
+       18
+      ],
+      [
+       83,
+       29
+      ]
+     ],
+     "outside": [
+      [
+       66,
+       20
+      ],
+      [
+       90,
+       20
+      ],
+      [
+       78,
+       40
+      ],
+      [
+       78,
+       6
+      ]
+     ]
+    }
+   ],
+   "flow": {
+    "what": "e-",
+    "points": [
+     [
+      12,
+      52
+     ],
+     [
+      22,
+      54
+     ],
+     [
+      29,
+      52
+     ],
+     [
+      35,
+      62
+     ],
+     [
+      44,
+      51
+     ],
+     [
+      49,
+      40
+     ],
+     [
+      55,
+      39
+     ]
+    ]
+   },
+   "turned": {
+    "after": [
+     "Baandh"
+    ],
+    "turn": 90,
+    "at": {
+     "Lumen": [
+      24,
+      77
+     ],
+     "lumen (andar)": [
+      24,
+      77
+     ],
+     "zyada": [
+      14,
+      22
+     ],
+     "Baandh ka paani": [
+      30,
+      24
+     ],
+     "zyada wali taraf": [
+      34,
+      54
+     ],
+     "lumen ki H⁺ dhalaan": [
+      20,
+      64
+     ],
+     "H⁺": [
+      41,
+      78
+     ],
+     "thylakoid membrane": [
+      49,
+      66
+     ],
+     "stroma": [
+      78,
+      40
+     ],
+     "stroma (bahar, upar)": [
+      80,
+      14
+     ],
+     "kam": [
+      88,
+      28
+     ],
+     "kam wali taraf": [
+      72,
+      50
+     ],
+     "ATP synthase": [
+      53,
+      78
+     ],
+     "CF₁ ka sir": [
+      59,
+      78
+     ],
+     "ADP": [
+      66,
+      70
+     ],
+     "Pᵢ": [
+      74,
+      76
+     ],
+     "ATP": [
+      70,
+      62
+     ],
+     "dhalaan ki lakeer": [
+      [
+       24,
+       30
+      ],
+      [
+       76,
+       62
+      ]
+     ]
+    },
+    "flow": {
+     "what": "e-",
+     "points": [
+      [
+       50,
+       12
+      ],
+      [
+       49,
+       22
+      ],
+      [
+       50,
+       29
+      ],
+      [
+       46,
+       35
+      ],
+      [
+       50,
+       44
+      ],
+      [
+       53,
+       49
+      ],
+      [
+       53,
+       56
+      ]
+     ]
+    }
+   }
+  },
+  "Baandh": {
+   "picture": "baandh",
+   "type": "cutaway",
+   "at": {
+    "Baandh ka paani": [
+     16,
+     42
+    ],
+    "deewaar ke peeche upar ka paani": [
+     24,
+     54
+    ],
+    "deewaar ka peeche upar ka paani": [
+     24,
+     54
+    ],
+    "upar ka paani": [
+     24,
+     54
+    ],
+    "Baandh ki deewaar": [
+     46,
+     40
+    ],
+    "deewaar": [
+     46,
+     40
+    ],
+    "daraar": [
+     48,
+     29
+    ],
+    "gate aur nali": [
+     37,
+     66
+    ],
+    "Turbine": [
+     61.6,
+     64.3
+    ],
+    "turbine": [
+     61.6,
+     64.3
+    ],
+    "bijli ghar": [
+     62,
+     46
+    ],
+    "bijli": [
+     66,
+     40
+    ],
+    "Bijli ka bulb": [
+     71,
+     31
+    ],
+    "neeche ka paani": [
+     82,
+     77
+    ],
+    "pump": [
+     83,
+     66
+    ],
+    "meter ki bijli": [
+     92,
+     54
+    ]
+   },
+   "levels": {
+    "deewaar ke peeche upar ka paani": 25,
+    "neeche ka paani": 74
+   },
+   "paths": {
+    "deewaar ke peeche upar ka paani → gate aur nali → turbine → neeche ka paani": [
+     [
+      24,
+      60
+     ],
+     [
+      34,
+      67
+     ],
+     [
+      40,
+      67
+     ],
+     [
+      47,
+      67
+     ],
+     [
+      55,
+      66
+     ],
+     [
+      61.6,
+      64.3
+     ],
+     [
+      68,
+      68
+     ],
+     [
+      69,
+      74
+     ],
+     [
+      78,
+      77
+     ]
+    ],
+    "deewaar ke peeche upar ka paani → gate aur nali → turbine": [
+     [
+      24,
+      60
+     ],
+     [
+      34,
+      67
+     ],
+     [
+      40,
+      67
+     ],
+     [
+      47,
+      67
+     ],
+     [
+      55,
+      66
+     ],
+     [
+      61.6,
+      64.3
+     ]
+    ],
+    "neeche ka paani → pump → upar ka paani": [
+     [
+      80,
+      77
+     ],
+     [
+      82,
+      68
+     ],
+     [
+      81,
+      40
+     ],
+     [
+      81,
+      10
+     ],
+     [
+      56,
+      10
+     ],
+     [
+      34,
+      10
+     ],
+     [
+      33,
+      27
+     ]
+    ]
+   },
+   "flow": {
+    "what": "water",
+    "points": [
+     [
+      34,
+      67
+     ],
+     [
+      40,
+      67
+     ],
+     [
+      47,
+      67
+     ],
+     [
+      55,
+      66
+     ],
+     [
+      61.6,
+      64.3
+     ],
+     [
+      68,
+      68
+     ],
+     [
+      69,
+      74
+     ],
+     [
+      78,
+      77
+     ]
+    ]
+   },
+   "clear": [
+    [
+     14,
+     10
+    ],
+    [
+     60,
+     28
+    ],
+    [
+     92,
+     32
+    ]
+   ],
+   "parts": [
+    {
+     "id": "turbine",
+     "name": "Turbine",
+     "seen": "front",
+     "looks": "the round steel turbine runner wheel with curved blades, face-on, inside the open powerhouse (56.6-66.6 x, 55.4-73.2 y)",
+     "box": [
+      56.6,
+      55.4,
+      66.6,
+      73.2
+     ],
+     "disc": true,
+     "inside": [
+      [
+       61.6,
+       64.3
+      ],
+      [
+       59,
+       60
+      ],
+      [
+       64.5,
+       69
+      ],
+      [
+       64.5,
+       60
+      ],
+      [
+       59,
+       69
+      ]
+     ],
+     "outside": [
+      [
+       54.5,
+       66
+      ],
+      [
+       68.5,
+       64
+      ],
+      [
+       61.6,
+       76
+      ],
+      [
+       61.6,
+       52
+      ]
+     ]
+    }
+   ]
+  },
+  "Membrane ki tel jaisi parat": {
+   "picture": "lipid-parat",
+   "type": "cutaway",
+   "at": {
+    "stroma (upar)": [
+     50,
+     16
+    ],
+    "Thylakoid": [
+     84,
+     36
+    ],
+    "lipid parat": [
+     50,
+     50
+    ],
+    "lumen": [
+     22,
+     79
+    ],
+    "lumen (neeche)": [
+     22,
+     79
+    ],
+    "H⁺": [
+     50,
+     77
+    ]
+   },
+   "flow": {
+    "what": "H+",
+    "points": [
+     [
+      18,
+      80
+     ],
+     [
+      28,
+      68
+     ],
+     [
+      38,
+      80
+     ],
+     [
+      50,
+      68
+     ],
+     [
+      62,
+      80
+     ],
+     [
+      72,
+      68
+     ],
+     [
+      84,
+      80
+     ]
+    ]
+   },
+   "clear": [
+    [
+     20,
+     14
+    ],
+    [
+     80,
+     14
+    ]
+   ]
+  },
+  "ATP synthase, paas se": {
+   "picture": "atp-synthase-paas",
+   "type": "cutaway",
+   "at": {
+    "ATP synthase": [
+     49,
+     40
+    ],
+    "CF₁": [
+     49,
+     22
+    ],
+    "CF₀": [
+     43,
+     62
+    ],
+    "CF₀ ki nali": [
+     56,
+     63
+    ],
+    "H⁺": [
+     56,
+     80
+    ],
+    "stroma": [
+     80,
+     30
+    ],
+    "stroma (upar)": [
+     80,
+     30
+    ],
+    "kam": [
+     22,
+     20
+    ],
+    "kam wali taraf": [
+     24,
+     38
+    ],
+    "lumen": [
+     14,
+     80
+    ],
+    "lumen (neeche)": [
+     14,
+     80
+    ],
+    "zyada": [
+     82,
+     79
+    ],
+    "zyada wali taraf": [
+     34,
+     80
+    ],
+    "membrane": [
+     12,
+     62
+    ],
+    "Thylakoid membrane": [
+     12,
+     62
+    ],
+    "Membrane ki tel jaisi parat": [
+     76,
+     62
+    ],
+    "membrane ka aar-paar teer": [
+     [
+      24,
+      79
+     ],
+     [
+      24,
+      45
+     ]
+    ]
+   },
+   "levels": {
+    "lumen": 78,
+    "stroma": 40
+   },
+   "paths": {
+    "lumen → CF₀ ki nali → stroma": [
+     [
+      44,
+      80
+     ],
+     [
+      52,
+      80
+     ],
+     [
+      56,
+      76
+     ],
+     [
+      56,
+      63
+     ],
+     [
+      56,
+      50
+     ],
+     [
+      60,
+      44
+     ],
+     [
+      70,
+      38
+     ]
+    ]
+   },
+   "flow": {
+    "what": "H+",
+    "points": [
+     [
+      46,
+      81
+     ],
+     [
+      56,
+      78
+     ],
+     [
+      56,
+      63
+     ],
+     [
+      56,
+      50
+     ],
+     [
+      61,
+      44
+     ],
+     [
+      70,
+      38
+     ]
+    ]
+   },
+   "clear": [
+    [
+     20,
+     10
+    ],
+    [
+     82,
+     12
+    ],
+    [
+     86,
+     44
+    ]
+   ]
+  }
+ }
+}

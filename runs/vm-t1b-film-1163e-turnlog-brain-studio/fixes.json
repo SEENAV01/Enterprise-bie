@@ -1,0 +1,21 @@
+{
+ "lines": {
+  "2": {
+   "badlaav": "2 paani toote: O₂ + 4 H⁺ + 4 e⁻; 4 H⁺ seedhe lumen mein (lumen +4), 4 electron PS II mein",
+   "dekhna": "do paani PS II ke paas toote: chaar H⁺ seedhe lumen mein aayein, chaar electron PS II mein jaayein, O₂ nikle; lumen counter +4",
+   "cheezein": ["Paani", "H⁺", "Electron", "Lumen"],
+   "why": "line 3 says 'Unke chaar electron', so the split must give 4 e⁻ (and O₂); 2 H₂O → 4 H⁺ alone does not balance"
+  },
+  "5": {
+   "raasta": "PQ → FNR",
+   "dekhna": "wahi chaar electron PQ se kadi par aage chal kar FNR par pahunchein aur do NADPH banayein, har NADPH stroma ka ek H⁺ le; stroma counter −2",
+   "why": "'aakhir mein': the electrons go on along the chain (past b6f, PC, PS I, Fd) to FNR, never appear at FNR or skip PS I"
+  },
+  "21": {
+   "raasta": "lumen → ATP synthase → stroma",
+   "dekhna": "lumen ke H⁺ ATP synthase se hokar stroma mein jaayein; kul ginti ka counter wahi rahe, 'nasht' par ✕; dono taraf ka farq ghate",
+   "cheezein": ["H⁺", "Lumen", "Stroma", "ATP synthase"],
+   "why": "H⁺ cross only through ATP synthase; 'lumen → stroma' draws them through the bare bilayer, which line 22 denies"
+  }
+ }
+}
