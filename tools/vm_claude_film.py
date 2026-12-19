@@ -243,6 +243,16 @@ below. Run film_check as
 
 """
 
+# The place step in a session of its own (job field "place_fresh", 19 December 2026): job t1b's turn log showed the place
+# step going on in the plan's session began each of its 18 calls with that session's 206 thousand tokens (the skill, its
+# references and BIE's code the plan had read), for work that needs the pictures, needs.json and the maps' form.
+PLACE_FRESH = """Use the bie-scene-planner skill: read .claude/skills/bie-scene-planner/SKILL.md first, and of the files it names
+only what the step below needs.{hold} Course: {course}. Language: {language}. An earlier session of this job planned the
+film of {film} ({title}); its work is in {work}: plan.md, pictures.json (each picture's prompt says where its names
+sit), shots.json, needs.json, the chhaya in chhaya.json, the script's lines in lines.md. Read what the step needs.
+
+"""
+
 # What a run publishes of the maker's work, whatever happens (cf1 on 2 December 2026 lost 63 minutes of planning, drawing
 # and placing to one error at the build), and what a later run takes back from it (``resume_from``).
 PUBLISH = ("plan.md", "film.json", "pictures.json", "placed.json", "flips.json", "redraw.json", "review.md", "english.json",
@@ -1080,8 +1090,8 @@ def run_film(args, *, run=subprocess.run, binary: str = "", client=None, image_r
             nonlocal session
             if brain == "codex":
                 return codex_step(name, task, images)
-            if not session and name != "plan":           # a run that goes on from an earlier one: a new session
-                task = AGAIN_FRESH.format(**fill) + task
+            if not session and name != "plan" and not task.startswith(PLACE_FRESH[:40]):   # a run that goes on from
+                task = AGAIN_FRESH.format(**fill) + task                                        # an earlier one: a new session
             cmd = command(task, work, binary=binary, python=sys.executable, env=env, session=session, hold=hold)
             try:
                 with timed(summary, f"claude: {name}"):
@@ -1138,7 +1148,12 @@ def run_film(args, *, run=subprocess.run, binary: str = "", client=None, image_r
                                    "failed": report.get("failed") or [], "taken_back": True}
             ruler(work)
         if "place" not in done:
-            step("place", (PLACE_CODE if form == "code" else PLACE).format(**fill), placing(work, brain))
+            place_task = (PLACE_CODE if form == "code" else PLACE).format(**fill)
+            if getattr(args, "place_fresh", False) and brain == "claude" and session:
+                session = ""                                  # a new session for placing; its task says where the plan is
+                summary["place_fresh"] = True
+                place_task = PLACE_FRESH.format(**fill) + place_task
+            step("place", place_task, placing(work, brain))
             done.append("place")
         redraw = work / "redraw.json"
         if redraw.exists() and "place again" not in done:
