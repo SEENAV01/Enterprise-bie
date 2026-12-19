@@ -1,0 +1,1433 @@
+{
+ "chapter_title": "12. Respiration in Plants",
+ "parts": [
+  {
+   "section": "12.1",
+   "goal": "Paudhe ke paas na phephde hain, na naak. Toh kya paudhe saans lete hain? Aur agar lete hain, toh ek mote ped ke tane ke beech tak oxygen kaise pahunchti hai?",
+   "misaal": "imaarat jiske har kamre ki apni khidki ho: paudha imaarat, cells kamre, stomata aur lenticels khidkiyan, hawa ki aapas mein judi khaali jagahen galiyaare, beech ki mari lakdi thos khamba; hamara badan band hall, jise pankha (phephde) aur pipe (khoon ki naliyan) chahiye",
+   "facts": [
+    {
+     "id": "f1",
+     "item": "p002-i9",
+     "kind": "book",
+     "term": "",
+     "fact": "'Kya paudhe saans lete hain' ka jawab seedha haan ya na nahi hai."
+    },
+    {
+     "id": "f2",
+     "item": "p002-i9",
+     "kind": "book",
+     "term": "",
+     "fact": "Paudhon ko respiration ke liye O₂ chahiye, aur woh CO₂ bhi chhodte hain."
+    },
+    {
+     "id": "f3",
+     "item": "p002-i9",
+     "kind": "book",
+     "term": "",
+     "fact": "Isliye paudhon mein O₂ milte rehne ka intezaam hota hai."
+    },
+    {
+     "id": "f4",
+     "item": "p002-i9",
+     "kind": "book",
+     "term": "gaseous exchange",
+     "fact": "Jaanwaron ki tarah paudhon mein gaseous exchange ke khaas ang nahi hote."
+    },
+    {
+     "id": "f5",
+     "item": "p002-i9",
+     "kind": "book",
+     "term": "stomata",
+     "fact": "Is kaam ke liye paudhon ke paas stomata aur lenticels hain."
+    },
+    {
+     "id": "f6",
+     "item": "p002-i9",
+     "kind": "word",
+     "term": "gaseous exchange",
+     "fact": "Gaseous exchange: jeev aur bahar ki hawa ke beech gases ka len-den; gaseous = gas ka, exchange = len-den."
+    },
+    {
+     "id": "f7",
+     "item": "p002-i9",
+     "kind": "word",
+     "term": "stomata",
+     "fact": "Stomata: patti ki epidermis (aur kuch hare tano) ke bahut chhote chhed; ek chhed stoma, stoma yaani munh."
+    },
+    {
+     "id": "f8",
+     "item": "p002-i9",
+     "kind": "word",
+     "term": "lenticels",
+     "fact": "Lenticels: lakdi wale tane aur purani jadon ki chhaal ke khule chhote hisse; shakal masoor (lentil) ke daane jaisi, isi se naam."
+    },
+    {
+     "id": "f9",
+     "item": "p002-i9",
+     "kind": "word",
+     "term": "breathing",
+     "fact": "Breathing: phephdon se hawa andar-bahar karna; respiration: cell ke andar khaana todkar energy nikaalna."
+    },
+    {
+     "id": "f10",
+     "item": "p002-i9",
+     "kind": "extra",
+     "term": "",
+     "fact": "Paudhe din-raat respiration karte hain; din mein photosynthesis ka gas len-den bada hota hai, isliye patti kul milakar O₂ chhodti dikhti hai; raat mein sirf respiration."
+    },
+    {
+     "id": "f11",
+     "item": "p002-i9",
+     "kind": "extra",
+     "term": "lenticels",
+     "fact": "Seb ke chhilke ke chhote bindu lenticels hain."
+    },
+    {
+     "id": "f12",
+     "item": "p002-i9",
+     "kind": "base",
+     "term": "ATP",
+     "fact": "Pichhli film: jeevon ko energy khaane se milti hai; cell mein khaane ka oxidation karke energy nikaalna respiration hai; yeh energy ATP, cell ki energy ki currency, mein pakdi jaati hai."
+    },
+    {
+     "id": "f13",
+     "item": "p002-i9",
+     "kind": "base",
+     "term": "",
+     "fact": "Saans lene ka kaam: cells ko oxidation ke liye O₂ dena aur bani CO₂ hatana."
+    },
+    {
+     "id": "f14",
+     "item": "p002-i10",
+     "kind": "book",
+     "term": "respiratory organs",
+     "fact": "Paudhe respiratory organs ke bina kaam chala lete hain; iske several, yaani kai, kaaran hain."
+    },
+    {
+     "id": "f15",
+     "item": "p002-i10",
+     "kind": "book",
+     "term": "its own gas-exchange needs",
+     "fact": "Pehla kaaran: paudhe ka har hissa apni gas ki zaroorat (its own gas-exchange needs) khud poori karta hai."
+    },
+    {
+     "id": "f16",
+     "item": "p002-i10",
+     "kind": "book",
+     "term": "",
+     "fact": "Ek hisse se doosre hisse tak gas bahut kam jaati hai."
+    },
+    {
+     "id": "f17",
+     "item": "p002-i10",
+     "kind": "word",
+     "term": "respiratory organs",
+     "fact": "Respiratory organs: saans ke khaas ang, jaise phephde aur gills."
+    },
+    {
+     "id": "f18",
+     "item": "p002-i10",
+     "kind": "base",
+     "term": "",
+     "fact": "Hamare badan mein phephde hawa lete hain aur khoon ki naliyan O₂ ko har cell tak le jaati hain."
+    },
+    {
+     "id": "f19",
+     "item": "p002-i11",
+     "kind": "book",
+     "term": "",
+     "fact": "Doosra kaaran: paudhon ko gas ke len-den ki badi zaroorat nahi hoti."
+    },
+    {
+     "id": "f20",
+     "item": "p002-i11",
+     "kind": "book",
+     "term": "rates",
+     "fact": "Jad, tana aur patti jaanwaron se kahin kam rates par respiration karte hain."
+    },
+    {
+     "id": "f21",
+     "item": "p002-i11",
+     "kind": "word",
+     "term": "rates",
+     "fact": "Rate: ek tay samay mein kitna kaam hua, yaani raftaar; rates iska bahuvachan."
+    },
+    {
+     "id": "f22",
+     "item": "p002-i11",
+     "kind": "extra",
+     "term": "",
+     "fact": "Rate kam kyunki paudha ek jagah se doosri jagah nahi chalta aur aam taur par apna badan garam nahi rakhta."
+    },
+    {
+     "id": "f23",
+     "item": "p002-i11",
+     "kind": "book",
+     "term": "",
+     "fact": "Bahut saari gas ka len-den sirf photosynthesis ke samay hota hai; tab har patti apni zaroorat khud sambhaal leti hai."
+    },
+    {
+     "id": "f24",
+     "item": "p002-i11",
+     "kind": "book",
+     "term": "",
+     "fact": "Photosynthesis karti cell mein O₂ ki kami nahi hoti, kyunki O₂ usi cell ke andar banti hai."
+    },
+    {
+     "id": "f25",
+     "item": "p003-i1",
+     "kind": "book",
+     "term": "diffuse",
+     "fact": "Teesra kaaran: bade, mote paudhon mein bhi gas ko diffuse karke bahut door nahi jaana padta."
+    },
+    {
+     "id": "f26",
+     "item": "p003-i1",
+     "kind": "book",
+     "term": "",
+     "fact": "Paudhe ki har zinda cell sateh ke kaafi paas hoti hai."
+    },
+    {
+     "id": "f27",
+     "item": "p003-i1",
+     "kind": "word",
+     "term": "diffuse",
+     "fact": "Diffusion: koi gas apne-aap zyada wali jagah se kam wali jagah ki taraf failti hai; aise failna diffuse karna."
+    },
+    {
+     "id": "f28",
+     "item": "p003-i1",
+     "kind": "extra",
+     "term": "",
+     "fact": "Diffusion chhoti doori mein tez, lambi doori mein bahut dheema."
+    },
+    {
+     "id": "f29",
+     "item": "p003-i2",
+     "kind": "book",
+     "term": "",
+     "fact": "Sawaal: leaves ke liye yeh theek, par mote, woody stems aur roots ka kya?"
+    },
+    {
+     "id": "f30",
+     "item": "p003-i3",
+     "kind": "book",
+     "term": "bark",
+     "fact": "Tane mein zinda cells chhaal ke andar aur uske theek neeche patli paraton mein hoti hain."
+    },
+    {
+     "id": "f31",
+     "item": "p003-i3",
+     "kind": "word",
+     "term": "bark",
+     "fact": "Bark: lakdi wale tane ka bahar ka khol, chhaal."
+    },
+    {
+     "id": "f32",
+     "item": "p003-i3",
+     "kind": "book",
+     "term": "lenticels",
+     "fact": "Tane mein lenticels naam ke khule hisse bhi hote hain."
+    },
+    {
+     "id": "f33",
+     "item": "p003-i3",
+     "kind": "book",
+     "term": "mechanical support",
+     "fact": "Andar ki cells mari hui hoti hain aur sirf mechanical support deti hain."
+    },
+    {
+     "id": "f34",
+     "item": "p003-i3",
+     "kind": "word",
+     "term": "mechanical support",
+     "fact": "Mechanical support: dhaanche ka sahara, jisse ped khada rahe."
+    },
+    {
+     "id": "f35",
+     "item": "p003-i3",
+     "kind": "extra",
+     "term": "",
+     "fact": "Mari hui cell respiration nahi karti, isliye use O₂ nahi chahiye."
+    },
+    {
+     "id": "f36",
+     "item": "p003-i3",
+     "kind": "extra",
+     "term": "",
+     "fact": "Jadein mitti ke kanon ke beech ki hawa se O₂ leti hain; purani jadon mein bhi lenticels hote hain; khet mein der tak paani bhara rahe toh jadon ko O₂ kam milti hai."
+    },
+    {
+     "id": "f37",
+     "item": "p003-i4",
+     "kind": "book",
+     "term": "",
+     "fact": "Isliye paudhe ki zyadatar cells ki sateh ka kam se kam kuch hissa hawa ko chhoota hai."
+    },
+    {
+     "id": "f38",
+     "item": "p003-i4",
+     "kind": "book",
+     "term": "parenchyma",
+     "fact": "Yeh kaam patti, tane aur jad ki parenchyma cells ke dheele jamav se facilitated hota hai, jisse hawa ki aapas mein judi khaali jagahon ka jaal banta hai."
+    },
+    {
+     "id": "f39",
+     "item": "p003-i4",
+     "kind": "word",
+     "term": "parenchyma",
+     "fact": "Parenchyma: paudhe ki saadi zinda cells, jo aksar dheele jami hoti hain."
+    },
+    {
+     "id": "f40",
+     "item": "p003-i4",
+     "kind": "word",
+     "term": "interconnected network of air spaces",
+     "fact": "Interconnected network of air spaces: aapas mein judi hawa ki khaali jagahon ka jaal."
+    },
+    {
+     "id": "f41",
+     "item": "p003-i4",
+     "kind": "extra",
+     "term": "",
+     "fact": "Hawa mein O₂ jaisi gas paani ke mukable lagbhag das hazaar guna tez failti hai."
+    },
+    {
+     "id": "f42",
+     "item": "p003-i5",
+     "kind": "book",
+     "term": "complete combustion",
+     "fact": "Glucose ke complete combustion mein aakhir mein CO₂ aur H₂O bante hain."
+    },
+    {
+     "id": "f43",
+     "item": "p003-i5",
+     "kind": "book",
+     "term": "",
+     "fact": "Isse energy nikalti hai, jiska zyadatar hissa garmi ban kar nikal jaata hai."
+    },
+    {
+     "id": "f44",
+     "item": "p003-i5",
+     "kind": "word",
+     "term": "complete combustion",
+     "fact": "Complete combustion: oxygen ke saath poori tarah jalna; combustion = jalna, complete = poora."
+    },
+    {
+     "id": "f45",
+     "item": "p003-i6",
+     "kind": "book",
+     "term": "C₆H₁₂O₆",
+     "fact": "C₆H₁₂O₆ + 6O₂ → 6CO₂ + 6H₂O + Energy"
+    },
+    {
+     "id": "f46",
+     "item": "p003-i6",
+     "kind": "word",
+     "term": "C₆H₁₂O₆",
+     "fact": "C₆H₁₂O₆: glucose; ek molecule mein 6 carbon, 12 hydrogen aur 6 oxygen atom."
+    },
+    {
+     "id": "f47",
+     "item": "p003-i6",
+     "kind": "word",
+     "term": "6O₂",
+     "fact": "6O₂: oxygen ke chhe molecule, har molecule mein do oxygen atom."
+    },
+    {
+     "id": "f48",
+     "item": "p003-i6",
+     "kind": "extra",
+     "term": "",
+     "fact": "Dono taraf atom barabar: 6 carbon, 12 hydrogen, 18 oxygen."
+    },
+    {
+     "id": "f49",
+     "item": "p003-i6",
+     "kind": "extra",
+     "term": "",
+     "fact": "Equation ki Energy koi padarth nahi; woh badlaav mein nikalti hai."
+    },
+    {
+     "id": "f50",
+     "item": "p003-i7",
+     "kind": "book",
+     "term": "synthesise",
+     "fact": "Energy cell ke kaam aaye, iske liye cell use zaroori molecules synthesise karne mein laga sake."
+    },
+    {
+     "id": "f51",
+     "item": "p003-i7",
+     "kind": "word",
+     "term": "synthesise",
+     "fact": "Synthesise: jodkar banana."
+    },
+    {
+     "id": "f52",
+     "item": "p003-i7",
+     "kind": "book",
+     "term": "catabolise",
+     "fact": "Cell glucose ko is tarah catabolise karti hai ki saari nikli energy garmi na bane."
+    },
+    {
+     "id": "f53",
+     "item": "p003-i7",
+     "kind": "word",
+     "term": "catabolise",
+     "fact": "Catabolise: bade molecule ko todkar chhote molecules banana."
+    },
+    {
+     "id": "f54",
+     "item": "p003-i7",
+     "kind": "book",
+     "term": "",
+     "fact": "Glucose ka oxidation ek kadam mein nahi, several, yaani kai, chhote kadmon mein hota hai."
+    },
+    {
+     "id": "f55",
+     "item": "p003-i7",
+     "kind": "book",
+     "term": "coupled",
+     "fact": "Kuch kadam itne bade hote hain ki unse nikli energy ATP synthesis se couple ho sake."
+    },
+    {
+     "id": "f56",
+     "item": "p003-i7",
+     "kind": "word",
+     "term": "coupled",
+     "fact": "Coupled: ek kaam se nikli energy ko seedhe doosre kaam mein laga dena; couple = jodi mein baandhna."
+    },
+    {
+     "id": "f57",
+     "item": "p003-i7",
+     "kind": "book",
+     "term": "",
+     "fact": "Yeh kaise hota hai, yahi respiration ki kahani hai."
+    },
+    {
+     "id": "f58",
+     "item": "p003-i7",
+     "kind": "extra",
+     "term": "",
+     "fact": "Respiration mein bhi kuch garmi nikalti hai: thermos mein ankurit hote beej taapmaan badhate hain."
+    },
+    {
+     "id": "f59",
+     "item": "p003-i7",
+     "kind": "extra",
+     "term": "",
+     "fact": "Combustion aur respiration ka farq: jalna ek jhatke mein, tez garmi ke saath; respiration kai kadmon mein, enzymes ke saath, energy ka ek hissa ATP mein."
+    },
+    {
+     "id": "f60",
+     "item": "p003-i8",
+     "kind": "book",
+     "term": "oxygen is utilised",
+     "fact": "Respiration mein oxygen is utilised; CO₂, paani aur energy nikalte hain."
+    },
+    {
+     "id": "f61",
+     "item": "p003-i8",
+     "kind": "book",
+     "term": "",
+     "fact": "Combustion ke liye O₂ chahiye."
+    },
+    {
+     "id": "f62",
+     "item": "p003-i8",
+     "kind": "book",
+     "term": "",
+     "fact": "Kuch cells aisi jagah rehti hain jahan O₂ mil bhi sakti hai, nahi bhi."
+    },
+    {
+     "id": "f63",
+     "item": "p003-i9",
+     "kind": "book",
+     "term": "",
+     "fact": "Sawaal: kin haalaton aur jeevon mein O₂ nahi milti?"
+    },
+    {
+     "id": "f64",
+     "item": "p003-i9",
+     "kind": "extra",
+     "term": "",
+     "fact": "Jaise paani mein doobi mitti, talaab ke tale ki gehri keechad, gobar gas plant ka band tank."
+    },
+    {
+     "id": "f65",
+     "item": "p003-i10",
+     "kind": "book",
+     "term": "",
+     "fact": "Kaafi kaaran hain ye maanne ke ki dharti ki pehli cells bina oxygen wali hawa mein rehti thi."
+    },
+    {
+     "id": "f66",
+     "item": "p003-i10",
+     "kind": "extra",
+     "term": "",
+     "fact": "Pehli cells lagbhag 350 crore saal se pehle bani; hawa mein O₂ lagbhag 240 crore saal pehle cyanobacteria jaise jeevon ke photosynthesis se badhni shuru hui; sabse purani chattanon ke kuch khanij iska saboot hain."
+    },
+    {
+     "id": "f67",
+     "item": "p003-i10",
+     "kind": "book",
+     "term": "anaerobic",
+     "fact": "Aaj bhi several, yaani kai, jeev anaerobic haalat ke hisaab se dhale hue hain."
+    },
+    {
+     "id": "f68",
+     "item": "p003-i10",
+     "kind": "word",
+     "term": "anaerobic",
+     "fact": "Anaerobic: bina oxygen ki haalat; an = bina, aero = hawa (yahan uski oxygen)."
+    },
+    {
+     "id": "f69",
+     "item": "p003-i11",
+     "kind": "book",
+     "term": "facultative anaerobes",
+     "fact": "Inmein kuch facultative anaerobes hain, aur kuch ke liye anaerobic haalat obligate hai."
+    },
+    {
+     "id": "f70",
+     "item": "p003-i11",
+     "kind": "word",
+     "term": "facultative anaerobes",
+     "fact": "Facultative anaerobes: O₂ ho toh use lete hain, na ho toh uske bina bhi kaam chalate hain; facultative = vikalp wala."
+    },
+    {
+     "id": "f71",
+     "item": "p003-i11",
+     "kind": "word",
+     "term": "obligate",
+     "fact": "Obligate: zaroori, majboori; aise jeevon ke liye O₂ nuksaan wali hai."
+    },
+    {
+     "id": "f72",
+     "item": "p003-i11",
+     "kind": "extra",
+     "term": "",
+     "fact": "Yeast facultative anaerobe hai; gobar gas ke methanogens (methane banane wale sookshm jeev) obligate anaerobes hain."
+    },
+    {
+     "id": "f73",
+     "item": "p003-i12",
+     "kind": "book",
+     "term": "enzymatic machinery",
+     "fact": "Sabhi jeevon mein glucose ko bina O₂ ki madad ke partially oxidise karne ki enzymatic machinery bachi rehti hai."
+    },
+    {
+     "id": "f74",
+     "item": "p003-i12",
+     "kind": "word",
+     "term": "enzymatic machinery",
+     "fact": "Enzymatic machinery: kisi kaam ke enzymes ka poora set; enzyme = cell ki reaction tez chalaane wala protein."
+    },
+    {
+     "id": "f75",
+     "item": "p003-i12",
+     "kind": "word",
+     "term": "partial oxidation",
+     "fact": "Partial oxidation: aadha-adhura oxidation; glucose poora CO₂ tak nahi tootta."
+    },
+    {
+     "id": "f76",
+     "item": "p003-i12",
+     "kind": "book",
+     "term": "glycolysis",
+     "fact": "Glucose ke pyruvic acid tak tootne ko glycolysis kehte hain."
+    },
+    {
+     "id": "f77",
+     "item": "p003-i12",
+     "kind": "word",
+     "term": "pyruvic acid",
+     "fact": "Pyruvic acid: teen carbon wala chhota molecule, jahan glucose ka yeh tootna rukta hai."
+    },
+    {
+     "id": "f78",
+     "item": "p003-i12",
+     "kind": "extra",
+     "term": "",
+     "fact": "O₂ wale jeev bhi glucose todne ki shuruaat glycolysis se karte hain."
+    },
+    {
+     "id": "f79",
+     "item": "p003-i12",
+     "kind": "extra",
+     "term": "",
+     "fact": "Maana jaata hai ki yeh machinery pehli cells ke zamaane se chali aa rahi hai."
+    },
+    {
+     "id": "f80",
+     "item": "p002-i10",
+     "kind": "word",
+     "term": "its own gas-exchange needs",
+     "fact": "Its own gas-exchange needs: har hisse ki apni gas ki zaroorat, jo woh apne paas ki khidkiyon se khud poori karta hai."
+    },
+    {
+     "id": "f81",
+     "item": "p002-i9",
+     "kind": "base",
+     "term": "epidermis",
+     "fact": "Patti ki sabse bahar ki cells ki patli parat epidermis hai, patti ki khaal jaisi; stomata isi mein hote hain."
+    },
+    {
+     "id": "f82",
+     "item": "p002-i10",
+     "kind": "base",
+     "term": "",
+     "fact": "Plants have roots, stems and leaves: paudhe ke teen bade hisse, jad (root), tana (stem) aur patti (leaf)."
+    },
+    {
+     "id": "f83",
+     "item": "p003-i6",
+     "kind": "base",
+     "term": "",
+     "fact": "Element ke nishaan: C carbon, H hydrogen, O oxygen; formula mein yeh nishaan aur unki ginti."
+    },
+    {
+     "id": "f84",
+     "item": "p003-i6",
+     "kind": "base",
+     "term": "",
+     "fact": "Nishaan ke neeche ka chhota number (subscript) ek molecule mein us atom ki ginti; aage ka bada number (coefficient) molecules ki ginti."
+    },
+    {
+     "id": "f85",
+     "item": "p003-i6",
+     "kind": "base",
+     "term": "",
+     "fact": "Conservation of atoms: reaction mein atom na naye bante hain, na mit-te hain; isliye dono taraf unki ginti barabar."
+    },
+    {
+     "id": "f86",
+     "item": "p003-i6",
+     "kind": "word",
+     "term": "6CO₂ + 6H₂O",
+     "fact": "6CO₂ + 6H₂O: carbon dioxide ke chhe molecule aur paani ke chhe molecule."
+    },
+    {
+     "id": "f87",
+     "item": "p003-i6",
+     "kind": "word",
+     "term": "Energy",
+     "fact": "Energy: kaam karne ki taakat; equation mein koi padarth nahi, badlaav mein nikalne wali cheez."
+    },
+    {
+     "id": "f88",
+     "item": "p003-i8",
+     "kind": "word",
+     "term": "oxygen is utilised",
+     "fact": "Oxygen is utilised: O₂ kaam mein aati hai, yaani kharch hoti hai."
+    },
+    {
+     "id": "f89",
+     "item": "p003-i12",
+     "kind": "word",
+     "term": "glycolysis",
+     "fact": "Glycolysis: glucose ka pyruvic acid tak tootna; iske naam ke hisse agli heading mein khulenge."
+    },
+    {
+     "id": "f90",
+     "item": "p003-i10",
+     "kind": "base",
+     "term": "",
+     "fact": "Atmospheric conditions change over Earth's history: dharti ki hawa hamesha aaj jaisi nahi thi; karodon saalon mein uski banawat badalti rahi."
+    },
+    {
+     "id": "f91",
+     "item": "p003-i4",
+     "kind": "word",
+     "term": "facilitated",
+     "fact": "Facilitated: aasaan banaya gaya, madad mili."
+    }
+   ],
+   "points": [
+    {
+     "id": "12.1-k1",
+     "kind": "recall",
+     "teaches": [],
+     "recalls": [],
+     "says": [
+      "Pichhli film mein humne dekha ki har jeev ko kaam karne ke liye energy chahiye. Yeh energy khaane se aati hai.",
+      "Cell ke andar khaane ka oxidation karke energy nikaalna hi respiration hai. Yeh nikli energy ATP mein pakdi jaati hai, jo cell ki energy ki currency hai.",
+      "Yaad rakhein: hum saans isiliye lete hain, taaki cells ko khaana todne ke liye oxygen, yaani O₂, mile. Saath hi isse bani hui carbon dioxide, yaani CO₂, bahar nikalti hai.",
+      "Aage hum dekhenge ki paudhe yahi kaam kaise karte hain.",
+      "Paudhe ke paas na phephde hain, na naak. Toh kya paudhe saans lete hain? Aur agar lete hain, toh ek mote ped ke tane ke beech tak oxygen kaise pahunchti hai?"
+     ],
+     "roles": [
+      "known",
+      "known",
+      "known",
+      "link",
+      "ask"
+     ],
+     "uses": [
+      "f12",
+      "f13"
+     ],
+     "terms": [
+      {
+       "term": "O₂",
+       "meaning": "oxygen gas ka molecule"
+      },
+      {
+       "term": "CO₂",
+       "meaning": "carbon dioxide gas ka molecule"
+      },
+      {
+       "term": "ATP",
+       "meaning": "cell ki energy ki currency: khaane se nikli energy isi mein pakdi jaati hai"
+      }
+     ],
+     "screen": "Pichhli film ki jhalak: thaali ka khaana, cell ke andar uska oxidation, aur ATP ka sikka; insaan ki chhaati saans mein uthti-girti, O₂ andar aur CO₂ bahar, 'yaad rakhein' ke saath; phir ek bada ped, uske mote tane par sawaal: phephde? naak? oxygen beech tak kaise?",
+     "outside_book": "The recap recalls the chapter's opening heading (food, oxidation in the cell, respiration, ATP as the energy currency, breathing joined to the release of energy); no earlier part of this script exists yet, so nothing is named in recalls.",
+     "prepares": [],
+     "answer": "",
+     "watch_out": ""
+    },
+    {
+     "id": "12.1-k2",
+     "kind": "explain",
+     "teaches": [
+      "p002-i9"
+     ],
+     "recalls": [],
+     "says": [
+      "Aksar hum sochte hain ki paudhe toh CO₂ lete hain aur O₂ chhodte hain, isliye unhe oxygen chahiye hi nahi. Par aisa nahi hai.",
+      "Dekho, paudhe ki har zinda cell bhi khaana todkar energy nikaalti hai, din mein bhi aur raat mein bhi.",
+      "Is kaam ke liye use bhi O₂ chahiye, aur is kaam mein bani CO₂ use bahar chhodni padti hai. Yaani paudhon ko bhi respiration ke liye O₂ chahiye, aur woh CO₂ bhi chhodte hain.",
+      "Isliye paudhon mein bhi O₂ milte rehne ka poora intezaam hota hai.",
+      "Phir yeh galatfahmi kyun hoti hai?",
+      "Yeh galatfahmi phir bhi isliye hoti hai, kyunki din mein patti photosynthesis bhi karti hai. Uska gas ka len-den respiration se kahin bada hota hai.",
+      "Isliye din mein patti kul milakar O₂ chhodti dikhti hai, aur uski apni respiration us bade len-den mein chhup jaati hai. Raat mein photosynthesis band ho jaata hai, toh sirf respiration dikhta hai: O₂ andar, CO₂ bahar.",
+      "Ab saans lene ko dhyan se dekho. Hum chhaati phula kar phephdon mein hawa bharte hain, aur phir use bahar nikaalte hain.",
+      "Hawa ke is andar-bahar hone ko breathing kehte hain.",
+      "Respiration isse alag hai: woh har cell ke andar chalta hai, jahan khaana tootkar energy deta hai. Breathing ka kaam bas itna hai ki cells tak O₂ pahunche aur CO₂ hat jaaye.",
+      "Toh kya paudhe saans lete hain?",
+      "Paudhe saans lete hain ya nahi, iska jawab seedha haan ya na mein nahi diya ja sakta.",
+      "Agar saans lene ka matlab O₂ lena aur CO₂ chhodna hai, toh haan. Par agar matlab phephde aur chhaati ka uthna-girna hai, toh nahi.",
+      "Jeev aur bahar ki hawa ke beech gases ke is aane-jaane ko gaseous exchange kehte hain. Gaseous yaani gas ka, aur exchange yaani len-den.",
+      "Jaanwaron mein iske liye khaas ang hote hain, jaise hamare phephde aur machhli ke gills. Paudhon mein aisa koi khaas ang nahi hota.",
+      "Phir paudhe yeh len-den karte kahan se hain?",
+      "Paudhe yeh len-den apne chhote-chhote khule raaston se karte hain.",
+      "Yaad karo, patti ki sabse bahar wali cells ki patli parat epidermis kehlaati hai, jaise patti ki khaal.",
+      "Isi epidermis mein bahut chhote chhed hote hain, jinhe stomata kehte hain; kuch hare tano par bhi yeh hote hain. Ek chhed ko stoma kehte hain, aur stoma ka matlab hi hai munh.",
+      "Lakdi wale tane ki chhaal mein bhi aise khule hisse hote hain, jinhe lenticels kehte hain. Inki shakal masoor ke daane jaisi hoti hai, aur lentil yaani masoor se hi inka naam pada.",
+      "Seb ke chhilke par jo chhote-chhote bindu aapne dekhe honge, woh bhi lenticels hi hain.",
+      "Toh paudhon ke paas phephde nahi, par stomata aur lenticels hain; inhi se unka gaseous exchange hota hai."
+     ],
+     "roles": [
+      "galat",
+      "plain",
+      "fact",
+      "fact",
+      "ask",
+      "answer",
+      "plain",
+      "known",
+      "term",
+      "plain",
+      "ask",
+      "answer",
+      "plain",
+      "term",
+      "fact",
+      "ask",
+      "answer",
+      "known",
+      "term",
+      "term",
+      "fact",
+      "fact"
+     ],
+     "uses": [
+      "f1",
+      "f2",
+      "f3",
+      "f4",
+      "f5",
+      "f6",
+      "f7",
+      "f8",
+      "f9",
+      "f10",
+      "f11",
+      "f81"
+     ],
+     "terms": [
+      {
+       "term": "breathing",
+       "meaning": "phephdon se hawa andar bharna aur bahar nikaalna; cell ke andar hone wale respiration se alag"
+      },
+      {
+       "term": "gaseous exchange",
+       "meaning": "jeev aur bahar ki hawa ke beech gases ka len-den"
+      },
+      {
+       "term": "stomata",
+       "meaning": "patti ki epidermis ke bahut chhote chhed jinse gases aati-jaati hain; ek chhed stoma, stoma yaani munh"
+      },
+      {
+       "term": "lenticels",
+       "meaning": "lakdi wale tane ki chhaal ke khule chhote hisse jinse hawa andar-bahar jaati hai; naam masoor (lentil) ki shakal se"
+      }
+     ],
+     "screen": "Ek patti par galatfahmi ka label (sirf CO₂ andar, O₂ bahar) jo kat jaata hai; patti ki ek zinda cell din aur raat dono mein O₂ leti aur CO₂ chhodti; din mein patti par photosynthesis ke bade teer (CO₂ andar, O₂ bahar) aur respiration ke chhote ulte teer jo unmein chhup jaate; raat mein sirf chhote teer; insaan ki chhaati aur phephde (breathing) ke saath ek cell ke andar respiration; jaanwaron ke ang: phephde aur machhli ke gills; patti ki epidermis paas se, usmein stomata ke chhed, ek stoma munh jaisa; tane ki chhaal par lenticels aur saath mein masoor ka daana; seb ke chhilke ke bindu; aakhir mein patti ke stomata aur tane ke lenticels saath-saath.",
+     "outside_book": "Added: why the idea 'plants need no oxygen' arises (in sunlight the larger exchange of photosynthesis hides respiration; at night only respiration shows); breathing told apart from cellular respiration; the leaf's epidermis recalled from plant anatomy; stoma means mouth; the name lenticel from the lentil's shape; the dots on an apple's skin are lenticels.",
+     "prepares": [],
+     "answer": "",
+     "watch_out": ""
+    },
+    {
+     "id": "12.1-k3",
+     "kind": "analogy",
+     "teaches": [
+      "p002-i10"
+     ],
+     "recalls": [],
+     "says": [
+      "Humne dekha ki paudhon ko bhi O₂ chahiye, par unke paas phephde jaise saans ke khaas ang nahi hain.",
+      "Saans ke aise khaas angon ko respiratory organs kehte hain.",
+      "Toh paudhe respiratory organs ke bina kaam kaise chala lete hain?",
+      "Paudhe respiratory organs ke bina kaam isliye chala lete hain, kyunki iske kai kaaran hain. Inmein teen sabse bade hain.",
+      "Ise samajhne ke liye aap do imaaraton ko socho.",
+      "Pehli imaarat ek bada band hall hai, jiske beech ke kamron tak bahar ki hawa pahunch hi nahi sakti. Wahan ek bada pankha hawa kheenchta hai, aur lambe pipe use har kamre tak le jaate hain.",
+      "Hamara badan aisa hi hai: phephde woh pankha hain, aur khoon ki naliyan woh pipe, jo O₂ ko har cell tak le jaati hain.",
+      "Doosri imaarat mein har kamre ki apni khidki hai. Har kamra apni hawa khud le leta hai, isliye na pankhe ki zaroorat hai, na pipe ki.",
+      "Paudha yahi doosri imaarat hai: uski cells kamre hain, aur stomata aur lenticels uski khidkiyan.",
+      "Yaad karo, paudhe ke teen bade hisse hote hain: jad, tana aur patti.",
+      "Pehla kaaran: inmein se har hissa apni gas ki zaroorat, yaani its own gas-exchange needs, khud poori karta hai.",
+      "Isliye ek hisse se doosre hisse tak gas bahut kam jaati hai. Patti ki O₂ ko jad tak bhejne ki zaroorat aam taur par nahi padti."
+     ],
+     "roles": [
+      "known",
+      "term",
+      "ask",
+      "answer",
+      "picture",
+      "picture",
+      "picture",
+      "picture",
+      "picture",
+      "known",
+      "fact",
+      "fact"
+     ],
+     "uses": [
+      "f14",
+      "f15",
+      "f16",
+      "f17",
+      "f18",
+      "f80",
+      "f82"
+     ],
+     "terms": [
+      {
+       "term": "respiratory organs",
+       "meaning": "saans ke khaas ang, jaise phephde aur machhli ke gills"
+      },
+      {
+       "term": "its own gas-exchange needs",
+       "meaning": "har hisse ki apni gas ki zaroorat, jo woh khud poori karta hai"
+      }
+     ],
+     "screen": "Sawaal: phephde nahi, toh kaise?; do imaaratein saath-saath: band hall, beech mein bada pankha aur har kamre tak jaate lambe pipe, label 'phephde' aur 'khoon ki naliyan'; doosri imaarat jismein har kamre ki apni khidki, label 'cells = kamre', 'stomata aur lenticels = khidkiyan'; phir paudhe ke teen hisse, jad, tana aur patti, har ek apni khidki se hawa leta hua; hisson ke beech gas ka teer bahut patla.",
+     "outside_book": "The two buildings (a closed hall with a fan and pipes against a building whose every room has its own window) are the teacher's picture for the plant's way of exchanging gases.",
+     "prepares": [],
+     "answer": "Band hall = hamara badan; pankha = phephde; pipe = khoon ki naliyan; khidkiyon wali imaarat = paudha; kamre = cells; khidkiyan = stomata aur lenticels; har kamre ka apni hawa lena = har hisse ka apni gas ki zaroorat khud poori karna.",
+     "watch_out": "Paudhe ke hisson ke beech gas ka aana-jaana bilkul band nahi, bas bahut kam hai; kuch paani mein ugne wale paudhe hawa ko jadon tak bhejte bhi hain. Hamare badan mein khoon ko dil dhakelta hai; misaal ka pankha sirf phephdon ki jagah hai."
+    },
+    {
+     "id": "12.1-k4",
+     "kind": "explain",
+     "teaches": [
+      "p002-i11",
+      "p003-i1"
+     ],
+     "recalls": [],
+     "says": [
+      "Ab doosra kaaran dekho: paudhon ko gas ki zaroorat hi zyada nahi hoti.",
+      "Socho, ek jaise wazan ka ek paudha aur ek jaanwar ho. Paudhe ki jad, tana aur patti, sab us jaanwar se kahin dheere respiration karte hain.",
+      "Ek tay samay mein koi kaam kitna hua, us raftaar ko rate kehte hain. Paudhon ke respiration ke rates jaanwaron se bahut neeche hain.",
+      "Paudhon mein yeh rate itna kam isliye hai, kyunki paudha ek jagah se doosri jagah nahi chalta. Woh aam taur par apne badan ko garam bhi nahi rakhta.",
+      "Hamari imaarat mein socho ki kamron mein log aaraam se baithe hain, koi daud nahi raha. Unhe hawa bhi kam chahiye.",
+      "Bahut saari gas ka len-den sirf photosynthesis ke samay hota hai. Us samay bhi har patti apni zaroorat khud sambhaal leti hai, kyunki woh isi kaam ke liye bani hai.",
+      "Aur jab koi cell photosynthesis kar rahi ho, toh use O₂ ki kami nahi hoti, kyunki O₂ usi ke andar ban rahi hoti hai.",
+      "Ab teesra kaaran socho: gas ko bahut door tak nahi jaana padta, bade aur mote paudhon mein bhi.",
+      "Yaad karo, koi gas apne-aap wahan se, jahan woh zyada hai, wahan ki taraf failti hai jahan woh kam hai.",
+      "Is apne-aap failne ko diffusion kehte hain, aur gas ke aise failne ko diffuse karna. Diffusion yaani bina kisi dhakke ke apne-aap failna.",
+      "Paani ke glass mein syahi ki ek boond chupchaap daalo. Bina hilaye, woh bahut der mein jaakar poore glass mein failti hai.",
+      "Diffusion chhoti doori mein toh tez hota hai, par doori badhte hi bahut dheema pad jaata hai. Isliye gas ko door tak sirf diffusion ke bharose bhejna mushkil hai.",
+      "Paudhe mein yeh mushkil aati hi nahi, kyunki uski har zinda cell sateh ke kaafi paas hoti hai.",
+      "Hamari imaarat mein bhi aap dekhoge ki koi kamra khidki se door nahi hai."
+     ],
+     "roles": [
+      "fact",
+      "plain",
+      "term",
+      "why",
+      "picture",
+      "fact",
+      "why",
+      "fact",
+      "known",
+      "term",
+      "picture",
+      "why",
+      "fact",
+      "picture"
+     ],
+     "uses": [
+      "f19",
+      "f20",
+      "f21",
+      "f22",
+      "f23",
+      "f24",
+      "f25",
+      "f26",
+      "f27",
+      "f28"
+     ],
+     "terms": [
+      {
+       "term": "rates",
+       "meaning": "raftaar: ek tay samay mein kitna kaam hua"
+      },
+      {
+       "term": "diffuse",
+       "meaning": "diffusion se failna: gas ka apne-aap zyada wali jagah se kam wali jagah ki taraf jaana"
+      }
+     ],
+     "screen": "Ek jaise wazan ka ek chuha aur ek paudha, dono ke saath O₂ ki raftaar ka meter (paudhe ka bahut kam); imaarat ke kamron mein aaraam se baithe log; din mein patti mein photosynthesis ke bade gas teer, aur ek cell ke andar hi banti O₂; gas ke kan zyada wali jagah se kam wali jagah ki taraf failte; paani ke glass mein syahi ki boond dheere-dheere failti; chhoti doori par tez, lambi doori par dheema failna; paudhe ki cells sateh ke paas, imaarat ka har kamra khidki ke paas.",
+     "outside_book": "Added: why plants respire slowly (they do not move from place to place and usually do not keep their body warm); the ink drop in still water; diffusion is fast over a short distance and very slow over a long one.",
+     "prepares": [],
+     "answer": "",
+     "watch_out": ""
+    },
+    {
+     "id": "12.1-k5",
+     "kind": "explain",
+     "teaches": [
+      "p003-i2",
+      "p003-i3",
+      "p003-i4"
+     ],
+     "recalls": [],
+     "says": [
+      "Ab aap kahoge: leaves ke liye yeh theek hai, kyunki patti patli hoti hai. Par mote, woody stems aur roots ka kya, yaani lakdi wale tane aur jadon ka?",
+      "Mote tane aur jadon ka jawab dhoondhne ke liye ek clue lo: kisi kate hue ped ka tana yaad karo.",
+      "Uske bahar chhaal hoti hai, uske theek neeche ek patli, naram parat, aur beech mein sakht lakdi.",
+      "Ruko, pehle khud socho: kya tane ke beech ki is sakht lakdi tak oxygen pahunchana zaroori hai?",
+      "Aapne socha hoga ki mote tane ke beech ki lakdi tak oxygen pahunchana zaroori nahi, aur yahi sahi hai, kyunki woh lakdi zinda hi nahi hai.",
+      "Dekho, tane ki zinda cells chhaal ke andar, uske theek neeche, patli paraton mein jami hoti hain.",
+      "Tane ke is bahar ke khol, yaani chhaal, ko bark kehte hain.",
+      "Isi chhaal mein lenticels hote hain, jinse bahar ki hawa seedhe in zinda paraton tak pahunch jaati hai.",
+      "Beech ki lakdi ki cells mari hui hain. Unki sakht deewarein bas ped ko mazbooti se khada rakhti hain.",
+      "Is kaam ko mechanical support kehte hain, yaani dhaanche ka sahara.",
+      "Mari hui cell respiration nahi karti, toh use oxygen bhi nahi chahiye.",
+      "Hamari imaarat mein yeh beech ka thos khamba hai, jismein koi nahi rehta. Log bas bahar ki deewar ke theek peeche wale kamron mein rehte hain, aur unki khidkiyan usi deewar mein khulti hain.",
+      "Ab jadon ka kya?",
+      "Jadon ki cells mitti ke kanon ke beech bhari hawa se O₂ leti hain. Purani, lakdi wali jadon ki chhaal mein bhi lenticels hote hain.",
+      "Isiliye jab khet mein bahut din tak paani bhara rahe, toh mitti ki hawa ki jagah paani le leta hai. Tab jadon ko O₂ kam milti hai, aur kai paudhon ki jadein kharab hone lagti hain.",
+      "Toh paudhe ki zyadatar cells ki sateh ka kam se kam kuch hissa hawa ko chhoota rehta hai.",
+      "Yeh kaam ek aur intezaam se facilitated hota hai, yaani aasaan ho jaata hai.",
+      "Patti, tane aur jad mein parenchyma cells hoti hain; yeh paudhe ki sabse saadi zinda cells hain.",
+      "Yeh cells dheele-dhaale dhang se jami hoti hain, jaise tokri mein rakhe gol santre. Santron ke beech khaali jagah bach jaati hai.",
+      "Yeh khaali jagahen aapas mein judi hoti hain aur hawa ka ek jaal bana deti hain, jo stomata aur lenticels tak khulta hai. Ise interconnected network of air spaces kehte hain, yaani aapas mein judi hawa ki jagahon ka jaal.",
+      "Yeh jaal bahut kaam ka hai, kyunki hawa mein gas paani ke mukable lagbhag das hazaar guna tez failti hai. Isliye gas ka lamba safar hawa ke raaste hota hai, aur geeli cell mein use bas thodi si doori tay karni padti hai.",
+      "Hamari imaarat mein yahi woh galiyaare hain, jo har kamre ko khidki tak jodte hain."
+     ],
+     "roles": [
+      "ask",
+      "answer",
+      "known",
+      "ask",
+      "answer",
+      "fact",
+      "term",
+      "fact",
+      "fact",
+      "term",
+      "why",
+      "picture",
+      "ask",
+      "answer",
+      "plain",
+      "fact",
+      "plain",
+      "known",
+      "picture",
+      "term",
+      "why",
+      "picture"
+     ],
+     "uses": [
+      "f29",
+      "f30",
+      "f31",
+      "f32",
+      "f33",
+      "f34",
+      "f35",
+      "f36",
+      "f37",
+      "f38",
+      "f39",
+      "f40",
+      "f41",
+      "f91"
+     ],
+     "terms": [
+      {
+       "term": "bark",
+       "meaning": "lakdi wale tane ka bahar ka khol, chhaal"
+      },
+      {
+       "term": "mechanical support",
+       "meaning": "dhaanche ka sahara, jisse ped khada rahe"
+      },
+      {
+       "term": "facilitated",
+       "meaning": "aasaan banaya gaya, madad mili"
+      },
+      {
+       "term": "parenchyma",
+       "meaning": "paudhe ki saadi zinda cells, jo aksar dheele jami hoti hain"
+      },
+      {
+       "term": "interconnected network of air spaces",
+       "meaning": "cells ke beech ki aapas mein judi hawa ki khaali jagahon ka jaal"
+      }
+     ],
+     "screen": "Learner ka sawaal: mota tana aur jadein?; kate tane ka gola: bahar chhaal, uske neeche patli naram parat, beech mein sakht lakdi; '?' aur chhoti ghadi; chhaal ke neeche ki zinda parat chamakti, chhaal (label bark) mein lenticel se hawa andar aati; beech ki lakdi ki mari cells, label mechanical support; imaarat ka thos khamba aur bahar ki deewar ke peeche wale kamre, khidkiyan deewar mein; mitti ke kanon ke beech hawa aur jad, purani jad par lenticel; paani bhara khet, mitti ki hawa ki jagah paani; patti, tane aur jad ki parenchyma cells tokri ke gol santron jaisi, beech mein judi khaali jagahen stomata aur lenticels tak khulti; hawa mein tez aur paani mein dheemi failti gas; imaarat ke galiyaare jo kamron ko khidkiyon tak jodte.",
+     "outside_book": "Added: a cut trunk as the clue; why dead cells need no oxygen; how roots get oxygen (air between soil particles, lenticels on old woody roots) and why waterlogged soil harms roots; the basket of oranges for loose packing; oxygen diffuses about ten thousand times faster in air than in water.",
+     "prepares": [],
+     "answer": "",
+     "watch_out": ""
+    },
+    {
+     "id": "12.1-k6",
+     "kind": "example",
+     "teaches": [],
+     "recalls": [],
+     "says": [
+      "Chalo, ab ek O₂ molecule ko pakad kar ek bade aam ke ped mein uska safar dekhte hain.",
+      "Hawa ka yeh molecule tane ki chhaal ke ek lenticel se andar ghusa.",
+      "Andar woh cells ke beech ki aapas mein judi khaali jagahon mein, hawa ke saath aage badha.",
+      "Chhaal ke theek neeche ki patli parat ki ek zinda cell ke paas pahunch kar, woh diffuse hokar cell ke andar chala gaya.",
+      "Wahan cell ne use khaana todne ke kaam mein lagaya. Bani hui CO₂ isi raaste se ulti disha mein bahar nikal gayi.",
+      "Aap dekho, is poore safar mein na koi phephda laga, na koi pipe; aur yeh molecule beech ki mari lakdi tak gaya hi nahi."
+     ],
+     "roles": [
+      "link",
+      "plain",
+      "plain",
+      "plain",
+      "plain",
+      "fact"
+     ],
+     "uses": [
+      "f8",
+      "f26",
+      "f27",
+      "f30",
+      "f35",
+      "f40"
+     ],
+     "terms": [],
+     "screen": "Ek aam ka ped aur uska tana paas se; ek O₂ molecule ka safar kadam-kadam ek hi tasveer par: chhaal ka lenticel, cells ke beech judi khaali jagahen, chhaal ke neeche ki zinda cell, cell ke andar; CO₂ ulti disha mein usi raaste bahar; beech ki mari lakdi tak koi teer nahi.",
+     "outside_book": "A worked case: one oxygen molecule followed through a mango tree's lenticel and air spaces into a living cell under the bark.",
+     "prepares": [],
+     "answer": "",
+     "watch_out": ""
+    },
+    {
+     "id": "12.1-k7",
+     "kind": "explain",
+     "teaches": [
+      "p003-i5",
+      "p003-i6"
+     ],
+     "recalls": [],
+     "says": [
+      "Ab tak humne dekha ki paudha har zinda cell tak O₂ pahunchane ka intezaam karta hai. Par cell is O₂ ka karti kya hai?",
+      "Cell is O₂ ko glucose jaise khaane ke oxidation mein kaam mein leti hai. Yeh kaise hota hai, woh hum aage dekhenge; pehle ek seedhi si baat samjho.",
+      "Socho, chammach mein thodi cheeni rakh kar use tez lau par rakh diya. Woh pighalti hai, jalti hai, aur khoob garmi aur thodi roshni deti hai.",
+      "Kisi cheez ka oxygen ke saath poori tarah jalna complete combustion kehlata hai. Combustion yaani jalna, aur complete yaani poora.",
+      "Glucose ka complete combustion ho, toh aakhir mein sirf CO₂ aur H₂O, yaani paani, bachte hain. Saath mein energy nikalti hai.",
+      "Ise ek line mein aise likhte hain: C₆H₁₂O₆ + 6O₂ → 6CO₂ + 6H₂O + Energy.",
+      "Yaad karo, C carbon ka nishaan hai, H hydrogen ka, aur O oxygen ka.",
+      "Nishaan ke neeche likha chhota number batata hai ki ek molecule mein woh atom kitne hain. Aage likha bada number batata hai ki aise molecule kitne hain.",
+      "Toh C₆H₁₂O₆ glucose hai: uske ek molecule mein chhe carbon, baarah hydrogen aur chhe oxygen atom hote hain.",
+      "6O₂ ka matlab hai oxygen ke chhe molecule, aur har molecule mein do oxygen atom. Waise hi 6CO₂ + 6H₂O ka matlab hai CO₂ ke chhe molecule aur paani ke chhe molecule.",
+      "Aur yaad rakho, reaction mein atom na naye bante hain, na mit-te hain. Isliye dono taraf unki ginti barabar honi chahiye.",
+      "Ab dono taraf ke atom gino. Carbon baayein taraf chhe hain, aur daayein taraf chhe CO₂ mein bhi chhe.",
+      "Hydrogen baayein taraf baarah hain, aur chhe paani ke molecules mein bhi baarah.",
+      "Oxygen baayein taraf glucose ke chhe aur 6O₂ ke baarah, kul atharah hain. Daayein taraf 6CO₂ ke baarah aur 6H₂O ke chhe, yahan bhi kul atharah.",
+      "Aur dhyan rakho, line ke aakhir mein likhi Energy koi padarth nahi hai. Energy yaani kaam karne ki taakat, jo is badlaav mein bas nikalti hai.",
+      "Jalne mein yeh energy zyadatar garmi ban kar nikal jaati hai."
+     ],
+     "roles": [
+      "ask",
+      "answer",
+      "picture",
+      "term",
+      "fact",
+      "fact",
+      "known",
+      "known",
+      "term",
+      "term",
+      "known",
+      "why",
+      "why",
+      "why",
+      "plain",
+      "fact"
+     ],
+     "uses": [
+      "f42",
+      "f43",
+      "f44",
+      "f45",
+      "f46",
+      "f47",
+      "f48",
+      "f49",
+      "f83",
+      "f84",
+      "f85",
+      "f86",
+      "f87"
+     ],
+     "terms": [
+      {
+       "term": "complete combustion",
+       "meaning": "oxygen ke saath poori tarah jalna; combustion = jalna, complete = poora"
+      },
+      {
+       "term": "H₂O",
+       "meaning": "paani ka molecule"
+      },
+      {
+       "term": "C₆H₁₂O₆",
+       "meaning": "glucose ka formula: ek molecule mein 6 carbon, 12 hydrogen aur 6 oxygen atom"
+      },
+      {
+       "term": "6O₂",
+       "meaning": "oxygen ke chhe molecule; har molecule mein do oxygen atom"
+      },
+      {
+       "term": "6CO₂ + 6H₂O",
+       "meaning": "carbon dioxide ke chhe molecule aur paani ke chhe molecule"
+      },
+      {
+       "term": "Energy",
+       "meaning": "kaam karne ki taakat; equation mein koi padarth nahi, badlaav mein nikalne wali cheez"
+      }
+     ],
+     "screen": "Sawaal: cell O₂ ka kya karti hai?; chammach mein lau par jalti cheeni, garmi aur roshni; glucose aur oxygen milkar CO₂ aur paani, saath mein energy; equation C₆H₁₂O₆ + 6O₂ → 6CO₂ + 6H₂O + Energy, har hissa bolte waqt ubharta; C, H aur O ke nishaan; neeche ka chhota number aur aage ka bada number alag rang mein; glucose molecule ke atom gine jaate (6 C, 12 H, 6 O); dono taraf C, H aur O ke counter: 6 aur 6, 12 aur 12, 18 aur 18; Energy ke saath garmi ki lehrein.",
+     "outside_book": "Added: the sugar burning on a spoon; symbols, small and large numbers and the conservation of atoms recalled from chemistry; the atoms counted on both sides of the equation; Energy in the equation is not a substance.",
+     "prepares": [],
+     "answer": "",
+     "watch_out": ""
+    },
+    {
+     "id": "12.1-k8",
+     "kind": "explain",
+     "teaches": [
+      "p003-i7"
+     ],
+     "recalls": [],
+     "says": [
+      "Ab socho: agar cell ke andar bhi glucose aise hi ek jhatke mein jal jaaye, toh kya hoga?",
+      "Cell ke andar glucose ek jhatke mein jal jaaye, toh zyadatar energy garmi ban kar nikal jaayegi. Phir cell use kisi kaam mein nahi laga paayegi.",
+      "Cell ko yeh energy kaam ki chahiye, taaki woh apni zaroorat ke naye molecules bana sake.",
+      "Chhote hisson ko jodkar naya molecule banane ko synthesise karna kehte hain.",
+      "Isliye cell glucose ko todti toh hai, par is dhang se ki saari nikli energy garmi na ban jaaye.",
+      "Bade molecule ko todkar chhote molecules banane ko catabolise karna kehte hain.",
+      "Ek pahad ki chotti par bhara paani socho. Use ek saath chattaan se gira do, toh woh jharna banta hai, aur uski saari taakat shor aur chheenton mein kho jaati hai.",
+      "Ab wahi paani seedhi jaisi nahar se kadam-kadam utaaro, aur har kadam par ek panchakki lagao. Panchakki yaani paani se chalne wali chakki; har kadam par thoda aata pis jaata hai.",
+      "Yahan paani ki oonchaai glucose ki energy hai, ek saath girna jalna hai, aur har panchakki ka ghoomna ATP ka banna.",
+      "Har cell, hamari bhi aur paudhe ki bhi, yahi karti hai: woh glucose ka oxidation ek kadam mein nahi, kai chhote kadmon mein karti hai.",
+      "Inmein se kuch kadam theek itne bade hote hain ki unse nikli energy ek ATP banane ke liye kaafi ho.",
+      "Panchakki mein bhi aap yahi dekhoge: kadam bahut chhota ho toh chakki nahi ghoomti. Aur kadam bahut bada ho toh paani bekaar bah jaata hai.",
+      "Ek kaam se nikli energy ko seedhe doosre kaam mein laga dena coupling kehlata hai; couple yaani jodi mein baandhna. Yahan energy ka nikalna ATP ke banne se coupled hai.",
+      "Yaad karo, ATP cell ki energy ki currency hai; zaroorat padne par cell isi ko kharch karti hai.",
+      "Phir bhi har kadam par thodi garmi nikalti hi hai. Ankurit hote beejon ko thermos mein band rakho, toh andar ka taapmaan dheere-dheere badhne lagta hai.",
+      "Aksar log sochte hain ki respiration bas cell ke andar khaane ka jalna hai, kyunki dono ka hisaab ek jaisa hai. Par cell mein na lau hai, na ek jhatke mein jalna.",
+      "Toh farq yaad rakho: combustion ek jhatke mein, tez garmi ke saath hota hai. Respiration kai chhote kadmon mein, enzymes ki madad se hota hai, aur energy ka ek hissa ATP mein pakda jaata hai.",
+      "Glucose ko yeh kadam-kadam kaise toda jaata hai, yahi respiration ki poori kahani hai, jo hum aage ek-ek karke padhenge."
+     ],
+     "roles": [
+      "ask",
+      "answer",
+      "why",
+      "term",
+      "plain",
+      "term",
+      "picture",
+      "picture",
+      "picture",
+      "fact",
+      "why",
+      "picture",
+      "term",
+      "known",
+      "plain",
+      "galat",
+      "fact",
+      "link"
+     ],
+     "uses": [
+      "f50",
+      "f51",
+      "f52",
+      "f53",
+      "f54",
+      "f55",
+      "f56",
+      "f57",
+      "f58",
+      "f59",
+      "f12"
+     ],
+     "terms": [
+      {
+       "term": "synthesise",
+       "meaning": "jodkar naya molecule banana"
+      },
+      {
+       "term": "catabolise",
+       "meaning": "bade molecule ko todkar chhote molecules banana"
+      },
+      {
+       "term": "coupled",
+       "meaning": "ek kaam se nikli energy ko seedhe doosre kaam mein laga dena; yahan energy ka nikalna ATP ke banne se juda"
+      }
+     ],
+     "screen": "Cell ke andar ek jhatke ki aag ka sawaal; energy garmi ban kar udti; chhote hisse judkar naya molecule (synthesise); bada molecule tootkar chhote (catabolise); pahad ka jharna, shor aur chheente; seedhi jaisi nahar par kadam-kadam panchakkiyan, har kadam par aata pista, label 'oonchaai = glucose ki energy', 'panchakki = ATP banna'; glucose ke kai chhote kadam, kuch kadmon par ATP banta; bahut chhota kadam chakki nahi ghumata, bahut bada kadam paani bahata; ATP ka sikka; thermos mein ankurit beej aur dheere badhta thermometer; combustion aur respiration aamne-saamne: ek jhatka aur tez garmi, ya kai kadam, enzymes aur ATP.",
+     "outside_book": "Added: the waterfall and the water mills on steps (panchakki) for step-wise release; a step too small turns no mill; germinating seeds warming a thermos flask; respiration told apart from combustion (exercise 1a) and why the step-wise release matters (exercise 12).",
+     "prepares": [
+      "p013-i6",
+      "p013-i17"
+     ],
+     "answer": "",
+     "watch_out": ""
+    },
+    {
+     "id": "12.1-k9",
+     "kind": "explain",
+     "teaches": [
+      "p003-i8",
+      "p003-i9",
+      "p003-i10",
+      "p003-i11"
+     ],
+     "recalls": [],
+     "says": [
+      "Toh respiration mein O₂ kaam mein aati hai, aur CO₂, paani aur energy nikalte hain.",
+      "O₂ ke is tarah kharch hone ko hi kehte hain ki respiration mein oxygen is utilised.",
+      "Jalne ke liye bhi O₂ zaroori hai; bina O₂ ke cheeni jalegi hi nahi.",
+      "Par kuch cells aisi jagah rehti hain jahan O₂ kabhi milti hai, kabhi nahi milti.",
+      "Paani bhare khet ki jadein yaad karo, jinki mitti ki hawa ki jagah paani ne le li thi.",
+      "Ruko, pehle khud socho: aisi aur kaun si jagahen, aur kaun se jeev, hain jahan O₂ nahi milti?",
+      "Aapne socha hoga ki aisi jagahen wahi hain jahan hawa pahunch nahi paati. Paani mein doobi mitti, talaab ke tale ki gehri keechad aur gobar gas plant ka band tank, sab aisi hi jagahen hain.",
+      "Aur aisi jagahon mein bhi jeev rehte hain, jaise keechad mein aur gobar gas ke tank mein rehne wale sookshm jeev.",
+      "Ab ek aur badi baat dekho. Dharti ki hawa hamesha aaj jaisi nahi thi; karodon saalon mein uski banawat badalti rahi hai.",
+      "Vaigyanikon ke paas kaafi kaaran hain ye maanne ke, ki dharti ki pehli cells aisi hawa mein rehti thi jismein oxygen thi hi nahi.",
+      "Pehli cells lagbhag 350 crore saal se bhi pehle bani. Hawa mein oxygen to bahut baad mein, lagbhag 240 crore saal pehle, badhni shuru hui. Yeh cyanobacteria jaise photosynthesis karne wale jeevon ki wajah se hua.",
+      "Iska ek saboot sabse purani chattanon mein milta hai. Unmein kuch aise khanij hain jo oxygen wali hawa mein tik hi nahi paate.",
+      "Aaj bhi hamare aas-paas kai jeev aise hain, jo bina oxygen wali haalat ke hisaab se dhale hue hain.",
+      "Bina oxygen wali haalat ko anaerobic condition kehte hain. An yaani bina, aur aero yaani hawa; yahan hawa ka matlab uski oxygen hai.",
+      "Aise jeevon ko hum do tarah mein baant sakte hain.",
+      "Kuch jeev O₂ mile toh use kaam mein lete hain, aur na mile toh uske bina bhi kaam chala lete hain.",
+      "Inhe facultative anaerobes kehte hain; facultative yaani jiske paas dono raaston ka vikalp ho.",
+      "Khameer, yaani yeast, aisa hi jeev hai, jo goondhe aate aur angoor ke ras mein bina O₂ ke bhi jeeta rehta hai.",
+      "Kuch jeevon ke liye bina oxygen ki haalat majboori hai, aur O₂ unke liye nuksaan wali hai.",
+      "Inke liye anaerobic haalat obligate hai, yaani zaroori, jiske bina woh jee hi nahi sakte.",
+      "Gobar gas plant mein methane banane wale sookshm jeev, jinhe methanogens kehte hain, aise hi hain. Isiliye bhi gobar gas ka tank hawa se band rakha jaata hai."
+     ],
+     "roles": [
+      "plain",
+      "term",
+      "fact",
+      "plain",
+      "known",
+      "ask",
+      "answer",
+      "plain",
+      "known",
+      "fact",
+      "fact",
+      "why",
+      "fact",
+      "term",
+      "plain",
+      "plain",
+      "term",
+      "fact",
+      "plain",
+      "term",
+      "fact"
+     ],
+     "uses": [
+      "f60",
+      "f61",
+      "f62",
+      "f63",
+      "f64",
+      "f65",
+      "f66",
+      "f67",
+      "f68",
+      "f69",
+      "f70",
+      "f71",
+      "f72",
+      "f88",
+      "f90"
+     ],
+     "terms": [
+      {
+       "term": "oxygen is utilised",
+       "meaning": "O₂ kaam mein aati hai, yaani kharch hoti hai"
+      },
+      {
+       "term": "anaerobic",
+       "meaning": "bina oxygen ki haalat; an = bina, aero = hawa (yahan uski oxygen)"
+      },
+      {
+       "term": "facultative anaerobes",
+       "meaning": "aise jeev jo O₂ ho toh use lete hain, aur na ho toh uske bina bhi kaam chala lete hain"
+      },
+      {
+       "term": "obligate",
+       "meaning": "zaroori, majboori; obligate anaerobes ke liye bina oxygen ki haalat zaroori hai aur O₂ nuksaan wali"
+      }
+     ],
+     "screen": "Respiration ka hisaab: O₂ andar; CO₂, paani aur energy bahar; bina O₂ ke cheeni nahi jalti; paani bhara khet aur doobi jadein; '?' aur chhoti ghadi; talaab ke tale ki keechad aur gobar gas plant ka band tank, unmein sookshm jeev; dharti ki hawa ka badalta rang; purani dharti ka drishya: bina oxygen ki hawa aur pehli cells; samay ki rekha par 350 crore saal aur 240 crore saal, cyanobacteria ke saath hawa mein oxygen badhti; purani chattan ke khanij; label anaerobic (an + aero); goondha aata aur angoor ka ras, yeast ke do raaste (facultative); gobar gas tank mein methanogens, O₂ unke liye khatra (obligate).",
+     "outside_book": "Added: examples of places without oxygen (waterlogged soil, pond mud, the biogas tank); the changing air of the Earth, the time line (first cells more than about 3.5 billion years ago, oxygen in the air rising about 2.4 billion years ago through cyanobacteria) and the old rocks' minerals as one reason; an + aero; yeast as a facultative anaerobe and the methanogens of a biogas plant as obligate anaerobes.",
+     "prepares": [],
+     "answer": "",
+     "watch_out": ""
+    },
+    {
+     "id": "12.1-k10",
+     "kind": "explain",
+     "teaches": [
+      "p003-i12"
+     ],
+     "recalls": [],
+     "says": [
+      "Humne dekha ki jalne ke liye O₂ chahiye, par yeh jeev bina O₂ ke bhi jeete hain.",
+      "Toh bina O₂ ke yeh jeev glucose se energy kaise nikaalte hain?",
+      "Bina O₂ ke yeh jeev glucose se energy isliye nikaal paate hain, kyunki unke paas glucose ko aadha todne ka ek tareeka hai. Is tareeke mein O₂ nahi lagti.",
+      "Aur yeh tareeka sirf inke paas nahi hai. Sabhi jeevon ke cell mein woh enzymes bache rehte hain, jo glucose ko bina oxygen ki madad ke aadha-adhura oxidise kar dete hain.",
+      "Yaad karo, enzymes woh proteins hain jo cell ki reactions ko tez chalaate hain.",
+      "Kisi kaam ke liye enzymes ke is poore set ko enzymatic machinery kehte hain.",
+      "Maana jaata hai ki yeh machinery pehli cells ke zamaane se chali aa rahi hai, jab hawa mein oxygen thi hi nahi. Baad ke jeevon ne ise chhoda nahi.",
+      "Dekho, bina O₂ ke glucose poora CO₂ tak nahi tootta; woh beech mein hi ruk jaata hai.",
+      "Isliye ise partial oxidation kehte hain: partial yaani aadha-adhura.",
+      "Yeh tootna pyruvic acid par jaakar rukta hai. Pyruvic acid teen carbon wala ek chhota molecule hai.",
+      "Glucose ke is tarah pyruvic acid tak tootne ko glycolysis kehte hain.",
+      "Aur dhyan rakho, glycolysis sirf bina O₂ wale jeevon ka kaam nahi hai. Hum jaise O₂ wale jeev bhi glucose todne ki shuruaat isi se karte hain."
+     ],
+     "roles": [
+      "known",
+      "ask",
+      "answer",
+      "fact",
+      "known",
+      "term",
+      "why",
+      "plain",
+      "term",
+      "fact",
+      "term",
+      "fact"
+     ],
+     "uses": [
+      "f73",
+      "f74",
+      "f75",
+      "f76",
+      "f77",
+      "f78",
+      "f79",
+      "f89"
+     ],
+     "terms": [
+      {
+       "term": "enzymatic machinery",
+       "meaning": "kisi kaam ke enzymes ka poora set; enzyme yaani cell ki reaction tez chalaane wala protein"
+      },
+      {
+       "term": "partial oxidation",
+       "meaning": "aadha-adhura oxidation: glucose poora CO₂ tak nahi tootta, beech mein ruk jaata hai"
+      },
+      {
+       "term": "pyruvic acid",
+       "meaning": "teen carbon wala chhota molecule, jahan glucose ka yeh tootna rukta hai"
+      },
+      {
+       "term": "glycolysis",
+       "meaning": "glucose ka pyruvic acid tak tootna"
+      }
+     ],
+     "screen": "Sawaal: bina O₂ energy kaise?; cell ke andar enzymes ka set, label enzymatic machinery; pehli cells se aaj ke jeevon tak ek dhaaga; glucose ke chhe carbon ki maala tootkar pyruvic acid (teen carbon) par rukti, CO₂ tak nahi, label partial oxidation; label glycolysis; ek O₂ wale jeev ki cell mein bhi pehla kadam yahi.",
+     "outside_book": "Added: what an enzyme is (recalled from the chapter on biomolecules); the machinery taken to be as old as the first cells; pyruvic acid has three carbons; oxygen-using organisms also begin with glycolysis.",
+     "prepares": [],
+     "answer": "",
+     "watch_out": ""
+    },
+    {
+     "id": "12.1-k11",
+     "kind": "checkpoint",
+     "teaches": [],
+     "recalls": [],
+     "says": [
+      "Ab shuruaat ka sawaal phir se socho: paudhe ke paas na phephde hain, na naak; toh kya paudhe saans lete hain?",
+      "Haan, paudhe saans lete hain, agar saans lene ka matlab O₂ lena aur CO₂ chhodna hai. Phephde unke paas nahi, par stomata aur lenticels hain, aur unki har zinda cell din-raat respiration karti hai.",
+      "Aur ek mote tane ke beech tak oxygen kaise pahunchti hai?",
+      "Mote tane ke beech tak oxygen pahunchane ki zaroorat hi nahi padti, kyunki wahan ki cells mari hui hain. Zinda cells chhaal ke neeche patli paraton mein hain, lenticels aur hawa ki judi khaali jagahon ke paas.",
+      "Yaani paudha khidkiyon wali woh imaarat hai, jiska har kamra khidki ke paas hai aur beech ka khamba khaali.",
+      "Aur humne dekha ki yeh O₂ cell mein glucose ko chhote-chhote kadmon mein todne ke kaam aati hai, taaki energy ATP mein pakdi ja sake.",
+      "Aur jahan O₂ na mile, wahan bhi har jeev glucose ko glycolysis se pyruvic acid tak tod leta hai.",
+      "Par glucose pyruvic acid tak kin kadmon se pahunchta hai, aur kya is raaste mein bhi koi ATP banta hai, yeh aage hum dekhenge."
+     ],
+     "roles": [
+      "ask",
+      "answer",
+      "ask",
+      "answer",
+      "picture",
+      "plain",
+      "plain",
+      "link"
+     ],
+     "uses": [
+      "f2",
+      "f5",
+      "f30",
+      "f33",
+      "f54",
+      "f76"
+     ],
+     "terms": [],
+     "screen": "Shuruaat ka sawaal phir screen par; jawab: patti ke stomata, chhaal ke lenticels, zinda cell din-raat respiration karti; kate tane ka gola: beech ki mari lakdi, chhaal ke neeche zinda parat; khidkiyon wali imaarat poori, har kamra khidki ke paas, beech ka khamba khaali; glucose ke chhote kadam aur ATP; bina O₂ glucose se pyruvic acid; aakhir mein glucose aur pyruvic acid ke beech khaali kadam, sawaal khula.",
+     "outside_book": "",
+     "prepares": [],
+     "answer": "Paudhe O₂ lete aur CO₂ chhodte hain, stomata aur lenticels se, bina phephdon ke; har hissa apni gas khud leta hai, zaroorat kam hai aur har zinda cell sateh ya hawa ki khaali jagahon ke paas hai. Mote tane ka beech mara hua hai, isliye wahan O₂ ki zaroorat hi nahi. O₂ glucose ko kadam-kadam todne mein kaam aati hai taaki energy ATP mein pakdi jaaye; bina O₂ ke bhi glucose glycolysis se pyruvic acid tak tootta hai.",
+     "watch_out": "Aksar log kehte hain ki paudhe sirf raat mein respiration karte hain; par respiration din-raat chalta hai, din mein bas photosynthesis ka bada len-den use chhupa deta hai."
+    }
+   ],
+   "bridge": ""
+  }
+ ]
+}
