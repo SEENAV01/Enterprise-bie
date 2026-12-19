@@ -1,0 +1,17 @@
+{
+ "schema": "bie.studio-run/1",
+ "section": "studio",
+ "stage": "script",
+ "status": "failed",
+ "maker": "claude (Claude Code on Navin's Claude plan, the bie-script-writer skill)",
+ "model": "opus, effort xhigh",
+ "cost": {
+  "total_inr": 0.0
+ },
+ "error": "the writer stopped at the plan's limit: You've hit your 5-hour limit · resets 10:40pm (UTC)",
+ "memory": "whole",
+ "layout": "file",
+ "base_session": false,
+ "forks_deleted": 1,
+ "minutes": 0.1
+}
