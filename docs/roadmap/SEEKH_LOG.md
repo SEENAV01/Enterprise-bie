@@ -7267,3 +7267,25 @@ Research record (register form, in proportion).
   18 December review: false alarms 53 of 512 before its fixes, extra rounds and about 25-33 thousand tokens a line
   against 13-23 without it).
 
+## 19 December 2026: the new-session writer, and where a film part's tokens go (PRs #501, #502, #507-#514)
+
+- **The writer from a new session (short record).** Problem: every call of the taught chat's fork starts at about 372
+  thousand tokens. Hypothesis: a new session with the skill, the gold standard, the benchmarks and yaadein writes as
+  well for far less. Fix first: n1 had still forked the taught chat (PR #507). Results, each against the taught chat's
+  first draft of the same heading (k2): 11.7.1 8.8 M against 43.7 M (w1a2 30.5 M), 11.4 25.6 M against 40.0 M, 11.8
+  22.3 M against 45.7 M; 57 M against 129 M (−56 %), the time about the same, 0 problems each. Quality: blind test 3
+  on 11.7.1 chose the new session (ChatGPT, Gemini, Claude; Navin left it to Claude); 11.4 and 11.8 are being read
+  blind by ChatGPT and Gemini for Navin. Two other ways had failed blind before: the per-heading layout (test 1) and a
+  slim copy of the taught chat (test 2: −18 % of its memory, not cheaper in the run). Kept as evidence. Where the new
+  writer still spends: its context grows from 33 thousand to about 550 thousand tokens on a big heading (script.json read
+  about 20 times, BIE's script code 4-6 times, about 33 small edits).
+- **A film part (short record).** t1b (11.6.3e, the production line as b2 passed it, with the turn log of #509): plan 36
+  calls, 4.9 M, context 36 → 204 thousand (the skill's references and BIE's code); place 18 calls, 4.4 M, every call
+  from the plan session's 206 thousand. Hypothesis: placing in a session of its own saves about 3 M (PR #512, job field
+  `place_fresh`). **Rejected by t1c:** place 51 calls, 7.0 M, because the new session read chhaya_film.py 10 times to
+  learn the maps' form again; the same plan step ran 48 calls and 8.0 M (4.9 M in t1b), so a step's cost also varies a
+  lot from run to run. `place_fresh` stays off. The lever both makers share is time spent reading BIE's code to learn
+  its formats; the turn log now keeps what they search for (#514), to aim a format card at it.
+- **The game's eye (#502, #508):** the first play's findings are kept apart from the review (`eye-first.json`), to be
+  set beside the review's fixes on the next real game.
+
