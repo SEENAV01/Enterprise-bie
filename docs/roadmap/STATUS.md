@@ -69,6 +69,18 @@ chapter end to end, for the real baseline. Books and courses work only where a s
   acceptor against its enzyme (X has it); line 58 gives a reason for the scientists' two-carbon guess as if it were
   history (the 4 December rule); the open chain for C=O; why "Ru". One heading is one sample: the production writer
   stays as it is (S-18) until more headings are tested blind and Navin says yes.
+- **The new-session writer on two more headings (19 December, Navin 16:18: "aage badhao ... sure shot krlo").** Jobs
+  n3 (11.4, figures) and n4 (11.8, long), each from fx13 on an isolated copy, judged against his passed fx13 lines:
+  25.6 M and 22.3 M input tokens (104 and 103 calls, 36.7 and 38.0 minutes), 0 problems, every book item taught. The
+  taught chat's first drafts of the same headings in k2 took 40.0 M and 45.7 M (34 and 38 minutes). Over 11.7.1, 11.4
+  and 11.8: 57 M against 129 M (−56 %), the time about the same. Claude's reading, not blind: 11.4 level with fx13 and
+  a little deeper in science (the carotenoid family with the book's four names kept for the exam; how carotenoids
+  guard against photo-oxidation; one running misaal, the wicket-keeper and fielders), 21 % longer; 11.8 level, a little
+  ahead (the rehat carries capture, transport, the CO₂ heap and the ATP cost; why the two enzymes sit in different
+  cells). No science error found. Blind pages for both were made; **Navin's card: "Pehle blind pages jaanchunga"**: the
+  production writer stays the taught chat until his verdict. The turn log: the new writer's context grows from 33
+  thousand to about 550 thousand tokens on a big heading (script.json read about 20 times, BIE's script code 4-6
+  times to learn the format, about 33 small edits from its self-check), the next thing to make cheaper.
 - **The goal measured (19 December):** a heading costs about 23 M for its script (9-32 M over 5 runs), about 2 M for
   its chhaya, about 10 M per film part and about 25 M for its game; the book (about 265 heading parts) about 6-7 weeks of
   Max 5x, about 4.5 with every cut found so far. **Navin's card: "3: design badlaav ka research"**: a writer from a new

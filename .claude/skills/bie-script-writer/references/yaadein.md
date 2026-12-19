@@ -327,3 +327,18 @@ session. When it grows past about 300 lines, fold old entries into the skill or 
   scientists' guess is told as a lesson ("aisa lagna aasaan hai, kyunki ..."), never as their history; "C=O" is said
   on the open chain; give a reason only when it is the true one (why "Ru": to tell ribulose from ribose).
 
+## 2026-12-19 · Headings 11.4 and 11.8 by a new session (jobs n3, n4), beside Navin's passed fx13
+
+- 11.4: one running misaal (cricket: wicket-keeper = chlorophyll a; fielders = the other pigments; the boundary = the
+  green light that goes back to the eye; the fielder who takes the bouncers = carotenoids against photo-oxidation)
+  carried every idea, the protection too. Keep the book's four names for the exam while teaching that xanthophylls
+  and carotenes are both carotenoids (S-14). What fx13 did better: the chromatogram's bands in order, bottom to top
+  (chlorophyll b, chlorophyll a, xanthophylls, carotenoids), and Tsvet (1906). Watch the length: 4,137 words to 3,421.
+- 11.8: the rehat (a village well's wheel of buckets turned by a bullock) maps capture, carrying, the heap of CO₂ in
+  the tank and the bullock's work (the 2 ATP per CO₂), so the cost has a place in the picture; say why the two enzymes
+  are kept apart (PEPcase in the bundle sheath would catch the released CO₂ again). fx13's checkpoint was good: if
+  PEPcase stops, does the bundle sheath's Calvin cycle go on?
+- Cheaper next time without cutting anything: learn the script's format once (it is in this skill and the
+  benchmarks) instead of reading BIE's code; read the headings you need once; fix the self-check's findings together,
+  not one edit at a time.
+
