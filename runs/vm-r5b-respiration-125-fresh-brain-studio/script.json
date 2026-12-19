@@ -1,0 +1,1047 @@
+{
+ "chapter_title": "12. Respiration in Plants",
+ "parts": [
+  {
+   "section": "12.5",
+   "goal": "Ek glucose se kul milakar kitne ATP bante hain, aur jo number hum ginenge, kya zinda cell ko sach mein utne hi ATP milte hain?",
+   "misaal": "note ka chhutta: glucose mele mein le gaya bada note, ATP chhote sikke jo cell ka har kaam leta hai, NADH aur FADH₂ parchiyan jo ETS aur ATP synthase ki badi khidki par sikkon mein badalti hain",
+   "facts": [
+    {
+     "id": "f1",
+     "item": "p009-i16",
+     "kind": "word",
+     "term": "respiratory balance sheet",
+     "fact": "Respiratory balance sheet: ek glucose ke respiration mein kitne ATP bane, kitne kharch hue aur kitne bache, iska hisaab; commerce wali balance sheet nahi."
+    },
+    {
+     "id": "f2",
+     "item": "p009-i16",
+     "kind": "base",
+     "term": "ATP",
+     "fact": "Glucose ki energy cell seedhe kaam mein nahi laga sakti; pehle woh ATP mein bharti hai, isliye ATP cell ki energy currency hai."
+    },
+    {
+     "id": "f3",
+     "item": "p009-i16",
+     "kind": "base",
+     "term": "",
+     "fact": "NADH aur FADH₂ ke electron mitochondria ki andar wali membrane ke ETS se hote hue O₂ tak jaate hain; H⁺ matrix se intermembrane space mein jaate hain aur F₀ se lautte hue ATP synthase se ATP banwate hain."
+    },
+    {
+     "id": "f4",
+     "item": "p009-i16",
+     "kind": "base",
+     "term": "",
+     "fact": "Pichhli heading: ek NADH se 3 ATP, ek FADH₂ se 2 ATP, aur har ATP ke liye 4 H⁺ F₀ se guzarte hain."
+    },
+    {
+     "id": "f5",
+     "item": "p009-i16",
+     "kind": "word",
+     "term": "net gain",
+     "fact": "Net gain: bane hue ATP mein se kharch hue ATP ghata kar jo bachte hain."
+    },
+    {
+     "id": "f6",
+     "item": "p009-i16",
+     "kind": "book",
+     "term": "",
+     "fact": "Har oxidise hue glucose ke liye ATP ke net gain ka hisaab lagaya ja sakta hai, par asal mein yeh sirf ek theoretical exercise reh jaata hai."
+    },
+    {
+     "id": "f7",
+     "item": "p009-i16",
+     "kind": "book",
+     "term": "assumptions",
+     "fact": "Yeh hisaab sirf kuch assumptions maan kar hi lagaya ja sakta hai."
+    },
+    {
+     "id": "f8",
+     "item": "p009-i16",
+     "kind": "word",
+     "term": "theoretical",
+     "fact": "Theoretical: kaagaz par, kuch baatein maan kar lagaya gaya hisaab, cell mein naap kar nahi."
+    },
+    {
+     "id": "f9",
+     "item": "p009-i16",
+     "kind": "word",
+     "term": "assumptions",
+     "fact": "Assumption: bina jaanche sach maan li gayi baat."
+    },
+    {
+     "id": "f10",
+     "item": "p009-i17",
+     "kind": "book",
+     "term": "sequential",
+     "fact": "Pehli assumption: raasta sequential aur orderly chalta hai, ek substrate agla substrate banata hai, aur glycolysis, TCA cycle aur ETS ek ke baad ek chalte hain."
+    },
+    {
+     "id": "f11",
+     "item": "p009-i17",
+     "kind": "word",
+     "term": "sequential",
+     "fact": "Sequential: ek ke baad ek, kram se; orderly: kayde se, bina gadbad."
+    },
+    {
+     "id": "f12",
+     "item": "p009-i17",
+     "kind": "word",
+     "term": "substrate",
+     "fact": "Substrate: woh molecule jis par enzyme kaam karta hai; is raaste mein har kadam ka bana molecule agle kadam ka substrate hai."
+    },
+    {
+     "id": "f13",
+     "item": "p009-i18",
+     "kind": "book",
+     "term": "oxidative phosphorylation",
+     "fact": "Doosri assumption: glycolysis mein bana NADH mitochondria mein pahunchaya jaata hai aur uska oxidative phosphorylation hota hai."
+    },
+    {
+     "id": "f14",
+     "item": "p009-i18",
+     "kind": "base",
+     "term": "glycolysis",
+     "fact": "Glycolysis cytoplasm mein hota hai, mitochondria ke bahar; ETS mitochondria ki andar wali membrane mein hai."
+    },
+    {
+     "id": "f15",
+     "item": "p009-i18",
+     "kind": "word",
+     "term": "oxidative phosphorylation",
+     "fact": "Oxidative phosphorylation: electron ke O₂ tak jaane se nikli energy se ADP mein phosphate jod kar ATP banana."
+    },
+    {
+     "id": "f16",
+     "item": "p009-i18",
+     "kind": "extra",
+     "term": "",
+     "fact": "Mitochondria ki andar wali membrane NADH ko paar nahi hone deti; uske electron doosre molecules ke zariye andar pahunchte hain, aur kuch raaston par ek NADH se kam ATP milte hain."
+    },
+    {
+     "id": "f17",
+     "item": "p009-i19",
+     "kind": "book",
+     "term": "intermediates",
+     "fact": "Teesri assumption: raaste ka koi bhi intermediate kisi doosre compound ko banane mein use nahi hota."
+    },
+    {
+     "id": "f18",
+     "item": "p009-i19",
+     "kind": "word",
+     "term": "intermediates",
+     "fact": "Intermediates: raaste ke beech bante aur aage badal jaane wale molecule, jaise PGAL, pyruvic acid aur acetyl CoA."
+    },
+    {
+     "id": "f19",
+     "item": "p009-i19",
+     "kind": "extra",
+     "term": "",
+     "fact": "Beech se ek intermediate nikal jaaye toh uske aage ke NADH aur ATP nahi bante, aur ginti ghat jaati hai."
+    },
+    {
+     "id": "f20",
+     "item": "p009-i20",
+     "kind": "book",
+     "term": "alternative substrates",
+     "fact": "Chauthi assumption: sirf glucose ka respiration ho raha hai; koi alternative substrate raaste ke kisi beech ke padaav par nahi judta."
+    },
+    {
+     "id": "f21",
+     "item": "p009-i20",
+     "kind": "word",
+     "term": "alternative substrates",
+     "fact": "Alternative substrates: glucose ki jagah tode ja sakne wale doosre molecule, jaise fat aur protein."
+    },
+    {
+     "id": "f22",
+     "item": "p009-i20",
+     "kind": "extra",
+     "term": "",
+     "fact": "Beech mein fat ka tukda jud jaaye toh NADH zyada bante hain, aur ek glucose ke ATP alag se gine nahi ja sakte."
+    },
+    {
+     "id": "f23",
+     "item": "p009-i21",
+     "kind": "book",
+     "term": "simultaneously",
+     "fact": "Zinda system mein yeh assumptions sach mein sahi nahi baithti: saare raaste ek saath (simultaneously) chalte hain, ek ke baad ek nahi."
+    },
+    {
+     "id": "f24",
+     "item": "p009-i21",
+     "kind": "book",
+     "term": "",
+     "fact": "Substrates zaroorat ke hisaab se raaston mein judte hain aur unse nikaale jaate hain."
+    },
+    {
+     "id": "f25",
+     "item": "p009-i21",
+     "kind": "book",
+     "term": "",
+     "fact": "ATP jab aur jahan zaroorat ho, tab kharch hota hai."
+    },
+    {
+     "id": "f26",
+     "item": "p009-i21",
+     "kind": "book",
+     "term": "enzymatic rates",
+     "fact": "Enzymes ki raftaar (enzymatic rates) kai tareekon se ghatayi-badhayi jaati hai."
+    },
+    {
+     "id": "f27",
+     "item": "p009-i21",
+     "kind": "word",
+     "term": "simultaneously",
+     "fact": "Simultaneously: ek hi samay par, saath-saath."
+    },
+    {
+     "id": "f28",
+     "item": "p009-i21",
+     "kind": "extra",
+     "term": "",
+     "fact": "Cell mein ATP bharpoor ho toh respiration ki raftaar dheemi padti hai, aur ATP kharch hone lage toh phir tez ho jaati hai."
+    },
+    {
+     "id": "f29",
+     "item": "p009-i22",
+     "kind": "book",
+     "term": "",
+     "fact": "Phir bhi yeh hisaab karna kaam ka hai: isse zinda system ki energy nikaalne aur sambhaalne ki khoobsurti aur efficiency dikhti hai."
+    },
+    {
+     "id": "f30",
+     "item": "p009-i22",
+     "kind": "book",
+     "term": "",
+     "fact": "Isliye ek glucose ke aerobic respiration mein net 38 ATP ka gain ho sakta hai."
+    },
+    {
+     "id": "f31",
+     "item": "p009-i22",
+     "kind": "base",
+     "term": "",
+     "fact": "Ginti: glycolysis mein 4 ATP bane aur 2 lage, net 2, saath mein 2 NADH; pyruvic acid se acetyl CoA banne mein 2 NADH; Krebs cycle ke do chakkar mein 6 NADH, 2 FADH₂ aur 2 ATP."
+    },
+    {
+     "id": "f32",
+     "item": "p009-i22",
+     "kind": "base",
+     "term": "",
+     "fact": "ETS par 1 NADH = 3 ATP aur 1 FADH₂ = 2 ATP: 10 × 3 = 30, 2 × 2 = 4, seedhe 2 + 2 = 4; kul 38, jinme 34 ETS se."
+    },
+    {
+     "id": "f33",
+     "item": "p009-i22",
+     "kind": "base",
+     "term": "",
+     "fact": "Glucose aag mein jale toh uski zyadatar energy ek jhatke mein garmi ban jaati hai; cell mein energy kadam-kadam par nikal kar ATP mein pakdi jaati hai."
+    },
+    {
+     "id": "f34",
+     "item": "p009-i22",
+     "kind": "word",
+     "term": "efficiency",
+     "fact": "Efficiency: kul energy ka kitna hissa kaam ki shakl mein pakda gaya."
+    },
+    {
+     "id": "f35",
+     "item": "p009-i22",
+     "kind": "extra",
+     "term": "",
+     "fact": "38 ATP ke hisaab se glucose ki lagbhag 40 pratishat energy ATP mein pakdi jaati hai; baaki garmi ban jaati hai."
+    },
+    {
+     "id": "f36",
+     "item": "p009-i22",
+     "kind": "extra",
+     "term": "",
+     "fact": "Ek NADH ke electron lagbhag 10 H⁺ aur ek FADH₂ ke lagbhag 6 H⁺ membrane ke paar dhakelte hain; 4 H⁺ per ATP se lagbhag 2.5 aur 1.5 ATP; 2005 tak ke naapon ke hisaab se ginti lagbhag 30 se 32 ATP; exam ke liye 38."
+    },
+    {
+     "id": "f37",
+     "item": "p010-i2",
+     "kind": "base",
+     "term": "",
+     "fact": "Fermentation aur aerobic respiration ki tulna; dono ek hi glucose aur ek hi glycolysis se shuru hote hain."
+    },
+    {
+     "id": "f38",
+     "item": "p010-i2",
+     "kind": "base",
+     "term": "fermentation",
+     "fact": "Fermentation O₂ ke bina hota hai: yeast mein pyruvic acid se ethanol aur CO₂, kuch bacteria mein lactic acid."
+    },
+    {
+     "id": "f39",
+     "item": "p010-i2",
+     "kind": "book",
+     "term": "partial breakdown",
+     "fact": "Fermentation mein glucose ka sirf partial breakdown hota hai."
+    },
+    {
+     "id": "f40",
+     "item": "p010-i2",
+     "kind": "book",
+     "term": "completely degraded",
+     "fact": "Aerobic respiration mein glucose poori tarah CO₂ aur H₂O mein degrade ho jaata hai."
+    },
+    {
+     "id": "f41",
+     "item": "p010-i2",
+     "kind": "word",
+     "term": "partial breakdown",
+     "fact": "Partial breakdown: glucose ka aadha-adhoora tootna."
+    },
+    {
+     "id": "f42",
+     "item": "p010-i2",
+     "kind": "extra",
+     "term": "",
+     "fact": "CO₂ nikalna poore tootne ka saboot nahi: yeast ke fermentation mein bhi CO₂ nikalti hai, par bahut energy ethanol mein bandhi rehti hai; isliye ethanol eendhan hai aur petrol mein milaya jaata hai."
+    },
+    {
+     "id": "f43",
+     "item": "p010-i3",
+     "kind": "book",
+     "term": "",
+     "fact": "Fermentation mein har glucose ke pyruvic acid tak tootne par net gain sirf 2 ATP hota hai."
+    },
+    {
+     "id": "f44",
+     "item": "p010-i3",
+     "kind": "book",
+     "term": "",
+     "fact": "Aerobic haalat mein kahin zyada ATP bante hain."
+    },
+    {
+     "id": "f45",
+     "item": "p010-i3",
+     "kind": "base",
+     "term": "",
+     "fact": "Fermentation mein O₂ nahi, isliye ETS nahi chalta; NADH apna hydrogen pyruvic acid ya usse bane molecule ko deta hai aur NAD⁺ wapas milta hai, taaki glycolysis chalta rahe; pyruvic acid se aage koi ATP nahi banta."
+    },
+    {
+     "id": "f46",
+     "item": "p010-i4",
+     "kind": "book",
+     "term": "vigorous",
+     "fact": "Fermentation mein NADH ka NAD⁺ mein oxidation kaafi dheere hota hai; aerobic respiration mein yeh reaction bahut vigorous hota hai."
+    },
+    {
+     "id": "f47",
+     "item": "p010-i4",
+     "kind": "word",
+     "term": "vigorous",
+     "fact": "Vigorous: zordaar."
+    },
+    {
+     "id": "f48",
+     "item": "p010-i4",
+     "kind": "word",
+     "term": "oxidation",
+     "fact": "Yahan oxidation ka matlab NADH ka electron aur hydrogen dena hai, oxygen judna nahi."
+    },
+    {
+     "id": "f49",
+     "item": "p010-i4",
+     "kind": "extra",
+     "term": "",
+     "fact": "Aerobic mein NADH ke electron ETS se O₂ tak jaate hain, jo is kadi mein electron ko sabse zor se kheenchta hai: badi dhalaan, bahut energy; fermentation mein electron pyruvic acid tak, chhoti dhalaan, koi ATP nahi."
+    },
+    {
+     "id": "f50",
+     "item": "p009-i17",
+     "kind": "word",
+     "term": "TCA cycle",
+     "fact": "TCA cycle: citric acid cycle (Krebs cycle) ka doosra naam; mitochondria ke andar acetyl CoA ko todne wala gol raasta."
+    },
+    {
+     "id": "f51",
+     "item": "p009-i17",
+     "kind": "word",
+     "term": "ETS",
+     "fact": "ETS: electron transport system, mitochondria ki andar wali membrane mein electron carriers ki kadi."
+    },
+    {
+     "id": "f52",
+     "item": "p009-i18",
+     "kind": "word",
+     "term": "NADH",
+     "fact": "NADH: NAD⁺ ka electron aur hydrogen se bhara roop, jo electron ko ETS tak dhota hai."
+    },
+    {
+     "id": "f53",
+     "item": "p009-i21",
+     "kind": "word",
+     "term": "enzymatic rates",
+     "fact": "Enzymatic rates: enzymes kitni tezi se kaam karte hain."
+    },
+    {
+     "id": "f54",
+     "item": "p010-i2",
+     "kind": "word",
+     "term": "completely degraded",
+     "fact": "Completely degraded: poori tarah tod diya gaya, yahan CO₂ aur H₂O tak."
+    },
+    {
+     "id": "f55",
+     "item": "p009-i19",
+     "kind": "base",
+     "term": "biosynthesis",
+     "fact": "Biosynthesis: cell ka apne liye naye molecule banana; bio = jeevan, synthesis = banana; respiration ke beech ke molecule iska kachcha maal bante hain."
+    }
+   ],
+   "points": [
+    {
+     "id": "12.5-k1",
+     "kind": "recall",
+     "teaches": [],
+     "recalls": [],
+     "says": [
+      "Pichhli film mein humne dekha ki NADH aur FADH₂ apne electron ETS ko dete hain, aur electron kadi se hote hue aakhir mein O₂ tak pahunchte hain.",
+      "Is safar mein H⁺ matrix se intermembrane space mein dhakele jaate hain. Jab woh F₀ se wapas matrix mein lautte hain, tab ATP synthase ATP banata hai.",
+      "Yaad rakhein: ek NADH se 3 ATP bante hain, ek FADH₂ se 2 ATP, aur har ATP ke liye 4 H⁺ F₀ se guzarte hain.",
+      "Ab tak humne ATP tukdon mein bante dekha: thode glycolysis mein, thode citric acid cycle mein, aur sabse zyada ETS par. Aage hum dekhenge ki in tukdon ko jodne par kya nikalta hai.",
+      "Toh aaj ka sawaal: ek glucose se kul milakar kitne ATP bante hain? Aur jo number hum ginenge, kya zinda cell ko sach mein utne hi ATP milte hain?"
+     ],
+     "screen": "Mitochondria ki andar wali membrane par ETS ki kadi: NADH aur FADH₂ se electron O₂ tak; H⁺ matrix se intermembrane space mein aur F₀ se wapas, ATP synthase par ATP; yaad rakhein ka card: 1 NADH = 3 ATP, 1 FADH₂ = 2 ATP, 1 ATP = 4 H⁺; glycolysis, citric acid cycle aur ETS par ATP ke chhote dher; aakhir mein sawaal: 1 glucose = ? ATP, aur zinda cell mein bhi utne?",
+     "terms": [],
+     "outside_book": "Recap of 12.4 (the ETS, F₀ and ATP synthase, 3 and 2 ATP per NADH and FADH₂, 4 H⁺ per ATP). The script so far has no earlier heading, so recalls is empty. O₂ is kept although BIE's term index opens it in a later heading: a Class 11 learner knows oxygen, and 12.4 already sent the ETS's electrons to O₂.",
+     "prepares": [],
+     "answer": "",
+     "watch_out": "",
+     "uses": [
+      "f3",
+      "f4"
+     ],
+     "roles": [
+      "known",
+      "known",
+      "known",
+      "link",
+      "ask"
+     ]
+    },
+    {
+     "id": "12.5-k2",
+     "kind": "analogy",
+     "teaches": [],
+     "recalls": [],
+     "says": [
+      "Yaad karo, glucose ki energy cell seedhe kisi kaam mein nahi laga sakti. Pehle woh energy ATP mein bhari jaati hai, phir ATP use har kaam tak pahunchata hai.",
+      "Isiliye ATP ko cell ki energy currency kehte hain, yaani energy ka chalta hua sikka.",
+      "Ise ek misaal se samjho. Socho aap mele mein ek bada note lekar gaye ho, par har jhoola sirf chhote sikke leta hai.",
+      "Toh pehle note ka chhutta karana padega. Glucose yahi bada note hai, aur ATP woh chhote sikke, jo cell ka har kaam le leta hai.",
+      "Mele mein chhutta ek hi khidki par nahi milta. Kuch khidkiyan seedhe sikke deti hain, aur kuch sikkon ki jagah parchiyan deti hain.",
+      "Yeh parchiyan aakhir mein ek badi khidki par sikkon mein badalti hain. NADH aur FADH₂ yahi parchiyan hain, aur ETS aur ATP synthase milkar woh badi khidki hain.",
+      "Ab aap poochoge: ek poore note se aakhir mein kitne sikke haath aate hain?",
+      "Ek note se kitne sikke haath aate hain, yeh jaanne ke liye ek hisaab ka panna banate hain: kitne ATP bane, kitne kharch hue, aur kitne bache.",
+      "Ek glucose ke respiration ke is hisaab ko respiratory balance sheet kehte hain.",
+      "Dhyan rahe, yeh commerce wali company ki balance sheet nahi hai. Yeh bas ek glucose ke ATP ka aaya-gaya hisaab hai.",
+      "Bane hue ATP mein se kharch hue ATP ghata do, toh jo haath mein bachte hain, unhe net gain kehte hain. Net yaani saaf bachat."
+     ],
+     "screen": "Glucose ki energy ATP mein bharti hui, ATP cell ke kaamon tak (sikke jaisa nishaan, likha: energy currency); mela (apni tasveer): haath mein bada note, jhoola sirf sikke leta hai; teen khidkiyan: kuch sikke deti hain, kuch parchiyan; parchiyon par NADH aur FADH₂, badi khidki par ETS aur ATP synthase; hisaab ka panna: bane, kharch, bache; 'respiratory balance sheet' shabd; company ki balance sheet par kaata; net gain = bane − kharch.",
+     "terms": [
+      {
+       "term": "energy currency",
+       "meaning": "ATP: energy ka chalta hua sikka, jo cell ka har kaam leta hai"
+      },
+      {
+       "term": "respiratory balance sheet",
+       "meaning": "ek glucose ke respiration mein kitne ATP bane, kitne kharch hue aur kitne bache, iska hisaab"
+      },
+      {
+       "term": "net gain",
+       "meaning": "bane hue ATP mein se kharch hue ATP ghata kar jo bachte hain"
+      }
+     ],
+     "outside_book": "The running picture (a big note changed into coins at a fair, slips cashed at one big window) is Claude's. ATP as the cell's energy currency is the chapter's own word from 12.1, recalled. The commerce balance sheet is named only to say this is not it (S-17).",
+     "prepares": [],
+     "answer": "Glucose = bada note; ATP = chhote sikke (energy currency); NADH aur FADH₂ = parchiyan; ETS aur ATP synthase = badi khidki jahan parchiyan sikkon mein badalti hain; respiratory balance sheet = ek note ke sikkon ka hisaab; net gain = mile hue minus diye hue.",
+     "watch_out": "Parchi ki keemat (3 aur 2 ATP) ek maana hua number hai, naap mein lagbhag 2.5 aur 1.5; ATP sikkon ki tarah jama karke nahi rakha jaata, turant kharch hota hai.",
+     "uses": [
+      "f1",
+      "f2",
+      "f3",
+      "f5"
+     ],
+     "roles": [
+      "known",
+      "term",
+      "picture",
+      "picture",
+      "picture",
+      "plain",
+      "ask",
+      "answer",
+      "term",
+      "plain",
+      "term"
+     ]
+    },
+    {
+     "id": "12.5-k3",
+     "kind": "example",
+     "teaches": [],
+     "recalls": [],
+     "says": [
+      "Chalo, ab ek glucose ka poora chhutta kadam-kadam par ginte hain. Har khidki par do cheezein ginenge: seedhe mile sikke, aur mili hui parchiyan.",
+      "Pehli khidki glycolysis hai, jo cell ke cytoplasm mein chalti hai. Jaisa humne dekha tha, wahan shuru mein do kadmon par ek-ek ATP lagta hai.",
+      "Phir glucose teen-teen carbon ke do tukdon mein bant jaata hai. Har tukda aage do ATP deta hai, toh kul 4 ATP bante hain.",
+      "Toh glycolysis ka net gain hai 4 minus 2, yaani 2 ATP. Saath mein 2 NADH ki parchiyan bhi milti hain.",
+      "Doosri khidki mitochondria ke andar hai. Wahan har pyruvic acid acetyl CoA banta hai aur ek NADH deta hai; do pyruvic acid, toh 2 NADH.",
+      "Phir citric acid cycle, jise TCA cycle ya Krebs cycle bhi kehte hain, ke har chakkar mein 3 NADH, 1 FADH₂ aur 1 ATP milte hain.",
+      "Ek glucose se do pyruvic acid bante hain, isliye chakkar bhi do lagte hain: 6 NADH, 2 FADH₂ aur 2 ATP.",
+      "Ab saari parchiyan gin lo. NADH: glycolysis ke 2, pyruvic acid wale 2, aur TCA cycle ke 6, yaani kul 10. FADH₂ kul 2 hain.",
+      "Ab teesri, badi khidki par parchiyan badalte hain. Ek NADH ke 3 ATP, toh 10 NADH ke 30 ATP.",
+      "Ek FADH₂ ke 2 ATP, toh 2 FADH₂ ke 4 ATP.",
+      "Aur seedhe mile sikke: glycolysis ke net 2, aur TCA cycle ke 2, yaani 4 ATP.",
+      "Ab sab jodo: 30 jama 4 jama 4, yaani 38 ATP. Ek glucose ke poore aerobic respiration ka yahi hisaab hai.",
+      "Dekho, 38 mein se 34 ATP badi khidki par parchiyan badal kar bane, aur seedhe sirf 4. Isliye O₂ wale is aakhri kadam ke bina zyadatar ATP bante hi nahi."
+     ],
+     "screen": "Hisaab ka panna kadam-kadam bharta hua: glycolysis (cytoplasm): −2 ATP, +4 ATP, net 2 ATP, 2 NADH; pyruvic acid → acetyl CoA (mitochondria): 2 NADH; citric acid (TCA) cycle ke do chakkar: 6 NADH, 2 FADH₂, 2 ATP; parchiyon ka jod: 10 NADH, 2 FADH₂; badi khidki: 10 × 3 = 30, 2 × 2 = 4; seedhe 2 + 2 = 4; kul 30 + 4 + 4 = 38 ATP; 34 badi khidki se, 4 seedhe.",
+     "terms": [],
+     "outside_book": "The stage-wise count is built from the chapter's own numbers in 12.2-12.4 (glycolysis: 2 ATP used, 4 made, 2 NADH; 2 NADH from pyruvic acid to acetyl CoA; 6 NADH, 2 FADH₂ and 2 ATP from two turns of the citric acid cycle; 3 and 2 ATP per NADH and FADH₂); BIE's recomputed hisaab confirms 38. Acetyl CoA and O₂ are kept although BIE's term index opens them later: 12.4 taught both.",
+     "prepares": [],
+     "answer": "10 NADH × 3 = 30; 2 FADH₂ × 2 = 4; seedhe 2 (glycolysis ka net) + 2 (TCA cycle) = 4; kul 38 ATP.",
+     "watch_out": "Glycolysis ke 4 nahi, net 2 gine jaate hain; TCA cycle ek glucose par do baar ghoomta hai.",
+     "uses": [
+      "f31",
+      "f32",
+      "f5"
+     ],
+     "roles": [
+      "link",
+      "known",
+      "known",
+      "fact",
+      "known",
+      "known",
+      "fact",
+      "plain",
+      "plain",
+      "plain",
+      "plain",
+      "fact",
+      "why"
+     ]
+    },
+    {
+     "id": "12.5-k4",
+     "kind": "explain",
+     "teaches": [
+      "p009-i16",
+      "p009-i17"
+     ],
+     "recalls": [],
+     "says": [
+      "Ab ek baat par gaur karo. 38 ka hisaab bahut saaf dikhta hai, par yeh ginti humne kaagaz par, ek akele glucose ko pakad kar ki thi.",
+      "Toh is ginti mein humne chupke se kya-kya maan liya tha?",
+      "Is ginti mein humne chupke se kuch baatein maan li thi. Har glucose ke ATP ka net gain gina ja sakta hai, par asal mein yeh sirf ek theoretical hisaab hi reh jaata hai.",
+      "Theoretical yaani kaagaz par, kuch baatein maan kar lagaya gaya hisaab, jo cell mein naap kar nahi nikala gaya.",
+      "Jo baatein bina jaanche sach maan li jaati hain, unhe assumptions kehte hain. Yeh hisaab sirf chaar assumptions par hi lag sakta hai.",
+      "Inhe ek-ek karke kholte hain, aur har ek ko apni ginti ki kisi line se milate hain.",
+      "Pehli assumption: raasta ek line mein, kayde se chalta hai. Pehle glycolysis, phir TCA cycle, yaani citric acid cycle, phir ETS, yaani electron transport system, ek ke baad ek.",
+      "Ek ke baad ek, kram se chalne ko sequential kehte hain, aur kayde se, bina gadbad chalne ko orderly.",
+      "Jis molecule par koi enzyme kaam karta hai, use substrate kehte hain. Is raaste mein har kadam ka bana molecule hi agle kadam ka substrate banta hai.",
+      "Mele mein socho: note pehli khidki se doosri, phir teesri par jaata hai, aur pichhli khidki se bacha hua hi agli khidki tak pahunchta hai.",
+      "Yeh maanna isliye zaroori hai, kyunki tabhi hum ek glucose ko shuru se aakhir tak pakad kar gin paate hain."
+     ],
+     "screen": "38 ke panne par 'theoretical' ki mohar; chaar khaali khaane, upar likha: assumptions; pehla khaana bharta hai: glycolysis → TCA cycle → ETS ek line mein, har kadam ka bana molecule agle kadam ka substrate (teer); mele mein note khidki-dar-khidki ek line mein.",
+     "terms": [
+      {
+       "term": "theoretical",
+       "meaning": "kaagaz par, kuch baatein maan kar lagaya gaya hisaab, naap kar nahi"
+      },
+      {
+       "term": "assumptions",
+       "meaning": "bina jaanche sach maan li gayi baatein"
+      },
+      {
+       "term": "sequential",
+       "meaning": "ek ke baad ek, kram se"
+      },
+      {
+       "term": "orderly",
+       "meaning": "kayde se, bina gadbad"
+      },
+      {
+       "term": "substrate",
+       "meaning": "woh molecule jis par enzyme kaam karta hai"
+      },
+      {
+       "term": "TCA cycle",
+       "meaning": "citric acid cycle (Krebs cycle): mitochondria ke andar acetyl CoA ko todne wala gol raasta"
+      },
+      {
+       "term": "ETS",
+       "meaning": "electron transport system: mitochondria ki andar wali membrane mein electron carriers ki kadi"
+      }
+     ],
+     "outside_book": "",
+     "prepares": [
+      "p013-i13"
+     ],
+     "answer": "",
+     "watch_out": "",
+     "uses": [
+      "f6",
+      "f7",
+      "f8",
+      "f9",
+      "f10",
+      "f11",
+      "f12",
+      "f50",
+      "f51"
+     ],
+     "roles": [
+      "plain",
+      "ask",
+      "answer",
+      "term",
+      "term",
+      "plain",
+      "fact",
+      "term",
+      "term",
+      "picture",
+      "why"
+     ]
+    },
+    {
+     "id": "12.5-k5",
+     "kind": "explain",
+     "teaches": [
+      "p009-i18"
+     ],
+     "recalls": [],
+     "says": [
+      "Doosri assumption glycolysis ki parchiyon ki hai, yaani un molecules ki jo electron aur hydrogen bhar kar ETS tak dhote hain. Yaad karo, glycolysis cytoplasm mein hota hai, mitochondria ke bahar.",
+      "Aur ETS mitochondria ki andar wali membrane mein baitha hai.",
+      "Toh glycolysis ke yeh 2 NADH andar ETS tak pahunchenge kaise?",
+      "Yeh 2 NADH andar ETS tak kaise pahunchenge, iske liye hisaab maan leta hai ki glycolysis mein bana NADH mitochondria ke andar pahunchaya jaata hai. Wahan uska oxidative phosphorylation hota hai.",
+      "Oxidative phosphorylation yaani electron ke O₂ tak jaane se jo energy nikalti hai, usse ADP mein phosphate jod kar ATP banana.",
+      "Yeh maanna isliye zaroori hai, kyunki isi ke dum par humne glycolysis ke 2 NADH ko bhi poore 3-3 ATP mein gina tha, yaani 6 ATP.",
+      "Aksar hum sochte hain ki NADH ka molecule khud membrane paar karke andar chala jaata hai. Par andar wali membrane NADH ko paar nahi hone deti; sirf uske electron doosre molecules ke zariye andar pahunchaye jaate hain.",
+      "Jaise bahar ki parchi khud badi khidki tak nahi jaati, bas uski keemat kisi aur ke haath andar pahunch jaati hai.",
+      "Kuch raaston par yeh keemat poori nahi pahunchti, aur ek NADH se kam ATP milte hain. Isliye har baar poore 3 ATP maanna bhi ek assumption hi hai.",
+      "Exam ke liye yaad rakho: doosri assumption yeh hai ki glycolysis ka NADH mitochondria mein transfer hota hai, yaani uske electron andar pahunchte hain, aur oxidative phosphorylation se ATP banate hain."
+     ],
+     "screen": "Cell: cytoplasm mein glycolysis aur uske 2 NADH; mitochondria ki andar wali membrane mein ETS; doosra khaana bharta hai: glycolysis ka NADH andar, oxidative phosphorylation, 2 × 3 = 6 ATP; NADH membrane par ruka hua, sirf uske electron ek doosre molecule ke saath andar jaate hue; mele mein bahar ki parchi ki keemat kisi aur ke haath andar pahunchti hui.",
+     "terms": [
+      {
+       "term": "NADH",
+       "meaning": "NAD⁺ ka electron aur hydrogen se bhara roop, jo electron ko ETS tak dhota hai"
+      },
+      {
+       "term": "oxidative phosphorylation",
+       "meaning": "electron ke O₂ tak jaane se nikli energy se ADP mein phosphate jod kar ATP banana"
+      }
+     ],
+     "outside_book": "The inner mitochondrial membrane does not let NADH through; its electrons go in by other molecules (shuttles), and some routes give fewer ATP (standard biochemistry; the chapter map asks for no shuttle numbers here). The book's wording, NADH transferred into the mitochondria, is kept for the exam (S-14).",
+     "prepares": [
+      "p013-i13",
+      "p013-i16"
+     ],
+     "answer": "",
+     "watch_out": "",
+     "uses": [
+      "f13",
+      "f14",
+      "f15",
+      "f16",
+      "f52"
+     ],
+     "roles": [
+      "known",
+      "known",
+      "ask",
+      "answer",
+      "term",
+      "why",
+      "galat",
+      "picture",
+      "plain",
+      "fact"
+     ]
+    },
+    {
+     "id": "12.5-k6",
+     "kind": "explain",
+     "teaches": [
+      "p009-i19",
+      "p009-i20"
+     ],
+     "recalls": [],
+     "says": [
+      "Teesri aur chauthi assumption ek jodi hain. Ek kehti hai ki raaste se kuch bahar nahi jaata, aur doosri ki bahar se kuch andar nahi aata.",
+      "Raaste ke beech bante aur aage badal jaane wale molecule, jaise PGAL, pyruvic acid aur acetyl CoA, intermediates kehlate hain. Intermediate yaani beech wala.",
+      "Yaad karo, cell ko apne liye naye molecule bhi banane hote hain, aur is banane ko biosynthesis kehte hain: bio yaani jeevan, synthesis yaani banana.",
+      "Teesri assumption: inme se koi bhi intermediate kisi doosre compound ki biosynthesis mein kaam nahi aata. Sab ke sab aage hi badhte hain.",
+      "Mele mein socho: chhutte ke beech koi paise nikaal kar samosa nahi khareedta. Poora note sirf sikkon mein badalta hai.",
+      "Yeh maanna isliye zaroori hai, kyunki beech se ek pyruvic acid bhi nikal gaya, toh uske aage ke NADH aur ATP bane hi nahi, aur 38 ki ginti ghat jaati.",
+      "Chauthi assumption: sirf glucose ka respiration ho raha hai. Raaste ke kisi beech ke padaav par koi doosra substrate nahi judta.",
+      "Glucose ki jagah tode ja sakne wale doosre molecule, jaise fat aur protein, alternative substrates kehlate hain.",
+      "Mele mein: sirf yahi ek note badla ja raha hai, beech mein koi aur apna paisa nahi milaata.",
+      "Agar beech mein fat ka koi tukda jud jaaye, toh NADH zyada banenge, aur hum keh hi nahi paayenge ki kitne ATP sirf ek glucose ke the.",
+      "Kaunse molecule raaste mein kahan judte hain aur kahan se nikalte hain, yeh aage hum dekhenge."
+     ],
+     "screen": "Raaste par intermediates ke naam: PGAL, pyruvic acid, acetyl CoA; teesra khaana: beech se koi teer bahar nahi; mele mein beech mein samosa nahi khareeda gaya; agar ek pyruvic acid bahar nikla toh aage ke NADH aur ATP ghatte hue; chautha khaana: sirf glucose andar, fat aur protein bahar khade; fat ka tukda judne par NADH badhte hue.",
+     "terms": [
+      {
+       "term": "intermediates",
+       "meaning": "raaste ke beech bante aur aage badal jaane wale molecule"
+      },
+      {
+       "term": "alternative substrates",
+       "meaning": "glucose ki jagah tode ja sakne wale doosre molecule, jaise fat aur protein"
+      }
+     ],
+     "outside_book": "Examples of intermediates (PGAL, pyruvic acid, acetyl CoA) are from 12.2-12.4; why each assumption matters to the count (a withdrawn intermediate or an added fat changes it) is the teacher's reasoning.",
+     "prepares": [
+      "p013-i13"
+     ],
+     "answer": "",
+     "watch_out": "",
+     "uses": [
+      "f17",
+      "f18",
+      "f19",
+      "f20",
+      "f21",
+      "f22",
+      "f55"
+     ],
+     "roles": [
+      "plain",
+      "term",
+      "known",
+      "fact",
+      "picture",
+      "why",
+      "fact",
+      "term",
+      "picture",
+      "why",
+      "link"
+     ]
+    },
+    {
+     "id": "12.5-k7",
+     "kind": "checkpoint",
+     "teaches": [
+      "p009-i21"
+     ],
+     "recalls": [],
+     "says": [
+      "Ab chaaron assumptions ek saath rakho: ek seedhi line, glycolysis ka NADH bhi poora gina, beech se kuch bahar nahi, aur bahar se kuch andar nahi.",
+      "Ek clue lo: ek cell mein ek waqt par ek nahi, bahut saare glucose hote hain. Aur cell mein biosynthesis bhi saath-saath chalti rehti hai.",
+      "Ruko, pehle khud socho: kya ek zinda cell mein yeh chaaron baatein sach mein hoti hongi?",
+      "Aapne socha hoga ki zinda cell mein yeh chaaron baatein nahi hoti hongi, aur yahi sahi hai. Zinda system mein yeh assumptions sach mein sahi nahi baithti.",
+      "Aksar hum sochte hain ki cell pehle ek glucose ka glycolysis poora karti hai, phir uska TCA cycle, phir ETS, aur tab agla glucose uthati hai. Par aisa nahi hai: saare raaste ek hi samay par chalte rehte hain.",
+      "Ek hi samay par saath-saath chalne ko simultaneously kehte hain.",
+      "Mele mein saari khidkiyan ek saath khuli hain, aur hazaaron note alag-alag khidkiyon par ek saath badal rahe hain.",
+      "Doosri baat: substrates zaroorat ke hisaab se raaston mein judte bhi hain, aur unse nikaale bhi jaate hain.",
+      "Jaise cell ko koi naya molecule banana ho, toh woh raaste ke beech se kachcha maal utha leti hai.",
+      "Teesri baat: ATP jab aur jahan zaroorat ho, tabhi kharch hota rehta hai; use jama karke gina nahi jaata.",
+      "Sikke haath mein aate hi jhoolon par kharch ho jaate hain; koi unhe gullak mein daal kar nahi ginta.",
+      "Chauthi baat: enzymes kitni tezi se kaam karein, yeh cell kai tareekon se ghatati-badhati hai. Enzymes ki is tezi ko enzymatic rates kehte hain.",
+      "Jaise cell mein ATP bharpoor ho, toh respiration ki raftaar dheemi pad jaati hai, aur ATP kharch hone lage toh phir tez ho jaati hai. Bilkul tanki bharne par motor band, aur khaali hone par chalu.",
+      "Isliye zinda cell mein ek glucose ke ATP ka pakka hisaab rakhna mumkin hi nahi; 38 kaagaz par bana number hai."
+     ],
+     "screen": "Chaaron khaane ek saath; clue: ek cell mein bahut saare glucose aur saath chalti biosynthesis; 'Ruko, pehle khud socho' (sawaal aur chhoti ghadi); zinda cell: glycolysis, TCA cycle aur ETS teeno ek saath chalte hue; mele mein saari khidkiyan ek saath khuli; raaston mein molecule judte aur nikalte hue teer; sikke aate hi jhoolon par kharch; ATP bharpoor ho toh raftaar dheemi, kam ho toh tez (tanki aur motor); 38 par 'kaagaz' ki mohar.",
+     "terms": [
+      {
+       "term": "simultaneously",
+       "meaning": "ek hi samay par, saath-saath"
+      },
+      {
+       "term": "enzymatic rates",
+       "meaning": "enzymes kitni tezi se kaam karte hain"
+      }
+     ],
+     "outside_book": "Respiratory control as the example of controlled enzymatic rates: plenty of ATP slows respiration and using ATP speeds it again (adenylate control, true in plant and animal cells); the tank and motor picture is Claude's.",
+     "prepares": [
+      "p013-i13"
+     ],
+     "answer": "Nahi: zinda cell mein saare raaste ek saath chalte hain, substrates judte aur nikalte rehte hain, ATP turant kharch hota hai, aur enzymes ki raftaar badalti rehti hai; isliye 38 sirf theoretical hisaab hai.",
+     "watch_out": "Galat: cell ek glucose ka poora raasta khatam karke hi agla glucose uthati hai; aur 38 har cell ka naapa hua number hai.",
+     "uses": [
+      "f23",
+      "f24",
+      "f25",
+      "f26",
+      "f27",
+      "f28",
+      "f53"
+     ],
+     "roles": [
+      "plain",
+      "known",
+      "ask",
+      "answer",
+      "galat",
+      "term",
+      "picture",
+      "fact",
+      "plain",
+      "fact",
+      "picture",
+      "fact",
+      "plain",
+      "why"
+     ]
+    },
+    {
+     "id": "12.5-k8",
+     "kind": "explain",
+     "teaches": [
+      "p009-i22"
+     ],
+     "recalls": [],
+     "says": [
+      "Toh sawaal uthta hai: jab yeh hisaab kaagaz ka hi hai, toh ise karte hi kyun hain?",
+      "Kaagaz ka hisaab hote hue bhi ise hum isliye karte hain, kyunki isse zinda system ki khoobsurti aur kaabiliyat dikhti hai: woh glucose se energy kaise nikaalta hai, aur use ATP mein kaise sambhaal kar rakhta hai.",
+      "Yaad karo, glucose ko aag mein jalaao, toh uski zyadatar energy ek jhatke mein garmi ban kar nikal jaati hai.",
+      "Cell wahi energy chhote-chhote kadmon mein nikaalti hai, aur har kadam par use ATP ya parchiyon mein pakad leti hai.",
+      "Kul energy ka kitna hissa kaam ki shakl mein pakda gaya, ise efficiency kehte hain.",
+      "38 ATP ke hisaab se glucose ki lagbhag 40 pratishat energy ATP mein pakdi jaati hai, aur baaki garmi ban jaati hai.",
+      "Isliye hum kehte hain ki ek glucose ke aerobic respiration mein net 38 ATP tak ka gain ho sakta hai. Yeh chaar assumptions wala, zyada se zyada ka hisaab hai, aur exam mein yahi jawab likhna hai.",
+      "Ab ek baareek baat. Yaad karo, har ATP ke liye 4 H⁺ F₀ se guzarte hain.",
+      "Ek NADH ke electron ETS mein lagbhag 10 H⁺ ko membrane ke paar dhakelte hain. 10 ko 4 se baanto, toh 2.5 aata hai, poore 3 nahi.",
+      "Waise hi ek FADH₂ ke electron lagbhag 6 H⁺ dhakelte hain, jinse lagbhag 1.5 ATP bante hain.",
+      "Isliye naye naapon ke hisaab se, jaisa 2005 tak tay hua, yahi ginti lagbhag 30 se 32 ATP aati hai.",
+      "Exam ke liye 3, 2 aur 38 hi likhna; yeh poore numbers wala classic hisaab hai."
+     ],
+     "screen": "Aag mein jalta glucose: ek jhatke mein garmi; cell mein seedhiyon jaise kadam, har kadam par energy ATP aur parchiyon mein; efficiency: lagbhag 40 % ATP mein, baaki garmi (38 ke hisaab se); bada likha: 1 glucose → net 38 ATP (exam); 4 H⁺ = 1 ATP; NADH: 10 H⁺ ÷ 4 = 2.5; FADH₂: 6 H⁺ ÷ 4 = 1.5; naye naap: lagbhag 30–32 ATP (2005 tak).",
+     "terms": [
+      {
+       "term": "efficiency",
+       "meaning": "kul energy ka kitna hissa kaam ki shakl mein pakda gaya"
+      }
+     ],
+     "outside_book": "Efficiency of about 40 % at 38 ATP (38 × 7.3 kcal of 686 kcal, standard values); about 10 H⁺ per NADH and 6 per FADH₂ through the ETS, so about 2.5 and 1.5 ATP at the chapter's own 4 H⁺ per ATP; about 30-32 ATP per glucose from measurements up to 2005 (Hinkle, Biochim. Biophys. Acta 1706, 2005; BIE's dated register). The book's 38, 3 and 2 stay as the exam answer (S-14).",
+     "prepares": [
+      "p013-i17"
+     ],
+     "answer": "",
+     "watch_out": "",
+     "uses": [
+      "f29",
+      "f30",
+      "f33",
+      "f34",
+      "f35",
+      "f36",
+      "f4"
+     ],
+     "roles": [
+      "ask",
+      "answer",
+      "known",
+      "plain",
+      "term",
+      "fact",
+      "fact",
+      "known",
+      "plain",
+      "plain",
+      "fact",
+      "fact"
+     ]
+    },
+    {
+     "id": "12.5-k9",
+     "kind": "explain",
+     "teaches": [
+      "p010-i2"
+     ],
+     "recalls": [],
+     "says": [
+      "Ab fermentation aur aerobic respiration ko aamne-saamne rakh kar dekhte hain. Dono ek hi glucose se, ek hi glycolysis se shuru hote hain.",
+      "Jaisa humne dekha tha, fermentation O₂ ke bina hota hai. Yeast mein pyruvic acid se ethanol aur CO₂ bante hain, aur kuch bacteria mein lactic acid.",
+      "Pehla farq: fermentation glucose ko sirf aadha-adhoora todta hai. Ise partial breakdown kehte hain.",
+      "Aerobic respiration mein glucose poori tarah toot kar CO₂ aur H₂O ban jaata hai. Ise kehte hain glucose ka completely degraded ho jaana.",
+      "Dekho, yeast ke fermentation mein bhi CO₂ nikalti hai. Par CO₂ nikalna poore tootne ka saboot nahi hai; glucose ki bahut si energy abhi bhi ethanol mein bandhi hai.",
+      "Isiliye ethanol khud jal kar energy deta hai, aur use gaadiyon ke petrol mein bhi milaya jaata hai.",
+      "Mele ki bhasha mein: fermentation note ka bas thoda sa chhutta karata hai. Note ka bada hissa ethanol ya lactic acid mein bandha reh jaata hai."
+     ],
+     "screen": "Do raaste aamne-saamne, ek hi glucose aur glycolysis se: fermentation (O₂ nahi; yeast: ethanol + CO₂; kuch bacteria: lactic acid) aur aerobic respiration (CO₂ + H₂O); tulna ki table ki pehli line: partial breakdown | completely degraded; yeast se CO₂ ke bulbule, par ethanol mein bachi energy; ethanol mila petrol; mele mein note ka bada hissa ethanol mein bandha.",
+     "terms": [
+      {
+       "term": "partial breakdown",
+       "meaning": "glucose ka aadha-adhoora tootna"
+      },
+      {
+       "term": "completely degraded",
+       "meaning": "glucose ka poori tarah CO₂ aur H₂O mein toot jaana"
+      }
+     ],
+     "outside_book": "CO₂ from yeast's fermentation is not proof of complete breakdown (the chapter map's trap); ethanol as a fuel blended into petrol is an everyday fact.",
+     "prepares": [
+      "p013-i6",
+      "p013-i12"
+     ],
+     "answer": "",
+     "watch_out": "",
+     "uses": [
+      "f37",
+      "f38",
+      "f39",
+      "f40",
+      "f41",
+      "f42",
+      "f54"
+     ],
+     "roles": [
+      "link",
+      "known",
+      "fact",
+      "fact",
+      "why",
+      "plain",
+      "picture"
+     ]
+    },
+    {
+     "id": "12.5-k10",
+     "kind": "explain",
+     "teaches": [
+      "p010-i3"
+     ],
+     "recalls": [],
+     "says": [
+      "Doosra farq ATP ka hai. Fermentation mein har glucose ke pyruvic acid tak tootne par net gain sirf 2 ATP hota hai.",
+      "Yeh 2 wahi hain jo glycolysis ne diye the: 4 bane, 2 lage. Pyruvic acid se ethanol ya lactic acid banne mein ek bhi ATP nahi banta.",
+      "Par glycolysis mein 2 NADH ki parchiyan bhi toh bani thi, aur hamare hisaab mein unse 6 ATP aaye the.",
+      "Yaad karo, ETS ki kadi mein electron aakhir mein O₂ ko diye jaate hain.",
+      "Ruko, pehle khud socho: fermentation mein NADH ki parchi sikkon mein kyun nahi badalti?",
+      "Aapne socha hoga ki fermentation mein NADH ki parchi isliye nahi badalti, kyunki wahan O₂ hi nahi hai. O₂ na ho, toh ETS ki kadi aage nahi badhti, aur badi khidki band rehti hai.",
+      "Phir bhi glycolysis ko chalte rehne ke liye NAD⁺ wapas chahiye. Isliye NADH apna hydrogen pyruvic acid ya usse bane molecule ko de deta hai, aur khud NAD⁺ ban jaata hai.",
+      "Yaani parchi bina sikke liye khaali kar di gayi, sirf isliye ki pehli khidki chalti rahe.",
+      "Aerobic haalat mein yahi parchiyan badi khidki par badalti hain, isliye wahan kahin zyada ATP bante hain.",
+      "Hamare hisaab mein toh 38 tak, yaani fermentation ke 2 ke mukable unnees guna."
+     ],
+     "screen": "Tulna ki table ki doosri line: fermentation net 2 ATP (4 − 2), pyruvic acid se aage koi ATP nahi; 2 NADH ki parchiyan; ETS ke aakhir mein O₂; 'Ruko, pehle khud socho' (sawaal aur chhoti ghadi); O₂ nahi toh badi khidki band; NADH hydrogen de kar NAD⁺, glycolysis chalta rahe; aerobic: parchiyan badal kar kahin zyada ATP; 2 aur 38 ke dher aamne-saamne.",
+     "terms": [],
+     "outside_book": "Why fermentation's NADH gives no ATP (no O₂ at the end of the ETS; NADH gives its hydrogen to pyruvic acid or the molecule made from it) is from 12.3's own lines; 'unnees guna' is 38 ÷ 2 from the theoretical count.",
+     "prepares": [
+      "p013-i6",
+      "p013-i12"
+     ],
+     "answer": "O₂ na hone se ETS ruk jaata hai; NADH apna hydrogen pyruvic acid ya usse bane molecule ko deta hai aur NAD⁺ wapas milta hai; isliye fermentation mein sirf glycolysis ke net 2 ATP bachte hain.",
+     "watch_out": "Galat: fermentation mein NADH se bhi ATP banta hai.",
+     "uses": [
+      "f43",
+      "f44",
+      "f45",
+      "f31"
+     ],
+     "roles": [
+      "fact",
+      "why",
+      "plain",
+      "known",
+      "ask",
+      "answer",
+      "plain",
+      "picture",
+      "fact",
+      "plain"
+     ]
+    },
+    {
+     "id": "12.5-k11",
+     "kind": "explain",
+     "teaches": [
+      "p010-i4"
+     ],
+     "recalls": [],
+     "says": [
+      "Teesra farq is baat ka hai ki NADH apne electron aur hydrogen de kar kis tezi se wapas NAD⁺ banta hai.",
+      "NADH ke is electron dene ko hi uska oxidation kehte hain. Dhyan do, yahan oxidation ka matlab oxygen judna nahi, electron dena hai.",
+      "Fermentation mein NADH se NAD⁺ kaafi dheere banta hai. Aerobic respiration mein yahi reaction bahut zordaar hota hai, jise vigorous kehte hain.",
+      "Aerobic mein NADH ke electron ETS ki poori kadi utar kar O₂ tak jaate hain. Is kadi mein O₂ electron ko sabse zor se kheenchta hai, isliye yeh utaar ek oonchi, khadi dhalaan jaisa hai, jisme bahut energy nikalti hai.",
+      "Fermentation mein electron bas pyruvic acid ya usse bane molecule tak jaate hain. Yeh chhoti si dhalaan hai, aur isse ek bhi ATP nahi banta.",
+      "Exam ke liye yaad rakho: fermentation mein NADH ka oxidation dheema hota hai, aur aerobic respiration mein bahut vigorous."
+     ],
+     "screen": "Tulna ki table ki teesri line: NADH → NAD⁺ (electron aur hydrogen dena = oxidation, oxygen judna nahi); fermentation: dheema; aerobic: vigorous; do dhalaan: NADH se O₂ tak oonchi khadi dhalaan (bahut energy, ATP), NADH se pyruvic acid tak chhoti dhalaan (koi ATP nahi).",
+     "terms": [
+      {
+       "term": "vigorous",
+       "meaning": "zordaar"
+      },
+      {
+       "term": "oxidation",
+       "meaning": "yahan NADH ka electron aur hydrogen dena, oxygen judna nahi"
+      }
+     ],
+     "outside_book": "Oxidation as giving electrons, not adding oxygen (S-17). O₂ is the strongest electron acceptor of the chain, and the drop from NADH to O₂ is far larger than to pyruvic acid (standard redox potentials, about 1.1 V against about 0.1-0.2 V); no rate law is claimed for the book's 'slowly'.",
+     "prepares": [
+      "p013-i6"
+     ],
+     "answer": "",
+     "watch_out": "",
+     "uses": [
+      "f46",
+      "f47",
+      "f48",
+      "f49"
+     ],
+     "roles": [
+      "plain",
+      "term",
+      "fact",
+      "why",
+      "plain",
+      "fact"
+     ]
+    },
+    {
+     "id": "12.5-k12",
+     "kind": "retell",
+     "teaches": [],
+     "recalls": [],
+     "says": [
+      "Ab teeno farq ek saath: fermentation mein glucose aadha toot-ta hai, net 2 ATP milte hain, aur NADH dheere NAD⁺ banta hai.",
+      "Aerobic respiration mein glucose poora toot kar CO₂ aur H₂O banta hai, kahin zyada ATP bante hain, aur NADH ka oxidation zordaar hota hai.",
+      "Ab shuruaat ka sawaal phir se: ek glucose se kul kitne ATP bante hain, aur kya zinda cell ko sach mein utne hi milte hain?",
+      "Ek glucose se kul ATP, hamare hisaab ke hisaab se, net 38 bante hain: 30 NADH se, 4 FADH₂ se, aur 4 seedhe.",
+      "Par zinda cell ko sach mein utne hi milte hain, yeh nahi kaha ja sakta. 38 chaar assumptions par tika hisaab hai, aur naye naap ise lagbhag 30 se 32 batate hain.",
+      "Ab ek baat khatakti hai. Raaste ke beech se molecule nikal kar doosri cheezein banti hain, aur fat jaise doosre substrate beech mein judte hain.",
+      "Toh kya respiration sirf glucose todne ka raasta hai, ya kuch aur bhi? Yeh aage hum dekhenge."
+     ],
+     "screen": "Tulna ki poori table (teen line: tootna, ATP, NADH ka oxidation); shuruaat ka sawaal phir screen par; jawab: 30 + 4 + 4 = 38 (hisaab), naye naap lagbhag 30–32, upar chaar assumptions ki mohar; raaste se molecule nikalte aur fat judte hue teer; sawaal khula: respiration sirf todna, ya kuch aur bhi?",
+     "terms": [],
+     "outside_book": "",
+     "prepares": [
+      "p013-i6"
+     ],
+     "answer": "",
+     "watch_out": "",
+     "uses": [
+      "f43",
+      "f44",
+      "f46",
+      "f30",
+      "f32",
+      "f36",
+      "f24"
+     ],
+     "roles": [
+      "plain",
+      "plain",
+      "ask",
+      "answer",
+      "answer",
+      "link",
+      "link"
+     ]
+    }
+   ],
+   "bridge": "Respiration ke raaste se molecule nikalte bhi hain aur usme doosre substrate judte bhi hain; toh kya respiration sirf todne ka raasta hai, yeh aage hum dekhenge."
+  }
+ ]
+}
