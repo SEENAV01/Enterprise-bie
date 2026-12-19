@@ -56,6 +56,19 @@ chapter end to end, for the real baseline. Books and courses work only where a s
   whole memory. The slim copy stays out of production; it was not cheaper either (m2 32.1 M against w1a2's 30.5 M).
   Next: the new-session writer's heading (job n2; n1 had still forked the taught chat, fixed in PR #507) blind beside
   w1a2.
+- **Blind test 3 (19 December): the writer from a new session (job n2, PR #507; n1 had still forked the taught chat).**
+  The skill, the gold standard, the benchmarks and yaadein, no taught memory, heading 11.7.1 from fx13 on an isolated
+  copy: 55 model calls, 8.8 M input tokens against w1a2's 30.5 M (−71 %), 21.3 minutes, 0 problems; its context starts
+  at 36 thousand tokens (the taught chat's at 372 thousand) and grows to 305 thousand as it reads. Shown blind against
+  w1a2 (Y was n2: the night fair's Ferris wheel and the glowing red cap; X was w1a2). ChatGPT and Gemini, asked by
+  Navin, both chose Y; Navin (16:01) left the choice to Claude ("jo sach mein behtar hai use chuno"); **Claude's
+  choice, not blind (Claude knew the sides and gains from the cheaper writer winning): Y, clearly but not by much.** Y
+  keeps the puzzle first and one running misaal, and adds a true experiment built on what the child saw in 11.7 (light
+  off: PGA rises, the acceptor falls, because only fixing needs no ATP or NADPH), atoms counted as in water's
+  splitting, and a misaal whose darkness is the X-ray film (only the red cap shows). Y's gaps, for a line job: the
+  acceptor against its enzyme (X has it); line 58 gives a reason for the scientists' two-carbon guess as if it were
+  history (the 4 December rule); the open chain for C=O; why "Ru". One heading is one sample: the production writer
+  stays as it is (S-18) until more headings are tested blind and Navin says yes.
 - **The goal measured (19 December):** a heading costs about 23 M for its script (9-32 M over 5 runs), about 2 M for
   its chhaya, about 10 M per film part and about 25 M for its game; the book (about 265 heading parts) about 6-7 weeks of
   Max 5x, about 4.5 with every cut found so far. **Navin's card: "3: design badlaav ka research"**: a writer from a new

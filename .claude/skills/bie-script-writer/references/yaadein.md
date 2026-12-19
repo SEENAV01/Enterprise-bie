@@ -313,3 +313,17 @@ session. When it grows past about 300 lines, fold old entries into the skill or 
   fix in this same heading; X's "unhone sirf ek chhoti maala dekhi" was that kind of line). Worth keeping when it is
   true: an experiment that shows how the scientists found it (here Calvin's team stopping CO₂: RuBP piled up, PGA fell),
   and a worked count (two CO₂, two RuBP, four PGA).
+
+## 2026-12-19 · Heading 11.7.1, blind test 3: a writer from a new session against today's writer
+
+- A new session with this skill, the gold standard, the benchmarks and these yaadein (no taught chat) wrote 11.7.1 in 55
+  calls; shown blind against today's writer's draft. ChatGPT and Gemini chose it; Navin left the choice to Claude
+  ("jo sach mein behtar hai use chuno"), who chose it too (not blind).
+- What made it better: the puzzle first and one running misaal kept, plus a true experiment built on what the child
+  already saw (11.7's light-off experiment: PGA rises, the acceptor falls, because fixing alone needs no ATP or NADPH);
+  atoms counted the way water's splitting was balanced; a misaal whose own limit is the science's (in the dark only
+  the glowing red cap shows, as only ¹⁴C shows on the X-ray film, so the unmarked trolley passes uncounted).
+- What it missed, keep for next time: say the acceptor is not the enzyme that joins CO₂ to it; a reason for the
+  scientists' guess is told as a lesson ("aisa lagna aasaan hai, kyunki ..."), never as their history; "C=O" is said
+  on the open chain; give a reason only when it is the true one (why "Ru": to tell ribulose from ribose).
+
