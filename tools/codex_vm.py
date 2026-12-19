@@ -141,7 +141,7 @@ def validate(job: dict) -> dict:
     allowed = {"job", "id", "section", "source", "chapter_map", "from_run", "resume_from", "library", "pages", "videos", "course",
                "maker", "reviewer", "reviewer_model", "models", "routes", "max_inr", "workers", "max_rounds", "language",
                "with_visual", "with_canvas", "with_show", "render", "fake", "note", "prompts", "request", "max_images", "stage",
-               "pyqs", "reference", "max_lines", "look", "fresh", "url", "sha256", "tokens", "verdict", "verdicts", "fixes", "keep",
+               "pyqs", "reference", "max_lines", "look", "fresh", "lean", "url", "sha256", "tokens", "verdict", "verdicts", "fixes", "keep",
                "keep_from",
                "per_window", "plan", "voice_from", "review", "film_from", "redo", "mp4", "tall", "writer_model", "effort",
                "chhaya",
@@ -288,6 +288,11 @@ def validate(job: dict) -> dict:
                     or not 20 <= len(item["finding"].strip()) <= 6000 or not isinstance(lines, list)
                     or not 1 <= len(lines) <= 120 or not all(isinstance(x, str) and 0 < len(x.strip()) <= 600 for x in lines)):
                 raise JobError(f"fixes: {key}: the finding (20 to 6000 characters) and 1 to 120 exact lines")
+    # lean: the new-session writer's few-turns way (Navin, 20 December 2026: "innovation laao aur kharcha aur bhi kam karo"),
+    # tried beside the plain new-session writer and judged blind; the material and the skill are the same
+    if "lean" in out and (out["lean"] is not True or out["maker"] != "claude" or out.get("stage") != "script"
+                          or out.get("fresh") is not True or any(k in out for k in ("verdict", "verdicts", "fixes", "layout"))):
+        raise JobError("lean: true, only for a studio script job with maker claude and fresh true, writing headings")
     # chapter: the chapter's headings by the taught chat; keep: the headings Navin chose (from keep_from where that run
     # holds them), never rewritten; per_window: headings in one of the plan's five-hour windows
     if out["section"] == "studio" and out.get("stage") == "chapter":
@@ -379,6 +384,8 @@ def argv(job: dict, out: Path, python: str = sys.executable) -> list:
                 cmd += ["--" + name.replace("_", "-"), str(job[name])]
         if job.get("fresh"):
             cmd.append("--fresh")
+        if job.get("lean") is True and job.get("stage") == "script":   # 20 December 2026: the few-turns way
+            cmd.append("--lean")
         if job.get("slim") is True and job.get("stage") == "copy":          # a slim copy for a test (19 December 2026)
             cmd.append("--slim")
         if job.get("memory") in ("whole", "slim") and job.get("stage") == "script":

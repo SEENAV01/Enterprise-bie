@@ -199,6 +199,26 @@ PER_HEADING = """How the material is laid out for this job. It is the same mater
 <name> is the heading's number (11.7.1), "opening" for the chapter's opening and "recap" for the summary's recap.
 """
 
+# The lean way of the new-session writer (Navin, 20 December 2026: "innovation laao aur kharcha aur bhi kam karo ... bina
+# quality se samjhota kiye"; the goal: a chapter's script in about an hour on 1-2 % of the week's limit). Every turn
+# re-reads the whole context, so turns are the cost. On Chapter 12 (r3b, r4b, r5b) the new-session writer spent about 60
+# turns a heading: 13-25 searches of chapter_map.json and naksha.json for its own heading, 2-4 reads of BIE's script code
+# to learn the form, and up to 50 one-line edits after its self-check. The material and the skill stay as they are; only
+# the way of working changes, tried beside the plain new-session writer on the same headings and judged blind.
+LEAN = """How to work in few turns. Every turn of yours re-reads everything said so far, so the number of turns is what this
+job costs (Navin, 20 December 2026: a whole chapter's script in about an hour on 1-2 % of the week's limit, with teaching
+as good as today's or better). The teaching stays exactly as the skill asks; only the way of working changes:
+- Read the skill's files together, several in one turn.
+- The book's words for your heading, with every item's id, its terms (the ones the chapter opens there are starred), the
+  why steps, what must come first, what it leads to and a figure's labels, are in {cards}: BIE's chapter file, the same
+  material as {work}/chapter_map.json. Read it once instead of searching chapter_map.json, and search chapter_map.json or
+  {work}/naksha.json only for what it does not show.
+- The script's JSON form is {work}/FORMAT.json, and the gold standard's parts show it filled in: there is no need to read
+  BIE's code to learn it; the self-check names anything out of form.
+- Write the heading whole, in one write of {work}/script.json. Run the self-check, then fix all its findings together in
+  one write of {work}/script.json, not one small edit per line, and run it again; repeat only while findings are left.
+"""
+
 
 def file_name(number: str) -> str:
     """A heading's file name in the per-heading layout: its number, "opening" for the chapter's opening."""
@@ -758,6 +778,18 @@ def script(args, *, run=subprocess.run, binary: str = "") -> dict:
             lay_out(work, chapter, so_far)
             job += "\n" + PER_HEADING.format(work=work)
         summary["layout"] = layout
+        if getattr(args, "lean", False):
+            if not getattr(args, "fresh", False):
+                raise SystemExit("lean: only with fresh (a test of the new-session writer's way of working)")
+            if verdict or verdicts or layout != "file":
+                raise SystemExit("lean: only for writing headings in the file layout")
+            names = lay_out(work, chapter, so_far)
+            cards = [f"{work}/{names[file_name(n)]}" for n in wanted if file_name(n) in names]
+            if not cards:
+                raise SystemExit("lean: the chapter file has no card for " + ", ".join(map(name_of, wanted)))
+            (work / "FORMAT.json").write_text(json.dumps(studio_script.SCHEMA, ensure_ascii=False, indent=1), encoding="utf-8")
+            job += "\n" + LEAN.format(work=work, cards=", ".join(cards))
+            summary["lean"] = True
         task = (TAUGHT if base else "") + TASK.format(course=args.course or "", language=args.language or "Hinglish",
                                                       job=job, work=work, python=sys.executable)
         model = model_of(env)
@@ -1426,6 +1458,7 @@ def main(argv=None) -> int:
     parser.add_argument("--verdict", default="")              # stage script: Navin's verdict on one heading of from_run
     parser.add_argument("--verdicts", default="")             # stage script: his verdicts on several headings (JSON, S-12)
     parser.add_argument("--fixes", default="")                # stage script: an independent science check's findings (JSON)
+    parser.add_argument("--lean", action="store_true")        # stage script with --fresh: the few-turns way (20 December 2026)
     parser.add_argument("--layout", default="file", choices=list(LAYOUTS))   # stage script: the material per heading
     parser.add_argument("--keep", default="")                 # stage chapter: the headings Navin chose, never rewritten
     parser.add_argument("--keep-from", default="")            # stage chapter: the run that holds them, when from_run does not

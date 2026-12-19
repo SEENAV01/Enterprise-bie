@@ -724,6 +724,29 @@ class VmClaude(WriterBase):
             with self.assertRaises(codex_vm.JobError):
                 codex_vm.validate(bad)
 
+    def test_the_lean_way_gives_the_heading_card_and_the_form_and_asks_for_few_turns(self):
+        # Navin, 20 December 2026: "innovation laao aur kharcha aur bhi kam karo ... bina quality se samjhota kiye"
+        summary = self.vm_claude.script(self.args(fresh=True, lean=True), binary=str(self.fake))
+        self.assertIn(summary["status"], ("ok", "needs_fix"), summary.get("error"))
+        self.assertTrue(summary["lean"])
+        task = self.call()["args"][self.call()["args"].index("-p") + 1]
+        self.assertIn("How to work in few turns", task)
+        self.assertIn("/book/11.6.md", task)
+        self.assertIn("FORMAT.json", task)
+        (Path(self.env["CLAUDE_CONFIG_DIR"]) / "BASE_SESSION").write_text("session-taught\n")
+        self.assertEqual(self.vm_claude.script(self.args(lean=True), binary=str(self.fake))["error"],
+                         "lean: only with fresh (a test of the new-session writer's way of working)")
+        plain = self.vm_claude.script(self.args(fresh=True), binary=str(self.fake))
+        self.assertNotIn("lean", plain)
+        import codex_vm
+        job = {"job": codex_vm.JOB_SCHEMA, "id": "u1c-lean-test", "section": "studio", "stage": "script", "maker": "claude",
+               "from_run": "https://x/run", "chapter_map": "https://x/map", "videos": "h11-6", "fresh": True, "lean": True}
+        self.assertIn("--lean", codex_vm.argv(codex_vm.validate(job), Path("/tmp/o")))
+        for bad in (dict(job, fresh=False), dict(job, lean="yes"), dict(job, layout="per_heading"),
+                    dict(job, verdict="Navin: ek verdict yahan likha hai."), dict(job, maker="codex")):
+            with self.assertRaises(codex_vm.JobError):
+                codex_vm.validate(bad)
+
     def test_a_job_may_carry_science_fixes(self):
         import codex_vm
         job = {"job": codex_vm.JOB_SCHEMA, "id": "v1a-fixes-test", "section": "studio", "stage": "script",
