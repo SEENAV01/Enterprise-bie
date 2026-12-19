@@ -692,6 +692,11 @@ def script(args, *, run=subprocess.run, binary: str = "") -> dict:
         if memory not in MEMORIES:
             raise SystemExit("memory: one of " + ", ".join(MEMORIES))
         base = base_session(env) if memory == "whole" else slim_session(env)
+        if getattr(args, "fresh", False):
+            if memory == "slim":
+                raise SystemExit("fresh: a new session, not with memory slim")
+            base = ""                        # a new session from the skill alone, even where the taught chat is (job n1,
+                                             # 19 December 2026: "fresh" had still forked the copy in use)
         if memory == "slim" and not base:
             raise SystemExit("memory slim: no slim copy on this machine yet (a studio copy job with \"slim\": true)")
         if not base and not getattr(args, "fresh", False):
