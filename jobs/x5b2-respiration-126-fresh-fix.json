@@ -1,0 +1,23 @@
+{
+ "job": "bie.vm-job/1",
+ "section": "studio",
+ "stage": "script",
+ "maker": "claude",
+ "from_run": "https://raw.githubusercontent.com/SEENAV01/Enterprise-bie/blindtest-results/runs/vm-u5b-respiration-126-fresh-brain-studio",
+ "chapter_map": "https://raw.githubusercontent.com/SEENAV01/Enterprise-bie/blindtest-results/runs/vm-r2-respiration-naksha-brain-studio",
+ "course": "NEET + Class 11 Biology (NCERT), Chapter 12: Respiration in Plants",
+ "language": "Hinglish",
+ "max_inr": 1,
+ "videos": "h12-6",
+ "fresh": true,
+ "id": "x5b2-respiration-126-fresh-fix",
+ "fixes": {
+  "h12-6": {
+   "finding": "Line 142 ne khud bataya ki DHAP aur PGAL ke beech aamne-saamne do teer hain, kyunki dono ek-doosre mein badalte rehte hain; isliye 'is figure ke saare teer todne ki disha mein hain' galat hai aur apni hi line se takraata hai. Kaho ki lagbhag saare teer todne ki disha mein hain (DHAP aur PGAL ki do-tarfa jodi ko chhodkar); line ka doosra hissa (banane ke liye inhi padaavon se molecule nikaale jaate hain) sahi hai.",
+   "lines": [
+    "Aur dekho, is figure ke saare teer todne ki disha mein hain. Banane ke liye molecule inhi padaavon se bahar nikaale jaate hain, jaise acetyl CoA se fatty acids."
+   ]
+  }
+ },
+ "note": "Navin, 20 December 2026: 'Independent science verification for every heading', the total counted 'including science verification and repairs'. Claude's science check of u5b-respiration-126-fresh (12.6) found the lines below; the writer fixes them under the S-12 line guard (PR #519, fixes). Claude plan, Rs 0. Re-run: x5b finished ok after 41.4 minutes but its run folder could not be pushed to blindtest-results ('not published; kept on the machine'), so the repair is made again to be read."
+}
