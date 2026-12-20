@@ -382,3 +382,15 @@ session. When it grows past about 300 lines, fold old entries into the skill or 
   new (Navin: shorter only where truly needless). The self-check lists such lines ("lines to look at again"; never a
   retell, an overview, a "yaad karo" pointer or an answer's opening); change one only where it is truly overstated or
   needless.
+
+## 2026-12-21 · 12.2 and 12.4 by both writers, each with its teacher brief
+
+- Lean way: 4.2 M (12.2) and 2.7 M (12.4) on the first write, BIE's check clean after its own false flags were fixed,
+  no science finding from Claude; the new writer 13.2 M and 10.7 M, one line repaired in 12.2 ("glycolysis is breaking
+  glucose without oxygen" made "it runs without oxygen too"). Blind reviews pending.
+- The check's false flags, now fixed in BIE: a figure's marks joined in one fact ("6C / 3C / 2 ×") are said one by one;
+  a name the page glued to its number ("Fructose1" from "Fructose1,6-bisphosphate") is said as "fructose 1,6-bisphosphate",
+  never as "Fructose1"; a count the map marked as a term ("two molecules of NADH") is not a term, "do NADH" is right.
+- Both writers kept the S-14 forms of 12.2 the way the brief asked: the exam's "hexokinase phosphorylates glucose and
+  fructose" with "fructose se seedhe fructose-6-phosphate"; the figure's "triose phosphate (3-phosphoglyceric acid)"
+  said as an acid; Krebs' cycle "also called aerobic respiration" said as its large part, using no O₂ directly.
