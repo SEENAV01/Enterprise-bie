@@ -1,0 +1,135 @@
+{
+ "Teen bhandaar": {
+  "names": [
+   "Carbohydrates",
+   "carbohydrates (beech)",
+   "Energy ki chingari",
+   "Fat molecule",
+   "Fats",
+   "fats (baayein)",
+   "Glucose",
+   "kuch paudhe, kuch haalaat: fats, proteins, organic acids",
+   "Organic acids",
+   "Protein zanjeer",
+   "Proteins",
+   "proteins (daayein)",
+   "raaste ki shuruaat (neeche)"
+  ],
+  "people": false,
+  "parts": [
+   "Fats"
+  ],
+  "levels": false,
+  "air": false,
+  "flow": "",
+  "dive_from": "",
+  "turn_after": "Railway line"
+ },
+ "Railway line": {
+  "names": [
+   "aakhri station par utarna",
+   "Acetyl CoA",
+   "Acetyl CoA station",
+   "Amino acid",
+   "ATP battery",
+   "aur har andar aate teer",
+   "bagal ka platform",
+   "beech ke station par chadhna",
+   "beech ke station par utar kar kaarkhane jaana",
+   "chadhna",
+   "Fat molecule",
+   "Fatty acid",
+   "Gaadi",
+   "gaadi ka darwaza",
+   "Glucose",
+   "Glucose 6-phosphate station (pehla)",
+   "Glycerol",
+   "patri",
+   "pehle station par chadhna",
+   "PGAL station",
+   "Pyruvic acid",
+   "Pyruvic acid station",
+   "sawaari",
+   "station",
+   "Station board",
+   "utar kar kaarkhane jaana",
+   "utarna"
+  ],
+  "people": false,
+  "parts": [
+   "Gaadi"
+  ],
+  "levels": false,
+  "air": false,
+  "flow": "gaadi patri par station se station chalti rahe, dibbon mein carbon ki sawaari baithi rahe",
+  "dive_from": "",
+  "turn_after": ""
+ },
+ "Figure 12.6 ka naqsha": {
+  "names": [
+   "Figure 12.6"
+  ],
+  "people": false,
+  "parts": [],
+  "levels": false,
+  "air": false,
+  "flow": "",
+  "dive_from": "",
+  "turn_after": ""
+ },
+ "Fat molecule paas se": {
+  "names": [
+   "Acetyl CoA",
+   "acetyl CoA ke tukde (neeche daayein)",
+   "aur kat-te tukdon",
+   "Carbon",
+   "CoA",
+   "DHAP",
+   "DHAP aur PGAL (neeche baayein)",
+   "Fat molecule",
+   "Fatty acid",
+   "Fatty acid ki kainchi",
+   "fatty acid ki poonchh (daayein)",
+   "fatty acids → acetyl CoA",
+   "Glycerol",
+   "glycerol ki reedh (baayein)",
+   "glycerol → PGAL",
+   "Glycolysis ki seedhi",
+   "PGAL",
+   "Phosphate",
+   "raaste ki or (neeche)",
+   "Tel"
+  ],
+  "people": false,
+  "parts": [
+   "Carbon"
+  ],
+  "levels": false,
+  "air": false,
+  "flow": "",
+  "dive_from": "Railway line",
+  "turn_after": "Railway line"
+ },
+ "Glycolysis ki seedhi": {
+  "names": [
+   "acetyl CoA",
+   "bagal se aata teer",
+   "DHAP",
+   "Fat molecule",
+   "fructose 1,6-bisphosphate",
+   "Krebs' cycle",
+   "PGAL",
+   "pyruvic acid"
+  ],
+  "people": false,
+  "parts": [
+   "Acetyl CoA",
+   "Krebs' cycle"
+  ],
+  "levels": false,
+  "air": false,
+  "flow": "",
+  "dive_from": "",
+  "turn_after": ""
+ }
+}
