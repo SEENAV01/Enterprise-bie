@@ -122,6 +122,22 @@ chapter end to end, for the real baseline. Books and courses work only where a s
   (open): job fields `fixes` (a checker's findings applied under the S-12 line guard, said to the writer as a checker's,
   not his words) and `lean` (the new writer's few-turns way: its heading's card, the JSON form, whole writes, batched
   fixes), to be tried beside the plain new writer and judged blind.
+- **The four-heading test and Navin's decision (20 December 2026).** The plan's 5-hour limit stopped seven of twelve
+  jobs; Navin cut the six to four ("Sirf 2 headings aur"): 12.3, 12.6, 12.4.1 and 12.7 by both writers, 12.4.1 also the
+  lean way; each script checked for science by Claude and repaired by its writer under the line guard. Tokens with
+  repairs: today's writer 35.0 / 28.3 / 32.6 / 28.5 M = 124.5 M; the new writer 8.8 / 8.5 / 13.4 / 6.8 M = 37.4 M
+  (−70 %); the lean way 7.4 M on 12.4.1 (−44 % on the new writer, −77 % on today's). Blind pages (12.4.1 with three
+  scripts) read by Gemini and ChatGPT: 12.3 Gemini new 68–60, ChatGPT today's 65–62.5 (equal); 12.4.1 Gemini new 66 /
+  lean 63 / today's 62, ChatGPT today's 66 / new 63 / lean 62 (equal, lean never first); 12.6 new (67–58, 66–65); 12.7
+  new (66–54, 63–60). With the first three headings: the new writer better on 2, today's on 1 (12.4.2), equal on 4.
+  Both reviewers again found slips Claude's science check had missed (an analogy's own physics against the science:
+  jhoothan as hydrogen, "wahi chaar sawaari" against OAA's old carbons leaving, smoke = CO₂ for burning ghee; the
+  figure's Krebs → H₂O arrow left uncorrected; "tripalmitin, a fatty acid" not said the S-14 way). FAD⁺ is the book's
+  and the exam's form, said the S-14 way in all three 12.4.1 scripts after repair (PR #521, merged: BIE's check now
+  names the rule). **Navin's decision (20 December, 18:49): the new writer in production now; the lean way after it is
+  made strong ("abhi ke liye option 1 yaani naya writer phir jab lean majbut ho jaaye to naye writer se lean ki taraf
+  move on karenge"); both made strong from every Gemini and ChatGPT review of Chapters 11 and 12 and Claude's own
+  understanding.** Today's taught chat stays recoverable, not deleted.
 - **A film part's tokens (19 December, jobs t1b and t1c, 11.6.3e):** plan 4.9 M (36 calls), place 4.4 M (18 calls, each
   carrying the plan session's 206 thousand tokens). Placing in a new session (PR #512, `place_fresh`) was tried and
   rejected: 7.0 M in 51 calls, the new session re-reading BIE's code to learn the maps' form; the plan itself ran 8.0 M
