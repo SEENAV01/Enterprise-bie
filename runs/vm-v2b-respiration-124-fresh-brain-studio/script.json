@@ -1,0 +1,1157 @@
+{
+ "chapter_title": "12. Respiration in Plants",
+ "parts": [
+  {
+   "section": "12.4",
+   "title": "Aerobic Respiration",
+   "goal": "Glycolysis mein na O₂ lagi, na ek bhi CO₂ nikla; phir bhi hum O₂ lete hain aur CO₂ chhodte hain. Toh yeh CO₂ banta kahan hai, aur O₂ asal mein kaam kahan aati hai?",
+   "misaal": "ganne ke ras ki dukaan: ganna pyruvate, ras uska hydrogen (electron ke saath kaam ki energy), sookhi phok CO₂, khaali gilaas NAD⁺ aur bhara gilaas NADH, andar ka kolhu matrix, deewar ka counter inner membrane, ras ka aakhri graahak O₂, dukaan ki kamaai ATP",
+   "facts": [
+    {
+     "id": "f1",
+     "item": "p006-i4",
+     "kind": "book",
+     "term": "aerobic respiration",
+     "fact": "Aerobic respiration: O₂ ki maujoodgi mein khaane ka poora oxidation, jisme CO₂, paani aur bahut saari energy nikalti hai."
+    },
+    {
+     "id": "f2",
+     "item": "p006-i4",
+     "kind": "word",
+     "term": "aerobic",
+     "fact": "Aero = hawa; yahan hawa ki O₂."
+    },
+    {
+     "id": "f3",
+     "item": "p006-i4",
+     "kind": "base",
+     "term": "",
+     "fact": "Fermentation (12.3): O₂ ke bina yeast pyruvate se ethanol + CO₂ banata hai, kuch bacteria lactic acid; NADH apna hydrogen aage dekar phir NAD⁺ banta hai; glucose ki saat pratishat se kam energy nikalti hai."
+    },
+    {
+     "id": "f4",
+     "item": "p006-i4",
+     "kind": "base",
+     "term": "",
+     "fact": "Glycolysis mein na O₂ lagti hai, na CO₂ nikalta hai; glucose ke chhe carbon do pyruvate mein rehte hain, aur zyaadatar energy bhi pyruvate mein band rehti hai."
+    },
+    {
+     "id": "f5",
+     "item": "p006-i4",
+     "kind": "extra",
+     "term": "",
+     "fact": "Respiration lakdi ki tarah jalna nahi: cell mein CO₂ O₂ ke carbon se seedhe judne se nahi banta; O₂ aakhir mein electron leti hai."
+    },
+    {
+     "id": "f6",
+     "item": "p006-i4",
+     "kind": "book",
+     "term": "",
+     "fact": "Aerobic respiration mitochondria ke andar hoti hai; iske liye glycolysis ka aakhri product, pyruvate, cytoplasm se mitochondria mein transport hota hai."
+    },
+    {
+     "id": "f61",
+     "item": "p006-i4",
+     "kind": "word",
+     "term": "pyruvate",
+     "fact": "Pyruvate: teen carbon wala molecule, glycolysis ka aakhri product; pyruvic acid ka H⁺ chhoda hua roop."
+    },
+    {
+     "id": "f7",
+     "item": "p006-i4",
+     "kind": "base",
+     "term": "mitochondria",
+     "fact": "Mitochondria ki do membranes: outer aur inner; dono ke beech intermembrane space; inner membrane andar ki taraf tahon (cristae) mein mudi."
+    },
+    {
+     "id": "f8",
+     "item": "p006-i4",
+     "kind": "word",
+     "term": "matrix",
+     "fact": "Matrix: inner membrane ke andar bhara gaadha dravya."
+    },
+    {
+     "id": "f9",
+     "item": "p006-i4",
+     "kind": "word",
+     "term": "transport",
+     "fact": "Transported (transport hona): ek jagah se doosri jagah pahunchaaya jaana."
+    },
+    {
+     "id": "f10",
+     "item": "p006-i4",
+     "kind": "extra",
+     "term": "",
+     "fact": "Outer membrane mein bade chhed hote hain; inner membrane par ek khaas carrier protein pyruvate ko matrix mein pahunchaata hai."
+    },
+    {
+     "id": "f11",
+     "item": "p006-i4",
+     "kind": "extra",
+     "term": "",
+     "fact": "Yeh eukaryotic cells (paudhe, hum) ki baat hai; bacteria mein mitochondria nahi hote, wahan yeh kaam cytoplasm aur cell membrane par hota hai."
+    },
+    {
+     "id": "f12",
+     "item": "p006-i4",
+     "kind": "book",
+     "term": "crucial events",
+     "fact": "Aerobic respiration ke do crucial, yaani sabse zaroori, kaam hain."
+    },
+    {
+     "id": "f13",
+     "item": "p006-i5",
+     "kind": "book",
+     "term": "complete oxidation",
+     "fact": "Pehla kaam: pyruvate ka complete oxidation, uske saare hydrogen atom kadam-dar-kadam hataakar; teen CO₂ bachte hain."
+    },
+    {
+     "id": "f14",
+     "item": "p006-i5",
+     "kind": "base",
+     "term": "oxidation",
+     "fact": "Hydrogen hataana bhi oxidation hai: hydrogen apna electron saath le jaata hai, aur electron dena oxidation hai."
+    },
+    {
+     "id": "f15",
+     "item": "p006-i5",
+     "kind": "word",
+     "term": "stepwise removal",
+     "fact": "Stepwise removal: kadam-dar-kadam, thoda-thoda hataana."
+    },
+    {
+     "id": "f16",
+     "item": "p006-i5",
+     "kind": "word",
+     "term": "complete oxidation",
+     "fact": "Complete oxidation: saare hydrogen hat jaayen aur carbon poori tarah CO₂ ban jaaye."
+    },
+    {
+     "id": "f17",
+     "item": "p006-i5",
+     "kind": "extra",
+     "term": "",
+     "fact": "Thoda-thoda nikli energy ATP mein pakdi ja sakti hai; ek saath nikle toh garmi ban kar chali jaaye."
+    },
+    {
+     "id": "f18",
+     "item": "p006-i6",
+     "kind": "book",
+     "term": "molecular O₂",
+     "fact": "Doosra kaam: hydrogen ke hisse ke roop mein hataaye gaye electron molecular O₂ tak aage diye jaate hain, aur saath-saath ATP banta hai."
+    },
+    {
+     "id": "f19",
+     "item": "p006-i6",
+     "kind": "base",
+     "term": "",
+     "fact": "Hydrogen ke atom mein ek proton aur ek electron hota hai."
+    },
+    {
+     "id": "f20",
+     "item": "p006-i6",
+     "kind": "word",
+     "term": "molecular O₂",
+     "fact": "Molecular O₂: do oxygen atom jude hue, wahi gas jo hum saans mein lete hain."
+    },
+    {
+     "id": "f21",
+     "item": "p006-i6",
+     "kind": "word",
+     "term": "simultaneous",
+     "fact": "Simultaneous: ek hi samay par, saath-saath."
+    },
+    {
+     "id": "f22",
+     "item": "p006-i6",
+     "kind": "extra",
+     "term": "",
+     "fact": "O₂ electron aur H⁺ lekar paani banti hai; respiration ka paani mukhya roop se is safar ke ant mein banta hai."
+    },
+    {
+     "id": "f23",
+     "item": "p006-i6",
+     "kind": "extra",
+     "term": "",
+     "fact": "ATP ka bada hissa isi doosre kaam mein banta hai; kitne ATP, yeh aage."
+    },
+    {
+     "id": "f62",
+     "item": "p006-i6",
+     "kind": "base",
+     "term": "ATP",
+     "fact": "ATP: cell ki energy ka sikka, jise cell apne zyaadatar kaamon mein kharch karti hai."
+    },
+    {
+     "id": "f24",
+     "item": "p006-i7",
+     "kind": "book",
+     "term": "inner membrane",
+     "fact": "Pehla kaam mitochondria ke matrix mein hota hai, doosra kaam mitochondria ki inner membrane par."
+    },
+    {
+     "id": "f25",
+     "item": "p006-i7",
+     "kind": "base",
+     "term": "ETS",
+     "fact": "Electron aage dene wale carriers ki kadi (electron transport system, ETS) inner membrane mein dhansi hoti hai; photosynthesis mein aisi kadi thylakoid membrane mein thi."
+    },
+    {
+     "id": "f26",
+     "item": "p006-i7",
+     "kind": "extra",
+     "term": "cristae",
+     "fact": "Cristae ki tahein inner membrane ko lamba karti hain, taaki usme bahut saari kadiyaan sama sakein."
+    },
+    {
+     "id": "f27",
+     "item": "p006-i7",
+     "kind": "extra",
+     "term": "",
+     "fact": "Hydrogen matrix mein nikalte hain; NADH unke electron ko membrane tak le jaata hai."
+    },
+    {
+     "id": "f28",
+     "item": "p006-i7",
+     "kind": "base",
+     "term": "",
+     "fact": "Teen jagahein: glycolysis cytoplasm mein, pyruvate ka oxidation matrix mein, electron ka O₂ tak safar inner membrane par."
+    },
+    {
+     "id": "f63",
+     "item": "p006-i7",
+     "kind": "word",
+     "term": "inner membrane",
+     "fact": "Inner membrane: mitochondria ki andar wali membrane, jo matrix ko gherti hai."
+    },
+    {
+     "id": "f29",
+     "item": "p006-i8",
+     "kind": "book",
+     "term": "glycolytic catabolism",
+     "fact": "Pyruvate carbohydrates ke glycolytic catabolism se cytosol mein banta hai."
+    },
+    {
+     "id": "f30",
+     "item": "p006-i8",
+     "kind": "word",
+     "term": "cytosol",
+     "fact": "Cytosol: cytoplasm ka tarl hissa, jisme organelles tairte hain."
+    },
+    {
+     "id": "f31",
+     "item": "p006-i8",
+     "kind": "word",
+     "term": "catabolism",
+     "fact": "Catabolism: bade molecule ko chhote molecules mein todna; cata = neeche, bade se chhota."
+    },
+    {
+     "id": "f32",
+     "item": "p006-i8",
+     "kind": "book",
+     "term": "oxidative decarboxylation",
+     "fact": "Mitochondrial matrix mein pahunch kar pyruvate ka oxidative decarboxylation hota hai: reactions ka ek complex set, jise pyruvic dehydrogenase karata hai."
+    },
+    {
+     "id": "f33",
+     "item": "p006-i8",
+     "kind": "word",
+     "term": "decarboxylation",
+     "fact": "Decarboxylation: carboxyl (COOH) group ko CO₂ ke roop mein hataana; de = hataana."
+    },
+    {
+     "id": "f34",
+     "item": "p006-i8",
+     "kind": "word",
+     "term": "oxidative decarboxylation",
+     "fact": "Oxidative decarboxylation: hydrogen hataana (oxidation) aur CO₂ nikalna ek saath; is kadam mein O₂ nahi lagti."
+    },
+    {
+     "id": "f35",
+     "item": "p006-i8",
+     "kind": "extra",
+     "term": "",
+     "fact": "Is kadam ka CO₂ pyruvate ka apna carboxyl hissa hai; usme hawa ki O₂ ka koi atom nahi."
+    },
+    {
+     "id": "f36",
+     "item": "p006-i8",
+     "kind": "word",
+     "term": "pyruvic dehydrogenase",
+     "fact": "Pyruvic dehydrogenase = pyruvate dehydrogenase; de + hydrogen + ase: hydrogen hataane wala enzyme."
+    },
+    {
+     "id": "f37",
+     "item": "p006-i8",
+     "kind": "extra",
+     "term": "",
+     "fact": "Pyruvate dehydrogenase teen enzymes ka ek complex (jhund) hai."
+    },
+    {
+     "id": "f38",
+     "item": "p006-i8",
+     "kind": "book",
+     "term": "coenzymes",
+     "fact": "Pyruvic dehydrogenase ki reactions mein several (kai) coenzymes hissa lete hain, jinme NAD⁺ aur Coenzyme A hain."
+    },
+    {
+     "id": "f39",
+     "item": "p006-i8",
+     "kind": "word",
+     "term": "coenzymes",
+     "fact": "Coenzyme: enzyme ka chhota organic, non-protein saathi jo kaam ke dauraan thodi der judta hai; kai coenzymes vitamins se bante hain."
+    },
+    {
+     "id": "f40",
+     "item": "p006-i8",
+     "kind": "word",
+     "term": "NAD⁺",
+     "fact": "NAD: nicotinamide adenine dinucleotide; isme vitamin niacin hota hai."
+    },
+    {
+     "id": "f41",
+     "item": "p006-i8",
+     "kind": "extra",
+     "term": "",
+     "fact": "NAD⁺ aur CoA ke alawa teen aur coenzymes lagte hain; inme TPP vitamin B1 se banta hai."
+    },
+    {
+     "id": "f42",
+     "item": "p006-i9",
+     "kind": "book",
+     "term": "Acetyl CoA",
+     "fact": "Pyruvic acid + CoA + NAD⁺ → Acetyl CoA + CO₂ + NADH + H⁺; teer ke upar Mg²⁺, neeche pyruvate dehydrogenase."
+    },
+    {
+     "id": "f43",
+     "item": "p006-i9",
+     "kind": "word",
+     "term": "Pyruvic acid",
+     "fact": "Pyruvic acid apna ek H⁺ chhod de toh pyruvate; cell mein yahi roop; dono ek hi molecule ke roop."
+    },
+    {
+     "id": "f44",
+     "item": "p006-i9",
+     "kind": "label",
+     "term": "Mg²⁺",
+     "fact": "Teer ke upar Mg²⁺: magnesium ion, do positive charge; enzyme ka metal saathi (cofactor), reaction mein kharch nahi hota."
+    },
+    {
+     "id": "f45",
+     "item": "p006-i9",
+     "kind": "label",
+     "term": "Pyruvate dehydrogenase",
+     "fact": "Teer ke neeche: yeh kaam karaane wale enzyme ka naam."
+    },
+    {
+     "id": "f46",
+     "item": "p006-i9",
+     "kind": "base",
+     "term": "",
+     "fact": "Carbon ki ginti: pyruvate ke teen carbon = acetyl ke do + CO₂ ka ek."
+    },
+    {
+     "id": "f47",
+     "item": "p006-i9",
+     "kind": "word",
+     "term": "Acetyl CoA",
+     "fact": "Acetyl: acetic acid (sirke) wala do-carbon hissa; CoA se juda toh acetyl CoA."
+    },
+    {
+     "id": "f48",
+     "item": "p006-i9",
+     "kind": "word",
+     "term": "CoA",
+     "fact": "Coenzyme A: A yaani acetylation; acetyl ko thaam kar aage le jaata hai."
+    },
+    {
+     "id": "f49",
+     "item": "p006-i9",
+     "kind": "book",
+     "term": "NADH + H⁺",
+     "fact": "Do hydrogen atom = do proton + do electron; NAD⁺ do electron aur ek proton leta hai aur NADH banta hai; doosra H⁺ ghol mein; isliye NADH + H⁺ (kahin sirf NADH)."
+    },
+    {
+     "id": "f64",
+     "item": "p006-i9",
+     "kind": "word",
+     "term": "Mg²⁺",
+     "fact": "Mg²⁺: magnesium ka ion; do plus ka nishaan yaani do positive charge."
+    },
+    {
+     "id": "f65",
+     "item": "p006-i9",
+     "kind": "word",
+     "term": "H⁺",
+     "fact": "H⁺: hydrogen ion, yaani electron ke bina bacha akela proton."
+    },
+    {
+     "id": "f66",
+     "item": "p006-i9",
+     "kind": "base",
+     "term": "reaction arrows",
+     "fact": "Equation mein teer ke baayein woh cheezein jo badalti hain, daayein woh jo banti hain; teer ke upar-neeche kaam ki zaroori cheezein."
+    },
+    {
+     "id": "f50",
+     "item": "p006-i10",
+     "kind": "book",
+     "term": "",
+     "fact": "Ek glucose se glycolysis mein do pyruvic acid bante hain; in do ke metabolism se is kadam mein do NADH bante hain."
+    },
+    {
+     "id": "f51",
+     "item": "p006-i10",
+     "kind": "base",
+     "term": "PGAL",
+     "fact": "Glycolysis mein glucose ke do teen-carbon hisse bante hain, dono PGAL banke aage badhte hain; isliye aage ka har kadam ek glucose ke liye do baar chalta hai."
+    },
+    {
+     "id": "f52",
+     "item": "p006-i10",
+     "kind": "extra",
+     "term": "",
+     "fact": "Ek glucose se is kadam mein do CO₂ aur do acetyl CoA bhi bante hain; aerobic respiration ka pehla CO₂ yahin banta hai."
+    },
+    {
+     "id": "f53",
+     "item": "p006-i11",
+     "kind": "book",
+     "term": "Krebs’ cycle",
+     "fact": "Acetyl CoA ek cyclic pathway mein jaata hai: tricarboxylic acid cycle, jise zyaadatar Krebs’ cycle kehte hain, Hans Krebs ke naam par, jinhone ise sabse pehle khol kar samjhaaya."
+    },
+    {
+     "id": "f54",
+     "item": "p006-i11",
+     "kind": "word",
+     "term": "cyclic pathway",
+     "fact": "Cyclic pathway: aisa raasta jiska shuruaati molecule har chakkar ke ant mein phir ban jaata hai (jaise Calvin cycle mein RuBP)."
+    },
+    {
+     "id": "f55",
+     "item": "p006-i11",
+     "kind": "word",
+     "term": "tricarboxylic acid cycle",
+     "fact": "Tri = teen; carboxylic acid = COOH group wala acid; raaste ka pehla bada molecule teen carboxyl group wala acid; chhota naam TCA cycle."
+    },
+    {
+     "id": "f56",
+     "item": "p006-i11",
+     "kind": "word",
+     "term": "elucidate",
+     "fact": "Elucidated (elucidate karna): khol kar samjhaana."
+    },
+    {
+     "id": "f67",
+     "item": "p006-i11",
+     "kind": "word",
+     "term": "Krebs’ cycle",
+     "fact": "Krebs’ cycle: tricarboxylic acid cycle ka doosra naam, Hans Krebs ke naam par."
+    },
+    {
+     "id": "f57",
+     "item": "p006-i11",
+     "kind": "extra",
+     "term": "",
+     "fact": "Krebs ne 1937 mein yeh raasta samjhaaya; 1953 mein Nobel puraskaar; usi saal Fritz Lipmann ko coenzyme A ki khoj ke liye Nobel."
+    },
+    {
+     "id": "f58",
+     "item": "p006-i11",
+     "kind": "extra",
+     "term": "citric acid cycle",
+     "fact": "Is raaste ka teesra naam citric acid cycle hai."
+    },
+    {
+     "id": "f59",
+     "item": "p006-i11",
+     "kind": "extra",
+     "term": "link reaction",
+     "fact": "Pyruvate se acetyl CoA wala kadam glycolysis ko Krebs’ cycle se jodta hai (link reaction); yeh cycle ka hissa nahi, usse pehle ka kadam hai."
+    },
+    {
+     "id": "f60",
+     "item": "p006-i11",
+     "kind": "extra",
+     "term": "",
+     "fact": "Pyruvate ke baaki do CO₂ gol raaste mein nikalte hain, acetyl ke do carbon ke badle; kaun se carbon nikalte hain, yeh aage."
+    }
+   ],
+   "points": [
+    {
+     "id": "12.4-k1",
+     "kind": "recall",
+     "teaches": [],
+     "recalls": [],
+     "says": [
+      "Pichhli film mein humne fermentation dekha. O₂ na mile, toh yeast pyruvate se ethanol aur CO₂ banata hai, aur kuch bacteria usse lactic acid bana dete hain.",
+      "Dono raaston mein NADH apna hydrogen aage de deta hai aur phir se NAD⁺ ban jaata hai, taaki glycolysis chalti rahe.",
+      "Par is sab mein glucose ki saat pratishat se bhi kam energy nikalti hai.",
+      "Yaad rakhein: glycolysis ke baad bhi glucose ki zyaadatar energy do pyruvate ke andar band padi rehti hai.",
+      "Aage hum dekhenge ki O₂ milne par yeh band energy kaise nikalti hai. Is raaste ka naam hum sun chuke hain: aerobic respiration.",
+      "Aero yaani hawa, aur aerobic respiration mein khaane ka poora oxidation O₂ ki maujoodgi mein hota hai; isme CO₂, paani aur bahut saari energy nikalti hai.",
+      "Ab ek baat par gaur karo: glycolysis mein na O₂ lagi, na ek bhi CO₂ nikla. Glucose ke chhe ke chhe carbon do pyruvate mein baithe rahe.",
+      "Phir bhi hum har saans mein O₂ lete hain aur CO₂ chhodte hain, aur paudhe bhi respiration mein yahi karte hain.",
+      "Aksar hum sochte hain ki O₂ seedhe khaane ke carbon se judkar CO₂ bana deti hai, jaise chulhe mein lakdi jalti hai. Par cell mein na lau hai, na aisa seedha jalna.",
+      "Toh yeh CO₂ banta kahan hai, aur O₂ asal mein kaam kahan aati hai?"
+     ],
+     "roles": [
+      "known",
+      "known",
+      "known",
+      "known",
+      "link",
+      "term",
+      "known",
+      "plain",
+      "galat",
+      "ask"
+     ],
+     "uses": [
+      "f1",
+      "f2",
+      "f3",
+      "f4",
+      "f5"
+     ],
+     "terms": [
+      {
+       "term": "aerobic respiration",
+       "meaning": "O₂ ki maujoodgi mein khaane ka poora oxidation; aero yaani hawa"
+      }
+     ],
+     "screen": "Pichhli film ki jhalak: glucose se do pyruvate; O₂ na ho toh pyruvate se ethanol + CO₂ (yeast) ya lactic acid (bacteria); NADH se NAD⁺ ka chhota chakkar; 'saat pratishat se kam energy' ka meter; pyruvate ke andar band energy ka chamakta gola, saath mein 'Yaad rakhein'; shabd 'aerobic respiration' aur 'aero = hawa'; glycolysis par 'O₂: nahi, CO₂: nahi'; saans leta insaan aur paudha (O₂ andar, CO₂ bahar); chulhe mein jalti lakdi par kata hua nishaan; aakhir mein sawaal: CO₂ kahan banta hai? O₂ kahan kaam aati hai?",
+     "outside_book": "Respiration aur jalne ka farq (CO₂ O₂ ke carbon se seedhe judne se nahi banta); aero = hawa; pichhli heading 12.3 ki yaad.",
+     "prepares": [
+      "p013-i6",
+      "p013-i12"
+     ],
+     "answer": "",
+     "watch_out": ""
+    },
+    {
+     "id": "12.4-k2",
+     "kind": "overview",
+     "teaches": [
+      "p006-i4"
+     ],
+     "recalls": [],
+     "says": [
+      "Iska jawab pyruvate ke safar mein chhupa hai, toh chalo uske peeche-peeche chalte hain.",
+      "Glycolysis cytoplasm mein hoti hai, isliye pyruvate bhi wahin banta hai.",
+      "Par aerobic respiration ka kaam mitochondria ke andar hota hai. Isliye glycolysis ka yeh aakhri product, pyruvate, cytoplasm se mitochondria ke andar le jaaya jaata hai.",
+      "Yaad karo, cell wale chapter mein aapne mitochondria ki do membranes padhi thi: bahar wali outer membrane, aur andar wali inner membrane.",
+      "Dono ke beech ki patli jagah intermembrane space hai. Inner membrane andar ki taraf kai tahon mein mudi hoti hai, jinhe cristae kehte hain.",
+      "Inner membrane ke andar jo gaadha dravya bhara hai, use matrix kehte hain.",
+      "Socho, bahar wali membrane mein bade-bade chhed hote hain, isliye pyruvate use aasaani se paar kar leta hai.",
+      "Andar wali membrane kasi hui hai. Wahan ek khaas carrier protein pyruvate ko pakad kar matrix mein pahunchaata hai.",
+      "Isiliye kehte hain ki pyruvate cytoplasm se mitochondria mein transport hota hai, yaani pahunchaaya jaata hai.",
+      "Yeh baat eukaryotic cells ki hai, jaise paudhon aur hamari koshikaayein. Bacteria mein mitochondria hote hi nahi; jo bacteria O₂ wali respiration karte hain, unme yeh kaam cytoplasm aur cell membrane par hota hai.",
+      "Mitochondria ke andar aerobic respiration ke do crucial, yaani sabse zaroori, kaam hote hain. Aaj hum dono ko ek-ek karke kholenge."
+     ],
+     "roles": [
+      "link",
+      "known",
+      "plain",
+      "known",
+      "known",
+      "term",
+      "plain",
+      "plain",
+      "term",
+      "fact",
+      "fact"
+     ],
+     "uses": [
+      "f6",
+      "f61",
+      "f7",
+      "f8",
+      "f9",
+      "f10",
+      "f11",
+      "f12"
+     ],
+     "terms": [
+      {
+       "term": "inner membrane",
+       "meaning": "mitochondria ki andar wali membrane, jo matrix ko gherti hai"
+      },
+      {
+       "term": "matrix",
+       "meaning": "mitochondria ki inner membrane ke andar bhara gaadha dravya"
+      },
+      {
+       "term": "transport",
+       "meaning": "ek jagah se doosri jagah pahunchaaya jaana"
+      },
+      {
+       "term": "crucial events",
+       "meaning": "sabse zaroori kaam"
+      }
+     ],
+     "screen": "Cytoplasm mein tairta pyruvate; mitochondria ka beech se kata hua chitra, har hissa tab jab uska naam bola jaaye: outer membrane, intermembrane space, inner membrane ki cristae wali tahein, andar matrix; outer membrane ke chhedon se pyruvate andar; inner membrane par carrier protein pyruvate ko matrix mein pahunchaata; ek kone mein bina mitochondria ka bacterium; aakhir mein do khaali dabbe: 'crucial kaam 1' aur 'crucial kaam 2'.",
+     "outside_book": "Mitochondria ka naksha (Cell wale chapter se); outer membrane ke chhed aur inner membrane ka pyruvate carrier protein; bacteria mein mitochondria na hona.",
+     "prepares": [
+      "p013-i9"
+     ],
+     "answer": "",
+     "watch_out": ""
+    },
+    {
+     "id": "12.4-k3",
+     "kind": "analogy",
+     "teaches": [],
+     "recalls": [],
+     "says": [
+      "Is safar ko samajhne ke liye ek dukaan ki sair karte hain: sadak kinare ganne ke ras ki dukaan, jo aapne zaroor dekhi hogi.",
+      "Dukaandar ganne ko kolhu mein ek hi baar nahi dabata. Woh use baar-baar dabata hai, aur thoda-thoda karke saara ras nikal aata hai.",
+      "Aakhir mein sookhi phok bachti hai, jisme ab dene ko kuch nahi; use phenk diya jaata hai.",
+      "Ras khaali gilaason mein bharta hai. Bhare gilaas deewar wale counter tak jaate hain, aur wahan se ras graahak tak pahunchta hai.",
+      "Ras bikta jaata hai, toh dukaan ki kamaai hoti jaati hai. Khaali gilaas dhul kar phir kolhu ke paas laut aate hain.",
+      "Ab ise cell par rakh kar dekho. Ganna hai pyruvate, aur ras hai uska hydrogen, jiske electron ke saath kaam ki energy chalti hai.",
+      "Phok hai CO₂: pyruvate ka woh carbon, jiske paas ab dene ko kuch nahi bacha.",
+      "Khaali gilaas hai NAD⁺, jo hydrogen lekar bhara gilaas, yaani NADH, ban jaata hai. Glycolysis mein aap in dono se mil chuke ho.",
+      "Aur kolhu chalta hai dukaan ke andar; cell mein woh andar ki jagah matrix hai.",
+      "Counter aur graahak cell mein kaun hain, yeh hum thodi der mein dekhenge."
+     ],
+     "roles": [
+      "picture",
+      "picture",
+      "picture",
+      "picture",
+      "picture",
+      "plain",
+      "plain",
+      "plain",
+      "plain",
+      "link"
+     ],
+     "uses": [
+      "f15",
+      "f27"
+     ],
+     "terms": [],
+     "screen": "Sadak kinare ganne ke ras ki dukaan (apni tasveer): kolhu mein ganna baar-baar dabta, thoda-thoda ras gilaas mein girta, aakhir mein sookhi phok phenki jaati; bhare gilaas deewar wale counter tak, graahak ke haath mein ras, galle mein kamaai; khaali gilaas dhul kar wapas kolhu par; phir ek-ek label: ganna = pyruvate, ras = hydrogen, phok = CO₂, khaali gilaas = NAD⁺, bhara gilaas = NADH, andar ka kolhu = matrix; counter aur graahak par sawaal ka nishaan.",
+     "outside_book": "Ganne ke ras ki dukaan ki misaal.",
+     "prepares": [],
+     "answer": "Ganna = pyruvate; ras = hydrogen (uske electron ke saath kaam ki energy); baar-baar dabaana = hydrogen ka kadam-dar-kadam hatna; sookhi phok = CO₂; khaali gilaas = NAD⁺, bhara gilaas = NADH; dukaan ke andar ka kolhu = matrix; deewar ka counter = inner membrane; ras ka aakhri graahak = O₂; dukaan ki kamaai = ATP; khaali gilaas ka laut aana = NAD⁺ ka phir milna.",
+     "watch_out": "Asli ganne ki phok mein kuch energy bachi rehti hai (mill use jalaati hai), par CO₂ ke paas dene ko koi energy nahi; ras ek tarl hai, hydrogen ka koi ghol nahi; graahak paisa deta hai, par O₂ koi energy nahi deti, energy electron ke O₂ tak utarne mein nikalti hai; dukaan mein phok usi ganne ki hoti hai, par Krebs’ cycle ke ek chakkar ke do CO₂ abhi jude acetyl ke carbon nahi hote (12.4.1)."
+    },
+    {
+     "id": "12.4-k4",
+     "kind": "explain",
+     "teaches": [
+      "p006-i5",
+      "p006-i6"
+     ],
+     "recalls": [],
+     "says": [
+      "Ab pehla crucial kaam: pyruvate ka poora oxidation.",
+      "Yaad karo, kisi molecule se hydrogen hataana bhi oxidation hai. Kyunki har hydrogen apne saath ek electron le jaata hai, aur electron dena hi oxidation hai.",
+      "Dekho, pyruvate ke saath yahi hota hai: uske hydrogen kai kadamon mein, thode-thode karke, hataaye jaate hain.",
+      "Bilkul kolhu ki tarah, jo ganne ko baar-baar dabaakar thoda-thoda ras nikaalta hai.",
+      "Thoda-thoda isliye, kyunki saari energy ek saath nikle toh bas garmi ban kar ud jaaye. Chhote kadamon mein nikli energy ko pakad kar kaam mein laaya ja sakta hai.",
+      "Jis carbon ke paas dene ko kuch nahi bachta, woh CO₂ banke nikal jaata hai, jaise sookhi phok. Saare hydrogen hat jaane tak pyruvate ka har carbon isi tarah CO₂ ban chuka hota hai.",
+      "Pyruvate mein teen carbon hain, isliye ek pyruvate ke poore oxidation mein teen CO₂ nikalte hain.",
+      "Isi ko complete oxidation kehte hain: saare hydrogen hat gaye, aur carbon poori tarah CO₂ ban gaya. Aur hydrogen ka yeh kadam-dar-kadam hatna stepwise removal kehlata hai.",
+      "Ab doosra crucial kaam: un hataaye gaye hydrogen ka aage ka safar.",
+      "Pehle hydrogen ko pehchano: uske atom mein ek proton aur ek electron hota hai.",
+      "In hydrogen ke electron ek carrier se doosre ko aage diye jaate hain, aur aakhir mein O₂ tak pahunchte hain.",
+      "Yahan O₂ ko molecular O₂ kehte hain: do oxygen atom jude hue, wahi gas jo hum saans mein lete hain.",
+      "ATP yaad karo: woh cell ki energy ka sikka hai, jise cell apne zyaadatar kaamon mein kharch karti hai.",
+      "Aur jaise-jaise electron O₂ ki taraf badhte hain, saath-saath ATP banta jaata hai. Simultaneous ka matlab yahi hai: ek hi samay par, saath-saath.",
+      "Aakhir mein O₂ in electron aur H⁺ ko lekar paani ban jaati hai. Respiration ka paani mukhya roop se yahin, is safar ke ant mein banta hai.",
+      "Ab dukaan ke graahak ko pehchano: ras ka aakhri graahak O₂ hai, aur ras pahunchte-pahunchte jo kamaai hoti hai, woh ATP hai.",
+      "Kitne ATP aur kaise, yeh aage hum dekhenge. Abhi ke liye bas itna jaan lo ki ATP ka bada hissa isi doosre kaam mein banta hai."
+     ],
+     "roles": [
+      "link",
+      "known",
+      "plain",
+      "picture",
+      "why",
+      "plain",
+      "fact",
+      "term",
+      "link",
+      "known",
+      "plain",
+      "term",
+      "known",
+      "fact",
+      "plain",
+      "picture",
+      "link"
+     ],
+     "uses": [
+      "f13",
+      "f14",
+      "f15",
+      "f16",
+      "f17",
+      "f18",
+      "f19",
+      "f20",
+      "f62",
+      "f21",
+      "f22",
+      "f23"
+     ],
+     "terms": [
+      {
+       "term": "complete oxidation",
+       "meaning": "saare hydrogen hat jaayen aur carbon poori tarah CO₂ ban jaaye"
+      },
+      {
+       "term": "stepwise removal",
+       "meaning": "kadam-dar-kadam, thoda-thoda hataana"
+      },
+      {
+       "term": "molecular O₂",
+       "meaning": "do oxygen atom jude hue; saans wali gas"
+      },
+      {
+       "term": "simultaneous",
+       "meaning": "ek hi samay par, saath-saath"
+      }
+     ],
+     "screen": "Matrix mein pyruvate: teen carbon ki kadi, uspar hydrogen; 'oxidation = hydrogen (electron ke saath) hatna'; hydrogen ek-ek jodi karke hatte, kolhu ki chhoti yaad; ek taraf ek saath bhadakti aag (sirf garmi), doosri taraf chhote-chhote kadam jinke neeche energy pakdi jaati; khaali hote carbon CO₂ banke nikalte, ginti 1, 2, 3; shabd 'complete oxidation' aur 'stepwise removal'; hydrogen atom = proton + electron; electron carriers se hote hue O₂ (do jude oxygen atom) tak, saath-saath ATP bante; O₂ + electron + H⁺ se paani; dukaan: graahak = O₂, kamaai = ATP.",
+     "outside_book": "Hydrogen hataana = oxidation (electron ke saath); thoda-thoda nikalne ka kaaran (energy pakadna); O₂ + electron + H⁺ se paani; ATP ka bada hissa doosre kaam mein.",
+     "prepares": [
+      "p013-i9",
+      "p013-i17",
+      "p013-i6"
+     ],
+     "answer": "",
+     "watch_out": ""
+    },
+    {
+     "id": "12.4-k5",
+     "kind": "explain",
+     "teaches": [
+      "p006-i7"
+     ],
+     "recalls": [],
+     "says": [
+      "Ab ek dilchasp baat par gaur karo: kya yeh dono kaam ek hi jagah hote hain?",
+      "Yeh dono kaam ek jagah nahi, do alag jagah hote hain. Pehla kaam, pyruvate ka poora oxidation, mitochondria ke matrix mein hota hai.",
+      "Doosra kaam, electron ka O₂ tak jaana aur saath-saath ATP banna, mitochondria ki inner membrane par hota hai.",
+      "Bilkul dukaan ki tarah: kolhu andar chalta hai, aur ras deewar wale counter par bikta hai; cell mein woh counter inner membrane hai.",
+      "Doosra kaam membrane par isliye hota hai, kyunki electron aage dene wale carriers ek kadi mein inner membrane mein hi dhanse hote hain.",
+      "Photosynthesis mein aapne thylakoid membrane mein aisi hi kadi dekhi thi. Carriers ki is kadi ko electron transport system, yaani ETS, kehte hain; mitochondria wali kadi ki poori kahani aage dekhenge.",
+      "Cristae ki tahein inner membrane ko lamba kar deti hain, taaki usme aisi bahut saari kadiyaan sama sakein.",
+      "Toh hydrogen matrix mein nikalte hain, aur unke electron membrane par kaam aate hain. Par electron ko matrix se membrane tak le kaun jaata hai? Electron ko matrix se membrane tak bhare gilaas, yaani NADH, le jaate hain.",
+      "Exam ke liye teeno jagahein ek saath yaad rakho: glycolysis cytoplasm mein, pyruvate ka oxidation matrix mein, aur electron ka O₂ tak safar inner membrane par."
+     ],
+     "roles": [
+      "ask",
+      "answer",
+      "fact",
+      "picture",
+      "why",
+      "known",
+      "plain",
+      "plain",
+      "fact"
+     ],
+     "uses": [
+      "f24",
+      "f63",
+      "f25",
+      "f26",
+      "f27",
+      "f28"
+     ],
+     "terms": [],
+     "screen": "Mitochondria ka kata hua chitra: matrix mein 'pehla kaam' (pyruvate se hydrogen hatte, CO₂ nikalta), inner membrane par 'doosra kaam' (carriers ki kadi, electron O₂ tak, saath-saath ATP); dukaan: kolhu andar, counter deewar par, counter par naam 'inner membrane'; thylakoid membrane ki kadi ki chhoti yaad; cristae ki tahein khul kar lambi membrane banti; NADH ke gilaas matrix se membrane tak; aakhir mein teen jagahon ki table: glycolysis — cytoplasm, pyruvate ka oxidation — matrix, electron ka safar aur ATP — inner membrane.",
+     "outside_book": "Carriers ki kadi (ETS) inner membrane mein, thylakoid se jod; cristae ka kaam; NADH ka electron ko matrix se membrane tak le jaana.",
+     "prepares": [
+      "p013-i9"
+     ],
+     "answer": "",
+     "watch_out": ""
+    },
+    {
+     "id": "12.4-k6",
+     "kind": "explain",
+     "teaches": [
+      "p006-i8"
+     ],
+     "recalls": [],
+     "says": [
+      "Ab matrix ke andar chalte hain, par pehle yaad karo ki pyruvate aaya kahan se: glycolysis se, jo cytoplasm ke tarl hisse mein chalti hai.",
+      "Cytoplasm ke is tarl hisse ko, jisme organelles tairte hain, cytosol kehte hain.",
+      "Glycolysis mein carbohydrate ka bada molecule toot kar chhote pyruvate banata hai.",
+      "Bade molecule ko chhote molecules mein todne ko catabolism kehte hain; cata yaani neeche, bade se chhota. Isliye glycolysis ka yeh todna glycolytic catabolism kehlata hai.",
+      "Ab yeh pyruvate matrix mein pahuncha; uske saath sabse pehle kya hota hai?",
+      "Matrix mein pahunchte hi pyruvate ke saath sabse pehle do kaam ek saath hote hain.",
+      "Pehla kaam dekho: pyruvate ke ek sire par COOH ka hissa hota hai, aur yeh hissa CO₂ banke alag ho jaata hai.",
+      "COOH ko carboxyl group kehte hain. De yaani hataana, isliye carboxyl ko CO₂ ke roop mein hataana decarboxylation kehlata hai.",
+      "Doosra kaam: saath hi do hydrogen atom hataaye jaate hain, aur NAD⁺ unke dono electron sambhaal leta hai.",
+      "Hydrogen hataana oxidation hai. Isliye is jode hue kaam ko oxidative decarboxylation kehte hain: oxidation bhi, decarboxylation bhi, ek saath.",
+      "Aksar hum sochte hain ki oxidative hai toh yahan O₂ lag rahi hogi, par aisa nahi hai; is kadam mein O₂ ka ek bhi molecule kaam nahi aata.",
+      "Aur dhyan do, yeh CO₂ pyruvate ka apna carboxyl hissa hai, jo bas alag hua. Isme hawa ki O₂ ka ek bhi atom nahi.",
+      "Yeh kaam ek enzyme karata hai, pyruvic dehydrogenase, jise pyruvate dehydrogenase bhi kehte hain; dono naam ek hi enzyme ke hain.",
+      "Naam ko todo: de yaani hataana, phir hydrogen, aur aakhir ka -ase enzyme ka nishaan. Yaani hydrogen hataane wala enzyme.",
+      "Yeh akela enzyme nahi, teen enzymes ka ek jhund hai, isliye ise pyruvate dehydrogenase complex bhi kehte hain. Iske reactions ek set mein, ek ke baad ek chalte hain.",
+      "Is kaam mein kai coenzymes bhi lagte hain. Biomolecules wale chapter mein aapne padha tha ki kai enzymes ko kaam ke liye ek chhota non-protein saathi chahiye.",
+      "Jo saathi organic molecule ho aur kaam ke dauraan thodi der ke liye jude, use coenzyme kehte hain. Kai coenzymes vitamins se bante hain.",
+      "Yahan do coenzymes ke naam pakke yaad rakho: NAD⁺ aur Coenzyme A, jise chhote mein CoA likhte hain.",
+      "NAD ka poora naam hai nicotinamide adenine dinucleotide, aur isme vitamin niacin hota hai.",
+      "Kai yaani sirf yeh do nahi; inke saath teen aur coenzymes lagte hain, jinme ek, TPP, vitamin B1 se banta hai."
+     ],
+     "roles": [
+      "known",
+      "term",
+      "plain",
+      "term",
+      "ask",
+      "answer",
+      "plain",
+      "term",
+      "plain",
+      "term",
+      "galat",
+      "why",
+      "term",
+      "plain",
+      "fact",
+      "known",
+      "term",
+      "fact",
+      "term",
+      "fact"
+     ],
+     "uses": [
+      "f29",
+      "f30",
+      "f31",
+      "f32",
+      "f33",
+      "f34",
+      "f35",
+      "f36",
+      "f37",
+      "f38",
+      "f39",
+      "f40",
+      "f41"
+     ],
+     "terms": [
+      {
+       "term": "cytosol",
+       "meaning": "cytoplasm ka tarl hissa, jisme organelles tairte hain"
+      },
+      {
+       "term": "catabolism",
+       "meaning": "bade molecule ko chhote molecules mein todna; cata yaani neeche"
+      },
+      {
+       "term": "glycolytic catabolism",
+       "meaning": "glycolysis mein carbohydrate ka toot kar pyruvate banna"
+      },
+      {
+       "term": "decarboxylation",
+       "meaning": "carboxyl (COOH) group ko CO₂ ke roop mein hataana"
+      },
+      {
+       "term": "oxidative decarboxylation",
+       "meaning": "hydrogen hataana (oxidation) aur CO₂ nikalna ek saath; isme O₂ nahi lagti"
+      },
+      {
+       "term": "pyruvic dehydrogenase",
+       "meaning": "pyruvate dehydrogenase; hydrogen hataane wala enzyme complex"
+      },
+      {
+       "term": "coenzymes",
+       "meaning": "enzyme ke chhote organic, non-protein saathi; kai vitamins se bante hain"
+      },
+      {
+       "term": "NAD⁺",
+       "meaning": "nicotinamide adenine dinucleotide; hydrogen lene wala coenzyme, isme vitamin niacin"
+      },
+      {
+       "term": "Coenzyme A",
+       "meaning": "CoA; acetyl ko thaam kar aage le jaane wala coenzyme"
+      }
+     ],
+     "screen": "Peeche glycolysis: cytosol (cytoplasm ka tarl hissa, organelles tairte hue) mein bada carbohydrate toot kar pyruvate; 'catabolism: bada → chhota'; phir matrix mein pyruvate: uska COOH sira (carboxyl group) CO₂ banke alag; do hydrogen hatte, NAD⁺ unhe leta; shabd 'oxidative' + 'decarboxylation' do hisson mein judte; O₂ par kata hua nishaan; CO₂ ke dono oxygen pyruvate ke apne; enzyme ka naam tukdon mein: de + hydrogen + ase; teen enzymes ka jhund (complex); coenzymes ki chhoti kataar: NAD⁺ (nicotinamide adenine dinucleotide, niacin), CoA, aur teen aur jinme TPP (vitamin B1).",
+     "outside_book": "Cytosol aur catabolism ke arth; COOH carboxyl group; is kadam mein O₂ nahi lagti; CO₂ pyruvate ka apna carboxyl; dehydrogenase ke naam ke hisse; teen enzymes ka complex; coenzyme ki paribhasha (Biomolecules wala chapter); NAD ka poora naam aur niacin; TPP aur vitamin B1.",
+     "prepares": [],
+     "answer": "",
+     "watch_out": ""
+    },
+    {
+     "id": "12.4-k7",
+     "kind": "explain",
+     "teaches": [
+      "p006-i9"
+     ],
+     "recalls": [],
+     "says": [
+      "Chalo, ab is kadam ki equation ko ek-ek hissa par chalte hue padhte hain.",
+      "Yaad karo, equation mein teer ke baayein woh cheezein hoti hain jo badalti hain, aur daayein woh jo nayi banti hain.",
+      "Yahan baayein taraf teen cheezein milti hain: pyruvic acid, CoA aur NAD⁺.",
+      "Pyruvic acid aur pyruvate ek hi molecule ke do roop hain. Cell ke paani mein yeh acid apna ek H⁺ chhod deta hai, aur us roop ko pyruvate kehte hain.",
+      "Teer ke upar Mg²⁺ hai: yeh magnesium ka ion hai, aur iske upar ke do plus batate hain ki is par do positive charge hain.",
+      "Yahan teer ke upar wala Mg²⁺ reaction mein kharch nahi hota; woh bas kaam ke liye zaroori hai. Mg²⁺ enzyme ka metal saathi hai, jise cofactor kehte hain.",
+      "Teer ke neeche us enzyme ka naam hai jo yeh kaam karata hai: pyruvate dehydrogenase.",
+      "Daayein taraf chaar cheezein nikalti hain: acetyl CoA, CO₂, NADH aur H⁺.",
+      "Ab aap carbon gino: pyruvate ke teen carbon gaye kahan?",
+      "Pyruvate ke teen carbon mein se ek CO₂ mein gaya, aur bache do carbon acetyl hissa ban gaye; teen barabar do jama ek.",
+      "Acetyl do carbon wala woh hissa hai jo sirke ke acetic acid mein bhi hota hai. Yeh CoA se jud jaata hai, isliye naam acetyl CoA.",
+      "Coenzyme A ka A acetylation se aaya hai, yaani acetyl ko jodna. CoA ek pakad ki tarah acetyl ko thaam kar aage le jaata hai.",
+      "Ab hydrogen gino: do hydrogen atom hate, yaani do proton aur do electron. Electron ke bina bacha akela proton hi H⁺ hai, jise hydrogen ion bhi kehte hain.",
+      "NAD⁺ ne dono electron aur ek proton le liya, aur NADH ban gaya. Doosra proton akela H⁺ bankar ghol mein reh gaya.",
+      "Isliye is kadam ke ant mein NADH ke saath ek H⁺ bhi aata hai, NADH + H⁺. Kahin aapko sirf NADH bhi milega; matlab wahi hai.",
+      "Dukaan ki zubaan mein: ek gilaas bhar gaya, ek tukda phok bankar gira, aur do tukdon ka ganna CoA ke haath mein aage chala."
+     ],
+     "roles": [
+      "link",
+      "known",
+      "fact",
+      "plain",
+      "fact",
+      "why",
+      "fact",
+      "fact",
+      "ask",
+      "answer",
+      "term",
+      "term",
+      "plain",
+      "fact",
+      "fact",
+      "picture"
+     ],
+     "uses": [
+      "f66",
+      "f42",
+      "f43",
+      "f64",
+      "f44",
+      "f45",
+      "f46",
+      "f47",
+      "f48",
+      "f65",
+      "f49"
+     ],
+     "terms": [
+      {
+       "term": "Mg²⁺",
+       "meaning": "magnesium ka ion, do positive charge wala; enzyme ka metal saathi"
+      },
+      {
+       "term": "H⁺",
+       "meaning": "hydrogen ion: electron ke bina bacha akela proton"
+      },
+      {
+       "term": "cofactor",
+       "meaning": "enzyme ka non-protein saathi jo reaction mein kharch nahi hota"
+      },
+      {
+       "term": "acetyl CoA",
+       "meaning": "acetic acid wala do-carbon acetyl hissa, CoA se juda"
+      }
+     ],
+     "screen": "Equation ek-ek hissa karke banti hai: Pyruvic acid + CoA + NAD⁺ (saath mein pyruvic acid → pyruvate + H⁺); teer ke upar Mg²⁺ (cofactor), teer ke neeche pyruvate dehydrogenase; daayein Acetyl CoA + CO₂ + NADH + H⁺; carbon ke gole gine jaate: 3 = 2 (acetyl) + 1 (CO₂); sirke ki bottle se acetyl hissa; CoA ki pakad acetyl ko thaame; do H = 2 H⁺ + 2 e⁻, NAD⁺ do e⁻ aur ek H⁺ leta (NADH), ek H⁺ ghol mein tairta; dukaan: ek gilaas bhara, ek tukda phok, do tukdon ka ganna CoA ke haath mein.",
+     "outside_book": "Pyruvic acid aur pyruvate ka rishta; Mg²⁺ cofactor; acetyl aur sirka; CoA ka A = acetylation; NADH + H⁺ ka arth.",
+     "prepares": [],
+     "answer": "",
+     "watch_out": ""
+    },
+    {
+     "id": "12.4-k8",
+     "kind": "example",
+     "teaches": [
+      "p006-i10"
+     ],
+     "recalls": [],
+     "says": [
+      "Ab ek poore glucose ka hisaab lagaate hain.",
+      "Yaad karo, glycolysis mein chhe carbon ka glucose teen-teen carbon ke do hisson mein toot-ta hai.",
+      "Dono hisse PGAL banke aage badhte hain, aur aakhir mein do pyruvate bante hain.",
+      "Toh batao, ek glucose se is kadam mein kitne NADH bante hain?",
+      "Ek glucose se is kadam mein do NADH bante hain, kyunki yeh kadam har pyruvate ke liye ek baar, yaani ek glucose ke liye do baar chalta hai.",
+      "Saath mein do CO₂ nikalte hain, aur do acetyl CoA aage badhte hain.",
+      "Carbon ka hisaab dekho: glucose ke chhe carbon mein se do CO₂ bankar nikal gaye, aur chaar carbon do acetyl CoA mein aage chale.",
+      "Glycolysis mein toh ek bhi CO₂ nahi bana tha; is tarah respiration ka pehla CO₂ yahin, matrix mein, banta hai.",
+      "Dukaan mein bhi do ganne aaye, toh do gilaas bhare aur do tukde phok gire."
+     ],
+     "roles": [
+      "link",
+      "known",
+      "known",
+      "ask",
+      "answer",
+      "fact",
+      "plain",
+      "plain",
+      "picture"
+     ],
+     "uses": [
+      "f50",
+      "f51",
+      "f52"
+     ],
+     "terms": [],
+     "screen": "Ek glucose (chhe carbon ke gole) do teen-carbon hisson mein; dono PGAL; aakhir mein do pyruvate; dono par wahi kadam: 2 NADH, 2 CO₂, 2 acetyl CoA; carbon ki ginti 6 = 2 (CO₂) + 4 (do acetyl); matrix mein 'pehla CO₂ yahin' ka nishaan; dukaan: do ganne, do gilaas, do tukde phok.",
+     "outside_book": "PGAL ki wajah se kadam ka do baar chalna; respiration ka pehla CO₂ isi kadam mein. Book ke shabd 'two molecules of NADH' ko 'do NADH' kaha gaya hai: yeh koi naya term nahi, bas ginti hai, isliye English tukda bolne ki jagah ginti saaf boli gayi.",
+     "prepares": [],
+     "answer": "",
+     "watch_out": ""
+    },
+    {
+     "id": "12.4-k9",
+     "kind": "checkpoint",
+     "teaches": [],
+     "recalls": [],
+     "says": [
+      "Ab ek baat par gaur karo: is kadam ko har baar ek khaali NAD⁺ chahiye, jo hydrogen le sake.",
+      "Aur matrix ka bhara NADH tabhi khaali hota hai, jab uske electron aage badh kar O₂ tak pahunch jaate hain.",
+      "Ruko, pehle khud socho: agar O₂ na mile, toh kya yeh pehla kadam chalta rahega, jabki isme O₂ seedhe lagti hi nahi?",
+      "Aapne socha hoga ki yeh kadam bhi ruk jaayega, aur yahi sahi hai.",
+      "O₂ na ho, toh NADH ke electron aage nahi ja paate, aur NADH bhare ke bhare pade rehte hain.",
+      "Khaali NAD⁺ khatam hote hi hydrogen lene wala koi nahi bachta, aur pyruvate dehydrogenase ka kaam ruk jaata hai.",
+      "Dukaan mein bhi graahak na aaye, toh gilaas bhare ke bhare pade rehte hain, aur kolhu ruk jaata hai.",
+      "Tab cell kya karti hai, yeh aap pichhli film mein dekh chuke ho: fermentation, jahan cytoplasm ka NADH apna hydrogen pyruvate wale raaste mein hi de deta hai.",
+      "Isliye O₂ sirf aakhir mein kaam aati hai, phir bhi uske bina matrix aur membrane dono ke kaam ruk jaate hain."
+     ],
+     "roles": [
+      "known",
+      "known",
+      "ask",
+      "answer",
+      "why",
+      "why",
+      "picture",
+      "link",
+      "why"
+     ],
+     "uses": [
+      "f18",
+      "f38"
+     ],
+     "terms": [],
+     "screen": "Sawaal screen par, chhoti ghadi ke saath; khaali gilaas NAD⁺ aur bhara gilaas NADH; O₂ ka raasta band: NADH bhare ke bhare, NAD⁺ khatam, pyruvate dehydrogenase par 'ruka'; dukaan: graahak nahi, gilaas bhare, kolhu ruka; cytoplasm mein fermentation ka chhota chakkar NAD⁺ wapas banata.",
+     "outside_book": "O₂ na ho toh NAD⁺ khatam, pyruvate dehydrogenase ruk jaata hai; fermentation se jod.",
+     "prepares": [
+      "p013-i6",
+      "p013-i12"
+     ],
+     "answer": "Pyruvate dehydrogenase ko har baar NAD⁺ chahiye; matrix ka NADH sirf electron ko O₂ tak bhej kar hi NAD⁺ banta hai; O₂ na ho toh NADH bhare rehte hain, NAD⁺ khatam, aur matrix ka kaam bhi ruk jaata hai, chahe usme O₂ seedhe na lagti ho; tab cell cytoplasm mein fermentation se NAD⁺ wapas banati hai.",
+     "watch_out": "Galat: 'O₂ sirf aakhri kadam mein lagti hai, isliye matrix ke kaam O₂ ke bina chalte rahenge.' Matrix ke kaam NAD⁺ par chalte hain, aur NAD⁺ wapas tabhi banta hai jab NADH ke electron O₂ tak jaayen."
+    },
+    {
+     "id": "12.4-k10",
+     "kind": "explain",
+     "teaches": [
+      "p006-i11"
+     ],
+     "recalls": [],
+     "says": [
+      "Ab acetyl CoA aage kahan jaata hai?",
+      "Acetyl CoA aage ek gol raaste mein jaata hai.",
+      "Calvin cycle yaad karo: har chakkar ke ant mein RuBP phir ban jaata tha, isliye woh gol raasta tha.",
+      "Jis raaste ka shuruaati molecule har chakkar ke ant mein phir ban jaaye, use cyclic pathway kehte hain; acetyl CoA aisa hi raasta pakadta hai.",
+      "Is gol raaste ka naam hai tricarboxylic acid cycle. Tri yaani teen, aur carboxylic acid yaani COOH group wala acid.",
+      "Naam isliye, kyunki is raaste ka pehla bada molecule teen carboxyl group wala acid hai; woh molecule kaun sa hai, yeh hum aage dekhenge. Chhote mein ise TCA cycle kehte hain.",
+      "Ise zyaadatar Krebs’ cycle kehte hain, Hans Krebs naam ke vaigyanik ke naam par, jinhone sabse pehle is raaste ko elucidate kiya, yaani poora khol kar samjhaaya.",
+      "Krebs ne yeh raasta 1937 mein samjhaaya, aur 1953 mein unhe Nobel puraskaar mila.",
+      "Usi saal Nobel Fritz Lipmann ko bhi mila, jinhone Coenzyme A khoja tha.",
+      "Exam mein aapko iska teesra naam bhi milega, citric acid cycle; teeno naam ek hi raaste ke hain, aur yeh naam kyon pada, yeh aage dekhenge.",
+      "Ek exam ki baareek baat: pyruvate se acetyl CoA banne wala kadam glycolysis ko Krebs’ cycle se jodta hai, isliye ise link reaction bhi kehte hain. Yeh cycle ka hissa nahi, usse pehle ka kadam hai.",
+      "Pyruvate ke poore oxidation ke baaki do CO₂ isi gol raaste mein nikalte hain, acetyl ke do carbon ke badle.",
+      "Kaun se carbon nikalte hain, isme ek baareek baat chhupi hai, jo hum aage dekhenge.",
+      "Yaani dukaan ka kaam abhi khatam nahi hua; acetyl ke hisaab ka bacha ras abhi is gol raaste mein nikalna hai."
+     ],
+     "roles": [
+      "ask",
+      "answer",
+      "known",
+      "term",
+      "term",
+      "why",
+      "term",
+      "fact",
+      "fact",
+      "fact",
+      "fact",
+      "fact",
+      "link",
+      "picture"
+     ],
+     "uses": [
+      "f53",
+      "f67",
+      "f54",
+      "f55",
+      "f56",
+      "f57",
+      "f58",
+      "f59",
+      "f60"
+     ],
+     "terms": [
+      {
+       "term": "cyclic pathway",
+       "meaning": "aisa raasta jiska shuruaati molecule har chakkar ke ant mein phir ban jaata hai"
+      },
+      {
+       "term": "tricarboxylic acid cycle",
+       "meaning": "TCA cycle; tri = teen, carboxylic acid = COOH wala acid"
+      },
+      {
+       "term": "Krebs’ cycle",
+       "meaning": "TCA cycle ka doosra naam, Hans Krebs ke naam par, jinhone ise sabse pehle samjhaaya"
+      },
+      {
+       "term": "link reaction",
+       "meaning": "pyruvate se acetyl CoA ka kadam, jo glycolysis ko Krebs’ cycle se jodta hai"
+      }
+     ],
+     "screen": "Acetyl CoA gol raaste ke darwaze par; Calvin cycle ki chhoti yaad (RuBP wapas banta); 'tri + carboxylic acid' naam ke hisse, teen COOH wala molecule (uska naam chhupa, sawaal ka nishaan); TCA cycle; Hans Krebs ka naam aur 1937; 1953 ka Nobel: Krebs aur Fritz Lipmann (Coenzyme A); ek raaste ke teen naam: TCA cycle, Krebs’ cycle, citric acid cycle; 'link reaction': glycolysis → [pyruvate → acetyl CoA] → Krebs’ cycle; ginti: ek pyruvate ke teen CO₂ = 1 yahan + 2 gol raaste mein (carbon par sawaal ka nishaan); dukaan mein baaki ras abhi baaki.",
+     "outside_book": "Cyclic ka arth (Calvin cycle se jod); naam ke hisse; Krebs 1937, Nobel 1953, Lipmann aur Coenzyme A; citric acid cycle naam; link reaction; baaki do CO₂ ka hisaab.",
+     "prepares": [],
+     "answer": "",
+     "watch_out": ""
+    },
+    {
+     "id": "12.4-k11",
+     "kind": "retell",
+     "teaches": [],
+     "recalls": [],
+     "says": [
+      "Ab shuruaat ka sawaal phir se: glycolysis ke baad CO₂ banta kahan hai, aur O₂ kaam kahan aati hai?",
+      "Glycolysis ke baad CO₂ banta hai matrix mein, pyruvate ke carbon se, jab uske hydrogen kadam-dar-kadam hataaye jaate hain. Pehla CO₂ pyruvate dehydrogenase wale kadam mein hi nikalta hai.",
+      "Aur O₂ kaam aati hai inner membrane par: woh carbon ko jalaati nahi, balki electron ki aakhri lene wali hai, aur is safar ke saath ATP banta hai.",
+      "Poora safar ek baar: pyruvate cytoplasm se matrix mein aaya, pyruvate dehydrogenase ne ek CO₂ nikaala aur ek NADH banaya, aur bacha acetyl, CoA ke saath, gol raaste ke darwaze par pahuncha.",
+      "Acetyl ke do carbon is gol raaste mein jaakar kya bante hain, aur raasta ghoom kar shuru par kaise lautta hai, yeh aage hum dekhenge."
+     ],
+     "roles": [
+      "ask",
+      "answer",
+      "answer",
+      "fact",
+      "link"
+     ],
+     "uses": [
+      "f13",
+      "f18",
+      "f24",
+      "f32"
+     ],
+     "terms": [],
+     "screen": "Shuruaat ka sawaal phir screen par; matrix mein pyruvate ke carbon se CO₂ banta; inner membrane par O₂ electron leti, saath-saath ATP; poora safar ek line mein: cytoplasm → matrix → pyruvate dehydrogenase (CO₂, NADH) → acetyl CoA gol raaste ke darwaze par; aakhir mein gol raasta sawaal ke nishaan ke saath khula.",
+     "outside_book": "",
+     "prepares": [],
+     "answer": "",
+     "watch_out": ""
+    }
+   ],
+   "bridge": ""
+  }
+ ]
+}
