@@ -1,0 +1,130 @@
+{
+ "Railway line": {
+  "names": [
+   "aakhri station par utarna",
+   "Acetyl CoA",
+   "Acetyl CoA station",
+   "Amino acid",
+   "ATP battery",
+   "bagal ka platform",
+   "Banane ka teer",
+   "beech ke station par chadhna",
+   "beech ke station par utar kar kaarkhane jaana",
+   "Carbohydrates",
+   "Carbon",
+   "chadhna",
+   "Fat molecule",
+   "Fatty acid",
+   "Fructose",
+   "Fructose-6-phosphate",
+   "Fructose-6-phosphate (chhota station)",
+   "Gaadi",
+   "Glucose",
+   "Glucose 6-phosphate station (pehla)",
+   "Glycerol",
+   "Kaarkhana",
+   "Krebs' cycle",
+   "Krebs' cycle ka gol chakkar",
+   "NH₂",
+   "Patri",
+   "pehle station par chadhna",
+   "PGAL station",
+   "Protease",
+   "Protein zanjeer",
+   "Pyruvic acid station",
+   "sawaari",
+   "station",
+   "Station board",
+   "Tel",
+   "Todne ka teer",
+   "Ugta beej",
+   "utar kar kaarkhane jaana",
+   "utarna",
+   "α-ketoglutaric acid padaav"
+  ],
+  "people": false,
+  "parts": [
+   "Fatty acid",
+   "Gaadi",
+   "Carbon",
+   "Krebs' cycle",
+   "Fructose",
+   "Amino acid",
+   "NH₂",
+   "Banane ka teer",
+   "Kaarkhana",
+   "Tel",
+   "Acetyl CoA"
+  ],
+  "levels": false,
+  "air": false,
+  "flow": "gaadi patri par station se station chalti rahe, dibbon mein carbon ki sawaari baithi rahe",
+  "dive_from": "",
+  "turn_after": "Railway line"
+ },
+ "Pakta sarson ka beej": {
+  "names": [
+   "beej",
+   "patti (upar)",
+   "phalli",
+   "Sarson ke beej",
+   "Sawaal ka nishaan",
+   "Sucrose",
+   "Tel"
+  ],
+  "people": false,
+  "parts": [
+   "Sucrose",
+   "Sarson ke beej",
+   "Tel"
+  ],
+  "levels": false,
+  "air": false,
+  "flow": "patti se sucrose phalli mein aata rahe aur beej mein tel ki boondein badhti rahein",
+  "dive_from": "",
+  "turn_after": ""
+ },
+ "Beej ki koshika": {
+  "names": [
+   "Acetyl CoA",
+   "Fatty acid",
+   "Kaarkhana",
+   "kaarkhana (daayein)",
+   "Pakta sarson ka beej",
+   "Pyruvic acid",
+   "Sucrose"
+  ],
+  "people": false,
+  "parts": [
+   "Acetyl CoA",
+   "Kaarkhana"
+  ],
+  "levels": false,
+  "air": false,
+  "flow": "upar se sugar andar aata rahe",
+  "dive_from": "",
+  "turn_after": ""
+ },
+ "Do indhan": {
+  "names": [
+   "CO₂",
+   "CO₂ bahar",
+   "Glucose",
+   "glucose (baayein)",
+   "O₂",
+   "O₂ andar (upar)",
+   "Railway line",
+   "Sawaal ka nishaan",
+   "Tel",
+   "tel (daayein)",
+   "thylakoid"
+  ],
+  "people": false,
+  "parts": [],
+  "levels": false,
+  "air": false,
+  "flow": "dono indhan halke jalte rahein: O₂ andar aaye, CO₂ bahar jaaye",
+  "dive_from": "",
+  "turn_after": ""
+ }
+}
