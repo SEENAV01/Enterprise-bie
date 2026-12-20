@@ -1,0 +1,90 @@
+{
+ "gaps": [
+  "world 'Tel wale beej': no map",
+  "line 2: teer 'ghani energy → tel ka bhandaar', but no two ends for it in the map of 'Tel wale beej'",
+  "world 'Tarazu': no map",
+  "line 3: naapna, but the map gives no two levels to measure between",
+  "world 'Tel wale beej': no map",
+  "line 4: bharna-khaali, but the map has none of the places ['Sarson ke beej', 'Tel', 'Energy ki chingari']",
+  "world 'Ugta beej': no map",
+  "line 6: the map of 'Ugta beej' has no place 'beej'",
+  "line 6: the map of 'Ugta beej' has no place 'jad (neeche)'",
+  "line 6: the map of 'Ugta beej' has no place 'beej'",
+  "line 6: the map of 'Ugta beej' has no place 'ankur (upar)'",
+  "world 'Railway line': no map",
+  "line 7: the map of 'Railway line' has no place 'bagal ka platform'",
+  "line 7: the map of 'Railway line' has no place 'PGAL station'",
+  "line 7: the map of 'Railway line' has no place 'bagal ka platform'",
+  "line 7: the map of 'Railway line' has no place 'Acetyl CoA station'",
+  "line 7: aana-jaana, but none of ['Tel', 'Glycerol', 'Fatty acid', 'Station board'] is a thing BIE can move",
+  "world 'Ugta beej': no map",
+  "line 8: bharna-khaali, but nothing of the kit fills and no water rises",
+  "world 'Teen bhandaar': no map",
+  "world 'Protein wale beej': no map",
+  "world 'Protein zanjeer paas se': no map",
+  "line 13: tootna with no wrong idea drawn before it and nothing BIE can split",
+  "line 16: tootna with no wrong idea drawn before it and nothing BIE can split",
+  "line 17: tootna with no wrong idea drawn before it and nothing BIE can split",
+  "world 'Railway line': no map",
+  "line 18: the map of 'Railway line' has no place 'bagal ka platform'",
+  "line 18: the map of 'Railway line' has no place 'gaadi ka darwaza'",
+  "line 18: the map of 'Railway line' has no place 'bagal ka platform'",
+  "line 18: aana-jaana, but none of ['Amino acid', 'NH₂', 'Gaadi'] is a thing BIE can move",
+  "world 'Protein zanjeer paas se': no map",
+  "line 20: screen words 'DE': no table says how to show them",
+  "line 21: the map of 'Protein zanjeer paas se' has no place 'alag amino acids (beech)'",
+  "line 21: the map of 'Protein zanjeer paas se' has no place 'pyruvic acid (neeche baayein)'",
+  "line 21: the map of 'Protein zanjeer paas se' has no place 'alag amino acids (beech)'",
+  "line 21: the map of 'Protein zanjeer paas se' has no place 'acetyl CoA (neeche beech)'",
+  "line 21: the map of 'Protein zanjeer paas se' has no place 'alag amino acids (beech)'",
+  "line 21: the map of 'Protein zanjeer paas se' has no place \"Krebs' cycle (neeche daayein)\"",
+  "line 21: aana-jaana, but none of ['Carbon ka dhaancha'] is a thing BIE can move",
+  "line 23: the map of 'Protein zanjeer paas se' has no place 'alag amino acids (beech)'",
+  "line 23: the map of 'Protein zanjeer paas se' has no place 'acetyl CoA (neeche beech)'",
+  "line 23: the map of 'Protein zanjeer paas se' has no place 'alag amino acids (beech)'",
+  "line 23: the map of 'Protein zanjeer paas se' has no place \"Krebs' cycle (neeche daayein)\"",
+  "line 23: aana-jaana, but none of ['Carbon ka dhaancha', 'Acetyl CoA', \"Krebs' cycle\"] is a thing BIE can move",
+  "line 26: the map of 'Protein zanjeer paas se' has no place 'alag amino acids (beech)'",
+  "line 26: the map of 'Protein zanjeer paas se' has no place \"Krebs' cycle (neeche daayein)\"",
+  "line 26: aana-jaana, but none of [\"Krebs' cycle\", 'α-ketoglutaric acid', 'Oxaloacetic acid'] is a thing BIE can move",
+  "world 'Railway line': no map",
+  "line 27: the map of 'Railway line' has no place 'bagal ka platform'",
+  "line 27: the map of 'Railway line' has no place 'Pyruvic acid station'",
+  "line 27: the map of 'Railway line' has no place 'bagal ka platform'",
+  "line 27: the map of 'Railway line' has no place 'α-ketoglutaric acid padaav'",
+  "line 27: the map of 'Railway line' has no place 'bagal ka platform'",
+  "line 27: the map of 'Railway line' has no place 'Oxaloacetic acid padaav'",
+  "line 27: aana-jaana, but none of ['Alanine', 'Glutamic acid', 'Aspartic acid', 'NH₂', 'Station board'] is a thing BIE can move"
+ ],
+ "shots": 12,
+ "lines": 27,
+ "jagah": [],
+ "missing_voices": 0,
+ "checks": {
+  "problems": [
+   "2 shots cut instead of diving; the film is one world: every shot after the first dives into a point of the picture before it (at most one cut)",
+   "S2: the aside maps the analogy in a pin (\"baandh = membrane\")",
+   "S5: the aside maps the analogy in a pin (\"baandh = membrane\")",
+   "S7: the aside maps the analogy in a pin (\"baandh = membrane\")",
+   "S10: the aside maps the analogy in a pin (\"baandh = membrane\")",
+   "S12: the aside maps the analogy in a pin (\"baandh = membrane\")"
+  ],
+  "pictures": [
+   "picture protein-zanjeer: CF0 ring is \"turquoise\", but this book draws it amber (colour key from the golden film 11.6.3a, rule R14)"
+  ]
+ },
+ "fixes": [
+  "line 3 dekhna: 'tarazu par ek gram tel aur ek gram starch; tel se starch ki dugni se zyada chingariyaan niklein, aur tel wala palda jhuk jaaye' -> 'tarazu par ek gram tel aur ek gram starch; danda seedha rahe, kyunki vazan barabar hai; dono palde se energy ki chingariyaan upar uthein, aur tel wale palde ke upar chingariyon ka dher starch wale se dugne se bhi zyada ooncha ho'",
+  "line 19 dekhna: 'do hisson mein: alanine aur pyruvic acid ka carbon dhaancha ek jaisa; alanine par NH₂ jhanda chamke, pyruvic acid par woh jagah khaali' -> 'do hisson mein: alanine aur pyruvic acid ka carbon dhaancha ek jaisa; alanine par NH₂ jhanda chamke, pyruvic acid par us jagah NH₂ nahi, wahan ek O hai'",
+  "line 27 dekhna: 'alanine pyruvic acid station par, glutamic acid α-ketoglutaric acid padaav par, aspartic acid oxaloacetic acid padaav par chadhe; har ek ka dhaancha board ke molecule se mile' -> 'alanine, glutamic acid aur aspartic acid platform par pehle apna NH₂ jhanda chhodein, phir bacha dhaancha apne station par chadhe: alanine pyruvic acid station par, glutamic acid α-ketoglutaric acid padaav par, aspartic acid oxaloacetic acid padaav par; har ek ka dhaancha board ke molecule se mile'",
+  "line 27 cheezein: ['Alanine', 'Glutamic acid', 'Aspartic acid', 'Station board'] -> ['Alanine', 'Glutamic acid', 'Aspartic acid', 'NH₂', 'Station board']"
+ ],
+ "sawaal": {
+  "asked": 18,
+  "passed": 17,
+  "failed": [
+   "L2: 'ghani energy → tel ka bhandaar' is on the screen — 'ghani energy → tel ka bhandaar' not shown"
+  ],
+  "unchecked": 44
+ }
+}
