@@ -7330,3 +7330,21 @@ Research record (register form, in proportion).
 - **Length.** Both writers write 2,700-4,000 words for book headings of 200-800 words; both readers called both too long
   and repetitive in places (the same summary twice, the question repeated word for word before its answer). Not cut
   yet: Navin, 20 December: shorter only where truly needless, never at the cost of the teaching he wants.
+
+## 20 December 2026: a name the book prints wrong is asked in its correct form (PR `seekh-book-name-slips`)
+
+- **Problem.** In the six-heading test, all three scripts of 12.4.1 (today's writer, the new-session writer and the lean
+  way) taught FAD as it is: "NAD⁺ par plus ka nishaan hai, FAD par koi nishaan nahi". The book prints FAD⁺ in 12.4.1, in
+  Figure 12.3 and in its summary equation; FAD carries no charge. Navin's rule of 4 December ("the correct names are
+  taught straight, the misprint stays on the review page") says the writers were right, yet BIE's check of the book's
+  names sent all three back `needs_fix` for "FAD⁺ never said", and each writer spent turns on it. Claude's own science
+  check then made the same slip: its finding on today's writer's 12.4.1 (job x1a) asked for the book's FAD⁺ to be
+  said. Kept as evidence; the checklist now says a misprint is never asked for.
+- **Change.** `naam.NAME_SLIPS` (the book's form -> the correct form, with the book; FAD⁺ -> FAD, kebo112), used by
+  `studio_script.unsaid_names` to ask for the correct form in place of the book's; and a `naam.TERM_RULES` entry, so a
+  script line that says FAD⁺ (or FAD+) is a finding in the writer's self-check, while an equation's "FAD + 2H₂O" is left
+  alone. The self-check's `book_names` now shows the writer the book's four FAD⁺ with the right form. Code, not AI.
+- **Measured.** The three 12.4.1 scripts of the test: 1 problem each (the false FAD⁺) to 0. Tests: the new naam and
+  script tests; the naam, script, writer, game, film and dub suites and every passed heading pass (one known local
+  failure: rdkit is not installed in the cloud workspace). Merged after the test's 12.4.1 jobs, so the two writers'
+  repairs run under one rule.

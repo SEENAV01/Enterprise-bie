@@ -83,7 +83,7 @@ import math
 import re
 from pathlib import Path
 
-from . import chapter_file, studio_naksha
+from . import chapter_file, naam, studio_naksha
 from .studio import parse
 from .studio_book import CAUTION
 from .studio_film import SENTENCE_END as SENTENCE, TEACHER_OPENERS, _content_words, _spoken_words, opener_habit
@@ -859,14 +859,17 @@ def _in_text(term: str, text: str) -> bool:
 
 
 def unsaid_names(heading: dict, chapter: dict, points: list) -> list:
-    """The book's short forms and formulas of this heading's items that no line of the heading says: [(name, item id)]."""
+    """The book's short forms and formulas of this heading's items that no line of the heading says: [(name, item id)].
+    A name the book prints wrong (``naam.NAME_SLIPS``: FAD⁺) is asked in its correct form (FAD)."""
     items = chapter.get("items") or {}
     said = " ".join(line for p in points for line in p.get("says") or [])
+    slips = {_plain(wrong): right for wrong, (right, _) in naam.NAME_SLIPS.items()}
     out = []
     for row in heading.get("rows") or [{"id": i} for i in heading["items"]]:
         if row["id"] not in heading["items"]:
             continue
         for name in book_names((items.get(row["id"]) or {}).get("content", "")):
+            name = slips.get(_plain(name), name)
             if not _term_in(name, said) and name not in [n for n, _ in out]:
                 out.append((name, row["id"]))
     return out

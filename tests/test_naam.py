@@ -90,6 +90,16 @@ class TheKhakasLastTerms(unittest.TestCase):
                      "Break in the Monsoon: a dry spell", "the retreating monsoon season", "the monsoon may burst in June"):
             self.assertEqual([f for f in naam.check(text) if f["kind"] == "term"], [], text)
 
+    def test_the_books_fad_plus_is_a_slip_and_an_equations_plus_is_not(self):
+        # 20 December 2026: kebo112 prints FAD⁺; a script that says it copies the book's slip
+        for text in ("Kitaab ise FAD⁺ likhti hai.", "Pyruvic acid + 4NAD+ + FAD+ + 2H2O + ADP + Pi"):
+            found = [f for f in naam.check(text) if f["kind"] == "term"]
+            self.assertTrue(found and "FAD carries no charge" in found[0]["why"], (text, found))
+        for text in ("Pyruvic acid + 4NAD⁺ + FAD + 2 H₂O + ADP + Pi", "FAD reduce hokar FADH₂ banta hai.",
+                     "NAD⁺ par plus ka nishaan hai, par FAD par koi nishaan nahi."):
+            self.assertEqual([f for f in naam.check(text) if f["kind"] == "term"], [], text)
+        self.assertEqual(naam.NAME_SLIPS["FAD⁺"][0], "FAD")
+
     def test_the_park_renamed(self):
         found = naam.check("Grasslands and sholas in Indira Gandhi National Park, Annamalai, Western Ghats")
         self.assertEqual([(f["kind"], f["says"]) for f in found], [("renamed", "Indira Gandhi National Park")])

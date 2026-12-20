@@ -801,6 +801,17 @@ class PadhaiPehle(unittest.TestCase):
         kinds = {k: sum(1 for f in passed["facts"] if f["kind"] == k) for k in studio_script.BAAT_KINDS}
         self.assertEqual(kinds, {"book": 7, "word": 7, "base": 5, "label": 8, "extra": 1})
 
+    def test_a_name_the_book_prints_wrong_is_asked_in_its_correct_form(self):
+        # 20 December 2026: kebo112's 12.4.1 prints FAD⁺; all three writers taught FAD (Navin, 4 December 2026: the correct
+        # names are taught straight) and were sent back for "FAD⁺ never said"
+        ch = {"items": {"p7-i3": {"content": "three points where NAD⁺ is reduced to NADH + H⁺ and one point where FAD⁺ is "
+                                             "reduced to FADH₂"}}}
+        heading = {"number": "12.4.1", "items": ["p7-i3"], "rows": [{"id": "p7-i3"}]}
+        right = [{"id": "c1", "says": ["Teen jagah NAD⁺ se NADH + H⁺ banta hai, aur ek jagah FAD se FADH₂."]}]
+        self.assertEqual(studio_script.unsaid_names(heading, ch, right), [])
+        silent = [{"id": "c1", "says": ["Teen jagah NAD⁺ se NADH + H⁺ banta hai, aur ek jagah FADH₂ banta hai."]}]
+        self.assertEqual(studio_script.unsaid_names(heading, ch, silent), [("FAD", "p7-i3")])
+
 
 class BolchaalAurKholo(unittest.TestCase):
     """Seekh from BIE s8 (25 November 2026), its 11.6.3 beside the passed rewrite: 28 of its 96 lines said an
