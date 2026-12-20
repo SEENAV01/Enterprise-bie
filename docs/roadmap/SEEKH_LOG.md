@@ -7406,3 +7406,26 @@ Research record (register form, in proportion).
   Codex, or a plan that cannot be read, goes on as before.
 - **Measured.** The plan step a free-plan film no longer spends: 8.7 M tokens and 12 minutes of `w5-film-126f`; the
   check itself costs two local Codex calls and no tokens.
+
+## 21 December 2026: the lean way and the new writer, each with its teacher brief, on 12.2 and 12.4 (research register)
+
+- **Problem.** Navin (20 December, 18:49): the new writer is production; the lean way follows once it is strong; both
+  are to be made strong from every outside review. Baseline: the four-heading test (lean 7.4 M with repairs on 12.4.1,
+  three first-write problems; the new writer 37.4 M on four headings).
+- **Hypothesis.** A heading's teacher brief (what the reviewers kept finding, matched to the heading by code) and the
+  self-check's look-again list make both writers clean first time, without more tokens.
+- **Experiment.** 12.2 (glycolysis, a ten-step process with its figure) and 12.4 (aerobic respiration, the link
+  reaction), each by both writers from a blank script (jobs v1b, v1c, v2b, v2c), then BIE's check, Claude's science
+  check with the review checklist, a repair where needed, and blind pages for Gemini and ChatGPT.
+- **Measured.** First write: new 13.2 / 10.7 M, lean 4.2 / 2.7 M (−68 % / −75 %); writer minutes new 36 / 24, lean
+  27 / 22; turns new 100 / 100, lean 56 / 34. BIE's problems: all but one of the first-write problems were the check's
+  own false flags (PR #526); after them lean 0 / 0, new 1 / 0. Claude's science check: new 12.2 one line (glycolysis
+  defined as if only without oxygen; repaired, 1.5 M), the other three none. With repairs: new 25.3 M, lean 6.8 M.
+  Every S-14 case of the two headings was said both ways in all four scripts (fructose-6-phosphate beside the exam's
+  "hexokinase phosphorylates glucose and fructose"; the figure's "triose phosphate" said as an acid; Krebs' cycle "also
+  called aerobic respiration" said as its large part), and the brief's NEET names appeared (succinate dehydrogenase's
+  place in v2c, oxidative decarboxylation, the coenzymes).
+- **Limits.** Two headings; the teaching quality waits for the blind reviews (Gemini, ChatGPT) and Navin. The look-again
+  list's "echo" item and the brief's 20-25 % lesson went against Navin's decided rules A4 and B3 (an answer opens with
+  its question's words; the recap and the end's question asked again): found the same day in the writers' memories
+  (v1c, v2c) and in Navin's passed Chapter 11, and corrected (next entry).
