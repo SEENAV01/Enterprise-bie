@@ -1,0 +1,135 @@
+{
+ "schema": "bie.studio-run/1",
+ "section": "studio",
+ "stage": "script",
+ "status": "ok",
+ "maker": "claude (Claude Code on Navin's Claude plan, the bie-script-writer skill)",
+ "model": "opus, effort xhigh",
+ "cost": {
+  "total_inr": 0.0
+ },
+ "error": null,
+ "memory": "whole",
+ "layout": "file",
+ "lean": true,
+ "briefs": 1,
+ "base_session": false,
+ "usage": {
+  "input_tokens": 2677864,
+  "output_tokens": 156615
+ },
+ "turns": 34,
+ "writer_reply": "12.4 — 171 sentences, 0 problems left in BIE's check.\n\n- The heading is in `work/script.json`. That file had no headings before, so nothing else changed.\n- One note from the whole-book reading for 12.4 was not used: the clash between \"4 H⁺ per ATP\" and \"3 ATP per NADH\". Heading 12.4 itself never gives an ATP count, so it belongs to whoever writes 12.4.2 and 12.5. I've noted it in `YAADEIN_NEW.md`.",
+ "notional_usd": 5.737256399999999,
+ "turn_log": {
+  "calls": 16,
+  "tools": {
+   "Read": 13,
+   "Bash": 8,
+   "Grep": 7,
+   "Write": 3,
+   "Edit": 2
+  },
+  "reads": {
+   ".claude/skills/bie-script-writer/SKILL.md": 1,
+   "work/book/12.4.md": 1,
+   "work/brief/12.4.md": 1,
+   "work/FORMAT.json": 1,
+   ".claude/skills/bie-script-writer/references/navin-ki-baatein.md": 1,
+   "bie/brain/namuna/script_11.6.3.json": 1,
+   ".claude/skills/bie-script-writer/references/jode.md": 1,
+   ".claude/skills/bie-script-writer/references/yaadein.md": 1,
+   "work/jaanch.json": 1,
+   ".claude/skills/bie-script-writer/references/benchmark-11.6.2.json": 1,
+   "work/book/12.3.md": 1,
+   "work/book/12.4.1.md": 1,
+   "work/book/exercises.md": 1
+  },
+  "writes": {
+   "Write work/script.json": 2,
+   "Edit work/script.json": 2,
+   "Write work/YAADEIN_NEW.md": 1
+  },
+  "checks": 5,
+  "searches": {
+   "\\\"uses\\\"|\\['uses'\\]|get\\(\\\"uses\\\"|get\\('uses' @ bie/brain/studio_script.py": 1,
+   "\"12\\.4\" @ work/naksha.json": 1,
+   "ROLES|\\\"roles\\\"|get\\(\\\"roles\\\"\\) @ bie/brain/studio_script.py": 1,
+   "QUESTION_SHARE =|GALAT_MAX =|p.get\\(\"recalls\"\\)|p.get\\(\"prep @ bie/brain/studio_script.py": 1,
+   "^FORWARD|^FRAGMENT|^BACK|later_terms = @ bie/brain/studio_script.py": 1,
+   "PROCESS_FROM|\"retell\"|\"overview\" @ bie/brain/studio_script.py": 1,
+   "does not open with its question's words @ bie/brain/studio_script.py": 1
+  },
+  "read_in_pieces": {
+   "work/book/12.4.1.md": 1
+  },
+  "context": {
+   "first": 35193,
+   "last": 280736,
+   "max": 280736,
+   "per_call": [
+    35193,
+    47487,
+    49129,
+    87362,
+    103775,
+    112871,
+    114786,
+    142968,
+    148102,
+    209623,
+    241467,
+    273794,
+    275546,
+    276572,
+    278453,
+    280736
+   ]
+  }
+ },
+ "rewritten": [
+  "12.4"
+ ],
+ "problems": {},
+ "script": {
+  "headings": 1,
+  "points": 11,
+  "summary_taught": 0,
+  "summary": 12,
+  "exercises_prepared": 3,
+  "exercises": 12,
+  "checkpoints": 1,
+  "sentences": 122,
+  "words": 2547,
+  "minutes": 20,
+  "covered": 8,
+  "coverable": 125,
+  "analogies": 0,
+  "examples": 1,
+  "real_world": 0,
+  "outside_book": 9,
+  "questions": 10,
+  "question_share": 0.058,
+  "fragments": 0,
+  "retells": 1,
+  "facts": 54,
+  "english_heavy": 0,
+  "english_share": 0.04,
+  "goals": 1,
+  "baatein": {
+   "book": 10,
+   "word": 18,
+   "base": 9,
+   "label": 1,
+   "extra": 16
+  },
+  "names_unsaid": 0,
+  "galat": 2,
+  "misaal": 1,
+  "bolchaal": 0,
+  "unopened": 0,
+  "book_figure": 0
+ },
+ "forks_deleted": 0,
+ "minutes": 21.6
+}
