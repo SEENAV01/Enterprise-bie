@@ -760,8 +760,14 @@ def exercises(chapter: dict) -> list:
 
 
 def first_terms(heading: dict) -> list:
-    """The terms the chapter opens (★) in this heading's items: [(term, item id)]."""
-    return [(t["term"], row["id"]) for row in heading["rows"] for t in row.get("terms") or [] if t.get("first_here")]
+    """The terms the chapter opens (★) in this heading's items: [(term, item id)]; not a count the map marked as a term
+    ("two molecules of NADH" in the Chapter 12 map: job v2b, 12.4, was sent back for saying "do NADH")."""
+    return [(t["term"], row["id"]) for row in heading["rows"] for t in row.get("terms") or []
+            if t.get("first_here") and not COUNTED.match(str(t.get("term") or ""))]
+
+
+COUNTED = re.compile(r"(?i)^\s*(?:one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|\d+)\s+"
+                     r"(?:molecules?|moles?|atoms?|pairs?)\s+of\s+")
 
 
 def later_terms(heads: list, n: int) -> list:
@@ -973,9 +979,16 @@ def unsaid_names(heading: dict, chapter: dict, points: list) -> list:
         if row["id"] not in heading["items"]:
             continue
         for name in book_names((items.get(row["id"]) or {}).get("content", "")):
-            if not _term_in(name, said) and name not in [n for n, _ in out]:
+            # a word the page glued to its number ("Fructose1,6-bisphosphate" read as "Fructose1": job v1c, 12.2) is
+            # said when the word and the number are said apart ("fructose 1,6-bisphosphate")
+            spaced = GLUED.sub(r"\1 \2", name)
+            if not _term_in(name, said) and not (spaced != name and _term_in(spaced, said)) \
+                    and name not in [n for n, _ in out]:
                 out.append((name, row["id"]))
     return out
+
+
+GLUED = re.compile(r"([A-Za-z][a-z]{2,})(\d)")
 
 
 def bolchaal(sentence: str, keep=frozenset()) -> list:
@@ -1049,8 +1062,8 @@ STOPWORDS = frozenset("the and that this with from for are was were which into i
 def _names(term: str) -> list:
     """The book's names a fact's term holds: one, or several joined by ";" (job s11 joined a figure's labels into one fact,
     "Stroma (low H⁺); Stroma", and the check that the term is said made the maker say "PQ; PQH₂; Plastoquinone wale
-    carrier" aloud)."""
-    return [n.strip() for n in re.split(r"[;|]", term or "") if n.strip()]
+    carrier" aloud); and by " / " (job v1c, 12.2: the figure's marks "6C / 3C / 2 ×" in one fact, each said by itself)."""
+    return [n.strip() for n in re.split(r"[;|]|\s/\s", term or "") if n.strip()]
 
 
 def _kind(fact: dict) -> str:
