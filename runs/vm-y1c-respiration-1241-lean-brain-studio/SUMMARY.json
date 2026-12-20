@@ -1,0 +1,154 @@
+{
+ "schema": "bie.studio-run/1",
+ "section": "studio",
+ "stage": "script",
+ "status": "needs_fix",
+ "maker": "claude (Claude Code on Navin's Claude plan, the bie-script-writer skill)",
+ "model": "opus, effort xhigh",
+ "cost": {
+  "total_inr": 0.0
+ },
+ "error": null,
+ "memory": "whole",
+ "layout": "file",
+ "lean": true,
+ "base_session": false,
+ "usage": {
+  "input_tokens": 4422557,
+  "output_tokens": 209685
+ },
+ "turns": 49,
+ "writer_reply": "12.4.1 · 252 sentences · 1 problem left, kept on purpose: the self-check wants the book's \"FAD⁺\" said aloud. That plus sign is a misprint in the book (FAD carries no charge), so the script says FAD and tells the child \"FAD par plus nahi\", without saying the book is wrong; the reason is in `outside_book`.",
+ "notional_usd": 7.735697600000001,
+ "turn_log": {
+  "calls": 25,
+  "tools": {
+   "Grep": 17,
+   "Read": 13,
+   "Bash": 9,
+   "Write": 4,
+   "Edit": 4,
+   "Glob": 1
+  },
+  "reads": {
+   "bie/brain/studio_script.py": 3,
+   ".claude/skills/bie-script-writer/SKILL.md": 1,
+   "work/book/12.4.1.md": 1,
+   "work/jaanch.json": 1,
+   "bie/brain/namuna/script_11.6.3.json": 1,
+   ".claude/skills/bie-script-writer/references/navin-ki-baatein.md": 1,
+   ".claude/skills/bie-script-writer/references/jode.md": 1,
+   ".claude/skills/bie-script-writer/references/yaadein.md": 1,
+   "work/book/12.4.md": 1,
+   ".claude/skills/bie-script-writer/references/benchmark-11.7.2.json": 1,
+   "work/book/exercises.md": 1
+  },
+  "writes": {
+   "Edit work/script.json": 4,
+   "Write work/script.json": 3,
+   "Write work/YAADEIN_NEW.md": 1
+  },
+  "checks": 5,
+  "searches": {
+   "12\\.4\\.1 @ work/naksha.json": 2,
+   "\"title\": \"(Carbon nikla, OAA wapas aaya|TCA: carbon nikalta  @ work/naksha.json": 2,
+   "\\\"roles\\\"|\\['roles'\\]|\\.get\\(\\\"roles\\\"|uses @ tools/script_writer_check.py": 1,
+   "12\\.4\\.1.{0,3000} @ work/naksha.json": 1,
+   "roles @ bie/brain": 1,
+   "\"section\": ?\"12\\.4\\.1\".{0,1500} @ work/naksha.json": 1,
+   "\"uses\"|uses:|\\\"uses\\\"  @ bie/brain/studio_script.py": 1,
+   ".{0,300}12\\.4\\.1.{0,600} @ work/naksha.json": 1,
+   "12\\.4\\.1.{0,180} @ work/naksha.json": 1,
+   "\"(misaal|analogy|analogies|real_world|example|puzzle|goal)[a @ work/naksha.json": 1,
+   "12\\.4\\.1 mein hain.{0,450} @ work/naksha.json": 1,
+   "\"(title|question)\": \"[^\"]*\", \"(question|teaches)\".{0,330} @ work/naksha.json": 1,
+   "\"[a-z_]*(misaal|analog|picture|real)[a-z_]*\": .{0,300} @ work/naksha.json": 1,
+   "substrate|directly synthesised|NADH|FAD|matrix @ work/book/12.2.md": 1,
+   "does not open with its question @ bie/brain": 1
+  },
+  "read_in_pieces": {
+   "bie/brain/studio_script.py": 3
+  },
+  "context": {
+   "first": 36520,
+   "last": 354085,
+   "max": 354085,
+   "per_call": [
+    36520,
+    42411,
+    62499,
+    89531,
+    116765,
+    117399,
+    118190,
+    119706,
+    121864,
+    122633,
+    125512,
+    126038,
+    126840,
+    127071,
+    127768,
+    138914,
+    161852,
+    240900,
+    245072,
+    300014,
+    346683,
+    350151,
+    351169,
+    352970,
+    354085
+   ]
+  }
+ },
+ "rewritten": [
+  "12.4.1"
+ ],
+ "problems": {
+  "12.4.1": [
+   "the book writes these here and no line says them: FAD⁺ (p007-i3); say each where its line is taught (open it in plain words when the learner needs its meaning)"
+  ]
+ },
+ "script": {
+  "headings": 1,
+  "points": 13,
+  "summary_taught": 0,
+  "summary": 12,
+  "exercises_prepared": 5,
+  "exercises": 12,
+  "checkpoints": 1,
+  "sentences": 197,
+  "words": 3814,
+  "minutes": 29,
+  "covered": 10,
+  "coverable": 125,
+  "analogies": 1,
+  "examples": 1,
+  "real_world": 0,
+  "outside_book": 12,
+  "questions": 15,
+  "question_share": 0.06,
+  "fragments": 0,
+  "retells": 1,
+  "facts": 96,
+  "english_heavy": 0,
+  "english_share": 0.033,
+  "goals": 1,
+  "baatein": {
+   "book": 19,
+   "word": 23,
+   "base": 14,
+   "label": 20,
+   "extra": 20
+  },
+  "names_unsaid": 1,
+  "galat": 2,
+  "misaal": 1,
+  "bolchaal": 0,
+  "unopened": 0,
+  "book_figure": 0
+ },
+ "forks_deleted": 2,
+ "minutes": 26.8
+}
