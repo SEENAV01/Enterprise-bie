@@ -1,0 +1,185 @@
+{
+ "schema": "bie.studio-run/1",
+ "section": "studio",
+ "stage": "script",
+ "status": "needs_fix",
+ "maker": "claude (Claude Code on Navin's Claude plan, the bie-script-writer skill)",
+ "model": "opus, effort xhigh",
+ "cost": {
+  "total_inr": 0.0
+ },
+ "error": null,
+ "memory": "whole",
+ "layout": "file",
+ "base_session": false,
+ "usage": {
+  "input_tokens": 1248661,
+  "output_tokens": 12383
+ },
+ "turns": 25,
+ "writer_reply": "sahi roop \"FAD\" uske kaaran ke saath padhaya gaya hai, aur point ke `outside_book` mein wajah likhi hai.\n\nDono findings sahi the, isliye dono lines badli:\n\n- **Line 1043 (point k8):**\n  - Pehle: \"hamesha NADH + H⁺ likhte hain.\"\n  - Ab: \"Isliye poora hisaab dikhana ho, toh NAD⁺ ke bhare roop ko NADH + H⁺ likhte hain. Chhote mein sirf NADH bhi likha jaata hai; baat wahi bhare carrier ki hoti hai.\"\n- **Line 1194 (point k10):** ab do lines hain.\n  - \"Kyunki chakkar ke chaar kadam, jo humne abhi gine, hydrogen utaarne ke hain. Wahan utaara hua hydrogen kisi khaali carrier ko hi lena hota hai.\"\n  - \"Khaali carrier na mile, toh yeh kadam ruk jaate hain. Aur inke bina OAA wapas nahi banta, isliye unke saath poora chakkar ruk jaata hai.\"\n  - Yeh pichhle point ki ginti (chaar jagah carrier bhare) aur OAA wali baat se juda hai.\n\nDono points ki `screen` line nayi lines ke hisaab se badli, aur k10 mein ek `why` role joda taaki lines aur roles barabar rahein. Baaki saari lines aur headings waisi ki waisi hain. `YAADEIN_NEW.md` likh diya hai.\n\nDo baatein jo maine nahi badli, kyunki woh is list mein nahi thi:\n- **Line 580** (\"Iska jawab is chakkar ke har mod par milega\") mein wahi \"har mod\" wala dheela daava hai. Ise agli science-jaanch list mein daalna chahiye.\n- Check ne poore 12.4 hisse ki ek baat bhi dikhayi: kitaab \"3 ATP per NADH\" aur \"4 H⁺ per ATP\" dono deti hai, jo aapas mein mel nahi khaate. Yeh 12.4.1 mein nahi aata; is heading mein bas \"yeh hisaab hum aage dekhenge\" kaha gaya hai.",
+ "notional_usd": 1.1219972,
+ "turn_log": {
+  "calls": 17,
+  "tools": {
+   "Read": 9,
+   "Bash": 5,
+   "Edit": 5,
+   "Grep": 4,
+   "Write": 1
+  },
+  "reads": {
+   "work/script.json": 4,
+   ".claude/skills/bie-script-writer/SKILL.md": 1,
+   ".claude/skills/bie-script-writer/references/navin-ki-baatein.md": 1,
+   ".claude/skills/bie-script-writer/references/yaadein.md": 1,
+   ".claude/skills/bie-script-writer/references/jode.md": 1,
+   "work/jaanch.json": 1
+  },
+  "writes": {
+   "Edit work/script.json": 5,
+   "Write work/YAADEIN_NEW.md": 1
+  },
+  "checks": 1,
+  "searches": {
+   "hamesha NADH|har mod par hydrogen @ work/script.json": 1,
+   "\"heading\"|\"number\" @ work/script.json": 1,
+   "hamesha|har mod|har kadam @ work/script.json": 1,
+   "\"id\": \"f(36|39|40|41|47|48|49|74)\" @ work/script.json": 1
+  },
+  "read_in_pieces": {
+   "work/script.json": 4
+  },
+  "context": {
+   "first": 34030,
+   "last": 95507,
+   "max": 95507,
+   "per_call": [
+    34030,
+    37127,
+    42306,
+    65757,
+    66672,
+    67047,
+    67293,
+    68688,
+    77900,
+    83604,
+    84527,
+    88267,
+    91130,
+    91818,
+    93008,
+    93980,
+    95507
+   ]
+  }
+ },
+ "guard": {
+  "12.4.1": {
+   "ok": true,
+   "strayed": [],
+   "moved": false,
+   "added": [
+    "Isliye poora hisaab dikhana ho, toh NAD⁺ ke bhare roop ko NADH + H⁺ likhte hain. Chhote mein sirf NADH bhi likha jaata hai; baat wahi bhare carrier ki hoti hai.",
+    "Kyunki chakkar ke chaar kadam, jo humne abhi gine, hydrogen utaarne ke hain. Wahan utaara hua hydrogen kisi khaali carrier ko hi lena hota hai.",
+    "Khaali carrier na mile, toh yeh kadam ruk jaate hain. Aur inke bina OAA wapas nahi banta, isliye unke saath poora chakkar ruk jaata hai."
+   ],
+   "outside": [],
+   "too_many_added": false,
+   "unfixed": [],
+   "lines_same": 184
+  }
+ },
+ "put_back": [],
+ "rewritten": [
+  "12.4.1"
+ ],
+ "problems": {
+  "12.4.1": [
+   "the book writes these here and no line says them: FAD⁺ (p007-i3); say each where its line is taught (open it in plain words when the learner needs its meaning)"
+  ]
+ },
+ "script": {
+  "headings": 1,
+  "points": 13,
+  "summary_taught": 0,
+  "summary": 12,
+  "exercises_prepared": 4,
+  "exercises": 12,
+  "checkpoints": 1,
+  "sentences": 187,
+  "words": 3529,
+  "minutes": 27,
+  "covered": 10,
+  "coverable": 125,
+  "analogies": 1,
+  "examples": 1,
+  "real_world": 0,
+  "outside_book": 11,
+  "questions": 14,
+  "question_share": 0.053,
+  "fragments": 0,
+  "retells": 1,
+  "facts": 79,
+  "english_heavy": 0,
+  "english_share": 0.03,
+  "goals": 1,
+  "baatein": {
+   "book": 17,
+   "word": 26,
+   "base": 8,
+   "label": 13,
+   "extra": 15
+  },
+  "names_unsaid": 1,
+  "galat": 2,
+  "misaal": 1,
+  "bolchaal": 0,
+  "unopened": 0,
+  "book_figure": 0
+ },
+ "fixes": {
+  "12.4.1": "(1) Line 109 'NAD⁺ ke bhare roop ko hamesha NADH + H⁺ likhte hain' sach nahi: kitaab aur yeh script khud kai jagah sirf NADH likhte hain (jaise '4 NADH', 'NADH aur FADH₂'). Kaho ki poora hisaab dikhana ho toh NADH + H⁺ likhte hain, aur chhote mein sirf NADH bhi likha jaata hai. (2) Line 145 'har mod par hydrogen utaarna hi chakkar ko aage badhata hai' zaroorat se zyada hai: chakkar ke har kadam par hydrogen nahi utarta (citric acid banna, isocitrate banna, GTP wala kadam, fumaric se malic acid, inmein nahi); hydrogen utaarne wale kadam chaar hain. Kaho ki chakkar ke chaar kadam hydrogen utaarne ke hain, aur wahan utaara hydrogen kisi khaali carrier ko hi lena hota hai; carrier na mile toh woh kadam ruk jaate hain, aur unke saath poora chakkar."
+ },
+ "verdict_changes": {
+  "12.4.1": {
+   "points_changed": [
+    {
+     "id": "12.4.1-k8",
+     "added": false,
+     "removed": false,
+     "lines_removed": [
+      "Isliye NAD⁺ ke bhare roop ko hamesha NADH + H⁺ likhte hain."
+     ],
+     "lines_added": [
+      "Isliye poora hisaab dikhana ho, toh NAD⁺ ke bhare roop ko NADH + H⁺ likhte hain. Chhote mein sirf NADH bhi likha jaata hai; baat wahi bhare carrier ki hoti hai."
+     ],
+     "fields": [
+      "screen"
+     ]
+    },
+    {
+     "id": "12.4.1-k10",
+     "added": false,
+     "removed": false,
+     "lines_removed": [
+      "Kyunki har mod par hydrogen utaarna hi chakkar ko aage badhata hai, aur utaara hua hydrogen kisi khaali carrier ko hi lena hota hai."
+     ],
+     "lines_added": [
+      "Kyunki chakkar ke chaar kadam, jo humne abhi gine, hydrogen utaarne ke hain. Wahan utaara hua hydrogen kisi khaali carrier ko hi lena hota hai.",
+      "Khaali carrier na mile, toh yeh kadam ruk jaate hain. Aur inke bina OAA wapas nahi banta, isliye unke saath poora chakkar ruk jaata hai."
+     ],
+     "fields": [
+      "roles",
+      "screen"
+     ]
+    }
+   ],
+   "points_same": 11,
+   "fields_changed": []
+  }
+ },
+ "forks_deleted": 1,
+ "minutes": 1.9
+}
