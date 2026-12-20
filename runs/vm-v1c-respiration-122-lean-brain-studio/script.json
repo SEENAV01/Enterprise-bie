@@ -1,0 +1,1546 @@
+{
+ "chapter_title": "12. Respiration in Plants",
+ "parts": [
+  {
+   "section": "12.2",
+   "goal": "Glucose todne ka maksad ATP kamaana hai, par cell pehle hi kadam par apna ATP kharch kar deti hai; jo kamaana hai use pehle kharch kyun, aur aakhir mein haath kya aata hai?",
+   "misaal": "pahaad ki chattan: chattan = glucose, uski oonchai = uske andar band energy; choti ke paas ka chhota gaddha = glucose ka tikau hona; gaddhe se nikaalne ke do dhakke = 2 ATP kharch; har padaav par khada enzyme = us kadam ka enzyme; kinare par do tukde = do triose phosphate (khaanche wala tukda DHAP, raaste par lautkar PGAL); utarte tukdon se ghoomta pahiya = ATP banna (do jagah, do tukde: 4); chabootra = pyruvic acid (zyadatar energy baaki); ghaati = CO₂ aur paani (complete oxidation). Chhoti tasveerein: ATP = chaarj battery; NAD⁺ = khaali thaila, NADH = bhara thaila; isomerise = kamre ka wahi furniture nayi sajawat mein.",
+   "facts": [
+    {
+     "id": "f1",
+     "item": "p003-i14",
+     "kind": "book",
+     "term": "glycolysis",
+     "fact": "Glycolysis naam do Greek shabdon se bana hai: glycos (sugar) aur lysis (splitting, todna)."
+    },
+    {
+     "id": "f2",
+     "item": "p003-i14",
+     "kind": "word",
+     "term": "glycos",
+     "fact": "Glycos: Greek mein sugar."
+    },
+    {
+     "id": "f3",
+     "item": "p003-i14",
+     "kind": "word",
+     "term": "lysis",
+     "fact": "Lysis: splitting, yaani todna."
+    },
+    {
+     "id": "f4",
+     "item": "p003-i14",
+     "kind": "book",
+     "term": "",
+     "fact": "Glycolysis ki scheme Gustav Embden, Otto Meyerhof aur J. Parnas ne di thi."
+    },
+    {
+     "id": "f5",
+     "item": "p003-i14",
+     "kind": "word",
+     "term": "EMP pathway",
+     "fact": "EMP pathway: glycolysis ka hi doosra naam, Embden-Meyerhof-Parnas ke pehle akshar se; do alag raaste nahi."
+    },
+    {
+     "id": "f6",
+     "item": "p003-i14",
+     "kind": "base",
+     "term": "",
+     "fact": "12.1 se: glucose ek jhatke mein jale toh zyadatar energy garmi banti hai; cell use chhote kadmon mein todti hai taaki kuch energy ATP mein jaaye; har jeev glucose ko bina oxygen ke pyruvic acid tak aadha tod sakta hai."
+    },
+    {
+     "id": "f7",
+     "item": "p003-i15",
+     "kind": "base",
+     "term": "cytoplasm",
+     "fact": "Cytoplasm: cell mein nucleus ke bahar ka gaadha ras, jismein mitochondria jaise hisse tairte hain."
+    },
+    {
+     "id": "f8",
+     "item": "p003-i15",
+     "kind": "book",
+     "term": "cytoplasm",
+     "fact": "Glycolysis cell ke cytoplasm mein hoti hai."
+    },
+    {
+     "id": "f9",
+     "item": "p003-i15",
+     "kind": "book",
+     "term": "",
+     "fact": "Glycolysis sabhi jeevon mein hoti hai."
+    },
+    {
+     "id": "f10",
+     "item": "p003-i15",
+     "kind": "book",
+     "term": "anaerobic",
+     "fact": "Kai anaerobic jeevon mein respiration ka yahi akela raasta hai."
+    },
+    {
+     "id": "f11",
+     "item": "p003-i15",
+     "kind": "book",
+     "term": "",
+     "fact": "Glycolysis mein glucose ka partial oxidation hota hai aur pyruvic acid ke do molecule bante hain."
+    },
+    {
+     "id": "f12",
+     "item": "p003-i15",
+     "kind": "word",
+     "term": "partial oxidation",
+     "fact": "Partial oxidation: aadha-adhoora oxidation; glucose CO₂ aur paani tak nahi tootta, zyadatar energy pyruvic acid mein bachi rehti hai."
+    },
+    {
+     "id": "f13",
+     "item": "p003-i15",
+     "kind": "word",
+     "term": "two molecules of pyruvic acid",
+     "fact": "Two molecules of pyruvic acid: ek glucose (chhe carbon) se bane teen-teen carbon wale pyruvic acid ke do molecule."
+    },
+    {
+     "id": "f14",
+     "item": "p003-i15",
+     "kind": "extra",
+     "term": "",
+     "fact": "Glycolysis mein O₂ nahi lagti aur CO₂ nahi nikalta; chhe ke chhe carbon do pyruvic acid mein pahunchte hain."
+    },
+    {
+     "id": "f15",
+     "item": "p003-i15",
+     "kind": "extra",
+     "term": "",
+     "fact": "Bacteria mein mitochondria nahi hote, phir bhi glycolysis chalti hai, kyunki poora raasta cell ke ras mein hai."
+    },
+    {
+     "id": "f16",
+     "item": "p003-i16",
+     "kind": "book",
+     "term": "sucrose",
+     "fact": "Paudhon mein glycolysis ka glucose sucrose se aata hai, jo photosynthesis ka end product hai, ya storage carbohydrates se."
+    },
+    {
+     "id": "f17",
+     "item": "p003-i16",
+     "kind": "word",
+     "term": "storage carbohydrate",
+     "fact": "Storage carbohydrate: baad ke liye jama khaana, jaise aalu aur gehun mein starch."
+    },
+    {
+     "id": "f18",
+     "item": "p004-i1",
+     "kind": "base",
+     "term": "sucrose",
+     "fact": "Sucrose: rasoi ki cheeni; ek glucose aur ek fructose jude hue."
+    },
+    {
+     "id": "f19",
+     "item": "p004-i1",
+     "kind": "word",
+     "term": "monosaccharides",
+     "fact": "Monosaccharide: sabse chhoti sugar ikaai, jaise glucose aur fructose; mono = ek."
+    },
+    {
+     "id": "f20",
+     "item": "p004-i1",
+     "kind": "book",
+     "term": "invertase",
+     "fact": "Invertase enzyme sucrose ko glucose aur fructose mein todta hai; yeh dono monosaccharides aasaani se glycolysis mein aate hain."
+    },
+    {
+     "id": "f21",
+     "item": "p004-i1",
+     "kind": "word",
+     "term": "phosphorylated",
+     "fact": "Phosphorylation: molecule par phosphate jodna; phosphorylated: jis molecule par phosphate jud gaya."
+    },
+    {
+     "id": "f22",
+     "item": "p004-i1",
+     "kind": "book",
+     "term": "hexokinase",
+     "fact": "Hexokinase enzyme glucose par phosphate lagakar glucose-6-phosphate banata hai."
+    },
+    {
+     "id": "f23",
+     "item": "p004-i1",
+     "kind": "word",
+     "term": "hexokinase",
+     "fact": "Hexo = chhe (chhe carbon wali sugar), kinase = phosphate lagane wala enzyme; glucose-6-phosphate ka 6 = phosphate chhathe carbon par."
+    },
+    {
+     "id": "f24",
+     "item": "p004-i1",
+     "kind": "book",
+     "term": "isomerise",
+     "fact": "Glucose-6-phosphate isomerise hokar fructose-6-phosphate banta hai."
+    },
+    {
+     "id": "f25",
+     "item": "p004-i1",
+     "kind": "word",
+     "term": "isomerise",
+     "fact": "Isomerise: atom wahi aur utne hi, sirf unki sajawat badalna."
+    },
+    {
+     "id": "f26",
+     "item": "p004-i1",
+     "kind": "extra",
+     "term": "",
+     "fact": "Fructose par phosphate lagne se fructose-6-phosphate banta hai (hexokinase se, ya paudhon mein aksar fructokinase se), glucose-6-phosphate nahi."
+    },
+    {
+     "id": "f27",
+     "item": "p004-i1",
+     "kind": "book",
+     "term": "",
+     "fact": "Iske baad glucose aur fructose ke saare kadam ek jaise hain."
+    },
+    {
+     "id": "f28",
+     "item": "p004-i2",
+     "kind": "book",
+     "term": "",
+     "fact": "Glycolysis mein das reactions ki kadi, har ek alag enzyme ke control mein, glucose se pyruvate banati hai."
+    },
+    {
+     "id": "f29",
+     "item": "p004-i2",
+     "kind": "word",
+     "term": "pyruvate",
+     "fact": "Pyruvate: pyruvic acid ka woh roop jo cell ke paani mein acid ke H⁺ chhodne par bachta hai; dono naam ek hi molecule ke liye aate hain."
+    },
+    {
+     "id": "f30",
+     "item": "p004-i3",
+     "kind": "book",
+     "term": "",
+     "fact": "Kadam padhte hue dekhna hai: kahan ATP kharch hota hai ya banta hai, aur kahan NADH + H⁺ banta hai."
+    },
+    {
+     "id": "f31",
+     "item": "p004-i3",
+     "kind": "base",
+     "term": "ATP",
+     "fact": "ATP mein teen phosphate; ek phosphate dekar ADP bachta hai; ADP par phosphate jodne mein energy lagti hai aur phir ATP banta hai."
+    },
+    {
+     "id": "f32",
+     "item": "p004-i3",
+     "kind": "word",
+     "term": "NADH + H⁺",
+     "fact": "NAD⁺ hydrogen ke saath aaye electron dhone wala molecule; khaali roop NAD⁺, bhara roop NADH; saath likha H⁺ alag bacha proton."
+    },
+    {
+     "id": "f33",
+     "item": "p004-i4",
+     "kind": "book",
+     "term": "",
+     "fact": "ATP do kadmon par kharch hota hai: glucose se glucose-6-phosphate, aur fructose-6-phosphate se fructose 1,6-bisphosphate."
+    },
+    {
+     "id": "f34",
+     "item": "p004-i4",
+     "kind": "word",
+     "term": "bisphosphate",
+     "fact": "Bisphosphate: do phosphate, alag-alag jagah par; 1,6 = pehle aur chhathe carbon par."
+    },
+    {
+     "id": "f35",
+     "item": "p004-i4",
+     "kind": "extra",
+     "term": "phosphofructokinase",
+     "fact": "Fructose-6-phosphate par doosra phosphate lagane wala enzyme phosphofructokinase hai."
+    },
+    {
+     "id": "f36",
+     "item": "p004-i4",
+     "kind": "extra",
+     "term": "",
+     "fact": "Kharch kyun: phosphate lagkar glucose zyada energy wala aur todne layak banta hai, charge ke kaaran cell se bahar nahi nikalta, aur dono tukdon ko apna phosphate milta hai."
+    },
+    {
+     "id": "f37",
+     "item": "p004-i4",
+     "kind": "extra",
+     "term": "",
+     "fact": "Yeh do kadam glucose ke tootne se pehle hain, isliye ek glucose par ek-ek baar: kul 2 ATP kharch."
+    },
+    {
+     "id": "f38",
+     "item": "p004-i5",
+     "kind": "book",
+     "term": "",
+     "fact": "Fructose 1,6-bisphosphate tootkar dihydroxyacetone phosphate aur 3-phosphoglyceraldehyde (PGAL) banata hai."
+    },
+    {
+     "id": "f39",
+     "item": "p004-i5",
+     "kind": "word",
+     "term": "triose phosphate",
+     "fact": "Triose: teen carbon wali sugar (tri = teen); triose phosphate: jis par phosphate laga ho."
+    },
+    {
+     "id": "f40",
+     "item": "p004-i5",
+     "kind": "word",
+     "term": "PGAL",
+     "fact": "PGAL = 3-phosphoglyceraldehyde = glyceraldehyde-3-phosphate; DHAP = dihydroxyacetone phosphate."
+    },
+    {
+     "id": "f41",
+     "item": "p004-i5",
+     "kind": "extra",
+     "term": "",
+     "fact": "DHAP isomerise hokar PGAL banta hai; isliye ek glucose se do PGAL, aur PGAL se aage ka har kadam do baar chalta hai."
+    },
+    {
+     "id": "f42",
+     "item": "p004-i6",
+     "kind": "book",
+     "term": "BPGA",
+     "fact": "Ek hi kadam par NAD⁺ se NADH + H⁺ banta hai: jab PGAL 1,3-bisphosphoglycerate (BPGA) banta hai."
+    },
+    {
+     "id": "f43",
+     "item": "p004-i6",
+     "kind": "book",
+     "term": "redox-equivalents",
+     "fact": "PGAL se do redox-equivalents, do hydrogen atom ke roop mein, nikal kar NAD⁺ ke ek molecule ko milte hain."
+    },
+    {
+     "id": "f44",
+     "item": "p004-i6",
+     "kind": "word",
+     "term": "redox-equivalents",
+     "fact": "Redox-equivalent: electron ke lene-dene ki ginti; do hydrogen atom = do electron, apne do proton ke saath."
+    },
+    {
+     "id": "f45",
+     "item": "p004-i6",
+     "kind": "extra",
+     "term": "",
+     "fact": "NAD⁺ do electron aur ek proton leta hai (NADH); doosra proton H⁺ bankar ras mein jaata hai; isliye NADH + H⁺ likhte hain."
+    },
+    {
+     "id": "f46",
+     "item": "p004-i6",
+     "kind": "base",
+     "term": "",
+     "fact": "Oxidation = electron dena (aksar hydrogen ke saath); reduction = electron lena; iske liye O₂ zaroori nahi."
+    },
+    {
+     "id": "f47",
+     "item": "p004-i6",
+     "kind": "book",
+     "term": "",
+     "fact": "PGAL oxidise hota hai aur inorganic phosphate ke saath judkar BPGA banta hai."
+    },
+    {
+     "id": "f48",
+     "item": "p004-i6",
+     "kind": "word",
+     "term": "inorganic phosphate",
+     "fact": "Inorganic phosphate (Pᵢ): cell ke ras mein ghula azaad phosphate, jo kisi sugar ya ATP se juda nahi."
+    },
+    {
+     "id": "f49",
+     "item": "p004-i6",
+     "kind": "word",
+     "term": "BPGA",
+     "fact": "BPGA = 1,3-bisphosphoglycerate: teen carbon, pehle aur teesre carbon par phosphate."
+    },
+    {
+     "id": "f50",
+     "item": "p004-i6",
+     "kind": "extra",
+     "term": "",
+     "fact": "Pᵢ ATP se nahi, oxidation ki energy se judta hai; is kadam par ATP kharch nahi; do PGAL se do NADH + H⁺ aur do BPGA."
+    },
+    {
+     "id": "f51",
+     "item": "p004-i7",
+     "kind": "book",
+     "term": "PGA",
+     "fact": "BPGA se 3-phosphoglyceric acid (PGA) banna energy dene wala kadam hai; yeh energy ATP banakar pakdi jaati hai."
+    },
+    {
+     "id": "f52",
+     "item": "p004-i7",
+     "kind": "book",
+     "term": "PEP",
+     "fact": "Ek aur ATP PEP se pyruvic acid bante waqt banta hai."
+    },
+    {
+     "id": "f53",
+     "item": "p004-i7",
+     "kind": "word",
+     "term": "PGA",
+     "fact": "PGA = 3-phosphoglyceric acid: teen carbon ka acid, teesre carbon par phosphate."
+    },
+    {
+     "id": "f54",
+     "item": "p004-i7",
+     "kind": "word",
+     "term": "PEP",
+     "fact": "PEP = phosphoenolpyruvate: pyruvate se theek pehle ka phosphate wala molecule."
+    },
+    {
+     "id": "f55",
+     "item": "p004-i7",
+     "kind": "extra",
+     "term": "substrate-level phosphorylation",
+     "fact": "Molecule se phosphate seedha ADP ko dekar ATP banana substrate-level phosphorylation hai; glycolysis ke dono ATP wale kadam aise hi hain."
+    },
+    {
+     "id": "f56",
+     "item": "p004-i7",
+     "kind": "extra",
+     "term": "",
+     "fact": "3-PGA wahi molecule hai jo Calvin cycle mein CO₂ pakadne par pehla stable product tha (Chapter 11)."
+    },
+    {
+     "id": "f57",
+     "item": "p004-i7",
+     "kind": "extra",
+     "term": "",
+     "fact": "PGA se 2-phosphoglycerate (phosphate teesre se doosre carbon par), phir paani nikal kar PEP; paani nikalne se PEP ka phosphate ADP ko dena aasaan ho jaata hai."
+    },
+    {
+     "id": "f58",
+     "item": "p004-i8",
+     "kind": "label",
+     "term": "Glucose",
+     "fact": "Sabse upar Glucose (6C), raaste ki shuruaat."
+    },
+    {
+     "id": "f59",
+     "item": "p004-i8",
+     "kind": "label",
+     "term": "ATP",
+     "fact": "Glucose se glucose-6-phosphate ke teer ke bagal mein ATP andar, ADP bahar: pehla kharch; neeche Glucose-6-phosphate (6C)."
+    },
+    {
+     "id": "f60",
+     "item": "p004-i8",
+     "kind": "label",
+     "term": "Fructose-6-phosphate",
+     "fact": "Agla teer bina ATP ke Fructose-6-phosphate (6C) tak: sirf sajawat badli."
+    },
+    {
+     "id": "f61",
+     "item": "p004-i8",
+     "kind": "label",
+     "term": "6-bisphosphate",
+     "fact": "Bagal mein phir ATP andar, ADP bahar: doosra kharch; neeche fructose 1,6-bisphosphate (6C)."
+    },
+    {
+     "id": "f62",
+     "item": "p004-i8",
+     "kind": "label",
+     "term": "glyceraldehyde-3-phosphate",
+     "fact": "Seedhe raaste par triose phosphate (glyceraldehyde-3-phosphate) (3C), yaani PGAL."
+    },
+    {
+     "id": "f63",
+     "item": "p004-i8",
+     "kind": "label",
+     "term": "Dihydroxy acetone phosphate",
+     "fact": "Bagal mein triose phosphate (Dihydroxy acetone phosphate) (3C), yaani DHAP."
+    },
+    {
+     "id": "f64",
+     "item": "p004-i8",
+     "kind": "label",
+     "term": "triose phosphate",
+     "fact": "DHAP aur PGAL ke beech aamne-saamne teer: dono ek-doosre mein badal sakte hain; PGAL aage badhta hai toh DHAP PGAL banta rehta hai."
+    },
+    {
+     "id": "f65",
+     "item": "p004-i8",
+     "kind": "label",
+     "term": "NAD⁺",
+     "fact": "NAD⁺ andar, NADH + H⁺ bahar; neeche 2 × triose bisphosphate (1,3 bisphosphoglyceric acid) (3C), yaani BPGA."
+    },
+    {
+     "id": "f66",
+     "item": "p004-i8",
+     "kind": "label",
+     "term": "2 ×",
+     "fact": "Yahan se har naam ke aage 2 ×, kyunki ek glucose ke do tukde saath chal rahe hain."
+    },
+    {
+     "id": "f67",
+     "item": "p004-i8",
+     "kind": "label",
+     "term": "3-phosphoglyceric acid",
+     "fact": "ADP andar, ATP bahar: pehli kamaai; neeche 2 × triose phosphate (3-phosphoglyceric acid) (3C), yaani PGA."
+    },
+    {
+     "id": "f68",
+     "item": "p004-i8",
+     "kind": "label",
+     "term": "triose phosphate",
+     "fact": "PGA ke label mein triose sirf teen carbon batata hai; PGA sugar nahi, acid hai."
+    },
+    {
+     "id": "f69",
+     "item": "p004-i8",
+     "kind": "label",
+     "term": "2-phosphoglycerate",
+     "fact": "2 × 2-phosphoglycerate: phosphate teesre se doosre carbon par khiska."
+    },
+    {
+     "id": "f70",
+     "item": "p004-i8",
+     "kind": "label",
+     "term": "H₂O",
+     "fact": "H₂O bahar nikalta hai aur 2 × phosphoenolpyruvate (PEP) banta hai."
+    },
+    {
+     "id": "f71",
+     "item": "p004-i8",
+     "kind": "label",
+     "term": "Pyruvic acid",
+     "fact": "Aakhri teer par ADP andar, ATP bahar: doosri kamaai; sabse neeche 2 × Pyruvic acid (3C)."
+    },
+    {
+     "id": "f72",
+     "item": "p004-i8",
+     "kind": "word",
+     "term": "6C / 3C / 2 ×",
+     "fact": "6C ya 3C: ek molecule mein carbon ki ginti; 2 ×: aise do molecule."
+    },
+    {
+     "id": "f73",
+     "item": "p004-i8",
+     "kind": "extra",
+     "term": "",
+     "fact": "Figure ki das reactions: chhe carbon wale hisse mein chaar (teen teer aur todna), ek DHAP se PGAL, aur teen carbon wale hisse mein paanch; carbon 6 = 3 + 3."
+    },
+    {
+     "id": "f74",
+     "item": "p004-i8",
+     "kind": "book",
+     "term": "",
+     "fact": "Figure ka naam: Steps of glycolysis."
+    },
+    {
+     "id": "f75",
+     "item": "p004-i32",
+     "kind": "book",
+     "term": "directly synthesised",
+     "fact": "Ek glucose se is raaste mein seedhe 4 ATP bante hain: do ATP wale kadam, har ek do baar."
+    },
+    {
+     "id": "f76",
+     "item": "p004-i32",
+     "kind": "extra",
+     "term": "net gain",
+     "fact": "2 ATP kharch, isliye net gain 2 ATP; saath mein 2 NADH + H⁺, jo ATP ki is ginti mein nahi judte."
+    },
+    {
+     "id": "f77",
+     "item": "p004-i32",
+     "kind": "extra",
+     "term": "",
+     "fact": "DHAP PGAL na banta toh sirf ek PGAL: 2 ATP bante, 2 kharch, ATP ka faayda shunya."
+    },
+    {
+     "id": "f78",
+     "item": "p004-i33",
+     "kind": "book",
+     "term": "metabolic fate",
+     "fact": "Pyruvic acid glycolysis ka key product hai; uska metabolic fate cell ki zaroorat par nirbhar karta hai."
+    },
+    {
+     "id": "f79",
+     "item": "p004-i33",
+     "kind": "word",
+     "term": "metabolic fate",
+     "fact": "Metabolic fate: cell kisi molecule ke saath aage kaun-si reactions chalati hai, yaani uski aage ki kismat."
+    },
+    {
+     "id": "f80",
+     "item": "p005-i1",
+     "kind": "book",
+     "term": "",
+     "fact": "Cells pyruvic acid ko teen mukhya tareekon se sambhalti hain: lactic acid fermentation, alcoholic fermentation aur aerobic respiration."
+    },
+    {
+     "id": "f81",
+     "item": "p005-i1",
+     "kind": "book",
+     "term": "anaerobic conditions",
+     "fact": "Fermentation anaerobic haalat mein kai prokaryotes aur unicellular eukaryotes mein hota hai."
+    },
+    {
+     "id": "f82",
+     "item": "p005-i1",
+     "kind": "word",
+     "term": "unicellular eukaryotes",
+     "fact": "Unicellular eukaryote: ek cell wala jeev jiske cell mein asli nucleus ho, jaise yeast; prokaryote: bina asli nucleus, jaise bacteria."
+    },
+    {
+     "id": "f83",
+     "item": "p005-i2",
+     "kind": "book",
+     "term": "",
+     "fact": "Glucose ke CO₂ aur H₂O tak complete oxidation ke liye jeev Krebs' cycle apnaate hain, jise aerobic respiration bhi kehte hain; iske liye O₂ chahiye."
+    },
+    {
+     "id": "f84",
+     "item": "p005-i2",
+     "kind": "word",
+     "term": "complete oxidation",
+     "fact": "Complete oxidation: glucose ke saare carbon CO₂ tak aur uska hydrogen paani tak pahunchana."
+    },
+    {
+     "id": "f85",
+     "item": "p005-i2",
+     "kind": "extra",
+     "term": "",
+     "fact": "Krebs' cycle aerobic respiration ka ek bada hissa hai; O₂ seedhe uske baad ke aakhri hisse mein lagti hai, par O₂ na ho toh Krebs' cycle bhi ruk jaata hai."
+    },
+    {
+     "id": "f86",
+     "item": "p005-i2",
+     "kind": "extra",
+     "term": "",
+     "fact": "Cell mein NAD⁺ ginti ka hota hai; har PGAL ek NAD⁺ ko NADH bana deta hai; oxygen na ho toh bhare thaile kaun khaali karega, yeh agla sawaal hai."
+    },
+    {
+     "id": "f87",
+     "item": "p004-i1",
+     "kind": "word",
+     "term": "invertase",
+     "fact": "Invertase: sucrose ko todkar glucose aur fructose alag karne wala enzyme; naam ke ant ka -ase aksar enzyme ki pehchaan hai."
+    },
+    {
+     "id": "f88",
+     "item": "p004-i4",
+     "kind": "base",
+     "term": "",
+     "fact": "Six-carbon intermediates: todne se pehle ke saare molecule (glucose, glucose-6-phosphate, fructose-6-phosphate, fructose 1,6-bisphosphate) chhe carbon wale; phosphate judne se carbon ki ginti nahi badalti."
+    },
+    {
+     "id": "f89",
+     "item": "p004-i5",
+     "kind": "base",
+     "term": "",
+     "fact": "Conservation of atoms: reaction mein atom na naye bante hain, na gaayab hote hain; sirf naye dhang se judte hain; isliye 6 carbon toot kar 3 + 3."
+    },
+    {
+     "id": "f90",
+     "item": "p005-i2",
+     "kind": "base",
+     "term": "",
+     "fact": "Chemical formula subscripts: formula ke neeche ka chhota ank atom ginta hai; CO₂ = ek carbon, do oxygen; H₂O = do hydrogen, ek oxygen."
+    },
+    {
+     "id": "f91",
+     "item": "p004-i8",
+     "kind": "book",
+     "term": "",
+     "fact": "Figure glycolysis ke kadam upar se neeche dikhati hai: Glucose (6C) se 2 × Pyruvic acid (3C) tak; bagal ke teer ATP ka kharch aur banna, NADH + H⁺ ka banna aur paani ka nikalna dikhate hain."
+    },
+    {
+     "id": "f92",
+     "item": "p004-i32",
+     "kind": "extra",
+     "term": "",
+     "fact": "Ek sucrose = ek glucose + ek fructose; invertase koi ATP nahi leta; dono glycolysis se: net 4 ATP, 4 NADH + H⁺, 4 pyruvic acid."
+    }
+   ],
+   "points": [
+    {
+     "id": "12.2-k1",
+     "kind": "overview",
+     "teaches": [
+      "p003-i14"
+     ],
+     "recalls": [],
+     "says": [
+      "Pichhli baar humne dekha ki glucose ek jhatke mein jale, toh uski zyadatar energy garmi bankar ud jaati hai.",
+      "Aapne yeh bhi dekha ki cell glucose ko chhote-chhote kadmon mein todti hai, taaki kuch kadmon ki energy se ATP ban sake.",
+      "Yaad rakhein: har jeev glucose ko bina oxygen ke bhi aadha tod sakta hai, aur yeh raasta pyruvic acid par rukta hai.",
+      "Aage hum dekhenge ki is raaste ki shuruaat hi ek ulti-si baat se hoti hai.",
+      "Socho, glucose todne ka poora maksad hai ATP kamaana. Par is raaste ke bilkul pehle kadam par cell apna hi ATP kharch kar deti hai.",
+      "Toh socho, jo ATP kamaana hai, use pehle hi kharch kyun karna? Aur itna kharch karke aakhir mein haath kya aata hai?",
+      "Pehle hi kharch kyun, iska jawab raaste ke kadmon mein chhupa hai. Isliye aaj hum yeh raasta kadam-dar-kadam kholenge.",
+      "Hum shuruaat naam se karte hain, kyunki is raaste ke naam mein hi uska kaam likha hai.",
+      "Isi raaste ko glycolysis kehte hain, aur yeh naam do Greek shabdon se bana hai.",
+      "Glycos yaani sugar, aur lysis yaani splitting, matlab todna. Toh dekho, glycolysis ka seedha matlab hai sugar ko todna.",
+      "Is raaste ki poori scheme teen vaigyanikon ne di thi: Gustav Embden, Otto Meyerhof aur J. Parnas.",
+      "Inke naam ke pehle akshar E, M aur P jodkar ise EMP pathway bhi kehte hain, yaani Embden-Meyerhof-Parnas pathway.",
+      "Dhyaan rahe, glycolysis aur EMP pathway do alag raaste nahi hain. Yeh ek hi raaste ke do naam hain, aur exam aapse dono naam poochh sakta hai."
+     ],
+     "roles": [
+      "known",
+      "known",
+      "known",
+      "link",
+      "plain",
+      "ask",
+      "answer",
+      "plain",
+      "plain",
+      "term",
+      "fact",
+      "term",
+      "plain"
+     ],
+     "screen": "Pichhla milan: ek glucose aag mein jal kar garmi ki lehrein chhodta hai; phir wahi glucose seedhiyon par chhote kadmon mein utarta hai aur kuch kadmon par ATP chamakta hai. Neeche 'Yaad rakhein: bina oxygen bhi glucose se pyruvic acid'. Phir ek taraaju: ek palde par 'ATP kamaana', doosre par pehle hi kadam par jaata ATP, aur sawaal 'Pehle kharch kyun? Haath kya aaya?'. Shabd 'glycolysis' do hisson mein tootta hai: glycos = sugar, lysis = todna. Teen naam-patt: Gustav Embden, Otto Meyerhof, J. Parnas; unke E, M, P milkar 'EMP pathway = glycolysis', do raaste nahi, ek raasta.",
+     "terms": [
+      {
+       "term": "glycos",
+       "meaning": "Greek mein sugar"
+      },
+      {
+       "term": "lysis",
+       "meaning": "splitting, yaani todna"
+      },
+      {
+       "term": "EMP pathway",
+       "meaning": "glycolysis ka hi doosra naam: Embden, Meyerhof aur Parnas ke pehle akshar se"
+      }
+     ],
+     "outside_book": "Recap of 12.1 (stepwise oxidation so that some energy goes to ATP; glycolysis without oxygen) is said here as B3's opening, since the script so far holds no earlier heading to recall by id.",
+     "prepares": [],
+     "answer": "Pehle kharch kyun: do phosphate lagkar hi glucose todne layak banta hai aur cell mein ruka rehta hai (k5). Haath aate hain net 2 ATP, 2 NADH + H⁺ aur 2 pyruvic acid (k10, k13).",
+     "watch_out": "Glycolysis aur EMP pathway do alag raaste nahi, ek hi raaste ke do naam hain.",
+     "uses": [
+      "f1",
+      "f2",
+      "f3",
+      "f4",
+      "f5",
+      "f6"
+     ]
+    },
+    {
+     "id": "12.2-k2",
+     "kind": "explain",
+     "teaches": [
+      "p003-i15"
+     ],
+     "recalls": [],
+     "says": [
+      "Ab hum dekhte hain ki yeh raasta chalta kahan hai.",
+      "Yaad karo, paudhe ki cell mein nucleus ke bahar ek gaadha ras bhara hota hai. Mitochondria jaise hisse isi ras mein tairte hain.",
+      "Is ras ko cytoplasm kehte hain, aur glycolysis isi cytoplasm mein hoti hai. Iske liye mitochondria ki zaroorat nahi padti.",
+      "Isiliye bacteria mein bhi glycolysis chalti hai, jabki unmein mitochondria hote hi nahi. Poora raasta cell ke ras mein hi poora ho jaata hai.",
+      "Aksar hum sochte hain ki glycolysis sirf un jeevon mein hoti hai jo bina oxygen ke jeete hain. Par aisa nahi hai.",
+      "Glycolysis sabhi jeevon mein hoti hai: bacteria, yeast, paudhe, aur aapki apni cells mein bhi, oxygen ho ya na ho.",
+      "Haan, kai anaerobic jeevon ke liye, yaani bina oxygen ke jeene wale jeevon ke liye, respiration ka yahi akela raasta hai.",
+      "Kyunki oxygen ke bina glucose ko aage todne wale raaste nahi chalte, toh unki saari kamaai isi raaste se aati hai.",
+      "Ab dekho, glycolysis mein glucose ke saath hota kya hai. Aap jaante ho, glucose ke ek molecule mein chhe carbon hote hain.",
+      "Glycolysis use todkar teen-teen carbon ke do molecule bana deti hai. Inka naam pyruvic acid hai, toh ek glucose se pyruvic acid ke do molecule bante hain; exam ki bhaasha mein, two molecules of pyruvic acid.",
+      "Ise ek pahaad se samjho. Socho, pahaad ki choti ke paas ek bhaari chattan rakhi hai, aur bahut neeche ek ghaati hai.",
+      "Chattan jitni oonchi, utni zyada uski energy. Hamara glucose yahi chattan hai, aur uski oonchai uske andar band energy hai.",
+      "Chattan ek hi chhalaang mein ghaati mein gire, toh saari energy ek dhamake mein bikhar jaati hai. Pichhli baar humne jo jalna dekha, woh yahi tha.",
+      "Cell chattan ko seedhiyon se dheere-dheere utaarti hai, taaki beech-beech mein uski energy pakdi ja sake. Ghaati yaani CO₂ aur paani, jahan glucose ki saari energy nikal chuki hoti hai.",
+      "Par dhyaan do, glycolysis chattan ko ghaati tak nahi le jaati. Woh use pahaad ke beech ke ek chabootre tak laati hai, aur yeh chabootra pyruvic acid hai.",
+      "Isiliye glycolysis mein glucose ka partial oxidation hota hai, yaani aadha-adhoora oxidation. Glucose CO₂ aur paani tak nahi tootta.",
+      "Dekho, chabootra ab bhi kaafi ooncha hai, yaani glucose ki zyadatar energy ab bhi pyruvic acid mein bachi hai. Use aage nikaala ja sakta hai.",
+      "Ek baat aur dekho: glycolysis mein na O₂ lagti hai, na CO₂ nikalta hai. Chhe ke chhe carbon do pyruvic acid mein pahunch jaate hain."
+     ],
+     "roles": [
+      "plain",
+      "known",
+      "term",
+      "why",
+      "galat",
+      "fact",
+      "fact",
+      "why",
+      "plain",
+      "fact",
+      "picture",
+      "picture",
+      "picture",
+      "picture",
+      "plain",
+      "term",
+      "why",
+      "fact"
+     ],
+     "screen": "Ek paudhe ki cell: nucleus ke bahar bhara ras chamakta hai, naam 'cytoplasm'; mitochondria alag tairte hain, un par 'zaroorat nahi'. Bagal mein bacteria ki cell, bina mitochondria, uske ras mein bhi glycolysis ka teer. Card 'sirf anaerobic jeevon mein?' kat jaata hai; bacteria, yeast, paudha aur insaan ki cell, sab par sahi ka nishaan. 'Kai anaerobic jeev: yahi akela raasta'. Chhe carbon ke gole do teen-teen ke gucchon mein bantte hain: 2 pyruvic acid. Phir pahaad: choti par chattan (glucose), neeche ghaati (CO₂ + paani); ek chhalaang mein girti chattan ka dhamaka, phir seedhiyon se utarti chattan; chattan beech ke chabootre (pyruvic acid) par rukti hai, label 'partial oxidation'. Kone mein: 'O₂ nahi lagti, CO₂ nahi nikalta, 6 C = 3 C + 3 C'.",
+     "terms": [
+      {
+       "term": "cytoplasm",
+       "meaning": "cell mein nucleus ke bahar ka gaadha ras"
+      },
+      {
+       "term": "anaerobic",
+       "meaning": "bina oxygen ke jeene wale"
+      },
+      {
+       "term": "two molecules of pyruvic acid",
+       "meaning": "ek glucose (chhe carbon) se bane teen-teen carbon wale pyruvic acid ke do molecule"
+      },
+      {
+       "term": "partial oxidation",
+       "meaning": "aadha-adhoora oxidation: glucose CO₂ aur paani tak nahi tootta, zyadatar energy pyruvic acid mein bachi rehti hai"
+      }
+     ],
+     "outside_book": "The book says glycolysis is the only respiration of anaerobic organisms; said 'kai anaerobic jeevon' (jaanch qualifier: some anaerobes respire with nitrate or sulphate). Bacteria without mitochondria, no CO₂ and no O₂ in glycolysis, and the hill picture are the teacher's.",
+     "prepares": [
+      "p013-i12"
+     ],
+     "answer": "Glycolysis cytoplasm mein, sabhi jeevon mein; kai anaerobes ke liye respiration ka akela raasta; ek glucose (6C) se do pyruvic acid (3C), partial oxidation. Misaal: chattan = glucose, oonchai = energy, ghaati = CO₂ aur paani, chabootra = pyruvic acid, seedhiyaan = chhote kadam.",
+     "watch_out": "Glycolysis sirf anaerobic jeevon mein nahi hoti. Picture ki seema: molecule mein oonchai nahi hoti, oonchai sirf energy ka chitra hai; chattan apne vazan se girti hai, molecule enzymes ki madad se kadam-kadam badalta hai.",
+     "uses": [
+      "f7",
+      "f8",
+      "f9",
+      "f10",
+      "f11",
+      "f12",
+      "f13",
+      "f14",
+      "f15"
+     ]
+    },
+    {
+     "id": "12.2-k3",
+     "kind": "explain",
+     "teaches": [
+      "p003-i16",
+      "p004-i1"
+     ],
+     "recalls": [],
+     "says": [
+      "Yaad karo, patti photosynthesis se jo sugar banati hai, woh paudhe mein zyadatar sucrose ke roop mein aati-jaati hai.",
+      "Par glycolysis ka raasta glucose se shuru hota hai. Toh socho, paudhe ki cell ko yeh glucose milta kahan se hai?",
+      "Yeh glucose do jagah se milta hai: sucrose se, jo photosynthesis ka end product hai, ya paudhe ke jama kiye hue carbohydrate se.",
+      "Baad ke liye jama kiya khaana storage carbohydrate kehlata hai, jaise aalu aur gehun ke daane mein bhara starch.",
+      "Sucrose aapki rasoi ki cheeni hai. Iske ek molecule mein ek glucose aur ek fructose jude hote hain.",
+      "Glucose aur fructose sabse chhoti sugar ikaai hain, jinhe aur chhoti sugar mein nahi toda ja sakta. Inhe monosaccharides kehte hain; mono yaani ek.",
+      "Ek enzyme, invertase, sucrose ko todkar glucose aur fructose ko alag kar deta hai. Iske naam ka -ase aksar enzyme ki pehchaan hota hai.",
+      "Yeh dono monosaccharides aasaani se glycolysis ke raaste mein aa jaate hain.",
+      "Ab socho, raaste mein aate hi inke saath pehla kaam kya hota hai?",
+      "Pehla kaam hai sugar par ek phosphate jodna, aur yeh phosphate ATP deta hai.",
+      "Kisi molecule par phosphate jodna phosphorylation kehlata hai. Jis molecule par phosphate jud gaya, use phosphorylated kehte hain.",
+      "Glucose par phosphate lagane ka kaam hexokinase enzyme karta hai, aur glucose-6-phosphate banta hai.",
+      "Naam todkar dekho: hexo yaani chhe, kyunki yeh chhe carbon wali sugar par kaam karta hai. Kinase yaani phosphate lagane wala enzyme.",
+      "Aur glucose-6-phosphate mein 6 aapko batata hai ki phosphate glucose ke chhathe carbon par laga hai.",
+      "Ab glucose-6-phosphate ke atom apni jagah badalte hain. Atom wahi aur utne hi rehte hain, bas sajawat badalti hai, jaise aapke kamre ka wahi furniture naye dhang se sajaya gaya.",
+      "Is badlaav ko isomerise hona kehte hain. Glucose-6-phosphate isomerise hokar fructose-6-phosphate ban jaata hai.",
+      "Aur fructose ka kya hota hai?",
+      "Fructose ka bhi yahi hota hai: uspar phosphate lagta hai, par usse glucose-6-phosphate nahi, seedhe fructose-6-phosphate banta hai.",
+      "Hexokinase ka hexo koi bhi chhe carbon wali sugar ho sakti hai, isliye yeh fructose par bhi phosphate laga sakta hai. Paudhon mein yeh kaam aksar fructokinase naam ka enzyme bhi karta hai.",
+      "Isiliye glucose aur fructose ke aage ke saare kadam ek jaise hain. Dekho, glucose ghoom kar fructose-6-phosphate tak pahunchta hai, aur fructose seedhe; wahan se dono ka raasta ek hai."
+     ],
+     "roles": [
+      "known",
+      "ask",
+      "answer",
+      "term",
+      "known",
+      "term",
+      "fact",
+      "fact",
+      "ask",
+      "answer",
+      "term",
+      "fact",
+      "plain",
+      "plain",
+      "plain",
+      "term",
+      "ask",
+      "answer",
+      "fact",
+      "why"
+     ],
+     "screen": "Patti se paudhe mein jaate sucrose ke daane; sawaal 'glucose kahan se?'. Do raaste chamakte hain: sucrose, aur aalu aur gehun ka jama starch, label 'storage carbohydrate'. Cheeni ka ek dana: glucose aur fructose jude; invertase kainchi ki tarah jod kaat deta hai; label 'monosaccharides, mono = ek' aur '-ase = enzyme'. Glucose par ATP se ek phosphate judta hai, ATP ADP ban jaata hai; enzyme ka naam 'hexokinase' (hexo = chhe, kinase = phosphate lagane wala), chhathe carbon par phosphate: glucose-6-phosphate. Kamre ka furniture nayi jagah sajta hai, phir molecule ke atom bhi: fructose-6-phosphate, label 'isomerise'. Fructose par phosphate: seedhe fructose-6-phosphate. Do teer ek hi jagah fructose-6-phosphate par milte hain, aage ek raasta.",
+     "terms": [
+      {
+       "term": "storage carbohydrate",
+       "meaning": "baad ke liye jama khaana, jaise aalu aur gehun ka starch"
+      },
+      {
+       "term": "monosaccharides",
+       "meaning": "sabse chhoti sugar ikaai, jaise glucose aur fructose; mono = ek"
+      },
+      {
+       "term": "invertase",
+       "meaning": "sucrose ko glucose aur fructose mein todne wala enzyme; -ase aksar enzyme ki pehchaan"
+      },
+      {
+       "term": "phosphorylated",
+       "meaning": "jis molecule par phosphate jud gaya ho"
+      },
+      {
+       "term": "hexokinase",
+       "meaning": "chhe carbon wali sugar par phosphate lagane wala enzyme; glucose se glucose-6-phosphate"
+      },
+      {
+       "term": "isomerise",
+       "meaning": "atom wahi aur utne hi, sirf unki sajawat badalna"
+      }
+     ],
+     "outside_book": "The book's line gives glucose-6-phosphate for both glucose and fructose; taught as science says (jaanch galti, S-14): fructose becomes fructose-6-phosphate, by hexokinase or, in plants, often fructokinase; the book's exam answer (hexokinase: glucose to glucose-6-phosphate) is kept. Starch as the storage example, '-ase' and the furniture picture are the teacher's.",
+     "prepares": [
+      "p013-i8"
+     ],
+     "answer": "Glucose sucrose se (invertase: sucrose se glucose + fructose) ya storage carbohydrate se; hexokinase: glucose se glucose-6-phosphate; isomerise hokar fructose-6-phosphate; fructose par phosphate se seedhe fructose-6-phosphate; wahan se ek raasta.",
+     "watch_out": "Fructose se glucose-6-phosphate nahi banta; fructose se fructose-6-phosphate. Furniture ki picture sirf sajawat batati hai: isomerise hone mein atom ke jod bhi badalte hain.",
+     "uses": [
+      "f16",
+      "f17",
+      "f18",
+      "f19",
+      "f20",
+      "f21",
+      "f22",
+      "f23",
+      "f24",
+      "f25",
+      "f26",
+      "f27",
+      "f87"
+     ]
+    },
+    {
+     "id": "12.2-k4",
+     "kind": "overview",
+     "teaches": [
+      "p004-i2",
+      "p004-i3"
+     ],
+     "recalls": [],
+     "says": [
+      "Ab yeh samjho ki glucose se pyruvic acid tak ka raasta ek chhalaang ka nahi hai.",
+      "Glycolysis mein das reactions ki ek kadi chalti hai, aur har reaction ko ek alag enzyme sambhalta hai. Aakhir mein glucose se pyruvate banta hai.",
+      "Pyruvate wahi pyruvic acid hai, bas cell ke paani mein. Wahan acid apna ek H⁺ chhod deta hai, aur jo roop bachta hai use pyruvate kehte hain; isliye dono naam ek hi molecule ke liye aate hain.",
+      "Pahaad ki hamari chattan ke liye yeh das padaav hain. Har padaav par ek alag enzyme khada hai, jo apna ek hi kaam karta hai.",
+      "Das chhote kadam isliye, kyunki chhote kadam mein nikli energy itni hi hoti hai ki use pakda ja sake. Ek bada dhamaka koi nahi pakad sakta.",
+      "Ab in das kadmon ko padhte hue aapko nazar kis par rakhni hai?",
+      "Nazar do cheezon par rakhni hai: kis kadam par ATP kharch hota hai ya banta hai, aur kis kadam par NADH + H⁺ banta hai.",
+      "ATP ko aap cell ki chaarj battery samjho. Ismein teen phosphate hote hain; ek phosphate de de, toh ADP bachta hai, jismein do phosphate hain.",
+      "ADP par wapas phosphate jodne mein energy lagti hai. Tab ADP phir se ATP ban jaata hai, jaise battery dobara chaarj hui.",
+      "NAD⁺ ek alag tarah ka dhone wala molecule hai. Yeh hydrogen ke saath aaye electron utha leta hai.",
+      "Ise ek thaila samjho: khaali thaila NAD⁺ hai, aur electron se bhar jaane par wahi thaila NADH ban jaata hai.",
+      "NADH ke saath likha H⁺ kahan se aaya, yeh hum usi kadam par kholenge jahan yeh banta hai.",
+      "Toh aage do ginti saath chalengi: ATP ki, aur bhare thailon ki. Aap bhi saath-saath ginte chalo."
+     ],
+     "roles": [
+      "plain",
+      "fact",
+      "term",
+      "picture",
+      "why",
+      "ask",
+      "answer",
+      "known",
+      "known",
+      "plain",
+      "picture",
+      "plain",
+      "plain"
+     ],
+     "screen": "Glucose se pyruvate tak das padaav ki ek kadi, har padaav par alag enzyme ka nishaan. Pyruvic acid ek H⁺ chhodta hai aur label 'pyruvate' aata hai, beech mein '=' ka nishaan. Pahaad par chattan ke raaste mein wahi das padaav. Do ginti-khaane khulte hain: 'ATP' aur 'NADH + H⁺'. ATP ek battery jismein teen phosphate; ek phosphate nikla toh ADP; phosphate jud kar phir ATP. Khaali thaila 'NAD⁺', electron bhar kar 'NADH'.",
+     "terms": [
+      {
+       "term": "pyruvate",
+       "meaning": "pyruvic acid ka woh roop jo cell ke paani mein H⁺ chhodne par bachta hai; dono naam ek hi molecule ke liye"
+      },
+      {
+       "term": "NADH + H⁺",
+       "meaning": "NAD⁺ ka electron se bhara roop NADH, aur saath ka ek alag bacha proton H⁺"
+      }
+     ],
+     "outside_book": "Pyruvate as the ionised form of pyruvic acid, the battery and the bag pictures are the teacher's; ATP and NAD⁺ are recalled here because no earlier heading of this script holds them.",
+     "prepares": [
+      "p013-i8"
+     ],
+     "answer": "Das reactions, har ek ka alag enzyme, glucose se pyruvate; nazar ATP ke kharch aur banne par, aur NADH + H⁺ banne par.",
+     "watch_out": "NADH ATP nahi hai. Battery ki picture mein energy kisi bond mein band nahi dikhani: ATP ka phosphate dena poori reaction ke roop mein energy deta hai.",
+     "uses": [
+      "f28",
+      "f29",
+      "f30",
+      "f31",
+      "f32"
+     ]
+    },
+    {
+     "id": "12.2-k5",
+     "kind": "explain",
+     "teaches": [
+      "p004-i4"
+     ],
+     "recalls": [],
+     "says": [
+      "Ab pehli ginti, kharch ki. Dhyaan se dekho, ATP apna ek phosphate sugar ko deta hai aur khud ADP ban jaata hai.",
+      "Aisa do kadmon par hota hai. Pehla, jab glucose se glucose-6-phosphate banta hai; yeh hexokinase wala kadam aap dekh chuke ho.",
+      "Doosra, jab fructose-6-phosphate par ek aur phosphate judta hai, aur fructose 1,6-bisphosphate banta hai.",
+      "Bis yaani do, alag-alag jagah par. 1,6 batata hai ki ek phosphate pehle carbon par hai, aur doosra chhathe carbon par.",
+      "Dhyaan do, ab tak ke chaaron molecule chhe carbon wale hain. Phosphate judne se carbon ki ginti nahi badalti.",
+      "Is doosre kadam ka enzyme phosphofructokinase hai: phospho, fructo aur kinase, yaani fructose par phosphate lagane wala.",
+      "Toh ek glucose par 2 ATP kharch hue. Yeh dono kadam glucose ke tootne se pehle hain, isliye ek-ek baar hi chalte hain.",
+      "Toh wahi sawaal phir saamne hai: kamaai se pehle yeh kharch kyun?",
+      "Kamaai se pehle yeh kharch kyun, yeh pahaad ki hamari chattan se samjho. Woh choti ke paas ek chhote gaddhe mein tiki hai, isliye apne-aap nahi ludhakti.",
+      "Use neeche bhejna hai, toh pehle dhakka dekar gaddhe ke kinare se upar nikaalna padega. Is dhakke mein mehnat lagti hai.",
+      "Ek baar kinare ke paar, phir chattan dhalaan par apne-aap utarti hai, aur raaste mein hum uski taakat ka faayda utha sakte hain.",
+      "Glucose bhi aisa hi tikau molecule hai, jo apne-aap nahi tootta. Do phosphate jodkar cell use zyada energy wala aur todne layak bana deti hai.",
+      "Socho, yahi do ATP chattan ke do dhakke hain.",
+      "Phosphate ka ek aur faayda hai. Phosphate wali sugar par charge hota hai, isliye woh cell ki membrane se bahar nahi nikal paati; glucose cell mein hi ruka rehta hai.",
+      "Aur dono siron par ek-ek phosphate lagne se, jab yeh molecule beech se tootega, toh dono tukdon ko apna-apna phosphate milega.",
+      "Toh aap samjho, yeh kharch barbaadi nahi, aage ki kamaai ki taiyaari hai."
+     ],
+     "roles": [
+      "plain",
+      "fact",
+      "fact",
+      "term",
+      "known",
+      "fact",
+      "plain",
+      "ask",
+      "answer",
+      "picture",
+      "picture",
+      "why",
+      "picture",
+      "why",
+      "why",
+      "plain"
+     ],
+     "screen": "ATP se ek phosphate sugar par jaata hai aur ATP ADP ban jaata hai. Pehla kadam chamakta hai: glucose se glucose-6-phosphate (hexokinase). Doosra: fructose-6-phosphate se fructose 1,6-bisphosphate, enzyme 'phosphofructokinase'; 'bis = do', phosphate pehle aur chhathe carbon par. Chaaron molecule ke neeche '6C'. Ginti-khaana: 'ATP: −2 (ek glucose par)'. Sawaal phir: 'Kamaai se pehle kharch kyun?'. Pahaad: gaddhe mein tiki chattan; do dhakke use kinare se upar nikaalte hain, phir woh dhalaan par utarti hai; label 'do dhakke = 2 ATP'. Cell ki membrane: phosphate wali sugar takra kar andar hi rehti hai. Molecule ke dono siron par phosphate, beech mein todne ki halki rekha.",
+     "terms": [
+      {
+       "term": "bisphosphate",
+       "meaning": "do phosphate, alag-alag jagah par; 1,6 = pehle aur chhathe carbon par"
+      },
+      {
+       "term": "phosphofructokinase",
+       "meaning": "fructose-6-phosphate par doosra phosphate lagane wala enzyme"
+      }
+     ],
+     "outside_book": "Why the cell spends ATP first (a stable sugar made ready to split, the charged sugar kept inside the cell, a phosphate for each half) and the enzyme name phosphofructokinase are the teacher's, for the exam; the book names only the two steps.",
+     "prepares": [
+      "p013-i8"
+     ],
+     "answer": "2 ATP kharch: glucose se glucose-6-phosphate (hexokinase) aur fructose-6-phosphate se fructose 1,6-bisphosphate (phosphofructokinase). Kyunki phosphate lagkar tikau glucose todne layak banta hai, cell mein ruka rehta hai, aur dono tukdon ko phosphate milta hai: chattan ke do dhakke.",
+     "watch_out": "Yeh do kharch todne se pehle hain, isliye ek glucose par 2 hi; inhe do se guna nahi karna. Picture ki seema: dhakke ki mehnat wapas nahi aati, par cell mein yeh dono phosphate aage chal kar ADP ko laut jaate hain.",
+     "uses": [
+      "f33",
+      "f34",
+      "f35",
+      "f36",
+      "f37",
+      "f88"
+     ]
+    },
+    {
+     "id": "12.2-k6",
+     "kind": "explain",
+     "teaches": [
+      "p004-i5"
+     ],
+     "recalls": [],
+     "says": [
+      "Ab aata hai woh kadam jiske naam par is raaste ka naam pada: todna, yaani lysis.",
+      "Yaad karo, kisi reaction mein atom na naye bante hain, na gaayab hote hain; bas naye dhang se judte hain.",
+      "Isliye chhe carbon wala fructose 1,6-bisphosphate beech se tootkar teen-teen carbon ke do molecule banata hai: dihydroxyacetone phosphate aur 3-phosphoglyceraldehyde.",
+      "Teen carbon wali sugar ko triose kehte hain; tri yaani teen. Is par phosphate laga ho toh triose phosphate, aur yeh dono molecule triose phosphate hain.",
+      "3-phosphoglyceraldehyde ka chhota naam PGAL hai, aur ise glyceraldehyde-3-phosphate bhi kehte hain. Doosre ka chhota naam DHAP hai.",
+      "Pahaad ki chattan ke saath bhi yahi hota hai: kinare wale padaav par khada enzyme use beech se do tukdon mein tod deta hai.",
+      "Ab socho, aage ke saare kadam sirf PGAL ke liye bane hain; toh DHAP ka kya hoga?",
+      "DHAP bhi PGAL ban jaata hai. Woh apni sajawat badalta hai, bilkul usi isomerise hone ki tarah jo aapne abhi dekha; dono mein teen carbon aur ek phosphate hai.",
+      "Chattan ka ek tukda bagal ke khaanche mein gira tha; agle padaav ka enzyme use ghuma kar usi raaste par le aata hai.",
+      "Isliye ek glucose se aakhir mein do PGAL bante hain.",
+      "Yeh baat aage ki har ginti badal deti hai: PGAL se aage ka har kadam ek glucose ke liye do baar chalta hai.",
+      "Ab ek nahi, do tukde dhalaan se utrenge, aur hum raaste ka har kaam do baar ginenge."
+     ],
+     "roles": [
+      "plain",
+      "known",
+      "fact",
+      "term",
+      "term",
+      "picture",
+      "ask",
+      "answer",
+      "picture",
+      "fact",
+      "why",
+      "picture"
+     ],
+     "screen": "Chhe carbon gine jaate hain: 6 = 3 + 3, label 'atom na bante, na mit-te'. Fructose 1,6-bisphosphate beech se tootta hai: ek taraf DHAP (dihydroxyacetone phosphate), doosri taraf PGAL (3-phosphoglyceraldehyde = glyceraldehyde-3-phosphate); dono par '3C' aur ek phosphate; label 'tri = teen, triose phosphate'. Pahaad ke kinare par enzyme chattan ke do tukde karta hai; ek tukda bagal ke khaanche mein girta hai. Sawaal: 'DHAP ka kya?'. DHAP ke atom nayi sajawat lete hain aur woh PGAL ban jaata hai; khaanche wala tukda raaste par laut aata hai. '2 PGAL'; dhalaan par do tukde, aur aage ke har padaav par '× 2'.",
+     "terms": [
+      {
+       "term": "triose phosphate",
+       "meaning": "teen carbon wali sugar (tri = teen) jis par phosphate laga ho"
+      },
+      {
+       "term": "PGAL",
+       "meaning": "3-phosphoglyceraldehyde, yaani glyceraldehyde-3-phosphate"
+      },
+      {
+       "term": "DHAP",
+       "meaning": "dihydroxyacetone phosphate, doosra triose phosphate, jo PGAL ban jaata hai"
+      }
+     ],
+     "outside_book": "DHAP turning into PGAL is shown in the book's figure (the opposed arrows) and said here in words; the name glyceraldehyde-3-phosphate is the exam's.",
+     "prepares": [
+      "p013-i8"
+     ],
+     "answer": "Fructose 1,6-bisphosphate se DHAP aur PGAL; DHAP isomerise hokar PGAL; isliye ek glucose se 2 PGAL, aur aage ka har kadam do baar.",
+     "watch_out": "DHAP aur PGAL alag molecule hain, par DHAP PGAL ban jaata hai; isliye todne ke baad har ginti do se guna hoti hai.",
+     "uses": [
+      "f38",
+      "f39",
+      "f40",
+      "f41",
+      "f89"
+     ]
+    },
+    {
+     "id": "12.2-k7",
+     "kind": "explain",
+     "teaches": [
+      "p004-i6"
+     ],
+     "recalls": [],
+     "says": [
+      "Ab dono PGAL aage badhte hain, aur aata hai woh ek hi kadam jahan NAD⁺ ka thaila bharta hai.",
+      "Yeh tab hota hai jab PGAL badal kar 1,3-bisphosphoglycerate banta hai, jise chhote mein BPGA kehte hain.",
+      "Socho, is badlaav mein PGAL ke saath hota kya hai?",
+      "PGAL ke saath do kaam hote hain. Pehla: uske do hydrogen atom nikal kar NAD⁺ ke ek molecule ke paas chale jaate hain.",
+      "In do hydrogen ko do redox-equivalents bhi kehte hain. Redox yaani electron ka lena-dena; do hydrogen atom matlab do electron, apne do proton ke saath.",
+      "Yaad karo, hydrogen ke atom mein ek proton aur ek electron hota hai.",
+      "NAD⁺ dono electron aur ek proton le leta hai, aur NADH ban jaata hai. Doosra proton cell ke ras mein H⁺ bankar chala jaata hai.",
+      "Isiliye hum ise NADH + H⁺ likhte hain. H⁺ alag isliye likha hai, kyunki woh NAD⁺ se nahi juda, ras mein ghul gaya.",
+      "Ab oxidation ka asli matlab yaad karo: electron dena, aksar hydrogen ke saath. Aur jo electron leta hai, uska reduction hota hai.",
+      "Toh dekho, yahan PGAL ne hydrogen diye, yaani PGAL ka oxidation hua. NAD⁺ ne liye, toh NAD⁺ ka reduction hua.",
+      "Aksar hum sochte hain ki oxidation tabhi hota hai jab oxygen jude. Par is kadam par O₂ ka ek bhi molecule nahi hai, phir bhi PGAL oxidise ho gaya.",
+      "Isiliye glycolysis bina oxygen ke bhi glucose ka oxidation kar leti hai, bhale woh aadha-adhoora ho.",
+      "Ab PGAL ka doosra kaam dekho. Cell ke ras mein phosphate ke azaad tukde ghule rehte hain, jo na kisi sugar se jude hain, na ATP se.",
+      "Is azaad phosphate ko inorganic phosphate kehte hain, aur chhote mein Pᵢ likhte hain.",
+      "PGAL oxidise hote hue ek inorganic phosphate bhi apne saath jod leta hai, aur BPGA ban jaata hai.",
+      "BPGA mein bhi wahi bis hai: teen carbon, aur pehle aur teesre carbon par ek-ek phosphate.",
+      "Dhyaan do, yeh naya phosphate ATP se nahi aaya. Oxidation mein nikli energy se hi woh jud paaya, isliye is kadam par koi ATP kharch nahi hua.",
+      "Do PGAL the, toh yeh kadam do baar chalta hai: do NADH + H⁺ bante hain, aur do BPGA.",
+      "Yeh bhara thaila keemti hai, kyunki uske electron mein energy hai. Oxygen ho toh yeh energy aage ATP banane ke kaam aati hai; yeh hum aage dekhenge."
+     ],
+     "roles": [
+      "plain",
+      "fact",
+      "ask",
+      "answer",
+      "term",
+      "known",
+      "fact",
+      "plain",
+      "known",
+      "fact",
+      "galat",
+      "why",
+      "plain",
+      "term",
+      "fact",
+      "term",
+      "why",
+      "plain",
+      "picture"
+     ],
+     "screen": "Do PGAL aage badhte hain; ek khaali thaila 'NAD⁺' paas aata hai. Label: PGAL se BPGA (1,3-bisphosphoglycerate). PGAL se do hydrogen atom nikalte hain; har hydrogen atom khul kar dikhata hai: ek proton aur ek electron. NAD⁺ dono electron aur ek proton leta hai aur 'NADH' ban jaata hai; ek H⁺ ras mein alag tairta hai: 'NADH + H⁺'. Card: 'oxidation = electron dena, reduction = lena'. Card 'oxidation = oxygen judna?' kat jaata hai; is kadam par kahin O₂ nahi. Ras mein tairte azaad phosphate, label 'Pᵢ, inorganic phosphate'; ek Pᵢ PGAL par judta hai: BPGA, phosphate pehle aur teesre carbon par. 'ATP kharch: 0'. Ginti-khaana: '+2 NADH + H⁺'. Bhara thaila chamakta hai, aage ek teer 'oxygen wala raasta, aage'.",
+     "terms": [
+      {
+       "term": "BPGA",
+       "meaning": "1,3-bisphosphoglycerate: teen carbon, pehle aur teesre carbon par phosphate"
+      },
+      {
+       "term": "redox-equivalents",
+       "meaning": "electron ke lene-dene ki ginti; yahan do hydrogen atom, yaani do electron apne do proton ke saath"
+      },
+      {
+       "term": "inorganic phosphate",
+       "meaning": "cell ke ras mein ghula azaad phosphate (Pᵢ), jo kisi sugar ya ATP se juda nahi"
+      }
+     ],
+     "outside_book": "Why NADH + H⁺ is written so (NAD⁺ takes two electrons and one proton, the other proton stays in the cell's fluid), the wrong idea that oxidation needs oxygen, and that the energy of the oxidation joins Pᵢ are the teacher's; the seed that NADH's energy becomes ATP with oxygen is opened in 12.4.",
+     "prepares": [
+      "p013-i8"
+     ],
+     "answer": "PGAL se BPGA: do hydrogen atom (2 electron + 2 proton) NAD⁺ ko; NAD⁺ 2 electron aur 1 proton leta hai (NADH), ek H⁺ ras mein; PGAL oxidise, NAD⁺ reduce; inorganic phosphate bina ATP ke judta hai; do baar: 2 NADH + H⁺.",
+     "watch_out": "Oxidation ke liye O₂ zaroori nahi. NADH ko ATP ki ginti mein mat jodo. BPGA ka naya phosphate ATP se nahi, ras ke Pᵢ se aata hai.",
+     "uses": [
+      "f42",
+      "f43",
+      "f44",
+      "f45",
+      "f46",
+      "f47",
+      "f48",
+      "f49",
+      "f50"
+     ]
+    },
+    {
+     "id": "12.2-k8",
+     "kind": "explain",
+     "teaches": [
+      "p004-i7"
+     ],
+     "recalls": [],
+     "says": [
+      "Ab tak humne sirf kharch dekha hai. Ab aati hai kamaai ki baari.",
+      "BPGA se 3-phosphoglyceric acid, yaani PGA, banna energy dene wala kadam hai. Is energy ko cell ATP banakar pakad leti hai.",
+      "Dekho, BPGA apne pehle carbon wala phosphate, wahi jo abhi Pᵢ se juda tha, seedha ADP ko de deta hai. ADP ATP ban jaata hai.",
+      "PGA mein bhi teen carbon hain, aur teesre carbon par ek phosphate bacha hai; isliye naam 3-phosphoglyceric acid.",
+      "Yeh naam aap pehle sun chuke ho. Chapter 11 ke Calvin cycle mein CO₂ pakadne par pehla stable molecule yahi 3-PGA tha.",
+      "Socho, ek hi molecule do raaston mein: photosynthesis mein banta hai, aur respiration ke raaste se bhi guzarta hai.",
+      "PGA se aage do chhote kadam hain. Pehle phosphate teesre carbon se khisak kar doosre carbon par aata hai; phir ek paani ka molecule nikalta hai.",
+      "Isse jo molecule banta hai, uska naam phosphoenolpyruvate hai, chhote mein PEP: pyruvate se theek pehle ka phosphate wala molecule.",
+      "Paani nikalne se molecule ki banawat aisi ho jaati hai ki phosphate ADP ko de dena use bahut aasaan padta hai.",
+      "Ab PEP apna phosphate ADP ko deta hai: ek aur ATP banta hai, aur PEP pyruvic acid ban jaata hai.",
+      "Molecule se phosphate seedha ADP ko dekar ATP banana substrate-level phosphorylation kehlata hai. Glycolysis ke dono ATP wale kadam isi tarah ke hain.",
+      "Pahaad ki chattan ki bhaasha mein: utarte tukde do jagah raaste ka ek pahiya ghumaate hain, aur har baar ek battery chaarj hoti hai.",
+      "Aur yaad karo, PGAL se aage sab do baar hota hai."
+     ],
+     "roles": [
+      "plain",
+      "fact",
+      "plain",
+      "term",
+      "known",
+      "plain",
+      "plain",
+      "term",
+      "why",
+      "fact",
+      "term",
+      "picture",
+      "plain"
+     ],
+     "screen": "Ginti-khaane mein ab tak sirf '−2 ATP'. BPGA ka pehla phosphate (jo Pᵢ se aaya tha) ADP par jaata hai: ATP chamakta hai; bacha molecule PGA (3-phosphoglyceric acid), phosphate teesre carbon par. Kone mein Chapter 11 ka chhota Calvin cycle: CO₂ pakadne par wahi 3-PGA. PGA mein phosphate teesre se doosre carbon par khiskta hai, phir paani ka ek molecule bahar nikalta hai: PEP (phosphoenolpyruvate). PEP ka phosphate ADP par: ATP; bacha pyruvic acid. Label 'substrate-level phosphorylation: molecule se seedha ADP ko'. Pahaad: utarte tukde do jagah pahiya ghumaate hain, battery chaarj hoti hai; har jagah '× 2'.",
+     "terms": [
+      {
+       "term": "PGA",
+       "meaning": "3-phosphoglyceric acid: teen carbon ka acid, teesre carbon par phosphate"
+      },
+      {
+       "term": "PEP",
+       "meaning": "phosphoenolpyruvate: pyruvate se theek pehle ka phosphate wala molecule"
+      },
+      {
+       "term": "substrate-level phosphorylation",
+       "meaning": "molecule se phosphate seedha ADP ko dekar ATP banana"
+      }
+     ],
+     "outside_book": "The two hidden steps from PGA to PEP (the book names them only in its figure), the name substrate-level phosphorylation (asked in the exam), the link to 3-PGA of the Calvin cycle (Chapter 11) and the wheel picture are the teacher's.",
+     "prepares": [
+      "p013-i8",
+      "p013-i16"
+     ],
+     "answer": "BPGA se PGA: 1 ATP; PEP se pyruvic acid: 1 ATP; dono do baar chalte hain; substrate-level phosphorylation.",
+     "watch_out": "ATP wale kadam do qism ke hain, par har ek do baar chalta hai. PEP ki energy kisi ek bond ke tootne se nahi, poori reaction se aati hai.",
+     "uses": [
+      "f51",
+      "f52",
+      "f53",
+      "f54",
+      "f55",
+      "f56",
+      "f57"
+     ]
+    },
+    {
+     "id": "12.2-k9",
+     "kind": "figure",
+     "teaches": [
+      "p004-i8"
+     ],
+     "recalls": [],
+     "says": [
+      "Ab saare kadam ek saath dekhte hain. Chalo, is figure mein ek-ek hissa par chalte hue samajhte hain.",
+      "Is figure ka naam hai Steps of glycolysis, yaani glycolysis ke kadam. Yeh upar se neeche glucose se pyruvic acid tak jaati hai.",
+      "Har naam ke saath bracket mein ek ginti hai. 6C yaani molecule mein chhe carbon, 3C yaani teen; aur 2 × ka matlab hai aise do molecule.",
+      "Sabse upar dekho: Glucose hai, 6C. Yahin se raasta neeche chalta hai.",
+      "Pehle teer ke bagal mein ATP andar jaata hai aur ADP bahar aata hai; yeh pehla kharch hai. Neeche Glucose-6-phosphate hai, ab bhi 6C.",
+      "Agla teer bina kisi ATP ke Fructose-6-phosphate par pahunchta hai, 6C. Dekho, yahan sirf atoms ki sajawat badli.",
+      "Phir bagal mein dobara ATP andar aur ADP bahar; yeh doosra kharch hai. Neeche fructose 1,6-bisphosphate hai, 6C, dono siron par phosphate ke saath.",
+      "Yahan raasta do mein bat jaata hai. Seedhe raaste par triose phosphate hai, glyceraldehyde-3-phosphate, 3C; yahi hamara PGAL hai.",
+      "Bagal mein doosra triose phosphate hai, Dihydroxy acetone phosphate, 3C, yaani DHAP.",
+      "Dono ke beech aamne-saamne teer hain, kyunki dono ek-doosre mein badal sakte hain. Jaise-jaise PGAL aage badhta hai, DHAP PGAL banta rehta hai.",
+      "Ab bagal mein dekho: NAD⁺ andar aur NADH + H⁺ bahar. Neeche aata hai 2 × triose bisphosphate, yaani 1,3 bisphosphoglyceric acid, 3C; yahi BPGA hai.",
+      "Yahan se har naam ke aage 2 × hai, kyunki ab ek glucose ke do tukde saath-saath chal rahe hain.",
+      "Agle teer par ADP andar aur ATP bahar; yeh pehli kamaai hai. Neeche 2 × triose phosphate, yaani 3-phosphoglyceric acid, 3C; yahi PGA hai.",
+      "Dhyaan do, yahan triose sirf teen carbon batata hai. PGA ab sugar nahi, ek acid hai.",
+      "Phir 2 × 2-phosphoglycerate aata hai. Naam mein 3 ki jagah 2 isliye, kyunki phosphate teesre carbon se doosre par khisak gaya.",
+      "Agle teer ke bagal mein H₂O bahar nikalta hai, aur 2 × phosphoenolpyruvate banta hai, yaani PEP.",
+      "Aakhri teer par phir ADP andar aur ATP bahar; yeh doosri kamaai hai. Sabse neeche 2 × Pyruvic acid hai, 3C.",
+      "Ab aap carbon milao: upar ek 6C, neeche do 3C. Chhe ke chhe carbon pyruvic acid tak pahunch gaye.",
+      "Ab hum reactions bhi ginte hain: upar chhe carbon wale hisse mein chaar, beech mein DHAP ka PGAL banna ek, aur neeche paanch. Toh kul das reactions hui."
+     ],
+     "roles": [
+      "plain",
+      "fact",
+      "term",
+      "fact",
+      "fact",
+      "fact",
+      "fact",
+      "fact",
+      "fact",
+      "why",
+      "fact",
+      "why",
+      "fact",
+      "plain",
+      "fact",
+      "fact",
+      "fact",
+      "plain",
+      "plain"
+     ],
+     "screen": "BIE ka apna figure 'Steps of glycolysis' upar se neeche banta jaata hai, har hissa bolte hi chamakta hai: Glucose (6C); bagal mein ATP andar, ADP bahar; Glucose-6-phosphate (6C); Fructose-6-phosphate (6C); bagal mein ATP andar, ADP bahar; Fructose 1,6-bisphosphate (6C); do triose phosphate: glyceraldehyde-3-phosphate (3C) seedhe raaste par aur Dihydroxy acetone phosphate (3C) bagal mein, beech mein aamne-saamne teer; bagal mein NAD⁺ andar, NADH + H⁺ bahar; 2 × triose bisphosphate (1,3 bisphosphoglyceric acid) (3C); ADP andar, ATP bahar; 2 × triose phosphate (3-phosphoglyceric acid) (3C); 2 × 2-phosphoglycerate; H₂O bahar; 2 × phosphoenolpyruvate; ADP andar, ATP bahar; 2 × Pyruvic acid (3C). Ant mein carbon ki ginti 6 = 3 + 3 chamakti hai, aur das reactions par 1 se 10 tak number lagte hain.",
+     "terms": [
+      {
+       "term": "6C / 3C / 2 ×",
+       "meaning": "6C ya 3C: ek molecule mein carbon ki ginti; 2 ×: aise do molecule"
+      }
+     ],
+     "outside_book": "The figure is walked as BIE's own (S-10). The figure prints 'Fructose1, 6-bisphosphate'; it is said in its right form, fructose 1,6-bisphosphate, without naming the slip (the self-check's 'Fructose1' is that misprint, kept out on purpose). The book's term '6C / 3C / 2 ×' is opened in terms and said as a teacher says it ('6C ... 3C ... 2 ×'), never with slashes read aloud. Why '2 ×' starts after the split, why 2-phosphoglycerate is named so, that the label 'triose phosphate (3-phosphoglyceric acid)' is an acid and not a sugar (the book's own label kept), and the count of the ten reactions on the figure are the teacher's.",
+     "prepares": [
+      "p013-i8"
+     ],
+     "answer": "Glucose (6C) → glucose-6-phosphate → fructose-6-phosphate → fructose 1,6-bisphosphate → glyceraldehyde-3-phosphate ⇌ dihydroxyacetone phosphate → 2 × 1,3 bisphosphoglyceric acid → 2 × 3-phosphoglyceric acid → 2 × 2-phosphoglycerate → 2 × phosphoenolpyruvate → 2 × pyruvic acid (3C); ATP se ADP upar do baar, NAD⁺ se NADH + H⁺, ADP se ATP neeche do jagah, H₂O PEP banne par.",
+     "watch_out": "Upar ke do ATP kharch ek-ek baar hain, neeche ka sab 2 ×. Label 'triose phosphate (3-phosphoglyceric acid)' mein PGA sugar nahi, acid hai.",
+     "uses": [
+      "f58",
+      "f59",
+      "f60",
+      "f61",
+      "f62",
+      "f63",
+      "f64",
+      "f65",
+      "f66",
+      "f67",
+      "f68",
+      "f69",
+      "f70",
+      "f71",
+      "f72",
+      "f73",
+      "f74",
+      "f91"
+     ]
+    },
+    {
+     "id": "12.2-k10",
+     "kind": "checkpoint",
+     "teaches": [
+      "p004-i32"
+     ],
+     "recalls": [],
+     "says": [
+      "Ab ginti ka waqt hai. ATP ke saare teer aap dekh chuke ho.",
+      "Ek ishaara lo: ATP banne wale teer do hain, aur un dono ke neeche 2 × aata hai.",
+      "Ruko, pehle khud socho: ek glucose se is raaste mein seedhe kitne ATP bane? Aur kharch ghata kar haath mein kitne bache?",
+      "Aapne socha hoga ki do ATP bane, kyunki ATP banne wale kadam do hi hain. Par har kadam do baar chalta hai, toh seedhe 2 × 2 = 4 ATP bane.",
+      "Shuru mein 2 ATP kharch hue the. Toh 4 − 2 = 2 ATP ka saaf faayda hua.",
+      "Exam ki bhaasha mein: 4 ATP directly synthesised, yaani seedhe bane, aur net gain 2 ATP.",
+      "Saath mein 2 NADH + H⁺ bhi bane. Par yaad rakho, NADH ATP nahi hai; use ATP ki is ginti mein mat jodo.",
+      "Ab ek 'kya hota agar' socho: agar DHAP PGAL na ban paata, toh ek glucose se kitna faayda hota?",
+      "DHAP PGAL na banta, toh sirf ek PGAL aage jaata. Usse 2 ATP bante, aur 2 ATP toh pehle hi kharch ho chuke the: ATP ka faayda shunya.",
+      "Isliye DHAP ka PGAL banna chhota-sa kadam lagta hai, par glycolysis ka saara faayda usi par tika hai."
+     ],
+     "roles": [
+      "plain",
+      "plain",
+      "ask",
+      "answer",
+      "fact",
+      "term",
+      "plain",
+      "ask",
+      "answer",
+      "why"
+     ],
+     "screen": "Figure ke ATP wale teer chamakte hain; ishaara: neeche ke do ATP teer, dono par '2 ×'. Ghadi aur '?' ke saath 'Ruko, pehle khud socho'. Phir ginti: 2 × 2 = 4 ATP seedhe ('directly synthesised'); −2 kharch; 'net gain = 2 ATP'. Alag khaane mein '2 NADH + H⁺', upar likha 'ATP ki ginti mein nahi'. 'Kya hota agar': DHAP raaste se hat jaata hai; sirf 1 PGAL; +2 −2 = 0.",
+     "terms": [
+      {
+       "term": "directly synthesised",
+       "meaning": "raaste mein seedhe bane ATP, kharch ghataye bina: 4"
+      },
+      {
+       "term": "net gain",
+       "meaning": "bane ATP mein se kharch ghata kar bacha faayda: 2"
+      }
+     ],
+     "outside_book": "The book asks the count; its answer (4 directly, net 2) and the 'what if DHAP did not become PGAL' check are the teacher's.",
+     "prepares": [
+      "p013-i8"
+     ],
+     "answer": "Seedhe 4 ATP (do ATP wale kadam, har ek do baar); kharch 2; net gain 2 ATP; 2 NADH + H⁺ alag. DHAP PGAL na banta toh 2 bante, 2 kharch: net 0.",
+     "watch_out": "Bachche ATP banne wale kadam gin kar 2 likh dete hain, ya NADH ko ATP mein jod dete hain. 'Seedhe bane' (4) aur 'net' (2) alag sawaal hain.",
+     "uses": [
+      "f75",
+      "f76",
+      "f77"
+     ]
+    },
+    {
+     "id": "12.2-k11",
+     "kind": "example",
+     "teaches": [],
+     "recalls": [],
+     "says": [
+      "Ab hum ek molecule ka shuru se ant tak peechha karte hain. Ganne ke tane mein bahut sucrose jama hota hai; uska ek molecule lo.",
+      "Yeh sucrose pehle invertase se tootta hai, aur ek glucose aur ek fructose bante hain.",
+      "Yaad karo, dono ka raasta fructose-6-phosphate par aakar ek ho jaata hai. Toh ek sucrose se glycolysis do baar chalti hai.",
+      "Ab socho, is ek sucrose se kul kitne ATP ka faayda hoga, kitne NADH + H⁺ aur kitne pyruvic acid?",
+      "Is ek sucrose se faayda ek glucose ka do guna hai: net 2 + 2 = 4 ATP, 4 NADH + H⁺, aur 4 pyruvic acid.",
+      "Kyunki invertase sucrose ko todne mein koi ATP nahi leta. Kharch sirf glucose aur fructose par phosphate lagane mein hota hai, har ek par do ATP."
+     ],
+     "roles": [
+      "plain",
+      "fact",
+      "plain",
+      "ask",
+      "answer",
+      "why"
+     ],
+     "screen": "Ganne ka tana, uski cell mein sucrose ka ek molecule chamakta hai. Invertase ki kainchi: ek glucose, ek fructose. Dono ke teer fructose-6-phosphate par milte hain, phir do glycolysis saath-saath. Ginti-khaana: '−2 −2, +4 +4' = 4 ATP net; 4 NADH + H⁺; 4 pyruvic acid. Invertase ke paas 'ATP: 0'.",
+     "terms": [],
+     "outside_book": "A worked example of the teacher's (one sucrose molecule from sugarcane through glycolysis), from the book's own sucrose and invertase line; it adds no new fact, only the count.",
+     "prepares": [
+      "p013-i8"
+     ],
+     "answer": "Ek sucrose = ek glucose + ek fructose; invertase koi ATP nahi leta; har hexose par 2 kharch, 4 bane: net 4 ATP, 4 NADH + H⁺, 4 pyruvic acid.",
+     "watch_out": "Sucrose ko ek hi sugar maan kar net 2 ATP likhna galat hai; usmein do monosaccharide hain.",
+     "uses": [
+      "f92"
+     ]
+    },
+    {
+     "id": "12.2-k12",
+     "kind": "explain",
+     "teaches": [
+      "p004-i33",
+      "p005-i1",
+      "p005-i2"
+     ],
+     "recalls": [],
+     "says": [
+      "Ab pahaad ki chattan ke dono tukde chabootre par ruke hain, aur unmein ab bhi kaafi oonchai, yaani energy, baaki hai.",
+      "Yahi do pyruvic acid glycolysis ka key product hain, yaani asli haasil.",
+      "Socho, ab in do pyruvic acid ka kya hoga?",
+      "In pyruvic acid ka aage kya hoga, yeh cell ki zaroorat par nirbhar karta hai.",
+      "Cell kisi molecule ke saath aage kaun-si reactions chalati hai, ise us molecule ka metabolic fate kehte hain, yaani uski aage ki kismat.",
+      "Alag-alag cells pyruvic acid ko teen mukhya tareekon se sambhalti hain: lactic acid fermentation, alcoholic fermentation aur aerobic respiration.",
+      "Dekho, pehle do naamon mein fermentation hai. Fermentation anaerobic haalat mein hota hai, yaani jab oxygen na ho.",
+      "Yeh kai prokaryotes mein hota hai, aur kai unicellular eukaryotes mein bhi.",
+      "Prokaryote yaani bina asli nucleus wale jeev, jaise bacteria. Unicellular eukaryote yaani ek hi cell wala jeev jiske cell mein asli nucleus hai, jaise yeast.",
+      "Yaad karo, formula ke neeche likha chhota ank atom ginta hai: CO₂ mein ek carbon aur do oxygen, H₂O mein do hydrogen aur ek oxygen.",
+      "Ab teesra raasta dekho. Glucose ke saare carbon CO₂ ban jaayen aur uske hydrogen H₂O ban jaayen, tabhi pahaad ki chattan ghaati tak pahunchti hai.",
+      "Ise complete oxidation kehte hain. Iske liye jeev Krebs' cycle apnaate hain, jise aerobic respiration bhi kehte hain, aur ise O₂ chahiye.",
+      "Exam ke liye aap yahi jodi yaad rakho. Asal mein Krebs' cycle is lambe aerobic raaste ka ek bada hissa hai, aur O₂ seedhe iske baad ke aakhri hisse mein lagti hai.",
+      "Par O₂ na ho toh woh aakhri hissa rukta hai, aur uske saath Krebs' cycle bhi ruk jaata hai. Isliye poore raaste ko O₂ chahiye; yeh hum aage vistaar se dekhenge.",
+      "Isliye jab oxygen ho, cell pyruvic acid ki bachi energy bhi nikaal leti hai. Oxygen na ho, toh kai jeevon ke liye fermentation hi raasta hai."
+     ],
+     "roles": [
+      "picture",
+      "fact",
+      "ask",
+      "answer",
+      "term",
+      "fact",
+      "plain",
+      "fact",
+      "term",
+      "known",
+      "plain",
+      "term",
+      "plain",
+      "why",
+      "why"
+     ],
+     "screen": "Pahaad ke chabootre par do tukde, label '2 pyruvic acid: key product'. Chabootre se ek chauraha, teen raaste: 'lactic acid fermentation', 'alcoholic fermentation', 'aerobic respiration'; upar 'metabolic fate: cell ki zaroorat'. Fermentation ke do raaston par 'O₂ nahi'; bacteria (prokaryote: bina asli nucleus) aur yeast (unicellular eukaryote: nucleus wala) ki tasveer. CO₂ aur H₂O ke formula mein chhote ank chamakte hain: 1 C + 2 O, 2 H + 1 O. Teesra raasta ghaati tak: 'CO₂ + H₂O, complete oxidation'; label 'Krebs' cycle = aerobic respiration, O₂ chahiye'; chhota naksha: Krebs' cycle, phir aakhri hissa jahan O₂ lagti hai; O₂ hatne par dono ruk jaate hain.",
+     "terms": [
+      {
+       "term": "metabolic fate",
+       "meaning": "cell kisi molecule ke saath aage kaun-si reactions chalati hai, yaani uski aage ki kismat"
+      },
+      {
+       "term": "unicellular eukaryotes",
+       "meaning": "ek cell wale jeev jinke cell mein asli nucleus ho, jaise yeast"
+      },
+      {
+       "term": "complete oxidation",
+       "meaning": "glucose ke saare carbon CO₂ tak aur uska hydrogen paani tak pahunchana"
+      }
+     ],
+     "outside_book": "The book's line (Krebs' cycle, also called aerobic respiration, needs O₂) is kept for the exam, with the science beside it (S-14): Krebs' cycle is a large part of aerobic respiration, O₂ is used directly at the last part, and without it the cycle stops too; taught in 12.4. Examples (bacteria, yeast) are the teacher's.",
+     "prepares": [
+      "p013-i6",
+      "p013-i12"
+     ],
+     "answer": "Pyruvic acid ka metabolic fate cell ki zaroorat par: lactic acid fermentation, alcoholic fermentation ya aerobic respiration; fermentation bina O₂, kai prokaryotes aur unicellular eukaryotes mein; complete oxidation (CO₂ + H₂O) Krebs' cycle / aerobic respiration se, jise O₂ chahiye.",
+     "watch_out": "Krebs' cycle O₂ seedhe nahi leta; O₂ aakhri hisse mein lagti hai, par uske bina Krebs' cycle bhi rukta hai. Fermentation kai jeevon mein hota hai, sab mein hamesha nahi.",
+     "uses": [
+      "f78",
+      "f79",
+      "f80",
+      "f81",
+      "f82",
+      "f83",
+      "f84",
+      "f85",
+      "f90"
+     ]
+    },
+    {
+     "id": "12.2-k13",
+     "kind": "retell",
+     "teaches": [],
+     "recalls": [],
+     "says": [
+      "Ab poora raasta ek baar mein dekho.",
+      "Glucose par do ATP se do phosphate lagte hain, aur chhe carbon ka molecule do triose phosphate mein toot jaata hai.",
+      "DHAP bhi PGAL ban jaata hai, toh do PGAL aage chalte hain.",
+      "Har PGAL apne hydrogen NAD⁺ ko deta hai aur ek Pᵢ jod leta hai. Phir woh do jagah apna phosphate ADP ko dekar ATP banata hai.",
+      "Aakhir mein do pyruvic acid bachte hain, jinmein ab bhi zyadatar energy baaki hai.",
+      "Ab shuru ka sawaal phir se: jo ATP kamaana tha, use pehle kharch kyun kiya?",
+      "Pehle kharch isliye kiya, kyunki wahi do dhakke glucose ko todne layak banate hain; hisaab mein 2 gaye, 4 aaye, aur haath aaye 2 ATP.",
+      "Par ek nayi baat khatakti hai. Har PGAL ek khaali NAD⁺ thaile ko bhar deta hai, aur cell mein aise thaile ginti ke hi hote hain.",
+      "Oxygen na ho, toh bhare thaile khaali kaun karega, aur khaali thaile khatam hone par glycolysis ka kya hoga, yeh aage hum dekhenge."
+     ],
+     "roles": [
+      "plain",
+      "plain",
+      "plain",
+      "plain",
+      "plain",
+      "ask",
+      "answer",
+      "plain",
+      "link"
+     ],
+     "screen": "Poora raasta ek saath, tez: glucose par do phosphate, do tukde, DHAP se PGAL, do PGAL, NAD⁺ se NADH + H⁺ aur Pᵢ judna, do jagah ADP se ATP, aur do pyruvic acid chabootre par. Shuru ka taraaju phir: 'Pehle kharch kyun?'; jawab ke saath ginti −2, +4, = 2 ATP. Ant mein bhare thailon ka dher, khaali thaile khatam, ek '?' aur 'aage hum dekhenge'.",
+     "terms": [],
+     "outside_book": "The retell of the heading in order and the closing question (which 12.3 answers) are the teacher's; B3's end: the opening question asked again and answered, the next one left open.",
+     "prepares": [
+      "p013-i8"
+     ],
+     "answer": "Do phosphate lagkar glucose do triose phosphate; DHAP se PGAL; har PGAL se NADH + H⁺ aur do ATP; ant mein do pyruvic acid. Pehle kharch isliye ki wahi glucose ko todne layak banata hai; net 2 ATP.",
+     "watch_out": "Retell mein NADH ko ATP ki ginti mein mat jodo; bridge ka sawaal khula rehta hai, uska jawab 12.3 deta hai.",
+     "uses": [
+      "f37",
+      "f41",
+      "f50",
+      "f76",
+      "f86"
+     ]
+    }
+   ],
+   "bridge": "Oxygen na ho, toh NADH ke bhare thaile khaali kaun karega, aur glycolysis chalti kaise rahegi?"
+  }
+ ]
+}

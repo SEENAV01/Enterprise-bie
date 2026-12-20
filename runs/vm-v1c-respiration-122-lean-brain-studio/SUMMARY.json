@@ -1,0 +1,160 @@
+{
+ "schema": "bie.studio-run/1",
+ "section": "studio",
+ "stage": "script",
+ "status": "needs_fix",
+ "maker": "claude (Claude Code on Navin's Claude plan, the bie-script-writer skill)",
+ "model": "opus, effort xhigh",
+ "cost": {
+  "total_inr": 0.0
+ },
+ "error": null,
+ "memory": "whole",
+ "layout": "file",
+ "lean": true,
+ "briefs": 1,
+ "base_session": false,
+ "usage": {
+  "input_tokens": 4161696,
+  "output_tokens": 201768
+ },
+ "turns": 56,
+ "writer_reply": "12.2 — 282 sentences — 2 problems left, both kept on purpose: the figure's misprint \"Fructose1\" is said in its right form, fructose 1,6-bisphosphate; and \"6C / 3C / 2 ×\" is said the way a teacher says it, not with the slashes read aloud. The reason for each is in the point's `outside_book`.",
+ "notional_usd": 7.2930966,
+ "turn_log": {
+  "calls": 24,
+  "tools": {
+   "Grep": 18,
+   "Read": 14,
+   "Edit": 11,
+   "Bash": 9,
+   "Write": 3
+  },
+  "reads": {
+   ".claude/skills/bie-script-writer/references/benchmark-11.7.2.json": 2,
+   ".claude/skills/bie-script-writer/SKILL.md": 1,
+   "work/book/12.2.md": 1,
+   "work/brief/12.2.md": 1,
+   "work/FORMAT.json": 1,
+   "work/jaanch.json": 1,
+   ".claude/skills/bie-script-writer/references/navin-ki-baatein.md": 1,
+   "bie/brain/namuna/script_11.6.3.json": 1,
+   ".claude/skills/bie-script-writer/references/jode.md": 1,
+   ".claude/skills/bie-script-writer/references/yaadein.md": 1,
+   "work/book/12.1.md": 1,
+   "work/book/12.3.md": 1,
+   "work/book/exercises.md": 1
+  },
+  "writes": {
+   "Edit work/script.json": 11,
+   "Write work/script.json": 2,
+   "Write work/YAADEIN_NEW.md": 1
+  },
+  "checks": 6,
+  "searches": {
+   "\"points\"|\"bridge\"|\"says\": \\[ @ .claude/skills/bie-script-writer/references/benchmark-11.7.2.json": 1,
+   "12\\.2 @ work/naksha.json": 1,
+   ".{0,200}GLYCOLYSIS.{0,3000} @ work/naksha.json": 1,
+   ".{0,100}\"12\\.2\".{0,2500} @ work/naksha.json": 1,
+   "\"12\\.2\".{0,400} @ work/naksha.json": 1,
+   "\"opens_with\".{0,1500} @ work/naksha.json": 1,
+   "\"Word puzzle: gl.{0,700} @ work/naksha.json": 1,
+   "\"Number challenge: two ATP-formi.{0,700} @ work/naksha.json": 1,
+   "\"misaal\".{0,500} @ work/naksha.json": 1,
+   "Word puzzle: gl.{0,300} @ work/naksha.json": 1,
+   "Number challenge: two ATP-formi.{0,300} @ work/naksha.json": 1,
+   "\"(picture|analogy|running_picture|story)\": \".{0,300} @ work/naksha.json": 1,
+   "\\buses\\b|\\broles\\b @ bie/brain/studio_script.py": 1,
+   "^ROLES|^BEFORE_TERM|^KNOWN_SAME|^SAME_SENTENCE @ bie/brain/studio_script.py": 1,
+   "\"(recalls|prepares|answer|watch_out|outside_book|terms)\": @ .claude/skills/bie-script-writer/references/benchmark-11.7.2.json": 1,
+   "\"(recalls|prepares|watch_out|outside_book)\" @ bie/brain/studio_script.py": 1,
+   "does not open with its question @ bie/brain/studio_script.py": 1,
+   "^ANSWER_HEAD|^def _words|^QUESTION_WORDS|^STOP @ bie/brain/studio_script.py": 1
+  },
+  "read_in_pieces": {
+   ".claude/skills/bie-script-writer/references/benchmark-11.7.2.json": 2,
+   "work/book/12.3.md": 1
+  },
+  "context": {
+   "first": 34054,
+   "last": 326371,
+   "max": 326371,
+   "per_call": [
+    34054,
+    52130,
+    76534,
+    102523,
+    103094,
+    106397,
+    106802,
+    107764,
+    108019,
+    108666,
+    111233,
+    115353,
+    116229,
+    135394,
+    136956,
+    140884,
+    245506,
+    310376,
+    320327,
+    322796,
+    323859,
+    324614,
+    325815,
+    326371
+   ]
+  }
+ },
+ "rewritten": [
+  "12.2"
+ ],
+ "problems": {
+  "12.2": [
+   "fact f72: '6C / 3C / 2 ×' is never said in 12.2-k9, which teaches it; say the book's word and explain it (a term is taught, never dropped)",
+   "the book writes these here and no line says them: Fructose1 (p004-i8); say each where its line is taught (open it in plain words when the learner needs its meaning)"
+  ]
+ },
+ "script": {
+  "headings": 1,
+  "points": 13,
+  "summary_taught": 0,
+  "summary": 12,
+  "exercises_prepared": 4,
+  "exercises": 12,
+  "checkpoints": 1,
+  "sentences": 183,
+  "words": 3777,
+  "minutes": 29,
+  "covered": 15,
+  "coverable": 125,
+  "analogies": 0,
+  "examples": 1,
+  "real_world": 0,
+  "outside_book": 13,
+  "questions": 15,
+  "question_share": 0.053,
+  "fragments": 0,
+  "retells": 1,
+  "facts": 92,
+  "english_heavy": 0,
+  "english_share": 0.046,
+  "goals": 1,
+  "baatein": {
+   "book": 27,
+   "word": 25,
+   "base": 8,
+   "label": 14,
+   "extra": 18
+  },
+  "names_unsaid": 1,
+  "galat": 2,
+  "misaal": 1,
+  "bolchaal": 0,
+  "unopened": 0,
+  "book_figure": 0
+ },
+ "forks_deleted": 10,
+ "minutes": 27.1
+}
