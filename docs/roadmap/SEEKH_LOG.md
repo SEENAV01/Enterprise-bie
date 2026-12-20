@@ -7330,3 +7330,21 @@ Research record (register form, in proportion).
 - **Length.** Both writers write 2,700-4,000 words for book headings of 200-800 words; both readers called both too long
   and repetitive in places (the same summary twice, the question repeated word for word before its answer). Not cut
   yet: Navin, 20 December: shorter only where truly needless, never at the cost of the teaching he wants.
+
+## 20 December 2026: a form the book prints against the science is said the S-14 way (PR `seekh-book-name-slips`)
+
+- **Problem.** In the six-heading test, all three scripts of 12.4.1 (today's writer, the new-session writer and the lean
+  way) taught FAD rightly ("FAD par koi charge nahi") but never said the book's FAD⁺, which the book prints in 12.4.1, in
+  Figure 12.3 and in its summary equation, and which the exam takes from the book. Each writer called it a misprint,
+  citing Navin's 4 December note (a misprint is not named to the learner), and left BIE's "FAD⁺ never said" problem
+  open. Claude first read it the same way and opened this PR to let FAD stand for FAD⁺; on checking NIYAM it is rule
+  S-14 (5 December: the book's word or exam answer stays, the right science beside it, never "kitaab galat hai"), as
+  BIE's check and Claude's science finding on job x1a had asked. The first version of this PR was rewritten before merge.
+- **Change.** `naam.NAME_SLIPS`: a short form the book prints against the science, with the science (FAD⁺: FAD carries no
+  charge; kebo112). `studio_script.padhai_problems` keeps asking for the book's form and, for such a form, says the rule:
+  not a misprint to leave out; say it once as the form the learner will see, with the right science beside it. Code,
+  not AI.
+- **Measured.** Job x1a (today's writer, told S-14 by Claude's science finding): one changed line became "FAD ko bhi
+  aksar FAD⁺ likha jaata hai, aur exam mein aapko yahi roop dikhega. Par asal mein FAD par plus ka koi charge nahi hota",
+  and its problem closed (1 to 0) for 7.5 M tokens of repair. The two new-session scripts got the same finding in their
+  repairs (z1b, z1c). Whether the message alone makes a writer do it first time is measured on the next 12.4.1 run.

@@ -83,7 +83,7 @@ import math
 import re
 from pathlib import Path
 
-from . import chapter_file, studio_naksha
+from . import chapter_file, naam, studio_naksha
 from .studio import parse
 from .studio_book import CAUTION
 from .studio_film import SENTENCE_END as SENTENCE, TEACHER_OPENERS, _content_words, _spoken_words, opener_habit
@@ -1021,8 +1021,13 @@ def padhai_problems(answer: dict, heading: dict, chapter: dict, points: list, op
     # the book's short forms and formulas are all said
     unsaid = unsaid_names(heading, chapter, points)
     if unsaid:
+        slips = {_plain(k): v for k, v in naam.NAME_SLIPS.items()}
+        # 20 December 2026: a form the book prints against the science is said the S-14 way, not left out as a misprint
+        s14 = "".join(f"; {n} is the book's form and the one the exam shows, though {slips[_plain(n)][0]}: not a misprint to "
+                      "leave out (rule S-14): say it once as the form the learner will see, with the right science beside "
+                      "it, never that the book is wrong" for n, _ in unsaid[:12] if _plain(n) in slips)
         out.append("the book writes these here and no line says them: " + ", ".join(f"{n} ({i})" for n, i in unsaid[:12])
-                   + "; say each where its line is taught (open it in plain words when the learner needs its meaning)")
+                   + "; say each where its line is taught (open it in plain words when the learner needs its meaning)" + s14)
     # the hard words inside the book's lines and terms are opened by themselves
     for word, meaning in unopened_words(heading, chapter, points, opened,
                                         [n for f in facts for n in _names(f.get("term") or "")]):

@@ -117,6 +117,15 @@ SYNONYMS = [
     ("ATP synthase", "CF₀-CF₁", "F₀-F₁ particle", "coupling factor"),
 ]
 
+# a short form the book prints against the science, which the exam takes from the book -> the right science (20 December
+# 2026: kebo112 writes FAD⁺ in 12.4.1, in Figure 12.3 and in its summary equation; FAD carries no charge, only NAD⁺ does).
+# NIYAM S-14 (Navin, 5 December 2026): the book's word or exam answer stays, and the right science is said beside it, never
+# "kitaab galat hai". Not a misprint to leave out (navin-ki-baatein, 4 December: a one-off slip such as NAD for NADP): all
+# three writers of 12.4.1 read FAD⁺ as one and left it unsaid, so BIE's check now says which rule it is
+# (bie.brain.studio_script.padhai_problems).
+NAME_SLIPS = {"FAD⁺": ("FAD carries no charge; only NAD⁺ has the plus, and FAD takes two hydrogens to become FADH₂",
+                       "kebo112")}
+
 # a sentence that confuses two terms -> what is right (where the khakas found it)
 TERM_RULES = [
     (r"(?i)\bmosquito(?:e?s)?\b[^.?!]{0,50}\b(?:is|are|ek|hain|hai)\b[^.?!]{0,15}\bparasites?\b",

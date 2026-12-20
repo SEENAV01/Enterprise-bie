@@ -90,6 +90,11 @@ class TheKhakasLastTerms(unittest.TestCase):
                      "Break in the Monsoon: a dry spell", "the retreating monsoon season", "the monsoon may burst in June"):
             self.assertEqual([f for f in naam.check(text) if f["kind"] == "term"], [], text)
 
+    def test_a_form_the_book_prints_against_the_science_is_registered_with_the_science(self):
+        # 20 December 2026: kebo112 prints FAD⁺; the exam takes the book's form (NIYAM S-14), so no line saying it is a fault
+        self.assertIn("no charge", naam.NAME_SLIPS["FAD⁺"][0])
+        self.assertEqual([f for f in naam.check("FAD ko bhi aksar FAD⁺ likha jaata hai.") if f["kind"] == "term"], [])
+
     def test_the_park_renamed(self):
         found = naam.check("Grasslands and sholas in Indira Gandhi National Park, Annamalai, Western Ghats")
         self.assertEqual([(f["kind"], f["says"]) for f in found], [("renamed", "Indira Gandhi National Park")])

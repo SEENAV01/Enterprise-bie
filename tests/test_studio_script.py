@@ -801,6 +801,23 @@ class PadhaiPehle(unittest.TestCase):
         kinds = {k: sum(1 for f in passed["facts"] if f["kind"] == k) for k in studio_script.BAAT_KINDS}
         self.assertEqual(kinds, {"book": 7, "word": 7, "base": 5, "label": 8, "extra": 1})
 
+    def test_a_form_the_book_prints_against_the_science_is_asked_the_s14_way(self):
+        # 20 December 2026: all three writers of 12.4.1 read the book's FAD⁺ as a misprint and left it unsaid; it is the
+        # book's and the exam's form (NIYAM S-14), so the check still asks for it and says how
+        ch = {"items": {"p7-i3": {"content": "three points where NAD⁺ is reduced to NADH + H⁺ and one point where FAD⁺ is "
+                                             "reduced to FADH₂"}}}
+        heading = {"number": "12.4.1", "items": ["p7-i3"], "rows": [{"id": "p7-i3"}]}
+        plain = [{"id": "c1", "says": ["Teen jagah NAD⁺ se NADH + H⁺ banta hai, aur ek jagah FAD se FADH₂; FAD par charge nahi."]}]
+        self.assertEqual(studio_script.unsaid_names(heading, ch, plain), [("FAD⁺", "p7-i3")])
+        s14 = [{"id": "c1", "says": ["Teen jagah NAD⁺ se NADH + H⁺ banta hai.", "FAD ko aksar FAD⁺ likha jaata hai, aur exam mein "
+                                     "yahi roop dikhega; par asal mein FAD par charge nahi, aur woh FADH₂ banta hai."]}]
+        self.assertEqual(studio_script.unsaid_names(heading, ch, s14), [])
+        found = [p for p in studio_script.padhai_problems({"facts": [], "points": plain}, heading, ch, plain)
+                 if p.startswith("the book writes these here")]
+        self.assertEqual(len(found), 1, found)
+        self.assertIn("FAD⁺ is the book's form and the one the exam shows", found[0])
+        self.assertIn("rule S-14", found[0])
+
 
 class BolchaalAurKholo(unittest.TestCase):
     """Seekh from BIE s8 (25 November 2026), its 11.6.3 beside the passed rewrite: 28 of its 96 lines said an
