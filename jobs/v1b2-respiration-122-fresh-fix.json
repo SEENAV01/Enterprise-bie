@@ -1,0 +1,23 @@
+{
+ "job": "bie.vm-job/1",
+ "section": "studio",
+ "stage": "script",
+ "maker": "claude",
+ "chapter_map": "https://raw.githubusercontent.com/SEENAV01/Enterprise-bie/blindtest-results/runs/vm-r2-respiration-naksha-brain-studio",
+ "course": "NEET + Class 11 Biology (NCERT), Chapter 12: Respiration in Plants",
+ "language": "Hinglish",
+ "max_inr": 1,
+ "from_run": "https://raw.githubusercontent.com/SEENAV01/Enterprise-bie/blindtest-results/runs/vm-v1b-respiration-122-fresh-brain-studio",
+ "videos": "h12-2",
+ "fresh": true,
+ "id": "v1b2-respiration-122-fresh-fix",
+ "fixes": {
+  "h12-2": {
+   "finding": "Do baatein. (1) Line 4 glycolysis ko aise paribhaashit karti hai jaise woh sirf bina oxygen ki ho: 'glucose ko bina oxygen ke pyruvic acid tak todne ko glycolysis kehte hain'. Glycolysis oxygen ho ya na ho, dono haalat mein chalti hai (line 20 bhi kehti hai ki sabhi jeevon mein); isme O₂ lagti nahi. Isi line mein 'bina oxygen ke bhi' jaisa chhota badlaav karo, taaki galatfahmi na bane ki glycolysis sirf anaerobic jeevon ki hai. (2) BIE ki jaanch: figure 12.1 ke nishaan '6C / 3C / 2 ×' ka koi word fact nahi hai; lines 68, 71, 93 aur 126 inka matlab bol chuki hain, bas facts mein ek word fact jodo (term '6C / 3C / 2 ×', matlab: 6C ya 3C ek molecule mein carbon ki ginti, 2 × yaani aise do molecule). Koi nayi line mat jodo.",
+   "lines": [
+    "Yaad rakhein: glucose ko bina oxygen ke pyruvic acid tak todne ko glycolysis kehte hain."
+   ]
+  }
+ },
+ "note": "Navin, 20 December 2026: 'Independent science verification for every heading'. Claude's science check of v1b (12.2, the new writer with its teacher brief) found one line (glycolysis defined as if only without oxygen), and BIE's check one missing word fact; v1c, v2b and v2c needed none. After PR #526 (the check's false flags fixed). Claude plan, Rs 0."
+}
