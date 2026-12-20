@@ -350,14 +350,14 @@ def look_again(points: list) -> dict:
             "repeat": again[:LOOK_AGAIN_MOST]}
 
 
-GALATFAHMI = Path(__file__).resolve().parent / "rulebook" / "galatfahmi.json"
+GALATFAHMI = Path(__file__).resolve().parent / "galatfahmi.json"
 BRIEF_MENTIONS = 2            # a misconception entry joins a heading's brief when its book text names the thing this often
 
 
 def teacher_brief(heading: dict, chapter: dict) -> str:
     """A heading's teacher brief (20 December 2026): what the outside reviewers of Chapters 11 and 12 kept finding,
     matched to the heading by its book text: the S-14 cases (``naam.book_vs_science``), the likely misconceptions and
-    slips (``rulebook/galatfahmi.json``), its figures to walk against the science, and the general lessons. Markdown."""
+    slips (``bie/brain/galatfahmi.json``), its figures to walk against the science, and the general lessons. Markdown."""
     bank = json.loads(GALATFAHMI.read_text(encoding="utf-8"))
     items = chapter.get("items") or {}
     book = " ".join(str((items.get(i) or {}).get("content") or "") for i in heading["items"])

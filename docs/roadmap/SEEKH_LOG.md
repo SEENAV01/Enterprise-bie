@@ -7382,7 +7382,7 @@ Research record (register form, in proportion).
     khaana", "mitochondria tak roshni nahi pahunchti").
   - `studio_script.look_again`, shown in the self-check as "lines to look at again" (not problems): sure words, claims the
     reviewers kept calling overstated, answers that repeat their question, lines said twice.
-  - `studio_script.teacher_brief` with `rulebook/galatfahmi.json`: each heading's brief (its S-14 cases, the likely
+  - `studio_script.teacher_brief` with `bie/brain/galatfahmi.json`: each heading's brief (its S-14 cases, the likely
     misconceptions its book text calls for, its figures, the general lessons), written by `vm_claude` for every
     new-session job (`brief/<heading>.md`).
   - The writer skill's yaadein: the Chapter 12 review lessons.
