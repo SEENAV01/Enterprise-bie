@@ -13,11 +13,12 @@
  "id": "z1c-respiration-1241-lean-fix",
  "fixes": {
   "h12-4-1": {
-   "finding": "(1) Line 40 'enzyme ek protein hai': lagbhag saare enzyme protein hain, par kuch RNA bhi enzyme ka kaam karte hain (ribozyme); Class 12 NCERT bhi 'almost all enzymes are proteins' kehti hai. Kaho 'lagbhag har enzyme ek protein hai'; line ka baaki hissa jaisa hai waisa rahe. (2) Lines 122 aur 194 'har kadam par hydrogen': chakkar ke har kadam par hydrogen nahi utarta; hydrogen utaarne wale kadam chaar hain (do decarboxylation wale, succinic acid wala aur malic acid wala). 'Har kadam par' ki jagah 'chaar kadamon par' kaho; dono lines ka baaki kaam jaisa hai waisa rahe.",
+   "finding": "(1) Line 40 'enzyme ek protein hai': lagbhag saare enzyme protein hain, par kuch RNA bhi enzyme ka kaam karte hain (ribozyme); Class 12 NCERT bhi 'almost all enzymes are proteins' kehti hai. Kaho 'lagbhag har enzyme ek protein hai'; line ka baaki hissa jaisa hai waisa rahe. (2) Lines 122 aur 194 'har kadam par hydrogen': chakkar ke har kadam par hydrogen nahi utarta; hydrogen utaarne wale kadam chaar hain (do decarboxylation wale, succinic acid wala aur malic acid wala). 'Har kadam par' ki jagah 'chaar kadamon par' kaho; dono lines ka baaki kaam jaisa hai waisa rahe. (3) Kitaab FAD ko FAD⁺ likhti hai (12.4.1 ki lines, Figure 12.3 aur summary equation mein), aur BIE ki jaanch ne bhi isi wajah se heading ko needs_fix kiya: kitaab ka FAD⁺ kahin bola nahi gaya. Line 105 kehti hai ki FAD par koi charge nahi, jo science mein sahi hai, par NCERT padhne wala bachcha kitaab mein FAD⁺ dekh kar uljhega. Kitaab ka roop bhi bolo: kitaab ise FAD⁺ likhti hai, exam mein wahi roop dikhega; asal mein FAD par plus ka charge nahi hota, isliye hydrogen lekar woh FADH₂ banta hai.",
    "lines": [
     "Yaad karo, enzyme ek protein hai jo reaction ko tez karta hai, aur khud nahi badalta.",
     "OAA se jud kar bada molecule aisi banawat paata hai, jisse carbon ek-ek kar ke CO₂ ban kar nikal sakein aur har kadam par hydrogen utaare ja sakein.",
-    "Cell ne pehle joda, kyunki OAA se jud kar hi yeh carbon kadam-dar-kadam CO₂ ban kar nikal paate hain. Har kadam par hydrogen carriers ko milte hain, aur OAA har chakkar ke ant mein wapas mil jaata hai."
+    "Cell ne pehle joda, kyunki OAA se jud kar hi yeh carbon kadam-dar-kadam CO₂ ban kar nikal paate hain. Har kadam par hydrogen carriers ko milte hain, aur OAA har chakkar ke ant mein wapas mil jaata hai.",
+    "FAD dono hydrogen poore ke poore rakh leta hai. Aur dekho, NAD⁺ ka plus uske positive charge ka hai; FAD par aisa charge nahi, isliye use bas FAD likhte hain."
    ]
   }
  },
