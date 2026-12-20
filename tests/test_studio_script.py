@@ -863,6 +863,17 @@ class ReviewLessons(unittest.TestCase):
         self.assertIn("p7-i2: walk each arrow", brief)
         self.assertIn("A misaal's own physics", brief)
 
+    def test_a_figures_marks_and_a_glued_name_are_heard_as_said(self):
+        """Job v1c (12.2, 20 December 2026): both of its problems were the check's, not the script's."""
+        self.assertEqual(studio_script._names("6C / 3C / 2 ×"), ["6C", "3C", "2 ×"])
+        self.assertEqual(studio_script._names("NAD⁺/NADH"), ["NAD⁺/NADH"])          # a slash in a name stays
+        chapter = {"items": {"p004-i8": {"content": "Glucose (6C) ... Fructose1,6-bisphosphate ... ATP"}}}
+        heading = {"items": ["p004-i8"]}
+        said = [{"says": ["Neeche fructose 1,6-bisphosphate hai, 6C, aur ATP andar."]}]
+        self.assertEqual(studio_script.unsaid_names(heading, chapter, said), [])
+        self.assertEqual(studio_script.unsaid_names(heading, chapter, [{"says": ["ATP andar."]}]),
+                         [("Fructose1", "p004-i8")])                          # never said at all: still asked
+
     def test_lines_to_look_at_again(self):
         points = [{"id": "k1", "says": ["Todna tha, toh cell pehle jodti kyun hai?",
                                         "Cell pehle jodti kyun hai, yahi aaj ka sawaal hai.",
