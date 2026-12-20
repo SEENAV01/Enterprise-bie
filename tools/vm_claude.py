@@ -220,6 +220,31 @@ as good as today's or better). The teaching stays exactly as the skill asks; onl
 """
 
 
+# The teacher brief (20 December 2026, Navin: make the new writer and the lean way strong "jitne bhi reviews huye hai ...
+# chapter 11 aur chapter 12 ke chatgpt gemini ke and including your understanding un sbke adhaar par"): what both outside
+# reviewers kept finding, matched to each heading by BIE's code (bie.brain.studio_script.teacher_brief). A writer from a
+# new session has none of the taught chat's memory of those reviews; the brief is that memory, per heading.
+BRIEF = """Before writing a heading, read its teacher brief: {briefs}. BIE's code wrote it from what Gemini's and ChatGPT's
+blind reviews of Chapters 11 and 12 kept finding, matched to the heading by its book text. It adds nothing to the book and
+asks for nothing beyond the skill; it tells you what to watch while you write (a misaal's own physics, sure words against
+the heading's own count, the book's form against the science said the S-14 way, a figure's arrows, the exam's names,
+answers that repeat their questions).
+"""
+
+
+def write_briefs(work: Path, chapter: dict, wanted: list) -> list:
+    """Each wanted heading's teacher brief written to ``brief/<name>.md``; the paths written."""
+    from bie.brain import studio_script
+    folder, paths = work / "brief", []
+    folder.mkdir(exist_ok=True)
+    for heading in studio_script.headings(chapter):
+        if heading["number"] in wanted:
+            path = folder / f"{file_name(heading['number'])}.md"
+            path.write_text(studio_script.teacher_brief(heading, chapter), encoding="utf-8")
+            paths.append(str(path))
+    return paths
+
+
 def file_name(number: str) -> str:
     """A heading's file name in the per-heading layout: its number, "opening" for the chapter's opening."""
     return number or "opening"
@@ -789,6 +814,11 @@ def script(args, *, run=subprocess.run, binary: str = "") -> dict:
             (work / "FORMAT.json").write_text(json.dumps(studio_script.SCHEMA, ensure_ascii=False, indent=1), encoding="utf-8")
             job += "\n" + LEAN.format(work=work, cards=", ".join(cards))
             summary["lean"] = True
+        if getattr(args, "fresh", False) and not (verdict or verdicts):
+            briefs = write_briefs(work, chapter, wanted)
+            if briefs:
+                job += "\n" + BRIEF.format(briefs=", ".join(briefs))
+                summary["briefs"] = len(briefs)
         task = (TAUGHT if base else "") + TASK.format(course=args.course or "", language=args.language or "Hinglish",
                                                       job=job, work=work, python=sys.executable)
         model = model_of(env)

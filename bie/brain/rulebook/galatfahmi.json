@@ -1,0 +1,32 @@
+{
+ "what": "What Gemini's and ChatGPT's blind reviews of BIE's scripts of Chapters 11 and 12 (19-20 December 2026) kept finding: the learner's likely misconceptions and the writers' own slips, each with the right idea. BIE matches an entry to a heading by its book text (when) and puts it in the heading's teacher brief (bie.brain.studio_script.teacher_brief). The brief adds nothing to the book; it tells the writer what to watch. Grows with every review: an entry is added only after its finding was checked against the script line and a source.",
+ "made": "2026-12-20",
+ "lessons": [
+  "A misaal's own physics must not go against the science it stands for: map each part (what is the energy, what is the matter, what moves) and run the picture as a real thing would run. Found: hydrogen as jhoothan (the value put in the waste), 'wahi chaar sawaari hamesha' against OAA's old carbons leaving, air = O₂ and smoke = CO₂ when burning ghee's real exhaust grows.",
+  "A sure word (har, hamesha, sabhi, kabhi nahi, ek hi) must be true for every case the heading itself counts: 'har kadam par hydrogen' when four steps do; 'hamesha NADH + H⁺' when NADH is written too; 'har beej mein khaana' (orchid seeds).",
+  "Where the book prints a form against the science (FAD⁺, 'tripalmitin, a fatty acid', four pigment names with xanthophylls beside carotenoids), say the form the learner will meet in the exam once and the right science beside it (S-14), never that the book is wrong.",
+  "Walk a figure's arrows against the science: a condensed (dashed) stretch hides named steps, name them; an arrow that puts a product at the wrong place is corrected where it shows.",
+  "Give the exam's names the heading's science rests on: an enzyme the exam asks by name, a process's own name, the full form of every short form.",
+  "Answer a question straight: an answer that repeats its question's words, a recap said twice and the same summary at the end are what both reviewers would cut (20-25 %), and only those.",
+  "Bring the heading's running misaal in from the start, and a 'what if it stopped?' puzzle where the heading has a step that could stop."
+ ],
+ "entries": [
+  {"when": "(?i)\\boxidi[sz]\\w*|\\boxidation\\b", "line": "Oxidation here is giving away electrons (with hydrogen), not only joining oxygen: a step can be an oxidation with no O₂ in it."},
+  {"when": "(?i)\\breduc\\w*", "line": "'Reduced' does not mean made smaller or less: the carrier has taken electrons."},
+  {"when": "\\bATP\\b", "line": "'High-energy bond' does not mean that breaking a bond gives energy; ATP's reaction with water as a whole releases it."},
+  {"when": "(?i)\\blactic\\s+acid\\b|\\blactate\\b", "line": "Next-day muscle pain is not lactic acid (it is cleared within hours; the soreness is small injuries to the fibres); lactate is lactic acid's ionised form, the form in the cell."},
+  {"when": "(?i)\\benzymes?\\b", "line": "Almost all enzymes are proteins; ribozymes are RNA: say 'lagbhag har enzyme'."},
+  {"when": "(?is)\\brespir\\w*.*\\b(?:CO2|CO₂|carbon dioxide)\\b|\\b(?:CO2|CO₂|carbon dioxide)\\b.*\\brespir\\w*", "line": "The O₂ breathed in does not become the CO₂ breathed out: O₂ takes electrons and H⁺ at the end of the ETS and becomes water; CO₂'s carbon comes from the food, given off in the link reaction and the citric acid cycle."},
+  {"when": "(?i)\\b(?:citric\\s+acid\\s+cycle|krebs|tricarboxylic|TCA)\\b", "line": "In one turn the two carbons that leave as CO₂ are OAA's old ones, not the acetyl's just joined; only four steps remove hydrogen; water is made at the end of the ETS, not in the cycle. Name succinate dehydrogenase (the cycle's one enzyme bound to the inner membrane), call the two CO₂ steps oxidative decarboxylation, and give NAD, FAD and GTP their full names."},
+  {"when": "(?i)\\bcondens\\w*", "line": "Where the book says condensation and water goes in (to free CoA), do not let 'condensation gives off water' stand."},
+  {"when": "(?i)\\bglycolysis\\b|\\bPGAL\\b|\\bglyceraldehyde\\b", "line": "One glucose gives two PGAL (DHAP turns into PGAL), so every step below runs twice for one glucose."},
+  {"when": "(?i)\\bferment\\w*", "line": "Fermentation's own steps make no ATP (the ATP is glycolysis's); in yeast the electrons go to acetaldehyde, in muscle to pyruvic acid."},
+  {"when": "(?i)\\brespiratory\\s+quotient\\b|\\bRQ\\b", "line": "A low RQ does not mean less energy (fat gives more per gram); 'infinite' RQ is alcoholic fermentation's (lactic acid fermentation gives 0/0); a measured RQ is a sign of the fuel, not proof."},
+  {"when": "(?i)\\bamino\\s+acids?\\b|\\bdeamin\\w*", "line": "Amino acids lose their nitrogen before their carbon enters respiration (deamination; transamination moves it too)."},
+  {"when": "(?is)\\bfatty\\s+acids?\\b.*\\bglycolysis\\b|\\bglycolysis\\b.*\\bfatty\\s+acids?\\b", "line": "Fatty acids do not pass through glycolysis: they are broken to acetyl CoA; glycerol enters as DHAP and then PGAL."},
+  {"when": "(?i)\\bgreen\\s+light\\b|\\bchlorophyll\\w*\\b", "line": "Green light is not mostly reflected by a leaf: most of it is still absorbed, a part comes back; chlorophyll a is in every organism whose photosynthesis gives oxygen, not in every photosynthesis."},
+  {"when": "(?i)\\btsvet\\b|\\bchromatograph\\w*", "line": "Tsvet's first chromatography used a column, not paper."},
+  {"when": "(?i)\\bC\\s?(?:4|₄)\\b|\\bKranz\\b|\\bbundle\\s+sheath\\b", "line": "A C₄ leaf lacks CO₂ at RuBisCO far less, not never; Kranz anatomy, not a bundle sheath alone, marks a C₄ leaf (many C₃ leaves have a bundle sheath)."},
+  {"when": "(?i)\\bmitochondri\\w*", "line": "Light does reach mitochondria; they have no chlorophyll to catch it, so their H⁺ gradient runs on food's electrons."}
+ ]
+}

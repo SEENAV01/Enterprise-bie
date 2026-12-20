@@ -278,7 +278,113 @@ TRAPS = (
     ("NADP reductase giving the electron", re.compile(r"\bnadp\+? reductase\b.{0,40}\belectrons?\b.{0,20}\b(deta|deti|de deta|"
                                                       r"donate)", re.I), True,
      "the electron comes from ferredoxin; the enzyme only makes the reaction go"),
+    # 20 December 2026: slips Gemini's and ChatGPT's blind reviews found in Chapter 12's scripts (each pattern hit only
+    # the slip itself in the 4-heading test, and nothing in Navin's passed scripts)
+    ("hydrogen said to leave at every step", re.compile(r"\bhar\s+(?:kadam|mod|step|station)\b[^.?!]{0,40}\bhydrogen\b|"
+                                                        r"\bhydrogen\b[^.?!]{0,40}\bhar\s+(?:kadam|mod|step)\b", re.I), True,
+     "only some steps remove hydrogen (four in a turn of the citric acid cycle): say how many, as the heading counts"),
+    ("lactate called another name of lactic acid", re.compile(r"\blactate\b[^.?!]{0,60}\b(?:doosra|dusra|another)\s+naam\b",
+                                                              re.I), False,
+     "lactate is lactic acid's ionised form (it has lost an H⁺), the form found in the cell"),
+    ("every seed said to store food", re.compile(r"\bhar\s+beej\w*\b[^.?!]{0,50}\b(?:khaana|khana|food|bhojan)\b", re.I), True,
+     "most seeds store food for the seedling; orchid seeds hardly any"),
+    ("light said not to reach mitochondria", re.compile(r"\bmitochondri\w*\b[^.?!]{0,30}\b(?:roshni|light)\b[^.?!]{0,20}"
+                                                        r"\bpahunch\w*\s+(?:hi\s+)?nahi", re.I), False,
+     "light does reach them; they have no chlorophyll to catch it, so their H⁺ gradient runs on food's electrons"),
 )
+
+# Lines to look at again (20 December 2026, from both outside reviewers' findings on Chapters 11 and 12): not problems,
+# shown to the writer in its self-check, to change only where a line is truly overstated or needless (Navin: shorter
+# "sirf jab sach mein bevajah lambi ho"). A sure word the heading's own count may contradict ("har kadam", "hamesha
+# NADH + H⁺", "har beej"); a claim both reviewers kept finding overstated; an answer that repeats its question's words; a
+# line said again later in the heading. OVERSTATED: (pattern, skipped when the line has a negation, why).
+SURE = re.compile(r"\b(hamesha|sabhi|kabhi\s+nahi|kabhi\s+bhi\s+nahi|bilkul\s+nahi|saare\s+ke\s+saare|poora\s+ka\s+poora|"
+                  r"ek\s+hi\s+(?:darwaza|raasta|tareeka)|har\s+(?:zinda\s+|agla\s+|ek\s+)?(?:beej|cell|jeev|paudh\w*|enzyme|"
+                  r"carrier|organism|plant|reaction|kadam|step))\b", re.I)
+HEDGED = re.compile(r"\b(lagbhag|zyadatar|adhiktar|aksar|kuch|kai|almost|mostly|aam\s+taur|amuman)\b", re.I)
+OVERSTATED = (
+    (re.compile(r"^(?!.*\b(?:lagbhag|almost|zyadatar|adhiktar|most|kuch|ribozyme\w*)\b).*\benzymes?\b[^.?!]{0,30}\b(?:ek|cell ka|"
+                r"woh|sab|saare|sabhi)\s+proteins?\b", re.I), False, "almost all enzymes are proteins (ribozymes are RNA)"),
+    (re.compile(r"^(?!.*\b(?:thodi|kuch)\s+garmi\b)(?!.*\bsaari\s+energy\s+garmi).*(?:\bgarmi\s+ban\w*\s+(?:kar\s+)?bekaar\s+"
+                r"nahi|\bgarmi\b[^.?!]{0,20}\bnahi\s+bant)", re.I), False,
+     "some heat is lost at every step; the bulk, not all, is caught"),
+    (re.compile(r"\b(?:saari|poori)\s+energy\b[^.?!]{0,30}\batp\b(?![^.?!]{0,30}\b(?:maanta|maante|maan\s+liya|ginti))", re.I), True,
+     "not all the energy reaches ATP"),
+    (re.compile(r"\b(?:krebs\w*|citric\s+acid\s+cycle|tca)\b[^.?!]{0,60}\b(?:paani|h₂o|h2o|water)\b", re.I), True,
+     "the figure's arrow puts water at the Krebs cycle; water forms at the end of the ETS: say so where the figure shows it"),
+)
+LOOK_AGAIN_MOST = 8
+_STOP = set("hai hain ka ki ke ko se mein me par aur ya to toh bhi hi yeh woh ye wo is us ek kya kyun kaise jo jab tab ab na "
+            "nahi hota hoti hote tha thi the kar karta karti karte raha rahi rahe sakta sakti sakte gaya gayi gaye jaata jaati "
+            "jaate".split())
+
+
+def _content(line: str) -> set:
+    return {w for w in re.findall(r"[a-z₀-₉⁺]+", line.lower()) if w not in _STOP and len(w) > 1}
+
+
+def look_again(points: list) -> dict:
+    """Lines of a heading for the writer to look at again (``SURE``, ``OVERSTATED``, echoes, repeats): {kind: [(point id,
+    line no. in the heading, line, why)]}, at most ``LOOK_AGAIN_MOST`` of each kind."""
+    rows = [(p.get("id"), line) for p in points for line in p.get("says") or []]
+    sure, over, echo, again = [], [], [], []
+    for n, (pid, line) in enumerate(rows, 1):
+        if SURE.search(line) and not HEDGED.search(line):
+            sure.append((pid, n, line, "a sure word: true for every case the heading itself counts?"))
+        for pattern, plain_only, why in OVERSTATED:
+            if pattern.search(line) and not (plain_only and NEGATION.search(line)):
+                over.append((pid, n, line, why))
+    words = [_content(line) for _, line in rows]
+    for n in range(len(rows) - 1):
+        q, a = words[n], words[n + 1]
+        if rows[n][1].rstrip().endswith("?") and len(q) >= 4 and len(q & a) / len(q) >= 0.6:
+            echo.append((rows[n + 1][0], n + 2, rows[n + 1][1], "the answer repeats its question's words: answer it straight"))
+    for j in range(len(rows)):
+        if len(words[j]) < 6:
+            continue
+        for i in range(j - 1):
+            if len(words[i]) >= 6 and len(words[i] & words[j]) / len(words[i] | words[j]) >= 0.55:
+                again.append((rows[j][0], j + 1, rows[j][1], f"said already at line {i + 1}: needed again?"))
+                break
+    return {"sure": sure[:LOOK_AGAIN_MOST], "overstated": over[:LOOK_AGAIN_MOST], "echo": echo[:LOOK_AGAIN_MOST],
+            "repeat": again[:LOOK_AGAIN_MOST]}
+
+
+GALATFAHMI = Path(__file__).resolve().parent / "rulebook" / "galatfahmi.json"
+BRIEF_MENTIONS = 2            # a misconception entry joins a heading's brief when its book text names the thing this often
+
+
+def teacher_brief(heading: dict, chapter: dict) -> str:
+    """A heading's teacher brief (20 December 2026): what the outside reviewers of Chapters 11 and 12 kept finding,
+    matched to the heading by its book text: the S-14 cases (``naam.book_vs_science``), the likely misconceptions and
+    slips (``rulebook/galatfahmi.json``), its figures to walk against the science, and the general lessons. Markdown."""
+    bank = json.loads(GALATFAHMI.read_text(encoding="utf-8"))
+    items = chapter.get("items") or {}
+    book = " ".join(str((items.get(i) or {}).get("content") or "") for i in heading["items"])
+    name = " ".join(x for x in (heading.get("number"), heading.get("title")) if x) or "the opening"
+    out = [f"# Teacher brief for {name}", "",
+           "What two outside reviewers (Gemini, ChatGPT) kept finding in BIE's scripts of Chapters 11 and 12, matched to this "
+           "heading by BIE's code. It adds nothing to the book; it tells you what to watch while you write.", ""]
+    s14 = naam.book_vs_science(book)
+    if s14:
+        out += ["## The book against the science here (rule S-14)", ""]
+        out += [f"- {e['name']} ({e['where']}): {e['science']}. Say the form the learner meets in the exam once, the "
+                "science beside it, never that the book is wrong." for e in s14] + [""]
+    # an entry belongs to the heading when its title names the thing or its book text comes back to it (a single passing
+    # mention, as 12.2's "lactic acid fermentation" for what is taught in 12.3, does not)
+    title = str(heading.get("title") or "")
+    watch = [e["line"] for e in bank["entries"]
+             if re.search(e["when"], title) or len(re.findall(e["when"], book)) >= BRIEF_MENTIONS]
+    if watch:
+        out += ["## Likely misconceptions and slips for this heading", "",
+                "Use a line only where this heading itself teaches that thing; never add teaching for it.", ""]
+        out += [f"- {line}" for line in watch] + [""]
+    figures = [i for i in heading["items"] if (items.get(i) or {}).get("kind") == "diagram"]
+    if figures:
+        out += ["## Its figures", "", f"- {', '.join(figures)}: walk each arrow against the science; name the steps a "
+                "dashed stretch hides; correct, where it shows, an arrow that puts a product at the wrong place.", ""]
+    out += ["## Every heading", ""] + [f"- {line}" for line in bank["lessons"]]
+    return "\n".join(out) + "\n"
 
 S = {"type": "string"}
 
@@ -1028,6 +1134,16 @@ def padhai_problems(answer: dict, heading: dict, chapter: dict, points: list, op
                       "it, never that the book is wrong" for n, _ in unsaid[:12] if _plain(n) in slips)
         out.append("the book writes these here and no line says them: " + ", ".join(f"{n} ({i})" for n, i in unsaid[:12])
                    + "; say each where its line is taught (open it in plain words when the learner needs its meaning)" + s14)
+    # a phrase or pair of names the book prints against the science (rule S-14; 20 December 2026, from both outside
+    # reviews): the book's or exam's form and the right science, both said
+    book = " ".join(str((items.get(i) or {}).get("content") or "") for i in heading["items"])
+    said = " ".join(line for p in points for line in p.get("says") or [])
+    for entry in naam.book_vs_science(book):
+        missing = naam.s14_missing(entry, said)
+        if missing:
+            out.append(f"the book has {entry['name']} ({entry['where']}), against the science: {entry['science']}. Say it the "
+                       "S-14 way, the form the learner will meet in the exam once and the right science beside it, never "
+                       "that the book is wrong; missing here: " + " and ".join(missing))
     # the hard words inside the book's lines and terms are opened by themselves
     for word, meaning in unopened_words(heading, chapter, points, opened,
                                         [n for f in facts for n in _names(f.get("term") or "")]):

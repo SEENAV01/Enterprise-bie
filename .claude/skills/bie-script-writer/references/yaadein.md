@@ -358,3 +358,25 @@ session. When it grows past about 300 lines, fold old entries into the skill or 
   stops, does the bundle sheath's Calvin cycle go on?); close a cause fully (more CO₂ at RuBisCO, so less O₂ is
   joined, so little photorespiration). Both said the main misaal came in mid-heading: bring it in from the start.
 
+
+## 2026-12-20 · Chapter 12 by both writers, read blind by Gemini and ChatGPT (seven headings); Navin's decision
+
+- Navin, 18:49: the new-session writer is the production writer; the lean way follows once it is strong. Over 12.3, 12.6,
+  12.4.1 and 12.7 the new writer was better on two and equal on two, at 30 % of the tokens. Your heading's teacher brief
+  (`brief/<heading>.md`, from BIE's code) carries what the reviewers found, matched to the heading: read it first.
+- What both reviewers kept finding, in both writers' scripts, beyond what Claude's own science check had caught:
+  - a misaal whose own physics goes against the science: hydrogen as jhoothan (the value in the waste), a tempo's "wahi
+    chaar sawaari hamesha" against the true point that a turn's CO₂ carbons are OAA's old ones, air = O₂ and smoke = CO₂
+    when burning ghee's real exhaust grows; map each part and run the picture as a real thing would run;
+  - the book's form against the science left out: say the exam's FAD⁺ and "tripalmitin, a fatty acid" once, with the
+    science beside them (S-14); a figure's arrow that puts water at the Krebs cycle, corrected where it shows;
+  - sure words a heading's own count contradicts ("har kadam par hydrogen", "hamesha NADH + H⁺", "har beej", "har zinda
+    cell din-raat"); "lactate is another name of lactic acid" (it is its ionised form); "enzyme ek protein hai" (almost all);
+  - the exam's names the science rests on, left out: succinate dehydrogenase, oxidative decarboxylation, the full forms.
+- What they praised: a mechanism the learner predicts before the answer ("fat jalega, toh RQ 1 se upar ya neeche?"), RQ as
+  carbons against electrons (10 NADH + 2 FADH₂ = 12 pairs = 6 O₂), the coal mine that dumps its coal unburnt
+  (fermentation), "if alcohol dehydrogenase stops, does glycolysis go on?", the misconceptions of the high-energy bond and
+  of next-day muscle pain, a figure's misleading arrow corrected on the spot.
+- Both said every script could lose 20-25 %: an answer repeating its question's words, a recap said twice, the same
+  summary at the end. Cut only those (Navin: shorter only where truly needless). The self-check now lists such lines
+  ("lines to look at again"); change one only where it is truly overstated or needless.

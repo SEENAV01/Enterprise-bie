@@ -7367,3 +7367,29 @@ Research record (register form, in proportion).
   late (the VM had read them); one finished job's results were not pushed ("kept on the machine") and it ran again.
 - **Decision.** Navin, 18:49: the new writer in production now; lean after it is made strong, from every review of
   Chapters 11 and 12.
+
+## 20 December 2026: every outside review of Chapters 11 and 12 into BIE's checks, the writer's brief and its yaadein (PR `seekh-review-lessons`)
+
+- **Why.** Navin (18:49): make the new writer (now in production) and the lean way strong from every Gemini and ChatGPT
+  review of Chapters 11 and 12 and Claude's own understanding. The reviews found slips in both writers that Claude's
+  science check missed; code cannot read most science claims (Astra's measure: 1 of 109), so the lessons go where each
+  can work: code where a slip has a stable form, the writer's brief and memory where it has not.
+- **Change (code, no AI).**
+  - `naam.BOOK_VS_SCIENCE` and `studio_script.padhai_problems`: a phrase or pair of names the book prints against the
+    science (FAD⁺, "tripalmitin, a fatty acid", xanthophylls beside carotenoids) needs both halves said: the exam's form
+    and the science (S-14).
+  - `studio_script.TRAPS`: four reviewed slips ("har kadam par hydrogen", "lactate ka doosra naam", "har beej mein
+    khaana", "mitochondria tak roshni nahi pahunchti").
+  - `studio_script.look_again`, shown in the self-check as "lines to look at again" (not problems): sure words, claims the
+    reviewers kept calling overstated, answers that repeat their question, lines said twice.
+  - `studio_script.teacher_brief` with `rulebook/galatfahmi.json`: each heading's brief (its S-14 cases, the likely
+    misconceptions its book text calls for, its figures, the general lessons), written by `vm_claude` for every
+    new-session job (`brief/<heading>.md`).
+  - The writer skill's yaadein: the Chapter 12 review lessons.
+- **Measured.** On the four-heading test's final scripts the new problems are exactly the reviewers' findings left in
+  them (today's writer's 12.7: the exam's "tripalmitin, a fatty acid" not said; 12.3: "lactate, lactic acid ka doosra
+  naam"); the four new slips hit only the slips themselves across 26 Chapter 12 scripts and nothing in Navin's passed
+  scripts; the echo list found the lines Gemini named in the lean script of 12.4.1 (8, 50, 97, 113 against its 7-8,
+  49-50, 96-97, 112-113); the look-again list flags the tempo's "chaar sawaari hamesha" and the figure's Krebs → H₂O line
+  that both reviewers found. Navin's passed Chapter 11 (fx13): the same problems before and after, heading by heading.
+  Whether the brief makes the writers better first time is measured blind on 12.2 and 12.4.

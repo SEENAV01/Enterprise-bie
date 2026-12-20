@@ -126,6 +126,47 @@ SYNONYMS = [
 NAME_SLIPS = {"FAD⁺": ("FAD carries no charge; only NAD⁺ has the plus, and FAD takes two hydrogens to become FADH₂",
                        "kebo112")}
 
+# The same rule (S-14) for a phrase or a pair of names, with both halves checked in what a heading says (20 December
+# 2026, from Gemini's and ChatGPT's blind reviews of Chapters 11 and 12): ``book`` finds the case in the heading's book
+# text; ``say_book`` is the book's or exam's form the learner will meet, said as such (a script line never names the book,
+# so "exam" or "aksar ... likha jaata hai"); ``say_science`` is the right science beside it. A short form already asked by
+# the book-names check (``NAME_SLIPS``) is checked here for its science only.
+EXAM_FORM = (r"(?:\bexam\b|\bncert\b|\bneet\b|\baksar\b[^.?!]{0,40}\blikh\w*|\blikh(?:a|i|e)\s+(?:jaata|jaati|jaate|milta|"
+             r"milti|milega|dikhega))")
+BOOK_VS_SCIENCE = [
+    {"name": "FAD⁺", "where": "kebo112: 12.4.1, Figure 12.3 and the summary equation", "short_form": True,
+     "book": r"FAD(?:⁺|\+)",
+     "say_book": r"FAD(?:⁺|\+)",
+     "say_science": r"(?i)\bFAD\b[^.?!]{0,120}\b(?:charge|nishaan)\b|\b(?:charge|nishaan)\b[^.?!]{0,120}\bFAD\b",
+     "science": NAME_SLIPS["FAD⁺"][0]},
+    {"name": "tripalmitin called a fatty acid", "where": "kebo112: 12.7",
+     "book": r"(?i)\btripalmitin\b[^.]{0,80}\bfatty\s+acid\b|\bfatty\s+acid\b[^.]{0,80}\btripalmitin\b",
+     "say_book": r"(?i)" + EXAM_FORM + r"[^.?!]{0,120}\bfatty\s+acid\b|\bfatty\s+acid\b[^.?!]{0,120}" + EXAM_FORM,
+     "say_science": r"(?i)\btripalmitin\b[^.?!]{0,100}\b(?:triglyceride|fat)\b",
+     "science": "tripalmitin is a fat (a triglyceride: glycerol with three palmitic acids); palmitic acid is the fatty acid"},
+    {"name": "xanthophylls beside carotenoids", "where": "kebo111: 11.4",
+     "book": r"(?is)\bxanthophyll\w*\b.{0,200}\bcarotenoid\w*\b",
+     "say_book": r"(?is)\bxanthophyll\w*\b.*\bcarotenoid\w*\b|\bcarotenoid\w*\b.*\bxanthophyll\w*\b",
+     "say_science": r"(?i)\bxanthophyll\w*\b[^.?!]{0,120}\bcarotenoid\w*\b|\bcarotenoid\w*\b[^.?!]{0,120}\bxanthophyll\w*\b",
+     "science": "xanthophylls are carotenoids too (carotenoids are the carotenes and the xanthophylls); keep the book's "
+                "four names for the exam"},
+]
+
+
+def book_vs_science(book_text: str) -> list:
+    """The S-14 cases (``BOOK_VS_SCIENCE``) found in a heading's book text."""
+    return [e for e in BOOK_VS_SCIENCE if re.search(e["book"], book_text or "")]
+
+
+def s14_missing(entry: dict, said: str) -> list:
+    """Which half of an S-14 case a heading's lines leave out: "the book's form", "the science" (none: both said)."""
+    out = []
+    if not entry.get("short_form") and not re.search(entry["say_book"], said or ""):
+        out.append("the book's form")
+    if not re.search(entry["say_science"], said or ""):
+        out.append("the science")
+    return out
+
 # a sentence that confuses two terms -> what is right (where the khakas found it)
 TERM_RULES = [
     (r"(?i)\bmosquito(?:e?s)?\b[^.?!]{0,50}\b(?:is|are|ek|hain|hai)\b[^.?!]{0,15}\bparasites?\b",

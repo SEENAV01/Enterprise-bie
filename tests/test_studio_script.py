@@ -819,6 +819,64 @@ class PadhaiPehle(unittest.TestCase):
         self.assertIn("rule S-14", found[0])
 
 
+class ReviewLessons(unittest.TestCase):
+    """20 December 2026: what Gemini's and ChatGPT's blind reviews of Chapters 11 and 12 kept finding, as BIE's checks."""
+
+    def test_the_book_form_the_exam_uses_is_asked_beside_the_science(self):
+        ch = {"items": {"p9-i1": {"content": "When fats are used in respiration, the RQ is less than 1. Calculations for a "
+                                             "fatty acid, tripalmitin, if used as a substrate is shown"}}}
+        heading = {"number": "12.7", "items": ["p9-i1"], "rows": [{"id": "p9-i1"}]}
+        science = [{"id": "c1", "says": ["Tripalmitin ek triglyceride hai, ek fat.", "Fat ka RQ 1 se kam aata hai."]}]
+        found = [p for p in studio_script.padhai_problems({"facts": [], "points": science}, heading, ch, science)
+                 if "tripalmitin called a fatty acid" in p]
+        self.assertEqual(len(found), 1, found)
+        self.assertIn("the book's form", found[0])
+        both = [{"id": "c1", "says": science[0]["says"] + ["Exam mein yeh hisaab fatty acid ke udaaharan ke naam se aata hai."]}]
+        self.assertEqual([p for p in studio_script.padhai_problems({"facts": [], "points": both}, heading, ch, both)
+                          if "tripalmitin" in p], [])
+
+    def test_the_reviewed_slips_are_known(self):
+        for line, name in (("Har kadam par hydrogen carriers ko milte hain.", "hydrogen said to leave at every step"),
+                           ("Lactate, lactic acid ka hi doosra naam hai.", "lactate called another name of lactic acid"),
+                           ("Aapne dekha hoga ki har beej mein chhote paudhe ke liye khaana jama rehta hai.",
+                            "every seed said to store food"),
+                           ("Par mitochondria tak to roshni pahunchti hi nahi.", "light said not to reach mitochondria")):
+            hit = [n for n, pattern, plain_only, _ in studio_script.TRAPS
+                   if pattern.search(line) and not (plain_only and studio_script.NEGATION.search(line))]
+            self.assertEqual(hit, [name], line)
+        for line in ("Chakkar ke chaar kadam hydrogen utaarte hain.", "Lactate, lactic acid ka ionised roop hai.",
+                     "Zyadatar beejon mein khaana jama rehta hai.", "Mitochondria tak roshni pahunchti hai, par unmein "
+                     "chlorophyll nahi."):
+            self.assertEqual([n for n, pattern, plain_only, _ in studio_script.TRAPS[-4:]
+                              if pattern.search(line) and not (plain_only and studio_script.NEGATION.search(line))], [], line)
+
+    def test_a_headings_teacher_brief_holds_what_its_book_text_calls_for(self):
+        ch = {"items": {"p7-i1": {"kind": "paragraph", "content": "The citric acid cycle (Krebs' cycle) ... one point where "
+                                  "FAD+ is reduced to FADH2. In the Krebs cycle the oxidation ..."},
+                        "p7-i2": {"kind": "diagram", "content": "Figure 12.3 The Citric acid cycle"}}}
+        heading = {"number": "12.4.1", "title": "Tricarboxylic Acid Cycle", "items": ["p7-i1", "p7-i2"]}
+        brief = studio_script.teacher_brief(heading, ch)
+        self.assertIn("# Teacher brief for 12.4.1 Tricarboxylic Acid Cycle", brief)
+        self.assertIn("FAD⁺ (kebo112", brief)                       # the S-14 case in its book text
+        self.assertIn("OAA's old ones", brief)                       # the cycle's entry: twice in the text and the title
+        self.assertNotIn("ribozymes", brief)                         # no enzyme in this text
+        self.assertIn("p7-i2: walk each arrow", brief)
+        self.assertIn("A misaal's own physics", brief)
+
+    def test_lines_to_look_at_again(self):
+        points = [{"id": "k1", "says": ["Todna tha, toh cell pehle jodti kyun hai?",
+                                        "Cell pehle jodti kyun hai, yahi aaj ka sawaal hai.",
+                                        "Socho, is tempo mein chaar sawaari hamesha baithi rehti hain.",
+                                        "Krebs' cycle se nikalte teer do cheezon tak jaate hain: H₂O aur CO₂.",
+                                        "Enzyme ek protein hai jo reaction ko tez karta hai.",
+                                        "Lagbhag har enzyme ek protein hai.",
+                                        "Paani asal mein Krebs' cycle mein nahi, ETS ke aakhir mein banta hai."]}]
+        found = studio_script.look_again(points)
+        self.assertEqual([r[1] for r in found["echo"]], [2])
+        self.assertEqual([r[1] for r in found["sure"]], [3])
+        self.assertEqual(sorted(r[1] for r in found["overstated"]), [4, 5])
+
+
 class BolchaalAurKholo(unittest.TestCase):
     """Seekh from BIE s8 (25 November 2026), its 11.6.3 beside the passed rewrite: 28 of its 96 lines said an
     accountant's words ("Ledger ki pehli row mein lumen ke khaate mein H⁺ judte hain"), and it never opened the hard words

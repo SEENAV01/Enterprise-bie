@@ -99,6 +99,9 @@ def check(script: dict, chapter: dict, number: str, before: dict | None = None) 
     # settled science (bie.brain.sach, 17 December 2026; mutation testing R2): a change put on the wrong side of the
     # membrane, a charge lost, a look-alike molecule, line by line in what the heading says
     lines = [line for p in part.get("points") or [] for line in (p.get("says") or []) + [p.get("screen") or ""]]
+    # lines to look at again (20 December 2026, from the outside reviews of Chapters 11 and 12): not problems
+    out["look_again"] = {kind: [{"point": pid, "line": n, "says": line[:140], "why": why} for pid, n, line, why in rows]
+                         for kind, rows in studio_script.look_again(part.get("points") or []).items() if rows}
     out["science"] = [{"says": line[:120], "why": why} for line in lines for why in sach.claims(line)
                       + sach.bare_charges(line)]
     # the book's bold words (16 December 2026): each key term the book prints in bold in this heading's own text, said
@@ -198,6 +201,12 @@ def main(argv=None) -> int:
             print(f"{len(result[key])} {what}:")
             for f in result[key]:
                 print(f" - '{f['says']}': {f['why']}")
+    if result.get("look_again"):
+        print("lines to look at again (not problems; what the outside reviewers of Chapters 11 and 12 kept finding): change "
+              "a line only where it is truly overstated or needless, in the same write as the problems' fixes:")
+        for kind, rows in result["look_again"].items():
+            for row in rows:
+                print(f" - [{kind}] {row['point']} line {row['line']}: '{row['says']}': {row['why']}")
     if result.get("bold"):
         missing = [b["term"] for b in result["bold"] if b["where"] == "missing"]
         print(f"{len(result['bold'])} words the book prints in bold in this heading (its key terms); "
