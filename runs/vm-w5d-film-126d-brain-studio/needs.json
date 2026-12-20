@@ -1,0 +1,132 @@
+{
+ "Todne ki disha": {
+  "names": [
+   "beech ke molecule",
+   "Carbohydrates",
+   "Carbon",
+   "Catabolic muhar",
+   "CO₂",
+   "CO₂ (neeche)",
+   "Fat molecule",
+   "Fats",
+   "Glucose",
+   "Protein zanjeer",
+   "Proteins",
+   "Sawaal ka nishaan",
+   "teen bhandaar (upar)",
+   "Todne ka teer"
+  ],
+  "people": false,
+  "parts": [
+   "Todne ka teer",
+   "Carbon"
+  ],
+  "levels": false,
+  "air": false,
+  "flow": "carbon ke moti upar ke bhandaaron se neeche CO₂ ki or utarte rahein",
+  "dive_from": "",
+  "turn_after": ""
+ },
+ "Pakta sarson ka beej": {
+  "names": [
+   "Sarson ke beej",
+   "Sawaal ka nishaan",
+   "Tel"
+  ],
+  "people": false,
+  "parts": [],
+  "levels": false,
+  "air": false,
+  "flow": "patti se sucrose phalli mein aata rahe aur beej mein tel ki boondein badhti rahein",
+  "dive_from": "",
+  "turn_after": "Railway line"
+ },
+ "Railway line": {
+  "names": [
+   "aakhri station par utarna",
+   "Acetyl CoA",
+   "Acetyl CoA station",
+   "Amino acid",
+   "ATP battery",
+   "bagal ka platform",
+   "Banane ka teer",
+   "beech ke station par chadhna",
+   "beech ke station par utar kar kaarkhane jaana",
+   "Carbon",
+   "chadhna",
+   "Fatty acid",
+   "Gaadi",
+   "Kaarkhana",
+   "patri",
+   "pehle station par chadhna",
+   "Pyruvic acid station",
+   "sawaari",
+   "station",
+   "Station board",
+   "Todne ka teer",
+   "un stationon",
+   "utar kar kaarkhane jaana",
+   "utarna"
+  ],
+  "people": false,
+  "parts": [
+   "Gaadi",
+   "Todne ka teer",
+   "Banane ka teer",
+   "Acetyl CoA",
+   "Kaarkhana",
+   "Carbon"
+  ],
+  "levels": false,
+  "air": false,
+  "flow": "gaadi patri par station se station chalti rahe, dibbon mein carbon ki sawaari baithi rahe",
+  "dive_from": "",
+  "turn_after": ""
+ },
+ "Fat molecule paas se": {
+  "names": [
+   "Acetyl CoA",
+   "Fatty acid",
+   "Fatty acid ki kainchi"
+  ],
+  "people": false,
+  "parts": [],
+  "levels": false,
+  "air": false,
+  "flow": "",
+  "dive_from": "",
+  "turn_after": ""
+ },
+ "Beej ki koshika": {
+  "names": [
+   "acetyl CoA",
+   "CO₂",
+   "DHAP",
+   "Fat molecule",
+   "Fatty acid",
+   "Glucose",
+   "Glycerol",
+   "Kaarkhana",
+   "kaarkhana (daayein)",
+   "Krebs' cycle",
+   "PGAL",
+   "Pyruvic acid",
+   "Railway line",
+   "Sucrose",
+   "Tel",
+   "tel ki boond (neeche)",
+   "thylakoid"
+  ],
+  "people": false,
+  "parts": [
+   "Acetyl CoA",
+   "Kaarkhana",
+   "Tel"
+  ],
+  "levels": false,
+  "air": false,
+  "flow": "upar se sugar andar aata rahe",
+  "dive_from": "",
+  "turn_after": "Railway line"
+ }
+}
