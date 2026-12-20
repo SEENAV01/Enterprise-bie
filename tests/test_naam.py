@@ -95,6 +95,20 @@ class TheKhakasLastTerms(unittest.TestCase):
         self.assertIn("no charge", naam.NAME_SLIPS["FAD⁺"][0])
         self.assertEqual([f for f in naam.check("FAD ko bhi aksar FAD⁺ likha jaata hai.") if f["kind"] == "term"], [])
 
+    def test_a_phrase_the_book_prints_against_the_science_needs_both_halves(self):
+        # 20 December 2026, from both outside reviews of 12.7: the exam's "tripalmitin, a fatty acid" and the science
+        book = "Calculations for a fatty acid, tripalmitin, if used as a substrate is shown"
+        [entry] = naam.book_vs_science(book)
+        science_only = "Tripalmitin ek triglyceride hai: ek glycerol par teen palmitic acid. Iska RQ 0.7 aata hai."
+        self.assertEqual(naam.s14_missing(entry, science_only), ["the book's form"])
+        both = science_only + (" Exam ke sawaal mein yeh hisaab fatty acid ke udaaharan ke naam se bhi aata hai. Yaad rakho, "
+                               "tripalmitin khud ek fat hai.")
+        self.assertEqual(naam.s14_missing(entry, both), [])
+        fad = naam.book_vs_science("one point where FAD+ is reduced to FADH2")[0]
+        self.assertEqual(naam.s14_missing(fad, "FAD ko aksar FAD⁺ likha jaata hai."), ["the science"])
+        self.assertEqual(naam.s14_missing(fad, "FAD ko aksar FAD⁺ likha jaata hai; asal mein FAD par koi charge nahi."), [])
+        self.assertEqual(naam.book_vs_science("Glucose is the favoured substrate."), [])
+
     def test_the_park_renamed(self):
         found = naam.check("Grasslands and sholas in Indira Gandhi National Park, Annamalai, Western Ghats")
         self.assertEqual([(f["kind"], f["says"]) for f in found], [("renamed", "Indira Gandhi National Park")])

@@ -747,6 +747,18 @@ class VmClaude(WriterBase):
             with self.assertRaises(codex_vm.JobError):
                 codex_vm.validate(bad)
 
+    def test_a_new_session_writer_reads_each_headings_teacher_brief(self):
+        # Navin, 20 December 2026: the new writer and the lean way made strong from every outside review of Chapters 11 and
+        # 12; the brief is that memory, per heading, written by BIE's code
+        summary = self.vm_claude.script(self.args(fresh=True), binary=str(self.fake))
+        self.assertIn(summary["status"], ("ok", "needs_fix"), summary.get("error"))
+        self.assertEqual(summary["briefs"], 1)
+        task = self.call()["args"][self.call()["args"].index("-p") + 1]
+        self.assertIn("read its teacher brief", task)
+        self.assertIn("/brief/11.6.md", task)
+        (Path(self.env["CLAUDE_CONFIG_DIR"]) / "BASE_SESSION").write_text("session-taught\n")
+        self.assertNotIn("briefs", self.vm_claude.script(self.args(), binary=str(self.fake)))   # today's taught writer
+
     def test_a_job_may_carry_science_fixes(self):
         import codex_vm
         job = {"job": codex_vm.JOB_SCHEMA, "id": "v1a-fixes-test", "section": "studio", "stage": "script",
