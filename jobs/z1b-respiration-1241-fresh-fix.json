@@ -1,0 +1,24 @@
+{
+ "job": "bie.vm-job/1",
+ "section": "studio",
+ "stage": "script",
+ "maker": "claude",
+ "chapter_map": "https://raw.githubusercontent.com/SEENAV01/Enterprise-bie/blindtest-results/runs/vm-r2-respiration-naksha-brain-studio",
+ "course": "NEET + Class 11 Biology (NCERT), Chapter 12: Respiration in Plants",
+ "language": "Hinglish",
+ "max_inr": 1,
+ "from_run": "https://raw.githubusercontent.com/SEENAV01/Enterprise-bie/blindtest-results/runs/vm-y1b-respiration-1241-fresh-brain-studio",
+ "videos": "h12-4-1",
+ "fresh": true,
+ "id": "z1b-respiration-1241-fresh-fix",
+ "fixes": {
+  "h12-4-1": {
+   "finding": "(1) Line 109 'NAD⁺ ke bhare roop ko hamesha NADH + H⁺ likhte hain' sach nahi: kitaab aur yeh script khud kai jagah sirf NADH likhte hain (jaise '4 NADH', 'NADH aur FADH₂'). Kaho ki poora hisaab dikhana ho toh NADH + H⁺ likhte hain, aur chhote mein sirf NADH bhi likha jaata hai. (2) Line 145 'har mod par hydrogen utaarna hi chakkar ko aage badhata hai' zaroorat se zyada hai: chakkar ke har kadam par hydrogen nahi utarta (citric acid banna, isocitrate banna, GTP wala kadam, fumaric se malic acid, inmein nahi); hydrogen utaarne wale kadam chaar hain. Kaho ki chakkar ke chaar kadam hydrogen utaarne ke hain, aur wahan utaara hydrogen kisi khaali carrier ko hi lena hota hai; carrier na mile toh woh kadam ruk jaate hain, aur unke saath poora chakkar.",
+   "lines": [
+    "Isliye NAD⁺ ke bhare roop ko hamesha NADH + H⁺ likhte hain.",
+    "Kyunki har mod par hydrogen utaarna hi chakkar ko aage badhata hai, aur utaara hua hydrogen kisi khaali carrier ko hi lena hota hai."
+   ]
+  }
+ },
+ "note": "Navin, 20 December 2026: 'Independent science verification for every heading', the total counted 'including science verification and repairs'. Claude's science check of y1b-respiration-1241-fresh (12.4.1) found the lines below; the writer fixes them under the S-12 line guard (PR #519, fixes). Claude plan, Rs 0."
+}

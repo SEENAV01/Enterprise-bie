@@ -1,0 +1,22 @@
+{
+ "job": "bie.vm-job/1",
+ "section": "studio",
+ "stage": "script",
+ "maker": "claude",
+ "chapter_map": "https://raw.githubusercontent.com/SEENAV01/Enterprise-bie/blindtest-results/runs/vm-r2-respiration-naksha-brain-studio",
+ "course": "NEET + Class 11 Biology (NCERT), Chapter 12: Respiration in Plants",
+ "language": "Hinglish",
+ "max_inr": 1,
+ "from_run": "https://raw.githubusercontent.com/SEENAV01/Enterprise-bie/blindtest-results/runs/vm-y2a-respiration-127-taught-brain-studio",
+ "videos": "h12-7",
+ "id": "z2a-respiration-127-taught-fix",
+ "fixes": {
+  "h12-7": {
+   "finding": "Line 103 'har beej mein chhote paudhe ke liye khaana jama rehta hai' sabhi beejon par sach nahi: orchid ke dhool jaise chhote beejon mein lagbhag koi jama khaana nahi hota, woh ugne ke liye fungus par tikte hain. Kaho ki zyadatar beejon mein chhote paudhe ke liye khaana jama rehta hai (orchid ka naam lena zaroori nahi). Line ka baaki kaam jaisa hai waisa rahe.",
+   "lines": [
+    "Aapne dekha hoga ki har beej mein chhote paudhe ke liye khaana jama rehta hai."
+   ]
+  }
+ },
+ "note": "Navin, 20 December 2026: 'Independent science verification for every heading', the total counted 'including science verification and repairs'. Claude's science check of y2a-respiration-127-taught (12.7) found the lines below; the writer fixes them under the S-12 line guard (PR #519, fixes). Claude plan, Rs 0."
+}
