@@ -1,0 +1,22 @@
+{
+ "job": "bie.vm-job/1",
+ "section": "studio",
+ "stage": "script",
+ "maker": "claude",
+ "from_run": "https://raw.githubusercontent.com/SEENAV01/Enterprise-bie/blindtest-results/runs/vm-u6a-respiration-123-taught-brain-studio",
+ "chapter_map": "https://raw.githubusercontent.com/SEENAV01/Enterprise-bie/blindtest-results/runs/vm-r2-respiration-naksha-brain-studio",
+ "course": "NEET + Class 11 Biology (NCERT), Chapter 12: Respiration in Plants",
+ "language": "Hinglish",
+ "max_inr": 1,
+ "videos": "h12-3",
+ "id": "x6a-respiration-123-taught-fix",
+ "fixes": {
+  "h12-3": {
+   "finding": "Lagbhag sabhi enzymes protein hote hain, sab nahi: kuch RNA molecule bhi enzyme ka kaam karte hain, jinhe ribozymes kehte hain (NCERT Class 11, Biomolecules: 'Almost all enzymes are proteins'). 'Enzyme cell ka protein hai' NEET ke assertion-reason sawaal mein galat padta hai; zyadatar ya lagbhag sabhi enzymes protein hain, aisa kaho. Baaki line (reaction tez karna, khud kharch na hona, catalyse) sahi hai.",
+   "lines": [
+    "Yaad karo, har kadam ek enzyme chalata hai. Enzyme cell ka protein hai jo reaction tez karta hai, aur khud kharch nahi hota. Reaction tez karane ko catalyse karna kehte hain."
+   ]
+  }
+ },
+ "note": "Navin, 20 December 2026: 'Independent science verification for every heading', the total counted 'including science verification and repairs'. Claude's science check of u6a-respiration-123-taught (12.3) found the lines below; the writer fixes them under the S-12 line guard (PR #519, fixes). Claude plan, Rs 0."
+}

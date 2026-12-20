@@ -1,0 +1,23 @@
+{
+ "job": "bie.vm-job/1",
+ "section": "studio",
+ "stage": "script",
+ "maker": "claude",
+ "from_run": "https://raw.githubusercontent.com/SEENAV01/Enterprise-bie/blindtest-results/runs/vm-u5a-respiration-126-taught-brain-studio",
+ "chapter_map": "https://raw.githubusercontent.com/SEENAV01/Enterprise-bie/blindtest-results/runs/vm-r2-respiration-naksha-brain-studio",
+ "course": "NEET + Class 11 Biology (NCERT), Chapter 12: Respiration in Plants",
+ "language": "Hinglish",
+ "max_inr": 1,
+ "videos": "h12-6",
+ "id": "x5a-respiration-126-taught-fix",
+ "fixes": {
+  "h12-6": {
+   "finding": "(1) Line 85 ne khud bataya ki DHAP aur glyceraldehyde 3-phosphate ke beech do ulte teer hain, kyunki dono ek-doosre mein badalte hain; isliye 'is figure ke saare teer ek hi disha mein ja rahe hain' galat hai aur apni hi line se takraata hai. Kaho ki lagbhag saare teer todne ki disha mein hain (DHAP aur PGAL ki do-tarfa jodi ko chhodkar), aur figure mein banane ka koi raasta nahi dikhaya gaya. (2) Jo molecule beech mein nikal gaya, uske nikalne se pehle ke kadmon ki energy pakdi ja chuki hoti hai (jaise acetyl CoA tak pahunchne mein glycolysis ke ATP aur NADH); ATP mein na pakdi gayi energy uski bachi hui energy hai, poori energy nahi.",
+   "lines": [
+    "Is figure ke saare teer ek hi disha mein ja rahe hain: bade molecules se neeche, todne ki taraf.",
+    "Jo molecule beech mein nikal gaya, woh CO₂ tak pahuncha hi nahi, isliye uski energy ATP mein pakdi hi nahi gayi."
+   ]
+  }
+ },
+ "note": "Navin, 20 December 2026: 'Independent science verification for every heading', the total counted 'including science verification and repairs'. Claude's science check of u5a-respiration-126-taught (12.6) found the lines below; the writer fixes them under the S-12 line guard (PR #519, fixes). Claude plan, Rs 0."
+}
