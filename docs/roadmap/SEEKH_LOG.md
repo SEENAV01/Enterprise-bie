@@ -7348,3 +7348,22 @@ Research record (register form, in proportion).
   aksar FAD⁺ likha jaata hai, aur exam mein aapko yahi roop dikhega. Par asal mein FAD par plus ka koi charge nahi hota",
   and its problem closed (1 to 0) for 7.5 M tokens of repair. The two new-session scripts got the same finding in their
   repairs (z1b, z1c). Whether the message alone makes a writer do it first time is measured on the next 12.4.1 run.
+
+## 20 December 2026: the four-heading writer test (research register)
+
+- **Question.** Is the new-session writer (the skill, the gold standard, the benchmarks and yaadein, no taught chat) as
+  good as today's taught writer on harder headings, and what does the lean way (BIE's heading card, the JSON form,
+  whole writes) cost and lose?
+- **Baseline and runs.** 12.3, 12.6, 12.4.1 and 12.7, each written by both writers from a blank script, 12.4.1 also the
+  lean way; Claude's science check of each (an 11-point checklist), repairs under the line guard (`fixes`, PR #519).
+- **Measured.** Tokens with repairs 124.5 M (today's) against 37.4 M (new, −70 %); lean 7.4 M on 12.4.1 against 13.4 M
+  (new) and 32.6 M (today's). A repair costs today's writer 3-7.5 M (its chat is about 372 thousand tokens before it
+  starts) and the new writer about 0.4-1.7 M. Writer minutes alike; a repair job spends 8-16 minutes on the VM's setup
+  for 1-2 minutes of writing. Blind reviews (Gemini, ChatGPT): the new writer better on 12.6 and 12.7, equal on 12.3 and
+  12.4.1; the lean way second or third on 12.4.1, never first. Score sums: 490 (today's) against 521.5 (new).
+- **Failures kept as evidence.** Claude's non-blind reading twice disagreed with both reviewers (it overweighted one deep
+  point and missed an analogy's clash); its science check missed analogy physics, a figure's misleading arrow and an
+  S-14 form; it first read FAD⁺ as a misprint (rewritten before merge, PR #521). Amended job files reached two jobs too
+  late (the VM had read them); one finished job's results were not pushed ("kept on the machine") and it ran again.
+- **Decision.** Navin, 18:49: the new writer in production now; lean after it is made strong, from every review of
+  Chapters 11 and 12.
