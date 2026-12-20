@@ -296,8 +296,11 @@ TRAPS = (
 # Lines to look at again (20 December 2026, from both outside reviewers' findings on Chapters 11 and 12): not problems,
 # shown to the writer in its self-check, to change only where a line is truly overstated or needless (Navin: shorter
 # "sirf jab sach mein bevajah lambi ho"). A sure word the heading's own count may contradict ("har kadam", "hamesha
-# NADH + H⁺", "har beej"); a claim both reviewers kept finding overstated; an answer that repeats its question's words; a
-# line said again later in the heading. OVERSTATED: (pattern, skipped when the line has a negation, why).
+# NADH + H⁺", "har beej"); a claim both reviewers kept finding overstated; a line said again later in the heading. Never
+# Navin's own form (21 December 2026: the first list also named answers that open with their question's words and the
+# recap's lines, which are his decided rules A4, C2 and B3, and the writers v1c and v2c, told to cut them, saw the clash):
+# an answer opening with its question's words is not listed, nor a retell, an overview or a "yaad karo" pointer.
+# OVERSTATED: (pattern, skipped when the line has a negation, why).
 SURE = re.compile(r"\b(hamesha|sabhi|kabhi\s+nahi|kabhi\s+bhi\s+nahi|bilkul\s+nahi|saare\s+ke\s+saare|poora\s+ka\s+poora|"
                   r"ek\s+hi\s+(?:darwaza|raasta|tareeka)|har\s+(?:zinda\s+|agla\s+|ek\s+)?(?:beej|cell|jeev|paudh\w*|enzyme|"
                   r"carrier|organism|plant|reaction|kadam|step))\b", re.I)
@@ -324,30 +327,31 @@ def _content(line: str) -> set:
 
 
 def look_again(points: list) -> dict:
-    """Lines of a heading for the writer to look at again (``SURE``, ``OVERSTATED``, echoes, repeats): {kind: [(point id,
-    line no. in the heading, line, why)]}, at most ``LOOK_AGAIN_MOST`` of each kind."""
-    rows = [(p.get("id"), line) for p in points for line in p.get("says") or []]
-    sure, over, echo, again = [], [], [], []
-    for n, (pid, line) in enumerate(rows, 1):
+    """Lines of a heading for the writer to look at again (``SURE``, ``OVERSTATED``, repeats): {kind: [(point id, line
+    no. in the heading, line, why)]}, at most ``LOOK_AGAIN_MOST`` of each kind. Navin's own form is never listed: an
+    answer that opens with its question's words (A4, C2), a retell or overview and a "yaad karo" pointer (B3)."""
+    rows = [(p.get("id"), str(p.get("kind") or ""), line) for p in points for line in p.get("says") or []]
+    sure, over, again = [], [], []
+    for n, (pid, _, line) in enumerate(rows, 1):
         if SURE.search(line) and not HEDGED.search(line):
             sure.append((pid, n, line, "a sure word: true for every case the heading itself counts?"))
         for pattern, plain_only, why in OVERSTATED:
             if pattern.search(line) and not (plain_only and NEGATION.search(line)):
                 over.append((pid, n, line, why))
-    words = [_content(line) for _, line in rows]
-    for n in range(len(rows) - 1):
-        q, a = words[n], words[n + 1]
-        if rows[n][1].rstrip().endswith("?") and len(q) >= 4 and len(q & a) / len(q) >= 0.6:
-            echo.append((rows[n + 1][0], n + 2, rows[n + 1][1], "the answer repeats its question's words: answer it straight"))
-    for j in range(len(rows)):
-        if len(words[j]) < 6:
+    words = [_content(line) for _, _, line in rows]
+    for j, (pid, kind, line) in enumerate(rows):
+        if len(words[j]) < 6 or kind in NAVINS_FORM or POINTER.match(line) or (j and rows[j - 1][2].rstrip().endswith("?")):
             continue
         for i in range(j - 1):
             if len(words[i]) >= 6 and len(words[i] & words[j]) / len(words[i] | words[j]) >= 0.55:
-                again.append((rows[j][0], j + 1, rows[j][1], f"said already at line {i + 1}: needed again?"))
+                again.append((pid, j + 1, line, f"said already at line {i + 1}: needed again?"))
                 break
-    return {"sure": sure[:LOOK_AGAIN_MOST], "overstated": over[:LOOK_AGAIN_MOST], "echo": echo[:LOOK_AGAIN_MOST],
-            "repeat": again[:LOOK_AGAIN_MOST]}
+    return {"sure": sure[:LOOK_AGAIN_MOST], "overstated": over[:LOOK_AGAIN_MOST], "repeat": again[:LOOK_AGAIN_MOST]}
+
+
+NAVINS_FORM = ("retell", "overview")         # points whose lines say again what the heading teaches, by rule B3
+POINTER = re.compile(r"(?i)^\s*(?:toh\s+)?(?:yaad\s+(?:karo|rakhein|rakho|hai)|humne\s+dekha|aapne\s+dekha|pichhli\s+baar|"
+                     r"shuru(?:aat)?\s+ka\s+sawaal)")
 
 
 GALATFAHMI = Path(__file__).resolve().parent / "galatfahmi.json"

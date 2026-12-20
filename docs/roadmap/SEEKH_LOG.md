@@ -7429,3 +7429,16 @@ Research record (register form, in proportion).
   list's "echo" item and the brief's 20-25 % lesson went against Navin's decided rules A4 and B3 (an answer opens with
   its question's words; the recap and the end's question asked again): found the same day in the writers' memories
   (v1c, v2c) and in Navin's passed Chapter 11, and corrected (next entry).
+
+## 21 December 2026: BIE's advice never pushes against Navin's decided form (PR `look-again-niyam`)
+
+- **What the runs taught.** The writers of v1c and v2c wrote down BIE's rule that an answer opens with its question's
+  words; the look-again list of PR #523 told them to look again at exactly such answers ("echo"), and the brief's
+  general lesson told them to cut "a recap said twice and the same summary at the end". Both are Navin's decided rules
+  (NIYAM A4 and C2: every answer opens with its question's words; B3: the recap, and the end asks the opening question
+  again). The outside reviewers' 20-25 % cut named these lines; Navin's rules stand, so BIE does not pass that part on.
+- **Change.** `studio_script.look_again` lists no answer's opening (the "echo" kind is gone), and its repeats skip a
+  retell or overview point, a "yaad karo" pointer and the line right after a question. The brief's lesson and the
+  writer's yaadein now say: keep A4, C2 and B3; cut only a line said a second time with nothing new.
+- **Measured.** Navin's passed Chapter 11 (fx13): look-again echoes 8 → 0, repeats 8 → 2; its problems the same as
+  before. The four new scripts of 12.2 and 12.4: no repeat, no echo.

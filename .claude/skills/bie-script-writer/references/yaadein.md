@@ -377,6 +377,8 @@ session. When it grows past about 300 lines, fold old entries into the skill or 
   carbons against electrons (10 NADH + 2 FADH₂ = 12 pairs = 6 O₂), the coal mine that dumps its coal unburnt
   (fermentation), "if alcohol dehydrogenase stops, does glycolysis go on?", the misconceptions of the high-energy bond and
   of next-day muscle pain, a figure's misleading arrow corrected on the spot.
-- Both said every script could lose 20-25 %: an answer repeating its question's words, a recap said twice, the same
-  summary at the end. Cut only those (Navin: shorter only where truly needless). The self-check now lists such lines
-  ("lines to look at again"); change one only where it is truly overstated or needless.
+- Both said every script could lose 20-25 %, and named answers that open with their question's words and the recap at
+  the end. Those are Navin's decided rules A4, C2 and B3: keep them. Cut only a line said a second time with nothing
+  new (Navin: shorter only where truly needless). The self-check lists such lines ("lines to look at again"; never a
+  retell, an overview, a "yaad karo" pointer or an answer's opening); change one only where it is truly overstated or
+  needless.
