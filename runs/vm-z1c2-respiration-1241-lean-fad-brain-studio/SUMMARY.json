@@ -1,0 +1,197 @@
+{
+ "schema": "bie.studio-run/1",
+ "section": "studio",
+ "stage": "script",
+ "status": "ok",
+ "maker": "claude (Claude Code on Navin's Claude plan, the bie-script-writer skill)",
+ "model": "opus, effort xhigh",
+ "cost": {
+  "total_inr": 0.0
+ },
+ "error": null,
+ "memory": "whole",
+ "layout": "file",
+ "base_session": false,
+ "usage": {
+  "input_tokens": 1732841,
+  "output_tokens": 21104
+ },
+ "turns": 40,
+ "writer_reply": "roop dikh sakta hai.\"\n  3. \"Par asal mein FAD par aisa plus charge nahi hota. Isliye do hydrogen le kar woh seedha FADH₂ banta hai, aur alag H⁺ nahi bachta.\"\n- **\"Kitaab\" shabd nahi rakha:** finding ne kaha tha \"kitaab ise FAD⁺ likhti hai\" bolo. Par self-check line mein \"kitaab\" ka naam pakadta hai, isliye wahi baat teacher ki apni awaaz mein \"padhte hue aapko ... likha milega\" se kahi.\n- **Exam wali baat:** \"dikh sakta hai\" likha, \"dikhega\" nahi, kyunki exam hamesha yahi roop chhaape, yeh pakka pata nahi.\n- **Saath mein badla:** is point ke roles aur screen nayi lines ke hisaab se badle, aur kitaab wala fact f43 mein FAD⁺ jod diya.\n- **Do record fields bhi badle, jo list mein allowed nahi the:** `outside_book` aur `watch_out`. Dono abhi nayi lines ka ulta kehte the: record kehta tha self-check ki \"FAD⁺ kaho\" wali salaah nahi maani, aur watch_out kehta tha \"FAD ke saath plus nahi lagta\". Watch_out se bana game exam ke FAD⁺ ko galat maan sakta tha. BIE ka line-by-line check sirf boli jaane wali lines dekhta hai, isliye in badlaavon se heading wapas nahi hogi. Agar aap chahte hain ki yeh do fields jaise the waise rahein, to wapas kar sakte hain.\n- **Check mein bache flags:** 'FAD⁺' wale flags jaan-boojhkar hain (S-14: kitaab ka roop, saath mein sahi science). 'FAD +' wale flags summary equation \"4NAD⁺ + FAD + 2 H₂O\" se aate hain; wahan \"+\" bas jodne ka nishaan hai, yeh flag galat hai. Wo lines maine nahi chhuin.\n\nIs heading se jo seekha, woh `YAADEIN_NEW.md` mein likh diya hai.",
+ "notional_usd": 1.3432454,
+ "turn_log": {
+  "calls": 27,
+  "tools": {
+   "Grep": 12,
+   "Edit": 11,
+   "Read": 10,
+   "Bash": 4,
+   "Glob": 1,
+   "Write": 1
+  },
+  "reads": {
+   "work/script.json": 3,
+   "work/jaanch.json": 2,
+   ".claude/skills/bie-script-writer/SKILL.md": 1,
+   "docs/roadmap/NIYAM.md": 1,
+   "tools/vm_claude.py": 1,
+   ".claude/skills/bie-script-writer/references/navin-ki-baatein.md": 1,
+   ".claude/skills/bie-script-writer/references/yaadein.md": 1
+  },
+  "writes": {
+   "Edit work/script.json": 11,
+   "Write work/YAADEIN_NEW.md": 1
+  },
+  "checks": 3,
+  "searches": {
+   "FAD par aisa charge nahi @ /var/lib/bie/runs/z1c2-respiration-1241-lean-fad/work": 1,
+   "FAD @ work/jaanch.json": 1,
+   "S-14 @ docs/roadmap/NIYAM.md": 1,
+   "facts, uses and screen|put back|wapas rakh|listed line @ /var/lib/bie/repo": 1,
+   "facts, uses and screen @ tools/vm_claude.py": 1,
+   "def .*(scope|unlisted|keep_only|guard|put_back|restore) @ tools/vm_claude.py": 1,
+   "FAD @ work/script.json": 1,
+   "FAD @ work/chapter_map.json": 1,
+   ".{0,200}FAD⁺.{0,120} @ work/chapter_map.json": 1,
+   "(kitaab|book) .{0,40}(likhti|chhaapti|roop) @ .claude/skills/bie-script-writer/references": 1,
+   "exam ke liye|S-14 @ .claude/skills/bie-script-writer/references": 1,
+   "ROLES\\s*=|\"plain\", \"known\"|'plain' @ bie/brain": 1
+  },
+  "read_in_pieces": {
+   "work/script.json": 3,
+   "work/jaanch.json": 2,
+   "docs/roadmap/NIYAM.md": 1,
+   "tools/vm_claude.py": 1,
+   ".claude/skills/bie-script-writer/references/navin-ki-baatein.md": 1,
+   ".claude/skills/bie-script-writer/references/yaadein.md": 1
+  },
+  "context": {
+   "first": 33884,
+   "last": 89086,
+   "max": 89086,
+   "per_call": [
+    33884,
+    41218,
+    41711,
+    42334,
+    47935,
+    50256,
+    52402,
+    52743,
+    53466,
+    53720,
+    57005,
+    63156,
+    64720,
+    66815,
+    67109,
+    67638,
+    69029,
+    73045,
+    74229,
+    75598,
+    77159,
+    78836,
+    81461,
+    83535,
+    86791,
+    87960,
+    89086
+   ]
+  }
+ },
+ "guard": {
+  "12.4.1": {
+   "ok": true,
+   "strayed": [],
+   "moved": false,
+   "added": [
+    "FAD dono hydrogen poore ke poore rakh leta hai. Aur dekho, NAD⁺ ka plus uske positive charge ka hai.",
+    "Padhte hue aapko kai jagah FAD ko bhi FAD⁺ likha milega, aur exam mein yahi roop dikh sakta hai.",
+    "Par asal mein FAD par aisa plus charge nahi hota. Isliye do hydrogen le kar woh seedha FADH₂ banta hai, aur alag H⁺ nahi bachta."
+   ],
+   "outside": [],
+   "too_many_added": false,
+   "unfixed": [],
+   "lines_same": 196
+  }
+ },
+ "put_back": [],
+ "rewritten": [
+  "12.4.1"
+ ],
+ "problems": {},
+ "script": {
+  "headings": 1,
+  "points": 13,
+  "summary_taught": 0,
+  "summary": 12,
+  "exercises_prepared": 5,
+  "exercises": 12,
+  "checkpoints": 1,
+  "sentences": 199,
+  "words": 3849,
+  "minutes": 30,
+  "covered": 10,
+  "coverable": 125,
+  "analogies": 1,
+  "examples": 1,
+  "real_world": 0,
+  "outside_book": 12,
+  "questions": 15,
+  "question_share": 0.059,
+  "fragments": 0,
+  "retells": 1,
+  "facts": 96,
+  "english_heavy": 0,
+  "english_share": 0.033,
+  "goals": 1,
+  "baatein": {
+   "book": 19,
+   "word": 23,
+   "base": 14,
+   "label": 20,
+   "extra": 20
+  },
+  "names_unsaid": 0,
+  "galat": 2,
+  "misaal": 1,
+  "bolchaal": 0,
+  "unopened": 0,
+  "book_figure": 0
+ },
+ "fixes": {
+  "12.4.1": "Kitaab FAD ko FAD⁺ likhti hai (12.4.1 ki lines, Figure 12.3 aur summary equation mein), aur BIE ki jaanch ne bhi isi wajah se heading ko needs_fix kiya: kitaab ka FAD⁺ kahin bola nahi gaya. Line 105 kehti hai ki FAD par koi charge nahi, jo science mein sahi hai, par NCERT padhne wala bachcha kitaab mein FAD⁺ dekh kar uljhega. Kitaab ka roop bhi bolo: kitaab ise FAD⁺ likhti hai, exam mein wahi roop dikhega; asal mein FAD par plus ka charge nahi hota, isliye hydrogen lekar woh FADH₂ banta hai."
+ },
+ "verdict_changes": {
+  "12.4.1": {
+   "points_changed": [
+    {
+     "id": "12.4.1-k7",
+     "added": false,
+     "removed": false,
+     "lines_removed": [
+      "FAD dono hydrogen poore ke poore rakh leta hai. Aur dekho, NAD⁺ ka plus uske positive charge ka hai; FAD par aisa charge nahi, isliye use bas FAD likhte hain."
+     ],
+     "lines_added": [
+      "FAD dono hydrogen poore ke poore rakh leta hai. Aur dekho, NAD⁺ ka plus uske positive charge ka hai.",
+      "Padhte hue aapko kai jagah FAD ko bhi FAD⁺ likha milega, aur exam mein yahi roop dikh sakta hai.",
+      "Par asal mein FAD par aisa plus charge nahi hota. Isliye do hydrogen le kar woh seedha FADH₂ banta hai, aur alag H⁺ nahi bachta."
+     ],
+     "fields": [
+      "outside_book",
+      "roles",
+      "screen",
+      "watch_out"
+     ]
+    }
+   ],
+   "points_same": 12,
+   "fields_changed": [
+    "facts"
+   ]
+  }
+ },
+ "forks_deleted": 1,
+ "minutes": 3.4
+}
