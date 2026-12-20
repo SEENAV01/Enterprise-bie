@@ -859,17 +859,14 @@ def _in_text(term: str, text: str) -> bool:
 
 
 def unsaid_names(heading: dict, chapter: dict, points: list) -> list:
-    """The book's short forms and formulas of this heading's items that no line of the heading says: [(name, item id)].
-    A name the book prints wrong (``naam.NAME_SLIPS``: FAD⁺) is asked in its correct form (FAD)."""
+    """The book's short forms and formulas of this heading's items that no line of the heading says: [(name, item id)]."""
     items = chapter.get("items") or {}
     said = " ".join(line for p in points for line in p.get("says") or [])
-    slips = {_plain(wrong): right for wrong, (right, _) in naam.NAME_SLIPS.items()}
     out = []
     for row in heading.get("rows") or [{"id": i} for i in heading["items"]]:
         if row["id"] not in heading["items"]:
             continue
         for name in book_names((items.get(row["id"]) or {}).get("content", "")):
-            name = slips.get(_plain(name), name)
             if not _term_in(name, said) and name not in [n for n, _ in out]:
                 out.append((name, row["id"]))
     return out
@@ -1024,8 +1021,13 @@ def padhai_problems(answer: dict, heading: dict, chapter: dict, points: list, op
     # the book's short forms and formulas are all said
     unsaid = unsaid_names(heading, chapter, points)
     if unsaid:
+        slips = {_plain(k): v for k, v in naam.NAME_SLIPS.items()}
+        # 20 December 2026: a form the book prints against the science is said the S-14 way, not left out as a misprint
+        s14 = "".join(f"; {n} is the book's form and the one the exam shows, though {slips[_plain(n)][0]}: not a misprint to "
+                      "leave out (rule S-14): say it once as the form the learner will see, with the right science beside "
+                      "it, never that the book is wrong" for n, _ in unsaid[:12] if _plain(n) in slips)
         out.append("the book writes these here and no line says them: " + ", ".join(f"{n} ({i})" for n, i in unsaid[:12])
-                   + "; say each where its line is taught (open it in plain words when the learner needs its meaning)")
+                   + "; say each where its line is taught (open it in plain words when the learner needs its meaning)" + s14)
     # the hard words inside the book's lines and terms are opened by themselves
     for word, meaning in unopened_words(heading, chapter, points, opened,
                                         [n for f in facts for n in _names(f.get("term") or "")]):

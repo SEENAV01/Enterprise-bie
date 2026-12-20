@@ -117,12 +117,14 @@ SYNONYMS = [
     ("ATP synthase", "CF₀-CF₁", "F₀-F₁ particle", "coupling factor"),
 ]
 
-# the book's slips inside a short form or formula -> the correct form (20 December 2026: kebo112 writes FAD⁺ in 12.4.1,
-# in Figure 12.3 and in its summary equation; FAD carries no charge, only NAD⁺ does). Navin, 4 December 2026: "the correct
-# names are taught straight, the misprint stays on the review page". So BIE's check of the book's names asks the script
-# for the correct form in place of the book's (bie.brain.studio_script.unsaid_names), and a script line that says the
-# book's form is a finding (TERM_RULES). All three writers of 12.4.1 taught FAD and were sent back for "FAD⁺ never said".
-NAME_SLIPS = {"FAD⁺": ("FAD", "kebo112")}
+# a short form the book prints against the science, which the exam takes from the book -> the right science (20 December
+# 2026: kebo112 writes FAD⁺ in 12.4.1, in Figure 12.3 and in its summary equation; FAD carries no charge, only NAD⁺ does).
+# NIYAM S-14 (Navin, 5 December 2026): the book's word or exam answer stays, and the right science is said beside it, never
+# "kitaab galat hai". Not a misprint to leave out (navin-ki-baatein, 4 December: a one-off slip such as NAD for NADP): all
+# three writers of 12.4.1 read FAD⁺ as one and left it unsaid, so BIE's check now says which rule it is
+# (bie.brain.studio_script.padhai_problems).
+NAME_SLIPS = {"FAD⁺": ("FAD carries no charge; only NAD⁺ has the plus, and FAD takes two hydrogens to become FADH₂",
+                       "kebo112")}
 
 # a sentence that confuses two terms -> what is right (where the khakas found it)
 TERM_RULES = [
@@ -141,11 +143,6 @@ TERM_RULES = [
     (r"(?i)\bspontaneous\b[^.?!]{0,25}\b(?:means?|matlab|=)\b[^.?!]{0,20}\b(?:fast|quick|jaldi|tez)\b",
      "spontaneous means it can happen, not that it is fast (kech105)"),
     (r"(?i)\btripalmitin\b[^.?!]{0,25}\bfatty\s+acid\b", "tripalmitin is a fat (a triglyceride), made of fatty acids (kebo112)"),
-    # 20 December 2026: the book's own slip inside a short form (NAME_SLIPS); "FAD + 2H₂O", a plus with a space, is an
-    # equation's plus and is left alone
-    (r"\bFAD(?:⁺|\+)", "FAD carries no charge: say FAD (FADH₂ when it is reduced); only NAD⁺ has the plus. The book's "
-     "FAD⁺ is a slip, kept on the review page (kebo112, 12.4.1 and Figure 12.3; Lehninger, Principles of Biochemistry, "
-     "ch. 16)"),
     (r"(?i)\bxanthophylls?\s+and\s+carotenoids\b", "xanthophylls are carotenoids (carotenes and xanthophylls) (kebo111)"),
     (r"(?i)\bmycoplasma\s+and\s+pplo\b", "Mycoplasma and PPLO are one organism under two names (kebo108)"),
     (r"(?i)\bav\s+bundle\s+and\s+(?:the\s+)?bundle\s+of\s+his\b", "the AV bundle is the bundle of His (kebo115)"),
