@@ -1,0 +1,23 @@
+{
+ "job": "bie.vm-job/1",
+ "section": "studio",
+ "stage": "script",
+ "maker": "claude",
+ "chapter_map": "https://raw.githubusercontent.com/SEENAV01/Enterprise-bie/blindtest-results/runs/vm-r2-respiration-naksha-brain-studio",
+ "course": "NEET + Class 11 Biology (NCERT), Chapter 12: Respiration in Plants",
+ "language": "Hinglish",
+ "max_inr": 1,
+ "from_run": "https://raw.githubusercontent.com/SEENAV01/Enterprise-bie/blindtest-results/runs/vm-z1b-respiration-1241-fresh-fix-brain-studio",
+ "videos": "h12-4-1",
+ "fresh": true,
+ "id": "z1b2-respiration-1241-fresh-fad",
+ "fixes": {
+  "h12-4-1": {
+   "finding": "Kitaab FAD ko FAD⁺ likhti hai (12.4.1 ki lines, Figure 12.3 aur summary equation mein), aur BIE ki jaanch ne bhi isi wajah se heading ko needs_fix kiya: kitaab ka FAD⁺ kahin bola nahi gaya. Line 112 kehti hai ki FAD par koi charge nahi, jo science mein sahi hai, par NCERT padhne wala bachcha kitaab mein FAD⁺ dekh kar uljhega. Kitaab ka roop bhi bolo: kitaab ise FAD⁺ likhti hai, exam mein wahi roop dikhega; asal mein FAD par plus ka charge nahi hota, isliye hydrogen lekar woh FADH₂ banta hai.",
+   "lines": [
+    "FAD mein aisa koi positive charge nahi hota, isliye use bina plus ke, sirf FAD likhte hain."
+   ]
+  }
+ },
+ "note": "Navin, 20 December 2026: 'Independent science verification for every heading'. The third finding of Claude's science check of y1b (12.4.1), the book's FAD⁺ said the S-14 way, the same finding today's writer got in x1a; it was added to z1b's job after the VM had already read the job, so it goes in a second, one-line repair. Claude plan, Rs 0."
+}
