@@ -1062,6 +1062,18 @@ class TheCfFiveChhaya(unittest.TestCase):
                                              "dekhna": "magnifier uski membranes par ghoome, '?' khula rahe"}]}, [{"roman": "x"}])
         self.assertEqual(need.get("worlds", need)["C"]["parts"], [])
 
+    def test_a_closing_question_does_not_ask_another_chapters_world_for_a_thylakoid(self):
+        """Job w5a-film-126a (20 December 2026, 12.6): the needs of a seed's respiration film carried a "thylakoid"."""
+        row = {"kaam": ["samjhana"], "shape": "kram", "kriya": "", "shabd": "", "raasta": "", "badlaav": "",
+               "cheezein": ["Glucose"], "dekhna": "glucose chamke"}
+        need = chhaya_film.needs({"duniya": [{"naam": "Beej"}, {"naam": "Railway line"}], "vastu_kosh": [],
+                                  "lines": [dict(row, n=1, duniya="Beej"),
+                                            dict(row, n=2, duniya="Railway line", kaam=["ishaara"],
+                                                 dekhna="station par '?' khula rahe")]},
+                                 [{"roman": "a"}, {"roman": "b"}])
+        names = [n for w in need["worlds"].values() for n in w["names"]]
+        self.assertNotIn("thylakoid", [n.lower() for n in names])
+
 
 class TheCfFiveReview(unittest.TestCase):
     """What job cf5r's reviewer fixed by hand in code's form, 204 turns and 32 minutes (7 December 2026), each now code."""

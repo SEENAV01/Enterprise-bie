@@ -808,7 +808,9 @@ class Writer:
                 shot["split"] = {"left": sides[0], "right": sides[1]}
             if i == len(runs) - 1 and any("ishaara" in self.kaam(r) for r in run["rows"]) and prev is not None:
                 # the open question at the end: the camera comes out to the larger thing (vyakaran 18)
-                inner = next((p for k in (prev["world"], "thylakoid") for p in self.find(w, k)), None)
+                # (the thylakoid is Chapter 11's larger thing: looked for, never asked of every world's picture; job
+                # w5a-film-126a's needs carried a "thylakoid" into a seed's respiration film)
+                inner = next(iter(self.find(w, prev["world"])), None) or next(iter(find(w, "thylakoid")), None)
                 if inner:
                     shot["enter"], shot["enter_at"] = "zoom_out", {"x": round(inner[0]), "y": round(inner[1])}
             self.fading, self.on_screen, self.shot_pins = [], [], []   # a new picture starts clean
