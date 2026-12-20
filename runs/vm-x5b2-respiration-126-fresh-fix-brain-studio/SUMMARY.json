@@ -1,0 +1,146 @@
+{
+ "schema": "bie.studio-run/1",
+ "section": "studio",
+ "stage": "script",
+ "status": "ok",
+ "maker": "claude (Claude Code on Navin's Claude plan, the bie-script-writer skill)",
+ "model": "opus, effort xhigh",
+ "cost": {
+  "total_inr": 0.0
+ },
+ "error": null,
+ "memory": "whole",
+ "layout": "file",
+ "base_session": false,
+ "usage": {
+  "input_tokens": 370575,
+  "output_tokens": 3729
+ },
+ "turns": 10,
+ "writer_reply": "12.6: 232 sentences, no problems left. I changed only the flagged line, in its place in the figure walk (point `12.6-k12`). It now says: \"Aur dekho, DHAP aur PGAL ki do-tarfa jodi ko chhodkar, is figure ke lagbhag saare teer todne ki disha mein hain. Banane ke liye molecule inhi padaavon se bahar nikaale jaate hain, jaise acetyl CoA se fatty acids.\" The checker was right: the old line said every arrow points towards breakdown, but the line just before it says DHAP and PGAL turn into each other. BIE's check on 12.6 found 0 problems, and every other line and field is word for word the same. What I learned is in `YAADEIN_NEW.md`.",
+ "notional_usd": 0.44524939999999996,
+ "turn_log": {
+  "calls": 8,
+  "tools": {
+   "Read": 3,
+   "Bash": 3,
+   "Grep": 1,
+   "Edit": 1,
+   "Write": 1
+  },
+  "reads": {
+   ".claude/skills/bie-script-writer/SKILL.md": 1,
+   "work/script.json": 1,
+   "work/jaanch.json": 1
+  },
+  "writes": {
+   "Edit work/script.json": 1,
+   "Write work/YAADEIN_NEW.md": 1
+  },
+  "checks": 1,
+  "searches": {
+   "Dihydroxyacetone|⇌|two-way|both directions|double @ work/chapter_map.json": 1
+  },
+  "read_in_pieces": {
+   "work/script.json": 1
+  },
+  "context": {
+   "first": 36532,
+   "last": 53458,
+   "max": 53458,
+   "per_call": [
+    36532,
+    41053,
+    41631,
+    45980,
+    47555,
+    51476,
+    52890,
+    53458
+   ]
+  }
+ },
+ "guard": {
+  "12.6": {
+   "ok": true,
+   "strayed": [],
+   "moved": false,
+   "added": [
+    "Aur dekho, DHAP aur PGAL ki do-tarfa jodi ko chhodkar, is figure ke lagbhag saare teer todne ki disha mein hain. Banane ke liye molecule inhi padaavon se bahar nikaale jaate hain, jaise acetyl CoA se fatty acids."
+   ],
+   "outside": [],
+   "too_many_added": false,
+   "unfixed": [],
+   "lines_same": 167
+  }
+ },
+ "put_back": [],
+ "rewritten": [
+  "12.6"
+ ],
+ "problems": {},
+ "script": {
+  "headings": 1,
+  "points": 14,
+  "summary_taught": 0,
+  "summary": 12,
+  "exercises_prepared": 2,
+  "exercises": 12,
+  "checkpoints": 1,
+  "sentences": 168,
+  "words": 3050,
+  "minutes": 23,
+  "covered": 10,
+  "coverable": 125,
+  "analogies": 1,
+  "examples": 1,
+  "real_world": 1,
+  "outside_book": 12,
+  "questions": 14,
+  "question_share": 0.06,
+  "fragments": 0,
+  "retells": 1,
+  "facts": 68,
+  "english_heavy": 0,
+  "english_share": 0.044,
+  "goals": 1,
+  "baatein": {
+   "book": 18,
+   "word": 19,
+   "base": 7,
+   "label": 15,
+   "extra": 9
+  },
+  "names_unsaid": 0,
+  "galat": 1,
+  "misaal": 1,
+  "bolchaal": 0,
+  "unopened": 0,
+  "book_figure": 0
+ },
+ "fixes": {
+  "12.6": "Line 142 ne khud bataya ki DHAP aur PGAL ke beech aamne-saamne do teer hain, kyunki dono ek-doosre mein badalte rehte hain; isliye 'is figure ke saare teer todne ki disha mein hain' galat hai aur apni hi line se takraata hai. Kaho ki lagbhag saare teer todne ki disha mein hain (DHAP aur PGAL ki do-tarfa jodi ko chhodkar); line ka doosra hissa (banane ke liye inhi padaavon se molecule nikaale jaate hain) sahi hai."
+ },
+ "verdict_changes": {
+  "12.6": {
+   "points_changed": [
+    {
+     "id": "12.6-k12",
+     "added": false,
+     "removed": false,
+     "lines_removed": [
+      "Aur dekho, is figure ke saare teer todne ki disha mein hain. Banane ke liye molecule inhi padaavon se bahar nikaale jaate hain, jaise acetyl CoA se fatty acids."
+     ],
+     "lines_added": [
+      "Aur dekho, DHAP aur PGAL ki do-tarfa jodi ko chhodkar, is figure ke lagbhag saare teer todne ki disha mein hain. Banane ke liye molecule inhi padaavon se bahar nikaale jaate hain, jaise acetyl CoA se fatty acids."
+     ],
+     "fields": []
+    }
+   ],
+   "points_same": 13,
+   "fields_changed": []
+  }
+ },
+ "forks_deleted": 2,
+ "minutes": 0.6
+}
