@@ -1,0 +1,200 @@
+{
+ "schema": "bie.studio-run/1",
+ "section": "studio",
+ "stage": "script",
+ "status": "ok",
+ "maker": "claude (Claude Code on Navin's Claude plan, the bie-script-writer skill)",
+ "model": "opus, effort xhigh",
+ "cost": {
+  "total_inr": 0.0
+ },
+ "error": null,
+ "memory": "whole",
+ "layout": "file",
+ "base_session": false,
+ "usage": {
+  "input_tokens": 1471177,
+  "output_tokens": 10999
+ },
+ "turns": 32,
+ "writer_reply": "now reads \"Yaad rakhein: glucose ko pyruvic acid tak todne ko glycolysis kehte hain, aur yeh bina oxygen ke bhi chal jaati hai.\" The puzzle after it still works: jalne ke liye oxygen chahiye, toh bina oxygen ATP kaise? Because only k1's lines changed, its base fact `f6` (\"isme oxygen nahi lagti, isliye oxygen ho ya na ho, yeh chalti hai\") and its 'Yaad rakhein' screen card (\"bina oxygen ke bhi\") were changed to say the same.\n- **Finding 2 (figure marks):** I added one word fact, `f99`, with term \"6C / 3C / 2 ×\" and the meaning the checker gave. No spoken line was added. BIE's check needs every part of the term said by the points that use the fact. So `f99` is listed under two points: k6, which says 6C, and k9, which says 3C and 2 ×. Only those two \"uses\" lists changed; no spoken line in k6 or k9 changed.\n- **Lines BIE still flags (I left them):** the self-check also listed two of the chapter-wide checks on this chapter, plus one line to look at again. Neither of the two checks is still open, and none of the three is a line I was asked to fix:\n  - The fructose → fructose-6-phosphate point is already in the facts.\n  - The qualifier \"kai anaerobic jeevon mein\" is already in the script.\n  - The line to look at again is k2's \"Yeh raasta … sabhi jeevit jeevon mein milta hai\". It is not listed, it is true, and it matches the book, so it stays as it was.\n\nI thought both findings were right, so I disagreed with neither. What I learned is written in `YAADEIN_NEW.md` in the work folder.",
+ "notional_usd": 1.063861,
+ "turn_log": {
+  "calls": 23,
+  "tools": {
+   "Grep": 10,
+   "Read": 7,
+   "Edit": 6,
+   "Bash": 4,
+   "Skill": 1,
+   "Glob": 1,
+   "Write": 1
+  },
+  "reads": {
+   "work/script.json": 4,
+   "bie/brain/studio_script.py": 1,
+   "tools/vm_claude.py": 1,
+   ".claude/skills/bie-script-writer/references/yaadein.md": 1
+  },
+  "writes": {
+   "Edit work/script.json": 6,
+   "Write work/YAADEIN_NEW.md": 1
+  },
+  "checks": 2,
+  "searches": {
+   "bina oxygen ke pyruvic acid tak todne @ work/script.json": 1,
+   "\"heading\"|\"number\" @ work/script.json": 1,
+   "\"f6\"|\"f63\"|\"f74\"|6C|2 × @ work/script.json": 1,
+   "word fact|no word fact|kind.*==.*\"word\" @ bie/brain/studio_script.py": 1,
+   "no point uses|not used by|unused|uses no @ bie/brain/studio_script.py": 1,
+   "def .*(fix|sudhar|put_back|restore).*\\( @ tools/vm_claude.py": 1,
+   "not listed|put back|unlisted|listed lines|only the lines @ tools": 1,
+   "oxygen|anaerob @ work/jaanch.json": 1,
+   "is never said in @ bie/brain/studio_script.py": 1,
+   "\"id\": \"12.2-k|3C|2 ×|\"f63\"|\"f74\" @ work/script.json": 1
+  },
+  "read_in_pieces": {
+   "work/script.json": 4,
+   "bie/brain/studio_script.py": 1,
+   "tools/vm_claude.py": 1,
+   ".claude/skills/bie-script-writer/references/yaadein.md": 1
+  },
+  "context": {
+   "first": 35949,
+   "last": 83850,
+   "max": 83850,
+   "per_call": [
+    35949,
+    40080,
+    40592,
+    41130,
+    41298,
+    43693,
+    57512,
+    62121,
+    64850,
+    66267,
+    66635,
+    67242,
+    68215,
+    69497,
+    69928,
+    73638,
+    76495,
+    77482,
+    78631,
+    81301,
+    81778,
+    82993,
+    83850
+   ]
+  }
+ },
+ "guard": {
+  "12.2": {
+   "ok": true,
+   "strayed": [],
+   "moved": false,
+   "added": [
+    "Yaad rakhein: glucose ko pyruvic acid tak todne ko glycolysis kehte hain, aur yeh bina oxygen ke bhi chal jaati hai."
+   ],
+   "outside": [],
+   "too_many_added": false,
+   "unfixed": [],
+   "lines_same": 192
+  }
+ },
+ "put_back": [],
+ "rewritten": [
+  "12.2"
+ ],
+ "problems": {},
+ "script": {
+  "headings": 1,
+  "points": 13,
+  "summary_taught": 0,
+  "summary": 12,
+  "exercises_prepared": 5,
+  "exercises": 12,
+  "checkpoints": 1,
+  "sentences": 193,
+  "words": 3377,
+  "minutes": 26,
+  "covered": 15,
+  "coverable": 125,
+  "analogies": 1,
+  "examples": 1,
+  "real_world": 1,
+  "outside_book": 12,
+  "questions": 11,
+  "question_share": 0.051,
+  "fragments": 0,
+  "retells": 1,
+  "facts": 99,
+  "english_heavy": 0,
+  "english_share": 0.052,
+  "goals": 1,
+  "baatein": {
+   "book": 23,
+   "word": 36,
+   "base": 10,
+   "label": 18,
+   "extra": 12
+  },
+  "names_unsaid": 0,
+  "galat": 2,
+  "misaal": 1,
+  "bolchaal": 0,
+  "unopened": 0,
+  "book_figure": 0
+ },
+ "fixes": {
+  "12.2": "Do baatein. (1) Line 4 glycolysis ko aise paribhaashit karti hai jaise woh sirf bina oxygen ki ho: 'glucose ko bina oxygen ke pyruvic acid tak todne ko glycolysis kehte hain'. Glycolysis oxygen ho ya na ho, dono haalat mein chalti hai (line 20 bhi kehti hai ki sabhi jeevon mein); isme O₂ lagti nahi. Isi line mein 'bina oxygen ke bhi' jaisa chhota badlaav karo, taaki galatfahmi na bane ki glycolysis sirf anaerobic jeevon ki hai. (2) BIE ki jaanch: figure 12.1 ke nishaan '6C / 3C / 2 ×' ka koi word fact nahi hai; lines 68, 71, 93 aur 126 inka matlab bol chuki hain, bas facts mein ek word fact jodo (term '6C / 3C / 2 ×', matlab: 6C ya 3C ek molecule mein carbon ki ginti, 2 × yaani aise do molecule). Koi nayi line mat jodo."
+ },
+ "verdict_changes": {
+  "12.2": {
+   "points_changed": [
+    {
+     "id": "12.2-k1",
+     "added": false,
+     "removed": false,
+     "lines_removed": [
+      "Yaad rakhein: glucose ko bina oxygen ke pyruvic acid tak todne ko glycolysis kehte hain."
+     ],
+     "lines_added": [
+      "Yaad rakhein: glucose ko pyruvic acid tak todne ko glycolysis kehte hain, aur yeh bina oxygen ke bhi chal jaati hai."
+     ],
+     "fields": [
+      "screen"
+     ]
+    },
+    {
+     "id": "12.2-k6",
+     "added": false,
+     "removed": false,
+     "lines_removed": [],
+     "lines_added": [],
+     "fields": [
+      "uses"
+     ]
+    },
+    {
+     "id": "12.2-k9",
+     "added": false,
+     "removed": false,
+     "lines_removed": [],
+     "lines_added": [],
+     "fields": [
+      "uses"
+     ]
+    }
+   ],
+   "points_same": 10,
+   "fields_changed": [
+    "facts"
+   ]
+  }
+ },
+ "forks_deleted": 1,
+ "minutes": 1.9
+}
