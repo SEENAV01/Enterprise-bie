@@ -1,0 +1,147 @@
+{
+ "schema": "bie.studio-run/1",
+ "section": "studio",
+ "stage": "script",
+ "status": "ok",
+ "maker": "claude (Claude Code on Navin's Claude plan, the bie-script-writer skill)",
+ "model": "opus, effort xhigh",
+ "cost": {
+  "total_inr": 0.0
+ },
+ "error": null,
+ "memory": "whole",
+ "layout": "file",
+ "base_session": true,
+ "usage": {
+  "input_tokens": 3425563,
+  "output_tokens": 2514
+ },
+ "turns": 10,
+ "writer_reply": "12.7: 170 sentences, 0 problems left. I changed only the flagged line, \"har beej mein…\", to \"zyadatar beejon mein chhote paudhe ke liye khaana jama rehta hai\". Every other line and field is unchanged. The book's tripalmitin item was already taught right in this heading (tripalmitin is a fat, not a fatty acid), so I left it as it is.",
+ "notional_usd": 3569.6012904249587,
+ "turn_log": {
+  "calls": 9,
+  "tools": {
+   "Bash": 3,
+   "Read": 2,
+   "Grep": 2,
+   "Edit": 1,
+   "Write": 1
+  },
+  "reads": {
+   ".claude/skills/bie-script-writer/SKILL.md": 1,
+   "work/script.json": 1
+  },
+  "writes": {
+   "Edit work/script.json": 1,
+   "Write work/YAADEIN_NEW.md": 1
+  },
+  "checks": 1,
+  "searches": {
+   "har beej mein chhote paudhe @ work/script.json": 1,
+   "ripalmitin @ work/script.json": 1
+  },
+  "read_in_pieces": {
+   "work/script.json": 1
+  },
+  "context": {
+   "first": 372061,
+   "last": 385729,
+   "max": 385729,
+   "per_call": [
+    372061,
+    375505,
+    380007,
+    380611,
+    380841,
+    382322,
+    383356,
+    385131,
+    385729
+   ]
+  }
+ },
+ "guard": {
+  "12.7": {
+   "ok": true,
+   "strayed": [],
+   "moved": false,
+   "added": [
+    "Aapne dekha hoga ki zyadatar beejon mein chhote paudhe ke liye khaana jama rehta hai."
+   ],
+   "outside": [],
+   "too_many_added": false,
+   "unfixed": [],
+   "lines_same": 118
+  }
+ },
+ "put_back": [],
+ "rewritten": [
+  "12.7"
+ ],
+ "problems": {},
+ "script": {
+  "headings": 1,
+  "points": 10,
+  "summary_taught": 0,
+  "summary": 12,
+  "exercises_prepared": 2,
+  "exercises": 12,
+  "checkpoints": 1,
+  "sentences": 119,
+  "words": 2291,
+  "minutes": 18,
+  "covered": 9,
+  "coverable": 125,
+  "analogies": 1,
+  "examples": 2,
+  "real_world": 1,
+  "outside_book": 10,
+  "questions": 12,
+  "question_share": 0.071,
+  "fragments": 0,
+  "retells": 0,
+  "facts": 46,
+  "english_heavy": 1,
+  "english_share": 0.076,
+  "goals": 1,
+  "baatein": {
+   "book": 9,
+   "word": 14,
+   "base": 8,
+   "label": 0,
+   "extra": 15
+  },
+  "names_unsaid": 0,
+  "galat": 2,
+  "misaal": 1,
+  "bolchaal": 2,
+  "unopened": 0,
+  "book_figure": 0
+ },
+ "fixes": {
+  "12.7": "Line 103 'har beej mein chhote paudhe ke liye khaana jama rehta hai' sabhi beejon par sach nahi: orchid ke dhool jaise chhote beejon mein lagbhag koi jama khaana nahi hota, woh ugne ke liye fungus par tikte hain. Kaho ki zyadatar beejon mein chhote paudhe ke liye khaana jama rehta hai (orchid ka naam lena zaroori nahi). Line ka baaki kaam jaisa hai waisa rahe."
+ },
+ "verdict_changes": {
+  "12.7": {
+   "points_changed": [
+    {
+     "id": "12.7-k9",
+     "added": false,
+     "removed": false,
+     "lines_removed": [
+      "Aapne dekha hoga ki har beej mein chhote paudhe ke liye khaana jama rehta hai."
+     ],
+     "lines_added": [
+      "Aapne dekha hoga ki zyadatar beejon mein chhote paudhe ke liye khaana jama rehta hai."
+     ],
+     "fields": []
+    }
+   ],
+   "points_same": 9,
+   "fields_changed": []
+  }
+ },
+ "forks_deleted": 1,
+ "minutes": 0.8
+}
