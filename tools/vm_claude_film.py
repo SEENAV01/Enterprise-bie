@@ -421,6 +421,26 @@ def not_ready(tools: dict) -> list:
     return out
 
 
+FREE_PLANS = ("free",)      # ChatGPT plans whose Codex has no image model
+
+
+def cannot_draw(client) -> list:
+    """Why Codex cannot draw this film's pictures now, asked before Claude plans (job w5-film-126f, 20 December 2026: the
+    plan took 12 minutes and 8.7 M tokens, then every picture failed with "model not supported with this ChatGPT account,
+    plan type 'free'"). Empty when it can draw, and when the machine has no Codex or its plan cannot be read: the
+    drawing then says why, as before."""
+    login = client.login_status()
+    mode = str(login.get("mode") or "")
+    if not login.get("logged_in"):
+        return [] if mode.startswith("codex not runnable") else [f"Codex is not signed in on this machine ({mode[:80]})"]
+    usage = client.plan_usage()
+    plans = {str(v).lower() for k, v in (usage or {}).items() if str(k).endswith("planType")}
+    if plans and plans <= set(FREE_PLANS):
+        return [f"Codex is signed in with a {'/'.join(sorted(plans))} ChatGPT plan, which has no image model; sign in "
+                "again with the paid plan (sudo bie-setup)"]
+    return []
+
+
 def golden_of(film_id: str) -> str:
     """The golden film folder name for a film id ("h11-6-3a" -> "11.6.3a"), when one exists."""
     name = film_id[1:].replace("-", ".") if film_id.startswith("h") else film_id
@@ -1047,6 +1067,14 @@ def run_film(args, *, run=subprocess.run, binary: str = "", client=None, image_r
             for name in ("review.md", "YAADEIN_NEW.md"):     # an earlier run's review notes are not this film's
                 (work / name).unlink(missing_ok=True)
             summary["review"] = "off"
+        if image_run is None and "pictures" not in done:    # Codex must be able to draw before Claude plans
+            if client is None:
+                from bie.model_gateway.live.codex_client import CodexExecClient
+                client = CodexExecClient()
+            cannot = cannot_draw(client)
+            if cannot:
+                summary["status"] = "stopped: codex cannot draw"
+                raise SystemExit("before Claude plans, Codex cannot draw this film's pictures: " + "; ".join(cannot))
         env = vm_claude.environment()
         binary = binary or shutil.which("claude") or "claude"
         hold = held(args.videos)

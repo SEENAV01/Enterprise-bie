@@ -298,6 +298,40 @@ class AfterCf1(unittest.TestCase):
             self.assertEqual(claude, [])
             self.assertIn("cannot build and play", summary["error"])
 
+    def test_a_codex_that_cannot_draw_stops_the_film_before_claude_plans(self):
+        """Job w5-film-126f (20 December 2026): 12 minutes and 8.7 M tokens of plan, then no picture ("plan type 'free'")."""
+        class Codex:
+            def __init__(self, logged_in=True, mode="Logged in using ChatGPT", plan="pro"):
+                self.login, self.plan = {"logged_in": logged_in, "mode": mode}, plan
+
+            def login_status(self):
+                return self.login
+
+            def plan_usage(self):
+                return {"rateLimits.planType": self.plan, "rateLimitsByLimitId.codex.planType": self.plan,
+                        "rateLimits.primary.usedPercent": 4}
+
+        self.assertEqual(vm_claude_film.cannot_draw(Codex()), [])
+        self.assertEqual(vm_claude_film.cannot_draw(Codex(plan="prolite")), [])
+        self.assertIn("free ChatGPT plan", vm_claude_film.cannot_draw(Codex(plan="free"))[0])
+        self.assertIn("not signed in", vm_claude_film.cannot_draw(Codex(logged_in=False, mode="Not logged in"))[0])
+        self.assertEqual(vm_claude_film.cannot_draw(Codex(logged_in=False, mode="codex not runnable: FileNotFoundError")),
+                         [])                                       # no Codex here: the drawing says why, as before
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp = Path(tmp)
+            run_dir = self._run_dir(tmp)
+            claude = []
+
+            def fake_run(cmd, **kw):
+                claude.append(cmd) if cmd[0] == "claude" else None
+                return SimpleNamespace(returncode=0, stdout="4.10.0\n", stderr="")
+
+            summary = vm_claude_film.run_film(self._args(tmp, run_dir), run=fake_run, binary="claude",
+                                              client=Codex(plan="free"), python=str(tmp / "venv" / "bin" / "python"))
+            self.assertEqual(claude, [])
+            self.assertEqual(summary["status"], "stopped: codex cannot draw")
+            self.assertIn("sudo bie-setup", summary["error"])
+
     def _run_dir(self, tmp):
         run_dir = tmp / "run"
         run_dir.mkdir()

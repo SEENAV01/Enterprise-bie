@@ -7393,3 +7393,16 @@ Research record (register form, in proportion).
   49-50, 96-97, 112-113); the look-again list flags the tempo's "chaar sawaari hamesha" and the figure's Krebs → H₂O line
   that both reviewers found. Navin's passed Chapter 11 (fx13): the same problems before and after, heading by heading.
   Whether the brief makes the writers better first time is measured blind on 12.2 and 12.4.
+
+## 20 December 2026: a film asks Codex whether it can draw before Claude plans (PR `codex-plan-preflight`)
+
+- **What the run taught.** Job `w5-film-126f` (12.6's figure film, step 3 of Navin's order of 20 December): Claude planned
+  for 12 minutes (8.7 M tokens), then Codex drew nothing: "model not supported with this ChatGPT account, plan type
+  'free'". The film was built and rendered with an empty stage. The same poll had five more parts of 12.6 queued, and a
+  poll runs every job it read, so they spend their plans the same way.
+- **Change.** `vm_claude_film.cannot_draw`: before Claude plans a film whose pictures are still to be drawn, BIE asks
+  Codex for its sign-in and its plan (`codex login status`, `account/rateLimits/read`); signed out, or a free plan,
+  stops the job as `stopped: codex cannot draw` with the reason and the remedy (`sudo bie-setup`). A machine without
+  Codex, or a plan that cannot be read, goes on as before.
+- **Measured.** The plan step a free-plan film no longer spends: 8.7 M tokens and 12 minutes of `w5-film-126f`; the
+  check itself costs two local Codex calls and no tokens.
