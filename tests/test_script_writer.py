@@ -637,6 +637,31 @@ class VmClaude(WriterBase):
         self.assertEqual(check["unfixed"], [named])                 # the writer left it: reported, not put back
         self.assertIn("11.6", summary["verdict_changes"])
 
+    def test_science_fixes_are_said_as_a_checkers_findings_under_the_same_line_guard(self):
+        # Navin, 20 December 2026: "Independent science verification for every heading", in the six-heading writer test;
+        # the writer is told these are a checker's findings, not his words, and the line guard is the one of S-12
+        (Path(self.env["CLAUDE_CONFIG_DIR"]) / "BASE_SESSION").write_text("session-taught\n")
+        named = parts()[1]["points"][0]["says"][0]
+        fixes = json.dumps({"h11-6": {"finding": "Yeh line zaroorat se zyada pakki hai; 'zyadatar' kaho.", "lines": [named]}})
+        summary = self.vm_claude.script(self.args(fixes=fixes), binary=str(self.fake))
+        self.assertIn(summary["status"], ("ok", "needs_fix"), summary.get("error"))
+        task = self.call()["args"][self.call()["args"].index("-p") + 1]
+        self.assertIn("independent check of the science", task)
+        self.assertIn("not Navin's words", task)
+        self.assertNotIn("Navin gave his verdict", task)
+        self.assertIn("Findings: Yeh line zaroorat se zyada pakki hai", task)
+        self.assertIn("- " + named, task)
+        self.assertEqual(summary["put_back"], [])
+        self.assertTrue(summary["guard"]["11.6"]["ok"])
+        self.assertEqual(summary["fixes"], {"11.6": "Yeh line zaroorat se zyada pakki hai; 'zyadatar' kaho."})
+        self.assertNotIn("verdicts", summary)
+        both = self.vm_claude.script(self.args(fixes=fixes, verdicts=fixes.replace("finding", "verdict")),
+                                     binary=str(self.fake))
+        self.assertIn("fixes: not together", both["error"])
+        stranger = self.vm_claude.script(self.args(fixes=json.dumps({"h11-9": {"finding": "x" * 30, "lines": ["y"]}})),
+                                         binary=str(self.fake))
+        self.assertIn("fixes:", stranger["error"])
+
     def test_a_heading_whose_other_lines_changed_is_put_back(self):
         (Path(self.env["CLAUDE_CONFIG_DIR"]) / "BASE_SESSION").write_text("session-taught\n")
         part = copy.deepcopy(parts()[1])
@@ -696,6 +721,47 @@ class VmClaude(WriterBase):
                     dict(job, verdicts={"h11-2": {"verdict": "Navin: theek karo yeh line.", "lines": []}}),
                     dict(job, verdicts=items, verdict="Navin: ek aur verdict yahan."),
                     dict(job, verdicts=items, maker="codex"), dict(job, verdicts=items, from_run="")):
+            with self.assertRaises(codex_vm.JobError):
+                codex_vm.validate(bad)
+
+    def test_the_lean_way_gives_the_heading_card_and_the_form_and_asks_for_few_turns(self):
+        # Navin, 20 December 2026: "innovation laao aur kharcha aur bhi kam karo ... bina quality se samjhota kiye"
+        summary = self.vm_claude.script(self.args(fresh=True, lean=True), binary=str(self.fake))
+        self.assertIn(summary["status"], ("ok", "needs_fix"), summary.get("error"))
+        self.assertTrue(summary["lean"])
+        task = self.call()["args"][self.call()["args"].index("-p") + 1]
+        self.assertIn("How to work in few turns", task)
+        self.assertIn("/book/11.6.md", task)
+        self.assertIn("FORMAT.json", task)
+        (Path(self.env["CLAUDE_CONFIG_DIR"]) / "BASE_SESSION").write_text("session-taught\n")
+        self.assertEqual(self.vm_claude.script(self.args(lean=True), binary=str(self.fake))["error"],
+                         "lean: only with fresh (a test of the new-session writer's way of working)")
+        plain = self.vm_claude.script(self.args(fresh=True), binary=str(self.fake))
+        self.assertNotIn("lean", plain)
+        import codex_vm
+        job = {"job": codex_vm.JOB_SCHEMA, "id": "u1c-lean-test", "section": "studio", "stage": "script", "maker": "claude",
+               "from_run": "https://x/run", "chapter_map": "https://x/map", "videos": "h11-6", "fresh": True, "lean": True}
+        self.assertIn("--lean", codex_vm.argv(codex_vm.validate(job), Path("/tmp/o")))
+        for bad in (dict(job, fresh=False), dict(job, lean="yes"), dict(job, layout="per_heading"),
+                    dict(job, verdict="Navin: ek verdict yahan likha hai."), dict(job, maker="codex")):
+            with self.assertRaises(codex_vm.JobError):
+                codex_vm.validate(bad)
+
+    def test_a_job_may_carry_science_fixes(self):
+        import codex_vm
+        job = {"job": codex_vm.JOB_SCHEMA, "id": "v1a-fixes-test", "section": "studio", "stage": "script",
+               "maker": "claude", "from_run": "https://x/run", "chapter_map": "https://x/map"}
+        items = {"h12-1": {"finding": "Cheeni chammach mein kaali hoti hai: yeh adhoora jalna hai.", "lines": ["Woh jalti hai."]}}
+        cmd = codex_vm.argv(codex_vm.validate(dict(job, fixes=items)), Path("/tmp/o"))
+        self.assertEqual(json.loads(cmd[cmd.index("--fixes") + 1]), items)
+        self.assertIn("--fresh", codex_vm.argv(codex_vm.validate(dict(job, fixes=items, fresh=True)), Path("/tmp/o")))
+        for bad in (dict(job, fixes={}), dict(job, fixes={"h12-1": {"finding": "short", "lines": ["x"]}}),
+                    dict(job, fixes={"h12-1": {"finding": "Yeh line theek karo, science galat hai.", "lines": []}}),
+                    dict(job, fixes={"h12-1": {"verdict": "Yeh line theek karo, science galat hai.", "lines": ["x"]}}),
+                    dict(job, fixes=items, verdict="Navin: ek aur verdict yahan."),
+                    dict(job, fixes=items, verdicts={"h12-1": {"verdict": "Navin: theek karo yeh line.", "lines": ["x"]}}),
+                    dict(job, fixes=items, layout="per_heading"),
+                    dict(job, fixes=items, maker="codex"), dict(job, fixes=items, from_run="")):
             with self.assertRaises(codex_vm.JobError):
                 codex_vm.validate(bad)
 

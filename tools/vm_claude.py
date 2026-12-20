@@ -131,6 +131,26 @@ any line that is not listed changed is put back as it was, unfixed. The chapter 
 teaching plan's ideas are in {work}/naksha.json when that file exists.
 """
 GROW = 3                            # lines a named line may become when its fix needs them (S-12)
+# An independent science check's findings on headings the writer wrote in an earlier run (Navin, 20 December 2026, in
+# the six-heading writer test: "Independent science verification for every heading", the total counted "including
+# science verification and repairs"): the same line-by-line fix and line guard as his verdicts (S-12), said as what they
+# are, a checker's findings and not his words, and the writer may keep a line it is sure is right.
+FIXES = """An independent check of the science in these headings, as they stand in {work}/script.json (you wrote them in an
+earlier job), found the lines below wrong, half-true or said more surely than the science allows. Navin asked that every
+heading's science be checked by someone other than its writer and fixed before he judges it; these are the checker's
+findings, not Navin's words. Fix the science and keep the teaching: the same voice, misaal, questions and flow. For each
+heading: the findings, then the exact lines they are about.
+
+{items}
+
+Fix each finding in its heading in {work}/script.json and nothing else: replace, reword or remove only the lines listed
+for it, in the same place and the same voice (a listed line may become up to {grow} lines when the fix needs it; the
+facts, uses and screen of a point whose lines change may follow its new lines). Where you are sure a finding is itself
+wrong, keep that line as it is and say why in your reply. Keep every other line, point and field word for word; every
+other heading stays exactly as it is. BIE checks this line by line after you: a heading where any line that is not
+listed changed is put back as it was, unfixed. The chapter is in {work}/chapter_map.json; the teaching plan's ideas are
+in {work}/naksha.json when that file exists.
+"""
 # One more turn of the same writer when the guard finds lines it was not asked to change: it puts them back and keeps
 # its fixes; a heading that still fails is put back whole.
 RESTORE = """BIE's line guard found lines you were not asked to change in {work}/script.json. Put each one back word for word, in
@@ -177,6 +197,26 @@ PER_HEADING = """How the material is laid out for this job. It is the same mater
   self-check is the same, with --part {work}/new/<name>.json added.
 - docs/roadmap/STATUS.md is the project's log of work: nothing in it is for the script, so leave it unread here.
 <name> is the heading's number (11.7.1), "opening" for the chapter's opening and "recap" for the summary's recap.
+"""
+
+# The lean way of the new-session writer (Navin, 20 December 2026: "innovation laao aur kharcha aur bhi kam karo ... bina
+# quality se samjhota kiye"; the goal: a chapter's script in about an hour on 1-2 % of the week's limit). Every turn
+# re-reads the whole context, so turns are the cost. On Chapter 12 (r3b, r4b, r5b) the new-session writer spent about 60
+# turns a heading: 13-25 searches of chapter_map.json and naksha.json for its own heading, 2-4 reads of BIE's script code
+# to learn the form, and up to 50 one-line edits after its self-check. The material and the skill stay as they are; only
+# the way of working changes, tried beside the plain new-session writer on the same headings and judged blind.
+LEAN = """How to work in few turns. Every turn of yours re-reads everything said so far, so the number of turns is what this
+job costs (Navin, 20 December 2026: a whole chapter's script in about an hour on 1-2 % of the week's limit, with teaching
+as good as today's or better). The teaching stays exactly as the skill asks; only the way of working changes:
+- Read the skill's files together, several in one turn.
+- The book's words for your heading, with every item's id, its terms (the ones the chapter opens there are starred), the
+  why steps, what must come first, what it leads to and a figure's labels, are in {cards}: BIE's chapter file, the same
+  material as {work}/chapter_map.json. Read it once instead of searching chapter_map.json, and search chapter_map.json or
+  {work}/naksha.json only for what it does not show.
+- The script's JSON form is {work}/FORMAT.json, and the gold standard's parts show it filled in: there is no need to read
+  BIE's code to learn it; the self-check names anything out of form.
+- Write the heading whole, in one write of {work}/script.json. Run the self-check, then fix all its findings together in
+  one write of {work}/script.json, not one small edit per line, and run it again; repeat only while findings are left.
 """
 
 
@@ -713,13 +753,19 @@ def script(args, *, run=subprocess.run, binary: str = "") -> dict:
         if verdict and (len(wanted) != 1 or not any(p.get("section") == wanted[0] for p in so_far.get("parts") or [])):
             raise SystemExit("verdict: one heading, written in the run it judges (from_run)")
         verdicts = read_verdicts(getattr(args, "verdicts", "") or "", chapter, so_far)
+        fixes = read_fixes(getattr(args, "fixes", "") or "", chapter, so_far)
+        if fixes:
+            if verdict or verdicts:
+                raise SystemExit("fixes: not together with verdict or verdicts")
+            verdicts = fixes                 # the same line guard as his verdicts (S-12)
         if verdicts:
             if verdict:
                 raise SystemExit("verdicts: not together with verdict")
             wanted = [h["number"] for h in studio_script.headings(chapter) if h["number"] in verdicts]
-            items = "\n\n".join(f"### Heading {name_of(number)}\nVerdict: {verdicts[number]['verdict'].strip()}\nLines:\n"
+            label = "Findings" if fixes else "Verdict"
+            items = "\n\n".join(f"### Heading {name_of(number)}\n{label}: {verdicts[number]['verdict'].strip()}\nLines:\n"
                                  + "\n".join("- " + line for line in verdicts[number]["lines"]) for number in wanted)
-            job = VERDICTS.format(work=work, items=items, grow=GROW)
+            job = (FIXES if fixes else VERDICTS).format(work=work, items=items, grow=GROW)
         else:
             job = (VERDICT if verdict else WRITE).format(headings=", ".join(wanted), work=work, verdict=verdict)
         layout = getattr(args, "layout", "") or "file"
@@ -731,6 +777,18 @@ def script(args, *, run=subprocess.run, binary: str = "") -> dict:
             lay_out(work, chapter, so_far)
             job += "\n" + PER_HEADING.format(work=work)
         summary["layout"] = layout
+        if getattr(args, "lean", False):
+            if not getattr(args, "fresh", False):
+                raise SystemExit("lean: only with fresh (a test of the new-session writer's way of working)")
+            if verdict or verdicts or layout != "file":
+                raise SystemExit("lean: only for writing headings in the file layout")
+            names = lay_out(work, chapter, so_far)
+            cards = [f"{work}/{names[file_name(n)]}" for n in wanted if file_name(n) in names]
+            if not cards:
+                raise SystemExit("lean: the chapter file has no card for " + ", ".join(map(name_of, wanted)))
+            (work / "FORMAT.json").write_text(json.dumps(studio_script.SCHEMA, ensure_ascii=False, indent=1), encoding="utf-8")
+            job += "\n" + LEAN.format(work=work, cards=", ".join(cards))
+            summary["lean"] = True
         task = (TAUGHT if base else "") + TASK.format(course=args.course or "", language=args.language or "Hinglish",
                                                       job=job, work=work, python=sys.executable)
         model = model_of(env)
@@ -769,7 +827,7 @@ def script(args, *, run=subprocess.run, binary: str = "") -> dict:
         summary.update(status="ok" if not problems else "needs_fix", rewritten=wanted, problems=problems,
                        script=studio_script.counts(chapter, parts))
         if verdicts:
-            summary["verdicts"] = {name_of(n): verdicts[n]["verdict"] for n in wanted}
+            summary["fixes" if fixes else "verdicts"] = {name_of(n): verdicts[n]["verdict"] for n in wanted}
             summary["verdict_changes"] = {
                 name_of(n): changes(next(p for p in so_far["parts"] if p.get("section") == n),
                                     next((p for p in written.get("parts") or [] if p.get("section") == n), {}))
@@ -816,6 +874,24 @@ def read_verdicts(text: str, chapter: dict, so_far: dict) -> dict:
             raise SystemExit(f"verdicts: {key!r} needs its verdict and the lines it is about")
         out[found[0]] = {"verdict": item["verdict"], "lines": [x.strip() for x in item["lines"]]}
     return out
+
+
+def read_fixes(text: str, chapter: dict, so_far: dict) -> dict:
+    """``--fixes``: JSON {heading (number or film id): {"finding": what an independent science check found, "lines": the
+    exact lines it is about}}, read the way his verdicts are (the line guard needs the same form)."""
+    if not text.strip():
+        return {}
+    try:
+        raw = json.loads(text)
+    except json.JSONDecodeError as exc:
+        raise SystemExit(f"fixes: not JSON ({exc.msg})") from None
+    if not isinstance(raw, dict) or not raw or not all(isinstance(item, dict) for item in raw.values()):
+        raise SystemExit("fixes: an object of headings, each with its finding and lines")
+    try:
+        return read_verdicts(json.dumps({key: {"verdict": item.get("finding"), "lines": item.get("lines")}
+                                         for key, item in raw.items()}), chapter, so_far)
+    except SystemExit as exc:
+        raise SystemExit(str(exc).replace("verdicts:", "fixes:", 1).replace("its verdict", "its finding")) from None
 
 
 def strays(before: dict, written: dict, verdicts: dict) -> str:
@@ -1380,6 +1456,8 @@ def main(argv=None) -> int:
     parser.add_argument("--memory", default="whole", choices=list(MEMORIES))   # stage script: whole, or the slim copy
     parser.add_argument("--verdict", default="")              # stage script: Navin's verdict on one heading of from_run
     parser.add_argument("--verdicts", default="")             # stage script: his verdicts on several headings (JSON, S-12)
+    parser.add_argument("--fixes", default="")                # stage script: an independent science check's findings (JSON)
+    parser.add_argument("--lean", action="store_true")        # stage script with --fresh: the few-turns way (20 December 2026)
     parser.add_argument("--layout", default="file", choices=list(LAYOUTS))   # stage script: the material per heading
     parser.add_argument("--keep", default="")                 # stage chapter: the headings Navin chose, never rewritten
     parser.add_argument("--keep-from", default="")            # stage chapter: the run that holds them, when from_run does not
