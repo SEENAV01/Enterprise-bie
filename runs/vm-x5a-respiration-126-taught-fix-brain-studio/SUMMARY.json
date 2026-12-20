@@ -1,0 +1,170 @@
+{
+ "schema": "bie.studio-run/1",
+ "section": "studio",
+ "stage": "script",
+ "status": "ok",
+ "maker": "claude (Claude Code on Navin's Claude plan, the bie-script-writer skill)",
+ "model": "opus, effort xhigh",
+ "cost": {
+  "total_inr": 0.0
+ },
+ "error": null,
+ "memory": "whole",
+ "layout": "file",
+ "base_session": true,
+ "usage": {
+  "input_tokens": 3062510,
+  "output_tokens": 6938
+ },
+ "turns": 13,
+ "writer_reply": "12.6: 205 sentences (14.6 words each), 0 problems left. Both findings were right, and I fixed both:\n\n- **Teer ki disha:** the line now says \"lagbhag saare teer\" point downward, towards breaking. The next line names the one exception: the two-way arrows between dihydroxyacetone phosphate and PGAL. It also says no building pathway is shown anywhere in the figure. The point's screen line now shows that pair in its own colour.\n- **Beech mein nikla molecule:** the one line became three. The energy of the steps before it leaves is already caught (for example, the ATP and NADH made on the way to acetyl CoA). Only the energy still left in it is not caught in ATP, so the ATP count comes out lower. The answer still opens with the question's words, and the point's screen line now matches.\n\nThe point's `outside_book` note on the second fix still says, loosely, that all of the molecule's energy goes uncaught. The job did not allow that field to change, so I left it and noted it in `YAADEIN_NEW.md`.\n\nNo other line in this or any other heading changed. The skill and Navin's words did not differ anywhere in this fix.",
+ "notional_usd": 3569.6454038249585,
+ "turn_log": {
+  "calls": 8,
+  "tools": {
+   "Edit": 6,
+   "Bash": 2,
+   "Read": 2,
+   "Grep": 1,
+   "Write": 1
+  },
+  "reads": {
+   "work/script.json": 1,
+   "work/YAADEIN_NEW.md": 1
+  },
+  "writes": {
+   "Edit work/script.json": 6,
+   "Write work/YAADEIN_NEW.md": 1
+  },
+  "checks": 1,
+  "searches": {
+   "saare teer ek hi disha|nikal gaya, woh CO₂ @ work/script.json": 1
+  },
+  "read_in_pieces": {
+   "work/script.json": 1
+  },
+  "context": {
+   "first": 374869,
+   "last": 389351,
+   "max": 389351,
+   "per_call": [
+    374869,
+    375339,
+    375632,
+    382475,
+    387854,
+    388392,
+    388598,
+    389351
+   ]
+  }
+ },
+ "guard": {
+  "12.6": {
+   "ok": true,
+   "strayed": [],
+   "moved": false,
+   "added": [
+    "Is figure ke lagbhag saare teer ek hi disha mein ja rahe hain: bade molecules se neeche, todne ki taraf.",
+    "Sirf dihydroxyacetone phosphate aur PGAL ki jodi ke beech teer dono taraf hain. Baaki poore figure mein banane ka ek bhi raasta dikhaya hi nahi gaya.",
+    "Jo molecule beech mein nikal gaya, uske nikalne se pehle ke kadmon ki energy toh pakdi ja chuki hoti hai.",
+    "Jaise acetyl CoA tak pahunchte-pahunchte glycolysis mein ATP aur NADH, aur pyruvic acid wale kadam mein NADH, ban chuke hote hain.",
+    "Par usmein jo energy abhi bachi thi, woh CO₂ tak na pahunchne se ATP mein pakdi hi nahi gayi, aur ATP ki ginti kam reh gayi."
+   ],
+   "outside": [],
+   "too_many_added": false,
+   "unfixed": [],
+   "lines_same": 156
+  }
+ },
+ "put_back": [],
+ "rewritten": [
+  "12.6"
+ ],
+ "problems": {},
+ "script": {
+  "headings": 1,
+  "points": 13,
+  "summary_taught": 0,
+  "summary": 12,
+  "exercises_prepared": 3,
+  "exercises": 12,
+  "checkpoints": 1,
+  "sentences": 161,
+  "words": 3000,
+  "minutes": 23,
+  "covered": 10,
+  "coverable": 125,
+  "analogies": 1,
+  "examples": 1,
+  "real_world": 1,
+  "outside_book": 12,
+  "questions": 13,
+  "question_share": 0.063,
+  "fragments": 0,
+  "retells": 1,
+  "facts": 69,
+  "english_heavy": 0,
+  "english_share": 0.044,
+  "goals": 1,
+  "baatein": {
+   "book": 18,
+   "word": 20,
+   "base": 9,
+   "label": 15,
+   "extra": 7
+  },
+  "names_unsaid": 0,
+  "galat": 2,
+  "misaal": 1,
+  "bolchaal": 0,
+  "unopened": 0,
+  "book_figure": 0
+ },
+ "fixes": {
+  "12.6": "(1) Line 85 ne khud bataya ki DHAP aur glyceraldehyde 3-phosphate ke beech do ulte teer hain, kyunki dono ek-doosre mein badalte hain; isliye 'is figure ke saare teer ek hi disha mein ja rahe hain' galat hai aur apni hi line se takraata hai. Kaho ki lagbhag saare teer todne ki disha mein hain (DHAP aur PGAL ki do-tarfa jodi ko chhodkar), aur figure mein banane ka koi raasta nahi dikhaya gaya. (2) Jo molecule beech mein nikal gaya, uske nikalne se pehle ke kadmon ki energy pakdi ja chuki hoti hai (jaise acetyl CoA tak pahunchne mein glycolysis ke ATP aur NADH); ATP mein na pakdi gayi energy uski bachi hui energy hai, poori energy nahi."
+ },
+ "verdict_changes": {
+  "12.6": {
+   "points_changed": [
+    {
+     "id": "12.6-k7",
+     "added": false,
+     "removed": false,
+     "lines_removed": [
+      "Is figure ke saare teer ek hi disha mein ja rahe hain: bade molecules se neeche, todne ki taraf."
+     ],
+     "lines_added": [
+      "Is figure ke lagbhag saare teer ek hi disha mein ja rahe hain: bade molecules se neeche, todne ki taraf.",
+      "Sirf dihydroxyacetone phosphate aur PGAL ki jodi ke beech teer dono taraf hain. Baaki poore figure mein banane ka ek bhi raasta dikhaya hi nahi gaya."
+     ],
+     "fields": [
+      "roles",
+      "screen"
+     ]
+    },
+    {
+     "id": "12.6-k10",
+     "added": false,
+     "removed": false,
+     "lines_removed": [
+      "Jo molecule beech mein nikal gaya, woh CO₂ tak pahuncha hi nahi, isliye uski energy ATP mein pakdi hi nahi gayi."
+     ],
+     "lines_added": [
+      "Jo molecule beech mein nikal gaya, uske nikalne se pehle ke kadmon ki energy toh pakdi ja chuki hoti hai.",
+      "Jaise acetyl CoA tak pahunchte-pahunchte glycolysis mein ATP aur NADH, aur pyruvic acid wale kadam mein NADH, ban chuke hote hain.",
+      "Par usmein jo energy abhi bachi thi, woh CO₂ tak na pahunchne se ATP mein pakdi hi nahi gayi, aur ATP ki ginti kam reh gayi."
+     ],
+     "fields": [
+      "roles",
+      "screen"
+     ]
+    }
+   ],
+   "points_same": 11,
+   "fields_changed": []
+  }
+ },
+ "forks_deleted": 2,
+ "minutes": 1.3
+}
