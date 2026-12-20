@@ -1,0 +1,144 @@
+{
+ "schema": "bie.studio-run/1",
+ "section": "studio",
+ "stage": "script",
+ "status": "ok",
+ "maker": "claude (Claude Code on Navin's Claude plan, the bie-script-writer skill)",
+ "model": "opus, effort xhigh",
+ "cost": {
+  "total_inr": 0.0
+ },
+ "error": null,
+ "memory": "whole",
+ "layout": "file",
+ "base_session": true,
+ "usage": {
+  "input_tokens": 3420019,
+  "output_tokens": 3723
+ },
+ "turns": 10,
+ "writer_reply": "12.3: 205 sentences, 0 problems left. The checker was right, so I fixed the line instead of keeping it. Only the one listed line changed. It now reads \"Enzyme reaction tez karta hai, aur khud kharch nahi hota; lagbhag sabhi enzymes protein hote hain\", in the same place and the same voice. Fact f10 now matches the new line and names ribozymes for the record. I left ribozymes out of the spoken line: opening a new term in a fermentation heading would break the flow, and \"lagbhag\" already makes the line true.",
+ "notional_usd": 3569.606757024959,
+ "turn_log": {
+  "calls": 9,
+  "tools": {
+   "Bash": 3,
+   "Grep": 2,
+   "Edit": 2,
+   "Glob": 1,
+   "Write": 1
+  },
+  "reads": {},
+  "writes": {
+   "Edit work/script.json": 2,
+   "Write work/YAADEIN_NEW.md": 1
+  },
+  "checks": 1,
+  "searches": {
+   "Enzyme cell ka protein @ work/script.json": 1,
+   "protein @ work/script.json": 1
+  },
+  "read_in_pieces": {},
+  "context": {
+   "first": 372282,
+   "last": 383472,
+   "max": 383472,
+   "per_call": [
+    372282,
+    377069,
+    377602,
+    380156,
+    381551,
+    382314,
+    382728,
+    382845,
+    383472
+   ]
+  }
+ },
+ "guard": {
+  "12.3": {
+   "ok": true,
+   "strayed": [],
+   "moved": false,
+   "added": [
+    "Yaad karo, har kadam ek enzyme chalata hai. Enzyme reaction tez karta hai, aur khud kharch nahi hota; lagbhag sabhi enzymes protein hote hain. Reaction tez karane ko catalyse karna kehte hain."
+   ],
+   "outside": [],
+   "too_many_added": false,
+   "unfixed": [],
+   "lines_same": 159
+  }
+ },
+ "put_back": [],
+ "rewritten": [
+  "12.3"
+ ],
+ "problems": {},
+ "script": {
+  "headings": 1,
+  "points": 11,
+  "summary_taught": 0,
+  "summary": 12,
+  "exercises_prepared": 2,
+  "exercises": 12,
+  "checkpoints": 1,
+  "sentences": 160,
+  "words": 3049,
+  "minutes": 23,
+  "covered": 13,
+  "coverable": 125,
+  "analogies": 0,
+  "examples": 1,
+  "real_world": 0,
+  "outside_book": 10,
+  "questions": 13,
+  "question_share": 0.063,
+  "fragments": 0,
+  "retells": 1,
+  "facts": 70,
+  "english_heavy": 0,
+  "english_share": 0.047,
+  "goals": 1,
+  "baatein": {
+   "book": 18,
+   "word": 20,
+   "base": 9,
+   "label": 9,
+   "extra": 14
+  },
+  "names_unsaid": 0,
+  "galat": 2,
+  "misaal": 1,
+  "bolchaal": 0,
+  "unopened": 0,
+  "book_figure": 0
+ },
+ "fixes": {
+  "12.3": "Lagbhag sabhi enzymes protein hote hain, sab nahi: kuch RNA molecule bhi enzyme ka kaam karte hain, jinhe ribozymes kehte hain (NCERT Class 11, Biomolecules: 'Almost all enzymes are proteins'). 'Enzyme cell ka protein hai' NEET ke assertion-reason sawaal mein galat padta hai; zyadatar ya lagbhag sabhi enzymes protein hain, aisa kaho. Baaki line (reaction tez karna, khud kharch na hona, catalyse) sahi hai."
+ },
+ "verdict_changes": {
+  "12.3": {
+   "points_changed": [
+    {
+     "id": "12.3-k2",
+     "added": false,
+     "removed": false,
+     "lines_removed": [
+      "Yaad karo, har kadam ek enzyme chalata hai. Enzyme cell ka protein hai jo reaction tez karta hai, aur khud kharch nahi hota. Reaction tez karane ko catalyse karna kehte hain."
+     ],
+     "lines_added": [
+      "Yaad karo, har kadam ek enzyme chalata hai. Enzyme reaction tez karta hai, aur khud kharch nahi hota; lagbhag sabhi enzymes protein hote hain. Reaction tez karane ko catalyse karna kehte hain."
+     ],
+     "fields": []
+    }
+   ],
+   "points_same": 10,
+   "fields_changed": [
+    "facts"
+   ]
+  }
+ },
+ "forks_deleted": 1,
+ "minutes": 1.0
+}
