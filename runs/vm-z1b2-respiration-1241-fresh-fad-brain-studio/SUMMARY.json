@@ -1,0 +1,186 @@
+{
+ "schema": "bie.studio-run/1",
+ "section": "studio",
+ "stage": "script",
+ "status": "ok",
+ "maker": "claude (Claude Code on Navin's Claude plan, the bie-script-writer skill)",
+ "model": "opus, effort xhigh",
+ "cost": {
+  "total_inr": 0.0
+ },
+ "error": null,
+ "memory": "whole",
+ "layout": "file",
+ "base_session": false,
+ "usage": {
+  "input_tokens": 1516380,
+  "output_tokens": 17696
+ },
+ "turns": 33,
+ "writer_reply": "a hai.\"\n- \"Par asal mein FAD par NAD⁺ jaisa koi positive charge nahi hota. Isliye biochemistry mein ise bina plus ke, sirf FAD likhte hain.\"\n- \"Toh FAD⁺ dikhe ya FAD, baat usi ek carrier ki hai, jo do hydrogen lekar FADH₂ banta hai.\"\n\nProblems left:\n- **Not the checker's exact words.** My first version said \"Aapki kitaab mein …\". BIE's check flagged it because a spoken line must not name the book (Navin, 13 Dec). I changed it to \"kai jagah … likha milega\". So the book's form is said, but the book is not named. I also left out the checker's \"isliye hydrogen lekar FADH₂\", because the missing plus is not the reason FAD keeps both H⁺.\n- **FAD⁺ register hits still show.** The self-check still lists the FAD⁺ fact against this heading. That is expected: the line now says FAD⁺ on purpose, as S-14 asks, with the right science next to it. Nowhere does it say the book is wrong.\n- **k8 grew by 3 sentences (20 → 23, about 15 %).** That is right at the skill's limit for patching.\n- **Other changes, all in k8 as the brief allows:** its `roles` were updated to match the new lines. Its `screen` now shows FAD⁺ and FAD side by side, both leading to FADH₂. Its `outside_book` gives the reason for the change.\n- **Not touched.** Every other line, point and heading is unchanged. The self-check also lists a separate open item, 4 H⁺ per ATP against 3 ATP per NADH, which was not among these findings, so I left it.\n\nMy notes are in `/var/lib/bie/runs/z1b2-respiration-1241-fresh-fad/work/YAADEIN_NEW.md`.",
+ "notional_usd": 1.2626508000000003,
+ "turn_log": {
+  "calls": 23,
+  "tools": {
+   "Grep": 12,
+   "Read": 8,
+   "Edit": 7,
+   "Bash": 3,
+   "Glob": 1,
+   "Write": 1
+  },
+  "reads": {
+   "work/script.json": 3,
+   "work/jaanch.json": 2,
+   ".claude/skills/bie-script-writer/SKILL.md": 1,
+   ".claude/skills/bie-script-writer/references/navin-ki-baatein.md": 1,
+   "docs/roadmap/NIYAM.md": 1
+  },
+  "writes": {
+   "Edit work/script.json": 7,
+   "Write work/YAADEIN_NEW.md": 1
+  },
+  "checks": 2,
+  "searches": {
+   "FAD mein aisa koi positive charge @ work/script.json": 1,
+   "\"(heading|number|id)\": \"12\\.4 @ work/script.json": 1,
+   "S-14 @ docs/roadmap/NIYAM.md": 1,
+   "FAD @ work/jaanch.json": 1,
+   "FAD|galti|misprint|S-14 @ .claude/skills/bie-script-writer/references": 1,
+   "misprint|chhapai|FAD|book's own word|never say the book @ docs/roadmap/NIYAM.md": 1,
+   "FAD⁺ @ work/script.json": 1,
+   "FAD @ work/chapter_map.json": 1,
+   "\"(f39|f40|f74|f36)\"|FAD @ work/script.json": 1,
+   ".{0,200}FAD⁺.{0,120} @ work/chapter_map.json": 1,
+   "names the book @ /var/lib/bie/repo": 1,
+   "^BOOK_NAMED|^CAUTION|^MAX_WORDS @ bie/brain/studio_script.py": 1
+  },
+  "read_in_pieces": {
+   "work/script.json": 3,
+   "work/jaanch.json": 2,
+   ".claude/skills/bie-script-writer/references/navin-ki-baatein.md": 1,
+   "docs/roadmap/NIYAM.md": 1
+  },
+  "context": {
+   "first": 36583,
+   "last": 93046,
+   "max": 93046,
+   "per_call": [
+    36583,
+    41104,
+    41595,
+    42096,
+    42508,
+    49195,
+    51996,
+    56041,
+    56493,
+    60243,
+    63770,
+    68263,
+    69366,
+    71731,
+    75348,
+    76586,
+    78126,
+    86085,
+    87009,
+    87609,
+    89516,
+    92071,
+    93046
+   ]
+  }
+ },
+ "guard": {
+  "12.4.1": {
+   "ok": true,
+   "strayed": [],
+   "moved": false,
+   "added": [
+    "Aapko FAD bhi kai jagah plus ke saath, FAD⁺ likha milega, aur exam ke sawaalon mein bhi yahi roop dikh sakta hai.",
+    "Par asal mein FAD par NAD⁺ jaisa koi positive charge nahi hota. Isliye biochemistry mein ise bina plus ke, sirf FAD likhte hain.",
+    "Toh FAD⁺ dikhe ya FAD, baat usi ek carrier ki hai, jo do hydrogen lekar FADH₂ banta hai."
+   ],
+   "outside": [],
+   "too_many_added": false,
+   "unfixed": [],
+   "lines_same": 186
+  }
+ },
+ "put_back": [],
+ "rewritten": [
+  "12.4.1"
+ ],
+ "problems": {},
+ "script": {
+  "headings": 1,
+  "points": 13,
+  "summary_taught": 0,
+  "summary": 12,
+  "exercises_prepared": 4,
+  "exercises": 12,
+  "checkpoints": 1,
+  "sentences": 189,
+  "words": 3575,
+  "minutes": 28,
+  "covered": 10,
+  "coverable": 125,
+  "analogies": 1,
+  "examples": 1,
+  "real_world": 0,
+  "outside_book": 11,
+  "questions": 14,
+  "question_share": 0.052,
+  "fragments": 0,
+  "retells": 1,
+  "facts": 79,
+  "english_heavy": 0,
+  "english_share": 0.03,
+  "goals": 1,
+  "baatein": {
+   "book": 17,
+   "word": 26,
+   "base": 8,
+   "label": 13,
+   "extra": 15
+  },
+  "names_unsaid": 0,
+  "galat": 2,
+  "misaal": 1,
+  "bolchaal": 0,
+  "unopened": 0,
+  "book_figure": 0
+ },
+ "fixes": {
+  "12.4.1": "Kitaab FAD ko FAD⁺ likhti hai (12.4.1 ki lines, Figure 12.3 aur summary equation mein), aur BIE ki jaanch ne bhi isi wajah se heading ko needs_fix kiya: kitaab ka FAD⁺ kahin bola nahi gaya. Line 112 kehti hai ki FAD par koi charge nahi, jo science mein sahi hai, par NCERT padhne wala bachcha kitaab mein FAD⁺ dekh kar uljhega. Kitaab ka roop bhi bolo: kitaab ise FAD⁺ likhti hai, exam mein wahi roop dikhega; asal mein FAD par plus ka charge nahi hota, isliye hydrogen lekar woh FADH₂ banta hai."
+ },
+ "verdict_changes": {
+  "12.4.1": {
+   "points_changed": [
+    {
+     "id": "12.4.1-k8",
+     "added": false,
+     "removed": false,
+     "lines_removed": [
+      "FAD mein aisa koi positive charge nahi hota, isliye use bina plus ke, sirf FAD likhte hain."
+     ],
+     "lines_added": [
+      "Aapko FAD bhi kai jagah plus ke saath, FAD⁺ likha milega, aur exam ke sawaalon mein bhi yahi roop dikh sakta hai.",
+      "Par asal mein FAD par NAD⁺ jaisa koi positive charge nahi hota. Isliye biochemistry mein ise bina plus ke, sirf FAD likhte hain.",
+      "Toh FAD⁺ dikhe ya FAD, baat usi ek carrier ki hai, jo do hydrogen lekar FADH₂ banta hai."
+     ],
+     "fields": [
+      "outside_book",
+      "roles",
+      "screen"
+     ]
+    }
+   ],
+   "points_same": 12,
+   "fields_changed": []
+  }
+ },
+ "forks_deleted": 0,
+ "minutes": 2.8
+}
