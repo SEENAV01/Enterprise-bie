@@ -1,0 +1,193 @@
+{
+ "schema": "bie.studio-run/1",
+ "section": "studio",
+ "stage": "script",
+ "status": "ok",
+ "maker": "claude (Claude Code on Navin's Claude plan, the bie-script-writer skill)",
+ "model": "opus, effort xhigh",
+ "cost": {
+  "total_inr": 0.0
+ },
+ "error": null,
+ "memory": "whole",
+ "layout": "file",
+ "base_session": true,
+ "usage": {
+  "input_tokens": 7474356,
+  "output_tokens": 11987
+ },
+ "turns": 27,
+ "writer_reply": "12.4.1: 236 sentences, 0 problems left.\n\n- **FAD⁺:** the old line is now three. The learner first hears the form they will see in the exam: \"FAD ko bhi aksar FAD⁺ likha jaata hai, aur exam mein aapko yahi roop dikhega.\" Then: \"Par asal mein FAD par plus ka koi charge nahi hota.\" Then: \"Isliye FAD dono hydrogen apne paas rakh leta hai, koi H⁺ alag nahi chhootta, aur woh FADH₂ ban jaata hai.\"\n  - The checker suggested \"kitaab ise FAD⁺ likhti hai\". I left \"kitaab\" out because BIE's check rejects a spoken line that names the book.\n  - BIE still lists \"FAD⁺\" as a flagged form in this heading. That is expected: the form is said for the exam, with the right science next to it (rule S-14).\n- **Energy step by step:** the line now says the bigger share of the energy is caught in carriers, that every step also gives off a little heat, and that not all of it is lost as heat the way it is when something burns all at once.\n- **Other fields changed:** the roles, facts f43 and f48, and the screens of those two points now match the new lines. Point k7's `outside_book` record now says FAD⁺ is spoken once.\n- **Not fixed (not in these findings):** BIE's reading of section 12.4 also flags the chapter's 3 ATP per NADH next to 4 H⁺ per ATP; at 4 H⁺ that comes to 2.5 per NADH and 1.5 per FADH₂. I noted it in YAADEIN_NEW.md.",
+ "notional_usd": 3570.7619670249587,
+ "turn_log": {
+  "calls": 19,
+  "tools": {
+   "Edit": 12,
+   "Read": 5,
+   "Grep": 5,
+   "Bash": 3,
+   "Write": 1
+  },
+  "reads": {
+   ".claude/skills/bie-script-writer/SKILL.md": 1,
+   "work/script.json": 1,
+   "work/jaanch.json": 1,
+   "tools/vm_claude.py": 1,
+   "work/YAADEIN_NEW.md": 1
+  },
+  "writes": {
+   "Edit work/script.json": 12,
+   "Write work/YAADEIN_NEW.md": 1
+  },
+  "checks": 2,
+  "searches": {
+   "FAD par koi nishaan nahi|garmi bankar bekaar nahi jaati @ work/script.json": 1,
+   "FAD⁺|FAD\\+ @ /var/lib/bie/runs/x1a-respiration-1241-taught-fix/work": 1,
+   "def .*(fix|unlisted|put_back|restore)|outside_book|\"screen\"| @ tools/vm_claude.py": 1,
+   "listed|only the lines|put back|as it was @ tools/vm_claude.py": 1,
+   "\"id\": \"f4[3-8]\" @ work/script.json": 1
+  },
+  "read_in_pieces": {
+   "work/script.json": 1,
+   "work/jaanch.json": 1,
+   "tools/vm_claude.py": 1
+  },
+  "context": {
+   "first": 373513,
+   "last": 406419,
+   "max": 406419,
+   "per_call": [
+    373513,
+    375831,
+    380399,
+    380774,
+    385631,
+    386850,
+    390639,
+    393194,
+    394064,
+    395561,
+    396711,
+    397732,
+    399266,
+    400694,
+    402259,
+    403936,
+    405280,
+    405603,
+    406419
+   ]
+  }
+ },
+ "guard": {
+  "12.4.1": {
+   "ok": true,
+   "strayed": [],
+   "moved": false,
+   "added": [
+    "Dekho, NAD⁺ par plus ka nishaan hai. FAD ko bhi aksar FAD⁺ likha jaata hai, aur exam mein aapko yahi roop dikhega.",
+    "Par asal mein FAD par plus ka koi charge nahi hota.",
+    "Isliye FAD dono hydrogen apne paas rakh leta hai, koi H⁺ alag nahi chhootta, aur woh FADH₂ ban jaata hai.",
+    "Aur yeh kaam kadam-kadam par hota hai, ek jhatke mein nahi. Isliye energy ka bada hissa carriers mein pakda ja sakta hai.",
+    "Har kadam par thodi garmi bhi banti hai. Par ek saath jalne ki tarah saari energy garmi bankar bekaar nahi jaati."
+   ],
+   "outside": [],
+   "too_many_added": false,
+   "unfixed": [],
+   "lines_same": 178
+  }
+ },
+ "put_back": [],
+ "rewritten": [
+  "12.4.1"
+ ],
+ "problems": {},
+ "script": {
+  "headings": 1,
+  "points": 11,
+  "summary_taught": 0,
+  "summary": 12,
+  "exercises_prepared": 5,
+  "exercises": 12,
+  "checkpoints": 1,
+  "sentences": 183,
+  "words": 3309,
+  "minutes": 25,
+  "covered": 10,
+  "coverable": 125,
+  "analogies": 1,
+  "examples": 1,
+  "real_world": 0,
+  "outside_book": 9,
+  "questions": 12,
+  "question_share": 0.051,
+  "fragments": 0,
+  "retells": 1,
+  "facts": 85,
+  "english_heavy": 1,
+  "english_share": 0.033,
+  "goals": 1,
+  "baatein": {
+   "book": 19,
+   "word": 26,
+   "base": 12,
+   "label": 16,
+   "extra": 12
+  },
+  "names_unsaid": 0,
+  "galat": 2,
+  "misaal": 1,
+  "bolchaal": 0,
+  "unopened": 0,
+  "book_figure": 0
+ },
+ "fixes": {
+  "12.4.1": "(1) Kitaab FAD ko FAD⁺ likhti hai (lines 6 aur 7, aur summary equation mein), aur BIE ki jaanch ne bhi isi wajah se heading ko needs_fix kiya: kitaab ka FAD⁺ kahin bola nahi gaya. Line 121 kehti hai 'FAD par koi nishaan nahi', jo science mein sahi hai (FAD par koi charge nahi hota), par NCERT padhne wala bachcha kitaab mein FAD⁺ dekh kar uljhega. Kitaab ka roop bhi bolo: kitaab ise FAD⁺ likhti hai, exam mein wahi roop dikhega; asal mein FAD par plus ka charge nahi hota, isliye hydrogen lekar woh FADH₂ banta hai. (2) Line 136: 'har kadam ki energy pakdi ja sakti hai, aur woh garmi bankar bekaar nahi jaati' zaroorat se zyada pakka hai: har kadam par kuch energy garmi bhi banti hai. Kaho ki kadam-kadam par todne se energy ka bada hissa carriers mein pakda ja sakta hai, ek saath jalne ki tarah sab garmi bankar bekaar nahi jaata."
+ },
+ "verdict_changes": {
+  "12.4.1": {
+   "points_changed": [
+    {
+     "id": "12.4.1-k7",
+     "added": false,
+     "removed": false,
+     "lines_removed": [
+      "Dekho, NAD⁺ par plus ka nishaan hai, par FAD par koi nishaan nahi. FAD dono hydrogen apne paas rakh leta hai, isliye FADH₂."
+     ],
+     "lines_added": [
+      "Dekho, NAD⁺ par plus ka nishaan hai. FAD ko bhi aksar FAD⁺ likha jaata hai, aur exam mein aapko yahi roop dikhega.",
+      "Par asal mein FAD par plus ka koi charge nahi hota.",
+      "Isliye FAD dono hydrogen apne paas rakh leta hai, koi H⁺ alag nahi chhootta, aur woh FADH₂ ban jaata hai."
+     ],
+     "fields": [
+      "outside_book",
+      "roles",
+      "screen"
+     ]
+    },
+    {
+     "id": "12.4.1-k8",
+     "added": false,
+     "removed": false,
+     "lines_removed": [
+      "Aur yeh kaam kadam-kadam par hota hai, ek jhatke mein nahi. Isliye har kadam ki energy pakdi ja sakti hai, aur woh garmi bankar bekaar nahi jaati."
+     ],
+     "lines_added": [
+      "Aur yeh kaam kadam-kadam par hota hai, ek jhatke mein nahi. Isliye energy ka bada hissa carriers mein pakda ja sakta hai.",
+      "Har kadam par thodi garmi bhi banti hai. Par ek saath jalne ki tarah saari energy garmi bankar bekaar nahi jaati."
+     ],
+     "fields": [
+      "roles",
+      "screen"
+     ]
+    }
+   ],
+   "points_same": 9,
+   "fields_changed": [
+    "facts"
+   ]
+  }
+ },
+ "forks_deleted": 0,
+ "minutes": 2.1
+}

@@ -1,0 +1,1411 @@
+{
+ "chapter_title": "12. Respiration in Plants",
+ "parts": [
+  {
+   "section": "12.4.1",
+   "goal": "Acetyl ke do carbon todne the; toh chakkar pehle unhe jodkar chhe carbon ka molecule kyun banata hai?",
+   "misaal": "tempo ka gol chakkar: chaar sawaari wala tempo OAA, stand par chadhi do nayi sawaari acetyl ke do carbon, do stop par utri sawaari do CO₂, kiraaya molecule se nikle hydrogen, khaali batue NAD⁺ aur FAD, bhare batue NADH + H⁺ aur FADH₂, conductor ke haath ka sikka ek ATP",
+   "facts": [
+    {
+     "id": "f1",
+     "item": "p006-i13",
+     "kind": "base",
+     "term": "",
+     "fact": "Glycolysis cytoplasm mein: ek glucose (6 carbon) se do pyruvic acid (har ek 3 carbon) bante hain."
+    },
+    {
+     "id": "f2",
+     "item": "p006-i13",
+     "kind": "base",
+     "term": "",
+     "fact": "Link reaction: pyruvic acid mitochondria ke matrix mein; pyruvic acid + CoA + NAD⁺ → acetyl CoA + CO₂ + NADH + H⁺; ek glucose se aise do NADH."
+    },
+    {
+     "id": "f3",
+     "item": "p006-i13",
+     "kind": "base",
+     "term": "acetyl CoA",
+     "fact": "Acetyl CoA: do carbon ka acetyl group, coenzyme A (CoA) naam ke madadgaar molecule se juda; chakkar mein pyruvic acid nahi, acetyl CoA jaata hai."
+    },
+    {
+     "id": "f4",
+     "item": "p006-i13",
+     "kind": "base",
+     "term": "Krebs' cycle",
+     "fact": "Acetyl CoA tricarboxylic acid cycle (TCA cycle), yaani Krebs' cycle, mein jaata hai, jo mitochondria ke matrix mein chalta hai; naam Hans Krebs par, jinhone ise sabse pehle samjhaya."
+    },
+    {
+     "id": "f5",
+     "item": "p006-i13",
+     "kind": "extra",
+     "term": "",
+     "fact": "Hans Krebs ne 1937 mein yeh chakkar khoja; 1953 mein unhe Nobel puraskaar mila."
+    },
+    {
+     "id": "f6",
+     "item": "p006-i13",
+     "kind": "base",
+     "term": "",
+     "fact": "Aerobic respiration ka maqsad: pyruvic acid ka poora oxidation, saare hydrogen kadam-dar-kadam hata kar, aur carbon CO₂ bankar bahar."
+    },
+    {
+     "id": "f7",
+     "item": "p007-i5",
+     "kind": "base",
+     "term": "cyclic pathway",
+     "fact": "Cyclic pathway: aisa raasta jo ghoom kar apni shuruaat par laut aata hai, jaise Calvin cycle; shuruaat wala molecule har chakkar ke aakhir mein phir milta hai."
+    },
+    {
+     "id": "f8",
+     "item": "p006-i13",
+     "kind": "book",
+     "term": "condensation",
+     "fact": "TCA cycle ki shuruaat acetyl group ki oxaloacetic acid (OAA) aur paani ke saath condensation se hoti hai, jisse citric acid banta hai."
+    },
+    {
+     "id": "f9",
+     "item": "p006-i13",
+     "kind": "book",
+     "term": "citrate synthase",
+     "fact": "Yeh reaction enzyme citrate synthase catalyse karta hai, aur CoA ka ek molecule chhoot jaata hai."
+    },
+    {
+     "id": "f10",
+     "item": "p006-i13",
+     "kind": "word",
+     "term": "oxaloacetic acid",
+     "fact": "Oxaloacetic acid (OAA): chaar carbon ka acid; C₄ paudhon mein CO₂ pakadne ke baad pehla product bhi yahi tha; yahan acetyl ko pakadne wala."
+    },
+    {
+     "id": "f11",
+     "item": "p006-i13",
+     "kind": "word",
+     "term": "condensation",
+     "fact": "Condensation: do molecules ka judkar ek bada molecule banna; yahan paani nikalta nahi, lagta hai, kyunki woh CoA ko chhudata hai."
+    },
+    {
+     "id": "f12",
+     "item": "p006-i13",
+     "kind": "word",
+     "term": "citric acid",
+     "fact": "Citric acid: chhe carbon ka acid (2 acetyl ke, 4 OAA ke); nimbu-santre jaise citrus phalon ki khataas; cell mein citrate ke roop mein; citric acid aur citrate ek hi."
+    },
+    {
+     "id": "f13",
+     "item": "p006-i13",
+     "kind": "word",
+     "term": "synthase",
+     "fact": "Synthase: banane wala enzyme; citrate synthase = citrate banane wala enzyme; catalysed = enzyme ne reaction tez karaya aur khud nahi badla."
+    },
+    {
+     "id": "f14",
+     "item": "p006-i13",
+     "kind": "word",
+     "term": "tricarboxylic",
+     "fact": "Tricarboxylic: tri = teen, carboxylic acid = COOH group wala acid; citric acid mein teen COOH, isliye tricarboxylic acid cycle; pehla product citric acid, isliye citric acid cycle bhi."
+    },
+    {
+     "id": "f15",
+     "item": "p006-i13",
+     "kind": "extra",
+     "term": "",
+     "fact": "Chhoota hua CoA wapas link reaction mein jaakar agle pyruvic acid se naya acetyl uthata hai; CoA baar-baar kaam aata hai."
+    },
+    {
+     "id": "f16",
+     "item": "p006-i14",
+     "kind": "book",
+     "term": "isocitrate",
+     "fact": "Citrate isomerise hokar isocitrate banta hai."
+    },
+    {
+     "id": "f17",
+     "item": "p006-i14",
+     "kind": "book",
+     "term": "decarboxylation",
+     "fact": "Phir do successive decarboxylation hoti hain; pehli se α-ketoglutaric acid banta hai."
+    },
+    {
+     "id": "f18",
+     "item": "p006-i14",
+     "kind": "word",
+     "term": "isomerised",
+     "fact": "Isomerised: atom aur unki ginti wahi, sirf banawat badli; iso = barabar."
+    },
+    {
+     "id": "f19",
+     "item": "p006-i14",
+     "kind": "word",
+     "term": "isocitrate",
+     "fact": "Isocitrate: citrate ki banawat badal kar bana chhe carbon ka molecule; iso = barabar atom, alag banawat."
+    },
+    {
+     "id": "f20",
+     "item": "p006-i14",
+     "kind": "word",
+     "term": "decarboxylation",
+     "fact": "Decarboxylation: de = hataana, carboxyl = COOH; COOH ka CO₂ bankar nikalna, jisse molecule ka ek carbon kam hota hai."
+    },
+    {
+     "id": "f21",
+     "item": "p006-i14",
+     "kind": "word",
+     "term": "α-ketoglutaric acid",
+     "fact": "α-ketoglutaric acid: paanch carbon ka acid; glutaric acid paanch carbon ka acid, keto = C=O group, α = woh group COOH ke bagal wale carbon par."
+    },
+    {
+     "id": "f22",
+     "item": "p006-i14",
+     "kind": "word",
+     "term": "successive",
+     "fact": "Successive: ek ke baad ek."
+    },
+    {
+     "id": "f23",
+     "item": "p006-i14",
+     "kind": "extra",
+     "term": "",
+     "fact": "Isomerisation ka kaaran: citrate mein OH aisi jagah hai jahan se hydrogen nahi nikaala ja sakta; isocitrate mein aisi jagah jahan se agle kadam mein nikal sake."
+    },
+    {
+     "id": "f24",
+     "item": "p006-i14",
+     "kind": "extra",
+     "term": "",
+     "fact": "Krebs cycle ki CO₂ ke liye O₂ nahi lagti; CO₂ molecule ke apne COOH se kat kar nikalti hai; phir bhi yeh chakkar aerobic respiration ka hissa hai."
+    },
+    {
+     "id": "f25",
+     "item": "p007-i1",
+     "kind": "book",
+     "term": "succinyl-CoA",
+     "fact": "Doosri decarboxylation se succinyl-CoA banta hai: chaar carbon ka hissa, ek naye CoA ke saath."
+    },
+    {
+     "id": "f26",
+     "item": "p007-i1",
+     "kind": "book",
+     "term": "",
+     "fact": "Baaki kadamon mein succinyl-CoA oxidise hokar OAA banta hai, jisse cycle chalta rehta hai."
+    },
+    {
+     "id": "f27",
+     "item": "p007-i1",
+     "kind": "word",
+     "term": "oxidised",
+     "fact": "Oxidised: molecule se hydrogen, unke electron ke saath, hataaye gaye; yahan oxygen ka judna nahi."
+    },
+    {
+     "id": "f28",
+     "item": "p007-i1",
+     "kind": "word",
+     "term": "OAA",
+     "fact": "OAA: oxaloacetic acid ka chhota naam; chaar carbon ka acid jo acetyl ko pakadta hai aur har chakkar ke aakhir mein wapas banta hai."
+    },
+    {
+     "id": "f29",
+     "item": "p007-i1",
+     "kind": "extra",
+     "term": "",
+     "fact": "Raaste ke padaav: succinyl-CoA → succinic acid → fumaric acid → malic acid → OAA; sab chaar carbon ke."
+    },
+    {
+     "id": "f30",
+     "item": "p007-i1",
+     "kind": "extra",
+     "term": "",
+     "fact": "Ek chakkar mein jo do CO₂ nikalti hain, unke carbon OAA ke purane carbon hote hain; abhi aaye acetyl ke carbon agle chakkaron mein nikalte hain."
+    },
+    {
+     "id": "f31",
+     "item": "p007-i2",
+     "kind": "book",
+     "term": "GTP",
+     "fact": "Succinyl-CoA se succinic acid bante waqt GTP ka ek molecule banta hai."
+    },
+    {
+     "id": "f32",
+     "item": "p007-i2",
+     "kind": "book",
+     "term": "substrate level phosphorylation",
+     "fact": "Yeh substrate level phosphorylation hai."
+    },
+    {
+     "id": "f33",
+     "item": "p007-i2",
+     "kind": "book",
+     "term": "coupled reaction",
+     "fact": "Ek coupled reaction mein GTP se GDP banta hai, aur usi waqt ADP se ATP banta hai."
+    },
+    {
+     "id": "f34",
+     "item": "p007-i2",
+     "kind": "word",
+     "term": "GTP",
+     "fact": "GTP: guanosine triphosphate, teen phosphate wala; ATP jaisa, bas adenine ki jagah guanine."
+    },
+    {
+     "id": "f35",
+     "item": "p007-i2",
+     "kind": "word",
+     "term": "GDP",
+     "fact": "GDP: guanosine diphosphate, do phosphate wala; ek phosphate judkar GTP."
+    },
+    {
+     "id": "f36",
+     "item": "p007-i2",
+     "kind": "word",
+     "term": "substrate",
+     "fact": "Substrate level phosphorylation: substrate, yaani jis molecule par enzyme kaam kare, uski reaction ke saath seedha ATP ya GTP banna, bina membrane ya O₂ ke; glycolysis mein bhi aisa hota hai."
+    },
+    {
+     "id": "f37",
+     "item": "p007-i2",
+     "kind": "word",
+     "term": "coupled",
+     "fact": "Coupled: do reactions ek saath judi; ek ne phosphate diya, doosri ne usi pal liya."
+    },
+    {
+     "id": "f38",
+     "item": "p007-i2",
+     "kind": "extra",
+     "term": "",
+     "fact": "Paudhon mein yeh enzyme aksar seedhe ATP banata hai; GTP wala raasta jaanwaron ke kai cells mein; ek chakkar mein faayda ek hi ATP ka, do nahi."
+    },
+    {
+     "id": "f39",
+     "item": "p007-i3",
+     "kind": "book",
+     "term": "NADH + H⁺",
+     "fact": "Cycle mein teen jagah NAD⁺ reduce hokar NADH + H⁺ banta hai."
+    },
+    {
+     "id": "f40",
+     "item": "p007-i3",
+     "kind": "book",
+     "term": "FADH₂",
+     "fact": "Ek jagah FAD reduce hokar FADH₂ banta hai."
+    },
+    {
+     "id": "f41",
+     "item": "p007-i3",
+     "kind": "word",
+     "term": "reduced",
+     "fact": "Reduced: electron, hydrogen ke saath, milna; kam hona nahi."
+    },
+    {
+     "id": "f42",
+     "item": "p007-i3",
+     "kind": "word",
+     "term": "NAD⁺",
+     "fact": "NAD⁺: khaali carrier (glycolysis se jaana-pehchaana); do electron aur ek proton lekar NADH; doosra proton H⁺ bankar ghol mein, isliye NADH + H⁺."
+    },
+    {
+     "id": "f43",
+     "item": "p007-i3",
+     "kind": "word",
+     "term": "FAD",
+     "fact": "FAD: ek aur carrier; aksar FAD⁺ likha jaata hai (exam mein yahi roop), par asal mein FAD par koi charge (plus) nahi; do hydrogen apne paas rakhkar FADH₂, koi H⁺ alag nahi."
+    },
+    {
+     "id": "f44",
+     "item": "p007-i3",
+     "kind": "word",
+     "term": "FADH₂",
+     "fact": "FADH₂: FAD jisne do hydrogen apne paas rakh liye; bhara hua carrier."
+    },
+    {
+     "id": "f45",
+     "item": "p007-i3",
+     "kind": "extra",
+     "term": "",
+     "fact": "Teen NAD⁺ wali jagah: isocitrate → α-ketoglutaric acid, α-ketoglutaric acid → succinyl-CoA, malic acid → OAA; FAD wali: succinic acid → fumaric acid."
+    },
+    {
+     "id": "f46",
+     "item": "p007-i3",
+     "kind": "extra",
+     "term": "",
+     "fact": "Succinic acid par kaam karne wala FAD ka enzyme mitochondria ki andar wali membrane mein juda hai; succinic acid ke hydrogen NAD⁺ ko bharne laayak energy nahi rakhte, isliye FAD."
+    },
+    {
+     "id": "f47",
+     "item": "p007-i3",
+     "kind": "base",
+     "term": "",
+     "fact": "Ek chakkar (ek acetyl CoA) ki ginti: 2 CO₂, 3 NADH + H⁺, 1 FADH₂, 1 ATP (GTP se); OAA wapas."
+    },
+    {
+     "id": "f48",
+     "item": "p007-i3",
+     "kind": "extra",
+     "term": "",
+     "fact": "Energy kadam-kadam par nikalti hai, isliye uska bada hissa carriers mein pakda ja sakta hai; har kadam par thodi garmi bhi banti hai, par ek jhatke mein jalne ki tarah saari energy garmi bankar bekaar nahi jaati."
+    },
+    {
+     "id": "f49",
+     "item": "p007-i4",
+     "kind": "book",
+     "term": "replenishment",
+     "fact": "Acetyl CoA ka TCA cycle se lagaataar oxidation chalne ke liye OAA, jo cycle ka pehla sadasya hai, ki lagaataar replenishment chahiye."
+    },
+    {
+     "id": "f50",
+     "item": "p007-i4",
+     "kind": "book",
+     "term": "regeneration",
+     "fact": "Saath hi NADH se NAD⁺ aur FADH₂ se FAD ki regeneration bhi chahiye."
+    },
+    {
+     "id": "f51",
+     "item": "p007-i4",
+     "kind": "book",
+     "term": "summary equation",
+     "fact": "Is phase ki summary equation ek line mein likhi ja sakti hai."
+    },
+    {
+     "id": "f52",
+     "item": "p007-i4",
+     "kind": "word",
+     "term": "replenishment",
+     "fact": "Replenishment: kam hui cheez ki bharpaai."
+    },
+    {
+     "id": "f53",
+     "item": "p007-i4",
+     "kind": "word",
+     "term": "regeneration",
+     "fact": "Regeneration: phir se banna; re = phir se, generate = banana; carrier ka bhaar utaar kar phir khaali hona."
+    },
+    {
+     "id": "f54",
+     "item": "p007-i4",
+     "kind": "extra",
+     "term": "",
+     "fact": "Cell kabhi-kabhi chakkar ke beech ke molecules doosre kaamon mein le leta hai, isliye OAA ki bharpaai chahiye."
+    },
+    {
+     "id": "f55",
+     "item": "p007-i31",
+     "kind": "book",
+     "term": "Mitochondrial Matrix",
+     "fact": "Pyruvic acid + 4NAD⁺ + 2H₂O + ADP + Pi + FAD → (mitochondrial matrix) 3CO₂ + 4NADH + 4H⁺ + FADH₂ + ATP."
+    },
+    {
+     "id": "f56",
+     "item": "p007-i31",
+     "kind": "base",
+     "term": "",
+     "fact": "Ek pyruvic acid ki ginti: 3 CO₂ (1 link reaction + 2 chakkar), 4 NADH (1 + 3), 4 H⁺ (har NADH ke saath ek), 1 FADH₂, 1 ATP; 2 H₂O (citric acid banne mein, aur fumaric acid se malic acid banne mein)."
+    },
+    {
+     "id": "f57",
+     "item": "p007-i31",
+     "kind": "base",
+     "term": "turn",
+     "fact": "One TCA turn: chakkar ka ek poora ghumaav, jisme ek acetyl CoA andar jaata hai; ek pyruvic acid = link reaction + TCA ka ek turn."
+    },
+    {
+     "id": "f58",
+     "item": "p007-i31",
+     "kind": "base",
+     "term": "coefficient",
+     "fact": "Chemical equation coefficients: equation mein naam se pehle ka number (4NAD⁺ ka 4, 2H₂O ka 2) molecule ki ginti batata hai."
+    },
+    {
+     "id": "f59",
+     "item": "p007-i31",
+     "kind": "word",
+     "term": "Pi",
+     "fact": "Pi: inorganic phosphate, akela phosphate jo kisi molecule se juda nahi."
+    },
+    {
+     "id": "f60",
+     "item": "p007-i31",
+     "kind": "word",
+     "term": "Mitochondrial Matrix",
+     "fact": "Mitochondrial matrix: mitochondria ki andar wali membrane ke andar bhara gaadha dravya; yahin yeh chakkar chalta hai."
+    },
+    {
+     "id": "f61",
+     "item": "p007-i31",
+     "kind": "word",
+     "term": "ADP",
+     "fact": "ADP: adenosine diphosphate, do phosphate wala; ek phosphate aur judkar ATP."
+    },
+    {
+     "id": "f62",
+     "item": "p007-i32",
+     "kind": "book",
+     "term": "",
+     "fact": "Ab tak glucose tootkar CO₂ ban gaya; aath NADH + H⁺ aur do FADH₂ bane, aur TCA cycle mein ATP sirf do."
+    },
+    {
+     "id": "f63",
+     "item": "p007-i32",
+     "kind": "base",
+     "term": "",
+     "fact": "Ek glucose = do pyruvic acid = do acetyl CoA = chakkar ke do ghumaav; chhe CO₂ (2 link reaction + 4 chakkar)."
+    },
+    {
+     "id": "f64",
+     "item": "p007-i32",
+     "kind": "base",
+     "term": "per pyruvate yield",
+     "fact": "Per pyruvate yield: ek pyruvic acid se kya-kya banta hai (3 CO₂, 4 NADH, 1 FADH₂, 1 ATP); ek glucose par iska do guna."
+    },
+    {
+     "id": "f65",
+     "item": "p007-i32",
+     "kind": "extra",
+     "term": "",
+     "fact": "Aath NADH mitochondria ke andar wale hain (2 link reaction + 6 chakkar); glycolysis ke 2 NADH alag, milakar kul das."
+    },
+    {
+     "id": "f66",
+     "item": "p007-i33",
+     "kind": "book",
+     "term": "",
+     "fact": "Sawaal: ab tak na O₂ aayi, na bahut saare ATP bane; NADH + H⁺ aur FADH₂ ka kya kaam? Aage: respiration mein O₂ ka kaam aur ATP kaise banta hai."
+    },
+    {
+     "id": "f67",
+     "item": "p007-i5",
+     "kind": "book",
+     "term": "",
+     "fact": "Figure 12.3: citric acid cycle; upar pyruvate se acetyl coenzyme A, phir chakkar, har molecule ke carbon ki ginti, aur jahan CO₂, NADH + H⁺, FADH₂ aur GTP bante hain."
+    },
+    {
+     "id": "f68",
+     "item": "p007-i5",
+     "kind": "book",
+     "term": "Citric acid cycle",
+     "fact": "Is figure ka naam: The Citric acid cycle."
+    },
+    {
+     "id": "f69",
+     "item": "p007-i5",
+     "kind": "word",
+     "term": "C",
+     "fact": "C (jaise 3C, 6C): carbon atomon ki ginti; 3C = teen carbon."
+    },
+    {
+     "id": "f70",
+     "item": "p007-i5",
+     "kind": "label",
+     "term": "Pyruvate",
+     "fact": "Sabse upar pyruvate, 3C, yaani teen carbon; pyruvate aur pyruvic acid ek hi."
+    },
+    {
+     "id": "f71",
+     "item": "p007-i5",
+     "kind": "label",
+     "term": "CoA",
+     "fact": "Pyruvate se acetyl ke raaste par CoA judta hai."
+    },
+    {
+     "id": "f72",
+     "item": "p007-i5",
+     "kind": "label",
+     "term": "NAD⁺",
+     "fact": "NAD⁺ andar aata hai: link reaction mein ek baar, chakkar mein teen baar."
+    },
+    {
+     "id": "f73",
+     "item": "p007-i5",
+     "kind": "label",
+     "term": "NADH",
+     "fact": "NADH + H⁺ bahar: link reaction mein ek, chakkar mein teen."
+    },
+    {
+     "id": "f74",
+     "item": "p007-i5",
+     "kind": "label",
+     "term": "CO₂",
+     "fact": "CO₂ teen jagah: link reaction mein, citric acid se α-ketoglutaric acid ke beech, aur α-ketoglutaric acid se succinic acid ke beech."
+    },
+    {
+     "id": "f75",
+     "item": "p007-i5",
+     "kind": "label",
+     "term": "Acetyl coenzyme A",
+     "fact": "Acetyl coenzyme A, 2C: chakkar mein aane wala do carbon ka acetyl, CoA ke saath."
+    },
+    {
+     "id": "f76",
+     "item": "p007-i5",
+     "kind": "label",
+     "term": "Oxaloacetic acid",
+     "fact": "Oxaloacetic acid, 4C: chakkar ka pehla sadasya, har chakkar ke aakhir mein wapas."
+    },
+    {
+     "id": "f77",
+     "item": "p007-i5",
+     "kind": "label",
+     "term": "Citric acid",
+     "fact": "Citric acid, 6C: acetyl aur OAA ke milne se bana."
+    },
+    {
+     "id": "f78",
+     "item": "p007-i5",
+     "kind": "label",
+     "term": "α-ketoglutaric acid",
+     "fact": "α-ketoglutaric acid, 5C: pehli CO₂ ke baad."
+    },
+    {
+     "id": "f79",
+     "item": "p007-i5",
+     "kind": "label",
+     "term": "GDP",
+     "fact": "α-ketoglutaric acid se succinic acid ke raaste GDP andar."
+    },
+    {
+     "id": "f80",
+     "item": "p007-i5",
+     "kind": "label",
+     "term": "GTP",
+     "fact": "Usi raaste GTP banta hai."
+    },
+    {
+     "id": "f81",
+     "item": "p007-i5",
+     "kind": "label",
+     "term": "Succinic acid",
+     "fact": "Succinic acid, 4C: doosri CO₂ ke baad."
+    },
+    {
+     "id": "f82",
+     "item": "p007-i5",
+     "kind": "label",
+     "term": "FAD",
+     "fact": "Succinic acid se malic acid ke raaste FAD andar."
+    },
+    {
+     "id": "f83",
+     "item": "p007-i5",
+     "kind": "label",
+     "term": "FADH₂",
+     "fact": "Usi raaste FADH₂ bahar."
+    },
+    {
+     "id": "f84",
+     "item": "p007-i5",
+     "kind": "label",
+     "term": "Malic acid",
+     "fact": "Malic acid, 4C; malic acid se OAA ke raaste NAD⁺ se NADH + H⁺."
+    },
+    {
+     "id": "f85",
+     "item": "p007-i5",
+     "kind": "label",
+     "term": "Citric acid cycle",
+     "fact": "Chakkar ke beech mein uska naam: citric acid cycle."
+    }
+   ],
+   "points": [
+    {
+     "id": "12.4.1-k1",
+     "kind": "overview",
+     "teaches": [],
+     "recalls": [],
+     "says": [
+      "Pichhli baar humne dekha ki glycolysis se bana pyruvic acid mitochondria ke matrix mein pahunchta hai.",
+      "Wahan uska ek carbon CO₂ bankar nikal gaya, aur ek NADH bana.",
+      "Bacha do carbon ka acetyl group, jo coenzyme A, yaani CoA, se judkar acetyl CoA ban gaya.",
+      "Yaad rakhein: glucose ke chhe carbon mein se do CO₂ ban chuke hain. Baaki chaar ab do acetyl group mein baithe hain.",
+      "Aage hum dekhenge ki in acetyl group ke saath ek ajeeb sa kaam hota hai.",
+      "Ab socho: humein acetyl ke do carbon bhi todkar CO₂ banane hain, aur uske saare hydrogen nikaalne hain.",
+      "Par jis chakkar mein acetyl jaata hai, uska pehla kaam todna nahi, jodna hai.",
+      "Do carbon ka acetyl ek chaar carbon wale molecule se judta hai, aur chhe carbon ka molecule banta hai.",
+      "Acetyl ke do carbon todne the; toh chakkar pehle unhe jodkar chhe carbon ka molecule kyun banata hai?",
+      "Chakkar pehle jodta isliye hai, kyunki woh chaar carbon wala molecule ek pakadne wala hai.",
+      "Dekho, woh acetyl ko pakadkar ek gol chakkar mein ghumata hai.",
+      "Ghoomte-ghoomte do carbon CO₂ bankar nikal jaate hain, aur hydrogen ek-ek karke nikaale jaate hain.",
+      "Aur aakhir mein wahi chaar carbon wala molecule wapas ban jaata hai, agle acetyl ko pakadne ke liye.",
+      "Yaad karo, Calvin cycle bhi aisa hi gol raasta tha.",
+      "Jo raasta ghoom kar apni shuruaat par laut aaye, use cyclic pathway kehte hain.",
+      "Yeh chakkar mitochondria ke matrix mein chalta hai, aur ise Krebs' cycle kehte hain.",
+      "Naam vaigyanik Hans Krebs par hai, jinhone ise sabse pehle samjhaya; 1937 mein unhone yeh chakkar khoja.",
+      "Is khoj ke liye 1953 mein unhe Nobel puraskaar mila.",
+      "Iska ek aur naam hai tricarboxylic acid cycle, yaani TCA cycle; yeh naam kahan se aaya, yeh hum thodi der mein samjhenge.",
+      "Pehle poori jhalak le lo: ek chakkar mein teen bade kaam hote hain.",
+      "Pehla, acetyl ko jodna. Doosra, do baar ek-ek carbon kaatna. Teesra, pakadne wale molecule ko wapas banana.",
+      "Aur in kaamon ke beech chaar jagah hydrogen nikaale jaate hain, aur ek jagah seedha ek ATP banta hai.",
+      "Chalo, yeh sab ek-ek karke dekhte hain."
+     ],
+     "roles": [
+      "known",
+      "known",
+      "known",
+      "known",
+      "link",
+      "plain",
+      "plain",
+      "plain",
+      "ask",
+      "answer",
+      "plain",
+      "plain",
+      "plain",
+      "known",
+      "term",
+      "term",
+      "fact",
+      "fact",
+      "link",
+      "plain",
+      "fact",
+      "fact",
+      "link"
+     ],
+     "uses": [
+      "f1",
+      "f2",
+      "f3",
+      "f4",
+      "f5",
+      "f6",
+      "f7"
+     ],
+     "terms": [
+      {
+       "term": "cyclic pathway",
+       "meaning": "Aisa raasta jo ghoom kar apni shuruaat par laut aata hai."
+      },
+      {
+       "term": "Krebs' cycle",
+       "meaning": "Mitochondria ke matrix mein chalne wala gol chakkar jisme acetyl ke carbon CO₂ bante hain; Hans Krebs ke naam par."
+      }
+     ],
+     "screen": "Pichhla milan: cytoplasm se ek pyruvic acid (teen carbon gole) mitochondrion ke andar matrix mein jaata hai; ek gola CO₂ bankar udta hai, ek NADH banta hai, aur do gole wala acetyl, CoA ke tag ke saath, 'acetyl CoA' bankar bachta hai. Neeche 'Yaad rakhein: glucose ke 6 mein se 2 carbon CO₂ ban chuke, 4 do acetyl mein'. Phir do gole ka acetyl ek chaar gole wale molecule se judkar chhe gole ka banta hai, aur sawaal ka dabba 'Todna tha, toh pehle jodna kyun?'. Matrix mein ek gol chakkar ka teer: chaar gole wala molecule acetyl ko pakadkar ghumata, raaste mein do gole CO₂ bankar udte, aur chaar gole wala molecule wapas shuruaat par; kone mein chhota sa Calvin cycle ka gol teer aur 'cyclic pathway'. Hans Krebs ki tasveer, naam aur '1937 khoj, 1953 Nobel'; chakkar par naam 'Krebs' cycle = TCA cycle'. Aakhir mein chakkar ke teen hisse baari-baari roshan (jodna, do baar carbon kaatna, wapas banana), chaar chhote nishaan jahan hydrogen nikalta hai aur ek jahan ATP.",
+     "outside_book": "Hans Krebs ki khoj 1937 aur Nobel 1953; Calvin cycle se cyclic pathway ki yaad; ek chakkar ke teen kaam aur chaar hydrogen wali jagah ki jhalak.",
+     "prepares": [],
+     "answer": "",
+     "watch_out": ""
+    },
+    {
+     "id": "12.4.1-k2",
+     "kind": "analogy",
+     "teaches": [],
+     "recalls": [],
+     "says": [
+      "Ise ek shared tempo se samjho, jo shehar ke gol chakkar par baar-baar ghoomta hai.",
+      "Socho, is tempo mein chaar sawaari hamesha baithi rehti hain. Yeh tempo hai woh chaar carbon wala pakadne wala molecule.",
+      "Stand par do nayi sawaari chadhti hain; yeh hain acetyl ke do carbon. Ab tempo mein chhe log hain.",
+      "Raaste mein do alag stop par ek-ek sawaari utar jaati hai. Yeh do utarne wale hain do CO₂.",
+      "Har bade mod par conductor kiraaya leta hai, aur use ek khaali batue mein bhar deta hai.",
+      "Yeh kiraaya hai molecule se nikle hydrogen, aur khaali batue hain hydrogen uthane wale carrier.",
+      "Ek stop par conductor ko ek sikka seedha haath mein milta hai; yeh hai wahin bana ek ATP.",
+      "Chakkar poora karke tempo phir stand par aata hai, wahi chaar sawaari ke saath.",
+      "Dekho, isliye pehle jodna ghaate ka sauda nahi: tempo sawaariyon ko ghumata hai, aur khud bacha rehta hai.",
+      "Bas ek baat yaad rakho: bhare batue abhi kharch nahi hue, woh conductor ke paas jama hain."
+     ],
+     "roles": [
+      "picture",
+      "picture",
+      "picture",
+      "picture",
+      "picture",
+      "picture",
+      "picture",
+      "picture",
+      "why",
+      "plain"
+     ],
+     "uses": [
+      "f47"
+     ],
+     "terms": [],
+     "screen": "Ek Indian shehar ka gol chakkar aur uspar chalta ek shared tempo: andar chaar sawaari baithi; stand par do nayi sawaari chadhti, gintee '4 + 2 = 6'. Raaste ke do stop par ek-ek sawaari utarti; har bade mod par conductor kiraaya lekar ek khaali batue mein daalta aur batua phool jaata; ek stop par uske haath mein ek chamakta sikka. Tempo chaar sawaari ke saath stand par lautta. Kone mein jod: tempo = chaar carbon ka molecule, chadhi sawaari = acetyl ke 2 carbon, utri sawaari = CO₂, kiraaya = hydrogen, batue = carrier, sikka = ATP.",
+     "outside_book": "Tempo ki misaal (teacher ki apni).",
+     "prepares": [],
+     "answer": "Tempo = OAA, chaar carbon ka pakadne wala molecule; chaar baithi sawaari = OAA ke chaar carbon; stand par chadhi do sawaari = acetyl ke do carbon (chhe = citric acid); do stop par utri sawaari = do CO₂; kiraaya = molecule se nikle hydrogen, electron ke saath; khaali batue = NAD⁺ aur FAD; bhare batue = NADH + H⁺ aur FADH₂; haath ka sikka = ek ATP (GTP ke raaste); stand par wapas chaar = OAA ka phir banna.",
+     "watch_out": "Tempo ka dhaancha nahi badalta, par OAA chakkar mein kai molecules ban kar (citric acid, isocitrate, α-ketoglutaric acid, succinyl-CoA ...) phir OAA banta hai; kiraaya paisa nahi, hydrogen aur unke electron hain, aur woh chaar alag kadamon par nikalta hai, sirf utarne ke stop par nahi; utarne wali do sawaari abhi chadhi do nahi hoti (asal mein ek chakkar ki CO₂ OAA ke purane carbon se banti hai)."
+    },
+    {
+     "id": "12.4.1-k3",
+     "kind": "figure",
+     "teaches": [
+      "p007-i5"
+     ],
+     "recalls": [],
+     "says": [
+      "Chalo, is figure mein ek-ek hissa par chalte hue poora chakkar ek baar dekh lete hain.",
+      "Is figure ka naam hai citric acid cycle; yeh naam kyun, yeh bhi aap thodi der mein samjhoge.",
+      "Sabse upar pyruvate hai, aur saath mein 3C. Yahan C yaani carbon, toh 3C yaani teen carbon.",
+      "Pyruvate aur pyruvic acid ek hi cheez ke do naam hain.",
+      "Dekho, pyruvate se neeche aate raaste par CoA judta hai, aur ek CO₂ nikalti hai. Wahin NAD⁺ se NADH + H⁺ banta hai.",
+      "Is raaste ke neeche acetyl coenzyme A hai, 2C: wahi do carbon ka acetyl, CoA ke saath.",
+      "Ab neeche bada gol chakkar hai, aur uske beech mein uska naam: citric acid cycle.",
+      "Chakkar ki shuruaat mein oxaloacetic acid hai, 4C; acetyl isi se judta hai.",
+      "Dono milkar citric acid bante hain, 6C: do aur chaar, chhe.",
+      "Aage chalo: citric acid se α-ketoglutaric acid tak ek CO₂ nikalti hai, aur NAD⁺ se NADH + H⁺ banta hai. α-ketoglutaric acid 5C hai.",
+      "Phir α-ketoglutaric acid se succinic acid tak doosri CO₂ nikalti hai, aur ek aur NADH + H⁺ banta hai.",
+      "Isi raaste par GDP se GTP bhi banta hai. Succinic acid 4C hai.",
+      "Uske aage, malic acid tak, FAD se FADH₂ banta hai; malic acid bhi 4C hai.",
+      "Aur malic acid se oxaloacetic acid tak teesra NADH + H⁺ banta hai.",
+      "Dekho, chakkar wahin band hota hai jahan se shuru hua tha.",
+      "Ab carbon gino: chhe se paanch, paanch se chaar, aur phir chaar hi. Do carbon gaye, kyunki do CO₂ nikli.",
+      "Bilkul tempo jaisa: do chadhe, do alag stop par utre, aur tempo chaar ke saath phir stand par."
+     ],
+     "roles": [
+      "link",
+      "fact",
+      "fact",
+      "fact",
+      "fact",
+      "fact",
+      "fact",
+      "fact",
+      "fact",
+      "fact",
+      "fact",
+      "fact",
+      "fact",
+      "fact",
+      "fact",
+      "why",
+      "picture"
+     ],
+     "uses": [
+      "f67",
+      "f68",
+      "f69",
+      "f70",
+      "f71",
+      "f72",
+      "f73",
+      "f74",
+      "f75",
+      "f76",
+      "f77",
+      "f78",
+      "f79",
+      "f80",
+      "f81",
+      "f82",
+      "f83",
+      "f84",
+      "f85"
+     ],
+     "terms": [],
+     "screen": "BIE ka apna chitra, kadam-dar-kadam banta hua: sabse upar 'Pyruvate (3C)' teen gole; neeche ke teer par CoA judta, ek CO₂ udti, NAD⁺ se NADH + H⁺ nikalta; teer ke neeche 'Acetyl coenzyme A (2C)'. Phir bada gol chakkar, beech mein 'Citric acid cycle'. Chakkar par baari-baari roshan: 'Oxaloacetic acid (4C)' → 'Citric acid (6C)' → ek CO₂ aur NAD⁺ → NADH + H⁺ → 'α-ketoglutaric acid (5C)' → doosri CO₂, NAD⁺ → NADH + H⁺, GDP → GTP → 'Succinic acid (4C)' → FAD → FADH₂ → 'Malic acid (4C)' → NAD⁺ → NADH + H⁺ → wapas 'Oxaloacetic acid (4C)'. Har naam ke saath uske carbon gole: 6, 5, 4, 4, 4. Kone mein chhota tempo: do chadhe, do utre, chaar wapas.",
+     "outside_book": "",
+     "prepares": [],
+     "answer": "",
+     "watch_out": ""
+    },
+    {
+     "id": "12.4.1-k4",
+     "kind": "explain",
+     "teaches": [
+      "p006-i13"
+     ],
+     "recalls": [],
+     "says": [
+      "Ab pehle kaam ko paas se dekhte hain: acetyl ka us chaar carbon wale molecule se milna.",
+      "Is molecule ka naam aapne pehle suna hai. C₄ paudhon mein CO₂ pakadne ke baad pehla product yahi tha: oxaloacetic acid, chhote mein OAA.",
+      "Yahan OAA ka kaam pakadna hai. Acetyl CoA apna acetyl group OAA ko de deta hai, aur CoA alag ho jaata hai.",
+      "Is milan mein paani ka ek molecule bhi lagta hai; wahi CoA ko acetyl se chhudata hai.",
+      "Do molecules ka judkar ek bada molecule banna, isi ko yahan condensation kehte hain.",
+      "Biomolecules mein aapne dekha tha ki molecule judte waqt aksar paani nikalta hai. Yahan ulta hai: paani lagta hai, kyunki woh CoA ko chhudane mein kharch hota hai.",
+      "Is milan se chhe carbon ka citric acid banta hai: do carbon acetyl ke, chaar OAA ke.",
+      "Citric acid aapne chakha bhi hai: nimbu aur santre ki khataas isi se aati hai. Citrus phalon ke naam par hi iska naam pada.",
+      "Cell ke andar yeh citrate ke roop mein rehta hai. Citric acid aur citrate ek hi cheez ke do naam hain, jaise pyruvic acid aur pyruvate.",
+      "Yeh milan apne-aap bahut dheere hota, isliye ek enzyme ise tez karta hai.",
+      "Is enzyme ka naam hai citrate synthase. Synthase yaani banane wala enzyme, toh citrate synthase yaani citrate banane wala.",
+      "Hum kehte hain ki reaction citrate synthase se catalysed hota hai, yaani enzyme ne use tez karaya aur khud nahi badla.",
+      "Saath mein CoA ka ek molecule chhoot jaata hai.",
+      "Yeh chhoota hua CoA bekaar nahi jaata: woh wapas jaakar agle pyruvic acid se naya acetyl utha laata hai.",
+      "Ab aap sochoge, is chakkar ko tricarboxylic acid cycle kyun kehte hain?",
+      "Is chakkar ko tricarboxylic acid cycle isliye kehte hain, kyunki citric acid mein teen COOH group hote hain.",
+      "Tri yaani teen, aur carboxylic acid yaani COOH group wala acid. Teen COOH wala acid, toh tricarboxylic acid.",
+      "Aur chakkar mein pehla bana molecule citric acid hai, isliye ise citric acid cycle bhi kehte hain.",
+      "Toh yaad rakho, teen naam aur ek hi chakkar: Krebs' cycle, TCA cycle aur citric acid cycle.",
+      "Tempo ki zubaan mein: stand par do nayi sawaari chadhi, aur ab tempo mein chhe log hain.",
+      "Exam ke liye yaad rakho: pehla pakadne wala OAA, pehla product citric acid, aur enzyme citrate synthase."
+     ],
+     "roles": [
+      "known",
+      "known",
+      "plain",
+      "plain",
+      "term",
+      "plain",
+      "fact",
+      "picture",
+      "term",
+      "plain",
+      "term",
+      "fact",
+      "fact",
+      "why",
+      "ask",
+      "answer",
+      "term",
+      "term",
+      "fact",
+      "picture",
+      "fact"
+     ],
+     "uses": [
+      "f8",
+      "f9",
+      "f10",
+      "f11",
+      "f12",
+      "f13",
+      "f14",
+      "f15"
+     ],
+     "terms": [
+      {
+       "term": "oxaloacetic acid (OAA)",
+       "meaning": "Chaar carbon ka acid jo acetyl ko pakadta hai; C₄ paudhon ka pehla product bhi."
+      },
+      {
+       "term": "OAA",
+       "meaning": "Oxaloacetic acid ka chhota naam."
+      },
+      {
+       "term": "condensation",
+       "meaning": "Do molecules ka judkar ek bada molecule banna; yahan paani lagta hai."
+      },
+      {
+       "term": "citric acid",
+       "meaning": "Chhe carbon ka acid, chakkar ka pehla product; cell mein citrate ke roop mein."
+      },
+      {
+       "term": "citrate synthase",
+       "meaning": "Citrate banane wala enzyme, jo acetyl aur OAA ka milan tez karata hai."
+      },
+      {
+       "term": "tricarboxylic acid cycle",
+       "meaning": "Teen COOH group wale citric acid se shuru hone wala chakkar; TCA cycle."
+      },
+      {
+       "term": "citric acid cycle",
+       "meaning": "Wahi chakkar, pehle product citric acid ke naam par."
+      }
+     ],
+     "screen": "Matrix mein paas se: acetyl CoA (do gole aur CoA ka tag) aur OAA (chaar gole) ek-doosre ki taraf; ek H₂O molecule bhi aata; beech mein citrate synthase ka bada protein. Milte hi chhe gole ka citric acid banta, aur CoA ka tag alag hokar upar link reaction ki taraf laut jaata. Ek kone mein C₄ patti aur 'OAA (4C)', doosre mein nimbu aur santre ki phaanken aur 'citric acid'. Phir citric acid mein teen COOH group baari-baari chamakte: 'tri + carboxylic'. Teen naamon ka card: Krebs' cycle = TCA cycle = citric acid cycle. Kone mein tempo mein do nayi sawaari chadhti, '4 + 2 = 6'.",
+     "outside_book": "C₄ paudhon ka OAA (Chapter 11); biomolecules mein judte waqt paani nikalna, yahan paani ka CoA chhudana; citrus phalon ki khataas; CoA ka wapas link reaction mein jaana; teen COOH se TCA naam.",
+     "prepares": [],
+     "answer": "",
+     "watch_out": ""
+    },
+    {
+     "id": "12.4.1-k5",
+     "kind": "explain",
+     "teaches": [
+      "p006-i14",
+      "p007-i1"
+     ],
+     "recalls": [],
+     "says": [
+      "Citric acid ke chhe carbon mein se do ko ab bahar jaana hai. Par woh carbon nikalte kaise hain?",
+      "Carbon nikalte hain do kadamon mein; par usse pehle citric acid apne andar ek chhota sa badlaav karta hai.",
+      "Uske atom wahi rehte hain, ginti bhi wahi; bas unki jagah badal jaati hai, jaise wahi blocks naye dhang se jod do.",
+      "Atom wahi rakhkar sirf banawat badalna, isi ko isomerisation kehte hain; iso yaani barabar. Is tarah citrate isomerised hokar isocitrate ban jaata hai.",
+      "Par citrate yeh badlaav karta kyun hai?",
+      "Citrate yeh badlaav isliye karta hai, kyunki uska OH group aisi jagah baitha hai jahan se hydrogen ki jodi nikaali nahi ja sakti.",
+      "Isocitrate mein woh OH aisi jagah aa jaata hai, jahan se agle kadam mein hydrogen ki jodi nikal sake.",
+      "Dekho, is badlaav mein koi carbon nahi nikalta; isocitrate bhi chhe carbon ka hi hai.",
+      "Ab yaad karo, carboxyl group yaani COOH: isme ek carbon, do oxygen aur ek hydrogen hote hain.",
+      "Jab kisi molecule se yeh COOH kat kar CO₂ ke roop mein nikalta hai, toh molecule ka ek carbon kam ho jaata hai.",
+      "Isi ko decarboxylation kehte hain: de yaani hataana, carboxyl yaani COOH. Pyruvic acid se acetyl bante waqt bhi yahi hua tha.",
+      "Aksar hum sochte hain ki yeh CO₂ saans wali O₂ ke saath carbon ke jalne se banti hai; par aisa nahi hai. Is chakkar mein ek bhi O₂ nahi lagti; CO₂ molecule ke apne COOH se kat kar nikalti hai.",
+      "Phir bhi yeh chakkar aerobic respiration ka hi hissa hai; O₂ ke bina yeh kyun ruk jaata hai, yeh aage hum dekhenge.",
+      "Aisi do decarboxylation ek ke baad ek hoti hain, yaani successive. Pehli mein isocitrate ka ek carbon nikalta hai, aur bachta hai paanch carbon ka α-ketoglutaric acid.",
+      "Naam ko todo: glutaric acid paanch carbon ka acid hai, aur keto ek C=O wala group hai. α batata hai ki yeh group COOH ke theek bagal wale carbon par hai.",
+      "Doosri decarboxylation mein α-ketoglutaric acid ka bhi ek carbon CO₂ bankar nikalta hai. Bacha chaar carbon ka hissa ek naye CoA se judkar succinyl-CoA ban jaata hai.",
+      "Tempo mein do alag stop par ek-ek sawaari utri: chhe se paanch, aur paanch se chaar.",
+      "Ab socho, kya utarne wale wahi do hain jo abhi chadhe the?",
+      "Nahi, utarne wale do carbon abhi chadhe acetyl ke nahi, OAA ke purane carbon hote hain. Acetyl ke carbon agle chakkaron mein nikalte hain.",
+      "Ab bache chaar carbon ko wapas OAA banna hai: succinyl-CoA oxidised hokar, padaav-dar-padaav, OAA ban jaata hai.",
+      "Oxidised yaani molecule se hydrogen, unke electron ke saath, hata diye gaye; yahan oxygen ka judna nahi.",
+      "Raaste ke padaav hain: succinic acid, phir fumaric acid, phir malic acid, aur aakhir mein OAA. Yeh sab chaar carbon ke hain.",
+      "Is tarah OAA wapas ban jaata hai, aur chakkar agle acetyl ke liye phir taiyaar hai.",
+      "Bilkul tempo ki tarah, jo chaar sawaari ke saath phir stand par laut aata hai."
+     ],
+     "roles": [
+      "ask",
+      "answer",
+      "plain",
+      "term",
+      "ask",
+      "why",
+      "why",
+      "fact",
+      "known",
+      "plain",
+      "term",
+      "galat",
+      "plain",
+      "fact",
+      "term",
+      "fact",
+      "picture",
+      "ask",
+      "answer",
+      "fact",
+      "term",
+      "fact",
+      "why",
+      "picture"
+     ],
+     "uses": [
+      "f16",
+      "f17",
+      "f18",
+      "f19",
+      "f20",
+      "f21",
+      "f22",
+      "f23",
+      "f24",
+      "f25",
+      "f26",
+      "f27",
+      "f28",
+      "f29",
+      "f30"
+     ],
+     "terms": [
+      {
+       "term": "isomerised",
+       "meaning": "Atom aur ginti wahi rakhkar sirf banawat badalna; iso = barabar."
+      },
+      {
+       "term": "isocitrate",
+       "meaning": "Citrate ki banawat badalkar bana chhe carbon ka molecule."
+      },
+      {
+       "term": "decarboxylation",
+       "meaning": "Molecule se COOH ka CO₂ bankar nikalna; de = hataana."
+      },
+      {
+       "term": "α-ketoglutaric acid",
+       "meaning": "Pehli decarboxylation ke baad bana paanch carbon ka acid."
+      },
+      {
+       "term": "succinyl-CoA",
+       "meaning": "Doosri decarboxylation ke baad bacha chaar carbon ka hissa, naye CoA ke saath."
+      },
+      {
+       "term": "oxidised",
+       "meaning": "Molecule se hydrogen, electron ke saath, hataaya gaya; oxygen judna nahi."
+      }
+     ],
+     "screen": "Chhe gole ka citric acid: gole wahi rehte, ek OH ka nishaan ek jagah se khisak kar doosri jagah, naam badalta 'citrate → isocitrate (6C)', neeche 'iso = barabar'. Phir ek COOH group chamakta aur CO₂ bankar alag udta: 'de + carboxyl'; ek kone mein saans wali O₂ par kaata hua nishaan, 'yahan O₂ nahi'. Paanch gole bachte: 'α-ketoglutaric acid (5C)', naam ke hisse alag chamakte (α, keto C=O, glutaric 5C). Phir doosra COOH CO₂ bankar udta, chaar gole bachte aur ek naya CoA tag judta: 'succinyl-CoA (4C)'. Udte do gole ek alag rang se dikhte ki woh OAA ke purane hisse se the. Phir chaar gole ka molecule padaav-dar-padaav: succinic acid → fumaric acid → malic acid → oxaloacetic acid, har padaav par '4C'. Kone mein tempo: do stop par ek-ek sawaari utarti, aur tempo chaar ke saath stand par.",
+     "outside_book": "Citrate ka OH aisi jagah jahan se hydrogen nahi nikalta, isocitrate mein nikal sakta; chakkar ki CO₂ ke liye O₂ nahi lagti; ek chakkar ki do CO₂ OAA ke purane carbon se (isotope prayogon se pata chala); fumaric acid ka padaav.",
+     "prepares": [],
+     "answer": "",
+     "watch_out": ""
+    },
+    {
+     "id": "12.4.1-k6",
+     "kind": "explain",
+     "teaches": [
+      "p007-i2"
+     ],
+     "recalls": [],
+     "says": [
+      "Ab ek baat batao: is chakkar mein ATP kahin seedha banta hai ya nahi?",
+      "Haan, is chakkar mein ATP ek jagah seedha banta hai: succinyl-CoA se succinic acid bante waqt.",
+      "Succinyl-CoA mein CoA ek khaas jod se juda hai. Jab CoA hat-ta hai, toh us reaction mein itni energy nikalti hai ki ek phosphate joda ja sake.",
+      "Is kadam mein GDP par ek phosphate judkar GTP ban jaata hai.",
+      "GTP aur GDP, ATP aur ADP ke bhai hain: inme adenine ki jagah guanine hota hai. GTP mein teen phosphate hote hain, GDP mein do.",
+      "Glycolysis mein aapne dekha tha ki kuch kadamon mein ATP seedha reaction ke saath ban jaata hai.",
+      "Jab ATP ya GTP aise seedha kisi substrate ki reaction se bane, toh ise substrate level phosphorylation kehte hain.",
+      "Substrate yaani woh molecule jis par enzyme kaam kar raha hai; yahan woh succinyl-CoA hai.",
+      "Seedha isliye, kyunki yahan na koi membrane chahiye, na oxygen; reaction ke saath hi phosphate jud jaata hai.",
+      "Phir ek coupled reaction mein GTP apna phosphate ADP ko de deta hai. GTP se GDP banta hai, aur usi waqt ADP se ATP.",
+      "Coupled yaani do reactions aapas mein judi hui: ek ne phosphate diya, doosri ne usi pal le liya.",
+      "Socho, jaise ek haath se sikka doosre haath mein jaaye: sikka ek hi hai, bas haath badla.",
+      "Aksar bachche yahan do ATP gin lete hain, ek GTP aur ek ATP; par aisa nahi hai. GTP ka phosphate hi ATP mein gaya, isliye ek chakkar mein faayda sirf ek ATP ka hai.",
+      "Paudhon mein yeh enzyme aksar GTP ke bajaay seedhe ATP hi bana deta hai. GTP wala raasta jaanwaron ke kai cells mein milta hai.",
+      "Exam ke liye yaad rakho: succinyl-CoA se succinic acid, ek GTP, aur usse ek ATP.",
+      "Tempo ki zubaan mein, yahi woh stop hai jahan conductor ko sikka seedha haath mein mila."
+     ],
+     "roles": [
+      "ask",
+      "answer",
+      "known",
+      "plain",
+      "term",
+      "known",
+      "term",
+      "term",
+      "why",
+      "fact",
+      "term",
+      "picture",
+      "galat",
+      "plain",
+      "fact",
+      "picture"
+     ],
+     "uses": [
+      "f31",
+      "f32",
+      "f33",
+      "f34",
+      "f35",
+      "f36",
+      "f37",
+      "f38"
+     ],
+     "terms": [
+      {
+       "term": "GTP",
+       "meaning": "Guanosine triphosphate: ATP jaisa teen phosphate wala molecule, adenine ki jagah guanine."
+      },
+      {
+       "term": "GDP",
+       "meaning": "Guanosine diphosphate: do phosphate wala; ek phosphate judkar GTP."
+      },
+      {
+       "term": "substrate level phosphorylation",
+       "meaning": "Kisi substrate ki reaction ke saath seedha ATP ya GTP banna, bina membrane ke."
+      },
+      {
+       "term": "coupled reaction",
+       "meaning": "Do judi hui reactions: ek phosphate deti hai, doosri usi pal leti hai."
+      }
+     ],
+     "screen": "Chaar gole wala succinyl-CoA, CoA ke tag ke saath; tag hat-te hi ek chamak, aur paas ka GDP (do phosphate) ek phosphate lekar GTP (teen phosphate) banta; naam 'succinyl-CoA → succinic acid'. Card: 'substrate level phosphorylation = reaction ke saath seedha', saath mein glycolysis ka chhota yaad-chitra. Phir GTP ka ek phosphate ek haath se doosre haath jaisa ADP par jaata: GTP → GDP, ADP → ATP, 'coupled'. '2 ATP?' par kaata hua nishaan, '1 ATP'. Kone mein ek patti ka chinh: 'paudhon mein aksar seedha ATP'. Kone mein tempo: conductor ke haath mein ek sikka.",
+     "outside_book": "Paudhon mein yeh enzyme aksar seedhe ATP banata hai, GTP wala raasta jaanwaron ke kai cells mein; GTP aur ATP milkar ek hi faayda.",
+     "prepares": [],
+     "answer": "",
+     "watch_out": ""
+    },
+    {
+     "id": "12.4.1-k7",
+     "kind": "explain",
+     "teaches": [
+      "p007-i3"
+     ],
+     "recalls": [],
+     "says": [
+      "Ab kiraaye ki baat karte hain, yaani hydrogen ki.",
+      "Glycolysis mein humne NAD⁺ ko pehchaana tha: yeh ek khaali carrier hai, jo hydrogen ke electron utha leta hai.",
+      "Samjho, jab kisi molecule ka oxidation hota hai, toh usse do hydrogen hatte hain, yaani do electron aur do proton.",
+      "NAD⁺ dono electron aur ek proton le leta hai, aur doosra proton ghol mein chhoot jaata hai.",
+      "Isliye ise NADH + H⁺ kehte hain; saath wala H⁺ wahi chhoota hua proton hai.",
+      "NAD⁺ ka electron lena reduction kehlata hai. Yahan reduction ka matlab kam hona nahi, electron milna hai.",
+      "Krebs cycle mein teen jagah NAD⁺ reduced hokar NADH + H⁺ banta hai.",
+      "Pehli do jagah wahi do decarboxylation hain, jahan CO₂ bhi nikli thi. Teesri jagah malic acid se OAA banta hai.",
+      "Aur ek jagah ek alag carrier kaam aata hai, FAD. Succinic acid se aage badhte waqt FAD do hydrogen leta hai, aur FADH₂ ban jaata hai.",
+      "Dekho, NAD⁺ par plus ka nishaan hai. FAD ko bhi aksar FAD⁺ likha jaata hai, aur exam mein aapko yahi roop dikhega.",
+      "Par asal mein FAD par plus ka koi charge nahi hota.",
+      "Isliye FAD dono hydrogen apne paas rakh leta hai, koi H⁺ alag nahi chhootta, aur woh FADH₂ ban jaata hai.",
+      "Ab socho, yahan FAD kyun, NAD⁺ hi kyun nahi?",
+      "Yahan FAD isliye, kyunki succinic acid se nikle hydrogen mein itni energy nahi hoti ki woh NAD⁺ ko bhar sakein.",
+      "Aur yeh FAD wala kadam matrix mein tairte enzyme se nahi hota. Uska enzyme mitochondria ki andar wali membrane mein juda hai; yeh baat aage kaam aayegi.",
+      "Tempo ki zubaan mein: chaar mod par kiraaya liya gaya. Teen baar bade batue mein, yaani NAD⁺ mein, aur ek baar chhote batue mein, yaani FAD mein.",
+      "Toh ek chakkar ki poori ginti yaad rakho: do CO₂, teen NADH + H⁺, ek FADH₂ aur ek ATP. Aur OAA wapas, jaisa tha waisa."
+     ],
+     "roles": [
+      "known",
+      "known",
+      "plain",
+      "plain",
+      "term",
+      "term",
+      "fact",
+      "fact",
+      "fact",
+      "term",
+      "fact",
+      "plain",
+      "ask",
+      "why",
+      "plain",
+      "picture",
+      "fact"
+     ],
+     "uses": [
+      "f39",
+      "f40",
+      "f41",
+      "f42",
+      "f43",
+      "f44",
+      "f45",
+      "f46",
+      "f47"
+     ],
+     "terms": [
+      {
+       "term": "NAD⁺",
+       "meaning": "Khaali carrier jo do electron aur ek proton lekar NADH banta hai."
+      },
+      {
+       "term": "NADH + H⁺",
+       "meaning": "NAD⁺ ne do electron aur ek proton liye (NADH), aur doosra proton H⁺ bankar ghol mein."
+      },
+      {
+       "term": "reduction",
+       "meaning": "Electron, hydrogen ke saath, milna; kam hona nahi."
+      },
+      {
+       "term": "FADH₂",
+       "meaning": "FAD ne do hydrogen liye; FAD par koi charge nahi."
+      }
+     ],
+     "screen": "Molecule se do hydrogen hatte: do electron aur do proton; NAD⁺ ka khaali batua dono electron aur ek proton lekar NADH banta, doosra H⁺ ghol mein tairta: 'NADH + H⁺'. Card: 'reduction = electron milna' (kam hona nahi). Chakkar par teen jagah NADH + H⁺ ke chinh: isocitrate → α-ketoglutaric acid, α-ketoglutaric acid → succinyl-CoA, malic acid → OAA. Ek jagah succinic acid → fumaric acid par FAD (paas mein chhota card: 'FAD⁺ likha milta hai = FAD, asal mein bina charge') dono hydrogen lekar FADH₂, koi H⁺ alag nahi tairta; yeh enzyme andar wali membrane mein dhansa dikhta. Neeche ginti ki parchi: 2 CO₂, 3 NADH + H⁺, 1 FADH₂, 1 ATP, OAA wapas. Kone mein tempo: teen bade batue aur ek chhota batua bhare.",
+     "outside_book": "NADH ke saath chhoota proton; FAD par charge nahi (BIE ki fact register R5: oxidised FAD bina charge, reduced FADH₂); kitaab ka roop FAD⁺ ek baar bola gaya, exam ke liye, uske saath sahi science (S-14), aur baaki har jagah FAD, plus ke bina; FAD wala enzyme andar wali membrane mein; succinic acid ke hydrogen NAD⁺ ko nahi bhar sakte.",
+     "prepares": [],
+     "answer": "",
+     "watch_out": ""
+    },
+    {
+     "id": "12.4.1-k8",
+     "kind": "checkpoint",
+     "teaches": [],
+     "recalls": [],
+     "says": [
+      "Ab ek baat par gaur karo: acetyl ke do carbon ki jagah do CO₂ nikal gayi.",
+      "CO₂ ko aur jalaaya nahi ja sakta; usme kaam ki energy bachi hi nahi.",
+      "Aur haath mein ATP aaya sirf ek.",
+      "Ek clue lo: chakkar mein chaar jagah hydrogen nikle, aur har baar koi khaali carrier bhar gaya.",
+      "Ruko, pehle khud socho: acetyl ki baaki energy aakhir gayi kahan?",
+      "Aapne socha hoga ki un bhare carriers mein, yaani teen NADH aur ek FADH₂ mein; bilkul sahi.",
+      "Acetyl ki energy uske hydrogen ke electron ke saath chalti hai. Electron jahan gaye, energy bhi wahin gayi.",
+      "Tempo ki zubaan mein: kamaai haath ke ek sikke mein kam hai, aur bhare batuon mein zyada.",
+      "Yahi is chakkar ka asli kaam hai: carbon ko CO₂ banakar bahar karna, aur energy ko carriers mein bharna.",
+      "Aur yeh kaam kadam-kadam par hota hai, ek jhatke mein nahi. Isliye energy ka bada hissa carriers mein pakda ja sakta hai.",
+      "Har kadam par thodi garmi bhi banti hai. Par ek saath jalne ki tarah saari energy garmi bankar bekaar nahi jaati."
+     ],
+     "roles": [
+      "known",
+      "known",
+      "known",
+      "known",
+      "ask",
+      "answer",
+      "why",
+      "picture",
+      "plain",
+      "why",
+      "why"
+     ],
+     "uses": [
+      "f47",
+      "f48"
+     ],
+     "terms": [],
+     "screen": "Sawaal ka dabba 'Acetyl ki energy kahan gayi?', ek '?' aur chhoti ghadi (3 second ka thehraav). Ek taraf do CO₂ udte, unpar 'energy khatam'; beech mein ek ATP ka sikka; doosri taraf teen NADH aur ek FADH₂ ke bhare batue chamakte, unke andar electron. Phir seedhiyon jaisa chitra: energy kadam-kadam par utarti aur har kadam par ek carrier bharta, saath mein ek patli si garmi ki lehar bhi uthti; saath mein ek jhatke mein jalti aag, jahan sab garmi bankar udta.",
+     "outside_book": "CO₂ mein kaam ki energy nahi bachti; energy ka kadam-kadam par pakda jaana.",
+     "prepares": [
+      "p013-i17"
+     ],
+     "answer": "Acetyl ki baaki energy uske hydrogen ke electron ke saath teen NADH + H⁺ aur ek FADH₂ mein gayi; CO₂ mein kaam ki energy nahi bachti, aur seedha sirf ek ATP bana.",
+     "watch_out": "Galat soch: energy CO₂ ke saath bahar chali gayi, ya Krebs cycle hi bahut saare ATP banata hai. Asal mein energy carriers mein hai; unse ATP aage banta hai."
+    },
+    {
+     "id": "12.4.1-k9",
+     "kind": "explain",
+     "teaches": [
+      "p007-i4"
+     ],
+     "recalls": [],
+     "says": [
+      "Ab socho, yeh chakkar kabhi ruk bhi sakta hai kya?",
+      "Haan, yeh chakkar ruk sakta hai, agar do cheezon mein se koi kam pad jaaye.",
+      "Pehli cheez hai OAA, jo chakkar ka pehla sadasya hai; wahi har naye acetyl ko pakadta hai.",
+      "Har chakkar ke aakhir mein OAA wapas banta to hai. Par cell kabhi-kabhi chakkar ke beech ke kuch molecule doosre kaamon mein le leta hai.",
+      "Tab OAA kam padne lagta hai, aur uski jagah naya bharna padta hai.",
+      "Kam hui cheez ki is bharpaai ko replenishment kehte hain. Acetyl CoA ka oxidation chalta rahe, iske liye OAA ki lagaataar replenishment chahiye.",
+      "Doosri cheez hai khaali carrier: NADH se phir NAD⁺, aur FADH₂ se phir FAD bante rahne chahiye.",
+      "Carrier ka apna bhaar utaar kar phir khaali ho jaana uski regeneration hai: re yaani phir se, generate yaani banana.",
+      "Kyunki khaali carrier na ho, toh molecule se hydrogen hataaya hi nahi ja sakta, aur chakkar wahin atak jaata hai.",
+      "Tempo mein bhi yahi hota: khaali batue khatam hon, toh kiraaya rakhne ki jagah nahi. Aur tempo hi na bache, toh nayi sawaari uthane wala koi nahi.",
+      "NADH apna bhaar kahan utaarta hai, yeh aage hum dekhenge. Abhi ke liye bas itna jaan lo ki use phir khaali hona hi padta hai.",
+      "Ab is poore hisse ki ginti ek equation mein dekhte hain, jise is phase ki summary equation kehte hain."
+     ],
+     "roles": [
+      "ask",
+      "answer",
+      "fact",
+      "plain",
+      "plain",
+      "term",
+      "fact",
+      "term",
+      "why",
+      "picture",
+      "link",
+      "link"
+     ],
+     "uses": [
+      "f49",
+      "f50",
+      "f51",
+      "f52",
+      "f53",
+      "f54"
+     ],
+     "terms": [
+      {
+       "term": "replenishment",
+       "meaning": "Kam hui cheez ki bharpaai; yahan OAA ki."
+      },
+      {
+       "term": "regeneration",
+       "meaning": "Phir se banna; yahan NADH se NAD⁺ aur FADH₂ se FAD ka phir khaali hona."
+      }
+     ],
+     "screen": "Chakkar chalta hua, OAA ka gola shuruaat par; ek-do beech ke molecule chakkar se bahar doosre kaamon ki taraf jaate, OAA kam hota, phir naya OAA judta: 'replenishment = bharpaai'. Phir NADH aur FADH₂ ke bhare batue kahin bhaar utaarkar khaali NAD⁺ aur FAD bankar laut-te: 're + generate'; khaali batue khatam hon to chakkar ka teer ruk jaata. Kone mein tempo: khaali batuon ka dabba khaali, tempo ruka.",
+     "outside_book": "Cell chakkar ke beech ke molecules doosre kaamon mein leta hai, isliye OAA ki bharpaai (aage amphibolic pathway mein).",
+     "prepares": [],
+     "answer": "",
+     "watch_out": ""
+    },
+    {
+     "id": "12.4.1-k10",
+     "kind": "example",
+     "teaches": [
+      "p007-i31",
+      "p007-i32"
+     ],
+     "recalls": [],
+     "says": [
+      "Chalo, ek pyruvic acid ke peechhe-peechhe chalte hain, link reaction se chakkar ke aakhir tak.",
+      "Pehle yaad karo, equation mein naam se pehle ka number, jaise 4NAD⁺ ka 4, coefficient kehlata hai; woh molecule ki ginti batata hai.",
+      "Is summary equation mein baayein taraf andar jaate hain: ek pyruvic acid, chaar NAD⁺, ek FAD, aur do H₂O.",
+      "Saath mein ADP aur Pi bhi. Pi yaani inorganic phosphate, akela phosphate jo kisi molecule se juda nahi.",
+      "Teer ke saath mitochondrial matrix hai; yaani yeh sab mitochondria ke andar bhare gaadhe dravya, matrix, mein hota hai.",
+      "Ab dekho, daayein taraf bahar aate hain: teen CO₂, chaar NADH, chaar H⁺, ek FADH₂ aur ek ATP.",
+      "Teen CO₂ isliye, kyunki pyruvic acid mein teen carbon the: ek link reaction mein nikla, aur do chakkar mein.",
+      "Chaar NADH isliye, kyunki ek link reaction ka hai aur teen chakkar ke. Chaar H⁺ unhi ke saath chhoote proton hain.",
+      "Do H₂O isliye, kyunki ek paani citric acid banne mein laga, aur ek fumaric acid se malic acid banne mein.",
+      "Aur ek ATP wahi hai, jo GTP ke raaste se bana tha.",
+      "Chakkar ke ek poore ghumaav ko ek turn kehte hain. Toh ek pyruvic acid ka matlab hai link reaction aur TCA ka ek turn.",
+      "Ab ek glucose par aao. Yaad karo, ek glucose se do pyruvic acid bante hain, aur har pyruvic acid se ek acetyl CoA.",
+      "Toh socho: ek glucose ke liye yeh chakkar kitni baar ghoomega?",
+      "Ek glucose ke liye yeh chakkar do baar ghoomega, har acetyl CoA ke liye ek baar.",
+      "Isliye ek pyruvic acid ki ginti, yaani per pyruvate yield, ko do se guna karo.",
+      "Ab tak glucose poora toot chuka hai: link reaction aur chakkar milakar chhe CO₂ nikli, yaani glucose ke chhe ke chhe carbon.",
+      "Saath mein bane aath NADH + H⁺ aur do FADH₂, aur TCA cycle mein ATP sirf do.",
+      "Yeh aath NADH mitochondria ke andar wale hain: do link reaction ke, chhe chakkar ke. Glycolysis ke do NADH alag hain; unhe milakar kul das.",
+      "Exam mein ek chakkar aur ek glucose ka farq pakdo: ek chakkar mein teen NADH, ek glucose par chakkar se chhe."
+     ],
+     "roles": [
+      "plain",
+      "known",
+      "fact",
+      "fact",
+      "fact",
+      "fact",
+      "why",
+      "why",
+      "why",
+      "fact",
+      "term",
+      "known",
+      "ask",
+      "answer",
+      "plain",
+      "fact",
+      "fact",
+      "plain",
+      "fact"
+     ],
+     "uses": [
+      "f55",
+      "f56",
+      "f57",
+      "f58",
+      "f59",
+      "f60",
+      "f61",
+      "f62",
+      "f63",
+      "f64",
+      "f65"
+     ],
+     "terms": [
+      {
+       "term": "Mitochondrial Matrix",
+       "meaning": "Mitochondria ki andar wali membrane ke andar bhara gaadha dravya; yahin yeh chakkar chalta hai."
+      },
+      {
+       "term": "ADP",
+       "meaning": "Adenosine diphosphate, do phosphate wala; ek phosphate aur judkar ATP."
+      },
+      {
+       "term": "turn",
+       "meaning": "Chakkar ka ek poora ghumaav, jisme ek acetyl CoA andar jaata hai."
+      }
+     ],
+     "screen": "Summary equation ek line mein, hisse baari-baari roshan: Pyruvic acid + 4NAD⁺ + 2H₂O + ADP + Pi + FAD → (mitochondrial matrix) → 3CO₂ + 4NADH + 4H⁺ + FADH₂ + ATP; har naam ke aage ka number alag chamakta, 'coefficient = ginti'. Teen carbon gole: ek link reaction par, do chakkar par CO₂ bante; chaar NADH: 1 + 3; do paani ki boondein citric acid aur malic acid ke kadam par. Phir ek glucose (chhe gole) → do pyruvic acid → do acetyl CoA → do chakkar; jod: chhe CO₂, aath NADH + H⁺, do FADH₂, do ATP; side mein glycolysis ke do NADH alag, 'kul das'. Neeche card: 'ek chakkar: 3 NADH | ek glucose: 6 NADH (chakkar se)'.",
+     "outside_book": "Do paani kahan lagte hain (citric acid aur malic acid ke kadam); glycolysis ke do NADH milakar kul das.",
+     "prepares": [],
+     "answer": "",
+     "watch_out": ""
+    },
+    {
+     "id": "12.4.1-k11",
+     "kind": "retell",
+     "teaches": [
+      "p007-i33"
+     ],
+     "recalls": [],
+     "says": [
+      "Ab poora chakkar ek saath dohra lo.",
+      "Do carbon ka acetyl, chaar carbon wale OAA se judkar, citrate synthase ki madad se chhe carbon ka citric acid banta hai. CoA chhoot jaata hai.",
+      "Citric acid isocitrate banta hai, aur phir do decarboxylation mein do CO₂ nikalti hain. Pehle paanch carbon ka α-ketoglutaric acid banta hai, phir chaar carbon ka succinyl-CoA.",
+      "Succinyl-CoA se succinic acid bante waqt ek GTP banta hai, aur usse ek ATP.",
+      "Succinic acid se malic acid ke raaste FADH₂ banta hai, aur malic acid se OAA wapas ban jaata hai.",
+      "Aur raaste mein teen NADH + H⁺ bante hain.",
+      "Ab shuru wala sawaal phir se: todna tha, toh pehle jodna kyun?",
+      "Pehle jodna isliye, kyunki OAA ek pakadne wala hai: woh acetyl ko chakkar mein ghumata hai.",
+      "Raaste mein do CO₂ bahar jaati hain, aur saare hydrogen carriers mein bhar diye jaate hain.",
+      "Aur aakhir mein OAA wapas ban jaata hai; isliye jodna ghaata nahi, ek chaal thi.",
+      "Dekho, bilkul wahi tempo: do sawaari chadhi, do utri, kiraaya batuon mein gaya, aur tempo chaar ke saath phir stand par.",
+      "Par aap soch rahe honge: ise respiration kyun kehte hain, jab ab tak na O₂ kahin aayi, na woh bahut saare ATP bane jinka vaada tha?",
+      "O₂ ka kaam kya hai, bahut saare ATP kaise bante hain, aur yeh bhare NADH + H⁺ aur FADH₂ aakhir karte kya hain, yeh aage hum dekhenge."
+     ],
+     "roles": [
+      "link",
+      "fact",
+      "fact",
+      "fact",
+      "fact",
+      "fact",
+      "ask",
+      "answer",
+      "answer",
+      "answer",
+      "picture",
+      "ask",
+      "link"
+     ],
+     "uses": [
+      "f66",
+      "f8",
+      "f17",
+      "f25",
+      "f31",
+      "f39",
+      "f40"
+     ],
+     "terms": [],
+     "screen": "Poora chakkar ek baar phir, kadam baari-baari roshan: acetyl (2C) + OAA (4C) → citric acid (6C), CoA bahar; isocitrate; do CO₂ udti: α-ketoglutaric acid (5C), succinyl-CoA (4C); GTP → ATP; FADH₂; malic acid → OAA; teen NADH + H⁺. Phir shuru ka sawaal 'Todna tha, toh jodna kyun?' laut-ta aur jawab: OAA pakadkar ghumata, do CO₂ bahar, hydrogen carriers mein, OAA wapas. Kone mein tempo stand par chaar ke saath. Aakhir mein bhare NADH aur FADH₂ ke batue, ek O₂ ka chinh aur bahut saare ATP ki jagah sawaal ka nishaan, jo khula rehta hai.",
+     "outside_book": "",
+     "prepares": [
+      "p013-i10",
+      "p013-i6",
+      "p013-i12",
+      "p013-i9"
+     ],
+     "answer": "",
+     "watch_out": ""
+    }
+   ],
+   "bridge": "O₂ ka kaam kya hai aur bhare NADH + H⁺ aur FADH₂ se bahut saare ATP kaise bante hain, yeh aage hum dekhenge."
+  }
+ ]
+}
