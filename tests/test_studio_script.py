@@ -874,6 +874,12 @@ class ReviewLessons(unittest.TestCase):
         self.assertEqual(studio_script.unsaid_names(heading, chapter, [{"says": ["ATP andar."]}]),
                          [("Fructose1", "p004-i8")])                          # never said at all: still asked
 
+    def test_a_count_the_map_marked_as_a_term_is_not_a_term(self):
+        """Job v2b (12.4, 20 December 2026): sent back for saying "do NADH" where the map had "two molecules of NADH"."""
+        heading = {"rows": [{"id": "p006-i10", "terms": [{"term": "two molecules of NADH", "first_here": True},
+                                                          {"term": "oxidative decarboxylation", "first_here": True}]}]}
+        self.assertEqual(studio_script.first_terms(heading), [("oxidative decarboxylation", "p006-i10")])
+
     def test_lines_to_look_at_again(self):
         points = [{"id": "k1", "says": ["Todna tha, toh cell pehle jodti kyun hai?",
                                         "Cell pehle jodti kyun hai, yahi aaj ka sawaal hai.",

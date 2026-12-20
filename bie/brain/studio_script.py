@@ -760,8 +760,14 @@ def exercises(chapter: dict) -> list:
 
 
 def first_terms(heading: dict) -> list:
-    """The terms the chapter opens (★) in this heading's items: [(term, item id)]."""
-    return [(t["term"], row["id"]) for row in heading["rows"] for t in row.get("terms") or [] if t.get("first_here")]
+    """The terms the chapter opens (★) in this heading's items: [(term, item id)]; not a count the map marked as a term
+    ("two molecules of NADH" in the Chapter 12 map: job v2b, 12.4, was sent back for saying "do NADH")."""
+    return [(t["term"], row["id"]) for row in heading["rows"] for t in row.get("terms") or []
+            if t.get("first_here") and not COUNTED.match(str(t.get("term") or ""))]
+
+
+COUNTED = re.compile(r"(?i)^\s*(?:one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|\d+)\s+"
+                     r"(?:molecules?|moles?|atoms?|pairs?)\s+of\s+")
 
 
 def later_terms(heads: list, n: int) -> list:
