@@ -1,0 +1,148 @@
+{
+ "schema": "bie.studio-run/1",
+ "section": "studio",
+ "stage": "film",
+ "status": "needs_fix",
+ "maker": "claude (Claude Code on Navin's Claude plan, the bie-scene-planner skill); pictures by Codex image_gen",
+ "brain": "claude",
+ "model": "opus, effort xhigh",
+ "cost": {
+  "total_inr": 0.0
+ },
+ "error": null,
+ "steps": [],
+ "chhaya": {
+  "from": "https://raw.githubusercontent.com/SEENAV01/Enterprise-bie/blindtest-results/runs/vm-w1-chhaya-126-brain-studio",
+  "lines": 25,
+  "worlds": 4,
+  "things": 28
+ },
+ "form": {
+  "by": "code",
+  "shots": 6,
+  "worlds": 4,
+  "gaps": 4,
+  "missing_voices": 0,
+  "checks": 4
+ },
+ "tools": {
+  "python": "/var/lib/bie/voice-venv/bin/python",
+  "parts_extras": {
+   "installed": false
+  },
+  "three": "/var/lib/bie/film-tools/node_modules/three",
+  "mathjax": "/var/lib/bie/film-tools",
+  "opencv": "4.10.0",
+  "torch": "2.6.0+cpu",
+  "browser": "ok"
+ },
+ "resumed": {
+  "from": "https://raw.githubusercontent.com/SEENAV01/Enterprise-bie/blindtest-results/runs/vm-w6g-film-126g-brain-studio",
+  "done": [
+   "plan",
+   "pictures",
+   "place"
+  ]
+ },
+ "review": "off",
+ "held": [],
+ "pictures": {
+  "wanted": 4,
+  "made": 4,
+  "failed": [],
+  "taken_back": true
+ },
+ "almaari": {
+  "from_almaari": 4,
+  "new_cards": 0,
+  "filled": [],
+  "missing": [],
+  "faces_by_eyes": true,
+  "sam": true
+ },
+ "times": {
+  "eyes": 0.13,
+  "code: form": 0.01,
+  "build 1": 1.93,
+  "look 1": 0.89,
+  "render mp4": 4.22,
+  "mp4": 0.39
+ },
+ "sawaal": {
+  "asked": 7,
+  "passed": 5,
+  "failed": [
+   "L18: 'laut aaye:' is on the screen — 'laut aaye:' not shown",
+   "L22: the empty road is drawn — no arrow"
+  ],
+  "unchecked": 37
+ },
+ "first_build": {
+  "problems": [
+   "S1: 7 parts on one picture; at most 6",
+   "S3 sentence 1: part 'Sucrose' pushs here but the line does not name it (dikhaya = bola)",
+   "S1 sentence 7: the line only names glycerol and does not say it acts; light it (glow) instead of push (rule E2)"
+  ],
+  "dream_problems": [],
+  "missing": [],
+  "cuts": [],
+  "minutes": 2.4
+ },
+ "session_steps": 0,
+ "mp4_how": "render",
+ "mp4_parts": {
+  "cut_at_shot": 1,
+  "seam": 0.13,
+  "redone": false,
+  "minutes": [
+   3.54,
+   3.53
+  ]
+ },
+ "problems": [
+  "S1: 7 parts on one picture; at most 6",
+  "S3 sentence 1: part 'Sucrose' pushs here but the line does not name it (dikhaya = bola)",
+  "S1 sentence 7: the line only names glycerol and does not say it acts; light it (glow) instead of push (rule E2)",
+  "line 1 (S1): the screen stays still for 8.5 s",
+  "line 2 (S1): the screen stays still for 4.5 s",
+  "line 4 (S1): the screen stays still for 4.0 s",
+  "line 8 (S1): text under the subtitle: ?",
+  "line 10 (S1): the screen stays still for 6.0 s",
+  "line 15 (S1): the screen stays still for 4.0 s",
+  "line 17 (S2): the screen stays still for 4.5 s",
+  "line 18 (S3): words cover each other: ?Patti ne beej ko sugar bheji, toh beej / Sugar se tel, kaise?",
+  "line 18 (S3): a copy of part beej_row is left at its place after it moved (change 0)",
+  "line 23 (S5): a copy of part acetyl_coa is left at its place after it moved (change 13.6)",
+  "line 23 (S5): a copy of part gaadi is left at its place after it moved (change 14.9)",
+  "line 24 (S6): the screen stays still for 3.5 s",
+  "line 25 (S6): the screen stays still for 6.5 s",
+  "on a phone held upright the line's word is under 24' on 17 of 24 lines: line 2 20.7', line 3 20.7', line 4 20.7', line 5 20.7', line 6 20.7', line 7 20.7', line 8 20.7', line 9 20.7', line 10 20.7', line 11 20.7', line 12 20.7', line 13 20.7', line 14 20.7', line 15 20.7', line 17 20.7', line 22 20.7', line 23 20.7'"
+ ],
+ "film": "h12-6g",
+ "played": true,
+ "made": {
+  "schema": "bie.claude-film-made/1",
+  "done": [
+   "plan",
+   "pictures",
+   "place"
+  ],
+  "pictures": [
+   "indhan",
+   "koshika",
+   "railway",
+   "sarson"
+  ],
+  "ids": {
+   "indhan": "5bc114a5a62ab2b63603b5c3e7482c681868e76f",
+   "koshika": "8783e072edeb38edc66c5529e4d9be73a2ecee65",
+   "railway": "729159f5f88309d29db8abb09f087cf3c610553e",
+   "sarson": "1b28f565fe06873372d25d4b76ee3fb5f816785e"
+  }
+ },
+ "usage": {
+  "input_tokens": 0,
+  "output_tokens": 0
+ },
+ "minutes": 7.8
+}

@@ -1,0 +1,46 @@
+{
+ "gaps": [
+  "line 12: tootna with no wrong idea drawn before it and nothing BIE can split",
+  "line 14: tootna with no wrong idea drawn before it and nothing BIE can split",
+  "line 19: tootna with no wrong idea drawn before it and nothing BIE can split",
+  "line 20: judna, but its badlaav names nothing made ('acetyl CoA jud kar fatty acid')"
+ ],
+ "shots": 6,
+ "lines": 25,
+ "jagah": [
+  "L17: the name 'kar kaarkhane jaana = anabolism' points inside Kaarkhana",
+  "L21: the name 'station = raaste ke beech ke' points inside station",
+  "L24: O2 ends apart ([50.0, 76.0] -> [50.0, 79.4])"
+ ],
+ "fixed": [
+  "S1 sentence 15: part 'nh2': leave needs a place to go and has none; it glows"
+ ],
+ "missing_voices": 0,
+ "checks": {
+  "problems": [
+   "S1: 7 parts on one picture; at most 6",
+   "S3 sentence 1: part 'Sucrose' pushs here but the line does not name it (dikhaya = bola)",
+   "S1 sentence 7: the line only names glycerol and does not say it acts; light it (glow) instead of push (rule E2)"
+  ],
+  "pictures": [
+   "picture railway: it draws 'molecule' as 'museum', which makes toys; draw molecules, membranes and organelles as a photoreal structural-biology cutaway, each part in its true structural shape and texture, from a three-quarter oblique view (keep the museum look for an analogy or a story model, such as a dam or a lab bench)"
+  ]
+ },
+ "fixes": [
+  "line 16 raasta: 'Acetyl CoA station → Kaarkhana; α-ketoglutaric acid padaav → Kaarkhana' -> 'Acetyl CoA station → Kaarkhana; α-ketoglutaric acid padaav → Protein zanjeer'",
+  "line 16 dekhna: 'har ghusne wale station par do-tarfa teer; bahar ke neele teer par maal kaarkhane jaaye' -> 'har ghusne wale station par do-tarfa teer; neele banane ke teer par acetyl CoA station ka maal kaarkhane jaaye (fatty acid banane), aur α-ketoglutaric acid padaav ka maal protein zanjeer ki or jaaye (amino acid aur protein banane)'",
+  "line 16 cheezein: ['Station board', 'Banane ka teer', 'Kaarkhana'] -> ['Station board', 'Banane ka teer', 'Kaarkhana', 'Protein zanjeer']",
+  "line 23 raasta: \"Kaarkhana → Acetyl CoA station → Krebs' cycle ka gol chakkar\" -> \"Tel → Acetyl CoA station → Krebs' cycle ka gol chakkar\"",
+  "line 23 dekhna: 'kone mein ugte beej ka nishaan; kaarkhane ka tel toot kar acetyl CoA bane aur usi station par gaadi mein wapas chadhe' -> 'kone mein ugte beej ka nishaan; kaarkhane ke bagal mein jama tel toot kar acetyl CoA bane aur usi station par gaadi mein wapas chadhe'",
+  "line 24 dekhna: \"do jalte indhan, glucose aur tel; dono mein O₂ jaaye aur CO₂ nikle, teer abhi barabar; beech mein '?' chamke; ruk\" -> \"do jalte indhan, glucose aur tel; dono mein O₂ jaaye aur CO₂ nikle, kitni O₂ aur kitni CO₂ yeh abhi na dikhe; beech mein '?' chamke; ruk\""
+ ],
+ "sawaal": {
+  "asked": 7,
+  "passed": 5,
+  "failed": [
+   "L18: 'laut aaye:' is on the screen — 'laut aaye:' not shown",
+   "L22: the empty road is drawn — no arrow"
+  ],
+  "unchecked": 37
+ }
+}
