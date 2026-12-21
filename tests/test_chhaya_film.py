@@ -2258,3 +2258,11 @@ class TheTwelveSixForms(unittest.TestCase):
         self.assertIn("Carbohydrates", written)
         self.assertIn({"label": "shartein", "card": True}, [{"label": p["label"], "card": p["card"]} for p in two["pins"]])
         self.assertFalse([g for g in report["gaps"] if "no table" in g])
+
+    def test_a_possessive_apostrophe_is_not_a_quote(self):
+        # 12.6a, line 3: "Krebs' cycle mein ... glycolysis, Krebs' cycle" stood on the screen as the card
+        # " cycle mein aur phir ETS tak jaaye; glycolysis, Krebs"
+        dek = "glucose seedhi utar kar Krebs' cycle mein aur phir ETS tak jaaye; glycolysis, Krebs' cycle, ETS roshan"
+        self.assertEqual(chhaya_film.quoted(dek), [])
+        self.assertEqual([q["text"] for q in chhaya_film.quoted("beech ka dabba 'Carbohydrates' roshan, 'Fats'.")],
+                         ["Carbohydrates", "Fats"])
