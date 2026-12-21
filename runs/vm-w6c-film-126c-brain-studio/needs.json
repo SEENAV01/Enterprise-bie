@@ -1,0 +1,170 @@
+{
+ "Tel wale beej": {
+  "names": [
+   "Energy ki chingari",
+   "kam",
+   "kam jagah, zyada indhan",
+   "kam wali taraf",
+   "Moongphali",
+   "Sarson ke beej",
+   "Tel",
+   "Til",
+   "zyada",
+   "zyada wali taraf"
+  ],
+  "people": false,
+  "parts": [],
+  "levels": false,
+  "air": false,
+  "flow": "",
+  "dive_from": "",
+  "turn_after": "Tarazu"
+ },
+ "Tarazu": {
+  "names": [
+   "chingariyaan",
+   "Energy ki chingari",
+   "kam",
+   "kam wali taraf",
+   "palde ka jhukna",
+   "Starch",
+   "Tarazu",
+   "Tel",
+   "zyada",
+   "zyada wali taraf"
+  ],
+  "people": false,
+  "parts": [],
+  "levels": true,
+  "air": false,
+  "flow": "",
+  "dive_from": "",
+  "turn_after": ""
+ },
+ "Ugta beej": {
+  "names": [
+   "ankur (upar)",
+   "beej",
+   "Energy ki chingari",
+   "Hari patti",
+   "jad (neeche)",
+   "Tel",
+   "Tel wale beej",
+   "Ugta beej"
+  ],
+  "people": false,
+  "parts": [
+   "Hari patti"
+  ],
+  "levels": false,
+  "air": false,
+  "flow": "beej ke andar tel ki boondein dheere ghat-ti rahein, jad aur ankur badhte rahein",
+  "dive_from": "",
+  "turn_after": "Railway line"
+ },
+ "Railway line": {
+  "names": [
+   "aakhri station par utarna",
+   "Acetyl CoA station",
+   "Alanine",
+   "Amino acid",
+   "Aspartic acid",
+   "ATP battery",
+   "bagal ka platform",
+   "beech ke station par chadhna",
+   "beech ke station par utar kar kaarkhane jaana",
+   "chadhna",
+   "Fatty acid",
+   "Gaadi",
+   "gaadi ka darwaza",
+   "Glutamic acid",
+   "Glycerol",
+   "NH₂",
+   "Oxaloacetic acid padaav",
+   "patri",
+   "pehle station par chadhna",
+   "PGAL station",
+   "Pyruvic acid station",
+   "sawaari",
+   "station",
+   "Station board",
+   "Tel",
+   "utar kar kaarkhane jaana",
+   "utarna",
+   "α-ketoglutaric acid padaav"
+  ],
+  "people": false,
+  "parts": [
+   "Tel",
+   "Gaadi"
+  ],
+  "levels": false,
+  "air": false,
+  "flow": "gaadi patri par station se station chalti rahe, dibbon mein carbon ki sawaari baithi rahe",
+  "dive_from": "",
+  "turn_after": ""
+ },
+ "Teen bhandaar": {
+  "names": [
+   "Proteins"
+  ],
+  "people": false,
+  "parts": [],
+  "levels": false,
+  "air": false,
+  "flow": "",
+  "dive_from": "",
+  "turn_after": ""
+ },
+ "Protein wale beej": {
+  "names": [
+   "Chana",
+   "Moong",
+   "Protein zanjeer"
+  ],
+  "people": false,
+  "parts": [],
+  "levels": false,
+  "air": false,
+  "flow": "",
+  "dive_from": "",
+  "turn_after": ""
+ },
+ "Protein zanjeer paas se": {
+  "names": [
+   "Acetyl CoA",
+   "acetyl CoA (neeche beech)",
+   "alag amino acids (beech)",
+   "Alanine",
+   "Amino acid",
+   "Aspartic acid",
+   "Carbon ka dhaancha",
+   "enzyme",
+   "Glutamic acid",
+   "Krebs' cycle",
+   "Krebs' cycle (neeche daayein)",
+   "n",
+   "NH₂",
+   "nitrogen",
+   "Oxaloacetic acid",
+   "Protease",
+   "Protein wale beej",
+   "Protein zanjeer",
+   "Pyruvic acid",
+   "pyruvic acid (neeche baayein)",
+   "zanjeer ka ek jod",
+   "α-ketoglutaric acid"
+  ],
+  "people": false,
+  "parts": [
+   "Carbon ka dhaancha",
+   "Acetyl CoA",
+   "Krebs' cycle"
+  ],
+  "levels": false,
+  "air": false,
+  "flow": "",
+  "dive_from": "Protein wale beej",
+  "turn_after": "Railway line"
+ }
+}

@@ -1,0 +1,699 @@
+{
+ "schema": "bie.world-map/1",
+ "worlds": {
+  "Tel wale beej": {
+   "picture": "tel-beej",
+   "type": "cutaway",
+   "at": {
+    "Sarson ke beej": [
+     15.8,
+     55.7
+    ],
+    "Moongphali": [
+     46,
+     57
+    ],
+    "Tel": [
+     41,
+     48.4
+    ],
+    "Energy ki chingari": [
+     54.9,
+     50
+    ],
+    "Til": [
+     81,
+     57
+    ],
+    "kam jagah, zyada indhan": [
+     16,
+     32
+    ]
+   },
+   "clear": [
+    [
+     50,
+     18
+    ],
+    [
+     84,
+     28
+    ],
+    [
+     50,
+     80
+    ]
+   ]
+  },
+  "Tarazu": {
+   "picture": "tarazu",
+   "type": "photo",
+   "at": {
+    "Tarazu": [
+     50,
+     72
+    ],
+    "Tel": [
+     29,
+     57
+    ],
+    "Starch": [
+     71.3,
+     55
+    ],
+    "Energy ki chingari": [
+     29,
+     44
+    ],
+    "chingariyaan": [
+     29,
+     30
+    ],
+    "zyada wali taraf": [
+     22,
+     36
+    ],
+    "zyada": [
+     29,
+     12
+    ],
+    "kam wali taraf": [
+     78,
+     42
+    ],
+    "kam": [
+     71,
+     34
+    ]
+   },
+   "levels": {
+    "tel wale palde ki chingariyon ke dher ka sira": 14,
+    "starch wale palde ki chingariyon ke dher ka sira": 37
+   },
+   "clear": [
+    [
+     50,
+     12
+    ],
+    [
+     10,
+     22
+    ],
+    [
+     90,
+     22
+    ]
+   ]
+  },
+  "Ugta beej": {
+   "picture": "ugta-2",
+   "type": "photo",
+   "at": {
+    "Ugta beej": [
+     50,
+     56
+    ],
+    "beej": [
+     44,
+     47
+    ],
+    "Tel": [
+     43,
+     51.7
+    ],
+    "Energy ki chingari": [
+     55.6,
+     52
+    ],
+    "Tel wale beej": [
+     58.7,
+     50
+    ],
+    "jad (neeche)": [
+     49.6,
+     80
+    ],
+    "ankur (upar)": [
+     51.5,
+     23.5
+    ],
+    "Hari patti": [
+     51,
+     9
+    ],
+    "mitti": [
+     22,
+     60
+    ]
+   },
+   "clear": [
+    [
+     20,
+     12
+    ],
+    [
+     80,
+     12
+    ],
+    [
+     80,
+     55
+    ]
+   ]
+  },
+  "Railway line": {
+   "picture": "railway",
+   "type": "cutaway",
+   "at": {
+    "patri": [
+     [
+      4,
+      53.7
+     ],
+     [
+      24.5,
+      53.7
+     ],
+     [
+      44.3,
+      53.7
+     ],
+     [
+      64.3,
+      53.7
+     ],
+     [
+      73.5,
+      53.5
+     ]
+    ],
+    "station": [
+     24.5,
+     43.5
+    ],
+    "Glucose 6-phosphate station (pehla)": [
+     24.5,
+     43.5
+    ],
+    "Fructose-6-phosphate (chhota station)": [
+     35,
+     44.5
+    ],
+    "PGAL station": [
+     44.3,
+     44.5
+    ],
+    "Pyruvic acid station": [
+     54.4,
+     44
+    ],
+    "Station board": [
+     54.2,
+     31.5
+    ],
+    "Acetyl CoA station": [
+     64.3,
+     44.5
+    ],
+    "Krebs' cycle ka gol chakkar": [
+     82,
+     46
+    ],
+    "α-ketoglutaric acid padaav": [
+     82.7,
+     32.5
+    ],
+    "Oxaloacetic acid padaav": [
+     95.3,
+     46.5
+    ],
+    "aakhri station par utarna": [
+     85.7,
+     73
+    ],
+    "Aakhri station (CO₂ utarna)": [
+     85.7,
+     73
+    ],
+    "utarna": [
+     78,
+     74
+    ],
+    "Kaarkhana": [
+     70,
+     15
+    ],
+    "utar kar kaarkhane jaana": [
+     66,
+     23
+    ],
+    "beech ke station par utar kar kaarkhane jaana": [
+     [
+      64.3,
+      44.5
+     ],
+     [
+      66,
+      35
+     ],
+     [
+      65.6,
+      30
+     ],
+     [
+      66,
+      24
+     ]
+    ],
+    "ATP battery": [
+     12,
+     22
+    ],
+    "Gaadi": [
+     11.5,
+     49.5
+    ],
+    "gaadi ka darwaza": [
+     10.2,
+     54.5
+    ],
+    "sawaari": [
+     13,
+     46.5
+    ],
+    "Tel": [
+     49.7,
+     66
+    ],
+    "bagal ka platform": [
+     30,
+     64
+    ],
+    "chadhna": [
+     14,
+     59.5
+    ],
+    "pehle station par chadhna": [
+     24.5,
+     56.5
+    ],
+    "beech ke station par chadhna": [
+     44.3,
+     56.5
+    ],
+    "Amino acid": [
+     20,
+     66
+    ],
+    "NH₂": [
+     20,
+     60.5
+    ],
+    "Alanine": [
+     38,
+     61
+    ],
+    "Glycerol": [
+     42,
+     68
+    ],
+    "Fatty acid": [
+     57,
+     68
+    ],
+    "Glutamic acid": [
+     60,
+     61
+    ],
+    "Aspartic acid": [
+     68,
+     64
+    ]
+   },
+   "parts": [
+    {
+     "id": "tel",
+     "name": "Tel",
+     "seen": "",
+     "looks": "a big golden drop of oil standing on the platform",
+     "box": [
+      46.7,
+      55.8,
+      52.7,
+      72.5
+     ],
+     "inside": [
+      [
+       49.7,
+       66
+      ]
+     ],
+     "outside": [
+      [
+       44,
+       64
+      ],
+      [
+       55.5,
+       64
+      ]
+     ]
+    },
+    {
+     "id": "gaadi",
+     "name": "Gaadi",
+     "seen": "side",
+     "looks": "a small dark-blue toy engine carrying black balls, its door open",
+     "box": [
+      2.8,
+      42,
+      20.2,
+      58.5
+     ],
+     "inside": [
+      [
+       12.5,
+       49
+      ]
+     ],
+     "outside": [
+      [
+       24,
+       49
+      ],
+      [
+       12,
+       64
+      ]
+     ]
+    }
+   ],
+   "clear": [
+    [
+     40,
+     12
+    ],
+    [
+     88,
+     14
+    ],
+    [
+     30,
+     79
+    ]
+   ]
+  },
+  "Teen bhandaar": {
+   "picture": "teen-bhandaar",
+   "type": "photo",
+   "at": {
+    "Proteins": [
+     72,
+     58
+    ],
+    "proteins (daayein)": [
+     72,
+     58
+    ],
+    "fats (baayein)": [
+     27.6,
+     58
+    ],
+    "carbohydrates (beech)": [
+     49.8,
+     58
+    ]
+   },
+   "clear": [
+    [
+     10,
+     14
+    ],
+    [
+     50,
+     12
+    ],
+    [
+     90,
+     14
+    ]
+   ]
+  },
+  "Protein wale beej": {
+   "picture": "protein-beej",
+   "type": "cutaway",
+   "at": {
+    "Moong": [
+     25.4,
+     59
+    ],
+    "Chana": [
+     72,
+     47
+    ],
+    "Protein zanjeer": [
+     61.5,
+     56
+    ]
+   },
+   "clear": [
+    [
+     22,
+     22
+    ],
+    [
+     42,
+     28
+    ],
+    [
+     42,
+     80
+    ]
+   ]
+  },
+  "Protein zanjeer paas se": {
+   "picture": "protein-zanjeer",
+   "type": "cutaway",
+   "at": {
+    "Protease": [
+     16,
+     23
+    ],
+    "enzyme": [
+     23,
+     28
+    ],
+    "Protein zanjeer": [
+     [
+      28.6,
+      24.7
+     ],
+     [
+      40.3,
+      24.7
+     ],
+     [
+      52,
+      24.7
+     ],
+     [
+      63.9,
+      24.7
+     ],
+     [
+      75.5,
+      24.7
+     ],
+     [
+      87.2,
+      24.7
+     ]
+    ],
+    "zanjeer ka ek jod": [
+     43.1,
+     24.7
+    ],
+    "nitrogen": [
+     63.9,
+     17
+    ],
+    "n": [
+     75.5,
+     17
+    ],
+    "Amino acid": [
+     39.9,
+     50.5
+    ],
+    "NH₂": [
+     39.9,
+     42.7
+    ],
+    "Carbon ka dhaancha": [
+     39.9,
+     51
+    ],
+    "alag amino acids (beech)": [
+     49.2,
+     50
+    ],
+    "Alanine": [
+     21.7,
+     50
+    ],
+    "Glutamic acid": [
+     58.5,
+     50
+    ],
+    "Aspartic acid": [
+     76.9,
+     50
+    ],
+    "Pyruvic acid": [
+     21.7,
+     73.3
+    ],
+    "pyruvic acid (neeche baayein)": [
+     21.7,
+     73.3
+    ],
+    "Acetyl CoA": [
+     45.5,
+     73
+    ],
+    "acetyl CoA (neeche beech)": [
+     45.5,
+     73
+    ],
+    "Krebs' cycle": [
+     64.2,
+     72.8
+    ],
+    "Krebs' cycle (neeche daayein)": [
+     70.9,
+     72.3
+    ],
+    "α-ketoglutaric acid": [
+     66.5,
+     65
+    ],
+    "Oxaloacetic acid": [
+     74.9,
+     80.8
+    ]
+   },
+   "painted": [
+    "Pyruvic acid",
+    "pyruvate"
+   ],
+   "parts": [
+    {
+     "id": "dhaancha",
+     "name": "Carbon ka dhaancha",
+     "seen": "",
+     "looks": "a mid-green bead with four black carbons (its blue flag stays behind)",
+     "box": [
+      36.5,
+      45.5,
+      43.2,
+      55.8
+     ],
+     "inside": [
+      [
+       39.9,
+       51
+      ]
+     ],
+     "outside": [
+      [
+       39.9,
+       41
+      ],
+      [
+       33,
+       50
+      ]
+     ]
+    },
+    {
+     "id": "acetyl_coa",
+     "name": "Acetyl CoA",
+     "seen": "",
+     "looks": "two black carbons on a violet handle",
+     "box": [
+      36,
+      68.8,
+      55,
+      77
+     ],
+     "inside": [
+      [
+       45.5,
+       73
+      ]
+     ],
+     "outside": [
+      [
+       45.5,
+       64
+      ],
+      [
+       58,
+       73
+      ]
+     ]
+    },
+    {
+     "id": "krebs",
+     "name": "Krebs' cycle",
+     "seen": "front",
+     "looks": "a closed circle of turquoise beads, face-on",
+     "box": [
+      62.2,
+      58,
+      79.5,
+      86.2
+     ],
+     "inside": [
+      [
+       64.2,
+       72.8
+      ]
+     ],
+     "outside": [
+      [
+       70.9,
+       72.3
+      ],
+      [
+       58,
+       72
+      ]
+     ]
+    }
+   ],
+   "from": {
+    "world": "Protein wale beej",
+    "at": [
+     61.5,
+     56
+    ]
+   },
+   "clear": [
+    [
+     50,
+     37
+    ],
+    [
+     89,
+     48
+    ],
+    [
+     30,
+     60
+    ]
+   ]
+  }
+ },
+ "cards": {}
+}
