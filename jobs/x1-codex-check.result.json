@@ -1,0 +1,25 @@
+{
+ "cost_inr": 0.0,
+ "error": "prompts: naqsha126 needs 40 to 4000 characters of plain text",
+ "exit_code": 2,
+ "failed_parts": null,
+ "finished_at": 1797818224.5046985,
+ "ganit": {
+  "ready": true
+ },
+ "images_made": 0,
+ "job": "x1-codex-check",
+ "map_status": null,
+ "minutes": 8.8,
+ "ocr": {
+  "how": "unpacked earlier",
+  "version": "tesseract 5.3.4"
+ },
+ "plan_usage_after": null,
+ "plan_usage_before": null,
+ "quality": null,
+ "results": "blindtest-results:runs/vm-x1-codex-check-brain-image",
+ "started_at": 1797817698.0765038,
+ "status": "refused",
+ "stop_reason": null
+}
