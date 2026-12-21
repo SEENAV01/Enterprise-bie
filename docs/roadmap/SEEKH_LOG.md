@@ -7442,3 +7442,63 @@ Research record (register form, in proportion).
   writer's yaadein now say: keep A4, C2 and B3; cut only a line said a second time with nothing new.
 - **Measured.** Navin's passed Chapter 11 (fx13): look-again echoes 8 → 0, repeats 8 → 2; its problems the same as
   before. The four new scripts of 12.2 and 12.4: no repeat, no echo.
+
+## 21 December 2026: pakdo to theek karo, and the istemal record (PRs #531, #532; jobs w8a to w8g; research register)
+
+- **Problem.** Navin (12:11): "kya fayda hai ... jab wo use hi na kare system jab unki jarurat ho". Heading 12.6's seven
+  film parts (jobs w6, w6a to w6g) were made with the film review off (padav 5, kadam 3), so BIE's own reports were
+  never acted on: 249 problems in the seven runs' summaries, 98 of them on the forms, 33 failures in the films' own
+  exams, 75 gaps that code said it could not show, and one MP4 (12.6b) empty from 24.5 s to its end.
+- **What the reports were.** Read line by line, most of the form faults were the checks misreading Hinglish lines:
+  - "sugar bhejti hain": "bhejti" was not counted as moving.
+  - "tel bankar": "Tel" was too short a name to count as said.
+  - A path to "Pyruvic acid station" was held to the analogy's pin "station = raaste ke beech ke".
+  - A mustard field shown as a story was asked to "map its analogy".
+
+  Mending the films by the checks' own prescriptions was tried and measured, and was not kept. On the golden chhaya,
+  taking out E8's moves lost two lines' showing. Half of the E2 reports and most "shown, not said" reports were lines
+  that do speak of moving or name the part.
+- **Changed in BIE.**
+  - The checks read Hinglish lines right:
+    - E1 binds a path only to the pin that names its place.
+    - `MOVING_WORDS` knows bhej, guzar and nikaal.
+    - A short part name said counts as named.
+    - Only an aside that stands for something (its world's `misaal_ka_mel`) is asked for a mapping pin.
+  - An analogy aside pins what its line says it stands for ("chingariyaan = energy").
+  - `chhaya_film.theek` mends the one sure fault: an act with nowhere to go glows. E8 and E2 are only reported.
+  - A quoted name of a thing in the picture, said in the line, is written on it. A quoted word said with nothing to
+    stand on becomes the word card. Before, both were "no table says how to show them": 31 of the 75 gaps, and film
+    f's boxes had no names.
+  - A possessive apostrophe ("Krebs' cycle") is not a quote.
+  - Big words, old names and sketch words keep a solid dark edge two pixels wide.
+  - An MP4 still showing an empty stage is rendered once more, alone on the machine.
+  - Every VM job's process, and the eyes, look and render it starts, record the BIE functions they ran in
+    `ISTEMAL.json`; `tools/istemal.py` makes the register from those records (`docs/roadmap/ISTEMAL.md`).
+- **Measured.** The same plans, pictures and placing, made again by code only (no Claude, no Codex; Rs 0):
+
+  | Part | Problems | The film's own exam | Gaps code could not fill | Empty stretches in the MP4 | Minutes |
+  |---|---|---|---|---|---|
+  | a | 37 → 26 | 13/18 → 17/18 | 9 → 5 | 0 → 0 | 39.3 → 28.7 |
+  | b | 57 → 21 | 13/15 → 14/15 | 11 → 10 | 13 → 0 | 32.4 → 28.2 |
+  | c | 32 → 22 | 18/18 → 18/18 | 5 → 4 | 0 → 0 | 25.4 → 8.6 |
+  | d | 31 → 26 | 11/16 → 15/16 | 15 → 10 | 0 → 0 | 35.4 → 15.6 |
+  | e | 41 → 34 | 14/21 → 17/21 | 14 → 10 | 0 → 0 | 31.8 → 14.6 |
+  | f | 31 → 36 | 5/16 → 16/16 | 16 → 4 | 0 → 0 | 24.4 → 13.1 |
+  | g | 20 → 17 | 4/7 → 5/7 | 5 → 4 | 0 → 0 | 24.2 → 7.8 |
+
+  - In all: problems 249 → 182; the films' exam failures 33 → 9; gaps 75 → 47; empty MP4 stretches 13 → 0.
+  - By kind: weak-word lines 64 → 34; analogy pins 15 → 1; E1 12 → 8.
+  - Film f rose from 31 to 36. Its names now stand on the figure's small boxes, which brings words that cover each
+    other, ten pins on one picture, and names in their box's own colour (Navin's rule of 11 December), which the
+    contrast measure reads as weak.
+  - The w6 minutes include Claude's placing and Codex's pictures; the w8 minutes are code only, waits for the
+    machine included.
+  - The VM records (Python 3.12.3): 26 bie/brain files ran (425 of their 2,272 functions) and 11 tools. No file of the
+    older bie packages ran.
+- **Limits.**
+  - Still screens did not fall. Their cause is showing code cannot do yet: tootna 21 gaps (a protein chain cut into
+    beads, a fat split), judna 12 (glucose becoming glucose-6-phosphate) and ginna 7.
+  - The register covers the film stage only. Script, chhaya and game need the VM Claude, whose sign-in Navin will
+    renew.
+  - Weak-word counts were measured locally on the same pages before the VM run.
+  - Teaching quality is Navin's to judge.
