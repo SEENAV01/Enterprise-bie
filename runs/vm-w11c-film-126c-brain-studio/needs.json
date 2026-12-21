@@ -1,0 +1,159 @@
+{
+ "Tel wale beej": {
+  "names": [
+   "Energy ki chingari",
+   "kam",
+   "kam wali taraf",
+   "Moongphali",
+   "Sarson ka beej",
+   "Tel ki boond",
+   "Til",
+   "zyada",
+   "zyada wali taraf"
+  ],
+  "people": false,
+  "parts": [
+   "Moongphali",
+   "Til"
+  ],
+  "levels": false,
+  "air": false,
+  "flow": "",
+  "dive_from": "",
+  "turn_after": "Energy ka tarazu"
+ },
+ "Energy ka tarazu": {
+  "names": [
+   "chingariyan",
+   "Energy ki chingari",
+   "kam",
+   "kam wali taraf",
+   "palde ka jhukna",
+   "Starch ki katori",
+   "Tarazu",
+   "Tel ki katori",
+   "zyada",
+   "zyada wali taraf"
+  ],
+  "people": false,
+  "parts": [],
+  "levels": true,
+  "air": false,
+  "flow": "",
+  "dive_from": "",
+  "turn_after": ""
+ },
+ "Mitti mein ugta beej": {
+  "names": [
+   "Energy ki chingari",
+   "Tel ki boond",
+   "Ugta beej"
+  ],
+  "people": false,
+  "parts": [],
+  "levels": false,
+  "air": false,
+  "flow": "jad neeche aur ankur upar dheere badhte rahein; beej ki tel ki boondein dheere ghatti rahein",
+  "dive_from": "",
+  "turn_after": "Railway line"
+ },
+ "Railway line": {
+  "names": [
+   "aakhri station par utarna",
+   "Alanine",
+   "Aspartic acid",
+   "battery bharna",
+   "beech ke station par chadhna",
+   "beech ke station par utar kar kaarkhana jaana",
+   "board ka naam badalna",
+   "chadhna",
+   "Fat molecule",
+   "Fatty acid",
+   "Glutamic acid",
+   "Glycerol",
+   "oxaloacetic acid station (aspartic acid)",
+   "platform",
+   "pyruvic acid station (alanine)",
+   "railway line",
+   "sawaari",
+   "station",
+   "Station board",
+   "station par board ka naam badalna",
+   "utar kar kaarkhana jaana",
+   "utarna",
+   "α-ketoglutaric acid station (glutamic acid)"
+  ],
+  "people": false,
+  "parts": [],
+  "levels": false,
+  "air": false,
+  "flow": "gaadi line par chalti rahe, dibbon mein carbon ki sawaari baithi rahe",
+  "dive_from": "",
+  "turn_after": ""
+ },
+ "Daal ke daane": {
+  "names": [
+   "Chana",
+   "Moong",
+   "Protein"
+  ],
+  "people": false,
+  "parts": [],
+  "levels": false,
+  "air": false,
+  "flow": "",
+  "dive_from": "",
+  "turn_after": ""
+ },
+ "Protein zanjeer paas se": {
+  "names": [
+   "alag moti (beech)",
+   "Alanine",
+   "Amino group (NH₂)",
+   "Aspartic acid",
+   "carbon ka dhaancha (neeche)",
+   "DE",
+   "enzyme",
+   "Glutamic acid",
+   "n",
+   "nitrogen",
+   "Oxaloacetic acid",
+   "Protease",
+   "Protein",
+   "Pyruvic acid",
+   "raaste ke station (sabse neeche)",
+   "Respiration ki seedhi",
+   "zanjeer (upar)",
+   "α-ketoglutaric acid"
+  ],
+  "people": false,
+  "parts": [],
+  "levels": false,
+  "air": false,
+  "flow": "",
+  "dive_from": "Daal ke daane",
+  "turn_after": ""
+ },
+ "Respiration ki seedhi": {
+  "names": [
+   "acetyl CoA",
+   "Alanine",
+   "amino acid (seedhi ke bahar)",
+   "amino acid ke dhaanche",
+   "bahar (CO₂)",
+   "banane ki shaakha (bahar)",
+   "Krebs' cycle",
+   "Oxaloacetic acid",
+   "Protein zanjeer",
+   "pyruvic acid",
+   "α-ketoglutaric acid"
+  ],
+  "people": false,
+  "parts": [],
+  "levels": false,
+  "air": false,
+  "flow": "carbon ke moti seedhi par upar se neeche behte rahein aur neeche CO₂ bankar udte rahein",
+  "dive_from": "",
+  "turn_after": ""
+ }
+}

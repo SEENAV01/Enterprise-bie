@@ -1,0 +1,53 @@
+{
+ "gaps": [
+  "line 4: bharna-khaali, but nothing of the kit fills and no water rises"
+ ],
+ "shots": 12,
+ "lines": 27,
+ "jagah": [
+  "L11: the name 'Glutamic acid' keeps off the picture's parts ([66.5, 14.0] -> [60.5, 14.0])",
+  "L27: the name 'railway line = respiration ka raasta' points inside railway line"
+ ],
+ "fixed": [
+  "S1 sentence 1: part 'moongphali': open needs a place to go and has none; it glows"
+ ],
+ "missing_voices": 0,
+ "checks": {
+  "problems": [
+   "S5 sentence 1: a move's what must be one of pollen, cell, dot, drop, molecule, light, spark, water or a kit molecule",
+   "S9 sentence 1: a move's what must be one of pollen, cell, dot, drop, molecule, light, spark, water or a kit molecule",
+   "S11 sentence 1: a move's what must be one of pollen, cell, dot, drop, molecule, light, spark, water or a kit molecule",
+   "S12 sentence 1: a move's what must be one of pollen, cell, dot, drop, molecule, light, spark, water or a kit molecule",
+   "S4 sentence 1: spark moves but the line neither names it nor speaks of moving (rule E8); remove the move: the light, labels and camera keep the picture alive",
+   "S8 sentence 9: pyruvate moves but the line neither names it nor speaks of moving (rule E8); remove the move: the light, labels and camera keep the picture alive",
+   "S11 sentence 1: carbon moves but the line neither names it nor speaks of moving (rule E8); remove the move: the light, labels and camera keep the picture alive",
+   "S11 sentence 1: α-ketoglutaric acid moves but the line neither names it nor speaks of moving (rule E8); remove the move: the light, labels and camera keep the picture alive",
+   "no sentence is a use (where this concept is used next and the effect of what happened); every film has at least one",
+   "S5 sentence 1: Fat molecule takes part in the meeting but the line does not name it; name every molecule as it meets",
+   "S8 sentence 3: Protein takes part in the meeting but the line does not name it; name every molecule as it meets",
+   "S8 sentence 6: Alanine takes part in the meeting but the line does not name it; name every molecule as it meets",
+   "S8 sentence 6: Glutamic acid takes part in the meeting but the line does not name it; name every molecule as it meets",
+   "S8 sentence 6: aspartate takes part in the meeting but the line does not name it; name every molecule as it meets",
+   "S9 sentence 1: Alanine takes part in the meeting but the line does not name it; name every molecule as it meets",
+   "S10 sentence 1: pyruvate takes part in the meeting but the line does not name it; name every molecule as it meets",
+   "S8: an aside is an everyday picture, a photo of the analogy's own thing"
+  ]
+ },
+ "fixes": [
+  "line 3 dekhna: 'ek-ek gram tel aur starch ke palde; energy se tel wala palda jhuke, tel ki chingariyan starch se dugni se zyada (lagbhag 37 aur 17 kJ)' -> 'tarazu ke dono palde barabar oonchai par rahein (dono mein ek-ek gram, bhaar ek jaisa); tel ki katori ke upar energy ki chingariyon ka khamba starch wale se dugni se bhi zyada ooncha chamke (lagbhag 37 aur 17 kJ)'",
+  "line 19 dekhna: 'alanine aur pyruvic acid agal-bagal: teen carbon ka dhaancha ek jaisa chamke, par pyruvic acid par NH₂ ki jagah khaali' -> 'alanine aur pyruvic acid agal-bagal: teen carbon ka dhaancha ek jaisa chamke; alanine ke beech wale carbon par NH₂, pyruvic acid par usi jagah NH₂ nahi, C=O'",
+  "line 23 dekhna: \"ek dhaancha acetyl CoA padaav par utre, doosra Krebs' cycle ke ek padaav par\" -> \"do dhaanche: ek seedhi ke acetyl CoA padaav par baithe, doosra Krebs' cycle ke ek padaav par\"",
+  "line 23 cheezein: ['Acetyl CoA', \"Krebs' cycle\", 'α-ketoglutaric acid'] -> ['amino acid ke dhaanche', \"Krebs' cycle\"]",
+  "line 27 dekhna: 'teeno amino acid sawaariyan apne dhaanche se mel khaate station par gaadi mein chadhein' -> 'platform par khadi teen sawaariyan, amino acids ke NH₂ chhode carbon dhaanche; har sawaari apne dhaanche se mel khaate station par gaadi mein chadhe: alanine wali pyruvic acid station par, glutamic acid wali α-ketoglutaric acid station par, aspartic acid wali oxaloacetic acid station par'",
+  "line 27 cheezein: ['Alanine', 'Glutamic acid', 'Aspartic acid', 'Station board'] -> ['sawaari']"
+ ],
+ "sawaal": {
+  "asked": 17,
+  "passed": 15,
+  "failed": [
+   "L3: zyada lights as a whole — zyada not lit",
+   "L14: zanjeer (upar) lights as a whole — zanjeer (upar) not lit"
+  ],
+  "unchecked": 34
+ }
+}
