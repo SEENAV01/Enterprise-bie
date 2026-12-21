@@ -1,0 +1,2260 @@
+{
+ "schema": "bie.line-tags/1",
+ "film": "h12-2b",
+ "heading": "12.2",
+ "vastu_kosh": [
+  {
+   "naam": "Glucose",
+   "asli_shakal": "chhe-kona chhalla (paanch carbon, ek oxygen), chhatha carbon CH₂OH ki poonch mein; har carbon par chhota number 1-6",
+   "rang": "hara",
+   "hilte_hisse": "ATP se phosphate leta hai; toot-ta hai",
+   "duniya": "Molecule paas se",
+   "scale": "anu",
+   "asli_naap": "lagbhag 0.9 nm",
+   "smiles": "OCC1OC(O)C(O)C(O)C1O",
+   "sutra": "C6H12O6"
+  },
+  {
+   "naam": "Fructose",
+   "asli_shakal": "paanch-kona chhalla (chaar carbon, ek oxygen), do CH₂OH bahar",
+   "rang": "pista hara",
+   "hilte_hisse": "phosphate leta hai",
+   "duniya": "Molecule paas se",
+   "scale": "anu",
+   "asli_naap": "lagbhag 0.8 nm",
+   "smiles": "OCC1(O)OC(CO)C(O)C1O",
+   "sutra": "C6H12O6"
+  },
+  {
+   "naam": "Sucrose",
+   "asli_shakal": "glucose ka chhe-kona aur fructose ka paanch-kona chhalla, beech mein oxygen ka pul",
+   "rang": "hara aur pista (do chhalle)",
+   "hilte_hisse": "beech ka jod khulta hai",
+   "duniya": "Molecule paas se",
+   "scale": "anu",
+   "asli_naap": "lagbhag 1.2 nm",
+   "smiles": "OCC1OC(OC2(CO)OC(CO)C(O)C2O)C(O)C(O)C1O",
+   "sutra": "C12H22O11"
+  },
+  {
+   "naam": "Starch",
+   "asli_shakal": "glucose ke chhallon ki lambi kadi (yahan teen glucose ka tukda); aloo aur anaaj mein safed daane",
+   "rang": "safed",
+   "hilte_hisse": "kadi toot kar alag glucose deti hai",
+   "duniya": "Godaam",
+   "scale": "anu",
+   "asli_naap": "ek daana 1-100 µm; kadi ka har glucose lagbhag 0.5 nm",
+   "smiles": "OCC1OC(OC2C(CO)OC(OC3C(CO)OC(O)C(O)C3O)C(O)C2O)C(O)C(O)C1O",
+   "sutra": "C18H32O16"
+  },
+  {
+   "naam": "Glucose-6-phosphate",
+   "asli_shakal": "glucose ka chhalla, chhathe carbon par phosphate",
+   "rang": "hara, narangi phosphate",
+   "hilte_hisse": "banawat badal kar paanch-kona chhalla banta hai",
+   "duniya": "Molecule paas se",
+   "scale": "anu",
+   "asli_naap": "lagbhag 1 nm",
+   "smiles": "OC1OC(COP(=O)(O)O)C(O)C(O)C1O",
+   "sutra": "C6H13O9P"
+  },
+  {
+   "naam": "Fructose-6-phosphate",
+   "asli_shakal": "fructose ka paanch-kona chhalla, chhathe carbon par phosphate",
+   "rang": "pista hara, narangi phosphate",
+   "hilte_hisse": "pehle carbon par doosra phosphate leta hai",
+   "duniya": "Molecule paas se",
+   "scale": "anu",
+   "asli_naap": "lagbhag 1 nm",
+   "smiles": "OCC1(O)OC(COP(=O)(O)O)C(O)C1O",
+   "sutra": "C6H13O9P"
+  },
+  {
+   "naam": "Fructose 1, 6-bisphosphate",
+   "asli_shakal": "fructose ka chhalla, carbon 1 aur carbon 6 dono siron par phosphate",
+   "rang": "pista hara, do narangi phosphate",
+   "hilte_hisse": "beech se (carbon 3 aur 4 ke beech) toot-ta hai",
+   "duniya": "Molecule paas se",
+   "scale": "anu",
+   "asli_naap": "lagbhag 1.2 nm",
+   "smiles": "O=P(O)(O)OCC1(O)OC(COP(=O)(O)O)C(O)C1O",
+   "sutra": "C6H14O12P2"
+  },
+  {
+   "naam": "DHAP",
+   "asli_shakal": "teen carbon ki seedhi kadi, beech ke carbon par C=O, ek sire par phosphate",
+   "rang": "lavender, narangi phosphate",
+   "hilte_hisse": "banawat badal kar PGAL banta hai",
+   "duniya": "Molecule paas se",
+   "scale": "anu",
+   "asli_naap": "lagbhag 0.7 nm",
+   "smiles": "O=C(CO)COP(=O)(O)O",
+   "sutra": "C3H7O6P"
+  },
+  {
+   "naam": "PGAL",
+   "asli_shakal": "teen carbon ki kadi, carbon 1 par aldehyde (CHO), carbon 3 par phosphate",
+   "rang": "indigo (gehra neela-jamuni), narangi phosphate",
+   "hilte_hisse": "do hydrogen deta hai, Pᵢ leta hai",
+   "duniya": "Molecule paas se",
+   "scale": "anu",
+   "asli_naap": "lagbhag 0.7 nm",
+   "smiles": "O=CC(O)COP(=O)(O)O",
+   "sutra": "C3H7O6P"
+  },
+  {
+   "naam": "BPGA",
+   "asli_shakal": "teen carbon ki kadi, carbon 1 aur carbon 3 par phosphate",
+   "rang": "firozi, do narangi phosphate",
+   "hilte_hisse": "carbon 1 wala phosphate ADP ko deta hai",
+   "duniya": "Molecule paas se",
+   "scale": "anu",
+   "asli_naap": "lagbhag 0.9 nm",
+   "smiles": "O=C(OP(=O)(O)O)C(O)COP(=O)(O)O",
+   "sutra": "C3H8O10P2"
+  },
+  {
+   "naam": "PGA",
+   "asli_shakal": "teen carbon ki kadi, carbon 1 par acid (COOH), carbon 3 par phosphate",
+   "rang": "halka firozi, narangi phosphate",
+   "hilte_hisse": "phosphate carbon 3 se carbon 2 par khisakta hai",
+   "duniya": "Molecule paas se",
+   "scale": "anu",
+   "asli_naap": "lagbhag 0.7 nm",
+   "smiles": "O=C(O)C(O)COP(=O)(O)O",
+   "sutra": "C3H7O7P"
+  },
+  {
+   "naam": "2-phosphoglycerate",
+   "asli_shakal": "teen carbon ki kadi, carbon 2 par phosphate, carbon 1 par COOH",
+   "rang": "teal (samudri hara), narangi phosphate",
+   "hilte_hisse": "paani ka ek molecule chhodta hai",
+   "duniya": "Molecule paas se",
+   "scale": "anu",
+   "asli_naap": "lagbhag 0.7 nm",
+   "smiles": "O=C(O)C(CO)OP(=O)(O)O",
+   "sutra": "C3H7O7P"
+  },
+  {
+   "naam": "PEP",
+   "asli_shakal": "teen carbon, carbon 2 aur 3 ke beech C=C, carbon 2 par phosphate",
+   "rang": "gulabi, narangi phosphate",
+   "hilte_hisse": "phosphate ADP ko deta hai",
+   "duniya": "Molecule paas se",
+   "scale": "anu",
+   "asli_naap": "lagbhag 0.6 nm",
+   "smiles": "C=C(OP(=O)(O)O)C(=O)O",
+   "sutra": "C3H5O6P"
+  },
+  {
+   "naam": "Pyruvic acid",
+   "asli_shakal": "teen carbon: CH₃, C=O aur COOH",
+   "rang": "maroon",
+   "hilte_hisse": "H⁺ chhodta hai; teen raaston par jaata hai",
+   "duniya": "Molecule paas se",
+   "scale": "anu",
+   "asli_naap": "lagbhag 0.5 nm",
+   "smiles": "CC(=O)C(=O)O",
+   "sutra": "C3H4O3"
+  },
+  {
+   "naam": "Pyruvate",
+   "asli_shakal": "pyruvic acid jaisa, par acid wala sira COO⁻ (H⁺ ke bina)",
+   "rang": "maroon",
+   "hilte_hisse": "nahi",
+   "duniya": "Molecule paas se",
+   "scale": "anu",
+   "asli_naap": "lagbhag 0.5 nm",
+   "smiles": "CC(=O)C(=O)[O-]",
+   "sutra": "C3H3O3"
+  },
+  {
+   "naam": "ATP",
+   "asli_shakal": "adenine, ribose aur teen phosphate ki ladi",
+   "rang": "gehra sunehra",
+   "hilte_hisse": "aakhri phosphate de kar ADP ban jaata hai",
+   "duniya": "Molecule paas se",
+   "scale": "anu",
+   "asli_naap": "lagbhag 1.2 nm",
+   "smiles": "Nc1ncnc2c1ncn2C1OC(COP(=O)(O)OP(=O)(O)OP(=O)(O)O)C(O)C1O",
+   "sutra": "C10H16N5O13P3"
+  },
+  {
+   "naam": "ADP",
+   "asli_shakal": "adenine, ribose aur do phosphate ki ladi, teesre phosphate ki khaali jagah",
+   "rang": "halka sunehra",
+   "hilte_hisse": "phosphate le kar ATP ban jaata hai",
+   "duniya": "Molecule paas se",
+   "scale": "anu",
+   "asli_naap": "lagbhag 1 nm",
+   "smiles": "Nc1ncnc2c1ncn2C1OC(COP(=O)(O)OP(=O)(O)O)C(O)C1O",
+   "sutra": "C10H15N5O10P2"
+  },
+  {
+   "naam": "NAD⁺",
+   "asli_shakal": "do nucleotide jude: nicotinamide wala sira (electron lene wala) aur adenine wala sira, beech mein do phosphate",
+   "rang": "halka magenta",
+   "hilte_hisse": "nicotinamide sira do electron aur ek proton leta hai",
+   "duniya": "Molecule paas se",
+   "scale": "anu",
+   "asli_naap": "lagbhag 1.5 nm",
+   "smiles": "NC(=O)c1ccc[n+](c1)C1OC(COP(=O)(O)OP(=O)(O)OCC2OC(n3cnc4c(N)ncnc43)C(O)C2O)C(O)C1O",
+   "sutra": "C21H28N7O14P2"
+  },
+  {
+   "naam": "NADH",
+   "asli_shakal": "NAD⁺ jaisa, nicotinamide sire par electron aur hydrogen bhare",
+   "rang": "gehra magenta",
+   "hilte_hisse": "electron aage de sakta hai",
+   "duniya": "Molecule paas se",
+   "scale": "anu",
+   "asli_naap": "lagbhag 1.5 nm",
+   "smiles": "NC(=O)C1=CN(C=CC1)C1OC(COP(=O)(O)OP(=O)(O)OCC2OC(n3cnc4c(N)ncnc43)C(O)C2O)C(O)C1O",
+   "sutra": "C21H29N7O14P2"
+  },
+  {
+   "naam": "NADP⁺",
+   "asli_shakal": "NAD⁺ jaisa, par adenine wale ribose par ek phosphate zyada",
+   "rang": "halka baingani",
+   "hilte_hisse": "nahi",
+   "duniya": "Molecule paas se",
+   "scale": "anu",
+   "asli_naap": "lagbhag 1.6 nm",
+   "smiles": "NC(=O)c1ccc[n+](c1)C1OC(COP(=O)(O)OP(=O)(O)OCC2OC(n3cnc4c(N)ncnc43)C(OP(=O)(O)O)C2O)C(O)C1O",
+   "sutra": "C21H29N7O17P3"
+  },
+  {
+   "naam": "NADPH",
+   "asli_shakal": "NADP⁺ jaisa, nicotinamide sire par electron aur hydrogen bhare",
+   "rang": "gehra baingani",
+   "hilte_hisse": "Calvin cycle mein electron deta hai",
+   "duniya": "Calvin cycle ka kona",
+   "scale": "anu",
+   "asli_naap": "lagbhag 1.6 nm",
+   "smiles": "NC(=O)C1=CN(C=CC1)C1OC(COP(=O)(O)OP(=O)(O)OCC2OC(n3cnc4c(N)ncnc43)C(OP(=O)(O)O)C2O)C(O)C1O",
+   "sutra": "C21H30N7O17P3"
+  },
+  {
+   "naam": "Pᵢ",
+   "asli_shakal": "akela phosphate: beech mein P, chaar O",
+   "rang": "narangi",
+   "hilte_hisse": "tairta hai, judta hai",
+   "duniya": "Molecule paas se",
+   "scale": "anu",
+   "asli_naap": "lagbhag 0.5 nm",
+   "smiles": "OP(=O)(O)O",
+   "sutra": "H3O4P"
+  },
+  {
+   "naam": "H₂O",
+   "asli_shakal": "ek O, do H",
+   "rang": "neela-safed",
+   "hilte_hisse": "toot-ta hai, bahar nikalta hai",
+   "duniya": "Molecule paas se",
+   "scale": "anu",
+   "asli_naap": "lagbhag 0.3 nm",
+   "smiles": "O",
+   "sutra": "H2O"
+  },
+  {
+   "naam": "CO₂",
+   "asli_shakal": "seedha molecule O=C=O",
+   "rang": "dhoosar",
+   "hilte_hisse": "bahar nikalti hai, judti hai",
+   "duniya": "Mitochondria ke andar",
+   "scale": "anu",
+   "asli_naap": "lagbhag 0.33 nm",
+   "smiles": "O=C=O",
+   "sutra": "CO2"
+  },
+  {
+   "naam": "O₂",
+   "asli_shakal": "do O jude",
+   "rang": "halka aasmani",
+   "hilte_hisse": "lau mein jaata hai; raaste ke aakhir mein electron leta hai",
+   "duniya": "Jalti teeli",
+   "scale": "anu",
+   "asli_naap": "lagbhag 0.3 nm",
+   "smiles": "O=O",
+   "sutra": "O2"
+  },
+  {
+   "naam": "RuBP",
+   "asli_shakal": "paanch carbon ki kadi, dono siron par phosphate",
+   "rang": "khaki, do narangi phosphate",
+   "hilte_hisse": "CO₂ se judta hai",
+   "duniya": "Calvin cycle ka kona",
+   "scale": "anu",
+   "asli_naap": "lagbhag 1 nm",
+   "smiles": "O=C(COP(=O)(O)O)C(O)C(O)COP(=O)(O)O",
+   "sutra": "C5H12O11P2"
+  },
+  {
+   "naam": "Lactic acid",
+   "asli_shakal": "teen carbon: CH₃, CH(OH) aur COOH",
+   "rang": "doodhiya safed",
+   "hilte_hisse": "nahi",
+   "duniya": "Pyruvic acid ka chaurasta",
+   "scale": "anu",
+   "asli_naap": "lagbhag 0.5 nm",
+   "smiles": "CC(O)C(=O)O",
+   "sutra": "C3H6O3"
+  },
+  {
+   "naam": "Ethanol",
+   "asli_shakal": "do carbon: CH₃-CH₂-OH",
+   "rang": "halka peela",
+   "hilte_hisse": "nahi",
+   "duniya": "Pyruvic acid ka chaurasta",
+   "scale": "anu",
+   "asli_naap": "lagbhag 0.4 nm",
+   "smiles": "CCO",
+   "sutra": "C2H6O"
+  },
+  {
+   "naam": "H⁺",
+   "asli_shakal": "akela proton, chhota gola, upar plus",
+   "rang": "laal",
+   "hilte_hisse": "chhoot kar tairta hai",
+   "duniya": "Molecule paas se",
+   "scale": "kan",
+   "asli_naap": "atom se lagbhag 1 lakh guna chhota"
+  },
+  {
+   "naam": "Electron",
+   "asli_shakal": "chhota chamakta gola e⁻",
+   "rang": "neela",
+   "hilte_hisse": "ek molecule se doosre tak jaata hai",
+   "duniya": "Hydrogen atom paas se",
+   "scale": "kan",
+   "asli_naap": "bindu jaisa"
+  },
+  {
+   "naam": "Hydrogen atom",
+   "asli_shakal": "beech mein proton, saath mein electron",
+   "rang": "laal proton, neela electron",
+   "hilte_hisse": "PGAL se hat kar NAD⁺ tak jaata hai; khul kar proton aur electron dikhata hai",
+   "duniya": "Hydrogen atom paas se",
+   "scale": "kan",
+   "asli_naap": "lagbhag 0.1 nm"
+  },
+  {
+   "naam": "Carbon",
+   "asli_shakal": "ginti ka kaala moti: molecule ka har carbon ek moti",
+   "rang": "kaala",
+   "hilte_hisse": "chamakta hai, gina jaata hai",
+   "duniya": "Molecule paas se",
+   "scale": "kan",
+   "asli_naap": "carbon atom lagbhag 0.15 nm"
+  },
+  {
+   "naam": "Enzyme",
+   "asli_shakal": "bada muda hua protein, beech mein gadda (active site)",
+   "rang": "halka dhoosar",
+   "hilte_hisse": "gadda molecule ko pakadta aur chhodta hai, khud waisa ka waisa",
+   "duniya": "Molecule paas se",
+   "scale": "anu",
+   "asli_naap": "lagbhag 5-10 nm"
+  },
+  {
+   "naam": "Invertase",
+   "asli_shakal": "bada protein enzyme, gadde mein sucrose ki jagah",
+   "rang": "matmaila peela",
+   "hilte_hisse": "sucrose pakad kar beech ka jod kholta hai",
+   "duniya": "Molecule paas se",
+   "scale": "anu",
+   "asli_naap": "lagbhag 8-10 nm"
+  },
+  {
+   "naam": "Hexokinase",
+   "asli_shakal": "do lobe wala protein, glucose aane par jabde ki tarah band",
+   "rang": "jaitooni hara",
+   "hilte_hisse": "jabda khulta-band hota hai",
+   "duniya": "Molecule paas se",
+   "scale": "anu",
+   "asli_naap": "lagbhag 8-10 nm"
+  },
+  {
+   "naam": "Fructokinase",
+   "asli_shakal": "chhota kinase protein",
+   "rang": "halka jaitooni",
+   "hilte_hisse": "fructose pakadta hai",
+   "duniya": "Molecule paas se",
+   "scale": "anu",
+   "asli_naap": "lagbhag 6-8 nm"
+  },
+  {
+   "naam": "Phosphofructokinase",
+   "asli_shakal": "chaar hisson wala bada protein",
+   "rang": "taamba",
+   "hilte_hisse": "fructose-6-phosphate pakadta hai",
+   "duniya": "Molecule paas se",
+   "scale": "anu",
+   "asli_naap": "lagbhag 10-15 nm"
+  },
+  {
+   "naam": "Aldolase",
+   "asli_shakal": "chaar hisson wala gol protein",
+   "rang": "slate neela",
+   "hilte_hisse": "molecule ko beech se kaat-ta hai",
+   "duniya": "Molecule paas se",
+   "scale": "anu",
+   "asli_naap": "lagbhag 8-10 nm"
+  },
+  {
+   "naam": "Triose phosphate isomerase",
+   "asli_shakal": "do barrel jaise hisson wala protein",
+   "rang": "halka gulabi-bhoora",
+   "hilte_hisse": "DHAP pakad kar PGAL banata hai",
+   "duniya": "Molecule paas se",
+   "scale": "anu",
+   "asli_naap": "lagbhag 5-7 nm"
+  },
+  {
+   "naam": "Glyceraldehyde-3-phosphate dehydrogenase",
+   "asli_shakal": "chaar hisson wala protein, har hisse mein NAD⁺ ki jagah",
+   "rang": "bhoora-baingani",
+   "hilte_hisse": "PGAL se hydrogen hata kar NAD⁺ ko deta hai",
+   "duniya": "Molecule paas se",
+   "scale": "anu",
+   "asli_naap": "lagbhag 8-10 nm"
+  },
+  {
+   "naam": "Phosphoglycerate kinase",
+   "asli_shakal": "do lobe, beech mein kabze jaisa mod",
+   "rang": "kaansa",
+   "hilte_hisse": "lobe band ho kar phosphate BPGA se ADP par deta hai",
+   "duniya": "Molecule paas se",
+   "scale": "anu",
+   "asli_naap": "lagbhag 6-8 nm"
+  },
+  {
+   "naam": "Enolase",
+   "asli_shakal": "do hisson wala protein",
+   "rang": "dhoosar-hara",
+   "hilte_hisse": "2-phosphoglycerate se paani nikaalta hai",
+   "duniya": "Molecule paas se",
+   "scale": "anu",
+   "asli_naap": "lagbhag 6-8 nm"
+  },
+  {
+   "naam": "Pyruvate kinase",
+   "asli_shakal": "chaar hisson wala bada protein",
+   "rang": "gehra taamba",
+   "hilte_hisse": "PEP ka phosphate ADP ko deta hai",
+   "duniya": "Molecule paas se",
+   "scale": "anu",
+   "asli_naap": "lagbhag 10-12 nm"
+  },
+  {
+   "naam": "Glucose transporter",
+   "asli_shakal": "membrane ke aar-paar nali wala protein",
+   "rang": "ret jaisa bhoora",
+   "hilte_hisse": "khulna-band: kabhi bahar ki or khula, kabhi andar ki or",
+   "duniya": "Cell membrane paas se",
+   "scale": "anu",
+   "asli_naap": "lagbhag 5 nm chauda"
+  },
+  {
+   "naam": "Stomata",
+   "asli_shakal": "patti ki satah par do sem jaisi rakshak koshikaon ke beech ka chhed",
+   "rang": "gehra hara",
+   "hilte_hisse": "chhed khulta-band hota hai",
+   "duniya": "Paudhe ki saans",
+   "scale": "koshika",
+   "asli_naap": "lagbhag 10-40 µm lamba chhed"
+  },
+  {
+   "naam": "Lenticels",
+   "asli_shakal": "tane ki chhaal par ubhre halke dhabbe, dheeli koshikaon wale chhed",
+   "rang": "safed-bhoore dhabbe",
+   "hilte_hisse": "nahi (hawa guzarti hai)",
+   "duniya": "Paudhe ki saans",
+   "scale": "sharir",
+   "asli_naap": "lagbhag 1-5 mm"
+  },
+  {
+   "naam": "Lau",
+   "asli_shakal": "spirit lamp ki lau",
+   "rang": "peeli-narangi",
+   "hilte_hisse": "lahraati hai",
+   "duniya": "Jalti cheeni",
+   "scale": "roz",
+   "asli_naap": "lagbhag 3-5 cm oonchi"
+  },
+  {
+   "naam": "Garmi",
+   "asli_shakal": "upar uthti garam hawa ki lehrein",
+   "rang": "laal-narangi",
+   "hilte_hisse": "failti hai",
+   "duniya": "Jalti cheeni",
+   "scale": "roz",
+   "asli_naap": "nahi (lehrein)"
+  },
+  {
+   "naam": "Seedhi",
+   "asli_shakal": "patthar ki chhoti-chhoti seedhiyan, upar se neeche",
+   "rang": "patthar dhoosar",
+   "hilte_hisse": "nahi",
+   "duniya": "Energy ki seedhi",
+   "scale": "abstract",
+   "asli_naap": "nahi (upma)"
+  },
+  {
+   "naam": "Teeli",
+   "asli_shakal": "stand mein khadi jalti maachis ki teeli",
+   "rang": "lakdi bhoori, laal masala, peeli lau",
+   "hilte_hisse": "lau jalti hai, bujh jaati hai",
+   "duniya": "Jalti teeli",
+   "scale": "roz",
+   "asli_naap": "lagbhag 5 cm"
+  },
+  {
+   "naam": "Kaanch ka jar",
+   "asli_shakal": "ulta paardarshi kaanch ka jar",
+   "rang": "paardarshi",
+   "hilte_hisse": "upar se utar kar teeli dhak leta hai",
+   "duniya": "Jalti teeli",
+   "scale": "roz",
+   "asli_naap": "lagbhag 15 cm"
+  },
+  {
+   "naam": "O₂ ka nishaan",
+   "asli_shakal": "gol nishaan jisme 'O₂' likha",
+   "rang": "halka aasmani; O₂ na ho to laal ✕",
+   "hilte_hisse": "kat jaata hai",
+   "duniya": "Cell ka naksha",
+   "scale": "abstract",
+   "asli_naap": "nahi (nishaan)"
+  },
+  {
+   "naam": "Cell",
+   "asli_shakal": "aadha kata cell: bahar membrane, andar nucleus aur mitochondria",
+   "rang": "halka peela-gulabi",
+   "hilte_hisse": "nahi",
+   "duniya": "Cell ka naksha",
+   "scale": "koshika",
+   "asli_naap": "lagbhag 10-100 µm"
+  },
+  {
+   "naam": "Cytoplasm",
+   "asli_shakal": "cell ke andar ka gaadha, halka daanedaar dravya",
+   "rang": "halka peela",
+   "hilte_hisse": "chamakta hai",
+   "duniya": "Cell ka naksha",
+   "scale": "koshika",
+   "asli_naap": "poore cell mein"
+  },
+  {
+   "naam": "Nucleus",
+   "asli_shakal": "do-parat jhilli mein band gol kendrak, andar DNA",
+   "rang": "baingani",
+   "hilte_hisse": "nahi",
+   "duniya": "Cell ka naksha",
+   "scale": "koshika",
+   "asli_naap": "lagbhag 5-10 µm"
+  },
+  {
+   "naam": "Mitochondria",
+   "asli_shakal": "sem jaisa, do jhilli, andar mudi pattiyan (cristae)",
+   "rang": "eent laal",
+   "hilte_hisse": "nahi",
+   "duniya": "Cell ka naksha",
+   "scale": "koshika",
+   "asli_naap": "lagbhag 0.5-1 µm chauda, 1-5 µm lamba"
+  },
+  {
+   "naam": "Cell membrane",
+   "asli_shakal": "do-parat lipid jhilli, sir aur poonch dikhein",
+   "rang": "gulabi",
+   "hilte_hisse": "nahi",
+   "duniya": "Cell membrane paas se",
+   "scale": "koshika",
+   "asli_naap": "lagbhag 5-10 nm moti"
+  },
+  {
+   "naam": "Energy ki patti",
+   "asli_shakal": "khade dande jaisi patti: bhara hissa aur khaali hissa",
+   "rang": "bhara sunehra-peela, khaali dhoosar",
+   "hilte_hisse": "bharti-khaali hoti hai, tukdon mein bant-ti hai",
+   "duniya": "Glycolysis ek nazar mein",
+   "scale": "abstract",
+   "asli_naap": "nahi (chart)"
+  },
+  {
+   "naam": "Energy ki chingari",
+   "asli_shakal": "chhoti chamakti chingari",
+   "rang": "safed-peeli",
+   "hilte_hisse": "chalti hai, jod mein bharti hai",
+   "duniya": "Molecule paas se",
+   "scale": "abstract",
+   "asli_naap": "nahi"
+  },
+  {
+   "naam": "Das kadamon ki kadi",
+   "asli_shakal": "das gol padaav ki kadi, teen gheron mein: 1-3, 4-5, 6-10",
+   "rang": "kharcha laal, tootna dhoosar, kamaai hara",
+   "hilte_hisse": "padaav ek-ek chamakte hain",
+   "duniya": "Glycolysis ek nazar mein",
+   "scale": "abstract",
+   "asli_naap": "nahi (diagram)"
+  },
+  {
+   "naam": "Gustav Embden",
+   "asli_shakal": "asli chehra (purani photo, licence ke saath)",
+   "rang": "shyaam-shwet photo",
+   "hilte_hisse": "sir halka hilta hai",
+   "duniya": "Teen vaigyanik",
+   "scale": "roz",
+   "asli_naap": "insaan jitne"
+  },
+  {
+   "naam": "Otto Meyerhof",
+   "asli_shakal": "asli chehra (purani photo, licence ke saath)",
+   "rang": "shyaam-shwet photo",
+   "hilte_hisse": "sir halka hilta hai",
+   "duniya": "Teen vaigyanik",
+   "scale": "roz",
+   "asli_naap": "insaan jitne"
+  },
+  {
+   "naam": "J. Parnas",
+   "asli_shakal": "asli chehra (purani photo, licence ke saath)",
+   "rang": "shyaam-shwet photo",
+   "hilte_hisse": "sir halka hilta hai",
+   "duniya": "Teen vaigyanik",
+   "scale": "roz",
+   "asli_naap": "insaan jitne"
+  },
+  {
+   "naam": "Bacteria",
+   "asli_shakal": "chhad jaisa ek cell, bina nucleus ke, andar khula DNA",
+   "rang": "halka hara-neela",
+   "hilte_hisse": "halka tairta hai",
+   "duniya": "Jeevon ki kataar",
+   "scale": "koshika",
+   "asli_naap": "lagbhag 1-2 µm"
+  },
+  {
+   "naam": "Paudha",
+   "asli_shakal": "gamle mein hara paudha: jad, tana, pattiyan",
+   "rang": "hara",
+   "hilte_hisse": "pattiyan halki hilti hain",
+   "duniya": "Jeevon ki kataar",
+   "scale": "sharir",
+   "asli_naap": "lagbhag 30-50 cm"
+  },
+  {
+   "naam": "Insaan",
+   "asli_shakal": "khada insaan, photo jaisa",
+   "rang": "twacha ke rang",
+   "hilte_hisse": "saans leta hai",
+   "duniya": "Jeevon ki kataar",
+   "scale": "sharir",
+   "asli_naap": "lagbhag 1.6 m"
+  },
+  {
+   "naam": "Yeast",
+   "asli_shakal": "gol-andakaar ek cell, andar jhilli wala nucleus, kinare par kali (bud)",
+   "rang": "kreem",
+   "hilte_hisse": "nahi",
+   "duniya": "Prokaryote aur eukaryote",
+   "scale": "koshika",
+   "asli_naap": "lagbhag 5-10 µm"
+  },
+  {
+   "naam": "Roshni",
+   "asli_shakal": "upar se aati kiran",
+   "rang": "sunehri",
+   "hilte_hisse": "girti hai",
+   "duniya": "Photolysis ki yaad",
+   "scale": "abstract",
+   "asli_naap": "nahi (kiran)"
+  },
+  {
+   "naam": "Chalti patti",
+   "asli_shakal": "lambi rubber ki conveyor belt, roller par; mazdoor 5 ke baad do patti",
+   "rang": "kaali",
+   "hilte_hisse": "chalti hai; do patti mein bant-ti hai",
+   "duniya": "Kaarkhaana",
+   "scale": "roz",
+   "asli_naap": "lagbhag 20 m"
+  },
+  {
+   "naam": "Mazdoor",
+   "asli_shakal": "das mazdoor, vardi aur topi, topi par 1 se 10 number",
+   "rang": "neeli vardi, peeli topi",
+   "hilte_hisse": "haath chalate hain: jodna, kaatna, nikaalna, pakadna",
+   "duniya": "Kaarkhaana",
+   "scale": "roz",
+   "asli_naap": "insaan jitne"
+  },
+  {
+   "naam": "Maal",
+   "asli_shakal": "patti par chalta tukda, chhe khaane (chhe carbon); kat kar teen-teen khaane ke do tukde",
+   "rang": "hara",
+   "hilte_hisse": "aage badhta hai, kunde lagte hain, kat-ta hai",
+   "duniya": "Kaarkhaana",
+   "scale": "roz",
+   "asli_naap": "lagbhag 50 cm"
+  },
+  {
+   "naam": "ATP ka sikka",
+   "asli_shakal": "gol sikka, upar 'ATP'",
+   "rang": "gehra sunehra",
+   "hilte_hisse": "tokri aur mazdooron ke beech aata-jaata hai",
+   "duniya": "Kaarkhaana",
+   "scale": "roz",
+   "asli_naap": "lagbhag 3 cm"
+  },
+  {
+   "naam": "Khaali trolley",
+   "asli_shakal": "chhoti khaali haath-trolley, upar 'NAD⁺'",
+   "rang": "halka magenta",
+   "hilte_hisse": "bharti hai",
+   "duniya": "Kaarkhaana",
+   "scale": "roz",
+   "asli_naap": "lagbhag 1 m"
+  },
+  {
+   "naam": "Bhari trolley",
+   "asli_shakal": "chamakte maal (electron) se bhari trolley, upar 'NADH'",
+   "rang": "gehra magenta",
+   "hilte_hisse": "aage chali jaati hai",
+   "duniya": "Kaarkhaana",
+   "scale": "roz",
+   "asli_naap": "lagbhag 1 m"
+  },
+  {
+   "naam": "Hisaab-patti",
+   "asli_shakal": "kaala board, khaane: 'ATP: laga / bana' aur 'NADH + H⁺: bana'",
+   "rang": "kaala board, safed chaak",
+   "hilte_hisse": "ank badalte hain",
+   "duniya": "Kaarkhaana",
+   "scale": "abstract",
+   "asli_naap": "lagbhag 1 m"
+  },
+  {
+   "naam": "Do darwaze",
+   "asli_shakal": "patti ke shuru mein do darwaze, ek par 'Glucose', ek par 'Fructose'",
+   "rang": "hara aur pista",
+   "hilte_hisse": "khulte hain",
+   "duniya": "Kaarkhaana",
+   "scale": "roz",
+   "asli_naap": "lagbhag 2 m oonche"
+  },
+  {
+   "naam": "Kunda",
+   "asli_shakal": "dhaatu ka pakadne wala kunda",
+   "rang": "narangi",
+   "hilte_hisse": "lagta hai, aadhe ke saath jaata hai",
+   "duniya": "Bhaari baksa",
+   "scale": "roz",
+   "asli_naap": "lagbhag 10 cm"
+  },
+  {
+   "naam": "Patti",
+   "asli_shakal": "hari patti",
+   "rang": "hara",
+   "hilte_hisse": "nahi",
+   "duniya": "Paudhe mein sugar ka safar",
+   "scale": "sharir",
+   "asli_naap": "lagbhag 5-10 cm"
+  },
+  {
+   "naam": "Jad",
+   "asli_shakal": "zameen ke andar ki jadein",
+   "rang": "halka bhoora",
+   "hilte_hisse": "nahi",
+   "duniya": "Paudhe mein sugar ka safar",
+   "scale": "sharir",
+   "asli_naap": "dasiyon cm"
+  },
+  {
+   "naam": "Phal",
+   "asli_shakal": "shaakha par laga phal, andar beej",
+   "rang": "laal",
+   "hilte_hisse": "nahi",
+   "duniya": "Paudhe mein sugar ka safar",
+   "scale": "sharir",
+   "asli_naap": "lagbhag 5 cm"
+  },
+  {
+   "naam": "Cheeni",
+   "asli_shakal": "safed chamakte daane (crystal)",
+   "rang": "safed",
+   "hilte_hisse": "chai mein girti aur ghulti hai",
+   "duniya": "Rasoi",
+   "scale": "roz",
+   "asli_naap": "ek daana lagbhag 0.5-1 mm"
+  },
+  {
+   "naam": "Chai ka cup",
+   "asli_shakal": "chai se bhara cup",
+   "rang": "safed cup, bhoori chai",
+   "hilte_hisse": "bhaap uthti hai",
+   "duniya": "Rasoi",
+   "scale": "roz",
+   "asli_naap": "lagbhag 8 cm"
+  },
+  {
+   "naam": "Chammach",
+   "asli_shakal": "chhota chammach",
+   "rang": "chaandi",
+   "hilte_hisse": "jhuk kar cheeni daalta hai",
+   "duniya": "Rasoi",
+   "scale": "roz",
+   "asli_naap": "lagbhag 12 cm"
+  },
+  {
+   "naam": "Aloo",
+   "asli_shakal": "bhoora chhilka, andar safed; aadha kata to starch ke daane",
+   "rang": "bhoora",
+   "hilte_hisse": "aankhon se ankur nikalte hain; naram aur jhurridaar hota hai",
+   "duniya": "Godaam",
+   "scale": "roz",
+   "asli_naap": "lagbhag 6-10 cm"
+  },
+  {
+   "naam": "Chawal",
+   "asli_shakal": "lambe safed daane",
+   "rang": "safed",
+   "hilte_hisse": "nahi",
+   "duniya": "Rasoi",
+   "scale": "roz",
+   "asli_naap": "lagbhag 6-7 mm"
+  },
+  {
+   "naam": "Gehun",
+   "asli_shakal": "sunehre daane",
+   "rang": "sunehra-bhoora",
+   "hilte_hisse": "nahi",
+   "duniya": "Rasoi",
+   "scale": "roz",
+   "asli_naap": "lagbhag 6 mm"
+  },
+  {
+   "naam": "Ankur",
+   "asli_shakal": "aloo ki aankh se nikla patla ankur",
+   "rang": "safed-peela",
+   "hilte_hisse": "badhta hai",
+   "duniya": "Godaam",
+   "scale": "roz",
+   "asli_naap": "kuch mm se kuch cm"
+  },
+  {
+   "naam": "Ankurit gehun",
+   "asli_shakal": "geele kapde par gehun ke daane, chhote safed ankur",
+   "rang": "sunehra, safed ankur",
+   "hilte_hisse": "ankur badhte hain",
+   "duniya": "Rasoi",
+   "scale": "roz",
+   "asli_naap": "daana lagbhag 6 mm"
+  },
+  {
+   "naam": "Ankurit chane",
+   "asli_shakal": "chane ke daane, safed ankur",
+   "rang": "halka bhoora, safed ankur",
+   "hilte_hisse": "ankur badhte hain",
+   "duniya": "Rasoi",
+   "scale": "roz",
+   "asli_naap": "daana lagbhag 8-10 mm"
+  },
+  {
+   "naam": "Akshar ke patte",
+   "asli_shakal": "lakdi ke chaukor patte, har ek par ek akshar (r, a, s)",
+   "rang": "lakdi rang, kaale akshar",
+   "hilte_hisse": "jagah badalte hain",
+   "duniya": "Akshar ke patte",
+   "scale": "roz",
+   "asli_naap": "lagbhag 5 cm"
+  },
+  {
+   "naam": "Bhaari baksa",
+   "asli_shakal": "lakdi ka lamba bhaari baksa",
+   "rang": "lakdi bhoora",
+   "hilte_hisse": "beech se kat-ta hai",
+   "duniya": "Bhaari baksa",
+   "scale": "roz",
+   "asli_naap": "lagbhag 1 m lamba"
+  },
+  {
+   "naam": "Aari",
+   "asli_shakal": "daantedaar aari",
+   "rang": "chaandi",
+   "hilte_hisse": "aage-peeche chalti hai",
+   "duniya": "Bhaari baksa",
+   "scale": "roz",
+   "asli_naap": "lagbhag 60 cm"
+  },
+  {
+   "naam": "Glycolysis figure",
+   "asli_shakal": "BIE ka apna figure: upar se neeche neeli teer-kadi, bagal mein narangi teer, neeche '2 ×' wale padaav",
+   "rang": "safed par neele teer, narangi bagal ke teer",
+   "hilte_hisse": "padaav judte aur chamakte hain",
+   "duniya": "Glycolysis figure",
+   "scale": "abstract",
+   "asli_naap": "nahi (diagram)"
+  },
+  {
+   "naam": "Galat soch",
+   "asli_shakal": "soch ke halke badal mein galat chitra",
+   "rang": "dhoosar",
+   "hilte_hisse": "toot jaati hai",
+   "duniya": "Molecule paas se",
+   "scale": "abstract",
+   "asli_naap": "nahi"
+  },
+  {
+   "naam": "Class 10 ki kitaab",
+   "asli_shakal": "khuli science ki kitaab, oxidation wala panna",
+   "rang": "safed panne",
+   "hilte_hisse": "panna palat-ta hai",
+   "duniya": "Class 10 ki kitaab",
+   "scale": "roz",
+   "asli_naap": "lagbhag 28 cm"
+  },
+  {
+   "naam": "Krebs' cycle",
+   "asli_shakal": "mitochondria ke andar gol pahiya, stations par molecule",
+   "rang": "sarson peela",
+   "hilte_hisse": "stations gol ghoomte hain, CO₂ nikalti hai",
+   "duniya": "Mitochondria ke andar",
+   "scale": "abstract",
+   "asli_naap": "nahi (diagram)"
+  },
+  {
+   "naam": "Chamakti bindu",
+   "asli_shakal": "chhota chamakta bindu",
+   "rang": "safed-peela",
+   "hilte_hisse": "figure par upar se neeche chalta hai",
+   "duniya": "Glycolysis figure",
+   "scale": "abstract",
+   "asli_naap": "nahi"
+  }
+ ],
+ "duniya": [
+  {
+   "naam": "Paudhe ki saans",
+   "scale": "sharir",
+   "jagahen": [
+    "bahar ki hawa",
+    "patti ki satah",
+    "stomata",
+    "tane ki chhaal",
+    "lenticels",
+    "andar"
+   ],
+   "cheezon_ki_jagah": "Baayein patti ki satah paas se, khule stomata; daayein tane ki chhaal par lenticels ke ubhre chhed; upar bahar ki hawa, neeche paudhe ka andar.",
+   "misaal_ka_mel": "",
+   "peeche_chalti": "hawa stomata aur lenticels se andar-bahar aati-jaati rahe: O₂ andar, CO₂ bahar"
+  },
+  {
+   "naam": "Jalti cheeni",
+   "scale": "roz",
+   "jagahen": [
+    "mez",
+    "spirit lamp ki lau",
+    "chammach",
+    "upar ki hawa"
+   ],
+   "cheezon_ki_jagah": "Mez par spirit lamp; lau ke upar chammach mein glucose ka safed choorn; upar garmi ki lehron ki jagah.",
+   "misaal_ka_mel": "",
+   "peeche_chalti": "lau jalti rahe aur garmi ki lehrein upar uthti rahein"
+  },
+  {
+   "naam": "Energy ki seedhi",
+   "scale": "abstract",
+   "jagahen": [
+    "seedhi ka upar",
+    "seedhi ke kadam",
+    "seedhi ka neeche",
+    "kadamon ke bagal"
+   ],
+   "cheezon_ki_jagah": "Bagal se: upar glucose, neeche tak chhote-chhote kadam; kuch kadamon ke bagal mein ATP pakadne ki jagah.",
+   "misaal_ka_mel": "seedhi ka har kadam = ek reaction; ek kadam utarna = thodi energy nikalna; bagal mein pakda ATP = kadam ki energy jo bachi",
+   "peeche_chalti": ""
+  },
+  {
+   "naam": "Jalti teeli",
+   "scale": "roz",
+   "jagahen": [
+    "teeli ki lau",
+    "kaanch ka jar (upar)",
+    "aas-paas ki hawa"
+   ],
+   "cheezon_ki_jagah": "Mez par stand mein khadi jalti teeli; upar latka ulta kaanch ka jar; aas-paas hawa mein O₂ ke chhote kan.",
+   "misaal_ka_mel": "",
+   "peeche_chalti": "jab tak jar na dhake, hawa se O₂ ke kan lau ki or jaate rahein"
+  },
+  {
+   "naam": "Cell ka naksha",
+   "scale": "koshika",
+   "jagahen": [
+    "bahar",
+    "cell membrane",
+    "cytoplasm",
+    "nucleus",
+    "mitochondria"
+   ],
+   "cheezon_ki_jagah": "Ek cell aadha kata, thoda upar se: bahar gulabi membrane, beech mein baingani nucleus, cytoplasm mein idhar-udhar chaar-paanch mitochondria; nucleus aur mitochondria ke beech khula cytoplasm glycolysis ki jagah.",
+   "misaal_ka_mel": "",
+   "peeche_chalti": "khule cytoplasm mein glucose ke molecule aate rahein aur glycolysis ki halki chamak chalti rahe"
+  },
+  {
+   "naam": "Glycolysis ek nazar mein",
+   "scale": "anu",
+   "jagahen": [
+    "baayein: andar aata glucose",
+    "beech: glycolysis ki kadi",
+    "daayein: bahar aate pyruvic acid",
+    "neeche: energy patti",
+    "upar: bade shabdon ki jagah"
+   ],
+   "cheezon_ki_jagah": "Baayein se daayein: glucose andar, beech mein das kadamon ki kadi (teen rang ke ghere), daayein do pyruvic acid; neeche energy ki patti; upar bade shabdon ki jagah.",
+   "misaal_ka_mel": "",
+   "peeche_chalti": ""
+  },
+  {
+   "naam": "Photolysis ki yaad",
+   "scale": "anu",
+   "jagahen": [
+    "upar: roshni",
+    "beech: paani",
+    "bagal: O₂, H⁺ aur electron"
+   ],
+   "cheezon_ki_jagah": "Chhota kona, chapter 11 ki yaad: upar se roshni, beech mein paani ke molecule; tootne par O₂ upar, H⁺ aur electron bagal mein.",
+   "misaal_ka_mel": "",
+   "peeche_chalti": "roshni girti rahe"
+  },
+  {
+   "naam": "Teen vaigyanik",
+   "scale": "roz",
+   "jagahen": [
+    "baayein: Gustav Embden",
+    "beech: Otto Meyerhof",
+    "daayein: J. Parnas",
+    "neeche: naamon ki patti",
+    "beech ki khaali jagah"
+   ],
+   "cheezon_ki_jagah": "Teen purani photo ek kataar mein (licence ke saath), neeche har ek ka naam; photo ke neeche beech mein khaali jagah jahan EMP banega.",
+   "misaal_ka_mel": "",
+   "peeche_chalti": ""
+  },
+  {
+   "naam": "Jeevon ki kataar",
+   "scale": "sharir",
+   "jagahen": [
+    "baayein: bacteria (magnifier mein)",
+    "beech: paudha",
+    "daayein: insaan",
+    "neeche: keechad ki gehri tah (bina O₂)"
+   ],
+   "cheezon_ki_jagah": "Ek kataar: baayein gol magnifier mein bacteria, beech gamle mein paudha, daayein insaan; neeche keechad ki gehri tah jahan O₂ nahi.",
+   "misaal_ka_mel": "",
+   "peeche_chalti": ""
+  },
+  {
+   "naam": "Kaarkhaana",
+   "scale": "roz",
+   "jagahen": [
+    "do darwaze (baayein)",
+    "chalti patti",
+    "mazdoor 1-3 (kharcha)",
+    "mazdoor 4-5 (kaatna)",
+    "do patti (mazdoor 6-10)",
+    "mazdoor 6 ki trolleyon ki kataar",
+    "ATP ki tokri",
+    "hisaab-patti (neeche)",
+    "patti ke ant par teen raaste"
+   ],
+   "cheezon_ki_jagah": "Kaarkhaana bagal se, thoda upar se: baayein do darwaze (Glucose, Fructose), unse ek lambi patti daayein ki or; patti ke saath das mazdoor kataar mein, topi par 1-10; mazdoor 5 ke baad patti do patti mein bant-ti, dono par mazdoor 6-10; mazdoor 6 ke paas khaali trolleyon ki kataar; beech mein ATP ke sikkon ki tokri; neeche hisaab-patti; daayein sire par teen raaste.",
+   "misaal_ka_mel": "chalti patti = glycolysis ka raasta; maal = glucose aur uske badalte roop; das mazdoor = das enzyme (1 hexokinase, 2 isomerase, 3 phosphofructokinase, 4 aldolase, 5 triose phosphate isomerase, 6 glyceraldehyde-3-phosphate dehydrogenase, 7 phosphoglycerate kinase, 8 mutase, 9 enolase, 10 pyruvate kinase); ATP ka sikka = ATP; kunda = phosphate; khaali trolley = NAD⁺; bhari trolley = NADH; trolley ka maal = electron; do darwaze = glucose aur fructose; do patti = PGAL ki do line; aage teen raaste = pyruvic acid ke teen raaste",
+   "peeche_chalti": "patti chalti rahe aur maal mazdoor 1 se 10 ki or badhta rahe"
+  },
+  {
+   "naam": "Paudhe mein sugar ka safar",
+   "scale": "sharir",
+   "jagahen": [
+    "patti",
+    "tana (phloem)",
+    "jad",
+    "phal",
+    "beej",
+    "kand (jama starch)"
+   ],
+   "cheezon_ki_jagah": "Poora paudha bagal se, aadha kata: upar pattiyan, beech tane mein phloem ki nali, neeche jadein aur zameen mein kand; ek shaakha par phal aur uske beej.",
+   "misaal_ka_mel": "",
+   "peeche_chalti": "sucrose phloem mein patti se jad, phal aur beej ki or behta rahe"
+  },
+  {
+   "naam": "Rasoi",
+   "scale": "roz",
+   "jagahen": [
+    "mez",
+    "chai ka cup",
+    "cheeni ka dibba",
+    "aloo, chawal aur gehun",
+    "geela kapda (ankurit daane)"
+   ],
+   "cheezon_ki_jagah": "Rasoi ki mez saamne se: baayein chai ka cup aur cheeni ka dibba, beech mein aloo, chawal aur gehun, daayein geele kapde par ankurit gehun aur chane.",
+   "misaal_ka_mel": "cheeni = sucrose; aloo, chawal aur gehun ke andar ke daane = jama starch",
+   "peeche_chalti": "chai se halki bhaap uthti rahe"
+  },
+  {
+   "naam": "Molecule paas se",
+   "scale": "anu",
+   "jagahen": [
+    "beech: badalta molecule",
+    "baayein: ATP aur ADP",
+    "daayein: NAD⁺ aur NADH",
+    "upar: cytoplasm ka dravya (Pᵢ, paani)",
+    "neeche: bana molecule",
+    "peeche: enzyme"
+   ],
+   "cheezon_ki_jagah": "Molecule bagal se, thoda tircha: beech mein sugar ka molecule bada, har carbon par chhota number; baayein ATP aur ADP, daayein NAD⁺; upar cytoplasm ke dravya mein tairte Pᵢ aur paani; peeche halka enzyme; neeche bana molecule.",
+   "misaal_ka_mel": "",
+   "peeche_chalti": "cytoplasm ke dravya mein Pᵢ aur paani ke molecule dheere tairte rahein"
+  },
+  {
+   "naam": "Akshar ke patte",
+   "scale": "roz",
+   "jagahen": [
+    "mez",
+    "patton ki kataar",
+    "upar: shabd ki chhoti tasveer"
+   ],
+   "cheezon_ki_jagah": "Lakdi ki mez par teen patte 'r', 'a', 's' ek kataar mein; upar shabd ki chhoti tasveer (ras ka glass).",
+   "misaal_ka_mel": "akshar = atom; akshar ka kram = banawat; naya shabd (sar) = isomer, yaani wahi atom naye kram mein",
+   "peeche_chalti": ""
+  },
+  {
+   "naam": "Godaam",
+   "scale": "roz",
+   "jagahen": [
+    "aloo ka dher",
+    "bori",
+    "aloo ke andar (aadha kata)",
+    "ankur"
+   ],
+   "cheezon_ki_jagah": "Andhera godaam, bori ke paas aloo ka dher; ek aloo aadha kata, andar starch ke daane; aloo ki aankhon se ankur.",
+   "misaal_ka_mel": "aloo ka starch = jama khaana; ankur = energy maangne wala naya hissa",
+   "peeche_chalti": "time-lapse mein ankur dheere-dheere badhte rahein"
+  },
+  {
+   "naam": "Glycolysis figure",
+   "scale": "abstract",
+   "jagahen": [
+    "Glucose (6C)",
+    "Glucose-6-phosphate (6C)",
+    "Fructose-6-phosphate (6C)",
+    "Fructose 1, 6-bisphosphate (6C)",
+    "Triose phosphate (PGAL)",
+    "Triose phosphate (DHAP)",
+    "2 × Triose bisphosphate (BPGA)",
+    "2 × Triose phosphate (PGA)",
+    "2 × 2-phosphoglycerate",
+    "2 × phosphoenolpyruvate",
+    "2 × Pyruvic acid (3C)",
+    "bagal ke teer",
+    "hisaab ka kona"
+   ],
+   "cheezon_ki_jagah": "BIE ka apna figure, upar se neeche neeli teer-kadi: padaav ek ke neeche ek; mod ke bagal mein narangi teer (ATP/ADP, NAD⁺/NADH + H⁺, H₂O); PGAL ke daayein DHAP, beech mein aamne-saamne ke do teer; PGAL ke neeche saare padaav '2 ×'; upar-daayein kone mein hisaab (ATP laga / bana, NADH + H⁺).",
+   "misaal_ka_mel": "",
+   "peeche_chalti": ""
+  },
+  {
+   "naam": "Cell membrane paas se",
+   "scale": "koshika",
+   "jagahen": [
+    "cell ke bahar (upar)",
+    "cell membrane",
+    "glucose transporter",
+    "cytoplasm (neeche)"
+   ],
+   "cheezon_ki_jagah": "Membrane bagal se: upar cell ke bahar, beech mein gulabi membrane aur usme glucose transporter, neeche cytoplasm.",
+   "misaal_ka_mel": "",
+   "peeche_chalti": "glucose transporter se glucose ke molecule andar-bahar aate-jaate rahein"
+  },
+  {
+   "naam": "Bhaari baksa",
+   "scale": "roz",
+   "jagahen": [
+    "baksa",
+    "baayein kunda",
+    "daayein kunda",
+    "beech ki kaat",
+    "do aadhe"
+   ],
+   "cheezon_ki_jagah": "Zameen par lamba lakdi ka baksa bagal se; dono siron par kunde ki jagah; beech mein aari ki jagah.",
+   "misaal_ka_mel": "baksa = fructose 1, 6-bisphosphate; dono kunde = carbon 1 aur carbon 6 ke phosphate; beech se kaatna = aldolase ka kaatna; kunde wale do aadhe = DHAP aur PGAL",
+   "peeche_chalti": ""
+  },
+  {
+   "naam": "Hydrogen atom paas se",
+   "scale": "kan",
+   "jagahen": [
+    "beech: proton",
+    "proton ke paas: electron",
+    "baayein: PGAL ka sira",
+    "daayein: NAD⁺ ka sira",
+    "cytoplasm"
+   ],
+   "cheezon_ki_jagah": "Ek ya do hydrogen atom bade: beech mein laal proton, saath neela electron; baayein PGAL ka sira, daayein NAD⁺ ka sira.",
+   "misaal_ka_mel": "",
+   "peeche_chalti": "electron ka halka badal proton ke charon or kaanpta rahe"
+  },
+  {
+   "naam": "Class 10 ki kitaab",
+   "scale": "roz",
+   "jagahen": [
+    "kitaab ka khula panna"
+   ],
+   "cheezon_ki_jagah": "Mez par khuli Class 10 ki science kitaab; oxidation wala panna saamne.",
+   "misaal_ka_mel": "",
+   "peeche_chalti": ""
+  },
+  {
+   "naam": "Calvin cycle ka kona",
+   "scale": "abstract",
+   "jagahen": [
+    "CO₂ andar",
+    "RuBP",
+    "3-PGA",
+    "triose phosphate",
+    "ATP aur NADPH ka teer"
+   ],
+   "cheezon_ki_jagah": "Chhota gol chakkar, chapter 11 ki yaad: upar CO₂ andar, RuBP se jud kar 3-PGA, phir ATP aur NADPH ke teer se triose phosphate; teer ek disha mein.",
+   "misaal_ka_mel": "",
+   "peeche_chalti": "Calvin cycle ke stations par teer ek hi disha mein gol ghoomta rahe"
+  },
+  {
+   "naam": "Sucrose ka hisaab",
+   "scale": "abstract",
+   "jagahen": [
+    "upar: cheeni ka daana aur sucrose",
+    "do raaste: glucose aur fructose",
+    "chaar PGAL ki line",
+    "neeche: chaar pyruvic acid",
+    "hisaab-patti",
+    "carbon counter",
+    "CO₂ ka khaali dibba"
+   ],
+   "cheezon_ki_jagah": "Upar cheeni ka daana aur uske andar sucrose; neeche do raaste jo chaar line mein bant-te hain; sabse neeche chaar pyruvic acid; daayein hisaab-patti aur carbon counter; kone mein CO₂ ka khaali dibba.",
+   "misaal_ka_mel": "",
+   "peeche_chalti": ""
+  },
+  {
+   "naam": "Pyruvic acid ka chaurasta",
+   "scale": "koshika",
+   "jagahen": [
+    "beech: pyruvic acid",
+    "baayein raasta: lactic acid fermentation",
+    "seedha raasta: alcoholic fermentation",
+    "daayein raasta: mitochondria (aerobic respiration)",
+    "raaston ki pattiyan (bina O₂ / O₂ chahiye)"
+   ],
+   "cheezon_ki_jagah": "Cytoplasm mein chaurasta: beech mein do pyruvic acid; baayein raasta lactic acid ki or, seedha raasta ethanol ki or, daayein raasta mitochondria ki or; har raaste par naam ki patti.",
+   "misaal_ka_mel": "",
+   "peeche_chalti": ""
+  },
+  {
+   "naam": "Prokaryote aur eukaryote",
+   "scale": "koshika",
+   "jagahen": [
+    "baayein: bacteria cell",
+    "daayein: yeast cell"
+   ],
+   "cheezon_ki_jagah": "Split: baayein aadha kata bacteria (khula DNA, nucleus nahi), daayein aadha kata yeast (jhilli wala nucleus).",
+   "misaal_ka_mel": "",
+   "peeche_chalti": ""
+  },
+  {
+   "naam": "Mitochondria ke andar",
+   "scale": "koshika",
+   "jagahen": [
+    "cytoplasm (bahar)",
+    "bahari jhilli",
+    "matrix: Krebs' cycle",
+    "andar ki jhilli: raaste ka aakhir",
+    "bahar nikalti CO₂"
+   ],
+   "cheezon_ki_jagah": "Mitochondria aadha kata, bagal se: bahar cytoplasm se pyruvic acid aata; andar matrix mein Krebs' cycle ka pahiya; mudi andar ki jhilli par electron ke raaste ka aakhir jahan O₂ milti; upar CO₂ bahar.",
+   "misaal_ka_mel": "",
+   "peeche_chalti": "matrix mein Krebs' cycle ka pahiya ghoomta rahe aur CO₂ bahar nikalti rahe, jab tak O₂ hai"
+  }
+ ],
+ "lines": [
+  {
+   "n": 1,
+   "says": "Ab is raaste ko ek kaarkhaane ki line ki tarah socho.",
+   "kaam": [
+    "misaal"
+   ],
+   "shape": "kram",
+   "duniya": "Kaarkhaana",
+   "cheezein": [
+    "Chalti patti",
+    "Mazdoor"
+   ],
+   "kriya": "aana-jaana",
+   "shabd": "kaarkhaane ki line",
+   "raasta": "patti ka shuru → patti ka ant",
+   "badlaav": "",
+   "dekhna": "glycolysis ki kadi dhundhli ho kar kaarkhaane ki lambi chalti patti bane; patti chalne lage"
+  },
+  {
+   "n": 2,
+   "says": "Ek lambi chalti patti hai, aur uske saath das mazdoor ek kataar mein khade hain.",
+   "kaam": [
+    "misaal"
+   ],
+   "shape": "ginti",
+   "duniya": "Kaarkhaana",
+   "cheezein": [
+    "Chalti patti",
+    "Mazdoor"
+   ],
+   "kriya": "ginna",
+   "shabd": "das mazdoor",
+   "raasta": "",
+   "badlaav": "ginti: 10 mazdoor",
+   "dekhna": "patti chalti rahe; das mazdoor kataar mein ek-ek karke aayein, topi par 1 se 10"
+  },
+  {
+   "n": 3,
+   "says": "Har mazdoor ka apna ek hi kaam hai: koi kuch jodta hai, koi kaat-ta hai, koi kuch nikaalta hai.",
+   "kaam": [
+    "misaal"
+   ],
+   "shape": "kram",
+   "duniya": "Kaarkhaana",
+   "cheezein": [
+    "Mazdoor",
+    "Maal"
+   ],
+   "kriya": "pakadna-chhodna",
+   "shabd": "apna ek hi kaam",
+   "raasta": "",
+   "badlaav": "",
+   "dekhna": "teen mazdoor apne-apne shabd par: ek maal par kuch jode ('jodta'), ek maal ko kaate ('kaat-ta'), ek maal se kuch nikaale ('nikaalta')"
+  },
+  {
+   "n": 4,
+   "says": "Maal ek mazdoor se agle tak isi kram mein aage badhta hai, aur ek ka kaam doosra nahi karta.",
+   "kaam": [
+    "misaal"
+   ],
+   "shape": "kram",
+   "duniya": "Kaarkhaana",
+   "cheezein": [
+    "Maal",
+    "Chalti patti",
+    "Mazdoor"
+   ],
+   "kriya": "aana-jaana",
+   "shabd": "aage badhta",
+   "raasta": "mazdoor 1 → mazdoor 2 → ... → mazdoor 10",
+   "badlaav": "",
+   "dekhna": "maal patti par mazdoor 1 se agle-agle tak badhe; ek mazdoor agle ka kaam karne haath badhaye aur ruk kar wapas le"
+  },
+  {
+   "n": 5,
+   "says": "Glycolysis bhi das reactions ki aisi hi ek kadi hai, jo glucose ko pyruvate tak le jaati hai.",
+   "kaam": [
+    "misaal"
+   ],
+   "shape": "kram",
+   "duniya": "Glycolysis ek nazar mein",
+   "cheezein": [
+    "Das kadamon ki kadi",
+    "Glucose",
+    "Pyruvate"
+   ],
+   "kriya": "aana-jaana",
+   "shabd": "le jaati",
+   "raasta": "glucose → das kadamon ki kadi → pyruvate",
+   "badlaav": "glucose ab do pyruvate",
+   "dekhna": "kaarkhaane ki patti ke upar das kadamon ki kadi aa baithe (mel); glucose kadi par kadam-dar-kadam chal kar pyruvate ban kar nikle"
+  },
+  {
+   "n": 6,
+   "says": "Das ki das reactions ke apne-apne enzyme hain, jo unhe chalaate hain; yahi das enzyme hamare das mazdoor hain.",
+   "kaam": [
+    "misaal",
+    "matlab"
+   ],
+   "shape": "kram",
+   "duniya": "Kaarkhaana",
+   "cheezein": [
+    "Mazdoor",
+    "Enzyme"
+   ],
+   "kriya": "roop badalna",
+   "shabd": "das enzyme",
+   "raasta": "",
+   "badlaav": "har mazdoor ab apna enzyme: mazdoor 1-10 = enzyme 1-10",
+   "dekhna": "das kadamon par das enzyme ki asli shakal aaye; har enzyme apne number wale mazdoor mein badal jaaye"
+  },
+  {
+   "n": 7,
+   "says": "Yaad karo, enzyme reaction ko tezi se karwata hai, par khud kharch nahi hota.",
+   "kaam": [
+    "yaad",
+    "daava"
+   ],
+   "shape": "ek baat",
+   "duniya": "Molecule paas se",
+   "cheezein": [
+    "Enzyme"
+   ],
+   "kriya": "pakadna-chhodna",
+   "shabd": "khud kharch nahi",
+   "raasta": "",
+   "badlaav": "",
+   "dekhna": "enzyme ke gadde mein molecule aayein, badlein aur niklein, ek ke baad ek tezi se; enzyme waisa ka waisa rahe, ginti mein enzyme 1 hi"
+  },
+  {
+   "n": 8,
+   "says": "Is kaarkhaane mein patti par chalne wala maal glucose hai, aur woh khud energy se bhara eendhan hai.",
+   "kaam": [
+    "misaal",
+    "matlab"
+   ],
+   "shape": "ek baat",
+   "duniya": "Kaarkhaana",
+   "cheezein": [
+    "Maal",
+    "Glucose",
+    "Energy ki chingari"
+   ],
+   "kriya": "chamakna",
+   "shabd": "energy se bhara",
+   "raasta": "",
+   "badlaav": "",
+   "dekhna": "patti ke maal par label 'Glucose' aur saath chhota glucose molecule; maal ke chhe khaanon mein energy ki chingariyan bhari chamakein"
+  },
+  {
+   "n": 9,
+   "says": "Kaarkhaane ka chalta sikka ATP hai: kuch mazdoor ATP lete hain, aur kuch ATP bana kar dete hain.",
+   "kaam": [
+    "misaal"
+   ],
+   "shape": "kram",
+   "duniya": "Kaarkhaana",
+   "cheezein": [
+    "ATP ka sikka",
+    "Mazdoor"
+   ],
+   "kriya": "aana-jaana",
+   "shabd": "ATP lete",
+   "raasta": "ATP ki tokri → mazdoor 1 aur 3; mazdoor 7 aur 10 → ATP ki tokri",
+   "badlaav": "",
+   "dekhna": "sikkon par 'ATP'; kuch sikke tokri se mazdoor 1 aur 3 tak jaayein, mazdoor 7 aur 10 naye sikke bana kar tokri mein daalein"
+  },
+  {
+   "n": 10,
+   "says": "Ek mazdoor ke paas khaali trolley bhi hain, jinme woh maal se nikli ek qeemti cheez bhar kar aage bhejta hai.",
+   "kaam": [
+    "misaal"
+   ],
+   "shape": "kram",
+   "duniya": "Kaarkhaana",
+   "cheezein": [
+    "Mazdoor",
+    "Khaali trolley",
+    "Bhari trolley",
+    "Maal"
+   ],
+   "kriya": "bharna-khaali",
+   "shabd": "bhar kar",
+   "raasta": "mazdoor 6 → aage",
+   "badlaav": "khaali trolley ab bhari trolley",
+   "dekhna": "mazdoor 6 maal se ek chamakti cheez nikaal kar khaali trolley mein bhare; bhari trolley aage chali jaaye; cheez ka naam abhi chhupa"
+  },
+  {
+   "n": 11,
+   "says": "Aur dhyan rakho, mazdoor apni taraf se energy nahi daalte.",
+   "kaam": [
+    "daava"
+   ],
+   "shape": "ek baat",
+   "duniya": "Kaarkhaana",
+   "cheezein": [
+    "Mazdoor",
+    "Energy ki chingari"
+   ],
+   "kriya": "dikhna",
+   "shabd": "energy nahi daalte",
+   "raasta": "",
+   "badlaav": "",
+   "dekhna": "mazdoor ke khaali haath; uski taraf se koi chingari maal mein na jaaye, us jagah ✕"
+  },
+  {
+   "n": 12,
+   "says": "Energy maal ki apni hai; mazdoor bas use sahi kadam par nikalwaate hain.",
+   "kaam": [
+    "daava"
+   ],
+   "shape": "kaaran-nateeja",
+   "duniya": "Kaarkhaana",
+   "cheezein": [
+    "Maal",
+    "Energy ki chingari",
+    "Mazdoor"
+   ],
+   "kriya": "aana-jaana",
+   "shabd": "nikalwaate",
+   "raasta": "maal ke andar → mazdoor ke kadam par bahar",
+   "badlaav": "",
+   "dekhna": "chingari maal ke andar se hi nikle, sirf sahi mazdoor ke kadam par; mazdoor bas raasta khole"
+  },
+  {
+   "n": 13,
+   "says": "Toh is line par chalte hue hum do cheezon ka hisaab rakhenge.",
+   "kaam": [
+    "ishaara"
+   ],
+   "shape": "ginti",
+   "duniya": "Kaarkhaana",
+   "cheezein": [
+    "Hisaab-patti"
+   ],
+   "kriya": "dikhna",
+   "shabd": "do cheezon ka hisaab",
+   "raasta": "",
+   "badlaav": "",
+   "dekhna": "patti ke neeche do khaali hisaab-patti ubharein"
+  },
+  {
+   "n": 14,
+   "says": "Pehla, kis kadam par ATP laga aur kis par bana.",
+   "kaam": [
+    "samjhaana"
+   ],
+   "shape": "ginti",
+   "duniya": "Kaarkhaana",
+   "cheezein": [
+    "Hisaab-patti",
+    "ATP ka sikka"
+   ],
+   "kriya": "dikhna",
+   "shabd": "ATP laga",
+   "raasta": "",
+   "badlaav": "",
+   "dekhna": "pehli patti par 'ATP: laga / bana', dono khaane 0; ek sikka 'laga' khaane ki or, ek 'bana' khaane ki or ishaara kare"
+  },
+  {
+   "n": 15,
+   "says": "Doosra, kis kadam par NADH + H⁺ bana.",
+   "kaam": [
+    "samjhaana"
+   ],
+   "shape": "ginti",
+   "duniya": "Kaarkhaana",
+   "cheezein": [
+    "Hisaab-patti",
+    "Bhari trolley"
+   ],
+   "kriya": "dikhna",
+   "shabd": "NADH + H⁺",
+   "raasta": "",
+   "badlaav": "",
+   "dekhna": "doosri patti par 'NADH + H⁺: bana', khaana 0"
+  },
+  {
+   "n": 16,
+   "says": "NADH + H⁺ kya hai aur woh trolley kaun hai, yeh hum us kadam par pahunch kar dekhenge.",
+   "kaam": [
+    "ishaara"
+   ],
+   "shape": "ek baat",
+   "duniya": "Kaarkhaana",
+   "cheezein": [
+    "Khaali trolley",
+    "Mazdoor"
+   ],
+   "kriya": "chamakna",
+   "shabd": "us kadam",
+   "raasta": "",
+   "badlaav": "",
+   "dekhna": "patti par shaakhon wala teer mazdoor 6 ki khaali trolleyon tak jaaye; trolley par '?'"
+  },
+  {
+   "n": 17,
+   "says": "Ab sawaal yeh hai ki is line par glucose aata kahan se hai?",
+   "kaam": [
+    "sawaal"
+   ],
+   "shape": "naksha",
+   "duniya": "Kaarkhaana",
+   "cheezein": [
+    "Do darwaze",
+    "Chalti patti"
+   ],
+   "kriya": "chamakna",
+   "shabd": "kahan se",
+   "raasta": "",
+   "badlaav": "",
+   "dekhna": "patti ka shuruaati sira khaali chamke, do darwaze band; maal kahan se aayega, khula rahe"
+  },
+  {
+   "n": 18,
+   "says": "Paudhe mein glucose aata hai sucrose se, ya phir jama kiye gaye carbohydrates se.",
+   "kaam": [
+    "samjhaana"
+   ],
+   "shape": "kram",
+   "duniya": "Paudhe mein sugar ka safar",
+   "cheezein": [
+    "Sucrose",
+    "Starch",
+    "Glucose",
+    "Fructose"
+   ],
+   "kriya": "tootna",
+   "shabd": "sucrose se",
+   "raasta": "",
+   "badlaav": "sucrose aur jama starch toot kar glucose bane",
+   "hisaab": {
+    "pehle": {
+     "Sucrose": 1,
+     "Starch": 1
+    },
+    "baad": {
+     "Glucose": 4,
+     "Fructose": 1
+    }
+   },
+   "dekhna": "paudhe mein do jagah se glucose bane: phloem ka sucrose toot kar ('sucrose se') aur kand ka jama starch toot kar ('carbohydrates se')"
+  },
+  {
+   "n": 19,
+   "says": "Photosynthesis wale chapter mein humne dekha tha ki patti sugar banati hai.",
+   "kaam": [
+    "yaad"
+   ],
+   "shape": "kaaran-nateeja",
+   "duniya": "Paudhe mein sugar ka safar",
+   "cheezein": [
+    "Patti",
+    "Roshni",
+    "CO₂",
+    "Sucrose"
+   ],
+   "kriya": "judna",
+   "shabd": "sugar banati",
+   "raasta": "",
+   "badlaav": "CO₂ aur paani se patti mein sugar bani",
+   "hisaab": {
+    "pehle": {
+     "CO₂": 12,
+     "H₂O": 11
+    },
+    "baad": {
+     "Sucrose": 1,
+     "O₂": 12
+    }
+   },
+   "dekhna": "patti par roshni gire, CO₂ andar jaaye aur patti mein sugar bane; chapter 11 ki chhoti yaad"
+  },
+  {
+   "n": 20,
+   "says": "Paudha yeh sugar sucrose ke roop mein jad, phal aur beej tak bhejta hai.",
+   "kaam": [
+    "samjhaana"
+   ],
+   "shape": "naksha",
+   "duniya": "Paudhe mein sugar ka safar",
+   "cheezein": [
+    "Sucrose",
+    "Patti",
+    "Jad",
+    "Phal"
+   ],
+   "kriya": "aana-jaana",
+   "shabd": "bhejta",
+   "raasta": "patti → tana (phloem) → jad, phal aur beej",
+   "badlaav": "",
+   "dekhna": "sucrose ke kan patti se tane ki phloem mein beh kar teen shaakhon mein jad, phal aur beej tak pahunchein"
+  },
+  {
+   "n": 21,
+   "says": "Yahi sucrose photosynthesis ka aakhri product hai, jo paudhe mein safar karta hai.",
+   "kaam": [
+    "daava"
+   ],
+   "shape": "kram",
+   "duniya": "Paudhe mein sugar ka safar",
+   "cheezein": [
+    "Sucrose",
+    "Patti"
+   ],
+   "kriya": "aana-jaana",
+   "shabd": "safar",
+   "raasta": "patti → tana (phloem) → jad",
+   "badlaav": "",
+   "dekhna": "sucrose par label 'photosynthesis ka aakhri product'; woh phloem mein safar karta rahe"
+  },
+  {
+   "n": 22,
+   "says": "Sucrose wahi cheeni hai jo aap chai mein daalte ho.",
+   "kaam": [
+    "misaal"
+   ],
+   "shape": "ek baat",
+   "duniya": "Rasoi",
+   "cheezein": [
+    "Cheeni",
+    "Chammach",
+    "Chai ka cup",
+    "Sucrose"
+   ],
+   "kriya": "aana-jaana",
+   "shabd": "chai mein daalte",
+   "raasta": "chammach → chai ka cup",
+   "badlaav": "",
+   "dekhna": "chammach se cheeni chai mein gire aur ghule; ek daane mein jhaank kar sucrose ka molecule dikhe"
+  },
+  {
+   "n": 23,
+   "says": "Aur jama, yaani storage, carbohydrate ka sabse aam roop starch hai, jaise aloo, chawal aur gehun mein.",
+   "kaam": [
+    "matlab",
+    "samjhaana"
+   ],
+   "shape": "ek baat",
+   "duniya": "Rasoi",
+   "cheezein": [
+    "Aloo",
+    "Chawal",
+    "Gehun",
+    "Starch"
+   ],
+   "kriya": "chamakna",
+   "shabd": "starch",
+   "raasta": "",
+   "badlaav": "",
+   "dekhna": "'STORAGE' ude jama starch par; aloo, chawal aur gehun ek-ek karke apne naam par kat kar andar ke safed starch ke daane chamkayein"
+  },
+  {
+   "n": 24,
+   "says": "Ab sucrose ka ek molecule do chhoti sugars ke judne se bana hai: ek glucose aur ek fructose.",
+   "kaam": [
+    "samjhaana"
+   ],
+   "shape": "banawat",
+   "duniya": "Molecule paas se",
+   "cheezein": [
+    "Glucose",
+    "Fructose",
+    "Sucrose"
+   ],
+   "kriya": "judna",
+   "shabd": "judne se",
+   "raasta": "",
+   "badlaav": "glucose aur fructose jud kar sucrose bana",
+   "hisaab": {
+    "pehle": {
+     "Glucose": 1,
+     "Fructose": 1
+    },
+    "baad": {
+     "Sucrose": 1
+    }
+   },
+   "dekhna": "hara glucose chhalla aur pista fructose chhalla paas aakar oxygen ke pul se judein: sucrose; dono hisson par naam"
+  },
+  {
+   "n": 25,
+   "says": "Aisi ek ikaai wali sugar ko monosaccharide kehte hain: mono yaani ek, aur saccharide yaani sugar.",
+   "kaam": [
+    "naya shabd",
+    "matlab"
+   ],
+   "shape": "ek baat",
+   "duniya": "Molecule paas se",
+   "cheezein": [
+    "Glucose",
+    "Fructose"
+   ],
+   "kriya": "dikhna",
+   "shabd": "monosaccharide",
+   "raasta": "",
+   "badlaav": "",
+   "dekhna": "'MONOSACCHARIDE' do tukde: 'MONO' ude ek akele chhalle par (ek ikaai), 'SACCHARIDE' ude sugar par; glucose aur fructose dono par label"
+  },
+  {
+   "n": 26,
+   "says": "Invertase naam ka enzyme sucrose ko tod kar glucose aur fructose alag kar deta hai.",
+   "kaam": [
+    "samjhaana"
+   ],
+   "shape": "badlaav",
+   "duniya": "Molecule paas se",
+   "cheezein": [
+    "Invertase",
+    "Sucrose",
+    "Glucose",
+    "Fructose"
+   ],
+   "kriya": "tootna",
+   "shabd": "tod kar",
+   "raasta": "",
+   "badlaav": "sucrose toota: ek glucose aur ek fructose alag",
+   "hisaab": {
+    "pehle": {
+     "Sucrose": 1
+    },
+    "baad": {
+     "Glucose": 1,
+     "Fructose": 1
+    }
+   },
+   "dekhna": "invertase sucrose ko gadde mein pakde aur beech ka jod khole; glucose aur fructose alag ho kar tairein; invertase waisa ka waisa"
+  },
+  {
+   "n": 27,
+   "says": "Dekho, enzymes ke naam aksar -ase par khatam hote hain, jaise invertase; aage ke mazdooron ke naam bhi aise hi milenge.",
+   "kaam": [
+    "samjhaana"
+   ],
+   "shape": "ek baat",
+   "duniya": "Kaarkhaana",
+   "cheezein": [
+    "Invertase",
+    "Mazdoor"
+   ],
+   "kriya": "chamakna",
+   "shabd": "-ase",
+   "raasta": "",
+   "badlaav": "",
+   "dekhna": "'Invertase' mein '-ASE' chamke; phir kaarkhaane ke mazdooron ki topiyon par aage ke naamon (hexokinase, aldolase, enolase) ka '-ase' chamke"
+  },
+  {
+   "n": 28,
+   "says": "Yeh dono monosaccharides aasaani se glycolysis ke raaste par chadh jaate hain.",
+   "kaam": [
+    "samjhaana"
+   ],
+   "shape": "kram",
+   "duniya": "Kaarkhaana",
+   "cheezein": [
+    "Glucose",
+    "Fructose",
+    "Do darwaze",
+    "Chalti patti"
+   ],
+   "kriya": "aana-jaana",
+   "shabd": "chadh jaate",
+   "raasta": "do darwaze → chalti patti",
+   "badlaav": "",
+   "dekhna": "glucose aur fructose apne-apne darwaze se aa kar patti par chadhein"
+  },
+  {
+   "n": 29,
+   "says": "Par chadhne se pehle inpar ek phosphate judta hai, aur yeh phosphate ATP deta hai.",
+   "kaam": [
+    "samjhaana"
+   ],
+   "shape": "kaaran-nateeja",
+   "duniya": "Molecule paas se",
+   "cheezein": [
+    "Glucose",
+    "ATP",
+    "Glucose-6-phosphate",
+    "ADP"
+   ],
+   "kriya": "judna",
+   "shabd": "phosphate judta",
+   "raasta": "",
+   "badlaav": "ATP ka aakhri phosphate glucose par; ATP ab ADP",
+   "hisaab": {
+    "pehle": {
+     "Glucose": 1,
+     "ATP": 1
+    },
+    "baad": {
+     "Glucose-6-phosphate": 1,
+     "ADP": 1
+    }
+   },
+   "dekhna": "ATP ka aakhri narangi phosphate ude aur glucose par jude; ATP ADP ban jaaye ('ATP deta hai')"
+  },
+  {
+   "n": 30,
+   "says": "Kisi molecule par phosphate jodne ko phosphorylation kehte hain, aur jis par phosphate jud gaya, woh phosphorylated kehlata hai.",
+   "kaam": [
+    "naya shabd"
+   ],
+   "shape": "ek baat",
+   "duniya": "Molecule paas se",
+   "cheezein": [
+    "Glucose-6-phosphate"
+   ],
+   "kriya": "dikhna",
+   "shabd": "phosphorylation",
+   "raasta": "",
+   "badlaav": "",
+   "dekhna": "bade shabd 'PHOSPHORYLATION' ude jude phosphate par; phir 'PHOSPHORYLATED' label glucose-6-phosphate par"
+  },
+  {
+   "n": 31,
+   "says": "Glucose par phosphate hexokinase jodta hai, aur glucose-6-phosphate banta hai, yaani chhathe carbon par phosphate.",
+   "kaam": [
+    "samjhaana",
+    "matlab"
+   ],
+   "shape": "badlaav",
+   "duniya": "Molecule paas se",
+   "cheezein": [
+    "Hexokinase",
+    "Glucose",
+    "ATP",
+    "Glucose-6-phosphate"
+   ],
+   "kriya": "judna",
+   "shabd": "hexokinase jodta",
+   "raasta": "",
+   "badlaav": "glucose ab glucose-6-phosphate; phosphate carbon 6 par",
+   "hisaab": {
+    "pehle": {
+     "Glucose": 1,
+     "ATP": 1
+    },
+    "baad": {
+     "Glucose-6-phosphate": 1,
+     "ADP": 1
+    }
+   },
+   "dekhna": "hexokinase jabde ki tarah glucose par band ho, ATP se phosphate le kar chhathe carbon par jode; carbon 6 ka number aur phosphate chamke"
+  },
+  {
+   "n": 32,
+   "says": "Hexokinase mein hexo yaani chhe, chhe carbon wali sugar ke liye; aur kinase yaani phosphate ka len-den karaane wala enzyme.",
+   "kaam": [
+    "matlab"
+   ],
+   "shape": "ek baat",
+   "duniya": "Molecule paas se",
+   "cheezein": [
+    "Hexokinase",
+    "Glucose",
+    "ATP"
+   ],
+   "kriya": "dikhna",
+   "shabd": "hexo yaani chhe",
+   "raasta": "",
+   "badlaav": "",
+   "dekhna": "'HEXOKINASE' do tukde: 'HEXO' ude glucose ke chhe carbon par (6 chamakein), 'KINASE' ude ATP se glucose tak jaate phosphate par"
+  },
+  {
+   "n": 33,
+   "says": "Exam mein yeh line aise aati hai: glucose aur fructose dono ka phosphorylation hexokinase karta hai.",
+   "kaam": [
+    "exam"
+   ],
+   "shape": "ek baat",
+   "duniya": "Molecule paas se",
+   "cheezein": [
+    "Hexokinase",
+    "Glucose",
+    "Fructose",
+    "ATP"
+   ],
+   "kriya": "judna",
+   "shabd": "dono ka phosphorylation",
+   "raasta": "",
+   "badlaav": "glucose aur fructose dono par phosphate juda",
+   "hisaab": {
+    "pehle": {
+     "Glucose": 1,
+     "Fructose": 1,
+     "ATP": 2
+    },
+    "baad": {
+     "Glucose-6-phosphate": 1,
+     "Fructose-6-phosphate": 1,
+     "ADP": 2
+    }
+   },
+   "dekhna": "exam-nishaan; hexokinase ke paas glucose aur fructose dono, dono par ATP se phosphate jude"
+  },
+  {
+   "n": 34,
+   "says": "Bas yeh dhyan rakho ki fructose se glucose-6-phosphate nahi banta.",
+   "kaam": [
+    "daava"
+   ],
+   "shape": "ek baat",
+   "duniya": "Molecule paas se",
+   "cheezein": [
+    "Fructose",
+    "Glucose-6-phosphate"
+   ],
+   "kriya": "dikhna",
+   "shabd": "nahi banta",
+   "raasta": "",
+   "badlaav": "",
+   "dekhna": "fructose se glucose-6-phosphate ki or teer bane aur 'nahi' par laal ✕ se kat jaaye"
+  },
+  {
+   "n": 35,
+   "says": "Fructose par phosphate judkar seedhe fructose-6-phosphate banta hai, hexokinase ya fructokinase se.",
+   "kaam": [
+    "samjhaana"
+   ],
+   "shape": "badlaav",
+   "duniya": "Molecule paas se",
+   "cheezein": [
+    "Fructose",
+    "ATP",
+    "Fructose-6-phosphate",
+    "Fructokinase"
+   ],
+   "kriya": "judna",
+   "shabd": "phosphate judkar",
+   "raasta": "",
+   "badlaav": "fructose ab fructose-6-phosphate",
+   "hisaab": {
+    "pehle": {
+     "Fructose": 1,
+     "ATP": 1
+    },
+    "baad": {
+     "Fructose-6-phosphate": 1,
+     "ADP": 1
+    }
+   },
+   "dekhna": "ATP ka phosphate fructose ke chhathe carbon par jude, seedhe fructose-6-phosphate bane; enzyme ki jagah do label: 'hexokinase' ya 'fructokinase'"
+  },
+  {
+   "n": 36,
+   "says": "Udhar glucose-6-phosphate apni banawat badal kar fructose-6-phosphate ban jaata hai.",
+   "kaam": [
+    "samjhaana"
+   ],
+   "shape": "badlaav",
+   "duniya": "Molecule paas se",
+   "cheezein": [
+    "Glucose-6-phosphate",
+    "Fructose-6-phosphate"
+   ],
+   "kriya": "roop badalna",
+   "shabd": "banawat badal kar",
+   "raasta": "",
+   "badlaav": "glucose-6-phosphate ab fructose-6-phosphate; atom wahi, chhe-kona chhalla ab paanch-kona",
+   "hisaab": {
+    "pehle": {
+     "Glucose-6-phosphate": 1
+    },
+    "baad": {
+     "Fructose-6-phosphate": 1
+    }
+   },
+   "dekhna": "glucose-6-phosphate ka chhe-kona chhalla morph ho kar fructose-6-phosphate ka paanch-kona chhalla bane; phosphate carbon 6 par hi rahe"
+  },
+  {
+   "n": 37,
+   "says": "Socho ras aur sar: akshar wahi, bas unka kram badla, aur shabd ka matlab hi badal gaya.",
+   "kaam": [
+    "misaal"
+   ],
+   "shape": "badlaav",
+   "duniya": "Akshar ke patte",
+   "cheezein": [
+    "Akshar ke patte"
+   ],
+   "kriya": "aana-jaana",
+   "shabd": "kram badla",
+   "raasta": "'r' ka patta pehli jagah → teesri jagah; 's' ka patta teesri jagah → pehli jagah",
+   "badlaav": "'ras' ab 'sar'; akshar wahi",
+   "dekhna": "mez par 'r', 'a', 's' ke patte; 'r' aur 's' jagah badlein aur 'sar' bane; upar ki chhoti tasveer ras ke glass se sir mein badle"
+  },
+  {
+   "n": 38,
+   "says": "Isi tarah wahi atoms nayi banawat mein judein, toh naya molecule purane ka isomer hai, aur yeh badlaav isomerisation.",
+   "kaam": [
+    "naya shabd"
+   ],
+   "shape": "badlaav",
+   "duniya": "Molecule paas se",
+   "cheezein": [
+    "Glucose-6-phosphate",
+    "Fructose-6-phosphate"
+   ],
+   "kriya": "roop badalna",
+   "shabd": "isomerisation",
+   "raasta": "",
+   "badlaav": "glucose-6-phosphate ab fructose-6-phosphate; atom wahi",
+   "hisaab": {
+    "pehle": {
+     "Glucose-6-phosphate": 1
+    },
+    "baad": {
+     "Fructose-6-phosphate": 1
+    }
+   },
+   "dekhna": "dono molecule ke atom gine jaayein: wahi C6, wahi phosphate; banawat badle; bade shabd 'ISOMER' naye molecule par, phir 'ISOMERISATION' badlaav par"
+  },
+  {
+   "n": 39,
+   "says": "Iso yaani barabar, aur mer yaani hissa.",
+   "kaam": [
+    "matlab"
+   ],
+   "shape": "tulna",
+   "duniya": "Molecule paas se",
+   "cheezein": [
+    "Glucose-6-phosphate",
+    "Fructose-6-phosphate"
+   ],
+   "kriya": "dikhna",
+   "shabd": "Iso yaani barabar",
+   "raasta": "",
+   "badlaav": "",
+   "dekhna": "'ISO' ude dono molecule ke beech '=' ke nishaan par; 'MER' ude dono ke ek jaise hisson (C, O, P) par"
+  },
+  {
+   "n": 40,
+   "says": "Isliye fructose-6-phosphate par dono sugars ka raasta ek ho jaata hai, aur aage ke kadam dono ke liye ek jaise hain.",
+   "kaam": [
+    "kyun"
+   ],
+   "shape": "kram",
+   "duniya": "Glycolysis ek nazar mein",
+   "cheezein": [
+    "Glucose",
+    "Fructose",
+    "Fructose-6-phosphate"
+   ],
+   "kriya": "aana-jaana",
+   "shabd": "raasta ek",
+   "raasta": "glucose → glucose-6-phosphate → fructose-6-phosphate; fructose → fructose-6-phosphate; fructose-6-phosphate → aage",
+   "badlaav": "",
+   "dekhna": "glucose aur fructose ke do raaste fructose-6-phosphate par mil kar ek ho jaayein; aage ek hi raasta chamke"
+  },
+  {
+   "n": 41,
+   "says": "Kaarkhaane ki line par maal do darwazon se aaya, par aage ek hi patti par chala.",
+   "kaam": [
+    "misaal"
+   ],
+   "shape": "kram",
+   "duniya": "Kaarkhaana",
+   "cheezein": [
+    "Do darwaze",
+    "Maal",
+    "Chalti patti"
+   ],
+   "kriya": "aana-jaana",
+   "shabd": "do darwazon",
+   "raasta": "do darwaze → ek patti → aage",
+   "badlaav": "",
+   "dekhna": "dono darwazon se maal aaye aur ek hi patti par mil kar aage chale"
+  },
+  {
+   "n": 42,
+   "says": "Godaam mein rakhe aloo kabhi-kabhi ankur nikaal dete hain, yeh aapne dekha hoga.",
+   "kaam": [
+    "misaal"
+   ],
+   "shape": "samay",
+   "duniya": "Godaam",
+   "cheezein": [
+    "Aloo",
+    "Ankur"
+   ],
+   "kriya": "roop badalna",
+   "shabd": "ankur nikaal",
+   "raasta": "",
+   "badlaav": "aloo par safed ankur nikle",
+   "dekhna": "godaam mein bori ke paas aloo; time-lapse mein unki aankhon se safed ankur niklein"
+  },
+  {
+   "n": 43,
+   "says": "Ankur ko badhne ke liye energy chahiye, aur woh aloo ke jama starch se aati hai.",
+   "kaam": [
+    "kyun"
+   ],
+   "shape": "kaaran-nateeja",
+   "duniya": "Godaam",
+   "cheezein": [
+    "Aloo",
+    "Starch",
+    "Ankur",
+    "Energy ki chingari"
+   ],
+   "kriya": "aana-jaana",
+   "shabd": "starch se aati",
+   "raasta": "aloo ke andar (starch) → ankur",
+   "badlaav": "",
+   "dekhna": "aloo aadha kata: andar starch ke daane; unse energy ki chingari ankur tak jaaye aur ankur badhe"
+  },
+  {
+   "n": 44,
+   "says": "Starch tootkar glucose banta hai, aur woh glycolysis ki line par chal padta hai.",
+   "kaam": [
+    "samjhaana"
+   ],
+   "shape": "kram",
+   "duniya": "Molecule paas se",
+   "cheezein": [
+    "Starch",
+    "Glucose"
+   ],
+   "kriya": "tootna",
+   "shabd": "Starch tootkar",
+   "raasta": "aloo ke andar → glycolysis ki chhoti line",
+   "badlaav": "starch ki kadi tooti, alag glucose bane",
+   "hisaab": {
+    "pehle": {
+     "Starch": 1
+    },
+    "baad": {
+     "Glucose": 3
+    }
+   },
+   "dekhna": "aloo ke starch daane mein jhaank kar glucose ki kadi toote, alag glucose bane; ek glucose chhoti glycolysis line par chal pade"
+  },
+  {
+   "n": 45,
+   "says": "Isliye ankur nikalta aloo dheere-dheere naram aur jhurridaar ho jaata hai; uska jama khaana kharch hota hai, aur paani bhi udta hai.",
+   "kaam": [
+    "kyun",
+    "misaal"
+   ],
+   "shape": "badlaav",
+   "duniya": "Godaam",
+   "cheezein": [
+    "Aloo",
+    "Ankur"
+   ],
+   "kriya": "roop badalna",
+   "shabd": "naram aur jhurridaar",
+   "raasta": "",
+   "badlaav": "tana hua aloo ab naram aur jhurridaar",
+   "dekhna": "time-lapse: ankur lambe hon, aloo sikud kar jhurridaar ho; aloo se halki bhaap ude ('paani bhi udta')"
+  },
+  {
+   "n": 46,
+   "says": "Ankurit gehun ya chane mein bhi yahi hota hai: jama starch se glucose, aur glucose se energy.",
+   "kaam": [
+    "misaal"
+   ],
+   "shape": "kram",
+   "duniya": "Rasoi",
+   "cheezein": [
+    "Ankurit gehun",
+    "Ankurit chane",
+    "Starch",
+    "Glucose"
+   ],
+   "kriya": "aana-jaana",
+   "shabd": "starch se glucose",
+   "raasta": "daane ka starch → glucose → ankur",
+   "badlaav": "",
+   "dekhna": "geele kapde par ankurit gehun aur chane; daane ke andar starch se glucose, aur glucose se chingari ankur tak"
+  }
+ ]
+}
