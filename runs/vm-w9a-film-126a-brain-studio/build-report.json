@@ -1,0 +1,31 @@
+{
+ "page": "/var/lib/bie/runs/w9a-film-126a/work/built/film.html",
+ "tall": "/var/lib/bie/runs/w9a-film-126a/work/built/tall.html",
+ "voice": "kokoro hf_alpha",
+ "problems": [
+  "there are 17 shots; this long film needs 5 to 16",
+  "S13 sentence 3: roman is missing or too short",
+  "S16 sentence 5: labels 'glucose → glucose-6-phosphate' and 'fructose → fructose-6-phosphate' are 4% apart, on top of each other; keep two labels (pins, and the end of a labelled move) at least 8% apart",
+  "S10: the photo asks for a 'model'; a photo shows the real thing where it is, at its real size (a real dam and its turbine, not a model of them)",
+  "S6 sentence 1: dot moves but the line neither names it nor speaks of moving (rule E8); remove the move: the light, labels and camera keep the picture alive",
+  "S13 sentence 2: glucose moves but the line neither names it nor speaks of moving (rule E8); remove the move: the light, labels and camera keep the picture alive",
+  "S17 sentence 2: the line only names gaadi and does not say it acts; light it (glow) instead of go (rule E2)",
+  "S16 sentence 7: a meeting and 2 other flows in one sentence; besides the meeting, at most one flow moves",
+  "S16 sentence 7: ADP takes part in the meeting but the line does not name it; name every molecule as it meets",
+  "S16 sentence 7: Pi takes part in the meeting but the line does not name it; name every molecule as it meets"
+ ],
+ "dream_problems": [],
+ "missing": [],
+ "no_english": [],
+ "parts": {
+  "wanted": 5,
+  "cut": 5,
+  "problems": []
+ },
+ "side_voices": 0,
+ "flip_books": 0,
+ "jumps": {},
+ "cuts": [],
+ "minutes": 3.6,
+ "page_mb": 5.4
+}

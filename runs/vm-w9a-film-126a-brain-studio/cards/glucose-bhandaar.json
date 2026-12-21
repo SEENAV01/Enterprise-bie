@@ -1,0 +1,717 @@
+{
+ "schema": "bie.picture-card/1",
+ "id": "eec3f867b3febca6c23e56d57380c17636a383d4",
+ "picture": "glucose-bhandaar",
+ "world": "Bhandaar se glucose",
+ "size": [
+  1672,
+  941
+ ],
+ "prompt": "16:9 scientific illustration in the style of a university biology textbook: matte natural textures, soft slightly irregular surfaces, gentle natural light with soft shadows, on a plain soft warm-white background, never glossy or shiny. Left: one real potato cut in half (centre x 18 y 46, from x 8 to x 30, y 30 to y 62), its brown skin at the back and its creamy white cut face turned to the right, the cut face dusted with fine white starch grains (x 26, y 42). From the cut face a long chain of linked pale-blue six-membered glucose rings (the starch chain, ball-and-stick, greatly enlarged) curves up and to the right (from x 28 y 38 to x 44 y 24, centre x 36 y 30). In the middle, a loose heap of separate pale-blue six-membered glucose rings (centre x 52 y 48, from x 44 to x 60, y 40 to y 56). Right: the enzyme invertase, a large rounded protein in its true folded structural shape, matte silver-grey with soft green tints, with a clear cleft on its upper-left side (centre x 79 y 46, from x 70 to x 88, y 34 to y 58); held at its cleft, one sucrose: a pale-blue six-membered ring joined through one oxygen to a lime-green five-membered ring (x 70 y 28). Open clear space below the enzyme at x 82 y 68, at the bottom middle below the heap at x 52 y 74, at the top middle at x 52 y 12 and at the lower left at x 26 y 74. The bottom 15 % of the picture is plain. No text, no letters, no numbers, no labels, no arrows, no logos anywhere. Places for BIE's own labels, added later (draw no words): Aaloo x 15 y 50; Starch x 26 y 42; starch ki zanjeer x 36 y 30; Glucose at the heap, x 52 y 48; Sucrose x 70 y 28; Invertase x 80 y 48; Fructose (where it lands after the cut) x 82 y 68; Glycolysis ki seedhi (the way down) x 52 y 74; zyada and zyada wali taraf x 52 y 12; kam and kam wali taraf x 26 y 74.",
+ "naksha": {
+  "people": [],
+  "clear": {
+   "big": [
+    {
+     "at": [
+      45.3,
+      11.1
+     ],
+     "box": [
+      28.1,
+      5.6,
+      62.5,
+      16.7
+     ],
+     "busy": 0.02
+    },
+    {
+     "at": [
+      79.7,
+      13.9
+     ],
+     "box": [
+      62.5,
+      8.3,
+      96.9,
+      19.4
+     ],
+     "busy": 0.029
+    },
+    {
+     "at": [
+      48.4,
+      75.0
+     ],
+     "box": [
+      31.2,
+      69.4,
+      65.6,
+      80.6
+     ],
+     "busy": 0.353
+    },
+    {
+     "at": [
+      20.3,
+      58.3
+     ],
+     "box": [
+      3.1,
+      52.8,
+      37.5,
+      63.9
+     ],
+     "busy": 0.504
+    }
+   ],
+   "label": [
+    {
+     "at": [
+      54.7,
+      23.6
+     ],
+     "box": [
+      46.9,
+      19.4,
+      62.5,
+      27.8
+     ],
+     "busy": 0.008
+    },
+    {
+     "at": [
+      53.1,
+      9.7
+     ],
+     "box": [
+      45.3,
+      5.6,
+      60.9,
+      13.9
+     ],
+     "busy": 0.012
+    },
+    {
+     "at": [
+      31.2,
+      12.5
+     ],
+     "box": [
+      23.4,
+      8.3,
+      39.1,
+      16.7
+     ],
+     "busy": 0.018
+    },
+    {
+     "at": [
+      12.5,
+      26.4
+     ],
+     "box": [
+      4.7,
+      22.2,
+      20.3,
+      30.6
+     ],
+     "busy": 0.018
+    }
+   ],
+   "mark": [
+    {
+     "at": [
+      47.7,
+      9.7
+     ],
+     "box": [
+      43.8,
+      5.6,
+      51.6,
+      13.9
+     ],
+     "busy": 0.005
+    },
+    {
+     "at": [
+      50.8,
+      23.6
+     ],
+     "box": [
+      46.9,
+      19.4,
+      54.7,
+      27.8
+     ],
+     "busy": 0.006
+    },
+    {
+     "at": [
+      58.6,
+      12.5
+     ],
+     "box": [
+      54.7,
+      8.3,
+      62.5,
+      16.7
+     ],
+     "busy": 0.01
+    },
+    {
+     "at": [
+      30.5,
+      12.5
+     ],
+     "box": [
+      26.6,
+      8.3,
+      34.4,
+      16.7
+     ],
+     "busy": 0.012
+    }
+   ]
+  },
+  "at": {
+   "Aaloo": [
+    14.0,
+    54.0
+   ],
+   "Starch": [
+    31.0,
+    33.5
+   ],
+   "starch ki zanjeer": [
+    [
+     20.6,
+     45.7
+    ],
+    [
+     25.7,
+     39.3
+    ],
+    [
+     31.1,
+     33.5
+    ],
+    [
+     36.2,
+     27.8
+    ],
+    [
+     41.9,
+     23.9
+    ]
+   ],
+   "Glucose": [
+    50.0,
+    53.0
+   ],
+   "Sucrose": [
+    70.4,
+    30.5
+   ],
+   "Invertase": [
+    82.0,
+    52.0
+   ],
+   "Fructose": [
+    74.3,
+    32.5
+   ],
+   "Glycolysis ki seedhi": [
+    50.0,
+    78.0
+   ]
+  },
+  "painted": [
+   "Glucose",
+   "Sucrose"
+  ],
+  "type": "cutaway",
+  "areas": {
+   "Aaloo": {
+    "poly": [
+     [
+      14.5,
+      36.1
+     ],
+     [
+      12.5,
+      39.4
+     ],
+     [
+      11.9,
+      43.6
+     ],
+     [
+      12.0,
+      50.6
+     ],
+     [
+      13.9,
+      61.1
+     ],
+     [
+      15.6,
+      65.8
+     ],
+     [
+      17.8,
+      69.4
+     ],
+     [
+      21.6,
+      71.1
+     ],
+     [
+      22.7,
+      70.3
+     ],
+     [
+      23.6,
+      70.6
+     ],
+     [
+      25.6,
+      66.1
+     ],
+     [
+      25.8,
+      60.8
+     ],
+     [
+      24.8,
+      55.0
+     ],
+     [
+      23.0,
+      49.2
+     ],
+     [
+      22.3,
+      49.2
+     ],
+     [
+      21.2,
+      51.9
+     ],
+     [
+      19.4,
+      51.7
+     ],
+     [
+      18.8,
+      52.8
+     ],
+     [
+      18.0,
+      51.7
+     ],
+     [
+      18.8,
+      48.9
+     ],
+     [
+      18.1,
+      47.5
+     ],
+     [
+      18.8,
+      45.3
+     ],
+     [
+      18.3,
+      42.8
+     ],
+     [
+      18.9,
+      41.9
+     ],
+     [
+      20.3,
+      41.9
+     ],
+     [
+      20.2,
+      39.2
+     ],
+     [
+      17.0,
+      35.8
+     ]
+    ],
+    "box": [
+     11.9,
+     35.8,
+     25.8,
+     71.1
+    ],
+    "share": 3.1,
+    "by": "sam"
+   },
+   "Starch": {
+    "poly": [
+     [
+      31.9,
+      29.4
+     ],
+     [
+      31.7,
+      29.4
+     ],
+     [
+      31.2,
+      30.3
+     ],
+     [
+      31.1,
+      30.3
+     ],
+     [
+      30.9,
+      30.6
+     ],
+     [
+      30.0,
+      30.6
+     ],
+     [
+      29.8,
+      30.3
+     ],
+     [
+      29.4,
+      30.3
+     ],
+     [
+      29.4,
+      31.1
+     ],
+     [
+      29.5,
+      31.4
+     ],
+     [
+      29.5,
+      31.9
+     ],
+     [
+      29.4,
+      32.2
+     ],
+     [
+      29.4,
+      32.8
+     ],
+     [
+      29.1,
+      33.3
+     ],
+     [
+      28.9,
+      33.3
+     ],
+     [
+      28.9,
+      34.7
+     ],
+     [
+      29.4,
+      35.6
+     ],
+     [
+      29.8,
+      35.6
+     ],
+     [
+      30.0,
+      35.8
+     ],
+     [
+      30.2,
+      35.8
+     ],
+     [
+      30.5,
+      36.4
+     ],
+     [
+      30.6,
+      37.2
+     ],
+     [
+      30.9,
+      37.2
+     ],
+     [
+      31.1,
+      36.9
+     ],
+     [
+      31.2,
+      36.9
+     ],
+     [
+      31.7,
+      36.4
+     ],
+     [
+      32.0,
+      36.4
+     ],
+     [
+      32.2,
+      36.1
+     ],
+     [
+      32.3,
+      36.4
+     ],
+     [
+      32.8,
+      36.4
+     ],
+     [
+      33.0,
+      36.1
+     ],
+     [
+      33.1,
+      36.1
+     ],
+     [
+      33.1,
+      35.6
+     ],
+     [
+      33.0,
+      35.3
+     ],
+     [
+      33.0,
+      33.9
+     ],
+     [
+      33.1,
+      33.6
+     ],
+     [
+      33.1,
+      33.1
+     ],
+     [
+      33.6,
+      31.9
+     ],
+     [
+      32.7,
+      31.4
+     ],
+     [
+      32.0,
+      30.3
+     ],
+     [
+      32.0,
+      29.7
+     ]
+    ],
+    "box": [
+     28.9,
+     29.4,
+     33.6,
+     37.2
+    ],
+    "share": 0.2,
+    "by": "sam"
+   },
+   "Invertase": {
+    "poly": [
+     [
+      67.7,
+      39.2
+     ],
+     [
+      67.8,
+      47.8
+     ],
+     [
+      66.6,
+      48.9
+     ],
+     [
+      65.2,
+      54.2
+     ],
+     [
+      67.2,
+      57.5
+     ],
+     [
+      67.5,
+      60.6
+     ],
+     [
+      69.2,
+      62.2
+     ],
+     [
+      69.7,
+      65.3
+     ],
+     [
+      72.0,
+      68.1
+     ],
+     [
+      74.5,
+      65.8
+     ],
+     [
+      77.0,
+      67.8
+     ],
+     [
+      78.3,
+      70.8
+     ],
+     [
+      80.5,
+      69.2
+     ],
+     [
+      82.0,
+      70.6
+     ],
+     [
+      84.4,
+      69.7
+     ],
+     [
+      85.8,
+      71.4
+     ],
+     [
+      87.3,
+      70.8
+     ],
+     [
+      88.1,
+      69.2
+     ],
+     [
+      89.7,
+      70.0
+     ],
+     [
+      92.0,
+      67.8
+     ],
+     [
+      91.9,
+      62.5
+     ],
+     [
+      94.4,
+      60.0
+     ],
+     [
+      96.6,
+      54.7
+     ],
+     [
+      96.4,
+      50.0
+     ],
+     [
+      97.3,
+      46.9
+     ],
+     [
+      96.6,
+      42.8
+     ],
+     [
+      93.8,
+      40.0
+     ],
+     [
+      93.4,
+      34.4
+     ],
+     [
+      90.2,
+      29.4
+     ],
+     [
+      87.8,
+      28.9
+     ],
+     [
+      86.1,
+      25.6
+     ],
+     [
+      82.2,
+      26.4
+     ],
+     [
+      80.5,
+      25.0
+     ],
+     [
+      78.4,
+      25.3
+     ],
+     [
+      76.6,
+      28.1
+     ],
+     [
+      77.2,
+      32.5
+     ],
+     [
+      76.2,
+      37.5
+     ],
+     [
+      72.5,
+      37.5
+     ],
+     [
+      71.6,
+      35.8
+     ],
+     [
+      69.8,
+      35.8
+     ]
+    ],
+    "box": [
+     65.2,
+     25.0,
+     97.3,
+     71.4
+    ],
+    "share": 10.4,
+    "by": "sam"
+   }
+  },
+  "areas_v": 5
+ },
+ "source": {
+  "faces": "aankh",
+  "clear": "aankh",
+  "at": "ai-place",
+  "painted": "ai-place",
+  "type": "ai-place",
+  "areas": "aankh"
+ },
+ "used_in": [],
+ "verdicts": [],
+ "file": "pictures/glucose-bhandaar.jpg"
+}

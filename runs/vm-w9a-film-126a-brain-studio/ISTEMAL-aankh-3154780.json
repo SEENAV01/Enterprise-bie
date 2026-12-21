@@ -1,0 +1,50 @@
+{
+ "schema": "bie.istemal-run/1",
+ "how": "sys.monitoring",
+ "python": "3.12.3",
+ "ran": {
+  "bie/brain/aankh.py": [
+   "_detector",
+   "_ellipse",
+   "_ellipse.<locals>.<genexpr>",
+   "_outline",
+   "_point",
+   "_point.<locals>.<genexpr>",
+   "apply_cards",
+   "areas",
+   "busy_map",
+   "busy_map.<locals>.<lambda>",
+   "card",
+   "clear_places",
+   "clear_places.<locals>.<genexpr>",
+   "faces",
+   "lay",
+   "load",
+   "look",
+   "main",
+   "picture_ids",
+   "sam_cutter",
+   "sam_or_grow",
+   "sam_or_grow.<locals>.ground",
+   "sam_or_grow.<locals>.sound",
+   "sha1_of",
+   "shelf",
+   "solidity",
+   "world_from_card",
+   "world_pictures"
+  ],
+  "bie/brain/picture_parts.py": [
+   "<module>",
+   "LamaFiller",
+   "Sam2Cutter",
+   "Sam2Cutter.__init__",
+   "Sam2Cutter.look",
+   "Sam2Cutter.mask"
+  ],
+  "tools/istemal.py": [
+   "Trace.stop",
+   "Trace.write"
+  ]
+ },
+ "entry": "aankh.py"
+}

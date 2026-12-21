@@ -1,0 +1,863 @@
+{
+ "schema": "bie.world-map/1",
+ "made_by": "Claude, step 2 of job w6a-film-126a (21 December 2026), read off the ruled copies of the eight pictures. Choices the review should know: (1) zyada/kam and their 'wali taraf' are left out of Teen bhandaar and Bhandaar se glucose on purpose (the plan's note: 'sabse zyada' here means used the most, not a gradient; mapping them would draw an H+-style gradient). (2) Railway: 'thylakoid' is not in the picture (Chapter 11 leftover); 'Glycolysis ki seedhi' sits on the straight track, so the last shot's zoom-out starts there; the stations' points are at the platform's front edge by the track, so a train sent to a station stays on its track; 'Krebs' cycle ka gol chakkar' is the loop's track in order from the junction round and back to it; the loop is not cut as a part (no line moves the track itself, and as a second part of line 33 BIE's journey would push the train with the loop going along); no flow is given (the named flow is the train, which is the cut part Gaadi). (3) Gaadi's part name is 'Gaadi (engine aur dibbe)' (id gaadi): with the bare name, part_act reads 'khule dibbe' in line 34's dekhna as 'khul' = open and would open the train; a BIE fix for PART_DOES is due. (4) Kolhu: only the screw wheel is cut (name 'pench', so line 10's 'pench ghoome' spins it); its outline is about 8 % taller than wide. The seeds, the oil and the whole kolhu are not cut: as line 10's parts, BIE's journey would push the seeds into the pot with the oil going along; uncut, a drop goes seeds -> munh -> pench -> nali -> bartan. The pot sits low (y 81-97), its body under the subtitle; its point is its upper middle. (5) Sarson ka khet: only the sugar beads (Sucrose) are cut; the seeds are not (as line 9's second part they would be pushed along with the sugar). The flow is the sugar's road through the cut vein, the stem and the pod stalk to the seeds, as dots. (6) Glycolysis ki seedhi: 'Carbon' is the place where line 31's six CO2 gather and are counted (no single carbon is drawn); ADP, Pi and ATP are empty places for the kit molecules of line 31; the ETS sits low (y 76-86).",
+ "worlds": {
+  "ATP ka hisaab": {
+   "picture": "hisaab",
+   "type": "photo",
+   "at": {
+    "Glucose": [
+     50.2,
+     17.2
+    ],
+    "ATP": [
+     50.0,
+     33.0
+    ],
+    "Hisaab ki parchi": [
+     50.0,
+     52.0
+    ],
+    "Sawaal ka nishaan": [
+     84.0,
+     64.0
+    ]
+   },
+   "painted": [
+    "Glucose"
+   ],
+   "clear": [
+    [
+     50.0,
+     62.0
+    ],
+    [
+     50.0,
+     70.0
+    ],
+    [
+     86.0,
+     30.0
+    ]
+   ]
+  },
+  "Glycolysis ki seedhi": {
+   "picture": "seedhi",
+   "type": "cutaway",
+   "at": {
+    "Glucose": [
+     11.0,
+     9.0
+    ],
+    "glucose (upar)": [
+     11.0,
+     9.0
+    ],
+    "glucose-6-phosphate": [
+     19.0,
+     17.0
+    ],
+    "fructose-6-phosphate": [
+     28.0,
+     26.5
+    ],
+    "PGAL": [
+     48.0,
+     42.0
+    ],
+    "pyruvic acid": [
+     49.0,
+     50.0
+    ],
+    "acetyl CoA": [
+     52.0,
+     58.5
+    ],
+    "Krebs' cycle": [
+     67.5,
+     67.5
+    ],
+    "ETS": [
+     81.0,
+     79.5
+    ],
+    "ETS (neeche)": [
+     81.0,
+     79.5
+    ],
+    "fructose": [
+     8.5,
+     50.0
+    ],
+    "bagal se aata teer": [
+     [
+      13.0,
+      46.0
+     ],
+     [
+      21.0,
+      35.0
+     ]
+    ],
+    "Phosphate": [
+     17.0,
+     64.0
+    ],
+    "Carbohydrates": [
+     34.0,
+     9.5
+    ],
+    "Bhandaar se glucose": [
+     34.0,
+     9.5
+    ],
+    "Energy ki chingari": [
+     19.0,
+     4.0
+    ],
+    "ADP": [
+     56.0,
+     22.0
+    ],
+    "Pᵢ": [
+     66.0,
+     25.0
+    ],
+    "ATP": [
+     61.0,
+     33.0
+    ],
+    "CO₂": [
+     84.0,
+     50.0
+    ],
+    "bahar (CO₂)": [
+     90.0,
+     30.0
+    ],
+    "Carbon": [
+     84.0,
+     50.0
+    ],
+    "glucose → glucose-6-phosphate": [
+     28.0,
+     72.0
+    ],
+    "fructose → fructose-6-phosphate": [
+     28.0,
+     79.0
+    ]
+   },
+   "painted": [
+    "Glucose",
+    "Phosphate"
+   ],
+   "clear": [
+    [
+     72.0,
+     12.0
+    ],
+    [
+     92.0,
+     14.0
+    ],
+    [
+     44.0,
+     20.0
+    ]
+   ],
+   "parts": [
+    {
+     "id": "fructose",
+     "name": "Fructose",
+     "seen": "front",
+     "looks": "the lone lime-green five-membered fructose ring (ball-and-stick, no phosphate) standing by itself on the open background left of the staircase",
+     "box": [
+      2.5,
+      44.0,
+      13.5,
+      57.5
+     ],
+     "inside": [
+      [
+       8.9,
+       46.5
+      ],
+      [
+       7.7,
+       53.0
+      ],
+      [
+       10.2,
+       52.8
+      ]
+     ],
+     "outside": [
+      [
+       17.0,
+       64.0
+      ],
+      [
+       16.0,
+       42.0
+      ],
+      [
+       3.0,
+       62.0
+      ]
+     ]
+    }
+   ]
+  },
+  "Sarson ka khet": {
+   "picture": "khet",
+   "type": "cutaway",
+   "at": {
+    "Sarson ka paudha": [
+     45.0,
+     45.0
+    ],
+    "Hari patti": [
+     20.0,
+     55.0
+    ],
+    "hari pattiyaan (upar)": [
+     29.0,
+     17.0
+    ],
+    "Sucrose": [
+     34.8,
+     55.9
+    ],
+    "tana": [
+     44.2,
+     62.0
+    ],
+    "phalli": [
+     55.0,
+     49.5
+    ],
+    "Sarson ke beej": [
+     69.5,
+     49.8
+    ],
+    "beej": [
+     69.5,
+     49.8
+    ],
+    "Tel": [
+     83.8,
+     48.7
+    ],
+    "Sawaal ka nishaan": [
+     64.0,
+     63.0
+    ]
+   },
+   "painted": [
+    "Sucrose"
+   ],
+   "clear": [
+    [
+     10.0,
+     22.0
+    ],
+    [
+     86.0,
+     30.0
+    ],
+    [
+     88.0,
+     63.0
+    ]
+   ],
+   "flow": {
+    "what": "dot",
+    "points": [
+     [
+      31.0,
+      55.8
+     ],
+     [
+      38.0,
+      55.8
+     ],
+     [
+      43.5,
+      55.8
+     ],
+     [
+      45.5,
+      54.2
+     ],
+     [
+      50.5,
+      49.3
+     ],
+     [
+      57.0,
+      49.5
+     ],
+     [
+      66.0,
+      49.5
+     ]
+    ]
+   },
+   "parts": [
+    {
+     "id": "sucrose",
+     "name": "Sucrose",
+     "seen": "",
+     "looks": "six small beads in a row inside the cut-open cream vein of the big leaf, pale-blue and lime-green in pairs (three sucrose)",
+     "box": [
+      29.5,
+      53.5,
+      40.0,
+      58.5
+     ],
+     "inside": [
+      [
+       31.0,
+       55.8
+      ],
+      [
+       32.3,
+       55.8
+      ],
+      [
+       34.1,
+       55.8
+      ],
+      [
+       35.4,
+       55.8
+      ],
+      [
+       37.2,
+       55.8
+      ],
+      [
+       38.6,
+       55.8
+      ]
+     ],
+     "outside": [
+      [
+       34.5,
+       51.0
+      ],
+      [
+       34.5,
+       61.0
+      ],
+      [
+       27.0,
+       56.0
+      ],
+      [
+       41.5,
+       56.0
+      ]
+     ]
+    }
+   ]
+  },
+  "Kolhu": {
+   "picture": "kolhu",
+   "type": "cutaway",
+   "at": {
+    "Sarson ke beej": [
+     30.3,
+     10.0
+    ],
+    "kolhu ka munh (upar)": [
+     47.0,
+     20.0
+    ],
+    "pench": [
+     47.2,
+     53.0
+    ],
+    "Kolhu": [
+     33.5,
+     60.0
+    ],
+    "tel ki nali": [
+     63.0,
+     71.0
+    ],
+    "Tel": [
+     65.6,
+     78.0
+    ],
+    "bartan (neeche)": [
+     66.4,
+     88.0
+    ]
+   },
+   "painted": [],
+   "clear": [
+    [
+     84.0,
+     30.0
+    ],
+    [
+     84.0,
+     60.0
+    ],
+    [
+     12.0,
+     50.0
+    ]
+   ],
+   "flow": {
+    "what": "drop",
+    "points": [
+     [
+      47.0,
+      64.0
+     ],
+     [
+      55.0,
+      68.0
+     ],
+     [
+      62.0,
+      70.5
+     ],
+     [
+      65.6,
+      76.0
+     ],
+     [
+      66.4,
+      83.0
+     ]
+    ]
+   },
+   "parts": [
+    {
+     "id": "pench",
+     "name": "pench",
+     "seen": "front",
+     "looks": "the round iron screw wheel with curved spiral flights and a central hub, face-on, its axle toward the camera, inside the cut-open press body (39.5-55.5 x, 37.5-68.5 y)",
+     "box": [
+      39.5,
+      37.5,
+      55.5,
+      68.5
+     ],
+     "inside": [
+      [
+       47.2,
+       53.0
+      ],
+      [
+       43.0,
+       46.0
+      ],
+      [
+       51.5,
+       61.0
+      ]
+     ],
+     "outside": [
+      [
+       37.0,
+       53.0
+      ],
+      [
+       57.5,
+       53.0
+      ],
+      [
+       47.0,
+       70.5
+      ],
+      [
+       47.0,
+       35.5
+      ]
+     ]
+    }
+   ]
+  },
+  "Tel wale beej": {
+   "picture": "beej",
+   "type": "cutaway",
+   "at": {
+    "Sarson ke beej": [
+     14.0,
+     73.0
+    ],
+    "Tel": [
+     45.0,
+     60.0
+    ]
+   },
+   "painted": [],
+   "clear": [
+    [
+     86.0,
+     30.0
+    ],
+    [
+     86.0,
+     62.0
+    ],
+    [
+     12.0,
+     30.0
+    ]
+   ]
+  },
+  "Teen bhandaar": {
+   "picture": "bhandaar",
+   "type": "photo",
+   "at": {
+    "Fats": [
+     22.4,
+     65.0
+    ],
+    "Carbohydrates": [
+     50.0,
+     62.0
+    ],
+    "carbohydrates (beech)": [
+     50.0,
+     62.0
+    ],
+    "Proteins": [
+     77.6,
+     64.0
+    ],
+    "Glucose": [
+     50.0,
+     22.0
+    ],
+    "favoured: glucose": [
+     66.0,
+     15.0
+    ],
+    "raaste ki shuruaat (neeche)": [
+     50.0,
+     81.0
+    ]
+   },
+   "painted": [
+    "Glucose"
+   ],
+   "clear": [
+    [
+     22.0,
+     14.0
+    ],
+    [
+     82.0,
+     14.0
+    ],
+    [
+     6.0,
+     48.0
+    ]
+   ]
+  },
+  "Bhandaar se glucose": {
+   "picture": "glucose-bhandaar",
+   "type": "cutaway",
+   "at": {
+    "Aaloo": [
+     14.0,
+     54.0
+    ],
+    "Starch": [
+     31.0,
+     33.5
+    ],
+    "starch ki zanjeer": [
+     [
+      20.6,
+      45.7
+     ],
+     [
+      25.7,
+      39.3
+     ],
+     [
+      31.1,
+      33.5
+     ],
+     [
+      36.2,
+      27.8
+     ],
+     [
+      41.9,
+      23.9
+     ]
+    ],
+    "Glucose": [
+     50.0,
+     53.0
+    ],
+    "Sucrose": [
+     70.4,
+     30.5
+    ],
+    "Invertase": [
+     82.0,
+     52.0
+    ],
+    "Fructose": [
+     74.3,
+     32.5
+    ],
+    "Glycolysis ki seedhi": [
+     50.0,
+     78.0
+    ]
+   },
+   "painted": [
+    "Glucose",
+    "Sucrose"
+   ],
+   "clear": [
+    [
+     52.0,
+     12.0
+    ],
+    [
+     26.0,
+     80.0
+    ],
+    [
+     86.0,
+     80.0
+    ]
+   ]
+  },
+  "Railway line": {
+   "picture": "railway",
+   "type": "cutaway",
+   "at": {
+    "Glucose 6-phosphate station (pehla)": [
+     20.0,
+     44.5
+    ],
+    "PGAL station": [
+     36.6,
+     44.5
+    ],
+    "Pyruvic acid station": [
+     47.0,
+     44.5
+    ],
+    "Acetyl CoA station": [
+     58.0,
+     44.5
+    ],
+    "Station board": [
+     36.5,
+     35.0
+    ],
+    "Krebs' cycle": [
+     75.4,
+     47.9
+    ],
+    "Krebs' cycle ka gol chakkar": [
+     [
+      63.5,
+      48.0
+     ],
+     [
+      67.0,
+      32.7
+     ],
+     [
+      75.4,
+      26.5
+     ],
+     [
+      83.8,
+      32.7
+     ],
+     [
+      87.3,
+      47.9
+     ],
+     [
+      83.8,
+      63.1
+     ],
+     [
+      75.4,
+      69.4
+     ],
+     [
+      67.0,
+      63.1
+     ],
+     [
+      63.5,
+      48.0
+     ]
+    ],
+    "Aakhri station (CO₂ utarna)": [
+     90.0,
+     71.0
+    ],
+    "CO₂": [
+     93.0,
+     56.0
+    ],
+    "ATP battery": [
+     15.5,
+     17.0
+    ],
+    "Gaadi": [
+     22.5,
+     46.0
+    ],
+    "Carbon": [
+     18.5,
+     44.5
+    ],
+    "sawaari = carbon": [
+     18.0,
+     60.0
+    ],
+    "Glucose": [
+     9.0,
+     40.0
+    ],
+    "Glycolysis ki seedhi": [
+     38.0,
+     48.0
+    ],
+    "Patri": [
+     52.0,
+     48.0
+    ]
+   },
+   "painted": [],
+   "clear": [
+    [
+     40.0,
+     15.0
+    ],
+    [
+     92.0,
+     15.0
+    ],
+    [
+     20.0,
+     72.0
+    ]
+   ],
+   "parts": [
+    {
+     "id": "gaadi",
+     "name": "Gaadi (engine aur dibbe)",
+     "seen": "side",
+     "looks": "the small dark-blue model train on the straight track at the first station: the engine in front (26-34 x) and three open-top wagons behind it (11-26 x), seen from high above",
+     "box": [
+      10.5,
+      41.0,
+      34.5,
+      50.5
+     ],
+     "inside": [
+      [
+       30.0,
+       46.5
+      ],
+      [
+       13.4,
+       47.8
+      ],
+      [
+       18.8,
+       47.8
+      ],
+      [
+       24.0,
+       47.8
+      ]
+     ],
+     "outside": [
+      [
+       8.0,
+       48.5
+      ],
+      [
+       38.0,
+       48.5
+      ],
+      [
+       27.5,
+       40.5
+      ],
+      [
+       20.0,
+       41.0
+      ]
+     ]
+    },
+    {
+     "id": "carbon",
+     "name": "Carbon",
+     "seen": "",
+     "looks": "the round black balls sitting in the three open wagons (the passengers)",
+     "box": [
+      11.0,
+      42.5,
+      26.5,
+      47.0
+     ],
+     "inside": [
+      [
+       12.3,
+       45.0
+      ],
+      [
+       14.2,
+       45.0
+      ],
+      [
+       17.9,
+       45.0
+      ],
+      [
+       19.7,
+       45.0
+      ],
+      [
+       23.0,
+       45.0
+      ],
+      [
+       24.8,
+       45.0
+      ]
+     ],
+     "outside": [
+      [
+       13.4,
+       48.3
+      ],
+      [
+       18.8,
+       48.3
+      ],
+      [
+       24.0,
+       48.3
+      ]
+     ]
+    }
+   ]
+  }
+ },
+ "cards": {}
+}

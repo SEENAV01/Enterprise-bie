@@ -1,0 +1,52 @@
+{
+ "gaps": [
+  "line 1: ginna, but no counter in the badlaav or no place to count at",
+  "line 8: judna, but its badlaav names nothing made ('patti mein sugar bani')",
+  "line 16: tootna with no wrong idea drawn before it and nothing BIE can split",
+  "line 22: tootna with no wrong idea drawn before it and nothing BIE can split",
+  "line 23: tootna with no wrong idea drawn before it and nothing BIE can split"
+ ],
+ "shots": 17,
+ "lines": 40,
+ "jagah": [
+  "L9: the name 'sucrose' keeps off the picture's parts ([34.8, 55.9] -> [31.799999999999997, 55.9])",
+  "L13: the name 'Sawaal ka nishaan' keeps off the picture's parts ([64.0, 57.0] -> [67.0, 60.0])",
+  "L20: glucose ends inside glucose-6-phosphate ([19.0, 17.0] -> [16.0, 16.1])",
+  "L40: the name 'Station board' points inside Station board"
+ ],
+ "missing_voices": 0,
+ "checks": {
+  "problems": [
+   "there are 17 shots; this long film needs 5 to 16",
+   "S13 sentence 3: roman is missing or too short",
+   "S16 sentence 5: labels 'glucose → glucose-6-phosphate' and 'fructose → fructose-6-phosphate' are 4% apart, on top of each other; keep two labels (pins, and the end of a labelled move) at least 8% apart",
+   "S10: the photo asks for a 'model'; a photo shows the real thing where it is, at its real size (a real dam and its turbine, not a model of them)",
+   "S6 sentence 1: dot moves but the line neither names it nor speaks of moving (rule E8); remove the move: the light, labels and camera keep the picture alive",
+   "S13 sentence 2: glucose moves but the line neither names it nor speaks of moving (rule E8); remove the move: the light, labels and camera keep the picture alive",
+   "S17 sentence 2: the line only names gaadi and does not say it acts; light it (glow) instead of go (rule E2)",
+   "S16 sentence 7: a meeting and 2 other flows in one sentence; besides the meeting, at most one flow moves",
+   "S16 sentence 7: ADP takes part in the meeting but the line does not name it; name every molecule as it meets",
+   "S16 sentence 7: Pi takes part in the meeting but the line does not name it; name every molecule as it meets"
+  ]
+ },
+ "fixes": [
+  "line 3 raasta: \"glucose (upar) → pyruvic acid → Krebs' cycle → ETS (neeche)\" -> \"glucose (upar) → pyruvic acid → Krebs' cycle\"",
+  "line 3 dekhna: \"glucose glycolysis ki seedhi utar kar Krebs' cycle mein aur phir ETS tak jaaye; glycolysis, Krebs' cycle, ETS ke naam ek ke baad ek roshan\" -> \"glucose seedhi utar kar pyruvic acid bane aur Krebs' cycle tak jaaye; glycolysis, Krebs' cycle aur ETS ke naam ek ke baad ek roshan\"",
+  "line 21 badlaav: 'starch aur sucrose ab glucose' -> 'starch ab glucose ke moti'",
+  "line 21 dekhna: 'starch ki maala aur sucrose glucose ke moti mein badlein, phir glucose neeche raaste ki or chale' -> 'starch ki maala toot kar glucose ke moti beech ki dher mein judein, phir glucose neeche raaste ki or chale'",
+  "line 21 cheezein: ['Starch', 'Sucrose', 'Glucose'] -> ['Starch', 'Glucose']",
+  "line 30 raasta: \"PGAL → pyruvic acid → acetyl CoA → Krebs' cycle → ETS (neeche)\" -> \"PGAL → pyruvic acid → acetyl CoA → Krebs' cycle\"",
+  "line 30 dekhna: \"glucose ke carbon seedhi utar kar pyruvic acid, acetyl CoA, Krebs' cycle aur ETS tak chalein; har naam apne shabd par roshan\" -> \"glucose ke carbon seedhi utar kar pyruvic acid, acetyl CoA aur Krebs' cycle tak chalein; har naam apne shabd par roshan, aakhir mein ETS bhi roshan\"",
+  "line 31 raasta: \"Krebs' cycle → bahar (CO₂)\" -> \"pyruvic acid → bahar (CO₂); Krebs' cycle → bahar (CO₂)\"",
+  "line 31 dekhna: 'glucose ke chhe carbon ek-ek CO₂ bankar bahar udein (counter 6 tak), aur beech mein ATP bante dikhein' -> \"glucose ke chhe carbon ek-ek CO₂ bankar bahar udein: do pyruvic acid se acetyl CoA bante waqt, chaar Krebs' cycle se (counter 6 tak); beech mein ATP bante dikhein\""
+ ],
+ "sawaal": {
+  "asked": 18,
+  "passed": 16,
+  "failed": [
+   "L3: 'cycle tak jaaye; glycolysis, Krebs' is on the screen — 'cycle tak jaaye; glycolysis, Krebs' not shown",
+   "L8: light falls onto Hari patti — no light or no place"
+  ],
+  "unchecked": 52
+ }
+}

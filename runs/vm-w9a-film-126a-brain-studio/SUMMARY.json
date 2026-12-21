@@ -1,0 +1,174 @@
+{
+ "schema": "bie.studio-run/1",
+ "section": "studio",
+ "stage": "film",
+ "status": "needs_fix",
+ "maker": "claude (Claude Code on Navin's Claude plan, the bie-scene-planner skill); pictures by Codex image_gen",
+ "brain": "claude",
+ "model": "opus, effort xhigh",
+ "cost": {
+  "total_inr": 0.0
+ },
+ "error": null,
+ "steps": [],
+ "chhaya": {
+  "from": "https://raw.githubusercontent.com/SEENAV01/Enterprise-bie/blindtest-results/runs/vm-w1-chhaya-126-brain-studio",
+  "lines": 40,
+  "worlds": 8,
+  "things": 32
+ },
+ "form": {
+  "by": "code",
+  "shots": 17,
+  "worlds": 8,
+  "gaps": 5,
+  "missing_voices": 0,
+  "checks": 10
+ },
+ "tools": {
+  "python": "/var/lib/bie/voice-venv/bin/python",
+  "parts_extras": {
+   "installed": false
+  },
+  "three": "/var/lib/bie/film-tools/node_modules/three",
+  "mathjax": "/var/lib/bie/film-tools",
+  "opencv": "4.10.0",
+  "torch": "2.6.0+cpu",
+  "browser": "ok"
+ },
+ "resumed": {
+  "from": "https://raw.githubusercontent.com/SEENAV01/Enterprise-bie/blindtest-results/runs/vm-w8a-film-126a-brain-studio",
+  "done": [
+   "plan",
+   "pictures",
+   "place"
+  ]
+ },
+ "review": "off",
+ "held": [],
+ "pictures": {
+  "wanted": 8,
+  "made": 8,
+  "failed": [],
+  "taken_back": true
+ },
+ "almaari": {
+  "from_almaari": 0,
+  "new_cards": 8,
+  "filled": [],
+  "missing": [],
+  "faces_by_eyes": true,
+  "sam": true
+ },
+ "times": {
+  "eyes": 0.55,
+  "code: form": 0.01,
+  "build 1": 1.68,
+  "look 1": 1.42,
+  "render mp4": 12.0,
+  "mp4": 0.45
+ },
+ "sawaal": {
+  "asked": 18,
+  "passed": 16,
+  "failed": [
+   "L3: 'cycle tak jaaye; glycolysis, Krebs' is on the screen — 'cycle tak jaaye; glycolysis, Krebs' not shown",
+   "L8: light falls onto Hari patti — no light or no place"
+  ],
+  "unchecked": 52
+ },
+ "first_build": {
+  "problems": [
+   "there are 17 shots; this long film needs 5 to 16",
+   "S13 sentence 3: roman is missing or too short",
+   "S16 sentence 5: labels 'glucose → glucose-6-phosphate' and 'fructose → fructose-6-phosphate' are 4% apart, on top of each other; keep two labels (pins, and the end of a labelled move) at least 8% apart",
+   "S10: the photo asks for a 'model'; a photo shows the real thing where it is, at its real size (a real dam and its turbine, not a model of them)",
+   "S6 sentence 1: dot moves but the line neither names it nor speaks of moving (rule E8); remove the move: the light, labels and camera keep the picture alive",
+   "S13 sentence 2: glucose moves but the line neither names it nor speaks of moving (rule E8); remove the move: the light, labels and camera keep the picture alive",
+   "S17 sentence 2: the line only names gaadi and does not say it acts; light it (glow) instead of go (rule E2)",
+   "S16 sentence 7: a meeting and 2 other flows in one sentence; besides the meeting, at most one flow moves",
+   "S16 sentence 7: ADP takes part in the meeting but the line does not name it; name every molecule as it meets",
+   "S16 sentence 7: Pi takes part in the meeting but the line does not name it; name every molecule as it meets"
+  ],
+  "dream_problems": [],
+  "missing": [],
+  "cuts": [],
+  "minutes": 3.6
+ },
+ "session_steps": 0,
+ "mp4_how": "render",
+ "mp4_parts": {
+  "cut_at_shot": 15,
+  "seam": 56.36,
+  "redone": true,
+  "minutes": [
+   5.31,
+   4.33
+  ],
+  "seam_after": 8.67
+ },
+ "problems": [
+  "there are 17 shots; this long film needs 5 to 16",
+  "S13 sentence 3: roman is missing or too short",
+  "S16 sentence 5: labels 'glucose → glucose-6-phosphate' and 'fructose → fructose-6-phosphate' are 4% apart, on top of each other; keep two labels (pins, and the end of a labelled move) at least 8% apart",
+  "S10: the photo asks for a 'model'; a photo shows the real thing where it is, at its real size (a real dam and its turbine, not a model of them)",
+  "S6 sentence 1: dot moves but the line neither names it nor speaks of moving (rule E8); remove the move: the light, labels and camera keep the picture alive",
+  "S13 sentence 2: glucose moves but the line neither names it nor speaks of moving (rule E8); remove the move: the light, labels and camera keep the picture alive",
+  "S17 sentence 2: the line only names gaadi and does not say it acts; light it (glow) instead of go (rule E2)",
+  "S16 sentence 7: a meeting and 2 other flows in one sentence; besides the meeting, at most one flow moves",
+  "S16 sentence 7: ADP takes part in the meeting but the line does not name it; name every molecule as it meets",
+  "S16 sentence 7: Pi takes part in the meeting but the line does not name it; name every molecule as it meets",
+  "line 1 (S1): the screen stays still for 4.5 s",
+  "line 5 (S4): the stroke raah5 runs through the word 'beech se kuch bahar nahi nikalta'",
+  "line 12 (S9): the screen stays still for 8.0 s",
+  "line 14 (S10): the screen stays still for 9.0 s",
+  "line 16 (S12): the screen stays still for 5.5 s",
+  "line 21 (S15): the screen stays still for 5.5 s",
+  "line 22 (S15): the screen stays still for 5.0 s",
+  "line 23 (S15): the screen stays still for 5.0 s",
+  "line 26 (S16): the screen stays still for 3.5 s",
+  "line 27 (S16): the screen stays still for 4.0 s",
+  "line 33 (S17): the screen stays still for 8.0 s",
+  "line 38 (S17): the screen stays still for 5.5 s",
+  "line 39 (S17): the screen stays still for 4.5 s",
+  "line 17 (S13): words that stand out too little from their ground (under 3:1): 'Carbohydrates' 2.35:1",
+  "line 18 (S13): words that stand out too little from their ground (under 3:1): 'Carbohydrates' 2.94:1",
+  "line 19 (S13): words that stand out too little from their ground (under 3:1): 'Carbohydrates' 2.26:1",
+  "on a phone held upright the line's word is under 24' on 16 of 26 lines: line 5 22.5', line 6 20.7', line 8 20.7', line 9 20.7', line 13 22.5', line 17 20.7', line 18 20.7', line 19 20.7', line 30 20.7', line 31 20.7', line 35 20.7', line 36 20.7', line 37 20.7', line 38 20.7', line 39 20.7', line 40 20.7'"
+ ],
+ "film": "h12-6a",
+ "played": true,
+ "made": {
+  "schema": "bie.claude-film-made/1",
+  "done": [
+   "plan",
+   "pictures",
+   "place"
+  ],
+  "pictures": [
+   "beej",
+   "bhandaar",
+   "glucose-bhandaar",
+   "hisaab",
+   "khet",
+   "kolhu",
+   "railway",
+   "seedhi"
+  ],
+  "ids": {
+   "beej": "be6b7a2d6191b92c480a0991bd9aac87925d3c13",
+   "bhandaar": "388be8d6d1cefd8a66136b06cec10bd58d5bf477",
+   "glucose-bhandaar": "eec3f867b3febca6c23e56d57380c17636a383d4",
+   "hisaab": "6d478818e9c964853c27fa450c4b65e8182f2770",
+   "khet": "73196b6c74f38fa1bc2b5308b57f1a7f8fa8f965",
+   "kolhu": "30b65cf09a5be442560b388400efdff3c086e269",
+   "railway": "59e6a178af0b17a8909010cf2e29bb6b370eee55",
+   "seedhi": "2f49f205bbf094827b8589029bcd292515a051ae"
+  }
+ },
+ "usage": {
+  "input_tokens": 0,
+  "output_tokens": 0
+ },
+ "minutes": 16.4
+}
