@@ -232,6 +232,17 @@ class TheFilmDrawsTheHisaab(unittest.TestCase):
         self.assertFalse([p for p in studio_film.problems(film, {"film": {"length": "long"}})
                           if "sprite or a kit molecule" in p])
 
+    def test_a_second_film_in_the_same_process_still_carries_its_molecules(self):
+        if not RDKIT:
+            return
+        rows = [{"n": 1, "kriya": "tootna", "cheezein": ["Fat molecule", "Glycerol", "Fatty acid"],
+                 "hisaab": {"pehle": {"Fat molecule": 1}, "baad": {"Glycerol": 1, "Fatty acid": 3}}}]
+        texts = {1: "Fat molecule toot kar glycerol aur teen fatty acid deta hai."}
+        first, _, _ = self.write(rows, texts)
+        second, _, _ = self.write(rows, texts)          # the VM writes a form more than once in one job
+        self.assertEqual(set(second["molecules"]), set(first["molecules"]))
+        self.assertIn("Fat molecule", second["molecules"])
+
     def test_a_thing_without_a_structure_is_said_not_guessed(self):
         if not RDKIT:
             return

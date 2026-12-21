@@ -219,8 +219,11 @@ def chhaya_molecules(chhaya: dict) -> dict:
             continue
         spelled = molecule_real.canonical(smiles)
         if spelled and spelled in same:
-            CHHAYA_ACTORS[norm(name)] = same[spelled]
-            continue
+            key = same[spelled]
+            CHHAYA_ACTORS[norm(name)] = key
+            if kit[key].get("from") == "chhaya":     # drawn by an earlier write in this process: this film carries it
+                made[key] = kit[key]                 # too (12.6's w11 films, 22 December 2026: film.json had none, so
+            continue                                 # the checks in the next process did not know Sucrose or Glycerol)
         if not spelled:
             continue
         try:
