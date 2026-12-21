@@ -1,0 +1,330 @@
+{
+ "schema": "bie.picture-card/1",
+ "id": "80b8c6776aaf017cec7e9f3265afcb4ba04dae1b",
+ "picture": "naqsha",
+ "world": "Figure 12.6 ka naqsha",
+ "size": [
+  1672,
+  941
+ ],
+ "prompt": "16:9 clean flat vector-style flow diagram on a plain white background, like a figure in a modern school textbook, crisp thin lines, soft flat colours, no shading, no text, every tile and node clearly apart. TOP ROW (y 7 to y 15): three rounded rectangle tiles in a row, joined by one thin dark-grey horizontal line: the left tile at x 22 filled warm oil-yellow with a small white droplet icon, the middle tile at x 50 filled pale blue with a small white six-sided ring icon, the right tile at x 78 filled green with a small white chain-of-beads icon. Below each top tile a short thin dark-grey line with a small arrowhead leads down to a smaller tile. Under the left tile, at x 22 y 24, a light-yellow tile with a tiny comb icon. Under the middle tile, one below the other on a straight vertical line at x 50, small rounded tiles each with a tiny icon: a pale-blue tile with a six-sided ring icon at y 22; a pale-blue tile with a ring icon and one small orange dot at y 30; a very small pale-green tile with a five-sided ring icon at y 37; a lime-green tile with a five-sided ring icon and two small orange dots at y 44; there the line splits into two small tiles side by side at y 52, an olive tile with a tiny three-bead icon and an orange dot at x 42 and a pink tile with the same icon at x 58, joined by a short double-headed line; below the pink tile a maroon tile with a three-bead icon at x 55 y 60; below it a violet tile with a two-bead icon on a short handle at x 50 y 67; below it a turquoise circular ring of six small dots, a cycle, centred at x 50 y 75 (from y 70 to y 80), with one small curved arrowhead on the ring. From the cycle one short curved line goes right to three small grey bubbles at x 62 y 76, and one goes left to two small blue drops at x 38 y 76 beside a small dark-grey rectangle at x 32 y 76. Under the right top tile, at x 78 y 24, a light-green tile with a tiny bead icon; from it a long thin line runs down the right side and bends left into the maroon tile at y 60. From the light-yellow tile on the left two thin lines run down the left side: one bends right into the olive tile at y 52, the other runs further down and bends right into the violet tile at y 67. Right of the violet tile, at x 60 y 66, one short thin line with an arrowhead points out to the right into empty white space. The bottom of the picture below y 84 is plain white. No text, no letters, no numbers, no labels, no logos anywhere.",
+ "naksha": {
+  "people": [],
+  "clear": {
+   "big": [
+    {
+     "at": [
+      81.2,
+      75.0
+     ],
+     "box": [
+      64.1,
+      69.4,
+      98.4,
+      80.6
+     ],
+     "busy": 0.037
+    },
+    {
+     "at": [
+      75.0,
+      38.9
+     ],
+     "box": [
+      57.8,
+      33.3,
+      92.2,
+      44.4
+     ],
+     "busy": 0.388
+    },
+    {
+     "at": [
+      79.7,
+      50.0
+     ],
+     "box": [
+      62.5,
+      44.4,
+      96.9,
+      55.6
+     ],
+     "busy": 0.392
+    },
+    {
+     "at": [
+      20.3,
+      66.7
+     ],
+     "box": [
+      3.1,
+      61.1,
+      37.5,
+      72.2
+     ],
+     "busy": 0.446
+    }
+   ],
+   "label": [
+    {
+     "at": [
+      89.1,
+      18.1
+     ],
+     "box": [
+      81.2,
+      13.9,
+      96.9,
+      22.2
+     ],
+     "busy": -0.0
+    },
+    {
+     "at": [
+      12.5,
+      31.9
+     ],
+     "box": [
+      4.7,
+      27.8,
+      20.3,
+      36.1
+     ],
+     "busy": -0.0
+    },
+    {
+     "at": [
+      10.9,
+      51.4
+     ],
+     "box": [
+      3.1,
+      47.2,
+      18.8,
+      55.6
+     ],
+     "busy": -0.0
+    },
+    {
+     "at": [
+      10.9,
+      73.6
+     ],
+     "box": [
+      3.1,
+      69.4,
+      18.8,
+      77.8
+     ],
+     "busy": -0.0
+    }
+   ],
+   "mark": [
+    {
+     "at": [
+      86.7,
+      12.5
+     ],
+     "box": [
+      82.8,
+      8.3,
+      90.6,
+      16.7
+     ],
+     "busy": -0.0
+    },
+    {
+     "at": [
+      36.7,
+      31.9
+     ],
+     "box": [
+      32.8,
+      27.8,
+      40.6,
+      36.1
+     ],
+     "busy": -0.0
+    },
+    {
+     "at": [
+      16.4,
+      29.2
+     ],
+     "box": [
+      12.5,
+      25.0,
+      20.3,
+      33.3
+     ],
+     "busy": -0.0
+    },
+    {
+     "at": [
+      7.0,
+      76.4
+     ],
+     "box": [
+      3.1,
+      72.2,
+      10.9,
+      80.6
+     ],
+     "busy": -0.0
+    }
+   ]
+  },
+  "at": {
+   "Figure 12.6": [
+    50,
+    48
+   ]
+  },
+  "type": "cutaway",
+  "areas": {
+   "Figure 12.6": {
+    "poly": [
+     [
+      48.8,
+      45.3
+     ],
+     [
+      48.8,
+      45.6
+     ],
+     [
+      48.9,
+      45.8
+     ],
+     [
+      48.9,
+      46.4
+     ],
+     [
+      49.1,
+      46.7
+     ],
+     [
+      49.1,
+      46.9
+     ],
+     [
+      49.2,
+      47.2
+     ],
+     [
+      49.2,
+      47.5
+     ],
+     [
+      49.4,
+      47.8
+     ],
+     [
+      50.0,
+      47.8
+     ],
+     [
+      50.2,
+      48.1
+     ],
+     [
+      50.6,
+      48.1
+     ],
+     [
+      50.8,
+      47.8
+     ],
+     [
+      51.7,
+      47.8
+     ],
+     [
+      51.9,
+      47.5
+     ],
+     [
+      51.9,
+      45.6
+     ],
+     [
+      52.0,
+      45.3
+     ],
+     [
+      52.0,
+      45.0
+     ],
+     [
+      51.9,
+      44.7
+     ],
+     [
+      51.9,
+      44.4
+     ],
+     [
+      50.8,
+      44.4
+     ],
+     [
+      50.6,
+      44.2
+     ],
+     [
+      50.5,
+      44.2
+     ],
+     [
+      50.2,
+      43.6
+     ],
+     [
+      50.0,
+      43.9
+     ],
+     [
+      49.8,
+      43.9
+     ],
+     [
+      49.5,
+      44.4
+     ],
+     [
+      49.4,
+      44.4
+     ],
+     [
+      49.1,
+      45.0
+     ],
+     [
+      48.9,
+      45.0
+     ]
+    ],
+    "box": [
+     48.8,
+     43.6,
+     52.0,
+     48.1
+    ],
+    "share": 0.1,
+    "by": "sam"
+   }
+  },
+  "areas_v": 5
+ },
+ "source": {
+  "faces": "aankh",
+  "clear": "aankh",
+  "at": "ai-place",
+  "type": "ai-place",
+  "areas": "aankh"
+ },
+ "used_in": [],
+ "verdicts": [],
+ "file": "pictures/naqsha.jpg"
+}

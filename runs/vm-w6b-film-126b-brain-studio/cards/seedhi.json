@@ -1,0 +1,517 @@
+{
+ "schema": "bie.picture-card/1",
+ "id": "3c8b29f27d56e4057ad1885cb55e7c4a315c46f2",
+ "picture": "seedhi",
+ "world": "Glycolysis ki seedhi",
+ "size": [
+  1672,
+  941
+ ],
+ "prompt": "16:9 scientific illustration in the style of a university biology textbook, at the scale of single molecules, on a soft plain pale warm-cream background, gentle natural light with soft shadows, matte natural surfaces, every sphere distinct, everything sharp and in view. Down the middle of the picture stands a tall slim pale translucent ladder (two thin vertical rails at x 41 and x 47, from y 5 to y 62, with a rung under each step), and on its steps, one below the other, small molecules made of spheres joined by short bonds, each clearly apart: at the top, at x 44 y 9, glucose: a pale-blue six-membered ring of five charcoal carbon spheres and one red oxygen sphere, with a sixth carbon on a short side arm; at x 44 y 17, the same pale-blue ring with one small orange phosphate group on its side arm; at x 44 y 25, a smaller pale-green five-membered ring (four carbons and one oxygen) with a carbon arm on each side and one orange phosphate group; at x 44 y 33, fructose 1,6-bisphosphate: a lime-green five-membered ring with a carbon arm on each side and an orange phosphate group on each arm; below it the path splits: at x 31 y 42, on a short side rung to the left of the ladder, DHAP, a short bent chain of three olive-tinted carbon spheres with one orange phosphate group; at x 44 y 42 on the ladder, PGAL, a short chain of three pink-tinted carbon spheres with one orange phosphate group; at x 44 y 51, pyruvic acid, a short chain of three maroon-tinted carbon spheres; at x 44 y 59, acetyl CoA: two charcoal-black carbon spheres held at the tip of a long curved violet handle (coenzyme A), the handle reaching a little to the right. Below the ladder's foot, the Krebs' cycle: a round turquoise ring, face-on and perfectly circular, of eight small turquoise molecules spaced evenly around a circle, centred at x 44 y 71, from y 64 to y 78 (x 37 to x 51). At the lower left, at x 22 y 72, a short strip of membrane with three small protein complexes in a row (the electron transport chain), clearly apart from the ring. On the right side, at x 80 y 44, a fat molecule: a short upright column of three brown-tinted carbon spheres (x 74) with three long parallel zigzag tails of charcoal carbon spheres joined by oil-yellow bonds reaching to the right (x 74 to x 88, y 36 to y 52). The space between the fat and the ladder level with the acetyl CoA step (x 56 to x 70, y 53 to y 65, around x 64 y 59) is clear and empty, and so is the space right of the ladder from x 52 to x 70, y 6 to y 34. The bottom of the picture below y 82 is plain cream. No loose ions. No text, no letters, no numbers, no labels, no arrows, no logos anywhere.",
+ "naksha": {
+  "people": [],
+  "clear": {
+   "big": [
+    {
+     "at": [
+      20.3,
+      11.1
+     ],
+     "box": [
+      3.1,
+      5.6,
+      37.5,
+      16.7
+     ],
+     "busy": 0.001
+    },
+    {
+     "at": [
+      76.6,
+      16.7
+     ],
+     "box": [
+      59.4,
+      11.1,
+      93.8,
+      22.2
+     ],
+     "busy": 0.001
+    },
+    {
+     "at": [
+      78.1,
+      72.2
+     ],
+     "box": [
+      60.9,
+      66.7,
+      95.3,
+      77.8
+     ],
+     "busy": 0.001
+    },
+    {
+     "at": [
+      20.3,
+      25.0
+     ],
+     "box": [
+      3.1,
+      19.4,
+      37.5,
+      30.6
+     ],
+     "busy": 0.003
+    }
+   ],
+   "label": [
+    {
+     "at": [
+      10.9,
+      15.3
+     ],
+     "box": [
+      3.1,
+      11.1,
+      18.8,
+      19.4
+     ],
+     "busy": 0.0
+    },
+    {
+     "at": [
+      29.7,
+      9.7
+     ],
+     "box": [
+      21.9,
+      5.6,
+      37.5,
+      13.9
+     ],
+     "busy": 0.0
+    },
+    {
+     "at": [
+      82.8,
+      12.5
+     ],
+     "box": [
+      75.0,
+      8.3,
+      90.6,
+      16.7
+     ],
+     "busy": 0.001
+    },
+    {
+     "at": [
+      10.9,
+      40.3
+     ],
+     "box": [
+      3.1,
+      36.1,
+      18.8,
+      44.4
+     ],
+     "busy": 0.001
+    }
+   ],
+   "mark": [
+    {
+     "at": [
+      10.2,
+      15.3
+     ],
+     "box": [
+      6.2,
+      11.1,
+      14.1,
+      19.4
+     ],
+     "busy": 0.0
+    },
+    {
+     "at": [
+      27.3,
+      9.7
+     ],
+     "box": [
+      23.4,
+      5.6,
+      31.2,
+      13.9
+     ],
+     "busy": 0.0
+    },
+    {
+     "at": [
+      7.0,
+      34.7
+     ],
+     "box": [
+      3.1,
+      30.6,
+      10.9,
+      38.9
+     ],
+     "busy": 0.0
+    },
+    {
+     "at": [
+      7.0,
+      65.3
+     ],
+     "box": [
+      3.1,
+      61.1,
+      10.9,
+      69.4
+     ],
+     "busy": 0.0
+    }
+   ]
+  },
+  "at": {
+   "fructose 1,6-bisphosphate": [
+    49.6,
+    34.5
+   ],
+   "DHAP": [
+    38.4,
+    41
+   ],
+   "PGAL": [
+    50.2,
+    42.7
+   ],
+   "pyruvic acid": [
+    49.9,
+    50
+   ],
+   "acetyl CoA": [
+    49.7,
+    57.1
+   ],
+   "Krebs' cycle": [
+    49.9,
+    70.2
+   ],
+   "Fat molecule": [
+    72.7,
+    37.7
+   ],
+   "bagal se aata teer": [
+    [
+     68,
+     57
+    ],
+    [
+     57.5,
+     57
+    ]
+   ]
+  },
+  "parts": [
+   {
+    "id": "acetyl-coa",
+    "name": "Acetyl CoA",
+    "seen": "front",
+    "looks": "acetyl CoA on the ladder's lowest step: a short curved violet CoA handle on the left holding two charcoal-black carbon spheres at its right tip",
+    "box": [
+     45.3,
+     55,
+     54,
+     59.3
+    ],
+    "inside": [
+     [
+      46.5,
+      57.5
+     ],
+     [
+      48.5,
+      57.2
+     ],
+     [
+      50.7,
+      57.1
+     ],
+     [
+      52.9,
+      57.1
+     ]
+    ],
+    "outside": [
+     [
+      43,
+      57
+     ],
+     [
+      57.5,
+      57
+     ],
+     [
+      60,
+      54
+     ]
+    ]
+   },
+   {
+    "id": "krebs",
+    "name": "Krebs' cycle",
+    "seen": "front",
+    "looks": "a small round ring, face-on, of eight turquoise beads on a thin golden circle just below the ladder's foot",
+    "box": [
+     45,
+     61.6,
+     54.9,
+     78.9
+    ],
+    "inside": [
+     [
+      49.9,
+      63
+     ],
+     [
+      47,
+      65.1
+     ],
+     [
+      52.9,
+      65.1
+     ],
+     [
+      45.8,
+      70.1
+     ],
+     [
+      54.1,
+      70.1
+     ],
+     [
+      47,
+      75.1
+     ],
+     [
+      52.9,
+      75.1
+     ],
+     [
+      49.9,
+      77.4
+     ]
+    ],
+    "outside": [
+     [
+      49.9,
+      70.2
+     ],
+     [
+      42,
+      70
+     ],
+     [
+      58,
+      70
+     ],
+     [
+      50,
+      82
+     ]
+    ]
+   }
+  ],
+  "painted": [
+   "Glucose",
+   "fructose 1,6-bisphosphate",
+   "DHAP",
+   "PGAL",
+   "pyruvic acid",
+   "acetyl CoA",
+   "Fat molecule"
+  ],
+  "type": "cutaway",
+  "areas": {
+   "Krebs' cycle": {
+    "poly": [
+     [
+      48.3,
+      64.2
+     ],
+     [
+      47.8,
+      64.7
+     ],
+     [
+      47.8,
+      65.8
+     ],
+     [
+      47.3,
+      66.7
+     ],
+     [
+      46.7,
+      66.9
+     ],
+     [
+      46.4,
+      67.5
+     ],
+     [
+      46.2,
+      68.9
+     ],
+     [
+      46.6,
+      69.7
+     ],
+     [
+      46.6,
+      71.1
+     ],
+     [
+      46.2,
+      71.9
+     ],
+     [
+      46.6,
+      73.6
+     ],
+     [
+      47.3,
+      73.9
+     ],
+     [
+      47.8,
+      74.7
+     ],
+     [
+      47.8,
+      75.6
+     ],
+     [
+      48.6,
+      76.4
+     ],
+     [
+      49.2,
+      76.4
+     ],
+     [
+      49.7,
+      75.8
+     ],
+     [
+      50.2,
+      75.8
+     ],
+     [
+      50.6,
+      76.4
+     ],
+     [
+      51.2,
+      76.4
+     ],
+     [
+      52.0,
+      75.6
+     ],
+     [
+      52.0,
+      74.7
+     ],
+     [
+      52.5,
+      73.9
+     ],
+     [
+      53.1,
+      73.6
+     ],
+     [
+      53.6,
+      71.9
+     ],
+     [
+      53.3,
+      71.1
+     ],
+     [
+      53.3,
+      69.4
+     ],
+     [
+      53.6,
+      68.9
+     ],
+     [
+      53.6,
+      68.3
+     ],
+     [
+      53.3,
+      67.2
+     ],
+     [
+      52.7,
+      66.9
+     ],
+     [
+      52.0,
+      65.8
+     ],
+     [
+      52.0,
+      64.7
+     ],
+     [
+      51.1,
+      63.9
+     ],
+     [
+      50.8,
+      63.9
+     ],
+     [
+      50.0,
+      65.0
+     ],
+     [
+      49.5,
+      64.7
+     ],
+     [
+      49.1,
+      63.9
+     ]
+    ],
+    "box": [
+     46.2,
+     63.9,
+     53.6,
+     76.4
+    ],
+    "share": 0.7,
+    "by": "grow"
+   }
+  },
+  "areas_v": 5
+ },
+ "source": {
+  "faces": "aankh",
+  "clear": "aankh",
+  "at": "ai-place",
+  "parts": "ai-place",
+  "painted": "ai-place",
+  "type": "ai-place",
+  "areas": "aankh"
+ },
+ "used_in": [],
+ "verdicts": [],
+ "file": "pictures/seedhi.jpg"
+}
