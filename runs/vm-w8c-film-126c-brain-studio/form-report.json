@@ -1,0 +1,40 @@
+{
+ "gaps": [
+  "line 8: bharna-khaali, but nothing of the kit fills and no water rises",
+  "line 13: tootna with no wrong idea drawn before it and nothing BIE can split",
+  "line 16: tootna with no wrong idea drawn before it and nothing BIE can split",
+  "line 17: tootna with no wrong idea drawn before it and nothing BIE can split"
+ ],
+ "shots": 12,
+ "lines": 27,
+ "jagah": [
+  "L18: the name 'station par chadhna = glucose ka shuru se' points inside station"
+ ],
+ "missing_voices": 0,
+ "checks": {
+  "problems": [
+   "S11 sentence 5: part 'Carbon ka dhaancha' pushs here but the line does not name it (dikhaya = bola)",
+   "S11 sentence 6: the line says a part 'chhode' but nothing moves; show it on the part (acts)",
+   "S11 sentence 7: the line says a part 'chhodkar' but nothing moves; show it on the part (acts)",
+   "S3 sentence 1: spark moves but the line neither names it nor speaks of moving (rule E8); remove the move: the light, labels and camera keep the picture alive",
+   "S3 sentence 1: spark moves but the line neither names it nor speaks of moving (rule E8); remove the move: the light, labels and camera keep the picture alive",
+   "S3 sentence 1: spark moves but the line neither names it nor speaks of moving (rule E8); remove the move: the light, labels and camera keep the picture alive",
+   "S3 sentence 1: spark moves but the line neither names it nor speaks of moving (rule E8); remove the move: the light, labels and camera keep the picture alive",
+   "S3 sentence 1: spark moves but the line neither names it nor speaks of moving (rule E8); remove the move: the light, labels and camera keep the picture alive",
+   "S3 sentence 1: spark moves but the line neither names it nor speaks of moving (rule E8); remove the move: the light, labels and camera keep the picture alive",
+   "S11 sentence 8: the line only names krebs and does not say it acts; light it (glow) instead of go (rule E2)"
+  ]
+ },
+ "fixes": [
+  "line 3 dekhna: 'tarazu par ek gram tel aur ek gram starch; tel se starch ki dugni se zyada chingariyaan niklein, aur tel wala palda jhuk jaaye' -> 'tarazu par ek gram tel aur ek gram starch; danda seedha rahe, kyunki vazan barabar hai; dono palde se energy ki chingariyaan upar uthein, aur tel wale palde ke upar chingariyon ka dher starch wale se dugne se bhi zyada ooncha ho'",
+  "line 19 dekhna: 'do hisson mein: alanine aur pyruvic acid ka carbon dhaancha ek jaisa; alanine par NH₂ jhanda chamke, pyruvic acid par woh jagah khaali' -> 'do hisson mein: alanine aur pyruvic acid ka carbon dhaancha ek jaisa; alanine par NH₂ jhanda chamke, pyruvic acid par us jagah NH₂ nahi, wahan ek O hai'",
+  "line 27 dekhna: 'alanine pyruvic acid station par, glutamic acid α-ketoglutaric acid padaav par, aspartic acid oxaloacetic acid padaav par chadhe; har ek ka dhaancha board ke molecule se mile' -> 'alanine, glutamic acid aur aspartic acid platform par pehle apna NH₂ jhanda chhodein, phir bacha dhaancha apne station par chadhe: alanine pyruvic acid station par, glutamic acid α-ketoglutaric acid padaav par, aspartic acid oxaloacetic acid padaav par; har ek ka dhaancha board ke molecule se mile'",
+  "line 27 cheezein: ['Alanine', 'Glutamic acid', 'Aspartic acid', 'Station board'] -> ['Alanine', 'Glutamic acid', 'Aspartic acid', 'NH₂', 'Station board']"
+ ],
+ "sawaal": {
+  "asked": 18,
+  "passed": 18,
+  "failed": [],
+  "unchecked": 44
+ }
+}

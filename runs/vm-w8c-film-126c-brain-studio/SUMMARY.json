@@ -1,0 +1,175 @@
+{
+ "schema": "bie.studio-run/1",
+ "section": "studio",
+ "stage": "film",
+ "status": "needs_fix",
+ "maker": "claude (Claude Code on Navin's Claude plan, the bie-scene-planner skill); pictures by Codex image_gen",
+ "brain": "claude",
+ "model": "opus, effort xhigh",
+ "cost": {
+  "total_inr": 0.0
+ },
+ "error": null,
+ "steps": [],
+ "chhaya": {
+  "from": "https://raw.githubusercontent.com/SEENAV01/Enterprise-bie/blindtest-results/runs/vm-w1-chhaya-126-brain-studio",
+  "lines": 27,
+  "worlds": 7,
+  "things": 29
+ },
+ "form": {
+  "by": "code",
+  "shots": 12,
+  "worlds": 7,
+  "gaps": 4,
+  "missing_voices": 0,
+  "checks": 10
+ },
+ "tools": {
+  "python": "/var/lib/bie/voice-venv/bin/python",
+  "parts_extras": {
+   "installed": false
+  },
+  "three": "/var/lib/bie/film-tools/node_modules/three",
+  "mathjax": "/var/lib/bie/film-tools",
+  "opencv": "4.10.0",
+  "torch": "2.6.0+cpu",
+  "browser": "ok"
+ },
+ "resumed": {
+  "from": "https://raw.githubusercontent.com/SEENAV01/Enterprise-bie/blindtest-results/runs/vm-w6c-film-126c-brain-studio",
+  "done": [
+   "plan",
+   "pictures",
+   "place",
+   "place again"
+  ]
+ },
+ "review": "off",
+ "held": [],
+ "pictures": {
+  "wanted": 7,
+  "made": 7,
+  "failed": [],
+  "taken_back": true
+ },
+ "almaari": {
+  "from_almaari": 7,
+  "new_cards": 0,
+  "filled": [],
+  "missing": [],
+  "faces_by_eyes": true,
+  "sam": true
+ },
+ "times": {
+  "eyes": 0.14,
+  "code: form": 0.01,
+  "in-between frames 1": 0.07,
+  "build 1": 1.65,
+  "look 1": 1.23,
+  "render mp4": 4.87,
+  "mp4": 0.34
+ },
+ "sawaal": {
+  "asked": 18,
+  "passed": 18,
+  "failed": [],
+  "unchecked": 44
+ },
+ "first_build": {
+  "problems": [
+   "S11 sentence 5: part 'Carbon ka dhaancha' pushs here but the line does not name it (dikhaya = bola)",
+   "S11 sentence 6: the line says a part 'chhode' but nothing moves; show it on the part (acts)",
+   "S11 sentence 7: the line says a part 'chhodkar' but nothing moves; show it on the part (acts)",
+   "S3 sentence 1: spark moves but the line neither names it nor speaks of moving (rule E8); remove the move: the light, labels and camera keep the picture alive",
+   "S3 sentence 1: spark moves but the line neither names it nor speaks of moving (rule E8); remove the move: the light, labels and camera keep the picture alive",
+   "S3 sentence 1: spark moves but the line neither names it nor speaks of moving (rule E8); remove the move: the light, labels and camera keep the picture alive",
+   "S3 sentence 1: spark moves but the line neither names it nor speaks of moving (rule E8); remove the move: the light, labels and camera keep the picture alive",
+   "S3 sentence 1: spark moves but the line neither names it nor speaks of moving (rule E8); remove the move: the light, labels and camera keep the picture alive",
+   "S3 sentence 1: spark moves but the line neither names it nor speaks of moving (rule E8); remove the move: the light, labels and camera keep the picture alive",
+   "S11 sentence 8: the line only names krebs and does not say it acts; light it (glow) instead of go (rule E2)"
+  ],
+  "dream_problems": [],
+  "missing": [],
+  "cuts": [
+   "ugta-2|ugta-3",
+   "ugta-3|ugta-4"
+  ],
+  "minutes": 2.5
+ },
+ "session_steps": 0,
+ "mp4_how": "render",
+ "mp4_parts": {
+  "cut_at_shot": 9,
+  "seam": 0.03,
+  "redone": false,
+  "minutes": [
+   4.24,
+   3.17
+  ]
+ },
+ "problems": [
+  "S11 sentence 5: part 'Carbon ka dhaancha' pushs here but the line does not name it (dikhaya = bola)",
+  "S11 sentence 6: the line says a part 'chhode' but nothing moves; show it on the part (acts)",
+  "S11 sentence 7: the line says a part 'chhodkar' but nothing moves; show it on the part (acts)",
+  "S3 sentence 1: spark moves but the line neither names it nor speaks of moving (rule E8); remove the move: the light, labels and camera keep the picture alive",
+  "S3 sentence 1: spark moves but the line neither names it nor speaks of moving (rule E8); remove the move: the light, labels and camera keep the picture alive",
+  "S3 sentence 1: spark moves but the line neither names it nor speaks of moving (rule E8); remove the move: the light, labels and camera keep the picture alive",
+  "S3 sentence 1: spark moves but the line neither names it nor speaks of moving (rule E8); remove the move: the light, labels and camera keep the picture alive",
+  "S3 sentence 1: spark moves but the line neither names it nor speaks of moving (rule E8); remove the move: the light, labels and camera keep the picture alive",
+  "S3 sentence 1: spark moves but the line neither names it nor speaks of moving (rule E8); remove the move: the light, labels and camera keep the picture alive",
+  "S11 sentence 8: the line only names krebs and does not say it acts; light it (glow) instead of go (rule E2)",
+  "line 1 (S1): the screen stays still for 10.0 s",
+  "line 2 (S1): words cover each other: Energy ki chingari / ghani energy → tel ka bhandaar",
+  "line 4 (S3): words cover each other: kam / zyada",
+  "line 5 (S4): the screen stays still for 3.5 s",
+  "line 7 (S5): the screen stays still for 4.5 s",
+  "line 13 (S9): the screen stays still for 3.5 s",
+  "line 19 (S11): the screen stays still for 5.0 s",
+  "line 20 (S11): the screen stays still for 4.5 s",
+  "line 20 (S11): words cover each other: DE / DEAMINATION",
+  "line 21 (S11): the screen stays still for 4.0 s",
+  "line 25 (S11): the screen stays still for 7.5 s",
+  "on a phone held upright the line's word is under 24' on 10 of 21 lines: line 4 22.5', line 5 17.7', line 6 20.7', line 8 20.7', line 12 20.7', line 13 20.7', line 14 20.7', line 15 20.7', line 16 20.7', line 17 20.7'"
+ ],
+ "film": "h12-6c",
+ "played": true,
+ "made": {
+  "schema": "bie.claude-film-made/1",
+  "done": [
+   "plan",
+   "pictures",
+   "place",
+   "place again"
+  ],
+  "pictures": [
+   "protein-beej",
+   "protein-zanjeer",
+   "railway",
+   "tarazu",
+   "teen-bhandaar",
+   "tel-beej",
+   "ugta-1",
+   "ugta-2",
+   "ugta-3",
+   "ugta-4"
+  ],
+  "ids": {
+   "protein-beej": "d2fdab35b22618c0619b5b84edcdac6784d048bf",
+   "protein-zanjeer": "2799156ac2b15ceb69634594a2730de84826a236",
+   "railway": "33e8acf9d1b1857e167a65ea457e6142161a4b0e",
+   "tarazu": "c153899fabc3faf7048cba0763d01dc30a32967e",
+   "teen-bhandaar": "58a769d80fd8cccaebe7a6c7a7be4810e086e5f6",
+   "tel-beej": "c5694f6fce5925955485eaba4cb15f5f75a2c432",
+   "ugta-1": "1ec70edbde740010e6b9d83a0f09c76b87d49751",
+   "ugta-2": "661834d78d2b6e01a0fcdc34af1a211d12ec6589",
+   "ugta-3": "621b537a15472e37fc3cacc061b6990bb5fc4c3e",
+   "ugta-4": "9701a36398ad345fb21beede80e96b74e887d581"
+  }
+ },
+ "usage": {
+  "input_tokens": 0,
+  "output_tokens": 0
+ },
+ "minutes": 8.6
+}

@@ -1,0 +1,45 @@
+{
+ "page": "/var/lib/bie/runs/w8c-film-126c/work/built/film.html",
+ "tall": "/var/lib/bie/runs/w8c-film-126c/work/built/tall.html",
+ "voice": "kokoro hf_alpha",
+ "problems": [
+  "S11 sentence 5: part 'Carbon ka dhaancha' pushs here but the line does not name it (dikhaya = bola)",
+  "S11 sentence 6: the line says a part 'chhode' but nothing moves; show it on the part (acts)",
+  "S11 sentence 7: the line says a part 'chhodkar' but nothing moves; show it on the part (acts)",
+  "S3 sentence 1: spark moves but the line neither names it nor speaks of moving (rule E8); remove the move: the light, labels and camera keep the picture alive",
+  "S3 sentence 1: spark moves but the line neither names it nor speaks of moving (rule E8); remove the move: the light, labels and camera keep the picture alive",
+  "S3 sentence 1: spark moves but the line neither names it nor speaks of moving (rule E8); remove the move: the light, labels and camera keep the picture alive",
+  "S3 sentence 1: spark moves but the line neither names it nor speaks of moving (rule E8); remove the move: the light, labels and camera keep the picture alive",
+  "S3 sentence 1: spark moves but the line neither names it nor speaks of moving (rule E8); remove the move: the light, labels and camera keep the picture alive",
+  "S3 sentence 1: spark moves but the line neither names it nor speaks of moving (rule E8); remove the move: the light, labels and camera keep the picture alive",
+  "S11 sentence 8: the line only names krebs and does not say it acts; light it (glow) instead of go (rule E2)"
+ ],
+ "dream_problems": [],
+ "missing": [],
+ "no_english": [],
+ "parts": {
+  "wanted": 5,
+  "cut": 5,
+  "problems": []
+ },
+ "side_voices": 0,
+ "flip_books": 2,
+ "jumps": {
+  "ugta-2|ugta-3": {
+   "jump": 9.62,
+   "face": null,
+   "how": "cut"
+  },
+  "ugta-3|ugta-4": {
+   "jump": 10.51,
+   "face": null,
+   "how": "cut"
+  }
+ },
+ "cuts": [
+  "ugta-2|ugta-3",
+  "ugta-3|ugta-4"
+ ],
+ "minutes": 2.5,
+ "page_mb": 4.6
+}
