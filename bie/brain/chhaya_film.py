@@ -234,6 +234,15 @@ def chhaya_molecules(chhaya: dict) -> dict:
     return made
 
 
+def named_in(what: str, text: str) -> bool:
+    """The line says this kit thing: its kit name, its key or its said-as words share a word with the line (the meeting
+    check's own test, studio_film: "name every molecule as it meets")."""
+    entry = studio_film.KIT["molecules"].get(what) or {}
+    spoken = studio_film._tokens(text)
+    return bool(spoken & (studio_film._tokens(entry.get("name") or entry.get("tag") or what) | studio_film._tokens(what)
+                          | studio_film._tokens(studio_film.SAID_AS.get(what, ""))))
+
+
 def heavy_atoms(what: str) -> int:
     """How many heavy atoms a kit thing has (its drawing's atoms that are not hydrogen); 1 for a particle."""
     parts = (studio_film.KIT["molecules"].get(what) or {}).get("parts") or []
@@ -1867,6 +1876,8 @@ class Writer:
             next((c for c in row.get("cheezein") or [] if actor(c)), "")
         places = self.containers(row, world, who) if who else []
         if not groups or not places:
+            if self.count_cards(s, row, word):
+                return
             self.gaps.append(f"line {row.get('n')}: ginna, but no counter in the badlaav or no place to count at")
             return
         name, target = places[0]
@@ -1883,6 +1894,29 @@ class Writer:
                        if actor(c) in ("water", "H2O") and self.find(world, c)), None)
         self.gather(s, who or "H⁺", target, min(8, groups[-1] if len(groups) == 1 else sum(groups[1:]) or groups[-1]),
                     source=source, place=name)
+
+    COUNTED_AS = re.compile(r"(\d+)\s+([^\d,;=()]+?)(?=\s*(?:[,;=(]|$|\d))|([A-Za-z][\w ]*?)\s*:?\s+(\d+)(?=\s*(?:[,;]|$))")
+
+    def count_cards(self, s: dict, row: dict, word: str) -> bool:
+        """Any count the badlaav writes ("ginti: 10 mazdoor", "hisaab: laga 2, bana 0", "net 2 ATP, 2 NADH + H⁺"):
+        each as a counter card that counts up from 0 on its number, stacked at the top right, when no counter of the
+        picture fits (12.2's films, 22 December 2026: 11 counting lines had "no counter"; a table of counters per
+        chapter would fail the next one). False when the badlaav has no number."""
+        said = re.sub(r"^\s*(ginti|hisaab)\s*:\s*", "", str(row.get("badlaav") or ""), flags=re.I)
+        said = re.split(r";\s*(?=[^\d]*$)", said)[0] if said.count(";") and not re.search(r"\d", said.split(";")[-1]) \
+            else said
+        pairs = []
+        for m in self.COUNTED_AS.finditer(said):
+            n, label = (m.group(1), m.group(2)) if m.group(1) else (m.group(4), m.group(3))
+            label = re.sub(r"^\s*(net|kul)\s+", "", label.strip(), flags=re.I).strip()
+            if label and len(label) <= 24 and (label, n) not in pairs:
+                pairs.append((label, n))
+        if not pairs:
+            return False
+        for k, (label, n) in enumerate(pairs[:4]):
+            s["words"].append({"text": label, "do": "count", "on": on_word(s["roman"], n) or word, "x": 84,
+                               "y": 12 + 9 * k, "parts": ["0", n], "to": [], "colour": "gold"})
+        return True
 
     def per_unit(self, s: dict, row: dict, world: dict, said: str) -> bool:
         """"har NADPH par stroma ka counter −1" (job b1, L10): for each thing made, one of the counted thing leaves the
@@ -2467,6 +2501,26 @@ class Writer:
             self.slots = dict(getattr(self, "slots", {}), **{key: slot})
         return True
 
+    def word_part(self, s: dict, text: str, word: str, part: str) -> bool:
+        """A quoted part of a word the line says ('AN' of "Anaerobic", 'BIS' of "bisphosphate", 'r' of "ras"): that
+        word as a card, split into the part and the rest, while it is said. False when no said word holds the part."""
+        low = part.strip().lower()
+        if not low or " " in low:
+            return False
+        holder = next((w for w in re.findall(r"[\w-]+", text) if low in w.lower() and len(w) > len(low)), None)
+        if not holder:
+            return False
+        at = holder.lower().index(low)
+        rest = (holder[:at] + holder[at + len(low):]).strip("-")
+        parts = [holder[at:at + len(low)].upper(), rest.upper()] if at == 0 else [rest.upper(), holder[at:at + len(low)].upper()]
+        whole = holder.upper()
+        if not any(w.get("text") == whole for w in s["words"]):
+            s["words"].append({"text": whole, "do": "show", "on": on_word(s["roman"], holder) or word, "x": 50, "y": 36,
+                               "parts": [], "to": [], "colour": ""})
+            s["words"].append({"text": whole, "do": "split", "on": on_word(s["roman"], holder) or word, "x": 50, "y": 36,
+                               "parts": parts, "to": [], "colour": ""})
+        return True
+
     def hisaab_sides(self, row: dict) -> tuple:
         """The line's hisaab as ([(kit thing, count), ...] before, [...] after), only the things BIE can draw; ((), ())
         when it has none."""
@@ -2491,6 +2545,11 @@ class Writer:
         thing the hisaab names that BIE cannot draw (no smiles) is left out; with nothing drawable on a side, the line
         goes the old way (its badlaav read by the tables), and a gap says why if that fails too."""
         before, after = self.hisaab_sides(row)
+        # dikhaya = bola: what the hisaab counts but the line does not say (the ATP and ADP of "glucose par phosphate
+        # laga") stays off the screen, so long as each side keeps something (12.2's films, 22 December 2026: 49
+        # "takes part in the meeting but the line does not name it")
+        said = lambda side: [(t, k) for t, k in side if named_in(t, text)] or side
+        before, after = said(before), said(after)
         if not before or not after:
             if row.get("hisaab"):
                 self.gaps.append(f"line {row.get('n')}: hisaab names nothing BIE can draw on one side "
@@ -3277,6 +3336,18 @@ class Writer:
                 # words the line says and the plan quotes, with no thing of the picture to stand on ('shartein', 'ulta
                 # kadam'): a word card near the top while they are said, gone with the line (Navin, 1 December 2026)
                 s["pins"].append({"label": t, "x": CARD_AT, "y": CARD_Y, "card": True, "bubble": False})
+            elif not kind and self.word_part(s, text, word, t):
+                continue
+            elif not kind and len(t) <= 14 and re.search(r"\w", t) and (re.search(r"[\d:=+−]", t) or len(t) <= 3) and \
+                    not any(x.get("text") == t for x in s["sketch"]):
+                # a short mark (a number, a sum, two or three letters) the chhaya quotes and the voice does not say as a
+                # word ('laga: 1', '6', 'DI'); a name ('proton') is left to the names by its thing: written
+                # small on the line's thing, the way a teacher writes beside the board (12.2's films, 22 December 2026:
+                # 24 screen words had "no table"; a table of such marks would fail the next chapter)
+                at = next((ps[0] for _, ps in self.places(row, world) if ps), None) or \
+                    (centre(self.stay_ends) if getattr(self, "stay_ends", None) else [70, 18])
+                s["sketch"].append(sk(f"chinh{n}-{len(s['sketch'])}", "text",
+                                      [[_clip(at[0] + 7, 6, 94), _clip(at[1] - 9, 6, 74)]], "gold", word, t))
             else:
                 self.gaps.append(f"line {n}: screen words {t!r}: no table says how to show them")
         if "✕" in QUOTED.sub("", dek) and not any(x.get("style") == "red" for x in s["sketch"]):
