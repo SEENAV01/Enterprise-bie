@@ -1,0 +1,309 @@
+# BIE istemal register
+
+Made by `python -B tools/istemal.py` (Navin, 21 December 2026: what BIE has built is worth something only when production uses it). **Ran** means a recorded run's own process called it (each VM studio job writes `ISTEMAL.json`); **reachable** means a stage's code could reach it by imports and file names, which over-counts. Read this before building anything new: reuse what runs, wire in or retire what does not.
+
+Recorded runs: 7 (film): vm-w8a-film-126a-brain-studio, vm-w8b-film-126b-brain-studio, vm-w8c-film-126c-brain-studio, vm-w8d-film-126d-brain-studio, vm-w8e-film-126e-brain-studio, vm-w8f-film-126f-brain-studio, vm-w8g-film-126g-brain-studio
+
+- bie/brain (the new brain): 114 files; 111 reachable; 26 ran in a recorded run; functions: 425 of 2272 ran
+- tools: 159 files; 54 reachable; 11 ran in a recorded run; functions: 101 of 1033 ran
+- the older bie packages: 1723 files; 768 reachable; 0 ran in a recorded run; functions: 0 of 6131 ran
+
+## The steps each recorded run took (minutes)
+
+| Run | Stage | Status | Steps |
+|---|---|---|---|
+| vm-w8a-film-126a-brain-studio | film | needs_fix | waited for the machine 11.87, eyes 0.12, code: form 0.02, build 1 1.87, look 1 1.59, render mp4 12.32, mp4 0.45; review: off |
+| vm-w8b-film-126b-brain-studio | film | needs_fix | waited for the machine 16.05, eyes 0.26, code: form 0.01, build 1 2.25, look 1 1.32, render mp4 7.61, mp4 0.46; review: off |
+| vm-w8c-film-126c-brain-studio | film | needs_fix | eyes 0.14, code: form 0.01, in-between frames 1 0.07, build 1 1.65, look 1 1.23, render mp4 4.87, mp4 0.34; review: off |
+| vm-w8d-film-126d-brain-studio | film | needs_fix | eyes 0.13, code: form 0.01, build 1 2.01, look 1 1.49, render mp4 11.3, mp4 0.43; review: off |
+| vm-w8e-film-126e-brain-studio | film | needs_fix | eyes 0.18, code: form 0.01, in-between frames 1 0.12, build 1 2.49, look 1 2.19, render mp4 8.66, mp4 0.55; review: off |
+| vm-w8f-film-126f-brain-studio | film | needs_fix | eyes 0.2, code: form 0.02, build 1 2.16, look 1 1.82, render mp4 8.28, mp4 0.4; review: off |
+| vm-w8g-film-126g-brain-studio | film | needs_fix | eyes 0.13, code: form 0.01, build 1 1.93, look 1 0.89, render mp4 4.22, mp4 0.39; review: off |
+
+## bie/brain files that never ran in a recorded run
+
+Built (most with tests). In the runs recorded here no function of theirs was called. Each needs a decision: the stage that needs it calls it, or it is retired.
+
+| File | Lines | Functions | Reachable from | What it is |
+|---|---|---|---|---|
+| `ank.py` | 979 | 37 | script, chhaya, film, game, studio | The number engine: a book's numbers, units and constants, done by code (books half A, part 3; regist |
+| `assets.py` | 477 | 29 | script, chhaya, film, game, studio | Open asset search and BIE's asset library, with licences kept for every file. The visual section ask |
+| `band.py` | 49 | 2 | script, chhaya, film, game, studio | Material held back from BIE's development for the Unseen Chapter Challenge (Navin, 16 December 2026, |
+| `canvas.py` | 1122 | 35 | script, chhaya, film, game, studio | The build-up canvas: a director's canvas plan → a scene the ``canvas_build`` / ``curve_story`` block |
+| `canvas_director.py` | 1097 | 27 | script, chhaya, film, game, studio | The canvas director: one plan per script part, written by the AI maker on the director card and chec |
+| `cards.py` | 236 | 16 | script, chhaya, film, game, studio | Task cards: how BIE tells the AI exactly what to make (docs/roadmap/TASK_CARD.md). Every maker or re |
+| `chapter_file.py` | 245 | 8 | script, chhaya, film, game, studio | The chapter file ("kitaab ki file"): the whole chapter, as BIE understood it, in one file an AI can  |
+| `chhaya.py` | 191 | 11 | script, chhaya, film, game, studio | The chhaya (shadow) of a heading: BIE's blueprint of what every teacher line shows, written after th |
+| `coder.py` | 351 | 15 | script, chhaya, film, game, studio | BIE's coder: a picture no source has, drawn as SVG code from a short spec (Task 046 Part D2 addendum |
+| `common.py` | 49 | 7 | script, chhaya, film, game, studio | Small shared helpers for the brain sections: JSON-schema builders, prompt formatting, reviewer findi |
+| `content_types.py` | 305 | 22 | script, chhaya, film, game, studio | Content types in code: the type map (``rulebook/content_types.json``) and BIE's own type proposal pe |
+| `cost.py` | 131 | 5 | script, chhaya, film, game, studio | Rupee estimate before a brain run, and rupees per section and per page after it. The estimate is pag |
+| `coverage.py` | 214 | 12 | script, chhaya, film, game, studio | Which lines of the book a video taught, by code (Task 046 Part C, work B; Navin, 29 October 2026: "h |
+| `daave.py` | 220 | 12 | script, chhaya, film, game, studio | Daave: the checkable scientific claims a teacher line makes, written by BIE's writer with the chhaya |
+| `dikhana.py` | 314 | 16 | script, chhaya, film, game, studio | Scene planner: what each line of a script shows, which way of showing and which tool, before the dir |
+| `director.py` | 274 | 7 | script, chhaya, film, game, studio | Section 3 · Director. For each video of the lesson, BIE's director turns the teacher script into sce |
+| `engines.py` | 217 | 6 | script, chhaya, film, game, studio | The old BIE engines inside the brain (Task 045, docs/roadmap/TARAZU.md rows KI, PR, RE and PED). One |
+| `explanations.py` | 307 | 21 | script, chhaya, film, game, studio | The explanation library (Task 045d; Navin, 24 October 2026). Every term meaning, everyday image, ana |
+| `fake.py` | 632 | 32 | script, chhaya, film, game, studio | A deterministic offline stand-in for the maker and reviewer AIs of the brain sections. It answers fr |
+| `fake_codex.py` | 200 | 10 | nothing | A deterministic stand-in for the ``codex`` CLI, for offline tests of the Codex maker route. Run as ` |
+| `film_review.py` | 132 | 6 | script, chhaya, film, game, studio | The per-line review page of a film (the review of 1 December 2026, task A6): every line of the film  |
+| `formats.py` | 463 | 17 | script, chhaya, film, game, studio | The video path's formats, locked (Task 046 Part C, work D; Navin's verdict brief, 29 October 2026).  |
+| `game.py` | 216 | 6 | script, chhaya, film, game, studio | Section 6 · Chapter game design: learning itself is the game. From the chapter map only (no drift),  |
+| `game_build.py` | 262 | 7 | script, chhaya, film, game, studio | Section 6 · Game builder: the chapter game design becomes playable data for BIE's game runtime. For  |
+| `game_levels.py` | 409 | 11 | script, chhaya, film, game, studio | The game-level slot (Phase 1, part B3; agreement of 3 November 2026, decision 6: a video's story bec |
+| `game_runtime.py` | 399 | 2 | script, chhaya, film, game, studio | BIE's chapter game runtime: one self-contained, phone-first HTML file that plays game data. Three mi |
+| `ganit.py` | 322 | 17 | script, chhaya, film, game, studio | BIE's mathematics reader: an equation the book prints as a drawing, read as a formula (Navin, 15 Dec |
+| `gold/money_v2/builder.py` | 544 | 1 | script, chhaya, film, game, studio | The Money v2 scene plan (Claude's demo, not BIE output; the GOLD EXAMPLE of the agreement of 3 Novem |
+| `gold/money_v2/script_data.py` | 136 | 3 | script, chhaya, film, game, studio | The Money v2 narration (Claude's demo, not BIE output; Navin's verdict of 3 November 2026: "yeh huyi |
+| `gold/money_v2/timeline.py` | 3 | 0 | script, chhaya, film, game, studio | The gold example's Timeline is BIE's own (moved to ``bie/brain/video/narration.py`` in Phase 1 part  |
+| `graph_data.py` | 96 | 7 | script, chhaya, film, game, studio | Graphs drawn from code (Raasta 2a, the bridge, part 2; sawaal-suchi shape "graph": "graph engine: cu |
+| `hinglish.py` | 234 | 17 | script, chhaya, film, game, studio | Navin's mixed-script narration (rule S2-04, decided 23 October 2026). A script beat is written in mi |
+| `hisaab.py` | 351 | 13 | script, chhaya, film, game, studio | The ledger engine: equations that must balance (books half A, part 3; register R3). SAB.md 2d (ii) c |
+| `jeev.py` | 95 | 7 | script, chhaya, film, game, studio | Living things' scientific names: the names the books print, checked against the GBIF Backbone Taxono |
+| `khel.py` | 909 | 29 | script, chhaya, film, game, studio | Part 6, step 5: the section's revision game (khel), on the section's own film picture (Navin, 12 Dec |
+| `khel_jod.py` | 282 | 12 | script, chhaya, film, game, studio | Khel jod: how a game is played, chosen by code (Navin, 13 December 2026: "even with limited effects  |
+| `khel_world.py` | 496 | 16 | script, chhaya, film, game, studio | Part 6, step 5, part 2: a game's world built by code from a film's picture, its map and the brain's  |
+| `kitab_jaanch.py` | 364 | 16 | script, chhaya, film, game, studio | What Claude's reading of the whole book found wrong, loose, dated or tricky in each chapter, handed  |
+| `lesson.py` | 1395 | 51 | script, chhaya, film, game, studio | Section 2 · Lesson plan and teacher script. From the chapter map (Section 1) BIE plans the chapter's |
+| `level.py` | 168 | 8 | script, chhaya, film, game, studio | Level: how deep the teacher layer opens the book (Task 045d; Navin, 24 October 2026). BIE is the lin |
+| `look.py` | 231 | 14 | script, chhaya, film, game, studio | LOOK-01: the look check (Task 046 one-shot test, after Navin rejected Part B on 26 October 2026). Th |
+| `mel.py` | 780 | 34 | script, chhaya, film, game, studio | A chapter against itself: its references, its Summary and its exercises (books half A, part 4; regis |
+| `molecule_real.py` | 156 | 5 | nothing | The film kit's molecules drawn from their real structures (rule E2, Navin, 28 November 2026: "a mole |
+| `naam.py` | 337 | 11 | script, chhaya, film, game, studio | The name register: names, terms and their right forms (books half A, part 4; register R6, with R4's  |
+| `naksha.py` | 187 | 12 | script, chhaya, film, game, studio | Naksha · the compact chapter map that every later section shares. Section 1 keeps its full chapter m |
+| `notes.py` | 226 | 5 | script, chhaya, film, game, studio | Section 7 · Notes: question-based summary notes as interactive infographic slides (Navin's summarise |
+| `notes_pages.py` | 172 | 5 | script, chhaya, film, game, studio | The notes-page slot (Phase 1, part B4; agreement of 3 November 2026, deliverable table: one question |
+| `notes_render.py` | 168 | 1 | script, chhaya, film, game, studio | Render BIE notes as one self-contained, interactive HTML deck (phone first; its print view is the PD |
+| `pages.py` | 129 | 6 | script, chhaya, film, game, studio | Book pages for the brain: native text blocks from the canonical DI runtime plus a page image. The te |
+| `part_bend.py` | 144 | 5 | script, chhaya, film, game, studio | A cut part that opens and closes by bending its own pixels (rule E2, Navin, 28 November 2026: "a par |
+| `prerequisites.py` | 173 | 6 | script, chhaya, film, game, studio | Trim a chapter map's prerequisites to what the chapter directly needs (Navin, 23 October 2026; S1-12 |
+| `pyq_bio.py` | 231 | 4 | script, chhaya, film, game, studio | Fusions and chromosome sets for the PYQ lab (Navin, 19 November 2026): who fuses with whom, and what |
+| `pyq_chem.py` | 549 | 29 | script, chhaya, film, game, studio | Reaction mechanisms for the PYQ lab (Navin, 19 November 2026): electron-pair arrows applied to real  |
+| `pyq_math.py` | 386 | 25 | script, chhaya, film, game, studio | Worked mathematics for the PYQ lab (Navin, 19 November 2026): exact values, units and the solving st |
+| `pyq_models.py` | 193 | 6 | script, chhaya, film, game, studio | The PYQ lab's science models behind one interface (Navin, 19 November 2026). A PYQ investigation nam |
+| `rasayan.py` | 281 | 18 | script, chhaya, film, game, studio | Chemical names: every systematic name a text prints, read by OPSIN, the open IUPAC name-to-structure |
+| `reading.py` | 2474 | 76 | script, chhaya, film, game, studio | Reading the printed page by code, before any AI reads it (Navin, 21 November 2026: "book ko dekh bhi |
+| `regression.py` | 214 | 9 | script, chhaya, film, game, studio | Passed outputs stay passed: today's code checks re-run on everything that passed in earlier live run |
+| `rulebook.py` | 105 | 7 | script, chhaya, film, game, studio | The vision rulebook: Navin's vision as versioned rules that every BIE section and reviewer loads. A  |
+| `runner.py` | 410 | 16 | script, chhaya, film, game, studio | The section runner: how every BIE section works, the same way every time. One step is one unit of wo |
+| `saanche.py` | 130 | 6 | script, chhaya, film, game, studio | The saancha library (Phase 1, part B1; agreement of 3 November 2026, decision 2: assets are parametr |
+| `sawaal.py` | 328 | 11 | script, chhaya, film, game, studio | The sawaal-suchi: BIE's closed lists for what each teacher line shows, a heading's line tags checked |
+| `shots.py` | 936 | 32 | script, chhaya, film, game, studio | The shot-list director (Task 046, Part A): one spoken sentence → one shot, decided by code. Input: a |
+| `show_director.py` | 288 | 12 | script, chhaya, film, game, studio | Phase 1, part C: BIE's director writes scene plans in the plan language (agreement of 3 November 202 |
+| `show_writers.py` | 209 | 10 | script, chhaya, film, game, studio | Phase 1, part C (second slice): BIE's AI writes the notes pages and the game levels in the new slots |
+| `soul.py` | 681 | 42 | script, chhaya, film, game, studio | The teaching soul (Task 045d; Navin's verdict on the tissue scripts, 24 October 2026). Navin's verdi |
+| `studio_dub.py` | 303 | 11 | script, chhaya, film, game, studio | Autodub: a finished studio film said again in another language mix (Navin, 21 November 2026). In his |
+| `studio_game.py` | 293 | 12 | script, chhaya, film, game, studio | The film-first course studio, stage 3: the chapter's revision game (Navin, 18 November 2026). Look ( |
+| `studio_pyq.py` | 416 | 11 | script, chhaya, film, game, studio | The course studio's PYQ lab (Navin, 19 November 2026): a question becomes a visual investigation of  |
+| `studio_student.py` | 649 | 31 | script, chhaya, film, game, studio | The AI student and the blind second reviewer: the layers of the 10th-pass review after BIE's own cod |
+| `taaza.py` | 121 | 2 | script, chhaya, film, game, studio | Dated facts: what a book states as current that has changed since (books half A, part 4; register R4 |
+| `tathya.py` | 367 | 3 | script, chhaya, film, game, studio | Facts, claims, qualifiers, history, sensitive words and misconceptions: the book's statements that n |
+| `understanding.py` | 1204 | 33 | script, chhaya, film, game, studio | Section 1 · Understanding the book. Each page is read with two eyes (native text blocks and the page |
+| `video/box_rules.py` | 793 | 37 | script, chhaya, film, game, studio | The box rule (dabba-niyam), Navin 5 November 2026: "v4 abhi ACCEPT nahi. Takraav v2 se ~13 guna." Ev |
+| `video/boxes.py` | 105 | 7 | script, chhaya, film, game, studio | The box rule's Python side (dabba-niyam, Navin 5 November 2026): the boxes of saanche, persons and r |
+| `video/econ_graph.py` | 608 | 48 | nothing | Economics graphs from their economics, not from hand-placed points (the Sloman book, 5 November 2026 |
+| `video/models3d.py` | 199 | 15 | script, chhaya, film, game, studio | The 3D layer's Python side (Navin, 5 November 2026: "3d models objects duniya process bna sakte ho a |
+| `video/narration.py` | 132 | 10 | script, chhaya, film, game, studio | The narration timeline of the showing engine (Phase 1, part C; the Money v2 gold example's Timeline, |
+| `video/render.py` | 209 | 13 | script, chhaya, film, game, studio | Python side of the preview renderer: bundle once, then take stills or a quick MP4 of a VideoSpec. Ne |
+| `video/saanche.py` | 749 | 27 | script, chhaya, film, game, studio | Kriya ke saanche: processes built from general motion parts (Task 046 Part D2; the addendum of 2 Nov |
+| `video/screen_text.py` | 201 | 9 | script, chhaya, film, game, studio | On-screen text that a learner can read and that the narration explains (Task 046 Part C, Navin's ver |
+| `video/shown_said.py` | 465 | 23 | script, chhaya, film, game, studio | Dikhaya-bola, the shown-said check (Navin, 5 November 2026): "jo bola, woh dikhe" — every thing a li |
+| `video/showplan.py` | 872 | 82 | script, chhaya, film, game, studio | The scene-plan language (Phase 1, part B2; agreement of 3 November 2026, decision 3). A scene plan ( |
+| `video/text_audit.py` | 190 | 10 | script, chhaya, film, game, studio | The text audit of a rendered video: texts under the readable floor, and texts that cover each other  |
+| `video/timing.py` | 101 | 8 | script, chhaya, film, game, studio | Frame timing for a video: beats → frames, and cue words → frames. Until the narration exists, a beat |
+| `video/world.py` | 731 | 29 | script, chhaya, film, game, studio | World plan → scene spec for the L3 ``world_scene`` block (Task 046 Part C, from the economy kit of 2 |
+| `visual.py` | 596 | 22 | script, chhaya, film, game, studio | Section 4 · Visuals: assets and frame layout for every scene the director planned. For each video: 1 |
+| `visual_thinking.py` | 1330 | 68 | script, chhaya, film, game, studio | Dikhane ki soch: the visual-idea step before layout (Task 046 Part D1; Navin's verdict on the Money  |
+
+## bie/brain files that ran
+
+| File | Lines | Functions ran | Ran in | What it is |
+|---|---|---|---|---|
+| `aankh.py` | 819 | 10 of 31 | film | BIE's eyes (aankh): what a film picture holds, read by code, written once on the picture's card (pad |
+| `aatma.py` | 355 | 3 of 18 | film | Aatma ki almaari: what a passed film's way of teaching was, kept without its subject's words (Navin, |
+| `bolna.py` | 236 | 5 of 12 | film | How BIE's Hindi voice says a Roman Hinglish line: in one go, every word in its own sound. Navin, 30  |
+| `chhaya_film.py` | 5237 | 142 of 170 | film | The film form written by code from a heading's chhaya (padav 4, 7 December 2026). Job cf4 (7 Decembe |
+| `film_almaari.py` | 234 | 12 of 14 | film | BIE's film cupboard (almaari), part 1: colours, marks, formulas and hand-drawn lines that any film m |
+| `film_bridge.py` | 142 | 2 of 6 | film | The bridge: BIE's own toolbox blocks inside a film (Raasta 2a, ROADMAP "Agreed on 9 December 2026"). |
+| `film_frame.py` | 301 | 12 of 13 | film | The camera never cuts what it shows (Navin, 10 December 2026, on job k17 beside Claude's demo of 11. |
+| `film_sound.py` | 267 | 13 of 13 | film | The sound of a BIE film besides its voice (Navin's card of 2 December 2026, "Awaazein + halka music" |
+| `gyaan.py` | 837 | 19 of 29 | film | Scientific claims read as structure and checked against verified knowledge (Navin and Astra, 17 Dece |
+| `imtihaan.py` | 884 | 12 of 29 | film | Imtihaan: the film reviewer's fixes as questions that BIE's film form must pass, offline (padav 5, N |
+| `jagah.py` | 661 | 15 of 27 | film | Jagah: where things go on the screen (part 6, step 4: one placement engine). Navin, 12 December 2026 |
+| `kriya_kosh.py` | 115 | 6 of 8 | film | The kriya kosh: how a line's verb makes its thing move (part 6, step 2; Navin, 12 December 2026). `` |
+| `part_spin.py` | 197 | 1 of 8 | film | A cut part that spins, turning for real on screen (Navin, 24 November 2026, on the remade 11.6.3b: " |
+| `picture_colours.py` | 310 | 8 of 16 | film | Does a drawn picture paint each named part in the colour the film gave it? (r4 of 11.6.3b, 24 Novemb |
+| `picture_parts.py` | 418 | 1 of 25 | film | A picture's moving parts, cut into layers that the film player moves (Navin, 23 November 2026: "phot |
+| `rang_kunji.py` | 193 | 11 of 13 | film | One colour key for a book: the same thing in the same colour in every film of the book (books half A |
+| `sach.py` | 404 | 17 of 21 | film | Sach: a film challenged against what is settled about its process (research directions R2 and R7; Na |
+| `sawaal_banao.py` | 162 | 4 of 4 | film | Sawaal banao: the imtihaan's questions made by code from a heading's chhaya, for every heading (pada |
+| `studio.py` | 538 | 5 of 25 | film | The film-first course studio, stage 1: a chapter's student questions (Navin, 18 November 2026). Navi |
+| `studio_book.py` | 166 | 2 of 8 | film | The film-first course studio, stage 4: the Living Book, the chapter's notes (Navin, 18 November 2026 |
+| `studio_film.py` | 4346 | 94 of 152 | film | The film-first course studio, stage 2: one film per approved student question (Navin, 18 November 20 |
+| `studio_marks.py` | 147 | 2 of 10 | film | A symbol's small letters on screen and in the voice (16 December 2026). The book reader (``reading.p |
+| `studio_naksha.py` | 512 | 2 of 15 | film | The chapter's teaching naksha: how the whole chapter is taught, film by film, before any film is wri |
+| `studio_script.py` | 2051 | 6 of 66 | film | The chapter's script: the whole chapter taught once, in one teacher's own words, before any video, n |
+| `studio_voice.py` | 625 | 20 of 34 | film | The studio's narrator voice, per language, with BIE's teacher pauses and (when it is set up) Navin's |
+| `uchharan.py` | 189 | 1 of 11 | film | A chapter's own way of saying its words, made and checked by BIE (voice step 2). Navin, 30 November  |
+
+## tools that ran
+
+| File | Functions ran | Ran in |
+|---|---|---|
+| `tools/film_brain.py` | 2 of 24 | film |
+| `tools/film_build.py` | 7 of 7 | film |
+| `tools/film_check.py` | 6 of 7 | film |
+| `tools/film_faults.py` | 27 of 28 | film |
+| `tools/film_look.py` | 2 of 2 | film |
+| `tools/film_render.py` | 13 of 15 | film |
+| `tools/film_watch.py` | 2 of 13 | film |
+| `tools/istemal.py` | 3 of 17 | film |
+| `tools/vm_claude.py` | 2 of 49 | film |
+| `tools/vm_claude_film.py` | 22 of 33 | film |
+| `tools/vm_studio.py` | 15 of 54 | film |
+
+## Not reachable by any production job
+
+No stage's code even reaches these by imports or file names.
+
+| File | Lines | What it is |
+|---|---|---|
+| `bie/brain/fake_codex.py` | 200 | A deterministic stand-in for the ``codex`` CLI, for offline tests of the Codex maker route. Run as ``python -m |
+| `bie/brain/molecule_real.py` | 156 | The film kit's molecules drawn from their real structures (rule E2, Navin, 28 November 2026: "a molecule a lin |
+| `bie/brain/video/econ_graph.py` | 608 | Economics graphs from their economics, not from hand-placed points (the Sloman book, 5 November 2026). The gra |
+| `tools/abc_experiment.py` | 351 | The three-approach experiment, run 1, on public development material (Navin, 18 December 2026: A the existing  |
+| `tools/build_preview_test_fixtures.py` | 73 | Synthetic local fixture compiler, NOT a production/Linux worker fallback. Uses actual unchanged BIE compile_ga |
+| `tools/build_section17_archive.py` | 33 | Write a deterministic ZIP and exact manifest of an operator-owned folder. Output must be outside the input tre |
+| `tools/ci_failure_annotation.py` | 144 | Print a failed CI job's evidence summary as GitHub annotations (Task 037B). Job logs and artifacts of this rep |
+| `tools/claim_eval.py` | 107 | Claim reading measured apart from claim judging (Navin and Astra, 18 December 2026). Two numbers, never mixed: |
+| `tools/claim_meaning.py` | 478 | What an annotated claim states, slot by slot, so the recall scorer credits a reader's record only when both st |
+| `tools/claim_sample.py` | 181 | A small, seeded sample of science lines from the locked outputs for an independent annotator, so the claim rea |
+| `tools/diagnose_section18_browser_compatibility.py` | 97 | Compare existing pinned full/headless builds under the unchanged worker. This is evidence collection only (zer |
+| `tools/diagnose_section18_browser_memory.py` | 51 | Observe early browser allocation failure without relaxing any sandbox guard. Only a diagnostic child receives  |
+| `tools/diagnose_section18_chromium_resource_policy.py` | 296 | Owned host-only resource diagnostic; NOT a production browser broker. The unchanged canonical namespace launch |
+| `tools/diagnose_section18_native_browser.py` | 66 | Bounded genuine browser launch diagnostic under unchanged compiler policy. No production runner override; this |
+| `tools/dohraav.py` | 96 | Dohraav (restating) measure: how much of a run's script only restates the book (Task 045d; Navin, 24 October 2 |
+| `tools/film_jagah.py` | 82 | Jagah jaanch: a film's places and hidings judged on its own screen (part 6, step 4; bie/brain/jagah.py). usage |
+| `tools/gold_money_v2.py` | 73 | The Money v2 gold example as files (Claude's demo, not BIE output; agreement of 3 November 2026): writes scrip |
+| `tools/look_test.py` | 59 | The look test: the same shots of finished films drawn again in another cutaway style, so Navin can put them si |
+| `tools/models3d_stills.py` | 119 | The 3D model still sheets: every 3D model of ``engine/three/models3d.json`` in two or three parameter states a |
+| `tools/mutation_heldout.py` | 222 | The frozen-checker mutation test (Navin, 17 December 2026, 12:15): BIE's film checks, frozen, meet mistakes th |
+| `tools/p1_review_page.py` | 160 | The chapter review page (Phase 1, part E): one page where Navin watches, reads and plays what BIE made. python |
+| `tools/page_again.py` | 59 | A film page again from today's form, with the old page's own pictures, cut parts, voice, English and sounds (p |
+| `tools/passed_outputs.py` | 106 | Export the passed work of a live run as a regression set, or check sets against today's code checks. python to |
+| `tools/picture_library.py` | 81 | The picture cupboard (almaari): keep the best pictures BIE has made, so later films use them again. Navin appr |
+| `tools/prepare_section18_native_render.py` | 55 | Publish a canonical checked synthetic Scene IR project for native CI. No dependency installer, test renderer,  |
+| `tools/rebuild_batch002_fixture_data.py` | 253 | Author Batch002 fixtures. Expected outputs are authored below, NEVER solve(). New problems, small factual even |
+| `tools/rebuild_batch003_fixture_data.py` | 193 |  |
+| `tools/remotion_tree_report.py` | 52 | Report how an npm lock for a Remotion project relates to the Remotion pairing check (Task 037B). ``bie.compile |
+| `tools/run_section16_native_campaign_regression.py` | 26 | Run the unchanged upstream durable/worker module against this staged runtime. Separate native component regres |
+| `tools/run_section17_batch003_fault_controls.py` | 55 | Inject ten controlled faults in memory; record test sensitivity before/after. Fault detections are not extra p |
+| `tools/run_section17_batch003_metric_diagnostics.py` | 40 | Run 36 authored candidate scenarios through the persistent metric API. This is expected-behavior diagnostic re |
+| `tools/run_section17_batch004_collectors.py` | 55 | Fresh real tool execution on authored fixtures; not a native BIE/Remotion run. |
+| `tools/run_section17_batch004_diagnostics.py` | 39 | Replay60 authored metric scenarios through a real persistent local store. One isolated diagnostic campaign per |
+| `tools/run_section17_batch004_fault_controls.py` | 49 | Ten reversible, in-memory fault controls; not extra test-method counts. |
+| `tools/run_section17_batch005_diagnostics.py` | 87 | Execute authored 17-metric / three-rater diagnostic cohort and persist decisions. Model responses and human si |
+| `tools/run_section17_batch005_fault_controls.py` | 48 | Inject one actual implementation fault per task in private copies; restore/retest. These are defect-detection  |
+| `tools/run_section17_batch005_tests.py` | 80 | Run actual task tests and save candidate-bound, non-inflated evidence. |
+| `tools/run_section17_fault_controls.py` | 48 | Deliberately corrupt trusted reference behavior in memory to test detection. These are fault-sensitivity contr |
+| `tools/run_section17_h1_diagnostics.py` | 83 | Persist controlled H1 gate scenarios; no real production run or reviews occur. Test-only signing identities an |
+| `tools/run_section17_h1_fault_controls.py` | 64 | Selected fault sensitivity: mutate only a disposable copy, then restore/retest. These ten chosen faults do not |
+| `tools/run_section17_h1_tests.py` | 80 | Run actual task tests and save candidate-bound, non-inflated evidence. |
+| `tools/run_section17_h2_av_diagnostics.py` | 107 | Generate authored media, then run actual full-decode AV diagnostics. No network, model API, real book, Remotio |
+| `tools/run_section17_h2_mutations.py` | 44 | Ten scoped fault injections in an isolated COPY; restores every edited byte. This tests selected detection bou |
+| `tools/run_section17_h2_tests.py` | 80 | Run actual task tests and save candidate-bound, non-inflated evidence. |
+| `tools/run_section17_h3_diagnostics.py` | 169 | Reproducible AUTHORED diagnostic exercise, not a native BIE or learner run. Requires installed ffmpeg/ffprobe. |
+| `tools/run_section17_h3_tests.py` | 80 | Run actual task tests and save candidate-bound, non-inflated evidence. |
+| `tools/run_section17_h4_diagnostics.py` | 76 | Actual local browser scenarios with persisted good/negative outcomes; not native BIE E2E. |
+| `tools/run_section17_h4_fault_controls.py` | 41 | Inject one fault per H4 task in an isolated source copy; require restored PASS. |
+| `tools/run_section17_h4_tests.py` | 80 | Run actual task tests and save candidate-bound, non-inflated evidence. |
+| `tools/run_section17_h5_tests.py` | 80 | Run actual task tests and save candidate-bound, non-inflated evidence. |
+| `tools/run_section17_native_api_tests.py` | 149 | Run actual task tests and save candidate-bound, non-inflated evidence. |
+| `tools/run_section17_native_campaign_diagnostics.py` | 77 | Actual authored-media/canonical-CLI campaign diagnostics, not a native book run. |
+| `tools/run_section17_native_campaign_fault_controls.py` | 36 | Controlled local source mutation probes. Use only a disposable validation copy. |
+| `tools/run_section17_native_campaign_tests.py` | 84 | Run actual task tests and save candidate-bound, non-inflated evidence. |
+| `tools/run_section17_native_qa_diagnostics.py` | 86 | Real local component diagnostics on explicitly authored media, never a real book. Also repeats the existing HT |
+| `tools/run_section17_native_qa_fault_controls.py` | 58 | Temporary, local, reversible fault injection into only the new bridge source. Run in an isolated disposable co |
+| `tools/run_section17_native_qa_tests.py` | 84 | Run actual task tests and save candidate-bound, non-inflated evidence. |
+| `tools/run_section17_tests.py` | 80 | Run actual task tests and save candidate-bound, non-inflated evidence. |
+| `tools/run_section18_campaign_regression.py` | 24 | Explicit finding-derived race/origin controls; not additional Section17 tasks. |
+| `tools/run_section18_chromium_controls.py` | 30 | Explicit H1-008 lane; no inflation of original atomic test counts. |
+| `tools/run_section18_posix_validation.py` | 110 | Explicit supported-POSIX repair and inherited symlink gates; never a stub. The repair cases use canonical synt |
+| `tools/run_section18_supported_flow.py` | 245 | Coherent Section18 supported operator flow; never full learning-product acceptance. Uses actual application/co |
+| `tools/run_section18_tests.py` | 123 | Explicit Section 18 tests + unique identity receipts. Never future discovery. |
+| `tools/run_task029_tests.py` | 83 | Safe unique-count Task029/affected receipts; raw captured failures never uploaded. |
+| `tools/run_task030_tests.py` | 17 | Reuse existing safe receipt runner; count distinct modules, no repeated-count claims. |
+| `tools/run_task031_tests.py` | 23 | Safe unique-count runner; canonical Math/QA/legacy suites remain selected. |
+| `tools/run_task032_tests.py` | 50 | Safe unique Task032/affected receipts; inherit every Task031 preservation test. |
+| `tools/run_task033_tests.py` | 24 | One unique authored/affected lane; raw private failures never reach receipts. |
+| `tools/run_task034_tests.py` | 42 | Safe unique Task034 receipts; retain every selected Task033 preservation test. |
+| `tools/run_task035_tests.py` | 36 | Unique Task035 technical tests plus every inherited Task034 preservation test. |
+| `tools/run_task036_tests.py` | 64 | Package-aware Task036-only inventory; inherited gates retain their owners. |
+| `tools/run_task038_tests.py` | 59 | Task 038 offline test lane: live-provider clients, gateway and blind-test harness (no network, no keys). Write |
+| `tools/run_task039_tests.py` | 37 | Task 039 offline test lane: image parts in the gateway, the vision rulebook, the section runner and Section 1  |
+| `tools/run_task043_tests.py` | 38 | Task 043 offline test lane: the cost guard (pahra) — balance errors, rupee cap, preflight, estimate and the sa |
+| `tools/run_task044_tests.py` | 77 | Task 044 offline test lane: the Codex maker route (fake codex executable: success, schema error, plan-limit st |
+| `tools/run_task045_tests.py` | 45 | Task 045 offline test lane: content-type detection, the naksha, task cards, the old KI, PR, RE and PED engines |
+| `tools/run_task046a_tests.py` | 61 | Task 046a test lane: the toolbox registry, resolver, sources, page, the lesson licence gate of Task 046a-L and |
+| `tools/section18_admission_mutations.py` | 33 | Qualified single-flight fault controls; synthetic unit evidence, no new tests. |
+| `tools/section18_batch002_mutations.py` | 25 | Seeded validator/integrity bypass controls using existing authored tests. |
+| `tools/section18_batch003_mutations.py` | 28 | Six meaningful seeded bypass controls; never count reruns as new tests. |
+| `tools/section18_batch003b_mutations.py` | 25 | Six focused seeded controls. Replays are not new distinct tests. |
+| `tools/section18_batch003c_mutations.py` | 26 | Seeded bypass checks; replays/mutations are never distinct test counts. |
+| `tools/section18_batch003d_mutations.py` | 43 | Qualified seeded fault controls: baseline pass first, no test inflation. |
+| `tools/section18_batch004_mutations.py` | 34 | Passing baseline then assertion-killed seeded faults, never extra tests. |
+| `tools/section18_catalog_mutations.py` | 52 | Baseline-qualified catalogue faults, not additional distinct tests. |
+| `tools/section18_mutation_controls.py` | 35 | Seeded bypasses must be killed by existing authored tests; not new tests. |
+| `tools/section18_process_controls.py` | 77 | Baseline-qualified seeded fault controls; never new distinct test counts. All effects are process-local agains |
+| `tools/section18_quality_platform_probe.py` | 14 | Demonstrate actual native secure-I/O refusal, never patch POSIX guards. |
+| `tools/seekh_measure.py` | 137 | Measure live runs the same way every time, for the seekh log (docs/roadmap/SEEKH_LOG.md). python tools/seekh_m |
+| `tools/shot_list.py` | 57 | Shot lists by code for the passed scripts of a lesson run (Task 046, Part A): the offline proof on v3. python  |
+| `tools/smoke_section18_admin_worker.py` | 33 | Separate real worker process + restart telemetry, safe synthetic source only. |
+| `tools/studio_course.py` | 102 | One course folder from the studio's runs (Navin, 18 November 2026): films, game and Living Book side by side.  |
+| `tools/studio_rewrap.py` | 89 | Play a finished studio film in today's player, with the film rules decided since it was made. python3 tools/st |
+| `tools/task046d2_pick_videos.py` | 75 | Pick the videos of the generality proof by code (Task 046 Part D2 addendum, Navin, 2 November 2026, point 5).  |
+| `tools/task046d_ideas_page.py` | 153 | The dikhane ki list for Navin, BEFORE the render (Task 046 Part D1; Navin, 30 October 2026): for every beat of |
+| `tools/task046d_look_request.py` | 89 | The LOOK-D1 request for one rendered video (Task 046 Part D1): one still per part (published by the render wor |
+| `tools/trim_chapter_map.py` | 79 | Trim a passed chapter map to the items some videos actually teach (Phase 1, part F; code does the trim, never  |
+| `tools/validate_section18_batch002_money.py` | 44 | Recheck real persisted inspection; missing learning outputs remain NOT_RUN. |
+| `tools/validate_section18_batch003_money.py` | 44 | Real inspection recheck; never substitute fixture previews for missing media. |
+| `tools/validate_section18_batch003b_money.py` | 23 | Actual Money HTTP recheck with truthful absence of evaluation/release proof. |
+| `tools/validate_section18_batch003c_money.py` | 19 | Safe real inspection recheck; no fictitious product candidate or repairs. |
+| `tools/validate_section18_batch003d_money.py` | 39 | Read existing real inspection via new administrative windows, no source copy. |
+| `tools/validate_section18_chromium_production.py` | 70 | Credential-free, private root-owned native candidate gate; not integration. |
+| `tools/validate_section18_money.py` | 54 | Authorized real-book inspection lane; never logs book text or stores it in ZIPs. |
+| `tools/vault/release.py` | 163 | The vault page's release, made in one step so no fingerprint can go stale (Astra, 18 December 2026: PR #473 ch |
+| `tools/verify_section17_h3_package.py` | 105 | Bounded outer-archive extraction for cumulative masters with large parent ZIPs. The caller pins the OUTER SHA2 |
+| `tools/verify_section17_package.py` | 127 | Verify an exact extracted file manifest, or safely extract a ZIP to a new directory. Hashes prove identity aga |
+| `tools/verify_section18_zip.py` | 32 | Fail-closed extraction and complete payload checksums; no blind overlay. |
+
+## Data files in bie/brain no production code names
+
+- `bie/brain/almaari/chitra/11.6.3a/adp.json`
+- `bie/brain/almaari/chitra/11.6.3a/baandh.json`
+- `bie/brain/almaari/chitra/11.6.3a/chloroplast.json`
+- `bie/brain/almaari/chitra/11.6.3a/doraaste.json`
+- `bie/brain/almaari/chitra/11.6.3a/hall-1.json`
+- `bie/brain/almaari/chitra/11.6.3a/hatom-1.json`
+- `bie/brain/almaari/chitra/11.6.3a/jagendorf-1.json`
+- `bie/brain/almaari/chitra/11.6.3a/kamra.json`
+- `bie/brain/almaari/chitra/11.6.3a/lab50-1.json`
+- `bie/brain/almaari/chitra/11.6.3a/membrane.json`
+- `bie/brain/almaari/chitra/11.6.3a/mitchell-1.json`
+- `bie/brain/almaari/chitra/11.6.3a/nobel-1.json`
+- `bie/brain/almaari/chitra/11.6.3a/pahaad.json`
+- `bie/brain/almaari/chitra/11.6.3a/seedhi.json`
+- `bie/brain/imtihaan_sawaal/cf5r.json`
+- `bie/brain/imtihaan_sawaal/cf5s.json`
+- `bie/brain/imtihaan_sawaal/cf5t.json`
+- `bie/brain/imtihaan_sawaal/k6.json`
+- `bie/brain/imtihaan_sawaal/k7.json`
+- `bie/brain/namuna/script_11.6.3.json`
+- `bie/brain/namuna_film/11.6.3a/build-spec.json`
+- `bie/brain/namuna_tags/11.6.3c.json`
+- `bie/brain/rulebook/econ_videos.json`
+- `bie/brain/rulebook/vision-2026-10-21.json`
+- `bie/brain/video/engine/saanche.d/econ_charts.json`
+- `bie/brain/video/engine/saanche.d/econ_finance.json`
+- `bie/brain/video/engine/saanche.d/econ_things.json`
+- `bie/brain/video/engine/saanche.d/econ_tools.json`

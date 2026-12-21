@@ -8,6 +8,7 @@ Read this file first, then:
 4. `docs/bie/BIE_MASTER_SPEC.md` and `docs/bie/ARCHITECTURE.md` — the original engineering constitution.
 5. `docs/vision/AGREEMENT_2026-11-03.md` — the agreed understanding of 3 November 2026 (after Claude's Money v2 demo): parametric saanche, the three-layer showing system, the teaching book per subject, the plan to 22 November. Newer than the files above where they differ.
 6. `docs/roadmap/NIYAM.md` — every rule of the script and the film in one place, with its state (decided or still open), how it was decided and Navin's words. Read it before asking Navin anything about a rule; a decided rule is not asked again.
+7. `docs/roadmap/ISTEMAL.md` — the istemal register (Navin, 21 December 2026: "kya fayda ... jab wo use hi na kare system jab unki jarurat ho"): which BIE code real VM jobs ran, and what was built but never ran. Read it before building anything new: reuse what runs; wire in or retire what does not. Remake it from new runs with `python -B tools/istemal.py --runs <run folders> --out docs/roadmap/ISTEMAL.md`.
 
 ## The owner
 
