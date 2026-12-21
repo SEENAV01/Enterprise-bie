@@ -863,6 +863,11 @@ class CodeForm(ChhayaRuns, unittest.TestCase):
             self.assertEqual(prompts, {"Baandh": "x" * 50, "Membrane": "y" * 50})   # the prompts the pictures were drawn from
             self.assertIn("code: form", summary["times"])
             self.assertEqual(summary["form"]["by"], "code")
+            # what the lines say and the film could not show is listed, and a film with any is not ready for Navin
+            # (21 December 2026)
+            self.assertEqual(summary["form"]["unshown"], seen["report"]["gaps"][:60])
+            self.assertEqual(summary["for_navin"]["unshown"], len(summary["form"]["unshown"]))
+            self.assertEqual(summary["for_navin"]["ready"], summary["status"] == "ok" and not summary["form"]["unshown"])
             self.assertIn("BIE's code wrote film.json", tasks[-1])          # the review is told what not to fight
             for name in ("maps.json", "voices.json", "shots.json", "needs.json", "form-report.json", "film.json"):
                 self.assertTrue((out / name).exists(), name)

@@ -465,7 +465,8 @@ def held(film_id: str) -> list:
     return paths
 
 
-CHHAYA_FIELDS = ("n", "kaam", "shape", "duniya", "cheezein", "kriya", "shabd", "raasta", "badlaav", "dekhna", "naya")
+CHHAYA_FIELDS = ("n", "kaam", "shape", "duniya", "cheezein", "kriya", "shabd", "raasta", "badlaav", "hisaab", "dekhna",
+                 "naya")
 
 
 def chhaya_for(source: str, film_id: str, n_lines: int) -> dict:
@@ -488,6 +489,13 @@ def chhaya_for(source: str, film_id: str, n_lines: int) -> dict:
         raise SystemExit(f"chhaya: its lines are not the script's {n_lines} lines in order")
     worlds = {line.get("duniya") for line in lines}
     things = {name for line in lines for name in line.get("cheezein") or []}
+    # what a line's hisaab breaks or joins, though the line does not name it (CoA, CO2): the film draws it too
+    from bie.brain import molecule_hisaab
+    for line in lines:
+        for change in molecule_hisaab.changes(line):
+            for side in ("pehle", "baad"):
+                things |= {str(name) for name in molecule_hisaab.counts((change or {}).get(side)
+                                                                        if isinstance(change, dict) else None)}
     return {"schema": sawaal.SCHEMA, "film": film_id, "heading": tags.get("heading") or "",
             "duniya": [w for w in tags.get("duniya") or [] if isinstance(w, dict) and w.get("naam") in worlds],
             "vastu_kosh": [t for t in tags.get("vastu_kosh") or [] if isinstance(t, dict) and t.get("naam") in things],
@@ -1208,6 +1216,10 @@ def run_film(args, *, run=subprocess.run, binary: str = "", client=None, image_r
                 written = code_form(work, shadow, question, passed=passed, again=again)
             summary["form"].update(gaps=len(written["gaps"]), missing_voices=written["missing_voices"],
                                    checks=sum(len(v) for v in written["checks"].values()))
+            # what the lines say that the film could not show: a film with any goes to Navin only with its list
+            # (21 December 2026, Navin: "jo kaabiliyat bani hai ... phir bhi wo use nhi hoti aisa kyu"; 21 gaps of
+            # "nothing BIE can split" went unread in 12.6's runs)
+            summary["form"]["unshown"] = list(written["gaps"])[:60]
             if written.get("kept"):                     # which shots of the passed film stayed, which were formed again
                 summary["form"]["kept"] = written["kept"]
             if written.get("sawaal"):                   # the chhaya's own exam: asked, passed and what failed
@@ -1324,6 +1336,9 @@ def run_film(args, *, run=subprocess.run, binary: str = "", client=None, image_r
             list(summary.get("mp4_faults") or [])
         summary.update(status="ok" if not problems and (out / "film.html").exists() else "needs_fix", problems=problems,
                        film=args.videos, played=not watched.get("error"))
+        unshown = (summary.get("form") or {}).get("unshown") or []
+        summary["for_navin"] = {"ready": summary["status"] == "ok" and not unshown,
+                                "unshown": len(unshown), "problems": len(problems)}
         if watched.get("error"):
             summary["problems"].append(watched["error"])
     except SystemExit as exc:

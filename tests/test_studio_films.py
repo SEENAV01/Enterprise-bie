@@ -236,7 +236,7 @@ class LivingFilm(unittest.TestCase):
     def test_reacts_and_cycles_are_checked(self):
         bad = living_film()
         react = bad["shots"][1]["sentences"][0]["reacts"][0]
-        react["inputs"] = react["inputs"] * 2
+        react["inputs"] = react["inputs"] * 3          # six: more than a fat's glycerol and three fatty acids
         react["ms"], react["label"] = 100, "Glucose sugar"
         cycle = bad["shots"][1]["sentences"][1]["cycles"][0]
         cycle.update(x=90, rx=30, carriers=9, ms=1000)

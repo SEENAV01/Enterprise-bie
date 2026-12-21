@@ -58,10 +58,84 @@ def _embed(smiles: str):
     params = AllChem.ETKDGv3()
     params.randomSeed = SEED
     if AllChem.EmbedMolecule(mol, params) != 0:
-        raise ValueError(f"RDKit could not place {smiles!r} in 3D")
+        # a long flexible molecule (a fat's three tails) is placed from random coordinates, as RDKit advises; the
+        # molecules placed the first way are untouched
+        params.useRandomCoords = True
+        if AllChem.EmbedMolecule(mol, params) != 0:
+            raise ValueError(f"RDKit could not place {smiles!r} in 3D")
     if mol.GetNumAtoms() > 1:
         AllChem.MMFFOptimizeMolecule(mol, maxIters=2000)
     return mol
+
+
+# long chains drawn flat, the way a book draws them (a zigzag), not as RDKit's folded 3D shape, and a fat (any glycerol
+# with three fatty acids) as its three tails side by side from its glycerol (an "E"). 12.6, 21 December 2026: the 3D fat
+# was a tangle no learner could read as one glycerol and three fatty acids. A rule of structure, never of names, so it
+# holds for a molecule of any chapter: no kit molecule before that day has a chain this long (RuBP's is 11).
+FLAT_CHAIN = 12                       # a chain of at least this many atoms outside rings is drawn flat
+FAT = "[CH2](OC(=O)[#6])[CH1](OC(=O)[#6])[CH2]OC(=O)[#6]"
+
+
+def chain(mol) -> int:
+    """The longest run of heavy atoms outside rings (a fatty acid's 17, RuBP's 11, ATP's 8)."""
+    out = [a.GetIdx() for a in mol.GetAtoms() if a.GetSymbol() != "H" and not a.IsInRing()]
+    near = {i: [x.GetIdx() for x in mol.GetAtomWithIdx(i).GetNeighbors()
+                if x.GetSymbol() != "H" and not x.IsInRing()] for i in out}
+    best = 0
+    for start in [i for i in out if len(near[i]) <= 1]:
+        stack = [(start, frozenset([start]))]
+        while stack:
+            here, seen = stack.pop()
+            best = max(best, len(seen))
+            stack += [(j, seen | {j}) for j in near[here] if j not in seen]
+    return best
+
+
+def flat(mol) -> bool:
+    return chain(mol) >= FLAT_CHAIN
+
+
+def _flat(mol):
+    """The heavy atoms' [x, y, 0] of a molecule drawn flat: RDKit's 2D depiction, and for a fat its three tails laid
+    side by side from the glycerol's three carbons."""
+    from rdkit import Chem
+    from rdkit.Chem import rdDepictor
+    heavy = [a.GetIdx() for a in mol.GetAtoms() if a.GetSymbol() != "H"]
+    match = mol.GetSubstructMatch(Chem.MolFromSmarts(FAT))
+    if not match:
+        bare = Chem_without_h(mol)
+        rdDepictor.SetPreferCoordGen(True)
+        rdDepictor.Compute2DCoords(bare)
+        pos = bare.GetConformer().GetPositions()
+        return {i: [float(pos[k][0]), float(pos[k][1]), 0.0] for k, i in enumerate(heavy)}
+    glycerol = sorted(match[i] for i in (0, 5, 10))         # the three glycerol carbons of the SMARTS
+    out, row_gap, bond = {}, 2.9, 1.25
+    for r, g in enumerate(glycerol):
+        y = (r - 1) * row_gap
+        out[g] = [0.0, y, 0.0]
+        ester_o = next(x for x in mol.GetAtomWithIdx(g).GetNeighbors() if x.GetSymbol() == "O")
+        out[ester_o.GetIdx()] = [1.2, y, 0.0]
+        prev, here, k = g, ester_o.GetIdx(), 0
+        while True:
+            nxt = [x for x in mol.GetAtomWithIdx(here).GetNeighbors()
+                   if x.GetSymbol() == "C" and x.GetIdx() != prev and x.GetIdx() not in out]
+            if not nxt:
+                break
+            k += 1
+            c = nxt[0]
+            out[c.GetIdx()] = [1.2 + bond * k, y + (0.45 if k % 2 == 0 else 0.0), 0.0]
+            for o in c.GetNeighbors():                      # the carbonyl oxygen, above its carbon
+                if o.GetSymbol() == "O" and o.GetDegree() == 1:
+                    out[o.GetIdx()] = [1.2 + bond * k, y - 1.1, 0.0]
+            prev, here = here, c.GetIdx()
+    for i in heavy:                                         # anything else on a fat (rare): RDKit's own place
+        out.setdefault(i, [0.0, 0.0, 0.0])
+    return out
+
+
+def Chem_without_h(mol):
+    from rdkit import Chem
+    return Chem.RemoveHs(mol)
 
 
 def _turned(points):
@@ -99,21 +173,37 @@ def glow_atoms(name: str, mol) -> list:
     if name == "glucose":
         return [a.GetIdx() for a in mol.GetAtoms() if a.GetSymbol() == "O" and a.IsInRing()][:1]
     if name == "G3P":
-        chain = [a.GetIdx() for a in mol.GetAtoms() if a.GetSymbol() == "C"]
-        return chain[1:2]
+        carbons = [a.GetIdx() for a in mol.GetAtoms() if a.GetSymbol() == "C"]
+        return carbons[1:2]
     return []
 
 
 def parts(name: str) -> dict:
-    """One molecule as kit parts: {"parts": [...], "smiles", "formula"}; the parts drawn back to front."""
+    """One kit molecule as kit parts: {"parts": [...], "smiles", "formula"}; the parts drawn back to front."""
+    return drawing(SMILES[name], name)
+
+
+def drawing(smiles: str, name: str = "") -> dict:
+    """Any molecule from its SMILES as kit parts, the same way as the kit's own (a chhaya's molecule of any chapter, 21
+    December 2026): {"parts": [...], "smiles", "formula", "drawn_from"}. ``name`` is a kit name only for the kit's own
+    glows (ATP's last phosphate ...); a long chain is drawn flat."""
     from rdkit.Chem.rdMolDescriptors import CalcMolFormula
-    smiles = SMILES[name]
     mol = _embed(smiles)
     heavy = sum(a.GetSymbol() != "H" for a in mol.GetAtoms())
     glows = glow_atoms(name, mol)
     keep = [a.GetIdx() for a in mol.GetAtoms()
             if a.GetSymbol() != "H" or heavy <= SMALL or a.GetIdx() in glows]
-    where = _turned(mol.GetConformer().GetPositions()[keep])
+    lying = flat(mol)
+    if lying:
+        import numpy as np
+        laid = _flat(mol)
+        keep = [i for i in keep if i in laid]
+        where = np.asarray([laid[i] for i in keep], dtype=float)
+        where = where - where.mean(0)
+        if not mol.GetSubstructMatch(_fat()):
+            where = _turned(where)
+    else:
+        where = _turned(mol.GetConformer().GetPositions()[keep])
     scale, grow = SCALE, GROW
     at = {i: (round(float(x) * scale, 3), round(float(y) * scale, 3), float(z)) for i, (x, y, z) in zip(keep, where)}
     items = []
@@ -133,8 +223,28 @@ def parts(name: str) -> dict:
         items.append((at[i][2] + 0.02, ["g", at[i][0], at[i][1], 0.8 if name in ("glucose", "G3P") else 0.65,
                                         "S" if name in ("glucose", "G3P") else symbol]))
     items.sort(key=lambda item: item[0])
-    return {"parts": [part for _, part in items], "smiles": smiles,
-            "formula": CalcMolFormula(mol), "drawn_from": "RDKit ETKDGv3 (seed 7) + MMFF, longest spread across"}
+    how = "RDKit 2D depiction, laid flat (a long chain)" if lying else "RDKit ETKDGv3 (seed 7) + MMFF, longest spread across"
+    return {"parts": [part for _, part in items], "smiles": smiles, "formula": CalcMolFormula(mol), "drawn_from": how}
+
+
+def _fat():
+    from rdkit import Chem
+    return Chem.MolFromSmarts(FAT)
+
+
+def canonical(smiles: str) -> str:
+    """One spelling of a molecule (RDKit's canonical SMILES, without charges' and stereo's differences counted twice),
+    or "" when it cannot be read: a chhaya's "Pyruvic acid" and the kit's pyruvate meet by structure, not by name."""
+    try:
+        from rdkit import Chem
+        from rdkit.Chem.MolStandardize import rdMolStandardize
+        mol = Chem.MolFromSmiles(str(smiles or ""))
+        if mol is None:
+            return ""
+        mol = rdMolStandardize.Uncharger().uncharge(mol)
+        return Chem.MolToSmiles(mol, isomericSmiles=False)
+    except Exception:
+        return ""
 
 
 def rewrite(kit_file: Path = KIT_FILE) -> dict:
