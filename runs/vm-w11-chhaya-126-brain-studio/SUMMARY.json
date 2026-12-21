@@ -1,0 +1,88 @@
+{
+ "schema": "bie.studio-run/1",
+ "section": "studio",
+ "stage": "tags",
+ "status": "ok",
+ "maker": "claude (Claude Code on Navin's Claude plan): BIE's writer writing the chhaya with the sawaal-suchi",
+ "model": "opus, effort xhigh",
+ "cost": {
+  "total_inr": 0.0
+ },
+ "error": null,
+ "steps": [
+  {
+   "round": 0,
+   "turns": 14,
+   "usage": {
+    "input_tokens": 3066583,
+    "output_tokens": 224814
+   },
+   "minutes": 28.1,
+   "problems": 4,
+   "reply": " and e8, the middle step (glucose 6-phosphate, pyruvic acid) is in `cheezein` but not in `hisaab`. The hisaab only has the start and the end.\n  - In d29, PGAL is on both sides of the hisaab, because it only stands next to DHAP.\n\n  If BIE wants these written another way, tell me and I'll change them."
+  },
+  {
+   "round": 1,
+   "turns": 5,
+   "usage": {
+    "input_tokens": 597931,
+    "output_tokens": 2025
+   },
+   "minutes": 0.3,
+   "problems": 0,
+   "reply": "3 is now \"platform → acetyl CoA station; acetyl CoA station → kaarkhana; …\".\n  - In line 37, the \"banana\" direction now goes to the seedhi's \"banane ki shaakha (bahar)\" place.\n  - Line 41 now has three legs: getting on at PGAL, getting off at pyruvic acid, and going to the kaarkhana from acetyl CoA."
+  }
+ ],
+ "film": "h12-6",
+ "held": [],
+ "example": "11.6.3a",
+ "jaan": {
+  "lines": 232,
+  "happening": 162,
+  "happening_percent": 69.8,
+  "still": 70,
+  "trips": 101,
+  "changes": 85,
+  "worlds": 21,
+  "worlds_flowing": 9,
+  "asks": 14,
+  "asks_by_action": 14,
+  "misaal": 21,
+  "kahani": 0,
+  "prayog": 0,
+  "kriya": {
+   "aana-jaana": 75,
+   "chamakna": 41,
+   "tootna": 30,
+   "dikhna": 28,
+   "roop badalna": 19,
+   "judna": 16,
+   "ginna": 9,
+   "bharna-khaali": 5,
+   "mitna": 3,
+   "dhoondhna": 2,
+   "khulna-band": 1,
+   "le jaana": 1,
+   "naapna": 1,
+   "pakadna-chhodna": 1
+  },
+  "naye": 3
+ },
+ "problems": [],
+ "rounds": 2,
+ "lines": 232,
+ "films": [
+  "h12-6a",
+  "h12-6b",
+  "h12-6c",
+  "h12-6d",
+  "h12-6e",
+  "h12-6f",
+  "h12-6g"
+ ],
+ "usage": {
+  "input_tokens": 3664514,
+  "output_tokens": 226839
+ },
+ "minutes": 28.4
+}
