@@ -10,7 +10,8 @@ gives its formula, so a formula printed beside the name in brackets is checked a
 
 OPSIN: Daniel Lowe, https://github.com/dan2097/opsin, MIT licence; the release jar with its dependencies (commons-io
 and log4j, Apache 2.0; dk.brics.automaton, BSD) is fetched once from the release page and checked by its sha256 into
-``BIE_OPSIN`` (default ``~/.cache/bie/opsin``), and runs on Java. Nothing is downloaded during a check: without Java
+``BIE_OPSIN`` (default ``~/.cache/bie/opsin``), and runs on Java (the machine's, or the jdk4py runtime of the studio
+extra; the VM's runner fetches the jar when it installs the extras). Nothing is downloaded during a check: without Java
 or the jar the register finds nothing (``available()`` says why). It calls no AI.
 
     python3 -m bie.brain.rasayan --fetch            # once, on a machine that may download
@@ -96,9 +97,23 @@ def _jar() -> str | None:
     return str(path) if path else None
 
 
+def java() -> str | None:
+    """The Java to run OPSIN with: the machine's own, else the runtime the studio extra installs as a wheel (jdk4py: the
+    VM has no Java and its runner no root; Navin, 21 December 2026, 22:06: "lga do java")."""
+    found = shutil.which("java")
+    if found:
+        return found
+    try:
+        import jdk4py
+        path = Path(jdk4py.JAVA)
+        return str(path) if path.exists() else None
+    except Exception:
+        return None
+
+
 def available() -> str:
     """"" when names can be read here, else why not."""
-    if not shutil.which("java"):
+    if not java():
         return "no Java on this machine"
     if not _jar():
         return f"the OPSIN jar is not in {folder()} (python3 -m bie.brain.rasayan --fetch)"
@@ -121,7 +136,7 @@ def smiles(names) -> dict:
         f.write("\n".join(names) + "\n")
         src = f.name
     try:
-        run = subprocess.run(["java", "-jar", _jar(), "-osmi", src], capture_output=True, text=True, timeout=TIMEOUT)
+        run = subprocess.run([java(), "-jar", _jar(), "-osmi", src], capture_output=True, text=True, timeout=TIMEOUT)
     finally:
         os.unlink(src)
     lines = run.stdout.splitlines()

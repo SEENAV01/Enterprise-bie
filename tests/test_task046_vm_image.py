@@ -265,6 +265,29 @@ class VmJobSections(Base):
                 self.assertEqual(codex_vm.poll(python="py"), [])
                 rep.return_value.fetch.assert_called_once_with(codex_vm.JOBS_BRANCH)
 
+    def test_new_dependencies_install_the_extras_and_fetch_opsins_jar(self):
+        """Navin, 21 December 2026, 22:06 ("lga do java"): the studio extra brings Java (jdk4py), and the poll that
+        installs it fetches OPSIN's jar, so the chemical names are read on the VM; a failed fetch stops nothing."""
+        calls = []
+
+        def run(cmd, **kw):
+            calls.append(cmd)
+            return subprocess.CompletedProcess(cmd, 0, stdout="same" if cmd[-2:] == ["rev-parse", "HEAD"] else "",
+                                               stderr="")
+
+        env = {"BIE_HOME": str(self.base / "home")}
+        (self.base / "home").mkdir(parents=True, exist_ok=True)
+        (self.base / "home" / "pyproject.sha256").write_text("an older pyproject")
+        with mock.patch.dict(os.environ, env), mock.patch.object(codex_vm.subprocess, "run", run), \
+                mock.patch.object(codex_vm, "repo"), mock.patch.object(codex_vm, "queued", return_value=[]):
+            self.assertEqual(codex_vm.poll(python="py"), [])
+        installs = [c for c in calls if c[:4] == ["py", "-m", "pip", "install"]]
+        self.assertTrue(any(c[-1].endswith("[studio]") for c in installs), installs)
+        self.assertIn(["py", "-B", "-m", "bie.brain.rasayan", "--fetch"], calls)
+        self.assertLess(calls.index(next(c for c in installs if c[-1].endswith("[studio]"))),
+                        calls.index(["py", "-B", "-m", "bie.brain.rasayan", "--fetch"]))
+        self.assertIn("jdk4py==", (ROOT / "pyproject.toml").read_text(encoding="utf-8"))
+
     def test_poll_publishes_the_image_files(self):
         remote = self.base / "remote.git"
         subprocess.run(["git", "init", "-q", "--bare", str(remote)], check=True)
