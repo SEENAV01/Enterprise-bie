@@ -1,0 +1,73 @@
+{
+ "gaps": [
+  "line 2: ginna, but no counter in the badlaav or no place to count at",
+  "line 3: tootna with no wrong idea drawn before it and nothing BIE can split",
+  "line 4: ginna, but no counter in the badlaav or no place to count at",
+  "line 4: screen words '16 = 8 × 2': no table says how to show them",
+  "line 6: judna, but its badlaav names nothing made ('8 acetyl CoA ab 16 carbon ki zanjeer')",
+  "line 12: screen words '24 = 16 + 8': no table says how to show them",
+  "line 20: judna, but its badlaav names nothing made ('α-ketoglutaric acid ab glutamic acid')",
+  "line 22: judna, but its badlaav names nothing made ('amino acids jud kar nayi protein zanjeer')",
+  "line 27: tootna with no wrong idea drawn before it and nothing BIE can split",
+  "line 29: judna, but its badlaav names nothing made ('chhote tukde jud kar bada molecule')"
+ ],
+ "shots": 12,
+ "lines": 41,
+ "jagah": [
+  "L10: glucose ends apart ([54.9, 48.2] -> [58.3, 48.2])",
+  "L10: glucose ends apart ([44.9, 48.2] -> [41.5, 48.2])",
+  "L11: glucose ends apart ([23.4, 20.2] -> [26.8, 20.2])",
+  "L11: glucose ends apart ([13.4, 20.2] -> [10.0, 20.2])",
+  "L12: CO2 ends apart ([22.4, 23.2] -> [22.4, 26.6])",
+  "L26: the name 'Metabolism ka gola' keeps off the picture's parts ([47.0, 31.5] -> [32.0, 26.0])",
+  "L37: the name 'station = raaste' keeps off the picture's parts ([39.7, 46.0] -> [39.1, 47.0])"
+ ],
+ "missing_voices": 0,
+ "checks": {
+  "problems": [
+   "S8 sentence 4: part 'Todne ka teer' gos here but the line does not name it (dikhaya = bola)",
+   "S8 sentence 6: part 'Banane ka teer' gos here but the line does not name it (dikhaya = bola)",
+   "S8: the image_prompt asks for a crowd of molecules or ions (\"...y 60 one big whole molecule model made of many matte sphe...\"); the picture draws none, BIE moves a few over it: write that the space is left clear",
+   "big words are on 15 of 41 lines; keep them for new terms and key ideas (a third at most)",
+   "S1 sentence 10: glucose goes to 'Acetyl CoA' but its path ends at 50, 50, 18% from the 'Acetyl CoA' pin at 53, 32; end the path on that pin (rule E1)",
+   "S1 sentence 10: glucose goes to 'Acetyl CoA' but its path ends at 54, 51, 20% from the 'Acetyl CoA' pin at 53, 32; end the path on that pin (rule E1)",
+   "S1 sentence 10: glucose goes to 'Acetyl CoA' but its path ends at 46, 51, 21% from the 'Acetyl CoA' pin at 53, 32; end the path on that pin (rule E1)",
+   "S1 sentence 10: glucose goes to 'Acetyl CoA' but its path ends at 52, 47, 15% from the 'Acetyl CoA' pin at 53, 32; end the path on that pin (rule E1)",
+   "S1 sentence 10: glucose goes to 'Acetyl CoA' but its path ends at 47, 47, 16% from the 'Acetyl CoA' pin at 53, 32; end the path on that pin (rule E1)",
+   "S1 sentence 10: glucose goes to 'Acetyl CoA' but its path ends at 58, 48, 17% from the 'Acetyl CoA' pin at 53, 32; end the path on that pin (rule E1)",
+   "S1 sentence 10: glucose goes to 'Acetyl CoA' but its path ends at 42, 48, 20% from the 'Acetyl CoA' pin at 53, 32; end the path on that pin (rule E1)",
+   "S1 sentence 10: glucose goes to 'Acetyl CoA' but its path ends at 50, 53, 22% from the 'Acetyl CoA' pin at 53, 32; end the path on that pin (rule E1)",
+   "S7 sentence 1: dot moves but the line neither names it nor speaks of moving (rule E8); remove the move: the light, labels and camera keep the picture alive",
+   "S11 sentence 1: dot moves but the line neither names it nor speaks of moving (rule E8); remove the move: the light, labels and camera keep the picture alive",
+   "S12 sentence 1: dot moves but the line neither names it nor speaks of moving (rule E8); remove the move: the light, labels and camera keep the picture alive",
+   "S8 sentence 4: the line only names todne and does not say it acts; light it (glow) instead of go (rule E2)",
+   "S8 sentence 6: the line only names banane and does not say it acts; light it (glow) instead of go (rule E2)",
+   "S12 sentence 5: the line only names gaadi and does not say it acts; light it (glow) instead of go (rule E2)",
+   "S2: the aside maps the analogy in a pin (\"baandh = membrane\")"
+  ],
+  "dream_problems": [
+   "big words are on 15 of 41 lines; keep them for new terms and key ideas (a third at most)"
+  ]
+ },
+ "fixes": [
+  "line 8 raasta: 'chaar glucose (baayein) → pyruvic acid (beech) → acetyl CoA (daayein)' -> 'Glucose → pyruvic acid (beech) → acetyl CoA (daayein); pyruvic acid (beech) → udte CO₂ (upar daayein)'",
+  "line 8 badlaav: '1 glucose → 2 pyruvic acid → 2 acetyl CoA' -> '1 glucose → 2 pyruvic acid → 2 acetyl CoA + 2 CO₂'",
+  "line 8 dekhna: 'ek glucose (6 moti) do pyruvic acid (3-3 moti) mein toote, har ek se ek acetyl CoA (2 moti) bane; counter 1 → 2 → 2' -> 'ek glucose (6 moti) do pyruvic acid (3-3 moti) mein toote; har pyruvic acid se ek acetyl CoA (2 moti) bane aur teesra moti halka sa CO₂ bankar upar daayein ude; counter 1 → 2 → 2'",
+  "line 8 cheezein: ['Glucose', 'Pyruvic acid', 'Acetyl CoA'] -> ['Glucose', 'Pyruvic acid', 'Acetyl CoA', 'CO₂']",
+  "line 12 raasta: 'chaar glucose (baayein) → acetyl CoA (daayein); chaar glucose (baayein) → udte CO₂ (upar daayein)' -> 'Glucose → pyruvic acid (beech) → acetyl CoA (daayein); Glucose → pyruvic acid (beech) → udte CO₂ (upar daayein)'",
+  "line 12 dekhna: \"16 moti acetyl CoA ki taraf jaayein, 8 moti CO₂ bankar udein; neeche jod '24 = 16 + 8'\" -> \"16 moti glucose se pyruvic acid hote hue acetyl CoA ki taraf jaayein, 8 moti pyruvic acid se CO₂ bankar udein; neeche jod '24 = 16 + 8'\"",
+  "line 37 raasta: 'bagal ka platform → Acetyl CoA station → Kaarkhana; bagal ka platform → α-ketoglutaric acid padaav → Kaarkhana' -> 'bagal ka platform → Acetyl CoA station; Acetyl CoA station → Kaarkhana; bagal ka platform → α-ketoglutaric acid padaav; α-ketoglutaric acid padaav → Kaarkhana'",
+  "line 37 dekhna: 'khaane 1: fatty acid acetyl CoA station par chadhe aur utar kar kaarkhane jaaye; khaane 2: amino acid α-ketoglutaric acid padaav par chadhe aur utar kar kaarkhane jaaye' -> 'khaane 1: fatty acid se aayi ek sawaari acetyl CoA station par chadhe (todna) aur doosri sawaari wahan se utar kar kaarkhane jaaye (banana); khaane 2: amino acid se aayi ek sawaari α-ketoglutaric acid padaav par chadhe aur doosri utar kar kaarkhane jaaye'"
+ ],
+ "sawaal": {
+  "asked": 21,
+  "passed": 17,
+  "failed": [
+   "L15: 'ulta kadam' is on the screen — 'ulta kadam' not shown",
+   "L16: 'ulta kadam' is on the screen — 'ulta kadam' not shown",
+   "L16: 'banane ka raasta' is on the screen — 'banane ka raasta' not shown",
+   "L38: 'mukhya kaam badal gaya?' is on the screen — 'mukhya kaam badal gaya?' not shown"
+  ],
+  "unchecked": 55
+ }
+}

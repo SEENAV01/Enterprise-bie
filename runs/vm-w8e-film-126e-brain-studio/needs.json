@@ -1,0 +1,166 @@
+{
+ "Ginti ki mez": {
+  "names": [
+   "Acetyl CoA",
+   "acetyl CoA (daayein)",
+   "Banane ka teer",
+   "Carbon",
+   "CO₂",
+   "Fatty acid ki kainchi",
+   "Glucose",
+   "Palmitic acid",
+   "palmitic acid (upar)",
+   "Pyruvic acid",
+   "pyruvic acid (beech)",
+   "Soch ka badal",
+   "Todne ka teer",
+   "udte CO₂ (upar daayein)"
+  ],
+  "people": false,
+  "parts": [
+   "Soch ka badal",
+   "Todne ka teer"
+  ],
+  "levels": false,
+  "air": false,
+  "flow": "",
+  "dive_from": "",
+  "turn_after": "Railway line"
+ },
+ "Railway line": {
+  "names": [
+   "'mukhya kaam badal gaya' wali soch",
+   "Aakhri station (CO₂ utarna)",
+   "aakhri station par utarna",
+   "Acetyl CoA",
+   "Acetyl CoA station",
+   "Amino acid",
+   "ATP battery",
+   "bagal ka platform",
+   "Banane ka teer",
+   "beech ke station par chadhna",
+   "beech ke station par utar kar kaarkhane jaana",
+   "Carbon",
+   "chadhna",
+   "Fatty acid",
+   "Gaadi",
+   "Glucose",
+   "Glucose 6-phosphate station (pehla)",
+   "Kaarkhana",
+   "patri",
+   "pehle station par chadhna",
+   "PGAL station",
+   "Protein zanjeer",
+   "Pyruvic acid station",
+   "sawaari",
+   "Soch ka badal",
+   "station",
+   "Station board",
+   "Todne ka teer",
+   "utar kar kaarkhane jaana",
+   "utarna",
+   "α-ketoglutaric acid padaav"
+  ],
+  "people": true,
+  "parts": [
+   "Acetyl CoA",
+   "Todne ka teer",
+   "Banane ka teer",
+   "Carbon",
+   "Gaadi",
+   "Kaarkhana"
+  ],
+  "levels": false,
+  "air": false,
+  "flow": "gaadi patri par station se station chalti rahe, dibbon mein carbon ki sawaari baithi rahe",
+  "dive_from": "",
+  "turn_after": ""
+ },
+ "Protein zanjeer paas se": {
+  "names": [
+   "alag amino acids (beech)",
+   "Amino acid",
+   "Glutamic acid",
+   "Glycolysis ki seedhi",
+   "Krebs' cycle (neeche daayein)",
+   "NH₂",
+   "Protein zanjeer",
+   "zanjeer (upar)",
+   "α-ketoglutaric acid"
+  ],
+  "people": false,
+  "parts": [],
+  "levels": false,
+  "air": false,
+  "flow": "",
+  "dive_from": "",
+  "turn_after": ""
+ },
+ "Glycolysis ki seedhi": {
+  "names": [
+   "Acetyl CoA",
+   "Krebs' cycle",
+   "PGAL",
+   "Protein zanjeer",
+   "Pyruvic acid",
+   "shabd ude aur seedhi ka beech"
+  ],
+  "people": false,
+  "parts": [],
+  "levels": false,
+  "air": false,
+  "flow": "",
+  "dive_from": "",
+  "turn_after": ""
+ },
+ "Metabolism ka gola": {
+  "names": [
+   "bada molecule",
+   "Banane ka teer",
+   "gola",
+   "Metabolism ka gola",
+   "neeche ka hissa (catabolism)",
+   "Patri",
+   "Todne ka teer",
+   "upar ka hissa (anabolism)"
+  ],
+  "people": false,
+  "parts": [
+   "Todne ka teer",
+   "Banane ka teer"
+  ],
+  "levels": false,
+  "air": false,
+  "flow": "gole ke andar chhoti kriyaayein chalti rahein: neeche ke hisse mein molecule tootein, upar ke hisse mein judein",
+  "dive_from": "",
+  "turn_after": "Mendhak ka kinara"
+ },
+ "Mendhak ka kinara": {
+  "names": [
+   "kinara",
+   "Mendhak",
+   "mendhak ka paani aur zameen dono jagah jeena",
+   "paani (baayein)",
+   "zameen (daayein)"
+  ],
+  "people": false,
+  "parts": [],
+  "levels": false,
+  "air": false,
+  "flow": "",
+  "dive_from": "",
+  "turn_after": ""
+ },
+ "Todne ki disha": {
+  "names": [
+   "Catabolic muhar"
+  ],
+  "people": false,
+  "parts": [],
+  "levels": false,
+  "air": false,
+  "flow": "carbon ke moti upar ke bhandaaron se neeche CO₂ ki or utarte rahein",
+  "dive_from": "",
+  "turn_after": ""
+ }
+}

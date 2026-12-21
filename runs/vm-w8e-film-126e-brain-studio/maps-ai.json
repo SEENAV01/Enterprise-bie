@@ -1,0 +1,979 @@
+{
+ "schema": "bie.world-map/1",
+ "worlds": {
+  "Ginti ki mez": {
+   "picture": "ginti",
+   "type": "cutaway",
+   "at": {
+    "Acetyl CoA": [
+     52.9,
+     44.7
+    ],
+    "acetyl CoA (daayein)": [
+     58.4,
+     51.5
+    ],
+    "Banane ka teer": [
+     76.1,
+     46.5
+    ],
+    "Carbon": [
+     21.4,
+     16.7
+    ],
+    "CO₂": [
+     85.3,
+     39.4
+    ],
+    "Fatty acid ki kainchi": [
+     82.0,
+     15.0
+    ],
+    "Glucose": [
+     17.2,
+     30.8
+    ],
+    "Palmitic acid": [
+     44.7,
+     15.0
+    ],
+    "palmitic acid (upar)": [
+     44.7,
+     15.0
+    ],
+    "Pyruvic acid": [
+     29.1,
+     31.5
+    ],
+    "pyruvic acid (beech)": [
+     34.8,
+     51.5
+    ],
+    "Todne ka teer": [
+     72.2,
+     47.0
+    ],
+    "udte CO₂ (upar daayein)": [
+     85.3,
+     39.4
+    ]
+   },
+   "painted": [
+    "CO₂",
+    "Glucose"
+   ],
+   "clear": [
+    [
+     84.0,
+     72.0
+    ],
+    [
+     8.0,
+     12.0
+    ],
+    [
+     46.6,
+     51.5
+    ]
+   ],
+   "parts": [
+    {
+     "id": "todne",
+     "name": "Todne ka teer",
+     "seen": "front",
+     "side": "",
+     "looks": "a thick plain red-orange arrow pointing straight down, right of the acetyl CoA columns",
+     "box": [
+      70.6,
+      30.8,
+      73.8,
+      63.0
+     ],
+     "inside": [
+      [
+       72.2,
+       35.0
+      ],
+      [
+       72.2,
+       46.0
+      ],
+      [
+       72.2,
+       58.0
+      ]
+     ],
+     "outside": [
+      [
+       69.3,
+       46.0
+      ],
+      [
+       72.2,
+       28.0
+      ],
+      [
+       72.2,
+       66.0
+      ]
+     ]
+    }
+   ]
+  },
+  "Railway line": {
+   "picture": "rail",
+   "type": "cutaway",
+   "at": {
+    "Aakhri station (CO₂ utarna)": [
+     92.1,
+     51.0
+    ],
+    "aakhri station par utarna": [
+     92.1,
+     51.0
+    ],
+    "Acetyl CoA": [
+     54.4,
+     50.2
+    ],
+    "Acetyl CoA station": [
+     56.5,
+     51.0
+    ],
+    "Amino acid": [
+     74.8,
+     76.5
+    ],
+    "ATP battery": [
+     11.0,
+     23.5
+    ],
+    "bagal ka platform": [
+     44.0,
+     78.0
+    ],
+    "Banane ka teer": [
+     59.2,
+     33.5
+    ],
+    "beech ke station par chadhna": [
+     52.6,
+     63.0
+    ],
+    "beech ke station par utar kar kaarkhane jaana": [
+     [
+      54.4,
+      47.0
+     ],
+     [
+      54.0,
+      38.0
+     ],
+     [
+      54.4,
+      31.0
+     ],
+     [
+      54.5,
+      27.0
+     ]
+    ],
+    "Carbon": [
+     48.0,
+     76.3
+    ],
+    "chadhna": [
+     52.6,
+     63.0
+    ],
+    "Fatty acid": [
+     34.7,
+     75.0
+    ],
+    "Gaadi": [
+     21.0,
+     53.0
+    ],
+    "Glucose": [
+     8.3,
+     48.9
+    ],
+    "Glucose 6-phosphate station (pehla)": [
+     8.0,
+     51.0
+    ],
+    "Kaarkhana": [
+     55.0,
+     17.0
+    ],
+    "patri": [
+     [
+      5.0,
+      58.5
+     ],
+     [
+      66.0,
+      58.0
+     ],
+     [
+      68.7,
+      44.0
+     ],
+     [
+      76.0,
+      39.5
+     ],
+     [
+      83.3,
+      44.0
+     ],
+     [
+      86.3,
+      57.0
+     ],
+     [
+      95.0,
+      58.5
+     ]
+    ],
+    "pehle station par chadhna": [
+     8.0,
+     51.0
+    ],
+    "PGAL station": [
+     29.0,
+     49.5
+    ],
+    "Protein zanjeer": [
+     83.8,
+     76.0
+    ],
+    "Pyruvic acid station": [
+     39.7,
+     50.0
+    ],
+    "sawaari": [
+     17.6,
+     52.0
+    ],
+    "station": [
+     39.7,
+     50.0
+    ],
+    "Station board": [
+     54.3,
+     41.7
+    ],
+    "Todne ka teer": [
+     54.9,
+     68.0
+    ],
+    "utar kar kaarkhane jaana": [
+     [
+      54.4,
+      47.0
+     ],
+     [
+      54.0,
+      38.0
+     ],
+     [
+      54.4,
+      31.0
+     ],
+     [
+      54.5,
+      27.0
+     ]
+    ],
+    "utarna": [
+     54.4,
+     46.0
+    ],
+    "α-ketoglutaric acid padaav": [
+     79.5,
+     40.6
+    ]
+   },
+   "people": [
+    {
+     "face": [
+      62.2,
+      42.0
+     ],
+     "mouth": [
+      62.2,
+      43.6
+     ],
+     "voice": "man"
+    },
+    {
+     "face": [
+      22.4,
+      66.0
+     ],
+     "mouth": [
+      22.4,
+      67.5
+     ],
+     "voice": "man"
+    }
+   ],
+   "painted": [
+    "Glucose"
+   ],
+   "clear": [
+    [
+     80.0,
+     10.0
+    ],
+    [
+     33.0,
+     10.0
+    ],
+    [
+     72.0,
+     30.0
+    ]
+   ],
+   "flow": {
+    "what": "dot",
+    "points": [
+     [
+      5.0,
+      58.5
+     ],
+     [
+      66.0,
+      58.0
+     ],
+     [
+      68.7,
+      44.0
+     ],
+     [
+      76.0,
+      39.5
+     ],
+     [
+      83.3,
+      44.0
+     ],
+     [
+      86.3,
+      57.0
+     ],
+     [
+      95.0,
+      58.5
+     ]
+    ]
+   },
+   "parts": [
+    {
+     "id": "acetyl",
+     "name": "Acetyl CoA",
+     "seen": "front",
+     "side": "",
+     "looks": "two black beads on a short violet handle lying on the larger station's platform",
+     "box": [
+      52.4,
+      48.4,
+      56.8,
+      52.2
+     ],
+     "inside": [
+      [
+       52.8,
+       50.2
+      ],
+      [
+       54.4,
+       50.3
+      ],
+      [
+       56.0,
+       50.2
+      ]
+     ],
+     "outside": [
+      [
+       54.4,
+       46.5
+      ],
+      [
+       54.4,
+       54.0
+      ],
+      [
+       50.5,
+       50.5
+      ],
+      [
+       58.5,
+       50.5
+      ]
+     ]
+    },
+    {
+     "id": "todne",
+     "name": "Todne ka teer",
+     "seen": "front",
+     "side": "",
+     "looks": "a red-orange arrow-shaped signboard on a post on the side platform, pointing up to the track",
+     "box": [
+      52.7,
+      64.6,
+      57.0,
+      78.6
+     ],
+     "inside": [
+      [
+       54.9,
+       67.5
+      ],
+      [
+       54.9,
+       74.0
+      ]
+     ],
+     "outside": [
+      [
+       50.6,
+       70.0
+      ],
+      [
+       59.0,
+       70.0
+      ],
+      [
+       54.9,
+       62.0
+      ]
+     ]
+    },
+    {
+     "id": "banane",
+     "name": "Banane ka teer",
+     "seen": "front",
+     "side": "",
+     "looks": "a dark-blue arrow-shaped signboard on a post beside the stepping stones, pointing up to the factory",
+     "box": [
+      57.3,
+      29.8,
+      61.2,
+      41.8
+     ],
+     "inside": [
+      [
+       59.2,
+       33.0
+      ],
+      [
+       59.2,
+       38.5
+      ]
+     ],
+     "outside": [
+      [
+       56.0,
+       33.0
+      ],
+      [
+       62.5,
+       33.0
+      ],
+      [
+       59.2,
+       28.0
+      ]
+     ]
+    },
+    {
+     "id": "carbon",
+     "name": "Carbon",
+     "seen": "front",
+     "side": "",
+     "looks": "one small round black bead rider waiting on the side platform",
+     "box": [
+      46.9,
+      74.4,
+      49.1,
+      78.2
+     ],
+     "inside": [
+      [
+       48.0,
+       76.3
+      ]
+     ],
+     "outside": [
+      [
+       45.5,
+       76.5
+      ],
+      [
+       50.5,
+       76.5
+      ],
+      [
+       48.0,
+       72.5
+      ]
+     ]
+    },
+    {
+     "id": "gaadi",
+     "name": "Gaadi",
+     "seen": "side",
+     "side": "",
+     "looks": "a small dark-blue steam engine and two open blue wagons with black bead riders, on the track",
+     "box": [
+      12.2,
+      47.2,
+      30.2,
+      59.0
+     ],
+     "inside": [
+      [
+       15.0,
+       55.0
+      ],
+      [
+       21.0,
+       55.0
+      ],
+      [
+       26.5,
+       52.0
+      ],
+      [
+       27.0,
+       56.0
+      ]
+     ],
+     "outside": [
+      [
+       21.0,
+       45.0
+      ],
+      [
+       33.0,
+       56.0
+      ],
+      [
+       10.0,
+       54.0
+      ],
+      [
+       21.0,
+       61.5
+      ]
+     ]
+    },
+    {
+     "id": "kaarkhana",
+     "name": "Kaarkhana",
+     "seen": "front",
+     "side": "",
+     "looks": "a small brick-red factory with a tall chimney and open wooden doors, above the larger station",
+     "box": [
+      46.5,
+      1.4,
+      63.3,
+      31.0
+     ],
+     "inside": [
+      [
+       50.0,
+       20.0
+      ],
+      [
+       57.0,
+       22.0
+      ],
+      [
+       60.5,
+       8.0
+      ],
+      [
+       53.0,
+       13.0
+      ]
+     ],
+     "outside": [
+      [
+       44.0,
+       22.0
+      ],
+      [
+       66.0,
+       22.0
+      ],
+      [
+       55.0,
+       34.0
+      ]
+     ]
+    }
+   ]
+  },
+  "Protein zanjeer paas se": {
+   "picture": "protein",
+   "type": "cutaway",
+   "at": {
+    "alag amino acids (beech)": [
+     32.4,
+     38.0
+    ],
+    "Amino acid": [
+     49.7,
+     38.0
+    ],
+    "Glutamic acid": [
+     74.6,
+     38.5
+    ],
+    "Glycolysis ki seedhi": [
+     18.0,
+     70.0
+    ],
+    "Krebs' cycle (neeche daayein)": [
+     80.0,
+     70.0
+    ],
+    "NH₂": [
+     62.5,
+     36.7
+    ],
+    "Protein zanjeer": [
+     50.0,
+     13.5
+    ],
+    "zanjeer (upar)": [
+     50.0,
+     13.5
+    ],
+    "α-ketoglutaric acid": [
+     66.0,
+     58.0
+    ]
+   },
+   "clear": [
+    [
+     25.0,
+     50.0
+    ],
+    [
+     58.0,
+     48.0
+    ],
+    [
+     42.0,
+     64.0
+    ]
+   ]
+  },
+  "Glycolysis ki seedhi": {
+   "picture": "seedhi",
+   "type": "cutaway",
+   "at": {
+    "Acetyl CoA": [
+     49.5,
+     61.5
+    ],
+    "Krebs' cycle": [
+     48.8,
+     77.3
+    ],
+    "PGAL": [
+     60.5,
+     41.5
+    ],
+    "Protein zanjeer": [
+     18.0,
+     51.0
+    ],
+    "Pyruvic acid": [
+     49.0,
+     52.5
+    ],
+    "shabd ude aur seedhi ka beech": [
+     79.0,
+     47.0
+    ]
+   },
+   "painted": [
+    "CO₂",
+    "Glucose"
+   ],
+   "clear": [
+    [
+     80.0,
+     30.0
+    ],
+    [
+     20.0,
+     30.0
+    ],
+    [
+     20.0,
+     72.0
+    ]
+   ]
+  },
+  "Metabolism ka gola": {
+   "picture": "gola",
+   "type": "cutaway",
+   "at": {
+    "bada molecule": [
+     39.0,
+     63.0
+    ],
+    "Banane ka teer": [
+     55.4,
+     26.5
+    ],
+    "gola": [
+     47.0,
+     37.5
+    ],
+    "Metabolism ka gola": [
+     47.0,
+     37.5
+    ],
+    "neeche ka hissa (catabolism)": [
+     62.0,
+     63.0
+    ],
+    "Patri": [
+     [
+      23.0,
+      44.5
+     ],
+     [
+      46.0,
+      44.5
+     ],
+     [
+      69.0,
+      44.5
+     ]
+    ],
+    "Todne ka teer": [
+     55.4,
+     62.5
+    ],
+    "upar ka hissa (anabolism)": [
+     62.0,
+     26.0
+    ]
+   },
+   "painted": [
+    "H₂O"
+   ],
+   "clear": [
+    [
+     84.0,
+     30.0
+    ],
+    [
+     84.0,
+     62.0
+    ],
+    [
+     11.0,
+     45.0
+    ]
+   ],
+   "parts": [
+    {
+     "id": "todne",
+     "name": "Todne ka teer",
+     "seen": "front",
+     "side": "",
+     "looks": "a thick plain red-orange arrow pointing straight down from the track through the sphere's lower half",
+     "box": [
+      53.0,
+      46.5,
+      57.7,
+      78.3
+     ],
+     "inside": [
+      [
+       55.4,
+       52.0
+      ],
+      [
+       55.4,
+       65.0
+      ],
+      [
+       55.4,
+       74.0
+      ]
+     ],
+     "outside": [
+      [
+       51.5,
+       60.0
+      ],
+      [
+       60.0,
+       60.0
+      ],
+      [
+       55.4,
+       81.0
+      ]
+     ]
+    },
+    {
+     "id": "banane",
+     "name": "Banane ka teer",
+     "seen": "front",
+     "side": "",
+     "looks": "a thick plain dark-blue arrow pointing straight up from the track through the sphere's upper half",
+     "box": [
+      53.0,
+      10.5,
+      57.7,
+      41.5
+     ],
+     "inside": [
+      [
+       55.4,
+       15.0
+      ],
+      [
+       55.4,
+       26.0
+      ],
+      [
+       55.4,
+       37.0
+      ]
+     ],
+     "outside": [
+      [
+       51.0,
+       26.0
+      ],
+      [
+       61.0,
+       26.0
+      ],
+      [
+       55.4,
+       7.0
+      ]
+     ]
+    }
+   ]
+  },
+  "Mendhak ka kinara": {
+   "picture": "mendhak-1",
+   "type": "photo",
+   "at": {
+    "kinara": [
+     57.0,
+     58.0
+    ],
+    "Mendhak": [
+     33.0,
+     66.0
+    ],
+    "mendhak ka paani aur zameen dono jagah jeena": [
+     [
+      33.0,
+      66.0
+     ],
+     [
+      41.0,
+      60.0
+     ],
+     [
+      63.0,
+      46.0
+     ],
+     [
+      80.0,
+      41.0
+     ]
+    ],
+    "paani (baayein)": [
+     18.0,
+     55.0
+    ],
+    "zameen (daayein)": [
+     84.0,
+     55.0
+    ]
+   },
+   "clear": [
+    [
+     18.0,
+     52.0
+    ],
+    [
+     30.0,
+     42.0
+    ],
+    [
+     86.0,
+     74.0
+    ]
+   ]
+  },
+  "Todne ki disha": {
+   "picture": "muhar",
+   "type": "cutaway",
+   "at": {
+    "Catabolic muhar": [
+     82.2,
+     44.5
+    ]
+   },
+   "painted": [
+    "CO₂",
+    "Glucose"
+   ],
+   "clear": [
+    [
+     84.0,
+     10.0
+    ],
+    [
+     47.0,
+     38.0
+    ],
+    [
+     82.0,
+     77.0
+    ]
+   ],
+   "flow": {
+    "what": "dot",
+    "points": [
+     [
+      36.0,
+      20.0
+     ],
+     [
+      36.0,
+      33.0
+     ],
+     [
+      36.0,
+      50.0
+     ],
+     [
+      37.0,
+      72.0
+     ]
+    ]
+   }
+  }
+ },
+ "cards": {}
+}

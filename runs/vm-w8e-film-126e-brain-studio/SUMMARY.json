@@ -1,0 +1,204 @@
+{
+ "schema": "bie.studio-run/1",
+ "section": "studio",
+ "stage": "film",
+ "status": "needs_fix",
+ "maker": "claude (Claude Code on Navin's Claude plan, the bie-scene-planner skill); pictures by Codex image_gen",
+ "brain": "claude",
+ "model": "opus, effort xhigh",
+ "cost": {
+  "total_inr": 0.0
+ },
+ "error": null,
+ "steps": [],
+ "chhaya": {
+  "from": "https://raw.githubusercontent.com/SEENAV01/Enterprise-bie/blindtest-results/runs/vm-w1-chhaya-126-brain-studio",
+  "lines": 41,
+  "worlds": 7,
+  "things": 26
+ },
+ "form": {
+  "by": "code",
+  "shots": 12,
+  "worlds": 7,
+  "gaps": 10,
+  "missing_voices": 0,
+  "checks": 20
+ },
+ "tools": {
+  "python": "/var/lib/bie/voice-venv/bin/python",
+  "parts_extras": {
+   "installed": false
+  },
+  "three": "/var/lib/bie/film-tools/node_modules/three",
+  "mathjax": "/var/lib/bie/film-tools",
+  "opencv": "4.10.0",
+  "torch": "2.6.0+cpu",
+  "browser": "ok"
+ },
+ "resumed": {
+  "from": "https://raw.githubusercontent.com/SEENAV01/Enterprise-bie/blindtest-results/runs/vm-w6e-film-126e-brain-studio",
+  "done": [
+   "plan",
+   "pictures",
+   "place",
+   "place again"
+  ]
+ },
+ "review": "off",
+ "held": [],
+ "pictures": {
+  "wanted": 7,
+  "made": 7,
+  "failed": [],
+  "taken_back": true
+ },
+ "almaari": {
+  "from_almaari": 7,
+  "new_cards": 0,
+  "filled": [],
+  "missing": [],
+  "faces_by_eyes": true,
+  "sam": true
+ },
+ "times": {
+  "eyes": 0.18,
+  "code: form": 0.01,
+  "in-between frames 1": 0.12,
+  "build 1": 2.49,
+  "look 1": 2.19,
+  "render mp4": 8.66,
+  "mp4": 0.55
+ },
+ "sawaal": {
+  "asked": 21,
+  "passed": 17,
+  "failed": [
+   "L15: 'ulta kadam' is on the screen — 'ulta kadam' not shown",
+   "L16: 'ulta kadam' is on the screen — 'ulta kadam' not shown",
+   "L16: 'banane ka raasta' is on the screen — 'banane ka raasta' not shown",
+   "L38: 'mukhya kaam badal gaya?' is on the screen — 'mukhya kaam badal gaya?' not shown"
+  ],
+  "unchecked": 55
+ },
+ "first_build": {
+  "problems": [
+   "S8 sentence 4: part 'Todne ka teer' gos here but the line does not name it (dikhaya = bola)",
+   "S8 sentence 6: part 'Banane ka teer' gos here but the line does not name it (dikhaya = bola)",
+   "S8: the image_prompt asks for a crowd of molecules or ions (\"...y 60 one big whole molecule model made of many matte sphe...\"); the picture draws none, BIE moves a few over it: write that the space is left clear",
+   "big words are on 15 of 41 lines; keep them for new terms and key ideas (a third at most)",
+   "S1 sentence 10: glucose goes to 'Acetyl CoA' but its path ends at 50, 50, 18% from the 'Acetyl CoA' pin at 53, 32; end the path on that pin (rule E1)",
+   "S1 sentence 10: glucose goes to 'Acetyl CoA' but its path ends at 54, 51, 20% from the 'Acetyl CoA' pin at 53, 32; end the path on that pin (rule E1)",
+   "S1 sentence 10: glucose goes to 'Acetyl CoA' but its path ends at 46, 51, 21% from the 'Acetyl CoA' pin at 53, 32; end the path on that pin (rule E1)",
+   "S1 sentence 10: glucose goes to 'Acetyl CoA' but its path ends at 52, 47, 15% from the 'Acetyl CoA' pin at 53, 32; end the path on that pin (rule E1)",
+   "S1 sentence 10: glucose goes to 'Acetyl CoA' but its path ends at 47, 47, 16% from the 'Acetyl CoA' pin at 53, 32; end the path on that pin (rule E1)",
+   "S1 sentence 10: glucose goes to 'Acetyl CoA' but its path ends at 58, 48, 17% from the 'Acetyl CoA' pin at 53, 32; end the path on that pin (rule E1)",
+   "S1 sentence 10: glucose goes to 'Acetyl CoA' but its path ends at 42, 48, 20% from the 'Acetyl CoA' pin at 53, 32; end the path on that pin (rule E1)",
+   "S1 sentence 10: glucose goes to 'Acetyl CoA' but its path ends at 50, 53, 22% from the 'Acetyl CoA' pin at 53, 32; end the path on that pin (rule E1)",
+   "S7 sentence 1: dot moves but the line neither names it nor speaks of moving (rule E8); remove the move: the light, labels and camera keep the picture alive",
+   "S11 sentence 1: dot moves but the line neither names it nor speaks of moving (rule E8); remove the move: the light, labels and camera keep the picture alive",
+   "S12 sentence 1: dot moves but the line neither names it nor speaks of moving (rule E8); remove the move: the light, labels and camera keep the picture alive",
+   "S8 sentence 4: the line only names todne and does not say it acts; light it (glow) instead of go (rule E2)",
+   "S8 sentence 6: the line only names banane and does not say it acts; light it (glow) instead of go (rule E2)",
+   "S12 sentence 5: the line only names gaadi and does not say it acts; light it (glow) instead of go (rule E2)",
+   "S2: the aside maps the analogy in a pin (\"baandh = membrane\")"
+  ],
+  "dream_problems": [
+   "big words are on 15 of 41 lines; keep them for new terms and key ideas (a third at most)"
+  ],
+  "missing": [],
+  "cuts": [
+   "mendhak-1|mendhak-2",
+   "mendhak-2|mendhak-3",
+   "mendhak-3|mendhak-4"
+  ],
+  "minutes": 3.8
+ },
+ "session_steps": 0,
+ "mp4_how": "render",
+ "mp4_parts": {
+  "cut_at_shot": 6,
+  "seam": 0.21,
+  "redone": false,
+  "minutes": [
+   7.51,
+   7.09
+  ]
+ },
+ "problems": [
+  "S8 sentence 4: part 'Todne ka teer' gos here but the line does not name it (dikhaya = bola)",
+  "S8 sentence 6: part 'Banane ka teer' gos here but the line does not name it (dikhaya = bola)",
+  "S8: the image_prompt asks for a crowd of molecules or ions (\"...y 60 one big whole molecule model made of many matte sphe...\"); the picture draws none, BIE moves a few over it: write that the space is left clear",
+  "big words are on 15 of 41 lines; keep them for new terms and key ideas (a third at most)",
+  "S1 sentence 10: glucose goes to 'Acetyl CoA' but its path ends at 50, 50, 18% from the 'Acetyl CoA' pin at 53, 32; end the path on that pin (rule E1)",
+  "S1 sentence 10: glucose goes to 'Acetyl CoA' but its path ends at 54, 51, 20% from the 'Acetyl CoA' pin at 53, 32; end the path on that pin (rule E1)",
+  "S1 sentence 10: glucose goes to 'Acetyl CoA' but its path ends at 46, 51, 21% from the 'Acetyl CoA' pin at 53, 32; end the path on that pin (rule E1)",
+  "S1 sentence 10: glucose goes to 'Acetyl CoA' but its path ends at 52, 47, 15% from the 'Acetyl CoA' pin at 53, 32; end the path on that pin (rule E1)",
+  "S1 sentence 10: glucose goes to 'Acetyl CoA' but its path ends at 47, 47, 16% from the 'Acetyl CoA' pin at 53, 32; end the path on that pin (rule E1)",
+  "S1 sentence 10: glucose goes to 'Acetyl CoA' but its path ends at 58, 48, 17% from the 'Acetyl CoA' pin at 53, 32; end the path on that pin (rule E1)",
+  "S1 sentence 10: glucose goes to 'Acetyl CoA' but its path ends at 42, 48, 20% from the 'Acetyl CoA' pin at 53, 32; end the path on that pin (rule E1)",
+  "S1 sentence 10: glucose goes to 'Acetyl CoA' but its path ends at 50, 53, 22% from the 'Acetyl CoA' pin at 53, 32; end the path on that pin (rule E1)",
+  "S7 sentence 1: dot moves but the line neither names it nor speaks of moving (rule E8); remove the move: the light, labels and camera keep the picture alive",
+  "S11 sentence 1: dot moves but the line neither names it nor speaks of moving (rule E8); remove the move: the light, labels and camera keep the picture alive",
+  "S12 sentence 1: dot moves but the line neither names it nor speaks of moving (rule E8); remove the move: the light, labels and camera keep the picture alive",
+  "S8 sentence 4: the line only names todne and does not say it acts; light it (glow) instead of go (rule E2)",
+  "S8 sentence 6: the line only names banane and does not say it acts; light it (glow) instead of go (rule E2)",
+  "S12 sentence 5: the line only names gaadi and does not say it acts; light it (glow) instead of go (rule E2)",
+  "S2: the aside maps the analogy in a pin (\"baandh = membrane\")",
+  "big words are on 15 of 41 lines; keep them for new terms and key ideas (a third at most)",
+  "line 3 (S1): the screen stays still for 3.5 s",
+  "line 9 (S1): words cover each other: ?Ab batao, aath acetyl CoA ke liye beej / Glucose 2",
+  "line 10 (S1): words cover each other: Acetyl CoA / Glucose 8",
+  "line 19 (S5): text under the subtitle: 4",
+  "line 19 (S5): the screen stays still for 8.5 s",
+  "line 20 (S6): the screen stays still for 4.5 s",
+  "line 21 (S6): the screen stays still for 6.5 s",
+  "line 26 (S8): the screen stays still for 5.0 s",
+  "line 31 (S8): the screen stays still for 6.5 s",
+  "line 33 (S9): words cover each other: = amphi = dono / AMPHI",
+  "line 37 (S12): the screen stays still for 4.0 s",
+  "line 38 (S12): the screen stays still for 3.5 s",
+  "line 41 (S12): text outside the frame: e⁻ → ? → ADP",
+  "on a phone held upright the line's word is under 24' on 23 of 30 lines: line 2 20.7', line 3 20.7', line 4 20.7', line 5 20.7', line 6 20.7', line 7 20.7', line 8 20.7', line 9 20.7', line 10 20.7', line 11 20.7', line 12 20.7', line 13 20.7', line 24 20.7', line 27 20.7', line 28 20.7', line 29 20.7', line 30 20.7', line 31 20.7', line 32 20.7', line 38 20.7', line 39 20.7', line 40 20.7', line 41 20.7'"
+ ],
+ "film": "h12-6e",
+ "played": true,
+ "made": {
+  "schema": "bie.claude-film-made/1",
+  "done": [
+   "plan",
+   "pictures",
+   "place",
+   "place again"
+  ],
+  "pictures": [
+   "ginti",
+   "gola",
+   "mendhak-1",
+   "mendhak-2",
+   "mendhak-3",
+   "mendhak-4",
+   "muhar",
+   "protein",
+   "rail",
+   "seedhi"
+  ],
+  "ids": {
+   "ginti": "fa2665e7ab0650469f4e6384b5cec0542391a978",
+   "gola": "f02ef0283f094cb5d4b1d49ad4595ff63dc4d64b",
+   "mendhak-1": "d1c62083dcf92b1521582e30bff608bdea1ec1f0",
+   "mendhak-2": "01fff3b7ff8f4cc6098d7b691059b6b7bcf48ad0",
+   "mendhak-3": "ec629a7d3ecef0fbaf580ef0509d8bedecc48459",
+   "mendhak-4": "dbed896ff9ab8ba51dd6eb1ec3915e3238c7583e",
+   "muhar": "baa159ba60a0fa00f848e848933f4d9b8f8e30d8",
+   "protein": "3c6336c5564e6f075879a730c66e2dcd954283bc",
+   "rail": "b6dbbfa96c540b5d0675de1c10c0b3e1cf800378",
+   "seedhi": "bb43cd367ba10c2b53ba099b84c03a3cb0d90b2b"
+  }
+ },
+ "usage": {
+  "input_tokens": 0,
+  "output_tokens": 0
+ },
+ "minutes": 14.6
+}

@@ -1,0 +1,62 @@
+{
+ "page": "/var/lib/bie/runs/w8e-film-126e/work/built/film.html",
+ "tall": "/var/lib/bie/runs/w8e-film-126e/work/built/tall.html",
+ "voice": "kokoro hf_alpha",
+ "problems": [
+  "S8 sentence 4: part 'Todne ka teer' gos here but the line does not name it (dikhaya = bola)",
+  "S8 sentence 6: part 'Banane ka teer' gos here but the line does not name it (dikhaya = bola)",
+  "S8: the image_prompt asks for a crowd of molecules or ions (\"...y 60 one big whole molecule model made of many matte sphe...\"); the picture draws none, BIE moves a few over it: write that the space is left clear",
+  "big words are on 15 of 41 lines; keep them for new terms and key ideas (a third at most)",
+  "S1 sentence 10: glucose goes to 'Acetyl CoA' but its path ends at 50, 50, 18% from the 'Acetyl CoA' pin at 53, 32; end the path on that pin (rule E1)",
+  "S1 sentence 10: glucose goes to 'Acetyl CoA' but its path ends at 54, 51, 20% from the 'Acetyl CoA' pin at 53, 32; end the path on that pin (rule E1)",
+  "S1 sentence 10: glucose goes to 'Acetyl CoA' but its path ends at 46, 51, 21% from the 'Acetyl CoA' pin at 53, 32; end the path on that pin (rule E1)",
+  "S1 sentence 10: glucose goes to 'Acetyl CoA' but its path ends at 52, 47, 15% from the 'Acetyl CoA' pin at 53, 32; end the path on that pin (rule E1)",
+  "S1 sentence 10: glucose goes to 'Acetyl CoA' but its path ends at 47, 47, 16% from the 'Acetyl CoA' pin at 53, 32; end the path on that pin (rule E1)",
+  "S1 sentence 10: glucose goes to 'Acetyl CoA' but its path ends at 58, 48, 17% from the 'Acetyl CoA' pin at 53, 32; end the path on that pin (rule E1)",
+  "S1 sentence 10: glucose goes to 'Acetyl CoA' but its path ends at 42, 48, 20% from the 'Acetyl CoA' pin at 53, 32; end the path on that pin (rule E1)",
+  "S1 sentence 10: glucose goes to 'Acetyl CoA' but its path ends at 50, 53, 22% from the 'Acetyl CoA' pin at 53, 32; end the path on that pin (rule E1)",
+  "S7 sentence 1: dot moves but the line neither names it nor speaks of moving (rule E8); remove the move: the light, labels and camera keep the picture alive",
+  "S11 sentence 1: dot moves but the line neither names it nor speaks of moving (rule E8); remove the move: the light, labels and camera keep the picture alive",
+  "S12 sentence 1: dot moves but the line neither names it nor speaks of moving (rule E8); remove the move: the light, labels and camera keep the picture alive",
+  "S8 sentence 4: the line only names todne and does not say it acts; light it (glow) instead of go (rule E2)",
+  "S8 sentence 6: the line only names banane and does not say it acts; light it (glow) instead of go (rule E2)",
+  "S12 sentence 5: the line only names gaadi and does not say it acts; light it (glow) instead of go (rule E2)",
+  "S2: the aside maps the analogy in a pin (\"baandh = membrane\")"
+ ],
+ "dream_problems": [
+  "big words are on 15 of 41 lines; keep them for new terms and key ideas (a third at most)"
+ ],
+ "missing": [],
+ "no_english": [],
+ "parts": {
+  "wanted": 9,
+  "cut": 8,
+  "problems": []
+ },
+ "side_voices": 0,
+ "flip_books": 1,
+ "jumps": {
+  "mendhak-1|mendhak-2": {
+   "jump": 13.49,
+   "face": null,
+   "how": "cut"
+  },
+  "mendhak-2|mendhak-3": {
+   "jump": 14.21,
+   "face": null,
+   "how": "cut"
+  },
+  "mendhak-3|mendhak-4": {
+   "jump": 13.25,
+   "face": null,
+   "how": "cut"
+  }
+ },
+ "cuts": [
+  "mendhak-1|mendhak-2",
+  "mendhak-2|mendhak-3",
+  "mendhak-3|mendhak-4"
+ ],
+ "minutes": 3.8,
+ "page_mb": 5.5
+}
