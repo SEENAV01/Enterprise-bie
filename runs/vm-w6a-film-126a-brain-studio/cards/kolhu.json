@@ -1,0 +1,659 @@
+{
+ "schema": "bie.picture-card/1",
+ "id": "30b65cf09a5be442560b388400efdff3c086e269",
+ "picture": "kolhu",
+ "world": "Kolhu",
+ "size": [
+  1672,
+  941
+ ],
+ "prompt": "16:9 photoreal 3D cutaway render, like a museum science diorama model, on a plain soft light-grey studio background, simple clear shapes, even soft light, everything sharp. A small traditional Indian oil press (kolhu) seen exactly from the front, whole, in the middle of the picture with room on every side: a wide wooden funnel-shaped hopper on top, its open mouth at x 50 y 16 (from x 40 to x 60, y 12 to y 22); below it a dark-brown wooden press body standing on four short legs (from x 32 to x 68, y 22 to y 60), its front panel cut away so the inside shows; inside, at the centre, a big round iron screw wheel with spiral flights, seen end-on and face-on, its axle pointing straight at the camera, perfectly round (centre x 50 y 41, from x 44 to x 56, y 30 to y 52). A short metal spout sticks out of the body's lower right side (from x 60 y 60 to x 67 y 62); a smooth golden stream of oil falls from its tip (x 68, y 64 to y 72) into a round brass pot standing on the ground below (centre x 68 y 77, from x 62 to x 74, y 72 to y 82). On the upper left, on a small wooden stand beside the hopper, a brass bowl heaped with small round dark-brown mustard seeds, tilted towards the hopper's mouth (x 26, y 18). Open clear background to the right of the press at x 84 y 36. The bottom of the picture below y 84 is plain light grey. No people, no hands. No text, no letters, no numbers, no logos anywhere. Places for BIE's own labels, added later (draw no words): Sarson ke beej x 26 y 18; kolhu ka munh (upar) x 50 y 16; pench x 50 y 41; Kolhu x 37 y 52; tel ki nali x 63 y 61; Tel x 68 y 68; bartan (neeche) x 68 y 78.",
+ "naksha": {
+  "people": [],
+  "clear": {
+   "big": [
+    {
+     "at": [
+      79.7,
+      11.1
+     ],
+     "box": [
+      62.5,
+      5.6,
+      96.9,
+      16.7
+     ],
+     "busy": 0.05
+    },
+    {
+     "at": [
+      81.2,
+      25.0
+     ],
+     "box": [
+      64.1,
+      19.4,
+      98.4,
+      30.6
+     ],
+     "busy": 0.062
+    },
+    {
+     "at": [
+      81.2,
+      44.4
+     ],
+     "box": [
+      64.1,
+      38.9,
+      98.4,
+      50.0
+     ],
+     "busy": 0.064
+    },
+    {
+     "at": [
+      81.2,
+      61.1
+     ],
+     "box": [
+      64.1,
+      55.6,
+      98.4,
+      66.7
+     ],
+     "busy": 0.064
+    }
+   ],
+   "label": [
+    {
+     "at": [
+      71.9,
+      23.6
+     ],
+     "box": [
+      64.1,
+      19.4,
+      79.7,
+      27.8
+     ],
+     "busy": 0.021
+    },
+    {
+     "at": [
+      75.0,
+      9.7
+     ],
+     "box": [
+      67.2,
+      5.6,
+      82.8,
+      13.9
+     ],
+     "busy": 0.021
+    },
+    {
+     "at": [
+      76.6,
+      65.3
+     ],
+     "box": [
+      68.8,
+      61.1,
+      84.4,
+      69.4
+     ],
+     "busy": 0.021
+    },
+    {
+     "at": [
+      73.4,
+      37.5
+     ],
+     "box": [
+      65.6,
+      33.3,
+      81.2,
+      41.7
+     ],
+     "busy": 0.022
+    }
+   ],
+   "mark": [
+    {
+     "at": [
+      75.8,
+      18.1
+     ],
+     "box": [
+      71.9,
+      13.9,
+      79.7,
+      22.2
+     ],
+     "busy": 0.018
+    },
+    {
+     "at": [
+      69.5,
+      26.4
+     ],
+     "box": [
+      65.6,
+      22.2,
+      73.4,
+      30.6
+     ],
+     "busy": 0.019
+    },
+    {
+     "at": [
+      80.5,
+      9.7
+     ],
+     "box": [
+      76.6,
+      5.6,
+      84.4,
+      13.9
+     ],
+     "busy": 0.019
+    },
+    {
+     "at": [
+      78.9,
+      62.5
+     ],
+     "box": [
+      75.0,
+      58.3,
+      82.8,
+      66.7
+     ],
+     "busy": 0.019
+    }
+   ]
+  },
+  "at": {
+   "Sarson ke beej": [
+    30.3,
+    10.0
+   ],
+   "kolhu ka munh (upar)": [
+    47.0,
+    20.0
+   ],
+   "pench": [
+    47.2,
+    53.0
+   ],
+   "Kolhu": [
+    33.5,
+    60.0
+   ],
+   "tel ki nali": [
+    63.0,
+    71.0
+   ],
+   "Tel": [
+    65.6,
+    78.0
+   ],
+   "bartan (neeche)": [
+    66.4,
+    88.0
+   ]
+  },
+  "flow": {
+   "what": "drop",
+   "points": [
+    [
+     47.0,
+     64.0
+    ],
+    [
+     55.0,
+     68.0
+    ],
+    [
+     62.0,
+     70.5
+    ],
+    [
+     65.6,
+     76.0
+    ],
+    [
+     66.4,
+     83.0
+    ]
+   ]
+  },
+  "parts": [
+   {
+    "id": "pench",
+    "name": "pench",
+    "seen": "front",
+    "looks": "the round iron screw wheel with curved spiral flights and a central hub, face-on, its axle toward the camera, inside the cut-open press body (39.5-55.5 x, 37.5-68.5 y)",
+    "box": [
+     39.5,
+     37.5,
+     55.5,
+     68.5
+    ],
+    "inside": [
+     [
+      47.2,
+      53.0
+     ],
+     [
+      43.0,
+      46.0
+     ],
+     [
+      51.5,
+      61.0
+     ]
+    ],
+    "outside": [
+     [
+      37.0,
+      53.0
+     ],
+     [
+      57.5,
+      53.0
+     ],
+     [
+      47.0,
+      70.5
+     ],
+     [
+      47.0,
+      35.5
+     ]
+    ]
+   }
+  ],
+  "type": "cutaway",
+  "areas": {
+   "Sarson ke beej": {
+    "poly": [
+     [
+      23.4,
+      5.3
+     ],
+     [
+      24.4,
+      3.3
+     ],
+     [
+      26.7,
+      2.8
+     ],
+     [
+      29.7,
+      4.7
+     ],
+     [
+      31.4,
+      6.4
+     ],
+     [
+      33.9,
+      9.7
+     ],
+     [
+      37.8,
+      16.9
+     ],
+     [
+      34.1,
+      16.9
+     ],
+     [
+      28.0,
+      11.9
+     ],
+     [
+      25.3,
+      8.9
+     ],
+     [
+      23.4,
+      5.8
+     ]
+    ],
+    "box": [
+     23.4,
+     2.8,
+     37.8,
+     16.9
+    ],
+    "share": 0.9,
+    "by": "grow"
+   },
+   "kolhu ka munh (upar)": {
+    "poly": [
+     [
+      62.2,
+      17.2
+     ],
+     [
+      61.7,
+      19.4
+     ],
+     [
+      57.0,
+      31.1
+     ],
+     [
+      54.5,
+      31.7
+     ],
+     [
+      37.3,
+      31.4
+     ],
+     [
+      32.2,
+      18.6
+     ],
+     [
+      32.2,
+      17.8
+     ],
+     [
+      33.0,
+      17.2
+     ],
+     [
+      40.3,
+      16.4
+     ],
+     [
+      57.3,
+      16.4
+     ]
+    ],
+    "box": [
+     32.2,
+     16.4,
+     62.2,
+     31.7
+    ],
+    "share": 3.9,
+    "by": "sam"
+   },
+   "Kolhu": {
+    "poly": [
+     [
+      32.0,
+      36.7
+     ],
+     [
+      31.7,
+      37.2
+     ],
+     [
+      31.9,
+      45.0
+     ],
+     [
+      31.4,
+      47.5
+     ],
+     [
+      31.2,
+      70.0
+     ],
+     [
+      30.9,
+      70.8
+     ],
+     [
+      31.2,
+      75.8
+     ],
+     [
+      32.2,
+      74.7
+     ],
+     [
+      33.3,
+      76.4
+     ],
+     [
+      34.2,
+      75.3
+     ],
+     [
+      33.3,
+      73.9
+     ],
+     [
+      33.3,
+      73.1
+     ],
+     [
+      34.1,
+      71.9
+     ],
+     [
+      35.0,
+      71.7
+     ],
+     [
+      34.8,
+      67.2
+     ],
+     [
+      35.6,
+      63.6
+     ],
+     [
+      35.3,
+      52.2
+     ],
+     [
+      35.8,
+      40.8
+     ],
+     [
+      34.5,
+      39.7
+     ],
+     [
+      34.8,
+      37.2
+     ],
+     [
+      34.2,
+      36.7
+     ]
+    ],
+    "box": [
+     30.9,
+     36.7,
+     35.8,
+     76.4
+    ],
+    "share": 2.0,
+    "by": "sam"
+   },
+   "tel ki nali": {
+    "poly": [
+     [
+      60.5,
+      68.3
+     ],
+     [
+      61.3,
+      68.1
+     ],
+     [
+      62.0,
+      68.1
+     ],
+     [
+      65.0,
+      70.3
+     ],
+     [
+      65.5,
+      71.1
+     ],
+     [
+      65.8,
+      72.2
+     ],
+     [
+      65.8,
+      73.1
+     ],
+     [
+      65.0,
+      74.4
+     ],
+     [
+      64.2,
+      74.4
+     ],
+     [
+      60.8,
+      73.3
+     ],
+     [
+      60.5,
+      72.5
+     ]
+    ],
+    "box": [
+     60.5,
+     68.1,
+     65.8,
+     74.4
+    ],
+    "share": 0.3,
+    "by": "sam"
+   },
+   "Tel": {
+    "poly": [
+     [
+      65.0,
+      75.0
+     ],
+     [
+      62.3,
+      74.2
+     ],
+     [
+      62.2,
+      76.9
+     ],
+     [
+      61.9,
+      77.5
+     ],
+     [
+      60.0,
+      78.1
+     ],
+     [
+      59.8,
+      83.3
+     ],
+     [
+      59.5,
+      84.2
+     ],
+     [
+      59.5,
+      88.9
+     ],
+     [
+      59.8,
+      90.0
+     ],
+     [
+      60.2,
+      90.3
+     ],
+     [
+      60.3,
+      90.0
+     ],
+     [
+      60.5,
+      87.8
+     ],
+     [
+      61.7,
+      84.7
+     ],
+     [
+      61.7,
+      83.9
+     ],
+     [
+      61.3,
+      83.1
+     ],
+     [
+      61.3,
+      82.2
+     ],
+     [
+      61.7,
+      81.4
+     ],
+     [
+      62.3,
+      80.8
+     ],
+     [
+      63.1,
+      80.8
+     ],
+     [
+      63.3,
+      80.6
+     ],
+     [
+      65.5,
+      80.6
+     ],
+     [
+      65.6,
+      80.3
+     ],
+     [
+      65.5,
+      76.9
+     ]
+    ],
+    "box": [
+     59.5,
+     74.2,
+     65.6,
+     90.3
+    ],
+    "share": 0.4,
+    "by": "grow"
+   }
+  },
+  "areas_v": 5
+ },
+ "source": {
+  "faces": "aankh",
+  "clear": "aankh",
+  "at": "ai-place",
+  "flow": "ai-place",
+  "parts": "ai-place",
+  "type": "ai-place",
+  "areas": "aankh"
+ },
+ "used_in": [],
+ "verdicts": [],
+ "file": "pictures/kolhu.jpg"
+}
