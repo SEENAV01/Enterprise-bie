@@ -889,9 +889,24 @@ class ReviewLessons(unittest.TestCase):
                                         "Lagbhag har enzyme ek protein hai.",
                                         "Paani asal mein Krebs' cycle mein nahi, ETS ke aakhir mein banta hai."]}]
         found = studio_script.look_again(points)
-        self.assertEqual([r[1] for r in found["echo"]], [2])
+        self.assertNotIn("echo", found)              # line 2 opens with its question's words: Navin's A4, never listed
         self.assertEqual([r[1] for r in found["sure"]], [3])
         self.assertEqual(sorted(r[1] for r in found["overstated"]), [4, 5])
+
+    def test_navins_form_is_never_a_line_to_look_at_again(self):
+        """21 December 2026: the writers v1c and v2c, told to cut answers and recaps, met rules A4, C2 and B3."""
+        said = "Pyruvate matrix mein pahunch kar ek CO₂ chhodta hai aur acetyl CoA ban jaata hai."
+        points = [{"id": "k1", "kind": "explain", "says": [said, "Iske baad acetyl CoA chakkar mein jaata hai.",
+                                                           "Ab pyruvate ke saath matrix mein kya hota hai?",
+                                                           "Pyruvate matrix mein pahunch kar ek CO₂ chhodta hai, aur acetyl CoA "
+                                                           "ban jaata hai."]},
+                  {"id": "k2", "kind": "retell", "says": ["Toh pyruvate matrix mein pahunch kar ek CO₂ chhodta hai aur acetyl "
+                                                          "CoA ban jaata hai."]},
+                  {"id": "k3", "kind": "explain", "says": ["Yaad karo, pyruvate matrix mein pahunch kar ek CO₂ chhodta hai "
+                                                           "aur acetyl CoA ban jaata hai.",
+                                                           "Pyruvate matrix mein pahunch kar ek CO₂ chhodta hai aur phir acetyl "
+                                                           "CoA ban jaata hai."]}]
+        self.assertEqual([(r[0], r[1]) for r in studio_script.look_again(points)["repeat"]], [("k3", 7)])
 
 
 class BolchaalAurKholo(unittest.TestCase):

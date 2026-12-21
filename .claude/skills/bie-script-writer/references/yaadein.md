@@ -377,6 +377,20 @@ session. When it grows past about 300 lines, fold old entries into the skill or 
   carbons against electrons (10 NADH + 2 FADH₂ = 12 pairs = 6 O₂), the coal mine that dumps its coal unburnt
   (fermentation), "if alcohol dehydrogenase stops, does glycolysis go on?", the misconceptions of the high-energy bond and
   of next-day muscle pain, a figure's misleading arrow corrected on the spot.
-- Both said every script could lose 20-25 %: an answer repeating its question's words, a recap said twice, the same
-  summary at the end. Cut only those (Navin: shorter only where truly needless). The self-check now lists such lines
-  ("lines to look at again"); change one only where it is truly overstated or needless.
+- Both said every script could lose 20-25 %, and named answers that open with their question's words and the recap at
+  the end. Those are Navin's decided rules A4, C2 and B3: keep them. Cut only a line said a second time with nothing
+  new (Navin: shorter only where truly needless). The self-check lists such lines ("lines to look at again"; never a
+  retell, an overview, a "yaad karo" pointer or an answer's opening); change one only where it is truly overstated or
+  needless.
+
+## 2026-12-21 · 12.2 and 12.4 by both writers, each with its teacher brief
+
+- Lean way: 4.2 M (12.2) and 2.7 M (12.4) on the first write, BIE's check clean after its own false flags were fixed,
+  no science finding from Claude; the new writer 13.2 M and 10.7 M, one line repaired in 12.2 ("glycolysis is breaking
+  glucose without oxygen" made "it runs without oxygen too"). Blind reviews pending.
+- The check's false flags, now fixed in BIE: a figure's marks joined in one fact ("6C / 3C / 2 ×") are said one by one;
+  a name the page glued to its number ("Fructose1" from "Fructose1,6-bisphosphate") is said as "fructose 1,6-bisphosphate",
+  never as "Fructose1"; a count the map marked as a term ("two molecules of NADH") is not a term, "do NADH" is right.
+- Both writers kept the S-14 forms of 12.2 the way the brief asked: the exam's "hexokinase phosphorylates glucose and
+  fructose" with "fructose se seedhe fructose-6-phosphate"; the figure's "triose phosphate (3-phosphoglyceric acid)"
+  said as an acid; Krebs' cycle "also called aerobic respiration" said as its large part, using no O₂ directly.
