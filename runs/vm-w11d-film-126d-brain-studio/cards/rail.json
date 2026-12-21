@@ -1,0 +1,2037 @@
+{
+ "schema": "bie.picture-card/1",
+ "id": "7aef003f1543d94c8a6d57cc8dc35d7f43ef963a",
+ "picture": "rail",
+ "world": "Railway line",
+ "size": [
+  1672,
+  941
+ ],
+ "prompt": "16:9 photoreal 3D cutaway render of a small tabletop model railway, like a science-centre exhibit, clean true shapes, on a plain soft light-grey studio background, even soft light, everything sharp, seen from the front and well above. One straight track runs from left to right across the middle at y 54, from x 8 to x 68, and joins a round loop of track lying on the ground (centre x 81 y 52, from x 70 to x 92 and from y 40 to y 66). Four small station buildings stand behind the straight track at x 13, x 30, x 46 and x 62 (roofs at y 36, bases at y 46). In front of each station a low grey platform runs along the track (y 57 to 66). Above each station roof stands a blank plain yellow board on two posts (centres at x 13, 30, 46 and 62, y 28), with nothing written on it. On the loop, two smaller platforms with blank yellow boards: one at its top (x 81 y 36) and one at its bottom (x 81 y 70). A small blue train, an engine and three open wagons, stands on the track between the first and the second station (from x 9 to x 29, y 49 to 56), the engine at the right; each open wagon carries three small matte black balls as its passengers, each ball clearly visible. Behind the track between the fourth station and the loop stands a small brick-red factory with a chimney (x 63 to 77, y 10 to 30), and on its front wall a large spoked wheel seen exactly face-on, round; a short footpath leads from the right end of the fourth station's platform across the track to the factory door. Beside the loop's bottom platform stands a small battery-charging cabinet with a cable (x 89 y 75). The places in this picture (BIE adds every name itself later; draw no words), each clear and in view: 'railway line' on the straight track at x 40 y 54; 'Gaadi' on the engine at x 26 y 53; 'sawaari' on the black balls of the middle wagon at x 19 y 50; 'Carbon atom' on one black ball in the last wagon at x 12 y 50; 'Station board' on the first board at x 13 y 28; 'glucose 6-phosphate station' on the first station at x 13 y 42; 'board ka naam badalna' on the second board at x 30 y 28; 'station' on the second station at x 30 y 42; 'chadhna' on the second platform at x 30 y 61; 'station par board ka naam badalna' on the third board at x 46 y 28; 'beech ke station par chadhna' on the third platform at x 46 y 61; 'acetyl CoA station' on the fourth station at x 62 y 42; 'acetyl CoA station (yahin ruk)' on the track just before the fourth station at x 55 y 54; 'Fatty acid' in an open clear spot on the fourth platform's left part at x 56 y 63; 'platform' on the fourth platform at x 64 y 60; 'utarna' on the fourth platform's front edge at x 66 y 65; 'beech ke station par utar kar kaarkhana jaana' on the footpath at x 69 y 44; 'utar kar kaarkhana jaana' on the footpath by the factory door at x 70 y 34; 'kaarkhana' on the factory at x 70 y 20; 'Krebs' cycle' on the loop's top track at x 81 y 41; 'Krebs' cycle (gol chakkar)' at the loop's centre at x 81 y 53; 'aakhri station par utarna' on the loop's bottom platform at x 81 y 70; 'battery bharna' on the battery cabinet at x 89 y 75. No people. Everything above y 82; below y 82 only the plain light-grey background. No text, no letters, no numbers, no words on the boards, no labels, no logos anywhere.",
+ "naksha": {
+  "people": [],
+  "clear": {
+   "big": [
+    {
+     "at": [
+      35.9,
+      13.9
+     ],
+     "box": [
+      18.8,
+      8.3,
+      53.1,
+      19.4
+     ],
+     "busy": 0.023
+    },
+    {
+     "at": [
+      20.3,
+      75.0
+     ],
+     "box": [
+      3.1,
+      69.4,
+      37.5,
+      80.6
+     ],
+     "busy": 0.03
+    },
+    {
+     "at": [
+      57.8,
+      75.0
+     ],
+     "box": [
+      40.6,
+      69.4,
+      75.0,
+      80.6
+     ],
+     "busy": 0.037
+    },
+    {
+     "at": [
+      34.4,
+      25.0
+     ],
+     "box": [
+      17.2,
+      19.4,
+      51.6,
+      30.6
+     ],
+     "busy": 0.385
+    }
+   ],
+   "label": [
+    {
+     "at": [
+      89.1,
+      9.7
+     ],
+     "box": [
+      81.2,
+      5.6,
+      96.9,
+      13.9
+     ],
+     "busy": 0.021
+    },
+    {
+     "at": [
+      28.1,
+      9.7
+     ],
+     "box": [
+      20.3,
+      5.6,
+      35.9,
+      13.9
+     ],
+     "busy": 0.021
+    },
+    {
+     "at": [
+      43.8,
+      15.3
+     ],
+     "box": [
+      35.9,
+      11.1,
+      51.6,
+      19.4
+     ],
+     "busy": 0.022
+    },
+    {
+     "at": [
+      26.6,
+      76.4
+     ],
+     "box": [
+      18.8,
+      72.2,
+      34.4,
+      80.6
+     ],
+     "busy": 0.024
+    }
+   ],
+   "mark": [
+    {
+     "at": [
+      24.2,
+      9.7
+     ],
+     "box": [
+      20.3,
+      5.6,
+      28.1,
+      13.9
+     ],
+     "busy": 0.019
+    },
+    {
+     "at": [
+      88.3,
+      9.7
+     ],
+     "box": [
+      84.4,
+      5.6,
+      92.2,
+      13.9
+     ],
+     "busy": 0.02
+    },
+    {
+     "at": [
+      32.0,
+      12.5
+     ],
+     "box": [
+      28.1,
+      8.3,
+      35.9,
+      16.7
+     ],
+     "busy": 0.02
+    },
+    {
+     "at": [
+      49.2,
+      15.3
+     ],
+     "box": [
+      45.3,
+      11.1,
+      53.1,
+      19.4
+     ],
+     "busy": 0.02
+    }
+   ]
+  },
+  "at": {
+   "railway line": [
+    40,
+    56
+   ],
+   "Gaadi": [
+    16,
+    53
+   ],
+   "sawaari": [
+    7.1,
+    50.4
+   ],
+   "Carbon atom": [
+    21.8,
+    50.4
+   ],
+   "Station board": [
+    [
+     27.3,
+     27
+    ],
+    [
+     42.2,
+     27
+    ],
+    [
+     57.6,
+     27
+    ]
+   ],
+   "board ka naam badalna": [
+    11.8,
+    27
+   ],
+   "station par board ka naam badalna": [
+    84.6,
+    32
+   ],
+   "glucose 6-phosphate station": [
+    11.8,
+    39
+   ],
+   "station": [
+    27.3,
+    39
+   ],
+   "chadhna": [
+    27.3,
+    49
+   ],
+   "beech ke station par chadhna": [
+    42.4,
+    49
+   ],
+   "acetyl CoA station": [
+    57.5,
+    39
+   ],
+   "acetyl CoA station (yahin ruk)": [
+    57.5,
+    56
+   ],
+   "platform": [
+    55,
+    49
+   ],
+   "utarna": [
+    62.5,
+    49
+   ],
+   "Fatty acid": [
+    61,
+    61
+   ],
+   "beech ke station par utar kar kaarkhana jaana": [
+    68,
+    44
+   ],
+   "utar kar kaarkhana jaana": [
+    68,
+    37
+   ],
+   "kaarkhana": [
+    66.5,
+    21
+   ],
+   "Krebs' cycle": [
+    75,
+    63
+   ],
+   "Krebs' cycle (gol chakkar)": [
+    85.5,
+    54
+   ],
+   "aakhri station par utarna": [
+    85.5,
+    72
+   ],
+   "battery bharna": [
+    96.3,
+    73.7
+   ]
+  },
+  "flow": {
+   "what": "drop",
+   "points": [
+    [
+     3,
+     56
+    ],
+    [
+     20,
+     56
+    ],
+    [
+     40,
+     56
+    ],
+    [
+     57.5,
+     56
+    ],
+    [
+     70,
+     56
+    ],
+    [
+     73.6,
+     56
+    ],
+    [
+     78,
+     66
+    ],
+    [
+     85.5,
+     69.5
+    ],
+    [
+     93,
+     66
+    ],
+    [
+     97.6,
+     54
+    ],
+    [
+     93,
+     42
+    ],
+    [
+     85.5,
+     38.5
+    ],
+    [
+     78,
+     42
+    ],
+    [
+     73.6,
+     52
+    ]
+   ]
+  },
+  "parts": [
+   {
+    "id": "carbon",
+    "name": "Carbon atom",
+    "seen": "front",
+    "looks": "one small matte black ball, a passenger in the open wagon next to the engine",
+    "box": [
+     20.9,
+     48.7,
+     22.8,
+     52.1
+    ],
+    "inside": [
+     [
+      21.8,
+      50.4
+     ]
+    ],
+    "outside": [
+     [
+      20.2,
+      50.4
+     ],
+     [
+      24.2,
+      49.5
+     ],
+     [
+      21.8,
+      53.6
+     ]
+    ]
+   },
+   {
+    "id": "gaadi",
+    "name": "Gaadi",
+    "seen": "side",
+    "looks": "small blue train: engine at the right, three open blue wagons carrying black balls",
+    "box": [
+     3.8,
+     46.3,
+     30.8,
+     56.6
+    ],
+    "inside": [
+     [
+      9,
+      53.5
+     ],
+     [
+      16,
+      53.5
+     ],
+     [
+      21,
+      53.5
+     ],
+     [
+      27,
+      52
+     ],
+     [
+      29,
+      50.5
+     ],
+     [
+      13.6,
+      50.4
+     ]
+    ],
+    "outside": [
+     [
+      2.5,
+      56.5
+     ],
+     [
+      11,
+      46.4
+     ],
+     [
+      26,
+      45.5
+     ],
+     [
+      33,
+      56
+     ],
+     [
+      12,
+      59
+     ]
+    ]
+   },
+   {
+    "id": "krebs-loop",
+    "name": "Krebs' cycle",
+    "seen": "",
+    "looks": "round loop of railway track lying on the ground, seen from above and in front",
+    "box": [
+     72.3,
+     37.5,
+     99.3,
+     70.5
+    ],
+    "inside": [
+     [
+      73.6,
+      54
+     ],
+     [
+      97.6,
+      54
+     ],
+     [
+      76.5,
+      44
+     ],
+     [
+      94.5,
+      44
+     ],
+     [
+      78,
+      65
+     ],
+     [
+      93,
+      65
+     ]
+    ],
+    "outside": [
+     [
+      85.5,
+      54
+     ],
+     [
+      85,
+      47
+     ],
+     [
+      70.5,
+      47
+     ],
+     [
+      96.3,
+      73.7
+     ],
+     [
+      85,
+      72
+     ],
+     [
+      84.6,
+      39
+     ]
+    ]
+   },
+   {
+    "id": "pahiya",
+    "name": "Kaarkhana ka pahiya",
+    "seen": "front",
+    "looks": "large spoked iron wheel on the factory's front wall, round, face-on",
+    "box": [
+     69.2,
+     19.8,
+     76.7,
+     34.6
+    ],
+    "inside": [
+     [
+      73,
+      27.3
+     ],
+     [
+      70.5,
+      27.3
+     ],
+     [
+      75.5,
+      27.3
+     ],
+     [
+      73,
+      22
+     ],
+     [
+      73,
+      32.5
+     ]
+    ],
+    "outside": [
+     [
+      67.3,
+      25.5
+     ],
+     [
+      78,
+      25
+     ],
+     [
+      73,
+      36.5
+     ],
+     [
+      73,
+      17.5
+     ]
+    ]
+   }
+  ],
+  "type": "cutaway",
+  "areas": {
+   "railway line": {
+    "poly": [
+     [
+      0.0,
+      57.5
+     ],
+     [
+      18.3,
+      60.6
+     ],
+     [
+      19.2,
+      58.3
+     ],
+     [
+      33.3,
+      57.8
+     ],
+     [
+      33.3,
+      61.7
+     ],
+     [
+      18.4,
+      61.1
+     ],
+     [
+      18.6,
+      64.2
+     ],
+     [
+      24.2,
+      65.3
+     ],
+     [
+      34.7,
+      62.5
+     ],
+     [
+      40.9,
+      65.3
+     ],
+     [
+      50.9,
+      63.3
+     ],
+     [
+      62.8,
+      65.8
+     ],
+     [
+      71.2,
+      63.3
+     ],
+     [
+      71.2,
+      61.4
+     ],
+     [
+      52.0,
+      61.7
+     ],
+     [
+      52.0,
+      57.5
+     ],
+     [
+      67.5,
+      57.8
+     ],
+     [
+      67.5,
+      53.6
+     ],
+     [
+      64.8,
+      51.1
+     ],
+     [
+      51.6,
+      51.1
+     ],
+     [
+      50.9,
+      48.6
+     ],
+     [
+      49.8,
+      54.4
+     ],
+     [
+      49.1,
+      48.3
+     ],
+     [
+      48.4,
+      51.1
+     ],
+     [
+      35.6,
+      51.1
+     ],
+     [
+      34.2,
+      54.4
+     ],
+     [
+      33.6,
+      48.1
+     ],
+     [
+      33.3,
+      50.8
+     ],
+     [
+      30.3,
+      51.1
+     ],
+     [
+      32.3,
+      52.5
+     ],
+     [
+      28.7,
+      58.1
+     ],
+     [
+      5.0,
+      58.1
+     ],
+     [
+      3.4,
+      55.0
+     ],
+     [
+      4.2,
+      51.1
+     ]
+    ],
+    "box": [
+     0.0,
+     48.1,
+     71.2,
+     65.8
+    ],
+    "share": 2.9,
+    "by": "grow"
+   },
+   "board ka naam badalna": {
+    "poly": [
+     [
+      7.3,
+      24.7
+     ],
+     [
+      7.2,
+      25.3
+     ],
+     [
+      7.3,
+      25.8
+     ],
+     [
+      7.3,
+      28.9
+     ],
+     [
+      7.5,
+      29.7
+     ],
+     [
+      8.0,
+      30.0
+     ],
+     [
+      8.4,
+      31.4
+     ],
+     [
+      8.3,
+      34.2
+     ],
+     [
+      8.9,
+      33.9
+     ],
+     [
+      8.8,
+      30.8
+     ],
+     [
+      9.5,
+      29.7
+     ],
+     [
+      9.8,
+      30.0
+     ],
+     [
+      10.5,
+      29.7
+     ],
+     [
+      11.2,
+      30.0
+     ],
+     [
+      14.1,
+      29.7
+     ],
+     [
+      14.7,
+      30.6
+     ],
+     [
+      14.8,
+      31.4
+     ],
+     [
+      14.7,
+      33.1
+     ],
+     [
+      14.8,
+      34.2
+     ],
+     [
+      15.3,
+      33.9
+     ],
+     [
+      15.2,
+      30.6
+     ],
+     [
+      15.9,
+      29.7
+     ],
+     [
+      15.9,
+      25.0
+     ],
+     [
+      15.8,
+      24.7
+     ]
+    ],
+    "box": [
+     7.2,
+     24.7,
+     15.9,
+     34.2
+    ],
+    "share": 0.5,
+    "by": "sam"
+   },
+   "station par board ka naam badalna": {
+    "poly": [
+     [
+      81.4,
+      30.0
+     ],
+     [
+      81.4,
+      33.9
+     ],
+     [
+      82.2,
+      35.0
+     ],
+     [
+      82.2,
+      36.1
+     ],
+     [
+      81.9,
+      36.9
+     ],
+     [
+      82.0,
+      37.5
+     ],
+     [
+      82.5,
+      37.2
+     ],
+     [
+      82.3,
+      35.0
+     ],
+     [
+      83.0,
+      34.2
+     ],
+     [
+      86.2,
+      34.2
+     ],
+     [
+      86.9,
+      35.0
+     ],
+     [
+      86.9,
+      36.9
+     ],
+     [
+      86.7,
+      37.2
+     ],
+     [
+      86.9,
+      37.5
+     ],
+     [
+      87.3,
+      37.5
+     ],
+     [
+      87.3,
+      35.8
+     ],
+     [
+      87.2,
+      35.0
+     ],
+     [
+      87.5,
+      34.4
+     ],
+     [
+      88.0,
+      34.2
+     ],
+     [
+      88.1,
+      33.6
+     ],
+     [
+      88.1,
+      30.0
+     ],
+     [
+      88.0,
+      29.7
+     ],
+     [
+      82.0,
+      29.7
+     ],
+     [
+      81.9,
+      30.0
+     ]
+    ],
+    "box": [
+     81.4,
+     29.7,
+     88.1,
+     37.5
+    ],
+    "share": 0.4,
+    "by": "sam"
+   },
+   "glucose 6-phosphate station": {
+    "poly": [
+     [
+      12.5,
+      39.2
+     ],
+     [
+      12.7,
+      40.3
+     ],
+     [
+      12.7,
+      44.2
+     ],
+     [
+      12.5,
+      44.4
+     ],
+     [
+      10.5,
+      44.4
+     ],
+     [
+      10.3,
+      42.8
+     ],
+     [
+      10.3,
+      39.2
+     ],
+     [
+      10.9,
+      38.9
+     ],
+     [
+      11.7,
+      38.9
+     ]
+    ],
+    "box": [
+     10.3,
+     38.9,
+     12.7,
+     44.4
+    ],
+    "share": 0.1,
+    "by": "sam"
+   },
+   "station": {
+    "poly": [
+     [
+      28.4,
+      39.2
+     ],
+     [
+      28.4,
+      44.4
+     ],
+     [
+      26.4,
+      44.4
+     ],
+     [
+      26.2,
+      43.6
+     ],
+     [
+      26.2,
+      39.2
+     ],
+     [
+      26.7,
+      38.9
+     ],
+     [
+      28.0,
+      38.9
+     ]
+    ],
+    "box": [
+     26.2,
+     38.9,
+     28.4,
+     44.4
+    ],
+    "share": 0.1,
+    "by": "sam"
+   },
+   "beech ke station par chadhna": {
+    "poly": [
+     [
+      48.9,
+      46.9
+     ],
+     [
+      48.9,
+      53.6
+     ],
+     [
+      48.3,
+      53.9
+     ],
+     [
+      35.9,
+      53.6
+     ],
+     [
+      35.9,
+      48.6
+     ],
+     [
+      36.1,
+      46.1
+     ],
+     [
+      36.4,
+      45.8
+     ],
+     [
+      39.7,
+      45.6
+     ],
+     [
+      48.6,
+      45.8
+     ]
+    ],
+    "box": [
+     35.9,
+     45.6,
+     48.9,
+     53.9
+    ],
+    "share": 1.0,
+    "by": "sam"
+   },
+   "acetyl CoA station": {
+    "poly": [
+     [
+      58.6,
+      38.9
+     ],
+     [
+      58.8,
+      39.2
+     ],
+     [
+      58.8,
+      42.2
+     ],
+     [
+      58.6,
+      44.4
+     ],
+     [
+      56.4,
+      44.4
+     ],
+     [
+      56.4,
+      39.2
+     ],
+     [
+      56.6,
+      38.9
+     ]
+    ],
+    "box": [
+     56.4,
+     38.9,
+     58.8,
+     44.4
+    ],
+    "share": 0.1,
+    "by": "sam"
+   },
+   "acetyl CoA station (yahin ruk)": {
+    "poly": [
+     [
+      0.0,
+      57.5
+     ],
+     [
+      17.5,
+      58.9
+     ],
+     [
+      18.6,
+      64.2
+     ],
+     [
+      24.2,
+      65.3
+     ],
+     [
+      34.7,
+      62.5
+     ],
+     [
+      40.9,
+      65.3
+     ],
+     [
+      50.9,
+      63.3
+     ],
+     [
+      62.8,
+      65.8
+     ],
+     [
+      71.2,
+      63.3
+     ],
+     [
+      71.2,
+      61.1
+     ],
+     [
+      52.0,
+      61.7
+     ],
+     [
+      52.0,
+      57.5
+     ],
+     [
+      67.5,
+      57.8
+     ],
+     [
+      67.5,
+      53.6
+     ],
+     [
+      65.2,
+      53.3
+     ],
+     [
+      64.8,
+      51.1
+     ],
+     [
+      51.6,
+      51.1
+     ],
+     [
+      50.8,
+      48.6
+     ],
+     [
+      49.8,
+      54.4
+     ],
+     [
+      49.1,
+      48.3
+     ],
+     [
+      48.4,
+      51.1
+     ],
+     [
+      35.6,
+      51.1
+     ],
+     [
+      34.2,
+      54.4
+     ],
+     [
+      33.8,
+      47.8
+     ],
+     [
+      33.1,
+      50.8
+     ],
+     [
+      30.3,
+      51.1
+     ],
+     [
+      32.5,
+      52.5
+     ],
+     [
+      28.7,
+      58.1
+     ],
+     [
+      5.0,
+      58.1
+     ],
+     [
+      3.4,
+      55.0
+     ],
+     [
+      4.2,
+      51.1
+     ]
+    ],
+    "box": [
+     0.0,
+     47.8,
+     71.2,
+     65.8
+    ],
+    "share": 2.8,
+    "by": "grow"
+   },
+   "platform": {
+    "poly": [
+     [
+      64.5,
+      47.2
+     ],
+     [
+      64.7,
+      53.6
+     ],
+     [
+      63.9,
+      53.9
+     ],
+     [
+      51.4,
+      53.6
+     ],
+     [
+      51.2,
+      52.8
+     ],
+     [
+      51.2,
+      46.1
+     ],
+     [
+      51.4,
+      45.8
+     ],
+     [
+      63.0,
+      45.8
+     ],
+     [
+      64.2,
+      46.1
+     ]
+    ],
+    "box": [
+     51.2,
+     45.8,
+     64.7,
+     53.9
+    ],
+    "share": 1.1,
+    "by": "sam"
+   },
+   "utarna": {
+    "poly": [
+     [
+      64.5,
+      46.9
+     ],
+     [
+      64.7,
+      53.6
+     ],
+     [
+      63.9,
+      53.9
+     ],
+     [
+      51.4,
+      53.6
+     ],
+     [
+      51.2,
+      53.1
+     ],
+     [
+      51.2,
+      46.1
+     ],
+     [
+      51.4,
+      45.8
+     ],
+     [
+      64.2,
+      45.8
+     ]
+    ],
+    "box": [
+     51.2,
+     45.8,
+     64.7,
+     53.9
+    ],
+    "share": 1.1,
+    "by": "sam"
+   },
+   "Fatty acid": {
+    "poly": [
+     [
+      70.8,
+      59.2
+     ],
+     [
+      70.2,
+      57.2
+     ],
+     [
+      68.1,
+      57.2
+     ],
+     [
+      67.5,
+      58.1
+     ],
+     [
+      63.0,
+      57.8
+     ],
+     [
+      61.4,
+      58.3
+     ],
+     [
+      52.3,
+      58.3
+     ],
+     [
+      51.7,
+      57.8
+     ],
+     [
+      51.7,
+      61.1
+     ],
+     [
+      70.8,
+      61.1
+     ]
+    ],
+    "box": [
+     51.7,
+     57.2,
+     70.8,
+     61.1
+    ],
+    "share": 0.7,
+    "by": "grow"
+   },
+   "beech ke station par utar kar kaarkhana jaana": {
+    "poly": [
+     [
+      66.4,
+      34.4
+     ],
+     [
+      66.4,
+      36.9
+     ],
+     [
+      66.6,
+      37.2
+     ],
+     [
+      66.9,
+      42.8
+     ],
+     [
+      67.2,
+      44.4
+     ],
+     [
+      67.2,
+      46.1
+     ],
+     [
+      67.3,
+      46.4
+     ],
+     [
+      67.5,
+      50.0
+     ],
+     [
+      67.7,
+      50.3
+     ],
+     [
+      67.7,
+      52.2
+     ],
+     [
+      67.5,
+      52.8
+     ],
+     [
+      67.8,
+      53.6
+     ],
+     [
+      70.2,
+      53.6
+     ],
+     [
+      70.3,
+      53.1
+     ],
+     [
+      70.0,
+      51.4
+     ],
+     [
+      70.0,
+      49.4
+     ],
+     [
+      69.8,
+      49.2
+     ],
+     [
+      69.8,
+      47.8
+     ],
+     [
+      69.5,
+      46.1
+     ],
+     [
+      69.5,
+      44.4
+     ],
+     [
+      69.4,
+      44.2
+     ],
+     [
+      69.1,
+      39.2
+     ],
+     [
+      68.8,
+      37.5
+     ],
+     [
+      68.8,
+      35.0
+     ],
+     [
+      68.4,
+      34.4
+     ]
+    ],
+    "box": [
+     66.4,
+     34.4,
+     70.3,
+     53.6
+    ],
+    "share": 0.5,
+    "by": "sam"
+   },
+   "utar kar kaarkhana jaana": {
+    "poly": [
+     [
+      66.4,
+      34.4
+     ],
+     [
+      66.4,
+      36.9
+     ],
+     [
+      66.7,
+      38.1
+     ],
+     [
+      66.9,
+      42.8
+     ],
+     [
+      67.0,
+      43.1
+     ],
+     [
+      67.2,
+      46.1
+     ],
+     [
+      67.5,
+      47.8
+     ],
+     [
+      67.7,
+      53.3
+     ],
+     [
+      67.8,
+      53.6
+     ],
+     [
+      69.2,
+      53.6
+     ],
+     [
+      69.4,
+      53.3
+     ],
+     [
+      69.5,
+      53.6
+     ],
+     [
+      70.2,
+      53.6
+     ],
+     [
+      70.3,
+      53.3
+     ],
+     [
+      70.0,
+      51.4
+     ],
+     [
+      69.8,
+      47.8
+     ],
+     [
+      69.5,
+      46.4
+     ],
+     [
+      69.5,
+      44.4
+     ],
+     [
+      69.4,
+      44.2
+     ],
+     [
+      69.1,
+      39.2
+     ],
+     [
+      68.8,
+      37.5
+     ],
+     [
+      68.8,
+      35.0
+     ],
+     [
+      68.4,
+      34.4
+     ]
+    ],
+    "box": [
+     66.4,
+     34.4,
+     70.3,
+     53.6
+    ],
+    "share": 0.5,
+    "by": "sam"
+   },
+   "kaarkhana": {
+    "poly": [
+     [
+      77.0,
+      3.9
+     ],
+     [
+      76.1,
+      3.3
+     ],
+     [
+      75.3,
+      4.2
+     ],
+     [
+      75.3,
+      10.3
+     ],
+     [
+      74.5,
+      11.1
+     ],
+     [
+      71.7,
+      8.6
+     ],
+     [
+      64.1,
+      15.8
+     ],
+     [
+      63.9,
+      28.3
+     ],
+     [
+      64.5,
+      32.8
+     ],
+     [
+      65.9,
+      33.1
+     ],
+     [
+      66.4,
+      32.2
+     ],
+     [
+      66.2,
+      29.2
+     ],
+     [
+      67.3,
+      28.1
+     ],
+     [
+      68.8,
+      29.2
+     ],
+     [
+      68.8,
+      33.9
+     ],
+     [
+      69.8,
+      32.8
+     ],
+     [
+      71.1,
+      33.3
+     ],
+     [
+      72.0,
+      32.5
+     ],
+     [
+      73.3,
+      33.6
+     ],
+     [
+      75.6,
+      33.3
+     ],
+     [
+      76.4,
+      32.5
+     ],
+     [
+      78.1,
+      33.3
+     ],
+     [
+      79.5,
+      32.5
+     ],
+     [
+      80.0,
+      21.1
+     ],
+     [
+      78.8,
+      15.0
+     ],
+     [
+      77.0,
+      13.1
+     ]
+    ],
+    "box": [
+     63.9,
+     3.3,
+     80.0,
+     33.9
+    ],
+    "share": 3.3,
+    "by": "sam"
+   },
+   "Krebs' cycle": {
+    "poly": [
+     [
+      89.1,
+      38.3
+     ],
+     [
+      89.1,
+      41.9
+     ],
+     [
+      90.0,
+      42.2
+     ],
+     [
+      93.3,
+      45.6
+     ],
+     [
+      94.7,
+      48.1
+     ],
+     [
+      95.9,
+      52.2
+     ],
+     [
+      95.9,
+      56.9
+     ],
+     [
+      94.5,
+      61.4
+     ],
+     [
+      93.3,
+      63.6
+     ],
+     [
+      90.5,
+      66.1
+     ],
+     [
+      89.7,
+      67.5
+     ],
+     [
+      90.8,
+      68.3
+     ],
+     [
+      90.9,
+      70.3
+     ],
+     [
+      91.7,
+      70.3
+     ],
+     [
+      94.4,
+      68.3
+     ],
+     [
+      96.4,
+      65.6
+     ],
+     [
+      98.0,
+      62.2
+     ],
+     [
+      99.1,
+      58.1
+     ],
+     [
+      99.1,
+      51.9
+     ],
+     [
+      97.5,
+      46.7
+     ],
+     [
+      95.0,
+      42.5
+     ],
+     [
+      91.9,
+      39.4
+     ]
+    ],
+    "box": [
+     89.1,
+     38.3,
+     99.1,
+     70.3
+    ],
+    "share": 2.4,
+    "by": "sam"
+   },
+   "Krebs' cycle (gol chakkar)": {
+    "poly": [
+     [
+      95.6,
+      52.2
+     ],
+     [
+      94.8,
+      48.9
+     ],
+     [
+      93.1,
+      45.6
+     ],
+     [
+      90.0,
+      42.5
+     ],
+     [
+      89.1,
+      42.2
+     ],
+     [
+      87.7,
+      43.1
+     ],
+     [
+      80.5,
+      42.5
+     ],
+     [
+      78.4,
+      43.9
+     ],
+     [
+      76.9,
+      46.1
+     ],
+     [
+      75.6,
+      49.7
+     ],
+     [
+      75.3,
+      53.6
+     ],
+     [
+      76.4,
+      59.7
+     ],
+     [
+      77.8,
+      62.8
+     ],
+     [
+      79.5,
+      64.7
+     ],
+     [
+      81.9,
+      66.4
+     ],
+     [
+      81.9,
+      62.2
+     ],
+     [
+      82.5,
+      61.4
+     ],
+     [
+      89.2,
+      61.1
+     ],
+     [
+      89.8,
+      61.9
+     ],
+     [
+      89.5,
+      66.7
+     ],
+     [
+      92.8,
+      64.4
+     ],
+     [
+      94.2,
+      62.2
+     ],
+     [
+      95.6,
+      57.2
+     ]
+    ],
+    "box": [
+     75.3,
+     42.2,
+     95.6,
+     66.7
+    ],
+    "share": 3.7,
+    "by": "grow"
+   },
+   "aakhri station par utarna": {
+    "poly": [
+     [
+      90.8,
+      69.4
+     ],
+     [
+      91.1,
+      72.8
+     ],
+     [
+      90.9,
+      75.0
+     ],
+     [
+      90.8,
+      75.3
+     ],
+     [
+      88.0,
+      76.1
+     ],
+     [
+      84.1,
+      76.1
+     ],
+     [
+      80.9,
+      75.0
+     ],
+     [
+      80.8,
+      74.2
+     ],
+     [
+      80.6,
+      68.1
+     ],
+     [
+      80.9,
+      67.8
+     ],
+     [
+      87.8,
+      67.8
+     ],
+     [
+      90.5,
+      68.1
+     ]
+    ],
+    "box": [
+     80.6,
+     67.8,
+     91.1,
+     76.1
+    ],
+    "share": 0.8,
+    "by": "sam"
+   },
+   "battery bharna": {
+    "poly": [
+     [
+      98.1,
+      68.6
+     ],
+     [
+      98.3,
+      70.0
+     ],
+     [
+      98.3,
+      78.1
+     ],
+     [
+      98.1,
+      78.9
+     ],
+     [
+      97.8,
+      79.2
+     ],
+     [
+      94.7,
+      78.9
+     ],
+     [
+      94.4,
+      77.8
+     ],
+     [
+      94.4,
+      68.9
+     ],
+     [
+      94.7,
+      68.6
+     ],
+     [
+      97.8,
+      68.3
+     ]
+    ],
+    "box": [
+     94.4,
+     68.3,
+     98.3,
+     79.2
+    ],
+    "share": 0.4,
+    "by": "sam"
+   }
+  },
+  "areas_v": 5
+ },
+ "source": {
+  "faces": "aankh",
+  "clear": "aankh",
+  "at": "ai-place",
+  "flow": "ai-place",
+  "parts": "ai-place",
+  "type": "ai-place",
+  "areas": "aankh"
+ },
+ "used_in": [],
+ "verdicts": [],
+ "file": "pictures/rail.jpg"
+}

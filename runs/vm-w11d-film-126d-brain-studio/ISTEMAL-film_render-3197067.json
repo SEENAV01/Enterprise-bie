@@ -1,0 +1,21 @@
+{
+ "schema": "bie.istemal-run/1",
+ "how": "sys.monitoring",
+ "python": "3.12.3",
+ "ran": {
+  "tools/film_look.py": [
+   "<module>"
+  ],
+  "tools/film_render.py": [
+   "_step_js",
+   "encoder",
+   "main",
+   "render_part"
+  ],
+  "tools/istemal.py": [
+   "Trace.stop",
+   "Trace.write"
+  ]
+ },
+ "entry": "film_render.py"
+}
