@@ -1,0 +1,696 @@
+{
+ "schema": "bie.picture-card/1",
+ "id": "33933237faef833cc8d5b92d2cc1bbf8b3e83d2d",
+ "picture": "membrane",
+ "world": "Cell membrane paas se",
+ "size": [
+  1672,
+  941
+ ],
+ "prompt": "16:9 photoreal structural-biology cutaway of a short stretch of a plant cell's plasma membrane, seen from a three-quarter oblique angle slightly above, so the top surface, the cut edge and the inside of the lipid bilayer are all visible, like a scientific illustration in a university biology textbook. The membrane runs from the left side to the right side across the middle (y 42 to 58): a soft pink lipid bilayer with visible round lipid heads on both faces and two rows of tails inside. In it at the centre (x 43 to 57, y 34 to 64) one glucose transporter in its true structural shape: a sandy-brown bundle of twelve membrane-spanning helices forming a barrel, a narrow channel open through its middle from the top face to the bottom face, its two mouths clearly visible. Above the membrane (y 4 to 38) the space outside the cell: clear water with a faint cool blue tint. Below the membrane (y 62 to 100) the cytoplasm: a pale watery space with a faint warm tint. Both spaces open and clear: no sugar molecules, ions or water molecules painted, because BIE draws them itself. Where BIE puts names and molecules later, in percent of the picture (keep them clear): cell ke bahar in the open space at the upper left (x 22 y 18); Glucose above the transporter's top mouth (x 50 y 24); Cell membrane on the bilayer at the left (x 22 y 50); glucose transporter on its channel (x 50 y 49); cytoplasm in the open space at the lower left (x 22 y 74); Glucose-6-phosphate in the cytoplasm below and right of the transporter's lower mouth (x 60 y 72). The transporter at least 10 % from the sides; the bottom sixth (y 84 to 100) plain cytoplasm. Soft natural light, no glow. No text, no letters, no numbers, no labels, no arrows, no logos anywhere.",
+ "naksha": {
+  "people": [],
+  "clear": {
+   "big": [
+    {
+     "at": [
+      73.4,
+      11.1
+     ],
+     "box": [
+      56.2,
+      5.6,
+      90.6,
+      16.7
+     ],
+     "busy": 0.111
+    },
+    {
+     "at": [
+      79.7,
+      75.0
+     ],
+     "box": [
+      62.5,
+      69.4,
+      96.9,
+      80.6
+     ],
+     "busy": 0.111
+    },
+    {
+     "at": [
+      20.3,
+      75.0
+     ],
+     "box": [
+      3.1,
+      69.4,
+      37.5,
+      80.6
+     ],
+     "busy": 0.133
+    },
+    {
+     "at": [
+      37.5,
+      11.1
+     ],
+     "box": [
+      20.3,
+      5.6,
+      54.7,
+      16.7
+     ],
+     "busy": 0.133
+    }
+   ],
+   "label": [
+    {
+     "at": [
+      64.1,
+      9.7
+     ],
+     "box": [
+      56.2,
+      5.6,
+      71.9,
+      13.9
+     ],
+     "busy": 0.094
+    },
+    {
+     "at": [
+      12.5,
+      76.4
+     ],
+     "box": [
+      4.7,
+      72.2,
+      20.3,
+      80.6
+     ],
+     "busy": 0.094
+    },
+    {
+     "at": [
+      87.5,
+      9.7
+     ],
+     "box": [
+      79.7,
+      5.6,
+      95.3,
+      13.9
+     ],
+     "busy": 0.101
+    },
+    {
+     "at": [
+      87.5,
+      76.4
+     ],
+     "box": [
+      79.7,
+      72.2,
+      95.3,
+      80.6
+     ],
+     "busy": 0.102
+    }
+   ],
+   "mark": [
+    {
+     "at": [
+      91.4,
+      76.4
+     ],
+     "box": [
+      87.5,
+      72.2,
+      95.3,
+      80.6
+     ],
+     "busy": 0.085
+    },
+    {
+     "at": [
+      68.0,
+      9.7
+     ],
+     "box": [
+      64.1,
+      5.6,
+      71.9,
+      13.9
+     ],
+     "busy": 0.088
+    },
+    {
+     "at": [
+      85.2,
+      9.7
+     ],
+     "box": [
+      81.2,
+      5.6,
+      89.1,
+      13.9
+     ],
+     "busy": 0.09
+    },
+    {
+     "at": [
+      14.8,
+      76.4
+     ],
+     "box": [
+      10.9,
+      72.2,
+      18.8,
+      80.6
+     ],
+     "busy": 0.091
+    }
+   ]
+  },
+  "at": {
+   "cell ke bahar": [
+    22,
+    15
+   ],
+   "Cell membrane": [
+    20,
+    46
+   ],
+   "cytoplasm": [
+    22,
+    76
+   ],
+   "Glucose": [
+    50,
+    14
+   ],
+   "glucose transporter": [
+    50,
+    46
+   ],
+   "Glucose-6-phosphate": [
+    62,
+    74
+   ]
+  },
+  "flow": {
+   "what": "glucose",
+   "points": [
+    [
+     44,
+     8
+    ],
+    [
+     50,
+     18
+    ],
+    [
+     50,
+     30
+    ],
+    [
+     50,
+     46
+    ],
+    [
+     50,
+     62
+    ],
+    [
+     50,
+     72
+    ],
+    [
+     56,
+     78
+    ]
+   ]
+  },
+  "type": "cutaway",
+  "areas": {
+   "cell ke bahar": {
+    "poly": [
+     [
+      99.8,
+      0.0
+     ],
+     [
+      99.8,
+      27.8
+     ],
+     [
+      80.6,
+      31.1
+     ],
+     [
+      0.0,
+      28.9
+     ],
+     [
+      0.0,
+      0.0
+     ]
+    ],
+    "box": [
+     0.0,
+     0.0,
+     99.8,
+     31.1
+    ],
+    "share": 28.4,
+    "by": "grow"
+   },
+   "Cell membrane": {
+    "poly": [
+     [
+      36.9,
+      36.7
+     ],
+     [
+      35.8,
+      37.8
+     ],
+     [
+      34.7,
+      36.9
+     ],
+     [
+      34.1,
+      38.6
+     ],
+     [
+      31.1,
+      38.3
+     ],
+     [
+      30.2,
+      36.9
+     ],
+     [
+      28.9,
+      38.9
+     ],
+     [
+      19.7,
+      38.3
+     ],
+     [
+      14.8,
+      40.0
+     ],
+     [
+      13.9,
+      38.6
+     ],
+     [
+      12.0,
+      39.4
+     ],
+     [
+      11.1,
+      38.1
+     ],
+     [
+      9.4,
+      40.3
+     ],
+     [
+      8.3,
+      39.7
+     ],
+     [
+      8.0,
+      38.1
+     ],
+     [
+      6.1,
+      39.2
+     ],
+     [
+      0.8,
+      38.1
+     ],
+     [
+      0.0,
+      39.4
+     ],
+     [
+      0.0,
+      63.9
+     ],
+     [
+      12.7,
+      63.9
+     ],
+     [
+      17.0,
+      62.2
+     ],
+     [
+      21.1,
+      63.3
+     ],
+     [
+      30.8,
+      62.2
+     ],
+     [
+      36.2,
+      63.9
+     ],
+     [
+      37.3,
+      61.7
+     ],
+     [
+      36.1,
+      57.5
+     ],
+     [
+      36.1,
+      46.7
+     ],
+     [
+      36.7,
+      44.2
+     ],
+     [
+      35.5,
+      43.9
+     ],
+     [
+      35.2,
+      40.3
+     ],
+     [
+      36.7,
+      39.4
+     ]
+    ],
+    "box": [
+     0.0,
+     36.7,
+     37.3,
+     63.9
+    ],
+    "share": 8.4,
+    "by": "grow"
+   },
+   "cytoplasm": {
+    "poly": [
+     [
+      99.8,
+      63.9
+     ],
+     [
+      64.8,
+      63.1
+     ],
+     [
+      54.5,
+      75.3
+     ],
+     [
+      51.7,
+      71.1
+     ],
+     [
+      43.4,
+      75.3
+     ],
+     [
+      33.9,
+      63.6
+     ],
+     [
+      0.0,
+      64.4
+     ],
+     [
+      0.0,
+      99.7
+     ],
+     [
+      99.8,
+      99.7
+     ]
+    ],
+    "box": [
+     0.0,
+     63.1,
+     99.8,
+     99.7
+    ],
+    "share": 34.1,
+    "by": "grow"
+   },
+   "Glucose": {
+    "poly": [
+     [
+      99.8,
+      0.0
+     ],
+     [
+      99.8,
+      27.8
+     ],
+     [
+      80.6,
+      31.1
+     ],
+     [
+      0.0,
+      28.9
+     ],
+     [
+      0.0,
+      0.0
+     ]
+    ],
+    "box": [
+     0.0,
+     0.0,
+     99.8,
+     31.1
+    ],
+    "share": 28.4,
+    "by": "grow"
+   },
+   "glucose transporter": {
+    "poly": [
+     [
+      50.0,
+      26.9
+     ],
+     [
+      48.6,
+      27.8
+     ],
+     [
+      47.3,
+      29.7
+     ],
+     [
+      47.3,
+      30.8
+     ],
+     [
+      47.8,
+      31.9
+     ],
+     [
+      49.2,
+      33.1
+     ],
+     [
+      49.8,
+      34.7
+     ],
+     [
+      49.1,
+      42.8
+     ],
+     [
+      47.8,
+      44.2
+     ],
+     [
+      48.6,
+      46.4
+     ],
+     [
+      48.6,
+      49.7
+     ],
+     [
+      49.2,
+      51.9
+     ],
+     [
+      48.9,
+      57.5
+     ],
+     [
+      49.2,
+      66.1
+     ],
+     [
+      48.6,
+      68.6
+     ],
+     [
+      50.9,
+      69.4
+     ],
+     [
+      52.2,
+      69.2
+     ],
+     [
+      53.0,
+      68.1
+     ],
+     [
+      53.0,
+      66.7
+     ],
+     [
+      52.0,
+      64.4
+     ],
+     [
+      52.0,
+      61.7
+     ],
+     [
+      52.7,
+      60.8
+     ],
+     [
+      51.4,
+      58.3
+     ],
+     [
+      51.7,
+      55.0
+     ],
+     [
+      51.2,
+      54.4
+     ],
+     [
+      51.4,
+      49.4
+     ],
+     [
+      52.0,
+      46.9
+     ],
+     [
+      51.6,
+      46.4
+     ],
+     [
+      51.9,
+      45.0
+     ],
+     [
+      51.4,
+      41.9
+     ],
+     [
+      52.5,
+      38.9
+     ],
+     [
+      51.7,
+      34.4
+     ],
+     [
+      53.3,
+      28.9
+     ],
+     [
+      51.6,
+      26.9
+     ]
+    ],
+    "box": [
+     47.3,
+     26.9,
+     53.3,
+     69.4
+    ],
+    "share": 1.4,
+    "by": "sam"
+   },
+   "Glucose-6-phosphate": {
+    "poly": [
+     [
+      99.8,
+      63.9
+     ],
+     [
+      64.8,
+      63.1
+     ],
+     [
+      54.7,
+      75.3
+     ],
+     [
+      51.7,
+      71.1
+     ],
+     [
+      43.4,
+      75.3
+     ],
+     [
+      33.9,
+      63.6
+     ],
+     [
+      0.0,
+      64.4
+     ],
+     [
+      0.0,
+      99.7
+     ],
+     [
+      99.8,
+      99.7
+     ]
+    ],
+    "box": [
+     0.0,
+     63.1,
+     99.8,
+     99.7
+    ],
+    "share": 34.1,
+    "by": "grow"
+   }
+  },
+  "areas_v": 5
+ },
+ "source": {
+  "faces": "aankh",
+  "clear": "aankh",
+  "at": "ai-place",
+  "flow": "ai-place",
+  "type": "ai-place",
+  "areas": "aankh"
+ },
+ "used_in": [],
+ "verdicts": [],
+ "file": "pictures/membrane.jpg"
+}

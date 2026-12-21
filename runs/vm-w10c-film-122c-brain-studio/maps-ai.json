@@ -1,0 +1,1102 @@
+{
+ "schema": "bie.world-map/1",
+ "worlds": {
+  "Glycolysis figure": {
+   "picture": "glycolysis",
+   "type": "cutaway",
+   "at": {
+    "Glucose": [
+     31.5,
+     8
+    ],
+    "Glucose (6C)": [
+     31.5,
+     8
+    ],
+    "6C": [
+     38.5,
+     8
+    ],
+    "Carbon": [
+     45,
+     8
+    ],
+    "Glucose-6-phosphate": [
+     31.5,
+     18.3
+    ],
+    "Fructose-6-phosphate": [
+     31.5,
+     28.5
+    ],
+    "Fructose-6-phosphate (6C)": [
+     31.5,
+     28.5
+    ],
+    "PGAL": [
+     25.5,
+     47.2
+    ],
+    "Triose phosphate (PGAL)": [
+     25.5,
+     47.2
+    ],
+    "Triose phosphate (glyceraldehyde-3-phosphate) (3C)": [
+     25.5,
+     47.2
+    ],
+    "DHAP": [
+     45.5,
+     47.2
+    ],
+    "Triose phosphate (DHAP)": [
+     45.5,
+     47.2
+    ],
+    "Triose phosphate (dihydroxy acetone phosphate) (3C)": [
+     45.5,
+     47.2
+    ],
+    "2 × Triose bisphosphate (BPGA)": [
+     25.5,
+     59
+    ],
+    "2 × Triose phosphate (PGA)": [
+     26.5,
+     67
+    ],
+    "2 × 2-phosphoglycerate": [
+     25.5,
+     75.3
+    ],
+    "2 × phosphoenolpyruvate": [
+     25.5,
+     83.3
+    ],
+    "2 × Pyruvic acid (3C)": [
+     25.8,
+     91
+    ],
+    "ATP": [
+     19,
+     10
+    ],
+    "ADP": [
+     18,
+     19
+    ],
+    "ADP bahar": [
+     18,
+     19
+    ],
+    "pehla mod": [
+     30,
+     14
+    ],
+    "bagal ke teer": [
+     24,
+     10
+    ],
+    "doosra mod": [
+     29.5,
+     34.5
+    ],
+    "hisaab ka kona": [
+     82,
+     14
+    ],
+    "Hisaab-patti": [
+     82,
+     14
+    ],
+    "bana: 0": [
+     82,
+     24
+    ],
+    "line ka naksha": [
+     31.5,
+     33
+    ],
+    "Glycolysis figure": [
+     38,
+     56
+    ]
+   },
+   "people": [],
+   "painted": [],
+   "clear": [
+    [
+     70,
+     30
+    ],
+    [
+     70,
+     62
+    ],
+    [
+     55,
+     20
+    ]
+   ],
+   "parts": []
+  },
+  "Molecule paas se": {
+   "picture": "molecule",
+   "type": "cutaway",
+   "at": {
+    "upar: cytoplasm ka dravya (Pᵢ, paani)": [
+     60,
+     12
+    ],
+    "Cell membrane": [
+     7,
+     3.5
+    ],
+    "Phosphofructokinase": [
+     22,
+     28
+    ],
+    "Triose phosphate isomerase": [
+     80,
+     54
+    ],
+    "ATP": [
+     13,
+     58
+    ],
+    "DI": [
+     13,
+     66
+    ],
+    "ADP": [
+     13,
+     74
+    ],
+    "Glucose": [
+     50,
+     36
+    ],
+    "Fructose-6-phosphate": [
+     50,
+     36
+    ],
+    "Fructose 1, 6-bisphosphate": [
+     50,
+     36
+    ],
+    "fructose 1, 6-bisphosphate (6C)": [
+     50,
+     36
+    ],
+    "molecule": [
+     50,
+     36
+    ],
+    "Carbon": [
+     50,
+     36
+    ],
+    "chhathe carbon": [
+     42,
+     36
+    ],
+    "carbon 1 ka phosphate": [
+     58,
+     36
+    ],
+    "dono alag siron ka phosphate": [
+     [
+      42,
+      36
+     ],
+     [
+      58,
+      36
+     ]
+    ],
+    "neeche: bana molecule": [
+     50,
+     68
+    ],
+    "Glucose-6-phosphate": [
+     50,
+     68
+    ],
+    "dono molecule": [
+     50,
+     62
+    ],
+    "phir dono molecule": [
+     50,
+     62
+    ],
+    "Triose phosphate": [
+     50,
+     62
+    ],
+    "teen carbon": [
+     40,
+     59
+    ],
+    "PGAL": [
+     40,
+     64
+    ],
+    "3-phosphoglyceraldehyde": [
+     40,
+     64
+    ],
+    "glyceraldehyde-3-phosphate": [
+     40,
+     64
+    ],
+    "G3P": [
+     40,
+     64
+    ],
+    "PGAL ka teesre carbon ka phosphate": [
+     35,
+     66
+    ],
+    "DHAP": [
+     60,
+     64
+    ],
+    "dihydroxyacetone phosphate": [
+     60,
+     64
+    ]
+   },
+   "people": [],
+   "painted": [],
+   "clear": [
+    [
+     52,
+     20
+    ],
+    [
+     82,
+     78
+    ],
+    [
+     28,
+     76
+    ]
+   ],
+   "parts": [
+    {
+     "id": "tpi",
+     "name": "Triose phosphate isomerase",
+     "seen": "front",
+     "looks": "light pinkish-brown protein of two barrel-shaped halves side by side, its open pocket on the left",
+     "box": [
+      67.5,
+      39.5,
+      92,
+      69
+     ],
+     "inside": [
+      [
+       74,
+       55
+      ],
+      [
+       80,
+       48
+      ],
+      [
+       87,
+       57
+      ],
+      [
+       80,
+       64
+      ]
+     ],
+     "outside": [
+      [
+       64,
+       54
+      ],
+      [
+       80,
+       36
+      ],
+      [
+       80,
+       72
+      ],
+      [
+       94,
+       54
+      ]
+     ]
+    },
+    {
+     "id": "pfk",
+     "name": "Phosphofructokinase",
+     "seen": "front",
+     "looks": "large copper-coloured protein of four similar parts packed together",
+     "box": [
+      8.5,
+      8.5,
+      36,
+      51
+     ],
+     "inside": [
+      [
+       15,
+       20
+      ],
+      [
+       29,
+       20
+      ],
+      [
+       15,
+       40
+      ],
+      [
+       29,
+       40
+      ]
+     ],
+     "outside": [
+      [
+       22,
+       54
+      ],
+      [
+       40,
+       30
+      ],
+      [
+       5,
+       30
+      ],
+      [
+       24,
+       5
+      ]
+     ]
+    }
+   ],
+   "flow": {
+    "what": "H2O",
+    "points": [
+     [
+      40,
+      8
+     ],
+     [
+      52,
+      15
+     ],
+     [
+      64,
+      8
+     ],
+     [
+      76,
+      16
+     ],
+     [
+      92,
+      10
+     ]
+    ]
+   }
+  },
+  "Cell membrane paas se": {
+   "picture": "membrane",
+   "type": "cutaway",
+   "at": {
+    "cell ke bahar": [
+     22,
+     15
+    ],
+    "Cell membrane": [
+     20,
+     46
+    ],
+    "cytoplasm": [
+     22,
+     76
+    ],
+    "Glucose": [
+     50,
+     14
+    ],
+    "glucose transporter": [
+     50,
+     46
+    ],
+    "Glucose-6-phosphate": [
+     62,
+     74
+    ]
+   },
+   "people": [],
+   "painted": [],
+   "clear": [
+    [
+     78,
+     14
+    ],
+    [
+     80,
+     76
+    ]
+   ],
+   "parts": [],
+   "flow": {
+    "what": "glucose",
+    "points": [
+     [
+      44,
+      8
+     ],
+     [
+      50,
+      18
+     ],
+     [
+      50,
+      30
+     ],
+     [
+      50,
+      46
+     ],
+     [
+      50,
+      62
+     ],
+     [
+      50,
+      72
+     ],
+     [
+      56,
+      78
+     ]
+    ]
+   }
+  },
+  "Kaarkhaana": {
+   "picture": "kaarkhaana",
+   "type": "cutaway",
+   "at": {
+    "do darwaze": [
+     14.5,
+     37
+    ],
+    "chalti patti": [
+     30,
+     54
+    ],
+    "ek patti": [
+     12,
+     52
+    ],
+    "Mazdoor": [
+     41,
+     42
+    ],
+    "das mazdoor": [
+     34,
+     43
+    ],
+    "mazdoor 1 aur mazdoor 3": [
+     [
+      20.5,
+      43
+     ],
+     [
+      33.5,
+      43
+     ]
+    ],
+    "Aldolase": [
+     41,
+     34
+    ],
+    "mazdoor 6": [
+     63.5,
+     53.5
+    ],
+    "maal": [
+     22.5,
+     51
+    ],
+    "kunda": [
+     32.5,
+     51.5
+    ],
+    "PGAL": [
+     50.5,
+     51
+    ],
+    "DHAP": [
+     45,
+     57.5
+    ],
+    "kinare": [
+     38,
+     56.5
+    ],
+    "patti ka kinara": [
+     38,
+     56.5
+    ],
+    "do patti": [
+     56.5,
+     49
+    ],
+    "do patti (mazdoor 6-10 dono par)": [
+     [
+      76,
+      40.5
+     ],
+     [
+      76,
+      59.5
+     ]
+    ],
+    "aage teen raaste": [
+     93,
+     47
+    ],
+    "Hisaab-patti": [
+     16,
+     70
+    ],
+    "ATP ki tokri": [
+     31.5,
+     79
+    ],
+    "ATP ka sikka": [
+     31.5,
+     74.5
+    ],
+    "khaali trolley": [
+     62,
+     79
+    ],
+    "bhari trolley": [
+     78.5,
+     80
+    ],
+    "trolley ka maal": [
+     78.5,
+     76.5
+    ],
+    "Galat soch": [
+     30,
+     22
+    ],
+    "'ghaata' wali soch": [
+     30,
+     22
+    ],
+    "kam": [
+     22,
+     64
+    ],
+    "kam wali taraf": [
+     22,
+     64
+    ],
+    "zyada": [
+     86,
+     72
+    ],
+    "zyada wali taraf": [
+     86,
+     72
+    ]
+   },
+   "people": [
+    {
+     "face": [
+      20.6,
+      39.3
+     ],
+     "mouth": [
+      20.6,
+      40.9
+     ],
+     "voice": "woman"
+    },
+    {
+     "face": [
+      27.1,
+      38.8
+     ],
+     "mouth": [
+      27.1,
+      40.4
+     ],
+     "voice": "man"
+    },
+    {
+     "face": [
+      33.5,
+      39.3
+     ],
+     "mouth": [
+      33.5,
+      40.9
+     ],
+     "voice": "woman"
+    },
+    {
+     "face": [
+      41,
+      38.8
+     ],
+     "mouth": [
+      41,
+      40.4
+     ],
+     "voice": "man"
+    },
+    {
+     "face": [
+      47.6,
+      38.8
+     ],
+     "mouth": [
+      47.6,
+      40.4
+     ],
+     "voice": "man"
+    },
+    {
+     "face": [
+      63,
+      31
+     ],
+     "mouth": [
+      63,
+      32.4
+     ],
+     "voice": "man"
+    },
+    {
+     "face": [
+      63.3,
+      50.4
+     ],
+     "mouth": [
+      63.3,
+      51.8
+     ],
+     "voice": "man"
+    }
+   ],
+   "painted": [],
+   "clear": [
+    [
+     75,
+     18
+    ],
+    [
+     44,
+     70
+    ],
+    [
+     88,
+     84
+    ]
+   ],
+   "parts": [
+    {
+     "id": "maal",
+     "name": "Maal",
+     "seen": "front",
+     "looks": "long green block of six cube segments lying on the belt",
+     "box": [
+      16.8,
+      48.3,
+      27.8,
+      53.4
+     ],
+     "inside": [
+      [
+       18.5,
+       51
+      ],
+      [
+       22.5,
+       51
+      ],
+      [
+       26.5,
+       51
+      ]
+     ],
+     "outside": [
+      [
+       15.5,
+       51
+      ],
+      [
+       29.5,
+       51
+      ],
+      [
+       22.5,
+       55
+      ]
+     ]
+    },
+    {
+     "id": "mazdoor4",
+     "name": "Mazdoor",
+     "seen": "front",
+     "looks": "worker 4 in blue overalls and a yellow cap, holding a silver cleaver over the belt",
+     "box": [
+      37,
+      33,
+      45.8,
+      47.5
+     ],
+     "inside": [
+      [
+       41,
+       36
+      ],
+      [
+       41,
+       39
+      ],
+      [
+       41,
+       44
+      ],
+      [
+       38.5,
+       41
+      ]
+     ],
+     "outside": [
+      [
+       41,
+       31
+      ],
+      [
+       36.4,
+       35
+      ],
+      [
+       46.5,
+       35
+      ],
+      [
+       41,
+       50
+      ]
+     ]
+    },
+    {
+     "id": "dhap-aadha",
+     "name": "DHAP",
+     "seen": "front",
+     "looks": "three-segment green half with one orange hook, set aside on the belt's front edge",
+     "box": [
+      43,
+      55.5,
+      50.2,
+      60
+     ],
+     "inside": [
+      [
+       44.5,
+       57.6
+      ],
+      [
+       47,
+       57.6
+      ],
+      [
+       49.2,
+       57.8
+      ]
+     ],
+     "outside": [
+      [
+       41.8,
+       57.5
+      ],
+      [
+       51.5,
+       57.5
+      ],
+      [
+       46,
+       61.5
+      ]
+     ]
+    },
+    {
+     "id": "pgal-aadha",
+     "name": "PGAL",
+     "seen": "front",
+     "looks": "three-segment green half with one orange hook, on the belt past the cutter",
+     "box": [
+      48.8,
+      48.3,
+      55.2,
+      53.4
+     ],
+     "inside": [
+      [
+       50,
+       51
+      ],
+      [
+       52,
+       51
+      ],
+      [
+       54.2,
+       51.3
+      ]
+     ],
+     "outside": [
+      [
+       47.6,
+       51
+      ],
+      [
+       56.5,
+       52.5
+      ],
+      [
+       51,
+       54.8
+      ]
+     ]
+    }
+   ],
+   "flow": {
+    "what": "dot",
+    "points": [
+     [
+      8,
+      51
+     ],
+     [
+      20,
+      51
+     ],
+     [
+      35,
+      51
+     ],
+     [
+      52,
+      51
+     ],
+     [
+      57,
+      45
+     ],
+     [
+      61,
+      40
+     ],
+     [
+      76,
+      40
+     ],
+     [
+      90,
+      40
+     ]
+    ]
+   }
+  },
+  "Bhaari baksa": {
+   "picture": "baksa",
+   "type": "cutaway",
+   "at": {
+    "Bhaari baksa": [
+     50,
+     62
+    ],
+    "baksa": [
+     50,
+     62
+    ],
+    "beech se kaatna": [
+     50,
+     50
+    ],
+    "Aari": [
+     60,
+     28
+    ],
+    "Kunda": [
+     7,
+     60
+    ],
+    "dono kunde": [
+     [
+      7,
+      60
+     ],
+     [
+      94,
+      60
+     ]
+    ],
+    "kunde wale do aadhe": [
+     [
+      30,
+      62
+     ],
+     [
+      70,
+      62
+     ]
+    ]
+   },
+   "people": [],
+   "painted": [],
+   "clear": [
+    [
+     22,
+     18
+    ],
+    [
+     88,
+     25
+    ]
+   ],
+   "parts": [
+    {
+     "id": "kunda-baayein",
+     "name": "Kunda",
+     "seen": "side",
+     "looks": "orange metal grab hook bolted on the crate's left end",
+     "box": [
+      2.5,
+      50,
+      12,
+      69
+     ],
+     "inside": [
+      [
+       5,
+       64
+      ],
+      [
+       9.5,
+       55
+      ],
+      [
+       10.5,
+       62
+      ]
+     ],
+     "outside": [
+      [
+       2,
+       45
+      ],
+      [
+       14,
+       60
+      ],
+      [
+       6,
+       72
+      ]
+     ]
+    },
+    {
+     "id": "kunda-daayein",
+     "name": "Kunda",
+     "seen": "side",
+     "looks": "orange metal grab hook bolted on the crate's right end",
+     "box": [
+      88,
+      50,
+      97.5,
+      69
+     ],
+     "inside": [
+      [
+       95,
+       64
+      ],
+      [
+       90.5,
+       55
+      ],
+      [
+       89.5,
+       62
+      ]
+     ],
+     "outside": [
+      [
+       98,
+       45
+      ],
+      [
+       86,
+       60
+      ],
+      [
+       94,
+       72
+      ]
+     ]
+    },
+    {
+     "id": "aari",
+     "name": "Aari",
+     "seen": "side",
+     "looks": "silver handsaw with a wooden handle, its blade touching the crate's middle",
+     "box": [
+      49,
+      8,
+      76,
+      42
+     ],
+     "inside": [
+      [
+       56,
+       32
+      ],
+      [
+       65,
+       22
+      ],
+      [
+       71,
+       15
+      ]
+     ],
+     "outside": [
+      [
+       48,
+       30
+      ],
+      [
+       75,
+       30
+      ],
+      [
+       60,
+       45
+      ]
+     ]
+    }
+   ]
+  }
+ }
+}

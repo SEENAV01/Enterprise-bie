@@ -1,0 +1,785 @@
+{
+ "schema": "bie.picture-card/1",
+ "id": "6f61406fe92551f20667702dbe34aa04f27265ba",
+ "picture": "molecule",
+ "world": "Molecule paas se",
+ "size": [
+  1672,
+  941
+ ],
+ "prompt": "16:9 photoreal structural-biology close-up inside the cytoplasm (cytosol) of a plant cell, seen from the side and a little obliquely, like a scientific illustration in a university biology textbook. The cytosol is a calm, pale, watery space with a faint blue-green tint and soft depth, a few very faint out-of-focus shapes of distant proteins far behind. Two enzymes stand in it, each in its true structural shape (folded protein chains as a matte ribbon-and-surface form), whole and sharp, with clear room around them: at the upper left (x 12 to 34, y 12 to 40) phosphofructokinase, a large copper-coloured protein made of four similar parts packed together, its open pockets facing the middle; at the right (x 68 to 90, y 38 to 66) triose phosphate isomerase, a smaller light pinkish-brown protein of two barrel-shaped halves side by side, its open pocket facing left towards the middle. Only in the top-left corner (x 0 to 14, y 0 to 8) a thin curved edge of the soft pink cell membrane shows, a lipid bilayer with tiny lipid heads. Everything else is open, clear cytosol, left EMPTY: no sugar, no ATP, no phosphate, no water molecules or ions are painted anywhere, because BIE draws them itself. Where BIE puts its molecules and names later, in percent of the picture (keep these places empty and uncluttered): upar: cytoplasm ka dravya (Pi, paani) in the open cytosol at the top middle (x 50 y 10); Cell membrane on the corner edge (x 7 y 4); Phosphofructokinase at the copper protein (x 23 y 26); Triose phosphate isomerase at the pinkish-brown protein (x 79 y 52); ATP at the left (x 13 y 46), DI just above ADP (x 13 y 58), ADP below (x 13 y 68); the changing sugar at the centre (x 50 y 38): Glucose, Fructose-6-phosphate, Fructose 1, 6-bisphosphate, fructose 1, 6-bisphosphate (6C), molecule and Carbon there, its chhathe carbon end at the left (x 40 y 38), its carbon 1 ka phosphate at the right end (x 60 y 38), dono alag siron ka phosphate on both ends (x 40 and x 60, y 38); neeche: bana molecule and Glucose-6-phosphate below the centre (x 50 y 70); the two three-carbon halves after the split, dono molecule, phir dono molecule, Triose phosphate and teen carbon between them (x 50 y 62): PGAL, 3-phosphoglyceraldehyde, glyceraldehyde-3-phosphate, G3P and PGAL ka teesre carbon ka phosphate at the lower left (x 37 y 64), DHAP and dihydroxyacetone phosphate at the lower right (x 63 y 64). The proteins at least 10 % from the sides; the bottom sixth (y 84 to 100) plain empty cytosol. Soft natural light, no glow, no light rays. No text, no letters, no numbers, no labels, no arrows, no logos anywhere.",
+ "naksha": {
+  "people": [],
+  "clear": {
+   "big": [
+    {
+     "at": [
+      54.7,
+      75.0
+     ],
+     "box": [
+      37.5,
+      69.4,
+      71.9,
+      80.6
+     ],
+     "busy": 0.035
+    },
+    {
+     "at": [
+      20.3,
+      69.4
+     ],
+     "box": [
+      3.1,
+      63.9,
+      37.5,
+      75.0
+     ],
+     "busy": 0.037
+    },
+    {
+     "at": [
+      48.4,
+      58.3
+     ],
+     "box": [
+      31.2,
+      52.8,
+      65.6,
+      63.9
+     ],
+     "busy": 0.039
+    },
+    {
+     "at": [
+      68.8,
+      30.6
+     ],
+     "box": [
+      51.6,
+      25.0,
+      85.9,
+      36.1
+     ],
+     "busy": 0.04
+    }
+   ],
+   "label": [
+    {
+     "at": [
+      45.3,
+      48.6
+     ],
+     "box": [
+      37.5,
+      44.4,
+      53.1,
+      52.8
+     ],
+     "busy": 0.033
+    },
+    {
+     "at": [
+      60.9,
+      76.4
+     ],
+     "box": [
+      53.1,
+      72.2,
+      68.8,
+      80.6
+     ],
+     "busy": 0.033
+    },
+    {
+     "at": [
+      32.8,
+      62.5
+     ],
+     "box": [
+      25.0,
+      58.3,
+      40.6,
+      66.7
+     ],
+     "busy": 0.035
+    },
+    {
+     "at": [
+      50.0,
+      59.7
+     ],
+     "box": [
+      42.2,
+      55.6,
+      57.8,
+      63.9
+     ],
+     "busy": 0.035
+    }
+   ],
+   "mark": [
+    {
+     "at": [
+      47.7,
+      48.6
+     ],
+     "box": [
+      43.8,
+      44.4,
+      51.6,
+      52.8
+     ],
+     "busy": 0.03
+    },
+    {
+     "at": [
+      38.3,
+      51.4
+     ],
+     "box": [
+      34.4,
+      47.2,
+      42.2,
+      55.6
+     ],
+     "busy": 0.031
+    },
+    {
+     "at": [
+      58.6,
+      34.7
+     ],
+     "box": [
+      54.7,
+      30.6,
+      62.5,
+      38.9
+     ],
+     "busy": 0.031
+    },
+    {
+     "at": [
+      68.0,
+      73.6
+     ],
+     "box": [
+      64.1,
+      69.4,
+      71.9,
+      77.8
+     ],
+     "busy": 0.032
+    }
+   ]
+  },
+  "at": {
+   "upar: cytoplasm ka dravya (Pᵢ, paani)": [
+    60,
+    12
+   ],
+   "Cell membrane": [
+    7,
+    3.5
+   ],
+   "Phosphofructokinase": [
+    22,
+    28
+   ],
+   "Triose phosphate isomerase": [
+    80,
+    54
+   ],
+   "ATP": [
+    13,
+    58
+   ],
+   "DI": [
+    13,
+    66
+   ],
+   "ADP": [
+    13,
+    74
+   ],
+   "Glucose": [
+    50,
+    36
+   ],
+   "Fructose-6-phosphate": [
+    50,
+    36
+   ],
+   "Fructose 1, 6-bisphosphate": [
+    50,
+    36
+   ],
+   "fructose 1, 6-bisphosphate (6C)": [
+    50,
+    36
+   ],
+   "molecule": [
+    50,
+    36
+   ],
+   "Carbon": [
+    50,
+    36
+   ],
+   "chhathe carbon": [
+    42,
+    36
+   ],
+   "carbon 1 ka phosphate": [
+    58,
+    36
+   ],
+   "dono alag siron ka phosphate": [
+    [
+     42,
+     36
+    ],
+    [
+     58,
+     36
+    ]
+   ],
+   "neeche: bana molecule": [
+    50,
+    68
+   ],
+   "Glucose-6-phosphate": [
+    50,
+    68
+   ],
+   "dono molecule": [
+    50,
+    62
+   ],
+   "phir dono molecule": [
+    50,
+    62
+   ],
+   "Triose phosphate": [
+    50,
+    62
+   ],
+   "teen carbon": [
+    40,
+    59
+   ],
+   "PGAL": [
+    40,
+    64
+   ],
+   "3-phosphoglyceraldehyde": [
+    40,
+    64
+   ],
+   "glyceraldehyde-3-phosphate": [
+    40,
+    64
+   ],
+   "G3P": [
+    40,
+    64
+   ],
+   "PGAL ka teesre carbon ka phosphate": [
+    35,
+    66
+   ],
+   "DHAP": [
+    60,
+    64
+   ],
+   "dihydroxyacetone phosphate": [
+    60,
+    64
+   ]
+  },
+  "flow": {
+   "what": "H2O",
+   "points": [
+    [
+     40,
+     8
+    ],
+    [
+     52,
+     15
+    ],
+    [
+     64,
+     8
+    ],
+    [
+     76,
+     16
+    ],
+    [
+     92,
+     10
+    ]
+   ]
+  },
+  "parts": [
+   {
+    "id": "tpi",
+    "name": "Triose phosphate isomerase",
+    "seen": "front",
+    "looks": "light pinkish-brown protein of two barrel-shaped halves side by side, its open pocket on the left",
+    "box": [
+     67.5,
+     39.5,
+     92,
+     69
+    ],
+    "inside": [
+     [
+      74,
+      55
+     ],
+     [
+      80,
+      48
+     ],
+     [
+      87,
+      57
+     ],
+     [
+      80,
+      64
+     ]
+    ],
+    "outside": [
+     [
+      64,
+      54
+     ],
+     [
+      80,
+      36
+     ],
+     [
+      80,
+      72
+     ],
+     [
+      94,
+      54
+     ]
+    ]
+   },
+   {
+    "id": "pfk",
+    "name": "Phosphofructokinase",
+    "seen": "front",
+    "looks": "large copper-coloured protein of four similar parts packed together",
+    "box": [
+     8.5,
+     8.5,
+     36,
+     51
+    ],
+    "inside": [
+     [
+      15,
+      20
+     ],
+     [
+      29,
+      20
+     ],
+     [
+      15,
+      40
+     ],
+     [
+      29,
+      40
+     ]
+    ],
+    "outside": [
+     [
+      22,
+      54
+     ],
+     [
+      40,
+      30
+     ],
+     [
+      5,
+      30
+     ],
+     [
+      24,
+      5
+     ]
+    ]
+   }
+  ],
+  "type": "cutaway",
+  "areas": {
+   "Cell membrane": {
+    "poly": [
+     [
+      0.0,
+      12.2
+     ],
+     [
+      0.5,
+      12.2
+     ],
+     [
+      5.0,
+      7.5
+     ],
+     [
+      5.9,
+      7.2
+     ],
+     [
+      6.9,
+      6.1
+     ],
+     [
+      8.6,
+      5.3
+     ],
+     [
+      9.4,
+      4.4
+     ],
+     [
+      10.0,
+      4.4
+     ],
+     [
+      14.7,
+      1.1
+     ],
+     [
+      15.5,
+      0.0
+     ],
+     [
+      0.0,
+      0.0
+     ]
+    ],
+    "box": [
+     0.0,
+     0.0,
+     15.5,
+     12.2
+    ],
+    "share": 1.0,
+    "by": "sam"
+   },
+   "Phosphofructokinase": {
+    "poly": [
+     [
+      23.8,
+      27.8
+     ],
+     [
+      22.5,
+      27.8
+     ],
+     [
+      22.3,
+      28.1
+     ],
+     [
+      21.2,
+      28.1
+     ],
+     [
+      21.2,
+      28.3
+     ],
+     [
+      20.9,
+      28.9
+     ],
+     [
+      21.1,
+      29.2
+     ],
+     [
+      21.1,
+      30.0
+     ],
+     [
+      21.4,
+      30.6
+     ],
+     [
+      21.4,
+      31.9
+     ],
+     [
+      21.6,
+      32.2
+     ],
+     [
+      22.2,
+      32.2
+     ],
+     [
+      22.3,
+      32.5
+     ],
+     [
+      22.5,
+      32.5
+     ],
+     [
+      22.8,
+      31.9
+     ],
+     [
+      23.0,
+      31.9
+     ],
+     [
+      23.1,
+      31.7
+     ],
+     [
+      23.8,
+      31.7
+     ],
+     [
+      23.8,
+      30.8
+     ],
+     [
+      24.1,
+      30.3
+     ],
+     [
+      24.1,
+      30.0
+     ],
+     [
+      23.9,
+      29.7
+     ],
+     [
+      23.9,
+      28.6
+     ],
+     [
+      23.8,
+      28.3
+     ]
+    ],
+    "box": [
+     20.9,
+     27.8,
+     24.1,
+     32.5
+    ],
+    "share": 0.1,
+    "by": "sam"
+   },
+   "Triose phosphate isomerase": {
+    "poly": [
+     [
+      69.7,
+      44.2
+     ],
+     [
+      70.3,
+      45.8
+     ],
+     [
+      68.4,
+      47.8
+     ],
+     [
+      68.0,
+      51.4
+     ],
+     [
+      70.3,
+      55.0
+     ],
+     [
+      69.2,
+      56.7
+     ],
+     [
+      68.3,
+      56.7
+     ],
+     [
+      68.1,
+      60.3
+     ],
+     [
+      68.9,
+      61.1
+     ],
+     [
+      68.9,
+      62.8
+     ],
+     [
+      70.5,
+      65.3
+     ],
+     [
+      72.2,
+      65.0
+     ],
+     [
+      73.6,
+      67.2
+     ],
+     [
+      77.7,
+      68.1
+     ],
+     [
+      78.4,
+      66.4
+     ],
+     [
+      80.5,
+      64.7
+     ],
+     [
+      84.1,
+      68.1
+     ],
+     [
+      86.2,
+      66.4
+     ],
+     [
+      88.0,
+      66.9
+     ],
+     [
+      88.8,
+      64.2
+     ],
+     [
+      90.0,
+      63.3
+     ],
+     [
+      90.2,
+      61.4
+     ],
+     [
+      90.9,
+      60.3
+     ],
+     [
+      90.9,
+      53.6
+     ],
+     [
+      91.6,
+      52.2
+     ],
+     [
+      91.2,
+      48.6
+     ],
+     [
+      90.0,
+      47.8
+     ],
+     [
+      90.0,
+      45.0
+     ],
+     [
+      88.6,
+      43.3
+     ],
+     [
+      87.5,
+      43.6
+     ],
+     [
+      86.2,
+      40.8
+     ],
+     [
+      84.2,
+      40.8
+     ],
+     [
+      83.3,
+      42.5
+     ],
+     [
+      82.2,
+      42.2
+     ],
+     [
+      81.4,
+      44.4
+     ],
+     [
+      80.5,
+      44.2
+     ],
+     [
+      79.4,
+      41.7
+     ],
+     [
+      77.5,
+      41.9
+     ],
+     [
+      76.4,
+      40.3
+     ],
+     [
+      75.3,
+      41.9
+     ],
+     [
+      72.8,
+      40.8
+     ],
+     [
+      71.6,
+      44.2
+     ]
+    ],
+    "box": [
+     68.0,
+     40.3,
+     91.6,
+     68.1
+    ],
+    "share": 5.2,
+    "by": "sam"
+   }
+  },
+  "areas_v": 5
+ },
+ "source": {
+  "faces": "aankh",
+  "clear": "aankh",
+  "at": "ai-place",
+  "flow": "ai-place",
+  "parts": "ai-place",
+  "type": "ai-place",
+  "areas": "aankh"
+ },
+ "used_in": [],
+ "verdicts": [],
+ "file": "pictures/molecule.jpg"
+}
