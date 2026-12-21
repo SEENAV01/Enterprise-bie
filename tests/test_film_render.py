@@ -270,3 +270,14 @@ class TheMp4ShowsThePictures(unittest.TestCase):
         step = player[player.index("function aliveStep"):player.index("function pulseNow")]
         self.assertLess(step.index("drawImage"), step.index("im.style.opacity=0"))
         self.assertIn("catch(e){im.style.opacity='';", step)
+
+
+class PicturesAreDecodedBeforeAFrame(unittest.TestCase):
+    """Job w10a-film-122a (22 December 2026): the VM's MP4 showed the plain stage in 13 stretches while the page held
+    every picture; the render now decodes the stage's pictures at each new shot and once a second."""
+
+    def test_the_decode_covers_html_and_svg_pictures_and_never_throws(self):
+        import film_render
+        self.assertIn("img, image", film_render.DECODE_JS)
+        self.assertIn(".catch(() => 0)", film_render.DECODE_JS)
+        self.assertEqual(film_render.DECODE_EVERY, film_render.FPS)
