@@ -1,0 +1,55 @@
+{
+ "gaps": [
+  "line 1: tootna with no wrong idea drawn before it and nothing BIE can split",
+  "line 5: screen words 'traditionally = purane samay se': no table says how to show them",
+  "line 6: screen words 'catabolic pathway': no table says how to show them",
+  "line 9: bharna-khaali, but nothing of the kit fills and no water rises",
+  "line 10: bharna-khaali, but nothing of the kit fills and no water rises",
+  "line 11: screen words 'sirf catabolic?': no table says how to show them",
+  "line 11: screen words 'understanding = samajh': no table says how to show them",
+  "line 13: tootna with no wrong idea drawn before it and nothing BIE can split",
+  "line 15: screen words 'bilkul sahi': no table says how to show them",
+  "line 24: tootna with no wrong idea drawn before it and nothing BIE can split",
+  "line 27: judna, but its badlaav names nothing made ('acetyl CoA ke do-carbon tukde jud kar fatty acid ki zanjeer')",
+  "line 28: judna, but its badlaav names nothing made ('teen fatty acid + glycerol = fat molecule; tel ki boond badhi')",
+  "line 30: tootna with no wrong idea drawn before it and nothing BIE can split",
+  "line 31: judna, but its badlaav names nothing made ('acetyl CoA se fatty acid, phir tel')",
+  "line 31: screen words 'banana': no table says how to show them"
+ ],
+ "shots": 10,
+ "lines": 31,
+ "jagah": [],
+ "missing_voices": 0,
+ "checks": {
+  "problems": [
+   "S6 sentence 1: pin 'station = raaste ke beech ke' is not spoken in this sentence (dikhaya = bola)",
+   "S9 sentence 4: roman is missing or too short",
+   "S1 sentence 4: part 'Todne ka teer' pushs here but the line does not name it (dikhaya = bola)",
+   "S10 sentence 6: part 'Tel' gos here but the line does not name it (dikhaya = bola)",
+   "S10 sentence 9: part 'Acetyl CoA' pushs here but the line does not name it (dikhaya = bola)",
+   "S4 sentence 1: dot moves but the line neither names it nor speaks of moving (rule E8); remove the move: the light, labels and camera keep the picture alive",
+   "S5 sentence 1: dot moves but the line neither names it nor speaks of moving (rule E8); remove the move: the light, labels and camera keep the picture alive",
+   "S10 sentence 1: dot moves but the line neither names it nor speaks of moving (rule E8); remove the move: the light, labels and camera keep the picture alive",
+   "S1 sentence 4: the line only names teer and does not say it acts; light it (glow) instead of push (rule E2)",
+   "S8 sentence 2: the line only names acetyl_coa and does not say it acts; light it (glow) instead of push (rule E2)",
+   "S10 sentence 9: the line only names acetyl_coa and does not say it acts; light it (glow) instead of push (rule E2)"
+  ]
+ },
+ "fixes": [
+  "line 12 dekhna: 'magnifier un stationon par ghoome jahan fat aur protein chadhe the (PGAL, pyruvic acid, acetyl CoA); jawab abhi khula' -> \"magnifier un stationon par ghoome jahan fat aur protein chadhe the (PGAL, pyruvic acid, acetyl CoA aur Krebs' cycle ke padaav α-ketoglutaric acid, oxaloacetic acid); jawab abhi khula\"",
+  "line 29 raasta: 'glycolysis → kaarkhana (daayein)' -> 'glycolysis → tel ki boond (neeche)'",
+  "line 29 dekhna: 'glycolysis mein DHAP aur PGAL saath-saath; DHAP raaste se nikal kar glycerol bane aur tel banane mein jude' -> 'glycolysis mein DHAP aur PGAL saath-saath; DHAP raaste se nikal kar glycerol bane aur neeche tel ki boond ke paas fatty acids se jud kar tel bane'"
+ ],
+ "sawaal": {
+  "asked": 16,
+  "passed": 11,
+  "failed": [
+   "L5: 'traditionally = purane samay se' is on the screen — 'traditionally = purane samay se' not shown",
+   "L6: 'catabolic pathway' is on the screen — 'catabolic pathway' not shown",
+   "L11: 'ubhre:' is on the screen — 'ubhre:' not shown",
+   "L15: 'bilkul sahi' is on the screen — 'bilkul sahi' not shown",
+   "L31: 'banana' is on the screen — 'banana' not shown"
+  ],
+  "unchecked": 35
+ }
+}

@@ -1,0 +1,938 @@
+{
+ "schema": "bie.picture-card/1",
+ "id": "69ede918bcf25d27c28f35fc1125637fc374c241",
+ "picture": "todne-disha",
+ "world": "Todne ki disha",
+ "size": [
+  1672,
+  941
+ ],
+ "prompt": "16:9 photoreal scientific illustration, like a figure in a university biology textbook, seen straight from the front on a soft plain warm-white background: how food is broken down in respiration, from big to small, top to bottom. TOP ROW: three open storage boxes standing side by side on one thin pale shelf that runs from x 12 to x 88 at y 27 [teen bhandaar (upar), x 36 y 27]: at x 14 to 30, y 8 to 26 a pale-blue box filled with white starch grains and small sugar crystals [Carbohydrates, x 22 y 17]; at x 42 to 58, y 8 to 26 a pale oil-yellow box holding golden oil drops and soft white fat [Fats, x 50 y 17]; at x 70 to 86, y 8 to 26 a green box filled with green lentil grains [Proteins, x 78 y 17]. SECOND ROW: under each box its own big molecule, drawn as a bead model with matte black carbon beads: at x 22 y 36 one pale-blue six-cornered glucose ring with six black carbon beads [Glucose]; at x 50 y 36 one fat molecule, a short upright brown backbone on its left with three long oil-yellow zigzag tails of black carbon beads reaching to the right, like a comb with three teeth [Fat molecule]; at x 78 y 36 a short curled chain of round green beads [Protein zanjeer]. MIDDLE: one big solid matte red-orange arrow pointing straight down, shaped like a wide funnel: its flat top edge runs from x 20 to x 80 at y 44 and it narrows evenly to a sharp point at x 50 y 72, big to small [Todne ka teer, x 50 y 62]. Lying on its broad upper part, smaller broken pieces: at x 38 y 51 a short chain of three black carbon beads and a separate two-bead piece [beech ke molecule]; at x 62 y 51 three loose single black carbon beads in a short row [Carbon]. BOTTOM: under the arrow's point an empty, clear pale space, x 38 to 62, y 73 to 80, where the smallest pieces leave [CO₂ at x 44 y 77; CO₂ (neeche) at x 56 y 77]. LOWER RIGHT: an old, slightly yellowed paper card, x 74 to 90, y 58 to 77, with one round red-ink rubber-stamp impression printed on it, an empty double ring with nothing inside [Catabolic muhar, x 82 y 67]; above the card, x 76 to 90, y 42 to 54, empty clear background [Sawaal ka nishaan, x 84 y 49]. The lower left (x 8 to 26, y 50 to 80) and the bottom sixth of the picture (y 84 to 100) plain and empty. Gentle natural light with soft shadows, every object whole, sharp and well apart from the others. Words in square brackets are only our names for places; never write them. No text, no letters, no numbers, no labels, no logos anywhere.",
+ "naksha": {
+  "people": [],
+  "clear": {
+   "big": [
+    {
+     "at": [
+      20.3,
+      75.0
+     ],
+     "box": [
+      3.1,
+      69.4,
+      37.5,
+      80.6
+     ],
+     "busy": 0.011
+    },
+    {
+     "at": [
+      68.8,
+      75.0
+     ],
+     "box": [
+      51.6,
+      69.4,
+      85.9,
+      80.6
+     ],
+     "busy": 0.056
+    },
+    {
+     "at": [
+      18.8,
+      61.1
+     ],
+     "box": [
+      1.6,
+      55.6,
+      35.9,
+      66.7
+     ],
+     "busy": 0.066
+    },
+    {
+     "at": [
+      81.2,
+      58.3
+     ],
+     "box": [
+      64.1,
+      52.8,
+      98.4,
+      63.9
+     ],
+     "busy": 0.366
+    }
+   ],
+   "label": [
+    {
+     "at": [
+      29.7,
+      76.4
+     ],
+     "box": [
+      21.9,
+      72.2,
+      37.5,
+      80.6
+     ],
+     "busy": 0.006
+    },
+    {
+     "at": [
+      10.9,
+      76.4
+     ],
+     "box": [
+      3.1,
+      72.2,
+      18.8,
+      80.6
+     ],
+     "busy": 0.007
+    },
+    {
+     "at": [
+      67.2,
+      76.4
+     ],
+     "box": [
+      59.4,
+      72.2,
+      75.0,
+      80.6
+     ],
+     "busy": 0.009
+    },
+    {
+     "at": [
+      89.1,
+      76.4
+     ],
+     "box": [
+      81.2,
+      72.2,
+      96.9,
+      80.6
+     ],
+     "busy": 0.014
+    }
+   ],
+   "mark": [
+    {
+     "at": [
+      66.4,
+      76.4
+     ],
+     "box": [
+      62.5,
+      72.2,
+      70.3,
+      80.6
+     ],
+     "busy": 0.005
+    },
+    {
+     "at": [
+      13.3,
+      76.4
+     ],
+     "box": [
+      9.4,
+      72.2,
+      17.2,
+      80.6
+     ],
+     "busy": 0.005
+    },
+    {
+     "at": [
+      35.2,
+      76.4
+     ],
+     "box": [
+      31.2,
+      72.2,
+      39.1,
+      80.6
+     ],
+     "busy": 0.005
+    },
+    {
+     "at": [
+      24.2,
+      76.4
+     ],
+     "box": [
+      20.3,
+      72.2,
+      28.1,
+      80.6
+     ],
+     "busy": 0.006
+    }
+   ]
+  },
+  "at": {
+   "teen bhandaar (upar)": [
+    49.8,
+    14
+   ],
+   "Carbohydrates": [
+    24.8,
+    13
+   ],
+   "Fats": [
+    49.8,
+    13
+   ],
+   "Proteins": [
+    74.8,
+    13
+   ],
+   "Glucose": [
+    25.2,
+    31.5
+   ],
+   "Fat molecule": [
+    49.5,
+    31.5
+   ],
+   "Protein zanjeer": [
+    74,
+    33
+   ],
+   "Todne ka teer": [
+    49.8,
+    55
+   ],
+   "beech ke molecule": [
+    38,
+    46.6
+   ],
+   "Carbon": [
+    60.7,
+    46.6
+   ],
+   "CO₂ (neeche)": [
+    49.8,
+    75
+   ],
+   "Catabolic muhar": [
+    82.7,
+    56
+   ],
+   "muhar (kona)": [
+    82.7,
+    56
+   ],
+   "Sawaal ka nishaan": [
+    85,
+    39.5
+   ]
+  },
+  "flow": {
+   "what": "dot",
+   "points": [
+    [
+     36,
+     22.5
+    ],
+    [
+     36.5,
+     39.5
+    ],
+    [
+     43,
+     52
+    ],
+    [
+     49.8,
+     62
+    ],
+    [
+     49.8,
+     68
+    ]
+   ]
+  },
+  "parts": [
+   {
+    "id": "teer",
+    "name": "Todne ka teer",
+    "seen": "",
+    "looks": "the big flat matte red-orange funnel-shaped arrow pointing straight down: its wide top edge from x 23 to x 76 at y 41, narrowing to its tip at x 50 y 69; small black carbon-bead pieces lie on its upper part",
+    "box": [
+     23,
+     40.6,
+     76.6,
+     69.8
+    ],
+    "inside": [
+     [
+      49.8,
+      55
+     ],
+     [
+      28,
+      42.5
+     ],
+     [
+      72,
+      42.5
+     ],
+     [
+      49.8,
+      64
+     ]
+    ],
+    "outside": [
+     [
+      19,
+      44
+     ],
+     [
+      80,
+      42
+     ],
+     [
+      36,
+      58
+     ],
+     [
+      63.5,
+      58
+     ],
+     [
+      49.8,
+      72
+     ]
+    ]
+   },
+   {
+    "id": "carbon",
+    "name": "Carbon",
+    "seen": "",
+    "looks": "three loose matte black carbon beads in a short level row lying on the red arrow, right of its middle",
+    "box": [
+     55.6,
+     44.6,
+     65.8,
+     48.8
+    ],
+    "inside": [
+     [
+      56.9,
+      46.6
+     ],
+     [
+      60.7,
+      46.6
+     ],
+     [
+      64.5,
+      46.6
+     ]
+    ],
+    "outside": [
+     [
+      58.8,
+      46.6
+     ],
+     [
+      62.6,
+      46.6
+     ],
+     [
+      60.7,
+      43.2
+     ],
+     [
+      60.7,
+      50.5
+     ]
+    ]
+   }
+  ],
+  "painted": [
+   "Glucose",
+   "Fat molecule",
+   "Protein zanjeer",
+   "Carbon"
+  ],
+  "type": "cutaway",
+  "areas": {
+   "teen bhandaar (upar)": {
+    "poly": [
+     [
+      57.8,
+      10.6
+     ],
+     [
+      57.8,
+      15.3
+     ],
+     [
+      57.5,
+      15.6
+     ],
+     [
+      49.7,
+      15.6
+     ],
+     [
+      49.2,
+      14.7
+     ],
+     [
+      49.7,
+      11.1
+     ],
+     [
+      50.5,
+      8.6
+     ],
+     [
+      53.3,
+      6.7
+     ],
+     [
+      53.8,
+      6.7
+     ]
+    ],
+    "box": [
+     49.2,
+     6.7,
+     57.8,
+     15.6
+    ],
+    "share": 0.6,
+    "by": "sam"
+   },
+   "Carbohydrates": {
+    "poly": [
+     [
+      16.9,
+      15.3
+     ],
+     [
+      23.3,
+      15.6
+     ],
+     [
+      23.4,
+      15.3
+     ],
+     [
+      27.7,
+      15.3
+     ],
+     [
+      28.1,
+      14.7
+     ],
+     [
+      28.9,
+      15.3
+     ],
+     [
+      31.9,
+      15.0
+     ],
+     [
+      31.9,
+      14.4
+     ],
+     [
+      31.4,
+      13.6
+     ],
+     [
+      31.4,
+      11.9
+     ],
+     [
+      30.5,
+      11.1
+     ],
+     [
+      29.8,
+      10.0
+     ],
+     [
+      29.1,
+      9.4
+     ],
+     [
+      28.4,
+      10.0
+     ],
+     [
+      27.8,
+      9.4
+     ],
+     [
+      27.2,
+      10.0
+     ],
+     [
+      26.7,
+      9.4
+     ],
+     [
+      26.1,
+      9.7
+     ],
+     [
+      25.5,
+      8.6
+     ],
+     [
+      24.4,
+      8.6
+     ],
+     [
+      23.4,
+      7.2
+     ],
+     [
+      21.7,
+      7.2
+     ],
+     [
+      20.5,
+      8.6
+     ],
+     [
+      19.4,
+      8.9
+     ],
+     [
+      18.6,
+      10.6
+     ],
+     [
+      17.8,
+      11.1
+     ],
+     [
+      17.5,
+      11.7
+     ],
+     [
+      17.7,
+      13.9
+     ]
+    ],
+    "box": [
+     16.9,
+     7.2,
+     31.9,
+     15.6
+    ],
+    "share": 0.8,
+    "by": "grow"
+   },
+   "Todne ka teer": {
+    "poly": [
+     [
+      24.7,
+      41.7
+     ],
+     [
+      44.8,
+      60.8
+     ],
+     [
+      44.7,
+      63.1
+     ],
+     [
+      50.0,
+      68.6
+     ],
+     [
+      54.7,
+      63.1
+     ],
+     [
+      54.7,
+      60.8
+     ],
+     [
+      75.3,
+      41.4
+     ]
+    ],
+    "box": [
+     24.7,
+     41.4,
+     75.3,
+     68.6
+    ],
+    "share": 5.8,
+    "by": "grow"
+   },
+   "Catabolic muhar": {
+    "poly": [
+     [
+      78.8,
+      57.2
+     ],
+     [
+      78.8,
+      56.1
+     ],
+     [
+      78.8,
+      54.7
+     ],
+     [
+      78.9,
+      53.6
+     ],
+     [
+      79.2,
+      52.5
+     ],
+     [
+      79.5,
+      51.7
+     ],
+     [
+      80.0,
+      50.6
+     ],
+     [
+      80.5,
+      50.0
+     ],
+     [
+      80.9,
+      49.4
+     ],
+     [
+      81.6,
+      48.9
+     ],
+     [
+      82.2,
+      48.6
+     ],
+     [
+      82.8,
+      48.6
+     ],
+     [
+      83.4,
+      48.6
+     ],
+     [
+      84.1,
+      49.2
+     ],
+     [
+      84.7,
+      49.4
+     ],
+     [
+      85.2,
+      50.3
+     ],
+     [
+      85.6,
+      51.1
+     ],
+     [
+      86.1,
+      51.9
+     ],
+     [
+      86.4,
+      53.1
+     ],
+     [
+      86.7,
+      54.2
+     ],
+     [
+      86.7,
+      55.3
+     ],
+     [
+      86.9,
+      56.4
+     ],
+     [
+      86.7,
+      57.8
+     ],
+     [
+      86.6,
+      58.9
+     ],
+     [
+      86.4,
+      60.0
+     ],
+     [
+      86.1,
+      61.1
+     ],
+     [
+      85.6,
+      61.9
+     ],
+     [
+      85.2,
+      62.8
+     ],
+     [
+      84.5,
+      63.3
+     ],
+     [
+      84.1,
+      63.6
+     ],
+     [
+      83.4,
+      63.9
+     ],
+     [
+      82.8,
+      63.9
+     ],
+     [
+      82.2,
+      63.9
+     ],
+     [
+      81.6,
+      63.6
+     ],
+     [
+      80.9,
+      63.1
+     ],
+     [
+      80.5,
+      62.5
+     ],
+     [
+      79.8,
+      61.7
+     ],
+     [
+      79.5,
+      60.6
+     ],
+     [
+      79.2,
+      59.4
+     ],
+     [
+      78.9,
+      58.3
+     ]
+    ],
+    "box": [
+     78.8,
+     48.6,
+     86.9,
+     63.9
+    ],
+    "share": 1.0,
+    "by": "grow"
+   },
+   "muhar (kona)": {
+    "poly": [
+     [
+      78.8,
+      57.2
+     ],
+     [
+      78.8,
+      56.1
+     ],
+     [
+      78.8,
+      54.7
+     ],
+     [
+      78.9,
+      53.6
+     ],
+     [
+      79.2,
+      52.5
+     ],
+     [
+      79.5,
+      51.7
+     ],
+     [
+      80.0,
+      50.6
+     ],
+     [
+      80.5,
+      50.0
+     ],
+     [
+      80.9,
+      49.4
+     ],
+     [
+      81.6,
+      48.9
+     ],
+     [
+      82.2,
+      48.6
+     ],
+     [
+      82.8,
+      48.6
+     ],
+     [
+      83.4,
+      48.6
+     ],
+     [
+      84.1,
+      49.2
+     ],
+     [
+      84.7,
+      49.4
+     ],
+     [
+      85.2,
+      50.3
+     ],
+     [
+      85.6,
+      51.1
+     ],
+     [
+      86.1,
+      51.9
+     ],
+     [
+      86.4,
+      53.1
+     ],
+     [
+      86.7,
+      54.2
+     ],
+     [
+      86.7,
+      55.3
+     ],
+     [
+      86.9,
+      56.4
+     ],
+     [
+      86.7,
+      57.8
+     ],
+     [
+      86.6,
+      58.9
+     ],
+     [
+      86.4,
+      60.0
+     ],
+     [
+      86.1,
+      61.1
+     ],
+     [
+      85.6,
+      61.9
+     ],
+     [
+      85.2,
+      62.8
+     ],
+     [
+      84.5,
+      63.3
+     ],
+     [
+      84.1,
+      63.6
+     ],
+     [
+      83.4,
+      63.9
+     ],
+     [
+      82.8,
+      63.9
+     ],
+     [
+      82.2,
+      63.9
+     ],
+     [
+      81.6,
+      63.6
+     ],
+     [
+      80.9,
+      63.1
+     ],
+     [
+      80.5,
+      62.5
+     ],
+     [
+      79.8,
+      61.7
+     ],
+     [
+      79.5,
+      60.6
+     ],
+     [
+      79.2,
+      59.4
+     ],
+     [
+      78.9,
+      58.3
+     ]
+    ],
+    "box": [
+     78.8,
+     48.6,
+     86.9,
+     63.9
+    ],
+    "share": 1.0,
+    "by": "grow"
+   }
+  },
+  "areas_v": 5
+ },
+ "source": {
+  "faces": "aankh",
+  "clear": "aankh",
+  "at": "ai-place",
+  "flow": "ai-place",
+  "parts": "ai-place",
+  "painted": "ai-place",
+  "type": "ai-place",
+  "areas": "aankh"
+ },
+ "used_in": [],
+ "verdicts": [],
+ "file": "pictures/todne-disha.jpg"
+}

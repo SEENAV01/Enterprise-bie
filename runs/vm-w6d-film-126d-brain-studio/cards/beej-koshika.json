@@ -1,0 +1,1323 @@
+{
+ "schema": "bie.picture-card/1",
+ "id": "a72e5c276e5d6ec3464c507f658cea203bbdb81f",
+ "picture": "beej-koshika",
+ "world": "Beej ki koshika",
+ "size": [
+  1672,
+  941
+ ],
+ "prompt": "16:9 photoreal structural-biology cutaway of one cell from a ripening mustard seed, like a figure in a university plant biology textbook, seen from the front and a little above, its top cut away so the inside shows, on a soft plain pale background. The cell: a rounded box-shaped plant cell with a thin pale beige-green cell wall, x 8 to 92, y 8 to 84, filled with pale translucent cytoplasm; a small round nucleus in its upper left corner, x 14 to 26, y 14 to 28. TOP: a small open channel through the top wall at x 50 y 9 [sugar aane ki jagah; Sucrose, x 50 y 13]. DOWN THE MIDDLE: an open clear lane of cytoplasm from y 16 to y 52 around x 50, with nothing in it [Glucose, x 50 y 21; glycolysis, x 50 y 29; Pyruvic acid, x 50 y 47] except, at y 37, two small three-carbon molecules side by side, each a short chain of three black carbon beads with one small orange phosphate bead: a pink one at x 45 [PGAL] and an olive-green one at x 56 [DHAP]. At x 49 y 58 one larger acetyl CoA molecule: two black carbon beads joined to a violet handle [acetyl CoA]. Clear cytoplasm at x 38 y 48 [CO₂]. LEFT: one mitochondrion, a long oval, x 14 to 34, y 40 to 66, its smooth outer membrane and folded inner membranes (cristae) around a soft turquoise inside [Krebs' cycle, x 24 y 53]. RIGHT: one oval plastid, x 66 to 88, y 32 to 60, with a smooth warm brick-red double envelope and a pale amber inside [Kaarkhana, x 77 y 40]; inside it, at x 79 y 51, a short unfinished chain of black carbon beads with an oil-yellow sheen [Fatty acid]; its left side, facing the acetyl CoA, at x 67 y 47 [kaarkhana (daayein)]. BOTTOM: one large round golden-yellow oil droplet, x 55 to 71, y 66 to 82 [Tel, x 63 y 74], with three smaller golden droplets just left of it, x 47 to 54, y 74 to 82 [tel ki boond (neeche), x 51 y 78]; at the big droplet's right edge, at x 77 y 70, one small fat molecule, a short brown backbone with three oil-yellow tails, about to join it [Fat molecule]; clear cytoplasm between the olive-green molecule and the droplet at x 58 y 62 [Glycerol]. Every organelle in its true structural shape and texture; the molecules drawn large so they can be seen. Gentle natural light, everything sharp and well apart. Words in square brackets are only our names for places; never write them. No text, no letters, no numbers, no labels, no arrows, no logos anywhere.",
+ "naksha": {
+  "people": [],
+  "clear": {
+   "big": [
+    {
+     "at": [
+      81.2,
+      13.9
+     ],
+     "box": [
+      64.1,
+      8.3,
+      98.4,
+      19.4
+     ],
+     "busy": 0.283
+    },
+    {
+     "at": [
+      81.2,
+      52.8
+     ],
+     "box": [
+      64.1,
+      47.2,
+      98.4,
+      58.3
+     ],
+     "busy": 0.421
+    },
+    {
+     "at": [
+      18.8,
+      75.0
+     ],
+     "box": [
+      1.6,
+      69.4,
+      35.9,
+      80.6
+     ],
+     "busy": 0.432
+    },
+    {
+     "at": [
+      18.8,
+      8.3
+     ],
+     "box": [
+      1.6,
+      2.8,
+      35.9,
+      13.9
+     ],
+     "busy": 0.443
+    }
+   ],
+   "label": [
+    {
+     "at": [
+      87.5,
+      59.7
+     ],
+     "box": [
+      79.7,
+      55.6,
+      95.3,
+      63.9
+     ],
+     "busy": 0.008
+    },
+    {
+     "at": [
+      79.7,
+      76.4
+     ],
+     "box": [
+      71.9,
+      72.2,
+      87.5,
+      80.6
+     ],
+     "busy": 0.009
+    },
+    {
+     "at": [
+      12.5,
+      62.5
+     ],
+     "box": [
+      4.7,
+      58.3,
+      20.3,
+      66.7
+     ],
+     "busy": 0.011
+    },
+    {
+     "at": [
+      18.8,
+      76.4
+     ],
+     "box": [
+      10.9,
+      72.2,
+      26.6,
+      80.6
+     ],
+     "busy": 0.012
+    }
+   ],
+   "mark": [
+    {
+     "at": [
+      77.3,
+      76.4
+     ],
+     "box": [
+      73.4,
+      72.2,
+      81.2,
+      80.6
+     ],
+     "busy": 0.001
+    },
+    {
+     "at": [
+      22.7,
+      76.4
+     ],
+     "box": [
+      18.8,
+      72.2,
+      26.6,
+      80.6
+     ],
+     "busy": 0.006
+    },
+    {
+     "at": [
+      85.2,
+      59.7
+     ],
+     "box": [
+      81.2,
+      55.6,
+      89.1,
+      63.9
+     ],
+     "busy": 0.006
+    },
+    {
+     "at": [
+      16.4,
+      59.7
+     ],
+     "box": [
+      12.5,
+      55.6,
+      20.3,
+      63.9
+     ],
+     "busy": 0.008
+    }
+   ]
+  },
+  "at": {
+   "sugar aane ki jagah (upar)": [
+    50,
+    4.5
+   ],
+   "Sucrose": [
+    50,
+    11
+   ],
+   "Glucose": [
+    49.8,
+    20.5
+   ],
+   "glycolysis": [
+    50,
+    28
+   ],
+   "PGAL": [
+    44.5,
+    27.5
+   ],
+   "DHAP": [
+    55,
+    28
+   ],
+   "Pyruvic acid": [
+    50,
+    35
+   ],
+   "acetyl CoA": [
+    49.5,
+    42.5
+   ],
+   "Glycerol": [
+    55.6,
+    48.8
+   ],
+   "Krebs' cycle": [
+    32.4,
+    43
+   ],
+   "Kaarkhana": [
+    67.4,
+    28
+   ],
+   "kaarkhana (daayein)": [
+    63.8,
+    37.5
+   ],
+   "Fatty acid": [
+    67.6,
+    35
+   ],
+   "Tel": [
+    54.3,
+    61
+   ],
+   "tel ki boond (neeche)": [
+    54.3,
+    61
+   ],
+   "Fat molecule": [
+    64,
+    58.7
+   ]
+  },
+  "flow": {
+   "what": "dot",
+   "points": [
+    [
+     50,
+     1
+    ],
+    [
+     50,
+     4
+    ],
+    [
+     50,
+     7.5
+    ]
+   ]
+  },
+  "parts": [
+   {
+    "id": "acetyl_coa",
+    "name": "Acetyl CoA",
+    "seen": "",
+    "looks": "the acetyl CoA molecule in the middle of the cell, under the pyruvic acid: two black carbon beads with white hydrogens and a red oxygen, joined to a lumpy violet CoA handle on its right",
+    "box": [
+     44.3,
+     38.5,
+     54.5,
+     46.2
+    ],
+    "inside": [
+     [
+      46,
+      42.8
+     ],
+     [
+      47.8,
+      41.5
+     ],
+     [
+      51.5,
+      42.5
+     ],
+     [
+      53,
+      42.5
+     ]
+    ],
+    "outside": [
+     [
+      56.5,
+      39
+     ],
+     [
+      49.5,
+      47.5
+     ],
+     [
+      42.5,
+      42.5
+     ],
+     [
+      44,
+      37
+     ]
+    ]
+   },
+   {
+    "id": "kaarkhana",
+    "name": "Kaarkhana",
+    "seen": "",
+    "looks": "the upright oval plastid on the right of the cell, its warm brick-red double envelope round a pale amber inside with a short chain of three black carbon beads in its middle",
+    "box": [
+     60,
+     19.5,
+     75,
+     50.5
+    ],
+    "inside": [
+     [
+      67.4,
+      28
+     ],
+     [
+      62.5,
+      40
+     ],
+     [
+      72,
+      42
+     ],
+     [
+      67.4,
+      45
+     ]
+    ],
+    "outside": [
+     [
+      57.5,
+      35
+     ],
+     [
+      77,
+      35
+     ],
+     [
+      67.4,
+      17
+     ],
+     [
+      71,
+      53
+     ]
+    ]
+   },
+   {
+    "id": "tel",
+    "name": "Tel",
+    "seen": "",
+    "looks": "the big round golden-yellow oil droplet at the bottom of the cell, with two small droplets at its left and a fat molecule at its right",
+    "box": [
+     48.3,
+     51.8,
+     60.3,
+     70
+    ],
+    "inside": [
+     [
+      54.3,
+      61
+     ],
+     [
+      51,
+      58
+     ],
+     [
+      57.5,
+      64
+     ],
+     [
+      54.3,
+      55
+     ]
+    ],
+    "outside": [
+     [
+      47,
+      54
+     ],
+     [
+      62,
+      66
+     ],
+     [
+      50,
+      50.5
+     ],
+     [
+      47.5,
+      66
+     ]
+    ]
+   }
+  ],
+  "painted": [
+   "Sucrose",
+   "Glucose",
+   "PGAL",
+   "DHAP",
+   "Pyruvic acid",
+   "acetyl CoA",
+   "Glycerol",
+   "Fatty acid",
+   "Fat molecule"
+  ],
+  "type": "cutaway",
+  "areas": {
+   "Glucose": {
+    "poly": [
+     [
+      25.2,
+      10.6
+     ],
+     [
+      32.2,
+      4.2
+     ],
+     [
+      48.6,
+      2.5
+     ],
+     [
+      67.8,
+      4.2
+     ],
+     [
+      73.4,
+      8.6
+     ],
+     [
+      77.7,
+      22.2
+     ],
+     [
+      79.2,
+      42.8
+     ],
+     [
+      77.2,
+      63.6
+     ],
+     [
+      74.4,
+      68.6
+     ],
+     [
+      64.2,
+      72.5
+     ],
+     [
+      32.0,
+      71.4
+     ],
+     [
+      22.0,
+      63.9
+     ],
+     [
+      20.3,
+      33.1
+     ]
+    ],
+    "box": [
+     20.3,
+     2.5,
+     79.2,
+     72.5
+    ],
+    "share": 34.2,
+    "by": "sam"
+   },
+   "glycolysis": {
+    "poly": [
+     [
+      74.7,
+      10.8
+     ],
+     [
+      78.1,
+      38.1
+     ],
+     [
+      77.7,
+      56.1
+     ],
+     [
+      75.0,
+      66.7
+     ],
+     [
+      62.3,
+      72.5
+     ],
+     [
+      37.8,
+      72.5
+     ],
+     [
+      28.6,
+      70.0
+     ],
+     [
+      23.6,
+      65.0
+     ],
+     [
+      22.2,
+      56.7
+     ],
+     [
+      21.1,
+      35.8
+     ],
+     [
+      24.2,
+      13.1
+     ],
+     [
+      28.0,
+      6.9
+     ],
+     [
+      35.0,
+      3.3
+     ],
+     [
+      62.3,
+      3.1
+     ],
+     [
+      69.5,
+      5.3
+     ]
+    ],
+    "box": [
+     21.1,
+     3.1,
+     78.1,
+     72.5
+    ],
+    "share": 13.6,
+    "by": "grow"
+   },
+   "Krebs' cycle": {
+    "poly": [
+     [
+      36.6,
+      25.3
+     ],
+     [
+      38.0,
+      26.9
+     ],
+     [
+      38.3,
+      31.9
+     ],
+     [
+      35.0,
+      54.4
+     ],
+     [
+      32.0,
+      57.8
+     ],
+     [
+      29.4,
+      57.8
+     ],
+     [
+      28.1,
+      56.7
+     ],
+     [
+      27.3,
+      55.3
+     ],
+     [
+      26.6,
+      50.8
+     ],
+     [
+      26.7,
+      41.4
+     ],
+     [
+      27.2,
+      38.6
+     ],
+     [
+      30.2,
+      30.6
+     ],
+     [
+      32.7,
+      25.8
+     ]
+    ],
+    "box": [
+     26.6,
+     25.3,
+     38.3,
+     57.8
+    ],
+    "share": 2.6,
+    "by": "sam"
+   },
+   "Kaarkhana": {
+    "poly": [
+     [
+      64.4,
+      39.4
+     ],
+     [
+      63.9,
+      38.1
+     ],
+     [
+      63.6,
+      36.4
+     ],
+     [
+      63.3,
+      35.0
+     ],
+     [
+      63.1,
+      33.3
+     ],
+     [
+      63.0,
+      31.9
+     ],
+     [
+      63.0,
+      30.6
+     ],
+     [
+      63.1,
+      29.2
+     ],
+     [
+      63.4,
+      28.1
+     ],
+     [
+      63.7,
+      27.2
+     ],
+     [
+      64.2,
+      26.4
+     ],
+     [
+      64.8,
+      26.1
+     ],
+     [
+      65.5,
+      25.8
+     ],
+     [
+      66.1,
+      25.8
+     ],
+     [
+      66.9,
+      26.1
+     ],
+     [
+      67.5,
+      26.7
+     ],
+     [
+      68.3,
+      27.2
+     ],
+     [
+      69.1,
+      28.3
+     ],
+     [
+      69.7,
+      29.4
+     ],
+     [
+      70.3,
+      30.6
+     ],
+     [
+      70.9,
+      31.9
+     ],
+     [
+      71.4,
+      33.3
+     ],
+     [
+      71.7,
+      35.0
+     ],
+     [
+      72.0,
+      36.7
+     ],
+     [
+      72.2,
+      38.1
+     ],
+     [
+      72.3,
+      39.4
+     ],
+     [
+      72.3,
+      40.8
+     ],
+     [
+      72.2,
+      42.2
+     ],
+     [
+      71.9,
+      43.3
+     ],
+     [
+      71.6,
+      44.2
+     ],
+     [
+      71.1,
+      45.0
+     ],
+     [
+      70.5,
+      45.3
+     ],
+     [
+      69.8,
+      45.6
+     ],
+     [
+      69.2,
+      45.6
+     ],
+     [
+      68.4,
+      45.3
+     ],
+     [
+      67.8,
+      45.0
+     ],
+     [
+      67.0,
+      44.2
+     ],
+     [
+      66.2,
+      43.3
+     ],
+     [
+      65.6,
+      42.2
+     ],
+     [
+      65.0,
+      40.8
+     ]
+    ],
+    "box": [
+     63.0,
+     25.8,
+     72.3,
+     45.6
+    ],
+    "share": 1.1,
+    "by": "grow"
+   },
+   "kaarkhana (daayein)": {
+    "poly": [
+     [
+      62.0,
+      40.3
+     ],
+     [
+      61.4,
+      38.1
+     ],
+     [
+      60.9,
+      35.8
+     ],
+     [
+      60.6,
+      33.6
+     ],
+     [
+      60.5,
+      31.4
+     ],
+     [
+      60.5,
+      29.2
+     ],
+     [
+      60.6,
+      26.9
+     ],
+     [
+      60.9,
+      25.3
+     ],
+     [
+      61.6,
+      23.6
+     ],
+     [
+      62.2,
+      22.2
+     ],
+     [
+      63.0,
+      21.1
+     ],
+     [
+      63.7,
+      20.6
+     ],
+     [
+      64.8,
+      20.3
+     ],
+     [
+      65.8,
+      20.3
+     ],
+     [
+      66.9,
+      20.6
+     ],
+     [
+      68.0,
+      21.4
+     ],
+     [
+      69.1,
+      22.5
+     ],
+     [
+      70.2,
+      23.9
+     ],
+     [
+      71.1,
+      25.3
+     ],
+     [
+      72.0,
+      27.2
+     ],
+     [
+      72.7,
+      29.4
+     ],
+     [
+      73.3,
+      31.7
+     ],
+     [
+      73.9,
+      33.9
+     ],
+     [
+      74.2,
+      36.1
+     ],
+     [
+      74.4,
+      38.3
+     ],
+     [
+      74.4,
+      40.6
+     ],
+     [
+      74.1,
+      42.8
+     ],
+     [
+      73.8,
+      44.4
+     ],
+     [
+      73.3,
+      46.1
+     ],
+     [
+      72.7,
+      47.5
+     ],
+     [
+      71.9,
+      48.6
+     ],
+     [
+      70.9,
+      49.2
+     ],
+     [
+      70.0,
+      49.4
+     ],
+     [
+      68.9,
+      49.4
+     ],
+     [
+      67.8,
+      49.2
+     ],
+     [
+      66.7,
+      48.3
+     ],
+     [
+      65.6,
+      47.2
+     ],
+     [
+      64.7,
+      45.8
+     ],
+     [
+      63.6,
+      44.4
+     ],
+     [
+      62.8,
+      42.5
+     ]
+    ],
+    "box": [
+     60.5,
+     20.3,
+     74.4,
+     49.4
+    ],
+    "share": 3.0,
+    "by": "sam"
+   },
+   "Tel": {
+    "poly": [
+     [
+      54.4,
+      70.0
+     ],
+     [
+      53.4,
+      70.0
+     ],
+     [
+      52.7,
+      69.7
+     ],
+     [
+      51.7,
+      69.2
+     ],
+     [
+      51.1,
+      68.3
+     ],
+     [
+      50.3,
+      67.5
+     ],
+     [
+      49.8,
+      66.4
+     ],
+     [
+      49.4,
+      65.3
+     ],
+     [
+      49.1,
+      63.9
+     ],
+     [
+      48.8,
+      62.5
+     ],
+     [
+      48.8,
+      61.1
+     ],
+     [
+      48.8,
+      60.0
+     ],
+     [
+      49.1,
+      58.6
+     ],
+     [
+      49.4,
+      57.2
+     ],
+     [
+      49.8,
+      56.1
+     ],
+     [
+      50.5,
+      55.3
+     ],
+     [
+      51.1,
+      54.2
+     ],
+     [
+      51.9,
+      53.6
+     ],
+     [
+      52.8,
+      53.1
+     ],
+     [
+      53.6,
+      52.8
+     ],
+     [
+      54.5,
+      52.8
+     ],
+     [
+      55.3,
+      52.8
+     ],
+     [
+      56.2,
+      53.1
+     ],
+     [
+      57.0,
+      53.6
+     ],
+     [
+      57.8,
+      54.4
+     ],
+     [
+      58.4,
+      55.3
+     ],
+     [
+      59.1,
+      56.4
+     ],
+     [
+      59.5,
+      57.5
+     ],
+     [
+      59.8,
+      58.9
+     ],
+     [
+      60.0,
+      60.3
+     ],
+     [
+      60.2,
+      61.7
+     ],
+     [
+      60.0,
+      62.8
+     ],
+     [
+      59.8,
+      64.2
+     ],
+     [
+      59.5,
+      65.6
+     ],
+     [
+      59.1,
+      66.7
+     ],
+     [
+      58.4,
+      67.8
+     ],
+     [
+      57.7,
+      68.6
+     ],
+     [
+      56.9,
+      69.2
+     ],
+     [
+      56.1,
+      69.7
+     ],
+     [
+      55.3,
+      70.0
+     ]
+    ],
+    "box": [
+     48.8,
+     52.8,
+     60.2,
+     70.0
+    ],
+    "share": 1.6,
+    "by": "sam"
+   },
+   "tel ki boond (neeche)": {
+    "poly": [
+     [
+      54.4,
+      70.0
+     ],
+     [
+      53.4,
+      70.0
+     ],
+     [
+      52.7,
+      69.7
+     ],
+     [
+      51.7,
+      69.2
+     ],
+     [
+      51.1,
+      68.3
+     ],
+     [
+      50.3,
+      67.5
+     ],
+     [
+      49.8,
+      66.4
+     ],
+     [
+      49.4,
+      65.3
+     ],
+     [
+      49.1,
+      63.9
+     ],
+     [
+      48.8,
+      62.5
+     ],
+     [
+      48.8,
+      61.1
+     ],
+     [
+      48.8,
+      60.0
+     ],
+     [
+      49.1,
+      58.6
+     ],
+     [
+      49.4,
+      57.2
+     ],
+     [
+      49.8,
+      56.1
+     ],
+     [
+      50.5,
+      55.3
+     ],
+     [
+      51.1,
+      54.2
+     ],
+     [
+      51.9,
+      53.6
+     ],
+     [
+      52.8,
+      53.1
+     ],
+     [
+      53.6,
+      52.8
+     ],
+     [
+      54.5,
+      52.8
+     ],
+     [
+      55.3,
+      52.8
+     ],
+     [
+      56.2,
+      53.1
+     ],
+     [
+      57.0,
+      53.6
+     ],
+     [
+      57.8,
+      54.4
+     ],
+     [
+      58.4,
+      55.3
+     ],
+     [
+      59.1,
+      56.4
+     ],
+     [
+      59.5,
+      57.5
+     ],
+     [
+      59.8,
+      58.9
+     ],
+     [
+      60.0,
+      60.3
+     ],
+     [
+      60.2,
+      61.7
+     ],
+     [
+      60.0,
+      62.8
+     ],
+     [
+      59.8,
+      64.2
+     ],
+     [
+      59.5,
+      65.6
+     ],
+     [
+      59.1,
+      66.7
+     ],
+     [
+      58.4,
+      67.8
+     ],
+     [
+      57.7,
+      68.6
+     ],
+     [
+      56.9,
+      69.2
+     ],
+     [
+      56.1,
+      69.7
+     ],
+     [
+      55.3,
+      70.0
+     ]
+    ],
+    "box": [
+     48.8,
+     52.8,
+     60.2,
+     70.0
+    ],
+    "share": 1.6,
+    "by": "sam"
+   }
+  },
+  "areas_v": 5
+ },
+ "source": {
+  "faces": "aankh",
+  "clear": "aankh",
+  "at": "ai-place",
+  "flow": "ai-place",
+  "parts": "ai-place",
+  "painted": "ai-place",
+  "type": "ai-place",
+  "areas": "aankh"
+ },
+ "used_in": [],
+ "verdicts": [],
+ "file": "pictures/beej-koshika.jpg"
+}

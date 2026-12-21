@@ -1,0 +1,1106 @@
+{
+ "schema": "bie.world-map/1",
+ "made_by": "Claude, 21 December 2026, job w6d-film-126d: read off the drawn pictures on their percent rulers (pictures/ruled/); todne-disha and beej-koshika mapped again on their redrawn pictures (everything above y 73, no CO2 painted: BIE makes it on its word).",
+ "worlds": {
+  "Todne ki disha": {
+   "picture": "todne-disha",
+   "type": "cutaway",
+   "at": {
+    "teen bhandaar (upar)": [
+     49.8,
+     14
+    ],
+    "Carbohydrates": [
+     24.8,
+     13
+    ],
+    "Fats": [
+     49.8,
+     13
+    ],
+    "Proteins": [
+     74.8,
+     13
+    ],
+    "Glucose": [
+     25.2,
+     31.5
+    ],
+    "Fat molecule": [
+     49.5,
+     31.5
+    ],
+    "Protein zanjeer": [
+     74,
+     33
+    ],
+    "Todne ka teer": [
+     49.8,
+     55
+    ],
+    "beech ke molecule": [
+     38,
+     46.6
+    ],
+    "Carbon": [
+     60.7,
+     46.6
+    ],
+    "CO₂ (neeche)": [
+     49.8,
+     75
+    ],
+    "Catabolic muhar": [
+     82.7,
+     56
+    ],
+    "muhar (kona)": [
+     82.7,
+     56
+    ],
+    "Sawaal ka nishaan": [
+     85,
+     39.5
+    ]
+   },
+   "painted": [
+    "Glucose",
+    "Fat molecule",
+    "Protein zanjeer",
+    "Carbon"
+   ],
+   "clear": [
+    [
+     14,
+     56
+    ],
+    [
+     66,
+     64
+    ],
+    [
+     30,
+     75
+    ]
+   ],
+   "parts": [
+    {
+     "id": "teer",
+     "name": "Todne ka teer",
+     "seen": "",
+     "looks": "the big flat matte red-orange funnel-shaped arrow pointing straight down: its wide top edge from x 23 to x 76 at y 41, narrowing to its tip at x 50 y 69; small black carbon-bead pieces lie on its upper part",
+     "box": [
+      23,
+      40.6,
+      76.6,
+      69.8
+     ],
+     "inside": [
+      [
+       49.8,
+       55
+      ],
+      [
+       28,
+       42.5
+      ],
+      [
+       72,
+       42.5
+      ],
+      [
+       49.8,
+       64
+      ]
+     ],
+     "outside": [
+      [
+       19,
+       44
+      ],
+      [
+       80,
+       42
+      ],
+      [
+       36,
+       58
+      ],
+      [
+       63.5,
+       58
+      ],
+      [
+       49.8,
+       72
+      ]
+     ]
+    },
+    {
+     "id": "carbon",
+     "name": "Carbon",
+     "seen": "",
+     "looks": "three loose matte black carbon beads in a short level row lying on the red arrow, right of its middle",
+     "box": [
+      55.6,
+      44.6,
+      65.8,
+      48.8
+     ],
+     "inside": [
+      [
+       56.9,
+       46.6
+      ],
+      [
+       60.7,
+       46.6
+      ],
+      [
+       64.5,
+       46.6
+      ]
+     ],
+     "outside": [
+      [
+       58.8,
+       46.6
+      ],
+      [
+       62.6,
+       46.6
+      ],
+      [
+       60.7,
+       43.2
+      ],
+      [
+       60.7,
+       50.5
+      ]
+     ]
+    }
+   ],
+   "flow": {
+    "what": "dot",
+    "points": [
+     [
+      36,
+      22.5
+     ],
+     [
+      36.5,
+      39.5
+     ],
+     [
+      43,
+      52
+     ],
+     [
+      49.8,
+      62
+     ],
+     [
+      49.8,
+      68
+     ]
+    ]
+   }
+  },
+  "Pakta sarson ka beej": {
+   "picture": "sarson-beej",
+   "type": "cutaway",
+   "at": {
+    "Sarson ke beej": [
+     50.5,
+     49.4
+    ],
+    "Tel": [
+     71,
+     73
+    ],
+    "tel ki boondein": [
+     71,
+     73
+    ],
+    "beej": [
+     71.3,
+     74
+    ],
+    "phalli": [
+     53,
+     49
+    ],
+    "patti (upar)": [
+     20,
+     16
+    ],
+    "Sawaal ka nishaan": [
+     72,
+     20
+    ]
+   },
+   "clear": [
+    [
+     30,
+     72
+    ],
+    [
+     52,
+     26
+    ],
+    [
+     90,
+     70
+    ]
+   ],
+   "flow": {
+    "what": "dot",
+    "points": [
+     [
+      30,
+      18
+     ],
+     [
+      14,
+      25.5
+     ],
+     [
+      4.5,
+      30.5
+     ],
+     [
+      3,
+      37
+     ],
+     [
+      6,
+      42.5
+     ],
+     [
+      12,
+      46.5
+     ],
+     [
+      16.5,
+      49
+     ],
+     [
+      30,
+      49.4
+     ],
+     [
+      50,
+      49.4
+     ],
+     [
+      76,
+      49.4
+     ]
+    ]
+   }
+  },
+  "Railway line": {
+   "picture": "railway",
+   "type": "cutaway",
+   "at": {
+    "patri": [
+     14,
+     58
+    ],
+    "station": [
+     19,
+     50
+    ],
+    "pehle station par chadhna": [
+     9.3,
+     52
+    ],
+    "Glucose 6-phosphate station (pehla)": [
+     9.3,
+     47
+    ],
+    "Fructose-6-phosphate (chhota station)": [
+     18.9,
+     48
+    ],
+    "PGAL station": [
+     27.7,
+     45.5
+    ],
+    "Pyruvic acid station": [
+     38.5,
+     45.5
+    ],
+    "Acetyl CoA station": [
+     53,
+     54
+    ],
+    "Station board": [
+     52.3,
+     46.5
+    ],
+    "Krebs' cycle ka gol chakkar": [
+     72.7,
+     52
+    ],
+    "α-ketoglutaric acid padaav": [
+     72.6,
+     42.5
+    ],
+    "Oxaloacetic acid padaav": [
+     73,
+     61.5
+    ],
+    "aakhri station par utarna": [
+     92,
+     52
+    ],
+    "Aakhri station (CO₂ utarna)": [
+     92,
+     49
+    ],
+    "un stationon": [
+     [
+      27.7,
+      44.3
+     ],
+     [
+      38.5,
+      44.2
+     ],
+     [
+      52.3,
+      46.5
+     ],
+     [
+      72.6,
+      40.2
+     ],
+     [
+      73,
+      58.8
+     ]
+    ],
+    "Gaadi": [
+     35,
+     54.5
+    ],
+    "gaadi ka darwaza": [
+     39.4,
+     55
+    ],
+    "chadhna": [
+     39.4,
+     55
+    ],
+    "sawaari": [
+     26,
+     53.7
+    ],
+    "Carbon": [
+     37.1,
+     53.7
+    ],
+    "Acetyl CoA": [
+     56.2,
+     51
+    ],
+    "utarna": [
+     55.5,
+     52.5
+    ],
+    "bagal ka platform": [
+     26,
+     69
+    ],
+    "beech ke station par chadhna": [
+     53,
+     62
+    ],
+    "Fatty acid": [
+     46.7,
+     67.6
+    ],
+    "Amino acid": [
+     35,
+     67.5
+    ],
+    "Todne ka teer": [
+     30,
+     63.5
+    ],
+    "Kaarkhana": [
+     57.5,
+     27
+    ],
+    "utar kar kaarkhane jaana": [
+     60.3,
+     33.5
+    ],
+    "Banane ka teer": [
+     59.8,
+     42
+    ],
+    "beech ke station par utar kar kaarkhane jaana": [
+     59,
+     45.5
+    ],
+    "ATP battery": [
+     89.8,
+     25
+    ]
+   },
+   "painted": [
+    "Acetyl CoA",
+    "Fatty acid",
+    "Amino acid",
+    "Carbon"
+   ],
+   "clear": [
+    [
+     22,
+     18
+    ],
+    [
+     76,
+     18
+    ],
+    [
+     80,
+     72
+    ]
+   ],
+   "parts": [
+    {
+     "id": "gaadi",
+     "name": "Gaadi",
+     "seen": "",
+     "looks": "the small dark-blue model train standing on the straight track, facing right: a steam engine with its chimney at the front and two open blue carriages behind it, each holding four matte black beads",
+     "box": [
+      21,
+      48,
+      48.6,
+      60.6
+     ],
+     "inside": [
+      [
+       44,
+       55
+      ],
+      [
+       26,
+       56.5
+      ],
+      [
+       35,
+       57
+      ],
+      [
+       45.5,
+       50.5
+      ]
+     ],
+     "outside": [
+      [
+       18,
+       58
+      ],
+      [
+       51,
+       58
+      ],
+      [
+       30,
+       47
+      ],
+      [
+       42,
+       46
+      ],
+      [
+       35,
+       62.5
+      ]
+     ]
+    },
+    {
+     "id": "carbon",
+     "name": "Carbon",
+     "seen": "",
+     "looks": "the two matte black beads at the front end of the second carriage, next to the engine",
+     "box": [
+      35.2,
+      51.6,
+      39.1,
+      55.8
+     ],
+     "inside": [
+      [
+       36.3,
+       53.7
+      ],
+      [
+       37.9,
+       53.7
+      ]
+     ],
+     "outside": [
+      [
+       34.5,
+       53.7
+      ],
+      [
+       37,
+       57.5
+      ],
+      [
+       37,
+       50.5
+      ],
+      [
+       39.8,
+       53.7
+      ]
+     ]
+    },
+    {
+     "id": "acetyl_coa",
+     "name": "Acetyl CoA",
+     "seen": "",
+     "looks": "the passenger standing on the roofed station's platform right of its board: two joined matte black beads holding a short violet handle",
+     "box": [
+      54.5,
+      48,
+      58.2,
+      53.8
+     ],
+     "inside": [
+      [
+       56,
+       49.6
+      ],
+      [
+       56,
+       52.2
+      ],
+      [
+       57.4,
+       51
+      ]
+     ],
+     "outside": [
+      [
+       53,
+       51
+      ],
+      [
+       59,
+       51
+      ],
+      [
+       56,
+       46.5
+      ],
+      [
+       56,
+       55.5
+      ]
+     ]
+    },
+    {
+     "id": "kaarkhana",
+     "name": "Kaarkhana",
+     "seen": "",
+     "looks": "the small brick-red factory behind the roofed station: grey saw-tooth roof, four windows, an open dark door at the bottom right and one tall brick chimney at its right",
+     "box": [
+      49.3,
+      6.8,
+      68.2,
+      37.2
+     ],
+     "inside": [
+      [
+       55,
+       27
+      ],
+      [
+       66.2,
+       15
+      ],
+      [
+       52,
+       32
+      ],
+      [
+       61,
+       22
+      ]
+     ],
+     "outside": [
+      [
+       46,
+       25
+      ],
+      [
+       71,
+       28
+      ],
+      [
+       57,
+       5
+      ],
+      [
+       57,
+       40.5
+      ]
+     ]
+    }
+   ],
+   "paths": {
+    "bagal ka platform → Acetyl CoA station": [
+     [
+      46.7,
+      67
+     ],
+     [
+      51,
+      63.5
+     ],
+     [
+      53,
+      59.5
+     ],
+     [
+      53,
+      54
+     ]
+    ],
+    "Acetyl CoA station → Kaarkhana": [
+     [
+      56.2,
+      51
+     ],
+     [
+      58,
+      48.4
+     ],
+     [
+      59.2,
+      44.6
+     ],
+     [
+      60,
+      40.4
+     ],
+     [
+      60.1,
+      36.7
+     ],
+     [
+      60.3,
+      33.5
+     ]
+    ],
+    "bagal ka platform → Acetyl CoA station → Kaarkhana": [
+     [
+      46.7,
+      67
+     ],
+     [
+      51,
+      63.5
+     ],
+     [
+      53,
+      59.5
+     ],
+     [
+      55,
+      53
+     ],
+     [
+      58,
+      48.4
+     ],
+     [
+      59.2,
+      44.6
+     ],
+     [
+      60,
+      40.4
+     ],
+     [
+      60.1,
+      36.7
+     ],
+     [
+      60.3,
+      33.5
+     ]
+    ]
+   },
+   "flow": {
+    "what": "dot",
+    "points": [
+     [
+      3,
+      58
+     ],
+     [
+      22,
+      58
+     ],
+     [
+      42,
+      58
+     ],
+     [
+      60,
+      58
+     ],
+     [
+      62,
+      51.5
+     ],
+     [
+      66.5,
+      47
+     ],
+     [
+      72.7,
+      45.5
+     ],
+     [
+      79,
+      47
+     ],
+     [
+      83.8,
+      51.5
+     ],
+     [
+      85.5,
+      58
+     ],
+     [
+      97,
+      58
+     ]
+    ]
+   }
+  },
+  "Fat molecule paas se": {
+   "picture": "fat-paas",
+   "type": "cutaway",
+   "at": {
+    "Fatty acid": [
+     60,
+     52.5
+    ],
+    "Fatty acid ki kainchi": [
+     33.3,
+     61
+    ],
+    "Acetyl CoA": [
+     73,
+     72
+    ],
+    "acetyl CoA ke tukde (neeche daayein)": [
+     73,
+     72
+    ],
+    "glycerol ki reedh (baayein)": [
+     14.3,
+     21.5
+    ],
+    "fatty acid ki poonchh (daayein)": [
+     57,
+     16
+    ],
+    "COOH ka sira": [
+     26.5,
+     51.5
+    ]
+   },
+   "painted": [
+    "Fatty acid",
+    "Acetyl CoA"
+   ],
+   "clear": [
+    [
+     10,
+     62
+    ],
+    [
+     60,
+     37
+    ],
+    [
+     42,
+     80
+    ]
+   ]
+  },
+  "Beej ki koshika": {
+   "picture": "beej-koshika",
+   "type": "cutaway",
+   "at": {
+    "sugar aane ki jagah (upar)": [
+     50,
+     4.5
+    ],
+    "Sucrose": [
+     50,
+     11
+    ],
+    "Glucose": [
+     49.8,
+     20.5
+    ],
+    "glycolysis": [
+     50,
+     28
+    ],
+    "PGAL": [
+     44.5,
+     27.5
+    ],
+    "DHAP": [
+     55,
+     28
+    ],
+    "Pyruvic acid": [
+     50,
+     35
+    ],
+    "acetyl CoA": [
+     49.5,
+     42.5
+    ],
+    "Glycerol": [
+     55.6,
+     48.8
+    ],
+    "Krebs' cycle": [
+     32.4,
+     43
+    ],
+    "Kaarkhana": [
+     67.4,
+     28
+    ],
+    "kaarkhana (daayein)": [
+     63.8,
+     37.5
+    ],
+    "Fatty acid": [
+     67.6,
+     35
+    ],
+    "Tel": [
+     54.3,
+     61
+    ],
+    "tel ki boond (neeche)": [
+     54.3,
+     61
+    ],
+    "Fat molecule": [
+     64,
+     58.7
+    ]
+   },
+   "painted": [
+    "Sucrose",
+    "Glucose",
+    "PGAL",
+    "DHAP",
+    "Pyruvic acid",
+    "acetyl CoA",
+    "Glycerol",
+    "Fatty acid",
+    "Fat molecule"
+   ],
+   "clear": [
+    [
+     64,
+     12
+    ],
+    [
+     42,
+     53
+    ],
+    [
+     88,
+     38
+    ]
+   ],
+   "parts": [
+    {
+     "id": "acetyl_coa",
+     "name": "Acetyl CoA",
+     "seen": "",
+     "looks": "the acetyl CoA molecule in the middle of the cell, under the pyruvic acid: two black carbon beads with white hydrogens and a red oxygen, joined to a lumpy violet CoA handle on its right",
+     "box": [
+      44.3,
+      38.5,
+      54.5,
+      46.2
+     ],
+     "inside": [
+      [
+       46,
+       42.8
+      ],
+      [
+       47.8,
+       41.5
+      ],
+      [
+       51.5,
+       42.5
+      ],
+      [
+       53,
+       42.5
+      ]
+     ],
+     "outside": [
+      [
+       56.5,
+       39
+      ],
+      [
+       49.5,
+       47.5
+      ],
+      [
+       42.5,
+       42.5
+      ],
+      [
+       44,
+       37
+      ]
+     ]
+    },
+    {
+     "id": "kaarkhana",
+     "name": "Kaarkhana",
+     "seen": "",
+     "looks": "the upright oval plastid on the right of the cell, its warm brick-red double envelope round a pale amber inside with a short chain of three black carbon beads in its middle",
+     "box": [
+      60,
+      19.5,
+      75,
+      50.5
+     ],
+     "inside": [
+      [
+       67.4,
+       28
+      ],
+      [
+       62.5,
+       40
+      ],
+      [
+       72,
+       42
+      ],
+      [
+       67.4,
+       45
+      ]
+     ],
+     "outside": [
+      [
+       57.5,
+       35
+      ],
+      [
+       77,
+       35
+      ],
+      [
+       67.4,
+       17
+      ],
+      [
+       71,
+       53
+      ]
+     ]
+    },
+    {
+     "id": "tel",
+     "name": "Tel",
+     "seen": "",
+     "looks": "the big round golden-yellow oil droplet at the bottom of the cell, with two small droplets at its left and a fat molecule at its right",
+     "box": [
+      48.3,
+      51.8,
+      60.3,
+      70
+     ],
+     "inside": [
+      [
+       54.3,
+       61
+      ],
+      [
+       51,
+       58
+      ],
+      [
+       57.5,
+       64
+      ],
+      [
+       54.3,
+       55
+      ]
+     ],
+     "outside": [
+      [
+       47,
+       54
+      ],
+      [
+       62,
+       66
+      ],
+      [
+       50,
+       50.5
+      ],
+      [
+       47.5,
+       66
+      ]
+     ]
+    }
+   ],
+   "flow": {
+    "what": "dot",
+    "points": [
+     [
+      50,
+      1
+     ],
+     [
+      50,
+      4
+     ],
+     [
+      50,
+      7.5
+     ]
+    ]
+   }
+  }
+ },
+ "cards": {}
+}

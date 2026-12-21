@@ -1,0 +1,575 @@
+{
+ "schema": "bie.picture-card/1",
+ "id": "e3c941ed2d42face284766ae6cb1eea38ad4d0ed",
+ "picture": "fat-paas",
+ "world": "Fat molecule paas se",
+ "size": [
+  1672,
+  941
+ ],
+ "prompt": "16:9 photoreal structural-biology illustration, like a figure in a university biochemistry textbook, of one fat molecule (a triglyceride) and one fatty acid being cut, seen from the side on a soft plain pale background; every carbon a matte black bead, bonds as short grey sticks, each oxygen a red bead. UPPER PART, the fat molecule: its glycerol backbone, a short upright brown chain of three carbon beads at x 15 to 19, y 14 to 46 [glycerol ki reedh, x 17 y 30]; from its top and middle carbons two long fatty acid tails run to the right, zigzag chains of black carbon beads wrapped in a soft translucent oil-yellow sheen, at y 18 and y 32, each joined to the backbone through a red oxygen bead at x 21 and ending at x 80; the backbone's third carbon (x 17 y 42) holds only a red oxygen bead with nothing attached, where its third tail has come away. LOWER PART, that third tail lying free: one long fatty acid, a zigzag chain of sixteen black carbon beads in the same oil-yellow sheen, lying level from x 30 to x 84 at y 58, its acid head at the left end (x 30) with two red oxygen beads [Fatty acid, x 62 y 58]. A pair of silver scissors with yellow handles stands open across this chain at x 38 y 58, its blades just two carbons in from the acid head, its handles pointing down-left to x 33 y 68 [Fatty acid ki kainchi, x 37 y 63]. LOWER RIGHT, x 60 to 86, y 70 to 79: three pieces already cut off, lying in a short row, each two black carbon beads joined to a larger violet handle [Acetyl CoA, x 73 y 75]. LOWER LEFT, x 10 to 26, y 66 to 80, empty and clear. The bottom sixth of the picture (y 84 to 100) plain. Gentle natural light with soft shadows, everything sharp, each part well apart. Words in square brackets are only our names for places; never write them. No text, no letters, no numbers, no labels, no arrows, no logos anywhere.",
+ "naksha": {
+  "people": [],
+  "clear": {
+   "big": [
+    {
+     "at": [
+      79.7,
+      38.9
+     ],
+     "box": [
+      62.5,
+      33.3,
+      96.9,
+      44.4
+     ],
+     "busy": 0.055
+    },
+    {
+     "at": [
+      43.8,
+      36.1
+     ],
+     "box": [
+      26.6,
+      30.6,
+      60.9,
+      41.7
+     ],
+     "busy": 0.153
+    },
+    {
+     "at": [
+      54.7,
+      63.9
+     ],
+     "box": [
+      37.5,
+      58.3,
+      71.9,
+      69.4
+     ],
+     "busy": 0.335
+    },
+    {
+     "at": [
+      20.3,
+      75.0
+     ],
+     "box": [
+      3.1,
+      69.4,
+      37.5,
+      80.6
+     ],
+     "busy": 0.411
+    }
+   ],
+   "label": [
+    {
+     "at": [
+      10.9,
+      70.8
+     ],
+     "box": [
+      3.1,
+      66.7,
+      18.8,
+      75.0
+     ],
+     "busy": 0.028
+    },
+    {
+     "at": [
+      12.5,
+      59.7
+     ],
+     "box": [
+      4.7,
+      55.6,
+      20.3,
+      63.9
+     ],
+     "busy": 0.029
+    },
+    {
+     "at": [
+      89.1,
+      40.3
+     ],
+     "box": [
+      81.2,
+      36.1,
+      96.9,
+      44.4
+     ],
+     "busy": 0.031
+    },
+    {
+     "at": [
+      48.4,
+      40.3
+     ],
+     "box": [
+      40.6,
+      36.1,
+      56.2,
+      44.4
+     ],
+     "busy": 0.034
+    }
+   ],
+   "mark": [
+    {
+     "at": [
+      7.0,
+      76.4
+     ],
+     "box": [
+      3.1,
+      72.2,
+      10.9,
+      80.6
+     ],
+     "busy": 0.025
+    },
+    {
+     "at": [
+      41.4,
+      76.4
+     ],
+     "box": [
+      37.5,
+      72.2,
+      45.3,
+      80.6
+     ],
+     "busy": 0.028
+    },
+    {
+     "at": [
+      11.7,
+      65.3
+     ],
+     "box": [
+      7.8,
+      61.1,
+      15.6,
+      69.4
+     ],
+     "busy": 0.028
+    },
+    {
+     "at": [
+      7.0,
+      54.2
+     ],
+     "box": [
+      3.1,
+      50.0,
+      10.9,
+      58.3
+     ],
+     "busy": 0.029
+    }
+   ]
+  },
+  "at": {
+   "Fatty acid": [
+    60,
+    52.5
+   ],
+   "Fatty acid ki kainchi": [
+    33.3,
+    61
+   ],
+   "Acetyl CoA": [
+    73,
+    72
+   ],
+   "acetyl CoA ke tukde (neeche daayein)": [
+    73,
+    72
+   ],
+   "glycerol ki reedh (baayein)": [
+    14.3,
+    21.5
+   ],
+   "fatty acid ki poonchh (daayein)": [
+    57,
+    16
+   ],
+   "COOH ka sira": [
+    26.5,
+    51.5
+   ]
+  },
+  "painted": [
+   "Fatty acid",
+   "Acetyl CoA"
+  ],
+  "type": "cutaway",
+  "areas": {
+   "glycerol ki reedh (baayein)": {
+    "poly": [
+     [
+      14.1,
+      25.3
+     ],
+     [
+      13.8,
+      25.3
+     ],
+     [
+      13.4,
+      25.0
+     ],
+     [
+      13.1,
+      24.7
+     ],
+     [
+      13.0,
+      24.2
+     ],
+     [
+      12.7,
+      23.9
+     ],
+     [
+      12.5,
+      23.3
+     ],
+     [
+      12.3,
+      22.8
+     ],
+     [
+      12.3,
+      22.2
+     ],
+     [
+      12.3,
+      21.7
+     ],
+     [
+      12.3,
+      21.1
+     ],
+     [
+      12.3,
+      20.6
+     ],
+     [
+      12.5,
+      20.0
+     ],
+     [
+      12.7,
+      19.4
+     ],
+     [
+      13.0,
+      18.9
+     ],
+     [
+      13.1,
+      18.6
+     ],
+     [
+      13.4,
+      18.3
+     ],
+     [
+      13.8,
+      18.1
+     ],
+     [
+      14.1,
+      17.8
+     ],
+     [
+      14.5,
+      17.8
+     ],
+     [
+      14.8,
+      17.8
+     ],
+     [
+      15.2,
+      18.1
+     ],
+     [
+      15.5,
+      18.3
+     ],
+     [
+      15.8,
+      18.6
+     ],
+     [
+      15.9,
+      18.9
+     ],
+     [
+      16.2,
+      19.4
+     ],
+     [
+      16.4,
+      20.0
+     ],
+     [
+      16.6,
+      20.6
+     ],
+     [
+      16.6,
+      21.1
+     ],
+     [
+      16.7,
+      21.7
+     ],
+     [
+      16.6,
+      22.2
+     ],
+     [
+      16.6,
+      22.8
+     ],
+     [
+      16.4,
+      23.3
+     ],
+     [
+      16.2,
+      23.9
+     ],
+     [
+      15.9,
+      24.4
+     ],
+     [
+      15.8,
+      24.7
+     ],
+     [
+      15.5,
+      25.0
+     ],
+     [
+      15.2,
+      25.3
+     ],
+     [
+      14.8,
+      25.3
+     ],
+     [
+      14.5,
+      25.6
+     ]
+    ],
+    "box": [
+     12.3,
+     17.8,
+     16.7,
+     25.6
+    ],
+    "share": 0.3,
+    "by": "sam"
+   },
+   "COOH ka sira": {
+    "poly": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      20.8
+     ],
+     [
+      6.9,
+      25.3
+     ],
+     [
+      4.8,
+      41.9
+     ],
+     [
+      15.3,
+      53.6
+     ],
+     [
+      21.7,
+      86.9
+     ],
+     [
+      33.6,
+      89.7
+     ],
+     [
+      36.4,
+      68.9
+     ],
+     [
+      47.7,
+      62.8
+     ],
+     [
+      54.2,
+      66.9
+     ],
+     [
+      45.5,
+      75.8
+     ],
+     [
+      52.5,
+      86.9
+     ],
+     [
+      92.7,
+      88.1
+     ],
+     [
+      99.1,
+      78.3
+     ],
+     [
+      97.5,
+      70.3
+     ],
+     [
+      94.5,
+      79.7
+     ],
+     [
+      83.8,
+      76.7
+     ],
+     [
+      88.8,
+      68.3
+     ],
+     [
+      76.9,
+      79.4
+     ],
+     [
+      66.1,
+      76.1
+     ],
+     [
+      73.4,
+      69.7
+     ],
+     [
+      49.1,
+      75.8
+     ],
+     [
+      59.7,
+      63.6
+     ],
+     [
+      93.8,
+      63.1
+     ],
+     [
+      94.8,
+      53.6
+     ],
+     [
+      88.8,
+      47.5
+     ],
+     [
+      58.1,
+      48.1
+     ],
+     [
+      90.0,
+      49.4
+     ],
+     [
+      92.5,
+      58.3
+     ],
+     [
+      40.9,
+      56.9
+     ],
+     [
+      34.2,
+      62.2
+     ],
+     [
+      31.9,
+      84.2
+     ],
+     [
+      31.1,
+      67.8
+     ],
+     [
+      22.3,
+      76.1
+     ],
+     [
+      32.0,
+      60.6
+     ],
+     [
+      24.4,
+      59.7
+     ],
+     [
+      23.3,
+      36.1
+     ],
+     [
+      90.8,
+      35.8
+     ],
+     [
+      94.7,
+      28.6
+     ],
+     [
+      91.9,
+      6.1
+     ],
+     [
+      10.2,
+      9.4
+     ]
+    ],
+    "box": [
+     0.0,
+     0.0,
+     99.1,
+     89.7
+    ],
+    "share": 31.0,
+    "by": "grow"
+   }
+  },
+  "areas_v": 5
+ },
+ "source": {
+  "faces": "aankh",
+  "clear": "aankh",
+  "at": "ai-place",
+  "painted": "ai-place",
+  "type": "ai-place",
+  "areas": "aankh"
+ },
+ "used_in": [],
+ "verdicts": [],
+ "file": "pictures/fat-paas.jpg"
+}
