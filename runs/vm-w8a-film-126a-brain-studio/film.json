@@ -1,0 +1,4623 @@
+{
+ "title": "AMPHIBOLIC PATHWAY",
+ "look": "one look across the film: photoreal structural-biology cutaways for molecules, real photographs for people and everyday places, soft natural light",
+ "shots": [
+  {
+   "id": "S1",
+   "title": "ATP ka hisaab",
+   "key": "Pichhli baar humne ek glucose se milne wale ATP ka poora hisaab joda tha.",
+   "covers": [],
+   "place": "ATP ka hisaab",
+   "aside": false,
+   "visual": {
+    "type": "photo",
+    "image_prompt": "16:9 real photograph, seen straight from above, of one plain cream-coloured sheet of paper lying flat on a warm brown wooden study desk, soft daylight from the left, everything sharp, natural colour. The sheet lies in the middle of the picture, whole and flat, from x 30 to x 70 and from y 6 to y 80, with desk wood showing on every side of it. On the sheet: at the top centre (x 50, y 16) a small neat hand-drawn pencil hexagon ring, its inside softly shaded pale blue with a coloured pencil (a glucose ring); below it a wide blank band across the sheet (x 36 to x 64, y 26 to y 40, centre x 50 y 33) left empty for a sum; the middle of the sheet (x 50, y 52) plain and empty; lower down two faint blank ruled lines (x 36 to x 64, at y 64 and y 72) with nothing written on them. A yellow pencil lies on the desk just right of the sheet, from x 75 y 52 to x 77 y 76. The desk wood to the right of the sheet at x 86 y 30 is clear and empty. Nothing else on the desk. No text, no letters, no numbers, no words, no logos anywhere; the paper is blank except for the pencil hexagon. Places for BIE's own labels, added later (draw no words): Glucose at the hexagon, x 50 y 16; ATP in the blank band, x 50 y 33; Hisaab ki parchi at the sheet's middle, x 50 y 52; Sawaal ka nishaan on the clear desk, x 86 y 30.",
+    "svg": "",
+    "library": "",
+    "same_as": "",
+    "turn": 0,
+    "steps": [],
+    "parts": []
+   },
+   "dive": {
+    "x": -1,
+    "y": -1
+   },
+   "enter": "",
+   "mood": "",
+   "sentences": [
+    {
+     "roman": "Pichhli baar humne ek glucose se milne wale ATP ka poora hisaab joda tha.",
+     "voice": "पिछली बार हमने एक ग्लूकोज़ से मिलने वाले ए टी पी का पूरा हिसाब जोड़ा था।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 50,
+      "y": 34,
+      "scale": 1.1
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "prerequisite",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [
+      {
+       "id": "ring1",
+       "kind": "ring",
+       "points": [
+        [
+         50.2,
+         17.2
+        ],
+        [
+         56.7,
+         17.2
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "on": "glucose",
+       "hand": true
+      }
+     ],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": []
+    },
+    {
+     "roman": "Woh hisaab kuch shartein maan kar chala tha.",
+     "voice": "वो हिसाब कुछ शर्तें मान कर चला था।",
+     "pins": [
+      {
+       "label": "shartein",
+       "x": 50,
+       "y": 12,
+       "card": true,
+       "bubble": false
+      }
+     ],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 50,
+      "y": 50,
+      "scale": 1.0
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [
+      {
+       "id": "ring2",
+       "kind": "ring",
+       "points": [
+        [
+         50.0,
+         52.0
+        ],
+        [
+         56.5,
+         52.0
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "on": "hisaab",
+       "hand": true
+      }
+     ],
+     "unsketch": [
+      {
+       "id": "ring1",
+       "how": "fade",
+       "on": ""
+      }
+     ],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": []
+    }
+   ],
+   "abstract": true,
+   "frame": {
+    "things": [
+     [
+      46.6,
+      11.1,
+      53.9,
+      23.6
+     ]
+    ],
+    "subject": [
+     30.5,
+     2.8,
+     68.9,
+     97.2
+    ]
+   }
+  },
+  {
+   "id": "S2",
+   "title": "Glycolysis ki seedhi",
+   "key": "Jaise, glycolysis, Krebs' cycle aur ETS ek ke baad ek chalte hain.",
+   "covers": [],
+   "place": "Glycolysis ki seedhi",
+   "aside": false,
+   "visual": {
+    "type": "cutaway",
+    "image_prompt": "16:9 scientific illustration in the style of a university biochemistry textbook: matte natural textures, gentle natural light with soft shadows, on a plain soft warm-white background, never glossy or shiny. A broad staircase of matte pale-grey stone steps descends diagonally from the upper left to the lower right across the picture, seen from the front and a little above. Each step holds one molecule drawn as a 3D ball-and-stick model in its true chemical shape (black carbon atoms, red oxygen atoms, small white hydrogen atoms, orange phosphorus atoms with their red oxygens), each molecule's bonds softly tinted in its own colour. On the steps, from the top: glucose at x 12 y 12, a six-membered ring tinted pale blue; glucose-6-phosphate at x 21 y 20, the same pale-blue ring with one orange phosphate group on its side carbon; fructose-6-phosphate at x 30 y 28, a five-membered ring tinted lime green with one orange phosphate group; fructose 1,6-bisphosphate at x 39 y 36, the lime-green five-membered ring with an orange phosphate group at each end; on the next step two small three-carbon pieces side by side, each with one orange phosphate group, the left one at x 45 y 44 and the right one (PGAL) at x 53 y 44; pyruvic acid at x 59 y 52, a short three-carbon chain tinted maroon; acetyl CoA at x 66 y 60, two black carbon atoms held on a long violet coenzyme A handle; on a wider landing the Krebs' cycle, a closed circle of eight small molecules tinted turquoise joined round like a ring (centre x 75 y 66, from x 70 to x 80, y 58 to y 74); on the last step the ETS, a short row of four amber protein carriers set in a small slice of pale membrane (centre x 85 y 76, from x 80 to x 90, y 72 to y 80). Off the staircase on the left: one lone fructose molecule, a five-membered ring tinted lime green with no phosphate, standing by itself at x 12 y 46 with open space all round it; one free orange phosphate group (an orange phosphorus atom with four red oxygens) at x 22 y 54. Above the staircase near the top: a small heap of white starch grains with a few pale-blue glucose rings on top (the carbohydrate store) at x 34 y 11. Everything else open and clear background: between the lone fructose and the fructose-6-phosphate step (x 16 to x 28, y 32 to y 42) for a side arrow; at x 44 y 13, x 55 y 24, x 66 y 24 and x 61 y 35 for small molecules drawn later; to the right at x 80 y 48 and x 88 y 38; at the lower left for two rows of words (x 26 y 64 and x 26 y 74); at x 50 y 74 for a count. The bottom 15 % of the picture is plain background. No text, no letters, no numbers, no labels, no arrows, no logos anywhere. Places for BIE's own labels, added later (draw no words): Glucose and glucose (upar) x 12 y 12; glucose-6-phosphate x 21 y 20; fructose-6-phosphate x 30 y 28; PGAL x 53 y 44; pyruvic acid x 59 y 52; acetyl CoA x 66 y 60; Krebs' cycle x 75 y 66; ETS and ETS (neeche) x 85 y 76; fructose (the lone ring, the part that moves) x 12 y 46; bagal se aata teer x 22 y 37; Phosphate x 22 y 54; Carbohydrates and Bhandaar se glucose (the store) x 34 y 11; Energy ki chingari x 44 y 13; ADP x 55 y 24; Pᵢ x 66 y 24; ATP x 61 y 35; CO₂ x 80 y 48; bahar (CO₂) x 88 y 38; glucose → glucose-6-phosphate x 26 y 64; fructose → fructose-6-phosphate x 26 y 74; Carbon x 50 y 74.",
+    "svg": "",
+    "library": "",
+    "same_as": "",
+    "turn": 0,
+    "steps": [],
+    "parts": []
+   },
+   "dive": {
+    "x": -1,
+    "y": -1
+   },
+   "enter": "",
+   "mood": "",
+   "sentences": [
+    {
+     "roman": "Jaise, glycolysis, Krebs' cycle aur ETS ek ke baad ek chalte hain.",
+     "voice": "जैसे, ग्लाइकोलिसिस, क्रेब्स साइकिल और ई टी एस एक के बाद एक चलते हैं।",
+     "pins": [
+      {
+       "label": "cycle tak jaaye; glycolysis, Krebs",
+       "x": 50,
+       "y": 12,
+       "card": true,
+       "bubble": false
+      }
+     ],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 50,
+      "y": 50,
+      "scale": 1.06
+     },
+     "moves": [
+      {
+       "what": "glucose",
+       "colour": "gold",
+       "label": "",
+       "points": [
+        [
+         11.0,
+         9.0
+        ],
+        [
+         49.0,
+         50.0
+        ],
+        [
+         67.5,
+         67.5
+        ]
+       ],
+       "count": 1,
+       "ms": 2306,
+       "loop": false,
+       "to": "Krebs' cycle",
+       "by": "",
+       "size": 2
+      }
+     ],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "prerequisite",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": []
+    }
+   ],
+   "frame": {
+    "things": [
+     [
+      2.5,
+      44.0,
+      13.5,
+      57.5
+     ]
+    ],
+    "subject": null
+   }
+  },
+  {
+   "id": "S3",
+   "title": "ATP ka hisaab",
+   "key": "Yaad rakhein: us hisaab mein maana tha ki sirf glucose hi jalta hai.",
+   "covers": [],
+   "place": "ATP ka hisaab",
+   "aside": false,
+   "visual": {
+    "type": "photo",
+    "image_prompt": "16:9 real photograph, seen straight from above, of one plain cream-coloured sheet of paper lying flat on a warm brown wooden study desk, soft daylight from the left, everything sharp, natural colour. The sheet lies in the middle of the picture, whole and flat, from x 30 to x 70 and from y 6 to y 80, with desk wood showing on every side of it. On the sheet: at the top centre (x 50, y 16) a small neat hand-drawn pencil hexagon ring, its inside softly shaded pale blue with a coloured pencil (a glucose ring); below it a wide blank band across the sheet (x 36 to x 64, y 26 to y 40, centre x 50 y 33) left empty for a sum; the middle of the sheet (x 50, y 52) plain and empty; lower down two faint blank ruled lines (x 36 to x 64, at y 64 and y 72) with nothing written on them. A yellow pencil lies on the desk just right of the sheet, from x 75 y 52 to x 77 y 76. The desk wood to the right of the sheet at x 86 y 30 is clear and empty. Nothing else on the desk. No text, no letters, no numbers, no words, no logos anywhere; the paper is blank except for the pencil hexagon. Places for BIE's own labels, added later (draw no words): Glucose at the hexagon, x 50 y 16; ATP in the blank band, x 50 y 33; Hisaab ki parchi at the sheet's middle, x 50 y 52; Sawaal ka nishaan on the clear desk, x 86 y 30.",
+    "svg": "",
+    "library": "",
+    "same_as": "S1",
+    "turn": 0,
+    "steps": [],
+    "parts": []
+   },
+   "dive": {
+    "x": -1,
+    "y": -1
+   },
+   "enter": "",
+   "mood": "",
+   "sentences": [
+    {
+     "roman": "Yaad rakhein: us hisaab mein maana tha ki sirf glucose hi jalta hai.",
+     "voice": "याद रखें: उस हिसाब में माना था कि सिर्फ़ ग्लूकोज़ ही जलता है।",
+     "pins": [
+      {
+       "label": "sirf glucose jalta hai",
+       "x": 50.2,
+       "y": 17.2,
+       "card": false,
+       "bubble": false
+      }
+     ],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 50,
+      "y": 35,
+      "scale": 1.1
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [
+      {
+       "id": "chamak4",
+       "kind": "sparkle",
+       "points": [
+        [
+         50.2,
+         17.2
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "on": "sirf"
+      }
+     ],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": []
+    }
+   ],
+   "abstract": true,
+   "frame": {
+    "things": [
+     [
+      46.6,
+      11.1,
+      53.9,
+      23.6
+     ]
+    ],
+    "subject": [
+     30.5,
+     2.8,
+     68.9,
+     97.2
+    ]
+   }
+  },
+  {
+   "id": "S4",
+   "title": "Glycolysis ki seedhi",
+   "key": "Aur raaste ke beech se koi molecule kuch aur banane ke liye bahar nahi nikalta.",
+   "covers": [],
+   "place": "Glycolysis ki seedhi",
+   "aside": false,
+   "visual": {
+    "type": "cutaway",
+    "image_prompt": "16:9 scientific illustration in the style of a university biochemistry textbook: matte natural textures, gentle natural light with soft shadows, on a plain soft warm-white background, never glossy or shiny. A broad staircase of matte pale-grey stone steps descends diagonally from the upper left to the lower right across the picture, seen from the front and a little above. Each step holds one molecule drawn as a 3D ball-and-stick model in its true chemical shape (black carbon atoms, red oxygen atoms, small white hydrogen atoms, orange phosphorus atoms with their red oxygens), each molecule's bonds softly tinted in its own colour. On the steps, from the top: glucose at x 12 y 12, a six-membered ring tinted pale blue; glucose-6-phosphate at x 21 y 20, the same pale-blue ring with one orange phosphate group on its side carbon; fructose-6-phosphate at x 30 y 28, a five-membered ring tinted lime green with one orange phosphate group; fructose 1,6-bisphosphate at x 39 y 36, the lime-green five-membered ring with an orange phosphate group at each end; on the next step two small three-carbon pieces side by side, each with one orange phosphate group, the left one at x 45 y 44 and the right one (PGAL) at x 53 y 44; pyruvic acid at x 59 y 52, a short three-carbon chain tinted maroon; acetyl CoA at x 66 y 60, two black carbon atoms held on a long violet coenzyme A handle; on a wider landing the Krebs' cycle, a closed circle of eight small molecules tinted turquoise joined round like a ring (centre x 75 y 66, from x 70 to x 80, y 58 to y 74); on the last step the ETS, a short row of four amber protein carriers set in a small slice of pale membrane (centre x 85 y 76, from x 80 to x 90, y 72 to y 80). Off the staircase on the left: one lone fructose molecule, a five-membered ring tinted lime green with no phosphate, standing by itself at x 12 y 46 with open space all round it; one free orange phosphate group (an orange phosphorus atom with four red oxygens) at x 22 y 54. Above the staircase near the top: a small heap of white starch grains with a few pale-blue glucose rings on top (the carbohydrate store) at x 34 y 11. Everything else open and clear background: between the lone fructose and the fructose-6-phosphate step (x 16 to x 28, y 32 to y 42) for a side arrow; at x 44 y 13, x 55 y 24, x 66 y 24 and x 61 y 35 for small molecules drawn later; to the right at x 80 y 48 and x 88 y 38; at the lower left for two rows of words (x 26 y 64 and x 26 y 74); at x 50 y 74 for a count. The bottom 15 % of the picture is plain background. No text, no letters, no numbers, no labels, no arrows, no logos anywhere. Places for BIE's own labels, added later (draw no words): Glucose and glucose (upar) x 12 y 12; glucose-6-phosphate x 21 y 20; fructose-6-phosphate x 30 y 28; PGAL x 53 y 44; pyruvic acid x 59 y 52; acetyl CoA x 66 y 60; Krebs' cycle x 75 y 66; ETS and ETS (neeche) x 85 y 76; fructose (the lone ring, the part that moves) x 12 y 46; bagal se aata teer x 22 y 37; Phosphate x 22 y 54; Carbohydrates and Bhandaar se glucose (the store) x 34 y 11; Energy ki chingari x 44 y 13; ADP x 55 y 24; Pᵢ x 66 y 24; ATP x 61 y 35; CO₂ x 80 y 48; bahar (CO₂) x 88 y 38; glucose → glucose-6-phosphate x 26 y 64; fructose → fructose-6-phosphate x 26 y 74; Carbon x 50 y 74.",
+    "svg": "",
+    "library": "",
+    "same_as": "S2",
+    "turn": 0,
+    "steps": [],
+    "parts": []
+   },
+   "dive": {
+    "x": -1,
+    "y": -1
+   },
+   "enter": "",
+   "mood": "",
+   "sentences": [
+    {
+     "roman": "Aur raaste ke beech se koi molecule kuch aur banane ke liye bahar nahi nikalta.",
+     "voice": "और रास्ते के बीच से कोई मॉलिक्यूल कुछ और बनाने के लिए बाहर नहीं निकलता।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 42,
+      "y": 43,
+      "scale": 1.0
+     },
+     "moves": [
+      {
+       "what": "glucose",
+       "colour": "gold",
+       "label": "",
+       "points": [
+        [
+         11.0,
+         9.0
+        ],
+        [
+         49.0,
+         50.0
+        ],
+        [
+         52.0,
+         58.5
+        ],
+        [
+         67.5,
+         67.5
+        ]
+       ],
+       "count": 1,
+       "ms": 4836,
+       "loop": false,
+       "to": "",
+       "by": "",
+       "size": 2,
+       "how": "chhod"
+      }
+     ],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [
+      {
+       "id": "raah5",
+       "kind": "line",
+       "points": [
+        [
+         11.0,
+         9.0
+        ],
+        [
+         49.0,
+         50.0
+        ],
+        [
+         52.0,
+         58.5
+        ],
+        [
+         67.5,
+         67.5
+        ]
+       ],
+       "text": "",
+       "style": "road",
+       "on": "bahar"
+      },
+      {
+       "id": "kabhi5",
+       "kind": "line",
+       "points": [
+        [
+         11.0,
+         9.0
+        ],
+        [
+         31.5,
+         33.8
+        ],
+        [
+         52.0,
+         58.5
+        ]
+       ],
+       "text": "",
+       "style": "red",
+       "on": "bahar"
+      },
+      {
+       "id": "kabhi5",
+       "kind": "line",
+       "points": [
+        [
+         29.0,
+         30.8
+        ],
+        [
+         34.0,
+         36.8
+        ]
+       ],
+       "text": "",
+       "style": "red",
+       "on": "bahar"
+      },
+      {
+       "id": "kabhi5",
+       "kind": "line",
+       "points": [
+        [
+         34.0,
+         30.8
+        ],
+        [
+         29.0,
+         36.8
+        ]
+       ],
+       "text": "",
+       "style": "red",
+       "on": "bahar"
+      },
+      {
+       "id": "kabhi5",
+       "kind": "text",
+       "points": [
+        [
+         31.5,
+         41.8
+        ]
+       ],
+       "text": "beech se kuch bahar nahi nikalta",
+       "style": "red",
+       "on": "bahar"
+      }
+     ],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [
+      {
+       "kind": "whoosh",
+       "on": "bahar"
+      }
+     ],
+     "voices": []
+    }
+   ],
+   "frame": {
+    "things": [
+     [
+      2.5,
+      44.0,
+      13.5,
+      57.5
+     ]
+    ],
+    "subject": null
+   }
+  },
+  {
+   "id": "S5",
+   "title": "ATP ka hisaab",
+   "key": "Aage hum dekhenge ki asli paudhe mein yeh dono shartein tikti nahi.",
+   "covers": [],
+   "place": "ATP ka hisaab",
+   "aside": false,
+   "visual": {
+    "type": "photo",
+    "image_prompt": "16:9 real photograph, seen straight from above, of one plain cream-coloured sheet of paper lying flat on a warm brown wooden study desk, soft daylight from the left, everything sharp, natural colour. The sheet lies in the middle of the picture, whole and flat, from x 30 to x 70 and from y 6 to y 80, with desk wood showing on every side of it. On the sheet: at the top centre (x 50, y 16) a small neat hand-drawn pencil hexagon ring, its inside softly shaded pale blue with a coloured pencil (a glucose ring); below it a wide blank band across the sheet (x 36 to x 64, y 26 to y 40, centre x 50 y 33) left empty for a sum; the middle of the sheet (x 50, y 52) plain and empty; lower down two faint blank ruled lines (x 36 to x 64, at y 64 and y 72) with nothing written on them. A yellow pencil lies on the desk just right of the sheet, from x 75 y 52 to x 77 y 76. The desk wood to the right of the sheet at x 86 y 30 is clear and empty. Nothing else on the desk. No text, no letters, no numbers, no words, no logos anywhere; the paper is blank except for the pencil hexagon. Places for BIE's own labels, added later (draw no words): Glucose at the hexagon, x 50 y 16; ATP in the blank band, x 50 y 33; Hisaab ki parchi at the sheet's middle, x 50 y 52; Sawaal ka nishaan on the clear desk, x 86 y 30.",
+    "svg": "",
+    "library": "",
+    "same_as": "S1",
+    "turn": 0,
+    "steps": [],
+    "parts": []
+   },
+   "dive": {
+    "x": -1,
+    "y": -1
+   },
+   "enter": "",
+   "mood": "",
+   "sentences": [
+    {
+     "roman": "Aage hum dekhenge ki asli paudhe mein yeh dono shartein tikti nahi.",
+     "voice": "आगे हम देखेंगे कि असली पौधे में ये दोनों शर्तें टिकती नहीं।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 67,
+      "y": 58,
+      "scale": 1.1
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [
+      {
+       "id": "khula6",
+       "kind": "text",
+       "points": [
+        [
+         56.0,
+         42.0
+        ]
+       ],
+       "text": "?",
+       "style": "gold",
+       "on": "tikti"
+      }
+     ],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": []
+    }
+   ],
+   "abstract": true,
+   "frame": {
+    "things": [
+     [
+      46.6,
+      11.1,
+      53.9,
+      23.6
+     ]
+    ],
+    "subject": [
+     30.5,
+     2.8,
+     68.9,
+     97.2
+    ]
+   }
+  },
+  {
+   "id": "S6",
+   "title": "Sarson ka khet",
+   "key": "Ab sarson ke khet ko yaad karo.",
+   "covers": [],
+   "place": "Sarson ka khet",
+   "aside": true,
+   "analogy": false,
+   "visual": {
+    "type": "cutaway",
+    "image_prompt": "16:9 photoreal 3D cutaway render, like a museum science diorama model, on a plain soft light-grey studio background, simple clear shapes, even soft light, everything sharp. On a low rectangular base (from x 6 to x 94, y 72 to y 80) stands a small patch of a mustard field: rows of short mustard plants in full yellow bloom along the back of the base. In front, one large mustard plant, whole, seen from the side and made larger than life so its parts are clear: its green stem rises from the base at x 46 y 78 to small yellow flowers at x 48 y 10; the stem is cut open along its length on the front so a pale cream inner channel shows running up and down inside it (x 44 to x 48, y 24 to y 76). On the left, broad green mustard leaves: one large leaf in front whose blade spreads from the stem to the left (blade centre x 24 y 40, from x 10 to x 40, y 28 to y 52), its main vein cut open to show the same pale channel joining the stem's channel at x 42 y 46; smaller green leaves higher up at x 26 y 18. Inside the large leaf's cut vein, near where it joins the stem (x 36 y 44), a small cluster of tiny paired beads, each a pale-blue bead joined to a lime-green bead (the sugar). On the right, long slender green pods on short stalks branch from the upper stem and point up and to the right (from x 56 to x 86, y 22 to y 40, centre x 70 y 31); one large pod in front lies across at y 48 from x 60 to x 86, split open along its length with one wall removed, showing a row of about ten round dark-brown seeds inside it (row centre x 72 y 48); the last seed at the pod's right end (x 84 y 50) is cut in half, its inside pale golden and oily. Open clear background above the pods at x 62 y 16. The bottom 15 % of the picture is plain light grey. No people. No text, no letters, no numbers, no labels, no arrows, no logos anywhere. Places for BIE's own labels, added later (draw no words): Hari patti x 24 y 40; hari pattiyaan (upar) x 26 y 18; Sucrose x 36 y 44; Sarson ka paudha x 47 y 30; tana x 46 y 62; phalli x 70 y 31; Sarson ke beej x 68 y 48; beej x 77 y 48; Tel x 84 y 50; Sawaal ka nishaan x 62 y 16.",
+    "svg": "",
+    "library": "",
+    "same_as": "",
+    "turn": 0,
+    "steps": [],
+    "parts": [
+     {
+      "id": "sucrose",
+      "name": "Sucrose",
+      "looks": "six small beads in a row inside the cut-open cream vein of the big leaf, pale-blue and lime-green in pairs (three sucrose)",
+      "seen": "",
+      "state": 0
+     }
+    ]
+   },
+   "dive": {
+    "x": -1,
+    "y": -1
+   },
+   "enter": "",
+   "mood": "",
+   "sentences": [
+    {
+     "roman": "Ab sarson ke khet ko yaad karo.",
+     "voice": "अब सरसों के खेत को याद करो।",
+     "pins": [
+      {
+       "label": "Sarson ka paudha",
+       "x": 44.5,
+       "y": 39.3,
+       "card": false,
+       "bubble": false
+      }
+     ],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 45,
+      "y": 45,
+      "scale": 1.25
+     },
+     "moves": [
+      {
+       "what": "dot",
+       "colour": "gold",
+       "label": "",
+       "points": [
+        [
+         31.0,
+         55.8
+        ],
+        [
+         43.5,
+         55.8
+        ],
+        [
+         45.5,
+         54.2
+        ],
+        [
+         50.5,
+         49.3
+        ],
+        [
+         57.0,
+         49.5
+        ],
+        [
+         66.0,
+         49.5
+        ]
+       ],
+       "count": 7,
+       "ms": 7000,
+       "loop": true,
+       "to": "",
+       "by": "",
+       "size": 0
+      }
+     ],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "prerequisite",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [
+      {
+       "id": "area7",
+       "kind": "area",
+       "points": [
+        [
+         72.5,
+         23.3
+        ],
+        [
+         65.3,
+         30.6
+        ],
+        [
+         63.3,
+         31.1
+        ],
+        [
+         62.2,
+         33.1
+        ],
+        [
+         61.1,
+         32.8
+        ],
+        [
+         60.3,
+         34.2
+        ],
+        [
+         56.2,
+         36.1
+        ],
+        [
+         50.5,
+         36.9
+        ],
+        [
+         45.5,
+         43.6
+        ],
+        [
+         44.8,
+         42.8
+        ],
+        [
+         44.8,
+         37.5
+        ],
+        [
+         46.2,
+         28.6
+        ],
+        [
+         45.8,
+         27.8
+        ],
+        [
+         44.5,
+         37.2
+        ],
+        [
+         44.5,
+         53.6
+        ],
+        [
+         45.2,
+         53.3
+        ],
+        [
+         45.3,
+         45.8
+        ],
+        [
+         50.2,
+         37.8
+        ],
+        [
+         63.0,
+         33.6
+        ],
+        [
+         63.9,
+         31.9
+        ],
+        [
+         70.6,
+         26.7
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "on": "sarson"
+      }
+     ],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "hush": true
+    },
+    {
+     "roman": "Uski hari pattiyaan photosynthesis se sugar banati hain.",
+     "voice": "उसकी हरी पत्तियाँ फ़ोटोसिंथेसिस से शुगर बनाती हैं।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 27,
+      "y": 56,
+      "scale": 1.25
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "prerequisite",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [
+      {
+       "id": "area8",
+       "kind": "area",
+       "points": [
+        [
+         34.1,
+         48.6
+        ],
+        [
+         28.6,
+         40.0
+        ],
+        [
+         26.4,
+         38.9
+        ],
+        [
+         25.5,
+         39.7
+        ],
+        [
+         21.2,
+         38.3
+        ],
+        [
+         20.2,
+         40.8
+        ],
+        [
+         18.3,
+         39.4
+        ],
+        [
+         16.9,
+         41.1
+        ],
+        [
+         15.5,
+         40.0
+        ],
+        [
+         14.2,
+         41.7
+        ],
+        [
+         14.1,
+         43.9
+        ],
+        [
+         12.8,
+         44.4
+        ],
+        [
+         10.2,
+         50.8
+        ],
+        [
+         7.5,
+         54.7
+        ],
+        [
+         6.1,
+         65.3
+        ],
+        [
+         11.1,
+         63.3
+        ],
+        [
+         11.9,
+         64.4
+        ],
+        [
+         11.1,
+         66.7
+        ],
+        [
+         11.6,
+         71.1
+        ],
+        [
+         13.0,
+         71.4
+        ],
+        [
+         14.4,
+         73.6
+        ],
+        [
+         21.1,
+         68.1
+        ],
+        [
+         24.1,
+         69.2
+        ],
+        [
+         25.9,
+         73.1
+        ],
+        [
+         27.7,
+         71.4
+        ],
+        [
+         28.1,
+         68.3
+        ],
+        [
+         29.5,
+         66.1
+        ],
+        [
+         30.3,
+         60.3
+        ],
+        [
+         31.4,
+         58.6
+        ],
+        [
+         23.1,
+         56.9
+        ],
+        [
+         22.3,
+         55.3
+        ],
+        [
+         25.8,
+         53.3
+        ],
+        [
+         29.2,
+         53.3
+        ],
+        [
+         29.8,
+         51.4
+        ],
+        [
+         32.7,
+         52.5
+        ],
+        [
+         32.2,
+         50.8
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "on": "hari"
+      }
+     ],
+     "unsketch": [
+      {
+       "id": "area7",
+       "how": "fade",
+       "on": ""
+      }
+     ],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "hush": true
+    },
+    {
+     "roman": "Aur beej tak woh zyadatar sugar hi bhejti hain, sucrose ke roop mein.",
+     "voice": "और बीज तक वो ज़्यादातर शुगर ही भेजती हैं, सुक्रोज़ के रूप में।",
+     "pins": [
+      {
+       "label": "sucrose",
+       "x": 34.8,
+       "y": 52.9,
+       "card": false,
+       "bubble": false
+      }
+     ],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 45,
+      "y": 52,
+      "scale": 1.1
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [
+      {
+       "part": "sucrose",
+       "do": "go",
+       "toward": [
+        69.5,
+        49.8
+       ],
+       "turns": 0,
+       "rider": "",
+       "with_part": "",
+       "follow": false
+      }
+     ],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [],
+     "unsketch": [
+      {
+       "id": "area8",
+       "how": "fade",
+       "on": ""
+      }
+     ],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "hush": true
+    }
+   ],
+   "frame": {
+    "things": [
+     [
+      44.5,
+      23.3,
+      72.5,
+      53.6
+     ],
+     [
+      6.1,
+      38.3,
+      34.1,
+      73.6
+     ],
+     [
+      23.0,
+      9.7,
+      33.6,
+      21.1
+     ],
+     [
+      40.3,
+      28.6,
+      44.8,
+      91.1
+     ],
+     [
+      50.0,
+      44.7,
+      93.4,
+      55.3
+     ],
+     [
+      57.0,
+      47.8,
+      83.6,
+      52.5
+     ],
+     [
+      57.0,
+      47.8,
+      83.6,
+      52.5
+     ],
+     [
+      82.0,
+      45.6,
+      85.5,
+      51.7
+     ],
+     [
+      29.5,
+      53.5,
+      40.0,
+      58.5
+     ]
+    ],
+    "subject": [
+     6.1,
+     9.7,
+     93.4,
+     91.1
+    ]
+   }
+  },
+  {
+   "id": "S7",
+   "title": "Kolhu",
+   "key": "Par pake beej ko kolhu mein pelo, toh usse tel nikalta hai.",
+   "covers": [],
+   "place": "Kolhu",
+   "aside": true,
+   "analogy": false,
+   "visual": {
+    "type": "cutaway",
+    "image_prompt": "16:9 photoreal 3D cutaway render, like a museum science diorama model, on a plain soft light-grey studio background, simple clear shapes, even soft light, everything sharp. A small traditional Indian oil press (kolhu) seen exactly from the front, whole, in the middle of the picture with room on every side: a wide wooden funnel-shaped hopper on top, its open mouth at x 50 y 16 (from x 40 to x 60, y 12 to y 22); below it a dark-brown wooden press body standing on four short legs (from x 32 to x 68, y 22 to y 60), its front panel cut away so the inside shows; inside, at the centre, a big round iron screw wheel with spiral flights, seen end-on and face-on, its axle pointing straight at the camera, perfectly round (centre x 50 y 41, from x 44 to x 56, y 30 to y 52). A short metal spout sticks out of the body's lower right side (from x 60 y 60 to x 67 y 62); a smooth golden stream of oil falls from its tip (x 68, y 64 to y 72) into a round brass pot standing on the ground below (centre x 68 y 77, from x 62 to x 74, y 72 to y 82). On the upper left, on a small wooden stand beside the hopper, a brass bowl heaped with small round dark-brown mustard seeds, tilted towards the hopper's mouth (x 26, y 18). Open clear background to the right of the press at x 84 y 36. The bottom of the picture below y 84 is plain light grey. No people, no hands. No text, no letters, no numbers, no logos anywhere. Places for BIE's own labels, added later (draw no words): Sarson ke beej x 26 y 18; kolhu ka munh (upar) x 50 y 16; pench x 50 y 41; Kolhu x 37 y 52; tel ki nali x 63 y 61; Tel x 68 y 68; bartan (neeche) x 68 y 78.",
+    "svg": "",
+    "library": "",
+    "same_as": "",
+    "turn": 0,
+    "steps": [],
+    "parts": [
+     {
+      "id": "pench",
+      "name": "pench",
+      "looks": "the round iron screw wheel with curved spiral flights and a central hub, face-on, its axle toward the camera, inside the cut-open press body (39.5-55.5 x, 37.5-68.5 y)",
+      "seen": "front",
+      "state": 0
+     }
+    ]
+   },
+   "dive": {
+    "x": -1,
+    "y": -1
+   },
+   "enter": "",
+   "mood": "",
+   "sentences": [
+    {
+     "roman": "Par pake beej ko kolhu mein pelo, toh usse tel nikalta hai.",
+     "voice": "पर पके बीज को कोल्हू में पेलो, तो उससे तेल निकलता है।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 48,
+      "y": 49,
+      "scale": 1.0
+     },
+     "moves": [
+      {
+       "what": "drop",
+       "colour": "gold",
+       "label": "",
+       "points": [
+        [
+         47.0,
+         64.0
+        ],
+        [
+         55.0,
+         68.0
+        ],
+        [
+         62.0,
+         70.5
+        ],
+        [
+         65.6,
+         76.0
+        ],
+        [
+         66.4,
+         83.0
+        ]
+       ],
+       "count": 7,
+       "ms": 7000,
+       "loop": true,
+       "to": "",
+       "by": "",
+       "size": 0,
+       "how": "chhod"
+      },
+      {
+       "what": "drop",
+       "colour": "gold",
+       "label": "",
+       "points": [
+        [
+         30.3,
+         10.0
+        ],
+        [
+         47.0,
+         20.0
+        ],
+        [
+         47.2,
+         53.0
+        ],
+        [
+         63.0,
+         71.0
+        ],
+        [
+         66.4,
+         88.0
+        ]
+       ],
+       "count": 1,
+       "ms": 4099,
+       "loop": false,
+       "to": "",
+       "by": "",
+       "size": 2.0,
+       "how": "chhod"
+      }
+     ],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [
+      {
+       "part": "pench",
+       "do": "spin",
+       "toward": [],
+       "turns": 0,
+       "rider": "",
+       "with_part": "",
+       "follow": false
+      }
+     ],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [
+      {
+       "kind": "whoosh",
+       "on": "tel"
+      }
+     ],
+     "voices": [],
+     "hush": true
+    }
+   ],
+   "frame": {
+    "things": [
+     [
+      23.4,
+      2.8,
+      37.8,
+      16.9
+     ],
+     [
+      32.2,
+      16.4,
+      62.2,
+      31.7
+     ],
+     [
+      30.9,
+      36.7,
+      35.8,
+      76.4
+     ],
+     [
+      60.5,
+      68.1,
+      65.8,
+      74.4
+     ],
+     [
+      59.5,
+      74.2,
+      65.6,
+      90.3
+     ],
+     [
+      39.5,
+      37.5,
+      55.5,
+      68.5
+     ]
+    ],
+    "subject": [
+     23.4,
+     2.8,
+     65.8,
+     90.3
+    ]
+   }
+  },
+  {
+   "id": "S8",
+   "title": "Tel wale beej",
+   "key": "Dekho, beej ka sabse bada bhandaar tel hi hai.",
+   "covers": [],
+   "place": "Tel wale beej",
+   "aside": false,
+   "visual": {
+    "type": "cutaway",
+    "image_prompt": "16:9 scientific cutaway illustration in the style of a university botany textbook: matte natural textures, soft slightly irregular surfaces, gentle natural light with soft shadows, on a plain soft warm-white background, never glossy or shiny. One mustard seed, greatly enlarged and cut cleanly in half, its cut face towards the viewer, in the middle of the picture (centre x 54 y 42, from x 36 to x 72, y 12 to y 72): a thin dark reddish-brown seed coat round its edge; inside, the folded cream-yellow seed leaves fill almost the whole seed, with the small curved embryo axis along one side; on the cut face the tissue shows as many small cells, and each cell is packed with many small round golden oil droplets that take up most of its room, with a few small grey grains between them. At the lower left (x 20, y 64) a small heap of whole round dark-brown mustard seeds, much smaller, for size. Open clear background on the right at x 86 y 30. The bottom 15 % of the picture is plain. No text, no letters, no numbers, no labels, no arrows, no logos anywhere. Places for BIE's own labels, added later (draw no words): Tel on the oil-filled cut face, x 54 y 42; Sarson ke beej at the small heap, x 20 y 64.",
+    "svg": "",
+    "library": "",
+    "same_as": "",
+    "turn": 0,
+    "steps": [],
+    "parts": []
+   },
+   "dive": {
+    "x": -1,
+    "y": -1
+   },
+   "enter": "",
+   "mood": "",
+   "sentences": [
+    {
+     "roman": "Dekho, beej ka sabse bada bhandaar tel hi hai.",
+     "voice": "देखो, बीज का सबसे बड़ा भंडार तेल ही है।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 30,
+      "y": 66,
+      "scale": 1.1
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [
+      {
+       "id": "area11",
+       "kind": "area",
+       "points": [
+        [
+         21.9,
+         73.6
+        ],
+        [
+         21.6,
+         72.5
+        ],
+        [
+         20.3,
+         73.3
+        ],
+        [
+         19.7,
+         72.5
+        ],
+        [
+         19.8,
+         69.4
+        ],
+        [
+         18.9,
+         70.0
+        ],
+        [
+         17.8,
+         68.6
+        ],
+        [
+         16.6,
+         69.4
+        ],
+        [
+         15.9,
+         68.1
+        ],
+        [
+         16.9,
+         66.7
+        ],
+        [
+         15.8,
+         66.9
+        ],
+        [
+         14.2,
+         65.0
+        ],
+        [
+         13.0,
+         66.1
+        ],
+        [
+         11.4,
+         68.9
+        ],
+        [
+         6.1,
+         74.4
+        ],
+        [
+         4.4,
+         77.5
+        ],
+        [
+         4.8,
+         78.6
+        ],
+        [
+         5.6,
+         78.6
+        ],
+        [
+         6.1,
+         77.5
+        ],
+        [
+         6.6,
+         77.5
+        ],
+        [
+         6.4,
+         76.7
+        ],
+        [
+         7.0,
+         75.3
+        ],
+        [
+         8.3,
+         74.7
+        ],
+        [
+         8.9,
+         76.1
+        ],
+        [
+         7.7,
+         77.8
+        ],
+        [
+         6.9,
+         77.8
+        ],
+        [
+         7.7,
+         80.0
+        ],
+        [
+         8.8,
+         80.0
+        ],
+        [
+         9.1,
+         78.1
+        ],
+        [
+         9.8,
+         76.9
+        ],
+        [
+         10.5,
+         76.9
+        ],
+        [
+         11.1,
+         77.8
+        ],
+        [
+         11.2,
+         79.4
+        ],
+        [
+         12.5,
+         79.4
+        ],
+        [
+         13.4,
+         81.4
+        ],
+        [
+         14.5,
+         81.7
+        ],
+        [
+         15.5,
+         80.3
+        ],
+        [
+         16.2,
+         80.8
+        ],
+        [
+         17.5,
+         80.6
+        ],
+        [
+         19.4,
+         75.8
+        ],
+        [
+         21.4,
+         75.6
+        ],
+        [
+         21.9,
+         75.0
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "on": "beej"
+      }
+     ],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": []
+    }
+   ],
+   "frame": {
+    "things": [
+     [
+      4.4,
+      65.0,
+      21.9,
+      81.7
+     ]
+    ],
+    "subject": [
+     4.4,
+     65.0,
+     21.9,
+     81.7
+    ]
+   }
+  },
+  {
+   "id": "S9",
+   "title": "Sarson ka khet",
+   "key": "Toh socho, patti ne beej ko sugar bheji, par beej mein tel bhar gaya; toh sugar se tel bana kaise?",
+   "covers": [],
+   "place": "Sarson ka khet",
+   "aside": true,
+   "analogy": false,
+   "visual": {
+    "type": "cutaway",
+    "image_prompt": "16:9 photoreal 3D cutaway render, like a museum science diorama model, on a plain soft light-grey studio background, simple clear shapes, even soft light, everything sharp. On a low rectangular base (from x 6 to x 94, y 72 to y 80) stands a small patch of a mustard field: rows of short mustard plants in full yellow bloom along the back of the base. In front, one large mustard plant, whole, seen from the side and made larger than life so its parts are clear: its green stem rises from the base at x 46 y 78 to small yellow flowers at x 48 y 10; the stem is cut open along its length on the front so a pale cream inner channel shows running up and down inside it (x 44 to x 48, y 24 to y 76). On the left, broad green mustard leaves: one large leaf in front whose blade spreads from the stem to the left (blade centre x 24 y 40, from x 10 to x 40, y 28 to y 52), its main vein cut open to show the same pale channel joining the stem's channel at x 42 y 46; smaller green leaves higher up at x 26 y 18. Inside the large leaf's cut vein, near where it joins the stem (x 36 y 44), a small cluster of tiny paired beads, each a pale-blue bead joined to a lime-green bead (the sugar). On the right, long slender green pods on short stalks branch from the upper stem and point up and to the right (from x 56 to x 86, y 22 to y 40, centre x 70 y 31); one large pod in front lies across at y 48 from x 60 to x 86, split open along its length with one wall removed, showing a row of about ten round dark-brown seeds inside it (row centre x 72 y 48); the last seed at the pod's right end (x 84 y 50) is cut in half, its inside pale golden and oily. Open clear background above the pods at x 62 y 16. The bottom 15 % of the picture is plain light grey. No people. No text, no letters, no numbers, no labels, no arrows, no logos anywhere. Places for BIE's own labels, added later (draw no words): Hari patti x 24 y 40; hari pattiyaan (upar) x 26 y 18; Sucrose x 36 y 44; Sarson ka paudha x 47 y 30; tana x 46 y 62; phalli x 70 y 31; Sarson ke beej x 68 y 48; beej x 77 y 48; Tel x 84 y 50; Sawaal ka nishaan x 62 y 16.",
+    "svg": "",
+    "library": "",
+    "same_as": "S6",
+    "turn": 0,
+    "steps": [],
+    "parts": []
+   },
+   "dive": {
+    "x": -1,
+    "y": -1
+   },
+   "enter": "",
+   "mood": "",
+   "sentences": [
+    {
+     "roman": "Toh socho, patti ne beej ko sugar bheji, par beej mein tel bhar gaya; toh sugar se tel bana kaise?",
+     "voice": "तो सोचो, पत्ती ने बीज को शुगर भेजी, पर बीज में तेल भर गया; तो शुगर से तेल बना कैसे?",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 63,
+      "y": 54,
+      "scale": 1.1
+     },
+     "moves": [
+      {
+       "what": "dot",
+       "colour": "gold",
+       "label": "",
+       "points": [
+        [
+         31.0,
+         55.8
+        ],
+        [
+         43.5,
+         55.8
+        ],
+        [
+         45.5,
+         54.2
+        ],
+        [
+         50.5,
+         49.3
+        ],
+        [
+         57.0,
+         49.5
+        ],
+        [
+         66.0,
+         49.5
+        ]
+       ],
+       "count": 7,
+       "ms": 7000,
+       "loop": true,
+       "to": "",
+       "by": "",
+       "size": 0
+      }
+     ],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [
+      {
+       "id": "chamak12",
+       "kind": "sparkle",
+       "points": [
+        [
+         69.5,
+         49.8
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "on": "sugar"
+      },
+      {
+       "id": "khula12",
+       "kind": "text",
+       "points": [
+        [
+         40.8,
+         45.9
+        ]
+       ],
+       "text": "?",
+       "style": "gold",
+       "on": "sugar"
+      }
+     ],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "hush": true
+    },
+    {
+     "roman": "Sugar se tel bana kaise, yahi aaj ka sawaal hai.",
+     "voice": "शुगर से तेल बना कैसे, यही आज का सवाल है।",
+     "pins": [
+      {
+       "label": "Tel",
+       "x": 83.8,
+       "y": 42.7,
+       "card": false,
+       "bubble": false
+      },
+      {
+       "label": "Sawaal ka nishaan",
+       "x": 67.0,
+       "y": 60.0,
+       "card": false,
+       "bubble": false
+      }
+     ],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 50,
+      "y": 50,
+      "scale": 1.0
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [
+      {
+       "id": "naksha13",
+       "kind": "arrow",
+       "points": [
+        [
+         6.0,
+         24.0
+        ],
+        [
+         20.0,
+         24.0
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "on": "aaj"
+      },
+      {
+       "id": "naksha13",
+       "kind": "arrow",
+       "points": [
+        [
+         20.0,
+         24.0
+        ],
+        [
+         32.0,
+         16.0
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "on": "aaj"
+      },
+      {
+       "id": "naksha13",
+       "kind": "text",
+       "points": [
+        [
+         42.0,
+         16.0
+        ]
+       ],
+       "text": "Sugar se tel, kaise?",
+       "style": "gold",
+       "on": "aaj"
+      }
+     ],
+     "unsketch": [
+      {
+       "id": "chamak12",
+       "how": "fade",
+       "on": ""
+      }
+     ],
+     "board": {
+      "add": [
+       "Sugar se tel, kaise?"
+      ],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "hush": true
+    }
+   ],
+   "frame": {
+    "things": [
+     [
+      44.5,
+      23.3,
+      72.5,
+      53.6
+     ],
+     [
+      6.1,
+      38.3,
+      34.1,
+      73.6
+     ],
+     [
+      23.0,
+      9.7,
+      33.6,
+      21.1
+     ],
+     [
+      40.3,
+      28.6,
+      44.8,
+      91.1
+     ],
+     [
+      50.0,
+      44.7,
+      93.4,
+      55.3
+     ],
+     [
+      57.0,
+      47.8,
+      83.6,
+      52.5
+     ],
+     [
+      57.0,
+      47.8,
+      83.6,
+      52.5
+     ],
+     [
+      82.0,
+      45.6,
+      85.5,
+      51.7
+     ],
+     [
+      29.5,
+      53.5,
+      40.0,
+      58.5
+     ]
+    ],
+    "subject": [
+     6.1,
+     9.7,
+     93.4,
+     91.1
+    ]
+   }
+  },
+  {
+   "id": "S10",
+   "title": "Teen bhandaar",
+   "key": "Iska jawab dhoondhne ke liye hum pehle teen bhandaaron ko respiration ke raaste par aate dekhenge: carbohydrates, fats a",
+   "covers": [],
+   "place": "Teen bhandaar",
+   "aside": true,
+   "analogy": false,
+   "visual": {
+    "type": "photo",
+    "image_prompt": "16:9 real photograph, front view at table height, of three identical wide clear glass storage jars with lids standing in one row on a plain light wooden table, in front of a plain soft off-white wall; soft daylight, everything sharp, natural colour. The left jar (centre x 24 y 46, from x 14 to x 34, y 26 to y 66) is filled with clear golden cooking oil; the middle jar (centre x 50 y 46, from x 40 to x 60, y 26 to y 66) is filled with white starch powder and white sugar crystals; the right jar (centre x 76 y 46, from x 66 to x 86, y 26 to y 66) is filled with whole green moong beans. On the middle jar's lid stands a small classroom ball-and-stick model of a glucose ring: a six-membered ring of black balls joined by pale-blue sticks (x 50 y 16, from y 10 to y 22). The front of the table below the jars is bare and open (x 30 to x 70, y 70 to y 80). The plain wall above the left jar (x 24 y 14), above the right jar (x 78 y 14) and to the right of the model (x 64 y 13) is empty. No people, no hands. No text, no letters, no numbers, no labels on the jars, no logos anywhere. Places for BIE's own labels, added later (draw no words): Fats at the oil jar, x 24 y 46; Carbohydrates at the middle jar, x 50 y 42; carbohydrates (beech) x 50 y 56; Proteins at the moong jar, x 76 y 46; Glucose at the model, x 50 y 16; favoured: glucose x 64 y 13; raaste ki shuruaat (neeche) x 50 y 76; zyada and zyada wali taraf x 38 y 12; kam and kam wali taraf x 80 y 14.",
+    "svg": "",
+    "library": "",
+    "same_as": "",
+    "turn": 0,
+    "steps": [],
+    "parts": []
+   },
+   "dive": {
+    "x": -1,
+    "y": -1
+   },
+   "enter": "",
+   "mood": "",
+   "sentences": [
+    {
+     "roman": "Iska jawab dhoondhne ke liye hum pehle teen bhandaaron ko respiration ke raaste par aate dekhenge: carbohydrates, fats aur proteins.",
+     "voice": "इसका जवाब ढूँढने के लिए हम पहले तीन भंडारों को रेस्पिरेशन के रास्ते पर आते देखेंगे: कार्बोहाइड्रेट्स, फ़ैट्स और प्रोटीन्स।",
+     "pins": [
+      {
+       "label": "Carbohydrates",
+       "x": 50.0,
+       "y": 56.0,
+       "card": false,
+       "bubble": false
+      },
+      {
+       "label": "Fats",
+       "x": 22.4,
+       "y": 59.0,
+       "card": false,
+       "bubble": false
+      }
+     ],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 50,
+      "y": 64,
+      "scale": 1.0
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [
+      {
+       "id": "area14",
+       "kind": "area",
+       "points": [
+        [
+         60.2,
+         53.6
+        ],
+        [
+         60.6,
+         56.7
+        ],
+        [
+         60.8,
+         73.3
+        ],
+        [
+         60.6,
+         75.6
+        ],
+        [
+         59.4,
+         77.8
+        ],
+        [
+         47.0,
+         79.2
+        ],
+        [
+         40.8,
+         78.1
+        ],
+        [
+         39.4,
+         75.6
+        ],
+        [
+         39.7,
+         53.3
+        ],
+        [
+         40.8,
+         50.8
+        ],
+        [
+         47.8,
+         50.0
+        ],
+        [
+         55.0,
+         50.6
+        ],
+        [
+         58.6,
+         51.9
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "on": "carbohydrates"
+      }
+     ],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": []
+    }
+   ],
+   "frame": {
+    "things": [
+     [
+      11.9,
+      53.3,
+      33.0,
+      79.7
+     ],
+     [
+      39.4,
+      50.0,
+      60.8,
+      79.2
+     ],
+     [
+      39.4,
+      50.0,
+      60.8,
+      79.2
+     ],
+     [
+      73.9,
+      50.8,
+      83.9,
+      78.6
+     ],
+     [
+      46.4,
+      16.1,
+      53.9,
+      29.7
+     ]
+    ],
+    "subject": [
+     11.9,
+     16.1,
+     83.9,
+     79.7
+    ]
+   }
+  },
+  {
+   "id": "S11",
+   "title": "Bhandaar se glucose",
+   "key": "Shuruaat us molecule se karte hain jise paudha sabse zyada jalata hai.",
+   "covers": [
+    0
+   ],
+   "place": "Bhandaar se glucose",
+   "aside": false,
+   "visual": {
+    "type": "cutaway",
+    "image_prompt": "16:9 scientific illustration in the style of a university biology textbook: matte natural textures, soft slightly irregular surfaces, gentle natural light with soft shadows, on a plain soft warm-white background, never glossy or shiny. Left: one real potato cut in half (centre x 18 y 46, from x 8 to x 30, y 30 to y 62), its brown skin at the back and its creamy white cut face turned to the right, the cut face dusted with fine white starch grains (x 26, y 42). From the cut face a long chain of linked pale-blue six-membered glucose rings (the starch chain, ball-and-stick, greatly enlarged) curves up and to the right (from x 28 y 38 to x 44 y 24, centre x 36 y 30). In the middle, a loose heap of separate pale-blue six-membered glucose rings (centre x 52 y 48, from x 44 to x 60, y 40 to y 56). Right: the enzyme invertase, a large rounded protein in its true folded structural shape, matte silver-grey with soft green tints, with a clear cleft on its upper-left side (centre x 79 y 46, from x 70 to x 88, y 34 to y 58); held at its cleft, one sucrose: a pale-blue six-membered ring joined through one oxygen to a lime-green five-membered ring (x 70 y 28). Open clear space below the enzyme at x 82 y 68, at the bottom middle below the heap at x 52 y 74, at the top middle at x 52 y 12 and at the lower left at x 26 y 74. The bottom 15 % of the picture is plain. No text, no letters, no numbers, no labels, no arrows, no logos anywhere. Places for BIE's own labels, added later (draw no words): Aaloo x 15 y 50; Starch x 26 y 42; starch ki zanjeer x 36 y 30; Glucose at the heap, x 52 y 48; Sucrose x 70 y 28; Invertase x 80 y 48; Fructose (where it lands after the cut) x 82 y 68; Glycolysis ki seedhi (the way down) x 52 y 74; zyada and zyada wali taraf x 52 y 12; kam and kam wali taraf x 26 y 74.",
+    "svg": "",
+    "library": "",
+    "same_as": "",
+    "turn": 0,
+    "steps": [],
+    "parts": []
+   },
+   "dive": {
+    "x": -1,
+    "y": -1
+   },
+   "enter": "",
+   "mood": "",
+   "sentences": [
+    {
+     "roman": "Shuruaat us molecule se karte hain jise paudha sabse zyada jalata hai.",
+     "voice": "शुरुआत उस मॉलिक्यूल से करते हैं जिसे पौधा सबसे ज़्यादा जलाता है।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 50,
+      "y": 53,
+      "scale": 1.6
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [
+      {
+       "id": "chamak15",
+       "kind": "sparkle",
+       "points": [
+        [
+         50.0,
+         53.0
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "on": "sabse"
+      }
+     ],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": []
+    }
+   ],
+   "frame": {
+    "things": [
+     [
+      11.9,
+      35.8,
+      25.8,
+      71.1
+     ],
+     [
+      65.2,
+      25.0,
+      97.2,
+      71.4
+     ]
+    ],
+    "subject": [
+     11.9,
+     25.0,
+     97.2,
+     71.4
+    ]
+   }
+  },
+  {
+   "id": "S12",
+   "title": "Glycolysis ki seedhi",
+   "key": "Yaad karo, jo molecule respiration mein oxidise hokar, yaani tootkar, energy deta hai, use respiratory substrate kehte h",
+   "covers": [
+    0
+   ],
+   "place": "Glycolysis ki seedhi",
+   "aside": false,
+   "visual": {
+    "type": "cutaway",
+    "image_prompt": "16:9 scientific illustration in the style of a university biochemistry textbook: matte natural textures, gentle natural light with soft shadows, on a plain soft warm-white background, never glossy or shiny. A broad staircase of matte pale-grey stone steps descends diagonally from the upper left to the lower right across the picture, seen from the front and a little above. Each step holds one molecule drawn as a 3D ball-and-stick model in its true chemical shape (black carbon atoms, red oxygen atoms, small white hydrogen atoms, orange phosphorus atoms with their red oxygens), each molecule's bonds softly tinted in its own colour. On the steps, from the top: glucose at x 12 y 12, a six-membered ring tinted pale blue; glucose-6-phosphate at x 21 y 20, the same pale-blue ring with one orange phosphate group on its side carbon; fructose-6-phosphate at x 30 y 28, a five-membered ring tinted lime green with one orange phosphate group; fructose 1,6-bisphosphate at x 39 y 36, the lime-green five-membered ring with an orange phosphate group at each end; on the next step two small three-carbon pieces side by side, each with one orange phosphate group, the left one at x 45 y 44 and the right one (PGAL) at x 53 y 44; pyruvic acid at x 59 y 52, a short three-carbon chain tinted maroon; acetyl CoA at x 66 y 60, two black carbon atoms held on a long violet coenzyme A handle; on a wider landing the Krebs' cycle, a closed circle of eight small molecules tinted turquoise joined round like a ring (centre x 75 y 66, from x 70 to x 80, y 58 to y 74); on the last step the ETS, a short row of four amber protein carriers set in a small slice of pale membrane (centre x 85 y 76, from x 80 to x 90, y 72 to y 80). Off the staircase on the left: one lone fructose molecule, a five-membered ring tinted lime green with no phosphate, standing by itself at x 12 y 46 with open space all round it; one free orange phosphate group (an orange phosphorus atom with four red oxygens) at x 22 y 54. Above the staircase near the top: a small heap of white starch grains with a few pale-blue glucose rings on top (the carbohydrate store) at x 34 y 11. Everything else open and clear background: between the lone fructose and the fructose-6-phosphate step (x 16 to x 28, y 32 to y 42) for a side arrow; at x 44 y 13, x 55 y 24, x 66 y 24 and x 61 y 35 for small molecules drawn later; to the right at x 80 y 48 and x 88 y 38; at the lower left for two rows of words (x 26 y 64 and x 26 y 74); at x 50 y 74 for a count. The bottom 15 % of the picture is plain background. No text, no letters, no numbers, no labels, no arrows, no logos anywhere. Places for BIE's own labels, added later (draw no words): Glucose and glucose (upar) x 12 y 12; glucose-6-phosphate x 21 y 20; fructose-6-phosphate x 30 y 28; PGAL x 53 y 44; pyruvic acid x 59 y 52; acetyl CoA x 66 y 60; Krebs' cycle x 75 y 66; ETS and ETS (neeche) x 85 y 76; fructose (the lone ring, the part that moves) x 12 y 46; bagal se aata teer x 22 y 37; Phosphate x 22 y 54; Carbohydrates and Bhandaar se glucose (the store) x 34 y 11; Energy ki chingari x 44 y 13; ADP x 55 y 24; Pᵢ x 66 y 24; ATP x 61 y 35; CO₂ x 80 y 48; bahar (CO₂) x 88 y 38; glucose → glucose-6-phosphate x 26 y 64; fructose → fructose-6-phosphate x 26 y 74; Carbon x 50 y 74.",
+    "svg": "",
+    "library": "",
+    "same_as": "S2",
+    "turn": 0,
+    "steps": [],
+    "parts": []
+   },
+   "dive": {
+    "x": -1,
+    "y": -1
+   },
+   "enter": "zoom_out",
+   "mood": "",
+   "sentences": [
+    {
+     "roman": "Yaad karo, jo molecule respiration mein oxidise hokar, yaani tootkar, energy deta hai, use respiratory substrate kehte hain.",
+     "voice": "याद करो, जो मॉलिक्यूल रेस्पिरेशन में ऑक्सिडाइज़ होकर, यानी टूटकर, एनर्जी देता है, उसे रेस्पिरेटरी सब्सट्रेट कहते हैं।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 50,
+      "y": 50,
+      "scale": 1.0
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "prerequisite",
+     "real_time": "",
+     "to_step": -1,
+     "words": [
+      {
+       "text": "RESPIRATORY SUBSTRATE",
+       "do": "show",
+       "on": "respiratory",
+       "x": 64.4,
+       "y": 8.3,
+       "parts": [],
+       "to": [],
+       "colour": ""
+      }
+     ],
+     "sketch": [],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [
+      {
+       "kind": "glass",
+       "on": "tootkar"
+      }
+     ],
+     "voices": []
+    }
+   ],
+   "enter_at": {
+    "x": 34,
+    "y": 10
+   },
+   "frame": {
+    "things": [
+     [
+      2.5,
+      44.0,
+      13.5,
+      57.5
+     ]
+    ],
+    "subject": null
+   }
+  },
+  {
+   "id": "S13",
+   "title": "Teen bhandaar",
+   "key": "In sab mein glucose sabse favoured substrate hai.",
+   "covers": [
+    0
+   ],
+   "place": "Teen bhandaar",
+   "aside": true,
+   "analogy": false,
+   "visual": {
+    "type": "photo",
+    "image_prompt": "16:9 real photograph, front view at table height, of three identical wide clear glass storage jars with lids standing in one row on a plain light wooden table, in front of a plain soft off-white wall; soft daylight, everything sharp, natural colour. The left jar (centre x 24 y 46, from x 14 to x 34, y 26 to y 66) is filled with clear golden cooking oil; the middle jar (centre x 50 y 46, from x 40 to x 60, y 26 to y 66) is filled with white starch powder and white sugar crystals; the right jar (centre x 76 y 46, from x 66 to x 86, y 26 to y 66) is filled with whole green moong beans. On the middle jar's lid stands a small classroom ball-and-stick model of a glucose ring: a six-membered ring of black balls joined by pale-blue sticks (x 50 y 16, from y 10 to y 22). The front of the table below the jars is bare and open (x 30 to x 70, y 70 to y 80). The plain wall above the left jar (x 24 y 14), above the right jar (x 78 y 14) and to the right of the model (x 64 y 13) is empty. No people, no hands. No text, no letters, no numbers, no labels on the jars, no logos anywhere. Places for BIE's own labels, added later (draw no words): Fats at the oil jar, x 24 y 46; Carbohydrates at the middle jar, x 50 y 42; carbohydrates (beech) x 50 y 56; Proteins at the moong jar, x 76 y 46; Glucose at the model, x 50 y 16; favoured: glucose x 64 y 13; raaste ki shuruaat (neeche) x 50 y 76; zyada and zyada wali taraf x 38 y 12; kam and kam wali taraf x 80 y 14.",
+    "svg": "",
+    "library": "",
+    "same_as": "S10",
+    "turn": 0,
+    "steps": [],
+    "parts": []
+   },
+   "dive": {
+    "x": -1,
+    "y": -1
+   },
+   "enter": "",
+   "mood": "",
+   "sentences": [
+    {
+     "roman": "In sab mein glucose sabse favoured substrate hai.",
+     "voice": "इन सब में ग्लूकोज़ सबसे फ़ेवर्ड सब्सट्रेट है।",
+     "pins": [
+      {
+       "label": "favoured: glucose",
+       "x": 66.0,
+       "y": 15.0,
+       "card": false,
+       "bubble": false
+      }
+     ],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 50,
+      "y": 53,
+      "scale": 1.0
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [
+      {
+       "id": "chamak17",
+       "kind": "sparkle",
+       "points": [
+        [
+         50.0,
+         22.0
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "on": "sabse"
+      }
+     ],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": []
+    },
+    {
+     "roman": "Favoured yaani pasandida, jise paudha sabse pehle aur sabse zyada istemal karta hai.",
+     "voice": "फ़ेवर्ड यानी पसंदीदा, जिसे पौधा सबसे पहले और सबसे ज़्यादा इस्तेमाल करता है।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 50,
+      "y": 50,
+      "scale": 1.0
+     },
+     "moves": [
+      {
+       "what": "glucose",
+       "colour": "gold",
+       "label": "",
+       "points": [
+        [
+         50.0,
+         62.0
+        ],
+        [
+         50.0,
+         81.0
+        ]
+       ],
+       "count": 1,
+       "ms": 4345,
+       "loop": false,
+       "to": "",
+       "by": "",
+       "size": 2
+      }
+     ],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [
+      {
+       "text": "FAVOURED",
+       "do": "show",
+       "on": "Favoured",
+       "x": 25.0,
+       "y": 19.4,
+       "parts": [],
+       "to": [],
+       "colour": ""
+      }
+     ],
+     "sketch": [],
+     "unsketch": [
+      {
+       "id": "chamak17",
+       "how": "fade",
+       "on": ""
+      }
+     ],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": []
+    },
+    {
+     "roman": "Kyun?",
+     "voice": "क्यों?",
+     "pins": [
+      {
+       "label": "Kyun?",
+       "x": 50,
+       "y": 12,
+       "card": true,
+       "bubble": false
+      }
+     ],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 50,
+      "y": 50,
+      "scale": 1.06
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [
+      {
+       "text": "FAVOURED",
+       "do": "gone",
+       "on": "",
+       "x": 50,
+       "y": 14,
+       "parts": [],
+       "to": [],
+       "colour": ""
+      }
+     ],
+     "sketch": [],
+     "unsketch": [],
+     "board": {
+      "add": [
+       "Kyun?"
+      ],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": []
+    }
+   ],
+   "frame": {
+    "things": [
+     [
+      11.9,
+      53.3,
+      33.0,
+      79.7
+     ],
+     [
+      39.4,
+      50.0,
+      60.8,
+      79.2
+     ],
+     [
+      39.4,
+      50.0,
+      60.8,
+      79.2
+     ],
+     [
+      73.9,
+      50.8,
+      83.9,
+      78.6
+     ],
+     [
+      46.4,
+      16.1,
+      53.9,
+      29.7
+     ]
+    ],
+    "subject": [
+     11.9,
+     16.1,
+     83.9,
+     79.7
+    ]
+   }
+  },
+  {
+   "id": "S14",
+   "title": "Glycolysis ki seedhi",
+   "key": "Kyunki paudhe ka zyadatar khana carbohydrate hai, aur glycolysis glucose se hi shuru hota hai.",
+   "covers": [
+    0
+   ],
+   "place": "Glycolysis ki seedhi",
+   "aside": false,
+   "visual": {
+    "type": "cutaway",
+    "image_prompt": "16:9 scientific illustration in the style of a university biochemistry textbook: matte natural textures, gentle natural light with soft shadows, on a plain soft warm-white background, never glossy or shiny. A broad staircase of matte pale-grey stone steps descends diagonally from the upper left to the lower right across the picture, seen from the front and a little above. Each step holds one molecule drawn as a 3D ball-and-stick model in its true chemical shape (black carbon atoms, red oxygen atoms, small white hydrogen atoms, orange phosphorus atoms with their red oxygens), each molecule's bonds softly tinted in its own colour. On the steps, from the top: glucose at x 12 y 12, a six-membered ring tinted pale blue; glucose-6-phosphate at x 21 y 20, the same pale-blue ring with one orange phosphate group on its side carbon; fructose-6-phosphate at x 30 y 28, a five-membered ring tinted lime green with one orange phosphate group; fructose 1,6-bisphosphate at x 39 y 36, the lime-green five-membered ring with an orange phosphate group at each end; on the next step two small three-carbon pieces side by side, each with one orange phosphate group, the left one at x 45 y 44 and the right one (PGAL) at x 53 y 44; pyruvic acid at x 59 y 52, a short three-carbon chain tinted maroon; acetyl CoA at x 66 y 60, two black carbon atoms held on a long violet coenzyme A handle; on a wider landing the Krebs' cycle, a closed circle of eight small molecules tinted turquoise joined round like a ring (centre x 75 y 66, from x 70 to x 80, y 58 to y 74); on the last step the ETS, a short row of four amber protein carriers set in a small slice of pale membrane (centre x 85 y 76, from x 80 to x 90, y 72 to y 80). Off the staircase on the left: one lone fructose molecule, a five-membered ring tinted lime green with no phosphate, standing by itself at x 12 y 46 with open space all round it; one free orange phosphate group (an orange phosphorus atom with four red oxygens) at x 22 y 54. Above the staircase near the top: a small heap of white starch grains with a few pale-blue glucose rings on top (the carbohydrate store) at x 34 y 11. Everything else open and clear background: between the lone fructose and the fructose-6-phosphate step (x 16 to x 28, y 32 to y 42) for a side arrow; at x 44 y 13, x 55 y 24, x 66 y 24 and x 61 y 35 for small molecules drawn later; to the right at x 80 y 48 and x 88 y 38; at the lower left for two rows of words (x 26 y 64 and x 26 y 74); at x 50 y 74 for a count. The bottom 15 % of the picture is plain background. No text, no letters, no numbers, no labels, no arrows, no logos anywhere. Places for BIE's own labels, added later (draw no words): Glucose and glucose (upar) x 12 y 12; glucose-6-phosphate x 21 y 20; fructose-6-phosphate x 30 y 28; PGAL x 53 y 44; pyruvic acid x 59 y 52; acetyl CoA x 66 y 60; Krebs' cycle x 75 y 66; ETS and ETS (neeche) x 85 y 76; fructose (the lone ring, the part that moves) x 12 y 46; bagal se aata teer x 22 y 37; Phosphate x 22 y 54; Carbohydrates and Bhandaar se glucose (the store) x 34 y 11; Energy ki chingari x 44 y 13; ADP x 55 y 24; Pᵢ x 66 y 24; ATP x 61 y 35; CO₂ x 80 y 48; bahar (CO₂) x 88 y 38; glucose → glucose-6-phosphate x 26 y 64; fructose → fructose-6-phosphate x 26 y 74; Carbon x 50 y 74.",
+    "svg": "",
+    "library": "",
+    "same_as": "S2",
+    "turn": 0,
+    "steps": [],
+    "parts": []
+   },
+   "dive": {
+    "x": -1,
+    "y": -1
+   },
+   "enter": "",
+   "mood": "",
+   "sentences": [
+    {
+     "roman": "Kyunki paudhe ka zyadatar khana carbohydrate hai, aur glycolysis glucose se hi shuru hota hai.",
+     "voice": "क्योंकि पौधे का ज़्यादातर खाना कार्बोहाइड्रेट है, और ग्लाइकोलिसिस ग्लूकोज़ से ही शुरू होता है।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 20,
+      "y": 25,
+      "scale": 1.25
+     },
+     "moves": [
+      {
+       "what": "glucose",
+       "colour": "gold",
+       "label": "",
+       "points": [
+        [
+         11.0,
+         9.0
+        ],
+        [
+         16.0,
+         16.1
+        ]
+       ],
+       "count": 1,
+       "ms": 4836,
+       "loop": false,
+       "to": "glucose-6-phosphate",
+       "by": "",
+       "size": 2
+      }
+     ],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": []
+    }
+   ],
+   "frame": {
+    "things": [
+     [
+      2.5,
+      44.0,
+      13.5,
+      57.5
+     ]
+    ],
+    "subject": null
+   }
+  },
+  {
+   "id": "S15",
+   "title": "Bhandaar se glucose",
+   "key": "Isliye baaki carbohydrates aam taur par pehle glucose mein badle jaate hain, phir respiration mein jaate hain.",
+   "covers": [
+    0
+   ],
+   "place": "Bhandaar se glucose",
+   "aside": false,
+   "visual": {
+    "type": "cutaway",
+    "image_prompt": "16:9 scientific illustration in the style of a university biology textbook: matte natural textures, soft slightly irregular surfaces, gentle natural light with soft shadows, on a plain soft warm-white background, never glossy or shiny. Left: one real potato cut in half (centre x 18 y 46, from x 8 to x 30, y 30 to y 62), its brown skin at the back and its creamy white cut face turned to the right, the cut face dusted with fine white starch grains (x 26, y 42). From the cut face a long chain of linked pale-blue six-membered glucose rings (the starch chain, ball-and-stick, greatly enlarged) curves up and to the right (from x 28 y 38 to x 44 y 24, centre x 36 y 30). In the middle, a loose heap of separate pale-blue six-membered glucose rings (centre x 52 y 48, from x 44 to x 60, y 40 to y 56). Right: the enzyme invertase, a large rounded protein in its true folded structural shape, matte silver-grey with soft green tints, with a clear cleft on its upper-left side (centre x 79 y 46, from x 70 to x 88, y 34 to y 58); held at its cleft, one sucrose: a pale-blue six-membered ring joined through one oxygen to a lime-green five-membered ring (x 70 y 28). Open clear space below the enzyme at x 82 y 68, at the bottom middle below the heap at x 52 y 74, at the top middle at x 52 y 12 and at the lower left at x 26 y 74. The bottom 15 % of the picture is plain. No text, no letters, no numbers, no labels, no arrows, no logos anywhere. Places for BIE's own labels, added later (draw no words): Aaloo x 15 y 50; Starch x 26 y 42; starch ki zanjeer x 36 y 30; Glucose at the heap, x 52 y 48; Sucrose x 70 y 28; Invertase x 80 y 48; Fructose (where it lands after the cut) x 82 y 68; Glycolysis ki seedhi (the way down) x 52 y 74; zyada and zyada wali taraf x 52 y 12; kam and kam wali taraf x 26 y 74.",
+    "svg": "",
+    "library": "",
+    "same_as": "S11",
+    "turn": 0,
+    "steps": [],
+    "parts": []
+   },
+   "dive": {
+    "x": -1,
+    "y": -1
+   },
+   "enter": "zoom_out",
+   "mood": "",
+   "sentences": [
+    {
+     "roman": "Isliye baaki carbohydrates aam taur par pehle glucose mein badle jaate hain, phir respiration mein jaate hain.",
+     "voice": "इसलिए बाक़ी कार्बोहाइड्रेट्स आम तौर पर पहले ग्लूकोज़ में बदले जाते हैं, फिर रेस्पिरेशन में जाते हैं।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 40,
+      "y": 43,
+      "scale": 1.25
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [
+      {
+       "id": "ring21",
+       "kind": "ring",
+       "points": [
+        [
+         50.0,
+         53.0
+        ],
+        [
+         56.5,
+         53.0
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "on": "glucose",
+       "hand": true
+      }
+     ],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [
+      {
+       "kind": "glass",
+       "on": "glucose"
+      }
+     ],
+     "voices": []
+    },
+    {
+     "roman": "Jaise aaloo ka starch glucose ki lambi zanjeer hai, aur tootne par glucose hi deta hai.",
+     "voice": "जैसे आलू का स्टार्च ग्लूकोज़ की लंबी ज़ंजीर है, और टूटने पर ग्लूकोज़ ही देता है।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 32,
+      "y": 47,
+      "scale": 1.5
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [
+      {
+       "id": "ring22",
+       "kind": "ring",
+       "points": [
+        [
+         50.0,
+         53.0
+        ],
+        [
+         56.5,
+         53.0
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "on": "glucose",
+       "hand": true
+      }
+     ],
+     "unsketch": [
+      {
+       "id": "ring21",
+       "how": "fade",
+       "on": ""
+      }
+     ],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [
+      {
+       "kind": "glass",
+       "on": "tootne"
+      }
+     ],
+     "voices": []
+    },
+    {
+     "roman": "Aur patti se aaya sucrose invertase enzyme se tootkar glucose aur fructose deta hai.",
+     "voice": "और पत्ती से आया सुक्रोज़ इनवर्टेज़ एंज़ाइम से टूटकर ग्लूकोज़ और फ़्रक्टोज़ देता है।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 69,
+      "y": 42,
+      "scale": 1.1
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [
+      {
+       "id": "ring23",
+       "kind": "ring",
+       "points": [
+        [
+         74.3,
+         32.5
+        ],
+        [
+         80.8,
+         32.5
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "on": "fructose",
+       "hand": true
+      }
+     ],
+     "unsketch": [
+      {
+       "id": "ring22",
+       "how": "fade",
+       "on": ""
+      }
+     ],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [
+      {
+       "kind": "glass",
+       "on": "tootkar"
+      }
+     ],
+     "voices": []
+    },
+    {
+     "roman": "Ab dekho, 'aam taur par' shabd mein ek baareek baat chhupi hai.",
+     "voice": "अब देखो, 'आम तौर पर' शब्द में एक बारीक बात छुपी है।",
+     "pins": [
+      {
+       "label": "aam taur par",
+       "x": 50,
+       "y": 12,
+       "card": true,
+       "bubble": false
+      }
+     ],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 50,
+      "y": 50,
+      "scale": 1.0
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [
+      {
+       "id": "lens24",
+       "kind": "lens",
+       "points": [
+        [
+         66.3,
+         32.5
+        ],
+        [
+         82.3,
+         32.5
+        ]
+       ],
+       "text": "",
+       "style": "ink",
+       "on": "taur"
+      },
+      {
+       "id": "chamak24",
+       "kind": "sparkle",
+       "points": [
+        [
+         74.3,
+         32.5
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "on": "taur"
+      }
+     ],
+     "unsketch": [
+      {
+       "id": "ring23",
+       "how": "fade",
+       "on": ""
+      }
+     ],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": []
+    }
+   ],
+   "enter_at": {
+    "x": 50,
+    "y": 78
+   },
+   "frame": {
+    "things": [
+     [
+      11.9,
+      35.8,
+      25.8,
+      71.1
+     ],
+     [
+      65.2,
+      25.0,
+      97.2,
+      71.4
+     ]
+    ],
+    "subject": [
+     11.9,
+     25.0,
+     97.2,
+     71.4
+    ]
+   }
+  },
+  {
+   "id": "S16",
+   "title": "Glycolysis ki seedhi",
+   "key": "Fructose ko pehle glucose banne ki zaroorat nahi padti.",
+   "covers": [
+    0
+   ],
+   "place": "Glycolysis ki seedhi",
+   "aside": false,
+   "visual": {
+    "type": "cutaway",
+    "image_prompt": "16:9 scientific illustration in the style of a university biochemistry textbook: matte natural textures, gentle natural light with soft shadows, on a plain soft warm-white background, never glossy or shiny. A broad staircase of matte pale-grey stone steps descends diagonally from the upper left to the lower right across the picture, seen from the front and a little above. Each step holds one molecule drawn as a 3D ball-and-stick model in its true chemical shape (black carbon atoms, red oxygen atoms, small white hydrogen atoms, orange phosphorus atoms with their red oxygens), each molecule's bonds softly tinted in its own colour. On the steps, from the top: glucose at x 12 y 12, a six-membered ring tinted pale blue; glucose-6-phosphate at x 21 y 20, the same pale-blue ring with one orange phosphate group on its side carbon; fructose-6-phosphate at x 30 y 28, a five-membered ring tinted lime green with one orange phosphate group; fructose 1,6-bisphosphate at x 39 y 36, the lime-green five-membered ring with an orange phosphate group at each end; on the next step two small three-carbon pieces side by side, each with one orange phosphate group, the left one at x 45 y 44 and the right one (PGAL) at x 53 y 44; pyruvic acid at x 59 y 52, a short three-carbon chain tinted maroon; acetyl CoA at x 66 y 60, two black carbon atoms held on a long violet coenzyme A handle; on a wider landing the Krebs' cycle, a closed circle of eight small molecules tinted turquoise joined round like a ring (centre x 75 y 66, from x 70 to x 80, y 58 to y 74); on the last step the ETS, a short row of four amber protein carriers set in a small slice of pale membrane (centre x 85 y 76, from x 80 to x 90, y 72 to y 80). Off the staircase on the left: one lone fructose molecule, a five-membered ring tinted lime green with no phosphate, standing by itself at x 12 y 46 with open space all round it; one free orange phosphate group (an orange phosphorus atom with four red oxygens) at x 22 y 54. Above the staircase near the top: a small heap of white starch grains with a few pale-blue glucose rings on top (the carbohydrate store) at x 34 y 11. Everything else open and clear background: between the lone fructose and the fructose-6-phosphate step (x 16 to x 28, y 32 to y 42) for a side arrow; at x 44 y 13, x 55 y 24, x 66 y 24 and x 61 y 35 for small molecules drawn later; to the right at x 80 y 48 and x 88 y 38; at the lower left for two rows of words (x 26 y 64 and x 26 y 74); at x 50 y 74 for a count. The bottom 15 % of the picture is plain background. No text, no letters, no numbers, no labels, no arrows, no logos anywhere. Places for BIE's own labels, added later (draw no words): Glucose and glucose (upar) x 12 y 12; glucose-6-phosphate x 21 y 20; fructose-6-phosphate x 30 y 28; PGAL x 53 y 44; pyruvic acid x 59 y 52; acetyl CoA x 66 y 60; Krebs' cycle x 75 y 66; ETS and ETS (neeche) x 85 y 76; fructose (the lone ring, the part that moves) x 12 y 46; bagal se aata teer x 22 y 37; Phosphate x 22 y 54; Carbohydrates and Bhandaar se glucose (the store) x 34 y 11; Energy ki chingari x 44 y 13; ADP x 55 y 24; Pᵢ x 66 y 24; ATP x 61 y 35; CO₂ x 80 y 48; bahar (CO₂) x 88 y 38; glucose → glucose-6-phosphate x 26 y 64; fructose → fructose-6-phosphate x 26 y 74; Carbon x 50 y 74.",
+    "svg": "",
+    "library": "",
+    "same_as": "S2",
+    "turn": 0,
+    "steps": [],
+    "parts": [
+     {
+      "id": "fructose",
+      "name": "Fructose",
+      "looks": "the lone lime-green five-membered fructose ring (ball-and-stick, no phosphate) standing by itself on the open background left of the staircase",
+      "seen": "front",
+      "state": 0
+     }
+    ]
+   },
+   "dive": {
+    "x": -1,
+    "y": -1
+   },
+   "enter": "zoom_out",
+   "mood": "",
+   "sentences": [
+    {
+     "roman": "Fructose ko pehle glucose banne ki zaroorat nahi padti.",
+     "voice": "फ़्रक्टोज़ को पहले ग्लूकोज़ बनने की ज़रूरत नहीं पड़ती।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 20,
+      "y": 30,
+      "scale": 1.1
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [
+      {
+       "id": "nahiraah25",
+       "kind": "arrow",
+       "points": [
+        [
+         8.5,
+         50.0
+        ],
+        [
+         11.0,
+         9.0
+        ]
+       ],
+       "text": "",
+       "style": "thought",
+       "on": "zaroorat"
+      },
+      {
+       "id": "cross25",
+       "kind": "icon",
+       "points": [
+        [
+         9.8,
+         29.5
+        ]
+       ],
+       "style": "red",
+       "on": "nahi",
+       "icon": "x",
+       "size": 6,
+       "text": ""
+      }
+     ],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": []
+    },
+    {
+     "roman": "Woh fructose-6-phosphate bankar seedha glycolysis mein aa jaata hai.",
+     "voice": "वो फ़्रक्टोज़ सिक्स फ़ॉस्फ़ेट बनकर सीधा ग्लाइकोलिसिस में आ जाता है।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 20,
+      "y": 47,
+      "scale": 1.1
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [
+      {
+       "part": "fructose",
+       "do": "go",
+       "toward": [
+        28.0,
+        26.5
+       ],
+       "turns": 0,
+       "rider": "",
+       "with_part": "",
+       "follow": false
+      }
+     ],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [],
+     "unsketch": [
+      {
+       "id": "cross25",
+       "how": "fade",
+       "on": ""
+      },
+      {
+       "id": "nahiraah25",
+       "how": "fade",
+       "on": ""
+      }
+     ],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": []
+    },
+    {
+     "roman": "Yaad karo, glucose pehle glucose-6-phosphate banta hai, phir fructose-6-phosphate.",
+     "voice": "याद करो, ग्लूकोज़ पहले ग्लूकोज़ सिक्स फ़ॉस्फ़ेट बनता है, फिर फ़्रक्टोज़ सिक्स फ़ॉस्फ़ेट।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 20,
+      "y": 29,
+      "scale": 1.1
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "prerequisite",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [
+      {
+       "id": "ring27",
+       "kind": "ring",
+       "points": [
+        [
+         17.0,
+         64.0
+        ],
+        [
+         23.5,
+         64.0
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "on": "glucose-6-phosphate",
+       "hand": true
+      }
+     ],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": []
+    },
+    {
+     "roman": "Fructose isi doosre kadam par aakar jud jaata hai.",
+     "voice": "फ़्रक्टोज़ इसी दूसरे क़दम पर आकर जुड़ जाता है।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 23,
+      "y": 30,
+      "scale": 1.25
+     },
+     "moves": [
+      {
+       "what": "drop",
+       "colour": "green",
+       "label": "",
+       "points": [
+        [
+         28.0,
+         26.5
+        ],
+        [
+         13.0,
+         46.0
+        ],
+        [
+         21.0,
+         35.0
+        ],
+        [
+         28.0,
+         26.5
+        ]
+       ],
+       "count": 1,
+       "ms": 3362,
+       "loop": false,
+       "to": "",
+       "by": "",
+       "size": 2.0
+      }
+     ],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [],
+     "unsketch": [
+      {
+       "id": "ring27",
+       "how": "fade",
+       "on": ""
+      }
+     ],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": []
+    },
+    {
+     "roman": "Toh exam ke liye yaad rakho: glucose se glucose-6-phosphate, aur fructose se fructose-6-phosphate.",
+     "voice": "तो एग्ज़ाम के लिए याद रखो: ग्लूकोज़ से ग्लूकोज़ सिक्स फ़ॉस्फ़ेट, और फ़्रक्टोज़ से फ़्रक्टोज़ सिक्स फ़ॉस्फ़ेट।",
+     "pins": [
+      {
+       "label": "glucose → glucose-6-phosphate",
+       "x": 28.0,
+       "y": 72.0,
+       "card": false,
+       "bubble": false
+      },
+      {
+       "label": "fructose → fructose-6-phosphate",
+       "x": 28.0,
+       "y": 76,
+       "card": false,
+       "bubble": false
+      }
+     ],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 20,
+      "y": 26,
+      "scale": 1.0
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [
+      {
+       "id": "chamak29",
+       "kind": "sparkle",
+       "points": [
+        [
+         11.0,
+         9.0
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "on": "exam"
+      },
+      {
+       "id": "area29",
+       "kind": "area",
+       "points": [
+        [
+         0.0,
+         23.6
+        ],
+        [
+         0.0,
+         99.7
+        ],
+        [
+         99.8,
+         99.7
+        ],
+        [
+         99.8,
+         87.8
+        ],
+        [
+         52.0,
+         88.3
+        ],
+        [
+         20.3,
+         43.1
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "on": "glucose"
+      },
+      {
+       "id": "exam29",
+       "kind": "icon",
+       "points": [
+        [
+         7.0,
+         10.0
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "on": "exam",
+       "icon": "star",
+       "size": 5
+      }
+     ],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": []
+    },
+    {
+     "roman": "Glucose ka aage ka safar aap jaante ho: pyruvic acid, acetyl CoA, Krebs' cycle aur ETS.",
+     "voice": "ग्लूकोज़ का आगे का सफ़र आप जानते हो: पाइरुविक एसिड, एसिटाइल को ए, क्रेब्स साइकिल और ई टी एस।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 58,
+      "y": 59,
+      "scale": 1.1
+     },
+     "moves": [
+      {
+       "what": "glucose",
+       "colour": "gold",
+       "label": "",
+       "points": [
+        [
+         48.0,
+         42.0
+        ],
+        [
+         49.0,
+         50.0
+        ],
+        [
+         52.0,
+         58.5
+        ],
+        [
+         67.5,
+         67.5
+        ]
+       ],
+       "count": 1,
+       "ms": 2858,
+       "loop": false,
+       "to": "Krebs' cycle",
+       "by": "",
+       "size": 2,
+       "how": "raasta"
+      }
+     ],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "prerequisite",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [
+      {
+       "id": "raah30",
+       "kind": "line",
+       "points": [
+        [
+         48.0,
+         42.0
+        ],
+        [
+         49.0,
+         50.0
+        ],
+        [
+         52.0,
+         58.5
+        ],
+        [
+         67.5,
+         67.5
+        ]
+       ],
+       "text": "",
+       "style": "road",
+       "on": "aage"
+      }
+     ],
+     "unsketch": [
+      {
+       "id": "area29",
+       "how": "fade",
+       "on": ""
+      },
+      {
+       "id": "chamak29",
+       "how": "fade",
+       "on": ""
+      },
+      {
+       "id": "exam29",
+       "how": "fade",
+       "on": ""
+      }
+     ],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": []
+    },
+    {
+     "roman": "Aakhir mein uske saare carbon CO₂ bankar nikalte hain, aur beech mein ATP banta hai.",
+     "voice": "आख़िर में उसके सारे कार्बन, कार्बन डाइऑक्साइड बनकर निकलते हैं, और बीच में ए टी पी बनता है।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 50,
+      "y": 50,
+      "scale": 1.0
+     },
+     "moves": [
+      {
+       "what": "CO2",
+       "colour": "gold",
+       "label": "",
+       "points": [
+        [
+         75.5,
+         58.3
+        ],
+        [
+         84.0,
+         50.0
+        ]
+       ],
+       "count": 1,
+       "ms": 1600,
+       "loop": false,
+       "to": "Carbon",
+       "by": "",
+       "size": 1.6,
+       "stay": true,
+       "how": "chhod"
+      },
+      {
+       "what": "CO2",
+       "colour": "gold",
+       "label": "",
+       "points": [
+        [
+         92.5,
+         41.7
+        ],
+        [
+         70.0,
+         50.0
+        ]
+       ],
+       "count": 1,
+       "ms": 1720,
+       "loop": false,
+       "to": "Carbon",
+       "by": "",
+       "size": 1.6,
+       "stay": true,
+       "how": "chhod"
+      }
+     ],
+     "grows": [],
+     "fuses": [],
+     "reacts": [
+      {
+       "inputs": [
+        {
+         "what": "ADP",
+         "from": [
+          56.0,
+          22.0
+         ],
+         "came": "bahar se",
+         "road": []
+        },
+        {
+         "what": "Pi",
+         "from": [
+          66.0,
+          25.0
+         ],
+         "came": "bahar se",
+         "road": []
+        }
+       ],
+       "at": [
+        61.0,
+        33.0
+       ],
+       "outputs": [
+        {
+         "what": "ATP",
+         "to": [
+          61.0,
+          33.0
+         ]
+        }
+       ],
+       "label": "",
+       "ms": 3200,
+       "loop": false,
+       "leave": 2.0,
+       "size": 0
+      }
+     ],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 84.0,
+      "y": 38.0,
+      "groups": [
+       {
+        "n": 2,
+        "label": "CO₂",
+        "colour": "gold"
+       }
+      ],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [
+      {
+       "text": "CO₂",
+       "do": "count",
+       "on": "saare",
+       "x": 84.0,
+       "y": 29.0,
+       "parts": [
+        "0",
+        "2"
+       ],
+       "to": [],
+       "colour": "gold"
+      }
+     ],
+     "sketch": [],
+     "unsketch": [
+      {
+       "id": "raah30",
+       "how": "fade",
+       "on": ""
+      }
+     ],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [
+      {
+       "kind": "whoosh",
+       "on": "saare"
+      }
+     ],
+     "voices": []
+    }
+   ],
+   "enter_at": {
+    "x": 34,
+    "y": 10
+   },
+   "frame": {
+    "things": [
+     [
+      2.5,
+      44.0,
+      13.5,
+      57.5
+     ]
+    ],
+    "subject": null
+   }
+  },
+  {
+   "id": "S17",
+   "title": "Railway line",
+   "key": "Ab is poore raaste ko ek railway line ki tarah socho.",
+   "covers": [],
+   "place": "Railway line",
+   "aside": true,
+   "analogy": true,
+   "visual": {
+    "type": "cutaway",
+    "image_prompt": "16:9 photoreal 3D cutaway render, like a museum science diorama model of a small railway, on a plain soft light-grey studio background, seen from high above at a steep angle, almost straight down, so that round shapes stay round; simple clear shapes, even soft light, everything sharp. A flat green model base fills the picture from x 6 to x 94 and y 8 to y 80. A grey railway track with two steel rails runs straight from the left (x 8, y 52) to the right, to x 62, where it joins a perfectly round loop of the same track (loop centre x 72 y 44, from x 63 to x 81 and y 28 to y 60). Small stations stand just above the straight track, each a short grey platform with one blank yellow signboard on two posts, its face tilted up so it is seen: the first station at x 20 (platform y 44, board x 21 y 36), a smaller halt at x 29 (y 44), then stations at x 38, x 47 and x 56 (platforms y 44, boards y 36). Two small round pads sit on the loop itself, at its upper right and lower left. A last platform with its own blank yellow board stands just outside the loop's lower right (x 84, y 62). Below the straight track a long side platform runs beside it from x 34 to x 60 (y 61). A small factory building with one chimney stands above the station at x 56 (x 56, y 18). A small dark-blue passenger train stands on the track at the first station: a little engine in front (x 33, y 52) and three open-top wagons behind it (from x 14 to x 28, y 52); in each open wagon sit a few round black balls, the passengers (x 21, y 51). In the upper left corner a large battery model lies flat (centre x 16 y 18, from x 8 to x 24, y 12 to y 24), with a clear window along its top showing an empty slot inside for a golden bar. Open clear ground left free: just left of the first platform (x 10, y 42), below the train (x 18, y 67), to the right of the loop (x 86, y 44), and on the track between stations (x 43, y 53 and x 52, y 54). The bottom 15 % of the picture is plain light grey. No people. No text, no letters, no numbers, no logos anywhere; every signboard blank. Places for BIE's own labels, added later (draw no words): Glucose 6-phosphate station (pehla) x 20 y 44; PGAL station x 38 y 44; Pyruvic acid station x 47 y 44; Acetyl CoA station x 56 y 44; Station board (the PGAL board) x 38 y 36; Krebs' cycle (the loop's middle) x 72 y 44; Krebs' cycle ka gol chakkar (the loop's track) x 72 y 28; Aakhri station (CO₂ utarna) x 84 y 62; CO₂ x 86 y 44; Gaadi (the engine) x 33 y 52; Carbon (the black balls) x 21 y 51; sawaari = carbon x 18 y 67; Glucose x 10 y 42; Patri x 52 y 54; Glycolysis ki seedhi x 43 y 53; ATP battery x 16 y 18.",
+    "svg": "",
+    "library": "",
+    "same_as": "",
+    "turn": 0,
+    "steps": [],
+    "parts": [
+     {
+      "id": "gaadi",
+      "name": "Gaadi (engine aur dibbe)",
+      "looks": "the small dark-blue model train on the straight track at the first station: the engine in front (26-34 x) and three open-top wagons behind it (11-26 x), seen from high above",
+      "seen": "side",
+      "state": 0
+     },
+     {
+      "id": "carbon",
+      "name": "Carbon",
+      "looks": "the round black balls sitting in the three open wagons (the passengers)",
+      "seen": "",
+      "state": 0
+     }
+    ]
+   },
+   "dive": {
+    "x": -1,
+    "y": -1
+   },
+   "enter": "zoom_out",
+   "mood": "",
+   "sentences": [
+    {
+     "roman": "Ab is poore raaste ko ek railway line ki tarah socho.",
+     "voice": "अब इस पूरे रास्ते को एक रेलवे लाइन की तरह सोचो।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 37,
+      "y": 43,
+      "scale": 1.25
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": []
+    },
+    {
+     "roman": "Is line par station hain: glucose 6-phosphate, PGAL, pyruvic acid, acetyl CoA, aur aakhir mein Krebs' cycle ka gol chakkar.",
+     "voice": "इस लाइन पर स्टेशन हैं: ग्लूकोज़ सिक्स फ़ॉस्फ़ेट, पी जी ए एल, पाइरुविक एसिड, एसिटाइल को ए, और आख़िर में क्रेब्स साइकिल का गोल चक्कर।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 47,
+      "y": 44,
+      "scale": 1.1
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [
+      {
+       "part": "gaadi",
+       "do": "go",
+       "toward": [
+        63.5,
+        48.0
+       ],
+       "turns": 0,
+       "rider": "",
+       "with_part": "",
+       "follow": false
+      }
+     ],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": []
+    },
+    {
+     "roman": "Gaadi mein baithi sawaari carbon hai.",
+     "voice": "गाड़ी में बैठी सवारी कार्बन है।",
+     "pins": [
+      {
+       "label": "sawaari = carbon",
+       "x": 18.0,
+       "y": 60.0,
+       "card": false,
+       "bubble": false
+      }
+     ],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 20,
+      "y": 45,
+      "scale": 1.25
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [
+      {
+       "id": "ring34",
+       "kind": "ring",
+       "points": [
+        [
+         22.5,
+         46.0
+        ],
+        [
+         29.0,
+         46.0
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "on": "Gaadi",
+       "hand": true
+      }
+     ],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": []
+    },
+    {
+     "roman": "Har station par molecule ka naam badalta hai, par carbon aage badhta rehta hai.",
+     "voice": "हर स्टेशन पर मॉलिक्यूल का नाम बदलता है, पर कार्बन आगे बढ़ता रहता है।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 26,
+      "y": 42,
+      "scale": 1.25
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [
+      {
+       "part": "gaadi",
+       "do": "push",
+       "toward": [
+        47.0,
+        44.5
+       ],
+       "turns": 0,
+       "rider": "",
+       "with_part": "carbon",
+       "follow": true
+      }
+     ],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [],
+     "unsketch": [
+      {
+       "id": "ring34",
+       "how": "fade",
+       "on": ""
+      }
+     ],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": []
+    },
+    {
+     "roman": "Aakhir ke stationon par carbon CO₂ bankar utar jaata hai, aur safar ki energy ATP mein bhar li jaati hai.",
+     "voice": "आख़िर के स्टेशनों पर कार्बन, कार्बन डाइऑक्साइड बनकर उतर जाता है, और सफ़र की एनर्जी ए टी पी में भर ली जाती है।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 64,
+      "y": 48,
+      "scale": 1.0
+     },
+     "moves": [
+      {
+       "what": "CO2",
+       "colour": "gold",
+       "label": "",
+       "points": [
+        [
+         63.5,
+         48.0
+        ],
+        [
+         67.0,
+         32.7
+        ],
+        [
+         87.3,
+         47.9
+        ],
+        [
+         75.4,
+         69.4
+        ],
+        [
+         63.5,
+         48.0
+        ],
+        [
+         90.0,
+         71.0
+        ]
+       ],
+       "count": 1,
+       "ms": 6064,
+       "loop": false,
+       "to": "",
+       "by": "",
+       "size": 2.0,
+       "how": "gir"
+      }
+     ],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [
+      {
+       "id": "raah36",
+       "kind": "line",
+       "points": [
+        [
+         63.5,
+         48.0
+        ],
+        [
+         67.0,
+         32.7
+        ],
+        [
+         87.3,
+         47.9
+        ],
+        [
+         75.4,
+         69.4
+        ],
+        [
+         63.5,
+         48.0
+        ],
+        [
+         90.0,
+         71.0
+        ]
+       ],
+       "text": "",
+       "style": "road",
+       "on": "bhar"
+      }
+     ],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": []
+    },
+    {
+     "roman": "Glucose is railway line par pehle station se chadhta hai, isliye woh poora safar karta hai.",
+     "voice": "ग्लूकोज़ इस रेलवे लाइन पर पहले स्टेशन से चढ़ता है, इसलिए वो पूरा सफ़र करता है।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 53,
+      "y": 47,
+      "scale": 1.0
+     },
+     "moves": [
+      {
+       "what": "glucose",
+       "colour": "gold",
+       "label": "",
+       "points": [
+        [
+         20.0,
+         44.5
+        ],
+        [
+         58.0,
+         44.5
+        ],
+        [
+         75.4,
+         26.5
+        ],
+        [
+         87.3,
+         47.9
+        ],
+        [
+         75.4,
+         69.4
+        ],
+        [
+         90.0,
+         71.0
+        ]
+       ],
+       "count": 1,
+       "ms": 5082,
+       "loop": false,
+       "to": "Aakhri station (CO₂ utarna)",
+       "by": "",
+       "size": 2.0,
+       "how": "paar"
+      }
+     ],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "use",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [
+      {
+       "id": "raah37",
+       "kind": "line",
+       "points": [
+        [
+         20.0,
+         44.5
+        ],
+        [
+         58.0,
+         44.5
+        ],
+        [
+         75.4,
+         26.5
+        ],
+        [
+         87.3,
+         47.9
+        ],
+        [
+         75.4,
+         69.4
+        ],
+        [
+         90.0,
+         71.0
+        ]
+       ],
+       "text": "",
+       "style": "road",
+       "on": "pehle"
+      }
+     ],
+     "unsketch": [
+      {
+       "id": "raah36",
+       "how": "fade",
+       "on": ""
+      }
+     ],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": []
+    },
+    {
+     "roman": "Ab socho, kya har sawaari pehle station se hi chadhti hai?",
+     "voice": "अब सोचो, क्या हर सवारी पहले स्टेशन से ही चढ़ती है?",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 50,
+      "y": 50,
+      "scale": 1.0
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [
+      {
+       "id": "chamak38",
+       "kind": "sparkle",
+       "points": [
+        [
+         22.5,
+         46.0
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "on": "pehle"
+      },
+      {
+       "id": "khula38",
+       "kind": "text",
+       "points": [
+        [
+         28.5,
+         36.0
+        ]
+       ],
+       "text": "?",
+       "style": "gold",
+       "on": "pehle"
+      }
+     ],
+     "unsketch": [
+      {
+       "id": "raah37",
+       "how": "fade",
+       "on": ""
+      }
+     ],
+     "board": {
+      "add": [
+       "Kya har sawaari pehle station se hi chadhti hai?"
+      ],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": []
+    },
+    {
+     "roman": "Aur kya har sawaari aakhri station tak jaati hai?",
+     "voice": "और क्या हर सवारी आख़िरी स्टेशन तक जाती है?",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 50,
+      "y": 50,
+      "scale": 1.06
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [
+      {
+       "id": "chamak39",
+       "kind": "sparkle",
+       "points": [
+        [
+         22.5,
+         46.0
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "on": "aakhri"
+      },
+      {
+       "id": "khula39",
+       "kind": "text",
+       "points": [
+        [
+         28.5,
+         36.0
+        ]
+       ],
+       "text": "?",
+       "style": "gold",
+       "on": "aakhri"
+      }
+     ],
+     "unsketch": [
+      {
+       "id": "chamak38",
+       "how": "fade",
+       "on": ""
+      }
+     ],
+     "board": {
+      "add": [
+       "Aur kya har sawaari aakhri station tak jaati hai?"
+      ],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": []
+    },
+    {
+     "roman": "Har sawaari ka chadhna aur utarna, yahi hum aage ek-ek station par dekhenge.",
+     "voice": "हर सवारी का चढ़ना और उतरना, यही हम आगे एक-एक स्टेशन पर देखेंगे।",
+     "pins": [
+      {
+       "label": "Station board",
+       "x": 36.4,
+       "y": 34.6,
+       "card": false,
+       "bubble": false
+      }
+     ],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 36,
+      "y": 42,
+      "scale": 1.1
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "hook",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [
+      {
+       "id": "ring40",
+       "kind": "ring",
+       "points": [
+        [
+         36.5,
+         35.0
+        ],
+        [
+         43.0,
+         35.0
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "on": "station",
+       "hand": true
+      }
+     ],
+     "unsketch": [
+      {
+       "id": "chamak39",
+       "how": "fade",
+       "on": ""
+      }
+     ],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": []
+    }
+   ],
+   "frame": {
+    "things": [
+     [
+      32.8,
+      38.6,
+      40.3,
+      45.0
+     ],
+     [
+      43.4,
+      38.6,
+      50.9,
+      45.0
+     ],
+     [
+      54.1,
+      38.6,
+      61.6,
+      45.0
+     ],
+     [
+      33.9,
+      33.1,
+      39.2,
+      36.9
+     ],
+     [
+      65.6,
+      30.6,
+      84.5,
+      64.2
+     ],
+     [
+      85.8,
+      67.5,
+      94.5,
+      73.3
+     ],
+     [
+      33.8,
+      45.8,
+      63.9,
+      50.3
+     ],
+     [
+      10.5,
+      41.0,
+      34.5,
+      50.5
+     ],
+     [
+      11.0,
+      42.5,
+      26.5,
+      47.0
+     ]
+    ],
+    "subject": [
+     3.0,
+     30.6,
+     94.5,
+     73.3
+    ]
+   },
+   "enter_at": {
+    "x": 38,
+    "y": 48
+   }
+  }
+ ]
+}

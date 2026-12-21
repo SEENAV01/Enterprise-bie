@@ -1,0 +1,190 @@
+{
+ "ATP ka hisaab": {
+  "names": [
+   "ATP",
+   "Glucose",
+   "Hisaab ki parchi",
+   "Sawaal ka nishaan"
+  ],
+  "people": false,
+  "parts": [],
+  "levels": false,
+  "air": false,
+  "flow": "",
+  "dive_from": "",
+  "turn_after": ""
+ },
+ "Glycolysis ki seedhi": {
+  "names": [
+   "acetyl CoA",
+   "ADP",
+   "ATP",
+   "bagal se aata teer",
+   "bahar (CO₂)",
+   "Bhandaar se glucose",
+   "Carbohydrates",
+   "Carbon",
+   "CO₂",
+   "Energy ki chingari",
+   "ETS",
+   "ETS (neeche)",
+   "fructose",
+   "fructose → fructose-6-phosphate",
+   "fructose-6-phosphate",
+   "Glucose",
+   "glucose (upar)",
+   "glucose → glucose-6-phosphate",
+   "glucose-6-phosphate",
+   "Krebs' cycle",
+   "PGAL",
+   "Phosphate",
+   "pyruvic acid",
+   "Pᵢ"
+  ],
+  "people": false,
+  "parts": [
+   "Fructose"
+  ],
+  "levels": false,
+  "air": false,
+  "flow": "",
+  "dive_from": "",
+  "turn_after": ""
+ },
+ "Sarson ka khet": {
+  "names": [
+   "beej",
+   "Hari patti",
+   "hari pattiyaan (upar)",
+   "phalli",
+   "Sarson ka paudha",
+   "Sarson ke beej",
+   "Sawaal ka nishaan",
+   "Sucrose",
+   "tana",
+   "Tel"
+  ],
+  "people": false,
+  "parts": [
+   "Sucrose",
+   "Sarson ke beej"
+  ],
+  "levels": false,
+  "air": false,
+  "flow": "h12-6a lines 8-12: patti se sucrose ke chhote chhalle tane ke raaste phalli ki or behte rahein",
+  "dive_from": "",
+  "turn_after": ""
+ },
+ "Kolhu": {
+  "names": [
+   "bartan (neeche)",
+   "Kolhu",
+   "kolhu ka munh (upar)",
+   "pench",
+   "Sarson ke beej",
+   "Tel",
+   "tel ki nali"
+  ],
+  "people": false,
+  "parts": [
+   "Sarson ke beej",
+   "Kolhu",
+   "Tel"
+  ],
+  "levels": false,
+  "air": false,
+  "flow": "kolhu ka pench ghoomta rahe aur tel ki dhaar bartan mein girti rahe",
+  "dive_from": "",
+  "turn_after": ""
+ },
+ "Tel wale beej": {
+  "names": [
+   "Sarson ke beej",
+   "Tel"
+  ],
+  "people": false,
+  "parts": [],
+  "levels": false,
+  "air": false,
+  "flow": "",
+  "dive_from": "",
+  "turn_after": ""
+ },
+ "Teen bhandaar": {
+  "names": [
+   "Carbohydrates",
+   "carbohydrates (beech)",
+   "Fats",
+   "favoured: glucose",
+   "Glucose",
+   "kam",
+   "kam wali taraf",
+   "Proteins",
+   "raaste ki shuruaat (neeche)",
+   "zyada",
+   "zyada wali taraf"
+  ],
+  "people": false,
+  "parts": [],
+  "levels": false,
+  "air": false,
+  "flow": "",
+  "dive_from": "",
+  "turn_after": ""
+ },
+ "Bhandaar se glucose": {
+  "names": [
+   "Aaloo",
+   "Fructose",
+   "Glucose",
+   "Glycolysis ki seedhi",
+   "Invertase",
+   "kam",
+   "kam wali taraf",
+   "Starch",
+   "starch ki zanjeer",
+   "Sucrose",
+   "zyada",
+   "zyada wali taraf"
+  ],
+  "people": false,
+  "parts": [],
+  "levels": false,
+  "air": false,
+  "flow": "",
+  "dive_from": "",
+  "turn_after": ""
+ },
+ "Railway line": {
+  "names": [
+   "Aakhri station (CO₂ utarna)",
+   "Acetyl CoA station",
+   "ATP battery",
+   "Carbon",
+   "CO₂",
+   "Gaadi",
+   "Glucose",
+   "Glucose 6-phosphate station (pehla)",
+   "Glycolysis ki seedhi",
+   "Krebs' cycle",
+   "Krebs' cycle ka gol chakkar",
+   "Patri",
+   "PGAL station",
+   "Pyruvic acid station",
+   "sawaari = carbon",
+   "Station board",
+   "thylakoid"
+  ],
+  "people": false,
+  "parts": [
+   "Gaadi",
+   "Krebs' cycle",
+   "Carbon"
+  ],
+  "levels": false,
+  "air": false,
+  "flow": "gaadi patri par station se station chalti rahe, dibbon mein carbon ki sawaari baithi rahe",
+  "dive_from": "",
+  "turn_after": ""
+ }
+}
