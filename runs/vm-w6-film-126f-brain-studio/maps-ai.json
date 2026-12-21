@@ -1,0 +1,813 @@
+{
+ "schema": "bie.world-map/1",
+ "note": "Map of naqsha126b, the compact redraw (read off pictures/ruled/naqsha126b.jpg). The whole chart now lies between y 4.5 and y 80.4: the Krebs' cycle (y 64.5-80.4), CO₂, H₂O and the ETS box (y 71-77.5) are above the subtitle band; only the top connector line leaves short room at the top. The ring is near round (about 177 x 150 px, 0.85; the build's limit is 0.8). naqsha126, the first drawing, put those things under the subtitle; it stays in pictures/ but is not used (pictures.json's S1 now points at naqsha126b).",
+ "worlds": {
+  "Figure 12.6 ka naqsha": {
+   "picture": "naqsha126b",
+   "type": "cutaway",
+   "at": {
+    "Figure 12.6": [
+     50.0,
+     42.5
+    ],
+    "Fats": [
+     18.7,
+     12.0
+    ],
+    "Tel": [
+     14.1,
+     14.7
+    ],
+    "Carbohydrates": [
+     50.0,
+     12.0
+    ],
+    "Starch": [
+     45.5,
+     14.3
+    ],
+    "Sucrose": [
+     55.0,
+     14.3
+    ],
+    "Proteins": [
+     81.6,
+     12.0
+    ],
+    "Moong": [
+     77.2,
+     14.7
+    ],
+    "Chana": [
+     86.1,
+     14.7
+    ],
+    "Fatty acids and glycerol": [
+     18.7,
+     24.7
+    ],
+    "Fatty acid": [
+     [
+      12.9,
+      27.5
+     ],
+     [
+      12.9,
+      44.0
+     ],
+     [
+      12.9,
+      60.4
+     ],
+     [
+      27.0,
+      60.4
+     ],
+     [
+      41.5,
+      60.4
+     ]
+    ],
+    "Glycerol": [
+     [
+      23.9,
+      27.3
+     ],
+     [
+      26.3,
+      34.9
+     ],
+     [
+      29.7,
+      43.9
+     ]
+    ],
+    "Simple sugars": [
+     50.0,
+     24.2
+    ],
+    "Glucose": [
+     63.6,
+     23.6
+    ],
+    "Glucose 6-phosphate": [
+     50.0,
+     30.3
+    ],
+    "Glucose-6-phosphate": [
+     50.0,
+     30.3
+    ],
+    "Phosphate": [
+     64.5,
+     30.5
+    ],
+    "Fructose-6-phosphate": [
+     50.0,
+     34.5
+    ],
+    "Fructose 6-phosphate": [
+     50.0,
+     34.5
+    ],
+    "Fructose 1,6-bisphosphate": [
+     50.0,
+     39.3
+    ],
+    "Carbon": [
+     66.5,
+     39.3
+    ],
+    "Todne ka teer": [
+     41.7,
+     42.4
+    ],
+    "DHAP": [
+     37.3,
+     46.0
+    ],
+    "Dihydroxyacetone phosphate": [
+     37.3,
+     46.0
+    ],
+    "PGAL": [
+     62.4,
+     46.0
+    ],
+    "Glyceraldehyde 3-phosphate": [
+     62.4,
+     46.0
+    ],
+    "aamne-saamne ke do teer": [
+     50.0,
+     44.8
+    ],
+    "Amino acids": [
+     81.6,
+     24.5
+    ],
+    "Amino acid": [
+     [
+      87.1,
+      27.5
+     ],
+     [
+      87.1,
+      40.0
+     ],
+     [
+      87.1,
+      53.9
+     ],
+     [
+      72.0,
+      53.9
+     ],
+     [
+      58.5,
+      53.9
+     ]
+    ],
+    "Pyruvic acid": [
+     50.0,
+     54.0
+    ],
+    "Acetyl CoA": [
+     50.0,
+     60.4
+    ],
+    "banane ke liye (bahar)": [
+     77.0,
+     60.4
+    ],
+    "Krebs' cycle": [
+     49.9,
+     72.5
+    ],
+    "CO₂": [
+     63.3,
+     74.5
+    ],
+    "H₂O": [
+     36.5,
+     74.5
+    ],
+    "ETS ka dabba": [
+     23.3,
+     74.4
+    ],
+    "paani yahan banta hai": [
+     30.4,
+     74.5
+    ],
+    "Electron": [
+     19.5,
+     66.0
+    ],
+    "H⁺": [
+     26.5,
+     66.0
+    ],
+    "O₂": [
+     12.0,
+     74.5
+    ]
+   },
+   "painted": [
+    "Glucose"
+   ],
+   "clear": [
+    [
+     33.5,
+     33.0
+    ],
+    [
+     77.0,
+     38.0
+    ],
+    [
+     27.0,
+     54.0
+    ]
+   ],
+   "parts": [
+    {
+     "id": "acetyl_coa",
+     "name": "Acetyl CoA",
+     "seen": "",
+     "looks": "the purple rounded pill in the middle column, under the maroon pill (42-58 x, 58.6-62.3 y)",
+     "box": [
+      42.0,
+      58.4,
+      58.0,
+      62.5
+     ],
+     "inside": [
+      [
+       50.0,
+       60.4
+      ],
+      [
+       45.0,
+       60.4
+      ],
+      [
+       55.0,
+       60.4
+      ]
+     ],
+     "outside": [
+      [
+       46.0,
+       56.8
+      ],
+      [
+       54.0,
+       64.2
+      ],
+      [
+       60.0,
+       60.4
+      ]
+     ]
+    },
+    {
+     "id": "pgal",
+     "name": "PGAL",
+     "seen": "",
+     "looks": "the pink rounded pill on the right of the three-carbon row (54.6-70.2 x, 43.9-48.1 y)",
+     "box": [
+      54.4,
+      43.7,
+      70.4,
+      48.3
+     ],
+     "inside": [
+      [
+       62.4,
+       46.0
+      ],
+      [
+       58.0,
+       46.0
+      ],
+      [
+       67.0,
+       46.0
+      ]
+     ],
+     "outside": [
+      [
+       62.4,
+       42.0
+      ],
+      [
+       64.0,
+       50.5
+      ],
+      [
+       72.0,
+       46.0
+      ]
+     ]
+    },
+    {
+     "id": "krebs",
+     "name": "Krebs' cycle",
+     "seen": "front",
+     "looks": "the ring of turquoise curved arrows chasing each other clockwise round a circle, face-on, near round (44.6-55.1 x, 64.5-80.4 y)",
+     "box": [
+      44.4,
+      64.3,
+      55.3,
+      80.6
+     ],
+     "inside": [
+      [
+       49.9,
+       72.5
+      ],
+      [
+       49.9,
+       65.0
+      ],
+      [
+       54.8,
+       72.5
+      ],
+      [
+       49.9,
+       80.0
+      ],
+      [
+       45.0,
+       72.5
+      ]
+     ],
+     "outside": [
+      [
+       57.0,
+       67.0
+      ],
+      [
+       42.5,
+       67.0
+      ],
+      [
+       57.5,
+       79.5
+      ],
+      [
+       42.5,
+       79.5
+      ]
+     ]
+    }
+   ],
+   "paths": {
+    "Fatty acids and glycerol → Acetyl CoA": [
+     [
+      14.1,
+      24.7
+     ],
+     [
+      12.9,
+      27.5
+     ],
+     [
+      12.9,
+      44.0
+     ],
+     [
+      12.9,
+      60.4
+     ],
+     [
+      27.0,
+      60.4
+     ],
+     [
+      41.5,
+      60.4
+     ],
+     [
+      50.0,
+      60.4
+     ]
+    ],
+    "Fatty acids and glycerol → DHAP": [
+     [
+      23.4,
+      24.7
+     ],
+     [
+      23.9,
+      27.3
+     ],
+     [
+      26.3,
+      34.9
+     ],
+     [
+      29.7,
+      43.9
+     ],
+     [
+      37.3,
+      46.0
+     ]
+    ],
+    "Glucose 6-phosphate → Fructose 1,6-bisphosphate": [
+     [
+      50.0,
+      30.3
+     ],
+     [
+      50.0,
+      32.5
+     ],
+     [
+      50.0,
+      34.5
+     ],
+     [
+      50.0,
+      36.5
+     ],
+     [
+      50.0,
+      39.3
+     ]
+    ],
+    "DHAP → PGAL → Pyruvic acid": [
+     [
+      37.3,
+      46.0
+     ],
+     [
+      46.5,
+      44.8
+     ],
+     [
+      53.5,
+      44.8
+     ],
+     [
+      62.4,
+      46.0
+     ],
+     [
+      57.3,
+      48.4
+     ],
+     [
+      55.1,
+      49.9
+     ],
+     [
+      53.1,
+      51.6
+     ],
+     [
+      50.0,
+      54.0
+     ]
+    ],
+    "PGAL → Pyruvic acid": [
+     [
+      62.4,
+      46.0
+     ],
+     [
+      57.3,
+      48.4
+     ],
+     [
+      55.1,
+      49.9
+     ],
+     [
+      53.1,
+      51.6
+     ],
+     [
+      50.0,
+      54.0
+     ]
+    ],
+    "Proteins → Amino acids → Pyruvic acid": [
+     [
+      81.6,
+      12.0
+     ],
+     [
+      81.3,
+      20.5
+     ],
+     [
+      81.6,
+      24.5
+     ],
+     [
+      87.1,
+      27.5
+     ],
+     [
+      87.1,
+      40.0
+     ],
+     [
+      87.1,
+      53.9
+     ],
+     [
+      72.0,
+      53.9
+     ],
+     [
+      58.5,
+      53.9
+     ],
+     [
+      50.0,
+      54.0
+     ]
+    ],
+    "Amino acids → Acetyl CoA": [
+     [
+      81.6,
+      24.5
+     ],
+     [
+      87.1,
+      27.5
+     ],
+     [
+      87.1,
+      53.9
+     ],
+     [
+      87.1,
+      57.5
+     ],
+     [
+      83.0,
+      60.4
+     ],
+     [
+      70.0,
+      60.4
+     ],
+     [
+      58.5,
+      60.4
+     ],
+     [
+      50.0,
+      60.4
+     ]
+    ],
+    "Amino acids → Krebs' cycle": [
+     [
+      81.6,
+      24.5
+     ],
+     [
+      87.1,
+      27.5
+     ],
+     [
+      87.1,
+      53.9
+     ],
+     [
+      87.1,
+      66.0
+     ],
+     [
+      72.0,
+      67.0
+     ],
+     [
+      60.0,
+      68.0
+     ],
+     [
+      55.0,
+      69.0
+     ],
+     [
+      49.9,
+      72.5
+     ]
+    ],
+    "Pyruvic acid → Acetyl CoA": [
+     [
+      50.0,
+      54.0
+     ],
+     [
+      50.0,
+      57.0
+     ],
+     [
+      50.0,
+      60.4
+     ]
+    ],
+    "Acetyl CoA → Krebs' cycle": [
+     [
+      50.0,
+      60.4
+     ],
+     [
+      50.0,
+      63.5
+     ],
+     [
+      49.9,
+      65.0
+     ],
+     [
+      49.9,
+      72.5
+     ]
+    ],
+    "Krebs' cycle → CO₂": [
+     [
+      54.8,
+      73.5
+     ],
+     [
+      55.6,
+      75.7
+     ],
+     [
+      57.6,
+      75.8
+     ],
+     [
+      59.5,
+      74.6
+     ],
+     [
+      63.3,
+      74.5
+     ]
+    ],
+    "ETS ka dabba → H₂O": [
+     [
+      23.3,
+      74.4
+     ],
+     [
+      28.3,
+      74.5
+     ],
+     [
+      32.6,
+      74.5
+     ],
+     [
+      36.5,
+      74.5
+     ]
+    ],
+    "Acetyl CoA → banane ke liye (bahar)": [
+     [
+      50.0,
+      60.4
+     ],
+     [
+      58.5,
+      60.4
+     ],
+     [
+      68.0,
+      60.4
+     ],
+     [
+      77.0,
+      60.4
+     ]
+    ],
+    "Fats → Fatty acids and glycerol → Acetyl CoA → Krebs' cycle → CO₂": [
+     [
+      18.7,
+      12.0
+     ],
+     [
+      18.7,
+      20.5
+     ],
+     [
+      14.1,
+      24.7
+     ],
+     [
+      12.9,
+      27.5
+     ],
+     [
+      12.9,
+      44.0
+     ],
+     [
+      12.9,
+      60.4
+     ],
+     [
+      41.5,
+      60.4
+     ],
+     [
+      50.0,
+      60.4
+     ],
+     [
+      50.0,
+      64.6
+     ],
+     [
+      53.5,
+      66.5
+     ],
+     [
+      54.8,
+      73.5
+     ],
+     [
+      55.6,
+      75.7
+     ],
+     [
+      57.6,
+      75.8
+     ],
+     [
+      59.5,
+      74.6
+     ],
+     [
+      63.3,
+      74.5
+     ]
+    ],
+    "Carbohydrates → Simple sugars → Glucose 6-phosphate → Fructose 1,6-bisphosphate → PGAL → Pyruvic acid → Acetyl CoA": [
+     [
+      50.0,
+      12.0
+     ],
+     [
+      50.0,
+      20.5
+     ],
+     [
+      50.0,
+      24.2
+     ],
+     [
+      50.0,
+      30.3
+     ],
+     [
+      50.0,
+      34.5
+     ],
+     [
+      50.0,
+      39.3
+     ],
+     [
+      58.2,
+      42.4
+     ],
+     [
+      62.4,
+      46.0
+     ],
+     [
+      57.3,
+      48.4
+     ],
+     [
+      53.1,
+      51.6
+     ],
+     [
+      50.0,
+      54.0
+     ],
+     [
+      50.0,
+      57.0
+     ],
+     [
+      50.0,
+      60.4
+     ]
+    ]
+   }
+  }
+ }
+}
