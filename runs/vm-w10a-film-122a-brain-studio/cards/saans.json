@@ -1,0 +1,644 @@
+{
+ "schema": "bie.picture-card/1",
+ "id": "5e25068676be505a081c85fc963731bce10b0f14",
+ "picture": "saans",
+ "world": "Paudhe ki saans",
+ "size": [
+  1672,
+  941
+ ],
+ "prompt": "16:9 photoreal structural-biology cutaway of two plant surfaces side by side, matte natural plant textures as in a university botany textbook illustration, gentle natural light, each surface cut straight down so the outside air above it and the plant's inside below it are both seen. LEFT HALF (x 6 to 46): a piece of a green leaf cut across: its thin surface skin runs level across at y 44, and in it, at x 26 y 44, one open stoma: two bean-shaped green guard cells curving round a clearly open pore; below the skin (y 48 to 78) loose rounded green leaf cells with open air spaces between them. RIGHT HALF (x 54 to 94): a piece of a young brown woody stem cut across: its brown bark surface runs level at y 44, and in it, at x 74 y 44, one lenticel: a raised, pale, lens-shaped split in the bark filled with loose rounded pale cells, open to the air between them; below the bark (y 48 to 78) the stem's pale green-cream inner tissue. The two halves meet softly at x 50. Above both surfaces (y 6 to 38) open, clear, pale sky-blue outside air with nothing in it. Where each name sits: bahar ki hawa (the outside air) at x 50 y 14; O₂ at x 36 y 24 and CO₂ at x 64 y 24, two clear spots in the air; Stomata at x 26 y 44 (the open pore); Lenticels at x 74 y 44 (the lenticel's opening); andar (the plant's inside, where the leaf's air spaces and the stem's tissue meet below the surfaces) at x 50 y 64. The bottom band (y 82 to 100) plain soft cream. No loose molecules, no arrows, no light rays. No text, no letters, no numbers, no labels, no logos anywhere.",
+ "naksha": {
+  "people": [],
+  "clear": {
+   "big": [
+    {
+     "at": [
+      50.0,
+      30.6
+     ],
+     "box": [
+      32.8,
+      25.0,
+      67.2,
+      36.1
+     ],
+     "busy": 0.039
+    },
+    {
+     "at": [
+      79.7,
+      8.3
+     ],
+     "box": [
+      62.5,
+      2.8,
+      96.9,
+      13.9
+     ],
+     "busy": 0.077
+    },
+    {
+     "at": [
+      18.8,
+      8.3
+     ],
+     "box": [
+      1.6,
+      2.8,
+      35.9,
+      13.9
+     ],
+     "busy": 0.078
+    },
+    {
+     "at": [
+      81.2,
+      75.0
+     ],
+     "box": [
+      64.1,
+      69.4,
+      98.4,
+      80.6
+     ],
+     "busy": 0.239
+    }
+   ],
+   "label": [
+    {
+     "at": [
+      51.6,
+      29.2
+     ],
+     "box": [
+      43.8,
+      25.0,
+      59.4,
+      33.3
+     ],
+     "busy": 0.014
+    },
+    {
+     "at": [
+      82.8,
+      18.1
+     ],
+     "box": [
+      75.0,
+      13.9,
+      90.6,
+      22.2
+     ],
+     "busy": 0.016
+    },
+    {
+     "at": [
+      10.9,
+      23.6
+     ],
+     "box": [
+      3.1,
+      19.4,
+      18.8,
+      27.8
+     ],
+     "busy": 0.017
+    },
+    {
+     "at": [
+      76.6,
+      9.7
+     ],
+     "box": [
+      68.8,
+      5.6,
+      84.4,
+      13.9
+     ],
+     "busy": 0.017
+    }
+   ],
+   "mark": [
+    {
+     "at": [
+      13.3,
+      29.2
+     ],
+     "box": [
+      9.4,
+      25.0,
+      17.2,
+      33.3
+     ],
+     "busy": 0.013
+    },
+    {
+     "at": [
+      55.5,
+      29.2
+     ],
+     "box": [
+      51.6,
+      25.0,
+      59.4,
+      33.3
+     ],
+     "busy": 0.013
+    },
+    {
+     "at": [
+      86.7,
+      20.8
+     ],
+     "box": [
+      82.8,
+      16.7,
+      90.6,
+      25.0
+     ],
+     "busy": 0.014
+    },
+    {
+     "at": [
+      47.7,
+      29.2
+     ],
+     "box": [
+      43.8,
+      25.0,
+      51.6,
+      33.3
+     ],
+     "busy": 0.015
+    }
+   ]
+  },
+  "at": {
+   "bahar ki hawa": [
+    50,
+    27
+   ],
+   "O₂": [
+    36,
+    19
+   ],
+   "CO₂": [
+    63,
+    19
+   ],
+   "Stomata": [
+    24,
+    47
+   ],
+   "Lenticels": [
+    72,
+    44
+   ],
+   "andar": [
+    50,
+    60
+   ]
+  },
+  "flow": {
+   "what": "O2",
+   "points": [
+    [
+     24,
+     30
+    ],
+    [
+     24,
+     47
+    ],
+    [
+     26,
+     63
+    ]
+   ]
+  },
+  "type": "cutaway",
+  "areas": {
+   "bahar ki hawa": {
+    "poly": [
+     [
+      99.8,
+      0.0
+     ],
+     [
+      99.8,
+      43.6
+     ],
+     [
+      0.0,
+      43.1
+     ],
+     [
+      0.0,
+      0.0
+     ]
+    ],
+    "box": [
+     0.0,
+     0.0,
+     99.8,
+     43.6
+    ],
+    "share": 39.6,
+    "by": "grow"
+   },
+   "Stomata": {
+    "poly": [
+     [
+      23.3,
+      50.0
+     ],
+     [
+      23.3,
+      49.2
+     ],
+     [
+      23.3,
+      48.6
+     ],
+     [
+      23.4,
+      48.1
+     ],
+     [
+      23.6,
+      47.5
+     ],
+     [
+      23.6,
+      46.9
+     ],
+     [
+      23.8,
+      46.4
+     ],
+     [
+      23.9,
+      46.1
+     ],
+     [
+      24.2,
+      45.8
+     ],
+     [
+      24.4,
+      45.8
+     ],
+     [
+      24.5,
+      45.8
+     ],
+     [
+      24.7,
+      45.8
+     ],
+     [
+      24.8,
+      45.8
+     ],
+     [
+      25.2,
+      46.1
+     ],
+     [
+      25.3,
+      46.4
+     ],
+     [
+      25.5,
+      46.9
+     ],
+     [
+      25.5,
+      47.5
+     ],
+     [
+      25.6,
+      48.1
+     ],
+     [
+      25.8,
+      48.6
+     ],
+     [
+      25.8,
+      49.2
+     ],
+     [
+      25.8,
+      50.0
+     ],
+     [
+      25.8,
+      50.6
+     ],
+     [
+      25.8,
+      51.1
+     ],
+     [
+      25.6,
+      51.7
+     ],
+     [
+      25.5,
+      52.2
+     ],
+     [
+      25.5,
+      52.8
+     ],
+     [
+      25.3,
+      53.3
+     ],
+     [
+      25.2,
+      53.6
+     ],
+     [
+      24.8,
+      53.9
+     ],
+     [
+      24.7,
+      53.9
+     ],
+     [
+      24.5,
+      53.9
+     ],
+     [
+      24.4,
+      53.9
+     ],
+     [
+      24.2,
+      53.9
+     ],
+     [
+      23.9,
+      53.6
+     ],
+     [
+      23.8,
+      53.3
+     ],
+     [
+      23.6,
+      52.8
+     ],
+     [
+      23.6,
+      52.2
+     ],
+     [
+      23.4,
+      51.7
+     ],
+     [
+      23.3,
+      51.1
+     ],
+     [
+      23.3,
+      50.6
+     ]
+    ],
+    "box": [
+     23.3,
+     45.8,
+     25.8,
+     53.9
+    ],
+    "share": 0.2,
+    "by": "sam"
+   },
+   "andar": {
+    "poly": [
+     [
+      32.7,
+      58.6
+     ],
+     [
+      35.3,
+      65.3
+     ],
+     [
+      33.0,
+      76.9
+     ],
+     [
+      34.7,
+      77.5
+     ],
+     [
+      33.9,
+      73.3
+     ],
+     [
+      35.9,
+      70.0
+     ],
+     [
+      39.1,
+      70.8
+     ],
+     [
+      38.8,
+      76.1
+     ],
+     [
+      41.2,
+      74.2
+     ],
+     [
+      40.6,
+      71.4
+     ],
+     [
+      43.0,
+      78.3
+     ],
+     [
+      45.5,
+      78.1
+     ],
+     [
+      44.7,
+      81.7
+     ],
+     [
+      42.2,
+      79.4
+     ],
+     [
+      42.0,
+      83.3
+     ],
+     [
+      50.5,
+      83.3
+     ],
+     [
+      52.2,
+      80.0
+     ],
+     [
+      52.0,
+      83.1
+     ],
+     [
+      60.9,
+      83.3
+     ],
+     [
+      64.2,
+      76.4
+     ],
+     [
+      66.6,
+      78.3
+     ],
+     [
+      66.4,
+      83.3
+     ],
+     [
+      70.2,
+      77.8
+     ],
+     [
+      70.8,
+      83.1
+     ],
+     [
+      86.7,
+      83.3
+     ],
+     [
+      90.5,
+      76.7
+     ],
+     [
+      92.3,
+      83.1
+     ],
+     [
+      95.2,
+      83.3
+     ],
+     [
+      95.2,
+      79.4
+     ],
+     [
+      99.8,
+      72.8
+     ],
+     [
+      99.8,
+      58.1
+     ],
+     [
+      53.4,
+      59.4
+     ],
+     [
+      48.9,
+      56.4
+     ],
+     [
+      50.2,
+      51.7
+     ],
+     [
+      47.7,
+      48.1
+     ],
+     [
+      49.1,
+      46.9
+     ],
+     [
+      45.5,
+      45.6
+     ],
+     [
+      47.2,
+      47.2
+     ],
+     [
+      46.4,
+      49.2
+     ],
+     [
+      37.7,
+      46.1
+     ],
+     [
+      39.4,
+      53.1
+     ],
+     [
+      44.8,
+      54.2
+     ],
+     [
+      43.4,
+      58.3
+     ],
+     [
+      41.2,
+      57.8
+     ],
+     [
+      43.1,
+      59.4
+     ],
+     [
+      42.8,
+      63.1
+     ],
+     [
+      36.1,
+      62.2
+     ],
+     [
+      36.2,
+      58.3
+     ],
+     [
+      39.5,
+      56.7
+     ]
+    ],
+    "box": [
+     32.7,
+     45.6,
+     99.8,
+     83.3
+    ],
+    "share": 9.6,
+    "by": "grow"
+   }
+  },
+  "areas_v": 5
+ },
+ "source": {
+  "faces": "aankh",
+  "clear": "aankh",
+  "at": "ai-place",
+  "flow": "ai-place",
+  "type": "ai-place",
+  "areas": "aankh"
+ },
+ "used_in": [],
+ "verdicts": [],
+ "file": "pictures/saans.jpg"
+}

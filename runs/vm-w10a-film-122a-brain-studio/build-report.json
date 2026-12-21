@@ -1,0 +1,46 @@
+{
+ "page": "/var/lib/bie/runs/w10a-film-122a/work/built/film.html",
+ "tall": "/var/lib/bie/runs/w10a-film-122a/work/built/tall.html",
+ "voice": "kokoro hf_alpha",
+ "problems": [
+  "there are 16 shots; this long film needs 5 to 12",
+  "5 shots cut instead of diving; the film is one world: every shot after the first dives into a point of the picture before it (at most one cut)",
+  "S12: its lines talk about molecule but its picture is a whole-structure view (\"16:9 photoreal structural-biology close-up inside the cytoplasm of a l ...\"); a picture shows what its lines talk about: draw that part close up here, or say these lines on the shot that shows it",
+  "S4: the image_prompt asks for a crowd of molecules or ions (\"...faint out-of-focus crowded molecules far behind. Across...\"); the picture draws none, BIE moves a few over it: write that the space is left clear",
+  "big words are on 13 of 30 lines; keep them for new terms and key ideas (a third at most)",
+  "S5 sentence 2: the line only names lau and does not say it acts; light it (glow) instead of leave (rule E2)",
+  "no sentence is a use (where this concept is used next and the effect of what happened); every film has at least one",
+  "S4 sentence 1: pyruvate takes part in the meeting but the line does not name it; name every molecule as it meets",
+  "S4 sentence 1: pyruvate takes part in the meeting but the line does not name it; name every molecule as it meets",
+  "S7 sentence 2: glucose takes part in the meeting but the line does not name it; name every molecule as it meets",
+  "S7 sentence 2: pyruvate takes part in the meeting but the line does not name it; name every molecule as it meets",
+  "S7 sentence 2: pyruvate takes part in the meeting but the line does not name it; name every molecule as it meets",
+  "S8 sentence 1: O2 takes part in the meeting but the line does not name it; name every molecule as it meets",
+  "S8 sentence 1: H+ takes part in the meeting but the line does not name it; name every molecule as it meets",
+  "S8 sentence 1: H+ takes part in the meeting but the line does not name it; name every molecule as it meets",
+  "S8 sentence 1: H+ takes part in the meeting but the line does not name it; name every molecule as it meets",
+  "S8 sentence 1: H+ takes part in the meeting but the line does not name it; name every molecule as it meets",
+  "S9 sentence 1: glucose takes part in the meeting but the line does not name it; name every molecule as it meets",
+  "S9 sentence 1: pyruvate takes part in the meeting but the line does not name it; name every molecule as it meets",
+  "S9 sentence 1: pyruvate takes part in the meeting but the line does not name it; name every molecule as it meets",
+  "S16 sentence 3: Fructose 1, 6-bisphosphate takes part in the meeting but the line does not name it; name every molecule as it meets",
+  "S16 sentence 3: DHAP takes part in the meeting but the line does not name it; name every molecule as it meets",
+  "S16 sentence 3: G3P takes part in the meeting but the line does not name it; name every molecule as it meets"
+ ],
+ "dream_problems": [
+  "big words are on 13 of 30 lines; keep them for new terms and key ideas (a third at most)"
+ ],
+ "missing": [],
+ "no_english": [],
+ "parts": {
+  "wanted": 1,
+  "cut": 1,
+  "problems": []
+ },
+ "side_voices": 0,
+ "flip_books": 0,
+ "jumps": {},
+ "cuts": [],
+ "minutes": 3.0,
+ "page_mb": 4.4
+}

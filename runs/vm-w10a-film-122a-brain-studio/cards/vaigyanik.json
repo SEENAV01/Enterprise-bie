@@ -1,0 +1,589 @@
+{
+ "schema": "bie.picture-card/1",
+ "id": "2969a018da792b7e737cf00c4fc280434fcaae8d",
+ "picture": "vaigyanik",
+ "world": "Teen vaigyanik",
+ "size": [
+  1672,
+  941
+ ],
+ "prompt": "16:9 photorealistic image, natural colour, soft even daylight, slight film grain: three old black-and-white portrait photographs from the 1920s and 1930s, each in a thin dark wooden frame, hanging side by side in one even row on a plain pale cream wall; the frames at x 10 to 34, x 38 to 62 and x 66 to 90, each from y 6 to y 50. Each portrait shows one different European scientist of that time, head and shoulders, facing the camera, face and closed mouth clearly visible, in a dark suit with a white collar and tie; generic made-up faces, not any real or famous person: LEFT an older man about fifty-five with short grey hair and a small grey moustache; MIDDLE a man about forty-five with dark hair combed back and round wire glasses; RIGHT a man about forty-five with a broad forehead and short dark hair, clean-shaven. Below the frames the wall is plain and empty. Where each name sits: Gustav Embden at x 22 y 24 (the left face), Otto Meyerhof at x 50 y 24 (the middle face), J. Parnas at x 78 y 24 (the right face); naamon ke pehle akshar on the plain wall just below each frame, at x 22 y 56, x 50 y 56 and x 78 y 56; beech ki khaali jagah, the plain empty wall below the middle frame, at x 50 y 70. The bottom band (y 82 to 100) plain wall. No text, no letters, no numbers, no labels, no captions, no name plates, no logos anywhere.",
+ "naksha": {
+  "people": [
+   {
+    "face": [
+     79.4,
+     29.3
+    ],
+    "box": [
+     73.8,
+     15.5,
+     85.1,
+     43.1
+    ],
+    "mouth": [
+     79.3,
+     36.0
+    ],
+    "voice": "man",
+    "score": 0.95,
+    "seen": "aankh"
+   },
+   {
+    "face": [
+     50.9,
+     29.4
+    ],
+    "box": [
+     45.5,
+     16.0,
+     56.3,
+     42.9
+    ],
+    "mouth": [
+     51.1,
+     35.8
+    ],
+    "voice": "man",
+    "score": 0.94,
+    "seen": "aankh"
+   },
+   {
+    "face": [
+     21.6,
+     29.1
+    ],
+    "box": [
+     16.2,
+     15.7,
+     27.0,
+     42.5
+    ],
+    "mouth": [
+     22.2,
+     35.5
+    ],
+    "voice": "man",
+    "score": 0.93,
+    "seen": "aankh"
+   }
+  ],
+  "clear": {
+   "big": [],
+   "label": [],
+   "mark": []
+  },
+  "at": {
+   "Gustav Embden": [
+    22,
+    26
+   ],
+   "Otto Meyerhof": [
+    50,
+    26
+   ],
+   "J. Parnas": [
+    79,
+    27
+   ],
+   "naamon ke pehle akshar": [
+    50,
+    67
+   ],
+   "beech ki khaali jagah": [
+    50,
+    76
+   ]
+  },
+  "type": "photo",
+  "areas": {
+   "Gustav Embden": {
+    "poly": [
+     [
+      15.0,
+      29.7
+     ],
+     [
+      15.2,
+      27.5
+     ],
+     [
+      15.3,
+      25.3
+     ],
+     [
+      15.6,
+      23.1
+     ],
+     [
+      16.1,
+      21.1
+     ],
+     [
+      16.7,
+      19.4
+     ],
+     [
+      17.5,
+      17.8
+     ],
+     [
+      18.3,
+      16.7
+     ],
+     [
+      19.2,
+      15.6
+     ],
+     [
+      20.2,
+      15.0
+     ],
+     [
+      21.1,
+      14.7
+     ],
+     [
+      22.2,
+      15.0
+     ],
+     [
+      23.1,
+      15.6
+     ],
+     [
+      24.1,
+      16.4
+     ],
+     [
+      24.8,
+      17.5
+     ],
+     [
+      25.6,
+      18.9
+     ],
+     [
+      26.2,
+      20.6
+     ],
+     [
+      26.9,
+      22.5
+     ],
+     [
+      27.3,
+      24.7
+     ],
+     [
+      27.5,
+      26.9
+     ],
+     [
+      27.7,
+      29.2
+     ],
+     [
+      27.7,
+      31.4
+     ],
+     [
+      27.5,
+      33.6
+     ],
+     [
+      27.0,
+      35.8
+     ],
+     [
+      26.6,
+      37.8
+     ],
+     [
+      25.9,
+      39.4
+     ],
+     [
+      25.3,
+      41.1
+     ],
+     [
+      24.4,
+      42.2
+     ],
+     [
+      23.6,
+      43.1
+     ],
+     [
+      22.5,
+      43.9
+     ],
+     [
+      21.6,
+      43.9
+     ],
+     [
+      20.6,
+      43.9
+     ],
+     [
+      19.7,
+      43.3
+     ],
+     [
+      18.8,
+      42.5
+     ],
+     [
+      17.8,
+      41.4
+     ],
+     [
+      17.0,
+      40.0
+     ],
+     [
+      16.4,
+      38.3
+     ],
+     [
+      15.8,
+      36.4
+     ],
+     [
+      15.5,
+      34.2
+     ],
+     [
+      15.2,
+      31.9
+     ]
+    ],
+    "box": [
+     15.0,
+     14.7,
+     27.7,
+     43.9
+    ],
+    "share": 2.7,
+    "by": "sam"
+   },
+   "Otto Meyerhof": {
+    "poly": [
+     [
+      45.8,
+      26.4
+     ],
+     [
+      47.3,
+      27.2
+     ],
+     [
+      47.8,
+      28.3
+     ],
+     [
+      48.4,
+      29.2
+     ],
+     [
+      49.7,
+      29.2
+     ],
+     [
+      50.5,
+      28.1
+     ],
+     [
+      50.6,
+      26.9
+     ],
+     [
+      51.4,
+      25.8
+     ],
+     [
+      51.9,
+      26.1
+     ],
+     [
+      52.5,
+      27.2
+     ],
+     [
+      52.5,
+      27.8
+     ],
+     [
+      53.3,
+      29.2
+     ],
+     [
+      54.7,
+      29.2
+     ],
+     [
+      55.0,
+      28.9
+     ],
+     [
+      55.9,
+      26.9
+     ],
+     [
+      55.5,
+      25.0
+     ],
+     [
+      54.8,
+      24.2
+     ],
+     [
+      53.3,
+      24.2
+     ],
+     [
+      52.2,
+      25.8
+     ],
+     [
+      51.9,
+      25.6
+     ],
+     [
+      50.9,
+      25.6
+     ],
+     [
+      50.6,
+      25.8
+     ],
+     [
+      49.8,
+      24.7
+     ],
+     [
+      49.8,
+      24.2
+     ],
+     [
+      49.5,
+      23.9
+     ],
+     [
+      48.8,
+      23.9
+     ],
+     [
+      47.7,
+      24.4
+     ],
+     [
+      47.5,
+      24.7
+     ],
+     [
+      47.7,
+      25.6
+     ],
+     [
+      47.0,
+      26.4
+     ]
+    ],
+    "box": [
+     45.8,
+     23.9,
+     55.9,
+     29.2
+    ],
+    "share": 0.3,
+    "by": "sam"
+   },
+   "J. Parnas": {
+    "poly": [
+     [
+      73.3,
+      30.0
+     ],
+     [
+      73.3,
+      27.8
+     ],
+     [
+      73.3,
+      25.3
+     ],
+     [
+      73.6,
+      23.1
+     ],
+     [
+      74.1,
+      20.8
+     ],
+     [
+      74.5,
+      18.9
+     ],
+     [
+      75.3,
+      17.2
+     ],
+     [
+      76.1,
+      15.8
+     ],
+     [
+      77.0,
+      14.7
+     ],
+     [
+      78.0,
+      13.9
+     ],
+     [
+      79.1,
+      13.6
+     ],
+     [
+      80.0,
+      13.6
+     ],
+     [
+      81.1,
+      13.9
+     ],
+     [
+      82.2,
+      14.7
+     ],
+     [
+      83.1,
+      15.8
+     ],
+     [
+      84.1,
+      17.2
+     ],
+     [
+      84.8,
+      18.9
+     ],
+     [
+      85.5,
+      20.8
+     ],
+     [
+      86.1,
+      22.8
+     ],
+     [
+      86.4,
+      25.0
+     ],
+     [
+      86.6,
+      27.5
+     ],
+     [
+      86.7,
+      30.0
+     ],
+     [
+      86.6,
+      32.2
+     ],
+     [
+      86.4,
+      34.4
+     ],
+     [
+      85.9,
+      36.7
+     ],
+     [
+      85.3,
+      38.6
+     ],
+     [
+      84.7,
+      40.3
+     ],
+     [
+      83.8,
+      41.7
+     ],
+     [
+      83.0,
+      42.8
+     ],
+     [
+      81.9,
+      43.6
+     ],
+     [
+      80.9,
+      43.9
+     ],
+     [
+      79.8,
+      43.9
+     ],
+     [
+      78.8,
+      43.6
+     ],
+     [
+      77.8,
+      42.8
+     ],
+     [
+      76.7,
+      41.9
+     ],
+     [
+      75.9,
+      40.6
+     ],
+     [
+      75.2,
+      38.9
+     ],
+     [
+      74.4,
+      36.9
+     ],
+     [
+      73.9,
+      34.7
+     ],
+     [
+      73.4,
+      32.5
+     ]
+    ],
+    "box": [
+     73.3,
+     13.6,
+     86.7,
+     43.9
+    ],
+    "share": 3.1,
+    "by": "sam"
+   }
+  },
+  "areas_v": 5
+ },
+ "source": {
+  "faces": "aankh",
+  "clear": "aankh",
+  "at": "ai-place",
+  "type": "ai-place",
+  "areas": "aankh"
+ },
+ "used_in": [],
+ "verdicts": [],
+ "file": "pictures/vaigyanik.jpg"
+}

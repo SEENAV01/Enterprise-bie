@@ -1,0 +1,501 @@
+{
+ "schema": "bie.studio-run/1",
+ "section": "studio",
+ "stage": "film",
+ "status": "needs_fix",
+ "maker": "claude (Claude Code on Navin's Claude plan, the bie-scene-planner skill); pictures by Codex image_gen",
+ "brain": "claude",
+ "model": "opus, effort xhigh",
+ "cost": {
+  "total_inr": 0.0
+ },
+ "error": null,
+ "steps": [
+  {
+   "step": "plan",
+   "reply": " cell, photolysis, vaigyanik, pyruvate, jeev; `cheeni` aur `teeli` par 2.5D camera); chhaya ki 8 lines (1, 7, 10, 11, 13, 20, 21, 27) `fixes.json` mein theek ki aur `plan.md` mein har ek ki wajah likhi (line 1 par CO₂ ki jagah O₂ bahar jaata, line 7 par O₂ ko photo se kaata jaata, line 11 par roshni seedhe paani todti dikhti, line 20 par glucose energy patti mein jama hota); `english.json` aur `voices.json` mein 30 lines hain, har chabi `lines.md` se hubahu milti hai — par JSON ki poori jaanch (Python) chalane ki ijaazat nahi mili, aur step 1 mein `film_check` chalane ko film.json hai hi nahi.",
+   "turns": 66,
+   "usage": {
+    "input_tokens": 10443015,
+    "output_tokens": 114909
+   },
+   "turn_log": {
+    "calls": 50,
+    "tools": {
+     "Read": 24,
+     "Grep": 22,
+     "Bash": 9,
+     "Write": 5,
+     "Glob": 3,
+     "Edit": 2
+    },
+    "reads": {
+     "bie/brain/chhaya_film.py": 7,
+     "tools/vm_claude_film.py": 3,
+     ".claude/skills/bie-scene-planner/SKILL.md": 1,
+     "work/chhaya.json": 1,
+     ".claude/skills/bie-scene-planner/references/film-verdicts.md": 1,
+     ".claude/skills/bie-scene-planner/references/yaadein.md": 1,
+     ".claude/skills/bie-scene-planner/references/golden-prompts.md": 1,
+     ".claude/skills/bie-scene-planner/references/tools.md": 1,
+     ".claude/skills/bie-scene-planner/references/kya-try-kiya.md": 1,
+     ".claude/skills/bie-scene-planner/references/golden-kaise-bana.md": 1,
+     ".claude/skills/bie-scene-planner/references/vyakaran.md": 1,
+     ".claude/skills/bie-scene-planner/references/tippani-se-seekh.md": 1,
+     "docs/roadmap/NIYAM.md": 1,
+     "bie/brain/rang_kunji.py": 1,
+     "tools/film_check.py": 1,
+     "bie/brain/namuna_film/11.6.3a/build-spec.json": 1
+    },
+    "writes": {
+     "Edit work/plan.md": 2,
+     "Write work/plan.md": 1,
+     "Write work/fixes.json": 1,
+     "Write work/pictures.json": 1,
+     "Write work/english.json": 1,
+     "Write work/voices.json": 1
+    },
+    "checks": 1,
+    "searches": {
+     "\"look\": @ bie/brain/namuna_film/11.6.3a/film.json": 1,
+     "wants\\[|\\[\"names\"\\]|def at\\(|def _at\\(|def where\\( @ bie/brain/chhaya_film.py": 1,
+     "self\\.wants @ bie/brain/chhaya_film.py": 1,
+     "need\\(\"names\" @ bie/brain/chhaya_film.py": 1,
+     "bharna|patti @ bie/brain/chhaya_film.py": 1,
+     "def journey|def route\\(|def find\\(|def find_loose\\(|def brea @ bie/brain/chhaya_film.py": 1,
+     "^def mover @ bie/brain/chhaya_film.py": 1,
+     "states|to_step @ bie/brain/chhaya_film.py": 1,
+     "\\[\"states\"\\]|get\\(\"states\"\\)|\"states\": @ /var/lib/bie/repo": 1,
+     "def thing_in @ bie/brain/chhaya_film.py": 1,
+     "self\\.find\\(world, (prev|last|before|other|nxt|next)|find\\(w @ bie/brain/chhaya_film.py": 1,
+     "wali taraf|\"zyada\"|\"kam\" @ bie/brain/chhaya_film.py": 1,
+     "^(GOES|PLACE_WORD|OUTWARD|BREAKS|MOVES_ITSELF|GRAINS|HISAAB_ @ bie/brain/chhaya_film.py": 1,
+     "def arrow_line @ bie/brain/chhaya_film.py": 1,
+     "depth|states @ bie/brain/namuna_film/11.6.3a/build-spec.json": 1,
+     "\"voice\": \"[^\"]{10,} @ bie/brain/namuna_film/11.6.3a/film.json": 1,
+     "^\\d+\\.  @ work/lines.md": 1,
+     "^ \" @ /var/lib/bie/runs/w10a-film-122a/work": 1,
+     "Cell ke andar pyruvic acid apna ek H⁺ chhod deta hai, aur is @ work/lines.md": 1,
+     "\"Cell ke andar pyruvic acid apna ek H⁺ chhod deta hai, aur i @ /var/lib/bie/runs/w10a-film-122a/work": 1,
+     "\"(Pichhli baar humne dekha ki paudhe bhi saans lete hain, pa @ /var/lib/bie/runs/w10a-film-122a/work": 1,
+     "^\\d+\\. (Pichhli baar humne dekha ki paudhe bhi saans lete ha @ work/lines.md": 1
+    },
+    "read_in_pieces": {
+     "bie/brain/chhaya_film.py": 7,
+     "tools/vm_claude_film.py": 3,
+     "docs/roadmap/NIYAM.md": 1,
+     "bie/brain/namuna_film/11.6.3a/build-spec.json": 1
+    },
+    "context": {
+     "first": 34047,
+     "last": 334193,
+     "max": 334193,
+     "per_call": [
+      34047,
+      47884,
+      57056,
+      74804,
+      89350,
+      109746,
+      124017,
+      141157,
+      143853,
+      150987,
+      161676,
+      163412,
+      163924,
+      168372,
+      168818,
+      169416,
+      174381,
+      175624,
+      176390,
+      180806,
+      185244,
+      189426,
+      190600,
+      195336,
+      200812,
+      202374,
+      209409,
+      211123,
+      214596,
+      216403,
+      218906,
+      223874,
+      234439,
+      240809,
+      246618,
+      251207,
+      256661,
+      279004,
+      280652,
+      293769,
+      294450,
+      312570,
+      314786,
+      321593,
+      327501,
+      328549,
+      329238,
+      330275,
+      332878,
+      334193
+     ]
+    }
+   },
+   "notional_usd": 6.8893016000000005,
+   "split": {
+    "input_tokens": 100,
+    "cache_read_input_tokens": 10122128,
+    "cache_creation_input_tokens": 320787,
+    "output_tokens": 114909
+   }
+  },
+  {
+   "step": "place",
+   "reply": "is (Codex ne PS II ki jagah juice ke saath ek bachcha bana diya), glycolysis aur cell (inmein naam likhe aa gaye), aur pyruvate (khud molecule bana diye, ek nitrogen wala faltu molecule bhi); saans ke Hindi naam bhi tasveer mein likhe hain par 4 ki seema thi, isliye wo rakhi — review mein BIE ke dohre naam hataunga, aur wo tasveer saaf naye sire se banana baaki hai; galti ki wajah (prompt mein naam likhne se Codex naam chhap deta hai) `YAADEIN_NEW.md` mein hai; `maps.json` saare 10 worlds ka likha (redraw wale 4 nayi tasveer aane par dobara map karunga); `flips.json` khaali hai, koi grid nahi.",
+   "turns": 22,
+   "usage": {
+    "input_tokens": 5149028,
+    "output_tokens": 24457
+   },
+   "turn_log": {
+    "calls": 14,
+    "tools": {
+     "Read": 13,
+     "Grep": 4,
+     "Write": 4
+    },
+    "reads": {
+     "work/pictures-report.json": 1,
+     "work/pictures/ruled/saans.jpg": 1,
+     "work/pictures/ruled/cheeni.jpg": 1,
+     "work/pictures/ruled/seedhi.jpg": 1,
+     "work/pictures/ruled/glycolysis.jpg": 1,
+     "work/pictures/ruled/teeli.jpg": 1,
+     "work/pictures/ruled/cell.jpg": 1,
+     "work/pictures/ruled/photolysis.jpg": 1,
+     "work/pictures/ruled/vaigyanik.jpg": 1,
+     "work/pictures/ruled/pyruvate.jpg": 1,
+     "work/pictures/ruled/jeev.jpg": 1,
+     "bie/brain/chhaya_film.py": 1,
+     "bie/brain/namuna_film/11.6.3a/maps.json": 1
+    },
+    "writes": {
+     "Write work/redraw.json": 1,
+     "Write work/maps.json": 1,
+     "Write work/flips.json": 1,
+     "Write work/YAADEIN_NEW.md": 1
+    },
+    "checks": 0,
+    "searches": {
+     "painted @ bie/brain/chhaya_film.py": 1,
+     "def background @ bie/brain/chhaya_film.py": 1,
+     "^    \"(O2|H2O|water|light|Pi|glucose|ATP|H\\+|e-|CO2|heat)\":  @ bie/brain": 1,
+     "\"(flow|people|parts|boxes|clear|painted|look)\": @ bie/brain/namuna_film/11.6.3a/maps.json": 1
+    },
+    "read_in_pieces": {
+     "bie/brain/chhaya_film.py": 1,
+     "bie/brain/namuna_film/11.6.3a/maps.json": 1
+    },
+    "context": {
+     "first": 337009,
+     "last": 392463,
+     "max": 392463,
+     "per_call": [
+      337009,
+      340345,
+      346839,
+      354190,
+      362964,
+      366794,
+      368134,
+      373014,
+      374641,
+      375944,
+      376984,
+      388204,
+      391503,
+      392463
+     ]
+    }
+   },
+   "notional_usd": 8.862859600000002,
+   "split": {
+    "input_tokens": 28,
+    "cache_read_input_tokens": 5090730,
+    "cache_creation_input_tokens": 58270,
+    "output_tokens": 24457
+   }
+  },
+  {
+   "step": "place again",
+   "reply": "Chaaron nayi tasveerein (photolysis, glycolysis, cell, pyruvate) saaf aayi hain, koi likhawat ya faltu molecule nahi, aur `maps.json` mein unke points nayi tasveeron se padh kar likh diye (pehle ke points prompt se liye the, Codex ne layout thoda khiska diya tha); bas `saans` ki tasveer mein Codex ke likhe Hindi naam abhi bhi hain, review mein BIE ke dohre naam hataunga; `flips.json` khaali hai kyunki koi grid nahi.",
+   "turns": 8,
+   "usage": {
+    "input_tokens": 1628247,
+    "output_tokens": 9497
+   },
+   "turn_log": {
+    "calls": 4,
+    "tools": {
+     "Read": 5,
+     "Write": 1,
+     "Edit": 1
+    },
+    "reads": {
+     "work/pictures-report.json": 1,
+     "work/pictures/ruled/photolysis.jpg": 1,
+     "work/pictures/ruled/glycolysis.jpg": 1,
+     "work/pictures/ruled/cell.jpg": 1,
+     "work/pictures/ruled/pyruvate.jpg": 1
+    },
+    "writes": {
+     "Write work/maps.json": 1,
+     "Edit work/YAADEIN_NEW.md": 1
+    },
+    "checks": 0,
+    "searches": {},
+    "read_in_pieces": {},
+    "context": {
+     "first": 393702,
+     "last": 414671,
+     "max": 414671,
+     "per_call": [
+      393702,
+      405661,
+      414213,
+      414671
+     ]
+    }
+   },
+   "notional_usd": 9.551701800000002,
+   "split": {
+    "input_tokens": 8,
+    "cache_read_input_tokens": 1606031,
+    "cache_creation_input_tokens": 22208,
+    "output_tokens": 9497
+   }
+  }
+ ],
+ "chhaya": {
+  "from": "https://raw.githubusercontent.com/SEENAV01/Enterprise-bie/blindtest-results/runs/vm-w10-chhaya-122-brain-studio",
+  "lines": 30,
+  "worlds": 10,
+  "things": 34
+ },
+ "form": {
+  "by": "code",
+  "shots": 16,
+  "worlds": 10,
+  "gaps": 2,
+  "missing_voices": 0,
+  "checks": 26,
+  "unshown": [
+   "line 25: screen words 'AN': no table says how to show them",
+   "line 26: ginna, but no counter in the badlaav or no place to count at"
+  ]
+ },
+ "tools": {
+  "python": "/var/lib/bie/voice-venv/bin/python",
+  "parts_extras": {
+   "installed": false
+  },
+  "three": "/var/lib/bie/film-tools/node_modules/three",
+  "mathjax": "/var/lib/bie/film-tools",
+  "opencv": "4.10.0",
+  "torch": "2.6.0+cpu",
+  "browser": "ok"
+ },
+ "review": "off",
+ "held": [],
+ "times": {
+  "claude: plan": 17.04,
+  "codex: pictures": 6.92,
+  "pairs measured": 0.0,
+  "claude: place": 3.92,
+  "codex: pictures again": 2.73,
+  "claude: place again": 1.45,
+  "waited for the machine": 18.0,
+  "eyes": 0.51,
+  "code: form": 0.0,
+  "build 1": 1.28,
+  "look 1": 1.29,
+  "render mp4": 8.87,
+  "mp4": 0.27
+ },
+ "notional_usd": 25.3039,
+ "colour_key": {
+  "book": "biology-11",
+  "fixed": [],
+  "kosh": []
+ },
+ "pictures": {
+  "wanted": 10,
+  "made": 10,
+  "failed": [],
+  "redrawn": 4
+ },
+ "almaari": {
+  "from_almaari": 0,
+  "new_cards": 10,
+  "filled": [],
+  "missing": [],
+  "faces_by_eyes": true,
+  "sam": true
+ },
+ "sawaal": {
+  "asked": 25,
+  "passed": 24,
+  "failed": [
+   "L8: the empty road is drawn — no arrow"
+  ],
+  "unchecked": 44
+ },
+ "first_build": {
+  "problems": [
+   "there are 16 shots; this long film needs 5 to 12",
+   "5 shots cut instead of diving; the film is one world: every shot after the first dives into a point of the picture before it (at most one cut)",
+   "S12: its lines talk about molecule but its picture is a whole-structure view (\"16:9 photoreal structural-biology close-up inside the cytoplasm of a l ...\"); a picture shows what its lines talk about: draw that part close up here, or say these lines on the shot that shows it",
+   "S4: the image_prompt asks for a crowd of molecules or ions (\"...faint out-of-focus crowded molecules far behind. Across...\"); the picture draws none, BIE moves a few over it: write that the space is left clear",
+   "big words are on 13 of 30 lines; keep them for new terms and key ideas (a third at most)",
+   "S5 sentence 2: the line only names lau and does not say it acts; light it (glow) instead of leave (rule E2)",
+   "no sentence is a use (where this concept is used next and the effect of what happened); every film has at least one",
+   "S4 sentence 1: pyruvate takes part in the meeting but the line does not name it; name every molecule as it meets",
+   "S4 sentence 1: pyruvate takes part in the meeting but the line does not name it; name every molecule as it meets",
+   "S7 sentence 2: glucose takes part in the meeting but the line does not name it; name every molecule as it meets",
+   "S7 sentence 2: pyruvate takes part in the meeting but the line does not name it; name every molecule as it meets",
+   "S7 sentence 2: pyruvate takes part in the meeting but the line does not name it; name every molecule as it meets",
+   "S8 sentence 1: O2 takes part in the meeting but the line does not name it; name every molecule as it meets",
+   "S8 sentence 1: H+ takes part in the meeting but the line does not name it; name every molecule as it meets",
+   "S8 sentence 1: H+ takes part in the meeting but the line does not name it; name every molecule as it meets",
+   "S8 sentence 1: H+ takes part in the meeting but the line does not name it; name every molecule as it meets",
+   "S8 sentence 1: H+ takes part in the meeting but the line does not name it; name every molecule as it meets",
+   "S9 sentence 1: glucose takes part in the meeting but the line does not name it; name every molecule as it meets",
+   "S9 sentence 1: pyruvate takes part in the meeting but the line does not name it; name every molecule as it meets",
+   "S9 sentence 1: pyruvate takes part in the meeting but the line does not name it; name every molecule as it meets",
+   "S16 sentence 3: Fructose 1, 6-bisphosphate takes part in the meeting but the line does not name it; name every molecule as it meets",
+   "S16 sentence 3: DHAP takes part in the meeting but the line does not name it; name every molecule as it meets",
+   "S16 sentence 3: G3P takes part in the meeting but the line does not name it; name every molecule as it meets"
+  ],
+  "dream_problems": [
+   "big words are on 13 of 30 lines; keep them for new terms and key ideas (a third at most)"
+  ],
+  "missing": [],
+  "cuts": [],
+  "minutes": 3.0
+ },
+ "session_steps": 3,
+ "mp4_how": "render",
+ "mp4_parts": null,
+ "mp4_faults": [
+  "the MP4 shows an empty stage from 8 s to 14.5 s",
+  "the MP4 shows an empty stage from 15 s to 23.5 s",
+  "the MP4 shows an empty stage from 24.5 s to 38 s",
+  "the MP4 shows an empty stage from 38.5 s to 44.5 s",
+  "the MP4 shows an empty stage from 80.5 s to 92 s",
+  "the MP4 shows an empty stage from 98.5 s to 103.5 s",
+  "the MP4 shows an empty stage from 106.5 s to 109 s",
+  "the MP4 shows an empty stage from 112 s to 123.5 s",
+  "the MP4 shows an empty stage from 125 s to 137 s",
+  "the MP4 shows an empty stage from 150 s to 158 s",
+  "the MP4 shows an empty stage from 159.5 s to 165.5 s",
+  "the MP4 shows an empty stage from 174.5 s to 190 s",
+  "the MP4 shows an empty stage from 192.5 s to 200.5 s"
+ ],
+ "problems": [
+  "there are 16 shots; this long film needs 5 to 12",
+  "5 shots cut instead of diving; the film is one world: every shot after the first dives into a point of the picture before it (at most one cut)",
+  "S12: its lines talk about molecule but its picture is a whole-structure view (\"16:9 photoreal structural-biology close-up inside the cytoplasm of a l ...\"); a picture shows what its lines talk about: draw that part close up here, or say these lines on the shot that shows it",
+  "S4: the image_prompt asks for a crowd of molecules or ions (\"...faint out-of-focus crowded molecules far behind. Across...\"); the picture draws none, BIE moves a few over it: write that the space is left clear",
+  "big words are on 13 of 30 lines; keep them for new terms and key ideas (a third at most)",
+  "S5 sentence 2: the line only names lau and does not say it acts; light it (glow) instead of leave (rule E2)",
+  "no sentence is a use (where this concept is used next and the effect of what happened); every film has at least one",
+  "S4 sentence 1: pyruvate takes part in the meeting but the line does not name it; name every molecule as it meets",
+  "S4 sentence 1: pyruvate takes part in the meeting but the line does not name it; name every molecule as it meets",
+  "S7 sentence 2: glucose takes part in the meeting but the line does not name it; name every molecule as it meets",
+  "S7 sentence 2: pyruvate takes part in the meeting but the line does not name it; name every molecule as it meets",
+  "S7 sentence 2: pyruvate takes part in the meeting but the line does not name it; name every molecule as it meets",
+  "S8 sentence 1: O2 takes part in the meeting but the line does not name it; name every molecule as it meets",
+  "S8 sentence 1: H+ takes part in the meeting but the line does not name it; name every molecule as it meets",
+  "S8 sentence 1: H+ takes part in the meeting but the line does not name it; name every molecule as it meets",
+  "S8 sentence 1: H+ takes part in the meeting but the line does not name it; name every molecule as it meets",
+  "S8 sentence 1: H+ takes part in the meeting but the line does not name it; name every molecule as it meets",
+  "S9 sentence 1: glucose takes part in the meeting but the line does not name it; name every molecule as it meets",
+  "S9 sentence 1: pyruvate takes part in the meeting but the line does not name it; name every molecule as it meets",
+  "S9 sentence 1: pyruvate takes part in the meeting but the line does not name it; name every molecule as it meets",
+  "S16 sentence 3: Fructose 1, 6-bisphosphate takes part in the meeting but the line does not name it; name every molecule as it meets",
+  "S16 sentence 3: DHAP takes part in the meeting but the line does not name it; name every molecule as it meets",
+  "S16 sentence 3: G3P takes part in the meeting but the line does not name it; name every molecule as it meets",
+  "big words are on 13 of 30 lines; keep them for new terms and key ideas (a third at most)",
+  "line 2 (S2): the screen stays still for 6.0 s",
+  "line 5 (S4): the screen stays still for 3.5 s",
+  "line 9 (S7): the screen stays still for 5.0 s",
+  "line 13 (S10): the screen stays still for 8.5 s",
+  "line 16 (S11): text outside the frame: Pyruvic acid 0, Pyruvic acid 1, Pyruvic acid 2, Pyruvic acid 3, Pyruvic acid 4, Pyruvic acid 5",
+  "line 24 (S15): the screen stays still for 4.5 s",
+  "line 25 (S15): the screen stays still for 8.5 s",
+  "line 26 (S16): the screen stays still for 4.5 s",
+  "on a phone held upright the line's thing is under 40' on 1 of 17 lines: line 11 34.7'",
+  "on a phone held upright the line's word is under 24' on 15 of 24 lines: line 5 20.7', line 9 20.7', line 10 20.7', line 12 20.7', line 15 20.7', line 16 20.7', line 19 18.9', line 20 20.7', line 21 20.7', line 22 18.9', line 26 20.7', line 27 20.7', line 28 20.7', line 29 20.7', line 30 20.7'",
+  "the MP4 shows an empty stage from 8 s to 14.5 s",
+  "the MP4 shows an empty stage from 15 s to 23.5 s",
+  "the MP4 shows an empty stage from 24.5 s to 38 s",
+  "the MP4 shows an empty stage from 38.5 s to 44.5 s",
+  "the MP4 shows an empty stage from 80.5 s to 92 s",
+  "the MP4 shows an empty stage from 98.5 s to 103.5 s",
+  "the MP4 shows an empty stage from 106.5 s to 109 s",
+  "the MP4 shows an empty stage from 112 s to 123.5 s",
+  "the MP4 shows an empty stage from 125 s to 137 s",
+  "the MP4 shows an empty stage from 150 s to 158 s",
+  "the MP4 shows an empty stage from 159.5 s to 165.5 s",
+  "the MP4 shows an empty stage from 174.5 s to 190 s",
+  "the MP4 shows an empty stage from 192.5 s to 200.5 s"
+ ],
+ "film": "h12-2a",
+ "played": true,
+ "for_navin": {
+  "ready": false,
+  "unshown": 2,
+  "problems": 47
+ },
+ "made": {
+  "schema": "bie.claude-film-made/1",
+  "done": [
+   "plan",
+   "pictures",
+   "place",
+   "place again"
+  ],
+  "pictures": [
+   "cell",
+   "cheeni",
+   "glycolysis",
+   "jeev",
+   "photolysis",
+   "pyruvate",
+   "saans",
+   "seedhi",
+   "teeli",
+   "vaigyanik"
+  ],
+  "ids": {
+   "cell": "1875f4d05a238e1fbb89f6719f1572b343bb5919",
+   "cheeni": "8313b32c22fd03eb50d9774e32a0719edbb798c7",
+   "glycolysis": "1371c0e7727861c723fb2abfb95459816a504367",
+   "jeev": "f0b29ac68d84b1b669ce7b1a75d4c684b2dd7635",
+   "photolysis": "4e4cc4d4ebe42b6e59112151ac63038013651599",
+   "pyruvate": "cf572e3c3ddadaa7296af950fb10d9f1f5abf35c",
+   "saans": "5e25068676be505a081c85fc963731bce10b0f14",
+   "seedhi": "af89cc30231f0f8fd44158a8f77d87aee2c95657",
+   "teeli": "84cb470e9312df1c56262d973d92f0caeb3a87c6",
+   "vaigyanik": "2969a018da792b7e737cf00c4fc280434fcaae8d"
+  }
+ },
+ "usage": {
+  "input_tokens": 17220290,
+  "output_tokens": 148863
+ },
+ "minutes": 62.6
+}

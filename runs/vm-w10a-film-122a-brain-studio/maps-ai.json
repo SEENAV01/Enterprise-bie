@@ -1,0 +1,748 @@
+{
+ "schema": "bie.world-map/1",
+ "made_by": "Claude (VM, job w10a-film-122a, step 2 and its redraw), read off the ruled pictures; photolysis, glycolysis, cell and pyruvate mapped on their redrawn pictures; saans keeps Codex's painted Devanagari labels (no redraw left), see YAADEIN_NEW.md",
+ "look": "Cytoplasm pale yellow; mitochondria brick red with folded inner membranes; nucleus violet; cell membrane pink inside a pale-green cell wall; the ten glycolysis enzymes: steps 1-3 rose-red, steps 4-5 grey, steps 6-10 green; thylakoid membrane deep teal, stroma ivory, lumen gold; PS II forest green; electrons blue, H+ gold-orange; glucose green, pyruvic acid maroon, ATP deep gold; molecules and organelles in their structural-biology shapes, matte; the lamp, the match and jar, the stone steps, the plant and the woman as real photographs in natural light; the three scientists as old black-and-white portraits with made-up faces.",
+ "worlds": {
+  "Paudhe ki saans": {
+   "picture": "saans",
+   "type": "cutaway",
+   "at": {
+    "bahar ki hawa": [
+     50,
+     27
+    ],
+    "O₂": [
+     36,
+     19
+    ],
+    "CO₂": [
+     63,
+     19
+    ],
+    "Stomata": [
+     24,
+     47
+    ],
+    "Lenticels": [
+     72,
+     44
+    ],
+    "andar": [
+     50,
+     60
+    ]
+   },
+   "clear": [
+    [
+     14,
+     26
+    ],
+    [
+     86,
+     24
+    ],
+    [
+     50,
+     33
+    ]
+   ],
+   "flow": {
+    "what": "O2",
+    "points": [
+     [
+      24,
+      30
+     ],
+     [
+      24,
+      47
+     ],
+     [
+      26,
+      63
+     ]
+    ]
+   }
+  },
+  "Jalti cheeni": {
+   "picture": "cheeni",
+   "type": "photo",
+   "at": {
+    "Lau": [
+     46,
+     57
+    ],
+    "Glucose": [
+     46,
+     46
+    ],
+    "Garmi": [
+     46,
+     24
+    ]
+   },
+   "boxes": {
+    "Lau": [
+     43,
+     52,
+     49,
+     61
+    ],
+    "Garmi": [
+     30,
+     6,
+     64,
+     42
+    ]
+   },
+   "clear": [
+    [
+     20,
+     30
+    ],
+    [
+     88,
+     30
+    ],
+    [
+     60,
+     18
+    ]
+   ]
+  },
+  "Energy ki seedhi": {
+   "picture": "seedhi",
+   "type": "cutaway",
+   "at": {
+    "seedhi ka upar": [
+     16,
+     16
+    ],
+    "Glucose": [
+     18,
+     13
+    ],
+    "seedhi ke kadam": [
+     [
+      25,
+      21
+     ],
+     [
+      31,
+      27
+     ],
+     [
+      37,
+      33
+     ],
+     [
+      43,
+      39
+     ],
+     [
+      49,
+      45
+     ],
+     [
+      55,
+      51
+     ],
+     [
+      61,
+      57
+     ],
+     [
+      67,
+      63
+     ],
+     [
+      73,
+      69
+     ],
+     [
+      79,
+      75
+     ]
+    ],
+    "Seedhi": [
+     35,
+     60
+    ],
+    "ATP": [
+     62,
+     34
+    ],
+    "seedhi ka neeche": [
+     86,
+     81
+    ]
+   },
+   "clear": [
+    [
+     70,
+     20
+    ],
+    [
+     88,
+     45
+    ],
+    [
+     45,
+     12
+    ]
+   ]
+  },
+  "Glycolysis ek nazar mein": {
+   "picture": "glycolysis",
+   "type": "cutaway",
+   "at": {
+    "Glucose": [
+     10,
+     30
+    ],
+    "Carbon": [
+     10,
+     21
+    ],
+    "O₂ ka nishaan": [
+     26,
+     14
+    ],
+    "Das kadamon ki kadi": [
+     [
+      12,
+      47
+     ],
+     [
+      19,
+      47
+     ],
+     [
+      26,
+      47
+     ],
+     [
+      35.5,
+      47
+     ],
+     [
+      42.5,
+      47
+     ],
+     [
+      52,
+      47
+     ],
+     [
+      58.5,
+      47
+     ],
+     [
+      65.5,
+      47
+     ],
+     [
+      72,
+      47
+     ],
+     [
+      78.5,
+      47
+     ]
+    ],
+    "pehla hissa (kadam 1-3)": [
+     19,
+     47
+    ],
+    "pehle hisse": [
+     19,
+     36
+    ],
+    "Glycolysis": [
+     46,
+     47
+    ],
+    "Fructose 1, 6-bisphosphate": [
+     39,
+     34
+    ],
+    "DHAP": [
+     34,
+     62
+    ],
+    "PGAL": [
+     45,
+     62
+    ],
+    "ATP": [
+     50,
+     20
+    ],
+    "kam wali taraf": [
+     17,
+     62
+    ],
+    "kam": [
+     22,
+     72
+    ],
+    "zyada wali taraf": [
+     64,
+     62
+    ],
+    "zyada": [
+     70,
+     72
+    ],
+    "Pyruvic acid": [
+     83,
+     33
+    ],
+    "pyruvic acid (yahin ruke)": [
+     83,
+     33
+    ],
+    "Molecule": [
+     83,
+     63
+    ],
+    "CO₂": [
+     92,
+     30
+    ],
+    "CO₂ aur H₂O tak nahi": [
+     92,
+     45
+    ],
+    "H₂O": [
+     92,
+     60
+    ]
+   },
+   "clear": [
+    [
+     66,
+     22
+    ],
+    [
+     34,
+     20
+    ],
+    [
+     54,
+     74
+    ]
+   ]
+  },
+  "Jalti teeli": {
+   "picture": "teeli",
+   "type": "photo",
+   "at": {
+    "Lau": [
+     50,
+     43
+    ],
+    "Teeli": [
+     50,
+     62
+    ],
+    "Kaanch ka jar": [
+     50,
+     10
+    ],
+    "O₂": [
+     41,
+     30
+    ],
+    "jalne ko O₂ chahiye": [
+     82,
+     30
+    ]
+   },
+   "parts": [
+    {
+     "id": "lau",
+     "name": "Lau",
+     "seen": "",
+     "looks": "the small yellow-orange flame standing on the red match head, inside the clear glass jar",
+     "box": [
+      47.5,
+      35,
+      52.5,
+      49
+     ],
+     "inside": [
+      [
+       50,
+       44
+      ],
+      [
+       50,
+       40
+      ]
+     ],
+     "outside": [
+      [
+       50,
+       53
+      ],
+      [
+       46,
+       42
+      ],
+      [
+       54,
+       42
+      ],
+      [
+       50,
+       33
+      ]
+     ]
+    }
+   ],
+   "flow": {
+    "what": "O2",
+    "points": [
+     [
+      38,
+      18
+     ],
+     [
+      44,
+      31
+     ],
+     [
+      49,
+      41
+     ]
+    ]
+   },
+   "clear": [
+    [
+     15,
+     30
+    ],
+    [
+     85,
+     50
+    ],
+    [
+     82,
+     15
+    ]
+   ]
+  },
+  "Cell ka naksha": {
+   "picture": "cell",
+   "type": "cutaway",
+   "at": {
+    "Cell": [
+     22,
+     20
+    ],
+    "Nucleus": [
+     32,
+     42
+    ],
+    "Mitochondria": [
+     74,
+     46
+    ],
+    "Cytoplasm": [
+     52,
+     30
+    ],
+    "Glycolysis ek nazar mein": [
+     55,
+     45
+    ],
+    "Glucose": [
+     48,
+     56
+    ],
+    "ATP": [
+     64,
+     38
+    ],
+    "O₂ ka nishaan": [
+     44,
+     71
+    ]
+   },
+   "flow": {
+    "what": "glucose",
+    "points": [
+     [
+      40,
+      64
+     ],
+     [
+      48,
+      56
+     ],
+     [
+      55,
+      45
+     ]
+    ]
+   },
+   "clear": [
+    [
+     7,
+     30
+    ],
+    [
+     92,
+     30
+    ],
+    [
+     92,
+     70
+    ]
+   ]
+  },
+  "Photolysis ki yaad": {
+   "picture": "photolysis",
+   "type": "cutaway",
+   "at": {
+    "Roshni": [
+     49,
+     6
+    ],
+    "PS II": [
+     49,
+     40
+    ],
+    "H2O": [
+     50,
+     68
+    ],
+    "H⁺": [
+     18,
+     72
+    ],
+    "O₂": [
+     83,
+     72
+    ]
+   },
+   "flow": {
+    "what": "light",
+    "points": [
+     [
+      49,
+      1
+     ],
+     [
+      49,
+      15
+     ]
+    ]
+   },
+   "clear": [
+    [
+     12,
+     14
+    ],
+    [
+     88,
+     14
+    ],
+    [
+     30,
+     5
+    ]
+   ]
+  },
+  "Teen vaigyanik": {
+   "picture": "vaigyanik",
+   "type": "photo",
+   "at": {
+    "Gustav Embden": [
+     22,
+     26
+    ],
+    "Otto Meyerhof": [
+     50,
+     26
+    ],
+    "J. Parnas": [
+     79,
+     27
+    ],
+    "naamon ke pehle akshar": [
+     50,
+     67
+    ],
+    "beech ki khaali jagah": [
+     50,
+     76
+    ]
+   },
+   "people": [
+    {
+     "face": [
+      22,
+      26
+     ],
+     "mouth": [
+      22,
+      34
+     ],
+     "voice": "man"
+    },
+    {
+     "face": [
+      50,
+      26
+     ],
+     "mouth": [
+      50,
+      35
+     ],
+     "voice": "man"
+    },
+    {
+     "face": [
+      79,
+      27
+     ],
+     "mouth": [
+      79,
+      36
+     ],
+     "voice": "man"
+    }
+   ],
+   "clear": [
+    [
+     20,
+     72
+    ],
+    [
+     80,
+     72
+    ],
+    [
+     8,
+     40
+    ]
+   ]
+  },
+  "Molecule paas se": {
+   "picture": "pyruvate",
+   "type": "cutaway",
+   "at": {
+    "Pyruvic acid": [
+     32,
+     46
+    ],
+    "Pyruvate": [
+     66,
+     46
+    ],
+    "bache molecule": [
+     66,
+     58
+    ],
+    "H⁺": [
+     49,
+     22
+    ],
+    "molecule": [
+     49,
+     66
+    ]
+   },
+   "flow": {
+    "what": "H2O",
+    "points": [
+     [
+      14,
+      12
+     ],
+     [
+      34,
+      8
+     ],
+     [
+      62,
+      12
+     ],
+     [
+      86,
+      8
+     ]
+    ]
+   },
+   "clear": [
+    [
+     20,
+     74
+    ],
+    [
+     80,
+     74
+    ],
+    [
+     80,
+     18
+    ]
+   ]
+  },
+  "Jeevon ki kataar": {
+   "picture": "jeev",
+   "type": "photo",
+   "at": {
+    "Bacteria": [
+     18,
+     64
+    ],
+    "Paudha": [
+     50,
+     50
+    ],
+    "Cell ka naksha": [
+     51,
+     24
+    ],
+    "Insaan": [
+     80,
+     42
+    ],
+    "O₂ ka nishaan": [
+     18,
+     20
+    ]
+   },
+   "people": [
+    {
+     "face": [
+      81,
+      15
+     ],
+     "mouth": [
+      81,
+      20
+     ],
+     "voice": "woman"
+    }
+   ],
+   "clear": [
+    [
+     30,
+     14
+    ],
+    [
+     64,
+     12
+    ],
+    [
+     32,
+     48
+    ]
+   ]
+  }
+ }
+}

@@ -1,0 +1,571 @@
+{
+ "schema": "bie.picture-card/1",
+ "id": "84cb470e9312df1c56262d973d92f0caeb3a87c6",
+ "picture": "teeli",
+ "world": "Jalti teeli",
+ "size": [
+  1672,
+  941
+ ],
+ "prompt": "16:9 real photograph, natural colour, soft daylight, everything sharp, on a plain light wooden table against a plain pale wall: an upturned clear glass jar (a tall round glass jar, open end down) rests on the table at the centre (x 34 to 66, from its rounded top at y 14 down to its rim on the table at y 78), and inside it one wooden matchstick stands upright in a small metal holder on the table (the stick from y 50 to y 74, its red head at y 50), burning with a small calm yellow flame (y 36 to 48). The glass is clean and clear; the flame and the stick are fully seen through it, with clear air inside the jar around the flame. Where each name sits: Lau (the flame) at x 50 y 42; Teeli (the matchstick) at x 50 y 64; Kaanch ka jar (the glass) at x 50 y 18, on its rounded top; O₂ (the air inside the jar beside the flame) at x 40 y 30; jalne ko O₂ chahiye, a clear spot on the plain wall beside the jar, at x 82 y 30. Room on every side; the bottom band (y 84 to 100) plain table. No people, no hands, no smoke. No text, no letters, no numbers, no labels, no logos anywhere.",
+ "naksha": {
+  "people": [],
+  "clear": {
+   "big": [
+    {
+     "at": [
+      81.2,
+      33.3
+     ],
+     "box": [
+      64.1,
+      27.8,
+      98.4,
+      38.9
+     ],
+     "busy": 0.244
+    },
+    {
+     "at": [
+      18.8,
+      63.9
+     ],
+     "box": [
+      1.6,
+      58.3,
+      35.9,
+      69.4
+     ],
+     "busy": 0.359
+    },
+    {
+     "at": [
+      81.2,
+      66.7
+     ],
+     "box": [
+      64.1,
+      61.1,
+      98.4,
+      72.2
+     ],
+     "busy": 0.399
+    },
+    {
+     "at": [
+      81.2,
+      8.3
+     ],
+     "box": [
+      64.1,
+      2.8,
+      98.4,
+      13.9
+     ],
+     "busy": 0.414
+    }
+   ],
+   "label": [
+    {
+     "at": [
+      76.6,
+      26.4
+     ],
+     "box": [
+      68.8,
+      22.2,
+      84.4,
+      30.6
+     ],
+     "busy": 0.044
+    },
+    {
+     "at": [
+      20.3,
+      15.3
+     ],
+     "box": [
+      12.5,
+      11.1,
+      28.1,
+      19.4
+     ],
+     "busy": 0.046
+    },
+    {
+     "at": [
+      21.9,
+      26.4
+     ],
+     "box": [
+      14.1,
+      22.2,
+      29.7,
+      30.6
+     ],
+     "busy": 0.047
+    },
+    {
+     "at": [
+      76.6,
+      40.3
+     ],
+     "box": [
+      68.8,
+      36.1,
+      84.4,
+      44.4
+     ],
+     "busy": 0.047
+    }
+   ],
+   "mark": [
+    {
+     "at": [
+      16.4,
+      15.3
+     ],
+     "box": [
+      12.5,
+      11.1,
+      20.3,
+      19.4
+     ],
+     "busy": 0.04
+    },
+    {
+     "at": [
+      72.7,
+      40.3
+     ],
+     "box": [
+      68.8,
+      36.1,
+      76.6,
+      44.4
+     ],
+     "busy": 0.041
+    },
+    {
+     "at": [
+      27.3,
+      26.4
+     ],
+     "box": [
+      23.4,
+      22.2,
+      31.2,
+      30.6
+     ],
+     "busy": 0.041
+    },
+    {
+     "at": [
+      7.0,
+      31.9
+     ],
+     "box": [
+      3.1,
+      27.8,
+      10.9,
+      36.1
+     ],
+     "busy": 0.041
+    }
+   ]
+  },
+  "at": {
+   "Lau": [
+    50,
+    43
+   ],
+   "Teeli": [
+    50,
+    62
+   ],
+   "Kaanch ka jar": [
+    50,
+    10
+   ],
+   "O₂": [
+    41,
+    30
+   ],
+   "jalne ko O₂ chahiye": [
+    82,
+    30
+   ]
+  },
+  "flow": {
+   "what": "O2",
+   "points": [
+    [
+     38,
+     18
+    ],
+    [
+     44,
+     31
+    ],
+    [
+     49,
+     41
+    ]
+   ]
+  },
+  "parts": [
+   {
+    "id": "lau",
+    "name": "Lau",
+    "seen": "",
+    "looks": "the small yellow-orange flame standing on the red match head, inside the clear glass jar",
+    "box": [
+     47.5,
+     35,
+     52.5,
+     49
+    ],
+    "inside": [
+     [
+      50,
+      44
+     ],
+     [
+      50,
+      40
+     ]
+    ],
+    "outside": [
+     [
+      50,
+      53
+     ],
+     [
+      46,
+      42
+     ],
+     [
+      54,
+      42
+     ],
+     [
+      50,
+      33
+     ]
+    ]
+   }
+  ],
+  "type": "photo",
+  "areas": {
+   "Lau": {
+    "poly": [
+     [
+      50.2,
+      36.7
+     ],
+     [
+      49.8,
+      36.9
+     ],
+     [
+      49.8,
+      37.8
+     ],
+     [
+      49.5,
+      38.6
+     ],
+     [
+      49.5,
+      40.0
+     ],
+     [
+      49.4,
+      40.3
+     ],
+     [
+      49.4,
+      41.9
+     ],
+     [
+      49.2,
+      42.2
+     ],
+     [
+      49.2,
+      44.2
+     ],
+     [
+      49.1,
+      44.4
+     ],
+     [
+      49.1,
+      47.5
+     ],
+     [
+      48.9,
+      47.8
+     ],
+     [
+      48.9,
+      48.6
+     ],
+     [
+      49.1,
+      48.9
+     ],
+     [
+      49.1,
+      50.0
+     ],
+     [
+      49.8,
+      48.9
+     ],
+     [
+      50.2,
+      48.9
+     ],
+     [
+      50.5,
+      49.2
+     ],
+     [
+      50.8,
+      49.7
+     ],
+     [
+      50.8,
+      50.0
+     ],
+     [
+      50.9,
+      50.0
+     ],
+     [
+      50.9,
+      49.4
+     ],
+     [
+      51.1,
+      49.2
+     ],
+     [
+      51.1,
+      47.8
+     ],
+     [
+      50.9,
+      47.5
+     ],
+     [
+      50.9,
+      43.3
+     ],
+     [
+      50.8,
+      43.1
+     ],
+     [
+      50.8,
+      41.7
+     ],
+     [
+      50.6,
+      41.4
+     ],
+     [
+      50.5,
+      38.3
+     ],
+     [
+      50.2,
+      37.5
+     ]
+    ],
+    "box": [
+     48.9,
+     36.7,
+     51.1,
+     50.0
+    ],
+    "share": 0.2,
+    "by": "sam"
+   },
+   "Teeli": {
+    "poly": [
+     [
+      50.5,
+      52.5
+     ],
+     [
+      50.5,
+      76.7
+     ],
+     [
+      50.0,
+      76.9
+     ],
+     [
+      49.5,
+      76.7
+     ],
+     [
+      49.4,
+      76.1
+     ],
+     [
+      49.5,
+      53.1
+     ],
+     [
+      49.8,
+      52.5
+     ]
+    ],
+    "box": [
+     49.4,
+     52.5,
+     50.5,
+     76.9
+    ],
+    "share": 0.3,
+    "by": "sam"
+   },
+   "Kaanch ka jar": {
+    "poly": [
+     [
+      40.5,
+      10.6
+     ],
+     [
+      40.9,
+      11.4
+     ],
+     [
+      41.9,
+      11.7
+     ],
+     [
+      54.1,
+      11.7
+     ],
+     [
+      59.1,
+      10.8
+     ],
+     [
+      59.1,
+      10.3
+     ],
+     [
+      56.2,
+      9.4
+     ],
+     [
+      51.9,
+      9.4
+     ],
+     [
+      47.5,
+      8.9
+     ],
+     [
+      46.6,
+      9.4
+     ],
+     [
+      41.4,
+      9.7
+     ]
+    ],
+    "box": [
+     40.5,
+     8.9,
+     59.1,
+     11.7
+    ],
+    "share": 0.4,
+    "by": "sam"
+   },
+   "O₂": {
+    "poly": [
+     [
+      36.4,
+      11.9
+     ],
+     [
+      34.8,
+      15.8
+     ],
+     [
+      35.9,
+      72.2
+     ],
+     [
+      49.1,
+      72.5
+     ],
+     [
+      48.3,
+      43.9
+     ],
+     [
+      50.0,
+      37.5
+     ],
+     [
+      51.6,
+      43.6
+     ],
+     [
+      50.6,
+      72.8
+     ],
+     [
+      64.1,
+      72.5
+     ],
+     [
+      64.1,
+      14.4
+     ],
+     [
+      61.1,
+      10.3
+     ],
+     [
+      40.9,
+      11.9
+     ],
+     [
+      39.1,
+      9.7
+     ]
+    ],
+    "box": [
+     34.8,
+     9.7,
+     64.1,
+     72.8
+    ],
+    "share": 14.8,
+    "by": "grow"
+   }
+  },
+  "areas_v": 5
+ },
+ "source": {
+  "faces": "aankh",
+  "clear": "aankh",
+  "at": "ai-place",
+  "flow": "ai-place",
+  "parts": "ai-place",
+  "type": "ai-place",
+  "areas": "aankh"
+ },
+ "used_in": [],
+ "verdicts": [],
+ "file": "pictures/teeli.jpg"
+}

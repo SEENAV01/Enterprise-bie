@@ -1,0 +1,4046 @@
+{
+ "title": "h12-2a",
+ "look": "Cytoplasm pale yellow; mitochondria brick red with folded inner membranes; nucleus violet; cell membrane pink inside a pale-green cell wall; the ten glycolysis enzymes: steps 1-3 rose-red, steps 4-5 grey, steps 6-10 green; thylakoid membrane deep teal, stroma ivory, lumen gold; PS II forest green; electrons blue, H+ gold-orange; glucose green, pyruvic acid maroon, ATP deep gold; molecules and organelles in their structural-biology shapes, matte; the lamp, the match and jar, the stone steps, the plant and the woman as real photographs in natural light; the three scientists as old black-and-white portraits with made-up faces.",
+ "shots": [
+  {
+   "id": "S1",
+   "title": "Paudhe ki saans",
+   "key": "Pichhli baar humne dekha ki paudhe bhi saans lete hain, patti ke stomata aur tane ke lenticels se.",
+   "covers": [],
+   "place": "Paudhe ki saans",
+   "aside": false,
+   "visual": {
+    "type": "cutaway",
+    "image_prompt": "16:9 photoreal structural-biology cutaway of two plant surfaces side by side, matte natural plant textures as in a university botany textbook illustration, gentle natural light, each surface cut straight down so the outside air above it and the plant's inside below it are both seen. LEFT HALF (x 6 to 46): a piece of a green leaf cut across: its thin surface skin runs level across at y 44, and in it, at x 26 y 44, one open stoma: two bean-shaped green guard cells curving round a clearly open pore; below the skin (y 48 to 78) loose rounded green leaf cells with open air spaces between them. RIGHT HALF (x 54 to 94): a piece of a young brown woody stem cut across: its brown bark surface runs level at y 44, and in it, at x 74 y 44, one lenticel: a raised, pale, lens-shaped split in the bark filled with loose rounded pale cells, open to the air between them; below the bark (y 48 to 78) the stem's pale green-cream inner tissue. The two halves meet softly at x 50. Above both surfaces (y 6 to 38) open, clear, pale sky-blue outside air with nothing in it. Where each name sits: bahar ki hawa (the outside air) at x 50 y 14; O₂ at x 36 y 24 and CO₂ at x 64 y 24, two clear spots in the air; Stomata at x 26 y 44 (the open pore); Lenticels at x 74 y 44 (the lenticel's opening); andar (the plant's inside, where the leaf's air spaces and the stem's tissue meet below the surfaces) at x 50 y 64. The bottom band (y 82 to 100) plain soft cream. No loose molecules, no arrows, no light rays. No text, no letters, no numbers, no labels, no logos anywhere.",
+    "svg": "",
+    "library": "",
+    "same_as": "",
+    "turn": 0,
+    "steps": [],
+    "parts": []
+   },
+   "dive": {
+    "x": -1,
+    "y": -1
+   },
+   "enter": "",
+   "mood": "",
+   "sentences": [
+    {
+     "roman": "Pichhli baar humne dekha ki paudhe bhi saans lete hain, patti ke stomata aur tane ke lenticels se.",
+     "voice": "पिछली बार हमने देखा कि पौधे भी साँस लेते हैं, पत्ती के स्टोमेटा और तने के लेंटिसेल्स से।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 48,
+      "y": 42,
+      "scale": 1.1
+     },
+     "moves": [
+      {
+       "what": "O2",
+       "colour": "gold",
+       "label": "",
+       "points": [
+        [
+         24.0,
+         30.0
+        ],
+        [
+         24.0,
+         47.0
+        ],
+        [
+         26.0,
+         63.0
+        ]
+       ],
+       "count": 7,
+       "ms": 7000,
+       "loop": true,
+       "to": "",
+       "by": "",
+       "size": 0
+      },
+      {
+       "what": "O2",
+       "colour": "gold",
+       "label": "",
+       "points": [
+        [
+         50.0,
+         27.0
+        ],
+        [
+         24.0,
+         47.0
+        ],
+        [
+         50.0,
+         60.0
+        ]
+       ],
+       "count": 1,
+       "ms": 4319,
+       "loop": false,
+       "to": "",
+       "by": "",
+       "size": 2
+      },
+      {
+       "what": "O2",
+       "colour": "gold",
+       "label": "",
+       "points": [
+        [
+         50.0,
+         27.0
+        ],
+        [
+         72.0,
+         44.0
+        ],
+        [
+         50.7,
+         65.6
+        ]
+       ],
+       "count": 1,
+       "ms": 4319,
+       "loop": false,
+       "to": "",
+       "by": "",
+       "size": 2
+      }
+     ],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "prerequisite",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "hush": true
+    }
+   ],
+   "frame": {
+    "things": [
+     [
+      23.3,
+      45.8,
+      25.8,
+      53.9
+     ]
+    ],
+    "subject": [
+     23.3,
+     45.8,
+     25.8,
+     53.9
+    ]
+   }
+  },
+  {
+   "id": "S2",
+   "title": "Jalti cheeni",
+   "key": "Humne dekha ki glucose ek saath jale, toh uski energy ka bada hissa garmi ban jaata hai.",
+   "covers": [],
+   "place": "Jalti cheeni",
+   "aside": true,
+   "analogy": false,
+   "visual": {
+    "type": "photo",
+    "image_prompt": "16:9 real photograph, natural colour, soft daylight, everything sharp, of a small experiment on a plain light wooden table against a plain pale wall: a small clear glass spirit lamp stands on the table at x 46 (its glass body from y 64 to y 80), burning with a calm yellow-orange flame from y 50 to y 61; above the flame a plain steel spoon is held level by a metal clamp on a thin lab stand that stands at the right (x 74); the spoon's bowl, at x 46 y 44, holds a small heap of white glucose powder, and the flame's tip just touches the bowl's underside. Where each name sits: Lau (the flame) at x 46 y 56; Glucose (the white powder in the spoon) at x 46 y 42; Garmi (the open air above the spoon, where the heat rises) at x 46 y 20. The air above the spoon (x 28 to 64, y 6 to 36) open and clear. The whole set-up inside the picture with room on every side; the bottom band (y 84 to 100) plain table. No people, no hands, no smoke. No text, no letters, no numbers, no labels, no logos anywhere.",
+    "svg": "",
+    "library": "",
+    "same_as": "",
+    "turn": 0,
+    "steps": [],
+    "parts": []
+   },
+   "dive": {
+    "x": -1,
+    "y": -1
+   },
+   "enter": "",
+   "mood": "",
+   "sentences": [
+    {
+     "roman": "Humne dekha ki glucose ek saath jale, toh uski energy ka bada hissa garmi ban jaata hai.",
+     "voice": "हमने देखा कि ग्लूकोज़ एक साथ जले, तो उसकी एनर्जी का बड़ा हिस्सा गर्मी बन जाता है।",
+     "pins": [],
+     "arrows": [],
+     "effects": [
+      {
+       "type": "diffuse",
+       "x0": 46.0,
+       "x1": 99,
+       "y0": 46.0,
+       "y1": 6.0
+      }
+     ],
+     "focus": [],
+     "zoom": {
+      "x": 46,
+      "y": 42,
+      "scale": 1.1
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "prerequisite",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": []
+    }
+   ],
+   "frame": {
+    "things": [
+     [
+      44.8,
+      53.3,
+      47.3,
+      66.1
+     ]
+    ],
+    "subject": [
+     44.8,
+     53.3,
+     47.3,
+     66.1
+    ]
+   }
+  },
+  {
+   "id": "S3",
+   "title": "Energy ki seedhi",
+   "key": "Isliye cell glucose ko chhote-chhote kadamon mein todti hai, taaki kuch kadamon ki energy ATP mein pakdi ja sake.",
+   "covers": [],
+   "place": "Energy ki seedhi",
+   "aside": false,
+   "visual": {
+    "type": "cutaway",
+    "image_prompt": "16:9 photoreal image of a flight of ten small, worn, grey stone steps seen exactly from the side, standing alone on a plain soft pale background, natural soft light, everything sharp. The steps go down in one even staircase from a small flat top landing at the upper left (x 10 to 20, at y 20) to the flat ground at the lower right (x 82 to 92, at y 76); seen from the side each step is a small square notch, all ten the same size, their edges making one straight diagonal from x 21 y 23 to x 80 y 73; under the steps solid grey stone fills down to the ground line at y 78. Above and to the right of the steps the air is open, clear and pale. Where each name sits: seedhi ka upar (the top landing) at x 14 y 19; Glucose (resting on the top landing, just above the first step) at x 21 y 12; seedhi ke kadam, the step edges from x 23 y 25 down to x 79 y 72; Seedhi (the whole staircase) at x 40 y 60, inside the stone under the middle steps; ATP at x 60 y 32, a clear spot of open air beside the middle steps; seedhi ka neeche (the ground at the foot) at x 87 y 74. The whole staircase inside the picture with room on every side; the bottom band (y 82 to 100) plain pale ground. No people, no objects on the steps. No text, no letters, no numbers, no labels, no arrows, no logos anywhere.",
+    "svg": "",
+    "library": "",
+    "same_as": "",
+    "turn": 0,
+    "steps": [],
+    "parts": []
+   },
+   "dive": {
+    "x": -1,
+    "y": -1
+   },
+   "enter": "",
+   "mood": "",
+   "sentences": [
+    {
+     "roman": "Isliye cell glucose ko chhote-chhote kadamon mein todti hai, taaki kuch kadamon ki energy ATP mein pakdi ja sake.",
+     "voice": "इसलिए सेल ग्लूकोज़ को छोटे-छोटे कदमों में तोड़ती है, ताकि कुछ कदमों की एनर्जी एटीपी में पकड़ी जा सके।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 51,
+      "y": 48,
+      "scale": 1.0
+     },
+     "moves": [
+      {
+       "what": "glucose",
+       "colour": "gold",
+       "label": "",
+       "points": [
+        [
+         16.0,
+         16.0
+        ],
+        [
+         25.0,
+         21.0
+        ],
+        [
+         67.0,
+         63.0
+        ],
+        [
+         73.0,
+         69.0
+        ],
+        [
+         79.0,
+         75.0
+        ],
+        [
+         86.0,
+         81.0
+        ]
+       ],
+       "count": 1,
+       "ms": 4509,
+       "loop": false,
+       "to": "",
+       "by": "",
+       "size": 2.0,
+       "how": "gir"
+      }
+     ],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "prerequisite",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [
+      {
+       "id": "raah3",
+       "kind": "line",
+       "points": [
+        [
+         16.0,
+         16.0
+        ],
+        [
+         25.0,
+         21.0
+        ],
+        [
+         67.0,
+         63.0
+        ],
+        [
+         73.0,
+         69.0
+        ],
+        [
+         79.0,
+         75.0
+        ],
+        [
+         86.0,
+         81.0
+        ]
+       ],
+       "text": "",
+       "style": "road",
+       "on": "chhote-chhote"
+      }
+     ],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": []
+    }
+   ],
+   "abstract": true,
+   "frame": {
+    "things": [],
+    "subject": [
+     9.5,
+     18.6,
+     90.0,
+     86.4
+    ]
+   }
+  },
+  {
+   "id": "S4",
+   "title": "Glycolysis ek nazar mein",
+   "key": "Yaad rakhein: glucose ko pyruvic acid tak todne ko glycolysis kehte hain, aur yeh bina oxygen ke bhi chal jaati hai.",
+   "covers": [],
+   "place": "Glycolysis ek nazar mein",
+   "aside": false,
+   "visual": {
+    "type": "cutaway",
+    "image_prompt": "16:9 photoreal structural-biology view inside the cytoplasm of a living cell at the scale of molecules, seen from the side and a little from above, matte natural biological textures as in a university biology textbook illustration, gentle natural light. A pale-yellow, softly granular, watery cytoplasm fills the picture, with faint out-of-focus crowded molecules far behind. Across the middle, a straight level row of TEN enzyme proteins at y 47, each a matte folded globular protein in its own true structural shape and size (each about 4 to 5 % of the picture wide), standing apart like stations along a road from left to right, in three groups with wider gaps between the groups: group one, THREE soft rose-red enzymes at x 19, 24 and 29; group two, TWO soft grey enzymes at x 38 and 43; group three, FIVE soft green enzymes at x 52, 57, 62, 67 and 72. At the far right edge (x 86 to 100, y 14 to 80) the smooth curved outer wall of one brick-red mitochondrion, its double membrane seen at this scale, cut off by the right edge of the picture. Open clear cytoplasm everywhere else: left of the row (x 4 to 15), right of it before the mitochondrion (x 76 to 85), above the row (y 8 to 38) and below it (y 56 to 80). Where each name sits: Glucose at x 10 y 47 (the clear entry place at the left); Carbon at x 10 y 37, just above it; O₂ ka nishaan at x 10 y 18; Das kadamon ki kadi through the ten enzymes in order (x 19, 24, 29, 38, 43, 52, 57, 62, 67, 72, all at y 47); pehla hissa (kadam 1-3) at x 24 y 47 (group one); pehle hisse at x 24 y 36, just above group one; Glycolysis at x 45 y 47, the middle of the row; Fructose 1, 6-bisphosphate at x 40 y 35, above group two; DHAP at x 36 y 62 and PGAL at x 47 y 62, below group two; ATP at x 46 y 22, a clear place above the middle of the row; kam wali taraf at x 20 y 62 and kam at x 27 y 71, below group one; zyada wali taraf at x 60 y 62 and zyada at x 68 y 71, below group three; Pyruvic acid (and 'pyruvic acid (yahin ruke)') at x 80 y 40 and Molecule at x 80 y 55, the two clear exit places right of the row; CO₂ at x 90 y 32, CO₂ aur H₂O tak nahi at x 90 y 45 and H₂O at x 90 y 58, on the mitochondrion's wall. The bottom band (y 82 to 100) plain cytoplasm. No loose small molecules, no arrows, no glow. No text, no letters, no numbers, no labels, no logos anywhere.",
+    "svg": "",
+    "library": "",
+    "same_as": "",
+    "turn": 0,
+    "steps": [],
+    "parts": []
+   },
+   "dive": {
+    "x": -1,
+    "y": -1
+   },
+   "enter": "",
+   "mood": "",
+   "sentences": [
+    {
+     "roman": "Yaad rakhein: glucose ko pyruvic acid tak todne ko glycolysis kehte hain, aur yeh bina oxygen ke bhi chal jaati hai.",
+     "voice": "याद रखें: ग्लूकोज़ को पाइरुविक एसिड तक तोड़ने को ग्लाइकोलाइसिस कहते हैं, और यह बिना ऑक्सीजन के भी चल जाती है।",
+     "pins": [
+      {
+       "label": "Glycolysis",
+       "x": 46.0,
+       "y": 47.0,
+       "card": false,
+       "bubble": false
+      }
+     ],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 36,
+      "y": 27,
+      "scale": 1.0
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [
+      {
+       "inputs": [
+        {
+         "what": "glucose",
+         "from": [
+          30,
+          30.0
+         ],
+         "came": "",
+         "road": []
+        }
+       ],
+       "at": [
+        30,
+        30.0
+       ],
+       "outputs": [
+        {
+         "what": "pyruvate",
+         "to": [
+          15.0,
+          34.0
+         ]
+        },
+        {
+         "what": "pyruvate",
+         "to": [
+          45.0,
+          34.0
+         ]
+        }
+       ],
+       "label": "",
+       "ms": 3600,
+       "loop": false,
+       "leave": 2.5,
+       "size": 1.8
+      }
+     ],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "prerequisite",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [
+      {
+       "kind": "glass",
+       "on": "todne"
+      }
+     ],
+     "voices": []
+    },
+    {
+     "roman": "Aage hum dekhenge ki yeh todna hota kaise hai, kadam-dar-kadam.",
+     "voice": "आगे हम देखेंगे कि यह तोड़ना होता कैसे है, कदम-दर-कदम।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 50,
+      "y": 50,
+      "scale": 1.0
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [
+      {
+       "id": "naksha5",
+       "kind": "arrow",
+       "points": [
+        [
+         6.0,
+         24.0
+        ],
+        [
+         20.0,
+         24.0
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "on": "kadam-dar-kadam"
+      },
+      {
+       "id": "naksha5",
+       "kind": "arrow",
+       "points": [
+        [
+         20.0,
+         24.0
+        ],
+        [
+         32.0,
+         16.0
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "on": "kadam-dar-kadam"
+      },
+      {
+       "id": "naksha5",
+       "kind": "text",
+       "points": [
+        [
+         42.0,
+         16.0
+        ]
+       ],
+       "text": "kaise?",
+       "style": "gold",
+       "on": "kadam-dar-kadam"
+      }
+     ],
+     "unsketch": [],
+     "board": {
+      "add": [
+       "kaise?"
+      ],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": []
+    }
+   ],
+   "frame": {
+    "things": [
+     [
+      16.2,
+      44.4,
+      22.3,
+      54.7
+     ]
+    ],
+    "subject": [
+     16.2,
+     44.4,
+     22.3,
+     54.7
+    ]
+   }
+  },
+  {
+   "id": "S5",
+   "title": "Jalti teeli",
+   "key": "Par pehle ek ajeeb baat par gaur karo.",
+   "covers": [],
+   "place": "Jalti teeli",
+   "aside": true,
+   "analogy": false,
+   "visual": {
+    "type": "photo",
+    "image_prompt": "16:9 real photograph, natural colour, soft daylight, everything sharp, on a plain light wooden table against a plain pale wall: an upturned clear glass jar (a tall round glass jar, open end down) rests on the table at the centre (x 34 to 66, from its rounded top at y 14 down to its rim on the table at y 78), and inside it one wooden matchstick stands upright in a small metal holder on the table (the stick from y 50 to y 74, its red head at y 50), burning with a small calm yellow flame (y 36 to 48). The glass is clean and clear; the flame and the stick are fully seen through it, with clear air inside the jar around the flame. Where each name sits: Lau (the flame) at x 50 y 42; Teeli (the matchstick) at x 50 y 64; Kaanch ka jar (the glass) at x 50 y 18, on its rounded top; O₂ (the air inside the jar beside the flame) at x 40 y 30; jalne ko O₂ chahiye, a clear spot on the plain wall beside the jar, at x 82 y 30. Room on every side; the bottom band (y 84 to 100) plain table. No people, no hands, no smoke. No text, no letters, no numbers, no labels, no logos anywhere.",
+    "svg": "",
+    "library": "",
+    "same_as": "",
+    "turn": 0,
+    "steps": [],
+    "parts": [
+     {
+      "id": "lau",
+      "name": "Lau",
+      "looks": "the small yellow-orange flame standing on the red match head, inside the clear glass jar",
+      "seen": "",
+      "state": 0
+     }
+    ]
+   },
+   "dive": {
+    "x": -1,
+    "y": -1
+   },
+   "enter": "",
+   "mood": "",
+   "sentences": [
+    {
+     "roman": "Par pehle ek ajeeb baat par gaur karo.",
+     "voice": "पर पहले एक अजीब बात पर ग़ौर करो।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 50,
+      "y": 62,
+      "scale": 1.25
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [
+      {
+       "id": "chamak6",
+       "kind": "sparkle",
+       "points": [
+        [
+         50.0,
+         62.0
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "on": "ajeeb"
+      },
+      {
+       "id": "khula6",
+       "kind": "text",
+       "points": [
+        [
+         56.0,
+         52.0
+        ]
+       ],
+       "text": "?",
+       "style": "gold",
+       "on": "ajeeb"
+      }
+     ],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": []
+    },
+    {
+     "roman": "Jalne ke liye toh oxygen chahiye.",
+     "voice": "जलने के लिए तो ऑक्सीजन चाहिए।",
+     "pins": [
+      {
+       "label": "jalne ko O₂ chahiye",
+       "x": 82.0,
+       "y": 30.0,
+       "card": false,
+       "bubble": false
+      }
+     ],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 47,
+      "y": 28,
+      "scale": 1.1
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [
+      {
+       "part": "lau",
+       "do": "leave",
+       "toward": [
+        50.0,
+        42.0
+       ],
+       "turns": 0,
+       "rider": "",
+       "with_part": "",
+       "follow": false
+      }
+     ],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "prerequisite",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [
+      {
+       "id": "sahi7",
+       "kind": "icon",
+       "points": [
+        [
+         57.0,
+         13.7
+        ]
+       ],
+       "style": "gold",
+       "on": "oxygen",
+       "icon": "check",
+       "size": 5,
+       "text": "",
+       "colour": "green"
+      }
+     ],
+     "unsketch": [
+      {
+       "id": "chamak6",
+       "how": "fade",
+       "on": ""
+      }
+     ],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": []
+    }
+   ],
+   "frame": {
+    "things": [
+     [
+      48.9,
+      36.7,
+      51.1,
+      50.0
+     ],
+     [
+      49.4,
+      52.5,
+      50.5,
+      76.9
+     ],
+     [
+      40.5,
+      8.9,
+      59.1,
+      11.7
+     ],
+     [
+      34.8,
+      9.7,
+      64.1,
+      72.8
+     ],
+     [
+      47.5,
+      35.0,
+      52.5,
+      49.0
+     ]
+    ],
+    "subject": [
+     34.8,
+     8.9,
+     64.1,
+     76.9
+    ]
+   }
+  },
+  {
+   "id": "S6",
+   "title": "Cell ka naksha",
+   "key": "Toh bina oxygen ke cell glucose se ATP kaise nikaal leti hai?",
+   "covers": [],
+   "place": "Cell ka naksha",
+   "aside": false,
+   "visual": {
+    "type": "cutaway",
+    "image_prompt": "16:9 photoreal structural-biology cutaway of one young plant cell, cut open through its middle and seen from a three-quarter angle slightly above so the cut face shows the inside, matte natural biological textures as in a university biology textbook illustration, gentle natural light, on a plain soft light background. The cell is whole in the picture (x 10 to 90, y 8 to 80), a rounded box shape: a thin pale-green cell wall outside and, just inside it, a thin pink cell membrane. Inside, a pale-yellow, softly granular cytoplasm fills the cell. A round violet nucleus with a double envelope and small pores at the left (centre x 33 y 40, about 18 % of the picture wide). Four brick-red bean-shaped mitochondria, each cut open to show its folded inner membranes, set apart in the cytoplasm at x 64 y 24, x 78 y 48, x 62 y 66 and x 24 y 64. The cytoplasm between the nucleus and the mitochondria (around x 53 y 46) open and clear. Where each name sits: Cell at x 20 y 22 (inside the cell, near its upper-left wall); Nucleus at x 33 y 40; Mitochondria at x 78 y 48 (the clearest mitochondrion); Cytoplasm at x 48 y 24 (open cytoplasm above); Glycolysis ek nazar mein (the open cytoplasm where glycolysis runs) at x 53 y 46; Glucose at x 44 y 58 and ATP at x 64 y 40, two clear spots of open cytoplasm on either side of it; O₂ ka nishaan at x 40 y 72, a clear spot of cytoplasm near the lower wall. Room on every side; the bottom band (y 84 to 100) plain light background. No loose molecules, no glow, no large vacuole, no chloroplasts. No text, no letters, no numbers, no labels, no logos anywhere.",
+    "svg": "",
+    "library": "",
+    "same_as": "",
+    "turn": 0,
+    "steps": [],
+    "parts": []
+   },
+   "dive": {
+    "x": -1,
+    "y": -1
+   },
+   "enter": "",
+   "mood": "",
+   "sentences": [
+    {
+     "roman": "Toh bina oxygen ke cell glucose se ATP kaise nikaal leti hai?",
+     "voice": "तो बिना ऑक्सीजन के सेल ग्लूकोज़ से एटीपी कैसे निकाल लेती है?",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 50,
+      "y": 52,
+      "scale": 1.1
+     },
+     "moves": [
+      {
+       "what": "glucose",
+       "colour": "gold",
+       "label": "",
+       "points": [
+        [
+         40.0,
+         64.0
+        ],
+        [
+         48.0,
+         56.0
+        ],
+        [
+         55.0,
+         45.0
+        ]
+       ],
+       "count": 7,
+       "ms": 7000,
+       "loop": true,
+       "to": "",
+       "by": "",
+       "size": 0
+      },
+      {
+       "what": "glucose",
+       "colour": "gold",
+       "label": "",
+       "points": [
+        [
+         46.0,
+         63.0
+        ],
+        [
+         48.0,
+         56.0
+        ]
+       ],
+       "count": 1,
+       "ms": 3177,
+       "loop": false,
+       "to": "",
+       "by": "",
+       "size": 2.2,
+       "stay": true
+      }
+     ],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [
+      {
+       "id": "chamak8",
+       "kind": "ring",
+       "points": [
+        [
+         48.0,
+         56.0
+        ],
+        [
+         52.0,
+         56.0
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "on": "kaise"
+      }
+     ],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "hush": true
+    }
+   ],
+   "frame": {
+    "things": [
+     [
+      26.6,
+      31.1,
+      40.2,
+      53.9
+     ],
+     [
+      68.9,
+      35.0,
+      78.9,
+      53.9
+     ]
+    ],
+    "subject": [
+     15.9,
+     10.8,
+     81.7,
+     77.8
+    ]
+   }
+  },
+  {
+   "id": "S7",
+   "title": "Glycolysis ek nazar mein",
+   "key": "Jawab dhoondhne se pehle chalo, glycolysis ko achchhe se pehchaan lete hain, uske naam se.",
+   "covers": [
+    0,
+    1
+   ],
+   "place": "Glycolysis ek nazar mein",
+   "aside": false,
+   "visual": {
+    "type": "cutaway",
+    "image_prompt": "16:9 photoreal structural-biology view inside the cytoplasm of a living cell at the scale of molecules, seen from the side and a little from above, matte natural biological textures as in a university biology textbook illustration, gentle natural light. A pale-yellow, softly granular, watery cytoplasm fills the picture, with faint out-of-focus crowded molecules far behind. Across the middle, a straight level row of TEN enzyme proteins at y 47, each a matte folded globular protein in its own true structural shape and size (each about 4 to 5 % of the picture wide), standing apart like stations along a road from left to right, in three groups with wider gaps between the groups: group one, THREE soft rose-red enzymes at x 19, 24 and 29; group two, TWO soft grey enzymes at x 38 and 43; group three, FIVE soft green enzymes at x 52, 57, 62, 67 and 72. At the far right edge (x 86 to 100, y 14 to 80) the smooth curved outer wall of one brick-red mitochondrion, its double membrane seen at this scale, cut off by the right edge of the picture. Open clear cytoplasm everywhere else: left of the row (x 4 to 15), right of it before the mitochondrion (x 76 to 85), above the row (y 8 to 38) and below it (y 56 to 80). Where each name sits: Glucose at x 10 y 47 (the clear entry place at the left); Carbon at x 10 y 37, just above it; O₂ ka nishaan at x 10 y 18; Das kadamon ki kadi through the ten enzymes in order (x 19, 24, 29, 38, 43, 52, 57, 62, 67, 72, all at y 47); pehla hissa (kadam 1-3) at x 24 y 47 (group one); pehle hisse at x 24 y 36, just above group one; Glycolysis at x 45 y 47, the middle of the row; Fructose 1, 6-bisphosphate at x 40 y 35, above group two; DHAP at x 36 y 62 and PGAL at x 47 y 62, below group two; ATP at x 46 y 22, a clear place above the middle of the row; kam wali taraf at x 20 y 62 and kam at x 27 y 71, below group one; zyada wali taraf at x 60 y 62 and zyada at x 68 y 71, below group three; Pyruvic acid (and 'pyruvic acid (yahin ruke)') at x 80 y 40 and Molecule at x 80 y 55, the two clear exit places right of the row; CO₂ at x 90 y 32, CO₂ aur H₂O tak nahi at x 90 y 45 and H₂O at x 90 y 58, on the mitochondrion's wall. The bottom band (y 82 to 100) plain cytoplasm. No loose small molecules, no arrows, no glow. No text, no letters, no numbers, no labels, no logos anywhere.",
+    "svg": "",
+    "library": "",
+    "same_as": "S4",
+    "turn": 0,
+    "steps": [],
+    "parts": []
+   },
+   "dive": {
+    "x": -1,
+    "y": -1
+   },
+   "enter": "",
+   "mood": "",
+   "sentences": [
+    {
+     "roman": "Jawab dhoondhne se pehle chalo, glycolysis ko achchhe se pehchaan lete hain, uske naam se.",
+     "voice": "जवाब ढूँढने से पहले चलो, ग्लाइकोलाइसिस को अच्छे से पहचान लेते हैं, उसके नाम से।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 50,
+      "y": 50,
+      "scale": 1.0
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [
+      {
+       "text": "GLYCOLYSIS",
+       "do": "show",
+       "on": "glycolysis",
+       "x": 68.8,
+       "y": 69.4,
+       "parts": [],
+       "to": [],
+       "colour": ""
+      }
+     ],
+     "sketch": [],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": []
+    },
+    {
+     "roman": "Glycolysis do Greek shabdon se bana hai: glycos yaani sugar, aur lysis yaani todna.",
+     "voice": "ग्लाइकोलाइसिस दो ग्रीक शब्दों से बना है: ग्लाइकॉस यानी शुगर, और लाइसिस यानी तोड़ना।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 50,
+      "y": 50,
+      "scale": 1.06
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [
+      {
+       "inputs": [
+        {
+         "what": "glucose",
+         "from": [
+          30,
+          30.0
+         ],
+         "came": "",
+         "road": []
+        }
+       ],
+       "at": [
+        30,
+        30.0
+       ],
+       "outputs": [
+        {
+         "what": "pyruvate",
+         "to": [
+          15.0,
+          34.0
+         ]
+        },
+        {
+         "what": "pyruvate",
+         "to": [
+          45.0,
+          34.0
+         ]
+        }
+       ],
+       "label": "",
+       "ms": 3600,
+       "loop": false,
+       "leave": 2.5,
+       "size": 1.8
+      }
+     ],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [
+      {
+       "text": "GLYCOLYSIS",
+       "do": "gone",
+       "on": "",
+       "x": 50,
+       "y": 14,
+       "parts": [],
+       "to": [],
+       "colour": ""
+      },
+      {
+       "text": "GLYCOLYSIS",
+       "do": "show",
+       "on": "Glycolysis",
+       "x": 68.8,
+       "y": 69.4,
+       "parts": [],
+       "to": [],
+       "colour": ""
+      },
+      {
+       "text": "LYSIS",
+       "do": "show",
+       "on": "lysis",
+       "x": 50,
+       "y": 36,
+       "parts": [],
+       "to": [],
+       "colour": ""
+      }
+     ],
+     "sketch": [
+      {
+       "id": "likh10-glyco",
+       "kind": "text",
+       "points": [
+        [
+         10.0,
+         26.0
+        ]
+       ],
+       "text": "GLYCO",
+       "style": "gold",
+       "on": "lysis"
+      }
+     ],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [
+      {
+       "kind": "glass",
+       "on": "lysis"
+      }
+     ],
+     "voices": []
+    }
+   ],
+   "frame": {
+    "things": [
+     [
+      16.2,
+      44.4,
+      22.3,
+      54.7
+     ]
+    ],
+    "subject": [
+     16.2,
+     44.4,
+     22.3,
+     54.7
+    ]
+   }
+  },
+  {
+   "id": "S8",
+   "title": "Photolysis ki yaad",
+   "key": "Lysis aap pehle sun chuke ho: photosynthesis mein photolysis tha, yaani roshni se paani ka tootna.",
+   "covers": [
+    0,
+    1
+   ],
+   "place": "Photolysis ki yaad",
+   "aside": false,
+   "visual": {
+    "type": "cutaway",
+    "image_prompt": "16:9 photoreal structural-biology close-up of Photosystem II in a thylakoid membrane, seen from the side and a little from below, matte natural biological textures, gentle natural light. A deep teal lipid bilayer with visible lipid heads and tails runs across the picture from left to right at y 30 to 54. In it, at the centre (x 34 to 62), the forest-green Photosystem II complex in its true structural shape, spanning the membrane and standing a little above it into the stroma; on its lumen face, at x 48 y 58, its water-splitting site: a small cluster of four dark-purple manganese spheres and one grey calcium sphere held in the green protein. Above the membrane an ivory stroma (y 4 to 28), open and clear over the complex. Below, a large warm golden lumen (y 58 to 100), open and clear. Where each name sits: Roshni (where the light comes down into the stroma above the complex) at x 48 y 12; PS II at x 48 y 40; H2O (the water at the water-splitting site, in the lumen just below it) at x 48 y 66; H⁺ at x 30 y 70 and O₂ at x 66 y 70, two clear spots in the lumen on either side. The complex fully in view and sharp, at least 12 % from each side; nothing important below y 82. No loose molecules or ions, no glow, no light rays. No text, no letters, no numbers, no labels, no arrows, no logos anywhere.",
+    "svg": "",
+    "library": "",
+    "same_as": "",
+    "turn": 0,
+    "steps": [],
+    "parts": []
+   },
+   "dive": {
+    "x": -1,
+    "y": -1
+   },
+   "enter": "",
+   "mood": "",
+   "sentences": [
+    {
+     "roman": "Lysis aap pehle sun chuke ho: photosynthesis mein photolysis tha, yaani roshni se paani ka tootna.",
+     "voice": "लाइसिस आप पहले सुन चुके हो: फ़ोटोसिंथेसिस में फ़ोटोलाइसिस था, यानी रोशनी से पानी का टूटना।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 50,
+      "y": 50,
+      "scale": 1.0
+     },
+     "moves": [
+      {
+       "what": "light",
+       "colour": "gold",
+       "label": "",
+       "points": [
+        [
+         49.0,
+         1.0
+        ],
+        [
+         49.0,
+         15.0
+        ]
+       ],
+       "count": 7,
+       "ms": 7000,
+       "loop": true,
+       "to": "",
+       "by": "",
+       "size": 0,
+       "how": "gir"
+      }
+     ],
+     "grows": [],
+     "fuses": [],
+     "reacts": [
+      {
+       "inputs": [
+        {
+         "what": "H2O",
+         "from": [
+          50.0,
+          62
+         ],
+         "came": "",
+         "road": []
+        }
+       ],
+       "at": [
+        50.0,
+        62
+       ],
+       "outputs": [
+        {
+         "what": "O2",
+         "to": [
+          35.0,
+          53.0
+         ]
+        },
+        {
+         "what": "H+",
+         "to": [
+          65.0,
+          53.0
+         ]
+        },
+        {
+         "what": "H+",
+         "to": [
+          35.0,
+          66.0
+         ]
+        },
+        {
+         "what": "H+",
+         "to": [
+          65.0,
+          66.0
+         ]
+        },
+        {
+         "what": "H+",
+         "to": [
+          35.0,
+          76
+         ]
+        }
+       ],
+       "label": "",
+       "ms": 3600,
+       "loop": false,
+       "leave": 2.5,
+       "size": 1.8
+      }
+     ],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "prerequisite",
+     "real_time": "",
+     "to_step": -1,
+     "words": [
+      {
+       "text": "LYSIS",
+       "do": "show",
+       "on": "Lysis",
+       "x": 50,
+       "y": 36,
+       "parts": [],
+       "to": [],
+       "colour": ""
+      }
+     ],
+     "sketch": [
+      {
+       "id": "chamak11",
+       "kind": "sparkle",
+       "points": [
+        [
+         49.0,
+         6.0
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "on": "paani"
+      }
+     ],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [
+      {
+       "kind": "glass",
+       "on": "paani"
+      }
+     ],
+     "voices": [],
+     "hush": true
+    }
+   ],
+   "frame": {
+    "things": [
+     [
+      37.3,
+      36.4,
+      55.0,
+      67.5
+     ]
+    ],
+    "subject": [
+     37.3,
+     36.4,
+     55.0,
+     67.5
+    ]
+   }
+  },
+  {
+   "id": "S9",
+   "title": "Glycolysis ek nazar mein",
+   "key": "Toh naam hi kaam bata raha hai: glycolysis matlab sugar ka tootna.",
+   "covers": [
+    0,
+    1
+   ],
+   "place": "Glycolysis ek nazar mein",
+   "aside": false,
+   "visual": {
+    "type": "cutaway",
+    "image_prompt": "16:9 photoreal structural-biology view inside the cytoplasm of a living cell at the scale of molecules, seen from the side and a little from above, matte natural biological textures as in a university biology textbook illustration, gentle natural light. A pale-yellow, softly granular, watery cytoplasm fills the picture, with faint out-of-focus crowded molecules far behind. Across the middle, a straight level row of TEN enzyme proteins at y 47, each a matte folded globular protein in its own true structural shape and size (each about 4 to 5 % of the picture wide), standing apart like stations along a road from left to right, in three groups with wider gaps between the groups: group one, THREE soft rose-red enzymes at x 19, 24 and 29; group two, TWO soft grey enzymes at x 38 and 43; group three, FIVE soft green enzymes at x 52, 57, 62, 67 and 72. At the far right edge (x 86 to 100, y 14 to 80) the smooth curved outer wall of one brick-red mitochondrion, its double membrane seen at this scale, cut off by the right edge of the picture. Open clear cytoplasm everywhere else: left of the row (x 4 to 15), right of it before the mitochondrion (x 76 to 85), above the row (y 8 to 38) and below it (y 56 to 80). Where each name sits: Glucose at x 10 y 47 (the clear entry place at the left); Carbon at x 10 y 37, just above it; O₂ ka nishaan at x 10 y 18; Das kadamon ki kadi through the ten enzymes in order (x 19, 24, 29, 38, 43, 52, 57, 62, 67, 72, all at y 47); pehla hissa (kadam 1-3) at x 24 y 47 (group one); pehle hisse at x 24 y 36, just above group one; Glycolysis at x 45 y 47, the middle of the row; Fructose 1, 6-bisphosphate at x 40 y 35, above group two; DHAP at x 36 y 62 and PGAL at x 47 y 62, below group two; ATP at x 46 y 22, a clear place above the middle of the row; kam wali taraf at x 20 y 62 and kam at x 27 y 71, below group one; zyada wali taraf at x 60 y 62 and zyada at x 68 y 71, below group three; Pyruvic acid (and 'pyruvic acid (yahin ruke)') at x 80 y 40 and Molecule at x 80 y 55, the two clear exit places right of the row; CO₂ at x 90 y 32, CO₂ aur H₂O tak nahi at x 90 y 45 and H₂O at x 90 y 58, on the mitochondrion's wall. The bottom band (y 82 to 100) plain cytoplasm. No loose small molecules, no arrows, no glow. No text, no letters, no numbers, no labels, no logos anywhere.",
+    "svg": "",
+    "library": "",
+    "same_as": "S4",
+    "turn": 0,
+    "steps": [],
+    "parts": []
+   },
+   "dive": {
+    "x": -1,
+    "y": -1
+   },
+   "enter": "",
+   "mood": "",
+   "sentences": [
+    {
+     "roman": "Toh naam hi kaam bata raha hai: glycolysis matlab sugar ka tootna.",
+     "voice": "तो नाम ही काम बता रहा है: ग्लाइकोलाइसिस मतलब शुगर का टूटना।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 50,
+      "y": 50,
+      "scale": 1.06
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [
+      {
+       "inputs": [
+        {
+         "what": "glucose",
+         "from": [
+          30,
+          30.0
+         ],
+         "came": "",
+         "road": []
+        }
+       ],
+       "at": [
+        30,
+        30.0
+       ],
+       "outputs": [
+        {
+         "what": "pyruvate",
+         "to": [
+          15.0,
+          34.0
+         ]
+        },
+        {
+         "what": "pyruvate",
+         "to": [
+          45.0,
+          34.0
+         ]
+        }
+       ],
+       "label": "",
+       "ms": 3600,
+       "loop": false,
+       "leave": 2.5,
+       "size": 1.8
+      }
+     ],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [
+      {
+       "text": "GLYCO",
+       "do": "show",
+       "on": "sugar",
+       "x": 50,
+       "y": 36,
+       "parts": [],
+       "to": [],
+       "colour": ""
+      },
+      {
+       "text": "LYSIS",
+       "do": "show",
+       "on": "sugar",
+       "x": 69.0,
+       "y": 36,
+       "parts": [],
+       "to": [],
+       "colour": ""
+      },
+      {
+       "text": "GLYCOLYSIS",
+       "do": "show",
+       "on": "glycolysis",
+       "x": 77.0,
+       "y": 46,
+       "parts": [],
+       "to": [],
+       "colour": ""
+      }
+     ],
+     "sketch": [],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [
+      {
+       "kind": "glass",
+       "on": "sugar"
+      }
+     ],
+     "voices": []
+    }
+   ],
+   "frame": {
+    "things": [
+     [
+      16.2,
+      44.4,
+      22.3,
+      54.7
+     ]
+    ],
+    "subject": [
+     16.2,
+     44.4,
+     22.3,
+     54.7
+    ]
+   }
+  },
+  {
+   "id": "S10",
+   "title": "Teen vaigyanik",
+   "key": "Is raaste ke kadam jodne mein teen vaigyanikon ka bada haath tha: Gustav Embden, Otto Meyerhof aur J. Parnas.",
+   "covers": [
+    0,
+    1
+   ],
+   "place": "Teen vaigyanik",
+   "aside": true,
+   "analogy": false,
+   "visual": {
+    "type": "photo",
+    "image_prompt": "16:9 photorealistic image, natural colour, soft even daylight, slight film grain: three old black-and-white portrait photographs from the 1920s and 1930s, each in a thin dark wooden frame, hanging side by side in one even row on a plain pale cream wall; the frames at x 10 to 34, x 38 to 62 and x 66 to 90, each from y 6 to y 50. Each portrait shows one different European scientist of that time, head and shoulders, facing the camera, face and closed mouth clearly visible, in a dark suit with a white collar and tie; generic made-up faces, not any real or famous person: LEFT an older man about fifty-five with short grey hair and a small grey moustache; MIDDLE a man about forty-five with dark hair combed back and round wire glasses; RIGHT a man about forty-five with a broad forehead and short dark hair, clean-shaven. Below the frames the wall is plain and empty. Where each name sits: Gustav Embden at x 22 y 24 (the left face), Otto Meyerhof at x 50 y 24 (the middle face), J. Parnas at x 78 y 24 (the right face); naamon ke pehle akshar on the plain wall just below each frame, at x 22 y 56, x 50 y 56 and x 78 y 56; beech ki khaali jagah, the plain empty wall below the middle frame, at x 50 y 70. The bottom band (y 82 to 100) plain wall. No text, no letters, no numbers, no labels, no captions, no name plates, no logos anywhere.",
+    "svg": "",
+    "library": "",
+    "same_as": "",
+    "turn": 0,
+    "steps": [],
+    "parts": []
+   },
+   "dive": {
+    "x": -1,
+    "y": -1
+   },
+   "enter": "",
+   "mood": "",
+   "sentences": [
+    {
+     "roman": "Is raaste ke kadam jodne mein teen vaigyanikon ka bada haath tha: Gustav Embden, Otto Meyerhof aur J. Parnas.",
+     "voice": "इस रास्ते के कदम जोड़ने में तीन वैज्ञानिकों का बड़ा हाथ था: गुस्ताव एम्बडेन, ओटो मेयरहॉफ़ और जे. पारनास।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 50,
+      "y": 26,
+      "scale": 1.0
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [
+      {
+       "id": "area13",
+       "kind": "area",
+       "points": [
+        [
+         15.0,
+         29.7
+        ],
+        [
+         15.2,
+         27.5
+        ],
+        [
+         15.3,
+         25.3
+        ],
+        [
+         15.6,
+         23.1
+        ],
+        [
+         16.1,
+         21.1
+        ],
+        [
+         16.7,
+         19.4
+        ],
+        [
+         17.5,
+         17.8
+        ],
+        [
+         18.3,
+         16.7
+        ],
+        [
+         19.2,
+         15.6
+        ],
+        [
+         20.2,
+         15.0
+        ],
+        [
+         21.1,
+         14.7
+        ],
+        [
+         22.2,
+         15.0
+        ],
+        [
+         23.1,
+         15.6
+        ],
+        [
+         24.1,
+         16.4
+        ],
+        [
+         24.8,
+         17.5
+        ],
+        [
+         25.6,
+         18.9
+        ],
+        [
+         26.2,
+         20.6
+        ],
+        [
+         26.9,
+         22.5
+        ],
+        [
+         27.3,
+         24.7
+        ],
+        [
+         27.5,
+         26.9
+        ],
+        [
+         27.7,
+         29.2
+        ],
+        [
+         27.7,
+         31.4
+        ],
+        [
+         27.5,
+         33.6
+        ],
+        [
+         27.0,
+         35.8
+        ],
+        [
+         26.6,
+         37.8
+        ],
+        [
+         25.9,
+         39.4
+        ],
+        [
+         25.3,
+         41.1
+        ],
+        [
+         24.4,
+         42.2
+        ],
+        [
+         23.6,
+         43.1
+        ],
+        [
+         22.5,
+         43.9
+        ],
+        [
+         21.6,
+         43.9
+        ],
+        [
+         20.6,
+         43.9
+        ],
+        [
+         19.7,
+         43.3
+        ],
+        [
+         18.8,
+         42.5
+        ],
+        [
+         17.8,
+         41.4
+        ],
+        [
+         17.0,
+         40.0
+        ],
+        [
+         16.4,
+         38.3
+        ],
+        [
+         15.8,
+         36.4
+        ],
+        [
+         15.5,
+         34.2
+        ],
+        [
+         15.2,
+         31.9
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "on": "Gustav"
+      }
+     ],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": []
+    },
+    {
+     "roman": "Teeno naamon ke pehle akshar jodo toh EMP banta hai, isliye glycolysis ko EMP pathway bhi kehte hain.",
+     "voice": "तीनों नामों के पहले अक्षर जोड़ो तो ई एम पी बनता है, इसलिए ग्लाइकोलाइसिस को ई एम पी पाथवे भी कहते हैं।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 50,
+      "y": 50,
+      "scale": 1.0
+     },
+     "moves": [
+      {
+       "what": "drop",
+       "colour": "gold",
+       "label": "",
+       "points": [
+        [
+         22.0,
+         26.0
+        ],
+        [
+         50.0,
+         67.0
+        ],
+        [
+         50.0,
+         76.0
+        ]
+       ],
+       "count": 1,
+       "ms": 5573,
+       "loop": false,
+       "to": "",
+       "by": "",
+       "size": 2.0
+      }
+     ],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [
+      {
+       "text": "EMP PATHWAY",
+       "do": "show",
+       "on": "EMP",
+       "x": 50,
+       "y": 14,
+       "parts": [],
+       "to": [],
+       "colour": ""
+      }
+     ],
+     "sketch": [
+      {
+       "id": "chamak14",
+       "kind": "sparkle",
+       "points": [
+        [
+         79.0,
+         27.0
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "on": "pehle"
+      }
+     ],
+     "unsketch": [
+      {
+       "id": "area13",
+       "how": "fade",
+       "on": ""
+      }
+     ],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [
+      {
+       "kind": "chime",
+       "on": "pehle"
+      }
+     ],
+     "voices": []
+    }
+   ],
+   "frame": {
+    "things": [
+     [
+      15.0,
+      14.7,
+      27.7,
+      43.9
+     ],
+     [
+      45.8,
+      23.9,
+      55.9,
+      29.2
+     ],
+     [
+      73.3,
+      13.6,
+      86.7,
+      43.9
+     ]
+    ],
+    "subject": [
+     15.0,
+     13.6,
+     86.7,
+     43.9
+    ]
+   }
+  },
+  {
+   "id": "S11",
+   "title": "Glycolysis ek nazar mein",
+   "key": "Ab poora raasta ek nazar mein dekho: andar jaata hai glucose ka ek molecule, jisme chhe carbon hain.",
+   "covers": [
+    0,
+    1
+   ],
+   "place": "Glycolysis ek nazar mein",
+   "aside": false,
+   "visual": {
+    "type": "cutaway",
+    "image_prompt": "16:9 photoreal structural-biology view inside the cytoplasm of a living cell at the scale of molecules, seen from the side and a little from above, matte natural biological textures as in a university biology textbook illustration, gentle natural light. A pale-yellow, softly granular, watery cytoplasm fills the picture, with faint out-of-focus crowded molecules far behind. Across the middle, a straight level row of TEN enzyme proteins at y 47, each a matte folded globular protein in its own true structural shape and size (each about 4 to 5 % of the picture wide), standing apart like stations along a road from left to right, in three groups with wider gaps between the groups: group one, THREE soft rose-red enzymes at x 19, 24 and 29; group two, TWO soft grey enzymes at x 38 and 43; group three, FIVE soft green enzymes at x 52, 57, 62, 67 and 72. At the far right edge (x 86 to 100, y 14 to 80) the smooth curved outer wall of one brick-red mitochondrion, its double membrane seen at this scale, cut off by the right edge of the picture. Open clear cytoplasm everywhere else: left of the row (x 4 to 15), right of it before the mitochondrion (x 76 to 85), above the row (y 8 to 38) and below it (y 56 to 80). Where each name sits: Glucose at x 10 y 47 (the clear entry place at the left); Carbon at x 10 y 37, just above it; O₂ ka nishaan at x 10 y 18; Das kadamon ki kadi through the ten enzymes in order (x 19, 24, 29, 38, 43, 52, 57, 62, 67, 72, all at y 47); pehla hissa (kadam 1-3) at x 24 y 47 (group one); pehle hisse at x 24 y 36, just above group one; Glycolysis at x 45 y 47, the middle of the row; Fructose 1, 6-bisphosphate at x 40 y 35, above group two; DHAP at x 36 y 62 and PGAL at x 47 y 62, below group two; ATP at x 46 y 22, a clear place above the middle of the row; kam wali taraf at x 20 y 62 and kam at x 27 y 71, below group one; zyada wali taraf at x 60 y 62 and zyada at x 68 y 71, below group three; Pyruvic acid (and 'pyruvic acid (yahin ruke)') at x 80 y 40 and Molecule at x 80 y 55, the two clear exit places right of the row; CO₂ at x 90 y 32, CO₂ aur H₂O tak nahi at x 90 y 45 and H₂O at x 90 y 58, on the mitochondrion's wall. The bottom band (y 82 to 100) plain cytoplasm. No loose small molecules, no arrows, no glow. No text, no letters, no numbers, no labels, no logos anywhere.",
+    "svg": "",
+    "library": "",
+    "same_as": "S4",
+    "turn": 0,
+    "steps": [],
+    "parts": []
+   },
+   "dive": {
+    "x": -1,
+    "y": -1
+   },
+   "enter": "",
+   "mood": "",
+   "sentences": [
+    {
+     "roman": "Ab poora raasta ek nazar mein dekho: andar jaata hai glucose ka ek molecule, jisme chhe carbon hain.",
+     "voice": "अब पूरा रास्ता एक नज़र में देखो: अंदर जाता है ग्लूकोज़ का एक मॉलिक्यूल, जिसमें छह कार्बन हैं।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 50,
+      "y": 50,
+      "scale": 1.06
+     },
+     "moves": [
+      {
+       "what": "glucose",
+       "colour": "gold",
+       "label": "",
+       "points": [
+        [
+         13.5,
+         35.0
+        ],
+        [
+         7.0,
+         26.0
+        ]
+       ],
+       "count": 1,
+       "ms": 1600,
+       "loop": false,
+       "to": "Carbon",
+       "by": "",
+       "size": 1.6,
+       "stay": true
+      },
+      {
+       "what": "glucose",
+       "colour": "gold",
+       "label": "",
+       "points": [
+        [
+         4.0,
+         34.3
+        ],
+        [
+         11.0,
+         27.5
+        ]
+       ],
+       "count": 1,
+       "ms": 1720,
+       "loop": false,
+       "to": "Carbon",
+       "by": "",
+       "size": 1.6,
+       "stay": true
+      },
+      {
+       "what": "glucose",
+       "colour": "gold",
+       "label": "",
+       "points": [
+        [
+         4.0,
+         25.2
+        ],
+        [
+         4.0,
+         30.9
+        ]
+       ],
+       "count": 1,
+       "ms": 1840,
+       "loop": false,
+       "to": "Carbon",
+       "by": "",
+       "size": 1.6,
+       "stay": true
+      },
+      {
+       "what": "glucose",
+       "colour": "gold",
+       "label": "",
+       "points": [
+        [
+         4.0,
+         17.0
+        ],
+        [
+         9.0,
+         23.0
+        ]
+       ],
+       "count": 1,
+       "ms": 1960,
+       "loop": false,
+       "to": "Carbon",
+       "by": "",
+       "size": 1.6,
+       "stay": true
+      },
+      {
+       "what": "glucose",
+       "colour": "gold",
+       "label": "",
+       "points": [
+        [
+         15.5,
+         17.7
+        ],
+        [
+         4.5,
+         23.0
+        ]
+       ],
+       "count": 1,
+       "ms": 2080,
+       "loop": false,
+       "to": "Carbon",
+       "by": "",
+       "size": 1.6,
+       "stay": true
+      },
+      {
+       "what": "glucose",
+       "colour": "gold",
+       "label": "",
+       "points": [
+        [
+         22.0,
+         26.8
+        ],
+        [
+         15.4,
+         24.5
+        ]
+       ],
+       "count": 1,
+       "ms": 2200,
+       "loop": false,
+       "to": "Carbon",
+       "by": "",
+       "size": 1.6,
+       "stay": true
+      }
+     ],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 12,
+      "y": 9.0,
+      "groups": [
+       {
+        "n": 6,
+        "label": "Glucose",
+        "colour": "gold"
+       }
+      ],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [
+      {
+       "text": "Glucose",
+       "do": "count",
+       "on": "chhe",
+       "x": 12,
+       "y": 8,
+       "parts": [
+        "0",
+        "6"
+       ],
+       "to": [],
+       "colour": "gold"
+      }
+     ],
+     "sketch": [
+      {
+       "id": "chamak15",
+       "kind": "sparkle",
+       "points": [
+        [
+         7.9,
+         25.2
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "on": "chhe"
+      }
+     ],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [
+      {
+       "kind": "chime",
+       "on": "chhe"
+      }
+     ],
+     "voices": []
+    },
+    {
+     "roman": "Aur bahar aate hain pyruvic acid ke do molecule, har ek mein teen carbon.",
+     "voice": "और बाहर आते हैं पाइरुविक एसिड के दो मॉलिक्यूल, हर एक में तीन कार्बन।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 50,
+      "y": 50,
+      "scale": 1.0
+     },
+     "moves": [
+      {
+       "what": "pyruvate",
+       "colour": "gold",
+       "label": "",
+       "points": [
+        [
+         13.5,
+         35.0
+        ],
+        [
+         7.0,
+         26.0
+        ]
+       ],
+       "count": 1,
+       "ms": 1600,
+       "loop": false,
+       "to": "Carbon",
+       "by": "",
+       "size": 1.6,
+       "stay": true
+      },
+      {
+       "what": "pyruvate",
+       "colour": "gold",
+       "label": "",
+       "points": [
+        [
+         4.0,
+         34.3
+        ],
+        [
+         14.4,
+         30.9
+        ]
+       ],
+       "count": 1,
+       "ms": 1720,
+       "loop": false,
+       "to": "Carbon",
+       "by": "",
+       "size": 1.6,
+       "stay": true
+      },
+      {
+       "what": "pyruvate",
+       "colour": "gold",
+       "label": "",
+       "points": [
+        [
+         4.0,
+         25.2
+        ],
+        [
+         7.4,
+         30.9
+        ]
+       ],
+       "count": 1,
+       "ms": 1840,
+       "loop": false,
+       "to": "Carbon",
+       "by": "",
+       "size": 1.6,
+       "stay": true
+      },
+      {
+       "what": "pyruvate",
+       "colour": "gold",
+       "label": "",
+       "points": [
+        [
+         4.0,
+         17.0
+        ],
+        [
+         12.4,
+         19.6
+        ]
+       ],
+       "count": 1,
+       "ms": 1960,
+       "loop": false,
+       "to": "Carbon",
+       "by": "",
+       "size": 1.6,
+       "stay": true
+      },
+      {
+       "what": "pyruvate",
+       "colour": "gold",
+       "label": "",
+       "points": [
+        [
+         15.5,
+         17.7
+        ],
+        [
+         7.9,
+         19.6
+        ]
+       ],
+       "count": 1,
+       "ms": 2080,
+       "loop": false,
+       "to": "Carbon",
+       "by": "",
+       "size": 1.6,
+       "stay": true
+      },
+      {
+       "what": "pyruvate",
+       "colour": "gold",
+       "label": "",
+       "points": [
+        [
+         22.0,
+         26.8
+        ],
+        [
+         18.8,
+         24.5
+        ]
+       ],
+       "count": 1,
+       "ms": 2200,
+       "loop": false,
+       "to": "Carbon",
+       "by": "",
+       "size": 1.6,
+       "stay": true
+      }
+     ],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 12,
+      "y": 9.0,
+      "groups": [
+       {
+        "n": 6,
+        "label": "Pyruvic acid",
+        "colour": "gold"
+       }
+      ],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [
+      {
+       "text": "Glucose",
+       "do": "gone",
+       "on": "",
+       "x": 50,
+       "y": 14,
+       "parts": [],
+       "to": [],
+       "colour": ""
+      },
+      {
+       "text": "Pyruvic acid",
+       "do": "count",
+       "on": "teen",
+       "x": 12,
+       "y": 8,
+       "parts": [
+        "0",
+        "6"
+       ],
+       "to": [],
+       "colour": "gold"
+      }
+     ],
+     "sketch": [],
+     "unsketch": [
+      {
+       "id": "chamak15",
+       "how": "fade",
+       "on": ""
+      }
+     ],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": []
+    }
+   ],
+   "frame": {
+    "things": [
+     [
+      16.2,
+      44.4,
+      22.3,
+      54.7
+     ]
+    ],
+    "subject": [
+     16.2,
+     44.4,
+     22.3,
+     54.7
+    ]
+   }
+  },
+  {
+   "id": "S12",
+   "title": "Molecule paas se",
+   "key": "Cell ke andar pyruvic acid apna ek H⁺ chhod deta hai, aur is roop ko pyruvate kehte hain.",
+   "covers": [
+    0,
+    1
+   ],
+   "place": "Molecule paas se",
+   "aside": false,
+   "visual": {
+    "type": "cutaway",
+    "image_prompt": "16:9 photoreal structural-biology close-up inside the cytoplasm of a living cell at the scale of single small molecules, matte natural textures, gentle natural light: a pale-yellow watery cytoplasm with soft depth; at the far edges only (x 0 to 10 and x 90 to 100) a few large protein shapes, blurred and out of focus, far behind. The whole middle (x 14 to 86, y 8 to 80) is open, clear, pale-yellow fluid with nothing in it, for molecules to be drawn on it later. Where each name sits, all in the clear middle: Pyruvic acid at x 32 y 46; Pyruvate at x 66 y 46; bache molecule (what remains after the H⁺ leaves) at x 66 y 57, just below Pyruvate; H⁺ at x 49 y 22, where the released H⁺ floats up; molecule at x 49 y 66, between and below the two. The bottom band (y 82 to 100) plain fluid. No molecules, ions, enzymes or arrows in the clear middle. No text, no letters, no numbers, no labels, no logos anywhere.",
+    "svg": "",
+    "library": "",
+    "same_as": "",
+    "turn": 0,
+    "steps": [],
+    "parts": []
+   },
+   "dive": {
+    "x": -1,
+    "y": -1
+   },
+   "enter": "",
+   "mood": "",
+   "sentences": [
+    {
+     "roman": "Cell ke andar pyruvic acid apna ek H⁺ chhod deta hai, aur is roop ko pyruvate kehte hain.",
+     "voice": "सेल के अंदर पाइरुविक एसिड अपना एक एच प्लस छोड़ देता है, और इस रूप को पाइरुवेट कहते हैं।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 42,
+      "y": 41,
+      "scale": 1.1
+     },
+     "moves": [
+      {
+       "what": "H2O",
+       "colour": "blue",
+       "label": "",
+       "points": [
+        [
+         14.0,
+         12.0
+        ],
+        [
+         34.0,
+         8.0
+        ],
+        [
+         62.0,
+         12.0
+        ],
+        [
+         86.0,
+         8.0
+        ]
+       ],
+       "count": 7,
+       "ms": 7000,
+       "loop": true,
+       "to": "",
+       "by": "",
+       "size": 0
+      }
+     ],
+     "grows": [],
+     "fuses": [],
+     "reacts": [
+      {
+       "inputs": [
+        {
+         "what": "pyruvate",
+         "from": [
+          32.0,
+          46.0
+         ],
+         "came": "",
+         "road": []
+        }
+       ],
+       "at": [
+        32.0,
+        46.0
+       ],
+       "outputs": [
+        {
+         "what": "pyruvate",
+         "to": [
+          17.0,
+          50.0
+         ]
+        },
+        {
+         "what": "H+",
+         "to": [
+          47.0,
+          50.0
+         ]
+        }
+       ],
+       "label": "",
+       "ms": 3600,
+       "loop": false,
+       "leave": 2.5,
+       "size": 1.8
+      }
+     ],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [
+      {
+       "id": "likh17-0",
+       "kind": "text",
+       "points": [
+        [
+         66.0,
+         69.0
+        ]
+       ],
+       "text": "Pyruvate",
+       "style": "gold",
+       "on": "pyruvate",
+       "_to": [
+        66.0,
+        58.0
+       ]
+      }
+     ],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "hush": true
+    },
+    {
+     "roman": "Isliye aap dono naam padhoge, ek hi molecule ke liye.",
+     "voice": "इसलिए आप दोनों नाम पढ़ोगे, एक ही मॉलिक्यूल के लिए।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 49,
+      "y": 46,
+      "scale": 1.1
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [
+      {
+       "id": "chamak18",
+       "kind": "sparkle",
+       "points": [
+        [
+         32.0,
+         46.0
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "on": "dono"
+      }
+     ],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "hush": true
+    }
+   ]
+  },
+  {
+   "id": "S13",
+   "title": "Glycolysis ek nazar mein",
+   "key": "Dhyan do, glucose yahan poora oxidise nahi hota.",
+   "covers": [
+    0,
+    1
+   ],
+   "place": "Glycolysis ek nazar mein",
+   "aside": false,
+   "visual": {
+    "type": "cutaway",
+    "image_prompt": "16:9 photoreal structural-biology view inside the cytoplasm of a living cell at the scale of molecules, seen from the side and a little from above, matte natural biological textures as in a university biology textbook illustration, gentle natural light. A pale-yellow, softly granular, watery cytoplasm fills the picture, with faint out-of-focus crowded molecules far behind. Across the middle, a straight level row of TEN enzyme proteins at y 47, each a matte folded globular protein in its own true structural shape and size (each about 4 to 5 % of the picture wide), standing apart like stations along a road from left to right, in three groups with wider gaps between the groups: group one, THREE soft rose-red enzymes at x 19, 24 and 29; group two, TWO soft grey enzymes at x 38 and 43; group three, FIVE soft green enzymes at x 52, 57, 62, 67 and 72. At the far right edge (x 86 to 100, y 14 to 80) the smooth curved outer wall of one brick-red mitochondrion, its double membrane seen at this scale, cut off by the right edge of the picture. Open clear cytoplasm everywhere else: left of the row (x 4 to 15), right of it before the mitochondrion (x 76 to 85), above the row (y 8 to 38) and below it (y 56 to 80). Where each name sits: Glucose at x 10 y 47 (the clear entry place at the left); Carbon at x 10 y 37, just above it; O₂ ka nishaan at x 10 y 18; Das kadamon ki kadi through the ten enzymes in order (x 19, 24, 29, 38, 43, 52, 57, 62, 67, 72, all at y 47); pehla hissa (kadam 1-3) at x 24 y 47 (group one); pehle hisse at x 24 y 36, just above group one; Glycolysis at x 45 y 47, the middle of the row; Fructose 1, 6-bisphosphate at x 40 y 35, above group two; DHAP at x 36 y 62 and PGAL at x 47 y 62, below group two; ATP at x 46 y 22, a clear place above the middle of the row; kam wali taraf at x 20 y 62 and kam at x 27 y 71, below group one; zyada wali taraf at x 60 y 62 and zyada at x 68 y 71, below group three; Pyruvic acid (and 'pyruvic acid (yahin ruke)') at x 80 y 40 and Molecule at x 80 y 55, the two clear exit places right of the row; CO₂ at x 90 y 32, CO₂ aur H₂O tak nahi at x 90 y 45 and H₂O at x 90 y 58, on the mitochondrion's wall. The bottom band (y 82 to 100) plain cytoplasm. No loose small molecules, no arrows, no glow. No text, no letters, no numbers, no labels, no logos anywhere.",
+    "svg": "",
+    "library": "",
+    "same_as": "S4",
+    "turn": 0,
+    "steps": [],
+    "parts": []
+   },
+   "dive": {
+    "x": -1,
+    "y": -1
+   },
+   "enter": "zoom_out",
+   "mood": "",
+   "sentences": [
+    {
+     "roman": "Dhyan do, glucose yahan poora oxidise nahi hota.",
+     "voice": "ध्यान दो, ग्लूकोज़ यहाँ पूरा ऑक्सीडाइज़ नहीं होता।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 62,
+      "y": 36,
+      "scale": 1.0
+     },
+     "moves": [
+      {
+       "what": "glucose",
+       "colour": "gold",
+       "label": "",
+       "points": [
+        [
+         10.0,
+         30.0
+        ],
+        [
+         83.0,
+         33.0
+        ]
+       ],
+       "count": 1,
+       "ms": 2416,
+       "loop": false,
+       "to": "",
+       "by": "",
+       "size": 2.0
+      }
+     ],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": []
+    },
+    {
+     "roman": "Uski energy ka chhota hissa hi nikalta hai, aur bada hissa pyruvic acid mein band rehta hai.",
+     "voice": "उसकी एनर्जी का छोटा हिस्सा ही निकलता है, और बड़ा हिस्सा पाइरुविक एसिड में बंद रहता है।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 57,
+      "y": 30,
+      "scale": 1.1
+     },
+     "moves": [
+      {
+       "what": "ATP",
+       "colour": "gold",
+       "label": "",
+       "points": [
+        [
+         46.0,
+         47.0
+        ],
+        [
+         50.0,
+         20.0
+        ]
+       ],
+       "count": 1,
+       "ms": 5327,
+       "loop": false,
+       "to": "",
+       "by": "",
+       "size": 2.0,
+       "how": "chhod"
+      }
+     ],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [
+      {
+       "id": "chamak20",
+       "kind": "sparkle",
+       "points": [
+        [
+         83.0,
+         33.0
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "on": "chhota"
+      }
+     ],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [
+      {
+       "kind": "whoosh",
+       "on": "chhota"
+      }
+     ],
+     "voices": []
+    },
+    {
+     "roman": "Isi aadhe-adhoore oxidation ko partial oxidation kehte hain; partial yaani adhoora.",
+     "voice": "इसी आधे-अधूरे ऑक्सीडेशन को पार्शियल ऑक्सीडेशन कहते हैं; पार्शियल यानी अधूरा।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 50,
+      "y": 50,
+      "scale": 1.0
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [
+      {
+       "text": "PARTIAL OXIDATION",
+       "do": "show",
+       "on": "partial",
+       "x": 29.2,
+       "y": 75.0,
+       "parts": [],
+       "to": [],
+       "colour": ""
+      }
+     ],
+     "sketch": [
+      {
+       "id": "likh21-partial",
+       "kind": "text",
+       "points": [
+        [
+         83.0,
+         29.0
+        ]
+       ],
+       "text": "PARTIAL",
+       "style": "gold",
+       "on": "partial"
+      },
+      {
+       "id": "matlab21-0",
+       "kind": "text",
+       "points": [
+        [
+         83.0,
+         23.5
+        ]
+       ],
+       "text": "= adhoora",
+       "style": "gold",
+       "on": "adhoora"
+      }
+     ],
+     "unsketch": [
+      {
+       "id": "chamak20",
+       "how": "fade",
+       "on": ""
+      }
+     ],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": []
+    }
+   ],
+   "enter_at": {
+    "x": 83,
+    "y": 63
+   },
+   "frame": {
+    "things": [
+     [
+      16.2,
+      44.4,
+      22.3,
+      54.7
+     ]
+    ],
+    "subject": [
+     16.2,
+     44.4,
+     22.3,
+     54.7
+    ]
+   }
+  },
+  {
+   "id": "S14",
+   "title": "Cell ka naksha",
+   "key": "Yeh sab cytoplasm mein hota hai, yaani cell ke andar ke gaadhe dravya mein, nucleus ke bahar.",
+   "covers": [
+    0,
+    1
+   ],
+   "place": "Cell ka naksha",
+   "aside": false,
+   "visual": {
+    "type": "cutaway",
+    "image_prompt": "16:9 photoreal structural-biology cutaway of one young plant cell, cut open through its middle and seen from a three-quarter angle slightly above so the cut face shows the inside, matte natural biological textures as in a university biology textbook illustration, gentle natural light, on a plain soft light background. The cell is whole in the picture (x 10 to 90, y 8 to 80), a rounded box shape: a thin pale-green cell wall outside and, just inside it, a thin pink cell membrane. Inside, a pale-yellow, softly granular cytoplasm fills the cell. A round violet nucleus with a double envelope and small pores at the left (centre x 33 y 40, about 18 % of the picture wide). Four brick-red bean-shaped mitochondria, each cut open to show its folded inner membranes, set apart in the cytoplasm at x 64 y 24, x 78 y 48, x 62 y 66 and x 24 y 64. The cytoplasm between the nucleus and the mitochondria (around x 53 y 46) open and clear. Where each name sits: Cell at x 20 y 22 (inside the cell, near its upper-left wall); Nucleus at x 33 y 40; Mitochondria at x 78 y 48 (the clearest mitochondrion); Cytoplasm at x 48 y 24 (open cytoplasm above); Glycolysis ek nazar mein (the open cytoplasm where glycolysis runs) at x 53 y 46; Glucose at x 44 y 58 and ATP at x 64 y 40, two clear spots of open cytoplasm on either side of it; O₂ ka nishaan at x 40 y 72, a clear spot of cytoplasm near the lower wall. Room on every side; the bottom band (y 84 to 100) plain light background. No loose molecules, no glow, no large vacuole, no chloroplasts. No text, no letters, no numbers, no labels, no logos anywhere.",
+    "svg": "",
+    "library": "",
+    "same_as": "S6",
+    "turn": 0,
+    "steps": [],
+    "parts": []
+   },
+   "dive": {
+    "x": -1,
+    "y": -1
+   },
+   "enter": "zoom_out",
+   "mood": "",
+   "sentences": [
+    {
+     "roman": "Yeh sab cytoplasm mein hota hai, yaani cell ke andar ke gaadhe dravya mein, nucleus ke bahar.",
+     "voice": "यह सब साइटोप्लाज़्म में होता है, यानी सेल के अंदर के गाढ़े द्रव में, न्यूक्लियस के बाहर।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 50,
+      "y": 50,
+      "scale": 1.06
+     },
+     "moves": [
+      {
+       "what": "glucose",
+       "colour": "gold",
+       "label": "",
+       "points": [
+        [
+         40.0,
+         64.0
+        ],
+        [
+         48.0,
+         56.0
+        ],
+        [
+         55.0,
+         45.0
+        ]
+       ],
+       "count": 7,
+       "ms": 7000,
+       "loop": true,
+       "to": "",
+       "by": "",
+       "size": 0
+      }
+     ],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [
+      {
+       "text": "CYTOPLASM",
+       "do": "show",
+       "on": "cytoplasm",
+       "x": 81.2,
+       "y": 8.3,
+       "parts": [],
+       "to": [],
+       "colour": ""
+      }
+     ],
+     "sketch": [
+      {
+       "id": "area22",
+       "kind": "area",
+       "points": [
+        [
+         35.5,
+         31.7
+        ],
+        [
+         34.7,
+         32.2
+        ],
+        [
+         33.6,
+         31.1
+        ],
+        [
+         33.3,
+         31.9
+        ],
+        [
+         32.2,
+         32.8
+        ],
+        [
+         31.1,
+         31.7
+        ],
+        [
+         29.8,
+         32.8
+        ],
+        [
+         29.7,
+         33.9
+        ],
+        [
+         27.8,
+         36.9
+        ],
+        [
+         27.8,
+         37.8
+        ],
+        [
+         27.2,
+         38.9
+        ],
+        [
+         27.2,
+         39.7
+        ],
+        [
+         26.6,
+         41.4
+        ],
+        [
+         26.7,
+         44.4
+        ],
+        [
+         27.0,
+         45.0
+        ],
+        [
+         26.9,
+         47.5
+        ],
+        [
+         27.7,
+         47.8
+        ],
+        [
+         28.0,
+         48.3
+        ],
+        [
+         27.8,
+         50.0
+        ],
+        [
+         30.2,
+         53.1
+        ],
+        [
+         31.6,
+         53.9
+        ],
+        [
+         33.6,
+         53.9
+        ],
+        [
+         33.6,
+         52.2
+        ],
+        [
+         35.0,
+         50.6
+        ],
+        [
+         35.0,
+         49.7
+        ],
+        [
+         35.8,
+         48.3
+        ],
+        [
+         36.7,
+         47.8
+        ],
+        [
+         37.3,
+         45.8
+        ],
+        [
+         37.7,
+         45.6
+        ],
+        [
+         38.1,
+         46.1
+        ],
+        [
+         38.8,
+         45.6
+        ],
+        [
+         39.4,
+         46.1
+        ],
+        [
+         40.2,
+         44.4
+        ],
+        [
+         39.8,
+         43.3
+        ],
+        [
+         40.2,
+         41.7
+        ],
+        [
+         39.8,
+         41.1
+        ],
+        [
+         39.8,
+         39.4
+        ],
+        [
+         39.4,
+         38.6
+        ],
+        [
+         39.4,
+         37.2
+        ],
+        [
+         38.1,
+         34.4
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "on": "nucleus"
+      }
+     ],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [
+      {
+       "kind": "glass",
+       "on": "cytoplasm"
+      }
+     ],
+     "voices": [],
+     "hush": true
+    },
+    {
+     "roman": "Mitochondria cytoplasm mein alag kamron jaise hain, par glycolysis unke bahar, khule cytoplasm mein chalti hai.",
+     "voice": "माइटोकॉन्ड्रिया साइटोप्लाज़्म में अलग कमरों जैसे हैं, पर ग्लाइकोलाइसिस उनके बाहर, खुले साइटोप्लाज़्म में चलती है।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 50,
+      "y": 50,
+      "scale": 1.0
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [
+      {
+       "text": "CYTOPLASM",
+       "do": "gone",
+       "on": "",
+       "x": 50,
+       "y": 14,
+       "parts": [],
+       "to": [],
+       "colour": ""
+      }
+     ],
+     "sketch": [
+      {
+       "id": "area23",
+       "kind": "area",
+       "points": [
+        [
+         78.4,
+         19.2
+        ],
+        [
+         81.1,
+         59.2
+        ],
+        [
+         79.8,
+         66.9
+        ],
+        [
+         75.6,
+         72.8
+        ],
+        [
+         56.2,
+         77.5
+        ],
+        [
+         29.7,
+         75.6
+        ],
+        [
+         20.8,
+         72.8
+        ],
+        [
+         17.2,
+         65.3
+        ],
+        [
+         18.1,
+         30.0
+        ],
+        [
+         20.0,
+         23.6
+        ],
+        [
+         23.6,
+         18.9
+        ],
+        [
+         30.6,
+         16.4
+        ],
+        [
+         70.9,
+         11.9
+        ],
+        [
+         75.5,
+         14.2
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "on": "cytoplasm"
+      }
+     ],
+     "unsketch": [
+      {
+       "id": "area22",
+       "how": "fade",
+       "on": ""
+      }
+     ],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [
+      {
+       "kind": "chime",
+       "on": "khule"
+      }
+     ],
+     "voices": [],
+     "hush": true
+    }
+   ],
+   "enter_at": {
+    "x": 55,
+    "y": 45
+   },
+   "frame": {
+    "things": [
+     [
+      26.6,
+      31.1,
+      40.2,
+      53.9
+     ],
+     [
+      68.9,
+      35.0,
+      78.9,
+      53.9
+     ]
+    ],
+    "subject": [
+     15.9,
+     10.8,
+     81.7,
+     77.8
+    ]
+   }
+  },
+  {
+   "id": "S15",
+   "title": "Jeevon ki kataar",
+   "key": "Yeh raasta bacteria se lekar paudhon aur hum insaanon tak, sabhi jeevit jeevon mein milta hai.",
+   "covers": [
+    0,
+    1
+   ],
+   "place": "Jeevon ki kataar",
+   "aside": false,
+   "visual": {
+    "type": "photo",
+    "image_prompt": "16:9 photorealistic image, natural colour, soft daylight, everything sharp, of three living things in one even row on a plain light-grey floor against a plain pale wall, each whole and clearly apart. LEFT (x 8 to 30): a tall clear glass jar of layered wet pond mud standing on the floor (y 34 to 78), its lower part a deep black-grey mud layer; in front of that deep layer a large round magnifying glass on a small stand, its lens (centre x 19 y 56, about 18 % of the picture wide) showing, greatly enlarged, five or six rod-shaped bacteria, pale blue-green, among dark mud grains. MIDDLE (x 40 to 60): a young green plant in a clay pot on the floor, the pot from y 62 to y 78, its stem and leaves up to y 22, fresh young leaves at the top. RIGHT (x 70 to 90): a generic young Indian woman (not any real or famous person) standing, seen from the front from the knees up (y 8 to 80), in a plain blue kurta, calm face turned to the camera, mouth closed, arms resting at her sides. Where each name sits: Bacteria at x 19 y 56 (in the lens); Paudha at x 50 y 48 (the plant's stem); Cell ka naksha at x 50 y 26 (its fresh young leaves at the top); Insaan at x 80 y 46 (her chest); O₂ ka nishaan at x 19 y 22, a clear spot of wall above the jar. The bottom band (y 82 to 100) plain floor. No other people or objects. No text, no letters, no numbers, no labels, no logos anywhere.",
+    "svg": "",
+    "library": "",
+    "same_as": "",
+    "turn": 0,
+    "steps": [],
+    "parts": []
+   },
+   "dive": {
+    "x": -1,
+    "y": -1
+   },
+   "enter": "zoom_out",
+   "mood": "",
+   "sentences": [
+    {
+     "roman": "Yeh raasta bacteria se lekar paudhon aur hum insaanon tak, sabhi jeevit jeevon mein milta hai.",
+     "voice": "यह रास्ता बैक्टीरिया से लेकर पौधों और हम इंसानों तक, सभी जीवित जीवों में मिलता है।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 49,
+      "y": 52,
+      "scale": 1.0
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [
+      {
+       "id": "jagah24-1",
+       "kind": "ring",
+       "points": [
+        [
+         18.0,
+         64.0
+        ],
+        [
+         22.5,
+         64.0
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "on": "sabhi",
+       "hand": true
+      },
+      {
+       "id": "jagah24-1n",
+       "kind": "text",
+       "points": [
+        [
+         23.5,
+         58.5
+        ]
+       ],
+       "text": "1",
+       "style": "gold",
+       "on": "sabhi"
+      },
+      {
+       "id": "jagah24-2",
+       "kind": "ring",
+       "points": [
+        [
+         50.0,
+         50.0
+        ],
+        [
+         54.5,
+         50.0
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "on": "sabhi",
+       "hand": true
+      },
+      {
+       "id": "jagah24-2n",
+       "kind": "text",
+       "points": [
+        [
+         55.5,
+         44.5
+        ]
+       ],
+       "text": "2",
+       "style": "gold",
+       "on": "sabhi"
+      },
+      {
+       "id": "jagah24-3",
+       "kind": "ring",
+       "points": [
+        [
+         80.0,
+         42.0
+        ],
+        [
+         84.5,
+         42.0
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "on": "sabhi",
+       "hand": true
+      },
+      {
+       "id": "jagah24-3n",
+       "kind": "text",
+       "points": [
+        [
+         85.5,
+         36.5
+        ]
+       ],
+       "text": "3",
+       "style": "gold",
+       "on": "sabhi"
+      }
+     ],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": []
+    },
+    {
+     "roman": "Anaerobic yaani bina oxygen ke jeene wale; kai anaerobic jeevon mein respiration ka yahi akela raasta hai.",
+     "voice": "एनेरोबिक यानी बिना ऑक्सीजन के जीने वाले; कई एनेरोबिक जीवों में रेस्पिरेशन का यही अकेला रास्ता है।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 50,
+      "y": 50,
+      "scale": 1.0
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [
+      {
+       "text": "ANAEROBIC",
+       "do": "show",
+       "on": "Anaerobic",
+       "x": 50,
+       "y": 14,
+       "parts": [],
+       "to": [],
+       "colour": ""
+      },
+      {
+       "text": "AEROBIC",
+       "do": "show",
+       "on": "Anaerobic",
+       "x": 46.8,
+       "y": 24,
+       "parts": [],
+       "to": [],
+       "colour": ""
+      }
+     ],
+     "sketch": [
+      {
+       "id": "chamak25",
+       "kind": "sparkle",
+       "points": [
+        [
+         18.0,
+         64.0
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "on": "Anaerobic"
+      }
+     ],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": []
+    }
+   ],
+   "enter_at": {
+    "x": 51,
+    "y": 24
+   },
+   "frame": {
+    "things": [
+     [
+      10.0,
+      52.5,
+      27.5,
+      90.0
+     ],
+     [
+      42.2,
+      46.4,
+      53.0,
+      55.3
+     ]
+    ],
+    "subject": [
+     10.0,
+     46.4,
+     53.0,
+     90.0
+    ]
+   }
+  },
+  {
+   "id": "S16",
+   "title": "Glycolysis ek nazar mein",
+   "key": "Is raaste mein das kadam hain, aur unhe teen hisson mein samajhna aasaan hai.",
+   "covers": [
+    0,
+    1
+   ],
+   "place": "Glycolysis ek nazar mein",
+   "aside": false,
+   "visual": {
+    "type": "cutaway",
+    "image_prompt": "16:9 photoreal structural-biology view inside the cytoplasm of a living cell at the scale of molecules, seen from the side and a little from above, matte natural biological textures as in a university biology textbook illustration, gentle natural light. A pale-yellow, softly granular, watery cytoplasm fills the picture, with faint out-of-focus crowded molecules far behind. Across the middle, a straight level row of TEN enzyme proteins at y 47, each a matte folded globular protein in its own true structural shape and size (each about 4 to 5 % of the picture wide), standing apart like stations along a road from left to right, in three groups with wider gaps between the groups: group one, THREE soft rose-red enzymes at x 19, 24 and 29; group two, TWO soft grey enzymes at x 38 and 43; group three, FIVE soft green enzymes at x 52, 57, 62, 67 and 72. At the far right edge (x 86 to 100, y 14 to 80) the smooth curved outer wall of one brick-red mitochondrion, its double membrane seen at this scale, cut off by the right edge of the picture. Open clear cytoplasm everywhere else: left of the row (x 4 to 15), right of it before the mitochondrion (x 76 to 85), above the row (y 8 to 38) and below it (y 56 to 80). Where each name sits: Glucose at x 10 y 47 (the clear entry place at the left); Carbon at x 10 y 37, just above it; O₂ ka nishaan at x 10 y 18; Das kadamon ki kadi through the ten enzymes in order (x 19, 24, 29, 38, 43, 52, 57, 62, 67, 72, all at y 47); pehla hissa (kadam 1-3) at x 24 y 47 (group one); pehle hisse at x 24 y 36, just above group one; Glycolysis at x 45 y 47, the middle of the row; Fructose 1, 6-bisphosphate at x 40 y 35, above group two; DHAP at x 36 y 62 and PGAL at x 47 y 62, below group two; ATP at x 46 y 22, a clear place above the middle of the row; kam wali taraf at x 20 y 62 and kam at x 27 y 71, below group one; zyada wali taraf at x 60 y 62 and zyada at x 68 y 71, below group three; Pyruvic acid (and 'pyruvic acid (yahin ruke)') at x 80 y 40 and Molecule at x 80 y 55, the two clear exit places right of the row; CO₂ at x 90 y 32, CO₂ aur H₂O tak nahi at x 90 y 45 and H₂O at x 90 y 58, on the mitochondrion's wall. The bottom band (y 82 to 100) plain cytoplasm. No loose small molecules, no arrows, no glow. No text, no letters, no numbers, no labels, no logos anywhere.",
+    "svg": "",
+    "library": "",
+    "same_as": "S4",
+    "turn": 0,
+    "steps": [],
+    "parts": []
+   },
+   "dive": {
+    "x": -1,
+    "y": -1
+   },
+   "enter": "",
+   "mood": "",
+   "sentences": [
+    {
+     "roman": "Is raaste mein das kadam hain, aur unhe teen hisson mein samajhna aasaan hai.",
+     "voice": "इस रास्ते में दस कदम हैं, और उन्हें तीन हिस्सों में समझना आसान है।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 46,
+      "y": 47,
+      "scale": 1.0
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [
+      {
+       "id": "ring26",
+       "kind": "ring",
+       "points": [
+        [
+         19.0,
+         47.0
+        ],
+        [
+         25.5,
+         47.0
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "on": "kadam",
+       "hand": true
+      }
+     ],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": []
+    },
+    {
+     "roman": "Pehle hisse mein cell ATP kharch karti hai.",
+     "voice": "पहले हिस्से में सेल एटीपी ख़र्च करती है।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 45,
+      "y": 43,
+      "scale": 1.0
+     },
+     "moves": [
+      {
+       "what": "ATP",
+       "colour": "gold",
+       "label": "",
+       "points": [
+        [
+         50.0,
+         20.0
+        ],
+        [
+         19.0,
+         47.0
+        ]
+       ],
+       "count": 1,
+       "ms": 3117,
+       "loop": false,
+       "to": "",
+       "by": "",
+       "size": 2.0
+      }
+     ],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [],
+     "unsketch": [
+      {
+       "id": "ring26",
+       "how": "fade",
+       "on": ""
+      }
+     ],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": []
+    },
+    {
+     "roman": "Doosre mein chhe carbon wala molecule do barabar tukdon mein tootta hai.",
+     "voice": "दूसरे में छह कार्बन वाला मॉलिक्यूल दो बराबर टुकड़ों में टूटता है।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 39,
+      "y": 45,
+      "scale": 1.25
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [
+      {
+       "inputs": [
+        {
+         "what": "Fructose 1, 6-bisphosphate",
+         "from": [
+          39.0,
+          34.0
+         ],
+         "came": "",
+         "road": []
+        }
+       ],
+       "at": [
+        39.0,
+        34.0
+       ],
+       "outputs": [
+        {
+         "what": "DHAP",
+         "to": [
+          24.0,
+          38.0
+         ]
+        },
+        {
+         "what": "G3P",
+         "to": [
+          54.0,
+          38.0
+         ]
+        }
+       ],
+       "label": "",
+       "ms": 3600,
+       "loop": false,
+       "leave": 2.5,
+       "size": 1.8
+      }
+     ],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [
+      {
+       "kind": "glass",
+       "on": "do"
+      }
+     ],
+     "voices": []
+    },
+    {
+     "roman": "Teesre mein ATP banta hai, kharche se zyada.",
+     "voice": "तीसरे में एटीपी बनता है, ख़र्चे से ज़्यादा।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 50,
+      "y": 50,
+      "scale": 1.0
+     },
+     "moves": [
+      {
+       "what": "ATP",
+       "colour": "gold",
+       "label": "",
+       "points": [
+        [
+         4.0,
+         60.3
+        ],
+        [
+         9.0,
+         52.0
+        ]
+       ],
+       "count": 1,
+       "ms": 1600,
+       "loop": false,
+       "to": "",
+       "by": "",
+       "size": 1.6,
+       "stay": true
+      },
+      {
+       "what": "ATP",
+       "colour": "gold",
+       "label": "",
+       "points": [
+        [
+         17.5,
+         43.7
+        ],
+        [
+         13.0,
+         53.5
+        ]
+       ],
+       "count": 1,
+       "ms": 1720,
+       "loop": false,
+       "to": "",
+       "by": "",
+       "size": 1.6,
+       "stay": true
+      }
+     ],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 12,
+      "y": 35.0,
+      "groups": [
+       {
+        "n": 2,
+        "label": "ATP",
+        "colour": "gold"
+       }
+      ],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [
+      {
+       "text": "ATP",
+       "do": "count",
+       "on": "kharche",
+       "x": 12,
+       "y": 26.0,
+       "parts": [
+        "0",
+        "2"
+       ],
+       "to": [],
+       "colour": "gold"
+      }
+     ],
+     "sketch": [],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": []
+    },
+    {
+     "roman": "Isliye pehle hisse ko investment phase aur teesre ko payoff phase bhi kehte hain: pehle lagaao, phir paao.",
+     "voice": "इसलिए पहले हिस्से को इन्वेस्टमेंट फ़ेज़ और तीसरे को पेऑफ़ फ़ेज़ भी कहते हैं: पहले लगाओ, फिर पाओ।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 50,
+      "y": 50,
+      "scale": 1.06
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [
+      {
+       "text": "ATP",
+       "do": "gone",
+       "on": "",
+       "x": 50,
+       "y": 14,
+       "parts": [],
+       "to": [],
+       "colour": ""
+      }
+     ],
+     "sketch": [
+      {
+       "id": "likh30-investment",
+       "kind": "text",
+       "points": [
+        [
+         19.0,
+         25.0
+        ]
+       ],
+       "text": "INVESTMENT PHASE",
+       "style": "gold",
+       "on": "investment"
+      }
+     ],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": []
+    }
+   ],
+   "frame": {
+    "things": [
+     [
+      16.2,
+      44.4,
+      22.3,
+      54.7
+     ]
+    ],
+    "subject": [
+     16.2,
+     44.4,
+     22.3,
+     54.7
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,80 @@
+{
+ "gaps": [
+  "line 25: screen words 'AN': no table says how to show them",
+  "line 26: ginna, but no counter in the badlaav or no place to count at"
+ ],
+ "shots": 16,
+ "lines": 30,
+ "jagah": [
+  "L1: O2 ends apart ([50.0, 60.0] -> [50.7, 65.6])",
+  "L15: glucose ends apart ([4.0, 27.5] -> [4.0, 30.9])",
+  "L15: glucose ends apart ([12.0, 24.5] -> [15.4, 24.5])",
+  "L16: pyruvate ends apart ([11.0, 27.5] -> [14.4, 30.9])",
+  "L16: pyruvate ends apart ([4.0, 27.5] -> [7.4, 30.9])",
+  "L16: pyruvate ends apart ([9.0, 23.0] -> [12.4, 19.6])",
+  "L16: pyruvate ends apart ([4.5, 23.0] -> [7.9, 19.6])",
+  "L16: pyruvate ends apart ([12.0, 24.5] -> [18.8, 24.5])"
+ ],
+ "missing_voices": 0,
+ "checks": {
+  "problems": [
+   "there are 16 shots; this long film needs 5 to 12",
+   "5 shots cut instead of diving; the film is one world: every shot after the first dives into a point of the picture before it (at most one cut)",
+   "S12: its lines talk about molecule but its picture is a whole-structure view (\"16:9 photoreal structural-biology close-up inside the cytoplasm of a l ...\"); a picture shows what its lines talk about: draw that part close up here, or say these lines on the shot that shows it",
+   "S4: the image_prompt asks for a crowd of molecules or ions (\"...faint out-of-focus crowded molecules far behind. Across...\"); the picture draws none, BIE moves a few over it: write that the space is left clear",
+   "big words are on 13 of 30 lines; keep them for new terms and key ideas (a third at most)",
+   "S5 sentence 2: the line only names lau and does not say it acts; light it (glow) instead of leave (rule E2)",
+   "no sentence is a use (where this concept is used next and the effect of what happened); every film has at least one",
+   "S4 sentence 1: pyruvate takes part in the meeting but the line does not name it; name every molecule as it meets",
+   "S4 sentence 1: pyruvate takes part in the meeting but the line does not name it; name every molecule as it meets",
+   "S7 sentence 2: glucose takes part in the meeting but the line does not name it; name every molecule as it meets",
+   "S7 sentence 2: pyruvate takes part in the meeting but the line does not name it; name every molecule as it meets",
+   "S7 sentence 2: pyruvate takes part in the meeting but the line does not name it; name every molecule as it meets",
+   "S8 sentence 1: O2 takes part in the meeting but the line does not name it; name every molecule as it meets",
+   "S8 sentence 1: H+ takes part in the meeting but the line does not name it; name every molecule as it meets",
+   "S8 sentence 1: H+ takes part in the meeting but the line does not name it; name every molecule as it meets",
+   "S8 sentence 1: H+ takes part in the meeting but the line does not name it; name every molecule as it meets",
+   "S8 sentence 1: H+ takes part in the meeting but the line does not name it; name every molecule as it meets",
+   "S9 sentence 1: glucose takes part in the meeting but the line does not name it; name every molecule as it meets",
+   "S9 sentence 1: pyruvate takes part in the meeting but the line does not name it; name every molecule as it meets",
+   "S9 sentence 1: pyruvate takes part in the meeting but the line does not name it; name every molecule as it meets",
+   "S16 sentence 3: Fructose 1, 6-bisphosphate takes part in the meeting but the line does not name it; name every molecule as it meets",
+   "S16 sentence 3: DHAP takes part in the meeting but the line does not name it; name every molecule as it meets",
+   "S16 sentence 3: G3P takes part in the meeting but the line does not name it; name every molecule as it meets"
+  ],
+  "dream_problems": [
+   "big words are on 13 of 30 lines; keep them for new terms and key ideas (a third at most)"
+  ],
+  "pictures": [
+   "picture teeli: six-lobed CF1 head is \"red\", but this book draws it violet (colour key from the golden film 11.6.3a, rule R14)",
+   "picture cell: Thylakoid membrane is \"pink\", but this book draws it deep teal (colour key from the golden film 11.6.3a, rule R14)"
+  ]
+ },
+ "fixes": [
+  "line 1 raasta: 'bahar ki hawa → stomata aur lenticels → andar; andar → bahar ki hawa' -> 'bahar ki hawa → Stomata → andar; bahar ki hawa → Lenticels → andar'",
+  "line 1 dekhna: 'patti ke khule stomata aur tane ke lenticels se O₂ andar aur CO₂ bahar jaate dikhein; pichhli film ki pehli jhalak' -> 'patti ke khule stomata se aur tane ke lenticels se, dono raaston se O₂ andar jaata dikhe; pichhli film ki pehli jhalak'",
+  "line 1 cheezein: ['Stomata', 'Lenticels', 'O₂', 'CO₂'] -> ['Stomata', 'Lenticels', 'O₂']",
+  "line 7 badlaav: 'jar ke andar O₂ khatam, lau bujh gayi' -> 'jar se dhaki teeli ki lau bujh gayi: jar ke andar O₂ kam pad gayi'",
+  "line 7 dekhna: \"jalti teeli par ulta kaanch ka jar utre; andar O₂ ke kan khatam hon aur lau bujh jaaye; ✓ 'jalne ko O₂ chahiye'\" -> \"ulte kaanch ke jar se dhaki jalti teeli; jar ke andar O₂ ke kan lau ki or jaate-jaate kam hote jaayein aur lau bujh jaaye; ✓ 'jalne ko O₂ chahiye'\"",
+  "line 7 cheezein: ['Teeli', 'Kaanch ka jar', 'O₂'] -> ['Lau', 'Kaanch ka jar', 'O₂']",
+  "line 10 dekhna: \"'GLYCOLYSIS' do tukdon mein toote: 'GLYCOS' ude glucose par (sugar), 'LYSIS' ude wahan jahan glucose do tukdon mein toot-ta hai\" -> \"'GLYCOLYSIS' do tukdon mein toote: 'GLYCO' ude glucose par (sugar), 'LYSIS' ude wahan jahan glucose do tukdon mein toot-ta hai\"",
+  "line 11 dekhna: \"kone mein photolysis ki chhoti yaad: roshni gire aur paani ke molecule toot kar O₂, H⁺ aur electron dein; 'LYSIS' tootne par chamke\" -> \"photolysis ki chhoti yaad: roshni PS II par gire aur PS II ke paani todne wale hisse par paani ke molecule toot kar O₂, H⁺ aur electron dein; 'LYSIS' tootne par chamke\"",
+  "line 11 cheezein: ['Roshni', 'H₂O', 'O₂', 'H⁺'] -> ['Roshni', 'PS II', 'H₂O', 'O₂', 'H⁺']",
+  "line 13 dekhna: 'teeno ki asli photo (licence ke saath) ek-ek karke apne naam par aaye; neeche har ek ka naam' -> 'teeno vaigyanikon ki purani portrait photo (bane hue chehre) ek-ek karke apne naam par aaye; neeche har ek ka naam'",
+  "line 20 raasta: '' -> 'Glycolysis → ATP'",
+  "line 20 badlaav: 'energy patti: chhota hissa bahar nikla, bada hissa pyruvic acid mein band' -> 'glucose ki energy ka chhota hissa hi bahar nikla aur ATP mein pakda gaya; bada hissa do pyruvic acid mein band raha'",
+  "line 20 dekhna: 'glucose ki bhari energy patti se sirf chhota tukda khaali ho kar bahar jaaye; bada bhara hissa do pyruvic acid ki patti mein chala jaaye' -> 'kadi ke beech se ek ATP upar ATP ki jagah tak jaaye (energy ka chhota hissa); energy ka bada hissa do pyruvic acid mein band rahe, do pyruvic acid chamakte rahein'",
+  "line 20 cheezein: ['Energy ki patti', 'Glucose', 'Pyruvic acid'] -> ['ATP', 'Pyruvic acid']",
+  "line 21 dekhna: \"bade shabd 'PARTIAL OXIDATION'; 'PARTIAL' ude energy patti ke us bade hisse par jo pyruvic acid mein abhi bhara hai\" -> \"bade shabd 'PARTIAL OXIDATION'; 'PARTIAL' ude do pyruvic acid par, jinmein energy ka bada hissa abhi band hai\"",
+  "line 21 cheezein: ['Energy ki patti', 'Pyruvic acid'] -> ['Pyruvic acid']",
+  "line 27 raasta: 'bahar → pehla hissa (kadam 1-3)' -> 'ATP → pehla hissa (kadam 1-3)'"
+ ],
+ "sawaal": {
+  "asked": 25,
+  "passed": 24,
+  "failed": [
+   "L8: the empty road is drawn — no arrow"
+  ],
+  "unchecked": 44
+ }
+}

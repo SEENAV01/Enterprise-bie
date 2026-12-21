@@ -1,0 +1,232 @@
+{
+ "schema": "bie.picture-card/1",
+ "id": "cf572e3c3ddadaa7296af950fb10d9f1f5abf35c",
+ "picture": "pyruvate",
+ "world": "Molecule paas se",
+ "size": [
+  1672,
+  941
+ ],
+ "prompt": "16:9 photoreal structural-biology close-up inside the cytoplasm of a living cell at the scale of single small molecules, matte natural textures, gentle natural light: a pale-yellow watery cytoplasm with soft depth; at the far edges only (x 0 to 10 and x 90 to 100) a few large protein shapes, blurred and out of focus, far behind. The whole middle (x 14 to 86, y 8 to 80) is open, clear, pale-yellow fluid with nothing in it, for molecules to be drawn on it later. Where each name sits, all in the clear middle: Pyruvic acid at x 32 y 46; Pyruvate at x 66 y 46; bache molecule (what remains after the H⁺ leaves) at x 66 y 57, just below Pyruvate; H⁺ at x 49 y 22, where the released H⁺ floats up; molecule at x 49 y 66, between and below the two. The bottom band (y 82 to 100) plain fluid. No molecules, ions, enzymes or arrows in the clear middle. No text, no letters, no numbers, no labels, no logos anywhere.",
+ "naksha": {
+  "people": [],
+  "clear": {
+   "big": [
+    {
+     "at": [
+      67.2,
+      63.9
+     ],
+     "box": [
+      50.0,
+      58.3,
+      84.4,
+      69.4
+     ],
+     "busy": 0.067
+    },
+    {
+     "at": [
+      67.2,
+      36.1
+     ],
+     "box": [
+      50.0,
+      30.6,
+      84.4,
+      41.7
+     ],
+     "busy": 0.07
+    },
+    {
+     "at": [
+      48.4,
+      75.0
+     ],
+     "box": [
+      31.2,
+      69.4,
+      65.6,
+      80.6
+     ],
+     "busy": 0.074
+    },
+    {
+     "at": [
+      32.8,
+      55.6
+     ],
+     "box": [
+      15.6,
+      50.0,
+      50.0,
+      61.1
+     ],
+     "busy": 0.075
+    }
+   ],
+   "label": [
+    {
+     "at": [
+      82.8,
+      43.1
+     ],
+     "box": [
+      75.0,
+      38.9,
+      90.6,
+      47.2
+     ],
+     "busy": 0.059
+    },
+    {
+     "at": [
+      46.9,
+      65.3
+     ],
+     "box": [
+      39.1,
+      61.1,
+      54.7,
+      69.4
+     ],
+     "busy": 0.059
+    },
+    {
+     "at": [
+      40.6,
+      54.2
+     ],
+     "box": [
+      32.8,
+      50.0,
+      48.4,
+      58.3
+     ],
+     "busy": 0.059
+    },
+    {
+     "at": [
+      59.4,
+      34.7
+     ],
+     "box": [
+      51.6,
+      30.6,
+      67.2,
+      38.9
+     ],
+     "busy": 0.061
+    }
+   ],
+   "mark": [
+    {
+     "at": [
+      80.5,
+      40.3
+     ],
+     "box": [
+      76.6,
+      36.1,
+      84.4,
+      44.4
+     ],
+     "busy": 0.049
+    },
+    {
+     "at": [
+      43.0,
+      54.2
+     ],
+     "box": [
+      39.1,
+      50.0,
+      46.9,
+      58.3
+     ],
+     "busy": 0.053
+    },
+    {
+     "at": [
+      50.8,
+      65.3
+     ],
+     "box": [
+      46.9,
+      61.1,
+      54.7,
+      69.4
+     ],
+     "busy": 0.055
+    },
+    {
+     "at": [
+      33.6,
+      18.1
+     ],
+     "box": [
+      29.7,
+      13.9,
+      37.5,
+      22.2
+     ],
+     "busy": 0.057
+    }
+   ]
+  },
+  "at": {
+   "Pyruvic acid": [
+    32,
+    46
+   ],
+   "Pyruvate": [
+    66,
+    46
+   ],
+   "bache molecule": [
+    66,
+    58
+   ],
+   "H⁺": [
+    49,
+    22
+   ],
+   "molecule": [
+    49,
+    66
+   ]
+  },
+  "flow": {
+   "what": "H2O",
+   "points": [
+    [
+     14,
+     12
+    ],
+    [
+     34,
+     8
+    ],
+    [
+     62,
+     12
+    ],
+    [
+     86,
+     8
+    ]
+   ]
+  },
+  "type": "cutaway"
+ },
+ "source": {
+  "faces": "aankh",
+  "clear": "aankh",
+  "at": "ai-place",
+  "flow": "ai-place",
+  "type": "ai-place"
+ },
+ "used_in": [],
+ "verdicts": [],
+ "file": "pictures/pyruvate.jpg"
+}

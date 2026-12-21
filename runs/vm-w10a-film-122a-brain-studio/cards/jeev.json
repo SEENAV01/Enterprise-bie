@@ -1,0 +1,594 @@
+{
+ "schema": "bie.picture-card/1",
+ "id": "f0b29ac68d84b1b669ce7b1a75d4c684b2dd7635",
+ "picture": "jeev",
+ "world": "Jeevon ki kataar",
+ "size": [
+  1672,
+  941
+ ],
+ "prompt": "16:9 photorealistic image, natural colour, soft daylight, everything sharp, of three living things in one even row on a plain light-grey floor against a plain pale wall, each whole and clearly apart. LEFT (x 8 to 30): a tall clear glass jar of layered wet pond mud standing on the floor (y 34 to 78), its lower part a deep black-grey mud layer; in front of that deep layer a large round magnifying glass on a small stand, its lens (centre x 19 y 56, about 18 % of the picture wide) showing, greatly enlarged, five or six rod-shaped bacteria, pale blue-green, among dark mud grains. MIDDLE (x 40 to 60): a young green plant in a clay pot on the floor, the pot from y 62 to y 78, its stem and leaves up to y 22, fresh young leaves at the top. RIGHT (x 70 to 90): a generic young Indian woman (not any real or famous person) standing, seen from the front from the knees up (y 8 to 80), in a plain blue kurta, calm face turned to the camera, mouth closed, arms resting at her sides. Where each name sits: Bacteria at x 19 y 56 (in the lens); Paudha at x 50 y 48 (the plant's stem); Cell ka naksha at x 50 y 26 (its fresh young leaves at the top); Insaan at x 80 y 46 (her chest); O₂ ka nishaan at x 19 y 22, a clear spot of wall above the jar. The bottom band (y 82 to 100) plain floor. No other people or objects. No text, no letters, no numbers, no labels, no logos anywhere.",
+ "naksha": {
+  "people": [
+   {
+    "face": [
+     81.2,
+     17.3
+    ],
+    "box": [
+     77.9,
+     9.9,
+     84.5,
+     24.8
+    ],
+    "mouth": [
+     81.3,
+     20.6
+    ],
+    "voice": "woman",
+    "score": 0.96,
+    "seen": "aankh"
+   }
+  ],
+  "clear": {
+   "big": [
+    {
+     "at": [
+      28.1,
+      13.9
+     ],
+     "box": [
+      10.9,
+      8.3,
+      45.3,
+      19.4
+     ],
+     "busy": 0.031
+    },
+    {
+     "at": [
+      23.4,
+      25.0
+     ],
+     "box": [
+      6.2,
+      19.4,
+      40.6,
+      30.6
+     ],
+     "busy": 0.336
+    },
+    {
+     "at": [
+      48.4,
+      75.0
+     ],
+     "box": [
+      31.2,
+      69.4,
+      65.6,
+      80.6
+     ],
+     "busy": 0.622
+    },
+    {
+     "at": [
+      29.7,
+      47.2
+     ],
+     "box": [
+      12.5,
+      41.7,
+      46.9,
+      52.8
+     ],
+     "busy": 0.645
+    }
+   ],
+   "label": [
+    {
+     "at": [
+      35.9,
+      18.1
+     ],
+     "box": [
+      28.1,
+      13.9,
+      43.8,
+      22.2
+     ],
+     "busy": 0.027
+    },
+    {
+     "at": [
+      34.4,
+      9.7
+     ],
+     "box": [
+      26.6,
+      5.6,
+      42.2,
+      13.9
+     ],
+     "busy": 0.03
+    },
+    {
+     "at": [
+      57.8,
+      9.7
+     ],
+     "box": [
+      50.0,
+      5.6,
+      65.6,
+      13.9
+     ],
+     "busy": 0.032
+    },
+    {
+     "at": [
+      18.8,
+      15.3
+     ],
+     "box": [
+      10.9,
+      11.1,
+      26.6,
+      19.4
+     ],
+     "busy": 0.032
+    }
+   ],
+   "mark": [
+    {
+     "at": [
+      38.3,
+      15.3
+     ],
+     "box": [
+      34.4,
+      11.1,
+      42.2,
+      19.4
+     ],
+     "busy": 0.026
+    },
+    {
+     "at": [
+      27.3,
+      9.7
+     ],
+     "box": [
+      23.4,
+      5.6,
+      31.2,
+      13.9
+     ],
+     "busy": 0.028
+    },
+    {
+     "at": [
+      30.5,
+      20.8
+     ],
+     "box": [
+      26.6,
+      16.7,
+      34.4,
+      25.0
+     ],
+     "busy": 0.028
+    },
+    {
+     "at": [
+      57.0,
+      9.7
+     ],
+     "box": [
+      53.1,
+      5.6,
+      60.9,
+      13.9
+     ],
+     "busy": 0.028
+    }
+   ]
+  },
+  "at": {
+   "Bacteria": [
+    18,
+    64
+   ],
+   "Paudha": [
+    50,
+    50
+   ],
+   "Cell ka naksha": [
+    51,
+    24
+   ],
+   "Insaan": [
+    80,
+    42
+   ],
+   "O₂ ka nishaan": [
+    18,
+    20
+   ]
+  },
+  "type": "photo",
+  "areas": {
+   "Bacteria": {
+    "poly": [
+     [
+      25.9,
+      53.3
+     ],
+     [
+      25.8,
+      57.2
+     ],
+     [
+      25.0,
+      58.1
+     ],
+     [
+      24.2,
+      55.8
+     ],
+     [
+      22.7,
+      55.3
+     ],
+     [
+      21.9,
+      52.8
+     ],
+     [
+      17.3,
+      52.5
+     ],
+     [
+      11.6,
+      56.4
+     ],
+     [
+      10.5,
+      55.0
+     ],
+     [
+      10.3,
+      52.8
+     ],
+     [
+      10.0,
+      86.9
+     ],
+     [
+      10.5,
+      89.4
+     ],
+     [
+      13.3,
+      90.0
+     ],
+     [
+      11.1,
+      88.1
+     ],
+     [
+      11.9,
+      79.2
+     ],
+     [
+      16.6,
+      82.2
+     ],
+     [
+      20.2,
+      82.2
+     ],
+     [
+      22.3,
+      80.8
+     ],
+     [
+      25.6,
+      75.0
+     ],
+     [
+      27.2,
+      76.4
+     ],
+     [
+      27.2,
+      79.4
+     ],
+     [
+      26.6,
+      80.6
+     ],
+     [
+      26.6,
+      86.7
+     ],
+     [
+      25.2,
+      89.4
+     ],
+     [
+      26.7,
+      89.7
+     ],
+     [
+      27.5,
+      87.5
+     ],
+     [
+      27.3,
+      56.7
+     ],
+     [
+      26.1,
+      55.0
+     ]
+    ],
+    "box": [
+     10.0,
+     52.5,
+     27.5,
+     90.0
+    ],
+    "share": 2.1,
+    "by": "grow"
+   },
+   "Paudha": {
+    "poly": [
+     [
+      42.2,
+      54.4
+     ],
+     [
+      42.3,
+      55.3
+     ],
+     [
+      42.7,
+      55.3
+     ],
+     [
+      44.8,
+      53.3
+     ],
+     [
+      45.5,
+      52.2
+     ],
+     [
+      46.1,
+      51.9
+     ],
+     [
+      47.5,
+      53.1
+     ],
+     [
+      48.6,
+      53.3
+     ],
+     [
+      49.5,
+      55.0
+     ],
+     [
+      50.0,
+      54.2
+     ],
+     [
+      52.0,
+      52.8
+     ],
+     [
+      52.3,
+      52.2
+     ],
+     [
+      53.0,
+      51.9
+     ],
+     [
+      52.8,
+      51.4
+     ],
+     [
+      51.2,
+      51.4
+     ],
+     [
+      50.6,
+      50.6
+     ],
+     [
+      50.6,
+      49.2
+     ],
+     [
+      49.4,
+      48.9
+     ],
+     [
+      48.4,
+      47.2
+     ],
+     [
+      47.3,
+      46.4
+     ],
+     [
+      46.7,
+      46.4
+     ],
+     [
+      45.8,
+      47.2
+     ],
+     [
+      44.8,
+      47.2
+     ],
+     [
+      43.4,
+      48.6
+     ],
+     [
+      42.5,
+      50.6
+     ]
+    ],
+    "box": [
+     42.2,
+     46.4,
+     53.0,
+     55.3
+    ],
+    "share": 0.5,
+    "by": "sam"
+   },
+   "Insaan": {
+    "poly": [
+     [
+      80.5,
+      5.8
+     ],
+     [
+      78.6,
+      7.5
+     ],
+     [
+      76.9,
+      12.2
+     ],
+     [
+      76.9,
+      16.7
+     ],
+     [
+      78.1,
+      21.4
+     ],
+     [
+      76.9,
+      26.4
+     ],
+     [
+      77.2,
+      28.6
+     ],
+     [
+      73.3,
+      31.9
+     ],
+     [
+      71.6,
+      38.6
+     ],
+     [
+      70.3,
+      61.7
+     ],
+     [
+      71.2,
+      67.5
+     ],
+     [
+      70.9,
+      80.8
+     ],
+     [
+      72.2,
+      84.2
+     ],
+     [
+      71.9,
+      98.3
+     ],
+     [
+      73.3,
+      97.8
+     ],
+     [
+      74.1,
+      99.7
+     ],
+     [
+      90.0,
+      99.2
+     ],
+     [
+      90.0,
+      84.7
+     ],
+     [
+      91.6,
+      81.1
+     ],
+     [
+      91.2,
+      67.5
+     ],
+     [
+      92.5,
+      61.4
+     ],
+     [
+      90.9,
+      37.5
+     ],
+     [
+      89.2,
+      31.4
+     ],
+     [
+      85.6,
+      28.6
+     ],
+     [
+      84.2,
+      21.7
+     ],
+     [
+      85.8,
+      16.7
+     ],
+     [
+      84.7,
+      9.2
+     ],
+     [
+      83.1,
+      6.4
+     ]
+    ],
+    "box": [
+     70.3,
+     5.8,
+     92.5,
+     99.7
+    ],
+    "share": 15.5,
+    "by": "sam"
+   }
+  },
+  "areas_v": 5
+ },
+ "source": {
+  "faces": "aankh",
+  "clear": "aankh",
+  "at": "ai-place",
+  "type": "ai-place",
+  "areas": "aankh"
+ },
+ "used_in": [],
+ "verdicts": [],
+ "file": "pictures/jeev.jpg"
+}
