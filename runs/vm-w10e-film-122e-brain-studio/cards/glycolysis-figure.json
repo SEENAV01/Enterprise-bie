@@ -1,0 +1,674 @@
+{
+ "schema": "bie.picture-card/1",
+ "id": "0ca015f4bb078c7037f7b8cba56e73792448e9a8",
+ "picture": "glycolysis-figure",
+ "world": "Glycolysis figure",
+ "size": [
+  1672,
+  941
+ ],
+ "prompt": "16:9 clean flat flow diagram on a plain white page, like a fine modern textbook figure: crisp vector lines, flat colours, no shading, no perspective. One vertical chain of six empty rounded rectangular boxes, each with a very pale blue fill and a thin dark-blue outline. Each box is 30 % of the picture wide (x 29 to 59) and 6 % tall, and they sit one below the other, joined by short thick dark-blue arrows pointing straight down. Box 1 is centred at x 44 y 14 (PGAL), box 2 at x 44 y 26.5 (BPGA), box 3 at x 44 y 39 (PGA, the triose phosphate that is 3-phosphoglyceric acid, 3C), box 4 at x 44 y 51.5 (2-phosphoglycerate), box 5 at x 44 y 64 (PEP) and box 6 at x 44 y 76.5 (pyruvic acid, 3C). Above box 1, a short dark-blue arrow comes down into it from x 44 y 5, fading out at its top end (the earlier steps above). To the left of box 1 is one smaller empty box of the same style, at x 16 y 14 (x 8 to 24 wide), joined to box 1 by two thin opposite arrows, one pointing right and one pointing left. On the right of the chain are four orange curved side arrows. Each touches the middle of one down-arrow (its bend) and curves out to the right, ending at x 64. Between boxes 1 and 2: the bend at x 45 y 20, coming in from x 64 y 18 and going out with its arrowhead to x 64 y 22.5. Between boxes 2 and 3: the bend at x 45 y 33, coming in from x 64 y 31 and going out to x 64 y 35.5. Between boxes 4 and 5: a one-way orange arrow, bend at x 45 y 58, going out to x 64 y 59. Between boxes 5 and 6: the bend at x 45 y 70, coming in from x 64 y 68 and going out to x 64 y 72.5. Beyond each orange arrow end is clear white space (x 65 to 74) for short names added later. In the upper right is an empty dark slate-grey rounded board (x 76 to 92, y 8 to 38) with four faint empty ruled rows at y 14, 21, 28 and 35, like a small chalkboard for counts. Below it is a small empty rounded box with a thin orange outline (x 77 to 91, y 43 to 52). The lower right (x 68 to 92, y 56 to 82) is plain white and empty, for a thought cloud added later. The left of the chain below the small box (x 8 to 26, y 22 to 82) is plain white and empty, for counting beads added later. Below y 84 the page is plain white. No text, no letters, no numbers, no symbols, no labels, no logos anywhere: every box and the board are empty.",
+ "naksha": {
+  "people": [],
+  "clear": {
+   "big": [
+    {
+     "at": [
+      81.2,
+      72.2
+     ],
+     "box": [
+      64.1,
+      66.7,
+      98.4,
+      77.8
+     ],
+     "busy": 0.18
+    },
+    {
+     "at": [
+      78.1,
+      55.6
+     ],
+     "box": [
+      60.9,
+      50.0,
+      95.3,
+      61.1
+     ],
+     "busy": 0.415
+    },
+    {
+     "at": [
+      18.8,
+      38.9
+     ],
+     "box": [
+      1.6,
+      33.3,
+      35.9,
+      44.4
+     ],
+     "busy": 0.481
+    },
+    {
+     "at": [
+      78.1,
+      38.9
+     ],
+     "box": [
+      60.9,
+      33.3,
+      95.3,
+      44.4
+     ],
+     "busy": 0.482
+    }
+   ],
+   "label": [
+    {
+     "at": [
+      15.6,
+      31.9
+     ],
+     "box": [
+      7.8,
+      27.8,
+      23.4,
+      36.1
+     ],
+     "busy": -0.0
+    },
+    {
+     "at": [
+      18.8,
+      62.5
+     ],
+     "box": [
+      10.9,
+      58.3,
+      26.6,
+      66.7
+     ],
+     "busy": -0.0
+    },
+    {
+     "at": [
+      17.2,
+      45.8
+     ],
+     "box": [
+      9.4,
+      41.7,
+      25.0,
+      50.0
+     ],
+     "busy": -0.0
+    },
+    {
+     "at": [
+      10.9,
+      73.6
+     ],
+     "box": [
+      3.1,
+      69.4,
+      18.8,
+      77.8
+     ],
+     "busy": -0.0
+    }
+   ],
+   "mark": [
+    {
+     "at": [
+      68.0,
+      51.4
+     ],
+     "box": [
+      64.1,
+      47.2,
+      71.9,
+      55.6
+     ],
+     "busy": -0.0
+    },
+    {
+     "at": [
+      19.5,
+      31.9
+     ],
+     "box": [
+      15.6,
+      27.8,
+      23.4,
+      36.1
+     ],
+     "busy": -0.0
+    },
+    {
+     "at": [
+      19.5,
+      62.5
+     ],
+     "box": [
+      15.6,
+      58.3,
+      23.4,
+      66.7
+     ],
+     "busy": -0.0
+    },
+    {
+     "at": [
+      8.6,
+      29.2
+     ],
+     "box": [
+      4.7,
+      25.0,
+      12.5,
+      33.3
+     ],
+     "busy": -0.0
+    }
+   ]
+  },
+  "at": {
+   "Glycolysis figure": [
+    45,
+    49
+   ],
+   "PGAL": [
+    45,
+    13.5
+   ],
+   "BPGA": [
+    45,
+    28
+   ],
+   "PGA": [
+    45,
+    42.5
+   ],
+   "2 × Triose phosphate (3-phosphoglyceric acid) (3C)": [
+    45,
+    42.5
+   ],
+   "PEP": [
+    45,
+    70
+   ],
+   "Pyruvic acid": [
+    45,
+    83.5
+   ],
+   "2 × Pyruvic acid (3C)": [
+    45,
+    83.5
+   ],
+   "mod": [
+    [
+     46,
+     35
+    ],
+    [
+     46,
+     77
+    ]
+   ],
+   "ADP": [
+    [
+     66,
+     32.5
+    ],
+    [
+     66,
+     74.5
+    ]
+   ],
+   "ATP": [
+    [
+     66,
+     37.5
+    ],
+    [
+     66,
+     79.5
+    ]
+   ],
+   "ATP bahar (do jagah)": [
+    [
+     66,
+     37.5
+    ],
+    [
+     66,
+     79.5
+    ]
+   ],
+   "NADH": [
+    66,
+    23
+   ],
+   "Carbon": [
+    20,
+    42.5
+   ],
+   "Hisaab-patti": [
+    85.5,
+    28
+   ],
+   "seedhe bane: ?": [
+    85.5,
+    29.5
+   ],
+   "asli faayda: ?": [
+    85.5,
+    37
+   ],
+   "Galat soch": [
+    82,
+    75
+   ]
+  },
+  "type": "cutaway",
+  "areas": {
+   "PGAL": {
+    "poly": [
+     [
+      59.4,
+      10.6
+     ],
+     [
+      59.2,
+      16.9
+     ],
+     [
+      30.2,
+      16.7
+     ],
+     [
+      30.3,
+      10.3
+     ]
+    ],
+    "box": [
+     30.2,
+     10.3,
+     59.4,
+     16.9
+    ],
+    "share": 2.0,
+    "by": "grow"
+   },
+   "BPGA": {
+    "poly": [
+     [
+      59.4,
+      25.0
+     ],
+     [
+      59.4,
+      31.1
+     ],
+     [
+      58.8,
+      31.7
+     ],
+     [
+      30.6,
+      31.7
+     ],
+     [
+      30.2,
+      31.1
+     ],
+     [
+      30.2,
+      25.3
+     ],
+     [
+      30.5,
+      24.7
+     ]
+    ],
+    "box": [
+     30.2,
+     24.7,
+     59.4,
+     31.7
+    ],
+    "share": 2.1,
+    "by": "grow"
+   },
+   "PGA": {
+    "poly": [
+     [
+      59.4,
+      39.4
+     ],
+     [
+      59.2,
+      45.8
+     ],
+     [
+      30.6,
+      46.1
+     ],
+     [
+      30.2,
+      45.6
+     ],
+     [
+      30.2,
+      39.7
+     ],
+     [
+      30.5,
+      39.2
+     ]
+    ],
+    "box": [
+     30.2,
+     39.2,
+     59.4,
+     46.1
+    ],
+    "share": 2.1,
+    "by": "grow"
+   },
+   "2 × Triose phosphate (3-phosphoglyceric acid) (3C)": {
+    "poly": [
+     [
+      59.4,
+      39.4
+     ],
+     [
+      59.2,
+      45.8
+     ],
+     [
+      30.6,
+      46.1
+     ],
+     [
+      30.2,
+      45.6
+     ],
+     [
+      30.2,
+      39.7
+     ],
+     [
+      30.5,
+      39.2
+     ]
+    ],
+    "box": [
+     30.2,
+     39.2,
+     59.4,
+     46.1
+    ],
+    "share": 2.1,
+    "by": "grow"
+   },
+   "PEP": {
+    "poly": [
+     [
+      59.5,
+      67.2
+     ],
+     [
+      59.5,
+      71.7
+     ],
+     [
+      59.1,
+      73.3
+     ],
+     [
+      30.5,
+      73.3
+     ],
+     [
+      30.2,
+      72.5
+     ],
+     [
+      30.2,
+      66.9
+     ],
+     [
+      30.5,
+      66.4
+     ],
+     [
+      59.2,
+      66.4
+     ]
+    ],
+    "box": [
+     30.2,
+     66.4,
+     59.5,
+     73.3
+    ],
+    "share": 2.1,
+    "by": "grow"
+   },
+   "Pyruvic acid": {
+    "poly": [
+     [
+      59.4,
+      81.1
+     ],
+     [
+      59.5,
+      86.4
+     ],
+     [
+      59.2,
+      87.5
+     ],
+     [
+      30.6,
+      87.8
+     ],
+     [
+      30.2,
+      86.9
+     ],
+     [
+      30.2,
+      81.4
+     ],
+     [
+      30.5,
+      80.8
+     ]
+    ],
+    "box": [
+     30.2,
+     80.8,
+     59.5,
+     87.8
+    ],
+    "share": 2.1,
+    "by": "grow"
+   },
+   "2 × Pyruvic acid (3C)": {
+    "poly": [
+     [
+      59.4,
+      81.1
+     ],
+     [
+      59.5,
+      86.4
+     ],
+     [
+      59.2,
+      87.5
+     ],
+     [
+      30.6,
+      87.8
+     ],
+     [
+      30.2,
+      86.9
+     ],
+     [
+      30.2,
+      81.4
+     ],
+     [
+      30.5,
+      80.8
+     ]
+    ],
+    "box": [
+     30.2,
+     80.8,
+     59.5,
+     87.8
+    ],
+    "share": 2.1,
+    "by": "grow"
+   },
+   "Hisaab-patti": {
+    "poly": [
+     [
+      94.8,
+      10.0
+     ],
+     [
+      95.0,
+      45.6
+     ],
+     [
+      94.4,
+      46.4
+     ],
+     [
+      76.1,
+      46.1
+     ],
+     [
+      75.5,
+      44.7
+     ],
+     [
+      75.8,
+      10.3
+     ],
+     [
+      76.7,
+      9.4
+     ]
+    ],
+    "box": [
+     75.5,
+     9.4,
+     95.0,
+     46.4
+    ],
+    "share": 6.9,
+    "by": "grow"
+   },
+   "seedhe bane: ?": {
+    "poly": [
+     [
+      94.8,
+      10.0
+     ],
+     [
+      95.0,
+      45.6
+     ],
+     [
+      94.4,
+      46.4
+     ],
+     [
+      76.1,
+      46.1
+     ],
+     [
+      75.5,
+      44.7
+     ],
+     [
+      75.8,
+      10.3
+     ],
+     [
+      76.7,
+      9.4
+     ]
+    ],
+    "box": [
+     75.5,
+     9.4,
+     95.0,
+     46.4
+    ],
+    "share": 6.9,
+    "by": "grow"
+   },
+   "asli faayda: ?": {
+    "poly": [
+     [
+      94.8,
+      10.0
+     ],
+     [
+      95.0,
+      45.6
+     ],
+     [
+      94.4,
+      46.4
+     ],
+     [
+      76.1,
+      46.1
+     ],
+     [
+      75.5,
+      44.7
+     ],
+     [
+      75.8,
+      10.3
+     ],
+     [
+      76.7,
+      9.4
+     ]
+    ],
+    "box": [
+     75.5,
+     9.4,
+     95.0,
+     46.4
+    ],
+    "share": 6.9,
+    "by": "grow"
+   }
+  },
+  "areas_v": 5
+ },
+ "source": {
+  "faces": "aankh",
+  "clear": "aankh",
+  "at": "ai-place",
+  "type": "ai-place",
+  "areas": "aankh"
+ },
+ "used_in": [],
+ "verdicts": [],
+ "file": "pictures/glycolysis-figure.jpg"
+}

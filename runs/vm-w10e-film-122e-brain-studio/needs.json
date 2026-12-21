@@ -1,0 +1,128 @@
+{
+ "Molecule paas se": {
+  "names": [
+   "2-phosphoglycerate",
+   "3-PGA",
+   "3-phosphoglyceric acid",
+   "acid",
+   "ADP",
+   "ATP",
+   "BPGA",
+   "BPGA ka phosphate",
+   "carbon 2",
+   "carbon 3",
+   "Enolase",
+   "H₂O",
+   "neeche: bana molecule",
+   "PEP",
+   "PGA",
+   "phosphoenolpyruvate",
+   "Phosphoglycerate kinase",
+   "Pyruvate kinase",
+   "Pyruvic acid",
+   "sugar",
+   "upar: cytoplasm ka dravya (Pᵢ, paani)"
+  ],
+  "people": false,
+  "parts": [],
+  "levels": false,
+  "air": false,
+  "flow": "cytoplasm ke dravya mein Pᵢ aur paani ke molecule dheere tairte rahein",
+  "dive_from": "",
+  "turn_after": ""
+ },
+ "Calvin cycle ka kona": {
+  "names": [
+   "3-PGA",
+   "ATP",
+   "CO₂",
+   "NADPH",
+   "PGA",
+   "PGAL",
+   "RuBP",
+   "wahi PGA"
+  ],
+  "people": false,
+  "parts": [],
+  "levels": false,
+  "air": false,
+  "flow": "Calvin cycle ke stations par teer ek hi disha mein gol ghoomta rahe",
+  "dive_from": "",
+  "turn_after": ""
+ },
+ "Glycolysis figure": {
+  "names": [
+   "2 × Pyruvic acid (3C)",
+   "2 × Triose phosphate (3-phosphoglyceric acid) (3C)",
+   "ADP",
+   "asli faayda: ?",
+   "ATP",
+   "ATP bahar (do jagah)",
+   "BPGA",
+   "Carbon",
+   "Galat soch",
+   "Glycolysis figure",
+   "Hisaab-patti",
+   "mod",
+   "NADH",
+   "PEP",
+   "PGA",
+   "PGAL",
+   "Pyruvic acid",
+   "seedhe bane: ?"
+  ],
+  "people": false,
+  "parts": [],
+  "levels": false,
+  "air": false,
+  "flow": "",
+  "dive_from": "",
+  "turn_after": "Kaarkhaana"
+ },
+ "Kaarkhaana": {
+  "names": [
+   "aage teen raaste",
+   "ATP ka sikka",
+   "ATP ki tokri (dono patti par)",
+   "bhari trolley",
+   "Chalti patti",
+   "das mazdoor",
+   "do darwaze",
+   "do patti",
+   "khaali trolley",
+   "kunda",
+   "maal",
+   "Mazdoor",
+   "mazdoor 7 aur mazdoor 10",
+   "trolley ka maal"
+  ],
+  "people": false,
+  "parts": [
+   "Mazdoor",
+   "ATP ka sikka",
+   "Chalti patti"
+  ],
+  "levels": false,
+  "air": false,
+  "flow": "patti chalti rahe aur maal mazdoor 1 se 10 ki or badhta rahe",
+  "dive_from": "",
+  "turn_after": ""
+ },
+ "Cell ka naksha": {
+  "names": [
+   "cytoplasm",
+   "Glycolysis figure",
+   "Mitochondria",
+   "mitochondria (dhundhla shaakhon wala teer)",
+   "NADH",
+   "O₂ ka nishaan"
+  ],
+  "people": false,
+  "parts": [],
+  "levels": false,
+  "air": false,
+  "flow": "khule cytoplasm mein glucose ke molecule aate rahein aur glycolysis ki halki chamak chalti rahe",
+  "dive_from": "",
+  "turn_after": ""
+ }
+}

@@ -1,0 +1,749 @@
+{
+ "schema": "bie.world-map/1",
+ "look": "One look for the film: molecules drawn from their structures in BIE's colours (BPGA turquoise with two orange phosphates, PGA light turquoise, 2-phosphoglycerate teal, PEP pink, pyruvic acid maroon, ATP deep gold, ADP light gold, NADH deep magenta, NADPH deep purple, H2O blue-white, CO2 grey, RuBP khaki); enzymes as matte structural-biology shapes in pale blue-green cytoplasm (phosphoglycerate kinase bronze, enolase grey-green, pyruvate kinase deep copper); the Calvin loop teal-green in a pale green stroma; BIE's glycolysis figure on white with dark-blue arrows and orange side arrows; the factory as a museum diorama with black belts, workers in blue overalls and yellow caps, gold ATP coins; the plant cell with a green-brown wall, pink membrane, purple nucleus and brick-red mitochondria.",
+ "worlds": {
+  "Molecule paas se": {
+   "picture": "anu-manch",
+   "type": "cutaway",
+   "at": {
+    "Phosphoglycerate kinase": [
+     17,
+     30
+    ],
+    "Enolase": [
+     49,
+     28
+    ],
+    "Pyruvate kinase": [
+     78,
+     28
+    ],
+    "upar: cytoplasm ka dravya (Pᵢ, paani)": [
+     63,
+     9
+    ],
+    "BPGA": [
+     46,
+     60
+    ],
+    "PGA": [
+     46,
+     60
+    ],
+    "3-PGA": [
+     46,
+     60
+    ],
+    "3-phosphoglyceric acid": [
+     46,
+     60
+    ],
+    "2-phosphoglycerate": [
+     46,
+     60
+    ],
+    "PEP": [
+     46,
+     60
+    ],
+    "phosphoenolpyruvate": [
+     46,
+     60
+    ],
+    "carbon 3": [
+     41,
+     60
+    ],
+    "carbon 2": [
+     46,
+     60
+    ],
+    "BPGA ka phosphate": [
+     53,
+     62
+    ],
+    "acid": [
+     52,
+     56
+    ],
+    "sugar": [
+     36,
+     52
+    ],
+    "ADP": [
+     20,
+     58
+    ],
+    "ATP": [
+     20,
+     74
+    ],
+    "H₂O": [
+     62,
+     48
+    ],
+    "neeche: bana molecule": [
+     46,
+     76
+    ],
+    "Pyruvic acid": [
+     62,
+     74
+    ]
+   },
+   "painted": [],
+   "clear": [
+    [
+     80,
+     55
+    ],
+    [
+     82,
+     70
+    ],
+    [
+     33,
+     70
+    ]
+   ],
+   "flow": {
+    "what": "H2O",
+    "points": [
+     [
+      12,
+      8
+     ],
+     [
+      34,
+      9
+     ],
+     [
+      63,
+      9
+     ],
+     [
+      90,
+      8
+     ]
+    ]
+   }
+  },
+  "Calvin cycle ka kona": {
+   "picture": "calvin-chakkar",
+   "type": "cutaway",
+   "at": {
+    "RuBP": [
+     50,
+     19
+    ],
+    "3-PGA": [
+     65.5,
+     45
+    ],
+    "PGA": [
+     65.5,
+     45
+    ],
+    "wahi PGA": [
+     65.5,
+     45
+    ],
+    "PGAL": [
+     50,
+     71
+    ],
+    "CO₂": [
+     71,
+     10
+    ],
+    "ATP": [
+     81,
+     56
+    ],
+    "NADPH": [
+     82,
+     68
+    ]
+   },
+   "painted": [],
+   "clear": [
+    [
+     20,
+     30
+    ],
+    [
+     20,
+     60
+    ],
+    [
+     80,
+     30
+    ]
+   ],
+   "flow": {
+    "what": "spark",
+    "points": [
+     [
+      50,
+      19
+     ],
+     [
+      61,
+      25
+     ],
+     [
+      65.5,
+      45
+     ],
+     [
+      61,
+      64
+     ],
+     [
+      50,
+      71
+     ],
+     [
+      39,
+      64
+     ],
+     [
+      35.5,
+      45
+     ],
+     [
+      39,
+      25
+     ],
+     [
+      50,
+      19
+     ]
+    ]
+   }
+  },
+  "Glycolysis figure": {
+   "picture": "glycolysis-figure",
+   "type": "cutaway",
+   "at": {
+    "Glycolysis figure": [
+     45,
+     49
+    ],
+    "PGAL": [
+     45,
+     13.5
+    ],
+    "BPGA": [
+     45,
+     28
+    ],
+    "PGA": [
+     45,
+     42.5
+    ],
+    "2 × Triose phosphate (3-phosphoglyceric acid) (3C)": [
+     45,
+     42.5
+    ],
+    "PEP": [
+     45,
+     70
+    ],
+    "Pyruvic acid": [
+     45,
+     83.5
+    ],
+    "2 × Pyruvic acid (3C)": [
+     45,
+     83.5
+    ],
+    "mod": [
+     [
+      46,
+      35
+     ],
+     [
+      46,
+      77
+     ]
+    ],
+    "ADP": [
+     [
+      66,
+      32.5
+     ],
+     [
+      66,
+      74.5
+     ]
+    ],
+    "ATP": [
+     [
+      66,
+      37.5
+     ],
+     [
+      66,
+      79.5
+     ]
+    ],
+    "ATP bahar (do jagah)": [
+     [
+      66,
+      37.5
+     ],
+     [
+      66,
+      79.5
+     ]
+    ],
+    "NADH": [
+     66,
+     23
+    ],
+    "Carbon": [
+     20,
+     42.5
+    ],
+    "Hisaab-patti": [
+     85.5,
+     28
+    ],
+    "seedhe bane: ?": [
+     85.5,
+     29.5
+    ],
+    "asli faayda: ?": [
+     85.5,
+     37
+    ],
+    "Galat soch": [
+     82,
+     75
+    ]
+   },
+   "painted": [],
+   "clear": [
+    [
+     18,
+     30
+    ],
+    [
+     18,
+     62
+    ],
+    [
+     18,
+     80
+    ]
+   ]
+  },
+  "Kaarkhaana": {
+   "picture": "kaarkhaana",
+   "type": "cutaway",
+   "at": {
+    "do darwaze": [
+     [
+      6.5,
+      40
+     ],
+     [
+      6,
+      65
+     ]
+    ],
+    "Chalti patti": [
+     25,
+     50
+    ],
+    "maal": [
+     18.5,
+     48.5
+    ],
+    "kunda": [
+     30,
+     49
+    ],
+    "Mazdoor": [
+     58,
+     62
+    ],
+    "das mazdoor": [
+     [
+      14.8,
+      41
+     ],
+     [
+      20.6,
+      41
+     ],
+     [
+      26.4,
+      41
+     ],
+     [
+      31.7,
+      41
+     ],
+     [
+      37.2,
+      41
+     ],
+     [
+      51.7,
+      31
+     ],
+     [
+      58.6,
+      31
+     ],
+     [
+      65.2,
+      31
+     ],
+     [
+      71.8,
+      31
+     ],
+     [
+      78.8,
+      31
+     ]
+    ],
+    "do patti": [
+     [
+      64,
+      38.5
+     ],
+     [
+      64,
+      68.5
+     ]
+    ],
+    "mazdoor 7 aur mazdoor 10": [
+     [
+      58.6,
+      31
+     ],
+     [
+      78.8,
+      31
+     ],
+     [
+      58,
+      62
+     ],
+     [
+      79,
+      62
+     ]
+    ],
+    "khaali trolley": [
+     51,
+     51
+    ],
+    "bhari trolley": [
+     59.5,
+     51.5
+    ],
+    "trolley ka maal": [
+     59.5,
+     48.5
+    ],
+    "ATP ki tokri (dono patti par)": [
+     69.5,
+     50
+    ],
+    "ATP ka sikka": [
+     61,
+     56.3
+    ],
+    "aage teen raaste": [
+     [
+      91,
+      43
+     ],
+     [
+      91,
+      50.5
+     ],
+     [
+      91,
+      58
+     ]
+    ]
+   },
+   "painted": [],
+   "clear": [
+    [
+     60,
+     78
+    ],
+    [
+     22,
+     60
+    ],
+    [
+     88,
+     72
+    ]
+   ],
+   "parts": [
+    {
+     "id": "mazdoor",
+     "name": "Mazdoor",
+     "seen": "front",
+     "looks": "the worker figurine in blue overalls and a yellow cap behind the near belt, his right arm raised holding the gold coin",
+     "box": [
+      55.6,
+      56.5,
+      61.2,
+      74.0
+     ],
+     "inside": [
+      [
+       58.0,
+       58.6
+      ],
+      [
+       57.8,
+       63.5
+      ],
+      [
+       59.0,
+       61.5
+      ]
+     ],
+     "outside": [
+      [
+       61.0,
+       56.3
+      ],
+      [
+       58.0,
+       69.0
+      ],
+      [
+       51.3,
+       63.0
+      ],
+      [
+       65.5,
+       63.0
+      ],
+      [
+       57.0,
+       76.5
+      ]
+     ]
+    },
+    {
+     "id": "atp-sikka",
+     "name": "ATP ka sikka",
+     "seen": "front",
+     "looks": "one large round gold coin held up in the worker's raised right hand",
+     "box": [
+      59.4,
+      53.6,
+      62.8,
+      59.2
+     ],
+     "inside": [
+      [
+       61.0,
+       56.3
+      ],
+      [
+       60.6,
+       55.2
+      ],
+      [
+       61.6,
+       57.4
+      ]
+     ],
+     "outside": [
+      [
+       58.0,
+       58.6
+      ],
+      [
+       63.8,
+       60.0
+      ],
+      [
+       61.0,
+       52.0
+      ],
+      [
+       65.0,
+       55.0
+      ]
+     ]
+    },
+    {
+     "id": "chalti-patti",
+     "name": "Chalti patti",
+     "seen": "side",
+     "looks": "the first long black rubber conveyor belt on rollers, from the doors to the split",
+     "box": [
+      8.5,
+      46.5,
+      41.5,
+      55.0
+     ],
+     "inside": [
+      [
+       12.0,
+       51.0
+      ],
+      [
+       25.0,
+       51.5
+      ],
+      [
+       38.5,
+       51.0
+      ]
+     ],
+     "outside": [
+      [
+       18.5,
+       48.5
+      ],
+      [
+       33.0,
+       48.5
+      ],
+      [
+       14.8,
+       41.0
+      ],
+      [
+       26.4,
+       41.0
+      ],
+      [
+       20.0,
+       58.0
+      ]
+     ]
+    }
+   ],
+   "flow": {
+    "what": "glucose",
+    "points": [
+     [
+      10,
+      50
+     ],
+     [
+      20,
+      50
+     ],
+     [
+      30,
+      50
+     ],
+     [
+      41,
+      50
+     ],
+     [
+      44,
+      58
+     ],
+     [
+      47,
+      68
+     ],
+     [
+      60,
+      68
+     ],
+     [
+      72,
+      68
+     ],
+     [
+      83,
+      68
+     ]
+    ]
+   }
+  },
+  "Cell ka naksha": {
+   "picture": "cell-naksha",
+   "type": "cutaway",
+   "at": {
+    "cytoplasm": [
+     40,
+     40
+    ],
+    "Glycolysis figure": [
+     46,
+     50
+    ],
+    "NADH": [
+     54,
+     49
+    ],
+    "mitochondria (dhundhla shaakhon wala teer)": [
+     [
+      57,
+      50
+     ],
+     [
+      62,
+      52
+     ],
+     [
+      66.5,
+      54
+     ]
+    ],
+    "Mitochondria": [
+     77,
+     55
+    ],
+    "O₂ ka nishaan": [
+     59,
+     41
+    ]
+   },
+   "painted": [],
+   "clear": [
+    [
+     44,
+     33
+    ],
+    [
+     42,
+     62
+    ],
+    [
+     68,
+     74
+    ]
+   ],
+   "flow": {
+    "what": "glucose",
+    "points": [
+     [
+      42,
+      13
+     ],
+     [
+      44,
+      30
+     ],
+     [
+      46,
+      48
+     ]
+    ]
+   }
+  }
+ }
+}

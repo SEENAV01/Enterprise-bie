@@ -1,0 +1,4309 @@
+{
+ "title": "h12-2e",
+ "look": "One look for the film: molecules drawn from their structures in BIE's colours (BPGA turquoise with two orange phosphates, PGA light turquoise, 2-phosphoglycerate teal, PEP pink, pyruvic acid maroon, ATP deep gold, ADP light gold, NADH deep magenta, NADPH deep purple, H2O blue-white, CO2 grey, RuBP khaki); enzymes as matte structural-biology shapes in pale blue-green cytoplasm (phosphoglycerate kinase bronze, enolase grey-green, pyruvate kinase deep copper); the Calvin loop teal-green in a pale green stroma; BIE's glycolysis figure on white with dark-blue arrows and orange side arrows; the factory as a museum diorama with black belts, workers in blue overalls and yellow caps, gold ATP coins; the plant cell with a green-brown wall, pink membrane, purple nucleus and brick-red mitochondria.",
+ "shots": [
+  {
+   "id": "S1",
+   "title": "Molecule paas se",
+   "key": "Ab BPGA ke paas do phosphate hain, aur cell ko ATP chahiye.",
+   "covers": [
+    0
+   ],
+   "place": "Molecule paas se",
+   "aside": false,
+   "visual": {
+    "type": "cutaway",
+    "image_prompt": "16:9 photoreal structural-biology scene inside the cytoplasm of a plant cell, seen from the side and a little from above (a three-quarter oblique view), with soft depth: calm, clear, pale blue-green watery cytoplasm, faintly translucent, with a few large blurred shapes far behind. In a back row, three enzymes in their true structural shapes, each in its own colour. They are a little softer than the front but whole and easy to read, and well apart from each other with clear fluid between them. Phosphoglycerate kinase at x 26 y 31, about 13 % of the picture wide: bronze, two rounded lobes joined by a hinge, with a deep open cleft between them that opens down and to the right towards the centre. Enolase at x 50 y 29, about 13 % wide: grey-green, two joined matching subunits. Pyruvate kinase at x 76 y 31, about 15 % wide: deep copper, four joined subunits in a compact square. Nothing stands in front of the enzymes. Everywhere else is open, empty fluid, kept free for small molecules that are added later. The band along the top (x 12 to 88, y 8 to 18, its middle at x 40 y 12) is the cytoplasm fluid where phosphate and water drift. The water leaves through the gap between enolase and pyruvate kinase, at x 63 y 22. The centre (x 36 to 64, y 44 to 64) is where one three-carbon molecule changes step by step: BPGA, then PGA (3-PGA, 3-phosphoglyceric acid), then 2-phosphoglycerate, then PEP (phosphoenolpyruvate). Its middle is at x 50 y 54, its carbon 3 at x 43 y 54, its carbon 2 at x 50 y 54, its carbon 1 with BPGA's phosphate at x 58 y 58, and its acid end at x 60 y 47; a clear spot for the word sugar is at x 38 y 44. ADP stands on the left at x 20 y 48 and ATP at x 20 y 66 (that open space runs x 12 to 30, y 42 to 72). The made molecule stands below the centre at x 46 y 74 and pyruvic acid at x 64 y 74 (that open space runs x 38 to 72, y 68 to 80). The right side (x 70 to 88, y 46 to 66) is open fluid too. Below y 84 the picture is plain soft fluid. Gentle natural light, matte natural biological textures, no glow, no light rays. No loose molecules, ions, beads or spheres painted anywhere. No text, no letters, no numbers, no labels, no arrows, no logos anywhere.",
+    "svg": "",
+    "library": "",
+    "same_as": "",
+    "turn": 0,
+    "steps": [],
+    "parts": []
+   },
+   "dive": {
+    "x": -1,
+    "y": -1
+   },
+   "enter": "",
+   "mood": "",
+   "sentences": [
+    {
+     "roman": "Ab BPGA ke paas do phosphate hain, aur cell ko ATP chahiye.",
+     "voice": "अब बीपीजीए के पास दो फ़ॉस्फ़ेट हैं, और सेल को एटीपी चाहिए।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 39,
+      "y": 61,
+      "scale": 1.25
+     },
+     "moves": [
+      {
+       "what": "H2O",
+       "colour": "blue",
+       "label": "",
+       "points": [
+        [
+         12.0,
+         8.0
+        ],
+        [
+         34.0,
+         9.0
+        ],
+        [
+         63.0,
+         9.0
+        ],
+        [
+         90.0,
+         8.0
+        ]
+       ],
+       "count": 7,
+       "ms": 7000,
+       "loop": true,
+       "to": "",
+       "by": "",
+       "size": 0
+      },
+      {
+       "what": "BPGA",
+       "colour": "gold",
+       "label": "",
+       "points": [
+        [
+         44.0,
+         67.0
+        ],
+        [
+         46.0,
+         60.0
+        ]
+       ],
+       "count": 1,
+       "ms": 3177,
+       "loop": false,
+       "to": "",
+       "by": "",
+       "size": 2.2,
+       "stay": true
+      }
+     ],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [
+      {
+       "id": "chamak1",
+       "kind": "ring",
+       "points": [
+        [
+         46.0,
+         60.0
+        ],
+        [
+         50.0,
+         60.0
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "on": "do"
+      }
+     ],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [
+      {
+       "kind": "chime",
+       "on": "do"
+      }
+     ],
+     "voices": [],
+     "hush": true
+    },
+    {
+     "roman": "Toh pehla ATP banega kaise?",
+     "voice": "तो पहला एटीपी बनेगा कैसे?",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 26,
+      "y": 60,
+      "scale": 1.25
+     },
+     "moves": [
+      {
+       "what": "ADP",
+       "colour": "gold",
+       "label": "",
+       "points": [
+        [
+         18.0,
+         65.0
+        ],
+        [
+         20.0,
+         58.0
+        ]
+       ],
+       "count": 1,
+       "ms": 1844,
+       "loop": false,
+       "to": "",
+       "by": "",
+       "size": 2.2,
+       "stay": true
+      }
+     ],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "hook",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [
+      {
+       "id": "chamak2",
+       "kind": "ring",
+       "points": [
+        [
+         20.0,
+         58.0
+        ],
+        [
+         24.0,
+         58.0
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "on": "kaise"
+      }
+     ],
+     "unsketch": [
+      {
+       "id": "chamak1",
+       "how": "fade",
+       "on": ""
+      }
+     ],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "hush": true
+    },
+    {
+     "roman": "Pehla ATP aise banta hai: BPGA apna carbon 1 wala phosphate ADP ko de deta hai, aur ADP ATP ban jaata hai.",
+     "voice": "पहला एटीपी ऐसे बनता है: बीपीजीए अपना कार्बन वन वाला फ़ॉस्फ़ेट एडीपी को दे देता है, और एडीपी एटीपी बन जाता है।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 35,
+      "y": 60,
+      "scale": 1.25
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [
+      {
+       "inputs": [
+        {
+         "what": "BPGA",
+         "from": [
+          46.0,
+          60.0
+         ],
+         "came": "",
+         "road": []
+        },
+        {
+         "what": "ADP",
+         "from": [
+          24.0,
+          46.0
+         ],
+         "came": "",
+         "road": []
+        }
+       ],
+       "at": [
+        46.0,
+        60.0
+       ],
+       "outputs": [
+        {
+         "what": "3-PGA",
+         "to": [
+          31.0,
+          64.0
+         ]
+        },
+        {
+         "what": "ATP",
+         "to": [
+          61.0,
+          64.0
+         ]
+        }
+       ],
+       "label": "",
+       "ms": 3600,
+       "loop": false,
+       "leave": 2.5,
+       "size": 1.8
+      }
+     ],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [],
+     "unsketch": [
+      {
+       "id": "chamak2",
+       "how": "fade",
+       "on": ""
+      }
+     ],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "hush": true
+    },
+    {
+     "roman": "Ek phosphate gaya, toh bacha 3-phosphoglyceric acid, chhote mein PGA.",
+     "voice": "एक फ़ॉस्फ़ेट गया, तो बचा थ्री-फ़ॉस्फ़ोग्लिसरिक एसिड, छोटे में पीजीए।",
+     "pins": [
+      {
+       "label": "3-phosphoglyceric acid",
+       "x": 46.0,
+       "y": 60.0,
+       "card": false,
+       "bubble": false
+      },
+      {
+       "label": "PGA",
+       "x": 50,
+       "y": 12,
+       "card": true,
+       "bubble": false
+      }
+     ],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 50,
+      "y": 50,
+      "scale": 1.0
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [
+      {
+       "id": "chamak4",
+       "kind": "sparkle",
+       "points": [
+        [
+         46.0,
+         60.0
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "on": "PGA"
+      }
+     ],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "hush": true
+    }
+   ],
+   "frame": {
+    "things": [
+     [
+      13.9,
+      25.0,
+      25.6,
+      43.9
+     ],
+     [
+      68.6,
+      18.6,
+      85.2,
+      43.9
+     ]
+    ],
+    "subject": [
+     13.9,
+     18.6,
+     85.2,
+     43.9
+    ]
+   }
+  },
+  {
+   "id": "S2",
+   "title": "Calvin cycle ka kona",
+   "key": "Yaad karo, yeh wahi 3-PGA hai jo Calvin cycle mein CO₂ pakadne par sabse pehle bana tha.",
+   "covers": [
+    0
+   ],
+   "place": "Calvin cycle ka kona",
+   "aside": false,
+   "visual": {
+    "type": "cutaway",
+    "image_prompt": "16:9 scientific illustration of the Calvin cycle as one clean circular loop, drawn inside the stroma of a chloroplast. Soft, pale ivory-green stroma fills the whole picture, with a few faint, out-of-focus green grana stacks only at the far left and far right edges (x 0 to 6 and x 94 to 100). In the middle is one large round loop, drawn as a thick, smooth, translucent teal-green ribbon. It is centred at x 50 y 46 and passes through the top at y 20, the right at x 65, the bottom at y 72 and the left at x 35. Three clear arrowheads on it all point clockwise: from the top towards the right, down to the bottom, and back up the left side. Three empty round white plates, each about 7 % of the picture wide, sit on the loop: one at the top (x 50 y 20, where RuBP stands), one at the right (x 65 y 46, where 3-PGA, that is PGA, stands) and one at the bottom (x 50 y 72, where PGAL, the triose phosphate, stands). A short thin grey arrow comes into the loop from outside at the upper right: it starts at x 72 y 10, where CO2 stands, and ends on the loop between the top and right plates at x 60 y 25. Two short arrows come in from the right, one golden from x 84 y 58 (where ATP stands) and one deep purple from x 84 y 70 (where NADPH stands). Both end on the loop between the right and bottom plates, at x 62 y 64. Just right of the right plate, at x 77 y 42, is a clear open patch of stroma for a short name added later. The left part of the picture (x 8 to 30, y 20 to 76) is open and clear, and below y 84 the picture is plain stroma. Matte, soft, even natural light, sharp clean lines. No small molecules painted, no loose spheres. No text, no letters, no numbers, no labels, no logos anywhere.",
+    "svg": "",
+    "library": "",
+    "same_as": "",
+    "turn": 0,
+    "steps": [],
+    "parts": []
+   },
+   "dive": {
+    "x": -1,
+    "y": -1
+   },
+   "enter": "",
+   "mood": "",
+   "sentences": [
+    {
+     "roman": "Yaad karo, yeh wahi 3-PGA hai jo Calvin cycle mein CO₂ pakadne par sabse pehle bana tha.",
+     "voice": "याद करो, यह वही थ्री-पीजीए है जो केल्विन साइकिल में सीओ टू पकड़ने पर सबसे पहले बना था।",
+     "pins": [
+      {
+       "label": "wahi PGA",
+       "x": 65.5,
+       "y": 45.0,
+       "card": false,
+       "bubble": false
+      }
+     ],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 52,
+      "y": 25,
+      "scale": 1.1
+     },
+     "moves": [
+      {
+       "what": "spark",
+       "colour": "gold",
+       "label": "",
+       "points": [
+        [
+         50.0,
+         19.0
+        ],
+        [
+         61.0,
+         25.0
+        ],
+        [
+         61.0,
+         64.0
+        ],
+        [
+         39.0,
+         64.0
+        ],
+        [
+         39.0,
+         25.0
+        ],
+        [
+         50.0,
+         19.0
+        ]
+       ],
+       "count": 7,
+       "ms": 7000,
+       "loop": true,
+       "to": "",
+       "by": "",
+       "size": 0
+      }
+     ],
+     "grows": [],
+     "fuses": [],
+     "reacts": [
+      {
+       "inputs": [
+        {
+         "what": "RuBP",
+         "from": [
+          50.0,
+          20
+         ],
+         "came": "",
+         "road": []
+        },
+        {
+         "what": "CO2",
+         "from": [
+          28.0,
+          6
+         ],
+         "came": "",
+         "road": []
+        }
+       ],
+       "at": [
+        50.0,
+        20
+       ],
+       "outputs": [
+        {
+         "what": "3-PGA",
+         "to": [
+          35.0,
+          24.0
+         ]
+        },
+        {
+         "what": "3-PGA",
+         "to": [
+          65.0,
+          24.0
+         ]
+        }
+       ],
+       "label": "",
+       "ms": 3600,
+       "loop": false,
+       "leave": 2.5,
+       "size": 1.8
+      }
+     ],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "prerequisite",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [
+      {
+       "id": "chamak5",
+       "kind": "sparkle",
+       "points": [
+        [
+         65.5,
+         45.0
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "on": "CO₂"
+      }
+     ],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "hush": true
+    },
+    {
+     "roman": "Calvin cycle mein ATP aur NADPH lagakar PGA se triose phosphate banaya gaya tha.",
+     "voice": "केल्विन साइकिल में एटीपी और एनएडीपीएच लगाकर पीजीए से ट्रायोज़ फ़ॉस्फ़ेट बनाया गया था।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 68,
+      "y": 49,
+      "scale": 1.1
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [
+      {
+       "inputs": [
+        {
+         "what": "3-PGA",
+         "from": [
+          65.5,
+          45.0
+         ],
+         "came": "",
+         "road": []
+        },
+        {
+         "what": "ATP",
+         "from": [
+          43.5,
+          31.0
+         ],
+         "came": "",
+         "road": []
+        },
+        {
+         "what": "NADPH",
+         "from": [
+          87.5,
+          31.0
+         ],
+         "came": "",
+         "road": []
+        }
+       ],
+       "at": [
+        65.5,
+        45.0
+       ],
+       "outputs": [
+        {
+         "what": "G3P",
+         "to": [
+          50.5,
+          42.5
+         ]
+        },
+        {
+         "what": "ADP",
+         "to": [
+          80.5,
+          42.5
+         ]
+        },
+        {
+         "what": "NADP+",
+         "to": [
+          50.5,
+          55.5
+         ]
+        }
+       ],
+       "label": "",
+       "ms": 3600,
+       "loop": false,
+       "leave": 2.5,
+       "size": 1.8
+      }
+     ],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "prerequisite",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [],
+     "unsketch": [
+      {
+       "id": "chamak5",
+       "how": "fade",
+       "on": ""
+      }
+     ],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "hush": true
+    }
+   ],
+   "abstract": true,
+   "frame": {
+    "things": [
+     [
+      46.4,
+      12.2,
+      53.4,
+      24.7
+     ],
+     [
+      62.0,
+      38.3,
+      69.1,
+      50.8
+     ],
+     [
+      62.0,
+      38.3,
+      69.1,
+      50.8
+     ],
+     [
+      62.0,
+      38.3,
+      69.1,
+      50.8
+     ],
+     [
+      46.4,
+      64.7,
+      53.4,
+      77.2
+     ],
+     [
+      60.3,
+      9.4,
+      72.2,
+      23.3
+     ]
+    ],
+    "subject": [
+     46.4,
+     9.4,
+     72.2,
+     77.2
+    ]
+   }
+  },
+  {
+   "id": "S3",
+   "title": "Glycolysis figure",
+   "key": "Yahan wahi do kadam ulti disha mein chalte hain, isliye ATP aur NADH milte hain.",
+   "covers": [
+    0
+   ],
+   "place": "Glycolysis figure",
+   "aside": false,
+   "visual": {
+    "type": "cutaway",
+    "image_prompt": "16:9 clean flat flow diagram on a plain white page, like a fine modern textbook figure: crisp vector lines, flat colours, no shading, no perspective. One vertical chain of six empty rounded rectangular boxes, each with a very pale blue fill and a thin dark-blue outline. Each box is 30 % of the picture wide (x 29 to 59) and 6 % tall, and they sit one below the other, joined by short thick dark-blue arrows pointing straight down. Box 1 is centred at x 44 y 14 (PGAL), box 2 at x 44 y 26.5 (BPGA), box 3 at x 44 y 39 (PGA, the triose phosphate that is 3-phosphoglyceric acid, 3C), box 4 at x 44 y 51.5 (2-phosphoglycerate), box 5 at x 44 y 64 (PEP) and box 6 at x 44 y 76.5 (pyruvic acid, 3C). Above box 1, a short dark-blue arrow comes down into it from x 44 y 5, fading out at its top end (the earlier steps above). To the left of box 1 is one smaller empty box of the same style, at x 16 y 14 (x 8 to 24 wide), joined to box 1 by two thin opposite arrows, one pointing right and one pointing left. On the right of the chain are four orange curved side arrows. Each touches the middle of one down-arrow (its bend) and curves out to the right, ending at x 64. Between boxes 1 and 2: the bend at x 45 y 20, coming in from x 64 y 18 and going out with its arrowhead to x 64 y 22.5. Between boxes 2 and 3: the bend at x 45 y 33, coming in from x 64 y 31 and going out to x 64 y 35.5. Between boxes 4 and 5: a one-way orange arrow, bend at x 45 y 58, going out to x 64 y 59. Between boxes 5 and 6: the bend at x 45 y 70, coming in from x 64 y 68 and going out to x 64 y 72.5. Beyond each orange arrow end is clear white space (x 65 to 74) for short names added later. In the upper right is an empty dark slate-grey rounded board (x 76 to 92, y 8 to 38) with four faint empty ruled rows at y 14, 21, 28 and 35, like a small chalkboard for counts. Below it is a small empty rounded box with a thin orange outline (x 77 to 91, y 43 to 52). The lower right (x 68 to 92, y 56 to 82) is plain white and empty, for a thought cloud added later. The left of the chain below the small box (x 8 to 26, y 22 to 82) is plain white and empty, for counting beads added later. Below y 84 the page is plain white. No text, no letters, no numbers, no symbols, no labels, no logos anywhere: every box and the board are empty.",
+    "svg": "",
+    "library": "",
+    "same_as": "",
+    "turn": 0,
+    "steps": [],
+    "parts": []
+   },
+   "dive": {
+    "x": -1,
+    "y": -1
+   },
+   "enter": "",
+   "mood": "",
+   "sentences": [
+    {
+     "roman": "Yahan wahi do kadam ulti disha mein chalte hain, isliye ATP aur NADH milte hain.",
+     "voice": "यहाँ वही दो कदम उल्टी दिशा में चलते हैं, इसलिए एटीपी और एनएडीएच मिलते हैं।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 51,
+      "y": 33,
+      "scale": 1.0
+     },
+     "moves": [
+      {
+       "what": "NADH",
+       "colour": "gold",
+       "label": "",
+       "points": [
+        [
+         45.0,
+         42.5
+        ],
+        [
+         45.0,
+         13.5
+        ]
+       ],
+       "count": 1,
+       "ms": 3748,
+       "loop": false,
+       "to": "",
+       "by": "",
+       "size": 2.0,
+       "how": "raasta"
+      },
+      {
+       "what": "NADH",
+       "colour": "gold",
+       "label": "",
+       "points": [
+        [
+         45.0,
+         13.5
+        ],
+        [
+         45.0,
+         28.0
+        ],
+        [
+         45.0,
+         42.5
+        ]
+       ],
+       "count": 1,
+       "ms": 3748,
+       "loop": false,
+       "to": "",
+       "by": "",
+       "size": 2.0,
+       "how": "raasta"
+      }
+     ],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [
+      {
+       "id": "chamak7",
+       "kind": "sparkle",
+       "points": [
+        [
+         45.0,
+         13.5
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "on": "ulti"
+      },
+      {
+       "id": "teer7",
+       "kind": "arrow",
+       "points": [
+        [
+         45.0,
+         42.5
+        ],
+        [
+         45.0,
+         13.5
+        ]
+       ],
+       "text": "",
+       "style": "thought",
+       "on": "ulti",
+       "hand": true
+      }
+     ],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [
+      {
+       "kind": "chime",
+       "on": "ulti"
+      }
+     ],
+     "voices": []
+    }
+   ],
+   "abstract": true,
+   "frame": {
+    "things": [
+     [
+      30.2,
+      10.3,
+      59.4,
+      16.9
+     ],
+     [
+      30.2,
+      24.7,
+      59.4,
+      31.7
+     ],
+     [
+      30.2,
+      39.2,
+      59.4,
+      46.1
+     ],
+     [
+      30.2,
+      39.2,
+      59.4,
+      46.1
+     ],
+     [
+      30.2,
+      66.4,
+      59.5,
+      73.3
+     ],
+     [
+      30.2,
+      80.8,
+      59.5,
+      87.8
+     ],
+     [
+      30.2,
+      80.8,
+      59.5,
+      87.8
+     ],
+     [
+      75.5,
+      9.4,
+      95.0,
+      46.4
+     ],
+     [
+      75.5,
+      9.4,
+      95.0,
+      46.4
+     ],
+     [
+      75.5,
+      9.4,
+      95.0,
+      46.4
+     ]
+    ],
+    "subject": [
+     30.2,
+     9.4,
+     95.0,
+     87.8
+    ]
+   }
+  },
+  {
+   "id": "S4",
+   "title": "Molecule paas se",
+   "key": "Dekho, BPGA se PGA banna energy dene wala kadam hai, aur yeh energy ATP banne mein pakdi jaati hai.",
+   "covers": [
+    0
+   ],
+   "place": "Molecule paas se",
+   "aside": false,
+   "visual": {
+    "type": "cutaway",
+    "image_prompt": "16:9 photoreal structural-biology scene inside the cytoplasm of a plant cell, seen from the side and a little from above (a three-quarter oblique view), with soft depth: calm, clear, pale blue-green watery cytoplasm, faintly translucent, with a few large blurred shapes far behind. In a back row, three enzymes in their true structural shapes, each in its own colour. They are a little softer than the front but whole and easy to read, and well apart from each other with clear fluid between them. Phosphoglycerate kinase at x 26 y 31, about 13 % of the picture wide: bronze, two rounded lobes joined by a hinge, with a deep open cleft between them that opens down and to the right towards the centre. Enolase at x 50 y 29, about 13 % wide: grey-green, two joined matching subunits. Pyruvate kinase at x 76 y 31, about 15 % wide: deep copper, four joined subunits in a compact square. Nothing stands in front of the enzymes. Everywhere else is open, empty fluid, kept free for small molecules that are added later. The band along the top (x 12 to 88, y 8 to 18, its middle at x 40 y 12) is the cytoplasm fluid where phosphate and water drift. The water leaves through the gap between enolase and pyruvate kinase, at x 63 y 22. The centre (x 36 to 64, y 44 to 64) is where one three-carbon molecule changes step by step: BPGA, then PGA (3-PGA, 3-phosphoglyceric acid), then 2-phosphoglycerate, then PEP (phosphoenolpyruvate). Its middle is at x 50 y 54, its carbon 3 at x 43 y 54, its carbon 2 at x 50 y 54, its carbon 1 with BPGA's phosphate at x 58 y 58, and its acid end at x 60 y 47; a clear spot for the word sugar is at x 38 y 44. ADP stands on the left at x 20 y 48 and ATP at x 20 y 66 (that open space runs x 12 to 30, y 42 to 72). The made molecule stands below the centre at x 46 y 74 and pyruvic acid at x 64 y 74 (that open space runs x 38 to 72, y 68 to 80). The right side (x 70 to 88, y 46 to 66) is open fluid too. Below y 84 the picture is plain soft fluid. Gentle natural light, matte natural biological textures, no glow, no light rays. No loose molecules, ions, beads or spheres painted anywhere. No text, no letters, no numbers, no labels, no arrows, no logos anywhere.",
+    "svg": "",
+    "library": "",
+    "same_as": "S1",
+    "turn": 0,
+    "steps": [],
+    "parts": []
+   },
+   "dive": {
+    "x": -1,
+    "y": -1
+   },
+   "enter": "",
+   "mood": "",
+   "sentences": [
+    {
+     "roman": "Dekho, BPGA se PGA banna energy dene wala kadam hai, aur yeh energy ATP banne mein pakdi jaati hai.",
+     "voice": "देखो, बीपीजीए से पीजीए बनना एनर्जी देने वाला कदम है, और यह एनर्जी एटीपी बनने में पकड़ी जाती है।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 35,
+      "y": 60,
+      "scale": 1.25
+     },
+     "moves": [
+      {
+       "what": "H2O",
+       "colour": "blue",
+       "label": "",
+       "points": [
+        [
+         12.0,
+         8.0
+        ],
+        [
+         34.0,
+         9.0
+        ],
+        [
+         63.0,
+         9.0
+        ],
+        [
+         90.0,
+         8.0
+        ]
+       ],
+       "count": 7,
+       "ms": 7000,
+       "loop": true,
+       "to": "",
+       "by": "",
+       "size": 0
+      }
+     ],
+     "grows": [],
+     "fuses": [],
+     "reacts": [
+      {
+       "inputs": [
+        {
+         "what": "BPGA",
+         "from": [
+          46.0,
+          60.0
+         ],
+         "came": "",
+         "road": []
+        },
+        {
+         "what": "ADP",
+         "from": [
+          24.0,
+          46.0
+         ],
+         "came": "",
+         "road": []
+        }
+       ],
+       "at": [
+        46.0,
+        60.0
+       ],
+       "outputs": [
+        {
+         "what": "3-PGA",
+         "to": [
+          31.0,
+          64.0
+         ]
+        },
+        {
+         "what": "ATP",
+         "to": [
+          61.0,
+          64.0
+         ]
+        }
+       ],
+       "label": "",
+       "ms": 3600,
+       "loop": false,
+       "leave": 2.5,
+       "size": 1.8
+      }
+     ],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [
+      {
+       "id": "chamak8",
+       "kind": "sparkle",
+       "points": [
+        [
+         20.0,
+         74.0
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "on": "ATP"
+      }
+     ],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "hush": true
+    },
+    {
+     "roman": "Jab kisi molecule ka phosphate seedhe ADP par jaakar ATP banaye, toh ise substrate-level phosphorylation kehte hain.",
+     "voice": "जब किसी मॉलिक्यूल का फ़ॉस्फ़ेट सीधे एडीपी पर जाकर एटीपी बनाए, तो इसे सब्सट्रेट-लेवल फ़ॉस्फ़ोरिलेशन कहते हैं।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 50,
+      "y": 50,
+      "scale": 1.0
+     },
+     "moves": [
+      {
+       "what": "ADP",
+       "colour": "gold",
+       "label": "",
+       "points": [
+        [
+         53.0,
+         62.0
+        ],
+        [
+         20.0,
+         58.0
+        ]
+       ],
+       "count": 1,
+       "ms": 5327,
+       "loop": false,
+       "to": "ADP",
+       "by": "",
+       "size": 2.0
+      }
+     ],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [
+      {
+       "text": "SUBSTRATE-LEVEL PHOSPHORYLATION",
+       "do": "show",
+       "on": "substrate-level",
+       "x": 50.0,
+       "y": 75.0,
+       "parts": [],
+       "to": [],
+       "colour": ""
+      }
+     ],
+     "sketch": [],
+     "unsketch": [
+      {
+       "id": "chamak8",
+       "how": "fade",
+       "on": ""
+      }
+     ],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "hush": true
+    },
+    {
+     "roman": "Substrate yaani woh molecule jis par enzyme kaam karta hai; yahan BPGA hai, aur is kaam ka enzyme phosphoglycerate kinase hai.",
+     "voice": "सब्सट्रेट यानी वो मॉलिक्यूल जिस पर एंज़ाइम काम करता है; यहाँ बीपीजीए है, और इस काम का एंज़ाइम फ़ॉस्फ़ोग्लिसरेट काइनेज़ है।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 50,
+      "y": 50,
+      "scale": 1.06
+     },
+     "moves": [
+      {
+       "what": "BPGA",
+       "colour": "gold",
+       "label": "",
+       "points": [
+        [
+         46.0,
+         60.0
+        ],
+        [
+         17.0,
+         30.0
+        ]
+       ],
+       "count": 1,
+       "ms": 6310,
+       "loop": false,
+       "to": "Phosphoglycerate kinase",
+       "by": "",
+       "size": 2.0
+      }
+     ],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [
+      {
+       "text": "SUBSTRATE-LEVEL PHOSPHORYLATION",
+       "do": "gone",
+       "on": "",
+       "x": 50,
+       "y": 14,
+       "parts": [],
+       "to": [],
+       "colour": ""
+      }
+     ],
+     "sketch": [
+      {
+       "id": "likh10-substrate",
+       "kind": "text",
+       "points": [
+        [
+         46.0,
+         70.0
+        ]
+       ],
+       "text": "SUBSTRATE",
+       "style": "gold",
+       "on": "Substrate"
+      }
+     ],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "hush": true
+    },
+    {
+     "roman": "Phir PGA ka phosphate teesre carbon se khisak kar doosre carbon par aa jaata hai, aur 2-phosphoglycerate banta hai.",
+     "voice": "फिर पीजीए का फ़ॉस्फ़ेट तीसरे कार्बन से खिसक कर दूसरे कार्बन पर आ जाता है, और टू-फ़ॉस्फ़ोग्लिसरेट बनता है।",
+     "pins": [
+      {
+       "label": "2-phosphoglycerate",
+       "x": 46.0,
+       "y": 53.0,
+       "card": false,
+       "bubble": false
+      }
+     ],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 45,
+      "y": 60,
+      "scale": 1.6
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [
+      {
+       "inputs": [
+        {
+         "what": "3-PGA",
+         "from": [
+          46.0,
+          60.0
+         ],
+         "came": "neeche: bana molecule se",
+         "road": []
+        }
+       ],
+       "at": [
+        41.0,
+        60.0
+       ],
+       "outputs": [
+        {
+         "what": "2-phosphoglycerate",
+         "to": [
+          46.0,
+          60.0
+         ]
+        }
+       ],
+       "label": "",
+       "ms": 3200,
+       "loop": false,
+       "leave": 0,
+       "size": 0
+      }
+     ],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [],
+     "unsketch": [
+      {
+       "id": "likh10-substrate",
+       "how": "fade",
+       "on": ""
+      }
+     ],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "hush": true
+    },
+    {
+     "roman": "Agle kadam par 2-phosphoglycerate se paani ka ek molecule, yaani H₂O, bahar nikalta hai; dekho, paani laga nahi, nikla.",
+     "voice": "अगले कदम पर टू-फ़ॉस्फ़ोग्लिसरेट से पानी का एक मॉलिक्यूल, यानी एच टू ओ, बाहर निकलता है; देखो, पानी लगा नहीं, निकला।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 49,
+      "y": 58,
+      "scale": 1.25
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [
+      {
+       "inputs": [
+        {
+         "what": "2-phosphoglycerate",
+         "from": [
+          46.0,
+          60.0
+         ],
+         "came": "",
+         "road": []
+        }
+       ],
+       "at": [
+        46.0,
+        60.0
+       ],
+       "outputs": [
+        {
+         "what": "PEP",
+         "to": [
+          31.0,
+          64.0
+         ]
+        },
+        {
+         "what": "H2O",
+         "to": [
+          61.0,
+          64.0
+         ]
+        }
+       ],
+       "label": "",
+       "ms": 3600,
+       "loop": false,
+       "leave": 2.5,
+       "size": 1.8
+      }
+     ],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [
+      {
+       "kind": "whoosh",
+       "on": "bahar"
+      }
+     ],
+     "voices": [],
+     "hush": true
+    },
+    {
+     "roman": "Paani nikalne se phosphoenolpyruvate banta hai, chhote mein PEP; is kadam ka enzyme enolase hai.",
+     "voice": "पानी निकलने से फ़ॉस्फ़ोइनोलपाइरुवेट बनता है, छोटे में पीईपी; इस कदम का एंज़ाइम इनोलेज़ है।",
+     "pins": [
+      {
+       "label": "phosphoenolpyruvate",
+       "x": 66.8,
+       "y": 60.0,
+       "card": false,
+       "bubble": false
+      },
+      {
+       "label": "PEP",
+       "x": 50,
+       "y": 12,
+       "card": true,
+       "bubble": false
+      }
+     ],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 50,
+      "y": 50,
+      "scale": 1.0
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [
+      {
+       "inputs": [
+        {
+         "what": "2-phosphoglycerate",
+         "from": [
+          46.0,
+          60.0
+         ],
+         "came": "",
+         "road": []
+        }
+       ],
+       "at": [
+        46.0,
+        60.0
+       ],
+       "outputs": [
+        {
+         "what": "PEP",
+         "to": [
+          31.0,
+          64.0
+         ]
+        },
+        {
+         "what": "H2O",
+         "to": [
+          61.0,
+          64.0
+         ]
+        }
+       ],
+       "label": "",
+       "ms": 3600,
+       "loop": false,
+       "leave": 2.5,
+       "size": 1.8
+      }
+     ],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [
+      {
+       "id": "chamak13",
+       "kind": "sparkle",
+       "points": [
+        [
+         46.0,
+         76.0
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "on": "phosphoenolpyruvate"
+      }
+     ],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [
+      {
+       "kind": "whoosh",
+       "on": "phosphoenolpyruvate"
+      }
+     ],
+     "voices": [],
+     "hush": true
+    },
+    {
+     "roman": "Paani nikalne se molecule ki banawat aisi badalti hai ki uska phosphate bhi ADP par jaane ko taiyaar ho jaata hai.",
+     "voice": "पानी निकलने से मॉलिक्यूल की बनावट ऐसी बदलती है कि उसका फ़ॉस्फ़ेट भी एडीपी पर जाने को तैयार हो जाता है।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 39,
+      "y": 61,
+      "scale": 1.25
+     },
+     "moves": [
+      {
+       "what": "PEP",
+       "colour": "gold",
+       "label": "",
+       "points": [
+        [
+         44.0,
+         67.0
+        ],
+        [
+         46.0,
+         60.0
+        ]
+       ],
+       "count": 1,
+       "ms": 4890,
+       "loop": false,
+       "to": "",
+       "by": "",
+       "size": 2.2,
+       "stay": true,
+       "how": "chhod"
+      }
+     ],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [
+      {
+       "id": "chamak14",
+       "kind": "ring",
+       "points": [
+        [
+         46.0,
+         60.0
+        ],
+        [
+         50.0,
+         60.0
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "on": "taiyaar"
+      }
+     ],
+     "unsketch": [
+      {
+       "id": "chamak13",
+       "how": "fade",
+       "on": ""
+      }
+     ],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [
+      {
+       "kind": "whoosh",
+       "on": "taiyaar"
+      }
+     ],
+     "voices": [],
+     "hush": true
+    },
+    {
+     "roman": "Aur PEP se pyruvic acid banne par ek aur ATP banta hai; yeh kaam pyruvate kinase karta hai.",
+     "voice": "और पीईपी से पाइरुविक एसिड बनने पर एक और एटीपी बनता है; यह काम पाइरुवेट काइनेज़ करता है।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 46,
+      "y": 55,
+      "scale": 1.0
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [
+      {
+       "inputs": [
+        {
+         "what": "PEP",
+         "from": [
+          46.0,
+          60.0
+         ],
+         "came": "",
+         "road": []
+        },
+        {
+         "what": "ADP",
+         "from": [
+          24.0,
+          46.0
+         ],
+         "came": "",
+         "road": []
+        }
+       ],
+       "at": [
+        46.0,
+        60.0
+       ],
+       "outputs": [
+        {
+         "what": "pyruvate",
+         "to": [
+          31.0,
+          64.0
+         ]
+        },
+        {
+         "what": "ATP",
+         "to": [
+          61.0,
+          64.0
+         ]
+        }
+       ],
+       "label": "",
+       "ms": 3600,
+       "loop": false,
+       "leave": 2.5,
+       "size": 1.8
+      }
+     ],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [],
+     "unsketch": [
+      {
+       "id": "chamak14",
+       "how": "fade",
+       "on": ""
+      }
+     ],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "hush": true
+    }
+   ],
+   "frame": {
+    "things": [
+     [
+      13.9,
+      25.0,
+      25.6,
+      43.9
+     ],
+     [
+      68.6,
+      18.6,
+      85.2,
+      43.9
+     ]
+    ],
+    "subject": [
+     13.9,
+     18.6,
+     85.2,
+     43.9
+    ]
+   }
+  },
+  {
+   "id": "S5",
+   "title": "Glycolysis figure",
+   "key": "Toh har PGAL ki line par do ATP bane: ek BPGA se PGA banne par, aur ek PEP se pyruvic acid banne par.",
+   "covers": [
+    0
+   ],
+   "place": "Glycolysis figure",
+   "aside": false,
+   "visual": {
+    "type": "cutaway",
+    "image_prompt": "16:9 clean flat flow diagram on a plain white page, like a fine modern textbook figure: crisp vector lines, flat colours, no shading, no perspective. One vertical chain of six empty rounded rectangular boxes, each with a very pale blue fill and a thin dark-blue outline. Each box is 30 % of the picture wide (x 29 to 59) and 6 % tall, and they sit one below the other, joined by short thick dark-blue arrows pointing straight down. Box 1 is centred at x 44 y 14 (PGAL), box 2 at x 44 y 26.5 (BPGA), box 3 at x 44 y 39 (PGA, the triose phosphate that is 3-phosphoglyceric acid, 3C), box 4 at x 44 y 51.5 (2-phosphoglycerate), box 5 at x 44 y 64 (PEP) and box 6 at x 44 y 76.5 (pyruvic acid, 3C). Above box 1, a short dark-blue arrow comes down into it from x 44 y 5, fading out at its top end (the earlier steps above). To the left of box 1 is one smaller empty box of the same style, at x 16 y 14 (x 8 to 24 wide), joined to box 1 by two thin opposite arrows, one pointing right and one pointing left. On the right of the chain are four orange curved side arrows. Each touches the middle of one down-arrow (its bend) and curves out to the right, ending at x 64. Between boxes 1 and 2: the bend at x 45 y 20, coming in from x 64 y 18 and going out with its arrowhead to x 64 y 22.5. Between boxes 2 and 3: the bend at x 45 y 33, coming in from x 64 y 31 and going out to x 64 y 35.5. Between boxes 4 and 5: a one-way orange arrow, bend at x 45 y 58, going out to x 64 y 59. Between boxes 5 and 6: the bend at x 45 y 70, coming in from x 64 y 68 and going out to x 64 y 72.5. Beyond each orange arrow end is clear white space (x 65 to 74) for short names added later. In the upper right is an empty dark slate-grey rounded board (x 76 to 92, y 8 to 38) with four faint empty ruled rows at y 14, 21, 28 and 35, like a small chalkboard for counts. Below it is a small empty rounded box with a thin orange outline (x 77 to 91, y 43 to 52). The lower right (x 68 to 92, y 56 to 82) is plain white and empty, for a thought cloud added later. The left of the chain below the small box (x 8 to 26, y 22 to 82) is plain white and empty, for counting beads added later. Below y 84 the page is plain white. No text, no letters, no numbers, no symbols, no labels, no logos anywhere: every box and the board are empty.",
+    "svg": "",
+    "library": "",
+    "same_as": "S3",
+    "turn": 0,
+    "steps": [],
+    "parts": []
+   },
+   "dive": {
+    "x": -1,
+    "y": -1
+   },
+   "enter": "",
+   "mood": "",
+   "sentences": [
+    {
+     "roman": "Toh har PGAL ki line par do ATP bane: ek BPGA se PGA banne par, aur ek PEP se pyruvic acid banne par.",
+     "voice": "तो हर पीजीएएल की लाइन पर दो एटीपी बने: एक बीपीजीए से पीजीए बनने पर, और एक पीईपी से पाइरुविक एसिड बनने पर।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 56,
+      "y": 54,
+      "scale": 1.1
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [
+      {
+       "id": "ring16",
+       "kind": "ring",
+       "points": [
+        [
+         66.0,
+         37.5
+        ],
+        [
+         72.5,
+         37.5
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "on": "ATP",
+       "hand": true
+      }
+     ],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [
+      {
+       "kind": "chime",
+       "on": "do"
+      }
+     ],
+     "voices": []
+    }
+   ],
+   "abstract": true,
+   "frame": {
+    "things": [
+     [
+      30.2,
+      10.3,
+      59.4,
+      16.9
+     ],
+     [
+      30.2,
+      24.7,
+      59.4,
+      31.7
+     ],
+     [
+      30.2,
+      39.2,
+      59.4,
+      46.1
+     ],
+     [
+      30.2,
+      39.2,
+      59.4,
+      46.1
+     ],
+     [
+      30.2,
+      66.4,
+      59.5,
+      73.3
+     ],
+     [
+      30.2,
+      80.8,
+      59.5,
+      87.8
+     ],
+     [
+      30.2,
+      80.8,
+      59.5,
+      87.8
+     ],
+     [
+      75.5,
+      9.4,
+      95.0,
+      46.4
+     ],
+     [
+      75.5,
+      9.4,
+      95.0,
+      46.4
+     ],
+     [
+      75.5,
+      9.4,
+      95.0,
+      46.4
+     ]
+    ],
+    "subject": [
+     30.2,
+     9.4,
+     95.0,
+     87.8
+    ]
+   }
+  },
+  {
+   "id": "S6",
+   "title": "Kaarkhaana",
+   "key": "Kaarkhaane ki dono patti par yahi do mazdoor ATP bana kar dete hain.",
+   "covers": [
+    0
+   ],
+   "place": "Kaarkhaana",
+   "aside": true,
+   "analogy": true,
+   "visual": {
+    "type": "cutaway",
+    "image_prompt": "16:9 photoreal 3D cutaway render, like a museum diorama model of a small factory hall, with its roof and front wall removed so the whole floor is seen from the side and a little from above. Plain soft light-grey studio background, even soft light, everything sharp. The diorama stands whole in the picture with space around it (from x 8 to x 92, y 12 to y 82); below y 85 the picture is plain grey. On the left is the hall's back-left wall with two open doorways one above the other, at x 10 y 34 and x 10 y 56 (the two doors). From the doorways, one long black rubber conveyor belt on rollers runs to the right at y 48, from x 13 to x 42 (the moving belt). On it are a green block of six square cells at x 20 y 50 (the goods) and, further along, a green six-cell block with a small orange hook at each end at x 34 y 49 (the hooks). Behind this first belt, five worker figurines stand in a row facing it, at x 17, 23, 29, 35 and 41 (y 34 to 46), each in plain blue overalls and a plain yellow cap. At x 44 the belt splits into two parallel black belts that run on to the right: the far belt at y 30 and the near belt at y 62, both from x 48 to x 84 (the two belts). Five more worker figurines stand behind each of the two belts, at x 52, 59, 66, 73 and 80: on the far belt at y 16 to 28, on the near belt at y 48 to 60, all in the same blue overalls and yellow caps. The second and fifth worker of each row (x 59 and x 80) are clearly in view. Each of these belts carries small green blocks of three square cells, each with an orange hook. On the floor between the two belts, near the first worker after the split, is a short row of small empty grey hand trolleys at x 50 y 42 (the empty trolleys). Beside them is one trolley loaded with a glowing pale-blue load at x 57 y 42 (the full trolley and its load). In the middle between the two belts is a wide, low woven basket heaped with round gold coins, at x 70 y 42 (the coin basket). The near belt's worker at x 59 holds up one large round gold coin in his raised right hand; the coin is whole and clear at x 61 y 46 (the single coin). At the right end, the two belts end at a small round platform at x 87 y 46, from which three short painted floor lanes lead off to the right at y 37, 46 and 55 (the three ways ahead). At the front left, on the floor, stands a small blank black chalkboard on a stand (x 15 to 31, y 66 to 80). The figurines are generic, with no real person's face. No text, no letters, no numbers on the caps or anywhere, no labels, no logos.",
+    "svg": "",
+    "library": "",
+    "same_as": "",
+    "turn": 0,
+    "steps": [],
+    "parts": [
+     {
+      "id": "mazdoor",
+      "name": "Mazdoor",
+      "looks": "the worker figurine in blue overalls and a yellow cap behind the near belt, his right arm raised holding the gold coin",
+      "seen": "front",
+      "state": 0
+     },
+     {
+      "id": "atp_sikka",
+      "name": "ATP ka sikka",
+      "looks": "one large round gold coin held up in the worker's raised right hand",
+      "seen": "front",
+      "state": 0
+     }
+    ]
+   },
+   "dive": {
+    "x": -1,
+    "y": -1
+   },
+   "enter": "",
+   "mood": "",
+   "sentences": [
+    {
+     "roman": "Kaarkhaane ki dono patti par yahi do mazdoor ATP bana kar dete hain.",
+     "voice": "कारख़ाने की दोनों पट्टी पर यही दो मज़दूर एटीपी बना कर देते हैं।",
+     "pins": [
+      {
+       "label": "chalti patti = glycolysis ka raasta",
+       "x": 25.0,
+       "y": 46.0,
+       "card": false,
+       "bubble": false
+      }
+     ],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 48,
+      "y": 56,
+      "scale": 1.1
+     },
+     "moves": [
+      {
+       "what": "glucose",
+       "colour": "gold",
+       "label": "",
+       "points": [
+        [
+         10.0,
+         50.0
+        ],
+        [
+         41.0,
+         50.0
+        ],
+        [
+         44.0,
+         58.0
+        ],
+        [
+         47.0,
+         68.0
+        ],
+        [
+         72.0,
+         68.0
+        ],
+        [
+         83.0,
+         68.0
+        ]
+       ],
+       "count": 7,
+       "ms": 7000,
+       "loop": true,
+       "to": "",
+       "by": "",
+       "size": 0
+      }
+     ],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [
+      {
+       "part": "mazdoor",
+       "do": "push",
+       "toward": [
+        69.5,
+        50.0
+       ],
+       "turns": 0,
+       "rider": "",
+       "with_part": "atp_sikka",
+       "follow": true
+      }
+     ],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "use",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "hush": true
+    }
+   ],
+   "frame": {
+    "things": [
+     [
+      56.6,
+      60.0,
+      60.6,
+      66.4
+     ],
+     [
+      42.5,
+      45.6,
+      60.0,
+      65.8
+     ],
+     [
+      59.8,
+      54.2,
+      62.5,
+      58.9
+     ],
+     [
+      55.6,
+      56.5,
+      61.2,
+      74.0
+     ],
+     [
+      59.4,
+      53.6,
+      62.8,
+      59.2
+     ],
+     [
+      8.5,
+      46.5,
+      41.5,
+      55.0
+     ]
+    ],
+    "subject": [
+     7.2,
+     38.1,
+     83.6,
+     77.2
+    ]
+   }
+  },
+  {
+   "id": "S7",
+   "title": "Glycolysis figure",
+   "key": "Figure mein bhi do jagah bagal ke teer par ADP andar jaata hai aur ATP bahar aata hai.",
+   "covers": [
+    0
+   ],
+   "place": "Glycolysis figure",
+   "aside": false,
+   "visual": {
+    "type": "cutaway",
+    "image_prompt": "16:9 clean flat flow diagram on a plain white page, like a fine modern textbook figure: crisp vector lines, flat colours, no shading, no perspective. One vertical chain of six empty rounded rectangular boxes, each with a very pale blue fill and a thin dark-blue outline. Each box is 30 % of the picture wide (x 29 to 59) and 6 % tall, and they sit one below the other, joined by short thick dark-blue arrows pointing straight down. Box 1 is centred at x 44 y 14 (PGAL), box 2 at x 44 y 26.5 (BPGA), box 3 at x 44 y 39 (PGA, the triose phosphate that is 3-phosphoglyceric acid, 3C), box 4 at x 44 y 51.5 (2-phosphoglycerate), box 5 at x 44 y 64 (PEP) and box 6 at x 44 y 76.5 (pyruvic acid, 3C). Above box 1, a short dark-blue arrow comes down into it from x 44 y 5, fading out at its top end (the earlier steps above). To the left of box 1 is one smaller empty box of the same style, at x 16 y 14 (x 8 to 24 wide), joined to box 1 by two thin opposite arrows, one pointing right and one pointing left. On the right of the chain are four orange curved side arrows. Each touches the middle of one down-arrow (its bend) and curves out to the right, ending at x 64. Between boxes 1 and 2: the bend at x 45 y 20, coming in from x 64 y 18 and going out with its arrowhead to x 64 y 22.5. Between boxes 2 and 3: the bend at x 45 y 33, coming in from x 64 y 31 and going out to x 64 y 35.5. Between boxes 4 and 5: a one-way orange arrow, bend at x 45 y 58, going out to x 64 y 59. Between boxes 5 and 6: the bend at x 45 y 70, coming in from x 64 y 68 and going out to x 64 y 72.5. Beyond each orange arrow end is clear white space (x 65 to 74) for short names added later. In the upper right is an empty dark slate-grey rounded board (x 76 to 92, y 8 to 38) with four faint empty ruled rows at y 14, 21, 28 and 35, like a small chalkboard for counts. Below it is a small empty rounded box with a thin orange outline (x 77 to 91, y 43 to 52). The lower right (x 68 to 92, y 56 to 82) is plain white and empty, for a thought cloud added later. The left of the chain below the small box (x 8 to 26, y 22 to 82) is plain white and empty, for counting beads added later. Below y 84 the page is plain white. No text, no letters, no numbers, no symbols, no labels, no logos anywhere: every box and the board are empty.",
+    "svg": "",
+    "library": "",
+    "same_as": "S3",
+    "turn": 0,
+    "steps": [],
+    "parts": []
+   },
+   "dive": {
+    "x": -1,
+    "y": -1
+   },
+   "enter": "",
+   "mood": "",
+   "sentences": [
+    {
+     "roman": "Figure mein bhi do jagah bagal ke teer par ADP andar jaata hai aur ATP bahar aata hai.",
+     "voice": "फ़िगर में भी दो जगह बगल के तीर पर एडीपी अंदर जाता है और एटीपी बाहर आता है।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 60,
+      "y": 55,
+      "scale": 1.1
+     },
+     "moves": [
+      {
+       "what": "ADP",
+       "colour": "gold",
+       "label": "",
+       "points": [
+        [
+         66.0,
+         32.5
+        ],
+        [
+         66.0,
+         74.5
+        ],
+        [
+         46.0,
+         35.0
+        ],
+        [
+         46.0,
+         77.0
+        ],
+        [
+         66.0,
+         37.5
+        ],
+        [
+         66.0,
+         79.5
+        ]
+       ],
+       "count": 1,
+       "ms": 5573,
+       "loop": false,
+       "to": "ATP bahar (do jagah)",
+       "by": "",
+       "size": 2.0
+      }
+     ],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [
+      {
+       "id": "raah18",
+       "kind": "line",
+       "points": [
+        [
+         66.0,
+         32.5
+        ],
+        [
+         66.0,
+         74.5
+        ],
+        [
+         46.0,
+         35.0
+        ],
+        [
+         46.0,
+         77.0
+        ],
+        [
+         66.0,
+         37.5
+        ],
+        [
+         66.0,
+         79.5
+        ]
+       ],
+       "text": "",
+       "style": "road",
+       "on": "ADP"
+      },
+      {
+       "id": "chamak18",
+       "kind": "sparkle",
+       "points": [
+        [
+         45.0,
+         49.0
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "on": "ADP"
+      }
+     ],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [
+      {
+       "kind": "chime",
+       "on": "ADP"
+      }
+     ],
+     "voices": []
+    },
+    {
+     "roman": "Is figure mein PGA ke saath bhi Triose phosphate naam juda hai, kyunki isme teen carbon aur ek phosphate hai.",
+     "voice": "इस फ़िगर में पीजीए के साथ भी ट्रायोज़ फ़ॉस्फ़ेट नाम जुड़ा है, क्योंकि इसमें तीन कार्बन और एक फ़ॉस्फ़ेट है।",
+     "pins": [
+      {
+       "label": "2 × Triose phosphate (3-phosphoglyceric acid) (3C)",
+       "x": 45.0,
+       "y": 42.5,
+       "card": false,
+       "bubble": false
+      }
+     ],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 37,
+      "y": 45,
+      "scale": 1.25
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [
+      {
+       "id": "chamak19",
+       "kind": "sparkle",
+       "points": [
+        [
+         45.0,
+         49.0
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "on": "Triose"
+      },
+      {
+       "id": "area19",
+       "kind": "area",
+       "points": [
+        [
+         59.4,
+         39.4
+        ],
+        [
+         59.2,
+         45.8
+        ],
+        [
+         30.6,
+         46.1
+        ],
+        [
+         30.2,
+         45.6
+        ],
+        [
+         30.2,
+         39.7
+        ],
+        [
+         30.5,
+         39.2
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "on": "Triose"
+      }
+     ],
+     "unsketch": [
+      {
+       "id": "chamak18",
+       "how": "fade",
+       "on": ""
+      },
+      {
+       "id": "raah18",
+       "how": "fade",
+       "on": ""
+      }
+     ],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": []
+    }
+   ],
+   "abstract": true,
+   "frame": {
+    "things": [
+     [
+      30.2,
+      10.3,
+      59.4,
+      16.9
+     ],
+     [
+      30.2,
+      24.7,
+      59.4,
+      31.7
+     ],
+     [
+      30.2,
+      39.2,
+      59.4,
+      46.1
+     ],
+     [
+      30.2,
+      39.2,
+      59.4,
+      46.1
+     ],
+     [
+      30.2,
+      66.4,
+      59.5,
+      73.3
+     ],
+     [
+      30.2,
+      80.8,
+      59.5,
+      87.8
+     ],
+     [
+      30.2,
+      80.8,
+      59.5,
+      87.8
+     ],
+     [
+      75.5,
+      9.4,
+      95.0,
+      46.4
+     ],
+     [
+      75.5,
+      9.4,
+      95.0,
+      46.4
+     ],
+     [
+      75.5,
+      9.4,
+      95.0,
+      46.4
+     ]
+    ],
+    "subject": [
+     30.2,
+     9.4,
+     95.0,
+     87.8
+    ]
+   }
+  },
+  {
+   "id": "S8",
+   "title": "Molecule paas se",
+   "key": "Par dhyan rakho, yeh sugar nahi, acid hai: 3-phosphoglyceric acid.",
+   "covers": [
+    0
+   ],
+   "place": "Molecule paas se",
+   "aside": false,
+   "visual": {
+    "type": "cutaway",
+    "image_prompt": "16:9 photoreal structural-biology scene inside the cytoplasm of a plant cell, seen from the side and a little from above (a three-quarter oblique view), with soft depth: calm, clear, pale blue-green watery cytoplasm, faintly translucent, with a few large blurred shapes far behind. In a back row, three enzymes in their true structural shapes, each in its own colour. They are a little softer than the front but whole and easy to read, and well apart from each other with clear fluid between them. Phosphoglycerate kinase at x 26 y 31, about 13 % of the picture wide: bronze, two rounded lobes joined by a hinge, with a deep open cleft between them that opens down and to the right towards the centre. Enolase at x 50 y 29, about 13 % wide: grey-green, two joined matching subunits. Pyruvate kinase at x 76 y 31, about 15 % wide: deep copper, four joined subunits in a compact square. Nothing stands in front of the enzymes. Everywhere else is open, empty fluid, kept free for small molecules that are added later. The band along the top (x 12 to 88, y 8 to 18, its middle at x 40 y 12) is the cytoplasm fluid where phosphate and water drift. The water leaves through the gap between enolase and pyruvate kinase, at x 63 y 22. The centre (x 36 to 64, y 44 to 64) is where one three-carbon molecule changes step by step: BPGA, then PGA (3-PGA, 3-phosphoglyceric acid), then 2-phosphoglycerate, then PEP (phosphoenolpyruvate). Its middle is at x 50 y 54, its carbon 3 at x 43 y 54, its carbon 2 at x 50 y 54, its carbon 1 with BPGA's phosphate at x 58 y 58, and its acid end at x 60 y 47; a clear spot for the word sugar is at x 38 y 44. ADP stands on the left at x 20 y 48 and ATP at x 20 y 66 (that open space runs x 12 to 30, y 42 to 72). The made molecule stands below the centre at x 46 y 74 and pyruvic acid at x 64 y 74 (that open space runs x 38 to 72, y 68 to 80). The right side (x 70 to 88, y 46 to 66) is open fluid too. Below y 84 the picture is plain soft fluid. Gentle natural light, matte natural biological textures, no glow, no light rays. No loose molecules, ions, beads or spheres painted anywhere. No text, no letters, no numbers, no labels, no arrows, no logos anywhere.",
+    "svg": "",
+    "library": "",
+    "same_as": "S1",
+    "turn": 0,
+    "steps": [],
+    "parts": []
+   },
+   "dive": {
+    "x": -1,
+    "y": -1
+   },
+   "enter": "",
+   "mood": "",
+   "sentences": [
+    {
+     "roman": "Par dhyan rakho, yeh sugar nahi, acid hai: 3-phosphoglyceric acid.",
+     "voice": "पर ध्यान रखो, यह शुगर नहीं, एसिड है: थ्री-फ़ॉस्फ़ोग्लिसरिक एसिड।",
+     "pins": [
+      {
+       "label": "sugar",
+       "x": 36.0,
+       "y": 52.0,
+       "card": false,
+       "bubble": false
+      },
+      {
+       "label": "acid",
+       "x": 52.0,
+       "y": 56.0,
+       "card": false,
+       "bubble": false
+      }
+     ],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 45,
+      "y": 62,
+      "scale": 1.6
+     },
+     "moves": [
+      {
+       "what": "H2O",
+       "colour": "blue",
+       "label": "",
+       "points": [
+        [
+         12.0,
+         8.0
+        ],
+        [
+         34.0,
+         9.0
+        ],
+        [
+         63.0,
+         9.0
+        ],
+        [
+         90.0,
+         8.0
+        ]
+       ],
+       "count": 7,
+       "ms": 7000,
+       "loop": true,
+       "to": "",
+       "by": "",
+       "size": 0
+      },
+      {
+       "what": "3-PGA",
+       "colour": "gold",
+       "label": "",
+       "points": [
+        [
+         44.0,
+         67.0
+        ],
+        [
+         46.0,
+         60.0
+        ]
+       ],
+       "count": 1,
+       "ms": 2796,
+       "loop": false,
+       "to": "",
+       "by": "",
+       "size": 2.2,
+       "stay": true
+      }
+     ],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [
+      {
+       "id": "chamak20",
+       "kind": "ring",
+       "points": [
+        [
+         46.0,
+         60.0
+        ],
+        [
+         50.0,
+         60.0
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "on": "acid"
+      },
+      {
+       "id": "cross20",
+       "kind": "icon",
+       "points": [
+        [
+         46.0,
+         62.0
+        ]
+       ],
+       "style": "red",
+       "on": "acid",
+       "icon": "x",
+       "size": 6,
+       "text": ""
+      }
+     ],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "hush": true
+    }
+   ],
+   "frame": {
+    "things": [
+     [
+      13.9,
+      25.0,
+      25.6,
+      43.9
+     ],
+     [
+      68.6,
+      18.6,
+      85.2,
+      43.9
+     ]
+    ],
+    "subject": [
+     13.9,
+     18.6,
+     85.2,
+     43.9
+    ]
+   }
+  },
+  {
+   "id": "S9",
+   "title": "Glycolysis figure",
+   "key": "Line ke ant mein 2 × Pyruvic acid hai, har ek 3C.",
+   "covers": [
+    0,
+    1
+   ],
+   "place": "Glycolysis figure",
+   "aside": false,
+   "visual": {
+    "type": "cutaway",
+    "image_prompt": "16:9 clean flat flow diagram on a plain white page, like a fine modern textbook figure: crisp vector lines, flat colours, no shading, no perspective. One vertical chain of six empty rounded rectangular boxes, each with a very pale blue fill and a thin dark-blue outline. Each box is 30 % of the picture wide (x 29 to 59) and 6 % tall, and they sit one below the other, joined by short thick dark-blue arrows pointing straight down. Box 1 is centred at x 44 y 14 (PGAL), box 2 at x 44 y 26.5 (BPGA), box 3 at x 44 y 39 (PGA, the triose phosphate that is 3-phosphoglyceric acid, 3C), box 4 at x 44 y 51.5 (2-phosphoglycerate), box 5 at x 44 y 64 (PEP) and box 6 at x 44 y 76.5 (pyruvic acid, 3C). Above box 1, a short dark-blue arrow comes down into it from x 44 y 5, fading out at its top end (the earlier steps above). To the left of box 1 is one smaller empty box of the same style, at x 16 y 14 (x 8 to 24 wide), joined to box 1 by two thin opposite arrows, one pointing right and one pointing left. On the right of the chain are four orange curved side arrows. Each touches the middle of one down-arrow (its bend) and curves out to the right, ending at x 64. Between boxes 1 and 2: the bend at x 45 y 20, coming in from x 64 y 18 and going out with its arrowhead to x 64 y 22.5. Between boxes 2 and 3: the bend at x 45 y 33, coming in from x 64 y 31 and going out to x 64 y 35.5. Between boxes 4 and 5: a one-way orange arrow, bend at x 45 y 58, going out to x 64 y 59. Between boxes 5 and 6: the bend at x 45 y 70, coming in from x 64 y 68 and going out to x 64 y 72.5. Beyond each orange arrow end is clear white space (x 65 to 74) for short names added later. In the upper right is an empty dark slate-grey rounded board (x 76 to 92, y 8 to 38) with four faint empty ruled rows at y 14, 21, 28 and 35, like a small chalkboard for counts. Below it is a small empty rounded box with a thin orange outline (x 77 to 91, y 43 to 52). The lower right (x 68 to 92, y 56 to 82) is plain white and empty, for a thought cloud added later. The left of the chain below the small box (x 8 to 26, y 22 to 82) is plain white and empty, for counting beads added later. Below y 84 the page is plain white. No text, no letters, no numbers, no symbols, no labels, no logos anywhere: every box and the board are empty.",
+    "svg": "",
+    "library": "",
+    "same_as": "S3",
+    "turn": 0,
+    "steps": [],
+    "parts": []
+   },
+   "dive": {
+    "x": -1,
+    "y": -1
+   },
+   "enter": "",
+   "mood": "",
+   "sentences": [
+    {
+     "roman": "Line ke ant mein 2 × Pyruvic acid hai, har ek 3C.",
+     "voice": "लाइन के अंत में दो गुणा पाइरुविक एसिड है, हर एक थ्री-सी।",
+     "pins": [
+      {
+       "label": "2 × Pyruvic acid (3C)",
+       "x": 45.0,
+       "y": 76,
+       "card": false,
+       "bubble": false
+      }
+     ],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 50,
+      "y": 50,
+      "scale": 1.0
+     },
+     "moves": [
+      {
+       "what": "pyruvate",
+       "colour": "gold",
+       "label": "",
+       "points": [
+        [
+         15.9,
+         57.5
+        ],
+        [
+         17.0,
+         47.5
+        ]
+       ],
+       "count": 1,
+       "ms": 1600,
+       "loop": false,
+       "to": "",
+       "by": "",
+       "size": 1.6,
+       "stay": true
+      },
+      {
+       "what": "pyruvate",
+       "colour": "gold",
+       "label": "",
+       "points": [
+        [
+         4.6,
+         41.9
+        ],
+        [
+         21.0,
+         49.0
+        ]
+       ],
+       "count": 1,
+       "ms": 1720,
+       "loop": false,
+       "to": "",
+       "by": "",
+       "size": 1.6,
+       "stay": true
+      },
+      {
+       "what": "pyruvate",
+       "colour": "gold",
+       "label": "",
+       "points": [
+        [
+         30.5,
+         43.2
+        ],
+        [
+         13.0,
+         49.0
+        ]
+       ],
+       "count": 1,
+       "ms": 1840,
+       "loop": false,
+       "to": "",
+       "by": "",
+       "size": 1.6,
+       "stay": true
+      }
+     ],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 20.0,
+      "y": 30.5,
+      "groups": [
+       {
+        "n": 3,
+        "label": "Pyruvic acid",
+        "colour": "gold"
+       }
+      ],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [
+      {
+       "text": "Pyruvic acid",
+       "do": "count",
+       "on": "har",
+       "x": 20.0,
+       "y": 21.5,
+       "parts": [
+        "0",
+        "3"
+       ],
+       "to": [],
+       "colour": "gold"
+      }
+     ],
+     "sketch": [],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": []
+    },
+    {
+     "roman": "Ab tak ka hisaab saamne rakho: shuru mein do ATP lage, aur har PGAL ki line par do ATP bane.",
+     "voice": "अब तक का हिसाब सामने रखो: शुरू में दो एटीपी लगे, और हर पीजीएएल की लाइन पर दो एटीपी बने।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 50,
+      "y": 50,
+      "scale": 1.06
+     },
+     "moves": [
+      {
+       "what": "ATP",
+       "colour": "gold",
+       "label": "",
+       "points": [
+        [
+         77.0,
+         36.3
+        ],
+        [
+         85.2,
+         27.3
+        ]
+       ],
+       "count": 1,
+       "ms": 1600,
+       "loop": false,
+       "to": "Hisaab-patti",
+       "by": "",
+       "size": 1.6,
+       "stay": true
+      },
+      {
+       "what": "ATP",
+       "colour": "gold",
+       "label": "",
+       "points": [
+        [
+         94.0,
+         19.7
+        ],
+        [
+         86.9,
+         41.9
+        ]
+       ],
+       "count": 1,
+       "ms": 1720,
+       "loop": false,
+       "to": "Hisaab-patti",
+       "by": "",
+       "size": 1.6,
+       "stay": true
+      }
+     ],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 85.5,
+      "y": 16.0,
+      "groups": [
+       {
+        "n": 2,
+        "label": "ATP",
+        "colour": "gold"
+       }
+      ],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "prerequisite",
+     "real_time": "",
+     "to_step": -1,
+     "words": [
+      {
+       "text": "Pyruvic acid",
+       "do": "gone",
+       "on": "",
+       "x": 50,
+       "y": 14,
+       "parts": [],
+       "to": [],
+       "colour": ""
+      },
+      {
+       "text": "ATP",
+       "do": "count",
+       "on": "do",
+       "x": 85.5,
+       "y": 8,
+       "parts": [
+        "0",
+        "2"
+       ],
+       "to": [],
+       "colour": "gold"
+      }
+     ],
+     "sketch": [],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": []
+    }
+   ],
+   "abstract": true,
+   "frame": {
+    "things": [
+     [
+      30.2,
+      10.3,
+      59.4,
+      16.9
+     ],
+     [
+      30.2,
+      24.7,
+      59.4,
+      31.7
+     ],
+     [
+      30.2,
+      39.2,
+      59.4,
+      46.1
+     ],
+     [
+      30.2,
+      39.2,
+      59.4,
+      46.1
+     ],
+     [
+      30.2,
+      66.4,
+      59.5,
+      73.3
+     ],
+     [
+      30.2,
+      80.8,
+      59.5,
+      87.8
+     ],
+     [
+      30.2,
+      80.8,
+      59.5,
+      87.8
+     ],
+     [
+      75.5,
+      9.4,
+      95.0,
+      46.4
+     ],
+     [
+      75.5,
+      9.4,
+      95.0,
+      46.4
+     ],
+     [
+      75.5,
+      9.4,
+      95.0,
+      46.4
+     ]
+    ],
+    "subject": [
+     30.2,
+     9.4,
+     95.0,
+     87.8
+    ]
+   }
+  },
+  {
+   "id": "S10",
+   "title": "Kaarkhaana",
+   "key": "Aur yaad karo, ek glucose se PGAL ki do line chalti hain.",
+   "covers": [
+    1
+   ],
+   "place": "Kaarkhaana",
+   "aside": true,
+   "analogy": true,
+   "visual": {
+    "type": "cutaway",
+    "image_prompt": "16:9 photoreal 3D cutaway render, like a museum diorama model of a small factory hall, with its roof and front wall removed so the whole floor is seen from the side and a little from above. Plain soft light-grey studio background, even soft light, everything sharp. The diorama stands whole in the picture with space around it (from x 8 to x 92, y 12 to y 82); below y 85 the picture is plain grey. On the left is the hall's back-left wall with two open doorways one above the other, at x 10 y 34 and x 10 y 56 (the two doors). From the doorways, one long black rubber conveyor belt on rollers runs to the right at y 48, from x 13 to x 42 (the moving belt). On it are a green block of six square cells at x 20 y 50 (the goods) and, further along, a green six-cell block with a small orange hook at each end at x 34 y 49 (the hooks). Behind this first belt, five worker figurines stand in a row facing it, at x 17, 23, 29, 35 and 41 (y 34 to 46), each in plain blue overalls and a plain yellow cap. At x 44 the belt splits into two parallel black belts that run on to the right: the far belt at y 30 and the near belt at y 62, both from x 48 to x 84 (the two belts). Five more worker figurines stand behind each of the two belts, at x 52, 59, 66, 73 and 80: on the far belt at y 16 to 28, on the near belt at y 48 to 60, all in the same blue overalls and yellow caps. The second and fifth worker of each row (x 59 and x 80) are clearly in view. Each of these belts carries small green blocks of three square cells, each with an orange hook. On the floor between the two belts, near the first worker after the split, is a short row of small empty grey hand trolleys at x 50 y 42 (the empty trolleys). Beside them is one trolley loaded with a glowing pale-blue load at x 57 y 42 (the full trolley and its load). In the middle between the two belts is a wide, low woven basket heaped with round gold coins, at x 70 y 42 (the coin basket). The near belt's worker at x 59 holds up one large round gold coin in his raised right hand; the coin is whole and clear at x 61 y 46 (the single coin). At the right end, the two belts end at a small round platform at x 87 y 46, from which three short painted floor lanes lead off to the right at y 37, 46 and 55 (the three ways ahead). At the front left, on the floor, stands a small blank black chalkboard on a stand (x 15 to 31, y 66 to 80). The figurines are generic, with no real person's face. No text, no letters, no numbers on the caps or anywhere, no labels, no logos.",
+    "svg": "",
+    "library": "",
+    "same_as": "S6",
+    "turn": 0,
+    "steps": [],
+    "parts": []
+   },
+   "dive": {
+    "x": -1,
+    "y": -1
+   },
+   "enter": "",
+   "mood": "",
+   "sentences": [
+    {
+     "roman": "Aur yaad karo, ek glucose se PGAL ki do line chalti hain.",
+     "voice": "और याद करो, एक ग्लूकोज़ से पीजीएएल की दो लाइन चलती हैं।",
+     "pins": [
+      {
+       "label": "chalti patti = glycolysis ka raasta",
+       "x": 25.0,
+       "y": 46.0,
+       "card": false,
+       "bubble": false
+      }
+     ],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 22,
+      "y": 49,
+      "scale": 1.25
+     },
+     "moves": [
+      {
+       "what": "glucose",
+       "colour": "gold",
+       "label": "",
+       "points": [
+        [
+         10.0,
+         50.0
+        ],
+        [
+         41.0,
+         50.0
+        ],
+        [
+         44.0,
+         58.0
+        ],
+        [
+         47.0,
+         68.0
+        ],
+        [
+         72.0,
+         68.0
+        ],
+        [
+         83.0,
+         68.0
+        ]
+       ],
+       "count": 7,
+       "ms": 7000,
+       "loop": true,
+       "to": "",
+       "by": "",
+       "size": 0
+      }
+     ],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "prerequisite",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [
+      {
+       "id": "chamak23",
+       "kind": "sparkle",
+       "points": [
+        [
+         64.0,
+         38.5
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "on": "do"
+      }
+     ],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [
+      {
+       "kind": "chime",
+       "on": "do"
+      }
+     ],
+     "voices": [],
+     "hush": true
+    }
+   ],
+   "frame": {
+    "things": [
+     [
+      56.6,
+      60.0,
+      60.6,
+      66.4
+     ],
+     [
+      42.5,
+      45.6,
+      60.0,
+      65.8
+     ],
+     [
+      59.8,
+      54.2,
+      62.5,
+      58.9
+     ],
+     [
+      55.6,
+      56.5,
+      61.2,
+      74.0
+     ],
+     [
+      59.4,
+      53.6,
+      62.8,
+      59.2
+     ],
+     [
+      8.5,
+      46.5,
+      41.5,
+      55.0
+     ]
+    ],
+    "subject": [
+     7.2,
+     38.1,
+     83.6,
+     77.2
+    ]
+   }
+  },
+  {
+   "id": "S11",
+   "title": "Glycolysis figure",
+   "key": "Ruko, pehle khud socho: ek glucose se is raaste mein seedhe kitne ATP bante hain, aur cell ka asli faayda kitne ATP ka h",
+   "covers": [
+    1
+   ],
+   "place": "Glycolysis figure",
+   "aside": false,
+   "visual": {
+    "type": "cutaway",
+    "image_prompt": "16:9 clean flat flow diagram on a plain white page, like a fine modern textbook figure: crisp vector lines, flat colours, no shading, no perspective. One vertical chain of six empty rounded rectangular boxes, each with a very pale blue fill and a thin dark-blue outline. Each box is 30 % of the picture wide (x 29 to 59) and 6 % tall, and they sit one below the other, joined by short thick dark-blue arrows pointing straight down. Box 1 is centred at x 44 y 14 (PGAL), box 2 at x 44 y 26.5 (BPGA), box 3 at x 44 y 39 (PGA, the triose phosphate that is 3-phosphoglyceric acid, 3C), box 4 at x 44 y 51.5 (2-phosphoglycerate), box 5 at x 44 y 64 (PEP) and box 6 at x 44 y 76.5 (pyruvic acid, 3C). Above box 1, a short dark-blue arrow comes down into it from x 44 y 5, fading out at its top end (the earlier steps above). To the left of box 1 is one smaller empty box of the same style, at x 16 y 14 (x 8 to 24 wide), joined to box 1 by two thin opposite arrows, one pointing right and one pointing left. On the right of the chain are four orange curved side arrows. Each touches the middle of one down-arrow (its bend) and curves out to the right, ending at x 64. Between boxes 1 and 2: the bend at x 45 y 20, coming in from x 64 y 18 and going out with its arrowhead to x 64 y 22.5. Between boxes 2 and 3: the bend at x 45 y 33, coming in from x 64 y 31 and going out to x 64 y 35.5. Between boxes 4 and 5: a one-way orange arrow, bend at x 45 y 58, going out to x 64 y 59. Between boxes 5 and 6: the bend at x 45 y 70, coming in from x 64 y 68 and going out to x 64 y 72.5. Beyond each orange arrow end is clear white space (x 65 to 74) for short names added later. In the upper right is an empty dark slate-grey rounded board (x 76 to 92, y 8 to 38) with four faint empty ruled rows at y 14, 21, 28 and 35, like a small chalkboard for counts. Below it is a small empty rounded box with a thin orange outline (x 77 to 91, y 43 to 52). The lower right (x 68 to 92, y 56 to 82) is plain white and empty, for a thought cloud added later. The left of the chain below the small box (x 8 to 26, y 22 to 82) is plain white and empty, for counting beads added later. Below y 84 the page is plain white. No text, no letters, no numbers, no symbols, no labels, no logos anywhere: every box and the board are empty.",
+    "svg": "",
+    "library": "",
+    "same_as": "S3",
+    "turn": 0,
+    "steps": [],
+    "parts": []
+   },
+   "dive": {
+    "x": -1,
+    "y": -1
+   },
+   "enter": "",
+   "mood": "",
+   "sentences": [
+    {
+     "roman": "Ruko, pehle khud socho: ek glucose se is raaste mein seedhe kitne ATP bante hain, aur cell ka asli faayda kitne ATP ka hai?",
+     "voice": "रुको, पहले ख़ुद सोचो: एक ग्लूकोज़ से इस रास्ते में सीधे कितने एटीपी बनते हैं, और सेल का असली फ़ायदा कितने एटीपी का है?",
+     "pins": [
+      {
+       "label": "seedhe bane: ?",
+       "x": 85.5,
+       "y": 29.5,
+       "card": false,
+       "bubble": false
+      },
+      {
+       "label": "asli faayda: ?",
+       "x": 85.2,
+       "y": 43.5,
+       "card": false,
+       "bubble": false
+      }
+     ],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 72,
+      "y": 48,
+      "scale": 1.1
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [
+      {
+       "id": "area24",
+       "kind": "area",
+       "points": [
+        [
+         94.8,
+         10.0
+        ],
+        [
+         95.0,
+         45.6
+        ],
+        [
+         94.4,
+         46.4
+        ],
+        [
+         76.1,
+         46.1
+        ],
+        [
+         75.5,
+         44.7
+        ],
+        [
+         75.8,
+         10.3
+        ],
+        [
+         76.7,
+         9.4
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "on": "kitne"
+      }
+     ],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [
+      {
+       "kind": "chime",
+       "on": "kitne"
+      }
+     ],
+     "voices": []
+    },
+    {
+     "roman": "Aapne socha hoga ki do ATP bante hain, kyunki figure mein ATP do hi jagah banta dikhta hai.",
+     "voice": "आपने सोचा होगा कि दो एटीपी बनते हैं, क्योंकि फ़िगर में एटीपी दो ही जगह बनता दिखता है।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 57,
+      "y": 43,
+      "scale": 1.0
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [
+      {
+       "inputs": [
+        {
+         "what": "BPGA",
+         "from": [
+          45.0,
+          28.0
+         ],
+         "came": "",
+         "road": []
+        },
+        {
+         "what": "PEP",
+         "from": [
+          23.0,
+          14.0
+         ],
+         "came": "",
+         "road": []
+        },
+        {
+         "what": "ADP",
+         "from": [
+          67.0,
+          14.0
+         ],
+         "came": "",
+         "road": []
+        }
+       ],
+       "at": [
+        45.0,
+        28.0
+       ],
+       "outputs": [
+        {
+         "what": "3-PGA",
+         "to": [
+          30.0,
+          25.5
+         ]
+        },
+        {
+         "what": "pyruvate",
+         "to": [
+          60.0,
+          25.5
+         ]
+        },
+        {
+         "what": "ATP",
+         "to": [
+          30.0,
+          38.5
+         ]
+        },
+        {
+         "what": "ATP",
+         "to": [
+          60.0,
+          38.5
+         ]
+        }
+       ],
+       "label": "",
+       "ms": 3600,
+       "loop": false,
+       "leave": 2.5,
+       "size": 1.8
+      }
+     ],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [],
+     "unsketch": [
+      {
+       "id": "area24",
+       "how": "fade",
+       "on": ""
+      }
+     ],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": []
+    },
+    {
+     "roman": "Par woh do jagah dono line par chalti hain, isliye seedhe bante hain 2 × 2 = 4 ATP.",
+     "voice": "पर वो दो जगह दोनों लाइन पर चलती हैं, इसलिए सीधे बनते हैं दो गुणा दो, बराबर चार एटीपी।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 50,
+      "y": 50,
+      "scale": 1.0
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [
+      {
+       "text": "ATP",
+       "do": "count",
+       "on": "Par",
+       "x": 45.0,
+       "y": 10.5,
+       "parts": [
+        "1",
+        "2",
+        "4",
+        "8"
+       ],
+       "to": [],
+       "colour": "gold",
+       "gap": 1697
+      }
+     ],
+     "sketch": [
+      {
+       "id": "ginti26-0",
+       "kind": "text",
+       "points": [
+        [
+         45.0,
+         29.5
+        ]
+       ],
+       "text": "1",
+       "style": "gold",
+       "on": "jagah"
+      },
+      {
+       "id": "ginti26-1",
+       "kind": "text",
+       "points": [
+        [
+         45.0,
+         29.5
+        ]
+       ],
+       "text": "2",
+       "style": "gold",
+       "on": "chalti"
+      },
+      {
+       "id": "guna26-1",
+       "kind": "arrow",
+       "points": [
+        [
+         45.0,
+         34.5
+        ],
+        [
+         45.0,
+         34.5
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "on": "chalti"
+      },
+      {
+       "id": "guna26-1t",
+       "kind": "text",
+       "points": [
+        [
+         45.0,
+         23.5
+        ]
+       ],
+       "text": "×2",
+       "style": "chalk",
+       "on": "chalti"
+      },
+      {
+       "id": "ginti26-2",
+       "kind": "text",
+       "points": [
+        [
+         45.0,
+         29.5
+        ]
+       ],
+       "text": "4",
+       "style": "gold",
+       "on": "seedhe"
+      },
+      {
+       "id": "guna26-2",
+       "kind": "arrow",
+       "points": [
+        [
+         45.0,
+         34.5
+        ],
+        [
+         45.0,
+         34.5
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "on": "seedhe"
+      },
+      {
+       "id": "guna26-2t",
+       "kind": "text",
+       "points": [
+        [
+         45.0,
+         23.5
+        ]
+       ],
+       "text": "×2",
+       "style": "chalk",
+       "on": "seedhe"
+      },
+      {
+       "id": "ginti26-3",
+       "kind": "text",
+       "points": [
+        [
+         45.0,
+         29.5
+        ]
+       ],
+       "text": "8",
+       "style": "gold",
+       "on": "2"
+      },
+      {
+       "id": "guna26-3",
+       "kind": "arrow",
+       "points": [
+        [
+         45.0,
+         34.5
+        ],
+        [
+         45.0,
+         34.5
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "on": "2"
+      },
+      {
+       "id": "guna26-3t",
+       "kind": "text",
+       "points": [
+        [
+         45.0,
+         23.5
+        ]
+       ],
+       "text": "×2",
+       "style": "chalk",
+       "on": "2"
+      },
+      {
+       "id": "chamak26",
+       "kind": "sparkle",
+       "points": [
+        [
+         66.0,
+         37.5
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "on": "2"
+      },
+      {
+       "id": "cross26",
+       "kind": "icon",
+       "points": [
+        [
+         66.0,
+         39.5
+        ]
+       ],
+       "style": "red",
+       "on": "2",
+       "icon": "x",
+       "size": 6,
+       "text": ""
+      }
+     ],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [
+      {
+       "kind": "glass",
+       "on": "2"
+      }
+     ],
+     "voices": []
+    },
+    {
+     "roman": "Inme se 2 ATP shuru mein lag chuke the, toh cell ka asli faayda, yaani net gain, 4 − 2 = 2 ATP hai.",
+     "voice": "इनमें से दो एटीपी शुरू में लग चुके थे, तो सेल का असली फ़ायदा, यानी नेट गेन, चार माइनस दो, बराबर दो एटीपी है।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 50,
+      "y": 50,
+      "scale": 1.06
+     },
+     "moves": [
+      {
+       "what": "ATP",
+       "colour": "gold",
+       "label": "",
+       "points": [
+        [
+         77.0,
+         36.3
+        ],
+        [
+         91.8,
+         15.9
+        ]
+       ],
+       "count": 1,
+       "ms": 1600,
+       "loop": false,
+       "to": "",
+       "by": "",
+       "size": 1.6,
+       "stay": true
+      },
+      {
+       "what": "ATP",
+       "colour": "gold",
+       "label": "",
+       "points": [
+        [
+         94.0,
+         19.7
+        ],
+        [
+         78.8,
+         15.9
+        ]
+       ],
+       "count": 1,
+       "ms": 1720,
+       "loop": false,
+       "to": "",
+       "by": "",
+       "size": 1.6,
+       "stay": true
+      }
+     ],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 85.5,
+      "y": 16.0,
+      "groups": [
+       {
+        "n": 2,
+        "label": "ATP",
+        "colour": "gold"
+       }
+      ],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [
+      {
+       "text": "ATP",
+       "do": "gone",
+       "on": "",
+       "x": 50,
+       "y": 14,
+       "parts": [],
+       "to": [],
+       "colour": ""
+      },
+      {
+       "text": "ATP",
+       "do": "count",
+       "on": "2",
+       "x": 85.5,
+       "y": 8,
+       "parts": [
+        "0",
+        "2"
+       ],
+       "to": [],
+       "colour": "gold"
+      },
+      {
+       "text": "NET GAIN = 2 ATP",
+       "do": "show",
+       "on": "net",
+       "x": 27.6,
+       "y": 14,
+       "parts": [],
+       "to": [],
+       "colour": ""
+      }
+     ],
+     "sketch": [],
+     "unsketch": [
+      {
+       "id": "chamak26",
+       "how": "fade",
+       "on": ""
+      },
+      {
+       "id": "cross26",
+       "how": "fade",
+       "on": ""
+      },
+      {
+       "id": "ginti26-0",
+       "how": "fade",
+       "on": ""
+      },
+      {
+       "id": "ginti26-1",
+       "how": "fade",
+       "on": ""
+      },
+      {
+       "id": "ginti26-2",
+       "how": "fade",
+       "on": ""
+      },
+      {
+       "id": "ginti26-3",
+       "how": "fade",
+       "on": ""
+      },
+      {
+       "id": "guna26-1",
+       "how": "fade",
+       "on": ""
+      },
+      {
+       "id": "guna26-1t",
+       "how": "fade",
+       "on": ""
+      },
+      {
+       "id": "guna26-2",
+       "how": "fade",
+       "on": ""
+      },
+      {
+       "id": "guna26-2t",
+       "how": "fade",
+       "on": ""
+      },
+      {
+       "id": "guna26-3",
+       "how": "fade",
+       "on": ""
+      },
+      {
+       "id": "guna26-3t",
+       "how": "fade",
+       "on": ""
+      }
+     ],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": []
+    },
+    {
+     "roman": "Saath mein 2 NADH + H⁺ bhi bane, par unhe in 4 ATP mein mat jodna; woh alag hisaab hai.",
+     "voice": "साथ में दो एनएडीएच प्लस एच प्लस भी बने, पर उन्हें इन चार एटीपी में मत जोड़ना; वो अलग हिसाब है।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 50,
+      "y": 50,
+      "scale": 1.0
+     },
+     "moves": [
+      {
+       "what": "NADH",
+       "colour": "gold",
+       "label": "",
+       "points": [
+        [
+         88.3,
+         37.8
+        ],
+        [
+         95.2,
+         15.9
+        ]
+       ],
+       "count": 1,
+       "ms": 1600,
+       "loop": false,
+       "to": "Hisaab-patti",
+       "by": "",
+       "size": 1.6,
+       "stay": true
+      },
+      {
+       "what": "NADH",
+       "colour": "gold",
+       "label": "",
+       "points": [
+        [
+         70.8,
+         29.8
+        ],
+        [
+         82.2,
+         15.9
+        ]
+       ],
+       "count": 1,
+       "ms": 1720,
+       "loop": false,
+       "to": "Hisaab-patti",
+       "by": "",
+       "size": 1.6,
+       "stay": true
+      },
+      {
+       "what": "NADH",
+       "colour": "gold",
+       "label": "",
+       "points": [
+        [
+         82.7,
+         18.2
+        ],
+        [
+         77.1,
+         35.4
+        ]
+       ],
+       "count": 1,
+       "ms": 1840,
+       "loop": false,
+       "to": "Hisaab-patti",
+       "by": "",
+       "size": 1.6,
+       "stay": true
+      },
+      {
+       "what": "NADH",
+       "colour": "gold",
+       "label": "",
+       "points": [
+        [
+         96.0,
+         26.2
+        ],
+        [
+         93.4,
+         33.8
+        ]
+       ],
+       "count": 1,
+       "ms": 1960,
+       "loop": false,
+       "to": "Hisaab-patti",
+       "by": "",
+       "size": 1.6,
+       "stay": true
+      }
+     ],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 85.5,
+      "y": 16.0,
+      "groups": [
+       {
+        "n": 4,
+        "label": "NADH",
+        "colour": "gold"
+       }
+      ],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [
+      {
+       "text": "ATP",
+       "do": "gone",
+       "on": "",
+       "x": 50,
+       "y": 14,
+       "parts": [],
+       "to": [],
+       "colour": ""
+      },
+      {
+       "text": "NET GAIN = 2 ATP",
+       "do": "gone",
+       "on": "",
+       "x": 50,
+       "y": 14,
+       "parts": [],
+       "to": [],
+       "colour": ""
+      },
+      {
+       "text": "NADH",
+       "do": "count",
+       "on": "4",
+       "x": 85.5,
+       "y": 8,
+       "parts": [
+        "0",
+        "4"
+       ],
+       "to": [],
+       "colour": "gold"
+      }
+     ],
+     "sketch": [
+      {
+       "id": "cross28",
+       "kind": "icon",
+       "points": [
+        [
+         66.0,
+         25.0
+        ]
+       ],
+       "style": "red",
+       "on": "alag",
+       "icon": "x",
+       "size": 6,
+       "text": ""
+      }
+     ],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": []
+    }
+   ],
+   "abstract": true,
+   "frame": {
+    "things": [
+     [
+      30.2,
+      10.3,
+      59.4,
+      16.9
+     ],
+     [
+      30.2,
+      24.7,
+      59.4,
+      31.7
+     ],
+     [
+      30.2,
+      39.2,
+      59.4,
+      46.1
+     ],
+     [
+      30.2,
+      39.2,
+      59.4,
+      46.1
+     ],
+     [
+      30.2,
+      66.4,
+      59.5,
+      73.3
+     ],
+     [
+      30.2,
+      80.8,
+      59.5,
+      87.8
+     ],
+     [
+      30.2,
+      80.8,
+      59.5,
+      87.8
+     ],
+     [
+      75.5,
+      9.4,
+      95.0,
+      46.4
+     ],
+     [
+      75.5,
+      9.4,
+      95.0,
+      46.4
+     ],
+     [
+      75.5,
+      9.4,
+      95.0,
+      46.4
+     ]
+    ],
+    "subject": [
+     30.2,
+     9.4,
+     95.0,
+     87.8
+    ]
+   }
+  },
+  {
+   "id": "S12",
+   "title": "Cell ka naksha",
+   "key": "Oxygen ho, toh yeh NADH aage mitochondria mein aur ATP banwa sakte hain; woh hum aage dekhenge.",
+   "covers": [
+    1
+   ],
+   "place": "Cell ka naksha",
+   "aside": false,
+   "visual": {
+    "type": "cutaway",
+    "image_prompt": "16:9 photoreal structural-biology cutaway of one whole plant cell, cut open across the top and seen a little from above so its inside is in view. It sits on a soft plain pale background, the whole cell inside the picture with clear space on every side (the cell from x 10 to x 90, y 10 to y 80; below y 85 plain). Outside is a thin pale green-brown cellulose cell wall, and just inside it the thin pink cell membrane. Inside is pale, faintly translucent cytoplasm. A purple nucleus with its double envelope sits at x 22 y 44 (about 14 % of the picture wide). A pale, watery vacuole sits at the back right (x 64 to 86, y 14 to 30). The mitochondria are brick-red and bean-shaped, each with a double membrane and folded cristae seen where it is cut. The largest and nearest is at x 76 y 54 (about 13 % wide, whole and clearly in view); three small ones are at x 38 y 22, x 56 y 72 and x 30 y 70. The middle of the cell, between the nucleus and the large mitochondrion (x 34 to 66, y 34 to 66), is wide open, clear cytoplasm with nothing in it. Glycolysis happens at its centre, x 46 y 50. NADH stands at x 55 y 50, and the road from there to the large mitochondrion runs through x 65 y 52. A clear spot above that road, at x 62 y 38, is kept for the oxygen mark, and there is more open cytoplasm at x 36 y 62. Gentle natural light, matte natural biological textures, no glow. No loose molecules painted. No text, no letters, no labels, no arrows, no logos anywhere.",
+    "svg": "",
+    "library": "",
+    "same_as": "",
+    "turn": 0,
+    "steps": [],
+    "parts": []
+   },
+   "dive": {
+    "x": -1,
+    "y": -1
+   },
+   "enter": "zoom_out",
+   "mood": "",
+   "sentences": [
+    {
+     "roman": "Oxygen ho, toh yeh NADH aage mitochondria mein aur ATP banwa sakte hain; woh hum aage dekhenge.",
+     "voice": "ऑक्सीजन हो, तो ये एनएडीएच आगे माइटोकॉन्ड्रिया में और एटीपी बनवा सकते हैं; वो हम आगे देखेंगे।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 60,
+      "y": 49,
+      "scale": 1.1
+     },
+     "moves": [
+      {
+       "what": "glucose",
+       "colour": "gold",
+       "label": "",
+       "points": [
+        [
+         42.0,
+         13.0
+        ],
+        [
+         44.0,
+         30.0
+        ],
+        [
+         46.0,
+         48.0
+        ]
+       ],
+       "count": 7,
+       "ms": 7000,
+       "loop": true,
+       "to": "",
+       "by": "",
+       "size": 0
+      },
+      {
+       "what": "NADH",
+       "colour": "gold",
+       "label": "",
+       "points": [
+        [
+         40.0,
+         40.0
+        ],
+        [
+         57.0,
+         50.0
+        ],
+        [
+         62.0,
+         52.0
+        ],
+        [
+         68.5,
+         56.0
+        ]
+       ],
+       "count": 1,
+       "ms": 5327,
+       "loop": false,
+       "to": "mitochondria (dhundhla shaakhon wala teer)",
+       "by": "",
+       "size": 2.0
+      }
+     ],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "hook",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [
+      {
+       "id": "raah29",
+       "kind": "line",
+       "points": [
+        [
+         40.0,
+         40.0
+        ],
+        [
+         57.0,
+         50.0
+        ],
+        [
+         62.0,
+         52.0
+        ],
+        [
+         68.5,
+         56.0
+        ]
+       ],
+       "text": "",
+       "style": "road",
+       "on": "aage"
+      }
+     ],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "hush": true
+    }
+   ],
+   "frame": {
+    "things": [
+     [
+      66.7,
+      43.6,
+      88.0,
+      65.8
+     ]
+    ],
+    "subject": [
+     3.9,
+     8.3,
+     94.4,
+     92.8
+    ]
+   },
+   "enter_at": {
+    "x": 46,
+    "y": 50
+   }
+  }
+ ]
+}

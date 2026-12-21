@@ -1,0 +1,81 @@
+{
+ "gaps": [
+  "line 16: ginna, but no counter in the badlaav or no place to count at",
+  "line 22: screen words 'laga: 2': no table says how to show them",
+  "line 22: screen words 'bana: 2': no table says how to show them",
+  "line 23: ginna, but no counter in the badlaav or no place to count at",
+  "line 26: screen words '2 × 2 = 4': no table says how to show them"
+ ],
+ "shots": 12,
+ "lines": 29,
+ "jagah": [
+  "L28: NADH ends apart ([91.8, 15.9] -> [95.2, 15.9])",
+  "L28: NADH ends apart ([78.8, 15.9] -> [82.2, 15.9])"
+ ],
+ "missing_voices": 0,
+ "checks": {
+  "problems": [
+   "S1 sentence 3: BPGA joins here but the film never shows where it came from; give that input came (a few words) or road (rule E4)",
+   "S1 sentence 3: ADP joins here but the film never shows where it came from; give that input came (a few words) or road (rule E4)",
+   "S2 sentence 1: RuBP joins here but the film never shows where it came from; give that input came (a few words) or road (rule E4)",
+   "S2 sentence 1: CO2 joins here but the film never shows where it came from; give that input came (a few words) or road (rule E4)",
+   "S2 sentence 2: ATP joins here but the film never shows where it came from; give that input came (a few words) or road (rule E4)",
+   "S2 sentence 2: NADPH joins here but the film never shows where it came from; give that input came (a few words) or road (rule E4)",
+   "S4 sentence 1: BPGA joins here but the film never shows where it came from; give that input came (a few words) or road (rule E4)",
+   "S4 sentence 1: ADP joins here but the film never shows where it came from; give that input came (a few words) or road (rule E4)",
+   "S11 sentence 2: BPGA joins here but the film never shows where it came from; give that input came (a few words) or road (rule E4)",
+   "S11 sentence 2: PEP joins here but the film never shows where it came from; give that input came (a few words) or road (rule E4)",
+   "S11 sentence 2: ADP joins here but the film never shows where it came from; give that input came (a few words) or road (rule E4)",
+   "S1 sentence 1: H2O moves but the line neither names it nor speaks of moving (rule E8); remove the move: the light, labels and camera keep the picture alive",
+   "S1 sentence 2: ADP moves but the line neither names it nor speaks of moving (rule E8); remove the move: the light, labels and camera keep the picture alive",
+   "S8 sentence 1: H2O moves but the line neither names it nor speaks of moving (rule E8); remove the move: the light, labels and camera keep the picture alive",
+   "S8 sentence 1: 3-PGA moves but the line neither names it nor speaks of moving (rule E8); remove the move: the light, labels and camera keep the picture alive",
+   "S12 sentence 1: glucose moves but the line neither names it nor speaks of moving (rule E8); remove the move: the light, labels and camera keep the picture alive",
+   "S2 sentence 2: 6 different molecules on screen at once (3-PGA, ADP, ATP, G3P, NADP+, NADPH); at most 5: split the step over sentences or shots",
+   "S4 sentence 8: 7 different molecules on screen at once (2-phosphoglycerate, 3-PGA, ADP, ATP, H2O, PEP, pyruvate); at most 5: split the step over sentences or shots",
+   "S11 sentence 2: 6 different molecules on screen at once (3-PGA, ADP, ATP, BPGA, PEP, pyruvate); at most 5: split the step over sentences or shots",
+   "S1 sentence 3: 3-PGA takes part in the meeting but the line does not name it; name every molecule as it meets",
+   "S2 sentence 1: RuBP takes part in the meeting but the line does not name it; name every molecule as it meets",
+   "S2 sentence 2: G3P takes part in the meeting but the line does not name it; name every molecule as it meets",
+   "S2 sentence 2: ADP takes part in the meeting but the line does not name it; name every molecule as it meets",
+   "S2 sentence 2: NADP+ takes part in the meeting but the line does not name it; name every molecule as it meets",
+   "S4 sentence 1: ADP takes part in the meeting but the line does not name it; name every molecule as it meets",
+   "S4 sentence 5: PEP takes part in the meeting but the line does not name it; name every molecule as it meets",
+   "S4 sentence 6: 2-phosphoglycerate takes part in the meeting but the line does not name it; name every molecule as it meets",
+   "S4 sentence 8: ADP takes part in the meeting but the line does not name it; name every molecule as it meets",
+   "S11 sentence 2: BPGA takes part in the meeting but the line does not name it; name every molecule as it meets",
+   "S11 sentence 2: PEP takes part in the meeting but the line does not name it; name every molecule as it meets",
+   "S11 sentence 2: ADP takes part in the meeting but the line does not name it; name every molecule as it meets",
+   "S11 sentence 2: 3-PGA takes part in the meeting but the line does not name it; name every molecule as it meets",
+   "S11 sentence 2: pyruvate takes part in the meeting but the line does not name it; name every molecule as it meets"
+  ],
+  "pictures": [
+   "picture cell-naksha: Thylakoid membrane is \"pink\", but this book draws it deep teal (colour key from the golden film 11.6.3a, rule R14)"
+  ]
+ },
+ "fixes": [
+  "line 7 dekhna: 'baayein Calvin ka teer PGA se PGAL ki or, ATP aur NADPH andar; daayein glycolysis mein wahi teer ulta PGAL se PGA ki or, NADH aur ATP bahar' -> 'figure ki PGAL se BPGA hote hue PGA tak ki kadi par pehle ek halka ulta teer PGA se upar PGAL ki or chale (Calvin ki disha, jahan ATP aur NADPH lagte the); phir wahi do kadam neeche ki or chamakein: PGAL se BPGA wale mod par NADH bahar, BPGA se PGA wale mod par ATP bahar'",
+  "line 7 cheezein: ['PGAL', 'PGA', 'ATP', 'NADH'] -> ['PGAL', 'BPGA', 'PGA', 'NADH', 'ATP']",
+  "line 10 raasta: '' -> 'BPGA → Phosphoglycerate kinase'",
+  "line 10 dekhna: \"phosphoglycerate kinase ke do lobe BPGA aur ADP par band hon; 'SUBSTRATE' ude BPGA par; enzyme par naam; kaarkhaane ka mazdoor 7\" -> \"BPGA chal kar phosphoglycerate kinase ki daraar mein ADP ke paas jaa baithe, enzyme usi par kaam karta dikhe; 'SUBSTRATE' ude BPGA par; enzyme par naam; kaarkhaane ka mazdoor 7\"",
+  "line 10 cheezein: ['Phosphoglycerate kinase', 'BPGA', 'ADP'] -> ['BPGA', 'Phosphoglycerate kinase', 'ADP']",
+  "line 12 raasta: '2-phosphoglycerate → bahar' -> '2-phosphoglycerate → upar: cytoplasm ka dravya (Pᵢ, paani)'",
+  "line 12 dekhna: '2-phosphoglycerate se ek H₂O toot kar bahar jaaye; figure ka teer bahar ki or, andar nahi' -> '2-phosphoglycerate se ek H₂O toot kar upar cytoplasm ke dravya mein bahar jaaye; molecule ke paas teer bahar ki or, andar ki or nahi'",
+  "line 13 badlaav: '2-phosphoglycerate se H₂O nikla; PEP bana' -> ''",
+  "line 13 dekhna: \"enolase 2-phosphoglycerate ko pakde, H₂O nikle aur PEP bane; uspar 'phosphoenolpyruvate' simat kar 'PEP'; enolase par naam; kaarkhaane ka mazdoor 9\" -> \"line 12 mein paani nikalne se bana molecule chamke aur uspar 'phosphoenolpyruvate' simat kar 'PEP'; enolase chamke, uspar naam; kaarkhaane ka mazdoor 9\"",
+  "line 13 cheezein: ['2-phosphoglycerate', 'PEP', 'H₂O', 'Enolase'] -> ['PEP', 'Enolase']",
+  "line 24 dekhna: \"hisaab-patti ke do khaali khaane 'seedhe bane: ?' aur 'asli faayda: ?' chamakein; figure par do line dhundhli\" -> \"hisaab-patti ke do khaali khaane 'seedhe bane: ?' aur 'asli faayda: ?' chamakein; figure ki kadi halki dhundhli ho jaaye\"",
+  "line 26 dekhna: \"'Par' par soch ka '2' laal ✕ se toote; dono line par do-do ATP chamakein; counter 1 se 4: '2 × 2 = 4'\" -> \"'Par' par soch ka '2' laal ✕ se toote; figure ke 2 × wale padaav chamkein; dono bagal ke teer se do-do ATP niklein, har line ka ek; counter 1 se 4: '2 × 2 = 4'\""
+ ],
+ "sawaal": {
+  "asked": 20,
+  "passed": 16,
+  "failed": [
+   "L22: 'laga: 2' is on the screen — 'laga: 2' not shown",
+   "L22: 'bana: 2' is on the screen — 'bana: 2' not shown",
+   "L25: 'bane = 2' is on the screen — 'bane = 2' not shown",
+   "L29: the arrow points into Mitochondria — no arrow into it"
+  ],
+  "unchecked": 46
+ }
+}
