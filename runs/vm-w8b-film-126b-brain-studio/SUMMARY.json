@@ -1,0 +1,156 @@
+{
+ "schema": "bie.studio-run/1",
+ "section": "studio",
+ "stage": "film",
+ "status": "needs_fix",
+ "maker": "claude (Claude Code on Navin's Claude plan, the bie-scene-planner skill); pictures by Codex image_gen",
+ "brain": "claude",
+ "model": "opus, effort xhigh",
+ "cost": {
+  "total_inr": 0.0
+ },
+ "error": null,
+ "steps": [],
+ "chhaya": {
+  "from": "https://raw.githubusercontent.com/SEENAV01/Enterprise-bie/blindtest-results/runs/vm-w1-chhaya-126-brain-studio",
+  "lines": 35,
+  "worlds": 5,
+  "things": 25
+ },
+ "form": {
+  "by": "code",
+  "shots": 14,
+  "worlds": 5,
+  "gaps": 10,
+  "missing_voices": 0,
+  "checks": 12
+ },
+ "times": {
+  "waited for the machine": 16.05,
+  "eyes": 0.26,
+  "code: form": 0.01,
+  "build 1": 2.25,
+  "look 1": 1.32,
+  "render mp4": 7.61,
+  "mp4": 0.46
+ },
+ "tools": {
+  "python": "/var/lib/bie/voice-venv/bin/python",
+  "parts_extras": {
+   "installed": false
+  },
+  "three": "/var/lib/bie/film-tools/node_modules/three",
+  "mathjax": "/var/lib/bie/film-tools",
+  "opencv": "4.10.0",
+  "torch": "2.6.0+cpu",
+  "browser": "ok"
+ },
+ "resumed": {
+  "from": "https://raw.githubusercontent.com/SEENAV01/Enterprise-bie/blindtest-results/runs/vm-w6b-film-126b-brain-studio",
+  "done": [
+   "plan",
+   "pictures",
+   "place",
+   "place again"
+  ]
+ },
+ "review": "off",
+ "held": [],
+ "pictures": {
+  "wanted": 5,
+  "made": 5,
+  "failed": [],
+  "taken_back": true
+ },
+ "almaari": {
+  "from_almaari": 5,
+  "new_cards": 0,
+  "filled": [],
+  "missing": [],
+  "faces_by_eyes": true,
+  "sam": true
+ },
+ "sawaal": {
+  "asked": 15,
+  "passed": 14,
+  "failed": [
+   "L10: 'ghusne ki jagahein' is on the screen — 'ghusne ki jagahein' not shown"
+  ],
+  "unchecked": 44
+ },
+ "first_build": {
+  "problems": [
+   "S11 sentence 2: part 'Carbon' gos here but the line does not name it (dikhaya = bola)",
+   "S1: the photo asks for a 'diorama'; a photo shows the real thing where it is, at its real size (a real dam and its turbine, not a model of them)",
+   "S2: the photo asks for a 'diorama'; a photo shows the real thing where it is, at its real size (a real dam and its turbine, not a model of them)",
+   "S1 sentence 1: glucose moves but the line neither names it nor speaks of moving (rule E8); remove the move: the light, labels and camera keep the picture alive",
+   "S1 sentence 3: spark moves but the line neither names it nor speaks of moving (rule E8); remove the move: the light, labels and camera keep the picture alive",
+   "S1 sentence 3: spark moves but the line neither names it nor speaks of moving (rule E8); remove the move: the light, labels and camera keep the picture alive",
+   "S2 sentence 1: dot moves but the line neither names it nor speaks of moving (rule E8); remove the move: the light, labels and camera keep the picture alive",
+   "S9 sentence 2: drop moves but the line neither names it nor speaks of moving (rule E8); remove the move: the light, labels and camera keep the picture alive",
+   "S9 sentence 2: drop moves but the line neither names it nor speaks of moving (rule E8); remove the move: the light, labels and camera keep the picture alive",
+   "S7: an aside is an everyday picture, a photo of the analogy's own thing",
+   "S7: dives into 'Fat molecule paas se', which the picture before does not show; a dive goes into a part that picture shows"
+  ],
+  "dream_problems": [],
+  "missing": [],
+  "cuts": [],
+  "minutes": 3.2
+ },
+ "session_steps": 0,
+ "mp4_how": "render",
+ "mp4_parts": null,
+ "problems": [
+  "S11 sentence 2: part 'Carbon' gos here but the line does not name it (dikhaya = bola)",
+  "S1: the photo asks for a 'diorama'; a photo shows the real thing where it is, at its real size (a real dam and its turbine, not a model of them)",
+  "S2: the photo asks for a 'diorama'; a photo shows the real thing where it is, at its real size (a real dam and its turbine, not a model of them)",
+  "S1 sentence 1: glucose moves but the line neither names it nor speaks of moving (rule E8); remove the move: the light, labels and camera keep the picture alive",
+  "S1 sentence 3: spark moves but the line neither names it nor speaks of moving (rule E8); remove the move: the light, labels and camera keep the picture alive",
+  "S1 sentence 3: spark moves but the line neither names it nor speaks of moving (rule E8); remove the move: the light, labels and camera keep the picture alive",
+  "S2 sentence 1: dot moves but the line neither names it nor speaks of moving (rule E8); remove the move: the light, labels and camera keep the picture alive",
+  "S9 sentence 2: drop moves but the line neither names it nor speaks of moving (rule E8); remove the move: the light, labels and camera keep the picture alive",
+  "S9 sentence 2: drop moves but the line neither names it nor speaks of moving (rule E8); remove the move: the light, labels and camera keep the picture alive",
+  "S7: an aside is an everyday picture, a photo of the analogy's own thing",
+  "S7: dives into 'Fat molecule paas se', which the picture before does not show; a dive goes into a part that picture shows",
+  "line 2 (S1): the screen stays still for 6.0 s",
+  "line 6 (S4): the screen stays still for 4.0 s",
+  "line 8 (S4): the screen stays still for 6.5 s",
+  "line 11 (S4): a moving thing stays hidden under 'station par chadhna = glucose shuru' for 4.5 s",
+  "line 15 (S7): the screen stays still for 5.0 s",
+  "line 16 (S7): the screen stays still for 6.0 s",
+  "line 17 (S7): the screen stays still for 5.0 s",
+  "line 30 (S12): the screen stays still for 3.5 s",
+  "line 13 (S6): words that stand out too little from their ground (under 3:1): 'Fat molecule' 2.71:1",
+  "on a phone held upright the line's word is under 24' on 25 of 32 lines: line 3 20.7', line 5 20.7', line 6 20.7', line 7 20.7', line 8 20.7', line 9 20.7', line 10 20.7', line 11 20.7', line 13 20.7', line 15 20.7', line 16 20.7', line 17 20.7', line 18 20.7', line 19 20.7', line 20 20.7', line 21 20.7', line 22 20.7', line 23 20.7', line 24 18.9', line 28 20.7', line 31 20.7', line 32 20.7', line 33 20.7', line 34 20.7', line 35 20.7'"
+ ],
+ "film": "h12-6b",
+ "played": true,
+ "made": {
+  "schema": "bie.claude-film-made/1",
+  "done": [
+   "plan",
+   "pictures",
+   "place",
+   "place again"
+  ],
+  "pictures": [
+   "bhandaar",
+   "fat-paas",
+   "naqsha",
+   "railway",
+   "seedhi"
+  ],
+  "ids": {
+   "bhandaar": "64435a8ace3a1a6cd23fa0a9a0b8c35ce95980e9",
+   "fat-paas": "4081de53df75300eb241475df52f9c686f8aac7f",
+   "naqsha": "80b8c6776aaf017cec7e9f3265afcb4ba04dae1b",
+   "railway": "99c5e9da211dcad7cadc7f8c22e2868f36e1cc8c",
+   "seedhi": "3c8b29f27d56e4057ad1885cb55e7c4a315c46f2"
+  }
+ },
+ "usage": {
+  "input_tokens": 0,
+  "output_tokens": 0
+ },
+ "minutes": 28.2
+}

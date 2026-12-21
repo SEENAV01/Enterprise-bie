@@ -1,0 +1,60 @@
+{
+ "gaps": [
+  "line 10: teer 'ghusne ki jagahein', but no two ends for it in the map of 'Railway line'",
+  "line 15: judna, but its badlaav names nothing made ('ek glycerol aur teen fatty acid jud kar ek fat molecule')",
+  "line 16: ginna, but no counter in the badlaav or no place to count at",
+  "line 19: tootna with no wrong idea drawn before it and nothing BIE can split",
+  "line 21: tootna with no wrong idea drawn before it and nothing BIE can split",
+  "line 23: tootna with no wrong idea drawn before it and nothing BIE can split",
+  "line 26: ginna, but no counter in the badlaav or no place to count at",
+  "line 30: tootna with no wrong idea drawn before it and nothing BIE can split",
+  "line 31: ginna, but no counter in the badlaav or no place to count at",
+  "line 32: judna, but its badlaav names nothing made ('glycerol par phosphate juda; ab DHAP')"
+ ],
+ "shots": 14,
+ "lines": 35,
+ "jagah": [
+  "L2: the name 'kuch paudhe, kuch haalaat: fats, proteins, organic acids' points inside Proteins",
+  "L3: spark ends apart ([49.0, 12.0] -> [49.0, 15.4])",
+  "L4: the name 'station par chadhna = glucose shuru' points inside station",
+  "L5: the name 'Glucose' keeps off the picture's parts ([48.5, 62.0] -> [51.5, 62.0])",
+  "L34: the name 'glycerol → PGAL' points inside Glycerol"
+ ],
+ "fixed": [
+  "S6 sentence 1: part 'fats_box': open needs a place to go and has none; it glows"
+ ],
+ "missing_voices": 0,
+ "checks": {
+  "problems": [
+   "S11 sentence 2: part 'Carbon' gos here but the line does not name it (dikhaya = bola)",
+   "S1: the photo asks for a 'diorama'; a photo shows the real thing where it is, at its real size (a real dam and its turbine, not a model of them)",
+   "S2: the photo asks for a 'diorama'; a photo shows the real thing where it is, at its real size (a real dam and its turbine, not a model of them)",
+   "S1 sentence 1: glucose moves but the line neither names it nor speaks of moving (rule E8); remove the move: the light, labels and camera keep the picture alive",
+   "S1 sentence 3: spark moves but the line neither names it nor speaks of moving (rule E8); remove the move: the light, labels and camera keep the picture alive",
+   "S1 sentence 3: spark moves but the line neither names it nor speaks of moving (rule E8); remove the move: the light, labels and camera keep the picture alive",
+   "S2 sentence 1: dot moves but the line neither names it nor speaks of moving (rule E8); remove the move: the light, labels and camera keep the picture alive",
+   "S9 sentence 2: drop moves but the line neither names it nor speaks of moving (rule E8); remove the move: the light, labels and camera keep the picture alive",
+   "S9 sentence 2: drop moves but the line neither names it nor speaks of moving (rule E8); remove the move: the light, labels and camera keep the picture alive",
+   "S7: an aside is an everyday picture, a photo of the analogy's own thing",
+   "S7: dives into 'Fat molecule paas se', which the picture before does not show; a dive goes into a part that picture shows"
+  ],
+  "pictures": [
+   "picture naqsha: CF0 ring is \"turquoise\", but this book draws it amber (colour key from the golden film 11.6.3a, rule R14)"
+  ]
+ },
+ "fixes": [
+  "line 3 raasta: 'fats (baayein) → raaste ki shuruaat (neeche); proteins (daayein) → raaste ki shuruaat (neeche)' -> 'fats (baayein) → Energy ki chingari; proteins (daayein) → Energy ki chingari'",
+  "line 3 dekhna: \"'RESPIRE' shabd fat aur protein par ude; dono raaste ki or jaayein aur energy ki chingari dein\" -> \"'RESPIRE' shabd fat aur protein ke dabbon par ude; dono dabbon se energy ki chingari nikal kar upar uthe (yeh bhi jal kar energy dete hain)\"",
+  "line 7 dekhna: 'pehle station par fat ke saamne ✕; phir fat aur protein ki sawaariyan beech ke stationon par gaadi mein chadhein' -> 'pehle station par fat ke saamne ✕; phir fat aur protein ki sawaariyan platform par aage chal kar beech ke stationon (PGAL, Acetyl CoA) ke saamne aa kar ruk jaayein, abhi poore ke poore gaadi mein nahi chadhte'",
+  "line 17 dekhna: \"ek fatty acid ki lambi carbon zanjeer, aur uske ek sire par 'COOH' label chamke\" -> \"ek fatty acid ki lambi carbon zanjeer chamke; jis sire se woh glycerol se juda hai, usi sire par acid group ka label 'COOH' chamke; doosra sira khula\"",
+  "line 31 dekhna: 'glycerol aur PGAL bagal-bagal; dono ke teen-teen carbon gine jaayein, farq sirf phosphate ki jagah par chamke' -> 'glycerol aur PGAL bagal-bagal; dono ke teen-teen carbon gine jaayein; phir farq chamke: PGAL ke ek sire par narangi phosphate aur doosre sire par aldehyde (CHO), jahan glycerol ke sire par sirf OH hai'"
+ ],
+ "sawaal": {
+  "asked": 15,
+  "passed": 14,
+  "failed": [
+   "L10: 'ghusne ki jagahein' is on the screen — 'ghusne ki jagahein' not shown"
+  ],
+  "unchecked": 44
+ }
+}
