@@ -103,6 +103,15 @@ def _step_js() -> str:
             "return {t: performance.now(), playing: s.playing, last: last && {shot: last.shot, k: last.k, t: last.t}}; }")
 
 
+# the pictures decoded again before a frame is taken: at every new shot and once a second. On the VM a page's pictures
+# were dropped from Chromium's decoded-image memory while the clock stood still, and frames were taken before they came
+# back: job w10a-film-122a (22 December 2026) showed the plain stage in 13 stretches, and again when rendered alone,
+# while the same page rendered here, and its frames in film_look, showed every picture
+DECODE_JS = ("() => Promise.all([...document.querySelectorAll('img, image')].filter(i => i.decode)"
+             ".map(i => i.decode().catch(() => 0))).then(() => 0)")
+DECODE_EVERY = 25           # frames (one second at 25 fps)
+
+
 def line_starts(events: list, t0: float) -> list:
     """The player's line events from the play on, once each (play() announces the first line twice)."""
     starts = []
@@ -324,7 +333,12 @@ def render_part(page: Path, target: Path, fps: int = FPS, limit_s: float = 3600.
         now = t0 + film_t * 1000
         try:
             tab.evaluate(film_look.ANIM_JS)
+            seen_shot, state = -1, tab.evaluate(STEP_JS)
             while film_t < limit_s and not done:
+                this_shot = state["last"]["shot"] if state.get("last") else None
+                if this_shot != seen_shot or frames % DECODE_EVERY == 0:
+                    tab.evaluate(DECODE_JS)           # every picture of the stage decoded before its frame is taken
+                    seen_shot = this_shot
                 shot = cdp.send("Page.captureScreenshot", {"format": "jpeg", "quality": QUALITY,
                                                           "optimizeForSpeed": True})
                 enc.stdin.write(base64.b64decode(shot["data"]))
