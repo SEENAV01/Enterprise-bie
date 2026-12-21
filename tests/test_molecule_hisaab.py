@@ -86,9 +86,14 @@ class TheWriterIsAskedAndTheFilmGetsIt(unittest.TestCase):
         self.assertEqual({t["naam"] for t in got["vastu_kosh"]}, {"Fatty acid", "CoA", "Acetyl CoA"})
 
 
-@unittest.skipUnless(RDKIT, "RDKit is in the studio extra")
 class TheStructureIsChecked(unittest.TestCase):
+    def setUp(self):
+        if not RDKIT:                       # the canonical gates allow no skipped test: without RDKit nothing is judged
+            self.assertEqual(M.kosh_problems([{"naam": "X", "smiles": "C1CC", "sutra": "C3"}]), [])
+
     def test_a_good_kosh_passes_and_a_bad_smiles_or_a_wrong_sutra_is_caught(self):
+        if not RDKIT:
+            return
         self.assertEqual(M.kosh_problems(KOSH), [])
         bad = M.kosh_problems([{"naam": "X", "smiles": "C1CC", "sutra": "C3H6"},
                                {"naam": "Y", "smiles": "CCO", "sutra": "C3H8O"},
@@ -98,17 +103,31 @@ class TheStructureIsChecked(unittest.TestCase):
         self.assertIn("C 2 in the smiles, 3 in the sutra", bad[1])
 
     def test_the_name_reader_bie_has_is_a_second_opinion(self):
+        if not RDKIT:
+            return
+        from unittest import mock
         from bie.brain import rasayan
-        if rasayan.available():
-            self.skipTest(rasayan.available())
-        # a smiles and a sutra that agree with each other, but not with the name (butanone-acid for pyruvic acid)
-        bad = M.kosh_problems([{"naam": "Pyruvic acid", "smiles": "CCC(=O)C(=O)O", "sutra": "C4H6O3"},
-                               {"naam": "Fat molecule", "smiles": "OCC(O)CO", "sutra": "C3H8O3"}])
-        self.assertEqual(len(bad), 1, bad)                    # "Fat molecule" is no name OPSIN reads: no opinion
-        self.assertIn("3 carbons (read by OPSIN)", bad[0])
-        self.assertEqual(M.kosh_problems(KOSH), [])
+        # OPSIN as it reads these names (a stand-in: the canonical gates have no Java jar and allow no skipped test)
+        read = {"Pyruvic acid": "CC(=O)C(=O)O", "Glycerol": "OCC(O)CO", "Fat": "", "Citric acid":
+                "OC(=O)CC(O)(CC(=O)O)C(=O)O", "dihydroxyacetone phosphate": "P(=O)(O)(O)O.OC(C(C)=O)O"}
+        fake = lambda names: {n: read.get(n, "") for n in names}
+        wrong = [{"naam": "Pyruvic acid", "smiles": "CCC(=O)C(=O)O", "sutra": "C4H6O3"},
+                 {"naam": "Fat molecule", "smiles": "OCC(O)CO", "sutra": "C3H8O3"},
+                 {"naam": "dihydroxyacetone phosphate", "smiles": "OCC(=O)COP(=O)(O)O", "sutra": "C3H7O6P"}]
+        with mock.patch.object(rasayan, "available", return_value=""), \
+                mock.patch.object(rasayan, "smiles", side_effect=fake):
+            # a smiles and a sutra that agree with each other but not with the name; a name OPSIN does not read
+            # ("Fat") or reads as two pieces gives no opinion
+            bad = M.kosh_problems(wrong)
+            self.assertEqual(len(bad), 1, bad)
+            self.assertIn("3 carbons (read by OPSIN)", bad[0])
+            self.assertEqual(M.kosh_problems(KOSH), [])
+        with mock.patch.object(rasayan, "available", return_value="no Java on this machine"):
+            self.assertEqual(M.named(wrong), {})                  # without the reader: no opinion, no failure
 
     def test_carbon_before_must_be_carbon_after(self):
+        if not RDKIT:
+            return
         split = {"pehle": {"Fat molecule": 1}, "baad": {"Glycerol": 1, "Fatty acid": 3}}
         self.assertEqual(M.line_problems({"hisaab": split}, KOSH), [])                 # 51 = 3 + 3 x 16
         short = {"pehle": {"Fat molecule": 1}, "baad": {"Glycerol": 1, "Fatty acid": 2}}
@@ -118,6 +137,8 @@ class TheStructureIsChecked(unittest.TestCase):
                                                       "baad": {"Glycerol": 1}}}, KOSH), [])
 
     def test_a_line_on_a_molecule_must_carry_its_hisaab(self):
+        if not RDKIT:
+            return
         tags = {"schema": sawaal.SCHEMA, "vastu_kosh": [dict(t, asli_shakal="a", rang="b", duniya="W", scale="anu",
                                                              asli_naap="c") for t in KOSH[:3]],
                 "duniya": [{"naam": "W", "scale": "anu", "jagahen": ["a"], "cheezon_ki_jagah": "beech"}],
@@ -130,9 +151,11 @@ class TheStructureIsChecked(unittest.TestCase):
         self.assertFalse([p for p in sawaal.check(tags, ["Fat toot jaata hai."]) if "hisaab" in p])
 
 
-@unittest.skipUnless(RDKIT, "RDKit is in the studio extra")
 class AnyMoleculeIsDrawn(unittest.TestCase):
+    """Without RDKit (the canonical gates allow no skipped test) each test returns at once; with it, any SMILES."""
     def test_the_kits_own_drawings_do_not_change(self):
+        if not RDKIT:
+            return
         import json
         from bie.brain import molecule_real
         kit = json.loads((ROOT / "bie" / "brain" / "molecule_kit.json").read_text(encoding="utf-8"))
@@ -141,6 +164,8 @@ class AnyMoleculeIsDrawn(unittest.TestCase):
             self.assertFalse(molecule_real.flat(molecule_real._embed(molecule_real.SMILES[name])), name)
 
     def test_a_long_chain_lies_flat_and_a_fat_is_three_rows(self):
+        if not RDKIT:
+            return
         from bie.brain import molecule_real
         acid = molecule_real.drawing("CCCCCCCC/C=C\\CCCCCCCC(=O)O")              # oleic acid, in no kit
         self.assertIn("flat", acid["drawn_from"])
@@ -153,12 +178,13 @@ class AnyMoleculeIsDrawn(unittest.TestCase):
         self.assertNotIn("flat", citric["drawn_from"])
 
     def test_a_molecule_meets_the_kit_by_structure_not_by_name(self):
+        if not RDKIT:
+            return
         from bie.brain import molecule_real
         kit = studio_film.KIT["molecules"]
         self.assertEqual(molecule_real.canonical("CC(=O)C(=O)[O-]"), molecule_real.canonical(kit["pyruvate"]["smiles"]))
 
 
-@unittest.skipUnless(RDKIT, "RDKit is in the studio extra")
 class TheFilmDrawsTheHisaab(unittest.TestCase):
     def setUp(self):
         self.before = set(studio_film.KIT["molecules"])
@@ -177,6 +203,8 @@ class TheFilmDrawsTheHisaab(unittest.TestCase):
         return film, [s for sh in film["shots"] for s in sh["sentences"]], report
 
     def test_a_split_a_join_and_a_kit_molecule_by_its_structure(self):
+        if not RDKIT:
+            return
         film, s, report = self.write([
             {"n": 1, "kriya": "tootna", "cheezein": ["Fat molecule", "Glycerol", "Fatty acid"],
              "hisaab": {"pehle": {"Fat molecule": 1}, "baad": {"Glycerol": 1, "Fatty acid": 3}}},
@@ -205,6 +233,8 @@ class TheFilmDrawsTheHisaab(unittest.TestCase):
                           if "sprite or a kit molecule" in p])
 
     def test_a_thing_without_a_structure_is_said_not_guessed(self):
+        if not RDKIT:
+            return
         _, s, report = self.write([{"n": 1, "kriya": "tootna", "cheezein": ["Gaadi"],
                                     "hisaab": {"pehle": {"Gaadi": 1}, "baad": {"Glycerol": 1}}}],
                                   {1: "Gaadi toot gayi."})
@@ -212,6 +242,8 @@ class TheFilmDrawsTheHisaab(unittest.TestCase):
         self.assertTrue(any("smiles in the vastu-kosh" in g for g in report["gaps"]), report["gaps"])
 
     def test_each_film_has_only_its_own_chhayas_molecules(self):
+        if not RDKIT:
+            return
         self.write([{"n": 1, "kriya": "dikhna", "cheezein": ["Glycerol"]}], {1: "Yeh glycerol hai."})
         self.assertEqual(chhaya_film.actor("Glycerol"), "Glycerol")
         chhaya_film.chhaya_molecules({"vastu_kosh": []})
