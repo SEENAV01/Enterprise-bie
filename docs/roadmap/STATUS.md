@@ -183,6 +183,17 @@ chapter end to end, for the real baseline. Books and courses work only where a s
   - **Test, not proof.** On 12.6b's chhaya with hisaab written in by Claude as a stand-in, all 8 break and join lines
     became splits and meetings with no name table. The proof is heading 12.2: its chhaya and film made by BIE with no code
     change between, measured on lines shown and lines not shown.
+  - **12.2, the unseen-heading test (jobs w10 and w10a–w10f, 21–22 December; INTEGRATED for molecules).**
+    - **Chhaya.** BIE's writer gave 28 molecules their smiles and sutra; code found all of them right.
+      Its hisaab covered 45 of the 53 break and join lines; the other 8 are not molecules (an analogy's box, potatoes).
+    - **Films.** All 45 molecule lines were shown by the engine; the gap report named no molecule line.
+    - **Not ready (for_navin false on all six):**
+      - 44 unshown, mostly from tables again: 24 screen words and 11 counters;
+      - 318 problems;
+      - 12.2a's MP4 empty in 13 stretches while its page shows them.
+    - **Cost.** About 82 M Claude tokens for the heading (12.6: 133 M); 295 job-minutes, about 3.4 hours on the VM.
+    - **Next rules (PR #536).** Counter cards, word parts, marks and said-only hisaab took the six re-formed films from
+      44 unshown to 12. 12.2 is now seen for those rules.
 - **The goal and three tracks (Navin, 21 December 2026; ROADMAP "Agreed on 21 December 2026").** A Class 11 Biology-length
   book end to end at his quality with a feature-rich experience, at most 50 % of the week's tokens (best 30 %) and at most
   72 hours (best 48) on today's setup. All work runs in three tracks: (1) production never stops (12.6 end to end now);

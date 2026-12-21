@@ -7461,6 +7461,12 @@ Research record (register form, in proportion).
 - **Limits.** A thing with no structure (a train, a cell) is still a picture's; the split's layout is plain; RDKit and
   OPSIN must be on the machine (without them the checks are skipped, not failed).
 - **Next.** Heading 12.2, never filmed: chhaya and film by BIE, no code change between; lines shown and not shown.
+- **Result on 12.2 (22 December).** 45 of 45 molecule break and join lines shown, from the writer's own smiles and
+  hisaab, with 28 molecules no kit had (all passed RDKit, sutra and carbon checks). The films were still not ready. Of
+  the 44 unshown, 35 came from tables again (screen words, counters). The rules of PR #536 take them to 12 on re-forming.
+  12.2a's MP4 lost its pictures in 13 stretches; that render fault stays open.
+- **Lesson.** Every table in the film code is a place where the next chapter fails. Each new rule is written for any
+  chapter and measured on a heading it was not made on.
 
 ## 21 December 2026: pakdo to theek karo, and the istemal record (PRs #531, #532; jobs w8a to w8g; research register)
 
