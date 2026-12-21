@@ -1,0 +1,74 @@
+{
+ "problems": [],
+ "rounds": [
+  {
+   "round": 1,
+   "problems": []
+  }
+ ],
+ "usage": {
+  "input_tokens": 4786,
+  "output_tokens": 783
+ },
+ "notes": {
+  "cards": [
+   {
+    "label": "Glucose hai favoured substrate",
+    "text": "Respiratory substrate woh molecule hai jo respiration mein oxidise hokar energy deta hai. Glucose respiration ka favoured substrate hai; iska matlab yeh nahi ki sirf glucose hi use ho sakta hai.",
+    "covers": [
+     0
+    ]
+   },
+   {
+    "label": "Carbohydrates ka common entry",
+    "text": "Carbohydrates respiration mein use hone se pehle usually glucose mein convert hote hain. Jaise starch tootkar glucose deta hai, aur glucose glycolysis mein enter karta hai.",
+    "covers": [
+     0
+    ]
+   },
+   {
+    "label": "Usually, hamesha nahi",
+    "text": "Sucrose ko invertase enzyme glucose aur fructose mein todta hai. Glucose se glucose-6-phosphate banta hai; fructose, fructose-6-phosphate bankar glycolysis mein jud sakta hai—pehle free glucose banna zaroori nahi.",
+    "covers": [
+     0
+    ]
+   },
+   {
+    "label": "Sugar ka carbon, tel mein",
+    "text": "Sugar ka carbon glycolysis se pyruvic acid aur phir acetyl CoA tak pahunch sakta hai. Fatty acids banane ki zaroorat ho toh acetyl CoA unki synthesis ke liye use hota hai; saara carbon CO₂ tak oxidise hona zaroori nahi.",
+    "covers": [
+     0
+    ]
+   }
+  ],
+  "scene": [
+   {
+    "who": "Asha",
+    "line": "Glucose favoured hai, toh beej mein aayi sugar poori jal jaayegi?"
+   },
+   {
+    "who": "Teacher",
+    "line": "Nahi. Favoured substrate ka matlab pasandida respiratory fuel hai, har sugar molecule ka poora oxidation nahi."
+   },
+   {
+    "who": "Dev",
+    "line": "Toh acetyl CoA hamesha Krebs' cycle mein nahi jaata?"
+   },
+   {
+    "who": "Teacher",
+    "line": "Bilkul. Fatty acids banane hon, toh acetyl CoA unki synthesis mein lag sakta hai. Isi tarah sugar ka carbon tel mein pahunchta hai."
+   }
+  ],
+  "remember": "Glucose favoured respiratory substrate hai; carbohydrates usually pehle glucose bante hain—usually ka matlab hamesha nahi.",
+  "check": {
+   "question": "Ek beej mein sucrose se mila fructose, free glucose bane bina glycolysis mein enter karta hai. Kya isse carbohydrate entry ka rule galat ho gaya?",
+   "choices": [
+    "Haan, har carbohydrate ko pehle free glucose banna hi chahiye.",
+    "Nahi, rule mein usually hai; fructose, fructose-6-phosphate par jud sakta hai.",
+    "Haan, isse pata chalta hai ki glucose respiratory substrate nahi hai."
+   ],
+   "correct": 1,
+   "explanation": "Usually conversion ek common route batata hai, compulsory route nahi. Fructose glycolysis ke intermediate fructose-6-phosphate ke roop mein enter kar sakta hai."
+  }
+ }
+}

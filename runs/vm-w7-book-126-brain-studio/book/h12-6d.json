@@ -1,0 +1,82 @@
+{
+ "problems": [],
+ "rounds": [
+  {
+   "round": 1,
+   "problems": []
+  }
+ ],
+ "usage": {
+  "input_tokens": 4720,
+  "output_tokens": 785
+ },
+ "notes": {
+  "cards": [
+   {
+    "label": "Catabolic kyun maana gaya?",
+    "text": "Catabolism mein complex molecules tootkar simpler molecules bante hain. Respiration mein substrates ka breakdown hota hai, isliye respiratory process aur pathway ko traditionally catabolic maana gaya.",
+    "covers": [
+     0
+    ]
+   },
+   {
+    "label": "Sirf breakdown nahi",
+    "text": "Respiratory pathway ko sirf catabolic kehna adhura hai. Iske intermediates naye molecules banane, yaani anabolism, ke liye bhi raw material dete hain; isliye pathway amphibolic hai—catabolism aur anabolism dono se juda.",
+    "covers": [
+     1
+    ]
+   },
+   {
+    "label": "Entry aur exit points",
+    "text": "Alag substrates breakdown ke baad jin compounds ke roop mein respiratory pathway mein enter karte hain, unhi compounds ko substrates ki synthesis ke liye withdraw bhi kiya ja sakta hai. Withdraw ka matlab hai compound ko pathway se nikaalkar biosynthesis mein lagana.",
+    "covers": [
+     2
+    ]
+   },
+   {
+    "label": "Acetyl CoA ka need-switch",
+    "text": "Fatty acids ke breakdown se acetyl CoA milta hai, jo aage respiration mein use ho sakta hai. Lekin fatty acids banane hon, toh acetyl CoA ko respiratory pathway se withdraw karke unki synthesis mein lagaya jaata hai.",
+    "covers": [
+     1,
+     2
+    ]
+   },
+   {
+    "label": "Sugar se stored oil",
+    "text": "Sugar se glycolysis mein pyruvic acid aur phir acetyl CoA banta hai. Oil banate beej mein acetyl CoA ka hissa Krebs’ cycle mein jaane ke bajay fatty acid synthesis mein lagta hai; fatty acids glycerol se judkar fat banate hain.",
+    "covers": [
+     2
+    ]
+   }
+  ],
+  "scene": [
+   {
+    "who": "Dev",
+    "line": "Fatty acids banane hain, toh acetyl CoA ko Krebs’ cycle poori karni hogi?"
+   },
+   {
+    "who": "Teacher",
+    "line": "Nahi. Fatty acid synthesis ke liye acetyl CoA pathway se withdraw hota hai; us carbon ko pehle CO₂ tak todna zaroori nahi."
+   },
+   {
+    "who": "Asha",
+    "line": "Toh breakdown ke entry compounds hi synthesis ke exit compounds bhi ho sakte hain?"
+   },
+   {
+    "who": "Teacher",
+    "line": "Bilkul! Yahi connection dikhata hai ki respiratory pathway sirf catabolic nahi, amphibolic hai."
+   }
+  ],
+  "remember": "Breakdown ke liye entry, synthesis ke liye withdrawal—respiratory pathway catabolism aur anabolism dono se judkar amphibolic banta hai.",
+  "check": {
+   "question": "Ek beej sugar le raha hai aur fatty acids jama kar raha hai. Kaunsa carbon-flow is need ko seedhe support karega?",
+   "choices": [
+    "Sugar → pyruvic acid → acetyl CoA → fatty acid synthesis",
+    "Sugar → acetyl CoA → poora oxidation to CO₂ → usi acetyl CoA se fatty acids",
+    "Fatty acids → acetyl CoA → sirf energy production"
+   ],
+   "correct": 0,
+   "explanation": "Sugar se bana acetyl CoA respiratory pathway se withdraw hokar fatty acid synthesis ka raw material deta hai. Yahan breakdown ka intermediate anabolism ko support karta hai."
+  }
+ }
+}

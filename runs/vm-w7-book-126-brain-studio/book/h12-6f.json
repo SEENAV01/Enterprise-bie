@@ -1,0 +1,89 @@
+{
+ "problems": [],
+ "rounds": [
+  {
+   "round": 1,
+   "problems": []
+  }
+ ],
+ "usage": {
+  "input_tokens": 4882,
+  "output_tokens": 1010
+ },
+ "notes": {
+  "cards": [
+   {
+    "label": "Ek connected metabolic network",
+    "text": "Figure ka common upper connector Fats, Carbohydrates aur Proteins ko jodta hai: teeno respiration ke substrates de sakte hain. Ye alag-thalag raaste nahi; inke breakdown products common intermediates par milte hain.",
+    "covers": [
+     0
+    ]
+   },
+   {
+    "label": "Fats ke do entry points",
+    "text": "Fats tootkar fatty acids aur glycerol dete hain. Fatty acids ka breakdown acetyl CoA deta hai; glycerol conversion ke baad triose-phosphate level par judta hai. Figure mein fatty-acid branch acetyl CoA tak jaati hai, jabki neeche ke extra arrows triose-phosphate level ki taraf hain, bina drawn junction ke.",
+    "covers": [
+     0
+    ]
+   },
+   {
+    "label": "Carbohydrate se pyruvic acid",
+    "text": "Carbohydrates → simple sugars, jaise glucose → glucose 6-phosphate → fructose 1,6-bisphosphate; unlabelled arrows beech ki reactions ko short mein dikhate hain. 6-carbon fructose 1,6-bisphosphate se 3-carbon DHAP aur glyceraldehyde 3-phosphate, ya PGAL, bante hain. DHAP ⇌ PGAL; PGAL aage pyruvic acid deta hai.",
+    "covers": [
+     0
+    ]
+   },
+   {
+    "label": "Protein entry aur common route",
+    "text": "Proteins tootkar amino acids dete hain; amino group hatne ke baad unka carbon skeleton respiratory pathway mein enter kar sakta hai. Figure amino acids ki entry pyruvic acid par dikhata hai, lekin alag amino acids acetyl CoA ya Krebs' cycle intermediates bhi de sakte hain. Pyruvic acid → acetyl CoA → Krebs' cycle common onward route hai.",
+    "covers": [
+     0
+    ]
+   },
+   {
+    "label": "Exit se biosynthesis",
+    "text": "Fatty acids banane ki zaroorat ho toh acetyl CoA respiratory route se withdraw hokar unki synthesis mein lagta hai; use sirf energy ke liye oxidise karna zaroori nahi. Breakdown ko catabolism aur synthesis ko anabolism kehte hain. Dono se juda hone ke kaaran respiratory pathway amphibolic hai.",
+    "covers": [
+     0
+    ]
+   },
+   {
+    "label": "Arrows ka sahi matlab",
+    "text": "DHAP ⇌ PGAL ke alawa figure ke arrows mainly breakdown ki direction dikhate hain; biosynthesis ka matlab har arrow ko ulta chalana nahi hai. Krebs' cycle se CO₂ release hoti hai, lekin figure mein uske paas dikhaya H₂O asal mein ETS ke end par oxygen ke electrons aur H⁺ lene se banta hai.",
+    "covers": [
+     0
+    ]
+   }
+  ],
+  "scene": [
+   {
+    "who": "Asha",
+    "line": "Fatty acids banane hain, toh acetyl CoA ko pehle Krebs' cycle mein bhejenge?"
+   },
+   {
+    "who": "Teacher",
+    "line": "Nahi. Acetyl CoA ko respiratory route se withdraw karke fatty acid synthesis mein use kar sakte hain."
+   },
+   {
+    "who": "Dev",
+    "line": "Toh fatty acid breakdown ke saare arrows bas reverse ho jaayenge?"
+   },
+   {
+    "who": "Teacher",
+    "line": "Nahi, synthesis ka apna reaction route hota hai. Common intermediates breakdown aur synthesis ko jodte hain—isi liye respiration amphibolic hai."
+   }
+  ],
+  "remember": "Respiration sirf todta nahi: intermediates ke entry-exit se catabolism aur anabolism dono judte hain—isi liye amphibolic.",
+  "check": {
+   "question": "Ek cell ko ab fatty acids banane hain aur acetyl CoA available hai. Kaunsa change respiration ki amphibolic nature dikhata hai?",
+   "choices": [
+    "Saara acetyl CoA Krebs' cycle mein oxidise ho.",
+    "Kuch acetyl CoA withdraw hokar fatty acid synthesis mein lage.",
+    "Fatty acid breakdown ki har reaction automatically reverse ho.",
+    "Acetyl CoA pehle CO₂ bane, phir directly fatty acids bane."
+   ],
+   "correct": 1,
+   "explanation": "Wahi intermediate energy-producing breakdown ya biosynthesis mein use ho sakta hai. Acetyl CoA ka synthesis ke liye withdrawal anabolic link dikhata hai."
+  }
+ }
+}

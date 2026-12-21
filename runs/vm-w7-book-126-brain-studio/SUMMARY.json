@@ -1,0 +1,99 @@
+{
+ "schema": "bie.studio-run/1",
+ "section": "studio",
+ "stage": "book",
+ "status": "ok",
+ "maker": "codex on the ChatGPT plan (read-only, no shell)",
+ "cost": {
+  "total_inr": 0.0
+ },
+ "error": null,
+ "plan_usage_before": {
+  "rateLimits.primary.usedPercent": 7,
+  "rateLimits.primary.windowDurationMins": 10080,
+  "rateLimits.primary.resetsAt": 1798339957,
+  "rateLimits.planType": "prolite",
+  "rateLimitsByLimitId.codex.primary.usedPercent": 7,
+  "rateLimitsByLimitId.codex.primary.windowDurationMins": 10080,
+  "rateLimitsByLimitId.codex.primary.resetsAt": 1798339957,
+  "rateLimitsByLimitId.codex.planType": "prolite",
+  "rateLimitResetCredits.availableCount": 1
+ },
+ "book": [
+  {
+   "qid": "h12-6a",
+   "question": "Patti ne beej ko sugar bheji, par beej mein tel bhar gaya; toh sugar se tel bana kaise?",
+   "cards": 4,
+   "picture": false,
+   "maker_rounds": 1,
+   "problems": []
+  },
+  {
+   "qid": "h12-6b",
+   "question": "Entry-exit network respiration ko amphibolic kaise banata hai?",
+   "cards": 5,
+   "picture": false,
+   "maker_rounds": 1,
+   "problems": []
+  },
+  {
+   "qid": "h12-6c",
+   "question": "Entry-exit network respiration ko amphibolic kaise banata hai?",
+   "cards": 5,
+   "picture": false,
+   "maker_rounds": 1,
+   "problems": []
+  },
+  {
+   "qid": "h12-6d",
+   "question": "Entry-exit network respiration ko amphibolic kaise banata hai?",
+   "cards": 5,
+   "picture": false,
+   "maker_rounds": 1,
+   "problems": []
+  },
+  {
+   "qid": "h12-6e",
+   "question": "Entry-exit network respiration ko amphibolic kaise banata hai?",
+   "cards": 6,
+   "picture": false,
+   "maker_rounds": 1,
+   "problems": []
+  },
+  {
+   "qid": "h12-6f",
+   "question": "Entry-exit network respiration ko amphibolic kaise banata hai?",
+   "cards": 6,
+   "picture": false,
+   "maker_rounds": 1,
+   "problems": []
+  },
+  {
+   "qid": "h12-6g",
+   "question": "Entry-exit network respiration ko amphibolic kaise banata hai?",
+   "cards": 7,
+   "picture": false,
+   "maker_rounds": 1,
+   "problems": []
+  }
+ ],
+ "sections": 7,
+ "usage": {
+  "input_tokens": 33613,
+  "output_tokens": 6108
+ },
+ "model": "gpt-6.1-sol",
+ "film_from": "",
+ "plan_usage_after": {
+  "rateLimits.primary.usedPercent": 7,
+  "rateLimits.primary.windowDurationMins": 10080,
+  "rateLimits.primary.resetsAt": 1798339957,
+  "rateLimits.planType": "prolite",
+  "rateLimitsByLimitId.codex.primary.usedPercent": 7,
+  "rateLimitsByLimitId.codex.primary.windowDurationMins": 10080,
+  "rateLimitsByLimitId.codex.primary.resetsAt": 1798339957,
+  "rateLimitsByLimitId.codex.planType": "prolite",
+  "rateLimitResetCredits.availableCount": 1
+ },
+ "minutes": 2.8
+}

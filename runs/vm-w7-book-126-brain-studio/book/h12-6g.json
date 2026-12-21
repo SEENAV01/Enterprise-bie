@@ -1,0 +1,100 @@
+{
+ "problems": [],
+ "rounds": [
+  {
+   "round": 1,
+   "problems": []
+  }
+ ],
+ "usage": {
+  "input_tokens": 4766,
+  "output_tokens": 1117
+ },
+ "notes": {
+  "cards": [
+   {
+    "label": "Alag fuel, alag entry",
+    "text": "Glucose respiration ka most favoured substrate hai; zyadatar carbohydrates pehle glucose bante hain. Glucose glycolysis ke shuru se chalta hai, jabki fructose, fructose-6-phosphate bankar judta hai. Har fuel ko glucose wale pehle kadam se chalna zaroori nahi.",
+    "covers": [
+     0,
+     1
+    ]
+   },
+   {
+    "label": "Fatty acids ka shortcut",
+    "text": "Fats tootkar fatty acids aur glycerol dete hain. Fatty acids ke breakdown se acetyl CoA banta hai, jo Krebs' cycle mein enter karta hai. Unke carbon glycolysis ya pyruvic acid wale kadam se hokar nahi aate.",
+    "covers": [
+     0,
+     1
+    ]
+   },
+   {
+    "label": "Glycerol ka alag raasta",
+    "text": "Glycerol, PGAL bankar glycolysis mein judta hai; PGAL ka naam phosphoglyceraldehyde hai. Iske carbon glycolysis ka bacha hissa paar karke pyruvic acid, phir acetyl CoA aur Krebs' cycle tak pahunchte hain.",
+    "covers": [
+     0,
+     1
+    ]
+   },
+   {
+    "label": "Amino acids ki entries",
+    "text": "Proteases proteins ko amino acids mein todte hain. Deamination mein amino group hatne ke baad bacha carbon skeleton, amino acid ke hisaab se pyruvic acid, acetyl CoA ya Krebs' cycle ke intermediates ke roop mein judta hai.",
+    "covers": [
+     1
+    ]
+   },
+   {
+    "label": "Amphibolic ka exact matlab",
+    "text": "Catabolism mein molecules toot-te hain; anabolism mein naye molecules bante hain. Respiratory pathway breakdown ka raasta bhi hai aur biosynthesis ke liye intermediates ka source bhi, isliye ise amphibolic pathway kehte hain. Entry-exit network ka matlab har reaction ka seedha reverse hona nahi hai.",
+    "covers": [
+     1
+    ]
+   },
+   {
+    "label": "Sugar se beej ka tel",
+    "text": "Sarson ke developing beej mein sugar ke breakdown se acetyl CoA milta hai. Fatty acids banane ki zaroorat ho, toh acetyl CoA Krebs' cycle mein oxidise hone ke bajay fatty acid synthesis mein use ho sakta hai; fatty acids aur glycerol se fat banta hai.",
+    "covers": [
+     1
+    ]
+   },
+   {
+    "label": "Ugta beej, badli zaroorat",
+    "text": "Beej ugne par stored fat toot-ta hai: fatty acids phir acetyl CoA dete hain aur glycerol PGAL par judta hai. Glucose aur fat dono respiratory fuels hain, lekin unke oxidation mein O₂ ki khapat aur CO₂ ke release ka anupaat ek jaisa nahi hota.",
+    "covers": [
+     0,
+     1
+    ]
+   }
+  ],
+  "scene": [
+   {
+    "who": "Dev",
+    "line": "Fatty acids bhi pehle pyruvic acid banenge, phir acetyl CoA?"
+   },
+   {
+    "who": "Teacher",
+    "line": "Nahi. Fatty acids ka breakdown acetyl CoA deta hai; glycerol PGAL par judkar pyruvic acid tak jaata hai."
+   },
+   {
+    "who": "Asha",
+    "line": "Aur tel banana ho, toh acetyl CoA ko Krebs' cycle poori karni padegi?"
+   },
+   {
+    "who": "Teacher",
+    "line": "Nahi, use fatty acid synthesis ke liye liya ja sakta hai. Breakdown ke raaste se building material bhi milta hai—isi liye respiration amphibolic hai."
+   }
+  ],
+  "remember": "Fatty acids → acetyl CoA; glycerol → PGAL; breakdown + biosynthesis mein bhaagidaari = amphibolic pathway.",
+  "check": {
+   "question": "Developing beej ko sugar mil rahi hai, par ab fatty acids banane ki zaroorat badh gayi. Kaunsa badlaav is zaroorat ko seedhe support karega?",
+   "choices": [
+    "Har acetyl CoA ko Krebs' cycle mein poori tarah oxidise karna",
+    "Sugar se bane acetyl CoA ka kuch hissa fatty acid synthesis mein lagana",
+    "Fatty acids ko pehle glucose banakar glycolysis mein bhejna",
+    "Glycerol ko PGAL ke bajay seedhe Krebs' cycle mein bhejna"
+   ],
+   "correct": 1,
+   "explanation": "Acetyl CoA sirf oxidation ki entry nahi, fatty acid synthesis ka raw material bhi hai. Respiratory pathway se material ka yeh exit uski anabolic bhoomika dikhata hai."
+  }
+ }
+}

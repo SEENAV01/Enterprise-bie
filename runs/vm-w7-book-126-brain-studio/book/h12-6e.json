@@ -1,0 +1,89 @@
+{
+ "problems": [],
+ "rounds": [
+  {
+   "round": 1,
+   "problems": []
+  }
+ ],
+ "usage": {
+  "input_tokens": 5016,
+  "output_tokens": 820
+ },
+ "notes": {
+  "cards": [
+   {
+    "label": "Fatty acids ki entry",
+    "text": "Jab fatty acids respiratory substrate bante hain, toh pehle tootkar acetyl CoA banate hain. Acetyl CoA ke roop mein unka carbon respiratory pathway mein enter karta hai.",
+    "covers": [
+     0
+    ]
+   },
+   {
+    "label": "Synthesis ke liye exit",
+    "text": "Jab fatty acids banane ki zaroorat ho, acetyl CoA respiratory pathway se withdraw karke synthesis mein use hota hai. Yaani wahi molecule breakdown ke waqt entry aur synthesis ke waqt exit ka link hai.",
+    "covers": [
+     0
+    ]
+   },
+   {
+    "label": "Proteins ka bhi link",
+    "text": "Protein breakdown aur synthesis bhi respiratory intermediates se linked hain. Jaise α-ketoglutaric acid se amino acid glutamic acid ban sakta hai; amino acids protein synthesis mein kaam aate hain.",
+    "covers": [
+     0
+    ]
+   },
+   {
+    "label": "Catabolism aur anabolism",
+    "text": "Living organism ke andar molecules ko todne waale processes catabolism hain; naye molecules ki synthesis anabolism hai. Fatty acid breakdown catabolic hai, jabki fatty acid synthesis anabolic hai.",
+    "covers": [
+     1
+    ]
+   },
+   {
+    "label": "Amphibolic kyun kehte hain",
+    "text": "Respiratory pathway breakdown bhi karta hai aur synthesis ke liye intermediates bhi deta hai. Dono—catabolism aur anabolism—mein involvement ke kaaran ise sirf catabolic nahi, amphibolic pathway kehna behtar hai.",
+    "covers": [
+     1
+    ]
+   },
+   {
+    "label": "Synthesis reverse breakdown nahi",
+    "text": "Acetyl CoA common link hone ka matlab yeh nahi ki fatty acid breakdown ke steps bas ulte chalenge. Fatty acid synthesis ke apne alag steps aur enzymes hote hain.",
+    "covers": [
+     0,
+     1
+    ]
+   }
+  ],
+  "scene": [
+   {
+    "who": "Dev",
+    "line": "Fatty acids banane hain, toh acetyl CoA ko bhi poora respiratory pathway mein jala denge?"
+   },
+   {
+    "who": "Teacher",
+    "line": "Nahi. Synthesis ke liye acetyl CoA pathway se withdraw hoga—uska carbon fatty acids banane mein lagega."
+   },
+   {
+    "who": "Asha",
+    "line": "Toh respiration mein synthesis bhi hoti hai, matlab breakdown ke steps reverse chalenge?"
+   },
+   {
+    "who": "Teacher",
+    "line": "Nahi, synthesis ke steps alag hain. Respiratory pathway raw material deta hai; breakdown aur synthesis dono se yeh link hi use amphibolic banata hai."
+   }
+  ],
+  "remember": "Fatty acids tootkar acetyl CoA se enter karte hain, banne ke liye acetyl CoA withdraw karte hain: catabolism + anabolism = amphibolic.",
+  "check": {
+   "question": "Ek developing seed ko fatty acids banane hain. Acetyl CoA ka kaunsa use respiratory pathway ki anabolic involvement dikhayega?",
+   "choices": [
+    "Acetyl CoA ko aage oxidise karke energy nikaalna",
+    "Acetyl CoA ko pathway se withdraw karke fatty acid synthesis mein lagana",
+    "Fatty acids ko todkar aur acetyl CoA banana"
+   ],
+   "correct": 1,
+   "explanation": "Synthesis anabolism hai. Acetyl CoA ko withdraw karke fatty acids banana dikhata hai ki respiratory pathway synthesis ke liye bhi raw material deta hai."
+  }
+ }
+}

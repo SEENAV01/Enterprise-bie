@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BIE Living Book</title>
+<style>
+:root{--paper:#eef0e4;--card:#f8f7f0;--ink:#1d2f27;--mute:#56685f;--line:#d6dacb;--tint:#3f7d4e;--gold:#b8892b;--ok:#2f7d4a;--bad:#b4462f}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.55}
+button{font:inherit;color:inherit;cursor:pointer}a{color:inherit}
+.top{position:sticky;top:0;z-index:5;background:rgba(248,247,240,.96);border-bottom:2px solid var(--tint);display:flex;justify-content:space-between;align-items:center;padding:10px 16px}
+.brand b{display:block;font-size:1.05rem}.brand small{font-size:.62rem;letter-spacing:.16em;font-weight:700}
+.top a{font-weight:600;font-size:.9rem;text-decoration:none}
+.wrap{max-width:1080px;margin:0 auto;padding:0 16px 60px}
+h1,h2{font-family:Georgia,"Times New Roman",serif;font-weight:400;line-height:1.15}
+.hero h1{font-size:clamp(2rem,6vw,3.2rem);margin:28px 0 8px}.hero p{font-size:1.1rem;color:var(--mute);margin:0 0 18px}
+.map{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;margin:8px 0 26px}
+.pill{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px}
+.pill h3{margin:0;font-size:1rem;color:var(--tint)}.pill p{margin:2px 0 8px;font-size:.88rem;color:var(--mute)}
+.pill a{display:block;text-decoration:none;font-size:.9rem;padding:5px 0;border-top:1px solid var(--line)}.pill a b{color:var(--gold);font-size:.75rem;margin-right:6px}
+section.q{border-top:1px solid var(--line);padding:26px 0 8px;scroll-margin-top:64px}
+.eyebrow{font-size:.74rem;letter-spacing:.14em;font-weight:700;color:var(--tint)}
+section.q h2{font-size:clamp(1.5rem,4.4vw,2.2rem);margin:6px 0 6px}.hook{font-style:italic;color:var(--mute);margin:0 0 12px}
+.links{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}.links a{text-decoration:none;border:1px solid var(--tint);color:var(--tint);border-radius:99px;padding:7px 14px;font-weight:600;font-size:.9rem}
+.links a.film{background:var(--tint);color:#fff}
+.grid{display:grid;grid-template-columns:1.25fr 1fr;gap:16px;align-items:start}
+@media (max-width:820px){.grid{grid-template-columns:1fr}}
+.fig{position:relative;border-radius:10px;overflow:hidden;background:#13231d}
+.fig .ph{position:relative;aspect-ratio:16/9}.fig img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.fig svg.ov{position:absolute;inset:0;width:100%;height:100%}.fig .dot{fill:none;stroke:#f3d48a;stroke-width:.35}.fig .lead{stroke:#f6ecd0;stroke-width:.18}
+.fig .pin{position:absolute;transform:translateY(-50%);background:rgba(16,34,27,.92);color:#fff;border:1px solid rgba(255,255,255,.5);border-radius:5px;padding:2px 8px;font-size:clamp(.66rem,1.5vw,.85rem);font-weight:600;white-space:nowrap}
+.cap{background:#1d3328;color:#eef3ea;font-size:.88rem;padding:8px 12px}
+.diag{background:var(--card);border:1px solid var(--line);border-radius:10px;margin-top:12px;overflow:hidden}.diag svg{display:block;width:100%;height:auto;background:#fbfaf3}
+.diag .cap{background:transparent;color:var(--mute)}
+.keys{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin-top:12px}
+.keys summary{font-weight:600;cursor:pointer}.keys li{margin:4px 0}
+.cards{display:flex;flex-direction:column;gap:10px}
+.card{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:6px;padding:10px 14px}
+.card b{display:block;font-size:.95rem;margin-bottom:2px}.card span{font-size:.95rem}
+.scene{margin-top:16px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.scene h4,.rem h4,.chk h4{margin:0 0 8px;font-size:.72rem;letter-spacing:.14em;color:var(--tint)}
+.say{display:flex;gap:8px;margin:7px 0;align-items:flex-start}.say i{font-style:normal;font-weight:700;font-size:.78rem;min-width:4.6em;padding-top:3px}
+.say span{background:#fff;border:1px solid var(--line);border-radius:10px;padding:6px 10px;font-size:.94rem}
+.say.t{flex-direction:row-reverse;text-align:right}.say.t span{background:#e7efe2;border-color:#bcd2b6}.say.t i{color:var(--tint)}
+.rem{margin-top:14px;border:1px dashed var(--gold);border-radius:10px;padding:10px 14px;background:#fbf4e1}
+.chk{margin-top:14px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.chk p{margin:0 0 8px;font-weight:600}.chk .ch{display:flex;flex-direction:column;gap:6px}
+.chk button{text-align:left;background:#fff;border:1px solid var(--line);border-radius:9px;padding:9px 12px;min-height:44px}
+.chk button.ok{border-color:var(--ok);background:#e6f2e8}.chk button.bad{border-color:var(--bad);background:#f8e7e2}
+.chk .ex{margin-top:8px;font-size:.93rem;display:none}.chk.done .ex{display:block}
+</style></head>
+<body>
+<div class="top"><div class="brand"><b>BIE</b><small>THE LIVING BOOK</small></div><a href="#map">Chapter map</a></div>
+<div class="wrap"><div class="hero"><h1 id="title"></h1><p id="big"></p></div><div class="map" id="map"></div><div id="book"></div></div>
+<script>// BIE's small letters on screen (Navin's films, notes and games; 16 December 2026). The book reader writes a symbol's
+// small letter after "_" (A_y, v_av, n_f) and a raised one after "^" (x^2, 10^{-3}); a group in braces holds more. Every
+// player shows them as small letters below or above the line instead of the marks: a child should see A with a small y
+// below it, never "A_y". The same rule is in bie/brain/studio_marks.py (the voice says "A y"; tests keep the two alike).
+//
+// The book's ∆_f H (the enthalpy of formation) is ∆ with a small f, then H.
+// What stays as written: a run of underscores (a blank to fill, "____"), words joined by "_" (more than three letters
+// before it or a word of more than four after it: file_name, cause_effect), and any line holding a backtick (code).
+var BIEMarks = (function () {
+  'use strict';
+  // a symbol of at most three letters or digits (A, v, ΔH, mV, 10), perhaps with a raised or lowered digit or sign of its
+  // own (v², 2p¹), or a ∆ or closing bracket; then _ or ^; then a group in braces or a word of at most four letters or
+  // three digits (a raised one may start with a sign: 10^-3). A raised digit after the word belongs to the line (n_f²:
+  // n, a small f, squared); a word joined on by "_" is no small letter.
+  var MARK = /(?:(?<![\p{L}\p{Nd}_])([\p{L}\p{Nd}]{1,3}[⁰¹²³⁴-⁹⁺⁻₀-₉₊₋]{0,2})|([)∆]))(?:_|\^([+\-−]?))(?:\{([^{}\n]{1,12})\}|(\p{L}{1,4}|\p{Nd}{1,3})(?![\p{L}\p{Nd}_]))/gu;
+  var SVG = 'http://www.w3.org/2000/svg';
+  var SHIFT = {sub: 0.3, sup: -0.42}, SMALL = 0.7;   // in the line's own type size: how far down/up, and how small
+  var styled = false;
+
+  function parts(text) {
+    var s = text == null ? '' : String(text), out = [], at = 0, m;
+    if (s.indexOf('`') >= 0) return [{k: 't', s: s}];
+    MARK.lastIndex = 0;
+    while ((m = MARK.exec(s))) {
+      var raised = m[3] != null, group = (m[3] || '') + (m[4] != null ? m[4] : m[5]);
+      var before = s.slice(at, m.index) + (m[1] || m[2]);
+      if (out.length && out[out.length - 1].k === 't') out[out.length - 1].s += before;
+      else if (before) out.push({k: 't', s: before});
+      out.push({k: raised ? 'sup' : 'sub', s: group.replace(/^-/, '−')});
+      at = m.index + m[0].length;
+    }
+    if (at < s.length || !out.length) out.push({k: 't', s: s.slice(at)});
+    return out;   // written pieces never stand next to each other (the Python twin's parts() gives the same list)
+  }
+
+  function marked(text) {
+    var p = parts(text);
+    return p.length > 1 || p[0].k !== 't';
+  }
+
+  function plain(text) {
+    // the words without the marks, as a reader would say them: A_y -> "A y", x^2 -> "x 2"
+    return parts(text).map(function (p) { return p.k === 't' ? p.s : ' ' + p.s; }).join('');
+  }
+
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return {'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c];
+    });
+  }
+
+  function style() {
+    if (styled || typeof document === 'undefined' || !document.head) return;
+    styled = true;
+    var st = document.createElement('style');   // top is in the small letter's own size: SHIFT is in the line's
+    st.textContent = 'sub.bm,sup.bm{font-size:' + SMALL + 'em;line-height:0;position:relative;vertical-align:baseline}' +
+      'sub.bm{top:' + (SHIFT.sub / SMALL).toFixed(3) + 'em}sup.bm{top:' + (SHIFT.sup / SMALL).toFixed(3) + 'em}';
+    document.head.appendChild(st);
+  }
+
+  // escaped HTML with <sub>/<sup> for the marks: for pages that build their HTML as strings
+  function html(text) {
+    var p = parts(text);
+    if (p.length > 1 || p[0].k !== 't') style();
+    return p.map(function (q) { return q.k === 't' ? esc(q.s) : '<' + q.k + ' class="bm">' + esc(q.s) + '</' + q.k + '>'; }).join('');
+  }
+
+  // the nodes for a marked text: text and <sub>/<sup> in HTML; in SVG, <tspan>s that move the baseline (and, when more
+  // follows in the same line, one that brings it back)
+  function nodes(p, svg, more) {
+    var out = [];
+    if (svg) {
+      var now = 0;                                       // the baseline's shift so far, in the line's type size
+      p.forEach(function (q) {
+        var t = document.createElementNS(SVG, 'tspan'), size = q.k === 't' ? 1 : SMALL, to = SHIFT[q.k] || 0;
+        if (size !== 1) t.style.fontSize = size + 'em';
+        if (to !== now) t.setAttribute('dy', ((to - now) / size).toFixed(3) + 'em');
+        now = to;
+        t.textContent = q.s;
+        out.push(t);
+      });
+      if (more && now) {
+        var back = document.createElementNS(SVG, 'tspan');
+        back.setAttribute('dy', (-now).toFixed(3) + 'em');
+        back.textContent = '​';
+        out.push(back);
+      }
+      return out;
+    }
+    style();
+    p.forEach(function (q) {
+      if (q.k === 't') { out.push(document.createTextNode(q.s)); return; }
+      var e = document.createElement(q.k);
+      e.className = 'bm';
+      e.textContent = q.s;
+      out.push(e);
+    });
+    return out;
+  }
+
+  // fill an HTML element or an SVG <text>/<tspan> with the text; without marks this is exactly el.textContent = text
+  function fill(el, text) {
+    var s = text == null ? '' : String(text), p = parts(s);
+    el._raw = s;
+    if (p.length === 1 && p[0].k === 't') { el.textContent = s; return el; }
+    el.textContent = '';
+    nodes(p, el.namespaceURI === SVG, false).forEach(function (n) { el.appendChild(n); });
+    return el;
+  }
+
+  // the text an element was filled with (for pages that compare what is shown with what was asked)
+  function raw(el) {
+    return el && el._raw != null ? el._raw : (el ? el.textContent : '');
+  }
+
+  // for pages that write their HTML as strings in many places (the khel game): every text node put under ``root``, now
+  // or later, has its marks drawn; attributes, scripts, styles and form fields are left alone
+  var SKIP = {SCRIPT: 1, STYLE: 1, TEXTAREA: 1, INPUT: 1, OPTION: 1, SUB: 1, SUP: 1, TITLE: 1};
+  function mend(node) {
+    var s = node.data, parent = node.parentNode;
+    if (!parent || (s.indexOf('_') < 0 && s.indexOf('^') < 0) || SKIP[parent.nodeName.toUpperCase()] || parent.isContentEditable) return;
+    if (parent.classList && parent.classList.contains('bm-keep')) return;
+    var p = parts(s);
+    if (p.length === 1 && p[0].k === 't') return;
+    nodes(p, parent.namespaceURI === SVG, !!node.nextSibling).forEach(function (n) { parent.insertBefore(n, node); });
+    parent.removeChild(node);
+  }
+  function walk(root) {
+    if (!root) return;
+    if (root.nodeType === 3) { mend(root); return; }
+    if (root.nodeType !== 1 && root.nodeType !== 11) return;
+    var list = [], it = document.createTreeWalker(root, 4), n;
+    while ((n = it.nextNode())) list.push(n);
+    list.forEach(mend);
+  }
+  function watch(root) {
+    if (!root || typeof MutationObserver === 'undefined') return null;
+    walk(root);
+    var seen = new MutationObserver(function (changes) {
+      changes.forEach(function (c) {
+        if (c.type === 'characterData') mend(c.target);
+        else c.addedNodes.forEach(walk);
+      });
+    });
+    seen.observe(root, {childList: true, subtree: true, characterData: true});
+    return seen;
+  }
+
+  return {parts: parts, marked: marked, plain: plain, html: html, fill: fill, raw: raw, watch: watch};
+})();
+if (typeof module !== 'undefined' && module.exports) module.exports = BIEMarks;
+</script>
+<script>
+// a symbol's small letters (A_y, v_av, x^2) shown small below or above the line (bie/brain/studio_marks.js)
+const MK=window.BIEMarks||{fill:(e,s)=>{e.textContent=s==null?'':s;return e;},raw:e=>e.textContent};
+const B={"chapter": "12. Respiration in Plants", "big": "", "tint": "#3f7d4e", "pillars": [{"id": "12.6", "title": "12.6 AMPHIBOLIC PATHWAY", "line": "", "items": [{"qid": "h12-6a", "question": "Patti ne beej ko sugar bheji, par beej mein tel bhar gaya; toh sugar se tel bana kaise?", "hook": "Need-switch puzzle: fatty acids jalani nahi, banani hain—acetyl CoA ka kya hoga?", "notes": {"cards": [{"label": "Glucose hai favoured substrate", "text": "Respiratory substrate woh molecule hai jo respiration mein oxidise hokar energy deta hai. Glucose respiration ka favoured substrate hai; iska matlab yeh nahi ki sirf glucose hi use ho sakta hai.", "covers": [0]}, {"label": "Carbohydrates ka common entry", "text": "Carbohydrates respiration mein use hone se pehle usually glucose mein convert hote hain. Jaise starch tootkar glucose deta hai, aur glucose glycolysis mein enter karta hai.", "covers": [0]}, {"label": "Usually, hamesha nahi", "text": "Sucrose ko invertase enzyme glucose aur fructose mein todta hai. Glucose se glucose-6-phosphate banta hai; fructose, fructose-6-phosphate bankar glycolysis mein jud sakta hai—pehle free glucose banna zaroori nahi.", "covers": [0]}, {"label": "Sugar ka carbon, tel mein", "text": "Sugar ka carbon glycolysis se pyruvic acid aur phir acetyl CoA tak pahunch sakta hai. Fatty acids banane ki zaroorat ho toh acetyl CoA unki synthesis ke liye use hota hai; saara carbon CO₂ tak oxidise hona zaroori nahi.", "covers": [0]}], "scene": [{"who": "Asha", "line": "Glucose favoured hai, toh beej mein aayi sugar poori jal jaayegi?"}, {"who": "Teacher", "line": "Nahi. Favoured substrate ka matlab pasandida respiratory fuel hai, har sugar molecule ka poora oxidation nahi."}, {"who": "Dev", "line": "Toh acetyl CoA hamesha Krebs' cycle mein nahi jaata?"}, {"who": "Teacher", "line": "Bilkul. Fatty acids banane hon, toh acetyl CoA unki synthesis mein lag sakta hai. Isi tarah sugar ka carbon tel mein pahunchta hai."}], "remember": "Glucose favoured respiratory substrate hai; carbohydrates usually pehle glucose bante hain—usually ka matlab hamesha nahi.", "check": {"question": "Ek beej mein sucrose se mila fructose, free glucose bane bina glycolysis mein enter karta hai. Kya isse carbohydrate entry ka rule galat ho gaya?", "choices": ["Haan, har carbohydrate ko pehle free glucose banna hi chahiye.", "Nahi, rule mein usually hai; fructose, fructose-6-phosphate par jud sakta hai.", "Haan, isse pata chalta hai ki glucose respiratory substrate nahi hai."], "correct": 1, "explanation": "Usually conversion ek common route batata hai, compulsory route nahi. Fructose glycolysis ke intermediate fructose-6-phosphate ke roop mein enter kar sakta hai."}}, "figures": {"photo": null, "diagram": null, "keys": []}, "film": "", "game": ""}, {"qid": "h12-6b", "question": "Entry-exit network respiration ko amphibolic kaise banata hai?", "hook": "Need-switch puzzle: fatty acids jalani nahi, banani hain—acetyl CoA ka kya hoga?", "notes": {"cards": [{"label": "Alag substrates, alag entry", "text": "Glucose ke alawa doosre substrates bhi respire ho sakte hain, par woh pathway ke first step par enter nahi karte. Pehle woh kisi intermediate mein badalte hain, phir us intermediate ke point par pathway se judte hain.", "covers": [0]}, {"label": "Fat ke do raaste", "text": "Fats pehle glycerol aur fatty acids mein tootte hain. Dono ke entry points alag hain: glycerol glycolysis se judta hai, jabki fatty acids acetyl CoA bankar aage enter karte hain.", "covers": [1]}, {"label": "Fatty acids ki entry", "text": "Respire hone ke liye fatty acids pehle degrade hokar acetyl CoA banate hain. Iska 2-carbon acetyl group Krebs' cycle mein enter karta hai; fatty acids ko pehle glucose banana zaroori nahi.", "covers": [1]}, {"label": "Glycerol ki entry", "text": "Glycerol convert hokar PGAL, yaani 3-phosphoglyceraldehyde, ke roop mein respiratory pathway se judta hai. Yeh glycolysis ka 3-carbon intermediate hai, isliye glycerol glycolysis ke first step se nahi guzarta.", "covers": [0, 1]}, {"label": "Entry bhi, exit bhi", "text": "Fatty acids jalane hon toh unse acetyl CoA banta hai; fatty acids banane hon toh acetyl CoA pathway se withdraw hokar unki synthesis mein lagta hai. Breakdown ko catabolism aur synthesis ko anabolism kehte hain; dono se juda respiratory pathway isliye amphibolic hai.", "covers": [0, 1]}], "scene": [{"who": "Asha", "line": "Fatty acids banane hain, toh bhi unhe pehle acetyl CoA mein todenge?"}, {"who": "Teacher", "line": "Nahi! Jalane par fatty acids se acetyl CoA banta hai; banane par acetyl CoA unki synthesis ke liye liya jaata hai."}, {"who": "Dev", "line": "Toh respiratory pathway sirf molecules todne ka raasta nahi hai?"}, {"who": "Teacher", "line": "Bilkul. Iske intermediates breakdown se aate bhi hain aur synthesis ke liye nikalte bhi hain—isi wajah se yeh amphibolic hai."}], "remember": "Glycerol → PGAL; fatty acids → acetyl CoA; synthesis ke liye intermediates ka exit—respiration amphibolic.", "check": {"question": "Ek cell ko ab fatty acids jalane ke bajay banane hain. Respiratory pathway se uska sambandh kaise badlega?", "choices": ["Fatty acids ko PGAL mein todkar glycolysis mein bhejega.", "Acetyl CoA ko fatty acid synthesis ke liye withdraw karega.", "Glycerol ko bina badle Krebs' cycle mein bhejega.", "Har substrate ko pehle glucose mein badlega."], "correct": 1, "explanation": "Acetyl CoA sirf fatty acid breakdown ka product nahi, unki synthesis ka starting material bhi hai. Intermediates ka synthesis mein istemal pathway ka anabolic role dikhata hai."}}, "figures": {"photo": null, "diagram": null, "keys": []}, "film": "", "game": ""}, {"qid": "h12-6c", "question": "Entry-exit network respiration ko amphibolic kaise banata hai?", "hook": "Need-switch puzzle: fatty acids jalani nahi, banani hain—acetyl CoA ka kya hoga?", "notes": {"cards": [{"label": "Protein se amino acids", "text": "Proteases proteins ko degrade karke individual amino acids banate hain. Protein ka carbon skeleton respiratory pathway mein use hone se pehle amino acid ka deamination hota hai.", "covers": [0]}, {"label": "Deamination ka matlab", "text": "Amino acid se amino group hatana deamination hai. Iske baad bacha carbon skeleton apni structure ke hisaab se respiratory pathway mein enter karta hai.", "covers": [0]}, {"label": "Entry station alag hain", "text": "Har amino acid ka entry point ek jaisa nahi hota: deamination ke baad entry pyruvate, acetyl CoA ya Krebs’ cycle ke kisi stage par ho sakti hai. Alanine se pyruvate, glutamic acid se α-ketoglutaric acid aur aspartic acid se oxaloacetic acid banta hai.", "covers": [0]}, {"label": "Entry aur exit network", "text": "Fatty acids tootne par acetyl CoA ke through respiration mein enter karte hain. Lekin fatty acids banane ki zaroorat ho, toh acetyl CoA respiratory pathway se withdraw hokar unki synthesis mein use hota hai.", "covers": [0]}, {"label": "Amphibolic kyun kehte hain", "text": "Catabolism molecules ka breakdown hai; anabolism naye molecules ki synthesis hai. Respiratory pathway breakdown ke saath synthesis ke liye bhi intermediates deta hai, isliye yeh sirf catabolic nahi, amphibolic pathway hai.", "covers": [0]}], "scene": [{"who": "Dev", "line": "Protein toot gaya, toh saare amino acids seedhe Krebs’ cycle mein jayenge?"}, {"who": "Teacher", "line": "Nahi. Pehle deamination hoga; phir carbon skeleton ki structure tay karegi ki entry pyruvate, acetyl CoA ya Krebs’ cycle ke kisi stage par hogi."}, {"who": "Asha", "line": "Aur acetyl CoA ban gaya toh uska jalna pakka?"}, {"who": "Teacher", "line": "Nahi! Fatty acids banane ki zaroorat ho toh acetyl CoA synthesis ke liye withdraw ho sakta hai. Breakdown aur synthesis, dono se judna hi pathway ko amphibolic banata hai."}], "remember": "Proteases → amino acids → deamination → structure ke hisaab se entry; synthesis ke liye intermediates ka exit = amphibolic pathway.", "check": {"question": "Ek cell ko fatty acids banane hain aur protein-derived carbon bhi use karna hai. Kaunsa statement sahi hai?", "choices": ["Saare amino acids bina deamination ke Krebs’ cycle mein enter karenge.", "Acetyl CoA sirf breakdown mein use hoga, synthesis mein nahi.", "Amino acids deamination ke baad alag entry points le sakte hain; acetyl CoA fatty acid synthesis ke liye withdraw ho sakta hai."], "correct": 2, "explanation": "Amino acid ka carbon skeleton uska entry point tay karta hai. Acetyl CoA ka synthesis mein use dikhata hai ki respiratory pathway anabolic needs se bhi juda hai."}}, "figures": {"photo": null, "diagram": null, "keys": []}, "film": "", "game": ""}, {"qid": "h12-6d", "question": "Entry-exit network respiration ko amphibolic kaise banata hai?", "hook": "Need-switch puzzle: fatty acids jalani nahi, banani hain—acetyl CoA ka kya hoga?", "notes": {"cards": [{"label": "Catabolic kyun maana gaya?", "text": "Catabolism mein complex molecules tootkar simpler molecules bante hain. Respiration mein substrates ka breakdown hota hai, isliye respiratory process aur pathway ko traditionally catabolic maana gaya.", "covers": [0]}, {"label": "Sirf breakdown nahi", "text": "Respiratory pathway ko sirf catabolic kehna adhura hai. Iske intermediates naye molecules banane, yaani anabolism, ke liye bhi raw material dete hain; isliye pathway amphibolic hai—catabolism aur anabolism dono se juda.", "covers": [1]}, {"label": "Entry aur exit points", "text": "Alag substrates breakdown ke baad jin compounds ke roop mein respiratory pathway mein enter karte hain, unhi compounds ko substrates ki synthesis ke liye withdraw bhi kiya ja sakta hai. Withdraw ka matlab hai compound ko pathway se nikaalkar biosynthesis mein lagana.", "covers": [2]}, {"label": "Acetyl CoA ka need-switch", "text": "Fatty acids ke breakdown se acetyl CoA milta hai, jo aage respiration mein use ho sakta hai. Lekin fatty acids banane hon, toh acetyl CoA ko respiratory pathway se withdraw karke unki synthesis mein lagaya jaata hai.", "covers": [1, 2]}, {"label": "Sugar se stored oil", "text": "Sugar se glycolysis mein pyruvic acid aur phir acetyl CoA banta hai. Oil banate beej mein acetyl CoA ka hissa Krebs’ cycle mein jaane ke bajay fatty acid synthesis mein lagta hai; fatty acids glycerol se judkar fat banate hain.", "covers": [2]}], "scene": [{"who": "Dev", "line": "Fatty acids banane hain, toh acetyl CoA ko Krebs’ cycle poori karni hogi?"}, {"who": "Teacher", "line": "Nahi. Fatty acid synthesis ke liye acetyl CoA pathway se withdraw hota hai; us carbon ko pehle CO₂ tak todna zaroori nahi."}, {"who": "Asha", "line": "Toh breakdown ke entry compounds hi synthesis ke exit compounds bhi ho sakte hain?"}, {"who": "Teacher", "line": "Bilkul! Yahi connection dikhata hai ki respiratory pathway sirf catabolic nahi, amphibolic hai."}], "remember": "Breakdown ke liye entry, synthesis ke liye withdrawal—respiratory pathway catabolism aur anabolism dono se judkar amphibolic banta hai.", "check": {"question": "Ek beej sugar le raha hai aur fatty acids jama kar raha hai. Kaunsa carbon-flow is need ko seedhe support karega?", "choices": ["Sugar → pyruvic acid → acetyl CoA → fatty acid synthesis", "Sugar → acetyl CoA → poora oxidation to CO₂ → usi acetyl CoA se fatty acids", "Fatty acids → acetyl CoA → sirf energy production"], "correct": 0, "explanation": "Sugar se bana acetyl CoA respiratory pathway se withdraw hokar fatty acid synthesis ka raw material deta hai. Yahan breakdown ka intermediate anabolism ko support karta hai."}}, "figures": {"photo": null, "diagram": null, "keys": []}, "film": "", "game": ""}, {"qid": "h12-6e", "question": "Entry-exit network respiration ko amphibolic kaise banata hai?", "hook": "Need-switch puzzle: fatty acids jalani nahi, banani hain—acetyl CoA ka kya hoga?", "notes": {"cards": [{"label": "Fatty acids ki entry", "text": "Jab fatty acids respiratory substrate bante hain, toh pehle tootkar acetyl CoA banate hain. Acetyl CoA ke roop mein unka carbon respiratory pathway mein enter karta hai.", "covers": [0]}, {"label": "Synthesis ke liye exit", "text": "Jab fatty acids banane ki zaroorat ho, acetyl CoA respiratory pathway se withdraw karke synthesis mein use hota hai. Yaani wahi molecule breakdown ke waqt entry aur synthesis ke waqt exit ka link hai.", "covers": [0]}, {"label": "Proteins ka bhi link", "text": "Protein breakdown aur synthesis bhi respiratory intermediates se linked hain. Jaise α-ketoglutaric acid se amino acid glutamic acid ban sakta hai; amino acids protein synthesis mein kaam aate hain.", "covers": [0]}, {"label": "Catabolism aur anabolism", "text": "Living organism ke andar molecules ko todne waale processes catabolism hain; naye molecules ki synthesis anabolism hai. Fatty acid breakdown catabolic hai, jabki fatty acid synthesis anabolic hai.", "covers": [1]}, {"label": "Amphibolic kyun kehte hain", "text": "Respiratory pathway breakdown bhi karta hai aur synthesis ke liye intermediates bhi deta hai. Dono—catabolism aur anabolism—mein involvement ke kaaran ise sirf catabolic nahi, amphibolic pathway kehna behtar hai.", "covers": [1]}, {"label": "Synthesis reverse breakdown nahi", "text": "Acetyl CoA common link hone ka matlab yeh nahi ki fatty acid breakdown ke steps bas ulte chalenge. Fatty acid synthesis ke apne alag steps aur enzymes hote hain.", "covers": [0, 1]}], "scene": [{"who": "Dev", "line": "Fatty acids banane hain, toh acetyl CoA ko bhi poora respiratory pathway mein jala denge?"}, {"who": "Teacher", "line": "Nahi. Synthesis ke liye acetyl CoA pathway se withdraw hoga—uska carbon fatty acids banane mein lagega."}, {"who": "Asha", "line": "Toh respiration mein synthesis bhi hoti hai, matlab breakdown ke steps reverse chalenge?"}, {"who": "Teacher", "line": "Nahi, synthesis ke steps alag hain. Respiratory pathway raw material deta hai; breakdown aur synthesis dono se yeh link hi use amphibolic banata hai."}], "remember": "Fatty acids tootkar acetyl CoA se enter karte hain, banne ke liye acetyl CoA withdraw karte hain: catabolism + anabolism = amphibolic.", "check": {"question": "Ek developing seed ko fatty acids banane hain. Acetyl CoA ka kaunsa use respiratory pathway ki anabolic involvement dikhayega?", "choices": ["Acetyl CoA ko aage oxidise karke energy nikaalna", "Acetyl CoA ko pathway se withdraw karke fatty acid synthesis mein lagana", "Fatty acids ko todkar aur acetyl CoA banana"], "correct": 1, "explanation": "Synthesis anabolism hai. Acetyl CoA ko withdraw karke fatty acids banana dikhata hai ki respiratory pathway synthesis ke liye bhi raw material deta hai."}}, "figures": {"photo": null, "diagram": null, "keys": []}, "film": "", "game": ""}, {"qid": "h12-6f", "question": "Entry-exit network respiration ko amphibolic kaise banata hai?", "hook": "Need-switch puzzle: fatty acids jalani nahi, banani hain—acetyl CoA ka kya hoga?", "notes": {"cards": [{"label": "Ek connected metabolic network", "text": "Figure ka common upper connector Fats, Carbohydrates aur Proteins ko jodta hai: teeno respiration ke substrates de sakte hain. Ye alag-thalag raaste nahi; inke breakdown products common intermediates par milte hain.", "covers": [0]}, {"label": "Fats ke do entry points", "text": "Fats tootkar fatty acids aur glycerol dete hain. Fatty acids ka breakdown acetyl CoA deta hai; glycerol conversion ke baad triose-phosphate level par judta hai. Figure mein fatty-acid branch acetyl CoA tak jaati hai, jabki neeche ke extra arrows triose-phosphate level ki taraf hain, bina drawn junction ke.", "covers": [0]}, {"label": "Carbohydrate se pyruvic acid", "text": "Carbohydrates → simple sugars, jaise glucose → glucose 6-phosphate → fructose 1,6-bisphosphate; unlabelled arrows beech ki reactions ko short mein dikhate hain. 6-carbon fructose 1,6-bisphosphate se 3-carbon DHAP aur glyceraldehyde 3-phosphate, ya PGAL, bante hain. DHAP ⇌ PGAL; PGAL aage pyruvic acid deta hai.", "covers": [0]}, {"label": "Protein entry aur common route", "text": "Proteins tootkar amino acids dete hain; amino group hatne ke baad unka carbon skeleton respiratory pathway mein enter kar sakta hai. Figure amino acids ki entry pyruvic acid par dikhata hai, lekin alag amino acids acetyl CoA ya Krebs' cycle intermediates bhi de sakte hain. Pyruvic acid → acetyl CoA → Krebs' cycle common onward route hai.", "covers": [0]}, {"label": "Exit se biosynthesis", "text": "Fatty acids banane ki zaroorat ho toh acetyl CoA respiratory route se withdraw hokar unki synthesis mein lagta hai; use sirf energy ke liye oxidise karna zaroori nahi. Breakdown ko catabolism aur synthesis ko anabolism kehte hain. Dono se juda hone ke kaaran respiratory pathway amphibolic hai.", "covers": [0]}, {"label": "Arrows ka sahi matlab", "text": "DHAP ⇌ PGAL ke alawa figure ke arrows mainly breakdown ki direction dikhate hain; biosynthesis ka matlab har arrow ko ulta chalana nahi hai. Krebs' cycle se CO₂ release hoti hai, lekin figure mein uske paas dikhaya H₂O asal mein ETS ke end par oxygen ke electrons aur H⁺ lene se banta hai.", "covers": [0]}], "scene": [{"who": "Asha", "line": "Fatty acids banane hain, toh acetyl CoA ko pehle Krebs' cycle mein bhejenge?"}, {"who": "Teacher", "line": "Nahi. Acetyl CoA ko respiratory route se withdraw karke fatty acid synthesis mein use kar sakte hain."}, {"who": "Dev", "line": "Toh fatty acid breakdown ke saare arrows bas reverse ho jaayenge?"}, {"who": "Teacher", "line": "Nahi, synthesis ka apna reaction route hota hai. Common intermediates breakdown aur synthesis ko jodte hain—isi liye respiration amphibolic hai."}], "remember": "Respiration sirf todta nahi: intermediates ke entry-exit se catabolism aur anabolism dono judte hain—isi liye amphibolic.", "check": {"question": "Ek cell ko ab fatty acids banane hain aur acetyl CoA available hai. Kaunsa change respiration ki amphibolic nature dikhata hai?", "choices": ["Saara acetyl CoA Krebs' cycle mein oxidise ho.", "Kuch acetyl CoA withdraw hokar fatty acid synthesis mein lage.", "Fatty acid breakdown ki har reaction automatically reverse ho.", "Acetyl CoA pehle CO₂ bane, phir directly fatty acids bane."], "correct": 1, "explanation": "Wahi intermediate energy-producing breakdown ya biosynthesis mein use ho sakta hai. Acetyl CoA ka synthesis ke liye withdrawal anabolic link dikhata hai."}}, "figures": {"photo": null, "diagram": null, "keys": []}, "film": "", "game": ""}, {"qid": "h12-6g", "question": "Entry-exit network respiration ko amphibolic kaise banata hai?", "hook": "Need-switch puzzle: fatty acids jalani nahi, banani hain—acetyl CoA ka kya hoga?", "notes": {"cards": [{"label": "Alag fuel, alag entry", "text": "Glucose respiration ka most favoured substrate hai; zyadatar carbohydrates pehle glucose bante hain. Glucose glycolysis ke shuru se chalta hai, jabki fructose, fructose-6-phosphate bankar judta hai. Har fuel ko glucose wale pehle kadam se chalna zaroori nahi.", "covers": [0, 1]}, {"label": "Fatty acids ka shortcut", "text": "Fats tootkar fatty acids aur glycerol dete hain. Fatty acids ke breakdown se acetyl CoA banta hai, jo Krebs' cycle mein enter karta hai. Unke carbon glycolysis ya pyruvic acid wale kadam se hokar nahi aate.", "covers": [0, 1]}, {"label": "Glycerol ka alag raasta", "text": "Glycerol, PGAL bankar glycolysis mein judta hai; PGAL ka naam phosphoglyceraldehyde hai. Iske carbon glycolysis ka bacha hissa paar karke pyruvic acid, phir acetyl CoA aur Krebs' cycle tak pahunchte hain.", "covers": [0, 1]}, {"label": "Amino acids ki entries", "text": "Proteases proteins ko amino acids mein todte hain. Deamination mein amino group hatne ke baad bacha carbon skeleton, amino acid ke hisaab se pyruvic acid, acetyl CoA ya Krebs' cycle ke intermediates ke roop mein judta hai.", "covers": [1]}, {"label": "Amphibolic ka exact matlab", "text": "Catabolism mein molecules toot-te hain; anabolism mein naye molecules bante hain. Respiratory pathway breakdown ka raasta bhi hai aur biosynthesis ke liye intermediates ka source bhi, isliye ise amphibolic pathway kehte hain. Entry-exit network ka matlab har reaction ka seedha reverse hona nahi hai.", "covers": [1]}, {"label": "Sugar se beej ka tel", "text": "Sarson ke developing beej mein sugar ke breakdown se acetyl CoA milta hai. Fatty acids banane ki zaroorat ho, toh acetyl CoA Krebs' cycle mein oxidise hone ke bajay fatty acid synthesis mein use ho sakta hai; fatty acids aur glycerol se fat banta hai.", "covers": [1]}, {"label": "Ugta beej, badli zaroorat", "text": "Beej ugne par stored fat toot-ta hai: fatty acids phir acetyl CoA dete hain aur glycerol PGAL par judta hai. Glucose aur fat dono respiratory fuels hain, lekin unke oxidation mein O₂ ki khapat aur CO₂ ke release ka anupaat ek jaisa nahi hota.", "covers": [0, 1]}], "scene": [{"who": "Dev", "line": "Fatty acids bhi pehle pyruvic acid banenge, phir acetyl CoA?"}, {"who": "Teacher", "line": "Nahi. Fatty acids ka breakdown acetyl CoA deta hai; glycerol PGAL par judkar pyruvic acid tak jaata hai."}, {"who": "Asha", "line": "Aur tel banana ho, toh acetyl CoA ko Krebs' cycle poori karni padegi?"}, {"who": "Teacher", "line": "Nahi, use fatty acid synthesis ke liye liya ja sakta hai. Breakdown ke raaste se building material bhi milta hai—isi liye respiration amphibolic hai."}], "remember": "Fatty acids → acetyl CoA; glycerol → PGAL; breakdown + biosynthesis mein bhaagidaari = amphibolic pathway.", "check": {"question": "Developing beej ko sugar mil rahi hai, par ab fatty acids banane ki zaroorat badh gayi. Kaunsa badlaav is zaroorat ko seedhe support karega?", "choices": ["Har acetyl CoA ko Krebs' cycle mein poori tarah oxidise karna", "Sugar se bane acetyl CoA ka kuch hissa fatty acid synthesis mein lagana", "Fatty acids ko pehle glucose banakar glycolysis mein bhejna", "Glycerol ko PGAL ke bajay seedhe Krebs' cycle mein bhejna"], "correct": 1, "explanation": "Acetyl CoA sirf oxidation ki entry nahi, fatty acid synthesis ka raw material bhi hai. Respiratory pathway se material ka yeh exit uski anabolic bhoomika dikhata hai."}}, "figures": {"photo": null, "diagram": null, "keys": []}, "film": "", "game": ""}]}]};const NS='http://www.w3.org/2000/svg';
+document.documentElement.style.setProperty('--tint',B.tint||'#3f7d4e');
+function el(t,c,x){const e=document.createElement(t);if(c)e.className=c;if(x!=null)MK.fill(e,x);return e;}
+document.title='BIE · '+(B.chapter||'Living Book');MK.fill(document.getElementById('title'),B.chapter||'');MK.fill(document.getElementById('big'),B.big||'');
+const map=document.getElementById('map'),book=document.getElementById('book');
+function photo(f){const box=el('div','fig');const ph=el('div','ph');const im=el('img');im.alt='';im.loading='lazy';im.src=f.img;ph.appendChild(im);
+  const svg=document.createElementNS(NS,'svg');svg.setAttribute('class','ov');svg.setAttribute('viewBox','0 0 100 56.25');svg.setAttribute('preserveAspectRatio','none');ph.appendChild(svg);
+  (f.pins||[]).forEach(p=>{const y=p.y*.5625,right=p.x<62,lx=right?p.x+5:p.x-5,ly=Math.max(3,Math.min(53,y-4));
+    const c=document.createElementNS(NS,'ellipse');c.setAttribute('class','dot');c.setAttribute('cx',p.x);c.setAttribute('cy',y);c.setAttribute('rx',2);c.setAttribute('ry',2);svg.appendChild(c);
+    const l=document.createElementNS(NS,'line');l.setAttribute('class','lead');l.setAttribute('x1',p.x);l.setAttribute('y1',y);l.setAttribute('x2',lx);l.setAttribute('y2',ly);svg.appendChild(l);
+    const b=el('div','pin',p.t);b.style.top=(ly/56.25*100)+'%';if(right)b.style.left=lx+'%';else b.style.right=(100-lx)+'%';ph.appendChild(b);});
+  box.appendChild(ph);if(f.caption)box.appendChild(el('div','cap',f.caption));return box;}
+B.pillars.forEach(p=>{const m=el('div','pill');m.appendChild(el('h3',null,p.title));m.appendChild(el('p',null,p.line||''));
+  p.items.forEach(it=>{const a=el('a');a.href='#'+it.qid;a.appendChild(el('b',null,it.qid.toUpperCase()));a.appendChild(document.createTextNode(it.question));m.appendChild(a);});map.appendChild(m);
+  p.items.forEach(it=>{const n=it.notes||{},f=it.figures||{};const s=el('section','q');s.id=it.qid;
+    s.appendChild(el('div','eyebrow',it.qid.toUpperCase()+' · '+(p.title||'')));s.appendChild(el('h2',null,it.question));if(it.hook)s.appendChild(el('p','hook',it.hook));
+    const ln=el('div','links');if(it.film){const a=el('a','film','▶ Film dekho');a.href=it.film;ln.appendChild(a);}if(it.game){const a=el('a',null,'Game khelo');a.href=it.game;ln.appendChild(a);}if(ln.children.length)s.appendChild(ln);
+    const g=el('div','grid');const left=el('div'),right=el('div','cards');
+    if(f.photo)left.appendChild(photo(f.photo));
+    if(f.diagram){const d=el('div','diag');d.innerHTML=f.diagram.svg;if(f.diagram.caption)d.appendChild(el('div','cap',f.diagram.caption));left.appendChild(d);}
+    if((f.keys||[]).length){const k=el('details','keys');k.appendChild(el('summary',null,'Film ki baatein'));const ul=el('ul');f.keys.forEach(x=>ul.appendChild(el('li',null,x)));k.appendChild(ul);left.appendChild(k);}
+    (n.cards||[]).forEach(c=>{const d=el('div','card');d.appendChild(el('b',null,c.label));d.appendChild(el('span',null,c.text));right.appendChild(d);});
+    g.appendChild(left);g.appendChild(right);s.appendChild(g);
+    if((n.scene||[]).length){const sc=el('div','scene');sc.appendChild(el('h4',null,'CLASS MEIN'));n.scene.forEach(l=>{const r=el('div','say'+(l.who==='Teacher'?' t':''));r.appendChild(el('i',null,l.who));r.appendChild(el('span',null,l.line));sc.appendChild(r);});s.appendChild(sc);}
+    if(n.remember){const r=el('div','rem');r.appendChild(el('h4',null,'YAAD RAKHO'));r.appendChild(el('div',null,n.remember));s.appendChild(r);}
+    const c=n.check;if(c&&c.choices){const k=el('div','chk');k.appendChild(el('h4',null,'KHUD JAANCHO'));k.appendChild(el('p',null,c.question));const ch=el('div','ch');
+      c.choices.forEach((t,i)=>{const b=el('button',null,t);b.onclick=()=>{if(k.classList.contains('done'))return;k.classList.add('done');b.classList.add(i===c.correct?'ok':'bad');ch.children[c.correct].classList.add('ok');};ch.appendChild(b);});
+      k.appendChild(ch);k.appendChild(el('div','ex',c.explanation));s.appendChild(k);}
+    book.appendChild(s);});});
+</script></body></html>

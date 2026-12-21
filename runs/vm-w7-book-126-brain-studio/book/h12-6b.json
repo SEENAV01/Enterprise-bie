@@ -1,0 +1,84 @@
+{
+ "problems": [],
+ "rounds": [
+  {
+   "round": 1,
+   "problems": []
+  }
+ ],
+ "usage": {
+  "input_tokens": 4867,
+  "output_tokens": 806
+ },
+ "notes": {
+  "cards": [
+   {
+    "label": "Alag substrates, alag entry",
+    "text": "Glucose ke alawa doosre substrates bhi respire ho sakte hain, par woh pathway ke first step par enter nahi karte. Pehle woh kisi intermediate mein badalte hain, phir us intermediate ke point par pathway se judte hain.",
+    "covers": [
+     0
+    ]
+   },
+   {
+    "label": "Fat ke do raaste",
+    "text": "Fats pehle glycerol aur fatty acids mein tootte hain. Dono ke entry points alag hain: glycerol glycolysis se judta hai, jabki fatty acids acetyl CoA bankar aage enter karte hain.",
+    "covers": [
+     1
+    ]
+   },
+   {
+    "label": "Fatty acids ki entry",
+    "text": "Respire hone ke liye fatty acids pehle degrade hokar acetyl CoA banate hain. Iska 2-carbon acetyl group Krebs' cycle mein enter karta hai; fatty acids ko pehle glucose banana zaroori nahi.",
+    "covers": [
+     1
+    ]
+   },
+   {
+    "label": "Glycerol ki entry",
+    "text": "Glycerol convert hokar PGAL, yaani 3-phosphoglyceraldehyde, ke roop mein respiratory pathway se judta hai. Yeh glycolysis ka 3-carbon intermediate hai, isliye glycerol glycolysis ke first step se nahi guzarta.",
+    "covers": [
+     0,
+     1
+    ]
+   },
+   {
+    "label": "Entry bhi, exit bhi",
+    "text": "Fatty acids jalane hon toh unse acetyl CoA banta hai; fatty acids banane hon toh acetyl CoA pathway se withdraw hokar unki synthesis mein lagta hai. Breakdown ko catabolism aur synthesis ko anabolism kehte hain; dono se juda respiratory pathway isliye amphibolic hai.",
+    "covers": [
+     0,
+     1
+    ]
+   }
+  ],
+  "scene": [
+   {
+    "who": "Asha",
+    "line": "Fatty acids banane hain, toh bhi unhe pehle acetyl CoA mein todenge?"
+   },
+   {
+    "who": "Teacher",
+    "line": "Nahi! Jalane par fatty acids se acetyl CoA banta hai; banane par acetyl CoA unki synthesis ke liye liya jaata hai."
+   },
+   {
+    "who": "Dev",
+    "line": "Toh respiratory pathway sirf molecules todne ka raasta nahi hai?"
+   },
+   {
+    "who": "Teacher",
+    "line": "Bilkul. Iske intermediates breakdown se aate bhi hain aur synthesis ke liye nikalte bhi hain—isi wajah se yeh amphibolic hai."
+   }
+  ],
+  "remember": "Glycerol → PGAL; fatty acids → acetyl CoA; synthesis ke liye intermediates ka exit—respiration amphibolic.",
+  "check": {
+   "question": "Ek cell ko ab fatty acids jalane ke bajay banane hain. Respiratory pathway se uska sambandh kaise badlega?",
+   "choices": [
+    "Fatty acids ko PGAL mein todkar glycolysis mein bhejega.",
+    "Acetyl CoA ko fatty acid synthesis ke liye withdraw karega.",
+    "Glycerol ko bina badle Krebs' cycle mein bhejega.",
+    "Har substrate ko pehle glucose mein badlega."
+   ],
+   "correct": 1,
+   "explanation": "Acetyl CoA sirf fatty acid breakdown ka product nahi, unki synthesis ka starting material bhi hai. Intermediates ka synthesis mein istemal pathway ka anabolic role dikhata hai."
+  }
+ }
+}

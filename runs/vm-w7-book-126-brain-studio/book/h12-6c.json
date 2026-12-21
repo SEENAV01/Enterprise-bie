@@ -1,0 +1,81 @@
+{
+ "problems": [],
+ "rounds": [
+  {
+   "round": 1,
+   "problems": []
+  }
+ ],
+ "usage": {
+  "input_tokens": 4576,
+  "output_tokens": 787
+ },
+ "notes": {
+  "cards": [
+   {
+    "label": "Protein se amino acids",
+    "text": "Proteases proteins ko degrade karke individual amino acids banate hain. Protein ka carbon skeleton respiratory pathway mein use hone se pehle amino acid ka deamination hota hai.",
+    "covers": [
+     0
+    ]
+   },
+   {
+    "label": "Deamination ka matlab",
+    "text": "Amino acid se amino group hatana deamination hai. Iske baad bacha carbon skeleton apni structure ke hisaab se respiratory pathway mein enter karta hai.",
+    "covers": [
+     0
+    ]
+   },
+   {
+    "label": "Entry station alag hain",
+    "text": "Har amino acid ka entry point ek jaisa nahi hota: deamination ke baad entry pyruvate, acetyl CoA ya Krebs’ cycle ke kisi stage par ho sakti hai. Alanine se pyruvate, glutamic acid se α-ketoglutaric acid aur aspartic acid se oxaloacetic acid banta hai.",
+    "covers": [
+     0
+    ]
+   },
+   {
+    "label": "Entry aur exit network",
+    "text": "Fatty acids tootne par acetyl CoA ke through respiration mein enter karte hain. Lekin fatty acids banane ki zaroorat ho, toh acetyl CoA respiratory pathway se withdraw hokar unki synthesis mein use hota hai.",
+    "covers": [
+     0
+    ]
+   },
+   {
+    "label": "Amphibolic kyun kehte hain",
+    "text": "Catabolism molecules ka breakdown hai; anabolism naye molecules ki synthesis hai. Respiratory pathway breakdown ke saath synthesis ke liye bhi intermediates deta hai, isliye yeh sirf catabolic nahi, amphibolic pathway hai.",
+    "covers": [
+     0
+    ]
+   }
+  ],
+  "scene": [
+   {
+    "who": "Dev",
+    "line": "Protein toot gaya, toh saare amino acids seedhe Krebs’ cycle mein jayenge?"
+   },
+   {
+    "who": "Teacher",
+    "line": "Nahi. Pehle deamination hoga; phir carbon skeleton ki structure tay karegi ki entry pyruvate, acetyl CoA ya Krebs’ cycle ke kisi stage par hogi."
+   },
+   {
+    "who": "Asha",
+    "line": "Aur acetyl CoA ban gaya toh uska jalna pakka?"
+   },
+   {
+    "who": "Teacher",
+    "line": "Nahi! Fatty acids banane ki zaroorat ho toh acetyl CoA synthesis ke liye withdraw ho sakta hai. Breakdown aur synthesis, dono se judna hi pathway ko amphibolic banata hai."
+   }
+  ],
+  "remember": "Proteases → amino acids → deamination → structure ke hisaab se entry; synthesis ke liye intermediates ka exit = amphibolic pathway.",
+  "check": {
+   "question": "Ek cell ko fatty acids banane hain aur protein-derived carbon bhi use karna hai. Kaunsa statement sahi hai?",
+   "choices": [
+    "Saare amino acids bina deamination ke Krebs’ cycle mein enter karenge.",
+    "Acetyl CoA sirf breakdown mein use hoga, synthesis mein nahi.",
+    "Amino acids deamination ke baad alag entry points le sakte hain; acetyl CoA fatty acid synthesis ke liye withdraw ho sakta hai."
+   ],
+   "correct": 2,
+   "explanation": "Amino acid ka carbon skeleton uska entry point tay karta hai. Acetyl CoA ka synthesis mein use dikhata hai ki respiratory pathway anabolic needs se bhi juda hai."
+  }
+ }
+}
