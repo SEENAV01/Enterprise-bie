@@ -1,0 +1,459 @@
+{
+ "schema": "bie.studio-run/1",
+ "section": "studio",
+ "stage": "film",
+ "status": "needs_fix",
+ "maker": "claude (Claude Code on Navin's Claude plan, the bie-scene-planner skill); pictures by Codex image_gen",
+ "brain": "claude",
+ "model": "opus, effort xhigh",
+ "cost": {
+  "total_inr": 0.0
+ },
+ "error": null,
+ "steps": [
+  {
+   "step": "plan",
+   "reply": "Step 1 ho gaya: 5 pictures — `bhandaar` (S1/S4), `railway` (S2/S9, Tareeka 4 model), `figure` (S3, khaali dabbe), `fatpaas` (S5/S7) aur `seedhi` (S6/S8) — aur chhaya ki ek galti theek ki: line 20 poori fatty acid ko seedha Krebs' cycle mein bhej rahi thi, ab woh kainchi ki taraf jaati hai (`fixes.json`); lines 21-23 ka ek hi cut teen baar dikhna, line 32 par \"Pᵢ\" label ka khatra aur line 8 ka sirf fat dikhana `plan.md` mein note kiye (fix nahi chahiye); `english.json` aur `voices.json` mein saari 35 lines hain, film_check nahi chalaya.",
+   "turns": 49,
+   "usage": {
+    "input_tokens": 6107676,
+    "output_tokens": 95901
+   },
+   "turn_log": {
+    "calls": 40,
+    "tools": {
+     "Grep": 20,
+     "Read": 16,
+     "Write": 5,
+     "Glob": 4,
+     "Bash": 3
+    },
+    "reads": {
+     "tools/vm_claude_film.py": 3,
+     "bie/brain/chhaya_film.py": 3,
+     ".claude/skills/bie-scene-planner/SKILL.md": 1,
+     "work/chhaya.json": 1,
+     ".claude/skills/bie-scene-planner/references/film-verdicts.md": 1,
+     ".claude/skills/bie-scene-planner/references/yaadein.md": 1,
+     ".claude/skills/bie-scene-planner/references/golden-prompts.md": 1,
+     ".claude/skills/bie-scene-planner/references/tools.md": 1,
+     ".claude/skills/bie-scene-planner/references/kya-try-kiya.md": 1,
+     "docs/roadmap/NIYAM.md": 1,
+     "docs/roadmap/STATUS.md": 1,
+     ".claude/skills/bie-scene-planner/references/golden-kaise-bana.md": 1
+    },
+    "writes": {
+     "Write work/plan.md": 1,
+     "Write work/fixes.json": 1,
+     "Write work/pictures.json": 1,
+     "Write work/english.json": 1,
+     "Write work/voices.json": 1
+    },
+    "checks": 0,
+    "searches": {
+     "pictures\\.json|states|depth|science_look|voices\\.json|englis @ tools/vm_claude_film.py": 1,
+     "def (needs|world_needs|names_of|apply_fixes|_names)|misaal_k @ bie/brain/chhaya_film.py": 1,
+     "^#+ |^\\| F-|^- \\*\\*F- @ docs/roadmap/NIYAM.md": 1,
+     "h12-6|12\\.6[ab]|w11|railway|Amphibolic|amphibolic @ docs/roadmap/STATUS.md": 1,
+     "def (find|find_loose|need|want)\\b|self\\.wants\\[|wants\\.setde @ bie/brain/chhaya_film.py": 1,
+     "def by_hisaab|said.only|said_only|hisaab_said|FIXABLE = @ bie/brain/chhaya_film.py": 1,
+     "by_hisaab\\(|def hisaab_sides|def named_in|def shown\\( @ bie/brain/chhaya_film.py": 1,
+     "MOLECULAR =|MUSEUM|def .*museum @ tools/film_check.py": 1,
+     "glycerol|fatty|acetyl|PGAL|pyruv|krebs|glucose|DHAP|mitochon @ bie/brain/rang_kunji.py": 1,
+     "def book_key|def book_of|\\.json|KEY =|R14 @ bie/brain/rang_kunji.py": 1,
+     "to_step @ bie/brain/chhaya_film.py": 1,
+     "painted @ bie/brain/chhaya_film.py": 1,
+     "\\[\"shots\"\\]|get\\(\"shots\"\\) @ tools/film_check.py": 1,
+     "voices\\.json @ tests": 1,
+     "voices\\.json @ tests/test_vm_claude_film.py": 1,
+     "\"voice\": \" @ bie/brain/namuna_film/11.6.3a/film.json": 1,
+     "TOY_LOOK\\.search|MOLECULAR\\.search @ tools/film_check.py": 1,
+     "needs.*prompt|prompt.*names|names.*prompt @ tools/vm_claude_film.py": 1,
+     "^ \" @ /var/lib/bie/runs/w11b-film-126b/work": 1,
+     "Krebs' cycle mein jaata hai\\.$|ghusne ki jagahein, kehte hai @ work/lines.md": 1
+    },
+    "read_in_pieces": {
+     "tools/vm_claude_film.py": 3,
+     "bie/brain/chhaya_film.py": 3,
+     "docs/roadmap/NIYAM.md": 1,
+     "docs/roadmap/STATUS.md": 1
+    },
+    "context": {
+     "first": 34041,
+     "last": 256132,
+     "max": 256132,
+     "per_call": [
+      34041,
+      47377,
+      53485,
+      74211,
+      74806,
+      75373,
+      97451,
+      103707,
+      106014,
+      114610,
+      115553,
+      119141,
+      119902,
+      119996,
+      120243,
+      121448,
+      132313,
+      132753,
+      143596,
+      154497,
+      160426,
+      162955,
+      172400,
+      172694,
+      173911,
+      178316,
+      179773,
+      186573,
+      187913,
+      200425,
+      202112,
+      206952,
+      209016,
+      209613,
+      219477,
+      220655,
+      236837,
+      255295,
+      255684,
+      256132
+     ]
+    }
+   },
+   "notional_usd": 5.01721,
+   "split": {
+    "input_tokens": 80,
+    "cache_read_input_tokens": 5866910,
+    "cache_creation_input_tokens": 240686,
+    "output_tokens": 95901
+   }
+  },
+  {
+   "step": "place",
+   "reply": "Maps ho gaye, aur 3 pictures dobara banwa raha hun: `maps.json` mein paanchon worlds ke saare naam abhi ki pictures se map kar diye; `redraw.json` mein `bhandaar`, `fatpaas` aur `figure` hain, kyunki in teeno ka neeche ka hissa (Krebs ring, darwaaza, figure ki aakhri line) subtitle ke neeche ja raha tha; `railway` aur `seedhi` jaisi hain waisi rakhi; `flips.json` khaali hai kyunki is film mein koi photo frame nahi hilta.",
+   "turns": 23,
+   "usage": {
+    "input_tokens": 4886910,
+    "output_tokens": 24405
+   },
+   "turn_log": {
+    "calls": 17,
+    "tools": {
+     "Read": 10,
+     "Grep": 8,
+     "Write": 3,
+     "Glob": 1
+    },
+    "reads": {
+     "bie/brain/chhaya_film.py": 3,
+     "work/pictures-report.json": 1,
+     "work/pictures/ruled/bhandaar.jpg": 1,
+     "work/pictures/ruled/railway.jpg": 1,
+     "work/pictures/ruled/figure.jpg": 1,
+     "work/pictures/ruled/fatpaas.jpg": 1,
+     "work/pictures/ruled/seedhi.jpg": 1,
+     "tools/vm_claude_film.py": 1
+    },
+    "writes": {
+     "Write work/maps.json": 1,
+     "Write work/flips.json": 1,
+     "Write work/redraw.json": 1
+    },
+    "checks": 0,
+    "searches": {
+     "def background|\\.get\\(\"flow\"\\) @ bie/brain/chhaya_film.py": 1,
+     "\"(C|carbon|Carbon|CO2|e-)\": \\{|COLOUR = \\{ @ bie/brain": 1,
+     "^  \"[^\"]+\": \\{ @ bie/brain/molecule_kit.json": 1,
+     "function (drawMover|moverEl|makeMover|kitEl|molEl)|KIT\\[|unk @ bie/brain/studio_player.html": 1,
+     "m\\.what|mv\\.what|\\.what\\] @ bie/brain/studio_player.html": 1,
+     "function sprite\\( @ bie/brain/studio_player.html": 1,
+     "^def route\\( @ bie/brain/chhaya_film.py": 1,
+     "redraw @ tools/vm_claude_film.py": 1
+    },
+    "read_in_pieces": {
+     "bie/brain/chhaya_film.py": 3,
+     "tools/vm_claude_film.py": 1
+    },
+    "context": {
+     "first": 259097,
+     "last": 311039,
+     "max": 311039,
+     "per_call": [
+      259097,
+      262874,
+      273646,
+      280383,
+      281714,
+      282300,
+      282669,
+      283149,
+      284660,
+      285671,
+      287254,
+      292496,
+      295210,
+      305422,
+      309083,
+      310243,
+      311039
+     ]
+    }
+   },
+   "notional_usd": 6.911095800000001,
+   "split": {
+    "input_tokens": 34,
+    "cache_read_input_tokens": 4831969,
+    "cache_creation_input_tokens": 54907,
+    "output_tokens": 24405
+   }
+  },
+  {
+   "step": "place again",
+   "reply": "Teeno nayi pictures (`bhandaar`, `fatpaas`, `figure`) mein ab Krebs ring, darwaaza aur figure ki aakhri line y 83 se upar aa gaye hain (pehle y 94 tak jaate the; subtitle lagbhag y 88 se shuru hota hai), aur unke naye points se `maps.json` dobara likh diya, jismein paanchon worlds hain; `pictures.json` mein bhi in teeno ke prompts redraw wale kar diye taaki record wahi bataye jo bana hai; `flips.json` khaali hi hai kyunki koi photo frame nahi hilta.",
+   "turns": 7,
+   "usage": {
+    "input_tokens": 1294332,
+    "output_tokens": 11512
+   },
+   "turn_log": {
+    "calls": 4,
+    "tools": {
+     "Read": 4,
+     "Write": 2
+    },
+    "reads": {
+     "work/pictures-report.json": 1,
+     "work/pictures/ruled/bhandaar.jpg": 1,
+     "work/pictures/ruled/fatpaas.jpg": 1,
+     "work/pictures/ruled/figure.jpg": 1
+    },
+    "writes": {
+     "Write work/maps.json": 1,
+     "Write work/pictures.json": 1
+    },
+    "checks": 0,
+    "searches": {},
+    "read_in_pieces": {},
+    "context": {
+     "first": 312359,
+     "last": 333064,
+     "max": 333064,
+     "per_call": [
+      312359,
+      322010,
+      326899,
+      333064
+     ]
+    }
+   },
+   "notional_usd": 7.572027600000002,
+   "split": {
+    "input_tokens": 8,
+    "cache_read_input_tokens": 1272299,
+    "cache_creation_input_tokens": 22025,
+    "output_tokens": 11512
+   }
+  }
+ ],
+ "chhaya": {
+  "from": "https://raw.githubusercontent.com/SEENAV01/Enterprise-bie/blindtest-results/runs/vm-w11-chhaya-126-brain-studio",
+  "lines": 35,
+  "worlds": 5,
+  "things": 25
+ },
+ "form": {
+  "by": "code",
+  "shots": 9,
+  "worlds": 5,
+  "gaps": 0,
+  "missing_voices": 0,
+  "checks": 40,
+  "unshown": []
+ },
+ "times": {
+  "waited for the machine": 0.54,
+  "claude: plan": 14.07,
+  "codex: pictures": 4.91,
+  "pairs measured": 0.0,
+  "claude: place": 3.8,
+  "codex: pictures again": 2.77,
+  "claude: place again": 1.46,
+  "eyes": 0.36,
+  "code: form": 0.0,
+  "build 1": 0.91,
+  "look 1": 1.43,
+  "render mp4": 7.91,
+  "mp4": 0.38
+ },
+ "tools": {
+  "python": "/var/lib/bie/voice-venv/bin/python",
+  "parts_extras": {
+   "installed": false
+  },
+  "three": "/var/lib/bie/film-tools/node_modules/three",
+  "mathjax": "/var/lib/bie/film-tools",
+  "opencv": "4.10.0",
+  "torch": "2.6.0+cpu",
+  "browser": "ok"
+ },
+ "review": "off",
+ "held": [],
+ "notional_usd": 19.5003,
+ "colour_key": {
+  "book": "biology-11",
+  "fixed": [],
+  "kosh": []
+ },
+ "pictures": {
+  "wanted": 5,
+  "made": 5,
+  "failed": [],
+  "redrawn": 3
+ },
+ "almaari": {
+  "from_almaari": 0,
+  "new_cards": 5,
+  "filled": [],
+  "missing": [],
+  "faces_by_eyes": true,
+  "sam": true
+ },
+ "sawaal": {
+  "asked": 13,
+  "passed": 12,
+  "failed": [
+   "L6: a question waits (its flow pauses, or nothing new sets off) — Fat molecule sets off on a question"
+  ],
+  "unchecked": 49
+ },
+ "first_build": {
+  "problems": [
+   "S2 sentence 1: a move's what must be one of pollen, cell, dot, drop, molecule, light, spark, water or a kit molecule",
+   "S6 sentence 1: a move's what must be one of pollen, cell, dot, drop, molecule, light, spark, water or a kit molecule",
+   "S8 sentence 1: a move's what must be one of pollen, cell, dot, drop, molecule, light, spark, water or a kit molecule",
+   "S9 sentence 1: a move's what must be one of pollen, cell, dot, drop, molecule, light, spark, water or a kit molecule",
+   "S1: its lines talk about proteins, protein, molecule but its picture is a whole-structure view (\"16:9 photoreal scientific illustration at molecular scale, as in a uni ...\"); a picture shows what its lines talk about: draw that part close up here, or say these lines on the shot that shows it",
+   "S8: its lines talk about molecule but its picture is a whole-structure view (\"16:9 photoreal scientific illustration at molecular scale, as in a uni ...\"); a picture shows what its lines talk about: draw that part close up here, or say these lines on the shot that shows it",
+   "S1: the image_prompt asks for a crowd of molecules or ions (\"...aintly translucent, packed inside with many small fat mo...\"); the picture draws none, BIE moves a few over it: write that the space is left clear",
+   "big words are on 12 of 35 lines; keep them for new terms and key ideas (a third at most)",
+   "S5 sentence 9: CoA joins here but the film never shows where it came from; give that input came (a few words) or road (rule E4)",
+   "S5 sentence 9: CoA joins here but the film never shows where it came from; give that input came (a few words) or road (rule E4)",
+   "S5 sentence 10: CoA joins here but the film never shows where it came from; give that input came (a few words) or road (rule E4)",
+   "S5 sentence 10: CoA joins here but the film never shows where it came from; give that input came (a few words) or road (rule E4)",
+   "S8 sentence 6: Fatty acid joins here but the film never shows where it came from; give that input came (a few words) or road (rule E4)",
+   "S8 sentence 6: CoA joins here but the film never shows where it came from; give that input came (a few words) or road (rule E4)",
+   "S1 sentence 1: glucose moves but the line neither names it nor speaks of moving (rule E8); remove the move: the light, labels and camera keep the picture alive",
+   "S1 sentence 3: malate moves but the line neither names it nor speaks of moving (rule E8); remove the move: the light, labels and camera keep the picture alive",
+   "S5 sentence 7: Glycerol moves but the line neither names it nor speaks of moving (rule E8); remove the move: the light, labels and camera keep the picture alive",
+   "S5 sentence 7: Glycerol moves but the line neither names it nor speaks of moving (rule E8); remove the move: the light, labels and camera keep the picture alive",
+   "S8 sentence 1: Carbon atom moves but the line neither names it nor speaks of moving (rule E8); remove the move: the light, labels and camera keep the picture alive",
+   "S8 sentence 1: G3P moves but the line neither names it nor speaks of moving (rule E8); remove the move: the light, labels and camera keep the picture alive",
+   "S8 sentence 6: 6 different molecules on screen at once (Acetyl CoA, CoA, DHAP, Fatty acid, G3P, Glycerol); at most 5: split the step over sentences or shots",
+   "S1 sentence 8: G3P takes part in the meeting but the line does not name it; name every molecule as it meets",
+   "S1 sentence 8: Acetyl CoA takes part in the meeting but the line does not name it; name every molecule as it meets",
+   "S1 sentence 8: Acetyl CoA takes part in the meeting but the line does not name it; name every molecule as it meets",
+   "S5 sentence 6: Fat molecule takes part in the meeting but the line does not name it; name every molecule as it meets",
+   "S5 sentence 8: Acetyl CoA takes part in the meeting but the line does not name it; name every molecule as it meets",
+   "S5 sentence 8: Acetyl CoA takes part in the meeting but the line does not name it; name every molecule as it meets",
+   "S5 sentence 9: Fatty acid takes part in the meeting but the line does not name it; name every molecule as it meets",
+   "S5 sentence 9: CoA takes part in the meeting but the line does not name it; name every molecule as it meets",
+   "S5 sentence 9: CoA takes part in the meeting but the line does not name it; name every molecule as it meets",
+   "S5 sentence 9: Acetyl CoA takes part in the meeting but the line does not name it; name every molecule as it meets",
+   "S5 sentence 9: Acetyl CoA takes part in the meeting but the line does not name it; name every molecule as it meets",
+   "S8 sentence 2: G3P takes part in the meeting but the line does not name it; name every molecule as it meets",
+   "S8 sentence 2: DHAP takes part in the meeting but the line does not name it; name every molecule as it meets",
+   "S8 sentence 5: G3P takes part in the meeting but the line does not name it; name every molecule as it meets"
+  ],
+  "dream_problems": [
+   "big words are on 12 of 35 lines; keep them for new terms and key ideas (a third at most)"
+  ],
+  "missing": [],
+  "cuts": [],
+  "minutes": 3.2
+ },
+ "session_steps": 3,
+ "mp4_how": "render",
+ "mp4_parts": null,
+ "problems": [
+  "S2 sentence 1: a move's what must be one of pollen, cell, dot, drop, molecule, light, spark, water or a kit molecule",
+  "S6 sentence 1: a move's what must be one of pollen, cell, dot, drop, molecule, light, spark, water or a kit molecule",
+  "S8 sentence 1: a move's what must be one of pollen, cell, dot, drop, molecule, light, spark, water or a kit molecule",
+  "S9 sentence 1: a move's what must be one of pollen, cell, dot, drop, molecule, light, spark, water or a kit molecule",
+  "S1: its lines talk about proteins, protein, molecule but its picture is a whole-structure view (\"16:9 photoreal scientific illustration at molecular scale, as in a uni ...\"); a picture shows what its lines talk about: draw that part close up here, or say these lines on the shot that shows it",
+  "S8: its lines talk about molecule but its picture is a whole-structure view (\"16:9 photoreal scientific illustration at molecular scale, as in a uni ...\"); a picture shows what its lines talk about: draw that part close up here, or say these lines on the shot that shows it",
+  "S1: the image_prompt asks for a crowd of molecules or ions (\"...aintly translucent, packed inside with many small fat mo...\"); the picture draws none, BIE moves a few over it: write that the space is left clear",
+  "big words are on 12 of 35 lines; keep them for new terms and key ideas (a third at most)",
+  "S5 sentence 9: CoA joins here but the film never shows where it came from; give that input came (a few words) or road (rule E4)",
+  "S5 sentence 9: CoA joins here but the film never shows where it came from; give that input came (a few words) or road (rule E4)",
+  "S5 sentence 10: CoA joins here but the film never shows where it came from; give that input came (a few words) or road (rule E4)",
+  "S5 sentence 10: CoA joins here but the film never shows where it came from; give that input came (a few words) or road (rule E4)",
+  "S8 sentence 6: Fatty acid joins here but the film never shows where it came from; give that input came (a few words) or road (rule E4)",
+  "S8 sentence 6: CoA joins here but the film never shows where it came from; give that input came (a few words) or road (rule E4)",
+  "S1 sentence 1: glucose moves but the line neither names it nor speaks of moving (rule E8); remove the move: the light, labels and camera keep the picture alive",
+  "S1 sentence 3: malate moves but the line neither names it nor speaks of moving (rule E8); remove the move: the light, labels and camera keep the picture alive",
+  "S5 sentence 7: Glycerol moves but the line neither names it nor speaks of moving (rule E8); remove the move: the light, labels and camera keep the picture alive",
+  "S5 sentence 7: Glycerol moves but the line neither names it nor speaks of moving (rule E8); remove the move: the light, labels and camera keep the picture alive",
+  "S8 sentence 1: Carbon atom moves but the line neither names it nor speaks of moving (rule E8); remove the move: the light, labels and camera keep the picture alive",
+  "S8 sentence 1: G3P moves but the line neither names it nor speaks of moving (rule E8); remove the move: the light, labels and camera keep the picture alive",
+  "S8 sentence 6: 6 different molecules on screen at once (Acetyl CoA, CoA, DHAP, Fatty acid, G3P, Glycerol); at most 5: split the step over sentences or shots",
+  "S1 sentence 8: G3P takes part in the meeting but the line does not name it; name every molecule as it meets",
+  "S1 sentence 8: Acetyl CoA takes part in the meeting but the line does not name it; name every molecule as it meets",
+  "S1 sentence 8: Acetyl CoA takes part in the meeting but the line does not name it; name every molecule as it meets",
+  "S5 sentence 6: Fat molecule takes part in the meeting but the line does not name it; name every molecule as it meets",
+  "S5 sentence 8: Acetyl CoA takes part in the meeting but the line does not name it; name every molecule as it meets",
+  "S5 sentence 8: Acetyl CoA takes part in the meeting but the line does not name it; name every molecule as it meets",
+  "S5 sentence 9: Fatty acid takes part in the meeting but the line does not name it; name every molecule as it meets",
+  "S5 sentence 9: CoA takes part in the meeting but the line does not name it; name every molecule as it meets",
+  "S5 sentence 9: CoA takes part in the meeting but the line does not name it; name every molecule as it meets",
+  "S5 sentence 9: Acetyl CoA takes part in the meeting but the line does not name it; name every molecule as it meets",
+  "S5 sentence 9: Acetyl CoA takes part in the meeting but the line does not name it; name every molecule as it meets",
+  "S8 sentence 2: G3P takes part in the meeting but the line does not name it; name every molecule as it meets",
+  "S8 sentence 2: DHAP takes part in the meeting but the line does not name it; name every molecule as it meets",
+  "S8 sentence 5: G3P takes part in the meeting but the line does not name it; name every molecule as it meets",
+  "big words are on 12 of 35 lines; keep them for new terms and key ideas (a third at most)",
+  "line 2 (S1): the screen stays still for 6.0 s",
+  "line 6 (S1): words that stand out too little from their ground (under 3:1): 'Fat molecule' 2.83:1",
+  "on a phone held upright the line's word is under 24' on 27 of 32 lines: line 3 20.7', line 4 20.7', line 5 20.7', line 6 20.7', line 7 20.7', line 8 20.7', line 9 20.7', line 10 20.7', line 13 20.7', line 15 20.7', line 16 20.7', line 17 20.7', line 18 20.7', line 19 20.7', line 20 20.7', line 21 20.7', line 22 20.7', line 23 20.7', line 24 20.7', line 26 20.7', line 27 20.7', line 28 20.7', line 30 20.7', line 31 20.7', line 32 20.7', line 33 20.7', line 34 20.7'"
+ ],
+ "film": "h12-6b",
+ "played": true,
+ "for_navin": {
+  "ready": false,
+  "unshown": 0,
+  "problems": 39
+ },
+ "made": {
+  "schema": "bie.claude-film-made/1",
+  "done": [
+   "plan",
+   "pictures",
+   "place",
+   "place again"
+  ],
+  "pictures": [
+   "bhandaar",
+   "fatpaas",
+   "figure",
+   "railway",
+   "seedhi"
+  ],
+  "ids": {
+   "bhandaar": "26f10041851fdc12937dc69d99f1dc59a0d88a55",
+   "fatpaas": "c2bec551381e06b74d67e588aa3fee25d863eb55",
+   "figure": "30e2669ba0846ffb29c394a4a3c27bace1a70ded",
+   "railway": "4a1b434a6d7ea70f9306f03e4e2c329a8e396e82",
+   "seedhi": "631fb7f8a58010faeaeabb07d8af5b03fecdad67"
+  }
+ },
+ "usage": {
+  "input_tokens": 12288918,
+  "output_tokens": 131818
+ },
+ "minutes": 38.8
+}

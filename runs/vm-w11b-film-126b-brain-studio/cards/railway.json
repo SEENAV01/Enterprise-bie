@@ -1,0 +1,1004 @@
+{
+ "schema": "bie.picture-card/1",
+ "id": "4a1b434a6d7ea70f9306f03e4e2c329a8e396e82",
+ "picture": "railway",
+ "world": "Railway line",
+ "size": [
+  1672,
+  941
+ ],
+ "prompt": "16:9 photoreal 3D cutaway render of a model railway, like a museum diorama model, on a plain soft light-grey studio background, simple clear shapes, even studio light, everything sharp, seen from the front and a little from above. A straight railway track runs from left to right across the middle of the picture (from x 4 y 58 to x 66 y 58) and then joins a round loop of track on the right (the loop centred at x 77 y 48, from x 67 to x 87 and y 28 to y 68). Four small stations stand along the straight track at x 12, x 28, x 43 and x 57: each has a small station building just behind the track (y 40 to y 50) with a plain blank yellow board on a post on its roof (y 37), and a low grey platform in front of the track (y 61 to y 70) with an empty standing space at its front. On the loop: a small station with a blank yellow board at its top (x 77 y 24), another at its bottom (x 77 y 73), and at its far right an end station with a small open exit gate and steps leading off the model (x 90 y 48). Inside the loop, at its centre, a small charging shed with three large batteries on a rack joined by cables (x 77 y 48). Behind the line between the fourth station and the loop, a small brick factory with one chimney (x 66 y 16, from y 8 to y 24), joined to the fourth station's platform by a narrow footpath that runs up behind the track (through x 61 y 30). A small train, a dark engine and three open blue wagons, stands on the straight track between the second and the third station (from x 30 to x 42, y 55); each open wagon carries a few round black balls, the passengers. Open, empty standing space on each platform (x 7 to x 17, x 23 to x 33, x 38 to x 48 and x 52 to x 62, at y 66 to y 70). Everything stays above y 82; the bottom 15 % plain light-grey background. No people, no figures. Layout key for the film's own labels, which BIE writes later (draw none of these words): railway line = the straight track, x 20 y 58; glucose 6-phosphate station (glucose) = the first station, x 12 y 45; PGAL station (glycerol) = the second station, x 28 y 45; station = the third station, x 43 y 45; acetyl CoA station (fatty acids) = the fourth station, x 57 y 45; 'PGAL station aur acetyl CoA station (baaki sawaariyan)' = the second and the fourth station; Station board = the third station's yellow board, x 43 y 37; board ka naam badalna = the second station's board, x 28 y 37; station par board ka naam badalna = the fourth station's board, x 57 y 37; platform = the third platform, x 43 y 68; Glucose = the first platform's standing space, x 12 y 68; Glycerol = the second platform's standing space, x 28 y 68; Fatty acid = the fourth platform's standing space, x 57 y 68; chadhna = the first platform's edge by the track, x 12 y 62; beech ke station par chadhna = the second platform's edge, x 28 y 62; utarna = the third platform's edge, x 43 y 62; aakhri station par utarna = the end station's exit gate, x 90 y 48; utar kar kaarkhana jaana = the factory, x 66 y 16; beech ke station par utar kar kaarkhana jaana = the footpath, x 61 y 30; battery bharna = the battery shed, x 77 y 48; Gaadi = the engine, x 31 y 55; sawaari = the black balls in the wagons, x 37 y 53; Carbon (the passengers' name) = the same black balls, x 41 y 53. No text, no letters, no numbers, no writing on the boards, no logos anywhere; the boards are blank plain yellow.",
+ "naksha": {
+  "people": [],
+  "clear": {
+   "big": [
+    {
+     "at": [
+      26.6,
+      13.9
+     ],
+     "box": [
+      9.4,
+      8.3,
+      43.8,
+      19.4
+     ],
+     "busy": 0.025
+    },
+    {
+     "at": [
+      79.7,
+      8.3
+     ],
+     "box": [
+      62.5,
+      2.8,
+      96.9,
+      13.9
+     ],
+     "busy": 0.529
+    },
+    {
+     "at": [
+      29.7,
+      25.0
+     ],
+     "box": [
+      12.5,
+      19.4,
+      46.9,
+      30.6
+     ],
+     "busy": 0.571
+    },
+    {
+     "at": [
+      40.6,
+      72.2
+     ],
+     "box": [
+      23.4,
+      66.7,
+      57.8,
+      77.8
+     ],
+     "busy": 0.598
+    }
+   ],
+   "label": [
+    {
+     "at": [
+      35.9,
+      12.5
+     ],
+     "box": [
+      28.1,
+      8.3,
+      43.8,
+      16.7
+     ],
+     "busy": 0.022
+    },
+    {
+     "at": [
+      12.5,
+      9.7
+     ],
+     "box": [
+      4.7,
+      5.6,
+      20.3,
+      13.9
+     ],
+     "busy": 0.022
+    },
+    {
+     "at": [
+      84.4,
+      9.7
+     ],
+     "box": [
+      76.6,
+      5.6,
+      92.2,
+      13.9
+     ],
+     "busy": 0.025
+    },
+    {
+     "at": [
+      53.1,
+      9.7
+     ],
+     "box": [
+      45.3,
+      5.6,
+      60.9,
+      13.9
+     ],
+     "busy": 0.065
+    }
+   ],
+   "mark": [
+    {
+     "at": [
+      38.3,
+      12.5
+     ],
+     "box": [
+      34.4,
+      8.3,
+      42.2,
+      16.7
+     ],
+     "busy": 0.02
+    },
+    {
+     "at": [
+      8.6,
+      9.7
+     ],
+     "box": [
+      4.7,
+      5.6,
+      12.5,
+      13.9
+     ],
+     "busy": 0.021
+    },
+    {
+     "at": [
+      16.4,
+      9.7
+     ],
+     "box": [
+      12.5,
+      5.6,
+      20.3,
+      13.9
+     ],
+     "busy": 0.022
+    },
+    {
+     "at": [
+      77.3,
+      9.7
+     ],
+     "box": [
+      73.4,
+      5.6,
+      81.2,
+      13.9
+     ],
+     "busy": 0.023
+    }
+   ]
+  },
+  "at": {
+   "railway line": [
+    20,
+    55
+   ],
+   "platform": [
+    41,
+    62
+   ],
+   "glucose 6-phosphate station (glucose)": [
+    11,
+    46
+   ],
+   "PGAL station (glycerol)": [
+    26,
+    46
+   ],
+   "station": [
+    41,
+    46
+   ],
+   "acetyl CoA station (fatty acids)": [
+    57,
+    46
+   ],
+   "PGAL station aur acetyl CoA station (baaki sawaariyan)": [
+    26,
+    50
+   ],
+   "Station board": [
+    41,
+    37
+   ],
+   "board ka naam badalna": [
+    26,
+    37
+   ],
+   "station par board ka naam badalna": [
+    57,
+    37
+   ],
+   "Glucose": [
+    11,
+    61
+   ],
+   "Glycerol": [
+    26,
+    61
+   ],
+   "Fatty acid": [
+    57,
+    61
+   ],
+   "chadhna": [
+    11,
+    52
+   ],
+   "beech ke station par chadhna": [
+    26,
+    52
+   ],
+   "utarna": [
+    78,
+    66
+   ],
+   "aakhri station par utarna": [
+    95,
+    50
+   ],
+   "utar kar kaarkhana jaana": [
+    64,
+    22
+   ],
+   "beech ke station par utar kar kaarkhana jaana": [
+    53,
+    42
+   ],
+   "battery bharna": [
+    78,
+    46
+   ],
+   "Gaadi": [
+    29,
+    53
+   ],
+   "sawaari": [
+    37,
+    51
+   ],
+   "Carbon atom": [
+    42,
+    51
+   ]
+  },
+  "flow": {
+   "what": "Carbon atom",
+   "points": [
+    [
+     3,
+     55
+    ],
+    [
+     20,
+     55
+    ],
+    [
+     40,
+     55
+    ],
+    [
+     60,
+     55
+    ],
+    [
+     65,
+     53
+    ],
+    [
+     67,
+     42
+    ],
+    [
+     72,
+     35
+    ],
+    [
+     79,
+     33
+    ],
+    [
+     86,
+     36
+    ],
+    [
+     90,
+     45
+    ],
+    [
+     88,
+     57
+    ],
+    [
+     80,
+     63
+    ],
+    [
+     72,
+     61
+    ],
+    [
+     66,
+     55
+    ]
+   ]
+  },
+  "painted": [
+   "Carbon atom"
+  ],
+  "type": "cutaway",
+  "areas": {
+   "railway line": {
+    "poly": [
+     [
+      0.8,
+      56.7
+     ],
+     [
+      27.2,
+      56.7
+     ],
+     [
+      25.9,
+      56.4
+     ],
+     [
+      25.6,
+      54.4
+     ],
+     [
+      21.4,
+      55.0
+     ],
+     [
+      20.8,
+      53.6
+     ],
+     [
+      19.4,
+      55.0
+     ],
+     [
+      6.1,
+      55.0
+     ],
+     [
+      4.8,
+      53.6
+     ],
+     [
+      3.6,
+      55.0
+     ],
+     [
+      0.9,
+      55.0
+     ],
+     [
+      1.1,
+      56.1
+     ]
+    ],
+    "box": [
+     0.8,
+     53.6,
+     27.2,
+     56.7
+    ],
+    "share": 0.5,
+    "by": "grow"
+   },
+   "platform": {
+    "poly": [
+     [
+      47.0,
+      58.1
+     ],
+     [
+      47.0,
+      64.2
+     ],
+     [
+      46.7,
+      64.4
+     ],
+     [
+      36.2,
+      64.4
+     ],
+     [
+      36.1,
+      64.2
+     ],
+     [
+      36.1,
+      58.1
+     ],
+     [
+      36.4,
+      57.5
+     ],
+     [
+      46.7,
+      57.5
+     ]
+    ],
+    "box": [
+     36.1,
+     57.5,
+     47.0,
+     64.4
+    ],
+    "share": 0.8,
+    "by": "sam"
+   },
+   "Station board": {
+    "poly": [
+     [
+      38.9,
+      36.9
+     ],
+     [
+      38.9,
+      40.0
+     ],
+     [
+      39.2,
+      40.6
+     ],
+     [
+      39.2,
+      41.9
+     ],
+     [
+      39.4,
+      41.9
+     ],
+     [
+      39.4,
+      41.1
+     ],
+     [
+      40.0,
+      40.3
+     ],
+     [
+      42.7,
+      40.3
+     ],
+     [
+      42.8,
+      40.6
+     ],
+     [
+      43.0,
+      40.3
+     ],
+     [
+      43.6,
+      41.1
+     ],
+     [
+      43.6,
+      40.8
+     ],
+     [
+      44.1,
+      40.0
+     ],
+     [
+      44.1,
+      36.9
+     ]
+    ],
+    "box": [
+     38.9,
+     36.9,
+     44.1,
+     41.9
+    ],
+    "share": 0.2,
+    "by": "sam"
+   },
+   "board ka naam badalna": {
+    "poly": [
+     [
+      23.6,
+      36.9
+     ],
+     [
+      23.6,
+      40.3
+     ],
+     [
+      23.9,
+      40.8
+     ],
+     [
+      23.9,
+      41.9
+     ],
+     [
+      24.1,
+      41.9
+     ],
+     [
+      24.1,
+      41.1
+     ],
+     [
+      24.4,
+      40.6
+     ],
+     [
+      24.5,
+      40.6
+     ],
+     [
+      24.7,
+      40.3
+     ],
+     [
+      28.6,
+      40.3
+     ],
+     [
+      28.7,
+      40.0
+     ],
+     [
+      28.7,
+      36.9
+     ]
+    ],
+    "box": [
+     23.6,
+     36.9,
+     28.7,
+     41.9
+    ],
+    "share": 0.2,
+    "by": "sam"
+   },
+   "station par board ka naam badalna": {
+    "poly": [
+     [
+      54.4,
+      37.2
+     ],
+     [
+      54.4,
+      39.7
+     ],
+     [
+      54.8,
+      40.8
+     ],
+     [
+      54.8,
+      41.4
+     ],
+     [
+      55.2,
+      40.8
+     ],
+     [
+      55.3,
+      40.8
+     ],
+     [
+      55.8,
+      40.3
+     ],
+     [
+      55.9,
+      40.6
+     ],
+     [
+      56.1,
+      40.6
+     ],
+     [
+      56.2,
+      40.3
+     ],
+     [
+      58.3,
+      40.3
+     ],
+     [
+      58.4,
+      40.6
+     ],
+     [
+      58.9,
+      40.8
+     ],
+     [
+      59.2,
+      41.4
+     ],
+     [
+      59.2,
+      41.9
+     ],
+     [
+      59.2,
+      40.6
+     ],
+     [
+      59.7,
+      39.7
+     ],
+     [
+      59.5,
+      39.4
+     ],
+     [
+      59.5,
+      37.5
+     ],
+     [
+      59.7,
+      37.2
+     ],
+     [
+      59.5,
+      36.9
+     ],
+     [
+      55.9,
+      36.9
+     ],
+     [
+      55.8,
+      36.7
+     ],
+     [
+      55.6,
+      36.7
+     ],
+     [
+      55.5,
+      36.9
+     ],
+     [
+      54.5,
+      36.9
+     ]
+    ],
+    "box": [
+     54.4,
+     36.7,
+     59.7,
+     41.9
+    ],
+    "share": 0.2,
+    "by": "sam"
+   },
+   "Glucose": {
+    "poly": [
+     [
+      15.9,
+      57.5
+     ],
+     [
+      15.5,
+      61.9
+     ],
+     [
+      4.2,
+      61.9
+     ],
+     [
+      4.1,
+      61.7
+     ],
+     [
+      4.4,
+      57.8
+     ],
+     [
+      4.8,
+      57.2
+     ],
+     [
+      15.8,
+      57.2
+     ]
+    ],
+    "box": [
+     4.1,
+     57.2,
+     15.9,
+     61.9
+    ],
+    "share": 0.6,
+    "by": "grow"
+   },
+   "Glycerol": {
+    "poly": [
+     [
+      31.9,
+      57.8
+     ],
+     [
+      31.7,
+      61.4
+     ],
+     [
+      31.6,
+      61.9
+     ],
+     [
+      20.3,
+      61.9
+     ],
+     [
+      20.2,
+      61.7
+     ],
+     [
+      20.3,
+      57.5
+     ],
+     [
+      20.5,
+      57.2
+     ],
+     [
+      31.4,
+      57.2
+     ]
+    ],
+    "box": [
+     20.2,
+     57.2,
+     31.9,
+     61.9
+    ],
+    "share": 0.6,
+    "by": "grow"
+   },
+   "Fatty acid": {
+    "poly": [
+     [
+      63.1,
+      57.5
+     ],
+     [
+      63.3,
+      61.7
+     ],
+     [
+      61.4,
+      61.9
+     ],
+     [
+      53.3,
+      61.9
+     ],
+     [
+      51.9,
+      61.7
+     ],
+     [
+      51.7,
+      57.5
+     ],
+     [
+      52.2,
+      57.2
+     ],
+     [
+      62.8,
+      57.2
+     ]
+    ],
+    "box": [
+     51.7,
+     57.2,
+     63.3,
+     61.9
+    ],
+    "share": 0.5,
+    "by": "grow"
+   },
+   "chadhna": {
+    "poly": [
+     [
+      5.0,
+      52.5
+     ],
+     [
+      5.0,
+      54.4
+     ],
+     [
+      5.2,
+      54.7
+     ],
+     [
+      15.2,
+      54.7
+     ],
+     [
+      15.3,
+      54.4
+     ],
+     [
+      15.3,
+      53.1
+     ],
+     [
+      15.5,
+      52.8
+     ],
+     [
+      15.3,
+      51.9
+     ],
+     [
+      15.5,
+      50.0
+     ],
+     [
+      14.8,
+      50.0
+     ],
+     [
+      14.2,
+      50.8
+     ],
+     [
+      10.0,
+      50.8
+     ],
+     [
+      9.8,
+      51.1
+     ],
+     [
+      9.4,
+      51.1
+     ],
+     [
+      9.2,
+      50.8
+     ],
+     [
+      6.9,
+      50.8
+     ],
+     [
+      6.2,
+      50.0
+     ],
+     [
+      5.5,
+      50.0
+     ]
+    ],
+    "box": [
+     5.0,
+     50.0,
+     15.5,
+     54.7
+    ],
+    "share": 0.4,
+    "by": "sam"
+   },
+   "utar kar kaarkhana jaana": {
+    "poly": [
+     [
+      69.8,
+      19.7
+     ],
+     [
+      69.8,
+      26.4
+     ],
+     [
+      69.7,
+      27.5
+     ],
+     [
+      62.3,
+      30.3
+     ],
+     [
+      61.4,
+      30.3
+     ],
+     [
+      61.4,
+      22.8
+     ],
+     [
+      63.9,
+      19.7
+     ],
+     [
+      67.7,
+      18.6
+     ],
+     [
+      68.4,
+      18.6
+     ]
+    ],
+    "box": [
+     61.4,
+     18.6,
+     69.8,
+     30.3
+    ],
+    "share": 0.6,
+    "by": "grow"
+   },
+   "beech ke station par utar kar kaarkhana jaana": {
+    "poly": [
+     [
+      61.6,
+      42.5
+     ],
+     [
+      61.6,
+      44.4
+     ],
+     [
+      53.3,
+      44.7
+     ],
+     [
+      52.7,
+      44.2
+     ],
+     [
+      52.7,
+      41.9
+     ],
+     [
+      53.9,
+      41.4
+     ],
+     [
+      60.2,
+      41.4
+     ],
+     [
+      60.9,
+      41.7
+     ]
+    ],
+    "box": [
+     52.7,
+     41.4,
+     61.6,
+     44.7
+    ],
+    "share": 0.3,
+    "by": "sam"
+   }
+  },
+  "areas_v": 5
+ },
+ "source": {
+  "faces": "aankh",
+  "clear": "aankh",
+  "at": "ai-place",
+  "flow": "ai-place",
+  "painted": "ai-place",
+  "type": "ai-place",
+  "areas": "aankh"
+ },
+ "used_in": [],
+ "verdicts": [],
+ "file": "pictures/railway.jpg"
+}
