@@ -1,0 +1,21 @@
+{
+ "lines": {
+  "8": {
+   "raasta": "Glucose → pyruvic acid (beech) → acetyl CoA (daayein); pyruvic acid (beech) → udte CO₂ (upar daayein)",
+   "badlaav": "1 glucose → 2 pyruvic acid → 2 acetyl CoA + 2 CO₂",
+   "dekhna": "ek glucose (6 moti) do pyruvic acid (3-3 moti) mein toote; har pyruvic acid se ek acetyl CoA (2 moti) bane aur teesra moti halka sa CO₂ bankar upar daayein ude; counter 1 → 2 → 2",
+   "cheezein": ["Glucose", "Pyruvic acid", "Acetyl CoA", "CO₂"],
+   "why": "pyruvic acid ke 3 moti se acetyl CoA ke 2 moti bante waqt teesra carbon gayab nahi hota, CO₂ bankar nikalta hai (lines 11-13 usi ka hisaab dete hain)"
+  },
+  "12": {
+   "raasta": "Glucose → pyruvic acid (beech) → acetyl CoA (daayein); Glucose → pyruvic acid (beech) → udte CO₂ (upar daayein)",
+   "dekhna": "16 moti glucose se pyruvic acid hote hue acetyl CoA ki taraf jaayein, 8 moti pyruvic acid se CO₂ bankar udein; neeche jod '24 = 16 + 8'",
+   "why": "glycolysis mein CO₂ nahi nikalti; glucose se seedha CO₂ udna galat hai aur line 13 ke ulat (CO₂ pyruvic acid se acetyl CoA wale kadam par nikalti hai)"
+  },
+  "37": {
+   "raasta": "bagal ka platform → Acetyl CoA station; Acetyl CoA station → Kaarkhana; bagal ka platform → α-ketoglutaric acid padaav; α-ketoglutaric acid padaav → Kaarkhana",
+   "dekhna": "khaane 1: fatty acid se aayi ek sawaari acetyl CoA station par chadhe (todna) aur doosri sawaari wahan se utar kar kaarkhane jaaye (banana); khaane 2: amino acid se aayi ek sawaari α-ketoglutaric acid padaav par chadhe aur doosri utar kar kaarkhane jaaye",
+   "why": "ek hi sawaari ka chadhkar turant kaarkhane jaana fatty acid ka tootkar wapas wahi banna dikhata hai (line 15 wali galatfahmi jaisa); lines 14 aur 24 ki tarah do alag sawaariyan"
+  }
+ }
+}

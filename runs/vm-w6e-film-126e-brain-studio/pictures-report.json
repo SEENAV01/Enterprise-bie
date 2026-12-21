@@ -1,0 +1,63 @@
+{
+ "made": {
+  "ginti": [
+   "ginti.png"
+  ],
+  "rail": [
+   "rail.png"
+  ],
+  "protein": [
+   "protein.png"
+  ],
+  "seedhi": [
+   "seedhi.png"
+  ],
+  "gola": [
+   "gola.png"
+  ],
+  "mendhak": [
+   "mendhak-1.png",
+   "mendhak-2.png",
+   "mendhak-3.png",
+   "mendhak-4.png"
+  ],
+  "muhar": [
+   "muhar.png"
+  ]
+ },
+ "failed": [],
+ "pairs": {
+  "mendhak-1|mendhak-2": {
+   "jump": 13.55,
+   "face": null
+  },
+  "mendhak-2|mendhak-3": {
+   "jump": 14.28,
+   "face": null
+  },
+  "mendhak-3|mendhak-4": {
+   "jump": 13.32,
+   "face": null
+  }
+ },
+ "room": {
+  "protein.png": [
+   "left",
+   "top",
+   "right"
+  ],
+  "seedhi.png": [
+   "top",
+   "bottom"
+  ],
+  "gola.png": [
+   "top",
+   "bottom"
+  ],
+  "muhar.png": [
+   "left",
+   "top",
+   "right"
+  ]
+ }
+}

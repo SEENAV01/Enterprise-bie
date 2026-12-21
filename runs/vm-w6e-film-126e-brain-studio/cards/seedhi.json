@@ -1,0 +1,639 @@
+{
+ "schema": "bie.picture-card/1",
+ "id": "bb43cd367ba10c2b53ba099b84c03a3cb0d90b2b",
+ "picture": "seedhi",
+ "world": "Glycolysis ki seedhi",
+ "size": [
+  1672,
+  941
+ ],
+ "prompt": "16:9 matte scientific illustration of the respiration pathway drawn as a broad pale-stone staircase going down from the top middle to the bottom middle, seen from the front and a little from above, on a plain soft pale background, like a figure in a university biology textbook. On each step one small sphere-and-stick model of the molecule at that step (black carbon, red oxygen, white hydrogen and orange phosphate spheres), every model apart and fully in view. From the top: at x 50 y 9 a light-blue six-carbon glucose ring; at x 50 y 17 the same ring with one orange phosphate; at x 50 y 24 a five-sided light-blue ring with one phosphate; at x 50 y 31 that ring with two phosphates; then the staircase splits into two short landings at y 39: at x 40 a pale three-carbon chain with one phosphate, and at x 60 a pink three-carbon chain with one orange phosphate (PGAL); the two landings join again and go down to a maroon three-carbon chain at x 50 y 49 (pyruvic acid), then a violet handle holding two black carbon spheres at x 50 y 58 (acetyl CoA), then at the bottom a round turquoise ring of six small stops with its middle at x 50 y 70 (x 42 to 58, y 62 to 78), a small acid model on each stop (the Krebs' cycle). On the left at x 20 y 49 a short green chain of beads (a protein) with a thin pale path leading from it into the staircase at the pyruvic acid step. On the right at x 74 y 72 three small CO₂ molecules (one black carbon between two red oxygen) drifting away from the ring. The space right of the staircase's middle (x 66 to 90, y 34 to 56) is left plain and empty. Everything at least 8 % from the edges and above y 80; the bottom 16 % only plain background. Gentle even light, every model sharp. No text, no letters, no numbers, no labels, no arrows, no logos anywhere.",
+ "naksha": {
+  "people": [],
+  "clear": {
+   "big": [
+    {
+     "at": [
+      79.7,
+      11.1
+     ],
+     "box": [
+      62.5,
+      5.6,
+      96.9,
+      16.7
+     ],
+     "busy": 0.031
+    },
+    {
+     "at": [
+      20.3,
+      11.1
+     ],
+     "box": [
+      3.1,
+      5.6,
+      37.5,
+      16.7
+     ],
+     "busy": 0.037
+    },
+    {
+     "at": [
+      79.7,
+      58.3
+     ],
+     "box": [
+      62.5,
+      52.8,
+      96.9,
+      63.9
+     ],
+     "busy": 0.039
+    },
+    {
+     "at": [
+      81.2,
+      25.0
+     ],
+     "box": [
+      64.1,
+      19.4,
+      98.4,
+      30.6
+     ],
+     "busy": 0.069
+    }
+   ],
+   "label": [
+    {
+     "at": [
+      89.1,
+      56.9
+     ],
+     "box": [
+      81.2,
+      52.8,
+      96.9,
+      61.1
+     ],
+     "busy": 0.027
+    },
+    {
+     "at": [
+      89.1,
+      37.5
+     ],
+     "box": [
+      81.2,
+      33.3,
+      96.9,
+      41.7
+     ],
+     "busy": 0.027
+    },
+    {
+     "at": [
+      89.1,
+      9.7
+     ],
+     "box": [
+      81.2,
+      5.6,
+      96.9,
+      13.9
+     ],
+     "busy": 0.027
+    },
+    {
+     "at": [
+      87.5,
+      76.4
+     ],
+     "box": [
+      79.7,
+      72.2,
+      95.3,
+      80.6
+     ],
+     "busy": 0.028
+    }
+   ],
+   "mark": [
+    {
+     "at": [
+      93.0,
+      54.2
+     ],
+     "box": [
+      89.1,
+      50.0,
+      96.9,
+      58.3
+     ],
+     "busy": 0.023
+    },
+    {
+     "at": [
+      88.3,
+      40.3
+     ],
+     "box": [
+      84.4,
+      36.1,
+      92.2,
+      44.4
+     ],
+     "busy": 0.025
+    },
+    {
+     "at": [
+      82.0,
+      18.1
+     ],
+     "box": [
+      78.1,
+      13.9,
+      85.9,
+      22.2
+     ],
+     "busy": 0.026
+    },
+    {
+     "at": [
+      93.0,
+      73.6
+     ],
+     "box": [
+      89.1,
+      69.4,
+      96.9,
+      77.8
+     ],
+     "busy": 0.026
+    }
+   ]
+  },
+  "at": {
+   "Acetyl CoA": [
+    49.5,
+    61.5
+   ],
+   "Krebs' cycle": [
+    48.8,
+    77.3
+   ],
+   "PGAL": [
+    60.5,
+    41.5
+   ],
+   "Protein zanjeer": [
+    18.0,
+    51.0
+   ],
+   "Pyruvic acid": [
+    49.0,
+    52.5
+   ],
+   "shabd ude aur seedhi ka beech": [
+    79.0,
+    47.0
+   ]
+  },
+  "painted": [
+   "CO₂",
+   "Glucose"
+  ],
+  "type": "cutaway",
+  "areas": {
+   "Acetyl CoA": {
+    "poly": [
+     [
+      55.0,
+      61.1
+     ],
+     [
+      54.5,
+      60.3
+     ],
+     [
+      54.4,
+      60.3
+     ],
+     [
+      54.2,
+      60.0
+     ],
+     [
+      53.4,
+      60.0
+     ],
+     [
+      53.3,
+      60.3
+     ],
+     [
+      53.0,
+      60.3
+     ],
+     [
+      52.7,
+      60.8
+     ],
+     [
+      52.5,
+      60.8
+     ],
+     [
+      52.3,
+      61.1
+     ],
+     [
+      51.7,
+      61.1
+     ],
+     [
+      51.6,
+      61.4
+     ],
+     [
+      50.6,
+      61.4
+     ],
+     [
+      50.2,
+      60.8
+     ],
+     [
+      49.8,
+      60.8
+     ],
+     [
+      49.7,
+      61.1
+     ],
+     [
+      49.5,
+      61.1
+     ],
+     [
+      49.2,
+      61.9
+     ],
+     [
+      49.4,
+      62.2
+     ],
+     [
+      49.4,
+      62.8
+     ],
+     [
+      49.8,
+      63.3
+     ],
+     [
+      50.0,
+      63.1
+     ],
+     [
+      50.3,
+      63.1
+     ],
+     [
+      50.5,
+      62.8
+     ],
+     [
+      50.9,
+      62.8
+     ],
+     [
+      51.1,
+      62.5
+     ],
+     [
+      51.2,
+      62.8
+     ],
+     [
+      52.3,
+      62.8
+     ],
+     [
+      53.1,
+      63.6
+     ],
+     [
+      54.5,
+      63.6
+     ],
+     [
+      54.8,
+      63.1
+     ],
+     [
+      54.8,
+      62.5
+     ],
+     [
+      55.0,
+      62.2
+     ]
+    ],
+    "box": [
+     49.2,
+     60.0,
+     55.0,
+     63.6
+    ],
+    "share": 0.1,
+    "by": "sam"
+   },
+   "Krebs' cycle": {
+    "poly": [
+     [
+      41.4,
+      78.3
+     ],
+     [
+      41.6,
+      79.4
+     ],
+     [
+      42.3,
+      78.6
+     ],
+     [
+      43.0,
+      79.4
+     ],
+     [
+      43.0,
+      80.3
+     ],
+     [
+      44.1,
+      80.6
+     ],
+     [
+      44.4,
+      81.1
+     ],
+     [
+      44.2,
+      81.9
+     ],
+     [
+      45.0,
+      83.1
+     ],
+     [
+      45.9,
+      83.3
+     ],
+     [
+      47.2,
+      82.2
+     ],
+     [
+      48.1,
+      84.2
+     ],
+     [
+      48.4,
+      83.6
+     ],
+     [
+      48.3,
+      82.8
+     ],
+     [
+      48.9,
+      81.9
+     ],
+     [
+      49.5,
+      82.8
+     ],
+     [
+      49.4,
+      83.9
+     ],
+     [
+      49.7,
+      84.2
+     ],
+     [
+      50.5,
+      83.1
+     ],
+     [
+      51.2,
+      83.3
+     ],
+     [
+      52.7,
+      82.5
+     ],
+     [
+      52.7,
+      81.7
+     ],
+     [
+      53.1,
+      81.1
+     ],
+     [
+      53.0,
+      80.3
+     ],
+     [
+      53.8,
+      78.9
+     ],
+     [
+      55.2,
+      78.9
+     ],
+     [
+      55.5,
+      76.1
+     ],
+     [
+      54.5,
+      75.8
+     ],
+     [
+      53.0,
+      74.2
+     ],
+     [
+      53.0,
+      71.9
+     ],
+     [
+      53.4,
+      71.4
+     ],
+     [
+      53.1,
+      70.8
+     ],
+     [
+      51.4,
+      70.0
+     ],
+     [
+      51.4,
+      70.8
+     ],
+     [
+      50.9,
+      71.7
+     ],
+     [
+      49.5,
+      72.8
+     ],
+     [
+      46.9,
+      71.9
+     ],
+     [
+      45.6,
+      70.0
+     ],
+     [
+      43.8,
+      71.4
+     ],
+     [
+      44.2,
+      71.9
+     ],
+     [
+      44.4,
+      73.9
+     ],
+     [
+      43.6,
+      75.0
+     ],
+     [
+      41.9,
+      75.8
+     ],
+     [
+      41.7,
+      77.8
+     ]
+    ],
+    "box": [
+     41.4,
+     70.0,
+     55.5,
+     84.2
+    ],
+    "share": 1.2,
+    "by": "grow"
+   },
+   "PGAL": {
+    "poly": [
+     [
+      58.8,
+      2.2
+     ],
+     [
+      40.9,
+      2.5
+     ],
+     [
+      36.1,
+      34.7
+     ],
+     [
+      32.2,
+      38.6
+     ],
+     [
+      30.3,
+      45.3
+     ],
+     [
+      31.6,
+      51.1
+     ],
+     [
+      28.0,
+      51.9
+     ],
+     [
+      27.8,
+      53.9
+     ],
+     [
+      36.9,
+      56.4
+     ],
+     [
+      33.9,
+      74.4
+     ],
+     [
+      32.0,
+      79.2
+     ],
+     [
+      30.8,
+      91.9
+     ],
+     [
+      65.5,
+      91.4
+     ],
+     [
+      59.5,
+      53.9
+     ],
+     [
+      67.2,
+      49.2
+     ],
+     [
+      67.7,
+      45.3
+     ],
+     [
+      66.4,
+      38.6
+     ],
+     [
+      63.7,
+      37.8
+     ]
+    ],
+    "box": [
+     27.8,
+     2.2,
+     67.7,
+     91.9
+    ],
+    "share": 15.2,
+    "by": "grow"
+   }
+  },
+  "areas_v": 5
+ },
+ "source": {
+  "faces": "aankh",
+  "clear": "aankh",
+  "at": "ai-place",
+  "painted": "ai-place",
+  "type": "ai-place",
+  "areas": "aankh"
+ },
+ "used_in": [],
+ "verdicts": [],
+ "file": "pictures/seedhi.jpg"
+}
