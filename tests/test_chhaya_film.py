@@ -2242,3 +2242,19 @@ class TheTwelveSixForms(unittest.TestCase):
                      "Fatty acids ke carbon glycolysis ke kadamon se nahi guzarte.",
                      "Phir wahan se acetyl CoA nikaal kar fatty acids banaye gaye."):
             self.assertTrue(studio_film.MOVING_WORDS.search(line), line)
+
+    def test_a_quoted_name_of_the_picture_is_written_on_it_and_a_quoted_word_said_is_a_card(self):
+        # 12.6f: "beech ka dabba 'Carbohydrates' roshan" left the box with no name ("no table says how to show them");
+        # 12.6a: 'shartein' said with nothing in the picture to stand on
+        film, report = self.form(
+            [{"n": 1, "duniya": "Figure", "kriya": "chamakna", "cheezein": ["Carbohydrates"],
+              "dekhna": "beech ka dabba 'Carbohydrates' roshan"},
+             {"n": 2, "duniya": "Figure", "dekhna": "upar 'shartein' aaye"}],
+            {"Figure": {"at": {"Carbohydrates": [50, 30], "Fats": [20, 30]}}}, {"Figure": {"scale": "abstract"}},
+            {1: "Beech wala bhandaar Carbohydrates hai, yaani starch aur sugar.",
+             2: "Kuch shartein hon to doosre substrates bhi jalte hain."})
+        one, two = film["shots"][0]["sentences"]
+        written = [p["label"] for p in one["pins"]] + [x.get("text") for x in one["sketch"]]
+        self.assertIn("Carbohydrates", written)
+        self.assertIn({"label": "shartein", "card": True}, [{"label": p["label"], "card": p["card"]} for p in two["pins"]])
+        self.assertFalse([g for g in report["gaps"] if "no table" in g])

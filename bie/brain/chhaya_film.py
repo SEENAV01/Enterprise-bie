@@ -3124,6 +3124,15 @@ class Writer:
             elif any(norm(x.get("text")).lstrip("×x") == norm(t).lstrip("×x") for x in s["sketch"]) or \
                     any(norm(w.get("text")) == norm(t) for w in s["words"]):
                 continue                                  # already drawn by the line's own showing ("×10" on its steps)
+            elif not kind and spoken(text, t) and self.find(world, t) and not actor(t):
+                # a thing of the picture named in quotes and said ("beech ka dabba 'Carbohydrates' roshan"): its name on
+                # it, as a label (12.6f, 21 December 2026: 31 such words of the seven films were left off, "no table";
+                # Navin had seen the figure's boxes with no names)
+                self.label(s, t, q, row, world, text, k)
+            elif not kind and spoken(text, t) and not any(p.get("card") for p in s["pins"]):
+                # words the line says and the plan quotes, with no thing of the picture to stand on ('shartein', 'ulta
+                # kadam'): a word card near the top while they are said, gone with the line (Navin, 1 December 2026)
+                s["pins"].append({"label": t, "x": CARD_AT, "y": CARD_Y, "card": True, "bubble": False})
             else:
                 self.gaps.append(f"line {n}: screen words {t!r}: no table says how to show them")
         if "✕" in QUOTED.sub("", dek) and not any(x.get("style") == "red" for x in s["sketch"]):
