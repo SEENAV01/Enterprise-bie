@@ -1,0 +1,52 @@
+{
+ "gaps": [
+  "line 7: tootna with no wrong idea drawn before it and nothing BIE can split",
+  "line 11: judna, but its badlaav names nothing made ('glucose ab glucose-6-phosphate')",
+  "line 13: ginna, but no counter in the badlaav or no place to count at",
+  "line 15: tootna with no wrong idea drawn before it and nothing BIE can split"
+ ],
+ "shots": 3,
+ "lines": 33,
+ "jagah": [
+  "L1: the name 'Figure 12.6' keeps off the picture's parts ([49.3, 43.8] -> [27.3, 45.8])",
+  "L10: the name 'Simple sugars e.g. Glucose' keeps off the picture's parts ([50.0, 24.2] -> [49.5, 24.2])",
+  "L16: the name 'DHAP' points inside DHAP",
+  "L17: the name 'Glyceraldehyde 3-phosphate = PGAL' keeps off the picture's parts ([62.4, 46.0] -> [61.5, 46.4])",
+  "L29: O2 ends apart ([36.5, 74.5] -> [36.5, 77.9])"
+ ],
+ "missing_voices": 0,
+ "checks": {
+  "problems": [
+   "there are 3 shots; this long film needs 5 to 12",
+   "S1: 10 different pins on one picture; at most 8",
+   "S1: its lines talk about Proteins, molecules, molecule but its picture is a whole-structure view (\"16:9 clean scientific diagram, like a fine figure in a university biol ...\"); a picture shows what its lines talk about: draw that part close up here, or say these lines on the shot that shows it",
+   "S2: its lines talk about Proteins but its picture is a whole-structure view (\"16:9 clean scientific diagram, like a fine figure in a university biol ...\"); a picture shows what its lines talk about: draw that part close up here, or say these lines on the shot that shows it",
+   "S3: its lines talk about molecules, molecule but its picture is a whole-structure view (\"16:9 clean scientific diagram, like a fine figure in a university biol ...\"); a picture shows what its lines talk about: draw that part close up here, or say these lines on the shot that shows it",
+   "S1 sentence 3: the line says a part 'jude' but nothing moves; show it on the part (acts)",
+   "S1 sentence 9: part 'PGAL' gos here but the line does not name it (dikhaya = bola)",
+   "S1 sentence 11: the line says a part 'juda' but nothing moves; show it on the part (acts)",
+   "S3 sentence 2: the line says a part 'jodi' but nothing moves; show it on the part (acts)",
+   "no sentence is a use (where this concept is used next and the effect of what happened); every film has at least one",
+   "S2 sentence 5: the line says something turns ('ghoom'); show it turning: the turning part of the picture turns (acts: turn or spin), or a spin effect on a diagram",
+   "S2 sentence 13: H2O takes part in the meeting but the line does not name it; name every molecule as it meets"
+  ],
+  "science": [
+   "S1 sentence 10: a name says 'Simple sugars e.g. Glucose': e⁻ without its charge"
+  ]
+ },
+ "fixes": [
+  "line 29 badlaav: 'O₂ + electron + H⁺ ab H₂O' -> '½O₂ + 2 electron + 2 H⁺ judkar H₂O'",
+  "line 29 dekhna: \"chhote ETS ke dabbe ke aakhir mein O₂ electrons aur H⁺ le kar H₂O bane; label 'paani yahan banta hai'\" -> \"chhote ETS ke dabbe ke aakhir mein ½O₂ do electrons aur do H⁺ le kar H₂O bane; label 'paani yahan banta hai'\"",
+  "line 31 raasta: \"Fats → Acetyl CoA → Krebs' cycle → CO₂; Carbohydrates → Pyruvic acid → Acetyl CoA; Proteins → Amino acids → Pyruvic acid\" -> \"Fats → Fatty acids and glycerol → Acetyl CoA → Krebs' cycle → CO₂; Carbohydrates → Simple sugars → Glucose 6-phosphate → Fructose 1,6-bisphosphate → PGAL → Pyruvic acid → Acetyl CoA; Proteins → Amino acids → Pyruvic acid; ETS ka dabba → H₂O\"",
+  "line 31 dekhna: 'teeno bhandaaron se sawaariyan saare teeron par neeche chalein aur aakhir mein CO₂ aur H₂O tak pahunchein' -> \"teeno bhandaaron se sawaariyan apne-apne raaste neeche chal kar Acetyl CoA se Krebs' cycle mein jaayein aur carbon CO₂ bankar niklein; H₂O tak pahunch ETS ke dabbe se ho, Krebs' cycle wale mude raaste se nahi\"",
+  "line 31 cheezein: ['Fats', 'Carbohydrates', 'Proteins', 'CO₂'] -> ['Fats', 'Carbohydrates', 'Proteins', 'CO₂', 'H₂O']",
+  "line 33 dekhna: \"Acetyl CoA se ek neela teer bahar nikle 'banane ke liye'; us par acetyl CoA chal kar fatty acid ki zanjeer bane\" -> \"Acetyl CoA se ek neela teer bahar nikle 'banane ke liye'; us par kai acetyl CoA ek ke baad ek chal kar jud jaayein aur fatty acid ki ek lambi zanjeer bane\"",
+  "line 33 badlaav: 'acetyl CoA jud kar fatty acid' -> 'kai acetyl CoA (do-do carbon) jud kar ek fatty acid'"
+ ],
+ "sawaal": {
+  "asked": 16,
+  "passed": 16,
+  "failed": [],
+  "unchecked": 30
+ }
+}
