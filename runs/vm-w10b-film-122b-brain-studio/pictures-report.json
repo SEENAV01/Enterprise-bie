@@ -1,0 +1,52 @@
+{
+ "made": {
+  "kaarkhaana": [
+   "kaarkhaana.png"
+  ],
+  "glycolysis": [
+   "glycolysis.png"
+  ],
+  "molecule": [
+   "molecule.png"
+  ],
+  "paudha": [
+   "paudha.png"
+  ],
+  "rasoi": [
+   "rasoi.png"
+  ],
+  "akshar": [
+   "akshar.png"
+  ],
+  "godaam": [
+   "godaam-1.png",
+   "godaam-2.png",
+   "godaam-3.png",
+   "godaam-4.png"
+  ]
+ },
+ "failed": [],
+ "pairs": {
+  "godaam-1|godaam-2": {
+   "jump": 6.4,
+   "face": null
+  },
+  "godaam-2|godaam-3": {
+   "jump": 7.52,
+   "face": null
+  },
+  "godaam-3|godaam-4": {
+   "jump": 12.05,
+   "face": null
+  }
+ },
+ "room": {
+  "glycolysis.png": [
+   "left"
+  ],
+  "molecule.png": [
+   "top",
+   "right"
+  ]
+ }
+}

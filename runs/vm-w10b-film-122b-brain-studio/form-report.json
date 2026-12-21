@@ -1,0 +1,99 @@
+{
+ "gaps": [
+  "line 2: ginna, but no counter in the badlaav or no place to count at",
+  "line 37: screen words 'r': no table says how to show them",
+  "line 37: screen words 'a': no table says how to show them",
+  "line 37: screen words 's': no table says how to show them",
+  "line 37: label 'r' is not said in the line",
+  "line 37: label 's' is not said in the line"
+ ],
+ "shots": 18,
+ "lines": 46,
+ "jagah": [
+  "L40: Fructose ends apart ([30.6, 40.0] -> [27.2, 40.0])"
+ ],
+ "fixed": [
+  "S5 sentence 10: part 'maal': open needs a place to go and has none; it glows"
+ ],
+ "missing_voices": 0,
+ "checks": {
+  "problems": [
+   "S5 sentence 7: labels 'ATP: laga / bana' and 'laga' are 2% apart, on top of each other; keep two labels (pins, and the end of a labelled move) at least 8% apart",
+   "S5 sentence 7: labels 'ATP: laga / bana' and 'bana' are 2% apart, on top of each other; keep two labels (pins, and the end of a labelled move) at least 8% apart",
+   "S5 sentence 7: labels 'laga' and 'bana' are 5% apart, on top of each other; keep two labels (pins, and the end of a labelled move) at least 8% apart",
+   "S1 sentence 3: the line says a part 'jodta' but nothing moves; show it on the part (acts)",
+   "S6 sentence 1: Sucrose joins here but the film never shows where it came from; give that input came (a few words) or road (rule E4)",
+   "S6 sentence 1: Starch joins here but the film never shows where it came from; give that input came (a few words) or road (rule E4)",
+   "S6 sentence 2: CO2 joins here but the film never shows where it came from; give that input came (a few words) or road (rule E4)",
+   "S6 sentence 2: H2O joins here but the film never shows where it came from; give that input came (a few words) or road (rule E4)",
+   "S6 sentence 2: H2O joins here but the film never shows where it came from; give that input came (a few words) or road (rule E4)",
+   "S10 sentence 1: glucose joins here but the film never shows where it came from; give that input came (a few words) or road (rule E4)",
+   "S10 sentence 1: ATP joins here but the film never shows where it came from; give that input came (a few words) or road (rule E4)",
+   "S10 sentence 3: glucose joins here but the film never shows where it came from; give that input came (a few words) or road (rule E4)",
+   "S10 sentence 3: ATP joins here but the film never shows where it came from; give that input came (a few words) or road (rule E4)",
+   "S10 sentence 5: glucose joins here but the film never shows where it came from; give that input came (a few words) or road (rule E4)",
+   "S10 sentence 5: Fructose joins here but the film never shows where it came from; give that input came (a few words) or road (rule E4)",
+   "S10 sentence 5: ATP joins here but the film never shows where it came from; give that input came (a few words) or road (rule E4)",
+   "S10 sentence 7: Fructose joins here but the film never shows where it came from; give that input came (a few words) or road (rule E4)",
+   "S10 sentence 7: ATP joins here but the film never shows where it came from; give that input came (a few words) or road (rule E4)",
+   "S1 sentence 1: glucose moves but the line neither names it nor speaks of moving (rule E8); remove the move: the light, labels and camera keep the picture alive",
+   "S4 sentence 1: H2O moves but the line neither names it nor speaks of moving (rule E8); remove the move: the light, labels and camera keep the picture alive",
+   "S9 sentence 1: glucose moves but the line neither names it nor speaks of moving (rule E8); remove the move: the light, labels and camera keep the picture alive",
+   "S11 sentence 1: drop moves but the line neither names it nor speaks of moving (rule E8); remove the move: the light, labels and camera keep the picture alive",
+   "S11 sentence 1: drop moves but the line neither names it nor speaks of moving (rule E8); remove the move: the light, labels and camera keep the picture alive",
+   "S1 sentence 1: the line only names patti and does not say it acts; light it (glow) instead of push (rule E2)",
+   "S6 sentence 2: 6 different molecules on screen at once (CO2, Fructose, H2O, O2, Sucrose, glucose); at most 5: split the step over sentences or shots",
+   "S10 sentence 5: 7 different molecules on screen at once (ADP, ATP, Fructose, Fructose-6-phosphate, Glucose-6-phosphate, H2O, glucose); at most 5: split the step over sentences or shots",
+   "S10 sentence 7: 6 different molecules on screen at once (ADP, ATP, Fructose, Fructose-6-phosphate, Glucose-6-phosphate, H2O); at most 5: split the step over sentences or shots",
+   "S6 sentence 1: Starch takes part in the meeting but the line does not name it; name every molecule as it meets",
+   "S6 sentence 1: Fructose takes part in the meeting but the line does not name it; name every molecule as it meets",
+   "S6 sentence 2: CO2 takes part in the meeting but the line does not name it; name every molecule as it meets",
+   "S6 sentence 2: H2O takes part in the meeting but the line does not name it; name every molecule as it meets",
+   "S6 sentence 2: H2O takes part in the meeting but the line does not name it; name every molecule as it meets",
+   "S6 sentence 2: Sucrose takes part in the meeting but the line does not name it; name every molecule as it meets",
+   "S6 sentence 2: O2 takes part in the meeting but the line does not name it; name every molecule as it meets",
+   "S6 sentence 2: O2 takes part in the meeting but the line does not name it; name every molecule as it meets",
+   "S6 sentence 2: O2 takes part in the meeting but the line does not name it; name every molecule as it meets",
+   "S6 sentence 2: O2 takes part in the meeting but the line does not name it; name every molecule as it meets",
+   "S10 sentence 1: glucose takes part in the meeting but the line does not name it; name every molecule as it meets",
+   "S10 sentence 1: ADP takes part in the meeting but the line does not name it; name every molecule as it meets",
+   "S10 sentence 3: ATP takes part in the meeting but the line does not name it; name every molecule as it meets",
+   "S10 sentence 3: ADP takes part in the meeting but the line does not name it; name every molecule as it meets",
+   "S10 sentence 5: ATP takes part in the meeting but the line does not name it; name every molecule as it meets",
+   "S10 sentence 5: ADP takes part in the meeting but the line does not name it; name every molecule as it meets",
+   "S10 sentence 5: ADP takes part in the meeting but the line does not name it; name every molecule as it meets",
+   "S10 sentence 7: ATP takes part in the meeting but the line does not name it; name every molecule as it meets",
+   "S10 sentence 7: ADP takes part in the meeting but the line does not name it; name every molecule as it meets",
+   "S12 sentence 1: Glucose-6-phosphate takes part in the meeting but the line does not name it; name every molecule as it meets",
+   "S12 sentence 1: Fructose-6-phosphate takes part in the meeting but the line does not name it; name every molecule as it meets",
+   "the question has 4 process points; tell the process on one picture, step by step (at least 3 sentences with step 1, 2, 3 on one shot)"
+  ],
+  "pictures": [
+   "picture kaarkhaana: it draws 'Enzyme' as 'museum', which makes toys; draw molecules, membranes and organelles as a photoreal structural-biology cutaway, each part in its true structural shape and texture, from a three-quarter oblique view (keep the museum look for an analogy or a story model, such as a dam or a lab bench)"
+  ]
+ },
+ "fixes": [
+  "line 5 dekhna: 'kaarkhaane ki patti ke upar das kadamon ki kadi aa baithe (mel); glucose kadi par kadam-dar-kadam chal kar pyruvate ban kar nikle' -> 'das kadamon ki kadi saaf dikhe, teen gheron ke saath; glucose baayein se kadi par kadam-dar-kadam chal kar daayein do pyruvate ban kar nikle'",
+  "line 6 dekhna: 'das kadamon par das enzyme ki asli shakal aaye; har enzyme apne number wale mazdoor mein badal jaaye' -> \"das mazdoor ek-ek kar chamkein, pehle mazdoor 1, aakhir mein mazdoor 10; mazdooron ke upar label 'Enzyme'\"",
+  "line 18 dekhna: \"paudhe mein do jagah se glucose bane: phloem ka sucrose toot kar ('sucrose se') aur kand ka jama starch toot kar ('carbohydrates se')\" -> \"paudhe mein do jagah se glucose bane: phloem se jad mein pahuncha sucrose wahin toot kar ('sucrose se') aur kand ka jama starch toot kar ('carbohydrates se')\"",
+  "line 37 dekhna: \"mez par 'r', 'a', 's' ke patte; 'r' aur 's' jagah badlein aur 'sar' bane; upar ki chhoti tasveer ras ke glass se sir mein badle\" -> \"mez par 'r', 'a', 's' ke patte, baayein ras ka glass; 'r' aur 's' jagah badlein aur 'sar' bane; 'sar' bante hi bachche ka sir chamke\"",
+  "line 44 raasta: 'aloo ke andar → glycolysis ki chhoti line' -> 'Starch → Hexokinase'",
+  "line 44 dekhna: 'aloo ke starch daane mein jhaank kar glucose ki kadi toote, alag glucose bane; ek glucose chhoti glycolysis line par chal pade' -> 'aloo ke starch daane mein jhaank kar: starch ki kadi toote, alag-alag glucose banein; ek glucose hexokinase ke gadde ki or chal pade, glycolysis ka pehla kadam'",
+  "line 44 cheezein: ['Starch', 'Glucose'] -> ['Starch', 'Glucose', 'Hexokinase']",
+  "line 45 dekhna: \"time-lapse: ankur lambe hon, aloo sikud kar jhurridaar ho; aloo se halki bhaap ude ('paani bhi udta')\" -> \"time-lapse: ankur lambe hon, aloo sikud kar jhurridaar ho; aloo ki sataah se paani ke chhote kan dheere hawa mein udein ('paani bhi udta')\"",
+  "line 45 cheezein: ['Aloo', 'Ankur'] -> ['Aloo', 'Ankur', 'H₂O']"
+ ],
+ "sawaal": {
+  "asked": 40,
+  "passed": 34,
+  "failed": [
+   "L37: 'ke patte, baayein ras ka glass;' is on the screen — 'ke patte, baayein ras ka glass;' not shown",
+   "L37: 'aur' is on the screen — 'aur' not shown",
+   "L37: 'jagah badlein aur' is on the screen — 'jagah badlein aur' not shown",
+   "L37: 'bane;' is on the screen — 'bane;' not shown",
+   "L37: bachche ka sir lights as a whole — bachche ka sir not lit",
+   "L39: 'ke nishaan par;' is on the screen — 'ke nishaan par;' not shown"
+  ],
+  "unchecked": 66
+ }
+}

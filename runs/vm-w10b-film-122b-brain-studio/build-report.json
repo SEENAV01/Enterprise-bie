@@ -1,0 +1,88 @@
+{
+ "page": "/var/lib/bie/runs/w10b-film-122b/work/built/film.html",
+ "tall": "/var/lib/bie/runs/w10b-film-122b/work/built/tall.html",
+ "voice": "kokoro hf_alpha",
+ "problems": [
+  "S5 sentence 7: labels 'ATP: laga / bana' and 'laga' are 2% apart, on top of each other; keep two labels (pins, and the end of a labelled move) at least 8% apart",
+  "S5 sentence 7: labels 'ATP: laga / bana' and 'bana' are 2% apart, on top of each other; keep two labels (pins, and the end of a labelled move) at least 8% apart",
+  "S5 sentence 7: labels 'laga' and 'bana' are 5% apart, on top of each other; keep two labels (pins, and the end of a labelled move) at least 8% apart",
+  "S1 sentence 3: the line says a part 'jodta' but nothing moves; show it on the part (acts)",
+  "S6 sentence 1: Sucrose joins here but the film never shows where it came from; give that input came (a few words) or road (rule E4)",
+  "S6 sentence 1: Starch joins here but the film never shows where it came from; give that input came (a few words) or road (rule E4)",
+  "S6 sentence 2: CO2 joins here but the film never shows where it came from; give that input came (a few words) or road (rule E4)",
+  "S6 sentence 2: H2O joins here but the film never shows where it came from; give that input came (a few words) or road (rule E4)",
+  "S6 sentence 2: H2O joins here but the film never shows where it came from; give that input came (a few words) or road (rule E4)",
+  "S10 sentence 1: glucose joins here but the film never shows where it came from; give that input came (a few words) or road (rule E4)",
+  "S10 sentence 1: ATP joins here but the film never shows where it came from; give that input came (a few words) or road (rule E4)",
+  "S10 sentence 3: glucose joins here but the film never shows where it came from; give that input came (a few words) or road (rule E4)",
+  "S10 sentence 3: ATP joins here but the film never shows where it came from; give that input came (a few words) or road (rule E4)",
+  "S10 sentence 5: glucose joins here but the film never shows where it came from; give that input came (a few words) or road (rule E4)",
+  "S10 sentence 5: Fructose joins here but the film never shows where it came from; give that input came (a few words) or road (rule E4)",
+  "S10 sentence 5: ATP joins here but the film never shows where it came from; give that input came (a few words) or road (rule E4)",
+  "S10 sentence 7: Fructose joins here but the film never shows where it came from; give that input came (a few words) or road (rule E4)",
+  "S10 sentence 7: ATP joins here but the film never shows where it came from; give that input came (a few words) or road (rule E4)",
+  "S1 sentence 1: glucose moves but the line neither names it nor speaks of moving (rule E8); remove the move: the light, labels and camera keep the picture alive",
+  "S4 sentence 1: H2O moves but the line neither names it nor speaks of moving (rule E8); remove the move: the light, labels and camera keep the picture alive",
+  "S9 sentence 1: glucose moves but the line neither names it nor speaks of moving (rule E8); remove the move: the light, labels and camera keep the picture alive",
+  "S11 sentence 1: drop moves but the line neither names it nor speaks of moving (rule E8); remove the move: the light, labels and camera keep the picture alive",
+  "S11 sentence 1: drop moves but the line neither names it nor speaks of moving (rule E8); remove the move: the light, labels and camera keep the picture alive",
+  "S1 sentence 1: the line only names patti and does not say it acts; light it (glow) instead of push (rule E2)",
+  "S6 sentence 2: 6 different molecules on screen at once (CO2, Fructose, H2O, O2, Sucrose, glucose); at most 5: split the step over sentences or shots",
+  "S10 sentence 5: 7 different molecules on screen at once (ADP, ATP, Fructose, Fructose-6-phosphate, Glucose-6-phosphate, H2O, glucose); at most 5: split the step over sentences or shots",
+  "S10 sentence 7: 6 different molecules on screen at once (ADP, ATP, Fructose, Fructose-6-phosphate, Glucose-6-phosphate, H2O); at most 5: split the step over sentences or shots",
+  "S6 sentence 1: Starch takes part in the meeting but the line does not name it; name every molecule as it meets",
+  "S6 sentence 1: Fructose takes part in the meeting but the line does not name it; name every molecule as it meets",
+  "S6 sentence 2: CO2 takes part in the meeting but the line does not name it; name every molecule as it meets",
+  "S6 sentence 2: H2O takes part in the meeting but the line does not name it; name every molecule as it meets",
+  "S6 sentence 2: H2O takes part in the meeting but the line does not name it; name every molecule as it meets",
+  "S6 sentence 2: Sucrose takes part in the meeting but the line does not name it; name every molecule as it meets",
+  "S6 sentence 2: O2 takes part in the meeting but the line does not name it; name every molecule as it meets",
+  "S6 sentence 2: O2 takes part in the meeting but the line does not name it; name every molecule as it meets",
+  "S6 sentence 2: O2 takes part in the meeting but the line does not name it; name every molecule as it meets",
+  "S6 sentence 2: O2 takes part in the meeting but the line does not name it; name every molecule as it meets",
+  "S10 sentence 1: glucose takes part in the meeting but the line does not name it; name every molecule as it meets",
+  "S10 sentence 1: ADP takes part in the meeting but the line does not name it; name every molecule as it meets",
+  "S10 sentence 3: ATP takes part in the meeting but the line does not name it; name every molecule as it meets",
+  "S10 sentence 3: ADP takes part in the meeting but the line does not name it; name every molecule as it meets",
+  "S10 sentence 5: ATP takes part in the meeting but the line does not name it; name every molecule as it meets",
+  "S10 sentence 5: ADP takes part in the meeting but the line does not name it; name every molecule as it meets",
+  "S10 sentence 5: ADP takes part in the meeting but the line does not name it; name every molecule as it meets",
+  "S10 sentence 7: ATP takes part in the meeting but the line does not name it; name every molecule as it meets",
+  "S10 sentence 7: ADP takes part in the meeting but the line does not name it; name every molecule as it meets",
+  "S12 sentence 1: Glucose-6-phosphate takes part in the meeting but the line does not name it; name every molecule as it meets",
+  "S12 sentence 1: Fructose-6-phosphate takes part in the meeting but the line does not name it; name every molecule as it meets",
+  "the question has 4 process points; tell the process on one picture, step by step (at least 3 sentences with step 1, 2, 3 on one shot)"
+ ],
+ "dream_problems": [],
+ "missing": [],
+ "no_english": [],
+ "parts": {
+  "wanted": 9,
+  "cut": 9,
+  "problems": []
+ },
+ "side_voices": 0,
+ "flip_books": 2,
+ "jumps": {
+  "godaam-1|godaam-2": {
+   "jump": 6.4,
+   "face": null,
+   "how": "film"
+  },
+  "godaam-2|godaam-3": {
+   "jump": 7.52,
+   "face": null,
+   "how": "film"
+  },
+  "godaam-3|godaam-4": {
+   "jump": 12.05,
+   "face": null,
+   "how": "cut"
+  }
+ },
+ "cuts": [
+  "godaam-3|godaam-4"
+ ],
+ "minutes": 4.7,
+ "page_mb": 6.2
+}
