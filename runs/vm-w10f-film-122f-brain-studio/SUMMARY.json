@@ -1,0 +1,516 @@
+{
+ "schema": "bie.studio-run/1",
+ "section": "studio",
+ "stage": "film",
+ "status": "needs_fix",
+ "maker": "claude (Claude Code on Navin's Claude plan, the bie-scene-planner skill); pictures by Codex image_gen",
+ "brain": "claude",
+ "model": "opus, effort xhigh",
+ "cost": {
+  "total_inr": 0.0
+ },
+ "error": null,
+ "steps": [
+  {
+   "step": "plan",
+   "reply": "na dega aur Pᵢ chhod dega, jabki line \"Pᵢ juda\" kehti hai. Line 31 mein ek ADP se do ATP banenge. Dono ginti galat.\n- **Line 25 (review):** energy ki patti code se khaali hoti dikhegi ya nahi, frames mein dekhna hoga.\n\nEnglish aur Devanagari (voices) dono 39 lines ke liye likhi hain, aur har key script ki line se hubahu milti hai. Mujhe Python chalane ki ijaazat nahi mili, isliye pictures.json aur fixes.json ko JSON check se nahi guzaar paya; dhyan se haath se likhi hain.\n\nFiles are in `/var/lib/bie/runs/w10f-film-122f/work/`:\n- plan.md\n- fixes.json\n- pictures.json\n- english.json\n- voices.json",
+   "turns": 57,
+   "usage": {
+    "input_tokens": 7562099,
+    "output_tokens": 116173
+   },
+   "turn_log": {
+    "calls": 42,
+    "tools": {
+     "Read": 23,
+     "Grep": 19,
+     "Bash": 7,
+     "Write": 5,
+     "Glob": 2
+    },
+    "reads": {
+     "tools/vm_claude_film.py": 3,
+     "bie/brain/chhaya_film.py": 3,
+     ".claude/skills/bie-scene-planner/SKILL.md": 1,
+     "work/lines.md": 1,
+     "work/book.md": 1,
+     "work/shots.json": 1,
+     "work/needs.json": 1,
+     "work/question.json": 1,
+     "work/chhaya.json": 1,
+     ".claude/skills/bie-scene-planner/references/film-verdicts.md": 1,
+     ".claude/skills/bie-scene-planner/references/yaadein.md": 1,
+     ".claude/skills/bie-scene-planner/references/golden-prompts.md": 1,
+     ".claude/skills/bie-scene-planner/references/tools.md": 1,
+     ".claude/skills/bie-scene-planner/references/kya-try-kiya.md": 1,
+     ".claude/skills/bie-scene-planner/references/golden-kaise-bana.md": 1,
+     ".claude/skills/bie-scene-planner/references/vyakaran.md": 1,
+     ".claude/skills/bie-scene-planner/references/tippani-se-seekh.md": 1,
+     "bie/brain/rang_kunji.py": 1,
+     "tools/film_check.py": 1
+    },
+    "writes": {
+     "Write work/plan.md": 1,
+     "Write work/fixes.json": 1,
+     "Write work/pictures.json": 1,
+     "Write work/english.json": 1,
+     "Write work/voices.json": 1
+    },
+    "checks": 0,
+    "searches": {
+     "def apply_fixes @ bie/brain/chhaya_film.py": 1,
+     "^FIXABLE|O₂ ka nishaan|def wants|self\\.wants\\[ @ bie/brain/chhaya_film.py": 1,
+     "def book_of|def book_key|KEYS|Respiration|mitochondri|glucos @ bie/brain/rang_kunji.py": 1,
+     "\"look\" @ bie/brain/namuna_film/11.6.3a/film.json": 1,
+     "^\\|? ?\\*?\\*?(F-|D|P-|K|C)[0-9] @ docs/roadmap/NIYAM.md": 1,
+     "(kaarkhaan|factory|trolley|mazdoor|misaal.*log|people.*faces @ docs/roadmap/NIYAM.md": 1,
+     "def _at\\b|def at\\(|\"enter\"|zoom_out|prev_world|previous worl @ bie/brain/chhaya_film.py": 1,
+     "states @ bie/brain/chhaya_film.py": 1,
+     "^MOLECULAR|^MUSEUM|MOLECULAR =|def picture_problems|grid|no  @ tools/film_check.py": 1,
+     "bharna-khaali|bharna|patti @ bie/brain/chhaya_film.py": 1,
+     "def by_hisaab @ bie/brain/chhaya_film.py": 1,
+     "def hisaab_sides|^def shown @ bie/brain/chhaya_film.py": 1,
+     "ए टी पी|एटीपी @ /var/lib/bie/repo": 1,
+     "\"voice\": \".*(एटीपी|ए टी पी|एनएडी|प्लस|गुणा|सी ओ) @ bie/brain/namuna_film/11.6.3a/film.json": 1,
+     "\"voice\": \".*(एच प्लस|एच टू|ओ टू|पी आई|पीआई) @ bie/brain/namuna_film/11.6.3a/film.json": 1,
+     "^HISAAB_KRIYA|HISAAB_KRIYA = @ bie/brain/chhaya_film.py": 1,
+     "8 − 4 = 4|4 × 2 = 8|4 × 3 = 12|NADH \\+ H⁺|Pᵢ juda|Krebs' cyc @ /var/lib/bie/runs/w10f-film-122f/work": 1,
+     "^ \"[^\"]+\": \" @ /var/lib/bie/runs/w10f-film-122f/work": 1,
+     "(^[0-9]+\\. |^ \")(Ab ek cheeni ke molecule, yaani sucrose, ka @ /var/lib/bie/runs/w10f-film-122f/work": 1
+    },
+    "read_in_pieces": {
+     "tools/vm_claude_film.py": 3,
+     "bie/brain/chhaya_film.py": 3,
+     "bie/brain/rang_kunji.py": 1,
+     "tools/film_check.py": 1
+    },
+    "context": {
+     "first": 36774,
+     "last": 287871,
+     "max": 287871,
+     "per_call": [
+      36774,
+      47986,
+      59983,
+      83941,
+      85055,
+      107120,
+      120043,
+      133825,
+      139593,
+      149091,
+      149611,
+      151259,
+      151601,
+      151994,
+      156440,
+      156878,
+      157143,
+      157271,
+      158890,
+      159127,
+      159621,
+      167705,
+      170272,
+      174692,
+      196776,
+      198984,
+      201272,
+      204678,
+      209796,
+      214923,
+      233851,
+      234512,
+      235271,
+      236925,
+      259243,
+      266026,
+      271314,
+      280213,
+      280881,
+      281335,
+      282313,
+      287871
+     ]
+    }
+   },
+   "notional_usd": 5.961114,
+   "split": {
+    "input_tokens": 84,
+    "cache_read_input_tokens": 7289590,
+    "cache_creation_input_tokens": 272425,
+    "output_tokens": 116173
+   }
+  },
+  {
+   "step": "place",
+   "reply": " and ask for no text at all. I wrote this in YAADEIN_NEW.md too.\n\n**The other six pictures are fine (hisaab, chaurasta, kaarkhaana, pro-eu, ek-nazar, cell):**\n- In the factory, the coin basket (\"ATP ka sikka\") sits at y 84, near the subtitle. The bottom of the energy column in ek-nazar (y 55 to 90) also goes under the subtitle. Both need checking in the review frames.\n- For line 14, I mapped \"Maal\" on the maroon piece at the belt's end, because pyruvic acid goes to the three roads, not glucose.\n- The Krebs' cycle wheel in mito is a part, and the CO₂ flow passes over it, so the wheel will spin.",
+   "turns": 23,
+   "usage": {
+    "input_tokens": 5412686,
+    "output_tokens": 30077
+   },
+   "turn_log": {
+    "calls": 17,
+    "tools": {
+     "Read": 12,
+     "Grep": 5,
+     "Write": 4,
+     "Glob": 1
+    },
+    "reads": {
+     "work/pictures-report.json": 1,
+     "work/pictures/ruled/hisaab.jpg": 1,
+     "work/pictures/ruled/chaurasta.jpg": 1,
+     "work/pictures/ruled/kaarkhaana.jpg": 1,
+     "bie/brain/chhaya_film.py": 1,
+     "bie/brain/studio_film.py": 1,
+     "work/pictures/ruled/pro-eu.jpg": 1,
+     "work/pictures/ruled/mito.jpg": 1,
+     "work/pictures/ruled/ek-nazar.jpg": 1,
+     "work/pictures/ruled/figure.jpg": 1,
+     "work/pictures/ruled/cell.jpg": 1,
+     "work/pictures/ruled/anu.jpg": 1
+    },
+    "writes": {
+     "Write work/redraw.json": 1,
+     "Write work/flips.json": 1,
+     "Write work/maps.json": 1,
+     "Write work/YAADEIN_NEW.md": 1
+    },
+    "checks": 0,
+    "searches": {
+     "flow\\.get\\(\"what\"\\)|\\[\"flow\"\\]\\[\"what\"\\]|flow_what|def backg @ bie/brain/chhaya_film.py": 1,
+     "^def actor|^COLOUR =|^KIT|^ACTORS @ bie/brain/chhaya_film.py": 1,
+     "unknown mover|not a kit|what.*not in.*KIT|def _mover_ok|move @ bie/brain/studio_film.py": 1,
+     "\\[\"what\"\\]|get\\(\"what\"\\) @ bie/brain/studio_film.py": 1,
+     "^SPRITES = @ bie/brain/studio_film.py": 1
+    },
+    "read_in_pieces": {
+     "bie/brain/chhaya_film.py": 1,
+     "bie/brain/studio_film.py": 1
+    },
+    "context": {
+     "first": 291076,
+     "last": 351308,
+     "max": 351308,
+     "per_call": [
+      291076,
+      295224,
+      297384,
+      301320,
+      305737,
+      310343,
+      313095,
+      316489,
+      317072,
+      318336,
+      319149,
+      319450,
+      326397,
+      333395,
+      346363,
+      350548,
+      351308
+     ]
+    }
+   },
+   "notional_usd": 8.140129000000002,
+   "split": {
+    "input_tokens": 34,
+    "cache_read_input_tokens": 5349215,
+    "cache_creation_input_tokens": 63437,
+    "output_tokens": 30077
+   }
+  },
+  {
+   "step": "place again",
+   "reply": "ee redrawn pictures (mito, figure, anu) came back clean, with no words and no painted molecules, so all 9 worlds are mapped again in maps.json. In mito the Krebs' cycle wheel is the spinning part and the CO₂ flow starts at its centre. The 2-of-1 \"Prokaryote aur eukaryote\" entry point is left out there, so that change is a plain cut. Two things to watch in the review: the new mitochondrion fills the frame, so lines 20–24 get the light but no close-up; and the last plate of the figure (\"2 × Pyruvic acid\") sits at y 81, just above the subtitle. flips.json stays empty because no photo frames move.",
+   "turns": 11,
+   "usage": {
+    "input_tokens": 2198495,
+    "output_tokens": 8339
+   },
+   "turn_log": {
+    "calls": 6,
+    "tools": {
+     "Read": 6,
+     "Edit": 4
+    },
+    "reads": {
+     "work/maps.json": 2,
+     "work/pictures-report.json": 1,
+     "work/pictures/ruled/mito.jpg": 1,
+     "work/pictures/ruled/figure.jpg": 1,
+     "work/pictures/ruled/anu.jpg": 1
+    },
+    "writes": {
+     "Edit work/maps.json": 3,
+     "Edit work/YAADEIN_NEW.md": 1
+    },
+    "checks": 0,
+    "searches": {},
+    "read_in_pieces": {
+     "work/maps.json": 2
+    },
+    "context": {
+     "first": 352804,
+     "last": 372762,
+     "max": 372762,
+     "per_call": [
+      352804,
+      362621,
+      368738,
+      369202,
+      372368,
+      372762
+     ]
+    }
+   },
+   "notional_usd": 8.913994800000003,
+   "split": {
+    "input_tokens": 12,
+    "cache_read_input_tokens": 2177029,
+    "cache_creation_input_tokens": 21454,
+    "output_tokens": 8339
+   }
+  }
+ ],
+ "chhaya": {
+  "from": "https://raw.githubusercontent.com/SEENAV01/Enterprise-bie/blindtest-results/runs/vm-w10-chhaya-122-brain-studio",
+  "lines": 39,
+  "worlds": 9,
+  "things": 44
+ },
+ "form": {
+  "by": "code",
+  "shots": 11,
+  "worlds": 9,
+  "gaps": 5,
+  "missing_voices": 0,
+  "checks": 38,
+  "unshown": [
+   "line 3: screen words '4': no table says how to show them",
+   "line 5: screen words 'laga: 4': no table says how to show them",
+   "line 6: screen words 'bana: 8': no table says how to show them",
+   "line 32: ginna, but no counter in the badlaav or no place to count at",
+   "line 37: bharna-khaali, but nothing of the kit fills and no water rises"
+  ]
+ },
+ "tools": {
+  "python": "/var/lib/bie/voice-venv/bin/python",
+  "parts_extras": {
+   "installed": false
+  },
+  "three": "/var/lib/bie/film-tools/node_modules/three",
+  "mathjax": "/var/lib/bie/film-tools",
+  "opencv": "4.10.0",
+  "torch": "2.6.0+cpu",
+  "browser": "ok"
+ },
+ "review": "off",
+ "held": [],
+ "times": {
+  "claude: plan": 16.4,
+  "codex: pictures": 7.18,
+  "waited for the machine": 1.87,
+  "pairs measured": 0.0,
+  "claude: place": 4.72,
+  "codex: pictures again": 2.0,
+  "claude: place again": 1.26,
+  "eyes": 0.56,
+  "code: form": 0.0,
+  "build 1": 2.21,
+  "look 1": 2.19,
+  "render mp4": 15.58,
+  "mp4": 0.66
+ },
+ "notional_usd": 23.0152,
+ "colour_key": {
+  "book": "biology-11",
+  "fixed": [],
+  "kosh": []
+ },
+ "pictures": {
+  "wanted": 9,
+  "made": 9,
+  "failed": [],
+  "redrawn": 3
+ },
+ "almaari": {
+  "from_almaari": 0,
+  "new_cards": 9,
+  "filled": [],
+  "missing": [],
+  "faces_by_eyes": true,
+  "sam": true
+ },
+ "sawaal": {
+  "asked": 29,
+  "passed": 21,
+  "failed": [
+   "L5: 'laga: 4' is on the screen — 'laga: 4' not shown",
+   "L6: 'bana: 8' is on the screen — 'bana: 8' not shown",
+   "L12: mitochondria lights as a whole — mitochondria not lit",
+   "L21: 'cycle par label' is on the screen — 'cycle par label' not shown",
+   "L21: ', saath' is on the screen — ', saath' not shown",
+   "L22: 'cycle wala hissa chamke; baaki hisson par' is on the screen — 'cycle wala hissa chamke; baaki hisson par' not shown",
+   "L22: cycle lights as a whole — cycle not lit",
+   "L23: 'cycle ke pahiye tak aaye par usme na jude, laut jaaye;' is on the screen — 'cycle ke pahiye tak aaye par usme na jude, laut jaaye;' not shown"
+  ],
+  "unchecked": 78
+ },
+ "first_build": {
+  "problems": [
+   "S6 sentence 1: part 'pahiya' spins here but the line does not name it (dikhaya = bola)",
+   "S8 sentence 1: part 'Chamakti bindu' gos here but the line does not name it (dikhaya = bola)",
+   "S8 sentence 5: G3P's came is a few words (at most 40 characters) and its road 2 to 4 short place names (rule E4)",
+   "S6 sentence 1: glucose joins here but the film never shows where it came from; give that input came (a few words) or road (rule E4)",
+   "S6 sentence 1: O2 joins here but the film never shows where it came from; give that input came (a few words) or road (rule E4)",
+   "S6 sentence 1: O2 joins here but the film never shows where it came from; give that input came (a few words) or road (rule E4)",
+   "S8 sentence 3: ATP joins here but the film never shows where it came from; give that input came (a few words) or road (rule E4)",
+   "S8 sentence 3: ATP joins here but the film never shows where it came from; give that input came (a few words) or road (rule E4)",
+   "S8 sentence 5: NAD⁺ joins here but the film never shows where it came from; give that input came (a few words) or road (rule E4)",
+   "S8 sentence 5: NAD⁺ joins here but the film never shows where it came from; give that input came (a few words) or road (rule E4)",
+   "S8 sentence 6: PEP joins here but the film never shows where it came from; give that input came (a few words) or road (rule E4)",
+   "S10 sentence 2: NAD⁺ joins here but the film never shows where it came from; give that input came (a few words) or road (rule E4)",
+   "S10 sentence 2: H joins here but the film never shows where it came from; give that input came (a few words) or road (rule E4)",
+   "S10 sentence 2: H joins here but the film never shows where it came from; give that input came (a few words) or road (rule E4)",
+   "S10 sentence 3: BPGA joins here but the film never shows where it came from; give that input came (a few words) or road (rule E4)",
+   "S10 sentence 3: ADP joins here but the film never shows where it came from; give that input came (a few words) or road (rule E4)",
+   "S6 sentence 1: the line only names pahiya and does not say it acts; light it (glow) instead of spin (rule E2)",
+   "S8 sentence 1: the line only names bindu and does not say it acts; light it (glow) instead of go (rule E2)",
+   "S8 sentence 5: 7 different molecules on screen at once (ADP, BPGA, Fructose 1, 6-bisphosphate, G3P, H+, NADH, NAD⁺); at most 5: split the step over sentences or shots",
+   "S8 sentence 6: 10 different molecules on screen at once (3-PGA, ADP, ATP, BPGA, Fructose 1, 6-bisphosphate, G3P, H+, NADH, PEP, pyruvate); at most 5: split the step over sentences or shots",
+   "S8 sentence 7: 9 different molecules on screen at once (3-PGA, ADP, ATP, BPGA, Fructose 1, 6-bisphosphate, G3P, H+, NADH, pyruvate); at most 5: split the step over sentences or shots",
+   "S10 sentence 3: 7 different molecules on screen at once (3-PGA, ADP, ATP, BPGA, H+, NADH, Pi); at most 5: split the step over sentences or shots",
+   "S6 sentence 1: O2 takes part in the meeting but the line does not name it; name every molecule as it meets",
+   "S6 sentence 1: O2 takes part in the meeting but the line does not name it; name every molecule as it meets",
+   "S8 sentence 3: glucose takes part in the meeting but the line does not name it; name every molecule as it meets",
+   "S8 sentence 3: ADP takes part in the meeting but the line does not name it; name every molecule as it meets",
+   "S8 sentence 3: ADP takes part in the meeting but the line does not name it; name every molecule as it meets",
+   "S8 sentence 4: Fructose 1, 6-bisphosphate takes part in the meeting but the line does not name it; name every molecule as it meets",
+   "S8 sentence 4: G3P takes part in the meeting but the line does not name it; name every molecule as it meets",
+   "S8 sentence 4: G3P takes part in the meeting but the line does not name it; name every molecule as it meets",
+   "S8 sentence 5: G3P takes part in the meeting but the line does not name it; name every molecule as it meets",
+   "S8 sentence 5: NADH takes part in the meeting but the line does not name it; name every molecule as it meets",
+   "S8 sentence 5: NADH takes part in the meeting but the line does not name it; name every molecule as it meets",
+   "S8 sentence 6: 3-PGA takes part in the meeting but the line does not name it; name every molecule as it meets",
+   "S8 sentence 6: pyruvate takes part in the meeting but the line does not name it; name every molecule as it meets",
+   "S10 sentence 2: NADH takes part in the meeting but the line does not name it; name every molecule as it meets",
+   "S10 sentence 3: BPGA takes part in the meeting but the line does not name it; name every molecule as it meets",
+   "S10 sentence 3: 3-PGA takes part in the meeting but the line does not name it; name every molecule as it meets"
+  ],
+  "dream_problems": [],
+  "missing": [],
+  "cuts": [],
+  "minutes": 4.5
+ },
+ "session_steps": 3,
+ "mp4_how": "render",
+ "mp4_parts": {
+  "cut_at_shot": 5,
+  "seam": 6.84,
+  "redone": true,
+  "minutes": [
+   7.37,
+   6.31
+  ],
+  "seam_after": 4.27
+ },
+ "problems": [
+  "S6 sentence 1: part 'pahiya' spins here but the line does not name it (dikhaya = bola)",
+  "S8 sentence 1: part 'Chamakti bindu' gos here but the line does not name it (dikhaya = bola)",
+  "S8 sentence 5: G3P's came is a few words (at most 40 characters) and its road 2 to 4 short place names (rule E4)",
+  "S6 sentence 1: glucose joins here but the film never shows where it came from; give that input came (a few words) or road (rule E4)",
+  "S6 sentence 1: O2 joins here but the film never shows where it came from; give that input came (a few words) or road (rule E4)",
+  "S6 sentence 1: O2 joins here but the film never shows where it came from; give that input came (a few words) or road (rule E4)",
+  "S8 sentence 3: ATP joins here but the film never shows where it came from; give that input came (a few words) or road (rule E4)",
+  "S8 sentence 3: ATP joins here but the film never shows where it came from; give that input came (a few words) or road (rule E4)",
+  "S8 sentence 5: NAD⁺ joins here but the film never shows where it came from; give that input came (a few words) or road (rule E4)",
+  "S8 sentence 5: NAD⁺ joins here but the film never shows where it came from; give that input came (a few words) or road (rule E4)",
+  "S8 sentence 6: PEP joins here but the film never shows where it came from; give that input came (a few words) or road (rule E4)",
+  "S10 sentence 2: NAD⁺ joins here but the film never shows where it came from; give that input came (a few words) or road (rule E4)",
+  "S10 sentence 2: H joins here but the film never shows where it came from; give that input came (a few words) or road (rule E4)",
+  "S10 sentence 2: H joins here but the film never shows where it came from; give that input came (a few words) or road (rule E4)",
+  "S10 sentence 3: BPGA joins here but the film never shows where it came from; give that input came (a few words) or road (rule E4)",
+  "S10 sentence 3: ADP joins here but the film never shows where it came from; give that input came (a few words) or road (rule E4)",
+  "S6 sentence 1: the line only names pahiya and does not say it acts; light it (glow) instead of spin (rule E2)",
+  "S8 sentence 1: the line only names bindu and does not say it acts; light it (glow) instead of go (rule E2)",
+  "S8 sentence 5: 7 different molecules on screen at once (ADP, BPGA, Fructose 1, 6-bisphosphate, G3P, H+, NADH, NAD⁺); at most 5: split the step over sentences or shots",
+  "S8 sentence 6: 10 different molecules on screen at once (3-PGA, ADP, ATP, BPGA, Fructose 1, 6-bisphosphate, G3P, H+, NADH, PEP, pyruvate); at most 5: split the step over sentences or shots",
+  "S8 sentence 7: 9 different molecules on screen at once (3-PGA, ADP, ATP, BPGA, Fructose 1, 6-bisphosphate, G3P, H+, NADH, pyruvate); at most 5: split the step over sentences or shots",
+  "S10 sentence 3: 7 different molecules on screen at once (3-PGA, ADP, ATP, BPGA, H+, NADH, Pi); at most 5: split the step over sentences or shots",
+  "S6 sentence 1: O2 takes part in the meeting but the line does not name it; name every molecule as it meets",
+  "S6 sentence 1: O2 takes part in the meeting but the line does not name it; name every molecule as it meets",
+  "S8 sentence 3: glucose takes part in the meeting but the line does not name it; name every molecule as it meets",
+  "S8 sentence 3: ADP takes part in the meeting but the line does not name it; name every molecule as it meets",
+  "S8 sentence 3: ADP takes part in the meeting but the line does not name it; name every molecule as it meets",
+  "S8 sentence 4: Fructose 1, 6-bisphosphate takes part in the meeting but the line does not name it; name every molecule as it meets",
+  "S8 sentence 4: G3P takes part in the meeting but the line does not name it; name every molecule as it meets",
+  "S8 sentence 4: G3P takes part in the meeting but the line does not name it; name every molecule as it meets",
+  "S8 sentence 5: G3P takes part in the meeting but the line does not name it; name every molecule as it meets",
+  "S8 sentence 5: NADH takes part in the meeting but the line does not name it; name every molecule as it meets",
+  "S8 sentence 5: NADH takes part in the meeting but the line does not name it; name every molecule as it meets",
+  "S8 sentence 6: 3-PGA takes part in the meeting but the line does not name it; name every molecule as it meets",
+  "S8 sentence 6: pyruvate takes part in the meeting but the line does not name it; name every molecule as it meets",
+  "S10 sentence 2: NADH takes part in the meeting but the line does not name it; name every molecule as it meets",
+  "S10 sentence 3: BPGA takes part in the meeting but the line does not name it; name every molecule as it meets",
+  "S10 sentence 3: 3-PGA takes part in the meeting but the line does not name it; name every molecule as it meets",
+  "line 8 (S1): words cover each other: Sucrose 12 / net ATP: ?",
+  "line 9 (S1): words cover each other: Sucrose 12 / net ATP: ?",
+  "line 16 (S4): words cover each other: ANAEROBIC / bina O₂",
+  "line 18 (S5): the screen stays still for 4.0 s",
+  "line 18 (S5): words cover each other: Bacteria / KARYON",
+  "line 19 (S5): the screen stays still for 4.0 s",
+  "line 32 (S8): the screen stays still for 4.0 s",
+  "line 34 (S10): the screen stays still for 3.5 s",
+  "line 38 (S11): the screen stays still for 4.5 s",
+  "line 39 (S11): the screen stays still for 3.5 s",
+  "on a phone held upright the line's thing is under 40' on 1 of 27 lines: line 24 29.2'",
+  "on a phone held upright the line's word is under 24' on 23 of 33 lines: line 2 20.7', line 3 20.7', line 4 20.7', line 5 20.7', line 6 20.7', line 7 20.7', line 8 20.7', line 9 20.7', line 11 20.7', line 12 20.7', line 13 20.7', line 15 20.7', line 16 20.7', line 19 20.7', line 21 22.5', line 22 20.7', line 23 20.7', line 24 20.7', line 25 17.7', line 35 20.7', line 36 20.7', line 38 20.7', line 39 20.7'"
+ ],
+ "film": "h12-2f",
+ "played": true,
+ "for_navin": {
+  "ready": false,
+  "unshown": 5,
+  "problems": 50
+ },
+ "made": {
+  "schema": "bie.claude-film-made/1",
+  "done": [
+   "plan",
+   "pictures",
+   "place",
+   "place again"
+  ],
+  "pictures": [
+   "anu",
+   "cell",
+   "chaurasta",
+   "ek-nazar",
+   "figure",
+   "hisaab",
+   "kaarkhaana",
+   "mito",
+   "pro-eu"
+  ],
+  "ids": {
+   "anu": "2075fae7c962293320310422004c852826efb355",
+   "cell": "51d831a2991de7507f21ae419cb05d7d4b92d166",
+   "chaurasta": "2f9edad2e3abf3e44a52e69d382602e7fe51c659",
+   "ek-nazar": "abae2787107144b5d611db81e97da45e93107448",
+   "figure": "110bc45127413bf989ed3004085e087587c0b3a2",
+   "hisaab": "67f979c6278de4b6fa745491432dcc73b6887e5d",
+   "kaarkhaana": "da53efae0fa8e4c833a4d9b57c83105f8324ea9e",
+   "mito": "878ddcfca16cbcc2df4d0b9293f261bffd73fd22",
+   "pro-eu": "fc11dd39d8077e085675a0a0546bcd59fe49af46"
+  }
+ },
+ "usage": {
+  "input_tokens": 15173280,
+  "output_tokens": 154589
+ },
+ "minutes": 54.9
+}

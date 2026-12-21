@@ -1,0 +1,945 @@
+{
+ "schema": "bie.world-map/1",
+ "look": "Glucose green, fructose pistachio green, PGAL indigo, DHAP lavender, BPGA turquoise, PEP pink, pyruvic acid maroon, lactic acid milky white, ethanol pale yellow; ATP deep gold, ADP pale gold, Pi orange; NAD+ pale magenta, NADH deep magenta; CO2 grey, O2 pale sky blue, H2O blue-white; electrons blue, H+ gold-orange; cytoplasm pale yellow, mitochondria brick red, nucleus violet, Krebs' cycle wheel mustard yellow; proteins in their structural-biology shapes, matte; the factory as a museum model with blue-overalled, yellow-capped workers, a black belt, magenta trolleys and gold coins.",
+ "worlds": {
+  "Sucrose ka hisaab": {
+   "picture": "hisaab",
+   "type": "cutaway",
+   "at": {
+    "Cheeni": [
+     39.5,
+     9
+    ],
+    "Sucrose": [
+     40,
+     19.5
+    ],
+    "Invertase": [
+     39,
+     40
+    ],
+    "Glucose": [
+     31,
+     58
+    ],
+    "Fructose": [
+     49,
+     58
+    ],
+    "PGAL": [
+     34,
+     70
+    ],
+    "Pyruvic acid": [
+     44.6,
+     79
+    ],
+    "Hisaab-patti": [
+     79,
+     30
+    ],
+    "net ATP: ?": [
+     79,
+     51
+    ],
+    "NADH": [
+     72,
+     76
+    ],
+    "Carbon": [
+     88,
+     76
+    ],
+    "CO₂": [
+     10.6,
+     15
+    ],
+    "Galat soch": [
+     14,
+     42
+    ],
+    "ATP": [
+     12,
+     62
+    ]
+   },
+   "painted": [],
+   "clear": [
+    [
+     56,
+     22
+    ],
+    [
+     57,
+     44
+    ]
+   ],
+   "parts": [
+    {
+     "id": "co2-jar",
+     "name": "CO₂",
+     "seen": "front",
+     "looks": "a small empty clear glass jar with a silver lid, alone in the top-left corner",
+     "box": [
+      7,
+      6,
+      14.5,
+      24.5
+     ],
+     "inside": [
+      [
+       10.6,
+       15
+      ],
+      [
+       10.6,
+       9
+      ],
+      [
+       10.6,
+       21
+      ]
+     ],
+     "outside": [
+      [
+       4,
+       15
+      ],
+      [
+       17.5,
+       15
+      ],
+      [
+       10.6,
+       28
+      ]
+     ]
+    }
+   ]
+  },
+  "Pyruvic acid ka chaurasta": {
+   "picture": "chaurasta",
+   "type": "cutaway",
+   "at": {
+    "beech": [
+     28,
+     46
+    ],
+    "Pyruvic acid": [
+     28,
+     46
+    ],
+    "har raaste ki or ek kadam": [
+     [
+      37,
+      35
+     ],
+     [
+      40,
+      45
+     ],
+     [
+      38,
+      58
+     ]
+    ],
+    "pyruvic acid ka saamne ka teeno raaston": [
+     [
+      48,
+      29
+     ],
+     [
+      52,
+      45
+     ],
+     [
+      50,
+      62
+     ]
+    ],
+    "lactic acid ka raasta": [
+     60,
+     24
+    ],
+    "Lactic acid": [
+     82,
+     19
+    ],
+    "ethanol ka raasta": [
+     62,
+     45
+    ],
+    "Ethanol": [
+     88,
+     43
+    ],
+    "mitochondria": [
+     78,
+     72
+    ],
+    "bina O₂": [
+     70,
+     33
+    ],
+    "O₂ ka nishaan": [
+     24,
+     25
+    ],
+    "sabse khaas product": [
+     24,
+     68
+    ]
+   },
+   "painted": [],
+   "clear": [
+    [
+     30,
+     78
+    ],
+    [
+     48,
+     80
+    ]
+   ],
+   "parts": []
+  },
+  "Kaarkhaana": {
+   "picture": "kaarkhaana",
+   "type": "cutaway",
+   "at": {
+    "do darwaze": [
+     5.5,
+     54
+    ],
+    "Chalti patti": [
+     33,
+     64.5
+    ],
+    "do patti": [
+     60,
+     66
+    ],
+    "Mazdoor": [
+     14.5,
+     56
+    ],
+    "das mazdoor": [
+     25,
+     56
+    ],
+    "Maal": [
+     75.5,
+     58
+    ],
+    "kunda": [
+     22.5,
+     61.5
+    ],
+    "patti ka ant": [
+     80,
+     62
+    ],
+    "Pyruvic acid": [
+     76.5,
+     73
+    ],
+    "aage teen raaste": [
+     88,
+     64
+    ],
+    "teen raaste (jahan bulb jale)": [
+     85,
+     49
+    ],
+    "khaali trolley": [
+     52,
+     43
+    ],
+    "bhari trolley": [
+     71,
+     43
+    ],
+    "trolley ka maal": [
+     66,
+     40.5
+    ],
+    "ATP ka sikka": [
+     45,
+     84
+    ],
+    "Molecule paas se": [
+     46,
+     50
+    ],
+    "O₂ ka nishaan": [
+     86,
+     22
+    ]
+   },
+   "painted": [],
+   "clear": [
+    [
+     25,
+     18
+    ],
+    [
+     55,
+     20
+    ]
+   ],
+   "parts": [
+    {
+     "id": "maal",
+     "name": "Maal",
+     "seen": "side",
+     "looks": "a small maroon block of three cubes at the end of the upper belt (the goods at the end of the line)",
+     "box": [
+      72.5,
+      55.5,
+      78.5,
+      61.5
+     ],
+     "inside": [
+      [
+       74.5,
+       58
+      ],
+      [
+       77,
+       58.5
+      ]
+     ],
+     "outside": [
+      [
+       75.5,
+       63.5
+      ],
+      [
+       80,
+       58
+      ],
+      [
+       71,
+       54
+      ]
+     ]
+    },
+    {
+     "id": "patti",
+     "name": "Chalti patti",
+     "seen": "side",
+     "looks": "the long black rubber conveyor belt on rollers, before it splits",
+     "box": [
+      8.5,
+      62.5,
+      40,
+      71.5
+     ],
+     "inside": [
+      [
+       12,
+       64.5
+      ],
+      [
+       32,
+       64.5
+      ],
+      [
+       37,
+       65
+      ],
+      [
+       25,
+       69.5
+      ]
+     ],
+     "outside": [
+      [
+       20,
+       63
+      ],
+      [
+       26,
+       63
+      ],
+      [
+       20,
+       57
+      ],
+      [
+       25,
+       78
+      ]
+     ]
+    }
+   ],
+   "flow": {
+    "what": "dot",
+    "points": [
+     [
+      10,
+      64
+     ],
+     [
+      24,
+      64
+     ],
+     [
+      39,
+      64
+     ],
+     [
+      44,
+      59
+     ],
+     [
+      60,
+      58.5
+     ],
+     [
+      77,
+      58.5
+     ]
+    ]
+   }
+  },
+  "Prokaryote aur eukaryote": {
+   "picture": "pro-eu",
+   "type": "cutaway",
+   "at": {
+    "Bacteria": [
+     27,
+     55
+    ],
+    "PRO": [
+     27,
+     36
+    ],
+    "Nucleus": [
+     74,
+     46
+    ],
+    "EU": [
+     74,
+     38
+    ],
+    "Yeast": [
+     64,
+     45
+    ],
+    "Pyruvic acid ka chaurasta": [
+     50,
+     50
+    ]
+   },
+   "painted": [],
+   "clear": [
+    [
+     44,
+     22
+    ],
+    [
+     44,
+     78
+    ]
+   ],
+   "parts": [
+    {
+     "id": "bacteria",
+     "name": "Bacteria",
+     "seen": "side",
+     "looks": "a rod-shaped pale blue-green bacterium cut open lengthwise, with its loose DNA and its flagella",
+     "box": [
+      1,
+      40,
+      46.5,
+      73
+     ],
+     "inside": [
+      [
+       27,
+       55
+      ],
+      [
+       18,
+       55
+      ],
+      [
+       40,
+       55
+      ],
+      [
+       31,
+       56
+      ]
+     ],
+     "outside": [
+      [
+       50,
+       55
+      ],
+      [
+       27,
+       36
+      ],
+      [
+       27,
+       78
+      ],
+      [
+       8,
+       34
+      ]
+     ]
+    }
+   ]
+  },
+  "Mitochondria ke andar": {
+   "picture": "mito",
+   "type": "cutaway",
+   "at": {
+    "Mitochondria": [
+     24,
+     52
+    ],
+    "Krebs' cycle": [
+     45,
+     50
+    ],
+    "cycle": [
+     45.5,
+     37
+    ],
+    "Krebs' cycle ke paas": [
+     54,
+     34
+    ],
+    "aerobic respiration": [
+     35,
+     73
+    ],
+    "O₂ chahiye": [
+     52,
+     73
+    ],
+    "andar ki jhilli (raaste ka aakhir)": [
+     58,
+     49.5
+    ],
+    "Electron": [
+     54,
+     58
+    ],
+    "O₂": [
+     61,
+     41
+    ],
+    "H₂O": [
+     61,
+     59
+    ],
+    "CO₂": [
+     40,
+     8
+    ],
+    "O₂ ka nishaan": [
+     14,
+     14
+    ],
+    "glucose": [
+     26,
+     8
+    ]
+   },
+   "painted": [],
+   "clear": [
+    [
+     25,
+     30
+    ],
+    [
+     62,
+     5
+    ]
+   ],
+   "parts": [
+    {
+     "id": "pahiya",
+     "name": "pahiya",
+     "seen": "front",
+     "looks": "the round mustard-yellow Krebs' cycle wheel of eight beads, face-on",
+     "box": [
+      34,
+      32,
+      56,
+      69
+     ],
+     "inside": [
+      [
+       45.5,
+       37
+      ],
+      [
+       45,
+       64
+      ],
+      [
+       37.5,
+       50
+      ],
+      [
+       53,
+       49
+      ]
+     ],
+     "outside": [
+      [
+       45,
+       50
+      ],
+      [
+       30,
+       50
+      ],
+      [
+       58,
+       49.5
+      ],
+      [
+       45,
+       74
+      ]
+     ]
+    }
+   ],
+   "flow": {
+    "what": "CO2",
+    "points": [
+     [
+      45,
+      50
+     ],
+     [
+      44,
+      30
+     ],
+     [
+      42,
+      18
+     ],
+     [
+      40,
+      6
+     ]
+    ]
+   }
+  },
+  "Glycolysis ek nazar mein": {
+   "picture": "ek-nazar",
+   "type": "cutaway",
+   "at": {
+    "Glucose": [
+     10,
+     46
+    ],
+    "Mitochondria": [
+     88,
+     45
+    ],
+    "Energy ki patti": [
+     11.7,
+     70
+    ]
+   },
+   "painted": [],
+   "clear": [
+    [
+     45,
+     22
+    ],
+    [
+     45,
+     68
+    ]
+   ],
+   "parts": []
+  },
+  "Glycolysis figure": {
+   "picture": "figure",
+   "type": "cutaway",
+   "at": {
+    "Glucose (6C)": [
+     41,
+     8.5
+    ],
+    "Glucose": [
+     41,
+     8.5
+    ],
+    "Fructose 1, 6-bisphosphate": [
+     41,
+     33.5
+    ],
+    "PGAL": [
+     41,
+     41.5
+    ],
+    "G3P": [
+     41,
+     41.5
+    ],
+    "DHAP": [
+     63,
+     41.5
+    ],
+    "BPGA": [
+     41,
+     50
+    ],
+    "PEP": [
+     41,
+     73.5
+    ],
+    "2 × Pyruvic acid (3C)": [
+     41,
+     81
+    ],
+    "Pyruvic acid": [
+     41,
+     81
+    ],
+    "ATP": [
+     50,
+     11
+    ],
+    "ADP": [
+     57,
+     12
+    ],
+    "NAD⁺": [
+     50,
+     45.5
+    ],
+    "NADH": [
+     57,
+     46.5
+    ],
+    "Pᵢ": [
+     25,
+     50
+    ],
+    "H₂O": [
+     57,
+     68.5
+    ],
+    "Chamakti bindu": [
+     41,
+     5.8
+    ],
+    "cytoplasm": [
+     14,
+     62
+    ],
+    "Glycolysis figure": [
+     41,
+     45
+    ]
+   },
+   "painted": [],
+   "clear": [
+    [
+     82,
+     18
+    ],
+    [
+     80,
+     60
+    ]
+   ],
+   "parts": [
+    {
+     "id": "bindu",
+     "name": "Chamakti bindu",
+     "seen": "front",
+     "looks": "a small soft white-yellow glowing dot on the top plate's upper edge",
+     "box": [
+      39.5,
+      3.6,
+      42.5,
+      8
+     ],
+     "inside": [
+      [
+       41,
+       5.8
+      ]
+     ],
+     "outside": [
+      [
+       36,
+       8.5
+      ],
+      [
+       46,
+       8.5
+      ],
+      [
+       41,
+       2
+      ]
+     ]
+    }
+   ]
+  },
+  "Cell ka naksha": {
+   "picture": "cell",
+   "type": "cutaway",
+   "at": {
+    "Cytoplasm": [
+     55,
+     42
+    ],
+    "Glucose": [
+     42,
+     44
+    ],
+    "ATP": [
+     68,
+     44
+    ],
+    "O₂ ka nishaan": [
+     52,
+     16
+    ]
+   },
+   "painted": [],
+   "clear": [
+    [
+     50,
+     28
+    ],
+    [
+     58,
+     58
+    ]
+   ],
+   "parts": [],
+   "flow": {
+    "what": "glucose",
+    "points": [
+     [
+      36,
+      30
+     ],
+     [
+      45,
+      40
+     ],
+     [
+      55,
+      45
+     ],
+     [
+      66,
+      45
+     ]
+    ]
+   }
+  },
+  "Molecule paas se": {
+   "picture": "anu",
+   "type": "cutaway",
+   "at": {
+    "PGAL": [
+     50,
+     64
+    ],
+    "BPGA": [
+     50,
+     78
+    ],
+    "BPGA ka phosphate": [
+     41,
+     79
+    ],
+    "ATP": [
+     13,
+     40
+    ],
+    "ADP": [
+     13,
+     60
+    ],
+    "NAD⁺": [
+     87,
+     40
+    ],
+    "NADH": [
+     87,
+     60
+    ],
+    "Hydrogen atom": [
+     68,
+     62
+    ],
+    "H⁺": [
+     86,
+     26
+    ],
+    "oxidation": [
+     30,
+     64
+    ],
+    "PGAL ka oxidation": [
+     60,
+     72
+    ],
+    "Energy ki chingari": [
+     33,
+     74
+    ],
+    "Cell ka naksha": [
+     40,
+     57
+    ],
+    "O₂ ka nishaan": [
+     11,
+     24
+    ]
+   },
+   "painted": [],
+   "clear": [
+    [
+     78,
+     76
+    ],
+    [
+     20,
+     72
+    ]
+   ],
+   "parts": [],
+   "flow": {
+    "what": "Pi",
+    "points": [
+     [
+      4,
+      50
+     ],
+     [
+      22,
+      56
+     ],
+     [
+      78,
+      56
+     ],
+     [
+      96,
+      50
+     ]
+    ]
+   }
+  }
+ }
+}

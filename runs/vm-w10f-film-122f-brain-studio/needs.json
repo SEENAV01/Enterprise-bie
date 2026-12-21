@@ -1,0 +1,215 @@
+{
+ "Sucrose ka hisaab": {
+  "names": [
+   "ATP",
+   "Carbon",
+   "Cheeni",
+   "CO₂",
+   "Fructose",
+   "Galat soch",
+   "Glucose",
+   "Hisaab-patti",
+   "Invertase",
+   "NADH",
+   "net ATP: ?",
+   "PGAL",
+   "Pyruvic acid",
+   "Sucrose"
+  ],
+  "people": false,
+  "parts": [
+   "CO₂"
+  ],
+  "levels": false,
+  "air": false,
+  "flow": "",
+  "dive_from": "",
+  "turn_after": ""
+ },
+ "Pyruvic acid ka chaurasta": {
+  "names": [
+   "beech",
+   "bina O₂",
+   "Ethanol",
+   "ethanol ka raasta",
+   "har raaste ki or ek kadam",
+   "Lactic acid",
+   "lactic acid ka raasta",
+   "mitochondria",
+   "O₂ ka nishaan",
+   "Pyruvic acid",
+   "pyruvic acid ka saamne ka teeno raaston",
+   "sabse khaas product"
+  ],
+  "people": false,
+  "parts": [],
+  "levels": false,
+  "air": false,
+  "flow": "",
+  "dive_from": "",
+  "turn_after": "Kaarkhaana"
+ },
+ "Kaarkhaana": {
+  "names": [
+   "aage teen raaste",
+   "ATP ka sikka",
+   "bhari trolley",
+   "Chalti patti",
+   "das mazdoor",
+   "do darwaze",
+   "do patti",
+   "khaali trolley",
+   "kunda",
+   "Maal",
+   "Mazdoor",
+   "Molecule paas se",
+   "O₂ ka nishaan",
+   "patti ka ant",
+   "Pyruvic acid",
+   "teen raaste (jahan bulb jale)",
+   "trolley ka maal"
+  ],
+  "people": false,
+  "parts": [
+   "Maal",
+   "Chalti patti"
+  ],
+  "levels": false,
+  "air": false,
+  "flow": "patti chalti rahe aur maal mazdoor 1 se 10 ki or badhta rahe",
+  "dive_from": "",
+  "turn_after": ""
+ },
+ "Prokaryote aur eukaryote": {
+  "names": [
+   "Bacteria",
+   "EU",
+   "Nucleus",
+   "PRO",
+   "Pyruvic acid ka chaurasta",
+   "Yeast"
+  ],
+  "people": false,
+  "parts": [
+   "Bacteria"
+  ],
+  "levels": false,
+  "air": false,
+  "flow": "",
+  "dive_from": "",
+  "turn_after": ""
+ },
+ "Mitochondria ke andar": {
+  "names": [
+   "aerobic respiration",
+   "andar ki jhilli (raaste ka aakhir)",
+   "CO₂",
+   "cycle",
+   "Electron",
+   "glucose",
+   "H₂O",
+   "Krebs' cycle",
+   "Krebs' cycle ke paas",
+   "Mitochondria",
+   "O₂",
+   "O₂ chahiye",
+   "O₂ ka nishaan",
+   "Prokaryote aur eukaryote"
+  ],
+  "people": false,
+  "parts": [
+   "pahiya"
+  ],
+  "levels": false,
+  "air": false,
+  "flow": "matrix mein Krebs' cycle ka pahiya ghoomta rahe aur CO₂ bahar nikalti rahe, jab tak O₂ hai",
+  "dive_from": "",
+  "turn_after": ""
+ },
+ "Glycolysis ek nazar mein": {
+  "names": [
+   "Energy ki patti",
+   "Glucose",
+   "Mitochondria"
+  ],
+  "people": false,
+  "parts": [],
+  "levels": false,
+  "air": false,
+  "flow": "",
+  "dive_from": "",
+  "turn_after": ""
+ },
+ "Glycolysis figure": {
+  "names": [
+   "2 × Pyruvic acid (3C)",
+   "ADP",
+   "ATP",
+   "BPGA",
+   "Chamakti bindu",
+   "cytoplasm",
+   "DHAP",
+   "Fructose 1, 6-bisphosphate",
+   "G3P",
+   "Glucose",
+   "Glucose (6C)",
+   "Glycolysis figure",
+   "H₂O",
+   "NADH",
+   "NAD⁺",
+   "PEP",
+   "PGAL",
+   "Pyruvic acid",
+   "Pᵢ"
+  ],
+  "people": false,
+  "parts": [
+   "Chamakti bindu"
+  ],
+  "levels": false,
+  "air": false,
+  "flow": "",
+  "dive_from": "",
+  "turn_after": ""
+ },
+ "Cell ka naksha": {
+  "names": [
+   "ATP",
+   "Cytoplasm",
+   "Glucose",
+   "O₂ ka nishaan"
+  ],
+  "people": false,
+  "parts": [],
+  "levels": false,
+  "air": false,
+  "flow": "khule cytoplasm mein glucose ke molecule aate rahein aur glycolysis ki halki chamak chalti rahe",
+  "dive_from": "",
+  "turn_after": ""
+ },
+ "Molecule paas se": {
+  "names": [
+   "ADP",
+   "ATP",
+   "BPGA",
+   "BPGA ka phosphate",
+   "Cell ka naksha",
+   "Energy ki chingari",
+   "Hydrogen atom",
+   "H⁺",
+   "NADH",
+   "NAD⁺",
+   "oxidation",
+   "O₂ ka nishaan",
+   "PGAL",
+   "PGAL ka oxidation"
+  ],
+  "people": false,
+  "parts": [],
+  "levels": false,
+  "air": false,
+  "flow": "cytoplasm ke dravya mein Pᵢ aur paani ke molecule dheere tairte rahein",
+  "dive_from": "",
+  "turn_after": ""
+ }
+}

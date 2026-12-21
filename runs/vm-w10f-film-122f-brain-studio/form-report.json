@@ -1,0 +1,98 @@
+{
+ "gaps": [
+  "line 3: screen words '4': no table says how to show them",
+  "line 5: screen words 'laga: 4': no table says how to show them",
+  "line 6: screen words 'bana: 8': no table says how to show them",
+  "line 32: ginna, but no counter in the badlaav or no place to count at",
+  "line 37: bharna-khaali, but nothing of the kit fills and no water rises"
+ ],
+ "shots": 11,
+ "lines": 39,
+ "jagah": [
+  "L5: glucose ends apart ([78.4, 29.4] -> [75.0, 29.4])",
+  "L5: glucose ends apart ([82.4, 43.4] -> [79.0, 43.4])",
+  "L5: glucose ends apart ([66.4, 35.4] -> [63.0, 35.4])",
+  "L5: glucose ends apart ([84.4, 17.4] -> [81.0, 17.4])",
+  "L6: G3P ends apart ([78.4, 29.4] -> [81.8, 32.8])",
+  "L6: G3P ends apart ([82.4, 43.4] -> [85.8, 46.8])",
+  "L6: G3P ends apart ([66.4, 35.4] -> [69.8, 38.8])",
+  "L6: G3P ends apart ([84.4, 17.4] -> [84.4, 20.8])",
+  "L7: ATP ends apart ([78.4, 29.4] -> [81.8, 26.0])",
+  "L7: ATP ends apart ([82.4, 43.4] -> [85.8, 40.0])",
+  "L7: ATP ends apart ([66.4, 35.4] -> [69.8, 32.0])",
+  "L7: ATP ends apart ([84.4, 17.4] -> [81.0, 20.8])",
+  "L8: Sucrose ends apart ([96.0, 76.5] -> [96.0, 73.1])",
+  "L8: Sucrose ends apart ([86.0, 76.5] -> [82.6, 76.5])",
+  "L8: two Sucrose set off side by side, not one on the other",
+  "L25: glucose ends apart ([10.9, 57.9] -> [7.5, 57.9])",
+  "L25: glucose ends apart ([12.9, 57.9] -> [16.3, 57.9])"
+ ],
+ "fixed": [
+  "S5 sentence 2: part 'bacteria': open needs a place to go and has none; it glows"
+ ],
+ "missing_voices": 0,
+ "checks": {
+  "problems": [
+   "S6 sentence 1: part 'pahiya' spins here but the line does not name it (dikhaya = bola)",
+   "S8 sentence 1: part 'Chamakti bindu' gos here but the line does not name it (dikhaya = bola)",
+   "S6 sentence 1: glucose joins here but the film never shows where it came from; give that input came (a few words) or road (rule E4)",
+   "S6 sentence 1: O2 joins here but the film never shows where it came from; give that input came (a few words) or road (rule E4)",
+   "S6 sentence 1: O2 joins here but the film never shows where it came from; give that input came (a few words) or road (rule E4)",
+   "S8 sentence 3: ATP joins here but the film never shows where it came from; give that input came (a few words) or road (rule E4)",
+   "S8 sentence 3: ATP joins here but the film never shows where it came from; give that input came (a few words) or road (rule E4)",
+   "S8 sentence 5: NAD⁺ joins here but the film never shows where it came from; give that input came (a few words) or road (rule E4)",
+   "S8 sentence 5: NAD⁺ joins here but the film never shows where it came from; give that input came (a few words) or road (rule E4)",
+   "S8 sentence 6: PEP joins here but the film never shows where it came from; give that input came (a few words) or road (rule E4)",
+   "S10 sentence 2: NAD⁺ joins here but the film never shows where it came from; give that input came (a few words) or road (rule E4)",
+   "S10 sentence 2: H joins here but the film never shows where it came from; give that input came (a few words) or road (rule E4)",
+   "S10 sentence 2: H joins here but the film never shows where it came from; give that input came (a few words) or road (rule E4)",
+   "S10 sentence 3: BPGA joins here but the film never shows where it came from; give that input came (a few words) or road (rule E4)",
+   "S10 sentence 3: ADP joins here but the film never shows where it came from; give that input came (a few words) or road (rule E4)",
+   "S6 sentence 1: the line only names pahiya and does not say it acts; light it (glow) instead of spin (rule E2)",
+   "S8 sentence 1: the line only names bindu and does not say it acts; light it (glow) instead of go (rule E2)",
+   "S8 sentence 5: 7 different molecules on screen at once (ADP, BPGA, Fructose 1, 6-bisphosphate, G3P, H+, NADH, NAD⁺); at most 5: split the step over sentences or shots",
+   "S8 sentence 6: 10 different molecules on screen at once (3-PGA, ADP, ATP, BPGA, Fructose 1, 6-bisphosphate, G3P, H+, NADH, PEP, pyruvate); at most 5: split the step over sentences or shots",
+   "S8 sentence 7: 9 different molecules on screen at once (3-PGA, ADP, ATP, BPGA, Fructose 1, 6-bisphosphate, G3P, H+, NADH, pyruvate); at most 5: split the step over sentences or shots",
+   "S10 sentence 3: 7 different molecules on screen at once (3-PGA, ADP, ATP, BPGA, H+, NADH, Pi); at most 5: split the step over sentences or shots",
+   "S6 sentence 1: O2 takes part in the meeting but the line does not name it; name every molecule as it meets",
+   "S6 sentence 1: O2 takes part in the meeting but the line does not name it; name every molecule as it meets",
+   "S8 sentence 3: glucose takes part in the meeting but the line does not name it; name every molecule as it meets",
+   "S8 sentence 3: ADP takes part in the meeting but the line does not name it; name every molecule as it meets",
+   "S8 sentence 3: ADP takes part in the meeting but the line does not name it; name every molecule as it meets",
+   "S8 sentence 4: Fructose 1, 6-bisphosphate takes part in the meeting but the line does not name it; name every molecule as it meets",
+   "S8 sentence 4: G3P takes part in the meeting but the line does not name it; name every molecule as it meets",
+   "S8 sentence 4: G3P takes part in the meeting but the line does not name it; name every molecule as it meets",
+   "S8 sentence 5: G3P takes part in the meeting but the line does not name it; name every molecule as it meets",
+   "S8 sentence 5: NADH takes part in the meeting but the line does not name it; name every molecule as it meets",
+   "S8 sentence 5: NADH takes part in the meeting but the line does not name it; name every molecule as it meets",
+   "S8 sentence 6: 3-PGA takes part in the meeting but the line does not name it; name every molecule as it meets",
+   "S8 sentence 6: pyruvate takes part in the meeting but the line does not name it; name every molecule as it meets",
+   "S10 sentence 2: NADH takes part in the meeting but the line does not name it; name every molecule as it meets",
+   "S10 sentence 3: BPGA takes part in the meeting but the line does not name it; name every molecule as it meets",
+   "S10 sentence 3: 3-PGA takes part in the meeting but the line does not name it; name every molecule as it meets"
+  ],
+  "pictures": [
+   "picture cell: Thylakoid membrane is \"pink\", but this book draws it deep teal (colour key from the golden film 11.6.3a, rule R14)"
+  ]
+ },
+ "fixes": [
+  "line 12 dekhna: 'chaurasta ke upar cell ki haalat ka nishaan badle (O₂ hai / nahi); uske hisaab se ek raasta chamke aur pyruvic acid usi ki or mude' -> 'chaurasta ke upar cell ki haalat ka nishaan badle: O₂ ho to mitochondria wala raasta chamke aur pyruvic acid usi ki or mude; O₂ ka nishaan kate to bina O₂ wale dono raaste chamkein aur pyruvic acid unki or mude'",
+  "line 20 raasta: \"cytoplasm → mitochondria → Krebs' cycle → CO₂ aur H₂O\" -> \"cytoplasm → mitochondria → Krebs' cycle → CO₂; Krebs' cycle → andar ki jhilli (raaste ka aakhir) → H₂O\"",
+  "line 20 dekhna: \"glucose ke chhe carbon pyruvic acid ke raaste mitochondria mein jaayein; Krebs' cycle ke pahiye se CO₂ ban kar niklein; aakhir mein H₂O bane; counter 6 carbon = 6 CO₂\" -> \"glucose cytoplasm mein hi do pyruvic acid bane; pyruvic acid mitochondria mein jaaye aur andar aate hi har ek se ek CO₂ nikle (2); baaki carbon Krebs' cycle ke pahiye par ghoom kar CO₂ ban kar niklein (4); electron andar ki jhilli par raaste ke aakhir tak jaayein, wahan O₂ unhe le kar H₂O bane; counter 6 carbon = 2 + 4 = 6 CO₂\""
+ ],
+ "sawaal": {
+  "asked": 29,
+  "passed": 21,
+  "failed": [
+   "L5: 'laga: 4' is on the screen — 'laga: 4' not shown",
+   "L6: 'bana: 8' is on the screen — 'bana: 8' not shown",
+   "L12: mitochondria lights as a whole — mitochondria not lit",
+   "L21: 'cycle par label' is on the screen — 'cycle par label' not shown",
+   "L21: ', saath' is on the screen — ', saath' not shown",
+   "L22: 'cycle wala hissa chamke; baaki hisson par' is on the screen — 'cycle wala hissa chamke; baaki hisson par' not shown",
+   "L22: cycle lights as a whole — cycle not lit",
+   "L23: 'cycle ke pahiye tak aaye par usme na jude, laut jaaye;' is on the screen — 'cycle ke pahiye tak aaye par usme na jude, laut jaaye;' not shown"
+  ],
+  "unchecked": 78
+ }
+}

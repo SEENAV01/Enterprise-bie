@@ -1,0 +1,586 @@
+{
+ "schema": "bie.picture-card/1",
+ "id": "abae2787107144b5d611db81e97da45e93107448",
+ "picture": "ek-nazar",
+ "world": "Glycolysis ek nazar mein",
+ "size": [
+  1672,
+  941
+ ],
+ "prompt": "16:9 photoreal structural-biology view inside the cytoplasm of a plant cell, seen from the side and a little above, a soft translucent pale-yellow fluid, matte natural textures, gentle natural light. Across the middle, from x 24 to x 70 at y 38 to y 52, a gentle row of ten globular enzyme proteins, each in its true structural shape, evenly spaced (the ten steps of glycolysis): the first three soft amber, the next two soft lavender, the last five soft sea-green. Left of the row an open clear space at x 11 y 44 (Glucose). At the far right one brick-red mitochondrion, bean-shaped, cut open on top so its folded inner membranes show, at x 84 y 44, about 14 % of the picture wide (Mitochondria). Lower left, standing upright at x 14 y 67: one tall narrow clear glass column from y 54 to y 80, filled with warm golden-yellow liquid light, with one thin dark ring around it near its top at y 58 that marks off a small top part from the large part below (Energy ki patti). Open clear space along the top from x 20 to x 80, y 8 to y 26, and below the row at x 46 y 68. Every part sharp and in view. No loose molecules or ions. No text, no letters, no numbers, no labels, no arrows, no logos anywhere.",
+ "naksha": {
+  "people": [],
+  "clear": {
+   "big": [
+    {
+     "at": [
+      43.8,
+      19.4
+     ],
+     "box": [
+      26.6,
+      13.9,
+      60.9,
+      25.0
+     ],
+     "busy": 0.174
+    },
+    {
+     "at": [
+      53.1,
+      75.0
+     ],
+     "box": [
+      35.9,
+      69.4,
+      70.3,
+      80.6
+     ],
+     "busy": 0.178
+    },
+    {
+     "at": [
+      57.8,
+      30.6
+     ],
+     "box": [
+      40.6,
+      25.0,
+      75.0,
+      36.1
+     ],
+     "busy": 0.184
+    },
+    {
+     "at": [
+      57.8,
+      61.1
+     ],
+     "box": [
+      40.6,
+      55.6,
+      75.0,
+      66.7
+     ],
+     "busy": 0.205
+    }
+   ],
+   "label": [
+    {
+     "at": [
+      34.4,
+      18.1
+     ],
+     "box": [
+      26.6,
+      13.9,
+      42.2,
+      22.2
+     ],
+     "busy": 0.141
+    },
+    {
+     "at": [
+      50.0,
+      70.8
+     ],
+     "box": [
+      42.2,
+      66.7,
+      57.8,
+      75.0
+     ],
+     "busy": 0.147
+    },
+    {
+     "at": [
+      48.4,
+      29.2
+     ],
+     "box": [
+      40.6,
+      25.0,
+      56.2,
+      33.3
+     ],
+     "busy": 0.152
+    },
+    {
+     "at": [
+      28.1,
+      34.7
+     ],
+     "box": [
+      20.3,
+      30.6,
+      35.9,
+      38.9
+     ],
+     "busy": 0.17
+    }
+   ],
+   "mark": [
+    {
+     "at": [
+      47.7,
+      70.8
+     ],
+     "box": [
+      43.8,
+      66.7,
+      51.6,
+      75.0
+     ],
+     "busy": 0.121
+    },
+    {
+     "at": [
+      32.0,
+      18.1
+     ],
+     "box": [
+      28.1,
+      13.9,
+      35.9,
+      22.2
+     ],
+     "busy": 0.126
+    },
+    {
+     "at": [
+      53.9,
+      23.6
+     ],
+     "box": [
+      50.0,
+      19.4,
+      57.8,
+      27.8
+     ],
+     "busy": 0.132
+    },
+    {
+     "at": [
+      74.2,
+      31.9
+     ],
+     "box": [
+      70.3,
+      27.8,
+      78.1,
+      36.1
+     ],
+     "busy": 0.14
+    }
+   ]
+  },
+  "at": {
+   "Glucose": [
+    10,
+    46
+   ],
+   "Mitochondria": [
+    88,
+    45
+   ],
+   "Energy ki patti": [
+    11.7,
+    70
+   ]
+  },
+  "type": "cutaway",
+  "areas": {
+   "Glucose": {
+    "poly": [
+     [
+      0.0,
+      61.4
+     ],
+     [
+      12.7,
+      93.9
+     ],
+     [
+      29.7,
+      88.6
+     ],
+     [
+      15.6,
+      65.8
+     ],
+     [
+      60.8,
+      62.2
+     ],
+     [
+      63.6,
+      69.7
+     ],
+     [
+      52.0,
+      80.0
+     ],
+     [
+      64.2,
+      77.2
+     ],
+     [
+      65.0,
+      87.5
+     ],
+     [
+      30.6,
+      88.9
+     ],
+     [
+      39.4,
+      99.7
+     ],
+     [
+      62.8,
+      99.7
+     ],
+     [
+      64.1,
+      90.8
+     ],
+     [
+      65.0,
+      99.7
+     ],
+     [
+      76.6,
+      82.2
+     ],
+     [
+      68.9,
+      74.2
+     ],
+     [
+      88.0,
+      64.2
+     ],
+     [
+      79.4,
+      45.3
+     ],
+     [
+      38.9,
+      52.8
+     ],
+     [
+      33.6,
+      40.3
+     ],
+     [
+      32.0,
+      52.5
+     ],
+     [
+      29.8,
+      43.1
+     ],
+     [
+      19.2,
+      52.2
+     ],
+     [
+      16.1,
+      41.1
+     ],
+     [
+      31.6,
+      26.7
+     ],
+     [
+      33.6,
+      11.1
+     ],
+     [
+      41.1,
+      33.3
+     ],
+     [
+      43.3,
+      11.9
+     ],
+     [
+      55.9,
+      20.8
+     ],
+     [
+      64.2,
+      14.7
+     ],
+     [
+      78.1,
+      39.2
+     ],
+     [
+      94.7,
+      30.8
+     ],
+     [
+      99.8,
+      41.4
+     ],
+     [
+      99.8,
+      26.4
+     ],
+     [
+      88.4,
+      24.4
+     ],
+     [
+      83.6,
+      2.5
+     ],
+     [
+      30.6,
+      0.0
+     ],
+     [
+      12.5,
+      13.9
+     ],
+     [
+      12.0,
+      31.7
+     ],
+     [
+      1.4,
+      45.6
+     ]
+    ],
+    "box": [
+     0.0,
+     0.0,
+     99.8,
+     99.7
+    ],
+    "share": 36.8,
+    "by": "grow"
+   },
+   "Mitochondria": {
+    "poly": [
+     [
+      97.2,
+      34.7
+     ],
+     [
+      95.2,
+      32.2
+     ],
+     [
+      93.0,
+      32.2
+     ],
+     [
+      86.4,
+      37.5
+     ],
+     [
+      84.2,
+      38.3
+     ],
+     [
+      81.9,
+      40.6
+     ],
+     [
+      80.3,
+      43.9
+     ],
+     [
+      80.2,
+      45.8
+     ],
+     [
+      79.7,
+      46.9
+     ],
+     [
+      79.5,
+      50.0
+     ],
+     [
+      80.3,
+      53.6
+     ],
+     [
+      81.1,
+      55.0
+     ],
+     [
+      81.4,
+      54.7
+     ],
+     [
+      83.3,
+      56.7
+     ],
+     [
+      83.3,
+      55.8
+     ],
+     [
+      82.8,
+      55.3
+     ],
+     [
+      82.8,
+      53.9
+     ],
+     [
+      83.9,
+      52.2
+     ],
+     [
+      86.6,
+      52.2
+     ],
+     [
+      88.6,
+      51.1
+     ],
+     [
+      90.2,
+      51.9
+     ],
+     [
+      90.0,
+      51.1
+     ],
+     [
+      90.6,
+      50.3
+     ],
+     [
+      91.7,
+      50.8
+     ],
+     [
+      92.2,
+      49.4
+     ],
+     [
+      93.1,
+      49.2
+     ],
+     [
+      93.6,
+      47.8
+     ],
+     [
+      94.1,
+      47.8
+     ],
+     [
+      95.9,
+      44.4
+     ],
+     [
+      95.8,
+      42.8
+     ],
+     [
+      96.6,
+      41.1
+     ],
+     [
+      97.2,
+      38.1
+     ]
+    ],
+    "box": [
+     79.5,
+     32.2,
+     97.2,
+     56.7
+    ],
+    "share": 1.6,
+    "by": "grow"
+   },
+   "Energy ki patti": {
+    "poly": [
+     [
+      12.3,
+      61.9
+     ],
+     [
+      13.8,
+      62.5
+     ],
+     [
+      14.1,
+      63.6
+     ],
+     [
+      14.2,
+      66.1
+     ],
+     [
+      14.1,
+      87.2
+     ],
+     [
+      13.9,
+      88.6
+     ],
+     [
+      13.3,
+      89.4
+     ],
+     [
+      12.3,
+      90.0
+     ],
+     [
+      11.2,
+      90.0
+     ],
+     [
+      9.8,
+      88.9
+     ],
+     [
+      9.5,
+      86.9
+     ],
+     [
+      9.4,
+      70.6
+     ],
+     [
+      9.5,
+      63.1
+     ],
+     [
+      10.2,
+      62.2
+     ]
+    ],
+    "box": [
+     9.4,
+     61.9,
+     14.2,
+     90.0
+    ],
+    "share": 1.3,
+    "by": "sam"
+   }
+  },
+  "areas_v": 5
+ },
+ "source": {
+  "faces": "aankh",
+  "clear": "aankh",
+  "at": "ai-place",
+  "type": "ai-place",
+  "areas": "aankh"
+ },
+ "used_in": [],
+ "verdicts": [],
+ "file": "pictures/ek-nazar.jpg"
+}

@@ -1,0 +1,745 @@
+{
+ "schema": "bie.picture-card/1",
+ "id": "110bc45127413bf989ed3004085e087587c0b3a2",
+ "picture": "figure",
+ "world": "Glycolysis figure",
+ "size": [
+  1672,
+  941
+ ],
+ "prompt": "16:9 clean scientific flow diagram on a soft pale-yellow matte paper background (the colour of cytoplasm), evenly lit, flat, no shadows, crisp thin lines. One vertical chain of ten small rounded white plates with thin blue outlines (the stations), one under the other, centred at x 40, at y 8, 16, 24, 31, 39, 47, 55, 62, 70 and 78, each plate about 12 % of the picture wide and 4 % tall, joined by short straight blue arrows pointing down (the top plate: Glucose (6C), Glucose, at x 40 y 8; the fourth plate: Fructose 1, 6-bisphosphate, at y 31; the fifth: PGAL, G3P, at y 39; the sixth: BPGA, at y 47; the ninth: PEP, at y 70; the tenth: 2 × Pyruvic acid (3C), Pyruvic acid, at y 78). Right of the fifth plate one more plate at x 66 y 39 (DHAP), joined to the fifth plate by a pair of short horizontal blue arrows pointing opposite ways, from x 47 to x 59. Six short orange curved side arrows that bulge out to the right of the chain, each starting and ending beside the blue down-arrow, from x 46 to x 54: between plates 1 and 2 (y 12; ATP in, ADP out), 3 and 4 (y 27; ATP in, ADP out), 5 and 6 (y 43; NAD⁺ in at x 50 y 42, NADH out at x 50 y 45), 6 and 7 (y 51; ADP in, ATP out), 8 and 9 (y 66; H₂O out at x 54 y 66) and 9 and 10 (y 74; ADP in, ATP out); and one short orange arrow that comes in from the left into the blue arrow between plates 5 and 6, from x 30 y 43 to x 37 y 43 (Pᵢ). One small soft white-yellow glowing dot resting on the top plate at x 40 y 8 (Chamakti bindu). The whole left side from x 4 to x 31 open and clear (cytoplasm at x 14 y 60), the space right of the side arrows from x 56 to x 64 open, and the top-right corner from x 70 to x 96, y 6 to y 34, open and clear; the whole figure (Glycolysis figure) centred at x 40 y 43. No text, no letters, no numbers, no symbols, no labels, no logos anywhere.",
+ "naksha": {
+  "people": [],
+  "clear": {
+   "big": [
+    {
+     "at": [
+      75.0,
+      22.2
+     ],
+     "box": [
+      57.8,
+      16.7,
+      92.2,
+      27.8
+     ],
+     "busy": 0.001
+    },
+    {
+     "at": [
+      75.0,
+      72.2
+     ],
+     "box": [
+      57.8,
+      66.7,
+      92.2,
+      77.8
+     ],
+     "busy": 0.001
+    },
+    {
+     "at": [
+      75.0,
+      11.1
+     ],
+     "box": [
+      57.8,
+      5.6,
+      92.2,
+      16.7
+     ],
+     "busy": 0.001
+    },
+    {
+     "at": [
+      75.0,
+      58.3
+     ],
+     "box": [
+      57.8,
+      52.8,
+      92.2,
+      63.9
+     ],
+     "busy": 0.001
+    }
+   ],
+   "label": [
+    {
+     "at": [
+      15.6,
+      15.3
+     ],
+     "box": [
+      7.8,
+      11.1,
+      23.4,
+      19.4
+     ],
+     "busy": 0.0
+    },
+    {
+     "at": [
+      85.9,
+      20.8
+     ],
+     "box": [
+      78.1,
+      16.7,
+      93.8,
+      25.0
+     ],
+     "busy": 0.0
+    },
+    {
+     "at": [
+      12.5,
+      56.9
+     ],
+     "box": [
+      4.7,
+      52.8,
+      20.3,
+      61.1
+     ],
+     "busy": 0.0
+    },
+    {
+     "at": [
+      89.1,
+      45.8
+     ],
+     "box": [
+      81.2,
+      41.7,
+      96.9,
+      50.0
+     ],
+     "busy": 0.0
+    }
+   ],
+   "mark": [
+    {
+     "at": [
+      21.1,
+      18.1
+     ],
+     "box": [
+      17.2,
+      13.9,
+      25.0,
+      22.2
+     ],
+     "busy": 0.0
+    },
+    {
+     "at": [
+      86.7,
+      23.6
+     ],
+     "box": [
+      82.8,
+      19.4,
+      90.6,
+      27.8
+     ],
+     "busy": 0.0
+    },
+    {
+     "at": [
+      7.0,
+      76.4
+     ],
+     "box": [
+      3.1,
+      72.2,
+      10.9,
+      80.6
+     ],
+     "busy": 0.0
+    },
+    {
+     "at": [
+      8.6,
+      18.1
+     ],
+     "box": [
+      4.7,
+      13.9,
+      12.5,
+      22.2
+     ],
+     "busy": 0.0
+    }
+   ]
+  },
+  "at": {
+   "Glucose (6C)": [
+    41,
+    8.5
+   ],
+   "Glucose": [
+    41,
+    8.5
+   ],
+   "Fructose 1, 6-bisphosphate": [
+    41,
+    33.5
+   ],
+   "PGAL": [
+    41,
+    41.5
+   ],
+   "G3P": [
+    41,
+    41.5
+   ],
+   "DHAP": [
+    63,
+    41.5
+   ],
+   "BPGA": [
+    41,
+    50
+   ],
+   "PEP": [
+    41,
+    73.5
+   ],
+   "2 × Pyruvic acid (3C)": [
+    41,
+    81
+   ],
+   "Pyruvic acid": [
+    41,
+    81
+   ],
+   "ATP": [
+    50,
+    11
+   ],
+   "ADP": [
+    57,
+    12
+   ],
+   "NAD⁺": [
+    50,
+    45.5
+   ],
+   "NADH": [
+    57,
+    46.5
+   ],
+   "Pᵢ": [
+    25,
+    50
+   ],
+   "H₂O": [
+    57,
+    68.5
+   ],
+   "Chamakti bindu": [
+    41,
+    5.8
+   ],
+   "cytoplasm": [
+    14,
+    62
+   ],
+   "Glycolysis figure": [
+    41,
+    45
+   ]
+  },
+  "parts": [
+   {
+    "id": "bindu",
+    "name": "Chamakti bindu",
+    "seen": "front",
+    "looks": "a small soft white-yellow glowing dot on the top plate's upper edge",
+    "box": [
+     39.5,
+     3.6,
+     42.5,
+     8
+    ],
+    "inside": [
+     [
+      41,
+      5.8
+     ]
+    ],
+    "outside": [
+     [
+      36,
+      8.5
+     ],
+     [
+      46,
+      8.5
+     ],
+     [
+      41,
+      2
+     ]
+    ]
+   }
+  ],
+  "type": "cutaway",
+  "areas": {
+   "Glucose (6C)": {
+    "poly": [
+     [
+      48.4,
+      7.2
+     ],
+     [
+      48.4,
+      9.7
+     ],
+     [
+      48.1,
+      10.0
+     ],
+     [
+      33.4,
+      10.0
+     ],
+     [
+      33.1,
+      9.4
+     ],
+     [
+      33.1,
+      7.2
+     ],
+     [
+      33.4,
+      6.7
+     ],
+     [
+      48.1,
+      6.7
+     ]
+    ],
+    "box": [
+     33.1,
+     6.7,
+     48.4,
+     10.0
+    ],
+    "share": 0.5,
+    "by": "grow"
+   },
+   "Glucose": {
+    "poly": [
+     [
+      48.4,
+      7.2
+     ],
+     [
+      48.4,
+      9.7
+     ],
+     [
+      48.1,
+      10.0
+     ],
+     [
+      33.4,
+      10.0
+     ],
+     [
+      33.1,
+      9.4
+     ],
+     [
+      33.1,
+      7.2
+     ],
+     [
+      33.4,
+      6.7
+     ],
+     [
+      48.1,
+      6.7
+     ]
+    ],
+    "box": [
+     33.1,
+     6.7,
+     48.4,
+     10.0
+    ],
+    "share": 0.5,
+    "by": "grow"
+   },
+   "Fructose 1, 6-bisphosphate": {
+    "poly": [
+     [
+      48.4,
+      31.9
+     ],
+     [
+      48.4,
+      34.4
+     ],
+     [
+      48.1,
+      35.0
+     ],
+     [
+      33.4,
+      35.0
+     ],
+     [
+      33.1,
+      34.4
+     ],
+     [
+      33.3,
+      31.7
+     ],
+     [
+      48.3,
+      31.7
+     ]
+    ],
+    "box": [
+     33.1,
+     31.7,
+     48.4,
+     35.0
+    ],
+    "share": 0.6,
+    "by": "grow"
+   },
+   "PGAL": {
+    "poly": [
+     [
+      48.4,
+      40.3
+     ],
+     [
+      48.4,
+      42.8
+     ],
+     [
+      48.0,
+      43.3
+     ],
+     [
+      33.6,
+      43.3
+     ],
+     [
+      33.1,
+      42.8
+     ],
+     [
+      33.1,
+      40.3
+     ],
+     [
+      33.6,
+      39.7
+     ],
+     [
+      48.0,
+      39.7
+     ]
+    ],
+    "box": [
+     33.1,
+     39.7,
+     48.4,
+     43.3
+    ],
+    "share": 0.6,
+    "by": "grow"
+   },
+   "G3P": {
+    "poly": [
+     [
+      48.4,
+      40.3
+     ],
+     [
+      48.4,
+      42.8
+     ],
+     [
+      48.0,
+      43.3
+     ],
+     [
+      33.6,
+      43.3
+     ],
+     [
+      33.1,
+      42.8
+     ],
+     [
+      33.1,
+      40.3
+     ],
+     [
+      33.6,
+      39.7
+     ],
+     [
+      48.0,
+      39.7
+     ]
+    ],
+    "box": [
+     33.1,
+     39.7,
+     48.4,
+     43.3
+    ],
+    "share": 0.6,
+    "by": "grow"
+   },
+   "DHAP": {
+    "poly": [
+     [
+      70.6,
+      40.6
+     ],
+     [
+      70.6,
+      42.5
+     ],
+     [
+      70.2,
+      43.3
+     ],
+     [
+      56.1,
+      43.3
+     ],
+     [
+      55.6,
+      42.5
+     ],
+     [
+      55.6,
+      40.6
+     ],
+     [
+      56.1,
+      39.7
+     ],
+     [
+      70.2,
+      39.7
+     ]
+    ],
+    "box": [
+     55.6,
+     39.7,
+     70.6,
+     43.3
+    ],
+    "share": 0.6,
+    "by": "grow"
+   },
+   "BPGA": {
+    "poly": [
+     [
+      48.4,
+      48.6
+     ],
+     [
+      48.4,
+      51.1
+     ],
+     [
+      48.3,
+      51.4
+     ],
+     [
+      33.3,
+      51.4
+     ],
+     [
+      33.1,
+      51.1
+     ],
+     [
+      33.1,
+      48.6
+     ],
+     [
+      33.4,
+      48.1
+     ],
+     [
+      48.1,
+      48.1
+     ]
+    ],
+    "box": [
+     33.1,
+     48.1,
+     48.4,
+     51.4
+    ],
+    "share": 0.6,
+    "by": "grow"
+   },
+   "PEP": {
+    "poly": [
+     [
+      48.4,
+      71.9
+     ],
+     [
+      48.4,
+      74.4
+     ],
+     [
+      47.5,
+      75.0
+     ],
+     [
+      37.8,
+      75.0
+     ],
+     [
+      33.3,
+      74.7
+     ],
+     [
+      33.1,
+      74.4
+     ],
+     [
+      33.1,
+      71.9
+     ],
+     [
+      33.9,
+      71.4
+     ],
+     [
+      48.0,
+      71.4
+     ]
+    ],
+    "box": [
+     33.1,
+     71.4,
+     48.4,
+     75.0
+    ],
+    "share": 0.6,
+    "by": "grow"
+   },
+   "2 × Pyruvic acid (3C)": {
+    "poly": [
+     [
+      48.4,
+      79.7
+     ],
+     [
+      48.4,
+      82.2
+     ],
+     [
+      48.0,
+      82.8
+     ],
+     [
+      33.6,
+      82.8
+     ],
+     [
+      33.1,
+      82.2
+     ],
+     [
+      33.1,
+      79.7
+     ],
+     [
+      33.9,
+      79.2
+     ],
+     [
+      48.0,
+      79.2
+     ]
+    ],
+    "box": [
+     33.1,
+     79.2,
+     48.4,
+     82.8
+    ],
+    "share": 0.6,
+    "by": "grow"
+   },
+   "Pyruvic acid": {
+    "poly": [
+     [
+      48.4,
+      79.7
+     ],
+     [
+      48.4,
+      82.2
+     ],
+     [
+      48.0,
+      82.8
+     ],
+     [
+      33.6,
+      82.8
+     ],
+     [
+      33.1,
+      82.2
+     ],
+     [
+      33.1,
+      79.7
+     ],
+     [
+      33.9,
+      79.2
+     ],
+     [
+      48.0,
+      79.2
+     ]
+    ],
+    "box": [
+     33.1,
+     79.2,
+     48.4,
+     82.8
+    ],
+    "share": 0.6,
+    "by": "grow"
+   }
+  },
+  "areas_v": 5
+ },
+ "source": {
+  "faces": "aankh",
+  "clear": "aankh",
+  "at": "ai-place",
+  "parts": "ai-place",
+  "type": "ai-place",
+  "areas": "aankh"
+ },
+ "used_in": [],
+ "verdicts": [],
+ "file": "pictures/figure.jpg"
+}
