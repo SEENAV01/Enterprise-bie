@@ -37,6 +37,7 @@ CODE_DIRS = ("bie", "tools", "scripts")
 DATA_SUFFIXES = (".json", ".md", ".html", ".mjs", ".js", ".txt", ".csv")
 SKIP_PARTS = {"__pycache__", "node_modules", "fixtures"}
 RUN_FILE = "ISTEMAL.json"
+ENV = "BIE_ISTEMAL_DIR"          # the job's out folder, for the programs it starts
 
 
 class Trace:
@@ -82,10 +83,11 @@ class Trace:
         return {"schema": "bie.istemal-run/1", "how": "sys.monitoring" if m is not None else "none: Python < 3.12",
                 "python": sys.version.split()[0], "ran": ran}
 
-    def write(self, folder: Path, **about) -> Path | None:
-        """``ISTEMAL.json`` in ``folder`` (a run's out folder), with ``about`` (stage, job); never stops the job."""
+    def write(self, folder: Path, name: str = "", **about) -> Path | None:
+        """``ISTEMAL.json`` (or ``name``) in ``folder`` (a run's out folder), with ``about`` (stage, entry); never stops
+        the job."""
         try:
-            target = Path(folder) / RUN_FILE
+            target = Path(folder) / (name or RUN_FILE)
             target.write_text(json.dumps(dict(self.stop(), **about), indent=1), encoding="utf-8")
             return target
         except Exception:                          # the register is a record; a job never fails for it
@@ -94,19 +96,29 @@ class Trace:
 
 def traced(main) -> int:
     """A VM job's process: its ``main`` run with its functions recorded, and ``ISTEMAL.json`` left in its ``--out``
-    folder (the runner publishes that folder whole), with the stage it ran (``--stage X``, or the first argument)."""
+    folder (the runner publishes that folder whole), with the stage it ran (``--stage X``, or the first argument). The
+    programs the job starts (the eyes, the look, the render) inherit ``BIE_ISTEMAL_DIR`` and leave their own
+    ``ISTEMAL-<program>-<pid>.json`` beside it."""
+    import os
+    argv = sys.argv[1:]
+    value = lambda flag: next((argv[i + 1] for i, a in enumerate(argv[:-1]) if a == flag), "") or \
+        next((a.split("=", 1)[1] for a in argv if a.startswith(flag + "=")), "")
+    parent = os.environ.get(ENV, "")
+    out = "" if parent else value("--out")
+    if out:
+        os.environ[ENV] = str(Path(out).resolve())
     trace = Trace()
     trace.start()
     try:
         return main()
     finally:
-        argv = sys.argv[1:]
-        value = lambda flag: next((argv[i + 1] for i, a in enumerate(argv[:-1]) if a == flag), "") or \
-            next((a.split("=", 1)[1] for a in argv if a.startswith(flag + "=")), "")
-        out = value("--out")
-        stage = value("--stage") or (argv[0] if argv and not argv[0].startswith("-") else "")
-        if out and Path(out).is_dir():
-            trace.write(Path(out), stage=stage, entry=Path(sys.argv[0]).name)
+        entry = Path(sys.argv[0]).name
+        if parent:
+            if Path(parent).is_dir():
+                trace.write(Path(parent), name=f"ISTEMAL-{Path(entry).stem}-{os.getpid()}.json", entry=entry)
+        elif out and Path(out).is_dir():
+            trace.write(Path(out), stage=value("--stage") or (argv[0] if argv and not argv[0].startswith("-") else ""),
+                        entry=entry)
 
 
 def files() -> dict:
@@ -240,6 +252,13 @@ def runs_of(folders) -> list:
             rec = json.loads((folder / RUN_FILE).read_text(encoding="utf-8"))
         except (OSError, ValueError):
             continue
+        for child in sorted(folder.glob("ISTEMAL-*.json")):     # the programs the job started
+            try:
+                for rel, quals in (json.loads(child.read_text(encoding="utf-8")).get("ran") or {}).items():
+                    rec.setdefault("ran", {}).setdefault(rel, [])
+                    rec["ran"][rel] = sorted(set(rec["ran"][rel]) | set(quals))
+            except (OSError, ValueError):
+                continue
         stage = rec.get("stage")
         if not stage:
             try:

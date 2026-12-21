@@ -73,5 +73,29 @@ class TheRegister(unittest.TestCase):
             self.assertIn("istemal.traced(main)", (ROOT / "tools" / name).read_text(encoding="utf-8"), name)
 
 
+
+@unittest.skipUnless(hasattr(sys, "monitoring"), "sys.monitoring needs Python 3.12")
+class WhatTheJobsProgramsRan(unittest.TestCase):
+
+    def test_a_program_the_job_starts_leaves_its_record_beside_the_jobs(self):
+        import os
+        import subprocess
+        with tempfile.TemporaryDirectory() as tmp:
+            env = dict(os.environ, **{istemal.ENV: tmp})
+            code = ("import sys; sys.path[:0] = [%r, %r]; import istemal\n"
+                    "from bie.brain import chhaya_film\n"
+                    "istemal.traced(lambda: chhaya_film.norm('X') and 0)\n") % (str(ROOT), str(ROOT / "tools"))
+            subprocess.run([sys.executable, "-c", code], env=env, check=True, cwd=tmp)
+            child = list(Path(tmp).glob("ISTEMAL-*.json"))
+            self.assertEqual(len(child), 1)
+            (Path(tmp) / istemal.RUN_FILE).write_text(json.dumps({"stage": "film", "ran": {}}), encoding="utf-8")
+            runs = istemal.runs_of([tmp])
+        self.assertIn("norm", runs[0]["ran"]["bie/brain/chhaya_film.py"])
+
+    def test_the_eyes_the_look_and_the_render_are_traced(self):
+        for path in ("bie/brain/aankh.py", "tools/film_look.py", "tools/film_render.py"):
+            self.assertIn("istemal.traced(main)", (ROOT / path).read_text(encoding="utf-8"), path)
+
+
 if __name__ == "__main__":
     unittest.main()

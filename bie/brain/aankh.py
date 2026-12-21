@@ -813,4 +813,7 @@ def main(argv=None) -> int:
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    import sys
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "tools"))
+    import istemal                       # what ran, for BIE's istemal register, when a VM job started the eyes
+    raise SystemExit(istemal.traced(main))
