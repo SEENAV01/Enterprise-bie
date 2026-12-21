@@ -56,6 +56,34 @@ EMPTY_RUN_S = 1.5           # an empty stage longer than this is a fault (a fade
 HALVES_MEMORY_GIB = 5.0
 
 
+LOCK = "bie-film-render.lock"   # in the machine's temp folder: one render again at a time on the machine
+
+
+class alone_on_machine:
+    """A lock for the whole machine (``fcntl.flock`` on a file in its temp folder): what runs inside it runs while no
+    other BIE render does its own again. Where there is no ``fcntl`` (not Linux) it does nothing."""
+
+    def __enter__(self):
+        import tempfile
+        self.f = None
+        try:
+            import fcntl
+            self.f = open(Path(tempfile.gettempdir()) / LOCK, "a+")
+            fcntl.flock(self.f, fcntl.LOCK_EX)
+        except (ImportError, OSError):
+            self.f = None
+        return self
+
+    def __exit__(self, *exc):
+        if self.f is not None:
+            try:
+                import fcntl
+                fcntl.flock(self.f, fcntl.LOCK_UN)
+            finally:
+                self.f.close()
+        return False
+
+
 def memory_free_gib() -> float | None:
     """MemAvailable from /proc/meminfo in GiB, or None where there is none."""
     try:
@@ -177,6 +205,16 @@ def render(page: Path, out: Path, fps: int = FPS, limit_s: float = 3600.0, parts
             report = _report(fps, [whole], [out / "silent.mp4"], out)
             report["parts"] = f"redone in one browser: the two halves showed an empty stage at {empty}"
     report["empty"] = empty_stretches(out / "silent.mp4")     # what the MP4 still shows empty: a fault for the run
+    if report["empty"]:
+        # one browser lost its pictures too (job w6b-film-126b, 21 December 2026: the stage empty from 24.5 s to the
+        # end, while the machine's other worker built and rendered its own film): once more, alone on the machine
+        lost = report["empty"]
+        with alone_on_machine():
+            again_free = memory_free_gib()
+            whole = render_part(page, out / "silent.mp4", fps=fps, limit_s=limit_s)
+        report = dict(_report(fps, [whole], [out / "silent.mp4"], out), parts=report.get("parts"))
+        report["again"] = {"empty_before": lost, "memory_free_gib": again_free}
+        report["empty"] = empty_stretches(out / "silent.mp4")
     report["memory_free_gib"] = free
     report["mp4"] = str(film_watch.mp4(page, {"video": str(out / "silent.mp4"), "clock": {}}, report, out, "film.mp4"))
     (out / "silent.mp4").unlink(missing_ok=True)
@@ -352,4 +390,5 @@ def main(argv=None) -> int:
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    import istemal                       # what ran, for BIE's istemal register, when a VM job started this program
+    raise SystemExit(istemal.traced(main))

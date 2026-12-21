@@ -1249,6 +1249,7 @@ MOVING_WORDS = re.compile(r"(?i)\b(?:ja(?:a|ata|ate|ati|ta|te|ti|yega|yenge|kar)
                           r"daud\w*|bah\w*|ghoom\w*|laut\w*|nikal\w*|chhod\w*|chhoot\w*|utha\w*|tair\w*|fail\w*|phail\w*|gir\w*|"
                           r"chadh\w*|utar\w*|ludhak\w*|ghus\w*|bhar\w*|khisak\w*|dhakel\w*|ghum\w*|mud\w*|badh\w*|ghat\w*|"
                           r"ban(?:ta|te|ti|a|e|i|kar)|tut\w*|toot\w*|jud\w*|mil(?:ta|te|ti|kar)|de(?:ta|te|ti)|le(?:ta|te|ti)|"
+                          r"bhej\w*|guzar\w*|nikaal\w*|"         # sending, passing through, taking out (12.6a, g)
                           r"move\w*|flow\w*|travel\w*|enter\w*|leav\w*|pass\w*|cross\w*|pump\w*|carr\w*|releas\w*)\b")
 
 
@@ -1432,7 +1433,9 @@ def path_end_problems(film: dict) -> list:
                     out.append(f"{sid} sentence {k}: {move.get('what') or 'a move'} ends at {to!r}, which the line does not "
                                "say; to is the place the line itself names (rule E1)")
                     continue
-                places = [p for p in pinned if p[0] & words]          # the pin of the place the move goes to
+                # the pin of the place the move goes to: one that names that place, not one that shares a word with it
+                # (12.6b and c: "Pyruvic acid station" was held to the analogy's pin "station = raaste ke beech ke")
+                places = [p for p in pinned if p[0] and (p[0] <= words or words <= p[0])]
                 if not places:
                     continue
                 label, x, y = places[-1][3], places[-1][1], places[-1][2]
@@ -1743,7 +1746,7 @@ def parts_problems(film: dict) -> list:
                     out.append(f"{where}: {do} on {pid!r} needs rider: the molecule it {what}")
                 if act.get("rider") and do not in RIDES:
                     out.append(f"{where}: only {', '.join(RIDES)} take a rider; {do} on {pid!r} has rider \"\"")
-                if do not in ("stop", "loose") and not shot.get("aside") and not (_spoken_words(names[pid]) & spoken) \
+                if do not in ("stop", "loose") and not shot.get("aside") and not _names_part(names[pid], spoken, sentence) \
                         and not (REFERS_BACK.search(sentence.get("roman") or "") and any(
                             _spoken_words(names[pid]) & _spoken_words(f"{s.get('roman') or ''} {s.get('voice') or ''}")
                             for s in sentences[:k - 1])):
@@ -1753,6 +1756,15 @@ def parts_problems(film: dict) -> list:
                 out.append(f"{where}: the line says a part {TOUCHING.search(sentence.get('roman')).group(0)!r} but nothing "
                            "moves; show it on the part (acts)")
     return out
+
+
+def _names_part(name: str, spoken: set, sentence: dict) -> bool:
+    """Whether a line names a part: a word of 4+ letters of its name, or, for a name of short words only, one of those
+    ("Tel": 12.6d's line "tel bankar beej mein jama ho jaate hain" was taken for a line that never names the oil)."""
+    long = _spoken_words(name)
+    if long:
+        return bool(long & spoken)
+    return bool(_tokens(name) & _tokens(f"{sentence.get('roman') or ''} {sentence.get('voice') or ''}"))
 
 
 def picture_problems(film: dict) -> list:
@@ -1858,7 +1870,11 @@ def teaching_problems(film: dict, question: dict) -> list:
                     visual.get("image_prompt") or "")):
                 out.append(f"{sid}: an aside is an everyday picture, a photo of the analogy's own thing")
             pins = [p.get("label") or "" for sentence in shot.get("sentences") or [] for p in sentence.get("pins") or []]
-            if not any(MAPPING.search(label) for label in pins) and not question.get("golden"):   # the plan says what it shows
+            # an aside that stands for something maps it; a story or an everyday example told in an aside has nothing to
+            # map (code marks it ``analogy: false`` from its world's misaal_ka_mel; a form without the mark is judged as
+            # an analogy, as before)
+            if not any(MAPPING.search(label) for label in pins) and not question.get("golden") and \
+                    shot.get("analogy", True) is not False:   # the plan says what it shows
                 out.append(f"{sid}: the aside maps the analogy in a pin (\"baandh = membrane\")")
             # an aside cuts in from the film's world and back; inside a story told in asides, one aside may dive into the
             # next (the scientists' thought into the model of what they searched for: Navin's blend, 2 December 2026)
