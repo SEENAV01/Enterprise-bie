@@ -1,0 +1,879 @@
+{
+ "schema": "bie.line-tags/1",
+ "film": "h12-2d",
+ "heading": "12.2",
+ "duniya": [
+  {
+   "naam": "Kaarkhaana",
+   "scale": "roz",
+   "jagahen": [
+    "do darwaze (baayein)",
+    "chalti patti",
+    "mazdoor 1-3 (kharcha)",
+    "mazdoor 4-5 (kaatna)",
+    "do patti (mazdoor 6-10)",
+    "mazdoor 6 ki trolleyon ki kataar",
+    "ATP ki tokri",
+    "hisaab-patti (neeche)",
+    "patti ke ant par teen raaste"
+   ],
+   "cheezon_ki_jagah": "Kaarkhaana bagal se, thoda upar se: baayein do darwaze (Glucose, Fructose), unse ek lambi patti daayein ki or; patti ke saath das mazdoor kataar mein, topi par 1-10; mazdoor 5 ke baad patti do patti mein bant-ti, dono par mazdoor 6-10; mazdoor 6 ke paas khaali trolleyon ki kataar; beech mein ATP ke sikkon ki tokri; neeche hisaab-patti; daayein sire par teen raaste.",
+   "misaal_ka_mel": "chalti patti = glycolysis ka raasta; maal = glucose aur uske badalte roop; das mazdoor = das enzyme (1 hexokinase, 2 isomerase, 3 phosphofructokinase, 4 aldolase, 5 triose phosphate isomerase, 6 glyceraldehyde-3-phosphate dehydrogenase, 7 phosphoglycerate kinase, 8 mutase, 9 enolase, 10 pyruvate kinase); ATP ka sikka = ATP; kunda = phosphate; khaali trolley = NAD⁺; bhari trolley = NADH; trolley ka maal = electron; do darwaze = glucose aur fructose; do patti = PGAL ki do line; aage teen raaste = pyruvic acid ke teen raaste",
+   "peeche_chalti": "patti chalti rahe aur maal mazdoor 1 se 10 ki or badhta rahe"
+  },
+  {
+   "naam": "Molecule paas se",
+   "scale": "anu",
+   "jagahen": [
+    "beech: badalta molecule",
+    "baayein: ATP aur ADP",
+    "daayein: NAD⁺ aur NADH",
+    "upar: cytoplasm ka dravya (Pᵢ, paani)",
+    "neeche: bana molecule",
+    "peeche: enzyme"
+   ],
+   "cheezon_ki_jagah": "Molecule bagal se, thoda tircha: beech mein sugar ka molecule bada, har carbon par chhota number; baayein ATP aur ADP, daayein NAD⁺; upar cytoplasm ke dravya mein tairte Pᵢ aur paani; peeche halka enzyme; neeche bana molecule.",
+   "misaal_ka_mel": "",
+   "peeche_chalti": "cytoplasm ke dravya mein Pᵢ aur paani ke molecule dheere tairte rahein"
+  },
+  {
+   "naam": "Glycolysis figure",
+   "scale": "abstract",
+   "jagahen": [
+    "Glucose (6C)",
+    "Glucose-6-phosphate (6C)",
+    "Fructose-6-phosphate (6C)",
+    "Fructose 1, 6-bisphosphate (6C)",
+    "Triose phosphate (PGAL)",
+    "Triose phosphate (DHAP)",
+    "2 × Triose bisphosphate (BPGA)",
+    "2 × Triose phosphate (PGA)",
+    "2 × 2-phosphoglycerate",
+    "2 × phosphoenolpyruvate",
+    "2 × Pyruvic acid (3C)",
+    "bagal ke teer",
+    "hisaab ka kona"
+   ],
+   "cheezon_ki_jagah": "BIE ka apna figure, upar se neeche neeli teer-kadi: padaav ek ke neeche ek; mod ke bagal mein narangi teer (ATP/ADP, NAD⁺/NADH + H⁺, H₂O); PGAL ke daayein DHAP, beech mein aamne-saamne ke do teer; PGAL ke neeche saare padaav '2 ×'; upar-daayein kone mein hisaab (ATP laga / bana, NADH + H⁺).",
+   "misaal_ka_mel": "",
+   "peeche_chalti": ""
+  },
+  {
+   "naam": "Hydrogen atom paas se",
+   "scale": "kan",
+   "jagahen": [
+    "beech: proton",
+    "proton ke paas: electron",
+    "baayein: PGAL ka sira",
+    "daayein: NAD⁺ ka sira",
+    "cytoplasm"
+   ],
+   "cheezon_ki_jagah": "Ek ya do hydrogen atom bade: beech mein laal proton, saath neela electron; baayein PGAL ka sira, daayein NAD⁺ ka sira.",
+   "misaal_ka_mel": "",
+   "peeche_chalti": "electron ka halka badal proton ke charon or kaanpta rahe"
+  },
+  {
+   "naam": "Class 10 ki kitaab",
+   "scale": "roz",
+   "jagahen": [
+    "kitaab ka khula panna"
+   ],
+   "cheezon_ki_jagah": "Mez par khuli Class 10 ki science kitaab; oxidation wala panna saamne.",
+   "misaal_ka_mel": "",
+   "peeche_chalti": ""
+  }
+ ],
+ "vastu_kosh": [
+  {
+   "naam": "PGAL",
+   "asli_shakal": "teen carbon ki kadi, carbon 1 par aldehyde (CHO), carbon 3 par phosphate",
+   "rang": "indigo (gehra neela-jamuni), narangi phosphate",
+   "hilte_hisse": "do hydrogen deta hai, Pᵢ leta hai",
+   "duniya": "Molecule paas se",
+   "scale": "anu",
+   "asli_naap": "lagbhag 0.7 nm",
+   "smiles": "O=CC(O)COP(=O)(O)O",
+   "sutra": "C3H7O6P"
+  },
+  {
+   "naam": "BPGA",
+   "asli_shakal": "teen carbon ki kadi, carbon 1 aur carbon 3 par phosphate",
+   "rang": "firozi, do narangi phosphate",
+   "hilte_hisse": "carbon 1 wala phosphate ADP ko deta hai",
+   "duniya": "Molecule paas se",
+   "scale": "anu",
+   "asli_naap": "lagbhag 0.9 nm",
+   "smiles": "O=C(OP(=O)(O)O)C(O)COP(=O)(O)O",
+   "sutra": "C3H8O10P2"
+  },
+  {
+   "naam": "ATP",
+   "asli_shakal": "adenine, ribose aur teen phosphate ki ladi",
+   "rang": "gehra sunehra",
+   "hilte_hisse": "aakhri phosphate de kar ADP ban jaata hai",
+   "duniya": "Molecule paas se",
+   "scale": "anu",
+   "asli_naap": "lagbhag 1.2 nm",
+   "smiles": "Nc1ncnc2c1ncn2C1OC(COP(=O)(O)OP(=O)(O)OP(=O)(O)O)C(O)C1O",
+   "sutra": "C10H16N5O13P3"
+  },
+  {
+   "naam": "ADP",
+   "asli_shakal": "adenine, ribose aur do phosphate ki ladi, teesre phosphate ki khaali jagah",
+   "rang": "halka sunehra",
+   "hilte_hisse": "phosphate le kar ATP ban jaata hai",
+   "duniya": "Molecule paas se",
+   "scale": "anu",
+   "asli_naap": "lagbhag 1 nm",
+   "smiles": "Nc1ncnc2c1ncn2C1OC(COP(=O)(O)OP(=O)(O)O)C(O)C1O",
+   "sutra": "C10H15N5O10P2"
+  },
+  {
+   "naam": "NAD⁺",
+   "asli_shakal": "do nucleotide jude: nicotinamide wala sira (electron lene wala) aur adenine wala sira, beech mein do phosphate",
+   "rang": "halka magenta",
+   "hilte_hisse": "nicotinamide sira do electron aur ek proton leta hai",
+   "duniya": "Molecule paas se",
+   "scale": "anu",
+   "asli_naap": "lagbhag 1.5 nm",
+   "smiles": "NC(=O)c1ccc[n+](c1)C1OC(COP(=O)(O)OP(=O)(O)OCC2OC(n3cnc4c(N)ncnc43)C(O)C2O)C(O)C1O",
+   "sutra": "C21H28N7O14P2"
+  },
+  {
+   "naam": "NADH",
+   "asli_shakal": "NAD⁺ jaisa, nicotinamide sire par electron aur hydrogen bhare",
+   "rang": "gehra magenta",
+   "hilte_hisse": "electron aage de sakta hai",
+   "duniya": "Molecule paas se",
+   "scale": "anu",
+   "asli_naap": "lagbhag 1.5 nm",
+   "smiles": "NC(=O)C1=CN(C=CC1)C1OC(COP(=O)(O)OP(=O)(O)OCC2OC(n3cnc4c(N)ncnc43)C(O)C2O)C(O)C1O",
+   "sutra": "C21H29N7O14P2"
+  },
+  {
+   "naam": "NADP⁺",
+   "asli_shakal": "NAD⁺ jaisa, par adenine wale ribose par ek phosphate zyada",
+   "rang": "halka baingani",
+   "hilte_hisse": "nahi",
+   "duniya": "Molecule paas se",
+   "scale": "anu",
+   "asli_naap": "lagbhag 1.6 nm",
+   "smiles": "NC(=O)c1ccc[n+](c1)C1OC(COP(=O)(O)OP(=O)(O)OCC2OC(n3cnc4c(N)ncnc43)C(OP(=O)(O)O)C2O)C(O)C1O",
+   "sutra": "C21H29N7O17P3"
+  },
+  {
+   "naam": "Pᵢ",
+   "asli_shakal": "akela phosphate: beech mein P, chaar O",
+   "rang": "narangi",
+   "hilte_hisse": "tairta hai, judta hai",
+   "duniya": "Molecule paas se",
+   "scale": "anu",
+   "asli_naap": "lagbhag 0.5 nm",
+   "smiles": "OP(=O)(O)O",
+   "sutra": "H3O4P"
+  },
+  {
+   "naam": "O₂",
+   "asli_shakal": "do O jude",
+   "rang": "halka aasmani",
+   "hilte_hisse": "lau mein jaata hai; raaste ke aakhir mein electron leta hai",
+   "duniya": "Jalti teeli",
+   "scale": "anu",
+   "asli_naap": "lagbhag 0.3 nm",
+   "smiles": "O=O",
+   "sutra": "O2"
+  },
+  {
+   "naam": "H⁺",
+   "asli_shakal": "akela proton, chhota gola, upar plus",
+   "rang": "laal",
+   "hilte_hisse": "chhoot kar tairta hai",
+   "duniya": "Molecule paas se",
+   "scale": "kan",
+   "asli_naap": "atom se lagbhag 1 lakh guna chhota"
+  },
+  {
+   "naam": "Electron",
+   "asli_shakal": "chhota chamakta gola e⁻",
+   "rang": "neela",
+   "hilte_hisse": "ek molecule se doosre tak jaata hai",
+   "duniya": "Hydrogen atom paas se",
+   "scale": "kan",
+   "asli_naap": "bindu jaisa"
+  },
+  {
+   "naam": "Hydrogen atom",
+   "asli_shakal": "beech mein proton, saath mein electron",
+   "rang": "laal proton, neela electron",
+   "hilte_hisse": "PGAL se hat kar NAD⁺ tak jaata hai; khul kar proton aur electron dikhata hai",
+   "duniya": "Hydrogen atom paas se",
+   "scale": "kan",
+   "asli_naap": "lagbhag 0.1 nm"
+  },
+  {
+   "naam": "Carbon",
+   "asli_shakal": "ginti ka kaala moti: molecule ka har carbon ek moti",
+   "rang": "kaala",
+   "hilte_hisse": "chamakta hai, gina jaata hai",
+   "duniya": "Molecule paas se",
+   "scale": "kan",
+   "asli_naap": "carbon atom lagbhag 0.15 nm"
+  },
+  {
+   "naam": "Glyceraldehyde-3-phosphate dehydrogenase",
+   "asli_shakal": "chaar hisson wala protein, har hisse mein NAD⁺ ki jagah",
+   "rang": "bhoora-baingani",
+   "hilte_hisse": "PGAL se hydrogen hata kar NAD⁺ ko deta hai",
+   "duniya": "Molecule paas se",
+   "scale": "anu",
+   "asli_naap": "lagbhag 8-10 nm"
+  },
+  {
+   "naam": "O₂ ka nishaan",
+   "asli_shakal": "gol nishaan jisme 'O₂' likha",
+   "rang": "halka aasmani; O₂ na ho to laal ✕",
+   "hilte_hisse": "kat jaata hai",
+   "duniya": "Cell ka naksha",
+   "scale": "abstract",
+   "asli_naap": "nahi (nishaan)"
+  },
+  {
+   "naam": "Energy ki chingari",
+   "asli_shakal": "chhoti chamakti chingari",
+   "rang": "safed-peeli",
+   "hilte_hisse": "chalti hai, jod mein bharti hai",
+   "duniya": "Molecule paas se",
+   "scale": "abstract",
+   "asli_naap": "nahi"
+  },
+  {
+   "naam": "Mazdoor",
+   "asli_shakal": "das mazdoor, vardi aur topi, topi par 1 se 10 number",
+   "rang": "neeli vardi, peeli topi",
+   "hilte_hisse": "haath chalate hain: jodna, kaatna, nikaalna, pakadna",
+   "duniya": "Kaarkhaana",
+   "scale": "roz",
+   "asli_naap": "insaan jitne"
+  },
+  {
+   "naam": "Khaali trolley",
+   "asli_shakal": "chhoti khaali haath-trolley, upar 'NAD⁺'",
+   "rang": "halka magenta",
+   "hilte_hisse": "bharti hai",
+   "duniya": "Kaarkhaana",
+   "scale": "roz",
+   "asli_naap": "lagbhag 1 m"
+  },
+  {
+   "naam": "Bhari trolley",
+   "asli_shakal": "chamakte maal (electron) se bhari trolley, upar 'NADH'",
+   "rang": "gehra magenta",
+   "hilte_hisse": "aage chali jaati hai",
+   "duniya": "Kaarkhaana",
+   "scale": "roz",
+   "asli_naap": "lagbhag 1 m"
+  },
+  {
+   "naam": "Hisaab-patti",
+   "asli_shakal": "kaala board, khaane: 'ATP: laga / bana' aur 'NADH + H⁺: bana'",
+   "rang": "kaala board, safed chaak",
+   "hilte_hisse": "ank badalte hain",
+   "duniya": "Kaarkhaana",
+   "scale": "abstract",
+   "asli_naap": "lagbhag 1 m"
+  },
+  {
+   "naam": "Glycolysis figure",
+   "asli_shakal": "BIE ka apna figure: upar se neeche neeli teer-kadi, bagal mein narangi teer, neeche '2 ×' wale padaav",
+   "rang": "safed par neele teer, narangi bagal ke teer",
+   "hilte_hisse": "padaav judte aur chamakte hain",
+   "duniya": "Glycolysis figure",
+   "scale": "abstract",
+   "asli_naap": "nahi (diagram)"
+  },
+  {
+   "naam": "Galat soch",
+   "asli_shakal": "soch ke halke badal mein galat chitra",
+   "rang": "dhoosar",
+   "hilte_hisse": "toot jaati hai",
+   "duniya": "Molecule paas se",
+   "scale": "abstract",
+   "asli_naap": "nahi"
+  },
+  {
+   "naam": "Class 10 ki kitaab",
+   "asli_shakal": "khuli science ki kitaab, oxidation wala panna",
+   "rang": "safed panne",
+   "hilte_hisse": "panna palat-ta hai",
+   "duniya": "Class 10 ki kitaab",
+   "scale": "roz",
+   "asli_naap": "lagbhag 28 cm"
+  }
+ ],
+ "lines": [
+  {
+   "n": 1,
+   "kaam": [
+    "ishaara"
+   ],
+   "shape": "ek baat",
+   "duniya": "Glycolysis figure",
+   "cheezein": [
+    "Glycolysis figure",
+    "PGAL"
+   ],
+   "kriya": "chamakna",
+   "shabd": "pehla jawab",
+   "raasta": "",
+   "badlaav": "",
+   "dekhna": "figure mein PGAL ke neeche ka agla mod chamke; kone mein shuruaati sawaal 'bina O₂ ke ATP kaise?' chhota"
+  },
+  {
+   "n": 2,
+   "kaam": [
+    "samjhaana"
+   ],
+   "shape": "kram",
+   "duniya": "Molecule paas se",
+   "cheezein": [
+    "PGAL",
+    "Hydrogen atom",
+    "NAD⁺"
+   ],
+   "kriya": "aana-jaana",
+   "shabd": "hat-te hain",
+   "raasta": "PGAL → khaas molecule (NAD⁺)",
+   "badlaav": "",
+   "dekhna": "PGAL se do hydrogen atom niklein aur ek molecule tak jaayein jo unhe pakad le; us molecule ka naam abhi dhundhla"
+  },
+  {
+   "n": 3,
+   "kaam": [
+    "galatfahmi"
+   ],
+   "shape": "ek baat",
+   "duniya": "Molecule paas se",
+   "cheezein": [
+    "Galat soch",
+    "O₂"
+   ],
+   "kriya": "mitna",
+   "shabd": "aisa nahi",
+   "raasta": "",
+   "badlaav": "",
+   "dekhna": "soch ke halke badal mein O₂ kisi molecule se jud raha, label 'oxidation'; 'aisa nahi' par laal ✕ se soch toote"
+  },
+  {
+   "n": 4,
+   "kaam": [
+    "sawaal"
+   ],
+   "shape": "ek baat",
+   "duniya": "Molecule paas se",
+   "cheezein": [
+    "PGAL",
+    "O₂ ka nishaan"
+   ],
+   "kriya": "chamakna",
+   "shabd": "oxygen ke bina",
+   "raasta": "",
+   "badlaav": "",
+   "dekhna": "PGAL par label 'oxidation'; uske paas O₂ ki jagah khaali aur O₂ ka nishaan kata; khaali jagah chamke"
+  },
+  {
+   "n": 5,
+   "kaam": [
+    "jawab",
+    "kyun"
+   ],
+   "shape": "kaaran-nateeja",
+   "duniya": "Molecule paas se",
+   "cheezein": [
+    "PGAL",
+    "Hydrogen atom"
+   ],
+   "kriya": "aana-jaana",
+   "shabd": "hydrogen hat jaaye",
+   "raasta": "PGAL → bahar",
+   "badlaav": "",
+   "dekhna": "PGAL se hydrogen hat-te hi teer bane, aur label 'oxidation' PGAL par pakka ho jaaye"
+  },
+  {
+   "n": 6,
+   "kaam": [
+    "yaad"
+   ],
+   "shape": "ek baat",
+   "duniya": "Class 10 ki kitaab",
+   "cheezein": [
+    "Class 10 ki kitaab"
+   ],
+   "kriya": "dikhna",
+   "shabd": "Class 10",
+   "raasta": "",
+   "badlaav": "",
+   "dekhna": "Class 10 ki science kitaab ka panna khule; rekha 'hydrogen hatna = oxidation' chamke"
+  },
+  {
+   "n": 7,
+   "kaam": [
+    "yaad"
+   ],
+   "shape": "banawat",
+   "duniya": "Hydrogen atom paas se",
+   "cheezein": [
+    "Hydrogen atom",
+    "H⁺",
+    "Electron"
+   ],
+   "kriya": "dikhna",
+   "shabd": "ek proton aur ek electron",
+   "raasta": "",
+   "badlaav": "",
+   "dekhna": "hydrogen atom bada: beech mein laal proton, saath neela electron; dono par label apne shabd par"
+  },
+  {
+   "n": 8,
+   "kaam": [
+    "kyun",
+    "matlab"
+   ],
+   "shape": "kaaran-nateeja",
+   "duniya": "Hydrogen atom paas se",
+   "cheezein": [
+    "Hydrogen atom",
+    "Electron",
+    "PGAL"
+   ],
+   "kriya": "aana-jaana",
+   "shabd": "electron ka bhi hatna",
+   "raasta": "PGAL → bahar (hydrogen ke saath electron)",
+   "badlaav": "",
+   "dekhna": "PGAL se hydrogen hate to uske saath neela electron bhi jaaye; electron chamke"
+  },
+  {
+   "n": 9,
+   "kaam": [
+    "matlab"
+   ],
+   "shape": "tulna",
+   "duniya": "Molecule paas se",
+   "cheezein": [
+    "Electron",
+    "PGAL",
+    "NAD⁺"
+   ],
+   "kriya": "aana-jaana",
+   "shabd": "electron dena",
+   "raasta": "PGAL → lene wala molecule",
+   "badlaav": "",
+   "dekhna": "electron PGAL se lene wale molecule tak jaaye; 'OXIDATION = electron dena' PGAL par, 'REDUCTION = electron lena' lene wale par"
+  },
+  {
+   "n": 10,
+   "kaam": [
+    "kyun"
+   ],
+   "shape": "kaaran-nateeja",
+   "duniya": "Molecule paas se",
+   "cheezein": [
+    "PGAL",
+    "Hydrogen atom",
+    "NAD⁺"
+   ],
+   "kriya": "aana-jaana",
+   "shabd": "hydrogen diye",
+   "raasta": "PGAL → lene wala molecule",
+   "badlaav": "",
+   "dekhna": "do hydrogen PGAL se lene wale molecule tak jaayein; PGAL par 'oxidation', lene wale par 'reduction' label"
+  },
+  {
+   "n": 11,
+   "kaam": [
+    "naya shabd"
+   ],
+   "shape": "ginti",
+   "duniya": "Molecule paas se",
+   "cheezein": [
+    "Hydrogen atom"
+   ],
+   "kriya": "ginna",
+   "shabd": "do redox-equivalents",
+   "raasta": "",
+   "badlaav": "ginti: 2 hydrogen atom = 2 redox-equivalents",
+   "dekhna": "jaate hue do hydrogen atom par 1, 2 gine jaayein; bade shabd 'REDOX-EQUIVALENTS'"
+  },
+  {
+   "n": 12,
+   "kaam": [
+    "matlab"
+   ],
+   "shape": "ek baat",
+   "duniya": "Molecule paas se",
+   "cheezein": [
+    "Hydrogen atom",
+    "PGAL",
+    "NAD⁺"
+   ],
+   "kriya": "dikhna",
+   "shabd": "Redox",
+   "raasta": "",
+   "badlaav": "",
+   "dekhna": "'RED' ude lene wale molecule par aur 'OX' PGAL par, ek saath; har hydrogen atom par '1 equivalent'"
+  },
+  {
+   "n": 13,
+   "kaam": [
+    "naya shabd"
+   ],
+   "shape": "ek baat",
+   "duniya": "Molecule paas se",
+   "cheezein": [
+    "NAD⁺"
+   ],
+   "kriya": "dikhna",
+   "shabd": "NAD⁺",
+   "raasta": "",
+   "badlaav": "",
+   "dekhna": "lene wale molecule ki dhundh hate; uska naam 'NAD⁺' saamne aaye"
+  },
+  {
+   "n": 14,
+   "kaam": [
+    "naya shabd",
+    "matlab"
+   ],
+   "shape": "banawat",
+   "duniya": "Molecule paas se",
+   "cheezein": [
+    "NAD⁺"
+   ],
+   "kriya": "chamakna",
+   "shabd": "khaali roop",
+   "raasta": "",
+   "badlaav": "",
+   "dekhna": "NAD⁺ ke hisse apne naam par: nicotinamide sira, adenine sira, do nucleotide; nicotinamide sira khaali jagah ke saath chamke ('khaali roop')"
+  },
+  {
+   "n": 15,
+   "kaam": [
+    "yaad"
+   ],
+   "shape": "tulna",
+   "duniya": "Molecule paas se",
+   "cheezein": [
+    "NADP⁺",
+    "NAD⁺"
+   ],
+   "kriya": "chamakna",
+   "shabd": "ek phosphate kam",
+   "raasta": "",
+   "badlaav": "",
+   "dekhna": "baayein NADP⁺, daayein NAD⁺; NADP⁺ ka ek zyada narangi phosphate chamke, NAD⁺ mein wahi jagah khaali"
+  },
+  {
+   "n": 16,
+   "kaam": [
+    "samjhaana"
+   ],
+   "shape": "ginti",
+   "duniya": "Hydrogen atom paas se",
+   "cheezein": [
+    "Hydrogen atom",
+    "Electron",
+    "H⁺"
+   ],
+   "kriya": "ginna",
+   "shabd": "do electron aur do proton",
+   "raasta": "",
+   "badlaav": "ginti: 2 hydrogen = 2 electron + 2 proton",
+   "dekhna": "do hydrogen atom khul kar do neele electron aur do laal proton dikhayein; counter 2 + 2"
+  },
+  {
+   "n": 17,
+   "kaam": [
+    "samjhaana"
+   ],
+   "shape": "badlaav",
+   "duniya": "Molecule paas se",
+   "cheezein": [
+    "NAD⁺",
+    "Electron",
+    "H⁺",
+    "NADH"
+   ],
+   "kriya": "judna",
+   "shabd": "NADH ban jaata",
+   "raasta": "",
+   "badlaav": "NAD⁺ ab NADH",
+   "hisaab": {
+    "pehle": {
+     "NAD⁺": 1,
+     "Electron": 2,
+     "H⁺": 1
+    },
+    "baad": {
+     "NADH": 1
+    }
+   },
+   "dekhna": "NAD⁺ ke nicotinamide sire par do electron aur ek proton judein; rang halke se gehra magenta ho kar NADH"
+  },
+  {
+   "n": 18,
+   "kaam": [
+    "kyun",
+    "naya shabd"
+   ],
+   "shape": "ek baat",
+   "duniya": "Molecule paas se",
+   "cheezein": [
+    "H⁺",
+    "NADH"
+   ],
+   "kriya": "aana-jaana",
+   "shabd": "chhoot jaata",
+   "raasta": "PGAL ke paas → cytoplasm",
+   "badlaav": "",
+   "dekhna": "bacha laal H⁺ cytoplasm mein tair jaaye; NADH ke saath likha aaye 'NADH + H⁺'"
+  },
+  {
+   "n": 19,
+   "kaam": [
+    "misaal"
+   ],
+   "shape": "ek baat",
+   "duniya": "Kaarkhaana",
+   "cheezein": [
+    "Khaali trolley",
+    "Bhari trolley",
+    "Electron",
+    "Mazdoor"
+   ],
+   "kriya": "bharna-khaali",
+   "shabd": "bhari trolley",
+   "raasta": "",
+   "badlaav": "khaali trolley (NAD⁺) ab bhari trolley (NADH)",
+   "dekhna": "mazdoor 6 khaali trolley 'NAD⁺' mein chamakte electron bhare; bhari trolley par 'NADH'; electron energy se chamakein"
+  },
+  {
+   "n": 20,
+   "kaam": [
+    "samjhaana"
+   ],
+   "shape": "kram",
+   "duniya": "Molecule paas se",
+   "cheezein": [
+    "Pᵢ",
+    "PGAL",
+    "BPGA"
+   ],
+   "kriya": "judna",
+   "shabd": "PGAL par judta",
+   "raasta": "cytoplasm ka dravya → PGAL ka carbon 1",
+   "badlaav": "PGAL par doosra phosphate juda",
+   "hisaab": {
+    "pehle": {
+     "PGAL": 1,
+     "Pᵢ": 1
+    },
+    "baad": {
+     "BPGA": 1
+    }
+   },
+   "dekhna": "cytoplasm se ek akela narangi phosphate tairta aaye aur PGAL ke pehle carbon par jude"
+  },
+  {
+   "n": 21,
+   "kaam": [
+    "naya shabd"
+   ],
+   "shape": "ek baat",
+   "duniya": "Molecule paas se",
+   "cheezein": [
+    "Pᵢ"
+   ],
+   "kriya": "dikhna",
+   "shabd": "inorganic phosphate",
+   "raasta": "",
+   "badlaav": "",
+   "dekhna": "tairta akela phosphate, kisi se juda nahi; uspar 'inorganic phosphate', phir simat kar 'Pᵢ'"
+  },
+  {
+   "n": 22,
+   "kaam": [
+    "samjhaana"
+   ],
+   "shape": "badlaav",
+   "duniya": "Molecule paas se",
+   "cheezein": [
+    "PGAL",
+    "Pᵢ",
+    "NAD⁺",
+    "BPGA"
+   ],
+   "kriya": "judna",
+   "shabd": "Pᵢ judta",
+   "raasta": "",
+   "badlaav": "PGAL ab BPGA (do phosphate); NAD⁺ ab NADH + H⁺",
+   "hisaab": {
+    "pehle": {
+     "PGAL": 1,
+     "Pᵢ": 1,
+     "NAD⁺": 1
+    },
+    "baad": {
+     "BPGA": 1,
+     "NADH": 1,
+     "H⁺": 1
+    }
+   },
+   "dekhna": "teen kaam apne-apne shabd par: PGAL ke do H NAD⁺ tak ('oxidation'), Pᵢ jude ('judta'), aur do phosphate wala BPGA bane ('BPGA')"
+  },
+  {
+   "n": 23,
+   "kaam": [
+    "matlab"
+   ],
+   "shape": "banawat",
+   "duniya": "Molecule paas se",
+   "cheezein": [
+    "BPGA",
+    "Carbon"
+   ],
+   "kriya": "chamakna",
+   "shabd": "carbon 1 aur carbon 3",
+   "raasta": "",
+   "badlaav": "",
+   "dekhna": "naam ka '1' ude carbon 1 ke phosphate par, '3' carbon 3 ke phosphate par; 'BIS' dono par"
+  },
+  {
+   "n": 24,
+   "kaam": [
+    "daava"
+   ],
+   "shape": "ek baat",
+   "duniya": "Molecule paas se",
+   "cheezein": [
+    "Pᵢ",
+    "ATP",
+    "BPGA",
+    "Hisaab-patti"
+   ],
+   "kriya": "dikhna",
+   "shabd": "ATP se nahi aaya",
+   "raasta": "",
+   "badlaav": "",
+   "dekhna": "is mod par ATP ka teer khaali, laal ✕; naya phosphate cytoplasm se aata dikhe; kone mein 'laga: 2' hi rahe"
+  },
+  {
+   "n": 25,
+   "kaam": [
+    "kyun"
+   ],
+   "shape": "kaaran-nateeja",
+   "duniya": "Molecule paas se",
+   "cheezein": [
+    "PGAL",
+    "Energy ki chingari",
+    "BPGA",
+    "ADP"
+   ],
+   "kriya": "aana-jaana",
+   "shabd": "energy nikli",
+   "raasta": "PGAL ka oxidation → carbon 1 ke phosphate ka jod",
+   "badlaav": "",
+   "dekhna": "oxidation se chingari nikle aur carbon 1 ke naye phosphate ke jod mein bhare; jod chamke aur ADP ki or halka teer"
+  },
+  {
+   "n": 26,
+   "kaam": [
+    "samjhaana"
+   ],
+   "shape": "banawat",
+   "duniya": "Glycolysis figure",
+   "cheezein": [
+    "Glycolysis figure",
+    "NAD⁺",
+    "NADH",
+    "Pᵢ"
+   ],
+   "kriya": "aana-jaana",
+   "shabd": "NAD⁺ andar jaata",
+   "raasta": "bagal ke teer: NAD⁺ → PGAL ka mod → NADH + H⁺ bahar",
+   "badlaav": "",
+   "dekhna": "figure ka bagal ka narangi teer chamke: NAD⁺ andar, NADH + H⁺ bahar; BIE ke figure mein yahin Pᵢ bhi andar aata dikhe"
+  },
+  {
+   "n": 27,
+   "kaam": [
+    "samjhaana"
+   ],
+   "shape": "ginti",
+   "duniya": "Glycolysis figure",
+   "cheezein": [
+    "Glycolysis figure",
+    "PGAL",
+    "BPGA"
+   ],
+   "kriya": "ginna",
+   "shabd": "do BPGA",
+   "raasta": "",
+   "badlaav": "ginti: 2 PGAL → 2 BPGA",
+   "dekhna": "figure par '2 × Triose bisphosphate (1,3 bisphosphoglyceric acid) (3C)' jude; do PGAL se do BPGA gine jaayein"
+  },
+  {
+   "n": 28,
+   "kaam": [
+    "matlab"
+   ],
+   "shape": "banawat",
+   "duniya": "Molecule paas se",
+   "cheezein": [
+    "BPGA",
+    "Carbon"
+   ],
+   "kriya": "chamakna",
+   "shabd": "acid hai",
+   "raasta": "",
+   "badlaav": "",
+   "dekhna": "'TRIOSE' teen carbon par; carbon 1 ka aldehyde sira ab acid wala sira ban kar chamke; 'sugar' label par ✕, label '1,3 bisphosphoglyceric acid'"
+  },
+  {
+   "n": 29,
+   "kaam": [
+    "naya shabd",
+    "matlab"
+   ],
+   "shape": "ek baat",
+   "duniya": "Molecule paas se",
+   "cheezein": [
+    "Glyceraldehyde-3-phosphate dehydrogenase",
+    "PGAL",
+    "Hydrogen atom"
+   ],
+   "kriya": "dikhna",
+   "shabd": "dehydrogenase",
+   "raasta": "",
+   "badlaav": "",
+   "dekhna": "enzyme PGAL ko pakde, uspar naam; 'DE-HYDROGEN-ASE' ke tukde: 'DE' (hataana) aur 'HYDROGEN' ude PGAL se jaate hydrogen par; kaarkhaane ka mazdoor 6"
+  },
+  {
+   "n": 30,
+   "kaam": [
+    "samjhaana"
+   ],
+   "shape": "ginti",
+   "duniya": "Kaarkhaana",
+   "cheezein": [
+    "Bhari trolley",
+    "Hisaab-patti",
+    "Mazdoor"
+   ],
+   "kriya": "ginna",
+   "shabd": "do NADH + H⁺",
+   "raasta": "",
+   "badlaav": "hisaab: NADH + H⁺ bana 2",
+   "dekhna": "dono patti par mazdoor 6 ek-ek trolley bhare; hisaab-patti par 'NADH + H⁺: 2'"
+  }
+ ]
+}

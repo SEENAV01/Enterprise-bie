@@ -1,0 +1,72 @@
+{
+ "gaps": [
+  "line 6: screen words 'hydrogen hatna = oxidation': no table says how to show them",
+  "line 11: ginna, but no counter in the badlaav or no place to count at",
+  "line 12: screen words 'OX': no table says how to show them",
+  "line 16: ginna, but no counter in the badlaav or no place to count at",
+  "line 23: screen words '3': no table says how to show them",
+  "line 23: screen words 'BIS': no table says how to show them",
+  "line 24: screen words 'laga: 2': no table says how to show them",
+  "line 29: screen words 'DE': no table says how to show them",
+  "line 30: ginna, but no counter in the badlaav or no place to count at"
+ ],
+ "shots": 12,
+ "lines": 30,
+ "jagah": [
+  "L9: the name 'REDUCTION = electron lena' points inside reduction",
+  "L9: the name 'REDUCTION = electron lena' keeps off the picture's parts ([68.8, 42.5] -> [62.8, 46.5])",
+  "L10: the name 'reduction' keeps off the picture's parts ([77.0, 42.0] -> [70.8, 52.5])",
+  "L19: e- ends apart ([52.5, 76.5] -> [55.9, 76.5])",
+  "L28: the name '1,3 bisphosphoglyceric acid' keeps off the picture's parts ([55.0, 48.0] -> [66.9, 50.8])"
+ ],
+ "missing_voices": 0,
+ "checks": {
+  "problems": [
+   "S10: its lines talk about molecule but its picture is a whole-structure view (\"16:9 clean flat scientific flow diagram in the style of a modern biolo ...\"); a picture shows what its lines talk about: draw that part close up here, or say these lines on the shot that shows it",
+   "big words are on 12 of 30 lines; keep them for new terms and key ideas (a third at most)",
+   "S8 sentence 1: e- goes to 'Khaali trolley' but its path ends at 48, 78, 14% from the 'khaali trolley = NAD⁺' pin at 50, 64; end the path on that pin (rule E1)",
+   "S8 sentence 1: e- goes to 'Khaali trolley' but its path ends at 52, 80, 16% from the 'khaali trolley = NAD⁺' pin at 50, 64; end the path on that pin (rule E1)",
+   "S8 sentence 1: e- goes to 'Khaali trolley' but its path ends at 44, 80, 17% from the 'khaali trolley = NAD⁺' pin at 50, 64; end the path on that pin (rule E1)",
+   "S8 sentence 1: e- goes to 'Khaali trolley' but its path ends at 45, 75, 12% from the 'khaali trolley = NAD⁺' pin at 50, 64; end the path on that pin (rule E1)",
+   "S8 sentence 1: e- goes to 'Khaali trolley' but its path ends at 56, 76, 14% from the 'khaali trolley = NAD⁺' pin at 50, 64; end the path on that pin (rule E1)",
+   "S9 sentence 3: G3P joins here but the film never shows where it came from; give that input came (a few words) or road (rule E4)",
+   "S9 sentence 3: Pi joins here but the film never shows where it came from; give that input came (a few words) or road (rule E4)",
+   "S9 sentence 3: NAD⁺ joins here but the film never shows where it came from; give that input came (a few words) or road (rule E4)",
+   "S2 sentence 3: G3P moves but the line neither names it nor speaks of moving (rule E8); remove the move: the light, labels and camera keep the picture alive",
+   "S5 sentence 1: H2O moves but the line neither names it nor speaks of moving (rule E8); remove the move: the light, labels and camera keep the picture alive",
+   "S11 sentence 1: H2O moves but the line neither names it nor speaks of moving (rule E8); remove the move: the light, labels and camera keep the picture alive",
+   "S9 sentence 3: 7 different molecules on screen at once (BPGA, G3P, H+, H2O, NADH, NAD⁺, Pi); at most 5: split the step over sentences or shots",
+   "S9 sentence 1: a meeting and 2 other flows in one sentence; besides the meeting, at most one flow moves",
+   "S9 sentence 1: G3P takes part in the meeting but the line does not name it; name every molecule as it meets",
+   "S9 sentence 1: BPGA takes part in the meeting but the line does not name it; name every molecule as it meets",
+   "S9 sentence 3: G3P takes part in the meeting but the line does not name it; name every molecule as it meets",
+   "S9 sentence 3: NAD⁺ takes part in the meeting but the line does not name it; name every molecule as it meets",
+   "S9 sentence 3: NADH takes part in the meeting but the line does not name it; name every molecule as it meets",
+   "S9 sentence 3: H+ takes part in the meeting but the line does not name it; name every molecule as it meets"
+  ],
+  "dream_problems": [
+   "big words are on 12 of 30 lines; keep them for new terms and key ideas (a third at most)"
+  ],
+  "science": [
+   "S2 sentence 1: a moving thing says 'H': H⁺ without its charge",
+   "S2 sentence 4: a moving thing says 'H': H⁺ without its charge",
+   "S5 sentence 2: a moving thing says 'H': H⁺ without its charge"
+  ]
+ },
+ "fixes": [
+  "line 3 dekhna: \"soch ke halke badal mein O₂ kisi molecule se jud raha, label 'oxidation'; 'aisa nahi' par laal ✕ se soch toote\" -> \"soch ke halke badal mein O₂ kisi molecule se jud raha, label 'oxidation sirf O₂ se'; 'aisa nahi' par laal ✕ se soch toote\""
+ ],
+ "sawaal": {
+  "asked": 36,
+  "passed": 30,
+  "failed": [
+   "L6: 'hydrogen hatna = oxidation' is on the screen — 'hydrogen hatna = oxidation' not shown",
+   "L12: 'OX' is on the screen — 'OX' not shown",
+   "L15: zyada lights as a whole — zyada not lit",
+   "L23: 'ude carbon 1 ke phosphate par,' is on the screen — 'ude carbon 1 ke phosphate par,' not shown",
+   "L23: 'carbon 3 ke phosphate par;' is on the screen — 'carbon 3 ke phosphate par;' not shown",
+   "L24: 'laga: 2' is on the screen — 'laga: 2' not shown"
+  ],
+  "unchecked": 36
+ }
+}

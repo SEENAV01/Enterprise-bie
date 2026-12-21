@@ -1,0 +1,710 @@
+{
+ "schema": "bie.world-map/1",
+ "worlds": {
+  "Glycolysis figure": {
+   "picture": "glycolysis-figure-b",
+   "type": "cutaway",
+   "at": {
+    "Glycolysis figure": [
+     50.0,
+     26.5
+    ],
+    "PGAL": [
+     50.0,
+     46.5
+    ],
+    "PGAL ka mod": [
+     50.0,
+     53.0
+    ],
+    "BPGA": [
+     50.0,
+     59.0
+    ],
+    "2 × Triose bisphosphate (1,3 bisphosphoglyceric acid) (3C)": [
+     24.0,
+     59.0
+    ],
+    "NAD⁺": [
+     61.5,
+     50.5
+    ],
+    "NADH": [
+     66.0,
+     56.5
+    ],
+    "NADH + H⁺ bahar": [
+     73.5,
+     57.0
+    ],
+    "Pᵢ": [
+     36.0,
+     52.0
+    ]
+   },
+   "people": [],
+   "painted": [],
+   "clear": [
+    [
+     22,
+     22
+    ],
+    [
+     82,
+     15
+    ],
+    [
+     22,
+     72
+    ]
+   ]
+  },
+  "Molecule paas se": {
+   "picture": "molecule-paas",
+   "type": "cutaway",
+   "at": {
+    "PGAL": [
+     53.0,
+     47.0
+    ],
+    "G3P": [
+     53.0,
+     47.0
+    ],
+    "Carbon": [
+     50.0,
+     48.0
+    ],
+    "BPGA": [
+     55.0,
+     48.0
+    ],
+    "1,3 bisphosphoglyceric acid": [
+     55.0,
+     48.0
+    ],
+    "PGAL ka carbon 1": [
+     57.0,
+     45.0
+    ],
+    "carbon 1 ke phosphate ka jod": [
+     59.0,
+     49.0
+    ],
+    "carbon 1 ka phosphate": [
+     62.0,
+     52.0
+    ],
+    "judta": [
+     56.0,
+     54.0
+    ],
+    "PGAL ke paas": [
+     48.0,
+     54.0
+    ],
+    "sugar": [
+     45.0,
+     49.0
+    ],
+    "Energy ki chingari": [
+     49.0,
+     40.0
+    ],
+    "PGAL ka oxidation": [
+     55.0,
+     41.0
+    ],
+    "Hydrogen atom": [
+     59.0,
+     39.0
+    ],
+    "PGAL se jaate hydrogen": [
+     64.0,
+     36.0
+    ],
+    "1 equivalent": [
+     62.0,
+     31.0
+    ],
+    "oxidation": [
+     47.0,
+     35.0
+    ],
+    "OXIDATION = electron dena": [
+     40.0,
+     29.0
+    ],
+    "O₂ ka nishaan": [
+     42.0,
+     43.0
+    ],
+    "neeche: bana molecule": [
+     52.0,
+     66.0
+    ],
+    "NAD⁺": [
+     76.0,
+     52.0
+    ],
+    "khaas molecule (NAD⁺)": [
+     76.0,
+     52.0
+    ],
+    "lene wala molecule": [
+     76.0,
+     52.0
+    ],
+    "lene wale molecule": [
+     76.0,
+     52.0
+    ],
+    "NADH": [
+     76.0,
+     52.0
+    ],
+    "khaali roop": [
+     70.0,
+     55.0
+    ],
+    "e-": [
+     67.0,
+     43.0
+    ],
+    "Electron": [
+     67.0,
+     43.0
+    ],
+    "reduction": [
+     77.0,
+     42.0
+    ],
+    "REDUCTION = electron lena": [
+     80.0,
+     34.0
+    ],
+    "kam": [
+     83.0,
+     58.0
+    ],
+    "kam wali taraf": [
+     87.0,
+     45.0
+    ],
+    "ATP": [
+     14.0,
+     34.0
+    ],
+    "NADP⁺": [
+     20.0,
+     50.0
+    ],
+    "zyada wali taraf": [
+     11.0,
+     46.0
+    ],
+    "zyada": [
+     26.0,
+     57.0
+    ],
+    "ADP": [
+     14.0,
+     68.0
+    ],
+    "Galat soch": [
+     24.0,
+     14.0
+    ],
+    "O₂": [
+     16.0,
+     18.0
+    ],
+    "Pᵢ": [
+     33.0,
+     21.0
+    ],
+    "inorganic phosphate": [
+     33.0,
+     21.0
+    ],
+    "cytoplasm ka dravya": [
+     42.0,
+     13.0
+    ],
+    "cytoplasm": [
+     52.0,
+     18.0
+    ],
+    "upar: cytoplasm ka dravya (Pᵢ, paani)": [
+     62.0,
+     12.0
+    ],
+    "H⁺": [
+     70.0,
+     22.0
+    ],
+    "Hisaab-patti": [
+     87.0,
+     11.0
+    ],
+    "Glyceraldehyde-3-phosphate dehydrogenase": [
+     36.0,
+     66.0
+    ]
+   },
+   "people": [],
+   "painted": [],
+   "clear": [
+    [
+     18,
+     26
+    ],
+    [
+     84,
+     24
+    ],
+    [
+     12,
+     78
+    ]
+   ],
+   "flow": {
+    "what": "H2O",
+    "points": [
+     [
+      10,
+      12
+     ],
+     [
+      30,
+      16
+     ],
+     [
+      52,
+      10
+     ],
+     [
+      74,
+      16
+     ],
+     [
+      90,
+      12
+     ]
+    ]
+   }
+  },
+  "Class 10 ki kitaab": {
+   "picture": "class10-kitaab",
+   "type": "photo",
+   "at": {
+    "Class 10 ki kitaab": [
+     50.0,
+     48.0
+    ]
+   },
+   "painted": [],
+   "clear": [
+    [
+     64,
+     50
+    ],
+    [
+     8,
+     58
+    ]
+   ],
+   "parts": [
+    {
+     "id": "kitaab",
+     "name": "Class 10 ki kitaab",
+     "seen": "front",
+     "looks": "an open school science book lying flat on a wooden table, its pages softly out of focus",
+     "box": [
+      12,
+      19,
+      89,
+      82
+     ],
+     "inside": [
+      [
+       30,
+       45
+      ],
+      [
+       68,
+       38
+      ],
+      [
+       50,
+       72
+      ],
+      [
+       35,
+       28
+      ],
+      [
+       70,
+       65
+      ]
+     ],
+     "outside": [
+      [
+       5,
+       40
+      ],
+      [
+       50,
+       10
+      ],
+      [
+       50,
+       90
+      ],
+      [
+       88,
+       55
+      ],
+      [
+       95,
+       30
+      ]
+     ]
+    }
+   ]
+  },
+  "Hydrogen atom paas se": {
+   "picture": "hydrogen-atom",
+   "type": "cutaway",
+   "at": {
+    "PGAL": [
+     18.0,
+     48.0
+    ],
+    "Molecule": [
+     7.0,
+     57.0
+    ],
+    "Hydrogen atom": [
+     34.0,
+     46.0
+    ],
+    "H⁺": [
+     34.0,
+     50.0
+    ],
+    "Electron": [
+     39.0,
+     41.0
+    ],
+    "bahar (hydrogen ke saath electron)": [
+     60.0,
+     42.0
+    ]
+   },
+   "painted": [],
+   "clear": [
+    [
+     58,
+     20
+    ],
+    [
+     58,
+     70
+    ]
+   ],
+   "from": {
+    "world": "Molecule paas se",
+    "at": [
+     59.0,
+     39.0
+    ]
+   }
+  },
+  "Kaarkhaana": {
+   "picture": "kaarkhaana",
+   "type": "cutaway",
+   "at": {
+    "do darwaze": [
+     8.0,
+     49.0
+    ],
+    "maal": [
+     33.0,
+     51.0
+    ],
+    "chalti patti": [
+     25.0,
+     54.0
+    ],
+    "das mazdoor": [
+     28.6,
+     46.0
+    ],
+    "do patti": [
+     50.0,
+     52.0
+    ],
+    "Mazdoor": [
+     57.4,
+     50.5
+    ],
+    "Electron": [
+     58.0,
+     54.8
+    ],
+    "Khaali trolley": [
+     50.5,
+     75.0
+    ],
+    "Bhari trolley": [
+     65.8,
+     76.5
+    ],
+    "trolley ka maal": [
+     65.0,
+     70.5
+    ],
+    "kunda": [
+     19.5,
+     71.5
+    ],
+    "ATP ka sikka": [
+     34.5,
+     73.5
+    ],
+    "Hisaab-patti": [
+     82.8,
+     72.0
+    ],
+    "aage teen raaste": [
+     90.0,
+     50.0
+    ]
+   },
+   "people": [
+    {
+     "face": [
+      57.5,
+      48.7
+     ],
+     "mouth": [
+      57.5,
+      50.0
+     ],
+     "voice": "man"
+    },
+    {
+     "face": [
+      58.0,
+      35.4
+     ],
+     "mouth": [
+      58.0,
+      36.7
+     ],
+     "voice": "woman"
+    },
+    {
+     "face": [
+      16.4,
+      41.7
+     ],
+     "mouth": [
+      16.4,
+      43.0
+     ],
+     "voice": "woman"
+    },
+    {
+     "face": [
+      22.5,
+      41.2
+     ],
+     "mouth": [
+      22.5,
+      42.5
+     ],
+     "voice": "man"
+    },
+    {
+     "face": [
+      28.6,
+      41.2
+     ],
+     "mouth": [
+      28.6,
+      42.5
+     ],
+     "voice": "man"
+    },
+    {
+     "face": [
+      34.7,
+      41.8
+     ],
+     "mouth": [
+      34.7,
+      43.1
+     ],
+     "voice": "woman"
+    },
+    {
+     "face": [
+      40.5,
+      41.2
+     ],
+     "mouth": [
+      40.5,
+      42.5
+     ],
+     "voice": "man"
+    },
+    {
+     "face": [
+      63.9,
+      35.2
+     ],
+     "mouth": [
+      63.9,
+      36.5
+     ],
+     "voice": "man"
+    },
+    {
+     "face": [
+      69.7,
+      35.7
+     ],
+     "mouth": [
+      69.7,
+      37.0
+     ],
+     "voice": "woman"
+    },
+    {
+     "face": [
+      75.3,
+      35.2
+     ],
+     "mouth": [
+      75.3,
+      36.5
+     ],
+     "voice": "man"
+    },
+    {
+     "face": [
+      80.9,
+      35.7
+     ],
+     "mouth": [
+      80.9,
+      37.0
+     ],
+     "voice": "woman"
+    },
+    {
+     "face": [
+      63.9,
+      49.4
+     ],
+     "mouth": [
+      63.9,
+      50.7
+     ],
+     "voice": "woman"
+    },
+    {
+     "face": [
+      70.3,
+      48.9
+     ],
+     "mouth": [
+      70.3,
+      50.2
+     ],
+     "voice": "man"
+    },
+    {
+     "face": [
+      76.4,
+      49.4
+     ],
+     "mouth": [
+      76.4,
+      50.7
+     ],
+     "voice": "woman"
+    },
+    {
+     "face": [
+      82.3,
+      48.9
+     ],
+     "mouth": [
+      82.3,
+      50.2
+     ],
+     "voice": "man"
+    }
+   ],
+   "painted": [],
+   "clear": [
+    [
+     14,
+     30
+    ],
+    [
+     60,
+     27
+    ],
+    [
+     47,
+     64
+    ]
+   ],
+   "flow": {
+    "what": "dot",
+    "points": [
+     [
+      11,
+      51.5
+     ],
+     [
+      20,
+      51
+     ],
+     [
+      33,
+      51
+     ],
+     [
+      42,
+      51
+     ],
+     [
+      48,
+      52
+     ],
+     [
+      53,
+      57
+     ],
+     [
+      62,
+      57
+     ],
+     [
+      72,
+      57
+     ],
+     [
+      86,
+      57
+     ]
+    ]
+   }
+  }
+ }
+}

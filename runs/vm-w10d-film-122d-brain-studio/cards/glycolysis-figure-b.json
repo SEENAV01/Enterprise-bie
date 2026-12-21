@@ -1,0 +1,226 @@
+{
+ "schema": "bie.picture-card/1",
+ "id": "21fe5d4b22fe4feee5b717b0f84f56e1e87670fd",
+ "picture": "glycolysis-figure-b",
+ "world": "Glycolysis figure",
+ "size": [
+  1672,
+  941
+ ],
+ "prompt": "16:9 clean flat scientific flow diagram in the style of a modern biology textbook figure: crisp vector shapes with very soft shading, on a plain white background, everything sharp. The whole figure stands in the middle with white room all around it: nothing above y 8 and nothing below y 78 (the bottom 20 % of the picture is plain white), nothing left of x 14 and nothing right of x 86. One vertical chain of stations joined by short thick blue downward arrows runs down the centre (station centres at x 48). Each station is a small, low rounded white tile with a thin blue-grey border (about 9 % of the picture wide and 4.5 % high) holding a tiny bead model: dark grey beads for carbons, joined in a row or a ring, and orange beads for phosphate groups. An orange bead is NEVER part of the ring or the row: it always hangs just below its grey bead on a short stick, so the grey beads can be counted on their own. Stations from the top: station 1 at y 11, a ring of six grey beads; station 2 at y 17, the same six-bead ring with one orange bead hanging below one bead; station 3 at y 23, a ring of five grey beads with one orange bead hanging below; station 4 at y 29, the five-bead ring with two orange beads hanging below, one at each side. The chain then splits: station 5 at x 48 y 36, a straight row of exactly three grey beads with one orange bead hanging below the right-hand bead; and on the right at x 74 y 33 a second tile of the same kind (a row of three grey beads, one orange bead hanging below the left-hand bead), joined to station 5 by a pair of thin blue arrows pointing opposite ways. Below station 5 a longer blue arrow (from y 39 to y 45); then every station is drawn as a PAIR of two identical tiles side by side, close together (centres at x 43 and x 53): station 6 at y 48, a row of exactly three grey beads with one orange bead hanging below the left bead AND one below the right bead (three grey beads, two orange beads); station 7 at y 55, three grey beads with one orange bead below the right bead; station 8 at y 61, three grey beads with one orange bead below the middle bead; station 9 at y 67, three grey beads, the middle one with an orange bead below it, and a short double line between the left and the middle bead; station 10 at y 73, three grey beads and no orange bead. Small orange curved side arrows sit just right of the blue arrows at the turns from station 1 to 2, 3 to 4, 6 to 7, 8 to 9 and 9 to 10, each with its tail coming in from the right and its head going back out to the right. At the turn from station 5 to station 6 there are two larger orange arrows: on the right, one curved arrow whose tail starts in open white space at x 64 y 40, well below and apart from the right-hand tile at x 74 y 33, touches the blue arrow at x 50 y 42, and whose head goes back out to the right, ending at x 64 y 46; and on the left, one small straight orange arrow from x 32 y 42 to the blue arrow at x 46 y 42. Nothing else is drawn. The space left of the stations (x 14 to 36) is plain white; the top-right corner (x 74 to 92, y 6 to 24) is a plain empty white area. Where each named place sits (the film writes every name later; draw no text): \"Glycolysis figure\": the upper chain at x 48 y 23; \"PGAL\": station 5 at x 48 y 36; \"PGAL ka mod\": the blue arrow from station 5 to station 6 at x 48 y 42; \"BPGA\": the pair of station 6 at x 48 y 48; \"2 × Triose bisphosphate (1,3 bisphosphoglyceric acid) (3C)\": the white space left of station 6 at x 24 y 49; \"NAD⁺\": the tail of the right orange arrow at x 64 y 40; \"NADH\": its head at x 64 y 46; \"NADH + H⁺ bahar\": just beyond that head at x 72 y 48; \"Pᵢ\": the tail of the left orange arrow at x 32 y 42. No text, no letters, no numbers, no labels, no symbols, no logos anywhere.",
+ "naksha": {
+  "people": [],
+  "clear": {
+   "big": [
+    {
+     "at": [
+      79.7,
+      75.0
+     ],
+     "box": [
+      62.5,
+      69.4,
+      96.9,
+      80.6
+     ],
+     "busy": -0.0
+    },
+    {
+     "at": [
+      76.6,
+      13.9
+     ],
+     "box": [
+      59.4,
+      8.3,
+      93.8,
+      19.4
+     ],
+     "busy": -0.0
+    },
+    {
+     "at": [
+      20.3,
+      11.1
+     ],
+     "box": [
+      3.1,
+      5.6,
+      37.5,
+      16.7
+     ],
+     "busy": -0.0
+    },
+    {
+     "at": [
+      76.6,
+      27.8
+     ],
+     "box": [
+      59.4,
+      22.2,
+      93.8,
+      33.3
+     ],
+     "busy": 0.0
+    }
+   ],
+   "label": [
+    {
+     "at": [
+      85.9,
+      73.6
+     ],
+     "box": [
+      78.1,
+      69.4,
+      93.8,
+      77.8
+     ],
+     "busy": -0.0
+    },
+    {
+     "at": [
+      71.9,
+      15.3
+     ],
+     "box": [
+      64.1,
+      11.1,
+      79.7,
+      19.4
+     ],
+     "busy": -0.0
+    },
+    {
+     "at": [
+      10.9,
+      15.3
+     ],
+     "box": [
+      3.1,
+      11.1,
+      18.8,
+      19.4
+     ],
+     "busy": -0.0
+    },
+    {
+     "at": [
+      10.9,
+      31.9
+     ],
+     "box": [
+      3.1,
+      27.8,
+      18.8,
+      36.1
+     ],
+     "busy": -0.0
+    }
+   ],
+   "mark": [
+    {
+     "at": [
+      82.0,
+      73.6
+     ],
+     "box": [
+      78.1,
+      69.4,
+      85.9,
+      77.8
+     ],
+     "busy": -0.0
+    },
+    {
+     "at": [
+      89.8,
+      73.6
+     ],
+     "box": [
+      85.9,
+      69.4,
+      93.8,
+      77.8
+     ],
+     "busy": -0.0
+    },
+    {
+     "at": [
+      72.7,
+      73.6
+     ],
+     "box": [
+      68.8,
+      69.4,
+      76.6,
+      77.8
+     ],
+     "busy": -0.0
+    },
+    {
+     "at": [
+      75.8,
+      15.3
+     ],
+     "box": [
+      71.9,
+      11.1,
+      79.7,
+      19.4
+     ],
+     "busy": -0.0
+    }
+   ]
+  },
+  "at": {
+   "Glycolysis figure": [
+    50.0,
+    26.5
+   ],
+   "PGAL": [
+    50.0,
+    46.5
+   ],
+   "PGAL ka mod": [
+    50.0,
+    53.0
+   ],
+   "BPGA": [
+    50.0,
+    59.0
+   ],
+   "2 × Triose bisphosphate (1,3 bisphosphoglyceric acid) (3C)": [
+    24.0,
+    59.0
+   ],
+   "NAD⁺": [
+    61.5,
+    50.5
+   ],
+   "NADH": [
+    66.0,
+    56.5
+   ],
+   "NADH + H⁺ bahar": [
+    73.5,
+    57.0
+   ],
+   "Pᵢ": [
+    36.0,
+    52.0
+   ]
+  },
+  "type": "cutaway"
+ },
+ "source": {
+  "faces": "aankh",
+  "clear": "aankh",
+  "at": "ai-place",
+  "type": "ai-place"
+ },
+ "used_in": [],
+ "verdicts": [],
+ "file": "pictures/glycolysis-figure-b.jpg"
+}

@@ -1,0 +1,470 @@
+{
+ "schema": "bie.studio-run/1",
+ "section": "studio",
+ "stage": "film",
+ "status": "needs_fix",
+ "maker": "claude (Claude Code on Navin's Claude plan, the bie-scene-planner skill); pictures by Codex image_gen",
+ "brain": "claude",
+ "model": "opus, effort xhigh",
+ "cost": {
+  "total_inr": 0.0
+ },
+ "error": null,
+ "steps": [
+  {
+   "step": "plan",
+   "reply": "Step 1 ho gaya: 5 tasveerein (glycolysis figure, GAPDH enzyme ka molecule close-up, Class 10 kitaab ki photo depth ke saath, hydrogen atom close-up, kaarkhaana model), koi grid nahi; line 3 mein science galti mili, wo `fixes.json` mein theek ki (✕ ab \"sirf O₂ se\" wali soch todta hai, O₂ judne ko oxidation se bahar nahi karta); lines 20/22 par BPGA do baar banne ka khatra review ke liye `plan.md` mein likha hai; `english.json` aur `voices.json` mein saari 30 lines hain.",
+   "turns": 56,
+   "usage": {
+    "input_tokens": 5982465,
+    "output_tokens": 98572
+   },
+   "turn_log": {
+    "calls": 38,
+    "tools": {
+     "Read": 24,
+     "Grep": 20,
+     "Write": 5,
+     "Bash": 4,
+     "Glob": 2
+    },
+    "reads": {
+     "bie/brain/chhaya_film.py": 5,
+     "tools/vm_claude_film.py": 2,
+     ".claude/skills/bie-scene-planner/SKILL.md": 1,
+     "work/chhaya.json": 1,
+     ".claude/skills/bie-scene-planner/references/film-verdicts.md": 1,
+     ".claude/skills/bie-scene-planner/references/golden-prompts.md": 1,
+     ".claude/skills/bie-scene-planner/references/yaadein.md": 1,
+     ".claude/skills/bie-scene-planner/references/tools.md": 1,
+     ".claude/skills/bie-scene-planner/references/kya-try-kiya.md": 1,
+     ".claude/skills/bie-scene-planner/references/golden-kaise-bana.md": 1,
+     ".claude/skills/bie-scene-planner/references/vyakaran.md": 1,
+     ".claude/skills/bie-scene-planner/references/tippani-se-seekh.md": 1,
+     "work/pictures.json": 1,
+     "bie/brain/rang_kunji.py": 1,
+     "bie/brain/studio_film.py": 1,
+     "docs/roadmap/NIYAM.md": 1,
+     "docs/roadmap/STATUS.md": 1,
+     "bie/brain/molecule_real.py": 1,
+     "tools/film_check.py": 1
+    },
+    "writes": {
+     "Write work/plan.md": 1,
+     "Write work/fixes.json": 1,
+     "Write work/pictures.json": 1,
+     "Write work/english.json": 1,
+     "Write work/voices.json": 1
+    },
+    "checks": 0,
+    "searches": {
+     "pictures\\.json|\"states\"|\"depth\"|\"grid\"|needs\\.json|fixes\\.js @ tools/vm_claude_film.py": 1,
+     "12|respiration|NAD|PGAL|BPGA|ATP|trolley @ bie/brain/rang_kunji.py": 1,
+     "\"look\" @ bie/brain/namuna_film/11.6.3a/film.json": 1,
+     "NOT_TOY = @ tools/vm_claude_film.py": 1,
+     "needs|names @ tools/film_check.py": 1,
+     "def (needs|world_needs|outline|apply_fixes)|\"names\"|\"people\" @ bie/brain/chhaya_film.py": 1,
+     "self\\.people\\( @ bie/brain/chhaya_film.py": 1,
+     "KIT|kit_molecules|MOLECULES\\s*=|\"NAD|NADP @ bie/brain/studio_film.py": 1,
+     "^\\s{2,4}\"[^\"]+\": \\{ @ bie/brain/molecule_kit.json": 1,
+     "Molecule paas se|painted @ docs/roadmap": 1,
+     "(?i)molecule.*(picture|paint|smiles|structure)|todna|ball-an @ docs/roadmap/NIYAM.md": 1,
+     "(?i)todna-jodna|molecules from their structure|from their sm @ docs/roadmap/STATUS.md": 1,
+     "painted @ bie/brain/chhaya_film.py": 1,
+     "def drawing|colour|color @ bie/brain/molecule_real.py": 1,
+     "MOLECULAR\\s*=|MUSEUM\\s*= @ tools/film_check.py": 1,
+     "FIXABLE\\s*=|def by_hisaab @ bie/brain/chhaya_film.py": 1,
+     "bina O₂ ke ATP kaise|shuruaati sawaal @ /var/lib/bie/repo": 1,
+     "(?i)prompt.*(at x|x \\\\d|said_at|where.*sits)|def .*from_prom @ /var/lib/bie/repo": 1,
+     "(?i)def .*(prompt|asked)|x\\s*\\(\\?P|r\"x\\s @ bie/brain/aankh.py": 1,
+     "NAD⁺ dono electron|chhote mein Pᵢ\\.|2 × Triose bisphosphate  @ work/lines.md": 1
+    },
+    "read_in_pieces": {
+     "bie/brain/chhaya_film.py": 5,
+     "tools/vm_claude_film.py": 2,
+     "bie/brain/studio_film.py": 1,
+     "docs/roadmap/NIYAM.md": 1,
+     "docs/roadmap/STATUS.md": 1,
+     "bie/brain/molecule_real.py": 1,
+     "tools/film_check.py": 1
+    },
+    "context": {
+     "first": 34047,
+     "last": 262881,
+     "max": 262881,
+     "per_call": [
+      34047,
+      48072,
+      56709,
+      93749,
+      106656,
+      120469,
+      121065,
+      123600,
+      129167,
+      129702,
+      131177,
+      135696,
+      136599,
+      140045,
+      143975,
+      145631,
+      151230,
+      151668,
+      153332,
+      156893,
+      163120,
+      164092,
+      165830,
+      167443,
+      169636,
+      171281,
+      172939,
+      184091,
+      186312,
+      192590,
+      197090,
+      200673,
+      203596,
+      203806,
+      249744,
+      255464,
+      262395,
+      262881
+     ]
+    }
+   },
+   "notional_usd": 5.098214800000002,
+   "split": {
+    "input_tokens": 76,
+    "cache_read_input_tokens": 5734954,
+    "cache_creation_input_tokens": 247435,
+    "output_tokens": 98572
+   }
+  },
+  {
+   "step": "place",
+   "reply": "Paanchon worlds ka maps.json likh diya (5 tasveerein, kaarkhaana ke 15 chehre unki aawaaz ke saath, kisi photo ke frames nahi hilte isliye flips.json khaali hai); glycolysis figure `glycolysis-figure-b` naam se dobara banwaya hai kyunki BPGA, 3PGA aur 2PG ke tiles par 3 ki jagah 2 carbon bane the aur neeche ke padaav subtitle ke neeche the; hydrogen atom world ka flow jaan-boojh kar chhoda, warna code ek hydrogen ke charon or 7 electron ghumata.",
+   "turns": 22,
+   "usage": {
+    "input_tokens": 4636998,
+    "output_tokens": 30565
+   },
+   "turn_log": {
+    "calls": 16,
+    "tools": {
+     "Read": 11,
+     "Grep": 5,
+     "Write": 3,
+     "Glob": 1,
+     "Edit": 1
+    },
+    "reads": {
+     "tools/vm_claude_film.py": 2,
+     "work/pictures-report.json": 1,
+     "work/pictures/ruled/glycolysis-figure.jpg": 1,
+     "work/pictures/ruled/molecule-paas.jpg": 1,
+     "work/pictures/ruled/hydrogen-atom.jpg": 1,
+     "work/pictures/ruled/kaarkhaana.jpg": 1,
+     "work/pictures/ruled/class10-kitaab.jpg": 1,
+     "work/pictures/kaarkhaana.png": 1,
+     "bie/brain/chhaya_film.py": 1,
+     "work/plan.md": 1
+    },
+    "writes": {
+     "Write work/maps.json": 1,
+     "Write work/flips.json": 1,
+     "Write work/redraw.json": 1,
+     "Edit work/plan.md": 1
+    },
+    "checks": 0,
+    "searches": {
+     "^AREA\\s*=|^INSIDE|^OUTWARD\\s*=|BAND_TOP\\s*= @ bie/brain/chhaya_film.py": 1,
+     "get\\(\"flow\"\\)|\\[\"flow\"\\] @ bie/brain/chhaya_film.py": 1,
+     "^ACTORS\\s*=|^def is_actor|ACTORS =  @ bie/brain/studio_film.py": 1,
+     "^SPRITES\\s*= @ bie/brain/studio_film.py": 1,
+     "redraw @ tools/vm_claude_film.py": 1
+    },
+    "read_in_pieces": {
+     "tools/vm_claude_film.py": 2,
+     "bie/brain/chhaya_film.py": 1,
+     "work/plan.md": 1
+    },
+    "context": {
+     "first": 264696,
+     "last": 316748,
+     "max": 316748,
+     "per_call": [
+      264696,
+      265607,
+      269928,
+      273335,
+      280256,
+      283384,
+      286954,
+      290304,
+      290844,
+      291163,
+      296684,
+      297808,
+      298899,
+      314186,
+      316202,
+      316748
+     ]
+    }
+   },
+   "notional_usd": 7.057198600000001,
+   "split": {
+    "input_tokens": 32,
+    "cache_read_input_tokens": 4583099,
+    "cache_creation_input_tokens": 53867,
+    "output_tokens": 30565
+   }
+  },
+  {
+   "step": "place again",
+   "reply": "PG also show three carbons. Two faults remain, and I've written both in `plan.md` for the review:\n- **Height:** the figure is still drawn too tall, so the last two stations (PEP and pyruvic acid, not named in this film) sit under the subtitle and the camera has no room to zoom in on it.\n- **NAD⁺ arrow:** its tail starts just under the DHAP tile, so the review should check that the \"NAD⁺\" label doesn't look like it belongs to DHAP.\n\nI've remapped this figure's nine names in `maps.json`; the other four worlds are unchanged, and `flips.json` stays empty because no picture has moving photo frames.",
+   "turns": 7,
+   "usage": {
+    "input_tokens": 1625836,
+    "output_tokens": 4758
+   },
+   "turn_log": {
+    "calls": 5,
+    "tools": {
+     "Read": 3,
+     "Edit": 3
+    },
+    "reads": {
+     "work/pictures-report.json": 1,
+     "work/pictures/ruled/glycolysis-figure-b.jpg": 1,
+     "work/pictures.json": 1
+    },
+    "writes": {
+     "Edit work/pictures.json": 1,
+     "Edit work/maps.json": 1,
+     "Edit work/plan.md": 1
+    },
+    "checks": 0,
+    "searches": {},
+    "read_in_pieces": {
+     "work/pictures.json": 1
+    },
+    "context": {
+     "first": 317940,
+     "last": 329345,
+     "max": 329345,
+     "per_call": [
+      317940,
+      323362,
+      326380,
+      328809,
+      329345
+     ]
+    }
+   },
+   "notional_usd": 7.575820400000001,
+   "split": {
+    "input_tokens": 10,
+    "cache_read_input_tokens": 1613229,
+    "cache_creation_input_tokens": 12597,
+    "output_tokens": 4758
+   }
+  }
+ ],
+ "chhaya": {
+  "from": "https://raw.githubusercontent.com/SEENAV01/Enterprise-bie/blindtest-results/runs/vm-w10-chhaya-122-brain-studio",
+  "lines": 30,
+  "worlds": 5,
+  "things": 23
+ },
+ "form": {
+  "by": "code",
+  "shots": 12,
+  "worlds": 5,
+  "gaps": 9,
+  "missing_voices": 0,
+  "checks": 25,
+  "unshown": [
+   "line 6: screen words 'hydrogen hatna = oxidation': no table says how to show them",
+   "line 11: ginna, but no counter in the badlaav or no place to count at",
+   "line 12: screen words 'OX': no table says how to show them",
+   "line 16: ginna, but no counter in the badlaav or no place to count at",
+   "line 23: screen words '3': no table says how to show them",
+   "line 23: screen words 'BIS': no table says how to show them",
+   "line 24: screen words 'laga: 2': no table says how to show them",
+   "line 29: screen words 'DE': no table says how to show them",
+   "line 30: ginna, but no counter in the badlaav or no place to count at"
+  ]
+ },
+ "tools": {
+  "python": "/var/lib/bie/voice-venv/bin/python",
+  "parts_extras": {
+   "installed": false
+  },
+  "three": "/var/lib/bie/film-tools/node_modules/three",
+  "mathjax": "/var/lib/bie/film-tools",
+  "opencv": "4.10.0",
+  "torch": "2.6.0+cpu",
+  "browser": "ok"
+ },
+ "review": "off",
+ "held": [],
+ "times": {
+  "claude: plan": 14.63,
+  "codex: pictures": 4.89,
+  "waited for the machine": 0.86,
+  "pairs measured": 0.0,
+  "claude: place": 4.81,
+  "codex: pictures again": 1.18,
+  "claude: place again": 0.71,
+  "eyes": 0.37,
+  "code: form": 0.01,
+  "build 1": 1.19,
+  "look 1": 1.74,
+  "render mp4": 8.42,
+  "mp4": 0.46
+ },
+ "notional_usd": 19.7312,
+ "colour_key": {
+  "book": "biology-11",
+  "fixed": [],
+  "kosh": []
+ },
+ "pictures": {
+  "wanted": 5,
+  "made": 5,
+  "failed": [],
+  "redrawn": 1
+ },
+ "almaari": {
+  "from_almaari": 0,
+  "new_cards": 5,
+  "filled": [],
+  "missing": [],
+  "faces_by_eyes": true,
+  "sam": true
+ },
+ "sawaal": {
+  "asked": 36,
+  "passed": 30,
+  "failed": [
+   "L6: 'hydrogen hatna = oxidation' is on the screen — 'hydrogen hatna = oxidation' not shown",
+   "L12: 'OX' is on the screen — 'OX' not shown",
+   "L15: zyada lights as a whole — zyada not lit",
+   "L23: 'ude carbon 1 ke phosphate par,' is on the screen — 'ude carbon 1 ke phosphate par,' not shown",
+   "L23: 'carbon 3 ke phosphate par;' is on the screen — 'carbon 3 ke phosphate par;' not shown",
+   "L24: 'laga: 2' is on the screen — 'laga: 2' not shown"
+  ],
+  "unchecked": 36
+ },
+ "first_build": {
+  "problems": [
+   "S10: its lines talk about molecule but its picture is a whole-structure view (\"16:9 clean flat scientific flow diagram in the style of a modern biolo ...\"); a picture shows what its lines talk about: draw that part close up here, or say these lines on the shot that shows it",
+   "big words are on 12 of 30 lines; keep them for new terms and key ideas (a third at most)",
+   "S8 sentence 1: e- goes to 'Khaali trolley' but its path ends at 48, 78, 14% from the 'khaali trolley = NAD⁺' pin at 50, 64; end the path on that pin (rule E1)",
+   "S8 sentence 1: e- goes to 'Khaali trolley' but its path ends at 52, 80, 16% from the 'khaali trolley = NAD⁺' pin at 50, 64; end the path on that pin (rule E1)",
+   "S8 sentence 1: e- goes to 'Khaali trolley' but its path ends at 44, 80, 17% from the 'khaali trolley = NAD⁺' pin at 50, 64; end the path on that pin (rule E1)",
+   "S8 sentence 1: e- goes to 'Khaali trolley' but its path ends at 45, 75, 12% from the 'khaali trolley = NAD⁺' pin at 50, 64; end the path on that pin (rule E1)",
+   "S8 sentence 1: e- goes to 'Khaali trolley' but its path ends at 56, 76, 14% from the 'khaali trolley = NAD⁺' pin at 50, 64; end the path on that pin (rule E1)",
+   "S9 sentence 3: G3P joins here but the film never shows where it came from; give that input came (a few words) or road (rule E4)",
+   "S9 sentence 3: Pi joins here but the film never shows where it came from; give that input came (a few words) or road (rule E4)",
+   "S9 sentence 3: NAD⁺ joins here but the film never shows where it came from; give that input came (a few words) or road (rule E4)",
+   "S2 sentence 3: G3P moves but the line neither names it nor speaks of moving (rule E8); remove the move: the light, labels and camera keep the picture alive",
+   "S5 sentence 1: H2O moves but the line neither names it nor speaks of moving (rule E8); remove the move: the light, labels and camera keep the picture alive",
+   "S11 sentence 1: H2O moves but the line neither names it nor speaks of moving (rule E8); remove the move: the light, labels and camera keep the picture alive",
+   "S9 sentence 3: 7 different molecules on screen at once (BPGA, G3P, H+, H2O, NADH, NAD⁺, Pi); at most 5: split the step over sentences or shots",
+   "S9 sentence 1: a meeting and 2 other flows in one sentence; besides the meeting, at most one flow moves",
+   "S9 sentence 1: G3P takes part in the meeting but the line does not name it; name every molecule as it meets",
+   "S9 sentence 1: BPGA takes part in the meeting but the line does not name it; name every molecule as it meets",
+   "S9 sentence 3: G3P takes part in the meeting but the line does not name it; name every molecule as it meets",
+   "S9 sentence 3: NAD⁺ takes part in the meeting but the line does not name it; name every molecule as it meets",
+   "S9 sentence 3: NADH takes part in the meeting but the line does not name it; name every molecule as it meets",
+   "S9 sentence 3: H+ takes part in the meeting but the line does not name it; name every molecule as it meets"
+  ],
+  "dream_problems": [
+   "big words are on 12 of 30 lines; keep them for new terms and key ideas (a third at most)"
+  ],
+  "missing": [],
+  "cuts": [],
+  "minutes": 3.3
+ },
+ "session_steps": 3,
+ "mp4_how": "render",
+ "mp4_parts": null,
+ "problems": [
+  "S10: its lines talk about molecule but its picture is a whole-structure view (\"16:9 clean flat scientific flow diagram in the style of a modern biolo ...\"); a picture shows what its lines talk about: draw that part close up here, or say these lines on the shot that shows it",
+  "big words are on 12 of 30 lines; keep them for new terms and key ideas (a third at most)",
+  "S8 sentence 1: e- goes to 'Khaali trolley' but its path ends at 48, 78, 14% from the 'khaali trolley = NAD⁺' pin at 50, 64; end the path on that pin (rule E1)",
+  "S8 sentence 1: e- goes to 'Khaali trolley' but its path ends at 52, 80, 16% from the 'khaali trolley = NAD⁺' pin at 50, 64; end the path on that pin (rule E1)",
+  "S8 sentence 1: e- goes to 'Khaali trolley' but its path ends at 44, 80, 17% from the 'khaali trolley = NAD⁺' pin at 50, 64; end the path on that pin (rule E1)",
+  "S8 sentence 1: e- goes to 'Khaali trolley' but its path ends at 45, 75, 12% from the 'khaali trolley = NAD⁺' pin at 50, 64; end the path on that pin (rule E1)",
+  "S8 sentence 1: e- goes to 'Khaali trolley' but its path ends at 56, 76, 14% from the 'khaali trolley = NAD⁺' pin at 50, 64; end the path on that pin (rule E1)",
+  "S9 sentence 3: G3P joins here but the film never shows where it came from; give that input came (a few words) or road (rule E4)",
+  "S9 sentence 3: Pi joins here but the film never shows where it came from; give that input came (a few words) or road (rule E4)",
+  "S9 sentence 3: NAD⁺ joins here but the film never shows where it came from; give that input came (a few words) or road (rule E4)",
+  "S2 sentence 3: G3P moves but the line neither names it nor speaks of moving (rule E8); remove the move: the light, labels and camera keep the picture alive",
+  "S5 sentence 1: H2O moves but the line neither names it nor speaks of moving (rule E8); remove the move: the light, labels and camera keep the picture alive",
+  "S11 sentence 1: H2O moves but the line neither names it nor speaks of moving (rule E8); remove the move: the light, labels and camera keep the picture alive",
+  "S9 sentence 3: 7 different molecules on screen at once (BPGA, G3P, H+, H2O, NADH, NAD⁺, Pi); at most 5: split the step over sentences or shots",
+  "S9 sentence 1: a meeting and 2 other flows in one sentence; besides the meeting, at most one flow moves",
+  "S9 sentence 1: G3P takes part in the meeting but the line does not name it; name every molecule as it meets",
+  "S9 sentence 1: BPGA takes part in the meeting but the line does not name it; name every molecule as it meets",
+  "S9 sentence 3: G3P takes part in the meeting but the line does not name it; name every molecule as it meets",
+  "S9 sentence 3: NAD⁺ takes part in the meeting but the line does not name it; name every molecule as it meets",
+  "S9 sentence 3: NADH takes part in the meeting but the line does not name it; name every molecule as it meets",
+  "S9 sentence 3: H+ takes part in the meeting but the line does not name it; name every molecule as it meets",
+  "big words are on 12 of 30 lines; keep them for new terms and key ideas (a third at most)",
+  "line 3 (S2): the screen stays still for 4.5 s",
+  "line 7 (S4): the screen stays still for 4.0 s",
+  "line 10 (S5): a moving thing stays hidden under 'REDUCTION = electron lena' for 1.2 s",
+  "line 11 (S5): words cover each other: REDOX-EQUIVALENTS / reduction",
+  "line 12 (S5): the screen stays still for 5.5 s",
+  "line 12 (S5): words cover each other: REDOX-EQUIVALENTS / reduction",
+  "line 13 (S5): the screen stays still for 3.5 s",
+  "line 14 (S5): the screen stays still for 4.0 s",
+  "line 24 (S9): the screen stays still for 3.5 s",
+  "line 29 (S11): words cover each other: DE-HYDROGEN-ASE / judta",
+  "line 29 (S11): words cover each other: DE-HYDROGEN-ASE / reduction",
+  "on a phone held upright the line's thing is under 40' on 3 of 20 lines: line 8 34.7', line 9 35.3', line 19 31.7'",
+  "on a phone held upright the line's word is under 24' on 23 of 28 lines: line 1 22.5', line 4 20.7', line 5 20.7', line 8 20.7', line 9 20.7', line 10 20.7', line 11 20.7', line 12 20.7', line 13 20.7', line 14 20.7', line 15 20.7', line 16 20.7', line 17 20.7', line 18 20.7', line 20 20.7', line 21 20.7', line 22 20.7', line 23 20.7', line 24 20.7', line 25 20.7', line 28 20.7', line 29 20.7', line 30 20.7'"
+ ],
+ "film": "h12-2d",
+ "played": true,
+ "for_navin": {
+  "ready": false,
+  "unshown": 9,
+  "problems": 35
+ },
+ "made": {
+  "schema": "bie.claude-film-made/1",
+  "done": [
+   "plan",
+   "pictures",
+   "place",
+   "place again"
+  ],
+  "pictures": [
+   "class10-kitaab",
+   "glycolysis-figure-b",
+   "glycolysis-figure",
+   "hydrogen-atom",
+   "kaarkhaana",
+   "molecule-paas"
+  ],
+  "ids": {
+   "class10-kitaab": "a87220933833958704c92e24b0ebe6debd97caa2",
+   "glycolysis-figure-b": "21fe5d4b22fe4feee5b717b0f84f56e1e87670fd",
+   "glycolysis-figure": "14f0b799a9331c393bf285cec761819e0e266be7",
+   "hydrogen-atom": "622dbc99a7860fc3cdfe47203fc3523a57328d94",
+   "kaarkhaana": "099e801c5a930897dab16eb6300a0aa8decd08d1",
+   "molecule-paas": "23329f24c18b09a843abfabc7c3f49fc036a966a"
+  }
+ },
+ "usage": {
+  "input_tokens": 12245299,
+  "output_tokens": 133895
+ },
+ "minutes": 39.5
+}

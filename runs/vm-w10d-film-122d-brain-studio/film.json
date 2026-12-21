@@ -1,0 +1,4345 @@
+{
+ "title": "h12-2d",
+ "look": "one look across the film: photoreal structural-biology cutaways for molecules, real photographs for people and everyday places, soft natural light",
+ "shots": [
+  {
+   "id": "S1",
+   "title": "Glycolysis figure",
+   "key": "Ab aata hai woh kadam jahan hamare shuruaati sawaal ka pehla jawab chhupa hai.",
+   "covers": [
+    0
+   ],
+   "place": "Glycolysis figure",
+   "aside": false,
+   "visual": {
+    "type": "cutaway",
+    "image_prompt": "16:9 clean flat scientific flow diagram in the style of a modern biology textbook figure: crisp vector shapes with very soft shading, on a plain white background, everything sharp. The whole figure stands in the middle with white room all around it: nothing above y 8 and nothing below y 78 (the bottom 20 % of the picture is plain white), nothing left of x 14 and nothing right of x 86. One vertical chain of stations joined by short thick blue downward arrows runs down the centre (station centres at x 48). Each station is a small, low rounded white tile with a thin blue-grey border (about 9 % of the picture wide and 4.5 % high) holding a tiny bead model: dark grey beads for carbons, joined in a row or a ring, and orange beads for phosphate groups. An orange bead is NEVER part of the ring or the row: it always hangs just below its grey bead on a short stick, so the grey beads can be counted on their own. Stations from the top: station 1 at y 11, a ring of six grey beads; station 2 at y 17, the same six-bead ring with one orange bead hanging below one bead; station 3 at y 23, a ring of five grey beads with one orange bead hanging below; station 4 at y 29, the five-bead ring with two orange beads hanging below, one at each side. The chain then splits: station 5 at x 48 y 36, a straight row of exactly three grey beads with one orange bead hanging below the right-hand bead; and on the right at x 74 y 33 a second tile of the same kind (a row of three grey beads, one orange bead hanging below the left-hand bead), joined to station 5 by a pair of thin blue arrows pointing opposite ways. Below station 5 a longer blue arrow (from y 39 to y 45); then every station is drawn as a PAIR of two identical tiles side by side, close together (centres at x 43 and x 53): station 6 at y 48, a row of exactly three grey beads with one orange bead hanging below the left bead AND one below the right bead (three grey beads, two orange beads); station 7 at y 55, three grey beads with one orange bead below the right bead; station 8 at y 61, three grey beads with one orange bead below the middle bead; station 9 at y 67, three grey beads, the middle one with an orange bead below it, and a short double line between the left and the middle bead; station 10 at y 73, three grey beads and no orange bead. Small orange curved side arrows sit just right of the blue arrows at the turns from station 1 to 2, 3 to 4, 6 to 7, 8 to 9 and 9 to 10, each with its tail coming in from the right and its head going back out to the right. At the turn from station 5 to station 6 there are two larger orange arrows: on the right, one curved arrow whose tail starts in open white space at x 64 y 40, well below and apart from the right-hand tile at x 74 y 33, touches the blue arrow at x 50 y 42, and whose head goes back out to the right, ending at x 64 y 46; and on the left, one small straight orange arrow from x 32 y 42 to the blue arrow at x 46 y 42. Nothing else is drawn. The space left of the stations (x 14 to 36) is plain white; the top-right corner (x 74 to 92, y 6 to 24) is a plain empty white area. Where each named place sits (the film writes every name later; draw no text): \"Glycolysis figure\": the upper chain at x 48 y 23; \"PGAL\": station 5 at x 48 y 36; \"PGAL ka mod\": the blue arrow from station 5 to station 6 at x 48 y 42; \"BPGA\": the pair of station 6 at x 48 y 48; \"2 × Triose bisphosphate (1,3 bisphosphoglyceric acid) (3C)\": the white space left of station 6 at x 24 y 49; \"NAD⁺\": the tail of the right orange arrow at x 64 y 40; \"NADH\": its head at x 64 y 46; \"NADH + H⁺ bahar\": just beyond that head at x 72 y 48; \"Pᵢ\": the tail of the left orange arrow at x 32 y 42. No text, no letters, no numbers, no labels, no symbols, no logos anywhere.",
+    "svg": "",
+    "library": "",
+    "same_as": "",
+    "turn": 0,
+    "steps": [],
+    "parts": []
+   },
+   "dive": {
+    "x": -1,
+    "y": -1
+   },
+   "enter": "",
+   "mood": "",
+   "sentences": [
+    {
+     "roman": "Ab aata hai woh kadam jahan hamare shuruaati sawaal ka pehla jawab chhupa hai.",
+     "voice": "अब आता है वो कदम जहाँ हमारे शुरुआती सवाल का पहला जवाब छुपा है।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 50,
+      "y": 50,
+      "scale": 1.06
+     },
+     "moves": [
+      {
+       "what": "G3P",
+       "colour": "gold",
+       "label": "",
+       "points": [
+        [
+         48.0,
+         53.5
+        ],
+        [
+         50.0,
+         46.5
+        ]
+       ],
+       "count": 1,
+       "ms": 3558,
+       "loop": false,
+       "to": "",
+       "by": "",
+       "size": 2.2,
+       "stay": true
+      }
+     ],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [
+      {
+       "id": "chamak1",
+       "kind": "ring",
+       "points": [
+        [
+         50.0,
+         46.5
+        ],
+        [
+         54.0,
+         46.5
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "on": "pehla"
+      },
+      {
+       "id": "naksha1",
+       "kind": "arrow",
+       "points": [
+        [
+         6.0,
+         24.0
+        ],
+        [
+         20.0,
+         24.0
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "on": "pehla"
+      },
+      {
+       "id": "naksha1",
+       "kind": "arrow",
+       "points": [
+        [
+         20.0,
+         24.0
+        ],
+        [
+         32.0,
+         16.0
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "on": "pehla"
+      },
+      {
+       "id": "naksha1",
+       "kind": "text",
+       "points": [
+        [
+         42.0,
+         16.0
+        ]
+       ],
+       "text": "bina O₂ ke ATP kaise?",
+       "style": "gold",
+       "on": "pehla"
+      }
+     ],
+     "unsketch": [],
+     "board": {
+      "add": [
+       "bina O₂ ke ATP kaise?"
+      ],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": []
+    }
+   ],
+   "abstract": true
+  },
+  {
+   "id": "S2",
+   "title": "Molecule paas se",
+   "key": "Is kadam par PGAL se do hydrogen atom hat-te hain, aur ek khaas molecule unhe le leta hai.",
+   "covers": [
+    0
+   ],
+   "place": "Molecule paas se",
+   "aside": false,
+   "visual": {
+    "type": "cutaway",
+    "image_prompt": "16:9 photoreal structural-biology close-up inside a plant cell's cytoplasm, at the scale of single molecules, seen from the side and a little from above (a three-quarter oblique view), as in a university biology textbook's illustration. In the lower half, slightly behind, the enzyme glyceraldehyde-3-phosphate dehydrogenase, a large protein of four similar subunits (x 20 to 82, y 50 to 82): its front subunit in full view, the other three fading softly behind it; a matte brown-violet molecular surface, soft, slightly irregular and faintly translucent, a little paler and in gentle soft focus so that what will come in front of it stands out. In the top of the front subunit, at its centre, an open, empty cleft, the active site (x 42 to 58, y 48 to 56); to the right of the cleft, on the same subunit, a long open groove, the NAD⁺ binding pocket (x 64 to 84, y 52 to 60), also empty. Everything above the enzyme is clear, pale, watery cytoplasm with a soft sense of depth (x 6 to 94, y 6 to 48); its top band (y 6 to 22) a little more watery and luminous, the fluid of the cell. The left side (x 8 to 30, y 22 to 76) is open cytoplasm. The top-right corner (x 80 to 94, y 4 to 20) is plain and empty. No loose small molecules, ions, atoms, oxygen or water molecules anywhere: the film adds its own. The bottom 15 % of the picture is plain soft cytoplasm with nothing important in it. Where each named place sits (the film draws these things and writes their names later; here they are only empty space, draw no text): the changing molecule's place, open, just above the cleft: \"PGAL\" and \"G3P\" (one molecule) at x 48 y 44, \"Carbon\" (its carbon chain) at x 44 y 47, \"PGAL ka carbon 1\" at x 55 y 42, \"PGAL ka oxidation\" at x 50 y 37, \"Hydrogen atom\" at x 57 y 35, \"PGAL se jaate hydrogen\" at x 63 y 33, \"1 equivalent\" at x 61 y 27, \"oxidation\" at x 42 y 37, \"OXIDATION = electron dena\" at x 36 y 30, \"O₂ ka nishaan\" at x 35 y 43, \"sugar\" at x 40 y 52, \"judta\" at x 51 y 53, \"PGAL ke paas\" at x 59 y 51; the taker's place, over the NAD⁺ groove: \"NAD⁺\", \"khaas molecule (NAD⁺)\", \"lene wala molecule\", \"lene wale molecule\" and \"NADH\" (one molecule, before and after) at x 75 y 46, \"khaali roop\" (its nicotinamide end, toward the cleft) at x 70 y 53, \"e-\" and \"Electron\" at x 67 y 41, \"reduction\" at x 76 y 37, \"REDUCTION = electron lena\" at x 79 y 29, \"kam\" at x 82 y 54, \"kam wali taraf\" at x 86 y 42; the open left side: \"ATP\" at x 15 y 30, \"NADP⁺\" at x 21 y 47, \"zyada wali taraf\" at x 12 y 46, \"zyada\" at x 27 y 56, \"ADP\" at x 15 y 64; the watery top band: \"Galat soch\" at x 23 y 13, \"O₂\" at x 15 y 17, \"Pᵢ\" and \"inorganic phosphate\" (a lone phosphate) at x 33 y 20, \"cytoplasm ka dravya\" at x 41 y 13, \"cytoplasm\" at x 50 y 13, \"upar: cytoplasm ka dravya (Pᵢ, paani)\" at x 60 y 13, \"H⁺\" (a freed proton drifting off) at x 68 y 21; the top-right corner: \"Hisaab-patti\" at x 87 y 11; below the cleft, over the enzyme's front: \"neeche: bana molecule\", \"BPGA\" and \"1,3 bisphosphoglyceric acid\" (the molecule made) at x 50 y 68, \"Energy ki chingari\" at x 43 y 61, \"carbon 1 ke phosphate ka jod\" at x 56 y 62, \"carbon 1 ka phosphate\" at x 61 y 68; the enzyme itself: \"Glyceraldehyde-3-phosphate dehydrogenase\" at its front-left lobe, x 32 y 70. Soft natural light, no glow, no light rays. No text, no letters, no numbers, no labels, no arrows, no logos anywhere.",
+    "svg": "",
+    "library": "",
+    "same_as": "",
+    "turn": 0,
+    "steps": [],
+    "parts": []
+   },
+   "dive": {
+    "x": -1,
+    "y": -1
+   },
+   "enter": "",
+   "mood": "",
+   "sentences": [
+    {
+     "roman": "Is kadam par PGAL se do hydrogen atom hat-te hain, aur ek khaas molecule unhe le leta hai.",
+     "voice": "इस कदम पर पी जी ए एल से दो हाइड्रोजन एटम हटते हैं, और एक खास मॉलिक्यूल उन्हें ले लेता है।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 63,
+      "y": 47,
+      "scale": 1.25
+     },
+     "moves": [
+      {
+       "what": "H2O",
+       "colour": "blue",
+       "label": "",
+       "points": [
+        [
+         10.0,
+         12.0
+        ],
+        [
+         30.0,
+         16.0
+        ],
+        [
+         52.0,
+         10.0
+        ],
+        [
+         74.0,
+         16.0
+        ],
+        [
+         90.0,
+         12.0
+        ]
+       ],
+       "count": 7,
+       "ms": 7000,
+       "loop": true,
+       "to": "",
+       "by": "",
+       "size": 0
+      },
+      {
+       "what": "H",
+       "colour": "gold",
+       "label": "",
+       "points": [
+        [
+         53.0,
+         47.0
+        ],
+        [
+         76.0,
+         52.0
+        ]
+       ],
+       "count": 1,
+       "ms": 5573,
+       "loop": false,
+       "to": "khaas molecule (NAD⁺)",
+       "by": "",
+       "size": 2.0
+      }
+     ],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "hush": true
+    },
+    {
+     "roman": "Aksar hum sochte hain ki oxidation tabhi hota hai jab oxygen jude, par aisa nahi hai.",
+     "voice": "अक्सर हम सोचते हैं कि ऑक्सीडेशन तभी होता है जब ऑक्सीजन जुड़े, पर ऐसा नहीं है।",
+     "pins": [
+      {
+       "label": "oxidation sirf O₂ se",
+       "x": 47.0,
+       "y": 35.0,
+       "card": false,
+       "bubble": false
+      }
+     ],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 20,
+      "y": 25,
+      "scale": 1.6
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [
+      {
+       "id": "mit3",
+       "kind": "blob",
+       "points": [
+        [
+         16.0,
+         18.0
+        ]
+       ],
+       "text": "",
+       "style": "thought",
+       "on": ""
+      },
+      {
+       "id": "cross3",
+       "kind": "icon",
+       "points": [
+        [
+         16.0,
+         18.0
+        ]
+       ],
+       "style": "red",
+       "on": "nahi",
+       "icon": "x",
+       "size": 6,
+       "text": ""
+      }
+     ],
+     "unsketch": [
+      {
+       "id": "mit3",
+       "how": "fade",
+       "on": "aisa"
+      }
+     ],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [
+      {
+       "kind": "glass",
+       "on": "aisa"
+      }
+     ],
+     "voices": [],
+     "hush": true
+    },
+    {
+     "roman": "Toh yahan oxygen ke bina ise oxidation kyun kehte hain?",
+     "voice": "तो यहाँ ऑक्सीजन के बिना इसे ऑक्सीडेशन क्यों कहते हैं?",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 50,
+      "y": 48,
+      "scale": 1.6
+     },
+     "moves": [
+      {
+       "what": "G3P",
+       "colour": "gold",
+       "label": "",
+       "points": [
+        [
+         51.0,
+         54.0
+        ],
+        [
+         53.0,
+         47.0
+        ]
+       ],
+       "count": 1,
+       "ms": 2796,
+       "loop": false,
+       "to": "",
+       "by": "",
+       "size": 2.2,
+       "stay": true
+      }
+     ],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "hook",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [
+      {
+       "id": "chamak4",
+       "kind": "ring",
+       "points": [
+        [
+         53.0,
+         47.0
+        ],
+        [
+         57.0,
+         47.0
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "on": "oxygen"
+      },
+      {
+       "id": "likh4-0",
+       "kind": "text",
+       "points": [
+        [
+         47.0,
+         21.0
+        ]
+       ],
+       "text": "oxidation",
+       "style": "gold",
+       "on": "oxidation",
+       "_to": [
+        53.0,
+        47.0
+       ]
+      }
+     ],
+     "unsketch": [
+      {
+       "id": "cross3",
+       "how": "fade",
+       "on": ""
+      }
+     ],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "hush": true
+    },
+    {
+     "roman": "Ise oxidation isliye kehte hain kyunki kisi cheez se hydrogen hat jaaye, toh woh bhi oxidation hai.",
+     "voice": "इसे ऑक्सीडेशन इसलिए कहते हैं क्योंकि किसी चीज़ से हाइड्रोजन हट जाए, तो वो भी ऑक्सीडेशन है।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 54,
+      "y": 54,
+      "scale": 1.1
+     },
+     "moves": [
+      {
+       "what": "H",
+       "colour": "gold",
+       "label": "",
+       "points": [
+        [
+         53.0,
+         47.0
+        ],
+        [
+         49.9,
+         81.9
+        ]
+       ],
+       "count": 1,
+       "ms": 5327,
+       "loop": false,
+       "to": "",
+       "by": "",
+       "size": 2.0
+      }
+     ],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [
+      {
+       "id": "teer5",
+       "kind": "arrow",
+       "points": [
+        [
+         53.0,
+         47.0
+        ],
+        [
+         49.9,
+         81.9
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "on": "hydrogen",
+       "hand": true
+      },
+      {
+       "id": "teer5",
+       "kind": "text",
+       "points": [
+        [
+         51.5,
+         60.0
+        ]
+       ],
+       "text": "oxidation",
+       "style": "gold",
+       "on": "hydrogen"
+      }
+     ],
+     "unsketch": [
+      {
+       "id": "chamak4",
+       "how": "fade",
+       "on": ""
+      }
+     ],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "hush": true
+    }
+   ],
+   "frame": {
+    "things": [
+     [
+      55.8,
+      31.9,
+      74.4,
+      47.5
+     ],
+     [
+      25.2,
+      32.8,
+      56.2,
+      61.4
+     ],
+     [
+      55.8,
+      31.9,
+      74.4,
+      47.5
+     ],
+     [
+      55.8,
+      31.9,
+      74.4,
+      47.5
+     ],
+     [
+      56.4,
+      33.1,
+      86.6,
+      63.9
+     ],
+     [
+      56.4,
+      33.1,
+      86.6,
+      63.9
+     ],
+     [
+      56.4,
+      33.1,
+      86.6,
+      63.9
+     ],
+     [
+      56.4,
+      33.1,
+      86.6,
+      63.9
+     ],
+     [
+      56.4,
+      33.1,
+      86.6,
+      63.9
+     ]
+    ],
+    "subject": [
+     20.8,
+     31.9,
+     92.2,
+     98.3
+    ]
+   }
+  },
+  {
+   "id": "S3",
+   "title": "Class 10 ki kitaab",
+   "key": "Yeh aapne Class 10 mein padha tha.",
+   "covers": [
+    0
+   ],
+   "place": "Class 10 ki kitaab",
+   "aside": true,
+   "analogy": false,
+   "visual": {
+    "type": "photo",
+    "image_prompt": "16:9 real photograph of a wooden study table by a window in an Indian home, seen from the front and a little above. On the table, centred and whole, an open school science textbook lying flat (x 22 to 78, y 16 to 76), its two pages facing the camera, with a pencil lying beside it on the right (x 82, y 60). Only the open pages show, no cover. The pages are softly out of focus, so their print reads only as faint grey bands and a small simple line drawing on the left page; no letter, word or number is readable anywhere. Across the middle of the right page (x 54 to 74, y 42 to 50) a plain empty white band. Warm natural daylight from the left, soft shadows. The wooden table top shows around the book on every side (at least 8 % at the left, the right and the top), and the bottom 15 % of the picture is plain table top. No people, no hands. Where the named thing sits: \"Class 10 ki kitaab\": the open book, its middle at x 50 y 46. No text, no letters, no numbers, no logos anywhere.",
+    "svg": "",
+    "library": "",
+    "same_as": "",
+    "turn": 0,
+    "steps": [],
+    "parts": []
+   },
+   "dive": {
+    "x": -1,
+    "y": -1
+   },
+   "enter": "",
+   "mood": "",
+   "sentences": [
+    {
+     "roman": "Yeh aapne Class 10 mein padha tha.",
+     "voice": "ये आपने क्लास दस में पढ़ा था।",
+     "pins": [
+      {
+       "label": "Class 10 ki kitaab",
+       "x": 50.0,
+       "y": 42.0,
+       "card": false,
+       "bubble": false
+      }
+     ],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 50,
+      "y": 48,
+      "scale": 1.25
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "prerequisite",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [
+      {
+       "id": "chamak6",
+       "kind": "sparkle",
+       "points": [
+        [
+         50.0,
+         48.0
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "on": "Class"
+      },
+      {
+       "id": "area6",
+       "kind": "area",
+       "points": [
+        [
+         49.8,
+         24.2
+        ],
+        [
+         53.4,
+         22.2
+        ],
+        [
+         75.0,
+         25.3
+        ],
+        [
+         77.7,
+         31.7
+        ],
+        [
+         84.8,
+         63.9
+        ],
+        [
+         84.5,
+         76.4
+        ],
+        [
+         65.6,
+         80.3
+        ],
+        [
+         49.4,
+         79.2
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "on": "Class"
+      }
+     ],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": []
+    }
+   ],
+   "frame": {
+    "things": [
+     [
+      49.4,
+      22.2,
+      84.8,
+      80.3
+     ],
+     [
+      12.0,
+      19.0,
+      89.0,
+      82.0
+     ]
+    ],
+    "subject": [
+     49.4,
+     22.2,
+     84.8,
+     80.3
+    ]
+   }
+  },
+  {
+   "id": "S4",
+   "title": "Hydrogen atom paas se",
+   "key": "Yaad karo, hydrogen ke ek atom mein ek proton aur ek electron hota hai.",
+   "covers": [
+    0
+   ],
+   "place": "Hydrogen atom paas se",
+   "aside": false,
+   "visual": {
+    "type": "cutaway",
+    "image_prompt": "16:9 photoreal structural-biology close-up at the scale of single atoms, inside a plant cell's watery cytoplasm: a much closer look at one end of a small sugar-phosphate molecule, as in a university biology textbook's illustration. At the left (x 4 to 28, y 26 to 72) the carbon-1 end of that molecule, its few atoms seen under a soft, matte, faintly translucent indigo electron-density surface, the far part gently out of focus, its rounded tip at x 25 y 44 facing the centre. At the right edge (x 82 to 100, y 32 to 64) a soft, pale magenta, out-of-focus edge of a second, larger molecule: the flat six-membered nicotinamide ring end of NAD⁺, seen at an angle. Between them a large open space of clear, pale blue-grey watery cytoplasm with a gentle sense of depth (x 30 to 80, y 12 to 80), completely empty: the film will show a single hydrogen atom there, big, with its proton and its electron cloud. No loose atoms, ions, electrons, particles or water molecules anywhere. The bottom 15 % of the picture is plain cytoplasm. Where each named place sits (the film draws these and writes their names later; here they are only empty space, draw no text): \"PGAL\": the molecule's rounded tip at x 23 y 44; \"Molecule\": the body of that molecule at x 11 y 58; \"Hydrogen atom\": open space at x 40 y 44, right beside the tip; \"Electron\": x 47 y 35, just above and to the right of it; \"H⁺\": x 42 y 57, just below it; \"bahar (hydrogen ke saath electron)\": the open space further right, x 63 y 42. Soft even natural light, no glow, no light rays, the left molecule's tip sharp. No text, no letters, no numbers, no labels, no arrows, no logos anywhere.",
+    "svg": "",
+    "library": "",
+    "same_as": "",
+    "turn": 0,
+    "steps": [],
+    "parts": []
+   },
+   "dive": {
+    "x": -1,
+    "y": -1
+   },
+   "enter": "",
+   "mood": "",
+   "sentences": [
+    {
+     "roman": "Yaad karo, hydrogen ke ek atom mein ek proton aur ek electron hota hai.",
+     "voice": "याद करो, हाइड्रोजन के एक एटम में एक प्रोटॉन और एक इलेक्ट्रॉन होता है।",
+     "pins": [
+      {
+       "label": "Hydrogen atom",
+       "x": 34.0,
+       "y": 40.0,
+       "card": false,
+       "bubble": false
+      },
+      {
+       "label": "H⁺",
+       "x": 34.0,
+       "y": 55.0,
+       "card": false,
+       "bubble": false
+      }
+     ],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 36,
+      "y": 46,
+      "scale": 1.6
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "prerequisite",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [
+      {
+       "id": "ring7",
+       "kind": "ring",
+       "points": [
+        [
+         34.0,
+         46.0
+        ],
+        [
+         40.5,
+         46.0
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "on": "hydrogen",
+       "hand": true
+      }
+     ],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": []
+    },
+    {
+     "roman": "Isliye hydrogen hatne ka matlab hai electron ka bhi hatna.",
+     "voice": "इसलिए हाइड्रोजन हटने का मतलब है इलेक्ट्रॉन का भी हटना।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 34,
+      "y": 45,
+      "scale": 1.1
+     },
+     "moves": [
+      {
+       "what": "e-",
+       "colour": "blue",
+       "label": "",
+       "points": [
+        [
+         18.0,
+         48.0
+        ],
+        [
+         60.0,
+         42.0
+        ]
+       ],
+       "count": 1,
+       "ms": 3608,
+       "loop": false,
+       "to": "",
+       "by": "",
+       "size": 1.8
+      }
+     ],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [
+      {
+       "id": "chamak8",
+       "kind": "sparkle",
+       "points": [
+        [
+         39.0,
+         41.0
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "on": "electron"
+      }
+     ],
+     "unsketch": [
+      {
+       "id": "ring7",
+       "how": "fade",
+       "on": ""
+      }
+     ],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": []
+    }
+   ],
+   "frame": {
+    "things": [
+     [
+      14.5,
+      44.4,
+      21.7,
+      55.8
+     ]
+    ],
+    "subject": [
+     14.5,
+     44.4,
+     21.7,
+     55.8
+    ]
+   }
+  },
+  {
+   "id": "S5",
+   "title": "Molecule paas se",
+   "key": "Aur oxidation ka bada matlab yahi hai: electron dena; reduction ka matlab hai electron lena.",
+   "covers": [
+    0
+   ],
+   "place": "Molecule paas se",
+   "aside": false,
+   "visual": {
+    "type": "cutaway",
+    "image_prompt": "16:9 photoreal structural-biology close-up inside a plant cell's cytoplasm, at the scale of single molecules, seen from the side and a little from above (a three-quarter oblique view), as in a university biology textbook's illustration. In the lower half, slightly behind, the enzyme glyceraldehyde-3-phosphate dehydrogenase, a large protein of four similar subunits (x 20 to 82, y 50 to 82): its front subunit in full view, the other three fading softly behind it; a matte brown-violet molecular surface, soft, slightly irregular and faintly translucent, a little paler and in gentle soft focus so that what will come in front of it stands out. In the top of the front subunit, at its centre, an open, empty cleft, the active site (x 42 to 58, y 48 to 56); to the right of the cleft, on the same subunit, a long open groove, the NAD⁺ binding pocket (x 64 to 84, y 52 to 60), also empty. Everything above the enzyme is clear, pale, watery cytoplasm with a soft sense of depth (x 6 to 94, y 6 to 48); its top band (y 6 to 22) a little more watery and luminous, the fluid of the cell. The left side (x 8 to 30, y 22 to 76) is open cytoplasm. The top-right corner (x 80 to 94, y 4 to 20) is plain and empty. No loose small molecules, ions, atoms, oxygen or water molecules anywhere: the film adds its own. The bottom 15 % of the picture is plain soft cytoplasm with nothing important in it. Where each named place sits (the film draws these things and writes their names later; here they are only empty space, draw no text): the changing molecule's place, open, just above the cleft: \"PGAL\" and \"G3P\" (one molecule) at x 48 y 44, \"Carbon\" (its carbon chain) at x 44 y 47, \"PGAL ka carbon 1\" at x 55 y 42, \"PGAL ka oxidation\" at x 50 y 37, \"Hydrogen atom\" at x 57 y 35, \"PGAL se jaate hydrogen\" at x 63 y 33, \"1 equivalent\" at x 61 y 27, \"oxidation\" at x 42 y 37, \"OXIDATION = electron dena\" at x 36 y 30, \"O₂ ka nishaan\" at x 35 y 43, \"sugar\" at x 40 y 52, \"judta\" at x 51 y 53, \"PGAL ke paas\" at x 59 y 51; the taker's place, over the NAD⁺ groove: \"NAD⁺\", \"khaas molecule (NAD⁺)\", \"lene wala molecule\", \"lene wale molecule\" and \"NADH\" (one molecule, before and after) at x 75 y 46, \"khaali roop\" (its nicotinamide end, toward the cleft) at x 70 y 53, \"e-\" and \"Electron\" at x 67 y 41, \"reduction\" at x 76 y 37, \"REDUCTION = electron lena\" at x 79 y 29, \"kam\" at x 82 y 54, \"kam wali taraf\" at x 86 y 42; the open left side: \"ATP\" at x 15 y 30, \"NADP⁺\" at x 21 y 47, \"zyada wali taraf\" at x 12 y 46, \"zyada\" at x 27 y 56, \"ADP\" at x 15 y 64; the watery top band: \"Galat soch\" at x 23 y 13, \"O₂\" at x 15 y 17, \"Pᵢ\" and \"inorganic phosphate\" (a lone phosphate) at x 33 y 20, \"cytoplasm ka dravya\" at x 41 y 13, \"cytoplasm\" at x 50 y 13, \"upar: cytoplasm ka dravya (Pᵢ, paani)\" at x 60 y 13, \"H⁺\" (a freed proton drifting off) at x 68 y 21; the top-right corner: \"Hisaab-patti\" at x 87 y 11; below the cleft, over the enzyme's front: \"neeche: bana molecule\", \"BPGA\" and \"1,3 bisphosphoglyceric acid\" (the molecule made) at x 50 y 68, \"Energy ki chingari\" at x 43 y 61, \"carbon 1 ke phosphate ka jod\" at x 56 y 62, \"carbon 1 ka phosphate\" at x 61 y 68; the enzyme itself: \"Glyceraldehyde-3-phosphate dehydrogenase\" at its front-left lobe, x 32 y 70. Soft natural light, no glow, no light rays. No text, no letters, no numbers, no labels, no arrows, no logos anywhere.",
+    "svg": "",
+    "library": "",
+    "same_as": "S2",
+    "turn": 0,
+    "steps": [],
+    "parts": []
+   },
+   "dive": {
+    "x": -1,
+    "y": -1
+   },
+   "enter": "zoom_out",
+   "mood": "",
+   "sentences": [
+    {
+     "roman": "Aur oxidation ka bada matlab yahi hai: electron dena; reduction ka matlab hai electron lena.",
+     "voice": "और ऑक्सीडेशन का बड़ा मतलब यही है: इलेक्ट्रॉन देना; रिडक्शन का मतलब है इलेक्ट्रॉन लेना।",
+     "pins": [
+      {
+       "label": "OXIDATION = electron dena",
+       "x": 40.0,
+       "y": 29.0,
+       "card": false,
+       "bubble": false
+      },
+      {
+       "label": "REDUCTION = electron lena",
+       "x": 62.8,
+       "y": 46.5,
+       "card": false,
+       "bubble": false
+      }
+     ],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 65,
+      "y": 48,
+      "scale": 1.25
+     },
+     "moves": [
+      {
+       "what": "H2O",
+       "colour": "blue",
+       "label": "",
+       "points": [
+        [
+         10.0,
+         12.0
+        ],
+        [
+         30.0,
+         16.0
+        ],
+        [
+         52.0,
+         10.0
+        ],
+        [
+         74.0,
+         16.0
+        ],
+        [
+         90.0,
+         12.0
+        ]
+       ],
+       "count": 7,
+       "ms": 7000,
+       "loop": true,
+       "to": "",
+       "by": "",
+       "size": 0
+      },
+      {
+       "what": "e-",
+       "colour": "blue",
+       "label": "",
+       "points": [
+        [
+         53.0,
+         47.0
+        ],
+        [
+         76.0,
+         52.0
+        ]
+       ],
+       "count": 1,
+       "ms": 4836,
+       "loop": false,
+       "to": "",
+       "by": "",
+       "size": 1.8
+      }
+     ],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "hush": true
+    },
+    {
+     "roman": "Toh PGAL ne hydrogen diye, isliye PGAL ka oxidation hua; jis molecule ne liye, uska reduction hua.",
+     "voice": "तो पी जी ए एल ने हाइड्रोजन दिए, इसलिए पी जी ए एल का ऑक्सीडेशन हुआ; जिस मॉलिक्यूल ने लिए, उसका रिडक्शन हुआ।",
+     "pins": [
+      {
+       "label": "oxidation",
+       "x": 47.0,
+       "y": 35.0,
+       "card": false,
+       "bubble": false
+      },
+      {
+       "label": "reduction",
+       "x": 70.8,
+       "y": 63.5,
+       "card": false,
+       "bubble": false
+      }
+     ],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 63,
+      "y": 47,
+      "scale": 1.25
+     },
+     "moves": [
+      {
+       "what": "H",
+       "colour": "gold",
+       "label": "",
+       "points": [
+        [
+         53.0,
+         47.0
+        ],
+        [
+         76.0,
+         52.0
+        ]
+       ],
+       "count": 1,
+       "ms": 5327,
+       "loop": false,
+       "to": "lene wala molecule",
+       "by": "",
+       "size": 2.0
+      }
+     ],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "hush": true
+    },
+    {
+     "roman": "Hatne wale in do hydrogen atom ko do redox-equivalents bhi kehte hain.",
+     "voice": "हटने वाले इन दो हाइड्रोजन एटम को दो रेडॉक्स इक्विवैलेंट्स भी कहते हैं।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 50,
+      "y": 50,
+      "scale": 1.0
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [
+      {
+       "text": "REDOX-EQUIVALENTS",
+       "do": "show",
+       "on": "redox-equivalents",
+       "x": 70.8,
+       "y": 60,
+       "parts": [],
+       "to": [],
+       "colour": ""
+      }
+     ],
+     "sketch": [],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "hush": true
+    },
+    {
+     "roman": "Redox yaani reduction aur oxidation saath-saath, aur har equivalent ek hydrogen atom.",
+     "voice": "रेडॉक्स यानी रिडक्शन और ऑक्सीडेशन साथ-साथ, और हर इक्विवैलेंट एक हाइड्रोजन एटम।",
+     "pins": [
+      {
+       "label": "1 equivalent",
+       "x": 62.0,
+       "y": 31.0,
+       "card": false,
+       "bubble": false
+      }
+     ],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 50,
+      "y": 50,
+      "scale": 1.06
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [
+      {
+       "text": "REDOX-EQUIVALENTS",
+       "do": "gone",
+       "on": "",
+       "x": 50,
+       "y": 14,
+       "parts": [],
+       "to": [],
+       "colour": ""
+      }
+     ],
+     "sketch": [
+      {
+       "id": "likh12-red",
+       "kind": "text",
+       "points": [
+        [
+         86.0,
+         63.0
+        ]
+       ],
+       "text": "RED",
+       "style": "gold",
+       "on": "Redox"
+      }
+     ],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "hush": true
+    },
+    {
+     "roman": "Ab us khaas molecule ka naam suno: NAD⁺.",
+     "voice": "अब उस खास मॉलिक्यूल का नाम सुनो: एन ए डी प्लस।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 50,
+      "y": 50,
+      "scale": 1.0
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [
+      {
+       "text": "NAD⁺",
+       "do": "show",
+       "on": "NAD⁺",
+       "x": 27,
+       "y": 36,
+       "parts": [],
+       "to": [],
+       "colour": ""
+      }
+     ],
+     "sketch": [],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "hush": true
+    },
+    {
+     "roman": "Iska poora naam nicotinamide adenine dinucleotide hai, aur NAD⁺ iska khaali roop hai, jo electron lene ko taiyaar rehta hai.",
+     "voice": "इसका पूरा नाम निकोटिनामाइड एडेनीन डाइन्यूक्लियोटाइड है, और एन ए डी प्लस इसका खाली रूप है, जो इलेक्ट्रॉन लेने को तैयार रहता है।",
+     "pins": [
+      {
+       "label": "khaali roop",
+       "x": 54.4,
+       "y": 55.0,
+       "card": false,
+       "bubble": false
+      }
+     ],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 50,
+      "y": 50,
+      "scale": 1.06
+     },
+     "moves": [
+      {
+       "what": "NAD⁺",
+       "colour": "gold",
+       "label": "",
+       "points": [
+        [
+         74.0,
+         59.0
+        ],
+        [
+         76.0,
+         52.0
+        ]
+       ],
+       "count": 1,
+       "ms": 4700,
+       "loop": false,
+       "to": "",
+       "by": "",
+       "size": 2.2,
+       "stay": true
+      }
+     ],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [
+      {
+       "text": "NAD⁺",
+       "do": "gone",
+       "on": "",
+       "x": 50,
+       "y": 14,
+       "parts": [],
+       "to": [],
+       "colour": ""
+      }
+     ],
+     "sketch": [
+      {
+       "id": "chamak14",
+       "kind": "ring",
+       "points": [
+        [
+         76.0,
+         52.0
+        ],
+        [
+         80.0,
+         52.0
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "on": "khaali"
+      },
+      {
+       "id": "area14",
+       "kind": "area",
+       "points": [
+        [
+         26.9,
+         79.4
+        ],
+        [
+         28.1,
+         80.0
+        ],
+        [
+         29.2,
+         85.8
+        ],
+        [
+         34.7,
+         89.2
+        ],
+        [
+         35.5,
+         94.2
+        ],
+        [
+         39.7,
+         94.4
+        ],
+        [
+         43.1,
+         97.8
+        ],
+        [
+         51.9,
+         96.7
+        ],
+        [
+         55.2,
+         98.3
+        ],
+        [
+         58.1,
+         94.7
+        ],
+        [
+         65.8,
+         93.1
+        ],
+        [
+         67.0,
+         90.0
+        ],
+        [
+         68.9,
+         92.2
+        ],
+        [
+         73.6,
+         92.2
+        ],
+        [
+         77.5,
+         85.6
+        ],
+        [
+         79.7,
+         84.7
+        ],
+        [
+         80.3,
+         80.3
+        ],
+        [
+         79.1,
+         76.4
+        ],
+        [
+         85.6,
+         68.3
+        ],
+        [
+         87.5,
+         57.2
+        ],
+        [
+         83.9,
+         47.8
+        ],
+        [
+         79.1,
+         46.4
+        ],
+        [
+         75.0,
+         53.6
+        ],
+        [
+         71.1,
+         53.1
+        ],
+        [
+         64.1,
+         42.8
+        ],
+        [
+         58.9,
+         45.0
+        ],
+        [
+         53.1,
+         55.0
+        ],
+        [
+         50.8,
+         45.0
+        ],
+        [
+         47.8,
+         41.9
+        ],
+        [
+         43.9,
+         41.9
+        ],
+        [
+         41.9,
+         44.4
+        ],
+        [
+         39.2,
+         44.4
+        ],
+        [
+         36.4,
+         51.4
+        ],
+        [
+         36.7,
+         54.4
+        ],
+        [
+         34.2,
+         58.6
+        ],
+        [
+         30.8,
+         57.5
+        ],
+        [
+         29.8,
+         59.2
+        ],
+        [
+         30.0,
+         62.8
+        ],
+        [
+         27.2,
+         69.7
+        ],
+        [
+         28.0,
+         71.7
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "on": "khaali"
+      }
+     ],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "hush": true
+    },
+    {
+     "roman": "Photosynthesis mein aapne NADP⁺ dekha tha; NAD⁺ uska hi bhai hai, bas ek phosphate kam.",
+     "voice": "फोटोसिंथेसिस में आपने एन ए डी पी प्लस देखा था; एन ए डी प्लस उसका ही भाई है, बस एक फॉस्फेट कम।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 34,
+      "y": 52,
+      "scale": 1.0
+     },
+     "moves": [
+      {
+       "what": "NADP+",
+       "colour": "gold",
+       "label": "",
+       "points": [
+        [
+         18.0,
+         57.0
+        ],
+        [
+         20.0,
+         50.0
+        ]
+       ],
+       "count": 1,
+       "ms": 3748,
+       "loop": false,
+       "to": "",
+       "by": "",
+       "size": 2.2,
+       "stay": true
+      }
+     ],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "prerequisite",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [
+      {
+       "id": "chamak15",
+       "kind": "ring",
+       "points": [
+        [
+         20.0,
+         50.0
+        ],
+        [
+         24.0,
+         50.0
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "on": "ek"
+      }
+     ],
+     "unsketch": [
+      {
+       "id": "area14",
+       "how": "fade",
+       "on": ""
+      },
+      {
+       "id": "chamak14",
+       "how": "fade",
+       "on": ""
+      }
+     ],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "hush": true
+    }
+   ],
+   "enter_at": {
+    "x": 59,
+    "y": 39
+   },
+   "frame": {
+    "things": [
+     [
+      55.8,
+      31.9,
+      74.4,
+      47.5
+     ],
+     [
+      25.2,
+      32.8,
+      56.2,
+      61.4
+     ],
+     [
+      55.8,
+      31.9,
+      74.4,
+      47.5
+     ],
+     [
+      55.8,
+      31.9,
+      74.4,
+      47.5
+     ],
+     [
+      56.4,
+      33.1,
+      86.6,
+      63.9
+     ],
+     [
+      56.4,
+      33.1,
+      86.6,
+      63.9
+     ],
+     [
+      56.4,
+      33.1,
+      86.6,
+      63.9
+     ],
+     [
+      56.4,
+      33.1,
+      86.6,
+      63.9
+     ],
+     [
+      56.4,
+      33.1,
+      86.6,
+      63.9
+     ]
+    ],
+    "subject": [
+     20.8,
+     31.9,
+     92.2,
+     98.3
+    ]
+   },
+   "split": {
+    "left": "NADP⁺",
+    "right": "NAD⁺"
+   }
+  },
+  {
+   "id": "S6",
+   "title": "Hydrogen atom paas se",
+   "key": "Do hydrogen mein do electron aur do proton hain.",
+   "covers": [
+    0
+   ],
+   "place": "Hydrogen atom paas se",
+   "aside": false,
+   "visual": {
+    "type": "cutaway",
+    "image_prompt": "16:9 photoreal structural-biology close-up at the scale of single atoms, inside a plant cell's watery cytoplasm: a much closer look at one end of a small sugar-phosphate molecule, as in a university biology textbook's illustration. At the left (x 4 to 28, y 26 to 72) the carbon-1 end of that molecule, its few atoms seen under a soft, matte, faintly translucent indigo electron-density surface, the far part gently out of focus, its rounded tip at x 25 y 44 facing the centre. At the right edge (x 82 to 100, y 32 to 64) a soft, pale magenta, out-of-focus edge of a second, larger molecule: the flat six-membered nicotinamide ring end of NAD⁺, seen at an angle. Between them a large open space of clear, pale blue-grey watery cytoplasm with a gentle sense of depth (x 30 to 80, y 12 to 80), completely empty: the film will show a single hydrogen atom there, big, with its proton and its electron cloud. No loose atoms, ions, electrons, particles or water molecules anywhere. The bottom 15 % of the picture is plain cytoplasm. Where each named place sits (the film draws these and writes their names later; here they are only empty space, draw no text): \"PGAL\": the molecule's rounded tip at x 23 y 44; \"Molecule\": the body of that molecule at x 11 y 58; \"Hydrogen atom\": open space at x 40 y 44, right beside the tip; \"Electron\": x 47 y 35, just above and to the right of it; \"H⁺\": x 42 y 57, just below it; \"bahar (hydrogen ke saath electron)\": the open space further right, x 63 y 42. Soft even natural light, no glow, no light rays, the left molecule's tip sharp. No text, no letters, no numbers, no labels, no arrows, no logos anywhere.",
+    "svg": "",
+    "library": "",
+    "same_as": "S4",
+    "turn": 0,
+    "steps": [],
+    "parts": []
+   },
+   "dive": {
+    "x": 59.0,
+    "y": 39.0
+   },
+   "enter": "",
+   "mood": "",
+   "sentences": [
+    {
+     "roman": "Do hydrogen mein do electron aur do proton hain.",
+     "voice": "दो हाइड्रोजन में दो इलेक्ट्रॉन और दो प्रोटॉन हैं।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 36,
+      "y": 46,
+      "scale": 1.6
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [
+      {
+       "id": "ring16",
+       "kind": "ring",
+       "points": [
+        [
+         39.0,
+         41.0
+        ],
+        [
+         45.5,
+         41.0
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "on": "electron",
+       "hand": true
+      }
+     ],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": []
+    }
+   ],
+   "frame": {
+    "things": [
+     [
+      14.5,
+      44.4,
+      21.7,
+      55.8
+     ]
+    ],
+    "subject": [
+     14.5,
+     44.4,
+     21.7,
+     55.8
+    ]
+   }
+  },
+  {
+   "id": "S7",
+   "title": "Molecule paas se",
+   "key": "NAD⁺ dono electron aur ek proton le leta hai, aur NADH ban jaata hai.",
+   "covers": [
+    0
+   ],
+   "place": "Molecule paas se",
+   "aside": false,
+   "visual": {
+    "type": "cutaway",
+    "image_prompt": "16:9 photoreal structural-biology close-up inside a plant cell's cytoplasm, at the scale of single molecules, seen from the side and a little from above (a three-quarter oblique view), as in a university biology textbook's illustration. In the lower half, slightly behind, the enzyme glyceraldehyde-3-phosphate dehydrogenase, a large protein of four similar subunits (x 20 to 82, y 50 to 82): its front subunit in full view, the other three fading softly behind it; a matte brown-violet molecular surface, soft, slightly irregular and faintly translucent, a little paler and in gentle soft focus so that what will come in front of it stands out. In the top of the front subunit, at its centre, an open, empty cleft, the active site (x 42 to 58, y 48 to 56); to the right of the cleft, on the same subunit, a long open groove, the NAD⁺ binding pocket (x 64 to 84, y 52 to 60), also empty. Everything above the enzyme is clear, pale, watery cytoplasm with a soft sense of depth (x 6 to 94, y 6 to 48); its top band (y 6 to 22) a little more watery and luminous, the fluid of the cell. The left side (x 8 to 30, y 22 to 76) is open cytoplasm. The top-right corner (x 80 to 94, y 4 to 20) is plain and empty. No loose small molecules, ions, atoms, oxygen or water molecules anywhere: the film adds its own. The bottom 15 % of the picture is plain soft cytoplasm with nothing important in it. Where each named place sits (the film draws these things and writes their names later; here they are only empty space, draw no text): the changing molecule's place, open, just above the cleft: \"PGAL\" and \"G3P\" (one molecule) at x 48 y 44, \"Carbon\" (its carbon chain) at x 44 y 47, \"PGAL ka carbon 1\" at x 55 y 42, \"PGAL ka oxidation\" at x 50 y 37, \"Hydrogen atom\" at x 57 y 35, \"PGAL se jaate hydrogen\" at x 63 y 33, \"1 equivalent\" at x 61 y 27, \"oxidation\" at x 42 y 37, \"OXIDATION = electron dena\" at x 36 y 30, \"O₂ ka nishaan\" at x 35 y 43, \"sugar\" at x 40 y 52, \"judta\" at x 51 y 53, \"PGAL ke paas\" at x 59 y 51; the taker's place, over the NAD⁺ groove: \"NAD⁺\", \"khaas molecule (NAD⁺)\", \"lene wala molecule\", \"lene wale molecule\" and \"NADH\" (one molecule, before and after) at x 75 y 46, \"khaali roop\" (its nicotinamide end, toward the cleft) at x 70 y 53, \"e-\" and \"Electron\" at x 67 y 41, \"reduction\" at x 76 y 37, \"REDUCTION = electron lena\" at x 79 y 29, \"kam\" at x 82 y 54, \"kam wali taraf\" at x 86 y 42; the open left side: \"ATP\" at x 15 y 30, \"NADP⁺\" at x 21 y 47, \"zyada wali taraf\" at x 12 y 46, \"zyada\" at x 27 y 56, \"ADP\" at x 15 y 64; the watery top band: \"Galat soch\" at x 23 y 13, \"O₂\" at x 15 y 17, \"Pᵢ\" and \"inorganic phosphate\" (a lone phosphate) at x 33 y 20, \"cytoplasm ka dravya\" at x 41 y 13, \"cytoplasm\" at x 50 y 13, \"upar: cytoplasm ka dravya (Pᵢ, paani)\" at x 60 y 13, \"H⁺\" (a freed proton drifting off) at x 68 y 21; the top-right corner: \"Hisaab-patti\" at x 87 y 11; below the cleft, over the enzyme's front: \"neeche: bana molecule\", \"BPGA\" and \"1,3 bisphosphoglyceric acid\" (the molecule made) at x 50 y 68, \"Energy ki chingari\" at x 43 y 61, \"carbon 1 ke phosphate ka jod\" at x 56 y 62, \"carbon 1 ka phosphate\" at x 61 y 68; the enzyme itself: \"Glyceraldehyde-3-phosphate dehydrogenase\" at its front-left lobe, x 32 y 70. Soft natural light, no glow, no light rays. No text, no letters, no numbers, no labels, no arrows, no logos anywhere.",
+    "svg": "",
+    "library": "",
+    "same_as": "S2",
+    "turn": 0,
+    "steps": [],
+    "parts": []
+   },
+   "dive": {
+    "x": -1,
+    "y": -1
+   },
+   "enter": "zoom_out",
+   "mood": "",
+   "sentences": [
+    {
+     "roman": "NAD⁺ dono electron aur ek proton le leta hai, aur NADH ban jaata hai.",
+     "voice": "एन ए डी प्लस दोनों इलेक्ट्रॉन और एक प्रोटॉन ले लेता है, और एन ए डी एच बन जाता है।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 72,
+      "y": 42,
+      "scale": 1.25
+     },
+     "moves": [
+      {
+       "what": "H2O",
+       "colour": "blue",
+       "label": "",
+       "points": [
+        [
+         10.0,
+         12.0
+        ],
+        [
+         30.0,
+         16.0
+        ],
+        [
+         52.0,
+         10.0
+        ],
+        [
+         74.0,
+         16.0
+        ],
+        [
+         90.0,
+         12.0
+        ]
+       ],
+       "count": 7,
+       "ms": 7000,
+       "loop": true,
+       "to": "",
+       "by": "",
+       "size": 0
+      }
+     ],
+     "grows": [],
+     "fuses": [],
+     "reacts": [
+      {
+       "inputs": [
+        {
+         "what": "NAD⁺",
+         "from": [
+          76.0,
+          52.0
+         ],
+         "came": "neeche: bana molecule se",
+         "road": []
+        },
+        {
+         "what": "e-",
+         "from": [
+          67.0,
+          43.0
+         ],
+         "came": "neeche: bana molecule se",
+         "road": []
+        },
+        {
+         "what": "H+",
+         "from": [
+          70.0,
+          22.0
+         ],
+         "came": "upar: cytoplasm ka dravya se",
+         "road": []
+        }
+       ],
+       "at": [
+        76.0,
+        52.0
+       ],
+       "outputs": [
+        {
+         "what": "NADH",
+         "to": [
+          76.0,
+          52.0
+         ]
+        }
+       ],
+       "label": "",
+       "ms": 3200,
+       "loop": false,
+       "leave": 0,
+       "size": 0
+      }
+     ],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "hush": true
+    },
+    {
+     "roman": "Bacha ek proton, yaani H⁺, cytoplasm mein chhoot jaata hai, isliye ise NADH + H⁺ likhte hain.",
+     "voice": "बचा एक प्रोटॉन, यानी एच प्लस, साइटोप्लाज़्म में छूट जाता है, इसलिए इसे एन ए डी एच प्लस एच प्लस लिखते हैं।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 50,
+      "y": 50,
+      "scale": 1.0
+     },
+     "moves": [
+      {
+       "what": "H+",
+       "colour": "gold",
+       "label": "",
+       "points": [
+        [
+         48.0,
+         54.0
+        ],
+        [
+         52.0,
+         18.0
+        ]
+       ],
+       "count": 1,
+       "ms": 5327,
+       "loop": false,
+       "to": "cytoplasm",
+       "by": "",
+       "size": 2.0,
+       "how": "uth"
+      }
+     ],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [
+      {
+       "text": "NADH + H⁺",
+       "do": "show",
+       "on": "NADH",
+       "x": 79.7,
+       "y": 30.6,
+       "parts": [],
+       "to": [],
+       "colour": ""
+      }
+     ],
+     "sketch": [],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "hush": true
+    }
+   ],
+   "enter_at": {
+    "x": 59,
+    "y": 39
+   },
+   "frame": {
+    "things": [
+     [
+      55.8,
+      31.9,
+      74.4,
+      47.5
+     ],
+     [
+      25.2,
+      32.8,
+      56.2,
+      61.4
+     ],
+     [
+      55.8,
+      31.9,
+      74.4,
+      47.5
+     ],
+     [
+      55.8,
+      31.9,
+      74.4,
+      47.5
+     ],
+     [
+      56.4,
+      33.1,
+      86.6,
+      63.9
+     ],
+     [
+      56.4,
+      33.1,
+      86.6,
+      63.9
+     ],
+     [
+      56.4,
+      33.1,
+      86.6,
+      63.9
+     ],
+     [
+      56.4,
+      33.1,
+      86.6,
+      63.9
+     ],
+     [
+      56.4,
+      33.1,
+      86.6,
+      63.9
+     ]
+    ],
+    "subject": [
+     20.8,
+     31.9,
+     92.2,
+     98.3
+    ]
+   },
+   "split": {
+    "left": "NADP⁺",
+    "right": "NAD⁺"
+   }
+  },
+  {
+   "id": "S8",
+   "title": "Kaarkhaana",
+   "key": "Kaarkhaane ki khaali trolley yahi NAD⁺ hai, aur bhari trolley NADH; uska maal electron hain, jo energy se bhare hain.",
+   "covers": [
+    0
+   ],
+   "place": "Kaarkhaana",
+   "aside": true,
+   "analogy": true,
+   "visual": {
+    "type": "cutaway",
+    "image_prompt": "16:9 photoreal 3D cutaway render, like a museum science diorama model, on a plain soft light-grey studio background, simple clear shapes, even studio light, everything sharp. A cut-open model of a small factory hall, seen from the side and a little from above, standing whole in the middle of the picture with room around it (the model from x 8 to x 92 and from y 8 to y 84; the bottom 15 % of the picture plain grey background). Back wall and floor in warm grey concrete; the front wall is cut away. In the left wall two open doorways, one above the other (x 9 to 14, y 28 to 42 and y 50 to 64). From the doorways one long grey conveyor belt on rollers runs to the right across the left half of the floor (x 14 to 47, y 49 to 54), carrying a few rounded brown parcels. Behind this belt stand five workers in a row (at x 18, 25, 32, 39 and 45), facing the camera, seen from the waist up, each in a blue work uniform and a plain yellow cap, faces and both hands clearly visible, hands resting on the belt. At x 47 to 53 the belt forks into two belts that run on to the right one behind the other: an upper belt (x 53 to 88, y 38 to 42) and a lower belt (x 53 to 88, y 58 to 62), each with five more workers in a row behind it, the same blue uniforms and yellow caps, facing the camera (upper-belt workers at x 58, 65, 72, 79 and 85 with heads near y 28; lower-belt workers at x 58, 65, 72, 79 and 85 with heads near y 48), faces clearly visible and apart. The first worker of the lower belt (x 58) holds a small softly glowing blue-white bundle over the belt. On the floor in front of the lower belt: a row of three small empty hand trolleys in pale magenta (x 49 to 60, y 68 to 76), and beside them one deep magenta hand trolley heaped with softly glowing blue-white round goods (x 62 to 70, y 66 to 77); one more empty pale magenta trolley stands beside the first worker of the upper belt (x 52, y 34). On the front floor at the left a small stand with orange metal hooks (x 17 to 25, y 64 to 72), and in the middle a round wicker basket full of plain gold coins with no marks (x 31 to 41, y 65 to 75). At the front right a blank black chalkboard on a low stand (x 74 to 90, y 64 to 80). At the right end both belts stop at the right wall, where three short paths lead out through three openings (x 86 to 92, y 36 to 62). Generic people, not any real or famous person. Where each named place sits (the film writes every name later; draw no text): \"do darwaze\": between the two doorways at x 11 y 46; \"maal\": a parcel on the first belt at x 22 y 50; \"chalti patti\": the first belt at x 34 y 53; \"das mazdoor\": the row of workers, at the middle worker of the first row, x 32 y 40; \"do patti\": the fork where the belt splits in two, x 50 y 51; \"Mazdoor\": the first worker of the lower belt, x 58 y 50; \"Electron\": the glowing bundle in his hands, x 61 y 58; \"Khaali trolley\": the row of empty pale magenta trolleys, x 54 y 72; \"Bhari trolley\": the full deep magenta trolley, x 66 y 74; \"trolley ka maal\": the glowing goods heaped on it, x 66 y 67; \"kunda\": the stand of orange hooks, x 21 y 68; \"ATP ka sikka\": the basket of gold coins, x 36 y 70; \"Hisaab-patti\": the blank chalkboard, x 82 y 72; \"aage teen raaste\": the three paths out at the right wall, x 89 y 49. No text, no letters, no numbers, no labels, no logos anywhere, no numbers on the caps.",
+    "svg": "",
+    "library": "",
+    "same_as": "",
+    "turn": 0,
+    "steps": [],
+    "parts": []
+   },
+   "dive": {
+    "x": -1,
+    "y": -1
+   },
+   "enter": "",
+   "mood": "",
+   "sentences": [
+    {
+     "roman": "Kaarkhaane ki khaali trolley yahi NAD⁺ hai, aur bhari trolley NADH; uska maal electron hain, jo energy se bhare hain.",
+     "voice": "कारखाने की खाली ट्रॉली यही एन ए डी प्लस है, और भरी ट्रॉली एन ए डी एच; उसका माल इलेक्ट्रॉन हैं, जो एनर्जी से भरे हैं।",
+     "pins": [
+      {
+       "label": "khaali trolley = NAD⁺",
+       "x": 50.5,
+       "y": 64.0,
+       "card": false,
+       "bubble": false
+      }
+     ],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 50,
+      "y": 50,
+      "scale": 1.06
+     },
+     "moves": [
+      {
+       "what": "dot",
+       "colour": "gold",
+       "label": "",
+       "points": [
+        [
+         11.0,
+         51.5
+        ],
+        [
+         20.0,
+         51.0
+        ],
+        [
+         42.0,
+         51.0
+        ],
+        [
+         48.0,
+         52.0
+        ],
+        [
+         53.0,
+         57.0
+        ],
+        [
+         86.0,
+         57.0
+        ]
+       ],
+       "count": 7,
+       "ms": 7000,
+       "loop": true,
+       "to": "",
+       "by": "",
+       "size": 0
+      },
+      {
+       "what": "e-",
+       "colour": "blue",
+       "label": "",
+       "points": [
+        [
+         54.0,
+         81.0
+        ],
+        [
+         47.5,
+         78.0
+        ]
+       ],
+       "count": 1,
+       "ms": 1600,
+       "loop": false,
+       "to": "Khaali trolley",
+       "by": "",
+       "size": 1.6,
+       "stay": true,
+       "how": "jama"
+      },
+      {
+       "what": "e-",
+       "colour": "blue",
+       "label": "",
+       "points": [
+        [
+         39.0,
+         81.0
+        ],
+        [
+         51.5,
+         79.5
+        ]
+       ],
+       "count": 1,
+       "ms": 1720,
+       "loop": false,
+       "to": "Khaali trolley",
+       "by": "",
+       "size": 1.6,
+       "stay": true,
+       "how": "jama"
+      },
+      {
+       "what": "e-",
+       "colour": "blue",
+       "label": "",
+       "points": [
+        [
+         32.5,
+         77.2
+        ],
+        [
+         43.5,
+         79.5
+        ]
+       ],
+       "count": 1,
+       "ms": 1840,
+       "loop": false,
+       "to": "Khaali trolley",
+       "by": "",
+       "size": 1.6,
+       "stay": true,
+       "how": "jama"
+      },
+      {
+       "what": "e-",
+       "colour": "blue",
+       "label": "",
+       "points": [
+        [
+         41.0,
+         69.0
+        ],
+        [
+         49.5,
+         75.0
+        ]
+       ],
+       "count": 1,
+       "ms": 1960,
+       "loop": false,
+       "to": "Khaali trolley",
+       "by": "",
+       "size": 1.6,
+       "stay": true,
+       "how": "jama"
+      },
+      {
+       "what": "e-",
+       "colour": "blue",
+       "label": "",
+       "points": [
+        [
+         56.0,
+         69.7
+        ],
+        [
+         45.0,
+         75.0
+        ]
+       ],
+       "count": 1,
+       "ms": 2080,
+       "loop": false,
+       "to": "Khaali trolley",
+       "by": "",
+       "size": 1.6,
+       "stay": true,
+       "how": "jama"
+      },
+      {
+       "what": "e-",
+       "colour": "blue",
+       "label": "",
+       "points": [
+        [
+         62.5,
+         78.8
+        ],
+        [
+         55.9,
+         76.5
+        ]
+       ],
+       "count": 1,
+       "ms": 2200,
+       "loop": false,
+       "to": "Khaali trolley",
+       "by": "",
+       "size": 1.6,
+       "stay": true,
+       "how": "jama"
+      }
+     ],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "use",
+     "real_time": "",
+     "to_step": -1,
+     "words": [
+      {
+       "text": "NAD⁺",
+       "do": "show",
+       "on": "NAD⁺",
+       "x": 18.8,
+       "y": 5.6,
+       "parts": [],
+       "to": [],
+       "colour": ""
+      },
+      {
+       "text": "NADH",
+       "do": "show",
+       "on": "NADH",
+       "x": 37.8,
+       "y": 5.6,
+       "parts": [],
+       "to": [],
+       "colour": ""
+      }
+     ],
+     "sketch": [
+      {
+       "id": "chamak19",
+       "kind": "sparkle",
+       "points": [
+        [
+         50.5,
+         75.0
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "on": "bhari"
+      }
+     ],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [
+      {
+       "kind": "chime",
+       "on": "bhari"
+      }
+     ],
+     "voices": [],
+     "hush": true
+    }
+   ],
+   "frame": {
+    "things": [
+     [
+      31.2,
+      50.3,
+      34.8,
+      53.6
+     ],
+     [
+      25.8,
+      42.5,
+      31.6,
+      50.0
+     ],
+     [
+      48.9,
+      43.6,
+      69.8,
+      56.1
+     ],
+     [
+      76.1,
+      65.3,
+      89.7,
+      78.6
+     ]
+    ],
+    "subject": [
+     1.9,
+     3.3,
+     98.3,
+     88.6
+    ]
+   }
+  },
+  {
+   "id": "S9",
+   "title": "Molecule paas se",
+   "key": "Isi kadam par cell ke dravya se ek akela phosphate bhi aakar PGAL par judta hai.",
+   "covers": [
+    0
+   ],
+   "place": "Molecule paas se",
+   "aside": false,
+   "visual": {
+    "type": "cutaway",
+    "image_prompt": "16:9 photoreal structural-biology close-up inside a plant cell's cytoplasm, at the scale of single molecules, seen from the side and a little from above (a three-quarter oblique view), as in a university biology textbook's illustration. In the lower half, slightly behind, the enzyme glyceraldehyde-3-phosphate dehydrogenase, a large protein of four similar subunits (x 20 to 82, y 50 to 82): its front subunit in full view, the other three fading softly behind it; a matte brown-violet molecular surface, soft, slightly irregular and faintly translucent, a little paler and in gentle soft focus so that what will come in front of it stands out. In the top of the front subunit, at its centre, an open, empty cleft, the active site (x 42 to 58, y 48 to 56); to the right of the cleft, on the same subunit, a long open groove, the NAD⁺ binding pocket (x 64 to 84, y 52 to 60), also empty. Everything above the enzyme is clear, pale, watery cytoplasm with a soft sense of depth (x 6 to 94, y 6 to 48); its top band (y 6 to 22) a little more watery and luminous, the fluid of the cell. The left side (x 8 to 30, y 22 to 76) is open cytoplasm. The top-right corner (x 80 to 94, y 4 to 20) is plain and empty. No loose small molecules, ions, atoms, oxygen or water molecules anywhere: the film adds its own. The bottom 15 % of the picture is plain soft cytoplasm with nothing important in it. Where each named place sits (the film draws these things and writes their names later; here they are only empty space, draw no text): the changing molecule's place, open, just above the cleft: \"PGAL\" and \"G3P\" (one molecule) at x 48 y 44, \"Carbon\" (its carbon chain) at x 44 y 47, \"PGAL ka carbon 1\" at x 55 y 42, \"PGAL ka oxidation\" at x 50 y 37, \"Hydrogen atom\" at x 57 y 35, \"PGAL se jaate hydrogen\" at x 63 y 33, \"1 equivalent\" at x 61 y 27, \"oxidation\" at x 42 y 37, \"OXIDATION = electron dena\" at x 36 y 30, \"O₂ ka nishaan\" at x 35 y 43, \"sugar\" at x 40 y 52, \"judta\" at x 51 y 53, \"PGAL ke paas\" at x 59 y 51; the taker's place, over the NAD⁺ groove: \"NAD⁺\", \"khaas molecule (NAD⁺)\", \"lene wala molecule\", \"lene wale molecule\" and \"NADH\" (one molecule, before and after) at x 75 y 46, \"khaali roop\" (its nicotinamide end, toward the cleft) at x 70 y 53, \"e-\" and \"Electron\" at x 67 y 41, \"reduction\" at x 76 y 37, \"REDUCTION = electron lena\" at x 79 y 29, \"kam\" at x 82 y 54, \"kam wali taraf\" at x 86 y 42; the open left side: \"ATP\" at x 15 y 30, \"NADP⁺\" at x 21 y 47, \"zyada wali taraf\" at x 12 y 46, \"zyada\" at x 27 y 56, \"ADP\" at x 15 y 64; the watery top band: \"Galat soch\" at x 23 y 13, \"O₂\" at x 15 y 17, \"Pᵢ\" and \"inorganic phosphate\" (a lone phosphate) at x 33 y 20, \"cytoplasm ka dravya\" at x 41 y 13, \"cytoplasm\" at x 50 y 13, \"upar: cytoplasm ka dravya (Pᵢ, paani)\" at x 60 y 13, \"H⁺\" (a freed proton drifting off) at x 68 y 21; the top-right corner: \"Hisaab-patti\" at x 87 y 11; below the cleft, over the enzyme's front: \"neeche: bana molecule\", \"BPGA\" and \"1,3 bisphosphoglyceric acid\" (the molecule made) at x 50 y 68, \"Energy ki chingari\" at x 43 y 61, \"carbon 1 ke phosphate ka jod\" at x 56 y 62, \"carbon 1 ka phosphate\" at x 61 y 68; the enzyme itself: \"Glyceraldehyde-3-phosphate dehydrogenase\" at its front-left lobe, x 32 y 70. Soft natural light, no glow, no light rays. No text, no letters, no numbers, no labels, no arrows, no logos anywhere.",
+    "svg": "",
+    "library": "",
+    "same_as": "S2",
+    "turn": 0,
+    "steps": [],
+    "parts": []
+   },
+   "dive": {
+    "x": -1,
+    "y": -1
+   },
+   "enter": "",
+   "mood": "",
+   "sentences": [
+    {
+     "roman": "Isi kadam par cell ke dravya se ek akela phosphate bhi aakar PGAL par judta hai.",
+     "voice": "इसी कदम पर सेल के द्रव्य से एक अकेला फॉस्फेट भी आकर पी जी ए एल पर जुड़ता है।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 48,
+      "y": 36,
+      "scale": 1.1
+     },
+     "moves": [
+      {
+       "what": "H2O",
+       "colour": "blue",
+       "label": "",
+       "points": [
+        [
+         10.0,
+         12.0
+        ],
+        [
+         30.0,
+         16.0
+        ],
+        [
+         52.0,
+         10.0
+        ],
+        [
+         74.0,
+         16.0
+        ],
+        [
+         90.0,
+         12.0
+        ]
+       ],
+       "count": 7,
+       "ms": 7000,
+       "loop": true,
+       "to": "",
+       "by": "",
+       "size": 0
+      },
+      {
+       "what": "Pi",
+       "colour": "gold",
+       "label": "",
+       "points": [
+        [
+         42.0,
+         13.0
+        ],
+        [
+         57.0,
+         45.0
+        ]
+       ],
+       "count": 1,
+       "ms": 5082,
+       "loop": false,
+       "to": "PGAL ka carbon 1",
+       "by": "",
+       "size": 2.0,
+       "how": "uth"
+      }
+     ],
+     "grows": [],
+     "fuses": [],
+     "reacts": [
+      {
+       "inputs": [
+        {
+         "what": "G3P",
+         "from": [
+          53.0,
+          47.0
+         ],
+         "came": "neeche: bana molecule se",
+         "road": []
+        },
+        {
+         "what": "Pi",
+         "from": [
+          33.0,
+          21.0
+         ],
+         "came": "upar: cytoplasm ka dravya se",
+         "road": []
+        }
+       ],
+       "at": [
+        57.0,
+        45.0
+       ],
+       "outputs": [
+        {
+         "what": "BPGA",
+         "to": [
+          55.0,
+          48.0
+         ]
+        }
+       ],
+       "label": "",
+       "ms": 4446,
+       "loop": false,
+       "leave": 0,
+       "size": 0
+      }
+     ],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "hush": true
+    },
+    {
+     "roman": "Aise akele phosphate ko, jo kisi molecule se juda nahi, inorganic phosphate kehte hain; chhote mein Pᵢ.",
+     "voice": "ऐसे अकेले फॉस्फेट को, जो किसी मॉलिक्यूल से जुड़ा नहीं, इनऑर्गेनिक फॉस्फेट कहते हैं; छोटे में पी आई।",
+     "pins": [
+      {
+       "label": "inorganic phosphate",
+       "x": 33.0,
+       "y": 21.0,
+       "card": false,
+       "bubble": false
+      },
+      {
+       "label": "Pᵢ",
+       "x": 50,
+       "y": 12,
+       "card": true,
+       "bubble": false
+      }
+     ],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 50,
+      "y": 50,
+      "scale": 1.0
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [
+      {
+       "id": "ring21",
+       "kind": "ring",
+       "points": [
+        [
+         33.0,
+         21.0
+        ],
+        [
+         39.5,
+         21.0
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "on": "inorganic",
+       "hand": true
+      }
+     ],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "hush": true
+    },
+    {
+     "roman": "Toh PGAL ka oxidation hota hai, Pᵢ judta hai, aur 1, 3-bisphosphoglycerate, yaani BPGA, banta hai.",
+     "voice": "तो पी जी ए एल का ऑक्सीडेशन होता है, पी आई जुड़ता है, और वन, थ्री बिसफॉस्फोग्लिसरेट, यानी बी पी जी ए, बनता है।",
+     "pins": [
+      {
+       "label": "judta",
+       "x": 56.0,
+       "y": 61.0,
+       "card": false,
+       "bubble": false
+      }
+     ],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 50,
+      "y": 50,
+      "scale": 1.06
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [
+      {
+       "inputs": [
+        {
+         "what": "G3P",
+         "from": [
+          53.0,
+          47.0
+         ],
+         "came": "",
+         "road": []
+        },
+        {
+         "what": "Pi",
+         "from": [
+          31.0,
+          33.0
+         ],
+         "came": "",
+         "road": []
+        },
+        {
+         "what": "NAD⁺",
+         "from": [
+          75.0,
+          33.0
+         ],
+         "came": "",
+         "road": []
+        }
+       ],
+       "at": [
+        53.0,
+        47.0
+       ],
+       "outputs": [
+        {
+         "what": "BPGA",
+         "to": [
+          38.0,
+          44.5
+         ]
+        },
+        {
+         "what": "NADH",
+         "to": [
+          68.0,
+          44.5
+         ]
+        },
+        {
+         "what": "H+",
+         "to": [
+          38.0,
+          57.5
+         ]
+        }
+       ],
+       "label": "",
+       "ms": 3600,
+       "loop": false,
+       "leave": 2.5,
+       "size": 1.8
+      }
+     ],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [
+      {
+       "text": "oxidation",
+       "do": "show",
+       "on": "oxidation",
+       "x": 79.7,
+       "y": 30.6,
+       "parts": [],
+       "to": [],
+       "colour": ""
+      },
+      {
+       "text": "BPGA",
+       "do": "show",
+       "on": "BPGA",
+       "x": 27,
+       "y": 36,
+       "parts": [],
+       "to": [],
+       "colour": ""
+      }
+     ],
+     "sketch": [],
+     "unsketch": [
+      {
+       "id": "ring21",
+       "how": "fade",
+       "on": ""
+      }
+     ],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "hush": true
+    },
+    {
+     "roman": "BPGA mein do phosphate hain, carbon 1 aur carbon 3 par, isliye naam 1, 3-bisphosphoglycerate.",
+     "voice": "बी पी जी ए में दो फॉस्फेट हैं, कार्बन वन और कार्बन थ्री पर, इसलिए नाम वन, थ्री बिसफॉस्फोग्लिसरेट।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 50,
+      "y": 50,
+      "scale": 1.0
+     },
+     "moves": [
+      {
+       "what": "BPGA",
+       "colour": "gold",
+       "label": "",
+       "points": [
+        [
+         53.0,
+         55.0
+        ],
+        [
+         55.0,
+         48.0
+        ]
+       ],
+       "count": 1,
+       "ms": 3748,
+       "loop": false,
+       "to": "",
+       "by": "",
+       "size": 2.2,
+       "stay": true
+      }
+     ],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [
+      {
+       "text": "oxidation",
+       "do": "gone",
+       "on": "",
+       "x": 50,
+       "y": 14,
+       "parts": [],
+       "to": [],
+       "colour": ""
+      },
+      {
+       "text": "BPGA",
+       "do": "gone",
+       "on": "",
+       "x": 50,
+       "y": 14,
+       "parts": [],
+       "to": [],
+       "colour": ""
+      }
+     ],
+     "sketch": [
+      {
+       "id": "chamak23",
+       "kind": "ring",
+       "points": [
+        [
+         55.0,
+         48.0
+        ],
+        [
+         59.0,
+         48.0
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "on": "carbon"
+      },
+      {
+       "id": "likh23-",
+       "kind": "text",
+       "points": [
+        [
+         62.0,
+         40.0
+        ]
+       ],
+       "text": "1",
+       "style": "gold",
+       "on": "1"
+      }
+     ],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "hush": true
+    },
+    {
+     "roman": "Dhyan do, yeh naya phosphate ATP se nahi aaya; is kadam par ek bhi ATP kharch nahi hua.",
+     "voice": "ध्यान दो, ये नया फॉस्फेट ए टी पी से नहीं आया; इस कदम पर एक भी ए टी पी खर्च नहीं हुआ।",
+     "pins": [
+      {
+       "label": "ATP",
+       "x": 14.0,
+       "y": 28.0,
+       "card": false,
+       "bubble": false
+      }
+     ],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 47,
+      "y": 28,
+      "scale": 1.0
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [
+      {
+       "id": "cross24",
+       "kind": "icon",
+       "points": [
+        [
+         14.0,
+         36.0
+        ]
+       ],
+       "style": "red",
+       "on": "ATP",
+       "icon": "x",
+       "size": 6,
+       "text": ""
+      }
+     ],
+     "unsketch": [
+      {
+       "id": "chamak23",
+       "how": "fade",
+       "on": ""
+      }
+     ],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "hush": true
+    },
+    {
+     "roman": "PGAL ke oxidation se jo energy nikli, usi se yeh phosphate juda; isliye yeh phosphate aage ADP par jaane ko taiyaar hai.",
+     "voice": "पी जी ए एल के ऑक्सीडेशन से जो एनर्जी निकली, उसी से ये फॉस्फेट जुड़ा; इसलिए ये फॉस्फेट आगे ए डी पी पर जाने को तैयार है।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 48,
+      "y": 49,
+      "scale": 1.1
+     },
+     "moves": [
+      {
+       "what": "spark",
+       "colour": "gold",
+       "label": "",
+       "points": [
+        [
+         55.0,
+         41.0
+        ],
+        [
+         59.0,
+         49.0
+        ]
+       ],
+       "count": 1,
+       "ms": 6555,
+       "loop": false,
+       "to": "carbon 1 ke phosphate ka jod",
+       "by": "",
+       "size": 2.0,
+       "how": "chhod"
+      }
+     ],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [
+      {
+       "id": "chamak25",
+       "kind": "sparkle",
+       "points": [
+        [
+         59.0,
+         49.0
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "on": "energy"
+      }
+     ],
+     "unsketch": [
+      {
+       "id": "cross24",
+       "how": "fade",
+       "on": ""
+      }
+     ],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "hush": true
+    }
+   ],
+   "frame": {
+    "things": [
+     [
+      55.8,
+      31.9,
+      74.4,
+      47.5
+     ],
+     [
+      25.2,
+      32.8,
+      56.2,
+      61.4
+     ],
+     [
+      55.8,
+      31.9,
+      74.4,
+      47.5
+     ],
+     [
+      55.8,
+      31.9,
+      74.4,
+      47.5
+     ],
+     [
+      56.4,
+      33.1,
+      86.6,
+      63.9
+     ],
+     [
+      56.4,
+      33.1,
+      86.6,
+      63.9
+     ],
+     [
+      56.4,
+      33.1,
+      86.6,
+      63.9
+     ],
+     [
+      56.4,
+      33.1,
+      86.6,
+      63.9
+     ],
+     [
+      56.4,
+      33.1,
+      86.6,
+      63.9
+     ]
+    ],
+    "subject": [
+     20.8,
+     31.9,
+     92.2,
+     98.3
+    ]
+   },
+   "split": {
+    "left": "NADP⁺",
+    "right": "NAD⁺"
+   }
+  },
+  {
+   "id": "S10",
+   "title": "Glycolysis figure",
+   "key": "Is figure mein yahi kadam hai: bagal ke teer par NAD⁺ andar jaata hai aur NADH + H⁺ bahar aata hai.",
+   "covers": [
+    0
+   ],
+   "place": "Glycolysis figure",
+   "aside": false,
+   "visual": {
+    "type": "cutaway",
+    "image_prompt": "16:9 clean flat scientific flow diagram in the style of a modern biology textbook figure: crisp vector shapes with very soft shading, on a plain white background, everything sharp. The whole figure stands in the middle with white room all around it: nothing above y 8 and nothing below y 78 (the bottom 20 % of the picture is plain white), nothing left of x 14 and nothing right of x 86. One vertical chain of stations joined by short thick blue downward arrows runs down the centre (station centres at x 48). Each station is a small, low rounded white tile with a thin blue-grey border (about 9 % of the picture wide and 4.5 % high) holding a tiny bead model: dark grey beads for carbons, joined in a row or a ring, and orange beads for phosphate groups. An orange bead is NEVER part of the ring or the row: it always hangs just below its grey bead on a short stick, so the grey beads can be counted on their own. Stations from the top: station 1 at y 11, a ring of six grey beads; station 2 at y 17, the same six-bead ring with one orange bead hanging below one bead; station 3 at y 23, a ring of five grey beads with one orange bead hanging below; station 4 at y 29, the five-bead ring with two orange beads hanging below, one at each side. The chain then splits: station 5 at x 48 y 36, a straight row of exactly three grey beads with one orange bead hanging below the right-hand bead; and on the right at x 74 y 33 a second tile of the same kind (a row of three grey beads, one orange bead hanging below the left-hand bead), joined to station 5 by a pair of thin blue arrows pointing opposite ways. Below station 5 a longer blue arrow (from y 39 to y 45); then every station is drawn as a PAIR of two identical tiles side by side, close together (centres at x 43 and x 53): station 6 at y 48, a row of exactly three grey beads with one orange bead hanging below the left bead AND one below the right bead (three grey beads, two orange beads); station 7 at y 55, three grey beads with one orange bead below the right bead; station 8 at y 61, three grey beads with one orange bead below the middle bead; station 9 at y 67, three grey beads, the middle one with an orange bead below it, and a short double line between the left and the middle bead; station 10 at y 73, three grey beads and no orange bead. Small orange curved side arrows sit just right of the blue arrows at the turns from station 1 to 2, 3 to 4, 6 to 7, 8 to 9 and 9 to 10, each with its tail coming in from the right and its head going back out to the right. At the turn from station 5 to station 6 there are two larger orange arrows: on the right, one curved arrow whose tail starts in open white space at x 64 y 40, well below and apart from the right-hand tile at x 74 y 33, touches the blue arrow at x 50 y 42, and whose head goes back out to the right, ending at x 64 y 46; and on the left, one small straight orange arrow from x 32 y 42 to the blue arrow at x 46 y 42. Nothing else is drawn. The space left of the stations (x 14 to 36) is plain white; the top-right corner (x 74 to 92, y 6 to 24) is a plain empty white area. Where each named place sits (the film writes every name later; draw no text): \"Glycolysis figure\": the upper chain at x 48 y 23; \"PGAL\": station 5 at x 48 y 36; \"PGAL ka mod\": the blue arrow from station 5 to station 6 at x 48 y 42; \"BPGA\": the pair of station 6 at x 48 y 48; \"2 × Triose bisphosphate (1,3 bisphosphoglyceric acid) (3C)\": the white space left of station 6 at x 24 y 49; \"NAD⁺\": the tail of the right orange arrow at x 64 y 40; \"NADH\": its head at x 64 y 46; \"NADH + H⁺ bahar\": just beyond that head at x 72 y 48; \"Pᵢ\": the tail of the left orange arrow at x 32 y 42. No text, no letters, no numbers, no labels, no symbols, no logos anywhere.",
+    "svg": "",
+    "library": "",
+    "same_as": "S1",
+    "turn": 0,
+    "steps": [],
+    "parts": []
+   },
+   "dive": {
+    "x": -1,
+    "y": -1
+   },
+   "enter": "",
+   "mood": "",
+   "sentences": [
+    {
+     "roman": "Is figure mein yahi kadam hai: bagal ke teer par NAD⁺ andar jaata hai aur NADH + H⁺ bahar aata hai.",
+     "voice": "इस फ़िगर में यही कदम है: बगल के तीर पर एन ए डी प्लस अंदर जाता है और एन ए डी एच प्लस एच प्लस बाहर आता है।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 57,
+      "y": 49,
+      "scale": 1.1
+     },
+     "moves": [
+      {
+       "what": "Pi",
+       "colour": "gold",
+       "label": "",
+       "points": [
+        [
+         61.5,
+         50.5
+        ],
+        [
+         50.0,
+         53.0
+        ],
+        [
+         73.5,
+         57.0
+        ]
+       ],
+       "count": 1,
+       "ms": 6310,
+       "loop": false,
+       "to": "NADH + H⁺ bahar",
+       "by": "",
+       "size": 2.0
+      }
+     ],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [
+      {
+       "id": "chamak26",
+       "kind": "sparkle",
+       "points": [
+        [
+         50.0,
+         26.5
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "on": "NAD⁺"
+      }
+     ],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": []
+    },
+    {
+     "roman": "Neeche ke molecule ka naam 2 × Triose bisphosphate hai, kyunki do PGAL se do BPGA bante hain.",
+     "voice": "नीचे के मॉलिक्यूल का नाम टू इनटू ट्रायोज़ बिसफॉस्फेट है, क्योंकि दो पी जी ए एल से दो बी पी जी ए बनते हैं।",
+     "pins": [
+      {
+       "label": "2 × Triose bisphosphate (1,3 bisphosphoglyceric acid) (3C)",
+       "x": 24.0,
+       "y": 59.0,
+       "card": false,
+       "bubble": false
+      }
+     ],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 50,
+      "y": 50,
+      "scale": 1.0
+     },
+     "moves": [
+      {
+       "what": "G3P",
+       "colour": "gold",
+       "label": "",
+       "points": [
+        [
+         38.5,
+         39.8
+        ],
+        [
+         47.0,
+         31.5
+        ]
+       ],
+       "count": 1,
+       "ms": 1600,
+       "loop": false,
+       "to": "",
+       "by": "",
+       "size": 1.6,
+       "stay": true
+      },
+      {
+       "what": "G3P",
+       "colour": "gold",
+       "label": "",
+       "points": [
+        [
+         55.5,
+         23.2
+        ],
+        [
+         51.0,
+         33.0
+        ]
+       ],
+       "count": 1,
+       "ms": 1720,
+       "loop": false,
+       "to": "",
+       "by": "",
+       "size": 1.6,
+       "stay": true
+      }
+     ],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50.0,
+      "y": 14.5,
+      "groups": [
+       {
+        "n": 2,
+        "label": "PGAL",
+        "colour": "gold"
+       }
+      ],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [
+      {
+       "text": "PGAL",
+       "do": "count",
+       "on": "2",
+       "x": 50.0,
+       "y": 8,
+       "parts": [
+        "0",
+        "2"
+       ],
+       "to": [],
+       "colour": "gold"
+      }
+     ],
+     "sketch": [],
+     "unsketch": [
+      {
+       "id": "chamak26",
+       "how": "fade",
+       "on": ""
+      }
+     ],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": []
+    }
+   ],
+   "abstract": true
+  },
+  {
+   "id": "S11",
+   "title": "Molecule paas se",
+   "key": "Triose teen carbon ki wajah se, par ab yeh sugar nahi, acid hai: 1,3 bisphosphoglyceric acid.",
+   "covers": [
+    0
+   ],
+   "place": "Molecule paas se",
+   "aside": false,
+   "visual": {
+    "type": "cutaway",
+    "image_prompt": "16:9 photoreal structural-biology close-up inside a plant cell's cytoplasm, at the scale of single molecules, seen from the side and a little from above (a three-quarter oblique view), as in a university biology textbook's illustration. In the lower half, slightly behind, the enzyme glyceraldehyde-3-phosphate dehydrogenase, a large protein of four similar subunits (x 20 to 82, y 50 to 82): its front subunit in full view, the other three fading softly behind it; a matte brown-violet molecular surface, soft, slightly irregular and faintly translucent, a little paler and in gentle soft focus so that what will come in front of it stands out. In the top of the front subunit, at its centre, an open, empty cleft, the active site (x 42 to 58, y 48 to 56); to the right of the cleft, on the same subunit, a long open groove, the NAD⁺ binding pocket (x 64 to 84, y 52 to 60), also empty. Everything above the enzyme is clear, pale, watery cytoplasm with a soft sense of depth (x 6 to 94, y 6 to 48); its top band (y 6 to 22) a little more watery and luminous, the fluid of the cell. The left side (x 8 to 30, y 22 to 76) is open cytoplasm. The top-right corner (x 80 to 94, y 4 to 20) is plain and empty. No loose small molecules, ions, atoms, oxygen or water molecules anywhere: the film adds its own. The bottom 15 % of the picture is plain soft cytoplasm with nothing important in it. Where each named place sits (the film draws these things and writes their names later; here they are only empty space, draw no text): the changing molecule's place, open, just above the cleft: \"PGAL\" and \"G3P\" (one molecule) at x 48 y 44, \"Carbon\" (its carbon chain) at x 44 y 47, \"PGAL ka carbon 1\" at x 55 y 42, \"PGAL ka oxidation\" at x 50 y 37, \"Hydrogen atom\" at x 57 y 35, \"PGAL se jaate hydrogen\" at x 63 y 33, \"1 equivalent\" at x 61 y 27, \"oxidation\" at x 42 y 37, \"OXIDATION = electron dena\" at x 36 y 30, \"O₂ ka nishaan\" at x 35 y 43, \"sugar\" at x 40 y 52, \"judta\" at x 51 y 53, \"PGAL ke paas\" at x 59 y 51; the taker's place, over the NAD⁺ groove: \"NAD⁺\", \"khaas molecule (NAD⁺)\", \"lene wala molecule\", \"lene wale molecule\" and \"NADH\" (one molecule, before and after) at x 75 y 46, \"khaali roop\" (its nicotinamide end, toward the cleft) at x 70 y 53, \"e-\" and \"Electron\" at x 67 y 41, \"reduction\" at x 76 y 37, \"REDUCTION = electron lena\" at x 79 y 29, \"kam\" at x 82 y 54, \"kam wali taraf\" at x 86 y 42; the open left side: \"ATP\" at x 15 y 30, \"NADP⁺\" at x 21 y 47, \"zyada wali taraf\" at x 12 y 46, \"zyada\" at x 27 y 56, \"ADP\" at x 15 y 64; the watery top band: \"Galat soch\" at x 23 y 13, \"O₂\" at x 15 y 17, \"Pᵢ\" and \"inorganic phosphate\" (a lone phosphate) at x 33 y 20, \"cytoplasm ka dravya\" at x 41 y 13, \"cytoplasm\" at x 50 y 13, \"upar: cytoplasm ka dravya (Pᵢ, paani)\" at x 60 y 13, \"H⁺\" (a freed proton drifting off) at x 68 y 21; the top-right corner: \"Hisaab-patti\" at x 87 y 11; below the cleft, over the enzyme's front: \"neeche: bana molecule\", \"BPGA\" and \"1,3 bisphosphoglyceric acid\" (the molecule made) at x 50 y 68, \"Energy ki chingari\" at x 43 y 61, \"carbon 1 ke phosphate ka jod\" at x 56 y 62, \"carbon 1 ka phosphate\" at x 61 y 68; the enzyme itself: \"Glyceraldehyde-3-phosphate dehydrogenase\" at its front-left lobe, x 32 y 70. Soft natural light, no glow, no light rays. No text, no letters, no numbers, no labels, no arrows, no logos anywhere.",
+    "svg": "",
+    "library": "",
+    "same_as": "S2",
+    "turn": 0,
+    "steps": [],
+    "parts": []
+   },
+   "dive": {
+    "x": -1,
+    "y": -1
+   },
+   "enter": "",
+   "mood": "",
+   "sentences": [
+    {
+     "roman": "Triose teen carbon ki wajah se, par ab yeh sugar nahi, acid hai: 1,3 bisphosphoglyceric acid.",
+     "voice": "ट्रायोज़ तीन कार्बन की वजह से, पर अब ये शुगर नहीं, एसिड है: वन थ्री बिसफॉस्फोग्लिसरिक एसिड।",
+     "pins": [
+      {
+       "label": "sugar",
+       "x": 45.0,
+       "y": 49.0,
+       "card": false,
+       "bubble": false
+      },
+      {
+       "label": "1,3 bisphosphoglyceric acid",
+       "x": 66.9,
+       "y": 50.8,
+       "card": false,
+       "bubble": false
+      }
+     ],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 50,
+      "y": 50,
+      "scale": 1.06
+     },
+     "moves": [
+      {
+       "what": "H2O",
+       "colour": "blue",
+       "label": "",
+       "points": [
+        [
+         10.0,
+         12.0
+        ],
+        [
+         30.0,
+         16.0
+        ],
+        [
+         52.0,
+         10.0
+        ],
+        [
+         74.0,
+         16.0
+        ],
+        [
+         90.0,
+         12.0
+        ]
+       ],
+       "count": 7,
+       "ms": 7000,
+       "loop": true,
+       "to": "",
+       "by": "",
+       "size": 0
+      }
+     ],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [
+      {
+       "text": "TRIOSE",
+       "do": "show",
+       "on": "Triose",
+       "x": 27,
+       "y": 36,
+       "parts": [],
+       "to": [],
+       "colour": ""
+      }
+     ],
+     "sketch": [
+      {
+       "id": "area28",
+       "kind": "area",
+       "points": [
+        [
+         25.6,
+         75.0
+        ],
+        [
+         27.7,
+         79.7
+        ],
+        [
+         27.0,
+         83.6
+        ],
+        [
+         33.9,
+         89.4
+        ],
+        [
+         36.1,
+         94.2
+        ],
+        [
+         42.5,
+         96.9
+        ],
+        [
+         52.3,
+         96.1
+        ],
+        [
+         54.5,
+         98.3
+        ],
+        [
+         59.8,
+         90.3
+        ],
+        [
+         61.6,
+         83.6
+        ],
+        [
+         71.1,
+         89.2
+        ],
+        [
+         78.9,
+         82.8
+        ],
+        [
+         80.5,
+         73.9
+        ],
+        [
+         85.6,
+         68.3
+        ],
+        [
+         86.7,
+         57.8
+        ],
+        [
+         83.6,
+         55.0
+        ],
+        [
+         84.8,
+         53.6
+        ],
+        [
+         83.3,
+         49.7
+        ],
+        [
+         79.2,
+         47.5
+        ],
+        [
+         76.9,
+         55.0
+        ],
+        [
+         71.4,
+         55.8
+        ],
+        [
+         71.7,
+         52.5
+        ],
+        [
+         75.0,
+         52.5
+        ],
+        [
+         76.9,
+         47.8
+        ],
+        [
+         74.5,
+         45.3
+        ],
+        [
+         73.0,
+         47.8
+        ],
+        [
+         70.0,
+         45.6
+        ],
+        [
+         66.6,
+         47.2
+        ],
+        [
+         64.7,
+         44.2
+        ],
+        [
+         59.7,
+         45.6
+        ],
+        [
+         53.1,
+         54.4
+        ],
+        [
+         51.1,
+         46.4
+        ],
+        [
+         45.9,
+         47.8
+        ],
+        [
+         45.0,
+         50.3
+        ],
+        [
+         36.1,
+         41.4
+        ],
+        [
+         35.5,
+         44.2
+        ],
+        [
+         33.0,
+         44.2
+        ],
+        [
+         30.9,
+         47.8
+        ],
+        [
+         31.7,
+         54.7
+        ],
+        [
+         33.6,
+         55.0
+        ],
+        [
+         33.4,
+         59.2
+        ],
+        [
+         30.3,
+         59.4
+        ],
+        [
+         31.2,
+         63.3
+        ],
+        [
+         30.3,
+         65.0
+        ],
+        [
+         28.4,
+         62.2
+        ],
+        [
+         26.6,
+         63.9
+        ],
+        [
+         25.8,
+         67.8
+        ],
+        [
+         27.2,
+         70.8
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "on": "carbon"
+      },
+      {
+       "id": "cross28",
+       "kind": "icon",
+       "points": [
+        [
+         55.0,
+         50.0
+        ]
+       ],
+       "style": "red",
+       "on": "acid",
+       "icon": "x",
+       "size": 6,
+       "text": ""
+      }
+     ],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "hush": true
+    },
+    {
+     "roman": "Yeh kaam glyceraldehyde-3-phosphate dehydrogenase karta hai; dehydrogenase yaani hydrogen hataane wala enzyme.",
+     "voice": "ये काम ग्लिसरैल्डिहाइड थ्री फॉस्फेट डिहाइड्रोजिनेज करता है; डिहाइड्रोजिनेज यानी हाइड्रोजन हटाने वाला एंज़ाइम।",
+     "pins": [
+      {
+       "label": "Glyceraldehyde-3-phosphate dehydrogenase",
+       "x": 36.0,
+       "y": 60.0,
+       "card": false,
+       "bubble": false
+      },
+      {
+       "label": "Hydrogen atom",
+       "x": 59.0,
+       "y": 33.0,
+       "card": false,
+       "bubble": false
+      }
+     ],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 50,
+      "y": 50,
+      "scale": 1.0
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [
+      {
+       "text": "TRIOSE",
+       "do": "gone",
+       "on": "",
+       "x": 50,
+       "y": 14,
+       "parts": [],
+       "to": [],
+       "colour": ""
+      },
+      {
+       "text": "DE-HYDROGEN-ASE",
+       "do": "show",
+       "on": "dehydrogenase",
+       "x": 73,
+       "y": 60,
+       "parts": [],
+       "to": [],
+       "colour": ""
+      }
+     ],
+     "sketch": [
+      {
+       "id": "area29",
+       "kind": "area",
+       "points": [
+        [
+         25.9,
+         73.3
+        ],
+        [
+         27.3,
+         74.2
+        ],
+        [
+         26.9,
+         80.3
+        ],
+        [
+         28.1,
+         80.8
+        ],
+        [
+         28.4,
+         85.0
+        ],
+        [
+         32.5,
+         89.2
+        ],
+        [
+         34.7,
+         94.4
+        ],
+        [
+         39.5,
+         94.4
+        ],
+        [
+         43.6,
+         98.1
+        ],
+        [
+         49.4,
+         96.7
+        ],
+        [
+         54.8,
+         98.6
+        ],
+        [
+         57.5,
+         95.3
+        ],
+        [
+         64.7,
+         93.9
+        ],
+        [
+         66.9,
+         90.8
+        ],
+        [
+         73.6,
+         91.9
+        ],
+        [
+         77.3,
+         85.8
+        ],
+        [
+         79.5,
+         85.0
+        ],
+        [
+         79.7,
+         74.4
+        ],
+        [
+         85.6,
+         68.6
+        ],
+        [
+         87.3,
+         55.8
+        ],
+        [
+         84.1,
+         48.1
+        ],
+        [
+         80.3,
+         46.4
+        ],
+        [
+         74.7,
+         53.6
+        ],
+        [
+         71.1,
+         53.1
+        ],
+        [
+         64.1,
+         42.8
+        ],
+        [
+         58.9,
+         45.0
+        ],
+        [
+         53.1,
+         55.0
+        ],
+        [
+         50.9,
+         45.3
+        ],
+        [
+         48.3,
+         42.2
+        ],
+        [
+         43.4,
+         42.2
+        ],
+        [
+         39.1,
+         44.7
+        ],
+        [
+         36.9,
+         49.7
+        ],
+        [
+         36.7,
+         54.4
+        ],
+        [
+         34.4,
+         58.6
+        ],
+        [
+         30.8,
+         57.5
+        ],
+        [
+         29.7,
+         59.4
+        ],
+        [
+         30.0,
+         63.1
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "on": "glyceraldehyde-3-phosphate"
+      },
+      {
+       "id": "likh29-hydrogen",
+       "kind": "text",
+       "points": [
+        [
+         64.0,
+         24.0
+        ]
+       ],
+       "text": "HYDROGEN",
+       "style": "gold",
+       "on": "hydrogen"
+      }
+     ],
+     "unsketch": [
+      {
+       "id": "area28",
+       "how": "fade",
+       "on": ""
+      },
+      {
+       "id": "cross28",
+       "how": "fade",
+       "on": ""
+      }
+     ],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "hush": true
+    }
+   ],
+   "frame": {
+    "things": [
+     [
+      55.8,
+      31.9,
+      74.4,
+      47.5
+     ],
+     [
+      25.2,
+      32.8,
+      56.2,
+      61.4
+     ],
+     [
+      55.8,
+      31.9,
+      74.4,
+      47.5
+     ],
+     [
+      55.8,
+      31.9,
+      74.4,
+      47.5
+     ],
+     [
+      56.4,
+      33.1,
+      86.6,
+      63.9
+     ],
+     [
+      56.4,
+      33.1,
+      86.6,
+      63.9
+     ],
+     [
+      56.4,
+      33.1,
+      86.6,
+      63.9
+     ],
+     [
+      56.4,
+      33.1,
+      86.6,
+      63.9
+     ],
+     [
+      56.4,
+      33.1,
+      86.6,
+      63.9
+     ]
+    ],
+    "subject": [
+     20.8,
+     31.9,
+     92.2,
+     98.3
+    ]
+   },
+   "split": {
+    "left": "NADP⁺",
+    "right": "NAD⁺"
+   }
+  },
+  {
+   "id": "S12",
+   "title": "Kaarkhaana",
+   "key": "Aur yeh kadam ek glucose ke liye do baar chalta hai, toh do NADH + H⁺ bante hain.",
+   "covers": [
+    0
+   ],
+   "place": "Kaarkhaana",
+   "aside": true,
+   "analogy": true,
+   "visual": {
+    "type": "cutaway",
+    "image_prompt": "16:9 photoreal 3D cutaway render, like a museum science diorama model, on a plain soft light-grey studio background, simple clear shapes, even studio light, everything sharp. A cut-open model of a small factory hall, seen from the side and a little from above, standing whole in the middle of the picture with room around it (the model from x 8 to x 92 and from y 8 to y 84; the bottom 15 % of the picture plain grey background). Back wall and floor in warm grey concrete; the front wall is cut away. In the left wall two open doorways, one above the other (x 9 to 14, y 28 to 42 and y 50 to 64). From the doorways one long grey conveyor belt on rollers runs to the right across the left half of the floor (x 14 to 47, y 49 to 54), carrying a few rounded brown parcels. Behind this belt stand five workers in a row (at x 18, 25, 32, 39 and 45), facing the camera, seen from the waist up, each in a blue work uniform and a plain yellow cap, faces and both hands clearly visible, hands resting on the belt. At x 47 to 53 the belt forks into two belts that run on to the right one behind the other: an upper belt (x 53 to 88, y 38 to 42) and a lower belt (x 53 to 88, y 58 to 62), each with five more workers in a row behind it, the same blue uniforms and yellow caps, facing the camera (upper-belt workers at x 58, 65, 72, 79 and 85 with heads near y 28; lower-belt workers at x 58, 65, 72, 79 and 85 with heads near y 48), faces clearly visible and apart. The first worker of the lower belt (x 58) holds a small softly glowing blue-white bundle over the belt. On the floor in front of the lower belt: a row of three small empty hand trolleys in pale magenta (x 49 to 60, y 68 to 76), and beside them one deep magenta hand trolley heaped with softly glowing blue-white round goods (x 62 to 70, y 66 to 77); one more empty pale magenta trolley stands beside the first worker of the upper belt (x 52, y 34). On the front floor at the left a small stand with orange metal hooks (x 17 to 25, y 64 to 72), and in the middle a round wicker basket full of plain gold coins with no marks (x 31 to 41, y 65 to 75). At the front right a blank black chalkboard on a low stand (x 74 to 90, y 64 to 80). At the right end both belts stop at the right wall, where three short paths lead out through three openings (x 86 to 92, y 36 to 62). Generic people, not any real or famous person. Where each named place sits (the film writes every name later; draw no text): \"do darwaze\": between the two doorways at x 11 y 46; \"maal\": a parcel on the first belt at x 22 y 50; \"chalti patti\": the first belt at x 34 y 53; \"das mazdoor\": the row of workers, at the middle worker of the first row, x 32 y 40; \"do patti\": the fork where the belt splits in two, x 50 y 51; \"Mazdoor\": the first worker of the lower belt, x 58 y 50; \"Electron\": the glowing bundle in his hands, x 61 y 58; \"Khaali trolley\": the row of empty pale magenta trolleys, x 54 y 72; \"Bhari trolley\": the full deep magenta trolley, x 66 y 74; \"trolley ka maal\": the glowing goods heaped on it, x 66 y 67; \"kunda\": the stand of orange hooks, x 21 y 68; \"ATP ka sikka\": the basket of gold coins, x 36 y 70; \"Hisaab-patti\": the blank chalkboard, x 82 y 72; \"aage teen raaste\": the three paths out at the right wall, x 89 y 49. No text, no letters, no numbers, no labels, no logos anywhere, no numbers on the caps.",
+    "svg": "",
+    "library": "",
+    "same_as": "S8",
+    "turn": 0,
+    "steps": [],
+    "parts": []
+   },
+   "dive": {
+    "x": -1,
+    "y": -1
+   },
+   "enter": "",
+   "mood": "",
+   "sentences": [
+    {
+     "roman": "Aur yeh kadam ek glucose ke liye do baar chalta hai, toh do NADH + H⁺ bante hain.",
+     "voice": "और ये कदम एक ग्लूकोज़ के लिए दो बार चलता है, तो दो एन ए डी एच प्लस एच प्लस बनते हैं।",
+     "pins": [
+      {
+       "label": "maal = glucose",
+       "x": 33.0,
+       "y": 47.0,
+       "card": false,
+       "bubble": false
+      }
+     ],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 50,
+      "y": 50,
+      "scale": 1.06
+     },
+     "moves": [
+      {
+       "what": "dot",
+       "colour": "gold",
+       "label": "",
+       "points": [
+        [
+         11.0,
+         51.5
+        ],
+        [
+         20.0,
+         51.0
+        ],
+        [
+         42.0,
+         51.0
+        ],
+        [
+         48.0,
+         52.0
+        ],
+        [
+         53.0,
+         57.0
+        ],
+        [
+         86.0,
+         57.0
+        ]
+       ],
+       "count": 7,
+       "ms": 7000,
+       "loop": true,
+       "to": "",
+       "by": "",
+       "size": 0
+      }
+     ],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [
+      {
+       "text": "NADH + H⁺: 2",
+       "do": "show",
+       "on": "NADH",
+       "x": 21.2,
+       "y": 5.6,
+       "parts": [],
+       "to": [],
+       "colour": ""
+      }
+     ],
+     "sketch": [],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "hush": true
+    }
+   ],
+   "frame": {
+    "things": [
+     [
+      31.2,
+      50.3,
+      34.8,
+      53.6
+     ],
+     [
+      25.8,
+      42.5,
+      31.6,
+      50.0
+     ],
+     [
+      48.9,
+      43.6,
+      69.8,
+      56.1
+     ],
+     [
+      76.1,
+      65.3,
+      89.7,
+      78.6
+     ]
+    ],
+    "subject": [
+     1.9,
+     3.3,
+     98.3,
+     88.6
+    ]
+   }
+  }
+ ]
+}
