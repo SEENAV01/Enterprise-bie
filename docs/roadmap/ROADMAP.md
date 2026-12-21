@@ -55,6 +55,27 @@ if 2 days tak la paaye on this current setup."
 - **Andar jao on his phone:** his "haan" (21 December): the demo runs for him on the phone browser. It becomes a BIE
   capability only when BIE makes it, in the first saancha.
 
+### Navin, 21 December 2026, 10:37 to 11:21 · One path: passed namune first (binding)
+
+His words (10:37): "Dusra option yeh ho sakta hai ek baar har cheej try kar lein ... script mein uske sath fir film mein
+phir game mein notes mein aawaj mein tutor wale kaam mein astra ki research mein usko ek do passed namuno tak bna lein
+taaki pta rahe ki ab jo karna hai wo kya karne ke liye karna hai"; (11:19) "Kitab aur courses wala kaam waise hi rahega
+... saancha kit ka kaam bhi balki passed demos se outputs se yeh pata lagega krna kya hai inme ... 2 2 chaoters par kaam
+karna sirf isiliye hai ki reserach kitab courses invention experiment saancha kit tools libraries banana jodna kis disha
+mein karna hai ... vlear ho"; (11:21) "Ab haan bolun tumhe kaam karne ke liye kaam par lago".
+
+1. **Namune:** one or two passed namune of every part of a book's making, on one heading (12.4.2, the ETS and ATP):
+   the script with every field the later parts need; one model of the heading (membrane, carriers, H⁺, O₂, ATP synthase)
+   whose rules are checked; the film from it with Andar jao and his voice; the game with conditions and experiments; the
+   Living Book notes; the tutor (levels 1-2) in film, game and notes; more languages; the exam pattern and question
+   bank. Each is first Claude's namuna (labelled a demo), passed by him, then made by BIE itself.
+2. **The books and courses work and the saancha-kit** as agreed before; the passed namune show what they must do.
+3. **Two chapters of each other subject**, only to make clear the direction of research, books, courses, invention,
+   experiments, the saancha-kit, tools and libraries for that subject.
+4. **Production.**
+
+Astra researches on its own throughout. Production work on hand (12.6 end to end) is finished first.
+
 ## Agreed on 17 December 2026 · Navin's consolidated decisions (binding)
 
 Navin, 17 December 2026, 05:23, after reviewing the list of his pending decisions with GPT-6.3 Astra: "BIE —
