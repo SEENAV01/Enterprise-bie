@@ -1,0 +1,25 @@
+{
+ "threads": 2,
+ "out": "/var/lib/bie/runs/w7-khel-126/work/cut",
+ "shots": [
+  {
+   "id": "khel",
+   "image": "/var/lib/bie/runs/w7-khel-126/work/film/pictures/railway.jpg",
+   "parts": [
+    {
+     "id": "gaadi",
+     "inside": [
+      [
+       22.5,
+       46.0
+      ]
+     ],
+     "outside": [],
+     "box": [],
+     "moves": true,
+     "molecule": false
+    }
+   ]
+  }
+ ]
+}

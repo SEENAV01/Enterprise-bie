@@ -1,0 +1,162 @@
+{
+ "deam_x_cooh": {
+  "hi": "Is line par acids bhare hain: pyruvic acid aur cycle ke acids. Isme nitrogen bilkul nahi hai.",
+  "dev": "इस लाइन पर एसिड्स भरे हैं: पाइरुविक एसिड और साइकिल के एसिड्स। इसमें नाइट्रोजन बिल्कुल नहीं है।"
+ },
+ "deam_x_p": {
+  "hi": "Mere paas phosphate hai hi nahi. Jo hissa fit nahi hota, woh mera nitrogen group hai.",
+  "dev": "मेरे पास फॉस्फेट है ही नहीं। जो हिस्सा फिट नहीं होता, वो मेरा नाइट्रोजन ग्रुप है।"
+ },
+ "deam_x_skel": {
+  "hi": "Mera skeleton hi to board karta hai! Sirf nitrogen wala hissa nikalta hai.",
+  "dev": "मेरा स्केलेटन ही तो बोर्ड करता है! सिर्फ़ नाइट्रोजन वाला हिस्सा निकलता है।"
+ },
+ "deam_h": {
+  "hi": "Hint: mujhe pyruvic acid se milao. Mere kis hisse mein woh atom hai jo pyruvic acid mein nahi?",
+  "dev": "हिंट: मुझे पाइरुविक एसिड से मिलाओ। मेरे किस हिस्से में वो एटम है जो पाइरुविक एसिड में नहीं?"
+ },
+ "deam_demo": {
+  "hi": "Mera amino group, NH₂, nikal jaata hai. Yahi deamination hai, aur bacha hua carbon skeleton board kar sakta hai.",
+  "dev": "मेरा अमीनो ग्रुप, एन एच टू, निकल जाता है। यही डीअमिनेशन है, और बचा हुआ कार्बन स्केलेटन बोर्ड कर सकता है।"
+ },
+ "s_deam": {
+  "hi": "De matlab hatana, amin matlab amino group: deamination. Line par nitrogen nahi chalta, isliye pehle mera NH₂ jaata hai.",
+  "dev": "डी मतलब हटाना, अमीन मतलब अमीनो ग्रुप: डीअमिनेशन। लाइन पर नाइट्रोजन नहीं चलता, इसलिए पहले मेरा एन एच टू जाता है।"
+ },
+ "ala_q": {
+  "hi": "Mera amino group chala gaya. Mere carbon skeleton ko us station par le jao jiska molecule usse match kare.",
+  "dev": "मेरा अमीनो ग्रुप चला गया। मेरे कार्बन स्केलेटन को उस स्टेशन पर ले जाओ जिसका मॉलिक्यूल उससे मैच करे।"
+ },
+ "ala_x_acoa": {
+  "hi": "Acetyl CoA do carbon ka tukda hai. Mere skeleton mein teen carbon hain.",
+  "dev": "एसिटाइल को ए दो कार्बन का टुकड़ा है। मेरे स्केलेटन में तीन कार्बन हैं।"
+ },
+ "ala_x_pgal": {
+  "hi": "PGAL ke paas phosphate hai, aur mere skeleton mein nahi.",
+  "dev": "पी जी ए एल के पास फॉस्फेट है, और मेरे स्केलेटन में नहीं।"
+ },
+ "ala_x_krebs": {
+  "hi": "Kuch amino acids cycle mein board karte hain, par mera skeleton uske kisi acid jaisa nahi.",
+  "dev": "कुछ अमीनो एसिड्स साइकिल में बोर्ड करते हैं, पर मेरा स्केलेटन उसके किसी एसिड जैसा नहीं।"
+ },
+ "ala_x_akg": {
+  "hi": "Us cycle acid mein paanch carbon hain. Mera skeleton bahut chhota hai.",
+  "dev": "उस साइकिल एसिड में पाँच कार्बन हैं। मेरा स्केलेटन बहुत छोटा है।"
+ },
+ "ala_x_oaa": {
+  "hi": "Us cycle acid mein chaar carbon hain. Mere mein teen hain.",
+  "dev": "उस साइकिल एसिड में चार कार्बन हैं। मेरे में तीन हैं।"
+ },
+ "ala_x_g6p": {
+  "hi": "Us stop par chhe carbon wali sugars hain. Mere skeleton mein sirf teen carbon hain.",
+  "dev": "उस स्टॉप पर छह कार्बन वाली शुगर्स हैं। मेरे स्केलेटन में सिर्फ़ तीन कार्बन हैं।"
+ },
+ "ala_x_any": {
+  "hi": "Wahan nahi. Mera skeleton station ke molecule se bilkul match hona chahiye.",
+  "dev": "वहाँ नहीं। मेरा स्केलेटन स्टेशन के मॉलिक्यूल से बिल्कुल मैच होना चाहिए।"
+ },
+ "ala_h": {
+  "hi": "Hint: mere skeleton mein teen carbon hain aur phosphate nahi. Kis station ka molecule bilkul aisa hai?",
+  "dev": "हिंट: मेरे स्केलेटन में तीन कार्बन हैं और फॉस्फेट नहीं। किस स्टेशन का मॉलिक्यूल बिल्कुल ऐसा है?"
+ },
+ "ala_demo": {
+  "hi": "NH₂ ke bina alanine ka skeleton mere jaisa hai, isliye woh yahan pyruvic acid ban kar board karta hai.",
+  "dev": "एन एच टू के बिना एलानिन का स्केलेटन मेरे जैसा है, इसलिए वो यहाँ पाइरुविक एसिड बनकर बोर्ड करता है।"
+ },
+ "b_prot": {
+  "hi": "Proteases proteins ko tod dete hain. Phir har amino acid, deamination ke baad, apni banaavat ke hisaab se Krebs' cycle ke andar kisi jagah, ya pyruvate ya acetyl CoA ban kar, raaste mein judta hai.",
+  "dev": "प्रोटिएज़ेज़ प्रोटीन्स को तोड़ देते हैं। फिर हर अमीनो एसिड, डीअमिनेशन के बाद, अपनी बनावट के हिसाब से क्रेब्स साइकिल के अंदर किसी जगह, या पाइरुवेट या एसिटाइल को ए बनकर, रास्ते में जुड़ता है।"
+ },
+ "s_ala": {
+  "hi": "Har amino acid wahan board karta hai jahan uska skeleton match kare: kuch mere roop mein, kuch acetyl CoA ban kar, kuch cycle ke andar.",
+  "dev": "हर अमीनो एसिड वहाँ बोर्ड करता है जहाँ उसका स्केलेटन मैच करे: कुछ मेरे रूप में, कुछ एसिटाइल को ए बनकर, कुछ साइकिल के अंदर।"
+ },
+ "glu_q": {
+  "hi": "Glutamic acid bhi apna amino group chhod deta hai. Uska skeleton kahan board karega?",
+  "dev": "ग्लूटामिक एसिड भी अपना अमीनो ग्रुप छोड़ देता है। उसका स्केलेटन कहाँ बोर्ड करेगा?"
+ },
+ "glu_x_oaa": {
+  "hi": "Oxaloacetic acid bhi cycle ka stop hai, par uska skeleton aspartic acid se match karta hai, glutamic acid se nahi.",
+  "dev": "ऑक्सैलोएसिटिक एसिड भी साइकिल का स्टॉप है, पर उसका स्केलेटन एस्पार्टिक एसिड से मैच करता है, ग्लूटामिक एसिड से नहीं।"
+ },
+ "glu_x_pyr": {
+  "hi": "Yeh alanine ka stop hai. Glutamic acid ka skeleton cycle ke andar jaata hai.",
+  "dev": "ये एलानिन का स्टॉप है। ग्लूटामिक एसिड का स्केलेटन साइकिल के अंदर जाता है।"
+ },
+ "glu_x_acoa": {
+  "hi": "Glutamic acid do carbon ke tukdon mein nahi kat-ta. Uska poora skeleton cycle ke andar board karta hai.",
+  "dev": "ग्लूटामिक एसिड दो कार्बन के टुकड़ों में नहीं कटता। उसका पूरा स्केलेटन साइकिल के अंदर बोर्ड करता है।"
+ },
+ "glu_h": {
+  "hi": "Hint: naam zor se bolo. Kaunsa cycle acid glutamic acid jaisa sunai deta hai?",
+  "dev": "हिंट: नाम ज़ोर से बोलो। कौन सा साइकिल एसिड ग्लूटामिक एसिड जैसा सुनाई देता है?"
+ },
+ "glu_demo": {
+  "hi": "Amino group ke bina glutamic acid main hoon, α-ketoglutaric acid. Skeleton same hai, isliye yahin board karta hai.",
+  "dev": "अमीनो ग्रुप के बिना ग्लूटामिक एसिड मैं हूँ, अल्फ़ा कीटोग्लूटैरिक एसिड। स्केलेटन सेम है, इसलिए यहीं बोर्ड करता है।"
+ },
+ "asp_q": {
+  "hi": "Aspartic acid bhi apna amino group chhod deta hai. Uska skeleton kahan board karega?",
+  "dev": "एस्पार्टिक एसिड भी अपना अमीनो ग्रुप छोड़ देता है। उसका स्केलेटन कहाँ बोर्ड करेगा?"
+ },
+ "asp_x_akg": {
+  "hi": "Mera skeleton glutamic acid se match karta hai, aspartic acid se nahi.",
+  "dev": "मेरा स्केलेटन ग्लूटामिक एसिड से मैच करता है, एस्पार्टिक एसिड से नहीं।"
+ },
+ "asp_x_pyr": {
+  "hi": "Yeh alanine ka stop hai. Aspartic acid ka skeleton cycle ke andar jaata hai.",
+  "dev": "ये एलानिन का स्टॉप है। एस्पार्टिक एसिड का स्केलेटन साइकिल के अंदर जाता है।"
+ },
+ "asp_x_acoa": {
+  "hi": "Aspartic acid do carbon ke tukdon mein nahi kat-ta. Uska skeleton cycle ke andar board karta hai.",
+  "dev": "एस्पार्टिक एसिड दो कार्बन के टुकड़ों में नहीं कटता। उसका स्केलेटन साइकिल के अंदर बोर्ड करता है।"
+ },
+ "asp_h": {
+  "hi": "Hint: aspartic acid mein chaar carbon hain. Kis cycle acid mein bhi chaar carbon hain?",
+  "dev": "हिंट: एस्पार्टिक एसिड में चार कार्बन हैं। किस साइकिल एसिड में भी चार कार्बन हैं?"
+ },
+ "asp_demo": {
+  "hi": "Amino group ke bina aspartic acid oxaloacetic acid hai, isliye woh cycle ke usi stop par board karta hai.",
+  "dev": "अमीनो ग्रुप के बिना एस्पार्टिक एसिड ऑक्सैलोएसिटिक एसिड है, इसलिए वो साइकिल के उसी स्टॉप पर बोर्ड करता है।"
+ },
+ "s_glu2": {
+  "hi": "Glutamic acid ka skeleton mujhse match karta hai, aur aspartic acid ka oxaloacetic acid se, jo cycle par mera padosi hai.",
+  "dev": "ग्लूटामिक एसिड का स्केलेटन मुझसे मैच करता है, और एस्पार्टिक एसिड का ऑक्सैलोएसिटिक एसिड से, जो साइकिल पर मेरा पड़ोसी है।"
+ },
+ "co2_q": {
+  "hi": "Ab main acetyl CoA banta hoon: teen carbon andar, do carbon bahar. Is step par mujhse kya nikalta hai?",
+  "dev": "अब मैं एसिटाइल को ए बनता हूँ: तीन कार्बन अंदर, दो कार्बन बाहर। इस स्टेप पर मुझसे क्या निकलता है?"
+ },
+ "co2_x_h2o": {
+  "hi": "Paani yahan nahi banta. Woh ETS ke end mein banta hai, jab oxygen electrons aur H⁺ leti hai.",
+  "dev": "पानी यहाँ नहीं बनता। वो ई टी एस के एंड में बनता है, जब ऑक्सीजन इलेक्ट्रॉन्स और एच प्लस लेती है।"
+ },
+ "co2_x_o2": {
+  "hi": "Oxygen yahan bahar nahi nikalti. Woh ETS ke end mein andar li jaati hai, paani banane ke liye.",
+  "dev": "ऑक्सीजन यहाँ बाहर नहीं निकलती। वो ई टी एस के एंड में अंदर ली जाती है, पानी बनाने के लिए।"
+ },
+ "co2_x_glu": {
+  "hi": "Glucose se to yeh safar shuru hua tha. Yahan kuch bhi wapas glucose nahi banta.",
+  "dev": "ग्लूकोज़ से तो ये सफ़र शुरू हुआ था। यहाँ कुछ भी वापस ग्लूकोज़ नहीं बनता।"
+ },
+ "co2_h": {
+  "hi": "Hint: ek carbon do oxygen ke saath mujhse nikalta hai, us gas ke roop mein jo tum saans mein chhodte ho.",
+  "dev": "हिंट: एक कार्बन दो ऑक्सीजन के साथ मुझसे निकलता है, उस गैस के रूप में जो तुम साँस में छोड़ते हो।"
+ },
+ "co2_demo": {
+  "hi": "CO₂ nikalti hai! Har pyruvic acid ek carbon CO₂ ke roop mein de deta hai aur acetyl CoA ban jaata hai.",
+  "dev": "सीओटू निकलती है! हर पाइरुविक एसिड एक कार्बन सीओटू के रूप में दे देता है और एसिटाइल को ए बन जाता है।"
+ },
+ "b_co2": {
+  "hi": "Pyruvic acid mitochondria ke andar jaata hai, wahan acetyl CoA banta hai aur CO₂ bahar nikalti hai.",
+  "dev": "पाइरुविक एसिड माइटोकॉन्ड्रिया के अंदर जाता है, वहाँ एसिटाइल को ए बनता है और सीओटू बाहर निकलती है।"
+ },
+ "s_co2": {
+  "hi": "Ek glucose se do pyruvic acid bane, to do CO₂ pehle hi nikal chuki hain. Baaki chaar carbon do acetyl CoA ban kar aage chalte hain.",
+  "dev": "एक ग्लूकोज़ से दो पाइरुविक एसिड बने, तो दो सीओटू पहले ही निकल चुकी हैं। बाकी चार कार्बन दो एसिटाइल को ए बनकर आगे चलते हैं।"
+ },
+ "sb_q": {
+  "hi": "Ugte hue beej ko apne tel se energy chahiye. Acetyl tukdon ke liye mera switch set karo: unhe kahan jaana chahiye?",
+  "dev": "उगते हुए बीज को अपने तेल से एनर्जी चाहिए। एसिटाइल टुकड़ों के लिए मेरा स्विच सेट करो: उन्हें कहाँ जाना चाहिए?"
+ }
+}

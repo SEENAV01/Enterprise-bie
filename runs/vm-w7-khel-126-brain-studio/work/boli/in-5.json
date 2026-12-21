@@ -1,0 +1,162 @@
+{
+ "wg_x2": {
+  "who": "Carbon riders",
+  "en": "A sprouting seed has no green leaves yet. It lives on its own oil."
+ },
+ "wg_x3": {
+  "who": "Gaadi",
+  "en": "No need to become glucose: fatty acids are cut straight into acetyl CoA pieces and burned."
+ },
+ "wg_h": {
+  "who": "Gaadi",
+  "en": "Hint: the gate is on the road out to the factory. Is a fatty acid's road into the line the same road?"
+ },
+ "wg_demo": {
+  "who": "Gaadi",
+  "en": "Yes! The gate only stops acetyl CoA from leaving. Fatty acids still come in as acetyl CoA and are burned."
+ },
+ "s_mend": {
+  "who": "Factory",
+  "en": "Gate open again! The acetyl pieces come back to me, and building goes on."
+ },
+ "count_q": {
+  "who": "Factory",
+  "en": "Palmitic acid is a common fatty acid with 16 carbons. Load the scale with just enough to build one chain."
+ },
+ "count_more": {
+  "who": "Factory",
+  "en": "Too many! 8 pieces of 2 carbons already make 16."
+ },
+ "count_less": {
+  "who": "Factory",
+  "en": "Not enough yet. A 16-carbon chain needs more two-carbon pieces."
+ },
+ "count_x_pyr": {
+  "who": "Factory",
+  "en": "Pyruvic acid is a three-carbon piece. A chain built in twos cannot use it."
+ },
+ "count_x_glu": {
+  "who": "Factory",
+  "en": "A whole glucose cannot join a chain. It must be broken down to acetyl CoA first."
+ },
+ "count_h": {
+  "who": "Factory",
+  "en": "Hint: each piece brings 2 carbons. How many 2s make 16?"
+ },
+ "count_demo": {
+  "who": "Factory",
+  "en": "8 acetyl CoA: 8 pieces × 2 carbons = 16 carbons, one palmitic acid chain."
+ },
+ "s_count": {
+  "who": "Factory",
+  "en": "Eight two-carbon pieces make the 16-carbon chain. Joining small pieces into a big molecule is synthesis."
+ },
+ "g4_q": {
+  "who": "Factory",
+  "en": "I need 8 acetyl CoA for one chain. How many glucose must the seed break down to get them?"
+ },
+ "g4_x_8": {
+  "who": "Factory",
+  "en": "Each glucose gives two acetyl CoA, so 8 glucose would give 16."
+ },
+ "g4_x_2": {
+  "who": "Factory",
+  "en": "2 glucose give only 4 acetyl CoA, half of what I need."
+ },
+ "g4_x_16": {
+  "who": "Factory",
+  "en": "16 is the number of carbons in my chain, not the number of glucose."
+ },
+ "g4_h": {
+  "who": "Factory",
+  "en": "Hint: one glucose gives two pyruvic acids, and each pyruvic acid gives one acetyl CoA."
+ },
+ "g4_demo": {
+  "who": "Factory",
+  "en": "4 glucose! Each gives 2 pyruvic acids, and each pyruvic acid gives 1 acetyl CoA: 4 × 2 = 8."
+ },
+ "s_g4": {
+  "who": "Acetyl CoA",
+  "en": "4 glucose bring 24 carbons. 16 ride on in 8 acetyl CoA, and 8 leave as CO₂ at this very step."
+ },
+ "og_q": {
+  "who": "Factory",
+  "en": "My chains are ready. Oil is fatty acids joined to glycerol. From which stop of the line is that glycerol made?"
+ },
+ "og_x_acoa": {
+  "who": "Factory",
+  "en": "Acetyl CoA gave me the chains. Glycerol needs a three-carbon piece."
+ },
+ "og_x_pyr": {
+  "who": "Factory",
+  "en": "Pyruvic acid lies further down the line. Glycerol comes from a three-carbon sugar-phosphate."
+ },
+ "og_x_g6p": {
+  "who": "Factory",
+  "en": "That is a six-carbon sugar. Glycerol has only three carbons."
+ },
+ "og_h": {
+  "who": "Factory",
+  "en": "Hint: glycerol boarded through one stop on its way to PGAL. Go back the same way."
+ },
+ "og_demo": {
+  "who": "DHAP",
+  "en": "From me, DHAP, PGAL's partner. Glycerol came in through me, and the seed turns me back into glycerol."
+ },
+ "s_oil": {
+  "who": "Factory",
+  "en": "Fatty-acid chains + glycerol = oil! That is how the leaf's sugar ended up as oil in the mustard seed."
+ },
+ "wo_q": {
+  "who": "Carbon riders",
+  "en": "Mustard, groundnut and sesame seeds all store oil, not starch. Why oil?"
+ },
+ "wo_x_o": {
+  "who": "Carbon riders",
+  "en": "Burning oil fully still needs oxygen: its pieces go round the cycle just like glucose's."
+ },
+ "wo_x_n": {
+  "who": "Carbon riders",
+  "en": "A sprouting seed does break its oil down. It lives on it before it has green leaves."
+ },
+ "wo_x_z": {
+  "who": "Carbon riders",
+  "en": "Every step of breaking oil down uses enzymes, just as it does for sugar."
+ },
+ "wo_h": {
+  "who": "Carbon riders",
+  "en": "Hint: a tiny seed has little room. What would you pack for a long trip in a small bag?"
+ },
+ "wo_demo": {
+  "who": "Carbon riders",
+  "en": "Energy! A gram of oil holds more than twice the energy of a gram of starch: lots of fuel in a little space."
+ },
+ "s_wo": {
+  "who": "Carbon riders",
+  "en": "So a sprouting mustard seed, with no green leaves yet, lives on this oil, and its pieces board at acetyl CoA again."
+ },
+ "gm_q": {
+  "who": "α-Ketoglutaric acid",
+  "en": "Proteins are built through this line too. If an amino group joins me, which amino acid do I become?"
+ },
+ "gm_x_ala": {
+  "who": "α-Ketoglutaric acid",
+  "en": "Alanine has pyruvic acid's skeleton, not mine."
+ },
+ "gm_x_asp": {
+  "who": "α-Ketoglutaric acid",
+  "en": "Aspartic acid has oxaloacetic acid's skeleton, not mine."
+ },
+ "gm_x_fa": {
+  "who": "α-Ketoglutaric acid",
+  "en": "A fatty acid has no amino group at all, so adding one cannot make it."
+ },
+ "gm_h": {
+  "who": "α-Ketoglutaric acid",
+  "en": "Hint: undo deamination. Which amino acid lost its amino group and became me?"
+ },
+ "gm_demo": {
+  "who": "α-Ketoglutaric acid",
+  "en": "Glutamic acid! Add an amino group to me and glutamic acid forms. Take it away and I come back."
+ }
+}

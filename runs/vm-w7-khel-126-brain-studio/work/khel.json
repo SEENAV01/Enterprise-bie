@@ -1,0 +1,3270 @@
+{
+ "schema": "bie.khel/1",
+ "units": "percent",
+ "id": "12.6",
+ "section": "12.6",
+ "title": "12.6 Amphibolic Pathway: the two-way railway",
+ "book_name": "NCERT · Biology XI · Ch 12",
+ "title_card": {
+  "kicker": "BIE · XI, 12.6 Amphibolic Pathway",
+  "text": "Help Gaadi carry carbon riders on respiration's railway.\nFind where each rider boards, and where carbons get off to build oil.",
+  "legend": [
+   {
+    "kind": "pair",
+    "t": "C = carbon riders"
+   },
+   {
+    "kind": "bead",
+    "t": "1 moti = 1 CO₂"
+   }
+  ],
+  "note": "Game target: 1 oil + 1 glutamic acid. That is the game's goal, not a seed's real amounts; and the railway is a memory map: a cell has enzymes, not tracks."
+ },
+ "cast": {
+  "gaadi": {
+   "name": "Gaadi",
+   "colour": "#1c3f94",
+   "voice": "big"
+  },
+  "factory": {
+   "name": "Factory",
+   "colour": "#a61e4d",
+   "voice": "calm"
+  },
+  "acoa": {
+   "name": "Acetyl CoA",
+   "colour": "#d9480f",
+   "voice": "deep"
+  },
+  "sawaari": {
+   "name": "Carbon riders",
+   "colour": "#343a40",
+   "voice": "quick"
+  },
+  "g6p": {
+   "name": "Glucose 6-phosphate",
+   "colour": "#e67700",
+   "voice": "calm"
+  },
+  "pgal": {
+   "name": "PGAL",
+   "colour": "#2b8a3e",
+   "voice": "bright"
+  },
+  "dhap": {
+   "name": "DHAP",
+   "colour": "#5c940d",
+   "voice": "low"
+  },
+  "pyr": {
+   "name": "Pyruvic acid",
+   "colour": "#c2255c",
+   "voice": "warm"
+  },
+  "krebs": {
+   "name": "Krebs' cycle",
+   "colour": "#1971c2",
+   "voice": "low"
+  },
+  "akg": {
+   "name": "α-Ketoglutaric acid",
+   "colour": "#6741d9",
+   "voice": "bright"
+  },
+  "glycerol": {
+   "name": "Glycerol",
+   "colour": "#5c940d",
+   "voice": "warm"
+  },
+  "fattyacid": {
+   "name": "Fatty acid",
+   "colour": "#e8590c",
+   "voice": "electron"
+  },
+  "alanine": {
+   "name": "Alanine",
+   "colour": "#1098ad",
+   "voice": "proton"
+  }
+ },
+ "thing_faces": {
+  "glycerol": "glycerol",
+  "fattyacid": "fattyacid",
+  "alanine": "alanine"
+ },
+ "things": {
+  "glucose": {
+   "what": "glucose",
+   "label": "Glucose"
+  },
+  "fructose": {
+   "pill": "#f08c00",
+   "label": "Fructose"
+  },
+  "sucrose": {
+   "pill": "#e64980",
+   "label": "Sucrose"
+  },
+  "starch": {
+   "pill": "#868e96",
+   "label": "Starch"
+  },
+  "fat": {
+   "pill": "#fab005",
+   "label": "Fat"
+  },
+  "glycerol": {
+   "pill": "#82c91e",
+   "label": "Glycerol"
+  },
+  "fattyacid": {
+   "pill": "#f59f00",
+   "label": "Fatty acid"
+  },
+  "protein": {
+   "pill": "#7950f2",
+   "label": "Protein"
+  },
+  "aminoacid": {
+   "pill": "#9775fa",
+   "label": "Amino acid"
+  },
+  "alanine": {
+   "pill": "#4dabf7",
+   "label": "Alanine"
+  },
+  "pyruvic": {
+   "what": "pyruvate",
+   "label": "Pyruvic acid"
+  },
+  "acetylcoa": {
+   "pill": "#e8590c",
+   "label": "Acetyl CoA"
+  },
+  "nh2": {
+   "pill": "#3b5bdb",
+   "label": "Amino group"
+  },
+  "co2": {
+   "what": "CO2",
+   "label": "CO₂"
+  },
+  "h2o": {
+   "what": "H2O",
+   "label": "H₂O"
+  },
+  "o2": {
+   "what": "O2",
+   "label": "O₂"
+  },
+  "atp": {
+   "what": "ATP",
+   "label": "ATP"
+  },
+  "oil": {
+   "pill": "#ffd43b",
+   "label": "Oil"
+  }
+ },
+ "counts": {
+  "hawa": 0
+ },
+ "challenge_counts": {
+  "hawa": 0
+ },
+ "goals": [
+  {
+   "label": "Oil",
+   "colour": "#f2c200"
+  },
+  {
+   "label": "Glutamic acid",
+   "colour": "#7048e8"
+  }
+ ],
+ "rounds": [
+  {
+   "n": 1,
+   "title": "Round 1",
+   "sub": "naam ke saath",
+   "names": true,
+   "book": true,
+   "intro": [
+    "i1",
+    "i1b"
+   ]
+  },
+  {
+   "n": 2,
+   "title": "Round 2",
+   "sub": "bina naam + what if",
+   "intro": [
+    "i2"
+   ]
+  },
+  {
+   "n": 3,
+   "title": "Round 3",
+   "sub": "ulti line",
+   "mirror": true,
+   "intro": [
+    "i3"
+   ]
+  }
+ ],
+ "lines": {
+  "i1": {
+   "who": "gaadi",
+   "en": "Chug chug! I am Gaadi, the respiration train. My riders are carbons, and at every station their molecule gets a new name.",
+   "hi": "Chuk chuk! Main hoon Gaadi, respiration ki train. Mere sawaar carbons hain, aur har station par unke molecule ko naya naam milta hai.",
+   "dev": "छुक छुक! मैं हूँ गाड़ी, रेस्पिरेशन की ट्रेन। मेरे सवार कार्बन्स हैं, और हर स्टेशन पर उनके मॉलिक्यूल को नया नाम मिलता है।"
+  },
+  "i1b": {
+   "who": "sawaari",
+   "en": "A mustard leaf sent sugar to its seed, yet the ripe seed is packed with oil. Ride with us and find out how sugar became oil!",
+   "hi": "Sarson ki patti ne apne beej ko sugar bheji, phir bhi pakka beej oil se bhara hai. Hamare saath chalo aur dekho sugar oil kaise bani!",
+   "dev": "सरसों की पत्ती ने अपने बीज को शुगर भेजी, फिर भी पक्का बीज ऑयल से भरा है। हमारे साथ चलो और देखो शुगर ऑयल कैसे बनी!"
+  },
+  "i2": {
+   "who": "gaadi",
+   "en": "Round 2: the station names are gone. Ride from memory, and watch what happens when the factory gate is shut!",
+   "hi": "Round 2: stations ke naam gaayab hain. Yaad se chalo, aur dekho jab factory ka gate band ho to kya hota hai!",
+   "dev": "राउंड टू: स्टेशनों के नाम गायब हैं। याद से चलो, और देखो जब फ़ैक्ट्री का गेट बंद हो तो क्या होता है!"
+  },
+  "i3": {
+   "who": "gaadi",
+   "en": "Round 3: the whole line is flipped! Find every station by its job, not by its side.",
+   "hi": "Round 3: poori line ulat gayi hai! Har station ko uske kaam se pehchano, uski side se nahi.",
+   "dev": "राउंड थ्री: पूरी लाइन उलट गई है! हर स्टेशन को उसके काम से पहचानो, उसकी साइड से नहीं।"
+  },
+  "tgt": {
+   "who": "gaadi",
+   "en": "Game target: build 1 oil and 1 glutamic acid from carbons taken off this line.",
+   "hi": "Game ka target: is line se nikaale carbons se 1 oil aur 1 glutamic acid banao.",
+   "dev": "गेम का टारगेट: इस लाइन से निकाले कार्बन्स से एक ऑयल और एक ग्लूटामिक एसिड बनाओ।"
+  },
+  "fav_q": {
+   "who": "gaadi",
+   "en": "First rider! Which one does a plant burn first and most in respiration?",
+   "ask": true,
+   "hi": "Pehla sawaar! Respiration mein plant sabse pehle aur sabse zyada kise jalata hai?",
+   "dev": "पहला सवार! रेस्पिरेशन में प्लांट सबसे पहले और सबसे ज़्यादा किसे जलाता है?"
+  },
+  "fav_x_fat": {
+   "who": "gaadi",
+   "en": "Fat packs a lot of energy, but most of a plant's food is carbohydrate, so fat is not its first choice.",
+   "hi": "Fat mein energy bahut hoti hai, par plant ka zyaadatar khaana carbohydrate hai, isliye fat uski pehli choice nahi.",
+   "dev": "फ़ैट में एनर्जी बहुत होती है, पर प्लांट का ज़्यादातर खाना कार्बोहाइड्रेट है, इसलिए फ़ैट उसकी पहली चॉइस नहीं।"
+  },
+  "fav_x_pro": {
+   "who": "gaadi",
+   "en": "Proteins are respired only in some plants and in some conditions, never first.",
+   "hi": "Proteins sirf kuch plants mein aur kuch haalaat mein respire hote hain, kabhi pehle nahi.",
+   "dev": "प्रोटीन्स सिर्फ़ कुछ प्लांट्स में और कुछ हालात में रेस्पायर होते हैं, कभी पहले नहीं।"
+  },
+  "fav_x_suc": {
+   "who": "gaadi",
+   "en": "Sucrose is a carbohydrate, but it is split into two smaller sugars before any of it rides.",
+   "hi": "Sucrose carbohydrate hai, par chadhne se pehle woh do chhoti sugars mein toot jaata hai.",
+   "dev": "सुक्रोज़ कार्बोहाइड्रेट है, पर चढ़ने से पहले वह दो छोटी शुगर्स में टूट जाता है।"
+  },
+  "fav_h": {
+   "who": "gaadi",
+   "en": "Hint: most plant food is carbohydrate, and the other carbohydrates are usually changed into one sugar before they ride.",
+   "hi": "Hint: plant ka zyaadatar khaana carbohydrate hai, aur baaki carbohydrates chadhne se pehle aksar ek hi sugar mein badle jaate hain.",
+   "dev": "हिंट: प्लांट का ज़्यादातर खाना कार्बोहाइड्रेट है, और बाक़ी कार्बोहाइड्रेट्स चढ़ने से पहले अक्सर एक ही शुगर में बदले जाते हैं।"
+  },
+  "fav_demo": {
+   "who": "gaadi",
+   "en": "Glucose! The line begins with it, and most other carbohydrates are first turned into it.",
+   "hi": "Glucose! Line isi se shuru hoti hai, aur zyaadatar baaki carbohydrates pehle isi mein badalte hain.",
+   "dev": "ग्लूकोज़! लाइन इसी से शुरू होती है, और ज़्यादातर बाक़ी कार्बोहाइड्रेट्स पहले इसी में बदलते हैं।"
+  },
+  "carb_q": {
+   "who": "gaadi",
+   "en": "Potato starch and leaf sucrose both want to ride. What are most carbohydrates turned into before they board?",
+   "ask": true,
+   "hi": "Aalu ka starch aur patti ka sucrose dono chadhna chahte hain. Chadhne se pehle zyaadatar carbohydrates kis mein badalte hain?",
+   "dev": "आलू का स्टार्च और पत्ती का सुक्रोज़ दोनों चढ़ना चाहते हैं। चढ़ने से पहले ज़्यादातर कार्बोहाइड्रेट्स किसमें बदलते हैं?"
+  },
+  "carb_x_fru": {
+   "who": "gaadi",
+   "en": "Only sucrose gives fructose, and only half of it. Starch gives none.",
+   "hi": "Fructose sirf sucrose deta hai, aur woh bhi sirf aadha. Starch bilkul nahi deta.",
+   "dev": "फ्रक्टोज़ सिर्फ़ सुक्रोज़ देता है, और वह भी सिर्फ़ आधा। स्टार्च बिल्कुल नहीं देता।"
+  },
+  "carb_x_pyr": {
+   "who": "gaadi",
+   "en": "Pyruvic acid is made later, on the line itself, not before boarding.",
+   "hi": "Pyruvic acid baad mein banta hai, line par hi, chadhne se pehle nahi.",
+   "dev": "पाइरुविक एसिड बाद में बनता है, लाइन पर ही, चढ़ने से पहले नहीं।"
+  },
+  "carb_x_acoa": {
+   "who": "gaadi",
+   "en": "Acetyl CoA comes much further down the line, after pyruvic acid.",
+   "hi": "Acetyl CoA to line mein bahut aage aata hai, pyruvic acid ke baad.",
+   "dev": "एसिटाइल को ए तो लाइन में बहुत आगे आता है, पाइरुविक एसिड के बाद।"
+  },
+  "carb_h": {
+   "who": "gaadi",
+   "en": "Hint: potato starch is a long chain of one sugar, and that sugar is half of sucrose too.",
+   "hi": "Hint: aalu ka starch ek hi sugar ki lambi chain hai, aur wahi sugar sucrose ka bhi aadha hissa hai.",
+   "dev": "हिंट: आलू का स्टार्च एक ही शुगर की लंबी चेन है, और वही शुगर सुक्रोज़ का भी आधा हिस्सा है।"
+  },
+  "carb_demo": {
+   "who": "gaadi",
+   "en": "Glucose! Starch breaks into glucose, and sucrose gives glucose and fructose.",
+   "hi": "Glucose! Starch toot kar glucose banta hai, aur sucrose glucose aur fructose deta hai.",
+   "dev": "ग्लूकोज़! स्टार्च टूटकर ग्लूकोज़ बनता है, और सुक्रोज़ ग्लूकोज़ और फ्रक्टोज़ देता है।"
+  },
+  "fw_q": {
+   "who": "gaadi",
+   "en": "Glucose is the plant's favoured rider. Why glucose?",
+   "ask": true,
+   "hi": "Glucose plant ka pasandeeda sawaar hai. Glucose hi kyon?",
+   "dev": "ग्लूकोज़ प्लांट का पसंदीदा सवार है। ग्लूकोज़ ही क्यों?"
+  },
+  "fw_x1": {
+   "who": "gaadi",
+   "en": "No: a gram of oil holds more than twice the energy of a gram of starch. Glucose is favoured for another reason.",
+   "hi": "Nahi: ek gram oil mein ek gram starch se do guna se zyada energy hoti hai. Glucose kisi aur wajah se pasand hai.",
+   "dev": "नहीं: एक ग्राम ऑयल में एक ग्राम स्टार्च से दोगुना से ज़्यादा एनर्जी होती है। ग्लूकोज़ किसी और वजह से पसंद है।"
+  },
+  "fw_x2": {
+   "who": "gaadi",
+   "en": "Leaves make sucrose too, and potatoes store starch. Glucose is favoured because of where the line starts.",
+   "hi": "Pattiyaan sucrose bhi banati hain, aur aalu starch rakhte hain. Glucose isliye pasand hai kyunki line wahin se shuru hoti hai.",
+   "dev": "पत्तियाँ सुक्रोज़ भी बनाती हैं, और आलू स्टार्च रखते हैं। ग्लूकोज़ इसलिए पसंद है क्योंकि लाइन वहीं से शुरू होती है।"
+  },
+  "fw_x3": {
+   "who": "gaadi",
+   "en": "It is pyruvic acid, not glucose, that goes into the mitochondria.",
+   "naya": true,
+   "hi": "Mitochondria mein glucose nahi, pyruvic acid jaata hai.",
+   "dev": "माइटोकॉन्ड्रिया में ग्लूकोज़ नहीं, पाइरुविक एसिड जाता है।"
+  },
+  "fw_h": {
+   "who": "gaadi",
+   "en": "Hint: think of what a plant mostly makes and stores, and where the line's very first step begins.",
+   "hi": "Hint: socho plant zyaadatar kya banata aur jama karta hai, aur line ka sabse pehla step kahaan se shuru hota hai.",
+   "dev": "हिंट: सोचो प्लांट ज़्यादातर क्या बनाता और जमा करता है, और लाइन का सबसे पहला स्टेप कहाँ से शुरू होता है।"
+  },
+  "fw_demo": {
+   "who": "gaadi",
+   "en": "Most of a plant's food is carbohydrate, and glycolysis starts from glucose. So glucose comes first.",
+   "hi": "Plant ka zyaadatar khaana carbohydrate hai, aur glycolysis glucose se shuru hota hai. Isliye glucose sabse pehle.",
+   "dev": "प्लांट का ज़्यादातर खाना कार्बोहाइड्रेट है, और ग्लाइकोलिसिस ग्लूकोज़ से शुरू होता है। इसलिए ग्लूकोज़ सबसे पहले।"
+  },
+  "b_fav": {
+   "who": "g6p",
+   "en": "Glucose is the favoured substrate for respiration. All carbohydrates are usually first converted into glucose before they are used for respiration.",
+   "book": "NCERT XI 12.6",
+   "hi": "Respiration ke liye glucose sabse pasandeeda substrate hai. Saare carbohydrates istemaal se pehle aksar glucose mein badle jaate hain.",
+   "dev": "रेस्पिरेशन के लिए ग्लूकोज़ सबसे पसंदीदा सब्सट्रेट है। सारे कार्बोहाइड्रेट्स इस्तेमाल से पहले अक्सर ग्लूकोज़ में बदले जाते हैं।"
+  },
+  "s_glu": {
+   "who": "g6p",
+   "en": "Glucose boards at the very first station. It turns into me, glucose 6-phosphate, and rides the whole line.",
+   "hi": "Glucose sabse pehle station par chadhta hai. Woh mujhme badalta hai, glucose 6-phosphate mein, aur poori line chalta hai.",
+   "dev": "ग्लूकोज़ सबसे पहले स्टेशन पर चढ़ता है। वह मुझमें बदलता है, ग्लूकोज़ सिक्स फॉस्फेट में, और पूरी लाइन चलता है।"
+  },
+  "fruc_q": {
+   "who": "g6p",
+   "en": "Sucrose from the leaf splits into glucose and fructose. Where does fructose join the line?",
+   "ask": true,
+   "hi": "Patti ka sucrose glucose aur fructose mein toot-ta hai. Fructose line mein kahaan judta hai?",
+   "dev": "पत्ती का सुक्रोज़ ग्लूकोज़ और फ्रक्टोज़ में टूटता है। फ्रक्टोज़ लाइन में कहाँ जुड़ता है?"
+  },
+  "fruc_x_g6p": {
+   "who": "g6p",
+   "en": "Fructose does not have to become glucose first. It has a shortcut of its own.",
+   "hi": "Fructose ko pehle glucose banna zaroori nahi. Uska apna shortcut hai.",
+   "dev": "फ्रक्टोज़ को पहले ग्लूकोज़ बनना ज़रूरी नहीं। उसका अपना शॉर्टकट है।"
+  },
+  "fruc_x_fbp": {
+   "who": "g6p",
+   "en": "That two-phosphate stop comes later. Fructose joins one step before it.",
+   "hi": "Woh do-phosphate wala stop baad mein aata hai. Fructose usse ek step pehle judta hai.",
+   "dev": "वह दो फॉस्फेट वाला स्टॉप बाद में आता है। फ्रक्टोज़ उससे एक स्टेप पहले जुड़ता है।"
+  },
+  "fruc_x_pgal": {
+   "who": "pgal",
+   "en": "I am a three-carbon stop. Fructose is a six-carbon sugar and joins much earlier.",
+   "naya": true,
+   "hi": "Main teen-carbon wala stop hoon. Fructose chhe-carbon ki sugar hai aur bahut pehle judti hai.",
+   "dev": "मैं तीन कार्बन वाला स्टॉप हूँ। फ्रक्टोज़ छह कार्बन की शुगर है और बहुत पहले जुड़ती है।"
+  },
+  "fruc_h": {
+   "who": "g6p",
+   "en": "Hint: on glycolysis, the step right after me already carries a fructose name.",
+   "hi": "Hint: glycolysis mein mere theek baad wale step ke naam mein pehle se fructose hai.",
+   "dev": "हिंट: ग्लाइकोलिसिस में मेरे ठीक बाद वाले स्टेप के नाम में पहले से फ्रक्टोज़ है।"
+  },
+  "fruc_demo": {
+   "who": "g6p",
+   "en": "Fructose takes one phosphate and becomes fructose 6-phosphate, the line's second step.",
+   "hi": "Fructose ek phosphate leta hai aur fructose 6-phosphate ban jaata hai, line ka doosra step.",
+   "dev": "फ्रक्टोज़ एक फॉस्फेट लेता है और फ्रक्टोज़ सिक्स फॉस्फेट बन जाता है, लाइन का दूसरा स्टेप।"
+  },
+  "b_inv": {
+   "who": "g6p",
+   "en": "Sucrose is converted into glucose and fructose by the enzyme, invertase, and these two monosaccharides readily enter the glycolytic pathway.",
+   "book": "NCERT XI 12.3",
+   "hi": "Invertase enzyme sucrose ko glucose aur fructose mein badalta hai, aur yeh dono monosaccharides aasaani se glycolysis mein chale jaate hain.",
+   "dev": "इनवर्टेज़ एंज़ाइम सुक्रोज़ को ग्लूकोज़ और फ्रक्टोज़ में बदलता है, और ये दोनों मोनोसैकेराइड्स आसानी से ग्लाइकोलिसिस में चले जाते हैं।"
+  },
+  "s_fruc": {
+   "who": "g6p",
+   "en": "So glucose joins at me, and fructose joins one step later as fructose 6-phosphate. Keep this pair for the exam!",
+   "hi": "To glucose mujh par judta hai, aur fructose ek step baad fructose 6-phosphate ban kar. Yeh jodi exam ke liye yaad rakho!",
+   "dev": "तो ग्लूकोज़ मुझ पर जुड़ता है, और फ्रक्टोज़ एक स्टेप बाद फ्रक्टोज़ सिक्स फॉस्फेट बनकर। ये जोड़ी एग्ज़ाम के लिए याद रखो!"
+  },
+  "s_fbp": {
+   "who": "pgal",
+   "en": "Six carbons split into two threes: me, PGAL, and my partner DHAP. DHAP turns into me, so both halves ride on.",
+   "hi": "Chhe carbon do teen-teen mein bant-te hain: main, PGAL, aur mera saathi DHAP. DHAP mujhme badal jaata hai, to dono aadhe aage chalte hain.",
+   "dev": "छह कार्बन दो तीन तीन में बँटते हैं: मैं, पी जी ए एल, और मेरा साथी डी एच ए पी। डी एच ए पी मुझमें बदल जाता है, तो दोनों आधे आगे चलते हैं।"
+  },
+  "b_fbp": {
+   "who": "pgal",
+   "en": "The fructose 1, 6-bisphosphate is split into dihydroxyacetone phosphate and 3-phosphoglyceraldehyde (PGAL).",
+   "book": "NCERT XI 12.3",
+   "hi": "Fructose 1,6-bisphosphate toot kar dihydroxyacetone phosphate aur 3-phosphoglyceraldehyde (PGAL) banata hai.",
+   "dev": "फ्रक्टोज़ वन सिक्स बिसफॉस्फेट टूटकर डाइहाइड्रॉक्सीएसीटोन फॉस्फेट और थ्री फॉस्फोग्लिसरैल्डिहाइड, यानी पी जी ए एल, बनाता है।"
+  },
+  "fat_q": {
+   "who": "gaadi",
+   "en": "A fat drop wants to ride, but it is too big to board whole. Into which parts must it break first?",
+   "ask": true,
+   "hi": "Ek fat ki boond chadhna chahti hai, par poori ki poori chadhne ke liye bahut badi hai. Pehle use kin hisson mein tootna hoga?",
+   "dev": "एक फ़ैट की बूँद चढ़ना चाहती है, पर पूरी की पूरी चढ़ने के लिए बहुत बड़ी है। पहले उसे किन हिस्सों में टूटना होगा?"
+  },
+  "fat_x_aa": {
+   "who": "gaadi",
+   "en": "Amino acids come from proteins. A fat has no amino group in it.",
+   "naya": true,
+   "hi": "Amino acids proteins se aate hain. Fat mein koi amino group nahi hota.",
+   "dev": "अमीनो एसिड्स प्रोटीन्स से आते हैं। फ़ैट में कोई अमीनो ग्रुप नहीं होता।"
+  },
+  "fat_x_glu": {
+   "who": "gaadi",
+   "en": "A fat is not made of glucose. It is one small backbone with three long carbon chains on it.",
+   "hi": "Fat glucose se nahi bana. Woh ek chhota backbone hai jis par teen lambi carbon chains lagi hain.",
+   "dev": "फ़ैट ग्लूकोज़ से नहीं बना। वह एक छोटा बैकबोन है जिस पर तीन लंबी कार्बन चेन्स लगी हैं।"
+  },
+  "fat_h": {
+   "who": "gaadi",
+   "en": "Hint: one fat = one small three-carbon backbone + three long carbon chains, each with an acid group at one end.",
+   "hi": "Hint: ek fat = ek chhota teen-carbon backbone + teen lambi carbon chains, har ek ke ek sire par acid group.",
+   "dev": "हिंट: एक फ़ैट बराबर एक छोटा तीन कार्बन बैकबोन, प्लस तीन लंबी कार्बन चेन्स, हर एक के एक सिरे पर एसिड ग्रुप।"
+  },
+  "fat_demo": {
+   "who": "gaadi",
+   "en": "Fat breaks into one glycerol and three fatty acids. Each part then finds its own station.",
+   "hi": "Fat toot kar ek glycerol aur teen fatty acids banta hai. Phir har hissa apna station dhoondhta hai.",
+   "dev": "फ़ैट टूटकर एक ग्लिसरॉल और तीन फैटी एसिड्स बनता है। फिर हर हिस्सा अपना स्टेशन ढूँढता है।"
+  },
+  "b_fat": {
+   "who": "gaadi",
+   "en": "Fats would need to be broken down into glycerol and fatty acids first.",
+   "book": "NCERT XI 12.6",
+   "hi": "Fats ko pehle glycerol aur fatty acids mein todna padega.",
+   "dev": "फैट्स को पहले ग्लिसरॉल और फैटी एसिड्स में तोड़ना पड़ेगा।"
+  },
+  "glyc_q": {
+   "who": "glycerol",
+   "en": "I am glycerol, a small three-carbon piece. Drag me to the station where I board the line.",
+   "ask": true,
+   "hi": "Main glycerol hoon, teen carbon ka chhota tukda. Mujhe us station tak kheecho jahan main line par chadhta hoon.",
+   "dev": "मैं ग्लिसरॉल हूँ, तीन कार्बन का छोटा टुकड़ा। मुझे उस स्टेशन तक खींचो जहाँ मैं लाइन पर चढ़ता हूँ।"
+  },
+  "glyc_x_g6p": {
+   "who": "glycerol",
+   "en": "That station holds six-carbon sugars. I have only three carbons.",
+   "hi": "Us station par chhah carbon wali sugars hain. Mere paas sirf teen carbon hain.",
+   "dev": "उस स्टेशन पर छह कार्बन वाली शुगर्स हैं। मेरे पास सिर्फ़ तीन कार्बन हैं।"
+  },
+  "glyc_x_f6p": {
+   "who": "glycerol",
+   "en": "Still a six-carbon sugar stop. I need a three-carbon one.",
+   "hi": "Ye bhi chhah carbon wali sugar ka stop hai. Mujhe teen carbon wala chahiye.",
+   "dev": "ये भी छह कार्बन वाली शुगर का स्टॉप है। मुझे तीन कार्बन वाला चाहिए।"
+  },
+  "glyc_x_pyr": {
+   "who": "glycerol",
+   "en": "Pyruvic acid has three carbons too, but I first take a phosphate and become a sugar-phosphate.",
+   "hi": "Pyruvic acid mein bhi teen carbon hain, par main pehle ek phosphate leta hoon aur sugar-phosphate banta hoon.",
+   "dev": "पाइरुविक एसिड में भी तीन कार्बन हैं, पर मैं पहले एक फॉस्फेट लेता हूँ और शुगर-फॉस्फेट बनता हूँ।"
+  },
+  "glyc_x_acoa": {
+   "who": "glycerol",
+   "en": "Acetyl CoA is a two-carbon piece. I have three carbons, so I board earlier.",
+   "hi": "Acetyl CoA do carbon ka tukda hai. Mere teen carbon hain, isliye main pehle chadhta hoon.",
+   "dev": "एसिटाइल को ए दो कार्बन का टुकड़ा है। मेरे तीन कार्बन हैं, इसलिए मैं पहले चढ़ता हूँ।"
+  },
+  "glyc_x_krebs": {
+   "who": "glycerol",
+   "en": "The cycle takes acetyl pieces. I must run through the last steps of glycolysis first.",
+   "hi": "Cycle acetyl tukde leta hai. Mujhe pehle glycolysis ke aakhri steps se guzarna hai.",
+   "dev": "साइकिल एसिटाइल टुकड़े लेता है। मुझे पहले ग्लाइकोलिसिस के आख़िरी स्टेप्स से गुज़रना है।"
+  },
+  "glyc_x_dhap": {
+   "who": "glycerol",
+   "en": "Close! I do pass through DHAP, but DHAP turns into PGAL, and that is where I board.",
+   "hi": "Kareeb ho! Main DHAP se guzarta hoon, par DHAP PGAL ban jata hai, aur wahin main chadhta hoon.",
+   "dev": "क़रीब हो! मैं डी एच ए पी से गुज़रता हूँ, पर डी एच ए पी पी जी ए एल बन जाता है, और वहीं मैं चढ़ता हूँ।"
+  },
+  "glyc_x_any": {
+   "who": "glycerol",
+   "en": "Not there. I board among glycolysis's three-carbon sugar-phosphates.",
+   "hi": "Wahan nahi. Main glycolysis ke teen carbon wale sugar-phosphates ke beech chadhta hoon.",
+   "dev": "वहाँ नहीं। मैं ग्लाइकोलिसिस के तीन कार्बन वाले शुगर-फॉस्फेट्स के बीच चढ़ता हूँ।"
+  },
+  "glyc_h": {
+   "who": "glycerol",
+   "en": "Hint: count my carbons, then find the three-carbon stop of glycolysis that I can be turned into.",
+   "hi": "Hint: mere carbon gino, phir glycolysis ka woh teen carbon wala stop dhoondho jismein main badal sakta hoon.",
+   "dev": "हिंट: मेरे कार्बन गिनो, फिर ग्लाइकोलिसिस का वो तीन कार्बन वाला स्टॉप ढूँढो जिसमें मैं बदल सकता हूँ।"
+  },
+  "glyc_demo": {
+   "who": "pgal",
+   "en": "Glycerol takes a phosphate, becomes DHAP, and DHAP turns into me, PGAL. So glycerol boards here.",
+   "hi": "Glycerol ek phosphate leta hai, DHAP banta hai, aur DHAP mujhme, PGAL mein, badal jata hai. Isliye glycerol yahin chadhta hai.",
+   "dev": "ग्लिसरॉल एक फॉस्फेट लेता है, डी एच ए पी बनता है, और डी एच ए पी मुझमें, पी जी ए एल में, बदल जाता है। इसलिए ग्लिसरॉल यहीं चढ़ता है।"
+  },
+  "b_glyc": {
+   "who": "pgal",
+   "en": "Glycerol would enter the pathway after being converted to PGAL.",
+   "book": "NCERT XI 12.6",
+   "hi": "Glycerol pehle PGAL banta hai, phir raaste mein aata hai.",
+   "dev": "ग्लिसरॉल पहले पी जी ए एल बनता है, फिर रास्ते में आता है।"
+  },
+  "s_glyc": {
+   "who": "pgal",
+   "en": "Glycerol has three carbons, like me. A phosphate and a small change, and it rides on from here.",
+   "hi": "Glycerol ke bhi mere jaise teen carbon hain. Ek phosphate aur thoda sa badlav, aur woh yahan se aage chalta hai.",
+   "dev": "ग्लिसरॉल के भी मेरे जैसे तीन कार्बन हैं। एक फॉस्फेट और थोड़ा सा बदलाव, और वो यहाँ से आगे चलता है।"
+  },
+  "fa_q": {
+   "who": "fattyacid",
+   "en": "I am a fatty acid, a long chain of carbons. Drag me to the station where my pieces board.",
+   "ask": true,
+   "hi": "Main fatty acid hoon, carbons ki lambi chain. Mujhe us station tak kheecho jahan mere tukde chadhte hain.",
+   "dev": "मैं फैटी एसिड हूँ, कार्बन्स की लंबी चेन। मुझे उस स्टेशन तक खींचो जहाँ मेरे टुकड़े चढ़ते हैं।"
+  },
+  "fa_x_g6p": {
+   "who": "fattyacid",
+   "en": "I am no sugar, so I never start at glycolysis's first steps.",
+   "hi": "Main sugar nahi hoon, isliye glycolysis ke pehle steps se kabhi shuru nahi karta.",
+   "dev": "मैं शुगर नहीं हूँ, इसलिए ग्लाइकोलिसिस के पहले स्टेप्स से कभी शुरू नहीं करता।"
+  },
+  "fa_x_f6p": {
+   "who": "fattyacid",
+   "en": "That is fructose's stop. A long carbon chain like me is not a sugar.",
+   "hi": "Ye fructose ka stop hai. Meri jaisi lambi carbon chain sugar nahi hoti.",
+   "dev": "ये फ्रक्टोज़ का स्टॉप है। मेरी जैसी लंबी कार्बन चेन शुगर नहीं होती।"
+  },
+  "fa_x_pgal": {
+   "who": "fattyacid",
+   "en": "That is glycerol's stop. My chain is cut two carbons at a time, not three.",
+   "hi": "Ye glycerol ka stop hai. Meri chain ek baar mein do carbon katti hai, teen nahi.",
+   "dev": "ये ग्लिसरॉल का स्टॉप है। मेरी चेन एक बार में दो कार्बन कटती है, तीन नहीं।"
+  },
+  "fa_x_pyr": {
+   "who": "fattyacid",
+   "en": "Pyruvic acid has three carbons. My cut pieces have two.",
+   "hi": "Pyruvic acid mein teen carbon hain. Mere kate tukdon mein do hain.",
+   "dev": "पाइरुविक एसिड में तीन कार्बन हैं। मेरे कटे टुकड़ों में दो हैं।"
+  },
+  "fa_x_krebs": {
+   "who": "fattyacid",
+   "en": "My carbons do reach the cycle, but first my chain is cut into the pieces that enter it.",
+   "hi": "Mere carbon cycle tak pahunchte hain, par pehle meri chain un tukdon mein katti hai jo usmein jaate hain.",
+   "dev": "मेरे कार्बन साइकिल तक पहुँचते हैं, पर पहले मेरी चेन उन टुकड़ों में कटती है जो उसमें जाते हैं।"
+  },
+  "fa_x_dhap": {
+   "who": "fattyacid",
+   "en": "DHAP is a three-carbon sugar-phosphate. My pieces have two carbons.",
+   "hi": "DHAP teen carbon wala sugar-phosphate hai. Mere tukdon mein do carbon hain.",
+   "dev": "डी एच ए पी तीन कार्बन वाला शुगर-फॉस्फेट है। मेरे टुकड़ों में दो कार्बन हैं।"
+  },
+  "fa_x_any": {
+   "who": "fattyacid",
+   "en": "Not there. Think what my two-carbon pieces are called.",
+   "hi": "Wahan nahi. Socho mere do carbon wale tukdon ko kya kehte hain.",
+   "dev": "वहाँ नहीं। सोचो मेरे दो कार्बन वाले टुकड़ों को क्या कहते हैं।"
+  },
+  "fa_h": {
+   "who": "fattyacid",
+   "en": "Hint: my chain is chopped two carbons at a time. Which station is a two-carbon piece with a helper holding it?",
+   "hi": "Hint: meri chain do-do carbon karke katti hai. Kaunsa station do carbon ka tukda hai jise ek helper pakde hue hai?",
+   "dev": "हिंट: मेरी चेन दो-दो कार्बन करके कटती है। कौन सा स्टेशन दो कार्बन का टुकड़ा है जिसे एक हेल्पर पकड़े हुए है?"
+  },
+  "fa_demo": {
+   "who": "acoa",
+   "en": "A fatty acid is cut into two-carbon pieces, and each piece is acetyl CoA. So it boards at me.",
+   "hi": "Fatty acid do carbon ke tukdon mein katta hai, aur har tukda acetyl CoA hai. Isliye woh mujh par chadhta hai.",
+   "dev": "फैटी एसिड दो कार्बन के टुकड़ों में कटता है, और हर टुकड़ा एसिटाइल को ए है। इसलिए वो मुझ पर चढ़ता है।"
+  },
+  "b_fa": {
+   "who": "acoa",
+   "en": "If fatty acids were to be respired they would first be degraded to acetyl CoA and enter the pathway.",
+   "book": "NCERT XI 12.6",
+   "hi": "Fatty acids ko respire karna ho to pehle woh acetyl CoA mein toote jaate hain, phir raaste mein aate hain.",
+   "dev": "फैटी एसिड्स को रेस्पायर करना हो तो पहले वो एसिटाइल को ए में तोड़े जाते हैं, फिर रास्ते में आते हैं।"
+  },
+  "s_fa": {
+   "who": "acoa",
+   "en": "Acetyl means a two-carbon piece, and CoA is the helper that carries it. One fatty acid chain becomes many of me.",
+   "hi": "Acetyl matlab do carbon ka tukda, aur CoA woh helper jo use le jata hai. Ek fatty acid chain se mere jaise kai bante hain.",
+   "dev": "एसिटाइल मतलब दो कार्बन का टुकड़ा, और को ए वो हेल्पर जो उसे ले जाता है। एक फैटी एसिड चेन से मेरे जैसे कई बनते हैं।"
+  },
+  "skip_q": {
+   "who": "gaadi",
+   "en": "Do a fatty acid's carbons pass through the steps of glycolysis?",
+   "ask": true,
+   "hi": "Kya fatty acid ke carbon glycolysis ke steps se guzarte hain?",
+   "dev": "क्या फैटी एसिड के कार्बन ग्लाइकोलिसिस के स्टेप्स से गुज़रते हैं?"
+  },
+  "skip_x1": {
+   "who": "gaadi",
+   "en": "Only glucose starts at the first station. Most other riders board midway.",
+   "hi": "Sirf glucose pehle station se shuru karta hai. Baaki zyadatar savaar beech mein chadhte hain.",
+   "dev": "सिर्फ़ ग्लूकोज़ पहले स्टेशन से शुरू करता है। बाक़ी ज़्यादातर सवार बीच में चढ़ते हैं।"
+  },
+  "skip_x2": {
+   "who": "gaadi",
+   "en": "To be burned, fatty acids are not turned into glucose. Their chains are cut into two-carbon pieces.",
+   "hi": "Jalne ke liye fatty acids glucose nahi bante. Unki chain do carbon ke tukdon mein katti hai.",
+   "dev": "जलने के लिए फैटी एसिड्स ग्लूकोज़ नहीं बनते। उनकी चेन दो कार्बन के टुकड़ों में कटती है।"
+  },
+  "skip_x3": {
+   "who": "gaadi",
+   "en": "They are respired: a sprouting seed lives on its oil. They simply board late.",
+   "hi": "Unka respiration hota hai: ugta hua beej apne tel par jeeta hai. Bas woh der se chadhte hain.",
+   "dev": "उनका रेस्पिरेशन होता है: उगता हुआ बीज अपने तेल पर जीता है। बस वो देर से चढ़ते हैं।"
+  },
+  "skip_h": {
+   "who": "gaadi",
+   "en": "Hint: glycolysis ends at pyruvic acid. Is the fatty acid's station before that, or after it?",
+   "hi": "Hint: glycolysis pyruvic acid par khatam hota hai. Fatty acid ka station usse pehle hai ya baad mein?",
+   "dev": "हिंट: ग्लाइकोलिसिस पाइरुविक एसिड पर ख़त्म होता है। फैटी एसिड का स्टेशन उससे पहले है या बाद में?"
+  },
+  "skip_demo": {
+   "who": "gaadi",
+   "en": "No! Fatty acids board at acetyl CoA, which comes after glycolysis and after the pyruvic acid step.",
+   "hi": "Nahi! Fatty acids acetyl CoA par chadhte hain, jo glycolysis aur pyruvic acid step dono ke baad aata hai.",
+   "dev": "नहीं! फैटी एसिड्स एसिटाइल को ए पर चढ़ते हैं, जो ग्लाइकोलिसिस और पाइरुविक एसिड स्टेप दोनों के बाद आता है।"
+  },
+  "s_skip": {
+   "who": "pgal",
+   "en": "Glycerol is different: it boards at me, so it still runs glycolysis's last part, from PGAL to pyruvic acid.",
+   "hi": "Glycerol alag hai: woh mujh par chadhta hai, isliye glycolysis ka aakhri hissa, PGAL se pyruvic acid tak, chalta hai.",
+   "dev": "ग्लिसरॉल अलग है: वो मुझ पर चढ़ता है, इसलिए ग्लाइकोलिसिस का आख़िरी हिस्सा, पी जी ए एल से पाइरुविक एसिड तक, चलता है।"
+  },
+  "prot_q": {
+   "who": "gaadi",
+   "en": "A protein is a long chain of amino acids, too long to board. Which enzymes cut it apart?",
+   "ask": true,
+   "hi": "Protein amino acids ki lambi chain hai, chadhne ke liye bahut lambi. Kaunse enzymes ise kaatte hain?",
+   "dev": "प्रोटीन अमीनो एसिड्स की लंबी चेन है, चढ़ने के लिए बहुत लंबी। कौन से एंजाइम्स इसे काटते हैं?"
+  },
+  "prot_x_inv": {
+   "who": "gaadi",
+   "en": "Invertase splits sucrose into glucose and fructose. It does not touch proteins.",
+   "hi": "Invertase sucrose ko glucose aur fructose mein todta hai. Woh proteins ko nahi chhoota.",
+   "dev": "इन्वर्टेज़ सुक्रोज़ को ग्लूकोज़ और फ्रक्टोज़ में तोड़ता है। वो प्रोटीन्स को नहीं छूता।"
+  },
+  "prot_x_pdh": {
+   "who": "gaadi",
+   "en": "That enzyme turns pyruvic acid into acetyl CoA. It does not cut proteins.",
+   "naya": true,
+   "hi": "Woh enzyme pyruvic acid ko acetyl CoA banata hai. Woh proteins nahi kaatta.",
+   "dev": "वो एंजाइम पाइरुविक एसिड को एसिटाइल को ए बनाता है। वो प्रोटीन्स नहीं काटता।"
+  },
+  "prot_x_hex": {
+   "who": "gaadi",
+   "en": "Hexokinase puts a phosphate on a sugar. It cannot cut a protein chain.",
+   "naya": true,
+   "hi": "Hexokinase sugar par phosphate lagata hai. Woh protein chain nahi kaat sakta.",
+   "dev": "हेक्सोकाइनेज़ शुगर पर फॉस्फेट लगाता है। वो प्रोटीन चेन नहीं काट सकता।"
+  },
+  "prot_h": {
+   "who": "gaadi",
+   "en": "Hint: an enzyme's name ends in -ase, and its first part tells what it works on.",
+   "hi": "Hint: enzyme ka naam -ase par khatam hota hai, aur pehla hissa batata hai ki woh kis par kaam karta hai.",
+   "dev": "हिंट: एंजाइम का नाम ऐज़ पर ख़त्म होता है, और पहला हिस्सा बताता है कि वो किस पर काम करता है।"
+  },
+  "prot_demo": {
+   "who": "gaadi",
+   "en": "Proteases! Protein + -ase: the enzymes that cut proteins into amino acids.",
+   "hi": "Proteases! Protein + -ase: woh enzymes jo proteins ko amino acids mein kaatte hain.",
+   "dev": "प्रोटिएज़ेस! प्रोटीन और ऐज़: वो एंजाइम्स जो प्रोटीन्स को अमीनो एसिड्स में काटते हैं।"
+  },
+  "s_prot": {
+   "who": "alanine",
+   "en": "Hi, I am alanine, one of the amino acids just cut free. I want to ride too!",
+   "hi": "Hi, main alanine hoon, abhi abhi kate amino acids mein se ek. Mujhe bhi savaari karni hai!",
+   "dev": "हाय, मैं एलानीन हूँ, अभी अभी कटे अमीनो एसिड्स में से एक। मुझे भी सवारी करनी है!"
+  },
+  "deam_q": {
+   "who": "alanine",
+   "en": "Before I can board, I must drop one part of me. Which part, and why?",
+   "ask": true,
+   "hi": "Chadhne se pehle mujhe apna ek hissa chhodna padega. Kaunsa hissa, aur kyon?",
+   "dev": "चढ़ने से पहले मुझे अपना एक हिस्सा छोड़ना पड़ेगा। कौन सा हिस्सा, और क्यों?"
+  },
+  "deam_x_cooh": {
+   "who": "alanine",
+   "en": "The line is full of acids: pyruvic acid and the cycle's acids. What it has none of is nitrogen.",
+   "hi": "Is line par acids bhare hain: pyruvic acid aur cycle ke acids. Isme nitrogen bilkul nahi hai.",
+   "dev": "इस लाइन पर एसिड्स भरे हैं: पाइरुविक एसिड और साइकिल के एसिड्स। इसमें नाइट्रोजन बिल्कुल नहीं है।"
+  },
+  "deam_x_p": {
+   "who": "alanine",
+   "en": "I carry no phosphate at all. The part that does not fit is my nitrogen group.",
+   "naya": true,
+   "hi": "Mere paas phosphate hai hi nahi. Jo hissa fit nahi hota, woh mera nitrogen group hai.",
+   "dev": "मेरे पास फॉस्फेट है ही नहीं। जो हिस्सा फिट नहीं होता, वो मेरा नाइट्रोजन ग्रुप है।"
+  },
+  "deam_x_skel": {
+   "who": "alanine",
+   "en": "My skeleton is the part that boards! Only the nitrogen part comes off.",
+   "hi": "Mera skeleton hi to board karta hai! Sirf nitrogen wala hissa nikalta hai.",
+   "dev": "मेरा स्केलेटन ही तो बोर्ड करता है! सिर्फ़ नाइट्रोजन वाला हिस्सा निकलता है।"
+  },
+  "deam_h": {
+   "who": "alanine",
+   "en": "Hint: compare me with pyruvic acid. Which part of me holds an atom that pyruvic acid lacks?",
+   "hi": "Hint: mujhe pyruvic acid se milao. Mere kis hisse mein woh atom hai jo pyruvic acid mein nahi?",
+   "dev": "हिंट: मुझे पाइरुविक एसिड से मिलाओ। मेरे किस हिस्से में वो एटम है जो पाइरुविक एसिड में नहीं?"
+  },
+  "deam_demo": {
+   "who": "alanine",
+   "en": "My amino group, NH₂, comes off. That is deamination, and the carbon skeleton left behind can board.",
+   "hi": "Mera amino group, NH₂, nikal jaata hai. Yahi deamination hai, aur bacha hua carbon skeleton board kar sakta hai.",
+   "dev": "मेरा अमीनो ग्रुप, एन एच टू, निकल जाता है। यही डीअमिनेशन है, और बचा हुआ कार्बन स्केलेटन बोर्ड कर सकता है।"
+  },
+  "s_deam": {
+   "who": "alanine",
+   "en": "De means remove and amin means amino group: deamination. The line carries no nitrogen, so my NH₂ goes first.",
+   "hi": "De matlab hatana, amin matlab amino group: deamination. Line par nitrogen nahi chalta, isliye pehle mera NH₂ jaata hai.",
+   "dev": "डी मतलब हटाना, अमीन मतलब अमीनो ग्रुप: डीअमिनेशन। लाइन पर नाइट्रोजन नहीं चलता, इसलिए पहले मेरा एन एच टू जाता है।"
+  },
+  "ala_q": {
+   "who": "alanine",
+   "en": "My amino group is gone. Drag my carbon skeleton to the station whose molecule matches it.",
+   "ask": true,
+   "hi": "Mera amino group chala gaya. Mere carbon skeleton ko us station par le jao jiska molecule usse match kare.",
+   "dev": "मेरा अमीनो ग्रुप चला गया। मेरे कार्बन स्केलेटन को उस स्टेशन पर ले जाओ जिसका मॉलिक्यूल उससे मैच करे।"
+  },
+  "ala_x_acoa": {
+   "who": "alanine",
+   "en": "Acetyl CoA is a two-carbon piece. My skeleton has three carbons.",
+   "naya": true,
+   "hi": "Acetyl CoA do carbon ka tukda hai. Mere skeleton mein teen carbon hain.",
+   "dev": "एसिटाइल को ए दो कार्बन का टुकड़ा है। मेरे स्केलेटन में तीन कार्बन हैं।"
+  },
+  "ala_x_pgal": {
+   "who": "alanine",
+   "en": "PGAL carries a phosphate, and my skeleton has none.",
+   "naya": true,
+   "hi": "PGAL ke paas phosphate hai, aur mere skeleton mein nahi.",
+   "dev": "पी जी ए एल के पास फॉस्फेट है, और मेरे स्केलेटन में नहीं।"
+  },
+  "ala_x_krebs": {
+   "who": "alanine",
+   "en": "Some amino acids do board in the cycle, but my skeleton is not one of its acids.",
+   "hi": "Kuch amino acids cycle mein board karte hain, par mera skeleton uske kisi acid jaisa nahi.",
+   "dev": "कुछ अमीनो एसिड्स साइकिल में बोर्ड करते हैं, पर मेरा स्केलेटन उसके किसी एसिड जैसा नहीं।"
+  },
+  "ala_x_akg": {
+   "who": "alanine",
+   "en": "That cycle acid has five carbons. My skeleton is much shorter.",
+   "naya": true,
+   "hi": "Us cycle acid mein paanch carbon hain. Mera skeleton bahut chhota hai.",
+   "dev": "उस साइकिल एसिड में पाँच कार्बन हैं। मेरा स्केलेटन बहुत छोटा है।"
+  },
+  "ala_x_oaa": {
+   "who": "alanine",
+   "en": "That cycle acid has four carbons. Mine has three.",
+   "naya": true,
+   "hi": "Us cycle acid mein chaar carbon hain. Mere mein teen hain.",
+   "dev": "उस साइकिल एसिड में चार कार्बन हैं। मेरे में तीन हैं।"
+  },
+  "ala_x_g6p": {
+   "who": "alanine",
+   "en": "That stop holds six-carbon sugars. My skeleton has only three carbons.",
+   "naya": true,
+   "hi": "Us stop par chhe carbon wali sugars hain. Mere skeleton mein sirf teen carbon hain.",
+   "dev": "उस स्टॉप पर छह कार्बन वाली शुगर्स हैं। मेरे स्केलेटन में सिर्फ़ तीन कार्बन हैं।"
+  },
+  "ala_x_any": {
+   "who": "alanine",
+   "en": "Not there. My skeleton must match a station's molecule exactly.",
+   "hi": "Wahan nahi. Mera skeleton station ke molecule se bilkul match hona chahiye.",
+   "dev": "वहाँ नहीं। मेरा स्केलेटन स्टेशन के मॉलिक्यूल से बिल्कुल मैच होना चाहिए।"
+  },
+  "ala_h": {
+   "who": "alanine",
+   "en": "Hint: my skeleton has three carbons and no phosphate. Which station's molecule is just like that?",
+   "naya": true,
+   "hi": "Hint: mere skeleton mein teen carbon hain aur phosphate nahi. Kis station ka molecule bilkul aisa hai?",
+   "dev": "हिंट: मेरे स्केलेटन में तीन कार्बन हैं और फॉस्फेट नहीं। किस स्टेशन का मॉलिक्यूल बिल्कुल ऐसा है?"
+  },
+  "ala_demo": {
+   "who": "pyr",
+   "en": "Alanine without its NH₂ has my skeleton, so it boards here as pyruvic acid.",
+   "hi": "NH₂ ke bina alanine ka skeleton mere jaisa hai, isliye woh yahan pyruvic acid ban kar board karta hai.",
+   "dev": "एन एच टू के बिना एलानिन का स्केलेटन मेरे जैसा है, इसलिए वो यहाँ पाइरुविक एसिड बनकर बोर्ड करता है।"
+  },
+  "b_prot": {
+   "who": "pyr",
+   "en": "The proteins would be degraded by proteases and the individual amino acids (after deamination) depending on their structure would enter the pathway at some stage within the Krebs’ cycle or even as pyruvate or acetyl CoA.",
+   "book": "NCERT XI 12.6",
+   "hi": "Proteases proteins ko tod dete hain. Phir har amino acid, deamination ke baad, apni banaavat ke hisaab se Krebs' cycle ke andar kisi jagah, ya pyruvate ya acetyl CoA ban kar, raaste mein judta hai.",
+   "dev": "प्रोटिएज़ेज़ प्रोटीन्स को तोड़ देते हैं। फिर हर अमीनो एसिड, डीअमिनेशन के बाद, अपनी बनावट के हिसाब से क्रेब्स साइकिल के अंदर किसी जगह, या पाइरुवेट या एसिटाइल को ए बनकर, रास्ते में जुड़ता है।"
+  },
+  "s_ala": {
+   "who": "pyr",
+   "en": "Each amino acid boards where its skeleton matches: some as me, some as acetyl CoA, some inside the cycle.",
+   "hi": "Har amino acid wahan board karta hai jahan uska skeleton match kare: kuch mere roop mein, kuch acetyl CoA ban kar, kuch cycle ke andar.",
+   "dev": "हर अमीनो एसिड वहाँ बोर्ड करता है जहाँ उसका स्केलेटन मैच करे: कुछ मेरे रूप में, कुछ एसिटाइल को ए बनकर, कुछ साइकिल के अंदर।"
+  },
+  "glu_q": {
+   "who": "gaadi",
+   "en": "Glutamic acid drops its amino group too. Where does its skeleton board?",
+   "ask": true,
+   "hi": "Glutamic acid bhi apna amino group chhod deta hai. Uska skeleton kahan board karega?",
+   "dev": "ग्लूटामिक एसिड भी अपना अमीनो ग्रुप छोड़ देता है। उसका स्केलेटन कहाँ बोर्ड करेगा?"
+  },
+  "glu_x_oaa": {
+   "who": "gaadi",
+   "en": "Oxaloacetic acid is a cycle stop too, but its skeleton matches aspartic acid, not glutamic acid.",
+   "hi": "Oxaloacetic acid bhi cycle ka stop hai, par uska skeleton aspartic acid se match karta hai, glutamic acid se nahi.",
+   "dev": "ऑक्सैलोएसिटिक एसिड भी साइकिल का स्टॉप है, पर उसका स्केलेटन एस्पार्टिक एसिड से मैच करता है, ग्लूटामिक एसिड से नहीं।"
+  },
+  "glu_x_pyr": {
+   "who": "pyr",
+   "en": "That is alanine's stop. Glutamic acid's skeleton belongs inside the cycle.",
+   "hi": "Yeh alanine ka stop hai. Glutamic acid ka skeleton cycle ke andar jaata hai.",
+   "dev": "ये एलानिन का स्टॉप है। ग्लूटामिक एसिड का स्केलेटन साइकिल के अंदर जाता है।"
+  },
+  "glu_x_acoa": {
+   "who": "acoa",
+   "en": "Glutamic acid is not cut into two-carbon pieces. Its whole skeleton boards inside the cycle.",
+   "hi": "Glutamic acid do carbon ke tukdon mein nahi kat-ta. Uska poora skeleton cycle ke andar board karta hai.",
+   "dev": "ग्लूटामिक एसिड दो कार्बन के टुकड़ों में नहीं कटता। उसका पूरा स्केलेटन साइकिल के अंदर बोर्ड करता है।"
+  },
+  "glu_h": {
+   "who": "gaadi",
+   "en": "Hint: say the names aloud. Which cycle acid sounds like glutamic acid?",
+   "hi": "Hint: naam zor se bolo. Kaunsa cycle acid glutamic acid jaisa sunai deta hai?",
+   "dev": "हिंट: नाम ज़ोर से बोलो। कौन सा साइकिल एसिड ग्लूटामिक एसिड जैसा सुनाई देता है?"
+  },
+  "glu_demo": {
+   "who": "akg",
+   "en": "Glutamic acid minus its amino group is me, α-ketoglutaric acid. Same skeleton, so it boards here.",
+   "hi": "Amino group ke bina glutamic acid main hoon, α-ketoglutaric acid. Skeleton same hai, isliye yahin board karta hai.",
+   "dev": "अमीनो ग्रुप के बिना ग्लूटामिक एसिड मैं हूँ, अल्फ़ा कीटोग्लूटैरिक एसिड। स्केलेटन सेम है, इसलिए यहीं बोर्ड करता है।"
+  },
+  "asp_q": {
+   "who": "gaadi",
+   "en": "Aspartic acid drops its amino group too. Where does its skeleton board?",
+   "ask": true,
+   "hi": "Aspartic acid bhi apna amino group chhod deta hai. Uska skeleton kahan board karega?",
+   "dev": "एस्पार्टिक एसिड भी अपना अमीनो ग्रुप छोड़ देता है। उसका स्केलेटन कहाँ बोर्ड करेगा?"
+  },
+  "asp_x_akg": {
+   "who": "akg",
+   "en": "My skeleton matches glutamic acid, not aspartic acid.",
+   "hi": "Mera skeleton glutamic acid se match karta hai, aspartic acid se nahi.",
+   "dev": "मेरा स्केलेटन ग्लूटामिक एसिड से मैच करता है, एस्पार्टिक एसिड से नहीं।"
+  },
+  "asp_x_pyr": {
+   "who": "pyr",
+   "en": "That is alanine's stop. Aspartic acid's skeleton belongs inside the cycle.",
+   "hi": "Yeh alanine ka stop hai. Aspartic acid ka skeleton cycle ke andar jaata hai.",
+   "dev": "ये एलानिन का स्टॉप है। एस्पार्टिक एसिड का स्केलेटन साइकिल के अंदर जाता है।"
+  },
+  "asp_x_acoa": {
+   "who": "acoa",
+   "en": "Aspartic acid is not cut into two-carbon pieces. Its skeleton boards inside the cycle.",
+   "hi": "Aspartic acid do carbon ke tukdon mein nahi kat-ta. Uska skeleton cycle ke andar board karta hai.",
+   "dev": "एस्पार्टिक एसिड दो कार्बन के टुकड़ों में नहीं कटता। उसका स्केलेटन साइकिल के अंदर बोर्ड करता है।"
+  },
+  "asp_h": {
+   "who": "gaadi",
+   "en": "Hint: aspartic acid has four carbons. Which cycle acid has four carbons too?",
+   "naya": true,
+   "hi": "Hint: aspartic acid mein chaar carbon hain. Kis cycle acid mein bhi chaar carbon hain?",
+   "dev": "हिंट: एस्पार्टिक एसिड में चार कार्बन हैं। किस साइकिल एसिड में भी चार कार्बन हैं?"
+  },
+  "asp_demo": {
+   "who": "gaadi",
+   "en": "Aspartic acid minus its amino group is oxaloacetic acid, so it boards at that cycle stop.",
+   "hi": "Amino group ke bina aspartic acid oxaloacetic acid hai, isliye woh cycle ke usi stop par board karta hai.",
+   "dev": "अमीनो ग्रुप के बिना एस्पार्टिक एसिड ऑक्सैलोएसिटिक एसिड है, इसलिए वो साइकिल के उसी स्टॉप पर बोर्ड करता है।"
+  },
+  "s_glu2": {
+   "who": "akg",
+   "en": "Glutamic acid's skeleton matches mine, and aspartic acid's matches oxaloacetic acid, my neighbour on the cycle.",
+   "hi": "Glutamic acid ka skeleton mujhse match karta hai, aur aspartic acid ka oxaloacetic acid se, jo cycle par mera padosi hai.",
+   "dev": "ग्लूटामिक एसिड का स्केलेटन मुझसे मैच करता है, और एस्पार्टिक एसिड का ऑक्सैलोएसिटिक एसिड से, जो साइकिल पर मेरा पड़ोसी है।"
+  },
+  "co2_q": {
+   "who": "pyr",
+   "en": "Now I turn into acetyl CoA: three carbons in, two carbons out. What leaves me at this step?",
+   "ask": true,
+   "hi": "Ab main acetyl CoA banta hoon: teen carbon andar, do carbon bahar. Is step par mujhse kya nikalta hai?",
+   "dev": "अब मैं एसिटाइल को ए बनता हूँ: तीन कार्बन अंदर, दो कार्बन बाहर। इस स्टेप पर मुझसे क्या निकलता है?"
+  },
+  "co2_x_h2o": {
+   "who": "pyr",
+   "en": "Water is not made here. It forms at the end of the ETS, when oxygen takes electrons and H⁺.",
+   "hi": "Paani yahan nahi banta. Woh ETS ke end mein banta hai, jab oxygen electrons aur H⁺ leti hai.",
+   "dev": "पानी यहाँ नहीं बनता। वो ई टी एस के एंड में बनता है, जब ऑक्सीजन इलेक्ट्रॉन्स और एच प्लस लेती है।"
+  },
+  "co2_x_o2": {
+   "who": "pyr",
+   "en": "Oxygen is not given out here. It is taken in at the end of the ETS to make water.",
+   "hi": "Oxygen yahan bahar nahi nikalti. Woh ETS ke end mein andar li jaati hai, paani banane ke liye.",
+   "dev": "ऑक्सीजन यहाँ बाहर नहीं निकलती। वो ई टी एस के एंड में अंदर ली जाती है, पानी बनाने के लिए।"
+  },
+  "co2_x_glu": {
+   "who": "pyr",
+   "en": "Glucose is where this ride began. Nothing here turns back into it.",
+   "hi": "Glucose se to yeh safar shuru hua tha. Yahan kuch bhi wapas glucose nahi banta.",
+   "dev": "ग्लूकोज़ से तो ये सफ़र शुरू हुआ था। यहाँ कुछ भी वापस ग्लूकोज़ नहीं बनता।"
+  },
+  "co2_h": {
+   "who": "pyr",
+   "en": "Hint: one carbon leaves me with two oxygens, as the gas you breathe out.",
+   "hi": "Hint: ek carbon do oxygen ke saath mujhse nikalta hai, us gas ke roop mein jo tum saans mein chhodte ho.",
+   "dev": "हिंट: एक कार्बन दो ऑक्सीजन के साथ मुझसे निकलता है, उस गैस के रूप में जो तुम साँस में छोड़ते हो।"
+  },
+  "co2_demo": {
+   "who": "pyr",
+   "en": "CO₂ leaves! Each pyruvic acid gives one carbon away as CO₂ and becomes acetyl CoA.",
+   "hi": "CO₂ nikalti hai! Har pyruvic acid ek carbon CO₂ ke roop mein de deta hai aur acetyl CoA ban jaata hai.",
+   "dev": "सीओटू निकलती है! हर पाइरुविक एसिड एक कार्बन सीओटू के रूप में दे देता है और एसिटाइल को ए बन जाता है।"
+  },
+  "b_co2": {
+   "who": "pyr",
+   "en": "Pyruvic acid is transported into the mitochondria where it is converted into acetyl CoA with the release of CO₂.",
+   "book": "NCERT XI 12 Summary",
+   "hi": "Pyruvic acid mitochondria ke andar jaata hai, wahan acetyl CoA banta hai aur CO₂ bahar nikalti hai.",
+   "dev": "पाइरुविक एसिड माइटोकॉन्ड्रिया के अंदर जाता है, वहाँ एसिटाइल को ए बनता है और सीओटू बाहर निकलती है।"
+  },
+  "s_co2": {
+   "who": "acoa",
+   "en": "One glucose gave two pyruvic acids, so two CO₂ have left already. The other four carbons ride on as two of me.",
+   "hi": "Ek glucose se do pyruvic acid bane, to do CO₂ pehle hi nikal chuki hain. Baaki chaar carbon do acetyl CoA ban kar aage chalte hain.",
+   "dev": "एक ग्लूकोज़ से दो पाइरुविक एसिड बने, तो दो सीओटू पहले ही निकल चुकी हैं। बाकी चार कार्बन दो एसिटाइल को ए बनकर आगे चलते हैं।"
+  },
+  "sb_q": {
+   "who": "acoa",
+   "en": "A sprouting seed needs energy from its oil. Set my switch for the acetyl pieces: where should they go?",
+   "ask": true,
+   "hi": "Ugte hue beej ko apne tel se energy chahiye. Acetyl tukdon ke liye mera switch set karo: unhe kahan jaana chahiye?",
+   "dev": "उगते हुए बीज को अपने तेल से एनर्जी चाहिए। एसिटाइल टुकड़ों के लिए मेरा स्विच सेट करो: उन्हें कहाँ जाना चाहिए?"
+  },
+  "sb_x_fac": {
+   "who": "acoa",
+   "en": "Building oil now would use up the very fuel the sprout needs. Its pieces must be burned.",
+   "hi": "Abhi oil banaya to wahi fuel khatam ho jayega jo ankur ko chahiye. Iske pieces jalne chahiye.",
+   "dev": "अभी ऑयल बनाया तो वही फ्यूल खत्म हो जाएगा जो अंकुर को चाहिए। इसके पीसेज़ जलने चाहिए।"
+  },
+  "sb_x_py": {
+   "who": "acoa",
+   "en": "This step runs one way: acetyl CoA never turns back into pyruvic acid.",
+   "naya": true,
+   "hi": "Yeh step ek hi taraf chalta hai: acetyl CoA kabhi wapas pyruvic acid nahi banta.",
+   "dev": "यह स्टेप एक ही तरफ चलता है: एसिटिल को ए कभी वापस पाइरुविक एसिड नहीं बनता।"
+  },
+  "sb_h": {
+   "who": "acoa",
+   "en": "Hint: energy comes from breaking down. Which track ends with carbons leaving as CO₂?",
+   "hi": "Hint: energy todne se aati hai. Kaunsa track carbons ko CO₂ banakar bahar bhejta hai?",
+   "dev": "हिंट: एनर्जी तोड़ने से आती है। कौन सा ट्रैक कार्बन्स को सीओटू बनाकर बाहर भेजता है?"
+  },
+  "sb_demo": {
+   "who": "acoa",
+   "en": "Into the cycle! A sprouting seed burns these pieces for its energy.",
+   "hi": "Cycle mein chalo! Ugta hua beej energy ke liye in pieces ko jalata hai.",
+   "dev": "साइकिल में चलो! उगता हुआ बीज एनर्जी के लिए इन पीसेज़ को जलाता है।"
+  },
+  "en_q": {
+   "who": "krebs",
+   "en": "The acetyl pieces now go round me, and their last carbons leave as CO₂. What does the trip's energy fill up?",
+   "ask": true,
+   "hi": "Acetyl pieces ab mere chakkar mein ghoomte hain, aur unke aakhri carbons CO₂ banke nikal jaate hain. Is safar ki energy kya bharti hai?",
+   "dev": "एसिटिल पीसेज़ अब मेरे चक्कर में घूमते हैं, और उनके आखिरी कार्बन्स सीओटू बनके निकल जाते हैं। इस सफर की एनर्जी क्या भरती है?"
+  },
+  "en_x_oil": {
+   "who": "krebs",
+   "en": "Oil is built from these pieces in a ripening seed. Burning them fills something else.",
+   "hi": "Pakte hue beej mein in pieces se oil banta hai. Inhe jalane se kuch aur bharta hai.",
+   "dev": "पकते हुए बीज में इन पीसेज़ से ऑयल बनता है। इन्हें जलाने से कुछ और भरता है।"
+  },
+  "en_x_glu": {
+   "who": "krebs",
+   "en": "Glucose was the fuel. Its energy moves on into another molecule.",
+   "hi": "Glucose to fuel tha. Uski energy aage ek doosre molecule mein jaati hai.",
+   "dev": "ग्लूकोज़ तो फ्यूल था। उसकी एनर्जी आगे एक दूसरे मॉलिक्यूल में जाती है।"
+  },
+  "en_x_starch": {
+   "who": "krebs",
+   "en": "Starch is a store of glucose chains, kept in tubers like potato, not filled on this ride.",
+   "naya": true,
+   "hi": "Starch glucose chains ka store hai, aalu jaise tubers mein rakha jaata hai, is ride pe nahi bharta.",
+   "dev": "स्टार्च ग्लूकोज़ चेन्स का स्टोर है, आलू जैसे ट्यूबर्स में रखा जाता है, इस राइड पे नहीं भरता।"
+  },
+  "en_h": {
+   "who": "krebs",
+   "en": "Hint: the cell keeps energy in a small molecule that it spends like a coin, again and again.",
+   "hi": "Hint: cell energy ko ek chhote molecule mein rakhta hai, jise woh sikke ki tarah baar-baar kharch karta hai.",
+   "dev": "हिंट: सेल एनर्जी को एक छोटे मॉलिक्यूल में रखता है, जिसे वह सिक्के की तरह बार-बार खर्च करता है।"
+  },
+  "en_demo": {
+   "who": "krebs",
+   "en": "ATP! The carbons leave as CO₂, and the energy of the trip is stored in ATP.",
+   "hi": "ATP! Carbons CO₂ banke nikal jaate hain, aur safar ki energy ATP mein jama hoti hai.",
+   "dev": "एटीपी! कार्बन्स सीओटू बनके निकल जाते हैं, और सफर की एनर्जी एटीपी में जमा होती है।"
+  },
+  "s_en": {
+   "who": "krebs",
+   "en": "Two acetyl CoA, four carbons, four CO₂. With the two before, all six carbons of the glucose are out as CO₂.",
+   "naya": true,
+   "hi": "Do acetyl CoA, chaar carbons, chaar CO₂. Pehle ke do milakar, glucose ke chhahon carbons CO₂ banke bahar.",
+   "dev": "दो एसिटिल को ए, चार कार्बन्स, चार सीओटू। पहले के दो मिलाकर, ग्लूकोज़ के छहों कार्बन्स सीओटू बनके बाहर।"
+  },
+  "b_cat": {
+   "who": "gaadi",
+   "en": "Since respiration involves breakdown of substrates, the respiratory process has traditionally been considered a catabolic process and the respiratory pathway as a catabolic pathway.",
+   "book": "NCERT XI 12.6",
+   "hi": "Respiration mein substrates toote hain, isliye ise hamesha catabolic process maana gaya, aur iske raaste ko catabolic pathway.",
+   "dev": "रेस्पिरेशन में सब्सट्रेट्स टूटते हैं, इसलिए इसे हमेशा कैटाबॉलिक प्रोसेस माना गया, और इसके रास्ते को कैटाबॉलिक पाथवे।"
+  },
+  "oc_q": {
+   "who": "gaadi",
+   "en": "So is this line only for breaking things down? Think of the ripening mustard seed.",
+   "ask": true,
+   "hi": "To kya yeh line sirf todne ke liye hai? Pakte hue sarson ke beej ke baare mein socho.",
+   "dev": "तो क्या यह लाइन सिर्फ तोड़ने के लिए है? पकते हुए सरसों के बीज के बारे में सोचो।"
+  },
+  "oc_x1": {
+   "who": "gaadi",
+   "en": "Not every rider: in a ripening seed, some carbons get off midway and are built into oil.",
+   "hi": "Har sawaari nahi: pakte beej mein kuch carbons beech mein utar kar oil ban jaate hain.",
+   "dev": "हर सवारी नहीं: पकते बीज में कुछ कार्बन्स बीच में उतर कर ऑयल बन जाते हैं।"
+  },
+  "oc_x2": {
+   "who": "factory",
+   "en": "Building has its own steps and enzymes, but its raw material comes from this line's stations.",
+   "hi": "Banane ke apne steps aur enzymes hain, par uska raw material isi line ke stations se aata hai.",
+   "dev": "बनाने के अपने स्टेप्स और एंज़ाइम्स हैं, पर उसका रॉ मटीरियल इसी लाइन के स्टेशन्स से आता है।"
+  },
+  "oc_x3": {
+   "who": "gaadi",
+   "en": "Making sugar from CO₂ and light is photosynthesis, in the leaf. That is not this line's job.",
+   "naya": true,
+   "hi": "CO₂ aur light se sugar banana photosynthesis hai, patti mein. Woh is line ka kaam nahi.",
+   "dev": "सीओटू और लाइट से शुगर बनाना फोटोसिंथेसिस है, पत्ती में। वो इस लाइन का काम नहीं।"
+  },
+  "oc_h": {
+   "who": "gaadi",
+   "en": "Hint: the leaf sent sugar, yet the seed filled up with oil. Where could the oil's carbons have come from?",
+   "hi": "Hint: patti ne sugar bheji, phir bhi beej oil se bhar gaya. Oil ke carbons kahan se aaye honge?",
+   "dev": "हिंट: पत्ती ने शुगर भेजी, फिर भी बीज ऑयल से भर गया। ऑयल के कार्बन्स कहाँ से आए होंगे?"
+  },
+  "oc_demo": {
+   "who": "gaadi",
+   "en": "No! In a ripening seed, carbons get off this line midway and are built into oil.",
+   "hi": "Nahi! Pakte beej mein carbons is line se beech mein utarte hain aur oil ban jaate hain.",
+   "dev": "नहीं! पकते बीज में कार्बन्स इस लाइन से बीच में उतरते हैं और ऑयल बन जाते हैं।"
+  },
+  "b_withdraw": {
+   "who": "factory",
+   "en": "What is important to recognise is that it is these very compounds that would be withdrawn from the respiratory pathway for the synthesis of the said substrates.",
+   "book": "NCERT XI 12.6",
+   "hi": "Samajhne wali baat yeh hai ki inhi compounds ko respiratory pathway se nikaal kar woh substrates banaye jaate hain.",
+   "dev": "समझने वाली बात यह है कि इन्हीं कंपाउंड्स को रेस्पिरेटरी पाथवे से निकाल कर वो सब्सट्रेट्स बनाए जाते हैं।"
+  },
+  "raw_q": {
+   "who": "factory",
+   "en": "I am the seed's factory, and I build fatty-acid chains. From which station do I take my raw material?",
+   "ask": true,
+   "hi": "Main beej ki factory hoon, fatty-acid chains banati hoon. Mera raw material kis station se aata hai?",
+   "dev": "मैं बीज की फैक्ट्री हूँ, फैटी एसिड चेन्स बनाती हूँ। मेरा रॉ मटीरियल किस स्टेशन से आता है?"
+  },
+  "raw_x_pyr": {
+   "who": "factory",
+   "en": "Pyruvic acid has three carbons, and my chains grow two carbons at a time.",
+   "hi": "Pyruvic acid mein teen carbons hain, aur meri chains do-do carbon karke badhti hain.",
+   "dev": "पाइरुविक एसिड में तीन कार्बन्स हैं, और मेरी चेन्स दो-दो कार्बन करके बढ़ती हैं।"
+  },
+  "raw_x_akg": {
+   "who": "factory",
+   "en": "That cycle acid is raw material for glutamic acid, not for fatty-acid chains.",
+   "hi": "Woh cycle acid glutamic acid ka raw material hai, fatty-acid chains ka nahi.",
+   "dev": "वो साइकिल एसिड ग्लूटैमिक एसिड का रॉ मटीरियल है, फैटी एसिड चेन्स का नहीं।"
+  },
+  "raw_x_g6p": {
+   "who": "factory",
+   "en": "Too early. The sugar must first be broken down along the line before its carbons are any use to me.",
+   "hi": "Bahut jaldi. Sugar pehle line pe tootni chahiye, tabhi uske carbons mere kaam aayenge.",
+   "dev": "बहुत जल्दी। शुगर पहले लाइन पे टूटनी चाहिए, तभी उसके कार्बन्स मेरे काम आएँगे।"
+  },
+  "raw_h": {
+   "who": "factory",
+   "en": "Hint: when a fatty acid was burned, its chain was cut into pieces. Building uses those very pieces.",
+   "hi": "Hint: jab fatty acid jala, uski chain pieces mein kati. Banane mein wahi pieces lagte hain.",
+   "dev": "हिंट: जब फैटी एसिड जला, उसकी चेन पीसेज़ में कटी। बनाने में वही पीसेज़ लगते हैं।"
+  },
+  "raw_demo": {
+   "who": "acoa",
+   "en": "From me, acetyl CoA! The pieces a fatty acid breaks into are the pieces it is built from.",
+   "hi": "Mujhse, acetyl CoA se! Fatty acid jin pieces mein toot-ta hai, unhi se banta bhi hai.",
+   "dev": "मुझसे, एसिटिल को ए से! फैटी एसिड जिन पीसेज़ में टूटता है, उन्हीं से बनता भी है।"
+  },
+  "sw_q": {
+   "who": "acoa",
+   "en": "A ripening seed is building oil. Set my switch: where should the acetyl pieces go now?",
+   "ask": true,
+   "hi": "Pakta hua beej oil bana raha hai. Mera switch set karo: acetyl pieces ab kahan jaayen?",
+   "dev": "पकता हुआ बीज ऑयल बना रहा है। मेरा स्विच सेट करो: एसिटिल पीसेज़ अब कहाँ जाएँ?"
+  },
+  "sw_x_kr": {
+   "who": "acoa",
+   "en": "Into the cycle they would be burned away as CO₂. A ripening seed is storing, not burning.",
+   "hi": "Cycle mein gaye to CO₂ banke jal jaayenge. Pakta beej jama kar raha hai, jala nahi raha.",
+   "dev": "साइकिल में गए तो सीओटू बनके जल जाएँगे। पकता बीज जमा कर रहा है, जला नहीं रहा।"
+  },
+  "sw_x_py": {
+   "who": "acoa",
+   "en": "This step runs one way: there is no road back from acetyl CoA to pyruvic acid.",
+   "naya": true,
+   "hi": "Yeh step ek hi taraf chalta hai: acetyl CoA se pyruvic acid tak wapas koi raasta nahi.",
+   "dev": "यह स्टेप एक ही तरफ चलता है: एसिटिल को ए से पाइरुविक एसिड तक वापस कोई रास्ता नहीं।"
+  },
+  "sw_h": {
+   "who": "acoa",
+   "en": "Hint: burning or storing? Think which one a ripening seed is doing.",
+   "hi": "Hint: jalana ya jama karna? Socho pakta beej kya kar raha hai.",
+   "dev": "हिंट: जलाना या जमा करना? सोचो पकता बीज क्या कर रहा है।"
+  },
+  "sw_demo": {
+   "who": "acoa",
+   "en": "To the factory! In a ripening seed, acetyl CoA is taken off the line to build fatty acids.",
+   "hi": "Factory ki taraf! Pakte beej mein acetyl CoA line se nikaal kar fatty acids banaye jaate hain.",
+   "dev": "फैक्ट्री की तरफ! पकते बीज में एसिटिल को ए लाइन से निकाल कर फैटी एसिड्स बनाए जाते हैं।"
+  },
+  "b_fasyn": {
+   "who": "acoa",
+   "en": "But when the organism needs to synthesise fatty acids, acetyl CoA would be withdrawn from the respiratory pathway for it.",
+   "book": "NCERT XI 12.6",
+   "hi": "Par jab jeev ko fatty acids banane hon, tab acetyl CoA respiratory pathway se iske liye nikaal liya jaata hai.",
+   "dev": "पर जब जीव को फैटी एसिड्स बनाने हों, तब एसिटिल को ए रेस्पिरेटरी पाथवे से इसके लिए निकाल लिया जाता है।"
+  },
+  "s_raw": {
+   "who": "factory",
+   "en": "Withdrawn means taken out. In a ripening seed, acetyl CoA skips the cycle and comes to me to be built into chains.",
+   "hi": "Withdrawn matlab bahar nikaala gaya. Pakte beej mein acetyl CoA cycle chhod kar mere paas aata hai, chains banne ke liye.",
+   "dev": "विदड्रॉन मतलब बाहर निकाला गया। पकते बीज में एसिटिल को ए साइकिल छोड़ कर मेरे पास आता है, चेन्स बनने के लिए।"
+  },
+  "wi_q": {
+   "who": "factory",
+   "en": "What if my gate were shut, so no acetyl CoA could leave the line for me? Guess first!",
+   "ask": true,
+   "hi": "Agar mera gate band ho, aur koi acetyl CoA line chhod kar mere paas na aa sake to? Pehle guess karo!",
+   "dev": "अगर मेरा गेट बंद हो, और कोई एसिटिल को ए लाइन छोड़ कर मेरे पास न आ सके तो? पहले गेस करो!"
+  },
+  "wi_x_b": {
+   "who": "factory",
+   "en": "Glucose cannot skip acetyl CoA: every fatty-acid chain is built from acetyl pieces.",
+   "hi": "Glucose acetyl CoA ko skip nahi kar sakta: har fatty-acid chain acetyl pieces se banti hai.",
+   "dev": "ग्लूकोज़ एसिटिल को ए को स्किप नहीं कर सकता: हर फैटी एसिड चेन एसिटिल पीसेज़ से बनती है।"
+  },
+  "wi_x_c": {
+   "who": "factory",
+   "en": "Carbons that stay on the line go on to be broken down, not built into oil.",
+   "hi": "Jo carbons line pe rehte hain woh aage toot jaate hain, oil nahi bante.",
+   "dev": "जो कार्बन्स लाइन पे रहते हैं वो आगे टूट जाते हैं, ऑयल नहीं बनते।"
+  },
+  "wi_x_d": {
+   "who": "factory",
+   "en": "Pyruvic acid has three carbons, and fatty-acid chains grow two carbons at a time.",
+   "hi": "Pyruvic acid mein teen carbons hain, aur fatty-acid chains do-do carbon karke badhti hain.",
+   "dev": "पाइरुविक एसिड में तीन कार्बन्स हैं, और फैटी एसिड चेन्स दो-दो कार्बन करके बढ़ती हैं।"
+  },
+  "wi_ok": {
+   "who": "factory",
+   "en": "Right! With my gate shut, the acetyl pieces rode into the cycle, and I could build no new chain.",
+   "hi": "Sahi! Gate band hua to acetyl pieces cycle mein chale gaye, aur main koi nayi chain nahi bana payi.",
+   "dev": "सही! गेट बंद हुआ तो एसिटिल पीसेज़ साइकिल में चले गए, और मैं कोई नई चेन नहीं बना पाई।"
+  },
+  "wi_no": {
+   "who": "factory",
+   "en": "Look: my gate shut, the acetyl pieces rode into the cycle, and I built no new chain. No acetyl CoA, no new oil.",
+   "hi": "Dekho: gate band hua, acetyl pieces cycle mein chale gaye, aur maine koi nayi chain nahi banayi. Acetyl CoA nahi, to naya oil nahi.",
+   "dev": "देखो: गेट बंद हुआ, एसिटिल पीसेज़ साइकिल में चले गए, और मैंने कोई नई चेन नहीं बनाई। एसिटिल को ए नहीं, तो नया ऑयल नहीं।"
+  },
+  "wg_q": {
+   "who": "gaadi",
+   "en": "With the factory gate shut, could a sprouting seed still burn its stored oil?",
+   "ask": true,
+   "hi": "Factory ka gate band ho, to kya ugta beej phir bhi apna jama oil jala sakta hai?",
+   "dev": "फैक्ट्री का गेट बंद हो, तो क्या उगता बीज फिर भी अपना जमा ऑयल जला सकता है?"
+  },
+  "wg_x1": {
+   "who": "factory",
+   "en": "Breaking and building use different steps and enzymes. Only the station, acetyl CoA, is shared.",
+   "hi": "Todne aur banane ke steps aur enzymes alag hain. Sirf ek station, acetyl CoA, dono ka common hai.",
+   "dev": "तोड़ने और बनाने के स्टेप्स और एंज़ाइम्स अलग हैं। सिर्फ एक स्टेशन, एसिटिल को ए, दोनों का कॉमन है।"
+  },
+  "wg_x2": {
+   "who": "sawaari",
+   "en": "A sprouting seed has no green leaves yet. It lives on its own oil.",
+   "hi": "Ugte hue beej ke paas abhi hari pattiyan nahi hain. Woh apne hi tel par jeeta hai.",
+   "dev": "उगते हुए बीज के पास अभी हरी पत्तियाँ नहीं हैं। वह अपने ही तेल पर जीता है।"
+  },
+  "wg_x3": {
+   "who": "gaadi",
+   "en": "No need to become glucose: fatty acids are cut straight into acetyl CoA pieces and burned.",
+   "hi": "Glucose banne ki zaroorat nahi: fatty acids seedhe acetyl CoA ke tukdon mein kat kar jalte hain.",
+   "dev": "ग्लूकोज़ बनने की ज़रूरत नहीं: फैटी एसिड सीधे एसिटाइल को-ए के टुकड़ों में कटकर जलते हैं।"
+  },
+  "wg_h": {
+   "who": "gaadi",
+   "en": "Hint: the gate is on the road out to the factory. Is a fatty acid's road into the line the same road?",
+   "hi": "Hint: gate factory ki taraf jaane wali sadak par hai. Kya fatty acid ka line mein aane ka raasta wahi hai?",
+   "dev": "हिंट: गेट फ़ैक्टरी की तरफ़ जाने वाली सड़क पर है। क्या फैटी एसिड का लाइन में आने का रास्ता वही है?"
+  },
+  "wg_demo": {
+   "who": "gaadi",
+   "en": "Yes! The gate only stops acetyl CoA from leaving. Fatty acids still come in as acetyl CoA and are burned.",
+   "hi": "Haan! Gate sirf acetyl CoA ko bahar jaane se rokta hai. Fatty acids phir bhi acetyl CoA ban kar aate hain aur jalte hain.",
+   "dev": "हाँ! गेट सिर्फ़ एसिटाइल को-ए को बाहर जाने से रोकता है। फैटी एसिड फिर भी एसिटाइल को-ए बनकर आते हैं और जलते हैं।"
+  },
+  "s_mend": {
+   "who": "factory",
+   "en": "Gate open again! The acetyl pieces come back to me, and building goes on.",
+   "hi": "Gate phir se khul gaya! Acetyl ke tukde mere paas wapas aate hain, aur banana chalta rehta hai.",
+   "dev": "गेट फिर से खुल गया! एसिटाइल के टुकड़े मेरे पास वापस आते हैं, और बनाना चलता रहता है।"
+  },
+  "count_q": {
+   "who": "factory",
+   "en": "Palmitic acid is a common fatty acid with 16 carbons. Load the scale with just enough to build one chain.",
+   "ask": true,
+   "hi": "Palmitic acid ek aam fatty acid hai, jismein 16 carbon hote hain. Taraazu mein bas utna daalo jitna ek chain ke liye chahiye.",
+   "dev": "पामिटिक एसिड एक आम फैटी एसिड है, जिसमें सोलह कार्बन होते हैं। तराज़ू में बस उतना डालो जितना एक चेन के लिए चाहिए।"
+  },
+  "count_more": {
+   "who": "factory",
+   "en": "Too many! 8 pieces of 2 carbons already make 16.",
+   "hi": "Bahut zyada! 2 carbon ke 8 tukde hi 16 bana dete hain.",
+   "dev": "बहुत ज़्यादा! दो कार्बन के आठ टुकड़े ही सोलह बना देते हैं।"
+  },
+  "count_less": {
+   "who": "factory",
+   "en": "Not enough yet. A 16-carbon chain needs more two-carbon pieces.",
+   "hi": "Abhi kam hai. 16 carbon ki chain ko aur do-carbon tukde chahiye.",
+   "dev": "अभी कम है। सोलह कार्बन की चेन को और दो-कार्बन टुकड़े चाहिए।"
+  },
+  "count_x_pyr": {
+   "who": "factory",
+   "en": "Pyruvic acid is a three-carbon piece. A chain built in twos cannot use it.",
+   "hi": "Pyruvic acid teen-carbon ka tukda hai. Do-do se banne wali chain isse use nahi kar sakti.",
+   "dev": "पाइरुविक एसिड तीन-कार्बन का टुकड़ा है। दो-दो से बनने वाली चेन इसे इस्तेमाल नहीं कर सकती।"
+  },
+  "count_x_glu": {
+   "who": "factory",
+   "en": "A whole glucose cannot join a chain. It must be broken down to acetyl CoA first.",
+   "hi": "Poora glucose chain mein nahi jud sakta. Pehle use tod kar acetyl CoA banana padta hai.",
+   "dev": "पूरा ग्लूकोज़ चेन में नहीं जुड़ सकता। पहले उसे तोड़कर एसिटाइल को-ए बनाना पड़ता है।"
+  },
+  "count_h": {
+   "who": "factory",
+   "en": "Hint: each piece brings 2 carbons. How many 2s make 16?",
+   "hi": "Hint: har tukda 2 carbon laata hai. Kitne 2 milkar 16 banate hain?",
+   "dev": "हिंट: हर टुकड़ा दो कार्बन लाता है। कितने दो मिलकर सोलह बनाते हैं?"
+  },
+  "count_demo": {
+   "who": "factory",
+   "en": "8 acetyl CoA: 8 pieces × 2 carbons = 16 carbons, one palmitic acid chain.",
+   "hi": "8 acetyl CoA: 8 tukde × 2 carbon = 16 carbon, ek palmitic acid chain.",
+   "dev": "आठ एसिटाइल को-ए: आठ टुकड़े गुणा दो कार्बन, बराबर सोलह कार्बन, एक पामिटिक एसिड चेन।"
+  },
+  "s_count": {
+   "who": "factory",
+   "en": "Eight two-carbon pieces make the 16-carbon chain. Joining small pieces into a big molecule is synthesis.",
+   "hi": "Aath do-carbon tukde milkar 16 carbon ki chain banate hain. Chhote tukdon ko jod kar bada molecule banana synthesis hai.",
+   "dev": "आठ दो-कार्बन टुकड़े मिलकर सोलह कार्बन की चेन बनाते हैं। छोटे टुकड़ों को जोड़कर बड़ा मॉलिक्यूल बनाना सिंथेसिस है।"
+  },
+  "g4_q": {
+   "who": "factory",
+   "en": "I need 8 acetyl CoA for one chain. How many glucose must the seed break down to get them?",
+   "ask": true,
+   "hi": "Mujhe ek chain ke liye 8 acetyl CoA chahiye. Beej ko inke liye kitne glucose todne padenge?",
+   "dev": "मुझे एक चेन के लिए आठ एसिटाइल को-ए चाहिए। बीज को इनके लिए कितने ग्लूकोज़ तोड़ने पड़ेंगे?"
+  },
+  "g4_x_8": {
+   "who": "factory",
+   "en": "Each glucose gives two acetyl CoA, so 8 glucose would give 16.",
+   "hi": "Har glucose do acetyl CoA deta hai, to 8 glucose se 16 milenge.",
+   "dev": "हर ग्लूकोज़ दो एसिटाइल को-ए देता है, तो आठ ग्लूकोज़ से सोलह मिलेंगे।"
+  },
+  "g4_x_2": {
+   "who": "factory",
+   "en": "2 glucose give only 4 acetyl CoA, half of what I need.",
+   "hi": "2 glucose sirf 4 acetyl CoA dete hain, meri zaroorat ka aadha.",
+   "dev": "दो ग्लूकोज़ सिर्फ़ चार एसिटाइल को-ए देते हैं, मेरी ज़रूरत का आधा।"
+  },
+  "g4_x_16": {
+   "who": "factory",
+   "en": "16 is the number of carbons in my chain, not the number of glucose.",
+   "hi": "16 meri chain ke carbon ki ginti hai, glucose ki nahi.",
+   "dev": "सोलह मेरी चेन के कार्बन की गिनती है, ग्लूकोज़ की नहीं।"
+  },
+  "g4_h": {
+   "who": "factory",
+   "en": "Hint: one glucose gives two pyruvic acids, and each pyruvic acid gives one acetyl CoA.",
+   "hi": "Hint: ek glucose do pyruvic acid deta hai, aur har pyruvic acid ek acetyl CoA deta hai.",
+   "dev": "हिंट: एक ग्लूकोज़ दो पाइरुविक एसिड देता है, और हर पाइरुविक एसिड एक एसिटाइल को-ए देता है।"
+  },
+  "g4_demo": {
+   "who": "factory",
+   "en": "4 glucose! Each gives 2 pyruvic acids, and each pyruvic acid gives 1 acetyl CoA: 4 × 2 = 8.",
+   "hi": "4 glucose! Har ek 2 pyruvic acid deta hai, aur har pyruvic acid 1 acetyl CoA: 4 × 2 = 8.",
+   "dev": "चार ग्लूकोज़! हर एक दो पाइरुविक एसिड देता है, और हर पाइरुविक एसिड एक एसिटाइल को-ए: चार गुणा दो, बराबर आठ।"
+  },
+  "s_g4": {
+   "who": "acoa",
+   "en": "4 glucose bring 24 carbons. 16 ride on in 8 acetyl CoA, and 8 leave as CO₂ at this very step.",
+   "hi": "4 glucose 24 carbon laate hain. 16 aage 8 acetyl CoA mein jaate hain, aur 8 isi step par CO₂ ban kar nikal jaate hain.",
+   "dev": "चार ग्लूकोज़ चौबीस कार्बन लाते हैं। सोलह आगे आठ एसिटाइल को-ए में जाते हैं, और आठ इसी स्टेप पर सीओटू बनकर निकल जाते हैं।"
+  },
+  "og_q": {
+   "who": "factory",
+   "en": "My chains are ready. Oil is fatty acids joined to glycerol. From which stop of the line is that glycerol made?",
+   "ask": true,
+   "hi": "Meri chains taiyaar hain. Tel matlab fatty acids glycerol se jude hue. Woh glycerol line ke kis stop se banta hai?",
+   "dev": "मेरी चेन तैयार हैं। तेल मतलब फैटी एसिड ग्लिसरॉल से जुड़े हुए। वह ग्लिसरॉल लाइन के किस स्टॉप से बनता है?"
+  },
+  "og_x_acoa": {
+   "who": "factory",
+   "en": "Acetyl CoA gave me the chains. Glycerol needs a three-carbon piece.",
+   "hi": "Acetyl CoA ne mujhe chains di. Glycerol ko teen-carbon ka tukda chahiye.",
+   "dev": "एसिटाइल को-ए ने मुझे चेन दीं। ग्लिसरॉल को तीन-कार्बन का टुकड़ा चाहिए।"
+  },
+  "og_x_pyr": {
+   "who": "factory",
+   "en": "Pyruvic acid lies further down the line. Glycerol comes from a three-carbon sugar-phosphate.",
+   "hi": "Pyruvic acid line mein aur aage hai. Glycerol teen-carbon wale sugar-phosphate se banta hai.",
+   "dev": "पाइरुविक एसिड लाइन में और आगे है। ग्लिसरॉल तीन-कार्बन वाले शुगर-फ़ॉस्फ़ेट से बनता है।"
+  },
+  "og_x_g6p": {
+   "who": "factory",
+   "en": "That is a six-carbon sugar. Glycerol has only three carbons.",
+   "hi": "Yeh chhe-carbon wali sugar hai. Glycerol mein sirf teen carbon hain.",
+   "dev": "यह छह-कार्बन वाली शुगर है। ग्लिसरॉल में सिर्फ़ तीन कार्बन हैं।"
+  },
+  "og_h": {
+   "who": "factory",
+   "en": "Hint: glycerol boarded through one stop on its way to PGAL. Go back the same way.",
+   "hi": "Hint: glycerol PGAL tak jaate hue ek stop se chadha tha. Usi raaste wapas jao.",
+   "dev": "हिंट: ग्लिसरॉल पी जी ए एल तक जाते हुए एक स्टॉप से चढ़ा था। उसी रास्ते वापस जाओ।"
+  },
+  "og_demo": {
+   "who": "dhap",
+   "en": "From me, DHAP, PGAL's partner. Glycerol came in through me, and the seed turns me back into glycerol.",
+   "hi": "Mujhse, DHAP se, PGAL ka saathi. Glycerol mere raaste aaya tha, aur beej mujhe wapas glycerol bana deta hai.",
+   "dev": "मुझसे, डी एच ए पी से, पी जी ए एल का साथी। ग्लिसरॉल मेरे रास्ते आया था, और बीज मुझे वापस ग्लिसरॉल बना देता है।"
+  },
+  "s_oil": {
+   "who": "factory",
+   "en": "Fatty-acid chains + glycerol = oil! That is how the leaf's sugar ended up as oil in the mustard seed.",
+   "hi": "Fatty-acid chains + glycerol = tel! Aise hi patti ki sugar sarson ke beej mein tel ban gayi.",
+   "dev": "फैटी एसिड चेन और ग्लिसरॉल, बराबर तेल! ऐसे ही पत्ती की शुगर सरसों के बीज में तेल बन गई।"
+  },
+  "wo_q": {
+   "who": "sawaari",
+   "en": "Mustard, groundnut and sesame seeds all store oil, not starch. Why oil?",
+   "ask": true,
+   "hi": "Sarson, moongphali aur til ke beej sab tel jama karte hain, starch nahi. Tel kyon?",
+   "dev": "सरसों, मूँगफली और तिल के बीज सब तेल जमा करते हैं, स्टार्च नहीं। तेल क्यों?"
+  },
+  "wo_x_o": {
+   "who": "sawaari",
+   "en": "Burning oil fully still needs oxygen: its pieces go round the cycle just like glucose's.",
+   "naya": true,
+   "hi": "Tel ko poora jalane mein bhi oxygen lagti hai: uske tukde bhi glucose ki tarah cycle mein ghoomte hain.",
+   "dev": "तेल को पूरा जलाने में भी ऑक्सीजन लगती है: उसके टुकड़े भी ग्लूकोज़ की तरह साइकिल में घूमते हैं।"
+  },
+  "wo_x_n": {
+   "who": "sawaari",
+   "en": "A sprouting seed does break its oil down. It lives on it before it has green leaves.",
+   "hi": "Ugta hua beej apna tel todta hai. Hari pattiyan aane se pehle woh usi par jeeta hai.",
+   "dev": "उगता हुआ बीज अपना तेल तोड़ता है। हरी पत्तियाँ आने से पहले वह उसी पर जीता है।"
+  },
+  "wo_x_z": {
+   "who": "sawaari",
+   "en": "Every step of breaking oil down uses enzymes, just as it does for sugar.",
+   "naya": true,
+   "hi": "Tel todne ke har step mein enzymes lagte hain, bilkul sugar ki tarah.",
+   "dev": "तेल तोड़ने के हर स्टेप में एंज़ाइम लगते हैं, बिल्कुल शुगर की तरह।"
+  },
+  "wo_h": {
+   "who": "sawaari",
+   "en": "Hint: a tiny seed has little room. What would you pack for a long trip in a small bag?",
+   "hi": "Hint: chhote beej mein jagah kam hai. Lambi yatra ke liye chhote bag mein tum kya bharoge?",
+   "dev": "हिंट: छोटे बीज में जगह कम है। लंबी यात्रा के लिए छोटे बैग में तुम क्या भरोगे?"
+  },
+  "wo_demo": {
+   "who": "sawaari",
+   "en": "Energy! A gram of oil holds more than twice the energy of a gram of starch: lots of fuel in a little space.",
+   "hi": "Energy! Ek gram tel mein ek gram starch se do guna se bhi zyada energy hoti hai: thodi jagah mein bahut saara fuel.",
+   "dev": "एनर्जी! एक ग्राम तेल में एक ग्राम स्टार्च से दो गुना से भी ज़्यादा एनर्जी होती है: थोड़ी जगह में बहुत सारा फ़्यूल।"
+  },
+  "s_wo": {
+   "who": "sawaari",
+   "en": "So a sprouting mustard seed, with no green leaves yet, lives on this oil, and its pieces board at acetyl CoA again.",
+   "hi": "To ugta hua sarson ka beej, jiske paas abhi hari pattiyan nahi, isi tel par jeeta hai, aur uske tukde phir acetyl CoA par chadhte hain.",
+   "dev": "तो उगता हुआ सरसों का बीज, जिसके पास अभी हरी पत्तियाँ नहीं, इसी तेल पर जीता है, और उसके टुकड़े फिर एसिटाइल को-ए पर चढ़ते हैं।"
+  },
+  "gm_q": {
+   "who": "akg",
+   "en": "Proteins are built through this line too. If an amino group joins me, which amino acid do I become?",
+   "ask": true,
+   "hi": "Proteins bhi isi line se bante hain. Agar mujhse ek amino group jud jaye, to main kaunsa amino acid banunga?",
+   "dev": "प्रोटीन भी इसी लाइन से बनते हैं। अगर मुझसे एक अमीनो ग्रुप जुड़ जाए, तो मैं कौन सा अमीनो एसिड बनूँगा?"
+  },
+  "gm_x_ala": {
+   "who": "akg",
+   "en": "Alanine has pyruvic acid's skeleton, not mine.",
+   "hi": "Alanine mein pyruvic acid ka dhaancha hai, mera nahi.",
+   "dev": "एलानिन में पाइरुविक एसिड का ढाँचा है, मेरा नहीं।"
+  },
+  "gm_x_asp": {
+   "who": "akg",
+   "en": "Aspartic acid has oxaloacetic acid's skeleton, not mine.",
+   "hi": "Aspartic acid mein oxaloacetic acid ka dhaancha hai, mera nahi.",
+   "dev": "एस्पार्टिक एसिड में ऑक्ज़ेलोएसिटिक एसिड का ढाँचा है, मेरा नहीं।"
+  },
+  "gm_x_fa": {
+   "who": "akg",
+   "en": "A fatty acid has no amino group at all, so adding one cannot make it.",
+   "hi": "Fatty acid mein koi amino group hota hi nahi, to ek jodne se woh nahi ban sakta.",
+   "dev": "फैटी एसिड में कोई अमीनो ग्रुप होता ही नहीं, तो एक जोड़ने से वह नहीं बन सकता।"
+  },
+  "gm_h": {
+   "who": "akg",
+   "en": "Hint: undo deamination. Which amino acid lost its amino group and became me?",
+   "hi": "Hint: deamination ko ulta karo. Kaunsa amino acid apna amino group kho kar main bana?",
+   "dev": "हिंट: डीएमिनेशन को उल्टा करो। कौन सा अमीनो एसिड अपना अमीनो ग्रुप खोकर मैं बना?"
+  },
+  "gm_demo": {
+   "who": "akg",
+   "en": "Glutamic acid! Add an amino group to me and glutamic acid forms. Take it away and I come back.",
+   "hi": "Glutamic acid! Mujhmein amino group jodo to glutamic acid banta hai. Use hata do to main wapas aa jaata hoon.",
+   "dev": "ग्लूटामिक एसिड! मुझमें अमीनो ग्रुप जोड़ो तो ग्लूटामिक एसिड बनता है। उसे हटा दो तो मैं वापस आ जाता हूँ।"
+  },
+  "b_protsyn": {
+   "who": "akg",
+   "en": "Similarly, during breakdown and synthesis of protein too, respiratory intermediates form the link.",
+   "book": "NCERT XI 12.6",
+   "hi": "Isi tarah protein ke tootne aur banne mein bhi respiration ke beech wale molecules hi jodne ka kaam karte hain.",
+   "dev": "इसी तरह प्रोटीन के टूटने और बनने में भी रेस्पिरेशन के बीच वाले मॉलिक्यूल्स ही जोड़ने का काम करते हैं।"
+  },
+  "s_gm": {
+   "who": "akg",
+   "en": "Two-way station! Riders get on here when proteins are broken down, and get off here when proteins are built.",
+   "hi": "Do-taraf ka station! Protein tootne par sawaari yahan chadhti hai, aur protein banne par yahan utarti hai.",
+   "dev": "दो-तरफ़ का स्टेशन! प्रोटीन टूटने पर सवारी यहाँ चढ़ती है, और प्रोटीन बनने पर यहाँ उतरती है।"
+  },
+  "ka_q": {
+   "who": "gaadi",
+   "en": "Breaking big molecules down is catabolism. What is building big molecules from small ones called?",
+   "ask": true,
+   "hi": "Bade molecules todna catabolism hai. Chhote molecules se bade banana kya kehlata hai?",
+   "dev": "बड़े मॉलिक्यूल्स तोड़ना कैटाबॉलिज़्म है। छोटे मॉलिक्यूल्स से बड़े बनाना क्या कहलाता है?"
+  },
+  "ka_x_meta": {
+   "who": "gaadi",
+   "en": "Metabolism is all of a cell's reactions together: the breaking and the building.",
+   "hi": "Metabolism cell ki saari reactions ek saath hai: todna bhi aur banana bhi.",
+   "dev": "मेटाबॉलिज़्म सेल की सारी रिएक्शन्स एक साथ है: तोड़ना भी और बनाना भी।"
+  },
+  "ka_x_resp": {
+   "who": "gaadi",
+   "en": "Respiration breaks fuel down to release energy. That is the breaking side.",
+   "hi": "Respiration energy nikaalne ke liye fuel todta hai. Yeh todne wala hissa hai.",
+   "dev": "रेस्पिरेशन एनर्जी निकालने के लिए फ़्यूल तोड़ता है। यह तोड़ने वाला हिस्सा है।"
+  },
+  "ka_x_deam": {
+   "who": "gaadi",
+   "en": "Deamination only removes an amino group. It builds nothing.",
+   "hi": "Deamination sirf amino group hatata hai. Yeh kuch nahi banata.",
+   "dev": "डीअमिनेशन सिर्फ़ अमीनो ग्रुप हटाता है। यह कुछ नहीं बनाता।"
+  },
+  "ka_h": {
+   "who": "gaadi",
+   "en": "Hint: kata means down, from big to small. Its opposite prefix means up.",
+   "hi": "Hint: kata matlab neeche, bade se chhota. Iska ulta prefix matlab upar.",
+   "dev": "हिंट: काटा मतलब नीचे, बड़े से छोटा। इसका उल्टा प्रीफ़िक्स मतलब ऊपर।"
+  },
+  "ka_demo": {
+   "who": "gaadi",
+   "en": "Anabolism! Ana means up: small molecules built into big ones.",
+   "hi": "Anabolism! Ana matlab upar: chhote molecules se bade molecules banna.",
+   "dev": "एनाबॉलिज़्म! एना मतलब ऊपर: छोटे मॉलिक्यूल्स से बड़े मॉलिक्यूल्स बनना।"
+  },
+  "b_ana": {
+   "who": "gaadi",
+   "en": "Breaking down processes within the living organism is catabolism, and synthesis is anabolism.",
+   "book": "NCERT XI 12.6",
+   "hi": "Jeev ke andar cheezon ka tootna catabolism hai, aur banna anabolism.",
+   "dev": "जीव के अंदर चीज़ों का टूटना कैटाबॉलिज़्म है, और बनना एनाबॉलिज़्म।"
+  },
+  "am_q": {
+   "who": "gaadi",
+   "en": "This line works both ways: breaking down and building up. What should it be called?",
+   "ask": true,
+   "hi": "Yeh line dono taraf kaam karti hai: todna bhi aur banana bhi. Ise kya kehna chahiye?",
+   "dev": "यह लाइन दोनों तरफ़ काम करती है: तोड़ना भी और बनाना भी। इसे क्या कहना चाहिए?"
+  },
+  "am_x_cat": {
+   "who": "gaadi",
+   "en": "Catabolic covers only the breaking down. This line also gives raw material for building.",
+   "hi": "Catabolic sirf todne ki baat karta hai. Yeh line banane ke liye kachcha maal bhi deti hai.",
+   "dev": "कैटाबॉलिक सिर्फ़ तोड़ने की बात करता है। यह लाइन बनाने के लिए कच्चा माल भी देती है।"
+  },
+  "am_x_ana": {
+   "who": "gaadi",
+   "en": "Anabolic covers only the building. This line still breaks fuel down for ATP.",
+   "hi": "Anabolic sirf banane ki baat karta hai. Yeh line ATP ke liye fuel bhi todti hai.",
+   "dev": "एनाबॉलिक सिर्फ़ बनाने की बात करता है। यह लाइन एटीपी के लिए फ़्यूल भी तोड़ती है।"
+  },
+  "am_x_cyc": {
+   "who": "gaadi",
+   "en": "Only the Krebs part is a cycle. The name we want must say both.",
+   "hi": "Sirf Krebs wala hissa cycle hai. Jo naam chahiye, woh dono baatein bataaye.",
+   "dev": "सिर्फ़ क्रेब्स वाला हिस्सा साइकिल है। जो नाम चाहिए, वह दोनों बातें बताए।"
+  },
+  "am_h": {
+   "who": "gaadi",
+   "en": "Hint: amphibians, like frogs, live both in water and on land.",
+   "hi": "Hint: amphibians, jaise mendhak, paani aur zameen dono par rehte hain.",
+   "dev": "हिंट: एम्फ़िबियन्स, जैसे मेंढक, पानी और ज़मीन दोनों पर रहते हैं।"
+  },
+  "am_demo": {
+   "who": "gaadi",
+   "en": "Amphibolic! Amphi means both: this line works for breaking down and for building.",
+   "hi": "Amphibolic! Amphi matlab dono: yeh line todne aur banane dono ke liye kaam karti hai.",
+   "dev": "एम्फ़िबॉलिक! एम्फ़ी मतलब दोनों: यह लाइन तोड़ने और बनाने दोनों के लिए काम करती है।"
+  },
+  "b_amph": {
+   "who": "gaadi",
+   "en": "Because the respiratory pathway is involved in both anabolism and catabolism, it would hence be better to consider the respiratory pathway as an amphibolic pathway rather than as a catabolic one.",
+   "book": "NCERT XI 12.6",
+   "hi": "Respiration ka raasta anabolism aur catabolism dono mein shaamil hai, isliye ise sirf catabolic nahi, balki amphibolic raasta maanna behtar hai.",
+   "dev": "रेस्पिरेशन का रास्ता एनाबॉलिज़्म और कैटाबॉलिज़्म दोनों में शामिल है, इसलिए इसे सिर्फ़ कैटाबॉलिक नहीं, बल्कि एम्फ़िबॉलिक रास्ता मानना बेहतर है।"
+  },
+  "s_end": {
+   "who": "gaadi",
+   "en": "Still, my main job stays: break glucose down for ATP. But I am a two-way line: riders get on to burn, and get off to build.",
+   "hi": "Phir bhi mera main kaam wahi hai: ATP ke liye glucose todna. Par main do-taraf ki line hoon: sawaari jalne ke liye chadhti hai, aur banane ke liye utarti hai.",
+   "dev": "फिर भी मेरा मेन काम वही है: एटीपी के लिए ग्लूकोज़ तोड़ना। पर मैं दो-तरफ़ की लाइन हूँ: सवारी जलने के लिए चढ़ती है, और बनाने के लिए उतरती है।"
+  },
+  "c_order": {
+   "who": "gaadi",
+   "en": "Final run, no help! Tap the stations in the order glucose's carbons pass them.",
+   "hi": "Aakhri safar, koi madad nahi! Glucose ke carbon jis kram mein stations se guzarte hain, usi kram mein tap karo.",
+   "dev": "आख़िरी सफ़र, कोई मदद नहीं! ग्लूकोज़ के कार्बन जिस क्रम में स्टेशनों से गुज़रते हैं, उसी क्रम में टैप करो।"
+  }
+ },
+ "beats": [
+  {
+   "target": "tgt"
+  },
+  {
+   "ask": "choose",
+   "key": "fav",
+   "label": "Favoured substrate",
+   "rounds": [
+    1
+   ],
+   "q": "fav_q",
+   "hint": "fav_h",
+   "demo": "fav_demo",
+   "cam": "start",
+   "focus": "g6p",
+   "options": [
+    {
+     "id": "glu",
+     "t": "Glucose",
+     "ok": true
+    },
+    {
+     "id": "fat",
+     "t": "Fat",
+     "x": "fav_x_fat"
+    },
+    {
+     "id": "pro",
+     "t": "Protein",
+     "x": "fav_x_pro"
+    },
+    {
+     "id": "suc",
+     "t": "Sucrose",
+     "x": "fav_x_suc"
+    }
+   ]
+  },
+  {
+   "ask": "choose",
+   "key": "carb",
+   "label": "Carbohydrates become",
+   "rounds": [
+    2
+   ],
+   "q": "carb_q",
+   "hint": "carb_h",
+   "demo": "carb_demo",
+   "cam": "start",
+   "focus": "g6p",
+   "options": [
+    {
+     "id": "glu",
+     "t": "Glucose",
+     "ok": true
+    },
+    {
+     "id": "fru",
+     "t": "Fructose",
+     "x": "carb_x_fru"
+    },
+    {
+     "id": "pyr",
+     "t": "Pyruvic acid",
+     "x": "carb_x_pyr"
+    },
+    {
+     "id": "acoa",
+     "t": "Acetyl CoA",
+     "x": "carb_x_acoa"
+    }
+   ]
+  },
+  {
+   "ask": "choose",
+   "key": "favwhy",
+   "label": "Why glucose is favoured",
+   "why": true,
+   "rounds": [
+    3
+   ],
+   "q": "fw_q",
+   "hint": "fw_h",
+   "demo": "fw_demo",
+   "cam": "start",
+   "focus": "g6p",
+   "options": [
+    {
+     "id": "food",
+     "t": "Most plant food is carbohydrate, and glycolysis starts from glucose",
+     "ok": true
+    },
+    {
+     "id": "energy",
+     "t": "Glucose holds more energy per gram than fat",
+     "x": "fw_x1"
+    },
+    {
+     "id": "only",
+     "t": "Glucose is the only sugar a plant can make",
+     "x": "fw_x2"
+    },
+    {
+     "id": "mito",
+     "t": "Only glucose can go into the mitochondria",
+     "x": "fw_x3"
+    }
+   ]
+  },
+  {
+   "book": "b_fav"
+  },
+  {
+   "do": [
+    {
+     "cam": "start"
+    },
+    {
+     "bring": {
+      "thing": "glucose",
+      "from": [
+       4.0,
+       40.0
+      ],
+      "to": [
+       19.8,
+       37.0
+      ]
+     }
+    },
+    {
+     "split": {
+      "thing": "glucose",
+      "at": [
+       19.8,
+       39.0
+      ],
+      "out": []
+     }
+    },
+    {
+     "hop": {
+      "to": "g6p"
+     }
+    }
+   ]
+  },
+  {
+   "say": "s_glu",
+   "mood": "joy"
+  },
+  {
+   "ask": "choose",
+   "key": "fruc",
+   "label": "Fructose joins at",
+   "q": "fruc_q",
+   "hint": "fruc_h",
+   "demo": "fruc_demo",
+   "cam": "start",
+   "focus": "g6p",
+   "options": [
+    {
+     "id": "g6p",
+     "t": "Glucose 6-phosphate",
+     "x": "fruc_x_g6p"
+    },
+    {
+     "id": "f6p",
+     "t": "Fructose 6-phosphate",
+     "ok": true
+    },
+    {
+     "id": "fbp",
+     "t": "Fructose 1,6-bisphosphate",
+     "x": "fruc_x_fbp"
+    },
+    {
+     "id": "pgal",
+     "t": "PGAL",
+     "x": "fruc_x_pgal"
+    }
+   ]
+  },
+  {
+   "book": "b_inv"
+  },
+  {
+   "do": [
+    {
+     "bring": {
+      "thing": "fructose",
+      "from": [
+       4.0,
+       40.0
+      ],
+      "to": [
+       27.9,
+       37.0
+      ]
+     }
+    },
+    {
+     "split": {
+      "thing": "fructose",
+      "at": [
+       27.9,
+       39.0
+      ],
+      "out": []
+     }
+    },
+    {
+     "cam": "line"
+    },
+    {
+     "carry": {
+      "carrier": "gaadi",
+      "to": [
+       38.0,
+       46.0
+      ],
+      "rider_to": "pgal",
+      "wake_face": "pgal"
+     }
+    }
+   ]
+  },
+  {
+   "say": "s_fruc"
+  },
+  {
+   "say": "s_fbp"
+  },
+  {
+   "book": "b_fbp"
+  },
+  {
+   "ask": "multi",
+   "key": "fat_parts",
+   "label": "Fat breaks into",
+   "q": "fat_q",
+   "hint": "fat_h",
+   "demo": "fat_demo",
+   "cam": "top",
+   "options": [
+    {
+     "id": "gly",
+     "t": "Glycerol",
+     "ok": true
+    },
+    {
+     "id": "fa",
+     "t": "Fatty acid",
+     "ok": true
+    },
+    {
+     "id": "aa",
+     "t": "Amino acid",
+     "x": "fat_x_aa"
+    },
+    {
+     "id": "glu",
+     "t": "Glucose",
+     "x": "fat_x_glu"
+    }
+   ]
+  },
+  {
+   "book": "b_fat"
+  },
+  {
+   "do": [
+    {
+     "cam": "top"
+    },
+    {
+     "bring": {
+      "thing": "fat",
+      "from": [
+       44.0,
+       2.0
+      ],
+      "to": [
+       44.0,
+       13.0
+      ]
+     }
+    },
+    {
+     "split": {
+      "thing": "fat",
+      "at": [
+       44.0,
+       13.0
+      ],
+      "out": []
+     }
+    },
+    {
+     "bring": {
+      "thing": "glycerol",
+      "from": [
+       44.0,
+       13.0
+      ],
+      "to": [
+       40.0,
+       19.0
+      ]
+     }
+    },
+    {
+     "bring": {
+      "thing": "fattyacid",
+      "from": [
+       44.0,
+       13.0
+      ],
+      "to": [
+       47.0,
+       21.0
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "ask": "drag",
+   "key": "glyc",
+   "label": "Glycerol boards at",
+   "q": "glyc_q",
+   "hint": "glyc_h",
+   "demo": "glyc_demo",
+   "cam": "line",
+   "tray": [
+    "glycerol"
+   ],
+   "right": [
+    [
+     "glycerol",
+     "pgal"
+    ]
+   ],
+   "wrong": {
+    "@dhap": "glyc_x_dhap",
+    "@pyr": "glyc_x_pyr",
+    "@acoa": "glyc_x_acoa",
+    "@krebs": "glyc_x_krebs",
+    "@g6p": "glyc_x_g6p",
+    "@f6p": "glyc_x_f6p",
+    "*": "glyc_x_any"
+   }
+  },
+  {
+   "book": "b_glyc"
+  },
+  {
+   "do": [
+    {
+     "split": {
+      "thing": "glycerol",
+      "at": [
+       36.6,
+       39.0
+      ],
+      "out": []
+     }
+    }
+   ]
+  },
+  {
+   "say": "s_glyc",
+   "mood": "joy"
+  },
+  {
+   "ask": "drag",
+   "key": "fa",
+   "label": "Fatty acids board at",
+   "q": "fa_q",
+   "hint": "fa_h",
+   "demo": "fa_demo",
+   "cam": "line",
+   "tray": [
+    "fattyacid"
+   ],
+   "right": [
+    [
+     "fattyacid",
+     "acoa"
+    ]
+   ],
+   "wrong": {
+    "@pgal": "fa_x_pgal",
+    "@pyr": "fa_x_pyr",
+    "@krebs": "fa_x_krebs",
+    "@dhap": "fa_x_dhap",
+    "@g6p": "fa_x_g6p",
+    "@f6p": "fa_x_f6p",
+    "*": "fa_x_any"
+   }
+  },
+  {
+   "book": "b_fa"
+  },
+  {
+   "do": [
+    {
+     "split": {
+      "thing": "fattyacid",
+      "at": [
+       57.9,
+       39.0
+      ],
+      "out": []
+     }
+    }
+   ]
+  },
+  {
+   "say": "s_fa",
+   "mood": "joy"
+  },
+  {
+   "ask": "choose",
+   "key": "skip",
+   "label": "Fatty acids skip glycolysis",
+   "why": true,
+   "rounds": [
+    1,
+    3
+   ],
+   "q": "skip_q",
+   "hint": "skip_h",
+   "demo": "skip_demo",
+   "cam": "line",
+   "proof": "b_fa",
+   "options": [
+    {
+     "id": "no",
+     "t": "No: they board after glycolysis and after the pyruvic acid step",
+     "ok": true
+    },
+    {
+     "id": "all",
+     "t": "Yes: every rider starts at the first station",
+     "x": "skip_x1"
+    },
+    {
+     "id": "glu",
+     "t": "Yes: fatty acids are turned into glucose first",
+     "x": "skip_x2"
+    },
+    {
+     "id": "never",
+     "t": "No: fatty acids are never respired",
+     "x": "skip_x3"
+    }
+   ]
+  },
+  {
+   "say": "s_skip",
+   "rounds": [
+    1,
+    3
+   ]
+  },
+  {
+   "ask": "choose",
+   "key": "prot",
+   "label": "Enzymes that cut proteins",
+   "q": "prot_q",
+   "hint": "prot_h",
+   "demo": "prot_demo",
+   "cam": "north",
+   "options": [
+    {
+     "id": "pro",
+     "t": "Proteases",
+     "ok": true
+    },
+    {
+     "id": "inv",
+     "t": "Invertase",
+     "x": "prot_x_inv"
+    },
+    {
+     "id": "pdh",
+     "t": "Pyruvate dehydrogenase",
+     "x": "prot_x_pdh"
+    },
+    {
+     "id": "hex",
+     "t": "Hexokinase",
+     "x": "prot_x_hex"
+    }
+   ]
+  },
+  {
+   "do": [
+    {
+     "cam": "north"
+    },
+    {
+     "bring": {
+      "thing": "protein",
+      "from": [
+       80.0,
+       2.0
+      ],
+      "to": [
+       76.0,
+       13.0
+      ]
+     }
+    },
+    {
+     "split": {
+      "thing": "protein",
+      "at": [
+       76.0,
+       13.0
+      ],
+      "out": []
+     }
+    },
+    {
+     "bring": {
+      "thing": "alanine",
+      "from": [
+       76.0,
+       13.0
+      ],
+      "to": [
+       70.0,
+       17.0
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "say": "s_prot",
+   "mood": "joy"
+  },
+  {
+   "ask": "choose",
+   "key": "deam",
+   "label": "Deamination",
+   "why": true,
+   "q": "deam_q",
+   "hint": "deam_h",
+   "demo": "deam_demo",
+   "cam": "north",
+   "proof": "b_prot",
+   "options": [
+    {
+     "id": "nh2",
+     "t": "Its amino group, NH₂: the line's molecules have none",
+     "ok": true
+    },
+    {
+     "id": "cooh",
+     "t": "Its acid group, COOH: the line carries no acids",
+     "x": "deam_x_cooh"
+    },
+    {
+     "id": "p",
+     "t": "A phosphate: amino acids carry too many",
+     "x": "deam_x_p"
+    },
+    {
+     "id": "skel",
+     "t": "Its carbon skeleton: it is too big",
+     "x": "deam_x_skel"
+    }
+   ]
+  },
+  {
+   "say": "s_deam"
+  },
+  {
+   "ask": "drag",
+   "key": "ala",
+   "label": "Alanine boards at",
+   "q": "ala_q",
+   "hint": "ala_h",
+   "demo": "ala_demo",
+   "cam": "line",
+   "tray": [
+    "alanine"
+   ],
+   "right": [
+    [
+     "alanine",
+     "pyr"
+    ]
+   ],
+   "wrong": {
+    "@acoa": "ala_x_acoa",
+    "@pgal": "ala_x_pgal",
+    "@krebs": "ala_x_krebs",
+    "@oaa": "ala_x_oaa",
+    "@akg": "ala_x_akg",
+    "@g6p": "ala_x_g6p",
+    "*": "ala_x_any"
+   }
+  },
+  {
+   "book": "b_prot"
+  },
+  {
+   "do": [
+    {
+     "split": {
+      "thing": "alanine",
+      "at": [
+       47.2,
+       39.0
+      ],
+      "out": []
+     }
+    }
+   ]
+  },
+  {
+   "say": "s_ala",
+   "mood": "joy"
+  },
+  {
+   "ask": "choose",
+   "key": "glu",
+   "label": "Glutamic acid boards at",
+   "rounds": [
+    1,
+    3
+   ],
+   "q": "glu_q",
+   "hint": "glu_h",
+   "demo": "glu_demo",
+   "cam": "loop",
+   "focus": "krebs",
+   "options": [
+    {
+     "id": "akg",
+     "t": "α-Ketoglutaric acid",
+     "ok": true
+    },
+    {
+     "id": "oaa",
+     "t": "Oxaloacetic acid",
+     "x": "glu_x_oaa"
+    },
+    {
+     "id": "pyr",
+     "t": "Pyruvic acid",
+     "x": "glu_x_pyr"
+    },
+    {
+     "id": "acoa",
+     "t": "Acetyl CoA",
+     "x": "glu_x_acoa"
+    }
+   ]
+  },
+  {
+   "ask": "choose",
+   "key": "asp",
+   "label": "Aspartic acid boards at",
+   "rounds": [
+    2
+   ],
+   "q": "asp_q",
+   "hint": "asp_h",
+   "demo": "asp_demo",
+   "cam": "loop",
+   "focus": "krebs",
+   "options": [
+    {
+     "id": "oaa",
+     "t": "Oxaloacetic acid",
+     "ok": true
+    },
+    {
+     "id": "akg",
+     "t": "α-Ketoglutaric acid",
+     "x": "asp_x_akg"
+    },
+    {
+     "id": "pyr",
+     "t": "Pyruvic acid",
+     "x": "asp_x_pyr"
+    },
+    {
+     "id": "acoa",
+     "t": "Acetyl CoA",
+     "x": "asp_x_acoa"
+    }
+   ]
+  },
+  {
+   "say": "s_glu2"
+  },
+  {
+   "ask": "choose",
+   "key": "co2",
+   "label": "CO₂ leaves at pyruvic acid",
+   "q": "co2_q",
+   "hint": "co2_h",
+   "demo": "co2_demo",
+   "cam": "air",
+   "focus": "pyr",
+   "options": [
+    {
+     "id": "co2",
+     "t": "CO₂",
+     "ok": true
+    },
+    {
+     "id": "h2o",
+     "t": "H₂O",
+     "x": "co2_x_h2o"
+    },
+    {
+     "id": "o2",
+     "t": "O₂",
+     "x": "co2_x_o2"
+    },
+    {
+     "id": "glu",
+     "t": "Glucose",
+     "x": "co2_x_glu"
+    }
+   ]
+  },
+  {
+   "book": "b_co2"
+  },
+  {
+   "do": [
+    {
+     "cam": "air"
+    },
+    {
+     "hop": {
+      "to": "pyr"
+     }
+    },
+    {
+     "split": {
+      "thing": "pyruvic",
+      "at": [
+       52.0,
+       47.0
+      ],
+      "out": [
+       {
+        "what": "CO2",
+        "n": 2,
+        "to": "hawa"
+       }
+      ]
+     }
+    },
+    {
+     "hop": {
+      "to": "acoa"
+     }
+    }
+   ]
+  },
+  {
+   "say": "s_co2"
+  },
+  {
+   "ask": "gate",
+   "key": "burn_switch",
+   "label": "Sprouting seed's switch",
+   "rounds": [
+    3
+   ],
+   "q": "sb_q",
+   "hint": "sb_h",
+   "demo": "sb_demo",
+   "cam": "switch",
+   "pads": [
+    {
+     "id": "kr",
+     "at": "krebs",
+     "label": "Krebs' cycle"
+    },
+    {
+     "id": "fac",
+     "at": "factory",
+     "label": "Factory"
+    },
+    {
+     "id": "py",
+     "at": "pyr",
+     "label": "Pyruvic acid"
+    }
+   ],
+   "right": "kr",
+   "wrong": {
+    "fac": "sb_x_fac",
+    "py": "sb_x_py"
+   },
+   "from": "acoa",
+   "show": [
+    "acoa",
+    "krebs"
+   ]
+  },
+  {
+   "ask": "choose",
+   "key": "energy",
+   "label": "Energy is stored in",
+   "q": "en_q",
+   "hint": "en_h",
+   "demo": "en_demo",
+   "cam": "loop",
+   "focus": "krebs",
+   "options": [
+    {
+     "id": "atp",
+     "t": "ATP",
+     "ok": true
+    },
+    {
+     "id": "oil",
+     "t": "Oil",
+     "x": "en_x_oil"
+    },
+    {
+     "id": "glu",
+     "t": "Glucose",
+     "x": "en_x_glu"
+    },
+    {
+     "id": "starch",
+     "t": "Starch",
+     "x": "en_x_starch"
+    }
+   ]
+  },
+  {
+   "do": [
+    {
+     "cam": "loop"
+    },
+    {
+     "hop": {
+      "to": "krebs"
+     }
+    },
+    {
+     "split": {
+      "thing": "acetylcoa",
+      "at": "krebs",
+      "out": [
+       {
+        "what": "CO2",
+        "n": 4,
+        "to": "hawa"
+       }
+      ]
+     }
+    },
+    {
+     "join": {
+      "at": [
+       86.0,
+       62.0
+      ],
+      "out": {
+       "label": "ATP",
+       "colour": "#e8590c"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "say": "s_en"
+  },
+  {
+   "book": "b_cat"
+  },
+  {
+   "ask": "choose",
+   "key": "only_cat",
+   "label": "Only catabolic?",
+   "why": true,
+   "rounds": [
+    1,
+    3
+   ],
+   "q": "oc_q",
+   "hint": "oc_h",
+   "demo": "oc_demo",
+   "cam": "all",
+   "proof": "b_withdraw",
+   "options": [
+    {
+     "id": "no",
+     "t": "No: a ripening seed takes carbons off this line to build oil",
+     "ok": true
+    },
+    {
+     "id": "co2",
+     "t": "Yes: every rider rides on until it leaves as CO₂",
+     "x": "oc_x1"
+    },
+    {
+     "id": "sep",
+     "t": "Yes: building uses a separate line with no shared stations",
+     "x": "oc_x2"
+    },
+    {
+     "id": "back",
+     "t": "No: the line runs backwards to make glucose from CO₂",
+     "x": "oc_x3"
+    }
+   ]
+  },
+  {
+   "book": "b_withdraw"
+  },
+  {
+   "ask": "choose",
+   "key": "raw",
+   "label": "Raw material for fatty acids",
+   "rounds": [
+    1,
+    3
+   ],
+   "q": "raw_q",
+   "hint": "raw_h",
+   "demo": "raw_demo",
+   "cam": "build",
+   "focus": "factory",
+   "options": [
+    {
+     "id": "acoa",
+     "t": "Acetyl CoA",
+     "ok": true
+    },
+    {
+     "id": "pyr",
+     "t": "Pyruvic acid",
+     "x": "raw_x_pyr"
+    },
+    {
+     "id": "akg",
+     "t": "α-Ketoglutaric acid",
+     "x": "raw_x_akg"
+    },
+    {
+     "id": "g6p",
+     "t": "Glucose 6-phosphate",
+     "x": "raw_x_g6p"
+    }
+   ]
+  },
+  {
+   "ask": "gate",
+   "key": "build_switch",
+   "label": "Ripening seed's switch",
+   "rounds": [
+    2
+   ],
+   "q": "sw_q",
+   "hint": "sw_h",
+   "demo": "sw_demo",
+   "cam": "switch",
+   "pads": [
+    {
+     "id": "fac",
+     "at": "factory",
+     "label": "Factory"
+    },
+    {
+     "id": "kr",
+     "at": "krebs",
+     "label": "Krebs' cycle"
+    },
+    {
+     "id": "py",
+     "at": "pyr",
+     "label": "Pyruvic acid"
+    }
+   ],
+   "right": "fac",
+   "wrong": {
+    "kr": "sw_x_kr",
+    "py": "sw_x_py"
+   },
+   "from": "acoa",
+   "show": [
+    "acoa",
+    "factory"
+   ]
+  },
+  {
+   "book": "b_fasyn"
+  },
+  {
+   "do": [
+    {
+     "cam": "switch"
+    },
+    {
+     "hop": {
+      "to": "acoa"
+     }
+    },
+    {
+     "hop": {
+      "to": "factory"
+     }
+    }
+   ]
+  },
+  {
+   "say": "s_raw",
+   "mood": "joy"
+  },
+  {
+   "ask": "predict",
+   "key": "gate_shut",
+   "label": "What if: factory gate shut",
+   "rounds": [
+    2
+   ],
+   "q": "wi_q",
+   "cam": "switch",
+   "try": "▶ Factory ka gate band karo",
+   "options": [
+    {
+     "id": "a",
+     "t": "No new fatty-acid chains, so no new oil",
+     "ok": true
+    },
+    {
+     "id": "b",
+     "t": "Oil is still made, straight from glucose",
+     "x": "wi_x_b"
+    },
+    {
+     "id": "c",
+     "t": "More oil, as more carbons stay on the line",
+     "x": "wi_x_c"
+    },
+    {
+     "id": "d",
+     "t": "Nothing changes: pyruvic acid is used instead",
+     "x": "wi_x_d"
+    }
+   ]
+  },
+  {
+   "do": [
+    {
+     "hop": {
+      "to": "acoa"
+     }
+    },
+    {
+     "hop": {
+      "to": "krebs"
+     }
+    }
+   ],
+   "rounds": [
+    2
+   ]
+  },
+  {
+   "judge": "gate_shut",
+   "ok": "wi_ok",
+   "no": "wi_no",
+   "rounds": [
+    2
+   ]
+  },
+  {
+   "ask": "choose",
+   "key": "gate_why",
+   "label": "Gate shut: can oil still burn?",
+   "why": true,
+   "rounds": [
+    2
+   ],
+   "q": "wg_q",
+   "hint": "wg_h",
+   "demo": "wg_demo",
+   "cam": "switch",
+   "proof": "b_fa",
+   "options": [
+    {
+     "id": "y",
+     "t": "Yes: its fatty acids still board at acetyl CoA and go round the cycle",
+     "ok": true
+    },
+    {
+     "id": "n1",
+     "t": "No: the same gate blocks oil's way in too",
+     "x": "wg_x1"
+    },
+    {
+     "id": "n2",
+     "t": "No: oil can only be burned in green leaves",
+     "x": "wg_x2"
+    },
+    {
+     "id": "y2",
+     "t": "Yes, but only after the oil turns into glucose",
+     "x": "wg_x3"
+    }
+   ]
+  },
+  {
+   "do": [
+    {
+     "hop": {
+      "to": "factory"
+     }
+    }
+   ],
+   "rounds": [
+    2
+   ],
+   "auto": true,
+   "why_auto": "the what-if is undone: the factory gate opens again, so the round goes on as in a real ripening seed"
+  },
+  {
+   "say": "s_mend",
+   "rounds": [
+    2
+   ]
+  },
+  {
+   "ask": "basket",
+   "key": "count",
+   "label": "Acetyl CoA for one palmitic acid",
+   "rounds": [
+    1,
+    3
+   ],
+   "q": "count_q",
+   "hint": "count_h",
+   "demo": "count_demo",
+   "cam": "build",
+   "at": "factory",
+   "title": "Build 1 palmitic acid (16 C)",
+   "tray": [
+    "acetylcoa",
+    "pyruvic",
+    "glucose"
+   ],
+   "need_n": {
+    "acetylcoa": 8
+   },
+   "extra": {
+    "acetylcoa": "count_more"
+   },
+   "decoys": {
+    "pyruvic": "count_x_pyr",
+    "glucose": "count_x_glu"
+   },
+   "missing": {
+    "acetylcoa": "count_less"
+   },
+   "button": "Build the chain",
+   "makes": "Palmitic acid"
+  },
+  {
+   "say": "s_count",
+   "rounds": [
+    1,
+    3
+   ]
+  },
+  {
+   "ask": "choose",
+   "key": "glu4",
+   "label": "Glucose for 8 acetyl CoA",
+   "q": "g4_q",
+   "hint": "g4_h",
+   "demo": "g4_demo",
+   "cam": "air",
+   "focus": "acoa",
+   "options": [
+    {
+     "id": "4",
+     "t": "4",
+     "ok": true
+    },
+    {
+     "id": "8",
+     "t": "8",
+     "x": "g4_x_8"
+    },
+    {
+     "id": "2",
+     "t": "2",
+     "x": "g4_x_2"
+    },
+    {
+     "id": "16",
+     "t": "16",
+     "x": "g4_x_16"
+    }
+   ]
+  },
+  {
+   "do": [
+    {
+     "cam": "air"
+    },
+    {
+     "split": {
+      "thing": "pyruvic",
+      "at": [
+       52.0,
+       47.0
+      ],
+      "out": [
+       {
+        "what": "CO2",
+        "n": 8,
+        "to": "hawa"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "say": "s_g4"
+  },
+  {
+   "ask": "choose",
+   "key": "oil_glyc",
+   "label": "Oil's glycerol comes from",
+   "q": "og_q",
+   "hint": "og_h",
+   "demo": "og_demo",
+   "cam": "top",
+   "focus": "factory",
+   "options": [
+    {
+     "id": "dhap",
+     "t": "DHAP",
+     "ok": true
+    },
+    {
+     "id": "acoa",
+     "t": "Acetyl CoA",
+     "x": "og_x_acoa"
+    },
+    {
+     "id": "pyr",
+     "t": "Pyruvic acid",
+     "x": "og_x_pyr"
+    },
+    {
+     "id": "g6p",
+     "t": "Glucose 6-phosphate",
+     "x": "og_x_g6p"
+    }
+   ]
+  },
+  {
+   "do": [
+    {
+     "cam": "top"
+    },
+    {
+     "join": {
+      "at": [
+       47.0,
+       30.0
+      ],
+      "thing": "acetylcoa",
+      "out": {
+       "label": "Palmitic acid",
+       "colour": "#e8a33d"
+      }
+     }
+    },
+    {
+     "join": {
+      "at": [
+       59.0,
+       30.0
+      ],
+      "thing": "glycerol",
+      "out": {
+       "label": "Oil",
+       "colour": "#f2c200"
+      },
+      "wake_face": "factory"
+     }
+    }
+   ]
+  },
+  {
+   "say": "s_oil",
+   "mood": "joy"
+  },
+  {
+   "ask": "choose",
+   "key": "why_oil",
+   "label": "Why seeds store oil",
+   "why": true,
+   "rounds": [
+    1,
+    2
+   ],
+   "q": "wo_q",
+   "hint": "wo_h",
+   "demo": "wo_demo",
+   "cam": "all",
+   "options": [
+    {
+     "id": "e",
+     "t": "A gram of oil holds more than twice the energy of a gram of starch",
+     "ok": true
+    },
+    {
+     "id": "o",
+     "t": "Oil can be burned with no oxygen at all",
+     "x": "wo_x_o"
+    },
+    {
+     "id": "n",
+     "t": "Oil is never broken down, so it stays safe",
+     "x": "wo_x_n"
+    },
+    {
+     "id": "z",
+     "t": "Oil needs no enzymes to be broken down",
+     "x": "wo_x_z"
+    }
+   ]
+  },
+  {
+   "say": "s_wo",
+   "rounds": [
+    1,
+    2
+   ]
+  },
+  {
+   "ask": "choose",
+   "key": "glu_make",
+   "label": "α-Ketoglutaric acid + amino group",
+   "q": "gm_q",
+   "hint": "gm_h",
+   "demo": "gm_demo",
+   "cam": "loop",
+   "focus": "akg",
+   "options": [
+    {
+     "id": "glu",
+     "t": "Glutamic acid",
+     "ok": true
+    },
+    {
+     "id": "ala",
+     "t": "Alanine",
+     "x": "gm_x_ala"
+    },
+    {
+     "id": "asp",
+     "t": "Aspartic acid",
+     "x": "gm_x_asp"
+    },
+    {
+     "id": "fa",
+     "t": "Fatty acid",
+     "x": "gm_x_fa"
+    }
+   ]
+  },
+  {
+   "book": "b_protsyn"
+  },
+  {
+   "do": [
+    {
+     "cam": "loop"
+    },
+    {
+     "join": {
+      "at": "akg",
+      "thing": "nh2",
+      "out": {
+       "label": "Glutamic acid",
+       "colour": "#7048e8"
+      },
+      "wake_face": "akg"
+     }
+    }
+   ]
+  },
+  {
+   "say": "s_gm",
+   "mood": "joy"
+  },
+  {
+   "ask": "choose",
+   "key": "kata_ana",
+   "label": "Catabolism and anabolism",
+   "rounds": [
+    1
+   ],
+   "q": "ka_q",
+   "hint": "ka_h",
+   "demo": "ka_demo",
+   "cam": "all",
+   "options": [
+    {
+     "id": "ana",
+     "t": "Anabolism",
+     "ok": true
+    },
+    {
+     "id": "meta",
+     "t": "Metabolism",
+     "x": "ka_x_meta"
+    },
+    {
+     "id": "resp",
+     "t": "Respiration",
+     "x": "ka_x_resp"
+    },
+    {
+     "id": "deam",
+     "t": "Deamination",
+     "x": "ka_x_deam"
+    }
+   ]
+  },
+  {
+   "book": "b_ana"
+  },
+  {
+   "ask": "choose",
+   "key": "amph",
+   "label": "Amphibolic pathway",
+   "q": "am_q",
+   "hint": "am_h",
+   "demo": "am_demo",
+   "cam": "all",
+   "options": [
+    {
+     "id": "amph",
+     "t": "Amphibolic pathway",
+     "ok": true
+    },
+    {
+     "id": "cat",
+     "t": "Catabolic pathway",
+     "x": "am_x_cat"
+    },
+    {
+     "id": "ana",
+     "t": "Anabolic pathway",
+     "x": "am_x_ana"
+    },
+    {
+     "id": "cyc",
+     "t": "Cyclic pathway",
+     "x": "am_x_cyc"
+    }
+   ]
+  },
+  {
+   "book": "b_amph"
+  },
+  {
+   "say": "s_end",
+   "mood": "joy"
+  }
+ ],
+ "challenge": [
+  {
+   "key": "order",
+   "t": "order",
+   "label": "Glucose's stations in order",
+   "line": "c_order",
+   "p": "Tap the stations in order.",
+   "items": [
+    "Glucose 6-phosphate",
+    "PGAL",
+    "Pyruvic acid",
+    "Acetyl CoA",
+    "Krebs' cycle"
+   ]
+  },
+  {
+   "key": "e_glyc",
+   "t": "pick",
+   "kind": "Entry point",
+   "label": "Glycerol boards as",
+   "p": "Glycerol boards the line as…",
+   "o": [
+    "PGAL",
+    "Acetyl CoA",
+    "Pyruvic acid"
+   ],
+   "a": 0
+  },
+  {
+   "key": "e_fa",
+   "t": "pick",
+   "kind": "Entry point",
+   "label": "Fatty acids board as",
+   "p": "Fatty acids board the line as…",
+   "o": [
+    "Acetyl CoA",
+    "PGAL",
+    "Glucose 6-phosphate"
+   ],
+   "a": 0
+  },
+  {
+   "key": "e_ala",
+   "t": "pick",
+   "kind": "Entry point",
+   "label": "Alanine boards as",
+   "p": "Alanine, after deamination, boards the line as…",
+   "o": [
+    "Pyruvic acid",
+    "Acetyl CoA",
+    "Oxaloacetic acid"
+   ],
+   "a": 0
+  },
+  {
+   "key": "e_asp",
+   "t": "pick",
+   "kind": "Entry point",
+   "label": "Aspartic acid boards as",
+   "p": "Aspartic acid, after deamination, boards the line as…",
+   "o": [
+    "Oxaloacetic acid",
+    "α-Ketoglutaric acid",
+    "Pyruvic acid"
+   ],
+   "a": 0
+  },
+  {
+   "key": "e_fru",
+   "t": "pick",
+   "kind": "Entry point",
+   "label": "Fructose joins as",
+   "p": "Fructose joins glycolysis as…",
+   "o": [
+    "Fructose 6-phosphate",
+    "Glucose 6-phosphate",
+    "PGAL"
+   ],
+   "a": 0
+  },
+  {
+   "key": "e_pass",
+   "t": "pick",
+   "kind": "Route",
+   "label": "Who runs PGAL → pyruvic acid",
+   "p": "Whose carbons run the last part of glycolysis, from PGAL to pyruvic acid?",
+   "o": [
+    "Glycerol's",
+    "Fatty acids'",
+    "Glutamic acid's"
+   ],
+   "a": 0
+  },
+  {
+   "key": "n_acoa",
+   "t": "pick",
+   "kind": "Count",
+   "label": "Acetyl CoA for palmitic acid",
+   "p": "One 16-carbon palmitic acid is built from how many acetyl CoA?",
+   "o": [
+    "8",
+    "16",
+    "4"
+   ],
+   "a": 0
+  },
+  {
+   "key": "n_glu",
+   "t": "pick",
+   "kind": "Count",
+   "label": "Glucose for 8 acetyl CoA",
+   "p": "To get 8 acetyl CoA, how many glucose must be broken down?",
+   "o": [
+    "4",
+    "8",
+    "2"
+   ],
+   "a": 0
+  },
+  {
+   "key": "m_steps",
+   "t": "pick",
+   "kind": "Misconception",
+   "label": "Is building breakdown in reverse?",
+   "p": "Is making fatty acids just the breakdown steps run backwards?",
+   "o": [
+    "No: building has its own steps and enzymes",
+    "Yes: the same steps run in reverse",
+    "Yes: but only inside the seed"
+   ],
+   "a": 0
+  },
+  {
+   "key": "b_fav",
+   "t": "blank",
+   "label": "Favoured substrate",
+   "p": "Glucose is the favoured ____ for respiration.",
+   "o": [
+    "substrate",
+    "product",
+    "enzyme"
+   ],
+   "a": 0
+  },
+  {
+   "key": "b_withdrawn",
+   "t": "blank",
+   "label": "Acetyl CoA is withdrawn",
+   "p": "But when the organism needs to synthesise fatty acids, acetyl CoA would be ____ from the respiratory pathway for it.",
+   "o": [
+    "withdrawn",
+    "released",
+    "degraded"
+   ],
+   "a": 0
+  },
+  {
+   "key": "b_ana",
+   "t": "blank",
+   "label": "Synthesis is anabolism",
+   "p": "Breaking down processes within the living organism is catabolism, and synthesis is ____.",
+   "o": [
+    "anabolism",
+    "metabolism",
+    "respiration"
+   ],
+   "a": 0
+  },
+  {
+   "key": "b_amph",
+   "t": "blank",
+   "label": "Amphibolic pathway",
+   "p": "Because the respiratory pathway is involved in both anabolism and catabolism, it would hence be better to consider the respiratory pathway as an ____ pathway rather than as a catabolic one.",
+   "o": [
+    "amphibolic",
+    "anabolic",
+    "aerobic"
+   ],
+   "a": 0
+  },
+  {
+   "key": "wi_deam",
+   "t": "pick",
+   "why": true,
+   "kind": "what if",
+   "label": "What if: no deamination",
+   "p": "What if a sprouting seed could not remove the amino groups from its amino acids?",
+   "o": [
+    "Their carbon skeletons could not board the line",
+    "They would board as glucose instead",
+    "They would board with their NH₂ still on"
+   ],
+   "a": 0,
+   "after": "b_prot"
+  }
+ ]
+}

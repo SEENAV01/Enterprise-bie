@@ -1,0 +1,165 @@
+{
+ "b_fat": {
+  "who": "Gaadi",
+  "en": "Fats would need to be broken down into glycerol and fatty acids first.",
+  "book": true
+ },
+ "glyc_q": {
+  "who": "Glycerol",
+  "en": "I am glycerol, a small three-carbon piece. Drag me to the station where I board the line."
+ },
+ "glyc_x_g6p": {
+  "who": "Glycerol",
+  "en": "That station holds six-carbon sugars. I have only three carbons."
+ },
+ "glyc_x_f6p": {
+  "who": "Glycerol",
+  "en": "Still a six-carbon sugar stop. I need a three-carbon one."
+ },
+ "glyc_x_pyr": {
+  "who": "Glycerol",
+  "en": "Pyruvic acid has three carbons too, but I first take a phosphate and become a sugar-phosphate."
+ },
+ "glyc_x_acoa": {
+  "who": "Glycerol",
+  "en": "Acetyl CoA is a two-carbon piece. I have three carbons, so I board earlier."
+ },
+ "glyc_x_krebs": {
+  "who": "Glycerol",
+  "en": "The cycle takes acetyl pieces. I must run through the last steps of glycolysis first."
+ },
+ "glyc_x_dhap": {
+  "who": "Glycerol",
+  "en": "Close! I do pass through DHAP, but DHAP turns into PGAL, and that is where I board."
+ },
+ "glyc_x_any": {
+  "who": "Glycerol",
+  "en": "Not there. I board among glycolysis's three-carbon sugar-phosphates."
+ },
+ "glyc_h": {
+  "who": "Glycerol",
+  "en": "Hint: count my carbons, then find the three-carbon stop of glycolysis that I can be turned into."
+ },
+ "glyc_demo": {
+  "who": "PGAL",
+  "en": "Glycerol takes a phosphate, becomes DHAP, and DHAP turns into me, PGAL. So glycerol boards here."
+ },
+ "b_glyc": {
+  "who": "PGAL",
+  "en": "Glycerol would enter the pathway after being converted to PGAL.",
+  "book": true
+ },
+ "s_glyc": {
+  "who": "PGAL",
+  "en": "Glycerol has three carbons, like me. A phosphate and a small change, and it rides on from here."
+ },
+ "fa_q": {
+  "who": "Fatty acid",
+  "en": "I am a fatty acid, a long chain of carbons. Drag me to the station where my pieces board."
+ },
+ "fa_x_g6p": {
+  "who": "Fatty acid",
+  "en": "I am no sugar, so I never start at glycolysis's first steps."
+ },
+ "fa_x_f6p": {
+  "who": "Fatty acid",
+  "en": "That is fructose's stop. A long carbon chain like me is not a sugar."
+ },
+ "fa_x_pgal": {
+  "who": "Fatty acid",
+  "en": "That is glycerol's stop. My chain is cut two carbons at a time, not three."
+ },
+ "fa_x_pyr": {
+  "who": "Fatty acid",
+  "en": "Pyruvic acid has three carbons. My cut pieces have two."
+ },
+ "fa_x_krebs": {
+  "who": "Fatty acid",
+  "en": "My carbons do reach the cycle, but first my chain is cut into the pieces that enter it."
+ },
+ "fa_x_dhap": {
+  "who": "Fatty acid",
+  "en": "DHAP is a three-carbon sugar-phosphate. My pieces have two carbons."
+ },
+ "fa_x_any": {
+  "who": "Fatty acid",
+  "en": "Not there. Think what my two-carbon pieces are called."
+ },
+ "fa_h": {
+  "who": "Fatty acid",
+  "en": "Hint: my chain is chopped two carbons at a time. Which station is a two-carbon piece with a helper holding it?"
+ },
+ "fa_demo": {
+  "who": "Acetyl CoA",
+  "en": "A fatty acid is cut into two-carbon pieces, and each piece is acetyl CoA. So it boards at me."
+ },
+ "b_fa": {
+  "who": "Acetyl CoA",
+  "en": "If fatty acids were to be respired they would first be degraded to acetyl CoA and enter the pathway.",
+  "book": true
+ },
+ "s_fa": {
+  "who": "Acetyl CoA",
+  "en": "Acetyl means a two-carbon piece, and CoA is the helper that carries it. One fatty acid chain becomes many of me."
+ },
+ "skip_q": {
+  "who": "Gaadi",
+  "en": "Do a fatty acid's carbons pass through the steps of glycolysis?"
+ },
+ "skip_x1": {
+  "who": "Gaadi",
+  "en": "Only glucose starts at the first station. Most other riders board midway."
+ },
+ "skip_x2": {
+  "who": "Gaadi",
+  "en": "To be burned, fatty acids are not turned into glucose. Their chains are cut into two-carbon pieces."
+ },
+ "skip_x3": {
+  "who": "Gaadi",
+  "en": "They are respired: a sprouting seed lives on its oil. They simply board late."
+ },
+ "skip_h": {
+  "who": "Gaadi",
+  "en": "Hint: glycolysis ends at pyruvic acid. Is the fatty acid's station before that, or after it?"
+ },
+ "skip_demo": {
+  "who": "Gaadi",
+  "en": "No! Fatty acids board at acetyl CoA, which comes after glycolysis and after the pyruvic acid step."
+ },
+ "s_skip": {
+  "who": "PGAL",
+  "en": "Glycerol is different: it boards at me, so it still runs glycolysis's last part, from PGAL to pyruvic acid."
+ },
+ "prot_q": {
+  "who": "Gaadi",
+  "en": "A protein is a long chain of amino acids, too long to board. Which enzymes cut it apart?"
+ },
+ "prot_x_inv": {
+  "who": "Gaadi",
+  "en": "Invertase splits sucrose into glucose and fructose. It does not touch proteins."
+ },
+ "prot_x_pdh": {
+  "who": "Gaadi",
+  "en": "That enzyme turns pyruvic acid into acetyl CoA. It does not cut proteins."
+ },
+ "prot_x_hex": {
+  "who": "Gaadi",
+  "en": "Hexokinase puts a phosphate on a sugar. It cannot cut a protein chain."
+ },
+ "prot_h": {
+  "who": "Gaadi",
+  "en": "Hint: an enzyme's name ends in -ase, and its first part tells what it works on."
+ },
+ "prot_demo": {
+  "who": "Gaadi",
+  "en": "Proteases! Protein + -ase: the enzymes that cut proteins into amino acids."
+ },
+ "s_prot": {
+  "who": "Alanine",
+  "en": "Hi, I am alanine, one of the amino acids just cut free. I want to ride too!"
+ },
+ "deam_q": {
+  "who": "Alanine",
+  "en": "Before I can board, I must drop one part of me. Which part, and why?"
+ }
+}

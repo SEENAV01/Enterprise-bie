@@ -1,0 +1,164 @@
+{
+ "deam_x_cooh": {
+  "who": "Alanine",
+  "en": "The line is full of acids: pyruvic acid and the cycle's acids. What it has none of is nitrogen."
+ },
+ "deam_x_p": {
+  "who": "Alanine",
+  "en": "I carry no phosphate at all. The part that does not fit is my nitrogen group."
+ },
+ "deam_x_skel": {
+  "who": "Alanine",
+  "en": "My skeleton is the part that boards! Only the nitrogen part comes off."
+ },
+ "deam_h": {
+  "who": "Alanine",
+  "en": "Hint: compare me with pyruvic acid. Which part of me holds an atom that pyruvic acid lacks?"
+ },
+ "deam_demo": {
+  "who": "Alanine",
+  "en": "My amino group, NH₂, comes off. That is deamination, and the carbon skeleton left behind can board."
+ },
+ "s_deam": {
+  "who": "Alanine",
+  "en": "De means remove and amin means amino group: deamination. The line carries no nitrogen, so my NH₂ goes first."
+ },
+ "ala_q": {
+  "who": "Alanine",
+  "en": "My amino group is gone. Drag my carbon skeleton to the station whose molecule matches it."
+ },
+ "ala_x_acoa": {
+  "who": "Alanine",
+  "en": "Acetyl CoA is a two-carbon piece. My skeleton has three carbons."
+ },
+ "ala_x_pgal": {
+  "who": "Alanine",
+  "en": "PGAL carries a phosphate, and my skeleton has none."
+ },
+ "ala_x_krebs": {
+  "who": "Alanine",
+  "en": "Some amino acids do board in the cycle, but my skeleton is not one of its acids."
+ },
+ "ala_x_akg": {
+  "who": "Alanine",
+  "en": "That cycle acid has five carbons. My skeleton is much shorter."
+ },
+ "ala_x_oaa": {
+  "who": "Alanine",
+  "en": "That cycle acid has four carbons. Mine has three."
+ },
+ "ala_x_g6p": {
+  "who": "Alanine",
+  "en": "That stop holds six-carbon sugars. My skeleton has only three carbons."
+ },
+ "ala_x_any": {
+  "who": "Alanine",
+  "en": "Not there. My skeleton must match a station's molecule exactly."
+ },
+ "ala_h": {
+  "who": "Alanine",
+  "en": "Hint: my skeleton has three carbons and no phosphate. Which station's molecule is just like that?"
+ },
+ "ala_demo": {
+  "who": "Pyruvic acid",
+  "en": "Alanine without its NH₂ has my skeleton, so it boards here as pyruvic acid."
+ },
+ "b_prot": {
+  "who": "Pyruvic acid",
+  "en": "The proteins would be degraded by proteases and the individual amino acids (after deamination) depending on their structure would enter the pathway at some stage within the Krebs’ cycle or even as pyruvate or acetyl CoA.",
+  "book": true
+ },
+ "s_ala": {
+  "who": "Pyruvic acid",
+  "en": "Each amino acid boards where its skeleton matches: some as me, some as acetyl CoA, some inside the cycle."
+ },
+ "glu_q": {
+  "who": "Gaadi",
+  "en": "Glutamic acid drops its amino group too. Where does its skeleton board?"
+ },
+ "glu_x_oaa": {
+  "who": "Gaadi",
+  "en": "Oxaloacetic acid is a cycle stop too, but its skeleton matches aspartic acid, not glutamic acid."
+ },
+ "glu_x_pyr": {
+  "who": "Pyruvic acid",
+  "en": "That is alanine's stop. Glutamic acid's skeleton belongs inside the cycle."
+ },
+ "glu_x_acoa": {
+  "who": "Acetyl CoA",
+  "en": "Glutamic acid is not cut into two-carbon pieces. Its whole skeleton boards inside the cycle."
+ },
+ "glu_h": {
+  "who": "Gaadi",
+  "en": "Hint: say the names aloud. Which cycle acid sounds like glutamic acid?"
+ },
+ "glu_demo": {
+  "who": "α-Ketoglutaric acid",
+  "en": "Glutamic acid minus its amino group is me, α-ketoglutaric acid. Same skeleton, so it boards here."
+ },
+ "asp_q": {
+  "who": "Gaadi",
+  "en": "Aspartic acid drops its amino group too. Where does its skeleton board?"
+ },
+ "asp_x_akg": {
+  "who": "α-Ketoglutaric acid",
+  "en": "My skeleton matches glutamic acid, not aspartic acid."
+ },
+ "asp_x_pyr": {
+  "who": "Pyruvic acid",
+  "en": "That is alanine's stop. Aspartic acid's skeleton belongs inside the cycle."
+ },
+ "asp_x_acoa": {
+  "who": "Acetyl CoA",
+  "en": "Aspartic acid is not cut into two-carbon pieces. Its skeleton boards inside the cycle."
+ },
+ "asp_h": {
+  "who": "Gaadi",
+  "en": "Hint: aspartic acid has four carbons. Which cycle acid has four carbons too?"
+ },
+ "asp_demo": {
+  "who": "Gaadi",
+  "en": "Aspartic acid minus its amino group is oxaloacetic acid, so it boards at that cycle stop."
+ },
+ "s_glu2": {
+  "who": "α-Ketoglutaric acid",
+  "en": "Glutamic acid's skeleton matches mine, and aspartic acid's matches oxaloacetic acid, my neighbour on the cycle."
+ },
+ "co2_q": {
+  "who": "Pyruvic acid",
+  "en": "Now I turn into acetyl CoA: three carbons in, two carbons out. What leaves me at this step?"
+ },
+ "co2_x_h2o": {
+  "who": "Pyruvic acid",
+  "en": "Water is not made here. It forms at the end of the ETS, when oxygen takes electrons and H⁺."
+ },
+ "co2_x_o2": {
+  "who": "Pyruvic acid",
+  "en": "Oxygen is not given out here. It is taken in at the end of the ETS to make water."
+ },
+ "co2_x_glu": {
+  "who": "Pyruvic acid",
+  "en": "Glucose is where this ride began. Nothing here turns back into it."
+ },
+ "co2_h": {
+  "who": "Pyruvic acid",
+  "en": "Hint: one carbon leaves me with two oxygens, as the gas you breathe out."
+ },
+ "co2_demo": {
+  "who": "Pyruvic acid",
+  "en": "CO₂ leaves! Each pyruvic acid gives one carbon away as CO₂ and becomes acetyl CoA."
+ },
+ "b_co2": {
+  "who": "Pyruvic acid",
+  "en": "Pyruvic acid is transported into the mitochondria where it is converted into acetyl CoA with the release of CO₂.",
+  "book": true
+ },
+ "s_co2": {
+  "who": "Acetyl CoA",
+  "en": "One glucose gave two pyruvic acids, so two CO₂ have left already. The other four carbons ride on as two of me."
+ },
+ "sb_q": {
+  "who": "Acetyl CoA",
+  "en": "A sprouting seed needs energy from its oil. Set my switch for the acetyl pieces: where should they go?"
+ }
+}

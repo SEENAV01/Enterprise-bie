@@ -1,0 +1,165 @@
+{
+ "sb_x_fac": {
+  "who": "Acetyl CoA",
+  "en": "Building oil now would use up the very fuel the sprout needs. Its pieces must be burned."
+ },
+ "sb_x_py": {
+  "who": "Acetyl CoA",
+  "en": "This step runs one way: acetyl CoA never turns back into pyruvic acid."
+ },
+ "sb_h": {
+  "who": "Acetyl CoA",
+  "en": "Hint: energy comes from breaking down. Which track ends with carbons leaving as CO₂?"
+ },
+ "sb_demo": {
+  "who": "Acetyl CoA",
+  "en": "Into the cycle! A sprouting seed burns these pieces for its energy."
+ },
+ "en_q": {
+  "who": "Krebs' cycle",
+  "en": "The acetyl pieces now go round me, and their last carbons leave as CO₂. What does the trip's energy fill up?"
+ },
+ "en_x_oil": {
+  "who": "Krebs' cycle",
+  "en": "Oil is built from these pieces in a ripening seed. Burning them fills something else."
+ },
+ "en_x_glu": {
+  "who": "Krebs' cycle",
+  "en": "Glucose was the fuel. Its energy moves on into another molecule."
+ },
+ "en_x_starch": {
+  "who": "Krebs' cycle",
+  "en": "Starch is a store of glucose chains, kept in tubers like potato, not filled on this ride."
+ },
+ "en_h": {
+  "who": "Krebs' cycle",
+  "en": "Hint: look at the big battery on the field. It holds the cell's energy coin."
+ },
+ "en_demo": {
+  "who": "Krebs' cycle",
+  "en": "ATP! The carbons leave as CO₂, and the energy of the trip is stored in ATP."
+ },
+ "s_en": {
+  "who": "Krebs' cycle",
+  "en": "Two acetyl CoA, four carbons, four CO₂. With the two before, all six carbons of the glucose are out as CO₂."
+ },
+ "b_cat": {
+  "who": "Gaadi",
+  "en": "Since respiration involves breakdown of substrates, the respiratory process has traditionally been considered a catabolic process and the respiratory pathway as a catabolic pathway.",
+  "book": true
+ },
+ "oc_q": {
+  "who": "Gaadi",
+  "en": "So is this line only for breaking things down? Think of the ripening mustard seed."
+ },
+ "oc_x1": {
+  "who": "Gaadi",
+  "en": "Not every rider: in a ripening seed, some carbons get off midway and are built into oil."
+ },
+ "oc_x2": {
+  "who": "Factory",
+  "en": "Building has its own steps and enzymes, but its raw material comes from this line's stations."
+ },
+ "oc_x3": {
+  "who": "Gaadi",
+  "en": "Making sugar from CO₂ and light is photosynthesis, in the leaf. That is not this line's job."
+ },
+ "oc_h": {
+  "who": "Gaadi",
+  "en": "Hint: the leaf sent sugar, yet the seed filled up with oil. Where could the oil's carbons have come from?"
+ },
+ "oc_demo": {
+  "who": "Gaadi",
+  "en": "No! In a ripening seed, carbons get off this line midway and are built into oil."
+ },
+ "b_withdraw": {
+  "who": "Factory",
+  "en": "What is important to recognise is that it is these very compounds that would be withdrawn from the respiratory pathway for the synthesis of the said substrates.",
+  "book": true
+ },
+ "raw_q": {
+  "who": "Factory",
+  "en": "I am the seed's factory, and I build fatty-acid chains. From which station do I take my raw material?"
+ },
+ "raw_x_pyr": {
+  "who": "Factory",
+  "en": "Pyruvic acid has three carbons, and my chains grow two carbons at a time."
+ },
+ "raw_x_akg": {
+  "who": "Factory",
+  "en": "That cycle acid is raw material for glutamic acid, not for fatty-acid chains."
+ },
+ "raw_x_g6p": {
+  "who": "Factory",
+  "en": "Too early. The sugar must first be broken down along the line before its carbons are any use to me."
+ },
+ "raw_h": {
+  "who": "Factory",
+  "en": "Hint: when a fatty acid was burned, its chain was cut into pieces. Building uses those very pieces."
+ },
+ "raw_demo": {
+  "who": "Acetyl CoA",
+  "en": "From me, acetyl CoA! The pieces a fatty acid breaks into are the pieces it is built from."
+ },
+ "sw_q": {
+  "who": "Acetyl CoA",
+  "en": "A ripening seed is building oil. Set my switch: where should the acetyl pieces go now?"
+ },
+ "sw_x_kr": {
+  "who": "Acetyl CoA",
+  "en": "Into the cycle they would be burned away as CO₂. A ripening seed is storing, not burning."
+ },
+ "sw_x_py": {
+  "who": "Acetyl CoA",
+  "en": "This step runs one way: there is no road back from acetyl CoA to pyruvic acid."
+ },
+ "sw_h": {
+  "who": "Acetyl CoA",
+  "en": "Hint: burning or storing? Think which one a ripening seed is doing."
+ },
+ "sw_demo": {
+  "who": "Acetyl CoA",
+  "en": "To the factory! In a ripening seed, acetyl CoA is taken off the line to build fatty acids."
+ },
+ "b_fasyn": {
+  "who": "Acetyl CoA",
+  "en": "But when the organism needs to synthesise fatty acids, acetyl CoA would be withdrawn from the respiratory pathway for it.",
+  "book": true
+ },
+ "s_raw": {
+  "who": "Factory",
+  "en": "Withdrawn means taken out. In a ripening seed, acetyl CoA skips the cycle and comes to me to be built into chains."
+ },
+ "wi_q": {
+  "who": "Factory",
+  "en": "What if my gate were shut, so no acetyl CoA could leave the line for me? Guess first!"
+ },
+ "wi_x_b": {
+  "who": "Factory",
+  "en": "Glucose cannot skip acetyl CoA: every fatty-acid chain is built from acetyl pieces."
+ },
+ "wi_x_c": {
+  "who": "Factory",
+  "en": "Carbons that stay on the line go on to be broken down, not built into oil."
+ },
+ "wi_x_d": {
+  "who": "Factory",
+  "en": "Pyruvic acid has three carbons, and fatty-acid chains grow two carbons at a time."
+ },
+ "wi_ok": {
+  "who": "Factory",
+  "en": "Right! With my gate shut, the acetyl pieces rode into the cycle, and I could build no new chain."
+ },
+ "wi_no": {
+  "who": "Factory",
+  "en": "Look: my gate shut, the acetyl pieces rode into the cycle, and I built no new chain. No acetyl CoA, no new oil."
+ },
+ "wg_q": {
+  "who": "Gaadi",
+  "en": "With the factory gate shut, could a sprouting seed still burn its stored oil?"
+ },
+ "wg_x1": {
+  "who": "Factory",
+  "en": "Breaking and building use different steps and enzymes. Only the station, acetyl CoA, is shared."
+ }
+}

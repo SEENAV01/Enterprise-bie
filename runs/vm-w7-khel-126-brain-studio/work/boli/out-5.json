@@ -1,0 +1,162 @@
+{
+ "wg_x2": {
+  "hi": "Ugte hue beej ke paas abhi hari pattiyan nahi hain. Woh apne hi tel par jeeta hai.",
+  "dev": "उगते हुए बीज के पास अभी हरी पत्तियाँ नहीं हैं। वह अपने ही तेल पर जीता है।"
+ },
+ "wg_x3": {
+  "hi": "Glucose banne ki zaroorat nahi: fatty acids seedhe acetyl CoA ke tukdon mein kat kar jalte hain.",
+  "dev": "ग्लूकोज़ बनने की ज़रूरत नहीं: फैटी एसिड सीधे एसिटाइल को-ए के टुकड़ों में कटकर जलते हैं।"
+ },
+ "wg_h": {
+  "hi": "Hint: gate factory ki taraf jaane wali sadak par hai. Kya fatty acid ka line mein aane ka raasta wahi hai?",
+  "dev": "हिंट: गेट फ़ैक्टरी की तरफ़ जाने वाली सड़क पर है। क्या फैटी एसिड का लाइन में आने का रास्ता वही है?"
+ },
+ "wg_demo": {
+  "hi": "Haan! Gate sirf acetyl CoA ko bahar jaane se rokta hai. Fatty acids phir bhi acetyl CoA ban kar aate hain aur jalte hain.",
+  "dev": "हाँ! गेट सिर्फ़ एसिटाइल को-ए को बाहर जाने से रोकता है। फैटी एसिड फिर भी एसिटाइल को-ए बनकर आते हैं और जलते हैं।"
+ },
+ "s_mend": {
+  "hi": "Gate phir se khul gaya! Acetyl ke tukde mere paas wapas aate hain, aur banana chalta rehta hai.",
+  "dev": "गेट फिर से खुल गया! एसिटाइल के टुकड़े मेरे पास वापस आते हैं, और बनाना चलता रहता है।"
+ },
+ "count_q": {
+  "hi": "Palmitic acid ek aam fatty acid hai, jismein 16 carbon hote hain. Taraazu mein bas utna daalo jitna ek chain ke liye chahiye.",
+  "dev": "पामिटिक एसिड एक आम फैटी एसिड है, जिसमें सोलह कार्बन होते हैं। तराज़ू में बस उतना डालो जितना एक चेन के लिए चाहिए।"
+ },
+ "count_more": {
+  "hi": "Bahut zyada! 2 carbon ke 8 tukde hi 16 bana dete hain.",
+  "dev": "बहुत ज़्यादा! दो कार्बन के आठ टुकड़े ही सोलह बना देते हैं।"
+ },
+ "count_less": {
+  "hi": "Abhi kam hai. 16 carbon ki chain ko aur do-carbon tukde chahiye.",
+  "dev": "अभी कम है। सोलह कार्बन की चेन को और दो-कार्बन टुकड़े चाहिए।"
+ },
+ "count_x_pyr": {
+  "hi": "Pyruvic acid teen-carbon ka tukda hai. Do-do se banne wali chain isse use nahi kar sakti.",
+  "dev": "पाइरुविक एसिड तीन-कार्बन का टुकड़ा है। दो-दो से बनने वाली चेन इसे इस्तेमाल नहीं कर सकती।"
+ },
+ "count_x_glu": {
+  "hi": "Poora glucose chain mein nahi jud sakta. Pehle use tod kar acetyl CoA banana padta hai.",
+  "dev": "पूरा ग्लूकोज़ चेन में नहीं जुड़ सकता। पहले उसे तोड़कर एसिटाइल को-ए बनाना पड़ता है।"
+ },
+ "count_h": {
+  "hi": "Hint: har tukda 2 carbon laata hai. Kitne 2 milkar 16 banate hain?",
+  "dev": "हिंट: हर टुकड़ा दो कार्बन लाता है। कितने दो मिलकर सोलह बनाते हैं?"
+ },
+ "count_demo": {
+  "hi": "8 acetyl CoA: 8 tukde × 2 carbon = 16 carbon, ek palmitic acid chain.",
+  "dev": "आठ एसिटाइल को-ए: आठ टुकड़े गुणा दो कार्बन, बराबर सोलह कार्बन, एक पामिटिक एसिड चेन।"
+ },
+ "s_count": {
+  "hi": "Aath do-carbon tukde milkar 16 carbon ki chain banate hain. Chhote tukdon ko jod kar bada molecule banana synthesis hai.",
+  "dev": "आठ दो-कार्बन टुकड़े मिलकर सोलह कार्बन की चेन बनाते हैं। छोटे टुकड़ों को जोड़कर बड़ा मॉलिक्यूल बनाना सिंथेसिस है।"
+ },
+ "g4_q": {
+  "hi": "Mujhe ek chain ke liye 8 acetyl CoA chahiye. Beej ko inke liye kitne glucose todne padenge?",
+  "dev": "मुझे एक चेन के लिए आठ एसिटाइल को-ए चाहिए। बीज को इनके लिए कितने ग्लूकोज़ तोड़ने पड़ेंगे?"
+ },
+ "g4_x_8": {
+  "hi": "Har glucose do acetyl CoA deta hai, to 8 glucose se 16 milenge.",
+  "dev": "हर ग्लूकोज़ दो एसिटाइल को-ए देता है, तो आठ ग्लूकोज़ से सोलह मिलेंगे।"
+ },
+ "g4_x_2": {
+  "hi": "2 glucose sirf 4 acetyl CoA dete hain, meri zaroorat ka aadha.",
+  "dev": "दो ग्लूकोज़ सिर्फ़ चार एसिटाइल को-ए देते हैं, मेरी ज़रूरत का आधा।"
+ },
+ "g4_x_16": {
+  "hi": "16 meri chain ke carbon ki ginti hai, glucose ki nahi.",
+  "dev": "सोलह मेरी चेन के कार्बन की गिनती है, ग्लूकोज़ की नहीं।"
+ },
+ "g4_h": {
+  "hi": "Hint: ek glucose do pyruvic acid deta hai, aur har pyruvic acid ek acetyl CoA deta hai.",
+  "dev": "हिंट: एक ग्लूकोज़ दो पाइरुविक एसिड देता है, और हर पाइरुविक एसिड एक एसिटाइल को-ए देता है।"
+ },
+ "g4_demo": {
+  "hi": "4 glucose! Har ek 2 pyruvic acid deta hai, aur har pyruvic acid 1 acetyl CoA: 4 × 2 = 8.",
+  "dev": "चार ग्लूकोज़! हर एक दो पाइरुविक एसिड देता है, और हर पाइरुविक एसिड एक एसिटाइल को-ए: चार गुणा दो, बराबर आठ।"
+ },
+ "s_g4": {
+  "hi": "4 glucose 24 carbon laate hain. 16 aage 8 acetyl CoA mein jaate hain, aur 8 isi step par CO₂ ban kar nikal jaate hain.",
+  "dev": "चार ग्लूकोज़ चौबीस कार्बन लाते हैं। सोलह आगे आठ एसिटाइल को-ए में जाते हैं, और आठ इसी स्टेप पर सीओटू बनकर निकल जाते हैं।"
+ },
+ "og_q": {
+  "hi": "Meri chains taiyaar hain. Tel matlab fatty acids glycerol se jude hue. Woh glycerol line ke kis stop se banta hai?",
+  "dev": "मेरी चेन तैयार हैं। तेल मतलब फैटी एसिड ग्लिसरॉल से जुड़े हुए। वह ग्लिसरॉल लाइन के किस स्टॉप से बनता है?"
+ },
+ "og_x_acoa": {
+  "hi": "Acetyl CoA ne mujhe chains di. Glycerol ko teen-carbon ka tukda chahiye.",
+  "dev": "एसिटाइल को-ए ने मुझे चेन दीं। ग्लिसरॉल को तीन-कार्बन का टुकड़ा चाहिए।"
+ },
+ "og_x_pyr": {
+  "hi": "Pyruvic acid line mein aur aage hai. Glycerol teen-carbon wale sugar-phosphate se banta hai.",
+  "dev": "पाइरुविक एसिड लाइन में और आगे है। ग्लिसरॉल तीन-कार्बन वाले शुगर-फ़ॉस्फ़ेट से बनता है।"
+ },
+ "og_x_g6p": {
+  "hi": "Yeh chhe-carbon wali sugar hai. Glycerol mein sirf teen carbon hain.",
+  "dev": "यह छह-कार्बन वाली शुगर है। ग्लिसरॉल में सिर्फ़ तीन कार्बन हैं।"
+ },
+ "og_h": {
+  "hi": "Hint: glycerol PGAL tak jaate hue ek stop se chadha tha. Usi raaste wapas jao.",
+  "dev": "हिंट: ग्लिसरॉल पी जी ए एल तक जाते हुए एक स्टॉप से चढ़ा था। उसी रास्ते वापस जाओ।"
+ },
+ "og_demo": {
+  "hi": "Mujhse, DHAP se, PGAL ka saathi. Glycerol mere raaste aaya tha, aur beej mujhe wapas glycerol bana deta hai.",
+  "dev": "मुझसे, डी एच ए पी से, पी जी ए एल का साथी। ग्लिसरॉल मेरे रास्ते आया था, और बीज मुझे वापस ग्लिसरॉल बना देता है।"
+ },
+ "s_oil": {
+  "hi": "Fatty-acid chains + glycerol = tel! Aise hi patti ki sugar sarson ke beej mein tel ban gayi.",
+  "dev": "फैटी एसिड चेन और ग्लिसरॉल, बराबर तेल! ऐसे ही पत्ती की शुगर सरसों के बीज में तेल बन गई।"
+ },
+ "wo_q": {
+  "hi": "Sarson, moongphali aur til ke beej sab tel jama karte hain, starch nahi. Tel kyon?",
+  "dev": "सरसों, मूँगफली और तिल के बीज सब तेल जमा करते हैं, स्टार्च नहीं। तेल क्यों?"
+ },
+ "wo_x_o": {
+  "hi": "Tel ko poora jalane mein bhi oxygen lagti hai: uske tukde bhi glucose ki tarah cycle mein ghoomte hain.",
+  "dev": "तेल को पूरा जलाने में भी ऑक्सीजन लगती है: उसके टुकड़े भी ग्लूकोज़ की तरह साइकिल में घूमते हैं।"
+ },
+ "wo_x_n": {
+  "hi": "Ugta hua beej apna tel todta hai. Hari pattiyan aane se pehle woh usi par jeeta hai.",
+  "dev": "उगता हुआ बीज अपना तेल तोड़ता है। हरी पत्तियाँ आने से पहले वह उसी पर जीता है।"
+ },
+ "wo_x_z": {
+  "hi": "Tel todne ke har step mein enzymes lagte hain, bilkul sugar ki tarah.",
+  "dev": "तेल तोड़ने के हर स्टेप में एंज़ाइम लगते हैं, बिल्कुल शुगर की तरह।"
+ },
+ "wo_h": {
+  "hi": "Hint: chhote beej mein jagah kam hai. Lambi yatra ke liye chhote bag mein tum kya bharoge?",
+  "dev": "हिंट: छोटे बीज में जगह कम है। लंबी यात्रा के लिए छोटे बैग में तुम क्या भरोगे?"
+ },
+ "wo_demo": {
+  "hi": "Energy! Ek gram tel mein ek gram starch se do guna se bhi zyada energy hoti hai: thodi jagah mein bahut saara fuel.",
+  "dev": "एनर्जी! एक ग्राम तेल में एक ग्राम स्टार्च से दो गुना से भी ज़्यादा एनर्जी होती है: थोड़ी जगह में बहुत सारा फ़्यूल।"
+ },
+ "s_wo": {
+  "hi": "To ugta hua sarson ka beej, jiske paas abhi hari pattiyan nahi, isi tel par jeeta hai, aur uske tukde phir acetyl CoA par chadhte hain.",
+  "dev": "तो उगता हुआ सरसों का बीज, जिसके पास अभी हरी पत्तियाँ नहीं, इसी तेल पर जीता है, और उसके टुकड़े फिर एसिटाइल को-ए पर चढ़ते हैं।"
+ },
+ "gm_q": {
+  "hi": "Proteins bhi isi line se bante hain. Agar mujhse ek amino group jud jaye, to main kaunsa amino acid banunga?",
+  "dev": "प्रोटीन भी इसी लाइन से बनते हैं। अगर मुझसे एक अमीनो ग्रुप जुड़ जाए, तो मैं कौन सा अमीनो एसिड बनूँगा?"
+ },
+ "gm_x_ala": {
+  "hi": "Alanine mein pyruvic acid ka dhaancha hai, mera nahi.",
+  "dev": "एलानिन में पाइरुविक एसिड का ढाँचा है, मेरा नहीं।"
+ },
+ "gm_x_asp": {
+  "hi": "Aspartic acid mein oxaloacetic acid ka dhaancha hai, mera nahi.",
+  "dev": "एस्पार्टिक एसिड में ऑक्ज़ेलोएसिटिक एसिड का ढाँचा है, मेरा नहीं।"
+ },
+ "gm_x_fa": {
+  "hi": "Fatty acid mein koi amino group hota hi nahi, to ek jodne se woh nahi ban sakta.",
+  "dev": "फैटी एसिड में कोई अमीनो ग्रुप होता ही नहीं, तो एक जोड़ने से वह नहीं बन सकता।"
+ },
+ "gm_h": {
+  "hi": "Hint: deamination ko ulta karo. Kaunsa amino acid apna amino group kho kar main bana?",
+  "dev": "हिंट: डीएमिनेशन को उल्टा करो। कौन सा अमीनो एसिड अपना अमीनो ग्रुप खोकर मैं बना?"
+ },
+ "gm_demo": {
+  "hi": "Glutamic acid! Mujhmein amino group jodo to glutamic acid banta hai. Use hata do to main wapas aa jaata hoon.",
+  "dev": "ग्लूटामिक एसिड! मुझमें अमीनो ग्रुप जोड़ो तो ग्लूटामिक एसिड बनता है। उसे हटा दो तो मैं वापस आ जाता हूँ।"
+ }
+}

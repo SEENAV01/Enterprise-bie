@@ -1,0 +1,362 @@
+{
+ "size": [
+  1180,
+  820
+ ],
+ "wrong_first": false,
+ "rounds": {
+  "1": {
+   "ended": true,
+   "res": {
+    "fav": {
+     "how": "self",
+     "why": false,
+     "label": "Favoured substrate"
+    },
+    "fruc": {
+     "how": "self",
+     "why": false,
+     "label": "Fructose joins at"
+    },
+    "fat_parts": {
+     "how": "self",
+     "why": false,
+     "label": "Fat breaks into"
+    },
+    "glyc": {
+     "how": "self",
+     "why": false,
+     "label": "Glycerol boards at"
+    },
+    "fa": {
+     "how": "self",
+     "why": false,
+     "label": "Fatty acids board at"
+    },
+    "skip": {
+     "how": "self",
+     "why": true,
+     "label": "Fatty acids skip glycolysis"
+    },
+    "prot": {
+     "how": "self",
+     "why": false,
+     "label": "Enzymes that cut proteins"
+    },
+    "deam": {
+     "how": "self",
+     "why": true,
+     "label": "Deamination"
+    },
+    "ala": {
+     "how": "self",
+     "why": false,
+     "label": "Alanine boards at"
+    },
+    "glu": {
+     "how": "self",
+     "why": false,
+     "label": "Glutamic acid boards at"
+    },
+    "co2": {
+     "how": "self",
+     "why": false,
+     "label": "CO₂ leaves at pyruvic acid"
+    },
+    "energy": {
+     "how": "self",
+     "why": false,
+     "label": "Energy is stored in"
+    },
+    "only_cat": {
+     "how": "self",
+     "why": true,
+     "label": "Only catabolic?"
+    },
+    "raw": {
+     "how": "self",
+     "why": false,
+     "label": "Raw material for fatty acids"
+    },
+    "count": {
+     "how": "self",
+     "why": false,
+     "label": "Acetyl CoA for one palmitic acid"
+    },
+    "glu4": {
+     "how": "self",
+     "why": false,
+     "label": "Glucose for 8 acetyl CoA"
+    },
+    "oil_glyc": {
+     "how": "self",
+     "why": false,
+     "label": "Oil's glycerol comes from"
+    },
+    "why_oil": {
+     "how": "self",
+     "why": true,
+     "label": "Why seeds store oil"
+    },
+    "glu_make": {
+     "how": "self",
+     "why": false,
+     "label": "α-Ketoglutaric acid + amino group"
+    },
+    "kata_ana": {
+     "how": "self",
+     "why": false,
+     "label": "Catabolism and anabolism"
+    },
+    "amph": {
+     "how": "self",
+     "why": false,
+     "label": "Amphibolic pathway"
+    }
+   }
+  },
+  "2": {
+   "ended": true,
+   "res": {
+    "carb": {
+     "how": "self",
+     "why": false,
+     "label": "Carbohydrates become"
+    },
+    "fruc": {
+     "how": "self",
+     "why": false,
+     "label": "Fructose joins at"
+    },
+    "fat_parts": {
+     "how": "self",
+     "why": false,
+     "label": "Fat breaks into"
+    },
+    "glyc": {
+     "how": "self",
+     "why": false,
+     "label": "Glycerol boards at"
+    },
+    "fa": {
+     "how": "self",
+     "why": false,
+     "label": "Fatty acids board at"
+    },
+    "prot": {
+     "how": "self",
+     "why": false,
+     "label": "Enzymes that cut proteins"
+    },
+    "deam": {
+     "how": "self",
+     "why": true,
+     "label": "Deamination"
+    },
+    "ala": {
+     "how": "self",
+     "why": false,
+     "label": "Alanine boards at"
+    },
+    "asp": {
+     "how": "self",
+     "why": false,
+     "label": "Aspartic acid boards at"
+    },
+    "co2": {
+     "how": "self",
+     "why": false,
+     "label": "CO₂ leaves at pyruvic acid"
+    },
+    "energy": {
+     "how": "self",
+     "why": false,
+     "label": "Energy is stored in"
+    },
+    "build_switch": {
+     "how": "self",
+     "why": false,
+     "label": "Ripening seed's switch"
+    },
+    "gate_shut": {
+     "how": "self",
+     "why": false,
+     "label": "What if: factory gate shut"
+    },
+    "gate_why": {
+     "how": "self",
+     "why": true,
+     "label": "Gate shut: can oil still burn?"
+    },
+    "glu4": {
+     "how": "self",
+     "why": false,
+     "label": "Glucose for 8 acetyl CoA"
+    },
+    "oil_glyc": {
+     "how": "self",
+     "why": false,
+     "label": "Oil's glycerol comes from"
+    },
+    "why_oil": {
+     "how": "self",
+     "why": true,
+     "label": "Why seeds store oil"
+    },
+    "glu_make": {
+     "how": "self",
+     "why": false,
+     "label": "α-Ketoglutaric acid + amino group"
+    },
+    "amph": {
+     "how": "self",
+     "why": false,
+     "label": "Amphibolic pathway"
+    }
+   }
+  },
+  "3": {
+   "ended": true,
+   "res": {
+    "favwhy": {
+     "how": "self",
+     "why": true,
+     "label": "Why glucose is favoured",
+     "inTime": true
+    },
+    "fruc": {
+     "how": "self",
+     "why": false,
+     "label": "Fructose joins at",
+     "inTime": true
+    },
+    "fat_parts": {
+     "how": "self",
+     "why": false,
+     "label": "Fat breaks into",
+     "inTime": true
+    },
+    "glyc": {
+     "how": "self",
+     "why": false,
+     "label": "Glycerol boards at",
+     "inTime": true
+    },
+    "fa": {
+     "how": "self",
+     "why": false,
+     "label": "Fatty acids board at",
+     "inTime": true
+    },
+    "skip": {
+     "how": "self",
+     "why": true,
+     "label": "Fatty acids skip glycolysis",
+     "inTime": true
+    },
+    "prot": {
+     "how": "self",
+     "why": false,
+     "label": "Enzymes that cut proteins",
+     "inTime": true
+    },
+    "deam": {
+     "how": "self",
+     "why": true,
+     "label": "Deamination",
+     "inTime": true
+    },
+    "ala": {
+     "how": "self",
+     "why": false,
+     "label": "Alanine boards at",
+     "inTime": true
+    },
+    "glu": {
+     "how": "self",
+     "why": false,
+     "label": "Glutamic acid boards at",
+     "inTime": true
+    },
+    "co2": {
+     "how": "self",
+     "why": false,
+     "label": "CO₂ leaves at pyruvic acid",
+     "inTime": true
+    },
+    "burn_switch": {
+     "how": "self",
+     "why": false,
+     "label": "Sprouting seed's switch",
+     "inTime": true
+    },
+    "energy": {
+     "how": "self",
+     "why": false,
+     "label": "Energy is stored in",
+     "inTime": true
+    },
+    "only_cat": {
+     "how": "self",
+     "why": true,
+     "label": "Only catabolic?",
+     "inTime": true
+    },
+    "raw": {
+     "how": "self",
+     "why": false,
+     "label": "Raw material for fatty acids",
+     "inTime": true
+    },
+    "count": {
+     "how": "self",
+     "why": false,
+     "label": "Acetyl CoA for one palmitic acid",
+     "inTime": true
+    },
+    "glu4": {
+     "how": "self",
+     "why": false,
+     "label": "Glucose for 8 acetyl CoA",
+     "inTime": true
+    },
+    "oil_glyc": {
+     "how": "self",
+     "why": false,
+     "label": "Oil's glycerol comes from",
+     "inTime": true
+    },
+    "glu_make": {
+     "how": "self",
+     "why": false,
+     "label": "α-Ketoglutaric acid + amino group",
+     "inTime": true
+    },
+    "amph": {
+     "how": "self",
+     "why": false,
+     "label": "Amphibolic pathway",
+     "inTime": true
+    }
+   }
+  },
+  "ch": {
+   "ended": true,
+   "asked": 15,
+   "miss": []
+  }
+ },
+ "stuck": [],
+ "missing": [],
+ "errors": [],
+ "shots": [],
+ "seconds": {
+  "1": 87.2,
+  "2": 79.9,
+  "3": 84.2,
+  "ch": 66.2,
+  "all": 94.3
+ },
+ "parallel": true,
+ "ok": true
+}

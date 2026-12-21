@@ -1,0 +1,57 @@
+{
+ "schema": "bie.khel-world/1",
+ "film_world": "Railway line",
+ "light": false,
+ "places": [
+  {"id": "g6p", "name": "Glucose 6-phosphate", "at": [19.8, 40.5]},
+  {"id": "f6p", "name": "Fructose 6-phosphate", "at": [27.9, 37.0]},
+  {"id": "pgal", "name": "PGAL", "film": "PGAL station", "aliases": ["Glyceraldehyde 3-phosphate", "3-phosphoglyceraldehyde"]},
+  {"id": "dhap", "name": "DHAP", "at": [36.6, 27.0], "aliases": ["Dihydroxyacetone phosphate"]},
+  {"id": "pyr", "name": "Pyruvic acid", "film": "Pyruvic acid station", "aliases": ["Pyruvate"]},
+  {"id": "acoa", "name": "Acetyl CoA", "film": "Acetyl CoA station"},
+  {"id": "krebs", "name": "Krebs' cycle", "film": "Krebs' cycle"},
+  {"id": "akg", "name": "α-Ketoglutaric acid", "at": [81.9, 29.8]},
+  {"id": "oaa", "name": "Oxaloacetic acid", "at": [68.5, 62.2]},
+  {"id": "factory", "name": "Factory", "at": [55.5, 16.0], "aliases": ["Kaarkhana"]}
+ ],
+ "regions": [
+  {"id": "hawa", "name": "CO₂ released", "at": [[52.0, 93.0]], "bead": "CO2", "r": 10}
+ ],
+ "faces": {
+  "g6p": "g6p",
+  "pgal": "pgal",
+  "dhap": "dhap",
+  "pyr": "pyr",
+  "acoa": "acoa",
+  "krebs": "krebs",
+  "akg": "akg",
+  "factory": "factory"
+ },
+ "cams": {
+  "start": ["g6p", "f6p", "pgal", "dhap"],
+  "line": ["g6p", "f6p", "pgal", "pyr", "acoa"],
+  "top": ["dhap", "pgal", "acoa", "factory"],
+  "north": ["factory", "acoa", "akg"],
+  "air": ["pyr", "hawa"],
+  "loop": ["acoa", "krebs", "akg", "oaa"],
+  "build": ["pyr", "acoa", "factory"],
+  "switch": ["pyr", "acoa", "factory", "krebs"]
+ },
+ "pair": {
+  "id": "sawaari",
+  "mark": "C",
+  "start": "start",
+  "spots": {
+   "start": [9.0, 40.0],
+   "g6p": [23.0, 41.5],
+   "pgal": "pgal",
+   "pyr": "pyr",
+   "acoa": "acoa",
+   "krebs": "krebs",
+   "factory": "factory"
+  }
+ },
+ "parts": [
+  {"id": "gaadi", "kind": "carrier", "at": [30.0, 46.5], "who": "gaadi", "face": [0.5, -2.5]}
+ ]
+}
