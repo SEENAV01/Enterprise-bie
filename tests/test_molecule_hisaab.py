@@ -252,3 +252,34 @@ class TheFilmDrawsTheHisaab(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class GeneralShowingRules(unittest.TestCase):
+    """12.2's films (22 December 2026): after todna-jodna, what was left unshown came from tables again: screen words
+    (24) and counters (11). These rules hold for any chapter: a word part splits its word, a short mark is written on
+    the line's thing, any count of the badlaav is a counter card, and a hisaab thing the line does not say stays off."""
+
+    def writer(self):
+        return chhaya_film.Writer.__new__(chhaya_film.Writer)
+
+    def test_any_count_of_the_badlaav_is_a_counter_card(self):
+        for badlaav, want in (("ginti: 10 mazdoor", [("mazdoor", "10")]),
+                              ("hisaab: laga 2, bana 0", [("laga", "2"), ("bana", "0")]),
+                              ("ginti: 2 pyruvic acid; net 2 ATP, 2 NADH + H⁺", [("pyruvic acid", "2"), ("ATP", "2"),
+                                                                                   ("NADH + H⁺", "2")])):
+            s = {"words": [], "roman": "x"}
+            self.assertTrue(self.writer().count_cards(s, {"badlaav": badlaav}, "x"))
+            self.assertEqual([(w["text"], w["parts"][1]) for w in s["words"]], want)
+            self.assertTrue(all(w["do"] == "count" and w["parts"][0] == "0" for w in s["words"]))
+        self.assertFalse(self.writer().count_cards({"words": [], "roman": "x"}, {"badlaav": "ginti: bahut"}, "x"))
+
+    def test_a_part_of_a_said_word_splits_that_word(self):
+        s = {"words": [], "roman": "Anaerobic ka matlab bina oxygen."}
+        self.assertTrue(self.writer().word_part(s, s["roman"], "Anaerobic", "AN"))
+        split = [w for w in s["words"] if w["do"] == "split"][0]
+        self.assertEqual((split["text"], split["parts"]), ("ANAEROBIC", ["AN", "AEROBIC"]))
+        self.assertFalse(self.writer().word_part({"words": [], "roman": "x"}, "glucose toota", "x", "AN"))
+
+    def test_a_hisaab_thing_the_line_does_not_say_stays_off(self):
+        self.assertTrue(chhaya_film.named_in("ATP", "ATP apna phosphate deta hai"))
+        self.assertFalse(chhaya_film.named_in("ADP", "glucose par phosphate laga"))
