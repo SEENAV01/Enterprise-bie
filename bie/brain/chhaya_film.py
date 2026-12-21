@@ -766,8 +766,12 @@ class Writer:
                 self.need("dive_from", prev["world"])        # a closer look at a thing of the world before
             if first and prev is not None and str((self.duniya.get(norm(prev["world"])) or {}).get("misaal_ka_mel") or ""):
                 self.need("turn_after", prev["world"])       # back from an analogy: turned to line up with it?
+            # an aside that stands for something (its world's misaal_ka_mel) maps it in a pin; a story or an everyday
+            # example in an aside (the mustard field, the oil press of 12.6a) stands for nothing and has nothing to map
+            analogy = aside and bool(str(d.get("misaal_ka_mel") or "").strip())
             if i and prev is not None and came and norm(came.get("world")) == norm(prev["world"]):
                 dive = {"x": float(came["at"][0]), "y": float(came["at"][1])}
+                analogy = analogy or bool(prev.get("analogy"))
                 aside = aside or prev["aside"]
             turn = 0
             turned = w.get("turned") or {}
@@ -776,7 +780,7 @@ class Writer:
                 turn, w = int(turned.get("turn") or 90), dict(w, at=dict(w.get("at") or {}, **(turned.get("at") or {})),
                                                              flow=turned.get("flow") or {})
             shot = {"id": sid, "title": run["world"], "key": self.key(run), "covers": [], "place": run["world"],
-                    "aside": aside,
+                    "aside": aside, **({"analogy": analogy} if aside else {}),
                     "visual": {"type": kind if kind in studio_film.VISUALS else "cutaway",
                                "image_prompt": self.prompt(run["world"], w, d, kind), "svg": "", "library": "",
                                "same_as": first or "", "turn": turn, "steps": [],
@@ -846,7 +850,7 @@ class Writer:
             if any(x.get("to_step", -1) >= 0 for x in shot["sentences"]) and not first:
                 shot["visual"]["steps"] = [str(x) for x in w.get("states") or []]
             out.append(shot)
-            prev = dict(run, aside=aside, abstract=abstract)
+            prev = dict(run, aside=aside, abstract=abstract, analogy=analogy)
         return out
 
     def analogy_pin(self, shot: dict, rows: list, world: dict, duniya: dict) -> None:
@@ -862,11 +866,14 @@ class Writer:
                 left, right = (x.strip() for x in part.split("=", 1))
                 if left and right:
                     pairs.append((left, right))
+        def said_in(phrase, text):
+            return [w for w in bare(phrase).split() if len(w) >= 4 and re.search(r"(?<!\w)" + re.escape(w), norm(text))]
+
         for k, (row, x) in enumerate(zip(rows, shot["sentences"])):
             text = x.get("roman") or ""
             best = None
             for left, right in pairs:
-                said = [w for w in bare(left).split() if len(w) >= 4 and re.search(r"(?<!\w)" + re.escape(w), norm(text))]
+                said = said_in(left, text)
                 # where it is: its own name in the map, else the line's thing that shares its words ("Baandh ka paani"
                 # for "deewaar ke peeche upar ka paani"), else the words after its last postposition
                 share = [c for c in row.get("cheezein") or [] if self.find(world, c)
@@ -875,6 +882,17 @@ class Writer:
                       self.find_loose(world, left) or [None])[0]
                 if said and at and (best is None or len(said) > best[0]):
                     best = (len(said), left, right, at)
+            if best is None:
+                # a line that says what the analogy stands for, not the analogy's own word ("Ek gram tel mein ... zyada
+                # energy" over the balance, whose sparks stand for energy: 12.6c, S2): the pin is the analogy's thing,
+                # named with what the line says (Navin's aside rule; job w6c had none)
+                for left, right in pairs:
+                    # the words in brackets too: they are often the book's own term ("(anabolism)", 12.6g)
+                    said = [w for w in re.findall(r"[^\s()]+", norm(right))
+                            if len(w) >= 4 and re.search(r"(?<!\w)" + re.escape(w) + r"(?!\w)", norm(text))]
+                    at = (self.find(world, left) or self.find_loose(world, left) or [None])[0]
+                    if said and at and (best is None or len(said) > best[0]):
+                        best = (len(said), left, " ".join(said), at)
             if best:
                 _, left, right, at = best
                 left = " ".join(left.split()[-3:])             # "upar ka paani = lumen ke bahut H⁺"
@@ -5082,8 +5100,37 @@ def write(chhaya: dict, maps: dict, lines: list, title: str = "", look: str = ""
     film = {"title": title or str(chhaya.get("film") or ""), "look": look or str(maps.get("look") or
             "one look across the film: photoreal structural-biology cutaways for molecules, real photographs for people and "
             "everyday places, soft natural light"), "shots": shots}
+    fixed = theek(film)
     return film, {"gaps": w.gaps, "shots": len(shots), "lines": sum(len(s["sentences"]) for s in shots),
-                  "jagah": settled}
+                  "jagah": settled, **({"fixed": fixed} if fixed else {})}
+
+
+def theek(film: dict) -> list:
+    """Pakdo to theek karo (Navin, 21 December 2026, 12:11: "kya fayda ... jab wo use hi na kare system jab unki jarurat
+    ho"): a fault BIE's own film checks (``studio_film.problems``) name, mended here by code before the form is checked,
+    built or shown, when the mend is sure. A mend is added here only once it is shown not to take good showing away: on
+    heading 12.6's seven films (21 December) most of the 98 reported faults were the checks' own misreadings of Hinglish
+    lines (a part named by what it is, "sugar" for sucrose, "is tukde" for the carbon piece, "tel" too short to count;
+    moving said as "bhejti" or "nikaal kar"; a mapping pin taken for every "station"), and mending them would have taken
+    the showing out. Those are mended in the checks (``studio_film``), not in the film. Mended here:
+
+    - an act that needs a place (``toward``) and has none: the player has nowhere to take it, so it glows (12.6b's
+      "open on fats_box", 12.6g's "leave on nh2").
+
+    Returns what was mended, one line each."""
+    from .studio_film import TOWARD, _point
+    fixed = []
+    for number, shot in enumerate(film.get("shots") or [], 1):
+        sid = shot.get("id") or f"shot {number}"
+        for k, s in enumerate(shot.get("sentences") or [], 1):
+            for act in s.get("acts") or []:
+                do = act.get("do")
+                if do in TOWARD and not _point(act.get("toward") or []):
+                    act.update(do="glow", toward=[], turns=0)
+                    act.pop("rider", None)
+                    fixed.append(f"{sid} sentence {k}: part {act.get('part')!r}: {do} needs a place to go and has none; "
+                                 "it glows")
+    return fixed
 
 
 FIXABLE = ("badlaav", "raasta", "dekhna", "cheezein", "shabd")

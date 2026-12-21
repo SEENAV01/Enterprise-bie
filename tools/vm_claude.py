@@ -1537,4 +1537,5 @@ def main(argv=None) -> int:
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    import istemal                       # what this job ran, for BIE's istemal register (Navin, 21 December 2026)
+    raise SystemExit(istemal.traced(main))

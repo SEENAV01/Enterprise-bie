@@ -2111,8 +2111,11 @@ class TheBThreeLook(unittest.TestCase):
         dam = [sh for sh in self.film["shots"] if sh["place"] == "Baandh"]
         self.assertIn(("turbine", "spin"), [(a["part"], a["do"]) for a in dam[0]["sentences"][0]["acts"]])
         self.assertEqual([p for p in studio_film.naming_act_problems(self.film) if "turbine" in p], [])
-        still = {"shots": [dict(dam[0], sentences=[dict(dam[0]["sentences"][0], moves=[])])]}
-        self.assertTrue(studio_film.naming_act_problems(still))                 # with no water running, E2 still holds
+        # with no water running, on a line that only names (its own words, "paani ... nikaal liya jaaye", speak of the
+        # water taken out since 21 December 2026, 12.6g's "nikaal kar"), E2 still holds
+        still = {"shots": [dict(dam[0], sentences=[dict(dam[0]["sentences"][0], moves=[],
+                                                        roman="Baandh mein yeh turbine hai.")])]}
+        self.assertTrue(studio_film.naming_act_problems(still))
 
     def test_the_slope_word_keeps_off_the_pins_name(self):
         pin = next(p for p in self.line(18)["pins"] if p["label"] == "proton gradient")
@@ -2162,3 +2165,80 @@ class APassedFilmContinued(unittest.TestCase):
         self.assertEqual(passed["shots"][0]["visual"]["tag"], "passed")            # nor is the passed one
         with self.assertRaises(ValueError):
             chhaya_film.keep_shots(passed, now, ["S9"])                            # a note naming no shot of this film
+
+
+class TheTwelveSixForms(unittest.TestCase):
+    """Heading 12.6's seven films (21 December 2026, steps 1-3 of Navin's plan): 98 faults were reported on their forms and
+    none was mended (no review step ran). Read line by line, most were the checks misreading Hinglish lines; what was real
+    is mended in code: an analogy aside now says what it stands for, a story or an example aside is not asked to, and an
+    act with nowhere to go glows."""
+
+    QUESTION = {"teacher_lines": [], "script_lines": True, "film": {"length": "long"}, "points": [],
+                "chapter_terms": frozenset()}
+
+    @staticmethod
+    def form(rows, worlds, duniya, texts):
+        full = [dict({"kaam": ["samjhaana"], "shape": "kram", "kriya": "dikhna", "shabd": "", "raasta": "", "badlaav": "",
+                      "dekhna": "", "cheezein": []}, **r) for r in rows]
+        names = list(dict.fromkeys(r["duniya"] for r in rows))
+        chhaya = {"duniya": [dict({"naam": d, "scale": "anu"}, **duniya.get(d, {})) for d in names], "vastu_kosh": [],
+                  "lines": full}
+        lines = [{"roman": texts[r["n"]]} for r in full]
+        return chhaya_film.write(chhaya, {"worlds": worlds}, lines)
+
+    def test_an_analogy_aside_pins_what_its_line_says_it_stands_for(self):
+        # 12.6c, S2: "Ek gram tel mein ... zyada energy hoti hai" over the balance whose sparks stand for energy
+        film, _ = self.form([{"n": 1, "duniya": "Tarazu", "cheezein": ["Tel ka palda"]}],
+                            {"Tarazu": {"at": {"chingariyaan": [40, 30], "Tel ka palda": [30, 62]}}},
+                            {"Tarazu": {"scale": "roz", "misaal_ka_mel": "palde ka jhukna = energy ki maatra; "
+                                                                        "chingariyaan = energy"}},
+                            {1: "Ek gram tel mein ek gram starch se dugni se bhi zyada energy hoti hai."})
+        shot = film["shots"][0]
+        self.assertTrue(shot["aside"] and shot["analogy"])
+        labels = [p["label"] for p in shot["sentences"][0]["pins"]]
+        self.assertTrue(any(studio_film.MAPPING.search(x) and "energy" in x for x in labels), labels)
+        self.assertEqual([p for p in studio_film.problems(film, self.QUESTION) if "maps the analogy" in p], [])
+
+    def test_a_story_aside_is_not_asked_for_a_mapping(self):
+        # 12.6a, S6: the mustard field is a real example, its world has no misaal_ka_mel
+        film, _ = self.form([{"n": 1, "duniya": "Sarson ka khet", "cheezein": ["Sarson ka paudha"]}],
+                            {"Sarson ka khet": {"at": {"Sarson ka paudha": [50, 50]}}},
+                            {"Sarson ka khet": {"scale": "roz"}}, {1: "Ab sarson ke khet ko yaad karo."})
+        shot = film["shots"][0]
+        self.assertTrue(shot["aside"])
+        self.assertIs(shot["analogy"], False)
+        self.assertEqual([p for p in studio_film.problems(film, self.QUESTION) if "maps the analogy" in p], [])
+        # a form without the mark (one an AI wrote) is judged as before
+        del shot["analogy"]
+        self.assertTrue([p for p in studio_film.problems(film, self.QUESTION) if "maps the analogy" in p])
+
+    def test_an_act_with_nowhere_to_go_glows(self):
+        film = {"shots": [{"id": "S6", "sentences": [{"roman": "x", "acts": [
+            {"part": "fats_box", "do": "open", "toward": [], "turns": 0},
+            {"part": "lid", "do": "open", "toward": [40, 20], "turns": 0}]}]}]}
+        fixed = chhaya_film.theek(film)
+        acts = film["shots"][0]["sentences"][0]["acts"]
+        self.assertEqual([(a["part"], a["do"]) for a in acts], [("fats_box", "glow"), ("lid", "open")])
+        self.assertEqual(len(fixed), 1)
+        self.assertEqual(chhaya_film.theek(film), [])                     # mended once, nothing left to mend
+
+    def test_a_pin_that_shares_a_word_is_not_the_places_pin(self):
+        # 12.6c, S12: a drop to "Pyruvic acid station" was held to the analogy's pin "station = raaste ke beech ke"
+        def film(label):
+            return {"shots": [{"id": "S12", "sentences": [
+                {"roman": "Drop pyruvic acid station par jaata hai.", "voice": "",
+                 "pins": [{"label": label, "x": 24, "y": 40, "card": False}],
+                 "moves": [{"what": "drop", "to": "Pyruvic acid station", "points": [[10, 80], [54, 44]]}]}]}]}
+        self.assertEqual(studio_film.path_end_problems(film("station = raaste ke beech ke")), [])
+        self.assertTrue(studio_film.path_end_problems(film("Pyruvic acid")))          # the place's own pin still holds
+
+    def test_a_short_name_said_is_a_name_said(self):
+        # 12.6d, S10: "tel bankar beej mein jama ho jaate hain" names the oil; "Tel" has no word of four letters
+        self.assertTrue(studio_film._names_part("Tel", set(), {"roman": "Fatty acids tel bankar jama hote hain."}))
+        self.assertFalse(studio_film._names_part("Tel", set(), {"roman": "Fatty acids jama hote hain."}))
+
+    def test_sending_passing_and_taking_out_are_moving(self):
+        for line in ("Aur beej tak woh zyadatar sugar hi bhejti hain, sucrose ke roop mein.",
+                     "Fatty acids ke carbon glycolysis ke kadamon se nahi guzarte.",
+                     "Phir wahan se acetyl CoA nikaal kar fatty acids banaye gaye."):
+            self.assertTrue(studio_film.MOVING_WORDS.search(line), line)

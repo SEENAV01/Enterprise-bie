@@ -227,6 +227,44 @@ class TheMp4ShowsThePictures(unittest.TestCase):
         film = (ROOT / "tools" / "vm_claude_film.py").read_text(encoding="utf-8")
         self.assertIn("the MP4 shows an empty stage from", film)
 
+    def test_an_mp4_still_empty_is_rendered_once_more_alone_on_the_machine(self):
+        # job w6b-film-126b (21 December 2026): one browser lost the pictures from 24.5 s to the end of the MP4 while the
+        # machine's other worker made its own film; the render goes once more, holding the machine's render lock
+        from unittest import mock
+        calls, held = [], []
+        empties = [[[24.5, 219.0]], []]                    # the first render's MP4, then the one made again
+
+        class Lock:
+            def __enter__(self):
+                held.append(True)
+                return self
+
+            def __exit__(self, *exc):
+                held.append(False)
+                return False
+
+        def part(page, video, fps=25, limit_s=0):
+            calls.append((bool(held) and held[-1]))
+            video.write_bytes(b"x")
+            return {"part": len(calls)}
+        with tempfile.TemporaryDirectory() as tmp, \
+                mock.patch.object(film_render, "split_shot", return_value=None), \
+                mock.patch.object(film_render, "render_part", side_effect=part), \
+                mock.patch.object(film_render, "_report", side_effect=lambda fps, parts, videos, out: {"lines": parts}), \
+                mock.patch.object(film_render, "empty_stretches", side_effect=lambda v: empties.pop(0)), \
+                mock.patch.object(film_render, "alone_on_machine", Lock), \
+                mock.patch("film_watch.mp4", return_value="film.mp4"), \
+                mock.patch("film_watch.film_data", return_value={}):
+            page = Path(tmp) / "film.html"
+            page.write_text("<html></html>", encoding="utf-8")
+            report = film_render.render(page, Path(tmp) / "out", parts=1)
+        self.assertEqual(calls, [False, True])               # the first render free, the second inside the lock
+        self.assertEqual(report["again"]["empty_before"], [[24.5, 219.0]])
+        self.assertEqual(report["empty"], [])
+        self.assertEqual(report["lines"], [{"part": 2}])
+        with film_render.alone_on_machine():                  # the real lock can be taken and given back
+            pass
+
     def test_the_living_picture_is_hidden_only_once_drawn(self):
         player = (ROOT / "bie" / "brain" / "studio_player.html").read_text(encoding="utf-8")
         step = player[player.index("function aliveStep"):player.index("function pulseNow")]
