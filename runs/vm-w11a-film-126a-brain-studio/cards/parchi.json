@@ -1,0 +1,354 @@
+{
+ "schema": "bie.picture-card/1",
+ "id": "744c8a9bdeb4ad635749cc3ba5f293315b38ade9",
+ "picture": "parchi",
+ "world": "Hisaab ki parchi",
+ "size": [
+  1672,
+  941
+ ],
+ "prompt": "16:9 real photograph seen from straight above: a light wooden study desk with one sheet of plain cream-white paper lying flat on it, a little to the left, the sheet from x 14 to x 62 and from y 8 to y 76, whole and fully in view, in soft natural daylight from a window. The sheet has faint pale-blue ruled lines and one thin grey pencil line across it at y 47 that divides it into an upper and a lower part; nothing else is on it: no writing, no numbers, no symbols, no drawings. Places on the sheet, each clearly apart and empty: the upper part's left at x 24 y 22 and its right at x 46 y 22; the sheet's middle at x 38 y 38; the lower part's left at x 24 y 56 and the lower part's middle at x 40 y 66. To the right of the sheet the plain wooden desk is open and empty from x 66 to x 92 and from y 12 to y 78, and the bottom of the picture below y 82 is plain desk. No pen, no other objects, no hands, no people. No text, no letters, no numbers, no logos anywhere.",
+ "naksha": {
+  "people": [],
+  "clear": {
+   "big": [
+    {
+     "at": [
+      32.8,
+      66.7
+     ],
+     "box": [
+      15.6,
+      61.1,
+      50.0,
+      72.2
+     ],
+     "busy": 0.148
+    },
+    {
+     "at": [
+      32.8,
+      47.2
+     ],
+     "box": [
+      15.6,
+      41.7,
+      50.0,
+      52.8
+     ],
+     "busy": 0.16
+    },
+    {
+     "at": [
+      32.8,
+      13.9
+     ],
+     "box": [
+      15.6,
+      8.3,
+      50.0,
+      19.4
+     ],
+     "busy": 0.179
+    },
+    {
+     "at": [
+      32.8,
+      25.0
+     ],
+     "box": [
+      15.6,
+      19.4,
+      50.0,
+      30.6
+     ],
+     "busy": 0.19
+    }
+   ],
+   "label": [
+    {
+     "at": [
+      42.2,
+      73.6
+     ],
+     "box": [
+      34.4,
+      69.4,
+      50.0,
+      77.8
+     ],
+     "busy": 0.136
+    },
+    {
+     "at": [
+      26.6,
+      65.3
+     ],
+     "box": [
+      18.8,
+      61.1,
+      34.4,
+      69.4
+     ],
+     "busy": 0.141
+    },
+    {
+     "at": [
+      42.2,
+      45.8
+     ],
+     "box": [
+      34.4,
+      41.7,
+      50.0,
+      50.0
+     ],
+     "busy": 0.142
+    },
+    {
+     "at": [
+      42.2,
+      12.5
+     ],
+     "box": [
+      34.4,
+      8.3,
+      50.0,
+      16.7
+     ],
+     "busy": 0.157
+    }
+   ],
+   "mark": [
+    {
+     "at": [
+      41.4,
+      73.6
+     ],
+     "box": [
+      37.5,
+      69.4,
+      45.3,
+      77.8
+     ],
+     "busy": 0.132
+    },
+    {
+     "at": [
+      33.6,
+      65.3
+     ],
+     "box": [
+      29.7,
+      61.1,
+      37.5,
+      69.4
+     ],
+     "busy": 0.132
+    },
+    {
+     "at": [
+      46.1,
+      45.8
+     ],
+     "box": [
+      42.2,
+      41.7,
+      50.0,
+      50.0
+     ],
+     "busy": 0.135
+    },
+    {
+     "at": [
+      19.5,
+      62.5
+     ],
+     "box": [
+      15.6,
+      58.3,
+      23.4,
+      66.7
+     ],
+     "busy": 0.136
+    }
+   ]
+  },
+  "at": {
+   "Glucose": [
+    20,
+    20
+   ],
+   "ATP": [
+    40,
+    20
+   ],
+   "Hisaab ki parchi": [
+    32,
+    38
+   ],
+   "Shartein": [
+    20,
+    64
+   ],
+   "sirf glucose jalta hai": [
+    32,
+    73
+   ]
+  },
+  "type": "photo",
+  "areas": {
+   "Glucose": {
+    "poly": [
+     [
+      12.8,
+      3.1
+     ],
+     [
+      52.2,
+      3.6
+     ],
+     [
+      52.0,
+      94.4
+     ],
+     [
+      12.3,
+      94.4
+     ]
+    ],
+    "box": [
+     12.3,
+     3.1,
+     52.2,
+     94.4
+    ],
+    "share": 36.4,
+    "by": "grow"
+   },
+   "ATP": {
+    "poly": [
+     [
+      12.8,
+      3.1
+     ],
+     [
+      52.2,
+      3.6
+     ],
+     [
+      52.0,
+      94.4
+     ],
+     [
+      12.3,
+      94.4
+     ]
+    ],
+    "box": [
+     12.3,
+     3.1,
+     52.2,
+     94.4
+    ],
+    "share": 36.4,
+    "by": "grow"
+   },
+   "Hisaab ki parchi": {
+    "poly": [
+     [
+      12.8,
+      3.1
+     ],
+     [
+      52.2,
+      3.6
+     ],
+     [
+      52.0,
+      94.4
+     ],
+     [
+      12.3,
+      94.4
+     ]
+    ],
+    "box": [
+     12.3,
+     3.1,
+     52.2,
+     94.4
+    ],
+    "share": 36.4,
+    "by": "grow"
+   },
+   "Shartein": {
+    "poly": [
+     [
+      12.8,
+      3.1
+     ],
+     [
+      52.2,
+      3.6
+     ],
+     [
+      52.2,
+      94.4
+     ],
+     [
+      12.3,
+      94.4
+     ]
+    ],
+    "box": [
+     12.3,
+     3.1,
+     52.2,
+     94.4
+    ],
+    "share": 36.4,
+    "by": "grow"
+   },
+   "sirf glucose jalta hai": {
+    "poly": [
+     [
+      12.8,
+      3.1
+     ],
+     [
+      52.2,
+      3.6
+     ],
+     [
+      52.2,
+      94.4
+     ],
+     [
+      12.3,
+      94.4
+     ]
+    ],
+    "box": [
+     12.3,
+     3.1,
+     52.2,
+     94.4
+    ],
+    "share": 36.4,
+    "by": "grow"
+   }
+  },
+  "areas_v": 5
+ },
+ "source": {
+  "faces": "aankh",
+  "clear": "aankh",
+  "at": "ai-place",
+  "type": "ai-place",
+  "areas": "aankh"
+ },
+ "used_in": [],
+ "verdicts": [],
+ "file": "pictures/parchi.jpg"
+}

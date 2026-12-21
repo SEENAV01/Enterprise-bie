@@ -1,0 +1,73 @@
+{
+ "gaps": [
+  "line 1: ginna, but no counter in the badlaav or no place to count at"
+ ],
+ "shots": 13,
+ "lines": 40,
+ "jagah": [
+  "L14: Starch ends apart ([50.0, 63.0] -> [48.1, 65.9])",
+  "L40: the name 'Station board' points inside Station board"
+ ],
+ "missing_voices": 0,
+ "checks": {
+  "problems": [
+   "S2 sentence 1: a move's what must be one of pollen, cell, dot, drop, molecule, light, spark, water or a kit molecule",
+   "S4 sentence 1: a move's what must be one of pollen, cell, dot, drop, molecule, light, spark, water or a kit molecule",
+   "S7 sentence 1: a move's what must be one of pollen, cell, dot, drop, molecule, light, spark, water or a kit molecule",
+   "S10 sentence 5: roman is missing or too short",
+   "S11 sentence 1: a move's what must be one of pollen, cell, dot, drop, molecule, light, spark, water or a kit molecule",
+   "S12 sentence 1: a move's what must be one of pollen, cell, dot, drop, molecule, light, spark, water or a kit molecule",
+   "S13 sentence 1: a move's what must be one of pollen, cell, dot, drop, molecule, light, spark, water or a kit molecule",
+   "S4: its lines talk about molecule but its picture is a whole-structure view (\"16:9 photoreal scientific illustration of the respiration pathway buil ...\"); a picture shows what its lines talk about: draw that part close up here, or say these lines on the shot that shows it",
+   "S11 sentence 5: glucose joins here but the film never shows where it came from; give that input came (a few words) or road (rule E4)",
+   "S11 sentence 5: Fructose joins here but the film never shows where it came from; give that input came (a few words) or road (rule E4)",
+   "S11 sentence 5: Pi joins here but the film never shows where it came from; give that input came (a few words) or road (rule E4)",
+   "S6 sentence 1: Sucrose moves but the line neither names it nor speaks of moving (rule E8); remove the move: the light, labels and camera keep the picture alive",
+   "S8 sentence 1: Sucrose moves but the line neither names it nor speaks of moving (rule E8); remove the move: the light, labels and camera keep the picture alive",
+   "S10 sentence 1: glucose moves but the line neither names it nor speaks of moving (rule E8); remove the move: the light, labels and camera keep the picture alive",
+   "S10 sentence 4: glucose moves but the line neither names it nor speaks of moving (rule E8); remove the move: the light, labels and camera keep the picture alive",
+   "S11 sentence 1: Carbon atom moves but the line neither names it nor speaks of moving (rule E8); remove the move: the light, labels and camera keep the picture alive",
+   "S11 sentence 6: e- moves but the line neither names it nor speaks of moving (rule E8); remove the move: the light, labels and camera keep the picture alive",
+   "S13 sentence 1: Gaadi moves but the line neither names it nor speaks of moving (rule E8); remove the move: the light, labels and camera keep the picture alive",
+   "S13 sentence 1: the line only names gaadi and does not say it acts; light it (glow) instead of go (rule E2)",
+   "S13 sentence 2: the line only names gaadi and does not say it acts; light it (glow) instead of push (rule E2)",
+   "S6 sentence 2: CO2 takes part in the meeting but the line does not name it; name every molecule as it meets",
+   "S6 sentence 2: CO2 takes part in the meeting but the line does not name it; name every molecule as it meets",
+   "S6 sentence 2: CO2 takes part in the meeting but the line does not name it; name every molecule as it meets",
+   "S6 sentence 2: CO2 takes part in the meeting but the line does not name it; name every molecule as it meets",
+   "S6 sentence 2: Sucrose takes part in the meeting but the line does not name it; name every molecule as it meets",
+   "S10 sentence 2: glucose takes part in the meeting but the line does not name it; name every molecule as it meets",
+   "S10 sentence 2: CO2 takes part in the meeting but the line does not name it; name every molecule as it meets",
+   "S10 sentence 2: CO2 takes part in the meeting but the line does not name it; name every molecule as it meets",
+   "S10 sentence 2: CO2 takes part in the meeting but the line does not name it; name every molecule as it meets",
+   "S10 sentence 2: CO2 takes part in the meeting but the line does not name it; name every molecule as it meets",
+   "S10 sentence 2: CO2 takes part in the meeting but the line does not name it; name every molecule as it meets",
+   "S10 sentence 7: Starch takes part in the meeting but the line does not name it; name every molecule as it meets",
+   "S12 sentence 1: a meeting and 2 other flows in one sentence; besides the meeting, at most one flow moves",
+   "S12 sentence 1: ADP takes part in the meeting but the line does not name it; name every molecule as it meets",
+   "S12 sentence 1: Pi takes part in the meeting but the line does not name it; name every molecule as it meets"
+  ]
+ },
+ "fixes": [
+  "line 3 raasta: \"cytoplasm (glycolysis) → mitochondrion ka matrix (Krebs' cycle) → andar ki jhilli (ETS)\" -> \"cytoplasm (glycolysis) → mitochondrion ka matrix (Krebs' cycle)\"",
+  "line 3 dekhna: \"glucose ke carbon baari-baari glycolysis, Krebs' cycle aur ETS se guzrein; har padaav apne naam par chamke\" -> \"glucose ke carbon pehle cytoplasm mein glycolysis se, phir mitochondrion ke matrix mein Krebs' cycle tak jaayein; phir andar ki jhilli par ETS chamke, jahan Krebs' cycle se electron pahunchte hain; har padaav apne naam par chamke, ek ke baad ek\"",
+  "line 5 dekhna: 'carbon ke moti seedhi par bina ruke neeche jaayein; kisi beech ke kadam se bahar koi teer na nikle; parchi ki doosri shart chamke' -> \"carbon ke moti seedhi par bina ruke neeche Krebs' cycle mein pahunchein; bagal ki banane ki shaakha khaali rahe, kisi beech ke kadam se bahar koi teer na nikle\"",
+  "line 12 raasta: 'phalli se aata sucrose (upar) → cytoplasm → tel ki boondein (beech mein ruk kar wapas)' -> 'phalli se aata sucrose (upar) → cytoplasm → tel ki boondein (koshish, phir wapas)'",
+  "line 14 raasta: 'Carbohydrates (upar beech), Fats (upar baayein), Proteins (upar daayein) → raaste ka pehla kadam aur beech ke kadam' -> 'Carbohydrates (upar beech) → raaste ka pehla kadam; Fats (upar baayein) → beech ke kadam; Proteins (upar daayein) → beech ke kadam'",
+  "line 30 raasta: \"glucose (sabse upar) → pyruvic acid → acetyl CoA → Krebs' cycle → ETS\" -> \"glucose (sabse upar) → pyruvic acid → acetyl CoA → Krebs' cycle\"",
+  "line 30 dekhna: \"glucose ke carbon tezi se pyruvic acid, acetyl CoA, Krebs' cycle aur ETS ke padaavon se guzrein, har naam apne shabd par\" -> \"glucose ke carbon tezi se pyruvic acid, acetyl CoA aur Krebs' cycle ke padaavon se guzrein; phir bagal ka ETS apne shabd par chamke, jahan Krebs' cycle se electron pahunchte hain; har naam apne shabd par\"",
+  "line 37 raasta: \"platform → glucose 6-phosphate station → PGAL station → pyruvic acid station → acetyl CoA station → Krebs' cycle (gol chakkar)\" -> \"Glucose → glucose 6-phosphate station → PGAL station → pyruvic acid station → acetyl CoA station → Krebs' cycle (gol chakkar)\""
+ ],
+ "sawaal": {
+  "asked": 21,
+  "passed": 16,
+  "failed": [
+   "L3: glucose ends in mitochondrion ka matrix (Krebs' cycle), where its road ends — 0 of 0 glucose end inside mitochondrion ka matrix (Krebs' cycle)",
+   "L3: andar ki jhilli (ETS) lights as a whole — andar ki jhilli (ETS) not lit",
+   "L11: tel ki boondein (beech mein ruk kar ) lights as a whole — tel ki boondein (beech mein ruk kar ) not lit",
+   "L25: 'glucose banna' is on the screen — 'glucose banna' not shown",
+   "L30: glucose ends in Krebs' cycle (beech se koi bahar nahi), where its road ends — 0 of 0 glucose end inside Krebs' cycle (beech se koi bahar nahi)"
+  ],
+  "unchecked": 56
+ }
+}

@@ -1,0 +1,214 @@
+{
+ "Hisaab ki parchi": {
+  "names": [
+   "ATP",
+   "Glucose",
+   "Hisaab ki parchi",
+   "Shartein",
+   "sirf glucose jalta hai"
+  ],
+  "people": false,
+  "parts": [],
+  "levels": false,
+  "air": false,
+  "flow": "",
+  "dive_from": "",
+  "turn_after": ""
+ },
+ "Koshika mein respiration": {
+  "names": [
+   "ADP",
+   "andar ki jhilli (ETS)",
+   "ATP",
+   "Carbon atom",
+   "CO₂",
+   "cytoplasm (glycolysis)",
+   "ETS",
+   "Glucose",
+   "Glycolysis",
+   "koshika ke bahar",
+   "Krebs' cycle",
+   "mitochondrion ka matrix (Krebs' cycle)",
+   "Pᵢ",
+   "Respiration ki seedhi"
+  ],
+  "people": false,
+  "parts": [],
+  "levels": false,
+  "air": false,
+  "flow": "glucose ke carbon cytoplasm se mitochondrion ki or chalte rahein aur CO₂ bankar koshika se bahar nikalte rahein",
+  "dive_from": "",
+  "turn_after": ""
+ },
+ "Respiration ki seedhi": {
+  "names": [
+   "aage",
+   "acetyl CoA",
+   "bahar (CO₂)",
+   "banane ki shaakha (bahar)",
+   "ETS",
+   "fructose",
+   "Fructose 6-phosphate",
+   "fructose 6-phosphate (doosra kadam)",
+   "fructose 6-phosphate (seedhi ka doosra kadam)",
+   "Glucose",
+   "glucose (sabse upar)",
+   "glucose (sabse upar) ke paas se",
+   "glucose 6-phosphate",
+   "Glycolysis",
+   "Khaane ke bhandaar",
+   "Krebs' cycle",
+   "Krebs' cycle (beech se koi bahar nahi)",
+   "Phosphate",
+   "Pi",
+   "pyruvic acid",
+   "seedhi ke saare kadam"
+  ],
+  "people": false,
+  "parts": [],
+  "levels": false,
+  "air": false,
+  "flow": "carbon ke moti seedhi par upar se neeche behte rahein aur neeche CO₂ bankar udte rahein",
+  "dive_from": "",
+  "turn_after": ""
+ },
+ "Sarson ka khet": {
+  "names": [
+   "beej (phalli ke andar)",
+   "CO₂",
+   "Dhoop",
+   "hari pattiyaan (upar)",
+   "phalli",
+   "Sarson ka paudha",
+   "Sucrose",
+   "tana"
+  ],
+  "people": false,
+  "parts": [],
+  "levels": false,
+  "air": false,
+  "flow": "pattiyon se sucrose ke chamakte moti tane ke raaste phalli ki or behte rahein",
+  "dive_from": "",
+  "turn_after": ""
+ },
+ "Kolhu": {
+  "names": [
+   "beej ka dher",
+   "katori",
+   "Kolhu",
+   "kolhu ka moosal",
+   "Sarson ka beej",
+   "Sarson ka tel",
+   "tel ki dhaar"
+  ],
+  "people": false,
+  "parts": [
+   "Kolhu",
+   "Sarson ka tel"
+  ],
+  "levels": false,
+  "air": false,
+  "flow": "moosal ghoomta rahe, tel ki dhaar girti rahe",
+  "dive_from": "",
+  "turn_after": ""
+ },
+ "Pakte beej ki koshika": {
+  "names": [
+   "cytoplasm",
+   "kam",
+   "kam wali taraf",
+   "phalli se aata sucrose (upar)",
+   "Sarson ka beej",
+   "Sucrose",
+   "Tel ki boond",
+   "tel ki boondein (beech mein ruk kar )",
+   "zyada",
+   "zyada wali taraf"
+  ],
+  "people": false,
+  "parts": [],
+  "levels": false,
+  "air": false,
+  "flow": "phalli se sucrose andar aata rahe aur tel ki boondein dheere-dheere badhti rahein",
+  "dive_from": "",
+  "turn_after": ""
+ },
+ "Teen bhandaar": {
+  "names": [
+   "carbohydrates",
+   "Carbohydrates (upar beech), Fats (upar baayein), Proteins (upar daayein)",
+   "Fat molecule",
+   "fats",
+   "Pakte beej ki koshika",
+   "Protein",
+   "proteins",
+   "raaste ka pehla kadam aur beech ke kadam",
+   "Starch"
+  ],
+  "people": false,
+  "parts": [],
+  "levels": false,
+  "air": false,
+  "flow": "",
+  "dive_from": "",
+  "turn_after": ""
+ },
+ "Khaane ke bhandaar": {
+  "names": [
+   "Aaloo",
+   "CO₂",
+   "Energy ki chingari",
+   "Fructose",
+   "Glucose",
+   "glucose aur fructose ke moti (beech)",
+   "Glycolysis",
+   "glycolysis ka darwaaza (neeche)",
+   "Invertase",
+   "kam",
+   "kam wali taraf",
+   "Starch",
+   "Sucrose",
+   "Teen bhandaar",
+   "zyada",
+   "zyada wali taraf"
+  ],
+  "people": false,
+  "parts": [],
+  "levels": false,
+  "air": false,
+  "flow": "",
+  "dive_from": "",
+  "turn_after": ""
+ },
+ "Railway line": {
+  "names": [
+   "acetyl CoA station",
+   "ATP battery",
+   "C = carbon",
+   "Carbon atom",
+   "CO₂",
+   "Gaadi",
+   "Glucose",
+   "glucose 6-phosphate station",
+   "Koshika mein respiration",
+   "Krebs' cycle",
+   "Krebs' cycle (gol chakkar)",
+   "PGAL station",
+   "platform",
+   "pyruvic acid station",
+   "Railway line",
+   "Station board"
+  ],
+  "people": false,
+  "parts": [
+   "Gaadi",
+   "Krebs' cycle",
+   "Carbon atom"
+  ],
+  "levels": false,
+  "air": false,
+  "flow": "gaadi line par chalti rahe, dibbon mein carbon ki sawaari baithi rahe",
+  "dive_from": "",
+  "turn_after": ""
+ }
+}

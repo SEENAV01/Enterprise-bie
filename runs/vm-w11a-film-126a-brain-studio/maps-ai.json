@@ -1,0 +1,1051 @@
+{
+ "schema": "bie.world-map/1",
+ "worlds": {
+  "Hisaab ki parchi": {
+   "picture": "parchi",
+   "type": "photo",
+   "at": {
+    "Glucose": [
+     20,
+     20
+    ],
+    "ATP": [
+     40,
+     20
+    ],
+    "Hisaab ki parchi": [
+     32,
+     38
+    ],
+    "Shartein": [
+     20,
+     64
+    ],
+    "sirf glucose jalta hai": [
+     32,
+     73
+    ]
+   },
+   "clear": [
+    [
+     72,
+     30
+    ],
+    [
+     76,
+     60
+    ],
+    [
+     90,
+     45
+    ]
+   ]
+  },
+  "Koshika mein respiration": {
+   "picture": "koshika",
+   "type": "cutaway",
+   "at": {
+    "koshika ke bahar": [
+     30,
+     7
+    ],
+    "CO₂": [
+     70,
+     7
+    ],
+    "cytoplasm (glycolysis)": [
+     11,
+     58
+    ],
+    "Glucose": [
+     20,
+     35
+    ],
+    "Glycolysis": [
+     28.7,
+     51
+    ],
+    "Respiration ki seedhi": [
+     35.5,
+     70
+    ],
+    "Carbon atom": [
+     20,
+     74
+    ],
+    "mitochondrion ka matrix (Krebs' cycle)": [
+     56,
+     57
+    ],
+    "Krebs' cycle": [
+     67.6,
+     65.4
+    ],
+    "andar ki jhilli (ETS)": [
+     67.5,
+     44
+    ],
+    "ETS": [
+     86.5,
+     52.5
+    ],
+    "ATP": [
+     81,
+     66
+    ],
+    "ADP": [
+     58,
+     68
+    ],
+    "Pᵢ": [
+     69.5,
+     77.5
+    ]
+   },
+   "clear": [
+    [
+     10,
+     40
+    ],
+    [
+     50,
+     7
+    ],
+    [
+     92,
+     30
+    ]
+   ],
+   "flow": {
+    "what": "Carbon atom",
+    "points": [
+     [
+      20,
+      35
+     ],
+     [
+      24.5,
+      42.7
+     ],
+     [
+      28.7,
+      51
+     ],
+     [
+      32.3,
+      60.6
+     ],
+     [
+      35.5,
+      69.8
+     ],
+     [
+      46,
+      67
+     ],
+     [
+      56,
+      61
+     ],
+     [
+      64,
+      59
+     ],
+     [
+      67,
+      50
+     ],
+     [
+      68,
+      30
+     ],
+     [
+      70,
+      8
+     ]
+    ]
+   }
+  },
+  "Respiration ki seedhi": {
+   "picture": "seedhi",
+   "type": "cutaway",
+   "at": {
+    "Khaane ke bhandaar": [
+     10,
+     9
+    ],
+    "Phosphate": [
+     18,
+     22
+    ],
+    "Pi": [
+     18,
+     22
+    ],
+    "Glucose": [
+     34.2,
+     7
+    ],
+    "glucose (sabse upar)": [
+     34.2,
+     7
+    ],
+    "glucose (sabse upar) ke paas se": [
+     46,
+     8
+    ],
+    "fructose": [
+     64,
+     10
+    ],
+    "glucose 6-phosphate": [
+     34.2,
+     15.7
+    ],
+    "aage": [
+     48,
+     22
+    ],
+    "Fructose 6-phosphate": [
+     34.2,
+     24.5
+    ],
+    "fructose 6-phosphate (doosra kadam)": [
+     34.2,
+     24.5
+    ],
+    "fructose 6-phosphate (seedhi ka doosra kadam)": [
+     34.2,
+     24.5
+    ],
+    "Glycolysis": [
+     18,
+     32
+    ],
+    "pyruvic acid": [
+     34.2,
+     51.3
+    ],
+    "banane ki shaakha (bahar)": [
+     17,
+     57.5
+    ],
+    "acetyl CoA": [
+     34.2,
+     61.8
+    ],
+    "Krebs' cycle": [
+     56.3,
+     56
+    ],
+    "Krebs' cycle (beech se koi bahar nahi)": [
+     56.3,
+     56
+    ],
+    "bahar (CO₂)": [
+     60,
+     30
+    ],
+    "ETS": [
+     78.5,
+     52
+    ],
+    "seedhi ke saare kadam": [
+     [
+      34.2,
+      15.7
+     ],
+     [
+      34.2,
+      24.5
+     ],
+     [
+      34.2,
+      33.6
+     ],
+     [
+      34.2,
+      42.5
+     ],
+     [
+      34.2,
+      51.3
+     ],
+     [
+      34.2,
+      61.8
+     ],
+     [
+      46.3,
+      57
+     ]
+    ]
+   },
+   "clear": [
+    [
+     86,
+     12
+    ],
+    [
+     12,
+     72
+    ],
+    [
+     90,
+     50
+    ]
+   ],
+   "flow": {
+    "what": "Carbon atom",
+    "points": [
+     [
+      34.2,
+      7
+     ],
+     [
+      34.2,
+      15.7
+     ],
+     [
+      34.2,
+      24.5
+     ],
+     [
+      34.2,
+      33.6
+     ],
+     [
+      34.2,
+      42.5
+     ],
+     [
+      34.2,
+      51.3
+     ],
+     [
+      34.2,
+      61.8
+     ],
+     [
+      46.3,
+      57
+     ],
+     [
+      52,
+      46
+     ],
+     [
+      60,
+      30
+     ]
+    ]
+   }
+  },
+  "Sarson ka khet": {
+   "picture": "khet",
+   "type": "photo",
+   "at": {
+    "Dhoop": [
+     13,
+     13
+    ],
+    "CO₂": [
+     14,
+     30
+    ],
+    "hari pattiyaan (upar)": [
+     24,
+     52
+    ],
+    "Sucrose": [
+     36,
+     65.5
+    ],
+    "tana": [
+     46,
+     60
+    ],
+    "Sarson ka paudha": [
+     46,
+     30
+    ],
+    "phalli": [
+     66,
+     45
+    ],
+    "beej (phalli ke andar)": [
+     76,
+     38.5
+    ]
+   },
+   "clear": [
+    [
+     28,
+     16
+    ],
+    [
+     88,
+     12
+    ],
+    [
+     90,
+     48
+    ]
+   ],
+   "flow": {
+    "what": "Sucrose",
+    "points": [
+     [
+      22,
+      55
+     ],
+     [
+      36,
+      65.5
+     ],
+     [
+      44,
+      70
+     ],
+     [
+      46,
+      62
+     ],
+     [
+      47,
+      52
+     ],
+     [
+      54,
+      49
+     ],
+     [
+      60,
+      49
+     ],
+     [
+      66,
+      45
+     ],
+     [
+      76,
+      38.5
+     ]
+    ]
+   }
+  },
+  "Kolhu": {
+   "picture": "kolhu",
+   "type": "cutaway",
+   "at": {
+    "kolhu ka moosal": [
+     48.7,
+     18
+    ],
+    "Sarson ka beej": [
+     42,
+     37
+    ],
+    "Kolhu": [
+     46,
+     77
+    ],
+    "beej ka dher": [
+     17,
+     80
+    ],
+    "tel ki dhaar": [
+     68.3,
+     68
+    ],
+    "Sarson ka tel": [
+     74,
+     79
+    ],
+    "katori": [
+     85,
+     77
+    ]
+   },
+   "clear": [
+    [
+     18,
+     20
+    ],
+    [
+     80,
+     20
+    ],
+    [
+     82,
+     50
+    ]
+   ],
+   "parts": [
+    {
+     "id": "moosal",
+     "name": "Kolhu",
+     "seen": "side",
+     "looks": "the thick round wooden pestle standing straight up in the mortar, its upper shaft above the seeds in the mouth",
+     "box": [
+      45,
+      2,
+      52.5,
+      34
+     ],
+     "inside": [
+      [
+       48.7,
+       6
+      ],
+      [
+       48.7,
+       18
+      ],
+      [
+       48.7,
+       30
+      ]
+     ],
+     "outside": [
+      [
+       42,
+       18
+      ],
+      [
+       56,
+       18
+      ],
+      [
+       42,
+       37
+      ],
+      [
+       54,
+       39
+      ]
+     ]
+    },
+    {
+     "id": "dhaar",
+     "name": "Sarson ka tel",
+     "seen": "",
+     "looks": "the golden stream of mustard oil falling from the spout into the brass bowl",
+     "box": [
+      66.5,
+      60,
+      70,
+      80
+     ],
+     "inside": [
+      [
+       68,
+       64
+      ],
+      [
+       68.3,
+       70
+      ],
+      [
+       68.5,
+       76
+      ]
+     ],
+     "outside": [
+      [
+       65,
+       70
+      ],
+      [
+       72,
+       70
+      ],
+      [
+       64,
+       59
+      ]
+     ]
+    }
+   ],
+   "flow": {
+    "what": "Sarson ka tel",
+    "points": [
+     [
+      64,
+      60
+     ],
+     [
+      68,
+      63
+     ],
+     [
+      68.3,
+      70
+     ],
+     [
+      68.5,
+      78
+     ]
+    ]
+   }
+  },
+  "Pakte beej ki koshika": {
+   "picture": "beej-koshika",
+   "type": "cutaway",
+   "at": {
+    "Sarson ka beej": [
+     16,
+     50
+    ],
+    "phalli se aata sucrose (upar)": [
+     68,
+     6
+    ],
+    "Sucrose": [
+     68,
+     14
+    ],
+    "kam": [
+     48,
+     22
+    ],
+    "cytoplasm": [
+     58,
+     22
+    ],
+    "kam wali taraf": [
+     80,
+     22
+    ],
+    "tel ki boondein (beech mein ruk kar )": [
+     63,
+     46
+    ],
+    "Tel ki boond": [
+     49,
+     68
+    ],
+    "zyada": [
+     70,
+     66
+    ],
+    "zyada wali taraf": [
+     87,
+     72
+    ]
+   },
+   "clear": [
+    [
+     16,
+     12
+    ],
+    [
+     56,
+     10
+    ]
+   ],
+   "flow": {
+    "what": "Sucrose",
+    "points": [
+     [
+      68,
+      4
+     ],
+     [
+      68,
+      12
+     ],
+     [
+      63,
+      20
+     ]
+    ]
+   }
+  },
+  "Teen bhandaar": {
+   "picture": "teen-bhandaar",
+   "type": "cutaway",
+   "at": {
+    "Pakte beej ki koshika": [
+     9,
+     10
+    ],
+    "fats": [
+     22,
+     23
+    ],
+    "Fat molecule": [
+     22,
+     44
+    ],
+    "carbohydrates": [
+     49,
+     21
+    ],
+    "Starch": [
+     49,
+     42
+    ],
+    "proteins": [
+     77,
+     24
+    ],
+    "Protein": [
+     77,
+     46
+    ],
+    "Carbohydrates (upar beech), Fats (upar baayein), Proteins (upar daayein)": [
+     [
+      22,
+      23
+     ],
+     [
+      49,
+      21
+     ],
+     [
+      77,
+      24
+     ]
+    ],
+    "raaste ka pehla kadam aur beech ke kadam": [
+     [
+      50,
+      51
+     ],
+     [
+      50,
+      63
+     ]
+    ],
+    "raaste ka pehla kadam": [
+     50,
+     51
+    ],
+    "beech ke kadam": [
+     50,
+     63
+    ],
+    "aakhir (CO₂)": [
+     50,
+     75
+    ]
+   },
+   "clear": [
+    [
+     16,
+     62
+    ],
+    [
+     84,
+     62
+    ]
+   ]
+  },
+  "Khaane ke bhandaar": {
+   "picture": "khaane-bhandaar",
+   "type": "cutaway",
+   "at": {
+    "Teen bhandaar": [
+     10,
+     10
+    ],
+    "Aaloo": [
+     15,
+     48
+    ],
+    "Starch": [
+     31,
+     36
+    ],
+    "CO₂": [
+     48,
+     12
+    ],
+    "Glucose": [
+     41,
+     36
+    ],
+    "Fructose": [
+     54,
+     36
+    ],
+    "glucose aur fructose ke moti (beech)": [
+     47,
+     47
+    ],
+    "Sucrose": [
+     66,
+     22
+    ],
+    "Invertase": [
+     65,
+     40
+    ],
+    "Energy ki chingari": [
+     33,
+     58
+    ],
+    "glycolysis ka darwaaza (neeche)": [
+     49,
+     67
+    ],
+    "Glycolysis": [
+     49,
+     76
+    ],
+    "zyada wali taraf": [
+     14,
+     74
+    ],
+    "zyada": [
+     27,
+     76
+    ],
+    "kam": [
+     70,
+     74
+    ],
+    "kam wali taraf": [
+     84,
+     72
+    ]
+   },
+   "painted": [
+    "Invertase"
+   ],
+   "clear": [
+    [
+     28,
+     14
+    ],
+    [
+     80,
+     14
+    ]
+   ]
+  },
+  "Railway line": {
+   "picture": "railway",
+   "type": "cutaway",
+   "at": {
+    "Koshika mein respiration": [
+     12,
+     15
+    ],
+    "C = carbon": [
+     16,
+     44
+    ],
+    "Carbon atom": [
+     14.2,
+     55
+    ],
+    "Gaadi": [
+     23,
+     55
+    ],
+    "Glucose": [
+     10,
+     67
+    ],
+    "glucose 6-phosphate station": [
+     26,
+     65
+    ],
+    "Station board": [
+     21,
+     72
+    ],
+    "PGAL station": [
+     38,
+     65
+    ],
+    "Railway line": [
+     44.5,
+     58
+    ],
+    "pyruvic acid station": [
+     51,
+     65
+    ],
+    "acetyl CoA station": [
+     64,
+     65
+    ],
+    "ATP battery": [
+     63,
+     37
+    ],
+    "Krebs' cycle": [
+     84,
+     56
+    ],
+    "Krebs' cycle (gol chakkar)": [
+     84,
+     56
+    ],
+    "platform": [
+     84,
+     80
+    ],
+    "CO₂": [
+     84,
+     20
+    ]
+   },
+   "painted": [
+    "Carbon atom"
+   ],
+   "clear": [
+    [
+     40,
+     22
+    ],
+    [
+     22,
+     30
+    ]
+   ],
+   "parts": [
+    {
+     "id": "gaadi",
+     "name": "Gaadi",
+     "seen": "",
+     "looks": "the small dark-blue train seen from above: an engine at the front (right) and two open wagons, each carrying three black balls",
+     "box": [
+      10.5,
+      49.5,
+      35.5,
+      60.5
+     ],
+     "inside": [
+      [
+       14.2,
+       55.5
+      ],
+      [
+       22.5,
+       55.5
+      ],
+      [
+       30.5,
+       54
+      ],
+      [
+       33.5,
+       55.5
+      ]
+     ],
+     "outside": [
+      [
+       8,
+       58
+      ],
+      [
+       38,
+       58
+      ],
+      [
+       22,
+       46
+      ],
+      [
+       20,
+       63.5
+      ]
+     ]
+    },
+    {
+     "id": "krebs-loop",
+     "name": "Krebs' cycle",
+     "seen": "front",
+     "looks": "the closed circular loop of track seen from straight above, a true circle",
+     "box": [
+      70.5,
+      33,
+      97.5,
+      78
+     ],
+     "inside": [
+      [
+       84.2,
+       37
+      ],
+      [
+       84.2,
+       74.5
+      ],
+      [
+       95.3,
+       55.7
+      ],
+      [
+       73.2,
+       50
+      ]
+     ],
+     "outside": [
+      [
+       84.2,
+       55.7
+      ],
+      [
+       84.2,
+       28
+      ],
+      [
+       84.2,
+       82
+      ],
+      [
+       66,
+       58
+      ]
+     ]
+    }
+   ],
+   "flow": {
+    "what": "Gaadi",
+    "points": [
+     [
+      23,
+      58
+     ],
+     [
+      44.5,
+      58
+     ],
+     [
+      60,
+      58
+     ],
+     [
+      70,
+      57
+     ],
+     [
+      73.2,
+      50
+     ],
+     [
+      84.2,
+      37
+     ],
+     [
+      95.3,
+      55.7
+     ],
+     [
+      84.2,
+      74.5
+     ],
+     [
+      73.2,
+      62
+     ]
+    ]
+   }
+  }
+ }
+}
