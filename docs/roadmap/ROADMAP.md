@@ -16,6 +16,45 @@ gate.
 5. **PR → CI → merge** — Claude merges once every check is green (Navin approved this on 19 October 2026).
 6. **Update `docs/roadmap/STATUS.md`** and show the next task card.
 
+## Agreed on 21 December 2026 · The goal, and all work in three tracks (binding)
+
+Navin, 21 December 2026, 10:08 and his card answer (his words): "Kaam bahut faila ho gaya hai proper organise karna
+padega"; "Kitabon aur courses wale kaam ko maksad, yeh naye features reaserch ke adhaar par aur fast and cost effective
+banane ke liye karna hoga"; then: "kitab courses existing technology apni super intelligence ke base par research ho ya
+invention experiment innovation tools libraries jodna ya banana ho wo in features ko best bnane ke liye sath hi hmara
+bottle neck time aur cost jitna kam kar sakein rakhna hoga. Maksad yaani gaol - end to end quality content produxtion
+with a feature rich experience nobody can give with wo pdhane ka tareeka jo khi aur na mile lekin wohi 11th ki yeh
+biology book ko reference manke is kength ki books sab kuchh hone mein weekly limit ke token - maximum 50 percent best if
+can reduce to 30 percent of current plan and ek single setup jo ab hmare paas hai. Usse max - 72 ghante yaani 3 din best
+if 2 days tak la paaye on this current setup."
+
+- **The goal.** A book the length of NCERT Class 11 Biology, made end to end (script, film, game, Living Book notes and
+  the rest) at his quality, with a feature-rich experience and a way of teaching found nowhere else: at most 50 % of the
+  week's token limit (best 30 %) and at most 72 hours (best 48), on today's single setup (one VM, the VM Claude, Codex).
+  This sharpens the goal of 18 December.
+- **What every piece of work is for.** Books, courses, existing technology, research, invention, experiments,
+  innovation, tools and libraries are used to make these features the best and to cut the two bottlenecks, time and
+  cost. Nothing is a front of its own.
+- **Three tracks** (Claude's organisation, his answer above):
+  1. **Production never stops.** Now 12.6 end to end (script, film, game, notes, one combined review, real time
+     measured), then chapter by chapter.
+  2. **The saancha-kit, the new features and the speed together.** A saancha is one verified scientific model made by
+     code that film, game, Living Book notes and the tutor (levels 1 and 2) all use: the learner turns it where a 3D
+     model exists, goes inside it at the moment he taps (Andar jao, R1), changes a condition, predicts and runs the
+     experiment (R4 to R6), one model for all (R3). Films and games then come from code, with AI only for the chhaya and
+     a few pictures, so the same work cuts time and tokens; one saancha serves many chapters (the membrane, its carriers
+     and ATP synthase in Chapters 11 and 12). The first is 12.4.2 (the ETS and ATP: Claude's choice, his card question
+     left open). This replaces "the saancha-kit after the books and the courses" of 10 December.
+  3. **Verification beside them, never a long project of its own.** Every mistake production finds becomes a check (as
+     PRs #523 and #526 did), and every saancha's rules are checked against the book and the science before code may
+     answer from them: code is right only when its rules are (Astra, 21 December). Reading any written sentence for its
+     truth stays Astra's research until it is proven; tutor level 3 (new reasoning, paid AI) waits for a measured cost
+     and his decision.
+- **Astra** researches, experiments and reviews on its own and changes nothing in the repository; Claude brings into BIE
+  what is proven, at the stage it helps.
+- **Andar jao on his phone:** his "haan" (21 December): the demo runs for him on the phone browser. It becomes a BIE
+  capability only when BIE makes it, in the first saancha.
+
 ## Agreed on 17 December 2026 · Navin's consolidated decisions (binding)
 
 Navin, 17 December 2026, 05:23, after reviewing the list of his pending decisions with GPT-6.3 Astra: "BIE —
