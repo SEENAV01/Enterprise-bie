@@ -81,10 +81,28 @@ class Fake(unittest.TestCase):
 
 class Absent(unittest.TestCase):
     def test_without_java_or_the_jar_nothing_is_found_and_it_says_why(self):
-        with mock.patch.object(rasayan.shutil, "which", return_value=None):
+        with mock.patch.object(rasayan, "java", return_value=None):
             self.assertEqual(rasayan.available(), "no Java on this machine")
             self.assertEqual(rasayan.check("2,5-Dimethyhexane"), [])
             self.assertEqual(rasayan.check_many(["a", "b"]), [[], []])
+
+
+class TheJava(unittest.TestCase):
+    def test_the_machines_java_first_then_the_wheels(self):
+        with mock.patch.object(rasayan.shutil, "which", return_value="/usr/bin/java"):
+            self.assertEqual(rasayan.java(), "/usr/bin/java")
+        import types
+        import tempfile
+        with tempfile.TemporaryDirectory() as d:
+            runtime = Path(d) / "java"
+            runtime.write_text("")
+            wheel = types.SimpleNamespace(JAVA=runtime)
+            with mock.patch.object(rasayan.shutil, "which", return_value=None), \
+                    mock.patch.dict(sys.modules, {"jdk4py": wheel}):
+                self.assertEqual(rasayan.java(), str(runtime))         # the VM: no Java of its own, the wheel's
+            with mock.patch.object(rasayan.shutil, "which", return_value=None), \
+                    mock.patch.dict(sys.modules, {"jdk4py": None}):
+                self.assertIsNone(rasayan.java())                      # neither: no Java, and available() says so
 
 
 class RealParser(unittest.TestCase):

@@ -724,6 +724,11 @@ def poll(*, python: str = sys.executable, update_main: bool = True) -> list:
                                 f"{ROOT}[document-intelligence,document-intelligence-layout]"], check=True)
                 # the studio's voice and pictures: a failed install must not stop the other jobs (films then say why)
                 subprocess.run([python, "-m", "pip", "install", "-q", "-e", f"{ROOT}[studio]"], check=False)
+                # OPSIN's jar for the chemical names (bie/brain/rasayan.py), checked by its sha256; Java comes with the
+                # studio extra (jdk4py). Navin, 21 December 2026, 22:06: "lga do java". A failed fetch stops nothing:
+                # the name check then says why it found nothing
+                subprocess.run([python, "-B", "-m", "bie.brain.rasayan", "--fetch"], check=False, cwd=str(ROOT),
+                               capture_output=True, timeout=300)
                 installed.write_text(current)
         rep = repo()
         rep.fetch(JOBS_BRANCH)
