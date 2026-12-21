@@ -57,7 +57,7 @@ class TheRegister(unittest.TestCase):
             (run / istemal.RUN_FILE).write_text(json.dumps({"stage": "film", "ran": {
                 "bie/brain/chhaya_film.py": ["norm", "Writer.shots", "Writer.shots.<locals>.half"]}}), encoding="utf-8")
             reg = istemal.register(istemal.runs_of([run, Path(tmp) / "no-record-here"]))
-        self.assertEqual(reg["runs"], [{"run": "vm-x-film", "stage": "film"}])
+        self.assertEqual([(r["run"], r["stage"]) for r in reg["runs"]], [("vm-x-film", "film")])
         row = next(r for r in reg["modules"] if r["file"] == "bie/brain/chhaya_film.py")
         self.assertEqual(row["ran"], ["Writer.shots", "norm"])
         self.assertEqual(row["ran_in"], ["film"])

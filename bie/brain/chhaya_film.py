@@ -53,7 +53,9 @@ COLOUR = {"e-": "blue", "H+": "gold", "light": "gold", "spark": "gold", "water":
           "Pi": "gold", "NADPH": "gold", "NADP+": "gold", "H2O": "blue"}
 # what a moving thing's vastu-kosh line says when it moves by itself
 MOVES_ITSELF = re.compile(r"(?i)\b(chal\w*|beh\w*|gir\w*|ludhak\w*|ud\w*|aa\w*|jaat\w*|tair\w*|daud\w*|fail\w*|ghoom\w*)\b")
-QUOTED = re.compile(r"[\"“”']([^\"“”']{1,60})[\"“”']")
+# a quote mark opens after no letter and closes before none: "Krebs' cycle ... Krebs' cycle" in one dekhna is not the
+# quoted words " cycle ... Krebs" (12.6a, line 3: they stood on the screen as a word card, 21 December 2026)
+QUOTED = re.compile(r"(?<!\w)[\"“”']([^\"“”']{1,60})[\"“”'](?!\w)")
 SAYS_WORD = re.compile(r"(?i)\b(card|bade shabd|shabd|label|bubble|bole|teer|naksha)\b[^\"“”']{0,40}$")
 # a machine's own sound before the water it moves (job cf5s's review, L42: a pump, not water)
 SCENE_SOUND = (("pump", "pump"), ("paani", "water"), ("taaliyan", "applause"), ("taali", "applause"), ("bheed", "murmur"),

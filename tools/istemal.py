@@ -259,13 +259,13 @@ def runs_of(folders) -> list:
                     rec["ran"][rel] = sorted(set(rec["ran"][rel]) | set(quals))
             except (OSError, ValueError):
                 continue
-        stage = rec.get("stage")
-        if not stage:
-            try:
-                stage = json.loads((folder / "SUMMARY.json").read_text(encoding="utf-8")).get("stage")
-            except (OSError, ValueError):
-                stage = None
-        out.append({"run": rec.get("job") or folder.name, "stage": stage or "?", "ran": rec.get("ran") or {}})
+        try:
+            summary = json.loads((folder / "SUMMARY.json").read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            summary = {}
+        out.append({"run": rec.get("job") or folder.name, "stage": rec.get("stage") or summary.get("stage") or "?",
+                    "ran": rec.get("ran") or {}, "status": summary.get("status") or "",
+                    "steps": summary.get("times") or {}, "review": summary.get("review") or ""})
     return out
 
 
@@ -292,7 +292,8 @@ def register(runs=()) -> dict:
     data = [{"file": rel, "stages": [n for n, s in stages.items() if n != "runner" and rel in s],
              "runner": rel in stages["runner"]}
             for rel in sorted(all_files) if rel.startswith("bie/brain/") and rel.endswith(".json")]
-    return {"schema": "bie.istemal/2", "runs": [{"run": r["run"], "stage": r["stage"]} for r in runs],
+    return {"schema": "bie.istemal/2", "runs": [{k: r.get(k) for k in ("run", "stage", "status", "steps", "review")}
+                                                for r in runs],
             "modules": rows, "data": data}
 
 
@@ -321,6 +322,13 @@ def markdown(reg: dict) -> str:
                      f"{sum(len(r['ran']) for r in group)} of {sum(r['functions'] for r in group)} ran")
         out.append(line)
     brain = groups[0][1]
+    if any(r.get("steps") for r in runs):
+        out += ["", "## The steps each recorded run took (minutes)", "", "| Run | Stage | Status | Steps |", "|---|---|---|---|"]
+        for r in runs:
+            steps = ", ".join(f"{k} {v:g}" for k, v in (r.get("steps") or {}).items())
+            if r.get("review"):
+                steps += f"; review: {r['review']}"
+            out.append(f"| {r['run']} | {r['stage']} | {r.get('status') or ''} | {steps} |")
     if runs:
         out += ["", "## bie/brain files that never ran in a recorded run", "",
                 "Built (most with tests). In the runs recorded here no function of theirs was called. Each needs a "
