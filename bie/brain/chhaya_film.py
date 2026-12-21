@@ -37,6 +37,10 @@ ACTORS = {"electron": "e-", "e-": "e-", "h+": "H+", "proton": "H+", "roshni": "l
           "o2": "O2", "oxygen": "O2", "co2": "CO2", "glucose": "glucose", "energy ki chingari": "spark",
           "chingari": "spark", "baandh ka paani": "water", "hydrogen atom": "H", "h": "H", "o": "O", "rubp": "RuBP",
           "3-pga": "3-PGA", "g3p": "G3P", "pep": "PEP", "pyruvate": "pyruvate", "oaa": "OAA", "malate": "malate"}
+# a chhaya's own molecules (its vastu-kosh things with a smiles; 21 December 2026, Navin: "video dar video kaam kru hai
+# na yaar"): their names, filled per film by ``chhaya_molecules``, so no chapter needs a list of names made by hand
+CHHAYA_ACTORS: dict = {}
+HISAAB_KRIYA = ("judna", "tootna", "roop badalna")
 # the words that name a kit thing in a line (kriya kosh: each clause's verb goes to the thing it names), and the
 # things that take no manner (water keeps its stream; a needle's dot keeps its scale)
 MANNER_NAMES = {}
@@ -184,8 +188,65 @@ def centre(points: list) -> list:
 
 
 def actor(name) -> str:
-    """BIE's kit thing for a chhaya name, or "" when the kit has none."""
-    return ACTORS.get(norm(name)) or ACTORS.get(bare(name)) or ""
+    """BIE's kit thing for a chhaya name, or "" when the kit has none: the kit's own names, then the chhaya's molecules
+    (``chhaya_molecules``), a plural "fatty acids" as its "fatty acid"."""
+    key, plain = norm(name), bare(name)
+    for table in (ACTORS, CHHAYA_ACTORS):
+        got = table.get(key) or table.get(plain) or (table.get(plain[:-1]) if plain.endswith("s") else "")
+        if got:
+            return got
+    return ""
+
+
+def chhaya_molecules(chhaya: dict) -> dict:
+    """The chhaya's molecules as kit things, and ``CHHAYA_ACTORS`` filled with their names: a molecule whose structure
+    the kit already draws is the kit's (a chhaya's "Pyruvic acid" is the kit's pyruvate); any other is drawn from its
+    smiles by RDKit (``molecule_real.drawing``) under its vastu-kosh name. Returns {kit name: kit entry} of the new ones,
+    which the film carries (``film["molecules"]``) and the kit takes for the page and the checks
+    (``studio_film.take_molecules``). A smiles RDKit cannot read or place stays a picture's thing."""
+    from . import molecule_real
+    CHHAYA_ACTORS.clear()
+    kit = studio_film.KIT["molecules"]
+    same = {}
+    for key, entry in kit.items():
+        spelled = molecule_real.canonical(entry.get("smiles")) if entry.get("smiles") else ""
+        if spelled:
+            same.setdefault(spelled, key)
+    made = {}
+    for thing in chhaya.get("vastu_kosh") or []:
+        name, smiles = str(thing.get("naam") or "").strip(), str(thing.get("smiles") or "").strip()
+        if not name or not smiles or ACTORS.get(norm(name)) or ACTORS.get(bare(name)):
+            continue
+        spelled = molecule_real.canonical(smiles)
+        if spelled and spelled in same:
+            CHHAYA_ACTORS[norm(name)] = same[spelled]
+            continue
+        if not spelled:
+            continue
+        try:
+            drawn = molecule_real.drawing(smiles)
+        except Exception:                           # RDKit could not place it: the picture shows it instead
+            continue
+        made[name] = {"tag": name, "note": str(thing.get("asli_shakal") or ""), **drawn, "from": "chhaya"}
+        CHHAYA_ACTORS[norm(name)] = name
+    for name, entry in made.items():
+        kit.setdefault(name, entry)
+    return made
+
+
+def heavy_atoms(what: str) -> int:
+    """How many heavy atoms a kit thing has (its drawing's atoms that are not hydrogen); 1 for a particle."""
+    parts = (studio_film.KIT["molecules"].get(what) or {}).get("parts") or []
+    return max(1, sum(1 for p in parts if p and p[0] == "a" and p[1] != "H"))
+
+
+def shown(what: str, count) -> int:
+    """How many of a thing a meeting or a split shows for a count: all of a small molecule up to five, three of a
+    middle one, two of a big one (a fat, acetyl CoA), so they do not lie on each other; "kai" shows three."""
+    from . import molecule_hisaab
+    n = molecule_hisaab.number(count) or 3
+    size = heavy_atoms(what)
+    return max(1, min(n, 5 if size <= 12 else 3 if size <= 30 else 2))
 
 
 def on_word(line_text: str, shabd: str) -> str:
@@ -667,6 +728,7 @@ class Writer:
         self.worlds = {norm(k): v for k, v in (maps.get("worlds") or {}).items()}
         self.duniya = {norm(d.get("naam")): d for d in chhaya.get("duniya") or []}
         self.vastu = {norm(v.get("naam")): v for v in chhaya.get("vastu_kosh") or []}
+        self.molecules = chhaya_molecules(chhaya)    # the chhaya's molecules drawn from their smiles (any chapter)
         self.rows = sorted(chhaya.get("lines") or [], key=lambda r: r.get("n") or 0)
         self.gaps: list = []
         self.here, self.wants = "", {}     # the world being written, and what each world's map must give
@@ -1004,6 +1066,8 @@ class Writer:
         if self.needles(s, row, world, word) or self.push(s, row, world, text, word) or \
                 self.arrow_line(s, row, world, text, word):
             pass                            # a needle, a push or an arrow: the road is the arrow's, nothing travels it
+        elif kriya in HISAAB_KRIYA and self.by_hisaab(s, row, world, text):
+            pass                            # what breaks or joins, from the chhaya's hisaab (any chapter's molecules)
         elif kriya in ("aana-jaana", "le jaana") or \
                 (kriya in ("bharna-khaali", "pakadna-chhodna") and str(row.get("raasta") or "").strip()):
             # bharna-khaali with a raasta: what fills goes its road (job cf5r's review, line 42: no water went up the
@@ -2402,6 +2466,84 @@ class Writer:
                                        hand=True), keep=True))
             self.slots = dict(getattr(self, "slots", {}), **{key: slot})
         return True
+
+    def hisaab_sides(self, row: dict) -> tuple:
+        """The line's hisaab as ([(kit thing, count), ...] before, [...] after), only the things BIE can draw; ((), ())
+        when it has none."""
+        from . import molecule_hisaab
+        h = (molecule_hisaab.changes(row) or [None])[0]    # a line with two changes shows its first
+        if not isinstance(h, dict):
+            return (), ()
+        sides = []
+        for side in ("pehle", "baad"):
+            got = []
+            for name, count in molecule_hisaab.counts(h.get(side)).items():
+                thing = actor(name)
+                if thing and thing not in [t for t, _ in got]:
+                    got.append((thing, count))
+            sides.append(got)
+        return tuple(sides)
+
+    def by_hisaab(self, s: dict, row: dict, world: dict, text: str) -> bool:
+        """judna, tootna or roop badalna from the chhaya's hisaab, for any molecule of any chapter (21 December 2026):
+        one thing breaking into its parts is a split (``splitting``); things joining into one is a meeting
+        (``meeting``), as many of each as the hisaab counts; anything else is one react from what was to what is. A
+        thing the hisaab names that BIE cannot draw (no smiles) is left out; with nothing drawable on a side, the line
+        goes the old way (its badlaav read by the tables), and a gap says why if that fails too."""
+        before, after = self.hisaab_sides(row)
+        if not before or not after:
+            if row.get("hisaab"):
+                self.gaps.append(f"line {row.get('n')}: hisaab names nothing BIE can draw on one side "
+                                 f"({row.get('hisaab')!r}); a molecule there needs its smiles in the vastu-kosh")
+            return False
+        kriya = str(row.get("kriya") or "")
+        if len(before) == 1 and (kriya == "tootna" or len(after) > 1) and sum(shown(t, k) for t, k in before) == 1:
+            whole = before[0][0]
+            names = [c for c in row.get("cheezein") or [] if actor(c) == whole]
+            self.splitting(s, row, world, whole, names[0] if names else whole,
+                           [(t, shown(t, k)) for t, k in after])
+            return True
+        if len(after) == 1 and shown(after[0][0], after[0][1]) == 1:
+            made = after[0][0]
+            inputs = [t for t, k in before for _ in range(shown(t, k))]
+            kinds = len({t for t in inputs})
+            inputs = inputs[:4] if kinds <= 2 else [t for t, _ in before][:3]
+            name = next((c for c in row.get("cheezein") or [] if actor(c) == made), made)
+            self.meeting(s, row, world, name, inputs, quiet=False)
+            return bool(s["reacts"])
+        self.splitting(s, row, world, before[0][0], before[0][0], [(t, shown(t, k)) for t, k in after],
+                       extra=[t for t, k in before[1:] for _ in range(shown(t, k))][:2])
+        return True
+
+    def splitting(self, s: dict, row: dict, world: dict, whole: str, said: str, parts: list, extra=()) -> None:
+        """One split, the meeting turned round (``meeting``): the whole comes in where it is (with what joins it to
+        split, ``extra``: the CoA that takes each piece), a flash, and its parts come out and go apart, as many as the
+        hisaab counts (``shown``), at most five, in two columns with room for their tags, so long chains never lie on
+        each other (12.6b's look: rows 9 apart put a glycerol's tag on a fatty acid). A whole the
+        picture paints splits in clear space below it, never off its painted copy (job cf5s; 12.6b's look of 21
+        December 2026: a kit fat over the painted fat's rows read as two fats in one)."""
+        names = [said] + [c for c in row.get("cheezein") or [] if actor(c) == whole]
+        here = next((self.find(world, x)[0] for x in names if self.find(world, x)), None)
+        painted = {norm(x) for x in world.get("painted") or []}
+        if here is None or any(norm(x) in painted or actor(x) in {actor(p) for p in painted} for x in names):
+            here = [50, 60]
+        at = [_clip(here[0], 30, 70), _clip(here[1], 20, 62)]
+        flat = [thing for thing, k in parts for _ in range(k)][:5]
+        cols = 1 if len(flat) == 1 else 2
+        rows = (len(flat) + cols - 1) // cols
+        outs = []
+        for j, thing in enumerate(flat):
+            col, row_ = j % cols, j // cols
+            to = [at[0] + (col - (cols - 1) / 2) * 30, at[1] + 4 + (row_ - (rows - 1) / 2) * 13]
+            outs.append({"what": thing, "to": [_clip(to[0], 12, 88), _clip(to[1], 6, 76)]})
+        ins = [{"what": whole, "from": at, "came": "", "road": []}]
+        for k, thing in enumerate(extra):            # what joins the whole to split it comes from the side
+            ins.append({"what": thing, "from": [_clip(at[0] + (-22 if k % 2 == 0 else 22)), _clip(at[1] - 14)],
+                        "came": "", "road": []})
+        # the parts go after the line, so the next line's split does not land on them; drawn large, since the split is
+        # the line's whole point
+        s["reacts"].append({"inputs": ins, "at": at, "outputs": outs, "label": "", "ms": 3600, "loop": False,
+                            "leave": 2.5, "size": 1.8})
 
     def joining(self, s: dict, row: dict, world: dict, text: str, quiet: bool = False) -> None:
         """judna: the things the badlaav names join into what it makes, one meeting for each thing made; a carrier that
@@ -5111,6 +5253,8 @@ def write(chhaya: dict, maps: dict, lines: list, title: str = "", look: str = ""
     film = {"title": title or str(chhaya.get("film") or ""), "look": look or str(maps.get("look") or
             "one look across the film: photoreal structural-biology cutaways for molecules, real photographs for people and "
             "everyday places, soft natural light"), "shots": shots}
+    if w.molecules:                                # the chhaya's own molecules, drawn from their smiles (any chapter)
+        film["molecules"] = w.molecules
     fixed = theek(film)
     return film, {"gaps": w.gaps, "shots": len(shots), "lines": sum(len(s["sentences"]) for s in shots),
                   "jagah": settled, **({"fixed": fixed} if fixed else {})}

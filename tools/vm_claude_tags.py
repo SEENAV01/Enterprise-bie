@@ -56,6 +56,17 @@ room, a hall that doubts him, the experiment, the prize): each is its own world,
 a line saying that experiments proved something shows that experiment being done and what came out, even when a later
 film of the heading teaches it in full. Keep every line as full as when one film is written alone.
 
+Molecules and what breaks or joins (21 December 2026: BIE's film code draws any molecule from its structure and checks
+every break and join, so no chapter needs a list made by hand; you understand the line, the code draws and checks):
+- every thing of the vastu-kosh that is a real molecule gets "smiles" (the whole molecule's SMILES; for a class, one real
+  member: a fatty acid as palmitic acid, a protein as a short peptide, starch as a few glucose) and "sutra" (its formula,
+  C3H8O3); a particle (electron, proton), an ion of one atom, a machine or a protein complex (ATP synthase) gets neither;
+- every line whose kriya is judna, tootna or roop badalna and whose cheezein include such a molecule gets "hisaab":
+  {{"pehle": {{"<vastu-kosh name>": count}}, "baad": {{"<vastu-kosh name>": count}}}}; counts are whole numbers ("kai" only
+  when the book gives none). BIE checks that carbon before equals carbon after, so name what carries carbon in or out
+  (CO2, CoA) and put it in the vastu-kosh too; water and phosphate may be left out. Example: a fat's split is
+  {{"pehle": {{"Fat molecule": 1}}, "baad": {{"Glycerol": 1, "Fatty acid": 3}}}}.
+
 EXAMPLE: the chhaya of another heading ({example_name}, a passed film, tagged line by line). Learn the way, never copy:
 {example}
 
@@ -69,8 +80,8 @@ WRITE in {work}:
 1. kosh.json: {{"schema": "bie.chhaya-kosh/1", "heading": "{heading}", "vastu_kosh": [...], "duniya": [...]}}: every
    thing and every picture world of the whole heading, once (the same thing keeps one name and one colour in every film);
 2. then, film by film, one file each: {files}; each {{"schema": "bie.chhaya-lines/1", "film": "<film>", "lines": [...]}}
-   with one entry per teacher line of that film: n, kaam, shape, duniya, cheezein, kriya, shabd, raasta, badlaav, dekhna,
-   and naya only when needed.
+   with one entry per teacher line of that film: n, kaam, shape, duniya, cheezein, kriya, shabd, raasta, badlaav, hisaab
+   (when it is due), dekhna, and naya only when needed.
 When every file is written, reply DONE."""
 
 AGAIN = """BIE checked the chhaya in {work} against the sawaal-suchi and found these problems:
@@ -91,7 +102,8 @@ def brief_lists(lists: dict) -> str:
     out.append("LINE FIELDS:\n" + "\n".join(f"  {f['khana']} ({f['kab']}): {f['jawab']}" for f in lists.get("line") or []))
     out.append("WORLD FIELDS (duniya: naam, scale, jagahen, cheezon_ki_jagah, misaal_ka_mel, peeche_chalti):\n" +
                "\n".join(f"  {f['khana']}: {f['jawab']}" for f in lists.get("duniya") or []))
-    out.append("VASTU-KOSH FIELDS (naam, asli_shakal, rang, hilte_hisse, duniya, scale, asli_naap): " +
+    out.append("VASTU-KOSH FIELDS (naam, asli_shakal, rang, hilte_hisse, duniya, scale, asli_naap; smiles and sutra for a "
+               "molecule): " +
                "; ".join(lists.get("vastu_kosh") or []))
     out.append("BIE'S CODE WORKS THESE OUT ITSELF (never tag them):\n" +
                "\n".join(f"  {c['cheez']}: from {c['kahan_se']}" for c in lists.get("code_khud") or []))

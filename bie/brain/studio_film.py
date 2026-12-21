@@ -65,6 +65,11 @@ KIT_FILE = Path(__file__).with_name("molecule_kit.json")
 KIT = json.loads(KIT_FILE.read_text(encoding="utf-8"))
 MOLECULES = tuple(KIT["molecules"])
 ACTORS = SPRITES + MOLECULES                 # what can travel, react or ride a cycle
+
+
+def known(what) -> bool:
+    """A thing BIE can draw: a sprite, a kit molecule, or a film's own molecule the kit took (``take_molecules``)."""
+    return what in ACTORS or (isinstance(what, str) and what in KIT["molecules"])
 COLOURS = ("gold", "green", "blue", "red", "white", "purple")
 VISUALS = ("photo", "cutaway", "diagram")
 # what a sentence does to a part cut out of its AI picture (Navin, 23 November 2026, routeS: "pressure moving rotating khulna
@@ -975,7 +980,7 @@ def motion_problems(sentence: dict, spoken: set, where: str) -> list:
     """moves, grows and fuses: inside the picture, in time ranges a learner can follow, labels spoken (dikhaya = bola)."""
     out = []
     for move in sentence.get("moves") or []:
-        if move.get("what") not in ACTORS:
+        if not known(move.get("what")):
             out.append(f"{where}: a move's what must be one of {', '.join(SPRITES)} or a kit molecule")
         if not _inside(move.get("points"), 2, 6):
             out.append(f"{where}: a move needs 2 to 6 points [x, y] in 0..100")
@@ -1002,9 +1007,11 @@ def motion_problems(sentence: dict, spoken: set, where: str) -> list:
         ins, outs = react.get("inputs") or [], react.get("outputs") or []
         # up to five products of at most three kinds: two waters give four H⁺ and one O₂ at once (Claude's demo v2 of
         # 11.6.3b, L31, 9 December 2026: the meeting could not be shown whole and its fourth H⁺ came on its own)
-        if not (1 <= len(ins) <= 3 and 1 <= len(outs) <= 5 and len({x.get("what") for x in outs}) <= 3):
-            out.append(f"{where}: a react has 1 to 3 inputs and 1 to 5 outputs of at most 3 kinds")
-        if any(x.get("what") not in ACTORS for x in ins + outs):
+        # four inputs of at most two kinds: a glycerol and its three fatty acids join into one fat (12.6, 21 December 2026)
+        if not ((1 <= len(ins) <= 3 or (len(ins) == 4 and len({x.get("what") for x in ins}) <= 2)) and
+                1 <= len(outs) <= 5 and len({x.get("what") for x in outs}) <= 3):
+            out.append(f"{where}: a react has 1 to 3 inputs (or four of two kinds) and 1 to 5 outputs of at most 3 kinds")
+        if any(not known(x.get("what")) for x in ins + outs):
             out.append(f"{where}: a react's what must be a sprite or a kit molecule")
         if not _inside([react.get("at")] + [x.get("from") for x in ins] + [x.get("to") for x in outs], 2, 9):
             out.append(f"{where}: a react's at, from and to are [x, y] in 0..100")
@@ -1028,7 +1035,7 @@ def motion_problems(sentence: dict, spoken: set, where: str) -> list:
             if not 0 <= float(station.get("at", -1)) < 360:
                 out.append(f"{where}: a station's at is 0 to 359 degrees")
             names = [station.get("becomes")] + list(station.get("takes") or []) + list(station.get("gives") or [])
-            if any(n not in ACTORS for n in names):
+            if any(not known(n) for n in names):
                 out.append(f"{where}: a station's becomes, takes and gives must be sprites or kit molecules")
             if station.get("label") and not _tokens(station["label"]) & spoken:
                 out.append(f"{where}: station label {station['label']!r} is not spoken in this sentence (dikhaya = bola)")
@@ -1085,6 +1092,7 @@ def _tokens(text: str) -> set:
 def problems(film, question: dict) -> list:
     if not isinstance(film, dict):
         return ["the answer is not a JSON object"]
+    take_molecules(film)
     out = []
     length = (question.get("film") or {}).get("length", "long")
     low, high = SHOTS.get(length, SHOTS["long"])
@@ -2702,6 +2710,7 @@ def player_data(film: dict, *, images: dict, audio: dict, chapter: str, question
     them, and an act on a part that was not cut is left out. ``english`` ({(shot id, k): line}) is the English of each
     line from BIE's autodub, shown under the film while the voice stays Hinglish (Navin, 29 November 2026: "neeche jo
     subtitles likhe aa rahe hai wo english mein ho")."""
+    take_molecules(film)
     from .studio_voice import gaps
     shots, lines = [], []
     steps = steps or {}         # E2: {shot id: [picture data URI per state]}, the first the shot's own picture
@@ -3866,6 +3875,15 @@ def woken(moves: list) -> list:
         move["ms"] = int(round(ms))
         move["wake"] = round((hit - start) * 1000 / ms, 3)
     return out
+
+
+def take_molecules(film) -> None:
+    """The kit takes a film's own molecules (``film["molecules"]``: a chhaya's molecules drawn from their smiles by
+    chhaya_film, 21 December 2026), so its page draws them and its checks know them; the kit's own stay as they are."""
+    if isinstance(film, dict) and isinstance(film.get("molecules"), dict):
+        for name, entry in film["molecules"].items():
+            if isinstance(entry, dict) and entry.get("parts"):
+                KIT["molecules"].setdefault(str(name), entry)
 
 
 def kit_for(shots: list) -> dict:

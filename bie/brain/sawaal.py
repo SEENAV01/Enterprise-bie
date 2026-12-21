@@ -23,7 +23,7 @@ import json
 import re
 from pathlib import Path
 
-from bie.brain import daave
+from bie.brain import daave, molecule_hisaab
 
 LISTS_PATH = Path(__file__).with_name("sawaal_suchi.json")
 NAMUNA_TAGS = Path(__file__).with_name("namuna_tags")
@@ -99,6 +99,7 @@ def check(tags: dict, lines: list, lists: dict | None = None) -> list:
             problems.append(f"vastu_kosh {name}: scale {thing['scale']!r} is not in the list")
         if thing.get("duniya") and thing["duniya"] not in world_names:
             problems.append(f"vastu_kosh {name}: duniya {thing['duniya']!r} is not one of the worlds")
+    problems += molecule_hisaab.kosh_problems(kosh)     # a molecule's smiles and sutra (21 December 2026)
     for world in worlds:
         name = world.get("naam") or "?"
         if world.get("scale") not in scale:
@@ -160,6 +161,11 @@ def check(tags: dict, lines: list, lists: dict | None = None) -> list:
         elif _words(row.get("dekhna")) > MAX_DEKHNA_WORDS:
             problems.append(f"{where}: dekhna longer than {MAX_DEKHNA_WORDS} words")
         problems += [f"{where}: {p}" for p in daave.problems(row.get("daave"))]   # the line's claims (B, 18 December)
+        # what a line breaks or joins, in a fixed form the film code draws (no list of names per chapter; 21 December)
+        if molecule_hisaab.needs_hisaab(row, kosh) and not row.get("hisaab"):
+            problems.append(f"{where}: kriya {verb} on a molecule needs hisaab "
+                            '{"pehle": {name: count}, "baad": {name: count}} (a list of them for two changes)')
+        problems += [f"{where}: {p}" for p in molecule_hisaab.line_problems(row, kosh)]
         new = row.get("naya")
         if new is not None and not isinstance(new, str):
             problems.append(f"{where}: naya must be a sentence (the new saancha the line needs) or left out")

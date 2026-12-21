@@ -43,8 +43,10 @@ class Lists(unittest.TestCase):
             self.assertIn(name, sawaal.names(lists, "kaam") + sawaal.names(lists, "kriya"))
         self.assertTrue(any("asli naap" in f for f in lists["vastu_kosh"]))
         self.assertEqual([f["khana"] for f in lists["line"]],
-                         ["kaam", "shape", "duniya", "cheezein", "kriya + shabd", "raasta", "badlaav", "dekhna zaroori",
-                          "naya"])         # daave were asked from 18 December (B) and taken out the same day (Navin's card)
+                         ["kaam", "shape", "duniya", "cheezein", "kriya + shabd", "raasta", "badlaav", "hisaab",
+                          "dekhna zaroori", "naya"])   # daave were asked from 18 December (B) and taken out the same day
+        # (Navin's card); hisaab from 21 December: what a line breaks or joins, which the film code draws for any chapter
+        self.assertTrue(any(f.startswith("smiles") for f in lists["vastu_kosh"]))
         self.assertNotIn("golden", sawaal.LISTS_PATH.read_text(encoding="utf-8").lower())   # a writer under test reads it
 
     def test_what_the_first_blind_test_taught_the_lists(self):

@@ -7443,6 +7443,25 @@ Research record (register form, in proportion).
 - **Measured.** Navin's passed Chapter 11 (fx13): look-again echoes 8 → 0, repeats 8 → 2; its problems the same as
   before. The four new scripts of 12.2 and 12.4: no repeat, no echo.
 
+## 21 December 2026: todna-jodna for any chapter, the chhaya's hisaab (research register)
+
+- **Problem.** Navin (19:29–20:15): 12.6's films put scissors where molecules break; "video dar video kaam kru hai na
+  yaar ... ek video perfect ban gayi phir agli video par sab fail". The engine that shows a split or a meeting (reacts)
+  and the RDKit kit existed; the code that decides what a line breaks read the badlaav's Hinglish through name tables
+  made for chapter 11. The gap reports said so 21 times and were not read.
+- **Baseline.** 12.6 (seven films, jobs w8): 36 lines with kriya judna or tootna (13 more roop badalna); gaps: tootna 21, judna 12.
+- **Hypotheses tried.** (1) Add 12.6's molecules and names to the kit and the tables: works on 12.6, fails on the next
+  chapter (dropped). (2) The writer, who understands the line, writes what breaks into what in a fixed form with each
+  molecule's structure; code draws and checks any structure (kept).
+- **Existing solutions used.** RDKit (2D depiction, 3D embedding, canonical SMILES); OPSIN through `rasayan` (books
+  register R6) as a second opinion on a molecule's name; the ledger idea of R3 (carbon conserved).
+- **Measured so far.** On 12.6b's chhaya with a stand-in hisaab: 8 of 8 break and join lines drawn by the engine, no
+  name table; the look's problems on that page 7 (were 22 at w8b's own page). A wrong sutra Claude wrote for a peptide
+  (C14 for C13) and a four-carbon smiles under "Pyruvic acid" were both caught by code.
+- **Limits.** A thing with no structure (a train, a cell) is still a picture's; the split's layout is plain; RDKit and
+  OPSIN must be on the machine (without them the checks are skipped, not failed).
+- **Next.** Heading 12.2, never filmed: chhaya and film by BIE, no code change between; lines shown and not shown.
+
 ## 21 December 2026: pakdo to theek karo, and the istemal record (PRs #531, #532; jobs w8a to w8g; research register)
 
 - **Problem.** Navin (12:11): "kya fayda hai ... jab wo use hi na kare system jab unki jarurat ho". Heading 12.6's seven
