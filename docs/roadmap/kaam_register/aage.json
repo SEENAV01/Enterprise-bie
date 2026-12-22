@@ -45,15 +45,15 @@
  {
   "c": "0 Abhi",
   "id": "0.3",
-  "n": "VM Claude ka sign-in naya (Navin ka kaam)",
-  "k": "`sudo bie-claude-setup` se VM Claude phir chalu; tab script, khel aur verdict jobs chalengi aur unka istemal bhi record hoga.",
-  "m": "Script stage aur game stage ke bina production ruki hai; istemal ka script/khel hissa khaali hai.",
+  "n": "VM Claude ka sign-in samay par naya (Navin ka kaam)",
+  "k": "VM Claude abhi chal raha hai (22 Dec subah 12.6 ki w11 filmein usi se bani). 26 Nov ka sign-in lagbhag 4 hafte chalta hai (21–24 Dec tak); beech job mein na ruke, isliye pehle hi naya: hPanel → VPS → Browser terminal; logout aur `sudo bash /var/lib/bie/repo/deployment/codex-vm/bie-claude-setup`; link tablet par, code wapas. Script aur game jobs ruki nahi hain; 21 Dec ke baad bas koi script/game job queue nahi hua, isliye unka istemal record khaali hai.",
+  "m": "Production beech mein na ruke; script/khel jobs ka istemal record bhi aaye.",
   "h": "VM",
   "j": "deployment/codex-vm/bie-claude-setup",
-  "r": "Sab stages",
-  "t": "Navin ~10 minute (21–24 Dec ki ummeed).",
-  "sb": "Ek chhota script job (1 heading) chale aur ISTEMAL.json likhe.",
-  "src": "STATUS 21 Dec: 'needs Navin's renewed VM Claude sign-in'",
+  "r": "Sab Claude stages",
+  "t": "Navin ~5–10 minute.",
+  "sb": "Agla Claude job chale; ek script job ISTEMAL.json likhe.",
+  "src": "STATUS 26 Nov (sign-in ~4 hafte); w11 jobs (22 Dec) Claude se chale",
   "dep": "Navin"
  },
  {

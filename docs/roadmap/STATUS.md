@@ -157,8 +157,8 @@ chapter end to end, for the real baseline. Books and courses work only where a s
   - **Still open:**
     - still screens, 51 → 47: code cannot yet show tootna (21 gaps), judna (12) or ginna (7);
     - E8 and E2 stay reported only: the golden film is let off both;
-    - the register covers the film stage until script, chhaya and game jobs run again, which needs Navin's renewed VM
-      Claude sign-in;
+    - the register covers the film and tags stages until script and game jobs run again (none has been queued since
+      21 December; the VM Claude still worked on 22 December, its sign-in of 26 November lasts about four weeks);
     - film a once more with the possessive-apostrophe fix (job w9a).
 - **Todna-jodna for any chapter: the chhaya's hisaab (Navin, 21 December 2026, 19:36–20:15: "Yeh kaabililiyat kyu
   nahi hai ... rd kit jodi thi"; "video dar video kaam kru hai na yaar"; "jaise hi dusra subject ya chapter aayega sab

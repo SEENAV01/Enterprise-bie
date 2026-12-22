@@ -2196,16 +2196,16 @@ Har naya kaam shuru karne se pehle yahan dekho: bana hai? chala? kahan judega? (
 - **Kis par tika:** 0.1
 - **Kadam:** Builder ko repo mein lana → Test: har file covered → Docs fast lane ka dhyaan (data file docs mein)
 
-#### 0.3 · VM Claude ka sign-in naya (Navin ka kaam)
+#### 0.3 · VM Claude ka sign-in samay par naya (Navin ka kaam)
 
-- **Kya karega:** `sudo bie-claude-setup` se VM Claude phir chalu; tab script, khel aur verdict jobs chalengi aur unka istemal bhi record hoga.
-- **Maksad:** Script stage aur game stage ke bina production ruki hai; istemal ka script/khel hissa khaali hai.
+- **Kya karega:** VM Claude abhi chal raha hai (22 Dec subah 12.6 ki w11 filmein usi se bani). 26 Nov ka sign-in lagbhag 4 hafte chalta hai (21–24 Dec tak); beech job mein na ruke, isliye pehle hi naya: hPanel → VPS → Browser terminal; logout aur `sudo bash /var/lib/bie/repo/deployment/codex-vm/bie-claude-setup`; link tablet par, code wapas. Script aur game jobs ruki nahi hain; 21 Dec ke baad bas koi script/game job queue nahi hua, isliye unka istemal record khaali hai.
+- **Maksad:** Production beech mein na ruke; script/khel jobs ka istemal record bhi aaye.
 - **Hissa:** VM
 - **Kahan judega:** deployment/codex-vm/bie-claude-setup
-- **Daayra:** Sab stages
-- **Samay:** Navin ~10 minute (21–24 Dec ki ummeed).
-- **Kaise pata chalega:** Ek chhota script job (1 heading) chale aur ISTEMAL.json likhe.
-- **Saboot:** STATUS 21 Dec: 'needs Navin's renewed VM Claude sign-in'
+- **Daayra:** Sab Claude stages
+- **Samay:** Navin ~5–10 minute.
+- **Kaise pata chalega:** Agla Claude job chale; ek script job ISTEMAL.json likhe.
+- **Saboot:** STATUS 26 Nov (sign-in ~4 hafte); w11 jobs (22 Dec) Claude se chale
 - **Kis par tika:** Navin
 
 ### 1 12.6 ki kamiyan, sab filmon ke liye hal
