@@ -1,0 +1,54 @@
+{
+ "gaps": [],
+ "shots": 3,
+ "lines": 33,
+ "jagah": [
+  "L14: the name 'Glucose 6-phosphate' keeps off the picture's parts ([50.0, 23.6] -> [50.0, 20.6])",
+  "L23: Acetyl CoA ends apart ([50.0, 66.2] -> [50.0, 62.8])"
+ ],
+ "missing_voices": 0,
+ "checks": {
+  "problems": [
+   "there are 3 shots; this long film needs 5 to 12",
+   "S1: its lines talk about Proteins, molecules, molecule but its picture is a whole-structure view (\"16:9 clean flat 2D scientific flowchart, like a carefully drawn figure ...\"); a picture shows what its lines talk about: draw that part close up here, or say these lines on the shot that shows it",
+   "S2: its lines talk about Proteins but its picture is a whole-structure view (\"16:9 clean flat 2D scientific flowchart, like a carefully drawn figure ...\"); a picture shows what its lines talk about: draw that part close up here, or say these lines on the shot that shows it",
+   "S3: its lines talk about molecules, molecule but its picture is a whole-structure view (\"16:9 clean flat 2D scientific flowchart, like a carefully drawn figure ...\"); a picture shows what its lines talk about: draw that part close up here, or say these lines on the shot that shows it",
+   "S2 sentence 11: part \"Krebs' cycle\" gos here but the line does not name it (dikhaya = bola)",
+   "S3 sentence 1: part \"Krebs' cycle\" gos here but the line does not name it (dikhaya = bola)",
+   "S3 sentence 2: the line says a part 'jodi' but nothing moves; show it on the part (acts)",
+   "S2 sentence 1: G3P moves but the line neither names it nor speaks of moving (rule E8); remove the move: the light, labels and camera keep the picture alive",
+   "S2 sentence 8: Acetyl CoA moves but the line neither names it nor speaks of moving (rule E8); remove the move: the light, labels and camera keep the picture alive",
+   "no sentence is a use (where this concept is used next and the effect of what happened); every film has at least one",
+   "S1 sentence 15: 6 different molecules on screen at once (DHAP, Fatty acid, Fructose 1,6-bisphosphate, G3P, Glucose 6-phosphate, Glycerol); at most 5: split the step over sentences or shots",
+   "S1 sentence 15: Fructose 1,6-bisphosphate takes part in the meeting but the line does not name it; name every molecule as it meets",
+   "S1 sentence 15: DHAP takes part in the meeting but the line does not name it; name every molecule as it meets",
+   "S1 sentence 15: G3P takes part in the meeting but the line does not name it; name every molecule as it meets",
+   "S2 sentence 2: G3P takes part in the meeting but the line does not name it; name every molecule as it meets",
+   "S2 sentence 3: G3P takes part in the meeting but the line does not name it; name every molecule as it meets",
+   "S2 sentence 5: the line says something turns ('ghoom'); show it turning: the turning part of the picture turns (acts: turn or spin), or a spin effect on a diagram",
+   "S2 sentence 13: H2O takes part in the meeting but the line does not name it; name every molecule as it meets",
+   "S2 sentence 13: H2O takes part in the meeting but the line does not name it; name every molecule as it meets"
+  ]
+ },
+ "fixes": [
+  "line 22 cheezein: ['Glutamic acid', 'Aspartic acid', 'Acetyl CoA', \"Krebs' cycle\"] -> ['Amino acids (daayein)', \"Krebs' cycle\"]",
+  "line 22 dekhna: \"Amino acids se halke teer Acetyl CoA aur Krebs' cycle tak bhi chalen; glutamic aur aspartic acid Krebs' cycle par utrein\" -> \"Amino acids (daayein) se do aur raaste roshan hon, ek Acetyl CoA tak aur ek seedhe Krebs' cycle tak; har raaste par amino acid ka ek sunehra chinh chale\"",
+  "line 23 raasta: 'Pyruvic acid → Acetyl CoA; Fatty acids and glycerol → Acetyl CoA' -> 'Pyruvic acid → Acetyl CoA; Fatty acids and glycerol → baayein lambi line → Acetyl CoA'",
+  "line 23 dekhna: 'pyruvic acid ka teer aur fatty acids ki lambi line dono Acetyl CoA ke dabbe par aakar milein' -> 'dono raaston se Acetyl CoA ke chinh chal kar ek hi dabbe par milein: ek Pyruvic acid ke teer se, ek fatty acids ki baayein lambi line se'",
+  "line 27 cheezein: [\"Krebs' cycle\", 'Paani'] -> [\"Krebs' cycle\"]",
+  "line 27 dekhna: 'doosra muda teer baayein H₂O ke dabbe tak chale' -> \"doosra muda teer Krebs' cycle se baayein H₂O (baayein) tak roshan ho; yahan sirf teer ki raah dikhe, paani ka anu nahi\"",
+  "line 31 cheezein: ['Fat molecule', 'Starch', 'Protein', 'CO₂'] -> ['Fats, Carbohydrates, Proteins (upar)', \"Krebs' cycle\", 'ETS ka dabba']",
+  "line 31 raasta: \"Fats, Carbohydrates, Proteins (upar) → Acetyl CoA → Krebs' cycle → CO₂ (daayein) aur H₂O (baayein)\" -> \"Fats (upar baayein) → Fatty acids and glycerol → baayein lambi line → Acetyl CoA → Krebs' cycle; Carbohydrates (upar beech) → Simple sugars (glucose) → Pyruvic acid → Acetyl CoA → Krebs' cycle; Proteins (upar daayein) → Amino acids (daayein) → daayein line, mud kar → Pyruvic acid → Acetyl CoA → Krebs' cycle; Krebs' cycle → CO₂ (daayein); Krebs' cycle → ETS ka dabba → H₂O (baayein)\"",
+  "line 31 dekhna: 'teeno bhandaaron se chinh neeche behte jaayein aur aakhir mein CO₂ aur H₂O par pahunchein' -> \"teeno bhandaaron se indhan ki sunehri boondein apni-apni line par neeche behein, Krebs' cycle tak; phir Krebs' cycle se ek boond CO₂ (daayein) tak, aur ek ETS ka dabba se hokar H₂O (baayein) tak\""
+ ],
+ "sawaal": {
+  "asked": 17,
+  "passed": 14,
+  "failed": [
+   "L28: 'paani Krebs' is on the screen — 'paani Krebs' not shown",
+   "L28: 'bane aur' is on the screen — 'bane aur' not shown",
+   "L31: 'cycle tak; phir Krebs' is on the screen — 'cycle tak; phir Krebs' not shown"
+  ],
+  "unchecked": 36
+ }
+}
