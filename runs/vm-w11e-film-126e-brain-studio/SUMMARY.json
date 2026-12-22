@@ -1,0 +1,400 @@
+{
+ "schema": "bie.studio-run/1",
+ "section": "studio",
+ "stage": "film",
+ "status": "needs_fix",
+ "maker": "claude (Claude Code on Navin's Claude plan, the bie-scene-planner skill); pictures by Codex image_gen",
+ "brain": "claude",
+ "model": "opus, effort xhigh",
+ "cost": {
+  "total_inr": 0.0
+ },
+ "error": null,
+ "steps": [
+  {
+   "step": "plan",
+   "reply": "4 count lines (2, 4, 10, 11), because their badlaav made BIE count the wrong thing (for example \"Fatty acid 0 → 16\", \"Acetyl CoA 0 → 2\"). plan.md also names faults that only the review or the writer can fix, since the hisaab can't be changed through fixes.json: lines 6 and 7 show a split where the line joins, and lines 8, 12 and 13 show carbon counts that don't add up; on 20 and 21 the NH₂ is never seen; and in the protein world the chain wrongly has an NH₂ on every bead. My shell commands were blocked, so I could not run a JSON check; a grep found all 41 lines in english.json and voices.json.",
+   "turns": 52,
+   "usage": {
+    "input_tokens": 5928917,
+    "output_tokens": 117744
+   },
+   "turn_log": {
+    "calls": 36,
+    "tools": {
+     "Read": 22,
+     "Bash": 12,
+     "Grep": 11,
+     "Write": 5,
+     "Glob": 1
+    },
+    "reads": {
+     "bie/brain/chhaya_film.py": 5,
+     "tools/vm_claude_film.py": 2,
+     ".claude/skills/bie-scene-planner/SKILL.md": 1,
+     "work/lines.md": 1,
+     "work/book.md": 1,
+     "work/shots.json": 1,
+     "work/needs.json": 1,
+     "work/chapter.txt": 1,
+     "work/chhaya.json": 1,
+     "work/question.json": 1,
+     ".claude/skills/bie-scene-planner/references/film-verdicts.md": 1,
+     ".claude/skills/bie-scene-planner/references/yaadein.md": 1,
+     ".claude/skills/bie-scene-planner/references/golden-prompts.md": 1,
+     ".claude/skills/bie-scene-planner/references/tools.md": 1,
+     ".claude/skills/bie-scene-planner/references/kya-try-kiya.md": 1,
+     ".claude/skills/bie-scene-planner/references/vyakaran.md": 1,
+     "tools/film_check.py": 1
+    },
+    "writes": {
+     "Write work/plan.md": 1,
+     "Write work/fixes.json": 1,
+     "Write work/pictures.json": 1,
+     "Write work/english.json": 1,
+     "Write work/voices.json": 1
+    },
+    "checks": 1,
+    "searches": {
+     "\"look\": @ bie/brain/namuna_film/11.6.3a/film.json": 1,
+     "MOLECULAR|MUSEUM|NOT_TOY = @ tools": 1,
+     "^\\| *(F|D|G|K|N|PF|P)-?\\d+ @ docs/roadmap/NIYAM.md": 1,
+     "(12\\.2|12\\.6|Dec 2026|December 2026).*(picture|tasveer|film) @ docs/roadmap/NIYAM.md": 1,
+     "\\| (PF|F-1[0-9]|F-[5-9]|V)\\S* \\| @ docs/roadmap/NIYAM.md": 1,
+     "def (arrow_line|needles|push)\\( @ bie/brain/chhaya_film.py": 1,
+     "PER_UNIT = |TWO_WAYS|def two_ways|def times_steps|def crowd_ @ bie/brain/chhaya_film.py": 1,
+     "\"(carbon|carbon atom|C|coa|CoA|acetyl coa|fatty acid|glucose @ bie/brain/chhaya_film.py": 1,
+     "    def (change|gather|background|appears)\\( @ bie/brain/chhaya_film.py": 1,
+     "^ \".*\": \".*\",?$ @ /var/lib/bie/runs/w11e-film-126e/work": 1,
+     "^ \"(Isliye hum kehte hain ki respiratory pathway fatty acids @ /var/lib/bie/runs/w11e-film-126e/work": 1
+    },
+    "read_in_pieces": {
+     "bie/brain/chhaya_film.py": 5,
+     "tools/vm_claude_film.py": 2,
+     "tools/film_check.py": 1
+    },
+    "context": {
+     "first": 34041,
+     "last": 278083,
+     "max": 278083,
+     "per_call": [
+      34041,
+      48068,
+      53832,
+      80722,
+      81794,
+      103859,
+      112875,
+      115439,
+      124201,
+      125934,
+      127261,
+      134439,
+      138752,
+      147369,
+      153280,
+      160114,
+      162620,
+      163189,
+      163581,
+      165259,
+      168443,
+      168635,
+      171091,
+      171408,
+      171611,
+      206123,
+      208450,
+      217382,
+      219302,
+      221930,
+      230547,
+      269018,
+      276224,
+      276868,
+      277173,
+      278083
+     ]
+    }
+   },
+   "notional_usd": 5.589505599999999,
+   "split": {
+    "input_tokens": 72,
+    "cache_read_input_tokens": 5666208,
+    "cache_creation_input_tokens": 262637,
+    "output_tokens": 117744
+   }
+  },
+  {
+   "step": "place",
+   "reply": "ictures in maps.json; flips.json is empty and there are no redraws. Every needs.json name has a point, and the cut parts are the train, the factory, the waiting carbon balls, the round Krebs loop (seen from above, so it can spin) and the glucose in the cell. I set four background flows: CO₂ rising off the ladder, CO₂ leaving the cell, ripples on the pond and the train going round. One weakness I kept: in the ladder and the protein close-up the Krebs ring sits low, so its bottom arc goes under the subtitle and the camera can't lean in there; its stops and molecules are still above the subtitle.",
+   "turns": 13,
+   "usage": {
+    "input_tokens": 2076801,
+    "output_tokens": 22337
+   },
+   "turn_log": {
+    "calls": 7,
+    "tools": {
+     "Read": 9,
+     "Write": 2,
+     "Glob": 1
+    },
+    "reads": {
+     "work/pictures-report.json": 1,
+     "work/pictures/ruled/ginti-mez.jpg": 1,
+     "work/pictures/ruled/seedhi.jpg": 1,
+     "work/pictures/ruled/protein-paas.jpg": 1,
+     "work/pictures/ruled/railway.jpg": 1,
+     "work/pictures/ruled/metabolism-gola.jpg": 1,
+     "work/pictures/ruled/taalaab.jpg": 1,
+     "work/pictures/ruled/purani-kitaab.jpg": 1,
+     "work/pictures/ruled/koshika.jpg": 1
+    },
+    "writes": {
+     "Write work/maps.json": 1,
+     "Write work/flips.json": 1
+    },
+    "checks": 0,
+    "searches": {},
+    "read_in_pieces": {},
+    "context": {
+     "first": 280603,
+     "last": 323266,
+     "max": 323266,
+     "per_call": [
+      280603,
+      284739,
+      289056,
+      294730,
+      299806,
+      304601,
+      323266
+     ]
+    }
+   },
+   "notional_usd": 6.804086399999998,
+   "split": {
+    "input_tokens": 14,
+    "cache_read_input_tokens": 2031604,
+    "cache_creation_input_tokens": 45183,
+    "output_tokens": 22337
+   }
+  }
+ ],
+ "chhaya": {
+  "from": "https://raw.githubusercontent.com/SEENAV01/Enterprise-bie/blindtest-results/runs/vm-w11-chhaya-126-brain-studio",
+  "lines": 41,
+  "worlds": 8,
+  "things": 32
+ },
+ "form": {
+  "by": "code",
+  "shots": 12,
+  "worlds": 8,
+  "gaps": 3,
+  "missing_voices": 0,
+  "checks": 36,
+  "unshown": [
+   "line 35: mitna, but its badlaav names none of ['Purani muhar', 'Purani kitaab']",
+   "line 36: label 'fatty acids' is not said in the line",
+   "line 36: label 'proteins' is not said in the line"
+  ]
+ },
+ "times": {
+  "waited for the machine": 11.76,
+  "claude: plan": 17.47,
+  "codex: pictures": 5.3,
+  "pairs measured": 0.0,
+  "claude: place": 3.51,
+  "eyes": 0.5,
+  "code: form": 0.01,
+  "build 1": 1.7,
+  "look 1": 1.63,
+  "render mp4": 6.91,
+  "mp4": 0.43
+ },
+ "tools": {
+  "python": "/var/lib/bie/voice-venv/bin/python",
+  "parts_extras": {
+   "installed": false
+  },
+  "three": "/var/lib/bie/film-tools/node_modules/three",
+  "mathjax": "/var/lib/bie/film-tools",
+  "opencv": "4.10.0",
+  "torch": "2.6.0+cpu",
+  "browser": "ok"
+ },
+ "review": "off",
+ "held": [],
+ "notional_usd": 12.3936,
+ "colour_key": {
+  "book": "biology-11",
+  "fixed": [],
+  "kosh": []
+ },
+ "pictures": {
+  "wanted": 8,
+  "made": 8,
+  "failed": []
+ },
+ "almaari": {
+  "from_almaari": 0,
+  "new_cards": 8,
+  "filled": [],
+  "missing": [],
+  "faces_by_eyes": true,
+  "sam": true
+ },
+ "sawaal": {
+  "asked": 18,
+  "passed": 14,
+  "failed": [
+   "L9: a question waits (its flow pauses, or nothing new sets off) — glucose sets off on a question",
+   "L36: 'fatty acids' is on the screen — 'fatty acids' not shown",
+   "L36: 'proteins' is on the screen — 'proteins' not shown",
+   "L38: 'mukhya kaam badal gaya' is on the screen — 'mukhya kaam badal gaya' not shown"
+  ],
+  "unchecked": 56
+ },
+ "first_build": {
+  "problems": [
+   "S4 sentence 1: a move's what must be one of pollen, cell, dot, drop, molecule, light, spark, water or a kit molecule",
+   "S12 sentence 1: a move's what must be one of pollen, cell, dot, drop, molecule, light, spark, water or a kit molecule",
+   "S1: its lines talk about molecule but its picture is a whole-structure view (\"16:9 photoreal view looking straight down on a clean, empty teaching t ...\"); a picture shows what its lines talk about: draw that part close up here, or say these lines on the shot that shows it",
+   "S11 sentence 1: part 'Glucose' leaves here but the line does not name it (dikhaya = bola)",
+   "big words are on 18 of 41 lines; keep them for new terms and key ideas (a third at most)",
+   "S1 sentence 3: Fatty acid joins here but the film never shows where it came from; give that input came (a few words) or road (rule E4)",
+   "S1 sentence 3: CoA joins here but the film never shows where it came from; give that input came (a few words) or road (rule E4)",
+   "S1 sentence 3: CoA joins here but the film never shows where it came from; give that input came (a few words) or road (rule E4)",
+   "S1 sentence 8: glucose joins here but the film never shows where it came from; give that input came (a few words) or road (rule E4)",
+   "S4 sentence 1: gaadi moves but the line neither names it nor speaks of moving (rule E8); remove the move: the light, labels and camera keep the picture alive",
+   "S11 sentence 1: CO2 moves but the line neither names it nor speaks of moving (rule E8); remove the move: the light, labels and camera keep the picture alive",
+   "S4 sentence 1: the line only names carbon and does not say it acts; light it (glow) instead of push (rule E2)",
+   "S11 sentence 1: the line only names glucose and does not say it acts; light it (glow) instead of leave (rule E2)",
+   "S12 sentence 1: the line only names gaadi and does not say it acts; light it (glow) instead of push (rule E2)",
+   "S1 sentence 3: Fatty acid takes part in the meeting but the line does not name it; name every molecule as it meets",
+   "S1 sentence 3: CoA takes part in the meeting but the line does not name it; name every molecule as it meets",
+   "S1 sentence 3: CoA takes part in the meeting but the line does not name it; name every molecule as it meets",
+   "S1 sentence 3: Acetyl CoA takes part in the meeting but the line does not name it; name every molecule as it meets",
+   "S1 sentence 3: Acetyl CoA takes part in the meeting but the line does not name it; name every molecule as it meets",
+   "S1 sentence 7: Acetyl CoA takes part in the meeting but the line does not name it; name every molecule as it meets",
+   "S1 sentence 7: Fatty acid takes part in the meeting but the line does not name it; name every molecule as it meets",
+   "S1 sentence 7: CoA takes part in the meeting but the line does not name it; name every molecule as it meets",
+   "S1 sentence 7: CoA takes part in the meeting but the line does not name it; name every molecule as it meets",
+   "S5 sentence 3: Starch takes part in the meeting but the line does not name it; name every molecule as it meets",
+   "S5 sentence 3: glucose takes part in the meeting but the line does not name it; name every molecule as it meets",
+   "S5 sentence 3: glucose takes part in the meeting but the line does not name it; name every molecule as it meets",
+   "S5 sentence 3: glucose takes part in the meeting but the line does not name it; name every molecule as it meets",
+   "S5 sentence 5: glucose takes part in the meeting but the line does not name it; name every molecule as it meets",
+   "S5 sentence 5: glucose takes part in the meeting but the line does not name it; name every molecule as it meets",
+   "S5 sentence 5: glucose takes part in the meeting but the line does not name it; name every molecule as it meets",
+   "S5 sentence 5: Starch takes part in the meeting but the line does not name it; name every molecule as it meets",
+   "S4: an aside is an everyday picture, a photo of the analogy's own thing",
+   "S12: an aside is an everyday picture, a photo of the analogy's own thing"
+  ],
+  "dream_problems": [
+   "big words are on 18 of 41 lines; keep them for new terms and key ideas (a third at most)"
+  ],
+  "missing": [],
+  "cuts": [],
+  "minutes": 3.8
+ },
+ "session_steps": 2,
+ "mp4_how": "render",
+ "mp4_parts": {
+  "cut_at_shot": 1,
+  "seam": 4.22,
+  "redone": false,
+  "minutes": [
+   3.0,
+   6.08
+  ]
+ },
+ "problems": [
+  "S4 sentence 1: a move's what must be one of pollen, cell, dot, drop, molecule, light, spark, water or a kit molecule",
+  "S12 sentence 1: a move's what must be one of pollen, cell, dot, drop, molecule, light, spark, water or a kit molecule",
+  "S1: its lines talk about molecule but its picture is a whole-structure view (\"16:9 photoreal view looking straight down on a clean, empty teaching t ...\"); a picture shows what its lines talk about: draw that part close up here, or say these lines on the shot that shows it",
+  "S11 sentence 1: part 'Glucose' leaves here but the line does not name it (dikhaya = bola)",
+  "big words are on 18 of 41 lines; keep them for new terms and key ideas (a third at most)",
+  "S1 sentence 3: Fatty acid joins here but the film never shows where it came from; give that input came (a few words) or road (rule E4)",
+  "S1 sentence 3: CoA joins here but the film never shows where it came from; give that input came (a few words) or road (rule E4)",
+  "S1 sentence 3: CoA joins here but the film never shows where it came from; give that input came (a few words) or road (rule E4)",
+  "S1 sentence 8: glucose joins here but the film never shows where it came from; give that input came (a few words) or road (rule E4)",
+  "S4 sentence 1: gaadi moves but the line neither names it nor speaks of moving (rule E8); remove the move: the light, labels and camera keep the picture alive",
+  "S11 sentence 1: CO2 moves but the line neither names it nor speaks of moving (rule E8); remove the move: the light, labels and camera keep the picture alive",
+  "S4 sentence 1: the line only names carbon and does not say it acts; light it (glow) instead of push (rule E2)",
+  "S11 sentence 1: the line only names glucose and does not say it acts; light it (glow) instead of leave (rule E2)",
+  "S12 sentence 1: the line only names gaadi and does not say it acts; light it (glow) instead of push (rule E2)",
+  "S1 sentence 3: Fatty acid takes part in the meeting but the line does not name it; name every molecule as it meets",
+  "S1 sentence 3: CoA takes part in the meeting but the line does not name it; name every molecule as it meets",
+  "S1 sentence 3: CoA takes part in the meeting but the line does not name it; name every molecule as it meets",
+  "S1 sentence 3: Acetyl CoA takes part in the meeting but the line does not name it; name every molecule as it meets",
+  "S1 sentence 3: Acetyl CoA takes part in the meeting but the line does not name it; name every molecule as it meets",
+  "S1 sentence 7: Acetyl CoA takes part in the meeting but the line does not name it; name every molecule as it meets",
+  "S1 sentence 7: Fatty acid takes part in the meeting but the line does not name it; name every molecule as it meets",
+  "S1 sentence 7: CoA takes part in the meeting but the line does not name it; name every molecule as it meets",
+  "S1 sentence 7: CoA takes part in the meeting but the line does not name it; name every molecule as it meets",
+  "S5 sentence 3: Starch takes part in the meeting but the line does not name it; name every molecule as it meets",
+  "S5 sentence 3: glucose takes part in the meeting but the line does not name it; name every molecule as it meets",
+  "S5 sentence 3: glucose takes part in the meeting but the line does not name it; name every molecule as it meets",
+  "S5 sentence 3: glucose takes part in the meeting but the line does not name it; name every molecule as it meets",
+  "S5 sentence 5: glucose takes part in the meeting but the line does not name it; name every molecule as it meets",
+  "S5 sentence 5: glucose takes part in the meeting but the line does not name it; name every molecule as it meets",
+  "S5 sentence 5: glucose takes part in the meeting but the line does not name it; name every molecule as it meets",
+  "S5 sentence 5: Starch takes part in the meeting but the line does not name it; name every molecule as it meets",
+  "S4: an aside is an everyday picture, a photo of the analogy's own thing",
+  "S12: an aside is an everyday picture, a photo of the analogy's own thing",
+  "big words are on 18 of 41 lines; keep them for new terms and key ideas (a third at most)",
+  "line 1 (S1): the screen stays still for 5.0 s",
+  "line 10 (S1): the screen stays still for 5.0 s",
+  "line 16 (S2): the screen stays still for 3.5 s",
+  "line 19 (S2): the screen stays still for 6.5 s",
+  "line 26 (S5): the screen stays still for 4.5 s",
+  "line 31 (S5): the screen stays still for 7.5 s",
+  "line 31 (S5): words cover each other: ?Ab socho, jo raasta todne aur banane, d / ANA = UPAR",
+  "line 36 (S9): the screen stays still for 6.0 s",
+  "line 41 (S12): a copy of part carbon is left at its place after it moved (change 4.4)",
+  "on a phone held upright the line's word is under 24' on 22 of 29 lines: line 2 20.7', line 3 20.7', line 4 20.7', line 5 20.7', line 6 20.7', line 7 20.7', line 8 20.7', line 9 20.7', line 10 20.7', line 11 20.7', line 12 20.7', line 13 20.7', line 24 20.7', line 27 20.7', line 28 20.7', line 29 20.7', line 30 20.7', line 31 20.7', line 32 20.7', line 34 20.7', line 36 20.7', line 41 20.7'"
+ ],
+ "film": "h12-6e",
+ "played": true,
+ "for_navin": {
+  "ready": false,
+  "unshown": 3,
+  "problems": 44
+ },
+ "made": {
+  "schema": "bie.claude-film-made/1",
+  "done": [
+   "plan",
+   "pictures",
+   "place"
+  ],
+  "pictures": [
+   "ginti-mez",
+   "koshika",
+   "metabolism-gola",
+   "protein-paas",
+   "purani-kitaab",
+   "railway",
+   "seedhi",
+   "taalaab"
+  ],
+  "ids": {
+   "ginti-mez": "5e9011ab5e9800dc0907637ff08f01bd337b0bf6",
+   "koshika": "5ff0120cb2f740ef3b25dbcd548570b186c05a5b",
+   "metabolism-gola": "5abb125f32f6d1ef3b249db3a4e3791235a1afd6",
+   "protein-paas": "e242dc9d04a3a5815c54318c14a1258f2756afc6",
+   "purani-kitaab": "8a3c60c95eeb30ad0a76df0f96c35043264ac9ac",
+   "railway": "82e35f964a25965ed96d54c0a326c88c628c1d91",
+   "seedhi": "643601dd5f19b123889981d45a4bee9739289f65",
+   "taalaab": "a4ecdf3460fb5cc846520b88b830688db7eadbb0"
+  }
+ },
+ "usage": {
+  "input_tokens": 8005718,
+  "output_tokens": 140081
+ },
+ "minutes": 49.4
+}

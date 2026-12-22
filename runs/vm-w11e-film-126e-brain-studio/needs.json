@@ -1,0 +1,181 @@
+{
+ "Ginti ki mez": {
+  "names": [
+   "Acetyl CoA",
+   "Carbon atom",
+   "CoA",
+   "CO₂",
+   "Fatty acid",
+   "glucose",
+   "Pyruvic acid",
+   "Sarson ka beej",
+   "Ugta beej"
+  ],
+  "people": false,
+  "parts": [],
+  "levels": false,
+  "air": false,
+  "flow": "",
+  "dive_from": "",
+  "turn_after": ""
+ },
+ "Respiration ki seedhi": {
+  "names": [
+   "acetyl CoA",
+   "acetyl CoA (todna)",
+   "banane ki shaakha (bahar)",
+   "fatty acid",
+   "fatty acid (banana)",
+   "Fatty acid ki kainchi",
+   "Fatty acid synthase",
+   "Krebs' cycle",
+   "Oxaloacetic acid",
+   "PGAL",
+   "protein",
+   "protein (banana)",
+   "Pyruvic acid",
+   "pyruvic acid aur Krebs' cycle",
+   "pyruvic acid aur Krebs' cycle (todna)",
+   "todne wale kadam ulte",
+   "Ulte kadam ki soch",
+   "α-ketoglutaric acid"
+  ],
+  "people": false,
+  "parts": [],
+  "levels": false,
+  "air": false,
+  "flow": "carbon ke moti seedhi par upar se neeche behte rahein aur neeche CO₂ bankar udte rahein",
+  "dive_from": "",
+  "turn_after": ""
+ },
+ "Protein zanjeer paas se": {
+  "names": [
+   "Alanine",
+   "Amino group (NH₂)",
+   "Aspartic acid",
+   "carbon ka dhaancha (neeche)",
+   "Glutamic acid",
+   "Protein",
+   "raaste ke station (sabse neeche)",
+   "Respiration ki seedhi",
+   "zanjeer (upar)",
+   "α-ketoglutaric acid"
+  ],
+  "people": false,
+  "parts": [],
+  "levels": false,
+  "air": false,
+  "flow": "",
+  "dive_from": "Respiration ki seedhi",
+  "turn_after": ""
+ },
+ "Railway line": {
+  "names": [
+   "aakhri station par utarna",
+   "acetyl CoA station",
+   "battery bharna",
+   "beech ke station par chadhna",
+   "beech ke station par utar kar kaarkhana jaana",
+   "board ka naam badalna",
+   "Carbon atom",
+   "chadhna",
+   "gaadi",
+   "gaadi (chadhna)",
+   "glucose 6-phosphate station",
+   "kaarkhana",
+   "kaarkhana (utarna)",
+   "Krebs' cycle",
+   "Krebs' cycle (gol chakkar)",
+   "PGAL station",
+   "platform",
+   "pyruvic acid station",
+   "railway line",
+   "sawaari",
+   "station",
+   "Station board",
+   "station par board ka naam badalna",
+   "utar kar kaarkhana jaana",
+   "utarna",
+   "α-ketoglutaric acid station"
+  ],
+  "people": false,
+  "parts": [
+   "Carbon atom",
+   "Kaarkhana",
+   "Gaadi",
+   "Krebs' cycle"
+  ],
+  "levels": false,
+  "air": false,
+  "flow": "gaadi line par chalti rahe, dibbon mein carbon ki sawaari baithi rahe",
+  "dive_from": "",
+  "turn_after": ""
+ },
+ "Metabolism ka gola": {
+  "names": [
+   "Fatty acid",
+   "Glucose",
+   "Metabolism ka gola",
+   "neeche ka hissa (catabolism)",
+   "Protein",
+   "Railway line",
+   "Starch",
+   "upar ka hissa (anabolism)"
+  ],
+  "people": false,
+  "parts": [],
+  "levels": false,
+  "air": false,
+  "flow": "",
+  "dive_from": "",
+  "turn_after": "Taalaab ka kinaara"
+ },
+ "Taalaab ka kinaara": {
+  "names": [
+   "kinaara (zameen)",
+   "Mendhak",
+   "mendhak jo dono jagah jeeta hai",
+   "paani",
+   "paani aur zameen"
+  ],
+  "people": false,
+  "parts": [],
+  "levels": false,
+  "air": false,
+  "flow": "paani mein halki lehrein",
+  "dive_from": "",
+  "turn_after": ""
+ },
+ "Purani kitaab": {
+  "names": [
+   "amphibolic pathway",
+   "catabolic",
+   "Purani kitaab",
+   "Purani muhar"
+  ],
+  "people": false,
+  "parts": [],
+  "levels": false,
+  "air": false,
+  "flow": "",
+  "dive_from": "",
+  "turn_after": ""
+ },
+ "Koshika mein respiration": {
+  "names": [
+   "ATP",
+   "Glucose",
+   "Mitochondrion",
+   "Respiration ki seedhi"
+  ],
+  "people": false,
+  "parts": [
+   "Glucose"
+  ],
+  "levels": false,
+  "air": false,
+  "flow": "glucose ke carbon cytoplasm se mitochondrion ki or chalte rahein aur CO₂ bankar koshika se bahar nikalte rahein",
+  "dive_from": "",
+  "turn_after": ""
+ }
+}
