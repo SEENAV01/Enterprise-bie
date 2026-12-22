@@ -20,7 +20,11 @@
    "Purana BIE: 26 packages + 30 folder, har ek ka faisla aur aage (ho gaya)",
    "Hissa 2 ke har kadam ke chhote kadam (yeh suchi)",
    "Page par naye tab, artifact update, repo copy (docs PR) — ~1 ghanta"
-  ]
+  ],
+  "ku": "Navin aur Claude har naye kaam se pehle page kholte hain; khoj se kaam, file ya function milta hai.",
+  "kc": "Page (artifact) ya docs/roadmap/KAAM_REGISTER.md; data kaam_register/*.json.",
+  "kb": "Har naye kaam ya faisle se pehle; har bade kaam ke baad taaza.",
+  "kh": "Kuch bhi do baar nahi banta; 'yeh chhoot gaya' wali baat pehle pakdi jaati hai."
  },
  {
   "c": "0 Abhi",
@@ -39,7 +43,11 @@
    "Builder ko repo mein lana",
    "Test: har file covered",
    "Docs fast lane ka dhyaan (data file docs mein)"
-  ]
+  ],
+  "ku": "PR khulte hi test dekhta hai ki har nayi bie/brain ya tools file kisi kaam se judi hai.",
+  "kc": "python -B tools/kaam_register.py (naya) → data; tests/test_kaam_register.py (naya) CI mein.",
+  "kb": "Har PR par (CI), aur merge ke baad main par.",
+  "kh": "Register kabhi purana nahi; nayi file bina likhe merge nahi hoti."
  },
  {
   "c": "0 Abhi",
@@ -54,12 +62,61 @@
   "sb": "Agla Claude job chale; ek script job ISTEMAL.json likhe.",
   "src": "STATUS 26 Nov (sign-in ~4 hafte); w11 jobs (22 Dec) Claude se chale",
   "dep": "Navin",
+  "ku": "Navin VM terminal mein ek command chala kar Claude ka naya sign-in deta hai.",
+  "kc": "sudo bash /var/lib/bie/repo/deployment/codex-vm/bie-claude-setup",
+  "kb": "Sign-in khatam hone se pehle (lagbhag har 4 hafte), ya jab Claude job 'sign-in' par ruke.",
+  "kh": "Script, tags, film aur khel ke Claude jobs bina ruke chalte hain.",
   "ks": [
    "hPanel → VPS → Browser terminal kholo — 2 min (Navin)",
    "Logout command chalao — 1 min (Navin)",
    "bie-claude-setup chalao, link tablet par kholo, login, code wapas — 5 min (Navin)",
    "Claude: ek chhota tags job queue karke dekhe ki chala — 10 min"
   ]
+ },
+ {
+  "c": "0 Abhi",
+  "id": "0.4",
+  "n": "Task list ki safai",
+  "k": "Claude ki task list mein purane, khule kaam: poore, chhode ya register mein.",
+  "m": "Chhoote kaam yaad rahein (register E).",
+  "h": "Sab",
+  "j": "Claude ki task list",
+  "r": "—",
+  "t": "Claude ~30 min.",
+  "sb": "Koi khula task bina register ke nahi.",
+  "src": "register E",
+  "dep": "—",
+  "ks": [
+   "Suchi padhna — 10 min",
+   "Har task ka faisla — 20 min"
+  ],
+  "ku": "Claude har din task list register se milata hai.",
+  "kc": "TaskList.",
+  "kb": "Har din ke shuru mein.",
+  "kh": "Kuch bhoola nahi jaata."
+ },
+ {
+  "c": "0 Abhi",
+  "id": "0.5",
+  "n": "F-08 (Section 18 browser gate) band",
+  "k": "FR-1 tab tak hai jab tak F-08 khula; uski asli wajah dhoondh kar band.",
+  "m": "CI ka rerun niyam hat jaaye.",
+  "h": "CI",
+  "j": ".github/workflows, tools/diagnose_section18_*",
+  "r": "CI",
+  "t": "Claude ~1 din (jaanch).",
+  "sb": "10 run mein CDP_TIMEOUT 0.",
+  "src": "CLAUDE.md FR-1",
+  "dep": "—",
+  "ks": [
+   "Pichhle failure ginna — 1 ghanta",
+   "Wajah — 4 ghante",
+   "Sudhaar PR — 2 ghante"
+  ],
+  "ku": "CI bina rerun ke hara.",
+  "kc": "Section 18 browser gate.",
+  "kb": "Har PR.",
+  "kh": "FR-1 hatta hai."
  },
  {
   "c": "1 12.6 ki kamiyan, sab filmon ke liye hal",
@@ -81,7 +138,11 @@
    "Shot budget jagah.py mein",
    "12.6 aur 12.2 re-form local",
    "Frames dekhna"
-  ]
+  ],
+  "ku": "Film form likhte waqt code molecule ka size dekh kar token ya poori banawat chunta hai.",
+  "kc": "chhaya_film.Writer (splitting/meeting/shown) → molecule_real.heavy_atoms (naya) → token drawing (naya); jagah.py budget.",
+  "kb": "Har heading ki film stage mein, jab line koi molecule dikhati hai.",
+  "kh": "Bade molecule ka dher nahi; shabd par shabd kam; bachcha cheez pehchanta hai."
  },
  {
   "c": "1 12.6 ki kamiyan, sab filmon ke liye hal",
@@ -96,6 +157,10 @@
   "sb": "12.6b/c frames: toote fat ka label 0.",
   "src": "12.6 look (Claude, 21–22 Dec)",
   "dep": "—",
+  "ku": "Jo cheez toot gayi ya jud gayi, uska label usi pal screen se hat-ta hai.",
+  "kc": "chhaya_film.Writer.word_life ('consumed' ka ant, naya) → studio_film.finish_for_player.",
+  "kb": "Har film form mein, split/meeting wali line par.",
+  "kh": "Toote fat jaisi cheez ka bacha label nahi dikhta.",
   "ks": [
    "Test: 12.6b fixture mein toota fat ka label baad mein na dikhe — 20 min",
    "word_life mein 'consumed' (split/meeting ka input) ka ant — 40 min",
@@ -116,6 +181,10 @@
   "sb": "12.6: bhatke counter 0; 12.2 ke 'ginti: counter nahi' unshown na badhe.",
   "src": "12.6 look; PR #536",
   "dep": "—",
+  "ku": "Counter card sirf tab bane jab line sach mein ginti bole.",
+  "kc": "chhaya_film.Writer.count_cards (sharat naya).",
+  "kb": "Har film form mein, ginti wali line par.",
+  "kh": "Bhatke counter card khatam.",
   "ks": [
    "Test: line ginti nahi bolti to counter card nahi — 20 min",
    "count_cards: ginti ki jagah + line ka ginti shabd dono zaroori — 40 min",
@@ -136,6 +205,10 @@
   "sb": "12.2/12.6 re-form: E4 64 → <15; golden aur k18/b2 floors same.",
   "src": "Fault class E4: 64",
   "dep": "1.1",
+  "ku": "Nayi cheez screen par aaye to dikhe kahan se aayi (pichhli line, carrier ya bahar se).",
+  "kc": "chhaya_film.Writer.came (hisaab/vastu-kosh se, naya) → studio_film.came_from; na mile to inset.",
+  "kb": "Har film form mein, jab koi cheez pehli baar aati hai.",
+  "kh": "E4 (bina gap ke aana) ke 64 maamle band.",
   "ks": [
    "E4 ke 64 cases ko 3 kism mein baanto (pichhli line ka product, carrier, bahar se) — 30 min",
    "Writer.came: hisaab/vastu-kosh se 'kahan se' — 1 ghanta",
@@ -156,6 +229,10 @@
   "sb": "E8 62 → asli bina bole chaal hi bache (andaaza <15).",
   "src": "Fault class E8: 62",
   "dep": "—",
+  "ku": "Meeting ke input alag dikhte hain; bina bole koi cheez nahi hilti.",
+  "kc": "studio_film.unspoken_move_problems (check) + chhaya_film.meeting (form).",
+  "kb": "Film form ke baad check; galti par form dobara.",
+  "kh": "E8 (bina bole chaal) ke maamle band.",
   "ks": [
    "E8 ke 62 cases padhkar: kitne meeting ke input — 20 min",
    "unspoken_move_problems: line ne joining kahi to input ki chaal chhoot — 40 min",
@@ -175,6 +252,10 @@
   "sb": "A5 66 → <20.",
   "src": "Fault class A5: 66",
   "dep": "—",
+  "ku": "Lambi line mein screen zinda rahe (camera ya halka badlaav), der tak jami na rahe.",
+  "kc": "chhaya_film.Writer.alive / camera; studio_film.still_line_problems (check).",
+  "kb": "Har film form mein, lambi line par.",
+  "kh": "A5 (ruki screen) kam.",
   "ks": [
    "A5 ke 66 cases: line ki lambai aur naye naam gin — 20 min",
    "Writer.alive: har naye naam par roshni/word card — 1 ghanta",
@@ -195,6 +276,10 @@
   "sb": "Dono kinds 70 → <15.",
   "src": "Fault classes: 30 + 40",
   "dep": "1.1",
+  "ku": "Chalti cheez label ke neeche na jaaye, shabd shabd par na gire.",
+  "kc": "jagah.py (placement) + chhaya_film.keep_words_off_roads.",
+  "kb": "Har film form mein, har shot ki jagah tay karte waqt.",
+  "kh": "'Shabd ek doosre par' 40 → <10.",
   "ks": [
    "jagah.py ka pass react raaston aur tags par — 1.5 ghante",
    "keep_words_off_roads meeting raaston par — 1 ghanta",
@@ -214,6 +299,10 @@
   "sb": "Dono kinds → 0 ya saaf kaaran.",
   "src": "Fault classes",
   "dep": "1.1",
+  "ku": "Kit se bahar ki chaal aur ek shot mein bahut molecule par check laal ho.",
+  "kc": "studio_film.problems (move what) + screen_problems (MAX_KINDS).",
+  "kb": "Film form ke baad, film check mein.",
+  "kh": "Aisi film BIE se bahar nahi jaati; maker ko sudhar milta hai.",
   "ks": [
    "take_molecules ko moves ke 'what' mein — 1 ghanta",
    "5+ kinds ek line mein → kadam dar kadam — 45 min",
@@ -233,6 +322,10 @@
   "sb": "Agli films mein yeh kind <5.",
   "src": "Fault class",
   "dep": "—",
+  "ku": "Claude ki film yojana mein tasveer line ke level ki maangi jaati hai.",
+  "kc": "bie-scene-planner skill (niyam) + studio_film.picture_problems (check).",
+  "kb": "Film yojana likhte waqt; tasveer aane ke baad check.",
+  "kh": "Tasveer line se zyada ya kam nahi dikhati.",
   "ks": [
    "Planner skill mein niyam (molecule wali line → close-up/structural) — 30 min",
    "picture_problems mein jaanch — 45 min",
@@ -252,6 +345,10 @@
   "sb": "Dono → 0 rokne wale.",
   "src": "Fault classes",
   "dep": "—",
+  "ku": "Phone khada ho to player apna khada roop dikhata hai; contrast code se naapa jaata hai.",
+  "kc": "studio_tall.html (naya roop) + film_look contrast naap.",
+  "kb": "Film page khulte waqt (player); film look jaanch mein (naap).",
+  "kh": "Phone par film padhne layak.",
   "ks": [
    "Tall page par line todna — 1 ghanta",
    "Kam contrast wale shabd par halo/card khud — 45 min",
@@ -271,6 +368,10 @@
   "sb": "for_navin.ready true ya bachi suchi saath; problems 279 → <80.",
   "src": "12.6 w11 naap",
   "dep": "1.1–1.10",
+  "ku": "12.6 ki saaton filmein naye code se dobara banti hain, MP4 ke bina; Claude frames dekhta hai.",
+  "kc": "VM job: stage film, form_again (codex_vm → vm_claude_film).",
+  "kb": "Charan 1 ke code PR merge hone ke baad.",
+  "kh": "12.6 ka naya roop Navin ko dikhane layak.",
   "ks": [
    "VM par w12a–g queue (form_again, mp4:false) — 5 min",
    "Do workers par ~2.5 ghante (VM)",
@@ -291,6 +392,10 @@
   "sb": "Unseen par unshown < 10, problems < 100; kinds 1.1–1.10 waale na lautein.",
   "src": "12.2 test ka tareeka",
   "dep": "1.11, 0.3 (script ho to)",
+  "ku": "Anjaan heading par chhaya aur film banti hai, naap hota hai.",
+  "kc": "VM jobs: tags phir film (12.3 ya 12.4.1).",
+  "kb": "12.6 ke baad.",
+  "kh": "'Har chapter par chalega' ka pehla number saboot.",
   "ks": [
    "Heading chuno (12.3 ya 12.4.1) aur script ho to tags job — 10 min",
    "VM tags + film — ~4 ghante (koi code badlaav nahi)",
@@ -310,6 +415,10 @@
   "sb": "Navin ka verdict, NIYAM/STATUS mein.",
   "src": "TG-4",
   "dep": "1.11",
+  "ku": "Navin blind ya seedha dekh kar verdict deta hai.",
+  "kc": "Artifact page (review) + decision card.",
+  "kb": "1.11 aur 1.12 ke baad.",
+  "kh": "Quality ka faisla; agla charan khulta hai.",
   "ks": [
    "MP4 + for_navin list ek page par — 20 min",
    "Golden ho to blind A/B (TG-4) — 10 min",
@@ -330,12 +439,62 @@
   "sb": "12.2/12.6 par suchi; jaanbujh hataayi line pakdi jaaye.",
   "src": "Navin 22 Dec",
   "dep": "—",
+  "ku": "Writer khud jaanche ki har input ka source script mein kahin bola gaya.",
+  "kc": "molecule_hisaab + studio_script (look_again) check.",
+  "kb": "Script/tags likhne ke turant baad, self-check mein.",
+  "kh": "Phosphate jaise 'kahan se aaya' sawaal script mein hi band.",
   "ks": [
    "Hisaab ke 'pehle' molecules ki suchi har line par — 30 min",
    "Script ke pichhle text mein naam/synonym dhoondho — 45 min",
    "Writer ko sandesh 'kahan se aaya, bolo' — 15 min",
    "12.2/12.6 par suchi + jaanbujh hatayi line test — 30 min"
   ]
+ },
+ {
+  "c": "1 12.6 ki kamiyan, sab filmon ke liye hal",
+  "id": "1.15",
+  "n": "Figure crop: kitaab ki chitra se sahi hissa kaatna",
+  "k": "Kitaab ke chitra ka sirf woh hissa jo line bolti hai, code se kaat kar film/notes mein.",
+  "m": "Baat hui thi (register A), BIE mein code nahi.",
+  "h": "Kitaab padhai + film",
+  "j": "bie/brain/reading.py (figures), naya crop",
+  "r": "Har chapter",
+  "t": "Claude ~4 ghante.",
+  "sb": "12.x ke 5 chitra: sahi hissa kata.",
+  "src": "register A",
+  "dep": "—",
+  "ks": [
+   "Figure ke box reading se — 1 ghanta",
+   "Line ke shabd se hissa — 2 ghante",
+   "Test + dekhna — 1 ghanta"
+  ],
+  "ku": "Film/notes kitaab ki asli chitra ka sahi hissa dikhate hain.",
+  "kc": "reading.figures → crop (naya).",
+  "kb": "Film yojana mein jab line kitaab ki chitra maange.",
+  "kh": "Kitaab se juda, sahi chitra."
+ },
+ {
+  "c": "1 12.6 ki kamiyan, sab filmon ke liye hal",
+  "id": "1.16",
+  "n": "Chitra kaarkhana: pehle sketch, phir tasveer",
+  "k": "Tasveer maangne se pehle code ek kaccha sketch (jagah, hisse, rang) banaye; tasveer usi par.",
+  "m": "Baat hui, BIE mein nahi: tasveer line se mel nahi khaati, dobara maangni padti.",
+  "h": "Tasveer",
+  "j": "vm_image, chhaya_board, aankh",
+  "r": "Har film",
+  "t": "Claude ~1 din.",
+  "sb": "Tasveer dobara maangne ki ginti kam.",
+  "src": "register A",
+  "dep": "1.9",
+  "ks": [
+   "Sketch form — 3 ghante",
+   "vm_image ko sketch dena — 2 ghante",
+   "aankh se milan — 2 ghante"
+  ],
+  "ku": "Har nayi tasveer ek sketch se shuru hoti hai.",
+  "kc": "chhaya_board sketch → vm_image (sketch ke saath, naya).",
+  "kb": "Film stage mein, tasveer maangne se pehle.",
+  "kh": "Tasveer pehli baar mein sahi."
  },
  {
   "c": "2 Ek raasta: 12.4.2 ke passed namune",
@@ -350,6 +509,10 @@
   "sb": "Navin: namuna paas; BIE ka writer wahi fields bhar de, code jaanche.",
   "src": "ROADMAP 21 Dec 'One path'",
   "dep": "0.3",
+  "ku": "Script mein woh saare khaane jo film, game, notes ko chahiye (why-how, model, sawaal).",
+  "kc": "sawaal_suchi.json (naye fields) + skill + studio_script checks.",
+  "kb": "Har heading ki script/tags stage mein.",
+  "kh": "Aage ke hisse script se seedha data lete hain, andaaza nahi.",
   "ks": [
    "Field-suchi: hisaab, model ke hisse, conditions, prerequisites, galatfahmi, exam — 1 ghanta",
    "Claude ka namuna 12.4.2 par (demo) — 1.5 ghante",
@@ -370,6 +533,10 @@
   "sb": "Model ke niyam par science check (sach/gyaan) 0 contradictions; mutation par pakad.",
   "src": "ROADMAP 21 Dec; R1, R3, R5; PS II demo",
   "dep": "2.1",
+  "ku": "12.4.2 ka vigyan model (membrane, complexes, carriers) ek baar code mein, kai jagah istemal.",
+  "kc": "bie/brain/saancha/ (naya) + gyaan.py + hisaab.py + molecule_real.",
+  "kb": "Film/game/notes jab 12.4.2 (ya membrane wali heading) banaye.",
+  "kh": "Pehla saancha: film, game aur notes ek hi sahi model se.",
   "ks": [
    "12.4.2 ki kitaab lines aur science source suchi — 2 ghante",
    "Model data: complexes, carriers, H⁺, electron raasta, O₂, ATP synthase — 1 din",
@@ -391,6 +558,10 @@
   "sb": "Navin: namuna paas; BIE ki film blind A/B mein namune ke paas.",
   "src": "ROADMAP 21 Dec",
   "dep": "2.2, voice faisla",
+  "ku": "Film saancha se chalti hai; 'andar jao' aur Navin ki awaaz ke saath.",
+  "kc": "chhaya_film + saancha + studio_player (andar jao, naya).",
+  "kb": "Film stage mein, saancha wali heading par.",
+  "kh": "Namune jaisi film BIE khud banata hai.",
   "ks": [
    "Model events → film form (har chaal ka kaaran) — 4 ghante",
    "Tap par andar jao (andar engine se) — 3 ghante",
@@ -411,6 +582,10 @@
   "sb": "Navin verdict; play-tester clean.",
   "src": "ROADMAP 21 Dec",
   "dep": "2.2",
+  "ku": "Game mein conditions aur experiment (pehle andaaza, phir chalao).",
+  "kc": "khel.py + khel player + saancha.",
+  "kb": "Khel stage mein.",
+  "kh": "Game sirf yaad nahi, samajh jaanchta hai.",
   "ks": [
    "Conditions (O₂ hatao, poison) model par — 2 ghante",
    "Pehle andaaza, phir chalao (kh6 mechanism) — 3 ghante",
@@ -430,6 +605,10 @@
   "sb": "Navin verdict.",
   "src": "baad-ki-baatein #3; 12.6 notes ki kami",
   "dep": "2.2",
+  "ku": "Living Book Campbell ke level par: padhne layak, chitra aur sawaal ke saath.",
+  "kc": "studio_book.py + studio_book_player.html (naya roop).",
+  "kb": "Chapter ki filmon ke baad, studio book job mein.",
+  "kh": "Notes jo kitaab se behtar padhaate.",
   "ks": [
    "Campbell ke 10 blocks ka form — 3 ghante",
    "Player mein naye blocks — 1 din",
@@ -450,6 +629,10 @@
   "sb": "Navin verdict; pehli baar sahi jawab ka hissa.",
   "src": "Lakshya L9; doubt demo",
   "dep": "2.2, 2.3",
+  "ku": "Bachcha film/game/notes mein tap karke level 1–2 ki madad paata hai.",
+  "kc": "studio_player (tap) + saancha model + script ki why-how chain.",
+  "kb": "Jab bachcha kisi cheez par tap kare.",
+  "kh": "Har bachche ko apne level ka samjhaav.",
   "ks": [
    "Level 1: tap par naam aur id (vastu-kosh) — 3 ghante",
    "Level 2: doubt par film ruke, model se kadam — 4 ghante",
@@ -469,6 +652,10 @@
   "sb": "Navin verdict.",
   "src": "Lakshya L7; ankahi 9",
   "dep": "2.3",
+  "ku": "Ek aur bhasha mein poori heading (film, awaaz, timing).",
+  "kc": "studio_dub + studio_voice + studio_film timing.",
+  "kb": "Heading ke pass hone ke baad, dub job mein.",
+  "kh": "Doosri bhasha ke bachche ke liye wahi film.",
   "ks": [
    "Script/labels doosri bhasha (dub) — 1 ghanta",
    "Layout aur timing dobara — 2 ghante",
@@ -489,6 +676,10 @@
   "sb": "Navin verdict.",
   "src": "ROADMAP 21 Dec point 1",
   "dep": "2.1",
+  "ku": "Exam ke dhang ke sawaal aur question bank, heading se jude.",
+  "kc": "studio_pyq + pyq_* + khel (challenge).",
+  "kb": "Heading ke baad pyq job mein; khel challenge mein.",
+  "kh": "Padhai ke baad exam ki taiyaari ek jagah.",
   "ks": [
    "Pattern (NEET/board) ke sawaal ka form — 2 ghante",
    "PYQ models se jawab jaanch — 3 ghante",
@@ -508,6 +699,10 @@
   "sb": "BIE ka output blind mein namune ke barabar.",
   "src": "CLAUDE.md learning track",
   "dep": "2.1–2.8",
+  "ku": "Namune ka har hissa BIE ke stage se bane, haath se nahi.",
+  "kc": "VM stages (script, tags, film, khel, studio).",
+  "kb": "Charan 2 ke ant mein, ek heading par poori raah.",
+  "kh": "Ek button wali raah ka pehla poora saboot.",
   "ks": [
    "Har namune ke baad uska BIE stage chalao — har hisse 2 ghante",
    "Blind A/B namune ke saath — 30 min",
@@ -533,7 +728,11 @@
    "Writer ka task aur example",
    "Code check: har judna/badlav input ka 'kahan se'",
    "12.4.2 par BIE ka writer"
-  ]
+  ],
+  "ku": "Har line ki why-how chain data ki tarah likhi jaati hai, film usse 'kyon' dikhati hai.",
+  "kc": "sawaal_suchi.json (field naya) → vm_claude_tags → molecule_hisaab → studio_script checks.",
+  "kb": "Tags stage mein har heading par.",
+  "kh": "'Kyon aur kaise' script aur chhaya dono mein; Navin ki 22 Dec ki baat poori."
  },
  {
   "c": "2 Ek raasta: 12.4.2 ke passed namune",
@@ -548,11 +747,108 @@
   "sb": "12.2 line 31 par tap: ATP → ADP aur phosphate glucose par.",
   "src": "Navin 22 Dec; PR #536 said-only filter",
   "dep": "2.10",
+  "ku": "Jo line nahi bolti par zaroori hai, woh tap par khulne wali parat mein.",
+  "kc": "chhaya_film.by_hisaab (unsaid ko layer mein, naya) + studio_player (tap).",
+  "kb": "Film form mein; bachcha tap kare tab dikhe.",
+  "kh": "Screen bhari nahi, gehrai bhi bachi.",
   "ks": [
    "Unsaid hisaab ko layer mein (by_hisaab) — 3 ghante",
    "Player mein tap → chhota drishya → wapas — 4 ghante",
    "12.2 line 31 par test — 1 ghanta"
   ]
+ },
+ {
+  "c": "2 Namune se BIE",
+  "id": "2.12",
+  "n": "Living Book page (Campbell level) poora",
+  "k": "studio_book.py abhi sirf Asha/Dev/Teacher scene banata hai. Living Book: heading ke notes, chitra, sawaal aur film ke pal ek padhne layak page.",
+  "m": "Navin ne Chapter 12 ka material ChatGPT Living Book ke liye maanga (22 Dec); BIE khud nahi bana sakta.",
+  "h": "Living Book",
+  "j": "bie/brain/studio_book.py, naya player",
+  "r": "Har heading",
+  "t": "Claude ~1 din (code), VM ~1 ghanta per chapter.",
+  "sb": "12.6 ka Living Book page bane; Navin ka verdict.",
+  "src": "register A; Navin 22 Dec 08:50",
+  "dep": "2.5",
+  "ks": [
+   "Page ka dhaancha (Navin se poochh kar) — 1 ghanta",
+   "studio_book mein naya form — 3 ghante",
+   "Player — 3 ghante",
+   "12.6 par chalana — 1 ghanta"
+  ],
+  "ku": "Bachcha heading ke baad notes padhta hai, chitra aur sawaal ke saath.",
+  "kc": "studio_book (naya form) → studio_book_player.html.",
+  "kb": "Heading ki film ke baad, studio book job.",
+  "kh": "Notes BIE khud banata hai."
+ },
+ {
+  "c": "2 Namune se BIE",
+  "id": "2.13",
+  "n": "Heading ka review page: saare output ek jagah",
+  "k": "Script, chhaya, film, khel, notes, naap — ek heading ka sab ek page par Navin ke liye.",
+  "m": "Baat hui (register A), page nahi bana; Navin har cheez alag dhoondhte.",
+  "h": "Review",
+  "j": "naya tools/heading_page.py (purane p1_review_page se seekh)",
+  "r": "Har heading",
+  "t": "Claude ~4 ghante.",
+  "sb": "12.6 ka page; Navin ek link se sab dekhe.",
+  "src": "register A",
+  "dep": "—",
+  "ks": [
+   "Data ikattha — 1.5 ghante",
+   "Page — 2 ghante",
+   "12.6 par — 30 min"
+  ],
+  "ku": "Navin ek link kholta hai aur heading ka sab dekhta hai.",
+  "kc": "python -B tools/heading_page.py <run> (naya).",
+  "kb": "Har heading ke ant mein.",
+  "kh": "Verdict tez aur saaf."
+ },
+ {
+  "c": "2 Namune se BIE",
+  "id": "2.14",
+  "n": "'Kyon nahi' ke tulna (contrast) line mein",
+  "k": "Jahan zaroori ho, script 'yeh kyon nahi hota' wala tulna bhi rakhe; chhaya use dikhaye.",
+  "m": "Baat hui, BIE mein field nahi.",
+  "h": "Script + chhaya",
+  "j": "sawaal_suchi.json, skill",
+  "r": "Har heading",
+  "t": "Claude ~2 ghante.",
+  "sb": "Namune ki heading mein contrast line.",
+  "src": "register A",
+  "dep": "2.10",
+  "ks": [
+   "Field — 1 ghanta",
+   "Skill mein niyam — 30 min",
+   "Test — 30 min"
+  ],
+  "ku": "Writer tulna likhta hai, film use dikhati hai.",
+  "kc": "sawaal_suchi (contrast field, naya) → chhaya_film.",
+  "kb": "Tags stage mein.",
+  "kh": "Galat-fehmi pehle hi tootti hai."
+ },
+ {
+  "c": "2 Namune se BIE",
+  "id": "2.15",
+  "n": "10th-pass review ki code parat",
+  "k": "AI student aur doosre reviewer se pehle code ki jaanch ki parat (design v2 padav 2a) poori.",
+  "m": "studio_student hai par code parat adhoori.",
+  "h": "Review",
+  "j": "bie/brain/studio_student.py",
+  "r": "Har film",
+  "t": "Claude ~4 ghante.",
+  "sb": "Code parat ki ginti report mein.",
+  "src": "register A",
+  "dep": "—",
+  "ks": [
+   "Code checks ek jagah — 2 ghante",
+   "Report — 1 ghanta",
+   "Test — 1 ghanta"
+  ],
+  "ku": "AI review se pehle code saari aasaan galtiyan pakad leta hai.",
+  "kc": "studio_student (code layer, naya).",
+  "kb": "Review job se pehle.",
+  "kh": "AI review sasta aur kam."
  },
  {
   "c": "3 Speed aur kharcha",
@@ -567,6 +863,10 @@
   "sb": "Blind mein lean ≥ new; token −60% se zyada.",
   "src": "STATUS 20–21 Dec; S-18",
   "dep": "0.3",
+  "ku": "Lean writer (kam token) production ka raasta bane.",
+  "kc": "tools/vm_claude.py (lean mode).",
+  "kb": "Har script job par.",
+  "kh": "Script sasti aur tez, quality wahi.",
   "ks": [
    "Lean ki 12.4.1 wali kamiyan likho — 1 ghanta",
    "Teacher brief + jaanch theek — 3 ghante",
@@ -588,6 +888,10 @@
   "sb": "Plan+place −40%.",
   "src": "t1b/t1c naap (19 Dec)",
   "dep": "—",
+  "ku": "Film yojana ke prompt mein format pehle se, kam token.",
+  "kc": "vm_claude_film.plan_task / command.",
+  "kb": "Har film job par.",
+  "kh": "Film ka kharcha kam.",
   "ks": [
    "Formats/maps ka roop maker ke message mein — 1.5 ghante",
    "Ek heading par plan+place token naap — VM 1 ghanta",
@@ -607,6 +911,10 @@
   "sb": "Ek game par review 0 aur faults wahi pakde.",
   "src": "STATUS 19 Dec",
   "dep": "0.3",
+  "ku": "Game ki galti code pakde, AI review kam.",
+  "kc": "vm_claude_khel + khel_play + khel_eye_test.",
+  "kb": "Har khel job par.",
+  "kh": "Game sasta aur pakka.",
   "ks": [
    "Game ki aankh + tester kya pakadte, review kya — 3 ghante",
    "Review sirf naye kind par — 3 ghante",
@@ -626,6 +934,10 @@
   "sb": "Test job ka samay −20%.",
   "src": "12.6 w11 naap",
   "dep": "—",
+  "ku": "MP4 banane ka samay naapna aur kam karna.",
+  "kc": "film_render.py (job field mp4).",
+  "kb": "Film ke ant mein, jab MP4 maanga.",
+  "kh": "MP4 jaldi.",
   "ks": [
    "Test jobs mein mp4:false default — 20 min",
    "Decode sirf naye shot par — 30 min",
@@ -645,6 +957,10 @@
   "sb": "12.6 ka naap page.",
   "src": "Lakshya 21 Dec",
   "dep": "—",
+  "ku": "Har run ka token, samay aur hafte ka % ek jagah.",
+  "kc": "tools/istemal.py ya tools/naap.py (naya).",
+  "kb": "Har VM run ke ant mein.",
+  "kh": "Kharche ka saaf hisaab har heading ka.",
   "ks": [
    "SUMMARY se heading ke token/samay/% — 1 ghanta",
    "Page (12.6 ka naap) — 1 ghanta"
@@ -663,6 +979,10 @@
   "sb": "Ek chapter bina haath ke queue.",
   "src": "baad-ki-baatein #1",
   "dep": "Charan 2",
+  "ku": "Kitaab do, sutradhar khud jobs line se lagaye (script → tags → film → khel).",
+  "kc": "tools/codex_vm.py (sutradhar, naya).",
+  "kb": "Jab Navin ek kitaab/chapter chalaane ko kahe.",
+  "kh": "Ek button ki raah.",
   "ks": [
    "Kitaab → heading jobs ki suchi — 3 ghante",
    "Ek khatam → agla queue (do workers) — 4 ghante",
@@ -683,6 +1003,10 @@
   "sb": "Wahi galti dobara nahi.",
   "src": "W7",
   "dep": "—",
+  "ku": "Production mein dikhi har galti ek code check banti hai.",
+  "kc": "tools/film_faults.py + studio_film checks.",
+  "kb": "Har galti dikhne ke baad (seekh → BIE).",
+  "kh": "Wahi galti dobara nahi aati.",
   "ks": [
    "Run ke problems + dekh ki nayi galti suchi — 20 min",
    "film_faults mein jaati + test (galat par pakde, golden par chup) — 30 min",
@@ -702,6 +1026,10 @@
   "sb": "12.2/12.6 chhaya par 0 jhoothe aur jaanbujh galti pakde.",
   "src": "12.2/12.6 chhaya",
   "dep": "—",
+  "ku": "Chhaya ke molecule ki science aage tak jaanch.",
+  "kc": "molecule_hisaab.py + hisaab.py.",
+  "kb": "Tags stage ke baad.",
+  "kh": "Galat vigyan film tak nahi pahunchta.",
   "ks": [
    "OPSIN se poora formula vs sutra — 1 ghanta",
    "Charge aur proton/electron hisaab — 1 ghanta",
@@ -721,11 +1049,61 @@
   "sb": "Niyam par 0 contradiction.",
   "src": "ROADMAP 21 Dec track 3",
   "dep": "2.2",
+  "ku": "Saancha ke niyam kitaab aur vigyan se jaanche.",
+  "kc": "saancha/ (naya) + gyaan.py.",
+  "kb": "Har naya saancha banne par.",
+  "kh": "Saancha galat nahi dikhata.",
   "ks": [
    "Har niyam ka source (kitaab line, science) — 1 ghanta",
    "sach/gyaan jaanch — 1 ghanta",
    "Dependency: fact badle to outputs dobara — 1 ghanta"
   ]
+ },
+ {
+  "c": "4 Jaanch",
+  "id": "4.4",
+  "n": "Bola hua disha/rang vs screen (spoken vs screen check)",
+  "k": "Line 'baayen', 'laal', 'upar' bole to screen par wahi ho; code se jaanch.",
+  "m": "Galti-suchi mein planned, film_faults mein nahi (register A).",
+  "h": "Film checks",
+  "j": "tools/film_faults.py, studio_film",
+  "r": "Har film",
+  "t": "Claude ~3 ghante.",
+  "sb": "Ulta disha wala test laal.",
+  "src": "register A (film_faults ke 28 functions)",
+  "dep": "—",
+  "ks": [
+   "Shabd suchi (disha, rang) — 1 ghanta",
+   "Screen se milan — 1.5 ghante",
+   "Test — 30 min"
+  ],
+  "ku": "Film check bole hue disha/rang ko screen se milata hai.",
+  "kc": "film_faults.spoken_vs_screen (naya).",
+  "kb": "Har film check mein.",
+  "kh": "Bola kuch, dikha kuch — band."
+ },
+ {
+  "c": "4 Jaanch",
+  "id": "4.5",
+  "n": "Padhne ka samay aur hisson ki ginti ki table",
+  "k": "Screen ke text ko padhne ka samay line ke samay se kam na ho; hisson ki ginti table se mile.",
+  "m": "Planned checks (bahi-khata, reading time, part-count) film_faults mein nahi.",
+  "h": "Film checks",
+  "j": "tools/film_faults.py",
+  "r": "Har film",
+  "t": "Claude ~3 ghante.",
+  "sb": "Tez text wala test laal.",
+  "src": "register A",
+  "dep": "—",
+  "ks": [
+   "Reading time — 1.5 ghante",
+   "Part-count table — 1 ghanta",
+   "Test — 30 min"
+  ],
+  "ku": "Check batata hai kaun sa text padhne ka samay nahi deta.",
+  "kc": "film_faults.reading_time / part_count (naya).",
+  "kb": "Har film check mein.",
+  "kh": "Bachcha text padh paata hai."
  },
  {
   "c": "5 Bana par nahi chala: wire ya retire",
@@ -740,6 +1118,10 @@
   "sb": "ISTEMAL: in files ke functions chale.",
   "src": "Istemal: 82 brain files 0",
   "dep": "0.3",
+  "ku": "Script stage ke register (kitaab-jaanch) sach mein chale, uska saboot.",
+  "kc": "vm_claude.write_jaanch + script_writer_check.",
+  "kb": "Har script job par.",
+  "kh": "Jaanch likhi par chali nahi wali baat khatam.",
   "ks": [
    "Ek script job ke baad ISTEMAL padho — 15 min",
    "Na chale register ko wire (vm_claude/script_writer_check) — 1 ghanta har ek",
@@ -759,6 +1141,10 @@
   "sb": "Har file ka haal: live / reuse / retired.",
   "src": "Istemal",
   "dep": "2.2",
+  "ku": "Purane dikhane ke engine (Oct–Nov) ka faisla: rakho, jodo ya retire.",
+  "kc": "docs/roadmap/TARAZU.md + engines.RETIRED_MODULES.",
+  "kb": "Ek baar, Navin ke faisle ke baad.",
+  "kh": "Code saaf; do raaste nahi.",
   "ks": [
    "Har file ka live/reuse/retired faisla — 2 ghante",
    "TARAZU + engines.RETIRED_MODULES note — 1 ghanta"
@@ -777,6 +1163,10 @@
   "sb": "Har file ka haal.",
   "src": "Istemal; TARAZU",
   "dep": "2.4, 2.5",
+  "ku": "Purane game aur notes raaste ka faisla.",
+  "kc": "khel.py + studio_book.py.",
+  "kb": "Ek baar.",
+  "kh": "Ek hi game aur notes raasta.",
   "ks": [
    "Purane game/notes se kaam ki cheez (teen gehraai, source pages) — 1 ghanta",
    "Baaki retired note — 1 ghanta"
@@ -795,6 +1185,10 @@
   "sb": "Chapter 13 ka naksha ISTEMAL ke saath.",
   "src": "Istemal",
   "dep": "0.3",
+  "ku": "Samajh stage ka purana loop (understanding, naksha, lesson...) ka faisla.",
+  "kc": "understanding.py + studio_naksha.py + explanations.py.",
+  "kb": "Ek baar.",
+  "kh": "Purana kaam ya to nayi raah mein, ya retire.",
   "ks": [
    "Chapter 13 ka understand + naksha job — VM 1 ghanta",
    "lesson.py retire note — 30 min",
@@ -814,6 +1208,10 @@
   "sb": "Register mein haal badla.",
   "src": "Istemal",
   "dep": "—",
+  "ku": "Chhoti cheezein (graph_data bug, part_bend, film_review...) theek ya retire.",
+  "kc": "Har file ka apna PR.",
+  "kb": "Jab us hisse ki zaroorat ho, ya safai ke din.",
+  "kh": "Chhupe bug band.",
   "ks": [
    "Har chhoti file ka faisla (graph_data, part_bend, film_review, dikhana, band, cost, PYQ) — 2 ghante"
   ]
@@ -835,7 +1233,11 @@
    "Suchi file-wise padho — 1 ghanta",
    "CLI/getattr wale ko test do — 30 min",
    "Baaki retired note — 30 min"
-  ]
+  ],
+  "ku": "Jinhe koi nahi bulata woh 112 functions: jodo, test do ya hatao.",
+  "kc": "register ka callers.json se suchi; har file ka PR.",
+  "kb": "Safai ke din; naya kaam usi file mein ho tab.",
+  "kh": "Murda code kam."
  },
  {
   "c": "5 Bana par nahi chala: wire ya retire",
@@ -855,7 +1257,34 @@
    "TARAZU faisle se tulna — 2 ghante",
    "Naya faisla + Navin ke liye card jahan retire — 1.5 ghante",
    "Docs PR — 30 min"
-  ]
+  ],
+  "ku": "Purane 26 packages ka aaj ke hisaab se faisla.",
+  "kc": "TARAZU.md + register ka 'Purana BIE' tab.",
+  "kb": "Ek baar, Navin ke faisle ke baad.",
+  "kh": "Purana BIE ka saaf haal."
+ },
+ {
+  "c": "5 Neev ki safai",
+  "id": "5.8",
+  "n": "graph_data ka galat curve (temperature → Biology curve)",
+  "k": "graph_data.find 'temperature' shabd dekh kar Biology ka temperature curve chun leta hai; Astra ka point4.patch laga nahi. Shabd ke saath subject aur line ka arth bhi dekhe.",
+  "m": "Galat graph bachche ko galat sikhata hai; Astra ne 17 Dec ko pakda, abhi bhi BIE mein.",
+  "h": "Film (graph)",
+  "j": "bie/brain/graph_data.py (find)",
+  "r": "Har film jismein graph",
+  "t": "Claude ~1 ghanta (test + sudhaar).",
+  "sb": "Test: Physics line 'temperature' par Biology curve nahi.",
+  "src": "Astra point 4; register A (22 Dec code jaanch)",
+  "dep": "—",
+  "ks": [
+   "Test likho (galat curve wala case) — 20 min",
+   "find mein subject + line ka arth — 30 min",
+   "Pass outputs dobara — 10 min"
+  ],
+  "ku": "Film mein jab line ko graph chahiye, sahi curve chuna jaata hai.",
+  "kc": "graph_data.find(line, subject) (subject naya).",
+  "kb": "Film form mein, graph wali line par.",
+  "kh": "Galat curve band."
  },
  {
   "c": "6 Kitabein aur courses (jahan zaroorat)",
@@ -870,6 +1299,10 @@
   "sb": "Biology ke 19 khaka ki faults ka code se pakad %.",
   "src": "SAB 'When each part is needed'",
   "dep": "—",
+  "ku": "Biology ka SAB 2d hissa (tathya, jeev, mel, rang) chale.",
+  "kc": "tathya, jeev, mel, rang_kunji (kitaab-jaanch).",
+  "kb": "Script stage se pehle har Biology chapter par.",
+  "kh": "Writer ko kitaab ki kamiyan pehle se pata.",
   "ks": [
    "R6 naam/taxonomy Biology par (jeev) — 2 ghante",
    "R5 sourced facts + species-verified tasveer — 3 ghante",
@@ -890,6 +1323,10 @@
   "sb": "Golden heading paas.",
   "src": "SAB 2d iv",
   "dep": "Charan 7",
+  "ku": "Har subject ke line kinds chhaya ke sawaalon mein.",
+  "kc": "sawaal_suchi.json + chhaya_film.",
+  "kb": "Tags stage mein, naye subject par.",
+  "kh": "Physics/Chemistry ki lines bhi sahi dikhti hain.",
   "ks": [
    "Subject ke kinds sawaal-suchi mein — 4 ghante",
    "Film code mein — 4 ghante",
@@ -909,6 +1346,10 @@
   "sb": "Licence record + ek film.",
   "src": "SAB 2d iii",
   "dep": "Navin: India boundary source",
+  "ku": "Data aur libraries (45) licence ke saath almaari mein.",
+  "kc": "bie/toolbox/licence_policy.json + almaari.",
+  "kb": "Jab subject ko us data ki zaroorat ho.",
+  "kh": "Sahi data se sahi graph/naksha.",
   "ks": [
    "Source ka licence record — 30 min",
    "Almaari mein jodna — 2 ghante",
@@ -928,6 +1369,10 @@
   "sb": "Har course ke A/I/I + experiments + parked list.",
   "src": "SUCHI.md 18 Dec",
   "dep": "—",
+  "ku": "Courses ke (a)–(d) sawaal (Application, Innovation, Invention) poore.",
+  "kc": "SEEKH_LOG register.",
+  "kb": "Research ke waqt.",
+  "kh": "Nayi seekh BIE mein.",
   "ks": [
    "Har course: A/I/I sawaal — 2 ghante",
    "Ek chhota experiment — 4 ghante",
@@ -951,7 +1396,11 @@
    "95 'milte-julte' ko jaancho: sach mein poora? — 2 ghante",
    "172 ko subject + TAIYAARI kram mein — 1 ghanta",
    "Har subject ke pehle chapter ki suchi mein — 30 min"
-  ]
+  ],
+  "ku": "172 MISSING auzaar mein se zaroori wale banana.",
+  "kc": "register 'Kitaab ke item' (T) se suchi; har auzaar ka PR.",
+  "kb": "Jab chapter ko us auzaar ki zaroorat ho.",
+  "kh": "Kitaab ki har cheez dikhane ka auzaar."
  },
  {
   "c": "6 Kitabein aur courses (jahan zaroorat)",
@@ -970,7 +1419,35 @@
    "Item → script line milaan (naam/shabd) — 2 ghante",
    "Chapter 12 ki 9 scripts par naap — 1 ghanta",
    "Writer ko chhoote item ka sandesh — 1 ghanta"
-  ]
+  ],
+  "ku": "Writer ke 441 items aur 84 kitaab galtiyan script mein sach mein sambhali gayin ya nahi, naap.",
+  "kc": "tools/script_writer_check.py + kitab_jaanch.for_heading.",
+  "kb": "Har script ke baad.",
+  "kh": "Kitaab ki galti bachche tak nahi."
+ },
+ {
+  "c": "6 Kitaab ki jaanch",
+  "id": "6.7",
+  "n": "Jaanch library: SymPy, Pint, Z3 aur data sources",
+  "k": "SymPy toolbox mein pinned par jaanch mein istemal nahi; Pint, Z3 nahi. Ganit, unit aur tark ki jaanch inse.",
+  "m": "Baat hui (register A, C), BIE mein nahi.",
+  "h": "Kitaab-jaanch",
+  "j": "ank.py, hisaab.py, gyaan.py",
+  "r": "Har chapter",
+  "t": "Claude ~1 din (licence + test).",
+  "sb": "Unit galti Pint se pakdi; samikaran SymPy se.",
+  "src": "register A, C",
+  "dep": "Licence (Navin)",
+  "ks": [
+   "Licence jaanch — 1 ghanta",
+   "Pint units — 3 ghante",
+   "SymPy samikaran — 3 ghante",
+   "Z3 (zaroorat ho to) — baad mein"
+  ],
+  "ku": "Kitaab-jaanch ganit/unit ko library se pakki jaanchti hai.",
+  "kc": "ank.check_units (Pint), hisaab.solve (SymPy) (naya).",
+  "kb": "Script stage se pehle.",
+  "kh": "Ganit ki galti code se pakdi."
  },
  {
   "c": "7 Doosre subjects: 2-2 chapter",
@@ -985,6 +1462,10 @@
   "sb": "Golden heading paas.",
   "src": "TAIYAARI",
   "dep": "Charan 2",
+  "ku": "Physics: graph aur asli niyam se chalti cheezein.",
+  "kc": "film_bridge + sim engine (naya) + ank.py.",
+  "kb": "Physics chapter ki film mein.",
+  "kh": "Physics bhi sahi chalti hai.",
   "ks": [
    "Navin 2 chapter chunein — Navin",
    "Bridge graph/wave/orbit film mein — 1 din",
@@ -1006,6 +1487,10 @@
   "sb": "Golden heading paas.",
   "src": "TAIYAARI",
   "dep": "Charan 2",
+  "ku": "Chemistry: banawat aur reaction sahi.",
+  "kc": "pyq_chem + molecule_real + molecule_hisaab.",
+  "kb": "Chemistry chapter ki film mein.",
+  "kh": "Reaction screen par sach.",
   "ks": [
    "N-chem (Lewis, VSEPR, curly arrow) pyq_chem se — 2 din",
    "molecule_hisaab poora — 1 din",
@@ -1025,6 +1510,10 @@
   "sb": "Golden heading paas.",
   "src": "TAIYAARI",
   "dep": "Navin: Survey of India source",
+  "ku": "Geography: naksha aur hawa-paani.",
+  "kc": "toolbox geo blocks (+ data).",
+  "kb": "Geography chapter ki film mein.",
+  "kh": "Naksha sahi data se.",
   "ks": [
    "India boundary source (Navin) — Navin",
    "N-imap — 2 din",
@@ -1045,6 +1534,10 @@
   "sb": "Har chapter ka naap.",
   "src": "Lakshya",
   "dep": "Charan 1–3",
+  "ku": "Biology chapter dar chapter poori raah.",
+  "kc": "VM jobs (sutradhar ke baad ek button).",
+  "kb": "Charan 1–3 ke baad.",
+  "kh": "Biology ka poora course.",
   "ks": [
    "Chapter ki script (lean/new) — VM ~1 ghanta (lakshya)",
    "Chhaya + films — VM",
@@ -1065,6 +1558,10 @@
   "sb": "Naap hamesha ke liye darj.",
   "src": "Lakshya Suchi",
   "dep": "8.1 rehearsal",
+  "ku": "Class 12 ka chhupa material ek baar, bina tayyari ke.",
+  "kc": "band.py (taala khulna Navin ke kehne par).",
+  "kb": "Jab Navin kahe.",
+  "kh": "'Har chapter par chalega' ka asli number.",
   "ks": [
    "Naap ke niyam tay (pehli koshish, insaan kitni baar, repair, samay, kharcha) — 2 ghante",
    "Rehearsal (Class 11 ka unseen hissa) — 1 din",
@@ -1084,6 +1581,10 @@
   "sb": "NIYAM/STATUS mein darj.",
   "src": "CLAUDE.md",
   "dep": "—",
+  "ku": "Navin ke saare khule faisle ek jagah.",
+  "kc": "Decision cards.",
+  "kb": "Har report ke saath.",
+  "kh": "Kaam faisle par nahi atakta.",
   "ks": [
    "Faisle ek card par (2–4 options) jab kaam unpar ruke — 10 min har ek",
    "Jawab NIYAM/STATUS mein — 15 min"
@@ -1107,7 +1608,11 @@
    "413 units se asli verdict chhaanto — 2 ghante",
    "Data bank index mein jodna — 1 ghanta",
    "Aage har verdict par khud — 30 min"
-  ]
+  ],
+  "ku": "Navin ka har verdict (haan/na + kaaran) machine record mein.",
+  "kc": "data_bank index (verdict field, naya).",
+  "kb": "Har verdict ke turant baad.",
+  "kh": "BIE apne verdict se seekh sakta hai."
  },
  {
   "c": "A Ankahi baatein (4 Dec) ka haal",
@@ -1122,6 +1627,10 @@
   "sb": "Image limit ka number.",
   "src": "register.md ankahi 1",
   "dep": "—",
+  "ku": "Ek kitaab mein kitni tasveerein, kitna kharcha, pehle se tay.",
+  "kc": "vm_image + almaari (budget, naya).",
+  "kb": "Har tasveer maangne se pehle.",
+  "kh": "Kharcha kaabu mein.",
   "ks": [
    "Plan ki image limit naapo — 30 min",
    "Almaari reuse % — 30 min"
@@ -1140,6 +1649,10 @@
   "sb": "Kitaab ka kosh.",
   "src": "ankahi 2",
   "dep": "—",
+  "ku": "Awaaz ka budget aur uchcharan-kosh.",
+  "kc": "uchharan.py.",
+  "kb": "Awaaz banane se pehle.",
+  "kh": "Sahi uchcharan, kaabu mein kharcha.",
   "ks": [
    "Uchharan-kosh kitaab bhar mein — 2 ghante",
    "90 ghante narration ka samay/kharcha — 1 ghanta"
@@ -1158,6 +1671,10 @@
   "sb": "Ek fix par rebuild ka samay.",
   "src": "ankahi 4",
   "dep": "—",
+  "ku": "Sirf jo badla wahi dobara bane.",
+  "kc": "film_build + studio_voice (cache, naya).",
+  "kb": "Har re-build par.",
+  "kh": "Samay aur kharcha bachta hai.",
   "ks": [
    "Awaaz ka content cache — 2 ghante",
    "Rebuild samay naap — 1 ghanta"
@@ -1176,6 +1693,10 @@
   "sb": "Navin ek page par sab dekhein.",
   "src": "ankahi 7, 17",
   "dep": "3.6",
+  "ku": "Navin ka review load naapna aur progress page.",
+  "kc": "Naya page.",
+  "kb": "Har hafte.",
+  "kh": "Navin ka samay bachta hai.",
   "ks": [
    "Review sampling ka niyam — 2 ghante",
    "Progress page (kitaab/heading kahan) — 6 ghante"
@@ -1194,6 +1715,10 @@
   "sb": "Entry test ka number.",
   "src": "ankahi 13",
   "dep": "—",
+  "ku": "Model badle to ek entry test pehle.",
+  "kc": "film_brain + tests.",
+  "kb": "Model badalne se pehle.",
+  "kh": "Naye model se quality nahi girti.",
   "ks": [
    "Golden heading entry test script — 2 ghante",
    "Model badlav par chalana — 1 ghanta"
@@ -1212,6 +1737,10 @@
   "sb": "Size table.",
   "src": "ankahi 11, 12",
   "dep": "—",
+  "ku": "Film page ka size aur storage naapna, ghataana.",
+  "kc": "studio_film.html.",
+  "kb": "Har film page banne par.",
+  "kh": "Phone par tez khulta.",
   "ks": [
    "20 minute HTML ka size — 30 min",
    "Storage plan (paisa Navin) — 30 min"
@@ -1230,6 +1759,10 @@
   "sb": "Experiment ka naap SEEKH_LOG research register mein (18 khaane, fail bhi saboot).",
   "src": "Kahan se: Claude",
   "dep": "Kram: ROADMAP",
+  "ku": "BIE ki padhai se page wapas bana kar asli page se milao; farak = jo BIE ne nahi padha.",
+  "kc": "reading.py ke baad ek naya check (naya).",
+  "kb": "Har nayi kitaab padhne ke baad.",
+  "kh": "Padhai ki chhooti cheez pakdi jaati hai.",
   "ks": [
    "Hypothesis aur baseline likho (SEEKH register) — 20 min",
    "Sabse chhota experiment chalao — kadam ke samay jitna",
@@ -1250,6 +1783,10 @@
   "sb": "Experiment ka naap SEEKH_LOG research register mein (18 khaane, fail bhi saboot).",
   "src": "Kahan se: Claude",
   "dep": "Kram: ROADMAP",
+  "ku": "Text layer aur OCR dono, farak par jhanda.",
+  "kc": "reading.py + vm_tesseract.",
+  "kb": "Har page padhte waqt.",
+  "kh": "Galat padha shabd pakda jaata hai.",
   "ks": [
    "Hypothesis aur baseline likho (SEEKH register) — 20 min",
    "Sabse chhota experiment chalao — kadam ke samay jitna",
@@ -1270,6 +1807,10 @@
   "sb": "Experiment ka naap SEEKH_LOG research register mein (18 khaane, fail bhi saboot).",
   "src": "Kahan se: Claude",
   "dep": "Kram: ROADMAP",
+  "ku": "OPSIN naam, units se physics samikaran, atom se reaction ka balance.",
+  "kc": "rasayan.py, ank.py, hisaab.py.",
+  "kb": "Kitaab-jaanch mein.",
+  "kh": "Vigyan ki galti code pakadta hai.",
   "ks": [
    "Hypothesis aur baseline likho (SEEKH register) — 20 min",
    "Sabse chhota experiment chalao — kadam ke samay jitna",
@@ -1290,6 +1831,10 @@
   "sb": "Experiment ka naap SEEKH_LOG research register mein (18 khaane, fail bhi saboot).",
   "src": "Kahan se: Claude",
   "dep": "Kram: ROADMAP",
+  "ku": "Bold shabd se har heading ki jaanch: script ne sab liye?",
+  "kc": "script_writer_check (kitab_bold.json).",
+  "kb": "Har script ke baad.",
+  "kh": "Zaroori shabd chhoot-ta nahi.",
   "ks": [
    "Ho gaya (PR #447): bold terms har heading ki writer check mein"
   ]
@@ -1307,6 +1852,10 @@
   "sb": "Experiment ka naap SEEKH_LOG research register mein (18 khaane, fail bhi saboot).",
   "src": "Kahan se: Claude, Astra",
   "dep": "Kram: ROADMAP",
+  "ku": "Bold shabd, heading, prerequisite se kitaab ka concept-jaal.",
+  "kc": "Naya module (concept graph).",
+  "kb": "Kitaab padhne ke baad.",
+  "kh": "Kya pehle padhana hai, code jaanta hai.",
   "ks": [
    "Hypothesis aur baseline likho (SEEKH register) — 20 min",
    "Sabse chhota experiment chalao — kadam ke samay jitna",
@@ -1327,6 +1876,10 @@
   "sb": "Experiment ka naap SEEKH_LOG research register mein (18 khaane, fail bhi saboot).",
   "src": "Kahan se: Course VCD",
   "dep": "Kram: ROADMAP",
+  "ku": "Har frame ka code se naap (padhne layak, bheed, nazar).",
+  "kc": "film_look + aankh.",
+  "kb": "Har film ke baad.",
+  "kh": "Film ki look ka number.",
   "ks": [
    "Hypothesis aur baseline likho (SEEKH register) — 20 min",
    "Sabse chhota experiment chalao — kadam ke samay jitna",
@@ -1347,6 +1900,10 @@
   "sb": "Experiment ka naap SEEKH_LOG research register mein (18 khaane, fail bhi saboot).",
   "src": "Kahan se: Course CG",
   "dep": "Kram: ROADMAP",
+  "ku": "Code se 3D/2.5D scene, render ke bina.",
+  "kc": "film_3d / models3d.",
+  "kb": "Andar ki duniya wali line par.",
+  "kh": "Andar jao bina mehenge render ke.",
   "ks": [
    "Hypothesis aur baseline likho (SEEKH register) — 20 min",
    "Sabse chhota experiment chalao — kadam ke samay jitna",
@@ -1367,6 +1924,10 @@
   "sb": "Experiment ka naap SEEKH_LOG research register mein (18 khaane, fail bhi saboot).",
   "src": "Kahan se: Course DL4CV",
   "dep": "Kram: ROADMAP",
+  "ku": "Apni chhoti vision model aankh.",
+  "kc": "Naya (local model).",
+  "kb": "Har frame jaanch mein.",
+  "kh": "AI review sasta.",
   "ks": [
    "Hypothesis aur baseline likho (SEEKH register) — 20 min",
    "Sabse chhota experiment chalao — kadam ke samay jitna",
@@ -1387,6 +1948,10 @@
   "sb": "Experiment ka naap SEEKH_LOG research register mein (18 khaane, fail bhi saboot).",
   "src": "Kahan se: Course Geometric Algorithms",
   "dep": "Kram: ROADMAP",
+  "ku": "Ek placement engine sab ke liye.",
+  "kc": "jagah.py.",
+  "kb": "Har shot.",
+  "kh": "Shabd/teer/naam takraate nahi.",
   "ks": [
    "Hypothesis aur baseline likho (SEEKH register) — 20 min",
    "Sabse chhota experiment chalao — kadam ke samay jitna",
@@ -1407,6 +1972,10 @@
   "sb": "Experiment ka naap SEEKH_LOG research register mein (18 khaane, fail bhi saboot).",
   "src": "Kahan se: Claude",
   "dep": "Kram: ROADMAP",
+  "ku": "Alag level ke AI bachche film dekhein, doubt poochhein.",
+  "kc": "studio_student.",
+  "kb": "Film ke baad review mein.",
+  "kh": "Kahan bachcha atakta hai, pehle pata.",
   "ks": [
    "Hypothesis aur baseline likho (SEEKH register) — 20 min",
    "Sabse chhota experiment chalao — kadam ke samay jitna",
@@ -1427,6 +1996,10 @@
   "sb": "Experiment ka naap SEEKH_LOG research register mein (18 khaane, fail bhi saboot).",
   "src": "Kahan se: Claude",
   "dep": "Kram: ROADMAP",
+  "ku": "Navin ki coaching mein film se pehle-baad chhota test (sahmati se).",
+  "kc": "Naya page + data bank.",
+  "kb": "Navin ki class mein.",
+  "kh": "Asli seekhne ka saboot (level 6).",
   "ks": [
    "Hypothesis aur baseline likho (SEEKH register) — 20 min",
    "Sabse chhota experiment chalao — kadam ke samay jitna",
@@ -1447,6 +2020,10 @@
   "sb": "Experiment ka naap SEEKH_LOG research register mein (18 khaane, fail bhi saboot).",
   "src": "Kahan se: Claude",
   "dep": "Kram: ROADMAP",
+  "ku": "Film ki cheez par tap karke sawaal.",
+  "kc": "studio_player (tap).",
+  "kb": "Bachcha tap kare tab.",
+  "kh": "Bachche ka apna sawaal.",
   "ks": [
    "Hypothesis aur baseline likho (SEEKH register) — 20 min",
    "Sabse chhota experiment chalao — kadam ke samay jitna",
@@ -1467,6 +2044,10 @@
   "sb": "Experiment ka naap SEEKH_LOG research register mein (18 khaane, fail bhi saboot).",
   "src": "Kahan se: Astra",
   "dep": "Kram: ROADMAP",
+  "ku": "Galat samajh pakad kar ulta sawaal.",
+  "kc": "khel + studio_student.",
+  "kb": "Game aur review mein.",
+  "kh": "Galat-fehmi tootti hai.",
   "ks": [
    "Hypothesis aur baseline likho (SEEKH register) — 20 min",
    "Sabse chhota experiment chalao — kadam ke samay jitna",
@@ -1487,6 +2068,10 @@
   "sb": "Experiment ka naap SEEKH_LOG research register mein (18 khaane, fail bhi saboot).",
   "src": "Kahan se: Astra",
   "dep": "Kram: ROADMAP",
+  "ku": "Pehle andaaza, phir chalao.",
+  "kc": "khel + saancha.",
+  "kb": "Game mein.",
+  "kh": "Bachcha khud khojta hai.",
   "ks": [
    "Hypothesis aur baseline likho (SEEKH register) — 20 min",
    "Sabse chhota experiment chalao — kadam ke samay jitna",
@@ -1507,6 +2092,10 @@
   "sb": "Experiment ka naap SEEKH_LOG research register mein (18 khaane, fail bhi saboot).",
   "src": "Kahan se: Astra",
   "dep": "Kram: ROADMAP",
+  "ku": "Bachcha teacher ko samjhaye (teach-back).",
+  "kc": "Naya (game/notes mein).",
+  "kb": "Heading ke ant mein.",
+  "kh": "Samajh pakki.",
   "ks": [
    "Hypothesis aur baseline likho (SEEKH register) — 20 min",
    "Sabse chhota experiment chalao — kadam ke samay jitna",
@@ -1527,6 +2116,10 @@
   "sb": "Experiment ka naap SEEKH_LOG research register mein (18 khaane, fail bhi saboot).",
   "src": "Kahan se: Astra",
   "dep": "Kram: ROADMAP",
+  "ku": "Ek concept ke kai tareeke (analogy, saral, exam).",
+  "kc": "explanations.py.",
+  "kb": "Script aur tutor mein.",
+  "kh": "Har bachche ka tareeka.",
   "ks": [
    "Hypothesis aur baseline likho (SEEKH register) — 20 min",
    "Sabse chhota experiment chalao — kadam ke samay jitna",
@@ -1547,6 +2140,10 @@
   "sb": "Experiment ka naap SEEKH_LOG research register mein (18 khaane, fail bhi saboot).",
   "src": "Kahan se: Meta digest",
   "dep": "Kram: ROADMAP",
+  "ku": "Hint se pehle 'tumne kya socha?'; test mein naye shabd.",
+  "kc": "khel.",
+  "kb": "Game mein.",
+  "kh": "Ratna nahi, samajhna.",
   "ks": [
    "Hypothesis aur baseline likho (SEEKH register) — 20 min",
    "Sabse chhota experiment chalao — kadam ke samay jitna",
@@ -1567,6 +2164,10 @@
   "sb": "Experiment ka naap SEEKH_LOG research register mein (18 khaane, fail bhi saboot).",
   "src": "Kahan se: Astra, Claude",
   "dep": "Kram: ROADMAP",
+  "ku": "Har cheez ka pakka id film, game aur notes mein.",
+  "kc": "Naya (concept id).",
+  "kb": "Har heading.",
+  "kh": "Ek cheez har jagah judi.",
   "ks": [
    "Hypothesis aur baseline likho (SEEKH register) — 20 min",
    "Sabse chhota experiment chalao — kadam ke samay jitna",
@@ -1587,6 +2188,10 @@
   "sb": "Experiment ka naap SEEKH_LOG research register mein (18 khaane, fail bhi saboot).",
   "src": "Kahan se: Meta digest",
   "dep": "Kram: ROADMAP",
+  "ku": "Sasta model draft kare, mazboot sirf zaroorat par.",
+  "kc": "film_brain / gateway.",
+  "kb": "Har AI kaam.",
+  "kh": "Kharcha kam.",
   "ks": [
    "Hypothesis aur baseline likho (SEEKH register) — 20 min",
    "Sabse chhota experiment chalao — kadam ke samay jitna",
@@ -1607,6 +2212,10 @@
   "sb": "Experiment ka naap SEEKH_LOG research register mein (18 khaane, fail bhi saboot).",
   "src": "Kahan se: Meta digest",
   "dep": "Kram: ROADMAP",
+  "ku": "93 bhashaon mein shabd ke samay ke saath transcription.",
+  "kc": "Naya (Gemini).",
+  "kb": "Awaaz ke baad.",
+  "kh": "Har bhasha mein subtitle aur sync.",
   "ks": [
    "Hypothesis aur baseline likho (SEEKH register) — 20 min",
    "Sabse chhota experiment chalao — kadam ke samay jitna",
@@ -1627,6 +2236,10 @@
   "sb": "Experiment ka naap SEEKH_LOG research register mein (18 khaane, fail bhi saboot).",
   "src": "Kahan se: Meta digest",
   "dep": "Kram: ROADMAP",
+  "ku": "Ek jaisa character kai tasveeron mein.",
+  "kc": "Naya (licence pehle).",
+  "kb": "Kahani wali film mein.",
+  "kh": "Character badalta nahi.",
   "ks": [
    "Hypothesis aur baseline likho (SEEKH register) — 20 min",
    "Sabse chhota experiment chalao — kadam ke samay jitna",
@@ -1647,6 +2260,10 @@
   "sb": "Experiment ka naap SEEKH_LOG research register mein (18 khaane, fail bhi saboot).",
   "src": "Kahan se: Claude, Astra",
   "dep": "Kram: ROADMAP",
+  "ku": "Har run ka record, training default 'nahi'.",
+  "kc": "data_bank.",
+  "kb": "Har run.",
+  "kh": "Apna data, apne niyam.",
   "ks": [
    "Hypothesis aur baseline likho (SEEKH register) — 20 min",
    "Sabse chhota experiment chalao — kadam ke samay jitna",
@@ -1667,6 +2284,10 @@
   "sb": "Experiment ka naap SEEKH_LOG research register mein (18 khaane, fail bhi saboot).",
   "src": "Kahan se: Meta digest",
   "dep": "Kram: ROADMAP",
+  "ku": "Chhote khule model apne GPU par.",
+  "kc": "Naya (budget Navin ka).",
+  "kb": "Jab sasta lage.",
+  "kh": "Bahar par nirbharta kam.",
   "ks": [
    "Hypothesis aur baseline likho (SEEKH register) — 20 min",
    "Sabse chhota experiment chalao — kadam ke samay jitna",
@@ -1687,6 +2308,10 @@
   "sb": "Experiment ka naap SEEKH_LOG research register mein (18 khaane, fail bhi saboot).",
   "src": "Kahan se: Astra",
   "dep": "Kram: ROADMAP",
+  "ku": "Ulte udaharan, seemayein, what-if.",
+  "kc": "script/tutor field.",
+  "kb": "Script mein.",
+  "kh": "Samajh ki seema bhi.",
   "ks": [
    "Hypothesis aur baseline likho (SEEKH register) — 20 min",
    "Sabse chhota experiment chalao — kadam ke samay jitna",
@@ -1707,6 +2332,10 @@
   "sb": "Experiment ka naap SEEKH_LOG research register mein (18 khaane, fail bhi saboot).",
   "src": "Kahan se: Astra",
   "dep": "Kram: ROADMAP",
+  "ku": "Ek concept ke kai dikhane ke tareeke, naap se chunav.",
+  "kc": "dikhana.py.",
+  "kb": "Film yojana mein.",
+  "kh": "Sabse achha tarika naap se.",
   "ks": [
    "Hypothesis aur baseline likho (SEEKH register) — 20 min",
    "Sabse chhota experiment chalao — kadam ke samay jitna",
@@ -1727,6 +2356,10 @@
   "sb": "Experiment ka naap SEEKH_LOG research register mein (18 khaane, fail bhi saboot).",
   "src": "Kahan se: Astra",
   "dep": "Kram: ROADMAP",
+  "ku": "Bina maksad wali movement pakdo.",
+  "kc": "film_faults / studio_film checks.",
+  "kb": "Film check mein.",
+  "kh": "Faaltu chaal band.",
   "ks": [
    "Hypothesis aur baseline likho (SEEKH register) — 20 min",
    "Sabse chhota experiment chalao — kadam ke samay jitna",
@@ -1747,6 +2380,10 @@
   "sb": "Experiment ka naap SEEKH_LOG research register mein (18 khaane, fail bhi saboot).",
   "src": "Kahan se: Astra, Claude",
   "dep": "Kram: ROADMAP",
+  "ku": "Vigyan model ek baar, kai jagah.",
+  "kc": "saancha (2.2 jaisa).",
+  "kb": "Har saancha wali heading.",
+  "kh": "Film, game, notes mein ek sach.",
   "ks": [
    "Hypothesis aur baseline likho (SEEKH register) — 20 min",
    "Sabse chhota experiment chalao — kadam ke samay jitna",
@@ -1767,6 +2404,10 @@
   "sb": "Experiment ka naap SEEKH_LOG research register mein (18 khaane, fail bhi saboot).",
   "src": "Kahan se: Astra",
   "dep": "Kram: ROADMAP",
+  "ku": "Screen aur vigyan ka mel: electron, charge, ginti.",
+  "kc": "hisaab + studio_film check.",
+  "kb": "Film check mein.",
+  "kh": "Screen par galat vigyan nahi.",
   "ks": [
    "Hypothesis aur baseline likho (SEEKH register) — 20 min",
    "Sabse chhota experiment chalao — kadam ke samay jitna",
@@ -1787,6 +2428,10 @@
   "sb": "Experiment ka naap SEEKH_LOG research register mein (18 khaane, fail bhi saboot).",
   "src": "Kahan se: Astra",
   "dep": "Kram: ROADMAP",
+  "ku": "Jo kitaab nahi kehti par zaroori, level ke hisaab se.",
+  "kc": "kitab_jaanch + writer.",
+  "kb": "Script se pehle.",
+  "kh": "Kitaab se behtar padhai.",
   "ks": [
    "Hypothesis aur baseline likho (SEEKH register) — 20 min",
    "Sabse chhota experiment chalao — kadam ke samay jitna",
