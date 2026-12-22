@@ -237,6 +237,16 @@ chapter end to end, for the real baseline. Books and courses work only where a s
   SymPy, Pint and Z3, the code layer of the 10th-pass review, task-list cleanup, F-08) how it will be used, how and when
   it is called, and what it will bring. Still approximate: the chat sweep (records only), callers by name, the VM job by
   import reach, and the Hinglish line per file, not per function.
+  **The rest (Navin, 22 December, 15:08: "jo bhi baaki hai karke do").** Every function of `bie/brain` and `tools`
+  (3,599, the 245 small helpers inside other functions included) and every function of `bie/toolbox` and
+  `bie/model_gateway` that the register shows now has its own Hinglish line, written by Claude from the code; who calls
+  each is now resolved through the file's own imports (a module or name it imports, a method on an object of a class
+  whose module it imports, a name built for getattr, Python or a server calling it, a program another file runs) instead
+  of by name alone: of 3,793 functions 3,553 are used by code, 93 only by tests, 97 by Python or a framework, 50 by
+  nothing (22 of them in `bie/brain` and `tools`, with 61 there used only by tests; step 5.6 now holds these numbers in
+  place of the earlier 112); and each of the 360 small steps ahead says how and when it will run, from its kind or else
+  from its step. The full chat (3,351 turns) still cannot be read from this session; Claude's data export, opened by
+  Navin from claude.ai in a browser (Settings, Privacy, Export data), would let a script read only his own messages.
 - **The goal and three tracks (Navin, 21 December 2026; ROADMAP "Agreed on 21 December 2026").** A Class 11 Biology-length
   book end to end at his quality with a feature-rich experience, at most 50 % of the week's tokens (best 30 %) and at most
   72 hours (best 48) on today's setup. All work runs in three tracks: (1) production never stops (12.6 end to end now);

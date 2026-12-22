@@ -18,13 +18,68 @@
    "Kitaab ke 4,004 item alag-alag, har ek ka haal (ho gaya)",
    "134 artifacts, 413 verdict/card/blind/Astra units, Astra ki 21 baatein (ho gaya)",
    "Purana BIE: 26 packages + 30 folder, har ek ka faisla aur aage (ho gaya)",
-   "Hissa 2 ke har kadam ke chhote kadam (yeh suchi)",
-   "Page par naye tab, artifact update, repo copy (docs PR) — ~1 ghanta"
+   "Hissa 2 ke har kadam ke chhote kadam (ho gaya)",
+   "335 baatein jo hui (haal ke saath), 32 demos, 183 libraries, 775 niyam har jagah se (ho gaya, PR #543)",
+   "Har file aur har function (3,599) ki Hinglish line, VM kaam, kya deta, import se pakka kaun bulata (ho gaya)",
+   "Hissa 2 ke 104 kadam aur 360 chhote kadam: kaise use, kaise/kab call, kya hoga (ho gaya)",
+   "Poori chat ki chhaan-been: Navin claude.ai se data export de to script se sirf unke sandesh padhkar baaki baatein jodna — 2-3 ghante (Navin: export)"
   ],
   "ku": "Navin aur Claude har naye kaam se pehle page kholte hain; khoj se kaam, file ya function milta hai.",
   "kc": "Page (artifact) ya docs/roadmap/KAAM_REGISTER.md; data kaam_register/*.json.",
   "kb": "Har naye kaam ya faisle se pehle; har bade kaam ke baad taaza.",
-  "kh": "Kuch bhi do baar nahi banta; 'yeh chhoot gaya' wali baat pehle pakdi jaati hai."
+  "kh": "Kuch bhi do baar nahi banta; 'yeh chhoot gaya' wali baat pehle pakdi jaati hai.",
+  "kx": [
+   [
+    "Ho chuka (register mein)",
+    "—",
+    "done"
+   ],
+   [
+    "Ho chuka (register mein)",
+    "—",
+    "done"
+   ],
+   [
+    "Ho chuka (register mein)",
+    "—",
+    "done"
+   ],
+   [
+    "Ho chuka (register mein)",
+    "—",
+    "done"
+   ],
+   [
+    "Ho chuka (register mein)",
+    "—",
+    "done"
+   ],
+   [
+    "Ho chuka (register mein)",
+    "—",
+    "done"
+   ],
+   [
+    "GitHub PR (tests ke saath)",
+    "Kaam poora hone par",
+    "pr"
+   ],
+   [
+    "Ho chuka (register mein)",
+    "—",
+    "done"
+   ],
+   [
+    "Ho chuka (register mein)",
+    "—",
+    "done"
+   ],
+   [
+    "Page (artifact) ya docs/roadmap/KAAM_REGISTER.md; data kaam_register/*.json.",
+    "Har naye kaam ya faisle se pehle; har bade kaam ke baad taaza.",
+    "code"
+   ]
+  ]
  },
  {
   "c": "0 Abhi",
@@ -47,7 +102,24 @@
   "ku": "PR khulte hi test dekhta hai ki har nayi bie/brain ya tools file kisi kaam se judi hai.",
   "kc": "python -B tools/kaam_register.py (naya) → data; tests/test_kaam_register.py (naya) CI mein.",
   "kb": "Har PR par (CI), aur merge ke baad main par.",
-  "kh": "Register kabhi purana nahi; nayi file bina likhe merge nahi hoti."
+  "kh": "Register kabhi purana nahi; nayi file bina likhe merge nahi hoti.",
+  "kx": [
+   [
+    "python -B tools/kaam_register.py (naya) → data; tests/test_kaam_register.py (naya) CI mein.",
+    "Har PR par (CI), aur merge ke baad main par.",
+    "code"
+   ],
+   [
+    "Unit test (tests/…), `python -m unittest`; CI mein apne aap",
+    "Har PR par (CI), aur code badalne se pehle",
+    "test"
+   ],
+   [
+    "python -B tools/kaam_register.py (naya) → data; tests/test_kaam_register.py (naya) CI mein.",
+    "Har PR par (CI), aur merge ke baad main par.",
+    "code"
+   ]
+  ]
  },
  {
   "c": "0 Abhi",
@@ -71,6 +143,28 @@
    "Logout command chalao — 1 min (Navin)",
    "bie-claude-setup chalao, link tablet par kholo, login, code wapas — 5 min (Navin)",
    "Claude: ek chhota tags job queue karke dekhe ki chala — 10 min"
+  ],
+  "kx": [
+   [
+    "Navin khud karte hain (ya card par tap)",
+    "Jab Claude card bheje / kaam us mod par aaye",
+    "navin"
+   ],
+   [
+    "Navin khud karte hain (ya card par tap)",
+    "Jab Claude card bheje / kaam us mod par aaye",
+    "navin"
+   ],
+   [
+    "Navin khud karte hain (ya card par tap)",
+    "Jab Claude card bheje / kaam us mod par aaye",
+    "navin"
+   ],
+   [
+    "VM job (codex_vm se stage) ya local build",
+    "Code merge hone ke baad, ek baar",
+    "vm"
+   ]
   ]
  },
  {
@@ -93,7 +187,19 @@
   "ku": "Claude har din task list register se milata hai.",
   "kc": "TaskList.",
   "kb": "Har din ke shuru mein.",
-  "kh": "Kuch bhoola nahi jaata."
+  "kh": "Kuch bhoola nahi jaata.",
+  "kx": [
+   [
+    "TaskList.",
+    "Har din ke shuru mein.",
+    "code"
+   ],
+   [
+    "TaskList.",
+    "Har din ke shuru mein.",
+    "code"
+   ]
+  ]
  },
  {
   "c": "0 Abhi",
@@ -116,7 +222,24 @@
   "ku": "CI bina rerun ke hara.",
   "kc": "Section 18 browser gate.",
   "kb": "Har PR.",
-  "kh": "FR-1 hatta hai."
+  "kh": "FR-1 hatta hai.",
+  "kx": [
+   [
+    "Section 18 browser gate.",
+    "Har PR.",
+    "code"
+   ],
+   [
+    "Section 18 browser gate.",
+    "Har PR.",
+    "code"
+   ],
+   [
+    "GitHub PR (tests ke saath)",
+    "Kaam poora hone par",
+    "pr"
+   ]
+  ]
  },
  {
   "c": "1 12.6 ki kamiyan, sab filmon ke liye hal",
@@ -142,7 +265,39 @@
   "ku": "Film form likhte waqt code molecule ka size dekh kar token ya poori banawat chunta hai.",
   "kc": "chhaya_film.Writer (splitting/meeting/shown) → molecule_real.heavy_atoms (naya) → token drawing (naya); jagah.py budget.",
   "kb": "Har heading ki film stage mein, jab line koi molecule dikhati hai.",
-  "kh": "Bade molecule ka dher nahi; shabd par shabd kam; bachcha cheez pehchanta hai."
+  "kh": "Bade molecule ka dher nahi; shabd par shabd kam; bachcha cheez pehchanta hai.",
+  "kx": [
+   [
+    "Unit test (tests/…), `python -m unittest`; CI mein apne aap",
+    "Har PR par (CI), aur code badalne se pehle",
+    "test"
+   ],
+   [
+    "chhaya_film.Writer (splitting/meeting/shown) → molecule_real.heavy_atoms (naya) → token drawing (naya); jagah.py budget.",
+    "Har heading ki film stage mein, jab line koi molecule dikhati hai.",
+    "code"
+   ],
+   [
+    "chhaya_film.Writer (splitting/meeting/shown) → molecule_real.heavy_atoms (naya) → token drawing (naya); jagah.py budget.",
+    "Har heading ki film stage mein, jab line koi molecule dikhati hai.",
+    "code"
+   ],
+   [
+    "chhaya_film.Writer (splitting/meeting/shown) → molecule_real.heavy_atoms (naya) → token drawing (naya); jagah.py budget.",
+    "Har heading ki film stage mein, jab line koi molecule dikhati hai.",
+    "code"
+   ],
+   [
+    "VM job (codex_vm se stage) ya local build",
+    "Code merge hone ke baad, ek baar",
+    "vm"
+   ],
+   [
+    "VM job (codex_vm se stage) ya local build",
+    "Code merge hone ke baad, ek baar",
+    "vm"
+   ]
+  ]
  },
  {
   "c": "1 12.6 ki kamiyan, sab filmon ke liye hal",
@@ -166,6 +321,28 @@
    "word_life mein 'consumed' (split/meeting ka input) ka ant — 40 min",
    "studio_film.finish_for_player mein label ka ant usi pal — 20 min",
    "12.6b/c local re-form, frames dekhna — 10 min"
+  ],
+  "kx": [
+   [
+    "Unit test (tests/…), `python -m unittest`; CI mein apne aap",
+    "Har PR par (CI), aur code badalne se pehle",
+    "test"
+   ],
+   [
+    "chhaya_film.Writer.word_life ('consumed' ka ant, naya) → studio_film.finish_for_player.",
+    "Har film form mein, split/meeting wali line par.",
+    "code"
+   ],
+   [
+    "chhaya_film.Writer.word_life ('consumed' ka ant, naya) → studio_film.finish_for_player.",
+    "Har film form mein, split/meeting wali line par.",
+    "code"
+   ],
+   [
+    "VM job (codex_vm se stage) ya local build",
+    "Code merge hone ke baad, ek baar",
+    "vm"
+   ]
   ]
  },
  {
@@ -190,6 +367,28 @@
    "count_cards: ginti ki jagah + line ka ginti shabd dono zaroori — 40 min",
    "Ek line mein ek kind ka ek hi counter; jagah ke paas — 20 min",
    "12.2 floors aur 12.6 re-form — 10 min"
+  ],
+  "kx": [
+   [
+    "Unit test (tests/…), `python -m unittest`; CI mein apne aap",
+    "Har PR par (CI), aur code badalne se pehle",
+    "test"
+   ],
+   [
+    "chhaya_film.Writer.count_cards (sharat naya).",
+    "Har film form mein, ginti wali line par.",
+    "code"
+   ],
+   [
+    "chhaya_film.Writer.count_cards (sharat naya).",
+    "Har film form mein, ginti wali line par.",
+    "code"
+   ],
+   [
+    "tools/passed_outputs.py check (pehle pass hue output)",
+    "PR merge se pehle",
+    "regression"
+   ]
   ]
  },
  {
@@ -214,6 +413,28 @@
    "Writer.came: hisaab/vastu-kosh se 'kahan se' — 1 ghanta",
    "Na mile to chhota inset 'pichhle kadam se' — 45 min",
    "Tests (12.2 line 31 ATP→ADP) aur floors (golden, k18, b2) — 45 min"
+  ],
+  "kx": [
+   [
+    "chhaya_film.Writer.came (hisaab/vastu-kosh se, naya) → studio_film.came_from; na mile to inset.",
+    "Har film form mein, jab koi cheez pehli baar aati hai.",
+    "code"
+   ],
+   [
+    "chhaya_film.Writer.came (hisaab/vastu-kosh se, naya) → studio_film.came_from; na mile to inset.",
+    "Har film form mein, jab koi cheez pehli baar aati hai.",
+    "code"
+   ],
+   [
+    "chhaya_film.Writer.came (hisaab/vastu-kosh se, naya) → studio_film.came_from; na mile to inset.",
+    "Har film form mein, jab koi cheez pehli baar aati hai.",
+    "code"
+   ],
+   [
+    "Unit test (tests/…), `python -m unittest`; CI mein apne aap",
+    "Har PR par (CI), aur code badalne se pehle",
+    "test"
+   ]
   ]
  },
  {
@@ -237,6 +458,23 @@
    "E8 ke 62 cases padhkar: kitne meeting ke input — 20 min",
    "unspoken_move_problems: line ne joining kahi to input ki chaal chhoot — 40 min",
    "Test aur 12.2/12.6 dobara gin — 40 min"
+  ],
+  "kx": [
+   [
+    "studio_film.unspoken_move_problems (check) + chhaya_film.meeting (form).",
+    "Film form ke baad check; galti par form dobara.",
+    "code"
+   ],
+   [
+    "studio_film.unspoken_move_problems (check) + chhaya_film.meeting (form).",
+    "Film form ke baad check; galti par form dobara.",
+    "code"
+   ],
+   [
+    "Unit test (tests/…), `python -m unittest`; CI mein apne aap",
+    "Har PR par (CI), aur code badalne se pehle",
+    "test"
+   ]
   ]
  },
  {
@@ -261,6 +499,28 @@
    "Writer.alive: har naye naam par roshni/word card — 1 ghanta",
    "'still' sirf jab line kuch naya na laaye — 20 min",
    "Test + frames — 20 min"
+  ],
+  "kx": [
+   [
+    "chhaya_film.Writer.alive / camera; studio_film.still_line_problems (check).",
+    "Har film form mein, lambi line par.",
+    "code"
+   ],
+   [
+    "chhaya_film.Writer.alive / camera; studio_film.still_line_problems (check).",
+    "Har film form mein, lambi line par.",
+    "code"
+   ],
+   [
+    "chhaya_film.Writer.alive / camera; studio_film.still_line_problems (check).",
+    "Har film form mein, lambi line par.",
+    "code"
+   ],
+   [
+    "Unit test (tests/…), `python -m unittest`; CI mein apne aap",
+    "Har PR par (CI), aur code badalne se pehle",
+    "test"
+   ]
   ]
  },
  {
@@ -284,6 +544,23 @@
    "jagah.py ka pass react raaston aur tags par — 1.5 ghante",
    "keep_words_off_roads meeting raaston par — 1 ghanta",
    "Tests: dono kinds ke 5-5 cases — 30 min"
+  ],
+  "kx": [
+   [
+    "jagah.py (placement) + chhaya_film.keep_words_off_roads.",
+    "Har film form mein, har shot ki jagah tay karte waqt.",
+    "code"
+   ],
+   [
+    "jagah.py (placement) + chhaya_film.keep_words_off_roads.",
+    "Har film form mein, har shot ki jagah tay karte waqt.",
+    "code"
+   ],
+   [
+    "Unit test (tests/…), `python -m unittest`; CI mein apne aap",
+    "Har PR par (CI), aur code badalne se pehle",
+    "test"
+   ]
   ]
  },
  {
@@ -307,6 +584,23 @@
    "take_molecules ko moves ke 'what' mein — 1 ghanta",
    "5+ kinds ek line mein → kadam dar kadam — 45 min",
    "Tests — 15 min"
+  ],
+  "kx": [
+   [
+    "studio_film.problems (move what) + screen_problems (MAX_KINDS).",
+    "Film form ke baad, film check mein.",
+    "code"
+   ],
+   [
+    "studio_film.problems (move what) + screen_problems (MAX_KINDS).",
+    "Film form ke baad, film check mein.",
+    "code"
+   ],
+   [
+    "Unit test (tests/…), `python -m unittest`; CI mein apne aap",
+    "Har PR par (CI), aur code badalne se pehle",
+    "test"
+   ]
   ]
  },
  {
@@ -330,6 +624,23 @@
    "Planner skill mein niyam (molecule wali line → close-up/structural) — 30 min",
    "picture_problems mein jaanch — 45 min",
    "Test — 15 min"
+  ],
+  "kx": [
+   [
+    "bie-scene-planner skill (niyam) + studio_film.picture_problems (check).",
+    "Film yojana likhte waqt; tasveer aane ke baad check.",
+    "code"
+   ],
+   [
+    "bie-scene-planner skill (niyam) + studio_film.picture_problems (check).",
+    "Film yojana likhte waqt; tasveer aane ke baad check.",
+    "code"
+   ],
+   [
+    "Unit test (tests/…), `python -m unittest`; CI mein apne aap",
+    "Har PR par (CI), aur code badalne se pehle",
+    "test"
+   ]
   ]
  },
  {
@@ -353,6 +664,23 @@
    "Tall page par line todna — 1 ghanta",
    "Kam contrast wale shabd par halo/card khud — 45 min",
    "Tests + look — 15 min"
+  ],
+  "kx": [
+   [
+    "Page/player file (BIE ka code banata)",
+    "Jab us kaam ka output bane",
+    "page"
+   ],
+   [
+    "studio_tall.html (naya roop) + film_look contrast naap.",
+    "Film page khulte waqt (player); film look jaanch mein (naap).",
+    "code"
+   ],
+   [
+    "Unit test (tests/…), `python -m unittest`; CI mein apne aap",
+    "Har PR par (CI), aur code badalne se pehle",
+    "test"
+   ]
   ]
  },
  {
@@ -377,6 +705,28 @@
    "Do workers par ~2.5 ghante (VM)",
    "Claude har frame/for_navin list dekhe — 1.5 ghante",
    "Sirf Navin wali filmon ka MP4 — VM ~40 min"
+  ],
+  "kx": [
+   [
+    "VM job (codex_vm se stage) ya local build",
+    "Code merge hone ke baad, ek baar",
+    "vm"
+   ],
+   [
+    "VM job (codex_vm se stage) ya local build",
+    "Code merge hone ke baad, ek baar",
+    "vm"
+   ],
+   [
+    "VM job: stage film, form_again (codex_vm → vm_claude_film).",
+    "Charan 1 ke code PR merge hone ke baad.",
+    "code"
+   ],
+   [
+    "VM job (codex_vm se stage) ya local build",
+    "Code merge hone ke baad, ek baar",
+    "vm"
+   ]
   ]
  },
  {
@@ -400,6 +750,23 @@
    "Heading chuno (12.3 ya 12.4.1) aur script ho to tags job — 10 min",
    "VM tags + film — ~4 ghante (koi code badlaav nahi)",
    "Do number + kinds ki table — 1 ghanta"
+  ],
+  "kx": [
+   [
+    "VM job (codex_vm se stage) ya local build",
+    "Code merge hone ke baad, ek baar",
+    "vm"
+   ],
+   [
+    "VM job (codex_vm se stage) ya local build",
+    "Code merge hone ke baad, ek baar",
+    "vm"
+   ],
+   [
+    "VM jobs: tags phir film (12.3 ya 12.4.1).",
+    "12.6 ke baad.",
+    "code"
+   ]
   ]
  },
  {
@@ -424,6 +791,28 @@
    "Golden ho to blind A/B (TG-4) — 10 min",
    "Navin dekhein — 20–30 min (Navin)",
    "Verdict NIYAM/STATUS mein (docs PR) — 15 min"
+  ],
+  "kx": [
+   [
+    "Artifact page (review) + decision card.",
+    "1.11 aur 1.12 ke baad.",
+    "code"
+   ],
+   [
+    "Artifact page (review) + decision card.",
+    "1.11 aur 1.12 ke baad.",
+    "code"
+   ],
+   [
+    "Navin khud karte hain (ya card par tap)",
+    "Jab Claude card bheje / kaam us mod par aaye",
+    "navin"
+   ],
+   [
+    "Docs PR (0 checks, turant merge)",
+    "Kaam ya verdict ke saath hi",
+    "docs"
+   ]
   ]
  },
  {
@@ -448,6 +837,28 @@
    "Script ke pichhle text mein naam/synonym dhoondho — 45 min",
    "Writer ko sandesh 'kahan se aaya, bolo' — 15 min",
    "12.2/12.6 par suchi + jaanbujh hatayi line test — 30 min"
+  ],
+  "kx": [
+   [
+    "molecule_hisaab + studio_script (look_again) check.",
+    "Script/tags likhne ke turant baad, self-check mein.",
+    "code"
+   ],
+   [
+    "molecule_hisaab + studio_script (look_again) check.",
+    "Script/tags likhne ke turant baad, self-check mein.",
+    "code"
+   ],
+   [
+    "molecule_hisaab + studio_script (look_again) check.",
+    "Script/tags likhne ke turant baad, self-check mein.",
+    "code"
+   ],
+   [
+    "molecule_hisaab + studio_script (look_again) check.",
+    "Script/tags likhne ke turant baad, self-check mein.",
+    "code"
+   ]
   ]
  },
  {
@@ -471,7 +882,24 @@
   "ku": "Film/notes kitaab ki asli chitra ka sahi hissa dikhate hain.",
   "kc": "reading.figures → crop (naya).",
   "kb": "Film yojana mein jab line kitaab ki chitra maange.",
-  "kh": "Kitaab se juda, sahi chitra."
+  "kh": "Kitaab se juda, sahi chitra.",
+  "kx": [
+   [
+    "reading.figures → crop (naya).",
+    "Film yojana mein jab line kitaab ki chitra maange.",
+    "code"
+   ],
+   [
+    "reading.figures → crop (naya).",
+    "Film yojana mein jab line kitaab ki chitra maange.",
+    "code"
+   ],
+   [
+    "Unit test (tests/…), `python -m unittest`; CI mein apne aap",
+    "Har PR par (CI), aur code badalne se pehle",
+    "test"
+   ]
+  ]
  },
  {
   "c": "1 12.6 ki kamiyan, sab filmon ke liye hal",
@@ -494,7 +922,24 @@
   "ku": "Har nayi tasveer ek sketch se shuru hoti hai.",
   "kc": "chhaya_board sketch → vm_image (sketch ke saath, naya).",
   "kb": "Film stage mein, tasveer maangne se pehle.",
-  "kh": "Tasveer pehli baar mein sahi."
+  "kh": "Tasveer pehli baar mein sahi.",
+  "kx": [
+   [
+    "chhaya_board sketch → vm_image (sketch ke saath, naya).",
+    "Film stage mein, tasveer maangne se pehle.",
+    "code"
+   ],
+   [
+    "chhaya_board sketch → vm_image (sketch ke saath, naya).",
+    "Film stage mein, tasveer maangne se pehle.",
+    "code"
+   ],
+   [
+    "chhaya_board sketch → vm_image (sketch ke saath, naya).",
+    "Film stage mein, tasveer maangne se pehle.",
+    "code"
+   ]
+  ]
  },
  {
   "c": "2 Ek raasta: 12.4.2 ke passed namune",
@@ -518,6 +963,28 @@
    "Claude ka namuna 12.4.2 par (demo) — 1.5 ghante",
    "Navin ka verdict — 20 min (Navin)",
    "Skill + sawaal_suchi mein fields, BIE writer job — 30 min + VM 30 min"
+  ],
+  "kx": [
+   [
+    "sawaal_suchi.json (naye fields) + skill + studio_script checks.",
+    "Har heading ki script/tags stage mein.",
+    "code"
+   ],
+   [
+    "sawaal_suchi.json (naye fields) + skill + studio_script checks.",
+    "Har heading ki script/tags stage mein.",
+    "code"
+   ],
+   [
+    "Navin khud karte hain (ya card par tap)",
+    "Jab Claude card bheje / kaam us mod par aaye",
+    "navin"
+   ],
+   [
+    "VM job (codex_vm se stage) ya local build",
+    "Code merge hone ke baad, ek baar",
+    "vm"
+   ]
   ]
  },
  {
@@ -543,6 +1010,33 @@
    "Niyam (hisaab: electron, H⁺, ATP) + sach/gyaan jaanch — 4 ghante",
    "Mutation tests (galat niyam pakde) — 2 ghante",
    "Navin ka verdict — 30 min (Navin)"
+  ],
+  "kx": [
+   [
+    "bie/brain/saancha/ (naya) + gyaan.py + hisaab.py + molecule_real.",
+    "Film/game/notes jab 12.4.2 (ya membrane wali heading) banaye.",
+    "code"
+   ],
+   [
+    "bie/brain/saancha/ (naya) + gyaan.py + hisaab.py + molecule_real.",
+    "Film/game/notes jab 12.4.2 (ya membrane wali heading) banaye.",
+    "code"
+   ],
+   [
+    "bie/brain/saancha/ (naya) + gyaan.py + hisaab.py + molecule_real.",
+    "Film/game/notes jab 12.4.2 (ya membrane wali heading) banaye.",
+    "code"
+   ],
+   [
+    "bie/brain/saancha/ (naya) + gyaan.py + hisaab.py + molecule_real.",
+    "Film/game/notes jab 12.4.2 (ya membrane wali heading) banaye.",
+    "code"
+   ],
+   [
+    "Navin khud karte hain (ya card par tap)",
+    "Jab Claude card bheje / kaam us mod par aaye",
+    "navin"
+   ]
   ]
  },
  {
@@ -567,6 +1061,28 @@
    "Tap par andar jao (andar engine se) — 3 ghante",
    "Awaaz (Navin ka engine faisla) — 1 ghanta",
    "Claude namuna, phir BIE se, blind A/B — 1 din"
+  ],
+  "kx": [
+   [
+    "chhaya_film + saancha + studio_player (andar jao, naya).",
+    "Film stage mein, saancha wali heading par.",
+    "code"
+   ],
+   [
+    "chhaya_film + saancha + studio_player (andar jao, naya).",
+    "Film stage mein, saancha wali heading par.",
+    "code"
+   ],
+   [
+    "Navin khud karte hain (ya card par tap)",
+    "Jab Claude card bheje / kaam us mod par aaye",
+    "navin"
+   ],
+   [
+    "chhaya_film + saancha + studio_player (andar jao, naya).",
+    "Film stage mein, saancha wali heading par.",
+    "code"
+   ]
   ]
  },
  {
@@ -590,6 +1106,23 @@
    "Conditions (O₂ hatao, poison) model par — 2 ghante",
    "Pehle andaaza, phir chalao (kh6 mechanism) — 3 ghante",
    "Play-tester + Navin verdict — 1 ghanta + Navin"
+  ],
+  "kx": [
+   [
+    "khel.py + khel player + saancha.",
+    "Khel stage mein.",
+    "code"
+   ],
+   [
+    "khel.py + khel player + saancha.",
+    "Khel stage mein.",
+    "code"
+   ],
+   [
+    "khel.py + khel player + saancha.",
+    "Khel stage mein.",
+    "code"
+   ]
   ]
  },
  {
@@ -614,6 +1147,28 @@
    "Player mein naye blocks — 1 din",
    "12.4.2 par namuna, Navin verdict — 3 ghante + Navin",
    "BIE writer ko form — 1 din"
+  ],
+  "kx": [
+   [
+    "studio_book.py + studio_book_player.html (naya roop).",
+    "Chapter ki filmon ke baad, studio book job mein.",
+    "code"
+   ],
+   [
+    "Page/player file (BIE ka code banata)",
+    "Jab us kaam ka output bane",
+    "page"
+   ],
+   [
+    "studio_book.py + studio_book_player.html (naya roop).",
+    "Chapter ki filmon ke baad, studio book job mein.",
+    "code"
+   ],
+   [
+    "studio_book.py + studio_book_player.html (naya roop).",
+    "Chapter ki filmon ke baad, studio book job mein.",
+    "code"
+   ]
   ]
  },
  {
@@ -637,6 +1192,23 @@
    "Level 1: tap par naam aur id (vastu-kosh) — 3 ghante",
    "Level 2: doubt par film ruke, model se kadam — 4 ghante",
    "Doubt register — 1 ghanta"
+  ],
+  "kx": [
+   [
+    "studio_player (tap) + saancha model + script ki why-how chain.",
+    "Jab bachcha kisi cheez par tap kare.",
+    "code"
+   ],
+   [
+    "studio_player (tap) + saancha model + script ki why-how chain.",
+    "Jab bachcha kisi cheez par tap kare.",
+    "code"
+   ],
+   [
+    "studio_player (tap) + saancha model + script ki why-how chain.",
+    "Jab bachcha kisi cheez par tap kare.",
+    "code"
+   ]
   ]
  },
  {
@@ -661,6 +1233,28 @@
    "Layout aur timing dobara — 2 ghante",
    "Awaaz + subtitles — VM 1 ghanta",
    "Navin verdict"
+  ],
+  "kx": [
+   [
+    "studio_dub + studio_voice + studio_film timing.",
+    "Heading ke pass hone ke baad, dub job mein.",
+    "code"
+   ],
+   [
+    "studio_dub + studio_voice + studio_film timing.",
+    "Heading ke pass hone ke baad, dub job mein.",
+    "code"
+   ],
+   [
+    "VM job (codex_vm se stage) ya local build",
+    "Code merge hone ke baad, ek baar",
+    "vm"
+   ],
+   [
+    "studio_dub + studio_voice + studio_film timing.",
+    "Heading ke pass hone ke baad, dub job mein.",
+    "code"
+   ]
   ]
  },
  {
@@ -684,6 +1278,23 @@
    "Pattern (NEET/board) ke sawaal ka form — 2 ghante",
    "PYQ models se jawab jaanch — 3 ghante",
    "Galat options galatfahmi se — 2 ghante"
+  ],
+  "kx": [
+   [
+    "studio_pyq + pyq_* + khel (challenge).",
+    "Heading ke baad pyq job mein; khel challenge mein.",
+    "code"
+   ],
+   [
+    "studio_pyq + pyq_* + khel (challenge).",
+    "Heading ke baad pyq job mein; khel challenge mein.",
+    "code"
+   ],
+   [
+    "studio_pyq + pyq_* + khel (challenge).",
+    "Heading ke baad pyq job mein; khel challenge mein.",
+    "code"
+   ]
   ]
  },
  {
@@ -707,6 +1318,23 @@
    "Har namune ke baad uska BIE stage chalao — har hisse 2 ghante",
    "Blind A/B namune ke saath — 30 min",
    "Seekh → BIE (PR) — 3 ghante"
+  ],
+  "kx": [
+   [
+    "VM stages (script, tags, film, khel, studio).",
+    "Charan 2 ke ant mein, ek heading par poori raah.",
+    "code"
+   ],
+   [
+    "VM stages (script, tags, film, khel, studio).",
+    "Charan 2 ke ant mein, ek heading par poori raah.",
+    "code"
+   ],
+   [
+    "GitHub PR (tests ke saath)",
+    "Kaam poora hone par",
+    "pr"
+   ]
   ]
  },
  {
@@ -732,7 +1360,34 @@
   "ku": "Har line ki why-how chain data ki tarah likhi jaati hai, film usse 'kyon' dikhati hai.",
   "kc": "sawaal_suchi.json (field naya) → vm_claude_tags → molecule_hisaab → studio_script checks.",
   "kb": "Tags stage mein har heading par.",
-  "kh": "'Kyon aur kaise' script aur chhaya dono mein; Navin ki 22 Dec ki baat poori."
+  "kh": "'Kyon aur kaise' script aur chhaya dono mein; Navin ki 22 Dec ki baat poori.",
+  "kx": [
+   [
+    "sawaal_suchi.json (field naya) → vm_claude_tags → molecule_hisaab → studio_script checks.",
+    "Tags stage mein har heading par.",
+    "code"
+   ],
+   [
+    "sawaal_suchi.json (field naya) → vm_claude_tags → molecule_hisaab → studio_script checks.",
+    "Tags stage mein har heading par.",
+    "code"
+   ],
+   [
+    "sawaal_suchi.json (field naya) → vm_claude_tags → molecule_hisaab → studio_script checks.",
+    "Tags stage mein har heading par.",
+    "code"
+   ],
+   [
+    "sawaal_suchi.json (field naya) → vm_claude_tags → molecule_hisaab → studio_script checks.",
+    "Tags stage mein har heading par.",
+    "code"
+   ],
+   [
+    "sawaal_suchi.json (field naya) → vm_claude_tags → molecule_hisaab → studio_script checks.",
+    "Tags stage mein har heading par.",
+    "code"
+   ]
+  ]
  },
  {
   "c": "2 Ek raasta: 12.4.2 ke passed namune",
@@ -755,6 +1410,23 @@
    "Unsaid hisaab ko layer mein (by_hisaab) — 3 ghante",
    "Player mein tap → chhota drishya → wapas — 4 ghante",
    "12.2 line 31 par test — 1 ghanta"
+  ],
+  "kx": [
+   [
+    "chhaya_film.by_hisaab (unsaid ko layer mein, naya) + studio_player (tap).",
+    "Film form mein; bachcha tap kare tab dikhe.",
+    "code"
+   ],
+   [
+    "Page/player file (BIE ka code banata)",
+    "Jab us kaam ka output bane",
+    "page"
+   ],
+   [
+    "chhaya_film.by_hisaab (unsaid ko layer mein, naya) + studio_player (tap).",
+    "Film form mein; bachcha tap kare tab dikhe.",
+    "code"
+   ]
   ]
  },
  {
@@ -779,7 +1451,29 @@
   "ku": "Bachcha heading ke baad notes padhta hai, chitra aur sawaal ke saath.",
   "kc": "studio_book (naya form) → studio_book_player.html.",
   "kb": "Heading ki film ke baad, studio book job.",
-  "kh": "Notes BIE khud banata hai."
+  "kh": "Notes BIE khud banata hai.",
+  "kx": [
+   [
+    "Page/player file (BIE ka code banata)",
+    "Jab us kaam ka output bane",
+    "page"
+   ],
+   [
+    "studio_book (naya form) → studio_book_player.html.",
+    "Heading ki film ke baad, studio book job.",
+    "code"
+   ],
+   [
+    "Page/player file (BIE ka code banata)",
+    "Jab us kaam ka output bane",
+    "page"
+   ],
+   [
+    "studio_book (naya form) → studio_book_player.html.",
+    "Heading ki film ke baad, studio book job.",
+    "code"
+   ]
+  ]
  },
  {
   "c": "2 Namune se BIE",
@@ -802,7 +1496,24 @@
   "ku": "Navin ek link kholta hai aur heading ka sab dekhta hai.",
   "kc": "python -B tools/heading_page.py <run> (naya).",
   "kb": "Har heading ke ant mein.",
-  "kh": "Verdict tez aur saaf."
+  "kh": "Verdict tez aur saaf.",
+  "kx": [
+   [
+    "python -B tools/heading_page.py <run> (naya).",
+    "Har heading ke ant mein.",
+    "code"
+   ],
+   [
+    "Page/player file (BIE ka code banata)",
+    "Jab us kaam ka output bane",
+    "page"
+   ],
+   [
+    "python -B tools/heading_page.py <run> (naya).",
+    "Har heading ke ant mein.",
+    "code"
+   ]
+  ]
  },
  {
   "c": "2 Namune se BIE",
@@ -825,7 +1536,24 @@
   "ku": "Writer tulna likhta hai, film use dikhati hai.",
   "kc": "sawaal_suchi (contrast field, naya) → chhaya_film.",
   "kb": "Tags stage mein.",
-  "kh": "Galat-fehmi pehle hi tootti hai."
+  "kh": "Galat-fehmi pehle hi tootti hai.",
+  "kx": [
+   [
+    "sawaal_suchi (contrast field, naya) → chhaya_film.",
+    "Tags stage mein.",
+    "code"
+   ],
+   [
+    "sawaal_suchi (contrast field, naya) → chhaya_film.",
+    "Tags stage mein.",
+    "code"
+   ],
+   [
+    "Unit test (tests/…), `python -m unittest`; CI mein apne aap",
+    "Har PR par (CI), aur code badalne se pehle",
+    "test"
+   ]
+  ]
  },
  {
   "c": "2 Namune se BIE",
@@ -848,7 +1576,24 @@
   "ku": "AI review se pehle code saari aasaan galtiyan pakad leta hai.",
   "kc": "studio_student (code layer, naya).",
   "kb": "Review job se pehle.",
-  "kh": "AI review sasta aur kam."
+  "kh": "AI review sasta aur kam.",
+  "kx": [
+   [
+    "studio_student (code layer, naya).",
+    "Review job se pehle.",
+    "code"
+   ],
+   [
+    "studio_student (code layer, naya).",
+    "Review job se pehle.",
+    "code"
+   ],
+   [
+    "Unit test (tests/…), `python -m unittest`; CI mein apne aap",
+    "Har PR par (CI), aur code badalne se pehle",
+    "test"
+   ]
+  ]
  },
  {
   "c": "3 Speed aur kharcha",
@@ -873,6 +1618,33 @@
    "4–6 headings blind (VM 25 min each)",
    "Bahar ki science jaanch — 1 ghanta",
    "Navin ki haan → production default — Navin"
+  ],
+  "kx": [
+   [
+    "tools/vm_claude.py (lean mode).",
+    "Har script job par.",
+    "code"
+   ],
+   [
+    "tools/vm_claude.py (lean mode).",
+    "Har script job par.",
+    "code"
+   ],
+   [
+    "VM job (codex_vm se stage) ya local build",
+    "Code merge hone ke baad, ek baar",
+    "vm"
+   ],
+   [
+    "tools/vm_claude.py (lean mode).",
+    "Har script job par.",
+    "code"
+   ],
+   [
+    "Navin khud karte hain (ya card par tap)",
+    "Jab Claude card bheje / kaam us mod par aaye",
+    "navin"
+   ]
   ]
  },
  {
@@ -896,6 +1668,23 @@
    "Formats/maps ka roop maker ke message mein — 1.5 ghante",
    "Ek heading par plan+place token naap — VM 1 ghanta",
    "Turn log se fark — 30 min"
+  ],
+  "kx": [
+   [
+    "vm_claude_film.plan_task / command.",
+    "Har film job par.",
+    "code"
+   ],
+   [
+    "VM job (codex_vm se stage) ya local build",
+    "Code merge hone ke baad, ek baar",
+    "vm"
+   ],
+   [
+    "vm_claude_film.plan_task / command.",
+    "Har film job par.",
+    "code"
+   ]
   ]
  },
  {
@@ -919,6 +1708,23 @@
    "Game ki aankh + tester kya pakadte, review kya — 3 ghante",
    "Review sirf naye kind par — 3 ghante",
    "Ek game par review 0 ka test — VM 1 ghanta"
+  ],
+  "kx": [
+   [
+    "vm_claude_khel + khel_play + khel_eye_test.",
+    "Har khel job par.",
+    "code"
+   ],
+   [
+    "vm_claude_khel + khel_play + khel_eye_test.",
+    "Har khel job par.",
+    "code"
+   ],
+   [
+    "VM job (codex_vm se stage) ya local build",
+    "Code merge hone ke baad, ek baar",
+    "vm"
+   ]
   ]
  },
  {
@@ -942,6 +1748,23 @@
    "Test jobs mein mp4:false default — 20 min",
    "Decode sirf naye shot par — 30 min",
    "Samay naap — 10 min"
+  ],
+  "kx": [
+   [
+    "Unit test (tests/…), `python -m unittest`; CI mein apne aap",
+    "Har PR par (CI), aur code badalne se pehle",
+    "test"
+   ],
+   [
+    "film_render.py (job field mp4).",
+    "Film ke ant mein, jab MP4 maanga.",
+    "code"
+   ],
+   [
+    "film_render.py (job field mp4).",
+    "Film ke ant mein, jab MP4 maanga.",
+    "code"
+   ]
   ]
  },
  {
@@ -964,6 +1787,18 @@
   "ks": [
    "SUMMARY se heading ke token/samay/% — 1 ghanta",
    "Page (12.6 ka naap) — 1 ghanta"
+  ],
+  "kx": [
+   [
+    "tools/istemal.py ya tools/naap.py (naya).",
+    "Har VM run ke ant mein.",
+    "code"
+   ],
+   [
+    "Page/player file (BIE ka code banata)",
+    "Jab us kaam ka output bane",
+    "page"
+   ]
   ]
  },
  {
@@ -988,6 +1823,28 @@
    "Ek khatam → agla queue (do workers) — 4 ghante",
    "Security review (VM runner) — Navin ki haan",
    "Ek chapter bina haath ke — VM"
+  ],
+  "kx": [
+   [
+    "tools/codex_vm.py (sutradhar, naya).",
+    "Jab Navin ek kitaab/chapter chalaane ko kahe.",
+    "code"
+   ],
+   [
+    "tools/codex_vm.py (sutradhar, naya).",
+    "Jab Navin ek kitaab/chapter chalaane ko kahe.",
+    "code"
+   ],
+   [
+    "Navin khud karte hain (ya card par tap)",
+    "Jab Claude card bheje / kaam us mod par aaye",
+    "navin"
+   ],
+   [
+    "VM job (codex_vm se stage) ya local build",
+    "Code merge hone ke baad, ek baar",
+    "vm"
+   ]
   ]
  },
  {
@@ -1011,6 +1868,23 @@
    "Run ke problems + dekh ki nayi galti suchi — 20 min",
    "film_faults mein jaati + test (galat par pakde, golden par chup) — 30 min",
    "Floors dobara — 10 min"
+  ],
+  "kx": [
+   [
+    "tools/film_faults.py + studio_film checks.",
+    "Har galti dikhne ke baad (seekh → BIE).",
+    "code"
+   ],
+   [
+    "tools/film_faults.py + studio_film checks.",
+    "Har galti dikhne ke baad (seekh → BIE).",
+    "code"
+   ],
+   [
+    "tools/film_faults.py + studio_film checks.",
+    "Har galti dikhne ke baad (seekh → BIE).",
+    "code"
+   ]
   ]
  },
  {
@@ -1034,6 +1908,23 @@
    "OPSIN se poora formula vs sutra — 1 ghanta",
    "Charge aur proton/electron hisaab — 1 ghanta",
    "ATP energy hisaab — 1 ghanta"
+  ],
+  "kx": [
+   [
+    "molecule_hisaab.py + hisaab.py.",
+    "Tags stage ke baad.",
+    "code"
+   ],
+   [
+    "molecule_hisaab.py + hisaab.py.",
+    "Tags stage ke baad.",
+    "code"
+   ],
+   [
+    "molecule_hisaab.py + hisaab.py.",
+    "Tags stage ke baad.",
+    "code"
+   ]
   ]
  },
  {
@@ -1057,6 +1948,23 @@
    "Har niyam ka source (kitaab line, science) — 1 ghanta",
    "sach/gyaan jaanch — 1 ghanta",
    "Dependency: fact badle to outputs dobara — 1 ghanta"
+  ],
+  "kx": [
+   [
+    "saancha/ (naya) + gyaan.py.",
+    "Har naya saancha banne par.",
+    "code"
+   ],
+   [
+    "saancha/ (naya) + gyaan.py.",
+    "Har naya saancha banne par.",
+    "code"
+   ],
+   [
+    "saancha/ (naya) + gyaan.py.",
+    "Har naya saancha banne par.",
+    "code"
+   ]
   ]
  },
  {
@@ -1080,7 +1988,24 @@
   "ku": "Film check bole hue disha/rang ko screen se milata hai.",
   "kc": "film_faults.spoken_vs_screen (naya).",
   "kb": "Har film check mein.",
-  "kh": "Bola kuch, dikha kuch — band."
+  "kh": "Bola kuch, dikha kuch — band.",
+  "kx": [
+   [
+    "film_faults.spoken_vs_screen (naya).",
+    "Har film check mein.",
+    "code"
+   ],
+   [
+    "film_faults.spoken_vs_screen (naya).",
+    "Har film check mein.",
+    "code"
+   ],
+   [
+    "Unit test (tests/…), `python -m unittest`; CI mein apne aap",
+    "Har PR par (CI), aur code badalne se pehle",
+    "test"
+   ]
+  ]
  },
  {
   "c": "4 Jaanch",
@@ -1103,7 +2028,24 @@
   "ku": "Check batata hai kaun sa text padhne ka samay nahi deta.",
   "kc": "film_faults.reading_time / part_count (naya).",
   "kb": "Har film check mein.",
-  "kh": "Bachcha text padh paata hai."
+  "kh": "Bachcha text padh paata hai.",
+  "kx": [
+   [
+    "film_faults.reading_time / part_count (naya).",
+    "Har film check mein.",
+    "code"
+   ],
+   [
+    "film_faults.reading_time / part_count (naya).",
+    "Har film check mein.",
+    "code"
+   ],
+   [
+    "Unit test (tests/…), `python -m unittest`; CI mein apne aap",
+    "Har PR par (CI), aur code badalne se pehle",
+    "test"
+   ]
+  ]
  },
  {
   "c": "5 Bana par nahi chala: wire ya retire",
@@ -1126,6 +2068,23 @@
    "Ek script job ke baad ISTEMAL padho — 15 min",
    "Na chale register ko wire (vm_claude/script_writer_check) — 1 ghanta har ek",
    "Register mein haal badlo — 10 min"
+  ],
+  "kx": [
+   [
+    "VM job (codex_vm se stage) ya local build",
+    "Code merge hone ke baad, ek baar",
+    "vm"
+   ],
+   [
+    "vm_claude.write_jaanch + script_writer_check.",
+    "Har script job par.",
+    "code"
+   ],
+   [
+    "Docs PR (0 checks, turant merge)",
+    "Kaam ya verdict ke saath hi",
+    "docs"
+   ]
   ]
  },
  {
@@ -1148,6 +2107,18 @@
   "ks": [
    "Har file ka live/reuse/retired faisla — 2 ghante",
    "TARAZU + engines.RETIRED_MODULES note — 1 ghanta"
+  ],
+  "kx": [
+   [
+    "File mein retired note + TARAZU.md",
+    "Navin ke faisle ke baad",
+    "retire"
+   ],
+   [
+    "docs/roadmap/TARAZU.md + engines.RETIRED_MODULES.",
+    "Ek baar, Navin ke faisle ke baad.",
+    "code"
+   ]
   ]
  },
  {
@@ -1170,6 +2141,18 @@
   "ks": [
    "Purane game/notes se kaam ki cheez (teen gehraai, source pages) — 1 ghanta",
    "Baaki retired note — 1 ghanta"
+  ],
+  "kx": [
+   [
+    "Page/player file (BIE ka code banata)",
+    "Jab us kaam ka output bane",
+    "page"
+   ],
+   [
+    "File mein retired note + TARAZU.md",
+    "Navin ke faisle ke baad",
+    "retire"
+   ]
   ]
  },
  {
@@ -1193,6 +2176,23 @@
    "Chapter 13 ka understand + naksha job — VM 1 ghanta",
    "lesson.py retire note — 30 min",
    "explanations library naye writer se — 2 ghante"
+  ],
+  "kx": [
+   [
+    "VM job (codex_vm se stage) ya local build",
+    "Code merge hone ke baad, ek baar",
+    "vm"
+   ],
+   [
+    "File mein retired note + TARAZU.md",
+    "Navin ke faisle ke baad",
+    "retire"
+   ],
+   [
+    "understanding.py + studio_naksha.py + explanations.py.",
+    "Ek baar.",
+    "code"
+   ]
   ]
  },
  {
@@ -1214,30 +2214,54 @@
   "kh": "Chhupe bug band.",
   "ks": [
    "Har chhoti file ka faisla (graph_data, part_bend, film_review, dikhana, band, cost, PYQ) — 2 ghante"
+  ],
+  "kx": [
+   [
+    "Har file ka apna PR.",
+    "Jab us hisse ki zaroorat ho, ya safai ke din.",
+    "code"
+   ]
   ]
  },
  {
   "c": "5 Bana par nahi chala: wire ya retire",
   "id": "5.6",
-  "n": "112 functions jinhe koi nahi bulata (na test, na run)",
-  "k": "22 Dec ki callers jaanch (sirf wahi file gini jo function ka module naam leti hai): bie/brain mein 62 (video/showplan.py 17, formats.py 5, game_build 3, econ_graph 3, ank 2, assets 2, canvas_director 2 …) aur tools mein 50 (claim_meaning 8, render_spec 5, vm_voice 5, section18 mutations 10, vm_studio 3 …). Kuch table/getattr/CLI se bulaye ja sakte hain; har ek padhkar: rakho (test likho) ya hatao (retired note)",
+  "n": "22 functions jinhe koi nahi bulata, 61 jinhe sirf tests bulate",
+  "k": "22 Dec ki import se pakki callers jaanch (callers2.json: import, object ka method, getattr, program ki tarah chalana; naam ka andaaza nahi): 22 functions ko koi code ya test nahi bulata (showplan Recorder.face, econ_graph 4, rasayan _smiles_one aur repairs, gyaan.film, vm_studio.story_tweens, game_build.run_game_build …); 61 ko sirf tests bulate (econ_graph ke 21 graph auzaar, rulebook ke 3, fake ke 3, assets licence ke 3 …). Har ek padhkar: rakho (test ya kaam se jodo) ya hatao (retired note).",
   "m": "Mara code dhoondhna aur saaf haal (Navin: 'jab wo use hi na kare system').",
   "h": "Neev",
-  "j": "register ka callers.json; har file",
+  "j": "register ka callers2.json aur nobody.json; har file",
   "r": "Poora BIE",
-  "t": "Claude ~2 ghante.",
-  "sb": "112 ka haal: rakha (test ke saath) ya retired.",
-  "src": "callers.json (22 Dec)",
+  "t": "Claude ~1.5 ghante.",
+  "sb": "22 + 61 ka haal: juda, test ke saath rakha, ya retired.",
+  "src": "callers2.json (22 Dec, import se)",
   "dep": "5.2",
   "ks": [
-   "Suchi file-wise padho — 1 ghanta",
-   "CLI/getattr wale ko test do — 30 min",
-   "Baaki retired note — 30 min"
+   "22 bina bulaye functions file-wise padho — 40 min",
+   "61 sirf-test wale: production mein kahan lagne the, dekho — 30 min",
+   "Har ek ka faisla: jodo / rakho / retired note — 20 min"
   ],
-  "ku": "Jinhe koi nahi bulata woh 112 functions: jodo, test do ya hatao.",
-  "kc": "register ka callers.json se suchi; har file ka PR.",
+  "ku": "Jinhe koi nahi bulata woh 22 functions, aur sirf tests wale 61: jodo, rakho ya hatao.",
+  "kc": "register ka callers2.json / nobody.json se suchi; har file ka PR.",
   "kb": "Safai ke din; naya kaam usi file mein ho tab.",
-  "kh": "Murda code kam."
+  "kh": "Murda code kam.",
+  "kx": [
+   [
+    "register ka callers2.json / nobody.json se suchi; har file ka PR.",
+    "Safai ke din; naya kaam usi file mein ho tab.",
+    "code"
+   ],
+   [
+    "register ka callers2.json / nobody.json se suchi; har file ka PR.",
+    "Safai ke din; naya kaam usi file mein ho tab.",
+    "code"
+   ],
+   [
+    "File mein retired note + TARAZU.md",
+    "Navin ke faisle ke baad",
+    "retire"
+   ]
+  ]
  },
  {
   "c": "5 Bana par nahi chala: wire ya retire",
@@ -1261,7 +2285,29 @@
   "ku": "Purane 26 packages ka aaj ke hisaab se faisla.",
   "kc": "TARAZU.md + register ka 'Purana BIE' tab.",
   "kb": "Ek baar, Navin ke faisle ke baad.",
-  "kh": "Purana BIE ka saaf haal."
+  "kh": "Purana BIE ka saaf haal.",
+  "kx": [
+   [
+    "Ho chuka (register mein)",
+    "—",
+    "done"
+   ],
+   [
+    "TARAZU.md + register ka 'Purana BIE' tab.",
+    "Ek baar, Navin ke faisle ke baad.",
+    "code"
+   ],
+   [
+    "File mein retired note + TARAZU.md",
+    "Navin ke faisle ke baad",
+    "retire"
+   ],
+   [
+    "GitHub PR (tests ke saath)",
+    "Kaam poora hone par",
+    "pr"
+   ]
+  ]
  },
  {
   "c": "5 Neev ki safai",
@@ -1284,7 +2330,24 @@
   "ku": "Film mein jab line ko graph chahiye, sahi curve chuna jaata hai.",
   "kc": "graph_data.find(line, subject) (subject naya).",
   "kb": "Film form mein, graph wali line par.",
-  "kh": "Galat curve band."
+  "kh": "Galat curve band.",
+  "kx": [
+   [
+    "Unit test (tests/…), `python -m unittest`; CI mein apne aap",
+    "Har PR par (CI), aur code badalne se pehle",
+    "test"
+   ],
+   [
+    "graph_data.find(line, subject) (subject naya).",
+    "Film form mein, graph wali line par.",
+    "code"
+   ],
+   [
+    "tools/passed_outputs.py check (pehle pass hue output)",
+    "PR merge se pehle",
+    "regression"
+   ]
+  ]
  },
  {
   "c": "6 Kitabein aur courses (jahan zaroorat)",
@@ -1308,6 +2371,28 @@
    "R5 sourced facts + species-verified tasveer — 3 ghante",
    "R8 Summary vs body, R10 qualifiers, R14 rang — 3 ghante",
    "19 khakon ki faults par pakad % — 1 ghanta"
+  ],
+  "kx": [
+   [
+    "tathya, jeev, mel, rang_kunji (kitaab-jaanch).",
+    "Script stage se pehle har Biology chapter par.",
+    "code"
+   ],
+   [
+    "tathya, jeev, mel, rang_kunji (kitaab-jaanch).",
+    "Script stage se pehle har Biology chapter par.",
+    "code"
+   ],
+   [
+    "tathya, jeev, mel, rang_kunji (kitaab-jaanch).",
+    "Script stage se pehle har Biology chapter par.",
+    "code"
+   ],
+   [
+    "tathya, jeev, mel, rang_kunji (kitaab-jaanch).",
+    "Script stage se pehle har Biology chapter par.",
+    "code"
+   ]
   ]
  },
  {
@@ -1331,6 +2416,23 @@
    "Subject ke kinds sawaal-suchi mein — 4 ghante",
    "Film code mein — 4 ghante",
    "Golden heading test — 4 ghante"
+  ],
+  "kx": [
+   [
+    "sawaal_suchi.json + chhaya_film.",
+    "Tags stage mein, naye subject par.",
+    "code"
+   ],
+   [
+    "sawaal_suchi.json + chhaya_film.",
+    "Tags stage mein, naye subject par.",
+    "code"
+   ],
+   [
+    "sawaal_suchi.json + chhaya_film.",
+    "Tags stage mein, naye subject par.",
+    "code"
+   ]
   ]
  },
  {
@@ -1354,6 +2456,23 @@
    "Source ka licence record — 30 min",
    "Almaari mein jodna — 2 ghante",
    "Pehli film — VM"
+  ],
+  "kx": [
+   [
+    "bie/toolbox/licence_policy.json + almaari.",
+    "Jab subject ko us data ki zaroorat ho.",
+    "code"
+   ],
+   [
+    "bie/toolbox/licence_policy.json + almaari.",
+    "Jab subject ko us data ki zaroorat ho.",
+    "code"
+   ],
+   [
+    "VM job (codex_vm se stage) ya local build",
+    "Code merge hone ke baad, ek baar",
+    "vm"
+   ]
   ]
  },
  {
@@ -1377,6 +2496,23 @@
    "Har course: A/I/I sawaal — 2 ghante",
    "Ek chhota experiment — 4 ghante",
    "Research register entry (fail bhi) — 30 min"
+  ],
+  "kx": [
+   [
+    "SEEKH_LOG register.",
+    "Research ke waqt.",
+    "code"
+   ],
+   [
+    "SEEKH_LOG ke research register mein + chhota script",
+    "Prayog ke shuru aur ant mein",
+    "research"
+   ],
+   [
+    "SEEKH_LOG register.",
+    "Research ke waqt.",
+    "code"
+   ]
   ]
  },
  {
@@ -1400,7 +2536,24 @@
   "ku": "172 MISSING auzaar mein se zaroori wale banana.",
   "kc": "register 'Kitaab ke item' (T) se suchi; har auzaar ka PR.",
   "kb": "Jab chapter ko us auzaar ki zaroorat ho.",
-  "kh": "Kitaab ki har cheez dikhane ka auzaar."
+  "kh": "Kitaab ki har cheez dikhane ka auzaar.",
+  "kx": [
+   [
+    "register 'Kitaab ke item' (T) se suchi; har auzaar ka PR.",
+    "Jab chapter ko us auzaar ki zaroorat ho.",
+    "code"
+   ],
+   [
+    "register 'Kitaab ke item' (T) se suchi; har auzaar ka PR.",
+    "Jab chapter ko us auzaar ki zaroorat ho.",
+    "code"
+   ],
+   [
+    "register 'Kitaab ke item' (T) se suchi; har auzaar ka PR.",
+    "Jab chapter ko us auzaar ki zaroorat ho.",
+    "code"
+   ]
+  ]
  },
  {
   "c": "6 Kitabein aur courses (jahan zaroorat)",
@@ -1423,7 +2576,24 @@
   "ku": "Writer ke 441 items aur 84 kitaab galtiyan script mein sach mein sambhali gayin ya nahi, naap.",
   "kc": "tools/script_writer_check.py + kitab_jaanch.for_heading.",
   "kb": "Har script ke baad.",
-  "kh": "Kitaab ki galti bachche tak nahi."
+  "kh": "Kitaab ki galti bachche tak nahi.",
+  "kx": [
+   [
+    "tools/script_writer_check.py + kitab_jaanch.for_heading.",
+    "Har script ke baad.",
+    "code"
+   ],
+   [
+    "tools/script_writer_check.py + kitab_jaanch.for_heading.",
+    "Har script ke baad.",
+    "code"
+   ],
+   [
+    "tools/script_writer_check.py + kitab_jaanch.for_heading.",
+    "Har script ke baad.",
+    "code"
+   ]
+  ]
  },
  {
   "c": "6 Kitaab ki jaanch",
@@ -1447,7 +2617,29 @@
   "ku": "Kitaab-jaanch ganit/unit ko library se pakki jaanchti hai.",
   "kc": "ank.check_units (Pint), hisaab.solve (SymPy) (naya).",
   "kb": "Script stage se pehle.",
-  "kh": "Ganit ki galti code se pakdi."
+  "kh": "Ganit ki galti code se pakdi.",
+  "kx": [
+   [
+    "ank.check_units (Pint), hisaab.solve (SymPy) (naya).",
+    "Script stage se pehle.",
+    "code"
+   ],
+   [
+    "ank.check_units (Pint), hisaab.solve (SymPy) (naya).",
+    "Script stage se pehle.",
+    "code"
+   ],
+   [
+    "ank.check_units (Pint), hisaab.solve (SymPy) (naya).",
+    "Script stage se pehle.",
+    "code"
+   ],
+   [
+    "ank.check_units (Pint), hisaab.solve (SymPy) (naya).",
+    "Script stage se pehle.",
+    "code"
+   ]
+  ]
  },
  {
   "c": "7 Doosre subjects: 2-2 chapter",
@@ -1472,6 +2664,33 @@
    "N-sim pehla engine — 2 din",
    "N-vec + ank — 1 din",
    "Golden heading — 1 din"
+  ],
+  "kx": [
+   [
+    "Navin khud karte hain (ya card par tap)",
+    "Jab Claude card bheje / kaam us mod par aaye",
+    "navin"
+   ],
+   [
+    "film_bridge + sim engine (naya) + ank.py.",
+    "Physics chapter ki film mein.",
+    "code"
+   ],
+   [
+    "film_bridge + sim engine (naya) + ank.py.",
+    "Physics chapter ki film mein.",
+    "code"
+   ],
+   [
+    "film_bridge + sim engine (naya) + ank.py.",
+    "Physics chapter ki film mein.",
+    "code"
+   ],
+   [
+    "film_bridge + sim engine (naya) + ank.py.",
+    "Physics chapter ki film mein.",
+    "code"
+   ]
   ]
  },
  {
@@ -1495,6 +2714,23 @@
    "N-chem (Lewis, VSEPR, curly arrow) pyq_chem se — 2 din",
    "molecule_hisaab poora — 1 din",
    "Golden heading — 1 din"
+  ],
+  "kx": [
+   [
+    "pyq_chem + molecule_real + molecule_hisaab.",
+    "Chemistry chapter ki film mein.",
+    "code"
+   ],
+   [
+    "pyq_chem + molecule_real + molecule_hisaab.",
+    "Chemistry chapter ki film mein.",
+    "code"
+   ],
+   [
+    "pyq_chem + molecule_real + molecule_hisaab.",
+    "Chemistry chapter ki film mein.",
+    "code"
+   ]
   ]
  },
  {
@@ -1519,6 +2755,28 @@
    "N-imap — 2 din",
    "N-atmos, N-land — 2 din",
    "Golden heading — 1 din"
+  ],
+  "kx": [
+   [
+    "Navin khud karte hain (ya card par tap)",
+    "Jab Claude card bheje / kaam us mod par aaye",
+    "navin"
+   ],
+   [
+    "toolbox geo blocks (+ data).",
+    "Geography chapter ki film mein.",
+    "code"
+   ],
+   [
+    "toolbox geo blocks (+ data).",
+    "Geography chapter ki film mein.",
+    "code"
+   ],
+   [
+    "toolbox geo blocks (+ data).",
+    "Geography chapter ki film mein.",
+    "code"
+   ]
   ]
  },
  {
@@ -1543,6 +2801,28 @@
    "Chhaya + films — VM",
    "Game + notes — VM",
    "Seekh → BIE — har chapter ~2 ghante"
+  ],
+  "kx": [
+   [
+    "VM job (codex_vm se stage) ya local build",
+    "Code merge hone ke baad, ek baar",
+    "vm"
+   ],
+   [
+    "VM job (codex_vm se stage) ya local build",
+    "Code merge hone ke baad, ek baar",
+    "vm"
+   ],
+   [
+    "VM job (codex_vm se stage) ya local build",
+    "Code merge hone ke baad, ek baar",
+    "vm"
+   ],
+   [
+    "VM jobs (sutradhar ke baad ek button).",
+    "Charan 1–3 ke baad.",
+    "code"
+   ]
   ]
  },
  {
@@ -1566,6 +2846,23 @@
    "Naap ke niyam tay (pehli koshish, insaan kitni baar, repair, samay, kharcha) — 2 ghante",
    "Rehearsal (Class 11 ka unseen hissa) — 1 din",
    "Class 12 run — VM"
+  ],
+  "kx": [
+   [
+    "band.py (taala khulna Navin ke kehne par).",
+    "Jab Navin kahe.",
+    "code"
+   ],
+   [
+    "band.py (taala khulna Navin ke kehne par).",
+    "Jab Navin kahe.",
+    "code"
+   ],
+   [
+    "VM job (codex_vm se stage) ya local build",
+    "Code merge hone ke baad, ek baar",
+    "vm"
+   ]
   ]
  },
  {
@@ -1588,6 +2885,18 @@
   "ks": [
    "Faisle ek card par (2–4 options) jab kaam unpar ruke — 10 min har ek",
    "Jawab NIYAM/STATUS mein — 15 min"
+  ],
+  "kx": [
+   [
+    "Decision cards.",
+    "Har report ke saath.",
+    "code"
+   ],
+   [
+    "Docs PR (0 checks, turant merge)",
+    "Kaam ya verdict ke saath hi",
+    "docs"
+   ]
   ]
  },
  {
@@ -1612,7 +2921,29 @@
   "ku": "Navin ka har verdict (haan/na + kaaran) machine record mein.",
   "kc": "data_bank index (verdict field, naya).",
   "kb": "Har verdict ke turant baad.",
-  "kh": "BIE apne verdict se seekh sakta hai."
+  "kh": "BIE apne verdict se seekh sakta hai.",
+  "kx": [
+   [
+    "data_bank index (verdict field, naya).",
+    "Har verdict ke turant baad.",
+    "code"
+   ],
+   [
+    "data_bank index (verdict field, naya).",
+    "Har verdict ke turant baad.",
+    "code"
+   ],
+   [
+    "data_bank index (verdict field, naya).",
+    "Har verdict ke turant baad.",
+    "code"
+   ],
+   [
+    "data_bank index (verdict field, naya).",
+    "Har verdict ke turant baad.",
+    "code"
+   ]
+  ]
  },
  {
   "c": "A Ankahi baatein (4 Dec) ka haal",
@@ -1634,6 +2965,18 @@
   "ks": [
    "Plan ki image limit naapo — 30 min",
    "Almaari reuse % — 30 min"
+  ],
+  "kx": [
+   [
+    "vm_image + almaari (budget, naya).",
+    "Har tasveer maangne se pehle.",
+    "code"
+   ],
+   [
+    "vm_image + almaari (budget, naya).",
+    "Har tasveer maangne se pehle.",
+    "code"
+   ]
   ]
  },
  {
@@ -1656,6 +2999,18 @@
   "ks": [
    "Uchharan-kosh kitaab bhar mein — 2 ghante",
    "90 ghante narration ka samay/kharcha — 1 ghanta"
+  ],
+  "kx": [
+   [
+    "uchharan.py.",
+    "Awaaz banane se pehle.",
+    "code"
+   ],
+   [
+    "uchharan.py.",
+    "Awaaz banane se pehle.",
+    "code"
+   ]
   ]
  },
  {
@@ -1678,6 +3033,18 @@
   "ks": [
    "Awaaz ka content cache — 2 ghante",
    "Rebuild samay naap — 1 ghanta"
+  ],
+  "kx": [
+   [
+    "film_build + studio_voice (cache, naya).",
+    "Har re-build par.",
+    "code"
+   ],
+   [
+    "film_build + studio_voice (cache, naya).",
+    "Har re-build par.",
+    "code"
+   ]
   ]
  },
  {
@@ -1700,6 +3067,18 @@
   "ks": [
    "Review sampling ka niyam — 2 ghante",
    "Progress page (kitaab/heading kahan) — 6 ghante"
+  ],
+  "kx": [
+   [
+    "Naya page.",
+    "Har hafte.",
+    "code"
+   ],
+   [
+    "Page/player file (BIE ka code banata)",
+    "Jab us kaam ka output bane",
+    "page"
+   ]
   ]
  },
  {
@@ -1722,6 +3101,18 @@
   "ks": [
    "Golden heading entry test script — 2 ghante",
    "Model badlav par chalana — 1 ghanta"
+  ],
+  "kx": [
+   [
+    "film_brain + tests.",
+    "Model badalne se pehle.",
+    "code"
+   ],
+   [
+    "film_brain + tests.",
+    "Model badalne se pehle.",
+    "code"
+   ]
   ]
  },
  {
@@ -1744,6 +3135,18 @@
   "ks": [
    "20 minute HTML ka size — 30 min",
    "Storage plan (paisa Navin) — 30 min"
+  ],
+  "kx": [
+   [
+    "studio_film.html.",
+    "Har film page banne par.",
+    "code"
+   ],
+   [
+    "Navin khud karte hain (ya card par tap)",
+    "Jab Claude card bheje / kaam us mod par aaye",
+    "navin"
+   ]
   ]
  },
  {
@@ -1768,6 +3171,28 @@
    "Sabse chhota experiment chalao — kadam ke samay jitna",
    "Naap baseline se, fail bhi darj — 30 min",
    "Faayda saabit ho to PR + test; warna 'rakha' — 30 min"
+  ],
+  "kx": [
+   [
+    "SEEKH_LOG ke research register mein + chhota script",
+    "Prayog ke shuru aur ant mein",
+    "research"
+   ],
+   [
+    "SEEKH_LOG ke research register mein + chhota script",
+    "Prayog ke shuru aur ant mein",
+    "research"
+   ],
+   [
+    "SEEKH_LOG ke research register mein + chhota script",
+    "Prayog ke shuru aur ant mein",
+    "research"
+   ],
+   [
+    "GitHub PR (tests ke saath)",
+    "Kaam poora hone par",
+    "pr"
+   ]
   ]
  },
  {
@@ -1792,6 +3217,28 @@
    "Sabse chhota experiment chalao — kadam ke samay jitna",
    "Naap baseline se, fail bhi darj — 30 min",
    "Faayda saabit ho to PR + test; warna 'rakha' — 30 min"
+  ],
+  "kx": [
+   [
+    "SEEKH_LOG ke research register mein + chhota script",
+    "Prayog ke shuru aur ant mein",
+    "research"
+   ],
+   [
+    "SEEKH_LOG ke research register mein + chhota script",
+    "Prayog ke shuru aur ant mein",
+    "research"
+   ],
+   [
+    "SEEKH_LOG ke research register mein + chhota script",
+    "Prayog ke shuru aur ant mein",
+    "research"
+   ],
+   [
+    "GitHub PR (tests ke saath)",
+    "Kaam poora hone par",
+    "pr"
+   ]
   ]
  },
  {
@@ -1816,6 +3263,28 @@
    "Sabse chhota experiment chalao — kadam ke samay jitna",
    "Naap baseline se, fail bhi darj — 30 min",
    "Faayda saabit ho to PR + test; warna 'rakha' — 30 min"
+  ],
+  "kx": [
+   [
+    "SEEKH_LOG ke research register mein + chhota script",
+    "Prayog ke shuru aur ant mein",
+    "research"
+   ],
+   [
+    "SEEKH_LOG ke research register mein + chhota script",
+    "Prayog ke shuru aur ant mein",
+    "research"
+   ],
+   [
+    "SEEKH_LOG ke research register mein + chhota script",
+    "Prayog ke shuru aur ant mein",
+    "research"
+   ],
+   [
+    "GitHub PR (tests ke saath)",
+    "Kaam poora hone par",
+    "pr"
+   ]
   ]
  },
  {
@@ -1837,6 +3306,13 @@
   "kh": "Zaroori shabd chhoot-ta nahi.",
   "ks": [
    "Ho gaya (PR #447): bold terms har heading ki writer check mein"
+  ],
+  "kx": [
+   [
+    "GitHub PR (tests ke saath)",
+    "Kaam poora hone par",
+    "pr"
+   ]
   ]
  },
  {
@@ -1861,6 +3337,28 @@
    "Sabse chhota experiment chalao — kadam ke samay jitna",
    "Naap baseline se, fail bhi darj — 30 min",
    "Faayda saabit ho to PR + test; warna 'rakha' — 30 min"
+  ],
+  "kx": [
+   [
+    "SEEKH_LOG ke research register mein + chhota script",
+    "Prayog ke shuru aur ant mein",
+    "research"
+   ],
+   [
+    "SEEKH_LOG ke research register mein + chhota script",
+    "Prayog ke shuru aur ant mein",
+    "research"
+   ],
+   [
+    "SEEKH_LOG ke research register mein + chhota script",
+    "Prayog ke shuru aur ant mein",
+    "research"
+   ],
+   [
+    "GitHub PR (tests ke saath)",
+    "Kaam poora hone par",
+    "pr"
+   ]
   ]
  },
  {
@@ -1885,6 +3383,28 @@
    "Sabse chhota experiment chalao — kadam ke samay jitna",
    "Naap baseline se, fail bhi darj — 30 min",
    "Faayda saabit ho to PR + test; warna 'rakha' — 30 min"
+  ],
+  "kx": [
+   [
+    "SEEKH_LOG ke research register mein + chhota script",
+    "Prayog ke shuru aur ant mein",
+    "research"
+   ],
+   [
+    "SEEKH_LOG ke research register mein + chhota script",
+    "Prayog ke shuru aur ant mein",
+    "research"
+   ],
+   [
+    "SEEKH_LOG ke research register mein + chhota script",
+    "Prayog ke shuru aur ant mein",
+    "research"
+   ],
+   [
+    "GitHub PR (tests ke saath)",
+    "Kaam poora hone par",
+    "pr"
+   ]
   ]
  },
  {
@@ -1909,6 +3429,28 @@
    "Sabse chhota experiment chalao — kadam ke samay jitna",
    "Naap baseline se, fail bhi darj — 30 min",
    "Faayda saabit ho to PR + test; warna 'rakha' — 30 min"
+  ],
+  "kx": [
+   [
+    "SEEKH_LOG ke research register mein + chhota script",
+    "Prayog ke shuru aur ant mein",
+    "research"
+   ],
+   [
+    "SEEKH_LOG ke research register mein + chhota script",
+    "Prayog ke shuru aur ant mein",
+    "research"
+   ],
+   [
+    "SEEKH_LOG ke research register mein + chhota script",
+    "Prayog ke shuru aur ant mein",
+    "research"
+   ],
+   [
+    "GitHub PR (tests ke saath)",
+    "Kaam poora hone par",
+    "pr"
+   ]
   ]
  },
  {
@@ -1933,6 +3475,28 @@
    "Sabse chhota experiment chalao — kadam ke samay jitna",
    "Naap baseline se, fail bhi darj — 30 min",
    "Faayda saabit ho to PR + test; warna 'rakha' — 30 min"
+  ],
+  "kx": [
+   [
+    "SEEKH_LOG ke research register mein + chhota script",
+    "Prayog ke shuru aur ant mein",
+    "research"
+   ],
+   [
+    "SEEKH_LOG ke research register mein + chhota script",
+    "Prayog ke shuru aur ant mein",
+    "research"
+   ],
+   [
+    "SEEKH_LOG ke research register mein + chhota script",
+    "Prayog ke shuru aur ant mein",
+    "research"
+   ],
+   [
+    "GitHub PR (tests ke saath)",
+    "Kaam poora hone par",
+    "pr"
+   ]
   ]
  },
  {
@@ -1957,6 +3521,28 @@
    "Sabse chhota experiment chalao — kadam ke samay jitna",
    "Naap baseline se, fail bhi darj — 30 min",
    "Faayda saabit ho to PR + test; warna 'rakha' — 30 min"
+  ],
+  "kx": [
+   [
+    "SEEKH_LOG ke research register mein + chhota script",
+    "Prayog ke shuru aur ant mein",
+    "research"
+   ],
+   [
+    "SEEKH_LOG ke research register mein + chhota script",
+    "Prayog ke shuru aur ant mein",
+    "research"
+   ],
+   [
+    "SEEKH_LOG ke research register mein + chhota script",
+    "Prayog ke shuru aur ant mein",
+    "research"
+   ],
+   [
+    "GitHub PR (tests ke saath)",
+    "Kaam poora hone par",
+    "pr"
+   ]
   ]
  },
  {
@@ -1981,6 +3567,28 @@
    "Sabse chhota experiment chalao — kadam ke samay jitna",
    "Naap baseline se, fail bhi darj — 30 min",
    "Faayda saabit ho to PR + test; warna 'rakha' — 30 min"
+  ],
+  "kx": [
+   [
+    "SEEKH_LOG ke research register mein + chhota script",
+    "Prayog ke shuru aur ant mein",
+    "research"
+   ],
+   [
+    "SEEKH_LOG ke research register mein + chhota script",
+    "Prayog ke shuru aur ant mein",
+    "research"
+   ],
+   [
+    "SEEKH_LOG ke research register mein + chhota script",
+    "Prayog ke shuru aur ant mein",
+    "research"
+   ],
+   [
+    "GitHub PR (tests ke saath)",
+    "Kaam poora hone par",
+    "pr"
+   ]
   ]
  },
  {
@@ -2005,6 +3613,28 @@
    "Sabse chhota experiment chalao — kadam ke samay jitna",
    "Naap baseline se, fail bhi darj — 30 min",
    "Faayda saabit ho to PR + test; warna 'rakha' — 30 min"
+  ],
+  "kx": [
+   [
+    "SEEKH_LOG ke research register mein + chhota script",
+    "Prayog ke shuru aur ant mein",
+    "research"
+   ],
+   [
+    "SEEKH_LOG ke research register mein + chhota script",
+    "Prayog ke shuru aur ant mein",
+    "research"
+   ],
+   [
+    "SEEKH_LOG ke research register mein + chhota script",
+    "Prayog ke shuru aur ant mein",
+    "research"
+   ],
+   [
+    "GitHub PR (tests ke saath)",
+    "Kaam poora hone par",
+    "pr"
+   ]
   ]
  },
  {
@@ -2029,6 +3659,28 @@
    "Sabse chhota experiment chalao — kadam ke samay jitna",
    "Naap baseline se, fail bhi darj — 30 min",
    "Faayda saabit ho to PR + test; warna 'rakha' — 30 min"
+  ],
+  "kx": [
+   [
+    "SEEKH_LOG ke research register mein + chhota script",
+    "Prayog ke shuru aur ant mein",
+    "research"
+   ],
+   [
+    "SEEKH_LOG ke research register mein + chhota script",
+    "Prayog ke shuru aur ant mein",
+    "research"
+   ],
+   [
+    "SEEKH_LOG ke research register mein + chhota script",
+    "Prayog ke shuru aur ant mein",
+    "research"
+   ],
+   [
+    "GitHub PR (tests ke saath)",
+    "Kaam poora hone par",
+    "pr"
+   ]
   ]
  },
  {
@@ -2053,6 +3705,28 @@
    "Sabse chhota experiment chalao — kadam ke samay jitna",
    "Naap baseline se, fail bhi darj — 30 min",
    "Faayda saabit ho to PR + test; warna 'rakha' — 30 min"
+  ],
+  "kx": [
+   [
+    "SEEKH_LOG ke research register mein + chhota script",
+    "Prayog ke shuru aur ant mein",
+    "research"
+   ],
+   [
+    "SEEKH_LOG ke research register mein + chhota script",
+    "Prayog ke shuru aur ant mein",
+    "research"
+   ],
+   [
+    "SEEKH_LOG ke research register mein + chhota script",
+    "Prayog ke shuru aur ant mein",
+    "research"
+   ],
+   [
+    "GitHub PR (tests ke saath)",
+    "Kaam poora hone par",
+    "pr"
+   ]
   ]
  },
  {
@@ -2077,6 +3751,28 @@
    "Sabse chhota experiment chalao — kadam ke samay jitna",
    "Naap baseline se, fail bhi darj — 30 min",
    "Faayda saabit ho to PR + test; warna 'rakha' — 30 min"
+  ],
+  "kx": [
+   [
+    "SEEKH_LOG ke research register mein + chhota script",
+    "Prayog ke shuru aur ant mein",
+    "research"
+   ],
+   [
+    "SEEKH_LOG ke research register mein + chhota script",
+    "Prayog ke shuru aur ant mein",
+    "research"
+   ],
+   [
+    "SEEKH_LOG ke research register mein + chhota script",
+    "Prayog ke shuru aur ant mein",
+    "research"
+   ],
+   [
+    "GitHub PR (tests ke saath)",
+    "Kaam poora hone par",
+    "pr"
+   ]
   ]
  },
  {
@@ -2101,6 +3797,28 @@
    "Sabse chhota experiment chalao — kadam ke samay jitna",
    "Naap baseline se, fail bhi darj — 30 min",
    "Faayda saabit ho to PR + test; warna 'rakha' — 30 min"
+  ],
+  "kx": [
+   [
+    "SEEKH_LOG ke research register mein + chhota script",
+    "Prayog ke shuru aur ant mein",
+    "research"
+   ],
+   [
+    "SEEKH_LOG ke research register mein + chhota script",
+    "Prayog ke shuru aur ant mein",
+    "research"
+   ],
+   [
+    "SEEKH_LOG ke research register mein + chhota script",
+    "Prayog ke shuru aur ant mein",
+    "research"
+   ],
+   [
+    "GitHub PR (tests ke saath)",
+    "Kaam poora hone par",
+    "pr"
+   ]
   ]
  },
  {
@@ -2125,6 +3843,28 @@
    "Sabse chhota experiment chalao — kadam ke samay jitna",
    "Naap baseline se, fail bhi darj — 30 min",
    "Faayda saabit ho to PR + test; warna 'rakha' — 30 min"
+  ],
+  "kx": [
+   [
+    "SEEKH_LOG ke research register mein + chhota script",
+    "Prayog ke shuru aur ant mein",
+    "research"
+   ],
+   [
+    "SEEKH_LOG ke research register mein + chhota script",
+    "Prayog ke shuru aur ant mein",
+    "research"
+   ],
+   [
+    "SEEKH_LOG ke research register mein + chhota script",
+    "Prayog ke shuru aur ant mein",
+    "research"
+   ],
+   [
+    "GitHub PR (tests ke saath)",
+    "Kaam poora hone par",
+    "pr"
+   ]
   ]
  },
  {
@@ -2149,6 +3889,28 @@
    "Sabse chhota experiment chalao — kadam ke samay jitna",
    "Naap baseline se, fail bhi darj — 30 min",
    "Faayda saabit ho to PR + test; warna 'rakha' — 30 min"
+  ],
+  "kx": [
+   [
+    "SEEKH_LOG ke research register mein + chhota script",
+    "Prayog ke shuru aur ant mein",
+    "research"
+   ],
+   [
+    "SEEKH_LOG ke research register mein + chhota script",
+    "Prayog ke shuru aur ant mein",
+    "research"
+   ],
+   [
+    "SEEKH_LOG ke research register mein + chhota script",
+    "Prayog ke shuru aur ant mein",
+    "research"
+   ],
+   [
+    "GitHub PR (tests ke saath)",
+    "Kaam poora hone par",
+    "pr"
+   ]
   ]
  },
  {
@@ -2173,6 +3935,28 @@
    "Sabse chhota experiment chalao — kadam ke samay jitna",
    "Naap baseline se, fail bhi darj — 30 min",
    "Faayda saabit ho to PR + test; warna 'rakha' — 30 min"
+  ],
+  "kx": [
+   [
+    "SEEKH_LOG ke research register mein + chhota script",
+    "Prayog ke shuru aur ant mein",
+    "research"
+   ],
+   [
+    "SEEKH_LOG ke research register mein + chhota script",
+    "Prayog ke shuru aur ant mein",
+    "research"
+   ],
+   [
+    "SEEKH_LOG ke research register mein + chhota script",
+    "Prayog ke shuru aur ant mein",
+    "research"
+   ],
+   [
+    "GitHub PR (tests ke saath)",
+    "Kaam poora hone par",
+    "pr"
+   ]
   ]
  },
  {
@@ -2197,6 +3981,28 @@
    "Sabse chhota experiment chalao — kadam ke samay jitna",
    "Naap baseline se, fail bhi darj — 30 min",
    "Faayda saabit ho to PR + test; warna 'rakha' — 30 min"
+  ],
+  "kx": [
+   [
+    "SEEKH_LOG ke research register mein + chhota script",
+    "Prayog ke shuru aur ant mein",
+    "research"
+   ],
+   [
+    "SEEKH_LOG ke research register mein + chhota script",
+    "Prayog ke shuru aur ant mein",
+    "research"
+   ],
+   [
+    "SEEKH_LOG ke research register mein + chhota script",
+    "Prayog ke shuru aur ant mein",
+    "research"
+   ],
+   [
+    "GitHub PR (tests ke saath)",
+    "Kaam poora hone par",
+    "pr"
+   ]
   ]
  },
  {
@@ -2221,6 +4027,28 @@
    "Sabse chhota experiment chalao — kadam ke samay jitna",
    "Naap baseline se, fail bhi darj — 30 min",
    "Faayda saabit ho to PR + test; warna 'rakha' — 30 min"
+  ],
+  "kx": [
+   [
+    "SEEKH_LOG ke research register mein + chhota script",
+    "Prayog ke shuru aur ant mein",
+    "research"
+   ],
+   [
+    "SEEKH_LOG ke research register mein + chhota script",
+    "Prayog ke shuru aur ant mein",
+    "research"
+   ],
+   [
+    "SEEKH_LOG ke research register mein + chhota script",
+    "Prayog ke shuru aur ant mein",
+    "research"
+   ],
+   [
+    "GitHub PR (tests ke saath)",
+    "Kaam poora hone par",
+    "pr"
+   ]
   ]
  },
  {
@@ -2245,6 +4073,28 @@
    "Sabse chhota experiment chalao — kadam ke samay jitna",
    "Naap baseline se, fail bhi darj — 30 min",
    "Faayda saabit ho to PR + test; warna 'rakha' — 30 min"
+  ],
+  "kx": [
+   [
+    "SEEKH_LOG ke research register mein + chhota script",
+    "Prayog ke shuru aur ant mein",
+    "research"
+   ],
+   [
+    "SEEKH_LOG ke research register mein + chhota script",
+    "Prayog ke shuru aur ant mein",
+    "research"
+   ],
+   [
+    "SEEKH_LOG ke research register mein + chhota script",
+    "Prayog ke shuru aur ant mein",
+    "research"
+   ],
+   [
+    "GitHub PR (tests ke saath)",
+    "Kaam poora hone par",
+    "pr"
+   ]
   ]
  },
  {
@@ -2269,6 +4119,28 @@
    "Sabse chhota experiment chalao — kadam ke samay jitna",
    "Naap baseline se, fail bhi darj — 30 min",
    "Faayda saabit ho to PR + test; warna 'rakha' — 30 min"
+  ],
+  "kx": [
+   [
+    "SEEKH_LOG ke research register mein + chhota script",
+    "Prayog ke shuru aur ant mein",
+    "research"
+   ],
+   [
+    "SEEKH_LOG ke research register mein + chhota script",
+    "Prayog ke shuru aur ant mein",
+    "research"
+   ],
+   [
+    "SEEKH_LOG ke research register mein + chhota script",
+    "Prayog ke shuru aur ant mein",
+    "research"
+   ],
+   [
+    "GitHub PR (tests ke saath)",
+    "Kaam poora hone par",
+    "pr"
+   ]
   ]
  },
  {
@@ -2293,6 +4165,28 @@
    "Sabse chhota experiment chalao — kadam ke samay jitna",
    "Naap baseline se, fail bhi darj — 30 min",
    "Faayda saabit ho to PR + test; warna 'rakha' — 30 min"
+  ],
+  "kx": [
+   [
+    "SEEKH_LOG ke research register mein + chhota script",
+    "Prayog ke shuru aur ant mein",
+    "research"
+   ],
+   [
+    "SEEKH_LOG ke research register mein + chhota script",
+    "Prayog ke shuru aur ant mein",
+    "research"
+   ],
+   [
+    "SEEKH_LOG ke research register mein + chhota script",
+    "Prayog ke shuru aur ant mein",
+    "research"
+   ],
+   [
+    "GitHub PR (tests ke saath)",
+    "Kaam poora hone par",
+    "pr"
+   ]
   ]
  },
  {
@@ -2317,6 +4211,28 @@
    "Sabse chhota experiment chalao — kadam ke samay jitna",
    "Naap baseline se, fail bhi darj — 30 min",
    "Faayda saabit ho to PR + test; warna 'rakha' — 30 min"
+  ],
+  "kx": [
+   [
+    "SEEKH_LOG ke research register mein + chhota script",
+    "Prayog ke shuru aur ant mein",
+    "research"
+   ],
+   [
+    "SEEKH_LOG ke research register mein + chhota script",
+    "Prayog ke shuru aur ant mein",
+    "research"
+   ],
+   [
+    "SEEKH_LOG ke research register mein + chhota script",
+    "Prayog ke shuru aur ant mein",
+    "research"
+   ],
+   [
+    "GitHub PR (tests ke saath)",
+    "Kaam poora hone par",
+    "pr"
+   ]
   ]
  },
  {
@@ -2341,6 +4257,28 @@
    "Sabse chhota experiment chalao — kadam ke samay jitna",
    "Naap baseline se, fail bhi darj — 30 min",
    "Faayda saabit ho to PR + test; warna 'rakha' — 30 min"
+  ],
+  "kx": [
+   [
+    "SEEKH_LOG ke research register mein + chhota script",
+    "Prayog ke shuru aur ant mein",
+    "research"
+   ],
+   [
+    "SEEKH_LOG ke research register mein + chhota script",
+    "Prayog ke shuru aur ant mein",
+    "research"
+   ],
+   [
+    "SEEKH_LOG ke research register mein + chhota script",
+    "Prayog ke shuru aur ant mein",
+    "research"
+   ],
+   [
+    "GitHub PR (tests ke saath)",
+    "Kaam poora hone par",
+    "pr"
+   ]
   ]
  },
  {
@@ -2365,6 +4303,28 @@
    "Sabse chhota experiment chalao — kadam ke samay jitna",
    "Naap baseline se, fail bhi darj — 30 min",
    "Faayda saabit ho to PR + test; warna 'rakha' — 30 min"
+  ],
+  "kx": [
+   [
+    "SEEKH_LOG ke research register mein + chhota script",
+    "Prayog ke shuru aur ant mein",
+    "research"
+   ],
+   [
+    "SEEKH_LOG ke research register mein + chhota script",
+    "Prayog ke shuru aur ant mein",
+    "research"
+   ],
+   [
+    "SEEKH_LOG ke research register mein + chhota script",
+    "Prayog ke shuru aur ant mein",
+    "research"
+   ],
+   [
+    "GitHub PR (tests ke saath)",
+    "Kaam poora hone par",
+    "pr"
+   ]
   ]
  },
  {
@@ -2389,6 +4349,28 @@
    "Sabse chhota experiment chalao — kadam ke samay jitna",
    "Naap baseline se, fail bhi darj — 30 min",
    "Faayda saabit ho to PR + test; warna 'rakha' — 30 min"
+  ],
+  "kx": [
+   [
+    "SEEKH_LOG ke research register mein + chhota script",
+    "Prayog ke shuru aur ant mein",
+    "research"
+   ],
+   [
+    "SEEKH_LOG ke research register mein + chhota script",
+    "Prayog ke shuru aur ant mein",
+    "research"
+   ],
+   [
+    "SEEKH_LOG ke research register mein + chhota script",
+    "Prayog ke shuru aur ant mein",
+    "research"
+   ],
+   [
+    "GitHub PR (tests ke saath)",
+    "Kaam poora hone par",
+    "pr"
+   ]
   ]
  },
  {
@@ -2413,6 +4395,28 @@
    "Sabse chhota experiment chalao — kadam ke samay jitna",
    "Naap baseline se, fail bhi darj — 30 min",
    "Faayda saabit ho to PR + test; warna 'rakha' — 30 min"
+  ],
+  "kx": [
+   [
+    "SEEKH_LOG ke research register mein + chhota script",
+    "Prayog ke shuru aur ant mein",
+    "research"
+   ],
+   [
+    "SEEKH_LOG ke research register mein + chhota script",
+    "Prayog ke shuru aur ant mein",
+    "research"
+   ],
+   [
+    "SEEKH_LOG ke research register mein + chhota script",
+    "Prayog ke shuru aur ant mein",
+    "research"
+   ],
+   [
+    "GitHub PR (tests ke saath)",
+    "Kaam poora hone par",
+    "pr"
+   ]
   ]
  },
  {
@@ -2437,6 +4441,28 @@
    "Sabse chhota experiment chalao — kadam ke samay jitna",
    "Naap baseline se, fail bhi darj — 30 min",
    "Faayda saabit ho to PR + test; warna 'rakha' — 30 min"
+  ],
+  "kx": [
+   [
+    "SEEKH_LOG ke research register mein + chhota script",
+    "Prayog ke shuru aur ant mein",
+    "research"
+   ],
+   [
+    "SEEKH_LOG ke research register mein + chhota script",
+    "Prayog ke shuru aur ant mein",
+    "research"
+   ],
+   [
+    "SEEKH_LOG ke research register mein + chhota script",
+    "Prayog ke shuru aur ant mein",
+    "research"
+   ],
+   [
+    "GitHub PR (tests ke saath)",
+    "Kaam poora hone par",
+    "pr"
+   ]
   ]
  }
 ]
