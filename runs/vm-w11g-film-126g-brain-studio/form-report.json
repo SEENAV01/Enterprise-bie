@@ -1,0 +1,58 @@
+{
+ "gaps": [],
+ "shots": 5,
+ "lines": 25,
+ "jagah": [
+  "L16: drop pushed beside the others, not on them",
+  "L16: drop pushed beside the others, not on them",
+  "L16: drop pushed beside the others, not on them",
+  "L18: Sucrose ends inside tel ki boondein (neeche) ([50.0, 78.0] -> [50.5, 78.9])",
+  "L21: the name 'railway line = respiration ka raasta' points inside railway line",
+  "L21: the name 'railway line = respiration ka raasta' keeps off the picture's parts ([38.8, 53.1] -> [36.8, 53.1])"
+ ],
+ "missing_voices": 0,
+ "checks": {
+  "problems": [
+   "S2: its lines talk about Proteins but its picture is a whole-structure view (\"16:9 clean, modern educational flow diagram, drawn as a crisp flat vec ...\"); a picture shows what its lines talk about: draw that part close up here, or say these lines on the shot that shows it",
+   "S2 sentence 5: CoA joins here but the film never shows where it came from; give that input came (a few words) or road (rule E4)",
+   "S1 sentence 7: Glycerol moves but the line neither names it nor speaks of moving (rule E8); remove the move: the light, labels and camera keep the picture alive",
+   "S2 sentence 5: 6 different molecules on screen at once (Acetyl CoA, CoA, Fatty acid, Fructose 6-phosphate, Glycerol, glucose); at most 5: split the step over sentences or shots",
+   "S2 sentence 6: 7 different molecules on screen at once (Acetyl CoA, Fatty acid, Fructose 6-phosphate, Glutamic acid, Glycerol, Protein, glucose); at most 5: split the step over sentences or shots",
+   "S2 sentence 7: 6 different molecules on screen at once (Acetyl CoA, Fatty acid, Fructose 6-phosphate, Glutamic acid, Glycerol, glucose); at most 5: split the step over sentences or shots",
+   "S2 sentence 8: 6 different molecules on screen at once (Acetyl CoA, Fatty acid, Fructose 6-phosphate, Glutamic acid, Glycerol, glucose); at most 5: split the step over sentences or shots",
+   "S2 sentence 9: 6 different molecules on screen at once (Acetyl CoA, Fatty acid, Fructose 6-phosphate, Glutamic acid, Glycerol, glucose); at most 5: split the step over sentences or shots",
+   "S2 sentence 2: Starch takes part in the meeting but the line does not name it; name every molecule as it meets",
+   "S2 sentence 4: Fat molecule takes part in the meeting but the line does not name it; name every molecule as it meets"
+  ]
+ },
+ "fixes": [
+  "line 3 raasta: 'platform → acetyl CoA station → gaadi' -> 'platform → acetyl CoA station'",
+  "line 4 cheezein: ['Glycolysis', 'Pyruvic acid', 'Acetyl CoA', 'Station board'] -> ['Gaadi', 'Station board']",
+  "line 5 dekhna: \"fatty acid ke carbon acetyl CoA station se seedhe gol Krebs' cycle mein ghoomne lagein\" -> \"fatty acid ke carbon acetyl CoA ban kar chalein: acetyl CoA station se seedhe gol Krebs' cycle mein ghoomne lagein\"",
+  "line 5 cheezein: ['Fatty acid', 'Carbon atom', \"Krebs' cycle\"] -> ['Acetyl CoA', 'Carbon atom', \"Krebs' cycle\"]",
+  "line 6 raasta: 'platform → PGAL station → gaadi' -> 'platform → PGAL station'",
+  "line 7 raasta: \"PGAL station → pyruvic acid station → acetyl CoA station → Krebs' cycle (gol chakkar)\" -> 'PGAL station → pyruvic acid station'",
+  "line 7 dekhna: \"glycerol ke teen carbon PGAL se pyruvic acid tak har station se guzrein, phir acetyl CoA aur Krebs' cycle tak\" -> 'glycerol ki sawaari gaadi mein chal kar PGAL station se pyruvic acid station tak har padaav se guzre; PGAL se pyruvic acid tak glycolysis ka baaki hissa roshan'",
+  "line 7 cheezein: ['Glycerol', 'Carbon atom', 'Pyruvic acid', 'Acetyl CoA'] -> ['Glycerol', 'Carbon atom', 'Station board']",
+  "line 15 raasta: \"Amino acids (daayein) → Pyruvic acid; → Acetyl CoA; → Krebs' cycle\" -> \"Amino acids (daayein) → Pyruvic acid; Amino acids (daayein) → Acetyl CoA; Amino acids (daayein) → Krebs' cycle\"",
+  "line 15 dekhna: \"amino acids ke NH₂ jhande utrein, phir teen teer pyruvic acid, acetyl CoA aur Krebs' cycle par jaayein\" -> \"amino acids se NH₂ ke jhande alag hon (deamination); bache carbon dhaanche amino acids se teen teeron par pyruvic acid, acetyl CoA aur Krebs' cycle tak pahunchein; NH₂ raaste mein nahi ghusta\"",
+  "line 15 cheezein: ['Amino group (NH₂)', 'Pyruvic acid', 'Acetyl CoA', \"Krebs' cycle\"] -> ['Amino acids (daayein)', 'Amino group (NH₂)']",
+  "line 16 raasta: \"DHAP ⇌ PGAL, Pyruvic acid, Acetyl CoA, Krebs' cycle → bahar (banane ke liye)\" -> 'DHAP ⇌ PGAL → bahar (banane ke liye); Pyruvic acid → bahar (banane ke liye); Acetyl CoA → bahar (banane ke liye); α-ketoglutaric acid → bahar (banane ke liye)'",
+  "line 16 dekhna: 'har ghusne wale padaav par andar aur bahar ke do-tarfa teer chamkein' -> 'har ghusne wale padaav se, DHAP ⇌ PGAL, pyruvic acid, acetyl CoA aur α-ketoglutaric acid se, ek teer bahar banane ki or nikle; andar aur bahar ke do-tarfa teer chamkein'",
+  "line 16 cheezein: ['PGAL', 'Pyruvic acid', 'Acetyl CoA', 'α-ketoglutaric acid'] -> ['bahar (banane ke liye)', 'Do-tarfa teer']",
+  "line 20 raasta: 'cytoplasm (glycolysis) → plastid (kaarkhana)' -> 'plastid (kaarkhana)'",
+  "line 23 raasta: \"kaarkhana → platform → acetyl CoA station → Krebs' cycle (gol chakkar)\" -> \"Ugta beej → acetyl CoA station → Krebs' cycle (gol chakkar)\"",
+  "line 24 raasta: 'upar (O₂ andar) → glucose (baayein) aur tel (daayein) → upar (CO₂ bahar)' -> 'upar (O₂ andar) → Glucose; upar (O₂ andar) → Fat molecule'",
+  "line 24 dekhna: \"do jalte indhan, glucose aur tel; dono par O₂ andar aur CO₂ bahar ke teer; tel wale teeron ki lambai khaali '?' ke saath\" -> \"oxygen (O₂) upar se chal kar dono jalte indhan, glucose aur tel, tak aaye; dono par CO₂ bahar ke teer; tel wale teeron ki lambai khaali '?' ke saath\""
+ ],
+ "sawaal": {
+  "asked": 7,
+  "passed": 4,
+  "failed": [
+   "L16: the arrow points into bahar (banane ke liye) — no arrow into it",
+   "L19: the arrow points into Tel ki boond — no arrow into it",
+   "L22: the empty road is drawn — no arrow"
+  ],
+  "unchecked": 40
+ }
+}

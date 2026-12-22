@@ -1,0 +1,53 @@
+{
+ "schema": "bie.istemal-run/1",
+ "how": "sys.monitoring",
+ "python": "3.12.3",
+ "ran": {
+  "tools/film_faults.py": [
+   "<module>",
+   "_area",
+   "_core",
+   "_grow",
+   "_inter",
+   "_luminance",
+   "arcmin",
+   "contrast_box",
+   "contrast_box.<locals>.<genexpr>",
+   "copies_left",
+   "copies_left.<locals>.<lambda>",
+   "copy_diff",
+   "copy_diff.<locals>.<lambda>",
+   "covering_words",
+   "hidden_long",
+   "hidden_long.<locals>.<genexpr>",
+   "hidden_movers",
+   "ink_colour",
+   "ink_colour.<locals>.<genexpr>",
+   "moved_off",
+   "moves_unseen",
+   "place_on_movers",
+   "screen_sizes",
+   "screen_sizes.<locals>.<genexpr>",
+   "screen_sizes.<locals>.<genexpr>.<genexpr>",
+   "strokes_through_words",
+   "too_small",
+   "weak_words",
+   "weak_words.<locals>.<genexpr>",
+   "word_contrast"
+  ],
+  "tools/film_look.py": [
+   "look",
+   "look.<locals>.<genexpr>",
+   "look.<locals>.<lambda>",
+   "main"
+  ],
+  "tools/film_watch.py": [
+   "<module>"
+  ],
+  "tools/istemal.py": [
+   "Trace.stop",
+   "Trace.write"
+  ]
+ },
+ "entry": "film_look.py"
+}

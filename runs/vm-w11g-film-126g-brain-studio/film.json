@@ -1,0 +1,2894 @@
+{
+ "title": "AMPHIBOLIC PATHWAY",
+ "look": "Railway model: blue locomotive and open blue wagons, cream stations with plain yellow boards, brick-red factory with a grey flywheel, grey platform, carbon passengers matte black; glucose pale blue, fructose turquoise, phosphate orange, PGAL purple, pyruvic acid yellow, acetyl CoA coral with a silver CoA, Krebs' cycle deep green, fatty acid golden yellow, glycerol pale pink, fat pale pink spine with golden tails, protein beads mint, magenta and brown-red, NH2 blue, O2 sky blue, CO2 grey-white; seed cell ivory cytoplasm, plastid pale yellow-green, mitochondrion rust-orange, oil bodies honey-gold",
+ "shots": [
+  {
+   "id": "S1",
+   "title": "Railway line",
+   "key": "Ab ek sawaal, socho phir aage badhenge: kya fatty acids ke carbon glycolysis ke kadamon se guzarte hain?",
+   "covers": [],
+   "place": "Railway line",
+   "aside": true,
+   "analogy": true,
+   "visual": {
+    "type": "cutaway",
+    "image_prompt": "16:9 photoreal 3D cutaway render, like a museum science diorama model, on a plain soft light-grey studio background, simple clear shapes, even studio light, everything sharp. A tabletop model railway on a long low base of grey-green ground, seen from the front and a little above (a three-quarter view), the whole model in view with plain background on every side. ONE straight track runs left to right at y 58, from x 8 to x 71, and joins a closed oval loop of track on the right (loop centre x 79, y 44; its rails run from x 71 to x 87 and from y 33 to y 55); the grass inside the loop is open and empty. Four identical small cream station buildings stand in a row just behind the straight track (buildings y 45 to 54) at x 26, x 38, x 50 and x 62, each with one plain blank yellow name board on two thin posts above its roof (boards at y 38 to 42). Two more small cream stations with plain yellow boards stand at the loop: one just above the loop's top (building x 75 to 83, y 24 to 31, its board at y 19 to 22) and one outside the loop at its lower right (x 83 to 89, y 54 to 61). One long grey platform runs in front of the straight track from x 20 to x 67 (y 61 to 66); it is open and empty except at its right end, in front of the fourth station, where two matte black balls rest side by side (x 61 to 65, y 62 to 65, each about 2.5 % of the picture wide). A small blue model locomotive pulling two empty open blue wagons stands on the straight track at its left end, facing right, before the first station (x 9 to 20, y 51 to 59), with clear track ahead of it. In front of the track, right of the platform and below the loop, a small brick-red factory (x 68 to 82, y 63 to 79) with one short chimney at its right end (top at y 60), a round grey flywheel seen exactly face-on on its front wall (centre x 75, y 71, about 6 % of the picture wide), and its door on its left side facing the platform (x 69, y 72); a short footpath runs from the platform's right end (x 66, y 66) to that door; a small empty metal tray stands at the factory's right side (x 85, y 75). In the top-left corner, a small terracotta pot of dark soil with one sprouting seed in it: a brown seed with a short white root and a pale yellow curled shoot, no green leaf yet (pot x 8 to 16, y 11 to 24), with clear empty ground just right of it (x 18 to 30, y 11 to 26). Clear empty air above the four stations and the loop (y 8 to 34), apart from the pot and the top loop station. Everything stays above y 80; below y 80 only the base's plain edge and the grey background. No people, no figurines, no animals. No text, no letters, no numbers, no logos anywhere; every board and sign is plain yellow with nothing on it. BIE's own name list, for its later labels only; never draw or write any of it: glucose 6-phosphate station = first station (x 26, y 49); PGAL station = second station (x 38, y 49); pyruvic acid station and Pyruvic acid = third station (x 50, y 49); acetyl CoA station, acetyl CoA station (glycolysis ke station chhoot kar) and station = fourth station (x 62, y 49); Station board, board ka naam badalna and station par board ka naam badalna = the fourth station's board (x 62, y 40); Glycolysis = the track from the first to the third station (x 26 to x 50, y 58); railway line = the straight track (x 40, y 58); Krebs' cycle and Krebs' cycle (gol chakkar) = the middle of the loop (x 79, y 44); aakhri station par utarna = the top loop station (x 79, y 27); gaadi = the train (x 14, y 55); platform = the platform (x 52, y 64); Sucrose = on the platform at x 25, y 64; Fatty acid = on the platform at x 34, y 64; Glycerol = on the platform at x 43, y 64; Carbon and sawaari = the two black balls (x 63, y 63); Acetyl CoA and CoA = just above the black balls (x 63, y 59); chadhna and beech ke station par chadhna = the platform edge in front of the second station (x 38, y 61); utarna = the platform edge in front of the fourth station (x 58, y 61); beech ke station par utar kar kaarkhana jaana and utar kar kaarkhana jaana = the footpath (x 67, y 69); kaarkhana = the factory (x 75, y 70); Tel ki boond = the empty tray (x 85, y 75); Ugta beej = the pot (x 12, y 18); Fat (the seed's fat) = the clear ground right of the pot (x 24, y 18); battery bharna = not in this picture.",
+    "svg": "",
+    "library": "",
+    "same_as": "",
+    "turn": 0,
+    "steps": [],
+    "parts": [
+     {
+      "id": "gaadi",
+      "name": "Gaadi",
+      "looks": "a small blue model locomotive pulling two empty open blue wagons, facing right",
+      "seen": "side",
+      "state": 0
+     },
+     {
+      "id": "carbon",
+      "name": "Carbon atom",
+      "looks": "two matte black balls side by side on the platform, the carbon passengers",
+      "seen": "front",
+      "state": 0
+     }
+    ]
+   },
+   "dive": {
+    "x": -1,
+    "y": -1
+   },
+   "enter": "",
+   "mood": "",
+   "sentences": [
+    {
+     "roman": "Ab ek sawaal, socho phir aage badhenge: kya fatty acids ke carbon glycolysis ke kadamon se guzarte hain?",
+     "voice": "अब एक सवाल, सोचो फिर आगे बढ़ेंगे: क्या फैटी एसिड्स के कार्बन ग्लाइकोलिसिस के कदमों से गुज़रते हैं?",
+     "pins": [
+      {
+       "label": "sawaari = carbon",
+       "x": 62.0,
+       "y": 64.0,
+       "card": false,
+       "bubble": false
+      }
+     ],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 27,
+      "y": 58,
+      "scale": 1.6
+     },
+     "moves": [
+      {
+       "what": "drop",
+       "colour": "gold",
+       "label": "",
+       "points": [
+        [
+         22.0,
+         53.0
+        ],
+        [
+         80.0,
+         54.0
+        ],
+        [
+         89.5,
+         51.0
+        ],
+        [
+         89.5,
+         34.0
+        ],
+        [
+         70.5,
+         34.0
+        ],
+        [
+         70.0,
+         51.0
+        ]
+       ],
+       "count": 7,
+       "ms": 7000,
+       "loop": true,
+       "to": "",
+       "by": "",
+       "size": 0
+      },
+      {
+       "what": "Fatty acid",
+       "colour": "gold",
+       "label": "",
+       "points": [
+        [
+         25.0,
+         65.5
+        ],
+        [
+         27.0,
+         58.5
+        ]
+       ],
+       "count": 1,
+       "ms": 4319,
+       "loop": false,
+       "to": "",
+       "by": "",
+       "size": 2.2,
+       "stay": true,
+       "how": "raasta"
+      }
+     ],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "hook",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [
+      {
+       "id": "chamak1",
+       "kind": "ring",
+       "points": [
+        [
+         27.0,
+         58.5
+        ],
+        [
+         31.0,
+         58.5
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "on": "glycolysis"
+      },
+      {
+       "id": "khula1",
+       "kind": "text",
+       "points": [
+        [
+         33.0,
+         48.5
+        ]
+       ],
+       "text": "?",
+       "style": "gold",
+       "on": "glycolysis"
+      }
+     ],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "hush": true
+    },
+    {
+     "roman": "Nahi, fatty acids ke carbon glycolysis ke kadamon se nahi guzarte.",
+     "voice": "नहीं, फैटी एसिड्स के कार्बन ग्लाइकोलिसिस के कदमों से नहीं गुज़रते।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 52,
+      "y": 50,
+      "scale": 1.1
+     },
+     "moves": [
+      {
+       "what": "Fatty acid",
+       "colour": "gold",
+       "label": "",
+       "points": [
+        [
+         47.0,
+         58.5
+        ],
+        [
+         61.0,
+         44.0
+        ]
+       ],
+       "count": 1,
+       "ms": 3854,
+       "loop": false,
+       "to": "",
+       "by": "",
+       "size": 2.0,
+       "how": "chhod"
+      }
+     ],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [
+      {
+       "id": "cross2",
+       "kind": "icon",
+       "points": [
+        [
+         61.0,
+         36.0
+        ]
+       ],
+       "style": "red",
+       "on": "Nahi",
+       "icon": "x",
+       "size": 6,
+       "text": ""
+      }
+     ],
+     "unsketch": [
+      {
+       "id": "chamak1",
+       "how": "fade",
+       "on": ""
+      }
+     ],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "hush": true
+    },
+    {
+     "roman": "Kyunki woh seedhe acetyl CoA par raaste mein ghuste hain.",
+     "voice": "क्योंकि वो सीधे एसिटाइल को-ए पर रास्ते में घुसते हैं।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 42,
+      "y": 49,
+      "scale": 1.1
+     },
+     "moves": [
+      {
+       "what": "Fatty acid",
+       "colour": "gold",
+       "label": "",
+       "points": [
+        [
+         47.0,
+         58.5
+        ],
+        [
+         61.0,
+         44.0
+        ]
+       ],
+       "count": 1,
+       "ms": 3608,
+       "loop": false,
+       "to": "acetyl CoA station",
+       "by": "",
+       "size": 2.0,
+       "how": "paar"
+      }
+     ],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [],
+     "unsketch": [
+      {
+       "id": "cross2",
+       "how": "fade",
+       "on": ""
+      }
+     ],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "hush": true
+    },
+    {
+     "roman": "Acetyl CoA glycolysis aur pyruvic acid wale kadam ke baad aata hai.",
+     "voice": "एसिटाइल को-ए ग्लाइकोलिसिस और पाइरुविक एसिड वाले कदम के बाद आता है।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 37,
+      "y": 42,
+      "scale": 1.1
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [
+      {
+       "part": "gaadi",
+       "do": "go",
+       "toward": [
+        61.0,
+        44.0
+       ],
+       "turns": 0,
+       "rider": "",
+       "with_part": "",
+       "follow": false
+      }
+     ],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "hush": true
+    },
+    {
+     "roman": "Isliye fatty acids ke carbon seedhe Krebs' cycle mein pahunchte hain.",
+     "voice": "इसलिए फैटी एसिड्स के कार्बन सीधे क्रेब्स साइकिल में पहुँचते हैं।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 72,
+      "y": 47,
+      "scale": 1.1
+     },
+     "moves": [
+      {
+       "what": "Acetyl CoA",
+       "colour": "gold",
+       "label": "",
+       "points": [
+        [
+         61.0,
+         44.0
+        ],
+        [
+         70.0,
+         52.0
+        ],
+        [
+         89.5,
+         51.0
+        ],
+        [
+         89.5,
+         34.0
+        ],
+        [
+         70.5,
+         34.0
+        ],
+        [
+         72.4,
+         47.3
+        ]
+       ],
+       "count": 1,
+       "ms": 3854,
+       "loop": false,
+       "to": "Krebs' cycle (gol chakkar)",
+       "by": "",
+       "size": 2.0
+      }
+     ],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [
+      {
+       "id": "raah5",
+       "kind": "line",
+       "points": [
+        [
+         61.0,
+         44.0
+        ],
+        [
+         70.0,
+         52.0
+        ],
+        [
+         89.5,
+         51.0
+        ],
+        [
+         89.5,
+         34.0
+        ],
+        [
+         70.5,
+         34.0
+        ],
+        [
+         72.4,
+         47.3
+        ]
+       ],
+       "text": "",
+       "style": "road",
+       "on": "seedhe"
+      }
+     ],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "hush": true
+    },
+    {
+     "roman": "Glycerol ki kahani alag hai: woh PGAL par ghusta hai.",
+     "voice": "ग्लिसरॉल की कहानी अलग है: वो पी-जी-ए-एल पर घुसता है।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 39,
+      "y": 49,
+      "scale": 1.1
+     },
+     "moves": [
+      {
+       "what": "Glycerol",
+       "colour": "gold",
+       "label": "",
+       "points": [
+        [
+         47.0,
+         58.5
+        ],
+        [
+         38.0,
+         44.0
+        ]
+       ],
+       "count": 1,
+       "ms": 3608,
+       "loop": false,
+       "to": "PGAL station",
+       "by": "",
+       "size": 2.0,
+       "how": "paar"
+      }
+     ],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [],
+     "unsketch": [
+      {
+       "id": "raah5",
+       "how": "fade",
+       "on": ""
+      }
+     ],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "hush": true
+    },
+    {
+     "roman": "Isliye use glycolysis ka baaki hissa, PGAL se pyruvic acid tak, poora karna padta hai.",
+     "voice": "इसलिए उसे ग्लाइकोलिसिस का बाकी हिस्सा, पी-जी-ए-एल से पाइरुविक एसिड तक, पूरा करना पड़ता है।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 49,
+      "y": 48,
+      "scale": 1.25
+     },
+     "moves": [
+      {
+       "what": "Glycerol",
+       "colour": "gold",
+       "label": "",
+       "points": [
+        [
+         38.0,
+         44.0
+        ],
+        [
+         49.5,
+         44.0
+        ]
+       ],
+       "count": 1,
+       "ms": 4836,
+       "loop": false,
+       "to": "pyruvic acid station",
+       "by": "",
+       "size": 2.0,
+       "how": "raasta"
+      }
+     ],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "hush": true
+    },
+    {
+     "roman": "Hamari railway line par bhi yahi hai: aage ke station par chadhi sawaari pichhle stationon se guzarti hi nahi.",
+     "voice": "हमारी रेलवे लाइन पर भी यही है: आगे के स्टेशन पर चढ़ी सवारी पिछले स्टेशनों से गुज़रती ही नहीं।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 45,
+      "y": 47,
+      "scale": 1.1
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [
+      {
+       "part": "carbon",
+       "do": "push",
+       "toward": [
+        70.0,
+        51.0
+       ],
+       "turns": 0,
+       "rider": "",
+       "with_part": "gaadi",
+       "follow": true
+      }
+     ],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [
+      {
+       "id": "cross8",
+       "kind": "icon",
+       "points": [
+        [
+         62.0,
+         59.0
+        ]
+       ],
+       "style": "red",
+       "on": "guzarti",
+       "icon": "x",
+       "size": 6,
+       "text": ""
+      }
+     ],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "hush": true
+    }
+   ],
+   "frame": {
+    "things": [
+     [
+      25.6,
+      44.4,
+      27.5,
+      49.4
+     ],
+     [
+      57.8,
+      32.5,
+      64.2,
+      36.4
+     ],
+     [
+      57.8,
+      32.5,
+      64.2,
+      36.4
+     ],
+     [
+      57.8,
+      32.5,
+      64.2,
+      36.4
+     ],
+     [
+      69.1,
+      32.5,
+      90.6,
+      52.2
+     ],
+     [
+      62.2,
+      64.2,
+      68.8,
+      75.0
+     ],
+     [
+      62.2,
+      64.2,
+      68.8,
+      75.0
+     ],
+     [
+      74.8,
+      67.8,
+      81.4,
+      79.4
+     ],
+     [
+      4.2,
+      42.5,
+      22.0,
+      54.6
+     ],
+     [
+      59.2,
+      54.5,
+      65.0,
+      60.0
+     ],
+     [
+      74.6,
+      69.0,
+      81.6,
+      81.2
+     ]
+    ],
+    "subject": [
+     2.2,
+     23.9,
+     90.6,
+     79.4
+    ]
+   }
+  },
+  {
+   "id": "S2",
+   "title": "Figure 12.6 ka naqsha",
+   "key": "Chalo, ab poori baat ek saath dohra lete hain.",
+   "covers": [],
+   "place": "Figure 12.6 ka naqsha",
+   "aside": false,
+   "visual": {
+    "type": "cutaway",
+    "image_prompt": "16:9 clean, modern educational flow diagram, drawn as a crisp flat vector illustration on a plain off-white background, like a textbook figure redrawn cleanly: rounded rectangular plates with soft colour fills and thin darker outlines, a faint soft shadow under each plate, crisp dark charcoal arrows with clear arrowheads, generous empty space around every plate. Every plate is EMPTY, with nothing written or drawn inside it. Layout, in percent of the picture (x from the left, y from the top). TOP ROW at y 10: a pale pink plate at x 22, a pale blue plate at x 50 and a mint-green plate at x 78 (each about 14 wide and 5 tall), joined by one thin horizontal line through their middles. SECOND ROW at y 21: a golden-yellow plate at x 22 (an arrow down to it from the pink plate), a pale blue plate at x 50 (an arrow down from the blue plate) and a mint-green plate at x 78 (an arrow down from the mint plate); a small round turquoise plate at x 64, y 21, right of the middle plate. MIDDLE COLUMN going down at x 50, an arrow between each: a pale blue plate at y 29, a small turquoise plate at y 37 and a turquoise plate at y 45. From the turquoise plate at y 45, two arrows down to two purple plates at y 53, one at x 40 and one at x 58, the two purple plates joined to each other by a short pair of opposite arrows at x 49, y 53. From the purple plate at x 58, an arrow down to a yellow plate at x 58, y 61, then an arrow down to a coral plate at x 58, y 69, then an arrow right into a deep green ring of curved arrows (a cycle) centred at x 76, y 72, about 8 wide and 14 tall, with one small round stop on the ring at its upper right (x 80, y 66). From the small round turquoise plate at x 64, y 21, a thin curved arrow down into the right side of the small turquoise plate at y 37. LEFT: from the golden plate at x 22, y 21, one line runs straight down at x 22 to y 69 and turns right into the coral plate; a second, thin arrow runs from the golden plate diagonally down to the purple plate at x 40, y 53. RIGHT: from the mint plate at x 78, y 21, one line runs straight down at x 78 to y 61 and turns left into the yellow plate. From the ring, one curved arrow to the right ends at a small pale grey plate (x 88, y 66), and one curved arrow down-left ends at a small pale plate (x 67, y 78) beside a small grey box (x 61, y 78). Keep these places EMPTY, plain background with nothing in them: the left margin (x 3 to 15, y 6 to 64), the right margin (x 86 to 97, y 6 to 52), x 30 to 44 at y 12 to 25, x 35 to 45 at y 33 to 41 and x 28 to 40 at y 58 to 66. Everything above y 80; below y 82 only the plain background. No text, no letters, no numbers, no symbols inside the plates, no logos anywhere. BIE's own name list, for its later labels only; never draw or write any of it: Fats (upar baayein) = pink plate (x 22, y 10); Carbohydrates (upar beech) = blue plate (x 50, y 10); upar daayein = mint plate (x 78, y 10); Fatty acids and glycerol = golden plate (x 22, y 21); Simple sugars (glucose) = blue plate (x 50, y 21); Amino acids (daayein) = mint plate (x 78, y 21); Fructose and Simple sugars (glucose) ke bagal se = small round plate (x 64, y 21); Glucose 6-phosphate = blue plate (x 50, y 29); Fructose 6-phosphate and fructose 6-phosphate ka kadam = small turquoise plate (x 50, y 37); Fructose 1,6-bisphosphate and Figure 12.6 = turquoise plate (x 50, y 45); DHAP = purple plate (x 40, y 53); PGAL = purple plate (x 58, y 53); DHAP ⇌ PGAL and Do-tarfa teer = the pair of opposite arrows (x 49, y 53); Pyruvic acid = yellow plate (x 58, y 61); Acetyl CoA = coral plate (x 58, y 69); Krebs' cycle = the ring's centre (x 76, y 72); α-ketoglutaric acid = the stop on the ring (x 80, y 66); DHAP ⇌ PGAL, Pyruvic acid, Acetyl CoA, Krebs' cycle = the four points (x 49, y 53), (x 58, y 61), (x 58, y 69), (x 76, y 72); CO₂ = grey plate (x 88, y 66); H₂O = pale plate (x 67, y 78); ETS ka dabba = grey box (x 61, y 78); Starch = empty spot (x 36, y 14); Glucose = empty spot (x 37, y 22); Pi = empty spot (x 40, y 37); bahar (banane ke liye) = empty spot (x 34, y 62); Fat (the E-shaped fat) = left margin (x 10, y 12); Glycerol = left margin (x 10, y 24); Fatty acid = left margin (x 10, y 36); the bead chain of three amino acids = right margin (x 90, y 10); Protease = right margin (x 90, y 19); Alanine = right margin (x 90, y 28); Glutamic acid = right margin (x 90, y 37); Amino group (NH₂) = right margin (x 90, y 46).",
+    "svg": "",
+    "library": "",
+    "same_as": "",
+    "turn": 0,
+    "steps": [],
+    "parts": []
+   },
+   "dive": {
+    "x": -1,
+    "y": -1
+   },
+   "enter": "",
+   "mood": "",
+   "sentences": [
+    {
+     "roman": "Chalo, ab poori baat ek saath dohra lete hain.",
+     "voice": "चलो, अब पूरी बात एक साथ दोहरा लेते हैं।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 50,
+      "y": 42,
+      "scale": 1.25
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "prerequisite",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": []
+    },
+    {
+     "roman": "Glucose respiration ka sabse favoured substrate hai, aur zyadatar carbohydrates pehle glucose bante hain.",
+     "voice": "ग्लूकोज़ रेस्पिरेशन का सबसे फ़ेवर्ड सब्सट्रेट है, और ज़्यादातर कार्बोहाइड्रेट्स पहले ग्लूकोज़ बनते हैं।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 37,
+      "y": 25,
+      "scale": 1.6
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [
+      {
+       "inputs": [
+        {
+         "what": "Starch",
+         "from": [
+          37.0,
+          20
+         ],
+         "came": "",
+         "road": []
+        }
+       ],
+       "at": [
+        37.0,
+        20
+       ],
+       "outputs": [
+        {
+         "what": "glucose",
+         "to": [
+          22.0,
+          17.5
+         ]
+        },
+        {
+         "what": "glucose",
+         "to": [
+          52.0,
+          17.5
+         ]
+        },
+        {
+         "what": "glucose",
+         "to": [
+          22.0,
+          30.5
+         ]
+        }
+       ],
+       "label": "",
+       "ms": 3600,
+       "loop": false,
+       "leave": 2.5,
+       "size": 1.8
+      }
+     ],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "prerequisite",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": []
+    },
+    {
+     "roman": "Fructose seedha fructose-6-phosphate bankar judta hai.",
+     "voice": "फ्रुक्टोज़ सीधा फ्रुक्टोज़-सिक्स-फ़ॉस्फ़ेट बनकर जुड़ता है।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 56,
+      "y": 25,
+      "scale": 1.25
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [
+      {
+       "inputs": [
+        {
+         "what": "Fructose",
+         "from": [
+          62.8,
+          18.8
+         ],
+         "came": "carbohydrates se",
+         "road": []
+        },
+        {
+         "what": "Pi",
+         "from": [
+          39.0,
+          34.0
+         ],
+         "came": "fats se",
+         "road": []
+        }
+       ],
+       "at": [
+        62.8,
+        18.8
+       ],
+       "outputs": [
+        {
+         "what": "Fructose 6-phosphate",
+         "to": [
+          50.0,
+          34.8
+         ]
+        }
+       ],
+       "label": "",
+       "ms": 3200,
+       "loop": false,
+       "leave": 0.5,
+       "size": 0
+      }
+     ],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "prerequisite",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": []
+    },
+    {
+     "roman": "Fats glycerol aur fatty acids mein tootte hain.",
+     "voice": "फ़ैट्स ग्लिसरॉल और फैटी एसिड्स में टूटते हैं।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 20,
+      "y": 25,
+      "scale": 1.25
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [
+      {
+       "inputs": [
+        {
+         "what": "Fat molecule",
+         "from": [
+          30,
+          20
+         ],
+         "came": "",
+         "road": []
+        }
+       ],
+       "at": [
+        30,
+        20
+       ],
+       "outputs": [
+        {
+         "what": "Glycerol",
+         "to": [
+          15.0,
+          17.5
+         ]
+        },
+        {
+         "what": "Fatty acid",
+         "to": [
+          45.0,
+          17.5
+         ]
+        },
+        {
+         "what": "Fatty acid",
+         "to": [
+          15.0,
+          30.5
+         ]
+        },
+        {
+         "what": "Fatty acid",
+         "to": [
+          45.0,
+          30.5
+         ]
+        }
+       ],
+       "label": "",
+       "ms": 3600,
+       "loop": false,
+       "leave": 2.5,
+       "size": 1.8
+      }
+     ],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "prerequisite",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [
+      {
+       "kind": "glass",
+       "on": "tootte"
+      }
+     ],
+     "voices": []
+    },
+    {
+     "roman": "Glycerol PGAL bankar raaste mein aata hai, aur fatty acids acetyl CoA bankar.",
+     "voice": "ग्लिसरॉल पी-जी-ए-एल बनकर रास्ते में आता है, और फैटी एसिड्स एसिटाइल को-ए बनकर।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 32,
+      "y": 31,
+      "scale": 1.0
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [
+      {
+       "inputs": [
+        {
+         "what": "Glycerol",
+         "from": [
+          30,
+          24.0
+         ],
+         "came": "",
+         "road": []
+        },
+        {
+         "what": "Fatty acid",
+         "from": [
+          8,
+          10.0
+         ],
+         "came": "",
+         "road": []
+        },
+        {
+         "what": "CoA",
+         "from": [
+          52,
+          10.0
+         ],
+         "came": "",
+         "road": []
+        }
+       ],
+       "at": [
+        30,
+        24.0
+       ],
+       "outputs": [
+        {
+         "what": "Acetyl CoA",
+         "to": [
+          15.0,
+          28.0
+         ]
+        },
+        {
+         "what": "Acetyl CoA",
+         "to": [
+          45.0,
+          28.0
+         ]
+        }
+       ],
+       "label": "",
+       "ms": 3600,
+       "loop": false,
+       "leave": 2.5,
+       "size": 1.8
+      }
+     ],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "prerequisite",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": []
+    },
+    {
+     "roman": "Proteins proteases se amino acids bante hain.",
+     "voice": "प्रोटीन्स प्रोटिएज़ेस से अमीनो एसिड्स बनते हैं।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 80,
+      "y": 25,
+      "scale": 1.25
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [
+      {
+       "inputs": [
+        {
+         "what": "Protein",
+         "from": [
+          70,
+          20
+         ],
+         "came": "",
+         "road": []
+        }
+       ],
+       "at": [
+        70,
+        20
+       ],
+       "outputs": [
+        {
+         "what": "Glutamic acid",
+         "to": [
+          70.0,
+          24.0
+         ]
+        }
+       ],
+       "label": "",
+       "ms": 3600,
+       "loop": false,
+       "leave": 2.5,
+       "size": 1.8
+      }
+     ],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "prerequisite",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": []
+    },
+    {
+     "roman": "Deamination ke baad woh pyruvate, acetyl CoA ya Krebs' cycle par ghuste hain.",
+     "voice": "डीअमिनेशन के बाद वो पाइरुवेट, एसिटाइल को-ए या क्रेब्स साइकिल पर घुसते हैं।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 74,
+      "y": 34,
+      "scale": 1.1
+     },
+     "moves": [
+      {
+       "what": "drop",
+       "colour": "gold",
+       "label": "",
+       "points": [
+        [
+         76.0,
+         18.8
+        ],
+        [
+         76.0,
+         18.8
+        ],
+        [
+         57.5,
+         58.2
+        ]
+       ],
+       "count": 1,
+       "ms": 3367,
+       "loop": false,
+       "to": "",
+       "by": "",
+       "size": 2.0,
+       "how": "paar"
+      },
+      {
+       "what": "drop",
+       "colour": "gold",
+       "label": "",
+       "points": [
+        [
+         76.0,
+         18.8
+        ],
+        [
+         76.0,
+         18.8
+        ],
+        [
+         57.5,
+         66.6
+        ]
+       ],
+       "count": 1,
+       "ms": 1400,
+       "loop": false,
+       "to": "Acetyl CoA",
+       "by": "",
+       "size": 2.0,
+       "how": "paar"
+      },
+      {
+       "what": "drop",
+       "colour": "gold",
+       "label": "",
+       "points": [
+        [
+         76.0,
+         18.8
+        ],
+        [
+         76.0,
+         18.8
+        ],
+        [
+         75.5,
+         67.6
+        ]
+       ],
+       "count": 1,
+       "ms": 1400,
+       "loop": false,
+       "to": "Krebs' cycle",
+       "by": "",
+       "size": 2.0,
+       "how": "paar"
+      }
+     ],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "prerequisite",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": []
+    },
+    {
+     "roman": "Jin padaavon par yeh ghuste hain, wahi padaav inhe banane ke liye kachcha maal bhi dete hain.",
+     "voice": "जिन पड़ावों पर ये घुसते हैं, वही पड़ाव इन्हें बनाने के लिए कच्चा माल भी देते हैं।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 43,
+      "y": 58,
+      "scale": 1.1
+     },
+     "moves": [
+      {
+       "what": "drop",
+       "colour": "gold",
+       "label": "",
+       "points": [
+        [
+         35.0,
+         59.0
+        ],
+        [
+         49.0,
+         50.0
+        ],
+        [
+         35.0,
+         59.0
+        ]
+       ],
+       "count": 1,
+       "ms": 4129,
+       "loop": false,
+       "to": "",
+       "by": "",
+       "size": 2.0,
+       "how": "paar"
+      },
+      {
+       "what": "drop",
+       "colour": "gold",
+       "label": "",
+       "points": [
+        [
+         41.8,
+         59.0
+        ],
+        [
+         64.3,
+         58.2
+        ],
+        [
+         41.8,
+         59.0
+        ]
+       ],
+       "count": 1,
+       "ms": 4129,
+       "loop": false,
+       "to": "",
+       "by": "",
+       "size": 2.0,
+       "how": "paar"
+      },
+      {
+       "what": "drop",
+       "colour": "gold",
+       "label": "",
+       "points": [
+        [
+         28.2,
+         59.0
+        ],
+        [
+         50.7,
+         66.6
+        ],
+        [
+         28.2,
+         59.0
+        ]
+       ],
+       "count": 1,
+       "ms": 4129,
+       "loop": false,
+       "to": "",
+       "by": "",
+       "size": 2.0,
+       "how": "paar"
+      },
+      {
+       "what": "drop",
+       "colour": "gold",
+       "label": "",
+       "points": [
+        [
+         45.2,
+         59.0
+        ],
+        [
+         89.2,
+         63.2
+        ],
+        [
+         45.2,
+         59.0
+        ]
+       ],
+       "count": 1,
+       "ms": 4129,
+       "loop": false,
+       "to": "",
+       "by": "",
+       "size": 2.0,
+       "how": "paar"
+      }
+     ],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "prerequisite",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [
+      {
+       "id": "chamak16",
+       "kind": "sparkle",
+       "points": [
+        [
+         49.0,
+         50.0
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "on": "kachcha"
+      }
+     ],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": []
+    },
+    {
+     "roman": "Isliye respiratory pathway catabolism aur anabolism, dono mein hai: yeh amphibolic pathway hai.",
+     "voice": "इसलिए रेस्पिरेटरी पाथवे कैटाबॉलिज़्म और एनाबॉलिज़्म, दोनों में है: ये एम्फ़िबोलिक पाथवे है।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 50,
+      "y": 50,
+      "scale": 1.0
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "prerequisite",
+     "real_time": "",
+     "to_step": -1,
+     "words": [
+      {
+       "text": "AMPHIBOLIC PATHWAY",
+       "do": "show",
+       "on": "amphibolic",
+       "x": 30.8,
+       "y": 75.0,
+       "parts": [],
+       "to": [],
+       "colour": ""
+      }
+     ],
+     "sketch": [
+      {
+       "id": "area17",
+       "kind": "area",
+       "points": [
+        [
+         57.5,
+         40.8
+        ],
+        [
+         57.5,
+         43.1
+        ],
+        [
+         57.2,
+         43.6
+        ],
+        [
+         42.7,
+         43.6
+        ],
+        [
+         42.2,
+         43.1
+        ],
+        [
+         42.2,
+         40.8
+        ],
+        [
+         42.7,
+         40.3
+        ],
+        [
+         57.2,
+         40.3
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "on": "amphibolic"
+      }
+     ],
+     "unsketch": [
+      {
+       "id": "chamak16",
+       "how": "fade",
+       "on": ""
+      }
+     ],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": []
+    }
+   ],
+   "abstract": true,
+   "frame": {
+    "things": [
+     [
+      17.8,
+      6.7,
+      30.3,
+      11.1
+     ],
+     [
+      43.8,
+      6.7,
+      56.2,
+      11.1
+     ],
+     [
+      69.7,
+      6.7,
+      82.2,
+      11.1
+     ],
+     [
+      17.7,
+      16.7,
+      30.5,
+      20.8
+     ],
+     [
+      43.6,
+      16.7,
+      56.4,
+      20.8
+     ],
+     [
+      69.5,
+      16.7,
+      82.3,
+      20.8
+     ],
+     [
+      61.1,
+      15.8,
+      64.7,
+      21.7
+     ],
+     [
+      61.1,
+      15.8,
+      64.7,
+      21.7
+     ],
+     [
+      43.4,
+      25.0,
+      56.6,
+      28.9
+     ],
+     [
+      45.8,
+      32.8,
+      54.5,
+      36.9
+     ],
+     [
+      45.8,
+      32.8,
+      54.5,
+      36.9
+     ],
+     [
+      42.2,
+      40.3,
+      57.5,
+      43.6
+     ],
+     [
+      42.2,
+      40.3,
+      57.5,
+      43.6
+     ],
+     [
+      34.5,
+      48.1,
+      45.5,
+      51.7
+     ],
+     [
+      51.9,
+      48.1,
+      63.0,
+      51.7
+     ],
+     [
+      51.7,
+      56.1,
+      63.3,
+      60.0
+     ],
+     [
+      51.6,
+      64.4,
+      63.4,
+      68.6
+     ],
+     [
+      71.9,
+      61.9,
+      79.2,
+      73.3
+     ],
+     [
+      85.8,
+      61.4,
+      91.7,
+      65.3
+     ],
+     [
+      62.2,
+      73.9,
+      67.8,
+      78.6
+     ],
+     [
+      55.6,
+      73.9,
+      61.1,
+      78.6
+     ],
+     [
+      24.5,
+      9.7,
+      49.5,
+      46.9
+     ],
+     [
+      24.5,
+      9.7,
+      49.5,
+      46.9
+     ],
+     [
+      24.5,
+      9.7,
+      49.5,
+      46.9
+     ]
+    ],
+    "subject": [
+     17.7,
+     6.7,
+     91.7,
+     78.6
+    ]
+   }
+  },
+  {
+   "id": "S3",
+   "title": "Pakte beej ki koshika",
+   "key": "Ab shuru wala sawaal phir se: patti ne beej ko sugar bheji, toh beej mein tel bana kaise?",
+   "covers": [],
+   "place": "Pakte beej ki koshika",
+   "aside": false,
+   "visual": {
+    "type": "cutaway",
+    "image_prompt": "16:9 photoreal structural-biology cutaway of one cell from a ripening mustard seed, cut open and seen from a three-quarter oblique angle slightly above, so the cut edge of its wall and its inside are both visible, as a calm scientific illustration in a university biology textbook. The cell fills x 10 to 90 and y 8 to 80, its pale cream cellulose wall all round it; plain soft dark-grey background at the left and right edges and below y 82. In the middle of its top wall (x 50, y 10) a small cluster of fine open pores, where sugar arrives from the pod. Inside, a pale translucent ivory cytoplasm. On the left a large lens-shaped plastid, pale yellow-green, its double envelope cut open so its clear pale inside shows, a few thin inner membranes only near its edges (plastid x 12 to 35, y 26 to 60; its clear inside x 16 to 31, y 31 to 55). On the right a small rust-orange mitochondrion with folded inner membranes (x 70 to 86, y 30 to 44). At the bottom a layer of round honey-gold oil bodies of mixed sizes, each wrapped in a thin skin (x 22 to 78, y 63 to 79). Keep clear and empty: the cytoplasm just below the top pores (x 44 to 56, y 13 to 24), a wide road of clear cytoplasm from there down-left to the plastid's right edge (from x 50, y 20 to x 36, y 40), the middle of the cell (x 40 to 64, y 30 to 58) and the space just above the plastid (x 24 to 36, y 16 to 24). No nucleus, nothing else in front of these places, no loose molecules or particles. Gentle natural light, matte natural textures, everything sharp. No text, no letters, no labels, no arrows, no logos anywhere. BIE's own name list, for its later labels only; never draw or write any of it: phalli se aata sucrose (upar) = the top pores (x 50, y 10); Sucrose = just below them (x 50, y 18); Glycolysis and cytoplasm (glycolysis) = the clear road (from x 50, y 20 to x 36, y 40; its middle x 43, y 30); cytoplasm = the cytoplasm right of the road (x 62, y 22); (khaali beech) = the empty middle (x 52, y 46); Plastid and plastid (kaarkhana) = the plastid's middle (x 23, y 43); Acetyl CoA = inside the plastid, upper (x 21, y 36); CoA = inside the plastid, right (x 28, y 44); Fatty acid = inside the plastid, lower (x 22, y 51); CO₂ = just above the plastid (x 30, y 20); mitochondrion (Krebs' cycle) = the mitochondrion (x 78, y 37); Tel ki boond and tel ki boondein (neeche) = the middle of the oil bodies (x 50, y 72).",
+    "svg": "",
+    "library": "",
+    "same_as": "",
+    "turn": 0,
+    "steps": [],
+    "parts": []
+   },
+   "dive": {
+    "x": -1,
+    "y": -1
+   },
+   "enter": "",
+   "mood": "",
+   "sentences": [
+    {
+     "roman": "Ab shuru wala sawaal phir se: patti ne beej ko sugar bheji, toh beej mein tel bana kaise?",
+     "voice": "अब शुरू वाला सवाल फिर से: पत्ती ने बीज को शुगर भेजी, तो बीज में तेल बना कैसे?",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 52,
+      "y": 41,
+      "scale": 1.0
+     },
+     "moves": [
+      {
+       "what": "drop",
+       "colour": "gold",
+       "label": "",
+       "points": [
+        [
+         50.0,
+         6.0
+        ],
+        [
+         50.0,
+         16.0
+        ],
+        [
+         43.0,
+         26.0
+        ]
+       ],
+       "count": 7,
+       "ms": 7000,
+       "loop": true,
+       "to": "",
+       "by": "",
+       "size": 0
+      },
+      {
+       "what": "Sucrose",
+       "colour": "gold",
+       "label": "",
+       "points": [
+        [
+         50.0,
+         6.0
+        ],
+        [
+         63.0,
+         25.0
+        ],
+        [
+         52.0,
+         47.0
+        ],
+        [
+         50.5,
+         78.9
+        ]
+       ],
+       "count": 1,
+       "ms": 3135,
+       "loop": false,
+       "to": "tel ki boondein (neeche)",
+       "by": "",
+       "size": 2.0
+      }
+     ],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "prerequisite",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [
+      {
+       "id": "raah18",
+       "kind": "line",
+       "points": [
+        [
+         50.0,
+         6.0
+        ],
+        [
+         63.0,
+         25.0
+        ],
+        [
+         52.0,
+         47.0
+        ],
+        [
+         50.0,
+         78.0
+        ]
+       ],
+       "text": "",
+       "style": "road",
+       "on": "tel"
+      },
+      {
+       "id": "chamak18",
+       "kind": "sparkle",
+       "points": [
+        [
+         50.0,
+         13.0
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "on": "tel"
+      },
+      {
+       "id": "khula18",
+       "kind": "text",
+       "points": [
+        [
+         56.0,
+         4.0
+        ]
+       ],
+       "text": "?",
+       "style": "gold",
+       "on": "tel"
+      }
+     ],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "hush": true
+    },
+    {
+     "roman": "Beej mein tel isliye bana, kyunki sugar respiration ke raaste se acetyl CoA tak tooti.",
+     "voice": "बीज में तेल इसलिए बना, क्योंकि शुगर रेस्पिरेशन के रास्ते से एसिटाइल को-ए तक टूटी।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 36,
+      "y": 30,
+      "scale": 1.1
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [
+      {
+       "inputs": [
+        {
+         "what": "CoA",
+         "from": [
+          30,
+          46.0
+         ],
+         "came": "",
+         "road": []
+        }
+       ],
+       "at": [
+        30,
+        46.0
+       ],
+       "outputs": [
+        {
+         "what": "Acetyl CoA",
+         "to": [
+          15.0,
+          50.0
+         ]
+        },
+        {
+         "what": "Acetyl CoA",
+         "to": [
+          45.0,
+          50.0
+         ]
+        }
+       ],
+       "label": "",
+       "ms": 3600,
+       "loop": false,
+       "leave": 2.5,
+       "size": 1.8
+      }
+     ],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [],
+     "unsketch": [
+      {
+       "id": "chamak18",
+       "how": "fade",
+       "on": ""
+      },
+      {
+       "id": "raah18",
+       "how": "fade",
+       "on": ""
+      }
+     ],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [
+      {
+       "kind": "glass",
+       "on": "acetyl"
+      }
+     ],
+     "voices": [],
+     "hush": true
+    },
+    {
+     "roman": "Phir wahan se acetyl CoA nikaal kar fatty acids banaye gaye.",
+     "voice": "फिर वहाँ से एसिटाइल को-ए निकाल कर फैटी एसिड्स बनाए गए।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 24,
+      "y": 44,
+      "scale": 1.25
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [
+      {
+       "inputs": [
+        {
+         "what": "Acetyl CoA",
+         "from": [
+          30,
+          38.0
+         ],
+         "came": "",
+         "road": []
+        }
+       ],
+       "at": [
+        30,
+        38.0
+       ],
+       "outputs": [
+        {
+         "what": "Fatty acid",
+         "to": [
+          15.0,
+          35.5
+         ]
+        },
+        {
+         "what": "CoA",
+         "to": [
+          45.0,
+          35.5
+         ]
+        },
+        {
+         "what": "CoA",
+         "to": [
+          15.0,
+          48.5
+         ]
+        }
+       ],
+       "label": "",
+       "ms": 3600,
+       "loop": false,
+       "leave": 2.5,
+       "size": 1.8
+      }
+     ],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "hush": true
+    }
+   ],
+   "frame": {
+    "things": [
+     [
+      11.2,
+      34.4,
+      32.0,
+      65.6
+     ],
+     [
+      11.2,
+      34.4,
+      32.0,
+      65.6
+     ],
+     [
+      8.3,
+      25.8,
+      32.7,
+      75.3
+     ],
+     [
+      11.4,
+      34.7,
+      32.0,
+      65.6
+     ],
+     [
+      10.9,
+      33.6,
+      31.9,
+      65.8
+     ],
+     [
+      71.1,
+      30.8,
+      89.2,
+      51.9
+     ]
+    ],
+    "subject": [
+     8.3,
+     8.6,
+     91.2,
+     92.5
+    ]
+   }
+  },
+  {
+   "id": "S4",
+   "title": "Railway line",
+   "key": "Bilkul wahi railway line: sugar ke carbon acetyl CoA station tak aaye.",
+   "covers": [],
+   "place": "Railway line",
+   "aside": true,
+   "analogy": true,
+   "visual": {
+    "type": "cutaway",
+    "image_prompt": "16:9 photoreal 3D cutaway render, like a museum science diorama model, on a plain soft light-grey studio background, simple clear shapes, even studio light, everything sharp. A tabletop model railway on a long low base of grey-green ground, seen from the front and a little above (a three-quarter view), the whole model in view with plain background on every side. ONE straight track runs left to right at y 58, from x 8 to x 71, and joins a closed oval loop of track on the right (loop centre x 79, y 44; its rails run from x 71 to x 87 and from y 33 to y 55); the grass inside the loop is open and empty. Four identical small cream station buildings stand in a row just behind the straight track (buildings y 45 to 54) at x 26, x 38, x 50 and x 62, each with one plain blank yellow name board on two thin posts above its roof (boards at y 38 to 42). Two more small cream stations with plain yellow boards stand at the loop: one just above the loop's top (building x 75 to 83, y 24 to 31, its board at y 19 to 22) and one outside the loop at its lower right (x 83 to 89, y 54 to 61). One long grey platform runs in front of the straight track from x 20 to x 67 (y 61 to 66); it is open and empty except at its right end, in front of the fourth station, where two matte black balls rest side by side (x 61 to 65, y 62 to 65, each about 2.5 % of the picture wide). A small blue model locomotive pulling two empty open blue wagons stands on the straight track at its left end, facing right, before the first station (x 9 to 20, y 51 to 59), with clear track ahead of it. In front of the track, right of the platform and below the loop, a small brick-red factory (x 68 to 82, y 63 to 79) with one short chimney at its right end (top at y 60), a round grey flywheel seen exactly face-on on its front wall (centre x 75, y 71, about 6 % of the picture wide), and its door on its left side facing the platform (x 69, y 72); a short footpath runs from the platform's right end (x 66, y 66) to that door; a small empty metal tray stands at the factory's right side (x 85, y 75). In the top-left corner, a small terracotta pot of dark soil with one sprouting seed in it: a brown seed with a short white root and a pale yellow curled shoot, no green leaf yet (pot x 8 to 16, y 11 to 24), with clear empty ground just right of it (x 18 to 30, y 11 to 26). Clear empty air above the four stations and the loop (y 8 to 34), apart from the pot and the top loop station. Everything stays above y 80; below y 80 only the base's plain edge and the grey background. No people, no figurines, no animals. No text, no letters, no numbers, no logos anywhere; every board and sign is plain yellow with nothing on it. BIE's own name list, for its later labels only; never draw or write any of it: glucose 6-phosphate station = first station (x 26, y 49); PGAL station = second station (x 38, y 49); pyruvic acid station and Pyruvic acid = third station (x 50, y 49); acetyl CoA station, acetyl CoA station (glycolysis ke station chhoot kar) and station = fourth station (x 62, y 49); Station board, board ka naam badalna and station par board ka naam badalna = the fourth station's board (x 62, y 40); Glycolysis = the track from the first to the third station (x 26 to x 50, y 58); railway line = the straight track (x 40, y 58); Krebs' cycle and Krebs' cycle (gol chakkar) = the middle of the loop (x 79, y 44); aakhri station par utarna = the top loop station (x 79, y 27); gaadi = the train (x 14, y 55); platform = the platform (x 52, y 64); Sucrose = on the platform at x 25, y 64; Fatty acid = on the platform at x 34, y 64; Glycerol = on the platform at x 43, y 64; Carbon and sawaari = the two black balls (x 63, y 63); Acetyl CoA and CoA = just above the black balls (x 63, y 59); chadhna and beech ke station par chadhna = the platform edge in front of the second station (x 38, y 61); utarna = the platform edge in front of the fourth station (x 58, y 61); beech ke station par utar kar kaarkhana jaana and utar kar kaarkhana jaana = the footpath (x 67, y 69); kaarkhana = the factory (x 75, y 70); Tel ki boond = the empty tray (x 85, y 75); Ugta beej = the pot (x 12, y 18); Fat (the seed's fat) = the clear ground right of the pot (x 24, y 18); battery bharna = not in this picture.",
+    "svg": "",
+    "library": "",
+    "same_as": "S1",
+    "turn": 0,
+    "steps": [],
+    "parts": [
+     {
+      "id": "carbon",
+      "name": "Carbon atom",
+      "looks": "two matte black balls side by side on the platform, the carbon passengers",
+      "seen": "front",
+      "state": 0
+     },
+     {
+      "id": "kaarkhana",
+      "name": "Kaarkhana ka pahiya",
+      "looks": "the factory's round grey flywheel with spokes, seen face-on on its front wall",
+      "seen": "front",
+      "state": 0
+     }
+    ]
+   },
+   "dive": {
+    "x": -1,
+    "y": -1
+   },
+   "enter": "",
+   "mood": "",
+   "sentences": [
+    {
+     "roman": "Bilkul wahi railway line: sugar ke carbon acetyl CoA station tak aaye.",
+     "voice": "बिल्कुल वही रेलवे लाइन: शुगर के कार्बन एसिटाइल को-ए स्टेशन तक आए।",
+     "pins": [
+      {
+       "label": "railway line = respiration ka raasta",
+       "x": 36.8,
+       "y": 53.1,
+       "card": false,
+       "bubble": false
+      }
+     ],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 41,
+      "y": 47,
+      "scale": 1.1
+     },
+     "moves": [
+      {
+       "what": "drop",
+       "colour": "gold",
+       "label": "",
+       "points": [
+        [
+         22.0,
+         53.0
+        ],
+        [
+         80.0,
+         54.0
+        ],
+        [
+         89.5,
+         51.0
+        ],
+        [
+         89.5,
+         34.0
+        ],
+        [
+         70.5,
+         34.0
+        ],
+        [
+         70.0,
+         51.0
+        ]
+       ],
+       "count": 7,
+       "ms": 7000,
+       "loop": true,
+       "to": "",
+       "by": "",
+       "size": 0
+      },
+      {
+       "what": "Sucrose",
+       "colour": "gold",
+       "label": "",
+       "points": [
+        [
+         26.5,
+         44.0
+        ],
+        [
+         38.0,
+         44.0
+        ],
+        [
+         49.5,
+         44.0
+        ],
+        [
+         61.0,
+         44.0
+        ]
+       ],
+       "count": 1,
+       "ms": 4099,
+       "loop": false,
+       "to": "acetyl CoA station",
+       "by": "",
+       "size": 2.0
+      }
+     ],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [
+      {
+       "id": "raah21",
+       "kind": "line",
+       "points": [
+        [
+         26.5,
+         44.0
+        ],
+        [
+         38.0,
+         44.0
+        ],
+        [
+         49.5,
+         44.0
+        ],
+        [
+         61.0,
+         44.0
+        ]
+       ],
+       "text": "",
+       "style": "road",
+       "on": "acetyl"
+      }
+     ],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "hush": true
+    },
+    {
+     "roman": "Aur aakhri station jaane ki jagah wahin utar kar tel ke kaarkhane chale gaye.",
+     "voice": "और आख़िरी स्टेशन जाने की जगह वहीं उतर कर तेल के कारख़ाने चले गए।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 76,
+      "y": 68,
+      "scale": 1.25
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [
+      {
+       "part": "carbon",
+       "do": "push",
+       "toward": [
+        77.0,
+        70.0
+       ],
+       "turns": 0,
+       "rider": "",
+       "with_part": "kaarkhana",
+       "follow": true
+      }
+     ],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [],
+     "unsketch": [
+      {
+       "id": "raah21",
+       "how": "fade",
+       "on": ""
+      }
+     ],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "hush": true
+    },
+    {
+     "roman": "Aur jab yahi beej ugta hai, toh tel tootkar usi acetyl CoA station par wapas chadhta hai.",
+     "voice": "और जब यही बीज उगता है, तो तेल टूटकर उसी एसिटाइल को-ए स्टेशन पर वापस चढ़ता है।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 34,
+      "y": 33,
+      "scale": 1.1
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [
+      {
+       "inputs": [
+        {
+         "what": "CoA",
+         "from": [
+          30,
+          27.0
+         ],
+         "came": "",
+         "road": []
+        }
+       ],
+       "at": [
+        30,
+        27.0
+       ],
+       "outputs": [
+        {
+         "what": "Acetyl CoA",
+         "to": [
+          15.0,
+          31.0
+         ]
+        },
+        {
+         "what": "Acetyl CoA",
+         "to": [
+          45.0,
+          31.0
+         ]
+        }
+       ],
+       "label": "",
+       "ms": 3600,
+       "loop": false,
+       "leave": 2.5,
+       "size": 1.8
+      }
+     ],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "use",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [
+      {
+       "kind": "glass",
+       "on": "wapas"
+      }
+     ],
+     "voices": [],
+     "hush": true
+    }
+   ],
+   "frame": {
+    "things": [
+     [
+      25.6,
+      44.4,
+      27.5,
+      49.4
+     ],
+     [
+      57.8,
+      32.5,
+      64.2,
+      36.4
+     ],
+     [
+      57.8,
+      32.5,
+      64.2,
+      36.4
+     ],
+     [
+      57.8,
+      32.5,
+      64.2,
+      36.4
+     ],
+     [
+      69.1,
+      32.5,
+      90.6,
+      52.2
+     ],
+     [
+      62.2,
+      64.2,
+      68.8,
+      75.0
+     ],
+     [
+      62.2,
+      64.2,
+      68.8,
+      75.0
+     ],
+     [
+      74.8,
+      67.8,
+      81.4,
+      79.4
+     ],
+     [
+      4.2,
+      42.5,
+      22.0,
+      54.6
+     ],
+     [
+      59.2,
+      54.5,
+      65.0,
+      60.0
+     ],
+     [
+      74.6,
+      69.0,
+      81.6,
+      81.2
+     ]
+    ],
+    "subject": [
+     2.2,
+     23.9,
+     90.6,
+     79.4
+    ]
+   }
+  },
+  {
+   "id": "S5",
+   "title": "Do indhan",
+   "key": "Par ab ek baat socho: glucose ki jagah tel jale, toh kya oxygen ki khapat aur CO₂ ka nikalna waisa hi rahega?",
+   "covers": [],
+   "place": "Do indhan",
+   "aside": false,
+   "visual": {
+    "type": "cutaway",
+    "image_prompt": "16:9 photoreal structural-chemistry illustration of two fuel molecules side by side on a plain soft warm-grey background, as in a university chemistry textbook: each a matte ball-and-stick model in its true structure, seen from slightly above, with a soft warm orange glow and a few tiny orange sparks close around each, as if each is slowly burning as fuel; matte natural surfaces, never glossy. LEFT: one glucose molecule, a six-membered ring with an OH group on its carbons (centre x 25, y 58; it spans x 15 to 35, y 47 to 70): pale blue carbon spheres, red oxygen spheres and small white hydrogen spheres, so its many red oxygens are easy to see. RIGHT: one fat molecule (a triglyceride) lying across: a short upright spine of three pale pink carbon spheres at x 55 (y 46 to 70), and from it three long zigzag tails of sixteen carbons each, golden-yellow carbon spheres with small white hydrogens, running right to x 90 at y 48, y 58 and y 68; its only red oxygens are the six next to the spine. The fat molecule is clearly much bigger than the glucose. Above both, wide clear empty air with nothing in it: x 10 to 40 and x 52 to 90, from y 6 to y 40; the gap between them (x 38 to 52) empty too. Everything above y 80; below y 82 only the plain background. Soft gentle light, everything sharp. No text, no letters, no numbers, no arrows, no logos anywhere. BIE's own name list, for its later labels only; never draw or write any of it: Glucose = the glucose (x 25, y 58); Fat molecule = the middle of the fat (x 70, y 58); glucose (baayein) aur tel (daayein) = both (x 25, y 58) and (x 70, y 58); upar (O₂ andar) = the high air in the middle (x 46, y 10); Oxygen = the air above the glucose's left side (x 18, y 28), and above the fat (x 62, y 28); CO₂ = the air above the glucose's right side (x 33, y 28), and above the fat (x 82, y 28); upar (CO₂ bahar) = the high air at the right (x 84, y 10); Railway line = not in this picture.",
+    "svg": "",
+    "library": "",
+    "same_as": "",
+    "turn": 0,
+    "steps": [],
+    "parts": []
+   },
+   "dive": {
+    "x": -1,
+    "y": -1
+   },
+   "enter": "",
+   "mood": "",
+   "sentences": [
+    {
+     "roman": "Par ab ek baat socho: glucose ki jagah tel jale, toh kya oxygen ki khapat aur CO₂ ka nikalna waisa hi rahega?",
+     "voice": "पर अब एक बात सोचो: ग्लूकोज़ की जगह तेल जले, तो क्या ऑक्सीजन की खपत और सी-ओ-टू का निकलना वैसा ही रहेगा?",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 37,
+      "y": 40,
+      "scale": 1.1
+     },
+     "moves": [
+      {
+       "what": "O2",
+       "colour": "gold",
+       "label": "",
+       "points": [
+        [
+         30.0,
+         8.0
+        ],
+        [
+         20.0,
+         45.0
+        ]
+       ],
+       "count": 7,
+       "ms": 7000,
+       "loop": true,
+       "to": "",
+       "by": "",
+       "size": 0,
+       "how": "garam"
+      },
+      {
+       "what": "O2",
+       "colour": "gold",
+       "label": "",
+       "points": [
+        [
+         42.0,
+         10.0
+        ],
+        [
+         19.0,
+         60.0
+        ]
+       ],
+       "count": 1,
+       "ms": 3278,
+       "loop": false,
+       "to": "Glucose",
+       "by": "",
+       "size": 2,
+       "how": "garam"
+      },
+      {
+       "what": "O2",
+       "colour": "gold",
+       "label": "",
+       "points": [
+        [
+         42.0,
+         10.0
+        ],
+        [
+         67.0,
+         61.0
+        ]
+       ],
+       "count": 1,
+       "ms": 5080,
+       "loop": false,
+       "to": "",
+       "by": "",
+       "size": 2,
+       "how": "garam"
+      }
+     ],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [
+      {
+       "id": "teer24",
+       "kind": "arrow",
+       "points": [
+        [
+         42.0,
+         10.0
+        ],
+        [
+         19.0,
+         60.0
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "on": "oxygen",
+       "hand": true
+      },
+      {
+       "id": "teer24",
+       "kind": "text",
+       "points": [
+        [
+         30.5,
+         19.5
+        ]
+       ],
+       "text": "?",
+       "style": "gold",
+       "on": "oxygen"
+      }
+     ],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [
+      {
+       "kind": "whoosh",
+       "on": "oxygen"
+      }
+     ],
+     "voices": [],
+     "hush": true
+    },
+    {
+     "roman": "Alag indhan jalne par oxygen aur CO₂ ka hisaab kaise badalta hai, yeh aage hum dekhenge.",
+     "voice": "अलग ईंधन जलने पर ऑक्सीजन और सी-ओ-टू का हिसाब कैसे बदलता है, ये आगे हम देखेंगे।",
+     "pins": [
+      {
+       "label": "Oxygen",
+       "x": 15.0,
+       "y": 22.0,
+       "card": false,
+       "bubble": false
+      },
+      {
+       "label": "CO₂",
+       "x": 27.0,
+       "y": 22.0,
+       "card": false,
+       "bubble": false
+      }
+     ],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 32,
+      "y": 44,
+      "scale": 1.1
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "hook",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [
+      {
+       "id": "ring25",
+       "kind": "ring",
+       "points": [
+        [
+         15.0,
+         28.0
+        ],
+        [
+         21.5,
+         28.0
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "on": "oxygen",
+       "hand": true
+      }
+     ],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "hush": true
+    }
+   ],
+   "frame": {
+    "things": [
+     [
+      15.3,
+      54.7,
+      23.4,
+      66.7
+     ]
+    ],
+    "subject": [
+     15.3,
+     54.7,
+     23.4,
+     66.7
+    ]
+   }
+  }
+ ]
+}

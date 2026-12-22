@@ -1,0 +1,31 @@
+{
+ "page": "/var/lib/bie/runs/w11g-film-126g/work/built/film.html",
+ "tall": "/var/lib/bie/runs/w11g-film-126g/work/built/tall.html",
+ "voice": "kokoro hf_alpha",
+ "problems": [
+  "S2: its lines talk about Proteins but its picture is a whole-structure view (\"16:9 clean, modern educational flow diagram, drawn as a crisp flat vec ...\"); a picture shows what its lines talk about: draw that part close up here, or say these lines on the shot that shows it",
+  "S2 sentence 5: CoA joins here but the film never shows where it came from; give that input came (a few words) or road (rule E4)",
+  "S1 sentence 7: Glycerol moves but the line neither names it nor speaks of moving (rule E8); remove the move: the light, labels and camera keep the picture alive",
+  "S2 sentence 5: 6 different molecules on screen at once (Acetyl CoA, CoA, Fatty acid, Fructose 6-phosphate, Glycerol, glucose); at most 5: split the step over sentences or shots",
+  "S2 sentence 6: 7 different molecules on screen at once (Acetyl CoA, Fatty acid, Fructose 6-phosphate, Glutamic acid, Glycerol, Protein, glucose); at most 5: split the step over sentences or shots",
+  "S2 sentence 7: 6 different molecules on screen at once (Acetyl CoA, Fatty acid, Fructose 6-phosphate, Glutamic acid, Glycerol, glucose); at most 5: split the step over sentences or shots",
+  "S2 sentence 8: 6 different molecules on screen at once (Acetyl CoA, Fatty acid, Fructose 6-phosphate, Glutamic acid, Glycerol, glucose); at most 5: split the step over sentences or shots",
+  "S2 sentence 9: 6 different molecules on screen at once (Acetyl CoA, Fatty acid, Fructose 6-phosphate, Glutamic acid, Glycerol, glucose); at most 5: split the step over sentences or shots",
+  "S2 sentence 2: Starch takes part in the meeting but the line does not name it; name every molecule as it meets",
+  "S2 sentence 4: Fat molecule takes part in the meeting but the line does not name it; name every molecule as it meets"
+ ],
+ "dream_problems": [],
+ "missing": [],
+ "no_english": [],
+ "parts": {
+  "wanted": 4,
+  "cut": 4,
+  "problems": []
+ },
+ "side_voices": 0,
+ "flip_books": 0,
+ "jumps": {},
+ "cuts": [],
+ "minutes": 2.4,
+ "page_mb": 3.2
+}

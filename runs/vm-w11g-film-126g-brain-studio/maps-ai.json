@@ -1,0 +1,775 @@
+{
+ "schema": "bie.world-map/1",
+ "look": "Railway model: blue locomotive and open blue wagons, cream stations with plain yellow boards, brick-red factory with a grey flywheel, grey platform, carbon passengers matte black; glucose pale blue, fructose turquoise, phosphate orange, PGAL purple, pyruvic acid yellow, acetyl CoA coral with a silver CoA, Krebs' cycle deep green, fatty acid golden yellow, glycerol pale pink, fat pale pink spine with golden tails, protein beads mint, magenta and brown-red, NH2 blue, O2 sky blue, CO2 grey-white; seed cell ivory cytoplasm, plastid pale yellow-green, mitochondrion rust-orange, oil bodies honey-gold",
+ "worlds": {
+  "Railway line": {
+   "picture": "rail",
+   "type": "cutaway",
+   "at": {
+    "glucose 6-phosphate station": [
+     26.5,
+     44
+    ],
+    "PGAL station": [
+     38,
+     44
+    ],
+    "pyruvic acid station": [
+     49.5,
+     44
+    ],
+    "Pyruvic acid": [
+     49.5,
+     44
+    ],
+    "acetyl CoA station": [
+     61,
+     44
+    ],
+    "acetyl CoA station (glycolysis ke station chhoot kar)": [
+     61,
+     44
+    ],
+    "station": [
+     61,
+     44
+    ],
+    "Station board": [
+     61,
+     34
+    ],
+    "board ka naam badalna": [
+     61,
+     34
+    ],
+    "station par board ka naam badalna": [
+     61,
+     34
+    ],
+    "Glycolysis": [
+     [
+      26.5,
+      53
+     ],
+     [
+      38,
+      53
+     ],
+     [
+      49.5,
+      53
+     ]
+    ],
+    "railway line": [
+     40,
+     53
+    ],
+    "Krebs' cycle": [
+     80,
+     43
+    ],
+    "Krebs' cycle (gol chakkar)": [
+     [
+      70,
+      52
+     ],
+     [
+      80,
+      54
+     ],
+     [
+      89.5,
+      51
+     ],
+     [
+      92.5,
+      42.5
+     ],
+     [
+      89.5,
+      34
+     ],
+     [
+      80,
+      31
+     ],
+     [
+      70.5,
+      34
+     ],
+     [
+      68,
+      42.5
+     ],
+     [
+      70,
+      51
+     ]
+    ],
+    "aakhri station par utarna": [
+     80,
+     24
+    ],
+    "gaadi": [
+     13,
+     49
+    ],
+    "platform": [
+     47,
+     58.5
+    ],
+    "Sucrose": [
+     20,
+     58.5
+    ],
+    "Fatty acid": [
+     27,
+     58.5
+    ],
+    "Glycerol": [
+     34,
+     58.5
+    ],
+    "chadhna": [
+     41,
+     57
+    ],
+    "beech ke station par chadhna": [
+     41,
+     57
+    ],
+    "Acetyl CoA": [
+     55,
+     58.5
+    ],
+    "utarna": [
+     58.5,
+     56.5
+    ],
+    "Carbon atom": [
+     62,
+     57
+    ],
+    "sawaari": [
+     62,
+     57
+    ],
+    "beech ke station par utar kar kaarkhana jaana": [
+     64,
+     68
+    ],
+    "utar kar kaarkhana jaana": [
+     64,
+     68
+    ],
+    "kaarkhana": [
+     77,
+     70
+    ],
+    "Tel ki boond": [
+     90.5,
+     77
+    ],
+    "Ugta beej": [
+     10,
+     22
+    ],
+    "Fat molecule": [
+     21,
+     27
+    ],
+    "CoA": [
+     30,
+     27
+    ]
+   },
+   "people": [],
+   "painted": [],
+   "clear": [
+    [
+     45,
+     26
+    ],
+    [
+     40,
+     72
+    ],
+    [
+     12,
+     70
+    ]
+   ],
+   "parts": [
+    {
+     "id": "gaadi",
+     "name": "Gaadi",
+     "seen": "side",
+     "looks": "a small blue model locomotive pulling two empty open blue wagons, facing right",
+     "box": [
+      4.2,
+      42.5,
+      22,
+      54.6
+     ],
+     "inside": [
+      [
+       7.5,
+       47.5
+      ],
+      [
+       11.5,
+       49
+      ],
+      [
+       15,
+       48.5
+      ],
+      [
+       19.5,
+       48.5
+      ],
+      [
+       9,
+       52.5
+      ]
+     ],
+     "outside": [
+      [
+       13,
+       56.5
+      ],
+      [
+       2.5,
+       52.5
+      ],
+      [
+       24,
+       53
+      ],
+      [
+       12,
+       39
+      ],
+      [
+       20,
+       40
+      ]
+     ]
+    },
+    {
+     "id": "carbon",
+     "name": "Carbon atom",
+     "seen": "front",
+     "looks": "two matte black balls side by side on the platform, the carbon passengers",
+     "box": [
+      59.2,
+      54.5,
+      65,
+      60
+     ],
+     "inside": [
+      [
+       60.8,
+       57.2
+      ],
+      [
+       63.4,
+       57.2
+      ]
+     ],
+     "outside": [
+      [
+       57,
+       58.5
+      ],
+      [
+       62,
+       52.7
+      ],
+      [
+       62,
+       61.5
+      ],
+      [
+       66.3,
+       57.5
+      ]
+     ]
+    },
+    {
+     "id": "kaarkhana",
+     "name": "Kaarkhana ka pahiya",
+     "seen": "front",
+     "looks": "the factory's round grey flywheel with spokes, seen face-on on its front wall",
+     "box": [
+      74.6,
+      69,
+      81.6,
+      81.2
+     ],
+     "inside": [
+      [
+       78,
+       75
+      ],
+      [
+       76.2,
+       72
+      ],
+      [
+       79.8,
+       78
+      ],
+      [
+       76,
+       78
+      ],
+      [
+       80,
+       72
+      ]
+     ],
+     "outside": [
+      [
+       73,
+       75
+      ],
+      [
+       83.5,
+       73
+      ],
+      [
+       78,
+       67
+      ],
+      [
+       72.5,
+       80
+      ]
+     ]
+    }
+   ],
+   "flow": {
+    "what": "drop",
+    "points": [
+     [
+      22,
+      53
+     ],
+     [
+      40,
+      53
+     ],
+     [
+      60,
+      53
+     ],
+     [
+      70,
+      52
+     ],
+     [
+      80,
+      54
+     ],
+     [
+      89.5,
+      51
+     ],
+     [
+      92.5,
+      42.5
+     ],
+     [
+      89.5,
+      34
+     ],
+     [
+      80,
+      31
+     ],
+     [
+      70.5,
+      34
+     ],
+     [
+      68,
+      42.5
+     ],
+     [
+      70,
+      51
+     ]
+    ]
+   }
+  },
+  "Figure 12.6 ka naqsha": {
+   "picture": "naqsha",
+   "type": "cutaway",
+   "at": {
+    "Fats (upar baayein)": [
+     24,
+     9
+    ],
+    "Carbohydrates (upar beech)": [
+     50,
+     9
+    ],
+    "Proteins (upar daayein)": [
+     76,
+     9
+    ],
+    "Fatty acids and glycerol": [
+     24,
+     18.8
+    ],
+    "Simple sugars (glucose)": [
+     50,
+     18.8
+    ],
+    "Amino acids (daayein)": [
+     76,
+     18.8
+    ],
+    "Fructose": [
+     62.8,
+     18.8
+    ],
+    "Simple sugars (glucose) ke bagal se": [
+     62.8,
+     18.8
+    ],
+    "Glucose 6-phosphate": [
+     50,
+     27
+    ],
+    "Fructose 6-phosphate": [
+     50,
+     34.8
+    ],
+    "fructose 6-phosphate ka kadam": [
+     50,
+     34.8
+    ],
+    "Fructose 1,6-bisphosphate": [
+     50,
+     42
+    ],
+    "Figure 12.6": [
+     50,
+     42
+    ],
+    "DHAP": [
+     40,
+     50
+    ],
+    "PGAL": [
+     57.5,
+     50
+    ],
+    "DHAP ⇌ PGAL": [
+     49,
+     50
+    ],
+    "Do-tarfa teer": [
+     49,
+     50
+    ],
+    "Pyruvic acid": [
+     57.5,
+     58.2
+    ],
+    "Acetyl CoA": [
+     57.5,
+     66.6
+    ],
+    "Krebs' cycle": [
+     75.5,
+     67.6
+    ],
+    "α-ketoglutaric acid": [
+     79,
+     63.2
+    ],
+    "DHAP ⇌ PGAL, Pyruvic acid, Acetyl CoA, Krebs' cycle": [
+     [
+      49,
+      50
+     ],
+     [
+      57.5,
+      58.2
+     ],
+     [
+      57.5,
+      66.6
+     ],
+     [
+      75.5,
+      67.6
+     ]
+    ],
+    "CO₂": [
+     88.7,
+     63.4
+    ],
+    "H₂O": [
+     65,
+     76.3
+    ],
+    "ETS ka dabba": [
+     58.4,
+     76.3
+    ],
+    "Starch": [
+     37,
+     13
+    ],
+    "Glucose": [
+     37.5,
+     20
+    ],
+    "Pi": [
+     39,
+     34
+    ],
+    "bahar (banane ke liye)": [
+     35,
+     59
+    ],
+    "Fat molecule": [
+     9,
+     10
+    ],
+    "Glycerol": [
+     9,
+     24
+    ],
+    "Fatty acid": [
+     9,
+     38
+    ],
+    "Protein": [
+     91,
+     9
+    ],
+    "Protease": [
+     91,
+     18
+    ],
+    "Alanine": [
+     91,
+     27
+    ],
+    "Glutamic acid": [
+     91,
+     36
+    ],
+    "Amino group (NH₂)": [
+     91,
+     45
+    ]
+   },
+   "people": [],
+   "painted": [],
+   "clear": [
+    [
+     8,
+     60
+    ],
+    [
+     40,
+     73
+    ],
+    [
+     66,
+     40
+    ]
+   ],
+   "parts": []
+  },
+  "Pakte beej ki koshika": {
+   "picture": "beej",
+   "type": "cutaway",
+   "at": {
+    "phalli se aata sucrose (upar)": [
+     50,
+     6
+    ],
+    "Sucrose": [
+     50,
+     13
+    ],
+    "Glycolysis": [
+     [
+      50,
+      16
+     ],
+     [
+      43,
+      26
+     ],
+     [
+      36,
+      36
+     ]
+    ],
+    "cytoplasm (glycolysis)": [
+     42,
+     27
+    ],
+    "cytoplasm": [
+     63,
+     25
+    ],
+    "(khaali beech)": [
+     52,
+     47
+    ],
+    "Plastid": [
+     20,
+     47
+    ],
+    "plastid (kaarkhana)": [
+     20,
+     47
+    ],
+    "Acetyl CoA": [
+     19,
+     38
+    ],
+    "CoA": [
+     26,
+     46
+    ],
+    "Fatty acid": [
+     19,
+     57
+    ],
+    "CO₂": [
+     27,
+     19
+    ],
+    "mitochondrion (Krebs' cycle)": [
+     80,
+     42
+    ],
+    "Tel ki boond": [
+     50,
+     78
+    ],
+    "tel ki boondein (neeche)": [
+     50,
+     78
+    ]
+   },
+   "people": [],
+   "painted": [],
+   "clear": [
+    [
+     50,
+     28
+    ],
+    [
+     62,
+     58
+    ],
+    [
+     38,
+     16
+    ]
+   ],
+   "parts": [],
+   "flow": {
+    "what": "drop",
+    "points": [
+     [
+      50,
+      6
+     ],
+     [
+      50,
+      16
+     ],
+     [
+      43,
+      26
+     ]
+    ]
+   }
+  },
+  "Do indhan": {
+   "picture": "indhan",
+   "type": "cutaway",
+   "at": {
+    "Glucose": [
+     19,
+     60
+    ],
+    "Fat molecule": [
+     67,
+     61
+    ],
+    "glucose (baayein) aur tel (daayein)": [
+     [
+      19,
+      60
+     ],
+     [
+      67,
+      61
+     ]
+    ],
+    "upar (O₂ andar)": [
+     42,
+     10
+    ],
+    "Oxygen": [
+     15,
+     28
+    ],
+    "CO₂": [
+     27,
+     28
+    ],
+    "upar (CO₂ bahar)": [
+     84,
+     10
+    ]
+   },
+   "people": [],
+   "painted": [
+    "Glucose",
+    "Fat molecule"
+   ],
+   "clear": [
+    [
+     30,
+     15
+    ],
+    [
+     70,
+     25
+    ],
+    [
+     33,
+     42
+    ]
+   ],
+   "parts": [],
+   "flow": {
+    "what": "O2",
+    "points": [
+     [
+      30,
+      8
+     ],
+     [
+      20,
+      45
+     ]
+    ]
+   }
+  }
+ }
+}

@@ -1,0 +1,383 @@
+{
+ "schema": "bie.picture-card/1",
+ "id": "889eed3eafe8136909acdee324f551cced7aec8b",
+ "picture": "indhan",
+ "world": "Do indhan",
+ "size": [
+  1672,
+  941
+ ],
+ "prompt": "16:9 photoreal structural-chemistry illustration of two fuel molecules side by side on a plain soft warm-grey background, as in a university chemistry textbook: each a matte ball-and-stick model in its true structure, seen from slightly above, with a soft warm orange glow and a few tiny orange sparks close around each, as if each is slowly burning as fuel; matte natural surfaces, never glossy. LEFT: one glucose molecule, a six-membered ring with an OH group on its carbons (centre x 25, y 58; it spans x 15 to 35, y 47 to 70): pale blue carbon spheres, red oxygen spheres and small white hydrogen spheres, so its many red oxygens are easy to see. RIGHT: one fat molecule (a triglyceride) lying across: a short upright spine of three pale pink carbon spheres at x 55 (y 46 to 70), and from it three long zigzag tails of sixteen carbons each, golden-yellow carbon spheres with small white hydrogens, running right to x 90 at y 48, y 58 and y 68; its only red oxygens are the six next to the spine. The fat molecule is clearly much bigger than the glucose. Above both, wide clear empty air with nothing in it: x 10 to 40 and x 52 to 90, from y 6 to y 40; the gap between them (x 38 to 52) empty too. Everything above y 80; below y 82 only the plain background. Soft gentle light, everything sharp. No text, no letters, no numbers, no arrows, no logos anywhere. BIE's own name list, for its later labels only; never draw or write any of it: Glucose = the glucose (x 25, y 58); Fat molecule = the middle of the fat (x 70, y 58); glucose (baayein) aur tel (daayein) = both (x 25, y 58) and (x 70, y 58); upar (O₂ andar) = the high air in the middle (x 46, y 10); Oxygen = the air above the glucose's left side (x 18, y 28), and above the fat (x 62, y 28); CO₂ = the air above the glucose's right side (x 33, y 28), and above the fat (x 82, y 28); upar (CO₂ bahar) = the high air at the right (x 84, y 10); Railway line = not in this picture.",
+ "naksha": {
+  "people": [],
+  "clear": {
+   "big": [
+    {
+     "at": [
+      75.0,
+      22.2
+     ],
+     "box": [
+      57.8,
+      16.7,
+      92.2,
+      27.8
+     ],
+     "busy": 0.042
+    },
+    {
+     "at": [
+      35.9,
+      16.7
+     ],
+     "box": [
+      18.8,
+      11.1,
+      53.1,
+      22.2
+     ],
+     "busy": 0.044
+    },
+    {
+     "at": [
+      79.7,
+      11.1
+     ],
+     "box": [
+      62.5,
+      5.6,
+      96.9,
+      16.7
+     ],
+     "busy": 0.045
+    },
+    {
+     "at": [
+      39.1,
+      33.3
+     ],
+     "box": [
+      21.9,
+      27.8,
+      56.2,
+      38.9
+     ],
+     "busy": 0.049
+    }
+   ],
+   "label": [
+    {
+     "at": [
+      62.5,
+      18.1
+     ],
+     "box": [
+      54.7,
+      13.9,
+      70.3,
+      22.2
+     ],
+     "busy": 0.04
+    },
+    {
+     "at": [
+      82.8,
+      23.6
+     ],
+     "box": [
+      75.0,
+      19.4,
+      90.6,
+      27.8
+     ],
+     "busy": 0.04
+    },
+    {
+     "at": [
+      46.9,
+      34.7
+     ],
+     "box": [
+      39.1,
+      30.6,
+      54.7,
+      38.9
+     ],
+     "busy": 0.041
+    },
+    {
+     "at": [
+      46.9,
+      18.1
+     ],
+     "box": [
+      39.1,
+      13.9,
+      54.7,
+      22.2
+     ],
+     "busy": 0.041
+    }
+   ],
+   "mark": [
+    {
+     "at": [
+      49.2,
+      18.1
+     ],
+     "box": [
+      45.3,
+      13.9,
+      53.1,
+      22.2
+     ],
+     "busy": 0.034
+    },
+    {
+     "at": [
+      78.9,
+      26.4
+     ],
+     "box": [
+      75.0,
+      22.2,
+      82.8,
+      30.6
+     ],
+     "busy": 0.034
+    },
+    {
+     "at": [
+      63.3,
+      20.8
+     ],
+     "box": [
+      59.4,
+      16.7,
+      67.2,
+      25.0
+     ],
+     "busy": 0.035
+    },
+    {
+     "at": [
+      93.0,
+      9.7
+     ],
+     "box": [
+      89.1,
+      5.6,
+      96.9,
+      13.9
+     ],
+     "busy": 0.038
+    }
+   ]
+  },
+  "at": {
+   "Glucose": [
+    19,
+    60
+   ],
+   "Fat molecule": [
+    67,
+    61
+   ],
+   "glucose (baayein) aur tel (daayein)": [
+    [
+     19,
+     60
+    ],
+    [
+     67,
+     61
+    ]
+   ],
+   "upar (O₂ andar)": [
+    42,
+    10
+   ],
+   "Oxygen": [
+    15,
+    28
+   ],
+   "CO₂": [
+    27,
+    28
+   ],
+   "upar (CO₂ bahar)": [
+    84,
+    10
+   ]
+  },
+  "flow": {
+   "what": "O2",
+   "points": [
+    [
+     30,
+     8
+    ],
+    [
+     20,
+     45
+    ]
+   ]
+  },
+  "painted": [
+   "Glucose",
+   "Fat molecule"
+  ],
+  "type": "cutaway",
+  "areas": {
+   "Glucose": {
+    "poly": [
+     [
+      22.5,
+      56.7
+     ],
+     [
+      22.2,
+      56.7
+     ],
+     [
+      21.7,
+      57.2
+     ],
+     [
+      20.6,
+      56.1
+     ],
+     [
+      20.0,
+      54.7
+     ],
+     [
+      19.8,
+      55.0
+     ],
+     [
+      18.8,
+      55.0
+     ],
+     [
+      18.0,
+      55.6
+     ],
+     [
+      17.3,
+      56.9
+     ],
+     [
+      17.7,
+      57.5
+     ],
+     [
+      17.7,
+      58.1
+     ],
+     [
+      17.0,
+      58.9
+     ],
+     [
+      16.4,
+      58.1
+     ],
+     [
+      16.6,
+      57.2
+     ],
+     [
+      16.4,
+      57.2
+     ],
+     [
+      15.3,
+      59.4
+     ],
+     [
+      15.3,
+      60.6
+     ],
+     [
+      15.5,
+      60.8
+     ],
+     [
+      15.3,
+      63.1
+     ],
+     [
+      15.5,
+      63.6
+     ],
+     [
+      16.1,
+      64.7
+     ],
+     [
+      17.0,
+      64.7
+     ],
+     [
+      17.3,
+      65.0
+     ],
+     [
+      18.1,
+      66.7
+     ],
+     [
+      20.6,
+      66.7
+     ],
+     [
+      21.4,
+      65.0
+     ],
+     [
+      22.5,
+      64.7
+     ],
+     [
+      23.4,
+      62.5
+     ],
+     [
+      23.4,
+      61.9
+     ],
+     [
+      23.1,
+      61.1
+     ],
+     [
+      23.3,
+      58.6
+     ]
+    ],
+    "box": [
+     15.3,
+     54.7,
+     23.4,
+     66.7
+    ],
+    "share": 0.7,
+    "by": "grow"
+   }
+  },
+  "areas_v": 5
+ },
+ "source": {
+  "faces": "aankh",
+  "clear": "aankh",
+  "at": "ai-place",
+  "flow": "ai-place",
+  "painted": "ai-place",
+  "type": "ai-place",
+  "areas": "aankh"
+ },
+ "used_in": [],
+ "verdicts": [],
+ "file": "pictures/indhan.jpg"
+}
