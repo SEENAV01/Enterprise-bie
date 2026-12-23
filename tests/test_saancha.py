@@ -216,6 +216,19 @@ class WhyHowChain(unittest.TestCase):
         self.assertEqual(kadi.jawab(self.m, "ATP"), "ATP ATP synthase par banta hai.")
         self.assertEqual(kadi.jawab(self.m, "Mitchell"), "")
 
+    def test_the_film_carries_the_chain_on_its_own_line_only(self):
+        # register 2.11: the unsaid opens on a tap, and is never on the screen by itself (Dikhaya = bola)
+        from bie.brain import studio_film
+        from bie.brain.saancha import kadi
+        lines = ["Ab ek purani baat yaad karo.", "Uske electron complex III se hote hue cytochrome c tak jaate hain."]
+        film = {"title": "T", "shots": [{"id": f"S{i}", "place": "W", "visual": {"kind": "image"}, "sentences": [{"roman": x}]} for i, x in enumerate(lines)],
+                "kadi": json.loads(json.dumps(kadi.film_ki_kadiyan(self.m, lines)))}
+        data = studio_film.player_data(film, images={}, audio={}, chapter="12", question={})
+        self.assertNotIn("kadi", data["shots"][0]["sentences"][0])
+        self.assertEqual(data["shots"][1]["sentences"][0]["kadi"]["kisne"], "Complex III")
+        page = (ROOT / "bie/brain/studio_player.html").read_text(encoding="utf-8")
+        self.assertIn('<button id="why" hidden>', page)
+
     def test_a_thing_used_from_the_start_says_where_it_came_from(self):
         m = copy.deepcopy(self.m)
         m["cheezein"]["anu.phosphate"].pop("aaya")

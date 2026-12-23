@@ -7709,6 +7709,9 @@ Research record (register form, in proportion).
   names, and gives the line that chain. A model must now say where every thing it starts with came from (`aaya`), or its
   check fails. The film's form carries the chains for a tap and the tutor (nothing unsaid goes on the screen), and its origin
   corner reads `aaya`.
+- **On a tap** (register 2.11): a line with a chain has a "Kyun aur kaise?" button in the film's own row. It stops the film,
+  opens what happened, where each thing came from, where it goes and why, and the film goes on from the same line. Tried in a
+  browser at tablet and phone size, on a page built by hand for the test.
 - **Measured.** On both written scripts of 12.4.2 (479 lines) the first rule gave 83 lines a chain; read by hand, 6 were wrong
   ("complex I ko chhod kar" taken as complex I; a pot of wet soil taken as complex IV). After three general rules (a machine
   the line leaves out, "complex I, III aur IV", a line about a change when no machine is named) 67 lines get one, 2 of them
