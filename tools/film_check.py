@@ -38,6 +38,17 @@ TOY_LOOK = re.compile(r"(?i)\b(museum|diorama|simple (clear )?shapes|toys?|minia
 # A model the story's people are thinking about, on their bench, may be a museum model (the golden's d-dio-lab: a 1950s
 # lab diorama beside a glass-cased membrane model, line 12)
 STORY_MODEL = re.compile(r"(?i)\b(lab(oratory)?|bench|scientists?|desk)\b")
+# an analogy's own everyday thing (a model railway, a workshop's conveyor, a dam) keeps its model look too
+ANALOGY_MODEL = re.compile(r"(?i)\b(model railway|railway|train|factory|workshop|conveyor|dam|bucket|slope)\b")
+# "nothing glossy or plastic", "never a museum model": the look is ruled out, not asked for
+RULED_OUT = re.compile(r"(?i)\b(?:no|not|nothing|never|without|nor)\b[^.;:()]*$")
+
+
+def toy_look(prompt: str):
+    """The toy or museum look a prompt asks for (a match), or None: a look it rules out is not asked for."""
+    return next((m for m in TOY_LOOK.finditer(prompt or "") if not RULED_OUT.search(prompt[:m.start()])), None)
+
+
 CARD_SHARE = 0.25       # the golden film of 11.6.3a puts a word card on 9 of its 48 lines; the VM film on 29
 
 
@@ -75,8 +86,9 @@ def picture_problems(pictures: dict, film: dict) -> list:
         names.add(pid)
         if len(str(p.get("prompt") or "")) < 40:
             out.append(f"picture {pid}: its prompt is too short to draw from")
-        molecular, toy = MOLECULAR.search(str(p.get("prompt") or "")), TOY_LOOK.search(str(p.get("prompt") or ""))
-        if molecular and toy and not STORY_MODEL.search(str(p.get("prompt") or "")):
+        molecular, toy = MOLECULAR.search(str(p.get("prompt") or "")), toy_look(str(p.get("prompt") or ""))
+        if molecular and toy and not STORY_MODEL.search(str(p.get("prompt") or "")) and \
+                not ANALOGY_MODEL.search(str(p.get("prompt") or "")):
             out.append(f"picture {pid}: it draws {molecular.group(0)!r} as {toy.group(0)!r}, which makes toys; draw "
                        "molecules, membranes and organelles as a photoreal structural-biology cutaway, each part in its "
                        "true structural shape and texture, from a three-quarter oblique view (keep the museum look for "

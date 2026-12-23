@@ -293,6 +293,8 @@ def keep_in_frame(shot: dict, turn: float) -> None:
             if s >= asked - 1e-9:
                 return dict(c, x=x, y=y, scale=s)
             if s < LEAN_MIN <= asked:              # too small a lean to be a closer look: the light points instead
+                if c.get("quiet") and s >= 1.02:   # a pause's slow turn may be this small: the picture breathes, cut nowhere
+                    return dict(c, x=x, y=y, scale=s, light=1)
                 return dict(c, x=round(x0, 1), y=round(y0, 1), scale=1.0, light=1)
             return dict(c, x=x, y=y, scale=s)
         if t.get("zoom"):

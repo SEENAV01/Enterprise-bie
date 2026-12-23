@@ -48,7 +48,7 @@ import xml.etree.ElementTree as ET
 from collections import Counter
 from pathlib import Path
 
-from . import film_frame
+from . import bole_naam, film_frame
 from . import studio as studio_terms
 from .studio import SOURCE_WORDS, parse
 from .studio_voice import unsaid
@@ -1062,6 +1062,29 @@ SAID_AS = {"H2O": "paani pani water", "Pi": "phosphate", "O2": "oxygen", "H": "h
            "O": "oxygen atom atoms o2"}
 
 
+# {kit thing: [names]}: every other name the film's own script says a thing by, found by the film writer for any chapter
+# (``bole_naam.said``, 23 December 2026) and carried by the film (``film["said"]``). The two tables above were written by
+# hand on Chapter 11; what they do not know is found here.
+SAID_NAMES: dict = {}
+
+
+def said_names(what) -> list:
+    return SAID_NAMES.get(str(what or "")) or []
+
+
+def telling_words(what) -> list:
+    """One telling word of each of the thing's other names ("pyruvic" of "pyruvic acid"), for the moment it is said."""
+    return list(dict.fromkeys(max(bole_naam.words(n), key=len) for n in said_names(what) if bole_naam.words(n)))
+
+
+def says(what, tokens: set) -> bool:
+    """Whether a line (its ``_tokens``) says a kit thing by any of its names."""
+    what = str(what or "")
+    entry = KIT["molecules"].get(what) or {}
+    return bool(tokens & (_tokens(entry.get("name") or entry.get("tag") or what) | _tokens(what) | _tokens(SAID_AS.get(what, "")))) \
+        or bole_naam.says(said_names(what), tokens, _stem)
+
+
 def _plain(text: str) -> str:
     """Subscript and superscript digits and charges as plain ones, so a line that writes CO\u2082 or CF\u2080 names the CO2 or CF0
     of a label or a molecule (the first heading films, 23 November 2026: "CO\u2082 ... follow karo" was refused for not naming
@@ -1162,7 +1185,10 @@ def problems(film, question: dict) -> list:
             if not DEVANAGARI.search(voice):
                 out.append(f"{where}: voice must be the same sentence in Devanagari")
             spoken = _tokens(roman) | _tokens(voice)
-            pins = sentence.get("pins") or []
+            pins = [p for p in sentence.get("pins") or [] if not p.get("boxed")]     # a diagram's own box names are its figure
+            for pin in sentence.get("pins") or []:
+                if pin.get("boxed") and not pin.get("kept") and not _tokens(pin.get("label")) & spoken:
+                    out.append(f"{where}: pin {pin.get('label')!r} is not spoken in this sentence (dikhaya = bola)")
             if len(pins) > 3:
                 out.append(f"{where}: {len(pins)} pins; at most 3 per sentence")
             marks = [p for p in pins if not p.get("card")] + [{"label": m.get("label"), "x": (m.get("points") or [[None]])[-1][0],
@@ -1322,10 +1348,12 @@ def came_from(shots: list, *, fill: bool = True) -> list:
                 inputs = react.get("inputs") or []
                 if len(inputs) < 2:
                     continue
-                for x in inputs:
+                # a split (one thing breaking, with the CoA that takes its pieces) is no joining of its first thing: the
+                # line is about that thing, and it stands on the picture
+                for x in inputs[1:] if react.get("split") else inputs:
                     road = [str(r).strip() for r in x.get("road") or [] if str(r).strip()]
-                    if x.get("what") not in KIT["molecules"] or str(x.get("came") or "").strip() or len(road) >= 2:
-                        continue
+                    if x.get("what") not in KIT["molecules"] or str(x.get("came") or "").strip() or len(road) >= 2 or x.get("breaks"):
+                        continue                    # ``breaks``: one of several things that break on this line; nothing joins it
                     found = next((h for h in reversed(history) if h[0] == x.get("what")), None)
                     if not found:
                         missing.append(f"{sid} sentence {k}: {x.get('what')}")
@@ -1436,6 +1464,8 @@ def path_end_problems(film: dict) -> list:
                 points = move.get("points") or []
                 if not to or move.get("loop") or len(points) < 2:
                     continue
+                if move.get("inside"):          # code put it inside the place itself (its area, or the map's point), and the
+                    continue                    # place's name stands clear of what gathers there (the lumen's H⁺)
                 words = _tokens(to)
                 if words and not words & spoken:
                     out.append(f"{sid} sentence {k}: {move.get('what') or 'a move'} ends at {to!r}, which the line does not "
@@ -1467,8 +1497,9 @@ def unspoken_move_problems(film: dict) -> list:
         roman = sentence.get("roman") or ""
         if MOVING_WORDS.search(roman):
             continue
+        about = set(sentence.get("about") or [])         # what the line points at without its name (chhaya_film)
         for move in word_times(sentence, roman, 6.0)["moves"]:
-            if move.get("at") is None:
+            if move.get("at") is None and move.get("what") not in about:
                 out.append(f"{where}: {move.get('what') or 'a thing'} moves but the line neither names it nor speaks of moving "
                            "(rule E8); remove the move: the light, labels and camera keep the picture alive")
     return out
@@ -1783,7 +1814,8 @@ def picture_problems(film: dict) -> list:
     out = []
     for number, shot in enumerate(film.get("shots") or [], 1):
         visual = shot.get("visual") or {}
-        if shot.get("aside") or visual.get("type") not in ("photo", "cutaway") or style_for(shot) != "overview":
+        if shot.get("aside") or visual.get("type") not in ("photo", "cutaway") or style_for(shot) != "overview" or \
+                drawn_model(visual.get("image_prompt")):
             continue
         named = [MACHINERY.search(_plain(s.get("roman") or "")) for s in shot.get("sentences") or [] if s.get("part") != "hook"]
         named = list(dict.fromkeys(m.group(0) for m in named if m))
@@ -2103,6 +2135,7 @@ def mechanism_problems(film: dict, question: dict | None = None) -> list:
     count is the script's to keep, not the film's."""
     out, shots = [], film.get("shots") or []
     asked = 0
+    met: set = set()                      # the kit things a line has said by name so far
     # a film told in the chapter's script or the teacher's own lines asks where those lines ask: r4 of 11.6.3b (24
     # November 2026) spent two rounds and ended "needs_fix" because a question demanded per mechanism shot could not be
     # added without breaking "the film's sentences are the script's lines, every one"
@@ -2134,13 +2167,19 @@ def mechanism_problems(film: dict, question: dict | None = None) -> list:
                 out.append(f"{where}: a meeting and {len(s.get('moves'))} other flows in one sentence; besides the meeting, "
                            "at most one flow moves")
             spoken = _tokens(roman) | _tokens(s.get("voice") or "")
+            about = set(s.get("about") or [])
+            here = {str(x.get("what") or "") for r in reacts for x in (r.get("inputs") or []) + (r.get("outputs") or [])}
+            met |= {w for w in here | about | {str(m.get("what") or "") for m in s.get("moves") or []} if says(w, spoken)}
             for r in ([] if (question or {}).get("golden") else reacts):   # a script line names what it names (B8)
                 for x in (r.get("inputs") or []) + (r.get("outputs") or []):
                     what = str(x.get("what") or "")
                     if x.get("held"):
                         continue        # resting on the picture since an earlier line named it (chhaya_film takes)
-                    if KIT["molecules"].get(what) and not _tokens(KIT["molecules"][what].get("name") or what) & spoken \
-                            and not _tokens(what) & spoken and not _tokens(SAID_AS.get(what, "")) & spoken:
+                    if "unnamed" in x:
+                        continue        # the line points at it ("do tukde") and the screen puts no unsaid name on it
+                    if what in about and what in met:
+                        continue        # the line points at it ("use toda jaata hai") and an earlier line named it
+                    if KIT["molecules"].get(what) and not says(what, spoken):
                         out.append(f"{where}: {what} takes part in the meeting but the line does not name it; name every "
                                    "molecule as it meets")
     if len(shots) >= 4:
@@ -2304,15 +2343,20 @@ def screen_problems(film: dict, question: dict) -> list:
     out = []
     for number, shot in enumerate(film.get("shots") or [], 1):
         sid = shot.get("id") or f"shot {number}"
-        staying = set()
+        staying, leaving = set(), {}
         for k, sentence in enumerate(shot.get("sentences") or [], 1):
-            now = staying | set(_molecules_of(sentence))
+            leaving = {what: t for what, t in leaving.items() if t >= k}         # what its own line said goes by now
+            now = staying | set(leaving) | set(_molecules_of(sentence))
             if len(now) > MAX_KINDS:
                 out.append(f"{sid} sentence {k}: {len(now)} different molecules on screen at once "
                            f"({', '.join(sorted(now))}); at most {MAX_KINDS}: split the step over sentences or shots")
             staying |= {m.get("what") for m in sentence.get("moves") or [] if m.get("loop") and m.get("what") in KIT["molecules"]}
             for react in sentence.get("reacts") or []:
-                staying |= {x.get("what") for x in react.get("outputs") or [] if x.get("what") in KIT["molecules"]}
+                for x in react.get("outputs") or []:
+                    if x.get("what") in KIT["molecules"] and isinstance(x.get("till"), int):
+                        leaving[x["what"]] = max(leaving.get(x["what"], 0), k + x["till"])
+                    elif x.get("what") in KIT["molecules"]:
+                        staying.add(x["what"])
             for cycle in sentence.get("cycles") or []:
                 staying |= {n for st in cycle.get("stations") or [] for n in [st.get("becomes")] + list(st.get("takes") or [])
                             + list(st.get("gives") or []) if n in KIT["molecules"]}
@@ -2459,6 +2503,17 @@ def style_for(shot: dict) -> str:
     if NO_MACHINERY.search(prompt):
         return "overview"
     return "close_up" if MACHINERY.search(prompt) else "overview"
+
+
+# a drawing of a process, not a view of a leaf or a cell: a flowchart, a pathway built as a staircase or a ladder, a clean
+# molecular-scale stage. The level rule (a picture shows what its lines talk about) is about views; 11 of the 11 it named in
+# 12.2 and 12.6 were such drawings (24 December 2026)
+MODEL = re.compile(r"(?i)\b(flow ?chart|flow ?diagram|diagram|schematic|built as|drawn as a|laid out as|sculpture|staircase|ladder|"
+                   r"at (?:the )?(?:scale of single|molecular scale)|scale of single (?:small )?molecules|teaching t(?:able|ray))")
+
+
+def drawn_model(prompt: str) -> bool:
+    return bool(MODEL.search(str(prompt or "")))
 
 
 CLOSE = re.compile(r"(?i)\b(close[- ]?ups?|closer|magnified|enlarged|zoom(ed)? in|macro)\b")
@@ -2823,6 +2878,10 @@ def player_data(film: dict, *, images: dict, audio: dict, chapter: str, question
             sentences[-1]["track"] = camera_track(sentences[-1], layers,
                                                   last=k == len(shot.get("sentences") or []) - 1,
                                                   question=text.rstrip().endswith("?"))
+            if sentence.get("names"):            # the picture's things the voice names: the camera fills a pause with them
+                sentences[-1]["named"] = on_times(sentence["names"], text, seconds)
+                sentences[-1]["track"] = sorted(sentences[-1]["track"] + quiet_turns(sentences[-1], sentences[-1]["named"]),
+                                                key=lambda c: c["at"])
             gap = next(after, 0.0)
             if clip.get("uri"):
                 sentences[-1]["after"] = gap
@@ -2974,7 +3033,8 @@ def timed(reacts: list, roman: str, seconds: float) -> list:
                                        or "")).lower() for x in xs]
         ins = [low.rfind(n) for n in names(r.get("inputs") or []) if n and low.rfind(n) >= 0]
         start = max(ins + [after])
-        words = names(r.get("outputs") or []) + [w.lower() for o in r.get("outputs") or [] for w in MOVER_WORDS.get(str(o.get("what")), [])]
+        words = names(r.get("outputs") or []) + [w.lower() for o in r.get("outputs") or []
+                                                for w in MOVER_WORDS.get(str(o.get("what")), []) + telling_words(o.get("what"))]
         # the product's word comes after the inputs' words, not on one of them ("oxygen" names the O atoms going in, so
         # the O2 coming out waits for "O₂")
         found = [m.start() for n in words if n and len(n) > 1
@@ -3156,6 +3216,110 @@ def camera_track(sentence: dict, layers: list, *, last: bool = False, question: 
         track.append({"at": round(max((track[-1]["at"] + 1.4) if track else 0.0, dur - 1.6), 2), "x": 50.0, "y": 50.0,
                       "scale": 1.0, "ms": 1400})
     return track[:3]
+
+
+QUIET_S = 2.6          # this long with nothing new on the screen is a pause the camera fills (film_look reports 3.5 s)
+QUIET_TURNS = 3        # at most this many such turns on one line
+
+
+def busy_times(t: dict, dur: float) -> list:
+    """[(from, to)] in seconds: when something of a line (its player data) is happening on the screen."""
+    out = [(0.0, 0.6)]                                      # the line comes in: the subtitle, a new pin, the first lean
+    for p in (t.get("pins") or []) + (t.get("arrows") or []):
+        out.append((float(p.get("at") or 0.0), float(p.get("at") or 0.0) + 0.6))
+    for x in (t.get("words") or []) + (t.get("sketch") or []) + (t.get("effects") or []):
+        out.append((float(x.get("at") or 0.3), float(x.get("at") or 0.3) + 0.9))
+    for a in t.get("acts") or []:
+        out.append((float(a.get("at") or 0.4), float(a.get("at") or 0.4) + (0.9 if a.get("do") == "glow" else 2.2)))
+    for m in t.get("moves") or []:
+        if not m.get("loop"):                               # a running flow of specks does not carry a line by itself
+            at = float(m.get("at") if m.get("at") is not None else 0.3)
+            out.append((at, at + max(0.8, float(m.get("ms") or 2000) / 1000)))
+    for r in t.get("reacts") or []:
+        out.append((float(r.get("delay") or 0.3), float(r.get("delay") or 0.3) + 2.6))
+    for x in (t.get("grows") or []) + (t.get("fuses") or []) + (t.get("bhaav") or []) + (t.get("cycles") or []):
+        out.append((0.3, 2.8))
+    for at in t.get("step_at") or []:
+        out.append((float(at or 0.4), float(at or 0.4) + 1.0))
+    if (t.get("clip") or {}).get("frames") or t.get("block"):
+        out.append((0.0, dur))
+    for c in t.get("track") or []:
+        out.append((float(c.get("at") or 0), float(c.get("at") or 0) + float(c.get("ms") or 1100) / 1000))
+    return sorted((max(0.0, a), min(dur, b)) for a, b in out if a < dur)
+
+
+def quiet_turns(t: dict, names: list) -> list:
+    """The camera turns that fill a line's pauses (Raasta 2, 23 December 2026: 66 lines of the 13 films of 12.2 and 12.6
+    stood still for 3.5 s and more, 58 of them with one ring or one word and then nothing): where nothing new comes for
+    QUIET_S the camera goes, slowly, to the thing the voice names then (``names``: [{"on", "x", "y"}] from the picture's
+    own map, timed as ``at``); a pause that names nothing is a slow turn closer to what was named last, or back to the
+    whole picture when the camera is already close. A line of a shot with no place named has no such turn: its fault is
+    the showing's, and the look still says so."""
+    dur = float(t.get("dur") or 0)
+    names = sorted((n for n in names or [] if _point([n.get("x"), n.get("y")])), key=lambda n: float(n.get("at") or 0))
+    if dur < QUIET_S or not names:
+        return []
+    turn, out = cam_turn(), []
+    zoom = t.get("zoom") or {}
+    now = (float(zoom.get("x") or 50), float(zoom.get("y") or 50), float(zoom.get("scale") or 1))
+    free, end = [], 0.0
+    for a, b in busy_times(t, dur) + [(dur, dur)]:
+        if a - end >= QUIET_S:
+            free.append((end, a))
+        end = max(end, b)
+    ask = t.get("ask") or {}
+    if ask.get("x") is not None:                            # a question's camera holds on what it asks about, coming closer
+        long = free[-1:]
+        return [{"at": round(long[0][0], 2), "x": round(float(ask["x"]), 1), "y": round(float(ask["y"]), 1), "scale": turn,
+                 "ms": round(1000 * min(4.0, long[0][1] - long[0][0])), "quiet": 1}] if long else []
+    for a, b in free:
+        for c in sorted(t.get("track") or [], key=lambda c: float(c.get("at") or 0)):
+            if float(c.get("at") or 0) <= a:
+                now = (float(c["x"]), float(c["y"]), float(c.get("scale") or 1))
+        at = a
+        while b - at >= QUIET_S * 0.75 and len(out) < QUIET_TURNS:
+            here = next((n for n in names if at - 0.2 <= float(n.get("at") or 0) <= b - 1.0
+                         and math.hypot(n["x"] - now[0], (n["y"] - now[1]) * 0.5625) >= 4), None)
+            if here is not None and float(here.get("at") or 0) - at <= QUIET_S:
+                at = max(at, float(here.get("at") or 0) - 0.2)
+                to = (float(here["x"]), float(here["y"]), 1.2)
+            elif now[2] >= 1.12:
+                to = (50.0, 50.0, 1.0)                      # already close: a slow turn back to the whole picture
+            else:
+                last = [n for n in names if float(n.get("at") or 0) <= at + 0.5] or names[:1]
+                to = (float(last[-1]["x"]), float(last[-1]["y"]), 1.2)
+            seconds = max(1.6, min(3.2, b - at))
+            out.append({"at": round(at, 2), "x": round(to[0], 1), "y": round(to[1], 1),
+                        "scale": round(min(turn, to[2]), 2), "ms": round(seconds * 1000), "quiet": 1})
+            now, at = to, at + seconds
+    return out
+
+
+def quiet_marks(t: dict, names: list, tag: str) -> None:
+    """Where the camera cannot come closer in a pause (the picture's subject fills the frame, so a lean would cut it:
+    film_frame), the thing named then lights as it is said: its outline from BIE's eyes, else a drawn ring, gone with the
+    next one. Only on such lines, so the light of 29 November that Navin turned off does not come back on every name."""
+    track = t.get("track") or []
+    if not any(c.get("quiet") and (c.get("light") or float(c.get("scale") or 1) <= 1.0) for c in track):
+        return
+    dur = float(t.get("dur") or 0)
+    calm, end = [], 0.0
+    for a, b in busy_times(dict(t, track=[]), dur) + [(dur, dur)]:
+        if a - end >= QUIET_S * 0.75:
+            calm.append((end, a))
+        end = max(end, b)
+    marks: list = []
+    for n in sorted(names, key=lambda n: float(n.get("at") or 0)):
+        at = float(n.get("at") or 0)
+        if any(a - 0.3 <= at <= b - 0.4 for a, b in calm) and (not marks or at - marks[-1][0] >= 0.9) and len(marks) < 4:
+            marks.append((at, n))
+    for k, (at, n) in enumerate(marks):
+        mid = f"dekho-{tag}-{k}"
+        t.setdefault("sketch", []).append(
+            {"id": mid, "kind": "area" if n.get("poly") else "ring", "style": "gold", "text": "", "on": str(n.get("on") or ""),
+             "points": n["poly"] if n.get("poly") else [[n["x"], n["y"]], [min(98.0, n["x"] + 4.5), n["y"]]],
+             "hand": not n.get("poly"), "screen": False, "at": round(at, 2)})
+        t.setdefault("unsketch", []).append({"id": mid, "how": "fade", "at": round(min(dur, marks[k + 1][0] if k + 1 < len(marks) else at + 3.0), 2)})
 
 
 FAR = 25.0             # two named places this far apart (percent of the frame width) are not lit one by one
@@ -3382,6 +3546,10 @@ def finish_for_player(data: dict) -> dict:
             lines.append((t, {"text": t.get("text") or "", "dur": float(t.get("dur") or 0),
                               "shot_start": k == 0 and bool(lines), "dive": bool(shot.get("dive"))}))
         film_frame.keep_in_frame(shot, turn)            # no lean cuts what the camera must keep (10 December 2026)
+        for k, t in enumerate(shot.get("sentences") or []):
+            named = t.pop("named", None)
+            if named:
+                quiet_marks(t, named, f"{shot.get('id')}-{k}")
     for (t, _), gap in zip(lines, gaps([line for _, line in lines])):
         if t.get("audio"):
             t["after"] = gap
@@ -3419,6 +3587,10 @@ def molecule_name(label: str) -> bool:
     names = {re.sub(r"[\s+\-]", "", m).lower() for m in MOLECULES}
     names |= {re.sub(r"[\s+\-]", "", str((KIT["molecules"].get(m) or {}).get("name") or "")).lower() for m in MOLECULES}
     names |= {"proton", "protons", "electron", "electrons", "h", "e"}
+    # any chapter's own molecules, by the kit entry its chhaya gave ("Fat molecule": 12.6b's stood on six empty lines after
+    # the fat had broken) and by every name the script calls them
+    names |= {re.sub(r"[\s+\-\u2212]", "", unicodedata.normalize("NFKC", str(n))).lower()
+              for m, e in KIT["molecules"].items() for n in [m, (e or {}).get("name") or ""] + list(SAID_NAMES.get(m) or [])}
     return key in names - {""}
 
 
@@ -3627,8 +3799,8 @@ def dream_problems(film: dict) -> list:
             for key in ("moves", "reacts"):
                 for m in sentence.get(key) or []:
                     size = m.get("size") or 0
-                    if size and not 0.5 <= size <= MAX_SIZE:
-                        out.append(f"{where}: a {key[:-1]}'s size is 1 to {MAX_SIZE}")
+                    if size and not 0.25 <= size <= MAX_SIZE:      # the player never draws one too small to see (FLOOR)
+                        out.append(f"{where}: a {key[:-1]}'s size is 0.25 to {MAX_SIZE}")
             for r in sentence.get("reacts") or []:
                 if (r.get("leave") or 0) < 0:
                     out.append(f"{where}: a react's leave is 0 or more seconds")
@@ -3719,7 +3891,8 @@ def word_times(sentence: dict, roman: str, seconds: float) -> dict:
     pins, moves = [], []
     for pin in sentence.get("pins") or []:
         pin = {"t": pin["label"], "x": pin["x"], "y": pin["y"], **({"w": 1} if pin.get("card") else {}),
-               **({"b": 1} if pin.get("bubble") and not pin.get("card") else {})}
+               **({"b": 1} if pin.get("bubble") and not pin.get("card") else {}),
+               **({"m": 1} if pin.get("passing") else {}), **({"bx": pin["boxed"]} if pin.get("boxed") else {}), **({"old": 1} if pin.get("kept") else {})}       # a name inside its box of a diagram (naqsha.py)
         at = said_at([pin["t"]], roman, seconds)
         if at is not None:
             pin["at"] = at
@@ -3728,9 +3901,12 @@ def word_times(sentence: dict, roman: str, seconds: float) -> dict:
         move = dict(move)
         what = str(move.get("what") or "")
         at = said_at([move.get("label") or "", (KIT["molecules"].get(what) or {}).get("name") or "", what]
-                     + MOVER_WORDS.get(what, []), roman, seconds)
+                     + MOVER_WORDS.get(what, []) + telling_words(what), roman, seconds)
         if at is not None:
             move["at"] = at
+        if move.get("gino"):                    # its atoms are counted on it as the number is said
+            when = said_at([str(move["gino"].get("on") or "")], roman, seconds)
+            move["gino"] = dict(move["gino"], at=when if when is not None else (at or 0.3) + 0.8)
         moves.append(move)
     arrows = []
     for arrow in sentence.get("arrows") or []:
@@ -3880,6 +4056,9 @@ def woken(moves: list) -> list:
 def take_molecules(film) -> None:
     """The kit takes a film's own molecules (``film["molecules"]``: a chhaya's molecules drawn from their smiles by
     chhaya_film, 21 December 2026), so its page draws them and its checks know them; the kit's own stay as they are."""
+    SAID_NAMES.clear()
+    if isinstance(film, dict) and isinstance(film.get("said"), dict):
+        SAID_NAMES.update({str(k): [str(x) for x in v] for k, v in film["said"].items() if isinstance(v, list)})
     if isinstance(film, dict) and isinstance(film.get("molecules"), dict):
         for name, entry in film["molecules"].items():
             if isinstance(entry, dict) and entry.get("parts"):

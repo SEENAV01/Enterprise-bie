@@ -23,11 +23,12 @@ The maps are the one thing still read off a picture (today by a person or an AI 
 """
 from __future__ import annotations
 
+import collections
 import copy
 import math
 import re
 
-from . import film_frame, kriya_kosh, studio_film
+from . import bole_ginti, bole_naam, film_frame, kriya_kosh, studio_film
 
 MAP_SCHEMA = "bie.world-map/1"
 
@@ -40,6 +41,14 @@ ACTORS = {"electron": "e-", "e-": "e-", "h+": "H+", "proton": "H+", "roshni": "l
 # a chhaya's own molecules (its vastu-kosh things with a smiles; 21 December 2026, Navin: "video dar video kaam kru hai
 # na yaar"): their names, filled per film by ``chhaya_molecules``, so no chapter needs a list of names made by hand
 CHHAYA_ACTORS: dict = {}
+# words that say where or how much, never which thing ("upar", "taraf", "poora")
+PLACE_COMMON = {studio_film._stem(w) for w in ("par", "hai", "hain", "mein", "bana", "bane", "banta", "banti", "jama", "aage", "teen", "judta", "molecule", "upar", "neeche", "andar", "bahar", "taraf", "side", "beech", "paas", "poora", "poori",
+                                              "pehla", "pehle", "doosra", "doosre", "aakhri", "kam", "zyada", "ghar", "jagah",
+                                              "hissa", "hisse", "wali", "wala", "wale", "kadam", "nishaan", "raasta", "raaste",
+                                              "naam", "kone", "kona", "khaali", "bhari", "bada", "badi", "chhota", "chhoti")}
+# a label that says something ("oxidation sirf O₂ se", "jalne ko O₂ chahiye") is not a thing's name, though it holds one
+SAYING = re.compile(r"(?i)\b(se|sirf|hai|hain|nahi|mein|ko|liye|bina|chahiye|bant[aei]|hot[aei]|det[aei]|let[aei]|jalt[aei])\b")
+_DRAWN: dict = {}                # smiles -> its drawing
 HISAAB_KRIYA = ("judna", "tootna", "roop badalna")
 # the words that name a kit thing in a line (kriya kosh: each clause's verb goes to the thing it names), and the
 # things that take no manner (water keeps its stream; a needle's dot keeps its scale)
@@ -75,6 +84,11 @@ AREA = re.compile(r"\b(stroma|lumen|ghol|bahar|andar|upar|neeche|kamra|hawa|cyto
 MADE_OF = {"ATP": ("ADP", "Pᵢ"), "NADPH": ("NADP⁺",), "glucose": ("CO2",)}
 # what joins on the stroma side of the thylakoid in the light reactions (the corner inset's "came", E4)
 STROMA_SIDE = {"ADP", "Pi", "NADP+"}
+# the carriers and small ions every cell keeps dissolved around its enzymes, by their plain names: an enzyme takes them
+# from the space it stands in, whatever the picture has nearby
+POOL = {"atp", "adp", "amp", "pi", "phosphate", "nad+", "nadh", "nadp+", "nadph", "fad", "fadh2", "coa", "h2o", "h+"}
+GASES = {"co2", "o2"}
+SPACE = re.compile(r"\b(stroma|lumen|matrix|cytoplasm|cytosol|intermembrane space|ghol)\b")
 # a question on the screen, in any case ("'kahan?' aur 'kaise?'": job cf5's chhaya wrote them in small letters)
 QUESTION = re.compile(r"(?i)\b(kis|kya|kaise|kahan|kyon|kyun|kab|kaun)\b")
 # a raasta place that is no place of the picture: out of it, away from the thing ("electron ka badal → bahar")
@@ -195,7 +209,47 @@ def actor(name) -> str:
         got = table.get(key) or table.get(plain) or (table.get(plain[:-1]) if plain.endswith("s") else "")
         if got:
             return got
-    return ""
+    return str(name) if str(name or "") in studio_film.KIT["molecules"] else ""       # the kit's own key ("aspartate")
+
+
+ELEMENTS = {"carbon": "C", "hydrogen": "H", "oxygen": "O", "nitrogen": "N", "phosphorus": "P", "sulphur": "S", "sulfur": "S"}
+
+
+ELEMENT_OF = {"C": "carbon", "H": "hydrogen", "O": "oxygen", "N": "nitrogen", "P": "phosphorus", "S": "sulphur"}
+
+
+def atoms_in(kit_name: str, element: str) -> int:
+    """How many atoms of an element a kit molecule's own drawing has."""
+    return sum(1 for q in (studio_film.KIT["molecules"].get(kit_name) or {}).get("parts") or [] if q[0] == "a" and q[1] == element)
+
+
+MOL_SCALE = 2.2            # the player's: one kit unit in percent of the frame's width, at size 1
+BODY, BODY_WIDE = 9.5, 16.0        # a molecule about as large as in the films Navin passed: across its body, and its longest
+
+
+def body(kit_name: str) -> tuple:
+    """(width, height) of a kit molecule at size 1, both in percent of the frame's width; (0, 0) for anything else."""
+    parts = [q for q in (studio_film.KIT["molecules"].get(kit_name) or {}).get("parts") or [] if q[0] in ("a", "r")]
+    if not parts:
+        return 0.0, 0.0
+    return tuple(MOL_SCALE * (max(q[k] + q[4] for q in parts) - min(q[k] - q[4] for q in parts)) for k in (2, 3))
+
+
+def fit_size(kit_name: str, size: float, room: float = 1.0) -> float:
+    """The size a molecule is drawn at: what was asked, but never so large that it covers the picture (12.6's and 12.2's
+    films drew ATP and acetyl CoA at 22 % of the frame, over the places the line was about; in the passed films a
+    molecule is about 11 % wide). ``room``: more for a molecule the line is only about."""
+    w, h = body(kit_name)
+    if not w:
+        return size
+    return round(min(size or 1.0, room * BODY / math.sqrt(w * max(h, 1.0)), room * BODY_WIDE / w), 2)
+
+
+def atom_of(thing: dict) -> str:
+    """The symbol of a vastu-kosh thing that is one atom ("Carbon", "Carbon atom", scale "kan"), "" for anything else
+    ("Carbon ka dhaancha")."""
+    m = re.fullmatch(r"(\w+)(?: atom| ka atom| parmanu)?", bare(thing.get("naam")))
+    return ELEMENTS.get(m[1], "") if m and not thing.get("smiles") and str(thing.get("scale") or "") == "kan" else ""
 
 
 def chhaya_molecules(chhaya: dict) -> dict:
@@ -207,12 +261,22 @@ def chhaya_molecules(chhaya: dict) -> dict:
     from . import molecule_real
     CHHAYA_ACTORS.clear()
     kit = studio_film.KIT["molecules"]
+    for old in [k for k, v in kit.items() if v.get("from") == "chhaya"]:
+        del kit[old]               # the last film's molecules, under that film's names (many films in one process)
     same = {}
     for key, entry in kit.items():
         spelled = molecule_real.canonical(entry.get("smiles")) if entry.get("smiles") else ""
         if spelled:
             same.setdefault(spelled, key)
     made = {}
+    for thing in chhaya.get("vastu_kosh") or []:
+        # an atom the lines count or carry ("Carbon", "Carbon atom"): one ball of its element's colour. It had no smiles
+        # and no kit entry, so 12.2's "6 carbon" was shown as six glucose (23 December 2026)
+        name, symbol = str(thing.get("naam") or "").strip(), atom_of(thing)
+        if symbol and not ACTORS.get(norm(name)) and not ACTORS.get(bare(name)):
+            made[name] = {"tag": symbol, "name": name, "note": str(thing.get("asli_shakal") or ""),
+                          "parts": [["a", symbol, 0.0, 0.0, 0.36]], "from": "chhaya"}
+            CHHAYA_ACTORS[norm(name)] = name
     for thing in chhaya.get("vastu_kosh") or []:
         name, smiles = str(thing.get("naam") or "").strip(), str(thing.get("smiles") or "").strip()
         if not name or not smiles or ACTORS.get(norm(name)) or ACTORS.get(bare(name)):
@@ -227,7 +291,7 @@ def chhaya_molecules(chhaya: dict) -> dict:
         if not spelled:
             continue
         try:
-            drawn = molecule_real.drawing(smiles)
+            drawn = _DRAWN[smiles] = _DRAWN.get(smiles) or molecule_real.drawing(smiles)     # placed in 3D once a process
         except Exception:                           # RDKit could not place it: the picture shows it instead
             continue
         made[name] = {"tag": name, "note": str(thing.get("asli_shakal") or ""), **drawn, "from": "chhaya"}
@@ -240,10 +304,7 @@ def chhaya_molecules(chhaya: dict) -> dict:
 def named_in(what: str, text: str) -> bool:
     """The line says this kit thing: its kit name, its key or its said-as words share a word with the line (the meeting
     check's own test, studio_film: "name every molecule as it meets")."""
-    entry = studio_film.KIT["molecules"].get(what) or {}
-    spoken = studio_film._tokens(text)
-    return bool(spoken & (studio_film._tokens(entry.get("name") or entry.get("tag") or what) | studio_film._tokens(what)
-                          | studio_film._tokens(studio_film.SAID_AS.get(what, ""))))
+    return studio_film.says(what, studio_film._tokens(text))
 
 
 def heavy_atoms(what: str) -> int:
@@ -259,6 +320,12 @@ def shown(what: str, count) -> int:
     n = molecule_hisaab.number(count) or 3
     size = heavy_atoms(what)
     return max(1, min(n, 5 if size <= 12 else 3 if size <= 30 else 2))
+
+
+def molecule_count(count) -> int:
+    """A hisaab's count as a number; 0 for "kai"."""
+    from . import molecule_hisaab
+    return molecule_hisaab.number(count)
 
 
 def on_word(line_text: str, shabd: str) -> str:
@@ -741,6 +808,9 @@ class Writer:
         self.duniya = {norm(d.get("naam")): d for d in chhaya.get("duniya") or []}
         self.vastu = {norm(v.get("naam")): v for v in chhaya.get("vastu_kosh") or []}
         self.molecules = chhaya_molecules(chhaya)    # the chhaya's molecules drawn from their smiles (any chapter)
+        self.said = bole_naam.said(chhaya, lines, actor, studio_film.KIT["molecules"])     # every name the script says it by
+        studio_film.SAID_NAMES.clear()
+        studio_film.SAID_NAMES.update(self.said)
         self.rows = sorted(chhaya.get("lines") or [], key=lambda r: r.get("n") or 0)
         self.gaps: list = []
         self.here, self.wants = "", {}     # the world being written, and what each world's map must give
@@ -907,6 +977,7 @@ class Writer:
             for row in run["rows"]:
                 self.cur_shot = shot
                 shot["sentences"].append(self.sentence(row, w, d))
+            self.flow_where_said(shot)
             self.remember_crowds(shot, run["world"], bool(first))
             if aside:
                 self.analogy_pin(shot, run["rows"], w, d)
@@ -914,6 +985,18 @@ class Writer:
                 if f"{sid}|{k}" in self.process_lines and any(not m["loop"] for m in x["moves"]):
                     x["moves"] = [m for m in x["moves"] if m["loop"]]
                     self.alive(x, run["rows"][k], w, x["roman"], "")
+            for x in shot["sentences"]:             # "laga" and "bana" on the counter named "ATP: laga / bana": one name there
+                x["pins"] = [p for p in x.get("pins") or [] if not any(
+                    q is not p and studio_film._tokens(p.get("label")) < studio_film._tokens(q.get("label"))
+                    and math.hypot(float(p.get("x") or 0) - float(q.get("x") or 0), float(p.get("y") or 0) - float(q.get("y") or 0)) < 8
+                    for q in x["pins"] if not q.get("card") and not p.get("card"))]
+            self.leaves_when_done(shot)
+            self.sizes(shot)
+            self.words_not_things(shot, w, d)
+            for x in shot["sentences"]:
+                named = self.named_places(w, x["roman"])
+                if named:
+                    x["names"] = named
             if sid in self.flipped:
                 for k, x in enumerate(shot["sentences"]):
                     still = [a for a in x["acts"] if a.get("do") == "glow"]
@@ -1273,6 +1356,19 @@ class Writer:
             if not float(r.get("size") or 0) and {i.get("what") for i in r.get("inputs") or []} <= small:
                 r["size"] = 2.4
         self.manners(s, row, text)
+        # what the line is about, as BIE's writer read it: a line may point at its thing ("us molecule se", "Kyun?", "use
+        # toda jaata hai") without its name, and the checks must know it from a thing no line speaks of (E8, the names)
+        self.remember_made(s)
+        if norm(row.get("kriya")) == "tootna":
+            for r in s["reacts"]:
+                for x in r.get("inputs") or [] if r.get("split") else []:
+                    if not str(x.get("came") or "").strip():
+                        x["breaks"] = True               # "starch, fat aur protein toot rahe the": each stands there and breaks
+        self.unnamed(s, text)
+        about = {actor(c) for c in row.get("cheezein") or []} - {""}
+        about |= {m["what"] for m in s["moves"] if m["what"] in studio_film.SPRITES and not m.get("loop")}
+        if about:
+            s["about"] = sorted(about)
         s["zoom"] = self.camera(s, row, world, kaam)
         return s
 
@@ -1476,11 +1572,18 @@ class Writer:
             target = [_clip(target[0] + (-3 if target[0] < 62 else 3)), _clip(target[1] + 5, 4, BAND_TOP - 4)]
         place = place if place and spoken(" ".join([s.get("roman") or ""]), place) else ""
         ends = [(0, 0), (4, 1.5), (-4, 1.5), (2, -3), (-2.5, -3), (5, -1.5), (-5, -1.5), (0, 3.5)]
+        wide, tall = (v * fit_size(what, 1.6) for v in body(what)) if body(what)[0] else (0.0, 0.0)
+        if k >= 2 and wide > 4.0:
+            row = self.side_by_side(inside[0] if inside else target, k, wide + 1.5, tall / 0.5625 + 5)
+            inside = row
         for i in range(min(k, len(ends))):
             dx, dy = ends[i]
             # where the eyes found the place's area, each ends inside it (job k7, L13: four of five H⁺ "in the
             # intermembrane space" stopped below its thin golden band)
             end = list(inside[i]) if i < len(inside) else [_clip(target[0] + dx), _clip(target[1] + dy, 4, BAND_TOP - 1)]
+            far = math.hypot(end[0] - target[0], end[1] - target[1])
+            if place and far > 9.5:              # by the name it is said to go to, not at the far end of its area (rule E1)
+                end = [round(target[0] + (end[0] - target[0]) * 9.5 / far, 1), round(target[1] + (end[1] - target[1]) * 9.5 / far, 1)]
             if source:
                 start = [_clip(source[0] + (i % 3 - 1) * 2.0), _clip(source[1] + (i // 3 - 1) * 1.5, 4, BAND_TOP - 1)]
             else:
@@ -1490,8 +1593,25 @@ class Writer:
                 start = [_clip(start[0] - 6), start[1]]
             s["moves"].append({"what": what, "colour": COLOUR.get(what, "gold"), "label": "", "points": [start, end],
                                "count": 1, "ms": 1600 + 120 * i, "loop": False, "to": place, "by": "",
-                               "size": 1.6, "stay": True})
+                               "size": 1.6, "stay": True,
+                               **({"inside": True} if place and (i < len(inside) or math.hypot(end[0] - target[0], end[1] - target[1]) <= 10) else {})})
             self.stay_ends.append(list(end))
+
+    @staticmethod
+    def side_by_side(at: list, k: int, wide: float, tall: float) -> list:
+        """k places of ``wide`` x ``tall`` percent around a point, in rows, inside the frame and above the subtitle: two
+        molecules of a count stand beside each other, never as one heap (12.2a's line 16, two pyruvic acids)."""
+        columns = max(1, min(k, int(72 // wide)))
+        rows = -(-k // columns)
+        x0 = min(max(at[0], 6 + wide * columns / 2), 94 - wide * columns / 2)
+        y0 = min(max(at[1], 8 + tall * rows / 2), BAND_TOP - 4 - tall * rows / 2)
+        out = []
+        for i in range(k):
+            r, c = divmod(i, columns)
+            here = min(columns, k - r * columns)
+            out.append([round(_clip(x0 + (c - (here - 1) / 2) * wide), 1),
+                        round(_clip(y0 + (r - (rows - 1) / 2) * tall, 6, BAND_TOP - 4), 1)])
+        return out
 
     def area_at(self, world: dict, p: list) -> list:
         """The smallest area of a closed space (lumen, intermembrane space, matrix, a balloon's inside) that holds a
@@ -1868,6 +1988,9 @@ class Writer:
         if self.per_unit(s, row, world, said) or self.two_ways(s, row, world, said) or \
                 self.times_steps(s, row, world, said) or self.crowd_count(s, row, world, said):
             return
+        if "counter" not in said and not re.search(r"\d+\s*(?:→|->)\s*\d+\s*$", said):
+            self.said_count(s, row, world, word)
+            return
         run = re.search(r"counter\s*((?:\d+\s*(?:→|->)?\s*)+)", said) or \
             re.search(r"((?:\d+\s*(?:→|->)\s*)+\d+)\s*$", said)
         nums = [int(x) for x in re.findall(r"\d+", run.group(1))] if run else []
@@ -1879,8 +2002,6 @@ class Writer:
             next((c for c in row.get("cheezein") or [] if actor(c)), "")
         places = self.containers(row, world, who) if who else []
         if not groups or not places:
-            if self.count_cards(s, row, word):
-                return
             self.gaps.append(f"line {row.get('n')}: ginna, but no counter in the badlaav or no place to count at")
             return
         name, target = places[0]
@@ -1898,28 +2019,148 @@ class Writer:
         self.gather(s, who or "H⁺", target, min(8, groups[-1] if len(groups) == 1 else sum(groups[1:]) or groups[-1]),
                     source=source, place=name)
 
+    def said_count(self, s: dict, row: dict, world: dict, word: str) -> None:
+        """A count with no counter of the picture's own, for any chapter: what the line itself counts
+        (``bole_ginti``), so the screen never shows a number the line does not say. One thing counted gathers as beads
+        beside its place under its counter; several stand as counter cards; the note's own counters ('laga: 2',
+        'bana: 0') and things only the note names ("10 kadam") come when the line says their number."""
+        text, things = self.text(row), {}
+        atoms = self.atoms_said(row, text)
+        try:
+            self.count_said(s, row, world, word, {el for _, el, _, _ in atoms})
+        finally:
+            self.atoms_shown(s, row, world, text, atoms)
+
+    def atoms_said(self, row: dict, text: str) -> list:
+        """[(kit molecule, element word, how many, the number's word)]: the atoms a line counts in a molecule it names
+        ("glucose, jisme chhe carbon hain"; "pyruvic acid ke do molecule, har ek mein teen carbon"), only where the
+        molecule's own drawn structure has exactly that many. The count is then shown on the molecule itself; loose C
+        balls beside it said nothing of where those carbons are (12.6's film b, line 16, glycerol)."""
+        counts = bole_ginti.said(text, {el: [el] for el in ELEMENTS})
+        if not counts:
+            return []
+        tokens, listed = studio_film._tokens(text), [norm(c) for c in row.get("cheezein") or []]
+        names = [(n, actor(str(v.get("naam") or n)) or actor(n)) for n, v in self.vastu.items()]
+        names = [(n, k) for n, k in names if k and atoms_in(k, "C")]
+        said = {k: self.first_said([n, k] + studio_film.telling_words(k), text) for n, k in names if studio_film.says(k, tokens)}
+        others = [k for _, k in sorted((listed.index(norm(n)), k) for n, k in names if norm(n) in listed)]
+        out: list = []
+        for x in counts:
+            # the molecule the number is said of: the one named last before it, then the next one, then the line's own
+            here = int(x.get("at") or 0)
+            near = sorted(said, key=lambda k: (said[k] > here, abs(said[k] - here))) + others
+            k = next((k for k in near if atoms_in(k, ELEMENTS[x["thing"]]) == x["n"]), "")
+            if k and x["n"] >= 2 and not any(o[0] == k for o in out):
+                out.append((k, x["thing"], x["n"], self.number_word(text, x["n"])))
+        return out
+
+    @staticmethod
+    def first_said(names: list, text: str) -> int:
+        """Where in a line one of a thing's names is first said (whole words: "glyceraldehyde" is not in "glycerol");
+        the line's end when only a word many things share ("acid") says it."""
+        own = {w for n in names for w in studio_film._tokens(n)} - {"acid", "molecule", "atom", "phosphate"}
+        return next((m.start() for m in re.finditer(r"[\w⁺₀-₉ᵢ-]+", text or "") if studio_film._tokens(m[0]) & own), len(text or ""))
+
+    def atoms_shown(self, s: dict, row: dict, world: dict, text: str, atoms: list) -> None:
+        """Each counted molecule stands on its line with that many of its atoms ringed and numbered one by one as the
+        number is said (``gino``); a molecule the line already brings carries the count, else it comes to its place."""
+        for k, el, n, on in atoms:
+            mark = {"el": ELEMENTS[el], "n": n, "label": el, "on": on}
+            here = [m for m in s["moves"] if m["what"] == k and not m.get("loop")]
+            if here:
+                for m in here:
+                    m["gino"] = dict(mark)
+                continue
+            if any(k == i.get("what") for r in s["reacts"] for i in (r.get("inputs") or []) + (r.get("outputs") or [])):
+                continue                                    # the line's joining or breaking shows it already
+            name = next((x for x in self.vastu if actor(x) == k), k)
+            at = (self.find(world, name) or [None])[0] or next(iter(points_of(world.get("clear") or [])), None) or [50.0, 40.0]
+            x, y = _clip(at[0], 14, 86), _clip(at[1], 16, BAND_TOP - 16)
+            s["moves"].append({"what": k, "colour": COLOUR.get(k, "gold"), "label": "", "points": [[x - 2, y + 2], [x, y]],
+                               "count": 1, "ms": round(min(8000.0, 950 * seconds(text))), "loop": False, "to": "", "by": "", "size": 2.4,
+                               "gino": mark})
+
+    def count_said(self, s: dict, row: dict, world: dict, word: str, on_molecule: set) -> None:
+        """``said_count`` without the atoms a molecule of the line shows on itself (``on_molecule``)."""
+        text, things = self.text(row), {}
+        for name, v in self.vastu.items():
+            label = str(v.get("naam") or name)
+            if on_molecule and ELEMENT_OF.get(atom_of(v)) in on_molecule:
+                continue
+            things[label] = [label] + studio_film.said_names(actor(label)) + studio_film.MOVER_WORDS.get(actor(label), []) + \
+                [w for w in studio_film.SAID_AS.get(actor(label), "").split() if len(w) > 2]
+        listed = [norm(c) for c in row.get("cheezein") or []]
+        note = self.note_counts(row)
+        for label, _ in note:
+            things.setdefault(label, [label])
+        got = bole_ginti.totals(bole_ginti.said(text, {k: v for k, v in things.items() if norm(k) in listed})
+                                or bole_ginti.said(text, things))
+        for x in bole_ginti.totals(bole_ginti.said(text, {label: [label] for label, _ in note})):
+            if len(got) < 4 and not any(studio_film._tokens(x["thing"]) & studio_film._tokens(" ".join(things.get(y["thing"]) or [y["thing"]]))
+                                        for y in got):
+                got.append(x)
+        numbers = {bole_ginti.number(w) for w in re.findall(r"[\w]+", text)}
+        got = [x for x in got if not studio_film._tokens(x["thing"]) & on_molecule]
+        note = [x for x in note if not studio_film._tokens(x[0]) & on_molecule]
+        if not got:                     # the note names the thing, and the line says its number or its counter's name
+            got = [{"n": int(n), "thing": label, "each": False} for label, n in note
+                   if n != "1" and ((int(n) in numbers and spoken(text, label)) or self.counter_word(row, label, quoted_only=True))]
+        if not got:
+            return                      # nothing is counted aloud: no counter (the line's own light and camera show it)
+        if len(got) == 1 and 2 <= got[0]["n"] <= 12 and actor(got[0]["thing"]):
+            thing, n = got[0]["thing"], got[0]["n"]
+            place = next(((name, at) for name, at in self.containers(row, world, thing)), None) or \
+                next((("", self.find(world, c)[0]) for c in row.get("cheezein") or [] if self.find(world, c)), None)
+            if place:
+                x, y = _clip(place[1][0], 12, 88), place[1][1]
+                s["count"] = {"x": x, "y": _clip(y - 12, 8, BAND_TOP - 6),
+                              "groups": [{"n": n, "label": thing, "colour": "gold"}], "then": []}
+                s["words"].append({"text": thing, "do": "count", "on": self.number_word(text, n) or word, "x": x,
+                                   "y": _clip(y - 21, 8, BAND_TOP - 12), "parts": ["0", str(n)], "to": [], "colour": "gold"})
+                self.gather(s, thing, place[1], min(8, n), place=place[0])
+                return
+        for k, x in enumerate(got[:4]):
+            s["words"].append({"text": x["thing"], "do": "count", "on": self.number_word(text, x["n"]) or word, "x": 84,
+                               "y": 12 + 9 * k, "parts": ["0", str(x["n"])], "to": [], "colour": "gold"})
+
+    @staticmethod
+    def number_word(text: str, n: int) -> str:
+        """The line's own word for a number ("chhe" for 6), the moment its counter counts up."""
+        return next((w for w in re.findall(r"\w+", text) if bole_ginti.number(w) == n), "")
+
     COUNTED_AS = re.compile(r"(\d+)\s+([^\d,;=()]+?)(?=\s*(?:[,;=(]|$|\d))|([A-Za-z][\w ]*?)\s*:?\s+(\d+)(?=\s*(?:[,;]|$))")
 
-    def count_cards(self, s: dict, row: dict, word: str) -> bool:
-        """Any count the badlaav writes ("ginti: 10 mazdoor", "hisaab: laga 2, bana 0", "net 2 ATP, 2 NADH + H⁺"):
-        each as a counter card that counts up from 0 on its number, stacked at the top right, when no counter of the
-        picture fits (12.2's films, 22 December 2026: 11 counting lines had "no counter"; a table of counters per
-        chapter would fail the next one). False when the badlaav has no number."""
+    COUNT_CUT = re.compile(r"(?i)\s+(?:par|mein|se|ke|ki|ka|ko|tak|gin\w*|lag\w*|ban\w*|bach\w*|hue|hai|hain|the|thi|alag|jude?)\b.*$")
+    COUNT_LEAD = re.compile(r"(?i)^(?:net|kul|har|bhi|aur|ab|pehle|sirf|wal[aei]|gin\w*|lag\w*|ban\w*|bach\w*)\s+")
+
+    def count_label(self, label: str) -> str:
+        """What a number counts, as a name for its card: "carbon gine" -> "carbon", "kadamon par laga" -> "kadamon"; ""
+        when nothing is named ("3 + 3", "4 × 3"): a card reading "+" or "×" counted nothing (12.2's and 12.6's films)."""
+        label, before = re.sub(r"[+×=−→-]+", " ", label).strip(), None
+        while label != before:
+            before, label = label, self.COUNT_LEAD.sub("", self.COUNT_CUT.sub("", label)).strip()
+        return label if re.search(r"[A-Za-zα-ω]{2}", label) and not self.COUNT_LEAD.match(label + " ") else ""
+
+    def counter_word(self, row: dict, label: str, quoted_only: bool = False) -> bool:
+        """Whether the word before a number names its counter ("laga 2, bana 0" shown as 'laga: 2'; "PGAL 2"): the
+        writer quotes it for the screen, or it is a thing."""
+        quoted_ = " ".join(re.findall(r"[\"“”'‘’]([^\"“”'‘’]{1,40})[\"“”'‘’]", str(row.get("dekhna") or ""))).lower()
+        words_ = [w for w in re.findall(r"\w+", label.lower())]
+        if not words_ or all(w in re.findall(r"\w+", quoted_) for w in words_):
+            return bool(words_)
+        return not quoted_only and (norm(label) in self.vastu or bool(actor(label)))
+
+    def note_counts(self, row: dict) -> list:
+        """[(name, number)] of what the writer's badlaav counts ("ginti: 10 mazdoor", "hisaab: laga 2, bana 0")."""
         said = re.sub(r"^\s*(ginti|hisaab)\s*:\s*", "", str(row.get("badlaav") or ""), flags=re.I)
-        said = re.split(r";\s*(?=[^\d]*$)", said)[0] if said.count(";") and not re.search(r"\d", said.split(";")[-1]) \
-            else said
-        pairs = []
+        pairs: list = []
         for m in self.COUNTED_AS.finditer(said):
-            n, label = (m.group(1), m.group(2)) if m.group(1) else (m.group(4), m.group(3))
-            label = re.sub(r"^\s*(net|kul)\s+", "", label.strip(), flags=re.I).strip()
+            n, label = (m.group(1), self.count_label(m.group(2))) if m.group(1) else (m.group(4), m.group(3).strip())
+            if not m.group(1) and not self.counter_word(row, label):
+                continue                # "pehle 6 carbon": the word before the number only says when
             if label and len(label) <= 24 and (label, n) not in pairs:
                 pairs.append((label, n))
-        if not pairs:
-            return False
-        for k, (label, n) in enumerate(pairs[:4]):
-            s["words"].append({"text": label, "do": "count", "on": on_word(s["roman"], n) or word, "x": 84,
-                               "y": 12 + 9 * k, "parts": ["0", n], "to": [], "colour": "gold"})
-        return True
+        return pairs
 
     def per_unit(self, s: dict, row: dict, world: dict, said: str) -> bool:
         """"har NADPH par stroma ka counter −1" (job b1, L10): for each thing made, one of the counted thing leaves the
@@ -2006,6 +2247,8 @@ class Writer:
         times = self.TIMES.search(said + " " + dek)
         if not times or not self.scale_at(world, 7):
             return False
+        if not re.search(r"(?i)\bguna\b|\bhar (?:ank|number|kadam)\b|×\s*10\b", " ".join([said, dek, norm(self.text(row))])):
+            return False                                    # "2 line × 2 = 4 ATP" multiplies, but no scale steps
         k = int(times.group("k") or 10) if times.group("k") else 10
         pairs = [(float(a), float(b)) for a, b in re.findall(r"(\d+)\s*(?:se|→|->)\s*(\d+)", said + "; " + dek)
                  if 0 <= float(a) <= 14 and 0 <= float(b) <= 14 and a != b]
@@ -2157,11 +2400,11 @@ class Writer:
         if getattr(self, "flowing", False):
             return          # given once a shot: the player keeps a shot's actors to its end, so a flow given on every line
             # stacked (job cf5r's review: four H⁺ flows on S10, six water streams on S13, the camera chasing each)
-        what = flow.get("what") or "H+"
+        what = self.flow_what(flow)
         s["moves"].append({"what": what, "colour": COLOUR.get(what, "gold"), "label": "",
                            "points": thin(points_of(flow["points"])), "count": 7, "ms": 7000, "loop": True, "to": "",
                            "by": "", "size": 0})
-        self.flowing = True
+        self.flowing, self.flow_move = True, s["moves"][-1]
         self.flow_roads = list(getattr(self, "flow_roads", [])) + [s["moves"][-1]["points"]]
         self.spin_wheels(s, world, s["moves"][-1]["points"])
 
@@ -2190,6 +2433,13 @@ class Writer:
                  "water": re.compile(r"(?i)\b(paani|pani|water|jal|dhaara|beh\w*)\b")}
     QUIET_KAAM = {"sawaal", "naya shabd", "matlab", "ishaara", "exam"}
 
+    @staticmethod
+    def flow_what(flow: dict) -> str:
+        """What a world's flow is drawn as: a sprite or a kit thing by any of its names, else a dot (the maps of 12.6
+        wrote "Gaadi" and "Sarson ka tel", which the film refused)."""
+        what = str(flow.get("what") or "H+")
+        return what if studio_film.known(what) else actor(what) or "dot"
+
     def hushed(self, s: dict, row: dict, world: dict) -> bool:
         """Whether the shot's running flow pauses on this line: it plays only on a line that speaks of what flows and
         does not move that thing itself, and never on a question, a new word, a meaning, a pointer or an exam line (job
@@ -2209,7 +2459,45 @@ class Writer:
             return True
         says = self.FLOW_SAYS.get(what)
         line = norm(self.text(row)) + " " + norm(row.get("dekhna"))
-        return not (says and says.search(line))
+        if says:
+            return not says.search(line)
+        # any other thing, by every name the script says it by (the table above knew Chapter 11's three; the glucose,
+        # CO₂ and sucrose of 12.2's and 12.6's worlds stood hushed on every line, so their flow never played)
+        if studio_film.known(what) and what not in studio_film.SPRITES:
+            return not studio_film.says(what, studio_film._tokens(self.text(row)))
+        said = str((self.duniya.get(norm(row.get("duniya"))) or {}).get("peeche_chalti") or "")
+        if re.search(r"(?i)\b\w+(?:ne|na)\s+ke\s+baad\b", said):
+            here = [r for r in self.rows if norm(r.get("duniya")) == norm(row.get("duniya"))]
+            if next((r for r in here if self.flow_begun(r, said)), None) is row:
+                return False              # the line that starts it ("agarbatti jale": the scent spreads from here)
+        return not self.flow_thing_said(row, flow)
+
+    def flow_thing_said(self, row: dict, flow: dict) -> bool:
+        """Whether the line says the world's own moving thing ("gaadi", "maal", "jad"): a thing of the vastu-kosh that
+        the world's ``peeche_chalti`` moves and the line names or lists."""
+        moving = studio_film._tokens((self.duniya.get(norm(row.get("duniya"))) or {}).get("peeche_chalti"))
+        spoken = studio_film._tokens(self.text(row))
+        for name in list(self.vastu) + [norm(flow.get("what"))]:
+            own = {studio_film._stem(w) for w in bole_naam.words(name)}
+            if own and own <= moving and own <= spoken:
+                return True
+        return False
+
+    def flow_where_said(self, shot: dict) -> None:
+        """A world's flow comes with the first line that speaks of it, not with the shot's first line (rule E8): given
+        hushed on the first line it flashed for a third of a second and then stood in the form as a thing that moves
+        unsaid; a flow no line of the shot speaks of is not given."""
+        flow, lines = getattr(self, "flow_move", None), shot["sentences"]
+        self.flow_move = None
+        at = next((k for k, s in enumerate(lines) if flow is not None and any(m is flow for m in s["moves"])), None)
+        if at is None or not lines[at].get("hush"):
+            return
+        lines[at]["moves"] = [m for m in lines[at]["moves"] if m is not flow]
+        later = next((k for k in range(at + 1, len(lines)) if not lines[k].get("hush")), None)
+        if later is not None:
+            lines[later]["moves"].append(flow)
+            if flow["what"] in studio_film.SPRITES:       # it stands for the world's thing the line says ("gaadi")
+                lines[later]["about"] = sorted({*lines[later].get("about", []), flow["what"]})
 
     def flow_begun(self, row: dict, said: str) -> bool:
         """Whether a world's flow has begun by this line: "agarbatti jalne ke baad" waits for the line that lights it,
@@ -2393,26 +2681,58 @@ class Writer:
                                    "points": [[_clip(h[0] + 6, 1, 99), 2.0], [_clip(h[0], 1, 99), _clip(h[1] - 3, 1, 99)]],
                                    "count": 1, "ms": 1400, "loop": False, "to": "", "by": "", "size": 0})
 
-    def came(self, world: dict, row: dict, point: list, what: str = "") -> str:
-        """Where a joining thing came from, in a few words: the world's nearest space ("stroma se") (E4). A place that is
-        itself a molecule is no space (job cf5r's review: the inset said "ADP paani se, Pᵢ paani se", teaching that ADP
-        comes from water); with no space in the world, the light reactions' own: ADP, Pᵢ and NADP⁺ come from the stroma."""
+    def came(self, world: dict, row: dict, point: list, what: str = "", makes=()) -> str:
+        """Where a joining thing came from, in a few words, only when it is known (E4); "" when it is not.
+
+        It is science on the screen, so it is never the nearest name of the picture: 12.6's films said "Fatty acid: Krebs'
+        cycle se", "Pᵢ: fats se" and "CoA: tel ki boondein se", because those names stood nearest (23 December 2026; no
+        check had caught it). Known are: what an earlier line of the film made it from ("Acetyl CoA: Fatty acid se"); the
+        dissolved carriers and small ions every enzyme takes from the space around it (``POOL``), with that space's name
+        when the world has one; CO₂ and O₂, from the air. The rest waits for the script's own why-how chain."""
+        made = getattr(self, "made_from", {}).get(what)
+        key = norm(what)
+        if made and key not in POOL and made not in {self.shown_name(str(m)) for m in makes}:
+            return f"{made} se"         # never "Fatty acid: Fat molecule se" where a fat is being made from it
+        if key in GASES:
+            return "hawa se"
+        if key not in POOL:
+            return ""
         places = [p for p in (self.duniya.get(norm(row.get("duniya"))) or {}).get("jagahen") or [] if not actor(p)]
-        areas = [p for p in places if AREA.search(norm(p))]          # a molecule comes from a space, not a protein
+        spaces = [(p, m.group(0)) for p in places for m in [SPACE.search(norm(p))] if m]
         if what in STROMA_SIDE:
             # ADP, Pᵢ and NADP⁺ join on the stroma side (the matrix in a mitochondrion); the lumen and the gap between
             # two membranes are where H⁺ gathers (job k13, L1: "lumen se" by ADP and Pᵢ, the only space the world named)
-            areas = [p for p in areas if not re.search(r"\b(lumen|intermembrane|beech|andar)\b", norm(p))]
-        if not areas and what in STROMA_SIDE:
-            return "stroma se"
-        places = areas or places
+            spaces = [(p, w) for p, w in spaces if not re.search(r"\b(lumen|intermembrane|beech|andar)\b", norm(p))]
+            chloroplast = re.search(r"\b(thylakoid|chloroplast|stroma|lumen|grana|ps ii?|photosystem|photosynthesis)\b",
+                                    " ".join([norm(row.get("duniya"))] + [norm(p) for p in places]))
+            if not spaces and chloroplast:
+                return "stroma se"
         best, dist = "", 1e9
-        for name in places:
-            for p in self.find(world, name):
+        for name, word in spaces:
+            for p in self.find(world, name) or [[50, 50]]:
                 d = math.hypot(p[0] - point[0], p[1] - point[1])
                 if d < dist:
-                    best, dist = name, d
-        return f"{bare(best)} se" if best else "ghol se"
+                    best, dist = word, d
+        cell = any(str(d.get("scale")) == "koshika" for d in self.duniya.values())
+        return f"{best} se" if best else "cell ke ghol se" if cell else "ghol se"
+
+    def remember_made(self, s: dict) -> None:
+        """What each thing of the film was made from, for the lines after (``came``): the line's own product and the
+        thing it came out of."""
+        self.made_from = dict(getattr(self, "made_from", {}))
+        for r in s.get("reacts") or []:
+            ins = [str(x.get("what")) for x in r.get("inputs") or []]
+            source = {x for x in ins if norm(x) not in POOL | GASES}
+            if len(source) != 1:
+                continue                # two things went in and several came out: the form does not say which became which
+            for o in r.get("outputs") or []:
+                if str(o.get("what")) not in ins:
+                    self.made_from[str(o["what"])] = self.shown_name(next(iter(source)))
+
+    def shown_name(self, what: str) -> str:
+        """A kit thing by the name this film's writer gives it ("PGAL" for G3P)."""
+        return next((str(v.get("naam")) for v in self.vastu.values() if actor(v.get("naam")) == what), "") or \
+            str((studio_film.KIT["molecules"].get(what) or {}).get("tag") or what)
 
     # a carrier taking electrons or a proton without anything made yet: "NADP⁺ ne 2 e⁻ liye", "NADP⁺ ko do electron
     # milein par NADPH na bane", "NADP⁺ electron lekar NADPH" (job b1, 11.6.3d, L2 and L6)
@@ -2504,15 +2824,27 @@ class Writer:
             self.slots = dict(getattr(self, "slots", {}), **{key: slot})
         return True
 
-    def word_part(self, s: dict, text: str, word: str, part: str) -> bool:
+    def word_part(self, s: dict, text: str, word: str, part: str, quoted_too=()) -> bool:
         """A quoted part of a word the line says ('AN' of "Anaerobic", 'BIS' of "bisphosphate", 'r' of "ras"): that
         word as a card, split into the part and the rest, while it is said. False when no said word holds the part."""
         low = part.strip().lower()
-        if not low or " " in low:
+        if not low or " " in low or low.isdigit():
             return False
-        holder = next((w for w in re.findall(r"[\w-]+", text) if low in w.lower() and len(w) > len(low)), None)
+        # the word this is a real piece of: its start ("DE" of "dehydrogenase"), its end, then a piece between hyphens; the
+        # letters met by chance inside another word are no piece of it (12.2d's line 29 cut "DE" out of
+        # "glyceraldehyde-3-phosphate" and wrote GLYCERALHYDE); a longer piece may stand anywhere
+        if any(low == str(q).lower() for w in s["words"] if w.get("do") == "split" for q in w.get("parts") or []):
+            return True                     # "RED" already opened "REDOX" into RED and OX: the second piece is on the screen
+        said = [w for w in re.findall(r"[\w-]+", text) if low in w.lower() and len(w) > len(low)]
+        others = {str(q).strip().lower() for q in quoted_too} - {low}
+        fits = [lambda w: any(w.lower() in (low + q, q + low) for q in others),         # 'RED' and 'OX' quoted: "Redox"
+                lambda w: any(p.startswith(low) for p in w.lower().split("-")), lambda w: any(p.endswith(low) for p in w.lower().split("-")),
+                lambda w: len(low) >= 4 or len(w) <= 4]
+        holder = next((w for ok in fits for w in said if ok(w)), None)
         if not holder:
             return False
+        # "BIS" of "3-bisphosphoglycerate" opens "bisphosphoglycerate": cut out of the whole it left a wrong name behind
+        holder = next((p for p in holder.split("-") if len(p) > len(low) and (p.lower().startswith(low) or p.lower().endswith(low))), holder)
         at = holder.lower().index(low)
         rest = (holder[:at] + holder[at + len(low):]).strip("-")
         parts = [holder[at:at + len(low)].upper(), rest.upper()] if at == 0 else [rest.upper(), holder[at:at + len(low)].upper()]
@@ -2541,6 +2873,21 @@ class Writer:
             sides.append(got)
         return tuple(sides)
 
+    def carbon(self, side: list):
+        """The carbon atoms a side of a hisaab holds, or None when one of its things has no structure or no number."""
+        from . import molecule_hisaab
+        total = 0
+        for what, count in side:
+            n = molecule_hisaab.number(count)
+            smiles = next((v.get("smiles") for v in self.vastu.values() if v.get("smiles") and actor(v.get("naam")) == what), "") \
+                or (studio_film.KIT["molecules"].get(what) or {}).get("smiles")
+            if not n or not smiles:
+                if norm(what) in ("h+", "e-", "h", "o"):
+                    continue
+                return None
+            total += n * molecule_hisaab.carbon(smiles)
+        return total
+
     def by_hisaab(self, s: dict, row: dict, world: dict, text: str) -> bool:
         """judna, tootna or roop badalna from the chhaya's hisaab, for any molecule of any chapter (21 December 2026):
         one thing breaking into its parts is a split (``splitting``); things joining into one is a meeting
@@ -2552,30 +2899,95 @@ class Writer:
         # laga") stays off the screen, so long as each side keeps something (12.2's films, 22 December 2026: 49
         # "takes part in the meeting but the line does not name it")
         said = lambda side: [(t, k) for t, k in side if named_in(t, text)] or side
+        whole_before, whole_after = before, after
         before, after = said(before), said(after)
+        if self.carbon(whole_before) == self.carbon(whole_after) and self.carbon(before) != self.carbon(after):
+            # leaving out one side's thing broke the sum: 12.6d's first line showed one fat turning into three glucoses,
+            # because its unsaid starch was left out and the glucose it gave was not
+            before, after = whole_before, whole_after
         if not before or not after:
             if row.get("hisaab"):
                 self.gaps.append(f"line {row.get('n')}: hisaab names nothing BIE can draw on one side "
                                  f"({row.get('hisaab')!r}); a molecule there needs its smiles in the vastu-kosh")
             return False
+        before, after = self.least(before, after)
         kriya = str(row.get("kriya") or "")
-        if len(before) == 1 and (kriya == "tootna" or len(after) > 1) and sum(shown(t, k) for t, k in before) == 1:
+        fits = lambda side, most: sum(shown(t, k) for t, k in side) <= most and all(shown(t, k) == molecule_count(k) for t, k in side)
+        if len(before) == 1 and molecule_count(before[0][1]) == 1 and (kriya == "tootna" or len(after) > 1) and fits(after, 5):
             whole = before[0][0]
             names = [c for c in row.get("cheezein") or [] if actor(c) == whole]
-            self.splitting(s, row, world, whole, names[0] if names else whole,
-                           [(t, shown(t, k)) for t, k in after])
+            self.splitting(s, row, world, whole, names[0] if names else whole, [(t, shown(t, k)) for t, k in after])
             return True
-        if len(after) == 1 and shown(after[0][0], after[0][1]) == 1:
+        if len(after) == 1 and molecule_count(after[0][1]) == 1 and fits(before, 4 if len(before) <= 2 else 3):
             made = after[0][0]
-            inputs = [t for t, k in before for _ in range(shown(t, k))]
-            kinds = len({t for t in inputs})
-            inputs = inputs[:4] if kinds <= 2 else [t for t, _ in before][:3]
             name = next((c for c in row.get("cheezein") or [] if actor(c) == made), made)
-            self.meeting(s, row, world, name, inputs, quiet=False)
+            self.meeting(s, row, world, name, [t for t, k in before for _ in range(shown(t, k))], quiet=False)
             return bool(s["reacts"])
-        self.splitting(s, row, world, before[0][0], before[0][0], [(t, shown(t, k)) for t, k in after],
-                       extra=[t for t, k in before[1:] for _ in range(shown(t, k))][:2])
+        self.reaction(s, row, world, before, after)
         return True
+
+    @staticmethod
+    def least(before: list, after: list) -> tuple:
+        """The two sides in their smallest whole numbers, both divided alike: 2 PGAL + 2 NAD⁺ → 2 BPGA + 2 NADH is shown
+        as one of each. 12.2f showed one PGAL turning into two BPGA, and one ADP into two ATP, when only one side was cut
+        to fit the screen (23 December 2026)."""
+        numbers = [molecule_count(k) for _, k in before + after]
+        by = math.gcd(*numbers) if all(numbers) else 1
+        if by <= 1:
+            return before, after
+        return [(t, molecule_count(k) // by) for t, k in before], [(t, molecule_count(k) // by) for t, k in after]
+
+    def reaction(self, s: dict, row: dict, world: dict, before: list, after: list) -> None:
+        """What was, to what is, with the true count of each thing on both sides: every kind of the hisaab (at most three
+        a side, the line's own named ones first), drawn as many times as there is room, else once with its number on its
+        name ("8 × Acetyl CoA"), never fewer as if that were all."""
+        text = self.text(row)
+        pick = lambda side: sorted(side, key=lambda x: not named_in(x[0], text))[:3] if len(side) > 3 else side
+        before, after = pick(before), pick(after)
+        while len(before) + len(after) > studio_film.MAX_KINDS:       # a small carrier the line does not say goes first
+            extra = next(((side, x) for side in (after, before) for x in side
+                          if len(side) > 1 and norm(x[0]) in POOL and not named_in(x[0], text)), None)
+            if not extra:
+                break
+            extra[0].remove(extra[1])
+        aloud = {bole_ginti.number(w) for w in re.findall(r"\w+", text)}
+        tag = lambda n: n if n <= 12 or n in aloud else "kai"         # "69 × CO₂" is a sum no one said
+
+        def copies(side: list, room: int) -> list:
+            free, out = room - len(side), []
+            for t, k in sorted(side, key=lambda x: molecule_count(x[1]) or 3):
+                n = molecule_count(k)
+                want = shown(t, k)
+                if (n and want < n) or want - 1 > free:
+                    out.append((t, 1, tag(n) if n > 1 else 0))
+                else:
+                    free -= want - 1
+                    out.append((t, want, 0))
+            order = [t for t, _ in side]
+            return sorted(out, key=lambda x: order.index(x[0]))
+        ins_, outs_ = copies(before, 4 if len(before) <= 2 else 3), copies(after, 5)
+        names = [c for c in row.get("cheezein") or [] if actor(c) == ins_[0][0]]
+        painted = {actor(x) for x in world.get("painted") or []} - {""}
+        here = next((self.find(world, x)[0] for x in names if self.find(world, x)), None)
+        at = [50.0, 46.0] if here is None or ins_[0][0] in painted else [_clip(here[0], 36, 64), _clip(here[1], 24, 58)]
+        flat_in = [(t, n) for t, k, n in ins_ for _ in range(k)]
+        flat_out = [(t, n) for t, k, n in outs_ for _ in range(k)]
+        makes = [t for t, _ in flat_out]
+
+        def column(k: int, many: int, side: int) -> list:       # a side's things in one column, two when more than three
+            cols = 1 if many <= 3 else 2
+            rows, c, r = (many + cols - 1) // cols, k % cols, k // cols
+            return [_clip(at[0] + side * (19 + 15 * c), 10, 90), _clip(at[1] + (r - (rows - 1) / 2) * 17, 9, 74)]
+        ins, outs = [], []
+        for k, (t, n) in enumerate(flat_in):
+            from_at = column(k, len(flat_in), -1)
+            ins.append({"what": t, "from": from_at, "came": self.came(world, row, from_at, t, makes=makes) if len(flat_in) > 1 else "",
+                        "road": [], **({"n": n} if n else {})})
+        for k, (t, n) in enumerate(flat_out):
+            outs.append({"what": t, "to": column(k, len(flat_out), 1), **({"n": n} if n else {})})
+        # "split": the first thing is the line's own, standing on the picture, not one that comes to join (E4)
+        s["reacts"].append({"inputs": ins, "at": at, "outputs": outs, "label": "", "ms": 3800, "loop": False, "leave": 2.5,
+                            "size": 1.8, "split": True})
 
     def splitting(self, s: dict, row: dict, world: dict, whole: str, said: str, parts: list, extra=()) -> None:
         """One split, the meeting turned round (``meeting``): the whole comes in where it is (with what joins it to
@@ -2600,12 +3012,13 @@ class Writer:
             outs.append({"what": thing, "to": [_clip(to[0], 12, 88), _clip(to[1], 6, 76)]})
         ins = [{"what": whole, "from": at, "came": "", "road": []}]
         for k, thing in enumerate(extra):            # what joins the whole to split it comes from the side
-            ins.append({"what": thing, "from": [_clip(at[0] + (-22 if k % 2 == 0 else 22)), _clip(at[1] - 14)],
-                        "came": "", "road": []})
+            side = [_clip(at[0] + (-22 if k % 2 == 0 else 22)), _clip(at[1] - 14)]
+            ins.append({"what": thing, "from": side, "came": self.came(world, row, side, thing, makes=flat), "road": []})
+        ins[0]["came"] = self.came(world, row, at, whole, makes=flat) if ins[1:] else ""
         # the parts go after the line, so the next line's split does not land on them; drawn large, since the split is
         # the line's whole point
         s["reacts"].append({"inputs": ins, "at": at, "outputs": outs, "label": "", "ms": 3600, "loop": False,
-                            "leave": 2.5, "size": 1.8})
+                            "leave": 2.5, "size": 1.8, "split": True})
 
     def joining(self, s: dict, row: dict, world: dict, text: str, quiet: bool = False) -> None:
         """judna: the things the badlaav names join into what it makes, one meeting for each thing made; a carrier that
@@ -2715,7 +3128,8 @@ class Writer:
             else:
                 from_at = (self.find(world, name) or [[site[0] - 12 + 6 * k, site[1] - 10]])[0]
             from_at = [_clip(from_at[0]), _clip(from_at[1])]
-            ins.append({"what": actor(name), "from": from_at, "came": self.came(world, row, from_at, actor(name)), "road": []})
+            ins.append({"what": actor(name), "from": from_at, "came": self.came(world, row, from_at, actor(name), makes=[actor(made)]),
+                        "road": []})
         if not ins:
             # only what this line's own road brings joins ("stroma → FNR" and "FNR par H⁺ NADPH mein jude"): the trip
             # becomes the meeting's input, so the thing that arrives is the one used up (job b2, L16)
@@ -3252,6 +3666,127 @@ class Writer:
                                       "gold", on_word(text, name) or word, hand=True))
                 return
 
+    @staticmethod
+    def sizes(shot: dict) -> None:
+        """Every molecule at a size that shows it and leaves the picture to be seen (``fit_size``): one scale for all the
+        molecules of a meeting, so a fat is as much larger than its glycerol as it really is; one that would be too
+        small to see at that scale is drawn a little larger (its own ``size``)."""
+        for x in shot["sentences"]:
+            for m in x["moves"]:
+                if not m.get("loop") and not m.get("crowd") and int(m.get("count") or 1) == 1:
+                    m["size"] = fit_size(m["what"], m.get("size") or 0, 1.45 if m.get("gino") else 1.0) \
+                        if body(m["what"])[0] else m.get("size")
+            for r in x["reacts"]:
+                items = [i for i in (r.get("inputs") or []) + (r.get("outputs") or []) if body(i.get("what"))[0]]
+                if not items:
+                    continue
+                r["size"] = min(fit_size(i["what"], r.get("size") or 0) for i in items)
+                for i in items:
+                    w = body(i["what"])[0]
+                    if w >= 3 and w * r["size"] < 5.5:
+                        i["size"] = round(min(5.5 / w, fit_size(i["what"], 2.5)), 2)
+
+    def words_not_things(self, shot: dict, world: dict, duniya: dict) -> None:
+        """A name stays on its picture when it names something drawn there (G2: a structure's name stays, small); a word
+        the lesson is about ("OXIDATION = electron dena", "khaali roop", "1 equivalent") stands on no thing and leaves with
+        its line. 12.2d's close-up had ten such words on one enzyme by its last line. What is drawn is read from the
+        film's own lists: the vastu-kosh, the world's places and its cut parts."""
+        things = [studio_film._tokens(n) for n in [*self.vastu, *[str(v.get("naam") or "") for v in self.vastu.values()],
+                                                   *[re.sub(r"\([^)]*\)", " ", str(j)).split(":")[-1] for j in duniya.get("jagahen") or []],
+                                                   *[str(p.get("name") or "") for p in world.get("parts") or []],
+                                                   *[re.sub(r"\([^)]*\)", " ", str(j)).split(":")[0] for j in duniya.get("jagahen") or []]]]
+        things = [t for t in things if t]
+        place = studio_film._tokens(shot.get("place"))
+        for s in shot["sentences"]:
+            keep = []
+            for p in s.get("pins") or []:
+                head = studio_film._tokens(str(p.get("label") or "").split("=")[0])
+                if place and head == place and not p.get("card") and "=" not in str(p.get("label") or ""):
+                    continue                                        # the film's own chip says which picture this is
+                says = SAYING.search(str(p.get("label") or "").split("=")[0]) and not any(head == t for t in things)
+                if head and not p.get("card") and not p.get("bubble") and (says or not any(head <= t or t <= head for t in things)):
+                    p["passing"] = True
+                keep.append(p)
+            s["pins"] = keep
+            for w in s.get("words") or []:
+                if w.get("do") in ("show", "split", "count") and isinstance(w.get("x"), (int, float)):
+                    half = big_half(w)
+                    w["x"] = round(min(max(float(w["x"]), half), 100 - half), 1)
+
+    @staticmethod
+    def leaves_when_done(shot: dict) -> None:
+        """What a line made or brought to rest stays while the film still speaks of it or uses it, and then goes
+        (``till``: how many more lines): in 12.6's and 12.2's films every product stood on to its picture's end, so a
+        recap line had ten different molecules on the screen and later things came up on top of them. It stays one line
+        more when the next line brings nothing of its own, so the picture is not emptied for a line of talk."""
+        lines = shot["sentences"]
+        tokens = [studio_film._tokens(x["roman"]) for x in lines]
+        brings = [bool(x["reacts"] or [m for m in x["moves"] if not m.get("loop")]) for x in lines]
+
+        def uses(j: int, what: str) -> bool:
+            x = lines[j]
+            return any(i.get("what") == what for r in x["reacts"] for i in r.get("inputs") or []) or \
+                any(m.get("what") == what and not m.get("loop") for m in x["moves"]) or studio_film.says(what, tokens[j])
+        for k, x in enumerate(lines):
+            for thing in [o for r in x["reacts"] for o in r.get("outputs") or []] + [m for m in x["moves"] if m.get("stay")]:
+                what = str(thing.get("what") or "")
+                if what not in studio_film.KIT["molecules"]:
+                    continue
+                last = k
+                for j in range(k + 1, len(lines)):
+                    if uses(j, what):
+                        last = j
+                    elif j - last >= 2:
+                        break
+                if last + 1 < len(lines) and not brings[last + 1]:
+                    last += 1
+                if last < len(lines) - 1:
+                    thing["till"] = last - k
+
+    # a line that points at what comes without its name ("chhe carbon wala molecule do barabar tukdon mein tootta hai")
+    POINTS_AT = re.compile(r"(?i)\b(tukd\w*|hiss\w*|molecules?|sugars?|cheez\w*|dono|inhe|unhe|padaav\w*)\b")
+
+    def unnamed(self, s: dict, text: str) -> None:
+        """Dikhaya = bola, for the name too: when a line says "tukde" or "molecule" and not which, the thing comes with
+        no name on it, or with what the line does say of it ("3 carbon"); its name comes on the line that says it."""
+        if not self.POINTS_AT.search(text):
+            return
+        tokens = studio_film._tokens(text)
+        numbers = {x["n"] for x in bole_ginti.said(text, {"carbon": ["carbon"]})}
+        for r in s.get("reacts") or []:
+            for x in (r.get("inputs") or []) + (r.get("outputs") or []):
+                what = str(x.get("what") or "")
+                if what not in studio_film.KIT["molecules"] or norm(what) in POOL or norm(what) in GASES or \
+                        x.get("held") or studio_film.says(what, tokens):
+                    continue
+                n = atoms_in(what, "C")
+                x["unnamed"] = f"{n} carbon" if n in numbers else ""
+
+    def named_places(self, world: dict, text: str) -> list:
+        """[{"on", "x", "y"}]: each thing of the picture the voice names on a line, where it stands, and the word it is
+        named by, in the order it is said (``studio_film.quiet_turns`` turns the camera to it when the screen would stand
+        still). A name of several words is said by a word no other place of this picture shares ("pehle hisse" by
+        "pehle", not by "hisse"), or by all its words; a crowd of places is not one place."""
+        places = {str(k): points_of(v) for k, v in (world.get("at") or {}).items()}
+        tokens = {k: studio_film._tokens(k) for k, pts in places.items() if len(pts) == 1}
+        shared = collections.Counter(w for ws in tokens.values() for w in ws)
+        said, out = studio_film._tokens(text), []
+        for name, ws in tokens.items():
+            ws = {w for w in ws if w not in PLACE_COMMON and w not in studio_film.STOP and not (len(w) < 3 and w.isalpha())}
+            own = {w for w in ws if shared[w] == 1}
+            if not (own & said or (ws and ws <= said)):
+                continue
+            if any(ws < other <= said for other in tokens.values() if other - PLACE_COMMON - studio_film.STOP > ws):
+                continue                                    # "acetyl CoA" is said, not the CoA standing beside it
+            on = next((w for w in re.findall(r"[\w⁺₀-₉ᵢ'-]+", text or "") if studio_film._tokens(w) & ((own & said) or ws)), "")
+            if on and not any(n["on"] == on and math.hypot(n["x"] - places[name][0][0], n["y"] - places[name][0][1]) < 6 for n in out):
+                x, y = places[name][0][:2]
+                poly = self.area_mark(world, name)
+                out.append({"on": on, "x": round(float(x), 1), "y": round(float(y), 1),
+                            **({"poly": [[round(float(v), 1) for v in q] for q in poly]} if poly else {})})
+        order = [w.lower() for w in re.findall(r"[\w⁺₀-₉ᵢ'-]+", text or "")]
+        return sorted(out, key=lambda n: order.index(n["on"].lower()))[:6]
+
     # -- the writer's screen words --------------------------------------------------------------------------------------
     def screen_words(self, s: dict, row: dict, world: dict, text: str, word: str, kaam: list) -> None:
         dek = str(row.get("dekhna") or "")
@@ -3339,7 +3874,7 @@ class Writer:
                 # words the line says and the plan quotes, with no thing of the picture to stand on ('shartein', 'ulta
                 # kadam'): a word card near the top while they are said, gone with the line (Navin, 1 December 2026)
                 s["pins"].append({"label": t, "x": CARD_AT, "y": CARD_Y, "card": True, "bubble": False})
-            elif not kind and self.word_part(s, text, word, t):
+            elif not kind and self.word_part(s, text, word, t, [x["text"] for x in quoted(dek)]):
                 continue
             elif not kind and len(t) <= 14 and re.search(r"\w", t) and (re.search(r"[\d:=+−]", t) or len(t) <= 3) and \
                     not any(x.get("text") == t for x in s["sketch"]):
@@ -5270,6 +5805,72 @@ def keep_words_off_labels(shot: dict) -> list:
     return moved
 
 
+def big_half(w: dict) -> float:
+    """Half the width of a big word as the player draws it: a word longer than 13 letters is drawn smaller, a count is not."""
+    n = len(str(w.get("text") or ""))
+    return 1.2 * (n + 3) + 1.5 if w.get("do") == "count" else 1.3 * min(13, n) + 1.5
+
+
+def big_words_clear(shot: dict, standing: list | None = None) -> list:
+    """A big word (a new term, its split parts, a count) stands clear of the names on the picture, of the question card and
+    of the other big words still there (12.2d: "OX" on the name "oxidation sirf O₂ se" for four lines; 12.6a: "FAVOURED"
+    under its question): the free place nearest to where it was. The things that act on the line are kept clear too where
+    there is room. ``standing``: the names earlier shots of the same picture left on it, which come back with it (kept up
+    to date here). Returns what moved."""
+    moved, names, words = [], standing if standing is not None else [], {}
+    hits = lambda b, among: any(b[0] < o[2] and o[0] < b[2] and b[1] < o[3] and o[1] < b[3] for o in among)
+    for s in shot.get("sentences") or []:
+        here = []
+        for p in s.get("pins") or []:
+            wide, x, y = 1.12 * len(str(p.get("label") or "")) + 2, float(p.get("x") or 50), float(p.get("y") or 50)
+            if p.get("card"):
+                here.append((50 - wide / 2, 8, 50 + wide / 2, 16))
+            else:                                       # a name's box stands beside its place, a line's length away
+                x0 = x + 4 if x < 62 else x - 4 - wide
+                here.append((x0, y - 11, x0 + wide, y - 3))
+        if str(s.get("roman") or "").rstrip().endswith("?"):
+            here.append((6, 0, 94, 17))
+        count = s.get("count") or {}
+        if count.get("groups"):
+            here.append((float(count["x"]) - 10, float(count["y"]) - 4, float(count["x"]) + 10, float(count["y"]) + 4))
+        things = [m["points"][-1] for m in s.get("moves") or [] if m.get("points") and not m.get("loop")] + \
+            [r["at"] for r in s.get("reacts") or [] if r.get("at")]
+        acting = [(p[0] - 5, p[1] - 7, p[0] + 5, p[1] + 9) for p in things]
+        for w in s.get("words") or []:
+            text = str(w.get("text") or "")
+            if w.get("do") == "gone":
+                words.pop(text, None)
+            if w.get("do") not in ("show", "split", "count") or not isinstance(w.get("x"), (int, float)):
+                continue
+            if w["do"] == "split" and text in words:    # its parts open from where the whole word stands
+                x, y = words[text][4:]
+                w["x"], w["y"] = x, y
+                half = sum(1.3 * min(13, len(str(q))) + 4 for q in w.get("parts") or [])
+                words[text] = (x - half, y - 5, x + half, y + 5, x, y)
+                continue
+            split = next((q for q in s["words"] if q.get("do") == "split" and q.get("text") == text), None)
+            half = max(big_half(w),
+                       sum(1.3 * min(13, len(str(q))) + 4 for q in (split or {}).get("parts") or []))
+            half = min(half, 48.0)
+            taken = names + here + [v[:4] for k, v in words.items() if k != text]
+            box = lambda x, y: (x - half, y - 4.6, x + half, y + 4.6)
+            x, y = min(max(float(w["x"]), half + 1), 99 - half), min(float(w.get("y") or 14), BAND_TOP - 7)     # above the subtitle
+            if hits(box(x, y), taken):
+                spots = sorted(((px, py) for px in range(4, 97, 4) for py in range(8, 77, 4) if half + 1 <= px <= 99 - half),
+                               key=lambda q: math.hypot(q[0] - x, 1.3 * (q[1] - y)))
+                at = next((q for q in spots if not hits(box(*q), taken + acting)), None) or next((q for q in spots if not hits(box(*q), taken)), None)
+                if at:
+                    moved.append((text, [x, y], list(at)))
+                    x, y = float(at[0]), float(at[1])
+            w["x"], w["y"] = round(x, 1), round(y, 1)
+            words[text] = (*box(x, y), x, y)
+        for p in s.get("pins") or []:                   # afterwards a structure's name stays small on it (G2)
+            if not p.get("card") and not p.get("passing") and not studio_film.molecule_name(str(p.get("label") or "")):
+                half = 0.55 * len(str(p.get("label") or "")) + 1
+                names.append((float(p["x"]) - half, float(p["y"]) - 3, float(p["x"]) + half, float(p["y"]) + 3))
+    return moved
+
+
 def one_size(shot: dict) -> None:
     """One kind of thing, one size in a shot. A thing on its own is drawn at least big enough to see on a phone (the
     player's floor); a crowd of its kind was drawn at its own small size beside it. Job k14 (11.6.3b, L16-27): one big
@@ -5318,9 +5919,11 @@ def write(chhaya: dict, maps: dict, lines: list, title: str = "", look: str = ""
     settled = jagah.settle(shots, chhaya, maps)    # one pass: true places, no heaps, names on their things, bubbles clear
     keep_words_off_roads(shots, lambda shot: w.kit_points(w.worlds.get(norm(shot.get("place") or "")) or {}),
                          lambda shot: w.worlds.get(norm(shot.get("place") or "")) or {})
+    standing_names: dict = {}
     for shot in shots:
         one_size(shot)
         keep_words_off_labels(shot)
+        big_words_clear(shot, standing_names.setdefault(norm(shot.get("place") or ""), []))
         for s in shot.get("sentences") or []:
             for x in s.get("sketch") or []:
                 x.pop("keep", None)
@@ -5329,6 +5932,12 @@ def write(chhaya: dict, maps: dict, lines: list, title: str = "", look: str = ""
             "everyday places, soft natural light"), "shots": shots}
     if w.molecules:                                # the chhaya's own molecules, drawn from their smiles (any chapter)
         film["molecules"] = w.molecules
+    used = {str(x.get("what")) for shot in shots for s in shot.get("sentences") or []
+            for x in (s.get("moves") or []) + [y for r in s.get("reacts") or []
+                                               for y in (r.get("inputs") or []) + (r.get("outputs") or [])]}
+    said = {k: v for k, v in w.said.items() if k in used}
+    if said:                                       # the names the player's timing and the checks know a thing by
+        film["said"] = said
     fixed = theek(film)
     return film, {"gaps": w.gaps, "shots": len(shots), "lines": sum(len(s["sentences"]) for s in shots),
                   "jagah": settled, **({"fixed": fixed} if fixed else {})}

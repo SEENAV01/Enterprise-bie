@@ -1,0 +1,26 @@
+{
+ "schema": "bie.teen-set/1",
+ "why": "Navin, 23 December 2026, 23:09: \"Abhyas, regression aur completely unseen testing alag rakhna ... Pehle affected checks chalao ... Unseen set ko baar-baar development mein istemal mat karna.\" His words before it: \"Agar chhupe set ko dekhkar baar-baar sudhaar kiya gaya, toh woh bhi abhyas set ban jaayega.\"",
+ "abhyas": {
+  "use": "worked on every day; a change is first tried here, by code, on the saved films",
+  "films": [
+   {"heading": "12.6", "script": "vm-x5b2-respiration-126-fresh-fix-brain-studio", "runs": {"h12-6a": "vm-w11a-film-126a-brain-studio", "h12-6b": "vm-w11b-film-126b-brain-studio", "h12-6c": "vm-w11c-film-126c-brain-studio", "h12-6d": "vm-w11d-film-126d-brain-studio", "h12-6e": "vm-w11e-film-126e-brain-studio", "h12-6f": "vm-w11f-film-126f-brain-studio", "h12-6g": "vm-w11g-film-126g-brain-studio"}},
+   {"heading": "12.2", "script": "vm-v1b2-respiration-122-fresh-fix-brain-studio", "runs": {"h12-2a": "vm-w10a-film-122a-brain-studio", "h12-2b": "vm-w10b-film-122b-brain-studio", "h12-2c": "vm-w10c-film-122c-brain-studio", "h12-2d": "vm-w10d-film-122d-brain-studio", "h12-2e": "vm-w10e-film-122e-brain-studio", "h12-2f": "vm-w10f-film-122f-brain-studio"}}
+  ],
+  "headings": ["12.6", "12.2", "12.4.2"]
+ },
+ "regression": {
+  "use": "what Navin passed; never worked on, checked on every change of the shared code: no new fault, no lost showing",
+  "films": "tests/fixtures/passed_outputs/code_form",
+  "others": ["tests/fixtures/passed_outputs/scripts", "tests/fixtures/passed_outputs/khel", "tests/fixtures/passed_outputs/brain_form", "bie/brain/namuna_film/11.6.3a"]
+ },
+ "unseen": {
+  "use": "each heading is run once, at a stage's gate, by BIE as it stands; then \"used\" gets its date and it joins the regression set. Never opened while a fault is being mended",
+  "headings": [
+   {"heading": "17.2.2", "what": "how a muscle contracts: a structure that works", "for": "B1c", "used": ""},
+   {"heading": "15.4", "what": "double circulation: one path through many places", "for": "B2", "used": ""},
+   {"heading": "9.8", "what": "enzymes: conditions, graphs and a wrong idea or two", "for": "B3", "used": ""}
+  ],
+  "chapter": {"chapter": 13, "for": "B3, the whole chapter", "used": ""}
+ }
+}
