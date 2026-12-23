@@ -117,7 +117,7 @@
   "h": "VM",
   "j": "deployment/codex-vm/bie-claude-setup",
   "r": "Sab Claude stages",
-  "t": "Claude ka kaam ~10 min (chhote kadam ka jod) + Navin ka samay. Pehle ka andaaza (calendar, intezaar aur dobara kaam samet): Navin ~5–10 minute.",
+  "t": "Ho gaya. Kab hua: 23 Dec: Navin ne 15:39 par sign-in kiya; jaanch job s1 15:43–16:03",
   "sb": "Agla Claude job chale; ek script job ISTEMAL.json likhe.",
   "src": "STATUS 26 Nov (sign-in ~4 hafte); w11 jobs (22 Dec) Claude se chale",
   "dep": "Navin",
@@ -126,31 +126,31 @@
   "kb": "Sign-in khatam hone se pehle (lagbhag har 4 hafte), ya jab Claude job 'sign-in' par ruke.",
   "kh": "Script, tags, film aur khel ke Claude jobs bina ruke chalte hain.",
   "ks": [
-   "hPanel → VPS → Browser terminal kholo — 2 min (Navin)",
-   "Logout command chalao — 1 min (Navin)",
-   "bie-claude-setup chalao, link tablet par kholo, login, code wapas — 5 min (Navin)",
-   "Claude: ek chhota tags job queue karke dekhe ki chala — 10 min"
+   "hPanel → VPS → Browser terminal kholo (Navin, ho gaya 23 Dec)",
+   "Logout command chalao (Navin, ho gaya 23 Dec)",
+   "bie-claude-setup chalao, link tablet par kholo, login, code wapas (Navin, ho gaya 23 Dec 15:39)",
+   "Claude: chhota tags job s1 (11.6.3c, sonnet) — VM 20 min, status ok, 45 lines, 0 galti; ISTEMAL.json likha (ho gaya 23 Dec)"
   ],
   "kr": 2,
-  "zr": "zaroori",
+  "zr": "ho gaya (23 Dec)",
   "kl": "VM Claude script aur tags jobs chala sake",
   "kx": [
    [
     "hPanel → VPS → Manage → Browser terminal (tablet par Chrome)",
     "Jab VM Claude job 'sign-in' par ruke, ya ~4 hafte baad",
-    "navin",
+    "code",
     1
    ],
    [
     "Terminal mein logout ki ek line (Claude card mein deta hai); purana token hatata hai",
     "Usi baithak mein, setup se pehle",
-    "navin",
+    "code",
     1
    ],
    [
     "sudo bash /var/lib/bie/repo/deployment/codex-vm/bie-claude-setup → link alag Chrome window mein → login → lamba code copy karke terminal mein paste + Enter",
     "Usi baithak mein; code jaldi expire hota hai",
-    "navin",
+    "code",
     1
    ],
    [

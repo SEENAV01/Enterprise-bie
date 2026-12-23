@@ -22,7 +22,7 @@ Har naya kaam shuru karne se pehle yahan dekho: bana hai? chala? kahan judega? (
 - Baatein (chat ke likhe record, memory, docs, Astra): 427 (AADHA 152, NAHI 75, BIE 44, KHULA 41, TAY 80, DEMO 16, ROKA 19); demos 39; libraries/models/programs/data 222 (BIE 72, AADHA 92, NAHI 49, KHULA 1, ROKA 8); niyam har jagah se 852.
 - Har function ki Hinglish line: 3599/3599 (bie/brain + tools; andar ke 245 chhote sahayak bhi, har ek ka code padh kar). Kaun bulata, import aur object ki class tak pakka (brain, tools, toolbox, model_gateway): code 3757, sirf test 96, Python/framework 97, koi nahi (saabit) 102, kul 4052; object ke method jinka bulana class tak saabit 138, naam se milte par saabit nahi 51, getattr se (data ke naam par) 17.
 - Recorded VM runs (23) mein sach mein chali bie/brain + tools files: 53 (file ka 'VM kaam' pahunch import se, 'sach mein chali' runs se).
-- Hissa 2 ke chhote kadam jinka apna 'kaise, kab' likha: 499/499; kism ke hisaab se: done 9, pr 18, code 311, navin 30, vm 43, test 25, regression 2, page 21, docs 7, research 28, retire 5.
+- Hissa 2 ke chhote kadam jinka apna 'kaise, kab' likha: 499/499; kism ke hisaab se: done 9, pr 18, code 314, vm 43, test 25, regression 2, page 21, navin 27, docs 7, research 28, retire 5.
 - Chat: Navin ki 22 December ki chat PDF (1,507 panne, T0–T3114) poori padhi gayi, 71 hisson mein; 23 December ko uske 2,196 notes-items ek-ek register se milaye (1,915 pehle se, 236 sirf jaankari, 45 naye). Usse milti baatein 'Baatein' mein (src "chat cNNN TNNNN"). Chat ke notes private hain, repo mein nahi.
 - Ab bhi andaaze par (saaf): 51 methods ka bulana sirf naam se mila (object list ya argument se aaya, class code se tay nahi), isliye 'koi nahi (saabit)' mein gine; getattr wale 17 (showplan op_*) plan ke data par chalte hain; 'VM kaam' pahunch import graph se, aur 'sach mein chali' sirf 23 recorded runs (21 December se) se.
 
@@ -2379,7 +2379,7 @@ Ek heading ka budget (aaj naapa vs lakshya ka hissa; lakshya ka bantwara Claude 
 
 | Raasta | Kadam | Chhote kadam | Claude ka kaam (ghante; VM aur Navin ka samay alag) |
 |---|---|---|---|
-| R0 Abhi: haath ka chhota kaam | 5 | 29 | 5.8 |
+| R0 Abhi: haath ka chhota kaam | 5 | 29 | 5.7 |
 | R1 12.6 poori (production nahi rukta) | 18 | 62 | 41.0 |
 | J Film ki jaanch (namune ki film se pehle) | 4 | 13 | 15.0 |
 | R2 Namune: 12.4.2 par har hissa (ek raasta) | 17 | 84 | 93.9 |
@@ -2391,7 +2391,7 @@ Ek heading ka budget (aaj naapa vs lakshya ka hissa; lakshya ka bantwara Claude 
 | N Navin ke faisle aur hamesha chalne wale kaam | 2 | 7 | 7.8 |
 | L Research ideas: jab raaste ka koi kadam maange | 18 | 70 | 69.2 |
 | P Rakhe hue vichaar | 1 | 2 | 0.5 |
-| **Kul: zaroori raasta** | | | **376.7** |
+| **Kul: zaroori raasta** | | | **376.5** |
 | Jab mauka maange (L aur 'jab:' wale) | | | 74.8 |
 
 ### R0 Abhi: haath ka chhota kaam
@@ -2430,7 +2430,7 @@ Ek heading ka budget (aaj naapa vs lakshya ka hissa; lakshya ka bantwara Claude 
 #### 2. 0.3 · VM Claude ka sign-in samay par naya (Navin ka kaam)
 
 - **Kis cheez ke liye (lakshya se):** VM Claude script aur tags jobs chala sake
-- **Zaroori ya kab:** zaroori
+- **Zaroori ya kab:** ho gaya (23 Dec)
 - **Kya karna hai:** VM Claude abhi chal raha hai (22 Dec subah 12.6 ki w11 filmein usi se bani). 26 Nov ka sign-in lagbhag 4 hafte chalta hai (21–24 Dec tak); beech job mein na ruke, isliye pehle hi naya: hPanel → VPS → Browser terminal; logout aur `sudo bash /var/lib/bie/repo/deployment/codex-vm/bie-claude-setup`; link tablet par, code wapas. Script aur game jobs ruki nahi hain; 21 Dec ke baad bas koi script/game job queue nahi hua, isliye unka istemal record khaali hai.
 - **Kyon karna hai:** Production beech mein na ruke; script/khel jobs ka istemal record bhi aaye.
 - **Kaise use hoga:** Navin VM terminal mein ek command chala kar Claude ka naya sign-in deta hai.
@@ -2440,15 +2440,15 @@ Ek heading ka budget (aaj naapa vs lakshya ka hissa; lakshya ka bantwara Claude 
 - **Kab call hoga:** Sign-in khatam hone se pehle (lagbhag har 4 hafte), ya jab Claude job 'sign-in' par ruke.
 - **Usse kya hoga:** Script, tags, film aur khel ke Claude jobs bina ruke chalte hain.
 - **Daayra:** Sab Claude stages
-- **Samay:** Claude ka kaam ~10 min (chhote kadam ka jod) + Navin ka samay. Pehle ka andaaza (calendar, intezaar aur dobara kaam samet): Navin ~5–10 minute.
+- **Samay:** Ho gaya. Kab hua: 23 Dec: Navin ne 15:39 par sign-in kiya; jaanch job s1 15:43–16:03
 - **Kaise pata chalega:** Agla Claude job chale; ek script job ISTEMAL.json likhe.
 - **Saboot:** STATUS 26 Nov (sign-in ~4 hafte); w11 jobs (22 Dec) Claude se chale
 - **Kis par tika:** Navin
 - **Chhote kadam** (kaise · kab):
-  1. hPanel → VPS → Browser terminal kholo — 2 min (Navin) — *kaise:* hPanel → VPS → Manage → Browser terminal (tablet par Chrome) · *kab:* Jab VM Claude job 'sign-in' par ruke, ya ~4 hafte baad
-  2. Logout command chalao — 1 min (Navin) — *kaise:* Terminal mein logout ki ek line (Claude card mein deta hai); purana token hatata hai · *kab:* Usi baithak mein, setup se pehle
-  3. bie-claude-setup chalao, link tablet par kholo, login, code wapas — 5 min (Navin) — *kaise:* sudo bash /var/lib/bie/repo/deployment/codex-vm/bie-claude-setup → link alag Chrome window mein → login → lamba code copy karke terminal mein paste + Enter · *kab:* Usi baithak mein; code jaldi expire hota hai
-  4. Claude: ek chhota tags job queue karke dekhe ki chala — 10 min — *kaise:* Claude ek chhota tags job queue kare (tools/codex_vm.py) aur SUMMARY mein 'claude' kadam ka chalna dekhe · *kab:* Navin ke 'sign-in ho gaya' likhne ke turant baad
+  1. hPanel → VPS → Browser terminal kholo (Navin, ho gaya 23 Dec) — *kaise:* hPanel → VPS → Manage → Browser terminal (tablet par Chrome) · *kab:* Jab VM Claude job 'sign-in' par ruke, ya ~4 hafte baad
+  2. Logout command chalao (Navin, ho gaya 23 Dec) — *kaise:* Terminal mein logout ki ek line (Claude card mein deta hai); purana token hatata hai · *kab:* Usi baithak mein, setup se pehle
+  3. bie-claude-setup chalao, link tablet par kholo, login, code wapas (Navin, ho gaya 23 Dec 15:39) — *kaise:* sudo bash /var/lib/bie/repo/deployment/codex-vm/bie-claude-setup → link alag Chrome window mein → login → lamba code copy karke terminal mein paste + Enter · *kab:* Usi baithak mein; code jaldi expire hota hai
+  4. Claude: chhota tags job s1 (11.6.3c, sonnet) — VM 20 min, status ok, 45 lines, 0 galti; ISTEMAL.json likha (ho gaya 23 Dec) — *kaise:* Claude ek chhota tags job queue kare (tools/codex_vm.py) aur SUMMARY mein 'claude' kadam ka chalna dekhe · *kab:* Navin ke 'sign-in ho gaya' likhne ke turant baad
 
 #### 3. 0.4 · Task list ki safai
 
