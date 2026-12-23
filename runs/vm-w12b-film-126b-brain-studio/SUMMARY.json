@@ -1,0 +1,147 @@
+{
+ "schema": "bie.studio-run/1",
+ "section": "studio",
+ "stage": "film",
+ "status": "needs_fix",
+ "maker": "claude (Claude Code on Navin's Claude plan, the bie-scene-planner skill); pictures by Codex image_gen",
+ "brain": "claude",
+ "model": "opus, effort xhigh",
+ "cost": {
+  "total_inr": 0.0
+ },
+ "error": null,
+ "steps": [],
+ "chhaya": {
+  "from": "https://raw.githubusercontent.com/SEENAV01/Enterprise-bie/blindtest-results/runs/vm-w11-chhaya-126-brain-studio",
+  "lines": 35,
+  "worlds": 5,
+  "things": 25
+ },
+ "form": {
+  "by": "code",
+  "shots": 9,
+  "worlds": 5,
+  "gaps": 0,
+  "missing_voices": 0,
+  "checks": 10,
+  "unshown": []
+ },
+ "times": {
+  "waited for the machine": 1.89,
+  "eyes": 0.48,
+  "code: form": 0.01,
+  "build 1": 1.01,
+  "look 1": 1.74
+ },
+ "tools": {
+  "python": "/var/lib/bie/voice-venv/bin/python",
+  "parts_extras": {
+   "installed": false
+  },
+  "three": "/var/lib/bie/film-tools/node_modules/three",
+  "mathjax": "/var/lib/bie/film-tools",
+  "opencv": "4.10.0",
+  "torch": "2.6.0+cpu",
+  "browser": "ok"
+ },
+ "resumed": {
+  "from": "https://raw.githubusercontent.com/SEENAV01/Enterprise-bie/blindtest-results/runs/vm-w11b-film-126b-brain-studio",
+  "done": [
+   "plan",
+   "pictures",
+   "place",
+   "place again"
+  ]
+ },
+ "review": "off",
+ "held": [],
+ "pictures": {
+  "wanted": 5,
+  "made": 5,
+  "failed": [],
+  "taken_back": true
+ },
+ "almaari": {
+  "from_almaari": 5,
+  "new_cards": 0,
+  "filled": [],
+  "missing": [],
+  "faces_by_eyes": true,
+  "sam": true
+ },
+ "sawaal": {
+  "asked": 13,
+  "passed": 12,
+  "failed": [
+   "L6: a question waits (its flow pauses, or nothing new sets off) — Fat molecule sets off on a question"
+  ],
+  "unchecked": 49
+ },
+ "first_build": {
+  "problems": [
+   "S1: the image_prompt asks for a crowd of molecules or ions (\"...aintly translucent, packed inside with many small fat mo...\"); the picture draws none, BIE moves a few over it: write that the space is left clear",
+   "S5 sentence 2: Glycerol joins here but the film never shows where it came from; give that input came (a few words) or road (rule E4)",
+   "S5 sentence 2: Fatty acid joins here but the film never shows where it came from; give that input came (a few words) or road (rule E4)",
+   "S5 sentence 2: Fatty acid joins here but the film never shows where it came from; give that input came (a few words) or road (rule E4)",
+   "S5 sentence 2: Fatty acid joins here but the film never shows where it came from; give that input came (a few words) or road (rule E4)",
+   "S8 sentence 6: 6 different molecules on screen at once (Acetyl CoA, Carbon atom, CoA, Fatty acid, G3P, Glycerol); at most 5: split the step over sentences or shots",
+   "S1 sentence 8: CoA takes part in the meeting but the line does not name it; name every molecule as it meets",
+   "S5 sentence 8: CoA takes part in the meeting but the line does not name it; name every molecule as it meets",
+   "S5 sentence 9: CoA takes part in the meeting but the line does not name it; name every molecule as it meets"
+  ],
+  "dream_problems": [],
+  "missing": [],
+  "cuts": [],
+  "minutes": 3.2
+ },
+ "session_steps": 0,
+ "problems": [
+  "S1: the image_prompt asks for a crowd of molecules or ions (\"...aintly translucent, packed inside with many small fat mo...\"); the picture draws none, BIE moves a few over it: write that the space is left clear",
+  "S5 sentence 2: Glycerol joins here but the film never shows where it came from; give that input came (a few words) or road (rule E4)",
+  "S5 sentence 2: Fatty acid joins here but the film never shows where it came from; give that input came (a few words) or road (rule E4)",
+  "S5 sentence 2: Fatty acid joins here but the film never shows where it came from; give that input came (a few words) or road (rule E4)",
+  "S5 sentence 2: Fatty acid joins here but the film never shows where it came from; give that input came (a few words) or road (rule E4)",
+  "S8 sentence 6: 6 different molecules on screen at once (Acetyl CoA, Carbon atom, CoA, Fatty acid, G3P, Glycerol); at most 5: split the step over sentences or shots",
+  "S1 sentence 8: CoA takes part in the meeting but the line does not name it; name every molecule as it meets",
+  "S5 sentence 8: CoA takes part in the meeting but the line does not name it; name every molecule as it meets",
+  "S5 sentence 9: CoA takes part in the meeting but the line does not name it; name every molecule as it meets",
+  "line 1 (S1): the screen stays still for 3.5 s",
+  "on a phone held upright the line's thing is under 40' on 1 of 28 lines: line 26 38.4'",
+  "on a phone held upright the line's word is under 24' on 6 of 23 lines: line 28 20.7', line 30 20.7', line 31 20.7', line 32 20.7', line 33 20.7', line 34 20.7'"
+ ],
+ "film": "h12-6b",
+ "played": true,
+ "for_navin": {
+  "ready": false,
+  "unshown": 0,
+  "problems": 12
+ },
+ "made": {
+  "schema": "bie.claude-film-made/1",
+  "done": [
+   "plan",
+   "pictures",
+   "place",
+   "place again"
+  ],
+  "pictures": [
+   "bhandaar",
+   "fatpaas",
+   "figure",
+   "railway",
+   "seedhi"
+  ],
+  "ids": {
+   "bhandaar": "26f10041851fdc12937dc69d99f1dc59a0d88a55",
+   "fatpaas": "c2bec551381e06b74d67e588aa3fee25d863eb55",
+   "figure": "30e2669ba0846ffb29c394a4a3c27bace1a70ded",
+   "railway": "4a1b434a6d7ea70f9306f03e4e2c329a8e396e82",
+   "seedhi": "631fb7f8a58010faeaeabb07d8af5b03fecdad67"
+  }
+ },
+ "usage": {
+  "input_tokens": 0,
+  "output_tokens": 0
+ },
+ "minutes": 5.4
+}

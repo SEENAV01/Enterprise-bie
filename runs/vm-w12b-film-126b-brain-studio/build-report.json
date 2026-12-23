@@ -1,0 +1,30 @@
+{
+ "page": "/var/lib/bie/runs/w12b-film-126b/work/built/film.html",
+ "tall": "/var/lib/bie/runs/w12b-film-126b/work/built/tall.html",
+ "voice": "kokoro hf_alpha",
+ "problems": [
+  "S1: the image_prompt asks for a crowd of molecules or ions (\"...aintly translucent, packed inside with many small fat mo...\"); the picture draws none, BIE moves a few over it: write that the space is left clear",
+  "S5 sentence 2: Glycerol joins here but the film never shows where it came from; give that input came (a few words) or road (rule E4)",
+  "S5 sentence 2: Fatty acid joins here but the film never shows where it came from; give that input came (a few words) or road (rule E4)",
+  "S5 sentence 2: Fatty acid joins here but the film never shows where it came from; give that input came (a few words) or road (rule E4)",
+  "S5 sentence 2: Fatty acid joins here but the film never shows where it came from; give that input came (a few words) or road (rule E4)",
+  "S8 sentence 6: 6 different molecules on screen at once (Acetyl CoA, Carbon atom, CoA, Fatty acid, G3P, Glycerol); at most 5: split the step over sentences or shots",
+  "S1 sentence 8: CoA takes part in the meeting but the line does not name it; name every molecule as it meets",
+  "S5 sentence 8: CoA takes part in the meeting but the line does not name it; name every molecule as it meets",
+  "S5 sentence 9: CoA takes part in the meeting but the line does not name it; name every molecule as it meets"
+ ],
+ "dream_problems": [],
+ "missing": [],
+ "no_english": [],
+ "parts": {
+  "wanted": 0,
+  "cut": 0,
+  "problems": []
+ },
+ "side_voices": 0,
+ "flip_books": 0,
+ "jumps": {},
+ "cuts": [],
+ "minutes": 3.2,
+ "page_mb": 3.7
+}

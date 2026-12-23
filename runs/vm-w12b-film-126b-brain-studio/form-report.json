@@ -1,0 +1,38 @@
+{
+ "gaps": [],
+ "shots": 9,
+ "lines": 35,
+ "jagah": [
+  "L11: the name 'railway line = respiration ka raasta' points inside railway line",
+  "L35: the name 'railway line = respiration ka raasta' points inside railway line"
+ ],
+ "missing_voices": 0,
+ "checks": {
+  "problems": [
+   "S1: the image_prompt asks for a crowd of molecules or ions (\"...aintly translucent, packed inside with many small fat mo...\"); the picture draws none, BIE moves a few over it: write that the space is left clear",
+   "S5 sentence 2: Glycerol joins here but the film never shows where it came from; give that input came (a few words) or road (rule E4)",
+   "S5 sentence 2: Fatty acid joins here but the film never shows where it came from; give that input came (a few words) or road (rule E4)",
+   "S5 sentence 2: Fatty acid joins here but the film never shows where it came from; give that input came (a few words) or road (rule E4)",
+   "S5 sentence 2: Fatty acid joins here but the film never shows where it came from; give that input came (a few words) or road (rule E4)",
+   "S8 sentence 6: 6 different molecules on screen at once (Acetyl CoA, Carbon atom, CoA, Fatty acid, G3P, Glycerol); at most 5: split the step over sentences or shots",
+   "S1 sentence 8: CoA takes part in the meeting but the line does not name it; name every molecule as it meets",
+   "S5 sentence 8: CoA takes part in the meeting but the line does not name it; name every molecule as it meets",
+   "S5 sentence 9: CoA takes part in the meeting but the line does not name it; name every molecule as it meets"
+  ],
+  "science": [
+   "S8 sentence 1: the name 'PGAL = 3-phosphoglyceraldehyde' points 16 % away from its thing 'PGAL'"
+  ]
+ },
+ "fixes": [
+  "line 20 raasta: \"glycerol (baayein) → raaste ka darwaaza (neeche); fatty acids (daayein) → Krebs' cycle (neeche daayein)\" -> 'glycerol (baayein) → raaste ka darwaaza (neeche); fatty acids (daayein) → kainchi'",
+  "line 20 dekhna: 'glycerol baayein raaste par aur fatty acids daayein raaste par alag-alag chal padein' -> 'glycerol baayein raaste ke darwaaze ki or aur fatty acids daayein kainchi ki or alag-alag chal padein'"
+ ],
+ "sawaal": {
+  "asked": 13,
+  "passed": 12,
+  "failed": [
+   "L6: a question waits (its flow pauses, or nothing new sets off) — Fat molecule sets off on a question"
+  ],
+  "unchecked": 49
+ }
+}
