@@ -319,6 +319,10 @@ chapter end to end, for the real baseline. Books and courses work only where a s
   how Navin samples quality; 8.1 now carries tutor, questions and the opening/Summary/Exercises per chapter; and 0.7,
   before each stage starts, its steps are worked out again from what the last stage taught, because the far steps
   (R3-R5) rest on today's knowledge. 108 steps in order; 27 counts, all 0.
+  **The VM's Claude sign-in renewed (register step 0.3, done).** Navin, 23 December, 15:39: "Ho gaya" (hPanel browser
+  terminal: logout, then `bie-claude-setup`). Check job `s1-signin-check-tags-1163c` (tags of 11.6.3c on sonnet, the
+  cheapest Claude job known to run, tg2s again): status ok, 45 lines, no problems, 2 rounds, 826 K tokens, 9.9 minutes
+  of Claude (tg2s: 1 round, 630 K, 5.7 minutes); 20 minutes on the VM from 15:43 to 16:03; ISTEMAL.json written.
 - **The goal and three tracks (Navin, 21 December 2026; ROADMAP "Agreed on 21 December 2026").** A Class 11 Biology-length
   book end to end at his quality with a feature-rich experience, at most 50 % of the week's tokens (best 30 %) and at most
   72 hours (best 48) on today's setup. All work runs in three tracks: (1) production never stops (12.6 end to end now);
