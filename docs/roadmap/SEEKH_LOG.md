@@ -7659,5 +7659,11 @@ Research record (register form, in proportion).
   words, with four words to read) and nothing false. With the pictures turned upside down, 5 lines are caught (12.6f, 12.2c). Forms: 391 → 119.
 - **Pace.** A picture stays 11 to 28 s on average and 62 s in 12.6f, against the 3 to 5 s that the October rule names for
   biology. The camera and what happens on the picture are not counted in this number, so it is a report, not a fault.
+- **A ruler that read the wrong page (register 1.10).** Letters on an upright phone were judged on the 16:9 frame shrunk to
+  68 mm, but such a phone plays the film's own upright page, whose letters are 1.78 times as large. Opened at 390 x 844
+  (12.6b), its smallest name is 15 px high, 30 arcminutes against a bar of 24. With the ruler set right no word is too
+  small; what is left are things: 6 lines before today's changes, 16 of 388 after them (29 to 39 against a bar of 40;
+  carbon balls and electrons, smaller since molecules no longer cover the picture). The screens' total by this ruler: 170
+  before, 98 after (183 and 111 by the old one).
 - **Level.** TECHNICALLY VERIFIED on saved films. Still open in 4.6: hearing the finished film's voice and matching it with
   the script (it waits for the voice decision, register 9.1).

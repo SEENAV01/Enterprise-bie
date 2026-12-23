@@ -13,8 +13,9 @@ Navin approved Raasta 2 as the working order ("Ab kaam shuru karo", 23 December,
   reactions, origins, sizes, diagrams with names in their own boxes, pauses, words clear of names. Measured by code on
   the 13 saved films: forms 390 → 118, screens 183 → 111; the passed films kept (exam 82/82). SEEKH_LOG, 24 December.
   Level: TECHNICALLY VERIFIED on practice headings. No unseen heading has been run and Navin has not judged a film.
-- **Not at the register's bar:** still screens (49; the bar is under 20), weak words (12), small words on a phone held
-  upright (21), origins the chhaya does not carry (23).
+- **Not at the register's bar:** still screens (49; the bar is under 20), weak words (12), origins the chhaya
+  does not carry (23). On a phone held upright no word is too small (the ruler had read the wrong page), and 16 of 388
+  lines have a thing a little under the bar.
 - **Done in code, B0:** one id for a thing in chhaya, film, game and notes (L.18, `bie/brain/pehchaan.py`) and the first
   shared model, NCERT 12.4.2 (2.2, `bie/brain/saancha/`): true by atoms, charge and the book's own numbers, runs step by
   step, answers "what if", and the film reads origins from it. IMPLEMENTED; no live run has used them. SEEKH_LOG, 24 December.

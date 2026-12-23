@@ -377,8 +377,11 @@ class EveryScreen(unittest.TestCase):
         self.assertEqual(got["word_px"], 31)                      # "x" was seen once and is not judged
         self.assertEqual(set(got["screens"]), set(film_faults.SCREENS))
         small = film_faults.too_small(got)
-        self.assertIn(("phone_upright", "word", got["screens"]["phone_upright"]["word"]), small)
+        self.assertNotIn(("phone_upright", "word"), {(s, w) for s, w, _ in small})      # the upright page's own larger letters
+        self.assertIn(("phone_upright", "thing"), {(s, w) for s, w, _ in small})        # a thing is not larger there
         self.assertNotIn("laptop", {s for s, _, _ in small})
+        tiny = film_faults.screen_sizes([{"things": [], "words": [["PS II", 0, 0, 40, 18]]}] * 2)
+        self.assertIn(("phone_upright", "word"), {(s, w) for s, w, _ in film_faults.too_small(tiny)})
 
     def test_the_frame_is_the_films_stage_not_the_page(self):
         steps = [{"things": [[0, 0, 40, 40]], "words": [], "stage": [100, 41, 1080, 607]}]
