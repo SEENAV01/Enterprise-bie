@@ -7667,3 +7667,18 @@ Research record (register form, in proportion).
   before, 98 after (183 and 111 by the old one).
 - **Level.** TECHNICALLY VERIFIED on saved films. Still open in 4.6: hearing the finished film's voice and matching it with
   the script (it waits for the voice decision, register 9.1).
+
+## 24 December 2026: BIE writes a heading's model itself (Raasta 2, B1b begins; register 2.9 for 2.2)
+
+- **Problem.** The first shared model (NCERT 12.4.2) was written by Claude. A capability counts only when BIE makes it, and
+  every new chapter needs its own models.
+- **Changed in BIE.** A new VM stage, `saancha` (`tools/vm_claude_saancha.py`): BIE's writer gets a heading's book items and
+  one small example from chemistry, and writes the process in names ("NADH@Matrix": 1). Code gives each name its id and
+  holds the draft (`bie/brain/saancha/likho.py`): atoms, charge, electrons, a book item for every step, the book's numbers,
+  what-ifs that really stop something. Faults go back in the writer's own words, at most three times. The writer has no
+  command and reads no file, as in the chhaya stage; it is refused the repository's own model of the same heading, and the
+  run says how far the two agree step by step (`mel`). The chhaya's writer now gets a heading's model in its message, and
+  its hisaab is held to it.
+- **Measured.** In tests only, with a stand-in writer: the first model said in names comes back with 6 of 6 steps and 6 of 6
+  numbers; seven faults put in are each told.
+- **Level.** IMPLEMENTED. No live run yet. The first one is 12.4.2 itself, so that BIE's model stands beside the first.
