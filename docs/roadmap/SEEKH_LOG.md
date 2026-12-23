@@ -7605,3 +7605,38 @@ Research record (register form, in proportion).
     has a view of its own for that screen (`tall.html`, letters 1.78 times as large), which this ruler does not see;
     register 1.10.
   - Teaching quality is Navin's to judge; he has not seen these films.
+
+## 24 December 2026: one id for a thing, and the first shared model (Raasta 2, B0; register L.18 and 2.2; research register)
+
+- **Problem.** Film, game, notes and tutor each named a thing in their own words and each worked out for itself what
+  happens in a process. "Pyruvic acid" in a film and "Pyruvate" in a note were two things to BIE, and nothing but words
+  could be compared. Navin's fifth adjustment (23 December, 23:09): the shared scientific model and the common ids come
+  before film, game, Living Book and tutor.
+- **Baseline.** On the 13 saved films of 12.6 and 12.2 the chhayas carry 153 names of things and no id. No output of BIE
+  could be checked against a model of its process, only against lists of facts (`gyaan.py`) and rules on wording.
+- **Changed in BIE: the ids** (`bie/brain/pehchaan.py`, `pehchaan.json`). A thing's id comes from its structure when it
+  has one (the first block of its InChIKey, so an acid and its salt are one thing), else from the book's name for it. Two
+  different things of one skeleton (NADH and NAD⁺, UQ and UQH₂) keep their own ids. Each thing of a chhaya, a film, a
+  game and a notes page now carries its id, and `milan` compares any two outputs. 153 names → 144 ids on the 13 films.
+- **Changed in BIE: the model** (`bie/brain/saancha/`). A process is held once, as data: things, places, and steps that
+  take and give counted things ("complex I takes 1 NADH, 1 UQ and 5 H⁺ from the matrix; it gives 1 NAD⁺, 1 UQH₂ and 4 H⁺
+  on the other side"). It is a net of steps over counted things (a Petri net, known since 1962 and used for metabolism;
+  not an invention). From that one data the code answers:
+  - is it true: atoms and charge kept in every step, no carrier emptied that nothing fills, and the book's own numbers met;
+  - what happens, step by step, from any start; and what if (a complex blocked, no oxygen): what stops and what piles up;
+  - where a thing comes from and where it goes: the film's origin corner reads it now (rule E4);
+  - does a line's hisaab agree with the step it shows: a film of a heading with a model is held to it.
+- **The first model: NCERT 12.4.2** (`shwasan_ets.json`): six steps, each with its book item. It meets the figure's 4, 4
+  and 2 H⁺ and one water for ½O₂. **It also shows where the book disagrees with itself:** 10 H⁺ at 4 H⁺ an ATP give 2.5 ATP
+  for an NADH and 1.5 for an FADH₂, while the text says 3 and 2. The model keeps both, with what each is for (the exam, the
+  understanding), and a difference left unexplained fails its check. Both written scripts of 12.4.2 say the same.
+- **Mutation test.** Eight wrong facts put in one at a time (one water from an O₂, 3 H⁺ at complex I, ATP without
+  phosphate, UQ never filled, ...): all eight caught. The water cycle runs on the same engine in the tests, so it is not
+  tied to biology.
+- **Measured on saved outputs.** Forms of the 13 films and the 3 passed films unchanged (390 → 118; 38 → 25; exam 82/82).
+  12.4.2 has no film yet, so the model's effect on a film is not measured.
+- **Level.** The ids: IMPLEMENTED, wired into chhaya, film, game and notes; no live run has used them. The model engine:
+  IMPLEMENTED. The 12.4.2 model: checked by code and against the book's items; not yet read by Navin.
+- **Limits.** The 12.4.2 model was written by Claude as the first example, not by BIE. BIE writing a heading's model itself
+  from the book (held by the same checks, and compared with this one) is register 2.9's work for this capability. The model
+  counts; it has no speeds (no slowing as H⁺ fills up, no leak through the membrane).

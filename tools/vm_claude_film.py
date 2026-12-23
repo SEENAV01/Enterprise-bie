@@ -916,6 +916,8 @@ def code_form(work: Path, shadow: dict, question: dict, passed: dict | None = No
     # membrane with no ATP synthase, a name far from the thing it names
     from bie.brain import sach
     checked["science"] = list(checked.get("science") or []) + sach.picture(film, maps)
+    from bie.brain import saancha                    # each line's hisaab against the heading's one model, where it has one
+    checked["science"] += saancha.film_jaanch(shadow)
     report = dict(report, missing_voices=sum(1 for l in lines if not l["voice"]),
                   checks={k: v for k, v in checked.items() if isinstance(v, list) and v})
     if fixed:
