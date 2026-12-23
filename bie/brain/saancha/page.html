@@ -57,6 +57,10 @@ h2{font:700 20px/1.2 "Baloo 2",Mukta,sans-serif;margin:0 0 6px}
 .ans p{margin:0 0 6px}.ans p:last-child{margin:0}
 .ans b.no{color:var(--no)}
 .below{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:26px;margin-top:28px}
+.qn{margin:0;color:var(--soft)}.qt{font-size:19px;font-weight:600;margin:4px 0 10px}
+.opts{display:grid;gap:8px}.opts button{appearance:none;text-align:left;cursor:pointer;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:400 17px/1.3 Mukta,sans-serif;padding:10px 14px;border-radius:12px;min-height:44px}
+.opts button.right{border-color:var(--atp);box-shadow:inset 0 0 0 2px var(--atp);font-weight:600}.opts button.wrong{border-color:var(--no);box-shadow:inset 0 0 0 2px var(--no)}
+.opts button:focus-visible{outline:3px solid var(--e);outline-offset:2px}#quiz .ans{margin-top:10px}
 .scroll{overflow-x:auto}
 table{border-collapse:collapse;width:100%;font-size:15px}
 th,td{text-align:left;padding:8px 10px 8px 0;border-bottom:1px solid var(--line);vertical-align:top}
@@ -82,6 +86,7 @@ ol{margin:0;padding-left:22px}li{margin-bottom:8px}
  </div>
 </div>
 <div class="below">
+ <section id="quiz" hidden><h2>Khud jaancho</h2><p class="qn" id="qn"></p><p class="qt" id="qt"></p><div class="opts" id="opts"></div><div class="ans" id="qa" hidden></div><div class="go"><button class="main" id="qnext" type="button">Agla sawaal</button><button id="qshow" type="button" hidden>Model mein dekho</button></div></section>
  <section><h2>Kitab ki ginti, model ki ginti</h2><div class="scroll"><table id="book"><tr><th>Baat</th><th>Kitab</th><th>Model</th></tr></table></div></section>
  <section><h2>Model ke kadam</h2><ol id="steps"></ol></section>
 </div>
@@ -142,6 +147,13 @@ $('play').onclick=()=>{fast=false;go();};$('one').onclick=()=>{fast=false;play=f
 $('back').onclick=()=>{asked=null;band=[];bina=[];$('ans').hidden=true;marks();reset();};
 (M.kitab||[]).forEach(f=>{const r=el('tr'),d=el('td','',f.kya);if(f.farak)d.append(el('small','',f.farak));r.append(d,el('td','n',f.kitna),el('td','n',f.model));$('book').append(r);});
 M.kadam.forEach(s=>{const l=el('li');l.append(el('b','',(s.naam||s.id)+'. '),document.createTextNode(s.kehna||''));$('steps').append(l);});
+// questions the model answers itself; the order is new each time the page opens
+const Q=(M.sawaal||[]).map(q=>[Math.random(),q]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);let qi=0,right=0,told=0;
+function ask(){const q=Q[qi];$('qn').textContent='Sawaal '+(qi+1)+' / '+Q.length+(told?', sahi '+right+' / '+told:'');$('qt').textContent=q.sawaal;$('qa').hidden=true;$('qshow').hidden=true;$('opts').replaceChildren();
+  q.options.forEach((o,i)=>{const b=el('button','',o);b.type='button';b.onclick=()=>{told++;if(i===q.sahi)right++;[...$('opts').children].forEach((x,j)=>{x.disabled=true;if(j===q.sahi)x.className='right';});if(i!==q.sahi)b.className='wrong';
+    $('qa').replaceChildren(el('b',i===q.sahi?'':'no',i===q.sahi?'Sahi. ':'Sahi jawab: '+q.options[q.sahi]+'. '),document.createTextNode(q.kyun||''));$('qa').hidden=false;$('qshow').hidden=!((q.band||[]).length||(q.bina||[]).length);
+    $('qn').textContent='Sawaal '+(qi+1)+' / '+Q.length+', sahi '+right+' / '+told;};$('opts').append(b);});}
+if(Q.length){$('quiz').hidden=false;$('qnext').onclick=()=>{qi=(qi+1)%Q.length;ask();};$('qshow').onclick=()=>{const q=Q[qi];asked=null;marks();$('ans').hidden=true;band=[...(q.band||[])];bina=[...(q.bina||[])];reset(q.sawaal);$('cut').scrollIntoView({behavior:still?'auto':'smooth',block:'start'});fast=true;go();};ask();}
 reset();
 })();
 </script>

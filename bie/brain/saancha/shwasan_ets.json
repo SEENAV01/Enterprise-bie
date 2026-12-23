@@ -60,6 +60,7 @@
   {"id": "cytc-o2", "naam": "Cytochrome c se O₂", "kaun": "koshika.complex-iv", "kitab": "p008-i4",
    "leta": {"koshika.cytochrome-c-bhara@koshika.intermembrane-space": 4, "anu.oxygen@koshika.matrix": 1, "kan.h-plus@koshika.matrix": 8},
    "deta": {"koshika.cytochrome-c@koshika.intermembrane-space": 4, "anu.water@koshika.matrix": 2, "kan.h-plus@koshika.intermembrane-space": 4},
+   "electron": {"se": "koshika.cytochrome-c-bhara", "ko": "anu.oxygen", "n": 4},
    "kehna": "Chaar electron ek O₂ par pahunchte hain; matrix ke 4 H⁺ judkar do paani bante hain, aur 4 H⁺ aur bahar jaate hain (do electron par 2)."},
   {"id": "atp-banna", "naam": "H⁺ ki waapsi se ATP", "kaun": "koshika.atp-synthase", "kitab": "p009-i3",
    "leta": {"kan.h-plus@koshika.intermembrane-space": 4, "anu.adp@koshika.matrix": 1, "anu.phosphate@koshika.matrix": 1},
@@ -81,7 +82,7 @@
  "kitab": [
   {"kya": "complex I se H⁺ (do electron par)", "kadam": "nadh-uq", "cheez": "kan.h-plus@koshika.intermembrane-space", "kitna": 4, "kahan": "p008-i31"},
   {"kya": "complex III se H⁺ (do electron par)", "kadam": "uqh2-cytc", "cheez": "kan.h-plus@koshika.intermembrane-space", "kitna": 4, "kahan": "p008-i31"},
-  {"kya": "complex IV se H⁺ (chaar electron par; kitab do electron par 2 kehti hai)", "kadam": "cytc-o2", "cheez": "kan.h-plus@koshika.intermembrane-space", "kitna": 4, "kahan": "p008-i31"},
+  {"kya": "complex IV se H⁺ (ek poore O₂, yaani chaar electron par)", "kadam": "cytc-o2", "cheez": "kan.h-plus@koshika.intermembrane-space", "kitna": 4, "kahan": "p008-i31"},
   {"kya": "ek O₂ se paani", "kadam": "cytc-o2", "cheez": "anu.water@koshika.matrix", "kitna": 2, "kahan": "p008-i32"},
   {"kya": "ek NADH se ATP", "cheez": "anu.atp@koshika.matrix", "har": 2, "kitna": 3, "kahan": "p008-i6",
    "shuru": {"anu.nadh@koshika.matrix": 2, "anu.oxygen@koshika.matrix": 1, "kan.h-plus@koshika.matrix": 60, "koshika.ubiquinone@koshika.inner-mitochondrial-membrane": 2,

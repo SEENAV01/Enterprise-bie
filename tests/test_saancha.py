@@ -122,6 +122,50 @@ class TheBooksEts(unittest.TestCase):
         self.assertRaises(ValueError, saancha_page.page, self.m)
 
 
+class Questions(unittest.TestCase):
+    """Questions whose answers the model works out (bie/brain/saancha/sawaal.py)."""
+
+    def setUp(self):
+        self.m = copy.deepcopy(saancha.lao("shwasan_ets"))
+
+    def test_one_right_option_and_every_wrong_one_wrong_by_the_same_run(self):
+        from bie.brain.saancha import sawaal
+        made = sawaal.banao(self.m)
+        self.assertGreaterEqual(len(made), 18)
+        self.assertEqual({q["kism"] for q in made}, {"agar-jama", "agar-chalega", "banna", "raasta", "ginti"})
+        self.assertEqual(len({q["id"] for q in made}), len(made))
+        for q in made:
+            self.assertEqual(len(set(q["options"])), len(q["options"]), q["id"])
+            self.assertTrue(q["kyun"], q["id"])
+            if q["kism"] == "agar-jama":
+                more = {saancha.naam(self.m, k).split(" (")[0] for k in saancha.agar(self.m, band=q["band"], bina=q["bina"])["jama"]}
+                for i, o in enumerate(q["options"]):
+                    if i != q["sahi"] and not o.startswith("Cytochrome c"):
+                        self.assertNotIn(o.split(" (")[0], more, q["id"])
+        self.assertGreater(len({q["sahi"] for q in made}), 2)                          # the right one is not always first
+
+    def test_what_a_cell_does_in_the_long_run(self):
+        from bie.brain.saancha import sawaal
+        self.assertTrue(all(sawaal.chalta(self.m).values()))
+        self.assertFalse(any(sawaal.chalta(self.m, band=["koshika.complex-iii"]).values()))      # NADH fills the last UQ, then stops
+        self.assertFalse(any(sawaal.chalta(self.m, bina=["anu.oxygen"]).values()))
+        one = sawaal.chalta(self.m, band=["koshika.complex-i"])
+        self.assertEqual([s for s, on in one.items() if not on], ["nadh-uq"])                    # FADH₂'s road goes on
+        got = {q["id"]: q["options"][q["sahi"]] for q in sawaal.banao(self.m)}
+        self.assertEqual(got["agar-jama.4"], "NADH")
+        self.assertEqual(got["agar-jama.5"], "H⁺ (Intermembrane space mein)")
+        self.assertEqual(got["raasta.anu.nadh"], "NADH → UQH₂ → Cytochrome c → O₂")
+
+    def test_an_old_question_is_caught_when_its_model_is_mended(self):
+        from bie.brain.saancha import sawaal
+        old = sawaal.banao(self.m)
+        self.assertEqual(sawaal.jaancho(self.m, old), [])
+        old[0] = dict(old[0], sahi=(old[0]["sahi"] + 1) % len(old[0]["options"]))
+        self.assertTrue(any("the model says" in x for x in sawaal.jaancho(self.m, old)))
+        self.m["agar"].pop()
+        self.assertTrue(any("no longer asks" in x for x in sawaal.jaancho(self.m, old)))
+
+
 class LinesAgainstTheModel(unittest.TestCase):
     def test_a_lines_hisaab_is_held_to_the_step(self):
         m = saancha.lao("shwasan_ets")
@@ -167,6 +211,9 @@ class AnySubject(unittest.TestCase):
         self.assertEqual(saancha.chalao(WATER)["hai"], {"paani@zameen": 3})
         dark = saancha.agar(WATER, band=["suraj"])
         self.assertEqual((dark["ruke"], dark["jama"], dark["kam"]), (["udna", "barasna"], {"paani@samudra": 3}, {"paani@zameen": 3}))
+        from bie.brain.saancha import sawaal
+        asked = sawaal.banao(dict(WATER, agar=[{"sawaal": "Suraj na nikle to?", "band": ["suraj"], "kyun": "Paani ko udane wali garmi nahi."}]))
+        self.assertEqual([(q["kism"], q["options"][q["sahi"]]) for q in asked], [("agar-chalega", sawaal.STOPS)])
 
 
 if __name__ == "__main__":

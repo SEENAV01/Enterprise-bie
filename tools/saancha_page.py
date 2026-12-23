@@ -16,6 +16,7 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from bie.brain import saancha  # noqa: E402
+from bie.brain.saancha import sawaal  # noqa: E402
 
 
 def page(model: dict, title: str = "") -> str:
@@ -26,6 +27,7 @@ def page(model: dict, title: str = "") -> str:
     model = copy.deepcopy(model)
     for fact in model.get("kitab") or []:
         fact["model"] = saancha.naap(model, fact)
+    model["sawaal"] = sawaal.banao(model)              # each answer worked out by the model itself
     here = Path(saancha.__file__).resolve().parent
     html = (here / "page.html").read_text(encoding="utf-8")
     safe = json.dumps(model, ensure_ascii=False).replace("<", "\\u003c").replace("\u2028", "\\u2028").replace("\u2029", "\\u2029")

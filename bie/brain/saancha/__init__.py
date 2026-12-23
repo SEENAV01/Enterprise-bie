@@ -94,6 +94,8 @@ def jaanch(model: dict) -> list:
         if e:
             for role, side in (("se", sides[0]), ("ko", sides[1])):
                 here = sum(n for k, n in side.items() if _at(k)[0] == e.get(role))
+                if role == "ko" and not here:            # what takes the electrons in and is used up by it (O₂)
+                    here = sum(n for k, n in sides[0].items() if _at(k)[0] == e.get(role))
                 holds = int((things.get(e.get(role)) or {}).get("electron") or 0)
                 if not here or (holds and holds * here != e.get("n")):
                     out.append(f"{sid}: {e.get('n')} electrons {'from' if role == 'se' else 'to'} {e.get(role)}, which "
