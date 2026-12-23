@@ -1443,6 +1443,73 @@ class TheKSevenFixes(unittest.TestCase):
         self.assertEqual(chhaya_film.into(box, [20, 40])[1] < 14, True)
 
 
+class SeenOnTheFrames(unittest.TestCase):
+    """What looking at 12.6's frames found and no check had (24 December 2026): each road carries its own thing, a place
+    stays in its place, and a word stands once."""
+    KOSH = [{"naam": "Starch", "scale": "anu", "smiles": "OCC1OC(OC2C(CO)OC(O)C(O)C2O)C(O)C(O)C1O"},
+            {"naam": "Fat molecule", "scale": "anu", "smiles": "CCCCCCCC(=O)OCC(OC(=O)CCCCCCC)COC(=O)CCCCCCC"},
+            {"naam": "Protein", "scale": "anu", "smiles": "CC(N)C(=O)NCC(=O)O"}, {"naam": "Alanine", "scale": "anu", "smiles": "CC(N)C(=O)O"},
+            {"naam": "Pyruvic acid", "scale": "anu", "smiles": "CC(=O)C(=O)O"}, {"naam": "Glycerol", "scale": "anu", "smiles": "OCC(O)CO"},
+            {"naam": "Fatty acid", "scale": "anu", "smiles": "CCCCCCCCCCCCCCCC(=O)O"},
+            {"naam": "Mendhak", "scale": "roz"}, {"naam": "Krebs' cycle", "scale": "abstract"}]
+
+    def goes(self, places, says="Dekho yeh hota hai.", **row):
+        s, report = written([dict({"n": 1, "duniya": "W", "kriya": "aana-jaana", "says": says}, **row)], {"W": {"at": places}}, vastu=self.KOSH)
+        return [m["what"] for m in s[0].get("moves") or [] if not m.get("loop")], s[0], report
+
+    def test_three_stores_send_their_own_thing(self):
+        # 12.6a, line 14: a starch came out of the fats and out of the proteins too
+        got, _, _ = self.goes({"carbohydrates": [49, 21], "fats": [22, 23], "proteins": [77, 24], "Starch": [49, 42], "Fat molecule": [22, 44],
+                               "Protein": [77, 46], "raasta": [50, 60]}, cheezein=["Starch", "Fat molecule", "Protein"],
+                              raasta="carbohydrates → raasta; fats → raasta; proteins → raasta")
+        self.assertEqual(got, ["Starch", "Fat molecule", "Protein"])
+
+    def test_who_boards_is_read_from_the_road(self):
+        got, _, _ = self.goes({"platform": [41, 62], "PGAL station": [26, 46], "acetyl CoA station": [57, 46], "Glycerol": [26, 61], "Fatty acid": [57, 61]},
+                              cheezein=["Glycerol", "Fatty acid"],
+                              raasta="platform → PGAL station (glycerol); platform → acetyl CoA station (fatty acids)")
+        self.assertEqual(got, ["Glycerol", "Fatty acid"])
+
+    def test_the_end_of_a_road_does_not_travel_it(self):
+        # 12.6f, line 21: pyruvic acid went down the amino acids' road, for "acid"
+        got, _, _ = self.goes({"Proteins": [75, 11], "Amino acids": [75, 22], "Pyruvic acid": [50, 58], "Alanine": [81, 22]},
+                              cheezein=["Alanine", "Pyruvic acid"], raasta="Proteins → Amino acids → Pyruvic acid",
+                              dekhna="amino acid (alanine) ka chinh neeche utar kar Pyruvic acid ke dabbe se mile")
+        self.assertEqual(got, ["Alanine"])
+
+    def test_no_golden_drop_for_a_molecule_or_a_frog(self):
+        got, _, _ = self.goes({"platform": [42, 80], "pyruvic acid station": [45, 61], "sawaari": [12, 80]}, cheezein=["sawaari"],
+                              raasta="platform → pyruvic acid station (alanine)")
+        self.assertEqual(got, ["pyruvate"])                                   # what the skeleton is when it boards
+        got, s, report = self.goes({"paani": [24, 50], "kinaara": [78, 50], "Mendhak": [49, 60]}, cheezein=["Mendhak"], raasta="paani → kinaara")
+        self.assertEqual(got, [])
+        self.assertTrue([x for x in s["sketch"] if x["id"] == "raah1"])
+        self.assertTrue(any("Mendhak" in g for g in report["gaps"]))
+
+    def test_an_analogy_card_ends_where_a_phrase_ends(self):
+        short = chhaya_film.short_side
+        self.assertEqual(short("mendhak jo dono jagah jeeta hai", 3, last=True), "mendhak")
+        self.assertEqual(short("amphibolic raasta jo dono kaam karta hai", 4), "amphibolic raasta")
+        self.assertEqual(short("deewaar ke peeche upar ka paani", 3, last=True), "upar ka paani")
+        self.assertEqual(short("das enzyme (1 hexokinase, 2 isomerase)", 4), "das enzyme")
+
+    def test_the_same_big_word_stands_once(self):
+        shot = {"sentences": [{"roman": "Protein ke saath -ase laga hai.", "words": [{"text": "PROTE", "do": "show"}, {"text": "-ASE", "do": "show"},
+                                                                                    {"text": "-ASE", "do": "show"}], "sketch": []}]}
+        chhaya_film.Writer.shown_once(shot)
+        self.assertEqual([w["text"] for w in shot["sentences"][0]["words"]], ["PROTE", "-ASE"])
+
+    def test_a_note_on_empty_ground_goes_and_a_name_stays(self):
+        def shot(text):
+            return {"sentences": [{"roman": "Beech ke kai kadam yahan chhupe hain.", "words": [], "sketch": [
+                {"id": "teer1", "kind": "text", "text": text, "points": [[33, 36]]}]}] + [{"roman": f"Baat {k}.", "words": [], "sketch": []} for k in range(9)]}
+        a, b = shot("kai kadam chhupe"), shot("= stroma")
+        for x in (a, b):
+            chhaya_film.Writer.shown_once(x)
+        self.assertEqual([k for k, x in enumerate(a["sentences"]) if x.get("unsketch")], [7])
+        self.assertFalse([x for x in b["sentences"] if x.get("unsketch")])
+
+
 if __name__ == "__main__":
     unittest.main()
 

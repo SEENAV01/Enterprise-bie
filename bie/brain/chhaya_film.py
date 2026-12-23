@@ -414,7 +414,7 @@ PLACE_WORD = re.compile(r"(?i)^\s*(mein|tak|se|par|ki taraf|ki or|ke paas|ke and
 BREAKS = re.compile(r"(?i)^\s*(toot\w*|phat\w*|bikhar\w*)\b")
 
 
-def mover(line: dict, vastu: dict, made=()) -> str:
+def mover(line: dict, vastu: dict, made=(), ends=()) -> str:
     """The thing a line moves. First the one its dekhna says goes ("hydrogen atom se neela electron nikal kar bahar
     chala jaaye": the electron, not the atom; "Pᵢ ... badhe": Pᵢ, not ADP; "chingari us par fisle"), a word of a thing
     of the line meaning that thing ("paani" of "Baandh ka paani" is the dam's water); then a thing whose vastu-kosh line
@@ -422,8 +422,16 @@ def mover(line: dict, vastu: dict, made=()) -> str:
     made, light running the Z, ADP flying to its own empty place, the atom flying out)."""
     made = {actor(m) for m in made}
     dek = norm(line.get("dekhna"))
+    # a thing's last word means it only when that word tells it apart: "acid" of "Pyruvic acid" was read in "amino acid
+    # (alanine) ka chinh ... utar kar", and pyruvic acid went down the amino acids' road (12.6f, line 21)
     names = [(c, w) for c in line.get("cheezein") or [] if actor(c) and actor(c) not in made
-             for w in {norm(c), bare(c), norm(c).split()[-1]} if len(w) >= 2]
+             for told in [[x.lower() for x in bole_naam.words(c)]]
+             for w in {norm(c), bare(c)} | ({norm(c).split()[-1]} & (set(told) | {"paani", "hydrogen"})) | (set(told) if len(told) == 1 else set())
+             if len(w) >= 2]
+    # the road itself says a phosphate leaves its molecule, though the line's list leaves it out ("BPGA ka phosphate → ADP",
+    # cheezein BPGA, ADP, ATP: 12.2e, line 9, sent the ADP)
+    if re.search(r"\bk[aie]\s+phosphate\s*$", norm(re.split(r"→", str(line.get("raasta") or ""))[0])) and "Pi" not in made and actor("Pᵢ"):
+        names += [("Pᵢ", "phosphate")]
     names += [(k, k) for k in ACTORS if len(k) >= 3 and ACTORS[k] not in made and
               not any(actor(c) == ACTORS[k] for c in line.get("cheezein") or [])]
     found = []
@@ -431,15 +439,20 @@ def mover(line: dict, vastu: dict, made=()) -> str:
         for m in re.finditer(r"(?<![\w⁺])" + re.escape(w) + r"(?![\w⁺])", dek):
             if PLACE_WORD.match(dek[m.end():m.end() + 12]) or BREAKS.match(dek[m.end():m.end() + 12]):
                 continue
-            go = GOES.search(re.split(r"[;,]", dek[m.end():m.end() + 60])[0])   # its own clause: "chingari pump tak, ..."
+            go = GOES.search(re.split(r"[;,]", re.sub(r"\([^)]*\)", "", dek[m.end():m.end() + 110])[:60])[0])   # its own clause: "chingari pump tak, ..."
             if go:
                 found.append((m.start(), c))
     # light that falls is not what runs the road when something else goes ("roshni gire, electron dono raaston par
     # chale"; job cf5's notes: light ran the Z instead of the electron); it falls on its own (journey)
     runs = sorted(f for f in found if ACTORS.get(norm(f[1])) != "light" and actor(f[1]) != "light") or sorted(found)
     if runs:
-        return runs[0][1]
+        # an atom that goes with its electron: the electron is what the line is about ("PGAL se hydrogen hate to uske saath
+        # neela electron bhi jaaye": 12.2d, line 8)
+        electron = next((c for _, c in runs if actor(c) == "e-"), "")
+        return electron if electron and actor(runs[0][1]) == "H" else runs[0][1]
     kit = [c for c in line.get("cheezein") or [] if actor(c) and actor(c) not in made]
+    # nothing is said to go: what the road ends at is where it goes, so another thing of the line is what goes
+    kit = [c for c in kit if actor(c) not in set(ends)] or kit
     for c in kit:
         if MOVES_ITSELF.search(str((vastu.get(norm(c)) or {}).get("hilte_hisse") or "")):
             return c
@@ -783,6 +796,31 @@ def into(poly: list, p: list) -> list:
     return got[0] if got else list(p)
 
 
+HANGING = {"jo", "jaise", "ka", "ki", "ke", "ko", "se", "mein", "par", "aur", "ya", "dono", "yaani", "wala", "wale", "wali", "bhi", "hi"}
+
+
+def short_side(text: str, most: int, *, last: bool = False) -> str:
+    """One side of an analogy as a card holds it: the thing without what is told about it ("mendhak jo dono jagah jeeta
+    hai" is "mendhak"), and at most ``most`` words that do not end on a word that hangs ("... raasta jo dono"). ``last``
+    keeps the last words, where a Hindi phrase has its thing ("deewaar ke peeche upar ka paani" is "upar ka paani").
+    12.6e showed "jagah jeeta hai = amphibolic raasta jo dono" (24 December 2026, seen on the frame; no check had)."""
+    whole = re.sub(r"\s+", " ", re.sub(r"\s*\([^)]*(?:\)|$)", " ", str(text or ""))).strip() or str(text or "").strip()
+    head = re.split(r"(?i)\s+(?:jo|jise|jisme|jaise|jab|jahan|taaki|kyunki)\s+", whole)[0].strip()
+    head = [x.strip() for x in re.split(r"[,;:]", head) if x.strip()][-1 if last else 0] if re.search(r"[^\s,;:]", head) else whole
+    words = head.split()
+    words = words[-most:] if last else words[:most]
+    while len(words) > 1 and words[-1].lower() in HANGING:
+        words.pop()
+    while last and len(words) > 1 and words[0].lower() in ("ka", "ki", "ke", "ko", "se", "mein", "par", "aur", "ya"):
+        words.pop(0)
+    return " ".join(words)
+
+
+def back_of(stretch: dict) -> bool:
+    pts = stretch.get("points") or []
+    return bool(stretch.get("back")) or len(pts) >= 3 and pts[0] == pts[-1]
+
+
 class Writer:
     """Writes one film: the shots, then each line's sentence."""
 
@@ -993,6 +1031,7 @@ class Writer:
                     and math.hypot(float(p.get("x") or 0) - float(q.get("x") or 0), float(p.get("y") or 0) - float(q.get("y") or 0)) < 8
                     for q in x["pins"] if not q.get("card") and not p.get("card"))]
             self.leaves_when_done(shot)
+            self.shown_once(shot)
             self.sizes(shot)
             self.words_not_things(shot, w, d)
             for x in shot["sentences"]:
@@ -1056,8 +1095,8 @@ class Writer:
                         best = (len(said), left, " ".join(said), at)
             if best:
                 _, left, right, at = best
-                left = " ".join(left.split()[-3:])             # "upar ka paani = lumen ke bahut H⁺"
-                short = " ".join(right.split()[:4])
+                left = short_side(left, 3, last=True)          # "upar ka paani = lumen ke bahut H⁺"
+                short = short_side(right, 4)
                 label = f"{left} = {short}"
                 # a pin already naming that place carries the mapping (k18's dam: "Balti ka paani" and "balti ka paani
                 # = stroma" stood on each other)
@@ -1860,6 +1899,46 @@ class Writer:
         for name, target in places:
             self.gather(s, who, target, 6 if len(places) == 1 else 4, place=name)
 
+    def stop_thing(self, name: str) -> str:
+        """The kit molecule a road's stop is named after ("pyruvic acid station (alanine)" is pyruvic acid's, "Acetyl CoA ka
+        dabba" is acetyl CoA's), "" for a place that is no molecule's ("Krebs' cycle", "platform")."""
+        plain = re.sub(r"\s*\([^)]*\)", " ", str(name or "")).strip()
+        if actor(plain):
+            return actor(plain)
+        inside = [v.get("naam") for v in self.vastu.values() if v.get("smiles") and actor(v.get("naam"))
+                  and re.search(r"(?<!\w)" + re.escape(norm(v.get("naam"))) + r"(?!\w)", norm(plain))]
+        if not inside:                       # "Fats" is the fat molecule's store, "Proteins" the protein's
+            told = {studio_film._stem(w) for w in bole_naam.words(plain)}
+            inside = [v.get("naam") for v in self.vastu.values() if v.get("smiles") and actor(v.get("naam")) and told
+                      and {studio_film._stem(w) for w in bole_naam.words(v.get("naam"))} == told]
+        return actor(max(inside, key=len)) if inside else ""
+
+    def riders(self, row: dict, world: dict, stretches: list) -> dict:
+        """{road: its own thing} when a line's several roads start at several of its things: "carbohydrates, fats aur
+        proteins raaste par aate hain" sends a starch from the carbohydrates, a fat from the fats, a protein from the
+        proteins. 12.6a sent a starch from each of the three (line 14; seen on the frame, 24 December 2026; no check had).
+        {} when the roads start at one place, or when a road has no thing of its own."""
+        things = [c for c in row.get("cheezein") or [] if actor(c) and self.find(world, c)]
+        # who starts there ("Triose phosphate (DHAP) → ..." is DHAP's road), else who boards there, said in brackets by the
+        # last stop ("platform → PGAL station (glycerol); platform → acetyl CoA station (fatty acids)")
+        def named(stop):
+            m = re.search(r"\(([^)]+)\)\s*$", str(stop or ""))
+            words = {studio_film._stem(w) for w in bole_naam.words(m.group(1))} if m else set()
+            return next((c for c in row.get("cheezein") or [] if words and actor(c) and bole_naam.words(c)
+                         and {studio_film._stem(w) for w in bole_naam.words(c)} <= words), "")
+        told = {i: named(st["names"][0]) or named(st["names"][-1]) if st.get("names") else "" for i, st in enumerate(stretches)}
+        if len(stretches) >= 2 and all(told.values()):
+            return told
+        starts = [st["points"][0] for st in stretches if st.get("points")]
+        if len(things) < 2 or len(starts) != len(stretches) or len(starts) < 2:
+            return {}
+        if min(math.hypot(a[0] - b[0], a[1] - b[1]) for i, a in enumerate(starts) for b in starts[i + 1:]) < 10:
+            return {}
+        near = {}
+        for i, a in enumerate(starts):
+            near[i] = min(things, key=lambda c: min(math.hypot(a[0] - q[0], a[1] - q[1]) for q in self.find(world, c)))
+        return near if len(set(near.values())) == len(starts) else {}
+
     EMPTIES = re.compile(r"\b(khaali|viral\w*|kam\b|ghat\w*|neeche|nikal\w*)")
     FILLS = re.compile(r"\b(bhar\w*|jama|badh\w*|upar|ikath\w*|bheed)")
 
@@ -2518,8 +2597,9 @@ class Writer:
     def journey(self, s: dict, row: dict, world: dict, kaam: list, text: str) -> None:
         """aana-jaana / le jaana: the thing goes along its raasta once, each stretch its own trip; ``to`` names the place
         only when the line says it (E1); a cut part of the picture goes as an act (push, try)."""
-        who = mover(row, self.vastu, made=[m for m, _ in self.recipes(row)])
         stretches = self.route(world, row.get("raasta") or "")
+        ends = {self.stop_thing(st["names"][-1]) for st in stretches if len(st["names"]) >= 2 and not st["back"]} - {"", "H+", "e-", "light"}
+        who = mover(row, self.vastu, made=[m for m, _ in self.recipes(row)], ends=ends)
         for st in stretches:
             for m in st["missing"]:
                 self.gaps.append(f"line {row.get('n')}: the map of {row.get('duniya')!r} has no place {m!r}")
@@ -2530,7 +2610,7 @@ class Writer:
             grain = next((c for c in row.get("cheezein") or [] if GRAINS.search(
                 str((self.vastu.get(norm(c)) or {}).get("asli_shakal") or "") + " " + str((self.vastu.get(norm(c)) or {}).get("hilte_hisse") or ""))), "")
             who = grain
-        pushed_from = None
+        pushed_from, carried = None, {}
         for c in (row.get("cheezein") or []) if who else []:
             # a thing the dekhna says pushes a moving thing ("haath ... khushboo ko ... dhakele") is a cut part, nudged
             # toward the goal (a cut part pushing a cut part is the push act's with_part, below)
@@ -2554,7 +2634,11 @@ class Writer:
                 if MOVES_ITSELF.search(str((self.vastu.get(norm(c)) or {}).get("hilte_hisse") or "")) or \
                         re.search(r"(?i)dhakel", str((self.vastu.get(norm(c)) or {}).get("hilte_hisse") or "")):
                     self.need("parts", c)            # a thing that is not a kit molecule moves as a cut part
-        parts = [part_of(world, c) for c in row.get("cheezein") or [] if part_of(world, c)]
+        # a place the road starts from, passes or ends at stays where it is ("Krebs' cycle → H₂O" pulled the cycle's green
+        # ring across the figure and laid it on H₂O: 12.6f, line 27, seen on the frame, 24 December 2026)
+        stops = {bare(re.sub(r"\s*\([^)]*\)", " ", n)) for st in stretches for n in st["names"]}
+        parts = [part_of(world, c) for c in row.get("cheezein") or [] if part_of(world, c)
+                 and not (bare(c) in stops and str((self.vastu.get(norm(c)) or {}).get("scale")) == "abstract")]
         own = part_of(world, who) if who and not grain and self.shot_id not in self.flipped else {}
         if own and own.get("box"):
             # the picture paints the thing that goes and the map cut it: the painted one goes, not a small kit copy over
@@ -2584,13 +2668,34 @@ class Writer:
             # nothing the kit can move and no cut part, but the first thing of the line has a place in the picture: a
             # drop of its colour goes its road from there (job cf5r's review: the sacs as green drops, tube → acid → base)
             first = next((c for c in row.get("cheezein") or [] if self.find(world, c)), "")
-            if first and stretches:
-                who, grain = first, "drop"
+            if first and stretches and str((self.vastu.get(norm(first)) or {}).get("scale")) in ("roz", "sharir") \
+                    and not self.LIQUID.search(first):
+                # a frog, a cart, a person: a green drop crossing the grass is not a frog (12.6e, line 33, seen on the
+                # frame, 24 December 2026). Its road is drawn from where the picture has it, and the next picture is asked
+                # for it as a part that can go
+                self.need("parts", first)
+                home = list(self.find(world, first)[0])
+                goes = [p for st in stretches for p in st["points"]]
+                road = thin([home] + [[_clip(p[0], 1, 99), _clip(p[1], 1, 99)] for p in goes])
+                if len(road) >= 2:
+                    s["sketch"].append(sk(f"raah{row.get('n')}", "line", road, "road", on_word(text, str(row.get("shabd") or "")) or ""))
+                self.gaps.append(f"line {row.get('n')}: {first} goes somewhere, and the picture has no cut part of it; its road is drawn")
+                return
+            # a liquid, or a sac of the cell (Jagendorf's), goes as a drop of its colour; a molecule or an idea never does
+            liquid = bool(self.LIQUID.search(first)) or str((self.vastu.get(norm(first)) or {}).get("scale")) not in ("anu", "kan", "abstract", "None", "") \
+                or norm(first) in self.vastu and not (self.vastu[norm(first)].get("scale"))
+            ride = {k: self.stop_thing(st["names"][0]) or self.stop_thing(st["names"][-1]) for k, st in enumerate(stretches) if st["names"]}
+            if first and any(ride.values()) and not liquid:
+                # "amino acid ke dhaanche → acetyl CoA": the skeleton arrives as acetyl CoA. A golden drop went to every
+                # station of 12.6c and 12.6g (seen on the frames, 24 December 2026)
+                who, carried = first, ride
+            elif first and stretches:
+                who, grain = first, "drop" if liquid else "bead"
                 pushed_from = list(self.find(world, first)[0])
         if not who:
             self.gaps.append(f"line {row.get('n')}: aana-jaana, but none of {row.get('cheezein')} is a thing BIE can move")
             return
-        what = "drop" if grain == "drop" else "dot" if grain else actor(who)
+        what = "drop" if grain == "drop" else "dot" if grain or carried else actor(who)
         colour = colour_of(self.vastu.get(norm(who)) or {}) if grain else COLOUR.get(what, "gold")
         line_ms = seconds(text) * 1000
         gate = None
@@ -2599,8 +2704,22 @@ class Writer:
             # "transmembrane channel of the CF₀")
             gate = next((p for k in ("CF₀", "CF0", "ATP synthase") for p in find(world, k)[:1]), None)
         first = len(s["moves"])
-        for st in stretches:
+        # a particle on its road is the one the line names, wherever it starts ("paani ke tootne se H⁺ badhe" is H⁺)
+        riders = self.riders(row, world, stretches) if not grain and not carried and not pushed_from and what not in ("H+", "e-", "light") else {}
+        for sn, st in enumerate(stretches):
+            if riders or carried:
+                what = actor(riders[sn]) if riders else carried.get(sn) or "dot"
+                colour = COLOUR.get(what, "gold")
             raw = st["points"]
+            if len(st["names"]) >= 3 and what not in ("H+", "e-", "light", "dot", "drop") and not self.stop_thing(st["names"][-1]) \
+                    and not back_of(st):
+                # through a stop that is another molecule, into a place that is none: what goes in is that molecule
+                # ("pyruvic acid → acetyl CoA → Krebs' cycle": 12.6b, line 25, sent pyruvic acid into the cycle)
+                turned = self.stop_thing(st["names"][-2])
+                at = next((found for name, found in st.get("by") or [] if name == st["names"][-2] and found), None)
+                if turned and turned != what and at and at[0] in raw and studio_film.says(turned, studio_film._tokens(text)) \
+                        and spoken(text, bare(re.sub(r"\s*\([^)]*\)", "", st["names"][-1]))) and not re.search(r"(?i)\b(nahi|bina)\b", text):
+                    what, colour, raw = turned, COLOUR.get(turned, "gold"), raw[raw.index(at[0]):]
             if gate:
                 for k, (name, found) in enumerate(st.get("by") or []):
                     if 0 < k < len(st["by"]) - 1 and "membrane" in norm(name) and not norm(name).endswith("tak"):
@@ -2620,7 +2739,7 @@ class Writer:
                     raw = raw[:-1] + [into(poly, raw[-1])]
             pts = thin([[_clip(p[0], 1, 99), _clip(p[1], 1, 99)] for p in raw])
             if pushed_from and pts:
-                if grain == "drop":
+                if grain in ("drop", "bead"):
                     pts = thin([list(pushed_from)] + pts)
                 else:
                     pts[0] = list(pushed_from)
@@ -2631,7 +2750,7 @@ class Writer:
             end = re.sub(r"\s*\([^)]*\)\s*$", "", end) if back else end
             ms = max(1400.0, (0.45 if "yaad" in kaam else 0.8) * line_ms / max(1, len(stretches)))
             count = 2 if back and "sawaal" in kaam else 1
-            if grain and grain != "drop":
+            if grain and grain not in ("drop", "bead"):
                 count = 3 if re.search(r"\b(virl\w*|virale|thode|kuch)\b", dek) else 6
             to = end if end and not back and spoken(text, bare(end)) else ""
             if count == 1 and not to and ms < 0.6 * line_ms:
@@ -3753,6 +3872,40 @@ class Writer:
                     last += 1
                 if last < len(lines) - 1:
                     thing["till"] = last - k
+
+    @staticmethod
+    def shown_once(shot: dict) -> None:
+        """A word stands once, and a note for its time (12.6's frames, 24 December 2026; no check had seen it):
+        - the same big word twice on a line ("PROTE -ASE -ASE", "AMIN AMIN") stands once;
+        - a note written on empty ground ("kai kadam chhupe" stood ten lines) goes seven lines after the last line that says
+          it, the longest a note stands in the films Navin passed. A name ("= stroma"), and a note by its thing, stay (G2)."""
+        lines = shot["sentences"]
+        told = [studio_film._tokens(x.get("roman") or "") for x in lines]
+        for x in lines:
+            seen, once = set(), []
+            for w in x.get("words") or []:
+                key = (norm(w.get("text")), w.get("do"))
+                if w.get("do") == "show" and key in seen:
+                    continue
+                seen.add(key)
+                once.append(w)
+            x["words"] = once
+        for k, x in enumerate(lines):
+            for note in x.get("sketch") or []:
+                if note.get("kind") != "text" or not note.get("points") or not re.match(r"(likh|teer)\d", str(note.get("id"))):
+                    continue
+                words = {w for w in studio_film._tokens(note.get("text") or "") if len(w) > 2}
+                at = note["points"][0]
+                by_thing = any(math.hypot(at[0] - float(n["x"]), at[1] - float(n["y"])) < 9 for y in lines for n in y.get("names") or []) or \
+                    any(math.hypot(at[0] - float(p["x"]), at[1] - float(p["y"])) < 9 for y in lines for p in y.get("pins") or [])
+                last = max([j for j in range(k, len(lines)) if words & told[j]] or [k])
+                go = last + 7
+                if by_thing or not words or "=" in str(note.get("text")) or go >= len(lines):
+                    continue
+                if any(u.get("id") == note["id"] for y in lines[k + 1:] for u in y.get("unsketch") or []) or \
+                        any(q.get("id") == note["id"] for y in lines[k + 1:] for q in y.get("sketch") or []):
+                    continue
+                lines[go].setdefault("unsketch", []).append({"id": note["id"], "how": "fade", "on": ""})
 
     # a line that points at what comes without its name ("chhe carbon wala molecule do barabar tukdon mein tootta hai")
     POINTS_AT = re.compile(r"(?i)\b(tukd\w*|hiss\w*|molecules?|sugars?|cheez\w*|dono|inhe|unhe|padaav\w*)\b")

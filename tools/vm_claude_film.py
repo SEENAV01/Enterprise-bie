@@ -135,7 +135,9 @@ Step 1 of 3. Write, all inside {work}:
    fixes.json: {{"lines": {{"<line number>": {{"badlaav" or "raasta" or "dekhna" or "shabd": "<the field, corrected, in the
    chhaya's own words and form>", "cheezein": ["<name>", ...], "why": "<one line>"}}}}}}, only the fields that change
    (a line's world and kriya stay). BIE's code writes the film from the corrected lines, so a fault you find is not
-   shown; leave fixes.json out when nothing is wrong.
+   shown; leave fixes.json out when nothing is wrong. Code sends each road of a raasta its own thing (the thing whose
+   place it starts at; else the molecule its last stop is named after), so never put a place or a made-up carrier in
+   cheezein to get two things moving.
 """
 PLAN_FORM_CODE = """2. pictures.json: {{"pictures": [{{"id": "...", "prompt": "...", "grid": false}}], "shots": {{"<shot id>": "<picture id>"
    or "<picture id>-<frame 1-4>" for a frame of a grid}}}}, one picture for each shot of shots.json without same_as.
