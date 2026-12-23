@@ -1,0 +1,924 @@
+{
+ "schema": "bie.line-tags/1",
+ "film": "h12-6c",
+ "heading": "12.6",
+ "duniya": [
+  {
+   "naam": "Respiration ki seedhi",
+   "scale": "anu",
+   "jagahen": [
+    "glucose (sabse upar)",
+    "glucose 6-phosphate",
+    "fructose 6-phosphate",
+    "fructose 1,6-bisphosphate",
+    "DHAP ⇌ PGAL",
+    "pyruvic acid",
+    "acetyl CoA",
+    "Krebs' cycle",
+    "ETS",
+    "bahar (CO₂)",
+    "banane ki shaakha (bahar)"
+   ],
+   "cheezon_ki_jagah": "Seedhi upar se neeche: sabse upar glucose, phir glucose 6-phosphate, fructose 6-phosphate, fructose 1,6-bisphosphate, beech mein DHAP ⇌ PGAL, phir pyruvic acid, acetyl CoA; neeche gol Krebs' cycle (α-ketoglutaric acid aur oxaloacetic acid ke padaav), bagal mein ETS; daayein bahar CO₂; acetyl CoA aur PGAL ke paas baayein bahar ki or banane ki shaakha.",
+   "misaal_ka_mel": "",
+   "peeche_chalti": "carbon ke moti seedhi par upar se neeche behte rahein aur neeche CO₂ bankar udte rahein"
+  },
+  {
+   "naam": "Railway line",
+   "scale": "roz",
+   "jagahen": [
+    "platform",
+    "glucose 6-phosphate station",
+    "PGAL station",
+    "pyruvic acid station",
+    "acetyl CoA station",
+    "Krebs' cycle (gol chakkar)",
+    "α-ketoglutaric acid station",
+    "oxaloacetic acid station",
+    "kaarkhana"
+   ],
+   "cheezon_ki_jagah": "Line baayein se daayein: pehla station glucose 6-phosphate, phir PGAL, pyruvic acid, acetyl CoA; aakhir mein gol Krebs' cycle jisme α-ketoglutaric acid aur oxaloacetic acid ke station; har station ke saamne platform; acetyl CoA aur α-ketoglutaric acid station ke paas kaarkhana.",
+   "misaal_ka_mel": "railway line = respiration ka raasta; station = beech ke molecule (intermediates); sawaari = carbon atom; station par board ka naam badalna = molecule badalna, carbon wahi; aakhri station par utarna = CO₂ banna; battery bharna = ATP banna; beech ke station par chadhna = substrate ka point of entry; beech ke station par utar kar kaarkhana jaana = raaste se withdrawn hokar naya molecule banana (anabolism)",
+   "peeche_chalti": "gaadi line par chalti rahe, dibbon mein carbon ki sawaari baithi rahe"
+  },
+  {
+   "naam": "Tel wale beej",
+   "scale": "roz",
+   "jagahen": [
+    "sarson (baayein)",
+    "moongphali (beech)",
+    "til (daayein)",
+    "andar ki tel ki boondein"
+   ],
+   "cheezon_ki_jagah": "Teen beej kate hue agal-bagal, bade dikhe: baayein sarson, beech mein moongphali, daayein til; har ek ke andar tel ki chamakti boondein.",
+   "misaal_ka_mel": "",
+   "peeche_chalti": ""
+  },
+  {
+   "naam": "Energy ka tarazu",
+   "scale": "roz",
+   "jagahen": [
+    "baayein palda (1 gram tel)",
+    "daayein palda (1 gram starch)",
+    "dandi"
+   ],
+   "cheezon_ki_jagah": "Tarazu saamne se: baayein palde mein ek gram tel ki katori, daayein mein ek gram starch ki katori; upar energy ki chingariyan.",
+   "misaal_ka_mel": "palde ka jhukna = energy zyada (bhaar dono ka ek-ek gram); chingariyan = energy",
+   "peeche_chalti": ""
+  },
+  {
+   "naam": "Mitti mein ugta beej",
+   "scale": "roz",
+   "jagahen": [
+    "mitti",
+    "beej",
+    "jad (neeche)",
+    "ankur (upar)",
+    "pehli pattiyaan (upar)"
+   ],
+   "cheezon_ki_jagah": "Mitti aadhi kati, bagal se: beech mein beej, neeche safed jad, upar mitti se nikalta peela ankur; upar khaali hawa jahan baad mein pehli hari pattiyaan.",
+   "misaal_ka_mel": "",
+   "peeche_chalti": "jad neeche aur ankur upar dheere badhte rahein; beej ki tel ki boondein dheere ghatti rahein"
+  },
+  {
+   "naam": "Daal ke daane",
+   "scale": "roz",
+   "jagahen": [
+    "moong (baayein)",
+    "chana (daayein)",
+    "kate daane ke andar"
+   ],
+   "cheezon_ki_jagah": "Baayein moong ke hare daane, daayein chane; ek-ek daana kata, andar protein ke daane.",
+   "misaal_ka_mel": "",
+   "peeche_chalti": ""
+  },
+  {
+   "naam": "Protein zanjeer paas se",
+   "scale": "anu",
+   "jagahen": [
+    "zanjeer (upar)",
+    "kainchi",
+    "alag moti (beech)",
+    "NH₂ jhanda",
+    "carbon ka dhaancha (neeche)",
+    "raaste ke station (sabse neeche)"
+   ],
+   "cheezon_ki_jagah": "Upar amino acid motiyon ki zanjeer, har moti par neela NH₂ jhanda; kainchi zanjeer ke jod par; beech mein alag moti; neeche jhanda utra carbon dhaancha; sabse neeche raaste ke station (pyruvic acid, acetyl CoA, Krebs' cycle).",
+   "misaal_ka_mel": "",
+   "peeche_chalti": ""
+  }
+ ],
+ "vastu_kosh": [
+  {
+   "naam": "Pyruvic acid",
+   "asli_shakal": "teen carbon: CH₃, C=O aur COOH",
+   "rang": "peela",
+   "hilte_hisse": "ek carbon CO₂ bankar udta hai, baaki acetyl CoA banta hai",
+   "duniya": "Respiration ki seedhi",
+   "scale": "anu",
+   "asli_naap": "lagbhag 0.5 nm",
+   "smiles": "CC(=O)C(=O)O",
+   "sutra": "C3H4O3"
+  },
+  {
+   "naam": "Acetyl CoA",
+   "asli_shakal": "do carbon ka acetyl tukda, CoA ke lambe hathe ke sire par",
+   "rang": "coral (laal-narangi) tukda, chandi hatha",
+   "hilte_hisse": "Krebs' cycle mein jaata hai; raaste se bahar nikalta hai; tukde judkar zanjeer banate hain",
+   "duniya": "Respiration ki seedhi",
+   "scale": "anu",
+   "asli_naap": "lagbhag 2 nm lamba",
+   "smiles": "CC(C)(COP(=O)(O)OP(=O)(O)OCC1OC(n2cnc3c(N)ncnc32)C(O)C1OP(=O)(O)O)C(O)C(=O)NCCC(=O)NCCSC(C)=O",
+   "sutra": "C23H38N7O17P3S"
+  },
+  {
+   "naam": "Glycerol",
+   "asli_shakal": "teen carbon ki chhoti reedh, har carbon par OH",
+   "rang": "halka gulabi",
+   "hilte_hisse": "fatty acids se judta aur alag hota hai; phosphate lekar DHAP banta hai",
+   "duniya": "Fat molecule paas se",
+   "scale": "anu",
+   "asli_naap": "lagbhag 0.5 nm",
+   "smiles": "OCC(O)CO",
+   "sutra": "C3H8O3"
+  },
+  {
+   "naam": "Fatty acid",
+   "asli_shakal": "carbon ki lambi zanjeer, ek sire par COOH; misaal palmitic acid (solah carbon)",
+   "rang": "sunehra-peela",
+   "hilte_hisse": "do-do carbon par kat-ti hai; do-do carbon judkar banti hai",
+   "duniya": "Fat molecule paas se",
+   "scale": "anu",
+   "asli_naap": "lagbhag 2 nm lambi",
+   "smiles": "CCC[CH2]CCC[CH2]CCC[CH2]CCCC(=O)O",
+   "sutra": "C16H32O2"
+  },
+  {
+   "naam": "Fat molecule",
+   "asli_shakal": "glycerol ki reedh se judi teen fatty acid poonch (E jaisi shakal); misaal tripalmitin",
+   "rang": "halka gulabi reedh, teen sunehra-peeli poonch",
+   "hilte_hisse": "poonch toot kar alag hoti hain; jud kar banti hain",
+   "duniya": "Fat molecule paas se",
+   "scale": "anu",
+   "asli_naap": "lagbhag 2-3 nm",
+   "smiles": "CCC[CH2]CCC[CH2]CCC[CH2]CCCC(=O)OCC(OC(=O)CCC[CH2]CCC[CH2]CCC[CH2]CCC)COC(=O)CCC[CH2]CCC[CH2]CCC[CH2]CCC",
+   "sutra": "C51H98O6"
+  },
+  {
+   "naam": "Protein",
+   "asli_shakal": "amino acid motiyon ki lambi zanjeer; film mein chhota tukda: alanine, glutamic acid, aspartic acid",
+   "rang": "mint, magenta aur bhoora-laal moti",
+   "hilte_hisse": "kainchi se kat-ti hai; moti judkar banti hai",
+   "duniya": "Protein zanjeer paas se",
+   "scale": "anu",
+   "asli_naap": "asli protein lagbhag 3-10 nm; teen moti ka tukda lagbhag 1.2 nm",
+   "smiles": "C[C@H](N)C(=O)N[C@@H](CCC(=O)O)C(=O)N[C@@H](CC(=O)O)C(=O)O",
+   "sutra": "C12H19N3O8"
+  },
+  {
+   "naam": "Alanine",
+   "asli_shakal": "teen carbon ka dhaancha, ek NH₂ jhanda; pyruvic acid jaisa dhaancha",
+   "rang": "mint hara",
+   "hilte_hisse": "NH₂ chhod kar pyruvic acid banta hai",
+   "duniya": "Protein zanjeer paas se",
+   "scale": "anu",
+   "asli_naap": "lagbhag 0.5 nm",
+   "smiles": "C[C@H](N)C(=O)O",
+   "sutra": "C3H7NO2"
+  },
+  {
+   "naam": "Glutamic acid",
+   "asli_shakal": "paanch carbon ka dhaancha, ek NH₂ jhanda",
+   "rang": "magenta",
+   "hilte_hisse": "NH₂ chhod kar α-ketoglutaric acid banta hai; ulta bhi",
+   "duniya": "Protein zanjeer paas se",
+   "scale": "anu",
+   "asli_naap": "lagbhag 0.7 nm",
+   "smiles": "N[C@@H](CCC(=O)O)C(=O)O",
+   "sutra": "C5H9NO4"
+  },
+  {
+   "naam": "Aspartic acid",
+   "asli_shakal": "chaar carbon ka dhaancha, ek NH₂ jhanda",
+   "rang": "bhoora-laal",
+   "hilte_hisse": "NH₂ chhod kar oxaloacetic acid banta hai",
+   "duniya": "Protein zanjeer paas se",
+   "scale": "anu",
+   "asli_naap": "lagbhag 0.6 nm",
+   "smiles": "N[C@@H](CC(=O)O)C(=O)O",
+   "sutra": "C4H7NO4"
+  },
+  {
+   "naam": "α-ketoglutaric acid",
+   "asli_shakal": "paanch carbon, NH₂ ki jagah C=O; Krebs' cycle ka padaav",
+   "rang": "halka magenta",
+   "hilte_hisse": "NH₂ lekar glutamic acid banta hai",
+   "duniya": "Protein zanjeer paas se",
+   "scale": "anu",
+   "asli_naap": "lagbhag 0.7 nm",
+   "smiles": "OC(=O)CCC(=O)C(=O)O",
+   "sutra": "C5H6O5"
+  },
+  {
+   "naam": "Oxaloacetic acid",
+   "asli_shakal": "chaar carbon, NH₂ ki jagah C=O; Krebs' cycle ka padaav",
+   "rang": "halka bhoora-laal",
+   "hilte_hisse": "Krebs' cycle ke padaav par baithta hai",
+   "duniya": "Respiration ki seedhi",
+   "scale": "anu",
+   "asli_naap": "lagbhag 0.6 nm",
+   "smiles": "OC(=O)CC(=O)C(=O)O",
+   "sutra": "C4H4O5"
+  },
+  {
+   "naam": "Amino group (NH₂)",
+   "asli_shakal": "NH₂ ka chhota jhanda: ek nitrogen, do hydrogen (amino acid ka hissa, poora molecule nahi)",
+   "rang": "neela",
+   "hilte_hisse": "utarta hai, judta hai",
+   "duniya": "Protein zanjeer paas se",
+   "scale": "anu",
+   "asli_naap": "lagbhag 0.2 nm"
+  },
+  {
+   "naam": "Energy ki chingari",
+   "asli_shakal": "chhoti chamakti chingari",
+   "rang": "safed-peeli",
+   "hilte_hisse": "nikalti hai, failti hai",
+   "duniya": "Khaane ke bhandaar",
+   "scale": "abstract",
+   "asli_naap": "nahi"
+  },
+  {
+   "naam": "Protease",
+   "asli_shakal": "protein todne wala enzyme, kainchi jaisa",
+   "rang": "steel neela-dhoosar",
+   "hilte_hisse": "kainchi chalti hai",
+   "duniya": "Protein zanjeer paas se",
+   "scale": "anu",
+   "asli_naap": "lagbhag 3-5 nm"
+  },
+  {
+   "naam": "Krebs' cycle",
+   "asli_shakal": "gol chakkar, acids ke padaav (α-ketoglutaric acid, oxaloacetic acid)",
+   "rang": "gehra hara chakkar",
+   "hilte_hisse": "padaav chakkar mein ghoomte hain",
+   "duniya": "Respiration ki seedhi",
+   "scale": "abstract",
+   "asli_naap": "nahi (raasta)"
+  },
+  {
+   "naam": "Tel ki boond",
+   "asli_shakal": "beej ki koshika mein gol tel ki boond (oil body)",
+   "rang": "shahad sunehra",
+   "hilte_hisse": "badhti hai, ghatti hai",
+   "duniya": "Pakte beej ki koshika",
+   "scale": "koshika",
+   "asli_naap": "lagbhag 0.5-2 µm"
+  },
+  {
+   "naam": "Sarson ka beej",
+   "asli_shakal": "chhota gol beej; kaatne par andar tel ki boondein",
+   "rang": "gehra laal-bhoora",
+   "hilte_hisse": "pakta hai, kolhu mein pisata hai",
+   "duniya": "Sarson ka khet",
+   "scale": "roz",
+   "asli_naap": "lagbhag 1-2 mm"
+  },
+  {
+   "naam": "Moongphali",
+   "asli_shakal": "chhilke mein daane; kata daana tel bhara",
+   "rang": "halka bhoora",
+   "hilte_hisse": "kat kar khulta hai",
+   "duniya": "Tel wale beej",
+   "scale": "roz",
+   "asli_naap": "daana lagbhag 1-1.5 cm"
+  },
+  {
+   "naam": "Til",
+   "asli_shakal": "chhote chapte beej",
+   "rang": "safed",
+   "hilte_hisse": "kat kar khulta hai",
+   "duniya": "Tel wale beej",
+   "scale": "roz",
+   "asli_naap": "lagbhag 3 mm"
+  },
+  {
+   "naam": "Moong",
+   "asli_shakal": "chhota hara daana",
+   "rang": "hara",
+   "hilte_hisse": "kat kar khulta hai",
+   "duniya": "Daal ke daane",
+   "scale": "roz",
+   "asli_naap": "lagbhag 3-4 mm"
+  },
+  {
+   "naam": "Chana",
+   "asli_shakal": "gol daana",
+   "rang": "peela-bhoora",
+   "hilte_hisse": "kat kar khulta hai",
+   "duniya": "Daal ke daane",
+   "scale": "roz",
+   "asli_naap": "lagbhag 7-9 mm"
+  },
+  {
+   "naam": "Tarazu",
+   "asli_shakal": "do palde wala tarazu, beech mein dandi",
+   "rang": "peetal",
+   "hilte_hisse": "dandi jhukti hai",
+   "duniya": "Energy ka tarazu",
+   "scale": "roz",
+   "asli_naap": "lagbhag 40 cm"
+  },
+  {
+   "naam": "Tel ki katori",
+   "asli_shakal": "chhoti katori mein ek gram tel",
+   "rang": "steel katori, sunehra tel",
+   "hilte_hisse": "palde mein rakhi jaati hai",
+   "duniya": "Energy ka tarazu",
+   "scale": "roz",
+   "asli_naap": "katori lagbhag 6 cm"
+  },
+  {
+   "naam": "Starch ki katori",
+   "asli_shakal": "chhoti katori mein ek gram starch ka safed powder",
+   "rang": "steel katori, safed powder",
+   "hilte_hisse": "palde mein rakhi jaati hai",
+   "duniya": "Energy ka tarazu",
+   "scale": "roz",
+   "asli_naap": "katori lagbhag 6 cm"
+  },
+  {
+   "naam": "Ugta beej",
+   "asli_shakal": "mitti mein beej, neeche safed jad, upar peela ankur, abhi hari patti nahi",
+   "rang": "bhoora beej, safed jad, peela ankur",
+   "hilte_hisse": "jad aur ankur badhte hain; pattiyaan khulti hain",
+   "duniya": "Mitti mein ugta beej",
+   "scale": "roz",
+   "asli_naap": "kuch mm se 2-3 cm"
+  },
+  {
+   "naam": "Station board",
+   "asli_shakal": "station ka board, us par molecule ka naam",
+   "rang": "peela board, kaale akshar",
+   "hilte_hisse": "naam badalta hai",
+   "duniya": "Railway line",
+   "scale": "roz",
+   "asli_naap": "misaal (asli naap nahi)"
+  }
+ ],
+ "lines": [
+  {
+   "n": 1,
+   "kaam": [
+    "sawaal"
+   ],
+   "shape": "ek baat",
+   "duniya": "Tel wale beej",
+   "cheezein": [
+    "Sarson ka beej",
+    "Moongphali",
+    "Til",
+    "Tel ki boond"
+   ],
+   "kriya": "chamakna",
+   "shabd": "tel mein hi kyun",
+   "raasta": "",
+   "badlaav": "",
+   "dekhna": "sarson, moongphali aur til kat kar khulein; andar ki tel ki boondein chamkein aur '?' ke saath ruk jaayein; 2 second ruk"
+  },
+  {
+   "n": 2,
+   "kaam": [
+    "jawab",
+    "kyun"
+   ],
+   "shape": "kaaran-nateeja",
+   "duniya": "Tel wale beej",
+   "cheezein": [
+    "Tel ki boond",
+    "Energy ki chingari"
+   ],
+   "kriya": "chamakna",
+   "shabd": "bahut ghani",
+   "raasta": "",
+   "badlaav": "",
+   "dekhna": "ek chhoti tel ki boond ke andar bahut saari energy ki chingariyan thasakar bhari chamkein"
+  },
+  {
+   "n": 3,
+   "kaam": [
+    "daava"
+   ],
+   "shape": "tulna",
+   "duniya": "Energy ka tarazu",
+   "cheezein": [
+    "Tarazu",
+    "Tel ki katori",
+    "Starch ki katori",
+    "Energy ki chingari"
+   ],
+   "kriya": "naapna",
+   "shabd": "dugni se bhi zyada",
+   "raasta": "",
+   "badlaav": "",
+   "dekhna": "ek-ek gram tel aur starch ke palde; energy se tel wala palda jhuke, tel ki chingariyan starch se dugni se zyada (lagbhag 37 aur 17 kJ)",
+   "naya": "energy ka tarazu: palde bhaar se nahi, energy se jhukein (dono mein ek-ek gram); tulna ka yeh naya saancha chahiye"
+  },
+  {
+   "n": 4,
+   "kaam": [
+    "daava"
+   ],
+   "shape": "ek baat",
+   "duniya": "Tel wale beej",
+   "cheezein": [
+    "Sarson ka beej",
+    "Tel ki boond"
+   ],
+   "kriya": "bharna-khaali",
+   "shabd": "kam jagah mein zyada indhan",
+   "raasta": "",
+   "badlaav": "",
+   "dekhna": "chhota sarson ka beej andar se tel ki boondon se thasakar bhar jaaye"
+  },
+  {
+   "n": 5,
+   "kaam": [
+    "samjhaana"
+   ],
+   "shape": "ek baat",
+   "duniya": "Mitti mein ugta beej",
+   "cheezein": [
+    "Ugta beej"
+   ],
+   "kriya": "dikhna",
+   "shabd": "hari pattiyaan nahi",
+   "raasta": "",
+   "badlaav": "",
+   "dekhna": "mitti mein ugta beej: safed jad aur peela ankur, par koi hari patti nahi"
+  },
+  {
+   "n": 6,
+   "kaam": [
+    "samjhaana"
+   ],
+   "shape": "kaaran-nateeja",
+   "duniya": "Mitti mein ugta beej",
+   "cheezein": [
+    "Ugta beej",
+    "Tel ki boond",
+    "Energy ki chingari"
+   ],
+   "kriya": "bharna-khaali",
+   "shabd": "jama tel",
+   "raasta": "",
+   "badlaav": "tel ki boondein ghatin, jad aur ankur badhe",
+   "dekhna": "beej ki tel ki boondein dheere ghatein aur unki chingariyan jad aur ankur ko badhaayein"
+  },
+  {
+   "n": 7,
+   "kaam": [
+    "samjhaana"
+   ],
+   "shape": "kram",
+   "duniya": "Railway line",
+   "cheezein": [
+    "Fat molecule",
+    "Glycerol",
+    "Fatty acid",
+    "Station board"
+   ],
+   "kriya": "tootna",
+   "shabd": "tootta",
+   "raasta": "platform → PGAL station (glycerol); platform → acetyl CoA station (fatty acids)",
+   "badlaav": "tel toota: 1 glycerol, 3 fatty acid",
+   "hisaab": {
+    "pehle": {
+     "Fat molecule": 1
+    },
+    "baad": {
+     "Glycerol": 1,
+     "Fatty acid": 3
+    }
+   },
+   "dekhna": "tel ka fat molecule toote; glycerol PGAL station par aur fatty acids acetyl CoA station par gaadi mein chadhein"
+  },
+  {
+   "n": 8,
+   "kaam": [
+    "samjhaana"
+   ],
+   "shape": "samay",
+   "duniya": "Mitti mein ugta beej",
+   "cheezein": [
+    "Ugta beej",
+    "Tel ki boond",
+    "Energy ki chingari"
+   ],
+   "kriya": "bharna-khaali",
+   "shabd": "isi tel se",
+   "raasta": "",
+   "badlaav": "tel ki boondein lagbhag khatam, pehli hari pattiyaan khulin",
+   "dekhna": "time-lapse: tel ki boondein ghatti jaayein, ankur badhe; pehli hari pattiyaan khulte hi tel ka kaam lagbhag poora"
+  },
+  {
+   "n": 9,
+   "kaam": [
+    "samjhaana"
+   ],
+   "shape": "ek baat",
+   "duniya": "Daal ke daane",
+   "cheezein": [
+    "Moong",
+    "Chana",
+    "Protein"
+   ],
+   "kriya": "dikhna",
+   "shabd": "protein",
+   "raasta": "",
+   "badlaav": "",
+   "dekhna": "moong aur chane ke daane saamne aayein, label 'protein'"
+  },
+  {
+   "n": 10,
+   "kaam": [
+    "samjhaana"
+   ],
+   "shape": "banawat",
+   "duniya": "Daal ke daane",
+   "cheezein": [
+    "Moong",
+    "Chana",
+    "Protein"
+   ],
+   "kriya": "chamakna",
+   "shabd": "bada bhandaar",
+   "raasta": "",
+   "badlaav": "",
+   "dekhna": "kate moong aur chane ke daane ke andar protein ke bhare daane chamkein"
+  },
+  {
+   "n": 11,
+   "kaam": [
+    "yaad"
+   ],
+   "shape": "banawat",
+   "duniya": "Protein zanjeer paas se",
+   "cheezein": [
+    "Protein",
+    "Alanine",
+    "Glutamic acid",
+    "Aspartic acid"
+   ],
+   "kriya": "dikhna",
+   "shabd": "lambi zanjeer",
+   "raasta": "",
+   "badlaav": "",
+   "dekhna": "protein zanjeer paas se: amino acid ke rangeen moti ek ke baad ek jude"
+  },
+  {
+   "n": 12,
+   "kaam": [
+    "kareeb se"
+   ],
+   "shape": "banawat",
+   "duniya": "Protein zanjeer paas se",
+   "cheezein": [
+    "Alanine",
+    "Glutamic acid",
+    "Aspartic acid",
+    "Amino group (NH₂)"
+   ],
+   "kriya": "chamakna",
+   "shabd": "NH₂",
+   "raasta": "",
+   "badlaav": "",
+   "dekhna": "har moti par neela NH₂ jhanda chamke; N par label 'nitrogen'"
+  },
+  {
+   "n": 13,
+   "kaam": [
+    "samjhaana"
+   ],
+   "shape": "badlaav",
+   "duniya": "Protein zanjeer paas se",
+   "cheezein": [
+    "Protein",
+    "Alanine",
+    "Glutamic acid",
+    "Aspartic acid"
+   ],
+   "kriya": "tootna",
+   "shabd": "kaati jaati",
+   "raasta": "",
+   "badlaav": "zanjeer kati: 3 alag amino acid moti",
+   "hisaab": {
+    "pehle": {
+     "Protein": 1
+    },
+    "baad": {
+     "Alanine": 1,
+     "Glutamic acid": 1,
+     "Aspartic acid": 1
+    }
+   },
+   "dekhna": "kainchi zanjeer ke jod kaate; alanine, glutamic acid aur aspartic acid ke moti alag-alag ho jaayein"
+  },
+  {
+   "n": 14,
+   "kaam": [
+    "samjhaana"
+   ],
+   "shape": "ek baat",
+   "duniya": "Protein zanjeer paas se",
+   "cheezein": [
+    "Protease",
+    "Protein"
+   ],
+   "kriya": "chamakna",
+   "shabd": "proteases",
+   "raasta": "",
+   "badlaav": "",
+   "dekhna": "zanjeer par baithi kainchi chamke, label 'Protease'"
+  },
+  {
+   "n": 15,
+   "kaam": [
+    "matlab"
+   ],
+   "shape": "ek baat",
+   "duniya": "Protein zanjeer paas se",
+   "cheezein": [
+    "Protease"
+   ],
+   "kriya": "dikhna",
+   "shabd": "-ase",
+   "raasta": "",
+   "badlaav": "",
+   "dekhna": "shabd 'PROTE' aur '-ASE' do tukdon mein; '-ASE' kainchi par ude aur 'enzyme' likha aaye"
+  },
+  {
+   "n": 16,
+   "kaam": [
+    "matlab"
+   ],
+   "shape": "badlaav",
+   "duniya": "Protein zanjeer paas se",
+   "cheezein": [
+    "Protease",
+    "Protein"
+   ],
+   "kriya": "tootna",
+   "shabd": "protein todne wala",
+   "raasta": "",
+   "badlaav": "protease ne zanjeer todi",
+   "hisaab": {
+    "pehle": {
+     "Protein": 1
+    },
+    "baad": {
+     "Alanine": 1,
+     "Glutamic acid": 1,
+     "Aspartic acid": 1
+    }
+   },
+   "dekhna": "'PROTEASE = PROTEIN TODNE WALA ENZYME' kainchi par ude; kainchi zanjeer kaate"
+  },
+  {
+   "n": 17,
+   "kaam": [
+    "daava"
+   ],
+   "shape": "badlaav",
+   "duniya": "Protein zanjeer paas se",
+   "cheezein": [
+    "Protease",
+    "Protein",
+    "Alanine",
+    "Glutamic acid"
+   ],
+   "kriya": "tootna",
+   "shabd": "degrade hokar",
+   "raasta": "",
+   "badlaav": "protein degrade hokar amino acids bana",
+   "hisaab": {
+    "pehle": {
+     "Protein": 1
+    },
+    "baad": {
+     "Alanine": 1,
+     "Glutamic acid": 1,
+     "Aspartic acid": 1
+    }
+   },
+   "dekhna": "kainchi chale, protein ki zanjeer tukdon mein bikhre aur alag amino acid moti ban jaayein"
+  },
+  {
+   "n": 18,
+   "kaam": [
+    "daava"
+   ],
+   "shape": "kram",
+   "duniya": "Protein zanjeer paas se",
+   "cheezein": [
+    "Alanine",
+    "Amino group (NH₂)"
+   ],
+   "kriya": "aana-jaana",
+   "shabd": "seedha raaste mein nahi",
+   "raasta": "alag moti (beech) → raaste ke station (sabse neeche) → wapas",
+   "badlaav": "",
+   "dekhna": "NH₂ jhande wala amino acid raaste ke darwaaze se takra kar laut aaye; ✕"
+  },
+  {
+   "n": 19,
+   "kaam": [
+    "kyun"
+   ],
+   "shape": "tulna",
+   "duniya": "Protein zanjeer paas se",
+   "cheezein": [
+    "Alanine",
+    "Pyruvic acid",
+    "Amino group (NH₂)"
+   ],
+   "kriya": "chamakna",
+   "shabd": "amino group nahi",
+   "raasta": "",
+   "badlaav": "",
+   "dekhna": "alanine aur pyruvic acid agal-bagal: teen carbon ka dhaancha ek jaisa chamke, par pyruvic acid par NH₂ ki jagah khaali"
+  },
+  {
+   "n": 20,
+   "kaam": [
+    "naya shabd",
+    "matlab"
+   ],
+   "shape": "badlaav",
+   "duniya": "Protein zanjeer paas se",
+   "cheezein": [
+    "Alanine",
+    "Amino group (NH₂)"
+   ],
+   "kriya": "pakadna-chhodna",
+   "shabd": "deamination",
+   "raasta": "",
+   "badlaav": "amino group utar gaya",
+   "dekhna": "bade shabd 'DEAMINATION' toot kar 'DE' aur 'AMIN' bane; 'AMIN' NH₂ jhande par ude, 'DE' par jhanda utar jaaye"
+  },
+  {
+   "n": 21,
+   "kaam": [
+    "samjhaana",
+    "matlab"
+   ],
+   "shape": "kram",
+   "duniya": "Protein zanjeer paas se",
+   "cheezein": [
+    "Pyruvic acid",
+    "α-ketoglutaric acid",
+    "Oxaloacetic acid"
+   ],
+   "kriya": "aana-jaana",
+   "shabd": "raaste mein ghusta",
+   "raasta": "carbon ka dhaancha (neeche) → raaste ke station (sabse neeche)",
+   "badlaav": "",
+   "dekhna": "jhande utre teen dhaanche apni shakal se mel khaate station ki or chalein; 'STRUCTURE = BANAWAT' shakal par ude"
+  },
+  {
+   "n": 22,
+   "kaam": [
+    "matlab"
+   ],
+   "shape": "kram",
+   "duniya": "Respiration ki seedhi",
+   "cheezein": [
+    "Alanine",
+    "Pyruvic acid"
+   ],
+   "kriya": "roop badalna",
+   "shabd": "pyruvic acid",
+   "raasta": "amino acid (seedhi ke bahar) → pyruvic acid",
+   "badlaav": "amino acid ab pyruvic acid",
+   "hisaab": {
+    "pehle": {
+     "Alanine": 1
+    },
+    "baad": {
+     "Pyruvic acid": 1
+    }
+   },
+   "dekhna": "ek amino acid pyruvic acid bankar seedhi ke pyruvic acid padaav par utre; 'PYRUVATE = PYRUVIC ACID'"
+  },
+  {
+   "n": 23,
+   "kaam": [
+    "samjhaana"
+   ],
+   "shape": "kram",
+   "duniya": "Respiration ki seedhi",
+   "cheezein": [
+    "Acetyl CoA",
+    "Krebs' cycle",
+    "α-ketoglutaric acid"
+   ],
+   "kriya": "aana-jaana",
+   "shabd": "kisi stage par",
+   "raasta": "amino acid ke dhaanche → acetyl CoA; amino acid ke dhaanche → Krebs' cycle",
+   "badlaav": "",
+   "dekhna": "ek dhaancha acetyl CoA padaav par utre, doosra Krebs' cycle ke ek padaav par"
+  },
+  {
+   "n": 24,
+   "kaam": [
+    "kareeb se"
+   ],
+   "shape": "badlaav",
+   "duniya": "Protein zanjeer paas se",
+   "cheezein": [
+    "Alanine",
+    "Amino group (NH₂)",
+    "Pyruvic acid"
+   ],
+   "kriya": "roop badalna",
+   "shabd": "pyruvic acid ban jaata",
+   "raasta": "",
+   "badlaav": "alanine ab pyruvic acid; teen carbon ka dhaancha wahi",
+   "hisaab": {
+    "pehle": {
+     "Alanine": 1
+    },
+    "baad": {
+     "Pyruvic acid": 1
+    }
+   },
+   "dekhna": "alanine ka NH₂ jhanda utre, uski jagah C=O aaye; teen carbon ka dhaancha wahi rahe aur pyruvic acid bane"
+  },
+  {
+   "n": 25,
+   "kaam": [
+    "kareeb se"
+   ],
+   "shape": "badlaav",
+   "duniya": "Protein zanjeer paas se",
+   "cheezein": [
+    "Glutamic acid",
+    "α-ketoglutaric acid",
+    "Aspartic acid",
+    "Oxaloacetic acid"
+   ],
+   "kriya": "roop badalna",
+   "shabd": "α-ketoglutaric acid banta",
+   "raasta": "",
+   "badlaav": "glutamic acid ab α-ketoglutaric acid; aspartic acid ab oxaloacetic acid",
+   "hisaab": {
+    "pehle": {
+     "Glutamic acid": 1,
+     "Aspartic acid": 1
+    },
+    "baad": {
+     "α-ketoglutaric acid": 1,
+     "Oxaloacetic acid": 1
+    }
+   },
+   "dekhna": "glutamic acid ka jhanda utre to α-ketoglutaric acid bane, aspartic acid ka utre to oxaloacetic acid; paanch aur chaar carbon wahi rahein"
+  },
+  {
+   "n": 26,
+   "kaam": [
+    "yaad"
+   ],
+   "shape": "chakkar",
+   "duniya": "Respiration ki seedhi",
+   "cheezein": [
+    "Krebs' cycle",
+    "α-ketoglutaric acid",
+    "Oxaloacetic acid"
+   ],
+   "kriya": "chamakna",
+   "shabd": "padaav",
+   "raasta": "",
+   "badlaav": "",
+   "dekhna": "Krebs' cycle ke gol chakkar par α-ketoglutaric acid aur oxaloacetic acid ke padaav chamkein"
+  },
+  {
+   "n": 27,
+   "kaam": [
+    "misaal"
+   ],
+   "shape": "kram",
+   "duniya": "Railway line",
+   "cheezein": [
+    "Alanine",
+    "Glutamic acid",
+    "Aspartic acid",
+    "Station board"
+   ],
+   "kriya": "aana-jaana",
+   "shabd": "usi station par chadhta",
+   "raasta": "platform → pyruvic acid station (alanine); platform → α-ketoglutaric acid station (glutamic acid); platform → oxaloacetic acid station (aspartic acid)",
+   "badlaav": "",
+   "dekhna": "teeno amino acid sawaariyan apne dhaanche se mel khaate station par gaadi mein chadhein"
+  }
+ ]
+}

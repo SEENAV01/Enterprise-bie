@@ -1,0 +1,733 @@
+{
+ "schema": "bie.world-map/1",
+ "look": "Oil droplets honey-golden; energy sparks white-yellow; alanine mint green, glutamic acid magenta, aspartic acid brick red-brown, amino group (NH2) blue; protease steel blue-grey; pyruvic acid yellow, acetyl CoA coral, Krebs' cycle deep green, alpha-ketoglutaric acid pale magenta, oxaloacetic acid pale brown-red; station boards yellow; museum-model cutaways for seeds, the balance, the soil and the railway, a matte structural close-up for the protein chain",
+ "worlds": {
+  "Tel wale beej": {
+   "picture": "tel-beej",
+   "type": "cutaway",
+   "at": {
+    "Sarson ka beej": [
+     11,
+     66
+    ],
+    "kam": [
+     17,
+     33
+    ],
+    "kam wali taraf": [
+     22,
+     29
+    ],
+    "zyada": [
+     17,
+     55
+    ],
+    "zyada wali taraf": [
+     22,
+     59
+    ],
+    "Moongphali": [
+     50,
+     60
+    ],
+    "Tel ki boond": [
+     41,
+     45
+    ],
+    "Energy ki chingari": [
+     60,
+     52
+    ],
+    "Til": [
+     82,
+     55
+    ]
+   },
+   "painted": [],
+   "clear": [
+    [
+     50,
+     12
+    ],
+    [
+     80,
+     20
+    ],
+    [
+     22,
+     12
+    ]
+   ],
+   "parts": [
+    {
+     "id": "moongphali",
+     "name": "Moongphali",
+     "seen": "front",
+     "looks": "a peanut kernel split open like a book into two cream halves dotted with honey-golden oil droplets, pinkish-brown skin",
+     "box": [
+      32,
+      26,
+      71,
+      77
+     ],
+     "inside": [
+      [
+       42,
+       45
+      ],
+      [
+       60,
+       45
+      ],
+      [
+       50,
+       68
+      ]
+     ],
+     "outside": [
+      [
+       30,
+       50
+      ],
+      [
+       73,
+       50
+      ],
+      [
+       50,
+       22
+      ],
+      [
+       50,
+       80
+      ]
+     ]
+    },
+    {
+     "id": "til",
+     "name": "Til",
+     "seen": "front",
+     "looks": "a white teardrop sesame seed split into two halves dotted with honey-golden oil droplets",
+     "box": [
+      73,
+      34,
+      91,
+      74
+     ],
+     "inside": [
+      [
+       78,
+       55
+      ],
+      [
+       86,
+       50
+      ]
+     ],
+     "outside": [
+      [
+       71,
+       55
+      ],
+      [
+       93,
+       55
+      ],
+      [
+       82,
+       32
+      ],
+      [
+       82,
+       76
+      ]
+     ]
+    }
+   ]
+  },
+  "Energy ka tarazu": {
+   "picture": "tarazu",
+   "type": "cutaway",
+   "at": {
+    "Tarazu": [
+     50,
+     72
+    ],
+    "Tel ki katori": [
+     28,
+     60
+    ],
+    "Starch ki katori": [
+     71,
+     60
+    ],
+    "zyada": [
+     28,
+     30
+    ],
+    "chingariyan": [
+     28,
+     15
+    ],
+    "Energy ki chingari": [
+     28,
+     45
+    ],
+    "zyada wali taraf": [
+     20,
+     63
+    ],
+    "kam": [
+     71,
+     50
+    ],
+    "kam wali taraf": [
+     80,
+     63
+    ]
+   },
+   "levels": {
+    "tel ki chingariyon ka sira": 9,
+    "starch ki chingariyon ka sira": 43
+   },
+   "painted": [],
+   "clear": [
+    [
+     50,
+     20
+    ],
+    [
+     85,
+     25
+    ],
+    [
+     50,
+     42
+    ]
+   ],
+   "parts": []
+  },
+  "Mitti mein ugta beej": {
+   "picture": "ugta-beej-1",
+   "type": "cutaway",
+   "at": {
+    "Ugta beej": [
+     58,
+     57
+    ],
+    "Tel ki boond": [
+     42,
+     57
+    ],
+    "Energy ki chingari": [
+     49,
+     41
+    ]
+   },
+   "painted": [],
+   "flow": {
+    "what": "spark",
+    "points": [
+     [
+      42,
+      57
+     ],
+     [
+      47,
+      52
+     ],
+     [
+      49,
+      46
+     ],
+     [
+      49,
+      40
+     ]
+    ]
+   },
+   "clear": [
+    [
+     20,
+     15
+    ],
+    [
+     80,
+     15
+    ],
+    [
+     20,
+     28
+    ]
+   ],
+   "parts": []
+  },
+  "Railway line": {
+   "picture": "railway",
+   "type": "cutaway",
+   "at": {
+    "railway line": [
+     36,
+     48
+    ],
+    "station": [
+     28,
+     61
+    ],
+    "Station board": [
+     28,
+     53
+    ],
+    "board ka naam badalna": [
+     45,
+     53
+    ],
+    "station par board ka naam badalna": [
+     63,
+     53
+    ],
+    "glucose 6-phosphate station": [
+     11,
+     61
+    ],
+    "PGAL station": [
+     30,
+     60
+    ],
+    "pyruvic acid station (alanine)": [
+     45,
+     61
+    ],
+    "acetyl CoA station": [
+     63,
+     61
+    ],
+    "Krebs' cycle (gol chakkar)": [
+     72,
+     56
+    ],
+    "α-ketoglutaric acid station (glutamic acid)": [
+     82,
+     35
+    ],
+    "oxaloacetic acid station (aspartic acid)": [
+     84,
+     68
+    ],
+    "battery bharna": [
+     83,
+     49
+    ],
+    "kaarkhana": [
+     60,
+     31
+    ],
+    "utar kar kaarkhana jaana": [
+     67,
+     30
+    ],
+    "beech ke station par utar kar kaarkhana jaana": [
+     64,
+     42
+    ],
+    "aakhri station par utarna": [
+     92,
+     30
+    ],
+    "utarna": [
+     89,
+     67
+    ],
+    "chadhna": [
+     66,
+     61
+    ],
+    "beech ke station par chadhna": [
+     41,
+     61
+    ],
+    "platform": [
+     42,
+     80
+    ],
+    "sawaari": [
+     12,
+     80
+    ],
+    "Fat molecule": [
+     42,
+     70
+    ],
+    "Glycerol": [
+     28,
+     70
+    ],
+    "Fatty acid": [
+     60,
+     70
+    ],
+    "Alanine": [
+     26,
+     80
+    ],
+    "Glutamic acid": [
+     52,
+     80
+    ],
+    "Aspartic acid": [
+     64,
+     80
+    ]
+   },
+   "painted": [],
+   "flow": {
+    "what": "carbon",
+    "points": [
+     [
+      6,
+      48
+     ],
+     [
+      20,
+      48
+     ],
+     [
+      36,
+      48
+     ],
+     [
+      52,
+      48
+     ],
+     [
+      68,
+      48
+     ],
+     [
+      72,
+      45
+     ],
+     [
+      76,
+      38
+     ],
+     [
+      83,
+      35
+     ],
+     [
+      91,
+      40
+     ],
+     [
+      95,
+      53
+     ],
+     [
+      91,
+      65
+     ],
+     [
+      84,
+      70
+     ],
+     [
+      76,
+      66
+     ],
+     [
+      72,
+      58
+     ],
+     [
+      71,
+      52
+     ]
+    ]
+   },
+   "clear": [
+    [
+     30,
+     30
+    ],
+    [
+     12,
+     30
+    ],
+    [
+     50,
+     70
+    ]
+   ],
+   "parts": []
+  },
+  "Daal ke daane": {
+   "picture": "daal",
+   "type": "cutaway",
+   "at": {
+    "Moong": [
+     22,
+     40
+    ],
+    "Chana": [
+     75,
+     38
+    ],
+    "Protein": [
+     73,
+     68
+    ]
+   },
+   "painted": [],
+   "clear": [
+    [
+     50,
+     30
+    ],
+    [
+     50,
+     60
+    ],
+    [
+     88,
+     18
+    ]
+   ],
+   "parts": []
+  },
+  "Protein zanjeer paas se": {
+   "picture": "zanjeer",
+   "type": "cutaway",
+   "at": {
+    "Protein": [
+     25,
+     19
+    ],
+    "zanjeer (upar)": [
+     85,
+     20
+    ],
+    "Protease": [
+     50,
+     28
+    ],
+    "enzyme": [
+     55,
+     8
+    ],
+    "Alanine": [
+     60.5,
+     20
+    ],
+    "Glutamic acid": [
+     66.5,
+     20
+    ],
+    "Aspartic acid": [
+     72.5,
+     20
+    ],
+    "Amino group (NH₂)": [
+     60.5,
+     14.5
+    ],
+    "nitrogen": [
+     66.5,
+     14.5
+    ],
+    "n": [
+     72.5,
+     15
+    ],
+    "DE": [
+     22,
+     46
+    ],
+    "alag moti (beech)": [
+     40,
+     48
+    ],
+    "Pyruvic acid": [
+     62,
+     45
+    ],
+    "carbon ka dhaancha (neeche)": [
+     40,
+     60
+    ],
+    "α-ketoglutaric acid": [
+     62,
+     60
+    ],
+    "Oxaloacetic acid": [
+     82,
+     52
+    ],
+    "raaste ke station (sabse neeche)": [
+     50,
+     73
+    ],
+    "Respiration ki seedhi": [
+     12,
+     78
+    ]
+   },
+   "painted": [
+    "Protein",
+    "Alanine",
+    "Glutamic acid",
+    "Aspartic acid",
+    "Amino group (NH₂)"
+   ],
+   "from": {
+    "world": "Daal ke daane",
+    "at": [
+     73,
+     68
+    ]
+   },
+   "clear": [
+    [
+     18,
+     58
+    ],
+    [
+     86,
+     36
+    ],
+    [
+     30,
+     36
+    ]
+   ],
+   "parts": []
+  },
+  "Respiration ki seedhi": {
+   "picture": "seedhi",
+   "type": "cutaway",
+   "at": {
+    "pyruvic acid": [
+     50,
+     50
+    ],
+    "acetyl CoA": [
+     50,
+     61
+    ],
+    "Krebs' cycle": [
+     50,
+     78
+    ],
+    "Oxaloacetic acid": [
+     45,
+     72
+    ],
+    "α-ketoglutaric acid": [
+     56.5,
+     82
+    ],
+    "bahar (CO₂)": [
+     70,
+     54
+    ],
+    "banane ki shaakha (bahar)": [
+     26,
+     28
+    ],
+    "Protein zanjeer": [
+     20,
+     81
+    ],
+    "Alanine": [
+     20,
+     48
+    ],
+    "amino acid (seedhi ke bahar)": [
+     16,
+     60
+    ],
+    "amino acid ke dhaanche": [
+     24,
+     70
+    ]
+   },
+   "painted": [],
+   "flow": {
+    "what": "carbon",
+    "points": [
+     [
+      50,
+      5
+     ],
+     [
+      50,
+      14
+     ],
+     [
+      50,
+      23
+     ],
+     [
+      50,
+      32
+     ],
+     [
+      50,
+      41
+     ],
+     [
+      50,
+      50
+     ],
+     [
+      50,
+      61
+     ],
+     [
+      50,
+      69
+     ],
+     [
+      45,
+      72
+     ],
+     [
+      43,
+      80
+     ],
+     [
+      47,
+      89
+     ],
+     [
+      55,
+      88
+     ],
+     [
+      56.5,
+      82
+     ],
+     [
+      54,
+      72
+     ]
+    ]
+   },
+   "clear": [
+    [
+     75,
+     20
+    ],
+    [
+     15,
+     15
+    ],
+    [
+     80,
+     70
+    ]
+   ],
+   "parts": []
+  }
+ }
+}

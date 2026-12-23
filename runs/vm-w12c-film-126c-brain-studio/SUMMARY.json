@@ -1,0 +1,160 @@
+{
+ "schema": "bie.studio-run/1",
+ "section": "studio",
+ "stage": "film",
+ "status": "needs_fix",
+ "maker": "claude (Claude Code on Navin's Claude plan, the bie-scene-planner skill); pictures by Codex image_gen",
+ "brain": "claude",
+ "model": "opus, effort xhigh",
+ "cost": {
+  "total_inr": 0.0
+ },
+ "error": null,
+ "steps": [],
+ "chhaya": {
+  "from": "https://raw.githubusercontent.com/SEENAV01/Enterprise-bie/blindtest-results/runs/vm-w11-chhaya-126-brain-studio",
+  "lines": 27,
+  "worlds": 7,
+  "things": 26
+ },
+ "form": {
+  "by": "code",
+  "shots": 12,
+  "worlds": 7,
+  "gaps": 1,
+  "missing_voices": 0,
+  "checks": 5,
+  "unshown": [
+   "line 4: bharna-khaali, but nothing of the kit fills and no water rises"
+  ]
+ },
+ "tools": {
+  "python": "/var/lib/bie/voice-venv/bin/python",
+  "parts_extras": {
+   "installed": false
+  },
+  "three": "/var/lib/bie/film-tools/node_modules/three",
+  "mathjax": "/var/lib/bie/film-tools",
+  "opencv": "4.10.0",
+  "torch": "2.6.0+cpu",
+  "browser": "ok"
+ },
+ "resumed": {
+  "from": "https://raw.githubusercontent.com/SEENAV01/Enterprise-bie/blindtest-results/runs/vm-w11c-film-126c-brain-studio",
+  "done": [
+   "plan",
+   "pictures",
+   "place",
+   "place again"
+  ]
+ },
+ "review": "off",
+ "held": [],
+ "pictures": {
+  "wanted": 7,
+  "made": 7,
+  "failed": [],
+  "taken_back": true
+ },
+ "almaari": {
+  "from_almaari": 7,
+  "new_cards": 0,
+  "filled": [],
+  "missing": [],
+  "faces_by_eyes": true,
+  "sam": true
+ },
+ "times": {
+  "eyes": 0.1,
+  "code: form": 0.01,
+  "in-between frames 1": 0.11,
+  "build 1": 1.27,
+  "look 1": 0.78
+ },
+ "sawaal": {
+  "asked": 17,
+  "passed": 15,
+  "failed": [
+   "L3: zyada lights as a whole — zyada not lit",
+   "L14: zanjeer (upar) lights as a whole — zanjeer (upar) not lit"
+  ],
+  "unchecked": 34
+ },
+ "first_build": {
+  "problems": [
+   "no sentence is a use (where this concept is used next and the effect of what happened); every film has at least one",
+   "S8 sentence 6: Alanine takes part in the meeting but the line does not name it; name every molecule as it meets",
+   "S8 sentence 6: Glutamic acid takes part in the meeting but the line does not name it; name every molecule as it meets",
+   "S8 sentence 6: aspartate takes part in the meeting but the line does not name it; name every molecule as it meets",
+   "S8: an aside is an everyday picture, a photo of the analogy's own thing"
+  ],
+  "dream_problems": [],
+  "missing": [],
+  "cuts": [
+   "ugta-beej-1|ugta-beej-2",
+   "ugta-beej-2|ugta-beej-3",
+   "ugta-beej-3|ugta-beej-4"
+  ],
+  "minutes": 2.5
+ },
+ "session_steps": 0,
+ "problems": [
+  "no sentence is a use (where this concept is used next and the effect of what happened); every film has at least one",
+  "S8 sentence 6: Alanine takes part in the meeting but the line does not name it; name every molecule as it meets",
+  "S8 sentence 6: Glutamic acid takes part in the meeting but the line does not name it; name every molecule as it meets",
+  "S8 sentence 6: aspartate takes part in the meeting but the line does not name it; name every molecule as it meets",
+  "S8: an aside is an everyday picture, a photo of the analogy's own thing",
+  "line 1 (S1): the screen stays still for 6.0 s",
+  "line 16 (S8): text outside the frame: PROTEASE = PROTEIN TODNE WALA ENZYME",
+  "line 18 (S8): the screen stays still for 4.0 s",
+  "line 19 (S8): the screen stays still for 5.5 s",
+  "line 21 (S8): a moving thing stays hidden under 'STRUCTURE = BANAWAT' for 5.1 s",
+  "line 6 (S4): words that stand out too little from their ground (under 3:1): 'Ugta beej' 2.97:1",
+  "on a phone held upright the line's word is under 24' on 15 of 25 lines: line 2 20.7', line 4 20.7', line 6 20.7', line 8 20.7', line 12 22.5', line 15 20.7', line 16 20.7', line 17 20.7', line 18 20.7', line 19 20.7', line 20 20.7', line 21 20.7', line 24 20.7', line 25 20.7', line 27 20.7'"
+ ],
+ "film": "h12-6c",
+ "played": true,
+ "for_navin": {
+  "ready": false,
+  "unshown": 1,
+  "problems": 12
+ },
+ "made": {
+  "schema": "bie.claude-film-made/1",
+  "done": [
+   "plan",
+   "pictures",
+   "place",
+   "place again"
+  ],
+  "pictures": [
+   "daal",
+   "railway",
+   "seedhi",
+   "tarazu",
+   "tel-beej",
+   "ugta-beej-1",
+   "ugta-beej-2",
+   "ugta-beej-3",
+   "ugta-beej-4",
+   "zanjeer"
+  ],
+  "ids": {
+   "daal": "67289d786b49d8a00cbfe64ea8c5bde7bfd47e5c",
+   "railway": "f0e3ac953df0e51c95ce08160c176f3c5725a9ae",
+   "seedhi": "76534fae4d89ae309e8f9801c2d8daf64ade0a5f",
+   "tarazu": "c077d7ea16bee321cab329226df922ef4cff8757",
+   "tel-beej": "a98a0c5ff392c5e7a7e2a82419f1aacabdffa95c",
+   "ugta-beej-1": "337e71ebec69fed88c1538b6f721e72cdc57165e",
+   "ugta-beej-2": "e5ebe7d3abb7938753fd198ecbb8f1ce92af27e6",
+   "ugta-beej-3": "55767b63f8a95d4367ba878ed865c5442a9dfafe",
+   "ugta-beej-4": "8bdc6e762b0d377a7777ee976a40e11d8a8d82e4",
+   "zanjeer": "1e4bda1a789187a12d2cefbfa174d30889da403b"
+  }
+ },
+ "usage": {
+  "input_tokens": 0,
+  "output_tokens": 0
+ },
+ "minutes": 2.6
+}

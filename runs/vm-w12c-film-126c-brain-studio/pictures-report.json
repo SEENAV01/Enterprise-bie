@@ -1,0 +1,64 @@
+{
+ "made": {
+  "tel-beej": [
+   "tel-beej.png"
+  ],
+  "tarazu": [
+   "tarazu.png"
+  ],
+  "ugta-beej": [
+   "ugta-beej-1.png",
+   "ugta-beej-2.png",
+   "ugta-beej-3.png",
+   "ugta-beej-4.png"
+  ],
+  "railway": [
+   "railway.png"
+  ],
+  "daal": [
+   "daal.png"
+  ],
+  "zanjeer": [
+   "zanjeer.png"
+  ],
+  "seedhi": [
+   "seedhi.png"
+  ]
+ },
+ "failed": [],
+ "pairs": {
+  "ugta-beej-1|ugta-beej-2": {
+   "jump": 8.09,
+   "face": null
+  },
+  "ugta-beej-2|ugta-beej-3": {
+   "jump": 8.17,
+   "face": null
+  },
+  "ugta-beej-3|ugta-beej-4": {
+   "jump": 8.78,
+   "face": null
+  }
+ },
+ "room": {
+  "tel-beej.png": [
+   "left"
+  ],
+  "tarazu.png": [
+   "bottom"
+  ],
+  "railway.png": [
+   "left",
+   "right",
+   "bottom"
+  ],
+  "daal.png": [
+   "left",
+   "right",
+   "bottom"
+  ],
+  "seedhi.png": [
+   "bottom"
+  ]
+ }
+}

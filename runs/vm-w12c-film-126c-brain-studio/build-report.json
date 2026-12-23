@@ -1,0 +1,46 @@
+{
+ "page": "/var/lib/bie/runs/w12c-film-126c/work/built/film.html",
+ "tall": "/var/lib/bie/runs/w12c-film-126c/work/built/tall.html",
+ "voice": "kokoro hf_alpha",
+ "problems": [
+  "no sentence is a use (where this concept is used next and the effect of what happened); every film has at least one",
+  "S8 sentence 6: Alanine takes part in the meeting but the line does not name it; name every molecule as it meets",
+  "S8 sentence 6: Glutamic acid takes part in the meeting but the line does not name it; name every molecule as it meets",
+  "S8 sentence 6: aspartate takes part in the meeting but the line does not name it; name every molecule as it meets",
+  "S8: an aside is an everyday picture, a photo of the analogy's own thing"
+ ],
+ "dream_problems": [],
+ "missing": [],
+ "no_english": [],
+ "parts": {
+  "wanted": 1,
+  "cut": 1,
+  "problems": []
+ },
+ "side_voices": 0,
+ "flip_books": 2,
+ "jumps": {
+  "ugta-beej-1|ugta-beej-2": {
+   "jump": 8.02,
+   "face": null,
+   "how": "cut"
+  },
+  "ugta-beej-2|ugta-beej-3": {
+   "jump": 8.1,
+   "face": null,
+   "how": "cut"
+  },
+  "ugta-beej-3|ugta-beej-4": {
+   "jump": 8.72,
+   "face": null,
+   "how": "cut"
+  }
+ },
+ "cuts": [
+  "ugta-beej-1|ugta-beej-2",
+  "ugta-beej-2|ugta-beej-3",
+  "ugta-beej-3|ugta-beej-4"
+ ],
+ "minutes": 2.5,
+ "page_mb": 4.0
+}
