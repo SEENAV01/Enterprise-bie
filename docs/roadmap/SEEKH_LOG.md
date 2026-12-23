@@ -7739,6 +7739,9 @@ Research record (register form, in proportion).
   stands once. The planner is told the limit is gone.
 - **Measured.** 21 lines of the 13 films changed, each read against its chhaya. The three passed films' forms did not change by
   one entry. Forms 391 → 116; exam 249/294 (same). The counts hardly moved: they do not measure this.
+- **On the VM** (jobs w12a to w12g, with PR #553's code, before these rules; pictures, plan and voices of w11 kept): all seven films
+  made again by code alone, 0 tokens, 28 machine minutes against 311; BIE's own count of build and look faults
+  279 → 103. Each still ends as "needs_fix".
 - **Taught.** A falling count of faults is not a good film. The look by eye stays a step of its own before Navin sees a film,
   and a fault found by eye becomes a rule once.
 - **Still seen, not mended.** Many lines of 12.6 are talk over one general picture with a small molecule on it: blank paper

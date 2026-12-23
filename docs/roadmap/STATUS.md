@@ -28,6 +28,8 @@ Navin approved Raasta 2 as the working order ("Ab kaam shuru karo", 23 December,
 - **Looked at by eye (1.11):** one frame of each of 12.6's 232 lines. Wrong science and odd showing that no check had named
   (a starch out of the fats, golden drops for amino acids, the Krebs' ring crossing the figure), mended by rule. By Claude's
   eye the films are still below the passed ones: many lines stand on one general picture.
+- **The seven films on the VM (w12a to w12g):** by code alone, 0 tokens, 28 machine minutes against 311; build and look faults
+  279 → 103. PRs #554, #555 and #556 are open: Claude merges them only when Navin asks.
 - **Next:** 12.6's films for Navin's verdict (1.13); then B1b on 12.4.2: BIE writes the heading's
   model itself (stage `saancha`, IMPLEMENTED, no live run yet), and film, game and notes are made from the model.
 
