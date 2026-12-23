@@ -2290,6 +2290,80 @@
  },
  {
   "c": "R2 Namune: 12.4.2 par har hissa (ek raasta)",
+  "id": "2.16",
+  "n": "Chapter ki shuruaat, Summary aur Exercises: namuna Chapter 12 par",
+  "k": "Kitaab sirf headings nahi: har chapter ki shuruaat (opening), ant ka Summary aur Exercises bhi bachche tak jaane hain. Chapter 12 ke material mein opening ki script kisi ne nahi likhi. Teeno ka roop tay karna: opening = chapter ka sawaal aur kahani; Summary = bani filmon aur notes se revision (naya nahi); Exercises = NCERT ke abhyaas prashn sawaal bank mein aur unke hal.",
+  "m": "Lakshya 'kitaab end to end' mein opening, Summary, Exercises bhi aate hain; aaj kisi ka kadam nahi tha.",
+  "h": "Script + film + sawaal + notes",
+  "j": "bie/brain/sawaal_banao.py, bie/brain/studio_book.py, .claude/skills/bie-script-writer/SKILL.md",
+  "r": "Har chapter",
+  "t": "Claude ka kaam ~6.5 ghante (chhote kadam ka jod) + VM ~1 ghanta + Navin ka samay",
+  "sb": "Chapter 12 ki opening script aur film, Summary ka revision page aur Exercises ke sawaal-hal bane; Navin ka verdict.",
+  "src": "Chapter12_material (opening ki script kisi ne nahi likhi, 22 Dec); lakshya 21 Dec",
+  "dep": "2.1, 2.8",
+  "ku": "Har chapter ke job mein 'opening', 'summary', 'exercises' hisse.",
+  "kc": "tools/vm_claude.py job (hissa: opening/summary/exercises).",
+  "kb": "12.4.2 ke namunon ke baad, production se pehle.",
+  "kh": "Poora chapter, sirf headings nahi.",
+  "ks": [
+   "Writer skill mein opening/Summary/Exercises ka roop (niyam, gold se) — 1.5 ghante",
+   "Job mein 'hissa' field + test — 1 ghanta",
+   "Chapter 12 opening script — VM ~20 min",
+   "Opening ki film (kahani wala saancha) — VM ~40 min",
+   "Summary: bani filmon aur notes se revision page — 2 ghante",
+   "Exercises: NCERT prashn sawaal_suchi mein + hal — 2 ghante",
+   "Navin ka verdict (opening, Summary, Exercises) — Navin"
+  ],
+  "kr": 43,
+  "zr": "zaroori",
+  "kl": "chapter ki shuruaat, Summary, Exercises",
+  "kx": [
+   [
+    "bie-script-writer skill ki SKILL.md mein naya hissa",
+    "2.8 ke baad",
+    "code",
+    1
+   ],
+   [
+    "tools/vm_claude.py job field + tests",
+    "Skill ke saath",
+    "code",
+    1
+   ],
+   [
+    "VM Claude writer job",
+    "Field ke baad",
+    "vm",
+    1
+   ],
+   [
+    "Film job (kahani saancha)",
+    "Script ke baad",
+    "vm",
+    1
+   ],
+   [
+    "studio_book.py revision page",
+    "Filmon ke baad",
+    "page",
+    1
+   ],
+   [
+    "sawaal_banao.py + sawaal_suchi.json",
+    "Summary ke saath",
+    "code",
+    1
+   ],
+   [
+    "Card",
+    "Sab ban jaane par",
+    "navin",
+    1
+   ]
+  ]
+ },
+ {
+  "c": "R2 Namune: 12.4.2 par har hissa (ek raasta)",
   "id": "2.9",
   "n": "Namune se BIE: har hissa BIE khud banaye",
   "k": "Har passed namune ke baad wahi kaam BIE ke stages se; tab hi capability.",
@@ -2311,7 +2385,7 @@
    "Farak ki suchi — 1 ghanta",
    "Seekh → BIE PR — 2 ghante"
   ],
-  "kr": 43,
+  "kr": 44,
   "zr": "zaroori",
   "kl": "har namuna BIE khud banaye (capability tabhi)",
   "kx": [
@@ -2367,7 +2441,7 @@
    "Naap ka saar — 30 min",
    "Navin ki haan → lean default — Navin"
   ],
-  "kr": 44,
+  "kr": 45,
   "zr": "zaroori",
   "kl": "script ka budget: lean writer production mein",
   "kx": [
@@ -2439,7 +2513,7 @@
    "3 headings par blind — VM ~1 ghanta",
    "Naap: token, samay, quality — 30 min"
   ],
-  "kr": 45,
+  "kr": 46,
   "zr": "zaroori",
   "kl": "script aur chhaya ka budget: kai headings ek call mein",
   "kx": [
@@ -2497,7 +2571,7 @@
    "Ek heading par plan+place token naap — VM 1 ghanta",
    "Turn log se fark — 30 min"
   ],
-  "kr": 46,
+  "kr": 47,
   "zr": "zaroori",
   "kl": "film ka budget: plan aur jagah ke token",
   "kx": [
@@ -2544,7 +2618,7 @@
    "AI review sirf nayi kism par — 1.5 ghante",
    "Ek game par review 0 ka job — VM ~1 ghanta"
   ],
-  "kr": 47,
+  "kr": 48,
   "zr": "zaroori",
   "kl": "game ka budget: AI review code se",
   "kx": [
@@ -2596,7 +2670,7 @@
   "kc": "studio_student (code layer, naya).",
   "kb": "Review job se pehle.",
   "kh": "AI review sasta aur kam.",
-  "kr": 48,
+  "kr": 49,
   "zr": "zaroori",
   "kl": "review ka budget: 10th-pass review pehle code",
   "kx": [
@@ -2644,7 +2718,7 @@
    "Librarian report: chahiye / hai / milta-julta — 2 ghante",
    "11.6.3a shelf ko naye card par — 1 ghanta"
   ],
-  "kr": 49,
+  "kr": 50,
   "zr": "zaroori",
   "kl": "film ka budget: almaari se dobara istemal",
   "kx": [
@@ -2701,7 +2775,7 @@
    "Plan ki image limit naapo — 30 min",
    "Almaari reuse % — 30 min"
   ],
-  "kr": 50,
+  "kr": 51,
   "zr": "zaroori",
   "kl": "tasveer ka budget naap",
   "kx": [
@@ -2744,7 +2818,7 @@
   "kc": "chhaya_board sketch → vm_image (sketch ke saath, naya).",
   "kb": "Film stage mein, tasveer maangne se pehle.",
   "kh": "Tasveer pehli baar mein sahi.",
-  "kr": 51,
+  "kr": 52,
   "zr": "zaroori",
   "kl": "tasveer pehli baar sahi: pehle sketch",
   "kx": [
@@ -2807,7 +2881,7 @@
    "Awaaz ka content cache — 2 ghante",
    "Rebuild samay naap — 1 ghanta"
   ],
-  "kr": 52,
+  "kr": 53,
   "zr": "zaroori",
   "kl": "samay: sirf badla hua dobara bane",
   "kx": [
@@ -2850,7 +2924,7 @@
    "R10 qualifiers, R14 rang_kunji — 1.5 ghante",
    "19 khakon ki galtiyon par pakad % — 1 ghanta"
   ],
-  "kr": 53,
+  "kr": 54,
   "zr": "zaroori",
   "kl": "Biology kitaab ke registers poore",
   "kx": [
@@ -2914,7 +2988,7 @@
   "kc": "tools/script_writer_check.py + kitab_jaanch.for_heading.",
   "kb": "Har script ke baad.",
   "kh": "Kitaab ki galti bachche tak nahi.",
-  "kr": 54,
+  "kr": 55,
   "zr": "zaroori",
   "kl": "kitaab ki galtiyan script ne sach mein sambhali",
   "kx": [
@@ -2964,7 +3038,7 @@
    "Doosra saancha: sach jaanch + mutation test — 1.5 ghante",
    "saancha.find(heading) + test — 1 ghanta"
   ],
-  "kr": 55,
+  "kr": 56,
   "zr": "zaroori",
   "kl": "Biology ke saanche: suchi aur kram (production films code se)",
   "kx": [
@@ -3037,7 +3111,7 @@
   "kc": "ank.check_units (Pint), hisaab.solve (SymPy) (naya).",
   "kb": "Script stage se pehle.",
   "kh": "Ganit ki galti code se pakdi.",
-  "kr": 56,
+  "kr": 57,
   "zr": "zaroori",
   "kl": "jaanch library: units aur samikaran",
   "kx": [
@@ -3102,7 +3176,7 @@
    "Test: licence ke bina almaari entry na jude — 30 min",
    "Us data wali pehli film — VM ~40 min"
   ],
-  "kr": 57,
+  "kr": 58,
   "zr": "zaroori",
   "kl": "Biology ke data aur libraries licence ke saath",
   "kx": [
@@ -3155,7 +3229,7 @@
    "Sabse chhota experiment — 2 ghante",
    "Naap + register entry (fail bhi) — 30 min"
   ],
-  "kr": 58,
+  "kr": 59,
   "zr": "zaroori",
   "kl": "courses se wahi jo namune maangein",
   "kx": [
@@ -3206,7 +3280,7 @@
    "Uchharan-kosh kitaab bhar mein — 2 ghante",
    "90 ghante narration ka samay/kharcha — 1 ghanta"
   ],
-  "kr": 59,
+  "kr": 60,
   "zr": "zaroori",
   "kl": "awaaz: uchcharan-kosh aur samay",
   "kx": [
@@ -3245,7 +3319,7 @@
    "Golden heading entry test script — 2 ghante",
    "Model badlav par chalana — 1 ghanta"
   ],
-  "kr": 60,
+  "kr": 61,
   "zr": "zaroori",
   "kl": "model ya plan badle to entry test",
   "kx": [
@@ -3285,7 +3359,7 @@
    "Na chale register ko wire (vm_claude/script_writer_check) — 1 ghanta har ek",
    "Register mein haal badlo — 10 min"
   ],
-  "kr": 61,
+  "kr": 62,
   "zr": "zaroori",
   "kl": "script ke registers sach mein chalte hain",
   "kx": [
@@ -3331,7 +3405,7 @@
    "lesson.py retire note — 30 min",
    "explanations library naye writer se — 2 ghante"
   ],
-  "kr": 62,
+  "kr": 63,
   "zr": "zaroori",
   "kl": "samajh stage ka purana loop: chalao ya hatao",
   "kx": [
@@ -3376,7 +3450,7 @@
    "Har file ka live/reuse/retired faisla — 2 ghante",
    "TARAZU + engines.RETIRED_MODULES note — 1 ghanta"
   ],
-  "kr": 63,
+  "kr": 64,
   "zr": "zaroori",
   "kl": "purana dikhane ka engine: ek raasta",
   "kx": [
@@ -3415,7 +3489,7 @@
    "Purane game/notes se kaam ki cheez (teen gehraai, source pages) — 1 ghanta",
    "Baaki retired note — 1 ghanta"
   ],
-  "kr": 64,
+  "kr": 65,
   "zr": "zaroori",
   "kl": "purane game aur notes: ek raasta",
   "kx": [
@@ -3453,7 +3527,7 @@
   "ks": [
    "Har chhoti file ka faisla (graph_data, part_bend, film_review, dikhana, band, cost, PYQ) — 2 ghante"
   ],
-  "kr": 65,
+  "kr": 66,
   "zr": "zaroori",
   "kl": "chhoti purani files ka faisla",
   "kx": [
@@ -3487,7 +3561,7 @@
   "kc": "register ka callers2.json / nobody.json se suchi; har file ka PR.",
   "kb": "Safai ke din; naya kaam usi file mein ho tab.",
   "kh": "Murda code kam.",
-  "kr": 66,
+  "kr": 67,
   "zr": "zaroori",
   "kl": "bina bulaye functions ka faisla",
   "kx": [
@@ -3534,7 +3608,7 @@
   "kc": "TARAZU.md + register ka 'Purana BIE' tab.",
   "kb": "Ek baar, Navin ke faisle ke baad.",
   "kh": "Purana BIE ka saaf haal.",
-  "kr": 67,
+  "kr": 68,
   "zr": "zaroori",
   "kl": "purane Sections 1–18 ka faisla",
   "kx": [
@@ -3586,7 +3660,7 @@
   "kc": "graph_data.find(line, subject) (subject naya).",
   "kb": "Film form mein, graph wali line par.",
   "kh": "Galat curve band.",
-  "kr": 68,
+  "kr": 69,
   "zr": "zaroori",
   "kl": "graph ki galat curve (doosre vishay se pehle)",
   "kx": [
@@ -3634,7 +3708,7 @@
    "Baaki kinds — 2 ghante (har 3 kinds)",
    "Us subject ki golden heading par test — 1.5 ghante"
   ],
-  "kr": 69,
+  "kr": 70,
   "zr": "zaroori",
   "kl": "har vishay ki line kismein",
   "kx": [
@@ -3692,7 +3766,7 @@
   "kc": "register 'Kitaab ke item' (T) se suchi; har auzaar ka PR.",
   "kb": "Jab chapter ko us auzaar ki zaroorat ho.",
   "kh": "Kitaab ki har cheez dikhane ka auzaar.",
-  "kr": 70,
+  "kr": 71,
   "zr": "zaroori",
   "kl": "khake ke MISSING auzaar vishay ke kram mein",
   "kx": [
@@ -3743,7 +3817,7 @@
    "Claude ka namuna: Physics ki ek heading — 2 ghante",
    "Navin ka verdict (Physics namuna) — Navin"
   ],
-  "kr": 71,
+  "kr": 72,
   "zr": "zaroori",
   "kl": "Physics ki disha",
   "kx": [
@@ -3822,7 +3896,7 @@
    "Claude ka namuna: Chemistry ki ek heading — 2 ghante",
    "Navin ka verdict (Chemistry namuna) — Navin"
   ],
-  "kr": 72,
+  "kr": 73,
   "zr": "zaroori",
   "kl": "Chemistry ki disha",
   "kx": [
@@ -3890,7 +3964,7 @@
    "Claude ka namuna: Geography ki ek heading — 2 ghante",
    "Navin ka verdict (Geography namuna) — Navin"
   ],
-  "kr": 73,
+  "kr": 74,
   "zr": "zaroori",
   "kl": "Geography ki disha",
   "kx": [
@@ -3965,7 +4039,7 @@
    "Navin ka verdict (us vishay namuna) — Navin",
    "Padhane ki kitaab likhna — 2 ghante"
   ],
-  "kr": 74,
+  "kr": 75,
   "zr": "zaroori",
   "kl": "baaki vishay ki disha",
   "kx": [
@@ -4043,7 +4117,7 @@
    "Restore ka ek abhyaas — 2 ghante",
    "Navin ke faisle (cards) — Navin"
   ],
-  "kr": 75,
+  "kr": 76,
   "zr": "zaroori",
   "kl": "production se pehle suraksha aur backup",
   "kx": [
@@ -4104,7 +4178,7 @@
    "Security review (VM runner) — 30 min + Navin ki haan",
    "Ek chapter bina haath ke — VM"
   ],
-  "kr": 76,
+  "kr": 77,
   "zr": "zaroori",
   "kl": "samay ka budget: kitaab se jobs khud, do workers",
   "kx": [
@@ -4169,7 +4243,7 @@
    "Progress page: HTML — 2 ghante",
    "12.x par chalana — 30 min"
   ],
-  "kr": 77,
+  "kr": 78,
   "zr": "zaroori",
   "kl": "Navin ka review load aur progress page",
   "kx": [
@@ -4220,7 +4294,7 @@
    "20 minute HTML ka size — 30 min",
    "Storage plan (paisa Navin) — 30 min"
   ],
-  "kr": 78,
+  "kr": 79,
   "zr": "zaroori",
   "kl": "film page ka size aur storage",
   "kx": [
@@ -4261,7 +4335,7 @@
    "Kuch bahar to nahi gaya: jaanch — 30 min",
    "Pichhle runs ka index taaza — 30 min"
   ],
-  "kr": 79,
+  "kr": 80,
   "zr": "zaroori",
   "kl": "har run ka record data bank mein",
   "kx": [
@@ -4314,7 +4388,7 @@
   "kc": "data_bank index (verdict field, naya).",
   "kb": "Har verdict ke turant baad.",
   "kh": "BIE apne verdict se seekh sakta hai.",
-  "kr": 80,
+  "kr": 81,
   "zr": "zaroori",
   "kl": "har verdict machine record mein",
   "kx": [
@@ -4353,7 +4427,7 @@
   "h": "Sab",
   "j": "VM",
   "r": "19 chapter",
-  "t": "Claude ka kaam ~4 ghante (chhote kadam ka jod) + VM ~1 ghanta. Pehle ka andaaza (calendar, intezaar aur dobara kaam samet): Aaj ke naap se ~5 ghante aur ~5% hafta ek heading; lakshya ke liye 20× kam chahiye.",
+  "t": "Claude ka kaam ~4 ghante (chhote kadam ka jod) + VM ~2 ghante + Navin ka samay. Pehle ka andaaza (calendar, intezaar aur dobara kaam samet): Aaj ke naap se ~5 ghante aur ~5% hafta ek heading; lakshya ke liye 20× kam chahiye.",
   "sb": "Har chapter ka naap.",
   "src": "Lakshya",
   "dep": "Charan 1–3",
@@ -4366,9 +4440,12 @@
    "Chhaya + films — VM",
    "Game + notes — VM",
    "Claude ki jaanch (har heading ~10 min) — 1–2 ghante",
+   "Chapter ki shuruaat, Summary, Exercises (2.16 ka raasta) — VM ~1 ghanta",
+   "Tutor ka data (tap, doubt) aur sawaal bank (2.6, 2.8) — VM",
+   "Navin ki quality jaanch: chapter ki 1–2 heading (8.6) — Navin",
    "Seekh → BIE PR — 2 ghante"
   ],
-  "kr": 81,
+  "kr": 82,
   "zr": "zaroori",
   "kl": "Biology chapter dar chapter",
   "kx": [
@@ -4397,9 +4474,154 @@
     1
    ],
    [
+    "Opening/summary/exercises jobs",
+    "Headings ke baad",
+    "vm",
+    1
+   ],
+   [
+    "Tutor + sawaal jobs",
+    "Game aur notes ke saath",
+    "vm",
+    1
+   ],
+   [
+    "Card",
+    "Claude ki jaanch ke baad",
+    "navin",
+    1
+   ],
+   [
     "Code/skill",
     "Har chapter ke ant mein",
     "pr",
+    1
+   ]
+  ]
+ },
+ {
+  "c": "R5 Production: Biology poori kitaab",
+  "id": "8.5",
+  "n": "Bhashaein production mein: Navin ki chuni bhashaon mein poora chapter",
+  "k": "2.7 ek bhasha ka raasta banata hai. Production mein har chuni bhasha: script aur labels, awaaz, subtitles, timing, lipi aur font; har bhasha ki quality jaanch aur awaaz ka kharcha.",
+  "m": "Lakshya mein 'bhashaein'; BIE chhe bhashaon ke liye (CLAUDE.md).",
+  "h": "Script + awaaz + film + notes",
+  "j": "bie/brain/studio_dub.py",
+  "r": "Poori kitaab",
+  "t": "Claude ka kaam ~6.5 ghante (chhote kadam ka jod) + VM ~1 ghanta + Navin ka samay",
+  "sb": "Ek chapter har chuni bhasha mein bana; har bhasha ka ek namuna Navin ne dekha; kharcha naapa.",
+  "src": "CLAUDE.md (six languages); lakshya 21 Dec",
+  "dep": "2.7, 8.1",
+  "ku": "Chapter job ke baad har bhasha ka dub job.",
+  "kc": "bie/brain/studio_dub.py (2.7 ka raasta) har bhasha.",
+  "kb": "Pehla Biology chapter bante hi.",
+  "kh": "Ek kitaab kai bhashaon mein.",
+  "ks": [
+   "Bhashaein aur unka kram Navin se (card) — Navin",
+   "Har lipi ka font aur screen jagah jaanch — 2 ghante",
+   "Doosri bhasha: script, labels, timing (2.7 ka raasta) — 1.5 ghante",
+   "Teesri bhasha se aage: wahi job, Claude jaanch — 1 ghanta har bhasha",
+   "Awaaz aur subtitles har bhasha — VM ~1 ghanta har bhasha",
+   "Quality jaanch: ulta anuvaad (back-translation) + Navin ka namuna — 1.5 ghante",
+   "Awaaz ka kharcha naap (paisa Navin ka) — 30 min"
+  ],
+  "kr": 83,
+  "zr": "zaroori",
+  "kl": "chuni bhashaon mein poora chapter",
+  "kx": [
+   [
+    "Card",
+    "Pehle Biology chapter ke baad",
+    "navin",
+    1
+   ],
+   [
+    "Lipi namuna frames + film_look",
+    "Bhasha chunte hi",
+    "code",
+    1
+   ],
+   [
+    "studio_dub.py",
+    "Font ke baad",
+    "code",
+    1
+   ],
+   [
+    "studio_dub.py job",
+    "Har nayi bhasha",
+    "vm",
+    1
+   ],
+   [
+    "VM awaaz job",
+    "Script ke baad",
+    "vm",
+    1
+   ],
+   [
+    "Ulta anuvaad script + Navin namuna",
+    "Har bhasha ke baad",
+    "navin",
+    1
+   ],
+   [
+    "istemal naap",
+    "Pehli bhasha ke baad",
+    "navin",
+    1
+   ]
+  ]
+ },
+ {
+  "c": "R5 Production: Biology poori kitaab",
+  "id": "8.6",
+  "n": "Poori kitaab ka naap lakshya se, aur Navin ki quality jaanch ka tareeka",
+  "k": "Har chapter ke baad 3.5 ka naap jodkar poori kitaab ka kul: hafte ke token ka %, ghante; lakshya (≤50%, ≤72 ghante) se doori aur kya ghatana. Navin har heading nahi dekh sakte: har chapter se 1–2 heading ka namuna unke verdict ke liye, baaki Claude ki jaanch.",
+  "m": "Lakshya tabhi poora jab poori kitaab naapi jaaye; Navin ki quality ka verdict poori kitaab par chahiye.",
+  "h": "Sab",
+  "j": "tools/istemal.py (naap) + register ka naap page",
+  "r": "Poori kitaab",
+  "t": "Claude ka kaam ~2.5 ghante (chhote kadam ka jod) + Navin ka samay",
+  "sb": "Kitaab ka kul token % aur ghante ek page par, lakshya ke saamne; har chapter ka Navin namuna aur verdict.",
+  "src": "Lakshya 21 Dec 10:08; 3.5 ka heading naap",
+  "dep": "3.5, 8.1",
+  "ku": "Har chapter ke ant mein naap jodna; namuna Navin ko.",
+  "kc": "tools/istemal.py (kitaab ka kul).",
+  "kb": "Har chapter ke baad, aur kitaab ke ant mein.",
+  "kh": "Pata chale lakshya mila ya nahi, aur kahan ghatana.",
+  "ks": [
+   "Chapter ka naap kitaab ke kul mein jodna — 30 min",
+   "Kitaab ka page: token %, ghante, lakshya se doori — 1 ghanta",
+   "Navin ke namune ka tareeka: har chapter ki 1–2 heading (card) — 30 min + Navin",
+   "Lakshya se upar ho to kya ghatana (kadam chunna) — 1 ghanta"
+  ],
+  "kr": 84,
+  "zr": "zaroori",
+  "kl": "poori kitaab ka naap aur Navin ki jaanch",
+  "kx": [
+   [
+    "tools/istemal.py",
+    "Har chapter ke ant",
+    "code",
+    1
+   ],
+   [
+    "Register naap page",
+    "Pehle chapter ke baad",
+    "page",
+    1
+   ],
+   [
+    "Card",
+    "Pehle chapter se",
+    "code",
+    1
+   ],
+   [
+    "Register kram",
+    "Jab lakshya se upar",
+    "code",
     1
    ]
   ]
@@ -4427,7 +4649,7 @@
    "Rehearsal ki seekh PR — 2 ghante",
    "band.py ka taala Navin ke kehne par; Class 12 run — VM"
   ],
-  "kr": 82,
+  "kr": 85,
   "zr": "zaroori",
   "kl": "Unseen Chapter Challenge",
   "kx": [
@@ -4482,7 +4704,7 @@
    "Shorts/Reels code se ek chapter — 2 ghante",
    "Koncepto ke liye kya chahiye (card) — Navin"
   ],
-  "kr": 83,
+  "kr": 86,
   "zr": "zaroori",
   "kl": "app ke liye packing",
   "kx": [
@@ -4548,7 +4770,7 @@
    "Hindi PDF: purane font ka map — 2 ghante",
    "Hindi PDF: test ek chapter par — 1.5 ghante"
   ],
-  "kr": 84,
+  "kr": 87,
   "zr": "zaroori",
   "kl": "aage ke star aur kitaabein",
   "kx": [
@@ -4607,7 +4829,7 @@
   "kc": "Section 18 browser gate.",
   "kb": "Har PR.",
   "kh": "FR-1 hatta hai.",
-  "kr": 85,
+  "kr": 88,
   "zr": "jab: Section 18 gate laal ho",
   "kl": "CI saaf",
   "kx": [
@@ -4638,6 +4860,52 @@
   ]
  },
  {
+  "c": "N Navin ke faisle aur hamesha chalne wale kaam",
+  "id": "0.7",
+  "n": "Har raasta shuru hone se pehle uske kadam naye seekh se dobara bareek",
+  "k": "Door ke kadam (R3, R4, R5) aaj ki jaankari par likhe hain; pichhle raaste ki seekh unhe badlegi. Har raasta (R1…R5) shuru hone se pehle: uske kadam aur chhote kadam dobara padhna, naye seekh se badalna, samay sudharna, register ki jaanch 0 karna.",
+  "m": "Navin: 'har chhote se chhote kaam ka kram pata ho'; door ke kadam aaj pakke nahi ho sakte, isliye unhe samay par bareek karna.",
+  "h": "Register",
+  "j": "docs/roadmap/KAAM_REGISTER.md",
+  "r": "Har raasta",
+  "t": "Claude ka kaam ~2.2 ghante (chhote kadam ka jod)",
+  "sb": "Har raasta shuru hone se pehle uske kadamon ka naya roop register mein, jaanch 0.",
+  "src": "Navin 23 Dec 13:24",
+  "dep": "—",
+  "ku": "Raasta shuru hone se pehle register khol kar.",
+  "kc": "Register page + build ki poorapan jaanch.",
+  "kb": "R1, R2, R3, R4, R5 ke shuru mein.",
+  "kh": "Door ke kadam purani jaankari par na chalein.",
+  "ks": [
+   "Raaste ke kadam pichhle raaste ki seekh se padhna — 1 ghanta",
+   "Badle kadam aur samay register mein — 1 ghanta",
+   "Poorapan jaanch 0 — 15 min"
+  ],
+  "kr": 89,
+  "zr": "hamesha: har raasta ke shuru mein",
+  "kl": "door ke kadam naye seekh se bareek",
+  "kx": [
+   [
+    "Register page padh kar",
+    "Har raasta ke shuru",
+    "code",
+    1
+   ],
+   [
+    "h2_kram.py aur build",
+    "Padhne ke baad",
+    "docs",
+    1
+   ],
+   [
+    "build.py poorapan",
+    "Badlaav ke baad",
+    "code",
+    1
+   ]
+  ]
+ },
+ {
   "c": "L Research ideas: jab raaste ka koi kadam maange",
   "id": "L.1",
   "n": "Ulta chhaap ke jaanch: BIE ki padhai se page wapas banakar asli page se milaana (dikhna, matlab, tark)",
@@ -4660,7 +4928,7 @@
    "Asli page ki tasveer se farak ke hisse — 1.5 ghante",
    "Naap: kitne farak asli chhoot nikle + register entry — 45 min"
   ],
-  "kr": 86,
+  "kr": 90,
   "zr": "jab: 6.1 mein padhai ki chhoot mile",
   "kl": "kitaab padhne ki jaanch",
   "kx": [
@@ -4713,7 +4981,7 @@
    "Asli farak vs jhoothe jhande ginna — 1 ghanta",
    "Faayda ho to reading.py mein PR, warna 'rakha' — 1 ghanta"
   ],
-  "kr": 87,
+  "kr": 91,
   "zr": "jab: 6.1 ya naya vishay (scan/table)",
   "kl": "kitaab padhne ki jaanch",
   "kx": [
@@ -4767,7 +5035,7 @@
    "hisaab.py atom balance — 1 ghanta",
    "Naap: asli/jhoothi pakad + register — 45 min"
   ],
-  "kr": 88,
+  "kr": 92,
   "zr": "jab: 7.1/7.2 (Physics, Chemistry)",
   "kl": "vigyan ka vyakaran",
   "kx": [
@@ -4823,7 +5091,7 @@
   "ks": [
    "PR #447: bold terms har heading ki writer check mein — ho gaya"
   ],
-  "kr": 89,
+  "kr": 93,
   "zr": "ho gaya (PR #447)",
   "kl": "bold terms",
   "kx": [
@@ -4858,7 +5126,7 @@
    "Jaal ke prerequisites vs writer ke — 1 ghanta",
    "Naap + faayda ho to module PR — 1.5 ghante"
   ],
-  "kr": 90,
+  "kr": 94,
   "zr": "jab: 2.6 tutor ya 6.8 saanche ki suchi",
   "kl": "concept-jaal",
   "kx": [
@@ -4911,7 +5179,7 @@
    "Bheed (ek frame mein kitni cheezein) ka naap — 1 ghanta",
    "Navin ki galtiyon mein se kitni pakdi + register — 45 min"
   ],
-  "kr": 91,
+  "kr": 95,
   "zr": "jab: 4.5 ke baad bhi Navin ko padhne/bheed ki galti dikhe",
   "kl": "screen ki aankh",
   "kx": [
@@ -4964,7 +5232,7 @@
    "CPU par ek heading ke frame — 2 ghante",
    "Pakad % aur CPU samay + register — 45 min"
   ],
-  "kr": 92,
+  "kr": 96,
   "zr": "jab: aankh (SAM) ki galti 3 run lagatar",
   "kl": "apni aankh",
   "kx": [
@@ -5017,7 +5285,7 @@
    "Kitne asli doubt mile jo script mein nahi — 1 ghanta",
    "Faayda ho to studio_student PR — 1.5 ghante"
   ],
-  "kr": 93,
+  "kr": 97,
   "zr": "jab: 2.9 ka review",
   "kl": "nakli class",
   "kx": [
@@ -5070,7 +5338,7 @@
    "Navin ki class (unke samay par) — Navin",
    "Pehle-baad farak + data bank (private) — 1 ghanta"
   ],
-  "kr": 94,
+  "kr": 98,
   "zr": "jab: Navin apni class mein kahein",
   "kl": "asli bachche",
   "kx": [
@@ -5123,7 +5391,7 @@
    "Ek heading par AI bachchon se — VM ~30 min",
    "Naap + register — 45 min"
   ],
-  "kr": 95,
+  "kr": 99,
   "zr": "jab: 2.5/2.6 ke baad",
   "kl": "teach-back",
   "kx": [
@@ -5176,7 +5444,7 @@
    "Asli bachchon ka data (L.11) se tulna — 1 ghanta",
    "Faayda ho to writer/tutor mein PR — 1.5 ghante"
   ],
-  "kr": 96,
+  "kr": 100,
   "zr": "jab: L.11 ka data mile",
   "kl": "kai tareeke",
   "kx": [
@@ -5229,7 +5497,7 @@
    "2 headings par blind + token — VM ~1 ghanta",
    "Naap + Navin ko (quality verdict unka) — 1 ghanta"
   ],
-  "kr": 97,
+  "kr": 101,
   "zr": "jab: 3.1/3.7 ke baad bhi script budget se upar",
   "kl": "sasta draft",
   "kx": [
@@ -5282,7 +5550,7 @@
    "Ek film ki awaaz par tulna — 1 ghanta",
    "Kharcha + register (paisa Navin ka) — 30 min"
   ],
-  "kr": 98,
+  "kr": 102,
   "zr": "jab: 2.7 bhasha",
   "kl": "transcription",
   "kx": [
@@ -5335,7 +5603,7 @@
    "Kitna ek jaisa (aankh se naap) — 1 ghanta",
    "Nateeja research register mein (L.21) — 30 min"
   ],
-  "kr": 99,
+  "kr": 103,
   "zr": "jab: 7.4 kahani wali film (licence pehle)",
   "kl": "ek jaisa character",
   "kx": [
@@ -5388,7 +5656,7 @@
    "GPU par chala kar naap — 2 ghante + GPU",
    "Kharcha aur quality + register — 1 ghanta"
   ],
-  "kr": 100,
+  "kr": 104,
   "zr": "jab: Navin GPU ka paisa tay karein",
   "kl": "apne model",
   "kx": [
@@ -5441,7 +5709,7 @@
    "Navin ki pasand (blind) — 30 min + Navin",
    "Nateeja research register mein (L.25) — 30 min"
   ],
-  "kr": 101,
+  "kr": 105,
   "zr": "jab: 2.3 ki film ek tareeke se kamzor lage",
   "kl": "kai dikhane ke tareeke",
   "kx": [
@@ -5494,7 +5762,7 @@
    "Test: golden par chup, bekaar chaal par laal — 1 ghanta",
    "Nateeja research register mein (L.26) — 30 min"
   ],
-  "kr": 102,
+  "kr": 106,
   "zr": "jab: 1.13 ke baad bhi bekaar chaal dikhe",
   "kl": "har chaal ka maksad",
   "kx": [
@@ -5547,7 +5815,7 @@
    "Writer ko de kar ek heading — VM ~30 min",
    "AI student ki samajh pehle-baad + register — 1 ghanta"
   ],
-  "kr": 103,
+  "kr": 107,
   "zr": "jab: 6.6 mein chhooti samajh mile",
   "kl": "kitaab se chhooti samajh",
   "kx": [
@@ -5598,7 +5866,7 @@
    "Suchi padhna (Baatein tab, P.1) — 15 min",
    "Har vichaar: kadam banao / rakho / Navin ko card — 15 min"
   ],
-  "kr": 104,
+  "kr": 108,
   "zr": "har mahine",
   "kl": "rakhe vichaar",
   "kx": [

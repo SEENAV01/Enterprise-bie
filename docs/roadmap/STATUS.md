@@ -311,6 +311,14 @@ chapter end to end, for the real baseline. Books and courses work only where a s
   gives for the line), the old-BIE root row, 54 libraries not in BIE without a licence line (now "not checked: check
   before adding"), two rules without a stage and nine NIYAM verdict rows without a code home (now each says there is
   none and names its demo or verdict). The build's check now has 26 counts over every list and every pointer, all 0.
+  **Every part of the goal has its steps (Navin, 23 December, 13:24: "aage ke har chhote se chhote aur bade se bade
+  kaam ke baare mein").** A new count checks that each part of the goal (script, film, game, notes, tutor, languages,
+  questions, voice, chapter opening, Summary and Exercises) has a needed step both among the 12.4.2 models and in
+  production. It found five gaps, now steps: 2.16 the chapter's opening, Summary and Exercises (first on Chapter 12,
+  whose opening had no script); 8.5 the chosen languages in production; 8.6 the whole book measured against the goal and
+  how Navin samples quality; 8.1 now carries tutor, questions and the opening/Summary/Exercises per chapter; and 0.7,
+  before each stage starts, its steps are worked out again from what the last stage taught, because the far steps
+  (R3-R5) rest on today's knowledge. 108 steps in order; 27 counts, all 0.
 - **The goal and three tracks (Navin, 21 December 2026; ROADMAP "Agreed on 21 December 2026").** A Class 11 Biology-length
   book end to end at his quality with a feature-rich experience, at most 50 % of the week's tokens (best 30 %) and at most
   72 hours (best 48) on today's setup. All work runs in three tracks: (1) production never stops (12.6 end to end now);

@@ -17,12 +17,12 @@ Har naya kaam shuru karne se pehle yahan dekho: bana hai? chala? kahan judega? (
 - Kitaab ke item alag-alag: Anumaanit galti aur uska check 600, Auzaar aur BIE haal 321, Nayi line kism 685, Chapter ka idea 252, Padhai ki khoj (reading finding) 211, Writer ke liye section item (jaal, galti, shart...) 441, Golden-film idea (TAIYAARI) 1187, 'Kitaab galat hai' daava, dobara jaancha (JAANCH) 307, Course (SUCHI) 30, Research disha aur observation 16 (poori suchi `kaam_register/books.json.gz`).
 - Artifacts: 134/134 ki kism aur kaam likha; verdict/card/blind/Astra hisse: 413; Astra ki baatein: 21.
 - Purana BIE: 26 packages aur 30 baaki folder, har ek ka faisla aur aage.
-- Hissa 2: 115/115 kadam ke chhote kadam (475); 115/115 kadam ke 'kaise use, kaise call, kab call, kya hoga'.
+- Hissa 2: 119/119 kadam ke chhote kadam (499); 119/119 kadam ke 'kaise use, kaise call, kab call, kya hoga'.
 - Har file ek line mein: 276/276 bie/brain + tools files ki Hinglish line; 141 kisi VM kaam mein pahunchti hain (import se). Functions jinka return code mein likha: 3599/3599.
 - Baatein (chat ke likhe record, memory, docs, Astra): 427 (AADHA 152, NAHI 75, BIE 44, KHULA 41, TAY 80, DEMO 16, ROKA 19); demos 39; libraries/models/programs/data 222 (BIE 72, AADHA 92, NAHI 49, KHULA 1, ROKA 8); niyam har jagah se 852.
 - Har function ki Hinglish line: 3599/3599 (bie/brain + tools; andar ke 245 chhote sahayak bhi, har ek ka code padh kar). Kaun bulata, import aur object ki class tak pakka (brain, tools, toolbox, model_gateway): code 3757, sirf test 96, Python/framework 97, koi nahi (saabit) 102, kul 4052; object ke method jinka bulana class tak saabit 138, naam se milte par saabit nahi 51, getattr se (data ke naam par) 17.
 - Recorded VM runs (23) mein sach mein chali bie/brain + tools files: 53 (file ka 'VM kaam' pahunch import se, 'sach mein chali' runs se).
-- Hissa 2 ke chhote kadam jinka apna 'kaise, kab' likha: 475/475; kism ke hisaab se: done 9, pr 18, code 301, navin 25, vm 37, test 25, regression 2, page 19, docs 6, research 28, retire 5.
+- Hissa 2 ke chhote kadam jinka apna 'kaise, kab' likha: 499/499; kism ke hisaab se: done 9, pr 18, code 311, navin 30, vm 43, test 25, regression 2, page 21, docs 7, research 28, retire 5.
 - Chat: Navin ki 22 December ki chat PDF (1,507 panne, T0–T3114) poori padhi gayi, 71 hisson mein; 23 December ko uske 2,196 notes-items ek-ek register se milaye (1,915 pehle se, 236 sirf jaankari, 45 naye). Usse milti baatein 'Baatein' mein (src "chat cNNN TNNNN"). Chat ke notes private hain, repo mein nahi.
 - Ab bhi andaaze par (saaf): 51 methods ka bulana sirf naam se mila (object list ya argument se aaya, class code se tay nahi), isliye 'koi nahi (saabit)' mein gine; getattr wale 17 (showplan op_*) plan ke data par chalte hain; 'VM kaam' pahunch import graph se, aur 'sach mein chali' sirf 23 recorded runs (21 December se) se.
 
@@ -30,6 +30,7 @@ Har naya kaam shuru karne se pehle yahan dekho: bana hai? chala? kahan judega? (
 
 Har suchi ka har khaana aur har khuli cheez ka aage ka ghar code ginta hai; sab 0 hon tabhi register 'poora' (Navin, 23 December 2026).
 
+- lakshya: hissa jiska zaroori kadam namune (R2) ya production (R5) mein nahi: **0**
 - doosri suchiyan: khaali khaana (faisle, purana BIE, libraries, saare niyam, NIYAM, files): **0**
 - faisle: tareekh nahi mili: **0**
 - files: Hissa 2 mein naam jo repo mein nahi (aur 'naya' nahi likha): **0**
@@ -2381,16 +2382,16 @@ Ek heading ka budget (aaj naapa vs lakshya ka hissa; lakshya ka bantwara Claude 
 | R0 Abhi: haath ka chhota kaam | 5 | 29 | 5.8 |
 | R1 12.6 poori (production nahi rukta) | 18 | 62 | 41.0 |
 | J Film ki jaanch (namune ki film se pehle) | 4 | 13 | 15.0 |
-| R2 Namune: 12.4.2 par har hissa (ek raasta) | 16 | 77 | 87.4 |
+| R2 Namune: 12.4.2 par har hissa (ek raasta) | 17 | 84 | 93.9 |
 | S Tezi aur kharcha: lakshya ke budget tak | 9 | 37 | 39.0 |
 | R3 Kitab, courses aur saancha-kit (namune jo maangein) | 8 | 34 | 42.8 |
 | Z Safai: jo bana par nahi chala, jodo ya hatao | 8 | 21 | 17.4 |
 | R4 Doosre vishay: 2-2 chapter (disha ke liye) | 6 | 37 | 56.5 |
-| R5 Production: Biology poori kitaab | 10 | 45 | 53.5 |
-| N Navin ke faisle aur hamesha chalne wale kaam | 1 | 4 | 5.5 |
+| R5 Production: Biology poori kitaab | 12 | 59 | 62.5 |
+| N Navin ke faisle aur hamesha chalne wale kaam | 2 | 7 | 7.8 |
 | L Research ideas: jab raaste ka koi kadam maange | 18 | 70 | 69.2 |
 | P Rakhe hue vichaar | 1 | 2 | 0.5 |
-| **Kul: zaroori raasta** | | | **359.0** |
+| **Kul: zaroori raasta** | | | **376.7** |
 | Jab mauka maange (L aur 'jab:' wale) | | | 74.8 |
 
 ### R0 Abhi: haath ka chhota kaam
@@ -3376,7 +3377,33 @@ Ek heading ka budget (aaj naapa vs lakshya ka hissa; lakshya ka bantwara Claude 
   3. pyq_math se numerical jawab — 1.5 ghante — *kaise:* pyq_math · *kab:* Usi PR mein
   4. Galat options galatfahmi bank se — 2 ghante — *kaise:* galatfahmi.json · *kab:* Jaanch ke baad
 
-#### 43. 2.9 · Namune se BIE: har hissa BIE khud banaye
+#### 43. 2.16 · Chapter ki shuruaat, Summary aur Exercises: namuna Chapter 12 par
+
+- **Kis cheez ke liye (lakshya se):** chapter ki shuruaat, Summary, Exercises
+- **Zaroori ya kab:** zaroori
+- **Kya karna hai:** Kitaab sirf headings nahi: har chapter ki shuruaat (opening), ant ka Summary aur Exercises bhi bachche tak jaane hain. Chapter 12 ke material mein opening ki script kisi ne nahi likhi. Teeno ka roop tay karna: opening = chapter ka sawaal aur kahani; Summary = bani filmon aur notes se revision (naya nahi); Exercises = NCERT ke abhyaas prashn sawaal bank mein aur unke hal.
+- **Kyon karna hai:** Lakshya 'kitaab end to end' mein opening, Summary, Exercises bhi aate hain; aaj kisi ka kadam nahi tha.
+- **Kaise use hoga:** Har chapter ke job mein 'opening', 'summary', 'exercises' hisse.
+- **Kahan use hoga:** Script + film + sawaal + notes
+- **Kahan lagega:** bie/brain/sawaal_banao.py, bie/brain/studio_book.py, .claude/skills/bie-script-writer/SKILL.md
+- **Kaise call hoga:** tools/vm_claude.py job (hissa: opening/summary/exercises).
+- **Kab call hoga:** 12.4.2 ke namunon ke baad, production se pehle.
+- **Usse kya hoga:** Poora chapter, sirf headings nahi.
+- **Daayra:** Har chapter
+- **Samay:** Claude ka kaam ~6.5 ghante (chhote kadam ka jod) + VM ~1 ghanta + Navin ka samay
+- **Kaise pata chalega:** Chapter 12 ki opening script aur film, Summary ka revision page aur Exercises ke sawaal-hal bane; Navin ka verdict.
+- **Saboot:** Chapter12_material (opening ki script kisi ne nahi likhi, 22 Dec); lakshya 21 Dec
+- **Kis par tika:** 2.1, 2.8
+- **Chhote kadam** (kaise · kab):
+  1. Writer skill mein opening/Summary/Exercises ka roop (niyam, gold se) — 1.5 ghante — *kaise:* bie-script-writer skill ki SKILL.md mein naya hissa · *kab:* 2.8 ke baad
+  2. Job mein 'hissa' field + test — 1 ghanta — *kaise:* tools/vm_claude.py job field + tests · *kab:* Skill ke saath
+  3. Chapter 12 opening script — VM ~20 min — *kaise:* VM Claude writer job · *kab:* Field ke baad
+  4. Opening ki film (kahani wala saancha) — VM ~40 min — *kaise:* Film job (kahani saancha) · *kab:* Script ke baad
+  5. Summary: bani filmon aur notes se revision page — 2 ghante — *kaise:* studio_book.py revision page · *kab:* Filmon ke baad
+  6. Exercises: NCERT prashn sawaal_suchi mein + hal — 2 ghante — *kaise:* sawaal_banao.py + sawaal_suchi.json · *kab:* Summary ke saath
+  7. Navin ka verdict (opening, Summary, Exercises) — Navin — *kaise:* Card · *kab:* Sab ban jaane par
+
+#### 44. 2.9 · Namune se BIE: har hissa BIE khud banaye
 
 - **Kis cheez ke liye (lakshya se):** har namuna BIE khud banaye (capability tabhi)
 - **Zaroori ya kab:** zaroori
@@ -3401,7 +3428,7 @@ Ek heading ka budget (aaj naapa vs lakshya ka hissa; lakshya ka bantwara Claude 
 
 ### S Tezi aur kharcha: lakshya ke budget tak
 
-#### 44. 3.1 · Lean writer majboot karke production mein
+#### 45. 3.1 · Lean writer majboot karke production mein
 
 - **Kis cheez ke liye (lakshya se):** script ka budget: lean writer production mein
 - **Zaroori ya kab:** zaroori
@@ -3427,7 +3454,7 @@ Ek heading ka budget (aaj naapa vs lakshya ka hissa; lakshya ka bantwara Claude 
   6. Naap ka saar — 30 min — *kaise:* Tokens + scores · *kab:* Review ke baad
   7. Navin ki haan → lean default — Navin — *kaise:* Card · *kab:* Saar ke baad
 
-#### 45. 3.7 · Kai headings ek call mein: script aur chhaya ke har call ka bojh ghatana
+#### 46. 3.7 · Kai headings ek call mein: script aur chhaya ke har call ka bojh ghatana
 
 - **Kis cheez ke liye (lakshya se):** script aur chhaya ka budget: kai headings ek call mein
 - **Zaroori ya kab:** zaroori
@@ -3451,7 +3478,7 @@ Ek heading ka budget (aaj naapa vs lakshya ka hissa; lakshya ka bantwara Claude 
   4. 3 headings par blind — VM ~1 ghanta — *kaise:* Ek chapter ki 3 headings ka job · *kab:* Code ke baad
   5. Naap: token, samay, quality — 30 min — *kaise:* SUMMARY turn_log + blind page · *kab:* Job ke baad
 
-#### 46. 3.2 · Film plan aur place ke token kam (formats pehle se)
+#### 47. 3.2 · Film plan aur place ke token kam (formats pehle se)
 
 - **Kis cheez ke liye (lakshya se):** film ka budget: plan aur jagah ke token
 - **Zaroori ya kab:** zaroori
@@ -3473,7 +3500,7 @@ Ek heading ka budget (aaj naapa vs lakshya ka hissa; lakshya ka bantwara Claude 
   2. Ek heading par plan+place token naap — VM 1 ghanta — *kaise:* Ek heading par plan + place ke token naapna (SUMMARY turn_log) · *kab:* PR merge ke baad
   3. Turn log se fark — 30 min — *kaise:* Turn log se pehle-baad ka farak · *kab:* Naap ke baad
 
-#### 47. 3.3 · Game ka AI review code se kam
+#### 48. 3.3 · Game ka AI review code se kam
 
 - **Kis cheez ke liye (lakshya se):** game ka budget: AI review code se
 - **Zaroori ya kab:** zaroori
@@ -3496,7 +3523,7 @@ Ek heading ka budget (aaj naapa vs lakshya ka hissa; lakshya ka bantwara Claude 
   3. AI review sirf nayi kism par — 1.5 ghante — *kaise:* vm_claude_khel · *kab:* Usi PR mein
   4. Ek game par review 0 ka job — VM ~1 ghanta — *kaise:* Job · *kab:* Code ke baad
 
-#### 48. 2.15 · 10th-pass review ki code parat
+#### 49. 2.15 · 10th-pass review ki code parat
 
 - **Kis cheez ke liye (lakshya se):** review ka budget: 10th-pass review pehle code
 - **Zaroori ya kab:** zaroori
@@ -3518,7 +3545,7 @@ Ek heading ka budget (aaj naapa vs lakshya ka hissa; lakshya ka bantwara Claude 
   2. Report — 1 ghanta — *kaise:* Report: code ne kya pakda, AI ko kya bheja · *kab:* Usi job mein
   3. Test — 1 ghanta — *kaise:* tests/test_studio_student.py · *kab:* PR merge se pehle
 
-#### 49. A.7 · Almaari ek card format: line, verdict, kyun; ek index; librarian
+#### 50. A.7 · Almaari ek card format: line, verdict, kyun; ek index; librarian
 
 - **Kis cheez ke liye (lakshya se):** film ka budget: almaari se dobara istemal
 - **Zaroori ya kab:** zaroori
@@ -3542,7 +3569,7 @@ Ek heading ka budget (aaj naapa vs lakshya ka hissa; lakshya ka bantwara Claude 
   4. Librarian report: chahiye / hai / milta-julta — 2 ghante — *kaise:* Naya function · *kab:* Index ke baad
   5. 11.6.3a shelf ko naye card par — 1 ghanta — *kaise:* Data · *kab:* Report ke baad
 
-#### 50. A.1 · Tasveer ka budget (ankahi 1)
+#### 51. A.1 · Tasveer ka budget (ankahi 1)
 
 - **Kis cheez ke liye (lakshya se):** tasveer ka budget naap
 - **Zaroori ya kab:** zaroori
@@ -3563,7 +3590,7 @@ Ek heading ka budget (aaj naapa vs lakshya ka hissa; lakshya ka bantwara Claude 
   1. Plan ki image limit naapo — 30 min — *kaise:* Codex plan ki image limit (SUMMARY usage) naapna · *kab:* Agli kitaab se pehle
   2. Almaari reuse % — 30 min — *kaise:* Almaari se dobara istemal % (picture_library) · *kab:* Naap ke saath
 
-#### 51. 1.16 · Chitra kaarkhana: pehle sketch, phir tasveer
+#### 52. 1.16 · Chitra kaarkhana: pehle sketch, phir tasveer
 
 - **Kis cheez ke liye (lakshya se):** tasveer pehli baar sahi: pehle sketch
 - **Zaroori ya kab:** zaroori
@@ -3588,7 +3615,7 @@ Ek heading ka budget (aaj naapa vs lakshya ka hissa; lakshya ka bantwara Claude 
   5. aankh se milan: bani tasveer sketch ke hisson se mili? — 1.5 ghante — *kaise:* aankh.parts vs sketch dibbe · *kab:* Tasveer aane ke baad
   6. Pehle-baad naap: dobara banaayi gayi tasveerein kitni ghati — 30 min — *kaise:* Job SUMMARY se · *kab:* Usi din
 
-#### 52. A.3 · Sirf badla hua dobara bane (ankahi 4)
+#### 53. A.3 · Sirf badla hua dobara bane (ankahi 4)
 
 - **Kis cheez ke liye (lakshya se):** samay: sirf badla hua dobara bane
 - **Zaroori ya kab:** zaroori
@@ -3611,7 +3638,7 @@ Ek heading ka budget (aaj naapa vs lakshya ka hissa; lakshya ka bantwara Claude 
 
 ### R3 Kitab, courses aur saancha-kit (namune jo maangein)
 
-#### 53. 6.1 · Biology ka hissa SAB 2d (Raasta 1c se pehle)
+#### 54. 6.1 · Biology ka hissa SAB 2d (Raasta 1c se pehle)
 
 - **Kis cheez ke liye (lakshya se):** Biology kitaab ke registers poore
 - **Zaroori ya kab:** zaroori
@@ -3636,7 +3663,7 @@ Ek heading ka budget (aaj naapa vs lakshya ka hissa; lakshya ka bantwara Claude 
   5. R10 qualifiers, R14 rang_kunji — 1.5 ghante — *kaise:* Registers · *kab:* Usi stage mein
   6. 19 khakon ki galtiyon par pakad % — 1 ghanta — *kaise:* Naap · *kab:* Code ke baad
 
-#### 54. 6.6 · Writer ke 441 section items aur 84 asli kitaab galtiyan: script ne sach mein sambhala?
+#### 55. 6.6 · Writer ke 441 section items aur 84 asli kitaab galtiyan: script ne sach mein sambhala?
 
 - **Kis cheez ke liye (lakshya se):** kitaab ki galtiyan script ne sach mein sambhali
 - **Zaroori ya kab:** zaroori
@@ -3658,7 +3685,7 @@ Ek heading ka budget (aaj naapa vs lakshya ka hissa; lakshya ka bantwara Claude 
   2. Chapter 12 ki 9 scripts par naap — 1 ghanta — *kaise:* Chapter 12 ki 9 scripts par naap · *kab:* Code ke baad
   3. Writer ko chhoote item ka sandesh — 1 ghanta — *kaise:* Writer ko chhoote item ka sandesh (vm_claude self-check) · *kab:* Naap ke baad
 
-#### 55. 6.8 · Biology ke saanche: kaunse saanche, kitne chapter ka kaam, kis kram mein
+#### 56. 6.8 · Biology ke saanche: kaunse saanche, kitne chapter ka kaam, kis kram mein
 
 - **Kis cheez ke liye (lakshya se):** Biology ke saanche: suchi aur kram (production films code se)
 - **Zaroori ya kab:** zaroori
@@ -3684,7 +3711,7 @@ Ek heading ka budget (aaj naapa vs lakshya ka hissa; lakshya ka bantwara Claude 
   6. Doosra saancha: sach jaanch + mutation test — 1.5 ghante — *kaise:* gyaan/sach + mutation · *kab:* PR se pehle
   7. saancha.find(heading) + test — 1 ghanta — *kaise:* saancha.find + tests · *kab:* Usi PR mein
 
-#### 56. 6.7 · Jaanch library: SymPy, Pint, Z3 aur data sources
+#### 57. 6.7 · Jaanch library: SymPy, Pint, Z3 aur data sources
 
 - **Kis cheez ke liye (lakshya se):** jaanch library: units aur samikaran
 - **Zaroori ya kab:** zaroori
@@ -3709,7 +3736,7 @@ Ek heading ka budget (aaj naapa vs lakshya ka hissa; lakshya ka bantwara Claude 
   5. Tests (samikaran) — 1 ghanta — *kaise:* tests · *kab:* Usi PR mein
   6. Z3 ka faisla: shartein takraayein tabhi — 15 min (note) — *kaise:* Register mein · *kab:* Zaroorat dikhe tab
 
-#### 57. 6.3 · Data aur libraries (SAB 2d iii: 45)
+#### 58. 6.3 · Data aur libraries (SAB 2d iii: 45)
 
 - **Kis cheez ke liye (lakshya se):** Biology ke data aur libraries licence ke saath
 - **Zaroori ya kab:** zaroori
@@ -3732,7 +3759,7 @@ Ek heading ka budget (aaj naapa vs lakshya ka hissa; lakshya ka bantwara Claude 
   3. Test: licence ke bina almaari entry na jude — 30 min — *kaise:* tests · *kab:* Usi PR mein
   4. Us data wali pehli film — VM ~40 min — *kaise:* Film job · *kab:* PR ke baad
 
-#### 58. 6.4 · Courses ko (a)–(d) tak
+#### 59. 6.4 · Courses ko (a)–(d) tak
 
 - **Kis cheez ke liye (lakshya se):** courses se wahi jo namune maangein
 - **Zaroori ya kab:** zaroori
@@ -3755,7 +3782,7 @@ Ek heading ka budget (aaj naapa vs lakshya ka hissa; lakshya ka bantwara Claude 
   3. Sabse chhota experiment — 2 ghante — *kaise:* Script/demo · *kab:* Padhne ke baad
   4. Naap + register entry (fail bhi) — 30 min — *kaise:* SEEKH_LOG · *kab:* Experiment ke baad
 
-#### 59. A.2 · Awaaz ka budget aur uchcharan-kosh (ankahi 2)
+#### 60. A.2 · Awaaz ka budget aur uchcharan-kosh (ankahi 2)
 
 - **Kis cheez ke liye (lakshya se):** awaaz: uchcharan-kosh aur samay
 - **Zaroori ya kab:** zaroori
@@ -3776,7 +3803,7 @@ Ek heading ka budget (aaj naapa vs lakshya ka hissa; lakshya ka bantwara Claude 
   1. Uchharan-kosh kitaab bhar mein — 2 ghante — *kaise:* uchharan.py: kitaab bhar ka uchcharan-kosh · *kab:* Awaaz banane se pehle
   2. 90 ghante narration ka samay/kharcha — 1 ghanta — *kaise:* 90 ghante narration ka samay/kharcha andaaza (VM voice) · *kab:* Kosh ke baad
 
-#### 60. A.5 · Model badle to entry test (ankahi 13)
+#### 61. A.5 · Model badle to entry test (ankahi 13)
 
 - **Kis cheez ke liye (lakshya se):** model ya plan badle to entry test
 - **Zaroori ya kab:** zaroori
@@ -3799,7 +3826,7 @@ Ek heading ka budget (aaj naapa vs lakshya ka hissa; lakshya ka bantwara Claude 
 
 ### Z Safai: jo bana par nahi chala, jodo ya hatao
 
-#### 61. 5.1 · Script stage ke registers chalne ka saboot
+#### 62. 5.1 · Script stage ke registers chalne ka saboot
 
 - **Kis cheez ke liye (lakshya se):** script ke registers sach mein chalte hain
 - **Zaroori ya kab:** zaroori
@@ -3821,7 +3848,7 @@ Ek heading ka budget (aaj naapa vs lakshya ka hissa; lakshya ka bantwara Claude 
   2. Na chale register ko wire (vm_claude/script_writer_check) — 1 ghanta har ek — *kaise:* Na chala register vm_claude.write_jaanch / script_writer_check mein jodna · *kab:* ISTEMAL padhne ke baad
   3. Register mein haal badlo — 10 min — *kaise:* Register mein haal badalna (docs PR) · *kab:* Wire hone ke baad
 
-#### 62. 5.4 · Samajh stage ka purana loop (understanding, naksha, lesson, soul, explanations, level, prerequisites, runner, cards)
+#### 63. 5.4 · Samajh stage ka purana loop (understanding, naksha, lesson, soul, explanations, level, prerequisites, runner, cards)
 
 - **Kis cheez ke liye (lakshya se):** samajh stage ka purana loop: chalao ya hatao
 - **Zaroori ya kab:** zaroori
@@ -3843,7 +3870,7 @@ Ek heading ka budget (aaj naapa vs lakshya ka hissa; lakshya ka bantwara Claude 
   2. lesson.py retire note — 30 min — *kaise:* lesson.py par retired note · *kab:* Navin ke faisle ke baad
   3. explanations library naye writer se — 2 ghante — *kaise:* explanations library naye writer ko dena (skill ke raaste) · *kab:* Job ke baad
 
-#### 63. 5.2 · Purana dikhane ka engine (Oct–Nov) ka faisla
+#### 64. 5.2 · Purana dikhane ka engine (Oct–Nov) ka faisla
 
 - **Kis cheez ke liye (lakshya se):** purana dikhane ka engine: ek raasta
 - **Zaroori ya kab:** zaroori
@@ -3864,7 +3891,7 @@ Ek heading ka budget (aaj naapa vs lakshya ka hissa; lakshya ka bantwara Claude 
   1. Har file ka live/reuse/retired faisla — 2 ghante — *kaise:* Har purani dikhane wali file: live / reuse / retired (TARAZU ke hisaab se) · *kab:* Navin ke faisle ke baad, ek baar
   2. TARAZU + engines.RETIRED_MODULES note — 1 ghanta — *kaise:* TARAZU.md + engines.RETIRED_MODULES mein note · *kab:* Faisle ke turant baad
 
-#### 64. 5.3 · Purane game aur notes rasta
+#### 65. 5.3 · Purane game aur notes rasta
 
 - **Kis cheez ke liye (lakshya se):** purane game aur notes: ek raasta
 - **Zaroori ya kab:** zaroori
@@ -3885,7 +3912,7 @@ Ek heading ka budget (aaj naapa vs lakshya ka hissa; lakshya ka bantwara Claude 
   1. Purane game/notes se kaam ki cheez (teen gehraai, source pages) — 1 ghanta — *kaise:* Purane game/notes se kaam ki cheez (teen gehraai, source pages) nikal kar naye mein · *kab:* Ek baar, safai ke din
   2. Baaki retired note — 1 ghanta — *kaise:* Baaki files par retired note + TARAZU · *kab:* Navin ke faisle ke baad
 
-#### 65. 5.5 · Chhoti cheezein: graph_data, part_bend, film_review, dikhana, band, cost, PYQ lab
+#### 66. 5.5 · Chhoti cheezein: graph_data, part_bend, film_review, dikhana, band, cost, PYQ lab
 
 - **Kis cheez ke liye (lakshya se):** chhoti purani files ka faisla
 - **Zaroori ya kab:** zaroori
@@ -3905,7 +3932,7 @@ Ek heading ka budget (aaj naapa vs lakshya ka hissa; lakshya ka bantwara Claude 
 - **Chhote kadam** (kaise · kab):
   1. Har chhoti file ka faisla (graph_data, part_bend, film_review, dikhana, band, cost, PYQ) — 2 ghante — *kaise:* Har chhoti file (graph_data, part_bend, film_review, dikhana, band, cost, PYQ) ka faisla, har ek ka chhota PR · *kab:* Jab us hisse ki zaroorat ho, ya safai ke din
 
-#### 66. 5.6 · 22 functions jinhe koi nahi bulata, 61 jinhe sirf tests bulate
+#### 67. 5.6 · 22 functions jinhe koi nahi bulata, 61 jinhe sirf tests bulate
 
 - **Kis cheez ke liye (lakshya se):** bina bulaye functions ka faisla
 - **Zaroori ya kab:** zaroori
@@ -3927,7 +3954,7 @@ Ek heading ka budget (aaj naapa vs lakshya ka hissa; lakshya ka bantwara Claude 
   2. 61 sirf-test wale: production mein kahan lagne the, dekho — 30 min — *kaise:* 61 sirf-test wale: production mein kahan lagne the (PR ka maksad dekh kar) · *kab:* Usi din
   3. Har ek ka faisla: jodo / rakho / retired note — 20 min — *kaise:* Har ek: jodo / rakho / retired note (Navin ko card jahan hatana) · *kab:* Padhne ke baad
 
-#### 67. 5.7 · Purane Sections 1–18 ke 26 packages: TARAZU ke faisle aaj ke hisaab se
+#### 68. 5.7 · Purane Sections 1–18 ke 26 packages: TARAZU ke faisle aaj ke hisaab se
 
 - **Kis cheez ke liye (lakshya se):** purane Sections 1–18 ka faisla
 - **Zaroori ya kab:** zaroori
@@ -3950,7 +3977,7 @@ Ek heading ka budget (aaj naapa vs lakshya ka hissa; lakshya ka bantwara Claude 
   3. Naya faisla + Navin ke liye card jahan retire — 1.5 ghante — *kaise:* Naya faisla; retire wale par Navin ko card · *kab:* Tulna ke baad
   4. Docs PR — 30 min — *kaise:* Docs PR (TARAZU + register) · *kab:* Faisle ke baad
 
-#### 68. 5.8 · graph_data ka galat curve (temperature → Biology curve)
+#### 69. 5.8 · graph_data ka galat curve (temperature → Biology curve)
 
 - **Kis cheez ke liye (lakshya se):** graph ki galat curve (doosre vishay se pehle)
 - **Zaroori ya kab:** zaroori
@@ -3974,7 +4001,7 @@ Ek heading ka budget (aaj naapa vs lakshya ka hissa; lakshya ka bantwara Claude 
 
 ### R4 Doosre vishay: 2-2 chapter (disha ke liye)
 
-#### 69. 6.2 · Line kinds per subject (SAB 2d iv: 936) chhaya ke sawaalon mein
+#### 70. 6.2 · Line kinds per subject (SAB 2d iv: 936) chhaya ke sawaalon mein
 
 - **Kis cheez ke liye (lakshya se):** har vishay ki line kismein
 - **Zaroori ya kab:** zaroori
@@ -3998,7 +4025,7 @@ Ek heading ka budget (aaj naapa vs lakshya ka hissa; lakshya ka bantwara Claude 
   4. Baaki kinds — 2 ghante (har 3 kinds) — *kaise:* Writer · *kab:* Usi hafte
   5. Us subject ki golden heading par test — 1.5 ghante — *kaise:* tests · *kab:* Code ke baad
 
-#### 70. 6.5 · Khaka ke 172 auzaar jo ab bhi MISSING
+#### 71. 6.5 · Khaka ke 172 auzaar jo ab bhi MISSING
 
 - **Kis cheez ke liye (lakshya se):** khake ke MISSING auzaar vishay ke kram mein
 - **Zaroori ya kab:** zaroori
@@ -4020,7 +4047,7 @@ Ek heading ka budget (aaj naapa vs lakshya ka hissa; lakshya ka bantwara Claude 
   2. 172 ko subject + TAIYAARI kram mein — 1 ghanta — *kaise:* 172 MISSING ko subject + TAIYAARI kram mein lagana · *kab:* Jaanch ke baad
   3. Har subject ke pehle chapter ki suchi mein — 30 min — *kaise:* Har subject ke pehle chapter ki zaroorat suchi mein daalna · *kab:* Kram ke baad
 
-#### 71. 7.1 · Physics: graph aur asli niyam se chalti cheezein
+#### 72. 7.1 · Physics: graph aur asli niyam se chalti cheezein
 
 - **Kis cheez ke liye (lakshya se):** Physics ki disha
 - **Zaroori ya kab:** zaroori
@@ -4047,7 +4074,7 @@ Ek heading ka budget (aaj naapa vs lakshya ka hissa; lakshya ka bantwara Claude 
   7. Claude ka namuna: Physics ki ek heading — 2 ghante — *kaise:* Labelled demo · *kab:* Engine ke baad
   8. Navin ka verdict (Physics namuna) — Navin — *kaise:* Card · *kab:* Namune ke baad
 
-#### 72. 7.2 · Chemistry: banawat aur reaction
+#### 73. 7.2 · Chemistry: banawat aur reaction
 
 - **Kis cheez ke liye (lakshya se):** Chemistry ki disha
 - **Zaroori ya kab:** zaroori
@@ -4072,7 +4099,7 @@ Ek heading ka budget (aaj naapa vs lakshya ka hissa; lakshya ka bantwara Claude 
   5. Claude ka namuna: Chemistry ki ek heading — 2 ghante — *kaise:* Labelled demo · *kab:* Code ke baad
   6. Navin ka verdict (Chemistry namuna) — Navin — *kaise:* Card · *kab:* Namune ke baad
 
-#### 73. 7.3 · Geography: naksha aur hawa-paani
+#### 74. 7.3 · Geography: naksha aur hawa-paani
 
 - **Kis cheez ke liye (lakshya se):** Geography ki disha
 - **Zaroori ya kab:** zaroori
@@ -4098,7 +4125,7 @@ Ek heading ka budget (aaj naapa vs lakshya ka hissa; lakshya ka bantwara Claude 
   6. Claude ka namuna: Geography ki ek heading — 2 ghante — *kaise:* Labelled demo · *kab:* Engine ke baad
   7. Navin ka verdict (Geography namuna) — Navin — *kaise:* Card · *kab:* Namune ke baad
 
-#### 74. 7.4 · Baaki vishay (economics, itihaas, polity, maths) aur har vishay ki 'padhane ki kitaab'
+#### 75. 7.4 · Baaki vishay (economics, itihaas, polity, maths) aur har vishay ki 'padhane ki kitaab'
 
 - **Kis cheez ke liye (lakshya se):** baaki vishay ki disha
 - **Zaroori ya kab:** zaroori
@@ -4127,7 +4154,7 @@ Ek heading ka budget (aaj naapa vs lakshya ka hissa; lakshya ka bantwara Claude 
 
 ### R5 Production: Biology poori kitaab
 
-#### 75. 9.3 · Suraksha aur backup production se pehle: Phase 4 suchi, nateejon ka alag repo, disaster recovery
+#### 76. 9.3 · Suraksha aur backup production se pehle: Phase 4 suchi, nateejon ka alag repo, disaster recovery
 
 - **Kis cheez ke liye (lakshya se):** production se pehle suraksha aur backup
 - **Zaroori ya kab:** zaroori
@@ -4151,7 +4178,7 @@ Ek heading ka budget (aaj naapa vs lakshya ka hissa; lakshya ka bantwara Claude 
   4. Restore ka ek abhyaas — 2 ghante — *kaise:* vault restore · *kab:* DR suchi ke baad
   5. Navin ke faisle (cards) — Navin — *kaise:* Cards · *kab:* Har bindu taiyaar hone par
 
-#### 76. 3.6 · Sutradhar: kitaab se jobs khud
+#### 77. 3.6 · Sutradhar: kitaab se jobs khud
 
 - **Kis cheez ke liye (lakshya se):** samay ka budget: kitaab se jobs khud, do workers
 - **Zaroori ya kab:** zaroori
@@ -4176,7 +4203,7 @@ Ek heading ka budget (aaj naapa vs lakshya ka hissa; lakshya ka bantwara Claude 
   5. Security review (VM runner) — 30 min + Navin ki haan — *kaise:* Card · *kab:* Code ke baad
   6. Ek chapter bina haath ke — VM — *kaise:* Job · *kab:* Haan ke baad
 
-#### 77. A.4 · Navin ka review load (ankahi 7) aur progress page (ankahi 17)
+#### 78. A.4 · Navin ka review load (ankahi 7) aur progress page (ankahi 17)
 
 - **Kis cheez ke liye (lakshya se):** Navin ka review load aur progress page
 - **Zaroori ya kab:** zaroori
@@ -4199,7 +4226,7 @@ Ek heading ka budget (aaj naapa vs lakshya ka hissa; lakshya ka bantwara Claude 
   3. Progress page: HTML — 2 ghante — *kaise:* Artifact · *kab:* Data ke baad
   4. 12.x par chalana — 30 min — *kaise:* Run · *kab:* Page ke baad
 
-#### 78. A.6 · Film page ka size aur storage (ankahi 11, 12)
+#### 79. A.6 · Film page ka size aur storage (ankahi 11, 12)
 
 - **Kis cheez ke liye (lakshya se):** film page ka size aur storage
 - **Zaroori ya kab:** zaroori
@@ -4220,7 +4247,7 @@ Ek heading ka budget (aaj naapa vs lakshya ka hissa; lakshya ka bantwara Claude 
   1. 20 minute HTML ka size — 30 min — *kaise:* 20 minute film ke HTML ka size naapna · *kab:* Agli lambi film par
   2. Storage plan (paisa Navin) — 30 min — *kaise:* Storage plan (paisa Navin ka faisla, card) · *kab:* Naap ke baad
 
-#### 79. L.22 · Data bank: har run ka record, training default 'nahi'
+#### 80. L.22 · Data bank: har run ka record, training default 'nahi'
 
 - **Kis cheez ke liye (lakshya se):** har run ka record data bank mein
 - **Zaroori ya kab:** zaroori
@@ -4243,7 +4270,7 @@ Ek heading ka budget (aaj naapa vs lakshya ka hissa; lakshya ka bantwara Claude 
   3. Kuch bahar to nahi gaya: jaanch — 30 min — *kaise:* Test · *kab:* Usi PR mein
   4. Pichhle runs ka index taaza — 30 min — *kaise:* data_bank · *kab:* PR ke baad
 
-#### 80. 9.2 · Navin ke verdict machine record mein (haan/na + kaaran)
+#### 81. 9.2 · Navin ke verdict machine record mein (haan/na + kaaran)
 
 - **Kis cheez ke liye (lakshya se):** har verdict machine record mein
 - **Zaroori ya kab:** zaroori
@@ -4266,7 +4293,7 @@ Ek heading ka budget (aaj naapa vs lakshya ka hissa; lakshya ka bantwara Claude 
   3. Data bank index mein jodna — 1 ghanta — *kaise:* tools/data_bank.py index mein jodna (private) · *kab:* Chhaantne ke baad
   4. Aage har verdict par khud — 30 min — *kaise:* Aage har verdict par khud likhna · *kab:* Har verdict ke turant baad
 
-#### 81. 8.1 · Biology chapter dar chapter
+#### 82. 8.1 · Biology chapter dar chapter
 
 - **Kis cheez ke liye (lakshya se):** Biology chapter dar chapter
 - **Zaroori ya kab:** zaroori
@@ -4279,7 +4306,7 @@ Ek heading ka budget (aaj naapa vs lakshya ka hissa; lakshya ka bantwara Claude 
 - **Kab call hoga:** Charan 1–3 ke baad.
 - **Usse kya hoga:** Biology ka poora course.
 - **Daayra:** 19 chapter
-- **Samay:** Claude ka kaam ~4 ghante (chhote kadam ka jod) + VM ~1 ghanta. Pehle ka andaaza (calendar, intezaar aur dobara kaam samet): Aaj ke naap se ~5 ghante aur ~5% hafta ek heading; lakshya ke liye 20× kam chahiye.
+- **Samay:** Claude ka kaam ~4 ghante (chhote kadam ka jod) + VM ~2 ghante + Navin ka samay. Pehle ka andaaza (calendar, intezaar aur dobara kaam samet): Aaj ke naap se ~5 ghante aur ~5% hafta ek heading; lakshya ke liye 20× kam chahiye.
 - **Kaise pata chalega:** Har chapter ka naap.
 - **Saboot:** Lakshya
 - **Kis par tika:** Charan 1–3
@@ -4288,9 +4315,61 @@ Ek heading ka budget (aaj naapa vs lakshya ka hissa; lakshya ka bantwara Claude 
   2. Chhaya + films — VM — *kaise:* Tags + film jobs · *kab:* Script ke baad
   3. Game + notes — VM — *kaise:* Khel + book jobs · *kab:* Filmon ke baad
   4. Claude ki jaanch (har heading ~10 min) — 1–2 ghante — *kaise:* for_navin + frames · *kab:* Jobs ke baad
-  5. Seekh → BIE PR — 2 ghante — *kaise:* Code/skill · *kab:* Har chapter ke ant mein
+  5. Chapter ki shuruaat, Summary, Exercises (2.16 ka raasta) — VM ~1 ghanta — *kaise:* Opening/summary/exercises jobs · *kab:* Headings ke baad
+  6. Tutor ka data (tap, doubt) aur sawaal bank (2.6, 2.8) — VM — *kaise:* Tutor + sawaal jobs · *kab:* Game aur notes ke saath
+  7. Navin ki quality jaanch: chapter ki 1–2 heading (8.6) — Navin — *kaise:* Card · *kab:* Claude ki jaanch ke baad
+  8. Seekh → BIE PR — 2 ghante — *kaise:* Code/skill · *kab:* Har chapter ke ant mein
 
-#### 82. 8.2 · Unseen Chapter Challenge (Class 12)
+#### 83. 8.5 · Bhashaein production mein: Navin ki chuni bhashaon mein poora chapter
+
+- **Kis cheez ke liye (lakshya se):** chuni bhashaon mein poora chapter
+- **Zaroori ya kab:** zaroori
+- **Kya karna hai:** 2.7 ek bhasha ka raasta banata hai. Production mein har chuni bhasha: script aur labels, awaaz, subtitles, timing, lipi aur font; har bhasha ki quality jaanch aur awaaz ka kharcha.
+- **Kyon karna hai:** Lakshya mein 'bhashaein'; BIE chhe bhashaon ke liye (CLAUDE.md).
+- **Kaise use hoga:** Chapter job ke baad har bhasha ka dub job.
+- **Kahan use hoga:** Script + awaaz + film + notes
+- **Kahan lagega:** bie/brain/studio_dub.py
+- **Kaise call hoga:** bie/brain/studio_dub.py (2.7 ka raasta) har bhasha.
+- **Kab call hoga:** Pehla Biology chapter bante hi.
+- **Usse kya hoga:** Ek kitaab kai bhashaon mein.
+- **Daayra:** Poori kitaab
+- **Samay:** Claude ka kaam ~6.5 ghante (chhote kadam ka jod) + VM ~1 ghanta + Navin ka samay
+- **Kaise pata chalega:** Ek chapter har chuni bhasha mein bana; har bhasha ka ek namuna Navin ne dekha; kharcha naapa.
+- **Saboot:** CLAUDE.md (six languages); lakshya 21 Dec
+- **Kis par tika:** 2.7, 8.1
+- **Chhote kadam** (kaise · kab):
+  1. Bhashaein aur unka kram Navin se (card) — Navin — *kaise:* Card · *kab:* Pehle Biology chapter ke baad
+  2. Har lipi ka font aur screen jagah jaanch — 2 ghante — *kaise:* Lipi namuna frames + film_look · *kab:* Bhasha chunte hi
+  3. Doosri bhasha: script, labels, timing (2.7 ka raasta) — 1.5 ghante — *kaise:* studio_dub.py · *kab:* Font ke baad
+  4. Teesri bhasha se aage: wahi job, Claude jaanch — 1 ghanta har bhasha — *kaise:* studio_dub.py job · *kab:* Har nayi bhasha
+  5. Awaaz aur subtitles har bhasha — VM ~1 ghanta har bhasha — *kaise:* VM awaaz job · *kab:* Script ke baad
+  6. Quality jaanch: ulta anuvaad (back-translation) + Navin ka namuna — 1.5 ghante — *kaise:* Ulta anuvaad script + Navin namuna · *kab:* Har bhasha ke baad
+  7. Awaaz ka kharcha naap (paisa Navin ka) — 30 min — *kaise:* istemal naap · *kab:* Pehli bhasha ke baad
+
+#### 84. 8.6 · Poori kitaab ka naap lakshya se, aur Navin ki quality jaanch ka tareeka
+
+- **Kis cheez ke liye (lakshya se):** poori kitaab ka naap aur Navin ki jaanch
+- **Zaroori ya kab:** zaroori
+- **Kya karna hai:** Har chapter ke baad 3.5 ka naap jodkar poori kitaab ka kul: hafte ke token ka %, ghante; lakshya (≤50%, ≤72 ghante) se doori aur kya ghatana. Navin har heading nahi dekh sakte: har chapter se 1–2 heading ka namuna unke verdict ke liye, baaki Claude ki jaanch.
+- **Kyon karna hai:** Lakshya tabhi poora jab poori kitaab naapi jaaye; Navin ki quality ka verdict poori kitaab par chahiye.
+- **Kaise use hoga:** Har chapter ke ant mein naap jodna; namuna Navin ko.
+- **Kahan use hoga:** Sab
+- **Kahan lagega:** tools/istemal.py (naap) + register ka naap page
+- **Kaise call hoga:** tools/istemal.py (kitaab ka kul).
+- **Kab call hoga:** Har chapter ke baad, aur kitaab ke ant mein.
+- **Usse kya hoga:** Pata chale lakshya mila ya nahi, aur kahan ghatana.
+- **Daayra:** Poori kitaab
+- **Samay:** Claude ka kaam ~2.5 ghante (chhote kadam ka jod) + Navin ka samay
+- **Kaise pata chalega:** Kitaab ka kul token % aur ghante ek page par, lakshya ke saamne; har chapter ka Navin namuna aur verdict.
+- **Saboot:** Lakshya 21 Dec 10:08; 3.5 ka heading naap
+- **Kis par tika:** 3.5, 8.1
+- **Chhote kadam** (kaise · kab):
+  1. Chapter ka naap kitaab ke kul mein jodna — 30 min — *kaise:* tools/istemal.py · *kab:* Har chapter ke ant
+  2. Kitaab ka page: token %, ghante, lakshya se doori — 1 ghanta — *kaise:* Register naap page · *kab:* Pehle chapter ke baad
+  3. Navin ke namune ka tareeka: har chapter ki 1–2 heading (card) — 30 min + Navin — *kaise:* Card · *kab:* Pehle chapter se
+  4. Lakshya se upar ho to kya ghatana (kadam chunna) — 1 ghanta — *kaise:* Register kram · *kab:* Jab lakshya se upar
+
+#### 85. 8.2 · Unseen Chapter Challenge (Class 12)
 
 - **Kis cheez ke liye (lakshya se):** Unseen Chapter Challenge
 - **Zaroori ya kab:** zaroori
@@ -4313,7 +4392,7 @@ Ek heading ka budget (aaj naapa vs lakshya ka hissa; lakshya ka bantwara Claude 
   3. Rehearsal ki seekh PR — 2 ghante — *kaise:* Code · *kab:* Rehearsal ke baad
   4. band.py ka taala Navin ke kehne par; Class 12 run — VM — *kaise:* Job · *kab:* Navin kahein tab
 
-#### 83. 8.3 · App aur Koncepto ke liye output: phone, tablet, TV packing; Shorts/Reels; 3D/2.5D/2D fallback
+#### 86. 8.3 · App aur Koncepto ke liye output: phone, tablet, TV packing; Shorts/Reels; 3D/2.5D/2D fallback
 
 - **Kis cheez ke liye (lakshya se):** app ke liye packing
 - **Zaroori ya kab:** zaroori
@@ -4338,7 +4417,7 @@ Ek heading ka budget (aaj naapa vs lakshya ka hissa; lakshya ka bantwara Claude 
   5. Shorts/Reels code se ek chapter — 2 ghante — *kaise:* film_render · *kab:* Package ke baad
   6. Koncepto ke liye kya chahiye (card) — Navin — *kaise:* Card · *kab:* Package ke saath
 
-#### 84. 8.4 · Aage ke star aur kitaabein: Class 6–12, UGC NET, competitive; Hindi kitaab
+#### 87. 8.4 · Aage ke star aur kitaabein: Class 6–12, UGC NET, competitive; Hindi kitaab
 
 - **Kis cheez ke liye (lakshya se):** aage ke star aur kitaabein
 - **Zaroori ya kab:** zaroori
@@ -4364,7 +4443,7 @@ Ek heading ka budget (aaj naapa vs lakshya ka hissa; lakshya ka bantwara Claude 
 
 ### N Navin ke faisle aur hamesha chalne wale kaam
 
-#### 85. 0.5 · F-08 (Section 18 browser gate) band
+#### 88. 0.5 · F-08 (Section 18 browser gate) band
 
 - **Kis cheez ke liye (lakshya se):** CI saaf
 - **Zaroori ya kab:** jab: Section 18 gate laal ho
@@ -4387,9 +4466,31 @@ Ek heading ka budget (aaj naapa vs lakshya ka hissa; lakshya ka bantwara Claude 
   3. Kaaran par pehla sudhaar likhna — 2 ghante — *kaise:* Timeout ya launch flag, jo repro dikhaye · *kab:* Repro ke baad
   4. Sudhaar PR + 3 lagatar hare runs — 30 min (+ CI) — *kaise:* PR; FR-1 rerun niyam hatane ka note · *kab:* Sudhaar ke baad
 
+#### 89. 0.7 · Har raasta shuru hone se pehle uske kadam naye seekh se dobara bareek
+
+- **Kis cheez ke liye (lakshya se):** door ke kadam naye seekh se bareek
+- **Zaroori ya kab:** hamesha: har raasta ke shuru mein
+- **Kya karna hai:** Door ke kadam (R3, R4, R5) aaj ki jaankari par likhe hain; pichhle raaste ki seekh unhe badlegi. Har raasta (R1…R5) shuru hone se pehle: uske kadam aur chhote kadam dobara padhna, naye seekh se badalna, samay sudharna, register ki jaanch 0 karna.
+- **Kyon karna hai:** Navin: 'har chhote se chhote kaam ka kram pata ho'; door ke kadam aaj pakke nahi ho sakte, isliye unhe samay par bareek karna.
+- **Kaise use hoga:** Raasta shuru hone se pehle register khol kar.
+- **Kahan use hoga:** Register
+- **Kahan lagega:** docs/roadmap/KAAM_REGISTER.md
+- **Kaise call hoga:** Register page + build ki poorapan jaanch.
+- **Kab call hoga:** R1, R2, R3, R4, R5 ke shuru mein.
+- **Usse kya hoga:** Door ke kadam purani jaankari par na chalein.
+- **Daayra:** Har raasta
+- **Samay:** Claude ka kaam ~2.2 ghante (chhote kadam ka jod)
+- **Kaise pata chalega:** Har raasta shuru hone se pehle uske kadamon ka naya roop register mein, jaanch 0.
+- **Saboot:** Navin 23 Dec 13:24
+- **Kis par tika:** —
+- **Chhote kadam** (kaise · kab):
+  1. Raaste ke kadam pichhle raaste ki seekh se padhna — 1 ghanta — *kaise:* Register page padh kar · *kab:* Har raasta ke shuru
+  2. Badle kadam aur samay register mein — 1 ghanta — *kaise:* h2_kram.py aur build · *kab:* Padhne ke baad
+  3. Poorapan jaanch 0 — 15 min — *kaise:* build.py poorapan · *kab:* Badlaav ke baad
+
 ### L Research ideas: jab raaste ka koi kadam maange
 
-#### 86. L.1 · Ulta chhaap ke jaanch: BIE ki padhai se page wapas banakar asli page se milaana (dikhna, matlab, tark)
+#### 90. L.1 · Ulta chhaap ke jaanch: BIE ki padhai se page wapas banakar asli page se milaana (dikhna, matlab, tark)
 
 - **Kis cheez ke liye (lakshya se):** kitaab padhne ki jaanch
 - **Zaroori ya kab:** jab: 6.1 mein padhai ki chhoot mile
@@ -4412,7 +4513,7 @@ Ek heading ka budget (aaj naapa vs lakshya ka hissa; lakshya ka bantwara Claude 
   3. Asli page ki tasveer se farak ke hisse — 1.5 ghante — *kaise:* Pixel/shabd tulna · *kab:* Usi din
   4. Naap: kitne farak asli chhoot nikle + register entry — 45 min — *kaise:* SEEKH_LOG · *kab:* Usi din
 
-#### 87. L.2 · Do aankhein: text layer aur OCR dono har page, farak par jhanda
+#### 91. L.2 · Do aankhein: text layer aur OCR dono har page, farak par jhanda
 
 - **Kis cheez ke liye (lakshya se):** kitaab padhne ki jaanch
 - **Zaroori ya kab:** jab: 6.1 ya naya vishay (scan/table)
@@ -4435,7 +4536,7 @@ Ek heading ka budget (aaj naapa vs lakshya ka hissa; lakshya ka bantwara Claude 
   3. Asli farak vs jhoothe jhande ginna — 1 ghanta — *kaise:* Haath se 5 page · *kab:* Usi din
   4. Faayda ho to reading.py mein PR, warna 'rakha' — 1 ghanta — *kaise:* PR/register · *kab:* Naap ke baad
 
-#### 88. L.3 · Vigyan ka vyakaran: OPSIN naam, units se physics equation, atoms se reaction
+#### 92. L.3 · Vigyan ka vyakaran: OPSIN naam, units se physics equation, atoms se reaction
 
 - **Kis cheez ke liye (lakshya se):** vigyan ka vyakaran
 - **Zaroori ya kab:** jab: 7.1/7.2 (Physics, Chemistry)
@@ -4459,7 +4560,7 @@ Ek heading ka budget (aaj naapa vs lakshya ka hissa; lakshya ka bantwara Claude 
   4. hisaab.py atom balance — 1 ghanta — *kaise:* hisaab · *kab:* Usi din
   5. Naap: asli/jhoothi pakad + register — 45 min — *kaise:* SEEKH_LOG · *kab:* Usi din
 
-#### 89. L.4 · Bold key terms se har heading ki jaanch
+#### 93. L.4 · Bold key terms se har heading ki jaanch
 
 - **Kis cheez ke liye (lakshya se):** bold terms
 - **Zaroori ya kab:** ho gaya (PR #447)
@@ -4479,7 +4580,7 @@ Ek heading ka budget (aaj naapa vs lakshya ka hissa; lakshya ka bantwara Claude 
 - **Chhote kadam** (kaise · kab):
   1. PR #447: bold terms har heading ki writer check mein — ho gaya — *kaise:* kitab_bold + script_writer_check · *kab:* Ho chuka (17 Dec)
 
-#### 90. L.5 · Kitaab ka concept-jaal (bold terms, headings, prerequisites, subjects ke paar)
+#### 94. L.5 · Kitaab ka concept-jaal (bold terms, headings, prerequisites, subjects ke paar)
 
 - **Kis cheez ke liye (lakshya se):** concept-jaal
 - **Zaroori ya kab:** jab: 2.6 tutor ya 6.8 saanche ki suchi
@@ -4502,7 +4603,7 @@ Ek heading ka budget (aaj naapa vs lakshya ka hissa; lakshya ka bantwara Claude 
   3. Jaal ke prerequisites vs writer ke — 1 ghanta — *kaise:* Tulna · *kab:* Usi din
   4. Naap + faayda ho to module PR — 1.5 ghante — *kaise:* PR/register · *kab:* Usi din
 
-#### 91. L.6 · Screen ki aankh: har frame ka code se naap (padhne laayak, bheed, nazar kahan)
+#### 95. L.6 · Screen ki aankh: har frame ka code se naap (padhne laayak, bheed, nazar kahan)
 
 - **Kis cheez ke liye (lakshya se):** screen ki aankh
 - **Zaroori ya kab:** jab: 4.5 ke baad bhi Navin ko padhne/bheed ki galti dikhe
@@ -4525,7 +4626,7 @@ Ek heading ka budget (aaj naapa vs lakshya ka hissa; lakshya ka bantwara Claude 
   3. Bheed (ek frame mein kitni cheezein) ka naap — 1 ghanta — *kaise:* film_look · *kab:* Usi din
   4. Navin ki galtiyon mein se kitni pakdi + register — 45 min — *kaise:* SEEKH_LOG · *kab:* Usi din
 
-#### 92. L.8 · Apni chhoti aankhein (vision model)
+#### 96. L.8 · Apni chhoti aankhein (vision model)
 
 - **Kis cheez ke liye (lakshya se):** apni aankh
 - **Zaroori ya kab:** jab: aankh (SAM) ki galti 3 run lagatar
@@ -4548,7 +4649,7 @@ Ek heading ka budget (aaj naapa vs lakshya ka hissa; lakshya ka bantwara Claude 
   3. CPU par ek heading ke frame — 2 ghante — *kaise:* Chhota script · *kab:* Licence ke baad
   4. Pakad % aur CPU samay + register — 45 min — *kaise:* SEEKH_LOG · *kab:* Usi din
 
-#### 93. L.10 · Nakli class: alag level ke AI bachche film dekhein, doubt poochhein
+#### 97. L.10 · Nakli class: alag level ke AI bachche film dekhein, doubt poochhein
 
 - **Kis cheez ke liye (lakshya se):** nakli class
 - **Zaroori ya kab:** jab: 2.9 ka review
@@ -4571,7 +4672,7 @@ Ek heading ka budget (aaj naapa vs lakshya ka hissa; lakshya ka bantwara Claude 
   3. Kitne asli doubt mile jo script mein nahi — 1 ghanta — *kaise:* Tulna · *kab:* Usi din
   4. Faayda ho to studio_student PR — 1.5 ghante — *kaise:* PR/register · *kab:* Usi din
 
-#### 94. L.11 · Navin ki coaching prayogshala: film se pehle-baad chhota test (sahmati ke saath)
+#### 98. L.11 · Navin ki coaching prayogshala: film se pehle-baad chhota test (sahmati ke saath)
 
 - **Kis cheez ke liye (lakshya se):** asli bachche
 - **Zaroori ya kab:** jab: Navin apni class mein kahein
@@ -4594,7 +4695,7 @@ Ek heading ka budget (aaj naapa vs lakshya ka hissa; lakshya ka bantwara Claude 
   3. Navin ki class (unke samay par) — Navin — *kaise:* Class · *kab:* Page ke baad
   4. Pehle-baad farak + data bank (private) — 1 ghanta — *kaise:* data_bank · *kab:* Class ke baad
 
-#### 95. L.15 · Teach-back: bachcha teacher ko samjhaye
+#### 99. L.15 · Teach-back: bachcha teacher ko samjhaye
 
 - **Kis cheez ke liye (lakshya se):** teach-back
 - **Zaroori ya kab:** jab: 2.5/2.6 ke baad
@@ -4617,7 +4718,7 @@ Ek heading ka budget (aaj naapa vs lakshya ka hissa; lakshya ka bantwara Claude 
   3. Ek heading par AI bachchon se — VM ~30 min — *kaise:* Job · *kab:* Code ke baad
   4. Naap + register — 45 min — *kaise:* SEEKH_LOG · *kab:* Usi din
 
-#### 96. L.16 · Ek concept ke kai tareeke (analogy, bina bhaari shabd, exam wala)
+#### 100. L.16 · Ek concept ke kai tareeke (analogy, bina bhaari shabd, exam wala)
 
 - **Kis cheez ke liye (lakshya se):** kai tareeke
 - **Zaroori ya kab:** jab: L.11 ka data mile
@@ -4640,7 +4741,7 @@ Ek heading ka budget (aaj naapa vs lakshya ka hissa; lakshya ka bantwara Claude 
   3. Asli bachchon ka data (L.11) se tulna — 1 ghanta — *kaise:* data_bank · *kab:* Data ke baad
   4. Faayda ho to writer/tutor mein PR — 1.5 ghante — *kaise:* PR/register · *kab:* Usi din
 
-#### 97. L.19 · Sasta model draft kare, mazboot sirf zaroorat par
+#### 101. L.19 · Sasta model draft kare, mazboot sirf zaroorat par
 
 - **Kis cheez ke liye (lakshya se):** sasta draft
 - **Zaroori ya kab:** jab: 3.1/3.7 ke baad bhi script budget se upar
@@ -4663,7 +4764,7 @@ Ek heading ka budget (aaj naapa vs lakshya ka hissa; lakshya ka bantwara Claude 
   3. 2 headings par blind + token — VM ~1 ghanta — *kaise:* Jobs · *kab:* Code ke baad
   4. Naap + Navin ko (quality verdict unka) — 1 ghanta — *kaise:* Card · *kab:* Blind ke baad
 
-#### 98. L.20 · 93 bhashaon ka transcription shabd ke samay ke saath (Gemini Transcribe)
+#### 102. L.20 · 93 bhashaon ka transcription shabd ke samay ke saath (Gemini Transcribe)
 
 - **Kis cheez ke liye (lakshya se):** transcription
 - **Zaroori ya kab:** jab: 2.7 bhasha
@@ -4686,7 +4787,7 @@ Ek heading ka budget (aaj naapa vs lakshya ka hissa; lakshya ka bantwara Claude 
   3. Ek film ki awaaz par tulna — 1 ghanta — *kaise:* Tulna · *kab:* Usi din
   4. Kharcha + register (paisa Navin ka) — 30 min — *kaise:* SEEKH_LOG · *kab:* Usi din
 
-#### 99. L.21 · Ek jaisa character kai tasveeron mein (Qwen-Image; licence)
+#### 103. L.21 · Ek jaisa character kai tasveeron mein (Qwen-Image; licence)
 
 - **Kis cheez ke liye (lakshya se):** ek jaisa character
 - **Zaroori ya kab:** jab: 7.4 kahani wali film (licence pehle)
@@ -4709,7 +4810,7 @@ Ek heading ka budget (aaj naapa vs lakshya ka hissa; lakshya ka bantwara Claude 
   3. Kitna ek jaisa (aankh se naap) — 1 ghanta — *kaise:* aankh · *kab:* Usi din
   4. Nateeja research register mein (L.21) — 30 min — *kaise:* SEEKH_LOG · *kab:* Usi din
 
-#### 100. L.23 · Chhote khule model apne GPU par
+#### 104. L.23 · Chhote khule model apne GPU par
 
 - **Kis cheez ke liye (lakshya se):** apne model
 - **Zaroori ya kab:** jab: Navin GPU ka paisa tay karein
@@ -4732,7 +4833,7 @@ Ek heading ka budget (aaj naapa vs lakshya ka hissa; lakshya ka bantwara Claude 
   3. GPU par chala kar naap — 2 ghante + GPU — *kaise:* Script · *kab:* Chunav ke baad
   4. Kharcha aur quality + register — 1 ghanta — *kaise:* SEEKH_LOG · *kab:* Usi din
 
-#### 101. L.25 · Ek concept ke kai dikhane ke tareeke, naap se chunav
+#### 105. L.25 · Ek concept ke kai dikhane ke tareeke, naap se chunav
 
 - **Kis cheez ke liye (lakshya se):** kai dikhane ke tareeke
 - **Zaroori ya kab:** jab: 2.3 ki film ek tareeke se kamzor lage
@@ -4755,7 +4856,7 @@ Ek heading ka budget (aaj naapa vs lakshya ka hissa; lakshya ka bantwara Claude 
   3. Navin ki pasand (blind) — 30 min + Navin — *kaise:* TG-4 · *kab:* Usi din
   4. Nateeja research register mein (L.25) — 30 min — *kaise:* SEEKH_LOG · *kab:* Usi din
 
-#### 102. L.26 · Har movement ka maksad: bina maksad wali movement pakdo
+#### 106. L.26 · Har movement ka maksad: bina maksad wali movement pakdo
 
 - **Kis cheez ke liye (lakshya se):** har chaal ka maksad
 - **Zaroori ya kab:** jab: 1.13 ke baad bhi bekaar chaal dikhe
@@ -4778,7 +4879,7 @@ Ek heading ka budget (aaj naapa vs lakshya ka hissa; lakshya ka bantwara Claude 
   3. Test: golden par chup, bekaar chaal par laal — 1 ghanta — *kaise:* tests · *kab:* Usi PR mein
   4. Nateeja research register mein (L.26) — 30 min — *kaise:* SEEKH_LOG · *kab:* Usi din
 
-#### 103. L.29 · Kitaab se chhooti samajh: jo kitaab nahi kehti par zaroori, level ke hisaab se
+#### 107. L.29 · Kitaab se chhooti samajh: jo kitaab nahi kehti par zaroori, level ke hisaab se
 
 - **Kis cheez ke liye (lakshya se):** kitaab se chhooti samajh
 - **Zaroori ya kab:** jab: 6.6 mein chhooti samajh mile
@@ -4803,7 +4904,7 @@ Ek heading ka budget (aaj naapa vs lakshya ka hissa; lakshya ka bantwara Claude 
 
 ### P Rakhe hue vichaar
 
-#### 104. P.1 · Rakhe hue vichaar: mahine mein ek baar padhna, kya ab chahiye
+#### 108. P.1 · Rakhe hue vichaar: mahine mein ek baar padhna, kya ab chahiye
 
 - **Kis cheez ke liye (lakshya se):** rakhe vichaar
 - **Zaroori ya kab:** har mahine
