@@ -4,7 +4,8 @@ Read this file first, then:
 
 1. `docs/roadmap/STATUS.md` — where we are right now and the current task.
 2. `docs/vision/VISION_SPEC.md` — what Navin wants to build and why (product vision).
-3. `docs/roadmap/ROADMAP.md` — phases, gates and the task list from Task 037 onward.
+3. `docs/roadmap/ROADMAP.md` — phases, gates and the task list from Task 037 onward; the working order now is "Agreed on
+   23 December 2026 · Raasta 2", and `docs/roadmap/KAAM_REGISTER.md` is the master list of every task.
 4. `docs/bie/BIE_MASTER_SPEC.md` and `docs/bie/ARCHITECTURE.md` — the original engineering constitution.
 5. `docs/vision/AGREEMENT_2026-11-03.md` — the agreed understanding of 3 November 2026 (after Claude's Money v2 demo): parametric saanche, the three-layer showing system, the teaching book per subject, the plan to 22 November. Newer than the files above where they differ.
 6. `docs/roadmap/NIYAM.md` — every rule of the script and the film in one place, with its state (decided or still open), how it was decided and Navin's words. Read it before asking Navin anything about a rule; a decided rule is not asked again.
