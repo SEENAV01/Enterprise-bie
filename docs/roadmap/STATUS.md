@@ -292,6 +292,18 @@ chapter end to end, for the real baseline. Books and courses work only where a s
   (852); every function now says what it gives (the 1,003 the code does not annotate read from their return statements)
   and who calls it (the 259 helpers inside other functions by their outer function); three licences filled. Still
   limited: this session cannot open the project's other chats, so what was said there comes only from project memory.
+  **Part 2 thought through as one path (Navin, 23 December, 12:51: "hissa 2 pura soch vichar krke likh diye na minute
+  se minute kaam bhi").** It was not: the steps were listed by kind, not worked out from the goal. Part 2 now opens with
+  the goal, a per-heading budget (measured on 12.6 today against each part's share of the goal; the split is Claude's
+  design, not yet measured) and the path of the 21 December ROADMAP (R0 now, R1 12.6, J film checks, R2 12.4.2 models,
+  S speed and cost, R3 books, courses and saancha-kit, Z clean-up, R4 two chapters of other subjects, R5 production).
+  Every step has one place in a single order (1..104), what it serves and whether it is needed or waits for a trigger;
+  eleven duplicates were merged into the step that holds them; two steps were added (3.7 several headings in one call,
+  6.8 the Biology saanche); every small step names its time and none of Claude's is over two hours (the research ideas
+  now have their own steps, not one template); a step's time is the sum of its small steps. Claude's work on the needed
+  path adds up to about 359 hours, about 75 more for the triggered ones, besides VM and Navin's time. The build's
+  completeness check grew to 20 counts (steps out of the order, steps before what they depend on, small steps without a
+  time or over two hours, repeated small steps, budget steps not on the path, doubled phase names), all 0.
 - **The goal and three tracks (Navin, 21 December 2026; ROADMAP "Agreed on 21 December 2026").** A Class 11 Biology-length
   book end to end at his quality with a feature-rich experience, at most 50 % of the week's tokens (best 30 %) and at most
   72 hours (best 48) on today's setup. All work runs in three tracks: (1) production never stops (12.6 end to end now);
