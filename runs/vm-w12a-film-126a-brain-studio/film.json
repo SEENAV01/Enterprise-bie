@@ -1,0 +1,11249 @@
+{
+ "title": "AMPHIBOLIC PATHWAY",
+ "look": "one look across the film: photoreal structural-biology cutaways for molecules, real photographs for people and everyday places, soft natural light",
+ "shots": [
+  {
+   "id": "S1",
+   "title": "Hisaab ki parchi",
+   "key": "Pichhli baar humne ek glucose se milne wale ATP ka poora hisaab joda tha.",
+   "covers": [],
+   "place": "Hisaab ki parchi",
+   "aside": false,
+   "visual": {
+    "type": "photo",
+    "image_prompt": "16:9 real photograph seen from straight above: a light wooden study desk with one sheet of plain cream-white paper lying flat on it, a little to the left, the sheet from x 14 to x 62 and from y 8 to y 76, whole and fully in view, in soft natural daylight from a window. The sheet has faint pale-blue ruled lines and one thin grey pencil line across it at y 47 that divides it into an upper and a lower part; nothing else is on it: no writing, no numbers, no symbols, no drawings. Places on the sheet, each clearly apart and empty: the upper part's left at x 24 y 22 and its right at x 46 y 22; the sheet's middle at x 38 y 38; the lower part's left at x 24 y 56 and the lower part's middle at x 40 y 66. To the right of the sheet the plain wooden desk is open and empty from x 66 to x 92 and from y 12 to y 78, and the bottom of the picture below y 82 is plain desk. No pen, no other objects, no hands, no people. No text, no letters, no numbers, no logos anywhere.",
+    "svg": "",
+    "library": "",
+    "same_as": "",
+    "turn": 0,
+    "steps": [],
+    "parts": []
+   },
+   "dive": {
+    "x": -1,
+    "y": -1
+   },
+   "enter": "",
+   "mood": "",
+   "sentences": [
+    {
+     "roman": "Pichhli baar humne ek glucose se milne wale ATP ka poora hisaab joda tha.",
+     "voice": "पिछली बार हमने एक glucose से मिलने वाले ATP का पूरा हिसाब जोड़ा था।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 31,
+      "y": 26,
+      "scale": 1.25
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "prerequisite",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [
+      {
+       "id": "chamak1",
+       "kind": "sparkle",
+       "points": [
+        [
+         32.0,
+         38.0
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "on": "poora"
+      }
+     ],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "about": [
+      "ATP",
+      "glucose"
+     ],
+     "names": [
+      {
+       "on": "glucose",
+       "x": 20.0,
+       "y": 20.0
+      },
+      {
+       "on": "ATP",
+       "x": 40.0,
+       "y": 20.0
+      },
+      {
+       "on": "hisaab",
+       "x": 32.0,
+       "y": 38.0
+      }
+     ]
+    },
+    {
+     "roman": "Woh hisaab kuch shartein maan kar chala tha.",
+     "voice": "वो हिसाब कुछ शर्तें मान कर चला था।",
+     "pins": [
+      {
+       "label": "Shartein",
+       "x": 20.0,
+       "y": 64.0,
+       "card": false,
+       "bubble": false
+      }
+     ],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 32,
+      "y": 38,
+      "scale": 1.25
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "prerequisite",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [
+      {
+       "id": "ring2",
+       "kind": "ring",
+       "points": [
+        [
+         32.0,
+         38.0
+        ],
+        [
+         38.5,
+         38.0
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "on": "hisaab",
+       "hand": true
+      }
+     ],
+     "unsketch": [
+      {
+       "id": "chamak1",
+       "how": "fade",
+       "on": ""
+      }
+     ],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "names": [
+      {
+       "on": "hisaab",
+       "x": 32.0,
+       "y": 38.0
+      },
+      {
+       "on": "shartein",
+       "x": 20.0,
+       "y": 64.0
+      }
+     ]
+    }
+   ],
+   "abstract": true,
+   "frame": {
+    "things": [],
+    "subject": [
+     12.3,
+     3.1,
+     52.2,
+     94.4
+    ]
+   }
+  },
+  {
+   "id": "S2",
+   "title": "Koshika mein respiration",
+   "key": "Jaise, glycolysis, Krebs' cycle aur ETS ek ke baad ek chalte hain.",
+   "covers": [],
+   "place": "Koshika mein respiration",
+   "aside": false,
+   "visual": {
+    "type": "cutaway",
+    "image_prompt": "16:9 photoreal structural-biology cutaway of the upper part of one living plant cell, cut open so its inside shows, seen from the front and a little above. Across the whole top, the edge of the cell: a pale green-beige cell wall with the thin plasma membrane just under it, from y 16 to y 23; above it, from y 3 to y 15, the plain clear space outside the cell, empty (open at x 28 y 9 and at x 70 y 9). Below the wall the inside of the cell: pale, faintly translucent blue-grey cytoplasm with a few tiny granules. In the left half of the cytoplasm a short staircase of six small round deep-blue platforms, softly drawn into the cytoplasm, going down step by step from the top step at x 24 y 30, through the middle at x 32 y 50, to the lowest step at x 42 y 66, each platform clearly apart. In the right half one large mitochondrion cut open lengthwise, from x 50 to x 88 and from y 30 to y 79: a smooth soft-salmon outer membrane and a folded inner membrane forming several cristae; the matrix inside pale warm cream; small copper-coloured protein complexes sit in a row along the inner membrane, clearly seen on the upper fold at x 66 y 36 and on the right fold at x 82 y 46; inside the matrix one softly drawn deep-green ring centred at x 70 y 56, about 14 % of the picture tall. Places, each clearly apart and in view: open cytoplasm at x 14 y 50 and an empty patch of cytoplasm at x 18 y 72; open matrix at x 57 y 48; clear matrix near the cristae at x 82 y 64, x 68 y 72 and x 78 y 72. Soft natural light, gentle shadows, everything sharp. No loose molecules or ions. No text, no letters, no numbers, no labels, no arrows, no logos anywhere.",
+    "svg": "",
+    "library": "",
+    "same_as": "",
+    "turn": 0,
+    "steps": [],
+    "parts": []
+   },
+   "dive": {
+    "x": -1,
+    "y": -1
+   },
+   "enter": "",
+   "mood": "",
+   "sentences": [
+    {
+     "roman": "Jaise, glycolysis, Krebs' cycle aur ETS ek ke baad ek chalte hain.",
+     "voice": "जैसे, glycolysis, Krebs' cycle और ETS एक के बाद एक चलते हैं।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 45,
+      "y": 53,
+      "scale": 1.0
+     },
+     "moves": [
+      {
+       "what": "e-",
+       "colour": "blue",
+       "label": "",
+       "points": [
+        [
+         11.0,
+         58.0
+        ],
+        [
+         56.0,
+         57.0
+        ]
+       ],
+       "count": 1,
+       "ms": 3177,
+       "loop": false,
+       "to": "",
+       "by": "",
+       "size": 1.8
+      }
+     ],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "prerequisite",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [
+      {
+       "id": "area3",
+       "kind": "area",
+       "points": [
+        [
+         73.6,
+         93.1
+        ],
+        [
+         69.2,
+         94.4
+        ],
+        [
+         64.8,
+         94.7
+        ],
+        [
+         60.5,
+         94.4
+        ],
+        [
+         56.4,
+         93.3
+        ],
+        [
+         52.7,
+         91.7
+        ],
+        [
+         49.4,
+         88.9
+        ],
+        [
+         46.7,
+         85.8
+        ],
+        [
+         44.5,
+         81.9
+        ],
+        [
+         43.0,
+         77.8
+        ],
+        [
+         42.0,
+         73.3
+        ],
+        [
+         41.7,
+         68.3
+        ],
+        [
+         42.3,
+         63.3
+        ],
+        [
+         43.4,
+         58.3
+        ],
+        [
+         45.3,
+         53.3
+        ],
+        [
+         47.8,
+         48.9
+        ],
+        [
+         50.8,
+         44.4
+        ],
+        [
+         54.2,
+         40.6
+        ],
+        [
+         58.1,
+         37.2
+        ],
+        [
+         62.2,
+         34.4
+        ],
+        [
+         66.6,
+         32.5
+        ],
+        [
+         71.1,
+         31.4
+        ],
+        [
+         75.5,
+         30.8
+        ],
+        [
+         79.7,
+         31.1
+        ],
+        [
+         83.8,
+         32.2
+        ],
+        [
+         87.5,
+         34.2
+        ],
+        [
+         90.8,
+         36.7
+        ],
+        [
+         93.6,
+         39.7
+        ],
+        [
+         95.8,
+         43.6
+        ],
+        [
+         97.3,
+         47.8
+        ],
+        [
+         98.3,
+         52.5
+        ],
+        [
+         98.4,
+         57.2
+        ],
+        [
+         98.0,
+         62.2
+        ],
+        [
+         96.9,
+         67.2
+        ],
+        [
+         95.0,
+         72.2
+        ],
+        [
+         92.5,
+         76.9
+        ],
+        [
+         89.5,
+         81.1
+        ],
+        [
+         86.1,
+         85.0
+        ],
+        [
+         82.2,
+         88.3
+        ],
+        [
+         78.0,
+         91.1
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "on": "ek"
+      }
+     ],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "hush": true,
+     "about": [
+      "glucose"
+     ],
+     "names": [
+      {
+       "on": "glycolysis",
+       "x": 28.7,
+       "y": 51.0
+      },
+      {
+       "on": "Krebs'",
+       "x": 67.6,
+       "y": 65.4,
+       "poly": [
+        [
+         68.1,
+         71.4
+        ],
+        [
+         67.3,
+         71.4
+        ],
+        [
+         66.7,
+         71.1
+        ],
+        [
+         66.1,
+         70.8
+        ],
+        [
+         65.5,
+         70.6
+        ],
+        [
+         64.8,
+         69.7
+        ],
+        [
+         64.4,
+         69.2
+        ],
+        [
+         64.1,
+         68.3
+        ],
+        [
+         63.7,
+         67.2
+        ],
+        [
+         63.4,
+         66.1
+        ],
+        [
+         63.4,
+         65.3
+        ],
+        [
+         63.4,
+         64.2
+        ],
+        [
+         63.4,
+         63.1
+        ],
+        [
+         63.7,
+         61.9
+        ],
+        [
+         64.1,
+         60.8
+        ],
+        [
+         64.4,
+         60.0
+        ],
+        [
+         64.8,
+         59.2
+        ],
+        [
+         65.5,
+         58.6
+        ],
+        [
+         66.1,
+         58.1
+        ],
+        [
+         66.7,
+         57.8
+        ],
+        [
+         67.3,
+         57.5
+        ],
+        [
+         68.1,
+         57.5
+        ],
+        [
+         68.8,
+         57.5
+        ],
+        [
+         69.4,
+         58.1
+        ],
+        [
+         70.0,
+         58.3
+        ],
+        [
+         70.5,
+         59.2
+        ],
+        [
+         71.1,
+         59.7
+        ],
+        [
+         71.4,
+         60.6
+        ],
+        [
+         71.7,
+         61.7
+        ],
+        [
+         72.0,
+         62.8
+        ],
+        [
+         72.0,
+         63.6
+        ],
+        [
+         72.0,
+         64.7
+        ],
+        [
+         72.0,
+         65.8
+        ],
+        [
+         71.7,
+         66.9
+        ],
+        [
+         71.4,
+         68.1
+        ],
+        [
+         71.1,
+         68.9
+        ],
+        [
+         70.6,
+         69.7
+        ],
+        [
+         70.0,
+         70.3
+        ],
+        [
+         69.4,
+         70.8
+        ],
+        [
+         68.8,
+         71.1
+        ]
+       ]
+      },
+      {
+       "on": "ETS",
+       "x": 86.5,
+       "y": 52.5,
+       "poly": [
+        [
+         96.2,
+         51.4
+        ],
+        [
+         92.3,
+         50.6
+        ],
+        [
+         94.4,
+         44.7
+        ],
+        [
+         86.9,
+         35.0
+        ],
+        [
+         80.5,
+         34.7
+        ],
+        [
+         82.0,
+         38.9
+        ],
+        [
+         79.4,
+         41.4
+        ],
+        [
+         74.4,
+         34.2
+        ],
+        [
+         68.0,
+         36.4
+        ],
+        [
+         68.3,
+         41.7
+        ],
+        [
+         66.2,
+         36.7
+        ],
+        [
+         61.1,
+         37.2
+        ],
+        [
+         49.1,
+         50.3
+        ],
+        [
+         45.5,
+         62.2
+        ],
+        [
+         47.5,
+         68.9
+        ],
+        [
+         46.4,
+         74.4
+        ],
+        [
+         48.4,
+         83.3
+        ],
+        [
+         53.8,
+         88.3
+        ],
+        [
+         71.4,
+         86.4
+        ],
+        [
+         65.9,
+         88.3
+        ],
+        [
+         64.2,
+         86.1
+        ],
+        [
+         66.1,
+         76.9
+        ],
+        [
+         60.2,
+         78.9
+        ],
+        [
+         62.2,
+         72.2
+        ],
+        [
+         60.3,
+         67.8
+        ],
+        [
+         59.2,
+         70.6
+        ],
+        [
+         58.0,
+         65.8
+        ],
+        [
+         49.7,
+         67.2
+        ],
+        [
+         52.8,
+         56.7
+        ],
+        [
+         69.5,
+         50.8
+        ],
+        [
+         73.9,
+         60.3
+        ],
+        [
+         73.3,
+         79.2
+        ],
+        [
+         80.3,
+         67.2
+        ],
+        [
+         86.2,
+         69.7
+        ],
+        [
+         85.8,
+         76.1
+        ],
+        [
+         80.0,
+         80.8
+        ],
+        [
+         88.1,
+         75.8
+        ],
+        [
+         96.4,
+         58.3
+        ],
+        [
+         96.1,
+         54.7
+        ],
+        [
+         93.3,
+         54.2
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "frame": {
+    "things": [
+     [
+      16.6,
+      32.2,
+      23.4,
+      38.1
+     ],
+     [
+      25.3,
+      48.1,
+      32.0,
+      54.2
+     ],
+     [
+      31.9,
+      66.9,
+      38.9,
+      73.3
+     ],
+     [
+      63.4,
+      57.5,
+      72.0,
+      71.4
+     ],
+     [
+      59.2,
+      33.6,
+      75.0,
+      48.9
+     ],
+     [
+      46.2,
+      64.2,
+      59.8,
+      82.8
+     ]
+    ],
+    "subject": [
+     16.6,
+     30.8,
+     98.4,
+     94.7
+    ]
+   }
+  },
+  {
+   "id": "S3",
+   "title": "Hisaab ki parchi",
+   "key": "Yaad rakhein: us hisaab mein maana tha ki sirf glucose hi jalta hai.",
+   "covers": [],
+   "place": "Hisaab ki parchi",
+   "aside": false,
+   "visual": {
+    "type": "photo",
+    "image_prompt": "16:9 real photograph seen from straight above: a light wooden study desk with one sheet of plain cream-white paper lying flat on it, a little to the left, the sheet from x 14 to x 62 and from y 8 to y 76, whole and fully in view, in soft natural daylight from a window. The sheet has faint pale-blue ruled lines and one thin grey pencil line across it at y 47 that divides it into an upper and a lower part; nothing else is on it: no writing, no numbers, no symbols, no drawings. Places on the sheet, each clearly apart and empty: the upper part's left at x 24 y 22 and its right at x 46 y 22; the sheet's middle at x 38 y 38; the lower part's left at x 24 y 56 and the lower part's middle at x 40 y 66. To the right of the sheet the plain wooden desk is open and empty from x 66 to x 92 and from y 12 to y 78, and the bottom of the picture below y 82 is plain desk. No pen, no other objects, no hands, no people. No text, no letters, no numbers, no logos anywhere.",
+    "svg": "",
+    "library": "",
+    "same_as": "S1",
+    "turn": 0,
+    "steps": [],
+    "parts": []
+   },
+   "dive": {
+    "x": -1,
+    "y": -1
+   },
+   "enter": "",
+   "mood": "",
+   "sentences": [
+    {
+     "roman": "Yaad rakhein: us hisaab mein maana tha ki sirf glucose hi jalta hai.",
+     "voice": "याद रखें: उस हिसाब में माना था कि सिर्फ़ glucose ही जलता है।",
+     "pins": [
+      {
+       "label": "sirf glucose jalta hai",
+       "x": 32.0,
+       "y": 73.0,
+       "card": false,
+       "bubble": false,
+       "passing": true
+      }
+     ],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 22,
+      "y": 26,
+      "scale": 1.0
+     },
+     "moves": [
+      {
+       "what": "glucose",
+       "colour": "gold",
+       "label": "",
+       "points": [
+        [
+         18.0,
+         27.0
+        ],
+        [
+         20.0,
+         20.0
+        ]
+       ],
+       "count": 1,
+       "ms": 3367,
+       "loop": false,
+       "to": "",
+       "by": "",
+       "size": 1.52,
+       "stay": true
+      }
+     ],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "prerequisite",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [
+      {
+       "id": "chamak4",
+       "kind": "ring",
+       "points": [
+        [
+         20.0,
+         20.0
+        ],
+        [
+         24.0,
+         20.0
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "on": "sirf"
+      }
+     ],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "about": [
+      "glucose"
+     ],
+     "names": [
+      {
+       "on": "hisaab",
+       "x": 32.0,
+       "y": 38.0
+      },
+      {
+       "on": "sirf",
+       "x": 32.0,
+       "y": 73.0
+      }
+     ]
+    }
+   ],
+   "abstract": true,
+   "frame": {
+    "things": [],
+    "subject": [
+     12.3,
+     3.1,
+     52.2,
+     94.4
+    ]
+   }
+  },
+  {
+   "id": "S4",
+   "title": "Respiration ki seedhi",
+   "key": "Aur raaste ke beech se koi molecule kuch aur banane ke liye bahar nahi nikalta.",
+   "covers": [],
+   "place": "Respiration ki seedhi",
+   "aside": false,
+   "visual": {
+    "type": "cutaway",
+    "image_prompt": "16:9 photoreal scientific illustration of the respiration pathway built as a staircase, on a soft plain pale blue-grey background with a faint warm tint in the lower right. A column of seven round platforms, each a thick matte disc seen slightly from above (about 6 % of the picture wide), stands one under another at x 34, joined by short pale treads like a staircase going down: at y 12 (the top step), y 21, y 30, y 39, y 48, y 57 and y 66; the top six are deep blue, the seventh (y 66) is coral. At the y 48 level a second, smaller deep-blue platform stands beside it to the left at x 24, joined to it. From the column between y 48 and y 66 one thin pale side path branches off to the left and ends in open space at x 16 y 58, empty. At the lower right a closed ring of eight small deep-green platforms (a cycle) centred at x 56 y 62, about 26 % of the picture tall, its left side joined by a short tread to the coral platform. Right of the ring, from x 72 to x 80 and from y 48 to y 76, a short upright strip of folded soft-salmon inner mitochondrial membrane (a lipid bilayer) with a row of small copper-coloured protein complexes set in it. Open empty places, each clearly apart and in view: the top-left corner at x 12 y 9; a clear spot at x 18 y 20; open space left of the column at x 20 y 34; open space just right of the top step at x 46 y 13 and further right at x 70 y 13; open space right of the column at x 48 y 26; open space above the ring at x 66 y 36. Nothing stands on the platforms. Soft natural light with gentle shadows, everything sharp. No molecules, no loose beads, no text, no letters, no numbers, no labels, no arrows, no logos anywhere.",
+    "svg": "",
+    "library": "",
+    "same_as": "",
+    "turn": 0,
+    "steps": [],
+    "parts": []
+   },
+   "dive": {
+    "x": -1,
+    "y": -1
+   },
+   "enter": "",
+   "mood": "",
+   "sentences": [
+    {
+     "roman": "Aur raaste ke beech se koi molecule kuch aur banane ke liye bahar nahi nikalta.",
+     "voice": "और रास्ते के बीच से कोई molecule कुछ और बनाने के लिए बाहर नहीं निकलता।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 39,
+      "y": 41,
+      "scale": 1.1
+     },
+     "moves": [
+      {
+       "what": "glucose",
+       "colour": "gold",
+       "label": "",
+       "points": [
+        [
+         34.2,
+         7.0
+        ],
+        [
+         34.2,
+         42.5
+        ],
+        [
+         34.2,
+         51.3
+        ],
+        [
+         34.2,
+         61.8
+        ],
+        [
+         46.3,
+         57.0
+        ],
+        [
+         56.3,
+         56.0
+        ]
+       ],
+       "count": 1,
+       "ms": 3748,
+       "loop": false,
+       "to": "",
+       "by": "",
+       "size": 1.52,
+       "how": "chhod"
+      }
+     ],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "prerequisite",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [
+      {
+       "id": "raah5",
+       "kind": "line",
+       "points": [
+        [
+         34.2,
+         7.0
+        ],
+        [
+         34.2,
+         42.5
+        ],
+        [
+         34.2,
+         51.3
+        ],
+        [
+         34.2,
+         61.8
+        ],
+        [
+         46.3,
+         57.0
+        ],
+        [
+         56.3,
+         56.0
+        ]
+       ],
+       "text": "",
+       "style": "road",
+       "on": "bahar"
+      }
+     ],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [
+      {
+       "kind": "whoosh",
+       "on": "bahar"
+      }
+     ],
+     "voices": [],
+     "hush": true,
+     "about": [
+      "glucose"
+     ],
+     "names": [
+      {
+       "on": "koi",
+       "x": 56.3,
+       "y": 56.0,
+       "poly": [
+        [
+         48.9,
+         54.2
+        ],
+        [
+         49.4,
+         56.1
+        ],
+        [
+         49.4,
+         60.0
+        ],
+        [
+         48.3,
+         62.2
+        ],
+        [
+         51.4,
+         63.6
+        ],
+        [
+         52.2,
+         65.0
+        ],
+        [
+         52.3,
+         67.8
+        ],
+        [
+         53.4,
+         68.1
+        ],
+        [
+         55.2,
+         66.7
+        ],
+        [
+         57.5,
+         66.7
+        ],
+        [
+         59.4,
+         68.1
+        ],
+        [
+         60.0,
+         67.5
+        ],
+        [
+         60.0,
+         65.6
+        ],
+        [
+         60.8,
+         63.6
+        ],
+        [
+         61.7,
+         62.8
+        ],
+        [
+         63.7,
+         62.2
+        ],
+        [
+         62.8,
+         60.0
+        ],
+        [
+         62.8,
+         55.8
+        ],
+        [
+         63.1,
+         54.4
+        ],
+        [
+         61.1,
+         52.8
+        ],
+        [
+         59.5,
+         49.7
+        ],
+        [
+         55.9,
+         50.3
+        ],
+        [
+         53.6,
+         49.4
+        ],
+        [
+         52.8,
+         50.0
+        ],
+        [
+         51.6,
+         52.5
+        ]
+       ]
+      },
+      {
+       "on": "banane",
+       "x": 17.0,
+       "y": 57.5
+      }
+     ]
+    }
+   ],
+   "frame": {
+    "things": [
+     [
+      28.1,
+      3.9,
+      38.3,
+      11.4
+     ],
+     [
+      28.1,
+      3.9,
+      38.3,
+      11.4
+     ],
+     [
+      28.9,
+      12.5,
+      38.3,
+      18.1
+     ],
+     [
+      29.2,
+      21.4,
+      38.6,
+      26.9
+     ],
+     [
+      29.2,
+      21.4,
+      38.6,
+      26.9
+     ],
+     [
+      29.2,
+      21.4,
+      38.6,
+      26.9
+     ],
+     [
+      29.7,
+      48.3,
+      39.2,
+      53.9
+     ],
+     [
+      15.9,
+      51.4,
+      29.5,
+      58.6
+     ],
+     [
+      30.0,
+      57.5,
+      39.7,
+      63.3
+     ],
+     [
+      48.3,
+      49.4,
+      63.7,
+      68.1
+     ],
+     [
+      48.3,
+      49.4,
+      63.7,
+      68.1
+     ],
+     [
+      77.5,
+      48.6,
+      80.3,
+      58.6
+     ]
+    ],
+    "subject": [
+     15.9,
+     3.9,
+     80.3,
+     68.1
+    ]
+   }
+  },
+  {
+   "id": "S5",
+   "title": "Hisaab ki parchi",
+   "key": "Aage hum dekhenge ki asli paudhe mein yeh dono shartein tikti nahi.",
+   "covers": [],
+   "place": "Hisaab ki parchi",
+   "aside": false,
+   "visual": {
+    "type": "photo",
+    "image_prompt": "16:9 real photograph seen from straight above: a light wooden study desk with one sheet of plain cream-white paper lying flat on it, a little to the left, the sheet from x 14 to x 62 and from y 8 to y 76, whole and fully in view, in soft natural daylight from a window. The sheet has faint pale-blue ruled lines and one thin grey pencil line across it at y 47 that divides it into an upper and a lower part; nothing else is on it: no writing, no numbers, no symbols, no drawings. Places on the sheet, each clearly apart and empty: the upper part's left at x 24 y 22 and its right at x 46 y 22; the sheet's middle at x 38 y 38; the lower part's left at x 24 y 56 and the lower part's middle at x 40 y 66. To the right of the sheet the plain wooden desk is open and empty from x 66 to x 92 and from y 12 to y 78, and the bottom of the picture below y 82 is plain desk. No pen, no other objects, no hands, no people. No text, no letters, no numbers, no logos anywhere.",
+    "svg": "",
+    "library": "",
+    "same_as": "S1",
+    "turn": 0,
+    "steps": [],
+    "parts": []
+   },
+   "dive": {
+    "x": -1,
+    "y": -1
+   },
+   "enter": "",
+   "mood": "",
+   "sentences": [
+    {
+     "roman": "Aage hum dekhenge ki asli paudhe mein yeh dono shartein tikti nahi.",
+     "voice": "आगे हम देखेंगे कि असली पौधे में ये दोनों शर्तें टिकती नहीं।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 32,
+      "y": 38,
+      "scale": 1.25
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [
+      {
+       "id": "khula6",
+       "kind": "text",
+       "points": [
+        [
+         38.0,
+         28.0
+        ]
+       ],
+       "text": "?",
+       "style": "gold",
+       "on": "tikti"
+      }
+     ],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [
+      {
+       "kind": "glass",
+       "on": "tikti"
+      }
+     ],
+     "voices": [],
+     "names": [
+      {
+       "on": "shartein",
+       "x": 20.0,
+       "y": 64.0
+      }
+     ]
+    }
+   ],
+   "abstract": true,
+   "frame": {
+    "things": [],
+    "subject": [
+     12.3,
+     3.1,
+     52.2,
+     94.4
+    ]
+   }
+  },
+  {
+   "id": "S6",
+   "title": "Sarson ka khet",
+   "key": "Ab sarson ke khet ko yaad karo.",
+   "covers": [],
+   "place": "Sarson ka khet",
+   "aside": true,
+   "analogy": false,
+   "visual": {
+    "type": "photo",
+    "image_prompt": "16:9 real photograph of a mustard field in north India at the seed-filling stage, clear morning sunlight from the upper left. In the foreground, sharp and close, the upper part of one mustard plant: its main green stem rises from the bottom middle (x 48, y 84) up to the top (x 46, y 10), with a few bright yellow four-petalled flowers at its tip around x 46 y 10. At the left one large broad green leaf grows from the stem at about x 46 y 58 and spreads to the left, its blade centred at x 28 y 50 and facing the sun, its pale midrib clearly visible from the leaf's base at x 40 y 58 toward its tip. At the right a side branch leaves the stem at about x 50 y 42 and carries several slender green seed pods pointing upward; the nearest and largest pod lies along a gentle diagonal from x 60 y 50 to x 86 y 34, and its near wall is cut away along its length so the single row of small round seeds inside, green turning reddish-brown, is clearly seen (the seeds around x 76 y 40). Behind, the field of yellow-flowering mustard plants and a pale blue sky, softly out of focus. Places, each clearly apart and in view: the bright sunlit sky at x 16 y 12; open air left of the leaf at x 14 y 32; the leaf blade at x 28 y 50; the leaf's midrib near its base at x 38 y 58; the stem at x 50 y 66; the upper stem at x 47 y 30; the pod near its stalk at x 64 y 46; the seeds inside the open pod at x 76 y 40. Natural colour, the foreground sharp. No people, no insects. No text, no letters, no numbers, no logos anywhere.",
+    "svg": "",
+    "library": "",
+    "same_as": "",
+    "turn": 0,
+    "steps": [],
+    "parts": []
+   },
+   "dive": {
+    "x": -1,
+    "y": -1
+   },
+   "enter": "",
+   "mood": "",
+   "sentences": [
+    {
+     "roman": "Ab sarson ke khet ko yaad karo.",
+     "voice": "अब सरसों के खेत को याद करो।",
+     "pins": [
+      {
+       "label": "Sarson ka paudha",
+       "x": 46.0,
+       "y": 24.0,
+       "card": false,
+       "bubble": false
+      }
+     ],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 46,
+      "y": 30,
+      "scale": 1.25
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [
+      {
+       "id": "ring7",
+       "kind": "ring",
+       "points": [
+        [
+         46.0,
+         30.0
+        ],
+        [
+         52.5,
+         30.0
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "on": "sarson",
+       "hand": true
+      }
+     ],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "hush": true,
+     "names": [
+      {
+       "on": "sarson",
+       "x": 46.0,
+       "y": 30.0
+      }
+     ]
+    },
+    {
+     "roman": "Uski hari pattiyaan photosynthesis se sugar banati hain.",
+     "voice": "उसकी हरी पत्तियाँ photosynthesis से sugar बनाती हैं।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 27,
+      "y": 33,
+      "scale": 1.1
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [
+      {
+       "inputs": [
+        {
+         "what": "CO2",
+         "from": [
+          17,
+          30.0
+         ],
+         "came": "",
+         "road": [],
+         "n": 12,
+         "size": 1.34
+        }
+       ],
+       "at": [
+        36,
+        30.0
+       ],
+       "outputs": [
+        {
+         "what": "Sucrose",
+         "to": [
+          55,
+          30.0
+         ]
+        }
+       ],
+       "label": "",
+       "ms": 3800,
+       "loop": false,
+       "leave": 2.5,
+       "size": 1.13,
+       "split": true
+      }
+     ],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [
+      {
+       "id": "chamak8",
+       "kind": "sparkle",
+       "points": [
+        [
+         76.0,
+         38.5
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "on": "sugar"
+      }
+     ],
+     "unsketch": [
+      {
+       "id": "ring7",
+       "how": "fade",
+       "on": ""
+      }
+     ],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [
+      {
+       "kind": "chime",
+       "on": "sugar"
+      }
+     ],
+     "voices": [],
+     "hush": true,
+     "about": [
+      "CO2",
+      "Sucrose"
+     ],
+     "names": [
+      {
+       "on": "hari",
+       "x": 24.0,
+       "y": 52.0,
+       "poly": [
+        [
+         3.6,
+         50.0
+        ],
+        [
+         8.1,
+         58.6
+        ],
+        [
+         8.4,
+         61.4
+        ],
+        [
+         10.6,
+         63.1
+        ],
+        [
+         12.5,
+         66.9
+        ],
+        [
+         16.1,
+         70.8
+        ],
+        [
+         19.1,
+         70.6
+        ],
+        [
+         21.9,
+         73.6
+        ],
+        [
+         23.9,
+         73.9
+        ],
+        [
+         38.3,
+         67.8
+        ],
+        [
+         40.6,
+         68.6
+        ],
+        [
+         44.2,
+         72.8
+        ],
+        [
+         45.2,
+         72.2
+        ],
+        [
+         42.2,
+         66.1
+        ],
+        [
+         40.5,
+         58.6
+        ],
+        [
+         39.2,
+         57.2
+        ],
+        [
+         38.9,
+         52.5
+        ],
+        [
+         37.3,
+         50.0
+        ],
+        [
+         36.9,
+         46.9
+        ],
+        [
+         34.5,
+         43.1
+        ],
+        [
+         32.7,
+         42.8
+        ],
+        [
+         31.9,
+         40.3
+        ],
+        [
+         28.7,
+         36.9
+        ],
+        [
+         26.7,
+         38.3
+        ],
+        [
+         23.6,
+         36.1
+        ],
+        [
+         22.0,
+         37.2
+        ],
+        [
+         20.0,
+         36.7
+        ],
+        [
+         17.3,
+         40.3
+        ],
+        [
+         14.4,
+         42.2
+        ],
+        [
+         12.7,
+         40.8
+        ],
+        [
+         9.2,
+         42.2
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "roman": "Aur beej tak woh zyadatar sugar hi bhejti hain, sucrose ke roop mein.",
+     "voice": "और बीज तक वो ज़्यादातर sugar ही भेजती हैं, sucrose के रूप में।",
+     "pins": [
+      {
+       "label": "sucrose",
+       "x": 36.0,
+       "y": 65.5,
+       "card": false,
+       "bubble": false
+      }
+     ],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 49,
+      "y": 48,
+      "scale": 1.1
+     },
+     "moves": [
+      {
+       "what": "Sucrose",
+       "colour": "gold",
+       "label": "",
+       "points": [
+        [
+         24.0,
+         52.0
+        ],
+        [
+         46.0,
+         60.0
+        ],
+        [
+         66.0,
+         45.0
+        ],
+        [
+         76.0,
+         38.5
+        ]
+       ],
+       "count": 1,
+       "ms": 4345,
+       "loop": false,
+       "to": "beej (phalli ke andar)",
+       "by": "",
+       "size": 1.13,
+       "how": "raasta"
+      }
+     ],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [
+      {
+       "id": "raah9",
+       "kind": "line",
+       "points": [
+        [
+         24.0,
+         52.0
+        ],
+        [
+         46.0,
+         60.0
+        ],
+        [
+         66.0,
+         45.0
+        ],
+        [
+         76.0,
+         38.5
+        ]
+       ],
+       "text": "",
+       "style": "road",
+       "on": "bhejti"
+      }
+     ],
+     "unsketch": [
+      {
+       "id": "chamak8",
+       "how": "fade",
+       "on": ""
+      }
+     ],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "hush": true,
+     "about": [
+      "Sucrose"
+     ],
+     "names": [
+      {
+       "on": "beej",
+       "x": 76.0,
+       "y": 38.5
+      },
+      {
+       "on": "sucrose",
+       "x": 36.0,
+       "y": 65.5
+      }
+     ]
+    }
+   ],
+   "frame": {
+    "things": [
+     [
+      7.2,
+      4.4,
+      17.8,
+      21.7
+     ],
+     [
+      3.6,
+      36.1,
+      45.2,
+      73.9
+     ],
+     [
+      3.6,
+      36.1,
+      44.8,
+      73.9
+     ]
+    ],
+    "subject": [
+     3.6,
+     4.4,
+     45.2,
+     73.9
+    ]
+   }
+  },
+  {
+   "id": "S7",
+   "title": "Kolhu",
+   "key": "Par pake beej ko kolhu mein pelo, toh usse tel nikalta hai.",
+   "covers": [],
+   "place": "Kolhu",
+   "aside": true,
+   "analogy": false,
+   "visual": {
+    "type": "cutaway",
+    "image_prompt": "16:9 photoreal 3D cutaway render of a traditional Indian wooden oil press for mustard seeds (a kolhu), seen from the front, like a museum science diorama model cut open, on a plain soft light-grey studio background with a flat light-brown earth floor from y 80 down; simple clear shapes, even studio light, everything sharp. In the middle a large round wooden mortar drum stands on the floor, from x 36 to x 58 and from y 26 to y 80, dark polished wood; its front is cut away between y 32 and y 52 so the inside shows: a thick round wooden pestle stands straight up in the middle of the mortar, its lower end in a crushed yellow-brown seed paste, its upper part rising well above the mortar's rim to a rounded top at y 8, drawn whole and round, its shaft clearly seen from y 9 to y 26 around x 48, with nothing attached to its top. Whole dark reddish-brown mustard seeds are heaped in the mortar's open mouth around the pestle, left of it at about x 40 y 30. From a short wooden spout on the mortar's right side (x 58 to x 66, y 57) a thin bright golden stream of mustard oil falls straight down at x 67 from y 58 to y 70 into a wide shallow brass bowl standing on the floor (x 58 to x 86, y 68 to y 79), half filled with deep-yellow oil whose surface is around x 66 y 72. On the floor at the left a heap of whole dark reddish-brown mustard seeds on a small jute cloth, from x 8 to x 28 and y 62 to y 80, its middle at x 18 y 70. Places, each clearly apart and in view: the pestle's upper shaft at x 48 y 16; the seeds in the mortar's mouth at x 40 y 30; the mortar's body at x 46 y 64; the seed heap at x 18 y 70; the falling oil stream at x 67 y 63; the oil in the bowl at x 66 y 72; the bowl's brass side at x 80 y 75. No people, no animals, no beam, nothing else. No text, no letters, no numbers, no logos anywhere.",
+    "svg": "",
+    "library": "",
+    "same_as": "",
+    "turn": 0,
+    "steps": [],
+    "parts": [
+     {
+      "id": "moosal",
+      "name": "Kolhu",
+      "looks": "the thick round wooden pestle standing straight up in the mortar, its upper shaft above the seeds in the mouth",
+      "seen": "side",
+      "state": 0
+     },
+     {
+      "id": "dhaar",
+      "name": "Sarson ka tel",
+      "looks": "the golden stream of mustard oil falling from the spout into the brass bowl",
+      "seen": "",
+      "state": 0
+     }
+    ]
+   },
+   "dive": {
+    "x": -1,
+    "y": -1
+   },
+   "enter": "",
+   "mood": "",
+   "sentences": [
+    {
+     "roman": "Par pake beej ko kolhu mein pelo, toh usse tel nikalta hai.",
+     "voice": "पर पके बीज को कोल्हू में पेलो, तो उससे तेल निकलता है।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 54,
+      "y": 64,
+      "scale": 1.1
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [
+      {
+       "part": "moosal",
+       "do": "push",
+       "toward": [
+        85.0,
+        77.0
+       ],
+       "turns": 0,
+       "rider": "",
+       "with_part": "dhaar",
+       "follow": true
+      }
+     ],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [
+      {
+       "kind": "whoosh",
+       "on": "tel"
+      }
+     ],
+     "voices": [],
+     "hush": true,
+     "names": [
+      {
+       "on": "kolhu",
+       "x": 46.0,
+       "y": 77.0,
+       "poly": [
+        [
+         50.3,
+         3.3
+        ],
+        [
+         47.0,
+         3.3
+        ],
+        [
+         45.5,
+         7.5
+        ],
+        [
+         45.3,
+         42.2
+        ],
+        [
+         39.7,
+         43.6
+        ],
+        [
+         36.9,
+         40.0
+        ],
+        [
+         42.2,
+         34.2
+        ],
+        [
+         34.8,
+         35.8
+        ],
+        [
+         32.0,
+         39.2
+        ],
+        [
+         31.6,
+         83.9
+        ],
+        [
+         33.6,
+         88.1
+        ],
+        [
+         43.6,
+         90.6
+        ],
+        [
+         59.5,
+         88.1
+        ],
+        [
+         61.6,
+         85.0
+        ],
+        [
+         60.9,
+         77.5
+        ],
+        [
+         62.2,
+         65.0
+        ],
+        [
+         66.6,
+         64.4
+        ],
+        [
+         65.6,
+         58.9
+        ],
+        [
+         62.2,
+         57.2
+        ],
+        [
+         61.1,
+         37.8
+        ],
+        [
+         51.9,
+         33.3
+        ],
+        [
+         52.0,
+         8.1
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "frame": {
+    "things": [
+     [
+      45.3,
+      3.1,
+      51.9,
+      66.1
+     ],
+     [
+      35.6,
+      33.6,
+      45.3,
+      43.6
+     ],
+     [
+      7.0,
+      75.8,
+      28.1,
+      90.3
+     ],
+     [
+      63.6,
+      76.9,
+      85.0,
+      82.2
+     ],
+     [
+      61.6,
+      73.1,
+      87.2,
+      93.1
+     ],
+     [
+      45.0,
+      2.0,
+      52.5,
+      34.0
+     ],
+     [
+      66.5,
+      60.0,
+      70.0,
+      80.0
+     ]
+    ],
+    "subject": [
+     7.0,
+     3.1,
+     87.2,
+     93.1
+    ]
+   }
+  },
+  {
+   "id": "S8",
+   "title": "Pakte beej ki koshika",
+   "key": "Dekho, beej ka sabse bada bhandaar tel hi hai.",
+   "covers": [],
+   "place": "Pakte beej ki koshika",
+   "aside": false,
+   "visual": {
+    "type": "cutaway",
+    "image_prompt": "16:9 photoreal structural-biology illustration on a soft plain pale background, two views side by side with nothing joining them: no frame, no box, no border, no line between them. LEFT, from x 8 to x 30 and from y 34 to y 58: one ripening mustard seed cut in half and seen large, a thin dark reddish-brown seed coat round a pale yellow inside of folded seed leaves, its middle at x 19 y 46. RIGHT, from x 36 to x 90 and from y 8 to y 80: one storage cell of that seed, enlarged and cut open from the front so its whole inside shows, a rounded box shape with a thick pale-beige cell wall. In the middle of the top wall, at x 62 y 11, a fine channel crosses the wall into the cell. The upper part of the cell is open, pale, faintly translucent cytoplasm with only a few tiny droplets (open at x 44 y 16, x 62 y 22, x 52 y 32 and x 78 y 20). On its left side at x 42 y 44 one small green-tinged oval plastid with faint inner membranes; on its right side at x 84 y 34 one small mitochondrion, a soft-salmon oval with a folded inner membrane. The lower 60 % of the cell is packed with many round honey-gold oil droplets of mixed sizes pressed close together, with a few smaller grey-violet protein bodies among them; the largest oil droplet, about 12 % of the picture tall, sits at x 50 y 62; the crowd of droplets is densest around x 68 y 56, x 84 y 64 and x 66 y 72. Each of these places clearly apart and in view. Soft natural light, gentle shadows, everything sharp. No loose molecules. No text, no letters, no numbers, no labels, no arrows, no logos anywhere.",
+    "svg": "",
+    "library": "",
+    "same_as": "",
+    "turn": 0,
+    "steps": [],
+    "parts": []
+   },
+   "dive": {
+    "x": -1,
+    "y": -1
+   },
+   "enter": "",
+   "mood": "",
+   "sentences": [
+    {
+     "roman": "Dekho, beej ka sabse bada bhandaar tel hi hai.",
+     "voice": "देखो, बीज का सबसे बड़ा भंडार तेल ही है।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 32,
+      "y": 59,
+      "scale": 1.1
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [
+      {
+       "id": "area11",
+       "kind": "area",
+       "points": [
+        [
+         51.2,
+         82.5
+        ],
+        [
+         49.8,
+         83.1
+        ],
+        [
+         48.6,
+         83.3
+        ],
+        [
+         47.2,
+         83.1
+        ],
+        [
+         45.9,
+         82.5
+        ],
+        [
+         44.7,
+         81.7
+        ],
+        [
+         43.6,
+         80.6
+        ],
+        [
+         42.5,
+         78.9
+        ],
+        [
+         41.7,
+         77.2
+        ],
+        [
+         40.9,
+         75.3
+        ],
+        [
+         40.5,
+         73.1
+        ],
+        [
+         40.2,
+         70.8
+        ],
+        [
+         40.2,
+         68.6
+        ],
+        [
+         40.3,
+         66.1
+        ],
+        [
+         40.6,
+         63.9
+        ],
+        [
+         41.1,
+         61.9
+        ],
+        [
+         41.9,
+         59.7
+        ],
+        [
+         42.8,
+         58.1
+        ],
+        [
+         43.8,
+         56.7
+        ],
+        [
+         45.0,
+         55.3
+        ],
+        [
+         46.2,
+         54.4
+        ],
+        [
+         47.5,
+         53.9
+        ],
+        [
+         48.9,
+         53.6
+        ],
+        [
+         50.3,
+         53.9
+        ],
+        [
+         51.6,
+         54.4
+        ],
+        [
+         52.8,
+         55.3
+        ],
+        [
+         53.9,
+         56.7
+        ],
+        [
+         54.8,
+         58.1
+        ],
+        [
+         55.8,
+         59.7
+        ],
+        [
+         56.4,
+         61.7
+        ],
+        [
+         56.9,
+         63.9
+        ],
+        [
+         57.2,
+         66.1
+        ],
+        [
+         57.3,
+         68.6
+        ],
+        [
+         57.2,
+         70.8
+        ],
+        [
+         56.9,
+         73.1
+        ],
+        [
+         56.2,
+         75.3
+        ],
+        [
+         55.6,
+         77.2
+        ],
+        [
+         54.7,
+         78.9
+        ],
+        [
+         53.6,
+         80.6
+        ],
+        [
+         52.5,
+         81.7
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "on": "tel"
+      }
+     ],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "hush": true,
+     "names": [
+      {
+       "on": "beej",
+       "x": 16.0,
+       "y": 50.0,
+       "poly": [
+        [
+         26.2,
+         61.9
+        ],
+        [
+         25.0,
+         65.0
+        ],
+        [
+         23.6,
+         67.8
+        ],
+        [
+         22.0,
+         70.0
+        ],
+        [
+         20.2,
+         71.9
+        ],
+        [
+         18.4,
+         73.3
+        ],
+        [
+         16.4,
+         74.2
+        ],
+        [
+         14.5,
+         74.2
+        ],
+        [
+         12.7,
+         73.9
+        ],
+        [
+         10.9,
+         73.1
+        ],
+        [
+         9.2,
+         71.7
+        ],
+        [
+         7.8,
+         69.7
+        ],
+        [
+         6.4,
+         67.2
+        ],
+        [
+         5.5,
+         64.4
+        ],
+        [
+         4.7,
+         61.4
+        ],
+        [
+         4.2,
+         58.1
+        ],
+        [
+         4.1,
+         54.4
+        ],
+        [
+         4.1,
+         50.8
+        ],
+        [
+         4.5,
+         47.2
+        ],
+        [
+         5.3,
+         43.6
+        ],
+        [
+         6.2,
+         40.3
+        ],
+        [
+         7.5,
+         37.2
+        ],
+        [
+         8.9,
+         34.4
+        ],
+        [
+         10.5,
+         31.9
+        ],
+        [
+         12.3,
+         30.3
+        ],
+        [
+         14.2,
+         28.9
+        ],
+        [
+         16.1,
+         28.1
+        ],
+        [
+         18.0,
+         27.8
+        ],
+        [
+         19.8,
+         28.1
+        ],
+        [
+         21.7,
+         29.2
+        ],
+        [
+         23.3,
+         30.6
+        ],
+        [
+         24.8,
+         32.5
+        ],
+        [
+         26.1,
+         34.7
+        ],
+        [
+         27.0,
+         37.8
+        ],
+        [
+         27.8,
+         40.8
+        ],
+        [
+         28.3,
+         44.2
+        ],
+        [
+         28.4,
+         47.8
+        ],
+        [
+         28.4,
+         51.4
+        ],
+        [
+         28.0,
+         55.0
+        ],
+        [
+         27.2,
+         58.6
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "roman": "Toh socho, patti ne beej ko sugar bheji, par beej mein tel bhar gaya; toh sugar se tel bana kaise?",
+     "voice": "तो सोचो, पत्ती ने बीज को sugar भेजी, पर बीज में तेल भर गया; तो sugar से तेल बना कैसे?",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 62,
+      "y": 31,
+      "scale": 1.0
+     },
+     "moves": [
+      {
+       "what": "Sucrose",
+       "colour": "gold",
+       "label": "",
+       "points": [
+        [
+         68.0,
+         6.0
+        ],
+        [
+         58.0,
+         22.0
+        ],
+        [
+         61.5,
+         38.8
+        ],
+        [
+         65.0,
+         39.4
+        ]
+       ],
+       "count": 2,
+       "ms": 6064,
+       "loop": false,
+       "to": "",
+       "by": "",
+       "size": 2,
+       "how": "rok"
+      }
+     ],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [
+      {
+       "id": "chamak12",
+       "kind": "sparkle",
+       "points": [
+        [
+         68.0,
+         14.0
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "on": "sugar"
+      },
+      {
+       "id": "khula12",
+       "kind": "text",
+       "points": [
+        [
+         74.0,
+         4.0
+        ]
+       ],
+       "text": "?",
+       "style": "gold",
+       "on": "sugar"
+      }
+     ],
+     "unsketch": [
+      {
+       "id": "area11",
+       "how": "fade",
+       "on": ""
+      }
+     ],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "hush": true,
+     "about": [
+      "Sucrose"
+     ],
+     "names": [
+      {
+       "on": "beej",
+       "x": 16.0,
+       "y": 50.0,
+       "poly": [
+        [
+         26.2,
+         61.9
+        ],
+        [
+         25.0,
+         65.0
+        ],
+        [
+         23.6,
+         67.8
+        ],
+        [
+         22.0,
+         70.0
+        ],
+        [
+         20.2,
+         71.9
+        ],
+        [
+         18.4,
+         73.3
+        ],
+        [
+         16.4,
+         74.2
+        ],
+        [
+         14.5,
+         74.2
+        ],
+        [
+         12.7,
+         73.9
+        ],
+        [
+         10.9,
+         73.1
+        ],
+        [
+         9.2,
+         71.7
+        ],
+        [
+         7.8,
+         69.7
+        ],
+        [
+         6.4,
+         67.2
+        ],
+        [
+         5.5,
+         64.4
+        ],
+        [
+         4.7,
+         61.4
+        ],
+        [
+         4.2,
+         58.1
+        ],
+        [
+         4.1,
+         54.4
+        ],
+        [
+         4.1,
+         50.8
+        ],
+        [
+         4.5,
+         47.2
+        ],
+        [
+         5.3,
+         43.6
+        ],
+        [
+         6.2,
+         40.3
+        ],
+        [
+         7.5,
+         37.2
+        ],
+        [
+         8.9,
+         34.4
+        ],
+        [
+         10.5,
+         31.9
+        ],
+        [
+         12.3,
+         30.3
+        ],
+        [
+         14.2,
+         28.9
+        ],
+        [
+         16.1,
+         28.1
+        ],
+        [
+         18.0,
+         27.8
+        ],
+        [
+         19.8,
+         28.1
+        ],
+        [
+         21.7,
+         29.2
+        ],
+        [
+         23.3,
+         30.6
+        ],
+        [
+         24.8,
+         32.5
+        ],
+        [
+         26.1,
+         34.7
+        ],
+        [
+         27.0,
+         37.8
+        ],
+        [
+         27.8,
+         40.8
+        ],
+        [
+         28.3,
+         44.2
+        ],
+        [
+         28.4,
+         47.8
+        ],
+        [
+         28.4,
+         51.4
+        ],
+        [
+         28.0,
+         55.0
+        ],
+        [
+         27.2,
+         58.6
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "roman": "Sugar se tel bana kaise, yahi aaj ka sawaal hai.",
+     "voice": "Sugar से तेल बना कैसे, यही आज का सवाल है।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 58,
+      "y": 41,
+      "scale": 1.1
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [
+      {
+       "id": "area13",
+       "kind": "area",
+       "points": [
+        [
+         51.2,
+         82.5
+        ],
+        [
+         49.8,
+         83.1
+        ],
+        [
+         48.6,
+         83.3
+        ],
+        [
+         47.2,
+         83.1
+        ],
+        [
+         45.9,
+         82.5
+        ],
+        [
+         44.7,
+         81.7
+        ],
+        [
+         43.6,
+         80.6
+        ],
+        [
+         42.5,
+         78.9
+        ],
+        [
+         41.7,
+         77.2
+        ],
+        [
+         40.9,
+         75.3
+        ],
+        [
+         40.5,
+         73.1
+        ],
+        [
+         40.2,
+         70.8
+        ],
+        [
+         40.2,
+         68.6
+        ],
+        [
+         40.3,
+         66.1
+        ],
+        [
+         40.6,
+         63.9
+        ],
+        [
+         41.1,
+         61.9
+        ],
+        [
+         41.9,
+         59.7
+        ],
+        [
+         42.8,
+         58.1
+        ],
+        [
+         43.8,
+         56.7
+        ],
+        [
+         45.0,
+         55.3
+        ],
+        [
+         46.2,
+         54.4
+        ],
+        [
+         47.5,
+         53.9
+        ],
+        [
+         48.9,
+         53.6
+        ],
+        [
+         50.3,
+         53.9
+        ],
+        [
+         51.6,
+         54.4
+        ],
+        [
+         52.8,
+         55.3
+        ],
+        [
+         53.9,
+         56.7
+        ],
+        [
+         54.8,
+         58.1
+        ],
+        [
+         55.8,
+         59.7
+        ],
+        [
+         56.4,
+         61.7
+        ],
+        [
+         56.9,
+         63.9
+        ],
+        [
+         57.2,
+         66.1
+        ],
+        [
+         57.3,
+         68.6
+        ],
+        [
+         57.2,
+         70.8
+        ],
+        [
+         56.9,
+         73.1
+        ],
+        [
+         56.2,
+         75.3
+        ],
+        [
+         55.6,
+         77.2
+        ],
+        [
+         54.7,
+         78.9
+        ],
+        [
+         53.6,
+         80.6
+        ],
+        [
+         52.5,
+         81.7
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "on": "tel"
+      },
+      {
+       "id": "teer13",
+       "kind": "arrow",
+       "points": [
+        [
+         68.0,
+         14.0
+        ],
+        [
+         49.0,
+         68.0
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "on": "aaj",
+       "hand": true
+      },
+      {
+       "id": "teer13",
+       "kind": "text",
+       "points": [
+        [
+         58.5,
+         36.5
+        ]
+       ],
+       "text": "?",
+       "style": "gold",
+       "on": "aaj"
+      }
+     ],
+     "unsketch": [
+      {
+       "id": "chamak12",
+       "how": "fade",
+       "on": ""
+      }
+     ],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [
+      {
+       "kind": "chime",
+       "on": "aaj"
+      }
+     ],
+     "voices": [],
+     "hush": true,
+     "about": [
+      "Sucrose"
+     ]
+    }
+   ],
+   "frame": {
+    "things": [
+     [
+      4.1,
+      27.8,
+      28.4,
+      74.2
+     ],
+     [
+      40.2,
+      53.6,
+      57.3,
+      83.3
+     ]
+    ],
+    "subject": [
+     4.1,
+     3.9,
+     95.6,
+     93.1
+    ]
+   }
+  },
+  {
+   "id": "S9",
+   "title": "Teen bhandaar",
+   "key": "Iska jawab dhoondhne ke liye hum pehle teen bhandaaron ko respiration ke raaste par aate dekhenge: carbohydrates, fats a",
+   "covers": [],
+   "place": "Teen bhandaar",
+   "aside": false,
+   "visual": {
+    "type": "cutaway",
+    "image_prompt": "16:9 photoreal scientific illustration on a soft plain pale blue-grey background. Across the top, three plant food stores side by side, each whole and clearly apart: at the left, centred at x 22 y 22, one large honey-gold oil droplet (an oil body from a seed: a smooth sphere about 16 % of the picture tall with a thin pale skin); in the middle, centred at x 50 y 20, one white starch grain with fine concentric growth rings, slightly translucent with a faint blue tint, about 16 % tall; at the right, centred at x 78 y 22, one rounded protein storage body, soft grey-violet with a faintly granular surface, about 16 % tall. Under each store an empty clear space, at x 22 y 38, x 50 y 35 and x 78 y 38. In the lower middle a short staircase of three round deep-blue platforms (thick matte discs seen slightly from above, about 6 % wide), one under another at x 50, at y 50, y 58 and y 66, joined by short pale treads; below the last one open space at x 50 y 75. The top-left corner at x 12 y 9 is empty. Soft natural light, gentle shadows, everything sharp. No loose molecules. No text, no letters, no numbers, no labels, no arrows, no logos anywhere.",
+    "svg": "",
+    "library": "",
+    "same_as": "",
+    "turn": 0,
+    "steps": [],
+    "parts": []
+   },
+   "dive": {
+    "x": -1,
+    "y": -1
+   },
+   "enter": "zoom_out",
+   "mood": "",
+   "sentences": [
+    {
+     "roman": "Iska jawab dhoondhne ke liye hum pehle teen bhandaaron ko respiration ke raaste par aate dekhenge: carbohydrates, fats aur proteins.",
+     "voice": "इसका जवाब ढूँढने के लिए हम पहले तीन भंडारों को respiration के रास्ते पर आते देखेंगे: carbohydrates, fats और proteins।",
+     "pins": [
+      {
+       "label": "carbohydrates",
+       "x": 49.0,
+       "y": 21.0,
+       "card": false,
+       "bubble": false
+      },
+      {
+       "label": "fats",
+       "x": 22.0,
+       "y": 34.0,
+       "card": false,
+       "bubble": false
+      },
+      {
+       "label": "proteins",
+       "x": 50,
+       "y": 12,
+       "card": true,
+       "bubble": false
+      }
+     ],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 50,
+      "y": 50,
+      "scale": 1.0
+     },
+     "moves": [
+      {
+       "what": "Starch",
+       "colour": "gold",
+       "label": "",
+       "points": [
+        [
+         49.0,
+         21.0
+        ],
+        [
+         50.0,
+         51.0
+        ]
+       ],
+       "count": 1,
+       "ms": 2021,
+       "loop": false,
+       "to": "raaste ka pehla kadam",
+       "by": "",
+       "size": 0.94
+      },
+      {
+       "what": "Starch",
+       "colour": "gold",
+       "label": "",
+       "points": [
+        [
+         22.0,
+         23.0
+        ],
+        [
+         50.0,
+         63.0
+        ]
+       ],
+       "count": 1,
+       "ms": 4700,
+       "loop": false,
+       "to": "",
+       "by": "",
+       "size": 0.94
+      },
+      {
+       "what": "Starch",
+       "colour": "gold",
+       "label": "",
+       "points": [
+        [
+         77.0,
+         24.0
+        ],
+        [
+         48.1,
+         65.9
+        ]
+       ],
+       "count": 1,
+       "ms": 4700,
+       "loop": false,
+       "to": "",
+       "by": "",
+       "size": 0.94
+      }
+     ],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "about": [
+      "Fat molecule",
+      "Protein",
+      "Starch"
+     ],
+     "names": [
+      {
+       "on": "carbohydrates",
+       "x": 49.0,
+       "y": 21.0
+      },
+      {
+       "on": "fats",
+       "x": 22.0,
+       "y": 23.0,
+       "poly": [
+        [
+         25.9,
+         16.1
+        ],
+        [
+         24.1,
+         15.8
+        ],
+        [
+         23.3,
+         16.7
+        ],
+        [
+         22.8,
+         16.4
+        ],
+        [
+         21.1,
+         19.2
+        ],
+        [
+         20.6,
+         19.4
+        ],
+        [
+         20.5,
+         20.6
+        ],
+        [
+         19.8,
+         21.7
+        ],
+        [
+         19.4,
+         24.7
+        ],
+        [
+         18.9,
+         25.6
+        ],
+        [
+         18.3,
+         25.8
+        ],
+        [
+         18.9,
+         27.2
+        ],
+        [
+         18.8,
+         29.7
+        ],
+        [
+         18.3,
+         30.6
+        ],
+        [
+         18.9,
+         32.5
+        ],
+        [
+         19.7,
+         32.5
+        ],
+        [
+         20.5,
+         33.9
+        ],
+        [
+         21.6,
+         34.2
+        ],
+        [
+         21.9,
+         35.3
+        ],
+        [
+         22.8,
+         35.0
+        ],
+        [
+         23.9,
+         35.3
+        ],
+        [
+         24.7,
+         35.0
+        ],
+        [
+         25.8,
+         33.9
+        ],
+        [
+         25.3,
+         31.7
+        ],
+        [
+         26.4,
+         29.7
+        ],
+        [
+         27.2,
+         28.9
+        ],
+        [
+         27.8,
+         29.4
+        ],
+        [
+         28.4,
+         27.2
+        ],
+        [
+         28.4,
+         24.7
+        ],
+        [
+         28.7,
+         22.5
+        ],
+        [
+         26.7,
+         19.7
+        ],
+        [
+         26.6,
+         17.2
+        ]
+       ]
+      },
+      {
+       "on": "proteins",
+       "x": 77.0,
+       "y": 24.0
+      },
+      {
+       "on": "proteins",
+       "x": 77.0,
+       "y": 46.0
+      }
+     ]
+    }
+   ],
+   "enter_at": {
+    "x": 9,
+    "y": 10
+   },
+   "frame": {
+    "things": [
+     [
+      18.3,
+      15.8,
+      28.7,
+      35.3
+     ],
+     [
+      69.2,
+      9.7,
+      86.2,
+      38.3
+     ],
+     [
+      44.4,
+      47.5,
+      55.5,
+      54.2
+     ],
+     [
+      44.2,
+      59.4,
+      55.8,
+      67.2
+     ],
+     [
+      44.1,
+      71.7,
+      56.1,
+      79.7
+     ]
+    ],
+    "subject": [
+     18.3,
+     9.7,
+     86.2,
+     79.7
+    ]
+   }
+  },
+  {
+   "id": "S10",
+   "title": "Khaane ke bhandaar",
+   "key": "Shuruaat us molecule se karte hain jise paudha sabse zyada jalata hai.",
+   "covers": [
+    0
+   ],
+   "place": "Khaane ke bhandaar",
+   "aside": false,
+   "visual": {
+    "type": "cutaway",
+    "image_prompt": "16:9 photoreal scientific illustration on a soft plain pale blue-grey background, everything whole and clearly apart. At the left, centred at x 17 y 44, one potato cut in half (from x 8 to x 27, y 32 to y 58), its brown skin outside and its cut face toward the viewer, white and moist, with fine starch grains faintly visible in the flesh. At the right, centred at x 84 y 47, one fresh green plant leaf (from x 76 to x 92, y 34 to y 60) lying with its stalk pointing left toward the middle. Between them, centred at x 70 y 40, one pista-green enzyme protein in its true folded structural shape, with a small cleft on its upper-left side, about 8 % of the picture wide. At the bottom middle a staircase of round deep-blue platforms (thick matte discs seen slightly from above, about 6 % wide) going down out of the picture: its first and largest platform at x 50 y 64, the next at x 50 y 73 and a third half seen at x 50 y 81. Open empty places, each clearly apart and in view: the top-left corner at x 12 y 10; x 32 y 28; x 50 y 12; x 42 y 36; x 58 y 36; x 50 y 46; x 68 y 26; x 34 y 54; and in the lower band x 20 y 70, x 32 y 74, x 68 y 74 and x 80 y 70. Soft natural light, gentle shadows, everything sharp. No loose molecules, no sugar crystals. No text, no letters, no numbers, no labels, no arrows, no logos anywhere.",
+    "svg": "",
+    "library": "",
+    "same_as": "",
+    "turn": 0,
+    "steps": [],
+    "parts": []
+   },
+   "dive": {
+    "x": -1,
+    "y": -1
+   },
+   "enter": "zoom_out",
+   "mood": "",
+   "sentences": [
+    {
+     "roman": "Shuruaat us molecule se karte hain jise paudha sabse zyada jalata hai.",
+     "voice": "शुरुआत उस molecule से करते हैं जिसे पौधा सबसे ज़्यादा जलाता है।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 40,
+      "y": 38,
+      "scale": 1.6
+     },
+     "moves": [
+      {
+       "what": "glucose",
+       "colour": "gold",
+       "label": "",
+       "points": [
+        [
+         39.0,
+         43.0
+        ],
+        [
+         41.0,
+         36.0
+        ]
+       ],
+       "count": 1,
+       "ms": 3177,
+       "loop": false,
+       "to": "",
+       "by": "",
+       "size": 1.52,
+       "stay": true
+      }
+     ],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [
+      {
+       "id": "chamak15",
+       "kind": "ring",
+       "points": [
+        [
+         41.0,
+         36.0
+        ],
+        [
+         45.0,
+         36.0
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "on": "sabse"
+      }
+     ],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "about": [
+      "glucose"
+     ]
+    },
+    {
+     "roman": "Yaad karo, jo molecule respiration mein oxidise hokar, yaani tootkar, energy deta hai, use respiratory substrate kehte hain.",
+     "voice": "याद करो, जो molecule respiration में oxidise होकर, यानी टूटकर, energy देता है, उसे respiratory substrate कहते हैं।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 50,
+      "y": 50,
+      "scale": 1.0
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [
+      {
+       "inputs": [
+        {
+         "what": "glucose",
+         "from": [
+          22.0,
+          36.0
+         ],
+         "came": "",
+         "road": [],
+         "breaks": true,
+         "unnamed": ""
+        }
+       ],
+       "at": [
+        41.0,
+        36.0
+       ],
+       "outputs": [
+        {
+         "what": "CO2",
+         "to": [
+          60.0,
+          36.0
+         ],
+         "n": 6,
+         "till": 1
+        }
+       ],
+       "label": "",
+       "ms": 3800,
+       "loop": false,
+       "leave": 2.5,
+       "size": 1.52,
+       "split": true
+      }
+     ],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "prerequisite",
+     "real_time": "",
+     "to_step": -1,
+     "words": [
+      {
+       "text": "RESPIRATORY SUBSTRATE",
+       "do": "show",
+       "on": "respiratory",
+       "x": 64.4,
+       "y": 75.0,
+       "parts": [],
+       "to": [],
+       "colour": ""
+      }
+     ],
+     "sketch": [],
+     "unsketch": [
+      {
+       "id": "chamak15",
+       "how": "fade",
+       "on": ""
+      }
+     ],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [
+      {
+       "kind": "glass",
+       "on": "respiratory"
+      }
+     ],
+     "voices": [],
+     "about": [
+      "CO2",
+      "glucose",
+      "spark"
+     ],
+     "names": [
+      {
+       "on": "energy",
+       "x": 33.0,
+       "y": 58.0
+      }
+     ]
+    },
+    {
+     "roman": "In sab mein glucose sabse favoured substrate hai.",
+     "voice": "इन सब में glucose सबसे favoured substrate है।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 50,
+      "y": 50,
+      "scale": 1.06
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [
+      {
+       "text": "RESPIRATORY SUBSTRATE",
+       "do": "gone",
+       "on": "",
+       "x": 50,
+       "y": 14,
+       "parts": [],
+       "to": [],
+       "colour": ""
+      }
+     ],
+     "sketch": [
+      {
+       "id": "chamak17",
+       "kind": "ring",
+       "points": [
+        [
+         41.0,
+         36.0
+        ],
+        [
+         45.0,
+         36.0
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "on": "sabse"
+      }
+     ],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "about": [
+      "Starch",
+      "Sucrose",
+      "glucose"
+     ],
+     "names": [
+      {
+       "on": "glucose",
+       "x": 41.0,
+       "y": 36.0
+      }
+     ]
+    },
+    {
+     "roman": "Favoured yaani pasandida, jise paudha sabse pehle aur sabse zyada istemal karta hai.",
+     "voice": "Favoured यानी पसंदीदा, जिसे पौधा सबसे पहले और सबसे ज़्यादा इस्तेमाल करता है।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 50,
+      "y": 50,
+      "scale": 1.0
+     },
+     "moves": [
+      {
+       "what": "glucose",
+       "colour": "gold",
+       "label": "",
+       "points": [
+        [
+         47.0,
+         47.0
+        ],
+        [
+         49.0,
+         67.0
+        ]
+       ],
+       "count": 1,
+       "ms": 4345,
+       "loop": false,
+       "to": "",
+       "by": "",
+       "size": 1.52,
+       "how": "paar"
+      }
+     ],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [
+      {
+       "text": "FAVOURED = PASANDIDA",
+       "do": "show",
+       "on": "Favoured",
+       "x": 50.0,
+       "y": 8.0,
+       "parts": [],
+       "to": [],
+       "colour": ""
+      }
+     ],
+     "sketch": [],
+     "unsketch": [
+      {
+       "id": "chamak17",
+       "how": "fade",
+       "on": ""
+      }
+     ],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "about": [
+      "glucose"
+     ],
+     "names": [
+      {
+       "on": "aur",
+       "x": 47.0,
+       "y": 47.0
+      }
+     ]
+    },
+    {
+     "roman": "Kyun?",
+     "voice": "क्यों?",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 50,
+      "y": 50,
+      "scale": 1.06
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [
+      {
+       "text": "FAVOURED = PASANDIDA",
+       "do": "gone",
+       "on": "",
+       "x": 50,
+       "y": 14,
+       "parts": [],
+       "to": [],
+       "colour": ""
+      }
+     ],
+     "sketch": [
+      {
+       "id": "chamak19",
+       "kind": "ring",
+       "points": [
+        [
+         41.0,
+         36.0
+        ],
+        [
+         45.0,
+         36.0
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "on": "Kyun"
+      },
+      {
+       "id": "khula19",
+       "kind": "text",
+       "points": [
+        [
+         47.0,
+         26.0
+        ]
+       ],
+       "text": "?",
+       "style": "gold",
+       "on": "Kyun"
+      }
+     ],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "about": [
+      "glucose"
+     ]
+    },
+    {
+     "roman": "Kyunki paudhe ka zyadatar khana carbohydrate hai, aur glycolysis glucose se hi shuru hota hai.",
+     "voice": "क्योंकि पौधे का ज़्यादातर खाना carbohydrate है, और glycolysis glucose से ही शुरू होता है।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 43,
+      "y": 52,
+      "scale": 1.1
+     },
+     "moves": [
+      {
+       "what": "glucose",
+       "colour": "gold",
+       "label": "",
+       "points": [
+        [
+         47.0,
+         47.0
+        ],
+        [
+         49.0,
+         67.0
+        ]
+       ],
+       "count": 1,
+       "ms": 4836,
+       "loop": false,
+       "to": "glycolysis ka darwaaza (neeche)",
+       "by": "",
+       "size": 1.52,
+       "how": "uth"
+      }
+     ],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [],
+     "unsketch": [
+      {
+       "id": "chamak19",
+       "how": "fade",
+       "on": ""
+      }
+     ],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "about": [
+      "Starch",
+      "glucose"
+     ],
+     "names": [
+      {
+       "on": "aur",
+       "x": 47.0,
+       "y": 47.0
+      },
+      {
+       "on": "glycolysis",
+       "x": 49.0,
+       "y": 76.0,
+       "poly": [
+        [
+         49.5,
+         78.1
+        ],
+        [
+         47.8,
+         78.1
+        ],
+        [
+         46.1,
+         77.8
+        ],
+        [
+         44.5,
+         77.2
+        ],
+        [
+         43.1,
+         76.7
+        ],
+        [
+         41.7,
+         75.8
+        ],
+        [
+         40.6,
+         75.0
+        ],
+        [
+         39.7,
+         73.9
+        ],
+        [
+         39.1,
+         72.8
+        ],
+        [
+         38.8,
+         71.7
+        ],
+        [
+         38.6,
+         70.3
+        ],
+        [
+         38.6,
+         69.2
+        ],
+        [
+         39.1,
+         68.1
+        ],
+        [
+         39.7,
+         66.9
+        ],
+        [
+         40.6,
+         65.8
+        ],
+        [
+         41.7,
+         64.7
+        ],
+        [
+         43.1,
+         64.2
+        ],
+        [
+         44.5,
+         63.3
+        ],
+        [
+         46.1,
+         63.1
+        ],
+        [
+         47.8,
+         62.8
+        ],
+        [
+         49.5,
+         62.5
+        ],
+        [
+         51.2,
+         62.8
+        ],
+        [
+         53.0,
+         63.1
+        ],
+        [
+         54.5,
+         63.3
+        ],
+        [
+         56.1,
+         63.9
+        ],
+        [
+         57.3,
+         64.7
+        ],
+        [
+         58.4,
+         65.8
+        ],
+        [
+         59.4,
+         66.7
+        ],
+        [
+         60.0,
+         67.8
+        ],
+        [
+         60.5,
+         69.2
+        ],
+        [
+         60.6,
+         70.3
+        ],
+        [
+         60.5,
+         71.4
+        ],
+        [
+         60.0,
+         72.8
+        ],
+        [
+         59.4,
+         73.9
+        ],
+        [
+         58.4,
+         74.7
+        ],
+        [
+         57.3,
+         75.8
+        ],
+        [
+         56.1,
+         76.7
+        ],
+        [
+         54.5,
+         77.2
+        ],
+        [
+         53.0,
+         77.8
+        ],
+        [
+         51.2,
+         78.1
+        ]
+       ]
+      },
+      {
+       "on": "glucose",
+       "x": 41.0,
+       "y": 36.0
+      }
+     ]
+    },
+    {
+     "roman": "Isliye baaki carbohydrates aam taur par pehle glucose mein badle jaate hain, phir respiration mein jaate hain.",
+     "voice": "इसलिए बाकी carbohydrates आम तौर पर पहले glucose में बदले जाते हैं, फिर respiration में जाते हैं।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 35,
+      "y": 44,
+      "scale": 1.1
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [
+      {
+       "inputs": [
+        {
+         "what": "Starch",
+         "from": [
+          17,
+          36.0
+         ],
+         "came": "",
+         "road": []
+        }
+       ],
+       "at": [
+        36,
+        36.0
+       ],
+       "outputs": [
+        {
+         "what": "glucose",
+         "to": [
+          55,
+          19.0
+         ]
+        },
+        {
+         "what": "glucose",
+         "to": [
+          55,
+          36.0
+         ]
+        },
+        {
+         "what": "glucose",
+         "to": [
+          55,
+          53.0
+         ]
+        }
+       ],
+       "label": "",
+       "ms": 3800,
+       "loop": false,
+       "leave": 2.5,
+       "size": 0.94,
+       "split": true
+      }
+     ],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "about": [
+      "Starch",
+      "glucose"
+     ],
+     "names": [
+      {
+       "on": "glucose",
+       "x": 41.0,
+       "y": 36.0
+      }
+     ]
+    },
+    {
+     "roman": "Jaise aaloo ka starch glucose ki lambi zanjeer hai, aur tootne par glucose hi deta hai.",
+     "voice": "जैसे आलू का starch glucose की लंबी ज़ंजीर है, और टूटने पर glucose ही देता है।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 30,
+      "y": 38,
+      "scale": 1.5
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [
+      {
+       "inputs": [
+        {
+         "what": "Starch",
+         "from": [
+          31.0,
+          36.0
+         ],
+         "came": "",
+         "road": [],
+         "breaks": true
+        }
+       ],
+       "at": [
+        31.0,
+        36.0
+       ],
+       "outputs": [
+        {
+         "what": "glucose",
+         "to": [
+          16.0,
+          33.5
+         ]
+        },
+        {
+         "what": "glucose",
+         "to": [
+          46.0,
+          33.5
+         ]
+        },
+        {
+         "what": "glucose",
+         "to": [
+          16.0,
+          46.5
+         ]
+        }
+       ],
+       "label": "",
+       "ms": 3600,
+       "loop": false,
+       "leave": 2.5,
+       "size": 0.94,
+       "split": true
+      }
+     ],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [
+      {
+       "kind": "glass",
+       "on": "tootne"
+      }
+     ],
+     "voices": [],
+     "about": [
+      "Starch",
+      "glucose"
+     ],
+     "names": [
+      {
+       "on": "aaloo",
+       "x": 15.0,
+       "y": 48.0,
+       "poly": [
+        [
+         17.7,
+         64.4
+        ],
+        [
+         16.1,
+         64.4
+        ],
+        [
+         14.5,
+         63.9
+        ],
+        [
+         13.0,
+         63.1
+        ],
+        [
+         11.6,
+         61.9
+        ],
+        [
+         10.3,
+         60.3
+        ],
+        [
+         9.2,
+         58.3
+        ],
+        [
+         8.3,
+         56.4
+        ],
+        [
+         7.5,
+         53.9
+        ],
+        [
+         7.0,
+         51.4
+        ],
+        [
+         6.9,
+         48.9
+        ],
+        [
+         6.9,
+         46.1
+        ],
+        [
+         7.0,
+         43.3
+        ],
+        [
+         7.7,
+         40.8
+        ],
+        [
+         8.3,
+         38.6
+        ],
+        [
+         9.2,
+         36.4
+        ],
+        [
+         10.5,
+         34.4
+        ],
+        [
+         11.7,
+         32.8
+        ],
+        [
+         13.1,
+         31.7
+        ],
+        [
+         14.7,
+         30.8
+        ],
+        [
+         16.2,
+         30.6
+        ],
+        [
+         17.8,
+         30.6
+        ],
+        [
+         19.5,
+         30.8
+        ],
+        [
+         20.9,
+         31.7
+        ],
+        [
+         22.3,
+         32.8
+        ],
+        [
+         23.8,
+         34.4
+        ],
+        [
+         24.8,
+         36.4
+        ],
+        [
+         25.8,
+         38.6
+        ],
+        [
+         26.4,
+         40.8
+        ],
+        [
+         26.9,
+         43.3
+        ],
+        [
+         27.2,
+         46.1
+        ],
+        [
+         27.2,
+         48.6
+        ],
+        [
+         26.9,
+         51.4
+        ],
+        [
+         26.4,
+         53.9
+        ],
+        [
+         25.6,
+         56.4
+        ],
+        [
+         24.7,
+         58.3
+        ],
+        [
+         23.6,
+         60.3
+        ],
+        [
+         22.2,
+         61.9
+        ],
+        [
+         20.8,
+         63.1
+        ],
+        [
+         19.4,
+         63.9
+        ]
+       ]
+      },
+      {
+       "on": "starch",
+       "x": 31.0,
+       "y": 36.0
+      },
+      {
+       "on": "glucose",
+       "x": 41.0,
+       "y": 36.0
+      },
+      {
+       "on": "aur",
+       "x": 47.0,
+       "y": 47.0
+      }
+     ]
+    },
+    {
+     "roman": "Aur patti se aaya sucrose invertase enzyme se tootkar glucose aur fructose deta hai.",
+     "voice": "और पत्ती से आया sucrose invertase enzyme से टूटकर glucose और fructose देता है।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 60,
+      "y": 30,
+      "scale": 1.25
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [
+      {
+       "inputs": [
+        {
+         "what": "Sucrose",
+         "from": [
+          66.0,
+          22.0
+         ],
+         "came": "",
+         "road": [],
+         "breaks": true
+        }
+       ],
+       "at": [
+        66.0,
+        22.0
+       ],
+       "outputs": [
+        {
+         "what": "glucose",
+         "to": [
+          51.0,
+          26.0
+         ]
+        },
+        {
+         "what": "Fructose",
+         "to": [
+          81.0,
+          26.0
+         ]
+        }
+       ],
+       "label": "",
+       "ms": 3600,
+       "loop": false,
+       "leave": 2.5,
+       "size": 1.13,
+       "split": true
+      }
+     ],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [
+      {
+       "kind": "glass",
+       "on": "tootkar"
+      }
+     ],
+     "voices": [],
+     "about": [
+      "Fructose",
+      "Sucrose",
+      "glucose"
+     ],
+     "names": [
+      {
+       "on": "Aur",
+       "x": 47.0,
+       "y": 47.0
+      },
+      {
+       "on": "sucrose",
+       "x": 66.0,
+       "y": 22.0
+      },
+      {
+       "on": "invertase",
+       "x": 65.0,
+       "y": 40.0,
+       "poly": [
+        [
+         69.5,
+         46.9
+        ],
+        [
+         68.8,
+         48.1
+        ],
+        [
+         68.1,
+         48.9
+        ],
+        [
+         67.2,
+         49.4
+        ],
+        [
+         66.4,
+         50.0
+        ],
+        [
+         65.5,
+         50.3
+        ],
+        [
+         64.7,
+         50.3
+        ],
+        [
+         63.9,
+         49.7
+        ],
+        [
+         63.1,
+         49.4
+        ],
+        [
+         62.3,
+         48.6
+        ],
+        [
+         61.7,
+         47.8
+        ],
+        [
+         61.1,
+         46.4
+        ],
+        [
+         60.8,
+         45.3
+        ],
+        [
+         60.5,
+         43.9
+        ],
+        [
+         60.2,
+         42.5
+        ],
+        [
+         60.2,
+         40.8
+        ],
+        [
+         60.3,
+         39.4
+        ],
+        [
+         60.5,
+         37.8
+        ],
+        [
+         60.8,
+         36.4
+        ],
+        [
+         61.3,
+         35.0
+        ],
+        [
+         61.9,
+         33.9
+        ],
+        [
+         62.5,
+         32.8
+        ],
+        [
+         63.3,
+         31.9
+        ],
+        [
+         64.1,
+         31.4
+        ],
+        [
+         65.0,
+         30.8
+        ],
+        [
+         65.8,
+         30.6
+        ],
+        [
+         66.7,
+         30.6
+        ],
+        [
+         67.5,
+         31.1
+        ],
+        [
+         68.3,
+         31.4
+        ],
+        [
+         69.1,
+         32.2
+        ],
+        [
+         69.7,
+         33.1
+        ],
+        [
+         70.2,
+         34.2
+        ],
+        [
+         70.6,
+         35.6
+        ],
+        [
+         70.9,
+         36.9
+        ],
+        [
+         71.1,
+         38.3
+        ],
+        [
+         71.2,
+         40.0
+        ],
+        [
+         71.1,
+         41.4
+        ],
+        [
+         70.9,
+         43.1
+        ],
+        [
+         70.5,
+         44.4
+        ],
+        [
+         70.0,
+         45.8
+        ]
+       ]
+      },
+      {
+       "on": "glucose",
+       "x": 41.0,
+       "y": 36.0
+      },
+      {
+       "on": "fructose",
+       "x": 54.0,
+       "y": 36.0
+      }
+     ]
+    },
+    {
+     "roman": "Ab dekho, 'aam taur par' shabd mein ek baareek baat chhupi hai.",
+     "voice": "अब देखो, 'आम तौर पर' शब्द में एक बारीक बात छुपी है।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 54,
+      "y": 36,
+      "scale": 1.6
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [
+      {
+       "id": "lens24",
+       "kind": "lens",
+       "points": [
+        [
+         46.0,
+         36.0
+        ],
+        [
+         62.0,
+         36.0
+        ]
+       ],
+       "text": "",
+       "style": "ink",
+       "on": "baareek"
+      },
+      {
+       "id": "chamak24",
+       "kind": "sparkle",
+       "points": [
+        [
+         47.0,
+         47.0
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "on": "baareek"
+      }
+     ],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "about": [
+      "Fructose"
+     ]
+    }
+   ],
+   "enter_at": {
+    "x": 10,
+    "y": 10
+   },
+   "frame": {
+    "things": [
+     [
+      6.9,
+      30.6,
+      27.2,
+      64.4
+     ],
+     [
+      60.2,
+      30.6,
+      71.2,
+      50.3
+     ],
+     [
+      39.4,
+      62.8,
+      59.5,
+      73.6
+     ],
+     [
+      38.6,
+      62.5,
+      60.6,
+      78.1
+     ]
+    ],
+    "subject": [
+     6.9,
+     30.6,
+     71.2,
+     78.1
+    ]
+   }
+  },
+  {
+   "id": "S11",
+   "title": "Respiration ki seedhi",
+   "key": "Fructose ko pehle glucose banne ki zaroorat nahi padti.",
+   "covers": [
+    0
+   ],
+   "place": "Respiration ki seedhi",
+   "aside": false,
+   "visual": {
+    "type": "cutaway",
+    "image_prompt": "16:9 photoreal scientific illustration of the respiration pathway built as a staircase, on a soft plain pale blue-grey background with a faint warm tint in the lower right. A column of seven round platforms, each a thick matte disc seen slightly from above (about 6 % of the picture wide), stands one under another at x 34, joined by short pale treads like a staircase going down: at y 12 (the top step), y 21, y 30, y 39, y 48, y 57 and y 66; the top six are deep blue, the seventh (y 66) is coral. At the y 48 level a second, smaller deep-blue platform stands beside it to the left at x 24, joined to it. From the column between y 48 and y 66 one thin pale side path branches off to the left and ends in open space at x 16 y 58, empty. At the lower right a closed ring of eight small deep-green platforms (a cycle) centred at x 56 y 62, about 26 % of the picture tall, its left side joined by a short tread to the coral platform. Right of the ring, from x 72 to x 80 and from y 48 to y 76, a short upright strip of folded soft-salmon inner mitochondrial membrane (a lipid bilayer) with a row of small copper-coloured protein complexes set in it. Open empty places, each clearly apart and in view: the top-left corner at x 12 y 9; a clear spot at x 18 y 20; open space left of the column at x 20 y 34; open space just right of the top step at x 46 y 13 and further right at x 70 y 13; open space right of the column at x 48 y 26; open space above the ring at x 66 y 36. Nothing stands on the platforms. Soft natural light with gentle shadows, everything sharp. No molecules, no loose beads, no text, no letters, no numbers, no labels, no arrows, no logos anywhere.",
+    "svg": "",
+    "library": "",
+    "same_as": "S4",
+    "turn": 0,
+    "steps": [],
+    "parts": []
+   },
+   "dive": {
+    "x": -1,
+    "y": -1
+   },
+   "enter": "zoom_out",
+   "mood": "",
+   "sentences": [
+    {
+     "roman": "Fructose ko pehle glucose banne ki zaroorat nahi padti.",
+     "voice": "Fructose को पहले glucose बनने की ज़रूरत नहीं पड़ती।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 51,
+      "y": 25,
+      "scale": 1.25
+     },
+     "moves": [
+      {
+       "what": "Fructose",
+       "colour": "gold",
+       "label": "",
+       "points": [
+        [
+         64.0,
+         10.0
+        ],
+        [
+         46.0,
+         8.0
+        ],
+        [
+         48.0,
+         22.0
+        ]
+       ],
+       "count": 1,
+       "ms": 3362,
+       "loop": false,
+       "to": "",
+       "by": "",
+       "size": 1.52
+      }
+     ],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [
+      {
+       "id": "cross25",
+       "kind": "icon",
+       "points": [
+        [
+         34.2,
+         9.0
+        ]
+       ],
+       "style": "red",
+       "on": "zaroorat",
+       "icon": "x",
+       "size": 6,
+       "text": ""
+      }
+     ],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "hush": true,
+     "about": [
+      "Fructose",
+      "glucose"
+     ],
+     "names": [
+      {
+       "on": "Fructose",
+       "x": 64.0,
+       "y": 10.0
+      },
+      {
+       "on": "glucose",
+       "x": 34.2,
+       "y": 7.0
+      },
+      {
+       "on": "nahi",
+       "x": 56.3,
+       "y": 56.0,
+       "poly": [
+        [
+         48.9,
+         54.2
+        ],
+        [
+         49.4,
+         56.1
+        ],
+        [
+         49.4,
+         60.0
+        ],
+        [
+         48.3,
+         62.2
+        ],
+        [
+         51.4,
+         63.6
+        ],
+        [
+         52.2,
+         65.0
+        ],
+        [
+         52.3,
+         67.8
+        ],
+        [
+         53.4,
+         68.1
+        ],
+        [
+         55.2,
+         66.7
+        ],
+        [
+         57.5,
+         66.7
+        ],
+        [
+         59.4,
+         68.1
+        ],
+        [
+         60.0,
+         67.5
+        ],
+        [
+         60.0,
+         65.6
+        ],
+        [
+         60.8,
+         63.6
+        ],
+        [
+         61.7,
+         62.8
+        ],
+        [
+         63.7,
+         62.2
+        ],
+        [
+         62.8,
+         60.0
+        ],
+        [
+         62.8,
+         55.8
+        ],
+        [
+         63.1,
+         54.4
+        ],
+        [
+         61.1,
+         52.8
+        ],
+        [
+         59.5,
+         49.7
+        ],
+        [
+         55.9,
+         50.3
+        ],
+        [
+         53.6,
+         49.4
+        ],
+        [
+         52.8,
+         50.0
+        ],
+        [
+         51.6,
+         52.5
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "roman": "Woh fructose-6-phosphate bankar seedha glycolysis mein aa jaata hai.",
+     "voice": "वो fructose-6-phosphate बनकर सीधा glycolysis में आ जाता है।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 44,
+      "y": 25,
+      "scale": 1.1
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [
+      {
+       "inputs": [
+        {
+         "what": "Fructose",
+         "from": [
+          64.0,
+          10.0
+         ],
+         "came": "Sucrose se",
+         "road": []
+        },
+        {
+         "what": "Pi",
+         "from": [
+          18.0,
+          22.0
+         ],
+         "came": "cell ke ghol se",
+         "road": [],
+         "size": 1.47
+        }
+       ],
+       "at": [
+        64.0,
+        10.0
+       ],
+       "outputs": [
+        {
+         "what": "Fructose 6-phosphate",
+         "to": [
+          34.2,
+          24.5
+         ],
+         "till": 3
+        }
+       ],
+       "label": "",
+       "ms": 3200,
+       "loop": false,
+       "leave": 0,
+       "size": 1.0
+      }
+     ],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [],
+     "unsketch": [
+      {
+       "id": "cross25",
+       "how": "fade",
+       "on": ""
+      }
+     ],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "hush": true,
+     "about": [
+      "Fructose",
+      "Fructose 6-phosphate",
+      "Pi"
+     ],
+     "names": [
+      {
+       "on": "fructose-6-phosphate",
+       "x": 34.2,
+       "y": 24.5
+      },
+      {
+       "on": "glycolysis",
+       "x": 18.0,
+       "y": 32.0
+      }
+     ]
+    },
+    {
+     "roman": "Yaad karo, glucose pehle glucose-6-phosphate banta hai, phir fructose-6-phosphate.",
+     "voice": "याद करो, glucose पहले glucose-6-phosphate बनता है, फिर fructose-6-phosphate।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 32,
+      "y": 25,
+      "scale": 1.25
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [
+      {
+       "inputs": [
+        {
+         "what": "glucose",
+         "from": [
+          34.2,
+          7.0
+         ],
+         "came": "Sucrose se",
+         "road": []
+        },
+        {
+         "what": "Pi",
+         "from": [
+          18.0,
+          22.0
+         ],
+         "came": "cell ke ghol se",
+         "road": [],
+         "size": 1.47
+        }
+       ],
+       "at": [
+        34.2,
+        24.5
+       ],
+       "outputs": [
+        {
+         "what": "Fructose 6-phosphate",
+         "to": [
+          34.2,
+          24.5
+         ],
+         "till": 2
+        }
+       ],
+       "label": "",
+       "ms": 3200,
+       "loop": false,
+       "leave": 0,
+       "size": 1.0
+      }
+     ],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "prerequisite",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "hush": true,
+     "about": [
+      "Fructose 6-phosphate",
+      "Glucose 6-phosphate",
+      "glucose"
+     ],
+     "names": [
+      {
+       "on": "glucose",
+       "x": 34.2,
+       "y": 15.7
+      },
+      {
+       "on": "glucose-6-phosphate",
+       "x": 34.2,
+       "y": 24.5
+      }
+     ]
+    },
+    {
+     "roman": "Fructose isi doosre kadam par aakar jud jaata hai.",
+     "voice": "Fructose इसी दूसरे कदम पर आकर जुड़ जाता है।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 49,
+      "y": 25,
+      "scale": 1.25
+     },
+     "moves": [
+      {
+       "what": "Fructose",
+       "colour": "gold",
+       "label": "",
+       "points": [
+        [
+         64.0,
+         10.0
+        ],
+        [
+         34.2,
+         24.5
+        ]
+       ],
+       "count": 1,
+       "ms": 3362,
+       "loop": false,
+       "to": "fructose 6-phosphate (doosra kadam)",
+       "by": "",
+       "size": 1.52
+      }
+     ],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "hush": true,
+     "about": [
+      "Fructose",
+      "Fructose 6-phosphate"
+     ],
+     "names": [
+      {
+       "on": "Fructose",
+       "x": 64.0,
+       "y": 10.0
+      }
+     ]
+    },
+    {
+     "roman": "Toh exam ke liye yaad rakho: glucose se glucose-6-phosphate, aur fructose se fructose-6-phosphate.",
+     "voice": "तो exam के लिए याद रखो: glucose से glucose-6-phosphate, और fructose से fructose-6-phosphate।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 32,
+      "y": 25,
+      "scale": 1.1
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [
+      {
+       "inputs": [
+        {
+         "what": "glucose",
+         "from": [
+          17,
+          9
+         ],
+         "came": "Sucrose se",
+         "road": []
+        },
+        {
+         "what": "Fructose",
+         "from": [
+          17,
+          24.0
+         ],
+         "came": "Sucrose se",
+         "road": []
+        },
+        {
+         "what": "Pi",
+         "from": [
+          17,
+          41.0
+         ],
+         "came": "cell ke ghol se",
+         "road": [],
+         "n": 2,
+         "size": 1.47
+        }
+       ],
+       "at": [
+        36,
+        24
+       ],
+       "outputs": [
+        {
+         "what": "Glucose 6-phosphate",
+         "to": [
+          55,
+          15.5
+         ]
+        },
+        {
+         "what": "Fructose 6-phosphate",
+         "to": [
+          55,
+          32.5
+         ],
+         "till": 0
+        }
+       ],
+       "label": "",
+       "ms": 3800,
+       "loop": false,
+       "leave": 2.5,
+       "size": 1.27,
+       "split": true
+      }
+     ],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [
+      {
+       "id": "exam29",
+       "kind": "icon",
+       "points": [
+        [
+         7.0,
+         10.0
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "on": "exam",
+       "icon": "star",
+       "size": 5
+      }
+     ],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "hush": true,
+     "about": [
+      "Fructose",
+      "Fructose 6-phosphate",
+      "Glucose 6-phosphate",
+      "glucose"
+     ],
+     "names": [
+      {
+       "on": "glucose",
+       "x": 34.2,
+       "y": 15.7
+      },
+      {
+       "on": "glucose-6-phosphate",
+       "x": 34.2,
+       "y": 24.5
+      }
+     ]
+    },
+    {
+     "roman": "Glucose ka aage ka safar aap jaante ho: pyruvic acid, acetyl CoA, Krebs' cycle aur ETS.",
+     "voice": "Glucose का आगे का सफ़र आप जानते हो: pyruvic acid, acetyl CoA, Krebs' cycle और ETS।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 40,
+      "y": 44,
+      "scale": 1.1
+     },
+     "moves": [
+      {
+       "what": "e-",
+       "colour": "blue",
+       "label": "",
+       "points": [
+        [
+         34.2,
+         7.0
+        ],
+        [
+         34.2,
+         51.3
+        ],
+        [
+         34.2,
+         61.8
+        ],
+        [
+         56.3,
+         56.0
+        ]
+       ],
+       "count": 1,
+       "ms": 2858,
+       "loop": false,
+       "to": "Krebs' cycle",
+       "by": "",
+       "size": 1.8
+      }
+     ],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "prerequisite",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [
+      {
+       "id": "raah30",
+       "kind": "line",
+       "points": [
+        [
+         34.2,
+         7.0
+        ],
+        [
+         34.2,
+         51.3
+        ],
+        [
+         34.2,
+         61.8
+        ],
+        [
+         56.3,
+         56.0
+        ]
+       ],
+       "text": "",
+       "style": "road",
+       "on": "aage"
+      },
+      {
+       "id": "chamak30",
+       "kind": "sparkle",
+       "points": [
+        [
+         34.2,
+         7.0
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "on": "aage"
+      }
+     ],
+     "unsketch": [
+      {
+       "id": "exam29",
+       "how": "fade",
+       "on": ""
+      }
+     ],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "hush": true,
+     "about": [
+      "Acetyl CoA",
+      "glucose",
+      "pyruvate"
+     ],
+     "names": [
+      {
+       "on": "Glucose",
+       "x": 34.2,
+       "y": 7.0
+      },
+      {
+       "on": "pyruvic",
+       "x": 34.2,
+       "y": 51.3
+      },
+      {
+       "on": "acetyl",
+       "x": 34.2,
+       "y": 61.8
+      },
+      {
+       "on": "Krebs'",
+       "x": 56.3,
+       "y": 56.0,
+       "poly": [
+        [
+         48.9,
+         54.2
+        ],
+        [
+         49.4,
+         56.1
+        ],
+        [
+         49.4,
+         60.0
+        ],
+        [
+         48.3,
+         62.2
+        ],
+        [
+         51.4,
+         63.6
+        ],
+        [
+         52.2,
+         65.0
+        ],
+        [
+         52.3,
+         67.8
+        ],
+        [
+         53.4,
+         68.1
+        ],
+        [
+         55.2,
+         66.7
+        ],
+        [
+         57.5,
+         66.7
+        ],
+        [
+         59.4,
+         68.1
+        ],
+        [
+         60.0,
+         67.5
+        ],
+        [
+         60.0,
+         65.6
+        ],
+        [
+         60.8,
+         63.6
+        ],
+        [
+         61.7,
+         62.8
+        ],
+        [
+         63.7,
+         62.2
+        ],
+        [
+         62.8,
+         60.0
+        ],
+        [
+         62.8,
+         55.8
+        ],
+        [
+         63.1,
+         54.4
+        ],
+        [
+         61.1,
+         52.8
+        ],
+        [
+         59.5,
+         49.7
+        ],
+        [
+         55.9,
+         50.3
+        ],
+        [
+         53.6,
+         49.4
+        ],
+        [
+         52.8,
+         50.0
+        ],
+        [
+         51.6,
+         52.5
+        ]
+       ]
+      },
+      {
+       "on": "ETS",
+       "x": 78.5,
+       "y": 52.0
+      }
+     ]
+    }
+   ],
+   "enter_at": {
+    "x": 10,
+    "y": 9
+   },
+   "frame": {
+    "things": [
+     [
+      28.1,
+      3.9,
+      38.3,
+      11.4
+     ],
+     [
+      28.1,
+      3.9,
+      38.3,
+      11.4
+     ],
+     [
+      28.9,
+      12.5,
+      38.3,
+      18.1
+     ],
+     [
+      29.2,
+      21.4,
+      38.6,
+      26.9
+     ],
+     [
+      29.2,
+      21.4,
+      38.6,
+      26.9
+     ],
+     [
+      29.2,
+      21.4,
+      38.6,
+      26.9
+     ],
+     [
+      29.7,
+      48.3,
+      39.2,
+      53.9
+     ],
+     [
+      15.9,
+      51.4,
+      29.5,
+      58.6
+     ],
+     [
+      30.0,
+      57.5,
+      39.7,
+      63.3
+     ],
+     [
+      48.3,
+      49.4,
+      63.7,
+      68.1
+     ],
+     [
+      48.3,
+      49.4,
+      63.7,
+      68.1
+     ],
+     [
+      77.5,
+      48.6,
+      80.3,
+      58.6
+     ]
+    ],
+    "subject": [
+     15.9,
+     3.9,
+     80.3,
+     68.1
+    ]
+   }
+  },
+  {
+   "id": "S12",
+   "title": "Koshika mein respiration",
+   "key": "Aakhir mein uske saare carbon CO₂ bankar nikalte hain, aur beech mein ATP banta hai.",
+   "covers": [
+    0
+   ],
+   "place": "Koshika mein respiration",
+   "aside": false,
+   "visual": {
+    "type": "cutaway",
+    "image_prompt": "16:9 photoreal structural-biology cutaway of the upper part of one living plant cell, cut open so its inside shows, seen from the front and a little above. Across the whole top, the edge of the cell: a pale green-beige cell wall with the thin plasma membrane just under it, from y 16 to y 23; above it, from y 3 to y 15, the plain clear space outside the cell, empty (open at x 28 y 9 and at x 70 y 9). Below the wall the inside of the cell: pale, faintly translucent blue-grey cytoplasm with a few tiny granules. In the left half of the cytoplasm a short staircase of six small round deep-blue platforms, softly drawn into the cytoplasm, going down step by step from the top step at x 24 y 30, through the middle at x 32 y 50, to the lowest step at x 42 y 66, each platform clearly apart. In the right half one large mitochondrion cut open lengthwise, from x 50 to x 88 and from y 30 to y 79: a smooth soft-salmon outer membrane and a folded inner membrane forming several cristae; the matrix inside pale warm cream; small copper-coloured protein complexes sit in a row along the inner membrane, clearly seen on the upper fold at x 66 y 36 and on the right fold at x 82 y 46; inside the matrix one softly drawn deep-green ring centred at x 70 y 56, about 14 % of the picture tall. Places, each clearly apart and in view: open cytoplasm at x 14 y 50 and an empty patch of cytoplasm at x 18 y 72; open matrix at x 57 y 48; clear matrix near the cristae at x 82 y 64, x 68 y 72 and x 78 y 72. Soft natural light, gentle shadows, everything sharp. No loose molecules or ions. No text, no letters, no numbers, no labels, no arrows, no logos anywhere.",
+    "svg": "",
+    "library": "",
+    "same_as": "S2",
+    "turn": 0,
+    "steps": [],
+    "parts": []
+   },
+   "dive": {
+    "x": -1,
+    "y": -1
+   },
+   "enter": "zoom_out",
+   "mood": "",
+   "sentences": [
+    {
+     "roman": "Aakhir mein uske saare carbon CO₂ bankar nikalte hain, aur beech mein ATP banta hai.",
+     "voice": "आख़िर में उसके सारे carbon CO₂ बनकर निकलते हैं, और बीच में ATP बनता है।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 58,
+      "y": 53,
+      "scale": 1.0
+     },
+     "moves": [
+      {
+       "what": "Carbon atom",
+       "colour": "gold",
+       "label": "",
+       "points": [
+        [
+         56.0,
+         57.0
+        ],
+        [
+         30.0,
+         7.0
+        ]
+       ],
+       "count": 1,
+       "ms": 3748,
+       "loop": false,
+       "to": "",
+       "by": "",
+       "size": 2,
+       "how": "chhod"
+      }
+     ],
+     "grows": [],
+     "fuses": [],
+     "reacts": [
+      {
+       "inputs": [
+        {
+         "what": "ADP",
+         "from": [
+          58.0,
+          68.0
+         ],
+         "came": "matrix se",
+         "road": []
+        },
+        {
+         "what": "Pi",
+         "from": [
+          69.5,
+          77.5
+         ],
+         "came": "matrix se",
+         "road": [],
+         "size": 1.47
+        }
+       ],
+       "at": [
+        81.0,
+        66.0
+       ],
+       "outputs": [
+        {
+         "what": "ATP",
+         "to": [
+          81.0,
+          66.0
+         ]
+        }
+       ],
+       "label": "",
+       "ms": 3200,
+       "loop": false,
+       "leave": 0.5,
+       "size": 0.9
+      }
+     ],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "prerequisite",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [
+      {
+       "kind": "whoosh",
+       "on": "CO₂"
+      }
+     ],
+     "voices": [],
+     "hush": true,
+     "about": [
+      "ATP",
+      "CO2",
+      "Carbon atom"
+     ],
+     "names": [
+      {
+       "on": "carbon",
+       "x": 20.0,
+       "y": 74.0
+      },
+      {
+       "on": "CO₂",
+       "x": 70.0,
+       "y": 7.0
+      },
+      {
+       "on": "ATP",
+       "x": 81.0,
+       "y": 66.0
+      }
+     ]
+    }
+   ],
+   "enter_at": {
+    "x": 36,
+    "y": 70
+   },
+   "frame": {
+    "things": [
+     [
+      16.6,
+      32.2,
+      23.4,
+      38.1
+     ],
+     [
+      25.3,
+      48.1,
+      32.0,
+      54.2
+     ],
+     [
+      31.9,
+      66.9,
+      38.9,
+      73.3
+     ],
+     [
+      63.4,
+      57.5,
+      72.0,
+      71.4
+     ],
+     [
+      59.2,
+      33.6,
+      75.0,
+      48.9
+     ],
+     [
+      46.2,
+      64.2,
+      59.8,
+      82.8
+     ]
+    ],
+    "subject": [
+     16.6,
+     30.8,
+     98.4,
+     94.7
+    ]
+   }
+  },
+  {
+   "id": "S13",
+   "title": "Railway line",
+   "key": "Ab is poore raaste ko ek railway line ki tarah socho.",
+   "covers": [],
+   "place": "Railway line",
+   "aside": true,
+   "analogy": true,
+   "visual": {
+    "type": "cutaway",
+    "image_prompt": "16:9 photoreal 3D render of a clean museum model of a small railway, like a museum science diorama, on a soft light-grey base covered with short green model grass, seen from high above at a steep angle, almost straight down, so the round loop looks like a true circle; simple clear shapes, even studio light, everything sharp. One grey track with dark sleepers runs straight from the left edge at y 50 to x 70 y 50, where it curves into a closed circular loop of the same track centred at x 80 y 42, about 28 % of the picture tall (x 72 to x 88, y 28 to y 56). Just below the straight track, four grey stone station platforms, each a long low slab: the first and longest from x 8 to x 30 (y 55 to y 64), then three shorter ones centred at x 40, x 54 and x 66 (each about 9 % wide, y 55 to y 64). At the front edge of each platform stands one small blank yellow sign board on two posts, facing the camera, at x 24 y 68, x 40 y 68, x 54 y 68 and x 66 y 68, plain yellow with nothing written. Below the loop a fifth platform, round-cornered, from x 74 to x 86 and y 60 to y 67. On the track at the first platform a small train facing right: a dark-blue engine from x 27 to x 33 and two open dark-blue wagons behind it from x 12 to x 26; in the open wagons sit six matte black balls, three in each wagon, clearly seen from above, around x 18 y 50. On the grass above the track, between the fourth platform and the loop, one large upright model battery with a deep-gold casing and an empty dark charge window, at x 62 y 30, about 12 % of the picture tall. Open empty grass, each place clearly apart and in view: the top-left corner at x 14 y 16; above the wagons at x 18 y 38; the left end of the first platform at x 12 y 60, empty; the track between the second and third platforms at x 47 y 50; above the loop at x 80 y 15; the middle of the loop at x 80 y 42. No people, no figures. No text, no letters, no numbers, no logos anywhere.",
+    "svg": "",
+    "library": "",
+    "same_as": "",
+    "turn": 0,
+    "steps": [],
+    "parts": [
+     {
+      "id": "gaadi",
+      "name": "Gaadi",
+      "looks": "the small dark-blue train seen from above: an engine at the front (right) and two open wagons, each carrying three black balls",
+      "seen": "",
+      "state": 0
+     },
+     {
+      "id": "krebs_loop",
+      "name": "Krebs' cycle",
+      "looks": "the closed circular loop of track seen from straight above, a true circle",
+      "seen": "front",
+      "state": 0
+     }
+    ]
+   },
+   "dive": {
+    "x": -1,
+    "y": -1
+   },
+   "enter": "zoom_out",
+   "mood": "",
+   "sentences": [
+    {
+     "roman": "Ab is poore raaste ko ek railway line ki tarah socho.",
+     "voice": "अब इस पूरे रास्ते को एक railway line की तरह सोचो।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 34,
+      "y": 56,
+      "scale": 1.25
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [
+      {
+       "part": "gaadi",
+       "do": "go",
+       "toward": [
+        84.0,
+        56.0
+       ],
+       "turns": 0,
+       "rider": "",
+       "with_part": "",
+       "follow": false
+      }
+     ],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "hush": true,
+     "names": [
+      {
+       "on": "railway",
+       "x": 44.5,
+       "y": 58.0,
+       "poly": [
+        [
+         96.1,
+         59.7
+        ],
+        [
+         95.0,
+         48.6
+        ],
+        [
+         93.1,
+         43.1
+        ],
+        [
+         89.8,
+         38.1
+        ],
+        [
+         84.5,
+         35.3
+        ],
+        [
+         79.8,
+         36.1
+        ],
+        [
+         76.4,
+         39.2
+        ],
+        [
+         68.9,
+         56.7
+        ],
+        [
+         36.4,
+         56.9
+        ],
+        [
+         34.7,
+         55.3
+        ],
+        [
+         36.2,
+         57.8
+        ],
+        [
+         35.0,
+         61.1
+        ],
+        [
+         69.8,
+         60.6
+        ],
+        [
+         71.7,
+         62.8
+        ],
+        [
+         75.2,
+         72.5
+        ],
+        [
+         81.2,
+         77.8
+        ],
+        [
+         86.1,
+         77.8
+        ],
+        [
+         90.5,
+         74.7
+        ],
+        [
+         94.4,
+         68.1
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "roman": "Is line par station hain: glucose 6-phosphate, PGAL, pyruvic acid, acetyl CoA, aur aakhir mein Krebs' cycle ka gol chakkar.",
+     "voice": "इस line पर station हैं: glucose 6-phosphate, PGAL, pyruvic acid, acetyl CoA, और आख़िर में Krebs' cycle का गोल चक्कर।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 43,
+      "y": 61,
+      "scale": 1.0
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [
+      {
+       "part": "gaadi",
+       "do": "push",
+       "toward": [
+        84.0,
+        56.0
+       ],
+       "turns": 0,
+       "rider": "",
+       "with_part": "krebs_loop",
+       "follow": true
+      }
+     ],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "hush": true,
+     "names": [
+      {
+       "on": "line",
+       "x": 44.5,
+       "y": 58.0,
+       "poly": [
+        [
+         96.1,
+         59.7
+        ],
+        [
+         95.0,
+         48.6
+        ],
+        [
+         93.1,
+         43.1
+        ],
+        [
+         89.8,
+         38.1
+        ],
+        [
+         84.5,
+         35.3
+        ],
+        [
+         79.8,
+         36.1
+        ],
+        [
+         76.4,
+         39.2
+        ],
+        [
+         68.9,
+         56.7
+        ],
+        [
+         36.4,
+         56.9
+        ],
+        [
+         34.7,
+         55.3
+        ],
+        [
+         36.2,
+         57.8
+        ],
+        [
+         35.0,
+         61.1
+        ],
+        [
+         69.8,
+         60.6
+        ],
+        [
+         71.7,
+         62.8
+        ],
+        [
+         75.2,
+         72.5
+        ],
+        [
+         81.2,
+         77.8
+        ],
+        [
+         86.1,
+         77.8
+        ],
+        [
+         90.5,
+         74.7
+        ],
+        [
+         94.4,
+         68.1
+        ]
+       ]
+      },
+      {
+       "on": "6-phosphate",
+       "x": 26.0,
+       "y": 65.0,
+       "poly": [
+        [
+         7.5,
+         61.7
+        ],
+        [
+         7.3,
+         71.9
+        ],
+        [
+         17.0,
+         71.9
+        ],
+        [
+         17.7,
+         70.6
+        ],
+        [
+         23.8,
+         70.6
+        ],
+        [
+         24.4,
+         71.9
+        ],
+        [
+         30.2,
+         71.9
+        ],
+        [
+         30.2,
+         62.2
+        ],
+        [
+         28.0,
+         62.5
+        ],
+        [
+         26.1,
+         61.9
+        ],
+        [
+         24.4,
+         62.8
+        ],
+        [
+         18.3,
+         61.9
+        ],
+        [
+         17.3,
+         62.8
+        ]
+       ]
+      },
+      {
+       "on": "PGAL",
+       "x": 38.0,
+       "y": 65.0,
+       "poly": [
+        [
+         32.8,
+         62.2
+        ],
+        [
+         32.7,
+         71.9
+        ],
+        [
+         34.8,
+         71.9
+        ],
+        [
+         35.6,
+         70.6
+        ],
+        [
+         40.3,
+         70.6
+        ],
+        [
+         40.9,
+         71.4
+        ],
+        [
+         40.9,
+         71.9
+        ],
+        [
+         43.0,
+         71.9
+        ],
+        [
+         43.1,
+         71.4
+        ],
+        [
+         43.0,
+         70.8
+        ],
+        [
+         43.1,
+         67.2
+        ],
+        [
+         43.0,
+         66.9
+        ],
+        [
+         43.0,
+         61.9
+        ],
+        [
+         42.8,
+         61.7
+        ],
+        [
+         42.3,
+         61.9
+        ],
+        [
+         41.9,
+         61.7
+        ],
+        [
+         41.6,
+         61.9
+        ],
+        [
+         41.2,
+         61.7
+        ],
+        [
+         37.5,
+         61.9
+        ],
+        [
+         37.3,
+         61.7
+        ],
+        [
+         37.2,
+         61.9
+        ]
+       ]
+      },
+      {
+       "on": "pyruvic",
+       "x": 51.0,
+       "y": 65.0,
+       "poly": [
+        [
+         45.9,
+         61.9
+        ],
+        [
+         45.8,
+         71.9
+        ],
+        [
+         48.3,
+         71.9
+        ],
+        [
+         48.3,
+         71.4
+        ],
+        [
+         48.9,
+         70.6
+        ],
+        [
+         53.6,
+         70.6
+        ],
+        [
+         54.2,
+         71.4
+        ],
+        [
+         54.2,
+         71.9
+        ],
+        [
+         56.1,
+         71.9
+        ],
+        [
+         56.2,
+         71.7
+        ],
+        [
+         55.9,
+         61.7
+        ],
+        [
+         53.4,
+         61.7
+        ],
+        [
+         53.3,
+         61.9
+        ],
+        [
+         46.1,
+         61.7
+        ]
+       ]
+      },
+      {
+       "on": "acetyl",
+       "x": 64.0,
+       "y": 65.0,
+       "poly": [
+        [
+         58.8,
+         61.9
+        ],
+        [
+         58.8,
+         71.9
+        ],
+        [
+         60.9,
+         71.9
+        ],
+        [
+         61.7,
+         70.6
+        ],
+        [
+         66.4,
+         70.6
+        ],
+        [
+         67.2,
+         71.9
+        ],
+        [
+         69.2,
+         71.9
+        ],
+        [
+         68.9,
+         61.9
+        ],
+        [
+         68.6,
+         61.7
+        ],
+        [
+         68.4,
+         61.9
+        ],
+        [
+         67.2,
+         61.9
+        ],
+        [
+         67.0,
+         61.7
+        ],
+        [
+         66.4,
+         61.9
+        ],
+        [
+         66.1,
+         61.7
+        ],
+        [
+         65.9,
+         61.9
+        ],
+        [
+         58.9,
+         61.7
+        ]
+       ]
+      },
+      {
+       "on": "gol",
+       "x": 84.0,
+       "y": 56.0,
+       "poly": [
+        [
+         83.0,
+         71.9
+        ],
+        [
+         81.6,
+         71.7
+        ],
+        [
+         80.2,
+         70.8
+        ],
+        [
+         78.8,
+         69.7
+        ],
+        [
+         77.5,
+         68.3
+        ],
+        [
+         76.6,
+         66.4
+        ],
+        [
+         75.6,
+         64.4
+        ],
+        [
+         75.0,
+         62.2
+        ],
+        [
+         74.5,
+         59.7
+        ],
+        [
+         74.2,
+         57.2
+        ],
+        [
+         74.2,
+         54.7
+        ],
+        [
+         74.4,
+         52.2
+        ],
+        [
+         74.8,
+         50.0
+        ],
+        [
+         75.5,
+         47.8
+        ],
+        [
+         76.4,
+         45.6
+        ],
+        [
+         77.3,
+         43.9
+        ],
+        [
+         78.6,
+         42.2
+        ],
+        [
+         79.8,
+         41.1
+        ],
+        [
+         81.2,
+         40.3
+        ],
+        [
+         82.8,
+         40.0
+        ],
+        [
+         84.2,
+         40.0
+        ],
+        [
+         85.6,
+         40.3
+        ],
+        [
+         87.0,
+         41.1
+        ],
+        [
+         88.4,
+         42.2
+        ],
+        [
+         89.7,
+         43.6
+        ],
+        [
+         90.6,
+         45.6
+        ],
+        [
+         91.6,
+         47.5
+        ],
+        [
+         92.2,
+         49.7
+        ],
+        [
+         92.8,
+         52.2
+        ],
+        [
+         93.0,
+         54.7
+        ],
+        [
+         93.0,
+         57.2
+        ],
+        [
+         92.8,
+         59.7
+        ],
+        [
+         92.3,
+         61.9
+        ],
+        [
+         91.7,
+         64.4
+        ],
+        [
+         90.8,
+         66.4
+        ],
+        [
+         89.8,
+         68.1
+        ],
+        [
+         88.6,
+         69.7
+        ],
+        [
+         87.3,
+         70.8
+        ],
+        [
+         85.9,
+         71.7
+        ],
+        [
+         84.4,
+         71.9
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "roman": "Gaadi mein baithi sawaari carbon hai.",
+     "voice": "गाड़ी में बैठी सवारी carbon है।",
+     "pins": [
+      {
+       "label": "C = carbon",
+       "x": 16.0,
+       "y": 44.0,
+       "card": false,
+       "bubble": false,
+       "passing": true
+      }
+     ],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 20,
+      "y": 55,
+      "scale": 1.6
+     },
+     "moves": [
+      {
+       "what": "dot",
+       "colour": "gold",
+       "label": "",
+       "points": [
+        [
+         23.0,
+         58.0
+        ],
+        [
+         70.0,
+         57.0
+        ],
+        [
+         84.2,
+         37.0
+        ],
+        [
+         95.3,
+         55.7
+        ],
+        [
+         84.2,
+         74.5
+        ],
+        [
+         73.2,
+         62.0
+        ]
+       ],
+       "count": 7,
+       "ms": 7000,
+       "loop": true,
+       "to": "",
+       "by": "",
+       "size": 0
+      }
+     ],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [
+      {
+       "id": "chamak34",
+       "kind": "sparkle",
+       "points": [
+        [
+         23.0,
+         55.0
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "on": "sawaari"
+      }
+     ],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "about": [
+      "Carbon atom",
+      "dot"
+     ],
+     "names": [
+      {
+       "on": "Gaadi",
+       "x": 23.0,
+       "y": 55.0
+      },
+      {
+       "on": "carbon",
+       "x": 16.0,
+       "y": 44.0
+      }
+     ]
+    },
+    {
+     "roman": "Har station par molecule ka naam badalta hai, par carbon aage badhta rehta hai.",
+     "voice": "हर station पर molecule का नाम बदलता है, पर carbon आगे बढ़ता रहता है।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 34,
+      "y": 63,
+      "scale": 1.1
+     },
+     "moves": [
+      {
+       "what": "Carbon atom",
+       "colour": "gold",
+       "label": "",
+       "points": [
+        [
+         26.0,
+         65.0
+        ],
+        [
+         38.0,
+         65.0
+        ],
+        [
+         51.0,
+         65.0
+        ],
+        [
+         64.0,
+         65.0
+        ]
+       ],
+       "count": 1,
+       "ms": 4590,
+       "loop": false,
+       "to": "acetyl CoA station",
+       "by": "",
+       "size": 2
+      }
+     ],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [
+      {
+       "id": "raah35",
+       "kind": "line",
+       "points": [
+        [
+         26.0,
+         65.0
+        ],
+        [
+         38.0,
+         65.0
+        ],
+        [
+         51.0,
+         65.0
+        ],
+        [
+         64.0,
+         65.0
+        ]
+       ],
+       "text": "",
+       "style": "road",
+       "on": "aage"
+      }
+     ],
+     "unsketch": [
+      {
+       "id": "chamak34",
+       "how": "fade",
+       "on": ""
+      }
+     ],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "about": [
+      "Carbon atom"
+     ],
+     "names": [
+      {
+       "on": "carbon",
+       "x": 16.0,
+       "y": 44.0
+      }
+     ]
+    },
+    {
+     "roman": "Aakhir ke stationon par carbon CO₂ bankar utar jaata hai, aur safar ki energy ATP mein bhar li jaati hai.",
+     "voice": "आख़िर के stations पर carbon CO₂ बनकर उतर जाता है, और सफ़र की energy ATP में भर ली जाती है।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 66,
+      "y": 50,
+      "scale": 1.0
+     },
+     "moves": [
+      {
+       "what": "CO2",
+       "colour": "gold",
+       "label": "",
+       "points": [
+        [
+         84.0,
+         56.0
+        ],
+        [
+         84.0,
+         80.0
+        ]
+       ],
+       "count": 1,
+       "ms": 6064,
+       "loop": false,
+       "to": "",
+       "by": "",
+       "size": 2.0,
+       "how": "gir"
+      }
+     ],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [],
+     "unsketch": [
+      {
+       "id": "raah35",
+       "how": "fade",
+       "on": ""
+      }
+     ],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "about": [
+      "CO2",
+      "Carbon atom"
+     ],
+     "names": [
+      {
+       "on": "carbon",
+       "x": 16.0,
+       "y": 44.0
+      },
+      {
+       "on": "CO₂",
+       "x": 84.0,
+       "y": 20.0
+      },
+      {
+       "on": "ATP",
+       "x": 63.0,
+       "y": 37.0,
+       "poly": [
+        [
+         65.0,
+         30.8
+        ],
+        [
+         65.2,
+         31.1
+        ],
+        [
+         65.2,
+         45.3
+        ],
+        [
+         65.0,
+         45.8
+        ],
+        [
+         64.7,
+         46.1
+        ],
+        [
+         62.2,
+         46.1
+        ],
+        [
+         61.7,
+         45.6
+        ],
+        [
+         61.7,
+         30.8
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "roman": "Glucose is railway line par pehle station se chadhta hai, isliye woh poora safar karta hai.",
+     "voice": "Glucose इस railway line पर पहले station से चढ़ता है, इसलिए वो पूरा सफ़र करता है।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 34,
+      "y": 63,
+      "scale": 1.0
+     },
+     "moves": [
+      {
+       "what": "glucose",
+       "colour": "gold",
+       "label": "",
+       "points": [
+        [
+         10.0,
+         67.0
+        ],
+        [
+         26.0,
+         65.0
+        ],
+        [
+         38.0,
+         65.0
+        ],
+        [
+         51.0,
+         65.0
+        ],
+        [
+         64.0,
+         65.0
+        ],
+        [
+         84.0,
+         56.0
+        ]
+       ],
+       "count": 1,
+       "ms": 5082,
+       "loop": false,
+       "to": "",
+       "by": "",
+       "size": 1.52,
+       "how": "uth"
+      }
+     ],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "use",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [
+      {
+       "id": "raah37",
+       "kind": "line",
+       "points": [
+        [
+         10.0,
+         67.0
+        ],
+        [
+         26.0,
+         65.0
+        ],
+        [
+         38.0,
+         65.0
+        ],
+        [
+         51.0,
+         65.0
+        ],
+        [
+         64.0,
+         65.0
+        ],
+        [
+         84.0,
+         56.0
+        ]
+       ],
+       "text": "",
+       "style": "road",
+       "on": "pehle"
+      }
+     ],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "hush": true,
+     "about": [
+      "Carbon atom",
+      "glucose"
+     ],
+     "names": [
+      {
+       "on": "Glucose",
+       "x": 10.0,
+       "y": 67.0
+      },
+      {
+       "on": "railway",
+       "x": 44.5,
+       "y": 58.0,
+       "poly": [
+        [
+         96.1,
+         59.7
+        ],
+        [
+         95.0,
+         48.6
+        ],
+        [
+         93.1,
+         43.1
+        ],
+        [
+         89.8,
+         38.1
+        ],
+        [
+         84.5,
+         35.3
+        ],
+        [
+         79.8,
+         36.1
+        ],
+        [
+         76.4,
+         39.2
+        ],
+        [
+         68.9,
+         56.7
+        ],
+        [
+         36.4,
+         56.9
+        ],
+        [
+         34.7,
+         55.3
+        ],
+        [
+         36.2,
+         57.8
+        ],
+        [
+         35.0,
+         61.1
+        ],
+        [
+         69.8,
+         60.6
+        ],
+        [
+         71.7,
+         62.8
+        ],
+        [
+         75.2,
+         72.5
+        ],
+        [
+         81.2,
+         77.8
+        ],
+        [
+         86.1,
+         77.8
+        ],
+        [
+         90.5,
+         74.7
+        ],
+        [
+         94.4,
+         68.1
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "roman": "Ab socho, kya har sawaari pehle station se hi chadhti hai?",
+     "voice": "अब सोचो, क्या हर सवारी पहले station से ही चढ़ती है?",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 50,
+      "y": 50,
+      "scale": 1.0
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [
+      {
+       "id": "chamak38",
+       "kind": "sparkle",
+       "points": [
+        [
+         21.0,
+         72.0
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "on": "pehle"
+      },
+      {
+       "id": "khula38",
+       "kind": "text",
+       "points": [
+        [
+         27.0,
+         62.0
+        ]
+       ],
+       "text": "?",
+       "style": "gold",
+       "on": "pehle"
+      }
+     ],
+     "unsketch": [
+      {
+       "id": "raah37",
+       "how": "fade",
+       "on": ""
+      }
+     ],
+     "board": {
+      "add": [
+       "Kya har sawaari pehle station se hi chadhti hai?"
+      ],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "hush": true,
+     "about": [
+      "Carbon atom"
+     ]
+    },
+    {
+     "roman": "Aur kya har sawaari aakhri station tak jaati hai?",
+     "voice": "और क्या हर सवारी आख़िरी station तक जाती है?",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 50,
+      "y": 50,
+      "scale": 1.06
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [
+      {
+       "id": "chamak39",
+       "kind": "sparkle",
+       "points": [
+        [
+         23.0,
+         55.0
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "on": "aakhri"
+      },
+      {
+       "id": "khula39",
+       "kind": "text",
+       "points": [
+        [
+         29.0,
+         45.0
+        ]
+       ],
+       "text": "?",
+       "style": "gold",
+       "on": "aakhri"
+      }
+     ],
+     "unsketch": [
+      {
+       "id": "chamak38",
+       "how": "fade",
+       "on": ""
+      }
+     ],
+     "board": {
+      "add": [
+       "Aur kya har sawaari aakhri station tak jaati hai?"
+      ],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "hush": true,
+     "about": [
+      "Carbon atom"
+     ]
+    },
+    {
+     "roman": "Har sawaari ka chadhna aur utarna, yahi hum aage ek-ek station par dekhenge.",
+     "voice": "हर सवारी का चढ़ना और उतरना, यही हम आगे एक-एक station पर देखेंगे।",
+     "pins": [
+      {
+       "label": "Station board",
+       "x": 20.8,
+       "y": 73.1,
+       "card": false,
+       "bubble": false
+      }
+     ],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 27,
+      "y": 62,
+      "scale": 1.1
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "hook",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [
+      {
+       "id": "ring40",
+       "kind": "ring",
+       "points": [
+        [
+         21.0,
+         72.0
+        ],
+        [
+         27.5,
+         72.0
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "on": "station",
+       "hand": true
+      }
+     ],
+     "unsketch": [
+      {
+       "id": "chamak39",
+       "how": "fade",
+       "on": ""
+      }
+     ],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "hush": true,
+     "about": [
+      "Carbon atom"
+     ]
+    }
+   ],
+   "frame": {
+    "things": [
+     [
+      7.3,
+      61.7,
+      30.2,
+      71.9
+     ],
+     [
+      7.3,
+      61.7,
+      30.2,
+      71.9
+     ],
+     [
+      17.5,
+      71.4,
+      24.2,
+      78.1
+     ],
+     [
+      32.7,
+      61.7,
+      43.1,
+      71.9
+     ],
+     [
+      45.8,
+      61.7,
+      56.2,
+      71.9
+     ],
+     [
+      58.8,
+      61.7,
+      69.2,
+      71.9
+     ],
+     [
+      61.7,
+      30.8,
+      65.2,
+      46.1
+     ],
+     [
+      74.2,
+      40.0,
+      93.0,
+      71.9
+     ],
+     [
+      74.2,
+      40.0,
+      93.0,
+      71.9
+     ],
+     [
+      73.9,
+      78.1,
+      92.7,
+      87.8
+     ],
+     [
+      10.5,
+      49.5,
+      35.5,
+      60.5
+     ],
+     [
+      70.5,
+      33.0,
+      97.5,
+      78.0
+     ]
+    ],
+    "subject": [
+     7.3,
+     30.8,
+     96.1,
+     87.8
+    ]
+   },
+   "enter_at": {
+    "x": 12,
+    "y": 15
+   }
+  }
+ ],
+ "molecules": {
+  "Carbon atom": {
+   "tag": "C",
+   "name": "Carbon atom",
+   "note": "kaala gola, C; railway mein gaadi ki sawaari",
+   "parts": [
+    [
+     "a",
+     "C",
+     0.0,
+     0.0,
+     0.36
+    ]
+   ],
+   "from": "chhaya"
+  },
+  "Fructose": {
+   "tag": "Fructose",
+   "note": "chhe carbon ka molecule, glucose jaisa sutra par alag banawat (khuli zanjeer, C=O doosre carbon par)",
+   "parts": [
+    [
+     "a",
+     "O",
+     0.456,
+     -0.532,
+     0.266
+    ],
+    [
+     "b",
+     0.38,
+     0.078,
+     0.456,
+     -0.532
+    ],
+    [
+     "a",
+     "C",
+     -0.29,
+     0.267,
+     0.288
+    ],
+    [
+     "b",
+     -0.29,
+     0.267,
+     0.38,
+     0.078
+    ],
+    [
+     "a",
+     "C",
+     0.38,
+     0.078,
+     0.291
+    ],
+    [
+     "b",
+     -0.29,
+     0.267,
+     -0.349,
+     0.887
+    ],
+    [
+     "a",
+     "O",
+     -0.349,
+     0.887,
+     0.289
+    ],
+    [
+     "b",
+     -0.69,
+     -0.136,
+     -0.29,
+     0.267
+    ],
+    [
+     "b",
+     0.38,
+     0.078,
+     0.665,
+     0.185
+    ],
+    [
+     "a",
+     "C",
+     -0.69,
+     -0.136,
+     0.317
+    ],
+    [
+     "b",
+     -0.69,
+     -0.136,
+     -0.531,
+     -0.644
+    ],
+    [
+     "b",
+     -1.307,
+     0.109,
+     -0.69,
+     -0.136
+    ],
+    [
+     "a",
+     "O",
+     -0.531,
+     -0.644,
+     0.318
+    ],
+    [
+     "a",
+     "C",
+     -1.307,
+     0.109,
+     0.33
+    ],
+    [
+     "a",
+     "O",
+     1.39,
+     -0.651,
+     0.321
+    ],
+    [
+     "b",
+     1.326,
+     -0.021,
+     1.39,
+     -0.651
+    ],
+    [
+     "b",
+     -1.696,
+     -0.35,
+     -1.307,
+     0.109
+    ],
+    [
+     "a",
+     "C",
+     0.665,
+     0.185,
+     0.338
+    ],
+    [
+     "b",
+     0.665,
+     0.185,
+     1.326,
+     -0.021
+    ],
+    [
+     "a",
+     "C",
+     1.326,
+     -0.021,
+     0.34
+    ],
+    [
+     "b",
+     0.665,
+     0.185,
+     0.646,
+     0.808
+    ],
+    [
+     "a",
+     "O",
+     -1.696,
+     -0.35,
+     0.334
+    ],
+    [
+     "a",
+     "O",
+     0.646,
+     0.808,
+     0.339
+    ]
+   ],
+   "smiles": "OCC(=O)[C@@H](O)[C@H](O)[C@H](O)CO",
+   "formula": "C6H12O6",
+   "drawn_from": "RDKit ETKDGv3 (seed 7) + MMFF, longest spread across",
+   "from": "chhaya"
+  },
+  "Sucrose": {
+   "tag": "Sucrose",
+   "note": "do chhalle jude: ek glucose, ek fructose; patti se aane wali sugar",
+   "parts": [
+    [
+     "a",
+     "O",
+     -1.776,
+     0.038,
+     0.266
+    ],
+    [
+     "a",
+     "O",
+     -0.487,
+     -0.4,
+     0.268
+    ],
+    [
+     "b",
+     -1.349,
+     0.114,
+     -1.776,
+     0.038
+    ],
+    [
+     "b",
+     -0.927,
+     -0.423,
+     -0.487,
+     -0.4
+    ],
+    [
+     "a",
+     "C",
+     -1.349,
+     0.114,
+     0.3
+    ],
+    [
+     "b",
+     -0.927,
+     -0.423,
+     -1.349,
+     0.114
+    ],
+    [
+     "a",
+     "C",
+     -0.927,
+     -0.423,
+     0.301
+    ],
+    [
+     "a",
+     "O",
+     1.453,
+     1.207,
+     0.295
+    ],
+    [
+     "b",
+     1.235,
+     0.753,
+     1.453,
+     1.207
+    ],
+    [
+     "b",
+     -1.349,
+     0.114,
+     -1.633,
+     0.102
+    ],
+    [
+     "a",
+     "O",
+     2.128,
+     0.165,
+     0.305
+    ],
+    [
+     "b",
+     1.484,
+     0.139,
+     2.128,
+     0.165
+    ],
+    [
+     "a",
+     "O",
+     1.921,
+     -1.076,
+     0.306
+    ],
+    [
+     "a",
+     "C",
+     1.484,
+     0.139,
+     0.316
+    ],
+    [
+     "b",
+     -0.691,
+     -0.371,
+     -0.927,
+     -0.423
+    ],
+    [
+     "b",
+     1.484,
+     0.139,
+     1.235,
+     0.753
+    ],
+    [
+     "b",
+     1.32,
+     -0.974,
+     1.921,
+     -1.076
+    ],
+    [
+     "b",
+     1.235,
+     0.753,
+     0.545,
+     0.752
+    ],
+    [
+     "a",
+     "C",
+     0.545,
+     0.752,
+     0.325
+    ],
+    [
+     "a",
+     "C",
+     1.235,
+     0.753,
+     0.326
+    ],
+    [
+     "a",
+     "C",
+     1.32,
+     -0.974,
+     0.326
+    ],
+    [
+     "b",
+     0.545,
+     0.752,
+     0.292,
+     0.103
+    ],
+    [
+     "b",
+     1.254,
+     -0.336,
+     1.484,
+     0.139
+    ],
+    [
+     "a",
+     "C",
+     0.292,
+     0.103,
+     0.329
+    ],
+    [
+     "a",
+     "C",
+     -1.633,
+     0.102,
+     0.331
+    ],
+    [
+     "b",
+     1.254,
+     -0.336,
+     1.32,
+     -0.974
+    ],
+    [
+     "b",
+     -0.316,
+     0.14,
+     0.292,
+     0.103
+    ],
+    [
+     "a",
+     "C",
+     -0.691,
+     -0.371,
+     0.334
+    ],
+    [
+     "b",
+     -0.691,
+     -0.371,
+     -0.316,
+     0.14
+    ],
+    [
+     "b",
+     0.545,
+     0.752,
+     0.343,
+     1.137
+    ],
+    [
+     "b",
+     -1.714,
+     0.729,
+     -1.633,
+     0.102
+    ],
+    [
+     "a",
+     "O",
+     -0.316,
+     0.14,
+     0.327
+    ],
+    [
+     "b",
+     0.292,
+     0.103,
+     0.648,
+     -0.238
+    ],
+    [
+     "a",
+     "C",
+     1.254,
+     -0.336,
+     0.339
+    ],
+    [
+     "b",
+     -0.691,
+     -0.371,
+     -0.432,
+     -0.964
+    ],
+    [
+     "b",
+     -1.633,
+     0.102,
+     -1.24,
+     -0.249
+    ],
+    [
+     "b",
+     -1.24,
+     -0.249,
+     -0.691,
+     -0.371
+    ],
+    [
+     "a",
+     "O",
+     -1.182,
+     1.084,
+     0.331
+    ],
+    [
+     "b",
+     -1.182,
+     1.084,
+     -1.714,
+     0.729
+    ],
+    [
+     "b",
+     0.648,
+     -0.238,
+     1.254,
+     -0.336
+    ],
+    [
+     "a",
+     "C",
+     -1.714,
+     0.729,
+     0.345
+    ],
+    [
+     "a",
+     "C",
+     -0.432,
+     -0.964,
+     0.346
+    ],
+    [
+     "b",
+     -0.432,
+     -0.964,
+     -0.875,
+     -1.433
+    ],
+    [
+     "a",
+     "O",
+     -0.875,
+     -1.433,
+     0.335
+    ],
+    [
+     "a",
+     "O",
+     0.648,
+     -0.238,
+     0.337
+    ],
+    [
+     "a",
+     "O",
+     0.343,
+     1.137,
+     0.338
+    ],
+    [
+     "a",
+     "O",
+     -1.24,
+     -0.249,
+     0.339
+    ]
+   ],
+   "smiles": "OC[C@H]1O[C@@](CO)(O[C@H]2O[C@H](CO)[C@@H](O)[C@H](O)[C@H]2O)[C@@H](O)[C@@H]1O",
+   "formula": "C12H22O11",
+   "drawn_from": "RDKit ETKDGv3 (seed 7) + MMFF, longest spread across",
+   "from": "chhaya"
+  },
+  "Starch": {
+   "tag": "Starch",
+   "note": "glucose ke motiyon ki lambi maala; film mein uska chhota tukda: teen glucose jude",
+   "parts": [
+    [
+     "a",
+     "O",
+     2.165,
+     0.308,
+     0.266
+    ],
+    [
+     "b",
+     1.96,
+     -0.074,
+     2.165,
+     0.308
+    ],
+    [
+     "a",
+     "C",
+     -0.428,
+     -0.74,
+     0.286
+    ],
+    [
+     "b",
+     -0.428,
+     -0.74,
+     -0.405,
+     -1.341
+    ],
+    [
+     "a",
+     "C",
+     1.96,
+     -0.074,
+     0.29
+    ],
+    [
+     "a",
+     "O",
+     -3.057,
+     0.753,
+     0.281
+    ],
+    [
+     "b",
+     -2.59,
+     0.319,
+     -3.057,
+     0.753
+    ],
+    [
+     "a",
+     "O",
+     -0.405,
+     -1.341,
+     0.283
+    ],
+    [
+     "b",
+     -0.203,
+     -0.281,
+     -0.428,
+     -0.74
+    ],
+    [
+     "a",
+     "C",
+     -2.59,
+     0.319,
+     0.294
+    ],
+    [
+     "b",
+     -2.59,
+     0.319,
+     -1.965,
+     0.619
+    ],
+    [
+     "a",
+     "C",
+     -1.965,
+     0.619,
+     0.294
+    ],
+    [
+     "b",
+     2.505,
+     -0.37,
+     1.96,
+     -0.074
+    ],
+    [
+     "b",
+     -1.965,
+     0.619,
+     -1.5,
+     0.191
+    ],
+    [
+     "b",
+     1.96,
+     -0.074,
+     1.591,
+     0.298
+    ],
+    [
+     "a",
+     "O",
+     -1.5,
+     0.191,
+     0.288
+    ],
+    [
+     "a",
+     "O",
+     3.173,
+     0.518,
+     0.289
+    ],
+    [
+     "b",
+     -1.909,
+     1.203,
+     -1.965,
+     0.619
+    ],
+    [
+     "a",
+     "C",
+     2.505,
+     -0.37,
+     0.3
+    ],
+    [
+     "a",
+     "C",
+     -0.203,
+     -0.281,
+     0.3
+    ],
+    [
+     "b",
+     -0.203,
+     -0.281,
+     0.439,
+     -0.37
+    ],
+    [
+     "a",
+     "O",
+     0.439,
+     -0.37,
+     0.292
+    ],
+    [
+     "b",
+     -2.716,
+     -0.065,
+     -2.59,
+     0.319
+    ],
+    [
+     "a",
+     "C",
+     1.591,
+     0.298,
+     0.305
+    ],
+    [
+     "b",
+     2.865,
+     0.107,
+     3.173,
+     0.518
+    ],
+    [
+     "b",
+     2.865,
+     0.107,
+     2.505,
+     -0.37
+    ],
+    [
+     "a",
+     "C",
+     -1.909,
+     1.203,
+     0.306
+    ],
+    [
+     "b",
+     2.505,
+     -0.37,
+     2.312,
+     -0.848
+    ],
+    [
+     "b",
+     -1.5,
+     0.191,
+     -1.586,
+     -0.125
+    ],
+    [
+     "b",
+     1.591,
+     0.298,
+     2.004,
+     0.742
+    ],
+    [
+     "b",
+     -0.532,
+     -0.306,
+     -0.203,
+     -0.281
+    ],
+    [
+     "b",
+     0.439,
+     -0.37,
+     0.68,
+     -0.073
+    ],
+    [
+     "b",
+     1.323,
+     -0.113,
+     1.591,
+     0.298
+    ],
+    [
+     "a",
+     "C",
+     2.865,
+     0.107,
+     0.311
+    ],
+    [
+     "a",
+     "C",
+     -2.716,
+     -0.065,
+     0.311
+    ],
+    [
+     "a",
+     "O",
+     2.312,
+     -0.848,
+     0.301
+    ],
+    [
+     "b",
+     -2.185,
+     -0.475,
+     -2.716,
+     -0.065
+    ],
+    [
+     "a",
+     "C",
+     2.004,
+     0.742,
+     0.315
+    ],
+    [
+     "b",
+     -1.989,
+     1.126,
+     -1.909,
+     1.203
+    ],
+    [
+     "b",
+     -1.586,
+     -0.125,
+     -2.185,
+     -0.475
+    ],
+    [
+     "a",
+     "C",
+     -2.185,
+     -0.475,
+     0.316
+    ],
+    [
+     "a",
+     "C",
+     -1.586,
+     -0.125,
+     0.316
+    ],
+    [
+     "b",
+     -1.586,
+     -0.125,
+     -1.12,
+     -0.569
+    ],
+    [
+     "b",
+     2.492,
+     0.427,
+     2.865,
+     0.107
+    ],
+    [
+     "a",
+     "O",
+     1.323,
+     -0.113,
+     0.307
+    ],
+    [
+     "b",
+     0.68,
+     -0.073,
+     1.323,
+     -0.113
+    ],
+    [
+     "a",
+     "O",
+     -1.12,
+     -0.569,
+     0.307
+    ],
+    [
+     "a",
+     "C",
+     0.68,
+     -0.073,
+     0.318
+    ],
+    [
+     "b",
+     -1.12,
+     -0.569,
+     -0.532,
+     -0.306
+    ],
+    [
+     "b",
+     -2.716,
+     -0.065,
+     -2.848,
+     0.324
+    ],
+    [
+     "a",
+     "C",
+     -0.532,
+     -0.306,
+     0.319
+    ],
+    [
+     "b",
+     2.004,
+     0.742,
+     2.492,
+     0.427
+    ],
+    [
+     "b",
+     2.004,
+     0.742,
+     1.675,
+     1.091
+    ],
+    [
+     "a",
+     "O",
+     2.492,
+     0.427,
+     0.313
+    ],
+    [
+     "b",
+     -2.185,
+     -0.475,
+     -2.291,
+     -0.753
+    ],
+    [
+     "a",
+     "O",
+     -1.989,
+     1.126,
+     0.314
+    ],
+    [
+     "b",
+     -0.159,
+     -0.658,
+     -0.532,
+     -0.306
+    ],
+    [
+     "a",
+     "O",
+     -2.848,
+     0.324,
+     0.316
+    ],
+    [
+     "b",
+     0.68,
+     -0.073,
+     0.464,
+     -0.37
+    ],
+    [
+     "a",
+     "O",
+     -0.105,
+     -1.281,
+     0.318
+    ],
+    [
+     "a",
+     "C",
+     1.675,
+     1.091,
+     0.331
+    ],
+    [
+     "b",
+     -0.159,
+     -0.658,
+     -0.105,
+     -1.281
+    ],
+    [
+     "a",
+     "O",
+     -2.291,
+     -0.753,
+     0.322
+    ],
+    [
+     "a",
+     "C",
+     -0.159,
+     -0.658,
+     0.334
+    ],
+    [
+     "b",
+     0.464,
+     -0.37,
+     -0.159,
+     -0.658
+    ],
+    [
+     "a",
+     "C",
+     0.464,
+     -0.37,
+     0.336
+    ],
+    [
+     "b",
+     1.675,
+     1.091,
+     1.506,
+     0.703
+    ],
+    [
+     "b",
+     0.464,
+     -0.37,
+     0.434,
+     0.083
+    ],
+    [
+     "a",
+     "O",
+     1.506,
+     0.703,
+     0.334
+    ],
+    [
+     "a",
+     "O",
+     0.434,
+     0.083,
+     0.339
+    ]
+   ],
+   "smiles": "OCC1OC(OC2C(CO)OC(OC3C(CO)OC(O)C(O)C3O)C(O)C2O)C(O)C(O)C1O",
+   "formula": "C18H32O16",
+   "drawn_from": "RDKit ETKDGv3 (seed 7) + MMFF, longest spread across",
+   "from": "chhaya"
+  },
+  "Glucose 6-phosphate": {
+   "tag": "Glucose 6-phosphate",
+   "note": "glucose ka chhalla, chhathe carbon par phosphate ka tag",
+   "parts": [
+    [
+     "a",
+     "O",
+     0.305,
+     -0.718,
+     0.266
+    ],
+    [
+     "b",
+     -0.256,
+     -0.413,
+     0.305,
+     -0.718
+    ],
+    [
+     "a",
+     "C",
+     -0.201,
+     0.28,
+     0.279
+    ],
+    [
+     "b",
+     -0.201,
+     0.28,
+     -0.256,
+     -0.413
+    ],
+    [
+     "a",
+     "C",
+     -0.256,
+     -0.413,
+     0.282
+    ],
+    [
+     "b",
+     -0.768,
+     0.566,
+     -0.201,
+     0.28
+    ],
+    [
+     "a",
+     "O",
+     -0.768,
+     0.566,
+     0.276
+    ],
+    [
+     "a",
+     "O",
+     0.879,
+     0.412,
+     0.276
+    ],
+    [
+     "b",
+     -0.201,
+     0.28,
+     0.312,
+     0.574
+    ],
+    [
+     "a",
+     "O",
+     1.949,
+     -0.071,
+     0.283
+    ],
+    [
+     "b",
+     0.312,
+     0.574,
+     0.879,
+     0.412
+    ],
+    [
+     "a",
+     "O",
+     -1.563,
+     -0.472,
+     0.288
+    ],
+    [
+     "b",
+     0.879,
+     0.412,
+     1.366,
+     0.077
+    ],
+    [
+     "b",
+     -0.256,
+     -0.413,
+     -0.538,
+     -0.603
+    ],
+    [
+     "a",
+     "C",
+     0.312,
+     0.574,
+     0.301
+    ],
+    [
+     "b",
+     1.366,
+     0.077,
+     1.949,
+     -0.071
+    ],
+    [
+     "b",
+     -1.032,
+     0.414,
+     -0.768,
+     0.566
+    ],
+    [
+     "b",
+     -1.133,
+     -0.27,
+     -1.563,
+     -0.472
+    ],
+    [
+     "a",
+     "P",
+     1.366,
+     0.077,
+     0.387
+    ],
+    [
+     "b",
+     1.366,
+     0.077,
+     1.018,
+     -0.497
+    ],
+    [
+     "a",
+     "C",
+     -0.538,
+     -0.603,
+     0.32
+    ],
+    [
+     "a",
+     "C",
+     -1.032,
+     0.414,
+     0.321
+    ],
+    [
+     "b",
+     -1.608,
+     0.695,
+     -1.032,
+     0.414
+    ],
+    [
+     "a",
+     "O",
+     -1.608,
+     0.695,
+     0.311
+    ],
+    [
+     "b",
+     -0.538,
+     -0.603,
+     -1.133,
+     -0.27
+    ],
+    [
+     "b",
+     -1.133,
+     -0.27,
+     -1.032,
+     0.414
+    ],
+    [
+     "a",
+     "C",
+     -1.133,
+     -0.27,
+     0.325
+    ],
+    [
+     "a",
+     "O",
+     1.018,
+     -0.497,
+     0.317
+    ],
+    [
+     "b",
+     1.366,
+     0.077,
+     1.427,
+     0.494
+    ],
+    [
+     "b",
+     -0.538,
+     -0.603,
+     -0.156,
+     -0.469
+    ],
+    [
+     "a",
+     "O",
+     1.427,
+     0.494,
+     0.336
+    ],
+    [
+     "a",
+     "O",
+     -0.156,
+     -0.469,
+     0.339
+    ]
+   ],
+   "smiles": "OC1OC(COP(=O)(O)O)C(O)C(O)C1O",
+   "formula": "C6H13O9P",
+   "drawn_from": "RDKit ETKDGv3 (seed 7) + MMFF, longest spread across",
+   "from": "chhaya"
+  },
+  "Fructose 6-phosphate": {
+   "tag": "Fructose 6-phosphate",
+   "note": "fructose, chhathe carbon par phosphate ka tag",
+   "parts": [
+    [
+     "a",
+     "O",
+     -0.493,
+     0.325,
+     0.266
+    ],
+    [
+     "a",
+     "O",
+     1.125,
+     0.293,
+     0.269
+    ],
+    [
+     "a",
+     "O",
+     0.276,
+     -0.525,
+     0.27
+    ],
+    [
+     "b",
+     -0.898,
+     0.322,
+     -0.493,
+     0.325
+    ],
+    [
+     "a",
+     "O",
+     -0.796,
+     -1.046,
+     0.289
+    ],
+    [
+     "b",
+     1.501,
+     0.203,
+     1.125,
+     0.293
+    ],
+    [
+     "a",
+     "C",
+     -1.416,
+     0.773,
+     0.3
+    ],
+    [
+     "b",
+     -1.416,
+     0.773,
+     -0.898,
+     0.322
+    ],
+    [
+     "b",
+     0.16,
+     -0.628,
+     0.276,
+     -0.525
+    ],
+    [
+     "a",
+     "C",
+     -0.898,
+     0.322,
+     0.302
+    ],
+    [
+     "a",
+     "O",
+     2.141,
+     0.031,
+     0.303
+    ],
+    [
+     "b",
+     -0.521,
+     -0.694,
+     -0.796,
+     -1.046
+    ],
+    [
+     "b",
+     1.501,
+     0.203,
+     2.141,
+     0.031
+    ],
+    [
+     "b",
+     -1.643,
+     0.944,
+     -1.416,
+     0.773
+    ],
+    [
+     "b",
+     -0.898,
+     0.322,
+     -0.906,
+     -0.126
+    ],
+    [
+     "a",
+     "P",
+     1.501,
+     0.203,
+     0.398
+    ],
+    [
+     "a",
+     "C",
+     0.16,
+     -0.628,
+     0.324
+    ],
+    [
+     "b",
+     -0.521,
+     -0.694,
+     0.16,
+     -0.628
+    ],
+    [
+     "b",
+     1.501,
+     0.203,
+     1.415,
+     0.841
+    ],
+    [
+     "a",
+     "C",
+     -0.521,
+     -0.694,
+     0.331
+    ],
+    [
+     "b",
+     1.103,
+     -0.24,
+     1.501,
+     0.203
+    ],
+    [
+     "b",
+     -0.906,
+     -0.126,
+     -0.521,
+     -0.694
+    ],
+    [
+     "b",
+     0.16,
+     -0.628,
+     0.471,
+     -0.156
+    ],
+    [
+     "a",
+     "C",
+     -0.906,
+     -0.126,
+     0.338
+    ],
+    [
+     "a",
+     "O",
+     -1.643,
+     0.944,
+     0.327
+    ],
+    [
+     "b",
+     -0.906,
+     -0.126,
+     -1.517,
+     -0.318
+    ],
+    [
+     "a",
+     "O",
+     1.415,
+     0.841,
+     0.331
+    ],
+    [
+     "a",
+     "O",
+     -1.517,
+     -0.318,
+     0.333
+    ],
+    [
+     "a",
+     "O",
+     1.103,
+     -0.24,
+     0.336
+    ],
+    [
+     "b",
+     0.471,
+     -0.156,
+     1.103,
+     -0.24
+    ],
+    [
+     "a",
+     "C",
+     0.471,
+     -0.156,
+     0.351
+    ]
+   ],
+   "smiles": "OCC(=O)C(O)C(O)C(O)COP(=O)(O)O",
+   "formula": "C6H13O9P",
+   "drawn_from": "RDKit ETKDGv3 (seed 7) + MMFF, longest spread across",
+   "from": "chhaya"
+  },
+  "Acetyl CoA": {
+   "tag": "Acetyl CoA",
+   "note": "do carbon ka acetyl tukda, CoA ke lambe hathe ke sire par",
+   "parts": [
+    [
+     "b",
+     -1.229,
+     -1.001,
+     -1.341,
+     -0.563
+    ],
+    [
+     "b",
+     -1.341,
+     -0.563,
+     -1.664,
+     -0.881
+    ],
+    [
+     "b",
+     -1.341,
+     -0.563,
+     -0.895,
+     -0.447
+    ],
+    [
+     "b",
+     -0.895,
+     -0.447,
+     -0.607,
+     -0.779
+    ],
+    [
+     "b",
+     -0.607,
+     -0.779,
+     -0.146,
+     -0.757
+    ],
+    [
+     "b",
+     -0.146,
+     -0.757,
+     -0.175,
+     -1.201
+    ],
+    [
+     "b",
+     -0.146,
+     -0.757,
+     -0.12,
+     -0.303
+    ],
+    [
+     "b",
+     -0.146,
+     -0.757,
+     0.31,
+     -0.842
+    ],
+    [
+     "b",
+     0.31,
+     -0.842,
+     0.698,
+     -0.589
+    ],
+    [
+     "b",
+     0.698,
+     -0.589,
+     0.894,
+     -0.986
+    ],
+    [
+     "b",
+     0.698,
+     -0.589,
+     0.499,
+     -0.178
+    ],
+    [
+     "b",
+     0.698,
+     -0.589,
+     1.134,
+     -0.436
+    ],
+    [
+     "b",
+     1.134,
+     -0.436,
+     1.272,
+     -0.024
+    ],
+    [
+     "b",
+     1.272,
+     -0.024,
+     1.732,
+     0.054
+    ],
+    [
+     "b",
+     1.732,
+     0.054,
+     1.915,
+     0.465
+    ],
+    [
+     "b",
+     1.915,
+     0.465,
+     2.363,
+     0.416
+    ],
+    [
+     "b",
+     2.363,
+     0.416,
+     2.662,
+     0.751
+    ],
+    [
+     "b",
+     2.662,
+     0.751,
+     2.57,
+     1.191
+    ],
+    [
+     "b",
+     2.57,
+     1.191,
+     2.959,
+     1.417
+    ],
+    [
+     "b",
+     2.959,
+     1.417,
+     3.293,
+     1.115
+    ],
+    [
+     "b",
+     3.293,
+     1.115,
+     3.741,
+     1.163
+    ],
+    [
+     "b",
+     3.741,
+     1.163,
+     3.924,
+     1.574
+    ],
+    [
+     "b",
+     3.741,
+     1.163,
+     4.005,
+     0.799
+    ],
+    [
+     "b",
+     4.005,
+     0.799,
+     3.823,
+     0.387
+    ],
+    [
+     "b",
+     3.823,
+     0.387,
+     3.375,
+     0.34
+    ],
+    [
+     "b",
+     3.375,
+     0.34,
+     3.111,
+     0.704
+    ],
+    [
+     "b",
+     2.363,
+     0.416,
+     2.455,
+     -0.023
+    ],
+    [
+     "b",
+     2.455,
+     -0.023,
+     2.866,
+     -0.207
+    ],
+    [
+     "b",
+     2.455,
+     -0.023,
+     2.064,
+     -0.249
+    ],
+    [
+     "b",
+     2.064,
+     -0.249,
+     2.017,
+     -0.696
+    ],
+    [
+     "b",
+     2.017,
+     -0.696,
+     2.382,
+     -0.96
+    ],
+    [
+     "b",
+     2.382,
+     -0.96,
+     2.746,
+     -1.224
+    ],
+    [
+     "b",
+     2.382,
+     -0.96,
+     2.118,
+     -1.325
+    ],
+    [
+     "b",
+     2.382,
+     -0.96,
+     2.646,
+     -0.596
+    ],
+    [
+     "b",
+     -1.341,
+     -0.563,
+     -1.654,
+     -0.247
+    ],
+    [
+     "b",
+     -1.654,
+     -0.247,
+     -1.532,
+     0.183
+    ],
+    [
+     "b",
+     -1.654,
+     -0.247,
+     -2.091,
+     -0.356
+    ],
+    [
+     "b",
+     -2.091,
+     -0.356,
+     -2.22,
+     -0.789
+    ],
+    [
+     "b",
+     -2.091,
+     -0.356,
+     -2.398,
+     -0.029
+    ],
+    [
+     "b",
+     -2.398,
+     -0.029,
+     -2.836,
+     -0.125
+    ],
+    [
+     "b",
+     -2.836,
+     -0.125,
+     -3.136,
+     0.209
+    ],
+    [
+     "b",
+     -3.136,
+     0.209,
+     -3.575,
+     0.117
+    ],
+    [
+     "b",
+     -3.575,
+     0.117,
+     -3.715,
+     -0.311
+    ],
+    [
+     "b",
+     -3.575,
+     0.117,
+     -3.875,
+     0.451
+    ],
+    [
+     "b",
+     -3.875,
+     0.451,
+     -4.315,
+     0.358
+    ],
+    [
+     "b",
+     -4.315,
+     0.358,
+     -4.616,
+     0.693
+    ],
+    [
+     "b",
+     -4.616,
+     0.693,
+     -5.056,
+     0.599
+    ],
+    [
+     "b",
+     -5.056,
+     0.599,
+     -5.357,
+     0.933
+    ],
+    [
+     "b",
+     -5.357,
+     0.933,
+     -5.797,
+     0.839
+    ],
+    [
+     "b",
+     -5.357,
+     0.933,
+     -5.219,
+     1.361
+    ],
+    [
+     "b",
+     2.064,
+     -0.249,
+     1.732,
+     0.054
+    ],
+    [
+     "b",
+     3.111,
+     0.704,
+     2.662,
+     0.751
+    ],
+    [
+     "b",
+     3.111,
+     0.704,
+     3.293,
+     1.115
+    ],
+    [
+     "a",
+     "C",
+     -1.229,
+     -1.001,
+     0.313
+    ],
+    [
+     "a",
+     "C",
+     -1.341,
+     -0.563,
+     0.313
+    ],
+    [
+     "a",
+     "C",
+     -1.664,
+     -0.881,
+     0.313
+    ],
+    [
+     "a",
+     "C",
+     -0.895,
+     -0.447,
+     0.313
+    ],
+    [
+     "a",
+     "O",
+     -0.607,
+     -0.779,
+     0.302
+    ],
+    [
+     "a",
+     "P",
+     -0.146,
+     -0.757,
+     0.389
+    ],
+    [
+     "a",
+     "O",
+     -0.175,
+     -1.201,
+     0.302
+    ],
+    [
+     "a",
+     "O",
+     -0.12,
+     -0.303,
+     0.302
+    ],
+    [
+     "a",
+     "O",
+     0.31,
+     -0.842,
+     0.302
+    ],
+    [
+     "a",
+     "P",
+     0.698,
+     -0.589,
+     0.389
+    ],
+    [
+     "a",
+     "O",
+     0.894,
+     -0.986,
+     0.302
+    ],
+    [
+     "a",
+     "O",
+     0.499,
+     -0.178,
+     0.302
+    ],
+    [
+     "a",
+     "O",
+     1.134,
+     -0.436,
+     0.302
+    ],
+    [
+     "a",
+     "C",
+     1.272,
+     -0.024,
+     0.313
+    ],
+    [
+     "a",
+     "C",
+     1.732,
+     0.054,
+     0.313
+    ],
+    [
+     "a",
+     "O",
+     1.915,
+     0.465,
+     0.302
+    ],
+    [
+     "a",
+     "C",
+     2.363,
+     0.416,
+     0.313
+    ],
+    [
+     "a",
+     "N",
+     2.662,
+     0.751,
+     0.302
+    ],
+    [
+     "a",
+     "C",
+     2.57,
+     1.191,
+     0.313
+    ],
+    [
+     "a",
+     "N",
+     2.959,
+     1.417,
+     0.302
+    ],
+    [
+     "a",
+     "C",
+     3.293,
+     1.115,
+     0.313
+    ],
+    [
+     "a",
+     "C",
+     3.741,
+     1.163,
+     0.313
+    ],
+    [
+     "a",
+     "N",
+     3.924,
+     1.574,
+     0.302
+    ],
+    [
+     "a",
+     "N",
+     4.005,
+     0.799,
+     0.302
+    ],
+    [
+     "a",
+     "C",
+     3.823,
+     0.387,
+     0.313
+    ],
+    [
+     "a",
+     "N",
+     3.375,
+     0.34,
+     0.302
+    ],
+    [
+     "a",
+     "C",
+     3.111,
+     0.704,
+     0.313
+    ],
+    [
+     "a",
+     "C",
+     2.455,
+     -0.023,
+     0.313
+    ],
+    [
+     "a",
+     "O",
+     2.866,
+     -0.207,
+     0.302
+    ],
+    [
+     "a",
+     "C",
+     2.064,
+     -0.249,
+     0.313
+    ],
+    [
+     "a",
+     "O",
+     2.017,
+     -0.696,
+     0.302
+    ],
+    [
+     "a",
+     "P",
+     2.382,
+     -0.96,
+     0.389
+    ],
+    [
+     "a",
+     "O",
+     2.746,
+     -1.224,
+     0.302
+    ],
+    [
+     "a",
+     "O",
+     2.118,
+     -1.325,
+     0.302
+    ],
+    [
+     "a",
+     "O",
+     2.646,
+     -0.596,
+     0.302
+    ],
+    [
+     "a",
+     "C",
+     -1.654,
+     -0.247,
+     0.313
+    ],
+    [
+     "a",
+     "O",
+     -1.532,
+     0.183,
+     0.302
+    ],
+    [
+     "a",
+     "C",
+     -2.091,
+     -0.356,
+     0.313
+    ],
+    [
+     "a",
+     "O",
+     -2.22,
+     -0.789,
+     0.302
+    ],
+    [
+     "a",
+     "N",
+     -2.398,
+     -0.029,
+     0.302
+    ],
+    [
+     "a",
+     "C",
+     -2.836,
+     -0.125,
+     0.313
+    ],
+    [
+     "a",
+     "C",
+     -3.136,
+     0.209,
+     0.313
+    ],
+    [
+     "a",
+     "C",
+     -3.575,
+     0.117,
+     0.313
+    ],
+    [
+     "a",
+     "O",
+     -3.715,
+     -0.311,
+     0.302
+    ],
+    [
+     "a",
+     "N",
+     -3.875,
+     0.451,
+     0.302
+    ],
+    [
+     "a",
+     "C",
+     -4.315,
+     0.358,
+     0.313
+    ],
+    [
+     "a",
+     "C",
+     -4.616,
+     0.693,
+     0.313
+    ],
+    [
+     "a",
+     "S",
+     -5.056,
+     0.599,
+     0.389
+    ],
+    [
+     "a",
+     "C",
+     -5.357,
+     0.933,
+     0.313
+    ],
+    [
+     "a",
+     "C",
+     -5.797,
+     0.839,
+     0.313
+    ],
+    [
+     "a",
+     "O",
+     -5.219,
+     1.361,
+     0.302
+    ]
+   ],
+   "smiles": "CC(C)(COP(=O)(O)OP(=O)(O)OCC1OC(n2cnc3c(N)ncnc32)C(O)C1OP(=O)(O)O)C(O)C(=O)NCCC(=O)NCCSC(C)=O",
+   "formula": "C23H38N7O17P3S",
+   "drawn_from": "RDKit 2D depiction, laid flat (a long chain)",
+   "from": "chhaya"
+  },
+  "Fat molecule": {
+   "tag": "Fat molecule",
+   "note": "glycerol ki reedh se judi teen fatty acid poonch (E jaisi shakal); misaal tripalmitin",
+   "parts": [
+    [
+     "b",
+     4.973,
+     -1.162,
+     4.41,
+     -1.364
+    ],
+    [
+     "b",
+     4.41,
+     -1.364,
+     3.848,
+     -1.162
+    ],
+    [
+     "b",
+     3.848,
+     -1.162,
+     3.285,
+     -1.364
+    ],
+    [
+     "b",
+     3.285,
+     -1.364,
+     2.723,
+     -1.162
+    ],
+    [
+     "b",
+     2.723,
+     -1.162,
+     2.16,
+     -1.364
+    ],
+    [
+     "b",
+     2.16,
+     -1.364,
+     1.598,
+     -1.162
+    ],
+    [
+     "b",
+     1.598,
+     -1.162,
+     1.035,
+     -1.364
+    ],
+    [
+     "b",
+     1.035,
+     -1.364,
+     0.473,
+     -1.162
+    ],
+    [
+     "b",
+     0.473,
+     -1.162,
+     -0.09,
+     -1.364
+    ],
+    [
+     "b",
+     -0.09,
+     -1.364,
+     -0.652,
+     -1.162
+    ],
+    [
+     "b",
+     -0.652,
+     -1.162,
+     -1.215,
+     -1.364
+    ],
+    [
+     "b",
+     -1.215,
+     -1.364,
+     -1.777,
+     -1.162
+    ],
+    [
+     "b",
+     -1.777,
+     -1.162,
+     -2.34,
+     -1.364
+    ],
+    [
+     "b",
+     -2.34,
+     -1.364,
+     -2.902,
+     -1.162
+    ],
+    [
+     "b",
+     -2.902,
+     -1.162,
+     -3.465,
+     -1.364
+    ],
+    [
+     "b",
+     -3.465,
+     -1.364,
+     -3.465,
+     -1.859
+    ],
+    [
+     "b",
+     -3.465,
+     -1.364,
+     -4.027,
+     -1.364
+    ],
+    [
+     "b",
+     -4.027,
+     -1.364,
+     -4.567,
+     -1.364
+    ],
+    [
+     "b",
+     -4.567,
+     -1.364,
+     -4.567,
+     -0.059
+    ],
+    [
+     "b",
+     -4.567,
+     -0.059,
+     -4.027,
+     -0.059
+    ],
+    [
+     "b",
+     -4.027,
+     -0.059,
+     -3.465,
+     -0.059
+    ],
+    [
+     "b",
+     -3.465,
+     -0.059,
+     -3.465,
+     -0.554
+    ],
+    [
+     "b",
+     -3.465,
+     -0.059,
+     -2.902,
+     0.143
+    ],
+    [
+     "b",
+     -2.902,
+     0.143,
+     -2.34,
+     -0.059
+    ],
+    [
+     "b",
+     -2.34,
+     -0.059,
+     -1.777,
+     0.143
+    ],
+    [
+     "b",
+     -1.777,
+     0.143,
+     -1.215,
+     -0.059
+    ],
+    [
+     "b",
+     -1.215,
+     -0.059,
+     -0.652,
+     0.143
+    ],
+    [
+     "b",
+     -0.652,
+     0.143,
+     -0.09,
+     -0.059
+    ],
+    [
+     "b",
+     -0.09,
+     -0.059,
+     0.473,
+     0.143
+    ],
+    [
+     "b",
+     0.473,
+     0.143,
+     1.035,
+     -0.059
+    ],
+    [
+     "b",
+     1.035,
+     -0.059,
+     1.598,
+     0.143
+    ],
+    [
+     "b",
+     1.598,
+     0.143,
+     2.16,
+     -0.059
+    ],
+    [
+     "b",
+     2.16,
+     -0.059,
+     2.723,
+     0.143
+    ],
+    [
+     "b",
+     2.723,
+     0.143,
+     3.285,
+     -0.059
+    ],
+    [
+     "b",
+     3.285,
+     -0.059,
+     3.848,
+     0.143
+    ],
+    [
+     "b",
+     3.848,
+     0.143,
+     4.41,
+     -0.059
+    ],
+    [
+     "b",
+     4.41,
+     -0.059,
+     4.973,
+     0.143
+    ],
+    [
+     "b",
+     -4.567,
+     -0.059,
+     -4.567,
+     1.246
+    ],
+    [
+     "b",
+     -4.567,
+     1.246,
+     -4.027,
+     1.246
+    ],
+    [
+     "b",
+     -4.027,
+     1.246,
+     -3.465,
+     1.246
+    ],
+    [
+     "b",
+     -3.465,
+     1.246,
+     -3.465,
+     0.751
+    ],
+    [
+     "b",
+     -3.465,
+     1.246,
+     -2.902,
+     1.448
+    ],
+    [
+     "b",
+     -2.902,
+     1.448,
+     -2.34,
+     1.246
+    ],
+    [
+     "b",
+     -2.34,
+     1.246,
+     -1.777,
+     1.448
+    ],
+    [
+     "b",
+     -1.777,
+     1.448,
+     -1.215,
+     1.246
+    ],
+    [
+     "b",
+     -1.215,
+     1.246,
+     -0.652,
+     1.448
+    ],
+    [
+     "b",
+     -0.652,
+     1.448,
+     -0.09,
+     1.246
+    ],
+    [
+     "b",
+     -0.09,
+     1.246,
+     0.473,
+     1.448
+    ],
+    [
+     "b",
+     0.473,
+     1.448,
+     1.035,
+     1.246
+    ],
+    [
+     "b",
+     1.035,
+     1.246,
+     1.598,
+     1.448
+    ],
+    [
+     "b",
+     1.598,
+     1.448,
+     2.16,
+     1.246
+    ],
+    [
+     "b",
+     2.16,
+     1.246,
+     2.723,
+     1.448
+    ],
+    [
+     "b",
+     2.723,
+     1.448,
+     3.285,
+     1.246
+    ],
+    [
+     "b",
+     3.285,
+     1.246,
+     3.848,
+     1.448
+    ],
+    [
+     "b",
+     3.848,
+     1.448,
+     4.41,
+     1.246
+    ],
+    [
+     "b",
+     4.41,
+     1.246,
+     4.973,
+     1.448
+    ],
+    [
+     "a",
+     "C",
+     4.973,
+     -1.162,
+     0.313
+    ],
+    [
+     "a",
+     "C",
+     4.41,
+     -1.364,
+     0.313
+    ],
+    [
+     "a",
+     "C",
+     3.848,
+     -1.162,
+     0.313
+    ],
+    [
+     "a",
+     "C",
+     3.285,
+     -1.364,
+     0.313
+    ],
+    [
+     "a",
+     "C",
+     2.723,
+     -1.162,
+     0.313
+    ],
+    [
+     "a",
+     "C",
+     2.16,
+     -1.364,
+     0.313
+    ],
+    [
+     "a",
+     "C",
+     1.598,
+     -1.162,
+     0.313
+    ],
+    [
+     "a",
+     "C",
+     1.035,
+     -1.364,
+     0.313
+    ],
+    [
+     "a",
+     "C",
+     0.473,
+     -1.162,
+     0.313
+    ],
+    [
+     "a",
+     "C",
+     -0.09,
+     -1.364,
+     0.313
+    ],
+    [
+     "a",
+     "C",
+     -0.652,
+     -1.162,
+     0.313
+    ],
+    [
+     "a",
+     "C",
+     -1.215,
+     -1.364,
+     0.313
+    ],
+    [
+     "a",
+     "C",
+     -1.777,
+     -1.162,
+     0.313
+    ],
+    [
+     "a",
+     "C",
+     -2.34,
+     -1.364,
+     0.313
+    ],
+    [
+     "a",
+     "C",
+     -2.902,
+     -1.162,
+     0.313
+    ],
+    [
+     "a",
+     "C",
+     -3.465,
+     -1.364,
+     0.313
+    ],
+    [
+     "a",
+     "O",
+     -3.465,
+     -1.859,
+     0.302
+    ],
+    [
+     "a",
+     "O",
+     -4.027,
+     -1.364,
+     0.302
+    ],
+    [
+     "a",
+     "C",
+     -4.567,
+     -1.364,
+     0.313
+    ],
+    [
+     "a",
+     "C",
+     -4.567,
+     -0.059,
+     0.313
+    ],
+    [
+     "a",
+     "O",
+     -4.027,
+     -0.059,
+     0.302
+    ],
+    [
+     "a",
+     "C",
+     -3.465,
+     -0.059,
+     0.313
+    ],
+    [
+     "a",
+     "O",
+     -3.465,
+     -0.554,
+     0.302
+    ],
+    [
+     "a",
+     "C",
+     -2.902,
+     0.143,
+     0.313
+    ],
+    [
+     "a",
+     "C",
+     -2.34,
+     -0.059,
+     0.313
+    ],
+    [
+     "a",
+     "C",
+     -1.777,
+     0.143,
+     0.313
+    ],
+    [
+     "a",
+     "C",
+     -1.215,
+     -0.059,
+     0.313
+    ],
+    [
+     "a",
+     "C",
+     -0.652,
+     0.143,
+     0.313
+    ],
+    [
+     "a",
+     "C",
+     -0.09,
+     -0.059,
+     0.313
+    ],
+    [
+     "a",
+     "C",
+     0.473,
+     0.143,
+     0.313
+    ],
+    [
+     "a",
+     "C",
+     1.035,
+     -0.059,
+     0.313
+    ],
+    [
+     "a",
+     "C",
+     1.598,
+     0.143,
+     0.313
+    ],
+    [
+     "a",
+     "C",
+     2.16,
+     -0.059,
+     0.313
+    ],
+    [
+     "a",
+     "C",
+     2.723,
+     0.143,
+     0.313
+    ],
+    [
+     "a",
+     "C",
+     3.285,
+     -0.059,
+     0.313
+    ],
+    [
+     "a",
+     "C",
+     3.848,
+     0.143,
+     0.313
+    ],
+    [
+     "a",
+     "C",
+     4.41,
+     -0.059,
+     0.313
+    ],
+    [
+     "a",
+     "C",
+     4.973,
+     0.143,
+     0.313
+    ],
+    [
+     "a",
+     "C",
+     -4.567,
+     1.246,
+     0.313
+    ],
+    [
+     "a",
+     "O",
+     -4.027,
+     1.246,
+     0.302
+    ],
+    [
+     "a",
+     "C",
+     -3.465,
+     1.246,
+     0.313
+    ],
+    [
+     "a",
+     "O",
+     -3.465,
+     0.751,
+     0.302
+    ],
+    [
+     "a",
+     "C",
+     -2.902,
+     1.448,
+     0.313
+    ],
+    [
+     "a",
+     "C",
+     -2.34,
+     1.246,
+     0.313
+    ],
+    [
+     "a",
+     "C",
+     -1.777,
+     1.448,
+     0.313
+    ],
+    [
+     "a",
+     "C",
+     -1.215,
+     1.246,
+     0.313
+    ],
+    [
+     "a",
+     "C",
+     -0.652,
+     1.448,
+     0.313
+    ],
+    [
+     "a",
+     "C",
+     -0.09,
+     1.246,
+     0.313
+    ],
+    [
+     "a",
+     "C",
+     0.473,
+     1.448,
+     0.313
+    ],
+    [
+     "a",
+     "C",
+     1.035,
+     1.246,
+     0.313
+    ],
+    [
+     "a",
+     "C",
+     1.598,
+     1.448,
+     0.313
+    ],
+    [
+     "a",
+     "C",
+     2.16,
+     1.246,
+     0.313
+    ],
+    [
+     "a",
+     "C",
+     2.723,
+     1.448,
+     0.313
+    ],
+    [
+     "a",
+     "C",
+     3.285,
+     1.246,
+     0.313
+    ],
+    [
+     "a",
+     "C",
+     3.848,
+     1.448,
+     0.313
+    ],
+    [
+     "a",
+     "C",
+     4.41,
+     1.246,
+     0.313
+    ],
+    [
+     "a",
+     "C",
+     4.973,
+     1.448,
+     0.313
+    ]
+   ],
+   "smiles": "CCC[CH2]CCC[CH2]CCC[CH2]CCCC(=O)OCC(OC(=O)CCC[CH2]CCC[CH2]CCC[CH2]CCC)COC(=O)CCC[CH2]CCC[CH2]CCC[CH2]CCC",
+   "formula": "C51H98O6",
+   "drawn_from": "RDKit 2D depiction, laid flat (a long chain)",
+   "from": "chhaya"
+  },
+  "Protein": {
+   "tag": "Protein",
+   "note": "amino acid motiyon ki lambi zanjeer; film mein chhota tukda: alanine, glutamic acid, aspartic acid",
+   "parts": [
+    [
+     "a",
+     "O",
+     -2.023,
+     -0.955,
+     0.266
+    ],
+    [
+     "a",
+     "N",
+     0.13,
+     1.178,
+     0.27
+    ],
+    [
+     "a",
+     "C",
+     -0.851,
+     1.697,
+     0.281
+    ],
+    [
+     "a",
+     "O",
+     2.317,
+     -0.406,
+     0.275
+    ],
+    [
+     "a",
+     "C",
+     1.262,
+     -0.541,
+     0.287
+    ],
+    [
+     "b",
+     -0.313,
+     1.486,
+     0.13,
+     1.178
+    ],
+    [
+     "b",
+     1.879,
+     -0.787,
+     2.317,
+     -0.406
+    ],
+    [
+     "b",
+     -2.144,
+     -0.83,
+     -2.023,
+     -0.955
+    ],
+    [
+     "b",
+     -0.851,
+     1.697,
+     -0.313,
+     1.486
+    ],
+    [
+     "b",
+     1.262,
+     -0.541,
+     1.879,
+     -0.787
+    ],
+    [
+     "a",
+     "C",
+     1.879,
+     -0.787,
+     0.292
+    ],
+    [
+     "b",
+     1.879,
+     -0.787,
+     2.001,
+     -1.271
+    ],
+    [
+     "a",
+     "C",
+     -0.313,
+     1.486,
+     0.297
+    ],
+    [
+     "b",
+     0.99,
+     -0.328,
+     1.262,
+     -0.541
+    ],
+    [
+     "a",
+     "C",
+     -2.144,
+     -0.83,
+     0.302
+    ],
+    [
+     "a",
+     "O",
+     2.001,
+     -1.271,
+     0.292
+    ],
+    [
+     "b",
+     -1.755,
+     -0.338,
+     -2.144,
+     -0.83
+    ],
+    [
+     "b",
+     -2.144,
+     -0.83,
+     -2.54,
+     -1.099
+    ],
+    [
+     "b",
+     -0.313,
+     1.486,
+     -0.509,
+     1.038
+    ],
+    [
+     "a",
+     "N",
+     -0.666,
+     0.481,
+     0.298
+    ],
+    [
+     "a",
+     "N",
+     0.346,
+     -0.198,
+     0.3
+    ],
+    [
+     "b",
+     0.346,
+     -0.198,
+     0.99,
+     -0.328
+    ],
+    [
+     "a",
+     "C",
+     -1.755,
+     -0.338,
+     0.313
+    ],
+    [
+     "b",
+     -1.097,
+     -0.532,
+     -1.755,
+     -0.338
+    ],
+    [
+     "a",
+     "O",
+     -2.54,
+     -1.099,
+     0.303
+    ],
+    [
+     "a",
+     "C",
+     0.99,
+     -0.328,
+     0.314
+    ],
+    [
+     "b",
+     -0.509,
+     1.038,
+     -0.666,
+     0.481
+    ],
+    [
+     "a",
+     "C",
+     -1.097,
+     -0.532,
+     0.314
+    ],
+    [
+     "a",
+     "O",
+     1.129,
+     0.767,
+     0.304
+    ],
+    [
+     "b",
+     -0.666,
+     0.481,
+     -0.696,
+     -0.046
+    ],
+    [
+     "b",
+     0.99,
+     -0.328,
+     1.284,
+     0.266
+    ],
+    [
+     "b",
+     1.284,
+     0.266,
+     1.129,
+     0.767
+    ],
+    [
+     "a",
+     "C",
+     -0.509,
+     1.038,
+     0.32
+    ],
+    [
+     "b",
+     -0.696,
+     -0.046,
+     -1.097,
+     -0.532
+    ],
+    [
+     "b",
+     -0.057,
+     -0.306,
+     0.346,
+     -0.198
+    ],
+    [
+     "a",
+     "C",
+     1.284,
+     0.266,
+     0.322
+    ],
+    [
+     "a",
+     "C",
+     -0.696,
+     -0.046,
+     0.327
+    ],
+    [
+     "b",
+     -0.696,
+     -0.046,
+     -0.057,
+     -0.306
+    ],
+    [
+     "b",
+     1.284,
+     0.266,
+     1.763,
+     0.195
+    ],
+    [
+     "a",
+     "C",
+     -0.057,
+     -0.306,
+     0.331
+    ],
+    [
+     "b",
+     -0.509,
+     1.038,
+     -0.514,
+     1.162
+    ],
+    [
+     "a",
+     "O",
+     1.763,
+     0.195,
+     0.327
+    ],
+    [
+     "b",
+     -0.057,
+     -0.306,
+     0.062,
+     -0.635
+    ],
+    [
+     "a",
+     "O",
+     -0.514,
+     1.162,
+     0.332
+    ],
+    [
+     "a",
+     "O",
+     0.062,
+     -0.635,
+     0.339
+    ]
+   ],
+   "smiles": "C[C@H](N)C(=O)N[C@@H](CCC(=O)O)C(=O)N[C@@H](CC(=O)O)C(=O)O",
+   "formula": "C12H19N3O8",
+   "drawn_from": "RDKit ETKDGv3 (seed 7) + MMFF, longest spread across",
+   "from": "chhaya"
+  }
+ },
+ "said": {
+  "glucose": [
+   "Glucose",
+   "carbohydrate",
+   "sugar",
+   "shakkar",
+   "cheeni"
+  ],
+  "Fructose": [
+   "Fructose",
+   "carbohydrate",
+   "sugar",
+   "shakkar",
+   "cheeni"
+  ],
+  "Sucrose": [
+   "Sucrose",
+   "carbohydrate",
+   "sugar",
+   "shakkar",
+   "cheeni"
+  ],
+  "Starch": [
+   "Starch",
+   "carbohydrate"
+  ],
+  "Glucose 6-phosphate": [
+   "Glucose 6-phosphate"
+  ],
+  "Fructose 6-phosphate": [
+   "Fructose 6-phosphate"
+  ],
+  "CO2": [
+   "CO₂"
+  ],
+  "ATP": [
+   "ATP"
+  ],
+  "Pi": [
+   "Phosphate",
+   "Pᵢ"
+  ],
+  "Carbon atom": [
+   "Carbon atom"
+  ]
+ }
+}

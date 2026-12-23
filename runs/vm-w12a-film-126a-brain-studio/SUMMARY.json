@@ -1,0 +1,162 @@
+{
+ "schema": "bie.studio-run/1",
+ "section": "studio",
+ "stage": "film",
+ "status": "needs_fix",
+ "maker": "claude (Claude Code on Navin's Claude plan, the bie-scene-planner skill); pictures by Codex image_gen",
+ "brain": "claude",
+ "model": "opus, effort xhigh",
+ "cost": {
+  "total_inr": 0.0
+ },
+ "error": null,
+ "steps": [],
+ "chhaya": {
+  "from": "https://raw.githubusercontent.com/SEENAV01/Enterprise-bie/blindtest-results/runs/vm-w11-chhaya-126-brain-studio",
+  "lines": 40,
+  "worlds": 9,
+  "things": 31
+ },
+ "form": {
+  "by": "code",
+  "shots": 13,
+  "worlds": 9,
+  "gaps": 0,
+  "missing_voices": 0,
+  "checks": 8,
+  "unshown": []
+ },
+ "tools": {
+  "python": "/var/lib/bie/voice-venv/bin/python",
+  "parts_extras": {
+   "installed": false
+  },
+  "three": "/var/lib/bie/film-tools/node_modules/three",
+  "mathjax": "/var/lib/bie/film-tools",
+  "opencv": "4.10.0",
+  "torch": "2.6.0+cpu",
+  "browser": "ok"
+ },
+ "resumed": {
+  "from": "https://raw.githubusercontent.com/SEENAV01/Enterprise-bie/blindtest-results/runs/vm-w11a-film-126a-brain-studio",
+  "done": [
+   "plan",
+   "pictures",
+   "place",
+   "place again"
+  ]
+ },
+ "review": "off",
+ "held": [],
+ "pictures": {
+  "wanted": 9,
+  "made": 9,
+  "failed": [],
+  "taken_back": true
+ },
+ "times": {
+  "waited for the machine": 3.2,
+  "eyes": 0.08,
+  "code: form": 0.0,
+  "build 1": 1.65,
+  "look 1": 1.67
+ },
+ "almaari": {
+  "from_almaari": 9,
+  "new_cards": 0,
+  "filled": [],
+  "missing": [],
+  "faces_by_eyes": true,
+  "sam": true
+ },
+ "sawaal": {
+  "asked": 21,
+  "passed": 16,
+  "failed": [
+   "L3: glucose ends in mitochondrion ka matrix (Krebs' cycle), where its road ends — 0 of 0 glucose end inside mitochondrion ka matrix (Krebs' cycle)",
+   "L3: andar ki jhilli (ETS) lights as a whole — andar ki jhilli (ETS) not lit",
+   "L11: tel ki boondein (beech mein ruk kar ) lights as a whole — tel ki boondein (beech mein ruk kar ) not lit",
+   "L25: 'glucose banna' is on the screen — 'glucose banna' not shown",
+   "L30: glucose ends in Krebs' cycle (beech se koi bahar nahi), where its road ends — 0 of 0 glucose end inside Krebs' cycle (beech se koi bahar nahi)"
+  ],
+  "unchecked": 56
+ },
+ "first_build": {
+  "problems": [
+   "S10 sentence 5: roman is missing or too short",
+   "S11 sentence 6: e- moves but the line neither names it nor speaks of moving (rule E8); remove the move: the light, labels and camera keep the picture alive",
+   "S13 sentence 1: the line only names gaadi and does not say it acts; light it (glow) instead of go (rule E2)",
+   "S13 sentence 2: the line only names gaadi and does not say it acts; light it (glow) instead of push (rule E2)",
+   "S6 sentence 2: CO2 takes part in the meeting but the line does not name it; name every molecule as it meets",
+   "S10 sentence 2: CO2 takes part in the meeting but the line does not name it; name every molecule as it meets",
+   "S12 sentence 1: ADP takes part in the meeting but the line does not name it; name every molecule as it meets",
+   "S12 sentence 1: Pi takes part in the meeting but the line does not name it; name every molecule as it meets"
+  ],
+  "dream_problems": [],
+  "missing": [],
+  "cuts": [],
+  "minutes": 3.6
+ },
+ "session_steps": 0,
+ "problems": [
+  "S10 sentence 5: roman is missing or too short",
+  "S11 sentence 6: e- moves but the line neither names it nor speaks of moving (rule E8); remove the move: the light, labels and camera keep the picture alive",
+  "S13 sentence 1: the line only names gaadi and does not say it acts; light it (glow) instead of go (rule E2)",
+  "S13 sentence 2: the line only names gaadi and does not say it acts; light it (glow) instead of push (rule E2)",
+  "S6 sentence 2: CO2 takes part in the meeting but the line does not name it; name every molecule as it meets",
+  "S10 sentence 2: CO2 takes part in the meeting but the line does not name it; name every molecule as it meets",
+  "S12 sentence 1: ADP takes part in the meeting but the line does not name it; name every molecule as it meets",
+  "S12 sentence 1: Pi takes part in the meeting but the line does not name it; name every molecule as it meets",
+  "line 1 (S1): the screen stays still for 3.5 s",
+  "line 19 (S10): words cover each other: ?Kyun? / FAVOURED = PASANDIDA",
+  "line 33 (S13): the screen stays still for 6.0 s",
+  "line 38 (S13): the screen stays still for 5.0 s",
+  "line 39 (S13): the screen stays still for 5.5 s",
+  "line 40 (S13): the screen stays still for 3.5 s",
+  "on a phone held upright the line's thing is under 40' on 3 of 28 lines: line 3 29.2', line 34 36.5', line 35 37.1'",
+  "on a phone held upright the line's word is under 24' on 4 of 18 lines: line 4 20.7', line 6 20.7', line 8 20.7', line 9 20.7'"
+ ],
+ "film": "h12-6a",
+ "played": true,
+ "for_navin": {
+  "ready": false,
+  "unshown": 0,
+  "problems": 16
+ },
+ "made": {
+  "schema": "bie.claude-film-made/1",
+  "done": [
+   "plan",
+   "pictures",
+   "place",
+   "place again"
+  ],
+  "pictures": [
+   "beej-koshika",
+   "khaane-bhandaar",
+   "khet",
+   "kolhu",
+   "koshika",
+   "parchi",
+   "railway",
+   "seedhi",
+   "teen-bhandaar"
+  ],
+  "ids": {
+   "beej-koshika": "2cf38d560326308678344481ee19f77924dc8840",
+   "khaane-bhandaar": "1c4ddb55833a7103a4b065fa6eeee32eac12fefa",
+   "khet": "57b6e5cec3f4a6ab0be1f68d531340933b659e44",
+   "kolhu": "b03711c3e6fcc357ab1d12de80ea669c522696b5",
+   "koshika": "8817c25bbb3d32fdbb74d37e938970a0153a8463",
+   "parchi": "744c8a9bdeb4ad635749cc3ba5f293315b38ade9",
+   "railway": "afd35ad20788d28c81576e1766b60eee4916e734",
+   "seedhi": "71c16354c1fbc40beda6519901d8aec969c23539",
+   "teen-bhandaar": "8dfd9febd176a11b01d090bd728b70d8113d36b5"
+  }
+ },
+ "usage": {
+  "input_tokens": 0,
+  "output_tokens": 0
+ },
+ "minutes": 7.1
+}

@@ -1,0 +1,187 @@
+{
+ "pictures": [
+  {
+   "id": "parchi",
+   "grid": false,
+   "prompt": "16:9 real photograph seen from straight above: a light wooden study desk with one sheet of plain cream-white paper lying flat on it, a little to the left, the sheet from x 14 to x 62 and from y 8 to y 76, whole and fully in view, in soft natural daylight from a window. The sheet has faint pale-blue ruled lines and one thin grey pencil line across it at y 47 that divides it into an upper and a lower part; nothing else is on it: no writing, no numbers, no symbols, no drawings. Places on the sheet, each clearly apart and empty: the upper part's left at x 24 y 22 and its right at x 46 y 22; the sheet's middle at x 38 y 38; the lower part's left at x 24 y 56 and the lower part's middle at x 40 y 66. To the right of the sheet the plain wooden desk is open and empty from x 66 to x 92 and from y 12 to y 78, and the bottom of the picture below y 82 is plain desk. No pen, no other objects, no hands, no people. No text, no letters, no numbers, no logos anywhere.",
+   "names": {
+    "Glucose": [24, 22],
+    "ATP": [46, 22],
+    "Hisaab ki parchi": [38, 38],
+    "Shartein": [24, 56],
+    "sirf glucose jalta hai": [40, 66]
+   }
+  },
+  {
+   "id": "koshika",
+   "grid": false,
+   "prompt": "16:9 photoreal structural-biology cutaway of the upper part of one living plant cell, cut open so its inside shows, seen from the front and a little above. Across the whole top, the edge of the cell: a pale green-beige cell wall with the thin plasma membrane just under it, from y 16 to y 23; above it, from y 3 to y 15, the plain clear space outside the cell, empty (open at x 28 y 9 and at x 70 y 9). Below the wall the inside of the cell: pale, faintly translucent blue-grey cytoplasm with a few tiny granules. In the left half of the cytoplasm a short staircase of six small round deep-blue platforms, softly drawn into the cytoplasm, going down step by step from the top step at x 24 y 30, through the middle at x 32 y 50, to the lowest step at x 42 y 66, each platform clearly apart. In the right half one large mitochondrion cut open lengthwise, from x 50 to x 88 and from y 30 to y 79: a smooth soft-salmon outer membrane and a folded inner membrane forming several cristae; the matrix inside pale warm cream; small copper-coloured protein complexes sit in a row along the inner membrane, clearly seen on the upper fold at x 66 y 36 and on the right fold at x 82 y 46; inside the matrix one softly drawn deep-green ring centred at x 70 y 56, about 14 % of the picture tall. Places, each clearly apart and in view: open cytoplasm at x 14 y 50 and an empty patch of cytoplasm at x 18 y 72; open matrix at x 57 y 48; clear matrix near the cristae at x 82 y 64, x 68 y 72 and x 78 y 72. Soft natural light, gentle shadows, everything sharp. No loose molecules or ions. No text, no letters, no numbers, no labels, no arrows, no logos anywhere.",
+   "names": {
+    "koshika ke bahar": [28, 9],
+    "CO₂": [70, 9],
+    "cytoplasm (glycolysis)": [14, 50],
+    "Glucose": [24, 30],
+    "Glycolysis": [32, 50],
+    "Respiration ki seedhi": [42, 66],
+    "Carbon atom": [18, 72],
+    "mitochondrion ka matrix (Krebs' cycle)": [57, 48],
+    "Krebs' cycle": [70, 56],
+    "andar ki jhilli (ETS)": [66, 36],
+    "ETS": [82, 46],
+    "ATP": [82, 64],
+    "ADP": [68, 72],
+    "Pᵢ": [78, 72]
+   }
+  },
+  {
+   "id": "seedhi",
+   "grid": false,
+   "prompt": "16:9 photoreal scientific illustration of the respiration pathway built as a staircase, on a soft plain pale blue-grey background with a faint warm tint in the lower right. A column of seven round platforms, each a thick matte disc seen slightly from above (about 6 % of the picture wide), stands one under another at x 34, joined by short pale treads like a staircase going down: at y 12 (the top step), y 21, y 30, y 39, y 48, y 57 and y 66; the top six are deep blue, the seventh (y 66) is coral. At the y 48 level a second, smaller deep-blue platform stands beside it to the left at x 24, joined to it. From the column between y 48 and y 66 one thin pale side path branches off to the left and ends in open space at x 16 y 58, empty. At the lower right a closed ring of eight small deep-green platforms (a cycle) centred at x 56 y 62, about 26 % of the picture tall, its left side joined by a short tread to the coral platform. Right of the ring, from x 72 to x 80 and from y 48 to y 76, a short upright strip of folded soft-salmon inner mitochondrial membrane (a lipid bilayer) with a row of small copper-coloured protein complexes set in it. Open empty places, each clearly apart and in view: the top-left corner at x 12 y 9; a clear spot at x 18 y 20; open space left of the column at x 20 y 34; open space just right of the top step at x 46 y 13 and further right at x 70 y 13; open space right of the column at x 48 y 26; open space above the ring at x 66 y 36. Nothing stands on the platforms. Soft natural light with gentle shadows, everything sharp. No molecules, no loose beads, no text, no letters, no numbers, no labels, no arrows, no logos anywhere.",
+   "names": {
+    "Khaane ke bhandaar": [12, 9],
+    "Phosphate": [18, 20],
+    "Pi": [18, 20],
+    "Glucose": [34, 12],
+    "glucose (sabse upar)": [34, 12],
+    "glucose (sabse upar) ke paas se": [46, 13],
+    "fructose": [70, 13],
+    "glucose 6-phosphate": [34, 21],
+    "aage": [48, 26],
+    "Fructose 6-phosphate": [34, 30],
+    "fructose 6-phosphate (doosra kadam)": [34, 30],
+    "fructose 6-phosphate (seedhi ka doosra kadam)": [34, 30],
+    "Glycolysis": [20, 34],
+    "pyruvic acid": [34, 57],
+    "banane ki shaakha (bahar)": [16, 58],
+    "acetyl CoA": [34, 66],
+    "Krebs' cycle": [56, 62],
+    "Krebs' cycle (beech se koi bahar nahi)": [56, 62],
+    "bahar (CO₂)": [66, 36],
+    "ETS": [76, 62],
+    "seedhi ke saare kadam": [[34, 12], [34, 21], [34, 30], [34, 39], [34, 48], [34, 57], [34, 66], [56, 62]]
+   }
+  },
+  {
+   "id": "khet",
+   "grid": false,
+   "prompt": "16:9 real photograph of a mustard field in north India at the seed-filling stage, clear morning sunlight from the upper left. In the foreground, sharp and close, the upper part of one mustard plant: its main green stem rises from the bottom middle (x 48, y 84) up to the top (x 46, y 10), with a few bright yellow four-petalled flowers at its tip around x 46 y 10. At the left one large broad green leaf grows from the stem at about x 46 y 58 and spreads to the left, its blade centred at x 28 y 50 and facing the sun, its pale midrib clearly visible from the leaf's base at x 40 y 58 toward its tip. At the right a side branch leaves the stem at about x 50 y 42 and carries several slender green seed pods pointing upward; the nearest and largest pod lies along a gentle diagonal from x 60 y 50 to x 86 y 34, and its near wall is cut away along its length so the single row of small round seeds inside, green turning reddish-brown, is clearly seen (the seeds around x 76 y 40). Behind, the field of yellow-flowering mustard plants and a pale blue sky, softly out of focus. Places, each clearly apart and in view: the bright sunlit sky at x 16 y 12; open air left of the leaf at x 14 y 32; the leaf blade at x 28 y 50; the leaf's midrib near its base at x 38 y 58; the stem at x 50 y 66; the upper stem at x 47 y 30; the pod near its stalk at x 64 y 46; the seeds inside the open pod at x 76 y 40. Natural colour, the foreground sharp. No people, no insects. No text, no letters, no numbers, no logos anywhere.",
+   "names": {
+    "Dhoop": [16, 12],
+    "CO₂": [14, 32],
+    "hari pattiyaan (upar)": [28, 50],
+    "Sucrose": [38, 58],
+    "tana": [50, 66],
+    "Sarson ka paudha": [47, 30],
+    "phalli": [64, 46],
+    "beej (phalli ke andar)": [76, 40]
+   }
+  },
+  {
+   "id": "kolhu",
+   "grid": false,
+   "prompt": "16:9 photoreal 3D cutaway render of a traditional Indian wooden oil press for mustard seeds (a kolhu), seen from the front, like a museum science diorama model cut open, on a plain soft light-grey studio background with a flat light-brown earth floor from y 80 down; simple clear shapes, even studio light, everything sharp. In the middle a large round wooden mortar drum stands on the floor, from x 36 to x 58 and from y 26 to y 80, dark polished wood; its front is cut away between y 32 and y 52 so the inside shows: a thick round wooden pestle stands straight up in the middle of the mortar, its lower end in a crushed yellow-brown seed paste, its upper part rising well above the mortar's rim to a rounded top at y 8, drawn whole and round, its shaft clearly seen from y 9 to y 26 around x 48, with nothing attached to its top. Whole dark reddish-brown mustard seeds are heaped in the mortar's open mouth around the pestle, left of it at about x 40 y 30. From a short wooden spout on the mortar's right side (x 58 to x 66, y 57) a thin bright golden stream of mustard oil falls straight down at x 67 from y 58 to y 70 into a wide shallow brass bowl standing on the floor (x 58 to x 86, y 68 to y 79), half filled with deep-yellow oil whose surface is around x 66 y 72. On the floor at the left a heap of whole dark reddish-brown mustard seeds on a small jute cloth, from x 8 to x 28 and y 62 to y 80, its middle at x 18 y 70. Places, each clearly apart and in view: the pestle's upper shaft at x 48 y 16; the seeds in the mortar's mouth at x 40 y 30; the mortar's body at x 46 y 64; the seed heap at x 18 y 70; the falling oil stream at x 67 y 63; the oil in the bowl at x 66 y 72; the bowl's brass side at x 80 y 75. No people, no animals, no beam, nothing else. No text, no letters, no numbers, no logos anywhere.",
+   "names": {
+    "kolhu ka moosal": [48, 16],
+    "Sarson ka beej": [40, 30],
+    "Kolhu": [46, 64],
+    "beej ka dher": [18, 70],
+    "tel ki dhaar": [67, 63],
+    "Sarson ka tel": [66, 72],
+    "katori": [80, 75]
+   }
+  },
+  {
+   "id": "beej-koshika",
+   "grid": false,
+   "prompt": "16:9 photoreal structural-biology illustration on a soft plain pale background, two views side by side with nothing joining them: no frame, no box, no border, no line between them. LEFT, from x 8 to x 30 and from y 34 to y 58: one ripening mustard seed cut in half and seen large, a thin dark reddish-brown seed coat round a pale yellow inside of folded seed leaves, its middle at x 19 y 46. RIGHT, from x 36 to x 90 and from y 8 to y 80: one storage cell of that seed, enlarged and cut open from the front so its whole inside shows, a rounded box shape with a thick pale-beige cell wall. In the middle of the top wall, at x 62 y 11, a fine channel crosses the wall into the cell. The upper part of the cell is open, pale, faintly translucent cytoplasm with only a few tiny droplets (open at x 44 y 16, x 62 y 22, x 52 y 32 and x 78 y 20). On its left side at x 42 y 44 one small green-tinged oval plastid with faint inner membranes; on its right side at x 84 y 34 one small mitochondrion, a soft-salmon oval with a folded inner membrane. The lower 60 % of the cell is packed with many round honey-gold oil droplets of mixed sizes pressed close together, with a few smaller grey-violet protein bodies among them; the largest oil droplet, about 12 % of the picture tall, sits at x 50 y 62; the crowd of droplets is densest around x 68 y 56, x 84 y 64 and x 66 y 72. Each of these places clearly apart and in view. Soft natural light, gentle shadows, everything sharp. No loose molecules. No text, no letters, no numbers, no labels, no arrows, no logos anywhere.",
+   "names": {
+    "Sarson ka beej": [19, 46],
+    "phalli se aata sucrose (upar)": [62, 11],
+    "Sucrose": [62, 22],
+    "kam": [44, 16],
+    "cytoplasm": [52, 32],
+    "kam wali taraf": [78, 20],
+    "Tel ki boond": [50, 62],
+    "tel ki boondein (beech mein ruk kar )": [68, 56],
+    "zyada wali taraf": [84, 64],
+    "zyada": [66, 72]
+   }
+  },
+  {
+   "id": "teen-bhandaar",
+   "grid": false,
+   "prompt": "16:9 photoreal scientific illustration on a soft plain pale blue-grey background. Across the top, three plant food stores side by side, each whole and clearly apart: at the left, centred at x 22 y 22, one large honey-gold oil droplet (an oil body from a seed: a smooth sphere about 16 % of the picture tall with a thin pale skin); in the middle, centred at x 50 y 20, one white starch grain with fine concentric growth rings, slightly translucent with a faint blue tint, about 16 % tall; at the right, centred at x 78 y 22, one rounded protein storage body, soft grey-violet with a faintly granular surface, about 16 % tall. Under each store an empty clear space, at x 22 y 38, x 50 y 35 and x 78 y 38. In the lower middle a short staircase of three round deep-blue platforms (thick matte discs seen slightly from above, about 6 % wide), one under another at x 50, at y 50, y 58 and y 66, joined by short pale treads; below the last one open space at x 50 y 75. The top-left corner at x 12 y 9 is empty. Soft natural light, gentle shadows, everything sharp. No loose molecules. No text, no letters, no numbers, no labels, no arrows, no logos anywhere.",
+   "names": {
+    "Pakte beej ki koshika": [12, 9],
+    "fats": [22, 22],
+    "Fat molecule": [22, 38],
+    "carbohydrates": [50, 20],
+    "Starch": [50, 35],
+    "proteins": [78, 22],
+    "Protein": [78, 38],
+    "Carbohydrates (upar beech), Fats (upar baayein), Proteins (upar daayein)": [[22, 22], [50, 20], [78, 22]],
+    "raaste ka pehla kadam aur beech ke kadam": [[50, 50], [50, 62]],
+    "raaste ka pehla kadam": [50, 50],
+    "beech ke kadam": [50, 62],
+    "aakhir (CO₂)": [50, 75]
+   }
+  },
+  {
+   "id": "khaane-bhandaar",
+   "grid": false,
+   "prompt": "16:9 photoreal scientific illustration on a soft plain pale blue-grey background, everything whole and clearly apart. At the left, centred at x 17 y 44, one potato cut in half (from x 8 to x 27, y 32 to y 58), its brown skin outside and its cut face toward the viewer, white and moist, with fine starch grains faintly visible in the flesh. At the right, centred at x 84 y 47, one fresh green plant leaf (from x 76 to x 92, y 34 to y 60) lying with its stalk pointing left toward the middle. Between them, centred at x 70 y 40, one pista-green enzyme protein in its true folded structural shape, with a small cleft on its upper-left side, about 8 % of the picture wide. At the bottom middle a staircase of round deep-blue platforms (thick matte discs seen slightly from above, about 6 % wide) going down out of the picture: its first and largest platform at x 50 y 64, the next at x 50 y 73 and a third half seen at x 50 y 81. Open empty places, each clearly apart and in view: the top-left corner at x 12 y 10; x 32 y 28; x 50 y 12; x 42 y 36; x 58 y 36; x 50 y 46; x 68 y 26; x 34 y 54; and in the lower band x 20 y 70, x 32 y 74, x 68 y 74 and x 80 y 70. Soft natural light, gentle shadows, everything sharp. No loose molecules, no sugar crystals. No text, no letters, no numbers, no labels, no arrows, no logos anywhere.",
+   "names": {
+    "Teen bhandaar": [12, 10],
+    "Aaloo": [17, 44],
+    "Starch": [32, 28],
+    "CO₂": [50, 12],
+    "Glucose": [42, 36],
+    "Fructose": [58, 36],
+    "glucose aur fructose ke moti (beech)": [50, 46],
+    "Sucrose": [68, 26],
+    "Invertase": [70, 40],
+    "Energy ki chingari": [34, 54],
+    "glycolysis ka darwaaza (neeche)": [50, 64],
+    "Glycolysis": [50, 73],
+    "zyada wali taraf": [20, 70],
+    "zyada": [32, 74],
+    "kam": [68, 74],
+    "kam wali taraf": [80, 70]
+   }
+  },
+  {
+   "id": "railway",
+   "grid": false,
+   "prompt": "16:9 photoreal 3D render of a clean museum model of a small railway, like a museum science diorama, on a soft light-grey base covered with short green model grass, seen from high above at a steep angle, almost straight down, so the round loop looks like a true circle; simple clear shapes, even studio light, everything sharp. One grey track with dark sleepers runs straight from the left edge at y 50 to x 70 y 50, where it curves into a closed circular loop of the same track centred at x 80 y 42, about 28 % of the picture tall (x 72 to x 88, y 28 to y 56). Just below the straight track, four grey stone station platforms, each a long low slab: the first and longest from x 8 to x 30 (y 55 to y 64), then three shorter ones centred at x 40, x 54 and x 66 (each about 9 % wide, y 55 to y 64). At the front edge of each platform stands one small blank yellow sign board on two posts, facing the camera, at x 24 y 68, x 40 y 68, x 54 y 68 and x 66 y 68, plain yellow with nothing written. Below the loop a fifth platform, round-cornered, from x 74 to x 86 and y 60 to y 67. On the track at the first platform a small train facing right: a dark-blue engine from x 27 to x 33 and two open dark-blue wagons behind it from x 12 to x 26; in the open wagons sit six matte black balls, three in each wagon, clearly seen from above, around x 18 y 50. On the grass above the track, between the fourth platform and the loop, one large upright model battery with a deep-gold casing and an empty dark charge window, at x 62 y 30, about 12 % of the picture tall. Open empty grass, each place clearly apart and in view: the top-left corner at x 14 y 16; above the wagons at x 18 y 38; the left end of the first platform at x 12 y 60, empty; the track between the second and third platforms at x 47 y 50; above the loop at x 80 y 15; the middle of the loop at x 80 y 42. No people, no figures. No text, no letters, no numbers, no logos anywhere.",
+   "names": {
+    "Koshika mein respiration": [14, 16],
+    "C = carbon": [18, 38],
+    "Carbon atom": [18, 50],
+    "Gaadi": [30, 50],
+    "Glucose": [12, 60],
+    "glucose 6-phosphate station": [24, 59],
+    "Station board": [24, 68],
+    "PGAL station": [40, 59],
+    "Railway line": [47, 50],
+    "pyruvic acid station": [54, 59],
+    "acetyl CoA station": [66, 59],
+    "ATP battery": [62, 30],
+    "Krebs' cycle": [80, 42],
+    "Krebs' cycle (gol chakkar)": [80, 42],
+    "platform": [80, 63],
+    "CO₂": [80, 15]
+   }
+  }
+ ],
+ "shots": {
+  "S1": "parchi",
+  "S2": "koshika",
+  "S4": "seedhi",
+  "S6": "khet",
+  "S7": "kolhu",
+  "S8": "beej-koshika",
+  "S9": "teen-bhandaar",
+  "S10": "khaane-bhandaar",
+  "S13": "railway"
+ }
+}
