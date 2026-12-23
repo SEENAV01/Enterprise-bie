@@ -18,6 +18,8 @@ Navin approved Raasta 2 as the working order ("Ab kaam shuru karo", 23 December,
 - **Done in code, B0:** one id for a thing in chhaya, film, game and notes (L.18, `bie/brain/pehchaan.py`) and the first
   shared model, NCERT 12.4.2 (2.2, `bie/brain/saancha/`): true by atoms, charge and the book's own numbers, runs step by
   step, answers "what if", and the film reads origins from it. IMPLEMENTED; no live run has used them. SEEKH_LOG, 24 December.
+- **Done in code, B1a:** said against shown (sides, colours, reading time, pace: 4.4 to 4.6), a test that no rule finds
+  more fault in a passed film (4.7), and one page for a heading with a place for the verdict (2.13, `tools/heading_page.py`).
 - **Next:** 12.6's films once on the VM by code only (1.11), for Navin to see; then B1b on 12.4.2: BIE writes a heading's
   model itself (2.9), and film, game and notes are made from the model.
 

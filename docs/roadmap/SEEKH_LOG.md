@@ -7644,3 +7644,20 @@ Research record (register form, in proportion).
 - **Limits.** The 12.4.2 model was written by Claude as the first example, not by BIE. BIE writing a heading's model itself
   from the book (held by the same checks, and compared with this one) is register 2.9's work for this capability. The model
   counts; it has no speeds (no slowing as H⁺ fills up, no leak through the membrane).
+
+## 24 December 2026: said and shown, and one page for a heading (Raasta 2, B1a; register 4.4, 4.5, 4.6, 4.7, 2.13)
+
+- **Problem.** No check of BIE read a side or a colour a line says against the picture; reading time was not measured; a
+  new rule could find fault with a film Navin passed and nobody would see it; and Navin had to look for a heading's films,
+  game and notes one by one.
+- **Changed in BIE.** `bie/brain/bola_dikha.py`: "X ke neeche Y hai" and "sabse upar X" against the picture's own map; "hara
+  phosphate" against the vastu-kosh's colour; words to read that the voice does not say, against the line's time; and the
+  film's pace, as two numbers in its report. `teen_set.json` now holds how many faults each passed film carries, and a test
+  fails when a rule finds more. `tools/heading_page.py` puts a heading's films, game, notes, lines, open faults and cost on
+  one page, with a place for the verdict on each part.
+- **Measured.** On the 13 practice films and the 3 passed ones: one true fault (12.6d, a line of 0.9 s with four words to
+  read) and no false alarm. With the pictures turned upside down, 5 lines are caught (12.6f, 12.2c). Forms: 391 → 119.
+- **Pace.** A picture stays 11 to 28 s on average and 62 s in 12.6f, against the 3 to 5 s that the October rule names for
+  biology. The camera and what happens on the picture are not counted in this number, so it is a report, not a fault.
+- **Level.** TECHNICALLY VERIFIED on saved films. Still open in 4.6: hearing the finished film's voice and matching it with
+  the script (it waits for the voice decision, register 9.1).

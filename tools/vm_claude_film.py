@@ -918,6 +918,9 @@ def code_form(work: Path, shadow: dict, question: dict, passed: dict | None = No
     checked["science"] = list(checked.get("science") or []) + sach.picture(film, maps)
     from bie.brain import saancha                    # each line's hisaab against the heading's one model, where it has one
     checked["science"] += saancha.film_jaanch(shadow)
+    from bie.brain import bola_dikha                 # a side, a colour or a word to read the voice and the picture disagree on
+    checked["bola"] = bola_dikha.faults(film, maps, shadow)
+    report["raftaar"] = bola_dikha.raftaar(film)
     report = dict(report, missing_voices=sum(1 for l in lines if not l["voice"]),
                   checks={k: v for k, v in checked.items() if isinstance(v, list) and v})
     if fixed:
