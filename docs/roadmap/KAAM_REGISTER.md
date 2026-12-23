@@ -17,12 +17,12 @@ Har naya kaam shuru karne se pehle yahan dekho: bana hai? chala? kahan judega? (
 - Kitaab ke item alag-alag: Anumaanit galti aur uska check 600, Auzaar aur BIE haal 321, Nayi line kism 685, Chapter ka idea 252, Padhai ki khoj (reading finding) 211, Writer ke liye section item (jaal, galti, shart...) 441, Golden-film idea (TAIYAARI) 1187, 'Kitaab galat hai' daava, dobara jaancha (JAANCH) 307, Course (SUCHI) 30, Research disha aur observation 16 (poori suchi `kaam_register/books.json.gz`).
 - Artifacts: 134/134 ki kism aur kaam likha; verdict/card/blind/Astra hisse: 413; Astra ki baatein: 21.
 - Purana BIE: 26 packages aur 30 baaki folder, har ek ka faisla aur aage.
-- Hissa 2: 113/113 kadam ke chhote kadam (404); 113/113 kadam ke 'kaise use, kaise call, kab call, kya hoga'.
+- Hissa 2: 115/115 kadam ke chhote kadam (475); 115/115 kadam ke 'kaise use, kaise call, kab call, kya hoga'.
 - Har file ek line mein: 276/276 bie/brain + tools files ki Hinglish line; 141 kisi VM kaam mein pahunchti hain (import se). Functions jinka return code mein likha: 3599/3599.
 - Baatein (chat ke likhe record, memory, docs, Astra): 427 (AADHA 152, NAHI 75, BIE 44, KHULA 41, TAY 80, DEMO 16, ROKA 19); demos 39; libraries/models/programs/data 222 (BIE 72, AADHA 92, NAHI 49, KHULA 1, ROKA 8); niyam har jagah se 852.
 - Har function ki Hinglish line: 3599/3599 (bie/brain + tools; andar ke 245 chhote sahayak bhi, har ek ka code padh kar). Kaun bulata, import aur object ki class tak pakka (brain, tools, toolbox, model_gateway): code 3757, sirf test 96, Python/framework 97, koi nahi (saabit) 102, kul 4052; object ke method jinka bulana class tak saabit 138, naam se milte par saabit nahi 51, getattr se (data ke naam par) 17.
 - Recorded VM runs (23) mein sach mein chali bie/brain + tools files: 53 (file ka 'VM kaam' pahunch import se, 'sach mein chali' runs se).
-- Hissa 2 ke chhote kadam jinka apna 'kaise, kab' likha: 404/404; kism ke hisaab se: done 9, pr 33, code 198, test 19, navin 16, vm 24, regression 2, page 10, docs 3, retire 5, research 85.
+- Hissa 2 ke chhote kadam jinka apna 'kaise, kab' likha: 475/475; kism ke hisaab se: done 9, pr 18, code 301, navin 25, vm 37, test 25, regression 2, page 19, docs 6, research 28, retire 5.
 - Chat: Navin ki 22 December ki chat PDF (1,507 panne, T0–T3114) poori padhi gayi, 71 hisson mein; 23 December ko uske 2,196 notes-items ek-ek register se milaye (1,915 pehle se, 236 sirf jaankari, 45 naye). Usse milti baatein 'Baatein' mein (src "chat cNNN TNNNN"). Chat ke notes private hain, repo mein nahi.
 - Ab bhi andaaze par (saaf): 51 methods ka bulana sirf naam se mila (object list ya argument se aaya, class code se tay nahi), isliye 'koi nahi (saabit)' mein gine; getattr wale 17 (showplan op_*) plan ke data par chalte hain; 'VM kaam' pahunch import graph se, aur 'sach mein chali' sirf 23 recorded runs (21 December se) se.
 
@@ -34,6 +34,13 @@ Har suchi ka har khaana aur har khuli cheez ka aage ka ghar code ginta hai; sab 
 - kaam: aage ka kadam (ya 'sirf istemal') nahi: **0**
 - aage: khaali khaana: **0**
 - aage: chhote kadam bina apne kaise/kab: **0**
+- aage: kram mein nahi (na mila): **0**
+- lakshya: budget ke kadam jo kram mein nahi: **0**
+- aage: raasta (phase) ka naam do baar: **0**
+- aage: kadam apni nirbharta se pehle (kram ulta): **0**
+- aage: chhote kadam bina samay: **0**
+- aage: chhote kadam 2 ghante se bade (Claude ka kaam): **0**
+- aage: ek hi chhota kadam 3+ kadamon mein (saancha): **0**
 - functions: Hinglish line nahi: **0**
 - functions: 'kya deta' nahi: **0**
 - functions: 'kaun bulata' nahi dekha: **0**
@@ -2348,10 +2355,44 @@ Har suchi ka har khaana aur har khuli cheez ka aage ka ghar code ginta hai; sab 
 
 ## Hissa 2: aage ka kaam (minute level)
 
-### 0 Abhi
+**Lakshya:** Class 11 Biology jitni kitaab end to end (script, film, game, Living Book notes, tutor, bhashaein, sawaal) Navin ki quality par; hafte ke token ka ≤50% (best 30%), ≤72 ghante (best 48), aaj ke ek setup par (ek VM, VM Claude, Codex). Navin, 21 Dec 10:08.
 
-#### 0.1 · Yeh register poora aur repo mein
+**Raasta (ROADMAP 21 Dec):** R0 abhi → R1 12.6 poori → J film ki jaanch → R2 12.4.2 ke namune → S budget tak tezi → R3 kitab, courses, saancha-kit → Z safai → R4 doosre vishay 2-2 chapter → R5 production. Har kadam ka kram number neeche hai; L (research) aur P (rakhe vichaar) sirf jab unka mauka aaye; M wale kadam doosre kadam mein mil gaye.
 
+Ek heading ka budget (aaj naapa vs lakshya ka hissa; lakshya ka bantwara Claude ka hai, abhi naapa nahi):
+
+| Hissa | Aaj (12.6, 21 Dec) | Lakshya ka hissa | Kaun se kadam ghatayenge |
+|---|---|---|---|
+| Script | 8.5 M, ~48 min (naya writer); lean 4.4 M (12.4.1) | ≤1.2 M, ≤4 min | 3.1, 3.7, L.19, 2.15 |
+| Chhaya | 2.2 M, ~28 min | ≤0.5 M, ≤2 min | 3.7, 2.1, 2.10 |
+| Film (saare hisse) | 98.7 M (saaf run ~55–60 M), ~2 ghante 40 min | ≤1.5 M, ≤5 min | 2.2, 2.3, 6.8, 3.2, A.7, A.1, 1.16, 3.4, A.3 |
+| Game | 24.0 M, ~56 min | ≤0.5 M, ≤2 min | 2.4, 3.3 |
+| Living Book notes | Codex, ~12 min | Claude 0, ≤2 min (code se) | 2.5 |
+| Kul ek heading | ~133 M (hafte ka ~5%), ~5 ghante | ~3.7 M (~0.14%), ~15 min | 3.5 har run naapta hai; 3.6 do workers saath |
+
+| Raasta | Kadam | Chhote kadam | Claude ka kaam (ghante; VM aur Navin ka samay alag) |
+|---|---|---|---|
+| R0 Abhi: haath ka chhota kaam | 5 | 29 | 5.8 |
+| R1 12.6 poori (production nahi rukta) | 18 | 62 | 41.0 |
+| J Film ki jaanch (namune ki film se pehle) | 4 | 13 | 15.0 |
+| R2 Namune: 12.4.2 par har hissa (ek raasta) | 16 | 77 | 87.4 |
+| S Tezi aur kharcha: lakshya ke budget tak | 9 | 37 | 39.0 |
+| R3 Kitab, courses aur saancha-kit (namune jo maangein) | 8 | 34 | 42.8 |
+| Z Safai: jo bana par nahi chala, jodo ya hatao | 8 | 21 | 17.4 |
+| R4 Doosre vishay: 2-2 chapter (disha ke liye) | 6 | 37 | 56.5 |
+| R5 Production: Biology poori kitaab | 10 | 45 | 53.5 |
+| N Navin ke faisle aur hamesha chalne wale kaam | 1 | 4 | 5.5 |
+| L Research ideas: jab raaste ka koi kadam maange | 18 | 70 | 69.2 |
+| P Rakhe hue vichaar | 1 | 2 | 0.5 |
+| **Kul: zaroori raasta** | | | **359.0** |
+| Jab mauka maange (L aur 'jab:' wale) | | | 74.8 |
+
+### R0 Abhi: haath ka chhota kaam
+
+#### 1. 0.1 · Yeh register poora aur repo mein
+
+- **Kis cheez ke liye (lakshya se):** yeh register: ab tak ka kaam aur aage ka kaam ek jagah
+- **Zaroori ya kab:** ho gaya (21–23 Dec)
 - **Kya karna hai:** Hissa 1 (har bana kaam, har function, har check, har niyam), Hissa 2 (yeh suchi), samay-rekha (har PR), poorapan ki jaanch; artifact update; docs/roadmap/KAAM_REGISTER.md aur data repo mein (docs PR).
 - **Kyon karna hai:** "Phir yeh na bolo ki yeh wahi tak tha ... yeh chhoot gaya" (Navin, 21 Dec 22:06). Har naye kaam se pehle yahan dekhna: bana hai? chala? kahan judega?
 - **Kaise use hoga:** Navin aur Claude har naye kaam se pehle page kholte hain; khoj se kaam, file ya function milta hai.
@@ -2361,7 +2402,7 @@ Har suchi ka har khaana aur har khuli cheez ka aage ka ghar code ginta hai; sab 
 - **Kab call hoga:** Har naye kaam ya faisle se pehle; har bade kaam ke baad taaza.
 - **Usse kya hoga:** Kuch bhi do baar nahi banta; 'yeh chhoot gaya' wali baat pehle pakdi jaati hai.
 - **Daayra:** Poora BIE
-- **Samay:** Pehla roop 21-22 Dec raat (~1 ghanta, PR #540, #541; Navin ne pakda ki bareeki kam thi); gehri jaanch 22 Dec 09:23-10:15 (function itihaas, PR bahi, kitaab ke 4,050 item, 134 artifacts, 413 faisle, purana BIE, chhote kadam).
+- **Samay:** Ho gaya. Kab hua: Pehla roop 21-22 Dec raat (~1 ghanta, PR #540, #541; Navin ne pakda ki bareeki kam thi); gehri jaanch 22 Dec 09:23-10:15 (function itihaas, PR bahi, kitaab ke 4,050 item, 134 artifacts, 413 faisle, purana BIE, chhote kadam).
 - **Kaise pata chalega:** Poorapan: bie/brain aur tools ki har file kisi kaam mein; har function ka janm PR aur bulane wale; har PR ki line; har kitaab item, artifact, verdict, Astra baat, purana package; har kadam ke chhote kadam.
 - **Saboot:** Navin ka 21 Dec ka spec
 - **Kis par tika:** —
@@ -2377,29 +2418,12 @@ Har suchi ka har khaana aur har khuli cheez ka aage ka ghar code ginta hai; sab 
   9. Hissa 2 ke kadam aur chhote kadam: kaise use, kaise/kab call, kya hoga; har chhote kadam ka apna kaise/kab (ho gaya) — *kaise:* inv2/ks_own.py (yeh file): har chhote kadam ka apna kaise/kab · *kab:* Ho chuka (23 Dec)
   10. Poori chat ki chhaan-been: chat PDF (1,507 panne) ke 2,196 items ek-ek register se milaye (ho gaya, 23 Dec) — *kaise:* Chat ki PDF Navin ne 22 Dec ko di; 2,196 items ek-ek padh kar register se milaye (chatpdf/match_log) · *kab:* Ho chuka (23 Dec); export ki zaroorat nahi rahi
   11. Poorapan jaanch code mein: har suchi ka khaali khaana, bina ghar ki baat/demo, chat ke niyam, functions ka kya deta aur kaun bulata (ho gaya, 23 Dec) — *kaise:* inv2/build.py ki poorapan jaanch (poora.khaali); page ke Poorapan tab mein ginti · *kab:* Har register build par; 'poora' tabhi jab sab 0
+  12. Hissa 2 ek raaste par: lakshya aur budget, ek kram (1..N), mile hue kadam, har chhota kadam ≤2 ghante aur samay ka jod; code jaanch 0 (ho gaya, 23 Dec) — *kaise:* h2_kram.py + build.py poorapan · *kab:* Har naye kadam par
 
-#### 0.2 · Register har PR par khud taaza (tools/kaam_register.py)
+#### 2. 0.3 · VM Claude ka sign-in samay par naya (Navin ka kaam)
 
-- **Kya karna hai:** Code facts, istemal aur git ka hissa script se banta rahe; Claude sirf naye kaam ka kyon/aage likhe. CI mein ek chhota test: har naya bie/brain ya tools file register mein kisi kaam se juda ho, warna PR laal.
-- **Kyon karna hai:** Bhoolna band: naya kaam bina register ke merge hi na ho.
-- **Kaise use hoga:** PR khulte hi test dekhta hai ki har nayi bie/brain ya tools file kisi kaam se judi hai.
-- **Kahan use hoga:** Neev
-- **Kahan lagega:** tools/kaam_register.py, tests/test_kaam_register.py
-- **Kaise call hoga:** python -B tools/kaam_register.py (naya) → data; tests/test_kaam_register.py (naya) CI mein.
-- **Kab call hoga:** Har PR par (CI), aur merge ke baad main par.
-- **Usse kya hoga:** Register kabhi purana nahi; nayi file bina likhe merge nahi hoti.
-- **Daayra:** Har PR
-- **Samay:** Claude ~2 ghante (code + test).
-- **Kaise pata chalega:** Naya file register ke bina → test fail.
-- **Saboot:** Navin ka 'bhool gaya/chhoot gaya' wala dard
-- **Kis par tika:** 0.1
-- **Chhote kadam** (kaise · kab):
-  1. Builder ko repo mein lana — *kaise:* inv2/build.py ko tools/kaam_register.py mein lana: repo ki files se hi data banaye (scratch par nirbhar nahi) · *kab:* Register ke agle PR mein, ek baar
-  2. Test: har file covered — *kaise:* tests/test_kaam_register.py: har bie/brain aur tools/*.py file kisi kaam (K…) ke neeche ho, warna test laal · *kab:* Har PR par CI mein
-  3. Docs fast lane ka dhyaan (data file docs mein) — *kaise:* Data file docs/roadmap/kaam_register/ mein rahe, taaki sirf-data PR fast lane (docs) se jaaye · *kab:* Builder PR ke saath hi
-
-#### 0.3 · VM Claude ka sign-in samay par naya (Navin ka kaam)
-
+- **Kis cheez ke liye (lakshya se):** VM Claude script aur tags jobs chala sake
+- **Zaroori ya kab:** zaroori
 - **Kya karna hai:** VM Claude abhi chal raha hai (22 Dec subah 12.6 ki w11 filmein usi se bani). 26 Nov ka sign-in lagbhag 4 hafte chalta hai (21–24 Dec tak); beech job mein na ruke, isliye pehle hi naya: hPanel → VPS → Browser terminal; logout aur `sudo bash /var/lib/bie/repo/deployment/codex-vm/bie-claude-setup`; link tablet par, code wapas. Script aur game jobs ruki nahi hain; 21 Dec ke baad bas koi script/game job queue nahi hua, isliye unka istemal record khaali hai.
 - **Kyon karna hai:** Production beech mein na ruke; script/khel jobs ka istemal record bhi aaye.
 - **Kaise use hoga:** Navin VM terminal mein ek command chala kar Claude ka naya sign-in deta hai.
@@ -2409,7 +2433,7 @@ Har suchi ka har khaana aur har khuli cheez ka aage ka ghar code ginta hai; sab 
 - **Kab call hoga:** Sign-in khatam hone se pehle (lagbhag har 4 hafte), ya jab Claude job 'sign-in' par ruke.
 - **Usse kya hoga:** Script, tags, film aur khel ke Claude jobs bina ruke chalte hain.
 - **Daayra:** Sab Claude stages
-- **Samay:** Navin ~5–10 minute.
+- **Samay:** Claude ka kaam ~10 min (chhote kadam ka jod) + Navin ka samay. Pehle ka andaaza (calendar, intezaar aur dobara kaam samet): Navin ~5–10 minute.
 - **Kaise pata chalega:** Agla Claude job chale; ek script job ISTEMAL.json likhe.
 - **Saboot:** STATUS 26 Nov (sign-in ~4 hafte); w11 jobs (22 Dec) Claude se chale
 - **Kis par tika:** Navin
@@ -2419,8 +2443,10 @@ Har suchi ka har khaana aur har khuli cheez ka aage ka ghar code ginta hai; sab 
   3. bie-claude-setup chalao, link tablet par kholo, login, code wapas — 5 min (Navin) — *kaise:* sudo bash /var/lib/bie/repo/deployment/codex-vm/bie-claude-setup → link alag Chrome window mein → login → lamba code copy karke terminal mein paste + Enter · *kab:* Usi baithak mein; code jaldi expire hota hai
   4. Claude: ek chhota tags job queue karke dekhe ki chala — 10 min — *kaise:* Claude ek chhota tags job queue kare (tools/codex_vm.py) aur SUMMARY mein 'claude' kadam ka chalna dekhe · *kab:* Navin ke 'sign-in ho gaya' likhne ke turant baad
 
-#### 0.4 · Task list ki safai
+#### 3. 0.4 · Task list ki safai
 
+- **Kis cheez ke liye (lakshya se):** khule kaam ek jagah, register ke saath
+- **Zaroori ya kab:** zaroori
 - **Kya karna hai:** Claude ki task list mein purane, khule kaam: poore, chhode ya register mein.
 - **Kyon karna hai:** Chhoote kaam yaad rahein (register E).
 - **Kaise use hoga:** Claude har din task list register se milata hai.
@@ -2430,7 +2456,7 @@ Har suchi ka har khaana aur har khuli cheez ka aage ka ghar code ginta hai; sab 
 - **Kab call hoga:** Har din ke shuru mein.
 - **Usse kya hoga:** Kuch bhoola nahi jaata.
 - **Daayra:** —
-- **Samay:** Claude ~30 min.
+- **Samay:** Claude ka kaam ~30 min (chhote kadam ka jod). Pehle ka andaaza (calendar, intezaar aur dobara kaam samet): Claude ~30 min.
 - **Kaise pata chalega:** Koi khula task bina register ke nahi.
 - **Saboot:** register E
 - **Kis par tika:** —
@@ -2438,28 +2464,32 @@ Har suchi ka har khaana aur har khuli cheez ka aage ka ghar code ginta hai; sab 
   1. Suchi padhna — 10 min — *kaise:* TaskList tool se saare khule task padhna, register ke 'Aage' tab se milana · *kab:* Har din kaam shuru karte waqt
   2. Har task ka faisla — 20 min — *kaise:* Har task: ho gaya → completed; register mein hai → us kadam ka id likhna; bekaar → deleted · *kab:* Usi waqt, suchi padhne ke baad
 
-#### 0.5 · F-08 (Section 18 browser gate) band
+#### 4. 0.2 · Register har PR par khud taaza (tools/kaam_register.py)
 
-- **Kya karna hai:** FR-1 tab tak hai jab tak F-08 khula; uski asli wajah dhoondh kar band.
-- **Kyon karna hai:** CI ka rerun niyam hat jaaye.
-- **Kaise use hoga:** CI bina rerun ke hara.
-- **Kahan use hoga:** CI
-- **Kahan lagega:** .github/workflows, tools/diagnose_section18_*
-- **Kaise call hoga:** Section 18 browser gate.
-- **Kab call hoga:** Har PR.
-- **Usse kya hoga:** FR-1 hatta hai.
-- **Daayra:** CI
-- **Samay:** Claude ~1 din (jaanch).
-- **Kaise pata chalega:** 10 run mein CDP_TIMEOUT 0.
-- **Saboot:** CLAUDE.md FR-1
-- **Kis par tika:** —
+- **Kis cheez ke liye (lakshya se):** register har PR ke saath poora rahe
+- **Zaroori ya kab:** zaroori
+- **Kya karna hai:** Code facts, istemal aur git ka hissa script se banta rahe; Claude sirf naye kaam ka kyon/aage likhe. CI mein ek chhota test: har naya bie/brain ya tools file register mein kisi kaam se juda ho, warna PR laal.
+- **Kyon karna hai:** Bhoolna band: naya kaam bina register ke merge hi na ho.
+- **Kaise use hoga:** PR khulte hi test dekhta hai ki har nayi bie/brain ya tools file kisi kaam se judi hai.
+- **Kahan use hoga:** Neev
+- **Kahan lagega:** tools/kaam_register.py, tests/test_kaam_register.py
+- **Kaise call hoga:** python -B tools/kaam_register.py (naya) → data; tests/test_kaam_register.py (naya) CI mein.
+- **Kab call hoga:** Har PR par (CI), aur merge ke baad main par.
+- **Usse kya hoga:** Register kabhi purana nahi; nayi file bina likhe merge nahi hoti.
+- **Daayra:** Har PR
+- **Samay:** Claude ka kaam ~2.3 ghante (chhote kadam ka jod). Pehle ka andaaza (calendar, intezaar aur dobara kaam samet): Claude ~2 ghante (code + test).
+- **Kaise pata chalega:** Naya file register ke bina → test fail.
+- **Saboot:** Navin ka 'bhool gaya/chhoot gaya' wala dard
+- **Kis par tika:** 0.1
 - **Chhote kadam** (kaise · kab):
-  1. Pichhle failure ginna — 1 ghanta — *kaise:* gh api se Section 18 browser gate ke pichhle runs aur 'Section 18 browser failure' annotations ginna · *kab:* Jab bhi gate laal ho; F-08 band hone tak
-  2. Wajah — 4 ghante — *kaise:* CDP_TIMEOUT / CDP_SOCKET_CLOSED ka asli kaaran (Chromium launch, port, timeout) chhote local repro se · *kab:* Ginti ke baad
-  3. Sudhaar PR — 2 ghante — *kaise:* Ek chhota PR jo kaaran theek kare; FR-1 rerun niyam phir hat sake · *kab:* Kaaran milte hi
+  1. tools/kaam_register.py: inv2 ke builder ko repo mein (code_facts, istemal, git, callers) — 1.5 ghante — *kaise:* inv2/build.py ko tools/ mein, scratch path hata kar · *kab:* Register ke agle PR mein
+  2. tests/test_kaam_register.py: naya bie/brain ya tools file bina kaam ke → laal — 30 min — *kaise:* Har file kisi K mein ho, warna fail · *kab:* Usi PR mein
+  3. Data file docs/roadmap/kaam_register/ mein, poorapan jaanch CI mein — 20 min — *kaise:* Fast lane (docs) se jaaye; poorapan 0 na ho to laal · *kab:* Usi PR mein
 
-#### 0.6 · Purane 'jaanchna' wale kaam, chhote vaade aur purane vision docs: ek-ek jaanch kar band
+#### 5. 0.6 · Purane 'jaanchna' wale kaam, chhote vaade aur purane vision docs: ek-ek jaanch kar band
 
+- **Kis cheez ke liye (lakshya se):** purani adhoori baaton ka sach saaf
+- **Zaroori ya kab:** zaroori
 - **Kya karna hai:** Register ki jin baaton ka aage 'Jaanchna' likha tha (hara sketch rang, 037B ka M1 margin, kadam 7c ke tasveer niyam, saare placers ek placement engine par, game ke naye tathya script record mein, 24 Oct ke prerequisite niyam aaj kitne lagu) aur PreCompact hook ka vaada: har ek ko code ya record se jaanch kar haal likhna; jo nahi hua uska kadam ya 'nahi karna, kyun'.
 - **Kyon karna hai:** Inka haal ab tak andaaze par tha; Navin, 23 Dec: register har tarah poora ho.
 - **Kaise use hoga:** Claude har baat ko code (grep, tests) ya record (STATUS, PR) se jaanchta hai.
@@ -2469,7 +2499,7 @@ Har suchi ka har khaana aur har khuli cheez ka aage ka ghar code ginta hai; sab 
 - **Kab call hoga:** Ek baar, safai ke din; phir register ke saath.
 - **Usse kya hoga:** 7 adhoori baaton ka sach saaf.
 - **Daayra:** Ek baar
-- **Samay:** Claude ~2 ghante (har baat 10–20 min).
+- **Samay:** Claude ka kaam ~2.8 ghante (chhote kadam ka jod). Pehle ka andaaza (calendar, intezaar aur dobara kaam samet): Claude ~2 ghante (har baat 10–20 min).
 - **Kaise pata chalega:** In 7 baaton ka haal 'jaanchna' se badal kar asli (BIE / AADHA / NAHI + kyun) ho; register ki poorapan ginti mein inka khaana khaali na rahe.
 - **Saboot:** Register poorapan jaanch (23 Dec)
 - **Kis par tika:** —
@@ -2483,10 +2513,12 @@ Har suchi ka har khaana aur har khuli cheez ka aage ka ghar code ginta hai; sab 
   7. PreCompact hook: banana ya 'har job ka YAADEIN_NEW.md kaafi' likhna — 20 min — *kaise:* Faisla likhna (hook ya YAADEIN_NEW.md); hook ho to .claude/settings mein, Navin ki haan se · *kab:* Usi din; settings badlaav Navin ki haan ke baad
   8. Vision docs (VISION_SPEC, AGREEMENT 3 Nov) ke purane hisse naye faislon se milana — 30 min — *kaise:* docs/vision/ mein har purane hisse ke saath 'badla: <naya faisla>' note, docs PR · *kab:* Usi din
 
-### 1 12.6 ki kamiyan, sab filmon ke liye hal
+### R1 12.6 poori (production nahi rukta)
 
-#### 1.1 · Molecule ke size se layout (chhota token, bada formula)
+#### 6. 1.1 · Molecule ke size se layout (chhota token, bada formula)
 
+- **Kis cheez ke liye (lakshya se):** 12.6 film: bade molecule ki jagah (film quality)
+- **Zaroori ya kab:** zaroori
 - **Kya karna hai:** Har molecule ka 'shown' size heavy atoms se; 30+ atom wale (CoA, NAD⁺, fat, acetyl CoA) poore atom ke bajaye ek chhota token (rang ka gola + naam + chhota formula) jab line unki banawat nahi kholti; ek shot ki jagah ka budget (kitne bade molecule ek saath).
 - **Kyon karna hai:** 12.6 mein CoA ka dher, fat ka bachaa label, overlap — Claude ki apni dekh (21 Dec). Bachcha cheez pehchane, dher na dikhe.
 - **Kaise use hoga:** Film form likhte waqt code molecule ka size dekh kar token ya poori banawat chunta hai.
@@ -2496,20 +2528,22 @@ Har suchi ka har khaana aur har khuli cheez ka aage ka ghar code ginta hai; sab 
 - **Kab call hoga:** Har heading ki film stage mein, jab line koi molecule dikhati hai.
 - **Usse kya hoga:** Bade molecule ka dher nahi; shabd par shabd kam; bachcha cheez pehchanta hai.
 - **Daayra:** Har chapter (Biology + Chemistry)
-- **Samay:** Claude ~4 ghante (code + test); VM 12.6 re-form ~2 ghante (7 parts, code-only, MP4 nahi).
+- **Samay:** Claude ka kaam ~3.2 ghante (chhote kadam ka jod). Pehle ka andaaza (calendar, intezaar aur dobara kaam samet): Claude ~4 ghante (code + test); VM 12.6 re-form ~2 ghante (7 parts, code-only, MP4 nahi).
 - **Kaise pata chalega:** 12.6 ke frames: koi molecule dher nahi; 'words cover each other' 40 → <10; 12.2 ke floors girein nahi.
 - **Saboot:** 12.6 w11 ki look; fault class 'shabd ek doosre par' 40, 'bahut molecule ek saath' 23
 - **Kis par tika:** —
 - **Chhote kadam** (kaise · kab):
-  1. Test: 12.6b fixture mein CoA wala split — *kaise:* tests/test_chhaya_film.py: 12.6b fixture mein 'acetyl CoA' wali split line par token banta hai, poora structure nahi · *kab:* Code likhne se pehle (test pehle)
-  2. heavy_atoms se token/structure ka faisla — *kaise:* chhaya_film.Writer: molecule_real.heavy_atoms(smiles) > had → token, warna structure · *kab:* Film form banate waqt, har molecule wali line par
-  3. Token drawing (rang, naam, formula) — *kaise:* Naya token chitra (rang + naam + formula) film_almaari ke formula SVG se · *kab:* Usi PR mein
-  4. Shot budget jagah.py mein — *kaise:* jagah.py mein shot ka budget: ek shot mein kitne token/structure samaayen · *kab:* Usi PR mein
-  5. 12.6 aur 12.2 re-form local — *kaise:* Local: tools/vm_claude_film.py form_again 12.6 aur 12.2 ke purane plan par (₹0, AI nahi) · *kab:* PR merge ke baad
-  6. Frames dekhna — *kaise:* film_look ke frames khol kar Claude dekhe: CoA dher gaya? · *kab:* Re-form ke turant baad
+  1. Test: 12.6b fixture mein 'acetyl CoA' ki split line par token banta hai — 20 min — *kaise:* tests/test_chhaya_film.py · *kab:* Code se pehle
+  2. chhaya_film.Writer: heavy_atoms(smiles) had se bada to token, warna structure — 45 min — *kaise:* molecule_real.heavy_atoms + ek had · *kab:* Film form mein, har molecule line par
+  3. Token chitra (rang, naam, formula) film_almaari ke formula SVG se — 45 min — *kaise:* formula.cjs se SVG · *kab:* Usi PR mein
+  4. jagah.py: shot mein token/structure ka budget — 45 min — *kaise:* Ek shot mein kitne samaayein · *kab:* Usi PR mein
+  5. 12.6 aur 12.2 ka local form_again (₹0) — 20 min — *kaise:* tools/vm_claude_film.py form_again purane plan par · *kab:* PR merge ke baad
+  6. film_look ke frames dekhna: CoA dher gaya? — 15 min — *kaise:* Frames khol kar · *kab:* Re-form ke turant baad
 
-#### 1.2 · Toota whole ka bacha label hatna
+#### 7. 1.2 · Toota whole ka bacha label hatna
 
+- **Kis cheez ke liye (lakshya se):** 12.6 film: toote molecule ka naam na bache
+- **Zaroori ya kab:** zaroori
 - **Kya karna hai:** Jo cheez split ya meeting mein khatam ho, uska pin/label usi pal jaaye; word_life mein 'consumed' ka niyam.
 - **Kyon karna hai:** 12.6: 'Fat molecule' ka label tootne ke baad bhi.
 - **Kaise use hoga:** Jo cheez toot gayi ya jud gayi, uska label usi pal screen se hat-ta hai.
@@ -2519,7 +2553,7 @@ Har suchi ka har khaana aur har khuli cheez ka aage ka ghar code ginta hai; sab 
 - **Kab call hoga:** Har film form mein, split/meeting wali line par.
 - **Usse kya hoga:** Toote fat jaisi cheez ka bacha label nahi dikhta.
 - **Daayra:** Har film
-- **Samay:** Claude ~1.5 ghante.
+- **Samay:** Claude ka kaam ~1.5 ghante (chhote kadam ka jod). Pehle ka andaaza (calendar, intezaar aur dobara kaam samet): Claude ~1.5 ghante.
 - **Kaise pata chalega:** 12.6b/c frames: toote fat ka label 0.
 - **Saboot:** 12.6 look (Claude, 21–22 Dec)
 - **Kis par tika:** —
@@ -2529,8 +2563,10 @@ Har suchi ka har khaana aur har khuli cheez ka aage ka ghar code ginta hai; sab 
   3. studio_film.finish_for_player mein label ka ant usi pal — 20 min — *kaise:* studio_film.finish_for_player: player ke liye label ka 'until' usi pal · *kab:* Usi PR mein
   4. 12.6b/c local re-form, frames dekhna — 10 min — *kaise:* 12.6b/c ka local form_again + frames dekhna · *kab:* PR merge ke baad
 
-#### 1.3 · Bhatke counter cards
+#### 8. 1.3 · Bhatke counter cards
 
+- **Kis cheez ke liye (lakshya se):** 12.6 film: bhatke counter cards
+- **Zaroori ya kab:** zaroori
 - **Kya karna hai:** Count card sirf jab ginti ki jagah ho aur line ginti bole; ek line mein ek jaisa counter do baar nahi; jagah ke paas.
 - **Kyon karna hai:** 12.6 mein bina matlab ke counter (PR #536 ke count_cards ka side effect).
 - **Kaise use hoga:** Counter card sirf tab bane jab line sach mein ginti bole.
@@ -2540,7 +2576,7 @@ Har suchi ka har khaana aur har khuli cheez ka aage ka ghar code ginta hai; sab 
 - **Kab call hoga:** Har film form mein, ginti wali line par.
 - **Usse kya hoga:** Bhatke counter card khatam.
 - **Daayra:** Har film
-- **Samay:** Claude ~1.5 ghante.
+- **Samay:** Claude ka kaam ~1.5 ghante (chhote kadam ka jod). Pehle ka andaaza (calendar, intezaar aur dobara kaam samet): Claude ~1.5 ghante.
 - **Kaise pata chalega:** 12.6: bhatke counter 0; 12.2 ke 'ginti: counter nahi' unshown na badhe.
 - **Saboot:** 12.6 look; PR #536
 - **Kis par tika:** —
@@ -2550,8 +2586,10 @@ Har suchi ka har khaana aur har khuli cheez ka aage ka ghar code ginta hai; sab 
   3. Ek line mein ek kind ka ek hi counter; jagah ke paas — 20 min — *kaise:* Ek line mein ek kism ka ek hi counter, us jagah ke paas · *kab:* Usi PR mein
   4. 12.2 floors aur 12.6 re-form — 10 min — *kaise:* python -B tools/passed_outputs.py (12.2 floors) + 12.6 form_again · *kab:* PR merge se pehle
 
-#### 1.4 · Kahan se aaya (E4) bina gap ke
+#### 9. 1.4 · Kahan se aaya (E4) bina gap ke
 
+- **Kis cheez ke liye (lakshya se):** 12.6 film: cheez kahan se aayi dikhe
+- **Zaroori ya kab:** zaroori
 - **Kya karna hai:** Joining ka input pehle film mein kahin se na aaya ho to: (a) hisaab/vastu-kosh se 'kahan se' (pichhli line ka product, carrier, jagah); (b) nahi to chhota inset 'pichhle kadam se'. Is tarah 'never shows where it came from' kam ho.
 - **Kyon karna hai:** 64 baar (12.2 + 12.6). Bachcha dekhe ATP/CoA/NAD⁺ kahan se aaya — Navin ki 'phosphate kahan se aaya' wali chinta ka general hal.
 - **Kaise use hoga:** Nayi cheez screen par aaye to dikhe kahan se aayi (pichhli line, carrier ya bahar se).
@@ -2561,7 +2599,7 @@ Har suchi ka har khaana aur har khuli cheez ka aage ka ghar code ginta hai; sab 
 - **Kab call hoga:** Har film form mein, jab koi cheez pehli baar aati hai.
 - **Usse kya hoga:** E4 (bina gap ke aana) ke 64 maamle band.
 - **Daayra:** Har film
-- **Samay:** Claude ~3 ghante.
+- **Samay:** Claude ka kaam ~3 ghante (chhote kadam ka jod). Pehle ka andaaza (calendar, intezaar aur dobara kaam samet): Claude ~3 ghante.
 - **Kaise pata chalega:** 12.2/12.6 re-form: E4 64 → <15; golden aur k18/b2 floors same.
 - **Saboot:** Fault class E4: 64
 - **Kis par tika:** 1.1
@@ -2571,8 +2609,10 @@ Har suchi ka har khaana aur har khuli cheez ka aage ka ghar code ginta hai; sab 
   3. Na mile to chhota inset 'pichhle kadam se' — 45 min — *kaise:* Na mile to chhota inset 'pichhle kadam se' (studio_film.came_from) · *kab:* Usi PR mein
   4. Tests (12.2 line 31 ATP→ADP) aur floors (golden, k18, b2) — 45 min — *kaise:* tests: 12.2 line 31 (ATP → ADP) ka 'kahan se'; floors golden, k18, b2 (passed_outputs.py) · *kab:* PR merge se pehle
 
-#### 1.5 · Bina bole chaal (E8) — meeting ke input alag
+#### 10. 1.5 · Bina bole chaal (E8) — meeting ke input alag
 
+- **Kis cheez ke liye (lakshya se):** 12.6 film: bina bole chaal na gine
+- **Zaroori ya kab:** zaroori
 - **Kya karna hai:** Meeting ke input ka site tak aana joining ka hissa (line ne joining kahi) → E8 se chhoot; baaki bina naam ki chaal band.
 - **Kyon karna hai:** 62 baar E8; inmein se zyada meeting ke inputs.
 - **Kaise use hoga:** Meeting ke input alag dikhte hain; bina bole koi cheez nahi hilti.
@@ -2582,7 +2622,7 @@ Har suchi ka har khaana aur har khuli cheez ka aage ka ghar code ginta hai; sab 
 - **Kab call hoga:** Film form ke baad check; galti par form dobara.
 - **Usse kya hoga:** E8 (bina bole chaal) ke maamle band.
 - **Daayra:** Har film
-- **Samay:** Claude ~2 ghante.
+- **Samay:** Claude ka kaam ~1.7 ghante (chhote kadam ka jod). Pehle ka andaaza (calendar, intezaar aur dobara kaam samet): Claude ~2 ghante.
 - **Kaise pata chalega:** E8 62 → asli bina bole chaal hi bache (andaaza <15).
 - **Saboot:** Fault class E8: 62
 - **Kis par tika:** —
@@ -2591,8 +2631,10 @@ Har suchi ka har khaana aur har khuli cheez ka aage ka ghar code ginta hai; sab 
   2. unspoken_move_problems: line ne joining kahi to input ki chaal chhoot — 40 min — *kaise:* studio_film.unspoken_move_problems: line 'jud kar' kahe to input ki chaal 'bina bole' nahi ginni · *kab:* Film form ke baad check mein
   3. Test aur 12.2/12.6 dobara gin — 40 min — *kaise:* tests + 12.2/12.6 ki report dobara ginna (film_faults) · *kab:* PR merge se pehle
 
-#### 1.6 · Screen der tak ruki (A5)
+#### 11. 1.6 · Screen der tak ruki (A5)
 
+- **Kis cheez ke liye (lakshya se):** 12.6 film: screen der tak na ruke
+- **Zaroori ya kab:** zaroori
 - **Kya karna hai:** Lambi line par Writer.alive zyada kaam kare: line ke har naye naam par roshni, camera halka, word card; 'still' tabhi jab line sach mein kuch naya na laaye.
 - **Kyon karna hai:** 66 baar 'screen stays still' — sabse bada problem kind.
 - **Kaise use hoga:** Lambi line mein screen zinda rahe (camera ya halka badlaav), der tak jami na rahe.
@@ -2602,7 +2644,7 @@ Har suchi ka har khaana aur har khuli cheez ka aage ka ghar code ginta hai; sab 
 - **Kab call hoga:** Har film form mein, lambi line par.
 - **Usse kya hoga:** A5 (ruki screen) kam.
 - **Daayra:** Har film
-- **Samay:** Claude ~2 ghante.
+- **Samay:** Claude ka kaam ~2 ghante (chhote kadam ka jod). Pehle ka andaaza (calendar, intezaar aur dobara kaam samet): Claude ~2 ghante.
 - **Kaise pata chalega:** A5 66 → <20.
 - **Saboot:** Fault class A5: 66
 - **Kis par tika:** —
@@ -2612,8 +2654,10 @@ Har suchi ka har khaana aur har khuli cheez ka aage ka ghar code ginta hai; sab 
   3. 'still' sirf jab line kuch naya na laaye — 20 min — *kaise:* studio_film.still_line_problems: 'still' tabhi theek jab line kuch naya na laaye · *kab:* Usi PR mein
   4. Test + frames — 20 min — *kaise:* tests + film_look frames · *kab:* PR merge se pehle
 
-#### 1.7 · Chalti cheez label ke neeche (30) aur shabd par shabd (40)
+#### 12. 1.7 · Chalti cheez label ke neeche (30) aur shabd par shabd (40)
 
+- **Kis cheez ke liye (lakshya se):** 12.6 film: shabd aur naam ek doosre par na girein
+- **Zaroori ya kab:** zaroori
 - **Kya karna hai:** jagah ka pass react ke raaston aur naye molecule tags par bhi; keep_words_off_roads meetings ke raaste jaane.
 - **Kyon karna hai:** Navin: "khichdi na pake".
 - **Kaise use hoga:** Chalti cheez label ke neeche na jaaye, shabd shabd par na gire.
@@ -2623,7 +2667,7 @@ Har suchi ka har khaana aur har khuli cheez ka aage ka ghar code ginta hai; sab 
 - **Kab call hoga:** Har film form mein, har shot ki jagah tay karte waqt.
 - **Usse kya hoga:** 'Shabd ek doosre par' 40 → <10.
 - **Daayra:** Har film
-- **Samay:** Claude ~3 ghante.
+- **Samay:** Claude ka kaam ~3 ghante (chhote kadam ka jod). Pehle ka andaaza (calendar, intezaar aur dobara kaam samet): Claude ~3 ghante.
 - **Kaise pata chalega:** Dono kinds 70 → <15.
 - **Saboot:** Fault classes: 30 + 40
 - **Kis par tika:** 1.1
@@ -2632,8 +2676,10 @@ Har suchi ka har khaana aur har khuli cheez ka aage ka ghar code ginta hai; sab 
   2. keep_words_off_roads meeting raaston par — 1 ghanta — *kaise:* chhaya_film.keep_words_off_roads: meeting ke raaston par bhi shabd na girein · *kab:* Usi PR mein
   3. Tests: dono kinds ke 5-5 cases — 30 min — *kaise:* tests/test_jagah.py: label-ke-neeche aur shabd-par-shabd ke 5-5 cases · *kab:* PR merge se pehle
 
-#### 1.8 · Kit se bahar ki chaal aur ek saath bahut molecule
+#### 13. 1.8 · Kit se bahar ki chaal aur ek saath bahut molecule
 
+- **Kis cheez ke liye (lakshya se):** 12.6 film: kit se bahar ki chaal, bheed
+- **Zaroori ya kab:** zaroori
 - **Kya karna hai:** Move ka 'what' chhaya ke molecule bhi ho sakein (take_molecules moves par); 5+ kinds ek line mein ho to kadam dar kadam.
 - **Kyon karna hai:** 16 + 23 baar.
 - **Kaise use hoga:** Kit se bahar ki chaal aur ek shot mein bahut molecule par check laal ho.
@@ -2643,7 +2689,7 @@ Har suchi ka har khaana aur har khuli cheez ka aage ka ghar code ginta hai; sab 
 - **Kab call hoga:** Film form ke baad, film check mein.
 - **Usse kya hoga:** Aisi film BIE se bahar nahi jaati; maker ko sudhar milta hai.
 - **Daayra:** Har film
-- **Samay:** Claude ~2 ghante.
+- **Samay:** Claude ka kaam ~2 ghante (chhote kadam ka jod). Pehle ka andaaza (calendar, intezaar aur dobara kaam samet): Claude ~2 ghante.
 - **Kaise pata chalega:** Dono kinds → 0 ya saaf kaaran.
 - **Saboot:** Fault classes
 - **Kis par tika:** 1.1
@@ -2652,8 +2698,10 @@ Har suchi ka har khaana aur har khuli cheez ka aage ka ghar code ginta hai; sab 
   2. 5+ kinds ek line mein → kadam dar kadam — 45 min — *kaise:* screen_problems (MAX_KINDS): ek line mein 5+ kism → kadam-dar-kadam dikhane ka sandesh · *kab:* Film check mein
   3. Tests — 15 min — *kaise:* Tests (dono checks) · *kab:* PR merge se pehle
 
-#### 1.9 · Tasveer line ke level ki (picture level)
+#### 14. 1.9 · Tasveer line ke level ki (picture level)
 
+- **Kis cheez ke liye (lakshya se):** 12.6 film: tasveer line ke level ki
+- **Zaroori ya kab:** zaroori
 - **Kya karna hai:** Planner skill aur check: lines molecule ki baat karein to close-up/structural tasveer maango; analogy ki aside asli cheez ki photo.
 - **Kyon karna hai:** 16 baar 'picture shows what its lines talk about'.
 - **Kaise use hoga:** Claude ki film yojana mein tasveer line ke level ki maangi jaati hai.
@@ -2663,7 +2711,7 @@ Har suchi ka har khaana aur har khuli cheez ka aage ka ghar code ginta hai; sab 
 - **Kab call hoga:** Film yojana likhte waqt; tasveer aane ke baad check.
 - **Usse kya hoga:** Tasveer line se zyada ya kam nahi dikhati.
 - **Daayra:** Har film
-- **Samay:** Claude ~1.5 ghante.
+- **Samay:** Claude ka kaam ~1.5 ghante (chhote kadam ka jod). Pehle ka andaaza (calendar, intezaar aur dobara kaam samet): Claude ~1.5 ghante.
 - **Kaise pata chalega:** Agli films mein yeh kind <5.
 - **Saboot:** Fault class
 - **Kis par tika:** —
@@ -2672,8 +2720,10 @@ Har suchi ka har khaana aur har khuli cheez ka aage ka ghar code ginta hai; sab 
   2. picture_problems mein jaanch — 45 min — *kaise:* studio_film.picture_problems: tasveer line ke level ki nahi to laal · *kab:* Tasveer aane ke baad check mein
   3. Test — 15 min — *kaise:* Test · *kab:* PR merge se pehle
 
-#### 1.10 · Phone khada aur contrast
+#### 15. 1.10 · Phone khada aur contrast
 
+- **Kis cheez ke liye (lakshya se):** 12.6 film: phone par padhne layak
+- **Zaroori ya kab:** zaroori
 - **Kya karna hai:** Tall page par line ka todna; kam contrast wale shabd par halo/card khud.
 - **Kyon karna hai:** 17 + 19 baar.
 - **Kaise use hoga:** Phone khada ho to player apna khada roop dikhata hai; contrast code se naapa jaata hai.
@@ -2683,7 +2733,7 @@ Har suchi ka har khaana aur har khuli cheez ka aage ka ghar code ginta hai; sab 
 - **Kab call hoga:** Film page khulte waqt (player); film look jaanch mein (naap).
 - **Usse kya hoga:** Phone par film padhne layak.
 - **Daayra:** Har film
-- **Samay:** Claude ~2 ghante.
+- **Samay:** Claude ka kaam ~2 ghante (chhote kadam ka jod). Pehle ka andaaza (calendar, intezaar aur dobara kaam samet): Claude ~2 ghante.
 - **Kaise pata chalega:** Dono → 0 rokne wale.
 - **Saboot:** Fault classes
 - **Kis par tika:** —
@@ -2692,8 +2742,76 @@ Har suchi ka har khaana aur har khuli cheez ka aage ka ghar code ginta hai; sab 
   2. Kam contrast wale shabd par halo/card khud — 45 min — *kaise:* film_look: shabd aur zameen ka contrast naap; kam ho to halo/card khud · *kab:* Film look jaanch mein
   3. Tests + look — 15 min — *kaise:* tests/test_film_look.py + ek film ka look · *kab:* PR merge se pehle
 
-#### 1.11 · 12.6 ki saat filmein dobara (code-only) aur Claude ki jaanch
+#### 16. 1.15 · Figure crop: kitaab ki chitra se sahi hissa kaatna
 
+- **Kis cheez ke liye (lakshya se):** 12.6 figure film: kitaab ka chitra sahi hissa
+- **Zaroori ya kab:** zaroori
+- **Kya karna hai:** Kitaab ke chitra ka sirf woh hissa jo line bolti hai, code se kaat kar film/notes mein.
+- **Kyon karna hai:** Baat hui thi (register A), BIE mein code nahi.
+- **Kaise use hoga:** Film/notes kitaab ki asli chitra ka sahi hissa dikhate hain.
+- **Kahan use hoga:** Kitaab padhai + film
+- **Kahan lagega:** bie/brain/reading.py (figures), naya crop
+- **Kaise call hoga:** reading.figures → crop (naya).
+- **Kab call hoga:** Film yojana mein jab line kitaab ki chitra maange.
+- **Usse kya hoga:** Kitaab se juda, sahi chitra.
+- **Daayra:** Har chapter
+- **Samay:** Claude ka kaam ~4 ghante (chhote kadam ka jod). Pehle ka andaaza (calendar, intezaar aur dobara kaam samet): Claude ~4 ghante.
+- **Kaise pata chalega:** 12.x ke 5 chitra: sahi hissa kata.
+- **Saboot:** register A
+- **Kis par tika:** —
+- **Chhote kadam** (kaise · kab):
+  1. Figure ke box reading se — 1 ghanta — *kaise:* reading.py figures ke box (page par chitra ki jagah) · *kab:* Kitaab padhne ke stage mein
+  2. Line ke shabd se hissa — 2 ghante — *kaise:* Line ke shabd (label) se chitra ka sahi hissa kaatna (naya crop) · *kab:* Film yojana mein jab line kitaab ki chitra maange
+  3. Test + dekhna — 1 ghanta — *kaise:* Test + 12.6 Figure par dekhna · *kab:* PR merge se pehle
+
+#### 17. 4.1 · Production ki har galti ek check
+
+- **Kis cheez ke liye (lakshya se):** har run ki nayi galti ek check bane (pehli baar yahan, phir har run)
+- **Zaroori ya kab:** zaroori
+- **Kya karna hai:** Har run ke problems aur Navin/Claude ki dekh ki har nayi galti → film_faults ki jaati + test (pehle galat film par pakde, golden par chup).
+- **Kyon karna hai:** Track 3 (21 Dec).
+- **Kaise use hoga:** Production mein dikhi har galti ek code check banti hai.
+- **Kahan use hoga:** Jaanch
+- **Kahan lagega:** tools/film_faults.py, studio_film checks
+- **Kaise call hoga:** tools/film_faults.py + studio_film checks.
+- **Kab call hoga:** Har galti dikhne ke baad (seekh → BIE).
+- **Usse kya hoga:** Wahi galti dobara nahi aati.
+- **Daayra:** Har film
+- **Samay:** Claude ka kaam ~1 ghanta (chhote kadam ka jod). Pehle ka andaaza (calendar, intezaar aur dobara kaam samet): Har run ke baad ~1 ghanta.
+- **Kaise pata chalega:** Wahi galti dobara nahi.
+- **Saboot:** W7
+- **Kis par tika:** —
+- **Chhote kadam** (kaise · kab):
+  1. Run ke problems + dekh ki nayi galti suchi — 20 min — *kaise:* Run ka problems.json + Claude ki aankh se nayi galti ki suchi · *kab:* Har run ke baad
+  2. film_faults mein jaati + test (galat par pakde, golden par chup) — 30 min — *kaise:* tools/film_faults.py mein nayi kism + test (galat par pakde, golden par chup) · *kab:* Usi din
+  3. Floors dobara — 10 min — *kaise:* tools/passed_outputs.py floors dobara · *kab:* PR merge se pehle
+
+#### 18. 3.4 · MP4 ka samay
+
+- **Kis cheez ke liye (lakshya se):** MP4 sirf Navin ke liye, samay bache
+- **Zaroori ya kab:** zaroori
+- **Kya karna hai:** MP4 sirf Navin ko dikhane wali filmon par (test jobs mein mp4:false); render aur tez (decode ka intezaar sirf naye shot par).
+- **Kyon karna hai:** 12.6: 311 mein 61 minute render.
+- **Kaise use hoga:** MP4 banane ka samay naapna aur kam karna.
+- **Kahan use hoga:** Render
+- **Kahan lagega:** film_render.py, job field mp4
+- **Kaise call hoga:** film_render.py (job field mp4).
+- **Kab call hoga:** Film ke ant mein, jab MP4 maanga.
+- **Usse kya hoga:** MP4 jaldi.
+- **Daayra:** Har film
+- **Samay:** Claude ka kaam ~1 ghanta (chhote kadam ka jod). Pehle ka andaaza (calendar, intezaar aur dobara kaam samet): Claude ~1 ghanta.
+- **Kaise pata chalega:** Test job ka samay −20%.
+- **Saboot:** 12.6 w11 naap
+- **Kis par tika:** —
+- **Chhote kadam** (kaise · kab):
+  1. Test jobs mein mp4:false default — 20 min — *kaise:* Test jobs mein mp4:false default (tests/test_film_render.py) · *kab:* Ho chuka niyam (22 Dec); code mein pakka
+  2. Decode sirf naye shot par — 30 min — *kaise:* tools/film_render.py: decode sirf naye shot par · *kab:* Agle render PR mein
+  3. Samay naap — 10 min — *kaise:* Ek film ka render samay pehle-baad · *kab:* PR ke baad
+
+#### 19. 1.11 · 12.6 ki saat filmein dobara (code-only) aur Claude ki jaanch
+
+- **Kis cheez ke liye (lakshya se):** 12.6 ki saat filmein naye code se
+- **Zaroori ya kab:** zaroori
 - **Kya karna hai:** 1.1–1.10 ke baad VM par w12a–g (form_again, MP4 nahi), Claude har frame dekhe, phir sirf Navin wali filmon ka MP4.
 - **Kyon karna hai:** Production nahi rukta (track 1): 12.6 poora.
 - **Kaise use hoga:** 12.6 ki saaton filmein naye code se dobara banti hain, MP4 ke bina; Claude frames dekhta hai.
@@ -2703,18 +2821,63 @@ Har suchi ka har khaana aur har khuli cheez ka aage ka ghar code ginta hai; sab 
 - **Kab call hoga:** Charan 1 ke code PR merge hone ke baad.
 - **Usse kya hoga:** 12.6 ka naya roop Navin ko dikhane layak.
 - **Daayra:** Ek heading (12.6)
-- **Samay:** VM ~2.5 ghante (do workers); Claude ki jaanch ~1.5 ghanta.
+- **Samay:** Claude ka kaam ~1.8 ghante (chhote kadam ka jod) + VM ~3.2 ghante. Pehle ka andaaza (calendar, intezaar aur dobara kaam samet): VM ~2.5 ghante (do workers); Claude ki jaanch ~1.5 ghanta.
 - **Kaise pata chalega:** for_navin.ready true ya bachi suchi saath; problems 279 → <80.
 - **Saboot:** 12.6 w11 naap
 - **Kis par tika:** 1.1–1.10
 - **Chhote kadam** (kaise · kab):
-  1. VM par w12a–g queue (form_again, mp4:false) — 5 min — *kaise:* tools/codex_vm.py se w12a–g job (stage film, form_again, mp4:false) · *kab:* Charan 1 ke PR merge hone ke baad
-  2. Do workers par ~2.5 ghante (VM) — *kaise:* VM ke do workers khud chalate (vm_claude_film); Claude sirf SUMMARY dekhe · *kab:* Queue ke baad, ~2.5 ghante
-  3. Claude har frame/for_navin list dekhe — 1.5 ghante — *kaise:* Claude har film ka for_navin list + frames khol kar dekhe · *kab:* Jobs khatam hote hi
-  4. Sirf Navin wali filmon ka MP4 — VM ~40 min — *kaise:* Sirf Navin ko dikhane wali filmon ka MP4 (job field mp4:true) · *kab:* Claude ki jaanch paas hone ke baad
+  1. VM par w12a–g queue (form_again, mp4:false) — 5 min — *kaise:* tools/codex_vm.py se job · *kab:* Charan 1 ke PR merge ke baad
+  2. Do workers par chalna — VM ~2.5 ghante (Claude ka kaam nahi) — *kaise:* vm_claude_film khud · *kab:* Queue ke baad
+  3. Claude har film ka for_navin list + frames — 1.5 ghante (saat filmein, ~13 min har ek) — *kaise:* Frames + for_navin · *kab:* Jobs khatam hote hi
+  4. Sirf Navin ki filmon ka MP4 — VM ~40 min — *kaise:* Job field mp4:true · *kab:* Jaanch paas hone ke baad
 
-#### 1.12 · Anjaan heading par naap (12.3 ya 12.4.1)
+#### 20. 2.13 · Heading ka review page: saare output ek jagah
 
+- **Kis cheez ke liye (lakshya se):** 12.6 ke saare output ek review page par
+- **Zaroori ya kab:** zaroori
+- **Kya karna hai:** Script, chhaya, film, khel, notes, naap — ek heading ka sab ek page par Navin ke liye.
+- **Kyon karna hai:** Baat hui (register A), page nahi bana; Navin har cheez alag dhoondhte.
+- **Kaise use hoga:** Navin ek link kholta hai aur heading ka sab dekhta hai.
+- **Kahan use hoga:** Review
+- **Kahan lagega:** naya tools/heading_page.py (purane p1_review_page se seekh)
+- **Kaise call hoga:** python -B tools/heading_page.py <run> (naya).
+- **Kab call hoga:** Har heading ke ant mein.
+- **Usse kya hoga:** Verdict tez aur saaf.
+- **Daayra:** Har heading
+- **Samay:** Claude ka kaam ~4 ghante (chhote kadam ka jod). Pehle ka andaaza (calendar, intezaar aur dobara kaam samet): Claude ~4 ghante.
+- **Kaise pata chalega:** 12.6 ka page; Navin ek link se sab dekhe.
+- **Saboot:** register A
+- **Kis par tika:** —
+- **Chhote kadam** (kaise · kab):
+  1. Data ikattha — 1.5 ghante — *kaise:* tools/heading_page.py (naya): run folder se script, film, khel, notes, naap ikattha · *kab:* Har heading ke ant mein
+  2. Page — 2 ghante — *kaise:* Ek HTML page (artifact) · *kab:* Data ke baad
+  3. 12.6 par — 30 min — *kaise:* 12.6 par pehla page · *kab:* Page ke baad
+
+#### 21. 3.5 · Heading ka poora naap har run mein (token, samay, % hafta)
+
+- **Kis cheez ke liye (lakshya se):** 12.6 ka asli samay aur token naap (budget ka aadhaar)
+- **Zaroori ya kab:** zaroori
+- **Kya karna hai:** Har stage ke SUMMARY se ek page: heading ke token, samay, hafte ka %, lakshya se doori.
+- **Kyon karna hai:** Lakshya: kitaab ≤50% hafta, ≤72 ghante.
+- **Kaise use hoga:** Har run ka token, samay aur hafte ka % ek jagah.
+- **Kahan use hoga:** Naap
+- **Kahan lagega:** tools/istemal.py ya naya tools/naap.py
+- **Kaise call hoga:** tools/istemal.py ya tools/naap.py (naya).
+- **Kab call hoga:** Har VM run ke ant mein.
+- **Usse kya hoga:** Kharche ka saaf hisaab har heading ka.
+- **Daayra:** Har heading
+- **Samay:** Claude ka kaam ~2 ghante (chhote kadam ka jod). Pehle ka andaaza (calendar, intezaar aur dobara kaam samet): Claude ~2 ghante.
+- **Kaise pata chalega:** 12.6 ka naap page.
+- **Saboot:** Lakshya 21 Dec
+- **Kis par tika:** —
+- **Chhote kadam** (kaise · kab):
+  1. SUMMARY se heading ke token/samay/% — 1 ghanta — *kaise:* tools/istemal.py SUMMARY se heading ke token, samay aur hafte ka % · *kab:* Har VM run ke ant mein
+  2. Page (12.6 ka naap) — 1 ghanta — *kaise:* Naap page (12.6 pehla) · *kab:* Script ke baad
+
+#### 22. 1.12 · Anjaan heading par naap (12.3 ya 12.4.1)
+
+- **Kis cheez ke liye (lakshya se):** anjaan heading par naap: fix sirf 12.6 ke liye to nahi
+- **Zaroori ya kab:** zaroori
 - **Kya karna hai:** Ek nayi heading ki chhaya aur films, beech mein koi code badlaav nahi; wahi do number (kitni todna-jodna lines dikhi, kitni unshown) aur problem kinds.
 - **Kyon karna hai:** Naya vaada (21 Dec): 'har chapter par chalega' tabhi jab unseen heading ka number ho.
 - **Kaise use hoga:** Anjaan heading par chhaya aur film banti hai, naap hota hai.
@@ -2724,7 +2887,7 @@ Har suchi ka har khaana aur har khuli cheez ka aage ka ghar code ginta hai; sab 
 - **Kab call hoga:** 12.6 ke baad.
 - **Usse kya hoga:** 'Har chapter par chalega' ka pehla number saboot.
 - **Daayra:** Har chapter ka saboot (ek heading)
-- **Samay:** VM ~4 ghante; Claude ~1 ghanta.
+- **Samay:** Claude ka kaam ~5.2 ghante (chhote kadam ka jod). Pehle ka andaaza (calendar, intezaar aur dobara kaam samet): VM ~4 ghante; Claude ~1 ghanta.
 - **Kaise pata chalega:** Unseen par unshown < 10, problems < 100; kinds 1.1–1.10 waale na lautein.
 - **Saboot:** 12.2 test ka tareeka
 - **Kis par tika:** 1.11, 0.3 (script ho to)
@@ -2733,8 +2896,10 @@ Har suchi ka har khaana aur har khuli cheez ka aage ka ghar code ginta hai; sab 
   2. VM tags + film — ~4 ghante (koi code badlaav nahi) — *kaise:* VM tags + film jobs bina code badle (anjaan heading ka saaf naap) · *kab:* Usi din
   3. Do number + kinds ki table — 1 ghanta — *kaise:* film_faults se do number (galti/line, kism) + 12.6 se tulna ki table · *kab:* Jobs ke baad
 
-#### 1.13 · Navin ko 12.6 (aur unseen) — blind ya seedha
+#### 23. 1.13 · Navin ko 12.6 (aur unseen) — blind ya seedha
 
+- **Kis cheez ke liye (lakshya se):** Navin ka verdict 12.6 par
+- **Zaroori ya kab:** zaroori
 - **Kya karna hai:** Navin ko MP4 + for_navin list; jahan golden ho wahan blind A/B (TG-4).
 - **Kyon karna hai:** Quality verdict sirf Navin ka.
 - **Kaise use hoga:** Navin blind ya seedha dekh kar verdict deta hai.
@@ -2744,7 +2909,7 @@ Har suchi ka har khaana aur har khuli cheez ka aage ka ghar code ginta hai; sab 
 - **Kab call hoga:** 1.11 aur 1.12 ke baad.
 - **Usse kya hoga:** Quality ka faisla; agla charan khulta hai.
 - **Daayra:** Ek heading
-- **Samay:** Navin ~20–30 minute.
+- **Samay:** Claude ka kaam ~45 min (chhote kadam ka jod) + Navin ka samay. Pehle ka andaaza (calendar, intezaar aur dobara kaam samet): Navin ~20–30 minute.
 - **Kaise pata chalega:** Navin ka verdict, NIYAM/STATUS mein.
 - **Saboot:** TG-4
 - **Kis par tika:** 1.11
@@ -2754,8 +2919,1910 @@ Har suchi ka har khaana aur har khuli cheez ka aage ka ghar code ginta hai; sab 
   3. Navin dekhein — 20–30 min (Navin) — *kaise:* Navin tablet par dekhte hain; card par verdict · *kab:* Page bhejne ke baad, Navin ke samay par
   4. Verdict NIYAM/STATUS mein (docs PR) — 15 min — *kaise:* Verdict NIYAM.md/STATUS.md mein docs PR · *kab:* Verdict aate hi
 
+### J Film ki jaanch (namune ki film se pehle)
+
+#### 24. 4.4 · Bola hua disha/rang vs screen (spoken vs screen check)
+
+- **Kis cheez ke liye (lakshya se):** bola hua disha/rang screen se mile
+- **Zaroori ya kab:** zaroori
+- **Kya karna hai:** Line 'baayen', 'laal', 'upar' bole to screen par wahi ho; code se jaanch.
+- **Kyon karna hai:** Galti-suchi mein planned, film_faults mein nahi (register A).
+- **Kaise use hoga:** Film check bole hue disha/rang ko screen se milata hai.
+- **Kahan use hoga:** Film checks
+- **Kahan lagega:** tools/film_faults.py, studio_film
+- **Kaise call hoga:** film_faults.spoken_vs_screen (naya).
+- **Kab call hoga:** Har film check mein.
+- **Usse kya hoga:** Bola kuch, dikha kuch — band.
+- **Daayra:** Har film
+- **Samay:** Claude ka kaam ~3 ghante (chhote kadam ka jod). Pehle ka andaaza (calendar, intezaar aur dobara kaam samet): Claude ~3 ghante.
+- **Kaise pata chalega:** Ulta disha wala test laal.
+- **Saboot:** register A (film_faults ke 28 functions)
+- **Kis par tika:** —
+- **Chhote kadam** (kaise · kab):
+  1. Bole hue disha/rang shabdon ki suchi (bayein, upar, laal…) — 1 ghanta — *kaise:* Data file · *kab:* Check likhne se pehle
+  2. film_faults.spoken_vs_screen: shabd vs screen ki asli jagah/rang — 1.5 ghante — *kaise:* film_faults · *kab:* Har film check mein
+  3. Test: 'bayein' bola par cheez daayein ho to laal, golden par chup — 30 min — *kaise:* tests/test_film_faults.py · *kab:* PR merge se pehle
+
+#### 25. 4.5 · Padhne ka samay aur hisson ki ginti ki table
+
+- **Kis cheez ke liye (lakshya se):** padhne ka samay aur hisson ki ginti
+- **Zaroori ya kab:** zaroori
+- **Kya karna hai:** Screen ke text ko padhne ka samay line ke samay se kam na ho; hisson ki ginti table se mile.
+- **Kyon karna hai:** Planned checks (bahi-khata, reading time, part-count) film_faults mein nahi.
+- **Kaise use hoga:** Check batata hai kaun sa text padhne ka samay nahi deta.
+- **Kahan use hoga:** Film checks
+- **Kahan lagega:** tools/film_faults.py
+- **Kaise call hoga:** film_faults.reading_time / part_count (naya).
+- **Kab call hoga:** Har film check mein.
+- **Usse kya hoga:** Bachcha text padh paata hai.
+- **Daayra:** Har film
+- **Samay:** Claude ka kaam ~3 ghante (chhote kadam ka jod). Pehle ka andaaza (calendar, intezaar aur dobara kaam samet): Claude ~3 ghante.
+- **Kaise pata chalega:** Tez text wala test laal.
+- **Saboot:** register A
+- **Kis par tika:** —
+- **Chhote kadam** (kaise · kab):
+  1. film_faults.reading_time: screen text padhne ka samay vs line ka samay — 1.5 ghante — *kaise:* film_faults · *kab:* Har film check mein
+  2. Part-count table: ek shot mein kitne hisse — 1 ghanta — *kaise:* film_faults · *kab:* Usi PR mein
+  3. Test: lamba text chhoti line par laal, golden par chup — 30 min — *kaise:* tests/test_film_faults.py · *kab:* PR merge se pehle
+
+#### 26. 4.6 · Film ka level aur raftaar naap (L3+ ka hissa, drishya badalne ki raftaar), har film par awaaz-script milaan
+
+- **Kis cheez ke liye (lakshya se):** film ka level, raftaar, awaaz-script milaan
+- **Zaroori ya kab:** zaroori
+- **Kya karna hai:** Har film ki report mein: kitne shot kis level ke (L1–L5, visual_levels.json), drishya kitni der mein badalta (vishay ke hisaab: micro-bio 3–5 s, physics 10–20 s), aur awaaz sunkar (uchharan.py, faster-whisper) script se milaan.
+- **Kyon karna hai:** Oct ke niyam (90–99% L3+, raftaar, ASR milaan) studio film mein naape hi nahi jaate.
+- **Kaise use hoga:** Film check ke ant mein teen naye number report mein aate hain.
+- **Kahan use hoga:** Film (jaanch)
+- **Kahan lagega:** tools/film_faults.py + uchharan.py + bie/brain/rulebook/visual_levels.json
+- **Kaise call hoga:** film_faults.level_pace(film) (naya) + uchharan.hear(mp3) milaan.
+- **Kab call hoga:** Har film check mein, film banne ke baad.
+- **Usse kya hoga:** Film kitni 'dikhati' hai aur awaaz sahi boli ya nahi, number se pata.
+- **Daayra:** Har film
+- **Samay:** Claude ka kaam ~4 ghante (chhote kadam ka jod). Pehle ka andaaza (calendar, intezaar aur dobara kaam samet): Claude ~4 ghante.
+- **Kaise pata chalega:** 12.2 aur 12.6 ki filmon par teeno ginti report mein; golden par koi galat jhanda nahi.
+- **Saboot:** Oct VISUAL_LEVELS, 18 Nov STUDIO_METHOD, 26 Oct memory (register Baatein)
+- **Kis par tika:** —
+- **Chhote kadam** (kaise · kab):
+  1. visual_levels.json se shot level ka niyam code mein — 1.5 ghante — *kaise:* tools/film_faults.py mein level ka niyam (visual_levels.json padh kar) · *kab:* Agle film-jaanch PR mein
+  2. Drishya badalne ki raftaar (vishay ke hisaab) — 1 ghanta — *kaise:* film_faults: shot ke beech ka samay, vishay ke paimane se · *kab:* Usi PR mein
+  3. Awaaz sunkar script se milaan (faster-whisper VM par) — 1 ghanta — *kaise:* VM par uchharan.hear (faster-whisper) se boli vs script · *kab:* Usi PR mein; VM job mein chalta
+  4. Tests + golden par chup — 30 min — *kaise:* tests/test_film_faults.py; golden 11.6.3a par 0 jhanda · *kab:* PR merge se pehle
+
+#### 27. 4.7 · Niyam takraav aur galatfahmi: koi niyam golden ko wapas na bheje; film ki chaal galatfahmi na banaye
+
+- **Kis cheez ke liye (lakshya se):** naye niyam golden ko na todein; chaal galatfahmi na banaye
+- **Zaroori ya kab:** zaroori
+- **Kya karna hai:** Do jaanch: (1) har film niyam golden film (11.6.3a) aur passed filmon par chala kar dekhna ki koi niyam unhe galat na kahe (script ke liye KahaniPehle jaisa); (2) galatfahmi.json ki suchi film ki chaal aur teer par bhi (abhi sirf script par sach.py). Saath mein 1 Dec ki seekh: jo niyam ginti ya form thopte hain unki chhantaai.
+- **Kyon karna hai:** 4 Dec ke vaade 7 aur 9; 1 Dec: 'niyam do tarah ke'.
+- **Kaise use hoga:** Naya film niyam aane par test turant batata hai golden toota ya nahi.
+- **Kahan use hoga:** Film (jaanch)
+- **Kahan lagega:** tests/ (naya test: golden par har niyam) + studio_film checks + bie/brain/sach.py
+- **Kaise call hoga:** python -m unittest tests/test_film_niyam_golden.py (naya); sach.py film moves par.
+- **Kab call hoga:** Har PR par jo film niyam chhoota hai.
+- **Usse kya hoga:** Niyam badhne se pass hui filmein 'fail' nahi hongi; chaal se galat samajh nahi banegi.
+- **Daayra:** Har film
+- **Samay:** Claude ka kaam ~5 ghante (chhote kadam ka jod). Pehle ka andaaza (calendar, intezaar aur dobara kaam samet): Claude ~5 ghante.
+- **Kaise pata chalega:** Golden aur passed filmon par niyam-takraav test hara; galatfahmi wali chaal par check laal.
+- **Saboot:** register.md vaada 7, 9 (4 Dec); chat c040 T1859–T1860
+- **Kis par tika:** —
+- **Chhote kadam** (kaise · kab):
+  1. Golden + passed filmon par har film check chalane wala test — 2 ghante — *kaise:* tests/test_film_niyam_golden.py (naya): golden + k18, b2, b6c par saare checks · *kab:* Agle film PR ke saath; phir har PR par
+  2. galatfahmi.json ko film ki chaal/teer se milana — 2 ghante — *kaise:* sach.py ki galatfahmi suchi studio_film moves aur teer par · *kab:* Usi PR mein
+  3. Ginti/form thopne wale film niyamon ki suchi Navin ke liye — 1 ghanta — *kaise:* Niyam suchi (register 'Niyam' tab) se ginti wale niyam chhaant kar page · *kab:* Test ke baad; Navin ko card
+
+### R2 Namune: 12.4.2 par har hissa (ek raasta)
+
+#### 28. 9.1 · Navin ke faisle (ek jagah)
+
+- **Kis cheez ke liye (lakshya se):** awaaz ka engine aur baaki faisle namune se pehle
+- **Zaroori ya kab:** zaroori
+- **Kya karna hai:** (1) Awaaz ka engine (apni awaaz/IndicF5/Kokoro); (2) India boundary source; (3) vault ka permanent setup; (4) 12.2/12.4 blind scripts ka verdict; (5) PS II/Andar jao ka device verdict; (6) MP4 sirf dikhane wali filmon par (sujhaya, chal raha); (7) Physics/Chemistry ke 2 chapter kaun; (8) training ka scope (vakil).
+- **Kyon karna hai:** Paisa, security, quality, licence sirf Navin.
+- **Kaise use hoga:** Navin ke saare khule faisle ek jagah.
+- **Kahan use hoga:** Faisle
+- **Kahan lagega:** Decision cards
+- **Kaise call hoga:** Decision cards.
+- **Kab call hoga:** Har report ke saath.
+- **Usse kya hoga:** Kaam faisle par nahi atakta.
+- **Daayra:** —
+- **Samay:** Claude ka kaam ~25 min (chhote kadam ka jod). Pehle ka andaaza (calendar, intezaar aur dobara kaam samet): Navin.
+- **Kaise pata chalega:** NIYAM/STATUS mein darj.
+- **Saboot:** CLAUDE.md
+- **Kis par tika:** —
+- **Chhote kadam** (kaise · kab):
+  1. Faisle ek card par (2–4 options) jab kaam unpar ruke — 10 min har ek — *kaise:* AskUserQuestion card (2–4 options, sujhaya pehle) · *kab:* Jab kaam us faisle par ruke
+  2. Jawab NIYAM/STATUS mein — 15 min — *kaise:* Jawab NIYAM.md/STATUS.md mein docs PR · *kab:* Jawab aate hi
+
+#### 29. 2.1 · Script ke saare fields jo aage chahiye
+
+- **Kis cheez ke liye (lakshya se):** script mein woh sab jo film, game, notes, tutor ko chahiye
+- **Zaroori ya kab:** zaroori
+- **Kya karna hai:** 12.4.2 (ETS aur ATP) ki script ke saath: hisaab (molecule/proton/electron ginti), model ke hisse, conditions (kya ho agar O₂ na ho, poison), prerequisites, galatfahmiyan, exam baatein — ek field-suchi; namuna Claude ka (demo), phir Navin ka verdict, phir BIE ka writer.
+- **Kyon karna hai:** ROADMAP 21 Dec point 1: har hisse ka passed namuna, taaki pata ho aage kya banana.
+- **Kaise use hoga:** Script mein woh saare khaane jo film, game, notes ko chahiye (why-how, model, sawaal).
+- **Kahan use hoga:** Script + chhaya
+- **Kahan lagega:** sawaal_suchi.json (naye fields), skill, studio_script checks
+- **Kaise call hoga:** sawaal_suchi.json (naye fields) + skill + studio_script checks.
+- **Kab call hoga:** Har heading ki script/tags stage mein.
+- **Usse kya hoga:** Aage ke hisse script se seedha data lete hain, andaaza nahi.
+- **Daayra:** Ek heading → sab
+- **Samay:** Claude ka kaam ~2.5 ghante (chhote kadam ka jod) + VM ~30 min + Navin ka samay. Pehle ka andaaza (calendar, intezaar aur dobara kaam samet): Claude ~3 ghante (field-suchi + namuna); VM writer ~30 min; Navin ~20 min.
+- **Kaise pata chalega:** Navin: namuna paas; BIE ka writer wahi fields bhar de, code jaanche.
+- **Saboot:** ROADMAP 21 Dec 'One path'
+- **Kis par tika:** 0.3
+- **Chhote kadam** (kaise · kab):
+  1. Field-suchi: hisaab, model ke hisse, conditions, prerequisites, galatfahmi, exam — 1 ghanta — *kaise:* sawaal_suchi.json ke naye khaane ki suchi (hisaab, model ke hisse, conditions, prerequisites, galatfahmi, exam) · *kab:* Charan 2 shuru hote hi
+  2. Claude ka namuna 12.4.2 par (demo) — 1.5 ghante — *kaise:* Claude ka 12.4.2 namuna (labelled demo) un khaanon ke saath · *kab:* Field-suchi ke baad
+  3. Navin ka verdict — 20 min (Navin) — *kaise:* Navin ka verdict card par · *kab:* Namuna bhejne ke baad
+  4. Skill + sawaal_suchi mein fields, BIE writer job — 30 min + VM 30 min — *kaise:* bie-script-writer skill + sawaal_suchi.json mein khaane; VM script job 12.4.2 par · *kab:* Verdict 'haan' ke baad
+
+#### 30. 2.10 · Har line ki why-how chain, data ki tarah (script/chhaya ka field)
+
+- **Kis cheez ke liye (lakshya se):** har line ka kyun-kaise data (film tap aur tutor ka aadhaar)
+- **Zaroori ya kab:** zaroori
+- **Kya karna hai:** Har teacher line ke saath uski chain: kya hua, kisne kiya, kahan se aaya (har input), kahan gaya, kyun, kaise; book line aur model ka hissa. Line jo nahi bolti woh bhi yahan (jaise 12.2 line 31: phosphate ATP se, ATP → ADP). Writer likhe, code jaanche (hisaab, model, sach).
+- **Kyon karna hai:** Navin, 22 Dec 08:13: "film gehrayi tak jaane wala idea ... why how chain ... ho nhi sakta agar script mein hi yeh na aaye"; bachcha poochhe 'phosphate kahan se aaya' to jawab wahi pal mein.
+- **Kaise use hoga:** Har line ki why-how chain data ki tarah likhi jaati hai, film usse 'kyon' dikhati hai.
+- **Kahan use hoga:** Script + chhaya (sawaal-suchi naya field)
+- **Kahan lagega:** sawaal_suchi.json, vm_claude_tags, molecule_hisaab, studio_script checks
+- **Kaise call hoga:** sawaal_suchi.json (field naya) → vm_claude_tags → molecule_hisaab → studio_script checks.
+- **Kab call hoga:** Tags stage mein har heading par.
+- **Usse kya hoga:** 'Kyon aur kaise' script aur chhaya dono mein; Navin ki 22 Dec ki baat poori.
+- **Daayra:** Har heading
+- **Samay:** Claude ka kaam ~4.2 ghante (chhote kadam ka jod). Pehle ka andaaza (calendar, intezaar aur dobara kaam samet): Claude ~4 ghante (field + checks + namuna 12.4.2); chhaya job ka kharcha naapna.
+- **Kaise pata chalega:** 12.4.2 ki har line par chain; code: har input ka 'kahan se' bhara; tutor demo usi se jawab de.
+- **Saboot:** Navin 22 Dec; doubt tutor demo v2 (why-how chain diya tab hi chala); Astra Living Book V3 'Aisa kyun?'
+- **Kis par tika:** 2.1
+- **Chhote kadam** (kaise · kab):
+  1. sawaal_suchi.json mein 'kyun-kaise' field (bie.sawaal 1.7) — 1 ghanta — *kaise:* Schema + test · *kab:* Charan 2 shuru
+  2. Claude ka 12.2 ki 10 lines par namuna (demo) — 1 ghanta — *kaise:* Haath se, labelled · *kab:* Field ke baad
+  3. tools/vm_claude_tags.py ka task + example — 45 min — *kaise:* Task text · *kab:* Namune ke baad
+  4. molecule_hisaab check: har judna/badlaav ke input ka 'kahan se' (1.14 yahin) — 1.5 ghante — *kaise:* Code check · *kab:* Tags stage ke baad
+  5. 12.4.2 par BIE ka tags job + naap — 30 min + VM — *kaise:* codex_vm · *kab:* Check ke baad
+
+#### 31. 2.14 · 'Kyon nahi' ke tulna (contrast) line mein
+
+- **Kis cheez ke liye (lakshya se):** 'kyon nahi' ki tulna script mein
+- **Zaroori ya kab:** zaroori
+- **Kya karna hai:** Jahan zaroori ho, script 'yeh kyon nahi hota' wala tulna bhi rakhe; chhaya use dikhaye.
+- **Kyon karna hai:** Baat hui, BIE mein field nahi.
+- **Kaise use hoga:** Writer tulna likhta hai, film use dikhati hai.
+- **Kahan use hoga:** Script + chhaya
+- **Kahan lagega:** sawaal_suchi.json, skill
+- **Kaise call hoga:** sawaal_suchi (contrast field, naya) → chhaya_film.
+- **Kab call hoga:** Tags stage mein.
+- **Usse kya hoga:** Galat-fehmi pehle hi tootti hai.
+- **Daayra:** Har heading
+- **Samay:** Claude ka kaam ~2 ghante (chhote kadam ka jod). Pehle ka andaaza (calendar, intezaar aur dobara kaam samet): Claude ~2 ghante.
+- **Kaise pata chalega:** Namune ki heading mein contrast line.
+- **Saboot:** register A
+- **Kis par tika:** 2.10
+- **Chhote kadam** (kaise · kab):
+  1. sawaal_suchi.json mein 'contrast' (kyon nahi) field — 1 ghanta — *kaise:* Schema + test · *kab:* Tags stage ke liye
+  2. bie-script-writer skill mein niyam (kab tulna likhni) — 30 min — *kaise:* Skill PR · *kab:* Field ke saath
+  3. Test: gold namuna 11.6.3 phir bhi paas (KahaniPehle) — 30 min — *kaise:* tests/test_studio_script.py · *kab:* PR merge se pehle
+
+#### 32. 2.2 · 12.4.2 ka model (pehla saancha): membrane, complexes I–IV, UQ, cyt c, H⁺, O₂, ATP synthase
+
+- **Kis cheez ke liye (lakshya se):** pehla saancha: ek jaancha hua model 12.4.2 ka
+- **Zaroori ya kab:** zaroori
+- **Kya karna hai:** Ek verified scientific model (data + niyam): kaun electron kahan se kahan, kitne H⁺, O₂ par paani, ATP synthase ka ghoomna; niyam kitaab aur science se jaanche (Astra 21 Dec: code tabhi sahi jab uske niyam sahi). PS II demo ke ledger ka tareeka.
+- **Kyon karna hai:** Track 2: ek model se film, game, notes, tutor; code se film (AI sirf chhaya aur kuch tasveer).
+- **Kaise use hoga:** 12.4.2 ka vigyan model (membrane, complexes, carriers) ek baar code mein, kai jagah istemal.
+- **Kahan use hoga:** Saancha-kit (naya)
+- **Kahan lagega:** bie/brain/saancha/ (naya), gyaan.py, hisaab.py, molecule_real
+- **Kaise call hoga:** bie/brain/saancha/ (naya) + gyaan.py + hisaab.py + molecule_real.
+- **Kab call hoga:** Film/game/notes jab 12.4.2 (ya membrane wali heading) banaye.
+- **Usse kya hoga:** Pehla saancha: film, game aur notes ek hi sahi model se.
+- **Daayra:** Chapter 11 aur 12 (membrane, carriers) → sab
+- **Samay:** Claude ka kaam ~12.5 ghante (chhote kadam ka jod) + Navin ka samay. Pehle ka andaaza (calendar, intezaar aur dobara kaam samet): Claude ~2–3 din (model + niyam + tests); Navin ka verdict.
+- **Kaise pata chalega:** Model ke niyam par science check (sach/gyaan) 0 contradictions; mutation par pakad.
+- **Saboot:** ROADMAP 21 Dec; R1, R3, R5; PS II demo
+- **Kis par tika:** 2.1
+- **Chhote kadam** (kaise · kab):
+  1. 12.4.2 ki kitaab lines aur science srot suchi (Campbell, NCERT) — 1.5 ghante — *kaise:* reading + chapter file · *kab:* Charan 2 ka pehla kaam
+  2. bie/brain/saancha/ ka dhaancha (hisse, jagah, chaal, niyam) + test — 1.5 ghante — *kaise:* Naya module, ek schema · *kab:* Srot ke baad
+  3. Hisse: membrane, complexes I–IV, UQ, cyt c — 1.5 ghante — *kaise:* saancha data file · *kab:* Dhaancha ke baad
+  4. Hisse: H⁺, O₂, ATP synthase, NADH/FADH₂ — 1.5 ghante — *kaise:* saancha data file · *kab:* Usi din
+  5. Electron ka raasta aur H⁺ pump ki chaal — 2 ghante — *kaise:* saancha events · *kab:* Hisson ke baad
+  6. Niyam: electron, H⁺, ATP ginti (hisaab.py se) — 2 ghante — *kaise:* hisaab.solve · *kab:* Chaal ke baad
+  7. Sach jaanch gyaan.py + sach.py — 1 ghanta — *kaise:* Har niyam par · *kab:* Niyam ke baad
+  8. Mutation tests: galat niyam daalo, test laal — 1.5 ghante — *kaise:* tools/film_mutation jaisa · *kab:* PR merge se pehle
+  9. Navin ko model page — 30 min (Navin) — *kaise:* Artifact page + card · *kab:* Tests ke baad
+
+#### 33. 4.3 · Saancha ke niyam kitaab aur science se
+
+- **Kis cheez ke liye (lakshya se):** saancha ke niyam kitaab aur science se jaanche
+- **Zaroori ya kab:** zaroori
+- **Kya karna hai:** Har model niyam ka source (kitaab ki line, science); sach/gyaan se jaanch; dependency: ek fact sudhre to uspar bane sab outputs dobara jaanchein (R3).
+- **Kyon karna hai:** Code tabhi sahi jab niyam sahi (Astra, 21 Dec).
+- **Kaise use hoga:** Saancha ke niyam kitaab aur vigyan se jaanche.
+- **Kahan use hoga:** Saancha-kit
+- **Kahan lagega:** saancha/, gyaan.py
+- **Kaise call hoga:** saancha/ (naya) + gyaan.py.
+- **Kab call hoga:** Har naya saancha banne par.
+- **Usse kya hoga:** Saancha galat nahi dikhata.
+- **Daayra:** Har saancha
+- **Samay:** Claude ka kaam ~3 ghante (chhote kadam ka jod). Pehle ka andaaza (calendar, intezaar aur dobara kaam samet): Har saancha ~3 ghante.
+- **Kaise pata chalega:** Niyam par 0 contradiction.
+- **Saboot:** ROADMAP 21 Dec track 3
+- **Kis par tika:** 2.2
+- **Chhote kadam** (kaise · kab):
+  1. Har niyam ka source (kitaab line, science) — 1 ghanta — *kaise:* Har saancha niyam ke saath srot (kitaab line, science) · *kab:* Saancha bante waqt
+  2. sach/gyaan jaanch — 1 ghanta — *kaise:* gyaan.py se sach jaanch · *kab:* Srot ke baad
+  3. Dependency: fact badle to outputs dobara — 1 ghanta — *kaise:* Fact badle to us par bane outputs ki suchi (dobara banane ke liye) · *kab:* Gyaan jaanch ke baad
+
+#### 34. 4.2 · Chhaya ke molecule ki science jaanch aage
+
+- **Kis cheez ke liye (lakshya se):** molecule, charge, electron, ATP ka hisaab sahi
+- **Zaroori ya kab:** zaroori
+- **Kya karna hai:** Carbon ke alawa: sutra vs naam (OPSIN poora formula), charge aur proton/electron ka hisaab, energy (ATP) ka hisaab.
+- **Kyon karna hai:** Subject-matter verified darja (4).
+- **Kaise use hoga:** Chhaya ke molecule ki science aage tak jaanch.
+- **Kahan use hoga:** Chhaya
+- **Kahan lagega:** molecule_hisaab.py, hisaab.py
+- **Kaise call hoga:** molecule_hisaab.py + hisaab.py.
+- **Kab call hoga:** Tags stage ke baad.
+- **Usse kya hoga:** Galat vigyan film tak nahi pahunchta.
+- **Daayra:** Har chapter
+- **Samay:** Claude ka kaam ~3 ghante (chhote kadam ka jod). Pehle ka andaaza (calendar, intezaar aur dobara kaam samet): Claude ~3 ghante.
+- **Kaise pata chalega:** 12.2/12.6 chhaya par 0 jhoothe aur jaanbujh galti pakde.
+- **Saboot:** 12.2/12.6 chhaya
+- **Kis par tika:** —
+- **Chhote kadam** (kaise · kab):
+  1. OPSIN se poora formula vs sutra — 1 ghanta — *kaise:* molecule_hisaab: OPSIN (rasayan.py) se poora formula vs chhaya ka sutra · *kab:* Tags stage ke baad
+  2. Charge aur proton/electron hisaab — 1 ghanta — *kaise:* Charge aur proton/electron ka hisaab barabar · *kab:* Usi check mein
+  3. ATP energy hisaab — 1 ghanta — *kaise:* ATP energy hisaab (kitna ATP bana) · *kab:* Usi check mein
+
+#### 35. L.18 · Har cheez ka pakka id film, game aur notes mein
+
+- **Kis cheez ke liye (lakshya se):** har cheez ka ek pakka id film, game, notes mein
+- **Zaroori ya kab:** zaroori
+- **Kya karna hai:** Haal: Aanshik (vastu-kosh, kit ids). Pehla experiment: Thylakoid membrane ka ek naam sab jagah.
+- **Kyon karna hai:** Lakshya L9, L10
+- **Kaise use hoga:** Har cheez ka pakka id film, game aur notes mein.
+- **Kahan use hoga:** Research
+- **Kahan lagega:** Lakshya Suchi (artifact SSVvM6qusq3UUAgi9cTq5A)
+- **Kaise call hoga:** Naya (concept id).
+- **Kab call hoga:** Har heading.
+- **Usse kya hoga:** Ek cheez har jagah judi.
+- **Daayra:** Experiment
+- **Samay:** Claude ka kaam ~4.8 ghante (chhote kadam ka jod). Pehle ka andaaza (calendar, intezaar aur dobara kaam samet): ~4 ghante
+- **Kaise pata chalega:** Experiment ka naap SEEKH_LOG research register mein (18 khaane, fail bhi saboot).
+- **Saboot:** Kahan se: Astra, Claude
+- **Kis par tika:** Kram: ROADMAP
+- **Chhote kadam** (kaise · kab):
+  1. Chhaya ke vastu-kosh (bie/brain/chhaya.py) ke id ko film, game, notes ka pakka id banana — 1 ghanta — *kaise:* Ek id schema · *kab:* R2 mein, 2.2 ke baad
+  2. chhaya aur film form mein har cheez par id — 1.5 ghante — *kaise:* chhaya_film + studio_film · *kab:* Schema ke baad
+  3. khel aur Living Book mein wahi id — 1.5 ghante — *kaise:* khel.py + studio_book · *kab:* Usi PR mein
+  4. Test: ek heading ki film, game, notes mein id mile — 45 min — *kaise:* tests · *kab:* PR merge se pehle
+
+#### 36. 2.3 · Film model se, Andar jao aur Navin ki awaaz ke saath
+
+- **Kis cheez ke liye (lakshya se):** film model se, Andar jao, Navin ki awaaz
+- **Zaroori ya kab:** zaroori
+- **Kya karna hai:** Film ka form model ke events se (har chaal ka kaaran, R5); tap par andar jao (R1); awaaz: Navin ki apni (engine ka faisla Navin ka).
+- **Kyon karna hai:** L3 + L9; film code se banne ka saboot.
+- **Kaise use hoga:** Film saancha se chalti hai; 'andar jao' aur Navin ki awaaz ke saath.
+- **Kahan use hoga:** Film
+- **Kahan lagega:** chhaya_film + saancha, studio_player (andar jao)
+- **Kaise call hoga:** chhaya_film + saancha + studio_player (andar jao, naya).
+- **Kab call hoga:** Film stage mein, saancha wali heading par.
+- **Usse kya hoga:** Namune jaisi film BIE khud banata hai.
+- **Daayra:** Ek heading → sab
+- **Samay:** Claude ka kaam ~10.5 ghante (chhote kadam ka jod) + VM ~40 min + Navin ka samay. Pehle ka andaaza (calendar, intezaar aur dobara kaam samet): Claude namuna ~1 din; BIE wala ~1 din; Navin verdict.
+- **Kaise pata chalega:** Navin: namuna paas; BIE ki film blind A/B mein namune ke paas.
+- **Saboot:** ROADMAP 21 Dec
+- **Kis par tika:** 2.2, voice faisla
+- **Chhote kadam** (kaise · kab):
+  1. chhaya_film: saancha ke events se film form — 2 ghante — *kaise:* Writer saancha events padhe · *kab:* Saancha bante hi
+  2. Har chaal ke saath kaaran (why-how field se) — 1.5 ghante — *kaise:* 2.10 ka field film mein · *kab:* Usi PR mein
+  3. studio_player.html: tap par Andar jao (saancha se andar ka drishya) — 2 ghante — *kaise:* Player + saancha data · *kab:* Film form ke baad
+  4. Andar ki 2.5D/3D duniya scene3d se (L.7 yahin) — 2 ghante — *kaise:* film_3d / scene3d.html · *kab:* Andar jao ke saath
+  5. Awaaz Navin ke chune engine se — 1 ghanta — *kaise:* studio_voice · *kab:* 9.1 faisle ke baad
+  6. Claude ka namuna (labelled demo) — 2 ghante — *kaise:* Upar ke code se ek film · *kab:* Code ke baad
+  7. BIE ka VM job — VM ~40 min — *kaise:* codex_vm film job · *kab:* Namune ke baad
+  8. Blind A/B page + Navin — 30 min + Navin — *kaise:* TG-4 page · *kab:* Dono ke baad
+
+#### 37. 2.11 · Na boli cheez tap par khule (andar jao ki parat)
+
+- **Kis cheez ke liye (lakshya se):** na boli cheez tap par khule
+- **Zaroori ya kab:** zaroori
+- **Kya karna hai:** F-0a se jo screen par nahi aata (hisaab ka unsaid hissa, chain ke kadam) woh player mein chhupi parat: cheez par tap → 'kahan se aaya' ka chhota drishya (ATP ne phosphate diya), phir wahin lauto.
+- **Kyon karna hai:** Dikhaya = bola bhi rahe aur gehrayi bhi na khoye (Navin ki chinta, 22 Dec).
+- **Kaise use hoga:** Jo line nahi bolti par zaroori hai, woh tap par khulne wali parat mein.
+- **Kahan use hoga:** Player + film form
+- **Kahan lagega:** chhaya_film.by_hisaab (unsaid ko layer mein), studio_player (tap)
+- **Kaise call hoga:** chhaya_film.by_hisaab (unsaid ko layer mein, naya) + studio_player (tap).
+- **Kab call hoga:** Film form mein; bachcha tap kare tab dikhe.
+- **Usse kya hoga:** Screen bhari nahi, gehrai bhi bachi.
+- **Daayra:** Har film
+- **Samay:** Claude ka kaam ~6.5 ghante (chhote kadam ka jod). Pehle ka andaaza (calendar, intezaar aur dobara kaam samet): Claude ~1 din.
+- **Kaise pata chalega:** 12.2 line 31 par tap: ATP → ADP aur phosphate glucose par.
+- **Saboot:** Navin 22 Dec; PR #536 said-only filter
+- **Kis par tika:** 2.10
+- **Chhote kadam** (kaise · kab):
+  1. chhaya_film.by_hisaab: na bola hisaab tap-layer mein — 2 ghante — *kaise:* Writer · *kab:* Film form mein
+  2. Player: tap → chhota drishya — 2 ghante — *kaise:* studio_player.html · *kab:* Layer ke baad
+  3. Player: drishya se wapas usi pal — 1.5 ghante — *kaise:* Player · *kab:* Usi PR mein
+  4. 12.2 line 31 (ATP → ADP) par test — 1 ghanta — *kaise:* tests · *kab:* PR merge se pehle
+
+#### 38. 2.4 · Game conditions aur experiment ke saath
+
+- **Kis cheez ke liye (lakshya se):** game: conditions, prayog, galatfahmi
+- **Zaroori ya kab:** zaroori
+- **Kya karna hai:** Bachcha condition badle (O₂ hata do, poison), pehle andaaza, phir chalaye (R4, R6); kh6 ke mechanisms ke saath.
+- **Kyon karna hai:** L4 + R6.
+- **Kaise use hoga:** Game mein conditions aur experiment (pehle andaaza, phir chalao).
+- **Kahan use hoga:** Game
+- **Kahan lagega:** khel.py, khel player, saancha
+- **Kaise call hoga:** khel.py + khel player + saancha.
+- **Kab call hoga:** Khel stage mein.
+- **Usse kya hoga:** Game sirf yaad nahi, samajh jaanchta hai.
+- **Daayra:** Ek heading → sab
+- **Samay:** Claude ka kaam ~7 ghante (chhote kadam ka jod) + Navin ka samay. Pehle ka andaaza (calendar, intezaar aur dobara kaam samet): Claude namuna ~1 din; BIE ~1 ghanta VM.
+- **Kaise pata chalega:** Navin verdict; play-tester clean.
+- **Saboot:** ROADMAP 21 Dec
+- **Kis par tika:** 2.2
+- **Chhote kadam** (kaise · kab):
+  1. khel.py: saancha ki conditions (O₂ hatao, poison) round mein — 2 ghante — *kaise:* Saancha se round data · *kab:* Saancha ke baad
+  2. 'Pehle andaaza, phir chalao' round (kh6 mechanism) — 2 ghante — *kaise:* khel player JS · *kab:* Conditions ke baad
+  3. Galat jawab se galatfahmi pehchaan, ulta sawaal (L.13) — 1.5 ghante — *kaise:* galatfahmi.json + khel · *kab:* Usi PR mein
+  4. Hint se pehle 'tumne kya socha?' (L.17) — 1 ghanta — *kaise:* khel player · *kab:* Usi PR mein
+  5. tools/khel_play.py play-test — 30 min — *kaise:* Bot playtest · *kab:* PR ke baad
+  6. Navin ka verdict game par (12.4.2) — Navin — *kaise:* Card · *kab:* Play-test ke baad
+
+#### 39. 2.5 · Living Book Campbell level par
+
+- **Kis cheez ke liye (lakshya se):** Living Book notes Campbell level par
+- **Zaroori ya kab:** zaroori
+- **Kya karna hai:** Naya Living Book page: sawaal-title + kahani, 'poora lesson suno', close-up photo ke part buttons, 3D/2.5D model, labelled diagram tabs, scene cards (diagram + character + takeaway), 'yaad rakhein' + chhota sawaal, notes jo tasveer ka hissa jalaayein, tulna table, Hindi button — 10 blocks (Navin ka 3 Dec ka Campbell reference).
+- **Kyon karna hai:** L5: bachcha bina film ke chapter samajh le. Navin, 3 Dec: "aas paas bhi nhi hai".
+- **Kaise use hoga:** Living Book Campbell ke level par: padhne layak, chitra aur sawaal ke saath.
+- **Kahan use hoga:** Living Book
+- **Kahan lagega:** studio_book.py, studio_book_player.html (naya roop)
+- **Kaise call hoga:** studio_book.py + studio_book_player.html (naya roop).
+- **Kab call hoga:** Chapter ki filmon ke baad, studio book job mein.
+- **Usse kya hoga:** Notes jo kitaab se behtar padhaate.
+- **Daayra:** Ek heading → sab
+- **Samay:** Claude ka kaam ~8 ghante (chhote kadam ka jod) + VM ~15 min + Navin ka samay. Pehle ka andaaza (calendar, intezaar aur dobara kaam samet): Claude namuna ~1–2 din; BIE writer ~1 din.
+- **Kaise pata chalega:** Navin verdict.
+- **Saboot:** baad-ki-baatein #3; 12.6 notes ki kami
+- **Kis par tika:** 2.2
+- **Chhote kadam** (kaise · kab):
+  1. Navin se page ka dhaancha (card, 2–3 roop) — 30 min + Navin — *kaise:* AskUserQuestion · *kab:* Charan 2 mein, film ke baad
+  2. studio_book.py: Campbell ke 10 blocks ka form — 2 ghante — *kaise:* Naya form + test · *kab:* Dhaancha tay hone par
+  3. Blocks ke liye saancha/script se data — 2 ghante — *kaise:* 2.1 ke fields se · *kab:* Form ke baad
+  4. studio_book_player.html: naye blocks — 2 ghante — *kaise:* Player · *kab:* Data ke baad
+  5. Player: chitra, sawaal, gehraai (teen parat) — 2 ghante — *kaise:* Player · *kab:* Usi PR mein
+  6. 12.4.2 par Claude ka namuna + Navin — 1 ghanta + Navin — *kaise:* Ek page · *kab:* Player ke baad
+  7. BIE writer ko form (VM job) — 1.5 ghante + VM — *kaise:* studio book job · *kab:* Verdict ke baad
+  8. 12.6 par bhi chalana (pehle se bani script) — VM ~15 min — *kaise:* Wahi job · *kab:* Usi din
+
+#### 40. 2.6 · Tutor levels 1–2 film, game, notes mein
+
+- **Kis cheez ke liye (lakshya se):** tutor level 1–2 film, game, notes mein
+- **Zaroori ya kab:** zaroori
+- **Kya karna hai:** Level 1: tap par cheez ka naam aur id; Level 2: doubt par film ruke, wahi pal, model se kadam dar kadam (doubt demo v2 ka tareeka), doubt register. Level 3 (naya reasoning, paid AI) Navin ke faisle tak nahi.
+- **Kyon karna hai:** L9.
+- **Kaise use hoga:** Bachcha film/game/notes mein tap karke level 1–2 ki madad paata hai.
+- **Kahan use hoga:** Tutor
+- **Kahan lagega:** studio_player (tap), saancha model, script ki why-how chain
+- **Kaise call hoga:** studio_player (tap) + saancha model + script ki why-how chain.
+- **Kab call hoga:** Jab bachcha kisi cheez par tap kare.
+- **Usse kya hoga:** Har bachche ko apne level ka samjhaav.
+- **Daayra:** Ek heading → sab
+- **Samay:** Claude ka kaam ~9.5 ghante (chhote kadam ka jod). Pehle ka andaaza (calendar, intezaar aur dobara kaam samet): Claude namuna ~1 din.
+- **Kaise pata chalega:** Navin verdict; pehli baar sahi jawab ka hissa.
+- **Saboot:** Lakshya L9; doubt demo
+- **Kis par tika:** 2.2, 2.3
+- **Chhote kadam** (kaise · kab):
+  1. Level 1: tap par cheez ka naam aur pakka id (L.18 se) — 2 ghante — *kaise:* studio_player.html · *kab:* L.18 ke baad
+  2. Tap par sawaal (L.12): cheez ka chhota packet tutor ko — 1.5 ghante — *kaise:* Player + packet · *kab:* Usi PR mein
+  3. Level 2: doubt par film ruke — 1.5 ghante — *kaise:* Player · *kab:* Level 1 ke baad
+  4. Level 2: saancha se agla kadam dikhe — 2 ghante — *kaise:* saancha events · *kab:* Usi PR mein
+  5. Doubt register (sahmati ke saath, data bank) — 1 ghanta — *kaise:* tools/data_bank.py · *kab:* Usi PR mein
+  6. Game aur notes mein wahi tap — 1.5 ghante — *kaise:* khel + book player · *kab:* Usi hafte
+
+#### 41. 2.7 · Ek aur bhasha poori (English ya Hindi)
+
+- **Kis cheez ke liye (lakshya se):** ek aur bhasha poori
+- **Zaroori ya kab:** zaroori
+- **Kya karna hai:** Script, awaaz, subtitles, screen labels doosri bhasha mein; layout aur timing dobara (ankahi baat 9).
+- **Kyon karna hai:** L7.
+- **Kaise use hoga:** Ek aur bhasha mein poori heading (film, awaaz, timing).
+- **Kahan use hoga:** Bhasha
+- **Kahan lagega:** studio_dub, studio_voice, studio_film timing
+- **Kaise call hoga:** studio_dub + studio_voice + studio_film timing.
+- **Kab call hoga:** Heading ke pass hone ke baad, dub job mein.
+- **Usse kya hoga:** Doosri bhasha ke bachche ke liye wahi film.
+- **Daayra:** Ek heading → sab
+- **Samay:** Claude ka kaam ~3 ghante (chhote kadam ka jod) + VM ~1 ghanta + Navin ka samay. Pehle ka andaaza (calendar, intezaar aur dobara kaam samet): Claude ~4 ghante; VM ~1 ghanta.
+- **Kaise pata chalega:** Navin verdict.
+- **Saboot:** Lakshya L7; ankahi 9
+- **Kis par tika:** 2.3
+- **Chhote kadam** (kaise · kab):
+  1. studio_dub: script aur labels doosri bhasha — 1 ghanta — *kaise:* studio_dub · *kab:* Heading paas hone ke baad
+  2. Timing dobara (bhasha ki lambai) — 2 ghante — *kaise:* studio_film timing · *kab:* Dub ke baad
+  3. Awaaz + subtitles — VM ~1 ghanta — *kaise:* studio_voice job · *kab:* Timing ke baad
+  4. Navin verdict — 20 min (Navin) — *kaise:* Card · *kab:* Awaaz ke baad
+
+#### 42. 2.8 · Exam pattern aur question bank
+
+- **Kis cheez ke liye (lakshya se):** exam pattern aur question bank
+- **Zaroori ya kab:** zaroori
+- **Kya karna hai:** NEET/board pattern ke sawaal heading se (PYQ lab ke models se jaanche), galat options galatfahmi se jude.
+- **Kyon karna hai:** Course ka assessment hissa.
+- **Kaise use hoga:** Exam ke dhang ke sawaal aur question bank, heading se jude.
+- **Kahan use hoga:** Assessment
+- **Kahan lagega:** studio_pyq, pyq_*, khel (challenge)
+- **Kaise call hoga:** studio_pyq + pyq_* + khel (challenge).
+- **Kab call hoga:** Heading ke baad pyq job mein; khel challenge mein.
+- **Usse kya hoga:** Padhai ke baad exam ki taiyaari ek jagah.
+- **Daayra:** Ek heading → sab
+- **Samay:** Claude ka kaam ~7 ghante (chhote kadam ka jod). Pehle ka andaaza (calendar, intezaar aur dobara kaam samet): Claude ~1 din.
+- **Kaise pata chalega:** Navin verdict.
+- **Saboot:** ROADMAP 21 Dec point 1
+- **Kis par tika:** 2.1
+- **Chhote kadam** (kaise · kab):
+  1. studio_pyq: NEET/board pattern ka form — 2 ghante — *kaise:* Form + test · *kab:* Heading ke baad
+  2. pyq_models se jawab code se jaanchna — 1.5 ghante — *kaise:* pyq_models · *kab:* Form ke baad
+  3. pyq_math se numerical jawab — 1.5 ghante — *kaise:* pyq_math · *kab:* Usi PR mein
+  4. Galat options galatfahmi bank se — 2 ghante — *kaise:* galatfahmi.json · *kab:* Jaanch ke baad
+
+#### 43. 2.9 · Namune se BIE: har hissa BIE khud banaye
+
+- **Kis cheez ke liye (lakshya se):** har namuna BIE khud banaye (capability tabhi)
+- **Zaroori ya kab:** zaroori
+- **Kya karna hai:** Har passed namune ke baad wahi kaam BIE ke stages se; tab hi capability.
+- **Kyon karna hai:** Demo kabhi capability nahi (CLAUDE.md).
+- **Kaise use hoga:** Namune ka har hissa BIE ke stage se bane, haath se nahi.
+- **Kahan use hoga:** Sab
+- **Kahan lagega:** VM stages
+- **Kaise call hoga:** VM stages (script, tags, film, khel, studio).
+- **Kab call hoga:** Charan 2 ke ant mein, ek heading par poori raah.
+- **Usse kya hoga:** Ek button wali raah ka pehla poora saboot.
+- **Daayra:** Ek heading → sab
+- **Samay:** Claude ka kaam ~3.5 ghante (chhote kadam ka jod). Pehle ka andaaza (calendar, intezaar aur dobara kaam samet): Har hisse par ~1 din.
+- **Kaise pata chalega:** BIE ka output blind mein namune ke barabar.
+- **Saboot:** CLAUDE.md learning track
+- **Kis par tika:** 2.1–2.8
+- **Chhote kadam** (kaise · kab):
+  1. Har namune ke baad uska VM stage — 1 ghanta Claude + VM (har hissa) — *kaise:* codex_vm job · *kab:* Har namune ke verdict ke baad
+  2. Blind A/B: BIE vs Claude ka namuna — 30 min (har hissa) — *kaise:* TG-4 page · *kab:* Stage ke baad
+  3. Farak ki suchi — 1 ghanta — *kaise:* A/B se · *kab:* A/B ke baad
+  4. Seekh → BIE PR — 2 ghante — *kaise:* Skill/code · *kab:* Suchi ke baad
+
+### S Tezi aur kharcha: lakshya ke budget tak
+
+#### 44. 3.1 · Lean writer majboot karke production mein
+
+- **Kis cheez ke liye (lakshya se):** script ka budget: lean writer production mein
+- **Zaroori ya kab:** zaroori
+- **Kya karna hai:** Lean ki kamiyan (12.4.1 par kabhi pehla nahi) teacher brief aur jaanch se theek; phir 4–6 headings blind (Gemini + ChatGPT + Claude ki science jaanch); Navin ki haan par production.
+- **Kyon karna hai:** Script ka kharcha −70% aur; lakshya: chapter ki script ~1 ghanta, hafte ka 1–2% (Navin 20 Dec).
+- **Kaise use hoga:** Lean writer (kam token) production ka raasta bane.
+- **Kahan use hoga:** Script
+- **Kahan lagega:** tools/vm_claude.py (lean)
+- **Kaise call hoga:** tools/vm_claude.py (lean mode).
+- **Kab call hoga:** Har script job par.
+- **Usse kya hoga:** Script sasti aur tez, quality wahi.
+- **Daayra:** Har chapter
+- **Samay:** Claude ka kaam ~4.5 ghante (chhote kadam ka jod) + VM ~25 min + Navin ka samay. Pehle ka andaaza (calendar, intezaar aur dobara kaam samet): Claude ~1 din; VM ~6 headings × 25 min.
+- **Kaise pata chalega:** Blind mein lean ≥ new; token −60% se zyada.
+- **Saboot:** STATUS 20–21 Dec; S-18
+- **Kis par tika:** 0.3
+- **Chhote kadam** (kaise · kab):
+  1. 12.4.1 lean ki kamiyan suchi — 1 ghanta — *kaise:* Run + reviews se · *kab:* Charan S shuru
+  2. Teacher brief theek — 1.5 ghante — *kaise:* tools/vm_claude.py lean · *kab:* Suchi ke baad
+  3. Lean ki jaanch theek — 1.5 ghante — *kaise:* Usi file mein · *kab:* Usi PR mein
+  4. 4–6 nayi headings par blind — VM ~25 min har ek — *kaise:* Jobs · *kab:* Code ke baad
+  5. Bahari science review (Navin bhejein) — Navin — *kaise:* Gemini/ChatGPT · *kab:* Blind ke saath
+  6. Naap ka saar — 30 min — *kaise:* Tokens + scores · *kab:* Review ke baad
+  7. Navin ki haan → lean default — Navin — *kaise:* Card · *kab:* Saar ke baad
+
+#### 45. 3.7 · Kai headings ek call mein: script aur chhaya ke har call ka bojh ghatana
+
+- **Kis cheez ke liye (lakshya se):** script aur chhaya ka budget: kai headings ek call mein
+- **Zaroori ya kab:** zaroori
+- **Kya karna hai:** Aaj har call skill, gold aur yaadein dobara padhta hai (lean 12.4.1: 25 calls). Ek chapter ki 3–5 headings ek writer baithak mein, aur chhaya script ke saath usi baithak mein: call kam, bojh ek baar.
+- **Kyon karna hai:** Script aur chhaya ka budget (≤1.7 M ek heading); aaj lean 4.4 M + chhaya 2.2 M.
+- **Kaise use hoga:** Job field 'headings' mein kai headings; writer ek baithak mein likhta.
+- **Kahan use hoga:** Script + chhaya
+- **Kahan lagega:** tools/vm_claude.py + tools/vm_claude_tags.py
+- **Kaise call hoga:** tools/codex_vm.py job (headings: [...]).
+- **Kab call hoga:** Lean ke baad, production se pehle.
+- **Usse kya hoga:** Script aur chhaya ka kharcha aadha.
+- **Daayra:** Har chapter
+- **Samay:** Claude ka kaam ~5.5 ghante (chhote kadam ka jod) + VM ~1 ghanta. Pehle ka andaaza (calendar, intezaar aur dobara kaam samet): Claude ~5 ghante; VM ek chapter.
+- **Kaise pata chalega:** Ek chapter par heading ka token (script + chhaya) aaj se aadha ya kam, blind mein quality barabar.
+- **Saboot:** 20–21 Dec lean ki seekh (har call skill + gold + yaadein dobara)
+- **Kis par tika:** 3.1
+- **Chhote kadam** (kaise · kab):
+  1. Job mein kai headings ka roop + test — 1.5 ghante — *kaise:* tools/codex_vm.py mein 'headings' field + tests · *kab:* 3.1 ke baad
+  2. Writer baithak: ek ke baad ek heading, ek copy — 2 ghante — *kaise:* tools/vm_claude.py: ek session mein headings ek ke baad ek · *kab:* Field ke baad
+  3. Chhaya usi baithak mein (tags task jodna) — 1.5 ghante — *kaise:* tools/vm_claude_tags.py ka task writer ki baithak mein · *kab:* Usi PR mein
+  4. 3 headings par blind — VM ~1 ghanta — *kaise:* Ek chapter ki 3 headings ka job · *kab:* Code ke baad
+  5. Naap: token, samay, quality — 30 min — *kaise:* SUMMARY turn_log + blind page · *kab:* Job ke baad
+
+#### 46. 3.2 · Film plan aur place ke token kam (formats pehle se)
+
+- **Kis cheez ke liye (lakshya se):** film ka budget: plan aur jagah ke token
+- **Zaroori ya kab:** zaroori
+- **Kya karna hai:** Maker ko formats aur maps ka roop message mein (#514 ki khoj: woh BIE code padhta hai); plan ~5 M aur place ~4.4 M par naap.
+- **Kyon karna hai:** Film part ka AI kharcha (12.6: 98.7 M saat parts).
+- **Kaise use hoga:** Film yojana ke prompt mein format pehle se, kam token.
+- **Kahan use hoga:** Film
+- **Kahan lagega:** vm_claude_film.plan_task, command
+- **Kaise call hoga:** vm_claude_film.plan_task / command.
+- **Kab call hoga:** Har film job par.
+- **Usse kya hoga:** Film ka kharcha kam.
+- **Daayra:** Har film
+- **Samay:** Claude ka kaam ~2 ghante (chhote kadam ka jod) + VM ~1 ghanta. Pehle ka andaaza (calendar, intezaar aur dobara kaam samet): Claude ~3 ghante; VM ek heading.
+- **Kaise pata chalega:** Plan+place −40%.
+- **Saboot:** t1b/t1c naap (19 Dec)
+- **Kis par tika:** —
+- **Chhote kadam** (kaise · kab):
+  1. Formats/maps ka roop maker ke message mein — 1.5 ghante — *kaise:* vm_claude_film.plan_task: formats aur maps maker ke message mein pehle se · *kab:* Agle film PR mein
+  2. Ek heading par plan+place token naap — VM 1 ghanta — *kaise:* Ek heading par plan + place ke token naapna (SUMMARY turn_log) · *kab:* PR merge ke baad
+  3. Turn log se fark — 30 min — *kaise:* Turn log se pehle-baad ka farak · *kab:* Naap ke baad
+
+#### 47. 3.3 · Game ka AI review code se kam
+
+- **Kis cheez ke liye (lakshya se):** game ka budget: AI review code se
+- **Zaroori ya kab:** zaroori
+- **Kya karna hai:** Game ki aankh aur play-tester jitna pakadte hain, review utna kam; review sirf naye kind par.
+- **Kyon karna hai:** Game 25 M mein ~16.5 M review (Navin, 15 Dec: code saabit ho tab).
+- **Kaise use hoga:** Game ki galti code pakde, AI review kam.
+- **Kahan use hoga:** Game
+- **Kahan lagega:** vm_claude_khel, khel_play, khel_eye_test
+- **Kaise call hoga:** vm_claude_khel + khel_play + khel_eye_test.
+- **Kab call hoga:** Har khel job par.
+- **Usse kya hoga:** Game sasta aur pakka.
+- **Daayra:** Har game
+- **Samay:** Claude ka kaam ~5 ghante (chhote kadam ka jod) + VM ~1 ghanta. Pehle ka andaaza (calendar, intezaar aur dobara kaam samet): Claude ~1 din.
+- **Kaise pata chalega:** Ek game par review 0 aur faults wahi pakde.
+- **Saboot:** STATUS 19 Dec
+- **Kis par tika:** 0.3
+- **Chhote kadam** (kaise · kab):
+  1. Pichhle game runs: khel_play/aankh ne kya pakda, AI review ne kya — 1.5 ghante — *kaise:* SUMMARY + reports · *kab:* Khel ke agle kaam se pehle
+  2. Code se naya pakad (jo sirf AI pakadta tha) — 2 ghante — *kaise:* khel_eye_test / khel.py · *kab:* Ginti ke baad
+  3. AI review sirf nayi kism par — 1.5 ghante — *kaise:* vm_claude_khel · *kab:* Usi PR mein
+  4. Ek game par review 0 ka job — VM ~1 ghanta — *kaise:* Job · *kab:* Code ke baad
+
+#### 48. 2.15 · 10th-pass review ki code parat
+
+- **Kis cheez ke liye (lakshya se):** review ka budget: 10th-pass review pehle code
+- **Zaroori ya kab:** zaroori
+- **Kya karna hai:** AI student aur doosre reviewer se pehle code ki jaanch ki parat (design v2 padav 2a) poori.
+- **Kyon karna hai:** studio_student hai par code parat adhoori.
+- **Kaise use hoga:** AI review se pehle code saari aasaan galtiyan pakad leta hai.
+- **Kahan use hoga:** Review
+- **Kahan lagega:** bie/brain/studio_student.py
+- **Kaise call hoga:** studio_student (code layer, naya).
+- **Kab call hoga:** Review job se pehle.
+- **Usse kya hoga:** AI review sasta aur kam.
+- **Daayra:** Har film
+- **Samay:** Claude ka kaam ~4 ghante (chhote kadam ka jod). Pehle ka andaaza (calendar, intezaar aur dobara kaam samet): Claude ~4 ghante.
+- **Kaise pata chalega:** Code parat ki ginti report mein.
+- **Saboot:** register A
+- **Kis par tika:** —
+- **Chhote kadam** (kaise · kab):
+  1. Code checks ek jagah — 2 ghante — *kaise:* studio_student mein code ki parat: aasaan galtiyan pehle code pakde · *kab:* Review job se pehle
+  2. Report — 1 ghanta — *kaise:* Report: code ne kya pakda, AI ko kya bheja · *kab:* Usi job mein
+  3. Test — 1 ghanta — *kaise:* tests/test_studio_student.py · *kab:* PR merge se pehle
+
+#### 49. A.7 · Almaari ek card format: line, verdict, kyun; ek index; librarian
+
+- **Kis cheez ke liye (lakshya se):** film ka budget: almaari se dobara istemal
+- **Zaroori ya kab:** zaroori
+- **Kya karna hai:** Har almaari cheez (tasveer, saancha, icon, 3D, awaaz, misaal) ek card format mein: kis line ke liye bani, Navin ka verdict aur kyun, version; ek tez index (Hindi/English/Hinglish naam); librarian batata hai kitni cheezein hain, kitni milti-julti, kitni nayi chahiye. Asset srot (SVG pehle, khule licence) aur credits bhi card par.
+- **Kyon karna hai:** NIYAM D8 (har entry line, verdict, kyun rakhe) aur 8 Dec 'almaari = library + librarian'; aaj picture_library mein yeh khaane nahi.
+- **Kaise use hoga:** Film stage tasveer maangne se pehle librarian se poochhta hai.
+- **Kahan use hoga:** Almaari
+- **Kahan lagega:** tools/picture_library.py + bie/brain/almaari/ + film_almaari.py
+- **Kaise call hoga:** picture_library.card(...) (line, verdict, why naye khaane) + almaari.index (naya).
+- **Kab call hoga:** Har film stage mein tasveer maangne se pehle; har verdict ke baad card par.
+- **Usse kya hoga:** Pass hui cheez dobara kaam aaye, kharcha ghate.
+- **Daayra:** Har heading
+- **Samay:** Claude ka kaam ~8 ghante (chhote kadam ka jod). Pehle ka andaaza (calendar, intezaar aur dobara kaam samet): Claude ~1 din.
+- **Kaise pata chalega:** 11.6.3a ki shelf ke har card mein line, verdict, kyun; index se naam par cheez milti hai; librarian ki report ek heading par.
+- **Saboot:** NIYAM D8; chat c037 T1643–T1647, c051 T2358 (register Baatein)
+- **Kis par tika:** —
+- **Chhote kadam** (kaise · kab):
+  1. picture_library card: line, verdict, why + tests — 2 ghante — *kaise:* tools/picture_library.py · *kab:* Agle almaari PR mein
+  2. Index: Hindi/English/Hinglish naam — 2 ghante — *kaise:* almaari index (naya) · *kab:* Card ke baad
+  3. Index se khoj + test — 1 ghanta — *kaise:* tests · *kab:* Usi PR mein
+  4. Librarian report: chahiye / hai / milta-julta — 2 ghante — *kaise:* Naya function · *kab:* Index ke baad
+  5. 11.6.3a shelf ko naye card par — 1 ghanta — *kaise:* Data · *kab:* Report ke baad
+
+#### 50. A.1 · Tasveer ka budget (ankahi 1)
+
+- **Kis cheez ke liye (lakshya se):** tasveer ka budget naap
+- **Zaroori ya kab:** zaroori
+- **Kya karna hai:** Kitaab mein ~20,000 tasveerein; plan ki image limit naapni; almaari se reuse (D8 ke andar).
+- **Kyon karna hai:** Speed.
+- **Kaise use hoga:** Ek kitaab mein kitni tasveerein, kitna kharcha, pehle se tay.
+- **Kahan use hoga:** Tasveer
+- **Kahan lagega:** vm_image, almaari
+- **Kaise call hoga:** vm_image + almaari (budget, naya).
+- **Kab call hoga:** Har tasveer maangne se pehle.
+- **Usse kya hoga:** Kharcha kaabu mein.
+- **Daayra:** Kitaab
+- **Samay:** Claude ka kaam ~1 ghanta (chhote kadam ka jod). Pehle ka andaaza (calendar, intezaar aur dobara kaam samet): Naap ~1 ghanta.
+- **Kaise pata chalega:** Image limit ka number.
+- **Saboot:** register.md ankahi 1
+- **Kis par tika:** —
+- **Chhote kadam** (kaise · kab):
+  1. Plan ki image limit naapo — 30 min — *kaise:* Codex plan ki image limit (SUMMARY usage) naapna · *kab:* Agli kitaab se pehle
+  2. Almaari reuse % — 30 min — *kaise:* Almaari se dobara istemal % (picture_library) · *kab:* Naap ke saath
+
+#### 51. 1.16 · Chitra kaarkhana: pehle sketch, phir tasveer
+
+- **Kis cheez ke liye (lakshya se):** tasveer pehli baar sahi: pehle sketch
+- **Zaroori ya kab:** zaroori
+- **Kya karna hai:** Tasveer maangne se pehle code ek kaccha sketch (jagah, hisse, rang) banaye; tasveer usi par.
+- **Kyon karna hai:** Baat hui, BIE mein nahi: tasveer line se mel nahi khaati, dobara maangni padti.
+- **Kaise use hoga:** Har nayi tasveer ek sketch se shuru hoti hai.
+- **Kahan use hoga:** Tasveer
+- **Kahan lagega:** vm_image, chhaya_board, aankh
+- **Kaise call hoga:** chhaya_board sketch → vm_image (sketch ke saath, naya).
+- **Kab call hoga:** Film stage mein, tasveer maangne se pehle.
+- **Usse kya hoga:** Tasveer pehli baar mein sahi.
+- **Daayra:** Har film
+- **Samay:** Claude ka kaam ~6 ghante (chhote kadam ka jod) + VM ~30 min. Pehle ka andaaza (calendar, intezaar aur dobara kaam samet): Claude ~1 din.
+- **Kaise pata chalega:** Tasveer dobara maangne ki ginti kam.
+- **Saboot:** register A
+- **Kis par tika:** 1.9
+- **Chhote kadam** (kaise · kab):
+  1. chhaya_board par sketch form (dibbe, teer, naam) — 1.5 ghante — *kaise:* Naya sketch roop + test · *kab:* Film stage mein tasveer maangne se pehle
+  2. Planner se sketch bharwana, ek heading par — 1.5 ghante — *kaise:* Scene-planner skill mein sketch ka kadam · *kab:* Usi PR ke baad
+  3. tools/vm_image.py ko sketch saath dena — 1 ghanta — *kaise:* Prompt ke saath sketch tasveer · *kab:* Usi PR mein
+  4. vm_image job ek heading par — VM ~30 min — *kaise:* Ek heading ki tasveerein · *kab:* Code ke baad
+  5. aankh se milan: bani tasveer sketch ke hisson se mili? — 1.5 ghante — *kaise:* aankh.parts vs sketch dibbe · *kab:* Tasveer aane ke baad
+  6. Pehle-baad naap: dobara banaayi gayi tasveerein kitni ghati — 30 min — *kaise:* Job SUMMARY se · *kab:* Usi din
+
+#### 52. A.3 · Sirf badla hua dobara bane (ankahi 4)
+
+- **Kis cheez ke liye (lakshya se):** samay: sirf badla hua dobara bane
+- **Zaroori ya kab:** zaroori
+- **Kya karna hai:** Content se cache: tasveer, awaaz, layers; form_again aur resume_from hai; awaaz ka cache poora nahi.
+- **Kyon karna hai:** Speed.
+- **Kaise use hoga:** Sirf jo badla wahi dobara bane.
+- **Kahan use hoga:** Build
+- **Kahan lagega:** film_build, studio_voice
+- **Kaise call hoga:** film_build + studio_voice (cache, naya).
+- **Kab call hoga:** Har re-build par.
+- **Usse kya hoga:** Samay aur kharcha bachta hai.
+- **Daayra:** Har film
+- **Samay:** Claude ka kaam ~3 ghante (chhote kadam ka jod). Pehle ka andaaza (calendar, intezaar aur dobara kaam samet): ~3 ghante.
+- **Kaise pata chalega:** Ek fix par rebuild ka samay.
+- **Saboot:** ankahi 4
+- **Kis par tika:** —
+- **Chhote kadam** (kaise · kab):
+  1. Awaaz ka content cache — 2 ghante — *kaise:* studio_voice: line ke text ka hash → awaaz cache · *kab:* Agle awaaz PR mein
+  2. Rebuild samay naap — 1 ghanta — *kaise:* film_build rebuild samay pehle-baad · *kab:* Cache ke baad
+
+### R3 Kitab, courses aur saancha-kit (namune jo maangein)
+
+#### 53. 6.1 · Biology ka hissa SAB 2d (Raasta 1c se pehle)
+
+- **Kis cheez ke liye (lakshya se):** Biology kitaab ke registers poore
+- **Zaroori ya kab:** zaroori
+- **Kya karna hai:** Biology ke liye: naam aur taxonomy (R6, jeev), sourced facts aur species-verified tasveer (R5, R15), Summary vs body (R8), qualifiers (R10), rang (R14).
+- **Kyon karna hai:** Biology ki poori kitaab (lakshya).
+- **Kaise use hoga:** Biology ka SAB 2d hissa (tathya, jeev, mel, rang) chale.
+- **Kahan use hoga:** Kitaab ki jaanch
+- **Kahan lagega:** tathya, jeev, mel, rang_kunji
+- **Kaise call hoga:** tathya, jeev, mel, rang_kunji (kitaab-jaanch).
+- **Kab call hoga:** Script stage se pehle har Biology chapter par.
+- **Usse kya hoga:** Writer ko kitaab ki kamiyan pehle se pata.
+- **Daayra:** Biology ke 19 chapter
+- **Samay:** Claude ka kaam ~8 ghante (chhote kadam ka jod). Pehle ka andaaza (calendar, intezaar aur dobara kaam samet): Claude ~1 din.
+- **Kaise pata chalega:** Biology ke 19 khaka ki faults ka code se pakad %.
+- **Saboot:** SAB 'When each part is needed'
+- **Kis par tika:** —
+- **Chhote kadam** (kaise · kab):
+  1. R6: jeev.py se Biology naam/taxonomy — 1.5 ghante — *kaise:* jeev.py · *kab:* Biology chapter ki script se pehle
+  2. R5: tathya.py srot wale facts — 1.5 ghante — *kaise:* tathya.py · *kab:* Usi stage mein
+  3. R5: species-verified tasveer (jeev ki pakki tasveer) — 1.5 ghante — *kaise:* jeev + almaari · *kab:* Usi stage mein
+  4. R8: mel.py Summary vs body — 1 ghanta — *kaise:* mel.py · *kab:* Usi stage mein
+  5. R10 qualifiers, R14 rang_kunji — 1.5 ghante — *kaise:* Registers · *kab:* Usi stage mein
+  6. 19 khakon ki galtiyon par pakad % — 1 ghanta — *kaise:* Naap · *kab:* Code ke baad
+
+#### 54. 6.6 · Writer ke 441 section items aur 84 asli kitaab galtiyan: script ne sach mein sambhala?
+
+- **Kis cheez ke liye (lakshya se):** kitaab ki galtiyan script ne sach mein sambhali
+- **Zaroori ya kab:** zaroori
+- **Kya karna hai:** Khaka ke jaal/galti/shart/sanvedan items aur JAANCH ki galtiyan writer tak jaati hain (x5b2 ne jaanch.json padha). Par script ne har ek ko sahi padhaya ya nahi, yeh naapa nahi. Code check: heading ke har 'galti' item par script mein sahi roop aur kitaab ka shabd (S-14); har 'jaal' par seedha saamna.
+- **Kyon karna hai:** Register tak pahunchna kaafi nahi; asar naapna (istemal ka sabak).
+- **Kaise use hoga:** Writer ke 441 items aur 84 kitaab galtiyan script mein sach mein sambhali gayin ya nahi, naap.
+- **Kahan use hoga:** Script check
+- **Kahan lagega:** tools/script_writer_check.py, kitab_jaanch.for_heading
+- **Kaise call hoga:** tools/script_writer_check.py + kitab_jaanch.for_heading.
+- **Kab call hoga:** Har script ke baad.
+- **Usse kya hoga:** Kitaab ki galti bachche tak nahi.
+- **Daayra:** Har heading
+- **Samay:** Claude ka kaam ~4 ghante (chhote kadam ka jod). Pehle ka andaaza (calendar, intezaar aur dobara kaam samet): Claude ~4 ghante.
+- **Kaise pata chalega:** Chapter 12 ki scripts par % sambhale; chhoote item ki suchi.
+- **Saboot:** books.json; x5b2 turn log
+- **Kis par tika:** —
+- **Chhote kadam** (kaise · kab):
+  1. Item → script line milaan (naam/shabd) — 2 ghante — *kaise:* tools/script_writer_check.py: kitab_jaanch item → script line milaan (naam/shabd) · *kab:* Har script ke baad
+  2. Chapter 12 ki 9 scripts par naap — 1 ghanta — *kaise:* Chapter 12 ki 9 scripts par naap · *kab:* Code ke baad
+  3. Writer ko chhoote item ka sandesh — 1 ghanta — *kaise:* Writer ko chhoote item ka sandesh (vm_claude self-check) · *kab:* Naap ke baad
+
+#### 55. 6.8 · Biology ke saanche: kaunse saanche, kitne chapter ka kaam, kis kram mein
+
+- **Kis cheez ke liye (lakshya se):** Biology ke saanche: suchi aur kram (production films code se)
+- **Zaroori ya kab:** zaroori
+- **Kya karna hai:** Pehle saanche (12.4.2) ke baad: Biology ki 19 chapter ki headings se suchi ki kaunse vigyan-model (membrane aur carriers, cell, enzyme, DNA, phool, dil, saans …) kitni headings ka kaam karte; sabse zyada kaam aane wale pehle banana.
+- **Kyon karna hai:** Production ki filmein code se tabhi jab saancha ho; ek saancha kai chapter (ROADMAP 21 Dec, track 2).
+- **Kaise use hoga:** Har nayi heading ki film pehle suchi dekh kar saancha uthati hai.
+- **Kahan use hoga:** Saancha-kit
+- **Kahan lagega:** bie/brain/saancha/ + docs (suchi)
+- **Kaise call hoga:** saancha.find(heading) (naya).
+- **Kab call hoga:** R3 mein, production se pehle.
+- **Usse kya hoga:** Film AI ka kharcha ghate, ek model kai jagah.
+- **Daayra:** Poori kitaab
+- **Samay:** Claude ka kaam ~10 ghante (chhote kadam ka jod). Pehle ka andaaza (calendar, intezaar aur dobara kaam samet): Suchi ~3 ghante; har saancha ~1–2 din.
+- **Kaise pata chalega:** Suchi mein har heading ka saancha (ya 'saancha nahi, kyun'); pehle 3 saanche bane aur jaanche.
+- **Saboot:** ROADMAP 21 Dec track 2; 2.2 ka pehla saancha
+- **Kis par tika:** 2.2, 4.3
+- **Chhote kadam** (kaise · kab):
+  1. Biology ki headings ki suchi naksha se — 1 ghanta — *kaise:* naksha.json ki headings padh kar · *kab:* 2.2 ke baad
+  2. Har heading ka saancha naam (ya nahi, kyun) — 2 ghante — *kaise:* Saancha naam ki suchi (docs) · *kab:* Suchi ke baad
+  3. Kram: kitni headings ka kaam (ginti) — 30 min — *kaise:* Ginti · *kab:* Usi din
+  4. Doosra saancha (sabse zyada kaam wala): hisse — 2 ghante — *kaise:* bie/brain/saancha/ naya saancha · *kab:* Kram ke baad
+  5. Doosra saancha: chaal aur niyam — 2 ghante — *kaise:* saancha events + hisaab · *kab:* Usi PR mein
+  6. Doosra saancha: sach jaanch + mutation test — 1.5 ghante — *kaise:* gyaan/sach + mutation · *kab:* PR se pehle
+  7. saancha.find(heading) + test — 1 ghanta — *kaise:* saancha.find + tests · *kab:* Usi PR mein
+
+#### 56. 6.7 · Jaanch library: SymPy, Pint, Z3 aur data sources
+
+- **Kis cheez ke liye (lakshya se):** jaanch library: units aur samikaran
+- **Zaroori ya kab:** zaroori
+- **Kya karna hai:** SymPy toolbox mein pinned par jaanch mein istemal nahi; Pint, Z3 nahi. Ganit, unit aur tark ki jaanch inse.
+- **Kyon karna hai:** Baat hui (register A, C), BIE mein nahi.
+- **Kaise use hoga:** Kitaab-jaanch ganit/unit ko library se pakki jaanchti hai.
+- **Kahan use hoga:** Kitaab-jaanch
+- **Kahan lagega:** ank.py, hisaab.py, gyaan.py
+- **Kaise call hoga:** ank.check_units (Pint), hisaab.solve (SymPy) (naya).
+- **Kab call hoga:** Script stage se pehle.
+- **Usse kya hoga:** Ganit ki galti code se pakdi.
+- **Daayra:** Har chapter
+- **Samay:** Claude ka kaam ~6.8 ghante (chhote kadam ka jod). Pehle ka andaaza (calendar, intezaar aur dobara kaam samet): Claude ~1 din (licence + test).
+- **Kaise pata chalega:** Unit galti Pint se pakdi; samikaran SymPy se.
+- **Saboot:** register A, C
+- **Kis par tika:** Licence (Navin)
+- **Chhote kadam** (kaise · kab):
+  1. Pint, SymPy ka licence record — 30 min — *kaise:* LICENCES · *kab:* Library lagane se pehle
+  2. ank.check_units Pint se — 2 ghante — *kaise:* ank.py · *kab:* Licence ke baad
+  3. Tests (units) — 1 ghanta — *kaise:* tests · *kab:* Usi PR mein
+  4. hisaab.solve SymPy se samikaran — 2 ghante — *kaise:* hisaab.py · *kab:* Units ke baad
+  5. Tests (samikaran) — 1 ghanta — *kaise:* tests · *kab:* Usi PR mein
+  6. Z3 ka faisla: shartein takraayein tabhi — 15 min (note) — *kaise:* Register mein · *kab:* Zaroorat dikhe tab
+
+#### 57. 6.3 · Data aur libraries (SAB 2d iii: 45)
+
+- **Kis cheez ke liye (lakshya se):** Biology ke data aur libraries licence ke saath
+- **Zaroori ya kab:** zaroori
+- **Kya karna hai:** Living-things library, PDB, gazetteer, NOAA winds, PB2002, PREM — har ek uski pehli film ke saath, licence record.
+- **Kyon karna hai:** Tasveer aur duniya sahi.
+- **Kaise use hoga:** Data aur libraries (45) licence ke saath almaari mein.
+- **Kahan use hoga:** Almaari
+- **Kahan lagega:** bie/toolbox/licence_policy.json, almaari
+- **Kaise call hoga:** bie/toolbox/licence_policy.json + almaari.
+- **Kab call hoga:** Jab subject ko us data ki zaroorat ho.
+- **Usse kya hoga:** Sahi data se sahi graph/naksha.
+- **Daayra:** Subject ke hisaab se
+- **Samay:** Claude ka kaam ~2.5 ghante (chhote kadam ka jod) + VM ~40 min. Pehle ka andaaza (calendar, intezaar aur dobara kaam samet): Har source ~2–4 ghante.
+- **Kaise pata chalega:** Licence record + ek film.
+- **Saboot:** SAB 2d iii
+- **Kis par tika:** Navin: India boundary source
+- **Chhote kadam** (kaise · kab):
+  1. Srot ka licence record (licence_policy.json) — 30 min — *kaise:* bie/toolbox · *kab:* Data lene se pehle
+  2. Almaari mein jodna + LICENCES.json — 1.5 ghante — *kaise:* bie/brain/almaari · *kab:* Licence ke baad
+  3. Test: licence ke bina almaari entry na jude — 30 min — *kaise:* tests · *kab:* Usi PR mein
+  4. Us data wali pehli film — VM ~40 min — *kaise:* Film job · *kab:* PR ke baad
+
+#### 58. 6.4 · Courses ko (a)–(d) tak
+
+- **Kis cheez ke liye (lakshya se):** courses se wahi jo namune maangein
+- **Zaroori ya kab:** zaroori
+- **Kya karna hai:** Checklist ke 4 pehle: VCD (saliency → hierarchy check?), DL4CV (behtar model aaye to CLIP dobara), Geometric Algorithms (label/arrow live), Computer Graphics (saancha-kit ka 3D/2.5D); phir Learner-Centric STEM (galatfahmi), Interactive Games, Software Testing, KR&R, IR, Compiler Design (chhaya → form compiler).
+- **Kyon karna hai:** Research hamesha (17 Dec); har seekh naapi jaaye.
+- **Kaise use hoga:** Courses ke (a)–(d) sawaal (Application, Innovation, Invention) poore.
+- **Kahan use hoga:** Research
+- **Kahan lagega:** SEEKH_LOG register
+- **Kaise call hoga:** SEEKH_LOG register.
+- **Kab call hoga:** Research ke waqt.
+- **Usse kya hoga:** Nayi seekh BIE mein.
+- **Daayra:** BIE
+- **Samay:** Claude ka kaam ~5.5 ghante (chhote kadam ka jod). Pehle ka andaaza (calendar, intezaar aur dobara kaam samet): Har course ~1–2 din (kaam ke saath, jahan kadam ko chahiye).
+- **Kaise pata chalega:** Har course ke A/I/I + experiments + parked list.
+- **Saboot:** SUCHI.md 18 Dec
+- **Kis par tika:** —
+- **Chhote kadam** (kaise · kab):
+  1. Course ke teen sawaal (Application, Innovation, Invention) — 1 ghanta — *kaise:* SEEKH register · *kab:* Jab namuna us course ka kaam maange
+  2. Course ke 2–3 kaam ke lecture padhna — 2 ghante — *kaise:* Lecture list · *kab:* Sawaalon ke baad
+  3. Sabse chhota experiment — 2 ghante — *kaise:* Script/demo · *kab:* Padhne ke baad
+  4. Naap + register entry (fail bhi) — 30 min — *kaise:* SEEKH_LOG · *kab:* Experiment ke baad
+
+#### 59. A.2 · Awaaz ka budget aur uchcharan-kosh (ankahi 2)
+
+- **Kis cheez ke liye (lakshya se):** awaaz: uchcharan-kosh aur samay
+- **Zaroori ya kab:** zaroori
+- **Kya karna hai:** ~90 ghante narration ek kitaab; uchharan.py hai (ek chapter); kosh ko kitaab bhar mein.
+- **Kyon karna hai:** L7.
+- **Kaise use hoga:** Awaaz ka budget aur uchcharan-kosh.
+- **Kahan use hoga:** Awaaz
+- **Kahan lagega:** uchharan.py
+- **Kaise call hoga:** uchharan.py.
+- **Kab call hoga:** Awaaz banane se pehle.
+- **Usse kya hoga:** Sahi uchcharan, kaabu mein kharcha.
+- **Daayra:** Kitaab
+- **Samay:** Claude ka kaam ~3 ghante (chhote kadam ka jod). Pehle ka andaaza (calendar, intezaar aur dobara kaam samet): ~3 ghante.
+- **Kaise pata chalega:** Kitaab ka kosh.
+- **Saboot:** ankahi 2
+- **Kis par tika:** —
+- **Chhote kadam** (kaise · kab):
+  1. Uchharan-kosh kitaab bhar mein — 2 ghante — *kaise:* uchharan.py: kitaab bhar ka uchcharan-kosh · *kab:* Awaaz banane se pehle
+  2. 90 ghante narration ka samay/kharcha — 1 ghanta — *kaise:* 90 ghante narration ka samay/kharcha andaaza (VM voice) · *kab:* Kosh ke baad
+
+#### 60. A.5 · Model badle to entry test (ankahi 13)
+
+- **Kis cheez ke liye (lakshya se):** model ya plan badle to entry test
+- **Zaroori ya kab:** zaroori
+- **Kya karna hai:** Claude/Codex ka version badle to golden heading par entry test dobara.
+- **Kyon karna hai:** Quality na gire.
+- **Kaise use hoga:** Model badle to ek entry test pehle.
+- **Kahan use hoga:** Brain
+- **Kahan lagega:** film_brain, tests
+- **Kaise call hoga:** film_brain + tests.
+- **Kab call hoga:** Model badalne se pehle.
+- **Usse kya hoga:** Naye model se quality nahi girti.
+- **Daayra:** Har model badlaav
+- **Samay:** Claude ka kaam ~3 ghante (chhote kadam ka jod). Pehle ka andaaza (calendar, intezaar aur dobara kaam samet): ~3 ghante.
+- **Kaise pata chalega:** Entry test ka number.
+- **Saboot:** ankahi 13
+- **Kis par tika:** —
+- **Chhote kadam** (kaise · kab):
+  1. Golden heading entry test script — 2 ghante — *kaise:* Golden heading entry test script (film_brain par) · *kab:* Model badalne se pehle
+  2. Model badlav par chalana — 1 ghanta — *kaise:* Naye model/plan par wahi test chalana · *kab:* Har model badlaav par
+
+### Z Safai: jo bana par nahi chala, jodo ya hatao
+
+#### 61. 5.1 · Script stage ke registers chalne ka saboot
+
+- **Kis cheez ke liye (lakshya se):** script ke registers sach mein chalte hain
+- **Zaroori ya kab:** zaroori
+- **Kya karna hai:** ank, kitab_jaanch, mel, naam, taaza, tathya, jeev, ganit, reading: script job chale to ISTEMAL mein dikhen; na dikhen to wire.
+- **Kyon karna hai:** Navin, 21 Dec: "jab wo use hi na kare system".
+- **Kaise use hoga:** Script stage ke register (kitaab-jaanch) sach mein chale, uska saboot.
+- **Kahan use hoga:** Script
+- **Kahan lagega:** vm_claude.write_jaanch, script_writer_check
+- **Kaise call hoga:** vm_claude.write_jaanch + script_writer_check.
+- **Kab call hoga:** Har script job par.
+- **Usse kya hoga:** Jaanch likhi par chali nahi wali baat khatam.
+- **Daayra:** Har chapter
+- **Samay:** Claude ka kaam ~1.4 ghante (chhote kadam ka jod). Pehle ka andaaza (calendar, intezaar aur dobara kaam samet): Ek script job ke baad ~30 min jaanch.
+- **Kaise pata chalega:** ISTEMAL: in files ke functions chale.
+- **Saboot:** Istemal: 82 brain files 0
+- **Kis par tika:** 0.3
+- **Chhote kadam** (kaise · kab):
+  1. Ek script job ke baad ISTEMAL padho — 15 min — *kaise:* Ek script job ke baad ISTEMAL (tools/istemal.py) padhna: kitab_jaanch chala? · *kab:* Agli script job ke baad
+  2. Na chale register ko wire (vm_claude/script_writer_check) — 1 ghanta har ek — *kaise:* Na chala register vm_claude.write_jaanch / script_writer_check mein jodna · *kab:* ISTEMAL padhne ke baad
+  3. Register mein haal badlo — 10 min — *kaise:* Register mein haal badalna (docs PR) · *kab:* Wire hone ke baad
+
+#### 62. 5.4 · Samajh stage ka purana loop (understanding, naksha, lesson, soul, explanations, level, prerequisites, runner, cards)
+
+- **Kis cheez ke liye (lakshya se):** samajh stage ka purana loop: chalao ya hatao
+- **Zaroori ya kab:** zaroori
+- **Kya karna hai:** Naya chapter (12 ke baad 13) ka understand + naksha chale to istemal; lesson.py (purani script) retire; explanations library ko naye writer se jodna (misaal dobara, token bache).
+- **Kyon karna hai:** Naye chapter ka pehla kadam bina gap.
+- **Kaise use hoga:** Samajh stage ka purana loop (understanding, naksha, lesson...) ka faisla.
+- **Kahan use hoga:** Samajh
+- **Kahan lagega:** understanding.py, studio_naksha.py, explanations.py
+- **Kaise call hoga:** understanding.py + studio_naksha.py + explanations.py.
+- **Kab call hoga:** Ek baar.
+- **Usse kya hoga:** Purana kaam ya to nayi raah mein, ya retire.
+- **Daayra:** Har chapter
+- **Samay:** Claude ka kaam ~2.5 ghante (chhote kadam ka jod) + VM ~1 ghanta. Pehle ka andaaza (calendar, intezaar aur dobara kaam samet): Claude ~3 ghante.
+- **Kaise pata chalega:** Chapter 13 ka naksha ISTEMAL ke saath.
+- **Saboot:** Istemal
+- **Kis par tika:** 0.3
+- **Chhote kadam** (kaise · kab):
+  1. Chapter 13 ka understand + naksha job — VM 1 ghanta — *kaise:* Chapter 13 par understand + naksha VM job (purana loop sach mein chalta?) · *kab:* Naye chapter ke shuru mein
+  2. lesson.py retire note — 30 min — *kaise:* lesson.py par retired note · *kab:* Navin ke faisle ke baad
+  3. explanations library naye writer se — 2 ghante — *kaise:* explanations library naye writer ko dena (skill ke raaste) · *kab:* Job ke baad
+
+#### 63. 5.2 · Purana dikhane ka engine (Oct–Nov) ka faisla
+
+- **Kis cheez ke liye (lakshya se):** purana dikhane ka engine: ek raasta
+- **Zaroori ya kab:** zaroori
+- **Kya karna hai:** canvas, canvas_director, video/* (showplan, world, saanche, box_rules, shown_said, screen_text, text_audit, timing, narration, render), visual_thinking, visual, director, shots, show_director, show_writers, coverage, look: saancha-kit mein reuse (box rule, saanche manifest, econ_graph, models3d) ya 'retired' note (TARAZU jaisa, code saboot ki tarah rahe).
+- **Kyon karna hai:** Ek BIE, do raaste nahi (CLAUDE.md reuse, do not duplicate).
+- **Kaise use hoga:** Purane dikhane ke engine (Oct–Nov) ka faisla: rakho, jodo ya retire.
+- **Kahan use hoga:** Neev
+- **Kahan lagega:** docs/roadmap/TARAZU.md, engines.RETIRED_MODULES
+- **Kaise call hoga:** docs/roadmap/TARAZU.md + engines.RETIRED_MODULES.
+- **Kab call hoga:** Ek baar, Navin ke faisle ke baad.
+- **Usse kya hoga:** Code saaf; do raaste nahi.
+- **Daayra:** Poora BIE
+- **Samay:** Claude ka kaam ~3 ghante (chhote kadam ka jod). Pehle ka andaaza (calendar, intezaar aur dobara kaam samet): Claude ~3 ghante (har file ka faisla + note).
+- **Kaise pata chalega:** Har file ka haal: live / reuse / retired.
+- **Saboot:** Istemal
+- **Kis par tika:** 2.2
+- **Chhote kadam** (kaise · kab):
+  1. Har file ka live/reuse/retired faisla — 2 ghante — *kaise:* Har purani dikhane wali file: live / reuse / retired (TARAZU ke hisaab se) · *kab:* Navin ke faisle ke baad, ek baar
+  2. TARAZU + engines.RETIRED_MODULES note — 1 ghanta — *kaise:* TARAZU.md + engines.RETIRED_MODULES mein note · *kab:* Faisle ke turant baad
+
+#### 64. 5.3 · Purane game aur notes rasta
+
+- **Kis cheez ke liye (lakshya se):** purane game aur notes: ek raasta
+- **Zaroori ya kab:** zaroori
+- **Kya karna hai:** game.py, game_build, game_runtime, game_levels, studio_game, notes, notes_render, notes_pages: khel aur naye Living Book mein jo kaam ka ho (teen gehraai, source pages, latest update) le lo, baaki retired note.
+- **Kyon karna hai:** Do runtimes nahi (TARAZU).
+- **Kaise use hoga:** Purane game aur notes raaste ka faisla.
+- **Kahan use hoga:** Game, notes
+- **Kahan lagega:** khel.py, studio_book.py
+- **Kaise call hoga:** khel.py + studio_book.py.
+- **Kab call hoga:** Ek baar.
+- **Usse kya hoga:** Ek hi game aur notes raasta.
+- **Daayra:** Poora BIE
+- **Samay:** Claude ka kaam ~2 ghante (chhote kadam ka jod). Pehle ka andaaza (calendar, intezaar aur dobara kaam samet): Claude ~2 ghante.
+- **Kaise pata chalega:** Har file ka haal.
+- **Saboot:** Istemal; TARAZU
+- **Kis par tika:** 2.4, 2.5
+- **Chhote kadam** (kaise · kab):
+  1. Purane game/notes se kaam ki cheez (teen gehraai, source pages) — 1 ghanta — *kaise:* Purane game/notes se kaam ki cheez (teen gehraai, source pages) nikal kar naye mein · *kab:* Ek baar, safai ke din
+  2. Baaki retired note — 1 ghanta — *kaise:* Baaki files par retired note + TARAZU · *kab:* Navin ke faisle ke baad
+
+#### 65. 5.5 · Chhoti cheezein: graph_data, part_bend, film_review, dikhana, band, cost, PYQ lab
+
+- **Kis cheez ke liye (lakshya se):** chhoti purani files ka faisla
+- **Zaroori ya kab:** zaroori
+- **Kya karna hai:** graph_data (pehli graph heading par saboot), part_bend (pehli khulne-band hone wali line), film_review aur dikhana (retire: film_look aur chhaya ne jagah li), band (challenge par), cost (token guard mein badlo), PYQ lab (question bank 2.8).
+- **Kyon karna hai:** Har file ka saaf haal.
+- **Kaise use hoga:** Chhoti cheezein (graph_data bug, part_bend, film_review...) theek ya retire.
+- **Kahan use hoga:** Sab
+- **Kahan lagega:** —
+- **Kaise call hoga:** Har file ka apna PR.
+- **Kab call hoga:** Jab us hisse ki zaroorat ho, ya safai ke din.
+- **Usse kya hoga:** Chhupe bug band.
+- **Daayra:** Poora BIE
+- **Samay:** Claude ka kaam ~2 ghante (chhote kadam ka jod). Pehle ka andaaza (calendar, intezaar aur dobara kaam samet): Claude ~2 ghante.
+- **Kaise pata chalega:** Register mein haal badla.
+- **Saboot:** Istemal
+- **Kis par tika:** —
+- **Chhote kadam** (kaise · kab):
+  1. Har chhoti file ka faisla (graph_data, part_bend, film_review, dikhana, band, cost, PYQ) — 2 ghante — *kaise:* Har chhoti file (graph_data, part_bend, film_review, dikhana, band, cost, PYQ) ka faisla, har ek ka chhota PR · *kab:* Jab us hisse ki zaroorat ho, ya safai ke din
+
+#### 66. 5.6 · 22 functions jinhe koi nahi bulata, 61 jinhe sirf tests bulate
+
+- **Kis cheez ke liye (lakshya se):** bina bulaye functions ka faisla
+- **Zaroori ya kab:** zaroori
+- **Kya karna hai:** 22 Dec ki import se pakki callers jaanch (callers2.json: import, object ka method, getattr, program ki tarah chalana; naam ka andaaza nahi): 22 functions ko koi code ya test nahi bulata (showplan Recorder.face, econ_graph 4, rasayan _smiles_one aur repairs, gyaan.film, vm_studio.story_tweens, game_build.run_game_build …); 61 ko sirf tests bulate (econ_graph ke 21 graph auzaar, rulebook ke 3, fake ke 3, assets licence ke 3 …). Har ek padhkar: rakho (test ya kaam se jodo) ya hatao (retired note).
+- **Kyon karna hai:** Mara code dhoondhna aur saaf haal (Navin: 'jab wo use hi na kare system').
+- **Kaise use hoga:** Jinhe koi nahi bulata woh 22 functions, aur sirf tests wale 61: jodo, rakho ya hatao.
+- **Kahan use hoga:** Neev
+- **Kahan lagega:** register ka callers2.json aur nobody.json; har file
+- **Kaise call hoga:** register ka callers2.json / nobody.json se suchi; har file ka PR.
+- **Kab call hoga:** Safai ke din; naya kaam usi file mein ho tab.
+- **Usse kya hoga:** Murda code kam.
+- **Daayra:** Poora BIE
+- **Samay:** Claude ka kaam ~1.5 ghante (chhote kadam ka jod). Pehle ka andaaza (calendar, intezaar aur dobara kaam samet): Claude ~1.5 ghante.
+- **Kaise pata chalega:** 22 + 61 ka haal: juda, test ke saath rakha, ya retired.
+- **Saboot:** callers2.json (22 Dec, import se)
+- **Kis par tika:** 5.2
+- **Chhote kadam** (kaise · kab):
+  1. 22 bina bulaye functions file-wise padho — 40 min — *kaise:* Register ke 'Function' tab mein 'koi nahi bulata' filter: 22 functions file-wise padhna · *kab:* Safai ke din
+  2. 61 sirf-test wale: production mein kahan lagne the, dekho — 30 min — *kaise:* 61 sirf-test wale: production mein kahan lagne the (PR ka maksad dekh kar) · *kab:* Usi din
+  3. Har ek ka faisla: jodo / rakho / retired note — 20 min — *kaise:* Har ek: jodo / rakho / retired note (Navin ko card jahan hatana) · *kab:* Padhne ke baad
+
+#### 67. 5.7 · Purane Sections 1–18 ke 26 packages: TARAZU ke faisle aaj ke hisaab se
+
+- **Kis cheez ke liye (lakshya se):** purane Sections 1–18 ka faisla
+- **Zaroori ya kab:** zaroori
+- **Kya karna hai:** TARAZU (Oct) ne har section ka faisla diya (use/extend/replace/retire, Tasks 044–052). Aaj kaam naye raaste (VM Claude + bie/brain) se hota hai; purane packages mein se sirf model_gateway (12 functions) runs mein chala; 9 packages ko brain/tools bulate hain (evaluation 15, toolbox 15, model_gateway 12, compiler 5 …). Har package: TARAZU ka faisla abhi bhi sahi? naya faisla likho.
+- **Kyon karna hai:** Ek BIE, do raaste nahi; 1,777 purani files ka saaf haal.
+- **Kaise use hoga:** Purane 26 packages ka aaj ke hisaab se faisla.
+- **Kahan use hoga:** Neev
+- **Kahan lagega:** docs/roadmap/TARAZU.md, register ka 'Purana BIE' tab
+- **Kaise call hoga:** TARAZU.md + register ka 'Purana BIE' tab.
+- **Kab call hoga:** Ek baar, Navin ke faisle ke baad.
+- **Usse kya hoga:** Purana BIE ka saaf haal.
+- **Daayra:** Poora BIE
+- **Samay:** Claude ka kaam ~4 ghante (chhote kadam ka jod). Pehle ka andaaza (calendar, intezaar aur dobara kaam samet): Claude ~4 ghante (padhkar); Navin ka faisla jahan retire ho.
+- **Kaise pata chalega:** 26 packages ka naya faisla TARAZU mein (docs PR).
+- **Saboot:** oldbie.json (22 Dec)
+- **Kis par tika:** 5.2
+- **Chhote kadam** (kaise · kab):
+  1. Har package: aaj kaun bulata, CI kaunsa — ho gaya (register) — *kaise:* inv2/oldbie.py ne har package ka aaj ka caller aur CI nikala · *kab:* Ho chuka (22 Dec)
+  2. TARAZU faisle se tulna — 2 ghante — *kaise:* TARAZU ke purane faisle se tulna · *kab:* Ek baar
+  3. Naya faisla + Navin ke liye card jahan retire — 1.5 ghante — *kaise:* Naya faisla; retire wale par Navin ko card · *kab:* Tulna ke baad
+  4. Docs PR — 30 min — *kaise:* Docs PR (TARAZU + register) · *kab:* Faisle ke baad
+
+#### 68. 5.8 · graph_data ka galat curve (temperature → Biology curve)
+
+- **Kis cheez ke liye (lakshya se):** graph ki galat curve (doosre vishay se pehle)
+- **Zaroori ya kab:** zaroori
+- **Kya karna hai:** graph_data.find 'temperature' shabd dekh kar Biology ka temperature curve chun leta hai; Astra ka point4.patch laga nahi. Shabd ke saath subject aur line ka arth bhi dekhe.
+- **Kyon karna hai:** Galat graph bachche ko galat sikhata hai; Astra ne 17 Dec ko pakda, abhi bhi BIE mein.
+- **Kaise use hoga:** Film mein jab line ko graph chahiye, sahi curve chuna jaata hai.
+- **Kahan use hoga:** Film (graph)
+- **Kahan lagega:** bie/brain/graph_data.py (find)
+- **Kaise call hoga:** graph_data.find(line, subject) (subject naya).
+- **Kab call hoga:** Film form mein, graph wali line par.
+- **Usse kya hoga:** Galat curve band.
+- **Daayra:** Har film jismein graph
+- **Samay:** Claude ka kaam ~1 ghanta (chhote kadam ka jod). Pehle ka andaaza (calendar, intezaar aur dobara kaam samet): Claude ~1 ghanta (test + sudhaar).
+- **Kaise pata chalega:** Test: Physics line 'temperature' par Biology curve nahi.
+- **Saboot:** Astra point 4; register A (22 Dec code jaanch)
+- **Kis par tika:** —
+- **Chhote kadam** (kaise · kab):
+  1. Test likho (galat curve wala case) — 20 min — *kaise:* Test: 'temperature' line par Biology curve na chune · *kab:* Code se pehle
+  2. find mein subject + line ka arth — 30 min — *kaise:* graph_data.find(line, subject): vishay aur line ka arth dono · *kab:* Film form mein, graph wali line par
+  3. Pass outputs dobara — 10 min — *kaise:* tools/passed_outputs.py · *kab:* PR merge se pehle
+
+### R4 Doosre vishay: 2-2 chapter (disha ke liye)
+
+#### 69. 6.2 · Line kinds per subject (SAB 2d iv: 936) chhaya ke sawaalon mein
+
+- **Kis cheez ke liye (lakshya se):** har vishay ki line kismein
+- **Zaroori ya kab:** zaroori
+- **Kya karna hai:** Har subject ke pehle chapter se pehle uske kinds (asli niyam, hisaab chakra, andaaza, jagah ki soch …) sawaal-suchi mein aur film code mein, uske golden heading par test.
+- **Kyon karna hai:** Doosre subjects (L6).
+- **Kaise use hoga:** Har subject ke line kinds chhaya ke sawaalon mein.
+- **Kahan use hoga:** Chhaya
+- **Kahan lagega:** sawaal_suchi.json, chhaya_film
+- **Kaise call hoga:** sawaal_suchi.json + chhaya_film.
+- **Kab call hoga:** Tags stage mein, naye subject par.
+- **Usse kya hoga:** Physics/Chemistry ki lines bhi sahi dikhti hain.
+- **Daayra:** Har subject
+- **Samay:** Claude ka kaam ~9.5 ghante (chhote kadam ka jod). Pehle ka andaaza (calendar, intezaar aur dobara kaam samet): Har subject ~1–2 din.
+- **Kaise pata chalega:** Golden heading paas.
+- **Saboot:** SAB 2d iv
+- **Kis par tika:** Charan 7
+- **Chhote kadam** (kaise · kab):
+  1. Subject ke line kinds (SAB 2d iv) sawaal_suchi.json mein — 2 ghante — *kaise:* Schema · *kab:* Naye subject ki pehli heading se pehle
+  2. Kinds ke saanche suchi (kaunsa kind kaise dikhe) — 2 ghante — *kaise:* visual_verbs + saanche · *kab:* Kinds ke baad
+  3. chhaya_film mein pehle 3 kinds — 2 ghante — *kaise:* Writer · *kab:* Suchi ke baad
+  4. Baaki kinds — 2 ghante (har 3 kinds) — *kaise:* Writer · *kab:* Usi hafte
+  5. Us subject ki golden heading par test — 1.5 ghante — *kaise:* tests · *kab:* Code ke baad
+
+#### 70. 6.5 · Khaka ke 172 auzaar jo ab bhi MISSING
+
+- **Kis cheez ke liye (lakshya se):** khake ke MISSING auzaar vishay ke kram mein
+- **Zaroori ya kab:** zaroori
+- **Kya karna hai:** Khaka ke 321 tools mein 172 'MISSING' the aur unke naam ka code baad mein nahi mila; 95 ke milte-julte code bane (poore hain ya nahi, jaanchna baaki). Subject aur TAIYAARI kram se: engine (2a/2b), check (2d ii), data (2d iii).
+- **Kyon karna hai:** Kitaab ka har auzaar ya to bane ya saaf kaaran se ruke.
+- **Kaise use hoga:** 172 MISSING auzaar mein se zaroori wale banana.
+- **Kahan use hoga:** Kitaab + film engines
+- **Kahan lagega:** register ka 'Kitaab ke item' tab (T)
+- **Kaise call hoga:** register 'Kitaab ke item' (T) se suchi; har auzaar ka PR.
+- **Kab call hoga:** Jab chapter ko us auzaar ki zaroorat ho.
+- **Usse kya hoga:** Kitaab ki har cheez dikhane ka auzaar.
+- **Daayra:** Har subject
+- **Samay:** Claude ka kaam ~3.5 ghante (chhote kadam ka jod). Pehle ka andaaza (calendar, intezaar aur dobara kaam samet): Padhkar baantna ~3 ghante; banana subject ke saath (Charan 7).
+- **Kaise pata chalega:** 172 ki suchi: kab, kis chapter ke saath.
+- **Saboot:** books.json (22 Dec)
+- **Kis par tika:** Charan 7
+- **Chhote kadam** (kaise · kab):
+  1. 95 'milte-julte' ko jaancho: sach mein poora? — 2 ghante — *kaise:* Register ke 'Kitaab ke item' (T) tab mein 95 'milte-julte' auzaar ko code se jaanchna · *kab:* Safai ke din
+  2. 172 ko subject + TAIYAARI kram mein — 1 ghanta — *kaise:* 172 MISSING ko subject + TAIYAARI kram mein lagana · *kab:* Jaanch ke baad
+  3. Har subject ke pehle chapter ki suchi mein — 30 min — *kaise:* Har subject ke pehle chapter ki zaroorat suchi mein daalna · *kab:* Kram ke baad
+
+#### 71. 7.1 · Physics: graph aur asli niyam se chalti cheezein
+
+- **Kis cheez ke liye (lakshya se):** Physics ki disha
+- **Zaroori ya kab:** zaroori
+- **Kya karna hai:** Physics ke 2 chapter (Navin chunenge): bridge ke graph/wave/orbit blocks film mein, N-sim (gend, gaadi, takkar) ka pehla engine, N-vec (teer aur bal), ank engine.
+- **Kyon karna hai:** Disha saaf ho (ROADMAP 21 Dec point 3); TAIYAARI: Physics 11% → 37% bridge ke baad.
+- **Kaise use hoga:** Physics: graph aur asli niyam se chalti cheezein.
+- **Kahan use hoga:** Subject engines
+- **Kahan lagega:** film_bridge, naya sim engine, ank.py
+- **Kaise call hoga:** film_bridge + sim engine (naya) + ank.py.
+- **Kab call hoga:** Physics chapter ki film mein.
+- **Usse kya hoga:** Physics bhi sahi chalti hai.
+- **Daayra:** Physics
+- **Samay:** Claude ka kaam ~12 ghante (chhote kadam ka jod) + Navin ka samay. Pehle ka andaaza (calendar, intezaar aur dobara kaam samet): ~1 hafta (engine + golden heading).
+- **Kaise pata chalega:** Golden heading paas.
+- **Saboot:** TAIYAARI
+- **Kis par tika:** Charan 2
+- **Chhote kadam** (kaise · kab):
+  1. Navin 2 Physics chapter chunein — Navin — *kaise:* Card · *kab:* R4 shuru
+  2. film_bridge: graph block film mein — 2 ghante — *kaise:* film_bridge · *kab:* Chunav ke baad
+  3. film_bridge: wave/orbit blocks — 2 ghante — *kaise:* film_bridge · *kab:* Usi PR mein
+  4. N-sim: asli niyam se chaal ka dhaancha — 2 ghante — *kaise:* Naya engine · *kab:* Bridge ke baad
+  5. N-sim: pehla niyam (gati) + test — 2 ghante — *kaise:* Engine · *kab:* Usi PR mein
+  6. N-vec + ank (vector, unit) — 2 ghante — *kaise:* ank.py · *kab:* Engine ke saath
+  7. Claude ka namuna: Physics ki ek heading — 2 ghante — *kaise:* Labelled demo · *kab:* Engine ke baad
+  8. Navin ka verdict (Physics namuna) — Navin — *kaise:* Card · *kab:* Namune ke baad
+
+#### 72. 7.2 · Chemistry: banawat aur reaction
+
+- **Kis cheez ke liye (lakshya se):** Chemistry ki disha
+- **Zaroori ya kab:** zaroori
+- **Kya karna hai:** N-chem (Lewis, orbital, VSEPR, curly arrow — pyq_chem ka reuse), molecule_hisaab ka poora use, rasayan naam.
+- **Kyon karna hai:** TAIYAARI: Chemistry 23% → 60%.
+- **Kaise use hoga:** Chemistry: banawat aur reaction sahi.
+- **Kahan use hoga:** Subject engines
+- **Kahan lagega:** pyq_chem, molecule_real, molecule_hisaab
+- **Kaise call hoga:** pyq_chem + molecule_real + molecule_hisaab.
+- **Kab call hoga:** Chemistry chapter ki film mein.
+- **Usse kya hoga:** Reaction screen par sach.
+- **Daayra:** Chemistry
+- **Samay:** Claude ka kaam ~10 ghante (chhote kadam ka jod) + Navin ka samay. Pehle ka andaaza (calendar, intezaar aur dobara kaam samet): ~1 hafta.
+- **Kaise pata chalega:** Golden heading paas.
+- **Saboot:** TAIYAARI
+- **Kis par tika:** Charan 2
+- **Chhote kadam** (kaise · kab):
+  1. pyq_chem se Lewis structure ka block — 2 ghante — *kaise:* pyq_chem · *kab:* Chemistry chapter se pehle
+  2. VSEPR aakaar — 2 ghante — *kaise:* molecule_real · *kab:* Usi PR mein
+  3. Curly arrow chaal — 2 ghante — *kaise:* chhaya_film · *kab:* Usi PR mein
+  4. molecule_hisaab: reaction balance poora — 2 ghante — *kaise:* molecule_hisaab · *kab:* Usi hafte
+  5. Claude ka namuna: Chemistry ki ek heading — 2 ghante — *kaise:* Labelled demo · *kab:* Code ke baad
+  6. Navin ka verdict (Chemistry namuna) — Navin — *kaise:* Card · *kab:* Namune ke baad
+
+#### 73. 7.3 · Geography: naksha aur hawa-paani
+
+- **Kis cheez ke liye (lakshya se):** Geography ki disha
+- **Zaroori ya kab:** zaroori
+- **Kya karna hai:** N-imap (Bharat ka naksha — boundary source Navin ka faisla), N-atmos, N-land.
+- **Kyon karna hai:** TAIYAARI: Geography 24% → 51%.
+- **Kaise use hoga:** Geography: naksha aur hawa-paani.
+- **Kahan use hoga:** Subject engines
+- **Kahan lagega:** toolbox geo blocks
+- **Kaise call hoga:** toolbox geo blocks (+ data).
+- **Kab call hoga:** Geography chapter ki film mein.
+- **Usse kya hoga:** Naksha sahi data se.
+- **Daayra:** Geography
+- **Samay:** Claude ka kaam ~10 ghante (chhote kadam ka jod) + Navin ka samay. Pehle ka andaaza (calendar, intezaar aur dobara kaam samet): ~1 hafta.
+- **Kaise pata chalega:** Golden heading paas.
+- **Saboot:** TAIYAARI
+- **Kis par tika:** Navin: Survey of India source
+- **Chhote kadam** (kaise · kab):
+  1. India boundary srot Navin tay karein — Navin — *kaise:* Card (licence) · *kab:* Geography chapter se pehle
+  2. N-imap: naksha ka dhaancha — 2 ghante — *kaise:* Naya engine · *kab:* Srot ke baad
+  3. N-imap: jagah aur naam — 2 ghante — *kaise:* Engine · *kab:* Usi PR mein
+  4. N-atmos: hawa ki chaal — 2 ghante — *kaise:* Engine · *kab:* Naksha ke baad
+  5. N-land: zameen ki parat — 2 ghante — *kaise:* Engine · *kab:* Usi hafte
+  6. Claude ka namuna: Geography ki ek heading — 2 ghante — *kaise:* Labelled demo · *kab:* Engine ke baad
+  7. Navin ka verdict (Geography namuna) — Navin — *kaise:* Card · *kab:* Namune ke baad
+
+#### 74. 7.4 · Baaki vishay (economics, itihaas, polity, maths) aur har vishay ki 'padhane ki kitaab'
+
+- **Kis cheez ke liye (lakshya se):** baaki vishay ki disha
+- **Zaroori ya kab:** zaroori
+- **Kya karna hai:** Physics, Chemistry, Geography (7.1–7.3) ke baad: har vishay ka golden, apni game duniya aur mechanisms, kahani duniya (kirdaar, kankaal haddi-jod, asli logon ke chehre ka niyam), aur 3 Nov ki 'padhane ki kitaab' (book map, 1–2 chapter scene plan, saanche, game plan, notes saancha, process file).
+- **Kyon karna hai:** Vision class 1 se PG tak, har vishay; abhi sirf Biology.
+- **Kaise use hoga:** Naye vishay ki pehli heading par Claude namuna, phir BIE ke stage.
+- **Kahan use hoga:** Sab hisse (naya vishay)
+- **Kahan lagega:** skills (script, planner, khel) + chhaya_film + khel.py + naya kankaal tool
+- **Kaise call hoga:** VM jobs (script, tags, film, khel) us vishay ke skill ke saath.
+- **Kab call hoga:** Charan 7 mein, Biology ke namune pass hone ke baad.
+- **Usse kya hoga:** BIE ek vishay ka nahi, sab vishayon ka.
+- **Daayra:** Har naya vishay
+- **Samay:** Claude ka kaam ~11.5 ghante (chhote kadam ka jod) + Navin ka samay. Pehle ka andaaza (calendar, intezaar aur dobara kaam samet): Har vishay 1–2 hafte (Navin ke chune 2 chapter).
+- **Kaise pata chalega:** Har vishay ka ek golden heading Navin pass kare; us vishay ki padhane ki kitaab repo mein.
+- **Saboot:** 3 Nov AGREEMENT 2.7, Oct vision, 14 Dec ROADMAP, 29 Nov director niyam (register Baatein)
+- **Kis par tika:** 7.1–7.3; Navin ka vishay chunav
+- **Chhote kadam** (kaise · kab):
+  1. Navin vishay aur 2 chapter chunein — Navin — *kaise:* Card · *kab:* R4 mein, 7.1–7.3 ke baad
+  2. Us vishay ki line kismein (6.2 se) — 2 ghante — *kaise:* sawaal_suchi · *kab:* Chunav ke baad
+  3. Kahani duniya: kankaal tool, jod par pixel ghumana — 2 ghante — *kaise:* Naya tool · *kab:* Kahani wali pehli line se pehle
+  4. Kankaal tool test + ek kirdaar — 1.5 ghante — *kaise:* tests · *kab:* Usi PR mein
+  5. Game duniya aur mechanisms — 2 ghante — *kaise:* khel_world · *kab:* Golden se pehle
+  6. Claude ka namuna: us vishay ki ek heading — 2 ghante — *kaise:* Labelled demo · *kab:* Code ke baad
+  7. Navin ka verdict (us vishay namuna) — Navin — *kaise:* Card · *kab:* Namune ke baad
+  8. Padhane ki kitaab likhna — 2 ghante — *kaise:* docs/vision · *kab:* Golden pass hone par
+
+### R5 Production: Biology poori kitaab
+
+#### 75. 9.3 · Suraksha aur backup production se pehle: Phase 4 suchi, nateejon ka alag repo, disaster recovery
+
+- **Kis cheez ke liye (lakshya se):** production se pehle suraksha aur backup
+- **Zaroori ya kab:** zaroori
+- **Kya karna hai:** Production se pehle ek baar: Phase 4 suraksha suchi (repo public/private dobara sochna, branch protection, signed release, engine sirf server par, secrets jaanch), VM nateejon ke liye alag likhne ki jagah, poora disaster-recovery plan (code, outputs, verdicts, assets, awaaz, config), bana content kahan rakhna (Drive ya doosra provider), app ki suraksha ki disha. Har faisla Navin ka.
+- **Kyon karna hai:** 20 Oct Phase 4 vaada; 17 Dec vault aur DR; 15 Dec digest.
+- **Kaise use hoga:** Claude taiyaari aur card; Navin chunte hain.
+- **Kahan use hoga:** Suraksha
+- **Kahan lagega:** deployment/, tools/vault/, GitHub settings
+- **Kaise call hoga:** Decision cards; vault restore ka abhyaas.
+- **Kab call hoga:** Production shuru hone se pehle.
+- **Usse kya hoga:** Production surakshit aur wapas laane layak.
+- **Daayra:** Ek baar (production se pehle)
+- **Samay:** Claude ka kaam ~6.5 ghante (chhote kadam ka jod) + Navin ka samay. Pehle ka andaaza (calendar, intezaar aur dobara kaam samet): Claude ~1 din taiyaari; faisle Navin ke.
+- **Kaise pata chalega:** Har bindu par Navin ka faisla likha; DR ka ek abhyaas (restore) safal.
+- **Saboot:** 20 Oct chat c003 T127–T128, 17 Dec ROADMAP, register Baatein
+- **Kis par tika:** Navin ki haan (security)
+- **Chhote kadam** (kaise · kab):
+  1. Phase 4 suchi aaj ke hisaab se — 2 ghante — *kaise:* Docs PR #36 se milana · *kab:* Production se pehle
+  2. Nateejon ki likhne ki jagah ka sujhaav — 1 ghanta — *kaise:* Card (security) · *kab:* Usi waqt
+  3. DR suchi (code, outputs, verdicts, assets, awaaz, config) — 1.5 ghante — *kaise:* tools/vault · *kab:* Suchi ke baad
+  4. Restore ka ek abhyaas — 2 ghante — *kaise:* vault restore · *kab:* DR suchi ke baad
+  5. Navin ke faisle (cards) — Navin — *kaise:* Cards · *kab:* Har bindu taiyaar hone par
+
+#### 76. 3.6 · Sutradhar: kitaab se jobs khud
+
+- **Kis cheez ke liye (lakshya se):** samay ka budget: kitaab se jobs khud, do workers
+- **Zaroori ya kab:** zaroori
+- **Kya karna hai:** Kitaab se har heading ki jobs ki suchi; ek khatam to agla khud queue; do workers par belt (chapter 2 ki script jab chapter 1 ki film).
+- **Kyon karna hai:** Navin, 3 Dec: "one button ko kitab dun to kaam lagatar hota hi rahe".
+- **Kaise use hoga:** Kitaab do, sutradhar khud jobs line se lagaye (script → tags → film → khel).
+- **Kahan use hoga:** VM
+- **Kahan lagega:** tools/codex_vm.py (naya sutradhar)
+- **Kaise call hoga:** tools/codex_vm.py (sutradhar, naya).
+- **Kab call hoga:** Jab Navin ek kitaab/chapter chalaane ko kahe.
+- **Usse kya hoga:** Ek button ki raah.
+- **Daayra:** Har kitaab
+- **Samay:** Claude ka kaam ~7 ghante (chhote kadam ka jod) + Navin ka samay. Pehle ka andaaza (calendar, intezaar aur dobara kaam samet): Claude ~1–2 din (security-sensitive: Navin ki haan).
+- **Kaise pata chalega:** Ek chapter bina haath ke queue.
+- **Saboot:** baad-ki-baatein #1
+- **Kis par tika:** Charan 2
+- **Chhote kadam** (kaise · kab):
+  1. codex_vm sutradhar: kitaab → heading jobs ki suchi — 2 ghante — *kaise:* Naya function + test · *kab:* Charan R5 se pehle
+  2. Kram aur dependency (script → chhaya → film → game → notes) — 1.5 ghante — *kaise:* Usi file mein · *kab:* Suchi ke baad
+  3. Ek khatam → agla queue, do workers — 2 ghante — *kaise:* Runner ke saath · *kab:* Kram ke baad
+  4. Fail par ruk kar report, dobara wahi se — 1.5 ghante — *kaise:* Runner · *kab:* Usi PR mein
+  5. Security review (VM runner) — 30 min + Navin ki haan — *kaise:* Card · *kab:* Code ke baad
+  6. Ek chapter bina haath ke — VM — *kaise:* Job · *kab:* Haan ke baad
+
+#### 77. A.4 · Navin ka review load (ankahi 7) aur progress page (ankahi 17)
+
+- **Kis cheez ke liye (lakshya se):** Navin ka review load aur progress page
+- **Zaroori ya kab:** zaroori
+- **Kya karna hai:** Review sampling se (naye kinds, flagged lines, subject ka pehla chapter); tablet par ek progress page (har kitaab/heading kahan).
+- **Kyon karna hai:** Navin ka samay.
+- **Kaise use hoga:** Navin ka review load naapna aur progress page.
+- **Kahan use hoga:** Review
+- **Kahan lagega:** naya page
+- **Kaise call hoga:** Naya page.
+- **Kab call hoga:** Har hafte.
+- **Usse kya hoga:** Navin ka samay bachta hai.
+- **Daayra:** Kitaab
+- **Samay:** Claude ka kaam ~6 ghante (chhote kadam ka jod). Pehle ka andaaza (calendar, intezaar aur dobara kaam samet): ~1 din.
+- **Kaise pata chalega:** Navin ek page par sab dekhein.
+- **Saboot:** ankahi 7, 17
+- **Kis par tika:** 3.6
+- **Chhote kadam** (kaise · kab):
+  1. Review sampling ka niyam (kya har film, kya kuch) — 1.5 ghante — *kaise:* Doc + card · *kab:* R5 se pehle
+  2. Progress page: data (kitaab/heading/stage) — 2 ghante — *kaise:* tools/ (naya) · *kab:* Niyam ke baad
+  3. Progress page: HTML — 2 ghante — *kaise:* Artifact · *kab:* Data ke baad
+  4. 12.x par chalana — 30 min — *kaise:* Run · *kab:* Page ke baad
+
+#### 78. A.6 · Film page ka size aur storage (ankahi 11, 12)
+
+- **Kis cheez ke liye (lakshya se):** film page ka size aur storage
+- **Zaroori ya kab:** zaroori
+- **Kya karna hai:** 20 minute heading ki HTML ka size naapna; storage plan (paisa Navin ka).
+- **Kyon karna hai:** Delivery.
+- **Kaise use hoga:** Film page ka size aur storage naapna, ghataana.
+- **Kahan use hoga:** Player
+- **Kahan lagega:** studio_film.html
+- **Kaise call hoga:** studio_film.html.
+- **Kab call hoga:** Har film page banne par.
+- **Usse kya hoga:** Phone par tez khulta.
+- **Daayra:** Har film
+- **Samay:** Claude ka kaam ~1 ghanta (chhote kadam ka jod). Pehle ka andaaza (calendar, intezaar aur dobara kaam samet): ~1 ghanta naap.
+- **Kaise pata chalega:** Size table.
+- **Saboot:** ankahi 11, 12
+- **Kis par tika:** —
+- **Chhote kadam** (kaise · kab):
+  1. 20 minute HTML ka size — 30 min — *kaise:* 20 minute film ke HTML ka size naapna · *kab:* Agli lambi film par
+  2. Storage plan (paisa Navin) — 30 min — *kaise:* Storage plan (paisa Navin ka faisla, card) · *kab:* Naap ke baad
+
+#### 79. L.22 · Data bank: har run ka record, training default 'nahi'
+
+- **Kis cheez ke liye (lakshya se):** har run ka record data bank mein
+- **Zaroori ya kab:** zaroori
+- **Kya karna hai:** Haal: Bana (327 runs, VM copy); verdict ka record, test data alag. Pehla experiment: Navin ke haan/na verdict aur reject ke kaaran.
+- **Kyon karna hai:** Lakshya L10
+- **Kaise use hoga:** Har run ka record, training default 'nahi'.
+- **Kahan use hoga:** Research
+- **Kahan lagega:** Lakshya Suchi (artifact SSVvM6qusq3UUAgi9cTq5A)
+- **Kaise call hoga:** data_bank.
+- **Kab call hoga:** Har run.
+- **Usse kya hoga:** Apna data, apne niyam.
+- **Daayra:** Experiment
+- **Samay:** Claude ka kaam ~3.5 ghante (chhote kadam ka jod). Pehle ka andaaza (calendar, intezaar aur dobara kaam samet): ~3 ghante
+- **Kaise pata chalega:** Experiment ka naap SEEKH_LOG research register mein (18 khaane, fail bhi saboot).
+- **Saboot:** Kahan se: Claude, Astra
+- **Kis par tika:** Kram: ROADMAP
+- **Chhote kadam** (kaise · kab):
+  1. data_bank.py: har run khud record (job ke ant mein) — 1.5 ghante — *kaise:* tools/data_bank.py + vm_claude · *kab:* R5 se pehle
+  2. Training default 'nahi' ka khaana + test — 1 ghanta — *kaise:* Schema · *kab:* Usi PR mein
+  3. Kuch bahar to nahi gaya: jaanch — 30 min — *kaise:* Test · *kab:* Usi PR mein
+  4. Pichhle runs ka index taaza — 30 min — *kaise:* data_bank · *kab:* PR ke baad
+
+#### 80. 9.2 · Navin ke verdict machine record mein (haan/na + kaaran)
+
+- **Kis cheez ke liye (lakshya se):** har verdict machine record mein
+- **Zaroori ya kab:** zaroori
+- **Kya karna hai:** 413 verdict/card/blind units abhi prose mein (STATUS, SEEKH, ROADMAP, NIYAM); 134 artifacts mein kai par verdict hai, record nahi. Har verdict: tareekh, kya, haan/na, kaaran, kaunsa output → data bank (L.22) mein.
+- **Kyon karna hai:** Astra (16 Dec): rejected kaam aur kaaran bhi data; training aur tulna ke liye.
+- **Kaise use hoga:** Navin ka har verdict (haan/na + kaaran) machine record mein.
+- **Kahan use hoga:** Data bank
+- **Kahan lagega:** bie/brain/data_bank (index), register ka 'Faisle' tab
+- **Kaise call hoga:** data_bank index (verdict field, naya).
+- **Kab call hoga:** Har verdict ke turant baad.
+- **Usse kya hoga:** BIE apne verdict se seekh sakta hai.
+- **Daayra:** Sab outputs
+- **Samay:** Claude ka kaam ~4 ghante (chhote kadam ka jod). Pehle ka andaaza (calendar, intezaar aur dobara kaam samet): Claude ~4 ghante (purane verdict nikaalna + roop).
+- **Kaise pata chalega:** Har artifact/run ke saath verdict field.
+- **Saboot:** verdicts.json, artifacts.json (22 Dec)
+- **Kis par tika:** L.22
+- **Chhote kadam** (kaise · kab):
+  1. Verdict ka roop (bie.verdict/1) — 30 min — *kaise:* bie.verdict/1 roop (haan/na, kaaran, Navin ke shabd, tareekh) · *kab:* Agle verdict se pehle
+  2. 413 units se asli verdict chhaanto — 2 ghante — *kaise:* 413 units mein se asli verdict chhaantna · *kab:* Roop ke baad
+  3. Data bank index mein jodna — 1 ghanta — *kaise:* tools/data_bank.py index mein jodna (private) · *kab:* Chhaantne ke baad
+  4. Aage har verdict par khud — 30 min — *kaise:* Aage har verdict par khud likhna · *kab:* Har verdict ke turant baad
+
+#### 81. 8.1 · Biology chapter dar chapter
+
+- **Kis cheez ke liye (lakshya se):** Biology chapter dar chapter
+- **Zaroori ya kab:** zaroori
+- **Kya karna hai:** Script → chhaya → film → game → notes, har chapter; har chapter ke baad seekh → BIE.
+- **Kyon karna hai:** Lakshya: Class 11 Biology ≤50% hafta, ≤72 ghante.
+- **Kaise use hoga:** Biology chapter dar chapter poori raah.
+- **Kahan use hoga:** Sab
+- **Kahan lagega:** VM
+- **Kaise call hoga:** VM jobs (sutradhar ke baad ek button).
+- **Kab call hoga:** Charan 1–3 ke baad.
+- **Usse kya hoga:** Biology ka poora course.
+- **Daayra:** 19 chapter
+- **Samay:** Claude ka kaam ~4 ghante (chhote kadam ka jod) + VM ~1 ghanta. Pehle ka andaaza (calendar, intezaar aur dobara kaam samet): Aaj ke naap se ~5 ghante aur ~5% hafta ek heading; lakshya ke liye 20× kam chahiye.
+- **Kaise pata chalega:** Har chapter ka naap.
+- **Saboot:** Lakshya
+- **Kis par tika:** Charan 1–3
+- **Chhote kadam** (kaise · kab):
+  1. Chapter ki script — VM ~1 ghanta (lakshya: lean + 3.7) — *kaise:* Script job · *kab:* R2–R3 ke baad, har chapter
+  2. Chhaya + films — VM — *kaise:* Tags + film jobs · *kab:* Script ke baad
+  3. Game + notes — VM — *kaise:* Khel + book jobs · *kab:* Filmon ke baad
+  4. Claude ki jaanch (har heading ~10 min) — 1–2 ghante — *kaise:* for_navin + frames · *kab:* Jobs ke baad
+  5. Seekh → BIE PR — 2 ghante — *kaise:* Code/skill · *kab:* Har chapter ke ant mein
+
+#### 82. 8.2 · Unseen Chapter Challenge (Class 12)
+
+- **Kis cheez ke liye (lakshya se):** Unseen Chapter Challenge
+- **Zaroori ya kab:** zaroori
+- **Kya karna hai:** Band saamagri par poori production; pehli koshish ki quality, insaan kitni baar, khud repair, samay, kharcha; naap ke niyam pehle tay.
+- **Kyon karna hai:** Asli generalisation.
+- **Kaise use hoga:** Class 12 ka chhupa material ek baar, bina tayyari ke.
+- **Kahan use hoga:** Sab
+- **Kahan lagega:** band.py
+- **Kaise call hoga:** band.py (taala khulna Navin ke kehne par).
+- **Kab call hoga:** Jab Navin kahe.
+- **Usse kya hoga:** 'Har chapter par chalega' ka asli number.
+- **Daayra:** Class 12
+- **Samay:** Claude ka kaam ~4 ghante (chhote kadam ka jod) + VM ~2 ghante. Pehle ka andaaza (calendar, intezaar aur dobara kaam samet): Rehearsal ke baad.
+- **Kaise pata chalega:** Naap hamesha ke liye darj.
+- **Saboot:** Lakshya Suchi
+- **Kis par tika:** 8.1 rehearsal
+- **Chhote kadam** (kaise · kab):
+  1. Naap ke niyam likhna — 2 ghante — *kaise:* Doc · *kab:* Challenge se pehle
+  2. Rehearsal: Class 11 ka unseen hissa — VM + Claude 2 ghante — *kaise:* Jobs · *kab:* Niyam ke baad
+  3. Rehearsal ki seekh PR — 2 ghante — *kaise:* Code · *kab:* Rehearsal ke baad
+  4. band.py ka taala Navin ke kehne par; Class 12 run — VM — *kaise:* Job · *kab:* Navin kahein tab
+
+#### 83. 8.3 · App aur Koncepto ke liye output: phone, tablet, TV packing; Shorts/Reels; 3D/2.5D/2D fallback
+
+- **Kis cheez ke liye (lakshya se):** app ke liye packing
+- **Zaroori ya kab:** zaroori
+- **Kya karna hai:** BIE ke film, khel aur notes ko app mein jaane layak banana: ek package format, device ke hisaab se rendering (high 3D, light 3D, 2.5D, 2D fallback), TV/classroom roop, upload se pehle aakhri jaanch, aur chapter se Shorts/Reels (code se). Koncepto app (bechna, suraksha, 10 lakh users) BIE ka hissa nahi, Navin ka alag product; BIE sirf saaf output de.
+- **Kyon karna hai:** Navin ka workflow (21 Dec): aakhri jaanch aur app packing; Oct se Koncepto ka sapna.
+- **Kaise use hoga:** Chapter pass hone par package banta hai jo app utha le.
+- **Kahan use hoga:** Production
+- **Kahan lagega:** naya tools/package.py + studio_player.html (fallback) + film_render.py
+- **Kaise call hoga:** python -B tools/package.py <chapter> (naya).
+- **Kab call hoga:** Chapter ke Navin pass ke baad.
+- **Usse kya hoga:** Bana content bachche tak pahunch sake.
+- **Daayra:** Har chapter
+- **Samay:** Claude ka kaam ~10 ghante (chhote kadam ka jod) + Navin ka samay. Pehle ka andaaza (calendar, intezaar aur dobara kaam samet): ~1 hafta (production se pehle).
+- **Kaise pata chalega:** Ek chapter ka package phone, tablet aur TV par chale; WebGL na ho to 2D; ek Short code se bane.
+- **Saboot:** 17 Dec ROADMAP #6, Oct vision, 25 Nov Koncepto, 15 Dec Astra (register Baatein)
+- **Kis par tika:** 8.1
+- **Chhote kadam** (kaise · kab):
+  1. Package format (film, khel, notes, awaaz, meta) — 2 ghante — *kaise:* tools/package.py + test · *kab:* 8.1 ke pehle chapter ke baad
+  2. Player: WebGL na ho to 2D — 2 ghante — *kaise:* studio_player.html · *kab:* Format ke baad
+  3. Player: 2.5D beech ka roop — 2 ghante — *kaise:* Player · *kab:* Usi PR mein
+  4. TV/classroom roop — 2 ghante — *kaise:* Player · *kab:* Fallback ke baad
+  5. Shorts/Reels code se ek chapter — 2 ghante — *kaise:* film_render · *kab:* Package ke baad
+  6. Koncepto ke liye kya chahiye (card) — Navin — *kaise:* Card · *kab:* Package ke saath
+
+#### 84. 8.4 · Aage ke star aur kitaabein: Class 6–12, UGC NET, competitive; Hindi kitaab
+
+- **Kis cheez ke liye (lakshya se):** aage ke star aur kitaabein
+- **Zaroori ya kab:** zaroori
+- **Kya karna hai:** Class 11 Biology ke baad: doosre star (Class 6, 10, 12, UGC NET, GATE, UPSC) par level kitaab ke text se tay ho, PYQ ka srot star ke hisaab se (board papers, Exemplar, olympiad), aur Hindi kitaab ka PDF (purane Kruti Dev jaise font) padhna.
+- **Kyon karna hai:** Oct vision: Class 1 se PG aur competitive; 21 Dec PYQ har star.
+- **Kaise use hoga:** Naye star ki kitaab aane par wahi raasta, level badal kar.
+- **Kahan use hoga:** Kitaab padhna + script + PYQ
+- **Kahan lagega:** reading.py (Hindi font) + naksha level + studio_pyq srot
+- **Kaise call hoga:** Naksha job mein course level; PYQ job mein srot.
+- **Kab call hoga:** Biology production ke baad, Navin ke chune star par.
+- **Usse kya hoga:** BIE kai star par.
+- **Daayra:** Har naya star
+- **Samay:** Claude ka kaam ~7.5 ghante (chhote kadam ka jod) + Navin ka samay. Pehle ka andaaza (calendar, intezaar aur dobara kaam samet): Har star ~3–5 din pehla chapter.
+- **Kaise pata chalega:** Ek doosre star ki ek heading Navin pass kare; ek Hindi PDF sahi padha jaaye.
+- **Saboot:** Oct memory, 21 Dec chat c068 T3055, 20 Oct chat c003 T130 (register Baatein)
+- **Kis par tika:** 8.1
+- **Chhote kadam** (kaise · kab):
+  1. Navin star chunein — Navin — *kaise:* Card · *kab:* Biology production chalne ke baad
+  2. Level ka niyam kitaab ke text se — 2 ghante — *kaise:* naksha job · *kab:* Chunav ke baad
+  3. PYQ srot us star ke — 2 ghante — *kaise:* studio_pyq · *kab:* Level ke baad
+  4. Hindi PDF: purane font ka map — 2 ghante — *kaise:* reading.py · *kab:* Hindi kitaab aane par
+  5. Hindi PDF: test ek chapter par — 1.5 ghante — *kaise:* tests · *kab:* Map ke baad
+
+### N Navin ke faisle aur hamesha chalne wale kaam
+
+#### 85. 0.5 · F-08 (Section 18 browser gate) band
+
+- **Kis cheez ke liye (lakshya se):** CI saaf
+- **Zaroori ya kab:** jab: Section 18 gate laal ho
+- **Kya karna hai:** FR-1 tab tak hai jab tak F-08 khula; uski asli wajah dhoondh kar band.
+- **Kyon karna hai:** CI ka rerun niyam hat jaaye.
+- **Kaise use hoga:** CI bina rerun ke hara.
+- **Kahan use hoga:** CI
+- **Kahan lagega:** .github/workflows, tools/diagnose_section18_*
+- **Kaise call hoga:** Section 18 browser gate.
+- **Kab call hoga:** Har PR.
+- **Usse kya hoga:** FR-1 hatta hai.
+- **Daayra:** CI
+- **Samay:** Claude ka kaam ~5.5 ghante (chhote kadam ka jod). Pehle ka andaaza (calendar, intezaar aur dobara kaam samet): Claude ~1 din (jaanch).
+- **Kaise pata chalega:** 10 run mein CDP_TIMEOUT 0.
+- **Saboot:** CLAUDE.md FR-1
+- **Kis par tika:** —
+- **Chhote kadam** (kaise · kab):
+  1. gh api se pichhle 30 Section 18 runs ke CDP failure ginna — 1 ghanta — *kaise:* Annotations 'Section 18 browser failure' · *kab:* Jab gate laal ho
+  2. Chromium launch aur Page.navigate timeout ka local repro — 2 ghante — *kaise:* Usi job ke steps ek chhote script mein · *kab:* Ginti ke baad
+  3. Kaaran par pehla sudhaar likhna — 2 ghante — *kaise:* Timeout ya launch flag, jo repro dikhaye · *kab:* Repro ke baad
+  4. Sudhaar PR + 3 lagatar hare runs — 30 min (+ CI) — *kaise:* PR; FR-1 rerun niyam hatane ka note · *kab:* Sudhaar ke baad
+
+### L Research ideas: jab raaste ka koi kadam maange
+
+#### 86. L.1 · Ulta chhaap ke jaanch: BIE ki padhai se page wapas banakar asli page se milaana (dikhna, matlab, tark)
+
+- **Kis cheez ke liye (lakshya se):** kitaab padhne ki jaanch
+- **Zaroori ya kab:** jab: 6.1 mein padhai ki chhoot mile
+- **Kya karna hai:** Haal: Nahi bana. Pehla experiment: 5 chapters par farak ginna, har farak padhkar.
+- **Kyon karna hai:** Lakshya L1
+- **Kaise use hoga:** BIE ki padhai se page wapas bana kar asli page se milao; farak = jo BIE ne nahi padha.
+- **Kahan use hoga:** Research
+- **Kahan lagega:** Lakshya Suchi (artifact SSVvM6qusq3UUAgi9cTq5A)
+- **Kaise call hoga:** reading.py ke baad ek naya check (naya).
+- **Kab call hoga:** Har nayi kitaab padhne ke baad.
+- **Usse kya hoga:** Padhai ki chhooti cheez pakdi jaati hai.
+- **Daayra:** Experiment
+- **Samay:** Claude ka kaam ~4.8 ghante (chhote kadam ka jod). Pehle ka andaaza (calendar, intezaar aur dobara kaam samet): ~1 din
+- **Kaise pata chalega:** Experiment ka naap SEEKH_LOG research register mein (18 khaane, fail bhi saboot).
+- **Saboot:** Kahan se: Claude
+- **Kis par tika:** Kram: ROADMAP
+- **Chhote kadam** (kaise · kab):
+  1. Baseline: 11.6.3 ke 3 page par BIE ki padhai ki chhoot jo Navin/Claude ne pakdi, ginna — 30 min — *kaise:* Purane run + verdict · *kab:* 6.1 mein chhoot mile tab
+  2. reading.py ki padhai se page wapas banana (text + box, PIL) — 2 ghante — *kaise:* Chhota script · *kab:* Baseline ke baad
+  3. Asli page ki tasveer se farak ke hisse — 1.5 ghante — *kaise:* Pixel/shabd tulna · *kab:* Usi din
+  4. Naap: kitne farak asli chhoot nikle + register entry — 45 min — *kaise:* SEEKH_LOG · *kab:* Usi din
+
+#### 87. L.2 · Do aankhein: text layer aur OCR dono har page, farak par jhanda
+
+- **Kis cheez ke liye (lakshya se):** kitaab padhne ki jaanch
+- **Zaroori ya kab:** jab: 6.1 ya naya vishay (scan/table)
+- **Kya karna hai:** Haal: Aanshik (OCR tables/figures par; poore page ka farak nahi). Pehla experiment: Physics ke 2 chapter (symbol font).
+- **Kyon karna hai:** Lakshya L1
+- **Kaise use hoga:** Text layer aur OCR dono, farak par jhanda.
+- **Kahan use hoga:** Research
+- **Kahan lagega:** Lakshya Suchi (artifact SSVvM6qusq3UUAgi9cTq5A)
+- **Kaise call hoga:** reading.py + vm_tesseract.
+- **Kab call hoga:** Har page padhte waqt.
+- **Usse kya hoga:** Galat padha shabd pakda jaata hai.
+- **Daayra:** Experiment
+- **Samay:** Claude ka kaam ~4.5 ghante (chhote kadam ka jod). Pehle ka andaaza (calendar, intezaar aur dobara kaam samet): ~4 ghante
+- **Kaise pata chalega:** Experiment ka naap SEEKH_LOG research register mein (18 khaane, fail bhi saboot).
+- **Saboot:** Kahan se: Claude
+- **Kis par tika:** Kram: ROADMAP
+- **Chhote kadam** (kaise · kab):
+  1. Baseline: sirf text layer ki galtiyan (5 page) — 30 min — *kaise:* reading · *kab:* Scan/table wali kitaab par
+  2. Text layer + vm_tesseract dono, farak par jhanda — 2 ghante — *kaise:* reading + vm_tesseract · *kab:* Baseline ke baad
+  3. Asli farak vs jhoothe jhande ginna — 1 ghanta — *kaise:* Haath se 5 page · *kab:* Usi din
+  4. Faayda ho to reading.py mein PR, warna 'rakha' — 1 ghanta — *kaise:* PR/register · *kab:* Naap ke baad
+
+#### 88. L.3 · Vigyan ka vyakaran: OPSIN naam, units se physics equation, atoms se reaction
+
+- **Kis cheez ke liye (lakshya se):** vigyan ka vyakaran
+- **Zaroori ya kab:** jab: 7.1/7.2 (Physics, Chemistry)
+- **Kya karna hai:** Haal: OPSIN bana (278 naam), hisaab bana; units-equation (ank) aanshik. Pehla experiment: Physics equation par units ki jaanch.
+- **Kyon karna hai:** Lakshya L1
+- **Kaise use hoga:** OPSIN naam, units se physics samikaran, atom se reaction ka balance.
+- **Kahan use hoga:** Research
+- **Kahan lagega:** Lakshya Suchi (artifact SSVvM6qusq3UUAgi9cTq5A)
+- **Kaise call hoga:** rasayan.py, ank.py, hisaab.py.
+- **Kab call hoga:** Kitaab-jaanch mein.
+- **Usse kya hoga:** Vigyan ki galti code pakadta hai.
+- **Daayra:** Experiment
+- **Samay:** Claude ka kaam ~5 ghante (chhote kadam ka jod). Pehle ka andaaza (calendar, intezaar aur dobara kaam samet): ~4 ghante
+- **Kaise pata chalega:** Experiment ka naap SEEKH_LOG research register mein (18 khaane, fail bhi saboot).
+- **Saboot:** Kahan se: Claude
+- **Kis par tika:** Kram: ROADMAP
+- **Chhote kadam** (kaise · kab):
+  1. Baseline: ek Physics/Chemistry chapter ki aaj ki pakad — 45 min — *kaise:* kitab_jaanch · *kab:* 7.1/7.2 shuru
+  2. rasayan.py (OPSIN naam) us chapter par — 1 ghanta — *kaise:* rasayan · *kab:* Baseline ke baad
+  3. ank.py units se equation ki jaanch — 1.5 ghante — *kaise:* ank · *kab:* Usi din
+  4. hisaab.py atom balance — 1 ghanta — *kaise:* hisaab · *kab:* Usi din
+  5. Naap: asli/jhoothi pakad + register — 45 min — *kaise:* SEEKH_LOG · *kab:* Usi din
+
+#### 89. L.4 · Bold key terms se har heading ki jaanch
+
+- **Kis cheez ke liye (lakshya se):** bold terms
+- **Zaroori ya kab:** ho gaya (PR #447)
+- **Kya karna hai:** Haal: Ho gaya (PR #447). Pehla experiment: —.
+- **Kyon karna hai:** Lakshya L2
+- **Kaise use hoga:** Bold shabd se har heading ki jaanch: script ne sab liye?
+- **Kahan use hoga:** Research
+- **Kahan lagega:** Lakshya Suchi (artifact SSVvM6qusq3UUAgi9cTq5A)
+- **Kaise call hoga:** script_writer_check (kitab_bold.json).
+- **Kab call hoga:** Har script ke baad.
+- **Usse kya hoga:** Zaroori shabd chhoot-ta nahi.
+- **Daayra:** Experiment
+- **Samay:** Ho gaya. Kab hua: —
+- **Kaise pata chalega:** Experiment ka naap SEEKH_LOG research register mein (18 khaane, fail bhi saboot).
+- **Saboot:** Kahan se: Claude
+- **Kis par tika:** Kram: ROADMAP
+- **Chhote kadam** (kaise · kab):
+  1. PR #447: bold terms har heading ki writer check mein — ho gaya — *kaise:* kitab_bold + script_writer_check · *kab:* Ho chuka (17 Dec)
+
+#### 90. L.5 · Kitaab ka concept-jaal (bold terms, headings, prerequisites, subjects ke paar)
+
+- **Kis cheez ke liye (lakshya se):** concept-jaal
+- **Zaroori ya kab:** jab: 2.6 tutor ya 6.8 saanche ki suchi
+- **Kya karna hai:** Haal: Nahi bana. Pehla experiment: Biology 11 aur Chemistry ka oxidation jodna.
+- **Kyon karna hai:** Lakshya L2, L9
+- **Kaise use hoga:** Bold shabd, heading, prerequisite se kitaab ka concept-jaal.
+- **Kahan use hoga:** Research
+- **Kahan lagega:** Lakshya Suchi (artifact SSVvM6qusq3UUAgi9cTq5A)
+- **Kaise call hoga:** Naya module (concept graph).
+- **Kab call hoga:** Kitaab padhne ke baad.
+- **Usse kya hoga:** Kya pehle padhana hai, code jaanta hai.
+- **Daayra:** Experiment
+- **Samay:** Claude ka kaam ~5 ghante (chhote kadam ka jod). Pehle ka andaaza (calendar, intezaar aur dobara kaam samet): ~1 din
+- **Kaise pata chalega:** Experiment ka naap SEEKH_LOG research register mein (18 khaane, fail bhi saboot).
+- **Saboot:** Kahan se: Claude, Astra
+- **Kis par tika:** Kram: ROADMAP
+- **Chhote kadam** (kaise · kab):
+  1. Baseline: writer ke haath ke prerequisites (ek chapter) — 30 min — *kaise:* Script + naksha · *kab:* 2.6 ya 6.8 maange tab
+  2. Bold terms + headings se concept-jaal — 2 ghante — *kaise:* kitab_bold + naksha · *kab:* Baseline ke baad
+  3. Jaal ke prerequisites vs writer ke — 1 ghanta — *kaise:* Tulna · *kab:* Usi din
+  4. Naap + faayda ho to module PR — 1.5 ghante — *kaise:* PR/register · *kab:* Usi din
+
+#### 91. L.6 · Screen ki aankh: har frame ka code se naap (padhne laayak, bheed, nazar kahan)
+
+- **Kis cheez ke liye (lakshya se):** screen ki aankh
+- **Zaroori ya kab:** jab: 4.5 ke baad bhi Navin ko padhne/bheed ki galti dikhe
+- **Kya karna hai:** Haal: Contrast check bana; saliency naapa (56%), check nahi. Pehla experiment: Asli bachchon ki nazar (L11) se milaan.
+- **Kyon karna hai:** Lakshya L3
+- **Kaise use hoga:** Har frame ka code se naap (padhne layak, bheed, nazar).
+- **Kahan use hoga:** Research
+- **Kahan lagega:** Lakshya Suchi (artifact SSVvM6qusq3UUAgi9cTq5A)
+- **Kaise call hoga:** film_look + aankh.
+- **Kab call hoga:** Har film ke baad.
+- **Usse kya hoga:** Film ki look ka number.
+- **Daayra:** Experiment
+- **Samay:** Claude ka kaam ~4.2 ghante (chhote kadam ka jod). Pehle ka andaaza (calendar, intezaar aur dobara kaam samet): —
+- **Kaise pata chalega:** Experiment ka naap SEEKH_LOG research register mein (18 khaane, fail bhi saboot).
+- **Saboot:** Kahan se: Course VCD
+- **Kis par tika:** Kram: ROADMAP
+- **Chhote kadam** (kaise · kab):
+  1. Baseline: Navin ki pakdi padhne/bheed ki galtiyan (pichhli 3 filmein) — 30 min — *kaise:* film-verdicts · *kab:* 4.5 ke baad bhi galti dikhe tab
+  2. Har frame par saliency (nazar kahan) code se — 2 ghante — *kaise:* film_look + OpenCV · *kab:* Baseline ke baad
+  3. Bheed (ek frame mein kitni cheezein) ka naap — 1 ghanta — *kaise:* film_look · *kab:* Usi din
+  4. Navin ki galtiyon mein se kitni pakdi + register — 45 min — *kaise:* SEEKH_LOG · *kab:* Usi din
+
+#### 92. L.8 · Apni chhoti aankhein (vision model)
+
+- **Kis cheez ke liye (lakshya se):** apni aankh
+- **Zaroori ya kab:** jab: aankh (SAM) ki galti 3 run lagatar
+- **Kya karna hai:** Haal: Aazmaaya: CLIP 62%, nahi apnaya. Pehla experiment: Behtar model aaye to dobara (L10 ke baad).
+- **Kyon karna hai:** Lakshya L3
+- **Kaise use hoga:** Apni chhoti vision model aankh.
+- **Kahan use hoga:** Research
+- **Kahan lagega:** Lakshya Suchi (artifact SSVvM6qusq3UUAgi9cTq5A)
+- **Kaise call hoga:** Naya (local model).
+- **Kab call hoga:** Har frame jaanch mein.
+- **Usse kya hoga:** AI review sasta.
+- **Daayra:** Experiment
+- **Samay:** Claude ka kaam ~4.2 ghante (chhote kadam ka jod). Pehle ka andaaza (calendar, intezaar aur dobara kaam samet): —
+- **Kaise pata chalega:** Experiment ka naap SEEKH_LOG research register mein (18 khaane, fail bhi saboot).
+- **Saboot:** Kahan se: Course DL4CV
+- **Kis par tika:** Kram: ROADMAP
+- **Chhote kadam** (kaise · kab):
+  1. Baseline: aankh (SAM) ki galtiyan 3 run mein — 30 min — *kaise:* Run reports · *kab:* SAM ki galti 3 run lagatar ho tab
+  2. Khula vision model chunna + licence record — 1 ghanta — *kaise:* Licence check · *kab:* Baseline ke baad
+  3. CPU par ek heading ke frame — 2 ghante — *kaise:* Chhota script · *kab:* Licence ke baad
+  4. Pakad % aur CPU samay + register — 45 min — *kaise:* SEEKH_LOG · *kab:* Usi din
+
+#### 93. L.10 · Nakli class: alag level ke AI bachche film dekhein, doubt poochhein
+
+- **Kis cheez ke liye (lakshya se):** nakli class
+- **Zaroori ya kab:** jab: 2.9 ka review
+- **Kya karna hai:** Haal: Nahi bana (AI student script par tha). Pehla experiment: Ek heading par 3 level.
+- **Kyon karna hai:** Lakshya L2, L3
+- **Kaise use hoga:** Alag level ke AI bachche film dekhein, doubt poochhein.
+- **Kahan use hoga:** Research
+- **Kahan lagega:** Lakshya Suchi (artifact SSVvM6qusq3UUAgi9cTq5A)
+- **Kaise call hoga:** studio_student.
+- **Kab call hoga:** Film ke baad review mein.
+- **Usse kya hoga:** Kahan bachcha atakta hai, pehle pata.
+- **Daayra:** Experiment
+- **Samay:** Claude ka kaam ~3.5 ghante (chhote kadam ka jod) + VM ~30 min. Pehle ka andaaza (calendar, intezaar aur dobara kaam samet): ~1 din
+- **Kaise pata chalega:** Experiment ka naap SEEKH_LOG research register mein (18 khaane, fail bhi saboot).
+- **Saboot:** Kahan se: Claude
+- **Kis par tika:** Kram: ROADMAP
+- **Chhote kadam** (kaise · kab):
+  1. Teen level ke AI bachche ka prompt (kamzor, beech, tez) — 1 ghanta — *kaise:* studio_student · *kab:* 2.9 ka review
+  2. Ek film dekh kar doubt poochhna — VM ~30 min — *kaise:* Job · *kab:* Prompt ke baad
+  3. Kitne asli doubt mile jo script mein nahi — 1 ghanta — *kaise:* Tulna · *kab:* Usi din
+  4. Faayda ho to studio_student PR — 1.5 ghante — *kaise:* PR/register · *kab:* Usi din
+
+#### 94. L.11 · Navin ki coaching prayogshala: film se pehle-baad chhota test (sahmati ke saath)
+
+- **Kis cheez ke liye (lakshya se):** asli bachche
+- **Zaroori ya kab:** jab: Navin apni class mein kahein
+- **Kya karna hai:** Haal: Nahi (Navin ka faisla aur sahmati). Pehla experiment: Ek heading, ek batch.
+- **Kyon karna hai:** Lakshya L2, L3, L4
+- **Kaise use hoga:** Navin ki coaching mein film se pehle-baad chhota test (sahmati se).
+- **Kahan use hoga:** Research
+- **Kahan lagega:** Lakshya Suchi (artifact SSVvM6qusq3UUAgi9cTq5A)
+- **Kaise call hoga:** Naya page + data bank.
+- **Kab call hoga:** Navin ki class mein.
+- **Usse kya hoga:** Asli seekhne ka saboot (level 6).
+- **Daayra:** Experiment
+- **Samay:** Claude ka kaam ~3 ghante (chhote kadam ka jod) + Navin ka samay. Pehle ka andaaza (calendar, intezaar aur dobara kaam samet): Navin
+- **Kaise pata chalega:** Experiment ka naap SEEKH_LOG research register mein (18 khaane, fail bhi saboot).
+- **Saboot:** Kahan se: Claude
+- **Kis par tika:** Kram: ROADMAP
+- **Chhote kadam** (kaise · kab):
+  1. Navin ke saath 5 sawaal ka chhota test (sahmati) — 1 ghanta + Navin — *kaise:* Page · *kab:* Navin apni class mein kahein tab
+  2. Film se pehle-baad test page — 2 ghante — *kaise:* Artifact · *kab:* Sawaalon ke baad
+  3. Navin ki class (unke samay par) — Navin — *kaise:* Class · *kab:* Page ke baad
+  4. Pehle-baad farak + data bank (private) — 1 ghanta — *kaise:* data_bank · *kab:* Class ke baad
+
+#### 95. L.15 · Teach-back: bachcha teacher ko samjhaye
+
+- **Kis cheez ke liye (lakshya se):** teach-back
+- **Zaroori ya kab:** jab: 2.5/2.6 ke baad
+- **Kya karna hai:** Haal: Nahi bana. Pehla experiment: Why-how chain ke points se milaan.
+- **Kyon karna hai:** Lakshya L9
+- **Kaise use hoga:** Bachcha teacher ko samjhaye (teach-back).
+- **Kahan use hoga:** Research
+- **Kahan lagega:** Lakshya Suchi (artifact SSVvM6qusq3UUAgi9cTq5A)
+- **Kaise call hoga:** Naya (game/notes mein).
+- **Kab call hoga:** Heading ke ant mein.
+- **Usse kya hoga:** Samajh pakki.
+- **Daayra:** Experiment
+- **Samay:** Claude ka kaam ~3.8 ghante (chhote kadam ka jod) + VM ~30 min. Pehle ka andaaza (calendar, intezaar aur dobara kaam samet): ~1 din
+- **Kaise pata chalega:** Experiment ka naap SEEKH_LOG research register mein (18 khaane, fail bhi saboot).
+- **Saboot:** Kahan se: Astra
+- **Kis par tika:** Kram: ROADMAP
+- **Chhote kadam** (kaise · kab):
+  1. Heading ke ant mein teach-back ka form — 1 ghanta — *kaise:* khel/notes · *kab:* 2.5/2.6 ke baad
+  2. AI se bachche ki samjhaai jaanchna — 2 ghante — *kaise:* studio_student · *kab:* Form ke baad
+  3. Ek heading par AI bachchon se — VM ~30 min — *kaise:* Job · *kab:* Code ke baad
+  4. Naap + register — 45 min — *kaise:* SEEKH_LOG · *kab:* Usi din
+
+#### 96. L.16 · Ek concept ke kai tareeke (analogy, bina bhaari shabd, exam wala)
+
+- **Kis cheez ke liye (lakshya se):** kai tareeke
+- **Zaroori ya kab:** jab: L.11 ka data mile
+- **Kya karna hai:** Haal: Nahi bana. Pehla experiment: Sirf wahan jahan register mein bachche atkein.
+- **Kyon karna hai:** Lakshya L9
+- **Kaise use hoga:** Ek concept ke kai tareeke (analogy, saral, exam).
+- **Kahan use hoga:** Research
+- **Kahan lagega:** Lakshya Suchi (artifact SSVvM6qusq3UUAgi9cTq5A)
+- **Kaise call hoga:** explanations.py.
+- **Kab call hoga:** Script aur tutor mein.
+- **Usse kya hoga:** Har bachche ka tareeka.
+- **Daayra:** Experiment
+- **Samay:** Claude ka kaam ~4 ghante (chhote kadam ka jod). Pehle ka andaaza (calendar, intezaar aur dobara kaam samet): Baad mein (L11 data)
+- **Kaise pata chalega:** Experiment ka naap SEEKH_LOG research register mein (18 khaane, fail bhi saboot).
+- **Saboot:** Kahan se: Astra
+- **Kis par tika:** Kram: ROADMAP
+- **Chhote kadam** (kaise · kab):
+  1. explanations.py se ek concept ke 3 tareeke — 1.5 ghante — *kaise:* explanations · *kab:* L.11 ka data mile tab
+  2. AI student ki samajh har tareeke par — 1 ghanta + VM — *kaise:* studio_student · *kab:* Usi din
+  3. Asli bachchon ka data (L.11) se tulna — 1 ghanta — *kaise:* data_bank · *kab:* Data ke baad
+  4. Faayda ho to writer/tutor mein PR — 1.5 ghante — *kaise:* PR/register · *kab:* Usi din
+
+#### 97. L.19 · Sasta model draft kare, mazboot sirf zaroorat par
+
+- **Kis cheez ke liye (lakshya se):** sasta draft
+- **Zaroori ya kab:** jab: 3.1/3.7 ke baad bhi script budget se upar
+- **Kya karna hai:** Haal: Nahi (lean writer alag raasta). Pehla experiment: Ek stage par maker-checker ka kharcha naapna.
+- **Kyon karna hai:** Lakshya L8
+- **Kaise use hoga:** Sasta model draft kare, mazboot sirf zaroorat par.
+- **Kahan use hoga:** Research
+- **Kahan lagega:** Lakshya Suchi (artifact SSVvM6qusq3UUAgi9cTq5A)
+- **Kaise call hoga:** film_brain / gateway.
+- **Kab call hoga:** Har AI kaam.
+- **Usse kya hoga:** Kharcha kam.
+- **Daayra:** Experiment
+- **Samay:** Claude ka kaam ~3.2 ghante (chhote kadam ka jod) + VM ~1 ghanta. Pehle ka andaaza (calendar, intezaar aur dobara kaam samet): ~4 ghante
+- **Kaise pata chalega:** Experiment ka naap SEEKH_LOG research register mein (18 khaane, fail bhi saboot).
+- **Saboot:** Kahan se: Meta digest
+- **Kis par tika:** Kram: ROADMAP
+- **Chhote kadam** (kaise · kab):
+  1. Baseline: 3.1/3.7 ke baad script ka token — 15 min — *kaise:* 3.5 ka naap · *kab:* Script budget se upar rahe tab
+  2. Sasta model (Sonnet/Haiku) se draft, mazboot sirf fail jaanch par — 2 ghante — *kaise:* film_brain / gateway job field · *kab:* Baseline ke baad
+  3. 2 headings par blind + token — VM ~1 ghanta — *kaise:* Jobs · *kab:* Code ke baad
+  4. Naap + Navin ko (quality verdict unka) — 1 ghanta — *kaise:* Card · *kab:* Blind ke baad
+
+#### 98. L.20 · 93 bhashaon ka transcription shabd ke samay ke saath (Gemini Transcribe)
+
+- **Kis cheez ke liye (lakshya se):** transcription
+- **Zaroori ya kab:** jab: 2.7 bhasha
+- **Kya karna hai:** Haal: Nahi (uchharan mein faster-whisper). Pehla experiment: Screen ke shabd awaaz ke saath.
+- **Kyon karna hai:** Lakshya L7
+- **Kaise use hoga:** 93 bhashaon mein shabd ke samay ke saath transcription.
+- **Kahan use hoga:** Research
+- **Kahan lagega:** Lakshya Suchi (artifact SSVvM6qusq3UUAgi9cTq5A)
+- **Kaise call hoga:** Naya (Gemini).
+- **Kab call hoga:** Awaaz ke baad.
+- **Usse kya hoga:** Har bhasha mein subtitle aur sync.
+- **Daayra:** Experiment
+- **Samay:** Claude ka kaam ~3.5 ghante (chhote kadam ka jod). Pehle ka andaaza (calendar, intezaar aur dobara kaam samet): Bhasha kaam ke saath
+- **Kaise pata chalega:** Experiment ka naap SEEKH_LOG research register mein (18 khaane, fail bhi saboot).
+- **Saboot:** Kahan se: Meta digest
+- **Kis par tika:** Kram: ROADMAP
+- **Chhote kadam** (kaise · kab):
+  1. Baseline: faster-whisper ka shabd-samay galti — 30 min — *kaise:* uchharan.py · *kab:* 2.7 bhasha ke waqt
+  2. Gemini Transcribe free key par, cost guard ke saath — 1.5 ghante — *kaise:* model_gateway · *kab:* Baseline ke baad
+  3. Ek film ki awaaz par tulna — 1 ghanta — *kaise:* Tulna · *kab:* Usi din
+  4. Kharcha + register (paisa Navin ka) — 30 min — *kaise:* SEEKH_LOG · *kab:* Usi din
+
+#### 99. L.21 · Ek jaisa character kai tasveeron mein (Qwen-Image; licence)
+
+- **Kis cheez ke liye (lakshya se):** ek jaisa character
+- **Zaroori ya kab:** jab: 7.4 kahani wali film (licence pehle)
+- **Kya karna hai:** Haal: Nahi. Pehla experiment: Physics ki kahani wali duniya.
+- **Kyon karna hai:** Lakshya L6
+- **Kaise use hoga:** Ek jaisa character kai tasveeron mein.
+- **Kahan use hoga:** Research
+- **Kahan lagega:** Lakshya Suchi (artifact SSVvM6qusq3UUAgi9cTq5A)
+- **Kaise call hoga:** Naya (licence pehle).
+- **Kab call hoga:** Kahani wali film mein.
+- **Usse kya hoga:** Character badalta nahi.
+- **Daayra:** Experiment
+- **Samay:** Claude ka kaam ~4.5 ghante (chhote kadam ka jod). Pehle ka andaaza (calendar, intezaar aur dobara kaam samet): Licence + Navin
+- **Kaise pata chalega:** Experiment ka naap SEEKH_LOG research register mein (18 khaane, fail bhi saboot).
+- **Saboot:** Kahan se: Meta digest
+- **Kis par tika:** Kram: ROADMAP
+- **Chhote kadam** (kaise · kab):
+  1. Qwen-Image licence jaanch (Navin ko card) — 1 ghanta — *kaise:* Licence · *kab:* 7.4 kahani wali film
+  2. Ek character 5 tasveeron mein — 2 ghante + GPU — *kaise:* Script · *kab:* Licence haan ke baad
+  3. Kitna ek jaisa (aankh se naap) — 1 ghanta — *kaise:* aankh · *kab:* Usi din
+  4. Nateeja research register mein (L.21) — 30 min — *kaise:* SEEKH_LOG · *kab:* Usi din
+
+#### 100. L.23 · Chhote khule model apne GPU par
+
+- **Kis cheez ke liye (lakshya se):** apne model
+- **Zaroori ya kab:** jab: Navin GPU ka paisa tay karein
+- **Kya karna hai:** Haal: Nahi (paisa Navin ka). Pehla experiment: Lines ko tag karna jaisa chhota kaam.
+- **Kyon karna hai:** Lakshya L10
+- **Kaise use hoga:** Chhote khule model apne GPU par.
+- **Kahan use hoga:** Research
+- **Kahan lagega:** Lakshya Suchi (artifact SSVvM6qusq3UUAgi9cTq5A)
+- **Kaise call hoga:** Naya (budget Navin ka).
+- **Kab call hoga:** Jab sasta lage.
+- **Usse kya hoga:** Bahar par nirbharta kam.
+- **Daayra:** Experiment
+- **Samay:** Claude ka kaam ~4.5 ghante (chhote kadam ka jod) + Navin ka samay. Pehle ka andaaza (calendar, intezaar aur dobara kaam samet): Navin ka faisla
+- **Kaise pata chalega:** Experiment ka naap SEEKH_LOG research register mein (18 khaane, fail bhi saboot).
+- **Saboot:** Kahan se: Meta digest
+- **Kis par tika:** Kram: ROADMAP
+- **Chhote kadam** (kaise · kab):
+  1. Navin ka GPU budget tay (card) — Navin — *kaise:* Card · *kab:* Navin paisa tay karein tab
+  2. Ek kaam chunna (jaise tag jaanch) aur chhota khula model — 1.5 ghante — *kaise:* Licence + plan · *kab:* Budget ke baad
+  3. GPU par chala kar naap — 2 ghante + GPU — *kaise:* Script · *kab:* Chunav ke baad
+  4. Kharcha aur quality + register — 1 ghanta — *kaise:* SEEKH_LOG · *kab:* Usi din
+
+#### 101. L.25 · Ek concept ke kai dikhane ke tareeke, naap se chunav
+
+- **Kis cheez ke liye (lakshya se):** kai dikhane ke tareeke
+- **Zaroori ya kab:** jab: 2.3 ki film ek tareeke se kamzor lage
+- **Kya karna hai:** Haal: Nahi. Pehla experiment: Ek line ke do tareeke, Navin ka blind A/B.
+- **Kyon karna hai:** Lakshya L3, L11
+- **Kaise use hoga:** Ek concept ke kai dikhane ke tareeke, naap se chunav.
+- **Kahan use hoga:** Research
+- **Kahan lagega:** Lakshya Suchi (artifact SSVvM6qusq3UUAgi9cTq5A)
+- **Kaise call hoga:** dikhana.py.
+- **Kab call hoga:** Film yojana mein.
+- **Usse kya hoga:** Sabse achha tarika naap se.
+- **Daayra:** Experiment
+- **Samay:** Claude ka kaam ~4 ghante (chhote kadam ka jod) + Navin ka samay. Pehle ka andaaza (calendar, intezaar aur dobara kaam samet): ~1 din
+- **Kaise pata chalega:** Experiment ka naap SEEKH_LOG research register mein (18 khaane, fail bhi saboot).
+- **Saboot:** Kahan se: Astra
+- **Kis par tika:** Kram: ROADMAP
+- **Chhote kadam** (kaise · kab):
+  1. dikhana.py se ek concept ke 2–3 dikhane ke tareeke — 2 ghante — *kaise:* dikhana · *kab:* 2.3 ki film ek tareeke se kamzor lage tab
+  2. Code ka chunav (naap se) — 1.5 ghante — *kaise:* film_look naap · *kab:* Tareekon ke baad
+  3. Navin ki pasand (blind) — 30 min + Navin — *kaise:* TG-4 · *kab:* Usi din
+  4. Nateeja research register mein (L.25) — 30 min — *kaise:* SEEKH_LOG · *kab:* Usi din
+
+#### 102. L.26 · Har movement ka maksad: bina maksad wali movement pakdo
+
+- **Kis cheez ke liye (lakshya se):** har chaal ka maksad
+- **Zaroori ya kab:** jab: 1.13 ke baad bhi bekaar chaal dikhe
+- **Kya karna hai:** Haal: E8 report hai; maksad ka field nahi. Pehla experiment: Film ke har move ka maksad likha jaaye (chup bhi chalega).
+- **Kyon karna hai:** Lakshya L3
+- **Kaise use hoga:** Bina maksad wali movement pakdo.
+- **Kahan use hoga:** Research
+- **Kahan lagega:** Lakshya Suchi (artifact SSVvM6qusq3UUAgi9cTq5A)
+- **Kaise call hoga:** film_faults / studio_film checks.
+- **Kab call hoga:** Film check mein.
+- **Usse kya hoga:** Faaltu chaal band.
+- **Daayra:** Experiment
+- **Samay:** Claude ka kaam ~4 ghante (chhote kadam ka jod). Pehle ka andaaza (calendar, intezaar aur dobara kaam samet): ~4 ghante
+- **Kaise pata chalega:** Experiment ka naap SEEKH_LOG research register mein (18 khaane, fail bhi saboot).
+- **Saboot:** Kahan se: Astra
+- **Kis par tika:** Kram: ROADMAP
+- **Chhote kadam** (kaise · kab):
+  1. Baseline: 12.6 c ki bina maksad wali chaal ginna — 30 min — *kaise:* Frames · *kab:* 1.13 ke baad bhi bekaar chaal dikhe tab
+  2. film_faults: har chaal ka kaaran (why-how field) hai ya nahi — 2 ghante — *kaise:* film_faults · *kab:* Baseline ke baad
+  3. Test: golden par chup, bekaar chaal par laal — 1 ghanta — *kaise:* tests · *kab:* Usi PR mein
+  4. Nateeja research register mein (L.26) — 30 min — *kaise:* SEEKH_LOG · *kab:* Usi din
+
+#### 103. L.29 · Kitaab se chhooti samajh: jo kitaab nahi kehti par zaroori, level ke hisaab se
+
+- **Kis cheez ke liye (lakshya se):** kitaab se chhooti samajh
+- **Zaroori ya kab:** jab: 6.6 mein chhooti samajh mile
+- **Kya karna hai:** Haal: S-11 writer niyam hai; naap nahi. Pehla experiment: Script ki why-how chain mein har level par kitna.
+- **Kyon karna hai:** Lakshya L1, L11
+- **Kaise use hoga:** Jo kitaab nahi kehti par zaroori, level ke hisaab se.
+- **Kahan use hoga:** Research
+- **Kahan lagega:** Lakshya Suchi (artifact SSVvM6qusq3UUAgi9cTq5A)
+- **Kaise call hoga:** kitab_jaanch + writer.
+- **Kab call hoga:** Script se pehle.
+- **Usse kya hoga:** Kitaab se behtar padhai.
+- **Daayra:** Experiment
+- **Samay:** Claude ka kaam ~3.5 ghante (chhote kadam ka jod) + VM ~30 min. Pehle ka andaaza (calendar, intezaar aur dobara kaam samet): ~4 ghante
+- **Kaise pata chalega:** Experiment ka naap SEEKH_LOG research register mein (18 khaane, fail bhi saboot).
+- **Saboot:** Kahan se: Astra
+- **Kis par tika:** Kram: ROADMAP
+- **Chhote kadam** (kaise · kab):
+  1. Baseline: 6.6 ki chhooti samajh (ek chapter) — 30 min — *kaise:* 6.6 naap · *kab:* 6.6 mein chhooti samajh mile tab
+  2. kitab_jaanch: level ke hisaab se zaroori par na kahi baat — 2 ghante — *kaise:* kitab_jaanch · *kab:* Baseline ke baad
+  3. Writer ko de kar ek heading — VM ~30 min — *kaise:* Job · *kab:* Code ke baad
+  4. AI student ki samajh pehle-baad + register — 1 ghanta — *kaise:* studio_student · *kab:* Usi din
+
+### P Rakhe hue vichaar
+
+#### 104. P.1 · Rakhe hue vichaar: mahine mein ek baar padhna, kya ab chahiye
+
+- **Kis cheez ke liye (lakshya se):** rakhe vichaar
+- **Zaroori ya kab:** har mahine
+- **Kya karna hai:** Jo vichaar abhi kisi charan mein nahi (YouTube video watcher, reference video se 'shot ka dhaancha', public tool ka alag version, photo se 3D aur apna photoreal software, BIE film Navin ki live class mein, 1000 YouTube links) unhe register ke 'Baatein' tab mein P.1 ke saath rakhna aur har mahine ek baar padh kar faisla: ab kadam banao, rakho, ya Navin ko card.
+- **Kyon karna hai:** Vichaar kho na jaayein (Navin, 22–23 Dec: kuch chhoote nahi), par abhi ke raaste se bhatkaayein bhi nahi.
+- **Kaise use hoga:** Claude mahine ke shuru mein suchi padhta hai.
+- **Kahan use hoga:** Register
+- **Kahan lagega:** Register ka 'Baatein' tab (filter P.1)
+- **Kaise call hoga:** Register page, Baatein tab, khoj 'P.1'.
+- **Kab call hoga:** Har mahine ke pehle hafte.
+- **Usse kya hoga:** Rakhe vichaar yaad rahein, kaam bikhre nahi.
+- **Daayra:** Har mahine
+- **Samay:** Claude ka kaam ~30 min (chhote kadam ka jod). Pehle ka andaaza (calendar, intezaar aur dobara kaam samet): ~30 min har mahine.
+- **Kaise pata chalega:** Har mahine ki tareekh par P.1 suchi padhi gayi, har vichaar ka faisla likha.
+- **Saboot:** Register poorapan jaanch (23 Dec)
+- **Kis par tika:** —
+- **Chhote kadam** (kaise · kab):
+  1. Suchi padhna (Baatein tab, P.1) — 15 min — *kaise:* Register page → Baatein → khoj 'P.1' · *kab:* Har mahine ke pehle hafte
+  2. Har vichaar: kadam banao / rakho / Navin ko card — 15 min — *kaise:* Har vichaar par faisla, register mein likhna; Navin ka ho to card · *kab:* Usi baithak mein
+
+### M Mila: doosre kadam ke andar (padhne ke liye rakha)
+
 #### 1.14 · Writer ka self-check: har input ka source script mein kahin bola?
 
+- **Kahan mila:** 2.10 mein mila: kahan-se-aaya ki jaanch why-how field ke code check mein
 - **Kya karna hai:** Har judna/roop badalna line ke input (hisaab ke 'pehle') ke liye: kya yeh script mein pehle ya isi line mein kahin aaya; nahi to writer ko 'yeh kahan se aaya, bolo ya pichhli line se jodo'.
 - **Kyon karna hai:** Script mein hi why-how na chhoote (Navin, 22 Dec).
 - **Kaise use hoga:** Writer khud jaanche ki har input ka source script mein kahin bola gaya.
@@ -2775,280 +4842,9 @@ Har suchi ka har khaana aur har khuli cheez ka aage ka ghar code ginta hai; sab 
   3. Writer ko sandesh 'kahan se aaya, bolo' — 15 min — *kaise:* Writer ko sandesh 'X kahan se aaya, bolo' (vm_claude self-check ka hissa) · *kab:* Self-check mein chhoota mile to
   4. 12.2/12.6 par suchi + jaanbujh hatayi line test — 30 min — *kaise:* 12.2/12.6 par suchi + ek line jaan-boojh kar hata kar test ki pakde · *kab:* PR merge se pehle
 
-#### 1.15 · Figure crop: kitaab ki chitra se sahi hissa kaatna
-
-- **Kya karna hai:** Kitaab ke chitra ka sirf woh hissa jo line bolti hai, code se kaat kar film/notes mein.
-- **Kyon karna hai:** Baat hui thi (register A), BIE mein code nahi.
-- **Kaise use hoga:** Film/notes kitaab ki asli chitra ka sahi hissa dikhate hain.
-- **Kahan use hoga:** Kitaab padhai + film
-- **Kahan lagega:** bie/brain/reading.py (figures), naya crop
-- **Kaise call hoga:** reading.figures → crop (naya).
-- **Kab call hoga:** Film yojana mein jab line kitaab ki chitra maange.
-- **Usse kya hoga:** Kitaab se juda, sahi chitra.
-- **Daayra:** Har chapter
-- **Samay:** Claude ~4 ghante.
-- **Kaise pata chalega:** 12.x ke 5 chitra: sahi hissa kata.
-- **Saboot:** register A
-- **Kis par tika:** —
-- **Chhote kadam** (kaise · kab):
-  1. Figure ke box reading se — 1 ghanta — *kaise:* reading.py figures ke box (page par chitra ki jagah) · *kab:* Kitaab padhne ke stage mein
-  2. Line ke shabd se hissa — 2 ghante — *kaise:* Line ke shabd (label) se chitra ka sahi hissa kaatna (naya crop) · *kab:* Film yojana mein jab line kitaab ki chitra maange
-  3. Test + dekhna — 1 ghanta — *kaise:* Test + 12.6 Figure par dekhna · *kab:* PR merge se pehle
-
-#### 1.16 · Chitra kaarkhana: pehle sketch, phir tasveer
-
-- **Kya karna hai:** Tasveer maangne se pehle code ek kaccha sketch (jagah, hisse, rang) banaye; tasveer usi par.
-- **Kyon karna hai:** Baat hui, BIE mein nahi: tasveer line se mel nahi khaati, dobara maangni padti.
-- **Kaise use hoga:** Har nayi tasveer ek sketch se shuru hoti hai.
-- **Kahan use hoga:** Tasveer
-- **Kahan lagega:** vm_image, chhaya_board, aankh
-- **Kaise call hoga:** chhaya_board sketch → vm_image (sketch ke saath, naya).
-- **Kab call hoga:** Film stage mein, tasveer maangne se pehle.
-- **Usse kya hoga:** Tasveer pehli baar mein sahi.
-- **Daayra:** Har film
-- **Samay:** Claude ~1 din.
-- **Kaise pata chalega:** Tasveer dobara maangne ki ginti kam.
-- **Saboot:** register A
-- **Kis par tika:** 1.9
-- **Chhote kadam** (kaise · kab):
-  1. Sketch form — 3 ghante — *kaise:* chhaya_board par sketch form (dibbe, teer, naam) jo planner bhare · *kab:* Film stage mein, tasveer maangne se pehle
-  2. vm_image ko sketch dena — 2 ghante — *kaise:* tools/vm_image.py ko sketch saath dena (Codex usi dhaanche par tasveer banaye) · *kab:* Usi stage mein
-  3. aankh se milan — 2 ghante — *kaise:* aankh se milan: bani tasveer sketch ke hisson se mili? · *kab:* Tasveer aane ke baad
-
-### 2 Ek raasta: 12.4.2 ke passed namune
-
-#### 2.1 · Script ke saare fields jo aage chahiye
-
-- **Kya karna hai:** 12.4.2 (ETS aur ATP) ki script ke saath: hisaab (molecule/proton/electron ginti), model ke hisse, conditions (kya ho agar O₂ na ho, poison), prerequisites, galatfahmiyan, exam baatein — ek field-suchi; namuna Claude ka (demo), phir Navin ka verdict, phir BIE ka writer.
-- **Kyon karna hai:** ROADMAP 21 Dec point 1: har hisse ka passed namuna, taaki pata ho aage kya banana.
-- **Kaise use hoga:** Script mein woh saare khaane jo film, game, notes ko chahiye (why-how, model, sawaal).
-- **Kahan use hoga:** Script + chhaya
-- **Kahan lagega:** sawaal_suchi.json (naye fields), skill, studio_script checks
-- **Kaise call hoga:** sawaal_suchi.json (naye fields) + skill + studio_script checks.
-- **Kab call hoga:** Har heading ki script/tags stage mein.
-- **Usse kya hoga:** Aage ke hisse script se seedha data lete hain, andaaza nahi.
-- **Daayra:** Ek heading → sab
-- **Samay:** Claude ~3 ghante (field-suchi + namuna); VM writer ~30 min; Navin ~20 min.
-- **Kaise pata chalega:** Navin: namuna paas; BIE ka writer wahi fields bhar de, code jaanche.
-- **Saboot:** ROADMAP 21 Dec 'One path'
-- **Kis par tika:** 0.3
-- **Chhote kadam** (kaise · kab):
-  1. Field-suchi: hisaab, model ke hisse, conditions, prerequisites, galatfahmi, exam — 1 ghanta — *kaise:* sawaal_suchi.json ke naye khaane ki suchi (hisaab, model ke hisse, conditions, prerequisites, galatfahmi, exam) · *kab:* Charan 2 shuru hote hi
-  2. Claude ka namuna 12.4.2 par (demo) — 1.5 ghante — *kaise:* Claude ka 12.4.2 namuna (labelled demo) un khaanon ke saath · *kab:* Field-suchi ke baad
-  3. Navin ka verdict — 20 min (Navin) — *kaise:* Navin ka verdict card par · *kab:* Namuna bhejne ke baad
-  4. Skill + sawaal_suchi mein fields, BIE writer job — 30 min + VM 30 min — *kaise:* bie-script-writer skill + sawaal_suchi.json mein khaane; VM script job 12.4.2 par · *kab:* Verdict 'haan' ke baad
-
-#### 2.2 · 12.4.2 ka model (pehla saancha): membrane, complexes I–IV, UQ, cyt c, H⁺, O₂, ATP synthase
-
-- **Kya karna hai:** Ek verified scientific model (data + niyam): kaun electron kahan se kahan, kitne H⁺, O₂ par paani, ATP synthase ka ghoomna; niyam kitaab aur science se jaanche (Astra 21 Dec: code tabhi sahi jab uske niyam sahi). PS II demo ke ledger ka tareeka.
-- **Kyon karna hai:** Track 2: ek model se film, game, notes, tutor; code se film (AI sirf chhaya aur kuch tasveer).
-- **Kaise use hoga:** 12.4.2 ka vigyan model (membrane, complexes, carriers) ek baar code mein, kai jagah istemal.
-- **Kahan use hoga:** Saancha-kit (naya)
-- **Kahan lagega:** bie/brain/saancha/ (naya), gyaan.py, hisaab.py, molecule_real
-- **Kaise call hoga:** bie/brain/saancha/ (naya) + gyaan.py + hisaab.py + molecule_real.
-- **Kab call hoga:** Film/game/notes jab 12.4.2 (ya membrane wali heading) banaye.
-- **Usse kya hoga:** Pehla saancha: film, game aur notes ek hi sahi model se.
-- **Daayra:** Chapter 11 aur 12 (membrane, carriers) → sab
-- **Samay:** Claude ~2–3 din (model + niyam + tests); Navin ka verdict.
-- **Kaise pata chalega:** Model ke niyam par science check (sach/gyaan) 0 contradictions; mutation par pakad.
-- **Saboot:** ROADMAP 21 Dec; R1, R3, R5; PS II demo
-- **Kis par tika:** 2.1
-- **Chhote kadam** (kaise · kab):
-  1. 12.4.2 ki kitaab lines aur science source suchi — 2 ghante — *kaise:* 12.4.2 ki kitaab lines (reading) + science srot suchi (Campbell, NCERT) · *kab:* Charan 2 mein pehla kaam
-  2. Model data: complexes, carriers, H⁺, electron raasta, O₂, ATP synthase — 1 din — *kaise:* bie/brain/saancha/ (naya): complexes I–IV, UQ, cyt c, H⁺, O₂, ATP synthase ka data · *kab:* Usi hafte
-  3. Niyam (hisaab: electron, H⁺, ATP) + sach/gyaan jaanch — 4 ghante — *kaise:* hisaab.py niyam (electron, H⁺, ATP ginti) + gyaan.py se sach jaanch · *kab:* Model data ke baad
-  4. Mutation tests (galat niyam pakde) — 2 ghante — *kaise:* Mutation tests: galat niyam daal kar test laal hona chahiye · *kab:* PR merge se pehle
-  5. Navin ka verdict — 30 min (Navin) — *kaise:* Navin ka verdict (model page dekh kar) · *kab:* Tests ke baad
-
-#### 2.3 · Film model se, Andar jao aur Navin ki awaaz ke saath
-
-- **Kya karna hai:** Film ka form model ke events se (har chaal ka kaaran, R5); tap par andar jao (R1); awaaz: Navin ki apni (engine ka faisla Navin ka).
-- **Kyon karna hai:** L3 + L9; film code se banne ka saboot.
-- **Kaise use hoga:** Film saancha se chalti hai; 'andar jao' aur Navin ki awaaz ke saath.
-- **Kahan use hoga:** Film
-- **Kahan lagega:** chhaya_film + saancha, studio_player (andar jao)
-- **Kaise call hoga:** chhaya_film + saancha + studio_player (andar jao, naya).
-- **Kab call hoga:** Film stage mein, saancha wali heading par.
-- **Usse kya hoga:** Namune jaisi film BIE khud banata hai.
-- **Daayra:** Ek heading → sab
-- **Samay:** Claude namuna ~1 din; BIE wala ~1 din; Navin verdict.
-- **Kaise pata chalega:** Navin: namuna paas; BIE ki film blind A/B mein namune ke paas.
-- **Saboot:** ROADMAP 21 Dec
-- **Kis par tika:** 2.2, voice faisla
-- **Chhote kadam** (kaise · kab):
-  1. Model events → film form (har chaal ka kaaran) — 4 ghante — *kaise:* chhaya_film: saancha ke events se film form, har chaal ka kaaran saath · *kab:* Saancha bante hi
-  2. Tap par andar jao (andar engine se) — 3 ghante — *kaise:* studio_player.html: tap par 'andar jao' (saancha se andar ka drishya) · *kab:* Usi PR ya agle mein
-  3. Awaaz (Navin ka engine faisla) — 1 ghanta — *kaise:* Awaaz ka engine Navin chunein (card) · *kab:* Film form ke baad
-  4. Claude namuna, phir BIE se, blind A/B — 1 din — *kaise:* Claude ka namuna, phir BIE ka job, blind A/B page · *kab:* Andar jao ke baad
-
-#### 2.4 · Game conditions aur experiment ke saath
-
-- **Kya karna hai:** Bachcha condition badle (O₂ hata do, poison), pehle andaaza, phir chalaye (R4, R6); kh6 ke mechanisms ke saath.
-- **Kyon karna hai:** L4 + R6.
-- **Kaise use hoga:** Game mein conditions aur experiment (pehle andaaza, phir chalao).
-- **Kahan use hoga:** Game
-- **Kahan lagega:** khel.py, khel player, saancha
-- **Kaise call hoga:** khel.py + khel player + saancha.
-- **Kab call hoga:** Khel stage mein.
-- **Usse kya hoga:** Game sirf yaad nahi, samajh jaanchta hai.
-- **Daayra:** Ek heading → sab
-- **Samay:** Claude namuna ~1 din; BIE ~1 ghanta VM.
-- **Kaise pata chalega:** Navin verdict; play-tester clean.
-- **Saboot:** ROADMAP 21 Dec
-- **Kis par tika:** 2.2
-- **Chhote kadam** (kaise · kab):
-  1. Conditions (O₂ hatao, poison) model par — 2 ghante — *kaise:* khel.py: saancha ki conditions (O₂ hatao, poison) khel ke round mein · *kab:* Saancha ke baad
-  2. Pehle andaaza, phir chalao (kh6 mechanism) — 3 ghante — *kaise:* Khel player mein 'pehle andaaza, phir chalao' (kh6 ka tareeka) · *kab:* Usi PR mein
-  3. Play-tester + Navin verdict — 1 ghanta + Navin — *kaise:* tools/khel_play.py play-test + Navin verdict · *kab:* PR ke baad
-
-#### 2.5 · Living Book Campbell level par
-
-- **Kya karna hai:** Naya Living Book page: sawaal-title + kahani, 'poora lesson suno', close-up photo ke part buttons, 3D/2.5D model, labelled diagram tabs, scene cards (diagram + character + takeaway), 'yaad rakhein' + chhota sawaal, notes jo tasveer ka hissa jalaayein, tulna table, Hindi button — 10 blocks (Navin ka 3 Dec ka Campbell reference).
-- **Kyon karna hai:** L5: bachcha bina film ke chapter samajh le. Navin, 3 Dec: "aas paas bhi nhi hai".
-- **Kaise use hoga:** Living Book Campbell ke level par: padhne layak, chitra aur sawaal ke saath.
-- **Kahan use hoga:** Living Book
-- **Kahan lagega:** studio_book.py, studio_book_player.html (naya roop)
-- **Kaise call hoga:** studio_book.py + studio_book_player.html (naya roop).
-- **Kab call hoga:** Chapter ki filmon ke baad, studio book job mein.
-- **Usse kya hoga:** Notes jo kitaab se behtar padhaate.
-- **Daayra:** Ek heading → sab
-- **Samay:** Claude namuna ~1–2 din; BIE writer ~1 din.
-- **Kaise pata chalega:** Navin verdict.
-- **Saboot:** baad-ki-baatein #3; 12.6 notes ki kami
-- **Kis par tika:** 2.2
-- **Chhote kadam** (kaise · kab):
-  1. Campbell ke 10 blocks ka form — 3 ghante — *kaise:* studio_book.py: Campbell ke 10 blocks ka form · *kab:* Filmon ke baad
-  2. Player mein naye blocks — 1 din — *kaise:* studio_book_player.html mein naye blocks · *kab:* Form ke baad
-  3. 12.4.2 par namuna, Navin verdict — 3 ghante + Navin — *kaise:* 12.4.2 par namuna + Navin verdict · *kab:* Player ke baad
-  4. BIE writer ko form — 1 din — *kaise:* BIE writer (VM) ko form dena: studio book job khud bhare · *kab:* Verdict ke baad
-
-#### 2.6 · Tutor levels 1–2 film, game, notes mein
-
-- **Kya karna hai:** Level 1: tap par cheez ka naam aur id; Level 2: doubt par film ruke, wahi pal, model se kadam dar kadam (doubt demo v2 ka tareeka), doubt register. Level 3 (naya reasoning, paid AI) Navin ke faisle tak nahi.
-- **Kyon karna hai:** L9.
-- **Kaise use hoga:** Bachcha film/game/notes mein tap karke level 1–2 ki madad paata hai.
-- **Kahan use hoga:** Tutor
-- **Kahan lagega:** studio_player (tap), saancha model, script ki why-how chain
-- **Kaise call hoga:** studio_player (tap) + saancha model + script ki why-how chain.
-- **Kab call hoga:** Jab bachcha kisi cheez par tap kare.
-- **Usse kya hoga:** Har bachche ko apne level ka samjhaav.
-- **Daayra:** Ek heading → sab
-- **Samay:** Claude namuna ~1 din.
-- **Kaise pata chalega:** Navin verdict; pehli baar sahi jawab ka hissa.
-- **Saboot:** Lakshya L9; doubt demo
-- **Kis par tika:** 2.2, 2.3
-- **Chhote kadam** (kaise · kab):
-  1. Level 1: tap par naam aur id (vastu-kosh) — 3 ghante — *kaise:* studio_player.html: tap par cheez ka naam aur id (vastu-kosh) · *kab:* Charan 2 mein, film player ke saath
-  2. Level 2: doubt par film ruke, model se kadam — 4 ghante — *kaise:* Level 2: doubt par film ruke, saancha se agla kadam dikhe · *kab:* Level 1 ke baad
-  3. Doubt register — 1 ghanta — *kaise:* Doubt register: tap aur sawaal data bank mein (sahmati ke saath) · *kab:* Level 2 ke saath
-
-#### 2.7 · Ek aur bhasha poori (English ya Hindi)
-
-- **Kya karna hai:** Script, awaaz, subtitles, screen labels doosri bhasha mein; layout aur timing dobara (ankahi baat 9).
-- **Kyon karna hai:** L7.
-- **Kaise use hoga:** Ek aur bhasha mein poori heading (film, awaaz, timing).
-- **Kahan use hoga:** Bhasha
-- **Kahan lagega:** studio_dub, studio_voice, studio_film timing
-- **Kaise call hoga:** studio_dub + studio_voice + studio_film timing.
-- **Kab call hoga:** Heading ke pass hone ke baad, dub job mein.
-- **Usse kya hoga:** Doosri bhasha ke bachche ke liye wahi film.
-- **Daayra:** Ek heading → sab
-- **Samay:** Claude ~4 ghante; VM ~1 ghanta.
-- **Kaise pata chalega:** Navin verdict.
-- **Saboot:** Lakshya L7; ankahi 9
-- **Kis par tika:** 2.3
-- **Chhote kadam** (kaise · kab):
-  1. Script/labels doosri bhasha (dub) — 1 ghanta — *kaise:* studio_dub: script aur labels doosri bhasha mein · *kab:* Heading paas hone ke baad
-  2. Layout aur timing dobara — 2 ghante — *kaise:* studio_film timing dobara (doosri bhasha ki lambai se) · *kab:* Dub ke baad
-  3. Awaaz + subtitles — VM 1 ghanta — *kaise:* VM voice job (studio_voice) + subtitles · *kab:* Timing ke baad
-  4. Navin verdict — *kaise:* Navin verdict card par · *kab:* Awaaz ke baad
-
-#### 2.8 · Exam pattern aur question bank
-
-- **Kya karna hai:** NEET/board pattern ke sawaal heading se (PYQ lab ke models se jaanche), galat options galatfahmi se jude.
-- **Kyon karna hai:** Course ka assessment hissa.
-- **Kaise use hoga:** Exam ke dhang ke sawaal aur question bank, heading se jude.
-- **Kahan use hoga:** Assessment
-- **Kahan lagega:** studio_pyq, pyq_*, khel (challenge)
-- **Kaise call hoga:** studio_pyq + pyq_* + khel (challenge).
-- **Kab call hoga:** Heading ke baad pyq job mein; khel challenge mein.
-- **Usse kya hoga:** Padhai ke baad exam ki taiyaari ek jagah.
-- **Daayra:** Ek heading → sab
-- **Samay:** Claude ~1 din.
-- **Kaise pata chalega:** Navin verdict.
-- **Saboot:** ROADMAP 21 Dec point 1
-- **Kis par tika:** 2.1
-- **Chhote kadam** (kaise · kab):
-  1. Pattern (NEET/board) ke sawaal ka form — 2 ghante — *kaise:* studio_pyq: NEET/board pattern ke sawaal ka form · *kab:* Heading ke baad
-  2. PYQ models se jawab jaanch — 3 ghante — *kaise:* pyq_models / pyq_math se jawab code se jaanchna · *kab:* Form ke saath
-  3. Galat options galatfahmi se — 2 ghante — *kaise:* Galat options galatfahmi bank se · *kab:* Jaanch ke baad
-
-#### 2.9 · Namune se BIE: har hissa BIE khud banaye
-
-- **Kya karna hai:** Har passed namune ke baad wahi kaam BIE ke stages se; tab hi capability.
-- **Kyon karna hai:** Demo kabhi capability nahi (CLAUDE.md).
-- **Kaise use hoga:** Namune ka har hissa BIE ke stage se bane, haath se nahi.
-- **Kahan use hoga:** Sab
-- **Kahan lagega:** VM stages
-- **Kaise call hoga:** VM stages (script, tags, film, khel, studio).
-- **Kab call hoga:** Charan 2 ke ant mein, ek heading par poori raah.
-- **Usse kya hoga:** Ek button wali raah ka pehla poora saboot.
-- **Daayra:** Ek heading → sab
-- **Samay:** Har hisse par ~1 din.
-- **Kaise pata chalega:** BIE ka output blind mein namune ke barabar.
-- **Saboot:** CLAUDE.md learning track
-- **Kis par tika:** 2.1–2.8
-- **Chhote kadam** (kaise · kab):
-  1. Har namune ke baad uska BIE stage chalao — har hisse 2 ghante — *kaise:* Har namune ke baad uska VM stage (script/tags/film/khel/studio) chalana · *kab:* Har namune ke Navin verdict ke baad
-  2. Blind A/B namune ke saath — 30 min — *kaise:* Blind A/B: BIE ka output vs Claude ka namuna · *kab:* Stage ke baad
-  3. Seekh → BIE (PR) — 3 ghante — *kaise:* Jo farak mila uska seekh → BIE PR · *kab:* A/B ke baad
-
-#### 2.10 · Har line ki why-how chain, data ki tarah (script/chhaya ka field)
-
-- **Kya karna hai:** Har teacher line ke saath uski chain: kya hua, kisne kiya, kahan se aaya (har input), kahan gaya, kyun, kaise; book line aur model ka hissa. Line jo nahi bolti woh bhi yahan (jaise 12.2 line 31: phosphate ATP se, ATP → ADP). Writer likhe, code jaanche (hisaab, model, sach).
-- **Kyon karna hai:** Navin, 22 Dec 08:13: "film gehrayi tak jaane wala idea ... why how chain ... ho nhi sakta agar script mein hi yeh na aaye"; bachcha poochhe 'phosphate kahan se aaya' to jawab wahi pal mein.
-- **Kaise use hoga:** Har line ki why-how chain data ki tarah likhi jaati hai, film usse 'kyon' dikhati hai.
-- **Kahan use hoga:** Script + chhaya (sawaal-suchi naya field)
-- **Kahan lagega:** sawaal_suchi.json, vm_claude_tags, molecule_hisaab, studio_script checks
-- **Kaise call hoga:** sawaal_suchi.json (field naya) → vm_claude_tags → molecule_hisaab → studio_script checks.
-- **Kab call hoga:** Tags stage mein har heading par.
-- **Usse kya hoga:** 'Kyon aur kaise' script aur chhaya dono mein; Navin ki 22 Dec ki baat poori.
-- **Daayra:** Har heading
-- **Samay:** Claude ~4 ghante (field + checks + namuna 12.4.2); chhaya job ka kharcha naapna.
-- **Kaise pata chalega:** 12.4.2 ki har line par chain; code: har input ka 'kahan se' bhara; tutor demo usi se jawab de.
-- **Saboot:** Navin 22 Dec; doubt tutor demo v2 (why-how chain diya tab hi chala); Astra Living Book V3 'Aisa kyun?'
-- **Kis par tika:** 2.1
-- **Chhote kadam** (kaise · kab):
-  1. Field ka roop (bie.sawaal 1.7) — *kaise:* sawaal_suchi.json mein 'kyun-kaise' field (bie.sawaal 1.7) · *kab:* Charan 2 shuru
-  2. 12.2 ki 10 lines par Claude ka namuna — *kaise:* Claude ka 12.2 ki 10 lines par namuna (demo) · *kab:* Field ke baad
-  3. Writer ka task aur example — *kaise:* tools/vm_claude_tags.py ka task + example · *kab:* Namune ke baad
-  4. Code check: har judna/badlav input ka 'kahan se' — *kaise:* molecule_hisaab check: har judna/badlaav ke input ka 'kahan se' · *kab:* Tags stage ke baad
-  5. 12.4.2 par BIE ka writer — *kaise:* 12.4.2 par BIE ka tags job · *kab:* Check ke baad
-
-#### 2.11 · Na boli cheez tap par khule (andar jao ki parat)
-
-- **Kya karna hai:** F-0a se jo screen par nahi aata (hisaab ka unsaid hissa, chain ke kadam) woh player mein chhupi parat: cheez par tap → 'kahan se aaya' ka chhota drishya (ATP ne phosphate diya), phir wahin lauto.
-- **Kyon karna hai:** Dikhaya = bola bhi rahe aur gehrayi bhi na khoye (Navin ki chinta, 22 Dec).
-- **Kaise use hoga:** Jo line nahi bolti par zaroori hai, woh tap par khulne wali parat mein.
-- **Kahan use hoga:** Player + film form
-- **Kahan lagega:** chhaya_film.by_hisaab (unsaid ko layer mein), studio_player (tap)
-- **Kaise call hoga:** chhaya_film.by_hisaab (unsaid ko layer mein, naya) + studio_player (tap).
-- **Kab call hoga:** Film form mein; bachcha tap kare tab dikhe.
-- **Usse kya hoga:** Screen bhari nahi, gehrai bhi bachi.
-- **Daayra:** Har film
-- **Samay:** Claude ~1 din.
-- **Kaise pata chalega:** 12.2 line 31 par tap: ATP → ADP aur phosphate glucose par.
-- **Saboot:** Navin 22 Dec; PR #536 said-only filter
-- **Kis par tika:** 2.10
-- **Chhote kadam** (kaise · kab):
-  1. Unsaid hisaab ko layer mein (by_hisaab) — 3 ghante — *kaise:* chhaya_film.by_hisaab: na bola hisaab tap-layer mein · *kab:* Film form mein
-  2. Player mein tap → chhota drishya → wapas — 4 ghante — *kaise:* studio_player.html: tap → chhota drishya → wapas · *kab:* Layer ke baad
-  3. 12.2 line 31 par test — 1 ghanta — *kaise:* 12.2 line 31 (ATP → ADP) par test · *kab:* PR merge se pehle
-
-### 2 Namune se BIE
-
 #### 2.12 · Living Book page (Campbell level) poora
 
+- **Kahan mila:** 2.5 mein mila: Living Book ka page aur form ek hi kaam
 - **Kya karna hai:** studio_book.py abhi sirf Asha/Dev/Teacher scene banata hai. Living Book: heading ke notes, chitra, sawaal aur film ke pal ek padhne layak page.
 - **Kyon karna hai:** Navin ne Chapter 12 ka material ChatGPT Living Book ke liye maanga (22 Dec); BIE khud nahi bana sakta.
 - **Kaise use hoga:** Bachcha heading ke baad notes padhta hai, chitra aur sawaal ke saath.
@@ -3068,1248 +4864,9 @@ Har suchi ka har khaana aur har khuli cheez ka aage ka ghar code ginta hai; sab 
   3. Player — 3 ghante — *kaise:* studio_book_player.html · *kab:* Form ke baad
   4. 12.6 par chalana — 1 ghanta — *kaise:* 12.6 par studio book job (VM) · *kab:* Player ke baad
 
-#### 2.13 · Heading ka review page: saare output ek jagah
-
-- **Kya karna hai:** Script, chhaya, film, khel, notes, naap — ek heading ka sab ek page par Navin ke liye.
-- **Kyon karna hai:** Baat hui (register A), page nahi bana; Navin har cheez alag dhoondhte.
-- **Kaise use hoga:** Navin ek link kholta hai aur heading ka sab dekhta hai.
-- **Kahan use hoga:** Review
-- **Kahan lagega:** naya tools/heading_page.py (purane p1_review_page se seekh)
-- **Kaise call hoga:** python -B tools/heading_page.py <run> (naya).
-- **Kab call hoga:** Har heading ke ant mein.
-- **Usse kya hoga:** Verdict tez aur saaf.
-- **Daayra:** Har heading
-- **Samay:** Claude ~4 ghante.
-- **Kaise pata chalega:** 12.6 ka page; Navin ek link se sab dekhe.
-- **Saboot:** register A
-- **Kis par tika:** —
-- **Chhote kadam** (kaise · kab):
-  1. Data ikattha — 1.5 ghante — *kaise:* tools/heading_page.py (naya): run folder se script, film, khel, notes, naap ikattha · *kab:* Har heading ke ant mein
-  2. Page — 2 ghante — *kaise:* Ek HTML page (artifact) · *kab:* Data ke baad
-  3. 12.6 par — 30 min — *kaise:* 12.6 par pehla page · *kab:* Page ke baad
-
-#### 2.14 · 'Kyon nahi' ke tulna (contrast) line mein
-
-- **Kya karna hai:** Jahan zaroori ho, script 'yeh kyon nahi hota' wala tulna bhi rakhe; chhaya use dikhaye.
-- **Kyon karna hai:** Baat hui, BIE mein field nahi.
-- **Kaise use hoga:** Writer tulna likhta hai, film use dikhati hai.
-- **Kahan use hoga:** Script + chhaya
-- **Kahan lagega:** sawaal_suchi.json, skill
-- **Kaise call hoga:** sawaal_suchi (contrast field, naya) → chhaya_film.
-- **Kab call hoga:** Tags stage mein.
-- **Usse kya hoga:** Galat-fehmi pehle hi tootti hai.
-- **Daayra:** Har heading
-- **Samay:** Claude ~2 ghante.
-- **Kaise pata chalega:** Namune ki heading mein contrast line.
-- **Saboot:** register A
-- **Kis par tika:** 2.10
-- **Chhote kadam** (kaise · kab):
-  1. Field — 1 ghanta — *kaise:* sawaal_suchi.json mein 'contrast' (kyon nahi) field · *kab:* Tags stage ke liye
-  2. Skill mein niyam — 30 min — *kaise:* bie-script-writer skill mein niyam · *kab:* Field ke saath
-  3. Test — 30 min — *kaise:* tests/test_studio_script.py (gold namuna paas rahe) · *kab:* PR merge se pehle
-
-#### 2.15 · 10th-pass review ki code parat
-
-- **Kya karna hai:** AI student aur doosre reviewer se pehle code ki jaanch ki parat (design v2 padav 2a) poori.
-- **Kyon karna hai:** studio_student hai par code parat adhoori.
-- **Kaise use hoga:** AI review se pehle code saari aasaan galtiyan pakad leta hai.
-- **Kahan use hoga:** Review
-- **Kahan lagega:** bie/brain/studio_student.py
-- **Kaise call hoga:** studio_student (code layer, naya).
-- **Kab call hoga:** Review job se pehle.
-- **Usse kya hoga:** AI review sasta aur kam.
-- **Daayra:** Har film
-- **Samay:** Claude ~4 ghante.
-- **Kaise pata chalega:** Code parat ki ginti report mein.
-- **Saboot:** register A
-- **Kis par tika:** —
-- **Chhote kadam** (kaise · kab):
-  1. Code checks ek jagah — 2 ghante — *kaise:* studio_student mein code ki parat: aasaan galtiyan pehle code pakde · *kab:* Review job se pehle
-  2. Report — 1 ghanta — *kaise:* Report: code ne kya pakda, AI ko kya bheja · *kab:* Usi job mein
-  3. Test — 1 ghanta — *kaise:* tests/test_studio_student.py · *kab:* PR merge se pehle
-
-### 3 Speed aur kharcha
-
-#### 3.1 · Lean writer majboot karke production mein
-
-- **Kya karna hai:** Lean ki kamiyan (12.4.1 par kabhi pehla nahi) teacher brief aur jaanch se theek; phir 4–6 headings blind (Gemini + ChatGPT + Claude ki science jaanch); Navin ki haan par production.
-- **Kyon karna hai:** Script ka kharcha −70% aur; lakshya: chapter ki script ~1 ghanta, hafte ka 1–2% (Navin 20 Dec).
-- **Kaise use hoga:** Lean writer (kam token) production ka raasta bane.
-- **Kahan use hoga:** Script
-- **Kahan lagega:** tools/vm_claude.py (lean)
-- **Kaise call hoga:** tools/vm_claude.py (lean mode).
-- **Kab call hoga:** Har script job par.
-- **Usse kya hoga:** Script sasti aur tez, quality wahi.
-- **Daayra:** Har chapter
-- **Samay:** Claude ~1 din; VM ~6 headings × 25 min.
-- **Kaise pata chalega:** Blind mein lean ≥ new; token −60% se zyada.
-- **Saboot:** STATUS 20–21 Dec; S-18
-- **Kis par tika:** 0.3
-- **Chhote kadam** (kaise · kab):
-  1. Lean ki 12.4.1 wali kamiyan likho — 1 ghanta — *kaise:* 12.4.1 ke lean run (SEEKH 21 Dec) ki kamiyan suchi · *kab:* Lean ko majboot karne se pehle
-  2. Teacher brief + jaanch theek — 3 ghante — *kaise:* tools/vm_claude.py lean mode: teacher brief + jaanch theek · *kab:* Kamiyon ke baad
-  3. 4–6 headings blind (VM 25 min each) — *kaise:* 4–6 nayi headings par blind (VM ~25 min har ek) · *kab:* Code ke baad
-  4. Bahar ki science jaanch — 1 ghanta — *kaise:* Bahari science jaanch (Gemini/ChatGPT review, Navin bhejenge) · *kab:* Blind ke saath
-  5. Navin ki haan → production default — Navin — *kaise:* Navin ki haan → lean production default (job field) · *kab:* Naap aur review ke baad
-
-#### 3.2 · Film plan aur place ke token kam (formats pehle se)
-
-- **Kya karna hai:** Maker ko formats aur maps ka roop message mein (#514 ki khoj: woh BIE code padhta hai); plan ~5 M aur place ~4.4 M par naap.
-- **Kyon karna hai:** Film part ka AI kharcha (12.6: 98.7 M saat parts).
-- **Kaise use hoga:** Film yojana ke prompt mein format pehle se, kam token.
-- **Kahan use hoga:** Film
-- **Kahan lagega:** vm_claude_film.plan_task, command
-- **Kaise call hoga:** vm_claude_film.plan_task / command.
-- **Kab call hoga:** Har film job par.
-- **Usse kya hoga:** Film ka kharcha kam.
-- **Daayra:** Har film
-- **Samay:** Claude ~3 ghante; VM ek heading.
-- **Kaise pata chalega:** Plan+place −40%.
-- **Saboot:** t1b/t1c naap (19 Dec)
-- **Kis par tika:** —
-- **Chhote kadam** (kaise · kab):
-  1. Formats/maps ka roop maker ke message mein — 1.5 ghante — *kaise:* vm_claude_film.plan_task: formats aur maps maker ke message mein pehle se · *kab:* Agle film PR mein
-  2. Ek heading par plan+place token naap — VM 1 ghanta — *kaise:* Ek heading par plan + place ke token naapna (SUMMARY turn_log) · *kab:* PR merge ke baad
-  3. Turn log se fark — 30 min — *kaise:* Turn log se pehle-baad ka farak · *kab:* Naap ke baad
-
-#### 3.3 · Game ka AI review code se kam
-
-- **Kya karna hai:** Game ki aankh aur play-tester jitna pakadte hain, review utna kam; review sirf naye kind par.
-- **Kyon karna hai:** Game 25 M mein ~16.5 M review (Navin, 15 Dec: code saabit ho tab).
-- **Kaise use hoga:** Game ki galti code pakde, AI review kam.
-- **Kahan use hoga:** Game
-- **Kahan lagega:** vm_claude_khel, khel_play, khel_eye_test
-- **Kaise call hoga:** vm_claude_khel + khel_play + khel_eye_test.
-- **Kab call hoga:** Har khel job par.
-- **Usse kya hoga:** Game sasta aur pakka.
-- **Daayra:** Har game
-- **Samay:** Claude ~1 din.
-- **Kaise pata chalega:** Ek game par review 0 aur faults wahi pakde.
-- **Saboot:** STATUS 19 Dec
-- **Kis par tika:** 0.3
-- **Chhote kadam** (kaise · kab):
-  1. Game ki aankh + tester kya pakadte, review kya — 3 ghante — *kaise:* vm_claude_khel ki pichhli runs: khel_play/khel_eye_test kya pakadte, AI review kya · *kab:* Khel ke agle kaam se pehle
-  2. Review sirf naye kind par — 3 ghante — *kaise:* AI review sirf nayi kism ki galti par · *kab:* Ginti ke baad
-  3. Ek game par review 0 ka test — VM 1 ghanta — *kaise:* Ek khel par review 0 ka VM job · *kab:* Code ke baad
-
-#### 3.4 · MP4 ka samay
-
-- **Kya karna hai:** MP4 sirf Navin ko dikhane wali filmon par (test jobs mein mp4:false); render aur tez (decode ka intezaar sirf naye shot par).
-- **Kyon karna hai:** 12.6: 311 mein 61 minute render.
-- **Kaise use hoga:** MP4 banane ka samay naapna aur kam karna.
-- **Kahan use hoga:** Render
-- **Kahan lagega:** film_render.py, job field mp4
-- **Kaise call hoga:** film_render.py (job field mp4).
-- **Kab call hoga:** Film ke ant mein, jab MP4 maanga.
-- **Usse kya hoga:** MP4 jaldi.
-- **Daayra:** Har film
-- **Samay:** Claude ~1 ghanta.
-- **Kaise pata chalega:** Test job ka samay −20%.
-- **Saboot:** 12.6 w11 naap
-- **Kis par tika:** —
-- **Chhote kadam** (kaise · kab):
-  1. Test jobs mein mp4:false default — 20 min — *kaise:* Test jobs mein mp4:false default (tests/test_film_render.py) · *kab:* Ho chuka niyam (22 Dec); code mein pakka
-  2. Decode sirf naye shot par — 30 min — *kaise:* tools/film_render.py: decode sirf naye shot par · *kab:* Agle render PR mein
-  3. Samay naap — 10 min — *kaise:* Ek film ka render samay pehle-baad · *kab:* PR ke baad
-
-#### 3.5 · Heading ka poora naap har run mein (token, samay, % hafta)
-
-- **Kya karna hai:** Har stage ke SUMMARY se ek page: heading ke token, samay, hafte ka %, lakshya se doori.
-- **Kyon karna hai:** Lakshya: kitaab ≤50% hafta, ≤72 ghante.
-- **Kaise use hoga:** Har run ka token, samay aur hafte ka % ek jagah.
-- **Kahan use hoga:** Naap
-- **Kahan lagega:** tools/istemal.py ya naya tools/naap.py
-- **Kaise call hoga:** tools/istemal.py ya tools/naap.py (naya).
-- **Kab call hoga:** Har VM run ke ant mein.
-- **Usse kya hoga:** Kharche ka saaf hisaab har heading ka.
-- **Daayra:** Har heading
-- **Samay:** Claude ~2 ghante.
-- **Kaise pata chalega:** 12.6 ka naap page.
-- **Saboot:** Lakshya 21 Dec
-- **Kis par tika:** —
-- **Chhote kadam** (kaise · kab):
-  1. SUMMARY se heading ke token/samay/% — 1 ghanta — *kaise:* tools/istemal.py SUMMARY se heading ke token, samay aur hafte ka % · *kab:* Har VM run ke ant mein
-  2. Page (12.6 ka naap) — 1 ghanta — *kaise:* Naap page (12.6 pehla) · *kab:* Script ke baad
-
-#### 3.6 · Sutradhar: kitaab se jobs khud
-
-- **Kya karna hai:** Kitaab se har heading ki jobs ki suchi; ek khatam to agla khud queue; do workers par belt (chapter 2 ki script jab chapter 1 ki film).
-- **Kyon karna hai:** Navin, 3 Dec: "one button ko kitab dun to kaam lagatar hota hi rahe".
-- **Kaise use hoga:** Kitaab do, sutradhar khud jobs line se lagaye (script → tags → film → khel).
-- **Kahan use hoga:** VM
-- **Kahan lagega:** tools/codex_vm.py (naya sutradhar)
-- **Kaise call hoga:** tools/codex_vm.py (sutradhar, naya).
-- **Kab call hoga:** Jab Navin ek kitaab/chapter chalaane ko kahe.
-- **Usse kya hoga:** Ek button ki raah.
-- **Daayra:** Har kitaab
-- **Samay:** Claude ~1–2 din (security-sensitive: Navin ki haan).
-- **Kaise pata chalega:** Ek chapter bina haath ke queue.
-- **Saboot:** baad-ki-baatein #1
-- **Kis par tika:** Charan 2
-- **Chhote kadam** (kaise · kab):
-  1. Kitaab → heading jobs ki suchi — 3 ghante — *kaise:* tools/codex_vm.py sutradhar: kitaab → heading jobs ki suchi · *kab:* Charan 3 mein
-  2. Ek khatam → agla queue (do workers) — 4 ghante — *kaise:* Ek job khatam → agla queue, do workers · *kab:* Suchi ke baad
-  3. Security review (VM runner) — Navin ki haan — *kaise:* VM runner badlaav hai, isliye security review aur Navin ki haan · *kab:* Code ke baad, merge se pehle
-  4. Ek chapter bina haath ke — VM — *kaise:* Ek chapter bina haath ke chala kar dekhna · *kab:* Haan ke baad
-
-### 4 Jaanch (verification)
-
-#### 4.1 · Production ki har galti ek check
-
-- **Kya karna hai:** Har run ke problems aur Navin/Claude ki dekh ki har nayi galti → film_faults ki jaati + test (pehle galat film par pakde, golden par chup).
-- **Kyon karna hai:** Track 3 (21 Dec).
-- **Kaise use hoga:** Production mein dikhi har galti ek code check banti hai.
-- **Kahan use hoga:** Jaanch
-- **Kahan lagega:** tools/film_faults.py, studio_film checks
-- **Kaise call hoga:** tools/film_faults.py + studio_film checks.
-- **Kab call hoga:** Har galti dikhne ke baad (seekh → BIE).
-- **Usse kya hoga:** Wahi galti dobara nahi aati.
-- **Daayra:** Har film
-- **Samay:** Har run ke baad ~1 ghanta.
-- **Kaise pata chalega:** Wahi galti dobara nahi.
-- **Saboot:** W7
-- **Kis par tika:** —
-- **Chhote kadam** (kaise · kab):
-  1. Run ke problems + dekh ki nayi galti suchi — 20 min — *kaise:* Run ka problems.json + Claude ki aankh se nayi galti ki suchi · *kab:* Har run ke baad
-  2. film_faults mein jaati + test (galat par pakde, golden par chup) — 30 min — *kaise:* tools/film_faults.py mein nayi kism + test (galat par pakde, golden par chup) · *kab:* Usi din
-  3. Floors dobara — 10 min — *kaise:* tools/passed_outputs.py floors dobara · *kab:* PR merge se pehle
-
-#### 4.2 · Chhaya ke molecule ki science jaanch aage
-
-- **Kya karna hai:** Carbon ke alawa: sutra vs naam (OPSIN poora formula), charge aur proton/electron ka hisaab, energy (ATP) ka hisaab.
-- **Kyon karna hai:** Subject-matter verified darja (4).
-- **Kaise use hoga:** Chhaya ke molecule ki science aage tak jaanch.
-- **Kahan use hoga:** Chhaya
-- **Kahan lagega:** molecule_hisaab.py, hisaab.py
-- **Kaise call hoga:** molecule_hisaab.py + hisaab.py.
-- **Kab call hoga:** Tags stage ke baad.
-- **Usse kya hoga:** Galat vigyan film tak nahi pahunchta.
-- **Daayra:** Har chapter
-- **Samay:** Claude ~3 ghante.
-- **Kaise pata chalega:** 12.2/12.6 chhaya par 0 jhoothe aur jaanbujh galti pakde.
-- **Saboot:** 12.2/12.6 chhaya
-- **Kis par tika:** —
-- **Chhote kadam** (kaise · kab):
-  1. OPSIN se poora formula vs sutra — 1 ghanta — *kaise:* molecule_hisaab: OPSIN (rasayan.py) se poora formula vs chhaya ka sutra · *kab:* Tags stage ke baad
-  2. Charge aur proton/electron hisaab — 1 ghanta — *kaise:* Charge aur proton/electron ka hisaab barabar · *kab:* Usi check mein
-  3. ATP energy hisaab — 1 ghanta — *kaise:* ATP energy hisaab (kitna ATP bana) · *kab:* Usi check mein
-
-#### 4.3 · Saancha ke niyam kitaab aur science se
-
-- **Kya karna hai:** Har model niyam ka source (kitaab ki line, science); sach/gyaan se jaanch; dependency: ek fact sudhre to uspar bane sab outputs dobara jaanchein (R3).
-- **Kyon karna hai:** Code tabhi sahi jab niyam sahi (Astra, 21 Dec).
-- **Kaise use hoga:** Saancha ke niyam kitaab aur vigyan se jaanche.
-- **Kahan use hoga:** Saancha-kit
-- **Kahan lagega:** saancha/, gyaan.py
-- **Kaise call hoga:** saancha/ (naya) + gyaan.py.
-- **Kab call hoga:** Har naya saancha banne par.
-- **Usse kya hoga:** Saancha galat nahi dikhata.
-- **Daayra:** Har saancha
-- **Samay:** Har saancha ~3 ghante.
-- **Kaise pata chalega:** Niyam par 0 contradiction.
-- **Saboot:** ROADMAP 21 Dec track 3
-- **Kis par tika:** 2.2
-- **Chhote kadam** (kaise · kab):
-  1. Har niyam ka source (kitaab line, science) — 1 ghanta — *kaise:* Har saancha niyam ke saath srot (kitaab line, science) · *kab:* Saancha bante waqt
-  2. sach/gyaan jaanch — 1 ghanta — *kaise:* gyaan.py se sach jaanch · *kab:* Srot ke baad
-  3. Dependency: fact badle to outputs dobara — 1 ghanta — *kaise:* Fact badle to us par bane outputs ki suchi (dobara banane ke liye) · *kab:* Gyaan jaanch ke baad
-
-### 4 Jaanch
-
-#### 4.4 · Bola hua disha/rang vs screen (spoken vs screen check)
-
-- **Kya karna hai:** Line 'baayen', 'laal', 'upar' bole to screen par wahi ho; code se jaanch.
-- **Kyon karna hai:** Galti-suchi mein planned, film_faults mein nahi (register A).
-- **Kaise use hoga:** Film check bole hue disha/rang ko screen se milata hai.
-- **Kahan use hoga:** Film checks
-- **Kahan lagega:** tools/film_faults.py, studio_film
-- **Kaise call hoga:** film_faults.spoken_vs_screen (naya).
-- **Kab call hoga:** Har film check mein.
-- **Usse kya hoga:** Bola kuch, dikha kuch — band.
-- **Daayra:** Har film
-- **Samay:** Claude ~3 ghante.
-- **Kaise pata chalega:** Ulta disha wala test laal.
-- **Saboot:** register A (film_faults ke 28 functions)
-- **Kis par tika:** —
-- **Chhote kadam** (kaise · kab):
-  1. Shabd suchi (disha, rang) — 1 ghanta — *kaise:* Bole hue disha/rang shabdon ki suchi (bayein, upar, laal…) · *kab:* Check likhne se pehle
-  2. Screen se milan — 1.5 ghante — *kaise:* film_faults.spoken_vs_screen: shabd vs screen par asli jagah/rang · *kab:* Har film check mein
-  3. Test — 30 min — *kaise:* tests/test_film_faults.py · *kab:* PR merge se pehle
-
-#### 4.5 · Padhne ka samay aur hisson ki ginti ki table
-
-- **Kya karna hai:** Screen ke text ko padhne ka samay line ke samay se kam na ho; hisson ki ginti table se mile.
-- **Kyon karna hai:** Planned checks (bahi-khata, reading time, part-count) film_faults mein nahi.
-- **Kaise use hoga:** Check batata hai kaun sa text padhne ka samay nahi deta.
-- **Kahan use hoga:** Film checks
-- **Kahan lagega:** tools/film_faults.py
-- **Kaise call hoga:** film_faults.reading_time / part_count (naya).
-- **Kab call hoga:** Har film check mein.
-- **Usse kya hoga:** Bachcha text padh paata hai.
-- **Daayra:** Har film
-- **Samay:** Claude ~3 ghante.
-- **Kaise pata chalega:** Tez text wala test laal.
-- **Saboot:** register A
-- **Kis par tika:** —
-- **Chhote kadam** (kaise · kab):
-  1. Reading time — 1.5 ghante — *kaise:* film_faults.reading_time: screen text padhne ka samay vs line ka samay · *kab:* Har film check mein
-  2. Part-count table — 1 ghanta — *kaise:* Part-count table: ek shot mein kitne hisse · *kab:* Usi check mein
-  3. Test — 30 min — *kaise:* tests/test_film_faults.py · *kab:* PR merge se pehle
-
-#### 4.6 · Film ka level aur raftaar naap (L3+ ka hissa, drishya badalne ki raftaar), har film par awaaz-script milaan
-
-- **Kya karna hai:** Har film ki report mein: kitne shot kis level ke (L1–L5, visual_levels.json), drishya kitni der mein badalta (vishay ke hisaab: micro-bio 3–5 s, physics 10–20 s), aur awaaz sunkar (uchharan.py, faster-whisper) script se milaan.
-- **Kyon karna hai:** Oct ke niyam (90–99% L3+, raftaar, ASR milaan) studio film mein naape hi nahi jaate.
-- **Kaise use hoga:** Film check ke ant mein teen naye number report mein aate hain.
-- **Kahan use hoga:** Film (jaanch)
-- **Kahan lagega:** tools/film_faults.py + uchharan.py + bie/brain/rulebook/visual_levels.json
-- **Kaise call hoga:** film_faults.level_pace(film) (naya) + uchharan.hear(mp3) milaan.
-- **Kab call hoga:** Har film check mein, film banne ke baad.
-- **Usse kya hoga:** Film kitni 'dikhati' hai aur awaaz sahi boli ya nahi, number se pata.
-- **Daayra:** Har film
-- **Samay:** Claude ~4 ghante.
-- **Kaise pata chalega:** 12.2 aur 12.6 ki filmon par teeno ginti report mein; golden par koi galat jhanda nahi.
-- **Saboot:** Oct VISUAL_LEVELS, 18 Nov STUDIO_METHOD, 26 Oct memory (register Baatein)
-- **Kis par tika:** —
-- **Chhote kadam** (kaise · kab):
-  1. visual_levels.json se shot level ka niyam code mein — 1.5 ghante — *kaise:* tools/film_faults.py mein level ka niyam (visual_levels.json padh kar) · *kab:* Agle film-jaanch PR mein
-  2. Drishya badalne ki raftaar (vishay ke hisaab) — 1 ghanta — *kaise:* film_faults: shot ke beech ka samay, vishay ke paimane se · *kab:* Usi PR mein
-  3. Awaaz sunkar script se milaan (faster-whisper VM par) — 1 ghanta — *kaise:* VM par uchharan.hear (faster-whisper) se boli vs script · *kab:* Usi PR mein; VM job mein chalta
-  4. Tests + golden par chup — 30 min — *kaise:* tests/test_film_faults.py; golden 11.6.3a par 0 jhanda · *kab:* PR merge se pehle
-
-#### 4.7 · Niyam takraav aur galatfahmi: koi niyam golden ko wapas na bheje; film ki chaal galatfahmi na banaye
-
-- **Kya karna hai:** Do jaanch: (1) har film niyam golden film (11.6.3a) aur passed filmon par chala kar dekhna ki koi niyam unhe galat na kahe (script ke liye KahaniPehle jaisa); (2) galatfahmi.json ki suchi film ki chaal aur teer par bhi (abhi sirf script par sach.py). Saath mein 1 Dec ki seekh: jo niyam ginti ya form thopte hain unki chhantaai.
-- **Kyon karna hai:** 4 Dec ke vaade 7 aur 9; 1 Dec: 'niyam do tarah ke'.
-- **Kaise use hoga:** Naya film niyam aane par test turant batata hai golden toota ya nahi.
-- **Kahan use hoga:** Film (jaanch)
-- **Kahan lagega:** tests/ (naya test: golden par har niyam) + studio_film checks + bie/brain/sach.py
-- **Kaise call hoga:** python -m unittest tests/test_film_niyam_golden.py (naya); sach.py film moves par.
-- **Kab call hoga:** Har PR par jo film niyam chhoota hai.
-- **Usse kya hoga:** Niyam badhne se pass hui filmein 'fail' nahi hongi; chaal se galat samajh nahi banegi.
-- **Daayra:** Har film
-- **Samay:** Claude ~5 ghante.
-- **Kaise pata chalega:** Golden aur passed filmon par niyam-takraav test hara; galatfahmi wali chaal par check laal.
-- **Saboot:** register.md vaada 7, 9 (4 Dec); chat c040 T1859–T1860
-- **Kis par tika:** —
-- **Chhote kadam** (kaise · kab):
-  1. Golden + passed filmon par har film check chalane wala test — 2 ghante — *kaise:* tests/test_film_niyam_golden.py (naya): golden + k18, b2, b6c par saare checks · *kab:* Agle film PR ke saath; phir har PR par
-  2. galatfahmi.json ko film ki chaal/teer se milana — 2 ghante — *kaise:* sach.py ki galatfahmi suchi studio_film moves aur teer par · *kab:* Usi PR mein
-  3. Ginti/form thopne wale film niyamon ki suchi Navin ke liye — 1 ghanta — *kaise:* Niyam suchi (register 'Niyam' tab) se ginti wale niyam chhaant kar page · *kab:* Test ke baad; Navin ko card
-
-### 5 Bana par nahi chala: wire ya retire
-
-#### 5.1 · Script stage ke registers chalne ka saboot
-
-- **Kya karna hai:** ank, kitab_jaanch, mel, naam, taaza, tathya, jeev, ganit, reading: script job chale to ISTEMAL mein dikhen; na dikhen to wire.
-- **Kyon karna hai:** Navin, 21 Dec: "jab wo use hi na kare system".
-- **Kaise use hoga:** Script stage ke register (kitaab-jaanch) sach mein chale, uska saboot.
-- **Kahan use hoga:** Script
-- **Kahan lagega:** vm_claude.write_jaanch, script_writer_check
-- **Kaise call hoga:** vm_claude.write_jaanch + script_writer_check.
-- **Kab call hoga:** Har script job par.
-- **Usse kya hoga:** Jaanch likhi par chali nahi wali baat khatam.
-- **Daayra:** Har chapter
-- **Samay:** Ek script job ke baad ~30 min jaanch.
-- **Kaise pata chalega:** ISTEMAL: in files ke functions chale.
-- **Saboot:** Istemal: 82 brain files 0
-- **Kis par tika:** 0.3
-- **Chhote kadam** (kaise · kab):
-  1. Ek script job ke baad ISTEMAL padho — 15 min — *kaise:* Ek script job ke baad ISTEMAL (tools/istemal.py) padhna: kitab_jaanch chala? · *kab:* Agli script job ke baad
-  2. Na chale register ko wire (vm_claude/script_writer_check) — 1 ghanta har ek — *kaise:* Na chala register vm_claude.write_jaanch / script_writer_check mein jodna · *kab:* ISTEMAL padhne ke baad
-  3. Register mein haal badlo — 10 min — *kaise:* Register mein haal badalna (docs PR) · *kab:* Wire hone ke baad
-
-#### 5.2 · Purana dikhane ka engine (Oct–Nov) ka faisla
-
-- **Kya karna hai:** canvas, canvas_director, video/* (showplan, world, saanche, box_rules, shown_said, screen_text, text_audit, timing, narration, render), visual_thinking, visual, director, shots, show_director, show_writers, coverage, look: saancha-kit mein reuse (box rule, saanche manifest, econ_graph, models3d) ya 'retired' note (TARAZU jaisa, code saboot ki tarah rahe).
-- **Kyon karna hai:** Ek BIE, do raaste nahi (CLAUDE.md reuse, do not duplicate).
-- **Kaise use hoga:** Purane dikhane ke engine (Oct–Nov) ka faisla: rakho, jodo ya retire.
-- **Kahan use hoga:** Neev
-- **Kahan lagega:** docs/roadmap/TARAZU.md, engines.RETIRED_MODULES
-- **Kaise call hoga:** docs/roadmap/TARAZU.md + engines.RETIRED_MODULES.
-- **Kab call hoga:** Ek baar, Navin ke faisle ke baad.
-- **Usse kya hoga:** Code saaf; do raaste nahi.
-- **Daayra:** Poora BIE
-- **Samay:** Claude ~3 ghante (har file ka faisla + note).
-- **Kaise pata chalega:** Har file ka haal: live / reuse / retired.
-- **Saboot:** Istemal
-- **Kis par tika:** 2.2
-- **Chhote kadam** (kaise · kab):
-  1. Har file ka live/reuse/retired faisla — 2 ghante — *kaise:* Har purani dikhane wali file: live / reuse / retired (TARAZU ke hisaab se) · *kab:* Navin ke faisle ke baad, ek baar
-  2. TARAZU + engines.RETIRED_MODULES note — 1 ghanta — *kaise:* TARAZU.md + engines.RETIRED_MODULES mein note · *kab:* Faisle ke turant baad
-
-#### 5.3 · Purane game aur notes rasta
-
-- **Kya karna hai:** game.py, game_build, game_runtime, game_levels, studio_game, notes, notes_render, notes_pages: khel aur naye Living Book mein jo kaam ka ho (teen gehraai, source pages, latest update) le lo, baaki retired note.
-- **Kyon karna hai:** Do runtimes nahi (TARAZU).
-- **Kaise use hoga:** Purane game aur notes raaste ka faisla.
-- **Kahan use hoga:** Game, notes
-- **Kahan lagega:** khel.py, studio_book.py
-- **Kaise call hoga:** khel.py + studio_book.py.
-- **Kab call hoga:** Ek baar.
-- **Usse kya hoga:** Ek hi game aur notes raasta.
-- **Daayra:** Poora BIE
-- **Samay:** Claude ~2 ghante.
-- **Kaise pata chalega:** Har file ka haal.
-- **Saboot:** Istemal; TARAZU
-- **Kis par tika:** 2.4, 2.5
-- **Chhote kadam** (kaise · kab):
-  1. Purane game/notes se kaam ki cheez (teen gehraai, source pages) — 1 ghanta — *kaise:* Purane game/notes se kaam ki cheez (teen gehraai, source pages) nikal kar naye mein · *kab:* Ek baar, safai ke din
-  2. Baaki retired note — 1 ghanta — *kaise:* Baaki files par retired note + TARAZU · *kab:* Navin ke faisle ke baad
-
-#### 5.4 · Samajh stage ka purana loop (understanding, naksha, lesson, soul, explanations, level, prerequisites, runner, cards)
-
-- **Kya karna hai:** Naya chapter (12 ke baad 13) ka understand + naksha chale to istemal; lesson.py (purani script) retire; explanations library ko naye writer se jodna (misaal dobara, token bache).
-- **Kyon karna hai:** Naye chapter ka pehla kadam bina gap.
-- **Kaise use hoga:** Samajh stage ka purana loop (understanding, naksha, lesson...) ka faisla.
-- **Kahan use hoga:** Samajh
-- **Kahan lagega:** understanding.py, studio_naksha.py, explanations.py
-- **Kaise call hoga:** understanding.py + studio_naksha.py + explanations.py.
-- **Kab call hoga:** Ek baar.
-- **Usse kya hoga:** Purana kaam ya to nayi raah mein, ya retire.
-- **Daayra:** Har chapter
-- **Samay:** Claude ~3 ghante.
-- **Kaise pata chalega:** Chapter 13 ka naksha ISTEMAL ke saath.
-- **Saboot:** Istemal
-- **Kis par tika:** 0.3
-- **Chhote kadam** (kaise · kab):
-  1. Chapter 13 ka understand + naksha job — VM 1 ghanta — *kaise:* Chapter 13 par understand + naksha VM job (purana loop sach mein chalta?) · *kab:* Naye chapter ke shuru mein
-  2. lesson.py retire note — 30 min — *kaise:* lesson.py par retired note · *kab:* Navin ke faisle ke baad
-  3. explanations library naye writer se — 2 ghante — *kaise:* explanations library naye writer ko dena (skill ke raaste) · *kab:* Job ke baad
-
-#### 5.5 · Chhoti cheezein: graph_data, part_bend, film_review, dikhana, band, cost, PYQ lab
-
-- **Kya karna hai:** graph_data (pehli graph heading par saboot), part_bend (pehli khulne-band hone wali line), film_review aur dikhana (retire: film_look aur chhaya ne jagah li), band (challenge par), cost (token guard mein badlo), PYQ lab (question bank 2.8).
-- **Kyon karna hai:** Har file ka saaf haal.
-- **Kaise use hoga:** Chhoti cheezein (graph_data bug, part_bend, film_review...) theek ya retire.
-- **Kahan use hoga:** Sab
-- **Kahan lagega:** —
-- **Kaise call hoga:** Har file ka apna PR.
-- **Kab call hoga:** Jab us hisse ki zaroorat ho, ya safai ke din.
-- **Usse kya hoga:** Chhupe bug band.
-- **Daayra:** Poora BIE
-- **Samay:** Claude ~2 ghante.
-- **Kaise pata chalega:** Register mein haal badla.
-- **Saboot:** Istemal
-- **Kis par tika:** —
-- **Chhote kadam** (kaise · kab):
-  1. Har chhoti file ka faisla (graph_data, part_bend, film_review, dikhana, band, cost, PYQ) — 2 ghante — *kaise:* Har chhoti file (graph_data, part_bend, film_review, dikhana, band, cost, PYQ) ka faisla, har ek ka chhota PR · *kab:* Jab us hisse ki zaroorat ho, ya safai ke din
-
-#### 5.6 · 22 functions jinhe koi nahi bulata, 61 jinhe sirf tests bulate
-
-- **Kya karna hai:** 22 Dec ki import se pakki callers jaanch (callers2.json: import, object ka method, getattr, program ki tarah chalana; naam ka andaaza nahi): 22 functions ko koi code ya test nahi bulata (showplan Recorder.face, econ_graph 4, rasayan _smiles_one aur repairs, gyaan.film, vm_studio.story_tweens, game_build.run_game_build …); 61 ko sirf tests bulate (econ_graph ke 21 graph auzaar, rulebook ke 3, fake ke 3, assets licence ke 3 …). Har ek padhkar: rakho (test ya kaam se jodo) ya hatao (retired note).
-- **Kyon karna hai:** Mara code dhoondhna aur saaf haal (Navin: 'jab wo use hi na kare system').
-- **Kaise use hoga:** Jinhe koi nahi bulata woh 22 functions, aur sirf tests wale 61: jodo, rakho ya hatao.
-- **Kahan use hoga:** Neev
-- **Kahan lagega:** register ka callers2.json aur nobody.json; har file
-- **Kaise call hoga:** register ka callers2.json / nobody.json se suchi; har file ka PR.
-- **Kab call hoga:** Safai ke din; naya kaam usi file mein ho tab.
-- **Usse kya hoga:** Murda code kam.
-- **Daayra:** Poora BIE
-- **Samay:** Claude ~1.5 ghante.
-- **Kaise pata chalega:** 22 + 61 ka haal: juda, test ke saath rakha, ya retired.
-- **Saboot:** callers2.json (22 Dec, import se)
-- **Kis par tika:** 5.2
-- **Chhote kadam** (kaise · kab):
-  1. 22 bina bulaye functions file-wise padho — 40 min — *kaise:* Register ke 'Function' tab mein 'koi nahi bulata' filter: 22 functions file-wise padhna · *kab:* Safai ke din
-  2. 61 sirf-test wale: production mein kahan lagne the, dekho — 30 min — *kaise:* 61 sirf-test wale: production mein kahan lagne the (PR ka maksad dekh kar) · *kab:* Usi din
-  3. Har ek ka faisla: jodo / rakho / retired note — 20 min — *kaise:* Har ek: jodo / rakho / retired note (Navin ko card jahan hatana) · *kab:* Padhne ke baad
-
-#### 5.7 · Purane Sections 1–18 ke 26 packages: TARAZU ke faisle aaj ke hisaab se
-
-- **Kya karna hai:** TARAZU (Oct) ne har section ka faisla diya (use/extend/replace/retire, Tasks 044–052). Aaj kaam naye raaste (VM Claude + bie/brain) se hota hai; purane packages mein se sirf model_gateway (12 functions) runs mein chala; 9 packages ko brain/tools bulate hain (evaluation 15, toolbox 15, model_gateway 12, compiler 5 …). Har package: TARAZU ka faisla abhi bhi sahi? naya faisla likho.
-- **Kyon karna hai:** Ek BIE, do raaste nahi; 1,777 purani files ka saaf haal.
-- **Kaise use hoga:** Purane 26 packages ka aaj ke hisaab se faisla.
-- **Kahan use hoga:** Neev
-- **Kahan lagega:** docs/roadmap/TARAZU.md, register ka 'Purana BIE' tab
-- **Kaise call hoga:** TARAZU.md + register ka 'Purana BIE' tab.
-- **Kab call hoga:** Ek baar, Navin ke faisle ke baad.
-- **Usse kya hoga:** Purana BIE ka saaf haal.
-- **Daayra:** Poora BIE
-- **Samay:** Claude ~4 ghante (padhkar); Navin ka faisla jahan retire ho.
-- **Kaise pata chalega:** 26 packages ka naya faisla TARAZU mein (docs PR).
-- **Saboot:** oldbie.json (22 Dec)
-- **Kis par tika:** 5.2
-- **Chhote kadam** (kaise · kab):
-  1. Har package: aaj kaun bulata, CI kaunsa — ho gaya (register) — *kaise:* inv2/oldbie.py ne har package ka aaj ka caller aur CI nikala · *kab:* Ho chuka (22 Dec)
-  2. TARAZU faisle se tulna — 2 ghante — *kaise:* TARAZU ke purane faisle se tulna · *kab:* Ek baar
-  3. Naya faisla + Navin ke liye card jahan retire — 1.5 ghante — *kaise:* Naya faisla; retire wale par Navin ko card · *kab:* Tulna ke baad
-  4. Docs PR — 30 min — *kaise:* Docs PR (TARAZU + register) · *kab:* Faisle ke baad
-
-### 5 Neev ki safai
-
-#### 5.8 · graph_data ka galat curve (temperature → Biology curve)
-
-- **Kya karna hai:** graph_data.find 'temperature' shabd dekh kar Biology ka temperature curve chun leta hai; Astra ka point4.patch laga nahi. Shabd ke saath subject aur line ka arth bhi dekhe.
-- **Kyon karna hai:** Galat graph bachche ko galat sikhata hai; Astra ne 17 Dec ko pakda, abhi bhi BIE mein.
-- **Kaise use hoga:** Film mein jab line ko graph chahiye, sahi curve chuna jaata hai.
-- **Kahan use hoga:** Film (graph)
-- **Kahan lagega:** bie/brain/graph_data.py (find)
-- **Kaise call hoga:** graph_data.find(line, subject) (subject naya).
-- **Kab call hoga:** Film form mein, graph wali line par.
-- **Usse kya hoga:** Galat curve band.
-- **Daayra:** Har film jismein graph
-- **Samay:** Claude ~1 ghanta (test + sudhaar).
-- **Kaise pata chalega:** Test: Physics line 'temperature' par Biology curve nahi.
-- **Saboot:** Astra point 4; register A (22 Dec code jaanch)
-- **Kis par tika:** —
-- **Chhote kadam** (kaise · kab):
-  1. Test likho (galat curve wala case) — 20 min — *kaise:* Test: 'temperature' line par Biology curve na chune · *kab:* Code se pehle
-  2. find mein subject + line ka arth — 30 min — *kaise:* graph_data.find(line, subject): vishay aur line ka arth dono · *kab:* Film form mein, graph wali line par
-  3. Pass outputs dobara — 10 min — *kaise:* tools/passed_outputs.py · *kab:* PR merge se pehle
-
-### 6 Kitabein aur courses (jahan zaroorat)
-
-#### 6.1 · Biology ka hissa SAB 2d (Raasta 1c se pehle)
-
-- **Kya karna hai:** Biology ke liye: naam aur taxonomy (R6, jeev), sourced facts aur species-verified tasveer (R5, R15), Summary vs body (R8), qualifiers (R10), rang (R14).
-- **Kyon karna hai:** Biology ki poori kitaab (lakshya).
-- **Kaise use hoga:** Biology ka SAB 2d hissa (tathya, jeev, mel, rang) chale.
-- **Kahan use hoga:** Kitaab ki jaanch
-- **Kahan lagega:** tathya, jeev, mel, rang_kunji
-- **Kaise call hoga:** tathya, jeev, mel, rang_kunji (kitaab-jaanch).
-- **Kab call hoga:** Script stage se pehle har Biology chapter par.
-- **Usse kya hoga:** Writer ko kitaab ki kamiyan pehle se pata.
-- **Daayra:** Biology ke 19 chapter
-- **Samay:** Claude ~1 din.
-- **Kaise pata chalega:** Biology ke 19 khaka ki faults ka code se pakad %.
-- **Saboot:** SAB 'When each part is needed'
-- **Kis par tika:** —
-- **Chhote kadam** (kaise · kab):
-  1. R6 naam/taxonomy Biology par (jeev) — 2 ghante — *kaise:* jeev.py (GBIF) se Biology naam/taxonomy jaanch (R6) · *kab:* Har Biology chapter ki script se pehle
-  2. R5 sourced facts + species-verified tasveer — 3 ghante — *kaise:* tathya.py: srot wale facts + jeev ki pakki tasveer (R5) · *kab:* Usi stage mein
-  3. R8 Summary vs body, R10 qualifiers, R14 rang — 3 ghante — *kaise:* mel.py (Summary vs body, R8), qualifiers (R10), rang_kunji (R14) · *kab:* Usi stage mein
-  4. 19 khakon ki faults par pakad % — 1 ghanta — *kaise:* 19 Biology khakon ki galtiyon par pakad % naapna · *kab:* Code ke baad
-
-#### 6.2 · Line kinds per subject (SAB 2d iv: 936) chhaya ke sawaalon mein
-
-- **Kya karna hai:** Har subject ke pehle chapter se pehle uske kinds (asli niyam, hisaab chakra, andaaza, jagah ki soch …) sawaal-suchi mein aur film code mein, uske golden heading par test.
-- **Kyon karna hai:** Doosre subjects (L6).
-- **Kaise use hoga:** Har subject ke line kinds chhaya ke sawaalon mein.
-- **Kahan use hoga:** Chhaya
-- **Kahan lagega:** sawaal_suchi.json, chhaya_film
-- **Kaise call hoga:** sawaal_suchi.json + chhaya_film.
-- **Kab call hoga:** Tags stage mein, naye subject par.
-- **Usse kya hoga:** Physics/Chemistry ki lines bhi sahi dikhti hain.
-- **Daayra:** Har subject
-- **Samay:** Har subject ~1–2 din.
-- **Kaise pata chalega:** Golden heading paas.
-- **Saboot:** SAB 2d iv
-- **Kis par tika:** Charan 7
-- **Chhote kadam** (kaise · kab):
-  1. Subject ke kinds sawaal-suchi mein — 4 ghante — *kaise:* Subject ke line kinds (SAB 2d iv) sawaal_suchi.json mein · *kab:* Naye subject ki pehli heading se pehle
-  2. Film code mein — 4 ghante — *kaise:* chhaya_film mein un kinds ka dikhana · *kab:* Sawaal ke baad
-  3. Golden heading test — 4 ghante — *kaise:* Us subject ki golden heading par test · *kab:* Code ke baad
-
-#### 6.3 · Data aur libraries (SAB 2d iii: 45)
-
-- **Kya karna hai:** Living-things library, PDB, gazetteer, NOAA winds, PB2002, PREM — har ek uski pehli film ke saath, licence record.
-- **Kyon karna hai:** Tasveer aur duniya sahi.
-- **Kaise use hoga:** Data aur libraries (45) licence ke saath almaari mein.
-- **Kahan use hoga:** Almaari
-- **Kahan lagega:** bie/toolbox/licence_policy.json, almaari
-- **Kaise call hoga:** bie/toolbox/licence_policy.json + almaari.
-- **Kab call hoga:** Jab subject ko us data ki zaroorat ho.
-- **Usse kya hoga:** Sahi data se sahi graph/naksha.
-- **Daayra:** Subject ke hisaab se
-- **Samay:** Har source ~2–4 ghante.
-- **Kaise pata chalega:** Licence record + ek film.
-- **Saboot:** SAB 2d iii
-- **Kis par tika:** Navin: India boundary source
-- **Chhote kadam** (kaise · kab):
-  1. Source ka licence record — 30 min — *kaise:* bie/toolbox/licence_policy.json mein srot ka licence · *kab:* Data lene se pehle
-  2. Almaari mein jodna — 2 ghante — *kaise:* Almaari (bie/brain/almaari) mein jodna, LICENCES.json ke saath · *kab:* Licence ke baad
-  3. Pehli film — VM — *kaise:* Us data wali pehli film ka VM job · *kab:* Almaari ke baad
-
-#### 6.4 · Courses ko (a)–(d) tak
-
-- **Kya karna hai:** Checklist ke 4 pehle: VCD (saliency → hierarchy check?), DL4CV (behtar model aaye to CLIP dobara), Geometric Algorithms (label/arrow live), Computer Graphics (saancha-kit ka 3D/2.5D); phir Learner-Centric STEM (galatfahmi), Interactive Games, Software Testing, KR&R, IR, Compiler Design (chhaya → form compiler).
-- **Kyon karna hai:** Research hamesha (17 Dec); har seekh naapi jaaye.
-- **Kaise use hoga:** Courses ke (a)–(d) sawaal (Application, Innovation, Invention) poore.
-- **Kahan use hoga:** Research
-- **Kahan lagega:** SEEKH_LOG register
-- **Kaise call hoga:** SEEKH_LOG register.
-- **Kab call hoga:** Research ke waqt.
-- **Usse kya hoga:** Nayi seekh BIE mein.
-- **Daayra:** BIE
-- **Samay:** Har course ~1–2 din (kaam ke saath, jahan kadam ko chahiye).
-- **Kaise pata chalega:** Har course ke A/I/I + experiments + parked list.
-- **Saboot:** SUCHI.md 18 Dec
-- **Kis par tika:** —
-- **Chhote kadam** (kaise · kab):
-  1. Har course: A/I/I sawaal — 2 ghante — *kaise:* Har course par teen sawaal (Application, Innovation, Invention) SEEKH register mein · *kab:* Research ke din
-  2. Ek chhota experiment — 4 ghante — *kaise:* Ek chhota prayog (script ya demo) · *kab:* Sawaalon ke baad
-  3. Research register entry (fail bhi) — 30 min — *kaise:* Research register entry, fail bhi · *kab:* Prayog ke baad
-
-#### 6.5 · Khaka ke 172 auzaar jo ab bhi MISSING
-
-- **Kya karna hai:** Khaka ke 321 tools mein 172 'MISSING' the aur unke naam ka code baad mein nahi mila; 95 ke milte-julte code bane (poore hain ya nahi, jaanchna baaki). Subject aur TAIYAARI kram se: engine (2a/2b), check (2d ii), data (2d iii).
-- **Kyon karna hai:** Kitaab ka har auzaar ya to bane ya saaf kaaran se ruke.
-- **Kaise use hoga:** 172 MISSING auzaar mein se zaroori wale banana.
-- **Kahan use hoga:** Kitaab + film engines
-- **Kahan lagega:** register ka 'Kitaab ke item' tab (T)
-- **Kaise call hoga:** register 'Kitaab ke item' (T) se suchi; har auzaar ka PR.
-- **Kab call hoga:** Jab chapter ko us auzaar ki zaroorat ho.
-- **Usse kya hoga:** Kitaab ki har cheez dikhane ka auzaar.
-- **Daayra:** Har subject
-- **Samay:** Padhkar baantna ~3 ghante; banana subject ke saath (Charan 7).
-- **Kaise pata chalega:** 172 ki suchi: kab, kis chapter ke saath.
-- **Saboot:** books.json (22 Dec)
-- **Kis par tika:** Charan 7
-- **Chhote kadam** (kaise · kab):
-  1. 95 'milte-julte' ko jaancho: sach mein poora? — 2 ghante — *kaise:* Register ke 'Kitaab ke item' (T) tab mein 95 'milte-julte' auzaar ko code se jaanchna · *kab:* Safai ke din
-  2. 172 ko subject + TAIYAARI kram mein — 1 ghanta — *kaise:* 172 MISSING ko subject + TAIYAARI kram mein lagana · *kab:* Jaanch ke baad
-  3. Har subject ke pehle chapter ki suchi mein — 30 min — *kaise:* Har subject ke pehle chapter ki zaroorat suchi mein daalna · *kab:* Kram ke baad
-
-#### 6.6 · Writer ke 441 section items aur 84 asli kitaab galtiyan: script ne sach mein sambhala?
-
-- **Kya karna hai:** Khaka ke jaal/galti/shart/sanvedan items aur JAANCH ki galtiyan writer tak jaati hain (x5b2 ne jaanch.json padha). Par script ne har ek ko sahi padhaya ya nahi, yeh naapa nahi. Code check: heading ke har 'galti' item par script mein sahi roop aur kitaab ka shabd (S-14); har 'jaal' par seedha saamna.
-- **Kyon karna hai:** Register tak pahunchna kaafi nahi; asar naapna (istemal ka sabak).
-- **Kaise use hoga:** Writer ke 441 items aur 84 kitaab galtiyan script mein sach mein sambhali gayin ya nahi, naap.
-- **Kahan use hoga:** Script check
-- **Kahan lagega:** tools/script_writer_check.py, kitab_jaanch.for_heading
-- **Kaise call hoga:** tools/script_writer_check.py + kitab_jaanch.for_heading.
-- **Kab call hoga:** Har script ke baad.
-- **Usse kya hoga:** Kitaab ki galti bachche tak nahi.
-- **Daayra:** Har heading
-- **Samay:** Claude ~4 ghante.
-- **Kaise pata chalega:** Chapter 12 ki scripts par % sambhale; chhoote item ki suchi.
-- **Saboot:** books.json; x5b2 turn log
-- **Kis par tika:** —
-- **Chhote kadam** (kaise · kab):
-  1. Item → script line milaan (naam/shabd) — 2 ghante — *kaise:* tools/script_writer_check.py: kitab_jaanch item → script line milaan (naam/shabd) · *kab:* Har script ke baad
-  2. Chapter 12 ki 9 scripts par naap — 1 ghanta — *kaise:* Chapter 12 ki 9 scripts par naap · *kab:* Code ke baad
-  3. Writer ko chhoote item ka sandesh — 1 ghanta — *kaise:* Writer ko chhoote item ka sandesh (vm_claude self-check) · *kab:* Naap ke baad
-
-### 6 Kitaab ki jaanch
-
-#### 6.7 · Jaanch library: SymPy, Pint, Z3 aur data sources
-
-- **Kya karna hai:** SymPy toolbox mein pinned par jaanch mein istemal nahi; Pint, Z3 nahi. Ganit, unit aur tark ki jaanch inse.
-- **Kyon karna hai:** Baat hui (register A, C), BIE mein nahi.
-- **Kaise use hoga:** Kitaab-jaanch ganit/unit ko library se pakki jaanchti hai.
-- **Kahan use hoga:** Kitaab-jaanch
-- **Kahan lagega:** ank.py, hisaab.py, gyaan.py
-- **Kaise call hoga:** ank.check_units (Pint), hisaab.solve (SymPy) (naya).
-- **Kab call hoga:** Script stage se pehle.
-- **Usse kya hoga:** Ganit ki galti code se pakdi.
-- **Daayra:** Har chapter
-- **Samay:** Claude ~1 din (licence + test).
-- **Kaise pata chalega:** Unit galti Pint se pakdi; samikaran SymPy se.
-- **Saboot:** register A, C
-- **Kis par tika:** Licence (Navin)
-- **Chhote kadam** (kaise · kab):
-  1. Licence jaanch — 1 ghanta — *kaise:* Pint, SymPy, Z3 ka licence (BSD/MIT) record · *kab:* Library lagane se pehle
-  2. Pint units — 3 ghante — *kaise:* ank.check_units Pint se · *kab:* Licence ke baad
-  3. SymPy samikaran — 3 ghante — *kaise:* hisaab.solve SymPy se samikaran · *kab:* Units ke baad
-  4. Z3 (zaroorat ho to) — baad mein — *kaise:* Z3 sirf jab shartein takraayen · *kab:* Zaroorat pade tab
-
-### 7 Doosre subjects: 2-2 chapter
-
-#### 7.1 · Physics: graph aur asli niyam se chalti cheezein
-
-- **Kya karna hai:** Physics ke 2 chapter (Navin chunenge): bridge ke graph/wave/orbit blocks film mein, N-sim (gend, gaadi, takkar) ka pehla engine, N-vec (teer aur bal), ank engine.
-- **Kyon karna hai:** Disha saaf ho (ROADMAP 21 Dec point 3); TAIYAARI: Physics 11% → 37% bridge ke baad.
-- **Kaise use hoga:** Physics: graph aur asli niyam se chalti cheezein.
-- **Kahan use hoga:** Subject engines
-- **Kahan lagega:** film_bridge, naya sim engine, ank.py
-- **Kaise call hoga:** film_bridge + sim engine (naya) + ank.py.
-- **Kab call hoga:** Physics chapter ki film mein.
-- **Usse kya hoga:** Physics bhi sahi chalti hai.
-- **Daayra:** Physics
-- **Samay:** ~1 hafta (engine + golden heading).
-- **Kaise pata chalega:** Golden heading paas.
-- **Saboot:** TAIYAARI
-- **Kis par tika:** Charan 2
-- **Chhote kadam** (kaise · kab):
-  1. Navin 2 chapter chunein — Navin — *kaise:* Navin 2 Physics chapter chunein (card) · *kab:* Charan 7 shuru hone par
-  2. Bridge graph/wave/orbit film mein — 1 din — *kaise:* film_bridge se graph/wave/orbit block film mein · *kab:* Chunav ke baad
-  3. N-sim pehla engine — 2 din — *kaise:* N-sim pehla engine (asli niyam se chaal) · *kab:* Bridge ke baad
-  4. N-vec + ank — 1 din — *kaise:* N-vec + ank.py (vector, unit) · *kab:* Engine ke saath
-  5. Golden heading — 1 din — *kaise:* Golden heading (Claude namuna → Navin verdict) · *kab:* Engine ke baad
-
-#### 7.2 · Chemistry: banawat aur reaction
-
-- **Kya karna hai:** N-chem (Lewis, orbital, VSEPR, curly arrow — pyq_chem ka reuse), molecule_hisaab ka poora use, rasayan naam.
-- **Kyon karna hai:** TAIYAARI: Chemistry 23% → 60%.
-- **Kaise use hoga:** Chemistry: banawat aur reaction sahi.
-- **Kahan use hoga:** Subject engines
-- **Kahan lagega:** pyq_chem, molecule_real, molecule_hisaab
-- **Kaise call hoga:** pyq_chem + molecule_real + molecule_hisaab.
-- **Kab call hoga:** Chemistry chapter ki film mein.
-- **Usse kya hoga:** Reaction screen par sach.
-- **Daayra:** Chemistry
-- **Samay:** ~1 hafta.
-- **Kaise pata chalega:** Golden heading paas.
-- **Saboot:** TAIYAARI
-- **Kis par tika:** Charan 2
-- **Chhote kadam** (kaise · kab):
-  1. N-chem (Lewis, VSEPR, curly arrow) pyq_chem se — 2 din — *kaise:* pyq_chem se N-chem (Lewis, VSEPR, curly arrow) · *kab:* Chemistry chapter se pehle
-  2. molecule_hisaab poora — 1 din — *kaise:* molecule_hisaab poora (reaction balance) · *kab:* N-chem ke saath
-  3. Golden heading — 1 din — *kaise:* Golden heading · *kab:* Code ke baad
-
-#### 7.3 · Geography: naksha aur hawa-paani
-
-- **Kya karna hai:** N-imap (Bharat ka naksha — boundary source Navin ka faisla), N-atmos, N-land.
-- **Kyon karna hai:** TAIYAARI: Geography 24% → 51%.
-- **Kaise use hoga:** Geography: naksha aur hawa-paani.
-- **Kahan use hoga:** Subject engines
-- **Kahan lagega:** toolbox geo blocks
-- **Kaise call hoga:** toolbox geo blocks (+ data).
-- **Kab call hoga:** Geography chapter ki film mein.
-- **Usse kya hoga:** Naksha sahi data se.
-- **Daayra:** Geography
-- **Samay:** ~1 hafta.
-- **Kaise pata chalega:** Golden heading paas.
-- **Saboot:** TAIYAARI
-- **Kis par tika:** Navin: Survey of India source
-- **Chhote kadam** (kaise · kab):
-  1. India boundary source (Navin) — Navin — *kaise:* India boundary ka srot Navin tay karein (Survey of India, licence) · *kab:* Geography chapter se pehle
-  2. N-imap — 2 din — *kaise:* N-imap (naksha engine) · *kab:* Srot ke baad
-  3. N-atmos, N-land — 2 din — *kaise:* N-atmos, N-land (hawa, zameen) · *kab:* Naksha ke baad
-  4. Golden heading — 1 din — *kaise:* Golden heading · *kab:* Engine ke baad
-
-#### 7.4 · Baaki vishay (economics, itihaas, polity, maths) aur har vishay ki 'padhane ki kitaab'
-
-- **Kya karna hai:** Physics, Chemistry, Geography (7.1–7.3) ke baad: har vishay ka golden, apni game duniya aur mechanisms, kahani duniya (kirdaar, kankaal haddi-jod, asli logon ke chehre ka niyam), aur 3 Nov ki 'padhane ki kitaab' (book map, 1–2 chapter scene plan, saanche, game plan, notes saancha, process file).
-- **Kyon karna hai:** Vision class 1 se PG tak, har vishay; abhi sirf Biology.
-- **Kaise use hoga:** Naye vishay ki pehli heading par Claude namuna, phir BIE ke stage.
-- **Kahan use hoga:** Sab hisse (naya vishay)
-- **Kahan lagega:** skills (script, planner, khel) + chhaya_film + khel.py + naya kankaal tool
-- **Kaise call hoga:** VM jobs (script, tags, film, khel) us vishay ke skill ke saath.
-- **Kab call hoga:** Charan 7 mein, Biology ke namune pass hone ke baad.
-- **Usse kya hoga:** BIE ek vishay ka nahi, sab vishayon ka.
-- **Daayra:** Har naya vishay
-- **Samay:** Har vishay 1–2 hafte (Navin ke chune 2 chapter).
-- **Kaise pata chalega:** Har vishay ka ek golden heading Navin pass kare; us vishay ki padhane ki kitaab repo mein.
-- **Saboot:** 3 Nov AGREEMENT 2.7, Oct vision, 14 Dec ROADMAP, 29 Nov director niyam (register Baatein)
-- **Kis par tika:** 7.1–7.3; Navin ka vishay chunav
-- **Chhote kadam** (kaise · kab):
-  1. Navin vishay aur 2 chapter chunein (card) — Navin — *kaise:* AskUserQuestion card: vishay aur 2 chapter · *kab:* Charan 7 shuru hone par
-  2. Us vishay ki line kismein aur saanche (6.2 se) — 1 din — *kaise:* sawaal_suchi.json mein us vishay ke kinds (6.2) · *kab:* Chunav ke baad
-  3. Kahani duniya: kankaal tool (haddi-jod) — 1 din — *kaise:* Naya tool: kahani tasveer ke jod (kandha, kohni) par pixel ghumana · *kab:* Kahani wali pehli line se pehle
-  4. Game duniya aur mechanisms — 1 din — *kaise:* khel.py + khel_world.py us vishay ki duniya · *kab:* Golden se pehle
-  5. Golden heading (Claude namuna → Navin verdict) — 1 din — *kaise:* Claude namuna (labelled demo) → Navin card · *kab:* Engines ke baad
-  6. Padhane ki kitaab likhna — 2 ghante — *kaise:* docs/vision/ mein us vishay ki padhane ki kitaab · *kab:* Golden pass hone par
-
-### 8 Production aur imtihaan
-
-#### 8.1 · Biology chapter dar chapter
-
-- **Kya karna hai:** Script → chhaya → film → game → notes, har chapter; har chapter ke baad seekh → BIE.
-- **Kyon karna hai:** Lakshya: Class 11 Biology ≤50% hafta, ≤72 ghante.
-- **Kaise use hoga:** Biology chapter dar chapter poori raah.
-- **Kahan use hoga:** Sab
-- **Kahan lagega:** VM
-- **Kaise call hoga:** VM jobs (sutradhar ke baad ek button).
-- **Kab call hoga:** Charan 1–3 ke baad.
-- **Usse kya hoga:** Biology ka poora course.
-- **Daayra:** 19 chapter
-- **Samay:** Aaj ke naap se ~5 ghante aur ~5% hafta ek heading; lakshya ke liye 20× kam chahiye.
-- **Kaise pata chalega:** Har chapter ka naap.
-- **Saboot:** Lakshya
-- **Kis par tika:** Charan 1–3
-- **Chhote kadam** (kaise · kab):
-  1. Chapter ki script (lean/new) — VM ~1 ghanta (lakshya) — *kaise:* Chapter ki script VM job (lean ya naya writer) · *kab:* Charan 1–3 ke baad, har chapter
-  2. Chhaya + films — VM — *kaise:* Chhaya + films VM jobs · *kab:* Script ke baad
-  3. Game + notes — VM — *kaise:* Khel + notes VM jobs · *kab:* Filmon ke baad
-  4. Seekh → BIE — har chapter ~2 ghante — *kaise:* Run ki seekh → BIE PR · *kab:* Har chapter ke ant mein
-
-#### 8.2 · Unseen Chapter Challenge (Class 12)
-
-- **Kya karna hai:** Band saamagri par poori production; pehli koshish ki quality, insaan kitni baar, khud repair, samay, kharcha; naap ke niyam pehle tay.
-- **Kyon karna hai:** Asli generalisation.
-- **Kaise use hoga:** Class 12 ka chhupa material ek baar, bina tayyari ke.
-- **Kahan use hoga:** Sab
-- **Kahan lagega:** band.py
-- **Kaise call hoga:** band.py (taala khulna Navin ke kehne par).
-- **Kab call hoga:** Jab Navin kahe.
-- **Usse kya hoga:** 'Har chapter par chalega' ka asli number.
-- **Daayra:** Class 12
-- **Samay:** Rehearsal ke baad.
-- **Kaise pata chalega:** Naap hamesha ke liye darj.
-- **Saboot:** Lakshya Suchi
-- **Kis par tika:** 8.1 rehearsal
-- **Chhote kadam** (kaise · kab):
-  1. Naap ke niyam tay (pehli koshish, insaan kitni baar, repair, samay, kharcha) — 2 ghante — *kaise:* Naap ke niyam likhna (pehli koshish, insaan ki ginti, repair, samay, kharcha) · *kab:* Challenge se pehle
-  2. Rehearsal (Class 11 ka unseen hissa) — 1 din — *kaise:* Class 11 ke unseen hisse par rehearsal · *kab:* Niyam ke baad
-  3. Class 12 run — VM — *kaise:* band.py ka taala Navin ke kehne par khule; Class 12 VM run · *kab:* Navin kahein tab
-
-#### 8.3 · App aur Koncepto ke liye output: phone, tablet, TV packing; Shorts/Reels; 3D/2.5D/2D fallback
-
-- **Kya karna hai:** BIE ke film, khel aur notes ko app mein jaane layak banana: ek package format, device ke hisaab se rendering (high 3D, light 3D, 2.5D, 2D fallback), TV/classroom roop, upload se pehle aakhri jaanch, aur chapter se Shorts/Reels (code se). Koncepto app (bechna, suraksha, 10 lakh users) BIE ka hissa nahi, Navin ka alag product; BIE sirf saaf output de.
-- **Kyon karna hai:** Navin ka workflow (21 Dec): aakhri jaanch aur app packing; Oct se Koncepto ka sapna.
-- **Kaise use hoga:** Chapter pass hone par package banta hai jo app utha le.
-- **Kahan use hoga:** Production
-- **Kahan lagega:** naya tools/package.py + studio_player.html (fallback) + film_render.py
-- **Kaise call hoga:** python -B tools/package.py <chapter> (naya).
-- **Kab call hoga:** Chapter ke Navin pass ke baad.
-- **Usse kya hoga:** Bana content bachche tak pahunch sake.
-- **Daayra:** Har chapter
-- **Samay:** ~1 hafta (production se pehle).
-- **Kaise pata chalega:** Ek chapter ka package phone, tablet aur TV par chale; WebGL na ho to 2D; ek Short code se bane.
-- **Saboot:** 17 Dec ROADMAP #6, Oct vision, 25 Nov Koncepto, 15 Dec Astra (register Baatein)
-- **Kis par tika:** 8.1
-- **Chhote kadam** (kaise · kab):
-  1. Package format (film, khel, notes, awaaz, meta) — 3 ghante — *kaise:* tools/package.py (naya) ka format + test · *kab:* 8.1 ke pehle chapter ke baad
-  2. Rendering fallback (3D → 2D) player mein — 1 din — *kaise:* studio_player.html: WebGL na ho to 2D · *kab:* Format ke baad
-  3. TV/classroom roop — 4 ghante — *kaise:* Player ka bada-screen roop · *kab:* Fallback ke baad
-  4. Shorts/Reels code se ek chapter par — 4 ghante — *kaise:* film_render se chhota clip, code se · *kab:* Package ke baad
-  5. Koncepto ke liye kya chahiye, Navin se (card) — Navin — *kaise:* Card: Koncepto ko kis roop mein output chahiye · *kab:* Package ke pehle roop ke saath
-
-#### 8.4 · Aage ke star aur kitaabein: Class 6–12, UGC NET, competitive; Hindi kitaab
-
-- **Kya karna hai:** Class 11 Biology ke baad: doosre star (Class 6, 10, 12, UGC NET, GATE, UPSC) par level kitaab ke text se tay ho, PYQ ka srot star ke hisaab se (board papers, Exemplar, olympiad), aur Hindi kitaab ka PDF (purane Kruti Dev jaise font) padhna.
-- **Kyon karna hai:** Oct vision: Class 1 se PG aur competitive; 21 Dec PYQ har star.
-- **Kaise use hoga:** Naye star ki kitaab aane par wahi raasta, level badal kar.
-- **Kahan use hoga:** Kitaab padhna + script + PYQ
-- **Kahan lagega:** reading.py (Hindi font) + naksha level + studio_pyq srot
-- **Kaise call hoga:** Naksha job mein course level; PYQ job mein srot.
-- **Kab call hoga:** Biology production ke baad, Navin ke chune star par.
-- **Usse kya hoga:** BIE kai star par.
-- **Daayra:** Har naya star
-- **Samay:** Har star ~3–5 din pehla chapter.
-- **Kaise pata chalega:** Ek doosre star ki ek heading Navin pass kare; ek Hindi PDF sahi padha jaaye.
-- **Saboot:** Oct memory, 21 Dec chat c068 T3055, 20 Oct chat c003 T130 (register Baatein)
-- **Kis par tika:** 8.1
-- **Chhote kadam** (kaise · kab):
-  1. Navin star chunein (card) — Navin — *kaise:* AskUserQuestion card: agla star · *kab:* Biology production chalne ke baad
-  2. Level ka niyam kitaab ke text se (naksha) — 3 ghante — *kaise:* naksha job mein course level niyam · *kab:* Star chunne ke baad
-  3. PYQ srot us star ke — 3 ghante — *kaise:* studio_pyq ke srot us star ke (board, Exemplar, olympiad) · *kab:* Level ke baad
-  4. Hindi PDF reader (purane font) — 1 din — *kaise:* reading.py: purane Hindi font ka map + test · *kab:* Hindi kitaab aane par
-
-### 9 Navin ke baaki faisle
-
-#### 9.1 · Navin ke faisle (ek jagah)
-
-- **Kya karna hai:** (1) Awaaz ka engine (apni awaaz/IndicF5/Kokoro); (2) India boundary source; (3) vault ka permanent setup; (4) 12.2/12.4 blind scripts ka verdict; (5) PS II/Andar jao ka device verdict; (6) MP4 sirf dikhane wali filmon par (sujhaya, chal raha); (7) Physics/Chemistry ke 2 chapter kaun; (8) training ka scope (vakil).
-- **Kyon karna hai:** Paisa, security, quality, licence sirf Navin.
-- **Kaise use hoga:** Navin ke saare khule faisle ek jagah.
-- **Kahan use hoga:** Faisle
-- **Kahan lagega:** Decision cards
-- **Kaise call hoga:** Decision cards.
-- **Kab call hoga:** Har report ke saath.
-- **Usse kya hoga:** Kaam faisle par nahi atakta.
-- **Daayra:** —
-- **Samay:** Navin.
-- **Kaise pata chalega:** NIYAM/STATUS mein darj.
-- **Saboot:** CLAUDE.md
-- **Kis par tika:** —
-- **Chhote kadam** (kaise · kab):
-  1. Faisle ek card par (2–4 options) jab kaam unpar ruke — 10 min har ek — *kaise:* AskUserQuestion card (2–4 options, sujhaya pehle) · *kab:* Jab kaam us faisle par ruke
-  2. Jawab NIYAM/STATUS mein — 15 min — *kaise:* Jawab NIYAM.md/STATUS.md mein docs PR · *kab:* Jawab aate hi
-
-#### 9.2 · Navin ke verdict machine record mein (haan/na + kaaran)
-
-- **Kya karna hai:** 413 verdict/card/blind units abhi prose mein (STATUS, SEEKH, ROADMAP, NIYAM); 134 artifacts mein kai par verdict hai, record nahi. Har verdict: tareekh, kya, haan/na, kaaran, kaunsa output → data bank (L.22) mein.
-- **Kyon karna hai:** Astra (16 Dec): rejected kaam aur kaaran bhi data; training aur tulna ke liye.
-- **Kaise use hoga:** Navin ka har verdict (haan/na + kaaran) machine record mein.
-- **Kahan use hoga:** Data bank
-- **Kahan lagega:** bie/brain/data_bank (index), register ka 'Faisle' tab
-- **Kaise call hoga:** data_bank index (verdict field, naya).
-- **Kab call hoga:** Har verdict ke turant baad.
-- **Usse kya hoga:** BIE apne verdict se seekh sakta hai.
-- **Daayra:** Sab outputs
-- **Samay:** Claude ~4 ghante (purane verdict nikaalna + roop).
-- **Kaise pata chalega:** Har artifact/run ke saath verdict field.
-- **Saboot:** verdicts.json, artifacts.json (22 Dec)
-- **Kis par tika:** L.22
-- **Chhote kadam** (kaise · kab):
-  1. Verdict ka roop (bie.verdict/1) — 30 min — *kaise:* bie.verdict/1 roop (haan/na, kaaran, Navin ke shabd, tareekh) · *kab:* Agle verdict se pehle
-  2. 413 units se asli verdict chhaanto — 2 ghante — *kaise:* 413 units mein se asli verdict chhaantna · *kab:* Roop ke baad
-  3. Data bank index mein jodna — 1 ghanta — *kaise:* tools/data_bank.py index mein jodna (private) · *kab:* Chhaantne ke baad
-  4. Aage har verdict par khud — 30 min — *kaise:* Aage har verdict par khud likhna · *kab:* Har verdict ke turant baad
-
-#### 9.3 · Suraksha aur backup production se pehle: Phase 4 suchi, nateejon ka alag repo, disaster recovery
-
-- **Kya karna hai:** Production se pehle ek baar: Phase 4 suraksha suchi (repo public/private dobara sochna, branch protection, signed release, engine sirf server par, secrets jaanch), VM nateejon ke liye alag likhne ki jagah, poora disaster-recovery plan (code, outputs, verdicts, assets, awaaz, config), bana content kahan rakhna (Drive ya doosra provider), app ki suraksha ki disha. Har faisla Navin ka.
-- **Kyon karna hai:** 20 Oct Phase 4 vaada; 17 Dec vault aur DR; 15 Dec digest.
-- **Kaise use hoga:** Claude taiyaari aur card; Navin chunte hain.
-- **Kahan use hoga:** Suraksha
-- **Kahan lagega:** deployment/, tools/vault/, GitHub settings
-- **Kaise call hoga:** Decision cards; vault restore ka abhyaas.
-- **Kab call hoga:** Production shuru hone se pehle.
-- **Usse kya hoga:** Production surakshit aur wapas laane layak.
-- **Daayra:** Ek baar (production se pehle)
-- **Samay:** Claude ~1 din taiyaari; faisle Navin ke.
-- **Kaise pata chalega:** Har bindu par Navin ka faisla likha; DR ka ek abhyaas (restore) safal.
-- **Saboot:** 20 Oct chat c003 T127–T128, 17 Dec ROADMAP, register Baatein
-- **Kis par tika:** Navin ki haan (security)
-- **Chhote kadam** (kaise · kab):
-  1. Phase 4 suchi aaj ke hisaab se — 2 ghante — *kaise:* Phase 4 (docs PR #36) ko aaj se milana · *kab:* Production se pehle ek baar
-  2. Nateejon ki likhne ki jagah ka sujhaav — 1 ghanta — *kaise:* Alag likhne ki jagah ka sujhaav (security, Navin ki haan) · *kab:* Usi waqt
-  3. DR plan + ek restore abhyaas — 4 ghante — *kaise:* tools/vault se restore ka abhyaas + DR suchi · *kab:* Suchi ke baad
-  4. Navin ke faisle (cards) — Navin — *kaise:* AskUserQuestion cards (security, paisa) · *kab:* Har bindu taiyaar hone par
-
-### A Ankahi baatein (4 Dec) ka haal
-
-#### A.1 · Tasveer ka budget (ankahi 1)
-
-- **Kya karna hai:** Kitaab mein ~20,000 tasveerein; plan ki image limit naapni; almaari se reuse (D8 ke andar).
-- **Kyon karna hai:** Speed.
-- **Kaise use hoga:** Ek kitaab mein kitni tasveerein, kitna kharcha, pehle se tay.
-- **Kahan use hoga:** Tasveer
-- **Kahan lagega:** vm_image, almaari
-- **Kaise call hoga:** vm_image + almaari (budget, naya).
-- **Kab call hoga:** Har tasveer maangne se pehle.
-- **Usse kya hoga:** Kharcha kaabu mein.
-- **Daayra:** Kitaab
-- **Samay:** Naap ~1 ghanta.
-- **Kaise pata chalega:** Image limit ka number.
-- **Saboot:** register.md ankahi 1
-- **Kis par tika:** —
-- **Chhote kadam** (kaise · kab):
-  1. Plan ki image limit naapo — 30 min — *kaise:* Codex plan ki image limit (SUMMARY usage) naapna · *kab:* Agli kitaab se pehle
-  2. Almaari reuse % — 30 min — *kaise:* Almaari se dobara istemal % (picture_library) · *kab:* Naap ke saath
-
-#### A.2 · Awaaz ka budget aur uchcharan-kosh (ankahi 2)
-
-- **Kya karna hai:** ~90 ghante narration ek kitaab; uchharan.py hai (ek chapter); kosh ko kitaab bhar mein.
-- **Kyon karna hai:** L7.
-- **Kaise use hoga:** Awaaz ka budget aur uchcharan-kosh.
-- **Kahan use hoga:** Awaaz
-- **Kahan lagega:** uchharan.py
-- **Kaise call hoga:** uchharan.py.
-- **Kab call hoga:** Awaaz banane se pehle.
-- **Usse kya hoga:** Sahi uchcharan, kaabu mein kharcha.
-- **Daayra:** Kitaab
-- **Samay:** ~3 ghante.
-- **Kaise pata chalega:** Kitaab ka kosh.
-- **Saboot:** ankahi 2
-- **Kis par tika:** —
-- **Chhote kadam** (kaise · kab):
-  1. Uchharan-kosh kitaab bhar mein — 2 ghante — *kaise:* uchharan.py: kitaab bhar ka uchcharan-kosh · *kab:* Awaaz banane se pehle
-  2. 90 ghante narration ka samay/kharcha — 1 ghanta — *kaise:* 90 ghante narration ka samay/kharcha andaaza (VM voice) · *kab:* Kosh ke baad
-
-#### A.3 · Sirf badla hua dobara bane (ankahi 4)
-
-- **Kya karna hai:** Content se cache: tasveer, awaaz, layers; form_again aur resume_from hai; awaaz ka cache poora nahi.
-- **Kyon karna hai:** Speed.
-- **Kaise use hoga:** Sirf jo badla wahi dobara bane.
-- **Kahan use hoga:** Build
-- **Kahan lagega:** film_build, studio_voice
-- **Kaise call hoga:** film_build + studio_voice (cache, naya).
-- **Kab call hoga:** Har re-build par.
-- **Usse kya hoga:** Samay aur kharcha bachta hai.
-- **Daayra:** Har film
-- **Samay:** ~3 ghante.
-- **Kaise pata chalega:** Ek fix par rebuild ka samay.
-- **Saboot:** ankahi 4
-- **Kis par tika:** —
-- **Chhote kadam** (kaise · kab):
-  1. Awaaz ka content cache — 2 ghante — *kaise:* studio_voice: line ke text ka hash → awaaz cache · *kab:* Agle awaaz PR mein
-  2. Rebuild samay naap — 1 ghanta — *kaise:* film_build rebuild samay pehle-baad · *kab:* Cache ke baad
-
-#### A.4 · Navin ka review load (ankahi 7) aur progress page (ankahi 17)
-
-- **Kya karna hai:** Review sampling se (naye kinds, flagged lines, subject ka pehla chapter); tablet par ek progress page (har kitaab/heading kahan).
-- **Kyon karna hai:** Navin ka samay.
-- **Kaise use hoga:** Navin ka review load naapna aur progress page.
-- **Kahan use hoga:** Review
-- **Kahan lagega:** naya page
-- **Kaise call hoga:** Naya page.
-- **Kab call hoga:** Har hafte.
-- **Usse kya hoga:** Navin ka samay bachta hai.
-- **Daayra:** Kitaab
-- **Samay:** ~1 din.
-- **Kaise pata chalega:** Navin ek page par sab dekhein.
-- **Saboot:** ankahi 7, 17
-- **Kis par tika:** 3.6
-- **Chhote kadam** (kaise · kab):
-  1. Review sampling ka niyam — 2 ghante — *kaise:* Navin ke review ka sampling niyam (kya har film, kya kuch) · *kab:* Charan 2 ke ant mein
-  2. Progress page (kitaab/heading kahan) — 6 ghante — *kaise:* Progress page (kitaab/heading kahan hai) · *kab:* Niyam ke baad
-
-#### A.5 · Model badle to entry test (ankahi 13)
-
-- **Kya karna hai:** Claude/Codex ka version badle to golden heading par entry test dobara.
-- **Kyon karna hai:** Quality na gire.
-- **Kaise use hoga:** Model badle to ek entry test pehle.
-- **Kahan use hoga:** Brain
-- **Kahan lagega:** film_brain, tests
-- **Kaise call hoga:** film_brain + tests.
-- **Kab call hoga:** Model badalne se pehle.
-- **Usse kya hoga:** Naye model se quality nahi girti.
-- **Daayra:** Har model badlaav
-- **Samay:** ~3 ghante.
-- **Kaise pata chalega:** Entry test ka number.
-- **Saboot:** ankahi 13
-- **Kis par tika:** —
-- **Chhote kadam** (kaise · kab):
-  1. Golden heading entry test script — 2 ghante — *kaise:* Golden heading entry test script (film_brain par) · *kab:* Model badalne se pehle
-  2. Model badlav par chalana — 1 ghanta — *kaise:* Naye model/plan par wahi test chalana · *kab:* Har model badlaav par
-
-#### A.6 · Film page ka size aur storage (ankahi 11, 12)
-
-- **Kya karna hai:** 20 minute heading ki HTML ka size naapna; storage plan (paisa Navin ka).
-- **Kyon karna hai:** Delivery.
-- **Kaise use hoga:** Film page ka size aur storage naapna, ghataana.
-- **Kahan use hoga:** Player
-- **Kahan lagega:** studio_film.html
-- **Kaise call hoga:** studio_film.html.
-- **Kab call hoga:** Har film page banne par.
-- **Usse kya hoga:** Phone par tez khulta.
-- **Daayra:** Har film
-- **Samay:** ~1 ghanta naap.
-- **Kaise pata chalega:** Size table.
-- **Saboot:** ankahi 11, 12
-- **Kis par tika:** —
-- **Chhote kadam** (kaise · kab):
-  1. 20 minute HTML ka size — 30 min — *kaise:* 20 minute film ke HTML ka size naapna · *kab:* Agli lambi film par
-  2. Storage plan (paisa Navin) — 30 min — *kaise:* Storage plan (paisa Navin ka faisla, card) · *kab:* Naap ke baad
-
-#### A.7 · Almaari ek card format: line, verdict, kyun; ek index; librarian
-
-- **Kya karna hai:** Har almaari cheez (tasveer, saancha, icon, 3D, awaaz, misaal) ek card format mein: kis line ke liye bani, Navin ka verdict aur kyun, version; ek tez index (Hindi/English/Hinglish naam); librarian batata hai kitni cheezein hain, kitni milti-julti, kitni nayi chahiye. Asset srot (SVG pehle, khule licence) aur credits bhi card par.
-- **Kyon karna hai:** NIYAM D8 (har entry line, verdict, kyun rakhe) aur 8 Dec 'almaari = library + librarian'; aaj picture_library mein yeh khaane nahi.
-- **Kaise use hoga:** Film stage tasveer maangne se pehle librarian se poochhta hai.
-- **Kahan use hoga:** Almaari
-- **Kahan lagega:** tools/picture_library.py + bie/brain/almaari/ + film_almaari.py
-- **Kaise call hoga:** picture_library.card(...) (line, verdict, why naye khaane) + almaari.index (naya).
-- **Kab call hoga:** Har film stage mein tasveer maangne se pehle; har verdict ke baad card par.
-- **Usse kya hoga:** Pass hui cheez dobara kaam aaye, kharcha ghate.
-- **Daayra:** Har heading
-- **Samay:** Claude ~1 din.
-- **Kaise pata chalega:** 11.6.3a ki shelf ke har card mein line, verdict, kyun; index se naam par cheez milti hai; librarian ki report ek heading par.
-- **Saboot:** NIYAM D8; chat c037 T1643–T1647, c051 T2358 (register Baatein)
-- **Kis par tika:** —
-- **Chhote kadam** (kaise · kab):
-  1. Card mein line, verdict, kyun ke khaane + test — 2 ghante — *kaise:* tools/picture_library.py: line, verdict, why + tests · *kab:* Agle almaari PR mein
-  2. Ek index (teen bhasha ke naam) — 3 ghante — *kaise:* almaari index (naya) Hindi/English/Hinglish naam · *kab:* Card ke baad
-  3. Librarian ki report — 2 ghante — *kaise:* Librarian report: chahiye vs hai vs milta-julta · *kab:* Index ke baad
-  4. 11.6.3a shelf ko naye card par — 1 ghanta — *kaise:* bie/brain/almaari/chitra/11.6.3a ke card naye khaanon ke saath · *kab:* Report ke baad
-
-### L Lakshya Suchi ke ideas (16–17 Dec)
-
-#### L.1 · Ulta chhaap ke jaanch: BIE ki padhai se page wapas banakar asli page se milaana (dikhna, matlab, tark)
-
-- **Kya karna hai:** Haal: Nahi bana. Pehla experiment: 5 chapters par farak ginna, har farak padhkar.
-- **Kyon karna hai:** Lakshya L1
-- **Kaise use hoga:** BIE ki padhai se page wapas bana kar asli page se milao; farak = jo BIE ne nahi padha.
-- **Kahan use hoga:** Research
-- **Kahan lagega:** Lakshya Suchi (artifact SSVvM6qusq3UUAgi9cTq5A)
-- **Kaise call hoga:** reading.py ke baad ek naya check (naya).
-- **Kab call hoga:** Har nayi kitaab padhne ke baad.
-- **Usse kya hoga:** Padhai ki chhooti cheez pakdi jaati hai.
-- **Daayra:** Experiment
-- **Samay:** ~1 din
-- **Kaise pata chalega:** Experiment ka naap SEEKH_LOG research register mein (18 khaane, fail bhi saboot).
-- **Saboot:** Kahan se: Claude
-- **Kis par tika:** Kram: ROADMAP
-- **Chhote kadam** (kaise · kab):
-  1. Hypothesis aur baseline likho (SEEKH register) — 20 min — *kaise:* SEEKH_LOG.md ke research register mein ek entry (problem, baseline, ummeed): baseline = BIE ki padhai mein chhoote shabd/chitra jo Navin/Claude ne haath se pakde · *kab:* Agli kitaab padhte waqt, prayog se pehle
-  2. Sabse chhota experiment chalao — kadam ke samay jitna — *kaise:* reading.py ki padhai se 11.6.3 ka page wapas banana (text + box) aur asli page ki tasveer se milana · *kab:* Agli kitaab padhte waqt; ek hi heading/page par, production rokke nahi
-  3. Naap baseline se, fail bhi darj — 30 min — *kaise:* Wahi naap dono taraf: page par farak ke kitne hisse asli chhoot nikle; fail hua to bhi register mein · *kab:* Prayog ke turant baad
-  4. Faayda saabit ho to PR + test; warna 'rakha' — 30 min — *kaise:* Faayda dikhe to bie/brain/reading.py ke baad naya check mein PR + test; warna register mein 'rakha, abhi nahi' · *kab:* Naap ke baad, Navin ko report ke saath
-
-#### L.2 · Do aankhein: text layer aur OCR dono har page, farak par jhanda
-
-- **Kya karna hai:** Haal: Aanshik (OCR tables/figures par; poore page ka farak nahi). Pehla experiment: Physics ke 2 chapter (symbol font).
-- **Kyon karna hai:** Lakshya L1
-- **Kaise use hoga:** Text layer aur OCR dono, farak par jhanda.
-- **Kahan use hoga:** Research
-- **Kahan lagega:** Lakshya Suchi (artifact SSVvM6qusq3UUAgi9cTq5A)
-- **Kaise call hoga:** reading.py + vm_tesseract.
-- **Kab call hoga:** Har page padhte waqt.
-- **Usse kya hoga:** Galat padha shabd pakda jaata hai.
-- **Daayra:** Experiment
-- **Samay:** ~4 ghante
-- **Kaise pata chalega:** Experiment ka naap SEEKH_LOG research register mein (18 khaane, fail bhi saboot).
-- **Saboot:** Kahan se: Claude
-- **Kis par tika:** Kram: ROADMAP
-- **Chhote kadam** (kaise · kab):
-  1. Hypothesis aur baseline likho (SEEKH register) — 20 min — *kaise:* SEEKH_LOG.md ke research register mein ek entry (problem, baseline, ummeed): baseline = sirf text layer se padhe page ki galtiyan · *kab:* Agli kitaab padhte waqt, prayog se pehle
-  2. Sabse chhota experiment chalao — kadam ke samay jitna — *kaise:* Ek chapter ke 5 page par text layer + vm_tesseract OCR dono, farak par jhanda · *kab:* Agli kitaab padhte waqt; ek hi heading/page par, production rokke nahi
-  3. Naap baseline se, fail bhi darj — 30 min — *kaise:* Wahi naap dono taraf: kitne asli farak pakde, kitne jhoothe jhande; fail hua to bhi register mein · *kab:* Prayog ke turant baad
-  4. Faayda saabit ho to PR + test; warna 'rakha' — 30 min — *kaise:* Faayda dikhe to reading.py + tools/vm_tesseract.py mein PR + test; warna register mein 'rakha, abhi nahi' · *kab:* Naap ke baad, Navin ko report ke saath
-
-#### L.3 · Vigyan ka vyakaran: OPSIN naam, units se physics equation, atoms se reaction
-
-- **Kya karna hai:** Haal: OPSIN bana (278 naam), hisaab bana; units-equation (ank) aanshik. Pehla experiment: Physics equation par units ki jaanch.
-- **Kyon karna hai:** Lakshya L1
-- **Kaise use hoga:** OPSIN naam, units se physics samikaran, atom se reaction ka balance.
-- **Kahan use hoga:** Research
-- **Kahan lagega:** Lakshya Suchi (artifact SSVvM6qusq3UUAgi9cTq5A)
-- **Kaise call hoga:** rasayan.py, ank.py, hisaab.py.
-- **Kab call hoga:** Kitaab-jaanch mein.
-- **Usse kya hoga:** Vigyan ki galti code pakadta hai.
-- **Daayra:** Experiment
-- **Samay:** ~4 ghante
-- **Kaise pata chalega:** Experiment ka naap SEEKH_LOG research register mein (18 khaane, fail bhi saboot).
-- **Saboot:** Kahan se: Claude
-- **Kis par tika:** Kram: ROADMAP
-- **Chhote kadam** (kaise · kab):
-  1. Hypothesis aur baseline likho (SEEKH register) — 20 min — *kaise:* SEEKH_LOG.md ke research register mein ek entry (problem, baseline, ummeed): baseline = kitaab-jaanch ki aaj ki chemistry/physics pakad · *kab:* Kitaab-jaanch ke agle chapter par, prayog se pehle
-  2. Sabse chhota experiment chalao — kadam ke samay jitna — *kaise:* rasayan.py (OPSIN naam), ank.py (units se equation), hisaab.py (atom balance) ek chapter par · *kab:* Kitaab-jaanch ke agle chapter par; ek hi heading/page par, production rokke nahi
-  3. Naap baseline se, fail bhi darj — 30 min — *kaise:* Wahi naap dono taraf: kitni asli galti pakdi, kitni jhoothi; fail hua to bhi register mein · *kab:* Prayog ke turant baad
-  4. Faayda saabit ho to PR + test; warna 'rakha' — 30 min — *kaise:* Faayda dikhe to rasayan.py / ank.py / hisaab.py mein PR + test; warna register mein 'rakha, abhi nahi' · *kab:* Naap ke baad, Navin ko report ke saath
-
-#### L.4 · Bold key terms se har heading ki jaanch
-
-- **Kya karna hai:** Haal: Ho gaya (PR #447). Pehla experiment: —.
-- **Kyon karna hai:** Lakshya L2
-- **Kaise use hoga:** Bold shabd se har heading ki jaanch: script ne sab liye?
-- **Kahan use hoga:** Research
-- **Kahan lagega:** Lakshya Suchi (artifact SSVvM6qusq3UUAgi9cTq5A)
-- **Kaise call hoga:** script_writer_check (kitab_bold.json).
-- **Kab call hoga:** Har script ke baad.
-- **Usse kya hoga:** Zaroori shabd chhoot-ta nahi.
-- **Daayra:** Experiment
-- **Samay:** —
-- **Kaise pata chalega:** Experiment ka naap SEEKH_LOG research register mein (18 khaane, fail bhi saboot).
-- **Saboot:** Kahan se: Claude
-- **Kis par tika:** Kram: ROADMAP
-- **Chhote kadam** (kaise · kab):
-  1. Ho gaya (PR #447): bold terms har heading ki writer check mein — *kaise:* PR #447: kitab_bold.json se har heading ke bold terms script_writer_check mein · *kab:* Ho chuka (17 Dec)
-
-#### L.5 · Kitaab ka concept-jaal (bold terms, headings, prerequisites, subjects ke paar)
-
-- **Kya karna hai:** Haal: Nahi bana. Pehla experiment: Biology 11 aur Chemistry ka oxidation jodna.
-- **Kyon karna hai:** Lakshya L2, L9
-- **Kaise use hoga:** Bold shabd, heading, prerequisite se kitaab ka concept-jaal.
-- **Kahan use hoga:** Research
-- **Kahan lagega:** Lakshya Suchi (artifact SSVvM6qusq3UUAgi9cTq5A)
-- **Kaise call hoga:** Naya module (concept graph).
-- **Kab call hoga:** Kitaab padhne ke baad.
-- **Usse kya hoga:** Kya pehle padhana hai, code jaanta hai.
-- **Daayra:** Experiment
-- **Samay:** ~1 din
-- **Kaise pata chalega:** Experiment ka naap SEEKH_LOG research register mein (18 khaane, fail bhi saboot).
-- **Saboot:** Kahan se: Claude, Astra
-- **Kis par tika:** Kram: ROADMAP
-- **Chhote kadam** (kaise · kab):
-  1. Hypothesis aur baseline likho (SEEKH register) — 20 min — *kaise:* SEEKH_LOG.md ke research register mein ek entry (problem, baseline, ummeed): baseline = heading ke prerequisites jo writer abhi haath se likhta · *kab:* Kitaab padhne ke baad, prayog se pehle
-  2. Sabse chhota experiment chalao — kadam ke samay jitna — *kaise:* Ek chapter ke bold terms + headings se concept-jaal (graph) banana · *kab:* Kitaab padhne ke baad; ek hi heading/page par, production rokke nahi
-  3. Naap baseline se, fail bhi darj — 30 min — *kaise:* Wahi naap dono taraf: jaal ne kitne asli prerequisite sahi bataye; fail hua to bhi register mein · *kab:* Prayog ke turant baad
-  4. Faayda saabit ho to PR + test; warna 'rakha' — 30 min — *kaise:* Faayda dikhe to naya module (concept graph) mein PR + test; warna register mein 'rakha, abhi nahi' · *kab:* Naap ke baad, Navin ko report ke saath
-
-#### L.6 · Screen ki aankh: har frame ka code se naap (padhne laayak, bheed, nazar kahan)
-
-- **Kya karna hai:** Haal: Contrast check bana; saliency naapa (56%), check nahi. Pehla experiment: Asli bachchon ki nazar (L11) se milaan.
-- **Kyon karna hai:** Lakshya L3
-- **Kaise use hoga:** Har frame ka code se naap (padhne layak, bheed, nazar).
-- **Kahan use hoga:** Research
-- **Kahan lagega:** Lakshya Suchi (artifact SSVvM6qusq3UUAgi9cTq5A)
-- **Kaise call hoga:** film_look + aankh.
-- **Kab call hoga:** Har film ke baad.
-- **Usse kya hoga:** Film ki look ka number.
-- **Daayra:** Experiment
-- **Samay:** —
-- **Kaise pata chalega:** Experiment ka naap SEEKH_LOG research register mein (18 khaane, fail bhi saboot).
-- **Saboot:** Kahan se: Course VCD
-- **Kis par tika:** Kram: ROADMAP
-- **Chhote kadam** (kaise · kab):
-  1. Hypothesis aur baseline likho (SEEKH register) — 20 min — *kaise:* SEEKH_LOG.md ke research register mein ek entry (problem, baseline, ummeed): baseline = film_look ki aaj ki pakad + Navin ki pakdi galtiyan · *kab:* Agli film ke baad, prayog se pehle
-  2. Sabse chhota experiment chalao — kadam ke samay jitna — *kaise:* Ek film ke har frame par padhne-layak, bheed aur nazar ka code naap (aankh) · *kab:* Agli film ke baad; ek hi heading/page par, production rokke nahi
-  3. Naap baseline se, fail bhi darj — 30 min — *kaise:* Wahi naap dono taraf: Navin ki pakdi galtiyon mein se kitni code ne pakdi; fail hua to bhi register mein · *kab:* Prayog ke turant baad
-  4. Faayda saabit ho to PR + test; warna 'rakha' — 30 min — *kaise:* Faayda dikhe to tools/film_look.py + aankh.py mein PR + test; warna register mein 'rakha, abhi nahi' · *kab:* Naap ke baad, Navin ko report ke saath
-
-#### L.7 · Andar ki duniya: code se 3D/2.5D scene, bina render ke
-
-- **Kya karna hai:** Haal: Demo (PS II, Andar jao). Pehla experiment: 12.4.2 saancha (2.2).
-- **Kyon karna hai:** Lakshya L3, L9
-- **Kaise use hoga:** Code se 3D/2.5D scene, render ke bina.
-- **Kahan use hoga:** Research
-- **Kahan lagega:** Lakshya Suchi (artifact SSVvM6qusq3UUAgi9cTq5A)
-- **Kaise call hoga:** film_3d / models3d.
-- **Kab call hoga:** Andar ki duniya wali line par.
-- **Usse kya hoga:** Andar jao bina mehenge render ke.
-- **Daayra:** Experiment
-- **Samay:** Charan 2
-- **Kaise pata chalega:** Experiment ka naap SEEKH_LOG research register mein (18 khaane, fail bhi saboot).
-- **Saboot:** Kahan se: Course CG
-- **Kis par tika:** Kram: ROADMAP
-- **Chhote kadam** (kaise · kab):
-  1. Hypothesis aur baseline likho (SEEKH register) — 20 min — *kaise:* SEEKH_LOG.md ke research register mein ek entry (problem, baseline, ummeed): baseline = aaj ki 2D tasveer wali andar ki line · *kab:* Andar ki duniya wali agli line par, prayog se pehle
-  2. Sabse chhota experiment chalao — kadam ke samay jitna — *kaise:* film_3d / scene3d.html se ek andar ki duniya ka 2.5D scene (bina render) · *kab:* Andar ki duniya wali agli line par; ek hi heading/page par, production rokke nahi
-  3. Naap baseline se, fail bhi darj — 30 min — *kaise:* Wahi naap dono taraf: Navin ki pasand + banane ka samay; fail hua to bhi register mein · *kab:* Prayog ke turant baad
-  4. Faayda saabit ho to PR + test; warna 'rakha' — 30 min — *kaise:* Faayda dikhe to film_3d.py mein PR + test; warna register mein 'rakha, abhi nahi' · *kab:* Naap ke baad, Navin ko report ke saath
-
-#### L.8 · Apni chhoti aankhein (vision model)
-
-- **Kya karna hai:** Haal: Aazmaaya: CLIP 62%, nahi apnaya. Pehla experiment: Behtar model aaye to dobara (L10 ke baad).
-- **Kyon karna hai:** Lakshya L3
-- **Kaise use hoga:** Apni chhoti vision model aankh.
-- **Kahan use hoga:** Research
-- **Kahan lagega:** Lakshya Suchi (artifact SSVvM6qusq3UUAgi9cTq5A)
-- **Kaise call hoga:** Naya (local model).
-- **Kab call hoga:** Har frame jaanch mein.
-- **Usse kya hoga:** AI review sasta.
-- **Daayra:** Experiment
-- **Samay:** —
-- **Kaise pata chalega:** Experiment ka naap SEEKH_LOG research register mein (18 khaane, fail bhi saboot).
-- **Saboot:** Kahan se: Course DL4CV
-- **Kis par tika:** Kram: ROADMAP
-- **Chhote kadam** (kaise · kab):
-  1. Hypothesis aur baseline likho (SEEKH register) — 20 min — *kaise:* SEEKH_LOG.md ke research register mein ek entry (problem, baseline, ummeed): baseline = aankh (SAM + OpenCV) ki pakad · *kab:* Frame jaanch ke agle kaam par, prayog se pehle
-  2. Sabse chhota experiment chalao — kadam ke samay jitna — *kaise:* Ek chhota khula vision model (licence ke baad) frame jaanch mein · *kab:* Frame jaanch ke agle kaam par; ek hi heading/page par, production rokke nahi
-  3. Naap baseline se, fail bhi darj — 30 min — *kaise:* Wahi naap dono taraf: pakad % aur CPU samay; fail hua to bhi register mein · *kab:* Prayog ke turant baad
-  4. Faayda saabit ho to PR + test; warna 'rakha' — 30 min — *kaise:* Faayda dikhe to aankh.py (naya model) mein PR + test; warna register mein 'rakha, abhi nahi' · *kab:* Naap ke baad, Navin ko report ke saath
-
-#### L.9 · Ek placement engine (shabd, teer, naam ek doosre par na girein)
-
-- **Kya karna hai:** Haal: Bana (jagah.py); player mein aage. Pehla experiment: 12.6 overlaps (1.7).
-- **Kyon karna hai:** Lakshya L3, L4
-- **Kaise use hoga:** Ek placement engine sab ke liye.
-- **Kahan use hoga:** Research
-- **Kahan lagega:** Lakshya Suchi (artifact SSVvM6qusq3UUAgi9cTq5A)
-- **Kaise call hoga:** jagah.py.
-- **Kab call hoga:** Har shot.
-- **Usse kya hoga:** Shabd/teer/naam takraate nahi.
-- **Daayra:** Experiment
-- **Samay:** Charan 1
-- **Kaise pata chalega:** Experiment ka naap SEEKH_LOG research register mein (18 khaane, fail bhi saboot).
-- **Saboot:** Kahan se: Course Geometric Algorithms
-- **Kis par tika:** Kram: ROADMAP
-- **Chhote kadam** (kaise · kab):
-  1. Hypothesis aur baseline likho (SEEKH register) — 20 min — *kaise:* SEEKH_LOG.md ke research register mein ek entry (problem, baseline, ummeed): baseline = jagah.py ki aaj ki shabd-par-shabd ginti (40) · *kab:* Charan 1 ke baad, prayog se pehle
-  2. Sabse chhota experiment chalao — kadam ke samay jitna — *kaise:* Shabd, teer aur naam ek hi placement engine se (12.6 ki ek film) · *kab:* Charan 1 ke baad; ek hi heading/page par, production rokke nahi
-  3. Naap baseline se, fail bhi darj — 30 min — *kaise:* Wahi naap dono taraf: takraav ki ginti pehle-baad; fail hua to bhi register mein · *kab:* Prayog ke turant baad
-  4. Faayda saabit ho to PR + test; warna 'rakha' — 30 min — *kaise:* Faayda dikhe to jagah.py mein PR + test; warna register mein 'rakha, abhi nahi' · *kab:* Naap ke baad, Navin ko report ke saath
-
-#### L.10 · Nakli class: alag level ke AI bachche film dekhein, doubt poochhein
-
-- **Kya karna hai:** Haal: Nahi bana (AI student script par tha). Pehla experiment: Ek heading par 3 level.
-- **Kyon karna hai:** Lakshya L2, L3
-- **Kaise use hoga:** Alag level ke AI bachche film dekhein, doubt poochhein.
-- **Kahan use hoga:** Research
-- **Kahan lagega:** Lakshya Suchi (artifact SSVvM6qusq3UUAgi9cTq5A)
-- **Kaise call hoga:** studio_student.
-- **Kab call hoga:** Film ke baad review mein.
-- **Usse kya hoga:** Kahan bachcha atakta hai, pehle pata.
-- **Daayra:** Experiment
-- **Samay:** ~1 din
-- **Kaise pata chalega:** Experiment ka naap SEEKH_LOG research register mein (18 khaane, fail bhi saboot).
-- **Saboot:** Kahan se: Claude
-- **Kis par tika:** Kram: ROADMAP
-- **Chhote kadam** (kaise · kab):
-  1. Hypothesis aur baseline likho (SEEKH register) — 20 min — *kaise:* SEEKH_LOG.md ke research register mein ek entry (problem, baseline, ummeed): baseline = studio_student ka ek AI student · *kab:* Film review ke waqt, prayog se pehle
-  2. Sabse chhota experiment chalao — kadam ke samay jitna — *kaise:* Teen level ke AI bachche ek film dekh kar doubt poochhein · *kab:* Film review ke waqt; ek hi heading/page par, production rokke nahi
-  3. Naap baseline se, fail bhi darj — 30 min — *kaise:* Wahi naap dono taraf: kitne asli doubt mile jo script mein nahi; fail hua to bhi register mein · *kab:* Prayog ke turant baad
-  4. Faayda saabit ho to PR + test; warna 'rakha' — 30 min — *kaise:* Faayda dikhe to studio_student.py mein PR + test; warna register mein 'rakha, abhi nahi' · *kab:* Naap ke baad, Navin ko report ke saath
-
-#### L.11 · Navin ki coaching prayogshala: film se pehle-baad chhota test (sahmati ke saath)
-
-- **Kya karna hai:** Haal: Nahi (Navin ka faisla aur sahmati). Pehla experiment: Ek heading, ek batch.
-- **Kyon karna hai:** Lakshya L2, L3, L4
-- **Kaise use hoga:** Navin ki coaching mein film se pehle-baad chhota test (sahmati se).
-- **Kahan use hoga:** Research
-- **Kahan lagega:** Lakshya Suchi (artifact SSVvM6qusq3UUAgi9cTq5A)
-- **Kaise call hoga:** Naya page + data bank.
-- **Kab call hoga:** Navin ki class mein.
-- **Usse kya hoga:** Asli seekhne ka saboot (level 6).
-- **Daayra:** Experiment
-- **Samay:** Navin
-- **Kaise pata chalega:** Experiment ka naap SEEKH_LOG research register mein (18 khaane, fail bhi saboot).
-- **Saboot:** Kahan se: Claude
-- **Kis par tika:** Kram: ROADMAP
-- **Chhote kadam** (kaise · kab):
-  1. Hypothesis aur baseline likho (SEEKH register) — 20 min — *kaise:* SEEKH_LOG.md ke research register mein ek entry (problem, baseline, ummeed): baseline = bina film ke class ka test · *kab:* Navin ki class mein, unke kehne par, prayog se pehle
-  2. Sabse chhota experiment chalao — kadam ke samay jitna — *kaise:* Navin ki class mein film se pehle-baad 5 sawaal (sahmati ke saath, data private) · *kab:* Navin ki class mein, unke kehne par; ek hi heading/page par, production rokke nahi
-  3. Naap baseline se, fail bhi darj — 30 min — *kaise:* Wahi naap dono taraf: pehle-baad ka farak; fail hua to bhi register mein · *kab:* Prayog ke turant baad
-  4. Faayda saabit ho to PR + test; warna 'rakha' — 30 min — *kaise:* Faayda dikhe to naya page + tools/data_bank.py mein PR + test; warna register mein 'rakha, abhi nahi' · *kab:* Naap ke baad, Navin ko report ke saath
-
 #### L.12 · Ungli se poochho: film ki cheez par tap karke sawaal
 
+- **Kahan mila:** 2.6 mein mila: tap par sawaal = tutor level 1
 - **Kya karna hai:** Haal: Nahi bana. Pehla experiment: Player mein tap par naam aur id (2.6 level 1).
 - **Kyon karna hai:** Lakshya L9
 - **Kaise use hoga:** Film ki cheez par tap karke sawaal.
@@ -4331,6 +4888,7 @@ Har suchi ka har khaana aur har khuli cheez ka aage ka ghar code ginta hai; sab 
 
 #### L.13 · Galat samajh pakadna, zaroorat par ulta sawaal
 
+- **Kahan mila:** 2.4 mein mila: galat jawab se galatfahmi pehchaan game ke round mein
 - **Kya karna hai:** Haal: Game mein galat option ka kaaran hai; galatfahmi se jodna nahi. Pehla experiment: Check sawaal ke galat options ko galatfahmi se jodna.
 - **Kyon karna hai:** Lakshya L9
 - **Kaise use hoga:** Galat samajh pakad kar ulta sawaal.
@@ -4352,6 +4910,7 @@ Har suchi ka har khaana aur har khuli cheez ka aage ka ghar code ginta hai; sab 
 
 #### L.14 · Bachcha khud experiment kare (pehle andaaza, phir chalao)
 
+- **Kahan mila:** 2.4 mein mila: pehle andaaza phir chalao = game ki conditions
 - **Kya karna hai:** Haal: Game mein predict-then-try (kh6). Pehla experiment: Film mein 'andaaza lagao' (2.4).
 - **Kyon karna hai:** Lakshya L9
 - **Kaise use hoga:** Pehle andaaza, phir chalao.
@@ -4371,50 +4930,9 @@ Har suchi ka har khaana aur har khuli cheez ka aage ka ghar code ginta hai; sab 
   3. Naap baseline se, fail bhi darj — 30 min — *kaise:* Wahi naap dono taraf: andaaze ke baad sahi jawab %; fail hua to bhi register mein · *kab:* Prayog ke turant baad
   4. Faayda saabit ho to PR + test; warna 'rakha' — 30 min — *kaise:* Faayda dikhe to khel.py + saancha mein PR + test; warna register mein 'rakha, abhi nahi' · *kab:* Naap ke baad, Navin ko report ke saath
 
-#### L.15 · Teach-back: bachcha teacher ko samjhaye
-
-- **Kya karna hai:** Haal: Nahi bana. Pehla experiment: Why-how chain ke points se milaan.
-- **Kyon karna hai:** Lakshya L9
-- **Kaise use hoga:** Bachcha teacher ko samjhaye (teach-back).
-- **Kahan use hoga:** Research
-- **Kahan lagega:** Lakshya Suchi (artifact SSVvM6qusq3UUAgi9cTq5A)
-- **Kaise call hoga:** Naya (game/notes mein).
-- **Kab call hoga:** Heading ke ant mein.
-- **Usse kya hoga:** Samajh pakki.
-- **Daayra:** Experiment
-- **Samay:** ~1 din
-- **Kaise pata chalega:** Experiment ka naap SEEKH_LOG research register mein (18 khaane, fail bhi saboot).
-- **Saboot:** Kahan se: Astra
-- **Kis par tika:** Kram: ROADMAP
-- **Chhote kadam** (kaise · kab):
-  1. Hypothesis aur baseline likho (SEEKH register) — 20 min — *kaise:* SEEKH_LOG.md ke research register mein ek entry (problem, baseline, ummeed): baseline = khel ke aaj ke sawaal · *kab:* Heading ke ant mein, prayog se pehle
-  2. Sabse chhota experiment chalao — kadam ke samay jitna — *kaise:* Heading ke ant mein bachcha teacher ko samjhaye (bolna/likhna), AI jaanche · *kab:* Heading ke ant mein; ek hi heading/page par, production rokke nahi
-  3. Naap baseline se, fail bhi darj — 30 min — *kaise:* Wahi naap dono taraf: samjhane mein kitne hisse sahi; fail hua to bhi register mein · *kab:* Prayog ke turant baad
-  4. Faayda saabit ho to PR + test; warna 'rakha' — 30 min — *kaise:* Faayda dikhe to naya (khel/notes mein) mein PR + test; warna register mein 'rakha, abhi nahi' · *kab:* Naap ke baad, Navin ko report ke saath
-
-#### L.16 · Ek concept ke kai tareeke (analogy, bina bhaari shabd, exam wala)
-
-- **Kya karna hai:** Haal: Nahi bana. Pehla experiment: Sirf wahan jahan register mein bachche atkein.
-- **Kyon karna hai:** Lakshya L9
-- **Kaise use hoga:** Ek concept ke kai tareeke (analogy, saral, exam).
-- **Kahan use hoga:** Research
-- **Kahan lagega:** Lakshya Suchi (artifact SSVvM6qusq3UUAgi9cTq5A)
-- **Kaise call hoga:** explanations.py.
-- **Kab call hoga:** Script aur tutor mein.
-- **Usse kya hoga:** Har bachche ka tareeka.
-- **Daayra:** Experiment
-- **Samay:** Baad mein (L11 data)
-- **Kaise pata chalega:** Experiment ka naap SEEKH_LOG research register mein (18 khaane, fail bhi saboot).
-- **Saboot:** Kahan se: Astra
-- **Kis par tika:** Kram: ROADMAP
-- **Chhote kadam** (kaise · kab):
-  1. Hypothesis aur baseline likho (SEEKH register) — 20 min — *kaise:* SEEKH_LOG.md ke research register mein ek entry (problem, baseline, ummeed): baseline = script ka ek tareeka · *kab:* Script ya tutor ke kaam par, prayog se pehle
-  2. Sabse chhota experiment chalao — kadam ke samay jitna — *kaise:* explanations.py se ek concept ke 3 tareeke (analogy, saral, exam) · *kab:* Script ya tutor ke kaam par; ek hi heading/page par, production rokke nahi
-  3. Naap baseline se, fail bhi darj — 30 min — *kaise:* Wahi naap dono taraf: AI student ki samajh har tareeke par; fail hua to bhi register mein · *kab:* Prayog ke turant baad
-  4. Faayda saabit ho to PR + test; warna 'rakha' — 30 min — *kaise:* Faayda dikhe to explanations.py mein PR + test; warna register mein 'rakha, abhi nahi' · *kab:* Naap ke baad, Navin ko report ke saath
-
 #### L.17 · Hint se pehle 'tumne kya socha?'; test mein sawaal naye shabdon mein
 
+- **Kahan mila:** 2.4 mein mila: 'tumne kya socha?' aur naye shabdon mein sawaal game aur test mein
 - **Kya karna hai:** Haal: Nahi bana. Pehla experiment: Game ke help ladder mein.
 - **Kyon karna hai:** Lakshya L9
 - **Kaise use hoga:** Hint se pehle 'tumne kya socha?'; test mein naye shabd.
@@ -4434,134 +4952,9 @@ Har suchi ka har khaana aur har khuli cheez ka aage ka ghar code ginta hai; sab 
   3. Naap baseline se, fail bhi darj — 30 min — *kaise:* Wahi naap dono taraf: doosri koshish mein sahi %; fail hua to bhi register mein · *kab:* Prayog ke turant baad
   4. Faayda saabit ho to PR + test; warna 'rakha' — 30 min — *kaise:* Faayda dikhe to khel.py mein PR + test; warna register mein 'rakha, abhi nahi' · *kab:* Naap ke baad, Navin ko report ke saath
 
-#### L.18 · Har cheez ka pakka id film, game aur notes mein
-
-- **Kya karna hai:** Haal: Aanshik (vastu-kosh, kit ids). Pehla experiment: Thylakoid membrane ka ek naam sab jagah.
-- **Kyon karna hai:** Lakshya L9, L10
-- **Kaise use hoga:** Har cheez ka pakka id film, game aur notes mein.
-- **Kahan use hoga:** Research
-- **Kahan lagega:** Lakshya Suchi (artifact SSVvM6qusq3UUAgi9cTq5A)
-- **Kaise call hoga:** Naya (concept id).
-- **Kab call hoga:** Har heading.
-- **Usse kya hoga:** Ek cheez har jagah judi.
-- **Daayra:** Experiment
-- **Samay:** ~4 ghante
-- **Kaise pata chalega:** Experiment ka naap SEEKH_LOG research register mein (18 khaane, fail bhi saboot).
-- **Saboot:** Kahan se: Astra, Claude
-- **Kis par tika:** Kram: ROADMAP
-- **Chhote kadam** (kaise · kab):
-  1. Hypothesis aur baseline likho (SEEKH register) — 20 min — *kaise:* SEEKH_LOG.md ke research register mein ek entry (problem, baseline, ummeed): baseline = film, khel, notes mein alag naam · *kab:* Charan 2 ki heading par, prayog se pehle
-  2. Sabse chhota experiment chalao — kadam ke samay jitna — *kaise:* Ek heading ki har cheez ka ek pakka id (vastu-kosh se) teeno mein · *kab:* Charan 2 ki heading par; ek hi heading/page par, production rokke nahi
-  3. Naap baseline se, fail bhi darj — 30 min — *kaise:* Wahi naap dono taraf: kitne naam mile / takraaye; fail hua to bhi register mein · *kab:* Prayog ke turant baad
-  4. Faayda saabit ho to PR + test; warna 'rakha' — 30 min — *kaise:* Faayda dikhe to naya (concept id) mein PR + test; warna register mein 'rakha, abhi nahi' · *kab:* Naap ke baad, Navin ko report ke saath
-
-#### L.19 · Sasta model draft kare, mazboot sirf zaroorat par
-
-- **Kya karna hai:** Haal: Nahi (lean writer alag raasta). Pehla experiment: Ek stage par maker-checker ka kharcha naapna.
-- **Kyon karna hai:** Lakshya L8
-- **Kaise use hoga:** Sasta model draft kare, mazboot sirf zaroorat par.
-- **Kahan use hoga:** Research
-- **Kahan lagega:** Lakshya Suchi (artifact SSVvM6qusq3UUAgi9cTq5A)
-- **Kaise call hoga:** film_brain / gateway.
-- **Kab call hoga:** Har AI kaam.
-- **Usse kya hoga:** Kharcha kam.
-- **Daayra:** Experiment
-- **Samay:** ~4 ghante
-- **Kaise pata chalega:** Experiment ka naap SEEKH_LOG research register mein (18 khaane, fail bhi saboot).
-- **Saboot:** Kahan se: Meta digest
-- **Kis par tika:** Kram: ROADMAP
-- **Chhote kadam** (kaise · kab):
-  1. Hypothesis aur baseline likho (SEEKH register) — 20 min — *kaise:* SEEKH_LOG.md ke research register mein ek entry (problem, baseline, ummeed): baseline = har kaam mazboot model par (token, ₹) · *kab:* Har AI kaam ke agle badlaav par, prayog se pehle
-  2. Sabse chhota experiment chalao — kadam ke samay jitna — *kaise:* Sasta model draft, mazboot sirf jahan jaanch fail (film_brain / gateway) · *kab:* Har AI kaam ke agle badlaav par; ek hi heading/page par, production rokke nahi
-  3. Naap baseline se, fail bhi darj — 30 min — *kaise:* Wahi naap dono taraf: quality same rehte token kitne bache; fail hua to bhi register mein · *kab:* Prayog ke turant baad
-  4. Faayda saabit ho to PR + test; warna 'rakha' — 30 min — *kaise:* Faayda dikhe to film_brain / bie/model_gateway mein PR + test; warna register mein 'rakha, abhi nahi' · *kab:* Naap ke baad, Navin ko report ke saath
-
-#### L.20 · 93 bhashaon ka transcription shabd ke samay ke saath (Gemini Transcribe)
-
-- **Kya karna hai:** Haal: Nahi (uchharan mein faster-whisper). Pehla experiment: Screen ke shabd awaaz ke saath.
-- **Kyon karna hai:** Lakshya L7
-- **Kaise use hoga:** 93 bhashaon mein shabd ke samay ke saath transcription.
-- **Kahan use hoga:** Research
-- **Kahan lagega:** Lakshya Suchi (artifact SSVvM6qusq3UUAgi9cTq5A)
-- **Kaise call hoga:** Naya (Gemini).
-- **Kab call hoga:** Awaaz ke baad.
-- **Usse kya hoga:** Har bhasha mein subtitle aur sync.
-- **Daayra:** Experiment
-- **Samay:** Bhasha kaam ke saath
-- **Kaise pata chalega:** Experiment ka naap SEEKH_LOG research register mein (18 khaane, fail bhi saboot).
-- **Saboot:** Kahan se: Meta digest
-- **Kis par tika:** Kram: ROADMAP
-- **Chhote kadam** (kaise · kab):
-  1. Hypothesis aur baseline likho (SEEKH register) — 20 min — *kaise:* SEEKH_LOG.md ke research register mein ek entry (problem, baseline, ummeed): baseline = faster-whisper (uchharan.py) ka Hindi transcription · *kab:* Awaaz ke baad, prayog se pehle
-  2. Sabse chhota experiment chalao — kadam ke samay jitna — *kaise:* Gemini Transcribe se shabd-samay (cost guard ke saath, free key) · *kab:* Awaaz ke baad; ek hi heading/page par, production rokke nahi
-  3. Naap baseline se, fail bhi darj — 30 min — *kaise:* Wahi naap dono taraf: shabd-samay ki galti aur kharcha; fail hua to bhi register mein · *kab:* Prayog ke turant baad
-  4. Faayda saabit ho to PR + test; warna 'rakha' — 30 min — *kaise:* Faayda dikhe to naya (gateway ke raaste) mein PR + test; warna register mein 'rakha, abhi nahi' · *kab:* Naap ke baad, Navin ko report ke saath
-
-#### L.21 · Ek jaisa character kai tasveeron mein (Qwen-Image; licence)
-
-- **Kya karna hai:** Haal: Nahi. Pehla experiment: Physics ki kahani wali duniya.
-- **Kyon karna hai:** Lakshya L6
-- **Kaise use hoga:** Ek jaisa character kai tasveeron mein.
-- **Kahan use hoga:** Research
-- **Kahan lagega:** Lakshya Suchi (artifact SSVvM6qusq3UUAgi9cTq5A)
-- **Kaise call hoga:** Naya (licence pehle).
-- **Kab call hoga:** Kahani wali film mein.
-- **Usse kya hoga:** Character badalta nahi.
-- **Daayra:** Experiment
-- **Samay:** Licence + Navin
-- **Kaise pata chalega:** Experiment ka naap SEEKH_LOG research register mein (18 khaane, fail bhi saboot).
-- **Saboot:** Kahan se: Meta digest
-- **Kis par tika:** Kram: ROADMAP
-- **Chhote kadam** (kaise · kab):
-  1. Hypothesis aur baseline likho (SEEKH register) — 20 min — *kaise:* SEEKH_LOG.md ke research register mein ek entry (problem, baseline, ummeed): baseline = Codex tasveer mein character badalta · *kab:* Kahani wali film par, prayog se pehle
-  2. Sabse chhota experiment chalao — kadam ke samay jitna — *kaise:* Qwen-Image (licence pehle) se ek hi character kai tasveeron mein · *kab:* Kahani wali film par; ek hi heading/page par, production rokke nahi
-  3. Naap baseline se, fail bhi darj — 30 min — *kaise:* Wahi naap dono taraf: character kitna ek jaisa raha; fail hua to bhi register mein · *kab:* Prayog ke turant baad
-  4. Faayda saabit ho to PR + test; warna 'rakha' — 30 min — *kaise:* Faayda dikhe to naya (licence ke baad) mein PR + test; warna register mein 'rakha, abhi nahi' · *kab:* Naap ke baad, Navin ko report ke saath
-
-#### L.22 · Data bank: har run ka record, training default 'nahi'
-
-- **Kya karna hai:** Haal: Bana (327 runs, VM copy); verdict ka record, test data alag. Pehla experiment: Navin ke haan/na verdict aur reject ke kaaran.
-- **Kyon karna hai:** Lakshya L10
-- **Kaise use hoga:** Har run ka record, training default 'nahi'.
-- **Kahan use hoga:** Research
-- **Kahan lagega:** Lakshya Suchi (artifact SSVvM6qusq3UUAgi9cTq5A)
-- **Kaise call hoga:** data_bank.
-- **Kab call hoga:** Har run.
-- **Usse kya hoga:** Apna data, apne niyam.
-- **Daayra:** Experiment
-- **Samay:** ~3 ghante
-- **Kaise pata chalega:** Experiment ka naap SEEKH_LOG research register mein (18 khaane, fail bhi saboot).
-- **Saboot:** Kahan se: Claude, Astra
-- **Kis par tika:** Kram: ROADMAP
-- **Chhote kadam** (kaise · kab):
-  1. Hypothesis aur baseline likho (SEEKH register) — 20 min — *kaise:* SEEKH_LOG.md ke research register mein ek entry (problem, baseline, ummeed): baseline = aaj ka data bank (private batches) · *kab:* Har run ke baad, prayog se pehle
-  2. Sabse chhota experiment chalao — kadam ke samay jitna — *kaise:* Har run ka record data bank mein, training default 'nahi' · *kab:* Har run ke baad; ek hi heading/page par, production rokke nahi
-  3. Naap baseline se, fail bhi darj — 30 min — *kaise:* Wahi naap dono taraf: kitne run record hue, kuch bahar to nahi gaya; fail hua to bhi register mein · *kab:* Prayog ke turant baad
-  4. Faayda saabit ho to PR + test; warna 'rakha' — 30 min — *kaise:* Faayda dikhe to tools/data_bank.py mein PR + test; warna register mein 'rakha, abhi nahi' · *kab:* Naap ke baad, Navin ko report ke saath
-
-#### L.23 · Chhote khule model apne GPU par
-
-- **Kya karna hai:** Haal: Nahi (paisa Navin ka). Pehla experiment: Lines ko tag karna jaisa chhota kaam.
-- **Kyon karna hai:** Lakshya L10
-- **Kaise use hoga:** Chhote khule model apne GPU par.
-- **Kahan use hoga:** Research
-- **Kahan lagega:** Lakshya Suchi (artifact SSVvM6qusq3UUAgi9cTq5A)
-- **Kaise call hoga:** Naya (budget Navin ka).
-- **Kab call hoga:** Jab sasta lage.
-- **Usse kya hoga:** Bahar par nirbharta kam.
-- **Daayra:** Experiment
-- **Samay:** Navin ka faisla
-- **Kaise pata chalega:** Experiment ka naap SEEKH_LOG research register mein (18 khaane, fail bhi saboot).
-- **Saboot:** Kahan se: Meta digest
-- **Kis par tika:** Kram: ROADMAP
-- **Chhote kadam** (kaise · kab):
-  1. Hypothesis aur baseline likho (SEEKH register) — 20 min — *kaise:* SEEKH_LOG.md ke research register mein ek entry (problem, baseline, ummeed): baseline = plan/API ka kharcha · *kab:* Jab sasta lage aur Navin haan kahein, prayog se pehle
-  2. Sabse chhota experiment chalao — kadam ke samay jitna — *kaise:* Ek chhota khula model GPU par ek kaam ke liye (budget Navin ka) · *kab:* Jab sasta lage aur Navin haan kahein; ek hi heading/page par, production rokke nahi
-  3. Naap baseline se, fail bhi darj — 30 min — *kaise:* Wahi naap dono taraf: kharcha aur quality; fail hua to bhi register mein · *kab:* Prayog ke turant baad
-  4. Faayda saabit ho to PR + test; warna 'rakha' — 30 min — *kaise:* Faayda dikhe to naya (Navin ki haan ke baad) mein PR + test; warna register mein 'rakha, abhi nahi' · *kab:* Naap ke baad, Navin ko report ke saath
-
 #### L.24 · Apni samajh ko chunauti: ulte udaharan, seemayein, what-if
 
+- **Kahan mila:** 2.1 mein mila: ulte udaharan, seemayein, what-if script ke field mein
 - **Kya karna hai:** Haal: Nahi bana. Pehla experiment: Ek heading ke 5 concept par what-if sawaal se script ki jaanch.
 - **Kyon karna hai:** Lakshya L2, L11
 - **Kaise use hoga:** Ulte udaharan, seemayein, what-if.
@@ -4581,50 +4974,9 @@ Har suchi ka har khaana aur har khuli cheez ka aage ka ghar code ginta hai; sab 
   3. Naap baseline se, fail bhi darj — 30 min — *kaise:* Wahi naap dono taraf: AI student ke galat jawab kam hue?; fail hua to bhi register mein · *kab:* Prayog ke turant baad
   4. Faayda saabit ho to PR + test; warna 'rakha' — 30 min — *kaise:* Faayda dikhe to sawaal_suchi.json + skill mein PR + test; warna register mein 'rakha, abhi nahi' · *kab:* Naap ke baad, Navin ko report ke saath
 
-#### L.25 · Ek concept ke kai dikhane ke tareeke, naap se chunav
-
-- **Kya karna hai:** Haal: Nahi. Pehla experiment: Ek line ke do tareeke, Navin ka blind A/B.
-- **Kyon karna hai:** Lakshya L3, L11
-- **Kaise use hoga:** Ek concept ke kai dikhane ke tareeke, naap se chunav.
-- **Kahan use hoga:** Research
-- **Kahan lagega:** Lakshya Suchi (artifact SSVvM6qusq3UUAgi9cTq5A)
-- **Kaise call hoga:** dikhana.py.
-- **Kab call hoga:** Film yojana mein.
-- **Usse kya hoga:** Sabse achha tarika naap se.
-- **Daayra:** Experiment
-- **Samay:** ~1 din
-- **Kaise pata chalega:** Experiment ka naap SEEKH_LOG research register mein (18 khaane, fail bhi saboot).
-- **Saboot:** Kahan se: Astra
-- **Kis par tika:** Kram: ROADMAP
-- **Chhote kadam** (kaise · kab):
-  1. Hypothesis aur baseline likho (SEEKH register) — 20 min — *kaise:* SEEKH_LOG.md ke research register mein ek entry (problem, baseline, ummeed): baseline = ek tareeke se dikhana · *kab:* Film yojana mein, prayog se pehle
-  2. Sabse chhota experiment chalao — kadam ke samay jitna — *kaise:* dikhana.py se ek concept ke 2–3 dikhane ke tareeke, naap se chunav · *kab:* Film yojana mein; ek hi heading/page par, production rokke nahi
-  3. Naap baseline se, fail bhi darj — 30 min — *kaise:* Wahi naap dono taraf: Navin ki pasand vs code ka chunav; fail hua to bhi register mein · *kab:* Prayog ke turant baad
-  4. Faayda saabit ho to PR + test; warna 'rakha' — 30 min — *kaise:* Faayda dikhe to dikhana.py mein PR + test; warna register mein 'rakha, abhi nahi' · *kab:* Naap ke baad, Navin ko report ke saath
-
-#### L.26 · Har movement ka maksad: bina maksad wali movement pakdo
-
-- **Kya karna hai:** Haal: E8 report hai; maksad ka field nahi. Pehla experiment: Film ke har move ka maksad likha jaaye (chup bhi chalega).
-- **Kyon karna hai:** Lakshya L3
-- **Kaise use hoga:** Bina maksad wali movement pakdo.
-- **Kahan use hoga:** Research
-- **Kahan lagega:** Lakshya Suchi (artifact SSVvM6qusq3UUAgi9cTq5A)
-- **Kaise call hoga:** film_faults / studio_film checks.
-- **Kab call hoga:** Film check mein.
-- **Usse kya hoga:** Faaltu chaal band.
-- **Daayra:** Experiment
-- **Samay:** ~4 ghante
-- **Kaise pata chalega:** Experiment ka naap SEEKH_LOG research register mein (18 khaane, fail bhi saboot).
-- **Saboot:** Kahan se: Astra
-- **Kis par tika:** Kram: ROADMAP
-- **Chhote kadam** (kaise · kab):
-  1. Hypothesis aur baseline likho (SEEKH register) — 20 min — *kaise:* SEEKH_LOG.md ke research register mein ek entry (problem, baseline, ummeed): baseline = bina maksad ki chingari/chaal (12.6 c mein) · *kab:* Film check ke agle PR mein, prayog se pehle
-  2. Sabse chhota experiment chalao — kadam ke samay jitna — *kaise:* film_faults mein 'har movement ka maksad' check · *kab:* Film check ke agle PR mein; ek hi heading/page par, production rokke nahi
-  3. Naap baseline se, fail bhi darj — 30 min — *kaise:* Wahi naap dono taraf: kitni bekaar chaal pakdi, golden par chup; fail hua to bhi register mein · *kab:* Prayog ke turant baad
-  4. Faayda saabit ho to PR + test; warna 'rakha' — 30 min — *kaise:* Faayda dikhe to tools/film_faults.py mein PR + test; warna register mein 'rakha, abhi nahi' · *kab:* Naap ke baad, Navin ko report ke saath
-
 #### L.27 · Vigyan ka model ek baar, kai jagah (film, game, notes, tutor)
 
+- **Kahan mila:** 2.2 mein mila: ek model sab jagah = pehla saancha aur uske film, game, notes, tutor
 - **Kya karna hai:** Haal: Demo (PS II). Pehla experiment: 12.4.2 saancha (2.2); osmosis alag experiment.
 - **Kyon karna hai:** Lakshya L3, L4, L9
 - **Kaise use hoga:** Vigyan model ek baar, kai jagah.
@@ -4646,6 +4998,7 @@ Har suchi ka har khaana aur har khuli cheez ka aage ka ghar code ginta hai; sab 
 
 #### L.28 · Screen aur vigyan ka mel: electron kahan se kahan, charge aur ginti bachi
 
+- **Kahan mila:** 4.2 mein mila: electron, charge aur ginti ka hisaab molecule science jaanch mein
 - **Kya karna hai:** Haal: film_faults promises 1–3; sach. Pehla experiment: Physics/Chemistry tak vistaar; apne aap milaan.
 - **Kyon karna hai:** Lakshya L3
 - **Kaise use hoga:** Screen aur vigyan ka mel: electron, charge, ginti.
@@ -4665,47 +5018,49 @@ Har suchi ka har khaana aur har khuli cheez ka aage ka ghar code ginta hai; sab 
   3. Naap baseline se, fail bhi darj — 30 min — *kaise:* Wahi naap dono taraf: kitni asli galti pakdi; fail hua to bhi register mein · *kab:* Prayog ke turant baad
   4. Faayda saabit ho to PR + test; warna 'rakha' — 30 min — *kaise:* Faayda dikhe to hisaab.py + studio_film mein PR + test; warna register mein 'rakha, abhi nahi' · *kab:* Naap ke baad, Navin ko report ke saath
 
-#### L.29 · Kitaab se chhooti samajh: jo kitaab nahi kehti par zaroori, level ke hisaab se
+#### L.7 · Andar ki duniya: code se 3D/2.5D scene, bina render ke
 
-- **Kya karna hai:** Haal: S-11 writer niyam hai; naap nahi. Pehla experiment: Script ki why-how chain mein har level par kitna.
-- **Kyon karna hai:** Lakshya L1, L11
-- **Kaise use hoga:** Jo kitaab nahi kehti par zaroori, level ke hisaab se.
+- **Kahan mila:** 2.3 mein mila: andar ki 2.5D/3D duniya Andar jao ka hissa
+- **Kya karna hai:** Haal: Demo (PS II, Andar jao). Pehla experiment: 12.4.2 saancha (2.2).
+- **Kyon karna hai:** Lakshya L3, L9
+- **Kaise use hoga:** Code se 3D/2.5D scene, render ke bina.
 - **Kahan use hoga:** Research
 - **Kahan lagega:** Lakshya Suchi (artifact SSVvM6qusq3UUAgi9cTq5A)
-- **Kaise call hoga:** kitab_jaanch + writer.
-- **Kab call hoga:** Script se pehle.
-- **Usse kya hoga:** Kitaab se behtar padhai.
+- **Kaise call hoga:** film_3d / models3d.
+- **Kab call hoga:** Andar ki duniya wali line par.
+- **Usse kya hoga:** Andar jao bina mehenge render ke.
 - **Daayra:** Experiment
-- **Samay:** ~4 ghante
+- **Samay:** Charan 2
 - **Kaise pata chalega:** Experiment ka naap SEEKH_LOG research register mein (18 khaane, fail bhi saboot).
-- **Saboot:** Kahan se: Astra
+- **Saboot:** Kahan se: Course CG
 - **Kis par tika:** Kram: ROADMAP
 - **Chhote kadam** (kaise · kab):
-  1. Hypothesis aur baseline likho (SEEKH register) — 20 min — *kaise:* SEEKH_LOG.md ke research register mein ek entry (problem, baseline, ummeed): baseline = kitaab ki kami jo writer chhod deta · *kab:* Script se pehle, prayog se pehle
-  2. Sabse chhota experiment chalao — kadam ke samay jitna — *kaise:* kitab_jaanch + writer: jo kitaab nahi kehti par zaroori, level ke hisaab se · *kab:* Script se pehle; ek hi heading/page par, production rokke nahi
-  3. Naap baseline se, fail bhi darj — 30 min — *kaise:* Wahi naap dono taraf: AI student ki samajh pehle-baad; fail hua to bhi register mein · *kab:* Prayog ke turant baad
-  4. Faayda saabit ho to PR + test; warna 'rakha' — 30 min — *kaise:* Faayda dikhe to kitab_jaanch.py + skill mein PR + test; warna register mein 'rakha, abhi nahi' · *kab:* Naap ke baad, Navin ko report ke saath
+  1. Hypothesis aur baseline likho (SEEKH register) — 20 min — *kaise:* SEEKH_LOG.md ke research register mein ek entry (problem, baseline, ummeed): baseline = aaj ki 2D tasveer wali andar ki line · *kab:* Andar ki duniya wali agli line par, prayog se pehle
+  2. Sabse chhota experiment chalao — kadam ke samay jitna — *kaise:* film_3d / scene3d.html se ek andar ki duniya ka 2.5D scene (bina render) · *kab:* Andar ki duniya wali agli line par; ek hi heading/page par, production rokke nahi
+  3. Naap baseline se, fail bhi darj — 30 min — *kaise:* Wahi naap dono taraf: Navin ki pasand + banane ka samay; fail hua to bhi register mein · *kab:* Prayog ke turant baad
+  4. Faayda saabit ho to PR + test; warna 'rakha' — 30 min — *kaise:* Faayda dikhe to film_3d.py mein PR + test; warna register mein 'rakha, abhi nahi' · *kab:* Naap ke baad, Navin ko report ke saath
 
-### P Rakhe hue vichaar
+#### L.9 · Ek placement engine (shabd, teer, naam ek doosre par na girein)
 
-#### P.1 · Rakhe hue vichaar: mahine mein ek baar padhna, kya ab chahiye
-
-- **Kya karna hai:** Jo vichaar abhi kisi charan mein nahi (YouTube video watcher, reference video se 'shot ka dhaancha', public tool ka alag version, photo se 3D aur apna photoreal software, BIE film Navin ki live class mein, 1000 YouTube links) unhe register ke 'Baatein' tab mein P.1 ke saath rakhna aur har mahine ek baar padh kar faisla: ab kadam banao, rakho, ya Navin ko card.
-- **Kyon karna hai:** Vichaar kho na jaayein (Navin, 22–23 Dec: kuch chhoote nahi), par abhi ke raaste se bhatkaayein bhi nahi.
-- **Kaise use hoga:** Claude mahine ke shuru mein suchi padhta hai.
-- **Kahan use hoga:** Register
-- **Kahan lagega:** Register ka 'Baatein' tab (filter P.1)
-- **Kaise call hoga:** Register page, Baatein tab, khoj 'P.1'.
-- **Kab call hoga:** Har mahine ke pehle hafte.
-- **Usse kya hoga:** Rakhe vichaar yaad rahein, kaam bikhre nahi.
-- **Daayra:** Har mahine
-- **Samay:** ~30 min har mahine.
-- **Kaise pata chalega:** Har mahine ki tareekh par P.1 suchi padhi gayi, har vichaar ka faisla likha.
-- **Saboot:** Register poorapan jaanch (23 Dec)
-- **Kis par tika:** —
+- **Kahan mila:** 1.7 mein mila: ek placement engine = jagah.py ka pass
+- **Kya karna hai:** Haal: Bana (jagah.py); player mein aage. Pehla experiment: 12.6 overlaps (1.7).
+- **Kyon karna hai:** Lakshya L3, L4
+- **Kaise use hoga:** Ek placement engine sab ke liye.
+- **Kahan use hoga:** Research
+- **Kahan lagega:** Lakshya Suchi (artifact SSVvM6qusq3UUAgi9cTq5A)
+- **Kaise call hoga:** jagah.py.
+- **Kab call hoga:** Har shot.
+- **Usse kya hoga:** Shabd/teer/naam takraate nahi.
+- **Daayra:** Experiment
+- **Samay:** Charan 1
+- **Kaise pata chalega:** Experiment ka naap SEEKH_LOG research register mein (18 khaane, fail bhi saboot).
+- **Saboot:** Kahan se: Course Geometric Algorithms
+- **Kis par tika:** Kram: ROADMAP
 - **Chhote kadam** (kaise · kab):
-  1. Suchi padhna (Baatein tab, P.1) — 15 min — *kaise:* Register page → Baatein → khoj 'P.1' · *kab:* Har mahine ke pehle hafte
-  2. Har vichaar: kadam banao / rakho / Navin ko card — 15 min — *kaise:* Har vichaar par faisla, register mein likhna; Navin ka ho to card · *kab:* Usi baithak mein
+  1. Hypothesis aur baseline likho (SEEKH register) — 20 min — *kaise:* SEEKH_LOG.md ke research register mein ek entry (problem, baseline, ummeed): baseline = jagah.py ki aaj ki shabd-par-shabd ginti (40) · *kab:* Charan 1 ke baad, prayog se pehle
+  2. Sabse chhota experiment chalao — kadam ke samay jitna — *kaise:* Shabd, teer aur naam ek hi placement engine se (12.6 ki ek film) · *kab:* Charan 1 ke baad; ek hi heading/page par, production rokke nahi
+  3. Naap baseline se, fail bhi darj — 30 min — *kaise:* Wahi naap dono taraf: takraav ki ginti pehle-baad; fail hua to bhi register mein · *kab:* Prayog ke turant baad
+  4. Faayda saabit ho to PR + test; warna 'rakha' — 30 min — *kaise:* Faayda dikhe to jagah.py mein PR + test; warna register mein 'rakha, abhi nahi' · *kab:* Naap ke baad, Navin ko report ke saath
 
 ## Har file ek line mein (bie/brain + tools)
 
