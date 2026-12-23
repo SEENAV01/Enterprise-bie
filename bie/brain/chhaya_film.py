@@ -850,6 +850,7 @@ class Writer:
         studio_film.SAID_NAMES.clear()
         studio_film.SAID_NAMES.update(self.said)
         from . import saancha
+        self.name_flows()
         self.model = saancha.for_heading(chhaya.get("heading") or "")      # the heading's one checked model, where it has one
         self.rows = sorted(chhaya.get("lines") or [], key=lambda r: r.get("n") or 0)
         self.gaps: list = []
@@ -2514,6 +2515,26 @@ class Writer:
                  "water": re.compile(r"(?i)\b(paani|pani|water|jal|dhaara|beh\w*)\b")}
     QUIET_KAAM = {"sawaal", "naya shabd", "matlab", "ishaara", "exam"}
 
+    def name_flows(self) -> None:
+        """A map that calls what flows only "drop" or "dot" gets the thing the world itself says keeps moving: "carbon ke moti
+        seedhi par neeche behte rahein" flows as carbon atoms, not as seven golden drops along a railway (12.6g, seen on the
+        frame, 24 December 2026). A drop stays a drop where a liquid moves."""
+        for key, world in list(self.worlds.items()):
+            flow = world.get("flow") or {}
+            if str(flow.get("what")) not in ("drop", "dot"):
+                continue
+            said = str((self.duniya.get(key) or {}).get("peeche_chalti") or "")
+            order = [studio_film._stem(w) for w in re.findall(r"[a-z0-9⁺₀-₉]+", norm(said))]
+            named = []
+            for v in self.vastu.values():
+                words = [studio_film._stem(w) for w in bole_naam.words(v.get("naam"))]
+                if actor(v.get("naam")) and words and all(w in order for w in words):
+                    named.append((min(order.index(w) for w in words), actor(v.get("naam"))))
+            what = min(named)[1] if named else "dot" if flow["what"] == "drop" and said and not re.search(
+                r"(?i)\b(tel|paani|pani|water|jal|dhaar|boond\w*|ras)\b", said) else flow["what"]
+            if what != flow["what"]:
+                self.worlds[key] = dict(world, flow=dict(flow, what=what))
+
     @staticmethod
     def flow_what(flow: dict) -> str:
         """What a world's flow is drawn as: a sprite or a kit thing by any of its names, else a dot (the maps of 12.6
@@ -2533,6 +2554,8 @@ class Writer:
         what = actor(flow.get("what") or "") or flow.get("what") or "H+"
         if set(self.kaam(row)) & self.QUIET_KAAM:
             return True
+        if re.search(r"(?i)\bnahi\s+(guzar|jaa|ja\b|chal|beh|bah|pahunch|aa)\w*", self.text(row)):
+            return True                      # the line says it does not go there, so nothing goes there (12.6g, line 2)
         own = {m["what"] for m in s["moves"] if not m.get("loop")}
         own |= {i.get("what") for r in s["reacts"] for i in r.get("inputs") or []}
         own |= {o.get("what") for r in s["reacts"] for o in r.get("outputs") or []}

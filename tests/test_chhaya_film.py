@@ -1486,6 +1486,14 @@ class SeenOnTheFrames(unittest.TestCase):
         self.assertTrue([x for x in s["sketch"] if x["id"] == "raah1"])
         self.assertTrue(any("Mendhak" in g for g in report["gaps"]))
 
+    def test_what_flows_is_what_the_world_says_moves(self):
+        def flow(moves, what="drop"):
+            chhaya = {"duniya": [{"naam": "Railway line", "peeche_chalti": moves}], "vastu_kosh": self.KOSH + [{"naam": "Carbon atom", "scale": "kan"}], "lines": []}
+            return chhaya_film.Writer(chhaya, {"worlds": {"Railway line": {"at": {}, "flow": {"what": what, "points": [[1, 1], [9, 9]]}}}}, []).worlds["railway line"]["flow"]["what"]
+        self.assertIn(flow("gaadi line par chalti rahe, dibbon mein carbon ki sawaari baithi rahe"), ("Carbon atom", "C"))
+        self.assertEqual(flow("moosal ghoomta rahe, tel ki dhaar girti rahe"), "drop")
+        self.assertEqual(flow("patti chalti rahe aur maal badhta rahe"), "dot")
+
     def test_an_analogy_card_ends_where_a_phrase_ends(self):
         short = chhaya_film.short_side
         self.assertEqual(short("mendhak jo dono jagah jeeta hai", 3, last=True), "mendhak")
