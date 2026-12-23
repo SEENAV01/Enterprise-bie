@@ -304,6 +304,13 @@ chapter end to end, for the real baseline. Books and courses work only where a s
   path adds up to about 359 hours, about 75 more for the triggered ones, besides VM and Navin's time. The build's
   completeness check grew to 20 counts (steps out of the order, steps before what they depend on, small steps without a
   time or over two hours, repeated small steps, budget steps not on the path, doubled phase names), all 0.
+  **Links between the lists checked (Navin, 23 December, 13:12: "if everything is complete now in all respects").**
+  Not yet at that moment: 37 pointers in Part 1, the talks and the demos still named steps that had been merged (now
+  each names its new home), four steps named files that are not in the repository without saying they are new (fixed),
+  and a field-by-field count of the other lists found empty fields: 16 decision lines without a date (now the date git
+  gives for the line), the old-BIE root row, 54 libraries not in BIE without a licence line (now "not checked: check
+  before adding"), two rules without a stage and nine NIYAM verdict rows without a code home (now each says there is
+  none and names its demo or verdict). The build's check now has 26 counts over every list and every pointer, all 0.
 - **The goal and three tracks (Navin, 21 December 2026; ROADMAP "Agreed on 21 December 2026").** A Class 11 Biology-length
   book end to end at his quality with a feature-rich experience, at most 50 % of the week's tokens (best 30 %) and at most
   72 hours (best 48) on today's setup. All work runs in three tracks: (1) production never stops (12.6 end to end now);
