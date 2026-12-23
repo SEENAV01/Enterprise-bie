@@ -1,0 +1,23 @@
+{
+ "lines": {
+  "2": {
+   "badlaav": "16 carbon",
+   "cheezein": ["Carbon atom"],
+   "why": "'16 carbon gine' with Fatty acid first makes BIE count 'Fatty acid 0 → 16' and gather 8 fatty acids; one palmitic acid has 16 carbons"
+  },
+  "4": {
+   "badlaav": "16 carbon, 8 acetyl CoA",
+   "cheezein": ["Carbon atom"],
+   "why": "'16 carbon = 8 tukde x 2 carbon' is read by its last number: the screen would count 'Acetyl CoA 0 → 2'"
+  },
+  "10": {
+   "badlaav": "4 glucose, 8 acetyl CoA",
+   "why": "'4 glucose x 2 = 8 acetyl CoA' puts a card 'glucose x 0 → 4' on screen"
+  },
+  "11": {
+   "badlaav": "24 carbon",
+   "cheezein": ["Carbon atom"],
+   "why": "'4 x 6 = 24 carbon' with Glucose first counts 'Glucose 0 → 24' and gathers 8 glucose; there are 4 glucose and 24 carbons"
+  }
+ }
+}

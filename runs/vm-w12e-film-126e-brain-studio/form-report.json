@@ -1,0 +1,63 @@
+{
+ "gaps": [
+  "line 35: mitna, but its badlaav names none of ['Purani muhar', 'Purani kitaab']",
+  "line 36: label 'fatty acids' is not said in the line",
+  "line 36: label 'proteins' is not said in the line"
+ ],
+ "shots": 12,
+ "lines": 41,
+ "jagah": [
+  "L23: the name 'railway line = respiration ka raasta' points inside railway line",
+  "L37: Acetyl CoA ends apart ([37.0, 59.5] -> [40.4, 62.9])",
+  "L39: ATP leaves Mitochondrion ([58.5, 51.4] -> [67.5, 42.0])",
+  "L39: ATP leaves Mitochondrion ([72.7, 51.4] -> [87.7, 51.9])",
+  "L39: ATP leaves Mitochondrion ([86.9, 51.4] -> [89.9, 51.3])",
+  "L39: ATP leaves Mitochondrion ([58.5, 69.1] -> [55.7, 70.1])",
+  "L39: ATP ends apart ([89.9, 51.3] -> [93.3, 51.3])",
+  "L40: the name 'railway line = respiration ka raasta' points inside railway line"
+ ],
+ "missing_voices": 0,
+ "checks": {
+  "problems": [
+   "S11 sentence 1: part 'Glucose' leaves here but the line does not name it (dikhaya = bola)",
+   "big words are on 16 of 41 lines; keep them for new terms and key ideas (a third at most)",
+   "S3 sentence 3: Alanine joins here but the film never shows where it came from; give that input came (a few words) or road (rule E4)",
+   "S3 sentence 3: aspartate joins here but the film never shows where it came from; give that input came (a few words) or road (rule E4)",
+   "S12 sentence 1: dot moves but the line neither names it nor speaks of moving (rule E8); remove the move: the light, labels and camera keep the picture alive",
+   "S4 sentence 1: the line only names carbon and does not say it acts; light it (glow) instead of push (rule E2)",
+   "S11 sentence 1: the line only names glucose and does not say it acts; light it (glow) instead of leave (rule E2)",
+   "S12 sentence 1: the line only names gaadi and does not say it acts; light it (glow) instead of push (rule E2)",
+   "S1 sentence 3: CoA takes part in the meeting but the line does not name it; name every molecule as it meets",
+   "S1 sentence 8: CO2 takes part in the meeting but the line does not name it; name every molecule as it meets",
+   "S1 sentence 8: CO2 takes part in the meeting but the line does not name it; name every molecule as it meets",
+   "S4: an aside is an everyday picture, a photo of the analogy's own thing",
+   "S12: an aside is an everyday picture, a photo of the analogy's own thing"
+  ],
+  "dream_problems": [
+   "big words are on 16 of 41 lines; keep them for new terms and key ideas (a third at most)"
+  ],
+  "science": [
+   "S2 sentence 5: Protein goes to \"pyruvic acid aur Krebs' cycle (todna)\" but its road runs away from it"
+  ]
+ },
+ "fixes": [
+  "line 2 badlaav: '16 carbon gine' -> '16 carbon'",
+  "line 2 cheezein: ['Fatty acid', 'Carbon atom'] -> ['Carbon atom']",
+  "line 4 badlaav: '16 carbon = 8 tukde x 2 carbon' -> '16 carbon, 8 acetyl CoA'",
+  "line 4 cheezein: ['Acetyl CoA', 'Carbon atom'] -> ['Carbon atom']",
+  "line 10 badlaav: '4 glucose x 2 = 8 acetyl CoA' -> '4 glucose, 8 acetyl CoA'",
+  "line 11 badlaav: '4 x 6 = 24 carbon' -> '24 carbon'",
+  "line 11 cheezein: ['Glucose', 'Carbon atom'] -> ['Carbon atom']"
+ ],
+ "sawaal": {
+  "asked": 18,
+  "passed": 14,
+  "failed": [
+   "L9: a question waits (its flow pauses, or nothing new sets off) — glucose sets off on a question",
+   "L36: 'fatty acids' is on the screen — 'fatty acids' not shown",
+   "L36: 'proteins' is on the screen — 'proteins' not shown",
+   "L38: 'mukhya kaam badal gaya' is on the screen — 'mukhya kaam badal gaya' not shown"
+  ],
+  "unchecked": 56
+ }
+}
