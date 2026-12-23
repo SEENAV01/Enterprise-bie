@@ -156,6 +156,17 @@ class Questions(unittest.TestCase):
         self.assertEqual(got["agar-jama.5"], "H⁺ (Intermembrane space mein)")
         self.assertEqual(got["raasta.anu.nadh"], "NADH → UQH₂ → Cytochrome c → O₂")
 
+    def test_a_games_maker_gets_the_model_and_its_questions(self):
+        from bie.brain.saancha import sawaal
+        import sys as _s
+        _s.path.insert(0, str(ROOT / "tools"))
+        import vm_claude_khel
+        self.assertIn("{model}", vm_claude_khel.PLAN)
+        self.assertIn("model.md", vm_claude_khel.MODEL)
+        text = sawaal.likha(self.m)
+        self.assertIn("- Complex I ruk jaaye? Uske saamne kya jama hota jaata hai? SAHI: NADH. GALAT: ", text)
+        self.assertNotRegex(text.split("KYUN")[0], r"(?i)kitab|ncert")                 # no question names the book
+
     def test_an_old_question_is_caught_when_its_model_is_mended(self):
         from bie.brain.saancha import sawaal
         old = sawaal.banao(self.m)

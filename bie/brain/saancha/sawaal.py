@@ -118,7 +118,7 @@ def banao(model: dict) -> list:
         near = [x["kitna"] for x in facts] + [naap(model, f), f["kitna"] + 1, f["kitna"] - 1, f["kitna"] * 2]
         near = [n for n in near if n != f["kitna"] and n > 0]
         step = next((s for s in model["kadam"] if s["id"] == f.get("kadam")), {})
-        out.append(_one("ginti", str(i), f"Kitab ke hisaab se kitna: {f['kya']}?", f"{f['kitna']:g}", [f"{n:g}" for n in near],
+        out.append(_one("ginti", str(i), f"Exam mein kitna likhoge: {f['kya']}?", f"{f['kitna']:g}", [f"{n:g}" for n in near],
                         str(f.get("farak") or step.get("kehna") or ""), kahan=f.get("kahan")))
     return [q for q in out if q]
 
@@ -152,3 +152,9 @@ def jaancho(model: dict, questions: list) -> list:
         elif q["options"][q["sahi"]] != mine["options"][mine["sahi"]]:
             out.append(f"{q['id']}: its answer is {q['options'][q['sahi']]!r}; the model says {mine['options'][mine['sahi']]!r}")
     return out
+
+
+def likha(model: dict) -> str:
+    """The questions as lines for a maker of a game or of notes: the right option first, then the wrong ones, and why."""
+    return "\n".join(f"- {q['sawaal']} SAHI: {q['options'][q['sahi']]}. GALAT: "
+                     + "; ".join(o for i, o in enumerate(q["options"]) if i != q["sahi"]) + f". KYUN: {q['kyun']}" for q in banao(model))
