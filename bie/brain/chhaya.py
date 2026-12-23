@@ -66,7 +66,12 @@ def _key(text: str) -> str:
 
 
 def films(kosh: dict, parts: dict) -> dict:
-    """{film id: ``bie.line-tags/1``} from a heading's kosh (vastu-kosh and worlds, once) and its lines file per film."""
+    """{film id: ``bie.line-tags/1``} from a heading's kosh (vastu-kosh and worlds, once) and its lines file per film. Each
+    thing carries the id it has in every output of BIE (``pehchaan``, register L.18), given by code."""
+    from . import pehchaan
+    ids = pehchaan.of_chhaya(kosh)
+    kosh = dict(kosh, vastu_kosh=[dict(v, id=ids[str(v.get("naam"))]) if isinstance(v, dict) and str(v.get("naam")) in ids else v
+                                  for v in kosh.get("vastu_kosh") or []])
     return {film: {"schema": sawaal.SCHEMA, "film": film, "heading": kosh.get("heading") or "",
                    "vastu_kosh": kosh.get("vastu_kosh") or [], "duniya": kosh.get("duniya") or [],
                    "lines": (part or {}).get("lines") or []}

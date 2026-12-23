@@ -145,6 +145,7 @@ def film_figures(film: dict, images: dict) -> dict:
 
 def player_data(sections: list, *, plan: dict, tint: str) -> dict:
     """The JSON the Living Book reads: pillars, and one section per question in plan order."""
+    from . import pehchaan                      # what each question's cards teach, by the ids its film and game use
     by_q = {s["qid"]: s for s in sections}
     pillars = []
     for pillar in plan.get("pillars") or []:
@@ -154,6 +155,7 @@ def player_data(sections: list, *, plan: dict, tint: str) -> dict:
                 s = by_q[q["id"]]
                 items.append({"qid": q["id"], "question": q.get("question"), "hook": q.get("hook"),
                               "notes": s.get("notes"), "figures": s.get("figures") or {},
+                              "cheezein": pehchaan.of_notes(s.get("notes") or {}),
                               "film": s.get("film_link", ""), "game": s.get("game_link", "")})
         if items:
             pillars.append({"id": pillar.get("id"), "title": pillar.get("title"), "line": pillar.get("line"), "items": items})

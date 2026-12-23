@@ -893,6 +893,8 @@ def code_form(work: Path, shadow: dict, question: dict, passed: dict | None = No
             shot["visual"]["image_prompt"] = said
     from bie.brain import naqsha                     # a diagram's names stand in its own boxes (rule N5)
     naqsha.write_names(film["shots"], lambda shot: worlds.get(chhaya_film.norm(shot["place"])))
+    from bie.brain import pehchaan                   # what the film shows, by the ids the game and the notes use too
+    film["cheezein"] = pehchaan.of_film(shadow)
     kept = None
     if passed is not None:                           # a passed film continued: only the shots its notes name change
         film, kept = chhaya_film.keep_shots(passed, film, again)

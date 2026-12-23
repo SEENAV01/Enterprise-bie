@@ -867,6 +867,8 @@ def build(form: dict, out_html: Path, *, assets: Path, voice_dir: Path | None = 
             L["d"] = L.get("d") or round(max(1.6, len((L.get("hi") or L["en"]).split()) * .42), 2)
     form["kit"] = _kit_subset(form)
     form["terms"] = _terms(form)
+    from . import pehchaan
+    form["cheezein"] = pehchaan.of_game(_game_terms(form))      # the game's things by the ids the film and the notes use
     if kicker is not None:
         form.setdefault("title_card", {})["kicker"] = kicker
     page = _page(form)

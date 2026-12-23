@@ -202,7 +202,7 @@ def run_tags(args, *, run=None, binary: str = "") -> dict:
     import vm_claude
     import vm_studio
     import chhaya_board
-    from bie.brain import chhaya, sawaal, studio_script
+    from bie.brain import chhaya, pehchaan, sawaal, studio_script
     run = run or subprocess.run
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
@@ -285,7 +285,8 @@ def run_tags(args, *, run=None, binary: str = "") -> dict:
                       "films": {f: {"title": (q.get("heading") or {}).get("title") or "", "lines": texts[f],
                                     "tags": tags_by_film[f]} for f, q in zip(films, questions) if f in tags_by_film},
                       "problems": problems, "jaan": chhaya.jaan(list(tags_by_film.values())),
-                      "almaari": chhaya.almaari(kosh), "naye": chhaya.naye(tags_by_film)}
+                      "almaari": chhaya.almaari(kosh), "naye": chhaya.naye(tags_by_film),
+                      "pehchaan": pehchaan.clashes(kosh)}         # one thing under two names, or a wrong structure: said
             (work / "chhaya.json").write_text(json.dumps(bundle, ensure_ascii=False, indent=1), encoding="utf-8")
             summary["jaan"] = bundle["jaan"]
         summary.update(status="ok" if not problems else "needs_fix", problems=problems, rounds=len(summary["steps"]),
