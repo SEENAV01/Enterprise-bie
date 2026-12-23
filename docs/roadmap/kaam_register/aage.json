@@ -21,7 +21,7 @@
    "Hissa 2 ke har kadam ke chhote kadam (ho gaya)",
    "335 baatein jo hui (haal ke saath), 32 demos, 183 libraries, 775 niyam har jagah se (ho gaya, PR #543)",
    "Har file aur har function (3,599) ki Hinglish line, VM kaam, kya deta, import se pakka kaun bulata (ho gaya)",
-   "Hissa 2 ke 104 kadam aur 360 chhote kadam: kaise use, kaise/kab call, kya hoga (ho gaya)",
+   "Hissa 2 ke 104 kadam aur 363 chhote kadam: kaise use, kaise/kab call, kya hoga (ho gaya)",
    "Poori chat ki chhaan-been: Navin claude.ai se data export de to script se sirf unke sandesh padhkar baaki baatein jodna — 2-3 ghante (Navin: export)"
   ],
   "ku": "Navin aur Claude har naye kaam se pehle page kholte hain; khoj se kaam, file ya function milta hai.",
@@ -30,54 +30,64 @@
   "kh": "Kuch bhi do baar nahi banta; 'yeh chhoot gaya' wali baat pehle pakdi jaati hai.",
   "kx": [
    [
-    "Ho chuka (register mein)",
-    "—",
-    "done"
+    "inv2/birth.py, blame.py, callers2.py ne git log/blame aur AST se nikala; register ke 'Function' tab mein",
+    "Ho chuka (22 Dec)",
+    "done",
+    1
    ],
    [
-    "Ho chuka (register mein)",
-    "—",
-    "done"
+    "inv2/pr_gist_*.py (har PR ki Hinglish line) + pr_closed.py; 'Samay-rekha' tab",
+    "Ho chuka (22 Dec)",
+    "done",
+    1
    ],
    [
-    "Ho chuka (register mein)",
-    "—",
-    "done"
+    "inv2/books_items.py ne 62 khake + SAB/TAIYAARI padhe; 'Kitaab ke item' tab",
+    "Ho chuka (22 Dec)",
+    "done",
+    1
    ],
    [
-    "Ho chuka (register mein)",
-    "—",
-    "done"
+    "inv2/artifacts_map.py + verdicts.py + astra.py; 'Faisle' tab",
+    "Ho chuka (22 Dec)",
+    "done",
+    1
    ],
    [
-    "Ho chuka (register mein)",
-    "—",
-    "done"
+    "inv2/oldbie.py ne purane packages ke import aur CI padhe; 'Purana BIE' tab",
+    "Ho chuka (22 Dec)",
+    "done",
+    1
    ],
    [
-    "Ho chuka (register mein)",
-    "—",
-    "done"
+    "inv2/h2_ks.py mein har kadam ke chhote kadam; 'Aage' tab",
+    "Ho chuka (22 Dec)",
+    "done",
+    1
    ],
    [
-    "GitHub PR (tests ke saath)",
-    "Kaam poora hone par",
-    "pr"
+    "inv2/baat_*.py, demos.py, libs.py, niyam_all.py; PR #543 se repo copy",
+    "Ho chuka (22 Dec; 23 Dec ko chat PDF se badha)",
+    "pr",
+    1
    ],
    [
-    "Ho chuka (register mein)",
-    "—",
-    "done"
+    "inv2/fn_hl_*.py (har function ki line), stages.py (VM kaam, kya deta), callers2.py (kaun bulata)",
+    "Ho chuka (22–23 Dec)",
+    "done",
+    1
    ],
    [
-    "Ho chuka (register mein)",
-    "—",
-    "done"
+    "inv2/ks_own.py (yeh file): har chhote kadam ka apna kaise/kab",
+    "Ho chuka (23 Dec)",
+    "done",
+    1
    ],
    [
-    "Page (artifact) ya docs/roadmap/KAAM_REGISTER.md; data kaam_register/*.json.",
-    "Har naye kaam ya faisle se pehle; har bade kaam ke baad taaza.",
-    "code"
+    "Chat ki PDF Navin ne 22 Dec ko di; 2,196 items ek-ek padh kar register se milaye (chatpdf/match_log)",
+    "Ho chuka (23 Dec); export ki zaroorat nahi rahi",
+    "code",
+    1
    ]
   ]
  },
@@ -105,19 +115,22 @@
   "kh": "Register kabhi purana nahi; nayi file bina likhe merge nahi hoti.",
   "kx": [
    [
-    "python -B tools/kaam_register.py (naya) → data; tests/test_kaam_register.py (naya) CI mein.",
-    "Har PR par (CI), aur merge ke baad main par.",
-    "code"
+    "inv2/build.py ko tools/kaam_register.py mein lana: repo ki files se hi data banaye (scratch par nirbhar nahi)",
+    "Register ke agle PR mein, ek baar",
+    "code",
+    1
    ],
    [
-    "Unit test (tests/…), `python -m unittest`; CI mein apne aap",
-    "Har PR par (CI), aur code badalne se pehle",
-    "test"
+    "tests/test_kaam_register.py: har bie/brain aur tools/*.py file kisi kaam (K…) ke neeche ho, warna test laal",
+    "Har PR par CI mein",
+    "test",
+    1
    ],
    [
-    "python -B tools/kaam_register.py (naya) → data; tests/test_kaam_register.py (naya) CI mein.",
-    "Har PR par (CI), aur merge ke baad main par.",
-    "code"
+    "Data file docs/roadmap/kaam_register/ mein rahe, taaki sirf-data PR fast lane (docs) se jaaye",
+    "Builder PR ke saath hi",
+    "code",
+    1
    ]
   ]
  },
@@ -146,24 +159,28 @@
   ],
   "kx": [
    [
-    "Navin khud karte hain (ya card par tap)",
-    "Jab Claude card bheje / kaam us mod par aaye",
-    "navin"
+    "hPanel → VPS → Manage → Browser terminal (tablet par Chrome)",
+    "Jab VM Claude job 'sign-in' par ruke, ya ~4 hafte baad",
+    "navin",
+    1
    ],
    [
-    "Navin khud karte hain (ya card par tap)",
-    "Jab Claude card bheje / kaam us mod par aaye",
-    "navin"
+    "Terminal mein logout ki ek line (Claude card mein deta hai); purana token hatata hai",
+    "Usi baithak mein, setup se pehle",
+    "navin",
+    1
    ],
    [
-    "Navin khud karte hain (ya card par tap)",
-    "Jab Claude card bheje / kaam us mod par aaye",
-    "navin"
+    "sudo bash /var/lib/bie/repo/deployment/codex-vm/bie-claude-setup → link alag Chrome window mein → login → lamba code copy karke terminal mein paste + Enter",
+    "Usi baithak mein; code jaldi expire hota hai",
+    "navin",
+    1
    ],
    [
-    "VM job (codex_vm se stage) ya local build",
-    "Code merge hone ke baad, ek baar",
-    "vm"
+    "Claude ek chhota tags job queue kare (tools/codex_vm.py) aur SUMMARY mein 'claude' kadam ka chalna dekhe",
+    "Navin ke 'sign-in ho gaya' likhne ke turant baad",
+    "vm",
+    1
    ]
   ]
  },
@@ -190,14 +207,16 @@
   "kh": "Kuch bhoola nahi jaata.",
   "kx": [
    [
-    "TaskList.",
-    "Har din ke shuru mein.",
-    "code"
+    "TaskList tool se saare khule task padhna, register ke 'Aage' tab se milana",
+    "Har din kaam shuru karte waqt",
+    "code",
+    1
    ],
    [
-    "TaskList.",
-    "Har din ke shuru mein.",
-    "code"
+    "Har task: ho gaya → completed; register mein hai → us kadam ka id likhna; bekaar → deleted",
+    "Usi waqt, suchi padhne ke baad",
+    "code",
+    1
    ]
   ]
  },
@@ -225,19 +244,22 @@
   "kh": "FR-1 hatta hai.",
   "kx": [
    [
-    "Section 18 browser gate.",
-    "Har PR.",
-    "code"
+    "gh api se Section 18 browser gate ke pichhle runs aur 'Section 18 browser failure' annotations ginna",
+    "Jab bhi gate laal ho; F-08 band hone tak",
+    "code",
+    1
    ],
    [
-    "Section 18 browser gate.",
-    "Har PR.",
-    "code"
+    "CDP_TIMEOUT / CDP_SOCKET_CLOSED ka asli kaaran (Chromium launch, port, timeout) chhote local repro se",
+    "Ginti ke baad",
+    "code",
+    1
    ],
    [
-    "GitHub PR (tests ke saath)",
-    "Kaam poora hone par",
-    "pr"
+    "Ek chhota PR jo kaaran theek kare; FR-1 rerun niyam phir hat sake",
+    "Kaaran milte hi",
+    "pr",
+    1
    ]
   ]
  },
@@ -268,34 +290,40 @@
   "kh": "Bade molecule ka dher nahi; shabd par shabd kam; bachcha cheez pehchanta hai.",
   "kx": [
    [
-    "Unit test (tests/…), `python -m unittest`; CI mein apne aap",
-    "Har PR par (CI), aur code badalne se pehle",
-    "test"
+    "tests/test_chhaya_film.py: 12.6b fixture mein 'acetyl CoA' wali split line par token banta hai, poora structure nahi",
+    "Code likhne se pehle (test pehle)",
+    "test",
+    1
    ],
    [
-    "chhaya_film.Writer (splitting/meeting/shown) → molecule_real.heavy_atoms (naya) → token drawing (naya); jagah.py budget.",
-    "Har heading ki film stage mein, jab line koi molecule dikhati hai.",
-    "code"
+    "chhaya_film.Writer: molecule_real.heavy_atoms(smiles) > had → token, warna structure",
+    "Film form banate waqt, har molecule wali line par",
+    "code",
+    1
    ],
    [
-    "chhaya_film.Writer (splitting/meeting/shown) → molecule_real.heavy_atoms (naya) → token drawing (naya); jagah.py budget.",
-    "Har heading ki film stage mein, jab line koi molecule dikhati hai.",
-    "code"
+    "Naya token chitra (rang + naam + formula) film_almaari ke formula SVG se",
+    "Usi PR mein",
+    "code",
+    1
    ],
    [
-    "chhaya_film.Writer (splitting/meeting/shown) → molecule_real.heavy_atoms (naya) → token drawing (naya); jagah.py budget.",
-    "Har heading ki film stage mein, jab line koi molecule dikhati hai.",
-    "code"
+    "jagah.py mein shot ka budget: ek shot mein kitne token/structure samaayen",
+    "Usi PR mein",
+    "code",
+    1
    ],
    [
-    "VM job (codex_vm se stage) ya local build",
-    "Code merge hone ke baad, ek baar",
-    "vm"
+    "Local: tools/vm_claude_film.py form_again 12.6 aur 12.2 ke purane plan par (₹0, AI nahi)",
+    "PR merge ke baad",
+    "vm",
+    1
    ],
    [
-    "VM job (codex_vm se stage) ya local build",
-    "Code merge hone ke baad, ek baar",
-    "vm"
+    "film_look ke frames khol kar Claude dekhe: CoA dher gaya?",
+    "Re-form ke turant baad",
+    "vm",
+    1
    ]
   ]
  },
@@ -324,24 +352,28 @@
   ],
   "kx": [
    [
-    "Unit test (tests/…), `python -m unittest`; CI mein apne aap",
-    "Har PR par (CI), aur code badalne se pehle",
-    "test"
+    "tests/test_chhaya_film.py: 12.6b mein 'fat toota' ke baad 'Fat molecule' label kisi baad ke frame mein nahi",
+    "Code se pehle",
+    "test",
+    1
    ],
    [
-    "chhaya_film.Writer.word_life ('consumed' ka ant, naya) → studio_film.finish_for_player.",
-    "Har film form mein, split/meeting wali line par.",
-    "code"
+    "chhaya_film.Writer.word_life: split/meeting ka input 'consumed' — uska shabd usi pal khatam",
+    "Film form mein, har split/meeting line par",
+    "code",
+    1
    ],
    [
-    "chhaya_film.Writer.word_life ('consumed' ka ant, naya) → studio_film.finish_for_player.",
-    "Har film form mein, split/meeting wali line par.",
-    "code"
+    "studio_film.finish_for_player: player ke liye label ka 'until' usi pal",
+    "Usi PR mein",
+    "code",
+    1
    ],
    [
-    "VM job (codex_vm se stage) ya local build",
-    "Code merge hone ke baad, ek baar",
-    "vm"
+    "12.6b/c ka local form_again + frames dekhna",
+    "PR merge ke baad",
+    "vm",
+    1
    ]
   ]
  },
@@ -370,24 +402,28 @@
   ],
   "kx": [
    [
-    "Unit test (tests/…), `python -m unittest`; CI mein apne aap",
-    "Har PR par (CI), aur code badalne se pehle",
-    "test"
+    "tests/test_chhaya_film.py: jo line ginti nahi bolti us par count card nahi banta",
+    "Code se pehle",
+    "test",
+    1
    ],
    [
-    "chhaya_film.Writer.count_cards (sharat naya).",
-    "Har film form mein, ginti wali line par.",
-    "code"
+    "Writer.count_cards: ginti ki jagah (hisaab) + line mein ginti ka shabd, dono hon tabhi card",
+    "Film form mein, ginti wali line par",
+    "code",
+    1
    ],
    [
-    "chhaya_film.Writer.count_cards (sharat naya).",
-    "Har film form mein, ginti wali line par.",
-    "code"
+    "Ek line mein ek kism ka ek hi counter, us jagah ke paas",
+    "Usi PR mein",
+    "code",
+    1
    ],
    [
-    "tools/passed_outputs.py check (pehle pass hue output)",
+    "python -B tools/passed_outputs.py (12.2 floors) + 12.6 form_again",
     "PR merge se pehle",
-    "regression"
+    "regression",
+    1
    ]
   ]
  },
@@ -416,24 +452,28 @@
   ],
   "kx": [
    [
-    "chhaya_film.Writer.came (hisaab/vastu-kosh se, naya) → studio_film.came_from; na mile to inset.",
-    "Har film form mein, jab koi cheez pehli baar aati hai.",
-    "code"
+    "film_faults ki 12.2 + 12.6 report ke 64 E4 cases ko teen kism mein baantna (pichhli line ka product / carrier / bahar se)",
+    "Code likhne se pehle, ek baar",
+    "code",
+    1
    ],
    [
-    "chhaya_film.Writer.came (hisaab/vastu-kosh se, naya) → studio_film.came_from; na mile to inset.",
-    "Har film form mein, jab koi cheez pehli baar aati hai.",
-    "code"
+    "Writer.came: molecule_hisaab ke 'pehle' aur vastu-kosh se batana ki cheez kahan se aayi",
+    "Film form mein, jab koi cheez pehli baar aati",
+    "code",
+    1
    ],
    [
-    "chhaya_film.Writer.came (hisaab/vastu-kosh se, naya) → studio_film.came_from; na mile to inset.",
-    "Har film form mein, jab koi cheez pehli baar aati hai.",
-    "code"
+    "Na mile to chhota inset 'pichhle kadam se' (studio_film.came_from)",
+    "Usi PR mein",
+    "code",
+    1
    ],
    [
-    "Unit test (tests/…), `python -m unittest`; CI mein apne aap",
-    "Har PR par (CI), aur code badalne se pehle",
-    "test"
+    "tests: 12.2 line 31 (ATP → ADP) ka 'kahan se'; floors golden, k18, b2 (passed_outputs.py)",
+    "PR merge se pehle",
+    "test",
+    1
    ]
   ]
  },
@@ -461,19 +501,22 @@
   ],
   "kx": [
    [
-    "studio_film.unspoken_move_problems (check) + chhaya_film.meeting (form).",
-    "Film form ke baad check; galti par form dobara.",
-    "code"
+    "62 E8 cases padh kar ginna: kitne meeting ke input the",
+    "Code se pehle",
+    "code",
+    1
    ],
    [
-    "studio_film.unspoken_move_problems (check) + chhaya_film.meeting (form).",
-    "Film form ke baad check; galti par form dobara.",
-    "code"
+    "studio_film.unspoken_move_problems: line 'jud kar' kahe to input ki chaal 'bina bole' nahi ginni",
+    "Film form ke baad check mein",
+    "code",
+    1
    ],
    [
-    "Unit test (tests/…), `python -m unittest`; CI mein apne aap",
-    "Har PR par (CI), aur code badalne se pehle",
-    "test"
+    "tests + 12.2/12.6 ki report dobara ginna (film_faults)",
+    "PR merge se pehle",
+    "test",
+    1
    ]
   ]
  },
@@ -502,24 +545,28 @@
   ],
   "kx": [
    [
-    "chhaya_film.Writer.alive / camera; studio_film.still_line_problems (check).",
-    "Har film form mein, lambi line par.",
-    "code"
+    "66 A5 cases: line kitni lambi, kitne naye naam (film_faults report se)",
+    "Code se pehle",
+    "code",
+    1
    ],
    [
-    "chhaya_film.Writer.alive / camera; studio_film.still_line_problems (check).",
-    "Har film form mein, lambi line par.",
-    "code"
+    "Writer.alive: lambi line mein har naye naam par roshni ya word card",
+    "Film form mein, lambi line par",
+    "code",
+    1
    ],
    [
-    "chhaya_film.Writer.alive / camera; studio_film.still_line_problems (check).",
-    "Har film form mein, lambi line par.",
-    "code"
+    "studio_film.still_line_problems: 'still' tabhi theek jab line kuch naya na laaye",
+    "Usi PR mein",
+    "code",
+    1
    ],
    [
-    "Unit test (tests/…), `python -m unittest`; CI mein apne aap",
-    "Har PR par (CI), aur code badalne se pehle",
-    "test"
+    "tests + film_look frames",
+    "PR merge se pehle",
+    "test",
+    1
    ]
   ]
  },
@@ -547,19 +594,22 @@
   ],
   "kx": [
    [
-    "jagah.py (placement) + chhaya_film.keep_words_off_roads.",
-    "Har film form mein, har shot ki jagah tay karte waqt.",
-    "code"
+    "jagah.py: chalti cheez ke raaste aur tags ke dibbe placement mein (react ke raaste bhi)",
+    "Har shot ki jagah tay karte waqt",
+    "code",
+    1
    ],
    [
-    "jagah.py (placement) + chhaya_film.keep_words_off_roads.",
-    "Har film form mein, har shot ki jagah tay karte waqt.",
-    "code"
+    "chhaya_film.keep_words_off_roads: meeting ke raaston par bhi shabd na girein",
+    "Usi PR mein",
+    "code",
+    1
    ],
    [
-    "Unit test (tests/…), `python -m unittest`; CI mein apne aap",
-    "Har PR par (CI), aur code badalne se pehle",
-    "test"
+    "tests/test_jagah.py: label-ke-neeche aur shabd-par-shabd ke 5-5 cases",
+    "PR merge se pehle",
+    "test",
+    1
    ]
   ]
  },
@@ -587,19 +637,22 @@
   ],
   "kx": [
    [
-    "studio_film.problems (move what) + screen_problems (MAX_KINDS).",
-    "Film form ke baad, film check mein.",
-    "code"
+    "studio_film.problems: take_molecules ki cheez ko moves ke 'what' mein ginna (kit se bahar pakde)",
+    "Film check mein",
+    "code",
+    1
    ],
    [
-    "studio_film.problems (move what) + screen_problems (MAX_KINDS).",
-    "Film form ke baad, film check mein.",
-    "code"
+    "screen_problems (MAX_KINDS): ek line mein 5+ kism → kadam-dar-kadam dikhane ka sandesh",
+    "Film check mein",
+    "code",
+    1
    ],
    [
-    "Unit test (tests/…), `python -m unittest`; CI mein apne aap",
-    "Har PR par (CI), aur code badalne se pehle",
-    "test"
+    "Tests (dono checks)",
+    "PR merge se pehle",
+    "test",
+    1
    ]
   ]
  },
@@ -627,19 +680,22 @@
   ],
   "kx": [
    [
-    "bie-scene-planner skill (niyam) + studio_film.picture_problems (check).",
-    "Film yojana likhte waqt; tasveer aane ke baad check.",
-    "code"
+    "bie-scene-planner skill mein niyam: molecule wali line → close-up/structural tasveer maango",
+    "Skill PR mein; har film yojana usi se",
+    "code",
+    1
    ],
    [
-    "bie-scene-planner skill (niyam) + studio_film.picture_problems (check).",
-    "Film yojana likhte waqt; tasveer aane ke baad check.",
-    "code"
+    "studio_film.picture_problems: tasveer line ke level ki nahi to laal",
+    "Tasveer aane ke baad check mein",
+    "code",
+    1
    ],
    [
-    "Unit test (tests/…), `python -m unittest`; CI mein apne aap",
-    "Har PR par (CI), aur code badalne se pehle",
-    "test"
+    "Test",
+    "PR merge se pehle",
+    "test",
+    1
    ]
   ]
  },
@@ -667,19 +723,22 @@
   ],
   "kx": [
    [
-    "Page/player file (BIE ka code banata)",
-    "Jab us kaam ka output bane",
-    "page"
+    "studio_tall.html: khade phone par line todna (lambi line do pankti)",
+    "Film page khulte waqt (player)",
+    "page",
+    1
    ],
    [
-    "studio_tall.html (naya roop) + film_look contrast naap.",
-    "Film page khulte waqt (player); film look jaanch mein (naap).",
-    "code"
+    "film_look: shabd aur zameen ka contrast naap; kam ho to halo/card khud",
+    "Film look jaanch mein",
+    "code",
+    1
    ],
    [
-    "Unit test (tests/…), `python -m unittest`; CI mein apne aap",
-    "Har PR par (CI), aur code badalne se pehle",
-    "test"
+    "tests/test_film_look.py + ek film ka look",
+    "PR merge se pehle",
+    "test",
+    1
    ]
   ]
  },
@@ -708,24 +767,28 @@
   ],
   "kx": [
    [
-    "VM job (codex_vm se stage) ya local build",
-    "Code merge hone ke baad, ek baar",
-    "vm"
+    "tools/codex_vm.py se w12a–g job (stage film, form_again, mp4:false)",
+    "Charan 1 ke PR merge hone ke baad",
+    "vm",
+    1
    ],
    [
-    "VM job (codex_vm se stage) ya local build",
-    "Code merge hone ke baad, ek baar",
-    "vm"
+    "VM ke do workers khud chalate (vm_claude_film); Claude sirf SUMMARY dekhe",
+    "Queue ke baad, ~2.5 ghante",
+    "vm",
+    1
    ],
    [
-    "VM job: stage film, form_again (codex_vm → vm_claude_film).",
-    "Charan 1 ke code PR merge hone ke baad.",
-    "code"
+    "Claude har film ka for_navin list + frames khol kar dekhe",
+    "Jobs khatam hote hi",
+    "code",
+    1
    ],
    [
-    "VM job (codex_vm se stage) ya local build",
-    "Code merge hone ke baad, ek baar",
-    "vm"
+    "Sirf Navin ko dikhane wali filmon ka MP4 (job field mp4:true)",
+    "Claude ki jaanch paas hone ke baad",
+    "vm",
+    1
    ]
   ]
  },
@@ -753,19 +816,22 @@
   ],
   "kx": [
    [
-    "VM job (codex_vm se stage) ya local build",
-    "Code merge hone ke baad, ek baar",
-    "vm"
+    "12.3 ya 12.4.1 chunna; script na ho to pehle script job, phir tags job (codex_vm)",
+    "12.6 ki jaanch ke baad",
+    "vm",
+    1
    ],
    [
-    "VM job (codex_vm se stage) ya local build",
-    "Code merge hone ke baad, ek baar",
-    "vm"
+    "VM tags + film jobs bina code badle (anjaan heading ka saaf naap)",
+    "Usi din",
+    "vm",
+    1
    ],
    [
-    "VM jobs: tags phir film (12.3 ya 12.4.1).",
-    "12.6 ke baad.",
-    "code"
+    "film_faults se do number (galti/line, kism) + 12.6 se tulna ki table",
+    "Jobs ke baad",
+    "code",
+    1
    ]
   ]
  },
@@ -794,24 +860,28 @@
   ],
   "kx": [
    [
-    "Artifact page (review) + decision card.",
-    "1.11 aur 1.12 ke baad.",
-    "code"
+    "Artifact page: MP4 + for_navin list ek jagah",
+    "1.11 aur 1.12 ke baad",
+    "code",
+    1
    ],
    [
-    "Artifact page (review) + decision card.",
-    "1.11 aur 1.12 ke baad.",
-    "code"
+    "Golden ho to blind A/B page (naam chhupa, TG-4)",
+    "Usi page ke saath",
+    "code",
+    1
    ],
    [
-    "Navin khud karte hain (ya card par tap)",
-    "Jab Claude card bheje / kaam us mod par aaye",
-    "navin"
+    "Navin tablet par dekhte hain; card par verdict",
+    "Page bhejne ke baad, Navin ke samay par",
+    "navin",
+    1
    ],
    [
-    "Docs PR (0 checks, turant merge)",
-    "Kaam ya verdict ke saath hi",
-    "docs"
+    "Verdict NIYAM.md/STATUS.md mein docs PR",
+    "Verdict aate hi",
+    "docs",
+    1
    ]
   ]
  },
@@ -840,24 +910,28 @@
   ],
   "kx": [
    [
-    "molecule_hisaab + studio_script (look_again) check.",
-    "Script/tags likhne ke turant baad, self-check mein.",
-    "code"
+    "molecule_hisaab: har line ke hisaab ke 'pehle' molecules ki suchi",
+    "Tags likhne ke turant baad (self-check)",
+    "code",
+    1
    ],
    [
-    "molecule_hisaab + studio_script (look_again) check.",
-    "Script/tags likhne ke turant baad, self-check mein.",
-    "code"
+    "studio_script.look_again: script ke pichhle text mein naam ya synonym dhoondhna",
+    "Usi self-check mein",
+    "code",
+    1
    ],
    [
-    "molecule_hisaab + studio_script (look_again) check.",
-    "Script/tags likhne ke turant baad, self-check mein.",
-    "code"
+    "Writer ko sandesh 'X kahan se aaya, bolo' (vm_claude self-check ka hissa)",
+    "Self-check mein chhoota mile to",
+    "code",
+    1
    ],
    [
-    "molecule_hisaab + studio_script (look_again) check.",
-    "Script/tags likhne ke turant baad, self-check mein.",
-    "code"
+    "12.2/12.6 par suchi + ek line jaan-boojh kar hata kar test ki pakde",
+    "PR merge se pehle",
+    "code",
+    1
    ]
   ]
  },
@@ -885,19 +959,22 @@
   "kh": "Kitaab se juda, sahi chitra.",
   "kx": [
    [
-    "reading.figures → crop (naya).",
-    "Film yojana mein jab line kitaab ki chitra maange.",
-    "code"
+    "reading.py figures ke box (page par chitra ki jagah)",
+    "Kitaab padhne ke stage mein",
+    "code",
+    1
    ],
    [
-    "reading.figures → crop (naya).",
-    "Film yojana mein jab line kitaab ki chitra maange.",
-    "code"
+    "Line ke shabd (label) se chitra ka sahi hissa kaatna (naya crop)",
+    "Film yojana mein jab line kitaab ki chitra maange",
+    "code",
+    1
    ],
    [
-    "Unit test (tests/…), `python -m unittest`; CI mein apne aap",
-    "Har PR par (CI), aur code badalne se pehle",
-    "test"
+    "Test + 12.6 Figure par dekhna",
+    "PR merge se pehle",
+    "test",
+    1
    ]
   ]
  },
@@ -925,19 +1002,22 @@
   "kh": "Tasveer pehli baar mein sahi.",
   "kx": [
    [
-    "chhaya_board sketch → vm_image (sketch ke saath, naya).",
-    "Film stage mein, tasveer maangne se pehle.",
-    "code"
+    "chhaya_board par sketch form (dibbe, teer, naam) jo planner bhare",
+    "Film stage mein, tasveer maangne se pehle",
+    "code",
+    1
    ],
    [
-    "chhaya_board sketch → vm_image (sketch ke saath, naya).",
-    "Film stage mein, tasveer maangne se pehle.",
-    "code"
+    "tools/vm_image.py ko sketch saath dena (Codex usi dhaanche par tasveer banaye)",
+    "Usi stage mein",
+    "code",
+    1
    ],
    [
-    "chhaya_board sketch → vm_image (sketch ke saath, naya).",
-    "Film stage mein, tasveer maangne se pehle.",
-    "code"
+    "aankh se milan: bani tasveer sketch ke hisson se mili?",
+    "Tasveer aane ke baad",
+    "code",
+    1
    ]
   ]
  },
@@ -966,24 +1046,28 @@
   ],
   "kx": [
    [
-    "sawaal_suchi.json (naye fields) + skill + studio_script checks.",
-    "Har heading ki script/tags stage mein.",
-    "code"
+    "sawaal_suchi.json ke naye khaane ki suchi (hisaab, model ke hisse, conditions, prerequisites, galatfahmi, exam)",
+    "Charan 2 shuru hote hi",
+    "code",
+    1
    ],
    [
-    "sawaal_suchi.json (naye fields) + skill + studio_script checks.",
-    "Har heading ki script/tags stage mein.",
-    "code"
+    "Claude ka 12.4.2 namuna (labelled demo) un khaanon ke saath",
+    "Field-suchi ke baad",
+    "code",
+    1
    ],
    [
-    "Navin khud karte hain (ya card par tap)",
-    "Jab Claude card bheje / kaam us mod par aaye",
-    "navin"
+    "Navin ka verdict card par",
+    "Namuna bhejne ke baad",
+    "navin",
+    1
    ],
    [
-    "VM job (codex_vm se stage) ya local build",
-    "Code merge hone ke baad, ek baar",
-    "vm"
+    "bie-script-writer skill + sawaal_suchi.json mein khaane; VM script job 12.4.2 par",
+    "Verdict 'haan' ke baad",
+    "vm",
+    1
    ]
   ]
  },
@@ -1013,29 +1097,34 @@
   ],
   "kx": [
    [
-    "bie/brain/saancha/ (naya) + gyaan.py + hisaab.py + molecule_real.",
-    "Film/game/notes jab 12.4.2 (ya membrane wali heading) banaye.",
-    "code"
+    "12.4.2 ki kitaab lines (reading) + science srot suchi (Campbell, NCERT)",
+    "Charan 2 mein pehla kaam",
+    "code",
+    1
    ],
    [
-    "bie/brain/saancha/ (naya) + gyaan.py + hisaab.py + molecule_real.",
-    "Film/game/notes jab 12.4.2 (ya membrane wali heading) banaye.",
-    "code"
+    "bie/brain/saancha/ (naya): complexes I–IV, UQ, cyt c, H⁺, O₂, ATP synthase ka data",
+    "Usi hafte",
+    "code",
+    1
    ],
    [
-    "bie/brain/saancha/ (naya) + gyaan.py + hisaab.py + molecule_real.",
-    "Film/game/notes jab 12.4.2 (ya membrane wali heading) banaye.",
-    "code"
+    "hisaab.py niyam (electron, H⁺, ATP ginti) + gyaan.py se sach jaanch",
+    "Model data ke baad",
+    "code",
+    1
    ],
    [
-    "bie/brain/saancha/ (naya) + gyaan.py + hisaab.py + molecule_real.",
-    "Film/game/notes jab 12.4.2 (ya membrane wali heading) banaye.",
-    "code"
+    "Mutation tests: galat niyam daal kar test laal hona chahiye",
+    "PR merge se pehle",
+    "code",
+    1
    ],
    [
-    "Navin khud karte hain (ya card par tap)",
-    "Jab Claude card bheje / kaam us mod par aaye",
-    "navin"
+    "Navin ka verdict (model page dekh kar)",
+    "Tests ke baad",
+    "navin",
+    1
    ]
   ]
  },
@@ -1064,24 +1153,28 @@
   ],
   "kx": [
    [
-    "chhaya_film + saancha + studio_player (andar jao, naya).",
-    "Film stage mein, saancha wali heading par.",
-    "code"
+    "chhaya_film: saancha ke events se film form, har chaal ka kaaran saath",
+    "Saancha bante hi",
+    "code",
+    1
    ],
    [
-    "chhaya_film + saancha + studio_player (andar jao, naya).",
-    "Film stage mein, saancha wali heading par.",
-    "code"
+    "studio_player.html: tap par 'andar jao' (saancha se andar ka drishya)",
+    "Usi PR ya agle mein",
+    "code",
+    1
    ],
    [
-    "Navin khud karte hain (ya card par tap)",
-    "Jab Claude card bheje / kaam us mod par aaye",
-    "navin"
+    "Awaaz ka engine Navin chunein (card)",
+    "Film form ke baad",
+    "navin",
+    1
    ],
    [
-    "chhaya_film + saancha + studio_player (andar jao, naya).",
-    "Film stage mein, saancha wali heading par.",
-    "code"
+    "Claude ka namuna, phir BIE ka job, blind A/B page",
+    "Andar jao ke baad",
+    "code",
+    1
    ]
   ]
  },
@@ -1109,19 +1202,22 @@
   ],
   "kx": [
    [
-    "khel.py + khel player + saancha.",
-    "Khel stage mein.",
-    "code"
+    "khel.py: saancha ki conditions (O₂ hatao, poison) khel ke round mein",
+    "Saancha ke baad",
+    "code",
+    1
    ],
    [
-    "khel.py + khel player + saancha.",
-    "Khel stage mein.",
-    "code"
+    "Khel player mein 'pehle andaaza, phir chalao' (kh6 ka tareeka)",
+    "Usi PR mein",
+    "code",
+    1
    ],
    [
-    "khel.py + khel player + saancha.",
-    "Khel stage mein.",
-    "code"
+    "tools/khel_play.py play-test + Navin verdict",
+    "PR ke baad",
+    "code",
+    1
    ]
   ]
  },
@@ -1150,24 +1246,28 @@
   ],
   "kx": [
    [
-    "studio_book.py + studio_book_player.html (naya roop).",
-    "Chapter ki filmon ke baad, studio book job mein.",
-    "code"
+    "studio_book.py: Campbell ke 10 blocks ka form",
+    "Filmon ke baad",
+    "code",
+    1
    ],
    [
-    "Page/player file (BIE ka code banata)",
-    "Jab us kaam ka output bane",
-    "page"
+    "studio_book_player.html mein naye blocks",
+    "Form ke baad",
+    "page",
+    1
    ],
    [
-    "studio_book.py + studio_book_player.html (naya roop).",
-    "Chapter ki filmon ke baad, studio book job mein.",
-    "code"
+    "12.4.2 par namuna + Navin verdict",
+    "Player ke baad",
+    "code",
+    1
    ],
    [
-    "studio_book.py + studio_book_player.html (naya roop).",
-    "Chapter ki filmon ke baad, studio book job mein.",
-    "code"
+    "BIE writer (VM) ko form dena: studio book job khud bhare",
+    "Verdict ke baad",
+    "code",
+    1
    ]
   ]
  },
@@ -1195,19 +1295,22 @@
   ],
   "kx": [
    [
-    "studio_player (tap) + saancha model + script ki why-how chain.",
-    "Jab bachcha kisi cheez par tap kare.",
-    "code"
+    "studio_player.html: tap par cheez ka naam aur id (vastu-kosh)",
+    "Charan 2 mein, film player ke saath",
+    "code",
+    1
    ],
    [
-    "studio_player (tap) + saancha model + script ki why-how chain.",
-    "Jab bachcha kisi cheez par tap kare.",
-    "code"
+    "Level 2: doubt par film ruke, saancha se agla kadam dikhe",
+    "Level 1 ke baad",
+    "code",
+    1
    ],
    [
-    "studio_player (tap) + saancha model + script ki why-how chain.",
-    "Jab bachcha kisi cheez par tap kare.",
-    "code"
+    "Doubt register: tap aur sawaal data bank mein (sahmati ke saath)",
+    "Level 2 ke saath",
+    "code",
+    1
    ]
   ]
  },
@@ -1236,24 +1339,28 @@
   ],
   "kx": [
    [
-    "studio_dub + studio_voice + studio_film timing.",
-    "Heading ke pass hone ke baad, dub job mein.",
-    "code"
+    "studio_dub: script aur labels doosri bhasha mein",
+    "Heading paas hone ke baad",
+    "code",
+    1
    ],
    [
-    "studio_dub + studio_voice + studio_film timing.",
-    "Heading ke pass hone ke baad, dub job mein.",
-    "code"
+    "studio_film timing dobara (doosri bhasha ki lambai se)",
+    "Dub ke baad",
+    "code",
+    1
    ],
    [
-    "VM job (codex_vm se stage) ya local build",
-    "Code merge hone ke baad, ek baar",
-    "vm"
+    "VM voice job (studio_voice) + subtitles",
+    "Timing ke baad",
+    "vm",
+    1
    ],
    [
-    "studio_dub + studio_voice + studio_film timing.",
-    "Heading ke pass hone ke baad, dub job mein.",
-    "code"
+    "Navin verdict card par",
+    "Awaaz ke baad",
+    "code",
+    1
    ]
   ]
  },
@@ -1281,19 +1388,22 @@
   ],
   "kx": [
    [
-    "studio_pyq + pyq_* + khel (challenge).",
-    "Heading ke baad pyq job mein; khel challenge mein.",
-    "code"
+    "studio_pyq: NEET/board pattern ke sawaal ka form",
+    "Heading ke baad",
+    "code",
+    1
    ],
    [
-    "studio_pyq + pyq_* + khel (challenge).",
-    "Heading ke baad pyq job mein; khel challenge mein.",
-    "code"
+    "pyq_models / pyq_math se jawab code se jaanchna",
+    "Form ke saath",
+    "code",
+    1
    ],
    [
-    "studio_pyq + pyq_* + khel (challenge).",
-    "Heading ke baad pyq job mein; khel challenge mein.",
-    "code"
+    "Galat options galatfahmi bank se",
+    "Jaanch ke baad",
+    "code",
+    1
    ]
   ]
  },
@@ -1321,19 +1431,22 @@
   ],
   "kx": [
    [
-    "VM stages (script, tags, film, khel, studio).",
-    "Charan 2 ke ant mein, ek heading par poori raah.",
-    "code"
+    "Har namune ke baad uska VM stage (script/tags/film/khel/studio) chalana",
+    "Har namune ke Navin verdict ke baad",
+    "code",
+    1
    ],
    [
-    "VM stages (script, tags, film, khel, studio).",
-    "Charan 2 ke ant mein, ek heading par poori raah.",
-    "code"
+    "Blind A/B: BIE ka output vs Claude ka namuna",
+    "Stage ke baad",
+    "code",
+    1
    ],
    [
-    "GitHub PR (tests ke saath)",
-    "Kaam poora hone par",
-    "pr"
+    "Jo farak mila uska seekh → BIE PR",
+    "A/B ke baad",
+    "pr",
+    1
    ]
   ]
  },
@@ -1363,29 +1476,34 @@
   "kh": "'Kyon aur kaise' script aur chhaya dono mein; Navin ki 22 Dec ki baat poori.",
   "kx": [
    [
-    "sawaal_suchi.json (field naya) → vm_claude_tags → molecule_hisaab → studio_script checks.",
-    "Tags stage mein har heading par.",
-    "code"
+    "sawaal_suchi.json mein 'kyun-kaise' field (bie.sawaal 1.7)",
+    "Charan 2 shuru",
+    "code",
+    1
    ],
    [
-    "sawaal_suchi.json (field naya) → vm_claude_tags → molecule_hisaab → studio_script checks.",
-    "Tags stage mein har heading par.",
-    "code"
+    "Claude ka 12.2 ki 10 lines par namuna (demo)",
+    "Field ke baad",
+    "code",
+    1
    ],
    [
-    "sawaal_suchi.json (field naya) → vm_claude_tags → molecule_hisaab → studio_script checks.",
-    "Tags stage mein har heading par.",
-    "code"
+    "tools/vm_claude_tags.py ka task + example",
+    "Namune ke baad",
+    "code",
+    1
    ],
    [
-    "sawaal_suchi.json (field naya) → vm_claude_tags → molecule_hisaab → studio_script checks.",
-    "Tags stage mein har heading par.",
-    "code"
+    "molecule_hisaab check: har judna/badlaav ke input ka 'kahan se'",
+    "Tags stage ke baad",
+    "code",
+    1
    ],
    [
-    "sawaal_suchi.json (field naya) → vm_claude_tags → molecule_hisaab → studio_script checks.",
-    "Tags stage mein har heading par.",
-    "code"
+    "12.4.2 par BIE ka tags job",
+    "Check ke baad",
+    "code",
+    1
    ]
   ]
  },
@@ -1413,19 +1531,22 @@
   ],
   "kx": [
    [
-    "chhaya_film.by_hisaab (unsaid ko layer mein, naya) + studio_player (tap).",
-    "Film form mein; bachcha tap kare tab dikhe.",
-    "code"
+    "chhaya_film.by_hisaab: na bola hisaab tap-layer mein",
+    "Film form mein",
+    "code",
+    1
    ],
    [
-    "Page/player file (BIE ka code banata)",
-    "Jab us kaam ka output bane",
-    "page"
+    "studio_player.html: tap → chhota drishya → wapas",
+    "Layer ke baad",
+    "page",
+    1
    ],
    [
-    "chhaya_film.by_hisaab (unsaid ko layer mein, naya) + studio_player (tap).",
-    "Film form mein; bachcha tap kare tab dikhe.",
-    "code"
+    "12.2 line 31 (ATP → ADP) par test",
+    "PR merge se pehle",
+    "code",
+    1
    ]
   ]
  },
@@ -1454,24 +1575,28 @@
   "kh": "Notes BIE khud banata hai.",
   "kx": [
    [
-    "Page/player file (BIE ka code banata)",
-    "Jab us kaam ka output bane",
-    "page"
+    "Navin se poochh kar page ka dhaancha (card)",
+    "Filmon ke baad",
+    "page",
+    1
    ],
    [
-    "studio_book (naya form) → studio_book_player.html.",
-    "Heading ki film ke baad, studio book job.",
-    "code"
+    "studio_book.py mein naya form",
+    "Dhaancha tay hone par",
+    "code",
+    1
    ],
    [
-    "Page/player file (BIE ka code banata)",
-    "Jab us kaam ka output bane",
-    "page"
+    "studio_book_player.html",
+    "Form ke baad",
+    "page",
+    1
    ],
    [
-    "studio_book (naya form) → studio_book_player.html.",
-    "Heading ki film ke baad, studio book job.",
-    "code"
+    "12.6 par studio book job (VM)",
+    "Player ke baad",
+    "code",
+    1
    ]
   ]
  },
@@ -1499,19 +1624,22 @@
   "kh": "Verdict tez aur saaf.",
   "kx": [
    [
-    "python -B tools/heading_page.py <run> (naya).",
-    "Har heading ke ant mein.",
-    "code"
+    "tools/heading_page.py (naya): run folder se script, film, khel, notes, naap ikattha",
+    "Har heading ke ant mein",
+    "code",
+    1
    ],
    [
-    "Page/player file (BIE ka code banata)",
-    "Jab us kaam ka output bane",
-    "page"
+    "Ek HTML page (artifact)",
+    "Data ke baad",
+    "page",
+    1
    ],
    [
-    "python -B tools/heading_page.py <run> (naya).",
-    "Har heading ke ant mein.",
-    "code"
+    "12.6 par pehla page",
+    "Page ke baad",
+    "code",
+    1
    ]
   ]
  },
@@ -1539,19 +1667,22 @@
   "kh": "Galat-fehmi pehle hi tootti hai.",
   "kx": [
    [
-    "sawaal_suchi (contrast field, naya) → chhaya_film.",
-    "Tags stage mein.",
-    "code"
+    "sawaal_suchi.json mein 'contrast' (kyon nahi) field",
+    "Tags stage ke liye",
+    "code",
+    1
    ],
    [
-    "sawaal_suchi (contrast field, naya) → chhaya_film.",
-    "Tags stage mein.",
-    "code"
+    "bie-script-writer skill mein niyam",
+    "Field ke saath",
+    "code",
+    1
    ],
    [
-    "Unit test (tests/…), `python -m unittest`; CI mein apne aap",
-    "Har PR par (CI), aur code badalne se pehle",
-    "test"
+    "tests/test_studio_script.py (gold namuna paas rahe)",
+    "PR merge se pehle",
+    "test",
+    1
    ]
   ]
  },
@@ -1579,19 +1710,22 @@
   "kh": "AI review sasta aur kam.",
   "kx": [
    [
-    "studio_student (code layer, naya).",
-    "Review job se pehle.",
-    "code"
+    "studio_student mein code ki parat: aasaan galtiyan pehle code pakde",
+    "Review job se pehle",
+    "code",
+    1
    ],
    [
-    "studio_student (code layer, naya).",
-    "Review job se pehle.",
-    "code"
+    "Report: code ne kya pakda, AI ko kya bheja",
+    "Usi job mein",
+    "code",
+    1
    ],
    [
-    "Unit test (tests/…), `python -m unittest`; CI mein apne aap",
-    "Har PR par (CI), aur code badalne se pehle",
-    "test"
+    "tests/test_studio_student.py",
+    "PR merge se pehle",
+    "test",
+    1
    ]
   ]
  },
@@ -1621,29 +1755,34 @@
   ],
   "kx": [
    [
-    "tools/vm_claude.py (lean mode).",
-    "Har script job par.",
-    "code"
+    "12.4.1 ke lean run (SEEKH 21 Dec) ki kamiyan suchi",
+    "Lean ko majboot karne se pehle",
+    "code",
+    1
    ],
    [
-    "tools/vm_claude.py (lean mode).",
-    "Har script job par.",
-    "code"
+    "tools/vm_claude.py lean mode: teacher brief + jaanch theek",
+    "Kamiyon ke baad",
+    "code",
+    1
    ],
    [
-    "VM job (codex_vm se stage) ya local build",
-    "Code merge hone ke baad, ek baar",
-    "vm"
+    "4–6 nayi headings par blind (VM ~25 min har ek)",
+    "Code ke baad",
+    "vm",
+    1
    ],
    [
-    "tools/vm_claude.py (lean mode).",
-    "Har script job par.",
-    "code"
+    "Bahari science jaanch (Gemini/ChatGPT review, Navin bhejenge)",
+    "Blind ke saath",
+    "code",
+    1
    ],
    [
-    "Navin khud karte hain (ya card par tap)",
-    "Jab Claude card bheje / kaam us mod par aaye",
-    "navin"
+    "Navin ki haan → lean production default (job field)",
+    "Naap aur review ke baad",
+    "navin",
+    1
    ]
   ]
  },
@@ -1671,19 +1810,22 @@
   ],
   "kx": [
    [
-    "vm_claude_film.plan_task / command.",
-    "Har film job par.",
-    "code"
+    "vm_claude_film.plan_task: formats aur maps maker ke message mein pehle se",
+    "Agle film PR mein",
+    "code",
+    1
    ],
    [
-    "VM job (codex_vm se stage) ya local build",
-    "Code merge hone ke baad, ek baar",
-    "vm"
+    "Ek heading par plan + place ke token naapna (SUMMARY turn_log)",
+    "PR merge ke baad",
+    "vm",
+    1
    ],
    [
-    "vm_claude_film.plan_task / command.",
-    "Har film job par.",
-    "code"
+    "Turn log se pehle-baad ka farak",
+    "Naap ke baad",
+    "code",
+    1
    ]
   ]
  },
@@ -1711,19 +1853,22 @@
   ],
   "kx": [
    [
-    "vm_claude_khel + khel_play + khel_eye_test.",
-    "Har khel job par.",
-    "code"
+    "vm_claude_khel ki pichhli runs: khel_play/khel_eye_test kya pakadte, AI review kya",
+    "Khel ke agle kaam se pehle",
+    "code",
+    1
    ],
    [
-    "vm_claude_khel + khel_play + khel_eye_test.",
-    "Har khel job par.",
-    "code"
+    "AI review sirf nayi kism ki galti par",
+    "Ginti ke baad",
+    "code",
+    1
    ],
    [
-    "VM job (codex_vm se stage) ya local build",
-    "Code merge hone ke baad, ek baar",
-    "vm"
+    "Ek khel par review 0 ka VM job",
+    "Code ke baad",
+    "vm",
+    1
    ]
   ]
  },
@@ -1751,19 +1896,22 @@
   ],
   "kx": [
    [
-    "Unit test (tests/…), `python -m unittest`; CI mein apne aap",
-    "Har PR par (CI), aur code badalne se pehle",
-    "test"
+    "Test jobs mein mp4:false default (tests/test_film_render.py)",
+    "Ho chuka niyam (22 Dec); code mein pakka",
+    "test",
+    1
    ],
    [
-    "film_render.py (job field mp4).",
-    "Film ke ant mein, jab MP4 maanga.",
-    "code"
+    "tools/film_render.py: decode sirf naye shot par",
+    "Agle render PR mein",
+    "code",
+    1
    ],
    [
-    "film_render.py (job field mp4).",
-    "Film ke ant mein, jab MP4 maanga.",
-    "code"
+    "Ek film ka render samay pehle-baad",
+    "PR ke baad",
+    "code",
+    1
    ]
   ]
  },
@@ -1790,14 +1938,16 @@
   ],
   "kx": [
    [
-    "tools/istemal.py ya tools/naap.py (naya).",
-    "Har VM run ke ant mein.",
-    "code"
+    "tools/istemal.py SUMMARY se heading ke token, samay aur hafte ka %",
+    "Har VM run ke ant mein",
+    "code",
+    1
    ],
    [
-    "Page/player file (BIE ka code banata)",
-    "Jab us kaam ka output bane",
-    "page"
+    "Naap page (12.6 pehla)",
+    "Script ke baad",
+    "page",
+    1
    ]
   ]
  },
@@ -1826,24 +1976,28 @@
   ],
   "kx": [
    [
-    "tools/codex_vm.py (sutradhar, naya).",
-    "Jab Navin ek kitaab/chapter chalaane ko kahe.",
-    "code"
+    "tools/codex_vm.py sutradhar: kitaab → heading jobs ki suchi",
+    "Charan 3 mein",
+    "code",
+    1
    ],
    [
-    "tools/codex_vm.py (sutradhar, naya).",
-    "Jab Navin ek kitaab/chapter chalaane ko kahe.",
-    "code"
+    "Ek job khatam → agla queue, do workers",
+    "Suchi ke baad",
+    "code",
+    1
    ],
    [
-    "Navin khud karte hain (ya card par tap)",
-    "Jab Claude card bheje / kaam us mod par aaye",
-    "navin"
+    "VM runner badlaav hai, isliye security review aur Navin ki haan",
+    "Code ke baad, merge se pehle",
+    "navin",
+    1
    ],
    [
-    "VM job (codex_vm se stage) ya local build",
-    "Code merge hone ke baad, ek baar",
-    "vm"
+    "Ek chapter bina haath ke chala kar dekhna",
+    "Haan ke baad",
+    "vm",
+    1
    ]
   ]
  },
@@ -1871,19 +2025,22 @@
   ],
   "kx": [
    [
-    "tools/film_faults.py + studio_film checks.",
-    "Har galti dikhne ke baad (seekh → BIE).",
-    "code"
+    "Run ka problems.json + Claude ki aankh se nayi galti ki suchi",
+    "Har run ke baad",
+    "code",
+    1
    ],
    [
-    "tools/film_faults.py + studio_film checks.",
-    "Har galti dikhne ke baad (seekh → BIE).",
-    "code"
+    "tools/film_faults.py mein nayi kism + test (galat par pakde, golden par chup)",
+    "Usi din",
+    "code",
+    1
    ],
    [
-    "tools/film_faults.py + studio_film checks.",
-    "Har galti dikhne ke baad (seekh → BIE).",
-    "code"
+    "tools/passed_outputs.py floors dobara",
+    "PR merge se pehle",
+    "code",
+    1
    ]
   ]
  },
@@ -1911,19 +2068,22 @@
   ],
   "kx": [
    [
-    "molecule_hisaab.py + hisaab.py.",
-    "Tags stage ke baad.",
-    "code"
+    "molecule_hisaab: OPSIN (rasayan.py) se poora formula vs chhaya ka sutra",
+    "Tags stage ke baad",
+    "code",
+    1
    ],
    [
-    "molecule_hisaab.py + hisaab.py.",
-    "Tags stage ke baad.",
-    "code"
+    "Charge aur proton/electron ka hisaab barabar",
+    "Usi check mein",
+    "code",
+    1
    ],
    [
-    "molecule_hisaab.py + hisaab.py.",
-    "Tags stage ke baad.",
-    "code"
+    "ATP energy hisaab (kitna ATP bana)",
+    "Usi check mein",
+    "code",
+    1
    ]
   ]
  },
@@ -1951,19 +2111,22 @@
   ],
   "kx": [
    [
-    "saancha/ (naya) + gyaan.py.",
-    "Har naya saancha banne par.",
-    "code"
+    "Har saancha niyam ke saath srot (kitaab line, science)",
+    "Saancha bante waqt",
+    "code",
+    1
    ],
    [
-    "saancha/ (naya) + gyaan.py.",
-    "Har naya saancha banne par.",
-    "code"
+    "gyaan.py se sach jaanch",
+    "Srot ke baad",
+    "code",
+    1
    ],
    [
-    "saancha/ (naya) + gyaan.py.",
-    "Har naya saancha banne par.",
-    "code"
+    "Fact badle to us par bane outputs ki suchi (dobara banane ke liye)",
+    "Gyaan jaanch ke baad",
+    "code",
+    1
    ]
   ]
  },
@@ -1991,19 +2154,22 @@
   "kh": "Bola kuch, dikha kuch — band.",
   "kx": [
    [
-    "film_faults.spoken_vs_screen (naya).",
-    "Har film check mein.",
-    "code"
+    "Bole hue disha/rang shabdon ki suchi (bayein, upar, laal…)",
+    "Check likhne se pehle",
+    "code",
+    1
    ],
    [
-    "film_faults.spoken_vs_screen (naya).",
-    "Har film check mein.",
-    "code"
+    "film_faults.spoken_vs_screen: shabd vs screen par asli jagah/rang",
+    "Har film check mein",
+    "code",
+    1
    ],
    [
-    "Unit test (tests/…), `python -m unittest`; CI mein apne aap",
-    "Har PR par (CI), aur code badalne se pehle",
-    "test"
+    "tests/test_film_faults.py",
+    "PR merge se pehle",
+    "test",
+    1
    ]
   ]
  },
@@ -2031,19 +2197,22 @@
   "kh": "Bachcha text padh paata hai.",
   "kx": [
    [
-    "film_faults.reading_time / part_count (naya).",
-    "Har film check mein.",
-    "code"
+    "film_faults.reading_time: screen text padhne ka samay vs line ka samay",
+    "Har film check mein",
+    "code",
+    1
    ],
    [
-    "film_faults.reading_time / part_count (naya).",
-    "Har film check mein.",
-    "code"
+    "Part-count table: ek shot mein kitne hisse",
+    "Usi check mein",
+    "code",
+    1
    ],
    [
-    "Unit test (tests/…), `python -m unittest`; CI mein apne aap",
-    "Har PR par (CI), aur code badalne se pehle",
-    "test"
+    "tests/test_film_faults.py",
+    "PR merge se pehle",
+    "test",
+    1
    ]
   ]
  },
@@ -2071,19 +2240,22 @@
   ],
   "kx": [
    [
-    "VM job (codex_vm se stage) ya local build",
-    "Code merge hone ke baad, ek baar",
-    "vm"
+    "Ek script job ke baad ISTEMAL (tools/istemal.py) padhna: kitab_jaanch chala?",
+    "Agli script job ke baad",
+    "vm",
+    1
    ],
    [
-    "vm_claude.write_jaanch + script_writer_check.",
-    "Har script job par.",
-    "code"
+    "Na chala register vm_claude.write_jaanch / script_writer_check mein jodna",
+    "ISTEMAL padhne ke baad",
+    "code",
+    1
    ],
    [
-    "Docs PR (0 checks, turant merge)",
-    "Kaam ya verdict ke saath hi",
-    "docs"
+    "Register mein haal badalna (docs PR)",
+    "Wire hone ke baad",
+    "docs",
+    1
    ]
   ]
  },
@@ -2110,14 +2282,16 @@
   ],
   "kx": [
    [
-    "File mein retired note + TARAZU.md",
-    "Navin ke faisle ke baad",
-    "retire"
+    "Har purani dikhane wali file: live / reuse / retired (TARAZU ke hisaab se)",
+    "Navin ke faisle ke baad, ek baar",
+    "retire",
+    1
    ],
    [
-    "docs/roadmap/TARAZU.md + engines.RETIRED_MODULES.",
-    "Ek baar, Navin ke faisle ke baad.",
-    "code"
+    "TARAZU.md + engines.RETIRED_MODULES mein note",
+    "Faisle ke turant baad",
+    "code",
+    1
    ]
   ]
  },
@@ -2144,14 +2318,16 @@
   ],
   "kx": [
    [
-    "Page/player file (BIE ka code banata)",
-    "Jab us kaam ka output bane",
-    "page"
+    "Purane game/notes se kaam ki cheez (teen gehraai, source pages) nikal kar naye mein",
+    "Ek baar, safai ke din",
+    "page",
+    1
    ],
    [
-    "File mein retired note + TARAZU.md",
+    "Baaki files par retired note + TARAZU",
     "Navin ke faisle ke baad",
-    "retire"
+    "retire",
+    1
    ]
   ]
  },
@@ -2179,19 +2355,22 @@
   ],
   "kx": [
    [
-    "VM job (codex_vm se stage) ya local build",
-    "Code merge hone ke baad, ek baar",
-    "vm"
+    "Chapter 13 par understand + naksha VM job (purana loop sach mein chalta?)",
+    "Naye chapter ke shuru mein",
+    "vm",
+    1
    ],
    [
-    "File mein retired note + TARAZU.md",
+    "lesson.py par retired note",
     "Navin ke faisle ke baad",
-    "retire"
+    "retire",
+    1
    ],
    [
-    "understanding.py + studio_naksha.py + explanations.py.",
-    "Ek baar.",
-    "code"
+    "explanations library naye writer ko dena (skill ke raaste)",
+    "Job ke baad",
+    "code",
+    1
    ]
   ]
  },
@@ -2217,9 +2396,10 @@
   ],
   "kx": [
    [
-    "Har file ka apna PR.",
-    "Jab us hisse ki zaroorat ho, ya safai ke din.",
-    "code"
+    "Har chhoti file (graph_data, part_bend, film_review, dikhana, band, cost, PYQ) ka faisla, har ek ka chhota PR",
+    "Jab us hisse ki zaroorat ho, ya safai ke din",
+    "code",
+    1
    ]
   ]
  },
@@ -2247,19 +2427,22 @@
   "kh": "Murda code kam.",
   "kx": [
    [
-    "register ka callers2.json / nobody.json se suchi; har file ka PR.",
-    "Safai ke din; naya kaam usi file mein ho tab.",
-    "code"
+    "Register ke 'Function' tab mein 'koi nahi bulata' filter: 22 functions file-wise padhna",
+    "Safai ke din",
+    "code",
+    1
    ],
    [
-    "register ka callers2.json / nobody.json se suchi; har file ka PR.",
-    "Safai ke din; naya kaam usi file mein ho tab.",
-    "code"
+    "61 sirf-test wale: production mein kahan lagne the (PR ka maksad dekh kar)",
+    "Usi din",
+    "code",
+    1
    ],
    [
-    "File mein retired note + TARAZU.md",
-    "Navin ke faisle ke baad",
-    "retire"
+    "Har ek: jodo / rakho / retired note (Navin ko card jahan hatana)",
+    "Padhne ke baad",
+    "retire",
+    1
    ]
   ]
  },
@@ -2288,24 +2471,28 @@
   "kh": "Purana BIE ka saaf haal.",
   "kx": [
    [
-    "Ho chuka (register mein)",
-    "—",
-    "done"
+    "inv2/oldbie.py ne har package ka aaj ka caller aur CI nikala",
+    "Ho chuka (22 Dec)",
+    "done",
+    1
    ],
    [
-    "TARAZU.md + register ka 'Purana BIE' tab.",
-    "Ek baar, Navin ke faisle ke baad.",
-    "code"
+    "TARAZU ke purane faisle se tulna",
+    "Ek baar",
+    "code",
+    1
    ],
    [
-    "File mein retired note + TARAZU.md",
-    "Navin ke faisle ke baad",
-    "retire"
+    "Naya faisla; retire wale par Navin ko card",
+    "Tulna ke baad",
+    "retire",
+    1
    ],
    [
-    "GitHub PR (tests ke saath)",
-    "Kaam poora hone par",
-    "pr"
+    "Docs PR (TARAZU + register)",
+    "Faisle ke baad",
+    "pr",
+    1
    ]
   ]
  },
@@ -2333,19 +2520,22 @@
   "kh": "Galat curve band.",
   "kx": [
    [
-    "Unit test (tests/…), `python -m unittest`; CI mein apne aap",
-    "Har PR par (CI), aur code badalne se pehle",
-    "test"
+    "Test: 'temperature' line par Biology curve na chune",
+    "Code se pehle",
+    "test",
+    1
    ],
    [
-    "graph_data.find(line, subject) (subject naya).",
-    "Film form mein, graph wali line par.",
-    "code"
+    "graph_data.find(line, subject): vishay aur line ka arth dono",
+    "Film form mein, graph wali line par",
+    "code",
+    1
    ],
    [
-    "tools/passed_outputs.py check (pehle pass hue output)",
+    "tools/passed_outputs.py",
     "PR merge se pehle",
-    "regression"
+    "regression",
+    1
    ]
   ]
  },
@@ -2374,24 +2564,28 @@
   ],
   "kx": [
    [
-    "tathya, jeev, mel, rang_kunji (kitaab-jaanch).",
-    "Script stage se pehle har Biology chapter par.",
-    "code"
+    "jeev.py (GBIF) se Biology naam/taxonomy jaanch (R6)",
+    "Har Biology chapter ki script se pehle",
+    "code",
+    1
    ],
    [
-    "tathya, jeev, mel, rang_kunji (kitaab-jaanch).",
-    "Script stage se pehle har Biology chapter par.",
-    "code"
+    "tathya.py: srot wale facts + jeev ki pakki tasveer (R5)",
+    "Usi stage mein",
+    "code",
+    1
    ],
    [
-    "tathya, jeev, mel, rang_kunji (kitaab-jaanch).",
-    "Script stage se pehle har Biology chapter par.",
-    "code"
+    "mel.py (Summary vs body, R8), qualifiers (R10), rang_kunji (R14)",
+    "Usi stage mein",
+    "code",
+    1
    ],
    [
-    "tathya, jeev, mel, rang_kunji (kitaab-jaanch).",
-    "Script stage se pehle har Biology chapter par.",
-    "code"
+    "19 Biology khakon ki galtiyon par pakad % naapna",
+    "Code ke baad",
+    "code",
+    1
    ]
   ]
  },
@@ -2419,19 +2613,22 @@
   ],
   "kx": [
    [
-    "sawaal_suchi.json + chhaya_film.",
-    "Tags stage mein, naye subject par.",
-    "code"
+    "Subject ke line kinds (SAB 2d iv) sawaal_suchi.json mein",
+    "Naye subject ki pehli heading se pehle",
+    "code",
+    1
    ],
    [
-    "sawaal_suchi.json + chhaya_film.",
-    "Tags stage mein, naye subject par.",
-    "code"
+    "chhaya_film mein un kinds ka dikhana",
+    "Sawaal ke baad",
+    "code",
+    1
    ],
    [
-    "sawaal_suchi.json + chhaya_film.",
-    "Tags stage mein, naye subject par.",
-    "code"
+    "Us subject ki golden heading par test",
+    "Code ke baad",
+    "code",
+    1
    ]
   ]
  },
@@ -2459,19 +2656,22 @@
   ],
   "kx": [
    [
-    "bie/toolbox/licence_policy.json + almaari.",
-    "Jab subject ko us data ki zaroorat ho.",
-    "code"
+    "bie/toolbox/licence_policy.json mein srot ka licence",
+    "Data lene se pehle",
+    "code",
+    1
    ],
    [
-    "bie/toolbox/licence_policy.json + almaari.",
-    "Jab subject ko us data ki zaroorat ho.",
-    "code"
+    "Almaari (bie/brain/almaari) mein jodna, LICENCES.json ke saath",
+    "Licence ke baad",
+    "code",
+    1
    ],
    [
-    "VM job (codex_vm se stage) ya local build",
-    "Code merge hone ke baad, ek baar",
-    "vm"
+    "Us data wali pehli film ka VM job",
+    "Almaari ke baad",
+    "vm",
+    1
    ]
   ]
  },
@@ -2499,19 +2699,22 @@
   ],
   "kx": [
    [
-    "SEEKH_LOG register.",
-    "Research ke waqt.",
-    "code"
+    "Har course par teen sawaal (Application, Innovation, Invention) SEEKH register mein",
+    "Research ke din",
+    "code",
+    1
    ],
    [
-    "SEEKH_LOG ke research register mein + chhota script",
-    "Prayog ke shuru aur ant mein",
-    "research"
+    "Ek chhota prayog (script ya demo)",
+    "Sawaalon ke baad",
+    "research",
+    1
    ],
    [
-    "SEEKH_LOG register.",
-    "Research ke waqt.",
-    "code"
+    "Research register entry, fail bhi",
+    "Prayog ke baad",
+    "code",
+    1
    ]
   ]
  },
@@ -2539,19 +2742,22 @@
   "kh": "Kitaab ki har cheez dikhane ka auzaar.",
   "kx": [
    [
-    "register 'Kitaab ke item' (T) se suchi; har auzaar ka PR.",
-    "Jab chapter ko us auzaar ki zaroorat ho.",
-    "code"
+    "Register ke 'Kitaab ke item' (T) tab mein 95 'milte-julte' auzaar ko code se jaanchna",
+    "Safai ke din",
+    "code",
+    1
    ],
    [
-    "register 'Kitaab ke item' (T) se suchi; har auzaar ka PR.",
-    "Jab chapter ko us auzaar ki zaroorat ho.",
-    "code"
+    "172 MISSING ko subject + TAIYAARI kram mein lagana",
+    "Jaanch ke baad",
+    "code",
+    1
    ],
    [
-    "register 'Kitaab ke item' (T) se suchi; har auzaar ka PR.",
-    "Jab chapter ko us auzaar ki zaroorat ho.",
-    "code"
+    "Har subject ke pehle chapter ki zaroorat suchi mein daalna",
+    "Kram ke baad",
+    "code",
+    1
    ]
   ]
  },
@@ -2579,19 +2785,22 @@
   "kh": "Kitaab ki galti bachche tak nahi.",
   "kx": [
    [
-    "tools/script_writer_check.py + kitab_jaanch.for_heading.",
-    "Har script ke baad.",
-    "code"
+    "tools/script_writer_check.py: kitab_jaanch item → script line milaan (naam/shabd)",
+    "Har script ke baad",
+    "code",
+    1
    ],
    [
-    "tools/script_writer_check.py + kitab_jaanch.for_heading.",
-    "Har script ke baad.",
-    "code"
+    "Chapter 12 ki 9 scripts par naap",
+    "Code ke baad",
+    "code",
+    1
    ],
    [
-    "tools/script_writer_check.py + kitab_jaanch.for_heading.",
-    "Har script ke baad.",
-    "code"
+    "Writer ko chhoote item ka sandesh (vm_claude self-check)",
+    "Naap ke baad",
+    "code",
+    1
    ]
   ]
  },
@@ -2620,24 +2829,28 @@
   "kh": "Ganit ki galti code se pakdi.",
   "kx": [
    [
-    "ank.check_units (Pint), hisaab.solve (SymPy) (naya).",
-    "Script stage se pehle.",
-    "code"
+    "Pint, SymPy, Z3 ka licence (BSD/MIT) record",
+    "Library lagane se pehle",
+    "code",
+    1
    ],
    [
-    "ank.check_units (Pint), hisaab.solve (SymPy) (naya).",
-    "Script stage se pehle.",
-    "code"
+    "ank.check_units Pint se",
+    "Licence ke baad",
+    "code",
+    1
    ],
    [
-    "ank.check_units (Pint), hisaab.solve (SymPy) (naya).",
-    "Script stage se pehle.",
-    "code"
+    "hisaab.solve SymPy se samikaran",
+    "Units ke baad",
+    "code",
+    1
    ],
    [
-    "ank.check_units (Pint), hisaab.solve (SymPy) (naya).",
-    "Script stage se pehle.",
-    "code"
+    "Z3 sirf jab shartein takraayen",
+    "Zaroorat pade tab",
+    "code",
+    1
    ]
   ]
  },
@@ -2667,29 +2880,34 @@
   ],
   "kx": [
    [
-    "Navin khud karte hain (ya card par tap)",
-    "Jab Claude card bheje / kaam us mod par aaye",
-    "navin"
+    "Navin 2 Physics chapter chunein (card)",
+    "Charan 7 shuru hone par",
+    "navin",
+    1
    ],
    [
-    "film_bridge + sim engine (naya) + ank.py.",
-    "Physics chapter ki film mein.",
-    "code"
+    "film_bridge se graph/wave/orbit block film mein",
+    "Chunav ke baad",
+    "code",
+    1
    ],
    [
-    "film_bridge + sim engine (naya) + ank.py.",
-    "Physics chapter ki film mein.",
-    "code"
+    "N-sim pehla engine (asli niyam se chaal)",
+    "Bridge ke baad",
+    "code",
+    1
    ],
    [
-    "film_bridge + sim engine (naya) + ank.py.",
-    "Physics chapter ki film mein.",
-    "code"
+    "N-vec + ank.py (vector, unit)",
+    "Engine ke saath",
+    "code",
+    1
    ],
    [
-    "film_bridge + sim engine (naya) + ank.py.",
-    "Physics chapter ki film mein.",
-    "code"
+    "Golden heading (Claude namuna → Navin verdict)",
+    "Engine ke baad",
+    "code",
+    1
    ]
   ]
  },
@@ -2717,19 +2935,22 @@
   ],
   "kx": [
    [
-    "pyq_chem + molecule_real + molecule_hisaab.",
-    "Chemistry chapter ki film mein.",
-    "code"
+    "pyq_chem se N-chem (Lewis, VSEPR, curly arrow)",
+    "Chemistry chapter se pehle",
+    "code",
+    1
    ],
    [
-    "pyq_chem + molecule_real + molecule_hisaab.",
-    "Chemistry chapter ki film mein.",
-    "code"
+    "molecule_hisaab poora (reaction balance)",
+    "N-chem ke saath",
+    "code",
+    1
    ],
    [
-    "pyq_chem + molecule_real + molecule_hisaab.",
-    "Chemistry chapter ki film mein.",
-    "code"
+    "Golden heading",
+    "Code ke baad",
+    "code",
+    1
    ]
   ]
  },
@@ -2758,24 +2979,28 @@
   ],
   "kx": [
    [
-    "Navin khud karte hain (ya card par tap)",
-    "Jab Claude card bheje / kaam us mod par aaye",
-    "navin"
+    "India boundary ka srot Navin tay karein (Survey of India, licence)",
+    "Geography chapter se pehle",
+    "navin",
+    1
    ],
    [
-    "toolbox geo blocks (+ data).",
-    "Geography chapter ki film mein.",
-    "code"
+    "N-imap (naksha engine)",
+    "Srot ke baad",
+    "code",
+    1
    ],
    [
-    "toolbox geo blocks (+ data).",
-    "Geography chapter ki film mein.",
-    "code"
+    "N-atmos, N-land (hawa, zameen)",
+    "Naksha ke baad",
+    "code",
+    1
    ],
    [
-    "toolbox geo blocks (+ data).",
-    "Geography chapter ki film mein.",
-    "code"
+    "Golden heading",
+    "Engine ke baad",
+    "code",
+    1
    ]
   ]
  },
@@ -2804,24 +3029,28 @@
   ],
   "kx": [
    [
-    "VM job (codex_vm se stage) ya local build",
-    "Code merge hone ke baad, ek baar",
-    "vm"
+    "Chapter ki script VM job (lean ya naya writer)",
+    "Charan 1–3 ke baad, har chapter",
+    "vm",
+    1
    ],
    [
-    "VM job (codex_vm se stage) ya local build",
-    "Code merge hone ke baad, ek baar",
-    "vm"
+    "Chhaya + films VM jobs",
+    "Script ke baad",
+    "vm",
+    1
    ],
    [
-    "VM job (codex_vm se stage) ya local build",
-    "Code merge hone ke baad, ek baar",
-    "vm"
+    "Khel + notes VM jobs",
+    "Filmon ke baad",
+    "vm",
+    1
    ],
    [
-    "VM jobs (sutradhar ke baad ek button).",
-    "Charan 1–3 ke baad.",
-    "code"
+    "Run ki seekh → BIE PR",
+    "Har chapter ke ant mein",
+    "code",
+    1
    ]
   ]
  },
@@ -2849,19 +3078,22 @@
   ],
   "kx": [
    [
-    "band.py (taala khulna Navin ke kehne par).",
-    "Jab Navin kahe.",
-    "code"
+    "Naap ke niyam likhna (pehli koshish, insaan ki ginti, repair, samay, kharcha)",
+    "Challenge se pehle",
+    "code",
+    1
    ],
    [
-    "band.py (taala khulna Navin ke kehne par).",
-    "Jab Navin kahe.",
-    "code"
+    "Class 11 ke unseen hisse par rehearsal",
+    "Niyam ke baad",
+    "code",
+    1
    ],
    [
-    "VM job (codex_vm se stage) ya local build",
-    "Code merge hone ke baad, ek baar",
-    "vm"
+    "band.py ka taala Navin ke kehne par khule; Class 12 VM run",
+    "Navin kahein tab",
+    "vm",
+    1
    ]
   ]
  },
@@ -2888,14 +3120,16 @@
   ],
   "kx": [
    [
-    "Decision cards.",
-    "Har report ke saath.",
-    "code"
+    "AskUserQuestion card (2–4 options, sujhaya pehle)",
+    "Jab kaam us faisle par ruke",
+    "code",
+    1
    ],
    [
-    "Docs PR (0 checks, turant merge)",
-    "Kaam ya verdict ke saath hi",
-    "docs"
+    "Jawab NIYAM.md/STATUS.md mein docs PR",
+    "Jawab aate hi",
+    "docs",
+    1
    ]
   ]
  },
@@ -2924,24 +3158,28 @@
   "kh": "BIE apne verdict se seekh sakta hai.",
   "kx": [
    [
-    "data_bank index (verdict field, naya).",
-    "Har verdict ke turant baad.",
-    "code"
+    "bie.verdict/1 roop (haan/na, kaaran, Navin ke shabd, tareekh)",
+    "Agle verdict se pehle",
+    "code",
+    1
    ],
    [
-    "data_bank index (verdict field, naya).",
-    "Har verdict ke turant baad.",
-    "code"
+    "413 units mein se asli verdict chhaantna",
+    "Roop ke baad",
+    "code",
+    1
    ],
    [
-    "data_bank index (verdict field, naya).",
-    "Har verdict ke turant baad.",
-    "code"
+    "tools/data_bank.py index mein jodna (private)",
+    "Chhaantne ke baad",
+    "code",
+    1
    ],
    [
-    "data_bank index (verdict field, naya).",
-    "Har verdict ke turant baad.",
-    "code"
+    "Aage har verdict par khud likhna",
+    "Har verdict ke turant baad",
+    "code",
+    1
    ]
   ]
  },
@@ -2968,14 +3206,16 @@
   ],
   "kx": [
    [
-    "vm_image + almaari (budget, naya).",
-    "Har tasveer maangne se pehle.",
-    "code"
+    "Codex plan ki image limit (SUMMARY usage) naapna",
+    "Agli kitaab se pehle",
+    "code",
+    1
    ],
    [
-    "vm_image + almaari (budget, naya).",
-    "Har tasveer maangne se pehle.",
-    "code"
+    "Almaari se dobara istemal % (picture_library)",
+    "Naap ke saath",
+    "code",
+    1
    ]
   ]
  },
@@ -3002,14 +3242,16 @@
   ],
   "kx": [
    [
-    "uchharan.py.",
-    "Awaaz banane se pehle.",
-    "code"
+    "uchharan.py: kitaab bhar ka uchcharan-kosh",
+    "Awaaz banane se pehle",
+    "code",
+    1
    ],
    [
-    "uchharan.py.",
-    "Awaaz banane se pehle.",
-    "code"
+    "90 ghante narration ka samay/kharcha andaaza (VM voice)",
+    "Kosh ke baad",
+    "code",
+    1
    ]
   ]
  },
@@ -3036,14 +3278,16 @@
   ],
   "kx": [
    [
-    "film_build + studio_voice (cache, naya).",
-    "Har re-build par.",
-    "code"
+    "studio_voice: line ke text ka hash → awaaz cache",
+    "Agle awaaz PR mein",
+    "code",
+    1
    ],
    [
-    "film_build + studio_voice (cache, naya).",
-    "Har re-build par.",
-    "code"
+    "film_build rebuild samay pehle-baad",
+    "Cache ke baad",
+    "code",
+    1
    ]
   ]
  },
@@ -3070,14 +3314,16 @@
   ],
   "kx": [
    [
-    "Naya page.",
-    "Har hafte.",
-    "code"
+    "Navin ke review ka sampling niyam (kya har film, kya kuch)",
+    "Charan 2 ke ant mein",
+    "code",
+    1
    ],
    [
-    "Page/player file (BIE ka code banata)",
-    "Jab us kaam ka output bane",
-    "page"
+    "Progress page (kitaab/heading kahan hai)",
+    "Niyam ke baad",
+    "page",
+    1
    ]
   ]
  },
@@ -3104,14 +3350,16 @@
   ],
   "kx": [
    [
-    "film_brain + tests.",
-    "Model badalne se pehle.",
-    "code"
+    "Golden heading entry test script (film_brain par)",
+    "Model badalne se pehle",
+    "code",
+    1
    ],
    [
-    "film_brain + tests.",
-    "Model badalne se pehle.",
-    "code"
+    "Naye model/plan par wahi test chalana",
+    "Har model badlaav par",
+    "code",
+    1
    ]
   ]
  },
@@ -3138,14 +3386,16 @@
   ],
   "kx": [
    [
-    "studio_film.html.",
-    "Har film page banne par.",
-    "code"
+    "20 minute film ke HTML ka size naapna",
+    "Agli lambi film par",
+    "code",
+    1
    ],
    [
-    "Navin khud karte hain (ya card par tap)",
-    "Jab Claude card bheje / kaam us mod par aaye",
-    "navin"
+    "Storage plan (paisa Navin ka faisla, card)",
+    "Naap ke baad",
+    "navin",
+    1
    ]
   ]
  },
@@ -3174,24 +3424,28 @@
   ],
   "kx": [
    [
-    "SEEKH_LOG ke research register mein + chhota script",
-    "Prayog ke shuru aur ant mein",
-    "research"
+    "SEEKH_LOG.md ke research register mein ek entry (problem, baseline, ummeed): baseline = BIE ki padhai mein chhoote shabd/chitra jo Navin/Claude ne haath se pakde",
+    "Agli kitaab padhte waqt, prayog se pehle",
+    "research",
+    1
    ],
    [
-    "SEEKH_LOG ke research register mein + chhota script",
-    "Prayog ke shuru aur ant mein",
-    "research"
+    "reading.py ki padhai se 11.6.3 ka page wapas banana (text + box) aur asli page ki tasveer se milana",
+    "Agli kitaab padhte waqt; ek hi heading/page par, production rokke nahi",
+    "research",
+    1
    ],
    [
-    "SEEKH_LOG ke research register mein + chhota script",
-    "Prayog ke shuru aur ant mein",
-    "research"
+    "Wahi naap dono taraf: page par farak ke kitne hisse asli chhoot nikle; fail hua to bhi register mein",
+    "Prayog ke turant baad",
+    "research",
+    1
    ],
    [
-    "GitHub PR (tests ke saath)",
-    "Kaam poora hone par",
-    "pr"
+    "Faayda dikhe to bie/brain/reading.py ke baad naya check mein PR + test; warna register mein 'rakha, abhi nahi'",
+    "Naap ke baad, Navin ko report ke saath",
+    "pr",
+    1
    ]
   ]
  },
@@ -3220,24 +3474,28 @@
   ],
   "kx": [
    [
-    "SEEKH_LOG ke research register mein + chhota script",
-    "Prayog ke shuru aur ant mein",
-    "research"
+    "SEEKH_LOG.md ke research register mein ek entry (problem, baseline, ummeed): baseline = sirf text layer se padhe page ki galtiyan",
+    "Agli kitaab padhte waqt, prayog se pehle",
+    "research",
+    1
    ],
    [
-    "SEEKH_LOG ke research register mein + chhota script",
-    "Prayog ke shuru aur ant mein",
-    "research"
+    "Ek chapter ke 5 page par text layer + vm_tesseract OCR dono, farak par jhanda",
+    "Agli kitaab padhte waqt; ek hi heading/page par, production rokke nahi",
+    "research",
+    1
    ],
    [
-    "SEEKH_LOG ke research register mein + chhota script",
-    "Prayog ke shuru aur ant mein",
-    "research"
+    "Wahi naap dono taraf: kitne asli farak pakde, kitne jhoothe jhande; fail hua to bhi register mein",
+    "Prayog ke turant baad",
+    "research",
+    1
    ],
    [
-    "GitHub PR (tests ke saath)",
-    "Kaam poora hone par",
-    "pr"
+    "Faayda dikhe to reading.py + tools/vm_tesseract.py mein PR + test; warna register mein 'rakha, abhi nahi'",
+    "Naap ke baad, Navin ko report ke saath",
+    "pr",
+    1
    ]
   ]
  },
@@ -3266,24 +3524,28 @@
   ],
   "kx": [
    [
-    "SEEKH_LOG ke research register mein + chhota script",
-    "Prayog ke shuru aur ant mein",
-    "research"
+    "SEEKH_LOG.md ke research register mein ek entry (problem, baseline, ummeed): baseline = kitaab-jaanch ki aaj ki chemistry/physics pakad",
+    "Kitaab-jaanch ke agle chapter par, prayog se pehle",
+    "research",
+    1
    ],
    [
-    "SEEKH_LOG ke research register mein + chhota script",
-    "Prayog ke shuru aur ant mein",
-    "research"
+    "rasayan.py (OPSIN naam), ank.py (units se equation), hisaab.py (atom balance) ek chapter par",
+    "Kitaab-jaanch ke agle chapter par; ek hi heading/page par, production rokke nahi",
+    "research",
+    1
    ],
    [
-    "SEEKH_LOG ke research register mein + chhota script",
-    "Prayog ke shuru aur ant mein",
-    "research"
+    "Wahi naap dono taraf: kitni asli galti pakdi, kitni jhoothi; fail hua to bhi register mein",
+    "Prayog ke turant baad",
+    "research",
+    1
    ],
    [
-    "GitHub PR (tests ke saath)",
-    "Kaam poora hone par",
-    "pr"
+    "Faayda dikhe to rasayan.py / ank.py / hisaab.py mein PR + test; warna register mein 'rakha, abhi nahi'",
+    "Naap ke baad, Navin ko report ke saath",
+    "pr",
+    1
    ]
   ]
  },
@@ -3309,9 +3571,10 @@
   ],
   "kx": [
    [
-    "GitHub PR (tests ke saath)",
-    "Kaam poora hone par",
-    "pr"
+    "PR #447: kitab_bold.json se har heading ke bold terms script_writer_check mein",
+    "Ho chuka (17 Dec)",
+    "pr",
+    1
    ]
   ]
  },
@@ -3340,24 +3603,28 @@
   ],
   "kx": [
    [
-    "SEEKH_LOG ke research register mein + chhota script",
-    "Prayog ke shuru aur ant mein",
-    "research"
+    "SEEKH_LOG.md ke research register mein ek entry (problem, baseline, ummeed): baseline = heading ke prerequisites jo writer abhi haath se likhta",
+    "Kitaab padhne ke baad, prayog se pehle",
+    "research",
+    1
    ],
    [
-    "SEEKH_LOG ke research register mein + chhota script",
-    "Prayog ke shuru aur ant mein",
-    "research"
+    "Ek chapter ke bold terms + headings se concept-jaal (graph) banana",
+    "Kitaab padhne ke baad; ek hi heading/page par, production rokke nahi",
+    "research",
+    1
    ],
    [
-    "SEEKH_LOG ke research register mein + chhota script",
-    "Prayog ke shuru aur ant mein",
-    "research"
+    "Wahi naap dono taraf: jaal ne kitne asli prerequisite sahi bataye; fail hua to bhi register mein",
+    "Prayog ke turant baad",
+    "research",
+    1
    ],
    [
-    "GitHub PR (tests ke saath)",
-    "Kaam poora hone par",
-    "pr"
+    "Faayda dikhe to naya module (concept graph) mein PR + test; warna register mein 'rakha, abhi nahi'",
+    "Naap ke baad, Navin ko report ke saath",
+    "pr",
+    1
    ]
   ]
  },
@@ -3386,24 +3653,28 @@
   ],
   "kx": [
    [
-    "SEEKH_LOG ke research register mein + chhota script",
-    "Prayog ke shuru aur ant mein",
-    "research"
+    "SEEKH_LOG.md ke research register mein ek entry (problem, baseline, ummeed): baseline = film_look ki aaj ki pakad + Navin ki pakdi galtiyan",
+    "Agli film ke baad, prayog se pehle",
+    "research",
+    1
    ],
    [
-    "SEEKH_LOG ke research register mein + chhota script",
-    "Prayog ke shuru aur ant mein",
-    "research"
+    "Ek film ke har frame par padhne-layak, bheed aur nazar ka code naap (aankh)",
+    "Agli film ke baad; ek hi heading/page par, production rokke nahi",
+    "research",
+    1
    ],
    [
-    "SEEKH_LOG ke research register mein + chhota script",
-    "Prayog ke shuru aur ant mein",
-    "research"
+    "Wahi naap dono taraf: Navin ki pakdi galtiyon mein se kitni code ne pakdi; fail hua to bhi register mein",
+    "Prayog ke turant baad",
+    "research",
+    1
    ],
    [
-    "GitHub PR (tests ke saath)",
-    "Kaam poora hone par",
-    "pr"
+    "Faayda dikhe to tools/film_look.py + aankh.py mein PR + test; warna register mein 'rakha, abhi nahi'",
+    "Naap ke baad, Navin ko report ke saath",
+    "pr",
+    1
    ]
   ]
  },
@@ -3432,24 +3703,28 @@
   ],
   "kx": [
    [
-    "SEEKH_LOG ke research register mein + chhota script",
-    "Prayog ke shuru aur ant mein",
-    "research"
+    "SEEKH_LOG.md ke research register mein ek entry (problem, baseline, ummeed): baseline = aaj ki 2D tasveer wali andar ki line",
+    "Andar ki duniya wali agli line par, prayog se pehle",
+    "research",
+    1
    ],
    [
-    "SEEKH_LOG ke research register mein + chhota script",
-    "Prayog ke shuru aur ant mein",
-    "research"
+    "film_3d / scene3d.html se ek andar ki duniya ka 2.5D scene (bina render)",
+    "Andar ki duniya wali agli line par; ek hi heading/page par, production rokke nahi",
+    "research",
+    1
    ],
    [
-    "SEEKH_LOG ke research register mein + chhota script",
-    "Prayog ke shuru aur ant mein",
-    "research"
+    "Wahi naap dono taraf: Navin ki pasand + banane ka samay; fail hua to bhi register mein",
+    "Prayog ke turant baad",
+    "research",
+    1
    ],
    [
-    "GitHub PR (tests ke saath)",
-    "Kaam poora hone par",
-    "pr"
+    "Faayda dikhe to film_3d.py mein PR + test; warna register mein 'rakha, abhi nahi'",
+    "Naap ke baad, Navin ko report ke saath",
+    "pr",
+    1
    ]
   ]
  },
@@ -3478,24 +3753,28 @@
   ],
   "kx": [
    [
-    "SEEKH_LOG ke research register mein + chhota script",
-    "Prayog ke shuru aur ant mein",
-    "research"
+    "SEEKH_LOG.md ke research register mein ek entry (problem, baseline, ummeed): baseline = aankh (SAM + OpenCV) ki pakad",
+    "Frame jaanch ke agle kaam par, prayog se pehle",
+    "research",
+    1
    ],
    [
-    "SEEKH_LOG ke research register mein + chhota script",
-    "Prayog ke shuru aur ant mein",
-    "research"
+    "Ek chhota khula vision model (licence ke baad) frame jaanch mein",
+    "Frame jaanch ke agle kaam par; ek hi heading/page par, production rokke nahi",
+    "research",
+    1
    ],
    [
-    "SEEKH_LOG ke research register mein + chhota script",
-    "Prayog ke shuru aur ant mein",
-    "research"
+    "Wahi naap dono taraf: pakad % aur CPU samay; fail hua to bhi register mein",
+    "Prayog ke turant baad",
+    "research",
+    1
    ],
    [
-    "GitHub PR (tests ke saath)",
-    "Kaam poora hone par",
-    "pr"
+    "Faayda dikhe to aankh.py (naya model) mein PR + test; warna register mein 'rakha, abhi nahi'",
+    "Naap ke baad, Navin ko report ke saath",
+    "pr",
+    1
    ]
   ]
  },
@@ -3524,24 +3803,28 @@
   ],
   "kx": [
    [
-    "SEEKH_LOG ke research register mein + chhota script",
-    "Prayog ke shuru aur ant mein",
-    "research"
+    "SEEKH_LOG.md ke research register mein ek entry (problem, baseline, ummeed): baseline = jagah.py ki aaj ki shabd-par-shabd ginti (40)",
+    "Charan 1 ke baad, prayog se pehle",
+    "research",
+    1
    ],
    [
-    "SEEKH_LOG ke research register mein + chhota script",
-    "Prayog ke shuru aur ant mein",
-    "research"
+    "Shabd, teer aur naam ek hi placement engine se (12.6 ki ek film)",
+    "Charan 1 ke baad; ek hi heading/page par, production rokke nahi",
+    "research",
+    1
    ],
    [
-    "SEEKH_LOG ke research register mein + chhota script",
-    "Prayog ke shuru aur ant mein",
-    "research"
+    "Wahi naap dono taraf: takraav ki ginti pehle-baad; fail hua to bhi register mein",
+    "Prayog ke turant baad",
+    "research",
+    1
    ],
    [
-    "GitHub PR (tests ke saath)",
-    "Kaam poora hone par",
-    "pr"
+    "Faayda dikhe to jagah.py mein PR + test; warna register mein 'rakha, abhi nahi'",
+    "Naap ke baad, Navin ko report ke saath",
+    "pr",
+    1
    ]
   ]
  },
@@ -3570,24 +3853,28 @@
   ],
   "kx": [
    [
-    "SEEKH_LOG ke research register mein + chhota script",
-    "Prayog ke shuru aur ant mein",
-    "research"
+    "SEEKH_LOG.md ke research register mein ek entry (problem, baseline, ummeed): baseline = studio_student ka ek AI student",
+    "Film review ke waqt, prayog se pehle",
+    "research",
+    1
    ],
    [
-    "SEEKH_LOG ke research register mein + chhota script",
-    "Prayog ke shuru aur ant mein",
-    "research"
+    "Teen level ke AI bachche ek film dekh kar doubt poochhein",
+    "Film review ke waqt; ek hi heading/page par, production rokke nahi",
+    "research",
+    1
    ],
    [
-    "SEEKH_LOG ke research register mein + chhota script",
-    "Prayog ke shuru aur ant mein",
-    "research"
+    "Wahi naap dono taraf: kitne asli doubt mile jo script mein nahi; fail hua to bhi register mein",
+    "Prayog ke turant baad",
+    "research",
+    1
    ],
    [
-    "GitHub PR (tests ke saath)",
-    "Kaam poora hone par",
-    "pr"
+    "Faayda dikhe to studio_student.py mein PR + test; warna register mein 'rakha, abhi nahi'",
+    "Naap ke baad, Navin ko report ke saath",
+    "pr",
+    1
    ]
   ]
  },
@@ -3616,24 +3903,28 @@
   ],
   "kx": [
    [
-    "SEEKH_LOG ke research register mein + chhota script",
-    "Prayog ke shuru aur ant mein",
-    "research"
+    "SEEKH_LOG.md ke research register mein ek entry (problem, baseline, ummeed): baseline = bina film ke class ka test",
+    "Navin ki class mein, unke kehne par, prayog se pehle",
+    "research",
+    1
    ],
    [
-    "SEEKH_LOG ke research register mein + chhota script",
-    "Prayog ke shuru aur ant mein",
-    "research"
+    "Navin ki class mein film se pehle-baad 5 sawaal (sahmati ke saath, data private)",
+    "Navin ki class mein, unke kehne par; ek hi heading/page par, production rokke nahi",
+    "research",
+    1
    ],
    [
-    "SEEKH_LOG ke research register mein + chhota script",
-    "Prayog ke shuru aur ant mein",
-    "research"
+    "Wahi naap dono taraf: pehle-baad ka farak; fail hua to bhi register mein",
+    "Prayog ke turant baad",
+    "research",
+    1
    ],
    [
-    "GitHub PR (tests ke saath)",
-    "Kaam poora hone par",
-    "pr"
+    "Faayda dikhe to naya page + tools/data_bank.py mein PR + test; warna register mein 'rakha, abhi nahi'",
+    "Naap ke baad, Navin ko report ke saath",
+    "pr",
+    1
    ]
   ]
  },
@@ -3662,24 +3953,28 @@
   ],
   "kx": [
    [
-    "SEEKH_LOG ke research register mein + chhota script",
-    "Prayog ke shuru aur ant mein",
-    "research"
+    "SEEKH_LOG.md ke research register mein ek entry (problem, baseline, ummeed): baseline = aaj ka player (tap se sirf rukna)",
+    "Interactive player ke kaam ke saath, prayog se pehle",
+    "research",
+    1
    ],
    [
-    "SEEKH_LOG ke research register mein + chhota script",
-    "Prayog ke shuru aur ant mein",
-    "research"
+    "studio_player.html mein cheez par tap → us cheez ka sawaal",
+    "Interactive player ke kaam ke saath; ek hi heading/page par, production rokke nahi",
+    "research",
+    1
    ],
    [
-    "SEEKH_LOG ke research register mein + chhota script",
-    "Prayog ke shuru aur ant mein",
-    "research"
+    "Wahi naap dono taraf: bachchon ke kitne tap sawaal tak pahunche; fail hua to bhi register mein",
+    "Prayog ke turant baad",
+    "research",
+    1
    ],
    [
-    "GitHub PR (tests ke saath)",
-    "Kaam poora hone par",
-    "pr"
+    "Faayda dikhe to studio_player.html mein PR + test; warna register mein 'rakha, abhi nahi'",
+    "Naap ke baad, Navin ko report ke saath",
+    "pr",
+    1
    ]
   ]
  },
@@ -3708,24 +4003,28 @@
   ],
   "kx": [
    [
-    "SEEKH_LOG ke research register mein + chhota script",
-    "Prayog ke shuru aur ant mein",
-    "research"
+    "SEEKH_LOG.md ke research register mein ek entry (problem, baseline, ummeed): baseline = khel ki aaj ki galat-jawab pratikriya",
+    "Khel ke agle round par, prayog se pehle",
+    "research",
+    1
    ],
    [
-    "SEEKH_LOG ke research register mein + chhota script",
-    "Prayog ke shuru aur ant mein",
-    "research"
+    "Galat jawab se galatfahmi pehchaan kar ulta sawaal (khel + studio_student)",
+    "Khel ke agle round par; ek hi heading/page par, production rokke nahi",
+    "research",
+    1
    ],
    [
-    "SEEKH_LOG ke research register mein + chhota script",
-    "Prayog ke shuru aur ant mein",
-    "research"
+    "Wahi naap dono taraf: galatfahmi kitni baar sahi pakdi; fail hua to bhi register mein",
+    "Prayog ke turant baad",
+    "research",
+    1
    ],
    [
-    "GitHub PR (tests ke saath)",
-    "Kaam poora hone par",
-    "pr"
+    "Faayda dikhe to khel.py + studio_student.py mein PR + test; warna register mein 'rakha, abhi nahi'",
+    "Naap ke baad, Navin ko report ke saath",
+    "pr",
+    1
    ]
   ]
  },
@@ -3754,24 +4053,28 @@
   ],
   "kx": [
    [
-    "SEEKH_LOG ke research register mein + chhota script",
-    "Prayog ke shuru aur ant mein",
-    "research"
+    "SEEKH_LOG.md ke research register mein ek entry (problem, baseline, ummeed): baseline = kh6 ka 'pehle andaaza' round",
+    "Saancha bante hi, prayog se pehle",
+    "research",
+    1
    ],
    [
-    "SEEKH_LOG ke research register mein + chhota script",
-    "Prayog ke shuru aur ant mein",
-    "research"
+    "Saancha ki ek condition par bachcha pehle andaaza, phir chalaye",
+    "Saancha bante hi; ek hi heading/page par, production rokke nahi",
+    "research",
+    1
    ],
    [
-    "SEEKH_LOG ke research register mein + chhota script",
-    "Prayog ke shuru aur ant mein",
-    "research"
+    "Wahi naap dono taraf: andaaze ke baad sahi jawab %; fail hua to bhi register mein",
+    "Prayog ke turant baad",
+    "research",
+    1
    ],
    [
-    "GitHub PR (tests ke saath)",
-    "Kaam poora hone par",
-    "pr"
+    "Faayda dikhe to khel.py + saancha mein PR + test; warna register mein 'rakha, abhi nahi'",
+    "Naap ke baad, Navin ko report ke saath",
+    "pr",
+    1
    ]
   ]
  },
@@ -3800,24 +4103,28 @@
   ],
   "kx": [
    [
-    "SEEKH_LOG ke research register mein + chhota script",
-    "Prayog ke shuru aur ant mein",
-    "research"
+    "SEEKH_LOG.md ke research register mein ek entry (problem, baseline, ummeed): baseline = khel ke aaj ke sawaal",
+    "Heading ke ant mein, prayog se pehle",
+    "research",
+    1
    ],
    [
-    "SEEKH_LOG ke research register mein + chhota script",
-    "Prayog ke shuru aur ant mein",
-    "research"
+    "Heading ke ant mein bachcha teacher ko samjhaye (bolna/likhna), AI jaanche",
+    "Heading ke ant mein; ek hi heading/page par, production rokke nahi",
+    "research",
+    1
    ],
    [
-    "SEEKH_LOG ke research register mein + chhota script",
-    "Prayog ke shuru aur ant mein",
-    "research"
+    "Wahi naap dono taraf: samjhane mein kitne hisse sahi; fail hua to bhi register mein",
+    "Prayog ke turant baad",
+    "research",
+    1
    ],
    [
-    "GitHub PR (tests ke saath)",
-    "Kaam poora hone par",
-    "pr"
+    "Faayda dikhe to naya (khel/notes mein) mein PR + test; warna register mein 'rakha, abhi nahi'",
+    "Naap ke baad, Navin ko report ke saath",
+    "pr",
+    1
    ]
   ]
  },
@@ -3846,24 +4153,28 @@
   ],
   "kx": [
    [
-    "SEEKH_LOG ke research register mein + chhota script",
-    "Prayog ke shuru aur ant mein",
-    "research"
+    "SEEKH_LOG.md ke research register mein ek entry (problem, baseline, ummeed): baseline = script ka ek tareeka",
+    "Script ya tutor ke kaam par, prayog se pehle",
+    "research",
+    1
    ],
    [
-    "SEEKH_LOG ke research register mein + chhota script",
-    "Prayog ke shuru aur ant mein",
-    "research"
+    "explanations.py se ek concept ke 3 tareeke (analogy, saral, exam)",
+    "Script ya tutor ke kaam par; ek hi heading/page par, production rokke nahi",
+    "research",
+    1
    ],
    [
-    "SEEKH_LOG ke research register mein + chhota script",
-    "Prayog ke shuru aur ant mein",
-    "research"
+    "Wahi naap dono taraf: AI student ki samajh har tareeke par; fail hua to bhi register mein",
+    "Prayog ke turant baad",
+    "research",
+    1
    ],
    [
-    "GitHub PR (tests ke saath)",
-    "Kaam poora hone par",
-    "pr"
+    "Faayda dikhe to explanations.py mein PR + test; warna register mein 'rakha, abhi nahi'",
+    "Naap ke baad, Navin ko report ke saath",
+    "pr",
+    1
    ]
   ]
  },
@@ -3892,24 +4203,28 @@
   ],
   "kx": [
    [
-    "SEEKH_LOG ke research register mein + chhota script",
-    "Prayog ke shuru aur ant mein",
-    "research"
+    "SEEKH_LOG.md ke research register mein ek entry (problem, baseline, ummeed): baseline = khel ka seedha hint",
+    "Khel ke agle round par, prayog se pehle",
+    "research",
+    1
    ],
    [
-    "SEEKH_LOG ke research register mein + chhota script",
-    "Prayog ke shuru aur ant mein",
-    "research"
+    "Hint se pehle 'tumne kya socha?' aur test mein sawaal naye shabdon mein",
+    "Khel ke agle round par; ek hi heading/page par, production rokke nahi",
+    "research",
+    1
    ],
    [
-    "SEEKH_LOG ke research register mein + chhota script",
-    "Prayog ke shuru aur ant mein",
-    "research"
+    "Wahi naap dono taraf: doosri koshish mein sahi %; fail hua to bhi register mein",
+    "Prayog ke turant baad",
+    "research",
+    1
    ],
    [
-    "GitHub PR (tests ke saath)",
-    "Kaam poora hone par",
-    "pr"
+    "Faayda dikhe to khel.py mein PR + test; warna register mein 'rakha, abhi nahi'",
+    "Naap ke baad, Navin ko report ke saath",
+    "pr",
+    1
    ]
   ]
  },
@@ -3938,24 +4253,28 @@
   ],
   "kx": [
    [
-    "SEEKH_LOG ke research register mein + chhota script",
-    "Prayog ke shuru aur ant mein",
-    "research"
+    "SEEKH_LOG.md ke research register mein ek entry (problem, baseline, ummeed): baseline = film, khel, notes mein alag naam",
+    "Charan 2 ki heading par, prayog se pehle",
+    "research",
+    1
    ],
    [
-    "SEEKH_LOG ke research register mein + chhota script",
-    "Prayog ke shuru aur ant mein",
-    "research"
+    "Ek heading ki har cheez ka ek pakka id (vastu-kosh se) teeno mein",
+    "Charan 2 ki heading par; ek hi heading/page par, production rokke nahi",
+    "research",
+    1
    ],
    [
-    "SEEKH_LOG ke research register mein + chhota script",
-    "Prayog ke shuru aur ant mein",
-    "research"
+    "Wahi naap dono taraf: kitne naam mile / takraaye; fail hua to bhi register mein",
+    "Prayog ke turant baad",
+    "research",
+    1
    ],
    [
-    "GitHub PR (tests ke saath)",
-    "Kaam poora hone par",
-    "pr"
+    "Faayda dikhe to naya (concept id) mein PR + test; warna register mein 'rakha, abhi nahi'",
+    "Naap ke baad, Navin ko report ke saath",
+    "pr",
+    1
    ]
   ]
  },
@@ -3984,24 +4303,28 @@
   ],
   "kx": [
    [
-    "SEEKH_LOG ke research register mein + chhota script",
-    "Prayog ke shuru aur ant mein",
-    "research"
+    "SEEKH_LOG.md ke research register mein ek entry (problem, baseline, ummeed): baseline = har kaam mazboot model par (token, ₹)",
+    "Har AI kaam ke agle badlaav par, prayog se pehle",
+    "research",
+    1
    ],
    [
-    "SEEKH_LOG ke research register mein + chhota script",
-    "Prayog ke shuru aur ant mein",
-    "research"
+    "Sasta model draft, mazboot sirf jahan jaanch fail (film_brain / gateway)",
+    "Har AI kaam ke agle badlaav par; ek hi heading/page par, production rokke nahi",
+    "research",
+    1
    ],
    [
-    "SEEKH_LOG ke research register mein + chhota script",
-    "Prayog ke shuru aur ant mein",
-    "research"
+    "Wahi naap dono taraf: quality same rehte token kitne bache; fail hua to bhi register mein",
+    "Prayog ke turant baad",
+    "research",
+    1
    ],
    [
-    "GitHub PR (tests ke saath)",
-    "Kaam poora hone par",
-    "pr"
+    "Faayda dikhe to film_brain / bie/model_gateway mein PR + test; warna register mein 'rakha, abhi nahi'",
+    "Naap ke baad, Navin ko report ke saath",
+    "pr",
+    1
    ]
   ]
  },
@@ -4030,24 +4353,28 @@
   ],
   "kx": [
    [
-    "SEEKH_LOG ke research register mein + chhota script",
-    "Prayog ke shuru aur ant mein",
-    "research"
+    "SEEKH_LOG.md ke research register mein ek entry (problem, baseline, ummeed): baseline = faster-whisper (uchharan.py) ka Hindi transcription",
+    "Awaaz ke baad, prayog se pehle",
+    "research",
+    1
    ],
    [
-    "SEEKH_LOG ke research register mein + chhota script",
-    "Prayog ke shuru aur ant mein",
-    "research"
+    "Gemini Transcribe se shabd-samay (cost guard ke saath, free key)",
+    "Awaaz ke baad; ek hi heading/page par, production rokke nahi",
+    "research",
+    1
    ],
    [
-    "SEEKH_LOG ke research register mein + chhota script",
-    "Prayog ke shuru aur ant mein",
-    "research"
+    "Wahi naap dono taraf: shabd-samay ki galti aur kharcha; fail hua to bhi register mein",
+    "Prayog ke turant baad",
+    "research",
+    1
    ],
    [
-    "GitHub PR (tests ke saath)",
-    "Kaam poora hone par",
-    "pr"
+    "Faayda dikhe to naya (gateway ke raaste) mein PR + test; warna register mein 'rakha, abhi nahi'",
+    "Naap ke baad, Navin ko report ke saath",
+    "pr",
+    1
    ]
   ]
  },
@@ -4076,24 +4403,28 @@
   ],
   "kx": [
    [
-    "SEEKH_LOG ke research register mein + chhota script",
-    "Prayog ke shuru aur ant mein",
-    "research"
+    "SEEKH_LOG.md ke research register mein ek entry (problem, baseline, ummeed): baseline = Codex tasveer mein character badalta",
+    "Kahani wali film par, prayog se pehle",
+    "research",
+    1
    ],
    [
-    "SEEKH_LOG ke research register mein + chhota script",
-    "Prayog ke shuru aur ant mein",
-    "research"
+    "Qwen-Image (licence pehle) se ek hi character kai tasveeron mein",
+    "Kahani wali film par; ek hi heading/page par, production rokke nahi",
+    "research",
+    1
    ],
    [
-    "SEEKH_LOG ke research register mein + chhota script",
-    "Prayog ke shuru aur ant mein",
-    "research"
+    "Wahi naap dono taraf: character kitna ek jaisa raha; fail hua to bhi register mein",
+    "Prayog ke turant baad",
+    "research",
+    1
    ],
    [
-    "GitHub PR (tests ke saath)",
-    "Kaam poora hone par",
-    "pr"
+    "Faayda dikhe to naya (licence ke baad) mein PR + test; warna register mein 'rakha, abhi nahi'",
+    "Naap ke baad, Navin ko report ke saath",
+    "pr",
+    1
    ]
   ]
  },
@@ -4122,24 +4453,28 @@
   ],
   "kx": [
    [
-    "SEEKH_LOG ke research register mein + chhota script",
-    "Prayog ke shuru aur ant mein",
-    "research"
+    "SEEKH_LOG.md ke research register mein ek entry (problem, baseline, ummeed): baseline = aaj ka data bank (private batches)",
+    "Har run ke baad, prayog se pehle",
+    "research",
+    1
    ],
    [
-    "SEEKH_LOG ke research register mein + chhota script",
-    "Prayog ke shuru aur ant mein",
-    "research"
+    "Har run ka record data bank mein, training default 'nahi'",
+    "Har run ke baad; ek hi heading/page par, production rokke nahi",
+    "research",
+    1
    ],
    [
-    "SEEKH_LOG ke research register mein + chhota script",
-    "Prayog ke shuru aur ant mein",
-    "research"
+    "Wahi naap dono taraf: kitne run record hue, kuch bahar to nahi gaya; fail hua to bhi register mein",
+    "Prayog ke turant baad",
+    "research",
+    1
    ],
    [
-    "GitHub PR (tests ke saath)",
-    "Kaam poora hone par",
-    "pr"
+    "Faayda dikhe to tools/data_bank.py mein PR + test; warna register mein 'rakha, abhi nahi'",
+    "Naap ke baad, Navin ko report ke saath",
+    "pr",
+    1
    ]
   ]
  },
@@ -4168,24 +4503,28 @@
   ],
   "kx": [
    [
-    "SEEKH_LOG ke research register mein + chhota script",
-    "Prayog ke shuru aur ant mein",
-    "research"
+    "SEEKH_LOG.md ke research register mein ek entry (problem, baseline, ummeed): baseline = plan/API ka kharcha",
+    "Jab sasta lage aur Navin haan kahein, prayog se pehle",
+    "research",
+    1
    ],
    [
-    "SEEKH_LOG ke research register mein + chhota script",
-    "Prayog ke shuru aur ant mein",
-    "research"
+    "Ek chhota khula model GPU par ek kaam ke liye (budget Navin ka)",
+    "Jab sasta lage aur Navin haan kahein; ek hi heading/page par, production rokke nahi",
+    "research",
+    1
    ],
    [
-    "SEEKH_LOG ke research register mein + chhota script",
-    "Prayog ke shuru aur ant mein",
-    "research"
+    "Wahi naap dono taraf: kharcha aur quality; fail hua to bhi register mein",
+    "Prayog ke turant baad",
+    "research",
+    1
    ],
    [
-    "GitHub PR (tests ke saath)",
-    "Kaam poora hone par",
-    "pr"
+    "Faayda dikhe to naya (Navin ki haan ke baad) mein PR + test; warna register mein 'rakha, abhi nahi'",
+    "Naap ke baad, Navin ko report ke saath",
+    "pr",
+    1
    ]
   ]
  },
@@ -4214,24 +4553,28 @@
   ],
   "kx": [
    [
-    "SEEKH_LOG ke research register mein + chhota script",
-    "Prayog ke shuru aur ant mein",
-    "research"
+    "SEEKH_LOG.md ke research register mein ek entry (problem, baseline, ummeed): baseline = script mein what-if/seemayein abhi kitni",
+    "Script ke agle kaam par, prayog se pehle",
+    "research",
+    1
    ],
    [
-    "SEEKH_LOG ke research register mein + chhota script",
-    "Prayog ke shuru aur ant mein",
-    "research"
+    "Script/tutor field mein ulte udaharan, seemayein, what-if (ek heading)",
+    "Script ke agle kaam par; ek hi heading/page par, production rokke nahi",
+    "research",
+    1
    ],
    [
-    "SEEKH_LOG ke research register mein + chhota script",
-    "Prayog ke shuru aur ant mein",
-    "research"
+    "Wahi naap dono taraf: AI student ke galat jawab kam hue?; fail hua to bhi register mein",
+    "Prayog ke turant baad",
+    "research",
+    1
    ],
    [
-    "GitHub PR (tests ke saath)",
-    "Kaam poora hone par",
-    "pr"
+    "Faayda dikhe to sawaal_suchi.json + skill mein PR + test; warna register mein 'rakha, abhi nahi'",
+    "Naap ke baad, Navin ko report ke saath",
+    "pr",
+    1
    ]
   ]
  },
@@ -4260,24 +4603,28 @@
   ],
   "kx": [
    [
-    "SEEKH_LOG ke research register mein + chhota script",
-    "Prayog ke shuru aur ant mein",
-    "research"
+    "SEEKH_LOG.md ke research register mein ek entry (problem, baseline, ummeed): baseline = ek tareeke se dikhana",
+    "Film yojana mein, prayog se pehle",
+    "research",
+    1
    ],
    [
-    "SEEKH_LOG ke research register mein + chhota script",
-    "Prayog ke shuru aur ant mein",
-    "research"
+    "dikhana.py se ek concept ke 2–3 dikhane ke tareeke, naap se chunav",
+    "Film yojana mein; ek hi heading/page par, production rokke nahi",
+    "research",
+    1
    ],
    [
-    "SEEKH_LOG ke research register mein + chhota script",
-    "Prayog ke shuru aur ant mein",
-    "research"
+    "Wahi naap dono taraf: Navin ki pasand vs code ka chunav; fail hua to bhi register mein",
+    "Prayog ke turant baad",
+    "research",
+    1
    ],
    [
-    "GitHub PR (tests ke saath)",
-    "Kaam poora hone par",
-    "pr"
+    "Faayda dikhe to dikhana.py mein PR + test; warna register mein 'rakha, abhi nahi'",
+    "Naap ke baad, Navin ko report ke saath",
+    "pr",
+    1
    ]
   ]
  },
@@ -4306,24 +4653,28 @@
   ],
   "kx": [
    [
-    "SEEKH_LOG ke research register mein + chhota script",
-    "Prayog ke shuru aur ant mein",
-    "research"
+    "SEEKH_LOG.md ke research register mein ek entry (problem, baseline, ummeed): baseline = bina maksad ki chingari/chaal (12.6 c mein)",
+    "Film check ke agle PR mein, prayog se pehle",
+    "research",
+    1
    ],
    [
-    "SEEKH_LOG ke research register mein + chhota script",
-    "Prayog ke shuru aur ant mein",
-    "research"
+    "film_faults mein 'har movement ka maksad' check",
+    "Film check ke agle PR mein; ek hi heading/page par, production rokke nahi",
+    "research",
+    1
    ],
    [
-    "SEEKH_LOG ke research register mein + chhota script",
-    "Prayog ke shuru aur ant mein",
-    "research"
+    "Wahi naap dono taraf: kitni bekaar chaal pakdi, golden par chup; fail hua to bhi register mein",
+    "Prayog ke turant baad",
+    "research",
+    1
    ],
    [
-    "GitHub PR (tests ke saath)",
-    "Kaam poora hone par",
-    "pr"
+    "Faayda dikhe to tools/film_faults.py mein PR + test; warna register mein 'rakha, abhi nahi'",
+    "Naap ke baad, Navin ko report ke saath",
+    "pr",
+    1
    ]
   ]
  },
@@ -4352,24 +4703,28 @@
   ],
   "kx": [
    [
-    "SEEKH_LOG ke research register mein + chhota script",
-    "Prayog ke shuru aur ant mein",
-    "research"
+    "SEEKH_LOG.md ke research register mein ek entry (problem, baseline, ummeed): baseline = har output alag likha",
+    "Saancha wali heading par, prayog se pehle",
+    "research",
+    1
    ],
    [
-    "SEEKH_LOG ke research register mein + chhota script",
-    "Prayog ke shuru aur ant mein",
-    "research"
+    "Ek saancha (2.2) se film, khel, notes, tutor teeno",
+    "Saancha wali heading par; ek hi heading/page par, production rokke nahi",
+    "research",
+    1
    ],
    [
-    "SEEKH_LOG ke research register mein + chhota script",
-    "Prayog ke shuru aur ant mein",
-    "research"
+    "Wahi naap dono taraf: kitna dobara likhna bacha; fail hua to bhi register mein",
+    "Prayog ke turant baad",
+    "research",
+    1
    ],
    [
-    "GitHub PR (tests ke saath)",
-    "Kaam poora hone par",
-    "pr"
+    "Faayda dikhe to bie/brain/saancha/ mein PR + test; warna register mein 'rakha, abhi nahi'",
+    "Naap ke baad, Navin ko report ke saath",
+    "pr",
+    1
    ]
   ]
  },
@@ -4398,24 +4753,28 @@
   ],
   "kx": [
    [
-    "SEEKH_LOG ke research register mein + chhota script",
-    "Prayog ke shuru aur ant mein",
-    "research"
+    "SEEKH_LOG.md ke research register mein ek entry (problem, baseline, ummeed): baseline = screen par electron/charge ki ginti ki galtiyan",
+    "Film check mein, prayog se pehle",
+    "research",
+    1
    ],
    [
-    "SEEKH_LOG ke research register mein + chhota script",
-    "Prayog ke shuru aur ant mein",
-    "research"
+    "hisaab + studio_film check: electron kahan se kahan, charge aur ginti bachi",
+    "Film check mein; ek hi heading/page par, production rokke nahi",
+    "research",
+    1
    ],
    [
-    "SEEKH_LOG ke research register mein + chhota script",
-    "Prayog ke shuru aur ant mein",
-    "research"
+    "Wahi naap dono taraf: kitni asli galti pakdi; fail hua to bhi register mein",
+    "Prayog ke turant baad",
+    "research",
+    1
    ],
    [
-    "GitHub PR (tests ke saath)",
-    "Kaam poora hone par",
-    "pr"
+    "Faayda dikhe to hisaab.py + studio_film mein PR + test; warna register mein 'rakha, abhi nahi'",
+    "Naap ke baad, Navin ko report ke saath",
+    "pr",
+    1
    ]
   ]
  },
@@ -4444,24 +4803,28 @@
   ],
   "kx": [
    [
-    "SEEKH_LOG ke research register mein + chhota script",
-    "Prayog ke shuru aur ant mein",
-    "research"
+    "SEEKH_LOG.md ke research register mein ek entry (problem, baseline, ummeed): baseline = kitaab ki kami jo writer chhod deta",
+    "Script se pehle, prayog se pehle",
+    "research",
+    1
    ],
    [
-    "SEEKH_LOG ke research register mein + chhota script",
-    "Prayog ke shuru aur ant mein",
-    "research"
+    "kitab_jaanch + writer: jo kitaab nahi kehti par zaroori, level ke hisaab se",
+    "Script se pehle; ek hi heading/page par, production rokke nahi",
+    "research",
+    1
    ],
    [
-    "SEEKH_LOG ke research register mein + chhota script",
-    "Prayog ke shuru aur ant mein",
-    "research"
+    "Wahi naap dono taraf: AI student ki samajh pehle-baad; fail hua to bhi register mein",
+    "Prayog ke turant baad",
+    "research",
+    1
    ],
    [
-    "GitHub PR (tests ke saath)",
-    "Kaam poora hone par",
-    "pr"
+    "Faayda dikhe to kitab_jaanch.py + skill mein PR + test; warna register mein 'rakha, abhi nahi'",
+    "Naap ke baad, Navin ko report ke saath",
+    "pr",
+    1
    ]
   ]
  }
