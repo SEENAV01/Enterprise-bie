@@ -7682,3 +7682,20 @@ Research record (register form, in proportion).
 - **Measured.** In tests only, with a stand-in writer: the first model said in names comes back with 6 of 6 steps and 6 of 6
   numbers; seven faults put in are each told.
 - **Level.** IMPLEMENTED. No live run yet. The first one is 12.4.2 itself, so that BIE's model stands beside the first.
+
+## 24 December 2026: questions whose answers the model works out (Raasta 2, B1b; register 2.4, 2.8, L.14)
+
+- **Problem.** Every question of a game, a note or a test is written by an AI with its answer, and a wrong answer has to be
+  found by someone who knows. Wrong options are opinions too.
+- **Changed in BIE.** `bie/brain/saancha/sawaal.py` runs the heading's model first and asks for what happened: what piles up
+  when a machine stops, whether another step can go on, where a thing is made, the order of a road, a number for the exam.
+  Each question has one right option, and each wrong one is wrong by the same run. `jaancho` asks the model again, so a
+  question is caught when its model has been mended. The game's maker gets the model and these questions (`model.md`); the
+  running page of a model has them as "Khud jaancho".
+- **What building it taught.** A short run gives a wrong answer: with complex III stopped, NADH still fills the last free UQ,
+  so "NADH se UQ goes on" looked right. In a cell it stands still a moment later. The question is now asked of a long run
+  made twice, the second time with twice the fuel: a step that goes on happens more often, one that has stopped does not.
+- **Measured.** NCERT 12.4.2: 22 questions of 5 kinds, 0 AI tokens, each checked by its own model. The first draft had one
+  misleading answer ("H⁺ piles up" for complex I) and one ambiguous kind; both were found by reading all of them, and the
+  rules mended, not the questions.
+- **Level.** IMPLEMENTED. No game has been made with them; Navin has not read them.
