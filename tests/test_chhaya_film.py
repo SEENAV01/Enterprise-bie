@@ -1094,9 +1094,12 @@ class TheCfFiveReview(unittest.TestCase):
         rows = [{"n": 1, "duniya": "D", "dekhna": "poora baandh"},
                 {"n": 2, "duniya": "D", "kriya": "aana-jaana", "cheezein": ["Baandh ka paani"],
                  "raasta": "upar ka paani → neeche ka paani", "dekhna": "paani neeche behe"},
-                {"n": 3, "duniya": "D", "dekhna": "turbine ghoome"}]
-        s, _ = written(rows, {"D": dam}, duniya={"D": {"peeche_chalti": "jab gate khula ho, upar ka paani neeche behta rehta"}})
-        self.assertEqual([sum(1 for m in x["moves"] if m["loop"]) for x in s], [0, 1, 0])
+                {"n": 3, "duniya": "D", "dekhna": "turbine ghoome"},
+                {"n": 4, "duniya": "D", "dekhna": "dhaara chalti rahe"}]
+        s, _ = written(rows, {"D": dam}, texts={4: "Paani neeche behta hi rehta hai."},
+                       duniya={"D": {"peeche_chalti": "jab gate khula ho, upar ka paani neeche behta rehta"}})
+        # line 2 moves the water itself, so the flow comes with the first line after it that only speaks of the water
+        self.assertEqual([sum(1 for m in x["moves"] if m["loop"]) for x in s], [0, 0, 0, 1])
         room = {"at": {"agarbatti": [16, 52], "kamra": [50, 40]}, "flow": {"what": "dot", "points": [[16, 52], [60, 30]]}}
         s, _ = written([{"n": 1, "duniya": "K", "dekhna": "kamre mein agarbatti"},
                         {"n": 2, "duniya": "K", "dekhna": "kone mein agarbatti jale"}], {"K": room},
@@ -1790,7 +1793,8 @@ class TheBOneCheck(unittest.TestCase):
         self.assertEqual([(m["what"], m.get("stay")) for m in two["moves"]], [("NADP+", True), ("e-", True), ("e-", True)])
         self.assertEqual(two["reacts"], [])
         six = self.line(6)                                            # "do electron milein par NADPH na bane"
-        self.assertFalse([m for m in six["moves"] if m["what"] == "e-"])        # it already holds them
+        # it already holds them; only the world's own electron flow runs, which starts with the first line that says it
+        self.assertFalse([m for m in six["moves"] if m["what"] == "e-" and not m.get("loop")])
         self.assertIn("slotNADP+", [x["id"] for x in six["sketch"]])            # its empty place
         self.assertFalse([m for m in self.line(7)["moves"] if m["what"] == "NADP+"])
         nine = self.line(9)

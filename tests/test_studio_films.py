@@ -286,7 +286,7 @@ class LivingFilm(unittest.TestCase):
 
     def test_player_plays_living_films_and_the_voice(self):
         page = (ROOT / "bie" / "brain" / "studio_player.html").read_text(encoding="utf-8")
-        for hook in ("function molecule(name,parent)", "function addReact(", "function stepReact(", "function addCycle(",
+        for hook in ("function molecule(name,parent,n,q)", "function addReact(", "function stepReact(", "function addCycle(",
                      "function stepCycle(", "f.type==='spin'", "classList.add('ghost')", "BIEVoice.play(", "BIEVoice.unlock()",
                      "/*__VOICE__*/", "id=\"vnote\"", "addReact(r,", "addCycle(c,", "voice:BIEVoice.state"):
             self.assertIn(hook, page)
@@ -308,7 +308,7 @@ class LivingFilm(unittest.TestCase):
         self.assertIn("declutter(now)", tick)
         self.assertIn("g.mtag", page[page.index("function declutter("):])
         self.assertIn("{class:'mtag'}", page[page.index("function molecule("):page.index("function declutter(")])
-        for who, level in (("q.becomes,'gold',wsvg),3)", "carrier"), ("sprite(m.what,m.colour,wsvg),1)", "move"),
+        for who, level in (("q.becomes,'gold',wsvg),3)", "carrier"), ("sprite(m.what,m.colour,wsvg,0,m.gino),1)", "move"),
                            ("sprite(w,'gold',wsvg),0)", "flyer")):
             self.assertIn(who, page, level)
         sentence = page[page.index("function sentence(k)"):page.index("function speak(")]

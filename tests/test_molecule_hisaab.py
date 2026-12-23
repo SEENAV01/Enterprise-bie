@@ -273,16 +273,18 @@ class GeneralShowingRules(unittest.TestCase):
     def writer(self):
         return chhaya_film.Writer.__new__(chhaya_film.Writer)
 
-    def test_any_count_of_the_badlaav_is_a_counter_card(self):
-        for badlaav, want in (("ginti: 10 mazdoor", [("mazdoor", "10")]),
-                              ("hisaab: laga 2, bana 0", [("laga", "2"), ("bana", "0")]),
-                              ("ginti: 2 pyruvic acid; net 2 ATP, 2 NADH + H⁺", [("pyruvic acid", "2"), ("ATP", "2"),
-                                                                                   ("NADH + H⁺", "2")])):
-            s = {"words": [], "roman": "x"}
-            self.assertTrue(self.writer().count_cards(s, {"badlaav": badlaav}, "x"))
-            self.assertEqual([(w["text"], w["parts"][1]) for w in s["words"]], want)
-            self.assertTrue(all(w["do"] == "count" and w["parts"][0] == "0" for w in s["words"]))
-        self.assertFalse(self.writer().count_cards({"words": [], "roman": "x"}, {"badlaav": "ginti: bahut"}, "x"))
+    def test_what_the_badlaav_counts_is_named_cleanly(self):
+        w = self.writer()
+        w.vastu = {}
+        for badlaav, dekhna, want in (
+                ("ginti: 10 mazdoor", "", [("mazdoor", "10")]),
+                ("hisaab: laga 2, bana 0", "kone mein 'laga: 2' aur 'bana: 0' chamkein", [("laga", "2"), ("bana", "0")]),
+                ("ginti: 2 pyruvic acid; net 2 ATP", "", [("pyruvic acid", "2"), ("ATP", "2")]),
+                ("glycerol ke 3 carbon gine; har carbon par 1 fatty acid", "", [("carbon", "3"), ("fatty acid", "1")]),
+                ("ginti: ATP 2 kadamon par laga", "", [("kadamon", "2")]),
+                ("ginti: pehle 6 carbon, ab 3 + 3 = 6", "", [("carbon", "6")]),        # never a card reading "+"
+                ("ginti: bahut", "", [])):
+            self.assertEqual(w.note_counts({"badlaav": badlaav, "dekhna": dekhna}), want, badlaav)
 
     def test_a_part_of_a_said_word_splits_that_word(self):
         s = {"words": [], "roman": "Anaerobic ka matlab bina oxygen."}

@@ -7527,3 +7527,81 @@ Research record (register form, in proportion).
     renew.
   - Weak-word counts were measured locally on the same pages before the VM run.
   - Teaching quality is Navin's to judge.
+
+## 24 December 2026: 12.6's and 12.2's film faults by kind (Raasta 2, B0 and B1a; register 3.5, 1.1 to 1.9; research register)
+
+- **Problem.** Heading 12.6's seven films (jobs w11a to w11g) and heading 12.2's six (w10a to w10f) had passed no bar:
+  426 faults on their forms by main's checks and 180 on their screens. Every earlier mend was made film by film.
+- **Root cause, one for most kinds.** BIE knew a thing by one name and counted by one rule, and both were tables written
+  on Chapter 11 (`SAID_AS`, `MOVER_WORDS`, `FLOW_SAYS`, "the last number of the note"). In a new chapter names, flows,
+  counters, timings and origins failed together. No check could see it: the checks read the same tables.
+- **Baseline.** The saved forms read by today's checks, and the pages looked at frame by frame with main's code.
+- **Changed in BIE, for any chapter.**
+  - *Names* (`bole_naam.py`): every name a thing is called by, from the film's own vastu-kosh, its full names, an acid
+    and its salt, and the script's own "yaani" lines. A thing the line only points at ("do tukde") carries no unsaid name.
+  - *Counts* (`bole_ginti.py`): a counter shows a number only when the line says it, with the thing it counts. Atoms a
+    line counts are ringed 1, 2, 3 on the molecule itself, only where its drawn structure has that many.
+  - *Reactions*: both sides keep their true counts ("8 × Acetyl CoA"), checked by carbon.
+  - *Origins*: said only when known (what the film made it from, the space round the enzyme, the air).
+  - *What is finished leaves*: a product, a counted thing and a concept word go when the film has moved on.
+  - *Size*: a molecule is about as large as in the films Navin passed (11 % of the frame; it was up to 22 %), one scale
+    for all molecules of a meeting, and two of a count stand side by side.
+  - *Diagrams* (`naqsha.py`): a flowchart's names stand inside its own boxes, for any subject's figure.
+  - *Pauses*: where nothing new comes for 2.6 s the camera goes to the thing the voice names, from the picture's own map;
+    where it cannot come closer the thing lights.
+  - Only a round thing rolls (a worker turned head over heels in 12.2b); a word is cut only at its real pieces
+    ("GLYCERALHYDE" was on the screen in 12.2d).
+  - Checks that misread are mended: a look a prompt rules out ("nothing plastic"), a pathway drawn as a staircase taken
+    for a view of a cell, H⁺ inside the lumen held to the place of its name.
+- **Tools.** `tools/film_again.py` forms the saved films again with today's code and counts faults by kind in 20 seconds,
+  no AI, no VM (`--look` also looks at the pages); `bie/brain/teen_set.json` keeps practice (12.6, 12.2, 12.4.2),
+  regression (the passed films) and unseen headings (17.2.2, 15.4, 9.8, Chapter 13) apart, and the tool refuses an unseen
+  one; `tools/naap.py` gives a heading's cost from its runs' own records.
+- **Measured, forms** (13 films, both forms read by the same checks): 390 → 118; the films' own exam 249 of 294 (248 before).
+
+  | Kind | Before | After |
+  |---|---|---|
+  | a thing in a joining the line does not name | 171 | 39 |
+  | origin not known (E4) | 64 | 23 |
+  | moves the line does not say (E8) | 62 | 3 |
+  | too many molecules at once | 24 | 3 |
+  | a part acts, the line only names it (E2) | 12 | 12 |
+  | outside the kit | 8 | 0 |
+  | too many big words | 8 | 6 |
+  | a road that ends off its place (E1) | 5 | 0 |
+  | the rest | 36 | 32 |
+
+- **Measured, screens** (13 films looked at frame by frame, before with main's code): 183 → 111 (12.6: 70 → 46; 12.2: 113 → 65).
+
+  | Kind | Before | After |
+  |---|---|---|
+  | the screen stays still 3.5 s | 69 | 49 |
+  | words on words | 40 | 9 |
+  | a moving thing hidden under a word | 22 | 8 |
+  | weak words | 15 | 12 |
+  | small on a phone held upright | 17 | 21 |
+  | the rest | 20 | 12 |
+
+- **Passed films** (regression): 38 → 25 faults, no kind rose, exam 82/82, gaps 3.
+- **Wrong science no check had caught, now gone by rule:** six glucose for "chhe carbon"; four sucrose for "chaar ATP";
+  one PGAL giving two BPGA; "Fatty acid: Krebs' cycle se"; "Pᵢ: fats se".
+- **What it costs (3.5).** Heading 12.6: 123.8 M Claude tokens and 349 machine minutes in the runs its output rests on,
+  4.8 % of the week, against a goal of 0.18 % and 15 minutes a heading (27 times the tokens, 23 times the time); 254.5 M
+  over all 37 tries. Heading 12.2: 97.7 M and 293 minutes (3.8 %). The film stage is 87 M of 12.6's. The week's share is
+  an estimate (26 M ≈ 1 %, job c3); Codex's picture tokens are not in the film runs' records.
+- **Limits.**
+  - A part of the fall is checks that misread Hinglish names or drawings, not better showing; where a check changed, the
+    old form is read by the changed check too.
+  - Only practice headings are measured. No unseen heading was run; that is B1c's gate.
+  - Origins still missing (23): the chhaya does not carry where a joining thing comes from, so code cannot say it. It is
+    not a third round of mending: the origin goes into the shared model (register 2.2) and the chhaya's own check.
+  - E2 (12): a part that acts on a line that only names it. Turning the act into a glow was measured on 21 December as
+    taking good showing out, so it is only reported.
+  - Still screens fell less than the register's bar (under 20). The ruler is the mean change of the whole frame: a ring, a
+    counted carbon or a turning clock does not move it. By a finer ruler (any of 16 x 9 squares changing), lines where
+    nothing at all moves for 3.5 s went from 8 to 3 of 449. What is left are pictures whose subject fills the frame, where
+    the camera cannot lean; more needs a showing the line's own chhaya asks for, not a third round of code.
+  - Small on a phone held upright rose from 17 to 21, because molecules are no longer drawn over the picture. The page
+    has a view of its own for that screen (`tall.html`, letters 1.78 times as large), which this ruler does not see;
+    register 1.10.
+  - Teaching quality is Navin's to judge; he has not seen these films.
