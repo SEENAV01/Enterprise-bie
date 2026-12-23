@@ -8,7 +8,7 @@ Har naya kaam shuru karne se pehle yahan dekho: bana hai? chala? kahan judega? (
 
 - bie/brain ki Python files kisi kaam mein: 117/117; tools: 159/159; purane packages: 1777/1777.
 - Functions: 8800 (bie/brain 2489); 21 December se recorded VM runs (23) mein chale: 679. Code check messages: 1018.
-- NIYAM ke 97 rows mein 88 ka code-ghar likha (baaki demo aur BIE-output verdict rows).
+- NIYAM ke 97 rows mein 88 ka code-ghar likha; baaki 9 verdict rows (mana ki gayi cheezein, demo, BIE output) par 'code-ghar nahi' aur unka demo ya seekh ka ghar likha.
 - Samay-rekha: 528 merged PRs, 273 SEEKH_LOG entries.
 - bie/brain files jinka koi function 21 Dec se recorded run mein nahi chala (82): ank.py, assets.py, band.py, canvas.py, canvas_director.py, cards.py, chapter_file.py, coder.py, common.py, content_types.py, cost.py, coverage.py, dikhana.py, director.py, engines.py, explanations.py, fake.py, fake_codex.py, film_review.py, formats.py, game.py, game_build.py, game_levels.py, game_runtime.py, ganit.py, gold/money_v2/__init__.py, gold/money_v2/builder.py, gold/money_v2/script_data.py, graph_data.py, hinglish.py, jeev.py, khel.py, khel_jod.py, khel_world.py, kitab_jaanch.py, lesson.py, level.py, look.py, mel.py, naam.py, naksha.py, notes.py, notes_pages.py, notes_render.py, pages.py, part_bend.py, prerequisites.py, pyq_bio.py, pyq_chem.py, pyq_math.py, pyq_models.py, reading.py, regression.py, rulebook.py, runner.py, saanche.py, shots.py, show_director.py, show_writers.py, soul.py, studio_dub.py, studio_game.py, studio_pyq.py, studio_student.py, taaza.py, tathya.py, understanding.py, video/box_rules.py, video/boxes.py, video/econ_graph.py, video/models3d.py, video/narration.py, video/render.py, video/saanche.py, video/screen_text.py, video/shown_said.py, video/showplan.py, video/text_audit.py, video/timing.py, video/world.py, visual.py, visual_thinking.py. Faisla: Hissa 2, charan 5.
 - 12.2 aur 12.6 ki 13 filmon ki galtiyan kind ke hisaab se: molecule naam nahi liya (F-0a) 171; screen der tak ruki (A5) 66; kahan se aaya nahi dikha (E4) 64; bina bole chala (E8) 62; shabd ek doosre par / teer shabd par 40; anya 38; chalti cheez label ke neeche chhupi 30; screen ke shabd: koi table nahi (unshown) 24; bahut molecule ek saath 23; shabd zameen se kam alag (contrast) 19; phone khada: line toot-ti 17; move ki cheez kit se bahar 16; picture line ke level ki nahi 16; baaki unshown 14; MP4 khaali stretch 13; ginti: counter nahi (unshown) 12; bade shabd zyada 8; shots ki ginti / use sentence 6; raasta pin par khatam nahi (E1) 5; line kehti hai part, kuch nahi hila (K1) 3.
@@ -30,10 +30,16 @@ Har naya kaam shuru karne se pehle yahan dekho: bana hai? chala? kahan judega? (
 
 Har suchi ka har khaana aur har khuli cheez ka aage ka ghar code ginta hai; sab 0 hon tabhi register 'poora' (Navin, 23 December 2026).
 
+- doosri suchiyan: khaali khaana (faisle, purana BIE, libraries, saare niyam, NIYAM, files): **0**
+- faisle: tareekh nahi mili: **0**
+- files: Hissa 2 mein naam jo repo mein nahi (aur 'naya' nahi likha): **0**
+- files: Hissa 1 mein naam jo repo mein nahi: **0**
 - kaam: khaali khaana: **0**
 - kaam: aage ka kadam (ya 'sirf istemal') nahi: **0**
 - aage: khaali khaana: **0**
 - aage: chhote kadam bina apne kaise/kab: **0**
+- hawale: kadam id jo Hissa 2 mein nahi (har suchi se): **0**
+- hawale: mile hue kadam par seedha (naya ghar likha nahi): **0**
 - aage: kram mein nahi (na mila): **0**
 - lakshya: budget ke kadam jo kram mein nahi: **0**
 - aage: raasta (phase) ka naam do baar: **0**
@@ -356,7 +362,7 @@ Har suchi ka har khaana aur har khuli cheez ka aage ka ghar code ginta hai; sab 
 - **BIE mein kahan, kab, kaise:** bie/brain/tathya.py · kitab_jaanch.
 - **Kya deta:** Dhyaan-suchi har heading ke liye.
 - **Aage:** Har nayi kitaab mein badhegi; notes ke 'common galti' panne.
-- **Aage ka kadam (Hissa 2):** → 2.12
+- **Aage ka kadam (Hissa 2):** → 2.5 (2.12 ismein mila)
 - **NIYAM:** S-17
 - **Code (1 files):** `bie/brain/tathya.py` (368 lines, chale 0/3, tests 1)
 - **PRs (4):** #405, #434, #447, #490
@@ -653,7 +659,7 @@ Har suchi ka har khaana aur har khuli cheez ka aage ka ghar code ginta hai; sab 
 - **BIE mein kahan, kab, kaise:** tools/script_writer_check.py · writer ka ek read-only command.
 - **Kya deta:** Self-check report.
 - **Aage:** Har script.
-- **Aage ka kadam (Hissa 2):** → 1.14, 6.6
+- **Aage ka kadam (Hissa 2):** → 2.10 (1.14 ismein mila), 6.6
 - **Code (1 files):** `tools/script_writer_check.py` (222 lines, chale 0/5, tests 1)
 - **PRs (15):** #225, #228, #229, #298, #373, #376, #378, #405, #407, #448, #447, #459, #497, #518, #523
 
@@ -971,7 +977,7 @@ Har suchi ka har khaana aur har khuli cheez ka aage ka ghar code ginta hai; sab 
 - **BIE mein kahan, kab, kaise:** chhaya_film.py Writer.thought, breaking, never, cross, sides, side_words, both_crowds, both_membranes, open_question, analogy_map, analogy_pin, ghost, searching, forward, shrink_away; halves().
 - **Kya deta:** Sketches, split shots.
 - **Aage:** Har subject ki galatfahmiyan (R18); tutor ke liye.
-- **Aage ka kadam (Hissa 2):** → L.13, 2.6
+- **Aage ka kadam (Hissa 2):** → 2.4 (L.13 ismein mila), 2.6
 - **NIYAM:** N1, H3, N6, X1, C1
 - **Code (1 files):** `bie/brain/chhaya_film.py` (5456 lines, chale 157/211, tests 10)
 - **PRs (41):** #330, #331, #332, #333, #337, #339, #340, #341, #343, #344, #345, #346, #351, #358, #359, #361, #384, #387, #388, #391, #365, #366, #367, #369, #370, #371, #377, #381, #392, #393, #399, #409, #410, #411, #412, #525, #531, #532, #534, #536 …
@@ -1257,7 +1263,7 @@ Har suchi ka har khaana aur har khuli cheez ka aage ka ghar code ginta hai; sab 
 - **BIE mein kahan, kab, kaise:** bie/brain/studio_player.html, studio_tall.html · studio_film.html().
 - **Kya deta:** film.html.
 - **Aage:** Tutor (rukna, tap par sawaal: Lakshya L9 'Ungli se poochho').
-- **Aage ka kadam (Hissa 2):** → 2.6, L.12
+- **Aage ka kadam (Hissa 2):** → 2.6, 2.6 (L.12 ismein mila)
 - **NIYAM:** F-1, F-2, G2, G4, C4, H3
 
 #### K078 · Film build (film_build.py), page dobara (page_again.py, studio_rewrap.py)
@@ -1652,7 +1658,7 @@ Har suchi ka har khaana aur har khuli cheez ka aage ka ghar code ginta hai; sab 
 - **BIE mein kahan, kab, kaise:** bie/brain/studio_book.py · vm_studio.heading_book, book.
 - **Kya deta:** book.html.
 - **Aage:** L5: bachcha bina film ke samajh le; namuna 12.4.2 (one path).
-- **Aage ka kadam (Hissa 2):** → 2.5, 2.12
+- **Aage ka kadam (Hissa 2):** → 2.5, 2.5 (2.12 ismein mila)
 - **NIYAM:** N5
 - **Code (1 files):** `bie/brain/studio_book.py` (167 lines, chale 2/8, tests 2)
 - **PRs (3):** #166, #283, #446
@@ -2176,7 +2182,7 @@ Har suchi ka har khaana aur har khuli cheez ka aage ka ghar code ginta hai; sab 
 - **BIE mein kahan, kab, kaise:** Artifacts: AcTKB189xhPSJ2kTkNSQ8s, FLK6Nd7iF856J1UERffcPA (v5), 1xKEBF1cpewp9ZcJdgHJSc, U24Fjze3ZwD2SN55fwWuw9, NgQbesK9etPQUq61hJLW21, CaWNqffQojNVmvb2z6MooP.
 - **Kya deta:** Seekh.
 - **Aage:** Living Book ka Campbell level abhi BIE mein nahi (Navin, 3 Dec: "aas paas bhi nhi").
-- **Aage ka kadam (Hissa 2):** → 2.12
+- **Aage ka kadam (Hissa 2):** → 2.5 (2.12 ismein mila)
 
 #### K137 · Film demos: golden film 11.6.3a, dream film, E2 clips, Van Helmont, 3D balance, 11.6.3b demo v2
 
@@ -2397,8 +2403,8 @@ Ek heading ka budget (aaj naapa vs lakshya ka hissa; lakshya ka bantwara Claude 
 - **Kyon karna hai:** "Phir yeh na bolo ki yeh wahi tak tha ... yeh chhoot gaya" (Navin, 21 Dec 22:06). Har naye kaam se pehle yahan dekhna: bana hai? chala? kahan judega?
 - **Kaise use hoga:** Navin aur Claude har naye kaam se pehle page kholte hain; khoj se kaam, file ya function milta hai.
 - **Kahan use hoga:** Sab
-- **Kahan lagega:** docs/roadmap/KAAM_REGISTER.md, tools/kaam_register.py (code facts har PR par taaza)
-- **Kaise call hoga:** Page (artifact) ya docs/roadmap/KAAM_REGISTER.md; data kaam_register/*.json.
+- **Kahan lagega:** docs/roadmap/KAAM_REGISTER.md, docs/roadmap/kaam_register/ (data); tools/kaam_register.py naya, kadam 0.2 banayega
+- **Kaise call hoga:** Page (artifact) ya docs/roadmap/KAAM_REGISTER.md; data docs/roadmap/kaam_register/*.json.
 - **Kab call hoga:** Har naye kaam ya faisle se pehle; har bade kaam ke baad taaza.
 - **Usse kya hoga:** Kuch bhi do baar nahi banta; 'yeh chhoot gaya' wali baat pehle pakdi jaati hai.
 - **Daayra:** Poora BIE
@@ -2472,7 +2478,7 @@ Ek heading ka budget (aaj naapa vs lakshya ka hissa; lakshya ka bantwara Claude 
 - **Kyon karna hai:** Bhoolna band: naya kaam bina register ke merge hi na ho.
 - **Kaise use hoga:** PR khulte hi test dekhta hai ki har nayi bie/brain ya tools file kisi kaam se judi hai.
 - **Kahan use hoga:** Neev
-- **Kahan lagega:** tools/kaam_register.py, tests/test_kaam_register.py
+- **Kahan lagega:** tools/kaam_register.py (naya), tests/test_kaam_register.py (naya)
 - **Kaise call hoga:** python -B tools/kaam_register.py (naya) → data; tests/test_kaam_register.py (naya) CI mein.
 - **Kab call hoga:** Har PR par (CI), aur merge ke baad main par.
 - **Usse kya hoga:** Register kabhi purana nahi; nayi file bina likhe merge nahi hoti.
@@ -3660,7 +3666,7 @@ Ek heading ka budget (aaj naapa vs lakshya ka hissa; lakshya ka bantwara Claude 
 - **Kyon karna hai:** Production ki filmein code se tabhi jab saancha ho; ek saancha kai chapter (ROADMAP 21 Dec, track 2).
 - **Kaise use hoga:** Har nayi heading ki film pehle suchi dekh kar saancha uthati hai.
 - **Kahan use hoga:** Saancha-kit
-- **Kahan lagega:** bie/brain/saancha/ + docs (suchi)
+- **Kahan lagega:** bie/brain/saancha/ (naya, kadam 2.2 banata hai) + docs (suchi)
 - **Kaise call hoga:** saancha.find(heading) (naya).
 - **Kab call hoga:** R3 mein, production se pehle.
 - **Usse kya hoga:** Film AI ka kharcha ghate, ek model kai jagah.
@@ -4245,7 +4251,7 @@ Ek heading ka budget (aaj naapa vs lakshya ka hissa; lakshya ka bantwara Claude 
 - **Kyon karna hai:** Astra (16 Dec): rejected kaam aur kaaran bhi data; training aur tulna ke liye.
 - **Kaise use hoga:** Navin ka har verdict (haan/na + kaaran) machine record mein.
 - **Kahan use hoga:** Data bank
-- **Kahan lagega:** bie/brain/data_bank (index), register ka 'Faisle' tab
+- **Kahan lagega:** tools/data_bank.py (index), register ka 'Faisle' tab
 - **Kaise call hoga:** data_bank index (verdict field, naya).
 - **Kab call hoga:** Har verdict ke turant baad.
 - **Usse kya hoga:** BIE apne verdict se seekh sakta hai.
@@ -5361,7 +5367,7 @@ Haal: BIE (bana aur juda) · AADHA · DEMO · NAHI (baat hui, BIE mein nahi) · 
 - **BIE** · 3 Dec · baad-ki-baatein 1 · Faisla: Film HTML page (studio_player) kyun: render nahi, bina GPU photoreal, sasta sudhaar, offline phone par; MP4 sirf copy. — *BIE mein:* studio_player.html (18 Nov), film_render.py MP4 (#381, #385).
 - **KHULA** · 3 Dec · baad-ki-baatein 1 · Lakshya: Poori Class 11 Bio kitaab one button par: aaj ki raftaar se ~2,500 ghante (90% film); film ~50 guna tez chahiye. — *BIE mein:* 12.6 naap (21 Dec): ek heading ~5 ghante, ~133 M token. — *Aage:* → 3.5, 3.6, 8.1 (21 Dec ka lakshya (≤50% hafta, ≤72 ghante) ne jagah li; naap 3.5) · Hissa 2: 3.x, 8
 - **AADHA** · 3 Dec · baad-ki-baatein 2 · Sawaal: Graph jo khud bane: economics aur physics ka intezaar zaroori hai kya? — *BIE mein:* Film bridge graph lines code se (#361); graph chunna sirf Biology ke 3-4 curve (graph_data.find). — *Aage:* → 5.8, 7.1 · Naya kadam: graph chunne ki galti (Astra)
-- **AADHA** · 3 Dec · baad-ki-baatein 3 · Kabiliyat: Living Book Campbell level par: sawaal title + kahani, poora lesson suno, photoreal close-up ke part buttons, 3D model, labelled diagram tabs, 5-6 scene cards (Asha, Dev, Teacher), yaad rakhein + sawaal, note chuno to tasveer ka hissa jale, tulna table, Hindi button. — *BIE mein:* studio_book.py (18 Nov) notes page; 3 Dec naap: Campbell ke 10 blocks mein se 2. 12.6 ke notes (21 Dec) usi page par. Naya Campbell-jaisa page nahi bana. — *Aage:* → 2.5, 2.12 · Naya kadam: Living Book page
+- **AADHA** · 3 Dec · baad-ki-baatein 3 · Kabiliyat: Living Book Campbell level par: sawaal title + kahani, poora lesson suno, photoreal close-up ke part buttons, 3D model, labelled diagram tabs, 5-6 scene cards (Asha, Dev, Teacher), yaad rakhein + sawaal, note chuno to tasveer ka hissa jale, tulna table, Hindi button. — *BIE mein:* studio_book.py (18 Nov) notes page; 3 Dec naap: Campbell ke 10 blocks mein se 2. 12.6 ke notes (21 Dec) usi page par. Naya Campbell-jaisa page nahi bana. — *Aage:* → 2.5, 2.5 (2.12 ismein mila) · Naya kadam: Living Book page
 - **KHULA** · 3 Dec · baad-ki-baatein 3 · Sawaal: Campbell Living Book jis chapter par bani uska PDF chahiye (Navin bhejenge). — *BIE mein:* PDF nahi aaya (record mein nahi). — *Aage:* → 9.1 (Navin PDF bhejein), 2.5 · Navin se
 - **TAY** · 3 Dec · baad-ki-baatein 4 · Niyam: Kisi bhi dimaag ke test se pehle golden ki har line skill aur khuli files mein dhoondho; jo nahi, pehle jodo; test golden ke bina wali heading par. — *BIE mein:* PR #285 (skill ke looks, golden ke 15 prompts, haze, askew-spin checks).
 - **BIE** · 3 Dec · baad-ki-baatein 5 · Prayog: Teen dimaag (VM Claude, Codex, chat) ek nayi heading (11.6.3c) par, andhe A/B/C. — *BIE mein:* cf3/cx3/my3; A best (VM Claude); gaps PR #290; Codex test 1-2 (cx4, cx5).
@@ -5375,7 +5381,7 @@ Haal: BIE (bana aur juda) · AADHA · DEMO · NAHI (baat hui, BIE mein nahi) · 
 - **AADHA** · 4 Dec · design-baatcheet 1 · Idea: Almaari: pass hui cutaway, membrane, mechanism tags ke saath poori library mein reuse, bina naye AI kharche. — *BIE mein:* film_almaari.py (#288), job ki almaari (#207); D8 seema; kitaabon ke paar reuse nahi. — *Aage:* Hissa 2: A.1
 - **NAHI** · 4 Dec · design-baatcheet 1 · Idea: Gemini: sutradhar aur token budget abhi se plan karo. — *BIE mein:* — — *Aage:* Hissa 2: 3.6
 - **AADHA** · 4 Dec · design-baatcheet 1 · Idea: Chupchap SFT + DPO data logger: har approved script → faisla-patra, har rejected vs chosen fix .jsonl mein, apna model baad mein. — *BIE mein:* Data bank index aur collections (#457, #461); rejected vs chosen ka logger nahi; verdict record (9.2) baaki. — *Aage:* Hissa 2: 9.2, L.22
-- **AADHA** · 4 Dec · design-baatcheet 1 · Idea: Saanche 18 nahi, lakhon: Lego jaise blocks + jodne wala engine; har approved scene ek saancha. — *BIE mein:* 133 parametric saanche (Nov); saancha-kit (Track 2) baaki. — *Aage:* → 2.2, L.27 · Hissa 2: 2.x
+- **AADHA** · 4 Dec · design-baatcheet 1 · Idea: Saanche 18 nahi, lakhon: Lego jaise blocks + jodne wala engine; har approved scene ek saancha. — *BIE mein:* 133 parametric saanche (Nov); saancha-kit (Track 2) baaki. — *Aage:* → 2.2, 2.2 (L.27 ismein mila) · Hissa 2: 2.x
 - **TAY** · 4 Dec · design-baatcheet 2 · Lakshya: 10-15 kitab mahina; ch 11 jaise 6-7 chapter roz; Class 11 Bio max 2 din / 70 ghante. — *BIE mein:* 13 Dec: sakht deadline nahi; paimana '2-3 kitab ek hafte ke Claude plan mein'.
 - **TAY** · 4 Dec · design-baatcheet 2 · Faisla: Innovation Claude lead kare (Gemini nahi). — *BIE mein:* —
 - **NAHI** · 4 Dec · design-baatcheet 3 · Kabiliyat: Khaka pehle, chitra baad mein: BIE sketch banaye (kahan kya, rang), image model us par paint kare, points pehle se pata. — *BIE mein:* Code mein sketch-first nahi; picture cards (#282) tasveer ke baad naksha banate hain. — *Aage:* → 1.16 · Naya kadam (chitra kaarkhana)
@@ -5400,7 +5406,7 @@ Haal: BIE (bana aur juda) · AADHA · DEMO · NAHI (baat hui, BIE mein nahi) · 
 - **DEMO** · 12 Dec · khel-v2 · Demo: Thylakoid ki factory v2: har protein ek kirdaar, book ki exact NCERT line card par, pehle faisla phir duniya, madad ki seedhi, kyon sawaal, what-if (chhed), mirror round, aakhri challenge. — *BIE mein:* Navin: 'excellent'; BIE ka khel stage (#414-#435) isi par bana; kh6 PASS (11.8).
 - **TAY** · 12 Dec · khel-v2 · Faisla: Pehle game, phir kitabein (BIE yahi game khud banaye). — *BIE mein:* Part 6 kadam 5 (#414, #415).
 - **ROKA** · 20 Dec · Astra chat 1 · Prayog: Teen-tareeka daave jaanch: A code khud, B writer daave likhe, C alag AI reviewer. — *BIE mein:* B production se hata (#496); C ka mushkil test ruka; A kamzor (3/30).
-- **AADHA** · 20 Dec · Astra chat 1 · Research: R1-R8 research dishayein (andar jao, mutation, ek model kai jagah, parallel worlds, movement ka kaaran, student scientist, self-challenge, tulnatmak padhai). — *BIE mein:* SEEKH research register; R1 demo, R2 prayog, R3 PS II prototype; baaki aadhe ya baaki. — *Aage:* → 2.11, 4.1, L.27, L.25, L.26, L.14, L.24, L.16 (R1–R8) · Hissa 2: L.x
+- **AADHA** · 20 Dec · Astra chat 1 · Research: R1-R8 research dishayein (andar jao, mutation, ek model kai jagah, parallel worlds, movement ka kaaran, student scientist, self-challenge, tulnatmak padhai). — *BIE mein:* SEEKH research register; R1 demo, R2 prayog, R3 PS II prototype; baaki aadhe ya baaki. — *Aage:* → 2.11, 4.1, 2.2 (L.27 ismein mila), L.25, L.26, 2.4 (L.14 ismein mila), 2.1 (L.24 ismein mila), L.16 (R1–R8) · Hissa 2: L.x
 - **BIE** · 20 Dec · Astra chat 2 · Galti: Vault review ki 8 kamiyan (CHECK null par pass, adhoori MANIFEST jaanch, versions mila dena, CSP hash, local ko remote maanna, rollback, adhoora setup). — *BIE mein:* #471, #473, #476, #479.
 - **DEMO** · 20 Dec · Astra chat 2 · Galti: PS II demo ki galtiyan (NADPH mein 2 electron kam, counters jaldi, tutor ke purane jawab, pause par state alag, O₂ ginti). — *BIE mein:* Demo v2 mein theek.
 - **DEMO** · 20 Dec · Astra chat 3 · Demo: Astra ka PSII_Tutor_Redox: PS II + tutor + Chemistry redox (P680⁺ kaise, paani ka oxidation). — *BIE mein:* Astra ka demo (BIE nahi); scratchpad gptchat/zip/01-Demos.
@@ -5411,13 +5417,13 @@ Haal: BIE (bana aur juda) · AADHA · DEMO · NAHI (baat hui, BIE mein nahi) · 
 - **NAHI** · 21 Dec · Astra chat 5 · Kabiliyat: Tutor ke teen level: L1 bani hui baat/scene dobara (0 token), L2 gyaan + ganit se (0 token jahan code kaafi), L3 naya sawaal AI se. — *BIE mein:* — — *Aage:* Hissa 2: 2.6
 - **NAHI** · 21 Dec · Astra chat 5 · Khoj: k18 + b2 ki 74 film lines teaching point ID se 74/74 judi (0 token, 75 ms); kh6 game ki 195 lines mein 0 seedhi judi: game ko concept ID chahiye. — *BIE mein:* Astra ka prayog; BIE mein film/game line → teaching point ID ka jod nahi. — *Aage:* → L.18 · Naya kadam: concept ID
 - **DEMO** · 21 Dec · Astra chat 5 · Demo: Astra ka BIE_pH_Tutor: b2 S7 line 25-27 (pH 5 vs 8 = 1000 guna) Biology + Chemistry + Maths, bachcha pH badle. — *BIE mein:* Astra ka demo.
-- **KHULA** · 21 Dec · Astra chat 5 · Idea (Navin): R1-R8 'mera bhi favourite' par BIE ka kaam, samay aur AI kharcha badhaye bina, maujooda workflow se. — *BIE mein:* Astra ki reuse table (har R ke liye kya reuse); BIE mein kaam nahi. — *Aage:* → 2.11, L.27, L.26, L.14, L.24, 3.5 · Hissa 2: L.x
+- **KHULA** · 21 Dec · Astra chat 5 · Idea (Navin): R1-R8 'mera bhi favourite' par BIE ka kaam, samay aur AI kharcha badhaye bina, maujooda workflow se. — *BIE mein:* Astra ki reuse table (har R ke liye kya reuse); BIE mein kaam nahi. — *Aage:* → 2.11, 2.2 (L.27 ismein mila), L.26, 2.4 (L.14 ismein mila), 2.1 (L.24 ismein mila), 3.5 · Hissa 2: L.x
 - **DEMO** · 21 Dec · Astra chat 6 · Kabiliyat: Anokha doubt kaise sambhale: sawaal samjha? → bani baat → ganit/simulation → AI + bharosemand gyaan → jaancha → baad mein reuse. — *BIE mein:* Astra ka bie-doubt-path demo. — *Aage:* Hissa 2: 2.6
 - **TAY** · 21 Dec · Astra chat 6 · Idea (Navin): Kai vishay ka context: Biology hi nahi, physics, chemistry, maths, economics, history; har subject ke liye wahi seedhi. — *BIE mein:* Charan 7.
 - **BIE** · 21 Dec · Astra chat 7 · Khoj: Subject family ka kaam BIE mein pehle se: 15 subject group, 42 visual capability, 87 tool register; 12 tool film mein. — *BIE mein:* bie/toolbox, film_bridge (#359).
 - **NAHI** · 21 Dec · Astra chat 7 · Galti: Graph chunne ki galti: 'metal wire ka resistance aur temperature' par photosynthesis ka temperature graph; demand-price aur velocity-time par koi graph nahi. — *BIE mein:* graph_data.find 'temperature' shabd par Biology curve deta hai (22 Dec code mein dekha). Astra ka sudhaar (point4.patch) BIE mein nahi laga. — *Aage:* → 5.8 · Naya kadam: graph chunna
 - **AADHA** · 21 Dec · Astra chat 7 · Khoj: Explanation Library (24 Oct, Task 045d): matlab, rozmarra udaharan, misaal, why chain, approved explanation, doosri kitaab mein reuse. — *BIE mein:* bie/brain/explanations.py, rulebook/explanations.json (Money ke 11); naye VM writer aur tutor se jod nahi. — *Aage:* Hissa 2: 5.4
-- **NAHI** · 21 Dec · Astra chat 7 · Idea: 38 kai-chapter ideas (jaise Redox: photosynthesis, respiration, oxidation, electrochemistry ek electron-transfer model se). — *BIE mein:* SAB.md mein likha; model nahi bana. — *Aage:* → L.27, 2.2 · Hissa 2: 2.x (saancha-kit)
+- **NAHI** · 21 Dec · Astra chat 7 · Idea: 38 kai-chapter ideas (jaise Redox: photosynthesis, respiration, oxidation, electrochemistry ek electron-transfer model se). — *BIE mein:* SAB.md mein likha; model nahi bana. — *Aage:* → 2.2 (L.27 ismein mila), 2.2 · Hissa 2: 2.x (saancha-kit)
 - **AADHA** · 21 Dec · Astra chat 8 · Idea (Navin): Scientific jaanch ki library (NumPy/SciPy jaisi) jo scientifically, logically, mathematically jaanche; geography, economics, history par bhi. — *BIE mein:* BIE mein ank, hisaab, rasayan (OPSIN), molecule_hisaab (RDKit), gyaan, sach, taaza, naam, jeev. SymPy toolbox-core mein pinned par jaanch mein istemal nahi; Pint, Z3, GeoPandas nahi. — *Aage:* → 6.7, 4.2 · Naya kadam: jaanch library
 - **DEMO** · 21 Dec · Astra chat 8 · Demo: Astra ka BIE-Prayog: gaadi ki gati (SciPy vs formula, 1,936 milaan), slope paanch vishayon mein, 15 daave (7 sahi, 6 galat pakde, 2 baaki), graph chunne ka sudhaar. — *BIE mein:* Astra ka research package (point4.patch, lab/verify.py); BIE mein nahi laga. — *Aage:* Naya kadam: graph chunna
 - **TAY** · 21 Dec · Astra chat 8 · Lakshya (Navin): Best content, sabse tez aur sasta; baad mein kai VM aur kai AI plan; kamaai Koncepto se kharcha nikaalegi. — *BIE mein:* Vision.
@@ -5441,7 +5447,7 @@ Haal: BIE (bana aur juda) · AADHA · DEMO · NAHI (baat hui, BIE mein nahi) · 
 - **NAHI** · 4 Dec · register.md ankahi 13 · Zaroorat: Model badle (Codex/Claude version) to entry test dobara. — *BIE mein:* — — *Aage:* Hissa 2: A.5
 - **AADHA** · 4 Dec · register.md ankahi 14 · Zaroorat: Har nayi library aur model ka licence record. — *BIE mein:* licence_policy (toolbox), CLAUDE.md niyam; sabka ek record nahi (Hissa C mein ban raha). — *Aage:* → 6.3 (register ka Libraries tab) · Hissa C
 - **AADHA** · 4 Dec · register.md ankahi 15 · Zaroorat: Script writer ka token kharcha (628 M ek chapter). — *BIE mein:* Naya-session writer 56-57% kam (#513, #520, #522); lean writer test (#519). — *Aage:* Hissa 2: 3.1
-- **AADHA** · 4 Dec · register.md ankahi 16 · Zaroorat: Notes aur game ka ek hi aadhaar (vastu-kosh, chhaya, faisla-patra). — *BIE mein:* Khel film ke naksha/records se (#420); notes film se (#283); chhaya se seedha nahi. — *Aage:* → L.27, 2.4, 2.5 · Hissa 2: 2.x
+- **AADHA** · 4 Dec · register.md ankahi 16 · Zaroorat: Notes aur game ka ek hi aadhaar (vastu-kosh, chhaya, faisla-patra). — *BIE mein:* Khel film ke naksha/records se (#420); notes film se (#283); chhaya se seedha nahi. — *Aage:* → 2.2 (L.27 ismein mila), 2.4, 2.5 · Hissa 2: 2.x
 - **NAHI** · 4 Dec · register.md ankahi 17 · Zaroorat: Navin ke liye ek progress page tablet par (har kitaab/heading kahan). — *BIE mein:* — — *Aage:* Hissa 2: A.4
 - **NAHI** · 4 Dec · register.md vaada 1 · Check: Har cheez ki jagah, rang aur size ka line-wise bahi-khata (ek cheez ek pehchaan). — *BIE mein:* film_faults mein copies_left, carrier_snaps hain; bahi-khata nahi. — *Aage:* Hissa 2: 4.1
 - **AADHA** · 4 Dec · register.md vaada 2 · Check: Boli gayi ginti vs dikhayi ginti; ginti board. — *BIE mein:* Ginti card (#452, #536); boli vs dikhi ka check aadha. — *Aage:* Hissa 2: 1.3
@@ -5458,10 +5464,10 @@ Haal: BIE (bana aur juda) · AADHA · DEMO · NAHI (baat hui, BIE mein nahi) · 
 - **KHULA** · 4 Dec · register.md OPEN · Faisla: F-0d: filmein Navin ki apni awaaz mein (achhi lagti hui); word times kisi bhi voice engine se. — *BIE mein:* Clone voice CPU par naapa (#182), IndicF5 test (#254); film abhi Kokoro female. — *Aage:* → 9.1, 2.3 · Navin
 - **KHULA** · 4 Dec · register.md OPEN · Faisla: W5: itihaas ke asli logon ke asli chehre; tab tak bana hua chehra + naam card. — *BIE mein:* — — *Aage:* → 9.1, 7.4 · Navin
 - **TAY** · 4 Dec · register.md NAHI list · Niyam: Kabhi nahi: flat puppets, cartoon models, 3D figurines, photo mein 3D log, poori 3D kahani, photo par ghoomte sir. — *BIE mein:* Scene planner skill.
-- **AADHA** · 3 Nov · AGREEMENT 2.2 · Vaada: Parametric saanche (rang, label, size, content, state, pose); pehle badlo aur reuse; nayi cheez naya saancha, test, licence saaf. — *BIE mein:* 133 saanche (Nov, Money); studio film mein saancha-kit (Track 2) baaki. — *Aage:* → 2.2, L.27 · Hissa 2: 2.x
+- **AADHA** · 3 Nov · AGREEMENT 2.2 · Vaada: Parametric saanche (rang, label, size, content, state, pose); pehle badlo aur reuse; nayi cheez naya saancha, test, licence saaf. — *BIE mein:* 133 saanche (Nov, Money); studio film mein saancha-kit (Track 2) baaki. — *Aage:* → 2.2, 2.2 (L.27 ismein mila) · Hissa 2: 2.x
 - **AADHA** · 3 Nov · AGREEMENT 2.3 · Vaada: Teen parat: sab vishayon ka engine, subject kits, har video ka scene-plan bhasha mein, code jaanche. — *BIE mein:* Film form + chhaya_film compiler + toolbox kits; plan bhasha (faisla-patra) nahi bani. — *Aage:* → 2.2, 6.2, 7.4
 - **AADHA** · 3 Nov · AGREEMENT 2.5 · Vaada: Awaaz: Navin ka clone (Chatterbox Multilingual) beech mein; poori kitaab ke liye GPU zaroorat par; budget Navin. — *BIE mein:* Chatterbox conversion (#185), VM dub stage; film Kokoro par. — *Aage:* → 9.1, 2.3 · Navin
-- **AADHA** · 3 Nov · AGREEMENT 2.6 · Vaada: Video, game, notes ek aadhaar; video ki kahani game ka level, sawaal notes ke page. — *BIE mein:* Khel film se (#420), notes film se (#283). — *Aage:* → L.27, 2.4, 2.5
+- **AADHA** · 3 Nov · AGREEMENT 2.6 · Vaada: Video, game, notes ek aadhaar; video ki kahani game ka level, sawaal notes ke page. — *BIE mein:* Khel film se (#420), notes film se (#283). — *Aage:* → 2.2 (L.27 ismein mila), 2.4, 2.5
 - **AADHA** · 3 Nov · AGREEMENT 2.7 · Vaada: Har vishay ki ek 'padhane ki kitaab' (book map, 1-2 chapter scene plan, saanche frequency se, game plan, notes saancha, process file); anjaan kitaab par naap. — *BIE mein:* Biology ke liye skills + golden; doosre vishay nahi. — *Aage:* → 7.4 · Charan 7
 - **KHULA** · 4 Nov · AGREEMENT 8 · Vaada: India naksha sirf Survey of India seema par, licence jaancha; tab tak 'भारत' label. — *BIE mein:* India map toolbox mein; seema source Navin se. — *Aage:* Hissa 2: 7.3
 - **AADHA** · Oct · VISION · Vaada: Asset layer: khule source (Wikimedia) source, author, licence ke saath, khud credits; text tasveer mein kabhi nahi. — *BIE mein:* Need-based fetch (#114), licence gate (#72); credits ka aam page nahi. — *Aage:* → 6.3, A.7
@@ -5487,7 +5493,7 @@ Haal: BIE (bana aur juda) · AADHA · DEMO · NAHI (baat hui, BIE mein nahi) · 
 - **AADHA** · Oct · memory (Oct) · Niyam: Visual bar: anatomy-level, high-res cinematic motion graphics jo andar tak zoom kare aur process dikhaye; har vishay ka apna tareeka. — *BIE mein:* Golden film (structural cutaway); andar jao demo; har vishay ka tareeka nahi. — *Aage:* → 2.3, 7.1, 7.4 · Charan 7
 - **TAY** · Oct · memory (Oct) · Niyam: Claude ka kaam BIE banana; content sirf BIE se; haath ka namuna 'BIE output nahi' label ke saath. — *BIE mein:* CLAUDE.md.
 - **AADHA** · Oct · memory (Oct) · Niyam: Pass output store ho, banane ka niyam/process lock ho (precise workflow AI). — *BIE mein:* passed_outputs fixtures, NIYAM, skills; poora process record nahi. — *Aage:* Hissa 2: 9.2
-- **AADHA** · Oct · memory (Oct) · Vision: Har kitaab ke output: interactive cinematic videos, khelne wale games, sawaal-adharit infographic notes slides mein. — *BIE mein:* Film, khel, notes bane; infographic slides wale notes nahi. — *Aage:* → 2.3, 2.4, 2.12
+- **AADHA** · Oct · memory (Oct) · Vision: Har kitaab ke output: interactive cinematic videos, khelne wale games, sawaal-adharit infographic notes slides mein. — *BIE mein:* Film, khel, notes bane; infographic slides wale notes nahi. — *Aage:* → 2.3, 2.4, 2.5 (2.12 ismein mila)
 - **AADHA** · Oct · memory (Oct) · Niyam: Games: 'padhai hi game' (tectonic plates jod kar convergent boundary dekho; itihaas ki timeline par galat chunav timeline toode); card/quiz wale nahi. — *BIE mein:* Biology khel mechanisms (#414-#435); geography/itihaas ke khel nahi. — *Aage:* → 7.4, 2.4 · Charan 7
 - **AADHA** · Oct · memory (Oct) · Niyam: Teacher ki tarah sawaal kar kar samjhna (kya, kahan, kaise, kab, kyon); ganit har vishay mein visual se jodna. — *BIE mein:* Samajh stage, why_chain (understanding.py); ganit ka aam visual jod nahi. — *Aage:* Hissa 2: 2.10
 - **KHULA** · Oct · memory (Oct) · Lakshya: Kharcha ₹50-300 ek kitaab (~₹1 page); scale ~500 kitaab (~2.5 lakh page). — *BIE mein:* Naapa nahi (abhi plan ke tokens mein naap). — *Aage:* Hissa 2: 3.5
@@ -5526,7 +5532,7 @@ Haal: BIE (bana aur juda) · AADHA · DEMO · NAHI (baat hui, BIE mein nahi) · 
 - **TAY** · 18 Nov · memory (Nov) · Benchmark: Campbell Ch 17 package (video, game, Living Book) golden benchmark. — *BIE mein:* Notes ka paimana bhi yahi (3 Dec).
 - **ROKA** · 18 Nov · memory (Nov) · Faisla: Sloman economics ka kaam ruka, Navin ki haan tak. — *BIE mein:* —
 - **TAY** · 18 Nov · memory (Nov) · Niyam: Video, game, notes apne-apne medium ke liye; video pehle; notes video ke elements se, notes ki narration video mein nahi. — *BIE mein:* STUDIO_METHOD.
-- **AADHA** · 18 Nov · memory (Nov) · Niyam: Living Book: 'bolti kitaab' — tasveerein narration ke saath bolein, 'Poora lesson suniye' khud chale, photoreal, 3D, chehre (Teacher, Asha, Dev). — *BIE mein:* Monsoon demo (Claude); BIE ke notes page mein nahi (3 Dec naap). — *Aage:* → 2.12 · Naya kadam: Living Book page
+- **AADHA** · 18 Nov · memory (Nov) · Niyam: Living Book: 'bolti kitaab' — tasveerein narration ke saath bolein, 'Poora lesson suniye' khud chale, photoreal, 3D, chehre (Teacher, Asha, Dev). — *BIE mein:* Monsoon demo (Claude); BIE ke notes page mein nahi (3 Dec naap). — *Aage:* → 2.5 (2.12 ismein mila) · Naya kadam: Living Book page
 - **AADHA** · 18 Nov · memory (Nov) · Niyam: Chapter ko sawaalon mein baanto (Ch 17 jaisa); BIE sawaal-suchi likhe, Navin manzoor kare videos se pehle. — *BIE mein:* Course studio din 1 (#166, #168); ab heading-wise. — *Aage:* Badla: ab heading-wise samajh + naksha (21 Nov se)
 - **AADHA** · 18 Nov · memory (Nov) · Niyam: Har vishay ke apne game mechanics; har chapter sawaal ka khel; har vishay mein ek frame, rang vishay ke. — *BIE mein:* Biology khel; baaki nahi. — *Aage:* → 7.4, 2.4 · Charan 7
 - **BIE** · 18 Nov · memory (Nov) · Faisla: Sab VM par Codex se; Codex ko band folder mein files aur commands (manzoori). — *BIE mein:* VM studio stage (#166).
@@ -5571,7 +5577,7 @@ Haal: BIE (bana aur juda) · AADHA · DEMO · NAHI (baat hui, BIE mein nahi) · 
 - **TAY** · 7 Dec · project memory · Niyam: Khadi line (koi bhi kitaab): abhi samay aur AI kharcha lagao (3-4 chapter) taaki baad mein film chutki mein, dobara kaam nahi. — *BIE mein:* NIYAM TG-5 (#335).
 - **AADHA** · 9 Dec · project memory · Yojana: NPTEL courses se innovation; Claude padhe aur aasaan samjhaye. — *BIE mein:* 4 course padhe aur use hue (VCD, DL4CV, GeoAlgo, CG); baaki nahi. — *Aage:* Hissa 2: 6.4
 - **TAY** · 10 Dec · project memory · Faisla: 11.6.3b: BIE ki k17 demo v2 se behtar anubhav, demo saaf aur smooth; k17 lock nahi. — *BIE mein:* —
-- **NAHI** · 10 Dec · project memory · Vision: Anatomy-skill jaisa saancha-kit: cheezein khuli, andar ke hisse kaam karte; ganit asli cheez chalaye; kahani duniya itihaas/polity/economics; ek model kai sandarbh (dil biology bhar mein). — *BIE mein:* Kitaab aur course ke baad (Navin 10 Dec); Track 2. — *Aage:* → 2.2, L.27 · Hissa 2: 2.x
+- **NAHI** · 10 Dec · project memory · Vision: Anatomy-skill jaisa saancha-kit: cheezein khuli, andar ke hisse kaam karte; ganit asli cheez chalaye; kahani duniya itihaas/polity/economics; ek model kai sandarbh (dil biology bhar mein). — *BIE mein:* Kitaab aur course ke baad (Navin 10 Dec); Track 2. — *Aage:* → 2.2, 2.2 (L.27 ismein mila) · Hissa 2: 2.x
 - **KHULA** · 10 Dec · project memory · Lakshya: Raftaar: 20 minute film 20 minute mein; ch 11 (~5 ghante film) 8-10 ghante mein games/notes samet; kathin: 2-3 ghante; chapter ~1% (20x plan). — *BIE mein:* 12.6 heading ~5 ghante. — *Aage:* → 3.5, 3.6 (21 Dec ka lakshya (≤50% hafta, ≤72 ghante) ne jagah li; naap 3.5) · Hissa 2: Charan 3
 - **BIE** · 11 Dec · project memory · Niyam: Pass film ke notes par agla version wahi look rakhe, sirf notes ki baat badle; Claude ke pehle ke fixes bhi. — *BIE mein:* form_again (#392).
 - **KHULA** · 11 Dec · project memory · Lakshya: Kam se kam 2 kitaab hafte (best 4), Claude ₹24,900 + Codex ₹10,699 ki seema mein. — *BIE mein:* — — *Aage:* → 3.5, 8.1 (21 Dec ka lakshya (≤50% hafta, ≤72 ghante) ne jagah li; naap 3.5)
@@ -5586,7 +5592,7 @@ Haal: BIE (bana aur juda) · AADHA · DEMO · NAHI (baat hui, BIE mein nahi) · 
 - **TAY** · 14 Dec · project memory · Niyam: Game ki lambai: heading ki script, video, notes, kitaab ko achhe se dohraye, bas. — *BIE mein:* Khel skill.
 - **BIE** · 14 Dec · project memory · Niyam: Game: har molecule ka formula ek baar, reaction formula ke saath; zyada sawaal mechanism se; gun aasaan, dashed aim, shoot sound; hit par reaction + hurray; chehron par bhaav. — *BIE mein:* #428, #344, #345.
 - **NAHI** · 14 Dec · project memory · Vision: Har vishay ke books kaam mein games bhi; doosre vishayon ke liye alag game duniya aur mechanisms (physics/economics/history mein duniya jaisa, 3D ya bahut interactive 2D). — *BIE mein:* — — *Aage:* → 7.4 · Charan 7
-- **AADHA** · 14 Dec · project memory · Vision: Script sabse zaroori: base, prerequisite, reasoning, logic, extra gyan, application, kaaran, shabd ke matlab; extra gyan Living Book mein, games ke bubbles mein bhi. — *BIE mein:* Script skill; Living Book mein extra gyan ka page nahi. — *Aage:* → 2.1, 2.12
+- **AADHA** · 14 Dec · project memory · Vision: Script sabse zaroori: base, prerequisite, reasoning, logic, extra gyan, application, kaaran, shabd ke matlab; extra gyan Living Book mein, games ke bubbles mein bhi. — *BIE mein:* Script skill; Living Book mein extra gyan ka page nahi. — *Aage:* → 2.1, 2.5 (2.12 ismein mila)
 - **TAY** · 14 Dec · project memory · Faisla: Game maker hints aur bubbles mein apna concept reasoning jode (script se wapas nahi). — *BIE mein:* —
 - **TAY** · 15 Dec · project memory · Faisla: Game stage ka AI review tab tak jab tak code poora na jaanch sake. — *BIE mein:* —
 - **NAHI** · 15 Dec · project memory · Yojana: Production grade raftaar: ek kaam ek maker (scripts Claude), us model ke kai session; Codex ke kai session alag VM par; har vishay ka ek session/VM. — *BIE mein:* Ek VM, Claude, Codex. — *Aage:* → 3.6, 9.1 · Navin (paisa)
@@ -5627,7 +5633,7 @@ Haal: BIE (bana aur juda) · AADHA · DEMO · NAHI (baat hui, BIE mein nahi) · 
 - **NAHI** · 4 Dec · task #252 · Adhoora: Padav 2a: 10th-pass review ki code parat (kitaab ki har cheez script mein + class 9-10 shabd suchi). — *BIE mein:* — — *Aage:* → 2.15 · Naya kadam
 - **AADHA** · 8 Dec · task #292 · Adhoora: Kadam 7c: tasveeron ke niyam (matte, asli jaisi, vishay bada). — *BIE mein:* Picture rules kuch skill mein; poora kadam ka record nahi. — *Aage:* → 0.6 · Jaanchna
 - **NAHI** · 9 Dec · task #306 · Ruka: Saancha-kit (kitaab aur course ke baad). — *BIE mein:* Track 2; 21 Dec: 12.4.2 pehla. — *Aage:* → 2.2 · Hissa 2: 2.x
-- **AADHA** · 12 Dec · task #317 · Adhoora: Ek placement engine aur saare placers usi se. — *BIE mein:* jagah.py (#412); sab placers us par aaye ya nahi, alag se jaancha nahi. — *Aage:* → 0.6, L.9 · Jaanchna
+- **AADHA** · 12 Dec · task #317 · Adhoora: Ek placement engine aur saare placers usi se. — *BIE mein:* jagah.py (#412); sab placers us par aaye ya nahi, alag se jaancha nahi. — *Aage:* → 0.6, 1.7 (L.9 ismein mila) · Jaanchna
 - **NAHI** · 13 Dec · task #340 · Adhoora: Script se code-made sawaal ka dhaancha (khel ke liye). — *BIE mein:* — — *Aage:* Hissa 2: 2.4
 - **AADHA** · 15 Dec · task #351 · Adhoora: Kitaab registers jo baaki: belongs-to, answer keys, IUPAC, energy. — *BIE mein:* IUPAC (OPSIN, #448) bana; belongs-to, answer keys, energy nahi. — *Aage:* Hissa 2: 6.1
 - **AADHA** · 15 Dec · task #352 · Adhoora: Kitaab 4: libraries aur data (2d iii), licence ke saath. — *BIE mein:* GBIF (#407); baaki data sources nahi. — *Aage:* Hissa 2: 6.3
@@ -5642,7 +5648,7 @@ Haal: BIE (bana aur juda) · AADHA · DEMO · NAHI (baat hui, BIE mein nahi) · 
 - **AADHA** · 9 Dec · ROADMAP 9 Dec, Raasta 2c · Yojana: Navin ke saare courses gehrai se (checklist ke 4 pehle); har insight code (niyam/check/tool), pehle-baad naap. — *BIE mein:* 4 course padhe aur use; baaki nahi. — *Aage:* Hissa 2: 6.4
 - **NAHI** · 10 Dec · ROADMAP 10 Dec · Yojana: 2d half B: har vishay ki line kismein aur saanche, us vishay ki filmon ke saath. — *BIE mein:* — — *Aage:* → 6.2 · Charan 7
 - **AADHA** · 11 Dec · ROADMAP 11 Dec, kitaab kram 1-6 · Yojana: Page layout (do column, table), image equation, khaali page, figure labels (OCR), chemistry notation, baaki registers, libraries aur data, placement engine + visual hierarchy check. — *BIE mein:* 1-3 aur 6 bane (#401-#447, #412, #449); 4-5 aadhe. — *Aage:* Hissa 2: 6.1, 6.3
-- **AADHA** · 11 Dec · ROADMAP 11 Dec, Part 6 · Yojana: BIE ki screen bhasha ek kit (film, game, notes sab): padhne layak rangeen shabd, kriya se motion, kirdaaron ke bhaav aur bubbles, ek placement engine, wahi kit games mein. — *BIE mein:* #408-#415 (film aur game); notes mein yeh kit nahi. — *Aage:* → 2.12 · Living Book page
+- **AADHA** · 11 Dec · ROADMAP 11 Dec, Part 6 · Yojana: BIE ki screen bhasha ek kit (film, game, notes sab): padhne layak rangeen shabd, kriya se motion, kirdaaron ke bhaav aur bubbles, ek placement engine, wahi kit games mein. — *BIE mein:* #408-#415 (film aur game); notes mein yeh kit nahi. — *Aage:* → 2.5 (2.12 ismein mila) · Living Book page
 - **TAY** · 12 Dec · ROADMAP 12 Dec · Faisla: Bade game inventions (3D, asli tasveer par games, saancha-kit) kitaab aur course ke baad. — *BIE mein:* —
 - **NAHI** · 14 Dec · ROADMAP 14 Dec · Yojana: Har vishay ki apni game duniya (kirdaar, kahani, 3D halka ya interactive 2D); shared tareeke (sach-jhooth, bahas, tarazu) aage jaayein. — *BIE mein:* Biology ke mechanisms. — *Aage:* → 7.4 · Charan 7
 - **AADHA** · 14 Dec · ROADMAP 14 Dec · Kabiliyat: Game ke naye tathya heading ke script record mein likhe jaayein (agle version ke liye); kram script → film → game → notes. — *BIE mein:* NAYA.md aur 'naya' nishaan (#435), code se jaanch; script record mein likhna jaancha nahi. — *Aage:* → 0.6 · Jaanchna
@@ -5719,10 +5725,10 @@ Haal: BIE (bana aur juda) · AADHA · DEMO · NAHI (baat hui, BIE mein nahi) · 
 - **ROKA** · 31 Oct – 1 Nov · chat c018 T667–T668; c019 T673–T674 · Demo: Chatterbox clone demo: Navin ki 12 second recording se clone, pitch 'aur neeche' (paini awaaz); Money v2 demo isi interim awaaz mein. — *BIE mein:* Awaaz ka kaam one-button ke baad tay hua; 30 Nov IndicF5 clone bhi pasand nahi aaya; engine ka faisla Navin ka (B5). — *Aage:* Navin
 - **ROKA** · 4-5 Nov · chat c020 T712–T714 · Faisla: Har vishay ka kram: pehle us vishay ki YouTube videos, phir usi ki kitaab, phir agla vishay; economy se shuru; har vishay ki minimum kitaabon ka set aur achhe channels. — *BIE mein:* 18 Nov Sloman economics ruka; 26 Nov se Biology Class 11 par focus.
 - **ROKA** · 10-11 Nov · chat c021 T786 · Demo: Blender capillary pilot (ch 20): muscle fibres + capillary + RBC, Cycles render; editable .blend, animated GLB, 2K PBR textures; photoreal biology ka pehla prayog. — *BIE mein:* Biology ke liye baad mein HTML film + AI tasveer + code raasta chuna; Blender render BIE ka raasta nahi bana.
-- **NAHI** · 12 Nov · chat c022 T825 · Vichar: Biology look kit: 10 material (wet_tissue, cell_membrane translucent, cytoplasm_gel, plant_leaf_tissue, petal_tissue, muscle_fibre…), make_material(params); sirf CC0/CC BY (BY-SA kahin nahi, 185 manzoor). — *BIE mein:* Repo mein yeh look kit nahi mili; biology ka look ab AI tasveer + code se. — *Aage:* → L.7
+- **NAHI** · 12 Nov · chat c022 T825 · Vichar: Biology look kit: 10 material (wet_tissue, cell_membrane translucent, cytoplasm_gel, plant_leaf_tissue, petal_tissue, muscle_fibre…), make_material(params); sirf CC0/CC BY (BY-SA kahin nahi, 185 manzoor). — *BIE mein:* Repo mein yeh look kit nahi mili; biology ka look ab AI tasveer + code se. — *Aage:* → 2.3 (L.7 ismein mila)
 - **ROKA** · 12 Nov · chat c022 T857–T861 · Faisla: Claude Console ke $100 credit BIE engine aur compiler par; GitHub App + ANTHROPIC_API_KEY wala raasta (PR #163) merge nahi kiya, kyunki Navin ki Anthropic key use na karne ka niyam. — *BIE mein:* Anthropic key kabhi nahi (CLAUDE.md); Claude ka kaam Navin ke plan se VM par.
 - **AADHA** · 21 Nov · chat c026 T1012–T1021; c028 T1162 · Demo: Awaaz ke prayog: Navin ki recording se Chatterbox clone, Kokoro bole + Chatterbox Navin ki awaaz mein badle, OpenVoice; Q14 ki 5 bhashaon mein dub; studio_revoice --narrator navin bana. — *BIE mein:* Code bana par filmon mein laga nahi; filmein Kokoro female mein; Navin ko clone pasand nahi aaya (1 Dec); engine ka faisla baaki. — *Aage:* → 9.1, 2.3 · Navin: B5
-- **AADHA** · 22 Nov · chat c027 T1096 · Niyam: Notes mein script copy-paste nahi: script woh poora gyan hai jo bachche ko dena hai; notes us gyan ko behtar dhang se sajakar dikhane ka tareeka (Campbell Living Book jaisa). — *BIE mein:* 12.6 ke notes (21 Dec) saade card the, tasveer nahi, 7 mein 6 sawaal ek jaise; Living Book star nahi aaya. — *Aage:* → 2.12 · Hissa 2
+- **AADHA** · 22 Nov · chat c027 T1096 · Niyam: Notes mein script copy-paste nahi: script woh poora gyan hai jo bachche ko dena hai; notes us gyan ko behtar dhang se sajakar dikhane ka tareeka (Campbell Living Book jaisa). — *BIE mein:* 12.6 ke notes (21 Dec) saade card the, tasveer nahi, 7 mein 6 sawaal ek jaise; Living Book star nahi aaya. — *Aage:* → 2.5 (2.12 ismein mila) · Hissa 2
 - **AADHA** · 23 Nov · chat c029 T1193, T1205, T1212–T1216 · Vision: BIE isliye banaya ki AI se niyantrit, sateek output nikle, warna prompting hi kaafi thi: niyam sirf is video ke liye nahi, har agli video par lagein; pass output ki khoobi (kyun samajh aaya: kadam-dar-kadam, hilte hisse) doosre vishay mein bhi kaam aaye. — *BIE mein:* 22 Dec ko saabit hua ki kai sudhaar sirf ek video ke liye likhe gaye ('jugaad'); ab niyam: 'anjaan heading par naap ke bina har chapter par chalega mat kaho'; todna-jodna 12.2 anjaan heading par chala. — *Aage:* → 1.12, 8.2 · Hissa 2
 - **TAY** · 27 Nov · chat c034 T1491 · Niyam: Kaam pehle se soch kar karo, plan mein khatre aur unke ilaaj pehle likho, taaki baad mein 'yeh meri tab ki galti thi' na kehna pade. — *BIE mein:* 27 Nov ko 9 khatre pehle likhe gaye; par 22 Dec ko 'sirf ek video ka jugaad' wali galti phir hui, isliye ab report mein 'kya sirf us video par chala, kya anjaan heading par naapa' likhna zaroori.
 - **AADHA** · 28 Nov · chat c037 T1648–T1649 · Niyam: Verdict teen tarah ka: Pass (namuna bane, notes/games mein jaaye), Pass + sudhaar (sirf naam wala hissa badle; sudhaar tak woh hissa notes/games mein nahi), Dobara (Fail + wajah). Review page par har video ke teen button; sabse kaam ki seekh aapattiyon se. — *BIE mein:* Sudhaar ka raasta bana: verdict job ka line guard (S-12). NIYAM mein verdict ki tables. Review page par Pass/Sudhaar/Dobara button nahi bane. — *Aage:* Heading ka review page (aage 2.13)
@@ -5749,21 +5755,21 @@ Haal: BIE (bana aur juda) · AADHA · DEMO · NAHI (baat hui, BIE mein nahi) · 
 - **NAHI** · 26-27 Oct · chat c016 T565–T593 · Kabiliyat: Video watcher: YouTube ke links se AI har shot ka card banaye (kya padhaya, level, cheezein, camera, roshni, likha text), code card jaanche, subject ki report bane. Seekh: Gemini app kabhi sirf bole shabd padh kar jhootha card de deta hai, isliye har card mein 'seen_visuals' (frames dekhe ya nahi) zaroori; link par Gemini API frames dekh sakti hai. Channels ki suchi bhi bani (Branch Education, Kurzgesagt, 3Blue1Brown, Nucleus Medical Media, ...). — *BIE mein:* Watcher ka code nahi bana. Claude ne Navin ki di 12 videos (~96 min) se 118 shot cards aur 4 Blender recipes haath se banaye (demo, asset-intake branch). — *Aage:* → P.1 · Reference videos se saanche (aage)
 - **ROKA** · 12-18 Nov · chat c022 T793–T863, c023 T864–T887 · Hua: Sloman ka asli nateeja: poori kitaab ke 26 chapter ki narration (314 video, ~55 ghante, sab BIE lesson jaanch pass), 26/26 chapter ke notes aur game, ~217 scene plan (Claude ke workers + ChatGPT ko BIE_HANDOFF.zip), baad mein 3D jagahein. Phir 5 din kaam band raha, cloud workspace saaf hua, 12 Nov ke baad ke ~70 scene plan aur notes/game files kho gayi; narration aur us subah tak ke plan BIE_HANDOFF.zip mein bache. Seekh: har bani cheez turant pakki jagah par. — *BIE mein:* 18 Nov Navin ne Sloman roka. Bacha hissa BIE_HANDOFF.zip mein (repo mein nahi). Pakki jagah ka kaam baad mein vault aur data bank bana. — *Aage:* Navin ki haan par
 - **AADHA** · 17-18 Nov · chat c023 T887–T892 · Seekh: Campbell Ch 17 ki jaanch: ChatGPT ne ek hi chat mein ~15 review ke baad haath se banaya; naye session mein wahi prompt fail hua. VPS par ChatGPT ki BIE copy (Attempt 006): samajh pass, script 21/25, director 25/25, scene plan 0/21, notes mein tasveer 0, game 0, video 0; Gemini ka '21/25 video pass' galat tha. Isse chaar niyam: ek hi BIE (GitHub); Navin ki review ko code jaanch banao; har badlaav ke baad Ch 17 dobara chalao; har daava file ke saath. — *BIE mein:* Ek hi BIE aur 'daava saboot ke saath' (7 maturity levels) chalte hain. Ch 17 har badlaav ke baad dobara nahi chalta (pass outputs ki jaanch alag namunon par). — *Aage:* → 8.2
-- **AADHA** · 18-19 Nov · chat c024 T921–T928 · Vichar (Navin): Navin ka 'master prompt' (ChatGPT ke saath, 69 tasveeron wala doc): har chapter teen cheezein — Living Book (har sawaal ke 8 hisse), 11 scene ki film, Field Lab game; chapter 15–21 student-sawaalon mein; flywheel (pehle chapters ke 3D, cutaway, game hisse library mein, agli kitaab jaldi); Navin ke 13 niyam. Claude ki jaanch: BIE files lagbhag sab maujood; savdhaani — Anthropic key kabhi nahi, kitaab ki figures learner ko dikhana copyright khatra, screen par kitaab ka naam nahi, 'har subject wahi look' = dhaancha wahi, rang subject se. — *BIE mein:* BIE ka course studio isi par bana (QUESTIONS.md sawaal-suchi, film, khel, Living Book; PR #166–#181). Master prompt khud BIE ka hissa nahi; GPU worker aur library bharne wala tool nahi bane. — *Aage:* Living Book page (aage 2.12)
+- **AADHA** · 18-19 Nov · chat c024 T921–T928 · Vichar (Navin): Navin ka 'master prompt' (ChatGPT ke saath, 69 tasveeron wala doc): har chapter teen cheezein — Living Book (har sawaal ke 8 hisse), 11 scene ki film, Field Lab game; chapter 15–21 student-sawaalon mein; flywheel (pehle chapters ke 3D, cutaway, game hisse library mein, agli kitaab jaldi); Navin ke 13 niyam. Claude ki jaanch: BIE files lagbhag sab maujood; savdhaani — Anthropic key kabhi nahi, kitaab ki figures learner ko dikhana copyright khatra, screen par kitaab ka naam nahi, 'har subject wahi look' = dhaancha wahi, rang subject se. — *BIE mein:* BIE ka course studio isi par bana (QUESTIONS.md sawaal-suchi, film, khel, Living Book; PR #166–#181). Master prompt khud BIE ka hissa nahi; GPU worker aur library bharne wala tool nahi bane. — *Aage:* Living Book page (aage 2.5 (2.12 ismein mila))
 - **BIE** · 22-23 Nov · chat c028 T1132, c029 T1185 · Niyam: Script ka bola vaakya 40 shabd se chhota (upar ki seema; Navin: '40 hi rehne do'); 3 ya kam shabd ka tukda nahi ('tooti tooti lagegi'); naram lakshya: zyadatar vaakya 15 shabd tak, har point mein ek 3–6 shabd ka (teachers ka beech ka vaakya 8–9 shabd). — *BIE mein:* studio_script.py: MAX_WORDS = 40, FRAGMENT = 3 (code jaanch). NIYAM.md mein alag code nahi.
 - **AADHA** · 24 Nov · chat c029 T1186–T1187 · Vichar: BIE khud seekhe (self-learning) iska chakra: (1) Navin ka har faisla yaad rahe, (2) baar-baar ki galti se naye niyam ka sujhaav BIE khud de, (3) har badlaav ke baad purani pass jaanch, (4) do tareeke aazma kar behtar rakhna, (5) achhi tasveerein/hisse/scripts almaari mein. AI model BIE se nahi seekhte (training GPU + paisa); BIE niyam, almaari aur naap se seekhta hai. BIE apna code khud badle (VM par AI code) = security faisla. — *BIE mein:* (1) aadha (pass film, SEEKH_LOG, NIYAM), (3) bana (passed outputs), (5) thoda (almaari); (2) abhi Claude haath se karta, (4) nahi. — *Aage:* → 9.2, 4.1, L.25 · Data bank aur verdict record (aage)
 - **KHULA** · 25 Nov · chat c031 T1328–T1329 · Sawaal (suraksha): Public repo kisne dekha? GitHub sirf ginti deta hai (kitni baar, pichhle 14 din), naam kabhi nahi. 11–24 Nov: website par 2 view (ek insaan), fork 0, star 0, clone 4,090 (556 jagah se — lagbhag sab apne CI, VM aur cloud session). Navin ko shak tha ki ek 'cinemagic long video' Claude skill BIE se chori hui; skill dekhe bina kehna mumkin nahi. — *BIE mein:* Us skill ka naam/link aane par BIE se milaan baaki. Repo public rakhne ka faisla (Navin) wahi. — *Aage:* → 9.1 · Navin se skill ka link
 - **TAY** · 27 Nov · chat c034 T1503–T1504 · Niyam (suraksha): Hostinger ka 'coding AI ko account chalane do' plugin (VPS, DNS, backup, deploy par haath) abhi install nahi: hamare kaam se rishta nahi aur poore account par haath deta hai. Aage chahiye to suraksha faisla Navin ka. — *BIE mein:* Install nahi kiya. Repo mein likha nahi.
 - **BIE** · 27 Nov · chat c034 T1494–T1496 · Niyam: VM par har job sikhayi chat ki asli copy se chale (photocopy, asli saaf rahe); job ki copiyan sirf aakhri 5 rakhi jaayein (100 job ~1.5 GB); script, number aur seekh GitHub par (seekh → yaadein file) taaki job ki baatein na mitein. — *BIE mein:* tools/vm_claude.py: KEEP_FORKS = 5; seekh YAADEIN_NEW.md se skill mein PR ke raaste.
 - **AADHA** · 28 Nov · chat c037 T1643–T1647 · Niyam (film): Tasveer almaari ab sirf bhandaar nahi, BIE ki yaad: har entry mein kis line ke liye bani, Navin ka verdict aur kyun (pass ya kamzor). Har heading ki almaari notes aur game ke kaam aaye. Copy kabhi nahi. — *BIE mein:* Niyam NIYAM D8 mein TAY. tools/picture_library.py ki entry mein abhi shows, places, file, from, set, note hain; line, verdict, kyun ke khaane nahi. — *Aage:* → A.7 · Entry mein line, verdict, kyun jodna
-- **AADHA** · 29 Nov · chat c038 T1716 · Vichar (film): 3D look library three.js par: material settings (SSS, roshni, lens blur, filmic rang, grain) aur satah photos, ek baar bana kar har film mein. Blender sirf ek baar ke kaam. Texture baking, 3DGS, neural relighting baad mein (GPU paisa). — *BIE mein:* bie/brain/scene3d.html (three.js) mein ACES filmic tone mapping hai; poori look library nahi bani. — *Aage:* → L.7 · Look library ka pehla hissa
+- **AADHA** · 29 Nov · chat c038 T1716 · Vichar (film): 3D look library three.js par: material settings (SSS, roshni, lens blur, filmic rang, grain) aur satah photos, ek baar bana kar har film mein. Blender sirf ek baar ke kaam. Texture baking, 3DGS, neural relighting baad mein (GPU paisa). — *BIE mein:* bie/brain/scene3d.html (three.js) mein ACES filmic tone mapping hai; poori look library nahi bani. — *Aage:* → 2.3 (L.7 ismein mila) · Look library ka pehla hissa
 - **KHULA** · 2 Dec · chat c044 T2021 · Seekh (shartein): Do Claude account sirf limit se bachne ke liye: Anthropic ki shartein account share aur 'systems ya protective measures bypass' mana karti hain, isliye aisa chalana shartein todna maana ja sakta hai. Pehle Anthropic se poochhna (Claude lawyer nahi). Chat copy doosre account nahi jaati, skill jaati. — *BIE mein:* Navin ka faisla (paisa, shartein) baaki; register mein Anthropic ka jawab nahi. — *Aage:* → 9.1 · Anthropic se poochhna
 - **NAHI** · 2 Dec · chat c043 T1966–T1970 · Vichar: Film dimaag ke liye apna chhota model baad mein: data pass headings se (kitaab line + script, scene plan, bhara form, tasveerein + jagah; rad film aur sudhra roop ki jodi sabse keemti; heading ~50 udaharan). Pehle vyakaran, blocks aur Codex imtihaan; model 100+ pass headings ke baad. — *BIE mein:* Disha (ROADMAP 17 Dec #12 fine-tune bhi). Koi model nahi sikhaya. — *Aage:* → L.23 · 100+ pass headings ke baad
 - **AADHA** · 8 Dec · chat c051 T2358 · Kabiliyat: Almaari = library + librarian: har cheez (tasveer, saancha, icon, 3D, aawaaz, misaal) ek card format mein; tez index Hindi/English/Hinglish naam se; har badlaav naya version; verdict aur sudhaar card par; librarian bataye '14 chahiye, 11 hain, 2 milti-julti, 1 nayi'. — *BIE mein:* Tasveer card (bie.picture-card/1) aur pehli shelf bie/brain/almaari/chitra/11.6.3a bani (PR #339 #340). Baaki kism ek format mein nahi; index aur librarian nahi. — *Aage:* → A.7 · Ek card format + index
 - **KHULA** · 9 Dec · chat c052 T2414; c053 T2428 · Vichar (awaaz): Awaaz ka lehja line ke kaam se: sawaal par aakhir upar aur thehrav, naya shabd dheere aur zor se, exam line pakki, misaal baatcheet jaisi. Awaaz ki almaari: har lehje ke 2-3 namune; Navin se 13 namune (5-10 s, shaant kamra, har line do baar) maange. — *BIE mein:* Abhi Kokoro; lehja nahi. Navin ki 6 min recording (11.6.3a) aayi thi; 13 namune aane ka record register mein nahi. — *Aage:* → A.2, 9.1 · Namune aayein to lehja
 - **TAY** · 9 Dec · chat c053 T2462 · Seekh (kaam ka tareeka): Kai PR saath chal rahe hon aur har ek STATUS badle to har merge ke baad takraav aur 40 min CI. Isliye code PR mein STATUS/SEEKH_LOG nahi; status merge ke baad alag docs PR. — *BIE mein:* Chat mein tay (9 Dec). CLAUDE.md ka aam niyam 'STATUS usi PR mein' hai; yeh apvaad repo mein likha nahi.
 - **TAY** · 10 Dec · chat c054 T2496–T2498 · Vaada: Signal-to-noise (Navin: 'signal to noise ratio bahut ho gaya'): beech ke status messages, lambi reports, transcript dhoondhna aur docs ke chhote PR band; message sirf tab jab film dekhne layak ho ya Navin ka faisla chahiye; docs aakhir mein ek PR. — *BIE mein:* Chat mein vaada (10 Dec). 17 Dec ka report niyam (CLAUDE.md) isi disha mein.
-- **NAHI** · 13 Dec · chat c059 T2728 · Vichar: Tezi ke bade raaste (quality gire bina): (1) likhwao nahi, chunwao: code 20 kachche roop banaye, AI padh kar chune aur sudhaare; (2) ek naksha, teen roop: heading ki samajh ek pakka naksha (tathya, kaaran-chain, sankhyaein, galatfehmiyan, exam points, kya dikhana) se film, khel, notes code banaye; (3) kaarigar aur ustad: chhota tez model kachcha, code jaanche, bada model sirf galti wala hissa; (4) almaari har kitaab ke saath badhe. — *BIE mein:* Chat mein disha (13 Dec): 'abhi se' wale kaam (code faisla likhe, kaam baanto, assembly line) chale; yeh chaar bade raaste kitabon ke kaam ke baad. — *Aage:* → 3.2, L.27, L.19, A.7 · Kitabon ke kaam ke baad
+- **NAHI** · 13 Dec · chat c059 T2728 · Vichar: Tezi ke bade raaste (quality gire bina): (1) likhwao nahi, chunwao: code 20 kachche roop banaye, AI padh kar chune aur sudhaare; (2) ek naksha, teen roop: heading ki samajh ek pakka naksha (tathya, kaaran-chain, sankhyaein, galatfehmiyan, exam points, kya dikhana) se film, khel, notes code banaye; (3) kaarigar aur ustad: chhota tez model kachcha, code jaanche, bada model sirf galti wala hissa; (4) almaari har kitaab ke saath badhe. — *BIE mein:* Chat mein disha (13 Dec): 'abhi se' wale kaam (code faisla likhe, kaam baanto, assembly line) chale; yeh chaar bade raaste kitabon ke kaam ke baad. — *Aage:* → 3.2, 2.2 (L.27 ismein mila), L.19, A.7 · Kitabon ke kaam ke baad
 - **NAHI** · 13 Dec · chat c059 T2738–T2740 · Kabiliyat (khel): Khel ki haazri register: script ke har point ke saath kitaab vaakya pehle se (11.8-k9 → p016-i2); maker har sawaal par point tag kare; code ginta — chhoota point maker ko wapas, ek point ek tarah do baar band, zaroori point kam se kam do alag round mein, challenge mein ansikhaya nahi. — *BIE mein:* Chat mein sirf baat (Navin ki haan ke baad banana). bie/brain/khel.py mein point-coverage jaanch nahi. — *Aage:* → 2.4, 9.1 · Navin ki haan
 - **NAHI** · 15 Dec · chat c061 T2802 · Niyam (vichar): Naya VM, naya plan ya model ka naya version: pehle 'demo class' imtihaan — golden heading (11.6.3) ki script, film, game banaye; passed namunon, code jaanch aur blind A/B se mile tabhi kaam. Level teen cheez se: model naam+version pakka, BIE files (skills, niyam, yaadein, gold), baad ki jaanch. — *BIE mein:* Chat mein sujhav (15 Dec). Naye dimaag ki pravesh jaanch (baat) isi disha mein; VM/model version par apne aap imtihaan nahi chalta. — *Aage:* → A.5 · Doosra VM aane par
 - **NAHI** · 15 Dec · chat c062 T2852 · Vichar: BIE ki film Navin ki apni live online class mein: rokna, zoom, highlight — sabse jaldi kaam aane wala 'device'. — *BIE mein:* Chat mein sujhav (Astra review ke jawab mein, 15 Dec). Player mein aisa class mode nahi bana. — *Aage:* → P.1
@@ -5792,14 +5798,14 @@ Haal: BIE (bana aur juda) · AADHA · DEMO · NAHI (baat hui, BIE mein nahi) · 
 | 25-29 Oct | Claude | Economy level demos (L2/L3 canvas, market street duniya, structure-copy shots; task #55-#58) | Disha mili | BIE | Economy saanche (#138-#146), canvas_director | — |
 | 29 Oct-3 Nov | Claude | Money v2 demo (haath se, BIE ke workflow par) | Pasand; benchmark (EV-S13, 4 Nov) | BIE | P1 A: v2 dikhane ka engine BIE ke andar (#131-#134) | — |
 | 18 Nov | Claude | Monsoon demo: film v1/v2, Living Lesson, Living Book, Monsoon Lab game | Film v2 poori manzoor; Living Book 8/10; Ch 17 ke ~70% pehle | AADHA | Studio method (#165-#166), notes page mein Asha/Dev/Teacher scene (studio_book.py); WebGL terrain engine BIE mein nahi | → 7.3 · Charan 7 (geography) |
-| 20 Nov | Claude | 3D jet engine demo (task #127) | Disha (skill courses) | DEMO | BIE mein nahi | → L.27 · Saancha-kit |
+| 20 Nov | Claude | 3D jet engine demo (task #127) | Disha (skill courses) | DEMO | BIE mein nahi | → 2.2 (L.27 ismein mila) · Saancha-kit |
 | 20 Nov | Claude | Photo se 3D product plan (doc) | — | DEMO | Doc hi | → P.1 · Baad mein |
 | 23 Nov | Claude | Cutaway styles aur look test (#194, #196) | Glossy close-up, matte overview | BIE | Picture looks (#196, #212) | — |
 | 28 Nov | Claude | E2 clips: tasveer ke apne pixel hilana (f3, b6, c2, m2 mutthi, chhed, p1 dandi, x2 PDB) | '5 tasveer se kuchh to fark pada', pixel dandi 'sahi laga'; X2 (PDB) pasand nahi | BIE | E2 niyam; picture_parts, part_bend, part_spin | — |
 | 28-29 Nov | Claude | E3 'pakdo, le jao, chhodo' clips (H carrier, pump, bank, khoon) | Niyam: le jaane wala kuch karta dikhe; cheez apne-aap na ude | BIE | E3 niyam | — |
 | 29 Nov | Claude | Van Helmont film v1-v3 (kankaal: haddi-jod se haath) | v3: 'haan yeh sahi bani hai'; 'kahan kankaal kahan pixel ... yahi director ka kaam' | AADHA | dikhane_ki_kitaab 'kahani' namuna; kankaal tool BIE mein nahi | → 7.4 · Kankaal tool |
 | 30 Nov-2 Dec | Claude | Awaaz tests 1-5 aur ड़/ढ़ ke chaar tareeke | 'Meri aawaj ke kareeb to E hi hai'; clone aur asli dono achhe nahi lage; ड़/ढ़ ka A tareeka | AADHA | ड़/ढ़ code mein (#269); awaaz ka engine Navin ka faisla (F-0d) | → 9.1, A.2 · Awaaz ka faisla |
-| 29 Nov | Claude | 3D tarazu (three.js, ₹0) | Pass | DEMO | BIE mein nahi | → L.7, L.27 · Saancha-kit |
+| 29 Nov | Claude | 3D tarazu (three.js, ₹0) | Pass | DEMO | BIE mein nahi | → 2.3 (L.7 ismein mila), 2.2 (L.27 ismein mila) · Saancha-kit |
 | 29 Nov | Claude | Arcot 90-second film (VM image job, local narration) | 'Kabhi hua hi nahi maano' | ROKA | — | — |
 | 29 Nov | Claude | Film niyam ke demos (full screen, subtitles, camera, A5 'ek tasveer par kitna bolna') | Niyam A5, A6, E5, E6, D6, G2, C4, F1, F-1, F-2 tay | BIE | Player (#245) aur director (#249-#253) | — |
 | 30 Nov-1 Dec | Claude | 11.6.3 film Claude ki script par (hisse a-f) | Sikh: script ke baad pehle golden film | AADHA | Seekh p5 aur golden mein | Badla: seekh p5 aur golden film mein gayi |
@@ -5819,9 +5825,9 @@ Haal: BIE (bana aur juda) · AADHA · DEMO · NAHI (baat hui, BIE mein nahi) · 
 | 20-21 Dec | Astra | BIE_pH_Tutor / bie-ph-lesson | — | DEMO | BIE mein nahi | Hissa 2: 2.6 |
 | 20 Dec | Astra | PSII_Tutor_Redox | — | DEMO | BIE mein nahi | Hissa 2: 2.6 |
 | 21 Dec | Astra | bie-doubt-path | Navin ne poochha anokha doubt kaise | DEMO | BIE mein nahi | Hissa 2: 2.6 |
-| 21 Dec | Astra | bie-eight-labs | — | DEMO | BIE mein nahi | → 2.11, L.12, L.14, L.27 · Hissa 2: L.x |
-| 22 Dec | Astra | Living Book V2/V3 (ChatGPT) | Navin badlaav karwa rahe | DEMO | BIE mein nahi | → 2.5, 2.12 · Living Book page |
-| 9-10 Nov | ChatGPT (Navin ke kehne par) | Biology 3D models ki chapter-wise zip (~741 three.js low-poly models) | Claude: low-poly se photoreal nahi aayega; geela tissue ke liye Blender | DEMO | Zip Navin ke paas; BIE mein nahi; baad mein Blender capillary pilot | → L.7 · Chapter → model ki list, game slider idea |
+| 21 Dec | Astra | bie-eight-labs | — | DEMO | BIE mein nahi | → 2.11, 2.6 (L.12 ismein mila), 2.4 (L.14 ismein mila), 2.2 (L.27 ismein mila) · Hissa 2: L.x |
+| 22 Dec | Astra | Living Book V2/V3 (ChatGPT) | Navin badlaav karwa rahe | DEMO | BIE mein nahi | → 2.5, 2.5 (2.12 ismein mila) · Living Book page |
+| 9-10 Nov | ChatGPT (Navin ke kehne par) | Biology 3D models ki chapter-wise zip (~741 three.js low-poly models) | Claude: low-poly se photoreal nahi aayega; geela tissue ke liye Blender | DEMO | Zip Navin ke paas; BIE mein nahi; baad mein Blender capillary pilot | → 2.3 (L.7 ismein mila) · Chapter → model ki list, game slider idea |
 | 21-22 Nov | Claude | BIE ki Kitaab (PDF, 60 panne, Hinglish) | Navin ko bheji; agla kadam Photosynthesis poora course | AADHA | Navin ke paas (PDF); kuch idea baad mein bane (teen BIE ek karna TARAZU mein) | → 5.7 |
 | 20 Oct | Claude | BIE_SESSION_HANDOFF.md (nayi chat ke liye) | — | DEMO | Chat mein di file; repo mein nahi (repo mein purana BIE_CONTEXT_HANDOFF.md hai) | Badla: CLAUDE.md aur STATUS.md ne jagah li |
 
@@ -5994,63 +6000,63 @@ Haal: BIE (bana aur juda) · AADHA · DEMO · NAHI (baat hui, BIE mein nahi) · 
 | Codex image_gen (ChatGPT plan) |  | Plan ki shartein | VM image jobs (₹0) | AI service | BIE |
 | Claude Code (Navin ka plan) |  | Plan ki shartein | VM writer, film, tags, khel stages | AI service | BIE |
 | Gemini (AICredits, free key) |  | Plan/API | model_gateway, cost guard ke saath | AI service | AADHA |
-| Pint |  |  | Units aur dimension jaanch (Astra, 21 Dec) | Baatcheet mein aaya | NAHI |
-| Z3 |  |  | Shartein aur logical takraav (Astra, 21 Dec) | Baatcheet mein aaya | NAHI |
-| GeoPandas |  |  | Geography data (Astra, 21 Dec) | Baatcheet mein aaya | NAHI |
+| Pint |  | Jaancha nahi: BIE mein nahi; jodne se pehle licence jaanch (Build freedom niyam) | Units aur dimension jaanch (Astra, 21 Dec) | Baatcheet mein aaya | NAHI |
+| Z3 |  | Jaancha nahi: BIE mein nahi; jodne se pehle licence jaanch (Build freedom niyam) | Shartein aur logical takraav (Astra, 21 Dec) | Baatcheet mein aaya | NAHI |
+| GeoPandas |  | Jaancha nahi: BIE mein nahi; jodne se pehle licence jaanch (Build freedom niyam) | Geography data (Astra, 21 Dec) | Baatcheet mein aaya | NAHI |
 | SymPy (jaanch ke liye) |  | BSD-3-Clause | Equations, logic (Astra) | Baatcheet mein aaya | AADHA |
-| Qwen-Image-2.1 |  |  | Kirdaar ek jaisa 10 reference tak, transparent cut-outs (digest, 15 Dec) | Baatcheet mein aaya | NAHI |
-| Open image model + ControlNet (GPU) |  |  | Sketch ki lakeeron par paint (4 Dec) | Baatcheet mein aaya | NAHI |
-| Gemini Transcribe 1 |  |  | 93 bhasha, shabd timestamps (digest) | Baatcheet mein aaya | NAHI |
-| Qwen4-35B-A3B, DeepSeek-V4.1-Flash, IKS-Instruct |  |  | BIE ke apne GPU ke khule model (digest) | Baatcheet mein aaya | NAHI |
-| IndicF5 |  |  | Navin ki awaaz ka clone (30 Nov test) | Baatcheet mein aaya | ROKA |
-| ElevenLabs |  |  | Purane code mein awaaz | Baatcheet mein aaya | ROKA |
-| Kling / paid AI video |  |  | AI video | Baatcheet mein aaya | ROKA |
-| TripoSR |  |  | Photo se 3D mesh | Baatcheet mein aaya | ROKA |
-| PDB bead models |  |  | Molecule beads | Baatcheet mein aaya | ROKA |
-| Quaternius 3D people (CC0) |  |  | Photo mein 3D log (2 Dec) | Baatcheet mein aaya | ROKA |
-| CLIP |  |  | Tasveer pehchaan (DL4CV prayog, 62%) | Baatcheet mein aaya | ROKA |
-| Remotion |  |  | Purana video code render | Baatcheet mein aaya | ROKA |
+| Qwen-Image-2.1 |  | Jaancha nahi: BIE mein nahi; jodne se pehle licence jaanch (Build freedom niyam) | Kirdaar ek jaisa 10 reference tak, transparent cut-outs (digest, 15 Dec) | Baatcheet mein aaya | NAHI |
+| Open image model + ControlNet (GPU) |  | Jaancha nahi: BIE mein nahi; jodne se pehle licence jaanch (Build freedom niyam) | Sketch ki lakeeron par paint (4 Dec) | Baatcheet mein aaya | NAHI |
+| Gemini Transcribe 1 |  | Jaancha nahi: BIE mein nahi; jodne se pehle licence jaanch (Build freedom niyam) | 93 bhasha, shabd timestamps (digest) | Baatcheet mein aaya | NAHI |
+| Qwen4-35B-A3B, DeepSeek-V4.1-Flash, IKS-Instruct |  | Jaancha nahi: BIE mein nahi; jodne se pehle licence jaanch (Build freedom niyam) | BIE ke apne GPU ke khule model (digest) | Baatcheet mein aaya | NAHI |
+| IndicF5 |  | Jaancha nahi: BIE mein nahi; jodne se pehle licence jaanch (Build freedom niyam) | Navin ki awaaz ka clone (30 Nov test) | Baatcheet mein aaya | ROKA |
+| ElevenLabs |  | Jaancha nahi: BIE mein nahi; jodne se pehle licence jaanch (Build freedom niyam) | Purane code mein awaaz | Baatcheet mein aaya | ROKA |
+| Kling / paid AI video |  | Jaancha nahi: BIE mein nahi; jodne se pehle licence jaanch (Build freedom niyam) | AI video | Baatcheet mein aaya | ROKA |
+| TripoSR |  | Jaancha nahi: BIE mein nahi; jodne se pehle licence jaanch (Build freedom niyam) | Photo se 3D mesh | Baatcheet mein aaya | ROKA |
+| PDB bead models |  | Jaancha nahi: BIE mein nahi; jodne se pehle licence jaanch (Build freedom niyam) | Molecule beads | Baatcheet mein aaya | ROKA |
+| Quaternius 3D people (CC0) |  | Jaancha nahi: BIE mein nahi; jodne se pehle licence jaanch (Build freedom niyam) | Photo mein 3D log (2 Dec) | Baatcheet mein aaya | ROKA |
+| CLIP |  | Jaancha nahi: BIE mein nahi; jodne se pehle licence jaanch (Build freedom niyam) | Tasveer pehchaan (DL4CV prayog, 62%) | Baatcheet mein aaya | ROKA |
+| Remotion |  | Jaancha nahi: BIE mein nahi; jodne se pehle licence jaanch (Build freedom niyam) | Purana video code render | Baatcheet mein aaya | ROKA |
 | Blender |  | GPL-3.0-or-later (alag program; bane model BIE ke) | Photoreal render (Oct) | Baatcheet mein aaya | AADHA |
 | Manim |  | MIT | Ganit animation | Baatcheet mein aaya | AADHA |
-| SciFact / SciFact-Open / FActScore |  |  | Daave sources se jaanchne ki research (Astra) | Baatcheet mein aaya | NAHI |
-| Bayesian knowledge tracing |  |  | Tutor ka mastery number (15 Dec) | Baatcheet mein aaya | NAHI |
-| Anatomy (MIT) skill |  |  | Saancha-kit ka idea (10 Dec) | Baatcheet mein aaya | NAHI |
-| Kaggle free GPU |  |  | GPU test (4 Dec) | Baatcheet mein aaya | NAHI |
-| PixiJS + pixi-filters |  |  | Film mein effects (almaari yojana, 3 Dec; chat c046) | Baatcheet mein aaya | NAHI |
-| tsParticles |  |  | Film mein particles (almaari yojana, 3 Dec; chat c046) | Baatcheet mein aaya | NAHI |
-| Piper TTS |  |  | Tez CPU awaaz, raftaar ki tulna (30 Nov; chat c039) | Baatcheet mein aaya | NAHI |
-| Sarvam Bulbul |  |  | Text se awaaz, 11 Indian bhashayein (30 Nov; chat c039) | Baatcheet mein aaya | NAHI |
-| Cleanvoice |  |  | Navin ki recording ki safai ek baar (30 Nov; chat c039) | Baatcheet mein aaya | NAHI |
-| Google Cloud credit (AI Pro ke saath $10/mahina) |  |  | Gemini API ke liye muft credit (13 Oct; chat c003) | Baatcheet mein aaya | NAHI |
-| PhET simulations |  |  | Interactive simulations ka srot (20-21 Oct; chat c006) | Baatcheet mein aaya | NAHI |
-| JSXGraph |  |  | Ganit ke interactive graph (22 Oct subject toolkit; chat c007) | Baatcheet mein aaya | NAHI |
-| Graphviz |  |  | Polity/rishton ke chitra (22 Oct subject toolkit; chat c007) | Baatcheet mein aaya | NAHI |
-| flubber |  |  | Ek shakal se doosri mein badalna (22 Oct subject toolkit; chat c007) | Baatcheet mein aaya | NAHI |
-| Gemma 4 (open model) |  |  | Apne GPU par muft model (20 Oct; chat c006) | Baatcheet mein aaya | NAHI |
-| Unsloth |  |  | Apne model ko sasta fine-tune karna (24 Oct; chat c011) | Baatcheet mein aaya | NAHI |
-| vLLM |  |  | Apna model tez chalana (24 Oct; chat c011) | Baatcheet mein aaya | NAHI |
-| Bioicons, Reactome icons, PhyloPic, Openclipart, Iconify |  |  | SVG srot (25 Oct cinematic library; chat c013) | Baatcheet mein aaya | NAHI |
-| Smithsonian 3D, Sketchfab |  |  | 3D model srot (25 Oct; chat c013) | Baatcheet mein aaya | NAHI |
-| postprocessing (pmndrs) |  |  | three.js mein glow, depth-of-field (25 Oct; chat c013) | Baatcheet mein aaya | NAHI |
-| Wan 2.2, LTX-2.3, HunyuanVideo 1.5 (open video model) |  |  | Apne GPU par AI video (26 Oct; chat c015) | Baatcheet mein aaya | NAHI |
-| Mixamo, Meshy, OpenGameArt |  |  | Rig kiye kirdaar, AI 3D, game assets (25-26 Oct; chat c014-c015) | Baatcheet mein aaya | NAHI |
-| Objaverse |  |  | ~7 lakh khule 3D model (CC BY/CC0, 27 Oct; chat c016) | Baatcheet mein aaya | NAHI |
-| ambientCG |  |  | CC0 materials (27 Oct; chat c016) | Baatcheet mein aaya | NAHI |
-| Tabler, Phosphor, Material icons |  |  | Khule icon (27 Oct; chat c016) | Baatcheet mein aaya | NAHI |
-| Freesound (CC0), Kenney audio |  |  | Khuli awaazein (27 Oct; chat c016) | Baatcheet mein aaya | NAHI |
-| yt-dlp |  |  | YouTube video ki jaankari (title, chapters, subtitles) (27 Oct; chat c016) | Baatcheet mein aaya | NAHI |
-| Veo (Google AI video) |  |  | AI video model (10 Nov; chat c021) | Baatcheet mein aaya | NAHI |
-| Polycam, Luma, Niantic Spatial |  |  | Photo se 3D (bazaar ki khoj, 20 Nov; chat c025) | Baatcheet mein aaya | NAHI |
-| COLMAP (BSD), gsplat (Apache) |  |  | Photo se 3D ke khule auzaar (20 Nov; chat c025) | Baatcheet mein aaya | NAHI |
-| OpenAI Sora API |  |  | AI video (20 Nov; chat c025) | Baatcheet mein aaya | NAHI |
-| MediaPipe |  |  | tasveer mein haath, chehra, sharir khud dhundhna (director ke liye) | Baatcheet mein aaya | NAHI |
-| function-plot |  |  | apne aap banne wala graph (y = f(x)) | Baatcheet mein aaya | NAHI |
-| simplex-noise |  |  | kan aur halchal ke liye noise | Baatcheet mein aaya | NAHI |
-| OWLv2 |  |  | tasveer mein naam wali cheez dhoondhna (open detector) | Baatcheet mein aaya | NAHI |
-| Grounding DINO |  |  | tasveer mein naam wali cheez dhoondhna (open detector) | Baatcheet mein aaya | NAHI |
-| MakeHuman |  |  | code se insaan ka 3D dhaancha (output free) | Baatcheet mein aaya | NAHI |
-| IUCN Red List API |  |  | jeevon ki sankat suchi | Baatcheet mein aaya | NAHI |
-| Biodiversity Hotspots 2016 (Conservation International) |  |  | hotspot naksha data | Baatcheet mein aaya | NAHI |
+| SciFact / SciFact-Open / FActScore |  | Jaancha nahi: BIE mein nahi; jodne se pehle licence jaanch (Build freedom niyam) | Daave sources se jaanchne ki research (Astra) | Baatcheet mein aaya | NAHI |
+| Bayesian knowledge tracing |  | Jaancha nahi: BIE mein nahi; jodne se pehle licence jaanch (Build freedom niyam) | Tutor ka mastery number (15 Dec) | Baatcheet mein aaya | NAHI |
+| Anatomy (MIT) skill |  | Jaancha nahi: BIE mein nahi; jodne se pehle licence jaanch (Build freedom niyam) | Saancha-kit ka idea (10 Dec) | Baatcheet mein aaya | NAHI |
+| Kaggle free GPU |  | Jaancha nahi: BIE mein nahi; jodne se pehle licence jaanch (Build freedom niyam) | GPU test (4 Dec) | Baatcheet mein aaya | NAHI |
+| PixiJS + pixi-filters |  | Jaancha nahi: BIE mein nahi; jodne se pehle licence jaanch (Build freedom niyam) | Film mein effects (almaari yojana, 3 Dec; chat c046) | Baatcheet mein aaya | NAHI |
+| tsParticles |  | Jaancha nahi: BIE mein nahi; jodne se pehle licence jaanch (Build freedom niyam) | Film mein particles (almaari yojana, 3 Dec; chat c046) | Baatcheet mein aaya | NAHI |
+| Piper TTS |  | Jaancha nahi: BIE mein nahi; jodne se pehle licence jaanch (Build freedom niyam) | Tez CPU awaaz, raftaar ki tulna (30 Nov; chat c039) | Baatcheet mein aaya | NAHI |
+| Sarvam Bulbul |  | Jaancha nahi: BIE mein nahi; jodne se pehle licence jaanch (Build freedom niyam) | Text se awaaz, 11 Indian bhashayein (30 Nov; chat c039) | Baatcheet mein aaya | NAHI |
+| Cleanvoice |  | Jaancha nahi: BIE mein nahi; jodne se pehle licence jaanch (Build freedom niyam) | Navin ki recording ki safai ek baar (30 Nov; chat c039) | Baatcheet mein aaya | NAHI |
+| Google Cloud credit (AI Pro ke saath $10/mahina) |  | Jaancha nahi: BIE mein nahi; jodne se pehle licence jaanch (Build freedom niyam) | Gemini API ke liye muft credit (13 Oct; chat c003) | Baatcheet mein aaya | NAHI |
+| PhET simulations |  | Jaancha nahi: BIE mein nahi; jodne se pehle licence jaanch (Build freedom niyam) | Interactive simulations ka srot (20-21 Oct; chat c006) | Baatcheet mein aaya | NAHI |
+| JSXGraph |  | Jaancha nahi: BIE mein nahi; jodne se pehle licence jaanch (Build freedom niyam) | Ganit ke interactive graph (22 Oct subject toolkit; chat c007) | Baatcheet mein aaya | NAHI |
+| Graphviz |  | Jaancha nahi: BIE mein nahi; jodne se pehle licence jaanch (Build freedom niyam) | Polity/rishton ke chitra (22 Oct subject toolkit; chat c007) | Baatcheet mein aaya | NAHI |
+| flubber |  | Jaancha nahi: BIE mein nahi; jodne se pehle licence jaanch (Build freedom niyam) | Ek shakal se doosri mein badalna (22 Oct subject toolkit; chat c007) | Baatcheet mein aaya | NAHI |
+| Gemma 4 (open model) |  | Jaancha nahi: BIE mein nahi; jodne se pehle licence jaanch (Build freedom niyam) | Apne GPU par muft model (20 Oct; chat c006) | Baatcheet mein aaya | NAHI |
+| Unsloth |  | Jaancha nahi: BIE mein nahi; jodne se pehle licence jaanch (Build freedom niyam) | Apne model ko sasta fine-tune karna (24 Oct; chat c011) | Baatcheet mein aaya | NAHI |
+| vLLM |  | Jaancha nahi: BIE mein nahi; jodne se pehle licence jaanch (Build freedom niyam) | Apna model tez chalana (24 Oct; chat c011) | Baatcheet mein aaya | NAHI |
+| Bioicons, Reactome icons, PhyloPic, Openclipart, Iconify |  | Jaancha nahi: BIE mein nahi; jodne se pehle licence jaanch (Build freedom niyam) | SVG srot (25 Oct cinematic library; chat c013) | Baatcheet mein aaya | NAHI |
+| Smithsonian 3D, Sketchfab |  | Jaancha nahi: BIE mein nahi; jodne se pehle licence jaanch (Build freedom niyam) | 3D model srot (25 Oct; chat c013) | Baatcheet mein aaya | NAHI |
+| postprocessing (pmndrs) |  | Jaancha nahi: BIE mein nahi; jodne se pehle licence jaanch (Build freedom niyam) | three.js mein glow, depth-of-field (25 Oct; chat c013) | Baatcheet mein aaya | NAHI |
+| Wan 2.2, LTX-2.3, HunyuanVideo 1.5 (open video model) |  | Jaancha nahi: BIE mein nahi; jodne se pehle licence jaanch (Build freedom niyam) | Apne GPU par AI video (26 Oct; chat c015) | Baatcheet mein aaya | NAHI |
+| Mixamo, Meshy, OpenGameArt |  | Jaancha nahi: BIE mein nahi; jodne se pehle licence jaanch (Build freedom niyam) | Rig kiye kirdaar, AI 3D, game assets (25-26 Oct; chat c014-c015) | Baatcheet mein aaya | NAHI |
+| Objaverse |  | Jaancha nahi: BIE mein nahi; jodne se pehle licence jaanch (Build freedom niyam) | ~7 lakh khule 3D model (CC BY/CC0, 27 Oct; chat c016) | Baatcheet mein aaya | NAHI |
+| ambientCG |  | Jaancha nahi: BIE mein nahi; jodne se pehle licence jaanch (Build freedom niyam) | CC0 materials (27 Oct; chat c016) | Baatcheet mein aaya | NAHI |
+| Tabler, Phosphor, Material icons |  | Jaancha nahi: BIE mein nahi; jodne se pehle licence jaanch (Build freedom niyam) | Khule icon (27 Oct; chat c016) | Baatcheet mein aaya | NAHI |
+| Freesound (CC0), Kenney audio |  | Jaancha nahi: BIE mein nahi; jodne se pehle licence jaanch (Build freedom niyam) | Khuli awaazein (27 Oct; chat c016) | Baatcheet mein aaya | NAHI |
+| yt-dlp |  | Jaancha nahi: BIE mein nahi; jodne se pehle licence jaanch (Build freedom niyam) | YouTube video ki jaankari (title, chapters, subtitles) (27 Oct; chat c016) | Baatcheet mein aaya | NAHI |
+| Veo (Google AI video) |  | Jaancha nahi: BIE mein nahi; jodne se pehle licence jaanch (Build freedom niyam) | AI video model (10 Nov; chat c021) | Baatcheet mein aaya | NAHI |
+| Polycam, Luma, Niantic Spatial |  | Jaancha nahi: BIE mein nahi; jodne se pehle licence jaanch (Build freedom niyam) | Photo se 3D (bazaar ki khoj, 20 Nov; chat c025) | Baatcheet mein aaya | NAHI |
+| COLMAP (BSD), gsplat (Apache) |  | Jaancha nahi: BIE mein nahi; jodne se pehle licence jaanch (Build freedom niyam) | Photo se 3D ke khule auzaar (20 Nov; chat c025) | Baatcheet mein aaya | NAHI |
+| OpenAI Sora API |  | Jaancha nahi: BIE mein nahi; jodne se pehle licence jaanch (Build freedom niyam) | AI video (20 Nov; chat c025) | Baatcheet mein aaya | NAHI |
+| MediaPipe |  | Jaancha nahi: BIE mein nahi; jodne se pehle licence jaanch (Build freedom niyam) | tasveer mein haath, chehra, sharir khud dhundhna (director ke liye) | Baatcheet mein aaya | NAHI |
+| function-plot |  | Jaancha nahi: BIE mein nahi; jodne se pehle licence jaanch (Build freedom niyam) | apne aap banne wala graph (y = f(x)) | Baatcheet mein aaya | NAHI |
+| simplex-noise |  | Jaancha nahi: BIE mein nahi; jodne se pehle licence jaanch (Build freedom niyam) | kan aur halchal ke liye noise | Baatcheet mein aaya | NAHI |
+| OWLv2 |  | Jaancha nahi: BIE mein nahi; jodne se pehle licence jaanch (Build freedom niyam) | tasveer mein naam wali cheez dhoondhna (open detector) | Baatcheet mein aaya | NAHI |
+| Grounding DINO |  | Jaancha nahi: BIE mein nahi; jodne se pehle licence jaanch (Build freedom niyam) | tasveer mein naam wali cheez dhoondhna (open detector) | Baatcheet mein aaya | NAHI |
+| MakeHuman |  | Jaancha nahi: BIE mein nahi; jodne se pehle licence jaanch (Build freedom niyam) | code se insaan ka 3D dhaancha (output free) | Baatcheet mein aaya | NAHI |
+| IUCN Red List API |  | Jaancha nahi: BIE mein nahi; jodne se pehle licence jaanch (Build freedom niyam) | jeevon ki sankat suchi | Baatcheet mein aaya | NAHI |
+| Biodiversity Hotspots 2016 (Conservation International) |  | Jaancha nahi: BIE mein nahi; jodne se pehle licence jaanch (Build freedom niyam) | hotspot naksha data | Baatcheet mein aaya | NAHI |
 
 ## Saare niyam: 852 (poori suchi `kaam_register/data.json.gz` mein, key `nall`)
 
@@ -6119,6 +6125,7 @@ Haal: BIE (bana aur juda) · AADHA · DEMO · NAHI (baat hui, BIE mein nahi) · 
 | X3 | studio_film (no cut) | code | film |  |
 | X1 | studio_film (inset), dikhane_ki_kitaab | form | film |  |
 | X2 | — | NAHI chuna | — |  |
+| — | Koi code nahi: Navin ne mana kiya (28 Nov) | Aisa na banana: scene planner skill ki film-verdicts mein mana wali baat |  |  |
 | B2 | studio_film.coverage_page (beyond-book note sirf review) | review page | film |  |
 | B9 | studio_film checks; D1-06 | code check | film |  |
 | D9 | studio_player (living world) | player | film |  |
@@ -6158,6 +6165,7 @@ Haal: BIE (bana aur juda) · AADHA · DEMO · NAHI (baat hui, BIE mein nahi) · 
 | W4 | studio_film.problems | code check | film |  |
 | W6 | tools/film_brain.py; vm_claude_film.run_film | code | film | entry test har model badlaav par (A.5) |
 | W7 | tools/film_faults.py, film_look, film_check | code | film |  |
+| — | Koi code nahi: Navin ne mana kiya (2 Dec) | Aisa na banana: scene planner skill ki film-verdicts mein mana wali baat |  |  |
 | W5 | assets licence; process | licence record | — | Navin ya licensed source se photo |
 | TG-1 | tools/vm_claude_tags.py (opus xhigh) | process | tags |  |
 | TG-2 | vm_claude_tags; chhaya.py; sawaal 'naya' | code | tags |  |
@@ -6166,6 +6174,13 @@ Haal: BIE (bana aur juda) · AADHA · DEMO · NAHI (baat hui, BIE mein nahi) · 
 | TG-5 | imtihaan, sawaal_banao; review off | code | film | almaari se tasveer (book dar book kam) |
 | TG-6 | ROADMAP | process | — |  |
 | TG-7 | process | process | — |  |
+| — | Code-ghar nahi (demo, BIE output nahi); Demos suchi: 'Van Helmont film v1-v3' | Seekh dikhane_ki_kitaab ke 'kahani' namune mein; kankaal tool kadam 7.4 mein |  |  |
+| — | Code-ghar nahi (demo, BIE output nahi); Demos suchi: '3D tarazu (three.js, ₹0)' | BIE mein nahi; 3D duniya ka kaam kadam 2.3 mein |  |  |
+| — | Code-ghar nahi (demo); seekh code mein: bie/brain/picture_parts.py, part_spin.py | E2 niyam; Demos suchi: 'E2 clips' |  |  |
+| — | Code-ghar nahi (demo); seekh golden mein: bie/brain/namuna_film/11.6.3a | Demos suchi: 'Golden 11.6.3a film'; tools film_tween, film_build |  |  |
+| — | Code-ghar nahi (demo); seekh golden mein: bie/brain/namuna_film/11.6.3a (Tareeka 1 + 4) | Demos suchi: '11.6.3 film Claude ki script par' |  |  |
+| — | Code-ghar nahi (demo, golden namuna): bie/brain/namuna_film/11.6.3a | Film checks golden par chup rahein (kadam 4.7 ka test) |  |  |
+| — | Code-ghar nahi (BIE output ka verdict): VM Claude film job, tools/vm_claude.py + .claude/skills/bie-scene-planner | FOUNDER ACCEPTED BIE output (job cf3, cf3r) |  |  |
 
 ## PR bahi (har merged PR, ek line)
 
@@ -6904,7 +6919,7 @@ Verdict, card, blind test aur Astra ke 413 hisse (STATUS, SEEKH_LOG, ROADMAP, NI
 
 | Package / folder | Section | Files | Lines | Brain/tools bulate | 21 Dec se chala | Faisla | Aage |
 |---|---|---|---|---|---|---|---|
-| `bie` | bie package root | 1 | 2 | 0 | 0 |  |  |
+| `bie` | bie package root | 1 | 2 | 0 | 0 | Rakho: bie package ki jad (sirf __init__); saare packages iske andar, alag faisla nahi | Kuch nahi (jad); har package ka faisla apni row mein |
 | `bie/animation_intelligence` | ANI animation | 67 | 2677 | 0 | 0 | Extend: excessive-motion, competing-motion, sync checks. | Film player studio_player.html apna animation karta hai; ANI checks jude nahi. |
 | `bie/audio` | AUDIO Section 14 | 105 | 11767 | 0 | 0 | Extend: voice providers, clone voice, word timestamps. | Film ki awaaz ab studio voice (espeak/Hindi engines, autodub #184) se; Section 14 ki canonical pipeline CI mein. |
 | `bie/bie_core` | INFRA core | 1 | 309 | 0 | 0 | INFRA ke saath. | INFRA ke saath. |
