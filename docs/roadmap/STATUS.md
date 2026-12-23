@@ -25,7 +25,10 @@ Navin approved Raasta 2 as the working order ("Ab kaam shuru karo", 23 December,
   to the game's maker and shown on the model's page. IMPLEMENTED; no game made with them yet.
 - **Begun, B1b:** a line's why-how chain from the model (2.10; `bie/brain/saancha/kadi.py`): 67 of 479 lines of 12.4.2's two
   scripts get one, 2 of them wrong by Claude's reading. IMPLEMENTED; no film made with it yet.
-- **Next:** 12.6's films once on the VM by code only (1.11), for Navin to see; then B1b on 12.4.2: BIE writes the heading's
+- **Looked at by eye (1.11):** one frame of each of 12.6's 232 lines. Wrong science and odd showing that no check had named
+  (a starch out of the fats, golden drops for amino acids, the Krebs' ring crossing the figure), mended by rule. By Claude's
+  eye the films are still below the passed ones: many lines stand on one general picture.
+- **Next:** 12.6's films for Navin's verdict (1.13); then B1b on 12.4.2: BIE writes the heading's
   model itself (stage `saancha`, IMPLEMENTED, no live run yet), and film, game and notes are made from the model.
 
 ## The path to the maksad (agreed 9 December 2026)
