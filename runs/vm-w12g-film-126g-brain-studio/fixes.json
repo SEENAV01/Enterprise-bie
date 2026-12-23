@@ -1,0 +1,52 @@
+{
+ "lines": {
+  "3": {
+   "raasta": "platform → acetyl CoA station",
+   "why": "ek bani gaadi L3 mein acetyl CoA aur L6 mein PGAL station par nahi khadi ho sakti; '→ gaadi' sawaari ko chhode stationon se ulta peeche le jaata"
+  },
+  "4": {
+   "cheezein": ["Gaadi", "Station board"],
+   "why": "pyruvic acid aur acetyl CoA yahan station hain, sawaari nahi; cheez bankar pyruvic acid glucose 6-phosphate station se chalta, banne se pehle"
+  },
+  "5": {
+   "dekhna": "fatty acid ke carbon acetyl CoA ban kar chalein: acetyl CoA station se seedhe gol Krebs' cycle mein ghoomne lagein",
+   "cheezein": ["Acetyl CoA", "Carbon atom", "Krebs' cycle"],
+   "why": "poora fatty acid Krebs' cycle mein nahi ghoomta; woh acetyl CoA bankar ghusta hai (kitaab: degraded to acetyl CoA and enter the pathway)"
+  },
+  "6": {
+   "raasta": "platform → PGAL station",
+   "why": "ek hi bani gaadi line ke shuru mein khadi hai; '→ gaadi' glycerol ko PGAL se peeche le jaata"
+  },
+  "7": {
+   "raasta": "PGAL station → pyruvic acid station",
+   "dekhna": "glycerol ki sawaari gaadi mein chal kar PGAL station se pyruvic acid station tak har padaav se guzre; PGAL se pyruvic acid tak glycolysis ka baaki hissa roshan",
+   "cheezein": ["Glycerol", "Carbon atom", "Station board"],
+   "why": "teeno carbon acetyl CoA tak nahi jaate (acetyl mein do carbon, ek CO₂ banta hai); line sirf PGAL se pyruvic acid tak kehti hai"
+  },
+  "15": {
+   "raasta": "Amino acids (daayein) → Pyruvic acid; Amino acids (daayein) → Acetyl CoA; Amino acids (daayein) → Krebs' cycle",
+   "dekhna": "amino acids se NH₂ ke jhande alag hon (deamination); bache carbon dhaanche amino acids se teen teeron par pyruvic acid, acetyl CoA aur Krebs' cycle tak pahunchein; NH₂ raaste mein nahi ghusta",
+   "cheezein": ["Amino acids (daayein)", "Amino group (NH₂)"],
+   "why": "do raaston ka shuru nahi tha aur acetyl CoA amino acids se pyruvic acid ki or udta; deamination ke baad carbon dhaancha ghusta hai, NH₂ nahi"
+  },
+  "16": {
+   "raasta": "DHAP ⇌ PGAL → bahar (banane ke liye); Pyruvic acid → bahar (banane ke liye); Acetyl CoA → bahar (banane ke liye); α-ketoglutaric acid → bahar (banane ke liye)",
+   "dekhna": "har ghusne wale padaav se, DHAP ⇌ PGAL, pyruvic acid, acetyl CoA aur α-ketoglutaric acid se, ek teer bahar banane ki or nikle; andar aur bahar ke do-tarfa teer chamkein",
+   "cheezein": ["bahar (banane ke liye)", "Do-tarfa teer"],
+   "why": "chaar padaav ek jagah the: ek hi molecule (PGAL) poore raaste par neeche chal kar bahar jaata; har padaav khud kachcha maal deta hai"
+  },
+  "20": {
+   "raasta": "plastid (kaarkhana)",
+   "why": "L19 mein acetyl CoA plastid mein hi bana (beej mein fatty acid wala acetyl CoA plastid ke andar banta hai); cytoplasm se dobara aana galat"
+  },
+  "23": {
+   "raasta": "Ugta beej → acetyl CoA station → Krebs' cycle (gol chakkar)",
+   "why": "toota tel ugte beej ka hai; kaarkhana (banana) ulta nahi chalta, fat ka tootna alag raasta hai jo acetyl CoA par milta hai"
+  },
+  "24": {
+   "raasta": "upar (O₂ andar) → Glucose; upar (O₂ andar) → Fat molecule",
+   "dekhna": "oxygen (O₂) upar se chal kar dono jalte indhan, glucose aur tel, tak aaye; dono par CO₂ bahar ke teer; tel wale teeron ki lambai khaali '?' ke saath",
+   "why": "ek raasta 'O₂ andar → indhan → CO₂ bahar' ek hi cheez ko andar-bahar le jaata (code glucose udaata); O₂ andar aata hai, CO₂ teer se bahar"
+  }
+ }
+}
