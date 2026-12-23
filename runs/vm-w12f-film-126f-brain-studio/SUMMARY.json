@@ -1,0 +1,139 @@
+{
+ "schema": "bie.studio-run/1",
+ "section": "studio",
+ "stage": "film",
+ "status": "needs_fix",
+ "maker": "claude (Claude Code on Navin's Claude plan, the bie-scene-planner skill); pictures by Codex image_gen",
+ "brain": "claude",
+ "model": "opus, effort xhigh",
+ "cost": {
+  "total_inr": 0.0
+ },
+ "error": null,
+ "steps": [],
+ "chhaya": {
+  "from": "https://raw.githubusercontent.com/SEENAV01/Enterprise-bie/blindtest-results/runs/vm-w11-chhaya-126-brain-studio",
+  "lines": 33,
+  "worlds": 1,
+  "things": 30
+ },
+ "form": {
+  "by": "code",
+  "shots": 3,
+  "worlds": 1,
+  "gaps": 0,
+  "missing_voices": 0,
+  "checks": 7,
+  "unshown": []
+ },
+ "tools": {
+  "python": "/var/lib/bie/voice-venv/bin/python",
+  "parts_extras": {
+   "installed": false
+  },
+  "three": "/var/lib/bie/film-tools/node_modules/three",
+  "mathjax": "/var/lib/bie/film-tools",
+  "opencv": "4.10.0",
+  "torch": "2.6.0+cpu",
+  "browser": "ok"
+ },
+ "resumed": {
+  "from": "https://raw.githubusercontent.com/SEENAV01/Enterprise-bie/blindtest-results/runs/vm-w11f-film-126f-brain-studio",
+  "done": [
+   "plan",
+   "pictures",
+   "place",
+   "place again"
+  ]
+ },
+ "review": "off",
+ "held": [],
+ "pictures": {
+  "wanted": 1,
+  "made": 1,
+  "failed": [],
+  "taken_back": true
+ },
+ "almaari": {
+  "from_almaari": 1,
+  "new_cards": 0,
+  "filled": [],
+  "missing": [],
+  "faces_by_eyes": true,
+  "sam": true
+ },
+ "times": {
+  "eyes": 0.12,
+  "code: form": 0.01,
+  "build 1": 1.27,
+  "look 1": 1.65
+ },
+ "sawaal": {
+  "asked": 17,
+  "passed": 14,
+  "failed": [
+   "L28: 'paani Krebs' is on the screen — 'paani Krebs' not shown",
+   "L28: 'bane aur' is on the screen — 'bane aur' not shown",
+   "L31: 'cycle tak; phir Krebs' is on the screen — 'cycle tak; phir Krebs' not shown"
+  ],
+  "unchecked": 36
+ },
+ "first_build": {
+  "problems": [
+   "there are 3 shots; this long film needs 5 to 12",
+   "S2 sentence 11: part \"Krebs' cycle\" gos here but the line does not name it (dikhaya = bola)",
+   "S3 sentence 1: part \"Krebs' cycle\" gos here but the line does not name it (dikhaya = bola)",
+   "S3 sentence 2: the line says a part 'jodi' but nothing moves; show it on the part (acts)",
+   "S1 sentence 11: glucose joins here but the film never shows where it came from; give that input came (a few words) or road (rule E4)",
+   "no sentence is a use (where this concept is used next and the effect of what happened); every film has at least one",
+   "S2 sentence 5: the line says something turns ('ghoom'); show it turning: the turning part of the picture turns (acts: turn or spin), or a spin effect on a diagram"
+  ],
+  "dream_problems": [],
+  "missing": [],
+  "cuts": [],
+  "minutes": 3.1
+ },
+ "session_steps": 0,
+ "problems": [
+  "there are 3 shots; this long film needs 5 to 12",
+  "S2 sentence 11: part \"Krebs' cycle\" gos here but the line does not name it (dikhaya = bola)",
+  "S3 sentence 1: part \"Krebs' cycle\" gos here but the line does not name it (dikhaya = bola)",
+  "S3 sentence 2: the line says a part 'jodi' but nothing moves; show it on the part (acts)",
+  "S1 sentence 11: glucose joins here but the film never shows where it came from; give that input came (a few words) or road (rule E4)",
+  "no sentence is a use (where this concept is used next and the effect of what happened); every film has at least one",
+  "S2 sentence 5: the line says something turns ('ghoom'); show it turning: the turning part of the picture turns (acts: turn or spin), or a spin effect on a diagram",
+  "line 29 (S2): words cover each other: CO₂ / paani yahan banta hai",
+  "line 31 (S3): the screen stays still for 3.5 s",
+  "line 23 (S2): words that stand out too little from their ground (under 3:1): 'kai kadam chhupe' 1.53:1",
+  "line 29 (S2): words that stand out too little from their ground (under 3:1): 'kai kadam chhupe' 1.63:1",
+  "on a phone held upright the line's thing is under 40' on 2 of 22 lines: line 29 34.1', line 30 34.7'",
+  "on a phone held upright the line's word is under 24' on 30 of 30 lines: line 4 21.3', line 5 21.3', line 6 21.3', line 7 15.8', line 8 15.8', line 9 15.8', line 10 15.8', line 11 15.8', line 12 15.8', line 13 15.8', line 14 15.2', line 15 15.2', line 16 15.2', line 17 15.2', line 18 15.2', line 19 15.2', line 20 15.2', line 21 15.2', line 22 15.2', line 23 15.2', line 24 15.2', line 25 15.2', line 26 15.2', line 27 15.2', line 28 15.2', line 29 15.2', line 30 15.2', line 31 15.2', line 32 15.2', line 33 15.2'"
+ ],
+ "film": "h12-6f",
+ "played": true,
+ "for_navin": {
+  "ready": false,
+  "unshown": 0,
+  "problems": 13
+ },
+ "made": {
+  "schema": "bie.claude-film-made/1",
+  "done": [
+   "plan",
+   "pictures",
+   "place",
+   "place again"
+  ],
+  "pictures": [
+   "naqsha126"
+  ],
+  "ids": {
+   "naqsha126": "082b73071cdc910e30f53dc8281ab6317cff978d"
+  }
+ },
+ "usage": {
+  "input_tokens": 0,
+  "output_tokens": 0
+ },
+ "minutes": 3.3
+}
