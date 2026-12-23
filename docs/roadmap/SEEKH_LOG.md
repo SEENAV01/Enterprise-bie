@@ -7655,8 +7655,8 @@ Research record (register form, in proportion).
   film's pace, as two numbers in its report. `teen_set.json` now holds how many faults each passed film carries, and a test
   fails when a rule finds more. `tools/heading_page.py` puts a heading's films, game, notes, lines, open faults and cost on
   one page, with a place for the verdict on each part.
-- **Measured.** On the 13 practice films and the 3 passed ones: one true fault (12.6d, a line of 0.9 s with four words to
-  read) and no false alarm. With the pictures turned upside down, 5 lines are caught (12.6f, 12.2c). Forms: 391 → 119.
+- **Measured.** On the 13 practice films and the 3 passed ones: one line is reported (12.6d, about 0.9 s long by its
+  words, with four words to read) and nothing false. With the pictures turned upside down, 5 lines are caught (12.6f, 12.2c). Forms: 391 → 119.
 - **Pace.** A picture stays 11 to 28 s on average and 62 s in 12.6f, against the 3 to 5 s that the October rule names for
   biology. The camera and what happens on the picture are not counted in this number, so it is a report, not a fault.
 - **Level.** TECHNICALLY VERIFIED on saved films. Still open in 4.6: hearing the finished film's voice and matching it with
