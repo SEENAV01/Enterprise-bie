@@ -19,10 +19,11 @@
    "134 artifacts, 413 verdict/card/blind/Astra units, Astra ki 21 baatein (ho gaya)",
    "Purana BIE: 26 packages + 30 folder, har ek ka faisla aur aage (ho gaya)",
    "Hissa 2 ke har kadam ke chhote kadam (ho gaya)",
-   "335 baatein jo hui (haal ke saath), 32 demos, 183 libraries, 775 niyam har jagah se (ho gaya, PR #543)",
+   "429 baatein jo hui (haal ke saath), 39 demos, 222 libraries, 852 niyam har jagah se (ho gaya, PR #543; 23 Dec chat PDF se badhe)",
    "Har file aur har function (3,599) ki Hinglish line, VM kaam, kya deta, import se pakka kaun bulata (ho gaya)",
-   "Hissa 2 ke 104 kadam aur 363 chhote kadam: kaise use, kaise/kab call, kya hoga (ho gaya)",
-   "Poori chat ki chhaan-been: Navin claude.ai se data export de to script se sirf unke sandesh padhkar baaki baatein jodna — 2-3 ghante (Navin: export)"
+   "Hissa 2 ke kadam aur chhote kadam: kaise use, kaise/kab call, kya hoga; har chhote kadam ka apna kaise/kab (ho gaya)",
+   "Poori chat ki chhaan-been: chat PDF (1,507 panne) ke 2,196 items ek-ek register se milaye (ho gaya, 23 Dec)",
+   "Poorapan jaanch code mein: har suchi ka khaali khaana, bina ghar ki baat/demo, chat ke niyam, functions ka kya deta aur kaun bulata (ho gaya, 23 Dec)"
   ],
   "ku": "Navin aur Claude har naye kaam se pehle page kholte hain; khoj se kaam, file ya function milta hai.",
   "kc": "Page (artifact) ya docs/roadmap/KAAM_REGISTER.md; data kaam_register/*.json.",
@@ -86,6 +87,12 @@
    [
     "Chat ki PDF Navin ne 22 Dec ko di; 2,196 items ek-ek padh kar register se milaye (chatpdf/match_log)",
     "Ho chuka (23 Dec); export ki zaroorat nahi rahi",
+    "code",
+    1
+   ],
+   [
+    "inv2/build.py ki poorapan jaanch (poora.khaali); page ke Poorapan tab mein ginti",
+    "Har register build par; 'poora' tabhi jab sab 0",
     "code",
     1
    ]
@@ -259,6 +266,84 @@
     "Ek chhota PR jo kaaran theek kare; FR-1 rerun niyam phir hat sake",
     "Kaaran milte hi",
     "pr",
+    1
+   ]
+  ]
+ },
+ {
+  "c": "0 Abhi",
+  "id": "0.6",
+  "n": "Purane 'jaanchna' wale kaam, chhote vaade aur purane vision docs: ek-ek jaanch kar band",
+  "k": "Register ki jin baaton ka aage 'Jaanchna' likha tha (hara sketch rang, 037B ka M1 margin, kadam 7c ke tasveer niyam, saare placers ek placement engine par, game ke naye tathya script record mein, 24 Oct ke prerequisite niyam aaj kitne lagu) aur PreCompact hook ka vaada: har ek ko code ya record se jaanch kar haal likhna; jo nahi hua uska kadam ya 'nahi karna, kyun'.",
+  "m": "Inka haal ab tak andaaze par tha; Navin, 23 Dec: register har tarah poora ho.",
+  "h": "Register",
+  "j": "docs/roadmap/KAAM_REGISTER.md + har baat ki file (inv2/baat_*.py)",
+  "r": "Ek baar",
+  "t": "Claude ~2 ghante (har baat 10–20 min).",
+  "sb": "In 7 baaton ka haal 'jaanchna' se badal kar asli (BIE / AADHA / NAHI + kyun) ho; register ki poorapan ginti mein inka khaana khaali na rahe.",
+  "src": "Register poorapan jaanch (23 Dec)",
+  "dep": "—",
+  "ku": "Claude har baat ko code (grep, tests) ya record (STATUS, PR) se jaanchta hai.",
+  "kc": "grep/tests repo par; register ki baat file mein haal badalna.",
+  "kb": "Ek baar, safai ke din; phir register ke saath.",
+  "kh": "7 adhoori baaton ka sach saaf.",
+  "ks": [
+   "Hara sketch rang: studio_film aur rang_kunji mein 'green' ka asli istemal dekhna — 15 min",
+   "037B M1 margin: fast lane ke records mein dhoondhna — 15 min",
+   "Kadam 7c tasveer niyam: scene-planner skill mein kaun se hain — 20 min",
+   "Saare placers jagah.py par aaye ya nahi: placement wale functions ginna — 30 min",
+   "Game ke naye tathya script record mein likhe jaate hain ya nahi: khel stage ka code — 20 min",
+   "24 Oct ke prerequisite niyam: gold namune ke baad kaun se lagu — 20 min",
+   "PreCompact hook: banana ya 'har job ka YAADEIN_NEW.md kaafi' likhna — 20 min",
+   "Vision docs (VISION_SPEC, AGREEMENT 3 Nov) ke purane hisse naye faislon se milana — 30 min"
+  ],
+  "kx": [
+   [
+    "grep 'green' studio_film.py, rang_kunji.py; register mein haal",
+    "Safai ke din, ek baar",
+    "code",
+    1
+   ],
+   [
+    "STATUS/PR #32 ke records mein 'M1'",
+    "Usi din",
+    "code",
+    1
+   ],
+   [
+    "bie-scene-planner skill padh kar suchi",
+    "Usi din",
+    "code",
+    1
+   ],
+   [
+    "jagah.py ke callers (register 'kaun bulata') + placement wale functions",
+    "Usi din",
+    "code",
+    1
+   ],
+   [
+    "tools/vm_claude_khel.py aur khel.py mein NAYA.md/record likhna dhoondhna",
+    "Usi din",
+    "code",
+    1
+   ],
+   [
+    "navin-ki-baatein + gold namune se tulna",
+    "Usi din",
+    "code",
+    1
+   ],
+   [
+    "Faisla likhna (hook ya YAADEIN_NEW.md); hook ho to .claude/settings mein, Navin ki haan se",
+    "Usi din; settings badlaav Navin ki haan ke baad",
+    "vm",
+    1
+   ],
+   [
+    "docs/vision/ mein har purane hisse ke saath 'badla: <naya faisla>' note, docs PR",
+    "Usi din",
+    "code",
     1
    ]
   ]
@@ -2217,6 +2302,99 @@
   ]
  },
  {
+  "c": "4 Jaanch",
+  "id": "4.6",
+  "n": "Film ka level aur raftaar naap (L3+ ka hissa, drishya badalne ki raftaar), har film par awaaz-script milaan",
+  "k": "Har film ki report mein: kitne shot kis level ke (L1–L5, visual_levels.json), drishya kitni der mein badalta (vishay ke hisaab: micro-bio 3–5 s, physics 10–20 s), aur awaaz sunkar (uchharan.py, faster-whisper) script se milaan.",
+  "m": "Oct ke niyam (90–99% L3+, raftaar, ASR milaan) studio film mein naape hi nahi jaate.",
+  "h": "Film (jaanch)",
+  "j": "tools/film_faults.py + uchharan.py + bie/brain/rulebook/visual_levels.json",
+  "r": "Har film",
+  "t": "Claude ~4 ghante.",
+  "sb": "12.2 aur 12.6 ki filmon par teeno ginti report mein; golden par koi galat jhanda nahi.",
+  "src": "Oct VISUAL_LEVELS, 18 Nov STUDIO_METHOD, 26 Oct memory (register Baatein)",
+  "dep": "—",
+  "ku": "Film check ke ant mein teen naye number report mein aate hain.",
+  "kc": "film_faults.level_pace(film) (naya) + uchharan.hear(mp3) milaan.",
+  "kb": "Har film check mein, film banne ke baad.",
+  "kh": "Film kitni 'dikhati' hai aur awaaz sahi boli ya nahi, number se pata.",
+  "ks": [
+   "visual_levels.json se shot level ka niyam code mein — 1.5 ghante",
+   "Drishya badalne ki raftaar (vishay ke hisaab) — 1 ghanta",
+   "Awaaz sunkar script se milaan (faster-whisper VM par) — 1 ghanta",
+   "Tests + golden par chup — 30 min"
+  ],
+  "kx": [
+   [
+    "tools/film_faults.py mein level ka niyam (visual_levels.json padh kar)",
+    "Agle film-jaanch PR mein",
+    "code",
+    1
+   ],
+   [
+    "film_faults: shot ke beech ka samay, vishay ke paimane se",
+    "Usi PR mein",
+    "code",
+    1
+   ],
+   [
+    "VM par uchharan.hear (faster-whisper) se boli vs script",
+    "Usi PR mein; VM job mein chalta",
+    "vm",
+    1
+   ],
+   [
+    "tests/test_film_faults.py; golden 11.6.3a par 0 jhanda",
+    "PR merge se pehle",
+    "test",
+    1
+   ]
+  ]
+ },
+ {
+  "c": "4 Jaanch",
+  "id": "4.7",
+  "n": "Niyam takraav aur galatfahmi: koi niyam golden ko wapas na bheje; film ki chaal galatfahmi na banaye",
+  "k": "Do jaanch: (1) har film niyam golden film (11.6.3a) aur passed filmon par chala kar dekhna ki koi niyam unhe galat na kahe (script ke liye KahaniPehle jaisa); (2) galatfahmi.json ki suchi film ki chaal aur teer par bhi (abhi sirf script par sach.py). Saath mein 1 Dec ki seekh: jo niyam ginti ya form thopte hain unki chhantaai.",
+  "m": "4 Dec ke vaade 7 aur 9; 1 Dec: 'niyam do tarah ke'.",
+  "h": "Film (jaanch)",
+  "j": "tests/ (naya test: golden par har niyam) + studio_film checks + bie/brain/sach.py",
+  "r": "Har film",
+  "t": "Claude ~5 ghante.",
+  "sb": "Golden aur passed filmon par niyam-takraav test hara; galatfahmi wali chaal par check laal.",
+  "src": "register.md vaada 7, 9 (4 Dec); chat c040 T1859–T1860",
+  "dep": "—",
+  "ku": "Naya film niyam aane par test turant batata hai golden toota ya nahi.",
+  "kc": "python -m unittest tests/test_film_niyam_golden.py (naya); sach.py film moves par.",
+  "kb": "Har PR par jo film niyam chhoota hai.",
+  "kh": "Niyam badhne se pass hui filmein 'fail' nahi hongi; chaal se galat samajh nahi banegi.",
+  "ks": [
+   "Golden + passed filmon par har film check chalane wala test — 2 ghante",
+   "galatfahmi.json ko film ki chaal/teer se milana — 2 ghante",
+   "Ginti/form thopne wale film niyamon ki suchi Navin ke liye — 1 ghanta"
+  ],
+  "kx": [
+   [
+    "tests/test_film_niyam_golden.py (naya): golden + k18, b2, b6c par saare checks",
+    "Agle film PR ke saath; phir har PR par",
+    "code",
+    1
+   ],
+   [
+    "sach.py ki galatfahmi suchi studio_film moves aur teer par",
+    "Usi PR mein",
+    "code",
+    1
+   ],
+   [
+    "Niyam suchi (register 'Niyam' tab) se ginti wale niyam chhaant kar page",
+    "Test ke baad; Navin ko card",
+    "code",
+    1
+   ]
+  ]
+ },
+ {
   "c": "5 Bana par nahi chala: wire ya retire",
   "id": "5.1",
   "n": "Script stage ke registers chalne ka saboot",
@@ -3005,6 +3183,70 @@
   ]
  },
  {
+  "c": "7 Doosre subjects: 2-2 chapter",
+  "id": "7.4",
+  "n": "Baaki vishay (economics, itihaas, polity, maths) aur har vishay ki 'padhane ki kitaab'",
+  "k": "Physics, Chemistry, Geography (7.1–7.3) ke baad: har vishay ka golden, apni game duniya aur mechanisms, kahani duniya (kirdaar, kankaal haddi-jod, asli logon ke chehre ka niyam), aur 3 Nov ki 'padhane ki kitaab' (book map, 1–2 chapter scene plan, saanche, game plan, notes saancha, process file).",
+  "m": "Vision class 1 se PG tak, har vishay; abhi sirf Biology.",
+  "h": "Sab hisse (naya vishay)",
+  "j": "skills (script, planner, khel) + chhaya_film + khel.py + naya kankaal tool",
+  "r": "Har naya vishay",
+  "t": "Har vishay 1–2 hafte (Navin ke chune 2 chapter).",
+  "sb": "Har vishay ka ek golden heading Navin pass kare; us vishay ki padhane ki kitaab repo mein.",
+  "src": "3 Nov AGREEMENT 2.7, Oct vision, 14 Dec ROADMAP, 29 Nov director niyam (register Baatein)",
+  "dep": "7.1–7.3; Navin ka vishay chunav",
+  "ku": "Naye vishay ki pehli heading par Claude namuna, phir BIE ke stage.",
+  "kc": "VM jobs (script, tags, film, khel) us vishay ke skill ke saath.",
+  "kb": "Charan 7 mein, Biology ke namune pass hone ke baad.",
+  "kh": "BIE ek vishay ka nahi, sab vishayon ka.",
+  "ks": [
+   "Navin vishay aur 2 chapter chunein (card) — Navin",
+   "Us vishay ki line kismein aur saanche (6.2 se) — 1 din",
+   "Kahani duniya: kankaal tool (haddi-jod) — 1 din",
+   "Game duniya aur mechanisms — 1 din",
+   "Golden heading (Claude namuna → Navin verdict) — 1 din",
+   "Padhane ki kitaab likhna — 2 ghante"
+  ],
+  "kx": [
+   [
+    "AskUserQuestion card: vishay aur 2 chapter",
+    "Charan 7 shuru hone par",
+    "navin",
+    1
+   ],
+   [
+    "sawaal_suchi.json mein us vishay ke kinds (6.2)",
+    "Chunav ke baad",
+    "code",
+    1
+   ],
+   [
+    "Naya tool: kahani tasveer ke jod (kandha, kohni) par pixel ghumana",
+    "Kahani wali pehli line se pehle",
+    "code",
+    1
+   ],
+   [
+    "khel.py + khel_world.py us vishay ki duniya",
+    "Golden se pehle",
+    "code",
+    1
+   ],
+   [
+    "Claude namuna (labelled demo) → Navin card",
+    "Engines ke baad",
+    "code",
+    1
+   ],
+   [
+    "docs/vision/ mein us vishay ki padhane ki kitaab",
+    "Golden pass hone par",
+    "code",
+    1
+   ]
+  ]
+ },
+ {
   "c": "8 Production aur imtihaan",
   "id": "8.1",
   "n": "Biology chapter dar chapter",
@@ -3098,6 +3340,113 @@
   ]
  },
  {
+  "c": "8 Production aur imtihaan",
+  "id": "8.3",
+  "n": "App aur Koncepto ke liye output: phone, tablet, TV packing; Shorts/Reels; 3D/2.5D/2D fallback",
+  "k": "BIE ke film, khel aur notes ko app mein jaane layak banana: ek package format, device ke hisaab se rendering (high 3D, light 3D, 2.5D, 2D fallback), TV/classroom roop, upload se pehle aakhri jaanch, aur chapter se Shorts/Reels (code se). Koncepto app (bechna, suraksha, 10 lakh users) BIE ka hissa nahi, Navin ka alag product; BIE sirf saaf output de.",
+  "m": "Navin ka workflow (21 Dec): aakhri jaanch aur app packing; Oct se Koncepto ka sapna.",
+  "h": "Production",
+  "j": "naya tools/package.py + studio_player.html (fallback) + film_render.py",
+  "r": "Har chapter",
+  "t": "~1 hafta (production se pehle).",
+  "sb": "Ek chapter ka package phone, tablet aur TV par chale; WebGL na ho to 2D; ek Short code se bane.",
+  "src": "17 Dec ROADMAP #6, Oct vision, 25 Nov Koncepto, 15 Dec Astra (register Baatein)",
+  "dep": "8.1",
+  "ku": "Chapter pass hone par package banta hai jo app utha le.",
+  "kc": "python -B tools/package.py <chapter> (naya).",
+  "kb": "Chapter ke Navin pass ke baad.",
+  "kh": "Bana content bachche tak pahunch sake.",
+  "ks": [
+   "Package format (film, khel, notes, awaaz, meta) — 3 ghante",
+   "Rendering fallback (3D → 2D) player mein — 1 din",
+   "TV/classroom roop — 4 ghante",
+   "Shorts/Reels code se ek chapter par — 4 ghante",
+   "Koncepto ke liye kya chahiye, Navin se (card) — Navin"
+  ],
+  "kx": [
+   [
+    "tools/package.py (naya) ka format + test",
+    "8.1 ke pehle chapter ke baad",
+    "code",
+    1
+   ],
+   [
+    "studio_player.html: WebGL na ho to 2D",
+    "Format ke baad",
+    "page",
+    1
+   ],
+   [
+    "Player ka bada-screen roop",
+    "Fallback ke baad",
+    "code",
+    1
+   ],
+   [
+    "film_render se chhota clip, code se",
+    "Package ke baad",
+    "code",
+    1
+   ],
+   [
+    "Card: Koncepto ko kis roop mein output chahiye",
+    "Package ke pehle roop ke saath",
+    "navin",
+    1
+   ]
+  ]
+ },
+ {
+  "c": "8 Production aur imtihaan",
+  "id": "8.4",
+  "n": "Aage ke star aur kitaabein: Class 6–12, UGC NET, competitive; Hindi kitaab",
+  "k": "Class 11 Biology ke baad: doosre star (Class 6, 10, 12, UGC NET, GATE, UPSC) par level kitaab ke text se tay ho, PYQ ka srot star ke hisaab se (board papers, Exemplar, olympiad), aur Hindi kitaab ka PDF (purane Kruti Dev jaise font) padhna.",
+  "m": "Oct vision: Class 1 se PG aur competitive; 21 Dec PYQ har star.",
+  "h": "Kitaab padhna + script + PYQ",
+  "j": "reading.py (Hindi font) + naksha level + studio_pyq srot",
+  "r": "Har naya star",
+  "t": "Har star ~3–5 din pehla chapter.",
+  "sb": "Ek doosre star ki ek heading Navin pass kare; ek Hindi PDF sahi padha jaaye.",
+  "src": "Oct memory, 21 Dec chat c068 T3055, 20 Oct chat c003 T130 (register Baatein)",
+  "dep": "8.1",
+  "ku": "Naye star ki kitaab aane par wahi raasta, level badal kar.",
+  "kc": "Naksha job mein course level; PYQ job mein srot.",
+  "kb": "Biology production ke baad, Navin ke chune star par.",
+  "kh": "BIE kai star par.",
+  "ks": [
+   "Navin star chunein (card) — Navin",
+   "Level ka niyam kitaab ke text se (naksha) — 3 ghante",
+   "PYQ srot us star ke — 3 ghante",
+   "Hindi PDF reader (purane font) — 1 din"
+  ],
+  "kx": [
+   [
+    "AskUserQuestion card: agla star",
+    "Biology production chalne ke baad",
+    "navin",
+    1
+   ],
+   [
+    "naksha job mein course level niyam",
+    "Star chunne ke baad",
+    "code",
+    1
+   ],
+   [
+    "studio_pyq ke srot us star ke (board, Exemplar, olympiad)",
+    "Level ke baad",
+    "code",
+    1
+   ],
+   [
+    "reading.py: purane Hindi font ka map + test",
+    "Hindi kitaab aane par",
+    "code",
+    1
+   ]
+  ]
+ },
+ {
   "c": "9 Navin ke baaki faisle",
   "id": "9.1",
   "n": "Navin ke faisle (ek jagah)",
@@ -3179,6 +3528,56 @@
     "Aage har verdict par khud likhna",
     "Har verdict ke turant baad",
     "code",
+    1
+   ]
+  ]
+ },
+ {
+  "c": "9 Navin ke baaki faisle",
+  "id": "9.3",
+  "n": "Suraksha aur backup production se pehle: Phase 4 suchi, nateejon ka alag repo, disaster recovery",
+  "k": "Production se pehle ek baar: Phase 4 suraksha suchi (repo public/private dobara sochna, branch protection, signed release, engine sirf server par, secrets jaanch), VM nateejon ke liye alag likhne ki jagah, poora disaster-recovery plan (code, outputs, verdicts, assets, awaaz, config), bana content kahan rakhna (Drive ya doosra provider), app ki suraksha ki disha. Har faisla Navin ka.",
+  "m": "20 Oct Phase 4 vaada; 17 Dec vault aur DR; 15 Dec digest.",
+  "h": "Suraksha",
+  "j": "deployment/, tools/vault/, GitHub settings",
+  "r": "Ek baar (production se pehle)",
+  "t": "Claude ~1 din taiyaari; faisle Navin ke.",
+  "sb": "Har bindu par Navin ka faisla likha; DR ka ek abhyaas (restore) safal.",
+  "src": "20 Oct chat c003 T127–T128, 17 Dec ROADMAP, register Baatein",
+  "dep": "Navin ki haan (security)",
+  "ku": "Claude taiyaari aur card; Navin chunte hain.",
+  "kc": "Decision cards; vault restore ka abhyaas.",
+  "kb": "Production shuru hone se pehle.",
+  "kh": "Production surakshit aur wapas laane layak.",
+  "ks": [
+   "Phase 4 suchi aaj ke hisaab se — 2 ghante",
+   "Nateejon ki likhne ki jagah ka sujhaav — 1 ghanta",
+   "DR plan + ek restore abhyaas — 4 ghante",
+   "Navin ke faisle (cards) — Navin"
+  ],
+  "kx": [
+   [
+    "Phase 4 (docs PR #36) ko aaj se milana",
+    "Production se pehle ek baar",
+    "code",
+    1
+   ],
+   [
+    "Alag likhne ki jagah ka sujhaav (security, Navin ki haan)",
+    "Usi waqt",
+    "code",
+    1
+   ],
+   [
+    "tools/vault se restore ka abhyaas + DR suchi",
+    "Suchi ke baad",
+    "code",
+    1
+   ],
+   [
+    "AskUserQuestion cards (security, paisa)",
+    "Har bindu taiyaar hone par",
+    "navin",
     1
    ]
   ]
@@ -3395,6 +3794,56 @@
     "Storage plan (paisa Navin ka faisla, card)",
     "Naap ke baad",
     "navin",
+    1
+   ]
+  ]
+ },
+ {
+  "c": "A Ankahi baatein (4 Dec) ka haal",
+  "id": "A.7",
+  "n": "Almaari ek card format: line, verdict, kyun; ek index; librarian",
+  "k": "Har almaari cheez (tasveer, saancha, icon, 3D, awaaz, misaal) ek card format mein: kis line ke liye bani, Navin ka verdict aur kyun, version; ek tez index (Hindi/English/Hinglish naam); librarian batata hai kitni cheezein hain, kitni milti-julti, kitni nayi chahiye. Asset srot (SVG pehle, khule licence) aur credits bhi card par.",
+  "m": "NIYAM D8 (har entry line, verdict, kyun rakhe) aur 8 Dec 'almaari = library + librarian'; aaj picture_library mein yeh khaane nahi.",
+  "h": "Almaari",
+  "j": "tools/picture_library.py + bie/brain/almaari/ + film_almaari.py",
+  "r": "Har heading",
+  "t": "Claude ~1 din.",
+  "sb": "11.6.3a ki shelf ke har card mein line, verdict, kyun; index se naam par cheez milti hai; librarian ki report ek heading par.",
+  "src": "NIYAM D8; chat c037 T1643–T1647, c051 T2358 (register Baatein)",
+  "dep": "—",
+  "ku": "Film stage tasveer maangne se pehle librarian se poochhta hai.",
+  "kc": "picture_library.card(...) (line, verdict, why naye khaane) + almaari.index (naya).",
+  "kb": "Har film stage mein tasveer maangne se pehle; har verdict ke baad card par.",
+  "kh": "Pass hui cheez dobara kaam aaye, kharcha ghate.",
+  "ks": [
+   "Card mein line, verdict, kyun ke khaane + test — 2 ghante",
+   "Ek index (teen bhasha ke naam) — 3 ghante",
+   "Librarian ki report — 2 ghante",
+   "11.6.3a shelf ko naye card par — 1 ghanta"
+  ],
+  "kx": [
+   [
+    "tools/picture_library.py: line, verdict, why + tests",
+    "Agle almaari PR mein",
+    "code",
+    1
+   ],
+   [
+    "almaari index (naya) Hindi/English/Hinglish naam",
+    "Card ke baad",
+    "code",
+    1
+   ],
+   [
+    "Librarian report: chahiye vs hai vs milta-julta",
+    "Index ke baad",
+    "code",
+    1
+   ],
+   [
+    "bie/brain/almaari/chitra/11.6.3a ke card naye khaanon ke saath",
+    "Report ke baad",
+    "code",
     1
    ]
   ]
@@ -4824,6 +5273,42 @@
     "Faayda dikhe to kitab_jaanch.py + skill mein PR + test; warna register mein 'rakha, abhi nahi'",
     "Naap ke baad, Navin ko report ke saath",
     "pr",
+    1
+   ]
+  ]
+ },
+ {
+  "c": "P Rakhe hue vichaar",
+  "id": "P.1",
+  "n": "Rakhe hue vichaar: mahine mein ek baar padhna, kya ab chahiye",
+  "k": "Jo vichaar abhi kisi charan mein nahi (YouTube video watcher, reference video se 'shot ka dhaancha', public tool ka alag version, photo se 3D aur apna photoreal software, BIE film Navin ki live class mein, 1000 YouTube links) unhe register ke 'Baatein' tab mein P.1 ke saath rakhna aur har mahine ek baar padh kar faisla: ab kadam banao, rakho, ya Navin ko card.",
+  "m": "Vichaar kho na jaayein (Navin, 22–23 Dec: kuch chhoote nahi), par abhi ke raaste se bhatkaayein bhi nahi.",
+  "h": "Register",
+  "j": "Register ka 'Baatein' tab (filter P.1)",
+  "r": "Har mahine",
+  "t": "~30 min har mahine.",
+  "sb": "Har mahine ki tareekh par P.1 suchi padhi gayi, har vichaar ka faisla likha.",
+  "src": "Register poorapan jaanch (23 Dec)",
+  "dep": "—",
+  "ku": "Claude mahine ke shuru mein suchi padhta hai.",
+  "kc": "Register page, Baatein tab, khoj 'P.1'.",
+  "kb": "Har mahine ke pehle hafte.",
+  "kh": "Rakhe vichaar yaad rahein, kaam bikhre nahi.",
+  "ks": [
+   "Suchi padhna (Baatein tab, P.1) — 15 min",
+   "Har vichaar: kadam banao / rakho / Navin ko card — 15 min"
+  ],
+  "kx": [
+   [
+    "Register page → Baatein → khoj 'P.1'",
+    "Har mahine ke pehle hafte",
+    "code",
+    1
+   ],
+   [
+    "Har vichaar par faisla, register mein likhna; Navin ka ho to card",
+    "Usi baithak mein",
+    "code",
     1
    ]
   ]
