@@ -16,6 +16,59 @@ gate.
 5. **PR → CI → merge** — Claude merges once every check is green (Navin approved this on 19 October 2026).
 6. **Update `docs/roadmap/STATUS.md`** and show the next task card.
 
+## Agreed on 23 December 2026 · Raasta 2, the working order (binding)
+
+Navin, 23 December 2026, 19:08 to 23:09, in his words: "pehale hume chahiye kya wo bana lein (keval ek video tak nhi ...)
+phir waisa hi bnane ki time aur cost kam krne ki koshish"; "11th aur 13th chaoter par ise run karein"; "aise hi phir
+physics ki pehale har alag laag unit ki kuchh heading ... phir poore chapter par"; then (23:09) **"Raasta 2 approved hai.
+Raasta 1 ko detailed master task register ke roop mein preserve rakhna, taaki koi purana kaam chhoote nahi."** Raasta 1
+is the kaam register (`docs/roadmap/KAAM_REGISTER.md`, Part 2, every step in one order); Raasta 2 is the order the work
+is done in, and each step of the register says its place in it. It keeps the goal and the tracks of 21 December and
+changes their order: one unseen heading decides, a whole chapter comes before production, each other subject goes through
+the same circle, and the books and courses work goes with each subject.
+
+| Stage | Steps (register ids) | Done when |
+|---|---|---|
+| B0 Foundation | 3.5, 4.1, the three sets, L.18, 2.2 | each run's tokens, minutes and share of the week in one table; the sets written down; one model file whose ids film, game, notes and tutor read |
+| B1a Biology: faults by kind, and the checks | 1.1–1.10, 1.15, 4.4–4.7, 3.4, 1.11, 2.13, 1.13 | 12.6's large fault kinds down, no new alarm on the golden films, the films made again once and seen by Navin |
+| B1b Biology: every capability on 12.4.2, made by BIE | 2.1, 2.10, 2.14, 4.3, 6.7, 4.2, 2.3, 2.11, 2.4–2.6, 2.17, 2.18, 2.7, 2.8, 2.16 | each part made by BIE's own job and passed by Navin |
+| B1c The gate | 1.12 | one unseen heading, one run: no blocking fault and his verdict; then the card to start production |
+| B2 Cheaper and faster, quality locked | 3.1, 3.7, 3.2, 3.3, 2.15, A.7, A.1, 1.16, A.3 | a heading inside the goal's budget, or the lowest measured with its reason; the regression set as before |
+| B3 Whole chapters: 11, then 13 | 3.6, A.4, 8.6, 6.1, 6.6, 6.8, 6.3, A.2 | both made whole; time, tokens and his review time measured |
+| B4 Biology production | 9.3, A.6, L.22, 9.2, 8.1, 8.5, 8.3 | opens on his card any time after B1c |
+| V Each other subject, one after another | 6.2, 6.5, 7.1–7.4, 6.4, 8.2, 8.4 | headings of each unit, its unseen heading, cheaper, then two whole chapters, with its books, courses and saancha-kit |
+
+His seven adjustments (23:09), and how each is kept:
+
+1. "BIE khud banaye (2.9) ko sirf B1 ke end mein mat rakhna. Har capability banate waqt dhyaan rahe ki woh reusable ho":
+   a capability is built as BIE's own stage, schema and check from its first version; Claude's hand-made namuna only where
+   the look must be agreed first. 2.9 is what every step of B1b ends with, not a step after them.
+2. "Time, tokens aur resource consumption ka measurement (3.5) shuruaat se chalu rakhna": `tools/naap.py`, from B0.
+3. "Abhyas, regression aur completely unseen testing alag rakhna. Har change par poora expensive test dobara mat chalana.
+   Pehle affected checks chalao ... Unseen set ko baar-baar development mein istemal mat karna": the sets are in
+   `bie/brain/teen_set.json`. A change first runs the checks it touches on the saved films, by code, at no cost
+   (`tools/film_again.py`); a full run comes only at a stage's end; an unseen heading is run once, then it moves to the
+   regression set and is never called unseen again.
+4. "Scientific aur conceptual verification ki reusable capability Biology se hi zaroorat ke anusaar develop karte rehna
+   ... Abhi saare subjects ki library banane mat baith jaana": 4.2, 4.3, 4.7 and Biology's part of 6.7 in B1; each other
+   subject adds its own part when its turn comes.
+5. "Shared scientific model aur common IDs ki foundation film, game, Living Book aur tutor ke development ke saath
+   shuruaat se rakhna": L.18 and 2.2 in B0, before 2.3 to 2.6.
+6. "Production-ready capabilities milte hi production shuru karne ka option khula rakhna. Advanced research aur optional
+   features ki wajah se production ko anavashyak mat rokna": the production card comes right after B1c; the L steps never
+   hold a stage.
+7. "Kisi bhi testing ya improvement ke endless cycle mein mat phansna. Har stage ka clear completion point rakhna. Agar
+   koi problem baar-baar aa rahi hai toh uska root cause aur agla practical decision bataana": the "Done when" column; a
+   fault kind still there after two rounds of fixing stops being patched, and its root cause and the next practical
+   decision go to Navin in the report.
+
+The features agreed so far (Andar jao, the why-how layer, turn and isolate, his voice, predict then run, change a
+condition, wrong ideas found and answered, the Campbell-level Living Book, tap to ask, the film stopping for a doubt, the
+doubt register, teach-back, question bank, languages, every device, one button) have their steps; seven that had none
+were added on 23 December (another subject's part opened in place, the tree of next questions, spaced revision, asking by
+voice, the tutor without internet, never telling how BIE works, the concept map). Astra goes on with independent research;
+implementation in this repository is Claude's.
+
 ## Agreed on 21 December 2026 · The goal, and all work in three tracks (binding)
 
 Navin, 21 December 2026, 10:08 and his card answer (his words): "Kaam bahut faila ho gaya hai proper organise karna
