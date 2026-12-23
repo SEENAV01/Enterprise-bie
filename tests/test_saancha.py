@@ -1,6 +1,9 @@
 """The shared model of a process (bie/brain/saancha, register 2.2): true by its own checks, and any fault put into it is
 caught."""
 import copy
+import json
+import shutil
+import subprocess
 import sys
 import unittest
 from pathlib import Path
@@ -81,6 +84,42 @@ class TheBooksEts(unittest.TestCase):
         self.assertEqual(saancha.kahan_se(self.m, "koshika.ubiquinol"), [("nadh-uq", "koshika.complex-i"), ("fadh2-uq", "koshika.complex-ii")])
         self.assertEqual(saancha.kahan_se(self.m, "anu.oxygen"), [])                   # the process starts with it
         self.assertEqual(saancha.raasta(self.m)[0], ["anu.nadh", "koshika.ubiquinol"])
+
+
+    def test_every_what_if_asks_something(self):
+        for q in self.m["agar"]:
+            self.assertTrue(saancha.agar(self.m, band=q.get("band") or (), bina=q.get("bina") or ())["ruke"], q["sawaal"])
+        self.m["agar"].append({"sawaal": "Glucose na ho to?", "bina": ["anu.glucose"]})
+        self.assertTrue(saancha.jaanch(self.m))
+
+    @unittest.skipUnless(shutil.which("node"), "node is not here")
+    def test_the_pages_engine_is_the_same_engine(self):
+        cases = []
+        for m in [saancha.lao(n) for n in saancha.sab()] + [WATER]:
+            machines = [k for k, v in m["cheezein"].items() if v.get("machine")]
+            starts = sorted({k.split("@")[0] for k in m["shuru"]})
+            cases += [(m, [], [])] + [(m, [x], []) for x in machines] + [(m, [], [x]) for x in starts]
+        js = ("const S=require(process.argv[1]);const c=JSON.parse(require('fs').readFileSync(0));"
+              "console.log(JSON.stringify(c.map(([m,b,n])=>({c:S.chalao(m,null,b,n),a:S.agar(m,b,n)}))))")
+        got = json.loads(subprocess.run(["node", "-e", js, str(ROOT / "bie/brain/saancha/chalao.js")], input=json.dumps(cases),
+                                        capture_output=True, text=True, check=True).stdout)
+        for (m, band, bina), page in zip(cases, got):
+            run = saancha.chalao(m, band=band, bina=bina)
+            self.assertEqual((page["c"]["ghatna"], page["c"]["hai"], page["c"]["ruke"]),
+                             ([g["kadam"] for g in run["ghatna"]], run["hai"], run["ruke"]), (m["id"], band, bina))
+            self.assertEqual(page["a"], saancha.agar(m, band=band, bina=bina), (m["id"], band, bina))
+
+
+    def test_the_page_runs_a_model_that_holds_and_no_other(self):
+        from tools import saancha_page
+        html = saancha_page.page(self.m, "ETS <1>")
+        self.assertIn("<title>ETS &lt;1></title>", html)
+        self.assertNotIn("/*MODEL*/null", html)
+        self.assertIn('"model": 2.5', html)
+        self.m["kadam"][0]["kehna"] = "</script><b>"                                     # words of a model are never markup
+        self.assertNotIn("</script><b>", saancha_page.page(self.m))
+        self.m["kadam"][0]["deta"].pop(f"anu.nad-plus@{M}")
+        self.assertRaises(ValueError, saancha_page.page, self.m)
 
 
 class LinesAgainstTheModel(unittest.TestCase):

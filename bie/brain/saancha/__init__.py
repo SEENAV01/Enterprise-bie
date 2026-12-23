@@ -107,6 +107,12 @@ def jaanch(model: dict) -> list:
     dead = sorted(k for k, n in Counter(s.get("id") for s in model.get("kadam") or []).items() if n > 1)
     if dead:
         out.append(f"two steps are called {', '.join(dead)}")
+    for q in model.get("agar") or []:
+        odd = [x for x in [*(q.get("band") or []), *(q.get("bina") or [])] if x not in things]
+        if odd or not q.get("sawaal"):
+            out.append(f"what-if {q.get('sawaal')!r}: {', '.join(odd) or 'no question'} is not of this model")
+        elif not agar(model, band=q.get("band") or (), bina=q.get("bina") or ())["ruke"]:
+            out.append(f"what-if {q['sawaal']!r}: nothing stops, so it asks nothing")
     for fact in model.get("kitab") or []:
         got = naap(model, fact)
         if got != fact.get("kitna") and not fact.get("farak"):
@@ -114,31 +120,41 @@ def jaanch(model: dict) -> list:
     return out
 
 
+def _endless(model: dict, bina: set) -> set:
+    return {k for k, v in (model.get("cheezein") or {}).items() if v.get("bhandaar") and k not in bina}
+
+
+def agla(model: dict, here: dict, *, band=(), bina=()) -> dict | None:
+    """The step that happens next where ``here`` ({"thing@place": n}) is what is where: the first of the model's order whose
+    machine works and whose things are all there; None when nothing can happen. (``chalao.js`` is its twin for pages.)"""
+    band, bina = set(band), set(bina)
+    endless = _endless(model, bina)
+    for step in model.get("kadam") or []:
+        if step.get("kaun") in band or step["id"] in band:
+            continue
+        if all(_at(k)[0] in endless or here.get(k, 0) >= n for k, n in (step.get("leta") or {}).items()):
+            return step
+    return None
+
+
 def chalao(model: dict, start: dict | None = None, *, band=(), bina=(), limit: int = MAX_STEPS) -> dict:
     """The process run from ``start`` ({"thing@place": n}, else the model's own): each step that can happen happens, in the
     model's order, till none can. ``band``: machines that do not work; ``bina``: things that are not there. Returns
     {"ghatna": [{"kadam", "leta", "deta"}], "hai": what is where at the end, "ruke": the steps that never happened}."""
-    band, bina = set(band), set(bina)
+    bina = set(bina)
     here = Counter({k: n for k, n in (start if start is not None else model.get("shuru") or {}).items() if _at(k)[0] not in bina})
-    endless = {k for k, v in (model.get("cheezein") or {}).items() if v.get("bhandaar") and k not in bina}
-    done, happened = [], set()
+    endless, done = _endless(model, bina), []
     while len(done) < limit:
-        moved = False
-        for step in model.get("kadam") or []:
-            if step.get("kaun") in band or step["id"] in band:
-                continue
-            takes = step.get("leta") or {}
-            if all(_at(k)[0] in endless or here[k] >= n for k, n in takes.items()):
-                for k, n in takes.items():
-                    here[k] -= 0 if _at(k)[0] in endless else n
-                for k, n in (step.get("deta") or {}).items():
-                    here[k] += n
-                done.append({"kadam": step["id"], "leta": dict(takes), "deta": dict(step.get("deta") or {})})
-                happened.add(step["id"])
-                moved = True
-                break
-        if not moved:
+        step = agla(model, here, band=band, bina=bina)
+        if step is None:
             break
+        takes, gives = step.get("leta") or {}, step.get("deta") or {}
+        for k, n in takes.items():
+            here[k] -= 0 if _at(k)[0] in endless else n
+        for k, n in gives.items():
+            here[k] += n
+        done.append({"kadam": step["id"], "leta": dict(takes), "deta": dict(gives)})
+    happened = {g["kadam"] for g in done}
     return {"ghatna": done, "hai": {k: n for k, n in here.items() if n > 0},
             "ruke": [s["id"] for s in model.get("kadam") or [] if s["id"] not in happened]}
 

@@ -7630,6 +7630,10 @@ Research record (register form, in proportion).
   and 2 H⁺ and one water for ½O₂. **It also shows where the book disagrees with itself:** 10 H⁺ at 4 H⁺ an ATP give 2.5 ATP
   for an NADH and 1.5 for an FADH₂, while the text says 3 and 2. The model keeps both, with what each is for (the exam, the
   understanding), and a difference left unexplained fails its check. Both written scripts of 12.4.2 say the same.
+- **A page that runs the model** (`tools/saancha_page.py`, for any model): every count on the screen, one step at a time,
+  a tap stops a machine, and the model's own what-ifs (no oxygen, cyanide, oligomycin, complex I or III stopped). Its
+  engine (`chalao.js`) is for the game, the film's "Andar jao" and the tutor too; a test runs it beside the Python one on
+  every machine and thing removed, and both must agree.
 - **Mutation test.** Eight wrong facts put in one at a time (one water from an O₂, 3 H⁺ at complex I, ATP without
   phosphate, UQ never filled, ...): all eight caught. The water cycle runs on the same engine in the tests, so it is not
   tied to biology.
