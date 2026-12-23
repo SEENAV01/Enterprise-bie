@@ -2701,6 +2701,9 @@ class Writer:
             gives = saancha.kahan_se(self.model, pehchaan.cid(what))
             if len(gives) == 1 and gives[0][1]:             # the model has one step that makes it ("UQH₂: Complex I se")
                 return re.sub(r"\s*\([^)]*\)", "", saancha.naam(self.model, gives[0][1])).strip() + " se"
+            came = str((self.model["cheezein"].get(pehchaan.cid(what)) or {}).get("aaya") or "")
+            if not gives and re.search(r"\bse$", came) and len(came.split()) <= 6:      # "saans ki hawa se": short enough for the corner
+                return came
         if key in GASES:
             return "hawa se"
         if key not in POOL:

@@ -106,6 +106,10 @@ def jaanch(model: dict) -> list:
     lost = sorted(k for k in taken - made - start if not (things.get(_at(k)[0]) or {}).get("bhandaar"))
     if lost:
         out.append(f"nothing makes {', '.join(lost)} and it is not there at the start")
+    quiet = sorted({_at(k)[0] for k in start if _at(k)[0] in things and not things[_at(k)[0]].get("aaya")
+                    and any(k in (s.get("leta") or {}) for s in model.get("kadam") or [])})
+    if quiet:
+        out.append(f"{', '.join(naam(model, t) for t in quiet)}: used from the start, and nothing says where it came from (aaya)")
     dead = sorted(k for k, n in Counter(s.get("id") for s in model.get("kadam") or []).items() if n > 1)
     if dead:
         out.append(f"two steps are called {', '.join(dead)}")

@@ -23,6 +23,8 @@ Navin approved Raasta 2 as the working order ("Ab kaam shuru karo", 23 December,
   more fault in a passed film (4.7), and one page for a heading with a place for the verdict (2.13, `tools/heading_page.py`).
 - **Begun, B1b:** questions whose answers the model works out (2.4, 2.8; `bie/brain/saancha/sawaal.py`): 22 for 12.4.2, given
   to the game's maker and shown on the model's page. IMPLEMENTED; no game made with them yet.
+- **Begun, B1b:** a line's why-how chain from the model (2.10; `bie/brain/saancha/kadi.py`): 67 of 479 lines of 12.4.2's two
+  scripts get one, 2 of them wrong by Claude's reading. IMPLEMENTED; no film made with it yet.
 - **Next:** 12.6's films once on the VM by code only (1.11), for Navin to see; then B1b on 12.4.2: BIE writes the heading's
   model itself (stage `saancha`, IMPLEMENTED, no live run yet), and film, game and notes are made from the model.
 

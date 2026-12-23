@@ -18,7 +18,7 @@ M, I, B = "koshika.matrix", "koshika.intermembrane-space", "koshika.inner-mitoch
 # another subject, the same engine: nothing here is biology
 WATER = {"schema": saancha.SCHEMA, "id": "paani", "heading": ["1.2"],
          "jagahen": {"samudra": {}, "hawa": {}, "zameen": {}},
-         "cheezein": {"paani": {"naam": "Paani", "sutra": "H2O"}, "bhaap": {"naam": "Bhaap", "sutra": "H2O"}, "suraj": {"naam": "Suraj", "machine": True}},
+         "cheezein": {"paani": {"naam": "Paani", "sutra": "H2O", "aaya": "samudra mein bhara hua"}, "bhaap": {"naam": "Bhaap", "sutra": "H2O"}, "suraj": {"naam": "Suraj", "machine": True}},
          "shuru": {"paani@samudra": 3},
          "kadam": [{"id": "udna", "kaun": "suraj", "leta": {"paani@samudra": 1}, "deta": {"bhaap@hawa": 1}},
                    {"id": "barasna", "leta": {"bhaap@hawa": 1}, "deta": {"paani@zameen": 1}}]}
@@ -177,6 +177,51 @@ class Questions(unittest.TestCase):
         self.assertTrue(any("no longer asks" in x for x in sawaal.jaancho(self.m, old)))
 
 
+class WhyHowChain(unittest.TestCase):
+    """The chain of a line from its heading's model (bie/brain/saancha/kadi.py, register 2.10)."""
+    m = saancha.lao("shwasan_ets")
+    LINES = {   # lines of BIE's two scripts of 12.4.2, and the step each speaks of, read by hand
+        "NADH apne do electron dekar NAD⁺ ban jaata hai.": "nadh-uq",
+        "Phir complex I yeh electron ubiquinone ko de deta hai, jo inner membrane ke andar hi rehta hai.": "nadh-uq",
+        "Neeche complex II hai, jahan succinate se fumarate banta hai.": "succinate-fad",
+        "FADH₂ ke electron complex II ke darwaze se aate hain, aur complex I ko chhod kar seedhe UQ par pahunchte hain.": "fadh2-uq",
+        "Uske electron complex III se hote hue cytochrome c tak jaate hain.": "uqh2-cytc",
+        "Dekho, O₂ yahan electron ke saath matrix ke H⁺ bhi le leti hai, aur paani ban jaata hai.": "cytc-o2",
+        "Yeh ADP aur inorganic phosphate, yaani Pᵢ, ko jod kar ATP banata hai.": "atp-banna",
+        # about no one step
+        "Raaste mein complex I, III aur IV matrix ke H⁺ ko inter-membrane space mein pump karte hain.": "",
+        "FADH₂ ke electron complex I chhod dete hain, toh unse 4 + 2 = 6 H⁺ jaate hain.": "",
+        "Gamle mein hamesha paani bhara rahe, toh mitti ki hawa nikal jaati hai, aur jadon ko O₂ bahut kam milti hai.": "",
+        "Mitchell ko 1978 mein Nobel mila.": "",
+    }
+
+    def test_the_step_a_line_speaks_of(self):
+        from bie.brain.saancha import kadi
+        for line, sid in self.LINES.items():
+            self.assertEqual(kadi.kadam_of(self.m, line), sid, line)
+
+    def test_every_thing_of_a_step_has_where_from_and_where_to(self):
+        from bie.brain.saancha import kadi
+        for s in self.m["kadam"]:
+            c = kadi.kadi(self.m, s["id"])
+            self.assertTrue(c["kyun"] and c["kisne"] and c["kitab"], s["id"])
+            self.assertTrue(all(c["kahan_se"].values()) and all(c["kahan_gaya"].values()), c)
+        self.assertEqual(kadi.kadi(self.m, "uqh2-cytc")["kahan_se"]["UQH₂"], "Complex I ya Complex II se")
+
+    def test_navins_question(self):
+        # Navin, 22 December 2026: a child asks "phosphate kahan se aaya?" and the answer is there the same moment
+        from bie.brain.saancha import kadi
+        self.assertEqual(kadi.jawab(self.m, "phosphate", "ATP synthase ADP aur phosphate ko jodta hai."), "Pᵢ cell ne jo ATP kharch kiya, usse aata hai.")
+        self.assertEqual(kadi.jawab(self.m, "O₂"), "O₂ saans ki hawa se aata hai.")
+        self.assertEqual(kadi.jawab(self.m, "ATP"), "ATP ATP synthase par banta hai.")
+        self.assertEqual(kadi.jawab(self.m, "Mitchell"), "")
+
+    def test_a_thing_used_from_the_start_says_where_it_came_from(self):
+        m = copy.deepcopy(self.m)
+        m["cheezein"]["anu.phosphate"].pop("aaya")
+        self.assertTrue(any("where it came from" in x for x in saancha.jaanch(m)))
+
+
 class LinesAgainstTheModel(unittest.TestCase):
     def test_a_lines_hisaab_is_held_to_the_step(self):
         m = saancha.lao("shwasan_ets")
@@ -211,7 +256,8 @@ class LinesAgainstTheModel(unittest.TestCase):
         chhaya = {"heading": "12.4.2", "duniya": [{"naam": "W", "scale": "anu"}], "vastu_kosh": [], "lines": []}
         w = chhaya_film.Writer(chhaya, {"worlds": {"W": {"at": {}}}}, [])
         self.assertEqual(w.came({"at": {}}, {"duniya": "W"}, [50, 50], "NAD⁺"), "Complex I se")
-        self.assertEqual(w.came({"at": {}}, {"duniya": "W"}, [50, 50], "Oxygen", ()), "")          # not made here: nothing guessed
+        self.assertEqual(w.came({"at": {}}, {"duniya": "W"}, [50, 50], "Oxygen", ()), "saans ki hawa se")
+        self.assertEqual(w.came({"at": {}}, {"duniya": "W"}, [50, 50], "Starch", ()), "")          # not of the model: nothing guessed
         w = chhaya_film.Writer(dict(chhaya, heading="12.6"), {"worlds": {"W": {"at": {}}}}, [])
         self.assertNotEqual(w.came({"at": {}}, {"duniya": "W"}, [50, 50], "NAD⁺"), "Complex I se")
 

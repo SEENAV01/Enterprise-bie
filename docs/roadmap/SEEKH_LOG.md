@@ -7699,3 +7699,20 @@ Research record (register form, in proportion).
   misleading answer ("H⁺ piles up" for complex I) and one ambiguous kind; both were found by reading all of them, and the
   rules mended, not the questions.
 - **Level.** IMPLEMENTED. No game has been made with them; Navin has not read them.
+
+## 24 December 2026: a line's why-how chain from the model (Raasta 2, B1b; register 2.10; the unknown origins of B1a)
+
+- **Problem.** Navin, 22 December, 08:13: a child asks "phosphate kahan se aaya?" and the film has no answer, because the
+  script does not carry one. In B1a, 23 origins of 12.6 and 12.2 stayed unknown for the same reason.
+- **Changed in BIE.** `bie/brain/saancha/kadi.py`: a step of the shared model already holds what happened, who did it, where
+  each thing it took came from, where each thing it made goes, and why. Code finds the step a line speaks of by the things it
+  names, and gives the line that chain. A model must now say where every thing it starts with came from (`aaya`), or its
+  check fails. The film's form carries the chains for a tap and the tutor (nothing unsaid goes on the screen), and its origin
+  corner reads `aaya`.
+- **Measured.** On both written scripts of 12.4.2 (479 lines) the first rule gave 83 lines a chain; read by hand, 6 were wrong
+  ("complex I ko chhod kar" taken as complex I; a pot of wet soil taken as complex IV). After three general rules (a machine
+  the line leaves out, "complex I, III aur IV", a line about a change when no machine is named) 67 lines get one, 2 of them
+  wrong. 0 AI tokens.
+- **Limits.** Read by Claude, not by Navin. The rules were made on these two scripts, so 97 % is a practice number; the next
+  heading's is the one that counts. Lines about history, structure or an example get no chain, which is right.
+- **Level.** IMPLEMENTED. No film has been made with it.

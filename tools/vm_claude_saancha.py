@@ -31,8 +31,8 @@ EXAMPLE = {
     "schema": "bie.saancha-likha/1", "naam": "Chune ka bhatta: limestone se bujha chuna", "srot": "Class 10 Science, Chapter 1",
     "had": "Garmi aur samay ki ginti ismein nahi hai.",
     "jagahen": {"Bhatta": {}, "Hawa": {}, "Paani ki tanki": {}},
-    "cheezein": {"Limestone": {"sutra": "CaCO3", "charge": 0}, "Quicklime": {"sutra": "CaO", "charge": 0}, "CO₂": {"sutra": "CO2", "charge": 0},
-                 "Paani": {"sutra": "H2O", "charge": 0}, "Bujha chuna": {"sutra": "CaH2O2", "charge": 0}, "Bhatte ki aag": {"machine": True}},
+    "cheezein": {"Limestone": {"sutra": "CaCO3", "charge": 0, "aaya": "khadaan ke patthar se"}, "Quicklime": {"sutra": "CaO", "charge": 0}, "CO₂": {"sutra": "CO2", "charge": 0},
+                 "Paani": {"sutra": "H2O", "charge": 0, "aaya": "nal se bhara hua"}, "Bujha chuna": {"sutra": "CaH2O2", "charge": 0}, "Bhatte ki aag": {"machine": True}},
     "shuru": {"Limestone@Bhatta": 3, "Paani@Paani ki tanki": 5},
     "kadam": [{"naam": "Limestone tootna", "kaun": "Bhatte ki aag", "kitab": "p006-i4", "leta": {"Limestone@Bhatta": 1},
                "deta": {"Quicklime@Bhatta": 1, "CO₂@Hawa": 1}, "kehna": "Aag ki garmi se limestone do hisson mein toot-ta hai: quicklime bhatte mein rehta hai, CO₂ hawa mein chali jaati hai."},
@@ -62,7 +62,8 @@ Rules:
 - kadam: naam (short), kaun (the machine, when there is one), kitab (the id of the book item that tells it), leta and deta
   ("<thing>@<place>": whole number), electron ({{"se", "ko", "n"}}) when electrons go from one carrier to another, and kehna:
   one or two sentences in simple Hinglish (Roman script) that say what happens and why.
-- shuru: enough at the start for every step to happen at least twice.
+- shuru: enough at the start for every step to happen at least twice. Each thing of shuru that a step uses gets "aaya" in
+  cheezein: in a few Hinglish words, where it came from (an earlier process, the air, the cell itself). A child asks that.
 - kitab: every number the book states about the process. Either of one step ({{"kya", "kadam": "<its naam>", "cheez":
   "<thing>@<place>", "kitna", "kahan"}}) or of a whole run ({{"kya", "cheez", "har": n, "kitna", "shuru": {{...}}, "kahan"}}: how many
   of cheez the run makes for each of the n it started with). Never bend a step to reach a number: if the book's own steps
