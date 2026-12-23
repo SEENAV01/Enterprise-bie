@@ -1,0 +1,10571 @@
+{
+ "title": "AMPHIBOLIC PATHWAY",
+ "look": "one look across the film: photoreal structural-biology cutaways for molecules, real photographs for people and everyday places, soft natural light",
+ "shots": [
+  {
+   "id": "S1",
+   "title": "Teen bhandaar",
+   "key": "Ab tak humne jo dekha, sab mein ek hi baat thi: bade molecule toot rahe the.",
+   "covers": [
+    0,
+    1
+   ],
+   "place": "Teen bhandaar",
+   "aside": false,
+   "visual": {
+    "type": "cutaway",
+    "image_prompt": "16:9 photoreal structural-biology illustration of the inside of one plant cell, seen close from the front and a little above, in matte, natural biological textures (soft, slightly irregular, faintly translucent surfaces) as in a university biology textbook, gentle natural light with soft shadows. Along the top, three food stores side by side, each whole, sharp, clearly apart and fully in view: at the upper left (x 12 to 30, y 10 to 28) a round honey-gold oil droplet with a thin skin; at the upper middle (x 42 to 58, y 9 to 29) an oval starch grain, white with a faint blue tint, its fine concentric growth rings visible; at the upper right (x 70 to 88, y 10 to 28) a round protein storage body, soft magenta-lilac and finely granular. Below them the cytoplasm is wide, open, clear and pale ivory. Down the middle (at x 50) a faint smooth road of five small flat round pale blue-grey stepping platforms descends one under another, from y 47 to y 74. The places in this picture (BIE adds every name itself later; draw no words), each open, clear and in view: 'Fats (upar baayein)' on the oil droplet at x 21 y 19; 'Carbohydrates (upar beech)' on the starch grain at x 50 y 19; 'Proteins (upar daayein)' on the protein body at x 79 y 19; 'Fat molecule' in open space just under the oil droplet at x 21 y 38; 'Starch' in open space just under the starch grain at x 50 y 35; 'Protein' in open space just under the protein body at x 79 y 38; 'glucose' on the first platform at x 50 y 47; 'beech ke kadam' on the middle platforms at x 50 y 60; 'aakhir (CO₂)' on the last platform at x 50 y 74; 'CO₂' in open clear space to the lower right of the road at x 67 y 70. Everything above y 82; below y 82 only plain soft cytoplasm. No loose molecules or ions painted anywhere. No text, no letters, no numbers, no labels, no arrows, no logos anywhere.",
+    "svg": "",
+    "library": "",
+    "same_as": "",
+    "turn": 0,
+    "steps": [],
+    "parts": []
+   },
+   "dive": {
+    "x": -1,
+    "y": -1
+   },
+   "enter": "",
+   "mood": "",
+   "sentences": [
+    {
+     "roman": "Ab tak humne jo dekha, sab mein ek hi baat thi: bade molecule toot rahe the.",
+     "voice": "अब तक हमने जो देखा, सब में एक ही बात थी: बड़े मॉलिक्यूल टूट रहे थे।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 42,
+      "y": 43,
+      "scale": 1.0
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [
+      {
+       "inputs": [
+        {
+         "what": "Starch",
+         "from": [
+          31.0,
+          25.0
+         ],
+         "came": "",
+         "road": [],
+         "breaks": true,
+         "unnamed": ""
+        },
+        {
+         "what": "Fat molecule",
+         "from": [
+          31.0,
+          42.0
+         ],
+         "came": "",
+         "road": [],
+         "breaks": true
+        },
+        {
+         "what": "Protein",
+         "from": [
+          31.0,
+          59.0
+         ],
+         "came": "",
+         "road": [],
+         "breaks": true,
+         "unnamed": ""
+        }
+       ],
+       "at": [
+        50.0,
+        42.0
+       ],
+       "outputs": [
+        {
+         "what": "glucose",
+         "to": [
+          69.0,
+          25.0
+         ],
+         "unnamed": "",
+         "size": 0.78
+        },
+        {
+         "what": "glucose",
+         "to": [
+          84.0,
+          25.0
+         ],
+         "unnamed": "",
+         "size": 0.78
+        },
+        {
+         "what": "glucose",
+         "to": [
+          69.0,
+          42.0
+         ],
+         "unnamed": "",
+         "size": 0.78
+        },
+        {
+         "what": "Glycerol",
+         "to": [
+          84.0,
+          42.0
+         ],
+         "unnamed": "",
+         "till": 0,
+         "size": 1.06
+        },
+        {
+         "what": "Fatty acid",
+         "to": [
+          69.0,
+          59.0
+         ],
+         "n": 3,
+         "unnamed": "",
+         "till": 0
+        }
+       ],
+       "label": "",
+       "ms": 3800,
+       "loop": false,
+       "leave": 2.5,
+       "size": 0.68,
+       "split": true
+      }
+     ],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "prerequisite",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [
+      {
+       "kind": "glass",
+       "on": "toot"
+      }
+     ],
+     "voices": [],
+     "about": [
+      "Fat molecule",
+      "Protein",
+      "Starch"
+     ]
+    },
+    {
+     "roman": "Glucose, fat aur protein, teeno ke carbon tootte-tootte aakhir mein CO₂ bankar nikalte hain.",
+     "voice": "ग्लूकोज़, फ़ैट और प्रोटीन, तीनों के कार्बन टूटते-टूटते आख़िर में सीओटू बनकर निकलते हैं।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 45,
+      "y": 54,
+      "scale": 1.0
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [
+      {
+       "inputs": [
+        {
+         "what": "glucose",
+         "from": [
+          31.0,
+          36.0
+         ],
+         "came": "",
+         "road": [],
+         "breaks": true,
+         "size": 0.78
+        },
+        {
+         "what": "Fat molecule",
+         "from": [
+          31.0,
+          53.0
+         ],
+         "came": "",
+         "road": [],
+         "breaks": true
+        },
+        {
+         "what": "Protein",
+         "from": [
+          31.0,
+          70.0
+         ],
+         "came": "",
+         "road": [],
+         "breaks": true
+        }
+       ],
+       "at": [
+        50.0,
+        53.0
+       ],
+       "outputs": [
+        {
+         "what": "CO2",
+         "to": [
+          69.0,
+          53.0
+         ],
+         "n": "kai",
+         "till": 0,
+         "size": 1.34
+        }
+       ],
+       "label": "",
+       "ms": 3800,
+       "loop": false,
+       "leave": 2.5,
+       "size": 0.68,
+       "split": true
+      }
+     ],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [
+      {
+       "kind": "glass",
+       "on": "CO₂"
+      }
+     ],
+     "voices": [],
+     "about": [
+      "CO2",
+      "Fat molecule",
+      "Protein",
+      "glucose"
+     ],
+     "names": [
+      {
+       "on": "Glucose",
+       "x": 50.0,
+       "y": 53.0
+      },
+      {
+       "on": "fat",
+       "x": 22.0,
+       "y": 44.0
+      },
+      {
+       "on": "protein",
+       "x": 77.5,
+       "y": 45.0
+      },
+      {
+       "on": "aakhir",
+       "x": 50.0,
+       "y": 79.0
+      }
+     ]
+    },
+    {
+     "roman": "Bade molecule ko tod kar chhote tukdon tak laane wale kaam ko catabolic kaam kehte hain.",
+     "voice": "बड़े मॉलिक्यूल को तोड़ कर छोटे टुकड़ों तक लाने वाले काम को कैटाबॉलिक काम कहते हैं।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 50,
+      "y": 50,
+      "scale": 1.0
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [
+      {
+       "inputs": [
+        {
+         "what": "Starch",
+         "from": [
+          50.0,
+          42.0
+         ],
+         "came": "",
+         "road": [],
+         "breaks": true,
+         "unnamed": ""
+        }
+       ],
+       "at": [
+        50.0,
+        42.0
+       ],
+       "outputs": [
+        {
+         "what": "glucose",
+         "to": [
+          35.0,
+          39.5
+         ],
+         "unnamed": ""
+        },
+        {
+         "what": "glucose",
+         "to": [
+          65.0,
+          39.5
+         ],
+         "unnamed": ""
+        },
+        {
+         "what": "glucose",
+         "to": [
+          35.0,
+          52.5
+         ],
+         "unnamed": ""
+        }
+       ],
+       "label": "",
+       "ms": 3600,
+       "loop": false,
+       "leave": 2.5,
+       "size": 0.94,
+       "split": true
+      }
+     ],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [
+      {
+       "text": "CATABOLIC",
+       "do": "show",
+       "on": "catabolic",
+       "x": 26.6,
+       "y": 69.4,
+       "parts": [],
+       "to": [],
+       "colour": ""
+      }
+     ],
+     "sketch": [],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [
+      {
+       "kind": "glass",
+       "on": "catabolic"
+      }
+     ],
+     "voices": [],
+     "about": [
+      "Starch",
+      "glucose"
+     ]
+    },
+    {
+     "roman": "Kata yaani neeche: bade se chhote ki taraf.",
+     "voice": "कैटा यानी नीचे: बड़े से छोटे की तरफ़।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 50,
+      "y": 50,
+      "scale": 1.06
+     },
+     "moves": [
+      {
+       "what": "glucose",
+       "colour": "gold",
+       "label": "",
+       "points": [
+        [
+         49.5,
+         20.0
+        ],
+        [
+         50.0,
+         79.0
+        ]
+       ],
+       "count": 1,
+       "ms": 3117,
+       "loop": false,
+       "to": "",
+       "by": "",
+       "size": 1.52
+      }
+     ],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [
+      {
+       "text": "CATABOLIC",
+       "do": "gone",
+       "on": "",
+       "x": 50,
+       "y": 14,
+       "parts": [],
+       "to": [],
+       "colour": ""
+      },
+      {
+       "text": "KATA = NEECHE",
+       "do": "show",
+       "on": "Kata",
+       "x": 50.0,
+       "y": 8.0,
+       "parts": [],
+       "to": [],
+       "colour": ""
+      }
+     ],
+     "sketch": [],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "about": [
+      "Starch",
+      "glucose"
+     ]
+    }
+   ],
+   "frame": {
+    "things": [
+     [
+      13.8,
+      6.7,
+      30.3,
+      34.7
+     ],
+     [
+      37.7,
+      7.8,
+      60.9,
+      31.7
+     ],
+     [
+      69.2,
+      6.7,
+      85.9,
+      35.8
+     ],
+     [
+      45.8,
+      50.8,
+      53.9,
+      55.6
+     ],
+     [
+      45.6,
+      65.8,
+      54.2,
+      70.0
+     ]
+    ],
+    "subject": [
+     5.0,
+     6.7,
+     92.3,
+     98.3
+    ]
+   }
+  },
+  {
+   "id": "S2",
+   "title": "Purani kitaab",
+   "key": "Respiration mein substrates tootte hain, isiliye ise traditionally, yaani purane samay se, catabolic process maana gaya.",
+   "covers": [
+    0,
+    1
+   ],
+   "place": "Purani kitaab",
+   "aside": true,
+   "analogy": false,
+   "visual": {
+    "type": "photo",
+    "image_prompt": "16:9 real photograph, seen from the front and a little above, of an old open book lying on a dark wooden desk. Its two yellowed, aged paper pages fill the middle of the picture (the open book spans x 10 to x 80, y 14 to y 78), with soft creases and brown age spots. The left page is blank aged paper, with a wide empty clear area in its upper half (around x 28 y 32). On the right page, in faded brown ink, a simple hand-drawn diagram with no writing at all: a column of six small empty circles one under another (from x 60 y 22 down to x 60 y 60), joined by short downward arrows, ending in a small ring at the bottom (x 60 y 68); the space just right of the column (around x 71 y 44) is empty paper. Nothing is printed or written on either page. On the desk to the right of the book stands an old rubber stamp with a round wooden handle, upright, whole and in view (x 83 to 91, y 30 to 50). The places in this picture (BIE adds every name itself later; draw no words), each clear and in view: 'Purani kitaab' on the open book at x 45 y 47; 'respiration = catabolic process' on the empty upper half of the left page at x 28 y 32; 'catabolic pathway' on the empty paper just right of the drawn column at x 71 y 44; 'Purani muhar' on the rubber stamp at x 87 y 40. Below y 82 only the plain dark desk. Soft warm window light from the left, natural colours, slight film grain, everything sharp. No text, no letters, no numbers, no words, no labels, no logos anywhere, no writing on the pages.",
+    "svg": "",
+    "library": "",
+    "same_as": "",
+    "turn": 0,
+    "steps": [],
+    "parts": []
+   },
+   "dive": {
+    "x": -1,
+    "y": -1
+   },
+   "enter": "",
+   "mood": "",
+   "sentences": [
+    {
+     "roman": "Respiration mein substrates tootte hain, isiliye ise traditionally, yaani purane samay se, catabolic process maana gaya.",
+     "voice": "रेस्पिरेशन में सब्सट्रेट्स टूटते हैं, इसीलिए इसे ट्रेडिशनली, यानी पुराने समय से, कैटाबॉलिक प्रोसेस माना गया।",
+     "pins": [
+      {
+       "label": "respiration = catabolic process",
+       "x": 28.0,
+       "y": 32.0,
+       "card": false,
+       "bubble": false,
+       "passing": true
+      }
+     ],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 50,
+      "y": 50,
+      "scale": 1.0
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [
+      {
+       "text": "TRADITIONALLY = PURANE SAMAY SE",
+       "do": "show",
+       "on": "traditionally",
+       "x": 50.0,
+       "y": 14.0,
+       "parts": [],
+       "to": [],
+       "colour": ""
+      }
+     ],
+     "sketch": [
+      {
+       "id": "area5",
+       "kind": "area",
+       "points": [
+        [
+         20.8,
+         16.9
+        ],
+        [
+         19.8,
+         19.7
+        ],
+        [
+         18.1,
+         20.6
+        ],
+        [
+         14.2,
+         31.1
+        ],
+        [
+         14.4,
+         36.9
+        ],
+        [
+         17.0,
+         40.6
+        ],
+        [
+         14.1,
+         41.7
+        ],
+        [
+         14.1,
+         46.4
+        ],
+        [
+         15.5,
+         47.2
+        ],
+        [
+         14.4,
+         52.8
+        ],
+        [
+         15.5,
+         55.8
+        ],
+        [
+         14.7,
+         61.4
+        ],
+        [
+         15.6,
+         65.0
+        ],
+        [
+         13.8,
+         65.0
+        ],
+        [
+         15.6,
+         70.0
+        ],
+        [
+         12.7,
+         77.2
+        ],
+        [
+         15.8,
+         80.0
+        ],
+        [
+         25.9,
+         80.8
+        ],
+        [
+         27.8,
+         77.5
+        ],
+        [
+         28.6,
+         78.9
+        ],
+        [
+         28.7,
+         75.8
+        ],
+        [
+         30.3,
+         75.0
+        ],
+        [
+         31.7,
+         76.9
+        ],
+        [
+         30.9,
+         80.0
+        ],
+        [
+         42.8,
+         80.0
+        ],
+        [
+         43.4,
+         77.5
+        ],
+        [
+         42.2,
+         75.3
+        ],
+        [
+         42.3,
+         70.6
+        ],
+        [
+         41.1,
+         66.4
+        ],
+        [
+         42.8,
+         63.6
+        ],
+        [
+         42.7,
+         58.9
+        ],
+        [
+         44.5,
+         50.3
+        ],
+        [
+         42.0,
+         45.8
+        ],
+        [
+         44.1,
+         35.6
+        ],
+        [
+         42.2,
+         24.2
+        ],
+        [
+         43.0,
+         15.6
+        ],
+        [
+         39.7,
+         14.7
+        ],
+        [
+         37.3,
+         17.8
+        ],
+        [
+         36.6,
+         15.8
+        ],
+        [
+         32.3,
+         13.9
+        ],
+        [
+         28.4,
+         15.6
+        ],
+        [
+         24.8,
+         13.9
+        ],
+        [
+         21.9,
+         17.5
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "on": "Respiration"
+      }
+     ],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [
+      {
+       "kind": "glass",
+       "on": "traditionally"
+      }
+     ],
+     "voices": [],
+     "names": [
+      {
+       "on": "Respiration",
+       "x": 28.0,
+       "y": 32.0,
+       "poly": [
+        [
+         20.8,
+         16.9
+        ],
+        [
+         19.8,
+         19.7
+        ],
+        [
+         18.1,
+         20.6
+        ],
+        [
+         14.2,
+         31.1
+        ],
+        [
+         14.4,
+         36.9
+        ],
+        [
+         17.0,
+         40.6
+        ],
+        [
+         14.1,
+         41.7
+        ],
+        [
+         14.1,
+         46.4
+        ],
+        [
+         15.5,
+         47.2
+        ],
+        [
+         14.4,
+         52.8
+        ],
+        [
+         15.5,
+         55.8
+        ],
+        [
+         14.7,
+         61.4
+        ],
+        [
+         15.6,
+         65.0
+        ],
+        [
+         13.8,
+         65.0
+        ],
+        [
+         15.6,
+         70.0
+        ],
+        [
+         12.7,
+         77.2
+        ],
+        [
+         15.8,
+         80.0
+        ],
+        [
+         25.9,
+         80.8
+        ],
+        [
+         27.8,
+         77.5
+        ],
+        [
+         28.6,
+         78.9
+        ],
+        [
+         28.7,
+         75.8
+        ],
+        [
+         30.3,
+         75.0
+        ],
+        [
+         31.7,
+         76.9
+        ],
+        [
+         30.9,
+         80.0
+        ],
+        [
+         42.8,
+         80.0
+        ],
+        [
+         43.4,
+         77.5
+        ],
+        [
+         42.2,
+         75.3
+        ],
+        [
+         42.3,
+         70.6
+        ],
+        [
+         41.1,
+         66.4
+        ],
+        [
+         42.8,
+         63.6
+        ],
+        [
+         42.7,
+         58.9
+        ],
+        [
+         44.5,
+         50.3
+        ],
+        [
+         42.0,
+         45.8
+        ],
+        [
+         44.1,
+         35.6
+        ],
+        [
+         42.2,
+         24.2
+        ],
+        [
+         43.0,
+         15.6
+        ],
+        [
+         39.7,
+         14.7
+        ],
+        [
+         37.3,
+         17.8
+        ],
+        [
+         36.6,
+         15.8
+        ],
+        [
+         32.3,
+         13.9
+        ],
+        [
+         28.4,
+         15.6
+        ],
+        [
+         24.8,
+         13.9
+        ],
+        [
+         21.9,
+         17.5
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "roman": "Aur iske raaste ko catabolic pathway kaha gaya.",
+     "voice": "और इसके रास्ते को कैटाबॉलिक पाथवे कहा गया।",
+     "pins": [
+      {
+       "label": "catabolic pathway",
+       "x": 71.0,
+       "y": 44.0,
+       "card": false,
+       "bubble": false,
+       "passing": true
+      }
+     ],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 50,
+      "y": 50,
+      "scale": 1.06
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [
+      {
+       "text": "TRADITIONALLY = PURANE SAMAY SE",
+       "do": "gone",
+       "on": "",
+       "x": 50,
+       "y": 14,
+       "parts": [],
+       "to": [],
+       "colour": ""
+      }
+     ],
+     "sketch": [
+      {
+       "id": "area6",
+       "kind": "area",
+       "points": [
+        [
+         78.0,
+         11.7
+        ],
+        [
+         82.7,
+         74.2
+        ],
+        [
+         81.7,
+         78.9
+        ],
+        [
+         77.2,
+         81.1
+        ],
+        [
+         47.3,
+         82.8
+        ],
+        [
+         47.3,
+         15.0
+        ],
+        [
+         52.7,
+         11.9
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "on": "catabolic"
+      }
+     ],
+     "unsketch": [
+      {
+       "id": "area5",
+       "how": "fade",
+       "on": ""
+      }
+     ],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "names": [
+      {
+       "on": "pathway",
+       "x": 71.0,
+       "y": 44.0,
+       "poly": [
+        [
+         78.0,
+         11.7
+        ],
+        [
+         82.7,
+         74.2
+        ],
+        [
+         81.7,
+         78.9
+        ],
+        [
+         77.2,
+         81.1
+        ],
+        [
+         47.3,
+         82.8
+        ],
+        [
+         47.3,
+         15.0
+        ],
+        [
+         52.7,
+         11.9
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "frame": {
+    "things": [
+     [
+      12.7,
+      13.9,
+      44.5,
+      80.8
+     ],
+     [
+      88.6,
+      25.0,
+      95.6,
+      48.6
+     ]
+    ],
+    "subject": [
+     12.7,
+     11.7,
+     95.6,
+     82.8
+    ]
+   }
+  },
+  {
+   "id": "S3",
+   "title": "Pakte beej ki koshika",
+   "key": "Ab ek baat par gaur karo, jo shuru ki paheli se judti hai.",
+   "covers": [
+    0,
+    1
+   ],
+   "place": "Pakte beej ki koshika",
+   "aside": false,
+   "visual": {
+    "type": "cutaway",
+    "image_prompt": "16:9 photoreal structural-biology cutaway of one cell from the embryo of a ripening mustard seed, cut open so its inside is seen from the front and a little above, in matte, natural biological textures (soft, slightly irregular, faintly translucent surfaces) as in a university biology textbook, gentle natural light with soft shadows. Across the top (y 5 to 13) a band of the seed's dark red-brown seed coat. Under it the cell fills the picture from x 4 to x 96 and from y 15 to y 82, inside a thick pale beige cell wall; in the top wall at x 60 y 15 a small open gap through which sugar comes in from above. Inside, a pale ivory cytoplasm, open and clear. On the left a large oval plastid (x 6 to 45, y 24 to 64), pale green-yellow, with a smooth double envelope and only a few faint internal membranes, its inside mostly open and clear. On the right a small bean-shaped mitochondrion (x 78 to 92, y 40 to 58), muted terracotta-brown, cut open to show its folded inner membrane. Along the bottom (x 8 to 92, y 64 to 80) many round honey-gold oil droplets of different sizes, one large droplet at x 30 y 72. The middle of the cell (x 48 to 76, y 17 to 60) and the upper right (x 76 to 92, y 17 to 34) are open and clear. The places in this picture (BIE adds every name itself later; draw no words), each open, clear and in view: 'Sarson ka beej' on the seed coat band at x 20 y 10; 'phalli se aata sucrose (upar)' at the gap in the top wall at x 60 y 16; 'Sucrose' just inside it at x 60 y 23; 'Glycolysis' in open cytoplasm at x 60 y 31; 'PGAL' at x 61 y 40 and 'DHAP' at x 71 y 39, side by side; 'Pyruvic acid' at x 54 y 51; 'cytoplasm (glycolysis)' at x 65 y 53; 'CO₂' in open cytoplasm just right of the plastid's top at x 47 y 21; 'Plastid' at the middle of the plastid at x 25 y 44; 'Acetyl CoA' inside the plastid near its right side at x 37 y 35; 'plastid (kaarkhana)' inside the plastid's left part at x 14 y 51; 'Fatty acid' inside the plastid's upper left at x 15 y 34; 'CoA' inside the plastid's lower part at x 30 y 57; 'mud kar plastid (kaarkhana)' on the plastid's right envelope at x 45 y 45; 'mitochondrion (Krebs' cycle) ki or' in open cytoplasm just left of the mitochondrion at x 75 y 50; 'Krebs' cycle' inside the mitochondrion at x 85 y 49; 'Purani muhar' and 'muhar' in the open upper right at x 84 y 21, and 'catabolic' just below at x 84 y 30; 'Fat molecule' at the top edge of the oil droplets at x 42 y 64; 'Glycerol' in open cytoplasm just above the right-hand droplets at x 76 y 62; 'Tel ki boond' on the large droplet at x 30 y 72; 'tel ki boondein (neeche)' on the droplets at x 54 y 73. Below y 84 only the plain, soft, out-of-focus edge of the next cell. No loose molecules or ions painted anywhere. No text, no letters, no numbers, no labels, no arrows, no logos anywhere.",
+    "svg": "",
+    "library": "",
+    "same_as": "",
+    "turn": 0,
+    "steps": [],
+    "parts": []
+   },
+   "dive": {
+    "x": -1,
+    "y": -1
+   },
+   "enter": "",
+   "mood": "",
+   "sentences": [
+    {
+     "roman": "Ab ek baat par gaur karo, jo shuru ki paheli se judti hai.",
+     "voice": "अब एक बात पर ग़ौर करो, जो शुरू की पहेली से जुड़ती है।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 52,
+      "y": 38,
+      "scale": 1.0
+     },
+     "moves": [
+      {
+       "what": "Sucrose",
+       "colour": "gold",
+       "label": "",
+       "points": [
+        [
+         58.5,
+         29.0
+        ],
+        [
+         60.5,
+         22.0
+        ]
+       ],
+       "count": 1,
+       "ms": 3367,
+       "loop": false,
+       "to": "",
+       "by": "",
+       "size": 1.13,
+       "stay": true
+      }
+     ],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "prerequisite",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [
+      {
+       "id": "chamak7",
+       "kind": "ring",
+       "points": [
+        [
+         60.5,
+         22.0
+        ],
+        [
+         64.5,
+         22.0
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "on": "shuru"
+      }
+     ],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "hush": true,
+     "about": [
+      "Sucrose"
+     ]
+    }
+   ],
+   "frame": {
+    "things": [
+     [
+      19.8,
+      68.1,
+      38.0,
+      93.3
+     ]
+    ],
+    "subject": [
+     1.9,
+     11.7,
+     98.0,
+     93.3
+    ]
+   }
+  },
+  {
+   "id": "S4",
+   "title": "Railway line",
+   "key": "Humne abhi dekha ki fatty acids acetyl CoA ke station par raaste mein ghuste hain.",
+   "covers": [
+    0,
+    1
+   ],
+   "place": "Railway line",
+   "aside": true,
+   "analogy": true,
+   "visual": {
+    "type": "cutaway",
+    "image_prompt": "16:9 photoreal 3D cutaway render of a small tabletop model railway, like a science-centre exhibit, clean true shapes, on a plain soft light-grey studio background, even soft light, everything sharp, seen from the front and well above. One straight track runs from left to right across the middle at y 54, from x 8 to x 68, and joins a round loop of track lying on the ground (centre x 81 y 52, from x 70 to x 92 and from y 40 to y 66). Four small station buildings stand behind the straight track at x 13, x 30, x 46 and x 62 (roofs at y 36, bases at y 46). In front of each station a low grey platform runs along the track (y 57 to 66). Above each station roof stands a blank plain yellow board on two posts (centres at x 13, 30, 46 and 62, y 28), with nothing written on it. On the loop, two smaller platforms with blank yellow boards: one at its top (x 81 y 36) and one at its bottom (x 81 y 70). A small blue train, an engine and three open wagons, stands on the track between the first and the second station (from x 9 to x 29, y 49 to 56), the engine at the right; each open wagon carries three small matte black balls as its passengers, each ball clearly visible. Behind the track between the fourth station and the loop stands a small brick-red factory with a chimney (x 63 to 77, y 10 to 30), and on its front wall a large spoked wheel seen exactly face-on, round; a short footpath leads from the right end of the fourth station's platform across the track to the factory door. Beside the loop's bottom platform stands a small battery-charging cabinet with a cable (x 89 y 75). The places in this picture (BIE adds every name itself later; draw no words), each clear and in view: 'railway line' on the straight track at x 40 y 54; 'Gaadi' on the engine at x 26 y 53; 'sawaari' on the black balls of the middle wagon at x 19 y 50; 'Carbon atom' on one black ball in the last wagon at x 12 y 50; 'Station board' on the first board at x 13 y 28; 'glucose 6-phosphate station' on the first station at x 13 y 42; 'board ka naam badalna' on the second board at x 30 y 28; 'station' on the second station at x 30 y 42; 'chadhna' on the second platform at x 30 y 61; 'station par board ka naam badalna' on the third board at x 46 y 28; 'beech ke station par chadhna' on the third platform at x 46 y 61; 'acetyl CoA station' on the fourth station at x 62 y 42; 'acetyl CoA station (yahin ruk)' on the track just before the fourth station at x 55 y 54; 'Fatty acid' in an open clear spot on the fourth platform's left part at x 56 y 63; 'platform' on the fourth platform at x 64 y 60; 'utarna' on the fourth platform's front edge at x 66 y 65; 'beech ke station par utar kar kaarkhana jaana' on the footpath at x 69 y 44; 'utar kar kaarkhana jaana' on the footpath by the factory door at x 70 y 34; 'kaarkhana' on the factory at x 70 y 20; 'Krebs' cycle' on the loop's top track at x 81 y 41; 'Krebs' cycle (gol chakkar)' at the loop's centre at x 81 y 53; 'aakhri station par utarna' on the loop's bottom platform at x 81 y 70; 'battery bharna' on the battery cabinet at x 89 y 75. No people. Everything above y 82; below y 82 only the plain light-grey background. No text, no letters, no numbers, no words on the boards, no labels, no logos anywhere.",
+    "svg": "",
+    "library": "",
+    "same_as": "",
+    "turn": 0,
+    "steps": [],
+    "parts": []
+   },
+   "dive": {
+    "x": -1,
+    "y": -1
+   },
+   "enter": "",
+   "mood": "",
+   "sentences": [
+    {
+     "roman": "Humne abhi dekha ki fatty acids acetyl CoA ke station par raaste mein ghuste hain.",
+     "voice": "हमने अभी देखा कि फ़ैटी एसिड्स एसिटाइल को-ए के स्टेशन पर रास्ते में घुसते हैं।",
+     "pins": [
+      {
+       "label": "station = beech ke molecule (intermediates)",
+       "x": 27.3,
+       "y": 38.0,
+       "card": false,
+       "bubble": false
+      }
+     ],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 52,
+      "y": 41,
+      "scale": 1.0
+     },
+     "moves": [
+      {
+       "what": "Fatty acid",
+       "colour": "gold",
+       "label": "",
+       "points": [
+        [
+         55.0,
+         49.0
+        ],
+        [
+         57.5,
+         39.0
+        ],
+        [
+         95.8,
+         47.5
+        ]
+       ],
+       "count": 1,
+       "ms": 3748,
+       "loop": false,
+       "to": "",
+       "by": "",
+       "size": 1.06,
+       "how": "paar"
+      }
+     ],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "prerequisite",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "hush": true,
+     "about": [
+      "Fatty acid"
+     ],
+     "names": [
+      {
+       "on": "fatty",
+       "x": 61.0,
+       "y": 61.0
+      },
+      {
+       "on": "acetyl",
+       "x": 57.5,
+       "y": 39.0
+      }
+     ]
+    }
+   ],
+   "frame": {
+    "things": [
+     [
+      7.2,
+      24.7,
+      15.9,
+      34.2
+     ],
+     [
+      81.4,
+      29.7,
+      88.1,
+      37.5
+     ],
+     [
+      10.3,
+      38.9,
+      12.7,
+      44.4
+     ],
+     [
+      26.2,
+      38.9,
+      28.4,
+      44.4
+     ],
+     [
+      35.9,
+      45.6,
+      48.9,
+      53.9
+     ],
+     [
+      56.4,
+      38.9,
+      58.8,
+      44.4
+     ],
+     [
+      51.2,
+      45.8,
+      64.7,
+      53.9
+     ],
+     [
+      51.2,
+      45.8,
+      64.7,
+      53.9
+     ],
+     [
+      51.7,
+      57.2,
+      70.8,
+      61.1
+     ],
+     [
+      66.4,
+      34.4,
+      70.3,
+      53.6
+     ],
+     [
+      66.4,
+      34.4,
+      70.3,
+      53.6
+     ],
+     [
+      63.9,
+      3.3,
+      80.0,
+      33.9
+     ],
+     [
+      75.3,
+      42.2,
+      95.6,
+      66.7
+     ],
+     [
+      80.6,
+      67.8,
+      91.1,
+      76.1
+     ],
+     [
+      94.4,
+      68.3,
+      98.3,
+      79.2
+     ],
+     [
+      20.9,
+      48.7,
+      22.8,
+      52.1
+     ],
+     [
+      3.8,
+      46.3,
+      30.8,
+      56.6
+     ],
+     [
+      72.3,
+      37.5,
+      99.3,
+      70.5
+     ],
+     [
+      69.2,
+      19.8,
+      76.7,
+      34.6
+     ]
+    ],
+    "subject": [
+     7.2,
+     3.3,
+     98.3,
+     79.2
+    ]
+   }
+  },
+  {
+   "id": "S5",
+   "title": "Pakte beej ki koshika",
+   "key": "Par sarson ka pakta hua beej ulta kaam kar raha tha.",
+   "covers": [
+    0,
+    1
+   ],
+   "place": "Pakte beej ki koshika",
+   "aside": false,
+   "visual": {
+    "type": "cutaway",
+    "image_prompt": "16:9 photoreal structural-biology cutaway of one cell from the embryo of a ripening mustard seed, cut open so its inside is seen from the front and a little above, in matte, natural biological textures (soft, slightly irregular, faintly translucent surfaces) as in a university biology textbook, gentle natural light with soft shadows. Across the top (y 5 to 13) a band of the seed's dark red-brown seed coat. Under it the cell fills the picture from x 4 to x 96 and from y 15 to y 82, inside a thick pale beige cell wall; in the top wall at x 60 y 15 a small open gap through which sugar comes in from above. Inside, a pale ivory cytoplasm, open and clear. On the left a large oval plastid (x 6 to 45, y 24 to 64), pale green-yellow, with a smooth double envelope and only a few faint internal membranes, its inside mostly open and clear. On the right a small bean-shaped mitochondrion (x 78 to 92, y 40 to 58), muted terracotta-brown, cut open to show its folded inner membrane. Along the bottom (x 8 to 92, y 64 to 80) many round honey-gold oil droplets of different sizes, one large droplet at x 30 y 72. The middle of the cell (x 48 to 76, y 17 to 60) and the upper right (x 76 to 92, y 17 to 34) are open and clear. The places in this picture (BIE adds every name itself later; draw no words), each open, clear and in view: 'Sarson ka beej' on the seed coat band at x 20 y 10; 'phalli se aata sucrose (upar)' at the gap in the top wall at x 60 y 16; 'Sucrose' just inside it at x 60 y 23; 'Glycolysis' in open cytoplasm at x 60 y 31; 'PGAL' at x 61 y 40 and 'DHAP' at x 71 y 39, side by side; 'Pyruvic acid' at x 54 y 51; 'cytoplasm (glycolysis)' at x 65 y 53; 'CO₂' in open cytoplasm just right of the plastid's top at x 47 y 21; 'Plastid' at the middle of the plastid at x 25 y 44; 'Acetyl CoA' inside the plastid near its right side at x 37 y 35; 'plastid (kaarkhana)' inside the plastid's left part at x 14 y 51; 'Fatty acid' inside the plastid's upper left at x 15 y 34; 'CoA' inside the plastid's lower part at x 30 y 57; 'mud kar plastid (kaarkhana)' on the plastid's right envelope at x 45 y 45; 'mitochondrion (Krebs' cycle) ki or' in open cytoplasm just left of the mitochondrion at x 75 y 50; 'Krebs' cycle' inside the mitochondrion at x 85 y 49; 'Purani muhar' and 'muhar' in the open upper right at x 84 y 21, and 'catabolic' just below at x 84 y 30; 'Fat molecule' at the top edge of the oil droplets at x 42 y 64; 'Glycerol' in open cytoplasm just above the right-hand droplets at x 76 y 62; 'Tel ki boond' on the large droplet at x 30 y 72; 'tel ki boondein (neeche)' on the droplets at x 54 y 73. Below y 84 only the plain, soft, out-of-focus edge of the next cell. No loose molecules or ions painted anywhere. No text, no letters, no numbers, no labels, no arrows, no logos anywhere.",
+    "svg": "",
+    "library": "",
+    "same_as": "S3",
+    "turn": 0,
+    "steps": [],
+    "parts": []
+   },
+   "dive": {
+    "x": -1,
+    "y": -1
+   },
+   "enter": "",
+   "mood": "",
+   "sentences": [
+    {
+     "roman": "Par sarson ka pakta hua beej ulta kaam kar raha tha.",
+     "voice": "पर सरसों का पकता हुआ बीज उल्टा काम कर रहा था।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 24,
+      "y": 42,
+      "scale": 1.0
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [
+      {
+       "id": "area9",
+       "kind": "area",
+       "points": [
+        [
+         27.7,
+         0.0
+        ],
+        [
+         24.5,
+         1.4
+        ],
+        [
+         23.6,
+         0.0
+        ],
+        [
+         22.7,
+         1.4
+        ],
+        [
+         20.8,
+         1.4
+        ],
+        [
+         19.8,
+         0.0
+        ],
+        [
+         18.6,
+         0.0
+        ],
+        [
+         16.9,
+         1.9
+        ],
+        [
+         13.4,
+         1.7
+        ],
+        [
+         11.6,
+         4.4
+        ],
+        [
+         9.7,
+         5.6
+        ],
+        [
+         8.0,
+         5.0
+        ],
+        [
+         7.7,
+         3.3
+        ],
+        [
+         5.9,
+         3.6
+        ],
+        [
+         5.6,
+         1.7
+        ],
+        [
+         3.1,
+         4.4
+        ],
+        [
+         1.1,
+         8.1
+        ],
+        [
+         0.0,
+         8.6
+        ],
+        [
+         0.0,
+         14.2
+        ],
+        [
+         2.0,
+         14.7
+        ],
+        [
+         2.3,
+         16.9
+        ],
+        [
+         3.3,
+         17.2
+        ],
+        [
+         8.1,
+         14.4
+        ],
+        [
+         9.1,
+         13.1
+        ],
+        [
+         11.2,
+         12.5
+        ],
+        [
+         12.2,
+         10.8
+        ],
+        [
+         13.0,
+         11.7
+        ],
+        [
+         13.3,
+         11.4
+        ],
+        [
+         13.0,
+         9.7
+        ],
+        [
+         13.8,
+         8.6
+        ],
+        [
+         16.2,
+         9.4
+        ],
+        [
+         19.2,
+         6.9
+        ],
+        [
+         20.8,
+         6.9
+        ],
+        [
+         22.3,
+         4.7
+        ],
+        [
+         23.8,
+         5.6
+        ],
+        [
+         25.3,
+         5.3
+        ],
+        [
+         25.5,
+         3.1
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "on": "sarson"
+      }
+     ],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "hush": true,
+     "names": [
+      {
+       "on": "sarson",
+       "x": 20.0,
+       "y": 5.0,
+       "poly": [
+        [
+         27.7,
+         0.0
+        ],
+        [
+         24.5,
+         1.4
+        ],
+        [
+         23.6,
+         0.0
+        ],
+        [
+         22.7,
+         1.4
+        ],
+        [
+         20.8,
+         1.4
+        ],
+        [
+         19.8,
+         0.0
+        ],
+        [
+         18.6,
+         0.0
+        ],
+        [
+         16.9,
+         1.9
+        ],
+        [
+         13.4,
+         1.7
+        ],
+        [
+         11.6,
+         4.4
+        ],
+        [
+         9.7,
+         5.6
+        ],
+        [
+         8.0,
+         5.0
+        ],
+        [
+         7.7,
+         3.3
+        ],
+        [
+         5.9,
+         3.6
+        ],
+        [
+         5.6,
+         1.7
+        ],
+        [
+         3.1,
+         4.4
+        ],
+        [
+         1.1,
+         8.1
+        ],
+        [
+         0.0,
+         8.6
+        ],
+        [
+         0.0,
+         14.2
+        ],
+        [
+         2.0,
+         14.7
+        ],
+        [
+         2.3,
+         16.9
+        ],
+        [
+         3.3,
+         17.2
+        ],
+        [
+         8.1,
+         14.4
+        ],
+        [
+         9.1,
+         13.1
+        ],
+        [
+         11.2,
+         12.5
+        ],
+        [
+         12.2,
+         10.8
+        ],
+        [
+         13.0,
+         11.7
+        ],
+        [
+         13.3,
+         11.4
+        ],
+        [
+         13.0,
+         9.7
+        ],
+        [
+         13.8,
+         8.6
+        ],
+        [
+         16.2,
+         9.4
+        ],
+        [
+         19.2,
+         6.9
+        ],
+        [
+         20.8,
+         6.9
+        ],
+        [
+         22.3,
+         4.7
+        ],
+        [
+         23.8,
+         5.6
+        ],
+        [
+         25.3,
+         5.3
+        ],
+        [
+         25.5,
+         3.1
+        ]
+       ]
+      },
+      {
+       "on": "kar",
+       "x": 46.5,
+       "y": 45.0,
+       "poly": [
+        [
+         25.5,
+         71.1
+        ],
+        [
+         21.9,
+         71.1
+        ],
+        [
+         18.3,
+         70.6
+        ],
+        [
+         15.0,
+         69.4
+        ],
+        [
+         11.9,
+         67.5
+        ],
+        [
+         9.1,
+         65.3
+        ],
+        [
+         6.6,
+         62.5
+        ],
+        [
+         4.7,
+         59.2
+        ],
+        [
+         3.1,
+         55.6
+        ],
+        [
+         2.2,
+         51.9
+        ],
+        [
+         1.9,
+         48.1
+        ],
+        [
+         2.0,
+         44.2
+        ],
+        [
+         2.8,
+         40.3
+        ],
+        [
+         4.1,
+         36.7
+        ],
+        [
+         5.9,
+         33.1
+        ],
+        [
+         8.1,
+         30.0
+        ],
+        [
+         10.8,
+         27.2
+        ],
+        [
+         13.9,
+         24.7
+        ],
+        [
+         17.2,
+         23.1
+        ],
+        [
+         20.6,
+         21.9
+        ],
+        [
+         24.2,
+         21.4
+        ],
+        [
+         27.8,
+         21.4
+        ],
+        [
+         31.4,
+         21.9
+        ],
+        [
+         34.8,
+         23.3
+        ],
+        [
+         38.0,
+         25.0
+        ],
+        [
+         40.8,
+         27.2
+        ],
+        [
+         43.1,
+         30.3
+        ],
+        [
+         45.2,
+         33.3
+        ],
+        [
+         46.6,
+         36.9
+        ],
+        [
+         47.5,
+         40.6
+        ],
+        [
+         48.0,
+         44.4
+        ],
+        [
+         47.7,
+         48.3
+        ],
+        [
+         47.0,
+         52.2
+        ],
+        [
+         45.6,
+         56.1
+        ],
+        [
+         43.9,
+         59.4
+        ],
+        [
+         41.6,
+         62.5
+        ],
+        [
+         38.9,
+         65.3
+        ],
+        [
+         35.9,
+         67.8
+        ],
+        [
+         32.5,
+         69.4
+        ],
+        [
+         29.1,
+         70.6
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "roman": "Woh tel jala nahi raha tha, tel bana raha tha.",
+     "voice": "वो तेल जला नहीं रहा था, तेल बना रहा था।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 36,
+      "y": 52,
+      "scale": 1.1
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [
+      {
+       "inputs": [
+        {
+         "what": "Glycerol",
+         "from": [
+          70.0,
+          61.0
+         ],
+         "came": "",
+         "road": [],
+         "size": 1.06
+        },
+        {
+         "what": "Fatty acid",
+         "from": [
+          15.0,
+          34.0
+         ],
+         "came": "",
+         "road": []
+        },
+        {
+         "what": "Fatty acid",
+         "from": [
+          15.0,
+          34.0
+         ],
+         "came": "",
+         "road": []
+        },
+        {
+         "what": "Fatty acid",
+         "from": [
+          15.0,
+          34.0
+         ],
+         "came": "",
+         "road": []
+        }
+       ],
+       "at": [
+        46.0,
+        68.0
+       ],
+       "outputs": [
+        {
+         "what": "Fat molecule",
+         "to": [
+          46.0,
+          68.0
+         ],
+         "till": 0
+        }
+       ],
+       "label": "",
+       "ms": 3200,
+       "loop": false,
+       "leave": 2.0,
+       "size": 0.68
+      }
+     ],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [
+      {
+       "id": "cross10",
+       "kind": "icon",
+       "points": [
+        [
+         70.0,
+         63.0
+        ]
+       ],
+       "style": "red",
+       "on": "tel",
+       "icon": "x",
+       "size": 6,
+       "text": ""
+      }
+     ],
+     "unsketch": [
+      {
+       "id": "area9",
+       "how": "fade",
+       "on": ""
+      }
+     ],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "hush": true,
+     "about": [
+      "Fat molecule",
+      "Fatty acid",
+      "Glycerol"
+     ]
+    },
+    {
+     "roman": "Toh socho, kya sirf catabolic maanne wali yeh understanding, yaani yeh samajh, sahi hai?",
+     "voice": "तो सोचो, क्या सिर्फ़ कैटाबॉलिक मानने वाली ये अंडरस्टैंडिंग, यानी ये समझ, सही है?",
+     "pins": [
+      {
+       "label": "catabolic",
+       "x": 90.7,
+       "y": 30.0,
+       "card": false,
+       "bubble": false,
+       "passing": true
+      }
+     ],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 68,
+      "y": 28,
+      "scale": 1.0
+     },
+     "moves": [
+      {
+       "what": "drop",
+       "colour": "blue",
+       "label": "",
+       "points": [
+        [
+         83.0,
+         22.0
+        ],
+        [
+         83.0,
+         22.0
+        ],
+        [
+         56.0,
+         76.0
+        ],
+        [
+         83.0,
+         22.0
+        ]
+       ],
+       "count": 2,
+       "ms": 4590,
+       "loop": false,
+       "to": "",
+       "by": "",
+       "size": 0,
+       "how": "jag"
+      }
+     ],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [
+      {
+       "id": "khula11",
+       "kind": "text",
+       "points": [
+        [
+         89.0,
+         12.0
+        ]
+       ],
+       "text": "?",
+       "style": "gold",
+       "on": "sahi"
+      }
+     ],
+     "unsketch": [
+      {
+       "id": "cross10",
+       "how": "fade",
+       "on": ""
+      }
+     ],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "hush": true,
+     "about": [
+      "drop"
+     ],
+     "names": [
+      {
+       "on": "catabolic",
+       "x": 83.0,
+       "y": 30.0
+      }
+     ]
+    }
+   ],
+   "frame": {
+    "things": [
+     [
+      19.8,
+      68.1,
+      38.0,
+      93.3
+     ]
+    ],
+    "subject": [
+     1.9,
+     11.7,
+     98.0,
+     93.3
+    ]
+   }
+  },
+  {
+   "id": "S6",
+   "title": "Railway line",
+   "key": "Yeh samajh sahi hai ya nahi, iska jawab unhi stationon mein chhupa hai jahan fat aur protein chadhe the.",
+   "covers": [
+    0,
+    1
+   ],
+   "place": "Railway line",
+   "aside": true,
+   "analogy": true,
+   "visual": {
+    "type": "cutaway",
+    "image_prompt": "16:9 photoreal 3D cutaway render of a small tabletop model railway, like a science-centre exhibit, clean true shapes, on a plain soft light-grey studio background, even soft light, everything sharp, seen from the front and well above. One straight track runs from left to right across the middle at y 54, from x 8 to x 68, and joins a round loop of track lying on the ground (centre x 81 y 52, from x 70 to x 92 and from y 40 to y 66). Four small station buildings stand behind the straight track at x 13, x 30, x 46 and x 62 (roofs at y 36, bases at y 46). In front of each station a low grey platform runs along the track (y 57 to 66). Above each station roof stands a blank plain yellow board on two posts (centres at x 13, 30, 46 and 62, y 28), with nothing written on it. On the loop, two smaller platforms with blank yellow boards: one at its top (x 81 y 36) and one at its bottom (x 81 y 70). A small blue train, an engine and three open wagons, stands on the track between the first and the second station (from x 9 to x 29, y 49 to 56), the engine at the right; each open wagon carries three small matte black balls as its passengers, each ball clearly visible. Behind the track between the fourth station and the loop stands a small brick-red factory with a chimney (x 63 to 77, y 10 to 30), and on its front wall a large spoked wheel seen exactly face-on, round; a short footpath leads from the right end of the fourth station's platform across the track to the factory door. Beside the loop's bottom platform stands a small battery-charging cabinet with a cable (x 89 y 75). The places in this picture (BIE adds every name itself later; draw no words), each clear and in view: 'railway line' on the straight track at x 40 y 54; 'Gaadi' on the engine at x 26 y 53; 'sawaari' on the black balls of the middle wagon at x 19 y 50; 'Carbon atom' on one black ball in the last wagon at x 12 y 50; 'Station board' on the first board at x 13 y 28; 'glucose 6-phosphate station' on the first station at x 13 y 42; 'board ka naam badalna' on the second board at x 30 y 28; 'station' on the second station at x 30 y 42; 'chadhna' on the second platform at x 30 y 61; 'station par board ka naam badalna' on the third board at x 46 y 28; 'beech ke station par chadhna' on the third platform at x 46 y 61; 'acetyl CoA station' on the fourth station at x 62 y 42; 'acetyl CoA station (yahin ruk)' on the track just before the fourth station at x 55 y 54; 'Fatty acid' in an open clear spot on the fourth platform's left part at x 56 y 63; 'platform' on the fourth platform at x 64 y 60; 'utarna' on the fourth platform's front edge at x 66 y 65; 'beech ke station par utar kar kaarkhana jaana' on the footpath at x 69 y 44; 'utar kar kaarkhana jaana' on the footpath by the factory door at x 70 y 34; 'kaarkhana' on the factory at x 70 y 20; 'Krebs' cycle' on the loop's top track at x 81 y 41; 'Krebs' cycle (gol chakkar)' at the loop's centre at x 81 y 53; 'aakhri station par utarna' on the loop's bottom platform at x 81 y 70; 'battery bharna' on the battery cabinet at x 89 y 75. No people. Everything above y 82; below y 82 only the plain light-grey background. No text, no letters, no numbers, no words on the boards, no labels, no logos anywhere.",
+    "svg": "",
+    "library": "",
+    "same_as": "S4",
+    "turn": 0,
+    "steps": [],
+    "parts": []
+   },
+   "dive": {
+    "x": -1,
+    "y": -1
+   },
+   "enter": "",
+   "mood": "",
+   "sentences": [
+    {
+     "roman": "Yeh samajh sahi hai ya nahi, iska jawab unhi stationon mein chhupa hai jahan fat aur protein chadhe the.",
+     "voice": "ये समझ सही है या नहीं, इसका जवाब उन्हीं स्टेशनों में छुपा है जहाँ फ़ैट और प्रोटीन चढ़े थे।",
+     "pins": [
+      {
+       "label": "station = beech ke molecule (intermediates)",
+       "x": 27.3,
+       "y": 38.0,
+       "card": false,
+       "bubble": false
+      }
+     ],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 50,
+      "y": 36,
+      "scale": 1.1
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [
+      {
+       "id": "lens12",
+       "kind": "lens",
+       "points": [
+        [
+         27.3,
+         27.0
+        ],
+        [
+         42.2,
+         27.0
+        ],
+        [
+         57.6,
+         27.0
+        ],
+        [
+         75.0,
+         63.0
+        ]
+       ],
+       "text": "",
+       "style": "ink",
+       "on": "unhi"
+      },
+      {
+       "id": "khula12",
+       "kind": "text",
+       "points": [
+        [
+         33.3,
+         17.0
+        ]
+       ],
+       "text": "?",
+       "style": "gold",
+       "on": "unhi"
+      }
+     ],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "hush": true
+    }
+   ],
+   "frame": {
+    "things": [
+     [
+      7.2,
+      24.7,
+      15.9,
+      34.2
+     ],
+     [
+      81.4,
+      29.7,
+      88.1,
+      37.5
+     ],
+     [
+      10.3,
+      38.9,
+      12.7,
+      44.4
+     ],
+     [
+      26.2,
+      38.9,
+      28.4,
+      44.4
+     ],
+     [
+      35.9,
+      45.6,
+      48.9,
+      53.9
+     ],
+     [
+      56.4,
+      38.9,
+      58.8,
+      44.4
+     ],
+     [
+      51.2,
+      45.8,
+      64.7,
+      53.9
+     ],
+     [
+      51.2,
+      45.8,
+      64.7,
+      53.9
+     ],
+     [
+      51.7,
+      57.2,
+      70.8,
+      61.1
+     ],
+     [
+      66.4,
+      34.4,
+      70.3,
+      53.6
+     ],
+     [
+      66.4,
+      34.4,
+      70.3,
+      53.6
+     ],
+     [
+      63.9,
+      3.3,
+      80.0,
+      33.9
+     ],
+     [
+      75.3,
+      42.2,
+      95.6,
+      66.7
+     ],
+     [
+      80.6,
+      67.8,
+      91.1,
+      76.1
+     ],
+     [
+      94.4,
+      68.3,
+      98.3,
+      79.2
+     ],
+     [
+      20.9,
+      48.7,
+      22.8,
+      52.1
+     ],
+     [
+      3.8,
+      46.3,
+      30.8,
+      56.6
+     ],
+     [
+      72.3,
+      37.5,
+      99.3,
+      70.5
+     ],
+     [
+      69.2,
+      19.8,
+      76.7,
+      34.6
+     ]
+    ],
+    "subject": [
+     7.2,
+     3.3,
+     98.3,
+     79.2
+    ]
+   }
+  },
+  {
+   "id": "S7",
+   "title": "Fat molecule paas se",
+   "key": "Chalo, ek clue lo: fatty acid ko todne par acetyl CoA ke tukde milte hain.",
+   "covers": [
+    2
+   ],
+   "place": "Fat molecule paas se",
+   "aside": false,
+   "visual": {
+    "type": "cutaway",
+    "image_prompt": "16:9 photoreal structural-biology close-up inside a plant cell at the size of single molecules, in matte, natural biological textures (soft, slightly irregular, faintly translucent) as in a university biology textbook, gentle natural light with soft shadows and a little depth. A soft pale ivory cytoplasm with very faint, out-of-focus membrane shapes far in the background. At the far left edge (x 0 to 12, y 10 to 72) the curved honey-gold surface of a large oil droplet, its thin skin visible. Everything else is open and clear, for molecules that BIE draws itself: a wide clear band across the upper middle (x 18 to 84, y 26 to 46) where one long fatty acid chain will lie, and open clear space at the lower left (x 18 to 42, y 52 to 72) and the lower right (x 56 to 82, y 52 to 72). The places in this picture (BIE adds every name itself later; draw no words), each open, clear and in view: 'Fatty acid' in the upper middle band at x 48 y 36; 'CoA' in the lower left space at x 30 y 62; 'Acetyl CoA' in the lower right space at x 68 y 62. Below y 82 only plain soft cytoplasm. No loose molecules or ions painted anywhere. No text, no letters, no numbers, no labels, no arrows, no logos anywhere.",
+    "svg": "",
+    "library": "",
+    "same_as": "",
+    "turn": 0,
+    "steps": [],
+    "parts": []
+   },
+   "dive": {
+    "x": -1,
+    "y": -1
+   },
+   "enter": "",
+   "mood": "",
+   "sentences": [
+    {
+     "roman": "Chalo, ek clue lo: fatty acid ko todne par acetyl CoA ke tukde milte hain.",
+     "voice": "चलो, एक क्लू लो: फ़ैटी एसिड को तोड़ने पर एसिटाइल को-ए के टुकड़े मिलते हैं।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 42,
+      "y": 45,
+      "scale": 1.1
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [
+      {
+       "inputs": [
+        {
+         "what": "Fatty acid",
+         "from": [
+          29.0,
+          27.5
+         ],
+         "came": "",
+         "road": [],
+         "breaks": true
+        },
+        {
+         "what": "CoA",
+         "from": [
+          29.0,
+          44.5
+         ],
+         "came": "cell ke ghol se",
+         "road": [],
+         "n": 8
+        }
+       ],
+       "at": [
+        48.0,
+        36.0
+       ],
+       "outputs": [
+        {
+         "what": "Acetyl CoA",
+         "to": [
+          67.0,
+          36.0
+         ],
+         "n": 8
+        }
+       ],
+       "label": "",
+       "ms": 3800,
+       "loop": false,
+       "leave": 2.5,
+       "size": 0.7,
+       "split": true
+      }
+     ],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "prerequisite",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "about": [
+      "Acetyl CoA",
+      "CoA",
+      "Fatty acid"
+     ],
+     "names": [
+      {
+       "on": "fatty",
+       "x": 48.0,
+       "y": 36.0
+      },
+      {
+       "on": "acetyl",
+       "x": 68.0,
+       "y": 62.0
+      }
+     ]
+    }
+   ],
+   "frame": {
+    "things": [
+     [
+      17.2,
+      55.8,
+      56.4,
+      92.5
+     ]
+    ],
+    "subject": [
+     17.2,
+     55.8,
+     56.4,
+     92.5
+    ]
+   }
+  },
+  {
+   "id": "S8",
+   "title": "Pakte beej ki koshika",
+   "key": "Ruko, pehle khud socho: beej ko fatty acid banane hon, toh uska kachcha maal kahan se aayega?",
+   "covers": [
+    2
+   ],
+   "place": "Pakte beej ki koshika",
+   "aside": false,
+   "visual": {
+    "type": "cutaway",
+    "image_prompt": "16:9 photoreal structural-biology cutaway of one cell from the embryo of a ripening mustard seed, cut open so its inside is seen from the front and a little above, in matte, natural biological textures (soft, slightly irregular, faintly translucent surfaces) as in a university biology textbook, gentle natural light with soft shadows. Across the top (y 5 to 13) a band of the seed's dark red-brown seed coat. Under it the cell fills the picture from x 4 to x 96 and from y 15 to y 82, inside a thick pale beige cell wall; in the top wall at x 60 y 15 a small open gap through which sugar comes in from above. Inside, a pale ivory cytoplasm, open and clear. On the left a large oval plastid (x 6 to 45, y 24 to 64), pale green-yellow, with a smooth double envelope and only a few faint internal membranes, its inside mostly open and clear. On the right a small bean-shaped mitochondrion (x 78 to 92, y 40 to 58), muted terracotta-brown, cut open to show its folded inner membrane. Along the bottom (x 8 to 92, y 64 to 80) many round honey-gold oil droplets of different sizes, one large droplet at x 30 y 72. The middle of the cell (x 48 to 76, y 17 to 60) and the upper right (x 76 to 92, y 17 to 34) are open and clear. The places in this picture (BIE adds every name itself later; draw no words), each open, clear and in view: 'Sarson ka beej' on the seed coat band at x 20 y 10; 'phalli se aata sucrose (upar)' at the gap in the top wall at x 60 y 16; 'Sucrose' just inside it at x 60 y 23; 'Glycolysis' in open cytoplasm at x 60 y 31; 'PGAL' at x 61 y 40 and 'DHAP' at x 71 y 39, side by side; 'Pyruvic acid' at x 54 y 51; 'cytoplasm (glycolysis)' at x 65 y 53; 'CO₂' in open cytoplasm just right of the plastid's top at x 47 y 21; 'Plastid' at the middle of the plastid at x 25 y 44; 'Acetyl CoA' inside the plastid near its right side at x 37 y 35; 'plastid (kaarkhana)' inside the plastid's left part at x 14 y 51; 'Fatty acid' inside the plastid's upper left at x 15 y 34; 'CoA' inside the plastid's lower part at x 30 y 57; 'mud kar plastid (kaarkhana)' on the plastid's right envelope at x 45 y 45; 'mitochondrion (Krebs' cycle) ki or' in open cytoplasm just left of the mitochondrion at x 75 y 50; 'Krebs' cycle' inside the mitochondrion at x 85 y 49; 'Purani muhar' and 'muhar' in the open upper right at x 84 y 21, and 'catabolic' just below at x 84 y 30; 'Fat molecule' at the top edge of the oil droplets at x 42 y 64; 'Glycerol' in open cytoplasm just above the right-hand droplets at x 76 y 62; 'Tel ki boond' on the large droplet at x 30 y 72; 'tel ki boondein (neeche)' on the droplets at x 54 y 73. Below y 84 only the plain, soft, out-of-focus edge of the next cell. No loose molecules or ions painted anywhere. No text, no letters, no numbers, no labels, no arrows, no logos anywhere.",
+    "svg": "",
+    "library": "",
+    "same_as": "S3",
+    "turn": 0,
+    "steps": [],
+    "parts": []
+   },
+   "dive": {
+    "x": -1,
+    "y": -1
+   },
+   "enter": "zoom_out",
+   "mood": "",
+   "sentences": [
+    {
+     "roman": "Ruko, pehle khud socho: beej ko fatty acid banane hon, toh uska kachcha maal kahan se aayega?",
+     "voice": "रुको, पहले ख़ुद सोचो: बीज को फ़ैटी एसिड बनाने हों, तो उसका कच्चा माल कहाँ से आएगा?",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 20,
+      "y": 38,
+      "scale": 1.6
+     },
+     "moves": [
+      {
+       "what": "Fatty acid",
+       "colour": "gold",
+       "label": "",
+       "points": [
+        [
+         13.0,
+         41.0
+        ],
+        [
+         15.0,
+         34.0
+        ]
+       ],
+       "count": 1,
+       "ms": 4129,
+       "loop": false,
+       "to": "",
+       "by": "",
+       "size": 1.06,
+       "stay": true,
+       "till": 0
+      }
+     ],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [
+      {
+       "id": "chamak14",
+       "kind": "ring",
+       "points": [
+        [
+         15.0,
+         34.0
+        ],
+        [
+         19.0,
+         34.0
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "on": "kachcha"
+      },
+      {
+       "id": "khula14",
+       "kind": "text",
+       "points": [
+        [
+         31.0,
+         35.0
+        ]
+       ],
+       "text": "?",
+       "style": "gold",
+       "on": "kachcha"
+      }
+     ],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "hush": true,
+     "about": [
+      "Fatty acid"
+     ],
+     "names": [
+      {
+       "on": "beej",
+       "x": 20.0,
+       "y": 5.0,
+       "poly": [
+        [
+         27.7,
+         0.0
+        ],
+        [
+         24.5,
+         1.4
+        ],
+        [
+         23.6,
+         0.0
+        ],
+        [
+         22.7,
+         1.4
+        ],
+        [
+         20.8,
+         1.4
+        ],
+        [
+         19.8,
+         0.0
+        ],
+        [
+         18.6,
+         0.0
+        ],
+        [
+         16.9,
+         1.9
+        ],
+        [
+         13.4,
+         1.7
+        ],
+        [
+         11.6,
+         4.4
+        ],
+        [
+         9.7,
+         5.6
+        ],
+        [
+         8.0,
+         5.0
+        ],
+        [
+         7.7,
+         3.3
+        ],
+        [
+         5.9,
+         3.6
+        ],
+        [
+         5.6,
+         1.7
+        ],
+        [
+         3.1,
+         4.4
+        ],
+        [
+         1.1,
+         8.1
+        ],
+        [
+         0.0,
+         8.6
+        ],
+        [
+         0.0,
+         14.2
+        ],
+        [
+         2.0,
+         14.7
+        ],
+        [
+         2.3,
+         16.9
+        ],
+        [
+         3.3,
+         17.2
+        ],
+        [
+         8.1,
+         14.4
+        ],
+        [
+         9.1,
+         13.1
+        ],
+        [
+         11.2,
+         12.5
+        ],
+        [
+         12.2,
+         10.8
+        ],
+        [
+         13.0,
+         11.7
+        ],
+        [
+         13.3,
+         11.4
+        ],
+        [
+         13.0,
+         9.7
+        ],
+        [
+         13.8,
+         8.6
+        ],
+        [
+         16.2,
+         9.4
+        ],
+        [
+         19.2,
+         6.9
+        ],
+        [
+         20.8,
+         6.9
+        ],
+        [
+         22.3,
+         4.7
+        ],
+        [
+         23.8,
+         5.6
+        ],
+        [
+         25.3,
+         5.3
+        ],
+        [
+         25.5,
+         3.1
+        ]
+       ]
+      },
+      {
+       "on": "fatty",
+       "x": 15.0,
+       "y": 34.0
+      }
+     ]
+    },
+    {
+     "roman": "Aapne socha hoga ki acetyl CoA se hi; bilkul sahi.",
+     "voice": "आपने सोचा होगा कि एसिटाइल को-ए से ही; बिल्कुल सही।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 28,
+      "y": 42,
+      "scale": 1.25
+     },
+     "moves": [
+      {
+       "what": "Acetyl CoA",
+       "colour": "gold",
+       "label": "",
+       "points": [
+        [
+         37.0,
+         36.0
+        ],
+        [
+         14.0,
+         52.0
+        ]
+       ],
+       "count": 1,
+       "ms": 3608,
+       "loop": false,
+       "to": "",
+       "by": "",
+       "size": 0.7
+      }
+     ],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [
+      {
+       "id": "sahi15",
+       "kind": "icon",
+       "points": [
+        [
+         41.0,
+         26.5
+        ]
+       ],
+       "style": "gold",
+       "on": "sahi",
+       "icon": "check",
+       "size": 5,
+       "text": "",
+       "colour": "green"
+      }
+     ],
+     "unsketch": [
+      {
+       "id": "chamak14",
+       "how": "fade",
+       "on": ""
+      }
+     ],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "hush": true,
+     "about": [
+      "Acetyl CoA"
+     ],
+     "names": [
+      {
+       "on": "acetyl",
+       "x": 37.0,
+       "y": 36.0
+      }
+     ]
+    }
+   ],
+   "enter_at": {
+    "x": 46,
+    "y": 68
+   },
+   "frame": {
+    "things": [
+     [
+      19.8,
+      68.1,
+      38.0,
+      93.3
+     ]
+    ],
+    "subject": [
+     1.9,
+     11.7,
+     98.0,
+     93.3
+    ]
+   }
+  },
+  {
+   "id": "S9",
+   "title": "Respiration ki seedhi",
+   "key": "Jin molecules par alag-alag substrates raaste mein ghuste hain, wahi molecules unhe banane ke kaam bhi aate hain.",
+   "covers": [
+    2
+   ],
+   "place": "Respiration ki seedhi",
+   "aside": false,
+   "visual": {
+    "type": "cutaway",
+    "image_prompt": "16:9 photoreal scientific illustration of the respiratory pathway built as a calm sculpture in space, on a plain soft pale warm-grey background, matte, slightly translucent surfaces, gentle natural light with soft shadows, seen from the front and a little above, everything sharp. Down the middle a deep blue staircase-like road of round flat landing platforms one under another, each joined to the next by a short smooth ramp: platforms at x 58 y 12, x 58 y 20, x 58 y 28, x 58 y 35; then two platforms side by side at y 42 (left at x 48, right at x 64) joined by a short two-way bridge; then x 58 y 51 and x 58 y 60. Below them a deep green round track, a closed ring (centre x 58 y 72, from x 47 to x 69 and from y 65 to y 80), with four small platforms on it, one of them on its right side at x 68 y 72. To the right of the ring and the road an open clear space (x 74 to 92, y 48 to 80). To the left, a copper-coloured side road leaves from the left platform at y 42 and from the platform at y 60 and curves out to the left, ending in an open clear area (x 8 to 30, y 28 to 72). All platforms are empty. The places in this picture (BIE adds every name itself later; draw no words), each clear and in view: 'DHAP ⇌ PGAL' on the bridge at x 56 y 42; 'PGAL' on the right platform at x 64 y 42; 'Pyruvic acid' on the platform at x 58 y 51; 'Acetyl CoA' on the platform at x 58 y 60; 'α-ketoglutaric acid' on the ring's right platform at x 68 y 72; 'PGAL, pyruvic acid, acetyl CoA, Krebs' cycle' along the stops x 64 y 42, x 58 y 51, x 58 y 60, x 58 y 72; 'banane ki shaakha (bahar)' on the copper side road at x 32 y 51; 'Pakte beej ki koshika' in the open area at the upper left at x 16 y 36; 'Fatty acid' in the open area at the lower left at x 16 y 62. Everything above y 82; below y 82 only the plain background. No molecules, no loose objects. No text, no letters, no numbers, no labels, no logos anywhere.",
+    "svg": "",
+    "library": "",
+    "same_as": "",
+    "turn": 0,
+    "steps": [],
+    "parts": []
+   },
+   "dive": {
+    "x": -1,
+    "y": -1
+   },
+   "enter": "zoom_out",
+   "mood": "",
+   "sentences": [
+    {
+     "roman": "Jin molecules par alag-alag substrates raaste mein ghuste hain, wahi molecules unhe banane ke kaam bhi aate hain.",
+     "voice": "जिन मॉलिक्यूल्स पर अलग-अलग सब्सट्रेट्स रास्ते में घुसते हैं, वही मॉलिक्यूल्स उन्हें बनाने के काम भी आते हैं।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 51,
+      "y": 60,
+      "scale": 1.1
+     },
+     "moves": [
+      {
+       "what": "G3P",
+       "colour": "gold",
+       "label": "",
+       "points": [
+        [
+         60.0,
+         45.0
+        ],
+        [
+         50.0,
+         53.0
+        ],
+        [
+         50.0,
+         62.0
+        ],
+        [
+         51.5,
+         70.0
+        ],
+        [
+         28.0,
+         67.0
+        ]
+       ],
+       "count": 1,
+       "ms": 5573,
+       "loop": false,
+       "to": "banane ki shaakha (bahar)",
+       "by": "",
+       "size": 1.64,
+       "how": "paar"
+      }
+     ],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [
+      {
+       "id": "raah16",
+       "kind": "line",
+       "points": [
+        [
+         60.0,
+         45.0
+        ],
+        [
+         50.0,
+         53.0
+        ],
+        [
+         50.0,
+         62.0
+        ],
+        [
+         51.5,
+         70.0
+        ],
+        [
+         28.0,
+         67.0
+        ]
+       ],
+       "text": "",
+       "style": "road",
+       "on": "banane"
+      }
+     ],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "hush": true,
+     "about": [
+      "Acetyl CoA",
+      "G3P",
+      "pyruvate",
+      "α-ketoglutaric acid"
+     ],
+     "names": [
+      {
+       "on": "banane",
+       "x": 28.0,
+       "y": 67.0
+      }
+     ]
+    },
+    {
+     "roman": "Unhe banane ke liye inhe raaste se nikaal liya jaata hai.",
+     "voice": "उन्हें बनाने के लिए इन्हें रास्ते से निकाल लिया जाता है।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 45,
+      "y": 58,
+      "scale": 1.1
+     },
+     "moves": [
+      {
+       "what": "G3P",
+       "colour": "gold",
+       "label": "",
+       "points": [
+        [
+         50.0,
+         62.0
+        ],
+        [
+         28.0,
+         67.0
+        ]
+       ],
+       "count": 1,
+       "ms": 1927,
+       "loop": false,
+       "to": "banane ki shaakha (bahar)",
+       "by": "",
+       "size": 1.64,
+       "how": "chhod"
+      },
+      {
+       "what": "G3P",
+       "colour": "gold",
+       "label": "",
+       "points": [
+        [
+         51.5,
+         45.0
+        ],
+        [
+         28.0,
+         70.4
+        ]
+       ],
+       "count": 1,
+       "ms": 1927,
+       "loop": false,
+       "to": "banane ki shaakha (bahar)",
+       "by": "",
+       "size": 1.64,
+       "how": "chhod"
+      }
+     ],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [],
+     "unsketch": [
+      {
+       "id": "raah16",
+       "how": "fade",
+       "on": ""
+      }
+     ],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [
+      {
+       "kind": "whoosh",
+       "on": "nikaal"
+      }
+     ],
+     "voices": [],
+     "hush": true,
+     "about": [
+      "Acetyl CoA",
+      "G3P"
+     ],
+     "names": [
+      {
+       "on": "banane",
+       "x": 28.0,
+       "y": 67.0
+      }
+     ]
+    },
+    {
+     "roman": "Raaste se aise nikaal lene ko withdrawn hona kehte hain; withdraw yaani nikaal lena.",
+     "voice": "रास्ते से ऐसे निकाल लेने को विदड्रॉन होना कहते हैं; विदड्रॉ यानी निकाल लेना।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 50,
+      "y": 50,
+      "scale": 1.0
+     },
+     "moves": [
+      {
+       "what": "Acetyl CoA",
+       "colour": "gold",
+       "label": "",
+       "points": [
+        [
+         50.0,
+         62.0
+        ],
+        [
+         28.0,
+         67.0
+        ]
+       ],
+       "count": 1,
+       "ms": 4590,
+       "loop": false,
+       "to": "",
+       "by": "",
+       "size": 0.7
+      }
+     ],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [
+      {
+       "text": "WITHDRAWN",
+       "do": "show",
+       "on": "withdrawn",
+       "x": 20.3,
+       "y": 16.7,
+       "parts": [],
+       "to": [],
+       "colour": ""
+      },
+      {
+       "text": "WITHDRAW = NIKAAL LENA",
+       "do": "show",
+       "on": "withdraw",
+       "x": 62.8,
+       "y": 27.8,
+       "parts": [],
+       "to": [],
+       "colour": ""
+      }
+     ],
+     "sketch": [],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "hush": true,
+     "about": [
+      "Acetyl CoA"
+     ]
+    },
+    {
+     "roman": "Kyun?",
+     "voice": "क्यों?",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 50,
+      "y": 50,
+      "scale": 1.06
+     },
+     "moves": [
+      {
+       "what": "Acetyl CoA",
+       "colour": "gold",
+       "label": "",
+       "points": [
+        [
+         48.0,
+         69.0
+        ],
+        [
+         50.0,
+         62.0
+        ]
+       ],
+       "count": 1,
+       "ms": 1600,
+       "loop": false,
+       "to": "",
+       "by": "",
+       "size": 0.7,
+       "stay": true
+      }
+     ],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [
+      {
+       "text": "WITHDRAWN",
+       "do": "gone",
+       "on": "",
+       "x": 50,
+       "y": 14,
+       "parts": [],
+       "to": [],
+       "colour": ""
+      },
+      {
+       "text": "WITHDRAW = NIKAAL LENA",
+       "do": "gone",
+       "on": "",
+       "x": 50,
+       "y": 14,
+       "parts": [],
+       "to": [],
+       "colour": ""
+      }
+     ],
+     "sketch": [
+      {
+       "id": "chamak19",
+       "kind": "ring",
+       "points": [
+        [
+         50.0,
+         62.0
+        ],
+        [
+         54.0,
+         62.0
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "on": "Kyun"
+      },
+      {
+       "id": "khula19",
+       "kind": "text",
+       "points": [
+        [
+         56.0,
+         52.0
+        ]
+       ],
+       "text": "?",
+       "style": "gold",
+       "on": "Kyun"
+      }
+     ],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "hush": true,
+     "about": [
+      "Acetyl CoA"
+     ]
+    },
+    {
+     "roman": "Kyunki todne mein jo molecule bante hain, wahi banane mein kachcha maal ban jaate hain.",
+     "voice": "क्योंकि तोड़ने में जो मॉलिक्यूल बनते हैं, वही बनाने में कच्चा माल बन जाते हैं।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 36,
+      "y": 63,
+      "scale": 1.1
+     },
+     "moves": [
+      {
+       "what": "Acetyl CoA",
+       "colour": "gold",
+       "label": "",
+       "points": [
+        [
+         50.0,
+         62.0
+        ],
+        [
+         28.0,
+         67.0
+        ]
+       ],
+       "count": 1,
+       "ms": 4836,
+       "loop": false,
+       "to": "banane ki shaakha (bahar)",
+       "by": "",
+       "size": 0.7
+      }
+     ],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [],
+     "unsketch": [
+      {
+       "id": "chamak19",
+       "how": "fade",
+       "on": ""
+      }
+     ],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [
+      {
+       "kind": "glass",
+       "on": "kachcha"
+      }
+     ],
+     "voices": [],
+     "hush": true,
+     "about": [
+      "Acetyl CoA",
+      "Fatty acid"
+     ],
+     "names": [
+      {
+       "on": "banane",
+       "x": 28.0,
+       "y": 67.0
+      }
+     ]
+    }
+   ],
+   "enter_at": {
+    "x": 14,
+    "y": 24
+   },
+   "frame": {
+    "things": [
+     [
+      48.3,
+      41.4,
+      55.0,
+      46.1
+     ],
+     [
+      55.5,
+      42.2,
+      64.7,
+      48.3
+     ],
+     [
+      57.0,
+      76.4,
+      63.0,
+      82.2
+     ]
+    ],
+    "subject": [
+     48.3,
+     41.4,
+     64.7,
+     82.2
+    ]
+   }
+  },
+  {
+   "id": "S10",
+   "title": "Railway line",
+   "key": "Hamari railway line par kuch sawaariyan aakhri station tak jaati hi nahi.",
+   "covers": [
+    2
+   ],
+   "place": "Railway line",
+   "aside": true,
+   "analogy": true,
+   "visual": {
+    "type": "cutaway",
+    "image_prompt": "16:9 photoreal 3D cutaway render of a small tabletop model railway, like a science-centre exhibit, clean true shapes, on a plain soft light-grey studio background, even soft light, everything sharp, seen from the front and well above. One straight track runs from left to right across the middle at y 54, from x 8 to x 68, and joins a round loop of track lying on the ground (centre x 81 y 52, from x 70 to x 92 and from y 40 to y 66). Four small station buildings stand behind the straight track at x 13, x 30, x 46 and x 62 (roofs at y 36, bases at y 46). In front of each station a low grey platform runs along the track (y 57 to 66). Above each station roof stands a blank plain yellow board on two posts (centres at x 13, 30, 46 and 62, y 28), with nothing written on it. On the loop, two smaller platforms with blank yellow boards: one at its top (x 81 y 36) and one at its bottom (x 81 y 70). A small blue train, an engine and three open wagons, stands on the track between the first and the second station (from x 9 to x 29, y 49 to 56), the engine at the right; each open wagon carries three small matte black balls as its passengers, each ball clearly visible. Behind the track between the fourth station and the loop stands a small brick-red factory with a chimney (x 63 to 77, y 10 to 30), and on its front wall a large spoked wheel seen exactly face-on, round; a short footpath leads from the right end of the fourth station's platform across the track to the factory door. Beside the loop's bottom platform stands a small battery-charging cabinet with a cable (x 89 y 75). The places in this picture (BIE adds every name itself later; draw no words), each clear and in view: 'railway line' on the straight track at x 40 y 54; 'Gaadi' on the engine at x 26 y 53; 'sawaari' on the black balls of the middle wagon at x 19 y 50; 'Carbon atom' on one black ball in the last wagon at x 12 y 50; 'Station board' on the first board at x 13 y 28; 'glucose 6-phosphate station' on the first station at x 13 y 42; 'board ka naam badalna' on the second board at x 30 y 28; 'station' on the second station at x 30 y 42; 'chadhna' on the second platform at x 30 y 61; 'station par board ka naam badalna' on the third board at x 46 y 28; 'beech ke station par chadhna' on the third platform at x 46 y 61; 'acetyl CoA station' on the fourth station at x 62 y 42; 'acetyl CoA station (yahin ruk)' on the track just before the fourth station at x 55 y 54; 'Fatty acid' in an open clear spot on the fourth platform's left part at x 56 y 63; 'platform' on the fourth platform at x 64 y 60; 'utarna' on the fourth platform's front edge at x 66 y 65; 'beech ke station par utar kar kaarkhana jaana' on the footpath at x 69 y 44; 'utar kar kaarkhana jaana' on the footpath by the factory door at x 70 y 34; 'kaarkhana' on the factory at x 70 y 20; 'Krebs' cycle' on the loop's top track at x 81 y 41; 'Krebs' cycle (gol chakkar)' at the loop's centre at x 81 y 53; 'aakhri station par utarna' on the loop's bottom platform at x 81 y 70; 'battery bharna' on the battery cabinet at x 89 y 75. No people. Everything above y 82; below y 82 only the plain light-grey background. No text, no letters, no numbers, no words on the boards, no labels, no logos anywhere.",
+    "svg": "",
+    "library": "",
+    "same_as": "S4",
+    "turn": 0,
+    "steps": [],
+    "parts": [
+     {
+      "id": "carbon",
+      "name": "Carbon atom",
+      "looks": "one small matte black ball, a passenger in the open wagon next to the engine",
+      "seen": "front",
+      "state": 0
+     },
+     {
+      "id": "gaadi",
+      "name": "Gaadi",
+      "looks": "small blue train: engine at the right, three open blue wagons carrying black balls",
+      "seen": "side",
+      "state": 0
+     }
+    ]
+   },
+   "dive": {
+    "x": -1,
+    "y": -1
+   },
+   "enter": "",
+   "mood": "",
+   "sentences": [
+    {
+     "roman": "Hamari railway line par kuch sawaariyan aakhri station tak jaati hi nahi.",
+     "voice": "हमारी रेलवे लाइन पर कुछ सवारियाँ आख़िरी स्टेशन तक जाती ही नहीं।",
+     "pins": [
+      {
+       "label": "railway line = respiration ka raasta",
+       "x": 35.4,
+       "y": 61.4,
+       "card": false,
+       "bubble": false,
+       "passing": true
+      }
+     ],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 38,
+      "y": 56,
+      "scale": 1.0
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [
+      {
+       "part": "carbon",
+       "do": "push",
+       "toward": [
+        57.5,
+        56.0
+       ],
+       "turns": 0,
+       "rider": "",
+       "with_part": "gaadi",
+       "follow": true
+      }
+     ],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [
+      {
+       "id": "cross21",
+       "kind": "icon",
+       "points": [
+        [
+         21.8,
+         52.4
+        ]
+       ],
+       "style": "red",
+       "on": "jaati",
+       "icon": "x",
+       "size": 6,
+       "text": ""
+      }
+     ],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "hush": true,
+     "about": [
+      "Carbon atom"
+     ],
+     "names": [
+      {
+       "on": "railway",
+       "x": 40.0,
+       "y": 56.0,
+       "poly": [
+        [
+         0.0,
+         57.5
+        ],
+        [
+         18.3,
+         60.6
+        ],
+        [
+         19.2,
+         58.3
+        ],
+        [
+         33.3,
+         57.8
+        ],
+        [
+         33.3,
+         61.7
+        ],
+        [
+         18.4,
+         61.1
+        ],
+        [
+         18.6,
+         64.2
+        ],
+        [
+         24.2,
+         65.3
+        ],
+        [
+         34.7,
+         62.5
+        ],
+        [
+         40.9,
+         65.3
+        ],
+        [
+         50.9,
+         63.3
+        ],
+        [
+         62.8,
+         65.8
+        ],
+        [
+         71.2,
+         63.3
+        ],
+        [
+         71.2,
+         61.4
+        ],
+        [
+         52.0,
+         61.7
+        ],
+        [
+         52.0,
+         57.5
+        ],
+        [
+         67.5,
+         57.8
+        ],
+        [
+         67.5,
+         53.6
+        ],
+        [
+         64.8,
+         51.1
+        ],
+        [
+         51.6,
+         51.1
+        ],
+        [
+         50.9,
+         48.6
+        ],
+        [
+         49.8,
+         54.4
+        ],
+        [
+         49.1,
+         48.3
+        ],
+        [
+         48.4,
+         51.1
+        ],
+        [
+         35.6,
+         51.1
+        ],
+        [
+         34.2,
+         54.4
+        ],
+        [
+         33.6,
+         48.1
+        ],
+        [
+         33.3,
+         50.8
+        ],
+        [
+         30.3,
+         51.1
+        ],
+        [
+         32.3,
+         52.5
+        ],
+        [
+         28.7,
+         58.1
+        ],
+        [
+         5.0,
+         58.1
+        ],
+        [
+         3.4,
+         55.0
+        ],
+        [
+         4.2,
+         51.1
+        ]
+       ]
+      },
+      {
+       "on": "station",
+       "x": 27.3,
+       "y": 39.0
+      }
+     ]
+    },
+    {
+     "roman": "Woh beech ke station par utar kar paas ke kaarkhane mein naya maal banane chali jaati hain.",
+     "voice": "वो बीच के स्टेशन पर उतर कर पास के कारख़ाने में नया माल बनाने चली जाती हैं।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 43,
+      "y": 30,
+      "scale": 1.1
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [
+      {
+       "part": "carbon",
+       "do": "go",
+       "toward": [
+        66.5,
+        21.0
+       ],
+       "turns": 0,
+       "rider": "",
+       "with_part": "",
+       "follow": false
+      }
+     ],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "use",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [],
+     "unsketch": [
+      {
+       "id": "cross21",
+       "how": "fade",
+       "on": ""
+      }
+     ],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "hush": true,
+     "about": [
+      "Carbon atom"
+     ],
+     "names": [
+      {
+       "on": "station",
+       "x": 27.3,
+       "y": 39.0
+      }
+     ]
+    }
+   ],
+   "frame": {
+    "things": [
+     [
+      7.2,
+      24.7,
+      15.9,
+      34.2
+     ],
+     [
+      81.4,
+      29.7,
+      88.1,
+      37.5
+     ],
+     [
+      10.3,
+      38.9,
+      12.7,
+      44.4
+     ],
+     [
+      26.2,
+      38.9,
+      28.4,
+      44.4
+     ],
+     [
+      35.9,
+      45.6,
+      48.9,
+      53.9
+     ],
+     [
+      56.4,
+      38.9,
+      58.8,
+      44.4
+     ],
+     [
+      51.2,
+      45.8,
+      64.7,
+      53.9
+     ],
+     [
+      51.2,
+      45.8,
+      64.7,
+      53.9
+     ],
+     [
+      51.7,
+      57.2,
+      70.8,
+      61.1
+     ],
+     [
+      66.4,
+      34.4,
+      70.3,
+      53.6
+     ],
+     [
+      66.4,
+      34.4,
+      70.3,
+      53.6
+     ],
+     [
+      63.9,
+      3.3,
+      80.0,
+      33.9
+     ],
+     [
+      75.3,
+      42.2,
+      95.6,
+      66.7
+     ],
+     [
+      80.6,
+      67.8,
+      91.1,
+      76.1
+     ],
+     [
+      94.4,
+      68.3,
+      98.3,
+      79.2
+     ],
+     [
+      20.9,
+      48.7,
+      22.8,
+      52.1
+     ],
+     [
+      3.8,
+      46.3,
+      30.8,
+      56.6
+     ],
+     [
+      72.3,
+      37.5,
+      99.3,
+      70.5
+     ],
+     [
+      69.2,
+      19.8,
+      76.7,
+      34.6
+     ]
+    ],
+    "subject": [
+     7.2,
+     3.3,
+     98.3,
+     79.2
+    ]
+   }
+  },
+  {
+   "id": "S11",
+   "title": "Pakte beej ki koshika",
+   "key": "Ab sugar se tel ka safar dekho.",
+   "covers": [
+    2
+   ],
+   "place": "Pakte beej ki koshika",
+   "aside": false,
+   "visual": {
+    "type": "cutaway",
+    "image_prompt": "16:9 photoreal structural-biology cutaway of one cell from the embryo of a ripening mustard seed, cut open so its inside is seen from the front and a little above, in matte, natural biological textures (soft, slightly irregular, faintly translucent surfaces) as in a university biology textbook, gentle natural light with soft shadows. Across the top (y 5 to 13) a band of the seed's dark red-brown seed coat. Under it the cell fills the picture from x 4 to x 96 and from y 15 to y 82, inside a thick pale beige cell wall; in the top wall at x 60 y 15 a small open gap through which sugar comes in from above. Inside, a pale ivory cytoplasm, open and clear. On the left a large oval plastid (x 6 to 45, y 24 to 64), pale green-yellow, with a smooth double envelope and only a few faint internal membranes, its inside mostly open and clear. On the right a small bean-shaped mitochondrion (x 78 to 92, y 40 to 58), muted terracotta-brown, cut open to show its folded inner membrane. Along the bottom (x 8 to 92, y 64 to 80) many round honey-gold oil droplets of different sizes, one large droplet at x 30 y 72. The middle of the cell (x 48 to 76, y 17 to 60) and the upper right (x 76 to 92, y 17 to 34) are open and clear. The places in this picture (BIE adds every name itself later; draw no words), each open, clear and in view: 'Sarson ka beej' on the seed coat band at x 20 y 10; 'phalli se aata sucrose (upar)' at the gap in the top wall at x 60 y 16; 'Sucrose' just inside it at x 60 y 23; 'Glycolysis' in open cytoplasm at x 60 y 31; 'PGAL' at x 61 y 40 and 'DHAP' at x 71 y 39, side by side; 'Pyruvic acid' at x 54 y 51; 'cytoplasm (glycolysis)' at x 65 y 53; 'CO₂' in open cytoplasm just right of the plastid's top at x 47 y 21; 'Plastid' at the middle of the plastid at x 25 y 44; 'Acetyl CoA' inside the plastid near its right side at x 37 y 35; 'plastid (kaarkhana)' inside the plastid's left part at x 14 y 51; 'Fatty acid' inside the plastid's upper left at x 15 y 34; 'CoA' inside the plastid's lower part at x 30 y 57; 'mud kar plastid (kaarkhana)' on the plastid's right envelope at x 45 y 45; 'mitochondrion (Krebs' cycle) ki or' in open cytoplasm just left of the mitochondrion at x 75 y 50; 'Krebs' cycle' inside the mitochondrion at x 85 y 49; 'Purani muhar' and 'muhar' in the open upper right at x 84 y 21, and 'catabolic' just below at x 84 y 30; 'Fat molecule' at the top edge of the oil droplets at x 42 y 64; 'Glycerol' in open cytoplasm just above the right-hand droplets at x 76 y 62; 'Tel ki boond' on the large droplet at x 30 y 72; 'tel ki boondein (neeche)' on the droplets at x 54 y 73. Below y 84 only the plain, soft, out-of-focus edge of the next cell. No loose molecules or ions painted anywhere. No text, no letters, no numbers, no labels, no arrows, no logos anywhere.",
+    "svg": "",
+    "library": "",
+    "same_as": "S3",
+    "turn": 0,
+    "steps": [],
+    "parts": []
+   },
+   "dive": {
+    "x": -1,
+    "y": -1
+   },
+   "enter": "",
+   "mood": "",
+   "sentences": [
+    {
+     "roman": "Ab sugar se tel ka safar dekho.",
+     "voice": "अब शुगर से तेल का सफ़र देखो।",
+     "pins": [
+      {
+       "label": "Tel ki boond",
+       "x": 29.0,
+       "y": 72.0,
+       "card": false,
+       "bubble": false
+      }
+     ],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 45,
+      "y": 50,
+      "scale": 1.0
+     },
+     "moves": [
+      {
+       "what": "Sucrose",
+       "colour": "gold",
+       "label": "",
+       "points": [
+        [
+         60.5,
+         8.0
+        ],
+        [
+         60.5,
+         14.0
+        ],
+        [
+         60.5,
+         22.0
+        ],
+        [
+         61.0,
+         30.0
+        ]
+       ],
+       "count": 7,
+       "ms": 7000,
+       "loop": true,
+       "to": "",
+       "by": "",
+       "size": 0
+      }
+     ],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [
+      {
+       "id": "area23",
+       "kind": "area",
+       "points": [
+        [
+         29.4,
+         93.3
+        ],
+        [
+         28.0,
+         93.3
+        ],
+        [
+         26.6,
+         93.1
+        ],
+        [
+         25.2,
+         92.5
+        ],
+        [
+         23.9,
+         91.7
+        ],
+        [
+         22.8,
+         90.6
+        ],
+        [
+         21.9,
+         89.2
+        ],
+        [
+         21.1,
+         87.5
+        ],
+        [
+         20.5,
+         85.6
+        ],
+        [
+         20.0,
+         83.9
+        ],
+        [
+         19.8,
+         81.9
+        ],
+        [
+         19.8,
+         79.7
+        ],
+        [
+         20.2,
+         77.8
+        ],
+        [
+         20.6,
+         75.8
+        ],
+        [
+         21.2,
+         74.2
+        ],
+        [
+         22.2,
+         72.5
+        ],
+        [
+         23.1,
+         71.1
+        ],
+        [
+         24.4,
+         70.0
+        ],
+        [
+         25.6,
+         68.9
+        ],
+        [
+         26.9,
+         68.3
+        ],
+        [
+         28.4,
+         68.1
+        ],
+        [
+         29.8,
+         68.1
+        ],
+        [
+         31.2,
+         68.3
+        ],
+        [
+         32.5,
+         68.9
+        ],
+        [
+         33.8,
+         69.7
+        ],
+        [
+         34.8,
+         70.8
+        ],
+        [
+         35.9,
+         72.2
+        ],
+        [
+         36.7,
+         73.9
+        ],
+        [
+         37.3,
+         75.8
+        ],
+        [
+         37.7,
+         77.5
+        ],
+        [
+         38.0,
+         79.4
+        ],
+        [
+         37.8,
+         81.7
+        ],
+        [
+         37.7,
+         83.6
+        ],
+        [
+         37.2,
+         85.6
+        ],
+        [
+         36.4,
+         87.2
+        ],
+        [
+         35.6,
+         88.9
+        ],
+        [
+         34.5,
+         90.3
+        ],
+        [
+         33.4,
+         91.4
+        ],
+        [
+         32.2,
+         92.5
+        ],
+        [
+         30.8,
+         93.1
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "on": "tel"
+      }
+     ],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "about": [
+      "Sucrose"
+     ]
+    },
+    {
+     "roman": "Patti se aayi sugar beej mein glycolysis se tootkar pyruvic acid banti hai.",
+     "voice": "पत्ती से आई शुगर बीज में ग्लाइकोलाइसिस से टूटकर पाइरुविक एसिड बनती है।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 59,
+      "y": 30,
+      "scale": 1.25
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [
+      {
+       "inputs": [
+        {
+         "what": "Sucrose",
+         "from": [
+          60.5,
+          22.0
+         ],
+         "came": "",
+         "road": [],
+         "breaks": true
+        }
+       ],
+       "at": [
+        60.5,
+        22.0
+       ],
+       "outputs": [
+        {
+         "what": "pyruvate",
+         "to": [
+          45.5,
+          19.5
+         ],
+         "till": 1
+        },
+        {
+         "what": "pyruvate",
+         "to": [
+          75.5,
+          19.5
+         ],
+         "till": 1
+        },
+        {
+         "what": "pyruvate",
+         "to": [
+          45.5,
+          32.5
+         ],
+         "till": 1
+        },
+        {
+         "what": "pyruvate",
+         "to": [
+          75.5,
+          32.5
+         ],
+         "till": 1
+        }
+       ],
+       "label": "",
+       "ms": 3600,
+       "loop": false,
+       "leave": 2.5,
+       "size": 1.13,
+       "split": true
+      }
+     ],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [],
+     "unsketch": [
+      {
+       "id": "area23",
+       "how": "fade",
+       "on": ""
+      }
+     ],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [
+      {
+       "kind": "glass",
+       "on": "tootkar"
+      }
+     ],
+     "voices": [],
+     "hush": true,
+     "about": [
+      "Sucrose",
+      "pyruvate"
+     ],
+     "names": [
+      {
+       "on": "beej",
+       "x": 20.0,
+       "y": 5.0,
+       "poly": [
+        [
+         27.7,
+         0.0
+        ],
+        [
+         24.5,
+         1.4
+        ],
+        [
+         23.6,
+         0.0
+        ],
+        [
+         22.7,
+         1.4
+        ],
+        [
+         20.8,
+         1.4
+        ],
+        [
+         19.8,
+         0.0
+        ],
+        [
+         18.6,
+         0.0
+        ],
+        [
+         16.9,
+         1.9
+        ],
+        [
+         13.4,
+         1.7
+        ],
+        [
+         11.6,
+         4.4
+        ],
+        [
+         9.7,
+         5.6
+        ],
+        [
+         8.0,
+         5.0
+        ],
+        [
+         7.7,
+         3.3
+        ],
+        [
+         5.9,
+         3.6
+        ],
+        [
+         5.6,
+         1.7
+        ],
+        [
+         3.1,
+         4.4
+        ],
+        [
+         1.1,
+         8.1
+        ],
+        [
+         0.0,
+         8.6
+        ],
+        [
+         0.0,
+         14.2
+        ],
+        [
+         2.0,
+         14.7
+        ],
+        [
+         2.3,
+         16.9
+        ],
+        [
+         3.3,
+         17.2
+        ],
+        [
+         8.1,
+         14.4
+        ],
+        [
+         9.1,
+         13.1
+        ],
+        [
+         11.2,
+         12.5
+        ],
+        [
+         12.2,
+         10.8
+        ],
+        [
+         13.0,
+         11.7
+        ],
+        [
+         13.3,
+         11.4
+        ],
+        [
+         13.0,
+         9.7
+        ],
+        [
+         13.8,
+         8.6
+        ],
+        [
+         16.2,
+         9.4
+        ],
+        [
+         19.2,
+         6.9
+        ],
+        [
+         20.8,
+         6.9
+        ],
+        [
+         22.3,
+         4.7
+        ],
+        [
+         23.8,
+         5.6
+        ],
+        [
+         25.3,
+         5.3
+        ],
+        [
+         25.5,
+         3.1
+        ]
+       ]
+      },
+      {
+       "on": "glycolysis",
+       "x": 60.0,
+       "y": 31.0,
+       "poly": [
+        [
+         21.9,
+         15.8
+        ],
+        [
+         22.0,
+         20.0
+        ],
+        [
+         30.0,
+         20.3
+        ],
+        [
+         40.0,
+         25.6
+        ],
+        [
+         46.6,
+         36.7
+        ],
+        [
+         47.7,
+         53.1
+        ],
+        [
+         41.9,
+         66.7
+        ],
+        [
+         47.5,
+         74.2
+        ],
+        [
+         52.0,
+         68.6
+        ],
+        [
+         57.5,
+         73.6
+        ],
+        [
+         60.3,
+         70.6
+        ],
+        [
+         63.6,
+         76.1
+        ],
+        [
+         66.7,
+         75.6
+        ],
+        [
+         68.9,
+         71.1
+        ],
+        [
+         74.4,
+         76.4
+        ],
+        [
+         76.9,
+         72.2
+        ],
+        [
+         83.3,
+         69.4
+        ],
+        [
+         85.9,
+         70.8
+        ],
+        [
+         88.4,
+         65.6
+        ],
+        [
+         94.4,
+         68.1
+        ],
+        [
+         96.4,
+         64.2
+        ],
+        [
+         97.3,
+         52.2
+        ],
+        [
+         99.8,
+         51.7
+        ],
+        [
+         96.4,
+         44.2
+        ],
+        [
+         97.5,
+         36.9
+        ],
+        [
+         94.8,
+         24.7
+        ],
+        [
+         95.6,
+         20.0
+        ],
+        [
+         93.6,
+         21.1
+        ],
+        [
+         87.7,
+         16.1
+        ]
+       ]
+      },
+      {
+       "on": "pyruvic",
+       "x": 54.0,
+       "y": 51.0
+      }
+     ]
+    },
+    {
+     "roman": "Pyruvic acid se acetyl CoA banta hai, theek waise hi jaise respiration mein.",
+     "voice": "पाइरुविक एसिड से एसिटाइल को-ए बनता है, ठीक वैसे ही जैसे रेस्पिरेशन में।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 42,
+      "y": 45,
+      "scale": 1.1
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [
+      {
+       "inputs": [
+        {
+         "what": "pyruvate",
+         "from": [
+          35.0,
+          42.5
+         ],
+         "came": "Sucrose se",
+         "road": [],
+         "size": 0.91
+        },
+        {
+         "what": "CoA",
+         "from": [
+          35.0,
+          59.5
+         ],
+         "came": "cytoplasm se",
+         "road": []
+        }
+       ],
+       "at": [
+        54.0,
+        51.0
+       ],
+       "outputs": [
+        {
+         "what": "Acetyl CoA",
+         "to": [
+          73.0,
+          42.5
+         ],
+         "till": 2
+        },
+        {
+         "what": "CO2",
+         "to": [
+          73.0,
+          59.5
+         ],
+         "till": 0,
+         "size": 1.34
+        }
+       ],
+       "label": "",
+       "ms": 3800,
+       "loop": false,
+       "leave": 2.5,
+       "size": 0.7,
+       "split": true
+      }
+     ],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "hush": true,
+     "about": [
+      "Acetyl CoA",
+      "CO2",
+      "CoA",
+      "pyruvate"
+     ],
+     "names": [
+      {
+       "on": "Pyruvic",
+       "x": 54.0,
+       "y": 51.0
+      },
+      {
+       "on": "acetyl",
+       "x": 37.0,
+       "y": 36.0
+      }
+     ]
+    },
+    {
+     "roman": "Par ab yeh acetyl CoA Krebs' cycle mein nahi jaata.",
+     "voice": "पर अब ये एसिटाइल को-ए क्रेब्स साइकिल में नहीं जाता।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 44,
+      "y": 43,
+      "scale": 1.0
+     },
+     "moves": [
+      {
+       "what": "Acetyl CoA",
+       "colour": "gold",
+       "label": "",
+       "points": [
+        [
+         37.0,
+         36.0
+        ],
+        [
+         14.0,
+         52.0
+        ]
+       ],
+       "count": 1,
+       "ms": 3608,
+       "loop": false,
+       "to": "",
+       "by": "",
+       "size": 0.7
+      }
+     ],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [
+      {
+       "id": "cross26",
+       "kind": "icon",
+       "points": [
+        [
+         86.0,
+         51.0
+        ]
+       ],
+       "style": "red",
+       "on": "nahi",
+       "icon": "x",
+       "size": 6,
+       "text": ""
+      }
+     ],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "hush": true,
+     "about": [
+      "Acetyl CoA"
+     ],
+     "names": [
+      {
+       "on": "acetyl",
+       "x": 37.0,
+       "y": 36.0
+      },
+      {
+       "on": "Krebs'",
+       "x": 86.0,
+       "y": 49.0
+      }
+     ]
+    },
+    {
+     "roman": "Use raaste se nikaal kar fatty acids banaye jaate hain.",
+     "voice": "उसे रास्ते से निकाल कर फ़ैटी एसिड्स बनाए जाते हैं।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 27,
+      "y": 42,
+      "scale": 1.25
+     },
+     "moves": [
+      {
+       "what": "Acetyl CoA",
+       "colour": "gold",
+       "label": "",
+       "points": [
+        [
+         37.0,
+         36.0
+        ],
+        [
+         14.0,
+         52.0
+        ]
+       ],
+       "count": 1,
+       "ms": 3608,
+       "loop": false,
+       "to": "",
+       "by": "",
+       "size": 0.7
+      }
+     ],
+     "grows": [],
+     "fuses": [],
+     "reacts": [
+      {
+       "inputs": [
+        {
+         "what": "Acetyl CoA",
+         "from": [
+          18.0,
+          36.0
+         ],
+         "came": "",
+         "road": [],
+         "n": 8
+        }
+       ],
+       "at": [
+        37.0,
+        36.0
+       ],
+       "outputs": [
+        {
+         "what": "Fatty acid",
+         "to": [
+          56.0,
+          27.5
+         ],
+         "till": 1
+        },
+        {
+         "what": "CoA",
+         "to": [
+          56.0,
+          44.5
+         ],
+         "n": 8,
+         "till": 0
+        }
+       ],
+       "label": "",
+       "ms": 3800,
+       "loop": false,
+       "leave": 2.5,
+       "size": 0.7,
+       "split": true
+      }
+     ],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [],
+     "unsketch": [
+      {
+       "id": "cross26",
+       "how": "fade",
+       "on": ""
+      }
+     ],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "hush": true,
+     "about": [
+      "Acetyl CoA",
+      "CoA",
+      "Fatty acid"
+     ],
+     "names": [
+      {
+       "on": "kar",
+       "x": 46.5,
+       "y": 45.0,
+       "poly": [
+        [
+         25.5,
+         71.1
+        ],
+        [
+         21.9,
+         71.1
+        ],
+        [
+         18.3,
+         70.6
+        ],
+        [
+         15.0,
+         69.4
+        ],
+        [
+         11.9,
+         67.5
+        ],
+        [
+         9.1,
+         65.3
+        ],
+        [
+         6.6,
+         62.5
+        ],
+        [
+         4.7,
+         59.2
+        ],
+        [
+         3.1,
+         55.6
+        ],
+        [
+         2.2,
+         51.9
+        ],
+        [
+         1.9,
+         48.1
+        ],
+        [
+         2.0,
+         44.2
+        ],
+        [
+         2.8,
+         40.3
+        ],
+        [
+         4.1,
+         36.7
+        ],
+        [
+         5.9,
+         33.1
+        ],
+        [
+         8.1,
+         30.0
+        ],
+        [
+         10.8,
+         27.2
+        ],
+        [
+         13.9,
+         24.7
+        ],
+        [
+         17.2,
+         23.1
+        ],
+        [
+         20.6,
+         21.9
+        ],
+        [
+         24.2,
+         21.4
+        ],
+        [
+         27.8,
+         21.4
+        ],
+        [
+         31.4,
+         21.9
+        ],
+        [
+         34.8,
+         23.3
+        ],
+        [
+         38.0,
+         25.0
+        ],
+        [
+         40.8,
+         27.2
+        ],
+        [
+         43.1,
+         30.3
+        ],
+        [
+         45.2,
+         33.3
+        ],
+        [
+         46.6,
+         36.9
+        ],
+        [
+         47.5,
+         40.6
+        ],
+        [
+         48.0,
+         44.4
+        ],
+        [
+         47.7,
+         48.3
+        ],
+        [
+         47.0,
+         52.2
+        ],
+        [
+         45.6,
+         56.1
+        ],
+        [
+         43.9,
+         59.4
+        ],
+        [
+         41.6,
+         62.5
+        ],
+        [
+         38.9,
+         65.3
+        ],
+        [
+         35.9,
+         67.8
+        ],
+        [
+         32.5,
+         69.4
+        ],
+        [
+         29.1,
+         70.6
+        ]
+       ]
+      },
+      {
+       "on": "fatty",
+       "x": 15.0,
+       "y": 34.0
+      }
+     ]
+    },
+    {
+     "roman": "Yeh fatty acids glycerol se judte hain, aur tel bankar beej mein jama ho jaate hain.",
+     "voice": "ये फ़ैटी एसिड्स ग्लिसरॉल से जुड़ते हैं, और तेल बनकर बीज में जमा हो जाते हैं।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 33,
+      "y": 53,
+      "scale": 1.0
+     },
+     "moves": [
+      {
+       "what": "Fatty acid",
+       "colour": "gold",
+       "label": "",
+       "points": [
+        [
+         14.0,
+         52.0
+        ],
+        [
+         56.0,
+         76.0
+        ]
+       ],
+       "count": 1,
+       "ms": 5082,
+       "loop": false,
+       "to": "tel ki boondein (neeche)",
+       "by": "",
+       "size": 1.06,
+       "how": "jama"
+      }
+     ],
+     "grows": [],
+     "fuses": [],
+     "reacts": [
+      {
+       "inputs": [
+        {
+         "what": "Glycerol",
+         "from": [
+          70.0,
+          61.0
+         ],
+         "came": "",
+         "road": [],
+         "size": 1.06
+        },
+        {
+         "what": "Fatty acid",
+         "from": [
+          15.0,
+          34.0
+         ],
+         "came": "Acetyl CoA se",
+         "road": []
+        },
+        {
+         "what": "Fatty acid",
+         "from": [
+          15.0,
+          34.0
+         ],
+         "came": "Acetyl CoA se",
+         "road": []
+        },
+        {
+         "what": "Fatty acid",
+         "from": [
+          15.0,
+          34.0
+         ],
+         "came": "Acetyl CoA se",
+         "road": []
+        }
+       ],
+       "at": [
+        14.0,
+        52.0
+       ],
+       "outputs": [
+        {
+         "what": "Fat molecule",
+         "to": [
+          46.0,
+          68.0
+         ],
+         "till": 2
+        }
+       ],
+       "label": "",
+       "ms": 4446,
+       "loop": false,
+       "leave": 2.0,
+       "size": 0.68
+      }
+     ],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "hush": true,
+     "about": [
+      "Fat molecule",
+      "Fatty acid",
+      "Glycerol"
+     ],
+     "names": [
+      {
+       "on": "fatty",
+       "x": 15.0,
+       "y": 34.0
+      },
+      {
+       "on": "glycerol",
+       "x": 70.0,
+       "y": 61.0
+      },
+      {
+       "on": "beej",
+       "x": 20.0,
+       "y": 5.0,
+       "poly": [
+        [
+         27.7,
+         0.0
+        ],
+        [
+         24.5,
+         1.4
+        ],
+        [
+         23.6,
+         0.0
+        ],
+        [
+         22.7,
+         1.4
+        ],
+        [
+         20.8,
+         1.4
+        ],
+        [
+         19.8,
+         0.0
+        ],
+        [
+         18.6,
+         0.0
+        ],
+        [
+         16.9,
+         1.9
+        ],
+        [
+         13.4,
+         1.7
+        ],
+        [
+         11.6,
+         4.4
+        ],
+        [
+         9.7,
+         5.6
+        ],
+        [
+         8.0,
+         5.0
+        ],
+        [
+         7.7,
+         3.3
+        ],
+        [
+         5.9,
+         3.6
+        ],
+        [
+         5.6,
+         1.7
+        ],
+        [
+         3.1,
+         4.4
+        ],
+        [
+         1.1,
+         8.1
+        ],
+        [
+         0.0,
+         8.6
+        ],
+        [
+         0.0,
+         14.2
+        ],
+        [
+         2.0,
+         14.7
+        ],
+        [
+         2.3,
+         16.9
+        ],
+        [
+         3.3,
+         17.2
+        ],
+        [
+         8.1,
+         14.4
+        ],
+        [
+         9.1,
+         13.1
+        ],
+        [
+         11.2,
+         12.5
+        ],
+        [
+         12.2,
+         10.8
+        ],
+        [
+         13.0,
+         11.7
+        ],
+        [
+         13.3,
+         11.4
+        ],
+        [
+         13.0,
+         9.7
+        ],
+        [
+         13.8,
+         8.6
+        ],
+        [
+         16.2,
+         9.4
+        ],
+        [
+         19.2,
+         6.9
+        ],
+        [
+         20.8,
+         6.9
+        ],
+        [
+         22.3,
+         4.7
+        ],
+        [
+         23.8,
+         5.6
+        ],
+        [
+         25.3,
+         5.3
+        ],
+        [
+         25.5,
+         3.1
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "roman": "Aur dekho, tel ka yeh glycerol bhi isi raaste ke DHAP se banta hai, jo PGAL ka saathi hai.",
+     "voice": "और देखो, तेल का ये ग्लिसरॉल भी इसी रास्ते के डी एच ए पी से बनता है, जो पी जी ए एल का साथी है।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 59,
+      "y": 44,
+      "scale": 1.25
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [
+      {
+       "inputs": [
+        {
+         "what": "DHAP",
+         "from": [
+          45,
+          31.5
+         ],
+         "came": "",
+         "road": []
+        },
+        {
+         "what": "G3P",
+         "from": [
+          45,
+          48.5
+         ],
+         "came": "",
+         "road": []
+        }
+       ],
+       "at": [
+        64,
+        40.0
+       ],
+       "outputs": [
+        {
+         "what": "Glycerol",
+         "to": [
+          83,
+          31.5
+         ],
+         "till": 0
+        },
+        {
+         "what": "G3P",
+         "to": [
+          83,
+          48.5
+         ],
+         "till": 0
+        }
+       ],
+       "label": "",
+       "ms": 3800,
+       "loop": false,
+       "leave": 2.5,
+       "size": 1.64,
+       "split": true
+      }
+     ],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "hush": true,
+     "about": [
+      "DHAP",
+      "G3P",
+      "Glycerol"
+     ],
+     "names": [
+      {
+       "on": "glycerol",
+       "x": 70.0,
+       "y": 61.0
+      },
+      {
+       "on": "DHAP",
+       "x": 70.0,
+       "y": 40.0
+      },
+      {
+       "on": "PGAL",
+       "x": 60.0,
+       "y": 40.0
+      }
+     ]
+    },
+    {
+     "roman": "Toh sugar se tel isliye bana, kyunki respiration ke raaste ne sugar ko acetyl CoA tak toda.",
+     "voice": "तो शुगर से तेल इसलिए बना, क्योंकि रेस्पिरेशन के रास्ते ने शुगर को एसिटाइल को-ए तक तोड़ा।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 45,
+      "y": 33,
+      "scale": 1.0
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [
+      {
+       "inputs": [
+        {
+         "what": "Sucrose",
+         "from": [
+          41.5,
+          15.5
+         ],
+         "came": "",
+         "road": [],
+         "breaks": true
+        },
+        {
+         "what": "CoA",
+         "from": [
+          41.5,
+          32.5
+         ],
+         "came": "cytoplasm se",
+         "road": [],
+         "n": 4
+        }
+       ],
+       "at": [
+        60.5,
+        24
+       ],
+       "outputs": [
+        {
+         "what": "Acetyl CoA",
+         "to": [
+          79.5,
+          9
+         ],
+         "n": 4
+        },
+        {
+         "what": "CO2",
+         "to": [
+          90,
+          9
+         ],
+         "till": 0,
+         "size": 1.34
+        },
+        {
+         "what": "CO2",
+         "to": [
+          79.5,
+          24.0
+         ],
+         "till": 0,
+         "size": 1.34
+        },
+        {
+         "what": "CO2",
+         "to": [
+          90,
+          24.0
+         ],
+         "till": 0,
+         "size": 1.34
+        },
+        {
+         "what": "CO2",
+         "to": [
+          79.5,
+          41.0
+         ],
+         "till": 0,
+         "size": 1.34
+        }
+       ],
+       "label": "",
+       "ms": 3800,
+       "loop": false,
+       "leave": 2.5,
+       "size": 0.7,
+       "split": true
+      }
+     ],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [
+      {
+       "kind": "glass",
+       "on": "acetyl"
+      }
+     ],
+     "voices": [],
+     "hush": true,
+     "about": [
+      "Acetyl CoA",
+      "CO2",
+      "Sucrose"
+     ],
+     "names": [
+      {
+       "on": "acetyl",
+       "x": 37.0,
+       "y": 36.0
+      }
+     ]
+    },
+    {
+     "roman": "Aur wahin se banana shuru hua.",
+     "voice": "और वहीं से बनाना शुरू हुआ।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 26,
+      "y": 37,
+      "scale": 1.25
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [
+      {
+       "inputs": [
+        {
+         "what": "Acetyl CoA",
+         "from": [
+          18.0,
+          36.0
+         ],
+         "came": "",
+         "road": [],
+         "n": 8
+        }
+       ],
+       "at": [
+        37.0,
+        36.0
+       ],
+       "outputs": [
+        {
+         "what": "Fatty acid",
+         "to": [
+          56.0,
+          27.5
+         ]
+        },
+        {
+         "what": "CoA",
+         "to": [
+          56.0,
+          44.5
+         ],
+         "n": 8
+        }
+       ],
+       "label": "",
+       "ms": 3800,
+       "loop": false,
+       "leave": 2.5,
+       "size": 0.7,
+       "split": true
+      }
+     ],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "hush": true,
+     "about": [
+      "Acetyl CoA",
+      "Fatty acid"
+     ]
+    }
+   ],
+   "frame": {
+    "things": [
+     [
+      19.8,
+      68.1,
+      38.0,
+      93.3
+     ]
+    ],
+    "subject": [
+     1.9,
+     11.7,
+     98.0,
+     93.3
+    ]
+   }
+  }
+ ],
+ "molecules": {
+  "Carbon atom": {
+   "tag": "C",
+   "name": "Carbon atom",
+   "note": "kaala gola, C; railway mein gaadi ki sawaari",
+   "parts": [
+    [
+     "a",
+     "C",
+     0.0,
+     0.0,
+     0.36
+    ]
+   ],
+   "from": "chhaya"
+  },
+  "Sucrose": {
+   "tag": "Sucrose",
+   "note": "do chhalle jude: ek glucose, ek fructose; patti se aane wali sugar",
+   "parts": [
+    [
+     "a",
+     "O",
+     -1.776,
+     0.038,
+     0.266
+    ],
+    [
+     "a",
+     "O",
+     -0.487,
+     -0.4,
+     0.268
+    ],
+    [
+     "b",
+     -1.349,
+     0.114,
+     -1.776,
+     0.038
+    ],
+    [
+     "b",
+     -0.927,
+     -0.423,
+     -0.487,
+     -0.4
+    ],
+    [
+     "a",
+     "C",
+     -1.349,
+     0.114,
+     0.3
+    ],
+    [
+     "b",
+     -0.927,
+     -0.423,
+     -1.349,
+     0.114
+    ],
+    [
+     "a",
+     "C",
+     -0.927,
+     -0.423,
+     0.301
+    ],
+    [
+     "a",
+     "O",
+     1.453,
+     1.207,
+     0.295
+    ],
+    [
+     "b",
+     1.235,
+     0.753,
+     1.453,
+     1.207
+    ],
+    [
+     "b",
+     -1.349,
+     0.114,
+     -1.633,
+     0.102
+    ],
+    [
+     "a",
+     "O",
+     2.128,
+     0.165,
+     0.305
+    ],
+    [
+     "b",
+     1.484,
+     0.139,
+     2.128,
+     0.165
+    ],
+    [
+     "a",
+     "O",
+     1.921,
+     -1.076,
+     0.306
+    ],
+    [
+     "a",
+     "C",
+     1.484,
+     0.139,
+     0.316
+    ],
+    [
+     "b",
+     -0.691,
+     -0.371,
+     -0.927,
+     -0.423
+    ],
+    [
+     "b",
+     1.484,
+     0.139,
+     1.235,
+     0.753
+    ],
+    [
+     "b",
+     1.32,
+     -0.974,
+     1.921,
+     -1.076
+    ],
+    [
+     "b",
+     1.235,
+     0.753,
+     0.545,
+     0.752
+    ],
+    [
+     "a",
+     "C",
+     0.545,
+     0.752,
+     0.325
+    ],
+    [
+     "a",
+     "C",
+     1.235,
+     0.753,
+     0.326
+    ],
+    [
+     "a",
+     "C",
+     1.32,
+     -0.974,
+     0.326
+    ],
+    [
+     "b",
+     0.545,
+     0.752,
+     0.292,
+     0.103
+    ],
+    [
+     "b",
+     1.254,
+     -0.336,
+     1.484,
+     0.139
+    ],
+    [
+     "a",
+     "C",
+     0.292,
+     0.103,
+     0.329
+    ],
+    [
+     "a",
+     "C",
+     -1.633,
+     0.102,
+     0.331
+    ],
+    [
+     "b",
+     1.254,
+     -0.336,
+     1.32,
+     -0.974
+    ],
+    [
+     "b",
+     -0.316,
+     0.14,
+     0.292,
+     0.103
+    ],
+    [
+     "a",
+     "C",
+     -0.691,
+     -0.371,
+     0.334
+    ],
+    [
+     "b",
+     -0.691,
+     -0.371,
+     -0.316,
+     0.14
+    ],
+    [
+     "b",
+     0.545,
+     0.752,
+     0.343,
+     1.137
+    ],
+    [
+     "b",
+     -1.714,
+     0.729,
+     -1.633,
+     0.102
+    ],
+    [
+     "a",
+     "O",
+     -0.316,
+     0.14,
+     0.327
+    ],
+    [
+     "b",
+     0.292,
+     0.103,
+     0.648,
+     -0.238
+    ],
+    [
+     "a",
+     "C",
+     1.254,
+     -0.336,
+     0.339
+    ],
+    [
+     "b",
+     -0.691,
+     -0.371,
+     -0.432,
+     -0.964
+    ],
+    [
+     "b",
+     -1.633,
+     0.102,
+     -1.24,
+     -0.249
+    ],
+    [
+     "b",
+     -1.24,
+     -0.249,
+     -0.691,
+     -0.371
+    ],
+    [
+     "a",
+     "O",
+     -1.182,
+     1.084,
+     0.331
+    ],
+    [
+     "b",
+     -1.182,
+     1.084,
+     -1.714,
+     0.729
+    ],
+    [
+     "b",
+     0.648,
+     -0.238,
+     1.254,
+     -0.336
+    ],
+    [
+     "a",
+     "C",
+     -1.714,
+     0.729,
+     0.345
+    ],
+    [
+     "a",
+     "C",
+     -0.432,
+     -0.964,
+     0.346
+    ],
+    [
+     "b",
+     -0.432,
+     -0.964,
+     -0.875,
+     -1.433
+    ],
+    [
+     "a",
+     "O",
+     -0.875,
+     -1.433,
+     0.335
+    ],
+    [
+     "a",
+     "O",
+     0.648,
+     -0.238,
+     0.337
+    ],
+    [
+     "a",
+     "O",
+     0.343,
+     1.137,
+     0.338
+    ],
+    [
+     "a",
+     "O",
+     -1.24,
+     -0.249,
+     0.339
+    ]
+   ],
+   "smiles": "OC[C@H]1O[C@@](CO)(O[C@H]2O[C@H](CO)[C@@H](O)[C@H](O)[C@H]2O)[C@@H](O)[C@@H]1O",
+   "formula": "C12H22O11",
+   "drawn_from": "RDKit ETKDGv3 (seed 7) + MMFF, longest spread across",
+   "from": "chhaya"
+  },
+  "Starch": {
+   "tag": "Starch",
+   "note": "glucose ke motiyon ki lambi maala; film mein uska chhota tukda: teen glucose jude",
+   "parts": [
+    [
+     "a",
+     "O",
+     2.165,
+     0.308,
+     0.266
+    ],
+    [
+     "b",
+     1.96,
+     -0.074,
+     2.165,
+     0.308
+    ],
+    [
+     "a",
+     "C",
+     -0.428,
+     -0.74,
+     0.286
+    ],
+    [
+     "b",
+     -0.428,
+     -0.74,
+     -0.405,
+     -1.341
+    ],
+    [
+     "a",
+     "C",
+     1.96,
+     -0.074,
+     0.29
+    ],
+    [
+     "a",
+     "O",
+     -3.057,
+     0.753,
+     0.281
+    ],
+    [
+     "b",
+     -2.59,
+     0.319,
+     -3.057,
+     0.753
+    ],
+    [
+     "a",
+     "O",
+     -0.405,
+     -1.341,
+     0.283
+    ],
+    [
+     "b",
+     -0.203,
+     -0.281,
+     -0.428,
+     -0.74
+    ],
+    [
+     "a",
+     "C",
+     -2.59,
+     0.319,
+     0.294
+    ],
+    [
+     "b",
+     -2.59,
+     0.319,
+     -1.965,
+     0.619
+    ],
+    [
+     "a",
+     "C",
+     -1.965,
+     0.619,
+     0.294
+    ],
+    [
+     "b",
+     2.505,
+     -0.37,
+     1.96,
+     -0.074
+    ],
+    [
+     "b",
+     -1.965,
+     0.619,
+     -1.5,
+     0.191
+    ],
+    [
+     "b",
+     1.96,
+     -0.074,
+     1.591,
+     0.298
+    ],
+    [
+     "a",
+     "O",
+     -1.5,
+     0.191,
+     0.288
+    ],
+    [
+     "a",
+     "O",
+     3.173,
+     0.518,
+     0.289
+    ],
+    [
+     "b",
+     -1.909,
+     1.203,
+     -1.965,
+     0.619
+    ],
+    [
+     "a",
+     "C",
+     2.505,
+     -0.37,
+     0.3
+    ],
+    [
+     "a",
+     "C",
+     -0.203,
+     -0.281,
+     0.3
+    ],
+    [
+     "b",
+     -0.203,
+     -0.281,
+     0.439,
+     -0.37
+    ],
+    [
+     "a",
+     "O",
+     0.439,
+     -0.37,
+     0.292
+    ],
+    [
+     "b",
+     -2.716,
+     -0.065,
+     -2.59,
+     0.319
+    ],
+    [
+     "a",
+     "C",
+     1.591,
+     0.298,
+     0.305
+    ],
+    [
+     "b",
+     2.865,
+     0.107,
+     3.173,
+     0.518
+    ],
+    [
+     "b",
+     2.865,
+     0.107,
+     2.505,
+     -0.37
+    ],
+    [
+     "a",
+     "C",
+     -1.909,
+     1.203,
+     0.306
+    ],
+    [
+     "b",
+     2.505,
+     -0.37,
+     2.312,
+     -0.848
+    ],
+    [
+     "b",
+     -1.5,
+     0.191,
+     -1.586,
+     -0.125
+    ],
+    [
+     "b",
+     1.591,
+     0.298,
+     2.004,
+     0.742
+    ],
+    [
+     "b",
+     -0.532,
+     -0.306,
+     -0.203,
+     -0.281
+    ],
+    [
+     "b",
+     0.439,
+     -0.37,
+     0.68,
+     -0.073
+    ],
+    [
+     "b",
+     1.323,
+     -0.113,
+     1.591,
+     0.298
+    ],
+    [
+     "a",
+     "C",
+     2.865,
+     0.107,
+     0.311
+    ],
+    [
+     "a",
+     "C",
+     -2.716,
+     -0.065,
+     0.311
+    ],
+    [
+     "a",
+     "O",
+     2.312,
+     -0.848,
+     0.301
+    ],
+    [
+     "b",
+     -2.185,
+     -0.475,
+     -2.716,
+     -0.065
+    ],
+    [
+     "a",
+     "C",
+     2.004,
+     0.742,
+     0.315
+    ],
+    [
+     "b",
+     -1.989,
+     1.126,
+     -1.909,
+     1.203
+    ],
+    [
+     "b",
+     -1.586,
+     -0.125,
+     -2.185,
+     -0.475
+    ],
+    [
+     "a",
+     "C",
+     -2.185,
+     -0.475,
+     0.316
+    ],
+    [
+     "a",
+     "C",
+     -1.586,
+     -0.125,
+     0.316
+    ],
+    [
+     "b",
+     -1.586,
+     -0.125,
+     -1.12,
+     -0.569
+    ],
+    [
+     "b",
+     2.492,
+     0.427,
+     2.865,
+     0.107
+    ],
+    [
+     "a",
+     "O",
+     1.323,
+     -0.113,
+     0.307
+    ],
+    [
+     "b",
+     0.68,
+     -0.073,
+     1.323,
+     -0.113
+    ],
+    [
+     "a",
+     "O",
+     -1.12,
+     -0.569,
+     0.307
+    ],
+    [
+     "a",
+     "C",
+     0.68,
+     -0.073,
+     0.318
+    ],
+    [
+     "b",
+     -1.12,
+     -0.569,
+     -0.532,
+     -0.306
+    ],
+    [
+     "b",
+     -2.716,
+     -0.065,
+     -2.848,
+     0.324
+    ],
+    [
+     "a",
+     "C",
+     -0.532,
+     -0.306,
+     0.319
+    ],
+    [
+     "b",
+     2.004,
+     0.742,
+     2.492,
+     0.427
+    ],
+    [
+     "b",
+     2.004,
+     0.742,
+     1.675,
+     1.091
+    ],
+    [
+     "a",
+     "O",
+     2.492,
+     0.427,
+     0.313
+    ],
+    [
+     "b",
+     -2.185,
+     -0.475,
+     -2.291,
+     -0.753
+    ],
+    [
+     "a",
+     "O",
+     -1.989,
+     1.126,
+     0.314
+    ],
+    [
+     "b",
+     -0.159,
+     -0.658,
+     -0.532,
+     -0.306
+    ],
+    [
+     "a",
+     "O",
+     -2.848,
+     0.324,
+     0.316
+    ],
+    [
+     "b",
+     0.68,
+     -0.073,
+     0.464,
+     -0.37
+    ],
+    [
+     "a",
+     "O",
+     -0.105,
+     -1.281,
+     0.318
+    ],
+    [
+     "a",
+     "C",
+     1.675,
+     1.091,
+     0.331
+    ],
+    [
+     "b",
+     -0.159,
+     -0.658,
+     -0.105,
+     -1.281
+    ],
+    [
+     "a",
+     "O",
+     -2.291,
+     -0.753,
+     0.322
+    ],
+    [
+     "a",
+     "C",
+     -0.159,
+     -0.658,
+     0.334
+    ],
+    [
+     "b",
+     0.464,
+     -0.37,
+     -0.159,
+     -0.658
+    ],
+    [
+     "a",
+     "C",
+     0.464,
+     -0.37,
+     0.336
+    ],
+    [
+     "b",
+     1.675,
+     1.091,
+     1.506,
+     0.703
+    ],
+    [
+     "b",
+     0.464,
+     -0.37,
+     0.434,
+     0.083
+    ],
+    [
+     "a",
+     "O",
+     1.506,
+     0.703,
+     0.334
+    ],
+    [
+     "a",
+     "O",
+     0.434,
+     0.083,
+     0.339
+    ]
+   ],
+   "smiles": "OCC1OC(OC2C(CO)OC(OC3C(CO)OC(O)C(O)C3O)C(O)C2O)C(O)C(O)C1O",
+   "formula": "C18H32O16",
+   "drawn_from": "RDKit ETKDGv3 (seed 7) + MMFF, longest spread across",
+   "from": "chhaya"
+  },
+  "DHAP": {
+   "tag": "DHAP",
+   "note": "Dihydroxyacetone phosphate: teen carbon, beech mein C=O, sire par phosphate tag",
+   "parts": [
+    [
+     "a",
+     "O",
+     1.263,
+     0.267,
+     0.266
+    ],
+    [
+     "a",
+     "O",
+     0.293,
+     -0.251,
+     0.285
+    ],
+    [
+     "b",
+     0.886,
+     0.025,
+     1.263,
+     0.267
+    ],
+    [
+     "b",
+     0.293,
+     -0.251,
+     0.886,
+     0.025
+    ],
+    [
+     "a",
+     "O",
+     -1.193,
+     -0.576,
+     0.299
+    ],
+    [
+     "b",
+     -0.129,
+     -0.517,
+     0.293,
+     -0.251
+    ],
+    [
+     "b",
+     -0.751,
+     -0.256,
+     -1.193,
+     -0.576
+    ],
+    [
+     "a",
+     "C",
+     -0.751,
+     -0.256,
+     0.317
+    ],
+    [
+     "a",
+     "P",
+     0.886,
+     0.025,
+     0.395
+    ],
+    [
+     "b",
+     -0.813,
+     0.425,
+     -0.751,
+     -0.256
+    ],
+    [
+     "a",
+     "O",
+     -1.426,
+     0.608,
+     0.308
+    ],
+    [
+     "b",
+     -1.426,
+     0.608,
+     -0.813,
+     0.425
+    ],
+    [
+     "a",
+     "C",
+     -0.813,
+     0.425,
+     0.32
+    ],
+    [
+     "b",
+     -0.751,
+     -0.256,
+     -0.129,
+     -0.517
+    ],
+    [
+     "a",
+     "C",
+     -0.129,
+     -0.517,
+     0.325
+    ],
+    [
+     "b",
+     0.886,
+     0.025,
+     0.658,
+     0.64
+    ],
+    [
+     "b",
+     0.886,
+     0.025,
+     1.211,
+     -0.364
+    ],
+    [
+     "a",
+     "O",
+     0.658,
+     0.64,
+     0.328
+    ],
+    [
+     "a",
+     "O",
+     1.211,
+     -0.364,
+     0.339
+    ]
+   ],
+   "smiles": "OCC(=O)COP(=O)(O)O",
+   "formula": "C3H7O6P",
+   "drawn_from": "RDKit ETKDGv3 (seed 7) + MMFF, longest spread across",
+   "from": "chhaya"
+  },
+  "Acetyl CoA": {
+   "tag": "Acetyl CoA",
+   "note": "do carbon ka acetyl tukda, CoA ke lambe hathe ke sire par",
+   "parts": [
+    [
+     "b",
+     -1.229,
+     -1.001,
+     -1.341,
+     -0.563
+    ],
+    [
+     "b",
+     -1.341,
+     -0.563,
+     -1.664,
+     -0.881
+    ],
+    [
+     "b",
+     -1.341,
+     -0.563,
+     -0.895,
+     -0.447
+    ],
+    [
+     "b",
+     -0.895,
+     -0.447,
+     -0.607,
+     -0.779
+    ],
+    [
+     "b",
+     -0.607,
+     -0.779,
+     -0.146,
+     -0.757
+    ],
+    [
+     "b",
+     -0.146,
+     -0.757,
+     -0.175,
+     -1.201
+    ],
+    [
+     "b",
+     -0.146,
+     -0.757,
+     -0.12,
+     -0.303
+    ],
+    [
+     "b",
+     -0.146,
+     -0.757,
+     0.31,
+     -0.842
+    ],
+    [
+     "b",
+     0.31,
+     -0.842,
+     0.698,
+     -0.589
+    ],
+    [
+     "b",
+     0.698,
+     -0.589,
+     0.894,
+     -0.986
+    ],
+    [
+     "b",
+     0.698,
+     -0.589,
+     0.499,
+     -0.178
+    ],
+    [
+     "b",
+     0.698,
+     -0.589,
+     1.134,
+     -0.436
+    ],
+    [
+     "b",
+     1.134,
+     -0.436,
+     1.272,
+     -0.024
+    ],
+    [
+     "b",
+     1.272,
+     -0.024,
+     1.732,
+     0.054
+    ],
+    [
+     "b",
+     1.732,
+     0.054,
+     1.915,
+     0.465
+    ],
+    [
+     "b",
+     1.915,
+     0.465,
+     2.363,
+     0.416
+    ],
+    [
+     "b",
+     2.363,
+     0.416,
+     2.662,
+     0.751
+    ],
+    [
+     "b",
+     2.662,
+     0.751,
+     2.57,
+     1.191
+    ],
+    [
+     "b",
+     2.57,
+     1.191,
+     2.959,
+     1.417
+    ],
+    [
+     "b",
+     2.959,
+     1.417,
+     3.293,
+     1.115
+    ],
+    [
+     "b",
+     3.293,
+     1.115,
+     3.741,
+     1.163
+    ],
+    [
+     "b",
+     3.741,
+     1.163,
+     3.924,
+     1.574
+    ],
+    [
+     "b",
+     3.741,
+     1.163,
+     4.005,
+     0.799
+    ],
+    [
+     "b",
+     4.005,
+     0.799,
+     3.823,
+     0.387
+    ],
+    [
+     "b",
+     3.823,
+     0.387,
+     3.375,
+     0.34
+    ],
+    [
+     "b",
+     3.375,
+     0.34,
+     3.111,
+     0.704
+    ],
+    [
+     "b",
+     2.363,
+     0.416,
+     2.455,
+     -0.023
+    ],
+    [
+     "b",
+     2.455,
+     -0.023,
+     2.866,
+     -0.207
+    ],
+    [
+     "b",
+     2.455,
+     -0.023,
+     2.064,
+     -0.249
+    ],
+    [
+     "b",
+     2.064,
+     -0.249,
+     2.017,
+     -0.696
+    ],
+    [
+     "b",
+     2.017,
+     -0.696,
+     2.382,
+     -0.96
+    ],
+    [
+     "b",
+     2.382,
+     -0.96,
+     2.746,
+     -1.224
+    ],
+    [
+     "b",
+     2.382,
+     -0.96,
+     2.118,
+     -1.325
+    ],
+    [
+     "b",
+     2.382,
+     -0.96,
+     2.646,
+     -0.596
+    ],
+    [
+     "b",
+     -1.341,
+     -0.563,
+     -1.654,
+     -0.247
+    ],
+    [
+     "b",
+     -1.654,
+     -0.247,
+     -1.532,
+     0.183
+    ],
+    [
+     "b",
+     -1.654,
+     -0.247,
+     -2.091,
+     -0.356
+    ],
+    [
+     "b",
+     -2.091,
+     -0.356,
+     -2.22,
+     -0.789
+    ],
+    [
+     "b",
+     -2.091,
+     -0.356,
+     -2.398,
+     -0.029
+    ],
+    [
+     "b",
+     -2.398,
+     -0.029,
+     -2.836,
+     -0.125
+    ],
+    [
+     "b",
+     -2.836,
+     -0.125,
+     -3.136,
+     0.209
+    ],
+    [
+     "b",
+     -3.136,
+     0.209,
+     -3.575,
+     0.117
+    ],
+    [
+     "b",
+     -3.575,
+     0.117,
+     -3.715,
+     -0.311
+    ],
+    [
+     "b",
+     -3.575,
+     0.117,
+     -3.875,
+     0.451
+    ],
+    [
+     "b",
+     -3.875,
+     0.451,
+     -4.315,
+     0.358
+    ],
+    [
+     "b",
+     -4.315,
+     0.358,
+     -4.616,
+     0.693
+    ],
+    [
+     "b",
+     -4.616,
+     0.693,
+     -5.056,
+     0.599
+    ],
+    [
+     "b",
+     -5.056,
+     0.599,
+     -5.357,
+     0.933
+    ],
+    [
+     "b",
+     -5.357,
+     0.933,
+     -5.797,
+     0.839
+    ],
+    [
+     "b",
+     -5.357,
+     0.933,
+     -5.219,
+     1.361
+    ],
+    [
+     "b",
+     2.064,
+     -0.249,
+     1.732,
+     0.054
+    ],
+    [
+     "b",
+     3.111,
+     0.704,
+     2.662,
+     0.751
+    ],
+    [
+     "b",
+     3.111,
+     0.704,
+     3.293,
+     1.115
+    ],
+    [
+     "a",
+     "C",
+     -1.229,
+     -1.001,
+     0.313
+    ],
+    [
+     "a",
+     "C",
+     -1.341,
+     -0.563,
+     0.313
+    ],
+    [
+     "a",
+     "C",
+     -1.664,
+     -0.881,
+     0.313
+    ],
+    [
+     "a",
+     "C",
+     -0.895,
+     -0.447,
+     0.313
+    ],
+    [
+     "a",
+     "O",
+     -0.607,
+     -0.779,
+     0.302
+    ],
+    [
+     "a",
+     "P",
+     -0.146,
+     -0.757,
+     0.389
+    ],
+    [
+     "a",
+     "O",
+     -0.175,
+     -1.201,
+     0.302
+    ],
+    [
+     "a",
+     "O",
+     -0.12,
+     -0.303,
+     0.302
+    ],
+    [
+     "a",
+     "O",
+     0.31,
+     -0.842,
+     0.302
+    ],
+    [
+     "a",
+     "P",
+     0.698,
+     -0.589,
+     0.389
+    ],
+    [
+     "a",
+     "O",
+     0.894,
+     -0.986,
+     0.302
+    ],
+    [
+     "a",
+     "O",
+     0.499,
+     -0.178,
+     0.302
+    ],
+    [
+     "a",
+     "O",
+     1.134,
+     -0.436,
+     0.302
+    ],
+    [
+     "a",
+     "C",
+     1.272,
+     -0.024,
+     0.313
+    ],
+    [
+     "a",
+     "C",
+     1.732,
+     0.054,
+     0.313
+    ],
+    [
+     "a",
+     "O",
+     1.915,
+     0.465,
+     0.302
+    ],
+    [
+     "a",
+     "C",
+     2.363,
+     0.416,
+     0.313
+    ],
+    [
+     "a",
+     "N",
+     2.662,
+     0.751,
+     0.302
+    ],
+    [
+     "a",
+     "C",
+     2.57,
+     1.191,
+     0.313
+    ],
+    [
+     "a",
+     "N",
+     2.959,
+     1.417,
+     0.302
+    ],
+    [
+     "a",
+     "C",
+     3.293,
+     1.115,
+     0.313
+    ],
+    [
+     "a",
+     "C",
+     3.741,
+     1.163,
+     0.313
+    ],
+    [
+     "a",
+     "N",
+     3.924,
+     1.574,
+     0.302
+    ],
+    [
+     "a",
+     "N",
+     4.005,
+     0.799,
+     0.302
+    ],
+    [
+     "a",
+     "C",
+     3.823,
+     0.387,
+     0.313
+    ],
+    [
+     "a",
+     "N",
+     3.375,
+     0.34,
+     0.302
+    ],
+    [
+     "a",
+     "C",
+     3.111,
+     0.704,
+     0.313
+    ],
+    [
+     "a",
+     "C",
+     2.455,
+     -0.023,
+     0.313
+    ],
+    [
+     "a",
+     "O",
+     2.866,
+     -0.207,
+     0.302
+    ],
+    [
+     "a",
+     "C",
+     2.064,
+     -0.249,
+     0.313
+    ],
+    [
+     "a",
+     "O",
+     2.017,
+     -0.696,
+     0.302
+    ],
+    [
+     "a",
+     "P",
+     2.382,
+     -0.96,
+     0.389
+    ],
+    [
+     "a",
+     "O",
+     2.746,
+     -1.224,
+     0.302
+    ],
+    [
+     "a",
+     "O",
+     2.118,
+     -1.325,
+     0.302
+    ],
+    [
+     "a",
+     "O",
+     2.646,
+     -0.596,
+     0.302
+    ],
+    [
+     "a",
+     "C",
+     -1.654,
+     -0.247,
+     0.313
+    ],
+    [
+     "a",
+     "O",
+     -1.532,
+     0.183,
+     0.302
+    ],
+    [
+     "a",
+     "C",
+     -2.091,
+     -0.356,
+     0.313
+    ],
+    [
+     "a",
+     "O",
+     -2.22,
+     -0.789,
+     0.302
+    ],
+    [
+     "a",
+     "N",
+     -2.398,
+     -0.029,
+     0.302
+    ],
+    [
+     "a",
+     "C",
+     -2.836,
+     -0.125,
+     0.313
+    ],
+    [
+     "a",
+     "C",
+     -3.136,
+     0.209,
+     0.313
+    ],
+    [
+     "a",
+     "C",
+     -3.575,
+     0.117,
+     0.313
+    ],
+    [
+     "a",
+     "O",
+     -3.715,
+     -0.311,
+     0.302
+    ],
+    [
+     "a",
+     "N",
+     -3.875,
+     0.451,
+     0.302
+    ],
+    [
+     "a",
+     "C",
+     -4.315,
+     0.358,
+     0.313
+    ],
+    [
+     "a",
+     "C",
+     -4.616,
+     0.693,
+     0.313
+    ],
+    [
+     "a",
+     "S",
+     -5.056,
+     0.599,
+     0.389
+    ],
+    [
+     "a",
+     "C",
+     -5.357,
+     0.933,
+     0.313
+    ],
+    [
+     "a",
+     "C",
+     -5.797,
+     0.839,
+     0.313
+    ],
+    [
+     "a",
+     "O",
+     -5.219,
+     1.361,
+     0.302
+    ]
+   ],
+   "smiles": "CC(C)(COP(=O)(O)OP(=O)(O)OCC1OC(n2cnc3c(N)ncnc32)C(O)C1OP(=O)(O)O)C(O)C(=O)NCCC(=O)NCCSC(C)=O",
+   "formula": "C23H38N7O17P3S",
+   "drawn_from": "RDKit 2D depiction, laid flat (a long chain)",
+   "from": "chhaya"
+  },
+  "CoA": {
+   "tag": "CoA",
+   "note": "coenzyme A: lamba sahayak molecule, sire par SH ka hook",
+   "parts": [
+    [
+     "b",
+     -1.624,
+     -0.841,
+     -1.709,
+     -0.396
+    ],
+    [
+     "b",
+     -1.709,
+     -0.396,
+     -2.051,
+     -0.694
+    ],
+    [
+     "b",
+     -1.709,
+     -0.396,
+     -1.257,
+     -0.307
+    ],
+    [
+     "b",
+     -1.257,
+     -0.307,
+     -0.989,
+     -0.656
+    ],
+    [
+     "b",
+     -0.989,
+     -0.656,
+     -0.528,
+     -0.661
+    ],
+    [
+     "b",
+     -0.528,
+     -0.661,
+     -0.583,
+     -1.103
+    ],
+    [
+     "b",
+     -0.528,
+     -0.661,
+     -0.474,
+     -0.209
+    ],
+    [
+     "b",
+     -0.528,
+     -0.661,
+     -0.078,
+     -0.773
+    ],
+    [
+     "b",
+     -0.078,
+     -0.773,
+     0.325,
+     -0.544
+    ],
+    [
+     "b",
+     0.325,
+     -0.544,
+     0.497,
+     -0.953
+    ],
+    [
+     "b",
+     0.325,
+     -0.544,
+     0.151,
+     -0.122
+    ],
+    [
+     "b",
+     0.325,
+     -0.544,
+     0.769,
+     -0.417
+    ],
+    [
+     "b",
+     0.769,
+     -0.417,
+     0.932,
+     -0.014
+    ],
+    [
+     "b",
+     0.932,
+     -0.014,
+     1.395,
+     0.036
+    ],
+    [
+     "b",
+     1.395,
+     0.036,
+     1.603,
+     0.435
+    ],
+    [
+     "b",
+     1.603,
+     0.435,
+     2.047,
+     0.36
+    ],
+    [
+     "b",
+     2.047,
+     0.36,
+     2.366,
+     0.676
+    ],
+    [
+     "b",
+     2.366,
+     0.676,
+     2.3,
+     1.121
+    ],
+    [
+     "b",
+     2.3,
+     1.121,
+     2.702,
+     1.323
+    ],
+    [
+     "b",
+     2.702,
+     1.323,
+     3.017,
+     1.002
+    ],
+    [
+     "b",
+     3.017,
+     1.002,
+     3.467,
+     1.023
+    ],
+    [
+     "b",
+     3.467,
+     1.023,
+     3.674,
+     1.422
+    ],
+    [
+     "b",
+     3.467,
+     1.023,
+     3.709,
+     0.643
+    ],
+    [
+     "b",
+     3.709,
+     0.643,
+     3.503,
+     0.244
+    ],
+    [
+     "b",
+     3.503,
+     0.244,
+     3.052,
+     0.223
+    ],
+    [
+     "b",
+     3.052,
+     0.223,
+     2.811,
+     0.603
+    ],
+    [
+     "b",
+     2.047,
+     0.36,
+     2.112,
+     -0.084
+    ],
+    [
+     "b",
+     2.112,
+     -0.084,
+     2.512,
+     -0.293
+    ],
+    [
+     "b",
+     2.112,
+     -0.084,
+     1.709,
+     -0.286
+    ],
+    [
+     "b",
+     1.709,
+     -0.286,
+     1.635,
+     -0.73
+    ],
+    [
+     "b",
+     1.635,
+     -0.73,
+     1.983,
+     -1.015
+    ],
+    [
+     "b",
+     1.983,
+     -1.015,
+     2.331,
+     -1.301
+    ],
+    [
+     "b",
+     1.983,
+     -1.015,
+     1.698,
+     -1.363
+    ],
+    [
+     "b",
+     1.983,
+     -1.015,
+     2.269,
+     -0.667
+    ],
+    [
+     "b",
+     -1.709,
+     -0.396,
+     -2.002,
+     -0.062
+    ],
+    [
+     "b",
+     -2.002,
+     -0.062,
+     -1.855,
+     0.36
+    ],
+    [
+     "b",
+     -2.002,
+     -0.062,
+     -2.446,
+     -0.145
+    ],
+    [
+     "b",
+     -2.446,
+     -0.145,
+     -2.6,
+     -0.569
+    ],
+    [
+     "b",
+     -2.446,
+     -0.145,
+     -2.732,
+     0.2
+    ],
+    [
+     "b",
+     -2.732,
+     0.2,
+     -3.175,
+     0.13
+    ],
+    [
+     "b",
+     -3.175,
+     0.13,
+     -3.455,
+     0.482
+    ],
+    [
+     "b",
+     -3.455,
+     0.482,
+     -3.898,
+     0.416
+    ],
+    [
+     "b",
+     -3.898,
+     0.416,
+     -4.063,
+     -0.003
+    ],
+    [
+     "b",
+     -3.898,
+     0.416,
+     -4.178,
+     0.768
+    ],
+    [
+     "b",
+     -4.178,
+     0.768,
+     -4.623,
+     0.701
+    ],
+    [
+     "b",
+     -4.623,
+     0.701,
+     -4.903,
+     1.053
+    ],
+    [
+     "b",
+     -4.903,
+     1.053,
+     -5.348,
+     0.986
+    ],
+    [
+     "b",
+     1.709,
+     -0.286,
+     1.395,
+     0.036
+    ],
+    [
+     "b",
+     2.811,
+     0.603,
+     2.366,
+     0.676
+    ],
+    [
+     "b",
+     2.811,
+     0.603,
+     3.017,
+     1.002
+    ],
+    [
+     "a",
+     "C",
+     -1.624,
+     -0.841,
+     0.313
+    ],
+    [
+     "a",
+     "C",
+     -1.709,
+     -0.396,
+     0.313
+    ],
+    [
+     "a",
+     "C",
+     -2.051,
+     -0.694,
+     0.313
+    ],
+    [
+     "a",
+     "C",
+     -1.257,
+     -0.307,
+     0.313
+    ],
+    [
+     "a",
+     "O",
+     -0.989,
+     -0.656,
+     0.302
+    ],
+    [
+     "a",
+     "P",
+     -0.528,
+     -0.661,
+     0.389
+    ],
+    [
+     "a",
+     "O",
+     -0.583,
+     -1.103,
+     0.302
+    ],
+    [
+     "a",
+     "O",
+     -0.474,
+     -0.209,
+     0.302
+    ],
+    [
+     "a",
+     "O",
+     -0.078,
+     -0.773,
+     0.302
+    ],
+    [
+     "a",
+     "P",
+     0.325,
+     -0.544,
+     0.389
+    ],
+    [
+     "a",
+     "O",
+     0.497,
+     -0.953,
+     0.302
+    ],
+    [
+     "a",
+     "O",
+     0.151,
+     -0.122,
+     0.302
+    ],
+    [
+     "a",
+     "O",
+     0.769,
+     -0.417,
+     0.302
+    ],
+    [
+     "a",
+     "C",
+     0.932,
+     -0.014,
+     0.313
+    ],
+    [
+     "a",
+     "C",
+     1.395,
+     0.036,
+     0.313
+    ],
+    [
+     "a",
+     "O",
+     1.603,
+     0.435,
+     0.302
+    ],
+    [
+     "a",
+     "C",
+     2.047,
+     0.36,
+     0.313
+    ],
+    [
+     "a",
+     "N",
+     2.366,
+     0.676,
+     0.302
+    ],
+    [
+     "a",
+     "C",
+     2.3,
+     1.121,
+     0.313
+    ],
+    [
+     "a",
+     "N",
+     2.702,
+     1.323,
+     0.302
+    ],
+    [
+     "a",
+     "C",
+     3.017,
+     1.002,
+     0.313
+    ],
+    [
+     "a",
+     "C",
+     3.467,
+     1.023,
+     0.313
+    ],
+    [
+     "a",
+     "N",
+     3.674,
+     1.422,
+     0.302
+    ],
+    [
+     "a",
+     "N",
+     3.709,
+     0.643,
+     0.302
+    ],
+    [
+     "a",
+     "C",
+     3.503,
+     0.244,
+     0.313
+    ],
+    [
+     "a",
+     "N",
+     3.052,
+     0.223,
+     0.302
+    ],
+    [
+     "a",
+     "C",
+     2.811,
+     0.603,
+     0.313
+    ],
+    [
+     "a",
+     "C",
+     2.112,
+     -0.084,
+     0.313
+    ],
+    [
+     "a",
+     "O",
+     2.512,
+     -0.293,
+     0.302
+    ],
+    [
+     "a",
+     "C",
+     1.709,
+     -0.286,
+     0.313
+    ],
+    [
+     "a",
+     "O",
+     1.635,
+     -0.73,
+     0.302
+    ],
+    [
+     "a",
+     "P",
+     1.983,
+     -1.015,
+     0.389
+    ],
+    [
+     "a",
+     "O",
+     2.331,
+     -1.301,
+     0.302
+    ],
+    [
+     "a",
+     "O",
+     1.698,
+     -1.363,
+     0.302
+    ],
+    [
+     "a",
+     "O",
+     2.269,
+     -0.667,
+     0.302
+    ],
+    [
+     "a",
+     "C",
+     -2.002,
+     -0.062,
+     0.313
+    ],
+    [
+     "a",
+     "O",
+     -1.855,
+     0.36,
+     0.302
+    ],
+    [
+     "a",
+     "C",
+     -2.446,
+     -0.145,
+     0.313
+    ],
+    [
+     "a",
+     "O",
+     -2.6,
+     -0.569,
+     0.302
+    ],
+    [
+     "a",
+     "N",
+     -2.732,
+     0.2,
+     0.302
+    ],
+    [
+     "a",
+     "C",
+     -3.175,
+     0.13,
+     0.313
+    ],
+    [
+     "a",
+     "C",
+     -3.455,
+     0.482,
+     0.313
+    ],
+    [
+     "a",
+     "C",
+     -3.898,
+     0.416,
+     0.313
+    ],
+    [
+     "a",
+     "O",
+     -4.063,
+     -0.003,
+     0.302
+    ],
+    [
+     "a",
+     "N",
+     -4.178,
+     0.768,
+     0.302
+    ],
+    [
+     "a",
+     "C",
+     -4.623,
+     0.701,
+     0.313
+    ],
+    [
+     "a",
+     "C",
+     -4.903,
+     1.053,
+     0.313
+    ],
+    [
+     "a",
+     "S",
+     -5.348,
+     0.986,
+     0.389
+    ]
+   ],
+   "smiles": "CC(C)(COP(=O)(O)OP(=O)(O)OCC1OC(n2cnc3c(N)ncnc32)C(O)C1OP(=O)(O)O)C(O)C(=O)NCCC(=O)NCCS",
+   "formula": "C21H36N7O16P3S",
+   "drawn_from": "RDKit 2D depiction, laid flat (a long chain)",
+   "from": "chhaya"
+  },
+  "Glycerol": {
+   "tag": "Glycerol",
+   "note": "teen carbon ki chhoti reedh, har carbon par OH",
+   "parts": [
+    [
+     "a",
+     "H",
+     0.44,
+     -0.267,
+     0.171
+    ],
+    [
+     "a",
+     "H",
+     -0.511,
+     0.375,
+     0.175
+    ],
+    [
+     "b",
+     0.479,
+     -0.267,
+     0.44,
+     -0.267
+    ],
+    [
+     "b",
+     -0.479,
+     0.345,
+     -0.511,
+     0.375
+    ],
+    [
+     "a",
+     "C",
+     0.479,
+     -0.267,
+     0.305
+    ],
+    [
+     "b",
+     0.479,
+     -0.267,
+     0.706,
+     -0.687
+    ],
+    [
+     "b",
+     0.479,
+     -0.267,
+     0.849,
+     0.229
+    ],
+    [
+     "a",
+     "C",
+     -0.479,
+     0.345,
+     0.31
+    ],
+    [
+     "a",
+     "H",
+     0.706,
+     -0.687,
+     0.194
+    ],
+    [
+     "a",
+     "O",
+     -0.483,
+     -0.75,
+     0.302
+    ],
+    [
+     "b",
+     -0.145,
+     -0.228,
+     0.479,
+     -0.267
+    ],
+    [
+     "a",
+     "O",
+     0.849,
+     0.229,
+     0.304
+    ],
+    [
+     "b",
+     -0.479,
+     0.345,
+     -0.941,
+     0.339
+    ],
+    [
+     "b",
+     -0.479,
+     0.345,
+     -0.145,
+     -0.228
+    ],
+    [
+     "a",
+     "H",
+     0.229,
+     0.849,
+     0.196
+    ],
+    [
+     "b",
+     -0.193,
+     0.873,
+     -0.479,
+     0.345
+    ],
+    [
+     "b",
+     -0.145,
+     -0.228,
+     -0.483,
+     -0.75
+    ],
+    [
+     "b",
+     -0.483,
+     -0.75,
+     -0.867,
+     -0.727
+    ],
+    [
+     "b",
+     -0.193,
+     0.873,
+     0.229,
+     0.849
+    ],
+    [
+     "a",
+     "H",
+     -0.941,
+     0.339,
+     0.199
+    ],
+    [
+     "a",
+     "C",
+     -0.145,
+     -0.228,
+     0.322
+    ],
+    [
+     "a",
+     "O",
+     -0.193,
+     0.873,
+     0.312
+    ],
+    [
+     "a",
+     "H",
+     -0.867,
+     -0.727,
+     0.202
+    ],
+    [
+     "b",
+     0.849,
+     0.229,
+     1.003,
+     0.14
+    ],
+    [
+     "b",
+     -0.145,
+     -0.228,
+     -0.087,
+     -0.222
+    ],
+    [
+     "a",
+     "H",
+     1.003,
+     0.14,
+     0.21
+    ],
+    [
+     "a",
+     "H",
+     -0.087,
+     -0.222,
+     0.218
+    ]
+   ],
+   "smiles": "OCC(O)CO",
+   "formula": "C3H8O3",
+   "drawn_from": "RDKit ETKDGv3 (seed 7) + MMFF, longest spread across",
+   "from": "chhaya"
+  },
+  "Fatty acid": {
+   "tag": "Fatty acid",
+   "note": "carbon ki lambi zanjeer, ek sire par COOH; misaal palmitic acid (solah carbon)",
+   "parts": [
+    [
+     "b",
+     -3.271,
+     0.067,
+     -2.877,
+     -0.149
+    ],
+    [
+     "b",
+     -2.877,
+     -0.149,
+     -2.492,
+     0.084
+    ],
+    [
+     "b",
+     -2.492,
+     0.084,
+     -2.098,
+     -0.132
+    ],
+    [
+     "b",
+     -2.098,
+     -0.132,
+     -1.713,
+     0.101
+    ],
+    [
+     "b",
+     -1.713,
+     0.101,
+     -1.319,
+     -0.116
+    ],
+    [
+     "b",
+     -1.319,
+     -0.116,
+     -0.934,
+     0.118
+    ],
+    [
+     "b",
+     -0.934,
+     0.118,
+     -0.539,
+     -0.099
+    ],
+    [
+     "b",
+     -0.539,
+     -0.099,
+     -0.154,
+     0.134
+    ],
+    [
+     "b",
+     -0.154,
+     0.134,
+     0.24,
+     -0.082
+    ],
+    [
+     "b",
+     0.24,
+     -0.082,
+     0.625,
+     0.151
+    ],
+    [
+     "b",
+     0.625,
+     0.151,
+     1.019,
+     -0.066
+    ],
+    [
+     "b",
+     1.019,
+     -0.066,
+     1.404,
+     0.168
+    ],
+    [
+     "b",
+     1.404,
+     0.168,
+     1.798,
+     -0.049
+    ],
+    [
+     "b",
+     1.798,
+     -0.049,
+     2.183,
+     0.184
+    ],
+    [
+     "b",
+     2.183,
+     0.184,
+     2.578,
+     -0.032
+    ],
+    [
+     "b",
+     2.578,
+     -0.032,
+     2.587,
+     -0.482
+    ],
+    [
+     "b",
+     2.578,
+     -0.032,
+     2.962,
+     0.201
+    ],
+    [
+     "a",
+     "C",
+     -3.271,
+     0.067,
+     0.313
+    ],
+    [
+     "a",
+     "C",
+     -2.877,
+     -0.149,
+     0.313
+    ],
+    [
+     "a",
+     "C",
+     -2.492,
+     0.084,
+     0.313
+    ],
+    [
+     "a",
+     "C",
+     -2.098,
+     -0.132,
+     0.313
+    ],
+    [
+     "a",
+     "C",
+     -1.713,
+     0.101,
+     0.313
+    ],
+    [
+     "a",
+     "C",
+     -1.319,
+     -0.116,
+     0.313
+    ],
+    [
+     "a",
+     "C",
+     -0.934,
+     0.118,
+     0.313
+    ],
+    [
+     "a",
+     "C",
+     -0.539,
+     -0.099,
+     0.313
+    ],
+    [
+     "a",
+     "C",
+     -0.154,
+     0.134,
+     0.313
+    ],
+    [
+     "a",
+     "C",
+     0.24,
+     -0.082,
+     0.313
+    ],
+    [
+     "a",
+     "C",
+     0.625,
+     0.151,
+     0.313
+    ],
+    [
+     "a",
+     "C",
+     1.019,
+     -0.066,
+     0.313
+    ],
+    [
+     "a",
+     "C",
+     1.404,
+     0.168,
+     0.313
+    ],
+    [
+     "a",
+     "C",
+     1.798,
+     -0.049,
+     0.313
+    ],
+    [
+     "a",
+     "C",
+     2.183,
+     0.184,
+     0.313
+    ],
+    [
+     "a",
+     "C",
+     2.578,
+     -0.032,
+     0.313
+    ],
+    [
+     "a",
+     "O",
+     2.587,
+     -0.482,
+     0.302
+    ],
+    [
+     "a",
+     "O",
+     2.962,
+     0.201,
+     0.302
+    ]
+   ],
+   "smiles": "CCC[CH2]CCC[CH2]CCC[CH2]CCCC(=O)O",
+   "formula": "C16H32O2",
+   "drawn_from": "RDKit 2D depiction, laid flat (a long chain)",
+   "from": "chhaya"
+  },
+  "Fat molecule": {
+   "tag": "Fat molecule",
+   "note": "glycerol ki reedh se judi teen fatty acid poonch (E jaisi shakal); misaal tripalmitin",
+   "parts": [
+    [
+     "b",
+     4.973,
+     -1.162,
+     4.41,
+     -1.364
+    ],
+    [
+     "b",
+     4.41,
+     -1.364,
+     3.848,
+     -1.162
+    ],
+    [
+     "b",
+     3.848,
+     -1.162,
+     3.285,
+     -1.364
+    ],
+    [
+     "b",
+     3.285,
+     -1.364,
+     2.723,
+     -1.162
+    ],
+    [
+     "b",
+     2.723,
+     -1.162,
+     2.16,
+     -1.364
+    ],
+    [
+     "b",
+     2.16,
+     -1.364,
+     1.598,
+     -1.162
+    ],
+    [
+     "b",
+     1.598,
+     -1.162,
+     1.035,
+     -1.364
+    ],
+    [
+     "b",
+     1.035,
+     -1.364,
+     0.473,
+     -1.162
+    ],
+    [
+     "b",
+     0.473,
+     -1.162,
+     -0.09,
+     -1.364
+    ],
+    [
+     "b",
+     -0.09,
+     -1.364,
+     -0.652,
+     -1.162
+    ],
+    [
+     "b",
+     -0.652,
+     -1.162,
+     -1.215,
+     -1.364
+    ],
+    [
+     "b",
+     -1.215,
+     -1.364,
+     -1.777,
+     -1.162
+    ],
+    [
+     "b",
+     -1.777,
+     -1.162,
+     -2.34,
+     -1.364
+    ],
+    [
+     "b",
+     -2.34,
+     -1.364,
+     -2.902,
+     -1.162
+    ],
+    [
+     "b",
+     -2.902,
+     -1.162,
+     -3.465,
+     -1.364
+    ],
+    [
+     "b",
+     -3.465,
+     -1.364,
+     -3.465,
+     -1.859
+    ],
+    [
+     "b",
+     -3.465,
+     -1.364,
+     -4.027,
+     -1.364
+    ],
+    [
+     "b",
+     -4.027,
+     -1.364,
+     -4.567,
+     -1.364
+    ],
+    [
+     "b",
+     -4.567,
+     -1.364,
+     -4.567,
+     -0.059
+    ],
+    [
+     "b",
+     -4.567,
+     -0.059,
+     -4.027,
+     -0.059
+    ],
+    [
+     "b",
+     -4.027,
+     -0.059,
+     -3.465,
+     -0.059
+    ],
+    [
+     "b",
+     -3.465,
+     -0.059,
+     -3.465,
+     -0.554
+    ],
+    [
+     "b",
+     -3.465,
+     -0.059,
+     -2.902,
+     0.143
+    ],
+    [
+     "b",
+     -2.902,
+     0.143,
+     -2.34,
+     -0.059
+    ],
+    [
+     "b",
+     -2.34,
+     -0.059,
+     -1.777,
+     0.143
+    ],
+    [
+     "b",
+     -1.777,
+     0.143,
+     -1.215,
+     -0.059
+    ],
+    [
+     "b",
+     -1.215,
+     -0.059,
+     -0.652,
+     0.143
+    ],
+    [
+     "b",
+     -0.652,
+     0.143,
+     -0.09,
+     -0.059
+    ],
+    [
+     "b",
+     -0.09,
+     -0.059,
+     0.473,
+     0.143
+    ],
+    [
+     "b",
+     0.473,
+     0.143,
+     1.035,
+     -0.059
+    ],
+    [
+     "b",
+     1.035,
+     -0.059,
+     1.598,
+     0.143
+    ],
+    [
+     "b",
+     1.598,
+     0.143,
+     2.16,
+     -0.059
+    ],
+    [
+     "b",
+     2.16,
+     -0.059,
+     2.723,
+     0.143
+    ],
+    [
+     "b",
+     2.723,
+     0.143,
+     3.285,
+     -0.059
+    ],
+    [
+     "b",
+     3.285,
+     -0.059,
+     3.848,
+     0.143
+    ],
+    [
+     "b",
+     3.848,
+     0.143,
+     4.41,
+     -0.059
+    ],
+    [
+     "b",
+     4.41,
+     -0.059,
+     4.973,
+     0.143
+    ],
+    [
+     "b",
+     -4.567,
+     -0.059,
+     -4.567,
+     1.246
+    ],
+    [
+     "b",
+     -4.567,
+     1.246,
+     -4.027,
+     1.246
+    ],
+    [
+     "b",
+     -4.027,
+     1.246,
+     -3.465,
+     1.246
+    ],
+    [
+     "b",
+     -3.465,
+     1.246,
+     -3.465,
+     0.751
+    ],
+    [
+     "b",
+     -3.465,
+     1.246,
+     -2.902,
+     1.448
+    ],
+    [
+     "b",
+     -2.902,
+     1.448,
+     -2.34,
+     1.246
+    ],
+    [
+     "b",
+     -2.34,
+     1.246,
+     -1.777,
+     1.448
+    ],
+    [
+     "b",
+     -1.777,
+     1.448,
+     -1.215,
+     1.246
+    ],
+    [
+     "b",
+     -1.215,
+     1.246,
+     -0.652,
+     1.448
+    ],
+    [
+     "b",
+     -0.652,
+     1.448,
+     -0.09,
+     1.246
+    ],
+    [
+     "b",
+     -0.09,
+     1.246,
+     0.473,
+     1.448
+    ],
+    [
+     "b",
+     0.473,
+     1.448,
+     1.035,
+     1.246
+    ],
+    [
+     "b",
+     1.035,
+     1.246,
+     1.598,
+     1.448
+    ],
+    [
+     "b",
+     1.598,
+     1.448,
+     2.16,
+     1.246
+    ],
+    [
+     "b",
+     2.16,
+     1.246,
+     2.723,
+     1.448
+    ],
+    [
+     "b",
+     2.723,
+     1.448,
+     3.285,
+     1.246
+    ],
+    [
+     "b",
+     3.285,
+     1.246,
+     3.848,
+     1.448
+    ],
+    [
+     "b",
+     3.848,
+     1.448,
+     4.41,
+     1.246
+    ],
+    [
+     "b",
+     4.41,
+     1.246,
+     4.973,
+     1.448
+    ],
+    [
+     "a",
+     "C",
+     4.973,
+     -1.162,
+     0.313
+    ],
+    [
+     "a",
+     "C",
+     4.41,
+     -1.364,
+     0.313
+    ],
+    [
+     "a",
+     "C",
+     3.848,
+     -1.162,
+     0.313
+    ],
+    [
+     "a",
+     "C",
+     3.285,
+     -1.364,
+     0.313
+    ],
+    [
+     "a",
+     "C",
+     2.723,
+     -1.162,
+     0.313
+    ],
+    [
+     "a",
+     "C",
+     2.16,
+     -1.364,
+     0.313
+    ],
+    [
+     "a",
+     "C",
+     1.598,
+     -1.162,
+     0.313
+    ],
+    [
+     "a",
+     "C",
+     1.035,
+     -1.364,
+     0.313
+    ],
+    [
+     "a",
+     "C",
+     0.473,
+     -1.162,
+     0.313
+    ],
+    [
+     "a",
+     "C",
+     -0.09,
+     -1.364,
+     0.313
+    ],
+    [
+     "a",
+     "C",
+     -0.652,
+     -1.162,
+     0.313
+    ],
+    [
+     "a",
+     "C",
+     -1.215,
+     -1.364,
+     0.313
+    ],
+    [
+     "a",
+     "C",
+     -1.777,
+     -1.162,
+     0.313
+    ],
+    [
+     "a",
+     "C",
+     -2.34,
+     -1.364,
+     0.313
+    ],
+    [
+     "a",
+     "C",
+     -2.902,
+     -1.162,
+     0.313
+    ],
+    [
+     "a",
+     "C",
+     -3.465,
+     -1.364,
+     0.313
+    ],
+    [
+     "a",
+     "O",
+     -3.465,
+     -1.859,
+     0.302
+    ],
+    [
+     "a",
+     "O",
+     -4.027,
+     -1.364,
+     0.302
+    ],
+    [
+     "a",
+     "C",
+     -4.567,
+     -1.364,
+     0.313
+    ],
+    [
+     "a",
+     "C",
+     -4.567,
+     -0.059,
+     0.313
+    ],
+    [
+     "a",
+     "O",
+     -4.027,
+     -0.059,
+     0.302
+    ],
+    [
+     "a",
+     "C",
+     -3.465,
+     -0.059,
+     0.313
+    ],
+    [
+     "a",
+     "O",
+     -3.465,
+     -0.554,
+     0.302
+    ],
+    [
+     "a",
+     "C",
+     -2.902,
+     0.143,
+     0.313
+    ],
+    [
+     "a",
+     "C",
+     -2.34,
+     -0.059,
+     0.313
+    ],
+    [
+     "a",
+     "C",
+     -1.777,
+     0.143,
+     0.313
+    ],
+    [
+     "a",
+     "C",
+     -1.215,
+     -0.059,
+     0.313
+    ],
+    [
+     "a",
+     "C",
+     -0.652,
+     0.143,
+     0.313
+    ],
+    [
+     "a",
+     "C",
+     -0.09,
+     -0.059,
+     0.313
+    ],
+    [
+     "a",
+     "C",
+     0.473,
+     0.143,
+     0.313
+    ],
+    [
+     "a",
+     "C",
+     1.035,
+     -0.059,
+     0.313
+    ],
+    [
+     "a",
+     "C",
+     1.598,
+     0.143,
+     0.313
+    ],
+    [
+     "a",
+     "C",
+     2.16,
+     -0.059,
+     0.313
+    ],
+    [
+     "a",
+     "C",
+     2.723,
+     0.143,
+     0.313
+    ],
+    [
+     "a",
+     "C",
+     3.285,
+     -0.059,
+     0.313
+    ],
+    [
+     "a",
+     "C",
+     3.848,
+     0.143,
+     0.313
+    ],
+    [
+     "a",
+     "C",
+     4.41,
+     -0.059,
+     0.313
+    ],
+    [
+     "a",
+     "C",
+     4.973,
+     0.143,
+     0.313
+    ],
+    [
+     "a",
+     "C",
+     -4.567,
+     1.246,
+     0.313
+    ],
+    [
+     "a",
+     "O",
+     -4.027,
+     1.246,
+     0.302
+    ],
+    [
+     "a",
+     "C",
+     -3.465,
+     1.246,
+     0.313
+    ],
+    [
+     "a",
+     "O",
+     -3.465,
+     0.751,
+     0.302
+    ],
+    [
+     "a",
+     "C",
+     -2.902,
+     1.448,
+     0.313
+    ],
+    [
+     "a",
+     "C",
+     -2.34,
+     1.246,
+     0.313
+    ],
+    [
+     "a",
+     "C",
+     -1.777,
+     1.448,
+     0.313
+    ],
+    [
+     "a",
+     "C",
+     -1.215,
+     1.246,
+     0.313
+    ],
+    [
+     "a",
+     "C",
+     -0.652,
+     1.448,
+     0.313
+    ],
+    [
+     "a",
+     "C",
+     -0.09,
+     1.246,
+     0.313
+    ],
+    [
+     "a",
+     "C",
+     0.473,
+     1.448,
+     0.313
+    ],
+    [
+     "a",
+     "C",
+     1.035,
+     1.246,
+     0.313
+    ],
+    [
+     "a",
+     "C",
+     1.598,
+     1.448,
+     0.313
+    ],
+    [
+     "a",
+     "C",
+     2.16,
+     1.246,
+     0.313
+    ],
+    [
+     "a",
+     "C",
+     2.723,
+     1.448,
+     0.313
+    ],
+    [
+     "a",
+     "C",
+     3.285,
+     1.246,
+     0.313
+    ],
+    [
+     "a",
+     "C",
+     3.848,
+     1.448,
+     0.313
+    ],
+    [
+     "a",
+     "C",
+     4.41,
+     1.246,
+     0.313
+    ],
+    [
+     "a",
+     "C",
+     4.973,
+     1.448,
+     0.313
+    ]
+   ],
+   "smiles": "CCC[CH2]CCC[CH2]CCC[CH2]CCCC(=O)OCC(OC(=O)CCC[CH2]CCC[CH2]CCC[CH2]CCC)COC(=O)CCC[CH2]CCC[CH2]CCC[CH2]CCC",
+   "formula": "C51H98O6",
+   "drawn_from": "RDKit 2D depiction, laid flat (a long chain)",
+   "from": "chhaya"
+  },
+  "Protein": {
+   "tag": "Protein",
+   "note": "amino acid motiyon ki lambi zanjeer; film mein chhota tukda: alanine, glutamic acid, aspartic acid",
+   "parts": [
+    [
+     "a",
+     "O",
+     -2.023,
+     -0.955,
+     0.266
+    ],
+    [
+     "a",
+     "N",
+     0.13,
+     1.178,
+     0.27
+    ],
+    [
+     "a",
+     "C",
+     -0.851,
+     1.697,
+     0.281
+    ],
+    [
+     "a",
+     "O",
+     2.317,
+     -0.406,
+     0.275
+    ],
+    [
+     "a",
+     "C",
+     1.262,
+     -0.541,
+     0.287
+    ],
+    [
+     "b",
+     -0.313,
+     1.486,
+     0.13,
+     1.178
+    ],
+    [
+     "b",
+     1.879,
+     -0.787,
+     2.317,
+     -0.406
+    ],
+    [
+     "b",
+     -2.144,
+     -0.83,
+     -2.023,
+     -0.955
+    ],
+    [
+     "b",
+     -0.851,
+     1.697,
+     -0.313,
+     1.486
+    ],
+    [
+     "b",
+     1.262,
+     -0.541,
+     1.879,
+     -0.787
+    ],
+    [
+     "a",
+     "C",
+     1.879,
+     -0.787,
+     0.292
+    ],
+    [
+     "b",
+     1.879,
+     -0.787,
+     2.001,
+     -1.271
+    ],
+    [
+     "a",
+     "C",
+     -0.313,
+     1.486,
+     0.297
+    ],
+    [
+     "b",
+     0.99,
+     -0.328,
+     1.262,
+     -0.541
+    ],
+    [
+     "a",
+     "C",
+     -2.144,
+     -0.83,
+     0.302
+    ],
+    [
+     "a",
+     "O",
+     2.001,
+     -1.271,
+     0.292
+    ],
+    [
+     "b",
+     -1.755,
+     -0.338,
+     -2.144,
+     -0.83
+    ],
+    [
+     "b",
+     -2.144,
+     -0.83,
+     -2.54,
+     -1.099
+    ],
+    [
+     "b",
+     -0.313,
+     1.486,
+     -0.509,
+     1.038
+    ],
+    [
+     "a",
+     "N",
+     -0.666,
+     0.481,
+     0.298
+    ],
+    [
+     "a",
+     "N",
+     0.346,
+     -0.198,
+     0.3
+    ],
+    [
+     "b",
+     0.346,
+     -0.198,
+     0.99,
+     -0.328
+    ],
+    [
+     "a",
+     "C",
+     -1.755,
+     -0.338,
+     0.313
+    ],
+    [
+     "b",
+     -1.097,
+     -0.532,
+     -1.755,
+     -0.338
+    ],
+    [
+     "a",
+     "O",
+     -2.54,
+     -1.099,
+     0.303
+    ],
+    [
+     "a",
+     "C",
+     0.99,
+     -0.328,
+     0.314
+    ],
+    [
+     "b",
+     -0.509,
+     1.038,
+     -0.666,
+     0.481
+    ],
+    [
+     "a",
+     "C",
+     -1.097,
+     -0.532,
+     0.314
+    ],
+    [
+     "a",
+     "O",
+     1.129,
+     0.767,
+     0.304
+    ],
+    [
+     "b",
+     -0.666,
+     0.481,
+     -0.696,
+     -0.046
+    ],
+    [
+     "b",
+     0.99,
+     -0.328,
+     1.284,
+     0.266
+    ],
+    [
+     "b",
+     1.284,
+     0.266,
+     1.129,
+     0.767
+    ],
+    [
+     "a",
+     "C",
+     -0.509,
+     1.038,
+     0.32
+    ],
+    [
+     "b",
+     -0.696,
+     -0.046,
+     -1.097,
+     -0.532
+    ],
+    [
+     "b",
+     -0.057,
+     -0.306,
+     0.346,
+     -0.198
+    ],
+    [
+     "a",
+     "C",
+     1.284,
+     0.266,
+     0.322
+    ],
+    [
+     "a",
+     "C",
+     -0.696,
+     -0.046,
+     0.327
+    ],
+    [
+     "b",
+     -0.696,
+     -0.046,
+     -0.057,
+     -0.306
+    ],
+    [
+     "b",
+     1.284,
+     0.266,
+     1.763,
+     0.195
+    ],
+    [
+     "a",
+     "C",
+     -0.057,
+     -0.306,
+     0.331
+    ],
+    [
+     "b",
+     -0.509,
+     1.038,
+     -0.514,
+     1.162
+    ],
+    [
+     "a",
+     "O",
+     1.763,
+     0.195,
+     0.327
+    ],
+    [
+     "b",
+     -0.057,
+     -0.306,
+     0.062,
+     -0.635
+    ],
+    [
+     "a",
+     "O",
+     -0.514,
+     1.162,
+     0.332
+    ],
+    [
+     "a",
+     "O",
+     0.062,
+     -0.635,
+     0.339
+    ]
+   ],
+   "smiles": "C[C@H](N)C(=O)N[C@@H](CCC(=O)O)C(=O)N[C@@H](CC(=O)O)C(=O)O",
+   "formula": "C12H19N3O8",
+   "drawn_from": "RDKit ETKDGv3 (seed 7) + MMFF, longest spread across",
+   "from": "chhaya"
+  },
+  "Alanine": {
+   "tag": "Alanine",
+   "note": "teen carbon ka dhaancha, ek NH₂ jhanda; pyruvic acid jaisa dhaancha",
+   "parts": [
+    [
+     "a",
+     "H",
+     -0.207,
+     -0.103,
+     0.171
+    ],
+    [
+     "b",
+     -0.103,
+     0.012,
+     -0.207,
+     -0.103
+    ],
+    [
+     "a",
+     "O",
+     0.84,
+     -0.553,
+     0.285
+    ],
+    [
+     "b",
+     0.56,
+     -0.137,
+     0.84,
+     -0.553
+    ],
+    [
+     "a",
+     "C",
+     -0.103,
+     0.012,
+     0.301
+    ],
+    [
+     "b",
+     -0.103,
+     0.012,
+     -0.217,
+     0.663
+    ],
+    [
+     "b",
+     -0.103,
+     0.012,
+     0.56,
+     -0.137
+    ],
+    [
+     "a",
+     "N",
+     -0.217,
+     0.663,
+     0.295
+    ],
+    [
+     "b",
+     -0.217,
+     0.663,
+     -0.664,
+     0.737
+    ],
+    [
+     "a",
+     "C",
+     0.56,
+     -0.137,
+     0.307
+    ],
+    [
+     "a",
+     "H",
+     -0.664,
+     0.737,
+     0.192
+    ],
+    [
+     "b",
+     -0.492,
+     -0.356,
+     -0.103,
+     0.012
+    ],
+    [
+     "b",
+     -0.217,
+     0.663,
+     -0.006,
+     0.797
+    ],
+    [
+     "b",
+     0.56,
+     -0.137,
+     0.825,
+     0.224
+    ],
+    [
+     "a",
+     "H",
+     -0.972,
+     -0.277,
+     0.199
+    ],
+    [
+     "a",
+     "H",
+     -0.406,
+     -0.838,
+     0.2
+    ],
+    [
+     "b",
+     -0.492,
+     -0.356,
+     -0.972,
+     -0.277
+    ],
+    [
+     "b",
+     -0.492,
+     -0.356,
+     -0.406,
+     -0.838
+    ],
+    [
+     "a",
+     "C",
+     -0.492,
+     -0.356,
+     0.325
+    ],
+    [
+     "a",
+     "H",
+     -0.006,
+     0.797,
+     0.203
+    ],
+    [
+     "a",
+     "O",
+     0.825,
+     0.224,
+     0.319
+    ],
+    [
+     "b",
+     0.825,
+     0.224,
+     1.24,
+     0.075
+    ],
+    [
+     "a",
+     "H",
+     1.24,
+     0.075,
+     0.205
+    ],
+    [
+     "b",
+     -0.492,
+     -0.356,
+     -0.397,
+     -0.245
+    ],
+    [
+     "a",
+     "H",
+     -0.397,
+     -0.245,
+     0.218
+    ]
+   ],
+   "smiles": "C[C@H](N)C(=O)O",
+   "formula": "C3H7NO2",
+   "drawn_from": "RDKit ETKDGv3 (seed 7) + MMFF, longest spread across",
+   "from": "chhaya"
+  },
+  "Glutamic acid": {
+   "tag": "Glutamic acid",
+   "note": "paanch carbon ka dhaancha, ek NH₂ jhanda",
+   "parts": [
+    [
+     "a",
+     "O",
+     1.281,
+     0.291,
+     0.266
+    ],
+    [
+     "b",
+     1.138,
+     -0.015,
+     1.281,
+     0.291
+    ],
+    [
+     "a",
+     "O",
+     -0.678,
+     -0.774,
+     0.296
+    ],
+    [
+     "b",
+     -0.898,
+     -0.288,
+     -0.678,
+     -0.774
+    ],
+    [
+     "a",
+     "O",
+     -1.499,
+     -0.205,
+     0.303
+    ],
+    [
+     "b",
+     -0.898,
+     -0.288,
+     -1.499,
+     -0.205
+    ],
+    [
+     "a",
+     "C",
+     0.065,
+     0.334,
+     0.317
+    ],
+    [
+     "a",
+     "C",
+     -0.898,
+     -0.288,
+     0.319
+    ],
+    [
+     "a",
+     "C",
+     1.138,
+     -0.015,
+     0.32
+    ],
+    [
+     "a",
+     "N",
+     -0.915,
+     0.822,
+     0.318
+    ],
+    [
+     "b",
+     -0.567,
+     0.269,
+     0.065,
+     0.334
+    ],
+    [
+     "b",
+     0.065,
+     0.334,
+     0.517,
+     -0.107
+    ],
+    [
+     "b",
+     -0.567,
+     0.269,
+     -0.898,
+     -0.288
+    ],
+    [
+     "b",
+     0.517,
+     -0.107,
+     1.138,
+     -0.015
+    ],
+    [
+     "b",
+     1.138,
+     -0.015,
+     1.556,
+     -0.327
+    ],
+    [
+     "b",
+     -0.915,
+     0.822,
+     -0.567,
+     0.269
+    ],
+    [
+     "a",
+     "C",
+     -0.567,
+     0.269,
+     0.344
+    ],
+    [
+     "a",
+     "C",
+     0.517,
+     -0.107,
+     0.345
+    ],
+    [
+     "a",
+     "O",
+     1.556,
+     -0.327,
+     0.339
+    ]
+   ],
+   "smiles": "N[C@@H](CCC(=O)O)C(=O)O",
+   "formula": "C5H9NO4",
+   "drawn_from": "RDKit ETKDGv3 (seed 7) + MMFF, longest spread across",
+   "from": "chhaya"
+  },
+  "α-ketoglutaric acid": {
+   "tag": "α-ketoglutaric acid",
+   "note": "paanch carbon, NH₂ ki jagah C=O; Krebs' cycle ka padaav",
+   "parts": [
+    [
+     "a",
+     "O",
+     -1.312,
+     0.028,
+     0.266
+    ],
+    [
+     "a",
+     "C",
+     -0.079,
+     0.223,
+     0.293
+    ],
+    [
+     "b",
+     -1.129,
+     -0.04,
+     -1.312,
+     0.028
+    ],
+    [
+     "b",
+     -0.079,
+     0.223,
+     0.551,
+     0.313
+    ],
+    [
+     "a",
+     "O",
+     0.757,
+     -0.76,
+     0.296
+    ],
+    [
+     "b",
+     0.947,
+     -0.255,
+     0.757,
+     -0.76
+    ],
+    [
+     "a",
+     "C",
+     0.551,
+     0.313,
+     0.311
+    ],
+    [
+     "b",
+     0.551,
+     0.313,
+     0.947,
+     -0.255
+    ],
+    [
+     "b",
+     -0.492,
+     0.021,
+     -0.079,
+     0.223
+    ],
+    [
+     "a",
+     "C",
+     0.947,
+     -0.255,
+     0.313
+    ],
+    [
+     "a",
+     "C",
+     -1.129,
+     -0.04,
+     0.316
+    ],
+    [
+     "b",
+     0.551,
+     0.313,
+     0.741,
+     0.8
+    ],
+    [
+     "b",
+     0.947,
+     -0.255,
+     1.523,
+     -0.141
+    ],
+    [
+     "a",
+     "O",
+     1.523,
+     -0.141,
+     0.312
+    ],
+    [
+     "b",
+     -1.129,
+     -0.04,
+     -0.492,
+     0.021
+    ],
+    [
+     "a",
+     "O",
+     0.741,
+     0.8,
+     0.314
+    ],
+    [
+     "a",
+     "C",
+     -0.492,
+     0.021,
+     0.333
+    ],
+    [
+     "b",
+     -1.508,
+     -0.189,
+     -1.129,
+     -0.04
+    ],
+    [
+     "a",
+     "O",
+     -1.508,
+     -0.189,
+     0.339
+    ]
+   ],
+   "smiles": "OC(=O)CCC(=O)C(=O)O",
+   "formula": "C5H6O5",
+   "drawn_from": "RDKit ETKDGv3 (seed 7) + MMFF, longest spread across",
+   "from": "chhaya"
+  }
+ },
+ "said": {
+  "glucose": [
+   "Glucose",
+   "carbohydrate",
+   "sugar",
+   "shakkar",
+   "cheeni"
+  ],
+  "Sucrose": [
+   "Sucrose",
+   "carbohydrate",
+   "sugar",
+   "shakkar",
+   "cheeni"
+  ],
+  "Starch": [
+   "Starch",
+   "carbohydrate"
+  ],
+  "DHAP": [
+   "DHAP",
+   "Dihydroxyacetone phosphate"
+  ],
+  "G3P": [
+   "PGAL",
+   "Glyceraldehyde 3-phosphate",
+   "3-phosphoglyceraldehyde"
+  ],
+  "pyruvate": [
+   "Pyruvic acid",
+   "pyruvate"
+  ],
+  "Acetyl CoA": [
+   "Acetyl CoA"
+  ],
+  "CoA": [
+   "CoA"
+  ],
+  "CO2": [
+   "CO₂"
+  ],
+  "Glycerol": [
+   "Glycerol"
+  ],
+  "Fatty acid": [
+   "Fatty acid"
+  ],
+  "Fat molecule": [
+   "Fat molecule",
+   "fat",
+   "tel",
+   "oil",
+   "charbi",
+   "triglyceride",
+   "lipid"
+  ],
+  "Protein": [
+   "Protein",
+   "peptide"
+  ]
+ }
+}

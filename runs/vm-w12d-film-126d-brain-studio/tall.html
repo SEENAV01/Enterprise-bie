@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>AMPHIBOLIC PATHWAY</title>
+<style>
+/* BIE film for a phone held upright (Navin, 9 December 2026, 12:42: "bacha kaise bhi dekhe tv par dekhe tab par dekhe
+   laptop par dekhe phone par ... portrait mein dekhe har hisab ke liye cheeje honi chahiye"). The same film page twice:
+   above, the whole picture (the voice and the clock are there), with a dashed frame where the close view looks; below,
+   the same moment close up, so a molecule is big and the membrane is still in view above; under both, the line's words. */
+html,body{margin:0;height:100%;background:#000;overflow:hidden}
+.tall{position:relative;height:100%;width:min(100vw,56.25vh);margin:0 auto;display:flex;flex-direction:column;justify-content:center;background:#000}
+.tall iframe{display:block;border:0;width:100%;aspect-ratio:16/9;flex:none;background:#081014}
+.tall .close{margin-top:1.2vh;outline:2px solid rgba(242,199,92,.85);outline-offset:-2px}
+.tall .words{flex:none;min-height:16vh;display:flex;align-items:flex-start;justify-content:center;padding:2.4vh 5% 0;color:#fff;
+  font:600 clamp(16px,2.7vh,44px)/1.4 system-ui,"Noto Sans",sans-serif;text-align:center}
+.tall .words span{background:rgba(255,255,255,.06);border-radius:12px;padding:.5em .8em}
+.tall .start{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.55);
+  color:#fff;font:700 clamp(16px,3vh,44px) system-ui,sans-serif;border:0;cursor:pointer}
+.tall .start[hidden]{display:none}
+</style></head>
+<body><div class="tall">
+<iframe class="whole" id="whole" title="Poori tasveer" allow="autoplay" src="film.html?view=whole#cinema"></iframe>
+<iframe class="close" id="close" title="Paas se" allow="autoplay" src="film.html?view=close#cinema"></iframe>
+<div class="words"><span id="tsub"></span></div>
+<button class="start" id="start" hidden>&#9654; Film chalaiye</button>
+</div>
+<script>// BIE's small letters on screen (Navin's films, notes and games; 16 December 2026). The book reader writes a symbol's
+// small letter after "_" (A_y, v_av, n_f) and a raised one after "^" (x^2, 10^{-3}); a group in braces holds more. Every
+// player shows them as small letters below or above the line instead of the marks: a child should see A with a small y
+// below it, never "A_y". The same rule is in bie/brain/studio_marks.py (the voice says "A y"; tests keep the two alike).
+//
+// The book's ∆_f H (the enthalpy of formation) is ∆ with a small f, then H.
+// What stays as written: a run of underscores (a blank to fill, "____"), words joined by "_" (more than three letters
+// before it or a word of more than four after it: file_name, cause_effect), and any line holding a backtick (code).
+var BIEMarks = (function () {
+  'use strict';
+  // a symbol of at most three letters or digits (A, v, ΔH, mV, 10), perhaps with a raised or lowered digit or sign of its
+  // own (v², 2p¹), or a ∆ or closing bracket; then _ or ^; then a group in braces or a word of at most four letters or
+  // three digits (a raised one may start with a sign: 10^-3). A raised digit after the word belongs to the line (n_f²:
+  // n, a small f, squared); a word joined on by "_" is no small letter.
+  var MARK = /(?:(?<![\p{L}\p{Nd}_])([\p{L}\p{Nd}]{1,3}[⁰¹²³⁴-⁹⁺⁻₀-₉₊₋]{0,2})|([)∆]))(?:_|\^([+\-−]?))(?:\{([^{}\n]{1,12})\}|(\p{L}{1,4}|\p{Nd}{1,3})(?![\p{L}\p{Nd}_]))/gu;
+  var SVG = 'http://www.w3.org/2000/svg';
+  var SHIFT = {sub: 0.3, sup: -0.42}, SMALL = 0.7;   // in the line's own type size: how far down/up, and how small
+  var styled = false;
+
+  function parts(text) {
+    var s = text == null ? '' : String(text), out = [], at = 0, m;
+    if (s.indexOf('`') >= 0) return [{k: 't', s: s}];
+    MARK.lastIndex = 0;
+    while ((m = MARK.exec(s))) {
+      var raised = m[3] != null, group = (m[3] || '') + (m[4] != null ? m[4] : m[5]);
+      var before = s.slice(at, m.index) + (m[1] || m[2]);
+      if (out.length && out[out.length - 1].k === 't') out[out.length - 1].s += before;
+      else if (before) out.push({k: 't', s: before});
+      out.push({k: raised ? 'sup' : 'sub', s: group.replace(/^-/, '−')});
+      at = m.index + m[0].length;
+    }
+    if (at < s.length || !out.length) out.push({k: 't', s: s.slice(at)});
+    return out;   // written pieces never stand next to each other (the Python twin's parts() gives the same list)
+  }
+
+  function marked(text) {
+    var p = parts(text);
+    return p.length > 1 || p[0].k !== 't';
+  }
+
+  function plain(text) {
+    // the words without the marks, as a reader would say them: A_y -> "A y", x^2 -> "x 2"
+    return parts(text).map(function (p) { return p.k === 't' ? p.s : ' ' + p.s; }).join('');
+  }
+
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return {'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c];
+    });
+  }
+
+  function style() {
+    if (styled || typeof document === 'undefined' || !document.head) return;
+    styled = true;
+    var st = document.createElement('style');   // top is in the small letter's own size: SHIFT is in the line's
+    st.textContent = 'sub.bm,sup.bm{font-size:' + SMALL + 'em;line-height:0;position:relative;vertical-align:baseline}' +
+      'sub.bm{top:' + (SHIFT.sub / SMALL).toFixed(3) + 'em}sup.bm{top:' + (SHIFT.sup / SMALL).toFixed(3) + 'em}';
+    document.head.appendChild(st);
+  }
+
+  // escaped HTML with <sub>/<sup> for the marks: for pages that build their HTML as strings
+  function html(text) {
+    var p = parts(text);
+    if (p.length > 1 || p[0].k !== 't') style();
+    return p.map(function (q) { return q.k === 't' ? esc(q.s) : '<' + q.k + ' class="bm">' + esc(q.s) + '</' + q.k + '>'; }).join('');
+  }
+
+  // the nodes for a marked text: text and <sub>/<sup> in HTML; in SVG, <tspan>s that move the baseline (and, when more
+  // follows in the same line, one that brings it back)
+  function nodes(p, svg, more) {
+    var out = [];
+    if (svg) {
+      var now = 0;                                       // the baseline's shift so far, in the line's type size
+      p.forEach(function (q) {
+        var t = document.createElementNS(SVG, 'tspan'), size = q.k === 't' ? 1 : SMALL, to = SHIFT[q.k] || 0;
+        if (size !== 1) t.style.fontSize = size + 'em';
+        if (to !== now) t.setAttribute('dy', ((to - now) / size).toFixed(3) + 'em');
+        now = to;
+        t.textContent = q.s;
+        out.push(t);
+      });
+      if (more && now) {
+        var back = document.createElementNS(SVG, 'tspan');
+        back.setAttribute('dy', (-now).toFixed(3) + 'em');
+        back.textContent = '​';
+        out.push(back);
+      }
+      return out;
+    }
+    style();
+    p.forEach(function (q) {
+      if (q.k === 't') { out.push(document.createTextNode(q.s)); return; }
+      var e = document.createElement(q.k);
+      e.className = 'bm';
+      e.textContent = q.s;
+      out.push(e);
+    });
+    return out;
+  }
+
+  // fill an HTML element or an SVG <text>/<tspan> with the text; without marks this is exactly el.textContent = text
+  function fill(el, text) {
+    var s = text == null ? '' : String(text), p = parts(s);
+    el._raw = s;
+    if (p.length === 1 && p[0].k === 't') { el.textContent = s; return el; }
+    el.textContent = '';
+    nodes(p, el.namespaceURI === SVG, false).forEach(function (n) { el.appendChild(n); });
+    return el;
+  }
+
+  // the text an element was filled with (for pages that compare what is shown with what was asked)
+  function raw(el) {
+    return el && el._raw != null ? el._raw : (el ? el.textContent : '');
+  }
+
+  // for pages that write their HTML as strings in many places (the khel game): every text node put under ``root``, now
+  // or later, has its marks drawn; attributes, scripts, styles and form fields are left alone
+  var SKIP = {SCRIPT: 1, STYLE: 1, TEXTAREA: 1, INPUT: 1, OPTION: 1, SUB: 1, SUP: 1, TITLE: 1};
+  function mend(node) {
+    var s = node.data, parent = node.parentNode;
+    if (!parent || (s.indexOf('_') < 0 && s.indexOf('^') < 0) || SKIP[parent.nodeName.toUpperCase()] || parent.isContentEditable) return;
+    if (parent.classList && parent.classList.contains('bm-keep')) return;
+    var p = parts(s);
+    if (p.length === 1 && p[0].k === 't') return;
+    nodes(p, parent.namespaceURI === SVG, !!node.nextSibling).forEach(function (n) { parent.insertBefore(n, node); });
+    parent.removeChild(node);
+  }
+  function walk(root) {
+    if (!root) return;
+    if (root.nodeType === 3) { mend(root); return; }
+    if (root.nodeType !== 1 && root.nodeType !== 11) return;
+    var list = [], it = document.createTreeWalker(root, 4), n;
+    while ((n = it.nextNode())) list.push(n);
+    list.forEach(mend);
+  }
+  function watch(root) {
+    if (!root || typeof MutationObserver === 'undefined') return null;
+    walk(root);
+    var seen = new MutationObserver(function (changes) {
+      changes.forEach(function (c) {
+        if (c.type === 'characterData') mend(c.target);
+        else c.addedNodes.forEach(walk);
+      });
+    });
+    seen.observe(root, {childList: true, subtree: true, characterData: true});
+    return seen;
+  }
+
+  return {parts: parts, marked: marked, plain: plain, html: html, fill: fill, raw: raw, watch: watch};
+})();
+if (typeof module !== 'undefined' && module.exports) module.exports = BIEMarks;
+</script>
+<script>
+'use strict';
+// The whole view tells this page each shot, line, event and its state; this page tells the close view to follow, puts
+// the line's words under both views, and draws in the whole view where the close view looks. Messages, not reaching into
+// the frames, so it works from a file as well as from a server.
+const W = document.getElementById('whole'), C = document.getElementById('close'), sub = document.getElementById('tsub');
+const ready = new Set(), events = [];
+let state = {shot: 0, sentence: 0, playing: false}, audit = {outside: [], ghost: []}, wanted = false;
+function send(frame, m) { try { frame.contentWindow.postMessage(m, '*'); } catch (e) {} }
+function go() { if (ready.has('whole') && ready.has('close')) { send(W, {bie: 'play'}); return true; } return false; }
+window.addEventListener('message', ev => {
+  const m = ev.data || {}; if (!m.bie) return;
+  if (m.bie === 'ready') { ready.add(m.view); if (wanted && ready.size === 2) { wanted = false; go(); } return; }
+  if (ev.source === C.contentWindow) { if (m.bie === 'look') send(W, {bie: 'mark', box: m.box}); return; }
+  if (ev.source !== W.contentWindow) return;
+  const off = performance.now() - (m.now || performance.now());      // the whole view's clock in this page's clock
+  if (m.bie === 'shot') send(C, {bie: 'shot', shot: m.shot, k: m.k, via: m.via});
+  else if (m.bie === 'line') { send(C, {bie: 'line', shot: m.shot, k: m.k}); if (window.BIEMarks) BIEMarks.fill(sub, m.sub || ''); else sub.textContent = m.sub || ''; }
+  else if (m.bie === 'event') { const e = Object.assign({}, m.e); e.t = (e.t || 0) + off; if (e.at != null) e.at += off; events.push(e); }
+  else if (m.bie === 'state') { state = m.state || state; audit = m.audit || audit; }
+});
+// what tools/film_watch.py asks of a film page
+window.BIEFilm = {events, play: () => { if (!go()) wanted = true; }, state: () => state, audit: () => audit,
+                  ready: () => ready.size === 2};
+// opened by a person: one tap starts both views with sound
+const start = document.getElementById('start');
+if (!/autoplay/.test(location.hash)) { start.hidden = false; start.onclick = () => { start.hidden = true; window.BIEFilm.play(); }; }
+</script>
+</body></html>

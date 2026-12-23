@@ -1,0 +1,157 @@
+{
+ "schema": "bie.studio-run/1",
+ "section": "studio",
+ "stage": "film",
+ "status": "needs_fix",
+ "maker": "claude (Claude Code on Navin's Claude plan, the bie-scene-planner skill); pictures by Codex image_gen",
+ "brain": "claude",
+ "model": "opus, effort xhigh",
+ "cost": {
+  "total_inr": 0.0
+ },
+ "error": null,
+ "steps": [],
+ "chhaya": {
+  "from": "https://raw.githubusercontent.com/SEENAV01/Enterprise-bie/blindtest-results/runs/vm-w11-chhaya-126-brain-studio",
+  "lines": 31,
+  "worlds": 6,
+  "things": 28
+ },
+ "form": {
+  "by": "code",
+  "shots": 11,
+  "worlds": 6,
+  "gaps": 1,
+  "missing_voices": 0,
+  "checks": 11,
+  "unshown": [
+   "line 9: bharna-khaali, but nothing of the kit fills and no water rises"
+  ]
+ },
+ "tools": {
+  "python": "/var/lib/bie/voice-venv/bin/python",
+  "parts_extras": {
+   "installed": false
+  },
+  "three": "/var/lib/bie/film-tools/node_modules/three",
+  "mathjax": "/var/lib/bie/film-tools",
+  "opencv": "4.10.0",
+  "torch": "2.6.0+cpu",
+  "browser": "ok"
+ },
+ "resumed": {
+  "from": "https://raw.githubusercontent.com/SEENAV01/Enterprise-bie/blindtest-results/runs/vm-w11d-film-126d-brain-studio",
+  "done": [
+   "plan",
+   "pictures",
+   "place",
+   "place again"
+  ]
+ },
+ "review": "off",
+ "held": [],
+ "pictures": {
+  "wanted": 6,
+  "made": 6,
+  "failed": [],
+  "taken_back": true
+ },
+ "almaari": {
+  "from_almaari": 6,
+  "new_cards": 0,
+  "filled": [],
+  "missing": [],
+  "faces_by_eyes": true,
+  "sam": true
+ },
+ "times": {
+  "eyes": 0.13,
+  "code: form": 0.01,
+  "build 1": 1.14,
+  "look 1": 1.39
+ },
+ "sawaal": {
+  "asked": 13,
+  "passed": 11,
+  "failed": [
+   "L10: 'jalna' is on the screen — 'jalna' not shown",
+   "L12: 'cycle ke gol chakkar par ghoome; har station par khaali' is on the screen — 'cycle ke gol chakkar par ghoome; har station par khaali' not shown"
+  ],
+  "unchecked": 39
+ },
+ "first_build": {
+  "problems": [
+   "S6 sentence 1: pin 'station = beech ke molecule (intermediates)' is not spoken in this sentence (dikhaya = bola)",
+   "S9 sentence 4: roman is missing or too short",
+   "S5 sentence 2: Glycerol joins here but the film never shows where it came from; give that input came (a few words) or road (rule E4)",
+   "S5 sentence 2: Fatty acid joins here but the film never shows where it came from; give that input came (a few words) or road (rule E4)",
+   "S5 sentence 2: Fatty acid joins here but the film never shows where it came from; give that input came (a few words) or road (rule E4)",
+   "S5 sentence 2: Fatty acid joins here but the film never shows where it came from; give that input came (a few words) or road (rule E4)",
+   "S11 sentence 6: Glycerol joins here but the film never shows where it came from; give that input came (a few words) or road (rule E4)",
+   "S11 sentence 7: G3P joins here but the film never shows where it came from; give that input came (a few words) or road (rule E4)",
+   "S1 sentence 1: 6 different molecules on screen at once (Fat molecule, Fatty acid, Glycerol, Protein, Starch, glucose); at most 5: split the step over sentences or shots",
+   "S5 sentence 2: Glycerol takes part in the meeting but the line does not name it; name every molecule as it meets",
+   "S11 sentence 9: CoA takes part in the meeting but the line does not name it; name every molecule as it meets"
+  ],
+  "dream_problems": [],
+  "missing": [],
+  "cuts": [],
+  "minutes": 2.7
+ },
+ "session_steps": 0,
+ "problems": [
+  "S6 sentence 1: pin 'station = beech ke molecule (intermediates)' is not spoken in this sentence (dikhaya = bola)",
+  "S9 sentence 4: roman is missing or too short",
+  "S5 sentence 2: Glycerol joins here but the film never shows where it came from; give that input came (a few words) or road (rule E4)",
+  "S5 sentence 2: Fatty acid joins here but the film never shows where it came from; give that input came (a few words) or road (rule E4)",
+  "S5 sentence 2: Fatty acid joins here but the film never shows where it came from; give that input came (a few words) or road (rule E4)",
+  "S5 sentence 2: Fatty acid joins here but the film never shows where it came from; give that input came (a few words) or road (rule E4)",
+  "S11 sentence 6: Glycerol joins here but the film never shows where it came from; give that input came (a few words) or road (rule E4)",
+  "S11 sentence 7: G3P joins here but the film never shows where it came from; give that input came (a few words) or road (rule E4)",
+  "S1 sentence 1: 6 different molecules on screen at once (Fat molecule, Fatty acid, Glycerol, Protein, Starch, glucose); at most 5: split the step over sentences or shots",
+  "S5 sentence 2: Glycerol takes part in the meeting but the line does not name it; name every molecule as it meets",
+  "S11 sentence 9: CoA takes part in the meeting but the line does not name it; name every molecule as it meets",
+  "line 11 (S5): the screen stays still for 4.5 s",
+  "line 11 (S5): a moving thing stays hidden under 'catabolic' for 1.2 s",
+  "line 12 (S6): the screen stays still for 5.0 s",
+  "line 22 (S10): the screen stays still for 4.0 s",
+  "on a phone held upright the line's word is under 24' on 10 of 23 lines: line 21 20.7', line 22 20.7', line 24 20.7', line 25 20.7', line 26 20.7', line 27 20.7', line 28 20.7', line 29 20.7', line 30 20.7', line 31 20.7'"
+ ],
+ "film": "h12-6d",
+ "played": true,
+ "for_navin": {
+  "ready": false,
+  "unshown": 1,
+  "problems": 16
+ },
+ "made": {
+  "schema": "bie.claude-film-made/1",
+  "done": [
+   "plan",
+   "pictures",
+   "place",
+   "place again"
+  ],
+  "pictures": [
+   "bhandaar",
+   "fat-paas",
+   "kitaab",
+   "koshika",
+   "rail",
+   "seedhi"
+  ],
+  "ids": {
+   "bhandaar": "4dff45770f7311604abf336bea5d5ef02cfc2597",
+   "fat-paas": "59488716bd5b656ce942b0e8b9f06f9f791e1581",
+   "kitaab": "1dd261e2ef7b58bb675751a253f04406376bf985",
+   "koshika": "6276608c7df7213cef286b73c733f036ff481f86",
+   "rail": "7aef003f1543d94c8a6d57cc8dc35d7f43ef963a",
+   "seedhi": "9bc4776db2b0cdca4eb5ab3c3f1d43d38c473ab3"
+  }
+ },
+ "usage": {
+  "input_tokens": 0,
+  "output_tokens": 0
+ },
+ "minutes": 3.0
+}

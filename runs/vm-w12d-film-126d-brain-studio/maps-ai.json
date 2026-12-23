@@ -1,0 +1,786 @@
+{
+ "schema": "bie.world-map/1",
+ "worlds": {
+  "Teen bhandaar": {
+   "picture": "bhandaar",
+   "type": "cutaway",
+   "at": {
+    "Fats (upar baayein)": [
+     22,
+     20
+    ],
+    "Carbohydrates (upar beech)": [
+     49.5,
+     20
+    ],
+    "Proteins (upar daayein)": [
+     77.5,
+     21
+    ],
+    "Fat molecule": [
+     22,
+     44
+    ],
+    "Starch": [
+     50,
+     42
+    ],
+    "Protein": [
+     77.5,
+     45
+    ],
+    "glucose": [
+     50,
+     53
+    ],
+    "beech ke kadam": [
+     50,
+     67.5
+    ],
+    "aakhir (CO₂)": [
+     50,
+     79
+    ],
+    "CO₂": [
+     67,
+     74
+    ]
+   },
+   "clear": [
+    [
+     30,
+     62
+    ],
+    [
+     72,
+     58
+    ],
+    [
+     27,
+     76
+    ]
+   ]
+  },
+  "Purani kitaab": {
+   "picture": "kitaab",
+   "type": "photo",
+   "at": {
+    "Purani kitaab": [
+     47,
+     49
+    ],
+    "respiration = catabolic process": [
+     28,
+     32
+    ],
+    "catabolic pathway": [
+     71,
+     44
+    ],
+    "Purani muhar": [
+     91.5,
+     40
+    ]
+   },
+   "clear": [
+    [
+     28,
+     56
+    ],
+    [
+     75,
+     25
+    ],
+    [
+     74,
+     63
+    ]
+   ]
+  },
+  "Pakte beej ki koshika": {
+   "picture": "koshika",
+   "type": "cutaway",
+   "at": {
+    "Sarson ka beej": [
+     20,
+     5
+    ],
+    "phalli se aata sucrose (upar)": [
+     60.5,
+     13
+    ],
+    "Sucrose": [
+     60.5,
+     22
+    ],
+    "Glycolysis": [
+     60,
+     31
+    ],
+    "PGAL": [
+     60,
+     40
+    ],
+    "DHAP": [
+     70,
+     40
+    ],
+    "Pyruvic acid": [
+     54,
+     51
+    ],
+    "cytoplasm (glycolysis)": [
+     65,
+     55
+    ],
+    "CO₂": [
+     47,
+     20
+    ],
+    "Plastid": [
+     25,
+     45
+    ],
+    "Acetyl CoA": [
+     37,
+     36
+    ],
+    "plastid (kaarkhana)": [
+     14,
+     52
+    ],
+    "Fatty acid": [
+     15,
+     34
+    ],
+    "CoA": [
+     30,
+     58
+    ],
+    "mud kar plastid (kaarkhana)": [
+     46.5,
+     45
+    ],
+    "mitochondrion (Krebs' cycle) ki or": [
+     73,
+     49
+    ],
+    "Krebs' cycle": [
+     86,
+     49
+    ],
+    "Purani muhar": [
+     83,
+     22
+    ],
+    "muhar": [
+     83,
+     22
+    ],
+    "catabolic": [
+     83,
+     30
+    ],
+    "Fat molecule": [
+     46,
+     68
+    ],
+    "Glycerol": [
+     70,
+     61
+    ],
+    "Tel ki boond": [
+     29,
+     78
+    ],
+    "tel ki boondein (neeche)": [
+     56,
+     76
+    ]
+   },
+   "clear": [
+    [
+     70,
+     24
+    ],
+    [
+     50,
+     61
+    ]
+   ],
+   "flow": {
+    "what": "Sucrose",
+    "points": [
+     [
+      60.5,
+      8
+     ],
+     [
+      60.5,
+      14
+     ],
+     [
+      60.5,
+      22
+     ],
+     [
+      61,
+      30
+     ]
+    ]
+   }
+  },
+  "Railway line": {
+   "picture": "rail",
+   "type": "cutaway",
+   "at": {
+    "railway line": [
+     40,
+     56
+    ],
+    "Gaadi": [
+     16,
+     53
+    ],
+    "sawaari": [
+     7.1,
+     50.4
+    ],
+    "Carbon atom": [
+     21.8,
+     50.4
+    ],
+    "Station board": [
+     [
+      27.3,
+      27
+     ],
+     [
+      42.2,
+      27
+     ],
+     [
+      57.6,
+      27
+     ]
+    ],
+    "board ka naam badalna": [
+     11.8,
+     27
+    ],
+    "station par board ka naam badalna": [
+     84.6,
+     32
+    ],
+    "glucose 6-phosphate station": [
+     11.8,
+     39
+    ],
+    "station": [
+     27.3,
+     39
+    ],
+    "chadhna": [
+     27.3,
+     49
+    ],
+    "beech ke station par chadhna": [
+     42.4,
+     49
+    ],
+    "acetyl CoA station": [
+     57.5,
+     39
+    ],
+    "acetyl CoA station (yahin ruk)": [
+     57.5,
+     56
+    ],
+    "platform": [
+     55,
+     49
+    ],
+    "utarna": [
+     62.5,
+     49
+    ],
+    "Fatty acid": [
+     61,
+     61
+    ],
+    "beech ke station par utar kar kaarkhana jaana": [
+     68,
+     44
+    ],
+    "utar kar kaarkhana jaana": [
+     68,
+     37
+    ],
+    "kaarkhana": [
+     66.5,
+     21
+    ],
+    "Krebs' cycle": [
+     75,
+     63
+    ],
+    "Krebs' cycle (gol chakkar)": [
+     85.5,
+     54
+    ],
+    "aakhri station par utarna": [
+     85.5,
+     72
+    ],
+    "battery bharna": [
+     96.3,
+     73.7
+    ]
+   },
+   "clear": [
+    [
+     35,
+     12
+    ],
+    [
+     30,
+     72
+    ],
+    [
+     55,
+     76
+    ]
+   ],
+   "parts": [
+    {
+     "id": "carbon",
+     "name": "Carbon atom",
+     "seen": "front",
+     "looks": "one small matte black ball, a passenger in the open wagon next to the engine",
+     "box": [
+      20.9,
+      48.7,
+      22.8,
+      52.1
+     ],
+     "inside": [
+      [
+       21.8,
+       50.4
+      ]
+     ],
+     "outside": [
+      [
+       20.2,
+       50.4
+      ],
+      [
+       24.2,
+       49.5
+      ],
+      [
+       21.8,
+       53.6
+      ]
+     ]
+    },
+    {
+     "id": "gaadi",
+     "name": "Gaadi",
+     "seen": "side",
+     "looks": "small blue train: engine at the right, three open blue wagons carrying black balls",
+     "box": [
+      3.8,
+      46.3,
+      30.8,
+      56.6
+     ],
+     "inside": [
+      [
+       9,
+       53.5
+      ],
+      [
+       16,
+       53.5
+      ],
+      [
+       21,
+       53.5
+      ],
+      [
+       27,
+       52
+      ],
+      [
+       29,
+       50.5
+      ],
+      [
+       13.6,
+       50.4
+      ]
+     ],
+     "outside": [
+      [
+       2.5,
+       56.5
+      ],
+      [
+       11,
+       46.4
+      ],
+      [
+       26,
+       45.5
+      ],
+      [
+       33,
+       56
+      ],
+      [
+       12,
+       59
+      ]
+     ]
+    },
+    {
+     "id": "krebs-loop",
+     "name": "Krebs' cycle",
+     "seen": "",
+     "looks": "round loop of railway track lying on the ground, seen from above and in front",
+     "box": [
+      72.3,
+      37.5,
+      99.3,
+      70.5
+     ],
+     "inside": [
+      [
+       73.6,
+       54
+      ],
+      [
+       97.6,
+       54
+      ],
+      [
+       76.5,
+       44
+      ],
+      [
+       94.5,
+       44
+      ],
+      [
+       78,
+       65
+      ],
+      [
+       93,
+       65
+      ]
+     ],
+     "outside": [
+      [
+       85.5,
+       54
+      ],
+      [
+       85,
+       47
+      ],
+      [
+       70.5,
+       47
+      ],
+      [
+       96.3,
+       73.7
+      ],
+      [
+       85,
+       72
+      ],
+      [
+       84.6,
+       39
+      ]
+     ]
+    },
+    {
+     "id": "pahiya",
+     "name": "Kaarkhana ka pahiya",
+     "seen": "front",
+     "looks": "large spoked iron wheel on the factory's front wall, round, face-on",
+     "box": [
+      69.2,
+      19.8,
+      76.7,
+      34.6
+     ],
+     "inside": [
+      [
+       73,
+       27.3
+      ],
+      [
+       70.5,
+       27.3
+      ],
+      [
+       75.5,
+       27.3
+      ],
+      [
+       73,
+       22
+      ],
+      [
+       73,
+       32.5
+      ]
+     ],
+     "outside": [
+      [
+       67.3,
+       25.5
+      ],
+      [
+       78,
+       25
+      ],
+      [
+       73,
+       36.5
+      ],
+      [
+       73,
+       17.5
+      ]
+     ]
+    }
+   ],
+   "flow": {
+    "what": "drop",
+    "points": [
+     [
+      3,
+      56
+     ],
+     [
+      20,
+      56
+     ],
+     [
+      40,
+      56
+     ],
+     [
+      57.5,
+      56
+     ],
+     [
+      70,
+      56
+     ],
+     [
+      73.6,
+      56
+     ],
+     [
+      78,
+      66
+     ],
+     [
+      85.5,
+      69.5
+     ],
+     [
+      93,
+      66
+     ],
+     [
+      97.6,
+      54
+     ],
+     [
+      93,
+      42
+     ],
+     [
+      85.5,
+      38.5
+     ],
+     [
+      78,
+      42
+     ],
+     [
+      73.6,
+      52
+     ]
+    ]
+   }
+  },
+  "Fat molecule paas se": {
+   "picture": "fat-paas",
+   "type": "cutaway",
+   "at": {
+    "Fatty acid": [
+     48,
+     36
+    ],
+    "CoA": [
+     30,
+     62
+    ],
+    "Acetyl CoA": [
+     68,
+     62
+    ]
+   },
+   "clear": [
+    [
+     50,
+     18
+    ],
+    [
+     84,
+     30
+    ],
+    [
+     50,
+     74
+    ]
+   ]
+  },
+  "Respiration ki seedhi": {
+   "picture": "seedhi",
+   "type": "cutaway",
+   "at": {
+    "DHAP ⇌ PGAL": [
+     51.5,
+     45
+    ],
+    "PGAL": [
+     60,
+     45
+    ],
+    "Pyruvic acid": [
+     50,
+     53
+    ],
+    "Acetyl CoA": [
+     50,
+     62
+    ],
+    "α-ketoglutaric acid": [
+     60,
+     79
+    ],
+    "PGAL, pyruvic acid, acetyl CoA, Krebs' cycle": [
+     [
+      60,
+      45
+     ],
+     [
+      50,
+      53
+     ],
+     [
+      50,
+      62
+     ],
+     [
+      51.5,
+      70
+     ]
+    ],
+    "banane ki shaakha (bahar)": [
+     28,
+     67
+    ],
+    "Pakte beej ki koshika": [
+     14,
+     24
+    ],
+    "Fatty acid": [
+     14,
+     60
+    ]
+   },
+   "clear": [
+    [
+     75,
+     25
+    ],
+    [
+     78,
+     55
+    ],
+    [
+     25,
+     50
+    ]
+   ],
+   "flow": {
+    "what": "drop",
+    "points": [
+     [
+      50,
+      11
+     ],
+     [
+      50,
+      20
+     ],
+     [
+      50,
+      28.5
+     ],
+     [
+      50,
+      37.5
+     ],
+     [
+      51.5,
+      45
+     ],
+     [
+      50,
+      53
+     ],
+     [
+      50,
+      62
+     ],
+     [
+      51.5,
+      70
+     ],
+     [
+      60,
+      79
+     ],
+     [
+      56,
+      86
+     ],
+     [
+      47,
+      86
+     ],
+     [
+      43,
+      79
+     ],
+     [
+      51.5,
+      70
+     ]
+    ]
+   }
+  }
+ }
+}

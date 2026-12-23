@@ -1,0 +1,48 @@
+{
+ "gaps": [
+  "line 9: bharna-khaali, but nothing of the kit fills and no water rises"
+ ],
+ "shots": 11,
+ "lines": 31,
+ "jagah": [
+  "L8: the name 'station = beech ke molecule (intermediates)' keeps off the picture's parts ([27.3, 35.0] -> [27.3, 38.0])",
+  "L12: the name 'station = beech ke molecule (intermediates)' keeps off the picture's parts ([27.3, 35.0] -> [27.3, 38.0])",
+  "L17: G3P ends apart ([28.0, 67.0] -> [28.0, 70.4])",
+  "L21: the name 'railway line = respiration ka raasta' keeps off the picture's parts ([40.0, 52.0] -> [35.4, 61.4])"
+ ],
+ "missing_voices": 0,
+ "checks": {
+  "problems": [
+   "S6 sentence 1: pin 'station = beech ke molecule (intermediates)' is not spoken in this sentence (dikhaya = bola)",
+   "S9 sentence 4: roman is missing or too short",
+   "S5 sentence 2: Glycerol joins here but the film never shows where it came from; give that input came (a few words) or road (rule E4)",
+   "S5 sentence 2: Fatty acid joins here but the film never shows where it came from; give that input came (a few words) or road (rule E4)",
+   "S5 sentence 2: Fatty acid joins here but the film never shows where it came from; give that input came (a few words) or road (rule E4)",
+   "S5 sentence 2: Fatty acid joins here but the film never shows where it came from; give that input came (a few words) or road (rule E4)",
+   "S11 sentence 6: Glycerol joins here but the film never shows where it came from; give that input came (a few words) or road (rule E4)",
+   "S11 sentence 7: G3P joins here but the film never shows where it came from; give that input came (a few words) or road (rule E4)",
+   "S1 sentence 1: 6 different molecules on screen at once (Fat molecule, Fatty acid, Glycerol, Protein, Starch, glucose); at most 5: split the step over sentences or shots",
+   "S5 sentence 2: Glycerol takes part in the meeting but the line does not name it; name every molecule as it meets",
+   "S11 sentence 9: CoA takes part in the meeting but the line does not name it; name every molecule as it meets"
+  ]
+ },
+ "fixes": [
+  "line 12 cheezein: ['Station board'] -> ['Station board', \"Krebs' cycle\"]",
+  "line 12 dekhna: \"magnifier PGAL, pyruvic acid aur acetyl CoA stationon par ghoome; har station par khaali '?'\" -> \"magnifier PGAL, pyruvic acid aur acetyl CoA stationon par, phir Krebs' cycle ke gol chakkar par ghoome; har station par khaali '?'\"",
+  "line 15 raasta: 'cytoplasm (glycolysis) → plastid (kaarkhana)' -> 'Acetyl CoA → plastid (kaarkhana)'",
+  "line 15 dekhna: 'acetyl CoA ke tukde khaali saanche mein aakar baithein; ✓' -> 'plastid ke andar acetyl CoA ke tukde khaali saanche mein aakar baithein; ✓'",
+  "line 25 raasta: 'cytoplasm (glycolysis) → plastid (kaarkhana)' -> 'cytoplasm (glycolysis) → Acetyl CoA'",
+  "line 26 raasta: \"acetyl CoA → mitochondrion (Krebs' cycle) ki or → mud kar plastid (kaarkhana)\" -> 'Acetyl CoA → plastid (kaarkhana)'",
+  "line 26 dekhna: \"Krebs' cycle (mitochondrion) ki or jaata teer ✕ se kate; acetyl CoA mud kar plastid ki or jaaye\" -> \"plastid mein bana acetyl CoA plastid ke andar hi kaarkhane ki or mude; mitochondrion ke Krebs' cycle ki or teer ✕\"",
+  "line 27 raasta: 'cytoplasm (glycolysis) → plastid (kaarkhana)' -> 'Acetyl CoA → plastid (kaarkhana)'"
+ ],
+ "sawaal": {
+  "asked": 13,
+  "passed": 11,
+  "failed": [
+   "L10: 'jalna' is on the screen — 'jalna' not shown",
+   "L12: 'cycle ke gol chakkar par ghoome; har station par khaali' is on the screen — 'cycle ke gol chakkar par ghoome; har station par khaali' not shown"
+  ],
+  "unchecked": 39
+ }
+}
