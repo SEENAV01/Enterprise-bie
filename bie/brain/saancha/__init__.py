@@ -207,6 +207,18 @@ def for_heading(heading: str) -> dict | None:
     return next((m for m in map(lao, sab()) if str(heading or "").strip() in (m.get("heading") or [])), None)
 
 
+def brief(model: dict) -> str:
+    """The model in a few lines for a writer of BIE (the chhaya, a game, the notes): each step with its counts and places,
+    and the book's numbers. A writer that starts from it has nothing about the process left to work out."""
+    def side(d):
+        return " + ".join(f"{n if n > 1 else ''} {naam(model, k)} ({(model['jagahen'].get(_at(k)[1]) or {}).get('naam') or _at(k)[1]})".strip()
+                          for k, n in d.items())
+    out = [f"{i}. {s.get('naam') or s['id']}" + (f" [{naam(model, s['kaun'])}]" if s.get("kaun") else "")
+           + f": {side(s.get('leta') or {})} → {side(s.get('deta') or {})}" for i, s in enumerate(model.get("kadam") or [], 1)]
+    out += [f"- {f['kya']}: kitab {f['kitna']}" + (f". {f['farak']}" if f.get("farak") else "") for f in model.get("kitab") or []]
+    return "\n".join(out)
+
+
 def _totals(side: dict) -> Counter:
     out = Counter()
     for key, n in side.items():
@@ -261,9 +273,9 @@ def milao(model: dict, before: dict, after: dict) -> list:
     return out
 
 
-def film_jaanch(chhaya: dict) -> list:
+def film_jaanch(chhaya: dict, heading: str = "") -> list:
     """Every line of a chhaya whose hisaab disagrees with its heading's model."""
-    model = for_heading(chhaya.get("heading") or "")
+    model = for_heading(heading or chhaya.get("heading") or "")
     if not model:
         return []
     from .. import molecule_hisaab

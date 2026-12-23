@@ -82,6 +82,7 @@ STUDIO_STAGES = ("questions", "naksha", "script", "films", "games", "book", "pyq
                  "student",    # the AI student: reads only a script run's script, answers the book's questions (padav 2a)
                  "reviewer",   # the blind second reviewer of a script run, heading by heading (design v2, padav 2a)
                  "tags",       # the writer tags a heading's lines with the sawaal-suchi (design v2, padav 2; 5 December 2026)
+                 "saancha",    # the writer writes a heading's shared model from the book; code checks it (24 December 2026)
                  "khel")       # a heading's revision game by the Claude maker, built by BIE (part 6, step 5; 12 December 2026)
 # naksha: the chapter's teaching plan in two shapes from Section 1's chapter map (Navin, 21 November 2026)
 # "voice" (P1-D, Navin 5 November 2026): Chatterbox Multilingual speaks a video's narration sentences on this machine's
@@ -102,6 +103,8 @@ CLAUDE_STAGES = ("script", "copy", "chapter",   # copy: a newer locked copy of t
                             # (Navin, 2 December 2026, 22:47: "yess for the claude film step"; tools/vm_claude_film.py)
                  "tags",    # tags: every line of one heading tagged with the sawaal-suchi; no command, BIE checks
                             # (Navin, 5 December 2026, 18:34: "Shuru karo"; tools/vm_claude_tags.py)
+                 "saancha", # saancha: a heading's process as one checked model, from the book; no command, the same limits as
+                            # tags (Raasta 2, Navin, 23 December 2026, 23:09; tools/vm_claude_saancha.py)
                  "khel")    # khel: a heading's game form and world plan by Claude, checked, built, voiced and played by
                             # BIE; one read-only command, tools/khel_check.py (Navin's security yes, 13 December 2026, on a card;
                             # tools/vm_claude_khel.py)
@@ -205,7 +208,7 @@ def validate(job: dict) -> dict:
     if out["section"] == "studio" and out.get("stage", "questions") == "questions" and not out.get("source"):
         raise JobError("source: needed for studio questions")
     if out["section"] == "studio" and out.get("stage") in ("naksha", "script", "films", "games", "book", "dub", "student",
-                                                            "reviewer", "tags") and not out.get("from_run"):
+                                                            "reviewer", "tags", "saancha") and not out.get("from_run"):
         raise JobError(f"from_run: needed for studio {out.get('stage')} (the earlier run: questions Navin said yes to, or films)")
     if out["section"] == "studio" and out.get("stage") == "dub" and not out.get("language"):
         raise JobError("language: needed for studio dub (the target codes, for example 'ta te ml mr en')")
@@ -311,8 +314,11 @@ def validate(job: dict) -> dict:
     # pictures drawn by Codex (Navin, 2 December 2026, 22:47: "yess for the claude film step")
     if out["section"] == "studio" and out.get("stage") == "tags" and (out["maker"] != "claude" or not out.get("videos")):
         raise JobError("studio tags: maker claude and one heading in videos (for example h11-6-3a)")
-    if ("writer_model" in out or "effort" in out) and not (out["section"] == "studio" and out.get("stage") == "tags"):
-        raise JobError("writer_model and effort: only for studio tags")
+    if out["section"] == "studio" and out.get("stage") == "saancha" and (
+            out["maker"] != "claude" or not re.fullmatch(r"h\d{1,2}(-\d{1,2}){1,3}", str(out.get("videos") or ""))):
+        raise JobError("studio saancha: maker claude and one heading in videos (for example h12-4-2)")
+    if ("writer_model" in out or "effort" in out) and not (out["section"] == "studio" and out.get("stage") in ("tags", "saancha")):
+        raise JobError("writer_model and effort: only for studio tags and saancha")
     if "writer_model" in out and out["writer_model"] not in WRITER_MODELS:
         raise JobError("writer_model: one of " + ", ".join(WRITER_MODELS))
     if "effort" in out and out["effort"] not in EFFORTS:
@@ -398,7 +404,7 @@ def argv(job: dict, out: Path, python: str = sys.executable) -> list:
             cmd.append("--no-review")
         if job.get("place_fresh") is True and job.get("stage") == "film":   # 19 December 2026: place in its own session
             cmd.append("--place-fresh")
-        if job.get("stage") == "tags":       # the tag writer's model and effort, when the job names them
+        if job.get("stage") in ("tags", "saancha"):       # the tag writer's model and effort, when the job names them
             for name in ("writer_model", "effort"):
                 if job.get(name):
                     cmd += ["--" + name.replace("_", "-"), str(job[name])]

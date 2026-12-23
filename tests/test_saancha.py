@@ -141,6 +141,16 @@ class LinesAgainstTheModel(unittest.TestCase):
         self.assertEqual(saancha.film_jaanch({"heading": "12.6", "lines": rows}), [])
 
 
+    def test_a_writer_gets_the_model_in_a_few_lines(self):
+        text = saancha.brief(saancha.lao("shwasan_ets"))
+        self.assertIn("1. NADH se UQ [Complex I (NADH dehydrogenase)]: NADH (Matrix) + UQ (Inner mitochondrial membrane) + 5 H⁺ (Matrix) → ", text)
+        self.assertIn("- ek NADH se ATP: kitab 3.", text)
+        self.assertLess(len(text), 2600)
+        import sys as _s
+        _s.path.insert(0, str(ROOT / "tools"))
+        import vm_claude_tags
+        self.assertIn(text, vm_claude_tags.MODEL.format(model=text))
+
     def test_the_films_corner_says_the_origin_the_model_knows(self):
         from bie.brain import chhaya_film
         chhaya = {"heading": "12.4.2", "duniya": [{"naam": "W", "scale": "anu"}], "vastu_kosh": [], "lines": []}

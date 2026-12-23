@@ -28,6 +28,7 @@ ROOT = Path(__file__).resolve().parents[1]
 STAGES = {                                    # stage name: its entry files
     "script": ["tools/vm_claude.py"],
     "chhaya": ["tools/vm_claude_tags.py"],
+    "saancha": ["tools/vm_claude_saancha.py"],
     "film": ["tools/vm_claude_film.py"],
     "game": ["tools/vm_claude_khel.py"],
     "studio": ["tools/vm_studio.py"],          # notes (book), pyq, dub, films (Codex) and the older studio stages

@@ -1471,7 +1471,7 @@ def install_copy(args, *, run=subprocess.run, binary: str = "") -> dict:
 
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
-    parser.add_argument("stage", choices=["script", "copy", "chapter", "film", "tags", "khel"])
+    parser.add_argument("stage", choices=["script", "copy", "chapter", "film", "tags", "saancha", "khel"])
     parser.add_argument("--from-run", default="")
     parser.add_argument("--chapter-map", default="")
     parser.add_argument("--videos", default="")
@@ -1515,6 +1515,11 @@ def main(argv=None) -> int:
         import vm_claude_film
         summary = vm_claude_film.run_film(args)
         print(json.dumps({k: summary.get(k) for k in ("status", "error", "minutes", "problems")}, ensure_ascii=False))
+        return 0 if summary["status"] in ("ok", "needs_fix") else 1
+    if args.stage == "saancha":                  # tools/vm_claude_saancha.py (Raasta 2, 23 December 2026)
+        import vm_claude_saancha
+        summary = vm_claude_saancha.run_saancha(args)
+        print(json.dumps({k: summary.get(k) for k in ("status", "error", "heading", "rounds", "mel", "minutes")}, ensure_ascii=False))
         return 0 if summary["status"] in ("ok", "needs_fix") else 1
     if args.stage == "tags":                     # tools/vm_claude_tags.py (Navin, 5 December 2026, 18:34)
         import vm_claude_tags
