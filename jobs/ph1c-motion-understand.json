@@ -1,0 +1,16 @@
+{
+ "job": "bie.vm-job/1",
+ "id": "ph1c-motion-understand",
+ "section": "understand",
+ "source": "https://raw.githubusercontent.com/SEENAV01/Enterprise-bie/blindtest-inputs/chapters/ncert-class11-physics-ch2-motion-in-a-straight-line.pdf",
+ "course": "title=2. Motion in a Straight Line;subject=Physics (NCERT Class 11);learners=Class 11 students and NEET / JEE aspirants;exam=NEET / JEE;language=Hinglish",
+ "maker": "codex",
+ "reviewer": "codex",
+ "reviewer_model": "same",
+ "max_inr": 1,
+ "workers": 3,
+ "max_rounds": 3,
+ "note": "Physics Chapter 2 again from ph1b's pages (resume_from: pages that pass today's checks are reused), so the chapter's structure is made again with PR #561: 2.4 (read as a table) and the Summary (underlined letter by letter) were under 2.3. Level as Navin chose: Class 11, NEET/JEE. Codex on the ChatGPT plan, Rs 0.",
+ "level": "neet_11_12",
+ "resume_from": "https://raw.githubusercontent.com/SEENAV01/Enterprise-bie/blindtest-results/runs/vm-ph1b-motion-understand-brain-understand"
+}
