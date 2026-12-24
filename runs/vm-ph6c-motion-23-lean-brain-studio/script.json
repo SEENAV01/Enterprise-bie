@@ -1,0 +1,1750 @@
+{
+ "chapter_title": "2. Motion in a Straight Line",
+ "parts": [
+  {
+   "section": "2.3",
+   "goal": "Velocity ka badlaav har metre ke hisaab se ginein, ya har second ke hisaab se?",
+   "misaal": "Gend aur Galileo ka tirchha takhta: takhta = seedhi line (upar ki taraf positive), uski naali mein ludhakti gend = chalti cheez, har second ki tik = barabar samay, chalk ke nishaan = position, gend ka velocity meter = velocity; upar dhakeli gend ka dheema hona, sabse upar ek pal rukna aur tez hote hue lautna = ek hi negative acceleration",
+   "facts": [
+    {
+     "id": "f1",
+     "item": "p003-i12",
+     "kind": "book",
+     "term": "",
+     "fact": "Chalti cheez ki velocity aam taur par chalte-chalte badalti rehti hai; sawaal hai ki is badlaav ko kaise bataayein."
+    },
+    {
+     "id": "f2",
+     "item": "p003-i12",
+     "kind": "book",
+     "term": "",
+     "fact": "Is badlaav ko distance ke saath velocity ke badalne ki rate se bataayein ya time ke saath; yeh mushkil Galileo ke samay bhi thi."
+    },
+    {
+     "id": "f3",
+     "item": "p003-i12",
+     "kind": "book",
+     "term": "",
+     "fact": "Pehle socha gaya ki yeh badlaav distance ke saath velocity ke badalne ki rate se bataya jaaye."
+    },
+    {
+     "id": "f4",
+     "item": "p003-i12",
+     "kind": "word",
+     "term": "free fall",
+     "fact": "Free fall: aisa girna jismein gravity ke alawa doosre balon, jaise hawa ki rukawat, ka asar nahi liya jaata."
+    },
+    {
+     "id": "f5",
+     "item": "p003-i12",
+     "kind": "word",
+     "term": "inclined plane",
+     "fact": "Inclined plane: samtal zameen se tirchhi rakhi seedhi satah, jaise ek sira utha hua lamba takhta."
+    },
+    {
+     "id": "f6",
+     "item": "p003-i12",
+     "kind": "extra",
+     "term": "",
+     "fact": "Galileo (lagbhag 400 saal pehle, Italy) ne takhta isliye liya kyunki seedha girna us zamane ki ghadiyon se naapne ke liye bahut tez tha; takhta girne ko dheema karta hai, niyam wahi rehta hai."
+    },
+    {
+     "id": "f7",
+     "item": "p003-i12",
+     "kind": "book",
+     "term": "",
+     "fact": "Free fall aur inclined plane ke adhyayan se Galileo ne paaya ki free fall mein time ke saath velocity ke badalne ka rate sabhi cheezon ke liye constant rehta hai."
+    },
+    {
+     "id": "f8",
+     "item": "p003-i12",
+     "kind": "book",
+     "term": "",
+     "fact": "Distance ke saath velocity ka badlaav constant nahi; girne ki doori badhne ke saath woh ghatta hai."
+    },
+    {
+     "id": "f9",
+     "item": "p003-i12",
+     "kind": "book",
+     "term": "acceleration",
+     "fact": "Isi se acceleration ka concept bana: time ke saath velocity ke badalne ki rate."
+    },
+    {
+     "id": "f10",
+     "item": "p003-i12",
+     "kind": "extra",
+     "term": "",
+     "fact": "Takhte par chhodi gend: 0, 1, 2, 3 s par velocity 0, 2, 4, 6 m s⁻¹ aur doori 0, 1, 4, 9 m; har second +2, par har metre pehle 2, phir lagbhag 0.67, phir 0.4."
+    },
+    {
+     "id": "f11",
+     "item": "p003-i12",
+     "kind": "extra",
+     "term": "",
+     "fact": "Zameen ke paas free fall mein, hawa ki rukawat na ho toh, velocity har second lagbhag 9.8 m s⁻¹ badhti hai, bhaari aur halki cheez ki ek jaisi."
+    },
+    {
+     "id": "f12",
+     "item": "p003-i12",
+     "kind": "extra",
+     "term": "",
+     "fact": "Lift chalna shuru kare ya rukne lage, tab pet mein ajeeb lagta hai, ek jaisi velocity par nahi: shareer velocity ka badlaav mehsoos karta hai; iski wajah force hai (Chapter 4)."
+    },
+    {
+     "id": "f13",
+     "item": "p003-i13",
+     "kind": "base",
+     "term": "",
+     "fact": "Velocity ka badlaav (velocity difference) = baad ki velocity − pehle ki velocity, sign ke saath (subtraction of signed numbers); seedhi line par signed velocity ka sign direction batata hai."
+    },
+    {
+     "id": "f14",
+     "item": "p003-i13",
+     "kind": "word",
+     "term": "average acceleration",
+     "fact": "Average acceleration: chune samay mein velocity ka kul badlaav, us samay se bhaag dene par mila rate (average as an interval rate)."
+    },
+    {
+     "id": "f15",
+     "item": "p003-i13",
+     "kind": "extra",
+     "term": "",
+     "fact": "Kam jhuke takhte par gend 0 se 6 m s⁻¹ tak 6 s mein (1 m s⁻²), hamare takhte par 3 s mein (2 m s⁻²): badlaav ek, samay alag."
+    },
+    {
+     "id": "f16",
+     "item": "p003-i14",
+     "kind": "book",
+     "term": "",
+     "fact": "ā = (v₂ − v₁)/(t₂ − t₁) = Δv/Δt; v₂ aur v₁ samay t₂ aur t₁ par instantaneous velocities, yaani seedhe velocities."
+    },
+    {
+     "id": "f17",
+     "item": "p003-i14",
+     "kind": "word",
+     "term": "Δv",
+     "fact": "Δv: aakhri velocity mein se pehli velocity ghataane par mila badlaav; Δ (delta) = baad ki value − pehle ki value; Δt = beeta samay (elapsed time)."
+    },
+    {
+     "id": "f18",
+     "item": "p003-i14",
+     "kind": "book",
+     "term": "",
+     "fact": "Average acceleration har unit time mein velocity ka average badlaav hai."
+    },
+    {
+     "id": "f19",
+     "item": "p003-i14",
+     "kind": "word",
+     "term": "m s⁻²",
+     "fact": "m s⁻²: acceleration ki SI unit, metre per second square; har second velocity kitne m s⁻¹ badalti hai; m s⁻¹ ko s se bhaag (velocity and time units)."
+    },
+    {
+     "id": "f20",
+     "item": "p003-i14",
+     "kind": "extra",
+     "term": "",
+     "fact": "Δv velocity ka badlaav hai, speed ka nahi: +4 se −4 m s⁻¹ par speed wahi 4, par Δv = −8 m s⁻¹."
+    },
+    {
+     "id": "f21",
+     "item": "p003-i14",
+     "kind": "extra",
+     "term": "",
+     "fact": "Car 0 se 100 km/h lagbhag 10 s mein: 100 ÷ 3.6 ≈ 27.8 m s⁻¹, average acceleration ≈ 2.8 m s⁻²."
+    },
+    {
+     "id": "f22",
+     "item": "p003-i15",
+     "kind": "base",
+     "term": "slope",
+     "fact": "Graph slope as rise/run: khadi line par badlaav ÷ leti line par badlaav (vertical change divided by horizontal change); velocity–time axes: leti line samay, khadi line velocity."
+    },
+    {
+     "id": "f23",
+     "item": "p003-i15",
+     "kind": "book",
+     "term": "",
+     "fact": "Velocity–time plot par average acceleration (v₂, t₂) aur (v₁, t₁) wale points ko jodne wali seedhi line ki slope hai."
+    },
+    {
+     "id": "f24",
+     "item": "p003-i15",
+     "kind": "extra",
+     "term": "",
+     "fact": "Gend: 1 s par 2, 3 s par 6 m s⁻¹; slope = (6 − 2)/(3 − 1) = 2 m s⁻²; interval ke liye do siron wali line, ek sire ki tangent nahi."
+    },
+    {
+     "id": "f25",
+     "item": "p004-i1",
+     "kind": "word",
+     "term": "Instantaneous acceleration",
+     "fact": "Instantaneous acceleration: kisi ek pal par velocity kitni tezi se badal rahi hai."
+    },
+    {
+     "id": "f26",
+     "item": "p004-i1",
+     "kind": "base",
+     "term": "",
+     "fact": "Instantaneous velocity as a limiting rate: Δt ko zero ke paas le jaakar average velocity Δx/Δt ki limit, dx/dt (limits of ratios); speed us velocity ka magnitude."
+    },
+    {
+     "id": "f27",
+     "item": "p004-i1",
+     "kind": "book",
+     "term": "",
+     "fact": "Instantaneous acceleration ko instantaneous velocity ki tarah hi define karte hain; jaise accelerator dabate driver ki car ka badalta acceleration."
+    },
+    {
+     "id": "f28",
+     "item": "p004-i2",
+     "kind": "book",
+     "term": "",
+     "fact": "a = lim(Δt→0) Δv/Δt = dv/dt; a instantaneous acceleration, v velocity, t time, Δv chhote samay Δt mein velocity ka badlaav."
+    },
+    {
+     "id": "f29",
+     "item": "p004-i2",
+     "kind": "word",
+     "term": "dv/dt",
+     "fact": "dv/dt: ek pal par velocity badalne ki rate; velocity ka time ke saath derivative."
+    },
+    {
+     "id": "f30",
+     "item": "p004-i2",
+     "kind": "extra",
+     "term": "",
+     "fact": "Δt ko zero ke barabar nahi rakhte (0/0); v = 5.0t m s⁻¹ (x = a + bt² se) ka dv/dt = 5.0 m s⁻² = 2b, na a, na b."
+    },
+    {
+     "id": "f31",
+     "item": "p004-i3",
+     "kind": "base",
+     "term": "tangent",
+     "fact": "Tangent: curve ke kisi point par usi pal ki disha wali seedhi line; x–t graph par uski slope velocity thi."
+    },
+    {
+     "id": "f32",
+     "item": "p004-i3",
+     "kind": "book",
+     "term": "",
+     "fact": "Kisi pal ka acceleration us pal v–t curve ki tangent ki slope hai."
+    },
+    {
+     "id": "f33",
+     "item": "p004-i3",
+     "kind": "extra",
+     "term": "",
+     "fact": "v–t graph ki oonchai velocity, slope acceleration; curve ki choti ya ghaati par tangent leti, us pal acceleration zero."
+    },
+    {
+     "id": "f34",
+     "item": "p004-i4",
+     "kind": "base",
+     "term": "magnitude",
+     "fact": "Velocity mein magnitude (kitni tez, yaani speed = |velocity|) aur direction dono; speed as magnitude of velocity."
+    },
+    {
+     "id": "f35",
+     "item": "p004-i4",
+     "kind": "word",
+     "term": "direction",
+     "fact": "Direction: kis taraf chal rahe hain."
+    },
+    {
+     "id": "f36",
+     "item": "p004-i4",
+     "kind": "book",
+     "term": "",
+     "fact": "Velocity ka badlaav magnitude, direction ya dono mein ho sakta hai; isliye acceleration speed ke badalne, direction ke badalne ya dono se."
+    },
+    {
+     "id": "f37",
+     "item": "p004-i4",
+     "kind": "book",
+     "term": "",
+     "fact": "Velocity ki tarah acceleration bhi positive, negative ya zero ho sakta hai."
+    },
+    {
+     "id": "f38",
+     "item": "p004-i4",
+     "kind": "extra",
+     "term": "",
+     "fact": "Seedhi line par direction badalne ke liye rukna aur ulta chalna padta hai; seedhi line par ek jaisi speed = ek jaisi velocity = zero acceleration; mod par ek speed se mudti car bhi accelerate karti hai (agla chapter)."
+    },
+    {
+     "id": "f39",
+     "item": "p004-i4",
+     "kind": "base",
+     "term": "",
+     "fact": "Direction and signed velocity: seedhi line par ek taraf positive chunte hain; takhte par upar positive, neeche negative; acceleration as velocity change."
+    },
+    {
+     "id": "f40",
+     "item": "p004-i8",
+     "kind": "word",
+     "term": "Position-time graph",
+     "fact": "Position-time graph (x–t graph): samay ke saath cheez kahan hai, yeh dikhane wala graph."
+    },
+    {
+     "id": "f41",
+     "item": "p004-i5",
+     "kind": "base",
+     "term": "",
+     "fact": "Position–time slope gives velocity: x–t graph mein tangent ki slope velocity; slope ka badalna (concavity) acceleration batata hai; smooth position extremum par zero velocity."
+    },
+    {
+     "id": "f42",
+     "item": "p004-i5",
+     "kind": "book",
+     "term": "",
+     "fact": "Position-time graph positive acceleration par upar ki taraf mudta hai, negative par neeche ki taraf, aur zero acceleration par seedhi line hai."
+    },
+    {
+     "id": "f43",
+     "item": "p004-i5",
+     "kind": "word",
+     "term": "curves upward",
+     "fact": "Curves upward: samay badhne par graph ki slope badhti jaaye."
+    },
+    {
+     "id": "f44",
+     "item": "p004-i8",
+     "kind": "label",
+     "term": "x",
+     "fact": "x: har graph ki khadi position axis, unit metre."
+    },
+    {
+     "id": "f45",
+     "item": "p004-i8",
+     "kind": "label",
+     "term": "t",
+     "fact": "t: leti time axis, daayin taraf badhta, unit second; 0 par dono axes milti hain."
+    },
+    {
+     "id": "f46",
+     "item": "p004-i8",
+     "kind": "label",
+     "term": "Positive a",
+     "fact": "Panel (a): Positive a, upar mudti curve jo pehle ghatti hai, sabse neeche pahunchkar badhti hai."
+    },
+    {
+     "id": "f47",
+     "item": "p004-i8",
+     "kind": "label",
+     "term": "Negative a",
+     "fact": "Panel (b): Negative a, neeche mudti curve jo pehle badhti hai, sabse upar pahunchkar ghatti hai."
+    },
+    {
+     "id": "f48",
+     "item": "p004-i8",
+     "kind": "label",
+     "term": "a = 0",
+     "fact": "Panel (c): a = 0, upar jaati seedhi line; ek jaisi velocity."
+    },
+    {
+     "id": "f49",
+     "item": "p004-i8",
+     "kind": "extra",
+     "term": "",
+     "fact": "(b) = takhte par upar dhakeli gend, upar positive; (a) = wahi gend, neeche positive; sabse upar ya neeche wale point par v = 0 par a zero nahi; x–t ka mudna raaste ka mudna nahi."
+    },
+    {
+     "id": "f50",
+     "item": "p004-i6",
+     "kind": "book",
+     "term": "",
+     "fact": "Acceleration samay ke saath badal sakta hai, par is chapter mein sirf constant acceleration wali motion padhni hai."
+    },
+    {
+     "id": "f51",
+     "item": "p004-i6",
+     "kind": "word",
+     "term": "constant acceleration",
+     "fact": "Constant acceleration: samay beetne par acceleration ka maan aur direction na badalna."
+    },
+    {
+     "id": "f52",
+     "item": "p004-i6",
+     "kind": "book",
+     "term": "",
+     "fact": "Constant acceleration mein interval ka average acceleration usi constant value ke barabar hai; t = 0 par velocity v₀, samay t par v."
+    },
+    {
+     "id": "f53",
+     "item": "p004-i7",
+     "kind": "word",
+     "term": "v₀",
+     "fact": "v₀: shuru mein, t = 0 par, velocity."
+    },
+    {
+     "id": "f54",
+     "item": "p004-i7",
+     "kind": "book",
+     "term": "",
+     "fact": "ā = (v − v₀)/(t − 0), ya v = v₀ + at; ā average acceleration, a constant acceleration, v₀ t = 0 par velocity, v samay t par velocity."
+    },
+    {
+     "id": "f55",
+     "item": "p004-i7",
+     "kind": "base",
+     "term": "",
+     "fact": "Rearranging a linear equation: dono taraf ek hi cheez se guna karke ya jodkar equation badal sakte hain (at = v − v₀); initial aur final velocity yaani time interval ke shuru aur ant ki velocity."
+    },
+    {
+     "id": "f56",
+     "item": "p004-i7",
+     "kind": "extra",
+     "term": "",
+     "fact": "Takhte par upar 4 m s⁻¹ se dhakeli gend, a = −2 m s⁻²: 1 s par 2, 2 s par 0, 3 s par −2, 4 s par −4 m s⁻¹."
+    },
+    {
+     "id": "f57",
+     "item": "p004-i19",
+     "kind": "word",
+     "term": "Velocity–time graph",
+     "fact": "Velocity–time graph (v–t graph): har samay ki signed velocity dikhane wala graph."
+    },
+    {
+     "id": "f58",
+     "item": "p004-i13",
+     "kind": "book",
+     "term": "",
+     "fact": "Constant acceleration wali motion ke kuch seedhe cases ke velocity-time graph."
+    },
+    {
+     "id": "f59",
+     "item": "p004-i14",
+     "kind": "book",
+     "term": "",
+     "fact": "(a) Cheez positive direction mein, positive acceleration ke saath chal rahi hai; speed badh rahi hai."
+    },
+    {
+     "id": "f60",
+     "item": "p004-i15",
+     "kind": "book",
+     "term": "",
+     "fact": "(b) Cheez positive direction mein, negative acceleration ke saath chal rahi hai; speed ghat rahi hai."
+    },
+    {
+     "id": "f61",
+     "item": "p004-i15",
+     "kind": "word",
+     "term": "retardation",
+     "fact": "Retardation: speed ka ghatna; yahan negative acceleration retardation hai, har case mein nahi."
+    },
+    {
+     "id": "f62",
+     "item": "p004-i16",
+     "kind": "book",
+     "term": "",
+     "fact": "(c) Cheez negative direction mein, negative acceleration ke saath chal rahi hai; speed badh rahi hai."
+    },
+    {
+     "id": "f63",
+     "item": "p004-i17",
+     "kind": "book",
+     "term": "",
+     "fact": "(d) Cheez t₁ tak positive direction mein chalti hai, phir usi negative acceleration ke saath wapas mudti hai."
+    },
+    {
+     "id": "f64",
+     "item": "p004-i17",
+     "kind": "word",
+     "term": "turns back",
+     "fact": "Turns back: pehle wali direction chhodkar ulti taraf chalna."
+    },
+    {
+     "id": "f65",
+     "item": "p004-i17",
+     "kind": "book",
+     "term": "",
+     "fact": "0 se t₁ tak cheez positive x-direction mein chalti hai, t₁ se t₂ tak ulti direction mein; acceleration nahi badalta."
+    },
+    {
+     "id": "f66",
+     "item": "p004-i19",
+     "kind": "label",
+     "term": "0",
+     "fact": "0: har graph mein dono axes ka milan; uski leti line par velocity zero."
+    },
+    {
+     "id": "f67",
+     "item": "p004-i19",
+     "kind": "label",
+     "term": "v₀",
+     "fact": "v₀: (a), (b), (d) mein t = 0 par plus velocity, m s⁻¹."
+    },
+    {
+     "id": "f68",
+     "item": "p004-i19",
+     "kind": "label",
+     "term": "v",
+     "fact": "v: (a), (b) mein samay t par plus aakhri velocity; leta toota guide us tak jaata hai."
+    },
+    {
+     "id": "f69",
+     "item": "p004-i19",
+     "kind": "label",
+     "term": "t",
+     "fact": "t: (a), (b), (c) mein chuna gaya aakhri samay; khada toota guide line ke aakhri point tak."
+    },
+    {
+     "id": "f70",
+     "item": "p004-i19",
+     "kind": "label",
+     "term": "−v₀",
+     "fact": "−v₀: (c) mein t = 0 par minus velocity."
+    },
+    {
+     "id": "f71",
+     "item": "p004-i19",
+     "kind": "label",
+     "term": "−v",
+     "fact": "−v: (c) mein samay t par, aur (d) mein t₂ par, minus velocity."
+    },
+    {
+     "id": "f72",
+     "item": "p004-i19",
+     "kind": "label",
+     "term": "t₁",
+     "fact": "t₁: (d) mein woh pal jab line time axis ko kaatti hai; velocity zero, direction badalti hai."
+    },
+    {
+     "id": "f73",
+     "item": "p004-i19",
+     "kind": "label",
+     "term": "t₂",
+     "fact": "t₂: (d) mein baad ka pal (t₂ > t₁), jahan velocity −v hai."
+    },
+    {
+     "id": "f74",
+     "item": "p004-i19",
+     "kind": "label",
+     "term": "(a), (b), (c), (d)",
+     "fact": "(a) +v, +a; (b) +v, −a; (c) −v, −a; (d) negative acceleration ke saath palatna; teer axes ki badhti disha, toote guide aakhri point ke nishaan."
+    },
+    {
+     "id": "f75",
+     "item": "p004-i16",
+     "kind": "extra",
+     "term": "",
+     "fact": "Speed badhti hai jab v aur a ek hi sign ke hon, ghatti hai jab ulte; yeh axis chunne par nirbhar nahi; minus velocity ke saath plus acceleration ho toh cheez dheemi hoti hai."
+    },
+    {
+     "id": "f76",
+     "item": "p004-i17",
+     "kind": "extra",
+     "term": "",
+     "fact": "t₁ par v = 0 par a = −2 m s⁻² (slope wahi); a zero hota toh gend wahin ruki rehti; upar phenki gend ke sabse oonche point par bhi acceleration neeche ki taraf."
+    },
+    {
+     "id": "f77",
+     "item": "p004-i18",
+     "kind": "word",
+     "term": "displacement",
+     "fact": "Displacement: ant ki position − shuru ki position, sign ke saath."
+    },
+    {
+     "id": "f78",
+     "item": "p004-i18",
+     "kind": "base",
+     "term": "",
+     "fact": "Displacement versus distance: distance (path length) kul chala raasta, kabhi minus nahi; ghar se 2 km jaakar lautna: distance 4 km, displacement 0; rectangle area = lambai × chaudai; constant-velocity displacement = velocity × samay."
+    },
+    {
+     "id": "f79",
+     "item": "p004-i18",
+     "kind": "word",
+     "term": "area under the curve",
+     "fact": "Area under the curve: chune samay mein graph aur time axis ke beech ka signed area."
+    },
+    {
+     "id": "f80",
+     "item": "p004-i18",
+     "kind": "book",
+     "term": "",
+     "fact": "Kisi bhi chalti cheez ke v–t graph mein curve ke neeche ka area us samay ka displacement hai; general proof calculus maangta hai; seedha case: constant velocity u."
+    },
+    {
+     "id": "f81",
+     "item": "p004-i18",
+     "kind": "extra",
+     "term": "",
+     "fact": "Area ko patli pattiyon mein kaato: har patti v × chhota samay = chhota displacement; sab jodo; axis ke neeche wali pattiyan minus."
+    },
+    {
+     "id": "f82",
+     "item": "p005-i1",
+     "kind": "word",
+     "term": "v–t curve",
+     "fact": "v–t curve: samay badalne par velocity kitni hai, yeh dikhane wala graph."
+    },
+    {
+     "id": "f83",
+     "item": "p005-i1",
+     "kind": "label",
+     "term": "u",
+     "fact": "v khadi velocity axis; u constant velocity aur rectangle ki oonchai; m s⁻¹."
+    },
+    {
+     "id": "f84",
+     "item": "p005-i1",
+     "kind": "label",
+     "term": "T",
+     "fact": "0 shuruaat; t time axis aur uska teer; T interval ka ant aur rectangle ki chaudai; s."
+    },
+    {
+     "id": "f85",
+     "item": "p005-i5",
+     "kind": "word",
+     "term": "parallel to the time axis",
+     "fact": "Parallel to the time axis: samay badhta hai, par graph ki oonchai nahi badalti."
+    },
+    {
+     "id": "f86",
+     "item": "p005-i5",
+     "kind": "book",
+     "term": "",
+     "fact": "v–t curve time axis ke parallel seedhi line hai; t = 0 se t = T tak area = oonchai u aur base T wale rectangle ka area = u × T = uT, jo is samay ka displacement hai."
+    },
+    {
+     "id": "f87",
+     "item": "p005-i5",
+     "kind": "extra",
+     "term": "",
+     "fact": "Gend 3 m s⁻¹ se 4 s: area 12, displacement 12 m; leti v–t line ka matlab ek jaisi velocity, cheez ruki tabhi jab oonchai zero (coordinate axes)."
+    },
+    {
+     "id": "f88",
+     "item": "p005-i6",
+     "kind": "book",
+     "term": "",
+     "fact": "Sawaal: yahan area ek distance ke barabar kaise? Dono axes ki quantities ki dimensions dekho."
+    },
+    {
+     "id": "f89",
+     "item": "p005-i6",
+     "kind": "base",
+     "term": "dimensions",
+     "fact": "Dimensions: quantity kin buniyaadi quantities se bani; lambai [L], samay [T]; velocity [LT⁻¹] (units of velocity m s⁻¹), acceleration [LT⁻²]."
+    },
+    {
+     "id": "f90",
+     "item": "p005-i6",
+     "kind": "extra",
+     "term": "",
+     "fact": "m s⁻¹ ko s se guna karne par m; [LT⁻¹] aur [T] ka guna [L]; (d) wali gend: upar 4 m, neeche −4 m, displacement 0, distance 8 m; acceleration–time graph ka area velocity ka badlaav."
+    },
+    {
+     "id": "f91",
+     "item": "p005-i7",
+     "kind": "word",
+     "term": "sharp kinks",
+     "fact": "Sharp kinks: graph mein nukile mod jahan dono taraf slope alag ho."
+    },
+    {
+     "id": "f92",
+     "item": "p005-i7",
+     "kind": "word",
+     "term": "differentiable",
+     "fact": "Differentiable: jahan ek saaf, tay slope (derivative) nikal sake."
+    },
+    {
+     "id": "f93",
+     "item": "p005-i7",
+     "kind": "book",
+     "term": "",
+     "fact": "Is chapter ke several (kai) figures ke x-t, v-t aur a-t graphs mein kuch points par sharp kinks hain, yaani wahan functions differentiable nahi."
+    },
+    {
+     "id": "f94",
+     "item": "p005-i7",
+     "kind": "book",
+     "term": "",
+     "fact": "Asli halaat mein functions har point par differentiable aur graphs smooth hote hain; acceleration aur velocity ek pal mein achanak nahi badalte, badlaav hamesha continuous hota hai."
+    },
+    {
+     "id": "f95",
+     "item": "p005-i7",
+     "kind": "base",
+     "term": "",
+     "fact": "Continuous function: bina toote ya uchhle lagataar badalta hua; slope as derivative; velocity as slope of x–t, acceleration as slope of v–t."
+    },
+    {
+     "id": "f96",
+     "item": "p005-i7",
+     "kind": "extra",
+     "term": "",
+     "fact": "Uchhalti gend ki velocity takkar ke ek second ke sauven hisse se bhi kam samay mein palatti hai; kink ek saral banaya gaya chitra (idealisation) hai."
+    },
+    {
+     "id": "f97",
+     "item": "p003-i12",
+     "kind": "base",
+     "term": "",
+     "fact": "Rate of change: har ek unit, jaise har second ya har metre, par kitna badla; velocity yaani position badalne ki rate."
+    },
+    {
+     "id": "f98",
+     "item": "p004-i19",
+     "kind": "base",
+     "term": "",
+     "fact": "Velocity sign gives direction; velocity–time slope gives acceleration: v–t graph ki oonchai velocity, slope acceleration; leti line ke upar plus, neeche minus (positive velocity, negative velocity, positive v–t slope, negative slope)."
+    },
+    {
+     "id": "f99",
+     "item": "p003-i14",
+     "kind": "extra",
+     "term": "",
+     "fact": "Speedometer ki sui ki jagah = speed; sui ke ghoomne ki tezi = acceleration ka maan; seedhi sadak par sui tiki ho toh acceleration zero."
+    },
+    {
+     "id": "f100",
+     "item": "p003-i13",
+     "kind": "book",
+     "term": "",
+     "fact": "Average acceleration ā kisi time interval mein velocity ke badlaav ko us time interval se bhaag dene par milta hai."
+    },
+    {
+     "id": "f101",
+     "item": "p004-i8",
+     "kind": "book",
+     "term": "",
+     "fact": "Teen position-time graph (a), (b), (c): har ek mein khadi x axis, leti t axis aur 0; (a) positive, (b) negative aur (c) zero acceleration."
+    },
+    {
+     "id": "f102",
+     "item": "p004-i19",
+     "kind": "book",
+     "term": "",
+     "fact": "Chaar velocity–time graph (a) se (d): har seedhi line constant acceleration hai; (a) mein slope plus, (b), (c), (d) mein minus."
+    },
+    {
+     "id": "f103",
+     "item": "p005-i1",
+     "kind": "book",
+     "term": "",
+     "fact": "v–t graph mein velocity u par ek leti line 0 se T tak; uske neeche oonchai u aur base T ka rectangle."
+    }
+   ],
+   "points": [
+    {
+     "id": "2.3-k1",
+     "kind": "overview",
+     "teaches": [
+      "p003-i12"
+     ],
+     "recalls": [],
+     "says": [
+      "Pichhli baar humne ek pal ki velocity pakdi thi. Time interval ko chhota karte gaye. Average velocity ek limit ke paas pahunchti gayi, aur wahi dx/dt thi.",
+      "Graph par yahi velocity x–t curve ki tangent ki slope thi. Aur speed us velocity ka magnitude thi, yaani direction chhodkar sirf maan.",
+      "Yaad rakhein: seedhi line par velocity ki direction uske plus ya minus sign mein hoti hai. Isliye +24 aur −24 m s⁻¹, dono ki speed 24 m s⁻¹ hai.",
+      "Aage hum dekhenge ki jab yeh velocity khud badalne lage, tab kya hota hai.",
+      "Socho, koi bhi gaadi poore raaste ek hi velocity se kahan chalti hai. Stop se nikalti bus tez hoti jaati hai, aur agle stop se pehle dheemi.",
+      "Yaani chalte-chalte velocity badalti rehti hai. Ab hum is badlaav ko naapein kaise?",
+      "Velocity ka badlaav har metre ke hisaab se ginein, ya har second ke hisaab se?",
+      "Har metre ya har second, yahi aaj ka sawaal hai. Yahi sawaal lagbhag chaar sau saal pehle Italy mein Galileo ke saamne bhi khada tha.",
+      "Us zamane mein pehle yahi socha gaya ki velocity ka badlaav distance ke saath, yaani har metre ke hisaab se, bataya jaaye.",
+      "Galileo ne ise parakhne ke liye do tarah ki motion dhyaan se dekhi: seedhe girti cheezein, aur tirchhe takhte par ludhakti gend.",
+      "Socho, koi cheez sirf gravity ke kheench se gir rahi hai, aur hawa ki rukawat itni kam hai ki use chhod sakein. Aise girne ko free fall kehte hain.",
+      "Aur samtal zameen se tirchhi rakhi seedhi satah, jaise ek sira utha hua lamba takhta, inclined plane kehlaati hai.",
+      "Takhta kyun? Kyunki seedha girna itna tez hota hai ki us zamane ki ghadiyon se naapna mushkil tha. Takhta usi girne ko dheema kar deta hai, aur niyam wahi rehta hai.",
+      "Toh aaj hamari poori kahani isi takhte par chalegi. Ek lamba, chikna, tirchha takhta hai, uski naali mein ek gend, aur paas mein ek ghadi jo har second tik karti hai.",
+      "Takhta hamari seedhi line hai, aur gend hamari chalti cheez. Har tik par gend jahan hai, wahan chalk ka ek nishaan lagta hai."
+     ],
+     "roles": [
+      "known",
+      "known",
+      "known",
+      "link",
+      "plain",
+      "plain",
+      "ask",
+      "answer",
+      "fact",
+      "plain",
+      "term",
+      "term",
+      "why",
+      "picture",
+      "picture"
+     ],
+     "uses": [
+      "f1",
+      "f2",
+      "f3",
+      "f4",
+      "f5",
+      "f6",
+      "f26",
+      "f34"
+     ],
+     "terms": [
+      {
+       "term": "free fall",
+       "meaning": "aisa girna jismein gravity ke alawa doosre balon, jaise hawa ki rukawat, ka asar nahi liya jaata"
+      },
+      {
+       "term": "inclined plane",
+       "meaning": "samtal zameen se tirchhi rakhi seedhi satah, jaise ek sira utha hua takhta"
+      }
+     ],
+     "screen": "Pichhli baat: x–t curve par ek point, uski tangent aur 'v = dx/dt'; do teer +24 aur −24 m s⁻¹, dono ke neeche 'speed 24 m s⁻¹'; neeche 'Yaad rakhein: sign = direction'. Phir ek bus stop se nikalti, tez hoti aur agle stop se pehle dheemi hoti bus. Bada sawaal: 'Velocity ka badlaav: har metre par ya har second par?'. Galileo ka naam aur '~400 saal pehle, Italy'. Do chitra: seedhe girti gend ke neeche 'free fall', aur tirchhe takhte par ludhakti gend ke neeche 'inclined plane'. Phir aaj ka takhta: lamba chikna takhta, uski naali mein gend, kinare par tik-tik karti ghadi, aur chalk ka pehla nishaan.",
+     "outside_book": "Galileo ne takhta kyun liya (girna dheema karke naapne ke liye) aur 'lagbhag 400 saal pehle, Italy': jaani-maani itihaas ki baat. Takhte aur gend ki running misaal teacher ki apni hai.",
+     "prepares": [],
+     "answer": "",
+     "watch_out": ""
+    },
+    {
+     "id": "2.3-k2",
+     "kind": "example",
+     "teaches": [],
+     "recalls": [],
+     "says": [
+      "Ab aap gend ko takhte ke upar wale sire se bas chhod do, bina dhakke ke, aur har tik par uski velocity padho.",
+      "Velocity aati hai: shuru mein 0, pehli tik par 2, doosri tik par 4, aur teesri tik par 6 m s⁻¹.",
+      "Aur chalk ke nishaan lagte hain: pehli tik par gend 1 m neeche, doosri par 4 m, aur teesri par 9 m.",
+      "Dekho, har tik par velocity theek 2 m s⁻¹ badhi. Yaani second ke hisaab se badlaav har baar ek jaisa hai.",
+      "Ruko, pehle khud socho: pehle 1 metre mein velocity 2 badhi; toh agle 3 metre mein kitni badhi hogi?",
+      "Agle 3 metre mein velocity kitni badhi: aapne socha hoga ki har metre par 2, yaani 6. Par dekho, 1 se 4 metre tak velocity 2 se 4 hui, sirf 2 badhi.",
+      "Aur 4 se 9 metre tak, yaani agle 5 metre mein, velocity 4 se 6 hui; phir sirf 2.",
+      "Aisa kyun hua? Aisa isliye hua, kyunki gend jitni tez hoti jaati hai, ek second mein utne zyada metre paar karti hai. Toh ek second ka wahi badlaav zyada metron mein bant jaata hai.",
+      "Toh har metre ka badlaav pehle 2, phir lagbhag 0.67, phir 0.4 m s⁻¹ raha. Doori badhne ke saath woh ghatta gaya.",
+      "Galileo ne girti cheezon aur takhte, dono mein yahi paaya. Time ke saath velocity ke badalne ka rate poori motion mein ek jaisa, yaani constant, rehta hai.",
+      "Aur free fall mein yeh rate har cheez ke liye ek hi hai, bhaari ho ya halki. Hawa ki rukawat na ho, toh har second velocity lagbhag 9.8 m s⁻¹ badhti hai.",
+      "Doosri taraf, distance ke saath velocity ka badlaav constant nahi. Girne ki doori badhne ke saath woh ghatta jaata hai.",
+      "Har metre ya har second, iska jawab yahin mil gaya. Badlaav ko har second ke hisaab se naapo, kyunki wahi poori motion mein ek jaisa number deta hai.",
+      "Isi se acceleration ka concept bana: velocity ke badalne ka time ke saath rate. Rate yaani har ek second mein kitna badla.",
+      "Toh hum kahenge ki hamari gend ka acceleration 2 hai: har second uski velocity mein 2 m s⁻¹ judte hain."
+     ],
+     "roles": [
+      "plain",
+      "fact",
+      "fact",
+      "plain",
+      "ask",
+      "answer",
+      "fact",
+      "why",
+      "plain",
+      "fact",
+      "fact",
+      "fact",
+      "answer",
+      "term",
+      "plain"
+     ],
+     "uses": [
+      "f7",
+      "f8",
+      "f9",
+      "f10",
+      "f11",
+      "f97"
+     ],
+     "terms": [],
+     "screen": "Takhte par gend upar se chhooti hai; har tik par chalk ka nishaan 1 m, 4 m, 9 m par; gend ke upar velocity meter 0, 2, 4, 6 m s⁻¹. Saath mein ek table banti hai: samay 0, 1, 2, 3 s; velocity 0, 2, 4, 6 m s⁻¹; doori 0, 1, 4, 9 m; har second ke beech '+2'. Phir 'Ruko, pehle khud socho' ke saath '?' aur chhoti ghadi. Doori ki patti par 1 m, 3 m aur 5 m ke tukde, har tukde par '+2 m s⁻¹', neeche 'har metre: 2, 0.67, 0.4'. Phir ek bhaari aur ek halki gend saath-saath girti hui, unke paas 'har second +9.8 m s⁻¹'. Aakhir mein: 'acceleration = velocity badalne ka time-rate'.",
+     "outside_book": "Takhte ke numbers (acceleration 2 m s⁻²) teacher ka worked example hai, Galileo ke takhte jaisa; free fall mein lagbhag 9.8 m s⁻² aur bhaari-halki ka ek saath girna (hawa ki rukawat na ho toh) jaana-maana vigyaan hai.",
+     "prepares": [],
+     "answer": "Har second velocity +2 m s⁻¹ badhti hai, par pehle 1 m mein +2, agle 3 m mein +2, agle 5 m mein +2; isliye time-rate constant aur distance-rate ghatta hua; acceleration = velocity badalne ki time-rate.",
+     "watch_out": "Aam galti: har metre par barabar velocity badhna maan lena; constant acceleration ka matlab har second barabar badlaav hai, har metre nahi."
+    },
+    {
+     "id": "2.3-k3",
+     "kind": "explain",
+     "teaches": [
+      "p003-i13",
+      "p003-i14"
+     ],
+     "recalls": [],
+     "says": [
+      "Yaad karo, velocity ka badlaav ginna aasaan hai: baad wali velocity mein se pehle wali ghatao, sign ke saath.",
+      "Par sirf badlaav kaafi nahi. Ek kam jhuke takhte par gend 0 se 6 m s⁻¹ tak 6 second mein pahunchti hai, aur hamare takhte par 3 second mein.",
+      "Badlaav dono ka 6 hai; par kya dono mein velocity ek jaisi tezi se badli?",
+      "Nahi, dono mein velocity ek jaisi tezi se nahi badli: hamare takhte par woh aadhe samay mein badal gayi. Isliye hum badlaav ko us samay se bhaag dete hain jismein woh hua. Tab pata chalta hai ki har second kitna badla.",
+      "Chune hue samay mein velocity ke kul badlaav ko us samay se bhaag dene par jo milta hai, use average acceleration kehte hain.",
+      "Ise hum aise likhte hain: ā = (v₂ − v₁)/(t₂ − t₁) = Δv/Δt. ā ke upar ki chhoti line batati hai ki yeh average hai.",
+      "Yahan v₁ samay t₁ par velocity hai, aur v₂ samay t₂ par. Dono us pal ki velocities hain, yaani instantaneous velocities, jinhe seedhe velocity bhi kehte hain.",
+      "Δ ko delta padhte hain; iska matlab hai baad wali value minus pehle wali. Toh Δv velocity ka badlaav hai, aur Δt beeta hua samay.",
+      "Yaani average acceleration har unit time, yaani har second, velocity ka average badlaav hai.",
+      "Ab iski unit dekho: upar velocity hai, jo m s⁻¹ mein hai, aur neeche samay, jo s mein hai. Toh m s⁻¹ ko phir s se bhaag diya.",
+      "Isliye acceleration ki SI unit m s⁻² hai, jise metre per second square padhte hain. Matlab, har second mein velocity kitne m s⁻¹ badli.",
+      "Toh kam jhuke takhte par 6 ÷ 6 se 1 m s⁻² aata hai, aur hamare takhte par 6 ÷ 3 se 2 m s⁻².",
+      "Aap teeno ko alag yaad rakho: position ki unit m, velocity ki m s⁻¹, aur acceleration ki m s⁻².",
+      "Aur dhyaan rahe, Δv velocity ka badlaav hai, speed ka nahi. Gend +4 se −4 m s⁻¹ ho jaaye, toh speed wahi 4 rahi, par Δv = −8 m s⁻¹ hai."
+     ],
+     "roles": [
+      "known",
+      "plain",
+      "ask",
+      "answer",
+      "term",
+      "fact",
+      "plain",
+      "term",
+      "fact",
+      "why",
+      "term",
+      "fact",
+      "plain",
+      "fact"
+     ],
+     "uses": [
+      "f13",
+      "f14",
+      "f15",
+      "f16",
+      "f17",
+      "f18",
+      "f19",
+      "f20",
+      "f100"
+     ],
+     "terms": [
+      {
+       "term": "average acceleration",
+       "meaning": "chune hue samay mein velocity ka kul badlaav, us samay se bhaag dene par mila rate"
+      },
+      {
+       "term": "Δ",
+       "meaning": "delta: baad wali value minus pehle wali value"
+      },
+      {
+       "term": "Δv",
+       "meaning": "aakhri velocity mein se pehli velocity ghataane par mila badlaav"
+      },
+      {
+       "term": "m s⁻²",
+       "meaning": "acceleration ki SI unit, metre per second square: har second velocity kitne metre per second badli"
+      }
+     ],
+     "screen": "Do takhte saath-saath: ek kam jhuka, ek zyada jhuka (hamara); dono gendon ke velocity meter 0 se 6 m s⁻¹ tak, ek ghadi 6 s dikhati hai, doosri 3 s; beech mein '?'. Phir formula banta hai: ā = (v₂ − v₁)/(t₂ − t₁) = Δv/Δt; v₁ ke saath t₁ aur v₂ ke saath t₂ judte hain; 'Δ = baad − pehle'. Unit: m s⁻¹ ÷ s → m s⁻² ('metre per second square'). Hisaab: 6 ÷ 6 → 1 m s⁻², 6 ÷ 3 → 2 m s⁻². Teen dibbe: position m, velocity m s⁻¹, acceleration m s⁻². Aakhir mein do teer +4 aur −4 m s⁻¹, dono ke neeche 'speed 4', beech mein 'Δv = −8 m s⁻¹'.",
+     "outside_book": "Do takhton ki tulna aur +4 se −4 m s⁻¹ ka Δv teacher ke examples hain (exam ki baat: average acceleration velocity ke badlaav se nikalta hai, sirf speed ke badlaav se nahi).",
+     "prepares": [
+      "p014-i17"
+     ],
+     "answer": "",
+     "watch_out": ""
+    },
+    {
+     "id": "2.3-k4",
+     "kind": "analogy",
+     "teaches": [],
+     "recalls": [],
+     "says": [
+      "Ek aasaan tasveer se ise pakka karo: scooter ka speedometer aur uski sui.",
+      "Dekho, sui kahan khadi hai, yeh batata hai ki abhi scooter kitni tez chal raha hai, jaise 40 km/h. Yeh velocity ka maan hai.",
+      "Aur sui kitni tezi se ghoom rahi hai, yeh batata hai ki velocity kitni tezi se badal rahi hai, yaani acceleration kitna hai.",
+      "Signal hara hote hi aap race zor se ghumao, toh sui jhat se aage ghoomti hai: bada acceleration. Dheere ghumao, toh sui dheere ghoomti hai: chhota acceleration.",
+      "Seedhi sadak par sui 60 par tiki rahe, toh scooter chahe kitna bhi tez ho, acceleration zero hai.",
+      "Kyunki acceleration velocity ka maan nahi, uske badalne ki tezi hai. Tez chalna aur tez hote jaana, do alag baatein hain.",
+      "Aur aap brake lagao, toh sui peeche ki taraf ghoomti hai, kyunki velocity ghat rahi hai."
+     ],
+     "roles": [
+      "picture",
+      "picture",
+      "picture",
+      "plain",
+      "plain",
+      "why",
+      "plain"
+     ],
+     "uses": [
+      "f99"
+     ],
+     "terms": [],
+     "screen": "Scooter ka speedometer paas se: sui 0 se 40 par aati hai. Ek baar sui jhat se ghoomti hai, ek baar dheere; phir sui 60 par tiki rehti hai aur kinare par 'a = 0'; phir brake par sui peeche lautti hai. Kinare par jod: 'sui ki jagah = velocity ka maan', 'sui ke ghoomne ki tezi = acceleration'.",
+     "outside_book": "Speedometer ki sui ki analogy teacher ki apni hai.",
+     "prepares": [],
+     "answer": "Sui ki jagah = speed (seedhi sadak par aage chalte hue velocity ka maan); sui ke ghoomne ki tezi = acceleration ka maan; sui tiki = zero acceleration; sui peeche ghoome = speed ghat rahi hai.",
+     "watch_out": "Speedometer sirf speed dikhata hai, direction nahi: peeche chalti gaadi mein bhi sui plus mein hoti hai, aur mod par sui tiki ho tab bhi acceleration hota hai, kyunki direction badalti hai."
+    },
+    {
+     "id": "2.3-k5",
+     "kind": "explain",
+     "teaches": [
+      "p003-i15"
+     ],
+     "recalls": [],
+     "says": [
+      "Ab yahi baat graph par dekho. Leti line par samay t hai, aur khadi line par velocity v. Har pal ki velocity, sign ke saath, ek point ban jaati hai.",
+      "Har samay ki signed velocity dikhane wale is graph ko velocity–time graph, ya chhote mein v–t graph, kehte hain.",
+      "Samay t₁ aur velocity v₁ se ek point milta hai, aur samay t₂ aur velocity v₂ se doosra.",
+      "Slope humne pichhli baar dekhi thi: khadi line par kitna badla, use leti line par kitna badla, usse bhaag do.",
+      "Ab in do points ko ek seedhi line se jodo. Is line mein upar ka badlaav v₂ − v₁ hai, aur side ka badlaav t₂ − t₁. Toh is line ki slope kya batati hai?",
+      "Is line ki slope (v₂ − v₁)/(t₂ − t₁) hai, jo theek average acceleration hai. Yaani v–t graph par average acceleration un do points ko jodne wali seedhi line ki slope hai.",
+      "Hamari gend par 1 s par velocity 2 m s⁻¹ thi, aur 3 s par 6 m s⁻¹: slope (6 − 2)/(3 − 1) se 2 m s⁻² aati hai.",
+      "Dekho, line jitni khadi, velocity utni tezi se badli; line leti ho, toh velocity badli hi nahi.",
+      "Dhyaan rahe: kisi interval ka average chahiye, toh do siron ko jodne wali line ki slope lo. Kisi ek sire par khinchi tangent ki slope nahi."
+     ],
+     "roles": [
+      "known",
+      "term",
+      "plain",
+      "known",
+      "ask",
+      "answer",
+      "fact",
+      "plain",
+      "fact"
+     ],
+     "uses": [
+      "f22",
+      "f23",
+      "f24",
+      "f57"
+     ],
+     "terms": [
+      {
+       "term": "Velocity–time graph",
+       "meaning": "har samay ki signed velocity dikhane wala graph (v–t graph)"
+      }
+     ],
+     "screen": "Khaali v–t graph: leti line 't (s)', khadi line 'v (m s⁻¹)'. Gend ki velocity ke points 0, 2, 4, 6 lagte hain. Do points chamakte hain, (t₁, v₁) aur (t₂, v₂), aur unhe ek seedhi line jodti hai; uske saath ek chhota tikona, jiska khada hissa 'v₂ − v₁' aur leta hissa 't₂ − t₁'. Hisaab: (6 − 2)/(3 − 1) → 2 m s⁻². Phir ek khadi aur ek leti line saath-saath, aur kinare par 'interval: do siron wali line'.",
+     "outside_book": "Gend ke numbers se slope ka hisaab teacher ka example hai.",
+     "prepares": [
+      "p014-i17"
+     ],
+     "answer": "",
+     "watch_out": ""
+    },
+    {
+     "id": "2.3-k6",
+     "kind": "explain",
+     "teaches": [
+      "p004-i1",
+      "p004-i2",
+      "p004-i3"
+     ],
+     "recalls": [],
+     "says": [
+      "Hamare takhte par velocity har second barabar badhti hai, isliye har interval ka average ek hi aata hai, 2 m s⁻².",
+      "Par ek car socho: signal hara hote hi driver accelerator zor se dabata hai, phir dheere chhodta hai. Uski velocity kabhi tezi se badalti hai, kabhi dheere.",
+      "Toh theek 2 second wale pal par car ki velocity kitni tezi se badal rahi thi, yeh kaise pata chalega?",
+      "Yeh pata chalega wahi karke, jo humne ek pal ki velocity ke liye kiya tha.",
+      "Yaad karo: wahan Δt ko chhota, aur chhota karte gaye, aur Δx/Δt ek limit ke paas pahunchta gaya; wahi limit dx/dt thi.",
+      "Kisi ek pal par velocity kitni tezi se badal rahi hai, use instantaneous acceleration kehte hain. Ise bilkul instantaneous velocity ki tarah define karte hain.",
+      "Likhte hain: a = lim (Δt → 0) Δv/Δt = dv/dt. Yahan a instantaneous acceleration hai, v velocity, t samay, aur Δv woh badlaav jo chhote samay Δt mein hua.",
+      "dv/dt ko 'dee vee by dee tee' padhte hain. Yeh us ek pal par velocity ke badalne ki rate hai, yaani velocity ka time ke saath derivative.",
+      "Dhyaan rahe, Δt ko zero ke barabar nahi rakhte, kyunki tab Δv bhi zero hoga aur 0/0 ka koi matlab nahi. Δt ko bas zero ke paas le jaate hain.",
+      "Pichhle sawaal mein x = a + bt² se velocity mili thi v = 5.0t m s⁻¹. Ab iska dv/dt nikalo: 5.0 m s⁻², har pal ek jaisa.",
+      "Isliye us motion ka acceleration 2b, yaani 5.0 m s⁻², tha. Woh na a tha, jo shuru ki position thi, aur na b.",
+      "Ab graph par chalo. Pichhli baar x–t graph ke ek point par tangent ki slope us pal ki velocity thi.",
+      "Waise hi v–t curve par do points ko jodne wali line lo. Ab doosre point ko pehle wale ke paas, aur paas, sarkaate jaao.",
+      "Aakhir mein woh line us point par curve ko bas chhooti hui tangent ban jaati hai. Kisi pal ka acceleration us pal v–t curve ki tangent ki slope hai.",
+      "Toh yaad rakho: v–t graph ki oonchai velocity batati hai, aur uski slope acceleration.",
+      "Jahan v–t curve sabse upar ya sabse neeche mudti hai, wahan tangent bilkul leti hoti hai. Us pal slope zero hai, yaani acceleration zero."
+     ],
+     "roles": [
+      "plain",
+      "plain",
+      "ask",
+      "answer",
+      "known",
+      "term",
+      "fact",
+      "term",
+      "why",
+      "fact",
+      "plain",
+      "known",
+      "plain",
+      "fact",
+      "plain",
+      "plain"
+     ],
+     "uses": [
+      "f25",
+      "f26",
+      "f27",
+      "f28",
+      "f29",
+      "f30",
+      "f31",
+      "f32",
+      "f33"
+     ],
+     "terms": [
+      {
+       "term": "Instantaneous acceleration",
+       "meaning": "kisi ek pal par velocity kitni tezi se badal rahi hai"
+      },
+      {
+       "term": "dv/dt",
+       "meaning": "ek pal par velocity badalne ki rate; velocity ka time ke saath derivative"
+      }
+     ],
+     "screen": "Hamare takhte ka v–t graph: seedhi line, har interval par slope 2. Phir signal par ek car, aur uska v–t graph ek mudti hui curve. 2 s par ek point. Δt ka bracket chhota hota jaata hai, 2 s, 1 s, 0.5 s, 0.1 s, aur har baar Δv/Δt ka number. Formula: a = lim (Δt → 0) Δv/Δt = dv/dt, kinare par 'Δt = 0 nahi: 0/0'. Phir v = 5.0t → dv/dt → 5.0 m s⁻² (2b). Curve par do points ko jodti line; doosra point sarakta hai aur line tangent ban jaati hai; uski slope par 'a'. Aakhir mein curve ki choti aur ghaati par leti tangent, aur 'a = 0'.",
+     "outside_book": "0/0 wali baat; pichhle heading ke sawaal (x = a + bt²) ke v = 5.0t se acceleration 2b; curve ki choti ya ghaati par acceleration zero (exercise 2.18 ke liye).",
+     "prepares": [
+      "p014-i17"
+     ],
+     "answer": "",
+     "watch_out": ""
+    },
+    {
+     "id": "2.3-k7",
+     "kind": "explain",
+     "teaches": [
+      "p004-i4"
+     ],
+     "recalls": [],
+     "says": [
+      "Ab velocity ko phir se dekho. Usmein do baatein hain: woh kitni tez hai, yaani magnitude, aur kis taraf hai.",
+      "Cheez kis taraf chal rahi hai, isi ko direction kehte hain.",
+      "Toh socho, velocity kitne tareekon se badal sakti hai? Velocity teen tareekon se badal sakti hai: speed badle, direction badle, ya dono.",
+      "Isliye acceleration speed, yaani magnitude, ke badalne se ho sakta hai, direction ke badalne se, ya dono ke badalne se.",
+      "Takhte par upar chadhti gend ka dheema hona speed ka badlaav hai, aur sabse upar rukkar wapas neeche aana direction ka badlaav.",
+      "Seedhi line par direction badalne ka ek hi raasta hai: pehle rukna, phir ulta chalna. Isliye seedhi line par speed ek jaisi rahe, toh velocity bhi ek jaisi rehti hai, aur acceleration zero hota hai.",
+      "Mod par ek hi speed se mudti car bhi accelerate kar rahi hoti hai, kyunki uski direction badal rahi hai. Aisi motion hum aage agle chapter mein dekhenge.",
+      "Ab sign ki baat karte hain. Seedhi line par hum ek taraf ko positive chunte hain. Hamare takhte par upar ki taraf positive hai, aur neeche ki taraf negative.",
+      "Velocity ki tarah acceleration bhi positive, negative ya zero ho sakta hai.",
+      "Velocity ka badlaav positive taraf ho, toh acceleration positive; ulti taraf ho, toh negative; aur velocity na badle, toh zero.",
+      "Gend ko upar dhakelo: velocity +4 se +2 hui, Δv = −2, toh acceleration negative. Phir neeche aate hue −2 se −4 hui; Δv phir −2, acceleration phir negative.",
+      "Par gaur karo: dono baar acceleration negative tha, phir bhi pehli baar gend dheemi hui aur doosri baar tez. Aisa kyun, yeh hum thodi der mein graph par dekhenge."
+     ],
+     "roles": [
+      "known",
+      "term",
+      "plain",
+      "fact",
+      "picture",
+      "why",
+      "link",
+      "known",
+      "fact",
+      "plain",
+      "fact",
+      "link"
+     ],
+     "uses": [
+      "f34",
+      "f35",
+      "f36",
+      "f37",
+      "f38",
+      "f39"
+     ],
+     "terms": [
+      {
+       "term": "direction",
+       "meaning": "cheez kis taraf chal rahi hai"
+      }
+     ],
+     "screen": "Velocity ka ek teer: uski lambai par 'magnitude', uski nok par 'direction'. Teen chhote chitra: teer chhota hota hua (speed badli), teer palatta hua (direction badli), aur dono ek saath. Takhte par gend: chadhte hue uska teer chhota hota hai, sabse upar palat jaata hai. Ek mod par mudti car ka chhota chitra, 'agla chapter'. Phir takhte ke saath ek seedhi line, upar ki taraf '+', neeche '−'. Velocity meter: +4 → +2 (Δv = −2), phir −2 → −4 (Δv = −2); dono par 'a negative', ek par 'dheemi', doosri par 'tez', beech mein ek '?'.",
+     "outside_book": "Seedhi line par direction badalne ke liye rukna padta hai, isliye ek jaisi speed par acceleration zero (exercise 2.7 c); mod par mudti car agle chapter (plane mein motion) ka pointer.",
+     "prepares": [
+      "p012-i17"
+     ],
+     "answer": "",
+     "watch_out": ""
+    },
+    {
+     "id": "2.3-k8",
+     "kind": "figure",
+     "teaches": [
+      "p004-i5",
+      "p004-i8"
+     ],
+     "recalls": [],
+     "says": [
+      "Ab velocity ka graph thodi der chhodo, aur position ka graph dekho, kyunki acceleration usmein bhi chhupa hota hai.",
+      "Samay ke saath cheez kahan hai, yeh dikhane wala graph position-time graph, yaani x–t graph, kehlata hai.",
+      "Yaad karo: x–t graph mein kisi pal ki tangent ki slope us pal ki velocity hai.",
+      "Toh x–t graph mein acceleration kahan dikhega? Oonchai mein nahi, slope ke badalne mein. Baayen se daayen chalte hue dekho ki tangent ki slope badh rahi hai ya ghat rahi hai.",
+      "Chalo, is figure mein ek-ek hissa par chalte hue samajhte hain. Ismein teen chhote graph hain: (a), (b) aur (c).",
+      "Har graph mein khadi line x hai, yaani position, jo metre mein naapi jaati hai.",
+      "Leti line t hai, yaani samay, second mein, jo daayin taraf badhta hai. Jahan 0 hai, wahan dono lines milti hain.",
+      "Pehle (b) dekho, kyunki yeh hamari gend hai: takhte par upar ki taraf positive, aur gend ko upar dhakela gaya.",
+      "Uski position pehle badhti hai, sabse upar ek pal rukti hai, phir ghatti hai. Curve ulte katore ki tarah neeche ki taraf mudti hai: yeh Negative a hai.",
+      "Kyunki tangent ki slope pehle plus thi, sabse upar zero hui, aur phir minus. Slope ghatti gayi, yaani velocity ghatti gayi, toh acceleration negative hai.",
+      "Ab (a) dekho: yahi gend, par is baar hum takhte par neeche ki taraf ko positive chunte hain. Ab upar jaati gend ki position ghatti hai, sabse upar ek pal rukti hai, phir badhti hai.",
+      "Curve seedhe katore ki tarah upar ki taraf mudti hai, aur uska sabse neecha point beech mein hai: yeh Positive a hai.",
+      "Samay badhne par slope badhti jaaye, toh kehte hain graph curves upward, yaani upar ki taraf mudta hai. Yahan slope minus se zero, aur phir plus hui.",
+      "Toh x–t graph positive acceleration par upar ki taraf mudta hai, aur negative acceleration par neeche ki taraf.",
+      "Aur (c) mein ek gend chikni, samtal zameen par ek jaisi velocity se ludhak rahi hai. Position barabar badhti hai, aur graph ek seedhi line hai: a = 0.",
+      "Seedhi line ki slope har jagah ek jaisi hai, yaani velocity nahi badli, isliye acceleration zero hai.",
+      "Dhyaan do: (a) ke sabse neeche aur (b) ke sabse upar wale point par velocity zero hai. Par acceleration zero nahi, kyunki slope wahan bhi badal rahi hai.",
+      "Ek hi gend (a) aur (b) mein ulti dikhti hai, kyunki humne positive direction ulti chuni; motion wahi hai, sirf sign palte.",
+      "Aur yaad rakho, page par upar jaati curve ka matlab positive acceleration nahi; dekho ki slope badh rahi hai ya ghat rahi hai.",
+      "Aur x–t graph ka mudna gend ke raaste ka mudna bhi nahi. Gend seedhi line par hi chal rahi hai, aur graph bas samay ke saath uski position dikhata hai."
+     ],
+     "roles": [
+      "plain",
+      "term",
+      "known",
+      "plain",
+      "fact",
+      "fact",
+      "fact",
+      "fact",
+      "fact",
+      "why",
+      "fact",
+      "fact",
+      "term",
+      "fact",
+      "fact",
+      "why",
+      "plain",
+      "plain",
+      "plain",
+      "plain"
+     ],
+     "uses": [
+      "f40",
+      "f41",
+      "f42",
+      "f43",
+      "f44",
+      "f45",
+      "f46",
+      "f47",
+      "f48",
+      "f49",
+      "f101"
+     ],
+     "terms": [
+      {
+       "term": "Position-time graph",
+       "meaning": "samay ke saath cheez kahan hai, yeh dikhane wala graph (x–t graph)"
+      },
+      {
+       "term": "curves upward",
+       "meaning": "samay badhne par graph ki slope badhti jaaye, graph upar ki taraf mude"
+      }
+     ],
+     "screen": "BIE ka apna figure, teen chhote x–t graph (a), (b), (c), har ek mein khadi axis 'x', leti axis 't' aur unke milan par '0'. Pehle (b) chamakta hai: takhte par upar jaati, rukti aur lautti gend ke saath curve banti hai, ulte katore jaisi, naam 'Negative a'; curve par chalti tangent pehle upar jhuki, sabse upar leti, phir neeche jhuki. Phir (a): wahi gend, takhte par teer ulta (neeche '+'), curve seedhe katore jaisi, naam 'Positive a'; tangent minus se zero se plus ghoomti hai, kinare par 'curves upward'. Phir (c): samtal zameen par ludhakti gend, seedhi line, 'a = 0'. (a) ke sabse neeche aur (b) ke sabse upar point par 'v = 0, a ≠ 0'. Aakhir mein seedhi line par chalti gend ke saath uska mudta x–t graph.",
+     "outside_book": "Ek hi gend do positive directions se (a) aur (b) mein; x–t graph ka mudna raaste ka mudna nahi (exercise 2.13); sabse upar ya neeche wale point par v = 0 par a ≠ 0 (exercise 2.16).",
+     "prepares": [
+      "p014-i11",
+      "p013-i19"
+     ],
+     "answer": "",
+     "watch_out": ""
+    },
+    {
+     "id": "2.3-k9",
+     "kind": "explain",
+     "teaches": [
+      "p004-i6",
+      "p004-i7"
+     ],
+     "recalls": [],
+     "says": [
+      "Acceleration samay ke saath badal bhi sakta hai, jaise signal wali car ka. Par is chapter mein hum sirf woh motion padhenge jismein acceleration nahi badalta.",
+      "Samay beetne par acceleration ka maan aur direction dono na badlein, toh use constant acceleration kehte hain. Hamari takhte wali gend aisi hi hai.",
+      "Aisi motion mein velocity har second utni hi badalti hai. Isliye kisi bhi interval ka average acceleration wahi constant value hota hai.",
+      "Ab ghadi t = 0 se shuru karo. Shuru ki velocity ko v₀ kehte hain, aur samay t par velocity ko v.",
+      "v₀ ko 'vee naught' ya 'vee zero' padhte hain; matlab shuru mein, t = 0 par, velocity.",
+      "Average acceleration ka formula lagao: ā = (v − v₀)/(t − 0). Constant acceleration mein yeh ā hi a hai.",
+      "Ab dono taraf t se guna karo: v − v₀ = at. Yaani t second mein velocity ka kul badlaav a guna t hai.",
+      "Isse milta hai v = v₀ + at: shuru ki velocity mein t second ka badlaav jod do.",
+      "Gend ko takhte par upar 4 m s⁻¹ se dhakelo, aur a = −2 m s⁻² hai. Ek second baad v = 4 + (−2)(1) = 2 m s⁻¹.",
+      "Do second baad v = 4 − 4 = 0, aur teen second baad v = 4 − 6 = −2 m s⁻¹: gend ab neeche aa rahi hai.",
+      "Dhyaan rahe, yahan v velocity hai, sign ke saath, speed nahi. Isliye −2 ka matlab hai neeche ki taraf 2 m s⁻¹.",
+      "Graph par dekho, yeh equation ek seedhi line hai: t = 0 par oonchai v₀, aur slope a."
+     ],
+     "roles": [
+      "plain",
+      "term",
+      "why",
+      "plain",
+      "term",
+      "fact",
+      "plain",
+      "fact",
+      "fact",
+      "fact",
+      "plain",
+      "plain"
+     ],
+     "uses": [
+      "f50",
+      "f51",
+      "f52",
+      "f53",
+      "f54",
+      "f55",
+      "f56"
+     ],
+     "terms": [
+      {
+       "term": "constant acceleration",
+       "meaning": "samay beetne par acceleration ka maan aur direction na badalna"
+      },
+      {
+       "term": "v₀",
+       "meaning": "shuru mein, t = 0 par, velocity"
+      }
+     ],
+     "screen": "Signal wali car ka mudta v–t graph, aur uske saath takhte ki gend ki seedhi line, 'constant acceleration'. Ghadi 0 par; gend ke meter par 'v₀', baad mein 'v'. Formula kadam-dar-kadam: ā = (v − v₀)/(t − 0) → v − v₀ = at → v = v₀ + at. Phir takhte par upar dhakeli gend: v₀ = +4 m s⁻¹, a = −2 m s⁻²; meter 1 s par 2, 2 s par 0, 3 s par −2 m s⁻¹, aur gend ka teer neeche palat jaata hai. Aakhir mein v–t graph par seedhi line, t = 0 par oonchai 'v₀', slope 'a'.",
+     "outside_book": "Takhte ka example (v₀ = 4 m s⁻¹, a = −2 m s⁻²) teacher ka hai.",
+     "prepares": [],
+     "answer": "",
+     "watch_out": ""
+    },
+    {
+     "id": "2.3-k10",
+     "kind": "figure",
+     "teaches": [
+      "p004-i13",
+      "p004-i14",
+      "p004-i15",
+      "p004-i16",
+      "p004-i19"
+     ],
+     "recalls": [],
+     "says": [
+      "Ab dekhte hain ki kuch seedhe cases mein velocity–time graph kaisa dikhta hai. Sab mein acceleration constant hai, isliye har graph ek seedhi line hai.",
+      "Is figure ko bhi ek-ek graph karke padhte hain: ismein chaar chhote graph hain, (a), (b), (c), (d).",
+      "Har graph mein khadi line velocity hai aur leti line samay. 0 par dono milti hain, aur 0 se jaati leti line par velocity zero hai.",
+      "Isliye leti line ke upar velocity plus hai, aur neeche minus. Oonchai direction batati hai, aur slope acceleration.",
+      "(a) mein line v₀ se shuru hoti hai, yaani t = 0 par plus velocity, aur upar chadhkar samay t par v tak pahunchti hai.",
+      "Toote hue guide, ek leta aur ek khada, bas aakhri point ka samay t aur velocity v dikhate hain. Teer batate hain ki dono axes kis taraf badhte hain.",
+      "Dekho, velocity plus hai, aur slope bhi plus. Cheez positive direction mein chal rahi hai, positive acceleration ke saath, aur uski speed badh rahi hai.",
+      "Hamari gend par yeh tab dikhta hai jab hum takhte par neeche ki taraf positive chunein, aur gend neeche ludhakti jaaye.",
+      "(b) mein bhi line v₀ se shuru hoti hai, par neeche utarti hai, aur samay t par chhoti velocity v par pahunchti hai. Poori line leti line ke upar hai.",
+      "Yahan velocity ab bhi leti line ke upar, yaani plus, hai, par line neeche jhuki hai, toh acceleration negative. Cheez aage hi badh rahi hai, bas uski speed ghat rahi hai.",
+      "Yeh hamari gend hai jo takhte par upar chadh rahi hai, upar ki taraf positive rakhkar. Woh aage badh rahi hai, par dheemi hoti ja rahi hai.",
+      "Speed ke ghatne ko exam mein retardation bhi kehte hain. Yahan negative acceleration ka matlab retardation hai, par har jagah nahi.",
+      "(c) mein poori line leti line ke neeche hai: −v₀ se shuru hoti hai, aur samay t par aur neeche −v tak jaati hai.",
+      "−v₀ shuru ki minus velocity hai, aur −v aakhri; minus ka matlab hai negative direction mein chalna.",
+      "Cheez negative direction mein chal rahi hai, aur slope minus hai, yaani acceleration bhi negative hai.",
+      "Aksar hum sochte hain ki negative acceleration ka matlab hai cheez dheemi ho rahi hai. Par yahan velocity −2 se −4 jaisi hoti hai, yaani magnitude badhta hai, aur cheez tez hoti hai.",
+      "Yeh wahi gend hai jo takhte par neeche ludhak rahi hai, upar ki taraf positive rakhkar. Velocity minus, acceleration minus, aur gend tez hoti ja rahi hai.",
+      "Toh pehli baar gend dheemi aur doosri baar tez isliye hui, kyunki speed ka badhna ya ghatna akele acceleration ka sign nahi batata. Yeh velocity aur acceleration ka mel batata hai.",
+      "Dono ek hi sign ke hon, (a) ki tarah plus-plus ya (c) ki tarah minus-minus, toh speed badhti hai. Ulte sign hon, (b) ki tarah, toh speed ghatti hai.",
+      "Isliye (a) aur (c) ek hi tarah ki motion hain, tez hoti hui; bas positive direction ulti chuni gayi hai.",
+      "Isi niyam se doosri baat bhi: positive acceleration ka matlab bhi hamesha tez hona nahi. Velocity minus ho aur acceleration plus, toh cheez dheemi hoti hai."
+     ],
+     "roles": [
+      "plain",
+      "fact",
+      "fact",
+      "plain",
+      "fact",
+      "fact",
+      "fact",
+      "picture",
+      "fact",
+      "fact",
+      "picture",
+      "term",
+      "fact",
+      "fact",
+      "fact",
+      "galat",
+      "picture",
+      "answer",
+      "fact",
+      "plain",
+      "plain"
+     ],
+     "uses": [
+      "f57",
+      "f58",
+      "f59",
+      "f60",
+      "f61",
+      "f62",
+      "f66",
+      "f67",
+      "f68",
+      "f69",
+      "f70",
+      "f71",
+      "f74",
+      "f75",
+      "f98",
+      "f102"
+     ],
+     "terms": [
+      {
+       "term": "retardation",
+       "meaning": "speed ka ghatna; har negative acceleration retardation nahi hota"
+      }
+     ],
+     "screen": "BIE ka apna figure: chaar chhote v–t graph (a), (b), (c), (d); har ek mein khadi axis velocity, leti axis samay, milan par '0', leti line ke upar '+v', neeche '−v'. (a) chamakta hai: line v₀ se upar chadhkar t par v tak, toote guide t aur v par; saath mein takhte par neeche ludhakti gend, teer neeche '+'. (b): line v₀ se utarkar t par chhoti v tak, poori line upar; gend takhte par upar chadhti, dheemi hoti; kinare par 'retardation'. (c): line −v₀ se aur neeche −v tak; gend neeche ludhakti, teer upar '+'; −2 → −4 ke saath 'tez'. Phir ek chhoti table: (a) v +, a + → tez; (b) v +, a − → dheemi; (c) v −, a − → tez; v −, a + → dheemi.",
+     "outside_book": "Takhte ki gend se cases ka jod; retardation exam ka shabd hai (exercise 2.5); v aur a ke sign ka niyam aur minus velocity ke saath plus acceleration (exercise 2.7 d).",
+     "prepares": [
+      "p012-i17",
+      "p012-i15"
+     ],
+     "answer": "",
+     "watch_out": ""
+    },
+    {
+     "id": "2.3-k11",
+     "kind": "checkpoint",
+     "teaches": [
+      "p004-i17"
+     ],
+     "recalls": [],
+     "says": [
+      "Ab (d), sabse dilchasp. Line plus v₀ se shuru hoti hai aur neeche utarti hai. Samay t₁ par woh leti line ko kaatti hai, aur samay t₂ par −v tak pahunchti hai.",
+      "t₁ woh pal hai jab line leti line ko kaatti hai: us pal velocity zero hai, aur wahin se direction badalti hai.",
+      "t₂ baad ka pal hai, t₁ ke baad; wahan toote hue guide line ko −v par milte hain.",
+      "Yeh woh cheez hai jo t₁ tak positive direction mein chalti hai, aur phir usi negative acceleration ke saath wapas mud jaati hai.",
+      "Pehle wali direction chhodkar ulti taraf chal padna, isi ko turns back, yaani wapas mudna, kehte hain.",
+      "Yeh poori hamari gend ki kahani hai. Upar dhakela, woh dheemi hui, t₁ par sabse upar ek pal ruki, phir neeche ludhakti hui tez hoti gayi.",
+      "0 se t₁ tak woh positive direction mein chalti hai, aur t₁ se t₂ tak ulti direction mein.",
+      "Aur poori line ki slope ek hi hai, kahin mudti nahi. Yaani acceleration shuru se ant tak wahi raha; sirf velocity ki direction badli.",
+      "Ab gend ka meter yaad karo: +4, +2, 0, −2, −4 m s⁻¹. Har second theek −2 ka badlaav, ruke hue pal ke aage aur peeche bhi.",
+      "Ruko, pehle khud socho: t₁ par, jab gend ek pal ke liye bilkul ruki hai, us pal uska acceleration kya hai?",
+      "Us pal gend ka acceleration kya hai: aapne socha hoga ki zero, kyunki gend ruki hui hai.",
+      "Aksar hum velocity zero ko acceleration zero samajh lete hain, par aisa nahi hai. Us pal bhi velocity badal rahi hai, +2 se 0, aur 0 se −2.",
+      "Isliye t₁ par velocity zero hai, par acceleration −2 m s⁻² hi hai, aur graph ki slope wahan bhi wahi hai.",
+      "Ab ulta socho: agar us pal acceleration sach mein zero ho jaata, toh kya hota?",
+      "Agar us pal acceleration zero hota, toh velocity zero se badalti hi nahi. Tab gend takhte par wahin ki wahin tiki reh jaati, aur kabhi wapas na aati.",
+      "Gend wapas aati hai; yahi saboot hai ki ruke hue pal mein bhi acceleration laga hua tha.",
+      "Yahi baat upar phenki gend par bhi hai: sabse oonche point par velocity zero, par acceleration neeche ki taraf bana rehta hai."
+     ],
+     "roles": [
+      "plain",
+      "fact",
+      "fact",
+      "fact",
+      "term",
+      "picture",
+      "fact",
+      "plain",
+      "known",
+      "ask",
+      "answer",
+      "galat",
+      "fact",
+      "ask",
+      "answer",
+      "plain",
+      "plain"
+     ],
+     "uses": [
+      "f56",
+      "f63",
+      "f64",
+      "f65",
+      "f72",
+      "f73",
+      "f76"
+     ],
+     "terms": [
+      {
+       "term": "turns back",
+       "meaning": "pehle wali direction chhodkar ulti taraf chalna, wapas mudna"
+      }
+     ],
+     "screen": "Figure ka (d) bada hota hai: line v₀ se utarti, t₁ par leti line ko kaatti, t₂ par −v tak; t₁ par chhota gola 'v = 0', t₂ par toote guide −v se milte. Saath mein takhte par gend ki poori kahani: upar dhakela, dheemi, t₁ par sabse upar ek pal ruki, phir neeche tez; gend ka teer t₁ par palatta hai, par neeche ki taraf ka acceleration teer shuru se ant tak wahi rehta hai. 0 se t₁ par '+ direction', t₁ se t₂ par '− direction', poori line par 'slope wahi'. Meter: +4, +2, 0, −2, −4 m s⁻¹, har kadam par '−2'. Phir 'Ruko, pehle khud socho' ke saath '?' aur chhoti ghadi. Jawab: t₁ par 'v = 0, a = −2 m s⁻²'. Phir ek kalpana: agar a = 0, toh gend takhte par atki reh jaati. Aakhir mein upar phenki gend sabse oonche point par, velocity zero, acceleration ka teer neeche.",
+     "outside_book": "'Agar us pal acceleration zero hota' wali soch teacher ki hai; upar phenki gend ka sabse ooncha point (exercise 2.6 b, 2.7 a); uchhalti gend ka v–t graph (exercise 2.15 b).",
+     "prepares": [
+      "p012-i16",
+      "p012-i17",
+      "p014-i1"
+     ],
+     "answer": "t₁ par velocity zero hai par acceleration −2 m s⁻² hi hai, kyunki velocity +2 se 0 aur 0 se −2 badalti rahi aur v–t line ki slope wahi rahi. Agar us pal acceleration zero hota, toh velocity zero se badalti hi nahi aur gend wahin tiki rehti; uska lautna dikhata hai ki acceleration zero nahi tha.",
+     "watch_out": "Aam galti: 'ruki hui cheez ka acceleration zero' maan lena, ya yeh sochna ki direction palatne par acceleration ka sign bhi palatta hai; yahan v–t line ki slope t₁ ke pehle aur baad ek hi hai."
+    },
+    {
+     "id": "2.3-k12",
+     "kind": "real_world",
+     "teaches": [],
+     "recalls": [],
+     "says": [
+      "Acceleration aapko roz ki zindagi mein bhi milta hai. Kai gaadiyon ke baare mein bataya jaata hai ki woh 0 se 100 km/h tak kitne second mein pahunchti hain, jaise lagbhag 10 second.",
+      "Pehle ikai badlo: 100 km/h ko 3.6 se bhaag do, toh lagbhag 27.8 m s⁻¹ milte hain.",
+      "Toh average acceleration lagbhag 27.8 ÷ 10, yaani 2.8 m s⁻² hua: hamari gend ke 2 m s⁻² se thoda zyada.",
+      "Aur lift mein pet mein ajeeb sa kab lagta hai? Pet mein ajeeb sa tab lagta hai, jab lift chalna shuru karti hai ya rukne lagti hai. Beech mein, ek jaisi velocity par, aisa nahi lagta.",
+      "Yaani hamara shareer velocity nahi, velocity ka badlaav, yaani acceleration, mehsoos karta hai.",
+      "Aisa kyun hota hai, yeh force ki baat hai, aur ise hum aage Chapter 4 mein dekhenge."
+     ],
+     "roles": [
+      "plain",
+      "fact",
+      "fact",
+      "plain",
+      "why",
+      "link"
+     ],
+     "uses": [
+      "f21",
+      "f12"
+     ],
+     "terms": [],
+     "screen": "Ek car ka chitra aur uske saath '0 → 100 km/h, ~10 s'. Hisaab: 100 km/h ÷ 3.6 → lagbhag 27.8 m s⁻¹; 27.8 ÷ 10 → lagbhag 2.8 m s⁻²; paas mein hamari gend ka '2 m s⁻²'. Phir ek lift ke andar khada insaan: lift chalna shuru kare tab chehre par ajeeb sa bhaav aur 'a', beech mein ek jaisi velocity par shaant chehra aur 'a = 0', rukte waqt phir 'a'. Kinare par 'wajah: force, Chapter 4'.",
+     "outside_book": "Car ka 0 se 100 km/h lagbhag 10 second (aam gaadiyon ki jaani-maani range) aur lift ka anubhav; force ki baat Chapter 4 mein.",
+     "prepares": [],
+     "answer": "",
+     "watch_out": ""
+    },
+    {
+     "id": "2.3-k13",
+     "kind": "explain",
+     "teaches": [
+      "p004-i18"
+     ],
+     "recalls": [],
+     "says": [
+      "Ab v–t graph ki ek aur kamaal ki baat. Oonchai velocity thi, slope acceleration; toh graph ke neeche ki jagah kya batati hai?",
+      "Graph ke neeche ki jagah kya batati hai, yeh samajhne ke liye pehle ek shabd pakka karo. Ant ki position mein se shuru ki position ghatao, sign ke saath; isi ko displacement kehte hain, yaani position kitni aur kis taraf badli.",
+      "Aur kul kitna raasta chala, jo kabhi minus nahi hota, use distance ya path length kehte hain. Aap ghar se 2 km jaakar wapas ghar aao, toh distance 4 km, par displacement zero.",
+      "Ab chune hue samay mein v–t graph aur time axis ke beech jo jagah ghiri hai, use dekho. Ise area under the curve, yaani curve ke neeche ka area, kehte hain.",
+      "Graph ke neeche ki yeh jagah displacement batati hai. Kisi bhi chalti cheez ke v–t graph mein, kisi samay ke beech curve ke neeche ka area us samay ka displacement hai.",
+      "Iska poora saboot calculus maangta hai. Par ek seedhe case mein hum ise abhi dekh sakte hain: jab cheez ek jaisi velocity u se chale.",
+      "Calculus ka idea bas itna hai: area ko bahut patli khadi pattiyon mein kaato. Har patti lagbhag ek rectangle hai: velocity guna chhota samay, yaani us chhote samay ka displacement.",
+      "Saari pattiyan jodo, toh poore samay ka displacement mil jaata hai; axis ke neeche wali pattiyan minus mein judti hain."
+     ],
+     "roles": [
+      "plain",
+      "term",
+      "known",
+      "term",
+      "fact",
+      "fact",
+      "why",
+      "fact"
+     ],
+     "uses": [
+      "f77",
+      "f78",
+      "f79",
+      "f80",
+      "f81"
+     ],
+     "terms": [
+      {
+       "term": "displacement",
+       "meaning": "ant ki position minus shuru ki position, sign ke saath"
+      },
+      {
+       "term": "area under the curve",
+       "meaning": "chune samay mein graph aur time axis ke beech ka signed area"
+      }
+     ],
+     "screen": "Ek v–t graph, uski oonchai par 'velocity', slope par 'acceleration', aur neeche ki jagah ek '?' ke saath bharti hai. Phir ek seedhi sadak: ghar se 2 km aage aur wapas; 'distance 4 km', 'displacement 0'. Graph ke neeche ka hissa rang se bharta hai, naam 'area under the curve' aur '= displacement'. Phir yahi area patli khadi pattiyon mein kat-ta hai, har patti par 'v × chhota samay'; pattiyan judti hain; axis ke neeche ki pattiyan '−' ke saath.",
+     "outside_book": "Patli pattiyon se area jodne ka idea calculus ka saar hai, teacher ki taraf se.",
+     "prepares": [],
+     "answer": "",
+     "watch_out": ""
+    },
+    {
+     "id": "2.3-k14",
+     "kind": "figure",
+     "teaches": [
+      "p005-i1",
+      "p005-i5"
+     ],
+     "recalls": [],
+     "says": [
+      "Ab is chhote figure par bhi ek-ek hissa karke chalte hain: yeh ek v–t graph hai.",
+      "Khadi line v hai, yaani velocity, metre per second mein.",
+      "Leti line t hai, yaani samay, second mein, aur iska teer batata hai ki samay daayin taraf badhta hai. 0 se shuru karke ek pal T tak dekhna hai.",
+      "Graph ki line leti hui hai, oonchai u par: yaani poore samay velocity u hi rahi. Yahi u neeche bane rectangle ki oonchai hai.",
+      "Samay badhta raha, par graph ki oonchai nahi badli; aisi line ko time axis ke parallel, yaani parallel to the time axis, kehte hain.",
+      "Samay badalne par velocity kitni hai, yeh dikhane wale graph ko v–t curve bhi kehte hain, chahe woh seedhi line hi kyun na ho.",
+      "Socho, jaise hamari gend chikni samtal zameen par ek jaisi velocity se ludhak rahi ho.",
+      "Is line ke neeche, t = 0 se t = T tak, ek rectangle bana hai: oonchai u aur base T. T rectangle ki chaudai hai.",
+      "Iska area u × T, yaani uT, hai.",
+      "Aur yeh displacement kyun hai? Kyunki ek jaisi velocity u se T samay chalne par cheez u guna T, yaani uT, aage jaati hai.",
+      "Jaise gend 3 m s⁻¹ se 4 s chale: area 3 × 4 = 12 hai, aur gend 12 m aage gayi.",
+      "Toh is case mein rectangle ka area hi us samay ka displacement hai.",
+      "Dhyaan rahe, leti v–t line ka matlab ek jaisi velocity hai, ruki hui cheez nahi. Cheez ruki hui tab hai, jab yeh line oonchai zero par ho."
+     ],
+     "roles": [
+      "fact",
+      "fact",
+      "fact",
+      "fact",
+      "term",
+      "term",
+      "picture",
+      "fact",
+      "fact",
+      "why",
+      "fact",
+      "fact",
+      "plain"
+     ],
+     "uses": [
+      "f82",
+      "f83",
+      "f84",
+      "f85",
+      "f86",
+      "f87",
+      "f103"
+     ],
+     "terms": [
+      {
+       "term": "parallel to the time axis",
+       "meaning": "samay badhta hai, par graph ki oonchai nahi badalti"
+      },
+      {
+       "term": "v–t curve",
+       "meaning": "samay badalne par velocity kitni hai, yeh dikhane wala graph"
+      }
+     ],
+     "screen": "BIE ka apna figure: khadi axis 'v', leti axis 't' aur uska daayin taraf teer, kone par '0'. Oonchai 'u' par ek leti line 0 se 'T' tak; kinare par 'parallel to the time axis' aur 'v–t curve'. Saath mein samtal zameen par ek jaisi velocity se ludhakti gend. Line ke neeche rectangle bharta hai: oonchai 'u', chaudai 'T', aur 'area = u × T = uT = displacement'. Phir numbers: u = 3 m s⁻¹, T = 4 s, area 12, aur gend 12 m aage. Aakhir mein oonchai zero par ek leti line, 'ruki hui cheez'.",
+     "outside_book": "3 m s⁻¹ × 4 s ka example; leti v–t line ka matlab ruki cheez nahi (exam ki baat).",
+     "prepares": [],
+     "answer": "",
+     "watch_out": ""
+    },
+    {
+     "id": "2.3-k15",
+     "kind": "explain",
+     "teaches": [
+      "p005-i6"
+     ],
+     "recalls": [],
+     "says": [
+      "Par ab ek ajeeb baat. Area to square metre mein naapte hain, jaise kamre ka farsh. Socho, toh yahan area ek doori ke barabar, metre mein, kaise ho gaya?",
+      "Area ek doori ke barabar kaise hua, iska clue dono axes mein hai: dekho ki un par kya naapa gaya hai, aur woh kin buniyaadi cheezon se bana hai.",
+      "Koi quantity kin buniyaadi quantities se bani hai, ise uski dimension kehte hain. Lambai ko [L] likhte hain, aur samay ko [T].",
+      "Velocity lambai bata samay hai, toh uski dimension [LT⁻¹] hai. Aur acceleration ki dimension [LT⁻²] hai.",
+      "Area ek doori ke barabar isliye ho gaya, kyunki yeh kaagaz ki lambai-chaudai ka guna nahi, axes par naapi quantities ka guna hai.",
+      "Oonchai velocity hai, m s⁻¹ mein, aur chaudai samay, s mein. Dono ka guna karo, toh s kat jaata hai aur bachta hai m. Dimension mein bhi [LT⁻¹] aur [T] ka guna [L] deta hai, yaani lambai.",
+      "Yahan velocity ek hi taraf thi, isliye displacement aur distance barabar the. Par agar cheez beech mein palat jaaye, tab bhi kya area distance hi dega?",
+      "Cheez palat jaaye toh area kya dega, yeh (d) wali gend se dekho. Wahan line t₁ tak leti line ke upar thi, aur t₁ ke baad neeche.",
+      "Gend 4 m s⁻¹ se upar chali aur 2 second mein ruki. Upar wala tikona area ½ × 2 × 4 = 4 hai, yaani gend 4 m upar gayi.",
+      "Agle 2 second mein woh −4 m s⁻¹ tak pahunchi. Neeche wala tikona bhi 4 ka hai, par leti line ke neeche, isliye −4: gend 4 m neeche aayi.",
+      "Displacement 4 + (−4) = 0 hai, kyunki gend wahin laut aayi. Par distance 4 + 4 = 8 m hai, kyunki raasta to poora chala.",
+      "Yaad rakho: v–t graph ka sign wala area displacement deta hai, aur dono hisse plus mein jodo, toh distance.",
+      "Isi tarah acceleration–time graph ke neeche ka area velocity ka badlaav batata hai, kyunki m s⁻² ko s se guna karne par m s⁻¹ bachta hai."
+     ],
+     "roles": [
+      "ask",
+      "plain",
+      "term",
+      "plain",
+      "answer",
+      "why",
+      "plain",
+      "known",
+      "fact",
+      "fact",
+      "fact",
+      "fact",
+      "plain"
+     ],
+     "uses": [
+      "f88",
+      "f89",
+      "f90"
+     ],
+     "terms": [
+      {
+       "term": "dimension",
+       "meaning": "koi quantity kin buniyaadi quantities se bani hai: lambai [L], samay [T]"
+      }
+     ],
+     "screen": "Kamre ka farsh aur 'm²', phir v–t graph ka rectangle aur 'm?' ke saath ek '?'. Dono axes par unki dimension: khadi par 'v: m s⁻¹, [LT⁻¹]', leti par 't: s, [T]'. Guna: m s⁻¹ × s → m; [LT⁻¹] × [T] → [L]. Phir (d) wala graph: t₁ (2 s) tak upar ka tikona '+4 m', 2 se 4 s tak neeche ka tikona '−4 m'; saath mein takhte par gend 4 m upar aur 4 m neeche. Do jod: 'displacement: 4 + (−4) → 0' aur 'distance: 4 + 4 → 8 m'. Aakhir mein ek a–t graph ka bhara hissa aur 'area → Δv'.",
+     "outside_book": "Dimensions [L], [T] ka khulaasa (pehle chapter ki baat, yahan zaroori); (d) ka signed area aur distance; acceleration–time graph ka area velocity ka badlaav (exercise 2.15 c).",
+     "prepares": [
+      "p014-i1"
+     ],
+     "answer": "",
+     "watch_out": ""
+    },
+    {
+     "id": "2.3-k16",
+     "kind": "explain",
+     "teaches": [
+      "p005-i7"
+     ],
+     "recalls": [],
+     "says": [
+      "Ek aakhri baat graphs ke baare mein. Is chapter ke kai x–t, v–t aur a–t graphs mein aap kuch jagah nukila mod dekhoge.",
+      "Graph mein aise nukile mod, jinke dono taraf slope alag ho, sharp kinks kehlate hain; kink yaani jhatke wala mod.",
+      "Aise mod par slope ki koi ek tay value nahi hoti: baayen se aao toh ek slope, daayen se aao toh doosri.",
+      "Jahan graph ki ek saaf, tay slope, yaani derivative, nikal sake, wahan function ko differentiable kehte hain. Kink par function differentiable nahi hota.",
+      "Asli halaat mein aisa nahi hota: wahan functions har point par differentiable hote hain, aur graphs smooth, yaani bina nukile mod ke.",
+      "Physically iska matlab hai ki acceleration aur velocity ek pal mein achanak nahi badal sakte. Badlaav hamesha lagataar, yaani continuous, hota hai.",
+      "Jaise zameen se takraakar uchhalti gend ko dekho: graph mein lagta hai ki uski velocity ek pal mein neeche se upar palat gayi.",
+      "Asal mein yeh palatna takkar ke bahut chhote samay mein hota hai, ek second ke sauven hisse se bhi kam mein. Us chhote samay ko khol kar dekho, toh mod gol dikhega.",
+      "Toh kink ek saral banaya gaya chitra hai, jo bahut tez badlaav ko ek pal mein dikha deta hai. Graph padhte waqt use asli achanak jhatka mat samjho."
+     ],
+     "roles": [
+      "plain",
+      "term",
+      "why",
+      "term",
+      "fact",
+      "fact",
+      "picture",
+      "plain",
+      "plain"
+     ],
+     "uses": [
+      "f91",
+      "f92",
+      "f93",
+      "f94",
+      "f95",
+      "f96"
+     ],
+     "terms": [
+      {
+       "term": "sharp kinks",
+       "meaning": "graph mein nukile mod, jinke dono taraf slope alag ho"
+      },
+      {
+       "term": "differentiable",
+       "meaning": "jahan graph ki ek saaf, tay slope (derivative) nikal sake"
+      }
+     ],
+     "screen": "Ek graph jismein nukila mod hai; mod ke baayen aur daayen do alag tangent, kinare par 'sharp kinks'. Phir wahi mod gol hota hua, ek hi tangent, kinare par 'differentiable', 'smooth'. Phir zameen se takraati gend aur uska v–t graph, jismein velocity ek pal mein palatti dikhti hai; takkar ka hissa zoom hota hai aur ek second ke sauven hisse se kam samay mein gol mod dikhta hai.",
+     "outside_book": "Uchhalti gend ka takkar ka samay (ek second ke sauven hisse se kam): jaana-maana vigyaan; kink ek saral chitra hai (exercise 2.8 aur 2.15 ke graphs).",
+     "prepares": [
+      "p013-i1",
+      "p014-i1"
+     ],
+     "answer": "",
+     "watch_out": ""
+    },
+    {
+     "id": "2.3-k17",
+     "kind": "summary",
+     "teaches": [],
+     "recalls": [],
+     "says": [
+      "Ab aaj ke sawaal par lautte hain: velocity ka badlaav har metre ke hisaab se ginein, ya har second ke hisaab se?",
+      "Velocity ka badlaav har second ke hisaab se ginte hain, kyunki Galileo ki girti cheezon aur takhte par wahi rate poori motion mein ek jaisa nikla. Isi rate ko acceleration kehte hain.",
+      "Average acceleration Δv/Δt hai, yaani v–t graph par do points ko jodne wali line ki slope. Aur kisi pal ka acceleration dv/dt hai, us pal ki tangent ki slope.",
+      "Acceleration plus, minus ya zero ho sakta hai; speed badhegi ya ghategi, yeh velocity aur acceleration ki directions ka mel batata hai.",
+      "Aur yaad rakho, ruke hue pal par bhi acceleration ho sakta hai, jaise sabse upar ruki gend ka. Constant acceleration mein v = v₀ + at, aur v–t graph ke neeche ka area displacement deta hai.",
+      "Par jab velocity badal rahi ho, tab gend kitni door jaayegi, aur constant acceleration ki poori motion ke formule kaise niklenge, yeh aage hum dekhenge."
+     ],
+     "roles": [
+      "link",
+      "answer",
+      "known",
+      "known",
+      "known",
+      "link"
+     ],
+     "uses": [
+      "f7",
+      "f9",
+      "f16",
+      "f23",
+      "f28",
+      "f32",
+      "f37",
+      "f54",
+      "f75",
+      "f76",
+      "f80"
+     ],
+     "terms": [],
+     "screen": "Takhta aur gend phir se, aur aaj ka sawaal: 'har metre ya har second?'. Jawab ke saath Galileo aur 'acceleration = Δv/Δt'. Phir ek v–t graph par do siron wali line (average) aur ek tangent (instantaneous, dv/dt). Chhoti table: v aur a ek sign → tez, ulte → dheemi. Sabse upar ruki gend: 'v = 0, a ≠ 0'. 'v = v₀ + at' aur rectangle ke neeche 'area → displacement'. Aakhir mein takhte par chalti gend ke aage ek khula '?' aur 'aage hum dekhenge'.",
+     "outside_book": "",
+     "prepares": [],
+     "answer": "",
+     "watch_out": ""
+    }
+   ],
+   "bridge": ""
+  }
+ ]
+}
