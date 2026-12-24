@@ -1,0 +1,142 @@
+{
+ "schema": "bie.studio-run/1",
+ "section": "studio",
+ "stage": "script",
+ "status": "ok",
+ "maker": "claude (Claude Code on Navin's Claude plan, the bie-script-writer skill)",
+ "model": "opus, effort xhigh",
+ "cost": {
+  "total_inr": 0.0
+ },
+ "error": null,
+ "memory": "whole",
+ "layout": "file",
+ "lean": true,
+ "briefs": 1,
+ "base_session": false,
+ "usage": {
+  "input_tokens": 2325593,
+  "output_tokens": 103601
+ },
+ "turns": 35,
+ "writer_reply": "2.1 — 174 sentences, 0 problems left; two \"sure word\" lines were flagged and kept because both are true (\"kabhi bilkul nahi\", meaning the train standing at a station, and \"position hamesha kisi chuni hui jagah ke mukable\"); relative velocity is taught here as a teacher's extra because this edition's body has no section on it and Exercise 2.14 needs it.",
+ "notional_usd": 4.1370006,
+ "turn_log": {
+  "calls": 19,
+  "tools": {
+   "Read": 15,
+   "Grep": 10,
+   "Bash": 6,
+   "Write": 3
+  },
+  "reads": {
+   "bie/brain/studio_script.py": 2,
+   ".claude/skills/bie-script-writer/SKILL.md": 1,
+   "work/book/2.1.md": 1,
+   "work/brief/2.1.md": 1,
+   "work/FORMAT.json": 1,
+   ".claude/skills/bie-script-writer/references/navin-ki-baatein.md": 1,
+   "bie/brain/namuna/script_11.6.3.json": 1,
+   ".claude/skills/bie-script-writer/references/jode.md": 1,
+   ".claude/skills/bie-script-writer/references/yaadein.md": 1,
+   ".claude/skills/bie-script-writer/references/benchmark-11.6.2.json": 1,
+   "work/book/INDEX.md": 1,
+   "work/naksha.json": 1,
+   "work/book/2.2.md": 1,
+   "work/script.json": 1
+  },
+  "writes": {
+   "Write work/script.json": 2,
+   "Write work/YAADEIN_NEW.md": 1
+  },
+  "checks": 2,
+  "searches": {
+   "\"uses\"|'uses' @ bie/brain/studio_script.py": 1,
+   "2\\.1\\b|INTRODUCTION|Introduction @ work/naksha.json": 1,
+   ".{0,200}\"2\\.1\".{0,2500} @ work/naksha.json": 1,
+   "\"2\\.1\".{0,700} @ work/naksha.json": 1,
+   ".{0,60}\"2\\.1[\" ].{0,250} @ work/naksha.json": 1,
+   "\"id\": \"[ab]01\".{0,1800} @ work/naksha.json": 1,
+   "\"builds_on\": \\[\\], .{0,450} @ work/naksha.json": 1,
+   "(?i)relative velocity|relative nature @ work/book": 1,
+   ".{0,200}(2\\.5|[Rr]elative velocity).{0,300} @ work/book/CHAPTER.md": 1,
+   "^- \\[.{0,260} @ work/book/exercises.md": 1
+  },
+  "read_in_pieces": {
+   "bie/brain/studio_script.py": 2,
+   "work/naksha.json": 1,
+   "work/book/2.2.md": 1
+  },
+  "context": {
+   "first": 34331,
+   "last": 220538,
+   "max": 220538,
+   "per_call": [
+    34331,
+    47884,
+    85617,
+    101848,
+    103381,
+    106745,
+    110450,
+    111255,
+    111538,
+    112272,
+    112464,
+    113439,
+    117795,
+    119861,
+    135024,
+    170063,
+    192009,
+    219079,
+    220538
+   ]
+  }
+ },
+ "rewritten": [
+  "2.1"
+ ],
+ "problems": {},
+ "script": {
+  "headings": 1,
+  "points": 11,
+  "summary_taught": 0,
+  "summary": 24,
+  "exercises_prepared": 2,
+  "exercises": 61,
+  "checkpoints": 1,
+  "sentences": 130,
+  "words": 2765,
+  "minutes": 21,
+  "covered": 8,
+  "coverable": 108,
+  "analogies": 1,
+  "examples": 1,
+  "real_world": 0,
+  "outside_book": 10,
+  "questions": 10,
+  "question_share": 0.057,
+  "fragments": 0,
+  "retells": 0,
+  "facts": 70,
+  "english_heavy": 2,
+  "english_share": 0.079,
+  "goals": 1,
+  "baatein": {
+   "book": 22,
+   "word": 19,
+   "base": 13,
+   "label": 0,
+   "extra": 16
+  },
+  "names_unsaid": 0,
+  "galat": 2,
+  "misaal": 1,
+  "bolchaal": 0,
+  "unopened": 0,
+  "book_figure": 0
+ },
+ "forks_deleted": 1,
+ "minutes": 14.8
+}

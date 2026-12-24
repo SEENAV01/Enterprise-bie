@@ -1,0 +1,1139 @@
+{
+ "chapter_title": "2. Motion in a Straight Line",
+ "parts": [
+  {
+   "section": "2.1",
+   "goal": "Raat bhar aap apne bistar par bina hile soye, aur subah bistar bhi wahin tha; toh kya raat bhar aap sach mein ek jagah ruke hue the?",
+   "misaal": "train ka safar: train chalti cheez, seedhi patri uska raasta, km ka number uski position, station ki ghadi uska time, timetable position aur time ki jodiyon ki list; naqshe par train ek bindu, platform par uski poori lambai",
+   "facts": [
+    {
+     "id": "f1",
+     "item": "p001-i6",
+     "kind": "base",
+     "term": "",
+     "fact": "Pichhle chapter mein: har physical quantity ek number aur ek unit se likhi jaati hai; unit ke bina naap adhoora hai."
+    },
+    {
+     "id": "f2",
+     "item": "p001-i6",
+     "kind": "base",
+     "term": "SI unit",
+     "fact": "Lambai ki SI unit metre hai, samay ki SI unit second."
+    },
+    {
+     "id": "f3",
+     "item": "p001-i4",
+     "kind": "book",
+     "term": "",
+     "fact": "Hum chalte, daudte aur bicycle chalaate hain: yeh sab motion hai."
+    },
+    {
+     "id": "f4",
+     "item": "p001-i4",
+     "kind": "base",
+     "term": "",
+     "fact": "Lungs saans se hawa andar lete aur bahar chhodte hain; blood nason mein behta hai."
+    },
+    {
+     "id": "f5",
+     "item": "p001-i4",
+     "kind": "book",
+     "term": "",
+     "fact": "Sote waqt bhi hawa lungs mein aati-jaati hai aur blood arteries aur veins mein behta hai."
+    },
+    {
+     "id": "f6",
+     "item": "p001-i4",
+     "kind": "word",
+     "term": "arteries",
+     "fact": "Arteries: heart se blood ko shareer ke hisson tak le jaane wali nasein."
+    },
+    {
+     "id": "f70",
+     "item": "p001-i4",
+     "kind": "word",
+     "term": "veins",
+     "fact": "Veins: blood ko wapas heart tak laane wali nasein."
+    },
+    {
+     "id": "f7",
+     "item": "p001-i4",
+     "kind": "book",
+     "term": "",
+     "fact": "Pedon se patte girte hain aur baandh se paani neeche behta hai."
+    },
+    {
+     "id": "f8",
+     "item": "p001-i4",
+     "kind": "book",
+     "term": "automobiles",
+     "fact": "Automobiles aur planes logon ko ek jagah se doosri jagah le jaate hain."
+    },
+    {
+     "id": "f9",
+     "item": "p001-i4",
+     "kind": "word",
+     "term": "motion",
+     "fact": "Motion (gati): samay beetne par kisi cheez ki jagah badalna."
+    },
+    {
+     "id": "f10",
+     "item": "p001-i4",
+     "kind": "book",
+     "term": "",
+     "fact": "Motion brahmand ki har cheez mein aam hai."
+    },
+    {
+     "id": "f11",
+     "item": "p001-i5",
+     "kind": "base",
+     "term": "axis",
+     "fact": "Axis woh seedhi line hai jiske chaaron or koi cheez ghoomti hai; Earth ki axis North Pole se South Pole tak jaati hai."
+    },
+    {
+     "id": "f12",
+     "item": "p001-i5",
+     "kind": "word",
+     "term": "rotate",
+     "fact": "Rotate (rotates): apni axis ke chaaron or ghoomna, jaise lattoo."
+    },
+    {
+     "id": "f13",
+     "item": "p001-i5",
+     "kind": "book",
+     "term": "rotate",
+     "fact": "Earth har 24 ghante mein ek baar apni axis par rotate karti hai; isi se din aur raat bante hain."
+    },
+    {
+     "id": "f14",
+     "item": "p001-i5",
+     "kind": "word",
+     "term": "revolve",
+     "fact": "Revolve (revolves): kisi doosri cheez ke chaaron or chakkar lagana."
+    },
+    {
+     "id": "f15",
+     "item": "p001-i5",
+     "kind": "book",
+     "term": "revolve",
+     "fact": "Earth saal mein ek baar Sun ke chaaron or revolve karti hai."
+    },
+    {
+     "id": "f16",
+     "item": "p001-i5",
+     "kind": "base",
+     "term": "galaxy",
+     "fact": "Galaxy yaani taaron ka bahut bada jhund; shehar ki roshni se door, andheri raat mein hamari galaxy taaron ki dhundhli patti jaisi dikhti hai."
+    },
+    {
+     "id": "f17",
+     "item": "p001-i5",
+     "kind": "word",
+     "term": "Milky Way",
+     "fact": "Milky Way: woh galaxy jisme hamara Sun hai."
+    },
+    {
+     "id": "f18",
+     "item": "p001-i5",
+     "kind": "extra",
+     "term": "",
+     "fact": "Milky Way mein sau arab se zyada taare hain."
+    },
+    {
+     "id": "f19",
+     "item": "p001-i5",
+     "kind": "book",
+     "term": "",
+     "fact": "Sun khud bhi Milky Way mein chal raha hai."
+    },
+    {
+     "id": "f20",
+     "item": "p001-i5",
+     "kind": "extra",
+     "term": "",
+     "fact": "Sun Milky Way ke kendra ke chaaron or lagbhag 230 km per second se chalta hai; ek chakkar mein lagbhag 23 crore saal lagte hain."
+    },
+    {
+     "id": "f21",
+     "item": "p001-i5",
+     "kind": "book",
+     "term": "local group of galaxies",
+     "fact": "Milky Way bhi apne local group of galaxies ke andar chal rahi hai."
+    },
+    {
+     "id": "f22",
+     "item": "p001-i5",
+     "kind": "word",
+     "term": "local group of galaxies",
+     "fact": "Local group of galaxies: paas-paas ki galaxies ka jhund jisme Milky Way hai; local yaani paas ka."
+    },
+    {
+     "id": "f23",
+     "item": "p001-i5",
+     "kind": "extra",
+     "term": "",
+     "fact": "Bharat mein Earth ke rotation ke saath hum lagbhag 1,500 km per ghanta ki raftaar se ghoomte hain."
+    },
+    {
+     "id": "f24",
+     "item": "p001-i5",
+     "kind": "extra",
+     "term": "",
+     "fact": "Sun ke chaaron or Earth lagbhag 30 km per second chalti hai; raat ke 8 ghante mein 8 lakh km se zyada, Chaand ki doori (lagbhag 3.8 lakh km) ke do guna se zyada."
+    },
+    {
+     "id": "f25",
+     "item": "p001-i6",
+     "kind": "base",
+     "term": "",
+     "fact": "Ek photo cheez ki ek pal ki jagah batati hai, motion nahi; alag-alag samay ki do jagah milani padti hain."
+    },
+    {
+     "id": "f66",
+     "item": "p001-i6",
+     "kind": "base",
+     "term": "earlier and later times",
+     "fact": "Pehle aur baad ka samay: cheez ko do alag samay par dekhna; dono ke beech kuch samay beetta hai."
+    },
+    {
+     "id": "f26",
+     "item": "p001-i6",
+     "kind": "book",
+     "term": "motion",
+     "fact": "Motion yaani samay ke saath kisi cheez ki position ka badalna."
+    },
+    {
+     "id": "f27",
+     "item": "p001-i6",
+     "kind": "word",
+     "term": "position",
+     "fact": "Position: kisi chuni hui jagah ke mukable cheez kahan hai."
+    },
+    {
+     "id": "f28",
+     "item": "p001-i6",
+     "kind": "word",
+     "term": "time",
+     "fact": "Time: humne kab dekha, aur do baar dekhne ke beech kitna samay beeta."
+    },
+    {
+     "id": "f29",
+     "item": "p001-i6",
+     "kind": "extra",
+     "term": "",
+     "fact": "Ek hi cheez ek cheez ke mukable ruki aur doosri ke mukable chalti ho sakti hai; isliye pehle tay karna padta hai ki kiske mukable dekh rahe hain."
+    },
+    {
+     "id": "f30",
+     "item": "p001-i6",
+     "kind": "book",
+     "term": "",
+     "fact": "Shuru wali jagah par laut aane ka matlab yeh nahi ki cheez poore samay ruki thi."
+    },
+    {
+     "id": "f31",
+     "item": "p001-i7",
+     "kind": "book",
+     "term": "",
+     "fact": "Sawaal: position samay ke saath kaise badalti hai?"
+    },
+    {
+     "id": "f32",
+     "item": "p001-i7",
+     "kind": "extra",
+     "term": "",
+     "fact": "Railway timetable har station ke saamne doori aur pahunchne ka samay likhta hai, yaani position aur time ki jodi; usse dikhta hai ki position kabhi barabar, kabhi tezi se, kabhi dheere badalti hai, aur station par nahi badalti."
+    },
+    {
+     "id": "f33",
+     "item": "p001-i8",
+     "kind": "book",
+     "term": "",
+     "fact": "Is chapter mein motion describe karna seekhenge."
+    },
+    {
+     "id": "f34",
+     "item": "p001-i8",
+     "kind": "book",
+     "term": "",
+     "fact": "Iske liye velocity aur acceleration ke concepts banayenge."
+    },
+    {
+     "id": "f35",
+     "item": "p001-i8",
+     "kind": "word",
+     "term": "velocity",
+     "fact": "Velocity: position kitni tezi se aur kis disha mein badal rahi hai."
+    },
+    {
+     "id": "f36",
+     "item": "p001-i8",
+     "kind": "word",
+     "term": "acceleration",
+     "fact": "Acceleration: samay ke saath velocity kitni badal rahi hai; badhna, ghatna aur disha palatna, teeno velocity ka badalna hain."
+    },
+    {
+     "id": "f37",
+     "item": "p001-i8",
+     "kind": "base",
+     "term": "straight and curved paths",
+     "fact": "Raaste seedhe bhi hote hain aur mudte hue bhi."
+    },
+    {
+     "id": "f38",
+     "item": "p001-i8",
+     "kind": "book",
+     "term": "rectilinear motion",
+     "fact": "Hum sirf seedhi line par chalti cheezon ka motion padhenge, jise rectilinear motion kehte hain."
+    },
+    {
+     "id": "f39",
+     "item": "p001-i8",
+     "kind": "word",
+     "term": "rectilinear motion",
+     "fact": "Rectilinear motion: seedhi line ke raaste chalna; recti = seedha, linear = line wala."
+    },
+    {
+     "id": "f40",
+     "item": "p001-i8",
+     "kind": "extra",
+     "term": "",
+     "fact": "Rectilinear ka matlab seedha raasta hai, ek jaisi raftaar nahi."
+    },
+    {
+     "id": "f67",
+     "item": "p001-i8",
+     "kind": "base",
+     "term": "meaning of constant",
+     "fact": "Constant yaani jo samay ke saath badle nahi, ek jaisa rahe."
+    },
+    {
+     "id": "f41",
+     "item": "p001-i8",
+     "kind": "word",
+     "term": "uniform acceleration",
+     "fact": "Uniform acceleration: acceleration ka samay ke saath ek jaisa rehna, yaani har second velocity utni hi badle; uniform yaani ek jaisa."
+    },
+    {
+     "id": "f42",
+     "item": "p001-i8",
+     "kind": "book",
+     "term": "uniform acceleration",
+     "fact": "Seedhi line par uniform acceleration wale motion ke liye saral equations ka ek set milta hai."
+    },
+    {
+     "id": "f43",
+     "item": "p001-i8",
+     "kind": "extra",
+     "term": "",
+     "fact": "Uniform velocity mein velocity nahi badalti; uniform acceleration mein velocity ek hi dar se badalti hai; dono alag hain."
+    },
+    {
+     "id": "f44",
+     "item": "p001-i8",
+     "kind": "book",
+     "term": "relative velocity",
+     "fact": "Motion ka relative hona samajhne ke liye relative velocity ka concept aata hai."
+    },
+    {
+     "id": "f45",
+     "item": "p001-i8",
+     "kind": "word",
+     "term": "relative velocity",
+     "fact": "Relative velocity: ek chalti cheez se dekhne par doosri cheez ki velocity."
+    },
+    {
+     "id": "f46",
+     "item": "p001-i8",
+     "kind": "extra",
+     "term": "",
+     "fact": "Seedhi line par: ek hi disha mein chalti cheezon ki velocities ghatao, ulti disha mein jodo (60 aur 60 ek disha mein: 0; ulti disha mein: 120 km per ghanta)."
+    },
+    {
+     "id": "f47",
+     "item": "p001-i8",
+     "kind": "extra",
+     "term": "",
+     "fact": "Chalti train mein aage chalte yatri ki velocity platform ke mukable train ki velocity aur uski apni velocity ka jod hai (60 + 5 = 65 km per ghanta)."
+    },
+    {
+     "id": "f48",
+     "item": "p001-i9",
+     "kind": "book",
+     "term": "point objects",
+     "fact": "Is chapter mein chalti cheezon ko point objects maana jaata hai."
+    },
+    {
+     "id": "f49",
+     "item": "p001-i9",
+     "kind": "word",
+     "term": "point objects",
+     "fact": "Point object: aisi cheez jiska size is motion ko samajhte waqt chhoda ja sake."
+    },
+    {
+     "id": "f50",
+     "item": "p001-i9",
+     "kind": "word",
+     "term": "approximation",
+     "fact": "Approximation: zaroorat ke hisaab se chhoti details chhodkar lagbhag sahi bayan."
+    },
+    {
+     "id": "f51",
+     "item": "p001-i9",
+     "kind": "book",
+     "term": "",
+     "fact": "Yeh approximation tab tak sahi hai jab tak cheez ka size, theek-thaak samay mein uski chali hui doori se bahut chhota ho."
+    },
+    {
+     "id": "f52",
+     "item": "p001-i9",
+     "kind": "word",
+     "term": "much smaller",
+     "fact": "Much smaller: tulna mein bahut chhota, bas thoda chhota nahi."
+    },
+    {
+     "id": "f53",
+     "item": "p001-i9",
+     "kind": "book",
+     "term": "",
+     "fact": "Rozana ki kaafi haalaton mein size chhoda ja sakta hai aur galti zyada nahi hoti."
+    },
+    {
+     "id": "f54",
+     "item": "p001-i9",
+     "kind": "base",
+     "term": "an object has finite size",
+     "fact": "Har cheez ka apna size hota hai, jaise train ki lambai."
+    },
+    {
+     "id": "f68",
+     "item": "p001-i9",
+     "kind": "base",
+     "term": "distance travelled",
+     "fact": "Chali hui doori: cheez ne apne raaste par kitni lambai tay ki."
+    },
+    {
+     "id": "f69",
+     "item": "p001-i9",
+     "kind": "base",
+     "term": "comparison of lengths",
+     "fact": "Do lambaiyon ki tulna: ek doosri se kitne guna badi hai."
+    },
+    {
+     "id": "f55",
+     "item": "p001-i9",
+     "kind": "extra",
+     "term": "",
+     "fact": "Delhi se Mumbai rail se lagbhag 1,400 km, lagbhag 16 ghante; train lagbhag aadha km lambi; safar lambai ka lagbhag 2,800 guna; ek ghante mein lagbhag 85 km, lambai ka lagbhag 170 guna."
+    },
+    {
+     "id": "f56",
+     "item": "p001-i9",
+     "kind": "extra",
+     "term": "",
+     "fact": "500 metre ka platform paar karne mein train ko apni lambai aur platform ki lambai, lagbhag 1 km, chalna padta hai; yahan lambai chhod nahi sakte."
+    },
+    {
+     "id": "f57",
+     "item": "p001-i9",
+     "kind": "extra",
+     "term": "",
+     "fact": "Point jaisa hona cheez ke chhote hone se nahi, motion aur uske paimaane se tay hota hai; lambai ya ghoomna maayne rakhe toh cheez point object nahi."
+    },
+    {
+     "id": "f58",
+     "item": "p001-i9",
+     "kind": "extra",
+     "term": "",
+     "fact": "Earth ki chaudai lagbhag 12,700 km; saal bhar ka raasta lagbhag 94 crore km, Earth se lagbhag 74 hazaar guna; saal ke chakkar ke liye Earth point object, din-raat (rotation) ke liye nahi."
+    },
+    {
+     "id": "f59",
+     "item": "p001-i10",
+     "kind": "base",
+     "term": "",
+     "fact": "Kya hua batana (bayan) aur kyon hua batana (wajah) do alag kaam hain."
+    },
+    {
+     "id": "f60",
+     "item": "p001-i10",
+     "kind": "book",
+     "term": "Kinematics",
+     "fact": "Kinematics mein motion describe karne ke tareeke padhte hain, uski wajah mein jaaye bina."
+    },
+    {
+     "id": "f61",
+     "item": "p001-i10",
+     "kind": "word",
+     "term": "Kinematics",
+     "fact": "Kinematics: motion kaise ho raha hai, uska bayan; Greek kinema = gati; cinema shabd bhi isi se bana."
+    },
+    {
+     "id": "f62",
+     "item": "p001-i10",
+     "kind": "word",
+     "term": "causes of motion",
+     "fact": "Causes of motion: motion hone ya badalne ke peeche ki wajah, jaise engine ka kheenchna ya brake ka rokna."
+    },
+    {
+     "id": "f63",
+     "item": "p001-i10",
+     "kind": "extra",
+     "term": "",
+     "fact": "Acceleration naapna bhi Kinematics hai; uski wajah batana Kinematics nahi."
+    },
+    {
+     "id": "f64",
+     "item": "p001-i11",
+     "kind": "book",
+     "term": "",
+     "fact": "Is chapter aur agle chapter mein describe hue motion ki wajah Chapter 4 ka vishay hai."
+    },
+    {
+     "id": "f65",
+     "item": "p001-i11",
+     "kind": "extra",
+     "term": "",
+     "fact": "Agla chapter Motion in a Plane hai; Chapter 4 Laws of Motion hai, jahan force ki baat aati hai."
+    }
+   ],
+   "points": [
+    {
+     "id": "2.1-k1",
+     "kind": "recall",
+     "teaches": [],
+     "recalls": [],
+     "says": [
+      "Pichhle chapter mein humne naapna seekha tha: har physical quantity ek number aur ek unit se likhi jaati hai.",
+      "Lambai ki SI unit metre hai, aur samay ki SI unit second.",
+      "Yaad rakhein: akela '5' kuch nahi batata; '5 metre' ya '5 second' kehne par hi naap poora hota hai.",
+      "Aage hum dekhenge ki inhi do naapon, jagah aur samay, ko jodkar chalti cheezon ki poori kahani likhi jaati hai.",
+      "Par pehle ek sawaal socho: raat bhar aap apne bistar par bina hile soye, aur subah bistar bhi wahin tha. Toh kya raat bhar aap sach mein ek jagah ruke hue the?"
+     ],
+     "roles": [
+      "known",
+      "known",
+      "known",
+      "link",
+      "ask"
+     ],
+     "screen": "Pichhle chapter ki jhalak: '5' akela, phir '5 m' aur '5 s', number aur unit alag-alag; metre ka scale aur second wali ghadi; yaad rakhein wali line; phir raat ka kamra, bistar par soya bachcha, deewar ki ghadi raat 11 se subah 7 tak; sawaal screen par.",
+     "terms": [],
+     "outside_book": "Recap of Chapter 1 (Units and Measurement): a quantity is a number with a unit; the SI units metre and second.",
+     "prepares": [],
+     "answer": "",
+     "watch_out": "",
+     "uses": [
+      "f1",
+      "f2"
+     ]
+    },
+    {
+     "id": "2.1-k2",
+     "kind": "explain",
+     "teaches": [
+      "p001-i4"
+     ],
+     "recalls": [],
+     "says": [
+      "Is sawaal ka jawab dhoondhne se pehle chaaron taraf dekhte hain ki kahan-kahan kuch chal raha hai.",
+      "Hum chalte hain, daudte hain, bicycle chalaate hain; inme chalna saaf dikhta hai.",
+      "Ab ek soye hue insaan ko dekho. Bahar se woh bilkul shaant lagta hai.",
+      "Par uski chhaati dheere-dheere upar-neeche ho rahi hai, kyunki hawa lungs mein aa rahi hai aur bahar ja rahi hai.",
+      "Uske shareer mein blood bhi lagaataar beh raha hai, neend mein bhi.",
+      "Heart se blood ko shareer ke hisson tak le jaane wali nasein arteries kehlati hain. Blood ko wapas heart tak laane wali nasein veins kehlati hain.",
+      "Toh sote waqt bhi hawa lungs ke andar-bahar ho rahi hai, aur blood arteries aur veins mein beh raha hai.",
+      "Ab bahar dekho: ped se patta girta hai, aur baandh se paani neeche behta hai.",
+      "Automobiles, yaani car aur bus jaisi gaadiyan, aur planes logon ko ek jagah se doosri jagah le jaate hain.",
+      "In sab mein ek baat ek jaisi hai: kuch na kuch samay ke saath apni jagah badal raha hai. Isi ko motion kehte hain, Hindi mein gati.",
+      "Isliye kehte hain ki motion brahmand ki har cheez mein aam hai, chhoti se chhoti cheez mein bhi aur badi se badi mein bhi.",
+      "Bistar wale sawaal ka ek hissa yahin mil gaya: soye hue shareer ke andar bhi motion chal raha tha. Par poora shareer, yaani aap khud, ruke the ya nahi, yeh jaanne ke liye nazar aur door le jaani hogi."
+     ],
+     "roles": [
+      "link",
+      "known",
+      "plain",
+      "known",
+      "known",
+      "term",
+      "fact",
+      "plain",
+      "plain",
+      "term",
+      "fact",
+      "link"
+     ],
+     "screen": "Chalta, daudta aur cycle chalaata bachcha; soye insaan ki chhaati upar-neeche, lungs mein aati-jaati hawa ke teer; heart se nikalti arteries aur heart tak lautti veins mein behta blood; ped se girta patta, baandh se girta paani; car, bus aur plane; har chalti cheez ke saath 'jagah badal rahi hai' ka nishaan aur shabd 'motion = gati'.",
+     "terms": [
+      {
+       "term": "motion",
+       "meaning": "samay ke saath kisi cheez ki jagah badalna; Hindi mein gati"
+      },
+      {
+       "term": "arteries and veins",
+       "meaning": "arteries heart se blood ko shareer tak le jaane wali nasein, veins blood ko wapas heart tak laane wali nasein"
+      }
+     ],
+     "outside_book": "",
+     "prepares": [],
+     "answer": "",
+     "watch_out": "",
+     "uses": [
+      "f3",
+      "f4",
+      "f5",
+      "f6",
+      "f70",
+      "f7",
+      "f8",
+      "f9",
+      "f10"
+     ]
+    },
+    {
+     "id": "2.1-k3",
+     "kind": "explain",
+     "teaches": [
+      "p001-i5"
+     ],
+     "recalls": [],
+     "says": [
+      "Toh ab bistar se nikal kar poori Earth ko dekhte hain.",
+      "Lattoo ko ghumao, toh woh apni jagah par, apne beech se guzarti ek seedhi line ke chaaron or ghoomta hai.",
+      "Jis seedhi line ke chaaron or koi cheez ghoomti hai, use axis kehte hain. Earth ki axis North Pole se South Pole tak jaati hai.",
+      "Apni axis ke chaaron or aise ghoomne ko rotate karna kehte hain. Earth har 24 ghante mein ek baar rotate karti hai, aur isi se din aur raat bante hain.",
+      "Ab socho, ek bachcha ped ke chaaron or gol-gol daud raha hai.",
+      "Kisi doosri cheez ke chaaron or aise chakkar lagane ko revolve karna kehte hain. Earth saal mein ek baar Sun ke chaaron or revolve karti hai.",
+      "Dono ko alag pehchano: rotate yaani apni axis par ghoomna, aur revolve yaani kisi aur ke chaaron or chakkar.",
+      "Ab aur door chalo. Sun bhi ek jagah ruka hua nahi hai.",
+      "Shehar ki roshni se door, saaf andheri raat mein aasmaan par taaron ki ek dhundhli patti dikhti hai.",
+      "Yeh hamari galaxy hai, aur galaxy yaani taaron ka bahut bada jhund. Hamari is galaxy ko Milky Way kehte hain, aur hamara Sun isi mein hai.",
+      "Milky Way mein sau arab se bhi zyada taare hain.",
+      "Sun khud bhi Milky Way ke andar chal raha hai. Woh uske kendra ke chaaron or lagbhag 230 km har second chalta hai, aur ek chakkar mein lagbhag 23 crore saal lagte hain.",
+      "Milky Way bhi ruki nahi hai. Woh paas ki galaxies ke ek jhund ke andar chal rahi hai, jise local group of galaxies kehte hain; local yaani paas ka.",
+      "Toh Earth, phir Sun, phir Milky Way: jitna door dekho, utna bada motion milta hai.",
+      "Ab bistar par wapas aao. Aap bistar par the, bistar kamre mein, aur kamra Earth par; isliye Earth jahan jaati hai, aap bhi saath jaate ho.",
+      "Bharat mein Earth ke rotate karne ke saath hum lagbhag 1,500 km har ghante ki raftaar se ghoom rahe hote hain.",
+      "Aur Sun ke chaaron or Earth lagbhag 30 km har second chalti hai. Raat ke aath ghante mein yeh doori 8 lakh km se zyada ho jaati hai, Chaand tak ki doori se do guna se bhi zyada.",
+      "Par yahin ek uljhan hai. Subah bistar wahin tha, deewar wahin thi, aur aapko kuch hilta hua nahi laga. Toh aap ruke the, ya 8 lakh km chale?"
+     ],
+     "roles": [
+      "link",
+      "known",
+      "plain",
+      "term",
+      "picture",
+      "term",
+      "fact",
+      "plain",
+      "known",
+      "term",
+      "fact",
+      "fact",
+      "term",
+      "plain",
+      "why",
+      "fact",
+      "fact",
+      "ask"
+     ],
+     "screen": "Apni axis par ghoomta lattoo; Earth ki axis North Pole se South Pole tak, Earth ka ghoomna aur din-raat ki seedhi line, '24 ghante'; ped ke chaaron or daudta bachcha; Sun ke chaaron or Earth ka saal bhar ka chakkar, 'rotate' aur 'revolve' saath-saath; andheri raat ke aasmaan mein taaron ki dhundhli patti; zoom out: Milky Way mein Sun ki jagah, galaxy ke kendra ke chaaron or Sun ka raasta, '230 km/s, 23 crore saal'; paas ki galaxies ke jhund mein Milky Way, 'local group of galaxies'; wapas kamre mein bistar, Earth par Bharat ka nishaan '1,500 km/h', Earth ka 8 ghante ka raasta '8 lakh km', Chaand ki doori se tulna; aakhir mein uljhan ka sawaal.",
+     "terms": [
+      {
+       "term": "rotates",
+       "meaning": "apni axis ke chaaron or ghoomna, jaise lattoo"
+      },
+      {
+       "term": "revolves",
+       "meaning": "kisi doosri cheez ke chaaron or chakkar lagana"
+      },
+      {
+       "term": "Milky Way",
+       "meaning": "taaron ka woh vishaal jhund, yaani galaxy, jisme hamara Sun hai"
+      },
+      {
+       "term": "local group of galaxies",
+       "meaning": "paas-paas ki galaxies ka jhund jisme Milky Way hai; local yaani paas ka"
+      }
+     ],
+     "outside_book": "Teacher's extras: the axis through the poles; rotation gives day and night; the Milky Way seen as a faint band in dark skies; more than a hundred billion stars; the Sun's round at about 230 km/s taking about 230 million years; Earth's rotation speed in India (about 1,500 km/h) and its orbital speed (about 30 km/s, more than 8 lakh km in 8 hours, over twice the Moon's distance).",
+     "prepares": [],
+     "answer": "",
+     "watch_out": "",
+     "uses": [
+      "f11",
+      "f12",
+      "f13",
+      "f14",
+      "f15",
+      "f16",
+      "f17",
+      "f18",
+      "f19",
+      "f20",
+      "f21",
+      "f22",
+      "f23",
+      "f24"
+     ]
+    },
+    {
+     "id": "2.1-k4",
+     "kind": "explain",
+     "teaches": [
+      "p001-i6"
+     ],
+     "recalls": [],
+     "says": [
+      "Ruke the ya chale, iska jawab tab milega jab hum motion ko theek-theek pakdenge.",
+      "Socho, aapke paas sadak par khadi ek car ki sirf ek photo hai.",
+      "Kya is ek photo se bata sakte ho ki car chal rahi thi ya khadi thi?",
+      "Car chal rahi thi ya khadi thi, yeh ek photo se pata nahi chalta. Photo sirf itna batati hai ki car us pal kahan thi.",
+      "Ab do second baad ki doosri photo lo. Car aage khisak gayi, toh woh chal rahi hai; wahin rahi, toh khadi hai.",
+      "Yaani motion pakadne ke liye jagah ko samay ke saath milana padta hai: pehle kahan thi, aur baad mein kahan hai.",
+      "Isi liye physics mein motion ko aise kehte hain: samay ke saath kisi cheez ki position ka badalna.",
+      "Position yaani kisi chuni hui jagah ke mukable cheez kahan hai, jaise 'school ke gate se 200 metre aage' ya 'station se 5 km door'.",
+      "Aur time yaani humne kab dekha, aur do baar dekhne ke beech kitna samay beeta.",
+      "Dhyan do, position hamesha kisi chuni hui jagah ke mukable batayi jaati hai. Akela '200 metre' kuch nahi batata, jab tak yeh na kaho ki kahan se.",
+      "Ab bistar wala sawaal phir dekho. Bistar aur kamre ke mukable aapki position raat bhar nahi badli, toh unke hisaab se aap ruke the.",
+      "Par Sun ke mukable aapki position 8 lakh km se zyada badal gayi, toh Sun ke hisaab se aap tezi se chal rahe the.",
+      "Dono baatein ek saath sach hain, kyunki dono mein position alag-alag cheez ke mukable naapi gayi.",
+      "Isliye 'ruka hai ya chal raha hai' poochne se pehle yeh tay karna padta hai ki hum kiske mukable dekh rahe hain.",
+      "Aksar hum sochte hain ki jo cheez shaam ko wahin mili jahan subah thi, woh din bhar ruki rahi. Par school bus subah depot se nikli aur shaam ko wahin laut aayi; beech mein uski position badalti rahi, toh motion hua.",
+      "Exam ke liye yaad rakho: shuru wali jagah par laut aane ka matlab yeh nahi ki cheez poore samay ruki thi."
+     ],
+     "roles": [
+      "answer",
+      "known",
+      "ask",
+      "answer",
+      "plain",
+      "why",
+      "term",
+      "term",
+      "term",
+      "why",
+      "answer",
+      "answer",
+      "why",
+      "fact",
+      "galat",
+      "fact"
+     ],
+     "screen": "Sadak par khadi car ki ek photo aur uspar '?'; do second baad ki doosri photo, car aage khiski, dono photo ke neeche apni-apni ghadi; 'motion = samay ke saath position ka badalna'; school ke gate se 200 m ka teer aur station se 5 km ka teer; ghadi par do samay aur unke beech ka antar; bistar, kamra aur Sun: kamre ke mukable bachcha sthir, Sun ke mukable Earth ke saath chalta; bada 'kiske mukable?'; subah depot se nikal kar shaam ko lautti school bus, din bhar badalti jagah ek line par.",
+     "terms": [
+      {
+       "term": "position",
+       "meaning": "kisi chuni hui jagah ke mukable cheez kahan hai"
+      },
+      {
+       "term": "time",
+       "meaning": "humne kab dekha, aur do baar dekhne ke beech kitna samay beeta"
+      }
+     ],
+     "outside_book": "Teacher's examples: a car's two photos, a school bus returning to its depot; the opening question answered against the room and against the Sun.",
+     "prepares": [],
+     "answer": "",
+     "watch_out": "Shuru ki jagah par laut aayi cheez bhi beech mein chali hoti hai; ruki hui tabhi jab har pal position wahi rahe.",
+     "uses": [
+      "f25",
+      "f66",
+      "f26",
+      "f27",
+      "f28",
+      "f29",
+      "f30",
+      "f24"
+     ]
+    },
+    {
+     "id": "2.1-k5",
+     "kind": "analogy",
+     "teaches": [
+      "p001-i7"
+     ],
+     "recalls": [],
+     "says": [
+      "Toh agla sawaal apne-aap saamne aata hai: position samay ke saath kaise badalti hai?",
+      "Position samay ke saath kaise badalti hai, yeh dekhne ka ek jaana-pehchaana tareeka har bade station par tanga hota hai: train ka timetable.",
+      "Socho, Delhi se Mumbai jaane wali ek raat ki train. Uske timetable mein har station ke saamne do baatein likhi hoti hain: Delhi se kitne km, aur train wahan kitne baje pahunchegi.",
+      "Is misaal mein train hamari chalti cheez hai, patri uska raasta, km ka number uski position, aur station ki ghadi uska time.",
+      "Toh timetable asal mein position aur time ki jodiyon ki ek list hai.",
+      "Is list ko padho, toh position ke badalne ka dhang dikhne lagta hai.",
+      "Kahin train har ghante lagbhag utne hi km chalti hai, kahin dheemi pad jaati hai, aur station par kuch minute uski position badalti hi nahi.",
+      "Toh position samay ke saath kabhi barabar badalti hai, kabhi tezi se, kabhi dheere, aur kabhi bilkul nahi.",
+      "Is badlav ko naapne ke liye humein naye auzaar chahiye, aur yeh chapter wahi auzaar banayega. Is train ko hum poore chapter mein saath rakhenge."
+     ],
+     "roles": [
+      "ask",
+      "answer",
+      "picture",
+      "picture",
+      "plain",
+      "plain",
+      "plain",
+      "answer",
+      "link"
+     ],
+     "screen": "Station par tanga train ka timetable (BIE ki apni tasveer): station ka naam, Delhi se km, pahunchne ka samay; patri par chalti train, kinare km-pathar aur station ki ghadi; timetable ki km aur samay wali do column ek jodi ki tarah chamakti; ek hisse mein barabar doori, ek mein kam doori, ek station par ruki train.",
+     "terms": [],
+     "outside_book": "The railway timetable as a list of positions against times: the teacher's running misaal for the heading and the chapter.",
+     "prepares": [],
+     "answer": "Train = chalti cheez; patri = raasta; km ka number = position; station ki ghadi = time; timetable = position aur time ki jodiyon ki list; uski ginti se dikhta hai ki position kabhi barabar, kabhi tez, kabhi dheere, kabhi bilkul nahi badalti.",
+     "watch_out": "Timetable sirf stationon par position batata hai, beech ke har pal ki nahi; asli patri mein mod bhi hote hain, is chapter mein sirf seedha hissa liya jaata hai.",
+     "uses": [
+      "f31",
+      "f32"
+     ]
+    },
+    {
+     "id": "2.1-k6",
+     "kind": "explain",
+     "teaches": [
+      "p001-i8"
+     ],
+     "recalls": [],
+     "says": [
+      "Ab yeh chapter kya karega, yeh dekhte hain. Hum motion ko describe karna seekhenge, yaani saaf-saaf batana ki koi cheez kaise chal rahi hai.",
+      "Iske liye do naye concepts banayenge: ek, position ke badalne ko naapne ke liye, aur doosra, us badlav ke khud badalne ko naapne ke liye.",
+      "Train station se nikli. Uski position har second badal rahi hai: kitni tezi se, aur kis taraf, Mumbai ki or ya Delhi ki or.",
+      "Position kitni tezi se aur kis disha mein badal rahi hai, isi ko velocity kehte hain.",
+      "Rozana ki bolchaal mein velocity aur tezi ek hi lagte hain, par physics mein velocity ke saath disha bhi judi hoti hai. Speed se iska farq aage dekhenge.",
+      "Station se nikalti train ki velocity bhi ek jaisi nahi rehti: pehle dheemi, phir tez hoti jaati hai.",
+      "Samay ke saath velocity kitni badal rahi hai, isi ko acceleration kehte hain.",
+      "Velocity badhe, ghate, ya uski disha palat jaaye, teeno mein velocity badal rahi hai; isliye teeno acceleration ki kahani hain. Iske sign ki baareek baat aage aayegi.",
+      "Ab ek shart bhi jaan lo: raaste seedhe bhi hote hain aur mudte hue bhi, jaise maidan ki seedhi patri aur pahaad ka ghumaavdaar raasta.",
+      "Is chapter mein hum sirf seedhi line par chalti cheezon ka motion padhenge.",
+      "Seedhi line ke raaste chalne ko rectilinear motion kehte hain. Recti yaani seedha, aur linear yaani line wala.",
+      "Exam ki ek baareek baat: rectilinear ka matlab sirf itna hai ki raasta seedha hai. Raftaar badalti rahe, tab bhi motion rectilinear hi rahega.",
+      "Ab aisi train socho jiski velocity har ek second mein theek utni hi badhti hai, na kam na zyada.",
+      "Jab acceleration samay ke saath ek jaisa rahe, toh use uniform acceleration kehte hain; uniform yaani ek jaisa, jo badle nahi.",
+      "Seedhi line par uniform acceleration wale motion ke liye kuch saral equations ka ek set mil jaata hai. Inhe hum aage banayenge, aur inse sawaal hal honge.",
+      "Yahan bhi ek baareek baat hai: uniform velocity aur uniform acceleration ek cheez nahi. Uniform velocity mein velocity badalti hi nahi; uniform acceleration mein velocity badalti hai, par ek hi dar se.",
+      "Aur chapter ka ek vichaar wahi hai jo humne bistar ke sawaal mein dekha: motion is par nirbhar hai ki hum kiske mukable naap rahe hain.",
+      "Motion ke is relative hone ko samajhne ke liye ek concept aata hai, relative velocity: kisi chalti cheez se dekhne par doosri cheez ki velocity."
+     ],
+     "roles": [
+      "link",
+      "plain",
+      "picture",
+      "term",
+      "plain",
+      "plain",
+      "term",
+      "plain",
+      "known",
+      "fact",
+      "term",
+      "fact",
+      "picture",
+      "term",
+      "fact",
+      "fact",
+      "link",
+      "term"
+     ],
+     "screen": "Patri par station se nikalti train; uski badalti position ke saath teer: kitni tez, kis taraf (Mumbai ki or ya Delhi ki or); 'velocity = position kitni tezi se, kis disha mein'; speedometer ki sui badhti hui, 'acceleration = velocity ka badalna'; badhti, ghatti aur palatti velocity ke teen chhote teer; maidan ki seedhi patri aur pahaad ka ghumaavdaar raasta, seedhi patri par sahi ka nishaan; 'rectilinear = recti (seedha) + linear (line)'; har second ek jaisi badhti velocity ki seedhiyaan, 'uniform acceleration'; 'uniform velocity' aur 'uniform acceleration' do alag pattiyon mein; aakhir mein paas-paas ki do patriyon par do trainein.",
+     "terms": [
+      {
+       "term": "velocity",
+       "meaning": "position kitni tezi se aur kis disha mein badal rahi hai"
+      },
+      {
+       "term": "acceleration",
+       "meaning": "samay ke saath velocity kitni badal rahi hai"
+      },
+      {
+       "term": "rectilinear motion",
+       "meaning": "seedhi line ke raaste chalna; recti = seedha, linear = line wala"
+      },
+      {
+       "term": "uniform acceleration",
+       "meaning": "acceleration ka samay ke saath ek jaisa rehna; har second velocity utni hi badle"
+      },
+      {
+       "term": "relative velocity",
+       "meaning": "kisi chalti cheez se dekhne par doosri cheez ki velocity"
+      }
+     ],
+     "outside_book": "Word parts recti/linear; the exam's fine points: rectilinear is not constant speed, uniform acceleration is not uniform velocity; speed against velocity is left to 2.2 and the sign of acceleration to 2.3.",
+     "prepares": [],
+     "answer": "",
+     "watch_out": "Rectilinear ka matlab ek jaisi raftaar nahi; uniform acceleration ka matlab ek jaisi velocity nahi.",
+     "uses": [
+      "f33",
+      "f34",
+      "f35",
+      "f36",
+      "f37",
+      "f38",
+      "f39",
+      "f40",
+      "f67",
+      "f41",
+      "f42",
+      "f43",
+      "f44",
+      "f45"
+     ]
+    },
+    {
+     "id": "2.1-k7",
+     "kind": "example",
+     "teaches": [],
+     "recalls": [],
+     "says": [
+      "Relative velocity ko do trainon se samajhte hain, jo paas-paas ki do seedhi patriyon par chal rahi hain.",
+      "Aapki train 60 km har ghante chal rahi hai, aur bagal ki train bhi usi disha mein 60 km har ghante.",
+      "Khidki se dekhoge, toh bagal wali train kaisi lagegi?",
+      "Bagal wali train aapko ruki hui lagegi, kyunki aap dono ke beech ki doori badal hi nahi rahi.",
+      "Platform ke mukable woh 60 km har ghante chal rahi hai, par aapke mukable uski velocity zero hai.",
+      "Ab wahi train ulti disha se aaye, toh woh sarr se paas se nikal jaati hai: aapke mukable uski velocity 120 km har ghante hoti hai.",
+      "Toh ek seedhi line par niyam saral hai: dono ek hi disha mein chal rahe hon toh velocities ghatao, ulti disha mein hon toh jodo.",
+      "Ek aur misaal: chalti train mein aap aage ki taraf 5 km har ghante chalo, toh platform ke mukable aap 60 aur 5, yaani 65 km har ghante chal rahe ho.",
+      "Aisa isliye, kyunki train aapko apne saath le ja rahi hai, aur upar se aap khud bhi aage badh rahe ho."
+     ],
+     "roles": [
+      "picture",
+      "plain",
+      "ask",
+      "answer",
+      "plain",
+      "fact",
+      "fact",
+      "plain",
+      "why"
+     ],
+     "screen": "Paas-paas ki do patriyaan, do trainein ek hi disha mein '60 km/h'; khidki se bagal ki train ruki hui dikhti (BIE ki apni tasveer); platform se dekhne par dono chalti hui; ulti disha ki train tezi se nikalti, '60 + 60 = 120'; niyam ki do line: ek disha mein ghatao, ulti disha mein jodo; train ke andar aage chalta yatri, platform ke mukable '60 + 5 = 65'.",
+     "terms": [],
+     "outside_book": "The chapter's opening promises relative velocity, but this chapter's body has no section on it, and Exercise 2.14 needs it; so its rule on a straight line (same direction: subtract; opposite: add; a walker in a moving train adds the train's velocity) is taught here as a teacher's extra.",
+     "prepares": [
+      "p013-i25"
+     ],
+     "answer": "Ek hi disha, 60 aur 60: aapke mukable 0; ulti disha: 60 + 60 = 120 km/h; train mein aage chalta yatri platform ke mukable 60 + 5 = 65 km/h.",
+     "watch_out": "Ghatana aur jodna ek seedhi line ki velocities ke liye hai; kis cheez ke mukable velocity naapi, yeh har baar saaf kehna hai.",
+     "uses": [
+      "f46",
+      "f47"
+     ]
+    },
+    {
+     "id": "2.1-k8",
+     "kind": "explain",
+     "teaches": [
+      "p001-i9"
+     ],
+     "recalls": [],
+     "says": [
+      "Ab hamari train ek mushkil khadi karti hai. Woh lagbhag aadha km lambi hai, aage engine aur peeche aakhri dabba.",
+      "Toh train ki position kahan se naapein, engine se ya aakhri dabbe se?",
+      "Engine se naapein ya aakhri dabbe se, yeh is baat par tika hai ki safar kitna lamba hai.",
+      "Delhi se Mumbai ka rail ka safar lagbhag 1,400 km ka hai, aur train sirf aadha km lambi hai.",
+      "Dono lambaiyon ko milao, toh safar train ki lambai se lagbhag 2,800 guna lamba nikalta hai.",
+      "Bharat ke naqshe par yeh poori train bas ek chhota sa bindu ban jaati hai.",
+      "Isliye engine se naapo ya aakhri dabbe se, 1,400 km ke hisaab mein farq na ke barabar hai.",
+      "Aisi cheez, jiska size us motion ko samajhte waqt chhoda ja sake, point object kehlati hai. Is chapter mein hum chalti cheezon ko point objects hi maanenge.",
+      "Size chhodne se hisaab bilkul theek nahi rehta, par lagbhag theek rehta hai. Chhoti details chhodkar lagbhag sahi bayan banane ko approximation kehte hain.",
+      "Yeh approximation tab tak sahi hai jab tak cheez ka size, theek-thaak samay mein uski chali hui doori se bahut chhota ho.",
+      "Jaise ek ghante mein train lagbhag 85 km chal leti hai, jo uski lambai ka lagbhag 170 guna hai.",
+      "Dhyan do, shart much smaller ki hai, yaani bahut chhota; bas thoda chhota hona kaafi nahi.",
+      "Ab socho ki wahi train ek lambe platform ko shuru se aakhir tak paar kar rahi hai, jo khud 500 metre lamba hai.",
+      "Engine platform mein ghusa, tab se aakhri dabba bahar nikle tab tak, train ko apni lambai aur platform ki lambai, yaani lagbhag 1 km, chalna padta hai.",
+      "Yahan train ki lambai hi sawaal ka hissa hai, isliye ab use point object nahi maan sakte.",
+      "Aksar hum sochte hain ki point object yaani koi chhoti cheez. Par point jaisa hona cheez ke chhote hone se nahi, us motion aur uske paimaane se tay hota hai.",
+      "Exam ke liye yeh jaanch karo ki sawaal mein cheez ki lambai ya uska ghoomna maayne rakhta hai ya nahi; rakhta hai, toh woh point object nahi.",
+      "Achhi baat yeh hai ki rozana ki kaafi haalaton mein size chhoda ja sakta hai, aur galti bahut kam hoti hai."
+     ],
+     "roles": [
+      "plain",
+      "ask",
+      "answer",
+      "known",
+      "plain",
+      "picture",
+      "why",
+      "term",
+      "term",
+      "fact",
+      "plain",
+      "term",
+      "picture",
+      "why",
+      "fact",
+      "galat",
+      "fact",
+      "fact"
+     ],
+     "screen": "Aadha km lambi train, engine aur aakhri dabbe par do nishaan aur '?'; Bharat ka naqsha, Delhi se Mumbai 1,400 km ki patri, train sikud kar ek bindu banti; '2,800 guna'; 'point object'; 'approximation = lagbhag sahi bayan'; ek ghante ki 85 km lambi patti ke saamne train ki chhoti si lambai, '170 guna'; 'much smaller = bahut chhota'; 500 m ka platform, engine ke ghusne se aakhri dabbe ke nikalne tak 1 km ka teer; jaanch ki line: 'lambai ya ghoomna maayne rakhta hai?'.",
+     "terms": [
+      {
+       "term": "point objects",
+       "meaning": "aisi cheezein jinka size is motion ko samajhte waqt chhoda ja sake"
+      },
+      {
+       "term": "approximation",
+       "meaning": "zaroorat ke hisaab se chhoti details chhodkar lagbhag sahi bayan"
+      },
+      {
+       "term": "much smaller",
+       "meaning": "tulna mein bahut chhota, bas thoda chhota nahi"
+      }
+     ],
+     "outside_book": "The intercity train against the platform (the chapter map's outside illustration) with round numbers: Delhi to Mumbai by rail about 1,400 km in about 16 hours, a train about half a km long, about 85 km in an hour, a 500 m platform.",
+     "prepares": [
+      "p012-i2"
+     ],
+     "answer": "",
+     "watch_out": "Point object ka matlab chhoti cheez nahi; size ko us motion mein chali doori se milao, aur dekho ki lambai ya ghoomna sawaal mein hai ya nahi.",
+     "uses": [
+      "f48",
+      "f49",
+      "f50",
+      "f51",
+      "f52",
+      "f53",
+      "f54",
+      "f68",
+      "f69",
+      "f55",
+      "f56",
+      "f57"
+     ]
+    },
+    {
+     "id": "2.1-k9",
+     "kind": "checkpoint",
+     "teaches": [],
+     "recalls": [],
+     "says": [
+      "Ab ek badi cheez lete hain, hamari Earth. Uski chaudai lagbhag 12,700 km hai.",
+      "Saal bhar mein Sun ke chaaron or uska raasta lagbhag 94 crore km lamba hai.",
+      "Yaad karo, faisla cheez ke size aur uski chali hui doori ki tulna se hota hai.",
+      "Ruko, pehle khud socho: Earth ke saal bhar ke chakkar ko samajhte waqt kya use point object maan sakte hain? Aur din-raat samajhte waqt?",
+      "Aapne socha hoga ki Earth itni badi hai, woh point kaise hogi. Par apne raaste ke saamne Earth lagbhag 74 hazaar guna chhoti hai, isliye is chakkar ke liye woh ek bindu hi hai.",
+      "Din-raat ki baat alag hai. Din-raat Earth ke apni axis par rotate karne se bante hain, aur yeh ghoomna Earth ke size ke bina samajh hi nahi aata; wahan Earth point object nahi.",
+      "Toh ek hi Earth ek sawaal mein point object hai aur doosre mein nahi: faisla motion karta hai, cheez nahi."
+     ],
+     "roles": [
+      "plain",
+      "plain",
+      "known",
+      "ask",
+      "answer",
+      "answer",
+      "fact"
+     ],
+     "screen": "Earth ka gola, '12,700 km' ka nishaan; Sun ke chaaron or Earth ka saal bhar ka raasta '94 crore km', zoom out par Earth ek bindu; sawaal screen par, '?' aur chhoti ghadi; phir '74 hazaar guna'; ghoomti Earth par din aur raat ke do hisse.",
+     "terms": [],
+     "outside_book": "Earth as a point object for its yearly round (diameter about 12,700 km, path about 94 crore km) but not for day and night: the teacher's checkpoint.",
+     "prepares": [
+      "p012-i2"
+     ],
+     "answer": "Saal bhar ke chakkar ke liye haan: raasta Earth se lagbhag 74 hazaar guna lamba hai. Din-raat ke liye nahi: wahan Earth ka apni axis par ghoomna hi sawaal hai, aur ghoomna size ke bina nahi dikhta.",
+     "watch_out": "Badi cheez kabhi point object nahi ho sakti, yeh galat hai; faisla size aur us motion mein chali doori ki tulna se, aur is se hota hai ki ghoomna ya lambai sawaal mein hai ya nahi.",
+     "uses": [
+      "f58",
+      "f13"
+     ]
+    },
+    {
+     "id": "2.1-k10",
+     "kind": "explain",
+     "teaches": [
+      "p001-i10",
+      "p001-i11"
+     ],
+     "recalls": [],
+     "says": [
+      "Ab hamari train ke baare mein do tarah ke sawaal socho.",
+      "Pehli tarah ke sawaal: train kab kahan thi, kitni tez chali, aur kitni jaldi tez hui.",
+      "Doosri tarah ke sawaal: train chali kyon, tez kyon hui, aur brake lagne par ruki kyon.",
+      "Pehle sawaal motion ka bayan maangte hain, yaani kya hua. Doosre sawaal motion ki wajah maangte hain, yaani kyon hua.",
+      "Physics ka jo hissa motion ko describe karne ke tareeke padhta hai, uski wajah mein jaaye bina, use Kinematics kehte hain.",
+      "Kinema ek purana Greek shabd hai, jiska matlab hai gati. Cinema shabd bhi isi se bana hai, kyunki usme tasveerein chalti hain.",
+      "Aur motion hone ya badalne ke peeche jo wajah hoti hai, jaise engine ka kheenchna ya brake ka rokna, use causes of motion kehte hain.",
+      "Exam ki baareek baat: acceleration naapna bhi Kinematics hi hai. Train kitni jaldi tez hui, yeh naapna bayan hai; engine ne kitna zor lagaya, yeh wajah hai.",
+      "Is chapter mein, aur agle chapter Motion in a Plane mein, hum motion ka bayan hi karenge.",
+      "In motions ki wajah kya hai, yeh Chapter 4, Laws of Motion, ka vishay hai, jahan force ki baat aayegi. Abhi ke liye bas itna jaan lo ki wajah ka sawaal chhoda nahi gaya, baad ke liye rakha gaya hai."
+     ],
+     "roles": [
+      "picture",
+      "plain",
+      "plain",
+      "why",
+      "term",
+      "plain",
+      "term",
+      "fact",
+      "fact",
+      "link"
+     ],
+     "screen": "Do khaane: 'kya hua' mein train ki position aur time ki table aur speedometer; 'kyon hua' mein engine ka kheenchna aur brake (BIE ki apni tasveer); 'Kinematics', 'kinema = gati', ek purani film reel; 'causes of motion'; aakhir mein Chapter 2 aur Chapter 3 'kya hua' wale khaane mein, Chapter 4 'Laws of Motion' 'kyon hua' wale khaane mein.",
+     "terms": [
+      {
+       "term": "Kinematics",
+       "meaning": "motion kaise ho raha hai, uska bayan, uski wajah mein jaaye bina; Greek kinema = gati"
+      },
+      {
+       "term": "causes of motion",
+       "meaning": "motion hone ya badalne ke peeche ki wajah"
+      }
+     ],
+     "outside_book": "The Greek word kinema and the word cinema; Chapter 3 is Motion in a Plane and Chapter 4 is Laws of Motion, where force comes in.",
+     "prepares": [],
+     "answer": "",
+     "watch_out": "Acceleration naapna bhi Kinematics hai; Kinematics sirf wajah nahi poochta.",
+     "uses": [
+      "f59",
+      "f60",
+      "f61",
+      "f62",
+      "f63",
+      "f64",
+      "f65"
+     ]
+    },
+    {
+     "id": "2.1-k11",
+     "kind": "summary",
+     "teaches": [],
+     "recalls": [],
+     "says": [
+      "Toh shuruaat ka sawaal phir se: raat bhar bistar par soye aap ruke the ya chal rahe the?",
+      "Raat bhar aap bistar aur kamre ke mukable ruke the, par Sun ke mukable Earth ke saath 8 lakh km se zyada chale.",
+      "Aur shareer ke andar hawa aur blood toh chal hi rahe the.",
+      "Yaad rakhein: motion yaani samay ke saath position ka badalna, aur position hamesha kisi chuni hui jagah ke mukable naapi jaati hai.",
+      "Saath mein chapter ki teen shartein bhi pakki ho gayin: raasta seedhi line ka, cheez point object, aur abhi sirf bayan, wajah nahi.",
+      "Ab ek naya sawaal, jo hamari train se hi nikalta hai. Train ke poore safar ka hisaab hamare paas hai: 1,400 km, lagbhag 16 ghante.",
+      "Par kya is hisaab se pata chalta hai ki raat theek 2 baje train kitni tez chal rahi thi?",
+      "Ek khaas pal ki velocity kaise milti hai, yeh aage hum dekhenge."
+     ],
+     "roles": [
+      "ask",
+      "answer",
+      "answer",
+      "fact",
+      "plain",
+      "link",
+      "ask",
+      "link"
+     ],
+     "screen": "Shuruaat ka sawaal phir screen par; bistar aur kamre ke saath 'ruke', Sun ke saath '8 lakh km chale'; lungs aur blood ka chhota drishya; yaad rakhein wali line; teen chhote nishaan: seedhi patri, bindu banti train, 'kya hua, kyon nahi'; train ka poora safar '1,400 km, 16 ghante'; raat 2 baje ki ghadi aur speedometer par '?'.",
+     "terms": [],
+     "outside_book": "Delhi to Mumbai by rail about 1,400 km in about 16 hours (round numbers).",
+     "prepares": [],
+     "answer": "Kamre ke mukable ruke, Sun ke mukable 8 lakh km se zyada chale; motion tabhi kaha ja sakta hai jab bataya jaaye ki kiske mukable.",
+     "watch_out": "",
+     "uses": [
+      "f26",
+      "f27",
+      "f29",
+      "f5",
+      "f55"
+     ]
+    }
+   ],
+   "bridge": "Train ke poore safar ka hisaab mil gaya; par ek khaas pal, jaise raat theek 2 baje, uski velocity kaise milegi?"
+  }
+ ]
+}
