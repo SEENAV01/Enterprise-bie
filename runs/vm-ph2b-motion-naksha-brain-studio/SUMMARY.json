@@ -1,0 +1,54 @@
+{
+ "schema": "bie.studio-run/1",
+ "section": "studio",
+ "stage": "naksha",
+ "status": "ok",
+ "maker": "codex on the ChatGPT plan (read-only, no shell)",
+ "cost": {
+  "total_inr": 0.0
+ },
+ "error": null,
+ "plan_usage_before": {
+  "rateLimits.primary.usedPercent": 20,
+  "rateLimits.primary.windowDurationMins": 10080,
+  "rateLimits.primary.resetsAt": 1798339957,
+  "rateLimits.planType": "prolite",
+  "rateLimitsByLimitId.codex.primary.usedPercent": 20,
+  "rateLimitsByLimitId.codex.primary.windowDurationMins": 10080,
+  "rateLimitsByLimitId.codex.primary.resetsAt": 1798339957,
+  "rateLimitsByLimitId.codex.planType": "prolite",
+  "rateLimitResetCredits.availableCount": 1
+ },
+ "usage": {
+  "input_tokens": 345122,
+  "output_tokens": 55220
+ },
+ "model": "gpt-6.1-sol",
+ "shapes": {
+  "A": {
+   "films": 11,
+   "rounds": 3,
+   "problems": [],
+   "minutes": 98
+  },
+  "B": {
+   "films": 4,
+   "rounds": 3,
+   "problems": [],
+   "minutes": 40
+  }
+ },
+ "coverable": 108,
+ "plan_usage_after": {
+  "rateLimits.primary.usedPercent": 20,
+  "rateLimits.primary.windowDurationMins": 10080,
+  "rateLimits.primary.resetsAt": 1798339957,
+  "rateLimits.planType": "prolite",
+  "rateLimitsByLimitId.codex.primary.usedPercent": 20,
+  "rateLimitsByLimitId.codex.primary.windowDurationMins": 10080,
+  "rateLimitsByLimitId.codex.primary.resetsAt": 1798339957,
+  "rateLimitsByLimitId.codex.planType": "prolite",
+  "rateLimitResetCredits.availableCount": 1
+ },
+ "minutes": 19.2
+}

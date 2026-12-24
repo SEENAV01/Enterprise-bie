@@ -1,0 +1,2971 @@
+{
+ "A": {
+  "shape": "A",
+  "chapter_flow": "2.1 mein motion aur modelling; 2.2 mein interval se instantaneous velocity; 2.3 mein acceleration, signs aur signed graph area; 2.4 mein equations, vertical motion, free fall aur safety applications. Antim film mein coordinate conventions aur formula validity ka recap hoga. Missing 2.5 exposition invent nahi hoga; relative-velocity practice ki supplementary preparation labelled rahegi. Figure labels aur table rows apne parent ke saath rahenge.",
+  "films": [
+   {
+    "id": "a01",
+    "section": "2.1",
+    "title": "Sote waqt bhi motion hota hai?",
+    "question": "Motion ko describe karne ke liye kya chunna padta hai?",
+    "teaches": [
+     "p001-i4",
+     "p001-i5",
+     "p001-i6",
+     "p001-i7",
+     "p001-i8",
+     "p001-i9",
+     "p001-i10",
+     "p001-i11"
+    ],
+    "recalls": [],
+    "builds_on": [],
+    "prerequisite": "Everyday position, straight paths aur length comparison.",
+    "opens_with": "Tum so gaye: kya tumhare andar sab movement ruk gaya?",
+    "recall_line": "",
+    "next_question": "Average velocity ek khaas pal ki velocity kyun nahi batati?",
+    "story": [
+     "Lungs aur blood se Earth ke rotation, revolution aur Milky Way tak motion ki range kholo.",
+     "Toy car ke clock-tagged positions se motion define karo; position kaise badalti hai wala sawal pose aur answer karo.",
+     "Rectilinear motion, velocity, acceleration, uniform acceleration aur relative velocity ka introductory roadmap do.",
+     "Worked example: train ki intercity journey mein dot model aur platform clearance mein finite length compare karo.",
+     "Cart ka motion record aur push ka cause alag karo: kinematics abhi, causes Chapter 4 mein."
+    ],
+    "analogy": {
+     "for": "Point-object approximation",
+     "picture": "Long-route map par train ka dot",
+     "why_it_fits": "Journey ke scale par size neglect hoti hai, platform-clearance mein nahi."
+    },
+    "examples": [
+     "Train ki intercity journey versus platform clearance."
+    ],
+    "real_world": [
+     "Blood circulation during sleep",
+     "Intercity train journeys"
+    ],
+    "terms": [
+     "motion",
+     "arteries and veins",
+     "rotates",
+     "revolves",
+     "Milky Way",
+     "position",
+     "time",
+     "rectilinear motion",
+     "velocity",
+     "acceleration",
+     "uniform acceleration",
+     "relative velocity",
+     "point objects",
+     "approximation",
+     "much smaller",
+     "Kinematics",
+     "causes of motion"
+    ],
+    "outside_book": [
+     {
+      "what": "Train journey versus platform clearance",
+      "why": "Approximation ki question-dependent validity."
+     },
+     {
+      "what": "Signed number-line prerequisite",
+      "why": "Displacement aur averages ki preparation."
+     },
+     {
+      "what": "Common-frame velocity addition aur relative velocity subtraction",
+      "why": "Exercise 2.14 ki supplementary preparation; missing section invent nahi karna."
+     }
+    ],
+    "saman": [
+     {
+      "id": "s1",
+      "shows": "Sleeping person, lungs, blood aur Earth–Sun–galaxy panels",
+      "kind": "diagram",
+      "for_items": [
+       "p001-i4",
+       "p001-i5"
+      ],
+      "why": "Motion ki range visible hoti hai.",
+      "reuse_of": ""
+     },
+     {
+      "id": "s2",
+      "shows": "Toy-car positions with clocks and straight-track spacing",
+      "kind": "diagram",
+      "for_items": [
+       "p001-i6",
+       "p001-i7",
+       "p001-i8"
+      ],
+      "why": "Position change aur roadmap explain hota hai.",
+      "reuse_of": ""
+     },
+     {
+      "id": "s3",
+      "shows": "Train route dot versus platform length; cart record versus pushing hand",
+      "kind": "diagram",
+      "for_items": [
+       "p001-i9",
+       "p001-i10",
+       "p001-i11"
+      ],
+      "why": "Model validity aur description-versus-cause alag hote hain.",
+      "reuse_of": ""
+     }
+    ],
+    "minutes": 8
+   },
+   {
+    "id": "a02",
+    "section": "2.2",
+    "title": "Ek pal ki velocity kaise milegi?",
+    "question": "Time interval zero ke paas le jaane ka matlab kya hai?",
+    "teaches": [
+     "p002-i2",
+     "p002-i3",
+     "p002-i4",
+     "p002-i5",
+     "p002-i6",
+     "p002-i7",
+     "p002-i18"
+    ],
+    "recalls": [
+     "p001-i6"
+    ],
+    "builds_on": [
+     "a01"
+    ],
+    "prerequisite": "Displacement, Δx/Δt, graph axes aur rise/run.",
+    "opens_with": "Car ka journey average pata hai; exactly 4 s par velocity kya hai?",
+    "recall_line": "Position ka time ke saath badalna motion tha; ab uski local rate chahiye.",
+    "next_question": "Numbers bhi secant se tangent tak pahunchna dikha sakte hain?",
+    "story": [
+     "Signed displacement aur average velocity ka short prerequisite bridge do.",
+     "Finite interval average ko selected instant se distinguish karo.",
+     "Worked example: Fig. 2.1 mein 3–5 s secant ko 3.5–4.5 s tak shrink karo.",
+     "Saare labels ke saath ordinate position aur tangent slope velocity padho.",
+     "Δt zero set nahi hota; limiting quotient dx/dt, ya differential coefficient, hai."
+    ],
+    "analogy": {
+     "for": "",
+     "picture": "",
+     "why_it_fits": ""
+    },
+    "examples": [
+     "Fig. 2.1 ke P par centred 2 s aur 1 s intervals ki secant slopes compare karna."
+    ],
+    "real_world": [],
+    "terms": [
+     "average velocity",
+     "instantaneous velocity",
+     "limit",
+     "infinitesimally small",
+     "dx/dt",
+     "differential coefficient",
+     "centred at t = 4 s",
+     "tangent",
+     "slope"
+    ],
+    "outside_book": [
+     {
+      "what": "Displacement, average velocity aur rise/run prerequisite bridge",
+      "why": "Section in ideas ko assumed knowledge leti hai."
+     }
+    ],
+    "saman": [
+     {
+      "id": "s1",
+      "shows": "Complete Fig. 2.1, axes, ticks, P endpoints and tangent labels with contracting brackets",
+      "kind": "graph",
+      "for_items": [
+       "p002-i2",
+       "p002-i3",
+       "p002-i4",
+       "p002-i5",
+       "p002-i6",
+       "p002-i7",
+       "p002-i18"
+      ],
+      "why": "Secant average se local tangent tak transition visible hai.",
+      "reuse_of": ""
+     }
+    ],
+    "minutes": 8
+   },
+   {
+    "id": "a03",
+    "section": "2.2",
+    "title": "3.92 se 3.84 tak",
+    "question": "Position ke numbers ya formula se velocity kaise nikaalun?",
+    "teaches": [
+     "p002-i19",
+     "p002-i20",
+     "p003-i1",
+     "p003-i2",
+     "p003-i3",
+     "p003-i4",
+     "p003-i5",
+     "p003-i6",
+     "p003-i7"
+    ],
+    "recalls": [
+     "p002-i4"
+    ],
+    "builds_on": [
+     "a02"
+    ],
+    "prerequisite": "Cubic substitution, units aur power-rule differentiation.",
+    "opens_with": "3.92, 3.86, 3.845: ye numbers kahan settle ho rahe hain?",
+    "recall_line": "Tangent instantaneous velocity deti thi; ab wahi limit numbers se dekhenge.",
+    "next_question": "Velocity negative ho toh speed bhi negative hogi?",
+    "story": [
+     "x = 0.08t³ ke endpoints t ± Δt/2 evaluate karo.",
+     "Table 2.1 ki sab rows aur columns se ratio 3.84 m s⁻¹ approach karna dikhao.",
+     "Data se numerical limit aur exact function se differentiation choose karo.",
+     "Example 2.1 pose aur solve: v = 2bt; v(0) = 0, v(2) = 10 m s⁻¹; 2–4 s average 15 m s⁻¹.",
+     "Constant a ko initial position samjho; uniform motion mein average aur instantaneous velocity equality ki condition kholo."
+    ],
+    "analogy": {
+     "for": "",
+     "picture": "",
+     "why_it_fits": ""
+    },
+    "examples": [
+     "Example 2.1: x = 8.5 + 2.5t² se instantaneous aur average velocities."
+    ],
+    "real_world": [],
+    "terms": [
+     "numerical method",
+     "Δx",
+     "limiting value",
+     "differential calculus",
+     "a",
+     "b",
+     "uniform motion"
+    ],
+    "outside_book": [
+     {
+      "what": "Derivative of constant aur power rule",
+      "why": "Worked differentiation ko transparent banana."
+     }
+    ],
+    "saman": [
+     {
+      "id": "s1",
+      "shows": "Complete Table 2.1 with stabilising ratio digits",
+      "kind": "table",
+      "for_items": [
+       "p002-i19",
+       "p002-i20",
+       "p003-i1",
+       "p003-i2"
+      ],
+      "why": "Convergence ka numerical evidence.",
+      "reuse_of": ""
+     },
+     {
+      "id": "s2",
+      "shows": "Example 2.1 differentiation and endpoint calculation",
+      "kind": "diagram",
+      "for_items": [
+       "p003-i3",
+       "p003-i4",
+       "p003-i5",
+       "p003-i6",
+       "p003-i7"
+      ],
+      "why": "Instant aur interval rates distinguish hote hain.",
+      "reuse_of": ""
+     }
+    ],
+    "minutes": 9
+   },
+   {
+    "id": "a04",
+    "section": "2.2",
+    "title": "Minus velocity, positive speed",
+    "question": "Instant par equality, averages mein inequality kyun?",
+    "teaches": [
+     "p003-i8",
+     "p003-i9",
+     "p003-i10"
+    ],
+    "recalls": [
+     "p002-i3"
+    ],
+    "builds_on": [
+     "a03"
+    ],
+    "prerequisite": "Absolute value, path length versus displacement.",
+    "opens_with": "+24 aur −24 m s⁻¹: dono ki speed kya hogi?",
+    "recall_line": "Instantaneous aur average velocity alag nikali; ab direction hata kar speed dekhenge.",
+    "next_question": "Velocity ke badlav ko kaise measure karein?",
+    "story": [
+     "Worked example: book ke opposite velocities se dono speeds 24 m s⁻¹ nikalo.",
+     "Return journey mein distance add aur displacement cancel karke average inequality kholo.",
+     "Why so? pose aur answer: local distance rate |dx/dt| hai; finite interval reversals accumulate karta hai.",
+     "Smooth reversal par instantaneous speed aur |v| dono zero hone par bhi equality valid hai."
+    ],
+    "analogy": {
+     "for": "",
+     "picture": "",
+     "why_it_fits": ""
+    },
+    "examples": [
+     "+24 aur −24 m s⁻¹ velocities se equal speeds nikaalna."
+    ],
+    "real_world": [
+     "Home se walk karke wapas aana"
+    ],
+    "terms": [
+     "magnitude",
+     "finite interval"
+    ],
+    "outside_book": [
+     {
+      "what": "Differentiable instant par local distance-rate explanation",
+      "why": "'Why so?' ka answer."
+     }
+    ],
+    "saman": [
+     {
+      "id": "s1",
+      "shows": "Opposite equal arrows and return journey with distance/displacement counters",
+      "kind": "diagram",
+      "for_items": [
+       "p003-i8",
+       "p003-i9",
+       "p003-i10"
+      ],
+      "why": "Magnitude aur finite accumulation separate hote hain.",
+      "reuse_of": ""
+     }
+    ],
+    "minutes": 4
+   },
+   {
+    "id": "a05",
+    "section": "2.3",
+    "title": "Velocity kitni jaldi badli?",
+    "question": "Acceleration velocity ka time-rate kyun hai?",
+    "teaches": [
+     "p003-i12",
+     "p003-i13",
+     "p003-i14",
+     "p003-i15",
+     "p004-i1",
+     "p004-i2",
+     "p004-i3",
+     "p004-i4"
+    ],
+    "recalls": [
+     "p002-i4"
+    ],
+    "builds_on": [
+     "a04"
+    ],
+    "prerequisite": "Signed velocity differences aur slope.",
+    "opens_with": "Galileo ka puzzle: velocity change har metre par dekhein ya har second par?",
+    "recall_line": "Speed velocity ka magnitude thi; ab velocity ke change ki rate dekhenge.",
+    "next_question": "Negative acceleration kab speed badhati hai?",
+    "story": [
+     "Galileo ke free-fall aur inclined-plane studies se time-rate choose karne ka reason kholo.",
+     "Average acceleration Δv/Δt aur m s⁻² ko v–t secant slope se match karo.",
+     "Interval shrink karke instantaneous dv/dt aur tangent slope tak jao.",
+     "Worked experiment: inclined-plane case mein equal-time aur equal-distance velocity increments contrast karo.",
+     "Magnitude ya direction change acceleration de sakte hain; turning example ko general vector statement tak rakho."
+    ],
+    "analogy": {
+     "for": "",
+     "picture": "",
+     "why_it_fits": ""
+    },
+    "examples": [
+     "Galileo ka inclined-plane experiment: equal-time versus equal-distance velocity increments."
+    ],
+    "real_world": [
+     "Car ka accelerating, braking aur turning"
+    ],
+    "terms": [
+     "free fall",
+     "inclined plane",
+     "average acceleration",
+     "Δv",
+     "m s⁻²",
+     "Instantaneous acceleration",
+     "dv/dt",
+     "direction"
+    ],
+    "outside_book": [],
+    "saman": [
+     {
+      "id": "s1",
+      "shows": "Inclined plane with equal-time and equal-distance markers",
+      "kind": "diagram",
+      "for_items": [
+       "p003-i12"
+      ],
+      "why": "Time-rate selection samajh aata hai.",
+      "reuse_of": ""
+     },
+     {
+      "id": "s2",
+      "shows": "Velocity readings and secant-to-tangent v–t plot",
+      "kind": "graph",
+      "for_items": [
+       "p003-i13",
+       "p003-i14",
+       "p003-i15",
+       "p004-i1",
+       "p004-i2",
+       "p004-i3",
+       "p004-i4"
+      ],
+      "why": "Interval aur local rates connect hote hain.",
+      "reuse_of": ""
+     }
+    ],
+    "minutes": 8
+   },
+   {
+    "id": "a06",
+    "section": "2.3",
+    "title": "Graph ka minus sign",
+    "question": "Direction, speed change aur acceleration alag kaise padhein?",
+    "teaches": [
+     "p004-i5",
+     "p004-i6",
+     "p004-i7",
+     "p004-i8",
+     "p004-i13",
+     "p004-i14",
+     "p004-i15",
+     "p004-i16",
+     "p004-i17",
+     "p004-i19"
+    ],
+    "recalls": [
+     "p004-i2",
+     "p003-i8"
+    ],
+    "builds_on": [
+     "a05"
+    ],
+    "prerequisite": "Signed heights, slopes aur changing slopes.",
+    "opens_with": "Neeche jaati v–t line: slow hona ya fast hona?",
+    "recall_line": "Acceleration v–t tangent slope thi; ab height aur slope alag padhenge.",
+    "next_question": "Velocity graph se displacement bhi milta hai?",
+    "story": [
+     "Fig. 2.2 ki successive tangents se curvature aur acceleration sign padho.",
+     "Constant acceleration mein average wahi constant hai; v = v₀ + at banao.",
+     "Teacher transition: ab simple v–t cases dekhein.",
+     "Fig. 2.3 ke saare panels aur labels: height direction, slope acceleration.",
+     "Worked example panel (d): t₁ se pehle slowing, t₁ par stopping aur baad mein reverse speeding; slope unchanged."
+    ],
+    "analogy": {
+     "for": "",
+     "picture": "",
+     "why_it_fits": ""
+    },
+    "examples": [
+     "Fig. 2.3(d) mein slowing, stopping aur reverse speeding classify karna."
+    ],
+    "real_world": [
+     "Forward chalti car ka braking"
+    ],
+    "terms": [
+     "curves upward",
+     "constant acceleration",
+     "v₀",
+     "Position-time graph",
+     "turns back",
+     "Velocity–time graph"
+    ],
+    "outside_book": [],
+    "saman": [
+     {
+      "id": "s1",
+      "shows": "Complete Fig. 2.2 with rotating tangents",
+      "kind": "graph",
+      "for_items": [
+       "p004-i5",
+       "p004-i8"
+      ],
+      "why": "Curvature ko direction se alag karta hai.",
+      "reuse_of": ""
+     },
+     {
+      "id": "s2",
+      "shows": "Complete Fig. 2.3 with synchronised velocity arrows",
+      "kind": "graph",
+      "for_items": [
+       "p004-i6",
+       "p004-i7",
+       "p004-i13",
+       "p004-i14",
+       "p004-i15",
+       "p004-i16",
+       "p004-i17",
+       "p004-i19"
+      ],
+      "why": "Height-slope combinations explain hote hain.",
+      "reuse_of": ""
+     }
+    ],
+    "minutes": 10
+   },
+   {
+    "id": "a07",
+    "section": "2.3",
+    "title": "Area ki unit metre?",
+    "question": "v–t area displacement kyun deta hai?",
+    "teaches": [
+     "p004-i18",
+     "p005-i1",
+     "p005-i5",
+     "p005-i6",
+     "p005-i7"
+    ],
+    "recalls": [
+     "p004-i19"
+    ],
+    "builds_on": [
+     "a06"
+    ],
+    "prerequisite": "Rectangle area aur dimensional multiplication.",
+    "opens_with": "Area m² ke bajay metre kaise ho gaya?",
+    "recall_line": "Graph ki height aur slope padhi; ab shaded region ka meaning dekhenge.",
+    "next_question": "Tilted straight line ke area se kaunsi equations niklengi?",
+    "story": [
+     "Worked example: Fig. 2.4 ke rectangle ka area uT nikalo aur displacement se match karo.",
+     "Dimensional question pose aur answer: (m s⁻¹)s = m.",
+     "Signed area displacement, separate absolute contributions distance dete hain.",
+     "Kinks ko idealisation samjho; derivative undefined corner aur rounded realistic transition compare karo."
+    ],
+    "analogy": {
+     "for": "",
+     "picture": "",
+     "why_it_fits": ""
+    },
+    "examples": [
+     "Fig. 2.4 ka rectangular area uT calculate karna."
+    ],
+    "real_world": [],
+    "terms": [
+     "area under the curve",
+     "displacement",
+     "v–t curve",
+     "parallel to the time axis",
+     "sharp kinks",
+     "differentiable"
+    ],
+    "outside_book": [
+     {
+      "what": "Signed strips aur rounded-transition illustration",
+      "why": "General area rule aur idealisation clarify karna."
+     }
+    ],
+    "saman": [
+     {
+      "id": "s1",
+      "shows": "Complete Fig. 2.4 rectangle and axis-unit multiplication",
+      "kind": "graph",
+      "for_items": [
+       "p004-i18",
+       "p005-i1",
+       "p005-i5",
+       "p005-i6"
+      ],
+      "why": "Area ka physical dimension explain hota hai.",
+      "reuse_of": ""
+     },
+     {
+      "id": "s2",
+      "shows": "Sharp corner beside rounded transition",
+      "kind": "graph",
+      "for_items": [
+       "p005-i7"
+      ],
+      "why": "Model aur smooth change distinguish hote hain.",
+      "reuse_of": ""
+     }
+    ],
+    "minutes": 6
+   },
+   {
+    "id": "a08",
+    "section": "2.4",
+    "title": "Teen equations, ek motion",
+    "question": "Formulas graph aur calculus se kaise nikalte hain?",
+    "teaches": [
+     "p005-i9",
+     "p005-i10",
+     "p005-i11",
+     "p005-i12",
+     "p005-i21",
+     "p005-i22",
+     "p005-i23",
+     "p005-i24",
+     "p005-i25",
+     "p005-i26",
+     "p006-i1",
+     "p006-i2",
+     "p006-i3",
+     "p006-i4",
+     "p006-i5",
+     "p006-i6",
+     "p006-i7",
+     "p006-i8",
+     "p006-i9"
+    ],
+    "recalls": [
+     "p004-i7",
+     "p005-i5"
+    ],
+    "builds_on": [
+     "a07"
+    ],
+    "prerequisite": "Triangle area, substitution, difference of squares, integration aur chain rule.",
+    "opens_with": "Rectangle aur triangle mein poori formula sheet chhupi hai?",
+    "recall_line": "v–t area displacement tha; ab constant slope ke area se equations banayenge.",
+    "next_question": "Building se phenki ball ka whole flight ek equation se solve hoga?",
+    "story": [
+     "Velocity relation recall karke Fig. 2.5 ka triangle height v − v₀ identify karo.",
+     "Area se displacement equation aur endpoint-average relation nikalo; constant-a condition mark karo.",
+     "Time eliminate karke squared-velocity relation nikalo; division step mein nonzero a note karo.",
+     "Nonzero x₀ ke liye displacement x − x₀ use karo.",
+     "Example 2.2 pose aur matched limits ke saath teen calculus derivations solve karo.",
+     "Variable acceleration mein calculus method valid, displayed constant-a results automatic nahi; applications ka transition do."
+    ],
+    "analogy": {
+     "for": "",
+     "picture": "",
+     "why_it_fits": ""
+    },
+    "examples": [
+     "Example 2.2 ke teen matched-limit calculus derivations."
+    ],
+    "real_world": [],
+    "terms": [
+     "uniformly accelerated motion",
+     "initial velocity",
+     "final velocity",
+     "at",
+     "Area of triangle ABC",
+     "x",
+     "½at²",
+     "v̄",
+     "arithmetic average",
+     "Substituting",
+     "2ax",
+     "position coordinate",
+     "x − x₀",
+     "Integrating",
+     "dx",
+     "dv/dx",
+     "non-uniform acceleration"
+    ],
+    "outside_book": [
+     {
+      "what": "Definite-integration aur chain-rule prerequisite bridge",
+      "why": "Example 2.2 ke steps meaningful banana."
+     }
+    ],
+    "saman": [
+     {
+      "id": "s1",
+      "shows": "Complete Fig. 2.5 with all vertices and guides",
+      "kind": "graph",
+      "for_items": [
+       "p005-i9",
+       "p005-i10",
+       "p005-i11",
+       "p005-i12",
+       "p005-i21",
+       "p005-i22",
+       "p005-i23",
+       "p005-i24"
+      ],
+      "why": "Displacement terms ka geometric source.",
+      "reuse_of": ""
+     },
+     {
+      "id": "s2",
+      "shows": "Time elimination and shifted-origin equation map",
+      "kind": "diagram",
+      "for_items": [
+       "p005-i25",
+       "p005-i26",
+       "p006-i1",
+       "p006-i2",
+       "p006-i3"
+      ],
+      "why": "Equation selection aur position offset clear hote hain.",
+      "reuse_of": ""
+     },
+     {
+      "id": "s3",
+      "shows": "Three matched-limit integral derivations",
+      "kind": "diagram",
+      "for_items": [
+       "p006-i4",
+       "p006-i5",
+       "p006-i6",
+       "p006-i7",
+       "p006-i8",
+       "p006-i9"
+      ],
+      "why": "Initial conditions aur constant-a assumption visible hain.",
+      "reuse_of": ""
+     }
+    ],
+    "minutes": 12
+   },
+   {
+    "id": "a09",
+    "section": "2.4",
+    "title": "Chhat se ball",
+    "question": "Rise, height aur flight time kaise alag rakhoon?",
+    "teaches": [
+     "p006-i10",
+     "p006-i11",
+     "p006-i12",
+     "p006-i13",
+     "p007-i1",
+     "p007-i10",
+     "p007-i11",
+     "p007-i12",
+     "p007-i13",
+     "p007-i14",
+     "p007-i15",
+     "p007-i16"
+    ],
+    "recalls": [
+     "p006-i3",
+     "p004-i17"
+    ],
+    "builds_on": [
+     "a08"
+    ],
+    "prerequisite": "Gravity, signed coordinates aur quadratic roots.",
+    "opens_with": "Rise 20 m hai: kya highest height bhi 20 m hai?",
+    "recall_line": "Displacement x − x₀ tha; ab roof aur ground ke coordinates kaam aayenge.",
+    "next_question": "Rest se chhodne par equations aur graphs kaise simplify honge?",
+    "story": [
+     "Example 2.3 pose karo; ground zero, upward positive, a = −10 choose karo.",
+     "Apex velocity zero se rise 20 m aur ground-height 45 m nikalo.",
+     "Fig. 2.6 ke saare labels samjhao; ascent 2 s aur descent 3 s add karo.",
+     "Doosra method carefully compare karo: reversal par constant acceleration nahi badalti.",
+     "Whole-flight quadratic solve karke future impact root +5 s choose karo."
+    ],
+    "analogy": {
+     "for": "",
+     "picture": "",
+     "why_it_fits": ""
+    },
+    "examples": [
+     "Example 2.3: 20 m rise, 45 m apex aur 5 s total flight."
+    ],
+    "real_world": [
+     "Elevated terrace se upward ball throw"
+    ],
+    "terms": [
+     "y-axis",
+     "g",
+     "y − y₀",
+     "origin",
+     "t₁ and t₂",
+     "negative y direction",
+     "quadratic equation"
+    ],
+    "outside_book": [
+     {
+      "what": "Negative quadratic root ka physical interpretation",
+      "why": "Post-launch elapsed time select karna."
+     }
+    ],
+    "saman": [
+     {
+      "id": "s1",
+      "shows": "Complete Fig. 2.6 with A, B, C, heights and gravity arrow",
+      "kind": "diagram",
+      "for_items": [
+       "p006-i10",
+       "p006-i11",
+       "p006-i12",
+       "p006-i13",
+       "p007-i1"
+      ],
+      "why": "Rise versus coordinate height separate hoti hai.",
+      "reuse_of": ""
+     },
+     {
+      "id": "s2",
+      "shows": "Two-stage timeline beside whole-flight quadratic",
+      "kind": "diagram",
+      "for_items": [
+       "p007-i10",
+       "p007-i11",
+       "p007-i12",
+       "p007-i13",
+       "p007-i14",
+       "p007-i15",
+       "p007-i16"
+      ],
+      "why": "Dono methods aur stage initial conditions compare hote hain.",
+      "reuse_of": ""
+     }
+    ],
+    "minutes": 9
+   },
+   {
+    "id": "a10",
+    "section": "2.4",
+    "title": "Free fall mein 1, 3, 5",
+    "question": "Graphs aur odd-number law kaise judte hain?",
+    "teaches": [
+     "p007-i17",
+     "p007-i18",
+     "p007-i19",
+     "p007-i20",
+     "p007-i21",
+     "p007-i22",
+     "p007-i23",
+     "p007-i24",
+     "p007-i25",
+     "p007-i26",
+     "p008-i1",
+     "p008-i5",
+     "p008-i10",
+     "p008-i11",
+     "p008-i12",
+     "p008-i13",
+     "p008-i14",
+     "p008-i19"
+    ],
+    "recalls": [
+     "p006-i2"
+    ],
+    "builds_on": [
+     "a09"
+    ],
+    "prerequisite": "Squares, coordinate differences aur graph slopes.",
+    "opens_with": "Equal time slots mein girti body equal distances cover karegi?",
+    "recall_line": "Throw mein initial velocity nonzero thi; ab release from rest lenge.",
+    "next_question": "Time-free equation vehicle ka stopping distance kaise degi?",
+    "story": [
+     "Example 2.4 answer karo: air resistance neglected aur short fall par g constant.",
+     "Release-origin, upward-positive convention se free-fall equations specialise karo.",
+     "Complete Fig. 2.7 ke axes padho; negative y coordinate hai, negative distance nahi.",
+     "Example 2.5 prove karo: successive square totals subtract karo.",
+     "Table 2.2 ki sab rows samjhao; printed negative y₀ ke distance entries ko magnitudes se clarify karo.",
+     "Galileo 1564–1642 ka quantitative free-fall work short story moment banao."
+    ],
+    "analogy": {
+     "for": "",
+     "picture": "",
+     "why_it_fits": ""
+    },
+    "examples": [
+     "Example 2.5: cumulative 1:4:9 se successive 1:3:5 derive karna."
+    ],
+    "real_world": [
+     "Near-Earth short falls with negligible air resistance"
+    ],
+    "terms": [
+     "released from rest",
+     "function of time",
+     "successive intervals",
+     "unity",
+     "τ",
+     "y₀",
+     "quantitative",
+     "ratio"
+    ],
+    "outside_book": [
+     {
+      "what": "n² − (n − 1)² = 2n − 1 aur distance-magnitude correction",
+      "why": "Odd-number proof aur table sign ambiguity clear karna."
+     }
+    ],
+    "saman": [
+     {
+      "id": "s1",
+      "shows": "Release setup and fall height compared with Earth radius",
+      "kind": "diagram",
+      "for_items": [
+       "p007-i17",
+       "p007-i18",
+       "p007-i19",
+       "p007-i20",
+       "p007-i21"
+      ],
+      "why": "Assumptions aur initial conditions visible hain.",
+      "reuse_of": ""
+     },
+     {
+      "id": "s2",
+      "shows": "Complete Fig. 2.7 three panels with labels and ticks",
+      "kind": "graph",
+      "for_items": [
+       "p007-i22",
+       "p007-i23",
+       "p007-i24",
+       "p007-i25",
+       "p007-i26",
+       "p008-i1",
+       "p008-i5"
+      ],
+      "why": "Constant, linear aur quadratic descriptions connect hoti hain.",
+      "reuse_of": ""
+     },
+     {
+      "id": "s3",
+      "shows": "Complete Table 2.2 with signed positions and magnitude annotations",
+      "kind": "table",
+      "for_items": [
+       "p008-i10",
+       "p008-i11",
+       "p008-i12",
+       "p008-i13",
+       "p008-i14",
+       "p008-i19"
+      ],
+      "why": "Totals aur successive distances separate hote hain.",
+      "reuse_of": ""
+     }
+    ],
+    "minutes": 12
+   },
+   {
+    "id": "a11",
+    "section": "2.4",
+    "title": "Brake se pehle aur baad",
+    "question": "Braking distance aur reaction delay kaise nikaalun, aur signs kaise check karun?",
+    "teaches": [
+     "p008-i15",
+     "p008-i16",
+     "p008-i17",
+     "p008-i18",
+     "p009-i1",
+     "p009-i2",
+     "p009-i3",
+     "p009-i4",
+     "p009-i5",
+     "p009-i6",
+     "p009-i7"
+    ],
+    "recalls": [
+     "p005-i26",
+     "p007-i23",
+     "p004-i17",
+     "p006-i8",
+     "p003-i8",
+     "p006-i3"
+    ],
+    "builds_on": [
+     "a10"
+    ],
+    "prerequisite": "Signed acceleration, square ratios aur cm-to-m conversion.",
+    "opens_with": "School ke paas speed double: braking ke liye kitni jagah chahiye?",
+    "recall_line": "Free fall ne distance aur time jode; ab equations road safety aur response delay quantify karengi.",
+    "next_question": "",
+    "story": [
+     "Example 2.6 pose aur solve: v = 0 aur signed negative a se dₛ = −v₀²/(2a).",
+     "Same deceleration par double speed, fourfold distance; measured car pairs compare karo.",
+     "School-zone link banao; reaction travel aur brake-on distance separate rakho.",
+     "Observe–think–act interval ko person-dependent reaction time bolo.",
+     "Ruler activity karao: friend release kare, learner catch kare aur actual fall distance measure kare.",
+     "Example 2.7 ka 21.0 cm question pose aur answer karo: 0.21 m se √(2d/g) ≈ 0.2 s; corresponding answer ka recap karo.",
+     "Final consistency recap: axis reversal dono directed signs badalta hai, speeding/slowing relation nahi; momentary rest zero acceleration imply nahi karta.",
+     "Summary tables aur points recap karo: proper algebraic signs, displacement versus position, dimensions, instantaneous speed |dx/dt| aur constant-acceleration formulas ki validity."
+    ],
+    "analogy": {
+     "for": "",
+     "picture": "",
+     "why_it_fits": ""
+    },
+    "examples": [
+     "Example 2.7: 21.0 cm ruler fall se reaction time approximately 0.2 s."
+    ],
+    "real_world": [
+     "School-zone speed limits",
+     "Driver response delay",
+     "Ruler-drop measurement"
+    ],
+    "terms": [
+     "stopping distance",
+     "deceleration",
+     "dₛ",
+     "signed acceleration",
+     "proportional to the square",
+     "braking distance",
+     "speed limits",
+     "Reaction time",
+     "distance d",
+     "Positive direction",
+     "Speeding up",
+     "Opposite direction",
+     "Sign of acceleration",
+     "Acceleration due to gravity",
+     "Momentarily at rest",
+     "Uppermost point",
+     "Algebraic",
+     "Exact",
+     "Magnitude and direction"
+    ],
+    "outside_book": [
+     {
+      "what": "Positive deceleration magnitude notation aur reaction travel separation",
+      "why": "Signed formula aur road-safety terms clarify karna."
+     },
+     {
+      "what": "Summary speed entry ka magnitude clarification",
+      "why": "Negative instantaneous speed ka incorrect inference rokna."
+     }
+    ],
+    "saman": [
+     {
+      "id": "s1",
+      "shows": "Braking strip, signed a and fourfold-distance comparison",
+      "kind": "diagram",
+      "for_items": [
+       "p008-i15",
+       "p008-i16",
+       "p008-i17",
+       "p008-i18",
+       "p009-i1",
+       "p009-i3"
+      ],
+      "why": "Signs aur scaling explain hote hain.",
+      "reuse_of": ""
+     },
+     {
+      "id": "s2",
+      "shows": "Four measured car speed-distance pairs",
+      "kind": "table",
+      "for_items": [
+       "p009-i2"
+      ],
+      "why": "Formula ko approximate data se compare karta hai.",
+      "reuse_of": ""
+     },
+     {
+      "id": "s3",
+      "shows": "Complete ruler setup, hand labels, fall measurement and free-fall time calculation",
+      "kind": "diagram",
+      "for_items": [
+       "p009-i4",
+       "p009-i5",
+       "p009-i6",
+       "p009-i7",
+       "p007-i23"
+      ],
+      "why": "Measured length ko recalled free-fall relation se response time mein badalta hai.",
+      "reuse_of": ""
+     },
+     {
+      "id": "s4",
+      "shows": "Reversal par velocity aur acceleration arrows; exact-rate versus constant-acceleration formula checklist",
+      "kind": "diagram",
+      "for_items": [
+       "p004-i17",
+       "p006-i8",
+       "p006-i3",
+       "p003-i8"
+      ],
+      "why": "Earlier results se final sign, magnitude aur validity checks consolidate hote hain.",
+      "reuse_of": ""
+     }
+    ],
+    "minutes": 12
+   }
+  ],
+  "practice": [
+   {
+    "item": "p012-i2",
+    "films": [
+     "a01"
+    ]
+   },
+   {
+    "item": "p012-i3",
+    "films": [
+     "a02",
+     "a03"
+    ]
+   },
+   {
+    "item": "p012-i4",
+    "films": [
+     "a02",
+     "a03"
+    ]
+   },
+   {
+    "item": "p012-i5",
+    "films": [
+     "a02",
+     "a03"
+    ]
+   },
+   {
+    "item": "p012-i6",
+    "films": [
+     "a02",
+     "a03"
+    ]
+   },
+   {
+    "item": "p012-i7",
+    "films": [
+     "a02",
+     "a03"
+    ]
+   },
+   {
+    "item": "p012-i8",
+    "films": [
+     "a02",
+     "a03"
+    ]
+   },
+   {
+    "item": "p012-i9",
+    "films": [
+     "a02",
+     "a03"
+    ]
+   },
+   {
+    "item": "p012-i10",
+    "films": [
+     "a02",
+     "a03"
+    ]
+   },
+   {
+    "item": "p012-i11",
+    "films": [
+     "a02",
+     "a03"
+    ]
+   },
+   {
+    "item": "p012-i13",
+    "films": [
+     "a02",
+     "a04",
+     "a07"
+    ]
+   },
+   {
+    "item": "p012-i14",
+    "films": [
+     "a02",
+     "a04"
+    ]
+   },
+   {
+    "item": "p012-i15",
+    "films": [
+     "a08",
+     "a11"
+    ]
+   },
+   {
+    "item": "p012-i16",
+    "films": [
+     "a09",
+     "a10",
+     "a11"
+    ]
+   },
+   {
+    "item": "p012-i17",
+    "films": [
+     "a04",
+     "a06",
+     "a11"
+    ]
+   },
+   {
+    "item": "p013-i1",
+    "films": [
+     "a04",
+     "a07",
+     "a10"
+    ]
+   },
+   {
+    "item": "p013-i2",
+    "films": [
+     "a02",
+     "a04"
+    ]
+   },
+   {
+    "item": "p013-i3",
+    "films": [
+     "a02",
+     "a04"
+    ]
+   },
+   {
+    "item": "p013-i4",
+    "films": [
+     "a02"
+    ]
+   },
+   {
+    "item": "p013-i5",
+    "films": [
+     "a02"
+    ]
+   },
+   {
+    "item": "p013-i6",
+    "films": [
+     "a02"
+    ]
+   },
+   {
+    "item": "p013-i7",
+    "films": [
+     "a05",
+     "a06"
+    ]
+   },
+   {
+    "item": "p013-i8",
+    "films": [
+     "a05",
+     "a06"
+    ]
+   },
+   {
+    "item": "p013-i9",
+    "films": [
+     "a05",
+     "a06"
+    ]
+   },
+   {
+    "item": "p013-i10",
+    "films": [
+     "a04"
+    ]
+   },
+   {
+    "item": "p013-i11",
+    "films": [
+     "a04"
+    ]
+   },
+   {
+    "item": "p013-i12",
+    "films": [
+     "a04"
+    ]
+   },
+   {
+    "item": "p013-i13",
+    "films": [
+     "a04"
+    ]
+   },
+   {
+    "item": "p013-i14",
+    "films": [
+     "a04"
+    ]
+   },
+   {
+    "item": "p013-i15",
+    "films": [
+     "a04"
+    ]
+   },
+   {
+    "item": "p013-i17",
+    "films": [
+     "a04"
+    ]
+   },
+   {
+    "item": "p013-i18",
+    "films": [
+     "a02",
+     "a04",
+     "a06"
+    ]
+   },
+   {
+    "item": "p013-i19",
+    "films": [
+     "a02",
+     "a06",
+     "a08"
+    ]
+   },
+   {
+    "item": "p013-i20",
+    "films": [
+     "a02",
+     "a06",
+     "a08"
+    ]
+   },
+   {
+    "item": "p013-i21",
+    "films": [
+     "a02",
+     "a06",
+     "a08"
+    ]
+   },
+   {
+    "item": "p013-i22",
+    "films": [
+     "a02",
+     "a06",
+     "a08"
+    ]
+   },
+   {
+    "item": "p013-i23",
+    "films": [
+     "a02",
+     "a06",
+     "a08"
+    ]
+   },
+   {
+    "item": "p013-i25",
+    "films": [
+     "a01",
+     "a04"
+    ]
+   },
+   {
+    "item": "p014-i1",
+    "films": [
+     "a06",
+     "a07",
+     "a10"
+    ]
+   },
+   {
+    "item": "p014-i2",
+    "films": [
+     "a02",
+     "a06"
+    ]
+   },
+   {
+    "item": "p014-i3",
+    "films": [
+     "a06",
+     "a07",
+     "a10"
+    ]
+   },
+   {
+    "item": "p014-i4",
+    "films": [
+     "a05",
+     "a08"
+    ]
+   },
+   {
+    "item": "p014-i5",
+    "films": [
+     "a02",
+     "a06"
+    ]
+   },
+   {
+    "item": "p014-i6",
+    "films": [
+     "a02",
+     "a06"
+    ]
+   },
+   {
+    "item": "p014-i7",
+    "films": [
+     "a02",
+     "a06"
+    ]
+   },
+   {
+    "item": "p014-i8",
+    "films": [
+     "a06",
+     "a10"
+    ]
+   },
+   {
+    "item": "p014-i9",
+    "films": [
+     "a05",
+     "a08"
+    ]
+   },
+   {
+    "item": "p014-i11",
+    "films": [
+     "a02",
+     "a06",
+     "a11"
+    ]
+   },
+   {
+    "item": "p014-i12",
+    "films": [
+     "a02",
+     "a06",
+     "a11"
+    ]
+   },
+   {
+    "item": "p014-i14",
+    "films": [
+     "a02",
+     "a04"
+    ]
+   },
+   {
+    "item": "p014-i15",
+    "films": [
+     "a02",
+     "a04"
+    ]
+   },
+   {
+    "item": "p014-i17",
+    "films": [
+     "a05",
+     "a06",
+     "a07"
+    ]
+   },
+   {
+    "item": "p014-i18",
+    "films": [
+     "a05",
+     "a06",
+     "a07"
+    ]
+   },
+   {
+    "item": "p014-i19",
+    "films": [
+     "a05",
+     "a06",
+     "a07"
+    ]
+   },
+   {
+    "item": "p014-i20",
+    "films": [
+     "a05",
+     "a06",
+     "a07"
+    ]
+   },
+   {
+    "item": "p014-i21",
+    "films": [
+     "a05",
+     "a06",
+     "a07"
+    ]
+   },
+   {
+    "item": "p014-i22",
+    "films": [
+     "a05",
+     "a06",
+     "a07"
+    ]
+   },
+   {
+    "item": "p014-i24",
+    "films": [
+     "a02",
+     "a06",
+     "a11"
+    ]
+   },
+   {
+    "item": "p014-i25",
+    "films": [
+     "a02",
+     "a04"
+    ]
+   },
+   {
+    "item": "p014-i26",
+    "films": [
+     "a02",
+     "a04"
+    ]
+   },
+   {
+    "item": "p014-i27",
+    "films": [
+     "a02",
+     "a06"
+    ]
+   }
+  ],
+  "recap": [
+   {
+    "item": "p009-i8",
+    "film": "a11"
+   },
+   {
+    "item": "p009-i9",
+    "film": "a11"
+   },
+   {
+    "item": "p009-i10",
+    "film": "a11"
+   },
+   {
+    "item": "p009-i12",
+    "film": "a11"
+   },
+   {
+    "item": "p009-i13",
+    "film": "a11"
+   },
+   {
+    "item": "p009-i15",
+    "film": "a11"
+   },
+   {
+    "item": "p009-i16",
+    "film": "a04"
+   },
+   {
+    "item": "p009-i17",
+    "film": "a02"
+   },
+   {
+    "item": "p009-i18",
+    "film": "a02"
+   },
+   {
+    "item": "p009-i19",
+    "film": "a02"
+   },
+   {
+    "item": "p010-i1",
+    "film": "a05"
+   },
+   {
+    "item": "p010-i2",
+    "film": "a05"
+   },
+   {
+    "item": "p010-i3",
+    "film": "a05"
+   },
+   {
+    "item": "p010-i4",
+    "film": "a06"
+   },
+   {
+    "item": "p010-i5",
+    "film": "a07"
+   },
+   {
+    "item": "p010-i6",
+    "film": "a08"
+   },
+   {
+    "item": "p010-i7",
+    "film": "a08"
+   },
+   {
+    "item": "p010-i8",
+    "film": "a08"
+   },
+   {
+    "item": "p010-i9",
+    "film": "a08"
+   },
+   {
+    "item": "p010-i10",
+    "film": "a08"
+   },
+   {
+    "item": "p010-i11",
+    "film": "a11"
+   },
+   {
+    "item": "p010-i12",
+    "film": "a11"
+   },
+   {
+    "item": "p010-i13",
+    "film": "a11"
+   },
+   {
+    "item": "p010-i14",
+    "film": "a11"
+   },
+   {
+    "item": "p010-i15",
+    "film": "a11"
+   },
+   {
+    "item": "p011-i1",
+    "film": "a11"
+   },
+   {
+    "item": "p011-i5",
+    "film": "a11"
+   },
+   {
+    "item": "p011-i6",
+    "film": "a11"
+   },
+   {
+    "item": "p011-i7",
+    "film": "a11"
+   },
+   {
+    "item": "p011-i8",
+    "film": "a11"
+   },
+   {
+    "item": "p011-i9",
+    "film": "a11"
+   },
+   {
+    "item": "p011-i10",
+    "film": "a11"
+   }
+  ]
+ },
+ "B": {
+  "shape": "B",
+  "chapter_flow": "Chaar numbered headings, chaar films: motion ka description → instantaneous velocity aur speed → acceleration aur graph area → constant-acceleration equations aur applications. Summary aur Points to ponder sambandhit films ke closing recap checks hain. Exercise figures aur unke labels practice mein rahenge. Missing Section 2.5 ka film invent nahin hoga. Dense Section 2.4 mein pause-and-work moments zaroori hain.",
+  "films": [
+   {
+    "id": "b01",
+    "section": "2.1",
+    "title": "Motion ko describe kaise karein?",
+    "question": "Seedhi line mein motion ko describe karne ke liye kya chahiye?",
+    "teaches": [
+     "p001-i4",
+     "p001-i5",
+     "p001-i6",
+     "p001-i7",
+     "p001-i8",
+     "p001-i9",
+     "p001-i10",
+     "p001-i11"
+    ],
+    "recalls": [],
+    "builds_on": [],
+    "prerequisite": "Everyday position aur time; size aur distance ki comparison.",
+    "opens_with": "Scene: tum so rahe ho—kya tumhare andar bhi sab kuch ruk gaya?",
+    "recall_line": "",
+    "next_question": "Poore interval ki average velocity se ek khaas pal ki velocity kaise milegi?",
+    "story": [
+     "Sleeping body mein air aur blood ka motion dikhao; arteries and veins kholo. Walking, cycling, falling leaves aur flowing water se motion ki range banao.",
+     "Earth ka 24-hour rotation, yearly revolution, Sun aur Milky Way ki motion se scale badhao.",
+     "Toy car ki positions clock ke saath compare karke motion define karo. 'Position time ke saath kaise badalti hai?' poochho aur velocity aur acceleration ko description ke tools batao.",
+     "Straight track par rectilinear motion, uniform acceleration aur do bicycles se relative velocity ka sirf roadmap kholo; listed 2.5 ka supplied exposition nahin hai.",
+     "Worked case: long intercity journey mein train ko point maan sakte hain, platform clear karte waqt length chahiye. Approximation question-dependent hai.",
+     "Cart ka motion record aur push ka sawaal alag karo: Kinematics description hai; causes Chapter 4 mein aayenge."
+    ],
+    "analogy": {
+     "for": "Point-object approximation",
+     "picture": "Long route map par train ki jagah ek dot.",
+     "why_it_fits": "Journey ke scale par size chhup sakti hai; platform-clearance question mein dot insufficient hai."
+    },
+    "examples": [
+     "Sleeping person mein moving air aur blood.",
+     "Earth–Sun–Milky Way motion.",
+     "Train ka intercity journey versus platform clearance."
+    ],
+    "real_world": [
+     "Blood circulation aur breathing.",
+     "Intercity railway journeys."
+    ],
+    "terms": [
+     "motion",
+     "arteries and veins",
+     "rotates",
+     "revolves",
+     "Milky Way",
+     "position",
+     "time",
+     "rectilinear motion",
+     "velocity",
+     "acceleration",
+     "uniform acceleration",
+     "relative velocity",
+     "point objects",
+     "approximation",
+     "much smaller",
+     "Kinematics",
+     "causes of motion"
+    ],
+    "outside_book": [
+     {
+      "what": "Train on an intercity journey versus clearing a platform.",
+      "why": "Point-object approximation ko concrete scale aur question se jodta hai."
+     }
+    ],
+    "saman": [
+     {
+      "id": "s1",
+      "shows": "Sleeping person, lungs aur labelled blood vessels mein moving air aur blood.",
+      "kind": "cutaway",
+      "for_items": [
+       "p001-i4"
+      ],
+      "why": "Stationary whole body ke andar motion dikhata hai.",
+      "reuse_of": ""
+     },
+     {
+      "id": "s2",
+      "shows": "Earth rotation, revolution aur Sun–Milky Way–local group sequence.",
+      "kind": "diagram",
+      "for_items": [
+       "p001-i5"
+      ],
+      "why": "Scales aur rotation versus revolution alag dikhte hain.",
+      "reuse_of": ""
+     },
+     {
+      "id": "s3",
+      "shows": "Clock-stamped toy-car positions, changing spacing aur paired bicycles.",
+      "kind": "diagram",
+      "for_items": [
+       "p001-i6",
+       "p001-i7",
+       "p001-i8"
+      ],
+      "why": "Position change se descriptive tools nikalte hain.",
+      "reuse_of": ""
+     },
+     {
+      "id": "s4",
+      "shows": "Long-route train dot versus full-length train beside platform.",
+      "kind": "diagram",
+      "for_items": [
+       "p001-i9"
+      ],
+      "why": "Neglecting size ki condition visible hoti hai.",
+      "reuse_of": ""
+     },
+     {
+      "id": "s5",
+      "shows": "Cart position record aur separate pushing-hand panel, Chapter 4 marker.",
+      "kind": "diagram",
+      "for_items": [
+       "p001-i10",
+       "p001-i11"
+      ],
+      "why": "Description aur cause separate karta hai.",
+      "reuse_of": ""
+     }
+    ],
+    "minutes": 5
+   },
+   {
+    "id": "b02",
+    "section": "2.2",
+    "title": "Ek pal ki velocity kaise pakdein?",
+    "question": "Instantaneous velocity aur speed, interval averages se kaise alag hain?",
+    "teaches": [
+     "p002-i2",
+     "p002-i3",
+     "p002-i4",
+     "p002-i5",
+     "p002-i6",
+     "p002-i7",
+     "p002-i18",
+     "p002-i19",
+     "p002-i20",
+     "p003-i1",
+     "p003-i2",
+     "p003-i3",
+     "p003-i4",
+     "p003-i5",
+     "p003-i6",
+     "p003-i7",
+     "p003-i8",
+     "p003-i9",
+     "p003-i10"
+    ],
+    "recalls": [
+     "p001-i6",
+     "p001-i8"
+    ],
+    "builds_on": [
+     "b01"
+    ],
+    "prerequisite": "Signed coordinates; displacement versus path length; average velocity and speed; Cartesian slopes; power-rule differentiation. Brief prerequisite bridge before the limit.",
+    "opens_with": "Puzzle: journey ki average pata hai—kya t = 4 s par car ki velocity bhi pata chal gayi?",
+    "recall_line": "Pichhli film mein motion ko position ke time ke saath change ke roop mein pehchana tha.",
+    "next_question": "Velocity khud badle, toh us change ki rate kaise describe karenge?",
+    "story": [
+     "Signed number line par displacement aur path length ka prerequisite bridge do; average velocity aur average speed mein same elapsed time use hota hai.",
+     "Finite average ki limitation se instantaneous velocity nikalo. Δt ko zero ke kareeb le jao, quotient mein zero substitute mat karo; limit aur dx/dt kholo.",
+     "Fig. 2.1 mein P at 4 s chuno: 3–5 s ka P₁P₂ secant, phir 3.5–4.5 s ka Q₁Q₂; T₁T₂ tangent ki taraf approach dikhao.",
+     "x = 0.08t³ ke liye Table 2.1 ke sab intervals aur columns scan karo; ek row calculate karo, baaki se 3.92 se 3.8400 m s⁻¹ tak convergence dikhao. Instantaneous value 3.84 m s⁻¹ hai.",
+     "Data, graph aur exact formula mein method choose karo. Example 2.1 pose karke x = a + bt² differentiate karo: v = 5t; 0 s par 0 aur 2 s par 10 m s⁻¹.",
+     "Usi example mein 2–4 s ka displacement 30 m aur average velocity 15 m s⁻¹ nikalo; a yahan initial-position coefficient hai, acceleration nahin.",
+     "Uniform motion mein average aur instantaneous velocity agree karte hain. ±24 m s⁻¹ se speed 24 m s⁻¹ banao.",
+     "'Why so?' ka jawab do: reversal displacement cancel karta hai, path nahin; differentiable instant par local distance rate |dx/dt| hai, isliye instantaneous speed = |v|."
+    ],
+    "analogy": {
+     "for": "Finite interval versus instant",
+     "picture": "Camera ka time-window dheere-dheere chhota karna.",
+     "why_it_fits": "Interval description local hota hai; exact instant limiting operation hai, finite exposure nahin."
+    },
+    "examples": [
+     "x = 0.08t³ at t = 4 s with Table 2.1.",
+     "Example 2.1: x = 8.5 + 2.5t².",
+     "Velocities +24 and −24 m s⁻¹."
+    ],
+    "real_world": [
+     "Car ki changing motion ko position measurements se estimate karna."
+    ],
+    "terms": [
+     "average velocity",
+     "instantaneous velocity",
+     "limit",
+     "infinitesimally small",
+     "dx/dt",
+     "differential coefficient",
+     "centred at t = 4 s",
+     "tangent",
+     "slope",
+     "numerical method",
+     "Δx",
+     "limiting value",
+     "differential calculus",
+     "a: position constant in Example 2.1",
+     "b: coefficient of t²",
+     "uniform motion",
+     "magnitude",
+     "finite interval"
+    ],
+    "outside_book": [
+     {
+      "what": "Signed-coordinate, path-length and interval-average prerequisite bridge.",
+      "why": "Supplied section assumes averages."
+     },
+     {
+      "what": "Power-rule differentiation and local distance rate |dx/dt|.",
+      "why": "Supports Example 2.1 and the instantaneous-speed question."
+     },
+     {
+      "what": "Camera time-window analogy.",
+      "why": "Separates shrinking finite intervals from the exact limit."
+     }
+    ],
+    "saman": [
+     {
+      "id": "s1",
+      "shows": "Journey interval bracket versus highlighted instant t = 4 s.",
+      "kind": "diagram",
+      "for_items": [
+       "p002-i2",
+       "p002-i3",
+       "p002-i4",
+       "p002-i5"
+      ],
+      "why": "Separates finite average from local derivative.",
+      "reuse_of": ""
+     },
+     {
+      "id": "s2",
+      "shows": "Complete Fig. 2.1 with supplied axes, ticks, P, P₁, P₂, Q₁, Q₂, T₁ and T₂.",
+      "kind": "graph",
+      "for_items": [
+       "p002-i6",
+       "p002-i7",
+       "p002-i18"
+      ],
+      "why": "Secants approach the tangent; height is not velocity.",
+      "reuse_of": ""
+     },
+     {
+      "id": "s3",
+      "shows": "Complete Table 2.1 with endpoint computations and stabilising ratio digits.",
+      "kind": "table",
+      "for_items": [
+       "p002-i19",
+       "p002-i20",
+       "p003-i1",
+       "p003-i2"
+      ],
+      "why": "Makes convergence and total interval width explicit.",
+      "reuse_of": ""
+     },
+     {
+      "id": "s4",
+      "shows": "Graph/data/formula choice and Example 2.1 derivative plus endpoint calculation.",
+      "kind": "diagram",
+      "for_items": [
+       "p003-i3",
+       "p003-i4",
+       "p003-i5",
+       "p003-i6",
+       "p003-i7"
+      ],
+      "why": "Contrasts instantaneous calculation with interval averaging.",
+      "reuse_of": ""
+     },
+     {
+      "id": "s5",
+      "shows": "Equal-length opposite velocity arrows and outward-return path versus displacement.",
+      "kind": "diagram",
+      "for_items": [
+       "p003-i8",
+       "p003-i9",
+       "p003-i10"
+      ],
+      "why": "Explains instantaneous equality and finite-interval inequality.",
+      "reuse_of": ""
+     }
+    ],
+    "minutes": 11
+   },
+   {
+    "id": "b03",
+    "section": "2.3",
+    "title": "Velocity ka change aur graphs ki do languages",
+    "question": "Acceleration kya naapta hai, aur motion graphs kya batate hain?",
+    "teaches": [
+     "p003-i12",
+     "p003-i13",
+     "p003-i14",
+     "p003-i15",
+     "p004-i1",
+     "p004-i2",
+     "p004-i3",
+     "p004-i4",
+     "p004-i5",
+     "p004-i6",
+     "p004-i7",
+     "p004-i8",
+     "p004-i13",
+     "p004-i14",
+     "p004-i15",
+     "p004-i16",
+     "p004-i17",
+     "p004-i18",
+     "p004-i19",
+     "p005-i1",
+     "p005-i5",
+     "p005-i6",
+     "p005-i7"
+    ],
+    "recalls": [
+     "p002-i4",
+     "p002-i7",
+     "p003-i8"
+    ],
+    "builds_on": [
+     "b02"
+    ],
+    "prerequisite": "Signed subtraction; slope; limits; rectangle area; velocity and time units.",
+    "opens_with": "Experiment: inclined plane par rolling object ko equal-time aur equal-distance markers se compare karo.",
+    "recall_line": "Ab hum ek pal ki velocity ko x–t graph ki tangent slope se padh sakte hain.",
+    "next_question": "Constant acceleration ho, toh graph se displacement aur velocity ke kaunse equations niklenge?",
+    "story": [
+     "Galileo ke free-fall aur inclined-plane studies ka short story moment do: velocity change per time constant ho sakta hai, per distance nahin.",
+     "Average acceleration Δv/Δt aur m s⁻² kholo; v–t secant se interval rate, shrinking interval aur dv/dt se instantaneous acceleration nikalo.",
+     "Velocity ki magnitude ya direction badal sakti hai; turning car ko general vector remark rakho, calculation straight-line hi rahe.",
+     "Fig. 2.2 ke teeno x–t panels mein successive tangents compare karo: curvature acceleration batata hai, height nahin. Minimum par velocity zero par acceleration positive ho sakta hai.",
+     "Constant acceleration mein average equals instantaneous; v = v₀ + at establish karo. 'Ab simple cases ke graphs dekhein' kehkar Fig. 2.3 kholo.",
+     "Chaar panels ko signed arrows ke saath read karo: +v,+a; +v,−a; −v,−a; unchanged negative acceleration ke saath reversal. Negative acceleration hamesha slowing nahin.",
+     "Fig. 2.4 mein constant u aur duration T ka rectangle: displacement uT. Changing motion mein signed strips ka idea do; negative area displacement subtract karta hai.",
+     "'Area distance kaise?' pose karke answer do: (m s⁻¹) × s = m. Absolute contributions distance dete hain.",
+     "Sharp-kink note idealisation hai: kink par unique derivative nahin; real transitions finite duration mein model karo. Smoothness statement ko idealised graph aur actual transition ke contrast tak rakho."
+    ],
+    "analogy": {
+     "for": "Acceleration unit",
+     "picture": "Har second velocity reading mein judne wala signed increment.",
+     "why_it_fits": "m s⁻² ko velocity change per second ke roop mein readable banata hai."
+    },
+    "examples": [
+     "Galileo ka inclined-plane and free-fall comparison.",
+     "Fig. 2.3(d): constant negative acceleration ke saath reversal.",
+     "Constant velocity u for time T gives displacement uT."
+    ],
+    "real_world": [
+     "Vehicle speeding up aur braking.",
+     "Vehicle ke motion transitions ki smooth modelling."
+    ],
+    "terms": [
+     "free fall",
+     "inclined plane",
+     "average acceleration",
+     "Δv",
+     "m s⁻²",
+     "Instantaneous acceleration",
+     "dv/dt",
+     "direction",
+     "curves upward",
+     "constant acceleration",
+     "v₀",
+     "Position-time graph",
+     "turns back",
+     "area under the curve",
+     "displacement",
+     "Velocity–time graph",
+     "v–t curve",
+     "parallel to the time axis",
+     "sharp kinks",
+     "differentiable"
+    ],
+    "outside_book": [
+     {
+      "what": "Signed strips for general v–t area and absolute contributions for distance.",
+      "why": "Clarifies the general area statement and reversal."
+     },
+     {
+      "what": "Realistic smoothness as a modelling contrast, not a universal differentiability theorem.",
+      "why": "Keeps the sharp-kink note scientifically qualified."
+     }
+    ],
+    "saman": [
+     {
+      "id": "s1",
+      "shows": "Inclined-plane object with equal-time and equal-distance markers.",
+      "kind": "diagram",
+      "for_items": [
+       "p003-i12"
+      ],
+      "why": "Motivates time-rate rather than distance-rate.",
+      "reuse_of": ""
+     },
+     {
+      "id": "s2",
+      "shows": "v–t endpoints, secant, shrinking interval and tangent; signed velocity arrows.",
+      "kind": "graph",
+      "for_items": [
+       "p003-i13",
+       "p003-i14",
+       "p003-i15",
+       "p004-i1",
+       "p004-i2",
+       "p004-i3",
+       "p004-i4"
+      ],
+      "why": "Connects both acceleration definitions to velocity change.",
+      "reuse_of": ""
+     },
+     {
+      "id": "s3",
+      "shows": "Complete Fig. 2.2 panels and rotating tangents.",
+      "kind": "graph",
+      "for_items": [
+       "p004-i5",
+       "p004-i8"
+      ],
+      "why": "Separates curvature, velocity sign and position sign.",
+      "reuse_of": ""
+     },
+     {
+      "id": "s4",
+      "shows": "Complete Fig. 2.3 with supplied labels and synchronized velocity arrows.",
+      "kind": "graph",
+      "for_items": [
+       "p004-i6",
+       "p004-i7",
+       "p004-i13",
+       "p004-i14",
+       "p004-i15",
+       "p004-i16",
+       "p004-i17",
+       "p004-i19"
+      ],
+      "why": "One slope can accompany slowing, stopping and opposite-direction speeding.",
+      "reuse_of": ""
+     },
+     {
+      "id": "s5",
+      "shows": "Fig. 2.4 rectangle labelled u, T, v, t and origin; signed-area extension with units.",
+      "kind": "graph",
+      "for_items": [
+       "p004-i18",
+       "p005-i1",
+       "p005-i5",
+       "p005-i6"
+      ],
+      "why": "Shows why graph area measures displacement in metres.",
+      "reuse_of": ""
+     },
+     {
+      "id": "s6",
+      "shows": "Sharp model corner beside rounded finite-duration transition.",
+      "kind": "graph",
+      "for_items": [
+       "p005-i7"
+      ],
+      "why": "Distinguishes idealisation from resolved transition.",
+      "reuse_of": ""
+     }
+    ],
+    "minutes": 12
+   },
+   {
+    "id": "b04",
+    "section": "2.4",
+    "title": "Graph se equations, equations se real motion",
+    "question": "Constant acceleration ke equations kaise bante hain aur kab kaam aate hain?",
+    "teaches": [
+     "p005-i9",
+     "p005-i10",
+     "p005-i11",
+     "p005-i12",
+     "p005-i21",
+     "p005-i22",
+     "p005-i23",
+     "p005-i24",
+     "p005-i25",
+     "p005-i26",
+     "p006-i1",
+     "p006-i2",
+     "p006-i3",
+     "p006-i4",
+     "p006-i5",
+     "p006-i6",
+     "p006-i7",
+     "p006-i8",
+     "p006-i9",
+     "p006-i10",
+     "p006-i11",
+     "p006-i12",
+     "p006-i13",
+     "p007-i1",
+     "p007-i10",
+     "p007-i11",
+     "p007-i12",
+     "p007-i13",
+     "p007-i14",
+     "p007-i15",
+     "p007-i16",
+     "p007-i17",
+     "p007-i18",
+     "p007-i19",
+     "p007-i20",
+     "p007-i21",
+     "p007-i22",
+     "p007-i23",
+     "p007-i24",
+     "p007-i25",
+     "p007-i26",
+     "p008-i1",
+     "p008-i5",
+     "p008-i10",
+     "p008-i11",
+     "p008-i12",
+     "p008-i13",
+     "p008-i14",
+     "p008-i15",
+     "p008-i16",
+     "p008-i17",
+     "p008-i18",
+     "p008-i19",
+     "p009-i1",
+     "p009-i2",
+     "p009-i3",
+     "p009-i4",
+     "p009-i5",
+     "p009-i6",
+     "p009-i7"
+    ],
+    "recalls": [
+     "p004-i7",
+     "p004-i18",
+     "p005-i5"
+    ],
+    "builds_on": [
+     "b03"
+    ],
+    "prerequisite": "Triangle area; substitution and difference of squares; square roots and quadratics; definite integrals and chain rule; downward gravity; SI conversion.",
+    "opens_with": "Number challenge: initial velocity, acceleration aur time diye hain—final position tak pahunchne ke kitne raaste hain?",
+    "recall_line": "Pichhli film ne v–t graph ki slope ko acceleration aur signed area ko displacement se joda tha.",
+    "next_question": "",
+    "story": [
+     "Fig. 2.5 first frame ho; recalled v = v₀ + at ko rectangle-plus-triangle area mein use karo. Triangle height v − v₀ hai; displacement v₀t + ½at² banta hai.",
+     "Endpoint form se average velocity (v + v₀)/2 nikalo—constant acceleration only. Time eliminate karke v² = v₀² + 2ax derive karo; a = 0 mein division step avoid karo.",
+     "Known/unknown quantities se equation choose karo. Nonzero initial coordinate ke liye displacement x − x₀ hai; origin badalne se motion nahin badalta.",
+     "Example 2.2 pose karke matching limits se ∫a dt, ∫v dt aur a = v dv/dx dikhao. Pause par missing integral steps complete karvao; variable acceleration mein method valid, displayed shortcuts zaroori nahin.",
+     "'Ab important cases par equations lagayein' kehkar Example 2.3 pose karo. Upward positive, ground zero: +20 m s⁻¹, −10 m s⁻², y₀ = 25 m. Rise 20 m aur apex coordinate 45 m nikalo.",
+     "Do methods compare karo: ascent 2 s, descent 3 s, total 5 s; whole-flight quadratic ke roots 5 s aur −1 s, future impact 5 s. Reversal ke bawajood acceleration same hai.",
+     "Example 2.4 discuss karo: negligible air resistance aur height ≪ Earth radius se constant g. Release origin ke saath a = −g, v = −gt, y = −½gt², v² = −2gy; Fig. 2.7 ke teeno graphs connect karo.",
+     "Example 2.5 prove karvao: cumulative squares subtract karo, n² − (n − 1)² = 2n − 1. Table 2.2 ki sab rows scan karo; distances positive multiples of |y₀| hain. Galileo ka quantitative-study story moment do.",
+     "Example 2.6 pose karke v = 0 se stopping distance −v₀²/(2a) derive karo, signed a < 0 rakho. Same deceleration par double speed gives fourfold distance; four measured pairs aur school-zone link check karo.",
+     "Reaction time observe–think–act delay hai. Friend ruler drop kare, learner catch karke fallen distance measure kare. 21 cm ka question pose karo; closing recap solution mein 0.21 m aur tᵣ = √(2d/g) ≈ 0.2 s verify karo.",
+     "Points to ponder closing recap checks hain: axis declare karo; v aur a ki relative directions dekho; apex par v = 0 par a ≠ 0; signed substitution aur constant-acceleration restriction check karo.",
+     "Practice handoff mein relative-velocity ka labelled outside-book bridge do: common frame aur velocity addition. Missing Section 2.5 exposition invent mat karo."
+    ],
+    "analogy": {
+     "for": "Integration",
+     "picture": "Bahut patli signed strips ko jodkar poora accumulated change banana.",
+     "why_it_fits": "Small changes ka sum aur initial conditions visible rehte hain."
+    },
+    "examples": [
+     "Example 2.2: calculus derivations.",
+     "Example 2.3: 20 m s⁻¹ launch from a 25 m building.",
+     "Example 2.4: free fall from rest.",
+     "Example 2.5: successive odd-number distances.",
+     "Example 2.6: braking-distance scaling and measured data.",
+     "Example 2.7: 21.0 cm ruler drop."
+    ],
+    "real_world": [
+     "Building se vertically thrown ball.",
+     "School-zone speed limits aur vehicle braking.",
+     "Ruler-catch reaction-time measurement."
+    ],
+    "terms": [
+     "uniformly accelerated motion",
+     "initial velocity",
+     "final velocity",
+     "at",
+     "Area of triangle ABC",
+     "x: displacement",
+     "½at²",
+     "v̄",
+     "arithmetic average",
+     "Substituting",
+     "2ax",
+     "position coordinate",
+     "x − x₀",
+     "Integrating",
+     "dx",
+     "dv/dx",
+     "non-uniform acceleration",
+     "y-axis",
+     "g",
+     "y − y₀",
+     "origin",
+     "t₁ and t₂",
+     "negative y direction",
+     "quadratic equation",
+     "released from rest",
+     "function of time",
+     "successive intervals",
+     "unity",
+     "τ",
+     "y₀: coordinate after first τ",
+     "quantitative",
+     "stopping distance",
+     "deceleration",
+     "dₛ",
+     "signed acceleration",
+     "proportional to the square",
+     "ratio",
+     "braking distance",
+     "speed limits",
+     "Reaction time",
+     "distance d",
+     "Positive direction",
+     "Speeding up",
+     "Opposite direction",
+     "Sign of acceleration",
+     "Acceleration due to gravity",
+     "Momentarily at rest",
+     "Uppermost point",
+     "Algebraic",
+     "Exact",
+     "Magnitude and direction"
+    ],
+    "outside_book": [
+     {
+      "what": "Minimal integration rules, chain rule and quadratic-root support.",
+      "why": "Makes calculus and flight solutions executable."
+     },
+     {
+      "what": "Distance magnitudes (2n − 1)|y₀| and successive-square identity.",
+      "why": "Clarifies Table 2.2 sign ambiguity."
+     },
+     {
+      "what": "Practice relative-velocity bridge: v_bullet,road = v_bullet,van + v_van,road; subtract car velocity.",
+      "why": "Prepares Exercise 2.14 without inventing Section 2.5."
+     },
+     {
+      "what": "Summary-table corrections: instantaneous speed is |dx/dt|; zero-acceleration cases have degenerate graph shapes.",
+      "why": "Prevents shorthand from contradicting definitions."
+     }
+    ],
+    "saman": [
+     {
+      "id": "s1",
+      "shows": "Complete Fig. 2.5, O,A,B,C,D, endpoint velocities, triangle height and rectangle; equation transformations.",
+      "kind": "graph",
+      "for_items": [
+       "p005-i9",
+       "p005-i10",
+       "p005-i11",
+       "p005-i12",
+       "p005-i21",
+       "p005-i22",
+       "p005-i23",
+       "p005-i24",
+       "p005-i25",
+       "p005-i26",
+       "p006-i1",
+       "p006-i2",
+       "p006-i3"
+      ],
+      "why": "Derives equations from area and separates displacement from coordinate.",
+      "reuse_of": ""
+     },
+     {
+      "id": "s2",
+      "shows": "Three matched-limit integral chains; initial conditions and constant-a extraction highlighted.",
+      "kind": "diagram",
+      "for_items": [
+       "p006-i4",
+       "p006-i5",
+       "p006-i6",
+       "p006-i7",
+       "p006-i8"
+      ],
+      "why": "Makes calculus assumptions explicit.",
+      "reuse_of": ""
+     },
+     {
+      "id": "s3",
+      "shows": "Complete Fig. 2.6, 20 m rise, 45 m apex and split/whole-flight timelines.",
+      "kind": "diagram",
+      "for_items": [
+       "p006-i9",
+       "p006-i10",
+       "p006-i11",
+       "p006-i12",
+       "p006-i13",
+       "p007-i1",
+       "p007-i10",
+       "p007-i11",
+       "p007-i12",
+       "p007-i13",
+       "p007-i14",
+       "p007-i15",
+       "p007-i16"
+      ],
+      "why": "Separates stage conditions, height, displacement and time.",
+      "reuse_of": ""
+     },
+     {
+      "id": "s4",
+      "shows": "Release-origin free fall, height versus Earth radius, complete Fig. 2.7 panels.",
+      "kind": "graph",
+      "for_items": [
+       "p007-i17",
+       "p007-i18",
+       "p007-i19",
+       "p007-i20",
+       "p007-i21",
+       "p007-i22",
+       "p007-i23",
+       "p007-i24",
+       "p007-i25",
+       "p007-i26",
+       "p008-i1",
+       "p008-i5"
+      ],
+      "why": "Links assumptions, signs and three descriptions.",
+      "reuse_of": ""
+     },
+     {
+      "id": "s5",
+      "shows": "Complete Table 2.2, row subtraction, positive distance magnitudes and Galileo dates.",
+      "kind": "table",
+      "for_items": [
+       "p008-i10",
+       "p008-i11",
+       "p008-i12",
+       "p008-i13",
+       "p008-i14",
+       "p008-i19"
+      ],
+      "why": "Contrasts cumulative squares with successive odd numbers.",
+      "reuse_of": ""
+     },
+     {
+      "id": "s6",
+      "shows": "Braking strips, signed formula, speed doubling, measured pairs and school zone.",
+      "kind": "diagram",
+      "for_items": [
+       "p008-i15",
+       "p008-i16",
+       "p008-i17",
+       "p008-i18",
+       "p009-i1",
+       "p009-i2",
+       "p009-i3"
+      ],
+      "why": "Connects derivation, signs, scaling and safety.",
+      "reuse_of": ""
+     },
+     {
+      "id": "s7",
+      "shows": "Fig. 2.8 hands and ruler, release/catch readings, timeline and recap calculation.",
+      "kind": "diagram",
+      "for_items": [
+       "p009-i4",
+       "p009-i5",
+       "p009-i6",
+       "p009-i7"
+      ],
+      "why": "Turns measured length into response time.",
+      "reuse_of": ""
+     },
+     {
+      "id": "s8",
+      "shows": "Axis flip, aligned/opposed arrows, apex check and formula-validity checklist.",
+      "kind": "table",
+      "for_items": [],
+      "why": "Supports closing recap without repeating derivations.",
+      "reuse_of": ""
+     }
+    ],
+    "minutes": 12
+   }
+  ],
+  "practice": [
+   {
+    "item": "p012-i2",
+    "films": [
+     "b01"
+    ]
+   },
+   {
+    "item": "p012-i3",
+    "films": [
+     "b02"
+    ]
+   },
+   {
+    "item": "p012-i4",
+    "films": [
+     "b02"
+    ]
+   },
+   {
+    "item": "p012-i5",
+    "films": [
+     "b02"
+    ]
+   },
+   {
+    "item": "p012-i6",
+    "films": [
+     "b02"
+    ]
+   },
+   {
+    "item": "p012-i7",
+    "films": [
+     "b02"
+    ]
+   },
+   {
+    "item": "p012-i8",
+    "films": [
+     "b02"
+    ]
+   },
+   {
+    "item": "p012-i9",
+    "films": [
+     "b02"
+    ]
+   },
+   {
+    "item": "p012-i10",
+    "films": [
+     "b02"
+    ]
+   },
+   {
+    "item": "p012-i11",
+    "films": [
+     "b02"
+    ]
+   },
+   {
+    "item": "p012-i13",
+    "films": [
+     "b02",
+     "b03"
+    ]
+   },
+   {
+    "item": "p012-i14",
+    "films": [
+     "b02",
+     "b03"
+    ]
+   },
+   {
+    "item": "p012-i15",
+    "films": [
+     "b04"
+    ]
+   },
+   {
+    "item": "p012-i16",
+    "films": [
+     "b03",
+     "b04"
+    ]
+   },
+   {
+    "item": "p012-i17",
+    "films": [
+     "b02",
+     "b03",
+     "b04"
+    ]
+   },
+   {
+    "item": "p013-i1",
+    "films": [
+     "b03",
+     "b04"
+    ]
+   },
+   {
+    "item": "p013-i2",
+    "films": [
+     "b02"
+    ]
+   },
+   {
+    "item": "p013-i3",
+    "films": [
+     "b02"
+    ]
+   },
+   {
+    "item": "p013-i4",
+    "films": [
+     "b02"
+    ]
+   },
+   {
+    "item": "p013-i5",
+    "films": [
+     "b02"
+    ]
+   },
+   {
+    "item": "p013-i6",
+    "films": [
+     "b02"
+    ]
+   },
+   {
+    "item": "p013-i7",
+    "films": [
+     "b02",
+     "b03"
+    ]
+   },
+   {
+    "item": "p013-i8",
+    "films": [
+     "b02",
+     "b03"
+    ]
+   },
+   {
+    "item": "p013-i9",
+    "films": [
+     "b02",
+     "b03"
+    ]
+   },
+   {
+    "item": "p013-i10",
+    "films": [
+     "b02"
+    ]
+   },
+   {
+    "item": "p013-i11",
+    "films": [
+     "b02"
+    ]
+   },
+   {
+    "item": "p013-i12",
+    "films": [
+     "b02"
+    ]
+   },
+   {
+    "item": "p013-i13",
+    "films": [
+     "b02"
+    ]
+   },
+   {
+    "item": "p013-i14",
+    "films": [
+     "b02"
+    ]
+   },
+   {
+    "item": "p013-i15",
+    "films": [
+     "b02"
+    ]
+   },
+   {
+    "item": "p013-i17",
+    "films": [
+     "b02"
+    ]
+   },
+   {
+    "item": "p013-i18",
+    "films": [
+     "b02",
+     "b03"
+    ]
+   },
+   {
+    "item": "p013-i19",
+    "films": [
+     "b03",
+     "b04"
+    ]
+   },
+   {
+    "item": "p013-i20",
+    "films": [
+     "b03",
+     "b04"
+    ]
+   },
+   {
+    "item": "p013-i21",
+    "films": [
+     "b03",
+     "b04"
+    ]
+   },
+   {
+    "item": "p013-i22",
+    "films": [
+     "b03",
+     "b04"
+    ]
+   },
+   {
+    "item": "p013-i23",
+    "films": [
+     "b03",
+     "b04"
+    ]
+   },
+   {
+    "item": "p013-i25",
+    "films": [
+     "b01",
+     "b04"
+    ]
+   },
+   {
+    "item": "p014-i1",
+    "films": [
+     "b03",
+     "b04"
+    ]
+   },
+   {
+    "item": "p014-i2",
+    "films": [
+     "b02",
+     "b03"
+    ]
+   },
+   {
+    "item": "p014-i3",
+    "films": [
+     "b03",
+     "b04"
+    ]
+   },
+   {
+    "item": "p014-i4",
+    "films": [
+     "b03",
+     "b04"
+    ]
+   },
+   {
+    "item": "p014-i5",
+    "films": [
+     "b02",
+     "b03"
+    ]
+   },
+   {
+    "item": "p014-i6",
+    "films": [
+     "b02",
+     "b03"
+    ]
+   },
+   {
+    "item": "p014-i7",
+    "films": [
+     "b02",
+     "b03"
+    ]
+   },
+   {
+    "item": "p014-i8",
+    "films": [
+     "b03",
+     "b04"
+    ]
+   },
+   {
+    "item": "p014-i9",
+    "films": [
+     "b03",
+     "b04"
+    ]
+   },
+   {
+    "item": "p014-i11",
+    "films": [
+     "b02",
+     "b03"
+    ]
+   },
+   {
+    "item": "p014-i12",
+    "films": [
+     "b02",
+     "b03"
+    ]
+   },
+   {
+    "item": "p014-i14",
+    "films": [
+     "b02"
+    ]
+   },
+   {
+    "item": "p014-i15",
+    "films": [
+     "b02"
+    ]
+   },
+   {
+    "item": "p014-i17",
+    "films": [
+     "b03"
+    ]
+   },
+   {
+    "item": "p014-i18",
+    "films": [
+     "b03"
+    ]
+   },
+   {
+    "item": "p014-i19",
+    "films": [
+     "b03"
+    ]
+   },
+   {
+    "item": "p014-i20",
+    "films": [
+     "b03"
+    ]
+   },
+   {
+    "item": "p014-i21",
+    "films": [
+     "b03"
+    ]
+   },
+   {
+    "item": "p014-i22",
+    "films": [
+     "b03"
+    ]
+   },
+   {
+    "item": "p014-i24",
+    "films": [
+     "b02",
+     "b03"
+    ]
+   },
+   {
+    "item": "p014-i25",
+    "films": [
+     "b02"
+    ]
+   },
+   {
+    "item": "p014-i26",
+    "films": [
+     "b03"
+    ]
+   },
+   {
+    "item": "p014-i27",
+    "films": [
+     "b02",
+     "b03"
+    ]
+   }
+  ],
+  "recap": [
+   {
+    "item": "p009-i8",
+    "film": "b04"
+   },
+   {
+    "item": "p009-i9",
+    "film": "b04"
+   },
+   {
+    "item": "p009-i10",
+    "film": "b04"
+   },
+   {
+    "item": "p009-i12",
+    "film": "b04"
+   },
+   {
+    "item": "p009-i13",
+    "film": "b04"
+   },
+   {
+    "item": "p009-i15",
+    "film": "b01"
+   },
+   {
+    "item": "p009-i16",
+    "film": "b02"
+   },
+   {
+    "item": "p009-i17",
+    "film": "b02"
+   },
+   {
+    "item": "p009-i18",
+    "film": "b02"
+   },
+   {
+    "item": "p009-i19",
+    "film": "b02"
+   },
+   {
+    "item": "p010-i1",
+    "film": "b03"
+   },
+   {
+    "item": "p010-i2",
+    "film": "b03"
+   },
+   {
+    "item": "p010-i3",
+    "film": "b03"
+   },
+   {
+    "item": "p010-i4",
+    "film": "b04"
+   },
+   {
+    "item": "p010-i5",
+    "film": "b03"
+   },
+   {
+    "item": "p010-i6",
+    "film": "b04"
+   },
+   {
+    "item": "p010-i7",
+    "film": "b04"
+   },
+   {
+    "item": "p010-i8",
+    "film": "b04"
+   },
+   {
+    "item": "p010-i9",
+    "film": "b04"
+   },
+   {
+    "item": "p010-i10",
+    "film": "b04"
+   },
+   {
+    "item": "p010-i11",
+    "film": "b04"
+   },
+   {
+    "item": "p010-i12",
+    "film": "b04"
+   },
+   {
+    "item": "p010-i13",
+    "film": "b04"
+   },
+   {
+    "item": "p010-i14",
+    "film": "b04"
+   },
+   {
+    "item": "p010-i15",
+    "film": "b04"
+   },
+   {
+    "item": "p011-i1",
+    "film": "b04"
+   },
+   {
+    "item": "p011-i5",
+    "film": "b04"
+   },
+   {
+    "item": "p011-i6",
+    "film": "b04"
+   },
+   {
+    "item": "p011-i7",
+    "film": "b04"
+   },
+   {
+    "item": "p011-i8",
+    "film": "b04"
+   },
+   {
+    "item": "p011-i9",
+    "film": "b04"
+   },
+   {
+    "item": "p011-i10",
+    "film": "b04"
+   }
+  ]
+ }
+}

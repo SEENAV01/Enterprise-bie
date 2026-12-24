@@ -1,0 +1,110 @@
+{
+ "schema": "bie.istemal-run/1",
+ "how": "sys.monitoring",
+ "python": "3.12.3",
+ "ran": {
+  "bie/brain/chapter_file.py": [
+   "<module>",
+   "_item_number",
+   "_order",
+   "_order.<locals>.<lambda>",
+   "_row",
+   "_row.<locals>.<genexpr>",
+   "_row.<locals>.<lambda>",
+   "_section_name",
+   "_section_name.<locals>.<genexpr>",
+   "_terms",
+   "build",
+   "build.<locals>.<genexpr>",
+   "html",
+   "html.<locals>.<genexpr>",
+   "html.<locals>.<lambda>",
+   "markdown",
+   "markdown.<locals>.<genexpr>"
+  ],
+  "bie/brain/pages.py": [
+   "<module>",
+   "Block",
+   "Page"
+  ],
+  "bie/brain/studio.py": [
+   "parse"
+  ],
+  "bie/brain/studio_naksha.py": [
+   "<module>",
+   "_arr",
+   "_obj",
+   "_words",
+   "compare",
+   "compare.<locals>.<genexpr>",
+   "compare.<locals>.<genexpr>.<genexpr>",
+   "coverable",
+   "dump",
+   "html",
+   "html.<locals>.<genexpr>",
+   "html.<locals>.<genexpr>.<genexpr>",
+   "markdown",
+   "markdown.<locals>.<genexpr>",
+   "messages",
+   "plan",
+   "problems",
+   "questions",
+   "questions.<locals>.<genexpr>",
+   "sections",
+   "zone_items"
+  ],
+  "bie/model_gateway/__init__.py": [
+   "<module>"
+  ],
+  "bie/model_gateway/live/__init__.py": [
+   "<module>"
+  ],
+  "bie/model_gateway/live/codex_client.py": [
+   "<genexpr>",
+   "<module>",
+   "CodexExecClient",
+   "CodexExecClient.__init__",
+   "CodexExecClient.chat",
+   "CodexExecClient.child_env",
+   "CodexExecClient.child_env.<locals>.<genexpr>",
+   "CodexExecClient.plan_usage",
+   "CodexExecClient.plan_usage.<locals>.<lambda>",
+   "CodexExecClient.plan_usage.<locals>.answer",
+   "CodexExecClient.plan_usage.<locals>.send",
+   "_usage_numbers",
+   "build_prompt",
+   "parse_events"
+  ],
+  "bie/model_gateway/live/errors.py": [
+   "<module>",
+   "ProviderError"
+  ],
+  "bie/model_gateway/live/messages.py": [
+   "<module>",
+   "provider_schema",
+   "provider_schema.<locals>.strip",
+   "split_messages",
+   "strict_ready",
+   "strict_ready.<locals>.closed",
+   "strict_ready.<locals>.closed.<locals>.<genexpr>",
+   "text_of"
+  ],
+  "tools/istemal.py": [
+   "Trace.stop",
+   "Trace.write",
+   "traced.<locals>.<lambda>",
+   "traced.<locals>.<lambda>.<locals>.<genexpr>"
+  ],
+  "tools/vm_studio.py": [
+   "_usage",
+   "main",
+   "naksha",
+   "naksha.<locals>.<genexpr>",
+   "read_bytes",
+   "read_json",
+   "run"
+  ]
+ },
+ "stage": "naksha",
+ "entry": "vm_studio.py"
+}
