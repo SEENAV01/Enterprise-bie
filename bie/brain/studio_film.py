@@ -2777,6 +2777,7 @@ def player_data(film: dict, *, images: dict, audio: dict, chapter: str, question
                           "shot_start": k == 0 and bool(lines), "dive": dive.get("x", -1) != -1})
     after = iter(gaps(lines))
     path = None
+    line_n = 0
     for shot in film.get("shots") or []:
         visual = shot.get("visual") or {}
         # the path of places the camera has gone inside (Thylakoid › ATP synthase › CF₁): a dive adds its place, a cut
@@ -2838,6 +2839,10 @@ def player_data(film: dict, *, images: dict, audio: dict, chapter: str, question
                                                  for a in sentence.get("acts") or [] if a.get("part") in cut],
                                                 names, text, clip.get("dur") or max(2.5, 0.075 * len(text)))})
             seconds = sentences[-1]["dur"]
+            line_n += 1
+            chain = (film.get("kadi") or {}).get(str(line_n)) or (film.get("kadi") or {}).get(line_n)
+            if isinstance(chain, dict) and chain.get("kyun"):    # the line's why-how chain, for a tap (register 2.11): what the
+                sentences[-1]["kadi"] = {f: chain.get(f) for f in ("kya", "kisne", "kahan_se", "kahan_gaya", "kyun")}   # voice does not say
             if sentence.get("hush"):                 # the shot's running flow pauses on this line (job k7, chhaya_film)
                 sentences[-1]["hush"] = True
             shrink = sentence.get("shrink") or {}

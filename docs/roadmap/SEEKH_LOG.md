@@ -7682,3 +7682,40 @@ Research record (register form, in proportion).
 - **Measured.** In tests only, with a stand-in writer: the first model said in names comes back with 6 of 6 steps and 6 of 6
   numbers; seven faults put in are each told.
 - **Level.** IMPLEMENTED. No live run yet. The first one is 12.4.2 itself, so that BIE's model stands beside the first.
+
+## 24 December 2026: questions whose answers the model works out (Raasta 2, B1b; register 2.4, 2.8, L.14)
+
+- **Problem.** Every question of a game, a note or a test is written by an AI with its answer, and a wrong answer has to be
+  found by someone who knows. Wrong options are opinions too.
+- **Changed in BIE.** `bie/brain/saancha/sawaal.py` runs the heading's model first and asks for what happened: what piles up
+  when a machine stops, whether another step can go on, where a thing is made, the order of a road, a number for the exam.
+  Each question has one right option, and each wrong one is wrong by the same run. `jaancho` asks the model again, so a
+  question is caught when its model has been mended. The game's maker gets the model and these questions (`model.md`); the
+  running page of a model has them as "Khud jaancho".
+- **What building it taught.** A short run gives a wrong answer: with complex III stopped, NADH still fills the last free UQ,
+  so "NADH se UQ goes on" looked right. In a cell it stands still a moment later. The question is now asked of a long run
+  made twice, the second time with twice the fuel: a step that goes on happens more often, one that has stopped does not.
+- **Measured.** NCERT 12.4.2: 22 questions of 5 kinds, 0 AI tokens, each checked by its own model. The first draft had one
+  misleading answer ("H⁺ piles up" for complex I) and one ambiguous kind; both were found by reading all of them, and the
+  rules mended, not the questions.
+- **Level.** IMPLEMENTED. No game has been made with them; Navin has not read them.
+
+## 24 December 2026: a line's why-how chain from the model (Raasta 2, B1b; register 2.10; the unknown origins of B1a)
+
+- **Problem.** Navin, 22 December, 08:13: a child asks "phosphate kahan se aaya?" and the film has no answer, because the
+  script does not carry one. In B1a, 23 origins of 12.6 and 12.2 stayed unknown for the same reason.
+- **Changed in BIE.** `bie/brain/saancha/kadi.py`: a step of the shared model already holds what happened, who did it, where
+  each thing it took came from, where each thing it made goes, and why. Code finds the step a line speaks of by the things it
+  names, and gives the line that chain. A model must now say where every thing it starts with came from (`aaya`), or its
+  check fails. The film's form carries the chains for a tap and the tutor (nothing unsaid goes on the screen), and its origin
+  corner reads `aaya`.
+- **On a tap** (register 2.11): a line with a chain has a "Kyun aur kaise?" button in the film's own row. It stops the film,
+  opens what happened, where each thing came from, where it goes and why, and the film goes on from the same line. Tried in a
+  browser at tablet and phone size, on a page built by hand for the test.
+- **Measured.** On both written scripts of 12.4.2 (479 lines) the first rule gave 83 lines a chain; read by hand, 6 were wrong
+  ("complex I ko chhod kar" taken as complex I; a pot of wet soil taken as complex IV). After three general rules (a machine
+  the line leaves out, "complex I, III aur IV", a line about a change when no machine is named) 67 lines get one, 2 of them
+  wrong. 0 AI tokens.
+- **Limits.** Read by Claude, not by Navin. The rules were made on these two scripts, so 97 % is a practice number; the next
+  heading's is the one that counts. Lines about history, structure or an example get no chain, which is right.
+- **Level.** IMPLEMENTED. No film has been made with it.

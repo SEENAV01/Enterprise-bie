@@ -59,13 +59,18 @@ Make the revision game of heading {heading} ({title}) of {course}. Your work fol
 - book.md: the book's own paragraphs for these lines (word for word; book.txt is the whole chapter as BIE read it);
 - film/maps.json, film/pictures/, film/lines.md: the heading's film, its pictures and what is where on each;
 - heading.json: the heading, its sub-headings and the film it comes with.
-
+{model}
 Write {work}/notes.md, {work}/world-plan.json and {work}/khel.json as the skill says (points in percent, "units":
 "percent"; the title card's kicker begins "BIE"). Write every line's "en" (and its "who", "ask", "book") but leave out
 "hi" and "dev": BIE's language step writes them after your check passes. Then run
   {python} tools/khel_check.py {work}/khel.json --book {work}/book.txt --plan {work}/world-plan.json --film {work}/film --en-only
 and fix what it names until it prints 0 problem(s). Reply with one line: the picture you chose, how many questions,
 and the check's last line."""
+
+MODEL = """- model.md: the heading's one checked model (what each step takes and gives, how many and where) and the questions it
+  answers itself. Take every count and direction of the game from it; the what-ifs of round 2 and at least two items of the
+  challenge ask what its questions ask, in your own words, with the same right answer.
+"""
 
 FIX = """BIE's check of your files still finds these problems ({work}/check.txt):
 
@@ -500,7 +505,15 @@ def run_khel(args, *, run=subprocess.run, binary: str = "", python: str | None =
         env = vm_claude.environment()
         binary = binary or shutil.which("claude") or "claude"
         session = ""
+        from bie.brain import saancha                 # the heading's one checked model and its questions, where it has one
+        from bie.brain.saancha import sawaal
+        known = saancha.for_heading(heading_number(args.videos))
+        if known:
+            (work / "model.md").write_text(f"# The process, step by step\n\n{saancha.brief(known)}\n\n# Questions it answers itself\n\n"
+                                           f"{sawaal.likha(known)}\n", encoding="utf-8")
+        summary["saancha"] = known["id"] if known else ""
         fill = dict(work=work, heading=heading_number(args.videos), title=heading["title"], course=args.course or "the course",
+                    model=MODEL if known else "",
                     python=sys.executable, hold=" Claude's demo of 11.6 and the files that hold it are held back from you "
                     "(a test): make the game from the heading.")
 

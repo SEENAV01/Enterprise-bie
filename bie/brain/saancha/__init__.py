@@ -94,6 +94,8 @@ def jaanch(model: dict) -> list:
         if e:
             for role, side in (("se", sides[0]), ("ko", sides[1])):
                 here = sum(n for k, n in side.items() if _at(k)[0] == e.get(role))
+                if role == "ko" and not here:            # what takes the electrons in and is used up by it (O₂)
+                    here = sum(n for k, n in sides[0].items() if _at(k)[0] == e.get(role))
                 holds = int((things.get(e.get(role)) or {}).get("electron") or 0)
                 if not here or (holds and holds * here != e.get("n")):
                     out.append(f"{sid}: {e.get('n')} electrons {'from' if role == 'se' else 'to'} {e.get(role)}, which "
@@ -104,6 +106,10 @@ def jaanch(model: dict) -> list:
     lost = sorted(k for k in taken - made - start if not (things.get(_at(k)[0]) or {}).get("bhandaar"))
     if lost:
         out.append(f"nothing makes {', '.join(lost)} and it is not there at the start")
+    quiet = sorted({_at(k)[0] for k in start if _at(k)[0] in things and not things[_at(k)[0]].get("aaya")
+                    and any(k in (s.get("leta") or {}) for s in model.get("kadam") or [])})
+    if quiet:
+        out.append(f"{', '.join(naam(model, t) for t in quiet)}: used from the start, and nothing says where it came from (aaya)")
     dead = sorted(k for k, n in Counter(s.get("id") for s in model.get("kadam") or []).items() if n > 1)
     if dead:
         out.append(f"two steps are called {', '.join(dead)}")

@@ -17,7 +17,7 @@ from .. import pehchaan
 from . import SCHEMA, _at, jaanch
 
 DRAFT = "bie.saancha-likha/1"
-THING = ("sutra", "charge", "electron", "machine", "bhandaar", "rang")
+THING = ("sutra", "charge", "electron", "machine", "bhandaar", "rang", "aaya")
 MIN_STEPS, MIN_AGAR = 2, 2
 
 
