@@ -180,5 +180,26 @@ bahut badhiya hai wo na badal jaaye khi" (rule S-12: a review fix changes only t
 - "Preserve this as a general teaching principle: scientifically accurate statements should also be checked for
   potential learner misconceptions." NIYAM S-17.
 
+## Physics (24 December 2026): from nothing to a pro level
+
+- His words for Physics (NIYAM S-19): "physics ki film bhi aise hi ho misaal kahani analogies jisne kuchh bhi nhi padha
+  wo bhi content se samjh jaaye mushkil word ko smjhana cross subject reference ek dum ground se samjhana why how gehrayi
+  tak chale jaana chapter ko samjhne ke liye jo cheej ko samjhana pde jinse chapter samjh aayega(prerequiste) text ki har
+  mushkil baat technical words samjhna ... ek bacha jise kuchh nhi aata wo odhane ke tarike aur content se na keval is
+  chapter ko samjhne ke liye ready ho jaaega ... balki is chapter ki foundation par gehrayi tak jaane se pro level bhi ban
+  jaaega". The way is the gold standard's way, in Physics: start from the known world, open every word, the "kyon" down to
+  the depth; the level is Class 11 NEET/JEE (his card).
+- The prerequisites are taught where the chapter needs them, even when the book no longer prints them. Physics Chapter 2's
+  rationalised edition dropped position and displacement against distance, average velocity and average speed, and
+  relative velocity, yet its own summary and exercises use them (2.9, 2.10, 2.14): a learner who knows nothing gets them
+  before they are used (S-11).
+- From his Physics film vision (NIYAM PH-1), what belongs to the script: begin in the world (a real event, an everyday
+  scene, an experiment, a question that makes the learner think); a formula comes from what was observed, each symbol and
+  each step says what it means physically, and when it holds; a numerical is taught as the situation, a diagram, the
+  concept, the formula, the calculation, the units, and whether the answer is reasonable; what, where, how, why, why this
+  and not another, what if a condition changes, with the common misconception asked first and then cleared; a scientist's
+  story (Galileo, Newton) only where it helps, history kept apart from what is imagined. "Physics mein hum bachche ko
+  duniya ke peeche kaam kar rahe niyam dekhne ki aankh dena chahte hain."
+
 Nothing is left to talk through. Every script and film rule, with its state, is indexed in `docs/roadmap/NIYAM.md`;
 read it before asking Navin about any rule.
