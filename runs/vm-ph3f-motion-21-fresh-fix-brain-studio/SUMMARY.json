@@ -1,0 +1,408 @@
+{
+ "schema": "bie.studio-run/1",
+ "section": "studio",
+ "stage": "script",
+ "status": "needs_fix",
+ "maker": "claude (Claude Code on Navin's Claude plan, the bie-script-writer skill)",
+ "model": "opus, effort xhigh",
+ "cost": {
+  "total_inr": 0.0
+ },
+ "error": null,
+ "memory": "whole",
+ "layout": "file",
+ "base_session": false,
+ "usage": {
+  "input_tokens": 5933530,
+  "output_tokens": 92682
+ },
+ "turns": 90,
+ "writer_reply": "es (pehle 187, +15 %). BIE ke check mein 5 problems bache hain. Chaar un lines par hain jo list mein nahi thi, isliye unhe nahi chhua: k1 line 1, k5 \"plus/minus number line\", k8 line 3 aur k8 line 8, sab mein English words zyada. Paanchvi meri nayi k5 jawab-line hai: usme metre, second aur metre per second jaan-boojh kar hain, kyunki finding 6 ne teen alag units sikhane ko kaha tha. Teen lines \"hamesha\" ki wajah se dobara dekhne ko kahi gayi hain; woh bhi list mein nahi hain aur sahi hain, isliye jaisi thi waisi hain.\n\nKya badla:\n- **Lines:** 24 listed lines mein se 22 badli. Baaki har boli jaane wali line shabd-ba-shabd wahi hai.\n- **Do lines jaan-boojh kar nahi badli.** In dono par koi finding galat nahi thi; fix bagal ki listed line mein gaya:\n  - \"Station se nikalti train…\": upar phenki gend wala fix isse theek pehle wali acceleration line mein gaya.\n  - \"Kyunki motion position ka…\": yeh sahi hai. Chapter ki teen sharton ka recap \"Ab ek nayi uljhan\" se pehle gaya, taaki kisaan wali baat beech mein na tute.\n- **k5 ki lambai:** fixes ke baad k5 28 lines ka ho gaya tha, jabki BIE ki had 24 hai. Sentences jod kar use wapas 24 par laaya.\n- **Screen aur record:** jin points ki lines badli, unke screen, facts, terms aur outside_book bhi nayi lines ke hisaab se badle, aur bridge bhi. Pul wale screen par ghadi ab theek hai: 0 s, phir 20 s (aakhri dibba pul se 200 m peeche), phir 30 s, phir 50 s. Naye facts f65–f68 jode.\n- **Yaadein:** jo seekha woh `YAADEIN_NEW.md` mein likh diya.",
+ "notional_usd": 4.650265600000001,
+ "turn_log": {
+  "calls": 41,
+  "tools": {
+   "Edit": 63,
+   "Read": 13,
+   "Bash": 7,
+   "Grep": 5,
+   "Write": 1
+  },
+  "reads": {
+   "work/script.json": 4,
+   ".claude/skills/bie-script-writer/references/yaadein.md": 2,
+   "tools/vm_claude.py": 2,
+   ".claude/skills/bie-script-writer/SKILL.md": 1,
+   ".claude/skills/bie-script-writer/references/navin-ki-baatein.md": 1,
+   ".claude/skills/bie-script-writer/references/jode.md": 1,
+   "bie/brain/namuna/script_11.6.3.json": 1,
+   "work/jaanch.json": 1
+  },
+  "writes": {
+   "Edit work/script.json": 63,
+   "Write work/YAADEIN_NEW.md": 1
+  },
+  "checks": 4,
+  "searches": {
+   "put back|unlisted|not listed @ tools": 1,
+   "put back|unlisted|not listed @ tools/vm_claude.py": 1,
+   "^GROW|GROW = @ tools/vm_claude.py": 1,
+   "ROLES\\s*=|\"galat\" @ bie/brain": 1,
+   "^      \" @ work/script.json": 1
+  },
+  "read_in_pieces": {
+   "work/script.json": 3,
+   ".claude/skills/bie-script-writer/references/yaadein.md": 2,
+   "tools/vm_claude.py": 2,
+   "bie/brain/namuna/script_11.6.3.json": 1
+  },
+  "context": {
+   "first": 36812,
+   "last": 221806,
+   "max": 221806,
+   "per_call": [
+    36812,
+    44745,
+    45374,
+    56087,
+    62155,
+    71356,
+    71840,
+    74282,
+    98253,
+    101811,
+    106927,
+    107386,
+    109341,
+    111114,
+    148355,
+    149785,
+    151730,
+    153782,
+    156085,
+    158386,
+    159606,
+    162417,
+    164189,
+    164758,
+    167209,
+    169627,
+    172098,
+    173243,
+    175857,
+    177421,
+    190937,
+    192307,
+    192963,
+    193686,
+    195600,
+    197823,
+    200638,
+    207324,
+    217821,
+    220594,
+    221806
+   ]
+  }
+ },
+ "guard": {
+  "2.1": {
+   "ok": true,
+   "strayed": [],
+   "moved": false,
+   "added": [
+    "Pehle axis ko samjho: axis woh seedhi line hai jiske chaaron taraf koi cheez ghoomti hai, jaise ghoomte lattu ke beech se seedhi khadi line. Earth ki axis North Pole se South Pole tak, Earth ke beech se guzarti hai.",
+    "Ek baareek baat: 24 ghante Sun ke hisaab se hain; door ke taaron ke hisaab se Earth ek chakkar lagbhag 23 ghante 56 minute mein poora karti hai.",
+    "Farq isliye, kyunki Earth jis disha mein ghoomti hai, usi disha mein apne raaste par aage bhi badhti hai. Isliye Sun ko phir theek saamne laane mein use roz lagbhag 4 minute aur lagte hain.",
+    "Yaani kis cheez ke hisaab se naapa, isse jawab badla; exam ke liye 24 ghante hi yaad rakho.",
+    "Kisaan aapki position patri par apne khet ke saamne wale nishaan se naap raha hai. Uske liye aap har second lagbhag 28 metre aage nikal rahe ho.",
+    "Yeh 28 aise aata hai: 100 km yaani ek lakh metre, aur ek ghanta yaani 3,600 second. Ek lakh ko 3,600 se bhaag do, toh har second lagbhag 28 metre. Chhota tareeka: km per ghanta ko 3.6 se bhaag do.",
+    "Speed yaani raftaar: cheez kitni tez chal rahi hai. Velocity mein iske saath disha bhi judti hai: kitni tez, aur kis taraf.",
+    "Acceleration ek kadam aage ki baat hai: yeh batata hai ki velocity khud time ke saath kitni tezi se badal rahi hai, chahe uski raftaar badle ya disha. Seedha upar phenki gend chotti par ek pal rukti hai aur phir neeche lautti hai: uski disha palat gayi, toh velocity badli, aur yahan bhi acceleration hai.",
+    "Ab socho, station par ruki ek gaadi chal padti hai, aur uski velocity har second barabar 1 metre per second badhti hai: 0, phir 1, phir 2, phir 3. Pehle khud andaaza lagao: 3 second mein woh kitni door gayi?",
+    "Aapne socha hoga 3 metre, jaise har second 1 metre. Par 3 second mein woh 4.5 metre gayi: 0, 1, 2 aur 3 second par woh 0, 0.5, 2 aur 4.5 metre par thi. Har second 1 velocity mein judta hai, doori mein nahi. Yaani position, velocity aur acceleration teen alag cheezein hain, aur unki units bhi alag: metre, metre per second, aur metre per second per second.",
+    "Yahan acceleration har second ek jaisa raha; ek jaise acceleration ko uniform acceleration kehte hain. Uniform yaani constant: school uniform mein iska matlab sabke liye ek jaisi, yahan har second ek jaisa. Dheemi hoti train ki velocity har second barabar ghate, jaise 3, 2, 1, 0, toh woh bhi uniform acceleration hai.",
+    "Har ghante woh aapse 20 km aur peeche ho jaati hai. Ise number line par likho, jo abhi dekhi: apni train ki disha ko plus maano.",
+    "Aapse dekhne par doosri train ki velocity hoti hai: zameen ke hisaab se uski velocity, minus aapki velocity. Yahan 80 minus 100, yaani minus 20 km per ghanta.",
+    "Minus yaani peeche ki taraf: aapke hisaab se woh bas 20 km per ghanta se peeche ja rahi hai.",
+    "Ab wahi train ulti disha se aaye, toh kya hoga? Pehle socho: aapke hisaab se uski velocity ab kitni hogi?",
+    "Aapke hisaab se uski velocity ab bhi usi niyam se niklegi. Uski disha ulti hai, toh zameen ke hisaab se uski velocity minus 80 km per ghanta hai; minus 80 minus 100, yaani minus 180 km per ghanta.",
+    "Yaani woh 180 km per ghanta ki raftaar se aapke peeche ki taraf bhaagti dikhti hai. Isiliye ulti disha se aati train saamne se pal bhar mein sarr se nikal jaati hai.",
+    "Takkar mein bhi yeh relative velocity bahut maayne rakhti hai, kyunki yahi batati hai ki do gaadiyan kitni tezi se ek doosre ke paas aa rahi hain.",
+    "Lagbhag ek hi raftaar se saath chalti do gaadiyan halke se chhoo jaayein, toh chot aam taur par bahut kam lagti hai.",
+    "Par takkar kitni zor ki hogi, yeh gaadiyon ke mass par bhi tika hai, aur is par ki unki velocity kitni aur kitni jaldi badli. Yeh force ki baat hai, jo Chapter 4 mein aayegi.",
+    "Much smaller yaani thoda sa nahi, bahut chhota. Iski koi tay seema nahi hai: size chali hui doori ke saamne jitna chhota, yeh approximation utna hi achha.",
+    "Kitna chhota kaafi hai, yeh sawaal par tika hai, aur is par ki jawab kitna sateek chahiye.",
+    "Par sawaal sirf das second ka ho, toh 100 km per ghanta wali train lagbhag 280 metre hi chalti hai. Yeh uski apni lambai se bhi kam hai; yahan size aur chali hui doori lagbhag ek hi naap ke hain. Toh tab train ko bindu maanna achha approximation nahi rehta.",
+    "Engine pul par chadhta hai, tab ghadi 0 second par hai. 20 second mein engine pul ke us paar pahunch jaata hai, par tab aakhri dibba pul se abhi 200 metre peeche hai.",
+    "Aakhri dibba 30 second par pul par chadhta hai, aur use bhi poora 400 metre ka pul paar karna hai.",
+    "Yaani aakhri dibbe ke utarne tak engine ko do doori chalni padti hai: pul ke 400 metre, aur train ki apni lambai ke 600 metre, kul 1000 metre.",
+    "Aapne socha hoga ki itni badi Earth bindu kaise ho sakti hai. Par Earth ka vyas, yaani diameter, lagbhag 12,700 km hai, aur ek saal mein woh Sun ke chaaron taraf lagbhag 94 crore km chalti hai.",
+    "Usme likha hota hai ki train kis station par kitne baje pahunchegi: yaani kab, aur kahan. Velocity aur acceleration usme likhe nahi hote; unhe inhi jagahon aur samayon se nikaala jaata hai.",
+    "Kinematics poochta hai: cheez kab kahan hai, kitni tez aur kis disha mein chal rahi hai, aur uski velocity kitni jaldi badal rahi hai.",
+    "Uska naam hai Chapter 3, Motion in a Plane.",
+    "In dono chapters ke motion ki wajah, yaani motion ko badalne wale force, Chapter 4, Laws of Motion, ka vishay hai. Wahan hum ise aage dekhenge.",
+    "Is chapter ki teen shartein bhi yaad rakhein: raasta seedhi line ka, chalti cheez ek bindu, aur sirf chaal ka bayaan, uski wajah nahi.",
+    "Ab ek nayi uljhan. Velocity naapne ke liye position ka badlav aur samay dono chahiye. Par gaadi ka speedometer ek pal ki speed bata deta hai.",
+    "Speedometer disha nahi batata; us pal ki speed ke saath uski disha bhi jodo, tab woh us pal ki velocity banti hai.",
+    "Par jis pal mein koi samay beeta hi nahi, us ek pal ki velocity aakhir nikaali kaise jaaye, yeh aage hum dekhenge."
+   ],
+   "outside": [],
+   "too_many_added": false,
+   "unfixed": [
+    "Station se nikalti train har pal thodi tez hoti jaati hai, toh uski velocity badal rahi hai. Agle station ke paas woh dheemi hoti hai. Tab bhi velocity badalti hai, toh tab bhi acceleration hai.",
+    "Kyunki motion position ka time ke saath badalna hai, aur position hamesha kisi nishaan se naapi jaati hai."
+   ],
+   "lines_same": 106
+  }
+ },
+ "put_back": [],
+ "rewritten": [
+  "2.1"
+ ],
+ "problems": {
+  "2.1": [
+   "2.1-k1 line 1: 5 of its 15 words are English (chapter, physical, quantity, number, unit); say ordinary words in Hindi as a teacher speaks to children, keep the book's terms",
+   "2.1-k5 line 15: 4 of its 12 words are English (plus, minus, number, line); say ordinary words in Hindi as a teacher speaks to children, keep the book's terms",
+   "2.1-k5 line 18: 18 of its 55 words are English (metre, second, metre, second, metre, second); say ordinary words in Hindi as a teacher speaks to children, keep the book's terms",
+   "2.1-k8 line 3: 4 of its 12 words are English (train, use, metre, second); say ordinary words in Hindi as a teacher speaks to children, keep the book's terms",
+   "2.1-k8 line 8: 4 of its 10 words are English (metre, second, metre, second); say ordinary words in Hindi as a teacher speaks to children, keep the book's terms"
+  ]
+ },
+ "script": {
+  "headings": 1,
+  "points": 11,
+  "summary_taught": 0,
+  "summary": 24,
+  "exercises_prepared": 2,
+  "exercises": 61,
+  "checkpoints": 1,
+  "sentences": 143,
+  "words": 3310,
+  "minutes": 25,
+  "covered": 8,
+  "coverable": 108,
+  "analogies": 0,
+  "examples": 2,
+  "real_world": 0,
+  "outside_book": 11,
+  "questions": 13,
+  "question_share": 0.06,
+  "fragments": 0,
+  "retells": 1,
+  "facts": 68,
+  "english_heavy": 5,
+  "english_share": 0.095,
+  "goals": 1,
+  "baatein": {
+   "book": 21,
+   "word": 18,
+   "base": 10,
+   "label": 0,
+   "extra": 19
+  },
+  "names_unsaid": 0,
+  "galat": 2,
+  "misaal": 1,
+  "bolchaal": 0,
+  "unopened": 0,
+  "book_figure": 0
+ },
+ "fixes": {
+  "2.1": "Navin chose this script (B) as the teaching and storytelling reference, 24 December 2026, from an independent AI review; keep its one train story, its plain explanations and its why-how; no rewrite. Fix only these: (1) 2.1-k6: 'Takkar ka zor relative velocity se tay hota hai' is not right as said: how hard a collision is also depends on the masses, how much each velocity changes and how quickly (force = change of momentum / time); say only that the closing speed (relative velocity) matters a lot, or drop the collision lines. (2) 2.1-k7: 'much smaller' has no fixed number; 'sau guna, hazaar guna' sounds like a rule. Say there is no fixed line: the smaller the size against the distance moved, the better the approximation, and how small is small enough depends on the question and the accuracy wanted. The ten-second case: say the train's size and the distance are about the same, so treating it as a point is no longer a good approximation, not that it is forbidden. (3) 2.1-k8, its screen: with the engine at the bridge's start at 0 s, at 20 s the engine is at the far end while the last coach is still 200 m BEFORE the bridge (not on it); the last coach comes onto the bridge at 30 s and leaves it at 50 s. Make the screen show these moments with the clock exactly so. (4) 2.1-k4, its screen: the farmer measures the position along the track from the point in front of his field, not the straight-line distance from the field. (5) 2.1-k11: a speedometer gives the speed at an instant, not the direction; velocity is that speed with its direction. Keep the open question about the velocity at one instant. (6) 2.1-k5: give the learner a real prediction before the answer, and make position, velocity and acceleration three different things to the eye: the train from rest gaining 1 m/s every second has velocity 0, 1, 2, 3 m/s at 0, 1, 2, 3 s, but has gone 0, 0.5, 2, 4.5 m; ask first how far it went in 3 s (most will say 3 m), then show it; metre, metre per second and metre per second per second are three different units. Keep it short, the full working comes in 2.2 and 2.3. (7) 2.1-k6: before 'Ab wahi train ulti disha se aaye' is answered, let the learner predict first (a short 'pehle socho'). Also from the second independent review (Gemini), for the same script: (8) 2.1-k3: say first what an axis is in general (the straight line a thing spins round), then Earth's; keep the 23 h 56 min aside short and say why it happens (Earth goes along its orbit in the same sense as it spins), or keep only one line of it; for the exam 24 hours. (9) 2.1-k4: show how 100 km per ghanta becomes about 28 metre per second (1,00,000 m in 3,600 s, that is ÷ 3.6). (10) 2.1-k5: drop 'Class 9 mein aapne padha tha' (a learner from zero must not feel left out); acceleration is also there when the direction turns (a ball thrown straight up stops and comes back); give one uniform acceleration where the velocity falls by the same amount each second; the school-uniform comparison means 'the same for everyone', here 'uniform' means the same every second: say that. (11) 2.1-k6: use k5's plus-minus number line: take your train's direction as plus; the other train's velocity as seen from you is its velocity minus yours, 80 − 100 = −20 km per ghanta (minus: going back); coming the other way, −80 − 100 = −180 km per ghanta; say the rule once in words, not as 'same way subtract, opposite way add'. (12) 2.1-k10: a time table gives places and times; velocity and acceleration are not written in it, they are worked out from it (say this limit in a line); name Chapter 3 Motion in a Plane and Chapter 4 Laws of Motion, where the causes, forces, come. (13) 2.1-k11: one line of recap of the chapter's three conditions (straight line, point object, only describing, not the cause). (14) 2.1-k9: 'vyas, yaani diameter'. Keep everything else of the script word for word."
+ },
+ "verdict_changes": {
+  "2.1": {
+   "points_changed": [
+    {
+     "id": "2.1-k3",
+     "added": false,
+     "removed": false,
+     "lines_removed": [
+      "Axis yaad karo: woh seedhi line jo North Pole se South Pole tak, Earth ke beech se guzarti hai.",
+      "Ek baareek baat bhi suno. 24 ghante ka chakkar Sun ke hisaab se hai. Door ke taaron ke hisaab se Earth ek chakkar lagbhag 23 ghante 56 minute mein hi poora kar leti hai.",
+      "Farq isliye hai kyunki usi beech Earth apne raaste par thoda aage badh jaati hai. Sun ko phir se theek saamne laane ke liye use thoda aur ghoomna padta hai.",
+      "Dekho, chakkar wahi hai, par kis cheez ke hisaab se naapa, isse jawab badal gaya; exam ke liye 24 ghante hi yaad rakho."
+     ],
+     "lines_added": [
+      "Pehle axis ko samjho: axis woh seedhi line hai jiske chaaron taraf koi cheez ghoomti hai, jaise ghoomte lattu ke beech se seedhi khadi line. Earth ki axis North Pole se South Pole tak, Earth ke beech se guzarti hai.",
+      "Ek baareek baat: 24 ghante Sun ke hisaab se hain; door ke taaron ke hisaab se Earth ek chakkar lagbhag 23 ghante 56 minute mein poora karti hai.",
+      "Farq isliye, kyunki Earth jis disha mein ghoomti hai, usi disha mein apne raaste par aage bhi badhti hai. Isliye Sun ko phir theek saamne laane mein use roz lagbhag 4 minute aur lagte hain.",
+      "Yaani kis cheez ke hisaab se naapa, isse jawab badla; exam ke liye 24 ghante hi yaad rakho."
+     ],
+     "fields": [
+      "roles",
+      "screen"
+     ]
+    },
+    {
+     "id": "2.1-k4",
+     "added": false,
+     "removed": false,
+     "lines_removed": [
+      "Kisaan aapki position apne khet se naap raha hai. Uske liye aap har second lagbhag 28 metre aage nikal rahe ho."
+     ],
+     "lines_added": [
+      "Kisaan aapki position patri par apne khet ke saamne wale nishaan se naap raha hai. Uske liye aap har second lagbhag 28 metre aage nikal rahe ho.",
+      "Yeh 28 aise aata hai: 100 km yaani ek lakh metre, aur ek ghanta yaani 3,600 second. Ek lakh ko 3,600 se bhaag do, toh har second lagbhag 28 metre. Chhota tareeka: km per ghanta ko 3.6 se bhaag do."
+     ],
+     "fields": [
+      "outside_book",
+      "roles",
+      "screen"
+     ]
+    },
+    {
+     "id": "2.1-k5",
+     "added": false,
+     "removed": false,
+     "lines_removed": [
+      "Class 9 mein aapne padha tha ki velocity yaani ek tay disha mein speed.",
+      "Acceleration ek kadam aage ki baat hai: yeh batata hai ki velocity khud time ke saath kitni tezi se badal rahi hai.",
+      "Ab socho, train ki velocity har second barabar badhe, 0, phir 1, phir 2, phir 3 metre per second; tab uska acceleration ek jaisa rehta hai.",
+      "Ek jaise acceleration ko uniform acceleration kehte hain; uniform yaani ek jaisa, yaani constant, jaise school ki uniform sabki ek jaisi hoti hai."
+     ],
+     "lines_added": [
+      "Speed yaani raftaar: cheez kitni tez chal rahi hai. Velocity mein iske saath disha bhi judti hai: kitni tez, aur kis taraf.",
+      "Acceleration ek kadam aage ki baat hai: yeh batata hai ki velocity khud time ke saath kitni tezi se badal rahi hai, chahe uski raftaar badle ya disha. Seedha upar phenki gend chotti par ek pal rukti hai aur phir neeche lautti hai: uski disha palat gayi, toh velocity badli, aur yahan bhi acceleration hai.",
+      "Ab socho, station par ruki ek gaadi chal padti hai, aur uski velocity har second barabar 1 metre per second badhti hai: 0, phir 1, phir 2, phir 3. Pehle khud andaaza lagao: 3 second mein woh kitni door gayi?",
+      "Aapne socha hoga 3 metre, jaise har second 1 metre. Par 3 second mein woh 4.5 metre gayi: 0, 1, 2 aur 3 second par woh 0, 0.5, 2 aur 4.5 metre par thi. Har second 1 velocity mein judta hai, doori mein nahi. Yaani position, velocity aur acceleration teen alag cheezein hain, aur unki units bhi alag: metre, metre per second, aur metre per second per second.",
+      "Yahan acceleration har second ek jaisa raha; ek jaise acceleration ko uniform acceleration kehte hain. Uniform yaani constant: school uniform mein iska matlab sabke liye ek jaisi, yahan har second ek jaisa. Dheemi hoti train ki velocity har second barabar ghate, jaise 3, 2, 1, 0, toh woh bhi uniform acceleration hai."
+     ],
+     "fields": [
+      "outside_book",
+      "roles",
+      "screen",
+      "uses"
+     ]
+    },
+    {
+     "id": "2.1-k6",
+     "added": false,
+     "removed": false,
+     "lines_removed": [
+      "Har ghante woh aapse 20 km aur peeche ho jaati hai. Toh aapke hisaab se uski velocity bas 20 km per ghanta hai, woh bhi peeche ki taraf.",
+      "Ab wahi train ulti disha se aaye, toh kya hoga? Ulti disha se aati train saamne se pal bhar mein sarr se nikal jaati hai.",
+      "Tab aapke hisaab se uski raftaar 100 aur 80 jud kar 180 km per ghanta hoti hai.",
+      "Takkar ka zor bhi isi relative velocity se tay hota hai. Lagbhag ek hi raftaar se saath chalti do gaadiyan halke se chhoo jaayein, toh chot na ke barabar lagti hai."
+     ],
+     "lines_added": [
+      "Har ghante woh aapse 20 km aur peeche ho jaati hai. Ise number line par likho, jo abhi dekhi: apni train ki disha ko plus maano.",
+      "Aapse dekhne par doosri train ki velocity hoti hai: zameen ke hisaab se uski velocity, minus aapki velocity. Yahan 80 minus 100, yaani minus 20 km per ghanta.",
+      "Minus yaani peeche ki taraf: aapke hisaab se woh bas 20 km per ghanta se peeche ja rahi hai.",
+      "Ab wahi train ulti disha se aaye, toh kya hoga? Pehle socho: aapke hisaab se uski velocity ab kitni hogi?",
+      "Aapke hisaab se uski velocity ab bhi usi niyam se niklegi. Uski disha ulti hai, toh zameen ke hisaab se uski velocity minus 80 km per ghanta hai; minus 80 minus 100, yaani minus 180 km per ghanta.",
+      "Yaani woh 180 km per ghanta ki raftaar se aapke peeche ki taraf bhaagti dikhti hai. Isiliye ulti disha se aati train saamne se pal bhar mein sarr se nikal jaati hai.",
+      "Takkar mein bhi yeh relative velocity bahut maayne rakhti hai, kyunki yahi batati hai ki do gaadiyan kitni tezi se ek doosre ke paas aa rahi hain.",
+      "Lagbhag ek hi raftaar se saath chalti do gaadiyan halke se chhoo jaayein, toh chot aam taur par bahut kam lagti hai.",
+      "Par takkar kitni zor ki hogi, yeh gaadiyon ke mass par bhi tika hai, aur is par ki unki velocity kitni aur kitni jaldi badli. Yeh force ki baat hai, jo Chapter 4 mein aayegi."
+     ],
+     "fields": [
+      "outside_book",
+      "roles",
+      "screen",
+      "uses"
+     ]
+    },
+    {
+     "id": "2.1-k7",
+     "added": false,
+     "removed": false,
+     "lines_removed": [
+      "Much smaller yaani thoda sa nahi, bahut chhota: sau guna, hazaar guna chhota.",
+      "Par sawaal sirf das second ka ho, toh 100 km per ghanta wali train lagbhag 280 metre hi chalti hai. Yeh uski apni lambai se bhi kam hai, toh tab use bindu nahi maan sakte."
+     ],
+     "lines_added": [
+      "Much smaller yaani thoda sa nahi, bahut chhota. Iski koi tay seema nahi hai: size chali hui doori ke saamne jitna chhota, yeh approximation utna hi achha.",
+      "Kitna chhota kaafi hai, yeh sawaal par tika hai, aur is par ki jawab kitna sateek chahiye.",
+      "Par sawaal sirf das second ka ho, toh 100 km per ghanta wali train lagbhag 280 metre hi chalti hai. Yeh uski apni lambai se bhi kam hai; yahan size aur chali hui doori lagbhag ek hi naap ke hain. Toh tab train ko bindu maanna achha approximation nahi rehta."
+     ],
+     "fields": [
+      "roles",
+      "screen",
+      "terms"
+     ]
+    },
+    {
+     "id": "2.1-k8",
+     "added": false,
+     "removed": false,
+     "lines_removed": [
+      "Engine ke pul par chadhne se aakhri dibbe ke utarne tak, engine ko do doori chalni padti hai. Pul ke 400 metre, aur train ki apni lambai ke 600 metre: kul 1000 metre."
+     ],
+     "lines_added": [
+      "Engine pul par chadhta hai, tab ghadi 0 second par hai. 20 second mein engine pul ke us paar pahunch jaata hai, par tab aakhri dibba pul se abhi 200 metre peeche hai.",
+      "Aakhri dibba 30 second par pul par chadhta hai, aur use bhi poora 400 metre ka pul paar karna hai.",
+      "Yaani aakhri dibbe ke utarne tak engine ko do doori chalni padti hai: pul ke 400 metre, aur train ki apni lambai ke 600 metre, kul 1000 metre."
+     ],
+     "fields": [
+      "roles",
+      "screen"
+     ]
+    },
+    {
+     "id": "2.1-k9",
+     "added": false,
+     "removed": false,
+     "lines_removed": [
+      "Aapne socha hoga ki itni badi Earth bindu kaise ho sakti hai. Par Earth ka vyas lagbhag 12,700 km hai, aur ek saal mein woh Sun ke chaaron taraf lagbhag 94 crore km chalti hai."
+     ],
+     "lines_added": [
+      "Aapne socha hoga ki itni badi Earth bindu kaise ho sakti hai. Par Earth ka vyas, yaani diameter, lagbhag 12,700 km hai, aur ek saal mein woh Sun ke chaaron taraf lagbhag 94 crore km chalti hai."
+     ],
+     "fields": []
+    },
+    {
+     "id": "2.1-k10",
+     "added": false,
+     "removed": false,
+     "lines_removed": [
+      "Usme likha hota hai ki train kis station par kitne baje pahunchegi: yaani kab, aur kahan.",
+      "Kinematics poochta hai: cheez kahan hai, kitni tez chal rahi hai, aur uski velocity kitni jaldi badal rahi hai.",
+      "In dono chapters ke motion ki wajah kya hai, yeh Chapter 4 ka vishay hai. Wahan hum ise aage dekhenge."
+     ],
+     "lines_added": [
+      "Usme likha hota hai ki train kis station par kitne baje pahunchegi: yaani kab, aur kahan. Velocity aur acceleration usme likhe nahi hote; unhe inhi jagahon aur samayon se nikaala jaata hai.",
+      "Kinematics poochta hai: cheez kab kahan hai, kitni tez aur kis disha mein chal rahi hai, aur uski velocity kitni jaldi badal rahi hai.",
+      "Uska naam hai Chapter 3, Motion in a Plane.",
+      "In dono chapters ke motion ki wajah, yaani motion ko badalne wale force, Chapter 4, Laws of Motion, ka vishay hai. Wahan hum ise aage dekhenge."
+     ],
+     "fields": [
+      "outside_book",
+      "roles",
+      "screen",
+      "uses"
+     ]
+    },
+    {
+     "id": "2.1-k11",
+     "added": false,
+     "removed": false,
+     "lines_removed": [
+      "Ab ek nayi uljhan. Velocity naapne ke liye position ka badlav aur samay dono chahiye. Par gaadi ka speedometer ek pal ki raftaar bata deta hai.",
+      "Jis pal mein koi samay beeta hi nahi, us ek pal ki velocity aakhir hoti kya hai, yeh aage hum dekhenge."
+     ],
+     "lines_added": [
+      "Is chapter ki teen shartein bhi yaad rakhein: raasta seedhi line ka, chalti cheez ek bindu, aur sirf chaal ka bayaan, uski wajah nahi.",
+      "Ab ek nayi uljhan. Velocity naapne ke liye position ka badlav aur samay dono chahiye. Par gaadi ka speedometer ek pal ki speed bata deta hai.",
+      "Speedometer disha nahi batata; us pal ki speed ke saath uski disha bhi jodo, tab woh us pal ki velocity banti hai.",
+      "Par jis pal mein koi samay beeta hi nahi, us ek pal ki velocity aakhir nikaali kaise jaaye, yeh aage hum dekhenge."
+     ],
+     "fields": [
+      "outside_book",
+      "roles",
+      "screen",
+      "uses"
+     ]
+    }
+   ],
+   "points_same": 2,
+   "fields_changed": [
+    "bridge",
+    "facts"
+   ]
+  }
+ },
+ "forks_deleted": 1,
+ "minutes": 13.7
+}
