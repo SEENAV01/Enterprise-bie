@@ -1,0 +1,33 @@
+{
+ "cost_inr": 0.0,
+ "error": null,
+ "exit_code": 0,
+ "failed_parts": null,
+ "finished_at": 1798116764.8897831,
+ "ganit": {
+  "ready": true
+ },
+ "job": "ph2b-motion-naksha",
+ "map_status": null,
+ "minutes": 28.6,
+ "ocr": {
+  "how": "unpacked earlier",
+  "version": "tesseract 5.3.4"
+ },
+ "plan_usage_after": {
+  "rateLimitResetCredits.availableCount": 1,
+  "rateLimits.planType": "prolite",
+  "rateLimits.primary.resetsAt": 1798339957,
+  "rateLimits.primary.usedPercent": 20,
+  "rateLimits.primary.windowDurationMins": 10080,
+  "rateLimitsByLimitId.codex.planType": "prolite",
+  "rateLimitsByLimitId.codex.primary.resetsAt": 1798339957,
+  "rateLimitsByLimitId.codex.primary.usedPercent": 20,
+  "rateLimitsByLimitId.codex.primary.windowDurationMins": 10080
+ },
+ "quality": null,
+ "results": "blindtest-results:runs/vm-ph2b-motion-naksha-brain-studio",
+ "started_at": 1798115048.8443186,
+ "status": "ok",
+ "stop_reason": null
+}
