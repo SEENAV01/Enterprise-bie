@@ -1,0 +1,1616 @@
+{
+ "chapter_title": "2. Motion in a Straight Line",
+ "parts": [
+  {
+   "section": "2.2",
+   "title": "Instantaneous velocity and speed",
+   "goal": "Ek pal mein na samay beetta hai, na gaadi aage khisakti hai; toh us ek pal ki velocity kaise nikle?",
+   "misaal": "camera ke do click: ek photo = ek pal ki position, do click ka gap = Δt, do photo ke beech gaadi ka khiskaav = Δx, click ko paas laana = Δt ko zero ki taraf le jaana, tika hua number = us pal ki velocity",
+   "facts": [
+    {
+     "id": "f1",
+     "item": "p002-i2",
+     "kind": "book",
+     "term": "average velocity",
+     "fact": "Average velocity batati hai ki diye gaye time interval mein cheez kitni tezi se chali, par us interval ke alag-alag instants par kitni tezi thi, yeh nahi batati."
+    },
+    {
+     "id": "f2",
+     "item": "p002-i2",
+     "kind": "book",
+     "term": "instantaneous velocity",
+     "fact": "Isliye kisi instant t par instantaneous velocity, ya sirf velocity v, define karte hain."
+    },
+    {
+     "id": "f3",
+     "item": "p002-i2",
+     "kind": "word",
+     "term": "average velocity",
+     "fact": "Average velocity = displacement ÷ lage hue samay = Δx/Δt; poore interval ka ek hi hisaab."
+    },
+    {
+     "id": "f4",
+     "item": "p002-i2",
+     "kind": "word",
+     "term": "instantaneous velocity",
+     "fact": "Ek khaas pal par cheez kitni tezi se aur kis disha mein chal rahi hai; instant yaani pal; chhote mein velocity, v."
+    },
+    {
+     "id": "f5",
+     "item": "p002-i2",
+     "kind": "base",
+     "term": "position",
+     "fact": "Position: origin O se x-axis (number line) par cheez kahan hai; daayein positive, baayein negative (sign); SI unit metre."
+    },
+    {
+     "id": "f6",
+     "item": "p002-i2",
+     "kind": "base",
+     "term": "displacement",
+     "fact": "Displacement: Δx = x₂ − x₁, baad ki position minus pehle ki position; sign disha batata hai; SI units of length: metre."
+    },
+    {
+     "id": "f7",
+     "item": "p002-i2",
+     "kind": "base",
+     "term": "path length aur distance",
+     "fact": "Path length: kul chali gayi lambaai; kabhi negative nahi aur safar mein ghatti nahi; aksar ise distance kehte hain, kahin-kahin bina sign wale displacement ko bhi (distance versus displacement)."
+    },
+    {
+     "id": "f8",
+     "item": "p002-i2",
+     "kind": "base",
+     "term": "Δt; SI unit",
+     "fact": "Δ (delta) yaani badlaav; Δt = t₂ − t₁, do palon ke beech ka time interval; lambaai ki SI unit metre, samay ki second."
+    },
+    {
+     "id": "f9",
+     "item": "p002-i2",
+     "kind": "word",
+     "term": "metre per second; m s⁻¹",
+     "fact": "Velocity ki SI unit metre per second, m s⁻¹; s⁻¹ yaani 'per second'."
+    },
+    {
+     "id": "f10",
+     "item": "p002-i2",
+     "kind": "base",
+     "term": "speed",
+     "fact": "Pichhli classes ki speed = distance ÷ time; velocity mein distance ki jagah displacement, taaki disha bhi aaye."
+    },
+    {
+     "id": "f11",
+     "item": "p002-i2",
+     "kind": "extra",
+     "term": "speedometer aur speed gun",
+     "fact": "Safar: 200 km seedhi highway, 4 ghante, average 50 km/h; speedometer ki sui kabhi 0, kabhi 80, kabhi 30; police ki speed gun ek pal ki tezi naapti hai."
+    },
+    {
+     "id": "f12",
+     "item": "p002-i3",
+     "kind": "book",
+     "term": "limit",
+     "fact": "Kisi pal ki velocity, average velocity ki limit hai, jab time interval Δt infinitesimally small ho jaaye."
+    },
+    {
+     "id": "f13",
+     "item": "p002-i3",
+     "kind": "word",
+     "term": "limit",
+     "fact": "Limit: woh maan jiske hum lagaataar paas jaate hain, Δt ko zero ki taraf le jaate hue, bina Δt = 0 rakhe."
+    },
+    {
+     "id": "f14",
+     "item": "p002-i3",
+     "kind": "word",
+     "term": "infinitesimally small",
+     "fact": "Infinitesimally small: itna chhota ki zero ke jitna chaaho utna paas; infinitesimal yaani behisaab chhota."
+    },
+    {
+     "id": "f15",
+     "item": "p002-i3",
+     "kind": "extra",
+     "term": "0/0 (zero by zero)",
+     "fact": "Δt = 0 rakhne par Δx bhi 0, aur 0/0 ka koi matlab nahi; isliye limit lete hain."
+    },
+    {
+     "id": "f16",
+     "item": "p002-i3",
+     "kind": "extra",
+     "term": "calculus",
+     "fact": "Yunani vichaarak Zeno (lagbhag 2,500 saal pehle) ki udte teer wali paheli; calculus, jise lagbhag 350 saal pehle Newton aur Leibniz ne alag-alag banaya, limit ke idea se iska jawab deta hai."
+    },
+    {
+     "id": "f17",
+     "item": "p002-i4",
+     "kind": "book",
+     "term": "tends to zero",
+     "fact": "Equation (2.1a): v = lim(Δt → 0) Δx/Δt; equation (2.1b): v = dx/dt."
+    },
+    {
+     "id": "f18",
+     "item": "p002-i4",
+     "kind": "word",
+     "term": "dx/dt",
+     "fact": "dx/dt ('dee x by dee t'): wahi limit, chhote naam se; us pal position ke badalne ki rate."
+    },
+    {
+     "id": "f19",
+     "item": "p002-i5",
+     "kind": "book",
+     "term": "lim",
+     "fact": "lim(Δt→0) ka matlab: apne daayein wali quantity ki limit lo, jab Δt → 0 (equation 2.1a)."
+    },
+    {
+     "id": "f20",
+     "item": "p002-i5",
+     "kind": "book",
+     "term": "differential coefficient",
+     "fact": "Calculus ki bhasha mein yeh x ka t ke saath differential coefficient hai, dx/dt; yeh us pal position ke badalne ki rate hai."
+    },
+    {
+     "id": "f21",
+     "item": "p002-i5",
+     "kind": "word",
+     "term": "differential coefficient",
+     "fact": "Chhote samay dt mein chhota badlaav dx lagbhag (dx/dt) × dt; dt ke saath laga gunak, yaani coefficient; exam mein aam naam derivative."
+    },
+    {
+     "id": "f22",
+     "item": "p002-i5",
+     "kind": "word",
+     "term": "rate of change",
+     "fact": "Rate of change of position with respect to time: gaadi isi raftaar se chale toh har second mein position kitni badlegi."
+    },
+    {
+     "id": "f23",
+     "item": "p002-i6",
+     "kind": "book",
+     "term": "centred at t = 4 s",
+     "fact": "Velocity graph se bhi nikalti hai: t = 4 s (point P) par; Δt = 2 s centred at t = 4 s lo; P₁P₂ ka slope 3 s se 5 s ki average velocity hai."
+    },
+    {
+     "id": "f24",
+     "item": "p002-i6",
+     "kind": "word",
+     "term": "centred at t = 4 s",
+     "fact": "Interval ka beech 4 s par: dono taraf barabar samay, 3 s se 5 s; 4 s uska midpoint."
+    },
+    {
+     "id": "f25",
+     "item": "p002-i6",
+     "kind": "base",
+     "term": "position-time graph",
+     "fact": "Position-time graph: leti axis par time t, khadi par position x (do axes wala Cartesian graph); har pal ka ek hi point; points jodne se curve."
+    },
+    {
+     "id": "f26",
+     "item": "p002-i6",
+     "kind": "word",
+     "term": "secant",
+     "fact": "Chord ya secant: curve ke do points ko jodne wali seedhi rekha; uska slope un do palon ke beech ki average velocity."
+    },
+    {
+     "id": "f27",
+     "item": "p002-i6",
+     "kind": "extra",
+     "term": "",
+     "fact": "Rekha neeche gire toh Δx minus, slope minus, velocity minus: ulti disha."
+    },
+    {
+     "id": "f28",
+     "item": "p002-i6",
+     "kind": "extra",
+     "term": "graph scale",
+     "fact": "Slope units se naapo; graph scale badalne par kaagaz ka kona badalta hai, velocity nahi."
+    },
+    {
+     "id": "f29",
+     "item": "p002-i7",
+     "kind": "book",
+     "term": "",
+     "fact": "Figure: position-time graph, t 2 se 6 s, x 0 se 20 m; curve aage aur tez chadhta hai; P (t = 4 s), P₁ (3 s), P₂ (5 s), Q₁ (3.5 s), Q₂ (4.5 s); chords tangent ki taraf; t = 4 s par velocity us pal tangent ka slope."
+    },
+    {
+     "id": "f30",
+     "item": "p002-i7",
+     "kind": "word",
+     "term": "slope",
+     "fact": "Slope = rise ÷ run: seedhi rekha kitna upar chadhe ÷ kitna aage badhe; position-time graph par Δx/Δt = velocity, m s⁻¹ mein (straight-line slope)."
+    },
+    {
+     "id": "f31",
+     "item": "p002-i7",
+     "kind": "word",
+     "term": "tangent",
+     "fact": "Tangent: curve ko ek point par bas chhoone wali, wahan curve ki hi disha wali seedhi rekha; zoom karne par curve usi jaisa dikhta hai."
+    },
+    {
+     "id": "f32",
+     "item": "p002-i7",
+     "kind": "label",
+     "term": "x(m)",
+     "fact": "Khadi axis: position x, metre mein; nishaan 0, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20; teer upar, yaani upar jaane par x badhta hai."
+    },
+    {
+     "id": "f33",
+     "item": "p002-i7",
+     "kind": "label",
+     "term": "t(s)",
+     "fact": "Leti axis: time t, second mein; nishaan 2 se 6 s tak har 0.5 s par; teer daayein, yaani daayein jaane par t badhta hai."
+    },
+    {
+     "id": "f34",
+     "item": "p002-i7",
+     "kind": "label",
+     "term": "P",
+     "fact": "P: t = 4 s par curve ka point, jahan ki velocity chahiye."
+    },
+    {
+     "id": "f35",
+     "item": "p002-i7",
+     "kind": "label",
+     "term": "P₁",
+     "fact": "P₁: t = 3 s par curve ka point; 2 s interval ka pehla sira."
+    },
+    {
+     "id": "f36",
+     "item": "p002-i7",
+     "kind": "label",
+     "term": "P₂",
+     "fact": "P₂: t = 5 s par; 2 s interval ka doosra sira."
+    },
+    {
+     "id": "f37",
+     "item": "p002-i7",
+     "kind": "label",
+     "term": "Q₁",
+     "fact": "Q₁: t = 3.5 s par; 1 s ke chhote interval ka pehla sira."
+    },
+    {
+     "id": "f38",
+     "item": "p002-i7",
+     "kind": "label",
+     "term": "Q₂",
+     "fact": "Q₂: t = 4.5 s par; 1 s interval ka doosra sira."
+    },
+    {
+     "id": "f39",
+     "item": "p002-i7",
+     "kind": "label",
+     "term": "T₁",
+     "fact": "T₁: P se guzarti tangent ka neeche-baayein hissa."
+    },
+    {
+     "id": "f40",
+     "item": "p002-i7",
+     "kind": "label",
+     "term": "T₂",
+     "fact": "T₂: tangent ka upar-daayein hissa."
+    },
+    {
+     "id": "f41",
+     "item": "p002-i7",
+     "kind": "extra",
+     "term": "curve",
+     "fact": "Curve gaadi ka raasta nahi; gaadi seedhi sadak par; ek pal mein ek hi jagah, isliye har t par ek hi point."
+    },
+    {
+     "id": "f42",
+     "item": "p002-i18",
+     "kind": "book",
+     "term": "",
+     "fact": "Δt ko 2 s se 1 s karo: P₁P₂ ban jaati hai Q₁Q₂, jiska slope 3.5 s se 4.5 s ki average velocity hai; Δt → 0 ki limit mein P₁P₂ point P par tangent ban jaati hai, aur t = 4 s par velocity us tangent ka slope hai; yeh prakriya graph par dikhana mushkil hai."
+    },
+    {
+     "id": "f43",
+     "item": "p002-i18",
+     "kind": "extra",
+     "term": "zoom",
+     "fact": "Dharti gol, par uspar khade hokar zameen seedhi lagti hai; curve ko P ke paas zoom karo toh woh seedhi rekha (tangent) jaisa dikhta hai."
+    },
+    {
+     "id": "f44",
+     "item": "p002-i19",
+     "kind": "book",
+     "term": "numerical method",
+     "fact": "Numerical method se limit ka matlab saaf hota hai: x = 0.08 t³; Δt = 2.0, 1.0, 0.5, 0.1 aur 0.01 s, sab centred at t = 4.0 s; t₁ = t − Δt/2, t₂ = t + Δt/2."
+    },
+    {
+     "id": "f45",
+     "item": "p002-i19",
+     "kind": "word",
+     "term": "numerical method",
+     "fact": "Numerical method: ek ke baad ek chhote interval lekar numbers se nateeja nikaalna aur dekhna ki woh kahan tikta hai."
+    },
+    {
+     "id": "f46",
+     "item": "p002-i19",
+     "kind": "base",
+     "term": "t³ (cube)",
+     "fact": "Cubic function evaluating: t³ = t × t × t, t ka cube; x = 0.08 t³ mein t rakho, cube karo, 0.08 se guna (t = 2 s par 0.64 m)."
+    },
+    {
+     "id": "f47",
+     "item": "p002-i19",
+     "kind": "base",
+     "term": "car ki position",
+     "fact": "Gaadi seedhi sadak par; x = 0.08 t³ (x metre mein, t second mein); gaadi tez hoti ja rahi hai."
+    },
+    {
+     "id": "f48",
+     "item": "p002-i20",
+     "kind": "book",
+     "term": "",
+     "fact": "Table: t = 4 s par Δx/Δt ki limiting value; columns Δt (s), t₁ (s), t₂ (s), x(t₁) (m), x(t₂) (m), Δx (m), Δx/Δt (m s⁻¹)."
+    },
+    {
+     "id": "f49",
+     "item": "p002-i20",
+     "kind": "book",
+     "term": "",
+     "fact": "Rows: Δt 2.0 → 3.0, 5.0, 2.16, 10.0, 7.84, 3.92; Δt 1.0 → 3.5, 4.5, 3.43, 7.29, 3.86, 3.86; Δt 0.5 → 3.75, 4.25, 4.21875, 6.14125, 1.9225, 3.845."
+    },
+    {
+     "id": "f50",
+     "item": "p002-i20",
+     "kind": "book",
+     "term": "",
+     "fact": "Rows: Δt 0.1 → 3.95, 4.05, 4.93039, 5.31441, 0.38402, 3.8402; Δt 0.01 → 3.995, 4.005, 5.100824, 5.139224, 0.0384, 3.8400."
+    },
+    {
+     "id": "f51",
+     "item": "p002-i20",
+     "kind": "word",
+     "term": "Δx",
+     "fact": "Δx: position ka badlaav, baad ki position minus pehle ki; table mein x(t₂) − x(t₁)."
+    },
+    {
+     "id": "f52",
+     "item": "p002-i20",
+     "kind": "base",
+     "term": "table ka column aur row",
+     "fact": "Table columns and units: har column apni unit ke saath (s, m, m s⁻¹); har row ek Δt."
+    },
+    {
+     "id": "f53",
+     "item": "p002-i20",
+     "kind": "base",
+     "term": "",
+     "fact": "Har row ka hisaab: subtraction se Δx = x(t₂) − x(t₁), phir division se Δx/Δt (decimal arithmetic)."
+    },
+    {
+     "id": "f54",
+     "item": "p002-i20",
+     "kind": "base",
+     "term": "rounding",
+     "fact": "Rounding: lambe decimal ko kam ankon tak chhota likhna; 0.01 s wali row ka poora average 3.840002, table mein 3.8400."
+    },
+    {
+     "id": "f55",
+     "item": "p003-i1",
+     "kind": "book",
+     "term": "",
+     "fact": "Chautha-paanchva column: x(t₁) = 0.08 t₁³ aur x(t₂) = 0.08 t₂³; chhatha: Δx = x(t₂) − x(t₁); aakhri: Δx/Δt, pehle column ke Δt ki average velocity."
+    },
+    {
+     "id": "f56",
+     "item": "p003-i2",
+     "kind": "book",
+     "term": "limiting value",
+     "fact": "Δt ko 2.0 s se 0.010 s tak ghataane par average velocity limiting value 3.84 m s⁻¹ ki taraf jaati hai; yahi t = 4.0 s par velocity, yaani dx/dt; isi tarah har pal ki velocity nikal sakti hai."
+    },
+    {
+     "id": "f57",
+     "item": "p003-i2",
+     "kind": "word",
+     "term": "limiting value",
+     "fact": "Limiting value: Δt ko zero ki taraf le jaate hue ratio jis maan ke paas pahunchta hai."
+    },
+    {
+     "id": "f58",
+     "item": "p003-i2",
+     "kind": "extra",
+     "term": "",
+     "fact": "Δt = 0.001 s par average 3.84000002 m s⁻¹ (is centred interval par average = 3.84 + 0.02 Δt²): har asli Δt par thoda upar; theek 3.84 sirf limit."
+    },
+    {
+     "id": "f59",
+     "item": "p003-i2",
+     "kind": "extra",
+     "term": "km/h",
+     "fact": "3.84 m s⁻¹ lagbhag 13.8 km/h: abhi chal padi gaadi ke liye theek jawab."
+    },
+    {
+     "id": "f60",
+     "item": "p003-i3",
+     "kind": "book",
+     "term": "",
+     "fact": "Graphical method hamesha aasaan nahi: graph dhyan se banana aur chhote hote Δt par average velocity nikaalni padti hai; positions ka data ya poora formula ho toh aasaan: data se Δx/Δt ki limit (table jaisa), formula par differential calculus se dx/dt."
+    },
+    {
+     "id": "f61",
+     "item": "p003-i3",
+     "kind": "word",
+     "term": "differential calculus",
+     "fact": "Differential calculus: maths ka woh hissa jo kisi function ki ek pal par badalne ki rate nikaalna sikhata hai."
+    },
+    {
+     "id": "f62",
+     "item": "p003-i3",
+     "kind": "base",
+     "term": "derivative aur constant",
+     "fact": "Derivative of a constant = 0; tⁿ ka derivative n tⁿ⁻¹ (derivative of t² = 2t, t³ ka 3t²); t² wala limit se: ((t + Δt)² − t²)/Δt = 2t + Δt, jo Δt → 0 par 2t; derivative as a limiting slope."
+    },
+    {
+     "id": "f63",
+     "item": "p003-i3",
+     "kind": "extra",
+     "term": "",
+     "fact": "Gaadi par: x = 0.08 t³ se v = 0.24 t²; t = 4 s par 0.24 × 16 = 3.84 m s⁻¹, table jaisa hi."
+    },
+    {
+     "id": "f64",
+     "item": "p003-i3",
+     "kind": "base",
+     "term": "formula aur data",
+     "fact": "Position as a function of time: x(t), har t ke liye ek x; position function ka poora formula."
+    },
+    {
+     "id": "f65",
+     "item": "p003-i4",
+     "kind": "book",
+     "term": "",
+     "fact": "Sawaal: x = a + bt², a = 8.5 m, b = 2.5 m s⁻², t second mein; t = 0 s aur t = 2.0 s par velocity, aur t = 2.0 s se 4.0 s ki average velocity?"
+    },
+    {
+     "id": "f66",
+     "item": "p003-i5",
+     "kind": "book",
+     "term": "",
+     "fact": "v = dx/dt = d/dt(a + bt²) = 2bt = 5.0 t m s⁻¹; t = 0 s par v = 0 m s⁻¹, t = 2.0 s par v = 10 m s⁻¹."
+    },
+    {
+     "id": "f67",
+     "item": "p003-i5",
+     "kind": "word",
+     "term": "a",
+     "fact": "a: t = 0 par cheez ki position batane wala constant, 8.5 m; uska derivative zero."
+    },
+    {
+     "id": "f68",
+     "item": "p003-i5",
+     "kind": "word",
+     "term": "b",
+     "fact": "b: t² ke saath laga constant, 2.5 m s⁻²; tay karta hai ki position kitni tezi se badhti hai."
+    },
+    {
+     "id": "f69",
+     "item": "p003-i5",
+     "kind": "base",
+     "term": "",
+     "fact": "Substitution into x(t): t ki jagah number rakhna; units of position and time; difference of endpoint positions."
+    },
+    {
+     "id": "f70",
+     "item": "p003-i6",
+     "kind": "book",
+     "term": "",
+     "fact": "Average velocity = [x(4.0) − x(2.0)]/(4.0 − 2.0) = (a + 16b − a − 4b)/2.0 = 6.0 × b = 6.0 × 2.5 = 15 m s⁻¹."
+    },
+    {
+     "id": "f71",
+     "item": "p003-i6",
+     "kind": "extra",
+     "term": "",
+     "fact": "Jaanch: v(4.0) = 20 m s⁻¹; 2.0 se 4.0 s velocity 10 se 20 tak lagaataar badhi, isliye average 15 beech mein; a kat jaata hai."
+    },
+    {
+     "id": "f72",
+     "item": "p003-i7",
+     "kind": "book",
+     "term": "uniform motion",
+     "fact": "Uniform motion mein har instant par velocity, average velocity ke barabar hoti hai."
+    },
+    {
+     "id": "f73",
+     "item": "p003-i7",
+     "kind": "word",
+     "term": "uniform motion",
+     "fact": "Uniform motion: seedhi line par barabar samay mein barabar displacement; position-time graph seedhi rekha."
+    },
+    {
+     "id": "f74",
+     "item": "p003-i8",
+     "kind": "book",
+     "term": "instantaneous speed",
+     "fact": "Instantaneous speed, ya sirf speed, velocity ka magnitude hai; +24.0 m s⁻¹ aur −24.0 m s⁻¹, dono ki speed 24.0 m s⁻¹."
+    },
+    {
+     "id": "f75",
+     "item": "p003-i8",
+     "kind": "word",
+     "term": "magnitude",
+     "fact": "Magnitude: sign (disha) hata kar sirf maan, absolute value; |−24.0| = 24.0; signed velocity along an axis ka bina sign wala number."
+    },
+    {
+     "id": "f76",
+     "item": "p003-i8",
+     "kind": "word",
+     "term": "instantaneous speed",
+     "fact": "Instantaneous speed: ek pal ki speed, |v|; kabhi negative nahi; speed zero toh velocity zero."
+    },
+    {
+     "id": "f77",
+     "item": "p003-i8",
+     "kind": "extra",
+     "term": "speedometer (reverse gear)",
+     "fact": "Speedometer speed dikhata hai, disha nahi; reverse gear mein bhi minus nahi; 24.0 m s⁻¹ lagbhag 86 km/h."
+    },
+    {
+     "id": "f78",
+     "item": "p003-i9",
+     "kind": "book",
+     "term": "",
+     "fact": "Finite interval mein average speed, average velocity ke magnitude se zyada ya barabar; par ek instant par instantaneous speed, instantaneous velocity ke magnitude ke barabar."
+    },
+    {
+     "id": "f79",
+     "item": "p003-i9",
+     "kind": "word",
+     "term": "finite interval",
+     "fact": "Finite interval: ek pal nahi, shuru aur ant ke beech kuch na kuch samay."
+    },
+    {
+     "id": "f80",
+     "item": "p003-i9",
+     "kind": "word",
+     "term": "average speed",
+     "fact": "Average speed = kul path length ÷ kul samay."
+    },
+    {
+     "id": "f81",
+     "item": "p003-i9",
+     "kind": "extra",
+     "term": "",
+     "fact": "Ghar se 300 m door dukaan aur wapas, 600 s: average speed 1 m s⁻¹, average velocity 0; dono barabar tab, jab cheez bina mude ek disha mein chale."
+    },
+    {
+     "id": "f82",
+     "item": "p003-i10",
+     "kind": "book",
+     "term": "",
+     "fact": "Kyon? Pal ke aaspaas bahut chhote interval mein cheez mud nahi paati, toh path length = displacement ka magnitude; dono ratio ki limit barabar; mudne ke pal par dono zero."
+    },
+    {
+     "id": "f83",
+     "item": "p003-i10",
+     "kind": "base",
+     "term": "",
+     "fact": "Instantaneous speed aur velocity dono limit se, yaani derivative as a local rate; i9 wali finite-interval comparison ek pal par barabari ban jaati hai."
+    },
+    {
+     "id": "f84",
+     "item": "p002-i20",
+     "kind": "label",
+     "term": "Δt (s)",
+     "fact": "Pehla column: interval ki lambaai Δt, second mein; har row ka ek Δt: 2.0, 1.0, 0.5, 0.1, 0.01."
+    },
+    {
+     "id": "f85",
+     "item": "p002-i20",
+     "kind": "label",
+     "term": "t₁",
+     "fact": "Doosra column: interval ka shuru, t₁ = t − Δt/2, second mein."
+    },
+    {
+     "id": "f86",
+     "item": "p002-i20",
+     "kind": "label",
+     "term": "t₂",
+     "fact": "Teesra column: interval ka ant, t₂ = t + Δt/2, second mein."
+    },
+    {
+     "id": "f87",
+     "item": "p002-i20",
+     "kind": "label",
+     "term": "s⁻¹",
+     "fact": "Aakhri column ki unit m s⁻¹: Δx/Δt, metre per second."
+    }
+   ],
+   "points": [
+    {
+     "id": "2.2-k1",
+     "kind": "recall",
+     "teaches": [],
+     "recalls": [],
+     "says": [
+      "Pichhli film mein humne dekha ki motion kya hai: samay ke saath position ka badalna.",
+      "Sote hue bhi hamare phephdon mein hawa aati-jaati hai, aur Dharti apni dhuri par ghoomti rehti hai.",
+      "Humne yeh bhi dekha ki chalti cheez ko ek point maan sakte hain. Shart itni hai ki uska size uske chale raaste ke saamne bahut chhota ho.",
+      "Yaad rakhein: is chapter mein hum motion ko bas describe karenge. Yaani cheez kab kahan thi, aur kitni tezi se jagah badal rahi thi.",
+      "Aage hum dekhenge ki is 'kitni tezi' ko ek pal par naapne mein ek gehri paheli chhupi hai.",
+      "Socho, ek pal mein na samay beetta hai, na gaadi aage khisakti hai; toh us ek pal ki velocity kaise nikle?"
+     ],
+     "roles": [
+      "known",
+      "known",
+      "known",
+      "known",
+      "link",
+      "ask"
+     ],
+     "uses": [],
+     "terms": [],
+     "screen": "Pichhli film ki jhalak: sota hua bachcha aur uske phephdon mein aati-jaati hawa, apni dhuri par ghoomti Dharti; door se dikhti train ek bindu jaisi; 'Yaad rakhein' card: kab kahan, kitni tezi; phir seedhi sadak par chalti gaadi ek pal par thami hui, aur sawaal: ek pal ki velocity kaise?",
+     "outside_book": "Pichhli heading (2.1) ka recap.",
+     "prepares": [],
+     "answer": "",
+     "watch_out": ""
+    },
+    {
+     "id": "2.2-k2",
+     "kind": "explain",
+     "teaches": [],
+     "recalls": [],
+     "says": [
+      "Is paheli tak pahunchne se pehle teen cheezein pakki kar lo: position, displacement aur average velocity.",
+      "Ek seedhi sadak socho, jiske kinare ek bijli ka khamba khada hai.",
+      "Hum khambe se naapna shuru karte hain; is shuruaati nishaan ko origin kehte hain, aur O likhte hain.",
+      "Ab sadak ko ek number line samjho, jise x-axis kehte hain: khambe se daayein positive, baayein negative.",
+      "Socho, gaadi khambe se daayein 20 m par hai, toh x = +20 m. Baayein 20 m par ho, toh x = −20 m.",
+      "Sign isliye zaroori hai, kyunki seedhi line par do hi dishaayein hain, aur plus-minus unhe alag pehchaante hain.",
+      "Ab gaadi 20 m se chalkar 50 m par pahunchi; uski position 30 m badli.",
+      "Position ke is badlaav ko hum displacement kehte hain: baad ki position minus pehle ki position, yaani Δx = x₂ − x₁.",
+      "Yeh Δ Greek akshar delta hai, jiska matlab hai 'kitna badla'. Isi tarah Δt = t₂ − t₁ batata hai ki kitna samay beeta, jise time interval kehte hain.",
+      "Agar gaadi 50 m se wapas 30 m par aaye, toh Δx = 30 − 50 = −20 m. Minus batata hai ki gaadi baayein, yaani origin ki taraf, chali.",
+      "Ab poora safar dekho: gaadi 20 m se 50 m gayi, phir wapas 30 m par aayi.",
+      "Usne kul 30 + 20 = 50 m sadak naapi; is kul chali gayi lambaai ko path length kehte hain.",
+      "Par poore safar ka displacement sirf pehli aur aakhri jagah dekhta hai: 30 − 20 = +10 m.",
+      "Isliye path length kabhi negative nahi hoti, aur safar mein ghatti bhi nahi. Par displacement plus, minus ya zero, kuch bhi ho sakta hai.",
+      "Aksar path length ko hi distance kehte hain. Par kahin-kahin bina sign wale displacement ko bhi distance keh dete hain, isliye hum saaf naam lenge: path length aur displacement.",
+      "Lambaai hum metre mein naapte hain aur samay second mein; yahi inki SI unit hai."
+     ],
+     "roles": [
+      "link",
+      "picture",
+      "term",
+      "plain",
+      "fact",
+      "why",
+      "plain",
+      "term",
+      "term",
+      "fact",
+      "plain",
+      "term",
+      "fact",
+      "why",
+      "fact",
+      "fact"
+     ],
+     "uses": [
+      "f5",
+      "f6",
+      "f7",
+      "f8",
+      "f51"
+     ],
+     "terms": [
+      {
+       "term": "displacement",
+       "meaning": "position ka badlaav: baad ki position minus pehle ki position, sign ke saath"
+      },
+      {
+       "term": "Δx",
+       "meaning": "x ka badlaav, x₂ − x₁; Δ (delta) yaani 'kitna badla'"
+      },
+      {
+       "term": "path length",
+       "meaning": "safar mein kul chali gayi lambaai; kabhi negative nahi"
+      }
+     ],
+     "screen": "Seedhi sadak, kinare bijli ka khamba (O); sadak par x-axis ki number line, daayein +, baayein −; gaadi +20 m aur −20 m par; gaadi 20 m se 50 m, teer 'Δx = +30 m'; bada Δ = delta, 'kitna badla'; Δt = t₂ − t₁; 50 m se 30 m, 'Δx = −20 m'; safar 20 → 50 → 30: path length 50 m, displacement +10 m; units ke card: metre, second.",
+     "outside_book": "Position, origin, x-axis par sign, displacement aur path length: is edition mein yeh hissa hata diya gaya hai, par 2.2 ki pehli line hi inpar khadi hai aur Exercises 2.4, 2.9, 2.12 inhe maangte hain (NIYAM S-11). 'Distance' ke do istemaal (path length, aur Exercise 2.9 ka 'magnitude of displacement (sometimes called distance)') isliye saaf kiye.",
+     "prepares": [
+      "p012-i14",
+      "p013-i2",
+      "p013-i18"
+     ],
+     "answer": "",
+     "watch_out": ""
+    },
+    {
+     "id": "2.2-k3",
+     "kind": "explain",
+     "teaches": [
+      "p002-i2"
+     ],
+     "recalls": [],
+     "says": [
+      "Pichhli classes mein aapne speed ko doori ÷ samay ki tarah padha hai.",
+      "Velocity mein hum doori ki jagah displacement lete hain, taaki tezi ke saath disha bhi pata chale.",
+      "Toh displacement ko lage hue samay se bhaag do, yaani Δx/Δt; isi ko average velocity kehte hain.",
+      "Iski SI unit metre per second hai, aur ise m s⁻¹ likhte hain; s⁻¹ ka matlab hi 'per second' hai.",
+      "Ab ek safar socho: do shehar seedhi highway par 200 km door hain, aur gaadi ko 4 ghante lage.",
+      "Toh average velocity nikli 200 km ÷ 4 h = 50 km/h.",
+      "Par kya gaadi ke speedometer ki sui poore raaste 50 par hi tiki rahi?",
+      "Nahi, sui poore raaste 50 par nahi tiki: signal par woh 0 par thi, highway par 80, aur bheed mein 30.",
+      "Average velocity poore interval ka ek hi number deti hai; beech ke palon mein kya hua, woh hamein nahi dikhta.",
+      "Police ki speed gun bhi safar ka average nahi poochti; woh us pal ki tezi naapti hai, jab gaadi uske saamne thi.",
+      "Ab ek pal t ki baat karo: us pal cheez kitni tezi se, kis disha mein chal rahi hai. Is velocity ko instantaneous velocity kehte hain; instant yaani pal.",
+      "Ise chhote mein sirf velocity kehte hain aur v likhte hain; aage hum 'velocity' kahein, toh matlab yahi ek pal wali velocity.",
+      "Par wahi paheli phir saamne hai: ek pal mein Δt zero hai, toh yeh v nikle kaise?"
+     ],
+     "roles": [
+      "known",
+      "plain",
+      "term",
+      "fact",
+      "picture",
+      "plain",
+      "ask",
+      "answer",
+      "why",
+      "plain",
+      "term",
+      "fact",
+      "link"
+     ],
+     "uses": [
+      "f1",
+      "f2",
+      "f3",
+      "f4",
+      "f9",
+      "f10",
+      "f11"
+     ],
+     "terms": [
+      {
+       "term": "average velocity",
+       "meaning": "displacement ÷ lage hue samay, Δx/Δt: poore interval ka ek hisaab"
+      },
+      {
+       "term": "m s⁻¹",
+       "meaning": "metre per second; s⁻¹ yaani 'per second'"
+      },
+      {
+       "term": "instantaneous velocity",
+       "meaning": "ek pal par cheez kitni tezi se aur kis disha mein chal rahi hai; chhote mein velocity, v"
+      }
+     ],
+     "screen": "Pichhli classes ki yaad: speed = doori ÷ samay; velocity: 'Δx/Δt = average velocity'; unit m s⁻¹ = metre per second; do shehar, 200 km ki seedhi highway, ghadi par 4 ghante, '50 km/h'; speedometer ki sui 0, 80, 30 par jhoolti; police ki speed gun ek pal par; 'instant = pal', v; sawaal: Δt = 0?",
+     "outside_book": "Average velocity = Δx/Δt aur m s⁻¹: is edition mein hata hua hissa (NIYAM S-11), jis par 2.2 ki pehli line khadi hai. Safar, speedometer aur police ki speed gun ki misaal.",
+     "prepares": [
+      "p012-i13"
+     ],
+     "answer": "",
+     "watch_out": ""
+    },
+    {
+     "id": "2.2-k4",
+     "kind": "analogy",
+     "teaches": [],
+     "recalls": [],
+     "says": [
+      "Is paheli ko kholne ke liye ek tarkeeb socho. Sadak ke kinare ek camera hai, jo chalti gaadi ki do photo kheenchta hai.",
+      "Pehli click 3 second par hoti hai aur doosri 5 second par; dono photo mein gaadi alag jagah dikhti hai.",
+      "Do photo ke beech gaadi jitna khiski, woh Δx hai; aur do click ke beech ka gap Δt hai.",
+      "Toh Δx ÷ Δt un 2 second ki average velocity hai. Par beech mein gaadi ne kya kiya, yeh do photo hamein nahi batati.",
+      "Toh beech ka haal zyada saaf kaise dikhe?",
+      "Beech ka haal saaf dikhane ke liye dono click ko 4 second ki taraf paas laao. Pehle 3.5 aur 4.5 second par, phir 3.9 aur 4.1 second par.",
+      "Gap jitna chhota, gaadi ko beech mein raftaar badalne ka mauka utna kam. Isliye average us pal ki asli tezi ke utna paas aata hai.",
+      "Dekho, ek had ke baad gap aur chhota karo, tab bhi number lagbhag nahi badalta.",
+      "Wahi tika hua number 4 second wale pal ki velocity hai, aur aaj ki poori baat ki chaabi yahi hai."
+     ],
+     "roles": [
+      "picture",
+      "picture",
+      "plain",
+      "plain",
+      "ask",
+      "answer",
+      "why",
+      "plain",
+      "fact"
+     ],
+     "uses": [
+      "f3"
+     ],
+     "terms": [],
+     "screen": "Sadak ke kinare camera; 3 s aur 5 s ki do photo saath-saath, gaadi do jagah; photo ke beech khiskaav 'Δx', click ke beech gap 'Δt'; click 3.5–4.5 s, phir 3.9–4.1 s par paas aate hue; neeche ek number jo badalte-badalte tik jaata hai; '4 s ki velocity'.",
+     "outside_book": "Camera ke do click ki misaal (plan ka 'camera ka time-window chhota karna' idea).",
+     "prepares": [],
+     "answer": "Ek photo = ek pal ki position; do click ka gap = Δt; do photo ke beech gaadi ka khiskaav = Δx; khiskaav ÷ gap = average velocity; click ko paas laana = Δt ko chhota karna; tika hua number = us pal ki instantaneous velocity.",
+     "watch_out": "Asli camera ke do click kabhi ek pal par nahi aa sakte, aur ek photo bhi thode samay mein banti hai; limit mein Δt ko zero rakha nahi jaata, sirf dekha jaata hai ki chhote hote Δt par number kis maan ki taraf jaata hai. Agar gaadi ki raftaar jhatke se badle (jaise takkar), toh us pal number tik bhi nahi sakta."
+    },
+    {
+     "id": "2.2-k5",
+     "kind": "explain",
+     "teaches": [
+      "p002-i3"
+     ],
+     "recalls": [],
+     "says": [
+      "Aksar hum sochte hain ki bas Δt ko zero rakh do, kaam ho gaya. Par tab Δx bhi zero ho jaata hai, aur 0/0 ka koi matlab nahi.",
+      "Yahi paheli lagbhag dhai hazaar saal pehle Yunani vichaarak Zeno ne poochi thi. Udta teer har pal ek hi jagah tika hota hai, toh woh chalta kab hai?",
+      "Teer chalta kaise hai, is paheli ka pakka jawab calculus ne diya. Calculus ko lagbhag 350 saal pehle Newton aur Leibniz ne alag-alag banaya.",
+      "Calculus kehta hai: Δt ko zero mat banao, bas zero ki taraf le jao. Phir dekho ki Δx/Δt kis maan ke paas pahunchta hai.",
+      "Bilkul camera ke click ki tarah: gap chhota, aur chhota, par kabhi bilkul zero nahi.",
+      "Jis maan ke paas yeh ratio pahunchta jaata hai, use limit kehte hain. Limit yaani woh maan, jiske hum lagaataar paas jaate hain.",
+      "Aur Δt ko hum zero ke jitna chaaho utna paas le ja sakte hain. Aise Δt ko infinitesimally small kehte hain; infinitesimal yaani behisaab chhota.",
+      "Ab poori baat ek line mein: kisi pal ki velocity, us pal ke aaspaas ki average velocity ki limit hai. Yeh limit tab li jaati hai, jab time interval Δt infinitesimally small ho jaata hai.",
+      "Yeh tarkeeb isliye kaam karti hai, kyunki hum 0/0 kabhi karte hi nahi. Har baar ek asli, chhota Δt lete hain, aur dekhte hain ki jawab kahan ja raha hai. Isliye Zeno ka teer ek pal mein khisakta nahi, phir bhi us pal uski velocity zero nahi hoti."
+     ],
+     "roles": [
+      "galat",
+      "fact",
+      "answer",
+      "plain",
+      "picture",
+      "term",
+      "term",
+      "fact",
+      "why"
+     ],
+     "uses": [
+      "f12",
+      "f13",
+      "f14",
+      "f15",
+      "f16"
+     ],
+     "terms": [
+      {
+       "term": "limit",
+       "meaning": "woh maan jiske hum lagaataar paas jaate hain, jab Δt zero ki taraf jaata hai (par zero nahi hota)"
+      },
+      {
+       "term": "infinitesimally small",
+       "meaning": "itna chhota ki zero ke jitna chaaho utna paas; infinitesimal yaani behisaab chhota"
+      }
+     ],
+     "screen": "'Δt = 0?' rakhte hi 'Δx = 0' aur '0/0 = ?' par kaata nishaan; Zeno aur udta teer, har pal ek jagah thama; Newton aur Leibniz ke chehre, beech mein 'calculus'; Δt ki patti chhoti hoti hui (1, 0.1, 0.01 ...), zero ki taraf teer jo zero ko chhoota nahi; ratio ek maan ki taraf badhta, 'limit'; 'infinitesimally small'; definition ka card.",
+     "outside_book": "Δt = 0 par 0/0 ka galat raasta; Zeno ki udte teer wali paheli (lagbhag 2,500 saal pehle) aur Newton–Leibniz ka calculus (lagbhag 350 saal pehle).",
+     "prepares": [],
+     "answer": "",
+     "watch_out": ""
+    },
+    {
+     "id": "2.2-k6",
+     "kind": "explain",
+     "teaches": [
+      "p002-i4",
+      "p002-i5"
+     ],
+     "recalls": [],
+     "says": [
+      "Ab is limit ko likhna seekhte hain, kyunki exam mein yahi likhawat aati hai.",
+      "Hum likhte hain: v = lim Δt→0 Δx/Δt. Aur padhte hain: v barabar limit, Δt tends to zero, Δx by Δt.",
+      "lim ke neeche ka Δt→0 batata hai ki Δt zero ki taraf ja raha hai. Aur jo ratio uske daayein hai, hum usi ki limit le rahe hain.",
+      "Calculus ki bhasha mein isi limit ko chhote mein dx/dt likhte hain, aur padhte hain 'dee x by dee t'.",
+      "Toh dx/dt koi naya hisaab nahi hai; yeh wahi limit hai, bas chhote naam se.",
+      "Hum dx/dt ko x ka t ke saath differential coefficient kehte hain, aur exam mein iska aam naam derivative hai.",
+      "Naam ka raaz yeh hai: bahut chhote samay dt mein x ka chhota badlaav dx, lagbhag (dx/dt) × dt hota hai. dt ke saath laga yeh gunak, yaani coefficient, hi differential coefficient hai.",
+      "Iska arth hai us pal position ke badalne ki dar; ise rate of change of position with respect to time kehte hain.",
+      "Rate isliye, kyunki yeh batata hai ki har second mein position kitni badlegi, agar gaadi isi raftaar se chalti rahe."
+     ],
+     "roles": [
+      "known",
+      "fact",
+      "plain",
+      "term",
+      "plain",
+      "term",
+      "why",
+      "term",
+      "why"
+     ],
+     "uses": [
+      "f17",
+      "f18",
+      "f19",
+      "f20",
+      "f21",
+      "f22"
+     ],
+     "terms": [
+      {
+       "term": "dx/dt",
+       "meaning": "'dee x by dee t': Δx/Δt ki limit jab Δt → 0; us pal ki velocity"
+      },
+      {
+       "term": "differential coefficient",
+       "meaning": "x ka t ke saath dx/dt; chhote dt ke saath lagne wala gunak, kyunki dx ≈ (dx/dt) × dt"
+      },
+      {
+       "term": "derivative",
+       "meaning": "dx/dt ka exam wala aam naam"
+      },
+      {
+       "term": "rate of change",
+       "meaning": "kisi pal par ek cheez doosri ke saath kis dar se badal rahi hai; yahan position, time ke saath"
+      }
+     ],
+     "screen": "Equation bade akshar mein: v = lim(Δt→0) Δx/Δt, har hissa tab chamke jab bola jaaye; 'lim' ke neeche 'Δt→0' aur daayein ratio; phir '= dx/dt' ke saath 'dee x by dee t'; 'differential coefficient' aur 'derivative'; chhota dt aur chhota dx = (dx/dt) × dt; 'rate of change of position with respect to time'.",
+     "outside_book": "Exam ka naam 'derivative'; 'differential coefficient' naam ka arth (dx ≈ (dx/dt) × dt).",
+     "prepares": [],
+     "answer": "",
+     "watch_out": ""
+    },
+    {
+     "id": "2.2-k7",
+     "kind": "overview",
+     "teaches": [],
+     "recalls": [],
+     "says": [
+      "Ab asli sawaal: yeh limit nikalte kaise hain?",
+      "Limit nikalte hain do raaston se: graphically, yaani graph se, aur numerically, yaani numbers ki table se.",
+      "Dono raaston mein chaar kadam ek jaise hain.",
+      "Pehla, woh pal chuno jiski velocity chahiye; doosra, us pal ke dono taraf barabar interval lekar average velocity nikalo.",
+      "Teesra, interval ko chhota karte jao; chautha, dekho ki average velocity kis maan par tikti hai.",
+      "Yeh wahi camera ke click paas laana hai, bas ek baar graph par aur ek baar numbers mein."
+     ],
+     "roles": [
+      "ask",
+      "answer",
+      "plain",
+      "plain",
+      "plain",
+      "picture"
+     ],
+     "uses": [
+      "f24"
+     ],
+     "terms": [],
+     "screen": "Do raaston ke nishaan: 'graphically' (graph) aur 'numerically' (table); chaar kadam ek-ek karke: 1 pal chuno, 2 dono taraf barabar interval aur average velocity, 3 interval chhota, 4 tikta hua maan; camera ke click paas aate hue.",
+     "outside_book": "",
+     "prepares": [],
+     "answer": "",
+     "watch_out": ""
+    },
+    {
+     "id": "2.2-k8",
+     "kind": "explain",
+     "teaches": [
+      "p002-i6"
+     ],
+     "recalls": [],
+     "says": [
+      "Pehle graph wala raasta lete hain: ek gaadi seedhi sadak par chal rahi hai, aur hum uska position-time graph banate hain.",
+      "Hum har pal gaadi ki position naapte hain, aur graph par ek point lagate hain. Time leti axis par, position khadi par.",
+      "In points ko jodo, toh ek curve banta hai.",
+      "Ab slope yaad karo: koi seedhi rekha aage badhne ke mukable kitna upar chadhti hai.",
+      "Jaise pahaadi sadak par aap 100 m aage chalo aur 10 m upar chadho, toh uska slope 10 ÷ 100 hai.",
+      "Position-time graph par upar chadhna Δx hai aur aage badhna Δt; isliye kisi rekha ka slope Δx/Δt hai, yaani average velocity.",
+      "Slope ko axes ki units se naapo: Δx metre mein, Δt second mein, toh slope m s⁻¹ mein aata hai.",
+      "Kaagaz par rekha ka kona mat naapo: graph ka scale badlo toh kona badal jaata hai, par velocity wahi rehti hai.",
+      "Aur rekha neeche gire, toh Δx minus, slope minus, yaani velocity minus: gaadi ulti disha mein chal rahi hai.",
+      "Ab hamein t = 4 s par velocity chahiye, aur graph par us pal ka point P hai.",
+      "Δt = 2 s ka aisa interval lo, jiske theek beech mein 4 s ho, yaani 3 s se 5 s tak. Ise kehte hain interval centred at t = 4 s.",
+      "3 s par curve ka point P₁ hai aur 5 s par P₂, aur in dono ko jodne wali seedhi rekha P₁P₂ hai.",
+      "Curve ke do points ko jodne wali aisi rekha ko chord, ya secant, kehte hain.",
+      "Toh P₁P₂ ka slope 3 s se 5 s ki average velocity hai, 4 s ki velocity nahi."
+     ],
+     "roles": [
+      "link",
+      "plain",
+      "plain",
+      "known",
+      "picture",
+      "why",
+      "fact",
+      "fact",
+      "plain",
+      "plain",
+      "term",
+      "fact",
+      "term",
+      "fact"
+     ],
+     "uses": [
+      "f23",
+      "f24",
+      "f25",
+      "f26",
+      "f27",
+      "f28",
+      "f30"
+     ],
+     "terms": [
+      {
+       "term": "slope",
+       "meaning": "rise ÷ run: rekha kitna upar chadhe ÷ kitna aage badhe; position-time graph par Δx/Δt, yaani velocity"
+      },
+      {
+       "term": "centred at t = 4 s",
+       "meaning": "aisa interval jiske theek beech mein 4 s ho: dono taraf barabar samay"
+      },
+      {
+       "term": "secant",
+       "meaning": "chord: curve ke do points ko jodne wali seedhi rekha"
+      }
+     ],
+     "screen": "Seedhi sadak par gaadi aur saath mein khaali graph: leti axis time, khadi axis position; har pal ek point, phir jud kar curve; pahaadi sadak: 100 m aage, 10 m upar, 'slope = 10/100'; graph par Δx upar aur Δt aage, 'slope = Δx/Δt = average velocity'; units m aur s, 'm s⁻¹'; ek hi rekha do alag scale par, kona alag par velocity wahi; neeche girti rekha, 'slope minus'; t = 4 s par P; 3 s se 5 s ki patti, beech mein 4 s; P₁, P₂ aur unhe jodti rekha P₁P₂ ('chord / secant').",
+     "outside_book": "Slope = rise ÷ run aur pahaadi sadak; slope units se naapna, kaagaz ka kona nahi (jaanch ka trap: axes ki units slope ka arth tay karti hain); neeche girti rekha = negative velocity; chord/secant naam.",
+     "prepares": [
+      "p012-i3"
+     ],
+     "answer": "",
+     "watch_out": ""
+    },
+    {
+     "id": "2.2-k9",
+     "kind": "figure",
+     "teaches": [
+      "p002-i7"
+     ],
+     "recalls": [],
+     "says": [
+      "Chalo, is figure mein ek-ek hissa par chalte hue samajhte hain.",
+      "Khadi axis x(m) hai: position x, metre mein, 0 se 20 m tak, har 2 m par ek nishaan.",
+      "Leti axis t(s) hai: time t, second mein, 2 s se 6 s tak, har aadhe second par nishaan.",
+      "Dono axes ke sire par teer hain: upar jaane par x badhta hai, aur daayein jaane par t.",
+      "Beech ka curve gaadi ki position batata hai. Aage jaakar yeh aur tezi se chadhta hai, kyunki gaadi tez hoti ja rahi hai.",
+      "Aksar log is curve ko gaadi ka raasta samajh lete hain, par aisa nahi hai. Gaadi seedhi sadak par hi hai; curve sirf batata hai ki kis pal gaadi kahan thi.",
+      "Isliye har t ke upar curve ka ek hi point hai, kyunki ek pal mein gaadi ek hi jagah ho sakti hai.",
+      "Yeh P hai: 4 s wale pal par curve ka point, jahan ki velocity hum dhoondh rahe hain.",
+      "Dekho, yeh P₁ hai, t = 3 s par, aur yeh P₂, t = 5 s par: 2 s wale interval ke do sire.",
+      "Yeh Q₁ hai, t = 3.5 s par, aur yeh Q₂, t = 4.5 s par: 1 s wale chhote interval ke do sire.",
+      "Aur P se ek seedhi rekha guzarti hai, jo curve ko P par bas chhooti hai. T₁ uska neeche-baayein hissa hai, aur T₂ upar-daayein.",
+      "Aisi rekha, jo curve ko ek point par bas chhooti hai aur wahan curve ki hi disha mein hoti hai, tangent kehlati hai.",
+      "Is figure ki seekh ek line mein: t = 4 s par velocity, us pal tangent ka slope hai."
+     ],
+     "roles": [
+      "link",
+      "fact",
+      "fact",
+      "fact",
+      "plain",
+      "galat",
+      "fact",
+      "fact",
+      "fact",
+      "fact",
+      "fact",
+      "term",
+      "fact"
+     ],
+     "uses": [
+      "f29",
+      "f31",
+      "f32",
+      "f33",
+      "f34",
+      "f35",
+      "f36",
+      "f37",
+      "f38",
+      "f39",
+      "f40",
+      "f41"
+     ],
+     "terms": [
+      {
+       "term": "tangent",
+       "meaning": "curve ko ek point par bas chhoone wali, wahan curve ki hi disha wali seedhi rekha"
+      }
+     ],
+     "screen": "BIE ka apna position-time graph, har hissa tabhi jab line uska naam le: khadi axis x(m) 0–20 m, leti axis t(s) 2–6 s, axes ke sire par teer; curve jo aage tez chadhta hai; saath mein seedhi sadak par gaadi jo sirf aage khisakti hai (curve raasta nahi); ek t par ek hi point; P (4 s), P₁ (3 s), P₂ (5 s), Q₁ (3.5 s), Q₂ (4.5 s); P par tangent, uske sire T₁ aur T₂; aakhir mein 'velocity = tangent ka slope'.",
+     "outside_book": "Curve gaadi ka raasta nahi aur ek t par ek hi point (Exercises 2.12, 2.13 ke liye).",
+     "prepares": [
+      "p012-i3",
+      "p012-i14",
+      "p013-i18",
+      "p013-i19"
+     ],
+     "answer": "",
+     "watch_out": ""
+    },
+    {
+     "id": "2.2-k10",
+     "kind": "explain",
+     "teaches": [
+      "p002-i18"
+     ],
+     "recalls": [],
+     "says": [
+      "Abhi humne dekha ki P₁P₂ ka slope 3 s se 5 s ki average velocity deta hai.",
+      "Ab Δt ko 2 s se ghataakar 1 s karo: hamara interval ban jaata hai 3.5 s se 4.5 s. Ab P₁P₂ ki jagah rekha Q₁Q₂ aa jaati hai.",
+      "Q₁Q₂ ka slope 3.5 s se 4.5 s ki average velocity hai, aur yeh rekha P₁P₂ se thodi kam jhuki hai.",
+      "Yeh camera ke click paas laane jaisa hai: click paas aaye, toh rekha ke dono sire bhi P ki taraf khisak aaye.",
+      "Δt ko aur chhota karte jao. Dono sire P se chipakte jaate hain, aur rekha curve ko P par bas chhoone lagti hai.",
+      "Limit mein, jab Δt → 0, rekha P₁P₂ point P par curve ka tangent ban jaati hai. Aur t = 4 s par velocity usi tangent ka slope hai.",
+      "Ise aise bhi samjho: Dharti gol hai, par uspar khade hokar hamein zameen seedhi lagti hai. Kyunki hum uska bahut chhota hissa hi dekhte hain.",
+      "Waise hi curve ko P ke paas zoom karte jao. Ek had ke baad woh seedhi rekha jaisa dikhne lagta hai, aur wahi rekha tangent hai.",
+      "Isliye ek point par slope ka matlab tangent ka slope hai, chord ka nahi. Chord toh do points ke beech ka average hi deta hai.",
+      "Par graph par limit ki yeh prakriya dikhana mushkil hai. Rekhaayein itni paas aa jaati hain ki aankh farq nahi pakad paati.",
+      "Isliye ab doosra raasta dekhte hain, numbers wala, jahan limit ka matlab saaf dikhta hai."
+     ],
+     "roles": [
+      "known",
+      "plain",
+      "fact",
+      "picture",
+      "plain",
+      "fact",
+      "picture",
+      "plain",
+      "why",
+      "fact",
+      "link"
+     ],
+     "uses": [
+      "f42",
+      "f43"
+     ],
+     "terms": [],
+     "screen": "Wahi graph: chord P₁P₂; phir Q₁Q₂, thodi kam jhuki; chords ke sire P ki taraf khisakte hue, saath mein camera ke click paas aate; aakhir mein chord P par tangent T₁T₂ ban jaati hai; chhota drishya: gol Dharti par khada insaan, pairon ke neeche seedhi lagti zameen; curve par P ke paas zoom, curve seedha hota dikhe; 'ek point par slope = tangent ka slope'; rekhaayein itni paas ki farq na dikhe.",
+     "outside_book": "Gol Dharti aur zoom ki misaal; 'slope at a point = tangent, chord nahi' (jaanch ka trap).",
+     "prepares": [],
+     "answer": "",
+     "watch_out": ""
+    },
+    {
+     "id": "2.2-k11",
+     "kind": "example",
+     "teaches": [
+      "p002-i19",
+      "p002-i20",
+      "p003-i1"
+     ],
+     "recalls": [],
+     "says": [
+      "Is gaadi ki position ka formula hai x = 0.08 t³, jahan x metre mein aur t second mein hai.",
+      "Yahan t³ yaani t × t × t, t ka cube. Jaise t = 2 s par x = 0.08 × 8 = 0.64 m.",
+      "Ek ke baad ek chhote interval lekar numbers se nateeja dekhne ke is tareeke ko numerical method kehte hain.",
+      "Ab t = 4.0 s ke dono taraf barabar interval lo: Δt = 2.0 s, 1.0 s, 0.5 s, 0.1 s aur 0.01 s.",
+      "Har interval t₁ = t − Δt/2 par shuru hota hai, aur t₂ = t + Δt/2 par khatam hota hai.",
+      "Chalo, ab is table ko column-dar-column bharte hain.",
+      "Pehle column ka naam Δt (s) hai, yaani second mein Δt; doosre aur teesre mein t₁ aur t₂ hain.",
+      "Chauthe aur paanchve column mein unki positions hain: x(t₁) = 0.08 t₁³ aur x(t₂) = 0.08 t₂³.",
+      "Chhathe mein Δx = x(t₂) − x(t₁) hai, aur saatve mein Δx/Δt, yaani us interval ki average velocity.",
+      "Pehli row dekho: Δt = 2.0 s, toh t₁ = 3.0 s aur t₂ = 5.0 s. Ab x(t₁) = 0.08 × 27 = 2.16 m. Aur x(t₂) = 0.08 × 125 = 10.0 m.",
+      "Toh Δx = 10.0 − 2.16 = 7.84 m, aur Δx/Δt = 7.84 ÷ 2.0 = 3.92 m s⁻¹.",
+      "Doosri row mein Δt = 1.0 s hai, toh t₁ = 3.5 s aur t₂ = 4.5 s. Positions 3.43 m aur 7.29 m hain, Δx = 3.86 m, aur Δt = 1 hone se average velocity bhi 3.86 m s⁻¹.",
+      "Ab teesri row dekho: Δt = 0.5 s. 3.75 s par gaadi 4.21875 m par hai, aur 4.25 s par 6.14125 m par. Δx = 1.9225 m, aur 0.5 se bhaag dene par 3.845 m s⁻¹.",
+      "Chauthi row mein hamara Δt = 0.1 s hai. Positions 4.93039 m aur 5.31441 m hain, farq 0.38402 m, aur average velocity 3.8402 m s⁻¹.",
+      "Aakhri row mein Δt sirf 0.01 s hai, yaani 3.995 s se 4.005 s. Gaadi 5.100824 m se 5.139224 m tak khiski, toh Δx = 0.0384 m, aur ratio aaya 3.8400 m s⁻¹.",
+      "Har row mein hum wahi do kaam karte hain: subtraction se Δx, phir Δt se division; bas Δt har baar chhota hota gaya."
+     ],
+     "roles": [
+      "plain",
+      "plain",
+      "term",
+      "plain",
+      "fact",
+      "link",
+      "fact",
+      "fact",
+      "fact",
+      "fact",
+      "fact",
+      "fact",
+      "fact",
+      "fact",
+      "fact",
+      "why"
+     ],
+     "uses": [
+      "f44",
+      "f45",
+      "f46",
+      "f47",
+      "f48",
+      "f49",
+      "f50",
+      "f52",
+      "f53",
+      "f55",
+      "f84",
+      "f85",
+      "f86",
+      "f87"
+     ],
+     "terms": [
+      {
+       "term": "numerical method",
+       "meaning": "ek ke baad ek chhote interval lekar numbers se nateeja nikaalna aur dekhna ki woh kahan tikta hai"
+      }
+     ],
+     "screen": "Formula x = 0.08 t³ aur t³ = t × t × t; BIE ki apni table, khaali, column-dar-column bharti hui: Δt (s), t₁ (s), t₂ (s), x(t₁) (m), x(t₂) (m), Δx (m), Δx/Δt (m s⁻¹); pehli row ka hisaab khul kar: 0.08 × 27 = 2.16, 0.08 × 125 = 10.0, 10.0 − 2.16 = 7.84, 7.84 ÷ 2.0 = 3.92; phir baaki chaar rows ek-ek karke; graph par saath-saath har row ki chord P ki taraf khisakti.",
+     "outside_book": "t³ ka arth aur t = 2 s ka chhota hisaab; table ke har column aur row ka hisaab khol kar.",
+     "prepares": [],
+     "answer": "",
+     "watch_out": ""
+    },
+    {
+     "id": "2.2-k12",
+     "kind": "checkpoint",
+     "teaches": [],
+     "recalls": [],
+     "says": [
+      "Ruko, pehle khud socho. Aakhri column ke number 3.92, 3.86, 3.845, 3.8402, 3.8400 kis maan ki taraf ja rahe hain? Aur Δt = 0.001 s ki agli row mein, kya theek wahi maan aayega?",
+      "Aapne socha hoga ki yeh number 3.84 ki taraf ja rahe hain, aur yeh bilkul sahi hai.",
+      "Par Δt = 0.001 s par average velocity 3.84000002 m s⁻¹ aati hai: 3.84 ke aur paas, phir bhi theek 3.84 nahi.",
+      "Is gaadi ke liye har asli Δt par average thoda sa upar hi rehta hai; theek 3.84 sirf limit mein milta hai."
+     ],
+     "roles": [
+      "ask",
+      "answer",
+      "answer",
+      "why"
+     ],
+     "uses": [
+      "f58"
+     ],
+     "terms": [],
+     "screen": "Ruko ka nishaan aur chhoti ghadi; aakhri column ke number ek ke neeche ek; 3 second ka thehraav; phir number line par 3.84 ke paas sikudti chhalaangein; '0.001 s → 3.84000002'; 3.84 par ek nishaan jise number chhoote nahi, bas paas aate hain.",
+     "outside_book": "Δt = 0.001 s ki agli row (3.84000002 m s⁻¹), x = 0.08 t³ se hisaab: centred interval par average = 3.84 + 0.02 Δt².",
+     "prepares": [],
+     "answer": "Aakhri column ke number 3.84 m s⁻¹ ki taraf ja rahe hain; Δt = 0.001 s par average 3.84000002 m s⁻¹ hoga; koi bhi asli Δt theek 3.84 nahi deta, theek 3.84 sirf limit hai.",
+     "watch_out": "Galat soch: 'Δt = 0.01 s wali row ka 3.8400 hi theek us pal ki velocity hai', ya 'Δt = 0 rakh do'. Is gaadi ke centred interval par average = 3.84 + 0.02 Δt², jo har asli Δt par 3.84 se upar hai; Δt = 0 par 0/0 banta hai; velocity in averages ki limit hai."
+    },
+    {
+     "id": "2.2-k13",
+     "kind": "explain",
+     "teaches": [
+      "p003-i2"
+     ],
+     "recalls": [],
+     "says": [
+      "Table ne dikhaya ki Δt 2.0 s se ghatkar 0.010 s tak aaya. Saath hi average velocity 3.84 m s⁻¹ ke paas pahunchti gayi.",
+      "Camera ke click jitne paas aaye, number utna hi 3.84 par jamta gaya.",
+      "Is tike hue maan ko limiting value kehte hain: woh maan jiske paas ratio pahunchta hai, jab Δt zero ki taraf jaata hai.",
+      "Toh t = 4.0 s par gaadi ki velocity 3.84 m s⁻¹ hai, aur yahi us pal dx/dt ka maan hai.",
+      "Dhyan do, aakhri row ka 3.8400 bhi 0.01 s ka ek average hi hai. Poore ankon tak nikaalo toh yeh 3.840002 aata hai; table mein ise round karke chhota kar diya gaya hai.",
+      "Kya 3.84 m s⁻¹ ka jawab theek lagta hai?",
+      "Haan, 3.84 m s⁻¹ theek lagta hai: yeh lagbhag 13.8 km/h hai, jaise abhi-abhi chal padi gaadi ki raftaar.",
+      "Isi tarah aap kisi bhi pal ke liye aisi table banakar gaadi ki us pal ki velocity nikaal sakte ho."
+     ],
+     "roles": [
+      "known",
+      "picture",
+      "term",
+      "fact",
+      "plain",
+      "ask",
+      "answer",
+      "fact"
+     ],
+     "uses": [
+      "f54",
+      "f56",
+      "f57",
+      "f59"
+     ],
+     "terms": [
+      {
+       "term": "limiting value",
+       "meaning": "woh maan jiske paas Δx/Δt pahunchta hai jab Δt zero ki taraf jaata hai"
+      }
+     ],
+     "screen": "Table ka aakhri column chamakta: 3.92 → 3.86 → 3.845 → 3.8402 → 3.8400, aur 3.84 par tikta teer; camera ke click paas; 'limiting value = 3.84 m s⁻¹ = dx/dt, t = 4.0 s par'; 3.8400 ke neeche chhota card '3.840002, round karke'; speedometer jaisi sui lagbhag 13.8 km/h par.",
+     "outside_book": "3.8400 ka poora maan 3.840002 (rounding); 3.84 m s⁻¹ lagbhag 13.8 km/h, jawab ki jaanch.",
+     "prepares": [],
+     "answer": "",
+     "watch_out": ""
+    },
+    {
+     "id": "2.2-k14",
+     "kind": "explain",
+     "teaches": [
+      "p003-i3"
+     ],
+     "recalls": [],
+     "says": [
+      "Graph wala raasta har baar aasaan nahi hota. Graph bahut dhyan se banana padta hai, aur har chhote Δt par average velocity nikaalni padti hai.",
+      "Kaam tab aasaan hota hai jab hamare paas alag-alag pal ki positions ka data ho, ya position ka poora formula.",
+      "Data ho, toh table ki tarah chhote hote Δt par Δx/Δt nikaalo, aur dekho woh kahan tikta hai.",
+      "Formula ho, toh seedha dx/dt nikaal lo; is kaam ko differential calculus kehte hain. Yeh maths ka woh hissa hai, jo kisi pal par badalne ki rate nikaalna sikhata hai.",
+      "Iske do chhote niyam yaad rakho. Pehla, kisi constant ka derivative zero hai, kyunki jo badalta hi nahi, uske badalne ki rate zero hai.",
+      "Doosra, tⁿ ka derivative n tⁿ⁻¹ hota hai: jaise t² ka 2t, aur t³ ka 3t².",
+      "t² ka 2t kyon?",
+      "Dekho, (t + Δt)² − t² = 2tΔt + (Δt)² hota hai. Ise Δt se bhaag do toh 2t + Δt bachta hai, aur Δt → 0 par yeh 2t ban jaata hai.",
+      "Ab apni gaadi par lagao: x = 0.08 t³, toh v = dx/dt = 0.08 × 3t² = 0.24 t².",
+      "t = 4 s par v = 0.24 × 16 = 3.84 m s⁻¹, theek wahi jo table ne dikhaya tha.",
+      "Yaani formula koi jaadu nahi hai; woh wahi limit hai, jo pehle se nikaal kar rakh di gayi.",
+      "Yeh niyam aap aage maths mein vistaar se padhoge; abhi ke liye bas itna jaan lo."
+     ],
+     "roles": [
+      "plain",
+      "plain",
+      "fact",
+      "term",
+      "known",
+      "plain",
+      "ask",
+      "why",
+      "fact",
+      "fact",
+      "why",
+      "link"
+     ],
+     "uses": [
+      "f60",
+      "f61",
+      "f62",
+      "f63",
+      "f64"
+     ],
+     "terms": [
+      {
+       "term": "differential calculus",
+       "meaning": "maths ka woh hissa jo kisi function ki ek pal par badalne ki rate nikaalna sikhata hai"
+      }
+     ],
+     "screen": "Haath se graph banata ek haath, chhote Δt par mushkil; do raaston ke card: 'data → table → limit' aur 'formula → differential calculus → dx/dt'; niyam: constant ka derivative 0; tⁿ → n tⁿ⁻¹, t² → 2t, t³ → 3t²; (t + Δt)² − t² khulta hua, Δt se bhaag, Δt → 0 par 2t; gaadi par: 0.08 t³ → 0.24 t², t = 4 s par 3.84, table ke 3.84 ke saath ek tick.",
+     "outside_book": "Derivative ke do niyam (constant ka 0, tⁿ ka n tⁿ⁻¹) aur t² → 2t ki limit se jaanch; 0.08 t³ → 0.24 t² = 3.84 m s⁻¹ at 4 s. Maths mein yeh Class 11 ke 'Limits and Derivatives' mein aage aata hai.",
+     "prepares": [],
+     "answer": "",
+     "watch_out": ""
+    },
+    {
+     "id": "2.2-k15",
+     "kind": "example",
+     "teaches": [
+      "p003-i4",
+      "p003-i5",
+      "p003-i6"
+     ],
+     "recalls": [],
+     "says": [
+      "Ab ek sawaal poora haath se karte hain. Ek cheez x-axis par chal rahi hai, aur uski position x = a + bt² hai.",
+      "Yahan a = 8.5 m aur b = 2.5 m s⁻² hai, aur time t ko hum second mein naapte hain.",
+      "a batata hai ki t = 0 par cheez kahan thi. b woh constant hai jo t² ke saath juda hai, aur yahi tay karta hai ki position kitni tezi se badhti hai.",
+      "Pehla sawaal: t = 0 s aur t = 2.0 s par is cheez ki velocity kya hai?",
+      "Is cheez ki velocity nikaalne ke liye hum dx/dt lete hain: v = d/dt(a + bt²) = 2bt.",
+      "a ka derivative zero hai, kyunki a constant hai; aur bt² ka derivative 2bt hai, abhi wale niyam se.",
+      "b = 2.5 m s⁻² rakho, toh v = 5.0 t m s⁻¹.",
+      "Toh t = 0 s par v = 0 m s⁻¹, aur t = 2.0 s par v = 5.0 × 2.0 = 10 m s⁻¹.",
+      "Doosra sawaal: 2.0 s se 4.0 s ke beech average velocity kitni hai?",
+      "Average velocity ke liye hamein dono siron ki positions chahiye, 2.0 s aur 4.0 s par.",
+      "x(4.0) = a + 16b aur x(2.0) = a + 4b, toh Δx = 12b, kyunki a kat jaata hai.",
+      "Average velocity = 12b ÷ 2.0 = 6.0 × b = 6.0 × 2.5 = 15 m s⁻¹.",
+      "Kya 15 m s⁻¹ ka jawab theek lagta hai?",
+      "Haan, 15 m s⁻¹ theek lagta hai. 2.0 s par velocity 10 m s⁻¹ thi, aur 4.0 s par 5.0 × 4.0 = 20 m s⁻¹.",
+      "Is beech velocity 10 se 20 tak lagaataar badhti rahi, isliye average inke beech hi aana tha.",
+      "Aur dhyan do, a ka is hisaab mein koi kaam nahi pada: shuruaat ki jagah badalne se velocity nahi badalti."
+     ],
+     "roles": [
+      "plain",
+      "fact",
+      "plain",
+      "ask",
+      "answer",
+      "why",
+      "fact",
+      "fact",
+      "ask",
+      "answer",
+      "fact",
+      "fact",
+      "ask",
+      "answer",
+      "why",
+      "plain"
+     ],
+     "uses": [
+      "f65",
+      "f66",
+      "f67",
+      "f68",
+      "f69",
+      "f70",
+      "f71"
+     ],
+     "terms": [],
+     "screen": "Sawaal ka card: x = a + bt², a = 8.5 m, b = 2.5 m s⁻²; x-axis par chalti cheez, t = 0 par 8.5 m par; v = d/dt(a + bt²) = 2bt, a wala hissa mit-ta hua; v = 5.0 t; t = 0 par 0, t = 2.0 s par 10 m s⁻¹; x(4.0) = a + 16b, x(2.0) = a + 4b, Δx = 12b; 12b ÷ 2.0 = 15 m s⁻¹; velocity ki seedhi line 10 se 20 tak, beech mein 15; shuruaati jagah khiskaane par bhi velocity wahi.",
+     "outside_book": "Jawab ki jaanch: v(4.0) = 20 m s⁻¹, isliye average 15 m s⁻¹ beech mein; a ka kat jaana.",
+     "prepares": [],
+     "answer": "",
+     "watch_out": ""
+    },
+    {
+     "id": "2.2-k16",
+     "kind": "explain",
+     "teaches": [
+      "p003-i7"
+     ],
+     "recalls": [],
+     "says": [
+      "Ab ek khaas haalat socho: gaadi har second theek 10 m aage badhti hai, na kam na zyada.",
+      "Seedhi line par barabar samay mein barabar displacement wale motion ko uniform motion kehte hain.",
+      "Iska position-time graph ek seedhi rekha hota hai, kyunki har second x utna hi badhta hai.",
+      "Dekho, seedhi rekha par chord aur tangent ek hi rekha hain. Isliye kisi bhi interval ka slope wahi hai, jo kisi bhi pal ka.",
+      "Toh uniform motion mein har pal ki velocity, average velocity ke barabar hoti hai; yahan dono 10 m s⁻¹ hain.",
+      "Par jab velocity badalti hai, jaise hamari pehli gaadi mein, tab yeh dono alag nikalte hain."
+     ],
+     "roles": [
+      "known",
+      "term",
+      "plain",
+      "why",
+      "fact",
+      "plain"
+     ],
+     "uses": [
+      "f72",
+      "f73"
+     ],
+     "terms": [
+      {
+       "term": "uniform motion",
+       "meaning": "seedhi line par barabar samay mein barabar displacement; position-time graph seedhi rekha"
+      }
+     ],
+     "screen": "Seedhi sadak par gaadi, har second ek barabar kadam (10 m) ke nishaan; position-time graph seedhi rekha; us par chord aur tangent ek-doosre par chadhe, ek hi rekha; 'v = average velocity = 10 m s⁻¹'; paas mein pehli gaadi ka mudta curve jahan dono alag.",
+     "outside_book": "",
+     "prepares": [],
+     "answer": "",
+     "watch_out": ""
+    },
+    {
+     "id": "2.2-k17",
+     "kind": "explain",
+     "teaches": [
+      "p003-i8"
+     ],
+     "recalls": [],
+     "says": [
+      "Velocity mein do baatein hoti hain: kitni tezi, aur kis disha.",
+      "Seedhi line par disha sign se aati hai: plus yaani positive x ki taraf, aur minus yaani ulti taraf.",
+      "Ab hum sign hata dete hain aur sirf number rakhte hain; is number ko velocity ka magnitude kehte hain.",
+      "Instantaneous speed, ya sirf speed, velocity ka magnitude hai.",
+      "Jaise +24.0 m s⁻¹ aur −24.0 m s⁻¹, dono ki speed 24.0 m s⁻¹ hai.",
+      "Socho do gaadiyan ulti dishaon mein 24.0 m s⁻¹ se ja rahi hain; dono ke speedometer lagbhag 86 km/h dikhayenge.",
+      "Isiliye reverse gear mein bhi speedometer minus nahi dikhata; woh speed batata hai, disha nahi.",
+      "Toh speed kabhi negative nahi hoti, jabki velocity plus, minus ya zero kuch bhi ho sakti hai.",
+      "Aur agar kisi pal speed zero hai, toh us pal velocity bhi zero hai. Jiska magnitude zero ho, woh khud bhi zero hota hai."
+     ],
+     "roles": [
+      "known",
+      "plain",
+      "term",
+      "term",
+      "fact",
+      "picture",
+      "plain",
+      "fact",
+      "fact"
+     ],
+     "uses": [
+      "f74",
+      "f75",
+      "f76",
+      "f77"
+     ],
+     "terms": [
+      {
+       "term": "magnitude",
+       "meaning": "sign (disha) hata kar bacha sirf maan; |−24.0| = 24.0"
+      },
+      {
+       "term": "instantaneous speed",
+       "meaning": "ek pal ki speed, velocity ka magnitude |v|; chhote mein speed"
+      }
+     ],
+     "screen": "Velocity ka teer: lambaai = tezi, sir = disha; x-axis par + aur −; sign hatate hi '|v| = magnitude'; '+24.0' aur '−24.0' dono se '24.0 m s⁻¹'; ulti dishaon mein do gaadiyan, dono speedometer lagbhag 86 km/h par; reverse gear mein bhi sui plus mein; 'speed kabhi minus nahi'; 'speed 0 → v = 0'.",
+     "outside_book": "Speedometer reverse mein bhi plus dikhata hai; 24.0 m s⁻¹ lagbhag 86 km/h; speed 0 to v = 0 (Exercises 2.7, 2.12 ke liye).",
+     "prepares": [
+      "p012-i17",
+      "p013-i18"
+     ],
+     "answer": "",
+     "watch_out": ""
+    },
+    {
+     "id": "2.2-k18",
+     "kind": "explain",
+     "teaches": [
+      "p003-i9",
+      "p003-i10"
+     ],
+     "recalls": [],
+     "says": [
+      "Yaad karo, path length kul chali gayi lambaai hai, aur displacement sirf shuru se ant tak ka badlaav.",
+      "Kul path length ko kul samay se bhaag do, toh hamein average speed milti hai.",
+      "Socho aap ghar se 300 m door dukaan gaye, aur wapas ghar aa gaye. Poore safar mein 10 minute, yaani 600 s, lage.",
+      "Aapki path length 600 m hai, toh average speed 600 m ÷ 600 s = 1 m s⁻¹ hai.",
+      "Par aap wahin laut aaye, isliye displacement zero hai, aur average velocity bhi zero.",
+      "Isliye kisi finite interval mein average speed, average velocity ke magnitude se kam nahi hoti: ya zyada hoti hai, ya barabar.",
+      "Wajah yeh hai ki path length kabhi displacement ke magnitude se chhoti nahi ho sakti. Seedha jaana sabse chhota raasta hai, aur laut-pher sirf path length badhata hai.",
+      "Dono barabar tabhi hote hain, jab cheez us interval mein bina mude ek hi disha mein chale.",
+      "Par ek pal par aisa koi farq nahi: wahan instantaneous speed, instantaneous velocity ke magnitude ke barabar hi hoti hai.",
+      "Ruko, pehle khud socho: averages mein farq hota hai, toh ek pal par kyon nahi?",
+      "Aapne socha hoga ki ek pal ke aaspaas itne chhote samay mein cheez mud hi nahi paati, aur yahi asli wajah hai.",
+      "Speed aur velocity dono limit se nikalti hain, jab Δt zero ki taraf jaata hai. Itne chhote interval mein path length aur displacement ka magnitude barabar ho jaate hain, isliye unki limit bhi barabar hai.",
+      "Aur jis pal cheez mudti hai, us pal speed aur velocity dono zero hoti hain. Toh wahan bhi dono barabar hain.",
+      "Isliye ek pal par speed = |v|; |v| yaani v ka magnitude, sign hata kar."
+     ],
+     "roles": [
+      "known",
+      "term",
+      "picture",
+      "fact",
+      "fact",
+      "fact",
+      "why",
+      "plain",
+      "fact",
+      "ask",
+      "answer",
+      "why",
+      "fact",
+      "fact"
+     ],
+     "uses": [
+      "f78",
+      "f79",
+      "f80",
+      "f81",
+      "f82",
+      "f83"
+     ],
+     "terms": [
+      {
+       "term": "average speed",
+       "meaning": "kul path length ÷ kul samay"
+      },
+      {
+       "term": "finite interval",
+       "meaning": "ek pal nahi, shuru aur ant ke beech kuch na kuch samay"
+      }
+     ],
+     "screen": "Ghar aur 300 m door dukaan; jaate aur aate do teer; ghadi par 10 min = 600 s; 'path length 600 m → average speed 1 m s⁻¹'; 'displacement 0 → average velocity 0'; 'average speed ≥ |average velocity|'; seedhe aur laut-pher wale raaste ki tulna; ruko ka nishaan aur sawaal; ek pal ke aaspaas zoom, itna chhota interval ki mudne ki jagah nahi; mudne wale pal par v = 0; 'speed = |v|'.",
+     "outside_book": "Average speed ki definition (is edition ke body mein hata hua hissa, NIYAM S-11; Exercise 2.9 yahi definition deta hai); ghar–dukaan ki misaal; mudne ke pal par v = 0; book ke 'Why so?' ka jawab.",
+     "prepares": [
+      "p013-i2",
+      "p013-i3",
+      "p013-i17"
+     ],
+     "answer": "",
+     "watch_out": ""
+    },
+    {
+     "id": "2.2-k19",
+     "kind": "retell",
+     "teaches": [],
+     "recalls": [],
+     "says": [
+      "Ab poori baat ek saath. Kisi pal ki velocity chahiye, toh us pal ke dono taraf barabar, chhota interval lo.",
+      "Us interval ki average velocity Δx/Δt nikalo; graph par yeh chord ka slope hai.",
+      "Phir interval ko chhota karte jao. Chord ghoomkar tangent ban jaati hai, aur table ke number ek maan par tik jaate hain.",
+      "Wahi tika hua maan, yaani limit, us pal ki velocity v = dx/dt hai, aur uska magnitude us pal ki speed.",
+      "Toh shuruaat ka sawaal phir se: jab ek pal mein Δt zero hai, tab velocity kaise nikle?",
+      "Us pal ki velocity aise nikalti hai: Δt ko zero rakhte nahi, zero ki taraf le jaate hain. Phir Δx/Δt jis maan par tikta hai, wahi velocity hai.",
+      "Bilkul camera ke click ki tarah, jo paas aate-aate ek pal ki tezi pakad lete hain.",
+      "Ab ek nayi baat par gaur karo: hamari gaadi ki velocity 4 s par 3.84 m s⁻¹ thi, aur 5 s par 6.0 m s⁻¹. Yaani velocity khud bhi badal rahi thi.",
+      "Toh velocity ke badalne ki tezi ko hum kaise naapenge?",
+      "Velocity ke badalne ki tezi kaise naapte hain, yeh aage hum dekhenge."
+     ],
+     "roles": [
+      "plain",
+      "plain",
+      "plain",
+      "plain",
+      "ask",
+      "answer",
+      "picture",
+      "link",
+      "ask",
+      "link"
+     ],
+     "uses": [],
+     "terms": [],
+     "screen": "Ek ke baad ek chhote drishya: pal ke dono taraf interval; chord ka slope = Δx/Δt; chord ghoomkar tangent, table ke number 3.84 par; 'v = dx/dt', '|v| = speed'; shuruaat ka sawaal phir screen par, thami hui gaadi; camera ke click paas aate; gaadi ki velocity 4 s par 3.84 aur 5 s par 6.0 m s⁻¹ dikhati sui; aakhir mein khula sawaal: velocity ke badalne ki tezi?",
+     "outside_book": "v(5 s) = 0.24 × 25 = 6.0 m s⁻¹ (isi gaadi ke formula se).",
+     "prepares": [],
+     "answer": "",
+     "watch_out": ""
+    }
+   ],
+   "bridge": "Jab velocity khud badalti rahe, toh uske badalne ki tezi kaise naapein, yeh aage hum dekhenge."
+  }
+ ]
+}
