@@ -1,0 +1,105 @@
+{
+  "cost": {
+    "cap": {
+      "by_section_inr": {},
+      "calls_allowed": 0,
+      "calls_refused": 0,
+      "cap_inr": 1.0,
+      "spent_inr": 0.0,
+      "spent_usd": 0.0,
+      "stop_reason": null,
+      "stopped": false,
+      "usd_inr": 94.59
+    },
+    "inr_per_page": 0.0,
+    "note": "Ledger cost is an estimate: exact token counts times the dated price table in bie/model_gateway/live/pricing.py (plus the AICredits 10% markup), converted at usd_inr. It is not the bill. Write the provider dashboard amount for this run into real_bill_inr (and docs/roadmap/COST_LOG.md) to compare.",
+    "pages": 14,
+    "real_bill_inr": null,
+    "sections": {},
+    "subscription": null,
+    "total_inr": 0.0,
+    "total_usd": 0,
+    "usd_inr": 94.59
+  },
+  "error": "The book reads as school (6% long words, 1.0% very long) but the course setting says NEET, class 11-12 (the course setting says 'neet'). Ask Navin which level to teach at, then run with --level <id> --trust-level.",
+  "estimate": {
+    "maker_billing": "subscription",
+    "measured_share_inr": 0.0,
+    "pages": 14,
+    "price_scale": 0.0,
+    "reviewer_billing": "subscription",
+    "sections": {
+      "connect": {
+        "basis": "measured",
+        "inr": 0.0,
+        "inr_per_page": 0.0,
+        "source": "run 39627682253 maker + run 39617164262 reviewer share"
+      },
+      "understand": {
+        "basis": "measured",
+        "inr": 0.0,
+        "inr_per_page": 0.0,
+        "source": "run 39620281561, 14 pages"
+      }
+    },
+    "total_inr": 0.0,
+    "usd_inr": 94.59
+  },
+  "fake": false,
+  "ledger_calls": 0,
+  "ledger_cost_usd": 0,
+  "level": {
+    "band": "school",
+    "disagreement": "The book reads as school (6% long words, 1.0% very long) but the course setting says NEET, class 11-12 (the course setting says 'neet'). Ask Navin which level to teach at, then run with --level <id> --trust-level.",
+    "evidence": {
+      "long_share": 0.0579,
+      "reason": "6% long words, 1.0% very long",
+      "sentence_words": 14.9,
+      "setting": "the course setting says 'neet'",
+      "very_long_share": 0.0104,
+      "words": 4632
+    },
+    "profile": "neet_11_12",
+    "source": "setting"
+  },
+  "maker": "codex",
+  "models": {
+    "codex": "gpt-6.1-sol",
+    "codex-checker": "gpt-6.1-sol"
+  },
+  "plan_usage_after": {
+    "codex": {
+      "rateLimitResetCredits.availableCount": 1,
+      "rateLimits.planType": "prolite",
+      "rateLimits.primary.resetsAt": 1798339957,
+      "rateLimits.primary.usedPercent": 17,
+      "rateLimits.primary.windowDurationMins": 10080,
+      "rateLimitsByLimitId.codex.planType": "prolite",
+      "rateLimitsByLimitId.codex.primary.resetsAt": 1798339957,
+      "rateLimitsByLimitId.codex.primary.usedPercent": 17,
+      "rateLimitsByLimitId.codex.primary.windowDurationMins": 10080
+    },
+    "codex-checker": {
+      "rateLimitResetCredits.availableCount": 1,
+      "rateLimits.planType": "prolite",
+      "rateLimits.primary.resetsAt": 1798339957,
+      "rateLimits.primary.usedPercent": 17,
+      "rateLimits.primary.windowDurationMins": 10080,
+      "rateLimitsByLimitId.codex.planType": "prolite",
+      "rateLimitsByLimitId.codex.primary.resetsAt": 1798339957,
+      "rateLimitsByLimitId.codex.primary.usedPercent": 17,
+      "rateLimitsByLimitId.codex.primary.windowDurationMins": 10080
+    }
+  },
+  "preflight": {
+    "passed": false,
+    "routes": {},
+    "skipped": "stopped: level"
+  },
+  "reviewer": "codex",
+  "reviewer_independence": "same_model_temporary",
+  "reviewer_route": "codex-checker",
+  "rulebook": "aatma@1+canvas_profile@2026-11-03.1+content_types@2026-10-27.1+dikhane_ki_kitaab@2+econ_videos@2026-11-05.1+explanations@2026-10-24.3+level_profiles@2026-10-24.1+places@2026-11-03.1+saanche@2026-11-02.2+simple_hindi@2026-10-28.1+teacher_examples@2026-10-29.1+vision-2026-10-21@2026-10-21.18+visual_grammar@2026-10-31.1+visual_levels@2026-10-26.2+visual_verbs@2026-11-02.3",
+  "section": "understand",
+  "status": "stopped: level"
+}
