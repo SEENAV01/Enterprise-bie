@@ -108,6 +108,19 @@
 .qcard{position:absolute;left:50%;top:3.5%;transform:translateX(-50%);max-width:84%;width:max-content;display:flex;gap:.6em;align-items:center;background:rgba(8,26,33,.92);color:#fff;border:1.5px solid var(--gold);border-radius:12px;padding:.45em .9em;font-weight:650;font-size:clamp(.75rem,calc(1.8cqw*var(--rk,1)),2.4rem);line-height:1.3;box-shadow:0 6px 24px rgba(0,0,0,.35);animation:qin .5s both;pointer-events:none;transition:opacity .6s,transform .6s}
 .qcard b{flex:none;width:1.7em;height:1.7em;border-radius:50%;background:var(--gold);color:#17140a;display:grid;place-items:center;font-weight:800}
 .qcard.gone{animation:qout .55s both}
+/* badle and milao: one molecule becoming another atom by atom; the world steps back behind it (manch) */
+.world img,.world canvas,.world .part{transition:filter .6s}
+.world.manch img,.world.manch canvas,.world.manch .part{filter:brightness(.4) saturate(.55)}
+.bdl-t{font-weight:800;paint-order:stroke;stroke:rgba(6,16,20,.92);stroke-linejoin:round}
+/* socho: the learner's turn, a question whose answer the model works out; the film waits for a tap */
+.socho{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(78%,40em);background:rgba(8,26,33,.96);color:#fff;border:2px solid var(--gold);border-radius:14px;padding:.9em 1.1em;font-size:clamp(.8rem,calc(1.7cqw*var(--rk,1)),2.2rem);line-height:1.35;box-shadow:0 10px 40px rgba(0,0,0,.5);z-index:30;animation:qin .45s both}
+.socho h4{margin:0 0 .6em;font-size:1em;font-weight:750}
+.socho h4:before{content:"? ";color:var(--gold)}
+.socho button{display:block;width:100%;text-align:left;margin:.35em 0;padding:.5em .8em;border-radius:10px;border:1.5px solid rgba(255,255,255,.35);background:rgba(255,255,255,.06);color:#fff;font:inherit;font-weight:650;cursor:pointer}
+.socho button.sahi{border-color:#7fdc9a;background:rgba(80,190,120,.25)}
+.socho button.galat{border-color:#ff8a72;background:rgba(220,90,70,.22)}
+.socho p{margin:.6em 0 0;color:#ffe9a8;font-weight:600}
+.socho small{display:block;margin-top:.5em;opacity:.7;font-size:.8em}
 /* H3: a question the learner thinks about first waits three seconds; a small clock runs out beside it */
 .qclock{flex:none;width:1.5em;height:1.5em;border-radius:50%;background:conic-gradient(var(--gold) var(--a,0deg),rgba(255,255,255,.18) 0);
   -webkit-mask:radial-gradient(circle,transparent 45%,#000 47%);mask:radial-gradient(circle,transparent 45%,#000 47%)}
@@ -744,6 +757,96 @@ function stepReact(ac,t,now){const period=ac.ms+1200;if(t<0)return;const tt=ac.l
     const sx=ac.at[0]+off,x=sx+(o.to[0]-sx)*e,y=ac.at[1]+(o.to[1]-ac.at[1])*e+(u>1?Math.sin(now/350+i)*.2:0);
     let fade=ac.loop&&tt>ac.ms?Math.max(0,1-(tt-ac.ms)/900):1;if(ac.leave&&!ac.loop&&t>ac.ms+ac.leave)fade=Math.max(0,1-(t-ac.ms-ac.leave)/700);
     place(o.g,x,y,(.3+.7*grow)*(o.k||1),u<.5?0:fade);});}
+// badle: one molecule becoming another, atom by atom (bie/brain/molecule_badlaav.py; Navin, 24 December 2026, 08:05:
+// "kya badla, kya bacha, kaise badla"): the atoms both keep stay and are numbered, the group that goes leaves with its
+// name, the group that comes flies in with its name, the bonds change, the name changes; a "to" takes the new molecule
+// to its place (its station). milao: the two side by side, what both keep glowing in both
+function molIds(spec){const at={},bonds=[];for(const q of (spec&&spec.parts)||[]){if(q[0]==='a'&&q[5]!=null)at[q[5]]={el:q[1],x:q[2],y:q[3],r:q[4]};else if(q[0]==='b'&&q[5]!=null)bonds.push({a:q[5],b:q[6],o:q[7]||1});}return{at,bonds};}
+function bdlText(parent,x,y,txt,fs,fill){const e=sv('text',{x:x.toFixed(3),y:y.toFixed(3),'text-anchor':'middle','font-size':fs,fill:fill||'#f6f0de',class:'bdl-t','stroke-width':fs*.22},parent);MK.fill(e,txt);return e;}
+function bdlBuild(b,cx,cy,k,side){const A=molIds(b.a),B=molIds(b.b);
+  const g=sv('g',{transform:`translate(${cx.toFixed(2)} ${cy.toFixed(2)})`},wsvg),inner=sv('g',{transform:'scale('+k+')'},g);pri(g,3);g.style.opacity=0;
+  const halo=sv('g',{},inner),lines=sv('g',{},inner),balls=sv('g',{},inner),marks=sv('g',{},inner);
+  const only=side==='a'?A:side==='b'?B:null,ids=only?Object.keys(only.at):[...new Set([...Object.keys(A.at),...Object.keys(B.at)])],atoms={};
+  for(const id of ids){const a=(side==='b'?null:A.at[id]),z=(side==='a'?null:B.at[id]),src=a||z;if(!src)continue;
+    atoms[id]={a,z,el:src.el,r:src.r,glow:sv('circle',{r:(src.r*1.9).toFixed(3),fill:'#ffd76a',opacity:0,filter:'url(#halo)'},halo),c:sv('circle',{r:src.r,fill:'url(#e-'+src.el+')'},balls)};}
+  const key=(p,q)=>p<q?p+'|'+q:q+'|'+p,bm={};
+  if(side!=='b')for(const x of A.bonds)bm[key(x.a,x.b)]={a:x.a,b:x.b,oa:x.o,ob:0};
+  if(side!=='a')for(const x of B.bonds){const kk=key(x.a,x.b);if(bm[kk])bm[kk].ob=x.o;else bm[kk]={a:x.a,b:x.b,oa:0,ob:x.o};}
+  const bonds=Object.values(bm).filter(x=>atoms[x.a]&&atoms[x.b]).map(x=>Object.assign(x,{l1:sv('line',{stroke:'#dfe7ea','stroke-width':.16,'stroke-linecap':'round'},lines),l2:sv('line',{stroke:'#dfe7ea','stroke-width':.12,'stroke-linecap':'round'},lines)}));
+  return{g,inner,marks,atoms,bonds};}
+function bdlCentre(atoms,ids,which){let x=0,y=0,n=0;for(const id of ids){const p=atoms[id]&&(atoms[id][which]||atoms[id].a||atoms[id].z);if(p){x+=p.x;y+=p.y;n++;}}return n?[x/n,y/n]:[0,0];}
+function bdlLine(B,x){const p=B.atoms[x.a].now,q=B.atoms[x.b].now;if(!p||!q)return;const dx=q.x-p.x,dy=q.y-p.y,L=Math.hypot(dx,dy)||1,nx=-dy/L*.09,ny=dx/L*.09;
+  const two=x.order>=2;x.l1.setAttribute('x1',(p.x+(two?nx:0)).toFixed(3));x.l1.setAttribute('y1',(p.y+(two?ny:0)).toFixed(3));x.l1.setAttribute('x2',(q.x+(two?nx:0)).toFixed(3));x.l1.setAttribute('y2',(q.y+(two?ny:0)).toFixed(3));
+  x.l2.setAttribute('x1',(p.x-nx).toFixed(3));x.l2.setAttribute('y1',(p.y-ny).toFixed(3));x.l2.setAttribute('x2',(q.x-nx).toFixed(3));x.l2.setAttribute('y2',(q.y-ny).toFixed(3));x.l2.style.display=two?'':'none';}
+function bdlNumbers(B,carbons,which){const out=[];(carbons||[]).forEach((id,i)=>{const A=B.atoms[id],p=A&&(A[which]||A.a);if(!p)return;
+  const gr=sv('g',{opacity:0},B.marks);bdlText(gr,p.x,p.y+A.r*.36,String(i+1),A.r*1.05,'#ffe9a8');out.push({gr,id});});return out;}
+function addBadle(b,born,dur){const [cx,cy]=W(b.at[0],b.at[1]),k=MOL_SCALE*(b.size||2.4),ms=Math.max(3800,Math.min(11000,(dur||5)*1000-300));
+  const B=bdlBuild(b,cx,cy,k,null),gone=b.gone||[],came=b.came||[],gi=new Set(gone.flatMap(x=>x.ids)),ci=new Set(came.flatMap(x=>x.ids));
+  // what goes leaves along its own bond, turned a little one way; what comes arrives turned the other way, so the two
+  // never cross; neither leaves the frame (12.6c's look: the NH₂ flew off the bottom)
+  const rot=(v,a)=>[v[0]*Math.cos(a)-v[1]*Math.sin(a),v[0]*Math.sin(a)+v[1]*Math.cos(a)];
+  // above the tags, the corner's name and the big words at the bottom: a group parks in the upper part of the frame
+  const inFrame=(base,off)=>{let f=1;for(let n=0;n<8;n++){const x=cx+(base[0]+off[0]*f)*k,y=cy+(base[1]+off[1]*f)*k;if(x>=8&&x<=92&&y>=4&&y<=40)break;f*=.75;}return[off[0]*f,off[1]*f];};
+  const lone=x=>x.ids.every(id=>B.atoms[id]&&B.atoms[id].el==='H');
+  const turnUp=x=>{const o=x.out||[0,-1],l=rot(o,-.75),r=rot(o,.75),want=b.side==='right'?1:b.side==='left'?-1:0;
+    const first=want?(l[0]*want>=r[0]*want):(l[1]<=r[1]);return first?[-.75,.75]:[.75,-.75];};
+  const goneOff=gone.map(x=>lone(x)?[0,0]:inFrame(bdlCentre(B.atoms,x.ids,'a'),rot(x.out||[0,-1],turnUp(x)[0]).map(v=>v*2.4)));
+  const cameOff=came.map(x=>{const g=gone.find(y=>!lone(y))||x;return inFrame(bdlCentre(B.atoms,x.ids,'z'),rot(x.out||[1,0],turnUp(g)[1]).map(v=>v*2.6));});
+  const labels=[],mk=(txt,fill)=>{const gr=sv('g',{opacity:0},B.marks);bdlText(gr,0,0,txt,.42,fill);labels.push(gr);return gr;};
+  const gl=gone.map((x,i)=>lone(x)&&gone.length>1?null:mk(x.label,'#ffb3a3')),cl=came.map(x=>lone(x)&&came.length>1?null:mk(x.label,'#9ee8ff'));
+  const nums=bdlNumbers(B,b.carbons,'a'),tagA=b.a.tag||'',tagB=b.b.tag||'';
+  let low=0;for(const id in B.atoms){const p=B.atoms[id].a||B.atoms[id].z;low=Math.max(low,p.y+p.r||0);}
+  const tag=sv('g',{},B.g),tagT=bdlText(tag,0,(low+.95)*k,tagA,Math.max(READ_PCT*rk(),READ_PX/unitPx())*1.05);tagT.dataset.y0=(low+.95)*k;
+  actors.push({kind:'badle',b,B,born,ms,gi,ci,gone,came,goneOff,cameOff,gl,cl,nums,tagT,tagA,tagB,cx,cy,k,ring:null});}
+function stepBadle(ac,t,now){if(t<0)return;const u=t/ac.ms,B=ac.B,zor=ac.b.zor||'bacha';
+  if(ac.goneAt){const f=Math.max(0,1-(now-ac.goneAt)/500);B.g.style.opacity=f;if(f<=0&&B.g.parentNode)B.g.remove();return;}
+  B.g.style.opacity=Math.min(1,u/.08);
+  // a change that then goes to its station is told quicker, so it arrives before its line ends
+  const q=ac.b.to?.62:1,p1=ease((u-.08*q)/(.14*q)),p2=ease((u-.26*q)/(.22*q)),p3=ease((u-.50*q)/(.2*q)),p4=ease((u-.70*q)/(.12*q)),p6=ac.b.to?ease((u-.58)/.3):0;
+  for(const id in B.atoms){const A=B.atoms[id];let x,y,op=1;
+    if(ac.gi.has(id)){const gi=ac.gone.findIndex(g=>g.ids.includes(id)),o=ac.goneOff[gi]||[0,-3],still=!o[0]&&!o[1];x=A.a.x+o[0]*p2;y=A.a.y+o[1]*p2;op=still?1-p3:1-.45*p2;
+      A.glow.setAttribute('fill','#ff6f55');A.glow.setAttribute('opacity',(.75*p1*(1-p2*.6)).toFixed(2));}
+    else if(ac.ci.has(id)){const ci=ac.came.findIndex(g=>g.ids.includes(id)),o=ac.cameOff[ci]||[3,0];x=A.z.x+o[0]*(1-p3);y=A.z.y+o[1]*(1-p3);op=p3;
+      A.glow.setAttribute('fill','#7fe3ff');A.glow.setAttribute('opacity',(.7*p3*(1-p4*.5)).toFixed(2));}
+    else{const a=A.a||A.z,z=A.z||A.a;x=a.x+(z.x-a.x)*p4;y=a.y+(z.y-a.y)*p4;
+      const keep=A.el!=='H'?(zor==='bacha'?.55*p1+.35*Math.max(0,p4)*(.6+.4*Math.sin(now/260)):.35*p1):0;A.glow.setAttribute('fill','#ffd76a');A.glow.setAttribute('opacity',keep.toFixed(2));}
+    A.now={x,y};A.c.setAttribute('cx',x.toFixed(3));A.c.setAttribute('cy',y.toFixed(3));A.c.style.opacity=op.toFixed(3);A.glow.setAttribute('cx',x.toFixed(3));A.glow.setAttribute('cy',y.toFixed(3));}
+  for(const x of B.bonds){let op;if(x.oa&&x.ob)op=1;else if(x.oa)op=1-Math.min(1,p2*2.2);else op=p3>.75?(p3-.75)/.25:0;x.order=x.oa&&x.ob?(p3>.85?x.ob:x.oa):(x.oa||x.ob);
+    bdlLine(B,x);x.l1.style.opacity=op.toFixed(3);x.l2.style.opacity=op.toFixed(3);}
+  const far=(c,g)=>{const o=g.out||[0,-1];return[c[0]+o[0]*.7,c[1]+o[1]*.7+.15];};
+  ac.gl.forEach((gr,i)=>{if(!gr)return;const c=far(bdlCentre(B.atoms,ac.gone[i].ids,'now'),ac.gone[i]);gr.setAttribute('transform',`translate(${c[0].toFixed(3)} ${c[1].toFixed(3)})`);gr.setAttribute('opacity',Math.min(1,Math.max(0,(p2-.15)*2)).toFixed(2));});
+  ac.cl.forEach((gr,i)=>{if(!gr)return;const c=far(bdlCentre(B.atoms,ac.came[i].ids,'now'),ac.came[i]);gr.setAttribute('transform',`translate(${c[0].toFixed(3)} ${c[1].toFixed(3)})`);gr.setAttribute('opacity',(p3>.15?Math.min(1,(p3-.15)*2)*(1-.85*p4)*(1-p6):0).toFixed(2));});
+  ac.nums.forEach(n=>{const p=B.atoms[n.id].now,a=B.atoms[n.id].a||p;n.gr.setAttribute('transform',`translate(${(p.x-a.x).toFixed(3)} ${(p.y-a.y).toFixed(3)})`);n.gr.setAttribute('opacity',(zor==='bacha'?Math.min(1,p1*1.4):0).toFixed(2));});
+  const name=p4>.5&&ac.tagB?ac.tagB:ac.tagA;if(ac.tagT.textContent!==name)MK.fill(ac.tagT,name);
+  if(ac.b.to&&p6>0){if(!ac.side){let right=0;for(const id in B.atoms){const q=B.atoms[id].z||B.atoms[id].a;if(q)right=Math.max(right,q.x+q.r);}ac.side=(right+.5)*ac.k;}
+    ac.tagT.setAttribute('text-anchor','start');ac.tagT.setAttribute('x',(ac.side*ease(p6)).toFixed(2));ac.tagT.setAttribute('y',(+ac.tagT.dataset.y0*(1-ease(p6))).toFixed(2));}
+  if(ac.b.to){const [tx,ty]=W(ac.b.to[0],ac.b.to[1]),x=ac.cx+(tx-ac.cx)*p6,y=ac.cy+(ty-ac.cy)*p6,s=1-.45*p6;
+    B.g.setAttribute('transform',`translate(${x.toFixed(2)} ${y.toFixed(2)}) scale(${s.toFixed(3)})`);
+    ac.gl.forEach(gr=>{if(gr)gr.setAttribute('opacity',(1-p6).toFixed(2));});for(const id of ac.gi)if(B.atoms[id])B.atoms[id].c.style.opacity=((1-.45*p2)*(1-p6)).toFixed(3);}}
+function addMilao(m,born){const k=MOL_SCALE*(m.size||2.3),[ax,ay]=W(m.at[0],m.at[1]),[bx,by]=W(m.at_b[0],m.at_b[1]);
+  const A=bdlBuild(m,ax,ay,k,'a'),Z=bdlBuild(m,bx,by,k,'b'),gi=new Set((m.gone||[]).flatMap(x=>x.ids)),ci=new Set((m.came||[]).flatMap(x=>x.ids));
+  for(const [M,which] of [[A,'a'],[Z,'z']]){for(const id in M.atoms){const p=M.atoms[id][which];M.atoms[id].now={x:p.x,y:p.y};M.atoms[id].c.setAttribute('cx',p.x);M.atoms[id].c.setAttribute('cy',p.y);M.atoms[id].glow.setAttribute('cx',p.x);M.atoms[id].glow.setAttribute('cy',p.y);}
+    for(const x of M.bonds){x.order=which==='a'?x.oa:x.ob;bdlLine(M,x);}}
+  const mark=(M,set,list,which,fill)=>(list||[]).map(x=>{if(!x.ids.some(id=>M.atoms[id]&&M.atoms[id].el!=='H'))return null;const c=bdlCentre(M.atoms,x.ids,which),gr=sv('g',{opacity:0},M.marks);
+    sv('circle',{cx:c[0].toFixed(3),cy:c[1].toFixed(3),r:.95,fill:'none',stroke:fill,'stroke-width':.09,'stroke-dasharray':'.25 .14'},gr);bdlText(gr,c[0],c[1]-1.1,x.label,.42,fill);return gr;}).filter(Boolean);
+  const rings=mark(A,gi,m.gone,'a','#ffb3a3').concat(mark(Z,ci,m.came,'z','#9ee8ff'));
+  const nums=bdlNumbers(A,m.carbons,'a').concat(bdlNumbers(Z,m.carbons,'z'));
+  const tags=[[A,m.a.tag],[Z,m.b.tag]].map(([M,txt])=>{let low=0;for(const id in M.atoms){const p=M.atoms[id].now;low=Math.max(low,p.y+M.atoms[id].r);}const tg=sv('g',{},M.g);bdlText(tg,0,(low+.95)*k,txt||'',Math.max(READ_PCT*rk(),READ_PX/unitPx())*1.05);return tg;});
+  actors.push({kind:'milao',A,Z,born,rings,nums,ms:4000});}
+function stepMilao(ac,t,now){if(t<0)return;const u=t/ac.ms;if(ac.goneAt){const f=Math.max(0,1-(now-ac.goneAt)/500);[ac.A,ac.Z].forEach(M=>{M.g.style.opacity=f;if(f<=0&&M.g.parentNode)M.g.remove();});return;}
+  [ac.A,ac.Z].forEach((M,i)=>{M.g.style.opacity=Math.min(1,(u-i*.08)/.12);for(const id in M.atoms){const A=M.atoms[id];const kept=id[0]==='k'&&A.el!=='H';A.glow.setAttribute('fill','#ffd76a');A.glow.setAttribute('opacity',kept?(ease((u-.3)/.2)*(.45+.25*Math.sin(now/300))).toFixed(2):0);}});
+  ac.rings.forEach(r=>r.setAttribute('opacity',ease((u-.55)/.15).toFixed(2)));ac.nums.forEach(n=>n.gr.setAttribute('opacity',ease((u-.35)/.15).toFixed(2)));}
+function badleGo(now){for(const ac of actors)if((ac.kind==='badle'||ac.kind==='milao')&&!ac.goneAt)ac.goneAt=now;}
+// socho: the learner answers before the film says it (bie/brain/saancha/amino.py socho; Navin, 24 December 2026: "naye
+// example par laga sakun, tab woh pass hai"); the film waits for a tap, or goes on by itself after a while
+const SOCHO_WAIT=14000;
+function sochoAsk(q,done){const my=token,c=el('div','socho');c.appendChild(el('h4','',q.sawaal));let over=false;
+  const finish=(pick)=>{if(over)return;over=true;[...c.querySelectorAll('button')].forEach((b,i)=>{b.disabled=true;if(i===q.sahi)b.classList.add('sahi');else if(i===pick)b.classList.add('galat');});
+    c.appendChild(el('p','',(pick===q.sahi?'Sahi! ':pick==null?'Jawab: ':'Dekho: ')+q.kyun));tallSay({bie:'socho',id:q.id,pick:pick==null?-1:pick,sahi:q.sahi});
+    setTimeout(()=>{c.remove();if(my===token)done();},reduced?0:4200);};
+  (q.options||[]).forEach((o,i)=>{const b=el('button','',o);b.onclick=e=>{e.stopPropagation();finish(i);};c.appendChild(b);});
+  c.appendChild(el('small','','Tap karke chuniye; film ruk kar intezaar kar rahi hai'));$('stage').appendChild(c);
+  setTimeout(()=>{if(my===token)finish(null);},reduced?0:SOCHO_WAIT);}
 // cycles: carriers go round a loop of stations; at each station a carrier becomes the next molecule, takes what
 // flies in (CO2, ATP, NADPH) and gives what flies away (ADP, NADP+, a G3P that leaves to make sugar)
 function addCycle(c,born){const cx=c.x,cy=c.y*.5625,rx=c.rx,ry=c.ry*.5625,ms=Math.max(6000,Math.min(30000,c.ms||14000));
@@ -1011,6 +1114,8 @@ function tick(now){camStep(now);edgeCut(now);partsStep(now);aliveStep(now);deepS
       const v=Math.max(0,(t-1000)/900);ac.a.style.opacity=ac.b.style.opacity=u<1?1:0;ac.made.style.opacity=u<1?0:1;ac.made.setAttribute('transform',`translate(${ac.x} ${ac.y}) scale(${(1.25+.08*Math.sin(now/240)).toFixed(2)})`);
       ac.ring.setAttribute('r',(.5+v*6).toFixed(2));ac.ring.setAttribute('opacity',v>0&&v<1?(1-v).toFixed(2):0);}
     else if(ac.kind==='react')stepReact(ac,t,now);
+    else if(ac.kind==='badle')stepBadle(ac,t,now);
+    else if(ac.kind==='milao')stepMilao(ac,t,now);
     else if(ac.kind==='fx')fxStep(ac,t);
     else if(ac.kind==='face')faceStep(ac,now);
     else if(ac.kind==='stream'){const grow=Math.max(0,Math.min(1,t/ac.ms)),gone=!ac.loop&&ac.until&&now>ac.until+800?Math.max(0,1-(now-ac.until-800)/700):1,
@@ -1356,7 +1461,8 @@ function sentence(k){const s=F.shots[si];const t=s.sentences[k];if(!t)return;ki=
   // a pin or a move starts as the voice says its name (at, seconds; Navin on the first 11.6.3b film, 23 November 2026:
   // "bolte huye screen par wahi step par dhyan jata hai jo ho rha hai"); one the line never names starts with the line
   (t.pins||[]).forEach(p=>p.bx?addLabel(p.t,p.x,p.y,p.old?'pin boxed':'pin new boxed',p.old?0:now+(p.at!=null?p.at*1000:0),{boxed:p.bx}):addLabel(p.t,p.x,p.y,p.w?'pin word':p.b?'pin new bubble':'pin new',now+(p.at!=null?p.at*1000:0),{short:p.s||'',moving:!!(p.w||p.m||p.b)}));fxAdd(t.arrows||[],t.effects||[],now);
-  doneThings(now);
+  doneThings(now);badleGo(now);$('world').classList.toggle('manch',!!t.manch);
+  (t.badle||[]).forEach((b,i)=>addBadle(b,now+300+i*250,(t.dur||4)+(t.after||0)));(t.milao||[]).forEach(m=>addMilao(m,now+300));
   handOff(t.moves||[],now);(t.moves||[]).forEach(m=>addMove(m,now+(m.at!=null?m.at*1000:300),now+300+(t.dur||0)*1000));(t.bhaav||[]).forEach(b=>feel(b,now));(t.grows||[]).forEach(g=>addGrow(g,now+300));(t.fuses||[]).forEach((f,i)=>addFuse(f,now+400+i*1200));
   (t.reacts||[]).forEach((r,i)=>addReact(r,now+300+(r.delay!=null?r.delay*1000:i*1400)));(t.cycles||[]).forEach(c=>addCycle(c,now+300));
   {let c=0;(t.acts||[]).forEach((a,i)=>{const crowd=a.do==='nod'||a.do==='shake'||a.do==='swing';
@@ -1366,14 +1472,22 @@ function sentence(k){const s=F.shots[si];const t=s.sentences[k];if(!t)return;ki=
   (t.focus||[]).forEach(id=>{const q=CSS.escape(id);scopes.forEach(w=>w.querySelectorAll('#'+q+',[data-oid="'+q+'"]').forEach(e=>e.classList.add('lit')));});
   dreamLine(t,now);tallLine(t,k);
   if(playing)speak(t);}
-function speak(t){if(VIEW_MODE==='close')return;clearTimeout(timer);const my=token;const later=ms=>{timer=setTimeout(()=>{if(my===token)next();},ms);};
+function speak(t){if(VIEW_MODE==='close')return;clearTimeout(timer);const my=token;const later=ms=>{timer=setTimeout(()=>{if(my!==token)return;if(t.socho&&playing)sochoAsk(t.socho,()=>{if(my===token)next();});else next();},ms);};
   if(!t.audio){later(t.dur*1000);return;}
   BIEVoice.play(t.audio,{done:()=>later(t.after!=null?t.after*1000:450),fail:()=>later(t.dur*1000)});
   const s=F.shots[si],n=s.sentences[ki+1]||((F.shots[si+1]||{}).sentences||[])[0];if(n)BIEVoice.prefetch(n.audio);}
 // the last picture holds a moment after the last word, so what that line set going finishes on screen (job k14: the MP4 ended
 // 1.8 s into L40, with the water molecule still splitting)
 const END_HOLD=2000;
-function next(){if(!playing)return;const s=F.shots[si];if(ki+1<s.sentences.length){sentence(ki+1);return;}if(si+1<F.shots.length){show(si+1,0,true);return;}const my=token;clearTimeout(timer);timer=setTimeout(()=>{if(my===token&&playing)stop();},reduced?0:END_HOLD);}
+// a part of a film (F.hissa, the film's line numbers from 1): only those lines play, in order (a teaching sequence shown
+// on its own, tools/film_hissa.py)
+function lineOf(i,k){let n=0;for(let a=0;a<i;a++)n+=F.shots[a].sentences.length;return n+k+1;}
+function atLine(n){for(let a=0,c=0;a<F.shots.length;a++){const L=F.shots[a].sentences.length;if(n<=c+L)return[a,n-c-1];c+=L;}return null;}
+function next(){if(!playing)return;
+  if(F.hissa&&F.hissa.length){const here=lineOf(si,ki),nx=F.hissa.find(n=>n>here);const to=nx?atLine(nx):null;
+    if(to){if(to[0]===si&&to[1]===ki+1)sentence(to[1]);else if(to[0]===si){sentence(to[1]);}else show(to[0],to[1],true);return;}
+    const my=token;clearTimeout(timer);timer=setTimeout(()=>{if(my===token&&playing)stop();},reduced?0:END_HOLD);return;}
+  const s=F.shots[si];if(ki+1<s.sentences.length){sentence(ki+1);return;}if(si+1<F.shots.length){show(si+1,0,true);return;}const my=token;clearTimeout(timer);timer=setTimeout(()=>{if(my===token&&playing)stop();},reduced?0:END_HOLD);}
 BIEVoice.onState=v=>{$('vnote').hidden=v!=='blocked';};
 // full screen and a phone held sideways: the controls fade 2.5 s after the last touch while the film plays
 let calmT=null;
@@ -1386,7 +1500,8 @@ function whyFor(t){$('whybox').hidden=true;const c=t.kadi;$('why').hidden=!c||!!
   const row=(h,x)=>{if(!x)return;const p=mk('p');p.append(mk('b',h+' '),document.createTextNode(x));B.append(p);},list=(h,o)=>{const k=Object.keys(o||{}).filter(n=>o[n]);if(!k.length)return;const p=mk('p');p.append(mk('b',h));p.style.marginBottom='2px';const u=mk('ul');k.forEach(n=>u.append(mk('li',n+': '+o[n])));B.append(p,u);};
   row('Kya hua:',c.kya+(c.kisne?' ('+c.kisne+')':''));list('Kahan se aaya',c.kahan_se);list('Ab kahan jaayega',c.kahan_gaya);row('Kyun:',c.kyun);const go=mk('button','Film chalu karo');go.onclick=()=>{B.hidden=true;if(!playing)$('play').click();};B.append(go);B.hidden=false;go.focus();};}
 $('play').onclick=()=>{$('whybox').hidden=true;BIEVoice.unlock();BIESound.up();if(playing){stop();return;}playing=true;BIESound.event({kind:'line',shot:si,dur:(F.shots[si].sentences[ki]||{}).dur||3});$('play').innerHTML='&#10074;&#10074; Rokiye';bar(si,ki,true);wake();speak(F.shots[si].sentences[ki]);};
-$('again').onclick=()=>{stop();show(0,0);};
+function fromStart(){const h=F.hissa&&F.hissa.length?atLine(F.hissa[0]):null;if(h)show(h[0],h[1]);else show(0,0);}
+$('again').onclick=()=>{stop();fromStart();};
 // full screen (29 November 2026): the button; a phone or tablet turned sideways goes full screen with the next touch (a
 // browser opens full screen only on a tap) and holds landscape where it can; iPhone Safari has no page full screen, so
 // there the sideways layout fills the page
@@ -1619,11 +1734,11 @@ function lookMarkClear(){try{window.parent.postMessage({bie:'look',box:null},'*'
 if(VIEW_MODE==='whole'){setInterval(()=>{try{tallSay({bie:'state',state:JSON.parse(JSON.stringify(window.BIEFilm.state())),audit:window.BIEFilm.audit()});}catch(e){}},200);}
 if(VIEW_MODE)window.addEventListener('load',()=>{try{window.parent.postMessage({bie:'ready',view:VIEW_MODE},'*');}catch(e){}});
 if(/cinema/.test(location.hash))document.querySelector('.film').classList.add('cinema');
-window.BIEFilm={events,play:()=>{stop();dreamEvent('play');show(0,0);if(!playing)$('play').click();},
+window.BIEFilm={events,play:()=>{stop();dreamEvent('play');fromStart();if(!playing)$('play').click();},
   audit:()=>{skEdge(performance.now(),true);const S=$('stage').getBoundingClientRect(),out=[],ghost=[];
     document.querySelectorAll('#stage .pin,#stage .qcard,#stage .bigw,#stage .flab,#stage .board,#stage .came,#stage text.skt').forEach(e=>{const r=e.getBoundingClientRect(),cs=getComputedStyle(e);
       if(!r.width||cs.visibility==='hidden'||+cs.opacity<.2)return;if(r.left<S.left-2||r.top<S.top-2||r.right>S.right+2||r.bottom>S.bottom+2)out.push((e.textContent||'').slice(0,40));});
     Object.values(parts).forEach(P=>{if(P.to&&P.to.op>=.99&&(P.from||{}).op>=.99&&+getComputedStyle(P.el).opacity<.9&&P.el.style.visibility!=='hidden')ghost.push(P.id);});return{outside:out,ghost};},state:()=>({shot:si,sentence:ki,playing,camera:{ox:cam.ox,oy:cam.oy,s:cam.s},actors:actors.map(a=>a.kind),labels:labels.length,voice:BIEVoice.state,words:texts.length,cut:texts.filter(t=>t.classList.contains('cut')).length,
   ask:ask?ask.card.textContent:'',path:($('stage').querySelector('.path')||{}).textContent||'',alive:!!alive,parts:Object.values(parts).map(P=>Object.assign({id:P.id,spin:P.el.classList.contains('p-spin'),roll:P.el.classList.contains('p-roll'),riders:P.riders.length},P.now)),go:(i,k)=>{stop();show(i,k);}})};
-show(0,0);
+fromStart();
 </script></body></html>

@@ -1200,7 +1200,9 @@ class Writer:
         self.background(s, row, world, duniya)
         self.scale_numbers(s, world)
         # what moves, joins or breaks: the line's kriya on its own word (E1, E4)
-        if self.needles(s, row, world, word) or self.push(s, row, world, text, word) or \
+        if self.atom_by_atom(s, row, world, text):
+            pass                            # one molecule becoming another, its own atoms going and coming (badle)
+        elif self.needles(s, row, world, word) or self.push(s, row, world, text, word) or \
                 self.arrow_line(s, row, world, text, word):
             pass                            # a needle, a push or an arrow: the road is the arrow's, nothing travels it
         elif kriya in HISAAB_KRIYA and self.by_hisaab(s, row, world, text):
@@ -1411,7 +1413,10 @@ class Writer:
         about |= {m["what"] for m in s["moves"] if m["what"] in studio_film.SPRITES and not m.get("loop")}
         if about:
             s["about"] = sorted(about)
+        self.badle_alone(s)
         s["zoom"] = self.camera(s, row, world, kaam)
+        if s.get("badle") or s.get("milao"):
+            s["zoom"] = {"x": 50, "y": 50, "scale": 1.0}     # the whole molecule stays in sight while it changes
         return s
 
     def manners(self, s: dict, row: dict, text: str) -> None:
@@ -3008,6 +3013,134 @@ class Writer:
             s["words"].append({"text": whole, "do": "split", "on": on_word(s["roman"], holder) or word, "x": 50, "y": 36,
                                "parts": parts, "to": [], "colour": ""})
         return True
+
+    # --- one molecule becoming another, atom by atom (bie/brain/molecule_badlaav.py; Navin, 24 December 2026, 08:05:
+    # "Usko apni aankhon se samajh aaye ki kya badla, kya bacha, kaise badla aur alag molecules alag jagah kyun
+    # pahunchte hain"). The films Navin passed showed a change on the molecule itself (water into its H, H and O; a
+    # hydrogen's electron leaving and its proton staying); 12.6's films showed alanine going into a flash and pyruvic
+    # acid coming out of it, and two amino acids on one line as one reaction of both (its planner's note, job w11c).
+
+    def smiles_of(self, thing: str) -> str:
+        """The structure of a kit thing: the kit's, else the vastu-kosh's; "" when it has none."""
+        kit = studio_film.KIT["molecules"].get(thing) or {}
+        if kit.get("smiles"):
+            return str(kit["smiles"])
+        return next((str(v.get("smiles")) for v in self.vastu.values()
+                     if v.get("smiles") and actor(v.get("naam")) == thing), "")
+
+    def said_name(self, row: dict, thing: str) -> str:
+        """The name a learner reads for a kit thing on this line: the chhaya's own ("Pyruvic acid", not the kit's
+        "pyruvate")."""
+        return next((str(c) for c in row.get("cheezein") or [] if actor(c) == thing), "") or \
+            next((str(v.get("naam")) for v in self.vastu.values() if actor(v.get("naam")) == thing), "") or \
+            str((studio_film.KIT["molecules"].get(thing) or {}).get("tag") or thing)
+
+    def changed_pairs(self, before: list, after: list) -> list:
+        """[(a, b), ...] when each thing before becomes one thing after with its skeleton kept (``molecule_badlaav.saath``),
+        one of each: alanine → pyruvic acid; glutamic acid and aspartic acid → α-ketoglutaric acid and oxaloacetic acid,
+        paired by what each keeps. [] for anything else (a split, a meeting, NADP⁺ taking a hydrogen)."""
+        from . import molecule_badlaav
+        if not before or len(before) != len(after) or len(before) > 2 or \
+                any(molecule_count(k) != 1 for _, k in list(before) + list(after)):
+            return []
+        left, out = [t for t, _ in after], []
+        for thing, _ in before:
+            sa = self.smiles_of(thing)
+            scored = [(molecule_badlaav.milan(sa, self.smiles_of(u))["share"], u) for u in left
+                      if sa and self.smiles_of(u)] if sa else []
+            if not scored:
+                return []
+            best = max(scored)[1]
+            if not molecule_badlaav.saath(sa, self.smiles_of(best)):
+                return []
+            out.append((thing, best))
+            left.remove(best)
+        if len(out) == 2:
+            # a group handed from one to the other (ATP's phosphate to glucose) is one transfer, not two changes side
+            # by side: until the player carries the group across, such a line keeps its meeting
+            heavy = lambda names: {n for n in names if n not in ("H", "H₂")}
+            m1, m2 = (molecule_badlaav.milan(self.smiles_of(a), self.smiles_of(b)) for a, b in out)
+            if heavy(m1["gone_names"]) & heavy(m2["came_names"]) or heavy(m2["gone_names"]) & heavy(m1["came_names"]):
+                return []
+        return out
+
+    def badle_of(self, row: dict, a: str, b: str, at: list, size: float, zor: str, to=None, named: bool = True) -> dict:
+        from . import molecule_badlaav
+        j = molecule_badlaav.jodi(self.smiles_of(a), self.smiles_of(b))
+        return {"a": {"what": a, "tag": self.said_name(row, a), "parts": j["a"]["parts"]},
+                "b": {"what": b, "tag": self.said_name(row, b) if named else "", "parts": j["b"]["parts"]},
+                "gone": j["gone"], "came": j["came"], "carbons": j["carbons"] if len(j["carbons"]) <= 6 else [],
+                "at": [round(at[0], 1), round(at[1], 1)], "size": size, "zor": zor,
+                **({"to": [round(to[0], 1), round(to[1], 1)]} if to else {})}
+
+    def ends_of(self, world: dict, row: dict) -> tuple:
+        """The first place and the last place the line's raasta names in this world, as points, or (None, None)."""
+        stretch = re.split(r"[;|]", str(row.get("raasta") or ""))[0]
+        names = [x.strip() for x in re.split(r"→|->", stretch) if x.strip()]
+        if len(names) < 2:
+            return None, None
+        first, last = self.find_loose(world, names[0]), self.find_loose(world, names[-1])
+        return (first[0] if first else None), (last[0] if last else None)
+
+    def atom_by_atom(self, s: dict, row: dict, world: dict, text: str) -> bool:
+        """The line's change drawn on the molecule's own atoms: what the hisaab changes one into one (``badle``), two
+        molecules a "tulna" line sets side by side (``milao``), and an amino group a line takes off an amino acid. The
+        world steps back behind them (``manch``), as the passed films went close to the place a change happens."""
+        from . import molecule_badlaav
+        kriya, shape = str(row.get("kriya") or ""), str(row.get("shape") or "")
+        if kriya in HISAAB_KRIYA and row.get("hisaab"):
+            before, after = self.hisaab_sides(row)
+            pairs = self.changed_pairs(before, after)
+            if pairs:
+                start, end = self.ends_of(world, row)
+                if len(pairs) == 1:
+                    here = [_clip(start[0], 26, 74), _clip(start[1], 24, 56)] if start and end else [50.0, 42.0]
+                    s["badle"] = [self.badle_of(row, *pairs[0], here, 3.0 if end else 4.2, "bacha", to=end)]
+                else:
+                    s["badle"] = [self.badle_of(row, a, b, [27.0 + 46.0 * k, 42.0], 3.0, "bacha")
+                                  for k, (a, b) in enumerate(pairs)]
+                return True
+        things = [actor(c) for c in row.get("cheezein") or [] if actor(c) and self.smiles_of(actor(c))]
+        if shape == "tulna" and len(things) >= 2:
+            for i, a in enumerate(things):
+                b = next((u for u in things[i + 1:] if molecule_badlaav.saath(self.smiles_of(a), self.smiles_of(u))), "")
+                if b:
+                    j = self.badle_of(row, a, b, [28.0, 42.0], 3.4, "milao")
+                    s["milao"] = [dict(j, at=[28.0, 42.0], at_b=[72.0, 42.0])]
+                    return True
+        group = any(re.search(r"(?i)amino group|\bNH₂\b|\bNH2\b", str(c)) for c in row.get("cheezein") or [])
+        off = re.search(r"(?i)utar|chhod|hata|nikal", " ".join(str(row.get(f) or "") for f in ("badlaav", "kriya", "dekhna")))
+        if group and off and not row.get("hisaab"):
+            for a in things:
+                gone_to = molecule_badlaav.bina_amino(self.smiles_of(a))
+                b = next((u for u in studio_film.KIT["molecules"] if self.smiles_of(u)
+                          and molecule_badlaav.pehchaan_ek(self.smiles_of(u), gone_to)), "") if gone_to else ""
+                if b:
+                    # the line names the amino group going, not what is left: what comes is drawn, its name is not
+                    s["badle"] = [self.badle_of(row, a, b, [50.0, 42.0], 4.2, "gaya", named=named_in(b, text))]
+                    return True
+        return False
+
+    def badle_alone(self, s: dict) -> None:
+        """A line that shows a change atom by atom shows nothing else of the same molecules (the flash and the
+        float the old way left beside it), and the world steps back behind it."""
+        shown = [x for x in (s.get("badle") or []) + (s.get("milao") or [])]
+        if not shown:
+            return
+        mine = {x[k]["what"] for x in shown for k in ("a", "b")}
+        s["reacts"] = [r for r in s["reacts"] if not ({i.get("what") for i in r.get("inputs") or []} |
+                                                      {o.get("what") for o in r.get("outputs") or []}) & mine]
+        s["moves"] = [m for m in s["moves"] if m.get("what") not in mine]
+        dropped = {x.get("id") for x in s["sketch"] if x.get("kind") in ("ring", "sparkle", "lens")}
+        self.sketches_dropped = getattr(self, "sketches_dropped", set()) | dropped
+        s["sketch"] = [x for x in s["sketch"] if x.get("kind") not in ("ring", "sparkle", "lens")]
+        # the world steps back, unless the new molecule goes somewhere on it (its station must be seen)
+        s["manch"] = not any(b.get("to") for b in shown)
+        # what leaves goes to the side the line's big words are not on (12.6c line 20: the NH₂ flew into DEAMINATION)
+        xs = [float(w["x"]) for w in s.get("words") or [] if w.get("do") != "gone" and isinstance(w.get("x"), (int, float))]
+        if xs:
+            for b in s.get("badle") or []:
+                b["side"] = "right" if sum(xs) / len(xs) < 50 else "left"
 
     def hisaab_sides(self, row: dict) -> tuple:
         """The line's hisaab as ([(kit thing, count), ...] before, [...] after), only the things BIE can draw; ((), ())
@@ -5422,7 +5555,14 @@ class Writer:
         layer = next((c for c in row.get("cheezein") or [] if self.MEMBRANE.search(str(c)) and self.area_mark(world, c)), "")
         if layer:
             self.light_area(s, row, self.area_mark(world, layer), on_word(text, str(layer).split()[-1]) or word)
-        if not any(x["id"] == f"cross{n}" or (x["kind"] == "icon" and x.get("icon") in ("x", "ban")) for x in s["sketch"]):
+        crosses = [x for x in s["sketch"] if x["id"] == f"cross{n}" or (x["kind"] == "icon" and x.get("icon") in ("x", "ban"))
+                   or (x["kind"] == "text" and x.get("text") == "✕")]
+        if crosses:
+            # the line's ✕ stands where the thing turned back, not where its "nahi" happened to fall (12.6c line 18:
+            # the ✕ sat on the chain's nitrogen while alanine bounced off the pathway's door below)
+            for x in crosses:
+                x["points"] = [[_clip(mark[0]), _clip(mark[1], 4, BAND_TOP)]]
+        else:
             s["sketch"].append(dict(sk(f"cross{n}", "icon", [[_clip(mark[0]), _clip(mark[1], 4, BAND_TOP)]], "red",
                                        on_word(text, "nahi") or on_word(text, "takra") or word), icon="ban", size=7))
         like = self.LIKE.search(text)
@@ -6125,9 +6265,74 @@ def write(chhaya: dict, maps: dict, lines: list, title: str = "", look: str = ""
     said = {k: v for k, v in w.said.items() if k in used}
     if said:                                       # the names the player's timing and the checks know a thing by
         film["said"] = said
+    unsketch_drawn(shots, getattr(w, "sketches_dropped", set()))
+    asked = socho_lagao(shots, chhaya)
     fixed = theek(film)
-    return film, {"gaps": w.gaps, "shots": len(shots), "lines": sum(len(s["sentences"]) for s in shots),
+    return film, {"gaps": w.gaps, **({"socho": asked} if asked else {}), "shots": len(shots), "lines": sum(len(s["sentences"]) for s in shots),
                   "jagah": settled, **({"fixed": fixed} if fixed else {})}
+
+
+def unsketch_drawn(shots: list, dropped: set) -> None:
+    """A line that shows its change atom by atom drops the ring the old way put on the same molecule (``badle_alone``):
+    a later line's unsketch of that ring goes too, so no line takes away what was never drawn."""
+    if not dropped:
+        return
+    for shot in shots:
+        drawn = set()
+        for s in shot.get("sentences") or []:
+            drawn |= {x.get("id") for x in s.get("sketch") or []}
+            if s.get("unsketch"):
+                s["unsketch"] = [u for u in s["unsketch"] if u.get("id") not in dropped or u.get("id") in drawn]
+
+
+def socho_lagao(shots: list, chhaya: dict) -> list:
+    """The learner's own turn (Navin, 24 December 2026, 08:05: "Agar tumhari film dekhne ke baad main concept samajh jaun,
+    uska kaaran bata sakun aur naye example par laga sakun, tab woh pass hai"): when a film changes two or more amino
+    acids atom by atom, the shared model of their entry (``saancha.amino``) asks two questions it can answer itself:
+    before the first amino acid whose change has not been shown yet, "pehle socho" (which station, from its carbons), on
+    the line before it; and at the film's last line, "ulta socho" (a station's molecule taking NH₂ back: which amino
+    acid). The player waits for a tap (or a few seconds) and says why. Returns what was asked, one line each."""
+    from . import molecule_badlaav
+    from .saancha import amino as amino_model
+    kosh = [v for v in chhaya.get("vastu_kosh") or [] if v.get("smiles")]
+    leaves = {}
+    for v in kosh:
+        try:
+            left = molecule_badlaav.bina_amino(v["smiles"])
+        except Exception:
+            left = ""
+        if left:
+            leaves[str(v["naam"])] = (v["smiles"], left)
+    stations = {str(v["naam"]): v["smiles"] for v in kosh
+                if any(molecule_badlaav.pehchaan_ek(v["smiles"], left) for _, left in leaves.values())}
+    amino = {n: sm for n, (sm, left) in leaves.items()
+             if any(molecule_badlaav.pehchaan_ek(s, left) for s in stations.values())}
+    if len(amino) < 2:
+        return []
+    model = amino_model.bano(amino, stations)
+    ids = {n: amino_model._id(n, sm) for n, sm in amino.items()}
+    by_kit = {actor(n): i for n, i in ids.items() if actor(n)}
+    lines = [s for shot in shots for s in shot.get("sentences") or []]
+    seen, asked, first_new = set(), [], None
+    for k, s in enumerate(lines):
+        mine = [by_kit[b["a"]["what"]] for b in s.get("badle") or [] if b["a"]["what"] in by_kit]
+        new = [m for m in mine if m not in seen]
+        if new and seen and first_new is None and k > 0:
+            first_new = (k, new[0])
+        seen |= set(mine)
+    if not seen:
+        return []
+    order = list(ids.values())
+    pehle = first_new[1] if first_new else ""
+    ulta = next((a for a in reversed(order) if a != pehle and a in seen), "")
+    q = amino_model.socho(model, pehle=pehle, ulta=ulta)
+    if q.get("pehle") and first_new:
+        lines[first_new[0] - 1]["socho"] = q["pehle"]
+        asked.append(f"before line {first_new[0] + 1}: {q['pehle']['sawaal']}")
+    if q.get("ulta") and not lines[-1].get("socho"):
+        lines[-1]["socho"] = q["ulta"]
+        asked.append(f"after line {len(lines)}: {q['ulta']['sawaal']}")
+    return asked
 
 
 def theek(film: dict) -> list:

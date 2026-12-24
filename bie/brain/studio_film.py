@@ -1277,7 +1277,7 @@ def problems(film, question: dict) -> list:
             + teaching_problems(film, question) + question_problems(film, question) + carry_problems(film) + place_problems(film))
 
 
-SHOWS = ("pins", "arrows", "moves", "grows", "fuses", "reacts", "cycles", "acts", "effects", "focus")
+SHOWS = ("pins", "arrows", "moves", "grows", "fuses", "reacts", "cycles", "acts", "effects", "focus", "badle", "milao")
 # a line that speaks of moving or changing, in Hinglish or English (rule E8)
 MOVING_WORDS = re.compile(r"(?i)\b(?:ja(?:a|ata|ate|ati|ta|te|ti|yega|yenge|kar)|aa(?:ta|te|ti|ya|ye|kar|yega)|pahunch\w*|chal\w*|"
                           r"daud\w*|bah\w*|ghoom\w*|laut\w*|nikal\w*|chhod\w*|chhoot\w*|utha\w*|tair\w*|fail\w*|phail\w*|gir\w*|"
@@ -1370,6 +1370,10 @@ def came_from(shots: list, *, fill: bool = True) -> list:
                 for o in react.get("outputs") or []:
                     if made:
                         history.append((o.get("what"), "", [made, _tag(o.get("what"))]))
+            for change in t.get("badle") or []:     # one molecule became another on the screen, atom by atom
+                a, b = change.get("a") or {}, change.get("b") or {}
+                if a.get("what") and b.get("what"):
+                    history.append((b.get("what"), "", [_tag(a.get("what")), _tag(b.get("what"))]))
             for cycle in t.get("cycles") or []:
                 name = str(cycle.get("label") or "").strip()
                 for station in cycle.get("stations") or []:
@@ -2851,6 +2855,11 @@ def player_data(film: dict, *, images: dict, audio: dict, chapter: str, question
             for field in ("words", "sketch", "unsketch", "sounds", "voices"):
                 if sentence.get(field):
                     sentences[-1][field] = on_times(sentence[field], text, seconds)
+            for field in ("badle", "milao", "socho"):   # a change atom by atom, two molecules side by side, the
+                if sentence.get(field):                 # learner's turn (chhaya_film.atom_by_atom, socho_lagao)
+                    sentences[-1][field] = sentence[field]
+            if sentence.get("manch"):                   # the world steps back behind the molecules
+                sentences[-1]["manch"] = True
             if sentences[-1].get("voices"):          # a person in the story says a word aloud, in their own voice
                 sentences[-1]["voices"] = [dict(v, audio=(voices or {}).get((shot.get("id"), k, i), {}).get("uri", ""),
                                                 dur=float((voices or {}).get((shot.get("id"), k, i), {}).get("dur") or 1.0))
@@ -2883,11 +2892,15 @@ def player_data(film: dict, *, images: dict, audio: dict, chapter: str, question
             sentences[-1]["track"] = camera_track(sentences[-1], layers,
                                                   last=k == len(shot.get("sentences") or []) - 1,
                                                   question=text.rstrip().endswith("?"))
+            if sentence.get("badle") or sentence.get("milao"):   # the whole molecule stays in sight while it changes
+                sentences[-1]["track"] = []
             if sentence.get("names"):            # the picture's things the voice names: the camera fills a pause with them
                 sentences[-1]["named"] = on_times(sentence["names"], text, seconds)
                 sentences[-1]["track"] = sorted(sentences[-1]["track"] + quiet_turns(sentences[-1], sentences[-1]["named"]),
                                                 key=lambda c: c["at"])
             gap = next(after, 0.0)
+            if sentence.get("badle"):        # the change finishes on screen before the next line begins (a learner
+                gap = max(gap, 1.6)          # watching a molecule change needs it whole: 12.6c's lines are 4 s)
             if clip.get("uri"):
                 sentences[-1]["after"] = gap
             english_line = (english or {}).get((shot.get("id"), k))

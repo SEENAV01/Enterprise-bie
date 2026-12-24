@@ -6275,5 +6275,113 @@
   "files": [
    "tools/heading_page.py"
   ]
+ },
+ {
+  "id": "K159",
+  "a": "09 Film: player, look aur render",
+  "m": [
+   "L3",
+   "L5"
+  ],
+  "n": "Molecule ka badlav atom dar atom (badle, milao): kya bacha, kya gaya, kya aaya",
+  "ky": "Navin (24 Dec 08:05): bachche ko apni aankhon se dikhe kya badla, kya bacha, kaise badla aur alag molecules alag jagah kyun jaate hain.",
+  "k": "Ek molecule doosre mein badle to engine ab chamak mein adla-badli nahi karta: dono ke saanjhe atom (RDKit MCS) apni jagah rehte aur gine jaate (carbon 1, 2, 3); jo group jaata (NH₂) apne naam ke saath nikalta; jo aata (O) usi jagah aata jahan purana tha; naam badalta; zaroorat ho to apne station tak jaata. Ek line ke do badlav alag-alag; tulna line par dono agal-bagal. Kitaab jaisa seedha chitra. Aisomer aur ek se doosre ko group dena (ATP ka phosphate glucose ko) abhi purane raaste par.",
+  "u": "12.6 film C ka amino acid hissa (24 Dec), purana aur naya page par; 12.2 aur 12.6 ki 6 aur filmon ki kuch lines par bhi chalta hai (screen par nahi dekha).",
+  "s": "2 INTEGRATED (12.6c ke asli run se, BIE code ne banaya); Navin ka verdict baaki.",
+  "h": "Khula PR #557.",
+  "as": "→ 2.3, 2.9",
+  "b": "bie/brain/molecule_badlaav.py; chhaya_film.atom_by_atom; studio_player.html (badle, milao, manch)",
+  "d": "Film ka form aur player.",
+  "ag": "Har film jisme ek molecule doosre mein badle.",
+  "r": [],
+  "lv": "2",
+  "ran": false,
+  "first": null,
+  "last": null,
+  "nf": 1,
+  "files": [
+   "bie/brain/molecule_badlaav.py"
+  ]
+ },
+ {
+  "id": "K160",
+  "a": "04 Samajh aur naksha",
+  "m": [
+   "L4",
+   "L5",
+   "L6"
+  ],
+  "n": "Amino acid raaste mein kaise aate: code se bana model (saancha amino)",
+  "ky": "Navin (24 Dec): alag molecules alag jagah kyun; scientific model shuru se.",
+  "k": "Amino acid ka NH₂ hate aur C=O aaye to jo bachta hai woh raaste ka kaunsa molecule hai, yeh chemistry tay karti hai (banawat ka milaan); har kadam ke atom aur charge barabar (H₂O, NAD⁺, NH₃, NADH, H⁺ ke saath). Kisi ne haath se model nahi likha.",
+  "u": "12.6 ki chhaya ke teen amino acid.",
+  "s": "3 TECHNICALLY VERIFIED (jaanch 0 galti).",
+  "h": "Khula PR #557.",
+  "as": "→ 2.2, 2.4",
+  "b": "bie/brain/saancha/amino.py",
+  "d": "Model json.",
+  "ag": "Game aur tutor ke 'agar' sawaal (2.4, 2.6).",
+  "r": [],
+  "lv": "3",
+  "ran": false,
+  "first": null,
+  "last": null,
+  "nf": 1,
+  "files": [
+   "bie/brain/saancha/amino.py"
+  ]
+ },
+ {
+  "id": "K161",
+  "a": "09 Film: player, look aur render",
+  "m": [
+   "L4",
+   "L5"
+  ],
+  "n": "Film ruk kar poochhe: 'pehle socho' aur 'ulta socho' (socho)",
+  "ky": "Navin ka pass criterion (24 Dec): film dekh kar concept samjhoon, kaaran bata sakun, naye example par laga sakun.",
+  "k": "Agle amino acid ka badlav dikhne se pehle film poochhti hai ki woh kahan jayega; aakhir mein ulta: station par NH₂ lage to kaun sa amino acid. Jawab model se; tap par sahi-galat aur kaaran; tap na ho to 14 s baad khud.",
+  "u": "12.6 film C ka naya hissa.",
+  "s": "2 INTEGRATED; asli bachchon par nahi.",
+  "h": "Khula PR #557.",
+  "as": "→ 2.4, 2.4 (L.14 ismein mila)",
+  "b": "chhaya_film.socho_lagao; studio_player socho card",
+  "d": "Sawaal card.",
+  "ag": "Har model wali film (2.4, 2.4 (L.14 ismein mila)).",
+  "r": [],
+  "lv": "2",
+  "ran": true,
+  "first": "2026-12-07",
+  "last": "2026-12-24",
+  "nf": 1,
+  "files": [
+   "bie/brain/chhaya_film.py"
+  ]
+ },
+ {
+  "id": "K162",
+  "a": "09 Film: player, look aur render",
+  "m": [
+   "V"
+  ],
+  "n": "Film ka ek hissa alag se chalana (film_hissa)",
+  "ky": "Navin (24 Dec): purana aur naya sequence saath mein dikhao.",
+  "k": "Poori film wahi rehti hai, sirf chuni lines chalti hain; do filmon ke wahi lines agal-bagal dekhe ja sakte hain; tutor aur Living Book bhi kisi hisse par seedha bhej sakenge.",
+  "u": "12.6c ka amino acid page.",
+  "s": "2 INTEGRATED.",
+  "h": "Khula PR #557.",
+  "as": "→ 2.3",
+  "b": "tools/film_hissa.py; studio_player F.hissa",
+  "d": "Film page.",
+  "ag": "Review aur 'kisi bhi kadam tak' (2.3).",
+  "r": [],
+  "lv": "2",
+  "ran": false,
+  "first": null,
+  "last": null,
+  "nf": 1,
+  "files": [
+   "tools/film_hissa.py"
+  ]
  }
 ]
