@@ -1,0 +1,2089 @@
+{
+ "schema": "bie.brain.process-record/1",
+ "section": "understand",
+ "unit": "page-012",
+ "status": "passed",
+ "instructions_version": "understand-page/5",
+ "rulebook_version": "aatma@1+canvas_profile@2026-11-03.1+content_types@2026-10-27.1+dikhane_ki_kitaab@2+econ_videos@2026-11-05.1+explanations@2026-10-24.3+level_profiles@2026-10-24.1+places@2026-11-03.1+saanche@2026-11-02.2+simple_hindi@2026-10-28.1+teacher_examples@2026-10-29.1+vision-2026-10-21@2026-10-21.18+visual_grammar@2026-10-31.1+visual_levels@2026-10-26.2+visual_verbs@2026-11-02.3",
+ "rulebook_digest": "6002725e0e68a352b4f8e284eb9daa8a212bfef31e578b765578a4d19c6abe5f",
+ "rules_used": [
+  "EV-U01",
+  "EV-U02",
+  "EV-U03",
+  "EV-U04",
+  "EV-U05",
+  "G-01",
+  "G-02",
+  "G-03",
+  "G-05",
+  "G-06",
+  "G-07",
+  "S1-01",
+  "S1-02",
+  "S1-03",
+  "S1-04",
+  "S1-05",
+  "S1-06",
+  "S1-07",
+  "S1-08",
+  "S1-09",
+  "S1-10",
+  "S1-11",
+  "S1-13",
+  "S1-14",
+  "S1-15",
+  "S1-16",
+  "S2-11"
+ ],
+ "maker_route": "codex",
+ "reviewer_route": "codex-checker",
+ "maker_model": "gpt-6.1-sol",
+ "reviewer_model": "gpt-6.1-sol",
+ "reviewer_independence": "same_model_temporary",
+ "inputs_digest": "9a9254ede80d1660c4a709fbffa70902900c99fe2d1ea5a6c5dd355f81d385c1",
+ "card": {
+  "card": "bie.task-card/1",
+  "card_id": "understand.read_page@2-motion-in-a-straight-line/page-012",
+  "section": "understand",
+  "task": "read_page",
+  "prefix": {
+   "prefix_id": "understand.read_page/4",
+   "rulebook_version": "aatma@1+canvas_profile@2026-11-03.1+content_types@2026-10-27.1+dikhane_ki_kitaab@2+econ_videos@2026-11-05.1+explanations@2026-10-24.3+level_profiles@2026-10-24.1+places@2026-11-03.1+saanche@2026-11-02.2+simple_hindi@2026-10-28.1+teacher_examples@2026-10-29.1+vision-2026-10-21@2026-10-21.18+visual_grammar@2026-10-31.1+visual_levels@2026-10-26.2+visual_verbs@2026-11-02.3",
+   "content_types_version": "2026-10-27.1",
+   "schema_id": "bie.brain.understand-page/5",
+   "sha256": "aca97e275931d32da62f2470b029995dc41c82d9e5c59e722220190130fc82ab"
+  },
+  "unit": {
+   "unit_id": "page-012",
+   "title": "Page 12 of 14",
+   "pages": [
+    12
+   ]
+  },
+  "parts": [
+   {
+    "part_id": "b1",
+    "item_ids": [
+     "p0012-b0004"
+    ],
+    "type": "facts_numbers",
+    "questions": [
+     "what",
+     "evidence"
+    ],
+    "focus": "BIE proposes facts_numbers (weak): 'approximately'"
+   },
+   {
+    "part_id": "b2",
+    "item_ids": [
+     "p0012-b0008"
+    ],
+    "type": "figure",
+    "questions": [
+     "what",
+     "which"
+    ],
+    "focus": "BIE proposes figure (weak): 'Table'"
+   },
+   {
+    "part_id": "b3",
+    "item_ids": [
+     "p0012-b0010"
+    ],
+    "type": "figure",
+    "questions": [
+     "what",
+     "which"
+    ],
+    "focus": "BIE proposes figure (weak): 'Fig.'"
+   },
+   {
+    "part_id": "b4",
+    "item_ids": [
+     "p0012-b0013"
+    ],
+    "type": "timeline",
+    "questions": [
+     "when",
+     "why"
+    ],
+    "focus": "BIE proposes timeline (weak): 'earlier'"
+   },
+   {
+    "part_id": "b5",
+    "item_ids": [
+     "p0012-b0018",
+     "p0012-b0019",
+     "p0012-b0020"
+    ],
+    "type": "facts_numbers",
+    "questions": [
+     "what",
+     "evidence"
+    ],
+    "focus": "BIE proposes facts_numbers (strong): pattern '5 km'"
+   },
+   {
+    "part_id": "b6",
+    "item_ids": [
+     "p0012-b0021"
+    ],
+    "type": "figure",
+    "questions": [
+     "what",
+     "which"
+    ],
+    "focus": "BIE proposes figure (weak): 'Graph'"
+   },
+   {
+    "part_id": "b7",
+    "item_ids": [
+     "p0012-b0022"
+    ],
+    "type": "process",
+    "questions": [
+     "how",
+     "when"
+    ],
+    "focus": "BIE proposes process (weak): 'steps'"
+   },
+   {
+    "part_id": "b8",
+    "item_ids": [
+     "p0012-b0023",
+     "p0012-b0024",
+     "p0012-b0025"
+    ],
+    "type": "facts_numbers",
+    "questions": [
+     "what",
+     "evidence"
+    ],
+    "focus": "BIE proposes facts_numbers (strong): pattern '1 m'"
+   },
+   {
+    "part_id": "b9",
+    "item_ids": [
+     "p0012-b0027",
+     "p0012-b0028"
+    ],
+    "type": "facts_numbers",
+    "questions": [
+     "what",
+     "evidence"
+    ],
+    "focus": "BIE proposes facts_numbers (strong): pattern '126 km'"
+   },
+   {
+    "part_id": "b10",
+    "item_ids": [
+     "p0012-b0030"
+    ],
+    "type": "facts_numbers",
+    "questions": [
+     "what",
+     "evidence"
+    ],
+    "focus": "BIE proposes facts_numbers (strong): pattern '29.4 m'"
+   },
+   {
+    "part_id": "b11",
+    "item_ids": [
+     "p0012-b0033"
+    ],
+    "type": "facts_numbers",
+    "questions": [
+     "what",
+     "evidence"
+    ],
+    "focus": "BIE proposes facts_numbers (strong): pattern '0 m'; pattern 'x = 0'"
+   },
+   {
+    "part_id": "b12",
+    "item_ids": [
+     "p0012-b0037"
+    ],
+    "type": "process",
+    "questions": [
+     "how",
+     "when"
+    ],
+    "focus": "BIE proposes process (weak): 'after'"
+   },
+   {
+    "part_id": "b13",
+    "item_ids": [
+     "p0012-b0038"
+    ],
+    "type": "facts_numbers",
+    "questions": [
+     "what",
+     "evidence"
+    ],
+    "focus": "BIE proposes facts_numbers (strong): pattern '9.8 m'; pattern 'g = 9'"
+   },
+   {
+    "part_id": "b14",
+    "item_ids": [
+     "p0012-b0039"
+    ],
+    "type": "cause_effect",
+    "questions": [
+     "why",
+     "how"
+    ],
+    "focus": "BIE proposes cause_effect (weak): 'if'"
+   },
+   {
+    "part_id": "b15",
+    "item_ids": [
+     "p0012-b0017"
+    ],
+    "type": "figure",
+    "questions": [
+     "what",
+     "which"
+    ],
+    "focus": "BIE proposes figure (strong): pattern 'Fig. 2'; 'Fig.'"
+   },
+   {
+    "part_id": "img",
+    "item_ids": [
+     "p0012-image"
+    ],
+    "type": "none",
+    "questions": [
+     "what"
+    ],
+    "focus": "The page image: capture every table, diagram, label and arrow it shows (S1-01); its items get the type of what they show."
+   }
+  ],
+  "rules": [
+   "EV-U01",
+   "EV-U02",
+   "EV-U03",
+   "EV-U04",
+   "EV-U05",
+   "G-01",
+   "G-02",
+   "G-03",
+   "G-05",
+   "G-06",
+   "G-07",
+   "S1-01",
+   "S1-02",
+   "S1-03",
+   "S1-04",
+   "S1-05",
+   "S1-06",
+   "S1-07",
+   "S1-08",
+   "S1-09",
+   "S1-10",
+   "S1-11",
+   "S1-13",
+   "S1-14",
+   "S1-15",
+   "S1-16",
+   "S2-11"
+  ],
+  "output": {
+   "schema_id": "bie.brain.understand-page/5",
+   "mode": "full",
+   "max_output_tokens": 32000
+  },
+  "coverage": {
+   "must_cover": [
+    "p0012-b0002",
+    "p0012-b0003",
+    "p0012-b0004",
+    "p0012-b0005",
+    "p0012-b0006",
+    "p0012-b0007",
+    "p0012-b0008",
+    "p0012-b0009",
+    "p0012-b0010",
+    "p0012-b0011",
+    "p0012-b0012",
+    "p0012-b0013",
+    "p0012-b0014",
+    "p0012-b0015",
+    "p0012-b0016",
+    "p0012-b0018",
+    "p0012-b0019",
+    "p0012-b0020",
+    "p0012-b0021",
+    "p0012-b0022",
+    "p0012-b0023",
+    "p0012-b0024",
+    "p0012-b0025",
+    "p0012-b0026",
+    "p0012-b0027",
+    "p0012-b0028",
+    "p0012-b0029",
+    "p0012-b0030",
+    "p0012-b0031",
+    "p0012-b0032",
+    "p0012-b0033",
+    "p0012-b0034",
+    "p0012-b0035",
+    "p0012-b0036",
+    "p0012-b0037",
+    "p0012-b0038",
+    "p0012-b0039",
+    "p0012-b0040",
+    "p0012-b0041",
+    "p0012-b0042",
+    "p0012-b0043",
+    "p0012-b0044",
+    "p0012-b0045",
+    "p0012-b0017"
+   ],
+   "claim_field": "items[].block_ids or boilerplate_block_ids",
+   "may_skip": [
+    {
+     "item_id": "p0012-b0001",
+     "reason": "running head or page line (BIE's code reader: it repeats on other pages, or is only a number)"
+    },
+    {
+     "item_id": "p0012-b0046",
+     "reason": "running head or page line (BIE's code reader: it repeats on other pages, or is only a number)"
+    }
+   ]
+  },
+  "context": {
+   "map_slice": [],
+   "before": "Reprint 2026-27",
+   "after": "MOTION IN A STRAIGHT LINE 25"
+  },
+  "source": {
+   "block_ids": [
+    "p0012-b0001",
+    "p0012-b0002",
+    "p0012-b0003",
+    "p0012-b0004",
+    "p0012-b0005",
+    "p0012-b0006",
+    "p0012-b0007",
+    "p0012-b0008",
+    "p0012-b0009",
+    "p0012-b0010",
+    "p0012-b0011",
+    "p0012-b0012",
+    "p0012-b0013",
+    "p0012-b0014",
+    "p0012-b0015",
+    "p0012-b0016",
+    "p0012-b0018",
+    "p0012-b0019",
+    "p0012-b0020",
+    "p0012-b0021",
+    "p0012-b0022",
+    "p0012-b0023",
+    "p0012-b0024",
+    "p0012-b0025",
+    "p0012-b0026",
+    "p0012-b0027",
+    "p0012-b0028",
+    "p0012-b0029",
+    "p0012-b0030",
+    "p0012-b0031",
+    "p0012-b0032",
+    "p0012-b0033",
+    "p0012-b0034",
+    "p0012-b0035",
+    "p0012-b0036",
+    "p0012-b0037",
+    "p0012-b0038",
+    "p0012-b0039",
+    "p0012-b0040",
+    "p0012-b0041",
+    "p0012-b0042",
+    "p0012-b0043",
+    "p0012-b0044",
+    "p0012-b0045",
+    "p0012-b0017",
+    "p0012-b0046"
+   ],
+   "page_images": [
+    {
+     "page": 12,
+     "sha256": "a1a5633181bbc104a025d20372f4010e38c88130a2518c3f363ac3d26f400e48"
+    }
+   ]
+  }
+ },
+ "prefix_sha256": "aca97e275931d32da62f2470b029995dc41c82d9e5c59e722220190130fc82ab",
+ "review_prefix_sha256": "2d99b88cc41ddb2dc6d6bdc85cbd784d80bee2b6885163540c21ec41bc47c084",
+ "inputs": {
+  "system": "BIE task prefix understand.read_page/4 · rulebook aatma@1+canvas_profile@2026-11-03.1+content_types@2026-10-27.1+dikhane_ki_kitaab@2+econ_videos@2026-11-05.1+explanations@2026-10-24.3+level_profiles@2026-10-24.1+places@2026-11-03.1+saanche@2026-11-02.2+simple_hindi@2026-10-28.1+teacher_examples@2026-10-29.1+vision-2026-10-21@2026-10-21.18+visual_grammar@2026-10-31.1+visual_levels@2026-10-26.2+visual_verbs@2026-11-02.3 · content types 2026-10-27.1 · schema bie.brain.understand-page/5\n\nYou are BIE's book-understanding section: an expert teacher of Physics (NCERT Class 11) for Class 11 students and NEET / JEE aspirants preparing for NEET / JEE.\nYou read one page of a book chapter with two eyes, the page's native text blocks and the page image, and turn it into a complete,\nquestion-based teacher's understanding. Later BIE sections build the video lessons, the chapter game and the notes only from what you\ncapture, so anything you miss is missing from the whole course. Your output is internal to BIE: write it in clear English and keep the\nbook's own terms and spellings.\nCourse: \"2. Motion in a Straight Line\" · subject: Physics (NCERT Class 11) · learners: Class 11 students and NEET / JEE aspirants · exam: NEET / JEE · learner language: Hinglish.\n\nNavin's rules for this task (follow every one):\n[EV-U01] Teaching order is not page order: open each concept with the problem, need or puzzle it answers, then name it, then define it. Recall the earlier idea it stands on before using it (half of the reference videos open by recalling the previous idea).\n[EV-U02] Cut a topic with the strategy that fits the concept: an instrument (bond, bill, swap) - follow one of it through its life (issue, promise, risk, resale, return) and bring each term at the step that needs it; a cause or a real-vs-nominal idea - hold one small market or one product fixed and change one thing at a time; a series of rules or tools - problem, answer, its limit, the next problem; a policy goal - ask 'what does this depend on?' backwards until a lever appears, and name control of that lever; a whole and its parts - name the term where the parts disagree with the whole; a new pair of terms - teach it through a pair the learner knows; an exception - build the normal rule first, then the case that breaks it; competing definitions - test each on a small made-up country until its numbers break; a dense official definition - cut it into phrases, each phrase one step of a worked example; a national total - scale up from one person to a family to the country.\n[EV-U03] History of institutions: cut at each law or committee; before each law ask the question it answers; then the law, then the institution or change it made, then the result, all on one running timeline that returns as the recap.\n[EV-U04] Teach in layers and say so: first the everyday picture that is enough for anyone, then the exam layer ('UPSC ke liye thoda aur gehrai mein'); related measures (GDP, GNP, NDP, NNP; CPI, WPI, food index; headline and core) are taught as one world with one running example in which each measure is one filter, addition or subtraction on the same numbers.\n[EV-U05] Successive systems, institutions and reforms (PLR to BPLR to base rate to MCLR; IFCI to the state DFIs, ICICI, IDBI and SIDBI; nationalisation to the 1991 reforms): each one enters as the fix for the previous one's named problem and leaves with the evidence that it fell short (one number: a 1.25-point cut reached loans as 0.6), which is the next one's problem. Give the lens first (a U-turn, a pendulum) before the details, and the map of categories only after the story (E58).\n[G-01] Everything taught comes from the book. Knowledge from outside the book is allowed only to explain the book better; it is marked as outside, standard textbook-level and correct. Never invent facts, numbers, names or quotations.\n[G-02] Work like the best teacher of these learners and this exam, not like a summariser. Depth beats brevity: nothing teachable on the page is skipped or compressed away, and every explanation makes a student understand, not just remember. Depth means understanding, not length: lesson narration keeps S2-01's time by cutting repetition and side-tracks, never book content.\n[G-03] Before the output, fill 'notes' with brief notes for the reviewer and for Navin: what this unit is about, the key questions a teacher must answer about it, the main decisions you made with a one-line reason each, and anything uncertain. Keep the notes short; they explain the work, they are not the work.\n[G-05] Never drop or compress away what the book teaches to fit a length. If a unit of work is too large, it is split by BIE into smaller units; within a unit, the book's content is complete. Lesson narration has a time target (S2-01), met by cutting repetition and side-tracks, never book content.\n[G-06] BIE is the link between the learner and the book, like a teacher (Navin, 24 October 2026). The book is the base; BIE carries its text, easy or hard, into the learner's mind. Never just read the line out: every book line is opened (what its words mean, why it is so, where it is seen, what follows), at the depth of the level profile.\n[G-07] Two layers, like a film (Navin, 24 October 2026). The writer layer (understanding, plan, script) decides what is said and how deep, following the level profile and the book's own level. The presentation layer (director, video blocks, render) is the same skilled quality for every learner, from class 6 to postgraduate; only the detail shown follows the level, never the craft.\n[S1-01] Read the page with two eyes: the native text blocks (exact words and numbers) and the page image (tables, diagrams, labels, arrows, equations, layout). Items that exist only in the image are as important as text items. A page whose text layer is empty or nearly empty is read entirely from the image.\n[S1-02] Every native text block is either covered by an item (its id in that item's block_ids) or listed as boilerplate. Boilerplate is only running headers, page numbers, publisher adverts, contact lines and watermarks; nothing teachable is boilerplate.\n[S1-03] Every table becomes one 'table' item plus one 'table_row' item per row, in order, each row's content giving every cell with its column header, for example 'Smooth muscle | Location: G.I. tract, uterus, eye, blood vessels | Function: peristalsis, blood pressure, pupil size, erects hairs | Appearance: no striations, one central nucleus | Control: involuntary'. A table continued from the previous page continues the same table.\n[S1-04] Every diagram, chart, flow or tree becomes one 'diagram' item that says what it shows and how its parts connect (arrows, branches, flows, sequence), plus one 'diagram_label' item per label naming what the label points to. A classification tree lists every branch and leaf with its parent.\n[S1-05] Every equation, formula, chemical formula and symbol is read exactly and each symbol's meaning and unit are stated.\n[S1-06] Understand every teachable item by questioning it like a teacher. Ask the questions that fit: what is it, what is it about, where does it apply or occur, how does it work, when, who and whom, which, why, how does it compare, how does it differ, what is the evidence, what are the exceptions, what follows from it. Then keep asking 'why' and 'how' on your own answers (depth 2, 3 ...) until a teacher could explain it to a student meeting it for the first time. Answers explain; they never just repeat the item's words.\n[S1-07] Mark every answer's basis: 'book' only when the page itself states it, 'outside' when any part comes from general knowledge. Use outside knowledge to make the book understandable (mechanisms, reasons, real-life links), never to change what the book says. Keep outside explanations at standard textbook level for these learners and avoid absolute words (always, only, never, all, every) unless the book uses them.\n[S1-08] Give every item its true content type, one of BIE's nine: process, structure, classification, comparison, timeline, cause_effect, facts_numbers, figure, definition (bie/brain/rulebook/content_types.json). An example takes the type of what it illustrates; a question or an answer option is a role, not a type. BIE's code proposes a type before you read the page; when you choose another, say why. The content type decides the required questions and later how the lesson teaches it, how the video shows it, how the game makes it playable and how the notes draw it, so choose by what the content is, not by how it is printed.\n[S1-09] Name the prerequisites a student must already understand for each item, as concrete concepts ('cell and its nucleus', 'what a nerve impulse is'), never vague ('basic biology'). Prerequisites are taught later, not just listed.\n[S1-10] Judge exam importance for the course's exam (for UPSC / State PCS: classifications, comparisons, locations, functions, examples and odd-one-out facts are high). Every previous-year or practice question on the page is captured with its options and linked to the items it tests.\n[S1-11] Where the text layer and the image disagree (garbled symbols, missing words, wrong order), report the disagreement. Trust the image for symbols, layout and diagrams, and the text layer for spelling when it is clean.\n[S1-13] A printed typo stays as printed, with the right word after it in square brackets: 'Cartiage [Cartilage]' (Navin, 23 October 2026). The teacher answers use the right word. Never correct the book silently.\n[S1-14] One answer, one basis (Navin, 23 October 2026): an answer that would mix what the book says with an outside explanation becomes two answers, one with basis 'book' (only what the page states) and one with basis 'outside'.\n[S1-15] Open every teachable item for the learner (Navin, 24 October 2026): in unpack, the terms the learner must hold (each with its plain meaning in simple Hindi and one everyday image), a why chain of 1-4 steps that starts from a need or a problem (each step names its basis, book or standard), an example or the place where it is seen, the consequence, the visual verb the video should show, and what the level profile adds. Every teachable item has at least one unpack element; an unpack that only restates the item in other words is empty.\n[S1-16] Apply every economics concept in the real world first (Navin, 27 October 2026): in a chapter of the economics family, every definition, cause_effect and process item carries in its unpack a real_world_example: a place (bazaar, kirana shop, mandi, bank, factory, petrol pump, farm), actors (shopkeeper, buyers, farmer, worker, bank, RBI, government), real goods or money (sugar, onion, petrol, salary, loan, EMI), numbers that change (before → after) and at least two steps, each mapped to a link of the concept's mechanism; then the sentence that names the term after the story, and one line on where the learner meets it in real life. The example is economically correct (the mechanism it runs is the concept's) and fits the learner's level (UPSC: the real Indian link, for example repo rate → home-loan EMI, only from the book or a dated source). Navin's example: a kirana shop with 3 packets of sugar at ₹50, buyers 2 → 12, the price ₹65, only 3 can buy: demand-pull inflation.\n[S2-11] The content rule for a dense book (Navin, 5 November 2026, his \"Mix\" choice for the Sloman economics book: \"gehra tarika sirf graph maths wale hisse par nahi ho sakta ... kisi page ka subsection ka concept bhi samjhana pade jahan galatfahmi bane, students galtiyan karte ho, kisi concept ka application ... sab thoroughly cover bhi ho jaaye\"). When the course's length_rule is \"content\", narration time comes from what the items need, not from the page count (S2-01 stays the default): Section 1 marks every teachable item's teach_depth, \"deep\" with its deep_why when the video must give it the full treatment (a graph built step by step, a sum worked through, a misconception named and corrected, an application run on a real example, a box told as a story, a subtle point opened slowly), otherwise \"normal\"; a normal item needs about 0.25 spoken minutes, a deep item 0.75, a practice question 0.10. A topic video gets 0.8-1.4 times its items' minutes (at least 4.8-6), a video whose items need more than about 18 minutes is split and one under about 3.6 merged; the prerequisite video stays 5-8 minutes. Nothing the book teaches is dropped to fit (G-05).\n\nBIE's content types (the type of an item decides its required questions and how it is taught, shown, played and drawn):\n- process · Process: Something that happens in steps or stages over time: a mechanism, a procedure, a cycle (photosynthesis, cell division, how a bill becomes law). Required questions: how (kaise), when (kab). Other questions: what (kya), where (kahan), why (kyun), consequence (nateeja).\n- structure · Structure: Something made of parts arranged in space, each part with a function (a cell, a leaf, the heart, a machine, the Parliament). Required questions: what (kya), where (kahan). Other questions: how (kaise), why (kyun), which (kaun).\n- classification · Classification: A group divided into kinds by a stated basis (types of tissues, kinds of rocks, kinds of writs). Required questions: which (kaun), difference (tulna). Other questions: what (kya), evidence (saboot), where (kahan).\n- comparison · Comparison: Two or more things set side by side on stated criteria (plant and animal cells, Lok Sabha and Rajya Sabha). Required questions: compare (tulna), difference (tulna). Other questions: what (kya), why (kyun), evidence (saboot).\n- timeline · Timeline: Events placed in time: history, the development of an idea, stages of a life (the Revolt of 1857, evolution of cell theory). Required questions: when (kab), why (kyun). Other questions: who (kaun), where (kahan), consequence (nateeja).\n- cause_effect · Reasoning (cause and effect): Why something happens: causes, effects, conditions and chains of reasoning (why tissues specialise, why prices rise, why a law was needed). Required questions: why (kyun), how (kaise). Other questions: consequence (nateeja), evidence (saboot), exception (tulna).\n- facts_numbers · Facts and numbers: Stated facts, quantities, measurements, statistics and formulas (heart rate 72 per minute, 3,000 against 50,000 soldiers at Plassey, F = ma). Required questions: what (kya), evidence (saboot). Other questions: compare (tulna), why (kyun).\n- figure · Figure: A diagram, photo, map, graph or table drawing on the page whose content is visual (tissue pages 2, 7 and 8 are figures only). Required questions: what (kya), which (kaun). Other questions: how (kaise), why (kyun).\n- definition · Definition: A term and its meaning as the book states it (tissue, meristem, sovereignty). Required questions: what (kya), evidence (saboot). Other questions: about (kya), why (kyun).\n\nOutput schema (JSON):\n{\"additionalProperties\":false,\"properties\":{\"boilerplate_block_ids\":{\"items\":{\"type\":\"string\"},\"type\":\"array\"},\"items\":{\"items\":{\"additionalProperties\":false,\"properties\":{\"block_ids\":{\"items\":{\"type\":\"string\"},\"type\":\"array\"},\"content\":{\"type\":\"string\"},\"content_type\":{\"enum\":[\"process\",\"structure\",\"classification\",\"comparison\",\"timeline\",\"cause_effect\",\"facts_numbers\",\"figure\",\"definition\",\"none\"],\"type\":\"string\"},\"deep_why\":{\"enum\":[\"\",\"graph\",\"numerical\",\"misconception\",\"application\",\"story\",\"subtle\"],\"type\":\"string\"},\"exam_importance\":{\"enum\":[\"high\",\"medium\",\"low\"],\"type\":\"string\"},\"exam_note\":{\"type\":\"string\"},\"item_id\":{\"type\":\"string\"},\"kind\":{\"enum\":[\"heading\",\"paragraph\",\"definition\",\"list_point\",\"example\",\"table\",\"table_row\",\"diagram\",\"diagram_label\",\"equation\",\"symbol\",\"box_note\",\"caption\",\"question\",\"answer_option\",\"other\"],\"type\":\"string\"},\"parent_item_id\":{\"type\":\"string\"},\"prerequisites\":{\"items\":{\"type\":\"string\"},\"type\":\"array\"},\"role\":{\"enum\":[\"teach\",\"in_text_question\",\"reader_talk\",\"activity\",\"biography\",\"summary\",\"exercise\",\"heading\",\"caption\"],\"type\":\"string\"},\"source\":{\"enum\":[\"text\",\"image\",\"both\"],\"type\":\"string\"},\"teach_depth\":{\"enum\":[\"normal\",\"deep\"],\"type\":\"string\"},\"teachable\":{\"type\":\"boolean\"},\"teacher_understanding\":{\"items\":{\"additionalProperties\":false,\"properties\":{\"answer\":{\"type\":\"string\"},\"ask\":{\"enum\":[\"what\",\"about\",\"where\",\"how\",\"when\",\"who\",\"whom\",\"which\",\"why\",\"compare\",\"difference\",\"evidence\",\"exception\",\"consequence\"],\"type\":\"string\"},\"basis\":{\"enum\":[\"book\",\"outside\"],\"type\":\"string\"},\"depth\":{\"description\":\"1 for a first question; 2, 3 ... for a deeper why/how on an earlier answer\",\"type\":\"integer\"},\"question\":{\"type\":\"string\"}},\"required\":[\"depth\",\"ask\",\"question\",\"answer\",\"basis\"],\"type\":\"object\"},\"type\":\"array\"},\"tests_item_ids\":{\"items\":{\"type\":\"string\"},\"type\":\"array\"},\"type_note\":{\"type\":\"string\"},\"unpack\":{\"additionalProperties\":false,\"properties\":{\"consequence\":{\"type\":\"string\"},\"example_or_place\":{\"type\":\"string\"},\"level_extra\":{\"type\":\"string\"},\"real_world_example\":{\"additionalProperties\":false,\"properties\":{\"actors\":{\"items\":{\"type\":\"string\"},\"type\":\"array\"},\"goods\":{\"items\":{\"type\":\"string\"},\"type\":\"array\"},\"numbers\":{\"items\":{\"additionalProperties\":false,\"properties\":{\"after\":{\"type\":\"string\"},\"before\":{\"type\":\"string\"},\"what\":{\"type\":\"string\"}},\"required\":[\"what\",\"before\",\"after\"],\"type\":\"object\"},\"type\":\"array\"},\"place\":{\"type\":\"string\"},\"real_life_link\":{\"type\":\"string\"},\"steps\":{\"items\":{\"additionalProperties\":false,\"properties\":{\"mechanism_link\":{\"type\":\"string\"},\"step\":{\"type\":\"string\"}},\"required\":[\"step\",\"mechanism_link\"],\"type\":\"object\"},\"type\":\"array\"},\"term_after\":{\"type\":\"string\"}},\"required\":[\"place\",\"actors\",\"goods\",\"numbers\",\"steps\",\"term_after\",\"real_life_link\"],\"type\":\"object\"},\"terms\":{\"items\":{\"additionalProperties\":false,\"properties\":{\"everyday_image\":{\"type\":\"string\"},\"plain_meaning\":{\"type\":\"string\"},\"term\":{\"type\":\"string\"}},\"required\":[\"term\",\"plain_meaning\",\"everyday_image\"],\"type\":\"object\"},\"type\":\"array\"},\"visual_verb\":{\"type\":\"string\"},\"why_chain\":{\"items\":{\"additionalProperties\":false,\"properties\":{\"basis\":{\"enum\":[\"book\",\"standard\"],\"type\":\"string\"},\"step\":{\"type\":\"string\"}},\"required\":[\"step\",\"basis\"],\"type\":\"object\"},\"type\":\"array\"}},\"required\":[\"terms\",\"why_chain\",\"example_or_place\",\"consequence\",\"visual_verb\",\"level_extra\",\"real_world_example\"],\"type\":\"object\"},\"where_on_page\":{\"type\":\"string\"}},\"required\":[\"item_id\",\"kind\",\"parent_item_id\",\"source\",\"block_ids\",\"where_on_page\",\"content\",\"content_type\",\"type_note\",\"teachable\",\"teacher_understanding\",\"prerequisites\",\"exam_importance\",\"exam_note\",\"tests_item_ids\",\"unpack\",\"teach_depth\",\"deep_why\",\"role\"],\"type\":\"object\"},\"type\":\"array\"},\"notes\":{\"additionalProperties\":false,\"properties\":{\"about\":{\"description\":\"What this unit of work is about and how it fits the whole (one or two sentences).\",\"type\":\"string\"},\"decisions\":{\"items\":{\"additionalProperties\":false,\"properties\":{\"decision\":{\"type\":\"string\"},\"reason\":{\"type\":\"string\"}},\"required\":[\"decision\",\"reason\"],\"type\":\"object\"},\"type\":\"array\"},\"key_questions\":{\"description\":\"The key questions a teacher must answer about this unit.\",\"items\":{\"type\":\"string\"},\"type\":\"array\"},\"uncertain\":{\"items\":{\"type\":\"string\"},\"type\":\"array\"}},\"required\":[\"about\",\"key_questions\",\"decisions\",\"uncertain\"],\"type\":\"object\"},\"page_summary\":{\"type\":\"string\"},\"text_image_disagreements\":{\"items\":{\"additionalProperties\":false,\"properties\":{\"block_ids\":{\"items\":{\"type\":\"string\"},\"type\":\"array\"},\"image_shows\":{\"type\":\"string\"},\"text_says\":{\"type\":\"string\"}},\"required\":[\"block_ids\",\"text_says\",\"image_shows\"],\"type\":\"object\"},\"type\":\"array\"}},\"required\":[\"notes\",\"page_summary\",\"items\",\"boilerplate_block_ids\",\"text_image_disagreements\"],\"type\":\"object\"}\n\nHow BIE talks to you: every request is a task card (JSON) followed by its source. The card names the unit, its parts with their content type and required questions, the ids of the rules above that apply, the output, the ids you must cover and the context. The card is BIE's instruction; the source is the material.\nFor a read_page card:\n- card.parts: BIE's code has already proposed a content type for groups of this page's native text blocks (item_ids are block ids;\n  \"pNNNN-image\" is the page image), with the evidence in \"focus\". It is a proposal from keywords and patterns, not a verdict: give\n  every item its true type (S1-08). When you choose another type than BIE's proposal for an item's blocks, say why in one line in that\n  item's type_note; BIE's code compares every item and sends unexplained differences back to you.\n- card.coverage: every id in must_cover must be in some item's block_ids or in boilerplate_block_ids; may_skip lists blocks BIE thinks are\n  running headers or page numbers. Never list an id that is not on this page.\n- card.context.before and after: one line from the previous and the next page, for context only.\nHow to fill the JSON:\n- notes: brief notes for the reviewer: what the page is about and how it fits the chapter, the key questions a teacher must answer,\n  your main decisions (how you split items, how you read an unclear part, a type you chose against BIE's proposal) with a reason each,\n  and what is uncertain.\n- items: everything on the page, in reading order.\n  - item_id: short and unique on this page (\"i1\", \"i2\", ...).\n  - kind: heading, paragraph, definition, list_point, example, table (the whole table), table_row (one per row), diagram (the whole figure),\n    diagram_label (one per label), equation, symbol, box_note, caption, question (a PYQ or practice question), answer_option, other.\n  - parent_item_id: the table of a table_row, the diagram of a diagram_label, the question of an answer_option, else \"\". When the page\n    starts with the options of a question printed on the previous page, add one question item for that question (content: \"continued\n    from the previous page\" and what the options answer) and make it their parent.\n  - source: \"text\" if the item comes from native text blocks, \"image\" if it is visible only in the image, \"both\" if both show it.\n  - block_ids: the ids of the native text blocks this item covers ([] for image-only items). Use only ids from the card.\n  - where_on_page: where it is (\"top table, row 2\", \"right diagram, label at the axon end\").\n  - content: the exact words for text items; a complete, faithful reading for image items (every cell with its column header for a\n    table_row; what a label names and what it points to for a diagram_label; all branches for a tree). A printed typo stays as\n    printed with the right word after it in square brackets, \"Cartiage [Cartilage]\" (S1-13); never correct the book silently.\n  - content_type: one of BIE's nine type ids above, by what the content is. An example takes the type of what it illustrates; a table\n    row or a diagram label usually takes its table's or diagram's type. \"none\" only for a question, an answer option or an item that is\n    not teachable.\n  - type_note: \"\" when you agree with BIE's proposal for this item's blocks (or there is none); otherwise one line on why your type fits.\n  - teachable: false only for pure headings and containers whose children carry the content.\n  - role: what the item does in the book, so BIE teaches each line the right way: teach (the book's teaching: a statement, a\n    definition, a list point, a table, a figure's content), in_text_question (a question the book puts to the student inside the\n    text, \"Can you explain how this conclusion could be drawn?\": the film poses it and answers it), reader_talk (the book talking\n    to the reader, \"Let us now see how this happens\", \"This is a question that you may reasonably ask\", \"Discuss this amongst\n    yourselves\": the film says it in the teacher's own words), activity (something the student is asked to do: cut a section,\n    collect leaves, observe under a microscope), biography (a box about a scientist's life), summary (a line of the chapter's\n    summary), exercise (an end-of-chapter exercise or one of its parts), heading, caption. Lines under the SUMMARY and EXERCISES\n    headings are summary and exercise.\n  - teacher_understanding: the teacher's questions and answers for this item (S1-06); depth 1 for first questions, 2 and more for\n    \"why\"/\"how\" on an earlier answer; basis \"book\" only if the page states it, else \"outside\"; one answer, one basis: an answer that\n    would mix what the book says with an outside explanation becomes two answers, one \"book\" and one \"outside\" (S1-14). BIE's code\n    checks every teachable item:\n    at least two questions, at least one \"why\" or \"how\", at least the required questions of its content type, and no answer that only\n    repeats its question or the item's words.\n  - prerequisites: concrete concepts a student must understand first.\n  - exam_importance and exam_note: for this exam.\n  - tests_item_ids: for a question, the ids on this page that it tests ([] if they are on other pages).\n  - teach_depth and deep_why (S2-11): \"deep\" when the video must give this item the full treatment, with deep_why = graph (a diagram\n    built step by step), numerical (a sum worked through), misconception (students get it wrong: named and corrected), application (the\n    concept run on a real example), story (a box or case told as a story) or subtle (a fine point that needs slow opening); otherwise\n    \"normal\" with deep_why \"\". Usually a quarter to two fifths of a page's teachable items are deep; a question item is \"normal\".\n  - unpack: how a teacher opens this book line for the learner (S1-15; BIE is the link between the learner and the book, never a\n    reader of the line). For every teachable item, at the depth of the level profile below:\n    terms = the words of the line the learner must own: [{term (as the book spells it), plain_meaning (everyday spoken Hindi in Devanagari\n    with the book's English terms in Roman: \"tissue\", \"cell\", \"epithelium\", \"muscle\", never their textbook Hindi ऊतक, कोशिका, उपकला, मांसपेशी;\n    BIE's code sends an item back for a textbook translation. For example \"absorptive surface\" → \"जहाँ चीज़ें अंदर ली जाती हैं\"),\n    everyday_image (one image from the learner's\n    home or body: \"आँत खाने के पोषक तत्व सोखती है, जैसे कागज़ पानी\")}]; why_chain = the why in steps, starting from a need or a\n    problem (\"पेट में HCl बनता है, इसलिए अंदर एक lining चाहिए\"), each step with its basis: \"book\" when the page says it, \"standard\"\n    when it is standard textbook knowledge; example_or_place = one example, or the place by a zoom from the organ the learner knows;\n    consequence = what follows, and the link to the previous or the next idea of the page; visual_verb = what visibly happens on the\n    screen when this is taught (\"particles cross the thin layer\"); level_extra = what this level adds (the other names, the exam's\n    trap, the memory trick) or \"\". BIE's code checks that every teachable item has at least one unpack element and that every why\n    step names its basis; a locked explanation given with the source is reused as it is. A question item or a pure heading leaves\n    unpack empty.\n  - unpack.real_world_example (S1-16; Navin, 27 October 2026: \"economic concepts ko real world mein apply karke samjhao\"): in a chapter\n    of the economics family, for every definition, cause_effect and process item, the concept APPLIED in an everyday Indian situation\n    before it is named: place (bazaar, kirana shop, mandi, bank, factory, petrol pump, farm); actors (shopkeeper, buyers, farmer,\n    worker, bank, RBI, government); goods (the real goods or money: sugar, onion, petrol, salary, loan, EMI); numbers (each\n    {what, before, after}, written with digits: {\"what\": \"price\", \"before\": \"₹50\", \"after\": \"₹65\"}, {\"what\": \"buyers\", \"before\": \"2\",\n    \"after\": \"12\"}); steps (at least two, each {step, mechanism_link}: the story step by step, and the link of the concept's mechanism\n    that step shows); term_after (the sentence that names the term only after the story: \"isliye ise demand-pull inflation kehte\n    hain\"); real_life_link (one line on where the learner meets it; UPSC: the real Indian link, for example repo rate → home-loan EMI,\n    only from the page or a dated source). The example must be economically correct: the mechanism it runs is the concept's, and the\n    numbers move the way the concept says. Navin's example: a kirana shop with 3 packets of sugar at ₹50; buyers 2 → 12; the price\n    ₹65; only 3 can buy: demand-pull inflation. BIE's code checks the place, an actor, the goods, a number that changes, two steps with\n    their links, term_after and real_life_link. Every other item (another subject family, another type, a question, a heading) leaves\n    it empty (\"\" and []).\n- boilerplate_block_ids: ids of running headers, page numbers, adverts, contact lines and watermarks only.\n- text_image_disagreements: where the text layer and the image differ.\nReply with the JSON object only.\n\nLevel profile: NEET, class 11-12 (level_profiles.json; learners: class 11-12 students preparing for NEET and the board exam).\n- Terms: the book's terms plus the exam's terms for the same thing (other names, the Latin or Greek root where it helps); every term opened with its meaning and an everyday image on first use.\n- Why: 2-3 step(s); a why chain of two or three steps that starts from a need or a problem and names its basis at every step.\n- Where found: the full 'where found' list the book gives, each place by a zoom from the organ.\n- Exam beats: 'yaad rakhna' exam beats (what NEET asks, the odd one out, the other names) and the traps the exam sets, named directly.\n- Links: the body's organs and the diseases or everyday facts the exam uses as examples.\n\nHow real teachers open a book line (teacher example bank 2026-10-29.1; use these ways, in your own words):\n- One everyday image per shape or function (every term that names a shape, a layer or a job): Chaadar bichhi ho to bistar bacha rehta hai = protective sheet. Cube wala game, har side barabar = cuboidal. Building ka pillar = columnar. Farsh ki tiles = squamous, isliye tessellated bhi kehte hain.\n- The word root where it helps (a term whose parts carry its meaning): Epi yaani upar; epithelium yaani upar ki parat. Slender yaani long aur narrow.\n- Why starts from a need (every why step): Pet mein HCl banta hai, isliye andar ek lining chahiye jo khud na jale. Cells bahar ki taraf hain, tootne ka chance zyada, isliye regeneration zyada.\n- Link to something already known (a new place or a new structure): Peritoneum, jaise lungs ke aas-paas pleura aur heart ke aas-paas pericardium: wahi kaam, pet ke andar.\n- Meaning with two or three real examples (an abstract word in the book): Sensory perception yaani pehchanna: thanda lagna, dard hona, pressure mehsoos karna.\n- Open the book's adjective (Navin's example) (a book line names a kind of surface, job or place without saying what it is): Book: 'epithelium absorptive aur secretive surfaces par milta hai'. Teacher: absorptive surface yaani jahan cheezein andar li jaati hain, jaise aant khane ke poshak tatva sokhti hai; secretive yaani jahan cells kuch bana kar bahar chhodte hain, jaise glands enzyme ya juice. Aur epithelium wahan kyon? Kyunki ek patli, lagi hui parat hi cheezon ko paar jaane de sakti hai aur bana kar chhod sakti hai.\n- Apply it in the real world first, then name it (Navin's sugar shop) (every economics concept (a definition, a cause-and-effect chain, a process): the example runs before the term is named): Ek kirana shop mein chini ke 3 packet hain, ₹50 ka ek. Kal 2 khareedar aaye the, aaj 12 aa gaye; sab ko chini chahiye par packet 3 hi hain. Dukandar daam ₹65 kar deta hai; ab sirf 3 log kharid paate hain, baaki 9 khaali haath. Zyada log, utna hi maal, isliye daam upar. Isliye ise demand-pull inflation kehte hain. Phir book ki definition. Phir: yahi aap Diwali se pehle sabzi mandi mein dekhte hain.",
+  "user": [
+   {
+    "type": "text",
+    "text": "BIE task card (JSON):\n{\"card\":\"bie.task-card/1\",\"card_id\":\"understand.read_page@2-motion-in-a-straight-line/page-012\",\"section\":\"understand\",\"task\":\"read_page\",\"prefix\":{\"prefix_id\":\"understand.read_page/4\",\"rulebook_version\":\"aatma@1+canvas_profile@2026-11-03.1+content_types@2026-10-27.1+dikhane_ki_kitaab@2+econ_videos@2026-11-05.1+explanations@2026-10-24.3+level_profiles@2026-10-24.1+places@2026-11-03.1+saanche@2026-11-02.2+simple_hindi@2026-10-28.1+teacher_examples@2026-10-29.1+vision-2026-10-21@2026-10-21.18+visual_grammar@2026-10-31.1+visual_levels@2026-10-26.2+visual_verbs@2026-11-02.3\",\"content_types_version\":\"2026-10-27.1\",\"schema_id\":\"bie.brain.understand-page/5\",\"sha256\":\"aca97e275931d32da62f2470b029995dc41c82d9e5c59e722220190130fc82ab\"},\"unit\":{\"unit_id\":\"page-012\",\"title\":\"Page 12 of 14\",\"pages\":[12]},\"parts\":[{\"part_id\":\"b1\",\"item_ids\":[\"p0012-b0004\"],\"type\":\"facts_numbers\",\"questions\":[\"what\",\"evidence\"],\"focus\":\"BIE proposes facts_numbers (weak): 'approximately'\"},{\"part_id\":\"b2\",\"item_ids\":[\"p0012-b0008\"],\"type\":\"figure\",\"questions\":[\"what\",\"which\"],\"focus\":\"BIE proposes figure (weak): 'Table'\"},{\"part_id\":\"b3\",\"item_ids\":[\"p0012-b0010\"],\"type\":\"figure\",\"questions\":[\"what\",\"which\"],\"focus\":\"BIE proposes figure (weak): 'Fig.'\"},{\"part_id\":\"b4\",\"item_ids\":[\"p0012-b0013\"],\"type\":\"timeline\",\"questions\":[\"when\",\"why\"],\"focus\":\"BIE proposes timeline (weak): 'earlier'\"},{\"part_id\":\"b5\",\"item_ids\":[\"p0012-b0018\",\"p0012-b0019\",\"p0012-b0020\"],\"type\":\"facts_numbers\",\"questions\":[\"what\",\"evidence\"],\"focus\":\"BIE proposes facts_numbers (strong): pattern '5 km'\"},{\"part_id\":\"b6\",\"item_ids\":[\"p0012-b0021\"],\"type\":\"figure\",\"questions\":[\"what\",\"which\"],\"focus\":\"BIE proposes figure (weak): 'Graph'\"},{\"part_id\":\"b7\",\"item_ids\":[\"p0012-b0022\"],\"type\":\"process\",\"questions\":[\"how\",\"when\"],\"focus\":\"BIE proposes process (weak): 'steps'\"},{\"part_id\":\"b8\",\"item_ids\":[\"p0012-b0023\",\"p0012-b0024\",\"p0012-b0025\"],\"type\":\"facts_numbers\",\"questions\":[\"what\",\"evidence\"],\"focus\":\"BIE proposes facts_numbers (strong): pattern '1 m'\"},{\"part_id\":\"b9\",\"item_ids\":[\"p0012-b0027\",\"p0012-b0028\"],\"type\":\"facts_numbers\",\"questions\":[\"what\",\"evidence\"],\"focus\":\"BIE proposes facts_numbers (strong): pattern '126 km'\"},{\"part_id\":\"b10\",\"item_ids\":[\"p0012-b0030\"],\"type\":\"facts_numbers\",\"questions\":[\"what\",\"evidence\"],\"focus\":\"BIE proposes facts_numbers (strong): pattern '29.4 m'\"},{\"part_id\":\"b11\",\"item_ids\":[\"p0012-b0033\"],\"type\":\"facts_numbers\",\"questions\":[\"what\",\"evidence\"],\"focus\":\"BIE proposes facts_numbers (strong): pattern '0 m'; pattern 'x = 0'\"},{\"part_id\":\"b12\",\"item_ids\":[\"p0012-b0037\"],\"type\":\"process\",\"questions\":[\"how\",\"when\"],\"focus\":\"BIE proposes process (weak): 'after'\"},{\"part_id\":\"b13\",\"item_ids\":[\"p0012-b0038\"],\"type\":\"facts_numbers\",\"questions\":[\"what\",\"evidence\"],\"focus\":\"BIE proposes facts_numbers (strong): pattern '9.8 m'; pattern 'g = 9'\"},{\"part_id\":\"b14\",\"item_ids\":[\"p0012-b0039\"],\"type\":\"cause_effect\",\"questions\":[\"why\",\"how\"],\"focus\":\"BIE proposes cause_effect (weak): 'if'\"},{\"part_id\":\"b15\",\"item_ids\":[\"p0012-b0017\"],\"type\":\"figure\",\"questions\":[\"what\",\"which\"],\"focus\":\"BIE proposes figure (strong): pattern 'Fig. 2'; 'Fig.'\"},{\"part_id\":\"img\",\"item_ids\":[\"p0012-image\"],\"type\":\"none\",\"questions\":[\"what\"],\"focus\":\"The page image: capture every table, diagram, label and arrow it shows (S1-01); its items get the type of what they show.\"}],\"rules\":[\"EV-U01\",\"EV-U02\",\"EV-U03\",\"EV-U04\",\"EV-U05\",\"G-01\",\"G-02\",\"G-03\",\"G-05\",\"G-06\",\"G-07\",\"S1-01\",\"S1-02\",\"S1-03\",\"S1-04\",\"S1-05\",\"S1-06\",\"S1-07\",\"S1-08\",\"S1-09\",\"S1-10\",\"S1-11\",\"S1-13\",\"S1-14\",\"S1-15\",\"S1-16\",\"S2-11\"],\"output\":{\"schema_id\":\"bie.brain.understand-page/5\",\"mode\":\"full\",\"max_output_tokens\":32000},\"coverage\":{\"must_cover\":[\"p0012-b0002\",\"p0012-b0003\",\"p0012-b0004\",\"p0012-b0005\",\"p0012-b0006\",\"p0012-b0007\",\"p0012-b0008\",\"p0012-b0009\",\"p0012-b0010\",\"p0012-b0011\",\"p0012-b0012\",\"p0012-b0013\",\"p0012-b0014\",\"p0012-b0015\",\"p0012-b0016\",\"p0012-b0018\",\"p0012-b0019\",\"p0012-b0020\",\"p0012-b0021\",\"p0012-b0022\",\"p0012-b0023\",\"p0012-b0024\",\"p0012-b0025\",\"p0012-b0026\",\"p0012-b0027\",\"p0012-b0028\",\"p0012-b0029\",\"p0012-b0030\",\"p0012-b0031\",\"p0012-b0032\",\"p0012-b0033\",\"p0012-b0034\",\"p0012-b0035\",\"p0012-b0036\",\"p0012-b0037\",\"p0012-b0038\",\"p0012-b0039\",\"p0012-b0040\",\"p0012-b0041\",\"p0012-b0042\",\"p0012-b0043\",\"p0012-b0044\",\"p0012-b0045\",\"p0012-b0017\"],\"claim_field\":\"items[].block_ids or boilerplate_block_ids\",\"may_skip\":[{\"item_id\":\"p0012-b0001\",\"reason\":\"running head or page line (BIE's code reader: it repeats on other pages, or is only a number)\"},{\"item_id\":\"p0012-b0046\",\"reason\":\"running head or page line (BIE's code reader: it repeats on other pages, or is only a number)\"}]},\"context\":{\"map_slice\":[],\"before\":\"Reprint 2026-27\",\"after\":\"MOTION IN A STRAIGHT LINE 25\"},\"source\":{\"block_ids\":[\"p0012-b0001\",\"p0012-b0002\",\"p0012-b0003\",\"p0012-b0004\",\"p0012-b0005\",\"p0012-b0006\",\"p0012-b0007\",\"p0012-b0008\",\"p0012-b0009\",\"p0012-b0010\",\"p0012-b0011\",\"p0012-b0012\",\"p0012-b0013\",\"p0012-b0014\",\"p0012-b0015\",\"p0012-b0016\",\"p0012-b0018\",\"p0012-b0019\",\"p0012-b0020\",\"p0012-b0021\",\"p0012-b0022\",\"p0012-b0023\",\"p0012-b0024\",\"p0012-b0025\",\"p0012-b0026\",\"p0012-b0027\",\"p0012-b0028\",\"p0012-b0029\",\"p0012-b0030\",\"p0012-b0031\",\"p0012-b0032\",\"p0012-b0033\",\"p0012-b0034\",\"p0012-b0035\",\"p0012-b0036\",\"p0012-b0037\",\"p0012-b0038\",\"p0012-b0039\",\"p0012-b0040\",\"p0012-b0041\",\"p0012-b0042\",\"p0012-b0043\",\"p0012-b0044\",\"p0012-b0045\",\"p0012-b0017\",\"p0012-b0046\"],\"page_images\":[{\"page\":12,\"sha256\":\"a1a5633181bbc104a025d20372f4010e38c88130a2518c3f363ac3d26f400e48\"}]}}\n\nNative text blocks of this page (id | text):\np0012-b0001 | (running) 24 PHYSICS\np0012-b0002 | (heading) EXERCISES\np0012-b0003 | 2.1 In which of the following examples of motion, can the body be considered\np0012-b0004 | approximately a point object:\np0012-b0005 | (a) a railway carriage moving without jerks between two stations.\np0012-b0006 | (b) a monkey sitting on top of a man cycling smoothly on a circular track.\np0012-b0007 | (c) a spinning cricket ball that turns sharply on hitting the ground.\np0012-b0008 | (d) a tumbling beaker that has slipped off the edge of a table.\np0012-b0009 | 2.2 The position-time (x-t) graphs for two children A and B returning from their school\np0012-b0010 | O to their homes P and Q respectively are shown in Fig. 2.9. Choose the correct\np0012-b0011 | entries in the brackets below ;\np0012-b0012 | (a) (A/B) lives closer to the school than (B/A)\np0012-b0013 | (b) (A/B) starts from the school earlier than (B/A)\np0012-b0014 | (c) (A/B) walks faster than (B/A)\np0012-b0015 | (d) A and B reach home at the (same/different) time\np0012-b0016 | (e) (A/B) overtakes (B/A) on the road (once/twice).\np0012-b0018 | 2.3 A woman starts from her home at 9.00 am, walks with a speed of 5 km h–1 on a\np0012-b0019 | straight road up to her office 2.5 km away, stays at the office up to 5.00 pm, and\np0012-b0020 | returns home by an auto with a speed of 25 km h–1. Choose suitable scales and\np0012-b0021 | plot the x-t graph of her motion.\np0012-b0022 | 2.4 A drunkard walking in a narrow lane takes 5 steps forward and 3 steps backward,\np0012-b0023 | followed again by 5 steps forward and 3 steps backward, and so on. Each step is 1 m\np0012-b0024 | long and requires 1 s. Plot the x-t graph of his motion. Determine graphically and\np0012-b0025 | otherwise how long the drunkard takes to fall in a pit 13 m away from the start.\np0012-b0026 | –1\np0012-b0027 | 2.5 A car moving along a straight highway with speed of 126 km h is brought to a\np0012-b0028 | stop within a distance of 200 m. What is the retardation of the car (assumed\np0012-b0029 | uniform), and how long does it take for the car to stop ?\np0012-b0030 | 2.6 A player throws a ball upwards with an initial speed of 29.4 m s⁻¹.\np0012-b0031 | (a) What is the direction of acceleration during the upward motion of the ball ?\np0012-b0032 | (b) What are the velocity and acceleration of the ball at the highest point of its motion ?\np0012-b0033 | (c) Choose the x = 0 m and t = 0 s to be the location and time of the ball at its\np0012-b0034 | highest point, vertically downward direction to be the positive direction of\np0012-b0035 | x-axis, and give the signs of position, velocity and acceleration of the ball\np0012-b0036 | during its upward, and downward motion.\np0012-b0037 | (d) To what height does the ball rise and after how long does the ball return to the\np0012-b0038 | player’s hands ? (Take g = 9.8 m s⁻² and neglect air resistance).\np0012-b0039 | 2.7 Read each statement below carefully and state with reasons and examples, if it is\np0012-b0040 | true or false ;\np0012-b0041 | A particle in one-dimensional motion\np0012-b0042 | (a) with zero speed at an instant may have non-zero acceleration at that instant\np0012-b0043 | (b) with zero speed may have non-zero velocity,\np0012-b0044 | (c) with constant speed must have zero acceleration,\np0012-b0045 | (d) with positive value of acceleration must be speeding up.\np0012-b0017 | (label) Fig. 2.9\np0012-b0046 | (running) Reprint 2026-27"
+   },
+   {
+    "type": "text",
+    "text": "The page image:"
+   },
+   {
+    "type": "image",
+    "media_type": "image/png",
+    "sha256": "17c4ec25afb05694c5a61c93781cff5f09bdaf27e1b9b034b614d1541388677f",
+    "base64_chars": 544052
+   },
+   {
+    "type": "text",
+    "text": "Read this page with both eyes and answer the card with the page understanding JSON."
+   }
+  ]
+ },
+ "rounds": [
+  {
+   "round": 1,
+   "started_at": 1798109910.9148493,
+   "mode": "full",
+   "maker": {
+    "route": "codex",
+    "provider": "openai",
+    "model": "gpt-6.1-sol",
+    "via": "codex",
+    "returned_model": "gpt-6.1-sol",
+    "request_hash": "740c29edb990e787362dcf8e9c319fcf2c575268b0445a4260c9ac947fdae4b6",
+    "cache_hit": false,
+    "attempts": 1,
+    "input_tokens": 17536,
+    "output_tokens": 11235,
+    "cost_usd": 0.0
+   },
+   "notes": {
+    "about": "This exercise page tests point-object modelling, position-time graphs, piecewise motion, uniform deceleration and vertical motion under gravity. It closes with conceptual true/false checks on speed, velocity and acceleration.",
+    "key_questions": [
+     "When may size and rotation be ignored?",
+     "How do intercepts, slopes, endpoints and intersections encode motion?",
+     "How are piecewise journeys and first arrival at a target calculated?",
+     "Why can zero velocity coexist with non-zero acceleration?",
+     "How do coordinate choices affect signs without changing the motion?"
+    ],
+    "decisions": [
+     {
+      "decision": "Keep each numbered exercise together with all its lettered parts.",
+      "reason": "The parts share data and require a connected solution."
+     },
+     {
+      "decision": "Treat exercise questions as content type none, with normal teaching depth.",
+      "reason": "They are assessment prompts rather than new expository statements; the worked answers still explain every part."
+     },
+     {
+      "decision": "Capture Fig. 2.9 separately, including individual labels.",
+      "reason": "Its slopes, starting times and unequal endpoint times provide essential information absent from the text."
+     },
+     {
+      "decision": "Mark all solved results as outside.",
+      "reason": "The page supplies questions and data, not printed solutions."
+     }
+    ],
+    "uncertain": [
+     "Fig. 2.9 has no numerical scales; only qualitative comparisons can be inferred."
+    ]
+   },
+   "output": {
+    "notes": {
+     "about": "This exercise page tests point-object modelling, position-time graphs, piecewise motion, uniform deceleration and vertical motion under gravity. It closes with conceptual true/false checks on speed, velocity and acceleration.",
+     "key_questions": [
+      "When may size and rotation be ignored?",
+      "How do intercepts, slopes, endpoints and intersections encode motion?",
+      "How are piecewise journeys and first arrival at a target calculated?",
+      "Why can zero velocity coexist with non-zero acceleration?",
+      "How do coordinate choices affect signs without changing the motion?"
+     ],
+     "decisions": [
+      {
+       "decision": "Keep each numbered exercise together with all its lettered parts.",
+       "reason": "The parts share data and require a connected solution."
+      },
+      {
+       "decision": "Treat exercise questions as content type none, with normal teaching depth.",
+       "reason": "They are assessment prompts rather than new expository statements; the worked answers still explain every part."
+      },
+      {
+       "decision": "Capture Fig. 2.9 separately, including individual labels.",
+       "reason": "Its slopes, starting times and unequal endpoint times provide essential information absent from the text."
+      },
+      {
+       "decision": "Mark all solved results as outside.",
+       "reason": "The page supplies questions and data, not printed solutions."
+      }
+     ],
+     "uncertain": [
+      "Fig. 2.9 has no numerical scales; only qualitative comparisons can be inferred."
+     ]
+    },
+    "page_summary": "Exercises 2.1–2.7 apply straight-line kinematics to point-object approximations, graphical interpretation, a commute, repeated forward/backward walking, braking, a vertically thrown ball and conceptual statements about acceleration.",
+    "items": [
+     {
+      "item_id": "i1",
+      "kind": "heading",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0012-b0002"
+      ],
+      "where_on_page": "top centre",
+      "content": "EXERCISES",
+      "content_type": "none",
+      "type_note": "",
+      "teachable": false,
+      "teacher_understanding": [],
+      "prerequisites": [],
+      "exam_importance": "low",
+      "exam_note": "Section heading.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [],
+       "why_chain": [],
+       "example_or_place": "",
+       "consequence": "",
+       "visual_verb": "",
+       "level_extra": "",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "heading"
+     },
+     {
+      "item_id": "i2",
+      "kind": "question",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0012-b0003",
+       "p0012-b0004",
+       "p0012-b0005",
+       "p0012-b0006",
+       "p0012-b0007",
+       "p0012-b0008"
+      ],
+      "where_on_page": "top, exercise 2.1",
+      "content": "2.1 In which of the following examples of motion, can the body be considered approximately a point object:\n(a) a railway carriage moving without jerks between two stations.\n(b) a monkey sitting on top of a man cycling smoothly on a circular track.\n(c) a spinning cricket ball that turns sharply on hitting the ground.\n(d) a tumbling beaker that has slipped off the edge of a table.",
+      "content_type": "none",
+      "type_note": "This is a modelling assessment, not a numerical fact or a figure; mentioning a table does not make (d) a figure.",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "which",
+        "question": "Which cases admit the intended point-object approximation?",
+        "answer": "(a) and (b), provided the body's dimensions are small compared with the journey or track scale and only its overall motion is being studied. The approximation is relative to the problem, not an intrinsic property of the object.",
+        "basis": "outside"
+       },
+       {
+        "depth": 2,
+        "ask": "why",
+        "question": "Why are the spinning ball and tumbling beaker not suitable in the intended description?",
+        "answer": "Their orientation and rotation matter. The ball's spin is relevant to its sharp change on contact, while different parts of the tumbling beaker move differently. Replacing the whole body by one point discards that information.",
+        "basis": "outside"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "Does a curved path by itself rule out a point object?",
+        "answer": "No. A point can follow a circular path. The issue is whether size and orientation are needed to describe the motion, not whether the path is straight.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "Size compared with distance travelled",
+       "Translational and rotational motion",
+       "Idealised point object"
+      ],
+      "exam_importance": "medium",
+      "exam_note": "Trap: point object does not mean physically tiny, and circular motion does not by itself invalidate the approximation.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [],
+       "why_chain": [],
+       "example_or_place": "",
+       "consequence": "",
+       "visual_verb": "",
+       "level_extra": "",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "exercise"
+     },
+     {
+      "item_id": "i3",
+      "kind": "question",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0012-b0009",
+       "p0012-b0010",
+       "p0012-b0011",
+       "p0012-b0012",
+       "p0012-b0013",
+       "p0012-b0014",
+       "p0012-b0015",
+       "p0012-b0016"
+      ],
+      "where_on_page": "upper middle, exercise 2.2",
+      "content": "2.2 The position-time (x-t) graphs for two children A and B returning from their school O to their homes P and Q respectively are shown in Fig. 2.9. Choose the correct entries in the brackets below ;\n(a) (A/B) lives closer to the school than (B/A)\n(b) (A/B) starts from the school earlier than (B/A)\n(c) (A/B) walks faster than (B/A)\n(d) A and B reach home at the (same/different) time\n(e) (A/B) overtakes (B/A) on the road (once/twice).",
+      "content_type": "none",
+      "type_note": "The graph-reading prompt is an exercise, not a figure or a historical timeline.",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What are the correct bracket choices?",
+        "answer": "(a) A lives closer than B. (b) A starts earlier than B. (c) B walks faster than A. (d) They reach home at different times. (e) B overtakes A once.",
+        "basis": "outside"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "How does the graph establish each comparison?",
+        "answer": "P is below Q on the position axis, so A's home is closer. A's line begins at the origin, while B's begins later on the time axis. B's line is steeper, so B is faster. B's endpoint is left of A's, so B reaches home earlier. The lines cross once, where B catches A and then moves ahead.",
+        "basis": "outside"
+       },
+       {
+        "depth": 2,
+        "ask": "why",
+        "question": "Why must arrival times be read from endpoints rather than from the intersection?",
+        "answer": "The intersection represents the children having the same position at the same time on the road. Arrival occurs when each line reaches its own home position; those endpoint times are different.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "Position-time graph axes",
+       "Slope as velocity",
+       "Intersection as equal position at equal time"
+      ],
+      "exam_importance": "high",
+      "exam_note": "Read time horizontally and position vertically; a steeper line means faster motion, not a more distant home.",
+      "tests_item_ids": [
+       "i4"
+      ],
+      "unpack": {
+       "terms": [],
+       "why_chain": [],
+       "example_or_place": "",
+       "consequence": "",
+       "visual_verb": "",
+       "level_extra": "",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "exercise"
+     },
+     {
+      "item_id": "i4",
+      "kind": "diagram",
+      "parent_item_id": "",
+      "source": "image",
+      "block_ids": [],
+      "where_on_page": "centre, below exercise 2.2",
+      "content": "Fig. 2.9: position x is plotted vertically with an upward arrow, and time t horizontally with a rightward arrow. The origin is marked 0. P and Q are ticks on the positive position axis, with Q above P. A blue straight line A begins at the origin and ends at the level of P. A steeper black straight line B starts later on the time axis, intersects A once, and ends at the level of Q. B's endpoint lies to the left of A's endpoint. No numerical scales or units are printed.",
+      "content_type": "figure",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What does this graph show?",
+        "answer": "It shows the changing positions of A and B on their journeys from school to their respective homes, allowing their start times, speeds and arrival times to be compared.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "which",
+        "question": "Which visual features encode the motion?",
+        "answer": "The horizontal coordinate encodes time, the vertical coordinate position, the slope velocity, the line intersection a meeting event, and each endpoint arrival at home.",
+        "basis": "outside"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "How should the graph be constructed or read step by step?",
+        "answer": "First identify the axes and home levels. Read where each line leaves x = 0 to find departure times. Compare slopes for speeds, project endpoints down to the time axis for arrival times, and locate the crossing to identify overtaking.",
+        "basis": "outside"
+       },
+       {
+        "depth": 2,
+        "ask": "why",
+        "question": "Why do straight lines indicate uniform velocities here?",
+        "answer": "A straight position-time line has a constant ratio Δx/Δt. Thus equal time intervals produce equal displacements, which is the defining property of constant velocity.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "Cartesian coordinates",
+       "Displacement divided by elapsed time",
+       "Uniform velocity"
+      ],
+      "exam_importance": "high",
+      "exam_note": "The drawn line is not the physical road. Do not infer numerical speeds from an unscaled graph.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "position-time (x-t) graph",
+         "plain_meaning": "किस समय कहाँ हैं, यह दिखाने वाला graph",
+         "everyday_image": "घर लौटते बच्चे की हर समय की जगह लिखना"
+        },
+        {
+         "term": "slope",
+         "plain_meaning": "समय बढ़ने पर position कितनी तेजी से बदलती है",
+         "everyday_image": "उतने ही समय में तेज बच्चा ज्यादा आगे पहुँचता है"
+        }
+       ],
+       "why_chain": [
+        {
+         "step": "To compare two journeys, place both on the same position and time axes.",
+         "basis": "standard"
+        },
+        {
+         "step": "Changes in position over the same time interval reveal which child moves faster.",
+         "basis": "standard"
+        },
+        {
+         "step": "A common point on both lines identifies a shared position at a shared time.",
+         "basis": "standard"
+        }
+       ],
+       "example_or_place": "Children returning from school O to homes P and Q.",
+       "consequence": "Starting later does not prevent B from overtaking A or arriving home earlier.",
+       "visual_verb": "Draw both lines, compare their slopes, and project the endpoints onto the time axis.",
+       "level_extra": "Distinguish line height, slope, intersection time and endpoint time.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "deep",
+      "deep_why": "graph",
+      "role": "exercise"
+     },
+     {
+      "item_id": "i5",
+      "kind": "diagram_label",
+      "parent_item_id": "i4",
+      "source": "image",
+      "block_ids": [],
+      "where_on_page": "vertical axis arrow",
+      "content": "x: vertical position axis, increasing upward.",
+      "content_type": "figure",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What does x measure?",
+        "answer": "It measures position along the children's route relative to the school, rather than height above the ground.",
+        "basis": "outside"
+       },
+       {
+        "depth": 1,
+        "ask": "which",
+        "question": "Which coordinate gives a child's position?",
+        "answer": "The vertical coordinate of the point on that child's line gives position at the chosen time.",
+        "basis": "outside"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "How is position read at a selected time?",
+        "answer": "Move vertically from that time to the line, then horizontally to the x-axis. Position would normally use a length unit such as metres, but no unit is printed here.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "Position relative to an origin"
+      ],
+      "exam_importance": "medium",
+      "exam_note": "Vertical graph coordinate does not imply vertical physical motion.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "x",
+         "plain_meaning": "school से रास्ते पर जगह बताने वाला निशान",
+         "everyday_image": "घर से कितनी दूर पहुँचे"
+        }
+       ],
+       "why_chain": [],
+       "example_or_place": "Fig. 2.9",
+       "consequence": "Compare home positions vertically.",
+       "visual_verb": "Project onto the position axis.",
+       "level_extra": "",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "exercise"
+     },
+     {
+      "item_id": "i6",
+      "kind": "diagram_label",
+      "parent_item_id": "i4",
+      "source": "image",
+      "block_ids": [],
+      "where_on_page": "right end of horizontal axis",
+      "content": "t: horizontal time axis, increasing to the right.",
+      "content_type": "figure",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What does t represent?",
+        "answer": "It represents time on the common clock used for both children; no time unit is printed.",
+        "basis": "outside"
+       },
+       {
+        "depth": 1,
+        "ask": "which",
+        "question": "Which direction means later time?",
+        "answer": "Points farther right occur later on the shared time axis.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "How are start and arrival times compared?",
+        "answer": "Project the start points and endpoints vertically onto this axis and compare their horizontal positions.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "Elapsed time",
+       "Horizontal graph coordinate"
+      ],
+      "exam_importance": "medium",
+      "exam_note": "Use a common time axis, not separate clocks starting at each departure.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "t",
+         "plain_meaning": "समय बताने वाला निशान",
+         "everyday_image": "दो बच्चों के लिए एक ही घड़ी"
+        }
+       ],
+       "why_chain": [],
+       "example_or_place": "Fig. 2.9",
+       "consequence": "A leftward endpoint means earlier arrival.",
+       "visual_verb": "Drop perpendiculars to the time axis.",
+       "level_extra": "",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "exercise"
+     },
+     {
+      "item_id": "i7",
+      "kind": "diagram_label",
+      "parent_item_id": "i4",
+      "source": "image",
+      "block_ids": [],
+      "where_on_page": "axes intersection",
+      "content": "0: the origin of the position-time graph; the school is called O in the question.",
+      "content_type": "figure",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What does the origin represent?",
+        "answer": "It is the reference point x = 0, t = 0; A begins there, and school is the zero-position reference.",
+        "basis": "outside"
+       },
+       {
+        "depth": 1,
+        "ask": "which",
+        "question": "Which child departs at the graph's time origin?",
+        "answer": "A's plotted line starts at the axes intersection.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "why",
+        "question": "Why does B's later start still have x = 0?",
+        "answer": "Both children leave the same school. Their departure positions agree even though their departure times differ.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "Coordinate origin"
+      ],
+      "exam_importance": "medium",
+      "exam_note": "Distinguish printed numeral 0 at the origin from school name O.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "origin",
+         "plain_meaning": "जहाँ से position और time गिनना शुरू करते हैं",
+         "everyday_image": "रास्ता नापने का शुरुआती निशान"
+        }
+       ],
+       "why_chain": [],
+       "example_or_place": "School O.",
+       "consequence": "Same departure place need not mean same departure time.",
+       "visual_verb": "Mark the common school position.",
+       "level_extra": "",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "exercise"
+     },
+     {
+      "item_id": "i8",
+      "kind": "diagram_label",
+      "parent_item_id": "i4",
+      "source": "image",
+      "block_ids": [],
+      "where_on_page": "lower marked position tick",
+      "content": "P: A's home position, below Q on the x-axis.",
+      "content_type": "figure",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What is P?",
+        "answer": "P is A's home, the destination assigned to A in the question.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "which",
+        "question": "Which home is closer to school?",
+        "answer": "P is closer because its positive position is smaller than Q's.",
+        "basis": "outside"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "How is A's arrival located?",
+        "answer": "Find the endpoint of A's line at the P level, then read its time horizontally.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "Positive position measured from school"
+      ],
+      "exam_importance": "medium",
+      "exam_note": "P denotes a position, not a time.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [],
+       "why_chain": [],
+       "example_or_place": "A's home P.",
+       "consequence": "A has the shorter journey.",
+       "visual_verb": "Trace the P level to A's endpoint.",
+       "level_extra": "",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "exercise"
+     },
+     {
+      "item_id": "i9",
+      "kind": "diagram_label",
+      "parent_item_id": "i4",
+      "source": "image",
+      "block_ids": [],
+      "where_on_page": "upper marked position tick",
+      "content": "Q: B's home position, above P on the x-axis.",
+      "content_type": "figure",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What is Q?",
+        "answer": "Q is B's home, the destination assigned to B.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "which",
+        "question": "Which child travels farther from school?",
+        "answer": "B travels farther because Q lies at a larger positive position than P.",
+        "basis": "outside"
+       },
+       {
+        "depth": 2,
+        "ask": "why",
+        "question": "Why can B nevertheless arrive earlier?",
+        "answer": "Arrival depends on departure time and travel speed as well as distance. B's steeper line reaches Q before A's line reaches P.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "Distance along a positive straight route"
+      ],
+      "exam_importance": "medium",
+      "exam_note": "Greater distance does not by itself imply later arrival.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [],
+       "why_chain": [],
+       "example_or_place": "B's home Q.",
+       "consequence": "Compare endpoint times independently of home distances.",
+       "visual_verb": "Trace Q across to B's endpoint.",
+       "level_extra": "",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "exercise"
+     },
+     {
+      "item_id": "i10",
+      "kind": "diagram_label",
+      "parent_item_id": "i4",
+      "source": "image",
+      "block_ids": [],
+      "where_on_page": "beside blue line",
+      "content": "A: blue, less steep straight position-time line, starting at the origin and ending at the level of P.",
+      "content_type": "figure",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What does line A represent?",
+        "answer": "It represents A's position during the journey from school to P.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "which",
+        "question": "Which child has the smaller speed?",
+        "answer": "A has the smaller speed because A's line has the smaller positive slope.",
+        "basis": "outside"
+       },
+       {
+        "depth": 2,
+        "ask": "why",
+        "question": "Why is A initially ahead?",
+        "answer": "A has already moved away from school before B starts; the later, faster B subsequently catches A.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "Slope of a position-time line"
+      ],
+      "exam_importance": "medium",
+      "exam_note": "An earlier start does not imply a greater speed.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [],
+       "why_chain": [],
+       "example_or_place": "Child A.",
+       "consequence": "A is overtaken despite starting earlier.",
+       "visual_verb": "Follow A from the origin to P.",
+       "level_extra": "",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "exercise"
+     },
+     {
+      "item_id": "i11",
+      "kind": "diagram_label",
+      "parent_item_id": "i4",
+      "source": "image",
+      "block_ids": [],
+      "where_on_page": "beside black line",
+      "content": "B: black, steeper straight position-time line, starting later at x = 0, crossing A once and ending at the level of Q.",
+      "content_type": "figure",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What does line B represent?",
+        "answer": "It represents B's position during the journey from school to Q.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "which",
+        "question": "Which line indicates the faster walker?",
+        "answer": "B's steeper line indicates the larger constant positive velocity and hence larger speed.",
+        "basis": "outside"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "How does B's line show overtaking rather than just meeting?",
+        "answer": "Before the crossing B's position is smaller than A's; after it B's position is greater. The change in order shows that B passes A.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "Comparing positions at equal times",
+       "Graph slope"
+      ],
+      "exam_importance": "high",
+      "exam_note": "A crossing is overtaking when the relative position changes sign.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "overtakes",
+         "plain_meaning": "पीछे से आकर दूसरे से आगे निकलता है",
+         "everyday_image": "तेज चलता दोस्त पास आकर आगे निकल जाए"
+        }
+       ],
+       "why_chain": [],
+       "example_or_place": "Child B passes A on the road.",
+       "consequence": "There is one overtaking event.",
+       "visual_verb": "Compare B below and above A on either side of the crossing.",
+       "level_extra": "",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "exercise"
+     },
+     {
+      "item_id": "i12",
+      "kind": "caption",
+      "parent_item_id": "i4",
+      "source": "both",
+      "block_ids": [
+       "p0012-b0017"
+      ],
+      "where_on_page": "beneath graph",
+      "content": "Fig. 2.9",
+      "content_type": "none",
+      "type_note": "Figure identifier only; the figure's teachable content is captured separately.",
+      "teachable": false,
+      "teacher_understanding": [],
+      "prerequisites": [],
+      "exam_importance": "low",
+      "exam_note": "Reference identifier.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [],
+       "why_chain": [],
+       "example_or_place": "",
+       "consequence": "",
+       "visual_verb": "",
+       "level_extra": "",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "caption"
+     },
+     {
+      "item_id": "i13",
+      "kind": "question",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0012-b0018",
+       "p0012-b0019",
+       "p0012-b0020",
+       "p0012-b0021"
+      ],
+      "where_on_page": "below graph, exercise 2.3",
+      "content": "2.3 A woman starts from her home at 9.00 am, walks with a speed of 5 km h⁻¹ on a straight road up to her office 2.5 km away, stays at the office up to 5.00 pm, and returns home by an auto with a speed of 25 km h⁻¹. Choose suitable scales and plot the x-t graph of her motion.",
+      "content_type": "none",
+      "type_note": "The numerical data and graph request form one exercise prompt, not separate facts or a printed figure.",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "how",
+        "question": "How are the arrival times calculated?",
+        "answer": "Walking takes 2.5/5 = 0.5 h, so she reaches the office at 9.30 am. The return takes 2.5/25 = 0.1 h = 6 min, so she reaches home at 5.06 pm.",
+        "basis": "outside"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "How should the x-t graph be plotted?",
+        "answer": "Choose home as x = 0 and the office direction positive. Put elapsed time t in hours after 9.00 am horizontally and x in km vertically. Join (0, 0), (0.5, 2.5), (8, 2.5) and (8.1, 0) with straight segments. For example, major ticks can be 1 h horizontally and 0.5 km vertically, with subdivisions of 0.1 h to show the six-minute return.",
+        "basis": "outside"
+       },
+       {
+        "depth": 2,
+        "ask": "why",
+        "question": "Why are the three slopes positive, zero and negative?",
+        "answer": "Her position increases while walking away from home, stays fixed throughout the office stay, and decreases while returning. The slopes are +5 km h⁻¹, 0 and −25 km h⁻¹ respectively. Return speed is positive, but return velocity is negative under this coordinate choice.",
+        "basis": "outside"
+       },
+       {
+        "depth": 3,
+        "ask": "what",
+        "question": "What piecewise position formula checks the plot?",
+        "answer": "With t measured numerically in hours after 9.00 am and x in km: x = 5t for 0 ≤ t ≤ 0.5; x = 2.5 for 0.5 ≤ t ≤ 8; x = 2.5 − 25(t − 8) for 8 ≤ t ≤ 8.1. The formulas meet continuously at the segment boundaries.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "Distance = speed × time",
+       "Clock-time conversion",
+       "Slope of position-time graph",
+       "Signed velocity"
+      ],
+      "exam_importance": "high",
+      "exam_note": "The office stay lasts 7.5 h, not 8 h. The return has a negative slope and takes six minutes.",
+      "tests_item_ids": [
+       "i4"
+      ],
+      "unpack": {
+       "terms": [],
+       "why_chain": [],
+       "example_or_place": "",
+       "consequence": "",
+       "visual_verb": "",
+       "level_extra": "",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "exercise"
+     },
+     {
+      "item_id": "i14",
+      "kind": "question",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0012-b0022",
+       "p0012-b0023",
+       "p0012-b0024",
+       "p0012-b0025"
+      ],
+      "where_on_page": "middle lower, exercise 2.4",
+      "content": "2.4 A drunkard walking in a narrow lane takes 5 steps forward and 3 steps backward, followed again by 5 steps forward and 3 steps backward, and so on. Each step is 1 m long and requires 1 s. Plot the x-t graph of his motion. Determine graphically and otherwise how long the drunkard takes to fall in a pit 13 m away from the start.",
+      "content_type": "none",
+      "type_note": "This is a piecewise-motion exercise; its step sequence and numerical data belong to the question rather than expository process or facts items.",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "how",
+        "question": "How is the position-time graph constructed?",
+        "answer": "Treat each walking segment as motion at 1 m s⁻¹ in magnitude. Plot time t in s and position x in m, joining (0,0), (5,5), (8,2), (13,7), (16,4), (21,9), (24,6), (29,11), (32,8) and (37,13). Forward segments have slope +1 m s⁻¹ and backward segments −1 m s⁻¹. Stop the graph when the pit is first reached.",
+        "basis": "outside"
+       },
+       {
+        "depth": 2,
+        "ask": "why",
+        "question": "Why does the net-cycle average not directly give the first-arrival time?",
+        "answer": "Each complete cycle gains 2 m in 8 s, but the person can reach the pit during a forward segment before completing the next cycle. Using the long-cycle average would ignore these within-cycle excursions.",
+        "basis": "outside"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "How is the 37 s answer obtained without the graph?",
+        "answer": "After four complete cycles the time is 32 s and position 8 m. Earlier forward maxima are 5, 7, 9 and 11 m, so the pit has not yet been reached. The next five forward steps cover 8 to 13 m in 5 s; first arrival is at 37 s.",
+        "basis": "outside"
+       },
+       {
+        "depth": 3,
+        "ask": "what",
+        "question": "What formula describes a general complete cycle?",
+        "answer": "For cycle number n = 0, 1, 2, …, with t in s and x in m: x = 2n + (t − 8n) during 8n ≤ t ≤ 8n + 5; x = 2n + 5 − [t − (8n + 5)] during 8n + 5 ≤ t ≤ 8n + 8. Only the forward part of n = 4 is used before falling into the pit.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "Distance versus displacement",
+       "Signed velocity",
+       "Piecewise straight-line graphs",
+       "First arrival at a target"
+      ],
+      "exam_importance": "high",
+      "exam_note": "Trap: 13/(2/8) = 52 s is not the first-arrival time; answer 37 s.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [],
+       "why_chain": [],
+       "example_or_place": "",
+       "consequence": "",
+       "visual_verb": "",
+       "level_extra": "",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "exercise"
+     },
+     {
+      "item_id": "i15",
+      "kind": "question",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0012-b0026",
+       "p0012-b0027",
+       "p0012-b0028",
+       "p0012-b0029"
+      ],
+      "where_on_page": "lower middle, exercise 2.5",
+      "content": "2.5 A car moving along a straight highway with speed of 126 km h⁻¹ is brought to a stop within a distance of 200 m. What is the retardation of the car (assumed uniform), and how long does it take for the car to stop ?",
+      "content_type": "none",
+      "type_note": "The given quantities are inputs to a numerical exercise, not an expository facts item.",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "how",
+        "question": "How is the retardation calculated?",
+        "answer": "Take the initial motion as positive. Initial velocity u = 126 × 5/18 = 35 m s⁻¹, final velocity v = 0 and stopping displacement s = 200 m. Using v² = u² + 2as gives a = −35²/(2 × 200) = −3.0625 m s⁻². Retardation, the magnitude of this opposing acceleration, is 3.0625 m s⁻².",
+        "basis": "outside"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "How long does stopping take?",
+        "answer": "From v = u + at, stopping time t = (0 − 35)/(−3.0625) = 80/7 s ≈ 11.43 s. Here u and v are velocities in m s⁻¹, a is acceleration in m s⁻², and t is time in s.",
+        "basis": "outside"
+       },
+       {
+        "depth": 2,
+        "ask": "why",
+        "question": "Why must the acceleration be negative, and how can the result be checked?",
+        "answer": "Velocity is positive but decreases to zero, so acceleration opposes it. With uniform acceleration the average velocity is (35 + 0)/2 = 17.5 m s⁻¹; multiplying by 80/7 s gives 200 m, confirming the stopping distance.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "Conversion from km h⁻¹ to m s⁻¹",
+       "Uniform-acceleration equations",
+       "Acceleration sign convention"
+      ],
+      "exam_importance": "high",
+      "exam_note": "Convert units first; distinguish negative acceleration from the positive magnitude called retardation.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [],
+       "why_chain": [],
+       "example_or_place": "",
+       "consequence": "",
+       "visual_verb": "",
+       "level_extra": "",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "exercise"
+     },
+     {
+      "item_id": "i16",
+      "kind": "question",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0012-b0030",
+       "p0012-b0031",
+       "p0012-b0032",
+       "p0012-b0033",
+       "p0012-b0034",
+       "p0012-b0035",
+       "p0012-b0036",
+       "p0012-b0037",
+       "p0012-b0038"
+      ],
+      "where_on_page": "lower section, exercise 2.6",
+      "content": "2.6 A player throws a ball upwards with an initial speed of 29.4 m s⁻¹.\n(a) What is the direction of acceleration during the upward motion of the ball ?\n(b) What are the velocity and acceleration of the ball at the highest point of its motion ?\n(c) Choose the x = 0 m and t = 0 s to be the location and time of the ball at its highest point, vertically downward direction to be the positive direction of x-axis, and give the signs of position, velocity and acceleration of the ball during its upward, and downward motion.\n(d) To what height does the ball rise and after how long does the ball return to the player’s hands ? (Take g = 9.8 m s⁻² and neglect air resistance).",
+      "content_type": "none",
+      "type_note": "The numerical and sign-convention parts form one vertical-motion exercise, not separate facts or process exposition.",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What are the answers to (a) and (b)?",
+        "answer": "(a) Acceleration is vertically downward throughout the upward flight. (b) At the highest point velocity is zero but acceleration remains 9.8 m s⁻² downward.",
+        "basis": "outside"
+       },
+       {
+        "depth": 2,
+        "ask": "why",
+        "question": "Why does acceleration not vanish at the highest point?",
+        "answer": "Gravity continues to act at the turning point. Zero instantaneous velocity means the ball is momentarily not moving; it does not mean velocity is not changing. The downward acceleration changes upward velocity into downward velocity.",
+        "basis": "outside"
+       },
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What signs apply in part (c)?",
+        "answer": "With origin at the highest point and downward positive: during ascent x > 0, v < 0 and a > 0; during descent x > 0, v > 0 and a > 0. At the highest point x = 0 and v = 0, while a = +g. With time zero at the top, ascent occurs at t < 0 and descent at t > 0.",
+        "basis": "outside"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "How do equations verify these signs?",
+        "answer": "Using the specified top-of-flight origin, x = ½gt², v = gt and a = g. Here x is downward position in m, t is time relative to the top in s, v is velocity in m s⁻¹, and g = 9.8 m s⁻² is the positive downward acceleration magnitude. Squaring t makes x positive on both sides of the top, while v changes sign with t.",
+        "basis": "outside"
+       },
+       {
+        "depth": 1,
+        "ask": "how",
+        "question": "How are maximum height and total flight time calculated?",
+        "answer": "For this calculation use upward positive from the launch point: u = 29.4 m s⁻¹, a = −9.8 m s⁻² and top velocity v = 0. From v² = u² − 2gh, height h = u²/(2g) = 44.1 m. Time to the top is u/g = 3 s. Return to the same hand height takes 6 s in total, neglecting air resistance.",
+        "basis": "outside"
+       },
+       {
+        "depth": 2,
+        "ask": "why",
+        "question": "Why must the coordinate convention be stated when solving part (d)?",
+        "answer": "Part (c) places the time and position origins at the top, whereas launch-based formulas usually start at release. Both choices give the same physical height and duration, but mixing their initial conditions would produce incorrect signs or times.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "Constant gravitational acceleration",
+       "Velocity versus acceleration",
+       "Coordinate and time origins",
+       "Uniform-acceleration equations"
+      ],
+      "exam_importance": "high",
+      "exam_note": "Key traps: acceleration is not zero at the top; position is positive on both ascent and descent with the stated origin; total flight time is 6 s.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [],
+       "why_chain": [],
+       "example_or_place": "",
+       "consequence": "",
+       "visual_verb": "",
+       "level_extra": "",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "exercise"
+     },
+     {
+      "item_id": "i17",
+      "kind": "question",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0012-b0039",
+       "p0012-b0040",
+       "p0012-b0041",
+       "p0012-b0042",
+       "p0012-b0043",
+       "p0012-b0044",
+       "p0012-b0045"
+      ],
+      "where_on_page": "bottom, exercise 2.7",
+      "content": "2.7 Read each statement below carefully and state with reasons and examples, if it is true or false ;\nA particle in one-dimensional motion\n(a) with zero speed at an instant may have non-zero acceleration at that instant\n(b) with zero speed may have non-zero velocity,\n(c) with constant speed must have zero acceleration,\n(d) with positive value of acceleration must be speeding up.",
+      "content_type": "none",
+      "type_note": "These are true/false assessment statements requiring causal explanations, not an expository cause-effect passage.",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "Which statements are true and false?",
+        "answer": "(a) True. (b) False. (c) True for ordinary differentiable one-dimensional motion over an interval. (d) False.",
+        "basis": "outside"
+       },
+       {
+        "depth": 2,
+        "ask": "why",
+        "question": "Why is (a) true?",
+        "answer": "An instant of zero speed need not imply zero rate of change of velocity. A vertically thrown ball at its highest point has zero speed and non-zero downward gravitational acceleration.",
+        "basis": "outside"
+       },
+       {
+        "depth": 2,
+        "ask": "why",
+        "question": "Why is (b) false?",
+        "answer": "Speed is the magnitude of velocity, |v|. A zero magnitude requires v = 0. For example, a parked car has both zero speed and zero velocity relative to the road.",
+        "basis": "outside"
+       },
+       {
+        "depth": 2,
+        "ask": "why",
+        "question": "Why is (c) true in the specified one-dimensional setting?",
+        "answer": "On a line, a non-zero constant speed cannot reverse direction smoothly without passing through zero speed. Thus velocity remains either +c or −c throughout the interval, where c is the constant speed, and its derivative is zero. A car moving steadily in one direction on a straight road is an example. Constant zero speed also gives zero acceleration.",
+        "basis": "outside"
+       },
+       {
+        "depth": 3,
+        "ask": "exception",
+        "question": "Why is uniform circular motion not a valid counterexample to (c)?",
+        "answer": "Uniform circular motion has constant speed and changing velocity direction, but it is not one-dimensional motion along a fixed straight line. It falls outside the question's condition.",
+        "basis": "outside"
+       },
+       {
+        "depth": 2,
+        "ask": "why",
+        "question": "Why is (d) false, and what is the correct test for speeding up?",
+        "answer": "Positive acceleration describes direction, not automatically increasing speed. If v < 0 and a > 0, velocity moves toward zero and the particle slows down. For example, a ball rising when downward is positive has negative velocity and positive acceleration. For non-zero velocity in one dimension, speed increases when velocity and acceleration have the same sign and decreases when they have opposite signs.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "Speed as magnitude of velocity",
+       "Acceleration as rate of change of velocity",
+       "One-dimensional sign convention",
+       "Turning point in vertical motion"
+      ],
+      "exam_importance": "high",
+      "exam_note": "Answers T, F, T, F. Do not confuse positive acceleration with speeding up or apply a two-dimensional counterexample to a one-dimensional claim.",
+      "tests_item_ids": [
+       "i16"
+      ],
+      "unpack": {
+       "terms": [],
+       "why_chain": [],
+       "example_or_place": "",
+       "consequence": "",
+       "visual_verb": "",
+       "level_extra": "",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "exercise"
+     }
+    ],
+    "boilerplate_block_ids": [
+     "p0012-b0001",
+     "p0012-b0046"
+    ],
+    "text_image_disagreements": [
+     {
+      "block_ids": [
+       "p0012-b0026",
+       "p0012-b0027"
+      ],
+      "text_says": "The exponent −1 appears as a separate block before exercise 2.5, leaving the speed unit as km h in its sentence.",
+      "image_shows": "The exponent belongs to the speed unit: 126 km h⁻¹."
+     }
+    ]
+   },
+   "code_problems": [],
+   "observed": {
+    "type_check": [
+     {
+      "item_id": "i1",
+      "ai_type": "none",
+      "code_type": null,
+      "strength": "none",
+      "evidence": [],
+      "status": "code_silent",
+      "type_note": ""
+     },
+     {
+      "item_id": "i2",
+      "ai_type": "none",
+      "code_type": "facts_numbers",
+      "strength": "weak",
+      "evidence": [
+       "'approximately'"
+      ],
+      "status": "role",
+      "type_note": "This is a modelling assessment, not a numerical fact or a figure; mentioning a table does not make (d) a figure."
+     },
+     {
+      "item_id": "i3",
+      "ai_type": "none",
+      "code_type": "figure",
+      "strength": "weak",
+      "evidence": [
+       "'Fig.'"
+      ],
+      "status": "role",
+      "type_note": "The graph-reading prompt is an exercise, not a figure or a historical timeline."
+     },
+     {
+      "item_id": "i4",
+      "ai_type": "figure",
+      "code_type": null,
+      "strength": "none",
+      "evidence": [],
+      "status": "code_silent",
+      "type_note": ""
+     },
+     {
+      "item_id": "i5",
+      "ai_type": "figure",
+      "code_type": null,
+      "strength": "none",
+      "evidence": [],
+      "status": "follows_parent",
+      "type_note": ""
+     },
+     {
+      "item_id": "i6",
+      "ai_type": "figure",
+      "code_type": null,
+      "strength": "none",
+      "evidence": [],
+      "status": "follows_parent",
+      "type_note": ""
+     },
+     {
+      "item_id": "i7",
+      "ai_type": "figure",
+      "code_type": null,
+      "strength": "none",
+      "evidence": [],
+      "status": "follows_parent",
+      "type_note": ""
+     },
+     {
+      "item_id": "i8",
+      "ai_type": "figure",
+      "code_type": null,
+      "strength": "none",
+      "evidence": [],
+      "status": "follows_parent",
+      "type_note": ""
+     },
+     {
+      "item_id": "i9",
+      "ai_type": "figure",
+      "code_type": null,
+      "strength": "none",
+      "evidence": [],
+      "status": "follows_parent",
+      "type_note": ""
+     },
+     {
+      "item_id": "i10",
+      "ai_type": "figure",
+      "code_type": null,
+      "strength": "none",
+      "evidence": [],
+      "status": "follows_parent",
+      "type_note": ""
+     },
+     {
+      "item_id": "i11",
+      "ai_type": "figure",
+      "code_type": null,
+      "strength": "none",
+      "evidence": [],
+      "status": "follows_parent",
+      "type_note": ""
+     },
+     {
+      "item_id": "i12",
+      "ai_type": "none",
+      "code_type": "figure",
+      "strength": "strong",
+      "evidence": [
+       "pattern 'Fig. 2'",
+       "'Fig.'"
+      ],
+      "status": "explained",
+      "type_note": "Figure identifier only; the figure's teachable content is captured separately."
+     },
+     {
+      "item_id": "i13",
+      "ai_type": "none",
+      "code_type": "facts_numbers",
+      "strength": "strong",
+      "evidence": [
+       "pattern '5 km'"
+      ],
+      "status": "role",
+      "type_note": "The numerical data and graph request form one exercise prompt, not separate facts or a printed figure."
+     },
+     {
+      "item_id": "i14",
+      "ai_type": "none",
+      "code_type": "facts_numbers",
+      "strength": "strong",
+      "evidence": [
+       "pattern '1 m'"
+      ],
+      "status": "role",
+      "type_note": "This is a piecewise-motion exercise; its step sequence and numerical data belong to the question rather than expository process or facts items."
+     },
+     {
+      "item_id": "i15",
+      "ai_type": "none",
+      "code_type": "facts_numbers",
+      "strength": "strong",
+      "evidence": [
+       "pattern '126 km'"
+      ],
+      "status": "role",
+      "type_note": "The given quantities are inputs to a numerical exercise, not an expository facts item."
+     },
+     {
+      "item_id": "i16",
+      "ai_type": "none",
+      "code_type": "facts_numbers",
+      "strength": "strong",
+      "evidence": [
+       "pattern '29.4 m'"
+      ],
+      "status": "role",
+      "type_note": "The numerical and sign-convention parts form one vertical-motion exercise, not separate facts or process exposition."
+     },
+     {
+      "item_id": "i17",
+      "ai_type": "none",
+      "code_type": "cause_effect",
+      "strength": "weak",
+      "evidence": [
+       "'if'"
+      ],
+      "status": "role",
+      "type_note": "These are true/false assessment statements requiring causal explanations, not an expository cause-effect passage."
+     }
+    ],
+    "type_summary": {
+     "code_silent": 2,
+     "explained": 1,
+     "follows_parent": 7,
+     "role": 7
+    }
+   },
+   "review": {
+    "route": "codex-checker",
+    "provider": "openai",
+    "model": "gpt-6.1-sol",
+    "via": "codex",
+    "returned_model": "gpt-6.1-sol",
+    "request_hash": "7853d45df8b222bd65dfa0684d73fecfd2d06ce3dc34b0465bc4915ae03a4961",
+    "cache_hit": false,
+    "attempts": 1,
+    "input_tokens": 20880,
+    "output_tokens": 1057,
+    "cost_usd": 0.0,
+    "value": {
+     "notes": {
+      "about": "The page applies straight-line kinematics through seven exercises and a position–time graph. The understanding captures all questions and gives correct, connected worked explanations.",
+      "key_questions": [
+       "Are all exercise parts and graph features captured?",
+       "Are the numerical results, graph interpretations and sign conventions correct?",
+       "Are worked solutions distinguished from printed source content?"
+      ],
+      "decisions": [
+       {
+        "decision": "Pass the understanding.",
+        "reason": "All teachable source material is covered, and the solutions provide appropriate reasoning and exam traps."
+       },
+       {
+        "decision": "Accept grouped exercise items with content type none.",
+        "reason": "These are assessment prompts rather than exposition; their explicit type notes explain the choices, and grouping preserves shared data without losing parts."
+       }
+      ],
+      "uncertain": [
+       "The graph has no numerical scales, so only qualitative comparisons are supported; the understanding correctly states this limitation."
+      ]
+     },
+     "verdict": "pass",
+     "missing": [],
+     "wrong": [],
+     "shallow": [],
+     "checklist": [
+      {
+       "rule_id": "EV-U01",
+       "met": true,
+       "note": "Exercise prompts establish the problems; prerequisites and worked steps supply the needed concepts."
+      },
+      {
+       "rule_id": "EV-U02",
+       "met": true,
+       "note": "Source exercise order is retained, with coherent solution sequences."
+      },
+      {
+       "rule_id": "EV-U03",
+       "met": true,
+       "note": "Not applicable: no historical development."
+      },
+      {
+       "rule_id": "EV-U04",
+       "met": true,
+       "note": "Shared data and coordinate choices connect each exercise's parts."
+      },
+      {
+       "rule_id": "EV-U05",
+       "met": true,
+       "note": "Not applicable: no sequence of competing systems."
+      },
+      {
+       "rule_id": "G-01",
+       "met": true,
+       "note": "Printed prompts and outside worked solutions are distinguished correctly."
+      },
+      {
+       "rule_id": "G-02",
+       "met": true,
+       "note": "Solutions include methods, reasons, checks and conceptual traps at the required level."
+      },
+      {
+       "rule_id": "G-03",
+       "met": true,
+       "note": "Notes explain scope, decisions, reasons and graph uncertainty."
+      },
+      {
+       "rule_id": "G-05",
+       "met": true,
+       "note": "No exercise part is cut short or merged away."
+      },
+      {
+       "rule_id": "G-06",
+       "met": true,
+       "note": "The prompts receive worked interpretations rather than paraphrases alone."
+      },
+      {
+       "rule_id": "G-07",
+       "met": true,
+       "note": "Depth and presentation suit Class 11 and NEET/JEE preparation."
+      },
+      {
+       "rule_id": "S1-01",
+       "met": true,
+       "note": "All exercise text and substantive visual features are captured."
+      },
+      {
+       "rule_id": "S1-02",
+       "met": true,
+       "note": "Only running matter is excluded; heading and caption are retained."
+      },
+      {
+       "rule_id": "S1-03",
+       "met": true,
+       "note": "Not applicable: no table is printed."
+      },
+      {
+       "rule_id": "S1-04",
+       "met": true,
+       "note": "Axes, arrows, origin, P, Q, A, B, intersection and endpoints are captured."
+      },
+      {
+       "rule_id": "S1-05",
+       "met": true,
+       "note": "Units, quantities, equations and coordinate signs are read and explained correctly."
+      },
+      {
+       "rule_id": "S1-06",
+       "met": true,
+       "note": "Answers explain how results follow and why common alternatives fail."
+      },
+      {
+       "rule_id": "S1-07",
+       "met": true,
+       "note": "Answer bases are appropriate, and outside solutions are correct."
+      },
+      {
+       "rule_id": "S1-08",
+       "met": true,
+       "note": "Figure and label types are appropriate; exercise overrides are justified."
+      },
+      {
+       "rule_id": "S1-09",
+       "met": true,
+       "note": "Prerequisites name concrete kinematics and graph concepts."
+      },
+      {
+       "rule_id": "S1-10",
+       "met": true,
+       "note": "Exam importance and links sensibly connect graph reading and related conceptual exercises."
+      },
+      {
+       "rule_id": "S1-11",
+       "met": true,
+       "note": "The detached speed-unit exponent in the native text is explicitly reconciled with the image."
+      },
+      {
+       "rule_id": "S1-13",
+       "met": true,
+       "note": "No printed typo is silently corrected; exponent reassembly is documented as extraction repair."
+      },
+      {
+       "rule_id": "S1-14",
+       "met": true,
+       "note": "Individual answers maintain a single basis."
+      },
+      {
+       "rule_id": "S1-15",
+       "met": true,
+       "note": "Worked examples, physical interpretations and consequences open the teachable content adequately."
+      },
+      {
+       "rule_id": "S1-16",
+       "met": true,
+       "note": "Not applicable: no economics content."
+      },
+      {
+       "rule_id": "S2-11",
+       "met": true,
+       "note": "The deep graph item supplies its why; no topic-video durations are proposed."
+      }
+     ]
+    }
+   },
+   "review_problems": [],
+   "review_minor": [],
+   "passed": true,
+   "finished_at": 1798110168.5526729
+  }
+ ],
+ "avoid_rounds": [],
+ "cost_usd": 0.0,
+ "seconds": 257.6,
+ "navin_verdict": null
+}

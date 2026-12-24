@@ -1,0 +1,3399 @@
+# Pages · 2. Motion in a Straight Line
+
+## Page 1 · passed after 1 round(s)
+
+Motion is change in position with time and occurs from everyday bodily processes to astronomical scales. The chapter describes straight-line motion through velocity, acceleration, uniformly accelerated motion and relative velocity. Objects may be approximated as points when their size is much smaller than the distance travelled. Kinematics describes motion without investigating its causes.
+
+- **p001-i1** · heading · none · both
+  - CHAPTER TWO
+MOTION IN A STRAIGHT LINE
+- **p001-i2** · other · none · both
+  - 2.1 Introduction
+2.2 Instantaneous velocity and speed
+2.3 Acceleration
+2.4 Kinematic equations for uniformly accelerated motion
+2.5 Relative velocity
+Summary
+Points to ponder
+Exercises
+- **p001-i3** · heading · none · both
+  - 2.1 INTRODUCTION
+- **p001-i4** · example · facts_numbers · both · exam low
+  - Motion is common to everything in the universe. We walk, run and ride a bicycle. Even when we are sleeping, air moves into and out of our lungs and blood flows in arteries and veins. We see leaves falling from trees and water flowing down a dam. Automobiles and planes carry people from one place to the other.
+    - what: Does motion mean only deliberate movement of the whole body? → The examples extend beyond walking, running and cycling: air moves through the lungs and blood flows in arteries and veins even during sleep. Falling leaves, water flowing down a dam, automobiles and planes also illustrate motion.
+    - evidence: Which examples show that apparent bodily rest does not mean motion has stopped? → During sleep, air still moves into and out of the lungs and blood still flows in blood vessels.
+      - why: Why begin with these varied examples? → They separate motion from the narrow idea of a person choosing to move. A body can appear resting while material inside it changes position. _(outside the book)_
+  - **khola (unpack):**
+    - motion yaani समय बीतने पर किसी चीज़ की जगह बदलना · image: चलती bicycle और गिरता पत्ता
+    - arteries and veins yaani शरीर की वे नलियाँ जिनमें blood बहता है · image: सोते हुए भी शरीर के अंदर blood का बहना
+    - kyon: Ask whether everything stops moving when a person sleeps. _[standard]_ → Air and blood continue moving even during sleep. _[book]_ → Look beyond whole-body movement when identifying motion. _[standard]_
+    - example / jagah: Walking, running, cycling; air in lungs; blood in arteries and veins; falling leaves; water down a dam; automobiles and planes.
+    - aage: A common description is needed for very different moving objects.
+    - screen par: Track a walker, then zoom into moving air and blood.
+    - is level ke liye: These examples motivate motion; they are not all examples of straight-line motion.
+  - prerequisites: Everyday meaning of position; Lungs take in and release air; Blood flows through blood vessels
+- **p001-i5** · example · facts_numbers · both · exam low
+  - The earth rotates once every twenty-four hours and revolves round the sun once in a year. The Sun itself is in motion in the Milky Way, which is again moving within its local group of galaxies.
+    - what: What motions and time intervals does the book identify at astronomical scales? → Earth rotates once every twenty-four hours and revolves round the Sun once in a year. The Sun moves in the Milky Way, and the Milky Way moves within its local group of galaxies.
+    - evidence: What in the passage extends motion beyond Earth and the Solar System? → It explicitly includes both the Sun's motion in the Milky Way and the Milky Way's motion within its local group of galaxies.
+      - how: How are rotation and revolution different? → Rotation is turning about an axis through the object; revolution is movement around another body. A spinning globe and a globe carried around a lamp provide different pictures. _(outside the book)_
+  - **khola (unpack):**
+    - rotates yaani अपनी axis के चारों ओर घूमता है · image: अपनी जगह घूमता लट्टू
+    - revolves yaani दूसरी चीज़ के चारों ओर चक्कर लगाता है · image: बीच में रखी कुर्सी के चारों ओर चलते जाना
+    - Milky Way yaani वह galaxy जिसमें हमारा Sun है · image: कई घरों वाले इलाके जैसा, पर यहाँ stars का समूह
+    - kyon: Ask whether motion is limited to objects near us. _[standard]_ → Earth, Sun and the Milky Way provide progressively larger-scale examples. _[book]_
+    - example / jagah: Earth → Sun → Milky Way → local group of galaxies.
+    - aage: Motion is a broad physical phenomenon; this chapter deliberately selects a simpler subset.
+    - screen par: Spin Earth, orbit the Sun, then zoom outward to the galaxy.
+    - is level ke liye: Do not infer that rotation or revolution is rectilinear motion.
+  - prerequisites: Earth and Sun; A galaxy contains stars; An axis is a line about which an object can turn
+- **p001-i6** · definition · definition · both · exam high
+  - Motion is change in position of an object with time.
+    - what: What must be compared to decide whether an object is moving? → Its position must be considered as time passes: motion means that position changes with time.
+    - evidence: What observation would establish motion in a simple classroom example? → Observe a toy car at different times relative to the same floor markings. If its position changes during observation, it is moving relative to those markings. _(outside the book)_
+      - why: Why is one isolated statement of position insufficient? → A single position tells us where the object is, not whether that position is changing. Positions at different times give the needed comparison; equal initial and final positions alone do not rule out an intervening trip. _(outside the book)_
+  - **khola (unpack):**
+    - position yaani किसी चुनी हुई जगह के मुकाबले चीज़ कहाँ है · image: दरवाज़े से कितनी दूर toy car रखी है
+    - time yaani कब देखा और कितना समय बीता · image: घड़ी देखकर car की जगह दोबारा देखना
+    - kyon: A picture shows where a car is but not whether it is moving. _[standard]_ → Compare its position as time passes. _[standard]_ → Change in position with time is motion. _[book]_
+    - example / jagah: A toy car observed against fixed floor markings at successive times.
+    - aage: Describing motion requires connecting position to time, leading to velocity and acceleration.
+    - screen par: Mark successive positions beside a running clock.
+    - is level ke liye: Use one reference consistently; no net change between two snapshots does not prove absence of motion in between.
+  - prerequisites: Position relative to a chosen reference; Earlier and later times
+- **p001-i7** · question · none · both · exam medium
+  - How does the position change with time ?
+    - what: What problem does this guiding question pose? → It asks for a description of the way position changes, beyond merely recognising that motion occurs. _(outside the book)_
+    - how: How does the page propose to address this problem? → The chapter develops velocity and acceleration to describe motion, restricting attention to objects moving along a straight line.
+  - prerequisites: Motion as change in position with time
+- **p001-i8** · paragraph · definition · both · exam high
+  - In this chapter, we shall learn how to describe motion. For this, we develop the concepts of velocity and acceleration. We shall confine ourselves to the study of motion of objects along a straight line, also known as rectilinear motion. For the case of rectilinear motion with uniform acceleration, a set of simple equations can be obtained. Finally, to understand the relative nature of motion, we introduce the concept of relative velocity.
+    - what: Which motion is called rectilinear motion, and what tools does the chapter introduce? → Rectilinear motion is motion along a straight line. The chapter develops velocity and acceleration, obtains simple equations for rectilinear motion with uniform acceleration, and introduces relative velocity.
+    - evidence: Does this page promise the same simple equations for any arbitrary motion? → No. It specifically associates the simple equations with rectilinear motion having uniform acceleration.
+      - why: Why is straight-line motion a useful starting point? → Position along one fixed line can be described with one coordinate. This lets students first understand change with time without simultaneously tracking motion in multiple spatial directions. _(outside the book)_
+      - how: How should the named tools be distinguished at this introductory stage? → Velocity describes how position changes with time; acceleration describes how velocity changes with time. Uniform acceleration means acceleration remains constant, not that velocity remains constant. Relative velocity compares one object's velocity with another's. _(outside the book)_
+  - **khola (unpack):**
+    - rectilinear motion yaani सीधी line के रास्ते चलना · image: सीधे track पर चलती toy car
+    - velocity yaani जगह कितनी तेजी से और किस दिशा में बदल रही है · image: car आगे जा रही है या पीछे, और कितनी तेजी से
+    - acceleration yaani समय के साथ velocity कितनी बदल रही है · image: car का धीरे-धीरे तेज़ होना
+    - uniform acceleration yaani acceleration का समय के साथ एक जैसा रहना · image: हर बराबर समय में velocity का बराबर बदलना
+    - relative velocity yaani एक चलती चीज़ की तुलना में दूसरी की velocity · image: साथ चलती दो bicycles में एक का दूसरे से आगे निकलना
+    - kyon: Recognising motion does not describe how position changes with time. _[standard]_ → Introduce velocity and acceleration while restricting the path to a straight line. _[book]_ → Treat uniform acceleration with simple equations and relative motion with relative velocity. _[book]_
+    - example / jagah: A toy car on a straight track, first moving steadily and then speeding up; two bicycles moving alongside each other illustrate the later relative-velocity question.
+    - aage: The roadmap states both the chapter's tools and the conditions under which its simple equations will apply.
+    - screen par: Trace one straight track, vary position spacing, then compare two moving markers.
+    - is level ke liye: The informal tool meanings are standard explanatory additions; formulas and formal definitions are not printed on this page.
+  - prerequisites: Position and time; Motion; Straight and curved paths; Meaning of constant
+- **p001-i9** · paragraph · cause_effect · both · exam high
+  - In our discussions, we shall treat the objects in motion as point objects. This approximation is valid so far as the size of the object is much smaller than the distance it moves in a reasonable duration of time. In a good number of situations in real-life, the size of objects can be neglected and they can be considered as point-like objects without much error.
+    - why: Why can an extended object sometimes be treated as a point? → When its size is much smaller than the distance it moves in a reasonable duration, neglecting that size can describe the motion without much error.
+    - how: How do we decide whether the point-object approximation is appropriate? → Compare the object's size with the distance it travels over the relevant duration. The page requires the size to be much smaller than that distance.
+      - what: Does point object mean a physically tiny object with no size? → No. It is a model in which the object's spatial extent is neglected for the motion being studied. A physically large object may qualify if the relevant travel distance is much larger. _(outside the book)_
+      - exception: When does the same object need a size-aware description? → A train travelling between distant cities may be represented as a point for its journey, but calculating when its entire length clears a platform requires its length. Rotation, shape or clearance questions can also require information that a single point cannot carry. _(outside the book)_
+        - why: Why does the duration of observation matter? → The same object may travel a large distance over a long interval and a small distance over a short one. Its physical size has not changed, but the comparison relevant to the approximation has. _(outside the book)_
+  - **khola (unpack):**
+    - point objects yaani ऐसी चीज़ें जिनकी size इस motion को समझते समय नज़रअंदाज़ की जा सकती है · image: लंबे सफर के map पर train को एक dot दिखाना
+    - approximation yaani ज़रूरत के हिसाब से छोटी details छोड़कर लगभग सही description बनाना · image: map पर bus की लंबाई न बनाकर उसका marker दिखाना
+    - much smaller yaani तुलना में बहुत कम, बस थोड़ा कम नहीं · image: दो शहरों के बीच के सफर के मुकाबले car की लंबाई
+    - kyon: Tracking every part of an extended moving object can be unnecessary for a journey description. _[standard]_ → If its size is much smaller than the distance travelled in the relevant duration, that size can be neglected with little error. _[book]_ → Represent it as a point, but restore size when the question needs length or orientation. _[standard]_
+    - example / jagah: Outside illustration: the same train on a long intercity journey versus the train clearing a platform.
+    - aage: A simplified position-based description becomes useful, but its validity must be checked for the actual question.
+    - screen par: Shrink a train to a dot on a long route, then restore its length beside a platform.
+    - is level ke liye: NEET/JEE trap: a large object can be point-like and a small object can require finite-size treatment; size alone is not the criterion.
+  - prerequisites: An object has finite size; Distance travelled; Comparison of lengths; An approximation neglects details with acceptable error
+- **p001-i10** · definition · definition · both · exam medium
+  - In Kinematics, we study ways to describe motion without going into the causes of motion.
+    - what: What kind of question does kinematics answer? → It concerns ways of describing motion while leaving its causes outside that study.
+    - evidence: Which phrase fixes the boundary of kinematics on this page? → The phrase 'without going into the causes of motion' excludes explaining causes from the chapter's descriptive task.
+      - how: How can a student distinguish a descriptive question from a causal question? → Asking where a car is, how fast it moves or how its velocity changes is descriptive. Asking what interaction makes its velocity change is causal. The presence of acceleration in a question does not by itself make it a causal question. _(outside the book)_
+      - why: Why does ignoring causes here not mean motion has no causes? → A chosen scope sets aside a question rather than denying it. One can record and analyse how motion changes before investigating the interactions responsible. _(outside the book)_
+  - **khola (unpack):**
+    - Kinematics yaani motion कैसे हो रहा है, उसका description; उसे पैदा करने वाली वजह अभी नहीं · image: car कहाँ है और कितनी तेजी से चल रही है यह देखना, engine की वजह अभी न पूछना
+    - causes of motion yaani motion होने या बदलने के पीछे की वजहें · image: cart की चाल लिखने के बजाय पूछना कि उसे किसने धक्का दिया
+    - kyon: A moving car raises both 'how does it move?' and 'why does its motion change?' questions. _[standard]_ → Kinematics selects description and sets causes aside. _[book]_ → Therefore measuring acceleration can still belong to kinematics without explaining the responsible interaction. _[standard]_
+    - example / jagah: Record a cart's positions and changing speed; separately ask about the push producing the change.
+    - aage: Students can distinguish the chapter's descriptive tools from later causal explanations.
+    - screen par: Separate a position-time record from a sketch of a pushing hand.
+    - is level ke liye: Do not define kinematics as motion without acceleration or motion without forces.
+  - prerequisites: Motion; Difference between describing an observation and explaining its cause; Introductory meaning of velocity and acceleration
+- **p001-i11** · paragraph · facts_numbers · both · exam low
+  - What causes motion described in this chapter and the next chapter forms the subject matter of Chapter 4.
+    - what: Where does the book place the investigation of causes? → Chapter 4 considers what causes the motion described in this chapter and the next chapter.
+    - evidence: What shows that causes are postponed rather than rejected? → The page assigns their study to Chapter 4 after identifying this chapter's task as describing motion.
+      - why: Why is this forward link useful to a learner? → It prevents mixing two tasks: first build a precise description of motion, then investigate the physical reasons for it. _(outside the book)_
+  - **khola (unpack):**
+    - kyon: A description of motion leaves the question of causes open. _[standard]_ → The book reserves causes of this and the next chapter's motion for Chapter 4. _[book]_
+    - example / jagah: The book's progression from describing motion to investigating causes.
+    - aage: Keep causal questions for the later treatment without treating them as irrelevant.
+    - screen par: Connect the present description panel to a later causes panel.
+    - is level ke liye: No laws or force formulas are introduced on this page.
+  - prerequisites: Kinematics as description of motion; Difference between description and cause
+
+## Page 2 · passed after 1 round(s)
+
+Instantaneous velocity is v = lim(Δt→0) Δx/Δt = dx/dt. On a position-time graph it is the tangent slope. For x = 0.08t³, progressively smaller intervals centred at 4 s give average velocities approaching 3.84 m s⁻¹.
+
+- **p002-i1** · heading · none · both
+  - 2.2 INSTANTANEOUS VELOCITY AND SPEED
+- **p002-i2** · paragraph · comparison · both · exam high
+  - The average velocity tells us how fast an object has been moving over a given time interval but does not tell us how fast it moves at different instants of time during that interval. For this, we define instantaneous velocity or simply velocity v at an instant t.
+    - compare: What information do average and instantaneous velocity describe? → Average velocity describes motion over a time interval; instantaneous velocity describes motion at a specified instant t.
+    - difference: What is missing from an average velocity? → It does not specify how fast the object moves at the different instants inside the interval.
+      - why: Why can the same average conceal different motion? → Displacement divided by elapsed time compresses an entire interval into one ratio; different variations within that interval can produce the same ratio. _(outside the book)_
+  - **khola (unpack):**
+    - average velocity yaani पूरे time interval का displacement, लगे हुए समय से भाग देने पर मिलने वाला मान · image: घर से स्कूल की पूरी यात्रा का एक हिसाब
+    - instantaneous velocity yaani किसी खास पल पर position बदलने की rate · image: चलती कार की यात्रा में एक पल को रोककर देखना
+    - kyon: An interval average cannot describe each instant inside it. _[book]_ → A separate quantity is needed for the chosen instant. _[book]_
+    - example / jagah: The car's velocity at t = 4 s in Fig. 2.1.
+    - aage: A shrinking time interval is needed to define velocity at an instant.
+    - screen par: zoom from a journey interval to one instant
+    - is level ke liye: Velocity concerns signed position change, not simply distance travelled.
+  - prerequisites: displacement; average velocity as displacement divided by elapsed time
+- **p002-i3** · definition · definition · both · exam high
+  - The velocity at an instant is defined as the limit of the average velocity as the time interval Δt becomes infinitesimally small. In other words,
+    - what: What defines velocity at an instant? → It is the limiting value approached by average velocity as the time interval becomes infinitesimally small.
+    - evidence: Which expression on the page makes this definition precise? → Equation (2.1a) writes v = lim(Δt→0) Δx/Δt.
+      - how: How can an interval quantity describe an instant without dividing by zero? → Calculate ratios for nonzero intervals and examine their limiting value as the interval approaches zero; do not substitute zero into the denominator. _(outside the book)_
+  - **khola (unpack):**
+    - limit yaani वह मान जिसके करीब लगातार पहुँच रहे हैं · image: किसी निशान के और करीब जाते कदम
+    - infinitesimally small yaani ऐसा interval जिसे zero के जितना चाहें उतना करीब ले जाएँ · image: वीडियो में किसी पल के आसपास और छोटा हिस्सा चुनना
+    - kyon: A finite interval still mixes motion at different instants. _[standard]_ → Shrink the interval around the selected instant. _[book]_ → The limiting average gives instantaneous velocity. _[book]_
+    - example / jagah: Intervals centred at 4 s in Table 2.1.
+    - aage: The definition becomes a derivative.
+    - screen par: shrink the interval
+    - is level ke liye: Separate the limiting procedure from an undefined 0/0 substitution.
+  - prerequisites: average velocity; meaning of a time interval
+- **p002-i4** · equation · facts_numbers · both · exam high
+  - v = lim(Δt → 0) Δx/Δt  (2.1a)
+= dx/dt  (2.1b)
+    - what: What do the symbols and units mean? → v is instantaneous velocity in m s⁻¹; x is position in m; t is time in s; Δx is displacement in m over a time interval Δt in s. dx/dt denotes the derivative of position with respect to time and has units m s⁻¹. _(outside the book)_
+    - evidence: How does the page equate the limiting ratio and calculus notation? → Equation (2.1a) gives the limiting displacement-time ratio, and (2.1b) writes the same velocity as dx/dt.
+      - how: How should the limit notation be read? → Read it as the value approached by Δx/Δt as Δt approaches zero, not as the ratio obtained by inserting Δt = 0. _(outside the book)_
+  - **khola (unpack):**
+    - dx/dt yaani time के साथ position की उसी पल की बदलने की rate · image: position-time curve पर एक जगह रखी सीधी पट्टी का झुकाव
+    - kyon: A velocity at one instant needs a limiting ratio. _[book]_ → Calculus gives that ratio the compact notation dx/dt. _[book]_
+    - example / jagah: The tangent at point P in Fig. 2.1.
+    - aage: A position function can be differentiated to obtain velocity.
+    - screen par: transform the limiting quotient into derivative notation
+    - is level ke liye: Units remain length/time; the derivative is not x/t.
+  - prerequisites: displacement; SI units of length and time; average velocity; limiting value
+- **p002-i5** · paragraph · definition · both · exam high
+  - where the symbol lim(Δt→0) stands for the operation of taking limit as Δt→0 of the quantity on its right. In the language of calculus, the quantity on the right hand side of Eq. (2.1a) is the differential coefficient of x with respect to t and is denoted by dx/dt. It is the rate of change of position with respect to time, at that instant.
+    - what: What is the differential coefficient of x with respect to t? → It is dx/dt, the instantaneous rate of change of position with time.
+    - evidence: What operation does lim(Δt→0) indicate? → Take the limit, as Δt approaches zero, of the quantity written to the symbol's right.
+      - why: Why is the phrase 'with respect to t' important? → It identifies time as the variable against which position change is measured; changing that denominator variable would describe a different rate. _(outside the book)_
+  - **khola (unpack):**
+    - differential coefficient yaani किसी quantity की दूसरी quantity के साथ बदलने की local rate; यहाँ dx/dt · image: पूरी पहाड़ी का औसत नहीं, एक जगह सड़क का झुकाव
+    - kyon: The limiting operation needs a name and notation. _[standard]_ → The page identifies this limit with the differential coefficient. _[book]_
+    - example / jagah: Position x measured against time t.
+    - aage: Instantaneous velocity can be read as a local rate.
+    - screen par: highlight the variable in the denominator
+    - is level ke liye: Distinguish derivative dx/dt from the finite ratio Δx/Δt.
+  - prerequisites: position as a function of time; limiting average velocity
+- **p002-i6** · example · process · both · exam high
+  - We can use Eq. (2.1a) for obtaining the value of velocity at an instant either graphically or numerically. Suppose that we want to obtain graphically the value of velocity at time t = 4 s (point P) for the motion of the car represented in Fig.2.1 calculation. Let us take Δt = 2 s centred at t = 4 s. Then, by the definition of the average velocity, the slope of line P₁P₂ (Fig. 2.1) gives the value of average velocity over the interval 3 s to 5 s.
+    - how: How is the first graphical approximation constructed? → Choose a 2 s interval centred at 4 s, giving endpoints 3 s and 5 s, and join the corresponding curve points P₁ and P₂. The joining line's slope gives average velocity.
+    - when: At what instant is velocity sought, and over what interval is the first average taken? → Velocity is sought at 4 s; the first average uses 3 s to 5 s.
+      - why: Why does the joining line's slope give average velocity? → Its vertical rise is the displacement x(5) − x(3), and its horizontal run is the elapsed time 5 − 3; rise/run is Δx/Δt. _(outside the book)_
+      - how: Why are the endpoints 3 s and 5 s rather than 2 s and 6 s? → A total width of 2 s gives a half-width of 1 s on each side of 4 s. _(outside the book)_
+  - **khola (unpack):**
+    - centred at t = 4 s yaani interval का बीच 4 s पर है; दोनों तरफ बराबर समय है · image: बीच के निशान के दोनों ओर बराबर फैला ruler
+    - kyon: The required velocity is at point P, not over a long interval. _[book]_ → Begin with a finite interval around P and measure its secant slope. _[book]_ → This supplies an average to improve by shrinking the interval. _[book]_
+    - example / jagah: P₁P₂ between t = 3 s and t = 5 s.
+    - aage: The next approximation uses a narrower interval.
+    - screen par: mark endpoints and join them
+    - is level ke liye: The printed trailing word 'calculation' is extraneous to the physical procedure.
+  - prerequisites: slope as rise divided by run; average velocity; midpoint of a time interval
+- **p002-i7** · diagram · figure · image · exam high
+  - Position-time graph with horizontal t(s) axis from 2 to 6 s and vertical x(m) axis from 0 to 20 m. The blue curve rises increasingly steeply. P is at t = 4 s. P₁ and P₂ mark t = 3 s and 5 s; Q₁ and Q₂ mark t = 3.5 s and 4.5 s. The joining lines illustrate finite-interval secants approaching the tangent at P. T₁ and T₂ label the tangent direction near P. Separate arrows indicate increasing x upward and increasing t rightward.
+    - what: What does this graph represent? → It represents the car's position against time and illustrates obtaining velocity at 4 s from the tangent slope.
+    - which: Which plotted features distinguish average from instantaneous velocity? → P₁P₂ and Q₁Q₂ are joining lines over finite intervals; the tangent at P gives velocity at the selected instant.
+      - how: How should a student extract velocity from this drawing? → Use change in position divided by change in time along the relevant straight line, respecting both axis scales; the visual angle alone is insufficient. _(outside the book)_
+      - why: Why is the upward bend physically meaningful? → The position rises more rapidly per unit time as t increases, so the positive velocity increases over the displayed interval. _(outside the book)_
+  - **khola (unpack):**
+    - tangent yaani curve के किसी point पर उसी local दिशा वाली सीधी line · image: मुड़ी सड़क पर एक जगह रखी छोटी सीधी पट्टी
+    - slope yaani horizontal बदलाव के मुकाबले vertical बदलाव · image: ramp पर आगे बढ़ने के मुकाबले ऊपर चढ़ना
+    - kyon: Position at one time does not itself give velocity. _[standard]_ → Joining nearby positions gives interval slopes. _[book]_ → As the interval shrinks, the tangent gives the local slope. _[book]_
+    - example / jagah: Fig. 2.1 at P.
+    - aage: The graph gives a geometric meaning to dx/dt.
+    - screen par: slide endpoints inward and rotate the secant
+    - is level ke liye: Do not infer numerical slope from angle without axis scales.
+  - prerequisites: Cartesian graph axes; position-time graph; slope; secant and tangent
+- **p002-i8** · diagram_label · figure · both · exam medium
+  - x(m): position axis increasing upward; tick values 0, 2, 4, 6, 8, 10, 12, 14, 16, 18, 20.
+    - what: What does x(m) measure? → It measures position in metres along the vertical axis.
+    - which: Which axis supplies the rise for a slope calculation? → The x axis supplies the position difference, measured vertically. _(outside the book)_
+      - how: How should the tick spacing be read? → Adjacent labelled vertical ticks differ by 2 m, so the vertical coordinate must be read using that scale.
+  - **khola (unpack):**
+    - x(m) yaani position का मान metre में · image: रास्ते पर दूरी बताने वाला निशान
+    - kyon: Slope needs a position difference. _[standard]_ → Read that difference on the vertical metre scale. _[standard]_
+    - example / jagah: P₂ lies at x = 10 m.
+    - aage: Vertical differences have units of metres.
+    - screen par: project a point onto the vertical scale
+  - prerequisites: position; metre; graph scale
+- **p002-i9** · diagram_label · figure · both · exam medium
+  - t(s): time axis increasing rightward; tick values 2, 2.5, 3, 3.5, 4, 4.5, 5, 5.5, 6.
+    - what: What does t(s) measure? → It measures time in seconds on the horizontal axis.
+    - which: Which scale locates the target instant? → The horizontal scale locates t = 4 s.
+      - how: How is the width of the first interval read? → Subtract its endpoint times, 5 s − 3 s = 2 s. _(outside the book)_
+  - **khola (unpack):**
+    - t(s) yaani time का मान second में · image: stopwatch के बदलते अंक
+    - kyon: An interval slope needs elapsed time. _[standard]_ → Subtract the two readings on the horizontal scale. _[standard]_
+    - example / jagah: The interval 3.5–4.5 s is 1 s wide.
+    - aage: Horizontal differences provide the denominator Δt.
+    - screen par: bracket two time readings
+  - prerequisites: second as a time unit; graph scale
+- **p002-i10** · diagram_label · figure · image · exam high
+  - P: point on the position-time curve at t = 4 s, where instantaneous velocity is required.
+    - what: What does P identify? → P identifies the curve point corresponding to the desired instant, 4 s.
+    - which: Which line at P gives the required velocity? → The tangent to the position-time curve at P.
+      - why: Why is P's height not the answer? → Height gives position; the tangent's rise per unit run gives the time rate of position change. _(outside the book)_
+  - **khola (unpack):**
+    - kyon: The question selects one instant. _[book]_ → Use the curve's slope at its corresponding point P. _[book]_
+    - example / jagah: At 4 s, x = 5.12 m but v = 3.84 m s⁻¹, calculated from the given function.
+    - aage: Keep coordinate and slope distinct.
+    - screen par: pin P and draw its tangent
+    - is level ke liye: The numerical distinction follows by substitution and differentiation.
+  - prerequisites: position versus velocity; tangent slope
+- **p002-i11** · diagram_label · figure · image · exam medium
+  - P₁: curve point at t = 3 s, the earlier endpoint of the 2 s interval.
+    - what: What does P₁ mark? → It marks the position at the earlier time 3 s.
+    - which: Which other point is joined to P₁? → P₂ at 5 s forms the secant P₁P₂.
+      - how: How is its time selected? → Subtract half the 2 s interval from 4 s: 4 − 1 = 3 s. _(outside the book)_
+  - **khola (unpack):**
+    - kyon: A finite average needs an earlier endpoint. _[standard]_ → Select 3 s to keep the interval centred at 4 s. _[book]_
+    - example / jagah: x(3) = 2.16 m in Table 2.1.
+    - aage: Provides the initial position for the first displacement.
+    - screen par: mark the earlier endpoint
+  - prerequisites: centred interval
+- **p002-i12** · diagram_label · figure · image · exam medium
+  - P₂: curve point at t = 5 s, the later endpoint of the 2 s interval.
+    - what: What does P₂ mark? → It marks the position at the later time 5 s.
+    - which: Which interval does P₁P₂ span? → The 3–5 s interval centred at 4 s.
+      - how: How does P₂ enter the average velocity? → Its position is the final position in [x(5) − x(3)]/(5 − 3). _(outside the book)_
+  - **khola (unpack):**
+    - kyon: Displacement needs a final position. _[standard]_ → Use P₂ opposite P₁ about the target time. _[book]_
+    - example / jagah: x(5) = 10.0 m.
+    - aage: The first secant slope is 3.92 m s⁻¹.
+    - screen par: join P₁ to P₂
+  - prerequisites: displacement; centred interval
+- **p002-i13** · diagram_label · figure · image · exam medium
+  - Q₁: curve point at t = 3.5 s, the earlier endpoint of the narrower 1 s interval.
+    - what: What does Q₁ mark? → The earlier endpoint of the 3.5–4.5 s interval.
+    - which: Which point replaces P₁ when the interval narrows? → Q₁ is the new earlier endpoint.
+      - how: How does Q₁ move relative to P? → Its time is closer to 4 s, reducing the left half-width from 1 s to 0.5 s. _(outside the book)_
+  - **khola (unpack):**
+    - kyon: Improve the local estimate by narrowing the interval. _[book]_ → Move the earlier endpoint from 3 to 3.5 s. _[book]_
+    - example / jagah: x(3.5) = 3.43 m.
+    - aage: Forms the narrower secant with Q₂.
+    - screen par: slide the left endpoint inward
+  - prerequisites: centred interval
+- **p002-i14** · diagram_label · figure · image · exam medium
+  - Q₂: curve point at t = 4.5 s, the later endpoint of the narrower 1 s interval.
+    - what: What does Q₂ mark? → The position at 4.5 s, the later endpoint of the narrower interval.
+    - which: Which line uses Q₂ to give an average velocity? → Q₁Q₂ gives average velocity over 3.5–4.5 s.
+      - how: How does the new interval improve localisation? → Both endpoint times are now only 0.5 s from the required instant, rather than 1 s away. _(outside the book)_
+  - **khola (unpack):**
+    - kyon: The later endpoint must also move toward 4 s. _[standard]_ → Use 4.5 s to maintain symmetry. _[book]_
+    - example / jagah: x(4.5) = 7.29 m.
+    - aage: The secant gives 3.86 m s⁻¹.
+    - screen par: slide the right endpoint inward
+  - prerequisites: average velocity; centred interval
+- **p002-i15** · diagram_label · figure · image · exam medium
+  - T₁: label on the lower-left portion of the tangent direction through P.
+    - what: What does T₁ identify? → It labels the lower-left part of the straight tangent construction near P.
+    - which: Which other label identifies the same tangent direction? → T₂ lies on its upper-right part.
+      - how: How can points on a tangent be used? → Two convenient points on that straight line give its slope by rise/run; they need not both be curve points. _(outside the book)_
+  - **khola (unpack):**
+    - kyon: A tangent slope needs a straight-line construction. _[standard]_ → Use its labelled direction rather than a finite chord of the curve. _[standard]_
+    - example / jagah: T₁T₂ near P.
+    - aage: Makes the limiting direction visible.
+    - screen par: extend the tangent leftward
+  - prerequisites: straight-line slope; tangent
+- **p002-i16** · diagram_label · figure · image · exam medium
+  - T₂: label on the upper-right portion of the tangent direction through P.
+    - what: What does T₂ identify? → It marks the upper-right part of the tangent construction at P.
+    - which: Which slope does this tangent represent? → The instantaneous velocity at t = 4 s.
+      - why: Why must its slope be distinguished from that of P₁P₂? → The tangent represents a local rate at P, whereas P₁P₂ represents an average over a nonzero interval. _(outside the book)_
+  - **khola (unpack):**
+    - kyon: Finite chords only approximate the desired local rate. _[standard]_ → Their limiting direction is the tangent through P. _[book]_
+    - example / jagah: Tangent direction T₁T₂.
+    - aage: Connects the picture to dx/dt.
+    - screen par: extend the tangent rightward
+  - prerequisites: secant versus tangent
+- **p002-i17** · caption · figure · both · exam high
+  - Fig. 2.1 Determining velocity from position-time graph. Velocity at t = 4 s is the slope of the tangent to the graph at that instant.
+    - what: What is the caption's central conclusion? → Velocity at 4 s is obtained from the tangent slope at that instant.
+    - which: Which graph is required for this interpretation? → A position-time graph.
+      - why: Why does the graph type matter? → Slope means change of vertical quantity per change of horizontal quantity; here these are position and time, giving velocity. _(outside the book)_
+  - **khola (unpack):**
+    - kyon: The required quantity is a time rate of position change. _[book]_ → The tangent supplies that rate at one instant. _[book]_
+    - example / jagah: At t = 4 s.
+    - aage: Summarises the graphical method.
+    - screen par: highlight the tangent slope
+  - prerequisites: graph slope; position and time
+- **p002-i18** · paragraph · process · both · exam high
+  - Now, we decrease the value of Δt from 2 s to 1 s. Then line P₁P₂ becomes Q₁Q₂ and its slope gives the value of the average velocity over the interval 3.5 s to 4.5 s. In the limit Δt → 0, the line P₁P₂ becomes tangent to the position-time curve at the point P and the velocity at t = 4 s is given by the slope of the tangent at that point. It is difficult to show this
+    - how: How does the graphical construction approach instantaneous velocity? → Reduce Δt from 2 s to 1 s, replacing P₁P₂ with Q₁Q₂, and continue shrinking toward zero until the secant approaches the tangent at P.
+    - when: When does the construction give the velocity at 4 s rather than an interval average? → In the limit Δt → 0, when its limiting slope is the tangent slope at P.
+      - why: Why is a finite drawing unable to display the full limiting operation? → A drawing has finite resolution; it can show several approaching lines but not infinitely many arbitrarily small intervals. _(outside the book)_
+  - **khola (unpack):**
+    - kyon: The first secant averages motion over 2 s. _[book]_ → A narrower interval brings the secant toward the tangent. _[book]_ → The limiting tangent slope gives the selected instantaneous velocity. _[book]_
+    - example / jagah: 3–5 s becomes 3.5–4.5 s around 4 s.
+    - aage: Numerical computation makes the approach easier to inspect.
+    - screen par: contract the bracket while rotating the secant
+    - is level ke liye: An exact tangent is a limit, not merely a short-looking chord.
+  - prerequisites: secant slope; tangent slope; limit; centred interval
+- **p002-i19** · paragraph · process · both · exam high
+  - process graphically. But if we use numerical method to obtain the value of the velocity, the meaning of the limiting process becomes clear. For the graph shown in Fig. 2.1, x = 0.08 t³. Table 2.1 gives the value of Δx/Δt calculated for Δt equal to 2.0 s, 1.0 s, 0.5 s, 0.1 s and 0.01 s centred at t = 4.0 s. The second and third columns give the value of t₁ = (t − Δt/2) and t₂ = (t + Δt/2) and the fourth and the fifth columns give the
+    - how: How is each numerical average calculated? → Choose Δt, set t₁ = t − Δt/2 and t₂ = t + Δt/2 with t = 4 s, evaluate the given position function at both times, and calculate their position difference divided by Δt. _(outside the book)_
+    - when: At which instant are these intervals centred? → Every listed interval is centred at t = 4.0 s.
+      - what: What are the symbols and units in x = 0.08t³ and the endpoint formulas? → x is position in metres, t, t₁ and t₂ are times in seconds, and Δt is the total interval in seconds. With SI values, the coefficient 0.08 has units m s⁻³. _(outside the book)_
+      - why: Why do the endpoints use Δt/2? → They must be equally spaced around the central time while their total separation remains Δt. _(outside the book)_
+  - **khola (unpack):**
+    - numerical method yaani अलग-अलग छोटे intervals के लिए numbers निकालकर नतीजा देखना · image: calculator से एक के बाद एक छोटी जाँच करना
+    - kyon: A finite graph makes the limiting process hard to display. _[book]_ → Calculate average velocities for decreasing centred intervals. _[book]_ → Compare the numbers to reveal their limiting value. _[standard]_
+    - example / jagah: x = 0.08t³ at times on both sides of 4 s.
+    - aage: Table 2.1 provides numerical evidence of convergence.
+    - screen par: calculate endpoints, substitute and divide
+    - is level ke liye: Outside check: differentiation gives v = 0.24t², hence v(4) = 3.84 m s⁻¹.
+  - prerequisites: evaluating a cubic function; centred interval; average velocity
+- **p002-i20** · table · figure · both · exam high
+  - Table 2.1 Limiting value of Δx/Δt at t = 4 s. Columns: Δt (s); t₁ (s); t₂ (s); x(t₁) (m); x(t₂) (m); Δx (m); Δx/Δt (m s⁻¹).
+    - what: What pattern does the complete table demonstrate? → As the centred time interval decreases, Δx/Δt approaches 3.8400 m s⁻¹.
+    - which: Which columns distinguish displacement from velocity? → Δx is the position difference in metres; Δx/Δt is that difference divided by elapsed time, in m s⁻¹.
+      - how: How can the convergence be checked independently? → For the supplied cubic, a centred difference gives Δx/Δt = 0.24t² + 0.02(Δt)² in SI units. At 4 s this is 3.84 + 0.02(Δt)², approaching 3.84 as Δt approaches zero. _(outside the book)_
+      - why: Why should rounded displacement entries be used cautiously? → Subtracting close rounded positions can lose significant digits, so the displayed ratio may reflect more precise calculations than a direct subtraction of the printed entries. _(outside the book)_
+  - **khola (unpack):**
+    - Δx yaani बाद की position में से पहले की position घटाने पर मिलने वाला बदलाव · image: रास्ते पर दो position marks के बीच का फर्क
+    - kyon: The tangent limit is difficult to see fully in a drawing. _[book]_ → List successively smaller intervals and their average velocities. _[book]_ → The stable approached value identifies the instantaneous velocity. _[standard]_
+    - example / jagah: Ratios 3.92, 3.86, 3.845, 3.8402 and 3.8400 m s⁻¹.
+    - aage: Numerical and graphical definitions agree.
+    - screen par: scan downward and highlight stabilising digits
+    - is level ke liye: Outside derivation of the centred quotient explains the positive quadratic error; rounded agreement is not proof that a finite interval equals the exact limit.
+  - prerequisites: table columns and units; average velocity; limit; cubic position function
+- **p002-i21** · table_row · figure · both · exam high
+  - Δt (s): 2.0 | t₁ (s): 3.0 | t₂ (s): 5.0 | x(t₁) (m): 2.16 | x(t₂) (m): 10.0 | Δx (m): 7.84 | Δx/Δt (m s⁻¹): 3.92
+    - what: What average velocity does the widest interval give? → The 3–5 s interval gives 3.92 m s⁻¹.
+    - which: Which graphical secant corresponds to this row? → P₁P₂.
+      - how: How is 3.92 obtained? → Subtract positions: 10.0 − 2.16 = 7.84 m; divide by 2.0 s to get 3.92 m s⁻¹. _(outside the book)_
+  - **khola (unpack):**
+    - kyon: Start with a manageable 2 s interval. _[book]_ → Divide the 7.84 m displacement by 2 s. _[standard]_
+    - example / jagah: P₁P₂.
+    - aage: Gives the initial value to improve.
+    - screen par: subtract positions then divide
+    - is level ke liye: This exceeds the limiting value by 0.08 m s⁻¹.
+  - prerequisites: average velocity; subtraction and division
+- **p002-i22** · table_row · figure · both · exam medium
+  - Δt (s): 1.0 | t₁ (s): 3.5 | t₂ (s): 4.5 | x(t₁) (m): 3.43 | x(t₂) (m): 7.29 | Δx (m): 3.86 | Δx/Δt (m s⁻¹): 3.86
+    - what: What does halving the interval produce? → For 3.5–4.5 s the average velocity is 3.86 m s⁻¹.
+    - which: Which secant corresponds to this row? → Q₁Q₂.
+      - how: How is the row's ratio checked? → 7.29 − 3.43 = 3.86 m, divided by 1.0 s gives 3.86 m s⁻¹. _(outside the book)_
+  - **khola (unpack):**
+    - kyon: Narrow the interval while keeping its midpoint fixed. _[book]_ → The new ratio is closer to 3.84 m s⁻¹. _[standard]_
+    - example / jagah: Q₁Q₂.
+    - aage: Supports the approaching-tangent interpretation.
+    - screen par: halve the time bracket
+    - is level ke liye: Numerical equality of displacement and velocity entries occurs because Δt = 1 s.
+  - prerequisites: average velocity; centred interval
+- **p002-i23** · table_row · figure · both · exam medium
+  - Δt (s): 0.5 | t₁ (s): 3.75 | t₂ (s): 4.25 | x(t₁) (m): 4.21875 | x(t₂) (m): 6.14125 | Δx (m): 1.9225 | Δx/Δt (m s⁻¹): 3.845
+    - what: What average is obtained for a 0.5 s interval? → The table gives 3.845 m s⁻¹.
+    - which: Which times bound this interval? → 3.75 s and 4.25 s.
+      - how: How is the ratio calculated? → 6.14125 − 4.21875 = 1.9225 m; dividing by 0.5 s gives 3.845 m s⁻¹. _(outside the book)_
+  - **khola (unpack):**
+    - kyon: Bring both endpoints nearer 4 s. _[book]_ → The average changes to 3.845 m s⁻¹, nearer the limiting value. _[standard]_
+    - example / jagah: 3.75–4.25 s.
+    - aage: The first two decimal places are approaching stability.
+    - screen par: compare the third-row ratio with earlier ratios
+  - prerequisites: decimal arithmetic; average velocity
+- **p002-i24** · table_row · figure · both · exam medium
+  - Δt (s): 0.1 | t₁ (s): 3.95 | t₂ (s): 4.05 | x(t₁) (m): 4.93039 | x(t₂) (m): 5.31441 | Δx (m): 0.38402 | Δx/Δt (m s⁻¹): 3.8402
+    - what: What does the 0.1 s interval yield? → It yields 3.8402 m s⁻¹.
+    - which: Which positions are compared? → The displayed positions are 4.93039 m at 3.95 s and 5.31441 m at 4.05 s.
+      - how: How is the displayed velocity obtained? → The displayed difference is 0.38402 m; dividing by 0.1 s gives 3.8402 m s⁻¹. _(outside the book)_
+  - **khola (unpack):**
+    - kyon: A shorter interval gives a smaller displacement. _[book]_ → Its displacement/time ratio remains near 3.84 rather than tending to zero. _[standard]_
+    - example / jagah: 3.95–4.05 s.
+    - aage: Demonstrates a finite limiting ratio.
+    - screen par: shrink both differences while holding the ratio visible
+    - is level ke liye: Distinguish the shrinking numerator from the limiting quotient.
+  - prerequisites: decimal division; average velocity
+- **p002-i25** · table_row · figure · both · exam high
+  - Δt (s): 0.01 | t₁ (s): 3.995 | t₂ (s): 4.005 | x(t₁) (m): 5.100824 | x(t₂) (m): 5.139224 | Δx (m): 0.0384 | Δx/Δt (m s⁻¹): 3.8400
+    - what: What is the final displayed ratio? → For Δt = 0.01 s, the table displays 3.8400 m s⁻¹.
+    - which: Which times now surround 4 s? → 3.995 s and 4.005 s.
+      - how: How should the final digits be interpreted? → They show agreement with 3.84 to the printed precision. For the supplied cubic, the unrounded finite-interval average is 3.840002 m s⁻¹, so a finite interval has not literally become zero. _(outside the book)_
+      - why: Why is this row not a reason to replace the limit by a zero interval? → The computation still uses a nonzero 0.01 s denominator; the exact instantaneous value is established by the limiting operation. _(outside the book)_
+  - **khola (unpack):**
+    - kyon: A still narrower interval tests the approaching value. _[book]_ → The ratio is 3.8400 at printed precision. _[book]_ → The limit, rather than the finite interval, defines instantaneous velocity. _[book]_
+    - example / jagah: 3.995–4.005 s.
+    - aage: The sequence supports v(4 s) = 3.84 m s⁻¹.
+    - screen par: highlight stable digits and retain the nonzero interval
+    - is level ke liye: Name the rounding trap explicitly; printed positions are rounded too.
+  - prerequisites: rounding; limit; average velocity
+
+## Page 3 · passed after 1 round(s)
+
+Shrinking Δt gives instantaneous velocity dx/dt. Example 2.1 calculates velocities from x = a + bt² and a finite-interval average. Speed is the magnitude of instantaneous velocity. Acceleration measures velocity change per unit time; average acceleration is Δv/Δt and the secant slope on a velocity–time graph.
+
+- **p003-i1** · paragraph · facts_numbers · both · exam high
+  - corresponding values of x, i.e. x(t₁) = 0.08 t₁³ and x(t₂) = 0.08 t₂³. The sixth column lists the difference Δx = x(t₂) − x(t₁) and the last column gives the ratio of Δx and Δt, i.e. the average velocity corresponding to the value of Δt listed in the first column.
+    - what: What is calculated from each pair of times? → The position function gives x(t₁) and x(t₂); subtracting gives displacement Δx, and dividing by Δt gives average velocity for that interval.
+    - evidence: Which columns connect the position data to average velocity? → The sixth column contains Δx and the last contains Δx/Δt, using the interval in the first column.
+      - why: Why must the subtraction order be consistent? → Using x(t₂) − x(t₁) with t₂ − t₁ compares the same final and initial events. Reversing only one subtraction would incorrectly reverse the velocity sign. _(outside the book)_
+  - **khola (unpack):**
+    - Δx yaani आखिरी position में से शुरुआती position घटाने पर मिला बदलाव · image: सड़क पर दो जगहों के निशान
+    - kyon: Need the velocity over a chosen time interval. _[standard]_ → Calculate the two positions, subtract them and divide by the interval. _[book]_
+    - example / jagah: The car with x(t) = 0.08t³; x is in metres and t in seconds, so 0.08 has units m s⁻³.
+    - aage: These finite-interval values can be compared as Δt shrinks.
+    - screen par: subtract positions and divide
+    - is level ke liye: x(t₁), x(t₂) are positions in m; t₁, t₂ and Δt are in s; Δx/Δt is in m s⁻¹.
+  - prerequisites: position as a function of time; displacement; average velocity
+- **p003-i2** · paragraph · facts_numbers · both · exam high
+  - We see from Table 2.1 that as we decrease the value of Δt from 2.0 s to 0.010 s, the value of the average velocity approaches the limiting value 3.84 m s⁻¹ which is the value of velocity at t = 4.0 s, i.e. the value of dx/dt at t = 4.0 s. In this manner, we can calculate velocity at each instant for motion of the car.
+    - what: What instantaneous velocity does the table approach? → As Δt decreases from 2.0 s to 0.010 s, the average velocity approaches 3.84 m s⁻¹ at t = 4.0 s.
+    - evidence: How can the limiting value be checked from the given position function? → For x = 0.08t³, differentiation gives v = 0.24t². At t = 4.0 s this is 0.24 × 16 = 3.84 m s⁻¹. _(outside the book)_
+      - why: Why does shrinking the interval isolate one instant? → A finite interval mixes the motion over a span of time. As its endpoints approach the target instant, the secant slope approaches the local tangent slope, provided the derivative exists. _(outside the book)_
+  - **khola (unpack):**
+    - limiting value yaani अंतर छोटा करते जाने पर जिस मान के पास पहुँचते हैं · image: कैमरे में एक पल पर लगातार zoom करना
+    - kyon: Need velocity at one instant, not over a long interval. _[standard]_ → Reduce Δt and follow the average velocity towards its limit. _[book]_ → Identify that limit with dx/dt at the chosen instant. _[book]_
+    - example / jagah: At t = 4.0 s, the car’s limiting velocity is 3.84 m s⁻¹.
+    - aage: The same method applies at other instants.
+    - screen par: shrink the interval and rotate the secant towards the tangent
+    - is level ke liye: dx/dt has units m s⁻¹; do not substitute Δt = 0 into a finite ratio.
+  - prerequisites: average velocity; limit of a ratio; slope of a position–time graph
+- **p003-i3** · paragraph · process · both · exam high
+  - The graphical method for the determination of the instantaneous velocity is always not a convenient method. For this, we must carefully plot the position–time graph and calculate the value of average velocity as Δt becomes smaller and smaller. It is easier to calculate the value of velocity at different instants if we have data of positions at different instants or exact expression for the position as a function of time. Then, we calculate Δx/Δt from the data for decreasing the value of Δt and find the limiting value as we have done in Table 2.1 or use differential calculus for the given expression and calculate dx/dt at different instants as done in the following example.
+    - how: How can instantaneous velocity be obtained without carefully drawing a graph? → Use position data to form Δx/Δt for decreasing intervals and seek its limit, or differentiate an exact position–time expression.
+    - when: When is each method appropriate? → Position data support the decreasing-interval calculation; an exact position function supports direct differential calculus.
+      - why: Why might a graphical result be inconvenient or less precise? → The curve must be plotted carefully and its local slope estimated. Drawing scale and reading errors can affect the result. _(outside the book)_
+  - **khola (unpack):**
+    - differential calculus yaani किसी function का एक पल पर बदलने का rate निकालने का तरीका · image: चलती गाड़ी के meter पर उसी पल की reading
+    - kyon: A carefully plotted graph is not always convenient. _[book]_ → Use nearby data if available, or differentiate the exact expression. _[book]_
+    - example / jagah: The following example supplies x = a + bt².
+    - aage: Turns the geometrical slope idea into a practical calculation.
+    - screen par: branch from graph to data or formula
+    - is level ke liye: Finite measured data estimate a limit; an exact differentiable expression permits an analytic derivative.
+  - prerequisites: position–time graph; average velocity; derivative as a limiting slope
+- **p003-i4** · question · none · both · exam high
+  - Example 2.1 The position of an object moving along x-axis is given by x = a + bt² where a = 8.5 m, b = 2.5 m s⁻² and t is measured in seconds. What is its velocity at t = 0 s and t = 2.0 s. What is the average velocity between t = 2.0 s and t = 4.0 s?
+    - what: Which two different quantities must be found? → Instantaneous velocities at 0 s and 2.0 s, and an average velocity over the interval 2.0–4.0 s.
+      - how: How should the solution be organised? → Differentiate x(t) for the instantaneous values, but use endpoint displacement divided by elapsed time for the interval average. _(outside the book)_
+  - prerequisites: position function; instantaneous velocity; average velocity
+- **p003-i5** · equation · facts_numbers · both · exam high
+  - Answer In notation of differential calculus, the velocity is v = dx/dt = d/dt(a + bt²) = 2bt = 5.0 t m s⁻¹. At t = 0 s, v = 0 m s⁻¹ and at t = 2.0 s, v = 10 m s⁻¹.
+    - what: What velocity function and values does the solution obtain? → It obtains v = 2bt, written numerically as 5.0t m s⁻¹ with t measured in seconds; v(0) = 0 and v(2.0 s) = 10 m s⁻¹.
+    - evidence: How does differentiation produce this result? → The derivative of constant a is zero, and that of bt² is 2bt because b is constant. Thus the initial position does not enter the velocity. _(outside the book)_
+      - why: Why does zero velocity at t = 0 not imply zero position? → Position says where the object is; velocity says how position is changing. At t = 0 the object is at x = a = 8.5 m even though its derivative is zero. _(outside the book)_
+  - **khola (unpack):**
+    - a yaani इस सवाल में शुरू की position बताने वाला constant · image: दौड़ शुरू करने की जगह का निशान
+    - b yaani t² के साथ लगा constant जो position के बदलने का ढंग तय करता है · image: समय बढ़ने पर दूर होते सड़क के निशान
+    - kyon: Need velocity at two instants from x(t). _[book]_ → Differentiate once: the constant disappears and bt² becomes 2bt. _[standard]_ → Substitute the two times after differentiation. _[book]_
+    - example / jagah: Example 2.1: a = 8.5 m and b = 2.5 m s⁻².
+    - aage: Velocity changes with time although a is fixed.
+    - screen par: differentiate and substitute
+    - is level ke liye: Dimensionally v = (5.0 m s⁻²)t. In the printed numerical form, t is its value in seconds; d/dt means differentiation with respect to time.
+  - prerequisites: derivative of a constant; derivative of t²; units of position and time
+- **p003-i6** · equation · facts_numbers · both · exam high
+  - Average velocity = [x(4.0) − x(2.0)]/(4.0 − 2.0) = (a + 16b − a − 4b)/2.0 = 6.0 × b = 6.0 × 2.5 = 15 m s⁻¹.
+    - what: What is the average velocity from 2.0 s to 4.0 s? → The endpoint displacement divided by 2.0 s gives 15 m s⁻¹.
+    - evidence: What endpoint calculation verifies the answer? → x(2.0 s) = 18.5 m and x(4.0 s) = 48.5 m; the displacement is 30 m, so 30 m/2.0 s = 15 m s⁻¹. _(outside the book)_
+      - why: Why does a cancel? → Both positions include the same fixed offset. A displacement measures their difference, so shifting the origin does not change it. _(outside the book)_
+  - **khola (unpack):**
+    - Average velocity yaani पूरे चुने समय का displacement उस समय से भाग देने पर मिला rate · image: दो समय की सड़क वाली positions की तुलना
+    - kyon: Need a rate for the whole 2–4 s interval. _[book]_ → Evaluate both positions and subtract, cancelling a. _[book]_ → Divide the 30 m displacement by 2 s. _[standard]_
+    - example / jagah: Example 2.1, interval 2.0–4.0 s.
+    - aage: The interval average differs from the instantaneous velocity at its starting time.
+    - screen par: mark endpoints, subtract, divide
+    - is level ke liye: x(4.0) means position at t = 4.0 s. The printed substitution suppresses units on the numerical times.
+  - prerequisites: average velocity; substitution into x(t); difference of endpoint positions
+- **p003-i7** · box_note · comparison · both · exam high
+  - Note that for uniform motion, velocity is the same as the average velocity at all instants.
+    - compare: How do instantaneous and average velocity compare in uniform motion? → Their values are the same at all instants for uniform motion.
+    - difference: Does this equality hold for general changing motion? → Not in general. An interval average can differ from a velocity at a selected instant, as the worked example illustrates. _(outside the book)_
+      - why: Why are the values equal in uniform motion? → With constant velocity, displacement in any interval is vΔt. Dividing by Δt gives the same v; the position–time graph has the same slope throughout. _(outside the book)_
+  - **khola (unpack):**
+    - uniform motion yaani सीधी line में बराबर समय में बराबर displacement वाला motion · image: हर second बराबर आगे बढ़ती खिलौना गाड़ी
+    - kyon: Ask when an interval average also represents each instant. _[standard]_ → A constant velocity gives the same displacement per unit time for any interval. _[standard]_
+    - example / jagah: Straight position–time line with constant slope.
+    - aage: Changing motion requires distinguishing the two velocities.
+    - screen par: slide equal slope markers along a straight line
+    - is level ke liye: Equality for one particular interval alone does not establish uniform motion.
+  - prerequisites: uniform motion; average and instantaneous velocity
+- **p003-i8** · definition · definition · both · exam high
+  - Instantaneous speed or simply speed is the magnitude of velocity. For example, a velocity of +24.0 m s⁻¹ and a velocity of −24.0 m s⁻¹ — both have an associated speed of 24.0 m s⁻¹.
+    - what: What information does instantaneous speed retain? → It gives the magnitude of velocity: both +24.0 m s⁻¹ and −24.0 m s⁻¹ have speed 24.0 m s⁻¹.
+    - evidence: Which example shows that speed does not distinguish opposite directions? → The page assigns the same speed to equal positive and negative velocities.
+      - why: Why is the minus sign removed in speed? → In one dimension the sign encodes direction relative to the chosen axis. Magnitude is the non-negative size, so speed is |v|. _(outside the book)_
+  - **khola (unpack):**
+    - magnitude yaani दिशा छोड़कर केवल मान कितना है · image: एक ही reading दिखाती उलटी दिशाओं में चलती गाड़ियाँ
+    - kyon: Need to describe how fast without specifying direction. _[standard]_ → Take the magnitude of instantaneous velocity. _[book]_
+    - example / jagah: Velocities ±24.0 m s⁻¹ both give speed 24.0 m s⁻¹.
+    - aage: Equal speeds need not mean equal velocities.
+    - screen par: reverse the arrow while keeping its length
+    - is level ke liye: Speed and velocity both have SI unit m s⁻¹; only velocity carries direction.
+  - prerequisites: signed velocity along an axis; absolute value
+- **p003-i9** · paragraph · comparison · both · exam high
+  - It should be noted that though average speed over a finite interval of time is greater or equal to the magnitude of the average velocity, instantaneous speed at an instant is equal to the magnitude of the instantaneous velocity at that instant.
+    - compare: How do the finite-interval and instantaneous relations compare? → Average speed ≥ |average velocity| over a finite interval, whereas instantaneous speed = |instantaneous velocity| at an instant.
+    - difference: What creates the possible difference between the averages? → Average speed uses total distance, while average velocity uses net displacement. Reversals can add distance while cancelling displacement. _(outside the book)_
+      - why: When does equality hold for the finite-interval averages in straight-line motion? → If motion does not reverse direction during the interval, distance equals displacement magnitude and the two averages agree. _(outside the book)_
+  - **khola (unpack):**
+    - finite interval yaani एक पल नहीं, शुरुआत और अंत के बीच का कुछ समय · image: घर से निकलकर वापस आने तक की पूरी यात्रा
+    - kyon: Need to compare how much path was covered with net position change. _[standard]_ → Reversals can cancel displacement but cannot cancel distance. _[standard]_ → Therefore finite averages can differ even though instantaneous speed is |v|. _[book]_
+    - example / jagah: An outward-and-return journey illustrates distance without net displacement.
+    - aage: The order of taking a magnitude and averaging matters.
+    - screen par: trace the path and cancel opposite displacement arrows
+    - is level ke liye: |average velocity| is not generally the average of |velocity|.
+  - prerequisites: distance versus displacement; average speed; magnitude of average velocity
+- **p003-i10** · question · none · both · exam high
+  - Why so?
+    - what: What apparent puzzle is being asked about? → Why finite-interval average speed may exceed the magnitude of average velocity, yet instantaneous speed equals the magnitude of instantaneous velocity.
+      - why: Why does the instantaneous relation use equality? → For differentiable one-dimensional motion, a sufficiently local displacement is vΔt plus a correction small compared with Δt. The local distance rate therefore tends to |v|. At a smooth turning point v = 0 and the instantaneous speed is also zero. _(outside the book)_
+  - prerequisites: i9 finite-interval comparison; derivative as a local rate
+- **p003-i11** · heading · none · both
+  - 2.3 ACCELERATION
+- **p003-i12** · paragraph · cause_effect · both · exam high
+  - The velocity of an object, in general, changes during its course of motion. How to describe this change? Should it be described as the rate of change in velocity with distance or with time? This was a problem even in Galileo’s time. It was first thought that this change could be described by the rate of change of velocity with distance. But, through his studies of motion of freely falling objects and motion of objects on an inclined plane, Galileo concluded that the rate of change of velocity with time is a constant of motion for all objects in free fall. On the other hand, the change in velocity with distance is not constant – it decreases with the increasing distance of fall. This led to the concept of acceleration as the rate of change of velocity with time.
+    - why: What problem motivates acceleration? → Velocity generally changes, so a rate is needed to describe that change. Galileo’s studies distinguished change per unit time from change per unit distance.
+    - how: How did Galileo’s studies favour time as the variable? → Studies of free fall and inclined-plane motion led him to conclude that velocity changes at a constant rate with time in free fall, whereas the rate with distance decreases as the distance of fall increases.
+      - why: How can constant change per time coexist with decreasing change per distance? → In ideal free fall near Earth, ignoring air resistance, equal time intervals add equal velocity increments. As the body speeds up, those equal-time increments cover larger distances, so the velocity increase per unit distance becomes smaller. _(outside the book)_
+    - what: What quantity is named after resolving this choice? → Acceleration is the rate of change of velocity with time.
+  - **khola (unpack):**
+    - acceleration yaani समय के साथ velocity कितनी तेजी से बदल रही है · image: गाड़ी चलाते समय speedometer की बदलती reading
+    - free fall yaani ऐसा गिरना जिसमें gravity के अलावा दूसरे बलों का असर नहीं लिया जाता · image: हाथ से छोड़ी छोटी भारी गेंद का आदर्श गिरना
+    - inclined plane yaani समतल जमीन से तिरछी रखी सतह · image: घर के बाहर चढ़ने वाला ramp
+    - kyon: Need a measure of changing velocity: per distance or per time? _[book]_ → Galileo found a constant time-rate in free fall, unlike the distance-rate. _[book]_ → Name the time-rate acceleration. _[book]_
+    - example / jagah: Galileo’s freely falling objects and objects moving on an inclined plane.
+    - aage: Sets up average acceleration as velocity change divided by elapsed time.
+    - screen par: compare equal-time and equal-distance markers
+    - is level ke liye: The free-fall statement uses the ideal model with negligible air resistance and approximately constant gravitational acceleration; it is not a claim about every real falling object.
+  - prerequisites: velocity; rate of change; free fall; inclined plane
+- **p003-i13** · definition · definition · both · exam high
+  - The average acceleration ā over a time interval is defined as the change of velocity divided by the time interval:
+    - what: What does average acceleration describe? → It describes the velocity change per unit time over a specified interval.
+    - evidence: Which two measured changes determine it? → The change of velocity and the corresponding elapsed time determine the ratio.
+      - why: Why must a time interval accompany a velocity change? → The same velocity change can occur quickly or slowly. Dividing by elapsed time distinguishes these rates. _(outside the book)_
+  - **khola (unpack):**
+    - average acceleration yaani चुने समय में velocity का कुल बदलाव, उस समय से भाग देने पर मिला rate · image: meter की पहली और बाद की reading को घड़ी के अंतर से जोड़ना
+    - kyon: Need to distinguish a rapid velocity change from a slow one. _[standard]_ → Divide the velocity change by the elapsed time. _[book]_
+    - example / jagah: Any specified interval between t₁ and t₂.
+    - aage: The definition leads directly to equation (2.2).
+    - screen par: pair velocity readings with clock readings
+    - is level ke liye: The bar indicates an interval average, not necessarily the value at each instant.
+  - prerequisites: velocity difference; elapsed time; average as an interval rate
+- **p003-i14** · equation · facts_numbers · both · exam high
+  - ā = (v₂ − v₁)/(t₂ − t₁) = Δv/Δt  (2.2)
+where v₂ and v₁ are the instantaneous velocities or simply velocities at time t₂ and t₁. It is the average change of velocity per unit time. The SI unit of acceleration is m s⁻².
+    - what: What does each symbol in equation (2.2) mean? → ā is average acceleration; v₂ and v₁ are velocities at t₂ and t₁; Δv = v₂ − v₁ and Δt = t₂ − t₁. Acceleration has SI unit m s⁻².
+    - evidence: How does the unit follow from the ratio? → Velocity is measured in m s⁻¹ and time in s, so their ratio has unit (m s⁻¹)/s = m s⁻². _(outside the book)_
+      - how: How should signed velocities be used? → Retain each velocity’s sign in v₂ − v₁. Replacing them by speeds can lose a reversal and give the wrong acceleration. _(outside the book)_
+      - why: Does zero average acceleration prove velocity was constant throughout? → No. It only establishes equal endpoint velocities; intermediate velocities may have changed and then returned to their initial value. _(outside the book)_
+  - **khola (unpack):**
+    - Δv yaani आखिरी velocity में से पहली velocity घटाने पर मिला बदलाव · image: एक axis पर पहली और आखिरी velocity के arrows
+    - m s⁻² yaani हर second में velocity कितने m s⁻¹ बदलती है, उसकी unit · image: घड़ी की हर tick पर बदलती meter reading
+    - kyon: Need an interval rate from two velocity readings. _[standard]_ → Subtract initial velocity from final velocity and divide by the matching time difference. _[book]_ → Velocity units divided by time give m s⁻². _[standard]_
+    - example / jagah: Two observations at times t₁ and t₂ along the chosen x-axis.
+    - aage: The same ratio becomes a slope on a velocity–time graph.
+    - screen par: subtract signed arrows and divide by elapsed time
+    - is level ke liye: v₁, v₂, Δv have units m s⁻¹; t₁, t₂, Δt have units s; ā has dimension L T⁻². The symbol a in Example 2.1 denotes position offset, not this acceleration.
+  - prerequisites: signed velocity; subtraction of signed numbers; SI units
+- **p003-i15** · paragraph · facts_numbers · both · exam high
+  - On a plot of velocity versus time, the average acceleration is the slope of the straight line connecting the points corresponding to (v₂, t₂) and (v₁, t₁).
+    - what: Which slope represents average acceleration? → The slope of the straight line joining the two chosen velocity–time points represents average acceleration over their interval.
+    - evidence: How does the slope reproduce equation (2.2)? → With time horizontal and velocity vertical, rise is v₂ − v₁ and run is t₂ − t₁. Rise/run is Δv/Δt. _(outside the book)_
+      - why: Why use the connecting straight line even if the velocity graph is curved? → An average uses the net change between endpoints. The secant captures that change; a tangent instead describes the local rate at one instant. _(outside the book)_
+  - **khola (unpack):**
+    - slope yaani ऊपर का बदलाव, दाएँ के बदलाव से भाग देने पर मिलने वाली ढलान · image: ramp कितना ऊपर जाता है और कितना आगे
+    - kyon: Need to read average acceleration from a graph. _[standard]_ → Join the two endpoint readings with a straight line. _[book]_ → Its rise/run equals the velocity change divided by elapsed time. _[standard]_
+    - example / jagah: A velocity–time plot with endpoints at t₁ and t₂.
+    - aage: Links the algebraic average to a geometrical secant.
+    - screen par: plot endpoints, join them and reveal rise/run
+    - is level ke liye: The book names the corresponding pairs as (v, t); on conventional axes their plotted coordinate order is (t, v). Slope units are m s⁻².
+  - prerequisites: graph slope as rise/run; velocity–time axes; average acceleration formula
+
+## Page 4 · passed after 1 round(s)
+
+Instantaneous acceleration is dv/dt, the tangent slope of a velocity–time curve. Acceleration may arise from changes in speed or direction. Position–time curvature identifies acceleration sign; constant acceleration gives v = v₀ + at and straight velocity–time lines. Four cases distinguish acceleration sign from motion direction, including reversal under unchanged negative acceleration. Velocity–time area represents displacement.
+
+- **p004-i1** · definition · definition · both · exam high
+  - Instantaneous acceleration is defined in the same way as the instantaneous velocity :
+    - what: What problem does instantaneous acceleration answer? → It specifies the rate of change of velocity at a particular instant rather than an average over a finite interval. _(outside the book)_
+    - evidence: What on the page gives precise meaning to 'instantaneous'? → Equation (2.3) takes Δv/Δt in the limit Δt → 0.
+      - how: How does the analogy with instantaneous velocity help? → Recall that instantaneous velocity is obtained by shrinking a displacement-measurement interval; here the changing quantity is velocity, and the interval is again shrunk. _(outside the book)_
+  - **khola (unpack):**
+    - Instantaneous acceleration yaani किसी एक पल velocity कितनी तेजी से बदल रही है · image: गाड़ी में accelerator दबाते समय किसी एक पल की बदलती velocity
+    - kyon: A whole-trip average cannot tell how velocity is changing at one selected instant. _[standard]_ → Shrink the measuring interval around that instant to obtain its local rate. _[standard]_
+    - example / jagah: A car whose acceleration changes while the driver presses the accelerator.
+    - aage: The next equation expresses this local rate using a limit.
+    - screen par: shrink the time interval
+    - is level ke liye: Separate instantaneous acceleration from an average that may conceal changing acceleration.
+  - prerequisites: Average acceleration as Δv/Δt; Instantaneous velocity as a limiting rate
+- **p004-i2** · equation · facts_numbers · both · exam high
+  - a = lim_{Δt→0} (Δv/Δt) = dv/dt   (2.3). Here a is instantaneous acceleration; v is velocity; t is time; Δv is the velocity change over Δt; dv/dt denotes the derivative of velocity with respect to time.
+    - what: What does equation (2.3) calculate, and what are the units? → It calculates instantaneous acceleration. In SI, v and Δv have units m s⁻¹, t and Δt have units s, and a and dv/dt have units m s⁻²; lim denotes a limiting operation and has no physical unit. _(outside the book)_
+    - evidence: Which expression in the equation represents a finite-interval rate before the limit? → Δv/Δt is the ratio whose limit is taken as Δt approaches zero; the resulting quantity equals dv/dt.
+      - why: Why is the limit not simply division by a zero time interval? → The ratios are evaluated for nonzero intervals and their approached value is sought as the intervals shrink. Substituting Δt = 0 directly would not define the rate. _(outside the book)_
+  - **khola (unpack):**
+    - Δv yaani चुने हुए समय में velocity का फर्क · image: speedometer की दो readings का फर्क
+    - dv/dt yaani एक पल पर velocity बदलने की rate · image: दो readings के बीच का समय लगातार छोटा करना
+    - kyon: A changing acceleration needs a rate tied to one instant. _[standard]_ → Take velocity-change ratios over successively smaller time intervals. _[standard]_ → Their limiting value is written dv/dt. _[book]_
+    - example / jagah: Use a supplied velocity function v(t), then differentiate with respect to t.
+    - aage: The derivative also becomes the graphical tangent slope.
+    - screen par: shrink secants into a tangent
+    - is level ke liye: Interpret m s⁻² as change in m s⁻¹ per second, not a separate speed unit.
+  - prerequisites: Average acceleration; Limits of ratios; Velocity and time units
+- **p004-i3** · paragraph · figure · both · exam high
+  - The acceleration at an instant is the slope of the tangent to the v–t curve at that instant.
+    - what: What graphical measurement gives instantaneous acceleration? → Draw the tangent at the selected point of the velocity–time curve and measure its slope.
+    - which: Which graph is involved, and which quantity is not being read directly? → It is a velocity–time graph. The ordinate gives velocity; acceleration is obtained from the tangent slope rather than from the ordinate itself. _(outside the book)_
+      - how: How does the tangent emerge from the definition? → A secant joining nearby graph points has slope Δv/Δt. As their time separation tends to zero, the secant approaches the tangent and its slope approaches dv/dt. _(outside the book)_
+  - **khola (unpack):**
+    - tangent yaani चुने हुए बिंदु पर curve की उसी पल वाली ढलान दिखाने वाली सीधी रेखा · image: मुड़ी सड़क पर किसी एक जगह रखी सीधी पट्टी
+    - kyon: To find acceleration at one graph point, a finite secant is insufficient. _[standard]_ → Move the second point closer until the secant becomes the limiting tangent. _[standard]_ → Its slope is the instantaneous acceleration. _[book]_
+    - example / jagah: Any smooth v–t curve at a selected instant.
+    - aage: Positive, negative and zero tangent slopes correspond to the three acceleration signs.
+    - screen par: slide the second point toward the first
+    - is level ke liye: Use axis scales when calculating slope; the drawing angle alone is insufficient.
+  - prerequisites: Slope as vertical change divided by horizontal change; Secant and tangent; Equation (2.3)
+- **p004-i4** · paragraph · cause_effect · both · exam high
+  - Since velocity is a quantity having both magnitude and direction, a change in velocity may involve either or both of these factors. Acceleration, therefore, may result from a change in speed (magnitude), a change in direction or changes in both. Like velocity, acceleration can also be positive, negative or zero.
+    - why: Why can acceleration exist without a change in speed? → Velocity includes direction as well as magnitude, so a change of direction can change velocity even when its magnitude does not change.
+    - how: How can velocity change according to the page? → Its magnitude, its direction, or both may change, giving acceleration.
+      - difference: Does negative acceleration mean the object is slowing down? → Not by itself. In one dimension the speed decreases when velocity and acceleration have opposite signs and increases when they have the same sign, away from the instant v = 0. _(outside the book)_
+      - exception: How should the direction-change statement be understood in this straight-line chapter? → The statement is general. A smooth reversal along one line passes through zero velocity; constant-speed turning is an example from motion beyond a fixed straight line. _(outside the book)_
+  - **khola (unpack):**
+    - magnitude yaani direction हटाकर quantity का कितना बड़ा होना · image: speedometer पर दिखती speed
+    - direction yaani किस तरफ चल रहे हैं · image: घर से दाएँ जाना या बाएँ जाना
+    - kyon: A speed reading alone does not tell the complete velocity. _[standard]_ → Changing magnitude or direction changes velocity. _[book]_ → A rate of velocity change therefore produces acceleration. _[book]_
+    - example / jagah: A car speeding up, braking, or turning; turning illustrates the general vector statement.
+    - aage: Read velocity and acceleration signs separately in Fig. 2.3.
+    - screen par: change arrow length and then arrow direction
+    - is level ke liye: Explicit trap: acceleration sign identifies direction, not whether speed is increasing.
+  - prerequisites: Speed as magnitude of velocity; Direction and signed velocity; Acceleration as velocity change
+- **p004-i5** · paragraph · figure · both · exam high
+  - Position-time graphs for motion with positive, negative and zero acceleration are shown in Figs. 2.4 [Fig. 2.2] (a), (b) and (c), respectively. Note that the graph curves upward for positive acceleration; downward for negative acceleration and it is a straight line for zero acceleration.
+    - what: What does the curvature of a position–time graph tell us? → Upward curvature corresponds to positive acceleration, downward curvature to negative acceleration, and a straight line to zero acceleration.
+    - which: Which nearby figure illustrates the statement? → Fig. 2.2 contains the three position–time panels (a), (b) and (c); the paragraph's printed reference to 2.4 is incorrect.
+      - why: Why is curvature, rather than the sign of the position, relevant? → Position–time slope is velocity. Upward concavity means that slope increases with time, so dv/dt is positive; downward concavity means the slope decreases. A constant slope means constant velocity and zero acceleration. _(outside the book)_
+  - **khola (unpack):**
+    - curves upward yaani समय बढ़ने पर graph की slope बढ़ती जाए · image: कटोरे जैसा मोड़, चाहे उसके शुरू में रेखा नीचे उतर रही हो
+    - kyon: The position height alone cannot reveal acceleration. _[standard]_ → Read velocity from position–time slope and compare successive slopes. _[standard]_ → Increasing or decreasing slope reveals acceleration sign. _[standard]_
+    - example / jagah: Fig. 2.2(a) first slopes downward and then upward while remaining concave upward.
+    - aage: Do not confuse slope sign with curvature sign.
+    - screen par: rotate successive tangents
+    - is level ke liye: Exam connection: a = d²x/dt² for a sufficiently smooth position function.
+  - prerequisites: Position–time slope gives velocity; Acceleration as velocity-change rate
+- **p004-i6** · paragraph · facts_numbers · both · exam high
+  - Although acceleration can vary with time, our study in this chapter will be restricted to motion with constant acceleration. In this case, the average acceleration equals the constant value of acceleration during the interval. If the velocity of an object is v₀ at t = 0 and v at time t, we have
+    - what: What restriction allows the following equation to use one acceleration value? → Acceleration is constant throughout the interval, so its average equals that same constant value.
+    - evidence: What initial and final conditions are specified? → The velocity is v₀ at t = 0 and v at the later time t.
+      - why: Why does the average equal each instantaneous value here? → When the rate of velocity change stays fixed, equal time intervals produce equal velocity changes; combining intervals therefore leaves the same ratio of total change to total time. _(outside the book)_
+  - **khola (unpack):**
+    - constant acceleration yaani समय बीतने पर acceleration का मान और direction न बदलना · image: हर बराबर समय में velocity का बराबर बदलना
+    - kyon: We need a usable finite-time relation instead of only an instantaneous derivative. _[standard]_ → Restrict acceleration to a constant value. _[book]_ → The interval average then equals that value. _[book]_
+    - example / jagah: The straight velocity–time segments in Fig. 2.3.
+    - aage: The average-rate equation becomes v = v₀ + at.
+    - screen par: mark equal velocity changes over equal time steps
+    - is level ke liye: Constant acceleration is stronger than merely knowing an average acceleration.
+  - prerequisites: Average acceleration; Initial and final velocity; Time intervals
+- **p004-i7** · equation · facts_numbers · both · exam high
+  - ā = (v − v₀)/(t − 0) or, v = v₀ + at   (2.4). ā denotes average acceleration; a is the constant acceleration; v₀ is velocity at time zero; v is velocity at time t.
+    - what: What relation predicts velocity under constant acceleration? → The later velocity equals the initial velocity plus acceleration multiplied by elapsed time: v = v₀ + at.
+    - evidence: Which average-rate expression supports the relation? → The page writes ā = (v − v₀)/(t − 0) and states that average acceleration equals the constant acceleration.
+      - how: How is the velocity equation obtained, and how do its units match? → Set ā = a, multiply by t and add v₀. Both velocities have SI unit m s⁻¹; a has m s⁻² and t has s, so at also has m s⁻¹. _(outside the book)_
+      - exception: Can a variable instantaneous acceleration simply be inserted into v = v₀ + at? → Not as a single arbitrary instantaneous value for the whole interval. With variable acceleration, the velocity change requires its time integral or the appropriate interval average. _(outside the book)_
+  - **khola (unpack):**
+    - v₀ yaani शुरू में, t = 0 पर velocity · image: stopwatch चालू करते समय गाड़ी की velocity
+    - kyon: We want the later velocity from a known starting velocity. _[standard]_ → Constant acceleration makes velocity change equal to a times elapsed time. _[standard]_ → Add the signed change at to v₀. _[standard]_
+    - example / jagah: Each straight v–t line in Fig. 2.3 follows this relation over its displayed interval.
+    - aage: The velocity–time graph has intercept v₀ and slope a.
+    - screen par: add a signed velocity increment
+    - is level ke liye: If the initial instant is t₀ rather than zero, elapsed time is t − t₀.
+  - prerequisites: Equation for average acceleration; Constant acceleration; Rearranging a linear equation
+- **p004-i8** · diagram · figure · image · exam high
+  - Three position–time panels: (a) a blue concave-up curve decreases to a minimum and then increases, labelled Positive a; (b) a blue concave-down curve increases to a maximum and then decreases, labelled Negative a; (c) an upward-sloping straight blue line, labelled a = 0. Each panel has a vertical x-axis and a horizontal rightward t-axis with the origin marked 0.
+    - what: What does Fig. 2.2 compare? → It compares position–time shapes for positive, negative and zero acceleration.
+    - which: Which panels have a turning point in the displayed position curve? → Panel (a) has a minimum and panel (b) has a maximum; panel (c) is a rising straight line.
+      - how: How do the turning points illustrate reversal rather than zero acceleration? → At a smooth minimum or maximum the tangent slope, hence velocity, is zero, while the changing slope indicates nonzero acceleration. Velocity can therefore be zero at an instant without acceleration being zero. _(outside the book)_
+  - **khola (unpack):**
+    - Position-time graph yaani समय के साथ object कहाँ है, यह दिखाने वाला graph · image: हर पल घर से दूरी की जगह signed position लिखना
+    - kyon: A position graph must reveal how motion changes, not just where the object is. _[standard]_ → Follow its tangent slopes from left to right. _[standard]_ → Their increase, decrease or constancy identifies the acceleration sign. _[standard]_
+    - example / jagah: The minimum in panel (a) and maximum in panel (b).
+    - aage: Graph bending and motion direction are distinct pieces of information.
+    - screen par: trace each curve and tilt tangents
+    - is level ke liye: These shapes identify acceleration sign, not a numerical acceleration magnitude or necessarily constant acceleration.
+  - prerequisites: Position–time slope; Concavity; Zero velocity at a smooth position extremum
+- **p004-i9** · diagram_label · figure · image · exam medium
+  - x labels the vertical position axis in panels (a), (b) and (c). Position x has SI unit metre (m).
+    - what: What does vertical height represent? → The object's position x, not its velocity or acceleration. _(outside the book)_
+    - which: Which panels use x as the vertical coordinate? → All three panels of Fig. 2.2 use x.
+      - how: How is velocity extracted from this coordinate plot? → Use change in x divided by change in t for an average, or the tangent slope for instantaneous velocity. _(outside the book)_
+  - **khola (unpack):**
+    - x yaani चुने हुए zero से object की signed जगह · image: घर को zero मानकर दाएँ-बाएँ जगह बताना
+    - kyon: Identify what graph height measures before interpreting slope. _[standard]_ → Here height is position, so its time slope is velocity. _[standard]_
+    - example / jagah: Every vertical axis of Fig. 2.2.
+    - aage: Position height alone does not specify acceleration.
+    - screen par: highlight the vertical coordinate
+  - prerequisites: Position coordinate; Graph axes
+- **p004-i10** · diagram_label · figure · image · exam medium
+  - t labels the rightward horizontal time axis in each panel; 0 marks each coordinate origin. Time t has SI unit second (s); 0 is the zero coordinate marker.
+    - what: What do t and 0 indicate? → t identifies time on the horizontal axis and 0 identifies the coordinate origin.
+    - which: Which direction represents later times? → The rightward axis arrow indicates increasing time.
+      - how: How should the curve be followed to compare velocities? → Move rightward through successive times and compare tangent slopes, rather than tracing backward. _(outside the book)_
+  - **khola (unpack):**
+    - t yaani बीता हुआ समय · image: stopwatch की बढ़ती reading
+    - kyon: A change needs a defined order of instants. _[standard]_ → The rightward time axis supplies that order. _[book]_
+    - example / jagah: The three horizontal axes below the position curves.
+    - aage: Slope changes are judged with increasing time.
+    - screen par: sweep a time cursor rightward
+  - prerequisites: Coordinate origin; Increasing graph coordinates
+- **p004-i11** · diagram_label · figure · both · exam high
+  - Panel (a): Positive a, pointing to the concave-up position–time curve. Panel (b): Negative a, identifying the concave-down curve. Panel (c): a = 0, identifying the straight position–time line. a denotes acceleration, SI unit m s⁻². Panel letters (a), (b), (c) identify the three cases.
+    - what: What property do these labels specify? → They specify acceleration sign or its zero value, not the sign of position or velocity. _(outside the book)_
+    - which: Which label belongs to the straight line? → a = 0 belongs to panel (c).
+      - why: Why does the straight line carry a = 0? → Its position–time slope is constant, so velocity does not change with time. _(outside the book)_
+  - **khola (unpack):**
+    - a = 0 yaani velocity समय के साथ नहीं बदल रही · image: सीधी सड़क पर एक जैसी velocity से चलती गाड़ी
+    - kyon: Separate how a curve bends from whether it is moving upward or downward. _[standard]_ → The labels classify bending through acceleration sign. _[book]_
+    - example / jagah: Panel (a) includes negative and positive slopes under the same Positive a label.
+    - aage: Read acceleration from the change of slope.
+    - screen par: attach sign tags to curve bending
+  - prerequisites: Acceleration sign; Position–time slope
+- **p004-i12** · caption · figure · both · exam medium
+  - Fig. 2.2 Position-time graph for motion with (a) positive acceleration; (b) negative acceleration, and (c) zero acceleration.
+    - what: What common graph type unites the three panels? → They are position–time graphs displaying three acceleration cases.
+    - which: Which order of acceleration cases does the caption establish? → Positive in (a), negative in (b), and zero in (c).
+      - how: How does this caption prevent a mistaken velocity–time interpretation? → It identifies position as the ordinate, so acceleration must be inferred from changing slope rather than treating slope itself as acceleration. _(outside the book)_
+  - **khola (unpack):**
+    - kyon: Similar-looking curves can represent different physical quantities. _[standard]_ → Use the caption and axes to establish the correct graph type. _[standard]_
+    - example / jagah: Fig. 2.2(a–c).
+    - aage: Position–time curvature is distinguished from velocity–time slope.
+    - screen par: match caption cases to panels
+  - prerequisites: Position–time and velocity–time graph distinction
+- **p004-i13** · paragraph · figure · both · exam medium
+  - Let us see how velocity-time graph looks like for some simple cases. Fig. 2.3 shows velocity-time graph for motion with constant acceleration for the following cases :
+    - what: What is the next graphical problem? → To recognise how constant acceleration appears on a velocity–time graph for different motion directions.
+    - which: Which figure addresses this problem? → Fig. 2.3 presents four constant-acceleration velocity–time cases.
+      - why: Why are the displayed segments straight? → With constant a, v = v₀ + at is linear in time; equivalently, the velocity–time slope remains constant. _(outside the book)_
+  - **khola (unpack):**
+    - kyon: A formula must be connected to graph-reading cases. _[standard]_ → Plot the linear velocity relation with different velocity and acceleration signs. _[standard]_
+    - example / jagah: Fig. 2.3(a–d).
+    - aage: The following cases separate graph height from graph slope.
+    - screen par: plot four straight segments
+  - prerequisites: v = v₀ + at; Velocity–time slope
+- **p004-i14** · list_point · figure · both · exam high
+  - (a) An object is moving in a positive direction with a positive acceleration.
+    - what: What signs characterise case (a)? → Velocity is positive and acceleration is positive.
+    - which: Which graphical features represent those signs? → The line lies above the time axis and slopes upward.
+      - how: How does speed change here? → Positive velocity becomes more positive, so its magnitude and hence speed increase. _(outside the book)_
+  - **khola (unpack):**
+    - kyon: Determine direction from the sign of velocity first. _[standard]_ → Positive acceleration then increases an already positive velocity. _[standard]_
+    - example / jagah: Fig. 2.3(a).
+    - aage: Motion is in the positive direction with increasing speed.
+    - screen par: lengthen a rightward velocity arrow
+    - is level ke liye: Read height and slope separately.
+  - prerequisites: Positive velocity; Positive v–t slope
+- **p004-i15** · list_point · figure · both · exam high
+  - (b) An object is moving in positive direction with a negative acceleration.
+    - what: What does negative acceleration do to the positive velocity in this case? → The velocity decreases while remaining positive over the displayed segment.
+    - which: Which feature establishes that direction has not reversed? → The complete displayed line in panel (b) remains above the time axis.
+      - why: Why is this slowing down? → Velocity is positive but its signed change is negative, so its positive magnitude decreases. _(outside the book)_
+  - **khola (unpack):**
+    - kyon: A downward-sloping line does not by itself imply negative motion. _[standard]_ → Above-axis velocity is positive while negative slope reduces it. _[standard]_
+    - example / jagah: Fig. 2.3(b), a positive-direction braking segment.
+    - aage: Motion direction stays positive while speed falls.
+    - screen par: shorten a rightward velocity arrow
+    - is level ke liye: The shown interval does not extend to a stop or reversal.
+  - prerequisites: Sign of velocity; Negative slope
+- **p004-i16** · list_point · figure · both · exam high
+  - (c) An object is moving in negative direction with a negative acceleration.
+    - what: What signs occur in case (c)? → The velocity and acceleration are both negative.
+    - which: Which features of panel (c) show these signs? → Its line lies below the time axis and has a downward slope.
+      - why: Why is the object speeding up despite negative acceleration? → The negative velocity becomes more negative, so its magnitude increases. Acceleration points in the same direction as the motion. _(outside the book)_
+  - **khola (unpack):**
+    - kyon: A decreasing signed velocity can be mistaken for decreasing speed. _[standard]_ → Below zero, becoming more negative increases the magnitude. _[standard]_
+    - example / jagah: Fig. 2.3(c).
+    - aage: Same-sign v and a increase speed even when both are negative.
+    - screen par: lengthen a leftward velocity arrow
+    - is level ke liye: Compare this directly with case (b), which has the same slope sign but opposite velocity sign.
+  - prerequisites: Negative velocity; Speed as |velocity|
+- **p004-i17** · list_point · process · both · exam high
+  - (d) An object is moving in positive direction till time t₁, and then turns back with the same negative acceleration.
+    - how: How does reversal occur under one unchanged acceleration? → The initially positive velocity decreases to zero at t₁ and then becomes negative, while the acceleration remains negative.
+    - when: When does the direction change? → At time t₁, where the line in panel (d) crosses the time axis.
+      - why: Why does acceleration not become zero when velocity does? → Velocity is the graph height, but acceleration is its slope. The straight line still has a nonzero negative slope at the zero-height crossing. _(outside the book)_
+      - consequence: How does speed behave on either side of reversal? → It decreases to zero before t₁ and increases after t₁ as negative velocity grows in magnitude. _(outside the book)_
+  - **khola (unpack):**
+    - turns back yaani पहले वाली direction छोड़कर उलटी तरफ चलना · image: ऊपर फेंकी चीज़ का रुककर नीचे लौटना
+    - kyon: Ask whether negative acceleration can continue after an object stops. _[standard]_ → It first reduces positive velocity to zero. _[standard]_ → Continued negative acceleration makes velocity negative, reversing direction. _[standard]_
+    - example / jagah: Fig. 2.3(d); an idealised upward throw with upward chosen positive.
+    - aage: One constant acceleration can cause slowing, stopping and speeding up in the opposite direction.
+    - screen par: shrink the forward arrow to zero and grow a backward arrow
+    - is level ke liye: For v₀ > 0 and a < 0, the crossing occurs at t₁ = −v₀/a.
+  - prerequisites: Velocity sign gives direction; Velocity–time slope gives acceleration
+- **p004-i18** · paragraph · figure · both · exam high
+  - An interesting feature of a velocity-time graph for any moving object is that the area under the curve represents the displacement over a given time interval. A general proof of this statement requires use of calculus. We can, however, see that it is true for the simple case of an object moving with constant velocity u. Its velocity-time graph is as shown in Fig. 2.4.
+    - what: What does velocity–time area represent? → It represents displacement over the selected time interval.
+    - which: Which simple case is chosen to introduce the area rule? → Motion with constant velocity u, whose graph is cited as Fig. 2.4.
+      - how: How does the constant-velocity case explain the rule? → For a time interval Δt, the graph forms a rectangle of signed height u and width Δt. Its signed area is uΔt, equal to the displacement at constant velocity. Here u is in m s⁻¹, Δt in s and displacement in m. _(outside the book)_
+      - why: Why must area below the time axis be treated as negative? → Negative velocity contributes negative displacement. Signed areas add to net displacement; adding their absolute magnitudes instead gives distance travelled. _(outside the book)_
+        - how: How does the rectangle idea extend to a varying velocity? → Split the interval into narrow strips with approximate areas vΔt and add them. The limiting sum is ∫v dt, the displacement. _(outside the book)_
+  - **khola (unpack):**
+    - area under the curve yaani चुने समय में graph और time axis के बीच का signed area · image: axis के ऊपर और नीचे अलग रंग से भरे टुकड़े
+    - displacement yaani अंत की position से शुरू की position का signed फर्क · image: चलकर लौटने पर घर से बचा सीधा signed फर्क
+    - kyon: We want the position change from a velocity graph. _[standard]_ → At constant velocity, velocity times elapsed time gives both rectangle area and displacement. _[standard]_ → For changing velocity, a limiting sum of narrow signed strips gives the general result. _[standard]_
+    - example / jagah: A horizontal velocity line u forms a rectangle over a chosen interval; Fig. 2.4 is referenced but not visible here.
+    - aage: In Fig. 2.3(d), contributions before and after t₁ have opposite signs.
+    - screen par: shade rectangles and cancel opposite-signed areas
+    - is level ke liye: The rule does not require constant acceleration. A velocity symbol u is not itself a guarantee of positive velocity.
+  - prerequisites: Displacement versus distance; Rectangle area; Constant-velocity displacement
+- **p004-i19** · diagram · figure · image · exam high
+  - Four velocity–time panels with vertical velocity axes and rightward time axes. (a) A straight blue line rises from v₀ at time 0 to v at time t, entirely above the time axis; dashed horizontal and vertical guides locate (t, v). (b) A straight blue line falls from positive v₀ to positive v at time t; dashed guides locate the final point. (c) A straight blue line falls from −v₀ at time 0 to −v at time t, entirely below the time axis; dashed guides locate the final point. (d) A straight blue line falls from positive v₀ at time 0, crosses the time axis at t₁, and reaches −v at t₂; dashed guides locate (t₂, −v). Each straight line represents constant acceleration; (a) has positive slope and (b–d) have negative slope.
+    - what: What two independent graph readings identify each motion? → Whether the line is above or below zero identifies the velocity sign; whether the line slopes up or down identifies acceleration sign. _(outside the book)_
+    - which: Which panel changes motion direction within the displayed interval? → Panel (d), whose line crosses the time axis at t₁.
+      - how: How can cases (b) and (c) have the same acceleration sign but opposite speed trends? → Both have negative slopes. In (b), positive velocity decreases in magnitude; in (c), negative velocity increases in magnitude. _(outside the book)_
+      - why: Why are the dashed guides not extra portions of the motion? → They project endpoint coordinates onto the axes. The blue straight segment is the velocity history; the dashed segments are reading aids. _(outside the book)_
+  - **khola (unpack):**
+    - Velocity–time graph yaani हर समय की signed velocity दिखाने वाला graph · image: घड़ी के साथ direction वाली speed reading लिखना
+    - kyon: Acceleration sign alone cannot determine direction or speed trend. _[standard]_ → Read signed height and signed slope separately. _[standard]_ → Combine both readings to identify speeding, slowing or reversal. _[standard]_
+    - example / jagah: All four panels of Fig. 2.3.
+    - aage: The same negative acceleration can slow positive motion and speed negative motion.
+    - screen par: synchronise graph tracing with moving arrows
+    - is level ke liye: No numerical slopes can be calculated because the axes have symbolic rather than numerical scales.
+  - prerequisites: Signed velocity; Graph slope; Constant acceleration
+- **p004-i20** · diagram_label · figure · image · exam medium
+  - 0 marks the origin in each panel, where time and velocity coordinates are zero. The horizontal axis through that origin is the zero-velocity line.
+    - what: What does the horizontal axis separate? → Positive velocity ordinates above it from negative velocity ordinates below it. _(outside the book)_
+    - which: Which plotted motion crosses the zero-velocity line? → Panel (d) crosses it at t₁.
+      - why: Why is crossing this line significant? → A crossing changes the sign of velocity and therefore the direction of motion. _(outside the book)_
+  - **khola (unpack):**
+    - 0 yaani velocity का zero स्तर · image: आगे से पीछे चलने के बीच का रुकने वाला पल
+    - kyon: A velocity sign needs a zero reference. _[standard]_ → Use the horizontal axis to distinguish positive from negative motion. _[standard]_
+    - example / jagah: The crossing in Fig. 2.3(d).
+    - aage: Velocity sign, rather than slope sign, identifies reversal.
+    - screen par: highlight the zero line
+  - prerequisites: Signed coordinates
+- **p004-i21** · diagram_label · figure · image · exam medium
+  - v₀ marks the positive initial velocity at t = 0 in panels (a), (b) and (d). Its SI unit is m s⁻¹.
+    - what: What does v₀ identify? → The velocity where the motion line meets the vertical axis at the initial instant. _(outside the book)_
+    - which: Which panels show positive initial velocity? → Panels (a), (b) and (d).
+      - how: How does this label connect the graph with v = v₀ + at? → Setting t = 0 leaves v = v₀, so v₀ is the vertical intercept. _(outside the book)_
+  - **khola (unpack):**
+    - kyon: To predict a velocity line, locate its starting value. _[standard]_ → v₀ fixes that intercept while a fixes its slope. _[standard]_
+    - example / jagah: Compare panels (a) and (b), both starting above zero.
+    - aage: Initial condition and acceleration are separate inputs.
+    - screen par: pin the starting intercept
+  - prerequisites: Initial velocity; Vertical intercept
+- **p004-i22** · diagram_label · figure · image · exam medium
+  - v marks the positive final velocity level in panels (a) and (b). A horizontal dashed guide connects this ordinate to the blue line's endpoint at time t. Velocity has SI unit m s⁻¹.
+    - what: What does the dashed level v locate? → The endpoint velocity at the selected final time.
+    - which: Which panel has v greater than its initial v₀? → Panel (a); in panel (b), the final positive v is smaller than v₀.
+      - how: How does the endpoint difference determine average acceleration? → Subtract the initial ordinate from the final ordinate and divide by elapsed time. Its sign is positive in (a) and negative in (b). _(outside the book)_
+  - **khola (unpack):**
+    - kyon: The endpoint must be read as a pair of time and velocity. _[standard]_ → Use the dashed guides to read v and compare it with v₀. _[standard]_
+    - example / jagah: The endpoint guides in panels (a) and (b).
+    - aage: Velocity change and velocity itself can have different signs.
+    - screen par: project the endpoint horizontally
+  - prerequisites: Initial and final velocity; Coordinate guides
+- **p004-i23** · diagram_label · figure · image · exam medium
+  - t labels the selected final time in panels (a), (b) and (c). A dashed vertical guide from t meets the final point of each blue velocity line. Time has SI unit s.
+    - what: What does the labelled t select? → The final instant of the displayed velocity interval.
+    - which: Which coordinate is read using the vertical dashed guide? → The endpoint time coordinate on the horizontal axis.
+      - how: How does t enter the slope calculation? → Since the initial time is zero, the horizontal change is t − 0; divide the endpoint velocity change by this elapsed time. _(outside the book)_
+  - **khola (unpack):**
+    - kyon: A velocity difference needs its corresponding duration. _[standard]_ → The endpoint time t provides the interval from zero. _[book]_
+    - example / jagah: The three endpoint projections in Fig. 2.3(a–c).
+    - aage: The two endpoint coordinates determine the constant slope.
+    - screen par: project the endpoint vertically
+  - prerequisites: Elapsed time; Graph projections
+- **p004-i24** · diagram_label · figure · image · exam high
+  - −v₀ labels the initial negative velocity in panel (c), below the origin at time zero. Its SI unit is m s⁻¹.
+    - what: What does −v₀ mean in panel (c)? → The initial signed velocity is negative, indicating motion in the negative direction. _(outside the book)_
+    - which: Which panel starts below zero velocity? → Panel (c).
+      - how: How should the general initial-velocity equation be used for this panel? → Insert the actual signed initial velocity −v₀. The subscripted magnitude label in the drawing should not cause the minus sign to be lost. _(outside the book)_
+  - **khola (unpack):**
+    - −v₀ yaani शुरू की velocity negative direction में है · image: दाएँ को positive मानने पर बाएँ चलती गाड़ी
+    - kyon: A formula requires signed initial velocity, not just speed. _[standard]_ → The below-axis intercept supplies the negative sign. _[standard]_
+    - example / jagah: Panel (c)'s start point.
+    - aage: The whole displayed segment remains in negative-direction motion.
+    - screen par: mark the initial point below zero
+  - prerequisites: Signed velocity; Initial condition
+- **p004-i25** · diagram_label · figure · image · exam high
+  - −v labels the final negative velocity level in panels (c) and (d). Horizontal dashed guides connect that level to the final blue point, at t in (c) and t₂ in (d). Its SI unit is m s⁻¹.
+    - what: What does the ordinate −v establish? → The final velocity is in the negative direction. _(outside the book)_
+    - which: Which panels share this final ordinate label? → Panels (c) and (d).
+      - why: Why does a negative final velocity not mean a negative speed? → Speed is the nonnegative magnitude of velocity. The minus sign specifies direction, not a negative magnitude. _(outside the book)_
+  - **khola (unpack):**
+    - −v yaani आखिर में negative direction की velocity · image: लौटती गाड़ी का बाएँ की तरफ velocity arrow
+    - kyon: The final reading must state direction as well as magnitude. _[standard]_ → The minus sign supplies direction while speed uses the magnitude. _[standard]_
+    - example / jagah: The two lower panels' final dashed horizontal levels.
+    - aage: After reversal, negative velocity may grow in magnitude.
+    - screen par: project the negative endpoint to the axis
+  - prerequisites: Speed versus velocity; Negative ordinate
+- **p004-i26** · diagram_label · figure · image · exam high
+  - t₁ marks the time when the blue line crosses the time axis in panel (d): velocity is zero and the direction changes. t₁ has SI unit s.
+    - what: What event does t₁ mark? → The change from positive-direction to negative-direction motion.
+    - which: Which graph condition identifies t₁? → The velocity line intersects the zero-velocity axis.
+      - how: How is this event different from zero acceleration? → The velocity height is zero, but the line retains its negative slope, so acceleration remains negative. _(outside the book)_
+  - **khola (unpack):**
+    - t₁ yaani वह समय जब velocity zero होकर direction बदलती है · image: ऊपर फेंकी चीज़ का सबसे ऊपर वाला पल
+    - kyon: Find where the object stops moving forward. _[standard]_ → The positive velocity reaches zero at the crossing. _[book]_ → Continued negative slope then produces backward motion. _[standard]_
+    - example / jagah: The crossing in panel (d).
+    - aage: Split the motion or signed-area calculation at t₁.
+    - screen par: pause the velocity arrow at zero
+  - prerequisites: Axis crossing; Velocity and acceleration distinction
+- **p004-i27** · diagram_label · figure · image · exam medium
+  - t₂ labels the later endpoint time in panel (d). The dashed vertical guide at t₂ ends at velocity −v. t₂ > t₁; its SI unit is s.
+    - what: What pair of coordinates describes the final point? → Time t₂ and velocity −v.
+    - which: Which motion direction applies from t₁ to t₂? → The direction opposite to the initial positive x-direction.
+      - how: How do the two time labels partition the graph? → From zero to t₁ the velocity is positive; from t₁ to t₂ it is negative. This partitions the signed displacement contributions as well. _(outside the book)_
+  - **khola (unpack):**
+    - t₂ yaani direction बदलने के बाद चुना हुआ आखिरी समय · image: लौटती चीज़ को थोड़ी देर बाद देखना
+    - kyon: The reversal is not the end of the displayed motion. _[standard]_ → Follow the negative-velocity segment to its endpoint at t₂. _[book]_
+    - example / jagah: The bottom-right endpoint of panel (d).
+    - aage: The post-reversal interval contributes negative displacement.
+    - screen par: trace from the crossing to the endpoint
+  - prerequisites: Time intervals; Signed graph regions
+- **p004-i28** · diagram_label · figure · image · exam medium
+  - (a), (b), (c), (d) identify respectively: positive velocity with positive acceleration; positive velocity with negative acceleration; negative velocity with negative acceleration; and reversal from positive to negative velocity under negative acceleration. Arrowheads indicate increasing graph coordinates; dashed lines are endpoint coordinate guides.
+    - what: What do the panel letters organise? → They link each plotted case to the corresponding text and caption description.
+    - which: Which cases have a negative acceleration? → Panels (b), (c) and (d).
+      - how: How should the dashed lines and arrowheads be read? → Arrowheads show increasing coordinates, while dashed guides locate endpoints on the axes rather than representing additional velocity histories. _(outside the book)_
+  - **khola (unpack):**
+    - kyon: Several visual line styles appear on one graph. _[standard]_ → Separate motion curves from coordinate-reading guides before interpreting motion. _[standard]_
+    - example / jagah: The dashed horizontal and vertical segments in all four panels.
+    - aage: Avoid mistaking an endpoint guide for a sudden change in velocity.
+    - screen par: distinguish solid motion lines from dashed guides
+  - prerequisites: Graph conventions; Signs of velocity and acceleration
+- **p004-i29** · caption · figure · both · exam high
+  - Fig. 2.3 Velocity–time graph for motions with constant acceleration. (a) Motion in positive direction with positive acceleration, (b) Motion in positive direction with negative acceleration, (c) Motion in negative direction with negative acceleration, (d) Motion of an object with negative acceleration that changes direction at time t₁. Between times 0 to t₁, it moves in positive x-direction and between t₁ and t₂ it moves in the opposite direction.
+    - what: What common condition applies to the motions in the caption? → They have constant acceleration over their displayed intervals.
+    - which: Which direction applies in the two portions of case (d)? → Positive x-direction from 0 to t₁, and the opposite direction from t₁ to t₂.
+      - why: Why is case (d) compatible with constant acceleration despite its direction change? → The direction that changes is the velocity direction. The straight line's slope, representing acceleration, remains negative and unchanged. _(outside the book)_
+  - **khola (unpack):**
+    - kyon: A direction reversal might be mistaken for an acceleration reversal. _[standard]_ → Use the caption's time intervals to track velocity sign. _[book]_ → Check the unchanged slope separately to confirm constant acceleration. _[standard]_
+    - example / jagah: Fig. 2.3(d), before and after t₁.
+    - aage: The four cases form a reusable graph-reading framework.
+    - screen par: match each caption phrase to its graph segment
+    - is level ke liye: Recall: height gives v, slope gives a, signed area gives displacement.
+  - prerequisites: Constant acceleration; Velocity sign and direction; Velocity–time slope
+
+## Page 5 · passed after 1 round(s)
+
+For constant velocity, displacement is the rectangular area uT under the v–t graph. For constant acceleration, rectangle-plus-triangle geometry gives x = v₀t + ½at², average velocity (v + v₀)/2, and v² = v₀² + 2ax. The page also discusses idealised sharp kinks and smooth physical changes.
+
+- **p005-i1** · diagram · figure · image · exam high
+  - Velocity–time graph: vertical v-axis and horizontal t-axis, with a horizontal blue line at velocity u from time 0 to T. The shaded rectangle beneath it has height u and base T; the positive time direction is indicated by an arrow.
+    - what: What motion does this graph represent? → Velocity remains u throughout the interval from 0 to T, so the object has constant velocity.
+    - which: Which region represents displacement? → The shaded rectangle between the horizontal velocity line and the time axis represents displacement over this interval.
+      - how: How should a learner read the graph rather than mistake it for a path? → Read time horizontally and velocity vertically. The horizontal line means unchanged velocity, not that the object has stopped or that its physical route is horizontal. _(outside the book)_
+  - **khola (unpack):**
+    - v–t curve yaani समय बदलने पर velocity कितनी है, यह दिखाने वाला graph · image: चलती गाड़ी के speedometer की reading हर second लिखना
+    - kyon: We need displacement during a known time interval. _[standard]_ → Constant velocity produces a horizontal line and a rectangular region. _[book]_ → Multiplying its height by its width gives uT. _[book]_
+    - example / jagah: An idealised vehicle maintaining a fixed positive velocity.
+    - aage: The graph turns velocity multiplied by time into a measurable shaded region.
+    - screen par: shade the rectangle
+    - is level ke liye: Separate the graph's height, slope and area: velocity, acceleration and displacement respectively.
+  - prerequisites: velocity; coordinate axes; area of a rectangle
+- **p005-i2** · diagram_label · figure · image · exam medium
+  - v labels the vertical velocity axis; u marks the constant velocity and the rectangle's height. Both have SI unit m s⁻¹.
+    - what: What do v and u mean here? → v names the plotted variable, while u is its fixed value in this particular motion. _(outside the book)_
+    - which: Which quantity is the rectangle's height? → The height is u, the constant velocity.
+      - how: How is this height measured? → It is read on a velocity scale in m s⁻¹, not on a length scale in metres. _(outside the book)_
+  - **khola (unpack):**
+    - u yaani इस graph में बनी रहने वाली velocity · image: speedometer की सुई एक reading पर टिकी है
+    - example / jagah: Height of the rectangle in Fig. 2.4.
+    - aage: Sets the velocity factor in uT.
+    - screen par: mark the height
+    - is level ke liye: Velocity is signed.
+  - prerequisites: velocity and its SI unit
+- **p005-i3** · diagram_label · figure · image · exam medium
+  - 0 marks the origin. t labels the time axis and its rightward arrow; T marks the endpoint of the interval and the rectangle's width. t and T have SI unit s.
+    - what: What interval is shown? → The motion is considered from time zero to time T.
+    - which: Which label gives the rectangle's width? → T gives the elapsed duration because the starting time is zero.
+      - how: How would the width change if the initial clock reading were not zero? → Use the difference between final and initial times, rather than the final clock reading alone. _(outside the book)_
+  - **khola (unpack):**
+    - time interval yaani शुरू और खत्म होने के बीच बीता समय · image: stopwatch शुरू करके रोकना
+    - example / jagah: Base of the shaded rectangle.
+    - aage: Supplies the time factor in uT.
+    - screen par: trace the base
+    - is level ke liye: Time coordinates and durations need not be the same.
+  - prerequisites: elapsed time; origin of a graph
+- **p005-i4** · caption · figure · both · exam high
+  - Fig. 2.4 Area under v–t curve equals displacement of the object over a given time interval.
+    - what: What does the shaded area measure? → It measures the object's displacement during the selected interval.
+    - which: Which boundaries determine this area? → The velocity curve, time axis, and vertical boundaries at the two endpoint times determine it. _(outside the book)_
+      - how: How does the rule extend when velocity becomes negative? → Area below the time axis counts negatively for displacement; total distance instead uses the magnitudes of the separate areas. _(outside the book)_
+  - **khola (unpack):**
+    - displacement yaani शुरू की जगह से आखिरी जगह तक दिशा सहित बदलाव · image: घर से निकलकर वापस घर आने पर जगह का कुल बदलाव शून्य
+    - kyon: We need the net change of position, not simply the route length. _[standard]_ → The v–t area represents this displacement. _[book]_
+    - example / jagah: The positive rectangle in Fig. 2.4.
+    - aage: Provides the geometric basis for the next derivation.
+    - screen par: connect area to displacement
+    - is level ke liye: For the displayed positive constant velocity, distance equals displacement magnitude.
+  - prerequisites: displacement versus distance; velocity–time axes
+- **p005-i5** · paragraph · cause_effect · both · exam high
+  - The v-t curve is a straight line parallel to the time axis and the area under it between t = 0 and t = T is the area of the rectangle of height u and base T. Therefore, area = u × T = uT which is the displacement in this time interval.
+    - why: Why is the region a rectangle? → The velocity line is parallel to the time axis, so its height u stays unchanged across the entire base T.
+    - how: How is displacement calculated from this rectangle? → Its area is height times base, u × T, giving displacement uT.
+      - how: How can this formula be checked dimensionally? → u has units m s⁻¹ and T has units s, so uT has units m. _(outside the book)_
+  - **khola (unpack):**
+    - parallel to the time axis yaani समय बढ़ता है, पर graph की ऊँचाई नहीं बदलती · image: सीधी समतल मेज की एक जैसी ऊँचाई
+    - kyon: We need displacement while velocity stays fixed. _[standard]_ → The graph encloses a rectangle with height u and width T. _[book]_ → Its product uT gives displacement. _[book]_
+    - example / jagah: Fig. 2.4.
+    - aage: Introduces the dimensional puzzle about the word area.
+    - screen par: multiply height by width
+    - is level ke liye: u is in m s⁻¹, T in s, and uT in m.
+  - prerequisites: area of a rectangle; constant velocity; SI units of velocity and time
+- **p005-i6** · question · none · both · exam high
+  - How come in this case an area is equal to a distance? Think! Note the dimensions of quantities on the two coordinate axes, and you will arrive at the answer.
+    - what: What apparent contradiction is being posed? → Students associate area with square metres, yet the shaded graph region is said to represent a displacement measured in metres. _(outside the book)_
+    - why: Why is there no dimensional contradiction? → Graph area carries the product of the two axis units. Here that product is (m s⁻¹)(s) = m, not m², because the vertical axis is velocity rather than length. _(outside the book)_
+      - difference: Why should the word distance in this question not replace displacement as the general rule? → The displayed motion has positive velocity throughout, so distance and displacement magnitude agree. If velocity changes sign, signed area still gives displacement, whereas distance requires adding area magnitudes. _(outside the book)_
+  - prerequisites: dimensions; units of velocity; distance versus displacement
+- **p005-i7** · box_note · cause_effect · both · exam medium
+  - Note that the x-t, v-t, and a-t graphs shown in several figures in this chapter have sharp kinks at some points implying that the functions are not differentiable at these points. In any realistic situation, the functions will be differentiable at all points and the graphs will be smooth.
+What this means physically is that acceleration and velocity cannot change values abruptly at an instant. Changes are always continuous.
+    - why: Why does a sharp kink matter mathematically? → The page identifies such points as points where the function is not differentiable.
+    - how: How does the book interpret realistic graphs? → It describes realistic graphs as smooth and differentiable and says velocity and acceleration change continuously rather than abruptly.
+      - why: Why is a corner not differentiable? → The slopes approached from its two sides differ, so there is no unique tangent slope at the corner. _(outside the book)_
+      - difference: What is the difference between a kink and a jump? → A kink can occur in a continuous function while its derivative changes abruptly. For example, a continuous v–t graph with a corner has different acceleration on either side; it need not have a velocity jump. _(outside the book)_
+        - exception: How should the broad smoothness statement be used in exam models? → Read it as a reminder that abrupt transitions are idealisations of short physical changes. Piecewise acceleration and impulsive models are still useful; velocity continuity alone does not mathematically guarantee continuous acceleration. _(outside the book)_
+  - **khola (unpack):**
+    - sharp kinks yaani graph में ऐसा नुकीला मोड़ जहाँ दोनों तरफ ढलान अलग हो · image: कागज़ को मोड़ने पर बनी तेज धार
+    - differentiable yaani जहाँ एक साफ, तय slope निकाली जा सके · image: बिना नुकीले मोड़ वाली सड़क पर एक दिशा में रखी छोटी सी पटरी
+    - kyon: We need to interpret the sharp corners used in simplified graphs. _[standard]_ → At a kink there is no unique derivative. _[book]_ → The book contrasts such idealisations with smooth physical changes. _[book]_
+    - example / jagah: A model of a vehicle changing from one constant acceleration to another.
+    - aage: Graph corners must be interpreted through derivatives, not mistaken for literal instantaneous physical changes.
+    - screen par: round a sharp corner
+    - is level ke liye: x denotes position/displacement in m, v velocity in m s⁻¹, a acceleration in m s⁻², and t time in s. Distinguish continuity from differentiability.
+  - prerequisites: slope as derivative; velocity as slope of x–t; acceleration as slope of v–t; continuous function
+- **p005-i8** · heading · none · both
+  - 2.4 KINEMATIC EQUATIONS FOR UNIFORMLY ACCELERATED MOTION
+- **p005-i9** · paragraph · facts_numbers · both · exam high
+  - For uniformly accelerated motion, we can derive some simple equations that relate displacement (x), time taken (t), initial velocity (v₀), final velocity (v) and acceleration (a). Equation (2.4) already obtained gives a relation between final and initial velocities v and v₀ of an object moving with uniform acceleration a:
+    - what: What problem will these equations solve? → They connect displacement, elapsed time, initial and final velocity, and acceleration for uniformly accelerated motion.
+    - evidence: What condition does the page attach to this equation set? → It explicitly restricts the discussion to uniformly accelerated motion.
+      - why: Why must uniform acceleration be checked first? → The derivations use a single unchanging acceleration throughout the interval. Substituting a varying acceleration into these formulas generally does not describe that interval correctly. _(outside the book)_
+  - **khola (unpack):**
+    - uniformly accelerated motion yaani ऐसी motion जिसमें बराबर समय में velocity का बदलाव बराबर हो · image: हर बराबर समय पर speedometer की reading बराबर अंतर से बदलना
+    - initial velocity yaani चुने हुए समय की शुरुआत में velocity · image: stopwatch चालू करते समय गाड़ी की reading
+    - final velocity yaani चुने हुए समय के आखिर में velocity · image: stopwatch रोकते समय गाड़ी की reading
+    - kyon: We need to connect the measured quantities of a straight-line motion. _[standard]_ → For uniform acceleration the page provides a linked set of equations. _[book]_
+    - example / jagah: An ideal straight-line motion with fixed signed acceleration.
+    - aage: The next equation determines final velocity before displacement is derived.
+    - screen par: connect the five quantities
+    - is level ke liye: SI units: x in m; t in s; v₀ and v in m s⁻¹; a in m s⁻². x here is displacement, or final position if the initial position is chosen as zero.
+  - prerequisites: displacement; elapsed time; velocity; acceleration
+- **p005-i10** · equation · facts_numbers · both · exam high
+  - v = v₀ + at    (2.4)
+    - what: What does this equation calculate? → It gives final velocity as initial velocity plus the change accumulated during time t under uniform acceleration a.
+    - evidence: Where does the equation appear in the page's reasoning? → It is recalled as equation (2.4), then represented by the straight line in Fig. 2.5.
+      - why: Why is the velocity change at? → For constant acceleration, a = (v − v₀)/t, so rearrangement gives v − v₀ = at. _(outside the book)_
+  - **khola (unpack):**
+    - at yaani acceleration के कारण समय t में velocity का बदलाव · image: हर second जुड़ने वाला बराबर बदलाव इकट्ठा होना
+    - kyon: We know the starting velocity and need the ending velocity. _[standard]_ → Constant acceleration adds the change at to v₀. _[standard]_
+    - example / jagah: The vertical rise from A to B in Fig. 2.5.
+    - aage: Supplies v − v₀ = at for the triangle-area substitution.
+    - screen par: add the velocity change
+    - is level ke liye: v and v₀: m s⁻¹; a: m s⁻²; t: s; at: m s⁻¹. Choose one positive direction consistently.
+  - prerequisites: constant acceleration as velocity change per time; signed quantities
+- **p005-i11** · paragraph · cause_effect · both · exam high
+  - This relation is graphically represented in Fig. 2.5. The area under this curve is:
+Area between instants 0 and t = Area of triangle ABC + Area of rectangle OACD
+= ½(v − v₀)t + v₀t
+    - why: Why split the area into a rectangle and triangle? → The rectangle covers the initial velocity contribution v₀t, and the triangle covers the region above that level as velocity increases to v.
+    - how: How are the two areas calculated? → Rectangle OACD has base t and height v₀. Triangle ABC has base t and height v − v₀, giving ½(v − v₀)t.
+      - why: Why does the triangle have a factor of one half? → Its straight sloping edge makes it half the area of a rectangle with the same base and height. _(outside the book)_
+  - **khola (unpack):**
+    - Area of triangle ABC yaani शुरू की velocity के ऊपर बना तिकोना हिस्सा · image: आयत को तिरछा काटने पर मिला आधा हिस्सा
+    - kyon: We need displacement when velocity no longer stays fixed. _[standard]_ → Split the area into the initial-velocity rectangle and the additional triangle. _[book]_ → Add v₀t and ½(v − v₀)t. _[book]_
+    - example / jagah: Blue triangle plus grey rectangle in Fig. 2.5.
+    - aage: Gives equation (2.5) without memorisation.
+    - screen par: split and recombine the shaded area
+    - is level ke liye: Each area has unit m because a velocity is multiplied by a time.
+  - prerequisites: area of a triangle; area of a rectangle; v = v₀ + at
+- **p005-i12** · diagram · figure · image · exam high
+  - Velocity–time graph for uniform positive acceleration: the straight line AB runs from A at (0, v₀) to B at (t, v). O is the origin, C is (t, v₀), and D is (t, 0). Grey rectangle OACD lies below the initial-velocity level; blue triangle ABC lies above it and below AB. Dashed horizontal guides mark v and v₀; a dashed vertical from B through C reaches D. A vertical double arrow marks v − v₀. Axes point upward for velocity and rightward for time.
+    - what: What makes AB represent uniform acceleration? → AB is a straight line, so velocity changes at a constant rate with time. _(outside the book)_
+    - which: Which shaded regions together give displacement? → Grey rectangle OACD and blue triangle ABC together fill the region under AB from time zero to time t.
+      - how: How can acceleration be read from this graph? → Its slope is rise divided by run, (v − v₀)/t, which equals a. _(outside the book)_
+      - exception: Does the upward-sloping positive graph limit the final formulas to this case? → No. The displayed geometry illustrates positive initial velocity and positive acceleration. The equations apply to signed one-dimensional quantities under constant acceleration, including negative velocities or accelerations. _(outside the book)_
+  - **khola (unpack):**
+    - uniform acceleration yaani velocity बदलने की दर एक जैसी रहना · image: हर बराबर समय में speedometer की सुई बराबर आगे बढ़ना
+    - kyon: We need a picture of changing velocity and its accumulated displacement. _[standard]_ → The straight line shows constant slope. _[standard]_ → Its shaded area splits into two simple shapes. _[book]_
+    - example / jagah: Fig. 2.5.
+    - aage: One graph supports the velocity, displacement and average-velocity equations.
+    - screen par: draw AB then project B onto both axes
+    - is level ke liye: The velocity intercept is v₀; slope a has unit m s⁻².
+  - prerequisites: slope of a straight line; velocity–time area; triangle and rectangle areas
+- **p005-i13** · diagram_label · figure · image · exam medium
+  - v labels the vertical velocity axis and the final-velocity level through B. v₀ marks the initial-velocity level at A. Both velocities have unit m s⁻¹.
+    - what: What do the two velocity levels identify? → v₀ is the velocity at the beginning, while v is the velocity at the end of the selected interval.
+    - which: Which level sets the grey rectangle's height? → The initial-velocity level v₀ sets that height.
+      - how: How are the endpoint velocities compared? → Measure their vertical separation to obtain v − v₀.
+  - **khola (unpack):**
+    - v₀ yaani समय शून्य पर velocity · image: यात्रा की चुनी शुरुआत पर speedometer reading
+    - example / jagah: Levels through A and B.
+    - aage: Defines the rectangle height and velocity difference.
+    - screen par: align the velocity levels
+    - is level ke liye: The subscript zero indicates the initial instant.
+  - prerequisites: initial and final velocity
+- **p005-i14** · diagram_label · figure · image · exam medium
+  - O marks the graph origin (0, 0); it is the lower-left vertex of rectangle OACD. t marks the horizontal time axis and the elapsed-time coordinate at D, in seconds.
+    - what: What does O represent? → It is the intersection of zero time and zero velocity on the graph. _(outside the book)_
+    - which: Which distance on the graph gives elapsed time? → The horizontal width OD gives time t.
+      - why: Why is the initial point A rather than O? → At time zero the displayed object already has velocity v₀, so its plotted state lies above the origin. _(outside the book)_
+  - **khola (unpack):**
+    - O yaani जहाँ time और velocity दोनों की zero reading मिलती है · image: दो scale की शुरुआत का मिलना
+    - example / jagah: Bottom-left of Fig. 2.5.
+    - aage: Fixes the graph reference and width.
+    - screen par: trace OD
+    - is level ke liye: O is an axis origin, not the object's physical starting location.
+  - prerequisites: coordinates; elapsed time
+- **p005-i15** · diagram_label · figure · image · exam medium
+  - A marks (0, v₀), the beginning of line AB and the common left vertex of triangle ABC and rectangle OACD.
+    - what: What state does A show? → It shows the object's initial velocity v₀ at time zero.
+    - which: Which two shaded shapes meet at A? → Triangle ABC and rectangle OACD meet there.
+      - how: How does A set the graph's intercept? → The height of A above O is the velocity-axis intercept v₀. _(outside the book)_
+  - **khola (unpack):**
+    - example / jagah: Initial state at A.
+    - aage: Anchors both area contributions.
+    - screen par: place A above O
+    - is level ke liye: Coordinates use time first, velocity second.
+  - prerequisites: velocity-axis intercept
+- **p005-i16** · diagram_label · figure · image · exam medium
+  - B marks (t, v), the final point of AB and the top-right vertex of triangle ABC; dashed guides project it to the final-velocity level and to D on the time axis.
+    - what: What information does B encode? → Its horizontal coordinate is the elapsed time t and its vertical coordinate is final velocity v.
+    - which: Which line joins the initial and final states? → Straight line AB joins A to B.
+      - how: How do the dashed guides help read B? → They project the same point separately onto time and velocity scales so the coordinates are not confused. _(outside the book)_
+  - **khola (unpack):**
+    - example / jagah: Endpoint B of the acceleration line.
+    - aage: Fixes the total time and final velocity.
+    - screen par: project B onto the axes
+  - prerequisites: reading graph coordinates
+- **p005-i17** · diagram_label · figure · image · exam medium
+  - C marks (t, v₀), where the initial-velocity horizontal AC meets the vertical through B and D. C is the right-angle vertex of triangle ABC and the upper-right vertex of rectangle OACD.
+    - what: What is C used for? → It separates the rectangle from the triangle at the initial-velocity height.
+    - which: Which segments form the triangle's perpendicular base and height? → AC gives base t and BC gives height v − v₀.
+      - why: Why is C not generally the actual final state? → The actual final state is B on the velocity curve; C is only an auxiliary projection at the initial-velocity level. _(outside the book)_
+  - **khola (unpack):**
+    - example / jagah: Boundary between the blue and grey regions.
+    - aage: Makes both area formulas directly readable.
+    - screen par: draw AC to the vertical guide
+  - prerequisites: right triangle; graph projections
+- **p005-i18** · diagram_label · figure · image · exam medium
+  - D marks (t, 0), the foot of the vertical guide from B and the lower-right vertex of rectangle OACD.
+    - what: What coordinate does D locate? → D locates the final time t on the time axis.
+    - which: Which rectangle edge ends at D? → The base OD ends at D and has width t.
+      - why: Why does D not mean the object stops at time t? → D is a projection onto the axis. The object's velocity at that time is the height of B, not the zero height of D. _(outside the book)_
+  - **khola (unpack):**
+    - example / jagah: Foot of the dashed vertical BD.
+    - aage: Closes the displacement region at time t.
+    - screen par: drop the vertical to D
+  - prerequisites: projection onto an axis
+- **p005-i19** · diagram_label · figure · image · exam high
+  - (v − v₀) labels the double-headed vertical arrow between the levels through B and C; it is the triangle's height, in m s⁻¹.
+    - what: What does the arrow measure? → It measures the change from initial velocity v₀ to final velocity v.
+    - which: Which side of the triangle has this value? → BC has length v − v₀ on the velocity scale.
+      - how: How does it connect to acceleration? → Equation (2.4) gives v − v₀ = at, allowing the triangle's area to be expressed using acceleration.
+  - **khola (unpack):**
+    - v − v₀ yaani आखिरी velocity में से शुरू की velocity घटाने पर मिला बदलाव · image: दो speedometer readings का अंतर
+    - example / jagah: The height BC of the blue triangle.
+    - aage: Becomes at in equation (2.6).
+    - screen par: bracket the velocity difference
+    - is level ke liye: A change in velocity retains the unit m s⁻¹.
+  - prerequisites: velocity change; v = v₀ + at
+- **p005-i20** · caption · figure · both · exam high
+  - Fig. 2.5 Area under v-t curve for an object with uniform acceleration.
+    - what: What motion is represented? → The figure represents uniformly accelerated motion and the area under its velocity–time curve.
+    - which: Which visual feature identifies uniform acceleration? → The velocity curve AB is straight, with a constant slope. _(outside the book)_
+      - how: How does this extend Fig. 2.4? → The constant-velocity rectangle now has an additional triangular region because velocity changes linearly with time. _(outside the book)_
+  - **khola (unpack):**
+    - example / jagah: Fig. 2.5 compared with Fig. 2.4.
+    - aage: Transfers the area rule from constant velocity to linearly changing velocity.
+    - screen par: tilt the constant-velocity line
+    - is level ke liye: The total region is also a trapezium.
+  - prerequisites: constant velocity graph; constant acceleration
+- **p005-i21** · equation · cause_effect · both · exam high
+  - As explained in the previous section, the area under v-t curve represents the displacement. Therefore, the displacement x of the object is:
+x = ½(v − v₀)t + v₀t    (2.5)
+    - why: Why can the area sum be named x? → The page recalls that area under the v–t curve represents displacement, so the sum of the triangle and rectangle areas is the displacement x.
+    - how: How are the terms matched to regions? → ½(v − v₀)t is triangle ABC and v₀t is rectangle OACD.
+      - how: How do units support the result? → Each velocity factor has unit m s⁻¹ and is multiplied by time in s, so both terms are lengths in m and can be added. _(outside the book)_
+  - **khola (unpack):**
+    - x yaani इस समय में जगह का दिशा सहित कुल बदलाव · image: चलना शुरू करने की जगह से आखिरी जगह तक का फर्क
+    - kyon: We need displacement, not just a shaded region. _[standard]_ → The v–t area represents displacement. _[book]_ → Therefore assign the area sum to x. _[book]_
+    - example / jagah: The combined blue and grey areas.
+    - aage: Equation (2.5) can be rewritten using either acceleration or endpoint velocities.
+    - screen par: label the combined area x
+    - is level ke liye: x: m; v, v₀: m s⁻¹; t: s. For nonzero initial position use displacement x_final − x_initial.
+  - prerequisites: area under a v–t graph; area decomposition in Fig. 2.5
+- **p005-i22** · equation · facts_numbers · both · exam high
+  - But v − v₀ = at.
+Therefore, x = ½at² + v₀t
+or, x = v₀t + ½at²    (2.6)
+    - what: What does equation (2.6) give? → It gives displacement after elapsed time t from initial velocity v₀ under uniform acceleration a.
+    - evidence: How is this formula obtained on the page? → Replace v − v₀ in equation (2.5) with at, giving ½(at)t + v₀t, and reorder the terms.
+      - how: Why does the acceleration term contain t squared? → The triangle's height is at and its base is t, so their product contains t × t = t². _(outside the book)_
+      - exception: What if acceleration is zero or initial velocity is zero? → For a = 0 the equation reduces to x = v₀t. For v₀ = 0 it reduces to x = ½at²; neither simplification should be made unless its condition holds. _(outside the book)_
+  - **khola (unpack):**
+    - ½at² yaani acceleration की वजह से displacement में जुड़ा हिस्सा · image: गाड़ी तेज होती जाए तो बाद के seconds में ज्यादा रास्ता जुड़ना
+    - kyon: We need displacement without first knowing final velocity. _[standard]_ → Use v − v₀ = at in the triangle term. _[book]_ → This gives x = v₀t + ½at². _[book]_
+    - example / jagah: An ideal object starting from rest under fixed acceleration.
+    - aage: Calculates displacement directly from starting velocity, acceleration and time.
+    - screen par: replace the triangle height with at
+    - is level ke liye: a: m s⁻², t: s, v₀: m s⁻¹, x: m. Do not omit v₀t unless starting from rest; displacement need not have the same sign as acceleration.
+  - prerequisites: v − v₀ = at; equation (2.5); algebraic substitution
+- **p005-i23** · equation · facts_numbers · both · exam high
+  - Equation (2.5) can also be written as
+x = [(v + v₀)/2]t = v̄t    (2.7a)
+    - what: What alternative way does this equation give to find displacement? → Multiply elapsed time by the arithmetic mean of initial and final velocities, which is the average velocity for this motion.
+    - evidence: How does equation (2.5) give the endpoint average? → Collect its velocity terms: ½(v − v₀) + v₀ = ½(v + v₀), then multiply by t. _(outside the book)_
+      - why: Why is average velocity multiplied by time? → Average velocity is defined as displacement divided by elapsed time, so rearranging gives displacement = average velocity × time. _(outside the book)_
+  - **khola (unpack):**
+    - v̄ yaani पूरे समय के displacement को समय से बाँटकर मिली average velocity · image: पूरी यात्रा का जगह में बदलाव एक बराबर दर से बाँटना
+    - kyon: We need displacement using endpoint velocities and time. _[standard]_ → Rearrange the area expression into ½(v + v₀)t. _[book]_ → Identify its velocity factor as v̄. _[book]_
+    - example / jagah: The trapezium under AB.
+    - aage: Introduces the constant-acceleration expression for average velocity.
+    - screen par: reshape the trapezium into an equal-area rectangle
+    - is level ke liye: v̄, v and v₀: m s⁻¹; t: s; x: m. The bar denotes average, not a new final velocity.
+  - prerequisites: average velocity; collecting algebraic terms; equation (2.5)
+- **p005-i24** · equation · facts_numbers · both · exam high
+  - where,
+v̄ = (v + v₀)/2    (constant acceleration only)    (2.7b)
+Equations (2.7a) and (2.7b) mean that the object has undergone displacement x with an average velocity equal to the arithmetic average of the initial and final velocities.
+    - what: What is the endpoint-average rule? → For the constant-acceleration motion discussed, average velocity is half the sum of initial and final velocities.
+    - evidence: What explicit restriction is printed beside the rule? → The page prints 'constant acceleration only'.
+      - why: Why does constant acceleration justify the rule? → Velocity varies linearly with time, so the area under the straight line equals a rectangle whose height is the mean of the endpoint heights. _(outside the book)_
+      - exception: Why is this not a general recipe for arbitrary motion? → For a curved v–t graph, the time spent at intermediate velocities affects the area. The two endpoint readings alone do not determine that area. Equality can occur in special variable-acceleration cases, but it is not guaranteed. _(outside the book)_
+        - difference: Is this also a general formula for average speed? → No. Average speed uses total distance, whereas average velocity uses displacement. If the object reverses direction, these quantities differ. _(outside the book)_
+  - **khola (unpack):**
+    - arithmetic average yaani दो values को जोड़कर दो से बाँटना · image: दो बराबर हिस्सों में बाँटकर बीच की value पाना
+    - kyon: We need to know when two endpoint readings can stand for the whole interval. _[standard]_ → Constant acceleration makes the v–t graph linear. _[standard]_ → Its mean height is the arithmetic mean of its endpoint velocities. _[book]_
+    - example / jagah: The line AB and an equal-area rectangle of height v̄.
+    - aage: Makes it possible to eliminate time using the velocity equation.
+    - screen par: mark the mean velocity between the endpoints
+    - is level ke liye: v̄, v and v₀ all have unit m s⁻¹. Opposite signed endpoint velocities must be added algebraically.
+  - prerequisites: average velocity versus average speed; constant acceleration; linear velocity–time graph
+- **p005-i25** · equation · facts_numbers · both · exam high
+  - From Eq. (2.4), t = (v − v₀)/a. Substituting this in Eq. (2.7a), we get
+x = v̄t = [(v + v₀)/2][(v − v₀)/a] = (v² − v₀²)/(2a)
+    - what: What problem does this substitution solve? → It removes elapsed time and relates displacement to the endpoint velocities and acceleration.
+    - evidence: What two earlier equations are combined? → Equation (2.4) supplies t = (v − v₀)/a, and equation (2.7a) supplies x = [(v + v₀)/2]t.
+      - how: How does the numerator become a difference of squares? → The identity (v + v₀)(v − v₀) = v² − v₀² converts the product into the displayed numerator. _(outside the book)_
+      - exception: What restriction appears when dividing by a? → This particular rearrangement requires a ≠ 0. For zero acceleration, use v = v₀ and x = v₀t rather than divide by zero. _(outside the book)_
+  - **khola (unpack):**
+    - Substituting yaani एक quantity की जगह उसका बराबर वाला expression रखना · image: एक ही रकम के बदले बराबर कीमत के दूसरे नोट रखना
+    - kyon: We need a relation when time is not given. _[standard]_ → Express time from the velocity equation. _[book]_ → Substitute it into average velocity times time and simplify. _[book]_
+    - example / jagah: The final algebraic chain at the bottom right.
+    - aage: Leads to v² = v₀² + 2ax.
+    - screen par: replace t and multiply the conjugate factors
+    - is level ke liye: x: m; v̄, v and v₀: m s⁻¹; a: m s⁻²; t: s. The quotient (v² − v₀²)/(2a) has unit m.
+  - prerequisites: v = v₀ + at; x = [(v + v₀)/2]t; difference-of-squares identity; division by nonzero quantities
+- **p005-i26** · equation · facts_numbers · both · exam high
+  - v² = v₀² + 2ax    (2.8)
+    - what: What quantities does this equation connect? → It connects the squares of final and initial velocities with acceleration and displacement, without elapsed time.
+    - evidence: How does the previous line establish it? → Multiplying x = (v² − v₀²)/(2a) by 2a and rearranging gives equation (2.8).
+      - why: Why must the direction still be checked after solving for v? → Squaring removes the sign of velocity. The physical motion determines whether the positive or negative square root is appropriate. _(outside the book)_
+      - how: How should negative acceleration and displacement be handled? → Choose one positive axis and substitute signed a and x consistently; do not replace displacement with total distance when the motion reverses. _(outside the book)_
+      - exception: Does the final equation remain consistent when a is zero? → Yes. It reduces to v² = v₀², consistent with unchanged velocity under zero acceleration, but it then gives no information about displacement or time. _(outside the book)_
+  - **khola (unpack):**
+    - 2ax yaani acceleration और displacement का दो गुना गुणनफल · image: ब्रेक लगने पर आगे बढ़ते हुए velocity का square बदलना
+    - kyon: We need a velocity–displacement relation without time. _[standard]_ → Eliminating time gives v² − v₀² = 2ax. _[book]_ → Rearrange to the standard form of equation (2.8). _[book]_
+    - example / jagah: Ideal straight-line braking with constant acceleration.
+    - aage: Completes the page's constant-acceleration equation set.
+    - screen par: remove time and highlight the remaining quantities
+    - is level ke liye: v and v₀: m s⁻¹; a: m s⁻²; x: m. All terms have unit m² s⁻². A negative calculated v² signals incompatible assumptions or inputs.
+  - prerequisites: constant acceleration; signed displacement; squares and square roots
+
+## Page 6 · passed after 1 round(s)
+
+Constant-acceleration equations are stated first for x₀ = 0 and then for arbitrary x₀. Example 2.2 derives the velocity–time, position–time and velocity–position relations using integration. Example 2.3 finds a 20 m rise above a building-top launch point; the flight-time solution continues.
+
+- **p006-i1** · paragraph · cause_effect · both · exam medium
+  - This equation can also be obtained by substituting the value of t from Eq. (2.4) into Eq. (2.6). Thus, we have obtained three important equations :
+    - how: What alternative route to the preceding equation does the book identify? → Substitute the value of t from Eq. (2.4) into Eq. (2.6), eliminating time between the two relations.
+      - why: Why eliminate time from a pair of kinematic equations? → When time is neither known nor required, eliminating it gives a direct relation between velocity, acceleration and displacement. _(outside the book)_
+  - **khola (unpack):**
+    - substituting yaani एक quantity की जगह उसके बराबर वाला expression रखना · image: बिल में किसी चीज़ के नाम की जगह उसकी कीमत लिखना
+    - kyon: A motion problem may not supply time. _[standard]_ → Substitution removes time and leaves a relation among the needed quantities. _[standard]_
+    - example / jagah: The transition to the three equations at the top left.
+    - aage: The learner can choose a relation by the variable absent from it.
+    - screen par: Substitute and cancel time
+    - is level ke liye: Do not confuse eliminating t with assuming t = 0.
+  - prerequisites: Algebraic substitution; Velocity, acceleration and displacement
+- **p006-i2** · equation · facts_numbers · both · exam high
+  - v = v₀ + at
+x = v₀t + ½at²
+v² = v₀² + 2ax  (2.9a)
+connecting five quantities v₀, v, a, t and x. These are kinematic equations of rectilinear motion for constant acceleration.
+    - what: What do the five quantities represent, and what are their SI units? → v₀ is initial velocity and v is velocity at elapsed time t, both in m s⁻¹; a is acceleration in m s⁻²; t is elapsed time in s; x is position in m, equal here to displacement because the initial position is zero. _(outside the book)_
+    - evidence: What conditions does the page state for these equations? → It identifies them as equations of rectilinear motion with constant acceleration; the following paragraph states that their initial-position assumption is x = 0 at t = 0.
+      - how: How should a student select among the three equations? → List the known and required signed quantities. The first equation omits displacement, the second omits final velocity, and the third omits time. _(outside the book)_
+      - why: Why must x not automatically be replaced by total distance travelled? → The equations connect signed positions and velocities along an axis. If motion reverses, displacement can differ from the total path length. _(outside the book)_
+  - **khola (unpack):**
+    - rectilinear motion yaani एक सीधी line पर चलना · image: सीधी पटरी पर आगे-पीछे चलती खिलौना गाड़ी
+    - constant acceleration yaani बराबर समय में velocity का बराबर बदलना · image: हर second speed में उतनी ही बढ़ोतरी करती गाड़ी
+    - v₀ yaani समय गिनना शुरू करते वक्त की velocity · image: stopwatch शुरू होने पर पहले से चलती साइकिल की velocity
+    - kyon: A straight-line motion problem asks for an unknown among position, velocity and time. _[standard]_ → Constant acceleration links these quantities through the three stated equations. _[book]_ → Choosing the equation that omits an unneeded unknown avoids extra algebra. _[standard]_
+    - example / jagah: The vertically thrown ball in Example 2.3.
+    - aage: A non-zero launch coordinate requires the generalised set that follows.
+    - screen par: Highlight known quantities and select an equation
+    - is level ke liye: Keep signs consistent; negative acceleration need not mean decreasing speed.
+  - prerequisites: Signed displacement and velocity; Constant acceleration; SI units; Difference between distance and displacement
+- **p006-i3** · equation · facts_numbers · both · exam high
+  - The set of Eq. (2.9a) were obtained by assuming that at t = 0, the position of the particle, x is 0. We can obtain a more general equation if we take the position coordinate at t = 0 as non-zero, say x₀. Then Eqs. (2.9a) are modified (replacing x by x − x₀) to :
+v = v₀ + at
+x = x₀ + v₀t + ½at²  (2.9b)
+v² = v₀² + 2a(x − x₀)  (2.9c)
+    - what: What does x₀ add to the equations? → x₀ is the initial position at t = 0. The equations now use x − x₀ rather than x as displacement.
+    - evidence: Which printed modification shows that position and displacement are different? → The book explicitly says to replace x by x − x₀ and writes v² = v₀² + 2a(x − x₀).
+      - why: Why does the velocity–time relation stay unchanged? → Changing the spatial origin adds the same constant to initial and final positions, so their difference and the velocity are unchanged. _(outside the book)_
+      - how: How can the generalised position equation be checked at the initial instant? → Putting t = 0 gives x = x₀. All positions and displacements have unit m; v₀t and at² also have unit m. _(outside the book)_
+  - **khola (unpack):**
+    - position coordinate yaani चुने हुए zero से किसी जगह का signed पता · image: ground को zero मानकर building की मंज़िल की ऊँचाई बताना
+    - x − x₀ yaani शुरू की जगह से आख़िरी जगह तक position का बदलाव · image: दूसरी मंज़िल से चौथी मंज़िल तक का फर्क, ground से चौथी मंज़िल तक नहीं
+    - kyon: An object need not start at the coordinate origin. _[book]_ → Its displacement must therefore be written x − x₀. _[book]_ → Adding x₀ to the displacement relation gives the final coordinate. _[standard]_
+    - example / jagah: Example 2.3 starts at y₀ = 25.0 m above ground.
+    - aage: The same physics works without moving the origin to the launch point.
+    - screen par: Shift the origin while preserving the displacement arrow
+    - is level ke liye: Set x₀ = 0 to recover Eq. (2.9a); the coordinate choice does not change the motion.
+  - prerequisites: Coordinate origin; Initial conditions; Displacement as final position minus initial position; Equations in i2
+- **p006-i4** · question · none · both · exam high
+  - Example 2.2 Obtain equations of motion for constant acceleration using method of calculus.
+    - what: What does this example ask the learner to establish? → It asks for the equations of motion for constant acceleration using calculus.
+      - how: What starting ideas allow the derivation? → Start with acceleration as dv/dt and velocity as dx/dt, integrate with the initial conditions, and use the chain rule to eliminate time for the third relation.
+  - prerequisites: Derivative as instantaneous rate of change; Definite integration; Initial conditions; Chain rule
+- **p006-i5** · equation · process · both · exam high
+  - Answer By definition
+a = dv/dt
+dv = a dt
+Integrating both sides
+∫[v₀ to v] dv = ∫[0 to t] a dt
+= a ∫[0 to t] dt  (a is constant)
+v − v₀ = at
+v = v₀ + at
+    - how: How is velocity obtained from acceleration? → Rearrange a = dv/dt as dv = a dt, integrate from v₀ to v and from 0 to t, take constant a outside the integral, and evaluate to obtain v − v₀ = at.
+    - when: When is taking a outside the time integral justified here? → The derivation explicitly assumes a is constant.
+      - why: Why must the velocity integral begin at v₀ rather than zero? → Its lower limit must match the velocity at the lower time limit. At time zero the object can already be moving with velocity v₀. _(outside the book)_
+      - what: What do the differentials and integrals represent, with units? → dv is a small velocity change in m s⁻¹ and dt is a small time interval in s. Integrating a dt accumulates the velocity change, also in m s⁻¹. _(outside the book)_
+  - **khola (unpack):**
+    - Integrating yaani बहुत छोटे-छोटे बदलाव जोड़कर पूरा बदलाव निकालना · image: छोटी-छोटी बचत जोड़कर कुल जमा निकालना
+    - kyon: Acceleration gives a rate, but the problem needs total velocity change. _[standard]_ → Integrate a dt between the initial and final times. _[book]_ → Constant a makes the accumulated change equal to at. _[book]_
+    - example / jagah: Example 2.2, first equation of motion.
+    - aage: The resulting v(t) can be substituted into the position integral.
+    - screen par: Accumulate small velocity changes
+    - is level ke liye: Track the corresponding initial and final limits on both sides.
+  - prerequisites: Acceleration as dv/dt; Integral of a constant; Matching limits in definite integrals
+- **p006-i6** · equation · process · both · exam high
+  - Further, v = dx/dt
+dx = v dt
+Integrating both sides
+∫[x₀ to x] dx = ∫[0 to t] v dt
+= ∫[0 to t] (v₀ + at) dt
+x − x₀ = v₀t + ½at²
+x = x₀ + v₀t + ½at²
+    - how: How does the velocity relation lead to position? → Use dx = v dt and integrate from x₀ to x and 0 to t. Substitute v = v₀ + at, then integrate to get x − x₀ = v₀t + ½at².
+    - when: When may the integrand be replaced by v₀ + at? → For the constant-acceleration motion already used to derive the velocity relation.
+      - why: Why does the acceleration contribution contain a factor of one-half? → The integral of time is t²/2, so integrating at gives at²/2, not at². _(outside the book)_
+      - what: What are the dimensions of the position integral? → dx is a small signed position change in m. Since v has unit m s⁻¹ and dt has unit s, ∫v dt is displacement in m. _(outside the book)_
+  - **khola (unpack):**
+    - dx yaani position का बहुत छोटा signed बदलाव · image: सीधी पटरी पर गाड़ी का एक बहुत छोटा आगे या पीछे खिसकना
+    - kyon: Knowing velocity at each instant does not directly state the final position. _[standard]_ → Adding v dt over the interval gives displacement from x₀. _[book]_ → Adding the initial coordinate gives x. _[book]_
+    - example / jagah: Example 2.2, second equation of motion.
+    - aage: Position retains the initial coordinate explicitly.
+    - screen par: Accumulate displacement and add the starting coordinate
+    - is level ke liye: The two integrals contribute v₀t and ½at² separately.
+  - prerequisites: Velocity as dx/dt; Integral of t; Velocity relation from i5; Initial position x₀
+- **p006-i7** · equation · process · both · exam high
+  - We can write
+a = dv/dt = (dv/dx)(dx/dt) = v dv/dx
+or, v dv = a dx
+Integrating both sides,
+∫[v₀ to v] v dv = ∫[x₀ to x] a dx
+(v² − v₀²)/2 = a(x − x₀)
+v² = v₀² + 2a(x − x₀)
+    - how: How does the chain rule remove explicit time? → Write dv/dt = (dv/dx)(dx/dt) and replace dx/dt by v. This gives a = v dv/dx, hence v dv = a dx.
+    - when: When does the right-hand integral become a(x − x₀)? → In the constant-acceleration case being derived, a is independent of position over the integration interval. _(outside the book)_
+      - why: Why does integrating v dv produce a difference of squared velocities? → An antiderivative of v is v²/2. Evaluation at the final and initial velocity limits gives (v² − v₀²)/2. _(outside the book)_
+      - what: What does dv/dx mean and how are the units consistent? → dv/dx is the change of velocity per change of position, with unit s⁻¹. Multiplying it by v gives m s⁻², the unit of acceleration; integrating v dv or a dx gives m² s⁻². _(outside the book)_
+      - consequence: What information does this relation not retain by itself? → Because velocity appears squared, solving for final velocity requires choosing its sign from the actual direction of motion. _(outside the book)_
+  - **khola (unpack):**
+    - dv/dx yaani जगह बदलने पर velocity कितनी बदलती है · image: सड़क पर अलग-अलग जगहों पर साइकिल की velocity बदलना
+    - kyon: A problem may relate velocity directly to position without using time. _[standard]_ → The chain rule rewrites acceleration as v dv/dx. _[book]_ → Integrating the separated changes produces the velocity–position equation. _[book]_
+    - example / jagah: The maximum-height calculation in Example 2.3.
+    - aage: The time-free relation connects initial and final velocities to displacement.
+    - screen par: Expand the chain rule, separate and integrate
+    - is level ke liye: Use the relation on a suitable branch of motion; do not treat the intermediate expression as a reason to divide by zero at a turning point.
+  - prerequisites: Chain rule; Velocity as dx/dt; Integral of v with respect to v; Signed displacement
+- **p006-i8** · paragraph · cause_effect · both · exam high
+  - The advantage of this method is that it can be used for motion with non-uniform acceleration also.
+    - why: Why is calculus more general than the final constant-acceleration equations? → Integration can accumulate changes even when acceleration varies; it need not be replaced by a constant before integration. _(outside the book)_
+    - how: How must the calculation change if acceleration depends on time? → Keep a(t) inside the time integral: the velocity change is the integral of a(t) over the time interval. The step ∫a dt = at is not generally valid. _(outside the book)_
+      - exception: Does the page claim that the three final equations apply unchanged to variable acceleration? → No. It states that the method can be used for non-uniform acceleration, while explicitly describing the equations as constant-acceleration equations.
+  - **khola (unpack):**
+    - non-uniform acceleration yaani acceleration का मान या दिशा समय के साथ बदलना · image: गाड़ी का accelerator कभी कम, कभी ज़्यादा दबाना
+    - kyon: Real motion may not have constant acceleration. _[standard]_ → Calculus still adds the small changes using the actual acceleration function. _[standard]_ → The method survives, but the constant-acceleration shortcuts need not. _[standard]_
+    - example / jagah: The point in Example 2.2 where a is taken outside an integral.
+    - aage: Check the acceleration law before selecting a memorised formula.
+    - screen par: Keep changing acceleration inside the integral
+    - is level ke liye: For a position-dependent acceleration, retain a(x) inside ∫a(x) dx.
+  - prerequisites: Constant versus variable acceleration; Integration of a function; Derivations in i5–i7
+- **p006-i9** · paragraph · none · both
+  - Now, we shall use these equations to some important cases.
+- **p006-i10** · question · none · both · exam high
+  - Example 2.3 A ball is thrown vertically upwards with a velocity of 20 m s⁻¹ from the top of a multistorey building. The height of the point from where the ball is thrown is 25.0 m from the ground. (a) How high will the ball rise ? and (b) how long will it be before the ball hits the ground? Take g = 10 m s⁻².
+    - what: What are the given data and requested quantities? → The ball is launched upward at 20 m s⁻¹ from 25.0 m above ground, with g = 10 m s⁻². The questions ask its maximum rise and its elapsed time to reach the ground.
+      - how: How should this two-part problem be organised? → Use one vertical coordinate system for the launch point, highest point and ground. At the highest point use zero velocity; at ground contact use the ground coordinate. _(outside the book)_
+  - prerequisites: Constant-acceleration equations; Vertical motion under gravity; Signed coordinates and initial conditions
+- **p006-i11** · paragraph · facts_numbers · both · exam high
+  - Answer (a) Let us take the y-axis in the vertically upward direction with zero at the ground, as shown in Fig. 2.6.
+Now v₀ = +20 m s⁻¹,
+a = −g = −10 m s⁻²,
+v = 0 m s⁻¹
+    - what: What coordinate convention and values are adopted? → Upward is positive and ground is zero. Initial velocity is +20 m s⁻¹, acceleration is −10 m s⁻², and the final velocity for part (a), at the highest point, is 0 m s⁻¹.
+    - evidence: What fixes the initial vertical coordinate? → The problem gives the launch height as 25.0 m above ground, and the solution chooses ground as coordinate zero.
+      - why: Why is acceleration negative while the initial velocity is positive? → The launch velocity points upward, along the positive axis, but gravity points downward, opposite that axis. g denotes the positive magnitude of gravitational acceleration. _(outside the book)_
+      - why: Does zero velocity at the highest point imply zero acceleration? → No. Velocity is momentarily zero at the reversal, but gravity continues to give downward acceleration; the ball then begins moving downward. _(outside the book)_
+  - **khola (unpack):**
+    - y-axis yaani ऊपर-नीचे की position बताने के लिए चुनी गई line · image: building के साथ ground से ऊपर जाती measuring tape
+    - g yaani gravity से मिलने वाले acceleration का positive मान · image: हाथ से छूटी गेंद को नीचे की ओर बदलती velocity मिलना
+    - kyon: The launch point, highest point and ground need one common coordinate scale. _[standard]_ → The solution selects ground as zero and upward as positive. _[book]_ → This assigns opposite signs to launch velocity and gravitational acceleration. _[standard]_
+    - example / jagah: The ball thrown from a multistorey building.
+    - aage: The height calculation must use y − y₀, with y₀ = 25.0 m.
+    - screen par: Draw the upward axis and opposing velocity and acceleration arrows
+    - is level ke liye: Do not reverse the sign of acceleration when the ball starts descending.
+  - prerequisites: Vector direction represented by signs in one dimension; Turning point; Difference between velocity and acceleration
+- **p006-i12** · equation · process · both · exam high
+  - If the ball rises to height y from the point of launch, then using the equation
+v² = v₀² + 2a(y − y₀)
+we get
+0 = (20)² + 2(−10)(y − y₀)
+Solving, we get, (y − y₀) = 20 m.
+    - how: How is the rise above launch calculated? → Use v² = v₀² + 2a(y − y₀). With v = 0, v₀ = 20 m s⁻¹ and a = −10 m s⁻², obtain 0 = 400 − 20(y − y₀), hence y − y₀ = 20 m.
+    - when: At which event is the final velocity set to zero? → At the highest point reached during the upward part of the motion. _(outside the book)_
+      - why: Why use the velocity–position equation rather than a time equation? → The target is a displacement and the endpoint velocities and acceleration are available. This relation avoids introducing the unknown ascent time. _(outside the book)_
+      - difference: How do maximum rise and maximum height above ground differ here? → The printed result 20 m is the rise above launch. Since launch is 25.0 m above ground, the highest coordinate is 45.0 m above ground. _(outside the book)_
+      - what: How should the wording about height y be interpreted consistently? → With zero at ground, y and y₀ are vertical coordinates in m; y − y₀ is the rise from the point of launch. Thus y itself is not the rise above launch. _(outside the book)_
+  - **khola (unpack):**
+    - y − y₀ yaani launch की जगह से ऊपर पहुँची हुई extra ऊँचाई · image: छत से गेंद के सबसे ऊँचे point तक खींचा गया छोटा vertical तीर
+    - kyon: The problem needs the rise without first finding the ascent time. _[standard]_ → Insert zero final velocity and the signed acceleration into the time-free equation. _[book]_ → Solving gives a rise of 20 m; adding the launch coordinate gives height above ground. _[standard]_
+    - example / jagah: Example 2.3(a), ball launched from 25.0 m above ground.
+    - aage: The highest point lies above the roof; the later ground-contact event has a different final coordinate.
+    - screen par: Separate roof-to-apex rise from ground-to-apex height
+    - is level ke liye: Read the requested reference level carefully: rise above launch is 20 m, maximum ground-referenced height is 45.0 m.
+  - prerequisites: Time-free kinematic equation; Turning-point velocity; Coordinate convention in i11; Solving a linear equation
+- **p006-i13** · paragraph · none · both
+  - (b) We can solve this part of the problem in two ways. Note carefully the methods used.
+
+## Page 7 · passed after 1 round(s)
+
+A ball projected upward from 25 m with initial velocity 20 m s⁻¹ reaches its highest point after 2 s and the ground after 5 s, taking g = 10 m s⁻². Free fall near Earth, neglecting air resistance and changes in g, has a = −g; release from rest at y = 0 gives v = −gt, y = −½gt² and v² = −2gy.
+
+- **p007-i1** · diagram · figure · image · exam high
+  - Fig. 2.6 shows a ball starting at A at the top of a 25 m high platform, moving upward to B, then falling past the level of A to ground point C. Dashed vertical tracks and arrows show the upward and downward parts of the motion. The ground is the coordinate origin; upward is positive. A downward arrow marks a = −10 m/s². The rise from A to B is marked (y−y₀), and the vertical coordinate from ground to the upper level is marked y.
+    - what: What problem does this diagram organise? → It organises a flight that first rises from a platform and then falls to ground below the starting level.
+    - which: Which points separate the stages? → A is the launch level, B is the highest point and C is the ground endpoint.
+      - how: How should the arrows be read without confusing motion and acceleration? → The path arrows change direction at B, but the acceleration arrow remains downward. Direction of motion and direction of acceleration are separate quantities. _(outside the book)_
+  - **khola (unpack):**
+    - origin yaani जहाँ से position का हिसाब शुरू करते हैं · image: सीढ़ी के नीचे वाली जगह को zero मानना
+    - kyon: The ball reverses direction, so mark its launch, turning point and landing separately. _[book]_ → Keep one origin and one positive direction so both stages fit the same coordinate system. _[standard]_
+    - example / jagah: The platform and ball in Fig. 2.6.
+    - aage: The flight can be split into A→B and B→C or treated as one constant-acceleration interval.
+    - screen par: Trace the rise, reverse at B and trace the descent.
+    - is level ke liye: A falling ball passes the launch height before reaching the ground.
+  - prerequisites: Position relative to an origin; Velocity and acceleration as signed quantities
+- **p007-i2** · diagram_label · figure · image · exam medium
+  - A: launch point at the top of the platform; matching dots at this height indicate the same level on the upward and downward tracks.
+    - what: What does A mark? → The starting level, 25 m above ground.
+    - which: Which later part passes this level? → The downward journey from B to C passes the height of A.
+      - why: Why is A not the origin here? → The chosen coordinate zero is at ground level; the starting position need not be zero. _(outside the book)_
+  - **khola (unpack):**
+    - kyon: Locate the start before substituting initial position: A is above the chosen zero. _[standard]_
+    - example / jagah: Platform top.
+    - aage: For the whole flight y₀ = 25 m.
+    - screen par: Highlight A and project its height to the coordinate scale.
+  - prerequisites: Coordinate origin
+- **p007-i3** · diagram_label · figure · image · exam high
+  - B: highest point, where the upward path changes to the downward path.
+    - what: What does B represent? → The maximum height reached before descent.
+    - which: Which velocity is used at B? → The instantaneous velocity at B is zero.
+      - why: Why does zero velocity not mean zero acceleration? → Gravity continues to change the velocity through zero from upward to downward; it does not cease at the turning point. _(outside the book)_
+  - **khola (unpack):**
+    - maximum height yaani ऊपर जाते हुए सबसे ऊँची जगह · image: ऊपर फेंकी गेंद का पल भर रुककर लौटना
+    - kyon: To divide the flight, use the point where upward velocity becomes zero. _[book]_ → Gravity still acts there, so descent begins immediately after that instant. _[standard]_
+    - example / jagah: B in Fig. 2.6.
+    - aage: B is a convenient initial point for the downward stage.
+    - screen par: Shrink the velocity arrow to zero while retaining the acceleration arrow.
+    - is level ke liye: An instant of rest is not an interval of rest.
+  - prerequisites: Instantaneous velocity; Acceleration
+- **p007-i4** · diagram_label · figure · image · exam medium
+  - C: the point where the ball reaches the ground.
+    - what: What endpoint does C mark? → The end of the flight at ground level.
+    - which: Which final coordinate belongs to C? → The final position is y = 0 m.
+      - how: How does C determine the stopping condition for the calculation? → Set the position equal to the ground coordinate and solve for the elapsed time. _(outside the book)_
+  - **khola (unpack):**
+    - kyon: To find impact time, impose the position of the landing surface. _[standard]_
+    - example / jagah: Ground C.
+    - aage: Both numerical methods finish at the same endpoint.
+    - screen par: Stop the ball at the ground line.
+  - prerequisites: Final position
+- **p007-i5** · diagram_label · figure · image · exam medium
+  - 25 m: vertical height of the platform and launch point A above ground.
+    - what: What does 25 m measure? → The ground-to-launch height, not the extra rise of the ball.
+    - which: Which datum does this supply? → The whole-flight initial position y₀ = 25 m.
+      - how: How is this used to find the top height? → Add the rise above A to the 25 m launch height. _(outside the book)_
+  - **khola (unpack):**
+    - kyon: The launch is already above ground, so include that height when finding the full fall from B. _[standard]_
+    - example / jagah: Vertical arrow beside platform.
+    - aage: The downward fall from B exceeds the upward rise from A.
+    - screen par: Stack the extra rise above the platform height.
+  - prerequisites: Vertical height
+- **p007-i6** · diagram_label · figure · image · exam high
+  - (y−y₀): vertical rise between the launch level A and the upper level B; y and y₀ are positions measured in metres.
+    - what: What is y−y₀? → The change in vertical position from the launch level to the upper position.
+    - which: Which two levels bound this arrow? → A below and B above.
+      - how: How does subtracting coordinates give this rise? → Removing the shared ground-to-A height from ground-to-B height leaves the A-to-B height. _(outside the book)_
+  - **khola (unpack):**
+    - y−y₀ yaani आखिरी position में से शुरुआती position घटाने पर बचा बदलाव · image: ऊपरी मंज़िल की ऊँचाई से अपनी मंज़िल की ऊँचाई घटाना
+    - kyon: To isolate the rise above launch, subtract the launch coordinate from the top coordinate. _[standard]_
+    - example / jagah: A→B.
+    - aage: Rise and absolute height are not interchangeable.
+    - screen par: Subtract the lower height segment.
+  - prerequisites: Displacement as final minus initial position
+- **p007-i7** · diagram_label · figure · image · exam medium
+  - y: vertical position measured upward from ground; 0 marks the ground-level coordinate origin. Positions have unit m.
+    - what: What does the long y dimension measure? → Height relative to the ground-level zero.
+    - which: Which reference fixes its zero? → The ground line.
+      - why: Why must this reference remain fixed? → Changing the origin mid-calculation without transforming coordinates would mix incompatible position values. _(outside the book)_
+  - **khola (unpack):**
+    - kyon: Assign a common zero so initial and final coordinates can be compared. _[standard]_
+    - example / jagah: Ground-to-top dimension.
+    - aage: A has positive coordinate and C has zero coordinate.
+    - screen par: Extend the height scale from zero.
+  - prerequisites: Coordinate system
+- **p007-i8** · diagram_label · figure · image · exam high
+  - a = −10 m/s²: constant downward acceleration; a denotes acceleration in metres per second squared.
+    - what: What does this arrow encode? → Acceleration has magnitude 10 m/s² and points downward.
+    - which: Which sign convention makes it negative? → Upward is positive.
+      - how: How does it affect upward and downward motion? → It reduces upward velocity to zero and then makes the downward velocity increasingly negative. _(outside the book)_
+  - **khola (unpack):**
+    - kyon: Use the same downward acceleration on both sides of the turning point. _[book]_
+    - example / jagah: Entire A→B→C flight.
+    - aage: One constant-acceleration equation can describe the whole flight.
+    - screen par: Hold the downward acceleration arrow fixed.
+    - is level ke liye: Here g is approximated as 10; Example 2.4 uses 9.8.
+  - prerequisites: Signed acceleration
+- **p007-i9** · caption · none · both
+  - Fig. 2.6
+- **p007-i10** · paragraph · process · both · exam high
+  - FIRST METHOD : In the first method, we split the path in two parts : the upward motion (A to B) and the downward motion (B to C) and calculate the corresponding time taken t₁ and t₂. Since the velocity at B is zero, we have :
+    - how: How does the first method simplify the flight? → It calculates the ascent time and descent time separately using the known zero velocity at B.
+    - when: When is the second stage started? → At maximum height B, after the ascent interval t₁.
+      - why: Why is B a useful dividing point? → Its zero velocity supplies a simple final condition for ascent and a simple initial condition for descent. _(outside the book)_
+  - **khola (unpack):**
+    - t₁ and t₂ yaani पहले ऊपर जाने और फिर नीचे आने में लगे अलग-अलग समय · image: सीढ़ी चढ़ने और उतरने का समय अलग गिनना
+    - kyon: The flight changes direction, so use the zero-velocity point to divide it. _[book]_ → Solve each interval with its own initial conditions, then combine their durations. _[book]_
+    - example / jagah: A→B and B→C.
+    - aage: The calculation reduces to two simpler intervals.
+    - screen par: Split the trajectory at B and start a new stage clock.
+    - is level ke liye: The ascent and descent intervals are unequal because the endpoints are at different heights.
+  - prerequisites: Uniform-acceleration equations; Turning point of vertical motion
+- **p007-i11** · equation · facts_numbers · both · exam high
+  - v = v₀ + at
+0 = 20 − 10t₁
+Or, t₁ = 2 s
+    - what: What quantities enter the ascent equation? → v is final velocity, v₀ initial velocity, both in m s⁻¹; a is acceleration in m s⁻² and t is elapsed time in s. Here v = 0, v₀ = 20, a = −10 and t = t₁.
+    - evidence: What calculation gives the ascent time? → The equation 0 = 20 − 10t₁ gives 10t₁ = 20, hence t₁ = 2 s.
+      - why: Why is the acceleration term negative during ascent? → The upward-positive convention makes downward gravity negative, even while velocity is upward. _(outside the book)_
+  - **khola (unpack):**
+    - kyon: Find the time when upward velocity has been reduced to zero. _[book]_ → Substitute the constant negative acceleration and solve the linear equation. _[book]_
+    - example / jagah: Ascent A→B.
+    - aage: The turning point occurs 2 s after launch.
+    - screen par: Reduce velocity from +20 to zero along a 2 s timeline.
+    - is level ke liye: Use signed velocity, not unsigned speed, in the equation.
+  - prerequisites: v = v₀ + at; Solving linear equations
+- **p007-i12** · paragraph · cause_effect · both · exam high
+  - This is the time in going from A to B. From B, or the point of the maximum height, the ball falls freely under the acceleration due to gravity. The ball is moving in negative y direction. We use equation
+    - why: Why does the ball begin descending after B? → Gravity accelerates the ball downward from the maximum-height point.
+    - how: How is the downward stage represented in this coordinate system? → Its motion is in the negative y direction, starting from rest at B.
+      - why: Why does the stage use a new initial velocity? → Initial means the beginning of the interval being analysed; the interval now begins at B rather than A. _(outside the book)_
+  - **khola (unpack):**
+    - negative y direction yaani चुनी हुई ऊपर की positive दिशा के उलट, नीचे की ओर · image: ऊपर की गिनती positive हो तो नीचे जाना negative
+    - kyon: To calculate the fall separately, restart the interval at B. _[book]_ → The downward gravity then produces negative velocity from an initial value of zero. _[standard]_
+    - example / jagah: B→C.
+    - aage: Use the position equation with the top height and zero initial velocity.
+    - screen par: Reset the stage clock at B and grow a downward velocity arrow.
+  - prerequisites: Interval-specific initial conditions; Upward-positive coordinates
+- **p007-i13** · equation · facts_numbers · both · exam high
+  - y = y₀ + v₀t + ½at²
+We have, y₀ = 45 m, y = 0, v₀ = 0, a = −g = −10 m s⁻²
+0 = 45 + (½)(−10)t₂²
+Solving, we get t₂ = 3 s
+    - what: What do the symbols mean in this stage? → y₀ and y are the initial and final vertical positions in m; v₀ is initial velocity in m s⁻¹; a is acceleration in m s⁻²; g is its gravitational magnitude; t₂ is the descent duration in s.
+    - evidence: How does the numerical establish t₂? → With 45 m as initial height and zero initial velocity, 0 = 45 − 5t₂² gives t₂² = 9 and the stated duration 3 s.
+      - how: How can the 45 m top height be checked from the visible data? → The rise is 20×2 + ½(−10)×2² = 20 m; adding the 25 m platform height gives 45 m. _(outside the book)_
+      - why: Why choose the positive square root? → t₂ measures duration after the start of descent, so the physical interval is positive. _(outside the book)_
+  - **khola (unpack):**
+    - kyon: Find how long a ball initially at rest takes to reach ground from B. _[book]_ → Use the 45 m initial coordinate and the same downward acceleration. _[book]_ → Select the positive duration from the square-root equation. _[standard]_
+    - example / jagah: Fall from B to C.
+    - aage: Descent takes 3 s, longer than the 2 s ascent.
+    - screen par: Substitute stage data and extract the positive root.
+    - is level ke liye: Do not assume equal upward and downward times unless the endpoints are at the same height.
+  - prerequisites: Position equation for constant acceleration; Square roots; Difference between height and rise
+- **p007-i14** · equation · facts_numbers · both · exam high
+  - Therefore, the total time taken by the ball before it hits the ground = t₁ + t₂ = 2 s + 3 s = 5 s.
+    - what: What is the total flight time? → The complete A→B→C flight lasts 5 s.
+    - evidence: What two calculated intervals support it? → The ascent takes 2 s and the descent takes 3 s, giving 5 s in total.
+      - why: Why are the durations added rather than subtracted? → They are successive positive time intervals; reversing spatial direction does not reverse elapsed time. _(outside the book)_
+  - **khola (unpack):**
+    - kyon: The complete trip includes both stages, so add their durations. _[book]_
+    - example / jagah: A→B→C.
+    - aage: The result can be checked by the single-interval method.
+    - screen par: Join the 2 s and 3 s timeline segments.
+  - prerequisites: Addition of successive time intervals
+- **p007-i15** · example · facts_numbers · both · exam high
+  - SECOND METHOD : The total time taken can also be calculated by noting the coordinates of initial and final positions of the ball with respect to the origin chosen and using equation
+y = y₀ + v₀t + ½at²
+Now y₀ = 25 m, y = 0 m
+v₀ = 20 m s⁻¹, a = −10 m s⁻², t = ?
+0 = 25 + 20t + (½)(−10)t²
+Or, 5t² − 20t − 25 = 0
+Solving this quadratic equation for t, we get
+t = 5 s
+    - what: Which data describe the whole flight? → Initial position y₀ = 25 m, final position y = 0 m, initial velocity v₀ = +20 m s⁻¹ and acceleration a = −10 m s⁻²; t is elapsed time in s.
+    - evidence: What equation yields the total time directly? → Substitution in the position equation gives 5t² − 20t − 25 = 0 and the stated physical result t = 5 s.
+      - how: How are the two algebraic roots interpreted? → Dividing by 5 gives t² − 4t − 5 = (t−5)(t+1) = 0. The roots are 5 s and −1 s; only 5 s lies after the chosen launch instant. _(outside the book)_
+      - why: Why is the displacement not the complete path length? → The equation uses y−y₀ = −25 m, which depends only on endpoints, whereas the ball first rises and then falls. _(outside the book)_
+  - **khola (unpack):**
+    - quadratic equation yaani ऐसी equation जिसमें unknown की सबसे बड़ी power 2 हो · image: समय का हिसाब जिसमें t और t² दोनों हों
+    - kyon: Seek impact time without calculating the turning point. _[book]_ → Use the endpoint coordinates because acceleration remains constant throughout. _[book]_ → Choose the root that corresponds to the future impact. _[standard]_
+    - example / jagah: Whole flight from A to C.
+    - aage: The same 5 s result needs no separate ascent and descent calculations.
+    - screen par: Insert endpoint data, factor the quadratic and select +5 s.
+    - is level ke liye: Distinguish the whole-flight v₀ = 20 from the descent-stage v₀ = 0.
+  - prerequisites: Constant-acceleration position equation; Quadratic equations; Displacement versus distance
+- **p007-i16** · paragraph · comparison · both · exam high
+  - Note that the second method is better since we do not have to worry about the path of the motion as the motion is under constant acceleration. ◀
+    - compare: How do the two methods differ? → The first calculates two stage durations; the second uses the initial and final coordinates for the whole motion.
+    - difference: What makes the second method preferable here? → It does not require separately following the upward and downward path because acceleration is constant.
+      - why: Why does a reversal not invalidate one constant-acceleration equation? → The equation permits velocity to pass continuously through zero while acceleration remains unchanged. _(outside the book)_
+  - **khola (unpack):**
+    - kyon: A split path creates extra calculations. _[book]_ → Constant acceleration allows one interval equation, removing that extra work. _[book]_
+    - example / jagah: The two solutions just completed.
+    - aage: Choose a method by the information required, not merely by whether the object turns.
+    - screen par: Collapse two stage equations into one endpoint equation.
+    - is level ke liye: If acceleration changes, check intervals before applying a single constant-a formula.
+  - prerequisites: Constant acceleration; Signed velocity
+- **p007-i17** · question · none · both · exam high
+  - Example 2.4 Free-fall : Discuss the motion of an object under free fall. Neglect air resistance.
+    - what: What does this example ask us to describe? → The motion of an object in free fall when air resistance is neglected.
+      - how: How is the requested discussion developed on this page? → It identifies gravitational acceleration, chooses a coordinate convention and obtains equations for release from rest.
+  - prerequisites: Equations of uniformly accelerated motion
+- **p007-i18** · definition · definition · both · exam high
+  - Answer An object released near the surface of the Earth is accelerated downward under the influence of the force of gravity. The magnitude of acceleration due to gravity is represented by g. If air resistance is neglected, the object is said to be in free fall.
+    - what: What idealisation is called free fall here? → The released object accelerates downward under gravity while air resistance is neglected.
+    - evidence: Which wording identifies the neglected influence? → The answer explicitly makes neglect of air resistance the condition for the stated free-fall description.
+      - why: Why does the object acquire downward velocity after release? → Earth's gravitational force produces downward acceleration.
+      - how: How does g differ from the signed acceleration a? → g is a magnitude and is positive; the sign of a additionally encodes the chosen coordinate direction. _(outside the book)_
+  - **khola (unpack):**
+    - free fall yaani ऐसी motion जिसमें हवा की रुकावट छोड़कर gravity का असर लेते हैं · image: हाथ से छोड़ी गेंद को हवा की रुकावट के बिना सोचना
+    - g yaani gravity से मिलने वाले acceleration का परिमाण · image: नीचे खींचने वाले acceleration के arrow की लंबाई
+    - kyon: To predict a released object's motion simply, neglect air resistance. _[book]_ → Gravity then gives the downward acceleration represented in magnitude by g. _[book]_
+    - example / jagah: An object released near Earth's surface.
+    - aage: The next question is when g can be treated as constant.
+    - screen par: Release the object and grow a downward velocity arrow.
+    - is level ke liye: The example studies release from rest; gravitational free motion is not generally defined by v₀ = 0.
+  - prerequisites: Gravity; Acceleration; Magnitude versus signed component
+- **p007-i19** · paragraph · cause_effect · both · exam high
+  - If the height through which the object falls is small compared to the earth’s radius, g can be taken to be constant, equal to 9.8 m s⁻². Free fall is thus a case of motion with uniform acceleration.
+    - why: Why can the constant-acceleration equations be used here? → For a fall height small compared with Earth's radius, the page takes g as constant at 9.8 m s⁻².
+    - how: How does the assumption limit the result? → Uniform acceleration is the stated approximation for this small-height fall, rather than a claim for arbitrarily large falls.
+      - why: Why does comparison with Earth's radius matter? → Gravitational acceleration changes with distance from Earth's centre; a small height change relative to that distance produces a small change in g. _(outside the book)_
+  - **khola (unpack):**
+    - uniform acceleration yaani बराबर समय में velocity का बराबर बदलाव · image: हर second velocity में एक ही जितना बदलाव होना
+    - kyon: The constant-a formulas need acceleration that does not vary appreciably. _[standard]_ → For a short fall compared with Earth's radius, take g = 9.8 m s⁻² as constant. _[book]_ → The free fall can therefore be modelled as uniformly accelerated motion. _[book]_
+    - example / jagah: A short fall near Earth's surface.
+    - aage: The standard three kinematic equations apply.
+    - screen par: Compare a tiny fall segment with Earth's radius, then hold g fixed.
+    - is level ke liye: Do not interpret 9.8 as a universal exact value at every location and height.
+  - prerequisites: Uniform acceleration; Meaning of approximation; Earth's radius
+- **p007-i20** · equation · cause_effect · both · exam high
+  - We assume that the motion is in y-direction, more correctly in −y-direction because we choose upward direction as positive. Since the acceleration due to gravity is always downward, it is in the negative direction and we have
+a = −g = −9.8 m s⁻²
+    - why: Why is a negative? → Upward is chosen positive and gravitational acceleration points downward.
+    - how: How are magnitude and component written? → The gravitational magnitude is g, while its y-component is a = −g = −9.8 m s⁻².
+      - how: How would a downward-positive choice alter the signs? → The gravitational component would be +g; the physical motion would remain the same if all positions and velocities were transformed consistently. _(outside the book)_
+  - **khola (unpack):**
+    - kyon: A formula needs a direction convention before signs can be assigned. _[standard]_ → Choose upward positive; downward gravity then has component −g. _[book]_
+    - example / jagah: Example 2.4.
+    - aage: The falling object's velocity and displacement become negative.
+    - screen par: Draw the positive axis upward and gravity downward.
+    - is level ke liye: During descent both v and a are negative, so speed increases.
+  - prerequisites: Coordinate direction; Vector component and magnitude
+- **p007-i21** · paragraph · cause_effect · both · exam high
+  - The object is released from rest at y = 0. Therefore, v₀ = 0 and the equations of motion become:
+    - why: Why is v₀ zero? → The object is released from rest.
+    - how: How are the position and velocity initial conditions different? → The page places the release point at y = 0 and separately states that the object starts at rest, giving v₀ = 0.
+      - why: Why does y = 0 not by itself imply rest? → Position specifies where an object is; velocity specifies how its position is changing. Either can be zero independently. _(outside the book)_
+  - **khola (unpack):**
+    - released from rest yaani शुरुआत में बिना velocity दिए छोड़ना · image: हाथ में रुकी गेंद से हाथ हटा लेना
+    - kyon: To simplify the general equations, specify the starting conditions. _[standard]_ → Release at the origin from rest sets y₀ = 0 and v₀ = 0. _[book]_
+    - example / jagah: Release point in Example 2.4.
+    - aage: Only the gravity terms remain in the equations.
+    - screen par: Mark the release point zero and erase initial-velocity terms.
+    - is level ke liye: Coordinate zero is a choice; rest is a physical initial condition.
+  - prerequisites: Initial position; Initial velocity
+- **p007-i22** · equation · facts_numbers · both · exam high
+  - v = 0 − gt = −9.8t m s⁻¹
+    - what: What does this equation predict? → Velocity v at elapsed time t for release from rest, with g = 9.8 m s⁻² and upward positive. v is in m s⁻¹ and t is in s.
+    - evidence: What initial condition appears in the equation? → The initial-velocity term is zero because the object is released from rest.
+      - how: How does it follow from the general velocity equation? → Substitute v₀ = 0 and a = −g into v = v₀ + at. _(outside the book)_
+      - why: Why can velocity decrease while speed increases? → Velocity becomes more negative, but its magnitude, the speed gt, grows. _(outside the book)_
+  - **khola (unpack):**
+    - kyon: To know velocity after release, start with the constant-a velocity equation. _[standard]_ → Zero initial velocity and a = −g leave v = −gt. _[book]_
+    - example / jagah: Released object near Earth's surface.
+    - aage: Velocity is downward and its magnitude increases proportionally to time.
+    - screen par: Lengthen a downward velocity arrow uniformly.
+    - is level ke liye: The negative sign indicates direction, not negative speed.
+  - prerequisites: v = v₀ + at; Speed versus velocity
+- **p007-i23** · equation · facts_numbers · both · exam high
+  - y = 0 − ½gt² = −4.9t² m
+    - what: What does y represent here? → The vertical position relative to the release point, in metres; with initial position zero it is also the signed displacement. t is elapsed time in seconds. _(outside the book)_
+    - evidence: What coefficient is printed for the time-squared term? → The equation gives −4.9t² m, using half of g = 9.8 m s⁻².
+      - how: How does distance fallen relate to negative y? → For this downward-only motion from the origin, distance fallen is −y = ½gt² and is positive. _(outside the book)_
+      - why: Why does displacement depend on t² rather than t? → The object begins at rest and continually speeds up; the constant-acceleration position formula therefore contains the ½at² term. _(outside the book)_
+  - **khola (unpack):**
+    - kyon: To locate the object, use the position equation with zero starting position and velocity. _[book]_ → Downward acceleration gives negative y proportional to t². _[book]_ → Take its magnitude when asked for distance fallen. _[standard]_
+    - example / jagah: Below the release point.
+    - aage: The position–time graph curves downward rather than remaining straight.
+    - screen par: Place successive positions at increasingly large downward gaps.
+    - is level ke liye: Distinguish signed coordinate y from positive distance h = −y.
+  - prerequisites: Position equation; Displacement versus distance
+- **p007-i24** · equation · facts_numbers · both · exam high
+  - v² = 0 − 2gy = −19.6y m² s⁻²
+    - what: What is useful about this equation? → It relates squared velocity to position without explicitly containing time.
+    - evidence: What coefficient results from the stated g? → Twice 9.8 gives 19.6, producing the printed relation v² = −19.6y m² s⁻².
+      - how: How are the symbols and units understood? → v is velocity in m s⁻¹, g acceleration magnitude in m s⁻² and y the signed position in m. The product 2gy has units m² s⁻²; the printed numerical form uses the numerical value of y in metres. _(outside the book)_
+      - why: Why is the right side positive during the fall? → Below the release origin y is negative, so −2gy is positive. On taking a square root, downward motion requires v = −√(−2gy). _(outside the book)_
+  - **khola (unpack):**
+    - kyon: When time is not given, connect velocity directly with position. _[standard]_ → Insert zero initial conditions and a = −g into the time-independent equation. _[standard]_ → Use negative y below the origin so v² remains nonnegative. _[standard]_
+    - example / jagah: Any point below release during the fall.
+    - aage: With distance h = −y, the speed is √(2gh).
+    - screen par: Replace negative y by a positive fall distance and choose the downward velocity root.
+    - is level ke liye: Avoid substituting a positive fall distance directly for signed y in −2gy.
+  - prerequisites: v² = v₀² + 2a(y−y₀); Square roots and signs
+- **p007-i25** · paragraph · figure · both · exam medium
+  - These equations give the velocity and the distance travelled as a function of time and also the variation of velocity with distance. The variation of acceleration, velocity, and distance, with time have been plotted in Fig. 2.7(a), (b) and (c).
+    - what: What relationships are being organised? → Velocity with time, distance with time, and velocity with distance; the text also refers to time plots of acceleration, velocity and distance.
+    - which: Which referenced plot is actually visible on this page? → Panel (a), the acceleration–time plot.
+      - how: How should the word distance be reconciled with the signed equations? → The equations display the coordinate y. For this downward-only fall, distance travelled is its positive magnitude, −y. _(outside the book)_
+  - **khola (unpack):**
+    - function of time yaani समय बदलने पर उस quantity की value कैसे बदलती है · image: हर second गेंद कहाँ है और कितनी तेज़ है, उसका हिसाब
+    - kyon: Equations predict several quantities, so graphs can make their time dependence visible. _[standard]_ → Separate the constant acceleration, changing velocity and changing position relationships. _[book]_
+    - example / jagah: Fig. 2.7, with only panel (a) on this page.
+    - aage: The next visual displays unchanged downward acceleration.
+    - screen par: Match each equation to its pair of graph axes.
+    - is level ke liye: Do not infer unseen panels' printed labels from this page.
+  - prerequisites: Functions and graphs; Signed displacement
+- **p007-i26** · diagram · figure · image · exam high
+  - Acceleration–time graph: horizontal time axis points right and is labelled t(s), with ticks 1 and 2; vertical acceleration axis is labelled a (m/s²), with values 0, −5 and −10. A horizontal blue line below zero, close to the −10 tick, is labelled −9.8 m/s². The panel identifier is (a).
+    - what: What physical statement does the graph show? → Acceleration stays at −9.8 m/s² as time passes.
+    - which: Which feature indicates constancy and which indicates direction? → The horizontal line indicates constancy; its position below zero indicates negative acceleration.
+      - why: Why does a horizontal acceleration graph not mean constant velocity? → The vertical value is acceleration, not velocity. A constant nonzero acceleration produces a changing velocity. _(outside the book)_
+      - how: How does the graph connect to v = −gt? → The signed area under the acceleration–time graph is the velocity change, −gt; initial velocity is zero here. _(outside the book)_
+  - **khola (unpack):**
+    - kyon: To show whether acceleration changes with time, plot a vertically against t horizontally. _[standard]_ → The same negative value at every time produces a horizontal line below zero. _[book]_ → Its accumulated area accounts for increasing downward velocity. _[standard]_
+    - example / jagah: Free fall from rest in Example 2.4.
+    - aage: The graph agrees with v = −gt.
+    - screen par: Sweep along time while holding acceleration at −9.8.
+    - is level ke liye: A negative area represents a negative velocity change, not a negative elapsed time.
+  - prerequisites: Graph axes; Constant acceleration; Area under an acceleration–time graph
+- **p007-i27** · diagram_label · figure · image · exam medium
+  - t(s): elapsed time in seconds on the rightward horizontal axis; marked times 1 s and 2 s.
+    - what: What is the horizontal variable? → Elapsed time t measured in seconds.
+    - which: Which time ticks are labelled? → 1 and 2 seconds.
+      - how: How does a later time appear? → It is a point farther to the right, without changing the acceleration value on the horizontal line. _(outside the book)_
+  - **khola (unpack):**
+    - kyon: To compare successive instants, move along the time axis from left to right. _[standard]_
+    - example / jagah: Time ticks 1 and 2.
+    - aage: Different times share the same acceleration.
+    - screen par: Slide a cursor from 1 s to 2 s.
+  - prerequisites: Horizontal graph axis
+- **p007-i28** · diagram_label · figure · image · exam medium
+  - a (m/s²): signed acceleration on the vertical axis; marks 0, −5 and −10.
+    - what: What does the vertical axis measure? → Acceleration in metres per second squared.
+    - which: Which side of zero contains the free-fall line? → The negative side, near −10.
+      - why: Why are the displayed acceleration values negative? → The chosen positive direction is upward, opposite to gravitational acceleration.
+  - **khola (unpack):**
+    - kyon: To read the line's physical value, use the acceleration scale rather than the time scale. _[standard]_
+    - example / jagah: Vertical marks 0, −5 and −10.
+    - aage: The plotted line represents downward acceleration.
+    - screen par: Project the line onto the acceleration scale.
+  - prerequisites: Signed acceleration
+- **p007-i29** · diagram_label · figure · image · exam medium
+  - −9.8 m/s²: label identifying the constant value of the blue acceleration line.
+    - what: What exact value does the line label specify? → a = −9.8 m/s².
+    - which: Which nearby tick must not replace the line's stated value? → The −10 tick is a scale reference, not the exact labelled acceleration. _(outside the book)_
+      - how: How does the label resolve the approximate placement near −10? → It explicitly states the intended value, so read the curve as −9.8 rather than rounding it to −10. _(outside the book)_
+  - **khola (unpack):**
+    - kyon: A line may lie close to a round-number tick, so use its explicit annotation for the intended value. _[standard]_
+    - example / jagah: Blue line near −10.
+    - aage: The graph matches Example 2.4's 9.8 rather than the previous numerical's 10.
+    - screen par: Highlight the −9.8 annotation beside the −10 scale mark.
+  - prerequisites: Graph scale and curve annotation
+- **p007-i30** · diagram_label · none · both
+  - (a): panel identifier for the acceleration–time graph referred to as Fig. 2.7(a).
+
+## Page 8 · passed after 1 round(s)
+
+Free fall from rest has a straight descending velocity–time graph and a downward-curving position–time graph. From y = −½gt², positions at equal time steps scale as 0, 1, 4, 9, …, producing successive distance ratios 1:3:5:7:9:11. Galileo’s contribution is identified. Braking distance is derived from v² = v₀² + 2ax and varies as the square of initial velocity at fixed braking acceleration.
+
+- **p008-i1** · diagram · figure · image · exam high
+  - Velocity–time graph for free fall from rest: a straight blue line descends from (0 s, 0 m/s) to approximately (5 s, −49 m/s). The horizontal time axis is at v = 0; negative velocities lie below it.
+    - what: What motion does this straight descending line represent? → An object starts with zero velocity and acquires increasingly negative velocity as time increases.
+    - which: Which graph feature identifies constant acceleration? → The line has a constant slope, so equal time steps produce equal changes in velocity. _(outside the book)_
+      - why: Why does a descending velocity graph not mean that the falling object is slowing down? → With upward chosen positive, downward velocity is negative. Its magnitude increases, so speed increases even while the signed velocity decreases. _(outside the book)_
+      - how: How does this graph connect with position? → The signed area between the line and the time axis is displacement. It is a negative triangle with area −½gt². _(outside the book)_
+  - **khola (unpack):**
+    - velocity yaani कितनी तेजी से और किस दिशा में position बदल रही है · image: ऊपर फेंकी गेंद लौटकर नीचे आती है
+    - kyon: To describe a falling object, first choose a positive direction. _[standard]_ → With upward positive, gravity changes velocity by equal negative amounts in equal times. _[standard]_ → The graph therefore slopes downward while speed grows. _[standard]_
+    - example / jagah: An object released from rest near Earth’s surface, neglecting air resistance.
+    - aage: The triangular area explains the quadratic position law.
+    - screen par: Extend the line downward and shade its triangular area.
+    - is level ke liye: NEET/JEE trap: negative velocity does not by itself mean retardation.
+  - prerequisites: Signed velocity; Slope of a velocity–time graph; Displacement as area under a velocity–time graph
+- **p008-i2** · diagram_label · figure · image · exam medium
+  - t(s), with a rightward arrow: time in seconds; tick labels 1, 2, 3, 4, 5.
+    - what: What does t(s) identify? → The horizontal coordinate is elapsed time measured in seconds.
+    - which: Which direction represents later times? → The rightward arrow shows the direction of increasing time.
+      - how: How are equal time intervals recognized? → Adjacent numbered ticks are one second apart, so their equal spacing supplies equal-time comparisons. _(outside the book)_
+  - **khola (unpack):**
+    - t yaani शुरू होने के बाद बीता समय · image: stopwatch पर बढ़ते seconds
+    - kyon: To compare velocity changes, use the equally spaced time marks. _[standard]_
+    - example / jagah: Fig. 2.7(b), 1 s to 2 s.
+    - aage: Equal horizontal steps can be compared for equal velocity changes.
+    - screen par: Step right through successive ticks.
+  - prerequisites: Reading Cartesian axes
+- **p008-i3** · diagram_label · figure · image · exam high
+  - v (m/s): velocity in metres per second; ticks 0, −10, −20, −30, −40, −50.
+    - what: What quantity and unit are on this axis? → It records signed velocity in metres per second.
+    - which: Which values occur below the origin? → Negative velocities, in steps of 10 m/s, are marked below zero.
+      - why: Why must the minus signs be retained? → They encode direction relative to the chosen positive axis, rather than a negative speed. _(outside the book)_
+  - **khola (unpack):**
+    - m/s yaani हर second position कितने metre बदलती है · image: एक second में रास्ते पर तय हुआ फासला
+    - kyon: To distinguish downward from upward motion, retain the velocity sign as well as its magnitude. _[standard]_
+    - example / jagah: The falling object’s negative vertical velocity.
+    - aage: More negative values can mean greater speed.
+    - screen par: Highlight the negative tick signs.
+    - is level ke liye: Speed is |v|, not signed v.
+  - prerequisites: Velocity versus speed; Signed quantities
+- **p008-i4** · diagram_label · none · both
+  - (b): identifies the velocity–time panel of Fig. 2.7.
+- **p008-i5** · diagram · figure · image · exam high
+  - A blue y–t curve begins at (0 s, 0 m), initially horizontal, and curves downward with increasingly negative slope, reaching approximately −78 m at 4 s. It represents free fall from rest.
+    - what: What does the curve show? → The object’s vertical coordinate becomes increasingly negative as elapsed time increases.
+    - which: Which feature distinguishes this from the velocity–time graph? → The y–t graph is curved with changing slope, whereas the velocity–time graph is straight.
+      - why: Why does the curve become steeper? → The slope of a position–time graph is velocity. Gravity makes downward velocity grow in magnitude, so its slope becomes more negative. _(outside the book)_
+      - how: How should the caption’s word 'distance' be interpreted here? → The plotted variable is signed y, so it is a position-coordinate graph. For this uninterrupted downward fall from the origin, the positive distance fallen is |y|. _(outside the book)_
+  - **khola (unpack):**
+    - position coordinate yaani चुने हुए zero से वस्तु कहाँ है, दिशा के sign के साथ · image: छत को zero मानें तो नीचे जाती गेंद का y negative है
+    - kyon: To locate the falling object, choose its release point as y = 0. _[standard]_ → Since y = −½gt², equally spaced times give increasingly large downward changes. _[book]_ → The curve steepens, linking the graph to unequal successive distances. _[standard]_
+    - example / jagah: The plotted curve at 1, 2, 3 and 4 s.
+    - aage: This graph prepares the square-number and odd-number patterns.
+    - screen par: Trace the curve and compare vertical drops across equal time strips.
+    - is level ke liye: The tangent gives velocity; curvature corresponds to constant negative acceleration.
+  - prerequisites: Slope of a position–time graph; Position versus distance; Free fall from rest
+- **p008-i6** · diagram_label · figure · image · exam medium
+  - t(s), rightward arrow; time ticks 1, 2, 3, 4 seconds.
+    - what: What is the horizontal coordinate? → Elapsed time measured in seconds.
+    - which: Which marks define successive equal intervals? → The intervals 0–1, 1–2, 2–3 and 3–4 s have equal durations. _(outside the book)_
+      - how: How does this axis help test the odd-number law? → Compare the changes in y over equal horizontal intervals rather than comparing y-values alone. _(outside the book)_
+  - **khola (unpack):**
+    - equal intervals yaani समय के बराबर-बराबर हिस्से · image: घड़ी की हर एक second वाली टिक
+    - kyon: To compare successive falls fairly, keep each time duration equal. _[standard]_
+    - example / jagah: Adjacent one-second strips in Fig. 2.7(c).
+    - aage: Different drops are caused by changing velocity, not unequal durations.
+    - screen par: Divide the graph into equal-width strips.
+  - prerequisites: Time intervals
+- **p008-i7** · diagram_label · figure · image · exam high
+  - y (m): vertical coordinate in metres; ticks 0, −10, −20, −30, −40, −50, −60, −70, −80, −90.
+    - what: What does y(m) mean? → It is the object’s vertical coordinate measured in metres.
+    - which: Which side of zero represents the fall? → The curve lies at negative y-values below the release coordinate.
+      - why: Why is this not a scale of negative distances? → A coordinate carries a directional sign; distance is a nonnegative path length. _(outside the book)_
+  - **khola (unpack):**
+    - y yaani vertical दिशा में zero के मुकाबले position · image: बालकनी के नीचे पहुँचती गेंद
+    - kyon: To describe positions below the chosen origin, use negative coordinates rather than negative distances. _[standard]_
+    - example / jagah: Negative metre markings below the graph origin.
+    - aage: Use |y| for the distance fallen from rest without reversal.
+    - screen par: Separate the signed coordinate from its positive magnitude.
+  - prerequisites: Coordinate origin; Distance versus displacement
+- **p008-i8** · diagram_label · none · both
+  - (c): identifies the y–t panel of Fig. 2.7.
+- **p008-i9** · caption · figure · both · exam medium
+  - Fig. 2.7 Motion of an object under free fall. (a) Variation of acceleration with time. (b) Variation of velocity with time. (c) Variation of distance with time.
+    - what: What unifies the three panels named in the caption? → They describe acceleration, velocity and distance for an object under free fall.
+    - which: Which panels are visible on this page? → Panels (b) and (c) are visible; panel (a) is named but not shown here.
+      - how: How should these representations be connected? → Acceleration determines changes in velocity, and velocity determines changes in position. In the visible panel (c), y is a signed coordinate despite the caption’s word 'distance'. _(outside the book)_
+  - **khola (unpack):**
+    - free fall yaani ऐसी motion जिसमें gravity ही acceleration पैदा कर रही हो · image: हाथ से छूटी गेंद, हवा का असर छोड़कर
+    - kyon: To understand one motion fully, connect its acceleration, velocity and position descriptions. _[standard]_
+    - example / jagah: Fig. 2.7.
+    - aage: The same motion supplies the equation used in Example 2.5.
+    - screen par: Link the named panels with acceleration–velocity–position arrows.
+    - is level ke liye: Do not reconstruct panel (a) as visible source material.
+  - prerequisites: Acceleration; Velocity; Position
+- **p008-i10** · example · cause_effect · both · exam high
+  - Example 2.5 Galileo’s law of odd numbers: “The distances traversed, during equal intervals of time, by a body falling from rest, stand to one another in the same ratio as the odd numbers beginning with unity [namely, 1: 3: 5: 7…...].” Prove it.
+    - what: What puzzle does Galileo’s law answer? → It identifies how much farther a body falls in each successive equal time interval after release from rest: the distances have ratio 1:3:5:7:… .
+    - why: Why are the distances not equal when the times are equal? → The body accelerates during the fall, so each later interval begins with a greater downward speed. _(outside the book)_
+      - how: How do squares generate odd numbers? → For an interval ending at nτ, subtract consecutive squared-time terms: n² − (n−1)² = 2n−1. These values are 1, 3, 5, 7, … . _(outside the book)_
+      - exception: When should the exact ratio beginning with 1 not be applied? → It requires equal intervals beginning at release from rest and constant gravitational acceleration. A nonzero initial velocity adds an equal velocity contribution to each interval and changes the ratio. _(outside the book)_
+  - **khola (unpack):**
+    - successive intervals yaani एक के तुरंत बाद आने वाले समय के हिस्से · image: पहली, दूसरी और तीसरी stopwatch टिक
+    - unity yaani संख्या 1 · image: गिनती की पहली उँगली
+    - kyon: Ask how far the body falls in each equal time slot, not how far it has fallen in total. _[book]_ → Total fall grows as the square of elapsed time. _[book]_ → Subtract consecutive totals to obtain the odd-number interval pattern. _[standard]_
+    - example / jagah: Table 2.2, intervals of duration τ.
+    - aage: Cumulative 1:4:9 must not be confused with successive 1:3:5.
+    - screen par: Subtract neighboring square-number bars and reveal odd-number strips.
+    - is level ke liye: Use Dₙ = ½gτ²(2n−1) for the nth interval counted from release.
+  - prerequisites: Uniform acceleration; Free fall from rest; Difference between cumulative and interval distances; Expansion of (n−1)²
+- **p008-i11** · paragraph · process · both · exam high
+  - Answer Let us divide the time interval of motion of an object under free fall into many equal intervals τ and find out the distances traversed during successive intervals of time. Since initial velocity is zero, we have
+    - how: How does the proof organize the motion? → It splits elapsed time into equal durations τ and calculates the distance covered in each successive duration.
+    - when: When does the first interval begin? → At release from rest, where the initial velocity is zero.
+      - why: Why calculate positions before interval distances? → The motion equation gives position at an instant. Differences between adjacent positions then give interval displacements, whose magnitudes give distances in this one-directional fall. _(outside the book)_
+  - **khola (unpack):**
+    - τ yaani हर बराबर time slot की duration · image: timer की हर बराबर टिक के बीच का समय
+    - kyon: To prove an interval-distance ratio, first fix one common duration τ. _[book]_ → Evaluate motion at the boundaries of those intervals. _[standard]_
+    - example / jagah: 0 to τ, τ to 2τ, 2τ to 3τ.
+    - aage: Sets up the position equation and table.
+    - screen par: Mark equal slots on a timeline.
+    - is level ke liye: τ is measured in seconds; it need not equal one second.
+  - prerequisites: Time instants versus time intervals; Displacement from coordinate differences
+- **p008-i12** · equation · facts_numbers · both · exam high
+  - y = −½gt². Here y is vertical position relative to the release point (m), g is the positive magnitude of gravitational acceleration (m/s²), and t is elapsed time (s); upward is positive and initial velocity is zero.
+    - what: What relation supplies the positions for the proof? → With zero initial velocity, the page uses y = −½gt².
+    - evidence: What evidence on the page supports the squared-time dependence? → The table lists coefficients 1, 4, 9, 16, 25 and 36 at times τ through 6τ, and the y–t graph is curved.
+      - how: How does this follow from the general position equation? → Use y = y_initial + v_initial t + ½at² with y_initial = 0, v_initial = 0 and a = −g. _(outside the book)_
+  - **khola (unpack):**
+    - g yaani gravity से होने वाले acceleration की positive magnitude · image: छूटी गेंद की बढ़ती downward speed
+    - kyon: To locate the body after any elapsed time, use the constant-acceleration position equation. _[standard]_ → Release from rest removes the initial-velocity term, and downward acceleration supplies −g. _[standard]_
+    - example / jagah: The release point is y = 0.
+    - aage: At nτ the coordinate is −½gn²τ².
+    - screen par: Remove the zero initial terms and substitute −g.
+    - is level ke liye: Assumes constant g and negligible air resistance.
+  - prerequisites: Position equation for constant acceleration; Sign convention
+- **p008-i13** · paragraph · cause_effect · both · exam high
+  - Using this equation, we can calculate the position of the object after different time intervals, 0, τ, 2τ, 3τ... which are given in second column of Table 2.2. If we take (−1/2)gτ² as y₀—the position coordinate after first time interval τ, then third column gives the positions in the unit of y₀. The fourth column gives the distances traversed in successive τs. We find that the distances are in the simple ratio 1:3:5:7:9:11... as shown
+    - how: How are the third and fourth columns obtained? → The third column expresses positions using y₀ = −½gτ²; the fourth prints the successive-interval quantities as y₀, 3y₀, 5y₀, 7y₀, 9y₀ and 11y₀.
+      - why: Why does subtracting positions produce the ratio? → Since y(nτ) = n²y₀, the signed interval change is [n²−(n−1)²]y₀ = (2n−1)y₀. Taking magnitudes leaves a common |y₀| that cancels from the ratio. _(outside the book)_
+      - difference: What sign distinction is needed to interpret the printed fourth column? → Because y₀ is defined as negative, the printed odd multiples are signed displacements. Positive distances should be written |y₀|, 3|y₀|, 5|y₀|, … . The ratio itself remains correct. _(outside the book)_
+  - **khola (unpack):**
+    - y₀ yaani पहले τ के अंत पर position का नाम; यहाँ यह negative है · image: गेंद की पहली टिक के बाद वाली position पर लगाया निशान
+    - kyon: To compare interval distances, first express each boundary position using one common quantity y₀. _[book]_ → Subtract neighboring positions to isolate each interval. _[standard]_ → Take magnitudes to report physical distances. _[standard]_
+    - example / jagah: From 4y₀ at 2τ to 9y₀ at 3τ, displacement is 5y₀ and distance is 5|y₀|.
+    - aage: The odd-number ratio survives the table’s sign ambiguity.
+    - screen par: Subtract adjacent entries and convert signed changes to magnitudes.
+    - is level ke liye: Here y₀ is not the position at t = 0; it is explicitly defined at t = τ.
+  - prerequisites: Coordinate differences; Absolute value; Squares and odd numbers
+- **p008-i14** · paragraph · timeline · both · exam low
+  - in the last column. This law was established by Galileo Galilei (1564–1642) who was the first to make quantitative studies of free fall.
+    - when: What dates are attached to Galileo on this page? → The page gives Galileo Galilei’s lifespan as 1564–1642; it does not give a specific year for establishing the law.
+    - why: Why is Galileo mentioned here? → The book credits him with establishing the law and with being the first to make quantitative studies of free fall.
+      - how: How does a quantitative study differ from simply observing a fall? → It compares measurable quantities such as time and distance, allowing a numerical relation to be tested rather than merely saying that the object falls faster. _(outside the book)_
+  - **khola (unpack):**
+    - quantitative yaani माप और numbers के सहारे जाँचना · image: सिर्फ तेज कहना नहीं, stopwatch से समय नापना
+    - kyon: To establish a numerical law, free fall must be studied using measured quantities. _[standard]_ → The book identifies Galileo with this quantitative approach and the odd-number law. _[book]_
+    - example / jagah: The time–position comparisons in Table 2.2.
+    - aage: Connects a named scientific contribution with a testable relation.
+    - screen par: Place Galileo’s lifespan beside the measured ratio.
+  - prerequisites: Measurement of time and distance
+- **p008-i15** · example · definition · both · exam high
+  - Example 2.6 Stopping distance of vehicles: When brakes are applied to a moving vehicle, the distance it travels before stopping is called stopping distance. It is an important factor for road safety and depends on the initial velocity (v₀) and the braking capacity, or deceleration, −a that is caused by the braking. Derive an expression for stopping distance of a vehicle in terms of v₀ and a.
+    - what: What practical question does stopping distance answer? → It asks how far a vehicle travels after its brakes are applied and before it comes to rest.
+    - evidence: Which factors does the page identify? → Initial velocity and braking capacity or deceleration are identified, and stopping distance is linked to road safety.
+      - why: Why does a braked vehicle still travel some distance? → A finite opposing acceleration changes its velocity over an interval of motion; it does not set the velocity to zero instantly. _(outside the book)_
+      - how: How should the model be set up before deriving the expression? → Choose the initial direction of motion as positive, assume constant braking acceleration, and set final velocity to zero. Signed acceleration is then negative. _(outside the book)_
+      - difference: How does this definition differ from a total stopping distance that includes a driver’s reaction? → This page starts its distance count when brakes are applied, so a preceding reaction-distance contribution is not part of its definition. _(outside the book)_
+  - **khola (unpack):**
+    - stopping distance yaani brakes लगने से पूरी तरह रुकने तक चला फासला · image: brake दबाने के बाद आगे बढ़ती cycle
+    - deceleration yaani motion के उलट acceleration जिससे speed घटती है · image: brake लगी cycle की घटती speed
+    - kyon: For road safety, ask how much space remains necessary after braking begins. _[book]_ → Initial motion persists while braking reduces the velocity. _[standard]_ → Relate initial velocity, braking acceleration and distance with the final velocity set to zero. _[standard]_
+    - example / jagah: A vehicle braking along a straight road.
+    - aage: A kinematics equation becomes a road-safety relation.
+    - screen par: Mark brake application, shrinking velocity arrows and the final stop.
+    - is level ke liye: Use a constant-deceleration model; do not add reaction distance unless asked.
+  - prerequisites: Velocity; Deceleration; Uniform acceleration equations
+- **p008-i16** · paragraph · process · both · exam high
+  - Answer Let the distance travelled by the vehicle before it stops be dₛ. Then, using equation of motion v² = v₀² + 2ax, and noting that v = 0, we have the stopping distance
+    - how: How is stopping distance derived without finding stopping time? → Use v² = v₀² + 2ax, put final velocity v = 0 and replace the forward displacement x by dₛ.
+    - when: When is v set to zero? → At the final instant when the vehicle has stopped.
+      - why: Why may the displacement be equated to distance here? → During braking up to the first stop, the vehicle continues in its original direction without reversing, so positive forward displacement equals distance travelled. _(outside the book)_
+      - what: What do the symbols and units mean? → v and v₀ are final and initial velocities in m/s; a is signed constant acceleration in m/s²; x and dₛ are displacement and stopping distance in metres. _(outside the book)_
+  - **khola (unpack):**
+    - dₛ yaani braking शुरू होने से रुकने तक का distance · image: सड़क पर brake point और stop point के बीच की पट्टी
+    - kyon: We need distance but are not given time. _[standard]_ → Choose the equation linking velocities, acceleration and displacement directly. _[standard]_ → At the stop, substitute v = 0 and solve for dₛ. _[book]_
+    - example / jagah: 0 = v₀² + 2adₛ.
+    - aage: Rearrangement gives the printed stopping-distance formula.
+    - screen par: Substitute zero and isolate dₛ.
+    - is level ke liye: Apply the equation only while the assumed constant braking acceleration acts.
+  - prerequisites: v² = v₀² + 2ax; Distance versus displacement; Constant acceleration
+- **p008-i17** · equation · facts_numbers · both · exam high
+  - dₛ = −v₀²/(2a). dₛ is stopping distance (m), v₀ is initial velocity (m/s), and a is signed acceleration (m/s²) in this printed formula.
+    - what: What expression is printed for stopping distance? → The page prints dₛ = −v₀²/(2a).
+    - evidence: What algebra supports the expression? → From 0 = v₀² + 2adₛ, moving v₀² to the other side and dividing by 2a gives −v₀²/(2a). _(outside the book)_
+      - why: Why is the distance positive despite the leading minus sign? → When forward motion is positive, braking gives signed acceleration a < 0. The numerator and denominator signs then give a positive dₛ. _(outside the book)_
+      - how: How can the notation be made unambiguous if deceleration means a positive magnitude? → Let b > 0 be the deceleration magnitude and write signed acceleration as −b. Then dₛ = v₀²/(2b). The page’s wording −a and its printed formula should not be combined as though the same a were both a positive magnitude and a negative signed acceleration. _(outside the book)_
+  - **khola (unpack):**
+    - signed acceleration yaani चुनी दिशा के हिसाब से plus या minus sign वाला acceleration · image: आगे चलती cycle पर पीछे की ओर braking का असर
+    - kyon: The result must describe a positive travelled distance. _[standard]_ → With forward positive, braking acceleration is negative. _[standard]_ → The printed negative numerator divided by negative a yields positive distance. _[standard]_
+    - example / jagah: Equivalently dₛ = v₀²/(2|a|) for nonzero braking acceleration.
+    - aage: Sign conventions must be fixed before numerical substitution.
+    - screen par: Color the acceleration sign and cancel the two negatives.
+    - is level ke liye: Dimensional check: (m²/s²)/(m/s²) = m. If braking acceleration is zero and v₀ is nonzero, this model has no finite stopping distance.
+  - prerequisites: Signed acceleration; Algebraic rearrangement; Magnitude versus signed quantity
+- **p008-i18** · paragraph · cause_effect · both · exam high
+  - Thus, the stopping distance is proportional to the square of the initial velocity. Doubling the
+    - why: Why does initial speed have a quadratic effect? → For fixed braking acceleration, the stopping-distance equation contains v₀² while its denominator remains fixed. _(outside the book)_
+    - how: How does doubling initial speed change the stopping distance? → It multiplies the distance by 2² = 4 if braking acceleration is unchanged. This is a deduction from the formula; the printed sentence is incomplete on this page. _(outside the book)_
+      - consequence: What does the formula imply about stronger braking at fixed speed? → Greater deceleration magnitude reduces stopping distance in inverse proportion within the constant-acceleration model. _(outside the book)_
+    - what: What conclusion is explicitly stated before the page break? → Stopping distance is proportional to the square of initial velocity.
+  - **khola (unpack):**
+    - proportional to the square yaani एक quantity k गुनी हो तो दूसरी k² गुनी हो, बाकी factor वही रहें · image: square की side दुगुनी करने पर area चार गुना
+    - kyon: To compare the effect of speed alone, keep braking acceleration unchanged. _[standard]_ → The squared speed in the numerator sets the distance ratio. _[standard]_
+    - example / jagah: Doubling speed gives four times the braking distance under the same deceleration.
+    - aage: Provides the road-safety meaning of the derivation.
+    - screen par: Double the speed arrow and stretch the distance bar fourfold.
+    - is level ke liye: General ratio: d₂/d₁ = (v₂/v₁)²(|a₁|/|a₂|).
+  - prerequisites: Direct and inverse proportionality; Stopping-distance formula
+- **p008-i19** · table · figure · both · exam high
+  - Table 2.2. Columns: t; y; y in terms of y₀ [= (−½)gτ²]; Distance traversed in successive intervals; Ratio of distances traversed. Rows run from t = 0 to 6τ. The table compares square-number positions with odd-number successive intervals. As printed, the distance column uses signed y₀ rather than |y₀|.
+    - what: What does the table establish? → The listed positions have square-number coefficients and the successive-interval ratios are 1, 3, 5, 7, 9 and 11.
+    - which: Which column is cumulative and which refers to individual intervals? → The y and y-in-terms-of-y₀ columns give positions at instants; the fourth column is intended to give motion during each successive interval.
+      - how: How should the printed distance entries be interpreted physically? → Since y₀ = −½gτ² is negative, use the magnitudes of those entries for distances. Their common magnitude cancels in the ratio. _(outside the book)_
+  - **khola (unpack):**
+    - ratio yaani एक ही common मात्रा हटाने पर बची तुलना · image: एक, तीन और पाँच बराबर लंबाई के टुकड़े
+    - kyon: To test the odd-number claim, list positions at equal time boundaries. _[book]_ → Compare neighboring positions rather than treating total positions as interval distances. _[standard]_
+    - example / jagah: Table 2.2, all seven time rows.
+    - aage: Supplies the numerical pattern completing Example 2.5.
+    - screen par: Sweep down the square column and subtract neighboring rows.
+    - is level ke liye: t and τ are in s, y and y₀ in m, g in m/s²; coefficients and ratios are dimensionless.
+  - prerequisites: Free-fall position equation; Coordinate differences; Absolute value
+- **p008-i20** · table_row · figure · both · exam medium
+  - t: 0 | y: 0 | y in terms of y₀: 0 | Distance traversed in successive intervals: blank | Ratio of distances traversed: blank.
+    - what: What starting condition does this row record? → At time zero the object is at coordinate zero.
+    - which: Which cells are blank? → The successive-distance and ratio cells are blank.
+      - why: Why is no successive distance assigned here? → At the initial boundary no first time interval has yet elapsed. _(outside the book)_
+  - **khola (unpack):**
+    - kyon: Before measuring an interval fall, mark the release position and time as zero. _[standard]_
+    - example / jagah: The release point.
+    - aage: Supplies the position to subtract from the τ row.
+    - screen par: Anchor the timeline at zero.
+  - prerequisites: Initial instant
+- **p008-i21** · table_row · figure · both · exam high
+  - t: τ | y: −(1/2)gτ² | y in terms of y₀: y₀ | Distance traversed in successive intervals: y₀ [distance magnitude |y₀|] | Ratio of distances traversed: 1.
+    - what: What is the first interval’s reference quantity? → At τ the coordinate is y₀ = −½gτ², and its interval ratio coefficient is 1.
+    - which: Which interval does this row end? → It ends the interval from 0 to τ. _(outside the book)_
+      - how: How is the first distance obtained? → Subtract the initial position zero from y₀, then take the magnitude: |y₀|. _(outside the book)_
+  - **khola (unpack):**
+    - kyon: To define the comparison unit, calculate the fall during the first τ. _[standard]_ → Its positive distance is |y₀|, assigned ratio coefficient 1. _[standard]_
+    - example / jagah: 0 to τ.
+    - aage: Later interval distances are compared with this first distance.
+    - screen par: Reveal the first distance strip.
+    - is level ke liye: y₀ is a named first-boundary coordinate, not initial position.
+  - prerequisites: Coordinate subtraction; Absolute value
+- **p008-i22** · table_row · figure · both · exam high
+  - t: 2τ | y: −4(1/2)gτ² | y in terms of y₀: 4y₀ | Distance traversed in successive intervals: 3y₀ [distance magnitude 3|y₀|] | Ratio of distances traversed: 3.
+    - what: What values occur at 2τ? → The coordinate is 4y₀ and the printed successive-interval entry is 3y₀, with ratio coefficient 3.
+    - which: Which distance is three times the first? → The distance during τ to 2τ, not the total distance from release to 2τ. _(outside the book)_
+      - how: How is the coefficient 3 obtained? → Subtract the first position coefficient from the second: 4−1 = 3. _(outside the book)_
+  - **khola (unpack):**
+    - kyon: To isolate the second interval, remove the first interval’s contribution from the total. _[standard]_ → Four units minus one leaves three units. _[standard]_
+    - example / jagah: τ to 2τ.
+    - aage: Begins the 1:3 interval ratio.
+    - screen par: Subtract one unit from a four-unit bar.
+  - prerequisites: Cumulative versus interval distance
+- **p008-i23** · table_row · figure · both · exam high
+  - t: 3τ | y: −9(1/2)gτ² | y in terms of y₀: 9y₀ | Distance traversed in successive intervals: 5y₀ [distance magnitude 5|y₀|] | Ratio of distances traversed: 5.
+    - what: What does this row give at 3τ? → Position is 9y₀ and the printed interval entry is 5y₀, with ratio coefficient 5.
+    - which: Which interval has coefficient 5? → The third interval, from 2τ to 3τ. _(outside the book)_
+      - how: How is 5 obtained? → The change from 4y₀ to 9y₀ is 5y₀, whose magnitude is 5|y₀|. _(outside the book)_
+  - **khola (unpack):**
+    - kyon: To obtain the third interval alone, subtract the two-interval total from the three-interval total. _[standard]_ → 9−4 gives the next odd coefficient, 5. _[standard]_
+    - example / jagah: 2τ to 3τ.
+    - aage: Extends the ratio to 1:3:5.
+    - screen par: Compare nine and four units.
+  - prerequisites: Differences of squared time coefficients
+- **p008-i24** · table_row · figure · both · exam high
+  - t: 4τ | y: −16(1/2)gτ² | y in terms of y₀: 16y₀ | Distance traversed in successive intervals: 7y₀ [distance magnitude 7|y₀|] | Ratio of distances traversed: 7.
+    - what: What position and ratio are listed at 4τ? → The coordinate is 16y₀ and the successive-distance ratio coefficient is 7.
+    - which: Which interval ends here? → The fourth interval, 3τ to 4τ. _(outside the book)_
+      - how: How does this row produce 7? → Subtract 9y₀ from 16y₀ to get 7y₀, then take its magnitude for distance. _(outside the book)_
+  - **khola (unpack):**
+    - kyon: To isolate the fourth interval, subtract the previous cumulative position. _[standard]_ → 16−9 yields seven first-distance units. _[standard]_
+    - example / jagah: 3τ to 4τ.
+    - aage: Extends the ratio to 1:3:5:7.
+    - screen par: Remove nine units from sixteen.
+  - prerequisites: Adjacent-row subtraction
+- **p008-i25** · table_row · figure · both · exam high
+  - t: 5τ | y: −25(1/2)gτ² | y in terms of y₀: 25y₀ | Distance traversed in successive intervals: 9y₀ [distance magnitude 9|y₀|] | Ratio of distances traversed: 9.
+    - what: What does the fifth time boundary record? → At 5τ the position is 25y₀ and the interval ratio coefficient is 9.
+    - which: Which interval has nine first-distance units? → The interval from 4τ to 5τ. _(outside the book)_
+      - how: How is this distance calculated? → The signed change is (25−16)y₀ = 9y₀ and its magnitude is 9|y₀|. _(outside the book)_
+  - **khola (unpack):**
+    - kyon: To find the fifth interval alone, remove the four-interval total. _[standard]_ → 25−16 leaves nine units. _[standard]_
+    - example / jagah: 4τ to 5τ.
+    - aage: Continues the odd-number sequence.
+    - screen par: Subtract sixteen units from twenty-five.
+  - prerequisites: Adjacent-row subtraction
+- **p008-i26** · table_row · figure · both · exam high
+  - t: 6τ | y: −36(1/2)gτ² | y in terms of y₀: 36y₀ | Distance traversed in successive intervals: 11y₀ [distance magnitude 11|y₀|] | Ratio of distances traversed: 11.
+    - what: What are the final listed entries? → At 6τ the position is 36y₀, the printed interval entry is 11y₀, and the ratio coefficient is 11.
+    - which: Which interval does the final entry describe? → The sixth interval, from 5τ to 6τ. _(outside the book)_
+      - how: How does the last row check both patterns? → 36 is 6², while 36−25 = 11 is 2×6−1. Also 1+3+5+7+9+11 = 36, matching the cumulative coefficient. _(outside the book)_
+  - **khola (unpack):**
+    - kyon: To check the whole table, compare the six-interval total with the sum of interval contributions. _[standard]_ → The six odd coefficients sum to 36, agreeing with 6². _[standard]_
+    - example / jagah: 5τ to 6τ and the full 0 to 6τ fall.
+    - aage: Completes the tabulated demonstration of Galileo’s law.
+    - screen par: Stack the six odd-number strips into a thirty-six-unit total.
+    - is level ke liye: General identity: the first n positive odd numbers sum to n².
+  - prerequisites: Square numbers; Addition of interval distances
+- **p008-i27** · other · none · both
+  - Blue triangular end markers.
+
+## Page 9 · passed after 1 round(s)
+
+Braking-distance data motivate speed limits. Example 2.7 defines reaction time and estimates it as about 0.2 s from a ruler falling 21.0 cm. The summary revisits motion relative to an origin, average speed versus average velocity, and instantaneous velocity as a derivative and tangent slope.
+
+- **p009-i1** · paragraph · cause_effect · both · exam high
+  - initial velocity increases the stopping distance by a factor of 4 (for the same deceleration).
+    - why: Why is high initial speed especially important for stopping? → For constant deceleration magnitude b, the braking distance is u²/(2b), so doubling initial speed multiplies the distance by four. _(outside the book)_
+      - how: How does the constant-acceleration equation establish this? → Put final velocity equal to zero in v² = u² + 2as and use a = −b. This gives s = u²/(2b); the comparison requires the same b. _(outside the book)_
+  - **khola (unpack):**
+    - deceleration yaani चलने की speed घटने की दर · image: ब्रेक दबाने पर कार धीमी होती है
+    - kyon: Compare how much room a faster car needs to stop. _[standard]_ → At unchanged deceleration, braking distance is proportional to initial speed squared. _[standard]_
+    - example / jagah: A car braking along a straight road.
+    - aage: Doubling speed requires four times the braking distance under the stated condition.
+    - screen par: double the speed arrow and stretch the stopping strip fourfold
+    - is level ke liye: Do not confuse braking distance with distance travelled during the driver's reaction delay.
+  - prerequisites: v² = u² + 2as; constant deceleration; squares and ratios
+- **p009-i2** · paragraph · facts_numbers · both · exam medium
+  - For the car of a particular make, the braking distance was found to be 10 m, 20 m, 34 m and 50 m corresponding to velocities of 11, 15, 20 and 25 m/s which are nearly consistent with the above formula.
+    - what: Which measured speeds correspond to which braking distances? → 11 m/s corresponds to 10 m, 15 m/s to 20 m, 20 m/s to 34 m, and 25 m/s to 50 m.
+    - evidence: What does the book conclude from these measurements? → They are nearly consistent with the stopping-distance formula rather than an exact numerical match.
+      - how: How can a student check the square dependence? → Compare d/u²: the values are approximately 0.083, 0.089, 0.085 and 0.080 s²/m. Their closeness supports approximately constant deceleration. _(outside the book)_
+  - **khola (unpack):**
+    - braking distance yaani ब्रेक लगने से रुकने तक चली दूरी · image: ब्रेक लगाने की जगह से रुकी कार तक सड़क का हिस्सा
+    - kyon: A formula should be checked against measured car motion. _[standard]_ → The listed measurements nearly follow the predicted dependence. _[book]_
+    - example / jagah: The four speed–distance pairs printed for one make of car.
+    - aage: A modest increase in speed can demand a much larger stopping space.
+    - screen par: pair each speed with its braking strip
+    - is level ke liye: Check d/u² rather than d/u for a quadratic law.
+  - prerequisites: braking distance proportional to speed squared
+- **p009-i3** · paragraph · cause_effect · both · exam medium
+  - Stopping distance is an important factor considered in setting speed limits, for example, in school zones.
+    - why: Why consider stopping distance when setting speed limits? → A driver needs space to stop after a hazard appears, so reducing speed can reduce the space needed for braking. _(outside the book)_
+    - how: How does the page connect this to public safety? → It names school zones as an example where stopping distance is considered in setting speed limits.
+  - **khola (unpack):**
+    - speed limits yaani सड़क पर speed की तय ऊपरी सीमा · image: स्कूल के पास speed का बोर्ड
+    - kyon: A road user may need to stop near a hazard. _[standard]_ → Stopping distance therefore helps determine speed limits. _[book]_
+    - example / jagah: School zones.
+    - aage: The stopping-distance formula has a practical safety application.
+    - screen par: shorten a braking strip beside a school
+  - prerequisites: speed dependence of braking distance
+- **p009-i4** · definition · definition · both · exam high
+  - Example 2.7 Reaction time : When a situation demands our immediate action, it takes some time before we really respond. Reaction time is the time a person takes to observe, think and act. For example, if a person is driving and suddenly a boy appears on the road, then the time elapsed before he slams the brakes of the car is the reaction time. Reaction time depends on complexity of the situation and on an individual.
+    - what: What delay exists before the brakes are applied? → The driver takes time to observe the situation, think and act; the page calls this reaction time.
+    - evidence: Which event illustrates the definition? → The interval after a boy suddenly appears on the road and before the driver slams the brakes illustrates reaction time.
+      - why: Why should reaction time not be treated as one universal constant? → The page states that it depends on the complexity of the situation and on the individual.
+      - how: How does reaction time differ from braking time? → Reaction time precedes applying the brakes; braking time is the subsequent interval while braking slows the car. During the reaction delay, a moving car still covers distance. _(outside the book)_
+  - **khola (unpack):**
+    - Reaction time yaani कुछ दिखने से उसे समझकर काम करने तक लगा समय · image: रास्ते में बच्चा दिखा, फिर पैर ब्रेक तक गया
+    - kyon: A sudden hazard demands action, but the response is not immediate. _[book]_ → Observation, thinking and acting take time. _[book]_ → The delay varies with the person and the situation. _[book]_
+    - example / jagah: A driver seeing a boy suddenly appear on the road.
+    - aage: A measurable delay must be included before discussing the subsequent braking.
+    - screen par: separate notice, think and press-brake events on a timeline
+    - is level ke liye: At approximately unchanged speed u, reaction distance is u t_r; this is distinct from braking distance.
+  - prerequisites: time interval; distinction between noticing a hazard and applying brakes
+- **p009-i5** · paragraph · process · both · exam high
+  - You can measure your reaction time by a simple experiment. Take a ruler and ask your friend to drop it vertically through the gap between your thumb and forefinger (Fig. 2.8). After you catch it, find the distance d travelled by the ruler.
+    - how: How is the ruler experiment performed? → A friend drops a vertical ruler through the gap between your thumb and forefinger. You catch it and measure how far it has fallen.
+    - when: When is the distance measured? → After catching the ruler, determine the distance it travelled before the catch.
+      - why: Why can distance replace a stopwatch measurement? → A ruler released from rest falls a distance related to elapsed time by free-fall kinematics. Its travel therefore provides an indirect measure of the response interval. _(outside the book)_
+      - how: How should the ruler reading be interpreted? → Record the initial alignment at the fingers and the alignment when caught; their difference is the fall distance. Release without a push and avoid anticipating the release. _(outside the book)_
+  - **khola (unpack):**
+    - distance d yaani छूटने से पकड़ने तक ruler जितना नीचे गया · image: उँगलियों के सामने ruler की दो markings का फर्क
+    - kyon: The response delay is too short to judge accurately by eye. _[standard]_ → Let the ruler fall during that delay and catch it. _[book]_ → Use its fall distance to infer the elapsed time. _[standard]_
+    - example / jagah: The thumb-and-forefinger setup in Fig. 2.8.
+    - aage: The measured distance becomes the input for the free-fall calculation.
+    - screen par: release, drop, catch and mark the travelled segment
+    - is level ke liye: A longer fall means a longer reaction time; release from rest is an essential assumption.
+  - prerequisites: free fall from rest; measuring a change in position
+- **p009-i6** · question · none · both · exam high
+  - In a particular case, d was found to be 21.0 cm. Estimate reaction time.
+    - what: What is given and what must be found? → The ruler falls 21.0 cm before being caught; the required quantity is the reaction time.
+    - how: How should the problem be started? → Convert 21.0 cm to 0.210 m, then use free fall from rest to find the elapsed time. _(outside the book)_
+  - prerequisites: centimetre-to-metre conversion; free-fall displacement equation
+- **p009-i7** · diagram · figure · image · exam medium
+  - A ruler is held vertically by a friend's hand near its upper end. Your hand is lower down, with thumb and forefinger on opposite sides of the ruler, ready to catch it after release. The ruler falls vertically through the finger gap; there are no drawn arrows.
+    - what: What does the photograph show? → It shows the arrangement for releasing a vertical ruler and catching it with the lower hand to measure reaction time.
+    - which: Which hand releases and which catches? → The upper friend's hand releases the ruler; the lower hand belonging to the participant catches it.
+      - why: Why is the ruler vertical? → A vertical release makes the measured travel correspond to the downward free-fall distance used in the calculation. _(outside the book)_
+  - **khola (unpack):**
+    - kyon: The response interval needs a visible record. _[standard]_ → The ruler passes through the fingers until the catch stops it. _[book]_
+    - example / jagah: Fig. 2.8.
+    - aage: The finger-level reading records the fall before the response.
+    - screen par: trace the ruler through the gap
+  - prerequisites: gravity acts downward; ruler experiment procedure
+- **p009-i8** · diagram_label · figure · both · exam low
+  - Friend's hand — the upper hand holding and releasing the ruler.
+    - what: What does this label identify? → The friend's hand holding the upper part of the ruler.
+    - which: Which role does this hand have? → It releases the ruler rather than making the measured catch.
+      - how: How should release occur for the assumed motion? → Let go without pushing so the initial velocity is approximately zero. _(outside the book)_
+  - **khola (unpack):**
+    - kyon: The participant must react to an external release. _[standard]_ → The friend's upper hand supplies that release. _[book]_
+    - example / jagah: Upper hand in Fig. 2.8.
+    - aage: Release starts the measured fall.
+    - screen par: open the upper fingers
+  - prerequisites: release from rest
+- **p009-i9** · diagram_label · figure · both · exam low
+  - Ruler — the vertical marked strip between the two hands.
+    - what: What object is labelled Ruler? → The vertical marked strip that is released and caught.
+    - which: Which measurement does it provide? → Its travel before the catch gives the distance d.
+      - how: How do its markings help? → They allow the difference between the initial and final finger-level positions to be read as a length. _(outside the book)_
+  - **khola (unpack):**
+    - kyon: The fall distance must be measured. _[book]_ → A marked ruler provides a readable length scale. _[standard]_
+    - example / jagah: Vertical strip in Fig. 2.8.
+    - aage: Distance can be converted into a time estimate.
+    - screen par: highlight two scale readings
+  - prerequisites: reading a length scale
+- **p009-i10** · diagram_label · figure · image · exam low
+  - Your hand — the lower hand whose thumb and forefinger catch the falling ruler.
+    - what: What does Your hand identify? → The lower participant's hand positioned around the ruler.
+    - which: Which fingers are used? → The thumb and forefinger form the gap through which the ruler falls.
+      - how: How does this hand end the interval? → Closing the fingers catches the ruler, ending its free-fall interval in the idealised measurement. _(outside the book)_
+  - **khola (unpack):**
+    - kyon: The participant must respond after release. _[standard]_ → The lower fingers close to catch the ruler. _[book]_
+    - example / jagah: Lower hand in Fig. 2.8.
+    - aage: The catch supplies the endpoint of the measurement.
+    - screen par: close thumb and forefinger
+  - prerequisites: reaction-time experiment
+- **p009-i11** · caption · none · both
+  - Fig. 2.8 Measuring the reaction time.
+- **p009-i12** · equation · facts_numbers · both · exam high
+  - Answer The ruler drops under free fall. Therefore, v₀ = 0, and a = −g = −9.8 m s⁻². The distance travelled d and the reaction time t_r are related by d = ½gt_r². Or, t_r = √(2d/g) s
+    - what: What do the symbols mean? → v₀ is initial velocity in m/s, a is signed acceleration in m/s², g is the positive magnitude of gravitational acceleration in m/s², d is distance fallen in metres, and t_r is reaction time in seconds. _(outside the book)_
+    - evidence: What initial conditions and value of gravity are stated? → The ruler is in free fall with v₀ = 0 and a = −g = −9.8 m s⁻²; the printed relation is d = ½gt_r².
+      - why: Why is d positive even though acceleration is negative? → With upward positive, displacement is −d and acceleration is −g. Substitution in Δy = v₀t + ½at² gives −d = −½gt², hence d = ½gt². _(outside the book)_
+        - how: How is the reaction-time formula obtained and checked? → Rearrange to t_r² = 2d/g and take the positive root because elapsed time is positive. The units of √(d/g) are √(m/(m s⁻²)) = s. _(outside the book)_
+  - **khola (unpack):**
+    - free fall yaani हवा का असर छोड़कर सिर्फ gravity से गिरना · image: हाथ से छोड़ा ruler नीचे गिरता है
+    - g yaani gravity से acceleration की positive मात्रा · image: गिरती चीज़ हर पल और तेज़ होती जाती है
+    - kyon: We know the fall distance but need its duration. _[book]_ → Release from rest gives the free-fall relation d = ½gt_r². _[book]_ → Rearrange and choose the positive time root. _[standard]_
+    - example / jagah: The falling ruler before it is caught.
+    - aage: A length measurement yields an estimate of reaction time.
+    - screen par: assign the axis, substitute signs, cancel negatives and isolate time
+    - is level ke liye: The printed trailing s indicates seconds when numerical SI values are inserted; √(2d/g) already has time dimensions.
+  - prerequisites: displacement under constant acceleration; signed displacement versus distance; square roots; SI units
+- **p009-i13** · equation · facts_numbers · both · exam high
+  - Given d = 21.0 cm and g = 9.8 m s⁻² the reaction time is t_r = √((2 × 0.21)/9.8) s ≅ 0.2 s.
+    - what: What is the estimated reaction time? → The page obtains approximately 0.2 s for a fall distance of 21.0 cm.
+    - evidence: Which substitution produces the answer? → The displayed calculation is √((2 × 0.21)/9.8) seconds.
+      - how: How is the numerical calculation carried out? → Convert 21.0 cm to 0.210 m. Then 2d/g = 0.42/9.8 ≈ 0.04286 s² and its square root is about 0.207 s, consistent with the stated estimate 0.2 s. _(outside the book)_
+      - why: Why must centimetres be converted? → The given g uses metres. Inserting 21 instead of 0.21 makes the quantity under the root 100 times too large and the calculated time 10 times too large. _(outside the book)_
+  - **khola (unpack):**
+    - kyon: The measured distance is in centimetres while g is in SI units. _[book]_ → Convert to metres before taking the square root. _[standard]_ → The result estimates the response interval as about 0.2 s. _[book]_
+    - example / jagah: Example 2.7: 21.0 cm ruler fall.
+    - aage: The short human response delay becomes quantitatively measurable.
+    - screen par: convert centimetres, substitute and take the square root
+    - is level ke liye: For fixed g, t_r is proportional to √d, not d.
+  - prerequisites: t_r = √(2d/g); centimetre-to-metre conversion; square-root evaluation
+- **p009-i14** · heading · none · both
+  - SUMMARY
+- **p009-i15** · list_point · definition · both · exam high
+  - 1. An object is said to be in motion if its position changes with time. The position of the object can be specified with reference to a conveniently chosen origin. For motion in a straight line, position to the right of the origin is taken as positive and to the left as negative.
+    - what: What is needed to decide whether an object is moving? → Track whether its position changes with time, specifying position relative to a conveniently chosen origin.
+    - evidence: What sign convention is stated? → For straight-line motion, positions right of the origin are positive and positions left of it are negative.
+      - why: Why does a negative position not imply negative velocity? → Position tells which side of the origin the object occupies; velocity tells how position changes. An object left of the origin can move either right or left. _(outside the book)_
+      - how: How does choosing an origin help? → It assigns a definite coordinate to each location so positions at different times can be compared using the same reference. _(outside the book)_
+  - **khola (unpack):**
+    - origin yaani वह चुनी हुई जगह जहाँ position को zero मानते हैं · image: सीधी सड़क पर एक गेट को zero मानना
+    - motion yaani समय के साथ position बदलना · image: गेट से दूर जाती साइकिल
+    - kyon: To describe a changing location, first choose a reference position. _[standard]_ → Assign signs to the two sides of that origin. _[book]_ → Compare positions over time to identify motion. _[book]_
+    - example / jagah: A straight road with a gate chosen as the origin.
+    - aage: Signed coordinates prepare the student to calculate displacement and velocity.
+    - screen par: anchor zero and track a moving dot
+    - is level ke liye: The right-positive choice is a convention; consistent use matters.
+  - prerequisites: number line; positive and negative coordinates; time
+- **p009-i16** · paragraph · facts_numbers · both · exam high
+  - The average speed of an object is greater or equal to the magnitude of the average velocity over a given time interval.
+    - what: What inequality relates average speed and average velocity? → Over the same interval, average speed is at least the magnitude of average velocity.
+    - evidence: What mathematical property supports the statement? → Distance travelled is at least the magnitude of displacement. Dividing both by the same positive elapsed time gives the stated inequality. _(outside the book)_
+      - why: Why can the two averages differ? → After a reversal, distance counts both outward and return travel, whereas displacement counts only the net change in position. _(outside the book)_
+      - exception: When is equality obtained? → In straight-line motion without reversing direction, distance equals the magnitude of displacement, so the two averages are equal. Rest throughout also gives equality at zero. _(outside the book)_
+  - **khola (unpack):**
+    - magnitude yaani direction का sign छोड़कर मात्रा · image: −3 m/s की मात्रा 3 m/s
+    - kyon: A return journey can have substantial travel but little net position change. _[standard]_ → Distance is at least displacement magnitude. _[standard]_ → Division by the same elapsed time preserves that inequality. _[standard]_
+    - example / jagah: A walk away from home and back home.
+    - aage: A round trip can have zero average velocity and nonzero average speed.
+    - screen par: trace the whole path and overlay the endpoint displacement
+    - is level ke liye: Do not confuse |average velocity| with average speed or average of velocity magnitudes.
+  - prerequisites: distance versus displacement; average speed; average velocity
+- **p009-i17** · definition · definition · both · exam high
+  - 2. Instantaneous velocity or simply velocity is defined as the limit of the average velocity as the time interval Δt becomes infinitesimally small :
+    - what: What question does instantaneous velocity answer? → It specifies velocity at a particular instant rather than an average over a finite interval. _(outside the book)_
+    - evidence: How does the page define this quantity? → It takes the limit of average velocity as the time interval becomes infinitesimally small.
+      - how: How should the limiting operation be understood? → Calculate Δx/Δt over successively smaller nonzero intervals near the chosen instant and identify the value approached, where the limit exists. Do not substitute Δt = 0 directly. _(outside the book)_
+  - **khola (unpack):**
+    - Instantaneous velocity yaani किसी एक पल पर position बदलने की दर और direction · image: चलती कार के किसी एक पल की चाल और जाने की दिशा
+    - infinitesimally small yaani छोटा करते-करते zero के जितना चाहें पास · image: वीडियो में दो frames के बीच का समय और छोटा करना
+    - kyon: A long-interval average may hide changes within the interval. _[standard]_ → Shrink the interval around the instant of interest. _[standard]_ → The limiting average velocity defines instantaneous velocity. _[book]_
+    - example / jagah: Selecting one instant in a changing straight-line journey.
+    - aage: Velocity can be written as a derivative and read from a tangent.
+    - screen par: shrink the time window around an instant
+    - is level ke liye: Instantaneous speed is |v|, while velocity retains its sign.
+  - prerequisites: average velocity as Δx/Δt; idea of a limit
+- **p009-i18** · equation · facts_numbers · both · exam high
+  - v = lim_(Δt→0) v̄ = lim_(Δt→0) Δx/Δt = dx/dt
+    - what: What does each symbol represent? → v is instantaneous velocity and v̄ is interval-average velocity, both in m/s. x is position and Δx its change, in metres; t is time and Δt its interval, in seconds. dx/dt denotes the derivative of position with respect to time. _(outside the book)_
+    - evidence: Which equivalent forms are displayed? → The equation equates instantaneous velocity with the limit of average velocity, the limit of Δx/Δt, and dx/dt.
+      - how: How is the equation used when position is a function of time? → Differentiate x(t) with respect to t, then evaluate the resulting velocity function at the required time. _(outside the book)_
+  - **khola (unpack):**
+    - dx/dt yaani time के साथ position बदलने की उस पल की दर · image: position के graph पर एक जगह का ढलान
+    - kyon: We need a computable expression for velocity at an instant. _[standard]_ → The limit of the displacement-to-time ratio is the derivative dx/dt. _[book]_
+    - example / jagah: Any differentiable position–time relation for straight-line motion.
+    - aage: A given position function can be converted to a velocity function.
+    - screen par: connect the finite ratio to derivative notation
+    - is level ke liye: The derivative has units m/s and may be positive, negative or zero.
+  - prerequisites: instantaneous velocity definition; derivative notation
+- **p009-i19** · paragraph · facts_numbers · both · exam high
+  - The velocity at a particular instant is equal to the slope of the tangent drawn on position-time graph at that instant.
+    - what: How is instantaneous velocity read from a position-time graph? → It is the slope of the tangent at the point corresponding to the required instant.
+    - evidence: Which relation explains this graphical rule? → The derivative dx/dt is the tangent slope of x plotted against t, and the preceding displayed equation identifies that derivative with velocity. _(outside the book)_
+      - how: How does an average-velocity slope become the tangent slope? → A secant through two nearby points has slope Δx/Δt. As the second point approaches the first on a smooth curve, the secant approaches the tangent and its slope approaches instantaneous velocity. _(outside the book)_
+      - why: Why is the graph's height not the velocity? → Height gives position. Velocity is determined by local steepness: an upward tangent means positive velocity, a downward tangent negative velocity, and a horizontal tangent zero velocity. _(outside the book)_
+  - **khola (unpack):**
+    - tangent yaani curve की किसी जगह उसी local direction में खींची सीधी line · image: मुड़ी सड़क पर किसी जगह आगे जाने की सीधी दिशा
+    - slope yaani horizontal बदलाव के मुकाबले vertical बदलाव · image: चढ़ाई कितनी तेज़ ऊपर जाती है
+    - kyon: A graph should reveal motion at a chosen instant, not just position. _[standard]_ → Shrink the secant interval so its slope approaches a tangent slope. _[standard]_ → That tangent slope gives instantaneous velocity. _[book]_
+    - example / jagah: A smooth position-time graph with time horizontal and position vertical.
+    - aage: The direction and magnitude of velocity can be inferred locally from the graph.
+    - screen par: slide a secant endpoint into the tangent point
+    - is level ke liye: Compute rise/run with axis units; apparent angle alone depends on graph scaling.
+  - prerequisites: position-time graph axes; slope as rise divided by run; secant and tangent; velocity as dx/dt
+
+## Page 10 · passed after 1 round(s)
+
+Average and instantaneous acceleration, slope and area interpretations of velocity-time graphs, graph shapes for uniform motion and uniform acceleration, the three constant-acceleration equations and their initial-position convention, followed by a table of path length, displacement and velocity.
+
+- **p010-i1** · definition · definition · both · exam high
+  - 3. Average acceleration is the change in velocity divided by the time interval during which the change occurs: ā = Δv/Δt.
+    - what: If a vehicle's velocity changes during a journey, what describes its overall rate of change? → Average acceleration is the velocity change divided by the time taken for that change: ā = Δv/Δt.
+    - evidence: Which quantities enter this definition? → The numerator is Δv, the change in velocity, and the denominator is Δt, the time interval.
+      - why: Why divide by the elapsed time instead of reporting only the velocity change? → The same velocity change can occur quickly or slowly. Dividing by the elapsed time measures change per second; Δv = v₂ − v₁ has unit m s⁻¹, Δt = t₂ − t₁ has unit s, and ā has unit m s⁻². A positive elapsed time means the sign of average acceleration follows the signed velocity change. _(outside the book)_
+      - how: Does one average acceleration reveal every detail within the interval? → No. Different patterns of velocity change can have the same starting and ending velocities and hence the same average acceleration. The average need not equal acceleration at each instant. _(outside the book)_
+  - **khola (unpack):**
+    - Average acceleration yaani पूरे time interval में velocity कितनी बदली, उसे लगे समय से भाग देना · image: गाड़ी की शुरुआत और अंत की velocity देखकर बीच के पूरे समय का औसत बदलाव निकालना
+    - Δ yaani अंत की value में से शुरुआत की value घटाने का निशान · image: दो meter readings का फर्क
+    - kyon: A velocity change alone does not tell us how quickly it occurred. _[standard]_ → Divide that change by its time interval to obtain average acceleration. _[book]_
+    - example / jagah: Illustrative example: velocity changes from 2 to 8 m s⁻¹ in 3 s, giving ā = 2 m s⁻².
+    - aage: To describe acceleration at a particular instant, the interval must be made progressively smaller.
+    - screen par: Mark two velocity readings and divide their difference by the time separation.
+    - is level ke liye: An overbar denotes an average; zero average acceleration does not require zero acceleration throughout the interval.
+  - prerequisites: Signed velocity in one dimension; Change as final value minus initial value; Elapsed time
+- **p010-i2** · definition · definition · both · exam high
+  - 4. Instantaneous acceleration is defined as the limit of the average acceleration as the time interval Δt goes to zero: a = lim(Δt→0) ā = lim(Δt→0) Δv/Δt = dv/dt.
+    - what: How can acceleration be specified at one instant rather than across a whole interval? → Instantaneous acceleration is the limiting value of average acceleration as Δt tends to zero, written a = dv/dt.
+    - evidence: What notation expresses the transition from average to instantaneous acceleration? → The page writes a = lim(Δt→0) ā = lim(Δt→0) Δv/Δt = dv/dt.
+      - how: Why is taking a limit different from directly setting Δt equal to zero? → Each average uses a nonzero interval. We examine the value approached as the interval shrinks; directly dividing by zero is undefined. The derivative dv/dt describes the local rate when this limit exists. _(outside the book)_
+      - what: What are the symbols and units in the derivative? → v is instantaneous velocity in m s⁻¹, t is time in s, and a is instantaneous acceleration in m s⁻². The differential notation dv/dt denotes a derivative, not an ordinary quotient obtained by setting both changes to zero. _(outside the book)_
+  - **khola (unpack):**
+    - Instantaneous acceleration yaani किसी एक पल पर velocity बदलने की दर · image: गाड़ी के सफर के एक चुने हुए पल को रोककर देखना
+    - limit yaani अंतर छोटा करते जाने पर जिस value के पास पहुँचते हैं · image: दो पास आते निशानों के बीच का gap लगातार घटाना
+    - kyon: An interval average can hide how acceleration varies within it. _[standard]_ → Shrink the interval around the chosen time to obtain the limiting rate dv/dt. _[book]_
+    - example / jagah: Illustrative example: if v(t) = (3 m s⁻²)t, then dv/dt = 3 m s⁻².
+    - aage: The derivative becomes the tangent slope on a velocity-time graph.
+    - screen par: Shrink a secant interval until its line approaches a tangent.
+    - is level ke liye: Distinguish a limiting operation from division by zero; retain the sign of the derivative.
+  - prerequisites: Average acceleration; A limit as an interval shrinks; Velocity as a function of time
+- **p010-i3** · paragraph · facts_numbers · both · exam high
+  - The acceleration of an object at a particular time is the slope of the velocity-time graph at that instant of time.
+    - what: What graph feature tells us acceleration at a chosen time? → The slope of the velocity-time graph at that instant gives acceleration.
+    - evidence: How does the derivative definition support this graph reading? → A tangent slope on a graph of v against t is dv/dt, which is the instantaneous acceleration. _(outside the book)_
+      - how: How should a student read a curved velocity-time graph? → Draw the tangent at the chosen time, take the change in velocity between two points on that tangent and divide by their time separation. A rising tangent gives positive acceleration, a falling tangent negative acceleration, and a horizontal tangent zero acceleration. _(outside the book)_
+  - **khola (unpack):**
+    - slope yaani time में बदलाव के मुकाबले velocity कितनी ऊपर या नीचे जाती है · image: चढ़ती सड़क की ढलान जैसी रेखा का झुकाव
+    - kyon: A graph's height gives velocity but not its rate of change. _[standard]_ → Its local slope measures dv/dt and therefore acceleration. _[book]_
+    - example / jagah: A velocity-time line below the time axis but rising towards it has negative velocity and positive acceleration.
+    - aage: Acceleration must be read from slope, independently of whether the curve lies above or below the time axis.
+    - screen par: Place a tangent and reveal its rise-over-run triangle.
+    - is level ke liye: Check axis scales and units; visual steepness alone is insufficient when scales differ.
+  - prerequisites: Instantaneous acceleration as dv/dt; Slope as vertical change divided by horizontal change; Tangent to a curve
+- **p010-i4** · paragraph · comparison · both · exam high
+  - For uniform motion, acceleration is zero and the x-t graph is a straight line inclined to the time axis and the v-t graph is a straight line parallel to the time axis. For motion with uniform acceleration, x-t graph is a parabola while the v-t graph is a straight line inclined to the time axis.
+    - compare: How do uniform motion and uniformly accelerated motion appear on the two graphs? → For uniform motion the page gives zero acceleration, an inclined straight x-t line and a v-t line parallel to the time axis. For uniform acceleration it gives a parabolic x-t graph and an inclined straight v-t line.
+    - difference: What changes physically between these two cases? → In uniform motion velocity remains constant. With constant nonzero acceleration, velocity changes by equal amounts in equal time intervals, so the slope of the position-time graph changes steadily. _(outside the book)_
+      - why: Why do linear and quadratic graphs arise? → Constant velocity gives x = x₀ + vt, which is linear in t. Constant acceleration gives v = v₀ + at, linear in t, and x = x₀ + v₀t + ½at², quadratic in t when a is nonzero. _(outside the book)_
+      - exception: What special cases qualify the stated graph shapes? → If constant velocity is zero, the x-t line is horizontal. If constant acceleration is zero, the quadratic term vanishes, so the x-t graph is a straight line and the v-t line is horizontal. Negative constant acceleration gives a downward-curving position-time parabola. _(outside the book)_
+  - **khola (unpack):**
+    - uniform motion yaani बराबर समय में बराबर displacement, यानी velocity एक जैसी रहती है · image: सीधी सड़क पर एक जैसी velocity से चलती गाड़ी
+    - uniform acceleration yaani बराबर समय में velocity का बराबर बदलाव · image: हर अगले second में velocity उतनी ही बढ़ने की कल्पना
+    - parabola yaani ऐसा मुड़ा हुआ graph जिसमें position के formula में time का square आता है · image: सीधी ruler line की जगह कटोरे जैसा मुड़ा निशान
+    - kyon: To recognise motion from a graph, first ask whether velocity stays fixed or changes steadily. _[standard]_ → Fixed velocity produces a straight position-time line and a horizontal velocity-time line. _[book]_ → Constant nonzero acceleration produces a linear velocity-time relation and a quadratic position-time relation. _[standard]_
+    - example / jagah: Compare an idealised constant-velocity car with one whose velocity increases equally each second.
+    - aage: Graph shape provides a quick test of whether constant-acceleration equations are appropriate.
+    - screen par: Build paired x-t and v-t graphs while changing one acceleration setting.
+    - is level ke liye: A horizontal x-t graph means rest; a horizontal v-t graph can represent motion at a nonzero constant velocity.
+  - prerequisites: Position-time and velocity-time axes; Constant velocity; Constant acceleration; Linear and quadratic functions
+- **p010-i5** · list_point · facts_numbers · both · exam high
+  - 5. The area under the velocity-time curve between times t₁ and t₂ is equal to the displacement of the object during that interval of time.
+    - what: How can displacement be recovered when a velocity-time graph is supplied? → Use the area under the velocity-time curve between the specified times t₁ and t₂.
+    - evidence: Why does the area have the correct units and meaning? → Over a very short interval, displacement is approximately vΔt, the area of a thin strip. Adding the strips and taking the limit gives x(t₂) − x(t₁) = ∫ from t₁ to t₂ v(t)dt. Velocity in m s⁻¹ multiplied by time in s gives displacement in m. _(outside the book)_
+      - how: How must areas below the time axis be handled? → They count negatively for displacement. The total signed area gives net displacement, whereas adding the magnitudes of areas gives distance travelled. _(outside the book)_
+  - **khola (unpack):**
+    - area under the velocity-time curve yaani चुने हुए समयों के बीच graph और time axis के बीच का signed area · image: graph के नीचे पतली-पतली पट्टियाँ भरकर जोड़ना
+    - kyon: Velocity may vary, so one fixed v multiplied by the whole time may fail. _[standard]_ → Each thin time strip contributes approximately vΔt displacement. _[standard]_ → Adding signed strips gives the displacement over the interval. _[standard]_
+    - example / jagah: Illustrative example: +2 m s⁻¹ for 3 s and −2 m s⁻¹ for 3 s gives displacement 0 m but distance 12 m.
+    - aage: The area rule works beyond constant acceleration and must preserve direction.
+    - screen par: Shade above-axis areas positively and below-axis areas negatively, then add them.
+    - is level ke liye: t₁ and t₂ are the initial and final times in seconds; displacement is measured in metres.
+  - prerequisites: Signed velocity; Displacement versus distance; Area of rectangles and triangles
+- **p010-i6** · list_point · facts_numbers · both · exam high
+  - 6. For objects in uniformly accelerated rectilinear motion, the five quantities, displacement x, time taken t, initial velocity v₀, final velocity v and acceleration a are related by a set of simple equations called kinematic equations of motion:
+    - what: What quantities must be related to solve straight-line constant-acceleration problems? → The page names displacement x, elapsed time t, initial velocity v₀, final velocity v and acceleration a.
+    - evidence: What restriction accompanies these equations? → They are stated for uniformly accelerated rectilinear motion.
+      - why: Why check that restriction before substituting numbers? → The equations use one constant acceleration throughout the chosen interval and a consistent straight-line coordinate. If acceleration varies, these forms cannot generally be used with an arbitrary instantaneous acceleration. _(outside the book)_
+      - how: How should the symbols and signs be set up? → Choose a positive axis first. Displacement x is in m, time t in s, v₀ and v in m s⁻¹, and a in m s⁻². The signed velocities and acceleration refer to that same axis. _(outside the book)_
+  - **khola (unpack):**
+    - rectilinear motion yaani एक सीधी line पर चलना · image: सीधे track पर चलती trolley
+    - kinematic equations of motion yaani motion की quantities को जोड़ने वाले formulas · image: पाँच readings में से कुछ पता हों तो बाकी निकालने का औज़ार
+    - kyon: A motion problem often supplies only some of the five quantities. _[standard]_ → For constant-acceleration straight-line motion, kinematic equations connect them. _[book]_
+    - example / jagah: An idealised trolley moving along a straight track with constant acceleration.
+    - aage: Select an equation that contains the required unknown and avoids an unavailable quantity.
+    - screen par: Highlight known quantities and select the matching relation.
+    - is level ke liye: Negative acceleration does not by itself mean slowing down; compare its sign with velocity.
+  - prerequisites: Straight-line coordinate axis; Signed displacement and velocity; Constant acceleration
+- **p010-i7** · equation · facts_numbers · both · exam high
+  - v = v₀ + at
+    - what: How is final velocity found after a time t at constant acceleration? → Add at to the initial velocity: v = v₀ + at.
+    - evidence: How can this relation be checked from acceleration? → For constant acceleration, a = (v − v₀)/t, so rearranging gives v = v₀ + at. _(outside the book)_
+      - how: What does the term at represent, including its units? → It is the signed velocity change. Acceleration a in m s⁻² multiplied by elapsed time t in s gives m s⁻¹, the same unit as initial velocity v₀ and final velocity v. _(outside the book)_
+  - **khola (unpack):**
+    - initial velocity v₀ yaani चुने हुए time interval की शुरुआत की velocity · image: stopwatch चालू करते समय की velocity reading
+    - kyon: We need velocity after a known time without finding displacement. _[standard]_ → Constant acceleration contributes velocity change at, added to v₀. _[standard]_
+    - example / jagah: Illustrative example: v₀ = 4 m s⁻¹, a = 2 m s⁻² and t = 3 s give v = 10 m s⁻¹.
+    - aage: The velocity-time graph is a line with intercept v₀ and slope a.
+    - screen par: Start at v₀ and add the signed velocity increment at.
+    - is level ke liye: The equation remains valid through a reversal if acceleration remains constant.
+  - prerequisites: Constant acceleration; Average acceleration formula; Signed velocity
+- **p010-i8** · equation · facts_numbers · both · exam high
+  - x = v₀t + ½at²
+    - what: How can displacement be calculated without knowing final velocity? → For the stated uniformly accelerated motion, x = v₀t + ½at², with the page taking initial position as zero.
+    - evidence: How does the velocity-time area explain the two terms? → The area under v = v₀ + at from 0 to t separates into v₀t and ½(at)t. Their signed sum gives displacement. _(outside the book)_
+      - how: What do the symbols and units mean here? → x is displacement in m under the zero-initial-position convention, v₀ is initial velocity in m s⁻¹, t is elapsed time in s, and a is constant acceleration in m s⁻². Both v₀t and at² have unit m; ½ is dimensionless. _(outside the book)_
+  - **khola (unpack):**
+    - ½at² yaani acceleration की वजह से displacement में जुड़ने वाला signed हिस्सा · image: velocity-time graph में बढ़ती या घटती velocity का triangular हिस्सा
+    - kyon: Initial velocity alone does not account for displacement when velocity changes. _[standard]_ → Add the signed triangular velocity-time area ½at² to the rectangle v₀t. _[standard]_
+    - example / jagah: Illustrative example: v₀ = 4 m s⁻¹, a = 2 m s⁻² and t = 3 s give x = 12 + 9 = 21 m.
+    - aage: The t² term explains the parabolic position-time graph for nonzero constant acceleration.
+    - screen par: Split a velocity-time area into a rectangle and a signed triangle.
+    - is level ke liye: If v₀ = 0, displacement is proportional to t²; do not assume this when initial velocity is nonzero.
+  - prerequisites: Constant-acceleration velocity-time line; Area of a rectangle and triangle; Signed displacement
+- **p010-i9** · equation · facts_numbers · both · exam high
+  - v² = v₀² + 2ax
+    - what: Which relation connects velocity and displacement without elapsed time? → For uniformly accelerated rectilinear motion, v² = v₀² + 2ax under the stated initial-position convention.
+    - evidence: How can this equation be obtained from the other two? → Eliminate t between v = v₀ + at and x = v₀t + ½at² to obtain v² − v₀² = 2ax. _(outside the book)_
+      - how: How should units and the square-root ambiguity be handled? → v and v₀ are velocities in m s⁻¹, a is acceleration in m s⁻² and x is displacement in m. Every term has unit m² s⁻². Solving for v² gives speed magnitude after taking a square root; the sign of velocity must be chosen from the physical direction, not assumed positive. _(outside the book)_
+  - **khola (unpack):**
+    - v² yaani velocity की value का square; इससे अकेले direction नहीं पता चलती · image: +3 और −3 दोनों का square 9 होना
+    - kyon: Some motion problems give displacement but no elapsed time. _[standard]_ → Eliminate time to connect the squared velocities with 2ax. _[standard]_
+    - example / jagah: Illustrative example: with v₀ = 4 m s⁻¹, a = 2 m s⁻² and x = 21 m, v² = 100 m² s⁻².
+    - aage: Direction information must be supplied separately when recovering velocity from its square.
+    - screen par: Eliminate the time symbol and display both square-root signs.
+    - is level ke liye: For constant braking acceleration, set v = 0 and use a signed displacement consistent with the chosen axis.
+  - prerequisites: The first two constant-acceleration equations; Eliminating an unknown; Signed displacement; Square roots
+- **p010-i10** · paragraph · facts_numbers · both · exam high
+  - if the position of the object at time t = 0 is 0. If the particle starts at x = x₀, x in above equations is replaced by (x − x₀).
+    - what: What initial-position convention is used in the printed equations? → The initial position at t = 0 is taken as zero. If the particle starts at x₀, replace x by x − x₀.
+    - evidence: What are the position equations for a nonzero initial position? → They become x − x₀ = v₀t + ½at² and v² = v₀² + 2a(x − x₀). The equation v = v₀ + at is unchanged because it contains no position. _(outside the book)_
+      - why: Why must displacement be distinguished from the coordinate x? → Motion during the interval depends on the difference between final and initial coordinates, not on where the origin was placed. x and x₀ are positions in m, x − x₀ is displacement in m, and t = 0 marks the chosen initial instant in seconds. _(outside the book)_
+  - **khola (unpack):**
+    - x₀ yaani शुरुआत में object की position · image: सड़क के 10 m mark पर खड़ी trolley से stopwatch शुरू करना
+    - kyon: A particle need not begin at the coordinate origin. _[standard]_ → Subtract its starting position to obtain displacement. _[standard]_ → Replace x in the printed position-dependent equations by x − x₀. _[book]_
+    - example / jagah: Illustrative example: starting at 10 m and moving by +21 m gives final position 31 m.
+    - aage: Changing the coordinate origin changes positions but not displacement, velocity or acceleration.
+    - screen par: Shift the origin while keeping the start-to-finish arrow unchanged.
+    - is level ke liye: Keep the distinction between the summary's displacement notation x and the general position coordinate x.
+  - prerequisites: Coordinate origin; Initial and final positions; Displacement as position difference
+- **p010-i11** · table · figure · both
+  - Table columns: Physical quantity | Symbol | Dimensions | Unit | Remarks. Visible entries: Path length; Displacement; Velocity, with (a) Average and (b) Instantaneous subrows. The table continues beyond the visible extract.
+- **p010-i12** · table_row · facts_numbers · both · exam high
+  - Physical quantity: Path length | Symbol: blank | Dimensions: [L] | Unit: m | Remarks: blank.
+    - what: What does path length measure? → It measures the total length of the route travelled, without cancellation when direction changes. _(outside the book)_
+    - evidence: What dimensions and unit are recorded for path length? → The row gives dimensions [L] and unit m; its symbol and remarks cells are blank.
+      - why: Why can path length differ from displacement despite having the same unit? → They both measure lengths, so their dimensions are the same. Path length adds all travelled portions, while displacement compares only endpoints; travelling out and back increases path length even when displacement returns to zero. _(outside the book)_
+  - **khola (unpack):**
+    - Path length yaani पूरे चले हुए रास्ते की कुल लंबाई · image: घर से दुकान जाकर वापस आने में दोनों तरफ का रास्ता जोड़ना
+    - [L] yaani quantity में length की dimension है · image: रास्ता कितना लंबा है, इसे metre वाली scale से नापना
+    - kyon: To count how much ground was covered, each travelled segment must contribute. _[standard]_ → Adding segment lengths gives path length, with dimension [L] and unit m. _[standard]_
+    - example / jagah: An illustrative 5 m outward trip followed by 5 m back has path length 10 m.
+    - aage: Direction reversals do not cancel path length.
+    - screen par: Trace the entire route and accumulate segment lengths.
+    - is level ke liye: Path length is nonnegative and at least as large as the magnitude of displacement.
+  - prerequisites: Length measurement; Route versus endpoints; SI metre
+- **p010-i13** · table_row · facts_numbers · both · exam high
+  - Physical quantity: Displacement | Symbol: Δx | Dimensions: [L] | Unit: m | Remarks: = x₂ − x₁. In one dimension, its sign indicates the direction.
+    - what: What determines displacement in this row? → Displacement is Δx = x₂ − x₁. Its sign indicates direction in one dimension.
+    - evidence: Which symbols, dimensions and unit does the row provide? → It gives the symbol Δx, dimensions [L], unit m and the endpoint difference x₂ − x₁.
+      - how: How is the direction interpreted from the subtraction? → x₁ is initial position and x₂ final position, both in metres. If x₂ is smaller than x₁, Δx is negative and points in the chosen negative direction; the sign does not mean a negative path length. _(outside the book)_
+  - **khola (unpack):**
+    - Displacement yaani शुरुआत से अंत तक position का signed बदलाव · image: शुरुआती और आखिरी निशान के बीच सीधा arrow
+    - kyon: To know the net position change, the travelled route is not required. _[standard]_ → Subtract the initial coordinate from the final coordinate. _[book]_ → Use the sign to identify direction along the chosen axis. _[book]_
+    - example / jagah: Illustrative example: x₁ = 7 m and x₂ = 2 m give Δx = −5 m.
+    - aage: Displacement supplies the numerator of average velocity and the signed area result for a velocity-time graph.
+    - screen par: Connect endpoints with a signed arrow.
+    - is level ke liye: A return to the starting position gives zero displacement even after a nonzero journey.
+  - prerequisites: Positive and negative directions on a line; Position coordinates; Final minus initial
+- **p010-i14** · table_row · facts_numbers · both · exam high
+  - Physical quantity: Velocity — (a) Average | Symbol: v̄ | Dimensions: [LT⁻¹] | Unit: m s⁻¹ | Remarks: = Δx/Δt. The velocity entry also states: In one dimension, its sign indicates the direction.
+    - what: What does average velocity measure over an interval? → The table gives v̄ = Δx/Δt, so it relates displacement to the corresponding elapsed time.
+    - evidence: What units and dimensions are printed for velocity? → The velocity entry gives dimensions [LT⁻¹] and unit m s⁻¹, and states that the sign indicates direction in one dimension.
+      - why: Why can average velocity be zero while average speed is nonzero? → A return trip can have zero displacement but a positive path length. Average velocity divides net displacement by elapsed time, whereas average speed divides path length by elapsed time. _(outside the book)_
+      - how: How do the formula's symbols and dimensions fit together? → v̄ is average velocity, Δx is displacement in m and Δt is elapsed time in s. Their quotient has dimensions length divided by time, [LT⁻¹], with L denoting length and T time. _(outside the book)_
+  - **khola (unpack):**
+    - Average velocity yaani पूरे समय में net displacement को लगे समय से भाग देना · image: घर से निकलकर वापस घर पहुँचने पर net position change शून्य होना
+    - kyon: A whole journey needs a net rate of position change. _[standard]_ → Divide displacement by elapsed time to obtain average velocity. _[book]_ → Using net displacement permits cancellation during a return trip. _[standard]_
+    - example / jagah: Illustrative example: a 10 s out-and-back trip ending at the start has average velocity 0 m s⁻¹.
+    - aage: Average velocity characterises an interval, not necessarily the velocity at every moment.
+    - screen par: Collapse the route into its net displacement arrow and divide by elapsed time.
+    - is level ke liye: The slope of a secant on an x-t graph gives average velocity.
+  - prerequisites: Displacement; Elapsed time; Path length versus displacement
+- **p010-i15** · table_row · facts_numbers · both · exam high
+  - Physical quantity: Velocity — (b) Instantaneous | Symbol: v | Dimensions: [LT⁻¹] (shared velocity cell) | Unit: m s⁻¹ (shared velocity cell) | Remarks: = lim(Δt→0) Δx/Δt = dx/dt. In one dimension, its sign indicates the direction.
+    - what: How is velocity at one particular instant defined? → The table writes v = lim(Δt→0) Δx/Δt = dx/dt.
+    - evidence: What else does the velocity entry specify? → It uses symbol v, dimensions [LT⁻¹] and unit m s⁻¹, with the sign indicating direction in one dimension.
+      - how: How does shrinking the interval produce an instantaneous value? → The average position-change rate Δx/Δt is evaluated over progressively smaller nonzero intervals. Its limit, where it exists, is the tangent slope dx/dt on the x-t graph. _(outside the book)_
+      - why: Why is this the natural prerequisite for instantaneous acceleration? → Instantaneous velocity is the time derivative of position x in metres, with t in seconds; acceleration is the time derivative of that velocity. Thus position change, velocity change and their graph slopes form a linked sequence. _(outside the book)_
+  - **khola (unpack):**
+    - Instantaneous velocity yaani एक चुने हुए पल पर position बदलने की signed दर · image: चलती गाड़ी के एक पल की motion reading, direction के साथ
+    - dx/dt yaani position का time के साथ उस पल का derivative · image: position-time curve पर एक जगह रखी tangent का झुकाव
+    - kyon: A journey's average can hide changes from moment to moment. _[standard]_ → Shrink the time interval in Δx/Δt to obtain dx/dt. _[book]_ → Differentiate this velocity again when acceleration is required. _[standard]_
+    - example / jagah: On a curved position-time graph, read velocity from the tangent at the chosen time, not from the coordinate height.
+    - aage: The same limit idea connects average velocity to instantaneous velocity and average acceleration to instantaneous acceleration.
+    - screen par: Slide two position-time points together until the secant approaches a tangent.
+    - is level ke liye: A zero tangent slope means instantaneous rest; it need not imply zero acceleration.
+  - prerequisites: Average velocity; Limit of a difference quotient; Position-time graph tangent
+
+## Page 11 · passed after 1 round(s)
+
+Speed has dimension [LT⁻¹] and unit m s⁻¹; acceleration has dimension [LT⁻²] and unit m s⁻². Signs depend on the axis convention, whereas speeding up depends on the relative directions of velocity and acceleration. Zero instantaneous velocity does not require zero acceleration. Differential definitions are general; the usual kinematic equations require constant acceleration.
+
+- **p011-i1** · table · figure · image
+  - Continued summary table with columns identifiable as quantity, symbol, dimensions, SI unit and definition/formula. The visible rows are Speed, with Average and Instantaneous subentries, and Acceleration, with Average and Instantaneous subentries. The acceleration row also states: In one dimension, its sign indicates the direction.
+- **p011-i2** · table_row · facts_numbers · both · exam high
+  - Quantity: Speed; (a) Average, (b) Instantaneous | Symbol: blank | Dimensions: [LT⁻¹] | SI unit: m s⁻¹ | Definition/formula: (a) Average = Path length / Time interval; (b) Instantaneous = dx/dt.
+    - what: What does the speed row specify? → Average speed is path length divided by time interval. The printed instantaneous entry is dx/dt. Both entries share the dimension [LT⁻¹] and SI unit m s⁻¹.
+    - evidence: Which visible cells establish the dimension and unit of speed? → The dimension cell contains [LT⁻¹], and the unit cell contains m s⁻¹ beside the Speed entry.
+      - how: How should the printed derivative be interpreted without confusing speed with velocity? → If x is signed position, dx/dt is instantaneous velocity and instantaneous speed is |dx/dt|. If the differentiated quantity is cumulative path length, its derivative gives speed directly. Here dx means an infinitesimal change in x and dt an infinitesimal time interval; x has unit m and t has unit s. _(outside the book)_
+      - why: Why is path length used for average speed rather than displacement? → Speed describes how much ground is covered, irrespective of direction. A return journey can have zero displacement while its travelled path length and average speed remain positive. _(outside the book)_
+  - **khola (unpack):**
+    - Average speed yaani पूरे सफर में चली कुल दूरी को लगे कुल समय से बाँटने पर मिली speed · image: घर से दुकान जाकर लौटने का पूरा रास्ता और पूरा समय
+    - Instantaneous speed yaani किसी एक पल पर कितनी तेज़ चल रहे हैं · image: स्कूटर के speedometer पर अभी दिखता अंक
+    - [LT⁻¹] yaani length को time से बाँटने वाला dimension · image: एक second में तय हुए metres
+    - kyon: A whole trip needs one measure of how rapidly distance was covered. _[standard]_ → Divide total path length by the time interval to obtain average speed. _[book]_ → For a single instant, use the local rate of path-length change, or the magnitude of the position derivative. _[standard]_
+    - example / jagah: A trip from home to a shop and back has non-zero path length even when the final displacement is zero.
+    - aage: Average speed remains sensitive to the full journey; instantaneous speed describes one instant.
+    - screen par: Trace the whole route, then zoom into a tiny time interval.
+    - is level ke liye: For signed x, teach speed = |dx/dt| explicitly; L denotes length and T denotes time, not particular units.
+  - prerequisites: Path length versus displacement; Length and time dimensions; Derivative as instantaneous rate of change
+- **p011-i3** · table_row · facts_numbers · both · exam high
+  - Quantity: Acceleration; (a) Average, (b) Instantaneous | Symbols: (a) ā, (b) a | Dimensions: [LT⁻²] | SI unit: m s⁻² | Definition/formula: (a) ā = Δv/Δt; (b) a = lim as Δt → 0 of Δv/Δt = dv/dt. In one dimension, its sign indicates the direction.
+    - what: What quantities and formulas appear in the acceleration row? → Average acceleration ā is Δv/Δt; instantaneous acceleration a is the limit of this ratio as Δt tends to zero, equal to dv/dt. The row gives dimension [LT⁻²], SI unit m s⁻² and the directional meaning of its sign in one dimension.
+    - evidence: What printed feature distinguishes an average from an instantaneous acceleration? → The average entry uses a finite-change ratio Δv/Δt, whereas the instantaneous entry explicitly takes the limit Δt → 0 and writes dv/dt.
+      - how: How do the symbols and units describe a measured change of velocity? → v is velocity in m s⁻¹; Δv is final minus initial velocity in the same units. t is time in s, and Δt is elapsed time in s. Dividing velocity change by time gives m s⁻². ā denotes an interval average and a the instantaneous value; dv/dt is the derivative of velocity with respect to time. _(outside the book)_
+      - why: Why does shrinking the interval give instantaneous rather than average acceleration? → A finite interval can contain different rates of velocity change. As the interval shrinks around an instant, the ratio approaches the local rate, provided the derivative exists. _(outside the book)_
+  - **khola (unpack):**
+    - Acceleration yaani velocity समय के साथ कितनी तेज़ बदल रही है · image: बस चलने लगती है तो उसकी velocity बदलती है
+    - Average acceleration yaani एक पूरे समय के हिस्से में velocity का कुल बदलाव, उस समय से बाँटा हुआ · image: बस की शुरू और अंत की velocity को घड़ी के समय से जोड़ना
+    - Instantaneous acceleration yaani एक खास पल पर velocity बदलने की दर · image: बस में किसी खास पल महसूस होने वाला तेज़ होने का असर
+    - kyon: Velocity may change differently at different instants, so distinguish an interval measure from a local measure. _[standard]_ → Use Δv/Δt for the interval and its zero-interval limit for the instant. _[book]_ → Since velocity already contains one inverse time, dividing again by time produces [LT⁻²]. _[standard]_
+    - example / jagah: A bus gaining velocity along a chosen straight road axis.
+    - aage: The derivative definition supports the later distinction between general motion and constant-acceleration formulas.
+    - screen par: Shrink an interval between two velocity readings.
+    - is level ke liye: The sign of Δv is not the sign of v; determine each separately before calculating acceleration.
+  - prerequisites: Signed velocity; Finite change as final minus initial; Limit and derivative; Positive direction of an axis
+- **p011-i4** · heading · none · both
+  - POINTS TO PONDER
+- **p011-i5** · list_point · cause_effect · both · exam high
+  - 1. The origin and the positive direction of an axis are a matter of choice. You should first specify this choice before you assign signs to quantities like displacement, velocity and acceleration.
+    - why: Why must an axis convention be declared before assigning signs? → The origin and positive direction can be chosen, so the book requires that choice to be specified before signs are attached to displacement, velocity or acceleration.
+    - how: How do origin choice and direction choice affect these quantities differently? → The origin sets zero position; shifting it by a fixed amount does not change displacement, velocity or acceleration. Reversing the positive direction reverses the signed components of these quantities without changing the motion. _(outside the book)_
+      - why: Why does reversing an axis not change whether an object is physically speeding up? → Both velocity and acceleration change signs together under axis reversal. Their relative directions, and the magnitude of velocity, remain unchanged. _(outside the book)_
+  - **khola (unpack):**
+    - Origin yaani जहाँ position को zero मानकर नापना शुरू करते हैं · image: सड़क पर किसी खम्भे को zero निशान मानना
+    - Positive direction yaani जिस तरफ को पहले से plus मानकर चुनते हैं · image: सीधी सड़क पर दाईं तरफ plus का तीर बनाना
+    - kyon: A minus sign is meaningless until a positive direction has been chosen. _[standard]_ → Specify the origin and positive direction before assigning signs. _[book]_ → Use the same convention throughout; a coordinate change changes the description, not the motion. _[standard]_
+    - example / jagah: Describe a ball rising with upward positive, then describe the same motion with downward positive.
+    - aage: Later claims about acceleration signs must be read relative to the declared axis.
+    - screen par: Place a zero marker and flip the positive-direction arrow.
+    - is level ke liye: A fixed origin shift leaves displacement unchanged; an axis reversal flips its sign.
+  - prerequisites: Position measured from an origin; Displacement; Velocity and acceleration as directed quantities
+- **p011-i6** · list_point · cause_effect · both · exam high
+  - 2. If a particle is speeding up, acceleration is in the direction of velocity; if its speed is decreasing, acceleration is in the direction opposite to that of the velocity. This statement is independent of the choice of the origin and the axis.
+    - why: Why should acceleration be compared with velocity rather than simply labelled positive or negative? → The book's test for speeding up is agreement between their directions; for decreasing speed it is opposition between their directions. This test is independent of the coordinate choice.
+      - how: How does acceleration in the same direction increase speed? → Over a sufficiently short interval, Δv is approximately aΔt. A change directed along the existing velocity increases its magnitude; a change directed against it reduces its magnitude until a possible stop or reversal. _(outside the book)_
+      - how: How can this rule be used as an exam sign test? → For non-zero velocity in one dimension, va > 0 means increasing speed and va < 0 means decreasing speed. This follows from d|v|/dt = va/|v|. The test must not be applied through division by |v| at v = 0. _(outside the book)_
+  - **khola (unpack):**
+    - Speeding up yaani चलने की तेज़ी बढ़ रही है, चाहे चलने की तरफ कोई भी हो · image: पीछे की तरफ चलती गाड़ी और तेज़ पीछे जाने लगे
+    - Opposite direction yaani जिस तरफ चल रहे हैं, उससे उलटी तरफ · image: दाएँ जाती गेंद पर बाएँ तरफ का बदलाव
+    - kyon: We need a test of speeding up that does not depend on which direction is called positive. _[standard]_ → Compare acceleration with velocity: aligned directions increase speed and opposed directions decrease it. _[book]_ → Reversing the axis changes both signs, leaving their agreement or opposition intact. _[standard]_
+    - example / jagah: A ball moving downward under gravity speeds up although its velocity and acceleration are both negative when upward is positive.
+    - aage: The sign of acceleration on its own cannot diagnose speeding up.
+    - screen par: Align or oppose the velocity and acceleration arrows.
+    - is level ke liye: Use va, not a alone, as the non-zero-velocity sign test; handle the instant of rest separately.
+  - prerequisites: Speed as magnitude of velocity; Acceleration as rate of change of velocity; Signed components along one axis
+- **p011-i7** · list_point · cause_effect · both · exam high
+  - 3. The sign of acceleration does not tell us whether the particle’s speed is increasing or decreasing. The sign of acceleration (as mentioned in point 3 [point 1]) depends on the choice of the positive direction of the axis. For example, if the vertically upward direction is chosen to be the positive direction of the axis, the acceleration due to gravity is negative. If a particle is falling under gravity, this acceleration, though negative, results in increase in speed. For a particle thrown upward, the same negative acceleration (of gravity) results in decrease in speed.
+    - why: Why is negative acceleration not synonymous with decreasing speed? → With upward chosen positive, gravity has negative acceleration. The page gives both outcomes under that same negative acceleration: a falling particle speeds up and an upward-thrown particle slows down.
+      - how: How do velocity signs distinguish these two cases? → Neglecting air resistance, write a = −g for upward positive, with g the positive magnitude of gravitational acceleration in m s⁻². On ascent v > 0, so v and a oppose each other; on descent v < 0, so they point together. _(outside the book)_
+      - how: How would choosing downward positive change the conclusion? → Gravity would then have a = +g. Rising velocity would be negative and falling velocity positive, so ascent would still slow down and descent would still speed up. Only the signed description changes. _(outside the book)_
+  - **khola (unpack):**
+    - Sign of acceleration yaani acceleration चुनी हुई plus तरफ है या उससे उलटी तरफ · image: ऊपर plus लिखने पर नीचे का तीर minus बनता है
+    - Acceleration due to gravity yaani gravity की वजह से velocity में आने वाला बदलाव · image: हाथ से छूटी गेंद नीचे गिरते हुए तेज़ होती है
+    - kyon: The claim 'negative means slowing' must explain both a rising and a falling ball. _[standard]_ → With upward positive, the same negative gravitational acceleration slows ascent but speeds descent. _[book]_ → The outcome changes because velocity reverses direction, not because gravity changes direction. _[standard]_
+    - example / jagah: Follow one vertically thrown ball up and then down, neglecting air resistance.
+    - aage: Separate a coordinate sign from a physical statement about increasing or decreasing speed.
+    - screen par: Keep the gravity arrow fixed while reversing the velocity arrow.
+    - is level ke liye: Use a = −g for upward positive; g itself denotes a positive magnitude, not a signed component.
+  - prerequisites: Positive-axis convention; Speed versus signed velocity; Gravity acts downward; Relative directions of velocity and acceleration
+- **p011-i8** · list_point · cause_effect · both · exam high
+  - 4. The zero velocity of a particle at any instant does not necessarily imply zero acceleration at that instant. A particle may be momentarily at rest and yet have non-zero acceleration. For example, a particle thrown up has zero velocity at its uppermost point but the acceleration at that instant continues to be the acceleration due to gravity.
+    - why: Why does the uppermost point disprove the claim that zero velocity requires zero acceleration? → At that point the upward-thrown particle has zero velocity, while its acceleration remains the acceleration due to gravity. The two quantities can therefore have different zero/non-zero status at the same instant.
+      - how: How can the rate of change of velocity be non-zero when velocity is zero? → A value and its rate of change are different. Just before the top the upward-positive velocity is positive; just after it is negative. It crosses zero while continuing to change, so its derivative need not vanish. _(outside the book)_
+      - why: Why should momentary rest not be confused with remaining at rest? → Momentary rest describes one instant. Remaining at rest over an interval requires velocity to stay zero throughout that interval. The ball turns around rather than remaining suspended. _(outside the book)_
+  - **khola (unpack):**
+    - Momentarily at rest yaani बस उस एक पल velocity zero है, आगे भी रुके रहना ज़रूरी नहीं · image: ऊपर फेंकी गेंद लौटने से ठीक पहले
+    - Uppermost point yaani गेंद ऊपर जाकर जिस सबसे ऊँची जगह से वापस लौटती है · image: हाथ से ऊपर फेंकी गेंद का सबसे ऊँचा पड़ाव
+    - kyon: At a turning point, ask whether being at rest also stops velocity from changing. _[standard]_ → The ball has zero velocity there but retains gravitational acceleration. _[book]_ → Velocity crosses zero rather than staying zero, so momentary rest is not sustained rest. _[standard]_
+    - example / jagah: The highest point of a vertically thrown ball.
+    - aage: A zero value of a quantity does not generally imply a zero derivative.
+    - screen par: Shrink the velocity arrow to zero while keeping the downward acceleration arrow.
+    - is level ke liye: On a velocity-time graph, the zero crossing can have a non-zero slope.
+  - prerequisites: Instantaneous velocity; Acceleration as derivative of velocity; Vertical motion under gravity
+- **p011-i9** · list_point · cause_effect · both · exam high
+  - 5. In the kinematic equations of motion [Eq. (2.9)], the various quantities are algebraic, i.e. they may be positive or negative. The equations are applicable in all situations (for one dimensional motion with constant acceleration) provided the values of different quantities are substituted in the equations with proper signs.
+    - how: How must the quantities in the kinematic equations be substituted? → They must be treated as algebraic quantities, with positive or negative values assigned consistently. The page restricts this statement to one-dimensional motion with constant acceleration.
+      - why: Why should a separate formula not be invented for slowing down or downward motion? → Signed velocity, displacement and acceleration already encode direction. Changing a physical direction is handled by changing the appropriate signed values, not by arbitrarily altering the equation. _(outside the book)_
+      - how: How does a vertical throw illustrate correct signed substitution? → With upward positive and negligible air resistance, use positive initial velocity and negative gravitational acceleration. Velocity later becomes zero and then negative; the same constant-acceleration description covers ascent and descent. _(outside the book)_
+  - **khola (unpack):**
+    - Algebraic yaani सिर्फ आकार नहीं, plus या minus sign के साथ लिया गया मान · image: एक ही सड़क पर दाईं चाल plus और बाईं चाल minus लिखना
+    - Constant acceleration yaani acceleration का आकार और तरफ पूरे चुने समय में न बदलें · image: हर बराबर समय में velocity में बराबर signed बदलाव
+    - kyon: One equation must describe motion in either direction without changing its form. _[standard]_ → Use algebraic quantities with proper signs for one-dimensional constant-acceleration motion. _[book]_ → A consistent axis convention carries the direction information into the calculation. _[standard]_
+    - example / jagah: An upward-thrown ball described with upward positive throughout its flight.
+    - aage: Correct signs are essential, but they do not remove the constant-acceleration restriction.
+    - screen par: Attach signed labels to each quantity before substitution.
+    - is level ke liye: Keep one convention for the entire calculation; displacement is signed, distance is not.
+  - prerequisites: Positive-axis convention; Signed displacement and velocity; Constant acceleration; Kinematic equations of motion
+- **p011-i10** · list_point · comparison · both · exam high
+  - 6. The definitions of instantaneous velocity and acceleration (Eqs. (2.1) and (2.3)) are exact and are always correct while the kinematic equations (Eq. (2.9)) are true only for motion in which the magnitude and the direction of acceleration are constant during the course of motion.
+    - compare: How does the validity of instantaneous definitions compare with that of the kinematic equations? → The page calls the instantaneous velocity and acceleration definitions exact and always correct. It limits the kinematic equations to motion with acceleration constant in both magnitude and direction.
+    - difference: What is the difference between a definition and a constant-acceleration result? → A derivative definition specifies a local rate of change without assuming that rate is constant. A constant-acceleration equation relates values over an interval by using an additional assumption about the whole interval. _(outside the book)_
+      - why: Why must both magnitude and direction of acceleration remain constant? → Acceleration is a directed quantity. Keeping its magnitude unchanged while its direction changes does not keep acceleration constant; the usual constant-acceleration derivation would no longer apply over that interval. _(outside the book)_
+      - how: How should the phrase 'always correct' be understood mathematically? → For motion described by differentiable position and velocity functions, the derivative definitions apply even when acceleration varies. At an idealised discontinuity, the relevant derivative may not exist at the discontinuity itself. _(outside the book)_
+  - **khola (unpack):**
+    - Exact yaani यहाँ rate की सही definition, constant acceleration मानकर बना shortcut नहीं · image: हर पल की चाल देखने और पूरे सफर को एक ही नियम से मान लेने का फर्क
+    - Magnitude and direction yaani कितना बड़ा मान है और किस तरफ है, ये दोनों बातें · image: तीर की लंबाई और उसकी नोक किस तरफ है
+    - kyon: If acceleration changes during a journey, ask which relations still describe the motion. _[standard]_ → Instantaneous definitions remain the general description; the stated kinematic equations require constant magnitude and direction of acceleration. _[book]_ → Check the assumption over the chosen interval before using an interval formula. _[standard]_
+    - example / jagah: A vehicle whose acceleration changes as the driver varies the accelerator: local derivatives still describe its smooth motion, but one constant-acceleration equation need not describe the whole trip.
+    - aage: A correct formula used outside its conditions can produce an incorrect motion prediction.
+    - screen par: Compare a changing acceleration arrow with a fixed acceleration arrow.
+    - is level ke liye: Constant speed is not the required assumption; constant acceleration is. Exact derivative definitions presume the relevant derivatives exist.
+  - prerequisites: Instantaneous velocity as position derivative; Instantaneous acceleration as velocity derivative; Magnitude and direction of a directed quantity; Constant-acceleration equations
+
+## Page 12 · passed after 1 round(s)
+
+Exercises 2.1–2.7 apply straight-line kinematics to point-object approximations, graphical interpretation, a commute, repeated forward/backward walking, braking, a vertically thrown ball and conceptual statements about acceleration.
+
+- **p012-i1** · heading · none · both
+  - EXERCISES
+- **p012-i2** · question · none · both · exam medium
+  - 2.1 In which of the following examples of motion, can the body be considered approximately a point object:
+(a) a railway carriage moving without jerks between two stations.
+(b) a monkey sitting on top of a man cycling smoothly on a circular track.
+(c) a spinning cricket ball that turns sharply on hitting the ground.
+(d) a tumbling beaker that has slipped off the edge of a table.
+    - which: Which cases admit the intended point-object approximation? → (a) and (b), provided the body's dimensions are small compared with the journey or track scale and only its overall motion is being studied. The approximation is relative to the problem, not an intrinsic property of the object. _(outside the book)_
+      - why: Why are the spinning ball and tumbling beaker not suitable in the intended description? → Their orientation and rotation matter. The ball's spin is relevant to its sharp change on contact, while different parts of the tumbling beaker move differently. Replacing the whole body by one point discards that information. _(outside the book)_
+      - how: Does a curved path by itself rule out a point object? → No. A point can follow a circular path. The issue is whether size and orientation are needed to describe the motion, not whether the path is straight. _(outside the book)_
+  - prerequisites: Size compared with distance travelled; Translational and rotational motion; Idealised point object
+- **p012-i3** · question · none · both · exam high
+  - 2.2 The position-time (x-t) graphs for two children A and B returning from their school O to their homes P and Q respectively are shown in Fig. 2.9. Choose the correct entries in the brackets below ;
+(a) (A/B) lives closer to the school than (B/A)
+(b) (A/B) starts from the school earlier than (B/A)
+(c) (A/B) walks faster than (B/A)
+(d) A and B reach home at the (same/different) time
+(e) (A/B) overtakes (B/A) on the road (once/twice).
+    - what: What are the correct bracket choices? → (a) A lives closer than B. (b) A starts earlier than B. (c) B walks faster than A. (d) They reach home at different times. (e) B overtakes A once. _(outside the book)_
+      - how: How does the graph establish each comparison? → P is below Q on the position axis, so A's home is closer. A's line begins at the origin, while B's begins later on the time axis. B's line is steeper, so B is faster. B's endpoint is left of A's, so B reaches home earlier. The lines cross once, where B catches A and then moves ahead. _(outside the book)_
+      - why: Why must arrival times be read from endpoints rather than from the intersection? → The intersection represents the children having the same position at the same time on the road. Arrival occurs when each line reaches its own home position; those endpoint times are different. _(outside the book)_
+  - prerequisites: Position-time graph axes; Slope as velocity; Intersection as equal position at equal time
+- **p012-i4** · diagram · figure · image · exam high
+  - Fig. 2.9: position x is plotted vertically with an upward arrow, and time t horizontally with a rightward arrow. The origin is marked 0. P and Q are ticks on the positive position axis, with Q above P. A blue straight line A begins at the origin and ends at the level of P. A steeper black straight line B starts later on the time axis, intersects A once, and ends at the level of Q. B's endpoint lies to the left of A's endpoint. No numerical scales or units are printed.
+    - what: What does this graph show? → It shows the changing positions of A and B on their journeys from school to their respective homes, allowing their start times, speeds and arrival times to be compared.
+    - which: Which visual features encode the motion? → The horizontal coordinate encodes time, the vertical coordinate position, the slope velocity, the line intersection a meeting event, and each endpoint arrival at home. _(outside the book)_
+      - how: How should the graph be constructed or read step by step? → First identify the axes and home levels. Read where each line leaves x = 0 to find departure times. Compare slopes for speeds, project endpoints down to the time axis for arrival times, and locate the crossing to identify overtaking. _(outside the book)_
+      - why: Why do straight lines indicate uniform velocities here? → A straight position-time line has a constant ratio Δx/Δt. Thus equal time intervals produce equal displacements, which is the defining property of constant velocity. _(outside the book)_
+  - **khola (unpack):**
+    - position-time (x-t) graph yaani किस समय कहाँ हैं, यह दिखाने वाला graph · image: घर लौटते बच्चे की हर समय की जगह लिखना
+    - slope yaani समय बढ़ने पर position कितनी तेजी से बदलती है · image: उतने ही समय में तेज बच्चा ज्यादा आगे पहुँचता है
+    - kyon: To compare two journeys, place both on the same position and time axes. _[standard]_ → Changes in position over the same time interval reveal which child moves faster. _[standard]_ → A common point on both lines identifies a shared position at a shared time. _[standard]_
+    - example / jagah: Children returning from school O to homes P and Q.
+    - aage: Starting later does not prevent B from overtaking A or arriving home earlier.
+    - screen par: Draw both lines, compare their slopes, and project the endpoints onto the time axis.
+    - is level ke liye: Distinguish line height, slope, intersection time and endpoint time.
+  - prerequisites: Cartesian coordinates; Displacement divided by elapsed time; Uniform velocity
+- **p012-i5** · diagram_label · figure · image · exam medium
+  - x: vertical position axis, increasing upward.
+    - what: What does x measure? → It measures position along the children's route relative to the school, rather than height above the ground. _(outside the book)_
+    - which: Which coordinate gives a child's position? → The vertical coordinate of the point on that child's line gives position at the chosen time. _(outside the book)_
+      - how: How is position read at a selected time? → Move vertically from that time to the line, then horizontally to the x-axis. Position would normally use a length unit such as metres, but no unit is printed here. _(outside the book)_
+  - **khola (unpack):**
+    - x yaani school से रास्ते पर जगह बताने वाला निशान · image: घर से कितनी दूर पहुँचे
+    - example / jagah: Fig. 2.9
+    - aage: Compare home positions vertically.
+    - screen par: Project onto the position axis.
+  - prerequisites: Position relative to an origin
+- **p012-i6** · diagram_label · figure · image · exam medium
+  - t: horizontal time axis, increasing to the right.
+    - what: What does t represent? → It represents time on the common clock used for both children; no time unit is printed. _(outside the book)_
+    - which: Which direction means later time? → Points farther right occur later on the shared time axis.
+      - how: How are start and arrival times compared? → Project the start points and endpoints vertically onto this axis and compare their horizontal positions. _(outside the book)_
+  - **khola (unpack):**
+    - t yaani समय बताने वाला निशान · image: दो बच्चों के लिए एक ही घड़ी
+    - example / jagah: Fig. 2.9
+    - aage: A leftward endpoint means earlier arrival.
+    - screen par: Drop perpendiculars to the time axis.
+  - prerequisites: Elapsed time; Horizontal graph coordinate
+- **p012-i7** · diagram_label · figure · image · exam medium
+  - 0: the origin of the position-time graph; the school is called O in the question.
+    - what: What does the origin represent? → It is the reference point x = 0, t = 0; A begins there, and school is the zero-position reference. _(outside the book)_
+    - which: Which child departs at the graph's time origin? → A's plotted line starts at the axes intersection.
+      - why: Why does B's later start still have x = 0? → Both children leave the same school. Their departure positions agree even though their departure times differ. _(outside the book)_
+  - **khola (unpack):**
+    - origin yaani जहाँ से position और time गिनना शुरू करते हैं · image: रास्ता नापने का शुरुआती निशान
+    - example / jagah: School O.
+    - aage: Same departure place need not mean same departure time.
+    - screen par: Mark the common school position.
+  - prerequisites: Coordinate origin
+- **p012-i8** · diagram_label · figure · image · exam medium
+  - P: A's home position, below Q on the x-axis.
+    - what: What is P? → P is A's home, the destination assigned to A in the question.
+    - which: Which home is closer to school? → P is closer because its positive position is smaller than Q's. _(outside the book)_
+      - how: How is A's arrival located? → Find the endpoint of A's line at the P level, then read its time horizontally. _(outside the book)_
+  - **khola (unpack):**
+    - example / jagah: A's home P.
+    - aage: A has the shorter journey.
+    - screen par: Trace the P level to A's endpoint.
+  - prerequisites: Positive position measured from school
+- **p012-i9** · diagram_label · figure · image · exam medium
+  - Q: B's home position, above P on the x-axis.
+    - what: What is Q? → Q is B's home, the destination assigned to B.
+    - which: Which child travels farther from school? → B travels farther because Q lies at a larger positive position than P. _(outside the book)_
+      - why: Why can B nevertheless arrive earlier? → Arrival depends on departure time and travel speed as well as distance. B's steeper line reaches Q before A's line reaches P. _(outside the book)_
+  - **khola (unpack):**
+    - example / jagah: B's home Q.
+    - aage: Compare endpoint times independently of home distances.
+    - screen par: Trace Q across to B's endpoint.
+  - prerequisites: Distance along a positive straight route
+- **p012-i10** · diagram_label · figure · image · exam medium
+  - A: blue, less steep straight position-time line, starting at the origin and ending at the level of P.
+    - what: What does line A represent? → It represents A's position during the journey from school to P.
+    - which: Which child has the smaller speed? → A has the smaller speed because A's line has the smaller positive slope. _(outside the book)_
+      - why: Why is A initially ahead? → A has already moved away from school before B starts; the later, faster B subsequently catches A. _(outside the book)_
+  - **khola (unpack):**
+    - example / jagah: Child A.
+    - aage: A is overtaken despite starting earlier.
+    - screen par: Follow A from the origin to P.
+  - prerequisites: Slope of a position-time line
+- **p012-i11** · diagram_label · figure · image · exam high
+  - B: black, steeper straight position-time line, starting later at x = 0, crossing A once and ending at the level of Q.
+    - what: What does line B represent? → It represents B's position during the journey from school to Q.
+    - which: Which line indicates the faster walker? → B's steeper line indicates the larger constant positive velocity and hence larger speed. _(outside the book)_
+      - how: How does B's line show overtaking rather than just meeting? → Before the crossing B's position is smaller than A's; after it B's position is greater. The change in order shows that B passes A. _(outside the book)_
+  - **khola (unpack):**
+    - overtakes yaani पीछे से आकर दूसरे से आगे निकलता है · image: तेज चलता दोस्त पास आकर आगे निकल जाए
+    - example / jagah: Child B passes A on the road.
+    - aage: There is one overtaking event.
+    - screen par: Compare B below and above A on either side of the crossing.
+  - prerequisites: Comparing positions at equal times; Graph slope
+- **p012-i12** · caption · none · both
+  - Fig. 2.9
+- **p012-i13** · question · none · both · exam high
+  - 2.3 A woman starts from her home at 9.00 am, walks with a speed of 5 km h⁻¹ on a straight road up to her office 2.5 km away, stays at the office up to 5.00 pm, and returns home by an auto with a speed of 25 km h⁻¹. Choose suitable scales and plot the x-t graph of her motion.
+    - how: How are the arrival times calculated? → Walking takes 2.5/5 = 0.5 h, so she reaches the office at 9.30 am. The return takes 2.5/25 = 0.1 h = 6 min, so she reaches home at 5.06 pm. _(outside the book)_
+      - how: How should the x-t graph be plotted? → Choose home as x = 0 and the office direction positive. Put elapsed time t in hours after 9.00 am horizontally and x in km vertically. Join (0, 0), (0.5, 2.5), (8, 2.5) and (8.1, 0) with straight segments. For example, major ticks can be 1 h horizontally and 0.5 km vertically, with subdivisions of 0.1 h to show the six-minute return. _(outside the book)_
+      - why: Why are the three slopes positive, zero and negative? → Her position increases while walking away from home, stays fixed throughout the office stay, and decreases while returning. The slopes are +5 km h⁻¹, 0 and −25 km h⁻¹ respectively. Return speed is positive, but return velocity is negative under this coordinate choice. _(outside the book)_
+        - what: What piecewise position formula checks the plot? → With t measured numerically in hours after 9.00 am and x in km: x = 5t for 0 ≤ t ≤ 0.5; x = 2.5 for 0.5 ≤ t ≤ 8; x = 2.5 − 25(t − 8) for 8 ≤ t ≤ 8.1. The formulas meet continuously at the segment boundaries. _(outside the book)_
+  - prerequisites: Distance = speed × time; Clock-time conversion; Slope of position-time graph; Signed velocity
+- **p012-i14** · question · none · both · exam high
+  - 2.4 A drunkard walking in a narrow lane takes 5 steps forward and 3 steps backward, followed again by 5 steps forward and 3 steps backward, and so on. Each step is 1 m long and requires 1 s. Plot the x-t graph of his motion. Determine graphically and otherwise how long the drunkard takes to fall in a pit 13 m away from the start.
+    - how: How is the position-time graph constructed? → Treat each walking segment as motion at 1 m s⁻¹ in magnitude. Plot time t in s and position x in m, joining (0,0), (5,5), (8,2), (13,7), (16,4), (21,9), (24,6), (29,11), (32,8) and (37,13). Forward segments have slope +1 m s⁻¹ and backward segments −1 m s⁻¹. Stop the graph when the pit is first reached. _(outside the book)_
+      - why: Why does the net-cycle average not directly give the first-arrival time? → Each complete cycle gains 2 m in 8 s, but the person can reach the pit during a forward segment before completing the next cycle. Using the long-cycle average would ignore these within-cycle excursions. _(outside the book)_
+      - how: How is the 37 s answer obtained without the graph? → After four complete cycles the time is 32 s and position 8 m. Earlier forward maxima are 5, 7, 9 and 11 m, so the pit has not yet been reached. The next five forward steps cover 8 to 13 m in 5 s; first arrival is at 37 s. _(outside the book)_
+        - what: What formula describes a general complete cycle? → For cycle number n = 0, 1, 2, …, with t in s and x in m: x = 2n + (t − 8n) during 8n ≤ t ≤ 8n + 5; x = 2n + 5 − [t − (8n + 5)] during 8n + 5 ≤ t ≤ 8n + 8. Only the forward part of n = 4 is used before falling into the pit. _(outside the book)_
+  - prerequisites: Distance versus displacement; Signed velocity; Piecewise straight-line graphs; First arrival at a target
+- **p012-i15** · question · none · both · exam high
+  - 2.5 A car moving along a straight highway with speed of 126 km h⁻¹ is brought to a stop within a distance of 200 m. What is the retardation of the car (assumed uniform), and how long does it take for the car to stop ?
+    - how: How is the retardation calculated? → Take the initial motion as positive. Initial velocity u = 126 × 5/18 = 35 m s⁻¹, final velocity v = 0 and stopping displacement s = 200 m. Using v² = u² + 2as gives a = −35²/(2 × 200) = −3.0625 m s⁻². Retardation, the magnitude of this opposing acceleration, is 3.0625 m s⁻². _(outside the book)_
+      - how: How long does stopping take? → From v = u + at, stopping time t = (0 − 35)/(−3.0625) = 80/7 s ≈ 11.43 s. Here u and v are velocities in m s⁻¹, a is acceleration in m s⁻², and t is time in s. _(outside the book)_
+      - why: Why must the acceleration be negative, and how can the result be checked? → Velocity is positive but decreases to zero, so acceleration opposes it. With uniform acceleration the average velocity is (35 + 0)/2 = 17.5 m s⁻¹; multiplying by 80/7 s gives 200 m, confirming the stopping distance. _(outside the book)_
+  - prerequisites: Conversion from km h⁻¹ to m s⁻¹; Uniform-acceleration equations; Acceleration sign convention
+- **p012-i16** · question · none · both · exam high
+  - 2.6 A player throws a ball upwards with an initial speed of 29.4 m s⁻¹.
+(a) What is the direction of acceleration during the upward motion of the ball ?
+(b) What are the velocity and acceleration of the ball at the highest point of its motion ?
+(c) Choose the x = 0 m and t = 0 s to be the location and time of the ball at its highest point, vertically downward direction to be the positive direction of x-axis, and give the signs of position, velocity and acceleration of the ball during its upward, and downward motion.
+(d) To what height does the ball rise and after how long does the ball return to the player’s hands ? (Take g = 9.8 m s⁻² and neglect air resistance).
+    - what: What are the answers to (a) and (b)? → (a) Acceleration is vertically downward throughout the upward flight. (b) At the highest point velocity is zero but acceleration remains 9.8 m s⁻² downward. _(outside the book)_
+      - why: Why does acceleration not vanish at the highest point? → Gravity continues to act at the turning point. Zero instantaneous velocity means the ball is momentarily not moving; it does not mean velocity is not changing. The downward acceleration changes upward velocity into downward velocity. _(outside the book)_
+    - what: What signs apply in part (c)? → With origin at the highest point and downward positive: during ascent x > 0, v < 0 and a > 0; during descent x > 0, v > 0 and a > 0. At the highest point x = 0 and v = 0, while a = +g. With time zero at the top, ascent occurs at t < 0 and descent at t > 0. _(outside the book)_
+      - how: How do equations verify these signs? → Using the specified top-of-flight origin, x = ½gt², v = gt and a = g. Here x is downward position in m, t is time relative to the top in s, v is velocity in m s⁻¹, and g = 9.8 m s⁻² is the positive downward acceleration magnitude. Squaring t makes x positive on both sides of the top, while v changes sign with t. _(outside the book)_
+    - how: How are maximum height and total flight time calculated? → For this calculation use upward positive from the launch point: u = 29.4 m s⁻¹, a = −9.8 m s⁻² and top velocity v = 0. From v² = u² − 2gh, height h = u²/(2g) = 44.1 m. Time to the top is u/g = 3 s. Return to the same hand height takes 6 s in total, neglecting air resistance. _(outside the book)_
+      - why: Why must the coordinate convention be stated when solving part (d)? → Part (c) places the time and position origins at the top, whereas launch-based formulas usually start at release. Both choices give the same physical height and duration, but mixing their initial conditions would produce incorrect signs or times. _(outside the book)_
+  - prerequisites: Constant gravitational acceleration; Velocity versus acceleration; Coordinate and time origins; Uniform-acceleration equations
+- **p012-i17** · question · none · both · exam high
+  - 2.7 Read each statement below carefully and state with reasons and examples, if it is true or false ;
+A particle in one-dimensional motion
+(a) with zero speed at an instant may have non-zero acceleration at that instant
+(b) with zero speed may have non-zero velocity,
+(c) with constant speed must have zero acceleration,
+(d) with positive value of acceleration must be speeding up.
+    - what: Which statements are true and false? → (a) True. (b) False. (c) True for ordinary differentiable one-dimensional motion over an interval. (d) False. _(outside the book)_
+      - why: Why is (a) true? → An instant of zero speed need not imply zero rate of change of velocity. A vertically thrown ball at its highest point has zero speed and non-zero downward gravitational acceleration. _(outside the book)_
+      - why: Why is (b) false? → Speed is the magnitude of velocity, |v|. A zero magnitude requires v = 0. For example, a parked car has both zero speed and zero velocity relative to the road. _(outside the book)_
+      - why: Why is (c) true in the specified one-dimensional setting? → On a line, a non-zero constant speed cannot reverse direction smoothly without passing through zero speed. Thus velocity remains either +c or −c throughout the interval, where c is the constant speed, and its derivative is zero. A car moving steadily in one direction on a straight road is an example. Constant zero speed also gives zero acceleration. _(outside the book)_
+        - exception: Why is uniform circular motion not a valid counterexample to (c)? → Uniform circular motion has constant speed and changing velocity direction, but it is not one-dimensional motion along a fixed straight line. It falls outside the question's condition. _(outside the book)_
+      - why: Why is (d) false, and what is the correct test for speeding up? → Positive acceleration describes direction, not automatically increasing speed. If v < 0 and a > 0, velocity moves toward zero and the particle slows down. For example, a ball rising when downward is positive has negative velocity and positive acceleration. For non-zero velocity in one dimension, speed increases when velocity and acceleration have the same sign and decreases when they have opposite signs. _(outside the book)_
+  - prerequisites: Speed as magnitude of velocity; Acceleration as rate of change of velocity; One-dimensional sign convention; Turning point in vertical motion
+
+## Page 13 · passed after 1 round(s)
+
+Seven exercises test bouncing-ball speed graphs, distance versus displacement, average versus instantaneous speed and velocity, admissible motion graphs, interpretation of position–time curves, and impact speed relative to a moving car.
+
+- **p013-i1** · question · figure · both · exam high
+  - 2.8 A ball is dropped from a height of 90 m on a floor. At each collision with the floor, the ball loses one tenth of its speed. Plot the speed-time graph of its motion between t = 0 to 12 s.
+    - what: What speed change does the collision condition prescribe? → Immediately after each collision the speed is nine tenths of its value immediately before the collision.
+    - which: Which points determine the graph through 12 s? → Assuming g = 9.8 m s⁻², negligible air resistance and instantaneous collisions: the first fall lasts √(2×90/9.8) = 30/7 s. The impact speed is 42 m s⁻¹ and the rebound speed is 37.8 m s⁻¹. The speed reaches zero at 57/7 s and rises to 37.8 m s⁻¹ immediately before the second collision at 12 s. At that collision it drops to 34.02 m s⁻¹. _(outside the book)_
+      - how: How should these points be connected? → Draw straight segments from (0,0) to (30/7,42), then an instantaneous downward jump to 37.8, a straight decline to (57/7,0), and a straight rise to (12,37.8). Indicate the second instantaneous drop at the endpoint. Free-flight slopes are +g while falling and −g while rising; the vertical jumps idealise collisions. _(outside the book)_
+        - why: Why does speed not become negative after the rebound? → Speed is the magnitude of velocity. Reversing direction changes the sign of velocity, not the nonnegative nature of speed. Also, losing one tenth of speed is not the same as losing one tenth of kinetic energy. _(outside the book)_
+  - prerequisites: Free fall from rest; v² = u² + 2as; Speed as magnitude of velocity; Slope of a speed–time graph
+- **p013-i2** · question · comparison · both · exam high
+  - 2.9 Explain clearly, with examples, the distinction between : (a) magnitude of displacement (sometimes called distance) over an interval of time, and the total length of path covered by a particle over the same interval; (b) magnitude of average velocity over an interval of time, and the average speed over the same interval. [Average speed of a particle over an interval of time is defined as the total path length divided by the time interval]. Show in both (a) and (b) that the second quantity is either greater than or equal to the first. When is the equality sign true ? [For simplicity, consider one-dimensional motion only].
+    - compare: How do displacement magnitude and total path length differ? → Displacement magnitude is |x_f − x_i|, determined by endpoints. Path length adds the lengths of all portions travelled, including retraced portions. For a journey from 0 m to 5 m and then back to 2 m, displacement magnitude is 2 m but path length is 8 m. These example numbers are illustrative. _(outside the book)_
+    - difference: How do magnitude of average velocity and average speed differ? → For the same positive duration Δt, |v_avg| = |Δx|/Δt while average speed = L/Δt, where L is total path length. Over 4 s in the illustrative journey, the values are 0.5 m s⁻¹ and 2 m s⁻¹ respectively. _(outside the book)_
+      - why: Why is the second quantity at least as large in both pairs? → Write total rightward travel as R and total leftward travel as S. Then L = R + S and |Δx| = |R − S|, so L ≥ |Δx|. Division by the same positive time preserves the inequality, giving average speed ≥ |average velocity|. _(outside the book)_
+        - when: When is equality valid? → In one dimension equality holds if there is no reversal of direction during the interval: either R or S is zero. Stops do not spoil equality, and rest throughout also satisfies it. A return journey generally makes the inequality strict. _(outside the book)_
+      - what: How should the parenthetical phrase 'sometimes called distance' be handled? → Keep the printed phrase, but distinguish endpoint separation from total distance travelled. Using 'distance' without specifying which meaning is intended can conceal the very distinction this question tests. _(outside the book)_
+  - prerequisites: Position on a signed number line; Displacement; Total path length; Averages over a positive time interval
+- **p013-i3** · question · facts_numbers · both · exam high
+  - 2.10 A man walks on a straight road from his home to a market 2.5 km away with a speed of 5 km h⁻¹. Finding the market closed, he instantly turns and walks back home with a speed of 7.5 km h⁻¹. What is the (a) magnitude of average velocity, and (b) average speed of the man over the interval of time (i) 0 to 30 min, (ii) 0 to 50 min, (iii) 0 to 40 min ? [Note: You will appreciate from this exercise why it is better to define average speed as total path length divided by time, and not as magnitude of average velocity. You would not like to tell the tired man on his return home that his average speed was zero !]
+    - what: What timeline should be established before calculating the averages? → The outward trip takes 2.5/5 = 0.5 h = 30 min. The return takes 2.5/7.5 = 1/3 h = 20 min. The man reaches home at 50 min. _(outside the book)_
+    - evidence: What are the requested pairs of answers? → For 0–30 min: displacement magnitude and path length are both 2.5 km, so |average velocity| = average speed = 5 km h⁻¹. For 0–50 min: displacement is zero and path length is 5 km, so the answers are 0 and 6 km h⁻¹. For 0–40 min: return travel is 7.5×(10/60) = 1.25 km; displacement magnitude is 1.25 km and path length is 3.75 km. Dividing by 2/3 h gives 1.875 km h⁻¹ and 5.625 km h⁻¹. _(outside the book)_
+      - why: Why is zero not the round-trip average speed? → Zero net displacement means that the start and finish coincide, not that no walking occurred. The 5 km travelled must remain in the numerator for average speed. _(outside the book)_
+      - how: Why not average 5 and 7.5 arithmetically? → The speeds apply for unequal durations. The correct average is total distance divided by total time; for two equal-distance legs it is 2uv/(u+v), which gives 6 km h⁻¹ here. _(outside the book)_
+  - prerequisites: Exercise 2.9 distinctions; Time = distance/speed; Minutes-to-hours conversion
+- **p013-i4** · diagram · figure · image · exam high
+  - Panel (a): a blue looped curve with direction arrows is drawn on axes with x vertically upward and t horizontally rightward. The curve passes near the origin and loops in the upper-right and lower-left regions; some vertical lines intersect it more than once.
+    - what: What does this panel propose? → It proposes a position–time relation with loops, so a single time can correspond to multiple positions. _(outside the book)_
+    - which: Which requirement does it violate? → A single particle must have one position at a specified time in a chosen frame. _(outside the book)_
+      - how: How can the flaw be demonstrated visually? → Move a vertical time-marker through a loop. Where it cuts the curve more than once, the proposed graph assigns different positions to the same instant. _(outside the book)_
+  - **khola (unpack):**
+    - x–t plot yaani हर समय पर particle कहाँ है, उसका graph · image: एक ही समय पर बच्चा घर और बाज़ार दोनों जगह नहीं हो सकता
+    - kyon: A motion record must tell us the position at a chosen instant. _[standard]_ → A loop assigns multiple positions at that instant, so it fails as a single-particle x–t graph. _[standard]_
+    - example / jagah: Fig. 2.10(a)
+    - aage: Direction arrows cannot repair a multivalued position–time relation.
+    - screen par: Sweep a vertical time-marker across the loops.
+    - is level ke liye: Distinguish a graph of position against time from a sketch of a spatial trajectory.
+  - prerequisites: Position–time graph axes; A function has one output per input
+- **p013-i5** · diagram_label · figure · image · exam medium
+  - x: position on the vertical axis.
+    - what: What does x represent? → The particle's signed position along its line of motion; the SI unit is metre, though no scale is printed. _(outside the book)_
+    - which: Which coordinate gives position? → The vertical coordinate, rather than the curve's physical height on a road. _(outside the book)_
+      - how: How is x read? → Choose a time and read the curve's vertical coordinate; multiple values reveal the flaw in this panel. _(outside the book)_
+  - **khola (unpack):**
+    - x yaani चुने हुए zero से particle की जगह · image: घर से आगे या पीछे सड़क पर निशान
+    - example / jagah: Vertical axis of panel (a)
+    - aage: Negative x means the opposite side of the origin, not negative path length.
+    - screen par: Project to the position axis.
+    - is level ke liye: SI unit: m.
+  - prerequisites: Signed position
+- **p013-i6** · diagram_label · figure · image · exam medium
+  - t: time on the rightward horizontal axis. (a): panel identifier.
+    - what: What does t measure? → Time, conventionally measured in seconds in SI; this panel has no numerical scale. _(outside the book)_
+    - which: Which direction increases time? → Rightward along the horizontal arrow.
+      - how: How is one instant represented? → By a vertical line at a selected horizontal coordinate. _(outside the book)_
+  - **khola (unpack):**
+    - t yaani घड़ी का समय · image: stopwatch की reading
+    - example / jagah: Panel (a)
+    - aage: One time-marker must not give multiple positions.
+    - screen par: Slide the time-marker right.
+    - is level ke liye: SI unit: s.
+  - prerequisites: Graph coordinates
+- **p013-i7** · diagram · figure · image · exam high
+  - Panel (b): a blue circular curve with an arrow near its upper-right portion surrounds the intersection of vertical v and horizontal t axes. Both positive and negative v occur, and vertical time-lines through most of the circle meet it twice.
+    - what: What relation is represented by the circular curve? → It is presented as a velocity–time relation, not a circular path in space. _(outside the book)_
+    - which: Which feature makes it impossible? → At a given time within the circle's horizontal extent, it assigns two different velocities to one particle. _(outside the book)_
+      - why: Why is the negative portion not the actual objection? → Negative velocity is permitted and means motion in the negative direction. The objection is multiple velocities at the same time. _(outside the book)_
+  - **khola (unpack):**
+    - velocity yaani कितनी तेज़ और किस दिशा में जगह बदल रही है · image: सड़क पर आगे और वापस चलना
+    - kyon: A velocity record must assign one velocity to each instant where velocity is defined. _[standard]_ → The circle gives two values at the same time and therefore cannot be that record. _[standard]_
+    - example / jagah: Fig. 2.10(b)
+    - aage: Test single-valuedness before interpreting positive and negative portions.
+    - screen par: Intersect the circle with a vertical line.
+    - is level ke liye: Negative velocity is valid; multivalued velocity is not.
+  - prerequisites: Signed velocity; Velocity–time graph
+- **p013-i8** · diagram_label · figure · image · exam medium
+  - v: velocity on the vertical axis.
+    - what: What does v denote? → Signed velocity along the chosen line; its SI unit is m s⁻¹. _(outside the book)_
+    - which: Which part has negative velocity? → The part below the horizontal time axis. _(outside the book)_
+      - why: Why can v be negative? → Its sign specifies direction relative to the chosen positive axis. _(outside the book)_
+  - **khola (unpack):**
+    - v yaani दिशा के sign के साथ velocity · image: घर से दूर जाना और घर की तरफ लौटना
+    - example / jagah: Panel (b)
+    - aage: Do not reject this graph merely because v is negative.
+    - screen par: Highlight values below zero.
+    - is level ke liye: SI unit: m s⁻¹.
+  - prerequisites: Positive and negative directions
+- **p013-i9** · diagram_label · figure · image · exam medium
+  - t: time on the rightward horizontal axis. (b): panel identifier.
+    - what: What does this horizontal coordinate represent? → Time, not a second spatial coordinate. _(outside the book)_
+    - which: Which direction represents increasing t? → The rightward arrow direction.
+      - how: How does the time axis expose the error? → One selected time gives two intersections and hence two proposed velocities. _(outside the book)_
+  - **khola (unpack):**
+    - example / jagah: Panel (b), horizontal time axis
+    - aage: The circle is a proposed v–t relation, not a trajectory.
+    - screen par: Fix a time and mark both intersections.
+    - is level ke liye: Time unit: s in SI.
+  - prerequisites: Time on graph axes
+- **p013-i10** · diagram · figure · image · exam high
+  - Panel (c): a smooth blue wavy curve on a vertical Speed axis and horizontal t axis crosses the time axis repeatedly, with parts above and parts below it.
+    - what: What quantity is plotted? → The vertical axis is labelled Speed, not velocity.
+    - which: Which portions invalidate the graph? → The portions below the time axis would represent negative speed. _(outside the book)_
+      - why: Why is negative speed not possible? → Speed is the magnitude of velocity and therefore cannot be negative. A reversal of direction may make velocity negative but not speed. _(outside the book)_
+  - **khola (unpack):**
+    - Speed yaani दिशा हटाकर चलने की तेज़ी · image: वापस आते समय भी speedometer पर minus reading नहीं आती
+    - kyon: Direction reversal needs a sign in velocity. _[standard]_ → Speed removes that sign by taking magnitude, so a below-zero speed segment is impossible. _[standard]_
+    - example / jagah: Fig. 2.10(c)
+    - aage: Axis names, not curve shape alone, determine validity.
+    - screen par: Shade the below-zero segments.
+    - is level ke liye: Trap: confusing negative velocity with negative speed.
+  - prerequisites: Magnitude of a signed quantity; Difference between speed and velocity
+- **p013-i11** · diagram_label · figure · image · exam high
+  - Speed: the vertical-axis quantity in panel (c).
+    - what: What does the label require of its readings? → They must be nonnegative because speed is a magnitude. _(outside the book)_
+    - which: Which units suit this axis? → m s⁻¹ in SI; no specific scale is printed. _(outside the book)_
+      - why: Why must this label be retained exactly? → Changing it to velocity would remove the particular impossibility the exercise is testing. _(outside the book)_
+  - **khola (unpack):**
+    - example / jagah: Panel (c), vertical axis
+    - aage: Below-axis portions cannot represent speed.
+    - screen par: Circle the word Speed.
+    - is level ke liye: Speed = |v|.
+  - prerequisites: Speed
+- **p013-i12** · diagram_label · figure · image · exam medium
+  - t: time on the horizontal axis. (c): panel identifier.
+    - what: What is the horizontal variable? → Time, with later values toward the right. _(outside the book)_
+    - which: Which line represents zero speed? → The horizontal time axis. _(outside the book)_
+      - how: How are the invalid intervals located? → Find the time intervals where the curve lies below this zero-speed line. _(outside the book)_
+  - **khola (unpack):**
+    - example / jagah: Panel (c)
+    - aage: The sign of speed is read relative to this axis.
+    - screen par: Track the curve against the zero line.
+    - is level ke liye: SI time unit: s.
+  - prerequisites: Graph origin and axes
+- **p013-i13** · diagram · figure · image · exam high
+  - Panel (d): a blue piecewise-straight line on axes labelled Total path length vertically and t horizontally starts at the origin, rises to a peak, falls back to the time axis, then rises again.
+    - what: What accumulated quantity is proposed? → Total path length travelled as time passes.
+    - which: Which segment is impossible? → The descending segment, because it makes accumulated path length decrease. _(outside the book)_
+      - why: Why does returning toward the start not decrease path length? → Return travel adds another positive length to the journey. It can reduce displacement magnitude, but it cannot erase distance already travelled. _(outside the book)_
+        - how: How is its slope related to speed? → Where differentiable, dL/dt = |v| ≥ 0. Rest gives a horizontal segment, and motion gives an increasing segment. _(outside the book)_
+  - **khola (unpack):**
+    - Total path length yaani अब तक चले पूरे रास्ते की जोड़ · image: गाड़ी वापस लौटे तब भी odometer की reading बढ़ती है
+    - kyon: We need a record of all travel already completed. _[standard]_ → Every new segment adds length, regardless of direction, so the accumulated total cannot fall. _[standard]_
+    - example / jagah: Fig. 2.10(d)
+    - aage: Do not confuse decreasing displacement with decreasing total travel.
+    - screen par: Accumulate coloured travel segments without erasing earlier ones.
+    - is level ke liye: Use dL/dt ≥ 0 as the exam test.
+  - prerequisites: Accumulated path length; Slope; Speed is nonnegative
+- **p013-i14** · diagram_label · figure · image · exam high
+  - Total path length: the accumulated length travelled, labelled above the vertical axis.
+    - what: What is being totalled? → Lengths of successive pieces of the journey, with no cancellation for opposite directions. _(outside the book)_
+    - which: Which unit applies? → Metre in SI; no numerical scale is given. _(outside the book)_
+      - why: Why does 'total' matter? → It identifies an accumulated quantity, not instantaneous position or separation from the starting point. _(outside the book)_
+  - **khola (unpack):**
+    - example / jagah: Panel (d), vertical axis
+    - aage: Returning home cannot reset this quantity to zero.
+    - screen par: Keep an accumulating distance counter.
+    - is level ke liye: L(t) = ∫|v|dt from the chosen start.
+  - prerequisites: Path length versus displacement
+- **p013-i15** · diagram_label · figure · image · exam medium
+  - t: time on the rightward horizontal axis. (d): panel identifier.
+    - what: What does moving right mean? → Considering later times in the journey. _(outside the book)_
+    - which: Which trend must path length have as t increases? → It must stay constant or increase, rather than decrease. _(outside the book)_
+      - why: Why does a horizontal interval remain valid? → Time may pass while the particle rests, adding no path length. _(outside the book)_
+  - **khola (unpack):**
+    - example / jagah: Panel (d)
+    - aage: Zero slope can represent rest; negative slope cannot represent accumulated travel.
+    - screen par: Advance time while holding the distance counter fixed.
+    - is level ke liye: SI time unit: s.
+  - prerequisites: Elapsed time; Rest
+- **p013-i16** · caption · none · both
+  - Fig. 2.10
+- **p013-i17** · question · cause_effect · both · exam high
+  - 2.11 In Exercises 2.9 and 2.10, we have carefully distinguished between average speed and magnitude of average velocity. No such distinction is necessary when we consider instantaneous speed and magnitude of velocity. The instantaneous speed is always equal to the magnitude of instantaneous velocity. Why?
+    - why: Why does the finite-interval difference disappear instantaneously? → Over a shrinking interval around an ordinary instant with defined velocity, the local travel is described by the magnitude of the local displacement rate. Thus instantaneous speed = |dx/dt| = |v|. Finite-interval average speed counts all travel, whereas average velocity permits cancellation across reversals. _(outside the book)_
+      - how: How can this be written without confusing the two averages? → For a finite interval, average speed is (1/Δt)∫|v|dt, while magnitude of average velocity is |(1/Δt)∫v dt|. Instantaneously the value is simply |v(t)| wherever velocity exists. _(outside the book)_
+        - exception: What care is needed at a reversal or an ideal collision? → At a smooth turning point, velocity and speed are both zero. At an ideal instantaneous velocity jump, velocity at the exact jump may be undefined; compare the one-sided values rather than claiming a defined derivative there. _(outside the book)_
+  - prerequisites: Average speed and average velocity; Derivative as instantaneous rate; Magnitude
+- **p013-i18** · question · figure · both · exam high
+  - 2.12 Look at the graphs (a) to (d) (Fig. 2.10) carefully and state, with reasons, which of these cannot possibly represent one-dimensional motion of a particle.
+    - which: Which graphs cannot represent the stated motion? → All four are invalid as labelled: (a) has multiple positions at one time; (b) has multiple velocities at one time; (c) has negative speed; (d) has decreasing total path length. _(outside the book)_
+    - what: What should be checked before judging a graph's shape? → Read both axis labels, identify whether the quantity is signed or a magnitude, and check whether it is an accumulated total. _(outside the book)_
+      - why: Why does one rule not suffice for all four? → Single-valuedness rejects (a) and (b), nonnegative speed rejects (c), and monotonic accumulation rejects (d). Each restriction follows from the particular quantity plotted. _(outside the book)_
+  - prerequisites: Position and velocity as functions of time; Speed is nonnegative; Path length accumulates
+- **p013-i19** · question · figure · both · exam high
+  - 2.13 Figure 2.11 shows the x-t plot of one-dimensional motion of a particle. Is it correct to say from the graph that the particle moves in a straight line for t < 0 and on a parabolic path for t > 0 ? If not, suggest a suitable physical context for this graph.
+    - what: What does the graph actually say for t < 0? → Position remains at zero, so the particle is at rest at the origin. The horizontal line is not a spatial path being traversed. _(outside the book)_
+    - which: Which suitable physical situation fits the graph? → A particle held at the origin until t = 0 and then released from rest to accelerate in the positive direction fits the sketch. Choosing the positive axis downward, an object released into free fall is one example under the constant-g idealisation. _(outside the book)_
+      - why: Why does a curved x–t graph not mean a curved path? → The horizontal coordinate is time, not another position coordinate. Curvature shows changing velocity along the same straight line. A parabolic x(t) = ½at² would describe constant acceleration, not a parabola-shaped spatial trajectory. _(outside the book)_
+        - evidence: Does the unscaled sketch prove constant acceleration? → No. Its increasing slope indicates increasing positive velocity. Constant acceleration is a suitable model if the intended curve is parabolic, but the unscaled sketch alone does not establish an exact quadratic law. _(outside the book)_
+  - prerequisites: Slope of x–t graph is velocity; Spatial trajectory versus time graph; Motion from rest under constant acceleration
+- **p013-i20** · diagram · figure · image · exam high
+  - An x–t graph has x vertically upward and t horizontally rightward, with 0 at their intersection. A blue line coincides with x = 0 for negative t, then rises smoothly into the positive-x, positive-t region with increasing slope, initially tangent to the time axis.
+    - what: What two stages does the graph show? → A constant zero position before t = 0, followed by increasing position with increasing slope after t = 0.
+    - which: Which graphical feature describes velocity? → The tangent slope dx/dt. It is zero before release and becomes increasingly positive afterward. _(outside the book)_
+      - how: How should the motion be visualised separately from the graph? → Keep the particle on a straight position axis: first stationary at the origin, then moving forward with increasingly large displacements over equal time steps. Draw the curved time graph alongside rather than using it as the track. _(outside the book)_
+  - **khola (unpack):**
+    - x–t plot yaani समय के साथ जगह कैसे बदलती है, उसका graph · image: सीधी सड़क पर गाड़ी की जगह हर second लिखना
+    - kyon: We need to distinguish the particle's track from its record of position over time. _[standard]_ → The time axis records when, while the vertical coordinate records where; bending therefore describes changing velocity, not bending of the track. _[standard]_
+    - example / jagah: A particle held at the origin and then released to accelerate along a straight line.
+    - aage: The same straight spatial path can give a horizontal, straight-sloping or curved x–t graph depending on the motion.
+    - screen par: Animate a straight-line particle alongside a growing position–time trace.
+    - is level ke liye: For the constant-acceleration model, x = ½at², v = at and a is constant for t > 0.
+  - prerequisites: Position–time axes; Tangent slope; Rest and acceleration
+- **p013-i21** · diagram_label · figure · image · exam medium
+  - x: position on the vertical axis.
+    - what: What does the vertical coordinate measure? → Position along the one-dimensional line of motion, in metres in SI. _(outside the book)_
+    - which: Which line corresponds to x = 0? → The horizontal time axis, including the blue segment before t = 0. _(outside the book)_
+      - why: Why is this not necessarily physical height? → The direction of the position axis is a chosen convention; a graph's upward direction need not be upward in space. _(outside the book)_
+  - **khola (unpack):**
+    - example / jagah: Fig. 2.11
+    - aage: Positive x can represent downward displacement if that axis is chosen.
+    - screen par: Map a physical position to its plotted value.
+    - is level ke liye: No numerical position scale is printed.
+  - prerequisites: Choice of coordinate axis
+- **p013-i22** · diagram_label · figure · image · exam medium
+  - t: time on the horizontal axis.
+    - what: What separates the two stages horizontally? → The selected time t = 0, with earlier times to the left and later times to the right. _(outside the book)_
+    - which: Which unit is used for time in SI? → Second, symbol s; the graph does not supply a numerical scale. _(outside the book)_
+      - why: Why are negative times meaningful? → They are times before the chosen reference event, not physically backward-running time. _(outside the book)_
+  - **khola (unpack):**
+    - example / jagah: Time before and after releasing a held object.
+    - aage: The reference event can divide rest and accelerated motion.
+    - screen par: Run a clock through zero.
+    - is level ke liye: A time coordinate can be negative even though elapsed durations are positive.
+  - prerequisites: Reference time
+- **p013-i23** · diagram_label · figure · image · exam medium
+  - 0: the origin at t = 0 and x = 0.
+    - what: What does the origin mark? → The chosen zero position and zero time at the intersection of the axes. _(outside the book)_
+    - which: Which stage change occurs there in the proposed physical model? → The release of the particle from rest at the origin. _(outside the book)_
+      - how: How is continuity shown at this point? → The stationary segment and rising curve meet without a jump in position. _(outside the book)_
+  - **khola (unpack):**
+    - origin yaani जहाँ से जगह और समय की reading शुरू मानते हैं · image: दौड़ की start line पर stopwatch zero करना
+    - example / jagah: Fig. 2.11, crossing of axes
+    - aage: The particle begins its post-release motion from x = 0.
+    - screen par: Mark the shared starting point.
+    - is level ke liye: The smooth start is consistent with zero initial velocity.
+  - prerequisites: Coordinate origin; Continuity of position
+- **p013-i24** · caption · none · both
+  - Fig. 2.11
+- **p013-i25** · question · facts_numbers · both · exam high
+  - 2.14 A police van moving on a highway with a speed of 30 km h⁻¹ fires a bullet at a thief’s car speeding away in the same direction with a speed of 192 km h⁻¹. If the muzzle speed of the bullet is 150 m s⁻¹, with what speed does the bullet hit the thief’s car ? (Note: Obtain that speed which is relevant for damaging the thief’s car).
+    - what: Which speed is requested? → The speed of the bullet relative to the car, not its speed relative to the road. Muzzle speed is interpreted relative to the gun carried by the van. _(outside the book)_
+    - evidence: What numerical result follows from the given speeds? → Taking forward as positive and neglecting changes during flight, v_van = 30×5/18 = 25/3 m s⁻¹ and v_car = 192×5/18 = 160/3 m s⁻¹. The bullet's road-frame velocity is 150 + 25/3 = 475/3 m s⁻¹. Relative to the car it is 475/3 − 160/3 = 105 m s⁻¹. _(outside the book)_
+      - why: Why is the car-frame speed the relevant one? → It measures how fast the bullet approaches the material of the car. The road-frame bullet speed includes motion shared with the target and therefore is not the requested relative impact speed. _(outside the book)_
+      - how: How can the calculation be checked in the van frame? → The car recedes from the van at 192 − 30 = 162 km h⁻¹ = 45 m s⁻¹. The bullet closes on it at 150 − 45 = 105 m s⁻¹, agreeing with the road-frame calculation. _(outside the book)_
+  - prerequisites: Relative velocity in one dimension; Galilean velocity addition; Conversion between km h⁻¹ and m s⁻¹
+
+## Page 14 · passed after 2 round(s)
+
+Exercises 2.15–2.18 apply graphical kinematics: constructing physical situations, determining signs in simple harmonic motion, comparing average speeds and reading acceleration from speed–time slopes.
+
+- **p014-i1** · question · none · both · exam high
+  - 2.15 Suggest a suitable physical situation for each of the following graphs (Fig 2.12):
+    - what: What is the task in this exercise? → Suggest a physical situation for each of the three graphs, rather than calculate a numerical answer.
+      - how: How should a suitable situation be checked? → First identify the vertical variable. Match the situation to position slopes in (a), velocity slopes and reversals in (b), and the brief acceleration pulse in (c). _(outside the book)_
+  - prerequisites: position–time graphs; velocity–time graphs; acceleration–time graphs
+- **p014-i2** · diagram · figure · image · exam high
+  - Position x against time t: an initial horizontal segment on x = 0; a straight rising segment reaching a positive position at the vertical axis; a straight falling segment crossing x = 0 and reaching a negative position; then a horizontal segment at that negative position. The printed markings A and B lie near the positive vertex and just below the origin, respectively. Panel (a).
+    - what: What sequence of motion is shown? → The object is initially at rest, then moves with constant positive velocity, reverses and moves with constant negative velocity, passes its initial position, and finally stops at a negative position. _(outside the book)_
+    - which: Which physical situation could produce this graph? → A person waits at a chosen reference point, walks uniformly away in the positive direction, turns and walks uniformly back past the reference point, then waits at another location. _(outside the book)_
+      - why: Why does the negative final position not imply continuing negative velocity? → Position is the graph height, whereas velocity is its slope. The final position is negative but its horizontal graph has zero slope, so the person is at rest. _(outside the book)_
+      - how: How should the sharp corners be interpreted physically? → They idealise very short changes of velocity. A real person turns or stops over a finite time, so the corners would be rounded on a sufficiently detailed graph. _(outside the book)_
+  - **khola (unpack):**
+    - position yaani चुने हुए zero से चीज़ कहाँ है · image: घर से आगे और पीछे की जगहें
+    - slope yaani समय बढ़ने पर line कितनी ऊपर या नीचे जाती है · image: चढ़ती और उतरती सड़क
+    - kyon: To describe a walker, first track location relative to one fixed reference point. _[standard]_ → A constant location gives a horizontal graph; uniform motion gives a straight sloping graph. _[standard]_ → Changing the sign of the slope represents reversal of motion. _[standard]_
+    - example / jagah: A person walking along a straight corridor.
+    - aage: Read rest and direction from slope, not from which side of the time axis the curve occupies.
+    - screen par: Move a walker while tracing each straight segment.
+    - is level ke liye: Distinguish idealised abrupt changes from finite-duration acceleration.
+  - prerequisites: signed position relative to an origin; velocity as slope of an x–t graph
+- **p014-i3** · diagram · figure · image · exam high
+  - Velocity v against time t: successive straight descending segments have approximately the same negative slope. Between segments the plotted velocity resets from negative to positive. Successive positive and negative extrema decrease in magnitude and the segments become shorter, approaching the time axis. Panel (b).
+    - what: What motion is represented between the sudden velocity changes? → Velocity decreases uniformly with time, indicating constant negative acceleration between the changes. _(outside the book)_
+    - which: Which familiar situation fits the whole graph? → A ball bouncing vertically on a floor, with upward chosen positive and some mechanical energy lost at each impact. _(outside the book)_
+      - why: Why do both the velocity range and flight duration decrease after successive bounces? → An inelastic impact returns the ball with a smaller upward speed. Under the same downward gravitational acceleration, it reaches a smaller height and returns to the floor sooner. _(outside the book)_
+      - how: How are a highest point and an impact distinguished? → At a highest point the descending straight segment crosses v = 0 continuously. At impact, velocity changes rapidly from downward to upward; the intervening impact is idealised as an abrupt reset. _(outside the book)_
+  - **khola (unpack):**
+    - velocity yaani कितनी तेजी से और किस तरफ चल रहा है · image: गेंद का ऊपर जाना और फिर नीचे लौटना
+    - acceleration yaani समय के साथ velocity कितनी बदलती है · image: ऊपर फेंकी गेंद की ऊपर जाने की तेजी कम होना
+    - kyon: A bouncing ball needs a sign convention to distinguish upward from downward motion. _[standard]_ → Gravity decreases its signed velocity at a constant rate during each free flight. _[standard]_ → Energy loss at each bounce reduces the next launch speed and flight time. _[standard]_
+    - example / jagah: A rubber ball bouncing on a hard floor.
+    - aage: A descending v–t line can include both upward and downward motion.
+    - screen par: Bounce the ball and trace decreasing velocity segments.
+    - is level ke liye: The impact acceleration is not −g; the constant-slope rule applies during free flight.
+  - prerequisites: acceleration as slope of a v–t graph; vertical motion under gravity; sign convention for velocity
+- **p014-i4** · diagram · figure · image · exam high
+  - Acceleration a against time t: acceleration is zero initially, rises into a narrow positive pulse, and returns to zero. The pulse is entirely above the time axis. Panel (c).
+    - what: What happens to velocity during and outside the pulse? → Velocity is constant before and after the pulse. During the pulse it increases in the positive direction, and its final value exceeds its initial value. _(outside the book)_
+    - which: Which physical situation could produce this acceleration? → A ball receives a brief push or kick in the positive direction and subsequently moves with approximately constant velocity when other forces are negligible along that direction. _(outside the book)_
+      - why: Why does returning to zero acceleration not mean returning to the original velocity? → Acceleration changes velocity. Its positive area over the contact interval gives a positive velocity change; zero acceleration afterwards preserves the new velocity rather than undoing that change. _(outside the book)_
+  - **khola (unpack):**
+    - pulse yaani बहुत थोड़े समय के लिए बढ़कर फिर घट जाना · image: गेंद को एक छोटा धक्का
+    - kyon: A brief push changes motion only while contact acts. _[standard]_ → Positive acceleration over a finite time adds positive velocity. _[standard]_ → When acceleration becomes zero, the changed velocity remains constant. _[standard]_
+    - example / jagah: A short push to a puck on a nearly frictionless horizontal surface.
+    - aage: The area of the pulse measures Δv, not displacement.
+    - screen par: Apply a brief push and preserve the resulting velocity.
+    - is level ke liye: Use Δv = ∫a dt; no numerical area is available from this unscaled sketch.
+  - prerequisites: acceleration as rate of change of velocity; area under an a–t graph
+- **p014-i5** · diagram_label · figure · image · exam high
+  - x labels the vertical position axis.
+    - what: What does x measure? → Signed position relative to the chosen origin; its SI unit is metre (m). _(outside the book)_
+    - which: Which part of the graph gives x? → The vertical coordinate of the plotted line at the chosen time. _(outside the book)_
+      - how: How is x different from distance travelled? → Position may be negative and depends on the origin; travelled distance accumulates along the motion. _(outside the book)_
+  - **khola (unpack):**
+    - x yaani zero से आगे या पीछे की जगह · image: घर के दोनों तरफ की जगहें
+    - example / jagah: Fig. 2.12(a).
+    - aage: Use slope to obtain velocity.
+    - screen par: Read the vertical coordinate.
+    - is level ke liye: SI unit: m.
+  - prerequisites: coordinate origin
+- **p014-i6** · diagram_label · figure · image · exam medium
+  - A is printed to the left of the upper positive-position vertex.
+    - what: Where is A printed? → Beside the upper vertex where the rising segment meets the falling segment.
+    - which: Which motion change occurs at that vertex? → The slope changes from positive to negative, indicating a reversal. _(outside the book)_
+      - why: Why should A not be assigned a numerical coordinate? → The drawing supplies no numerical position scale or definition of the marking. _(outside the book)_
+  - **khola (unpack):**
+    - example / jagah: The turning vertex of Fig. 2.12(a).
+    - aage: Positive position can coincide with a reversal.
+    - screen par: Highlight the meeting of the two slopes.
+  - prerequisites: velocity as position–time slope
+- **p014-i7** · diagram_label · figure · image · exam low
+  - B is printed just to the right of the vertical axis below the horizontal axis.
+    - what: What information is explicitly attached to B? → Only its printed location is supplied; the question does not define a coordinate or value for B.
+    - which: Which feature establishes the final rest position? → The final horizontal segment below x = 0, not the unexplained B marking. _(outside the book)_
+      - how: How should an undefined marking be handled? → Retain it in the reading but infer motion from the labelled axes and the plotted segments. _(outside the book)_
+  - **khola (unpack):**
+    - example / jagah: Fig. 2.12(a), B marking.
+    - aage: The physical interpretation remains qualitative.
+    - screen par: Locate B without assigning a value.
+  - prerequisites: reading graph axes
+- **p014-i8** · diagram_label · figure · image · exam high
+  - v labels the vertical velocity axis.
+    - what: What does v represent? → Signed velocity, measured in m s⁻¹ in SI. _(outside the book)_
+    - which: Which axis region represents downward motion in the bouncing-ball interpretation? → The negative-v region, when upward is chosen positive. _(outside the book)_
+      - how: How is acceleration obtained here? → From the slope of the v–t line, not its height. _(outside the book)_
+  - **khola (unpack):**
+    - v yaani दिशा के साथ चलने की तेजी · image: गेंद का ऊपर और नीचे जाना
+    - example / jagah: Fig. 2.12(b).
+    - aage: Negative v is physically meaningful.
+    - screen par: Separate positive and negative velocity.
+    - is level ke liye: SI unit: m s⁻¹.
+  - prerequisites: signed velocity
+- **p014-i9** · diagram_label · figure · image · exam high
+  - a labels the vertical acceleration axis.
+    - what: What does a measure? → Rate of change of velocity, with SI unit m s⁻². _(outside the book)_
+    - which: Which part represents nonzero acceleration? → The narrow positive pulse above the time axis.
+      - how: How does its height differ from its area? → Height gives acceleration at an instant; area over time gives velocity change. _(outside the book)_
+  - **khola (unpack):**
+    - a yaani velocity बदलने की दर · image: धक्का लगते समय तेजी बदलना
+    - example / jagah: Fig. 2.12(c).
+    - aage: Read a directly from the ordinate.
+    - screen par: Shade the acceleration pulse.
+    - is level ke liye: SI unit: m s⁻².
+  - prerequisites: rate of change of velocity
+- **p014-i10** · caption · none · both
+  - Fig. 2.12
+- **p014-i11** · question · none · both · exam high
+  - 2.16 Figure 2.13 gives the x-t plot of a particle executing one-dimensional simple harmonic motion. (You will learn about this motion in more detail in Chapter13). Give the signs of position, velocity and acceleration variables of the particle at t = 0.3 s, 1.2 s, – 1.2 s.
+    - what: What signs are obtained at the three specified times? → At 0.3 s: x < 0, v < 0, a > 0. At 1.2 s: x > 0, v > 0, a < 0. At −1.2 s: x < 0, v > 0, a > 0. _(outside the book)_
+      - how: How are the signs found without calculating exact coordinates? → Read x from the side of the time axis, v from the tangent slope, and a from the curvature or the SHM relation a = −ω²x. _(outside the book)_
+      - why: Why is a negative time not a negative velocity? → Negative time means an instant before the chosen time origin. Velocity still depends on the local slope of x against t. _(outside the book)_
+  - prerequisites: signed coordinates; velocity as tangent slope; acceleration as change of velocity
+- **p014-i12** · diagram · figure · image · exam high
+  - An oscillating smooth x–t curve crosses the horizontal axis repeatedly. The horizontal t axis is marked −2, −1, 0, 1, 2, 3; the vertical axis is labelled x. At t = 0 the curve crosses x = 0 downward. There are troughs between −2 and −1, between 0 and 1, and between 2 and 3, and crests between −1 and 0, between 1 and 2, and after 3.
+    - what: What does the oscillating graph depict? → The particle repeatedly moves on either side of x = 0 in one-dimensional simple harmonic motion.
+    - which: Which visual feature determines each sign? → Height determines x, tangent tilt determines v, and how the tangent slope changes determines a. _(outside the book)_
+      - how: How does curvature give acceleration? → For concave-up portions, slope increases with time so a is positive. For concave-down portions, slope decreases so a is negative. _(outside the book)_
+      - why: Why is acceleration opposite to position in this motion? → In SHM the acceleration points towards equilibrium: a = −ω²x, where ω is angular frequency in rad s⁻¹. Thus x > 0 gives a < 0 and x < 0 gives a > 0. _(outside the book)_
+        - which: Which misconception appears at a crest or trough? → The slope is zero there, so velocity is zero, but the curvature and restoring acceleration are not zero. _(outside the book)_
+  - **khola (unpack):**
+    - simple harmonic motion yaani बीच की जगह के दोनों तरफ बार-बार चलना, जिसमें acceleration बीच की तरफ और दूरी के अनुपात में होता है · image: spring से जुड़ा block आगे-पीछे चलता है
+    - curvature yaani curve किस तरफ मुड़ रहा है · image: कटोरी जैसी और उलटी कटोरी जैसी line
+    - kyon: A snapshot of position cannot establish whether a particle is moving left or right. _[standard]_ → The tangent gives velocity, and the change of tangent slope gives acceleration. _[standard]_ → For this SHM curve, restoring acceleration has the opposite sign to displacement. _[standard]_
+    - example / jagah: A block oscillating along a straight horizontal line on a spring.
+    - aage: The graph yields signs without needing amplitude or a fitted equation.
+    - screen par: Drop time guides, draw tangents and highlight curvature.
+    - is level ke liye: Use the sign table for the three instants; do not infer exact amplitudes from the sketch.
+  - prerequisites: positive and negative graph heights; tangent slope; concave-up and concave-down curves
+- **p014-i13** · caption · none · both
+  - Fig. 2.13
+- **p014-i14** · question · none · both · exam high
+  - 2.17 Figure 2.14 gives the x-t plot of a particle in one-dimensional motion. Three different equal intervals of time are shown. In which interval is the average speed greatest, and in which is it the least ? Give the sign of average velocity for each interval.
+    - what: What is the answer for average speed and average velocity? → Average speed is greatest in interval 3 and least in interval 2. Average velocity is positive in intervals 1 and 2 and negative in interval 3. _(outside the book)_
+      - how: How can average speeds be compared? → The durations are equal, so compare distances travelled within the marked strips. Each strip is monotonic, making distance equal to the magnitude of its endpoint displacement. _(outside the book)_
+      - why: Why not simply compare position heights? → Speed depends on how far position changes during the interval, not on how far the particle is from the origin. _(outside the book)_
+  - prerequisites: average speed as distance divided by time; average velocity as displacement divided by time
+- **p014-i15** · diagram · figure · image · exam high
+  - An x–t curve starts at positive x, rises to a positive maximum, falls steeply through x = 0 to a negative minimum, then rises again. Three equal-width shaded time strips are labelled 1, 2 and 3. Strip 1 lies on the rising positive-position segment; strip 2 lies near the crest on its rising side; strip 3 lies on the steep descending negative-position segment before the trough. Axes are x vertically and t horizontally.
+    - what: What do the shaded strips specify? → Three different equal time intervals over which the requested averages are to be compared.
+    - which: Which strip has the largest and smallest distance travelled? → Strip 3 has the largest vertical position change in magnitude; strip 2 has the smallest. _(outside the book)_
+      - how: How is the sign of average velocity obtained? → Compare the final and initial positions in each strip: x increases in 1 and 2, and decreases in 3. Since duration is positive, these give positive, positive and negative average velocities. _(outside the book)_
+      - why: Why does this comparison require checking for a reversal inside a strip? → If a particle reverses, distance includes both parts of the path while endpoint displacement can cancel. Then |Δx|/Δt would not give average speed. _(outside the book)_
+  - **khola (unpack):**
+    - average speed yaani कुल चली दूरी को लगे समय से बाँटना · image: पूरे सफर की दूरी और कुल समय
+    - average velocity yaani शुरू से आखिर तक जगह के बदलाव को समय से बाँटना · image: चलकर वापस घर आने पर जगह का कुल बदलाव zero
+    - equal intervals of time yaani हर हिस्से में उतना ही समय · image: घड़ी के बराबर लंबे हिस्से
+    - kyon: To decide where motion is fastest on average, compare distance per equal duration. _[standard]_ → Check that each marked interval has no reversal before replacing distance by |Δx|. _[standard]_ → Compare endpoint changes and retain their signs for average velocity. _[standard]_
+    - example / jagah: The three shaded strips in Fig. 2.14.
+    - aage: The steep descending strip has high speed despite negative velocity.
+    - screen par: Project each strip's endpoints onto the position axis and compare changes.
+    - is level ke liye: Use average velocity = Δx/Δt and average speed = total distance/Δt; both have SI unit m s⁻¹.
+  - prerequisites: distance versus displacement; time interval; secant slope
+- **p014-i16** · caption · none · both
+  - Fig. 2.14
+- **p014-i17** · question · none · both · exam high
+  - 2.18 Figure 2.15 gives a speed-time graph of a particle in motion along a constant direction. Three equal intervals of time are shown. In which interval is the average acceleration greatest in magnitude? In which interval is the average speed greatest ? Choosing the positive direction as the constant direction of motion, give the signs of v and a in the three intervals. What are the accelerations at the points A, B, C and D ?
+    - what: What are the requested comparisons and signs? → The magnitude of average acceleration is greatest in interval 2. Average speed is greatest in interval 3. Velocity is positive in all three intervals; acceleration is positive in 1, negative in 2 and positive in 3. Acceleration is zero at A, B, C and D in the intended sketch. _(outside the book)_
+      - how: How are the two averages distinguished? → Average acceleration is endpoint velocity change divided by duration. Average speed is area under the speed–time curve divided by duration. Equal widths permit comparison of endpoint changes for the first and areas for the second. _(outside the book)_
+      - why: Why may the speed curve be used as a velocity curve here? → The motion stays in one direction, and that direction is explicitly chosen positive, so signed velocity equals speed. _(outside the book)_
+  - prerequisites: speed versus velocity; average acceleration; area under a speed–time graph; tangent slope
+- **p014-i18** · diagram · figure · image · exam high
+  - Speed–time graph with vertical axis Speed and horizontal axis t. The curve stays above the time axis, begins near A with an almost horizontal tangent, rises to a first peak B, falls to a trough C, rises to a higher peak D, and then falls. Three equal-width shaded strips are marked 1, 2 and 3: 1 lies on the first rise, 2 on the fall after B, and 3 on the rise immediately before D.
+    - what: What three graphical readings does this figure require? → Read speed from height, instantaneous acceleration from tangent slope, and distance travelled from area under the speed–time curve. _(outside the book)_
+    - which: Which marked interval gives the largest speed change in magnitude and which gives the largest area? → Interval 2 gives the greatest magnitude of endpoint speed change; interval 3 gives the largest area for the same duration. _(outside the book)_
+      - how: How should average acceleration be assessed near the top of the graph? → Use the two endpoints of the full shaded interval to form Δv/Δt, rather than substituting the slope at the nearby maximum D. _(outside the book)_
+      - why: Why is negative acceleration compatible with positive velocity in interval 2? → The particle continues moving in the positive direction while slowing down. Positive velocity gives direction; negative acceleration tells how that velocity is changing. _(outside the book)_
+        - how: How can the mathematical rules be stated precisely? → With the direction convention used here, a_avg = (v_f − v_i)/Δt, a = dv/dt and average speed = (1/Δt)∫speed dt. Here v_i and v_f are endpoint velocities in m s⁻¹, Δt is duration in s, and a is in m s⁻². _(outside the book)_
+  - **khola (unpack):**
+    - average acceleration yaani पूरे समय में velocity का बदलाव, उस समय से बाँटा हुआ · image: गाड़ी की शुरू और आखिर की speed की तुलना
+    - instantaneous acceleration yaani ठीक उसी पल velocity बदलने की दर · image: एक पल में गाड़ी की तेजी बढ़ना या घटना
+    - kyon: A fast-moving particle may be speeding up, slowing down or momentarily maintaining speed. _[standard]_ → Separate graph height from slope to distinguish speed from acceleration. _[standard]_ → For interval averages, compare endpoint changes or enclosed areas according to the required quantity. _[standard]_
+    - example / jagah: A vehicle travelling in one direction while its speed rises and falls.
+    - aage: Interval 3 can have the greatest average speed without the greatest average acceleration magnitude.
+    - screen par: Compare heights, draw secants and tangents, then shade equal-width areas.
+    - is level ke liye: The constant-direction condition is essential when identifying speed with signed velocity.
+  - prerequisites: velocity sign convention; secant and tangent slopes; area under a graph
+- **p014-i19** · diagram_label · figure · image · exam high
+  - A labels the beginning of the speed curve, where the tangent is approximately horizontal.
+    - what: What is the intended acceleration at A? → Zero, because the intended tangent at A is horizontal. _(outside the book)_
+    - which: Which quantity remains nonzero at A? → Speed, since A is above the time axis. _(outside the book)_
+      - why: Why does positive speed not require positive acceleration? → Acceleration depends on speed's rate of change, not its value, for this fixed-direction motion. _(outside the book)_
+  - **khola (unpack):**
+    - example / jagah: Point A in Fig. 2.15.
+    - aage: Nonzero speed can coexist with zero acceleration.
+    - screen par: Draw a horizontal tangent at A.
+    - is level ke liye: Do not infer a small numerical slope from printing imperfections.
+  - prerequisites: slope of a speed–time graph
+- **p014-i20** · diagram_label · figure · image · exam high
+  - B labels the first local maximum of speed.
+    - what: What is the acceleration at B? → Zero at the smooth local maximum, where the tangent is horizontal. _(outside the book)_
+    - which: Which change occurs across B? → The curve changes from rising to falling, so acceleration changes from positive to negative. _(outside the book)_
+      - why: Why is the particle not at rest at B? → B is a maximum of speed, not a zero of speed; its graph height is positive. _(outside the book)_
+  - **khola (unpack):**
+    - example / jagah: Point B in Fig. 2.15.
+    - aage: Speeding up changes to slowing down.
+    - screen par: Flatten the tangent at B.
+    - is level ke liye: Distinguish a speed–time maximum from a position–time maximum.
+  - prerequisites: horizontal tangent at a smooth maximum
+- **p014-i21** · diagram_label · figure · image · exam high
+  - C labels the local minimum of speed between peaks B and D.
+    - what: What is the acceleration at C? → Zero because the smooth minimum has a horizontal tangent. _(outside the book)_
+    - which: Which direction of motion occurs at C? → The particle still moves in the chosen positive direction because its speed is above zero and the direction is fixed. _(outside the book)_
+      - why: Why is C not a turning point of the particle's path? → A minimum in positive speed does not reverse velocity; the particle merely changes from slowing down to speeding up. _(outside the book)_
+  - **khola (unpack):**
+    - example / jagah: Point C in Fig. 2.15.
+    - aage: Acceleration changes from negative to positive.
+    - screen par: Pass through the trough without reversing the motion arrow.
+  - prerequisites: speed versus direction of motion; horizontal tangent
+- **p014-i22** · diagram_label · figure · image · exam high
+  - D labels the higher local maximum of speed, near the third shaded interval.
+    - what: What is the acceleration at D? → Zero at the smooth peak, whose tangent is horizontal. _(outside the book)_
+    - which: Which is larger at D than at B? → Speed is larger at D, but instantaneous acceleration is zero at both peaks. _(outside the book)_
+      - why: Why does zero acceleration at D not force zero average acceleration in interval 3? → A single-instant slope and the endpoint velocity change over an interval are different measurements. _(outside the book)_
+  - **khola (unpack):**
+    - example / jagah: Point D in Fig. 2.15.
+    - aage: Large speed can coincide with zero instantaneous acceleration.
+    - screen par: Compare D's height with its horizontal tangent.
+  - prerequisites: instantaneous versus average acceleration
+- **p014-i23** · caption · none · both
+  - Fig. 2.15
+- **p014-i24** · diagram_label · figure · image · exam high
+  - x labels the vertical position axis.
+    - what: What does this ordinate represent? → Signed position relative to equilibrium, in metres in SI. _(outside the book)_
+    - which: Which side corresponds to negative position? → The region below the horizontal time axis. _(outside the book)_
+      - how: How is its sign used for SHM acceleration? → Acceleration has the opposite sign through a = −ω²x. _(outside the book)_
+  - **khola (unpack):**
+    - example / jagah: Fig. 2.13.
+    - aage: Locate each required point above or below zero.
+    - screen par: Project the curve onto the x axis.
+  - prerequisites: signed position
+- **p014-i25** · diagram_label · figure · image · exam high
+  - x labels the vertical position axis.
+    - what: What does x represent here? → Signed position along the line of motion, in metres in SI. _(outside the book)_
+    - which: Which changes should be compared over the strips? → The initial-to-final position changes, with magnitudes used for distance in these monotonic strips. _(outside the book)_
+      - why: Why not compare the absolute heights? → Changing the position origin changes heights but does not change the motion or speeds. _(outside the book)_
+  - **khola (unpack):**
+    - example / jagah: Fig. 2.14.
+    - aage: Use Δx for average velocity.
+    - screen par: Mark endpoint height differences.
+  - prerequisites: position origin; displacement
+- **p014-i26** · diagram_label · figure · image · exam high
+  - Speed labels the vertical axis.
+    - what: What does graph height measure? → Speed, the magnitude of velocity, in m s⁻¹. _(outside the book)_
+    - which: Which condition lets speed equal signed velocity in this problem? → The particle's constant direction of motion is chosen positive. _(outside the book)_
+      - how: How does this affect slope interpretation? → Under this convention the speed–time slope gives signed acceleration directly. _(outside the book)_
+  - **khola (unpack):**
+    - Speed yaani बिना दिशा बताए चलने की तेजी · image: गाड़ी का speedometer
+    - example / jagah: Fig. 2.15.
+    - aage: Positive speed need not mean positive acceleration.
+    - screen par: Read height and then inspect slope separately.
+    - is level ke liye: Speed has SI unit m s⁻¹.
+  - prerequisites: speed as magnitude of velocity
+- **p014-i27** · symbol · figure · image · exam high
+  - Each horizontal axis is labelled t, with its arrow pointing towards increasing time. Fig. 2.13 additionally shows time markings −2, −1, 0, 1, 2 and 3. The 1, 2 and 3 under the shaded strips in Figs. 2.14 and 2.15 identify intervals, not calibrated time values.
+    - what: What does t represent? → Time relative to the selected time origin, with SI unit second (s). _(outside the book)_
+    - which: Which numbered markings should not be treated as seconds? → The labels 1, 2 and 3 identifying shaded intervals in Figs. 2.14 and 2.15. _(outside the book)_
+      - why: Why can Fig. 2.13 contain negative times? → Its time origin is a chosen reference instant; negative values identify earlier instants. _(outside the book)_
+  - **khola (unpack):**
+    - t yaani चुने हुए zero पल से पहले या बाद का समय · image: दौड़ शुरू होने के पल को zero मानना
+    - kyon: To compare motion, first identify when each event occurs. _[standard]_ → A chosen time origin allows both earlier and later times without changing physical motion. _[standard]_
+    - example / jagah: Every graph on this page.
+    - aage: Read time from left to right; identify interval labels separately.
+    - screen par: Move a time cursor rightward across each graph.
+    - is level ke liye: Negative coordinate time does not mean a negative duration.
+  - prerequisites: coordinate reference origin; elapsed time

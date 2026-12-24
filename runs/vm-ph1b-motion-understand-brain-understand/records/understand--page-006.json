@@ -1,0 +1,2128 @@
+{
+ "schema": "bie.brain.process-record/1",
+ "section": "understand",
+ "unit": "page-006",
+ "status": "passed",
+ "instructions_version": "understand-page/5",
+ "rulebook_version": "aatma@1+canvas_profile@2026-11-03.1+content_types@2026-10-27.1+dikhane_ki_kitaab@2+econ_videos@2026-11-05.1+explanations@2026-10-24.3+level_profiles@2026-10-24.1+places@2026-11-03.1+saanche@2026-11-02.2+simple_hindi@2026-10-28.1+teacher_examples@2026-10-29.1+vision-2026-10-21@2026-10-21.18+visual_grammar@2026-10-31.1+visual_levels@2026-10-26.2+visual_verbs@2026-11-02.3",
+ "rulebook_digest": "6002725e0e68a352b4f8e284eb9daa8a212bfef31e578b765578a4d19c6abe5f",
+ "rules_used": [
+  "EV-U01",
+  "EV-U02",
+  "EV-U03",
+  "EV-U04",
+  "EV-U05",
+  "G-01",
+  "G-02",
+  "G-03",
+  "G-05",
+  "G-06",
+  "G-07",
+  "S1-01",
+  "S1-02",
+  "S1-03",
+  "S1-04",
+  "S1-05",
+  "S1-06",
+  "S1-07",
+  "S1-08",
+  "S1-09",
+  "S1-10",
+  "S1-11",
+  "S1-13",
+  "S1-14",
+  "S1-15",
+  "S1-16",
+  "S2-11"
+ ],
+ "maker_route": "codex",
+ "reviewer_route": "codex-checker",
+ "maker_model": "gpt-6.1-sol",
+ "reviewer_model": "gpt-6.1-sol",
+ "reviewer_independence": "same_model_temporary",
+ "inputs_digest": "cef66a66fa5623bec7bd657ac7b042c99df3d86f21d5aae239b486c5e54deb02",
+ "card": {
+  "card": "bie.task-card/1",
+  "card_id": "understand.read_page@2-motion-in-a-straight-line/page-006",
+  "section": "understand",
+  "task": "read_page",
+  "prefix": {
+   "prefix_id": "understand.read_page/4",
+   "rulebook_version": "aatma@1+canvas_profile@2026-11-03.1+content_types@2026-10-27.1+dikhane_ki_kitaab@2+econ_videos@2026-11-05.1+explanations@2026-10-24.3+level_profiles@2026-10-24.1+places@2026-11-03.1+saanche@2026-11-02.2+simple_hindi@2026-10-28.1+teacher_examples@2026-10-29.1+vision-2026-10-21@2026-10-21.18+visual_grammar@2026-10-31.1+visual_levels@2026-10-26.2+visual_verbs@2026-11-02.3",
+   "content_types_version": "2026-10-27.1",
+   "schema_id": "bie.brain.understand-page/5",
+   "sha256": "aca97e275931d32da62f2470b029995dc41c82d9e5c59e722220190130fc82ab"
+  },
+  "unit": {
+   "unit_id": "page-006",
+   "title": "Page 6 of 14",
+   "pages": [
+    6
+   ]
+  },
+  "parts": [
+   {
+    "part_id": "b1",
+    "item_ids": [
+     "p0006-b0006"
+    ],
+    "type": "cause_effect",
+    "questions": [
+     "why",
+     "how"
+    ],
+    "focus": "BIE proposes cause_effect (strong): pattern 'Thus'"
+   },
+   {
+    "part_id": "b2",
+    "item_ids": [
+     "p0006-b0008",
+     "p0006-b0011"
+    ],
+    "type": "facts_numbers",
+    "questions": [
+     "what",
+     "evidence"
+    ],
+    "focus": "BIE proposes facts_numbers (strong): pattern 'v =v'"
+   },
+   {
+    "part_id": "b3",
+    "item_ids": [
+     "p0006-b0022"
+    ],
+    "type": "facts_numbers",
+    "questions": [
+     "what",
+     "evidence"
+    ],
+    "focus": "BIE proposes facts_numbers (strong): pattern 't = 0'"
+   },
+   {
+    "part_id": "b4",
+    "item_ids": [
+     "p0006-b0023"
+    ],
+    "type": "cause_effect",
+    "questions": [
+     "why",
+     "how"
+    ],
+    "focus": "BIE proposes cause_effect (weak): 'if'"
+   },
+   {
+    "part_id": "b5",
+    "item_ids": [
+     "p0006-b0024"
+    ],
+    "type": "facts_numbers",
+    "questions": [
+     "what",
+     "evidence"
+    ],
+    "focus": "BIE proposes facts_numbers (strong): pattern 't = 0'"
+   },
+   {
+    "part_id": "b6",
+    "item_ids": [
+     "p0006-b0025"
+    ],
+    "type": "process",
+    "questions": [
+     "how",
+     "when"
+    ],
+    "focus": "BIE proposes process (weak): 'then'"
+   },
+   {
+    "part_id": "b7",
+    "item_ids": [
+     "p0006-b0028",
+     "p0006-b0031"
+    ],
+    "type": "facts_numbers",
+    "questions": [
+     "what",
+     "evidence"
+    ],
+    "focus": "BIE proposes facts_numbers (strong): pattern 'v =v'"
+   },
+   {
+    "part_id": "b8",
+    "item_ids": [
+     "p0006-b0044",
+     "p0006-b0046"
+    ],
+    "type": "facts_numbers",
+    "questions": [
+     "what",
+     "evidence"
+    ],
+    "focus": "BIE proposes facts_numbers (strong): pattern 'a = d'"
+   },
+   {
+    "part_id": "b9",
+    "item_ids": [
+     "p0006-b0059"
+    ],
+    "type": "facts_numbers",
+    "questions": [
+     "what",
+     "evidence"
+    ],
+    "focus": "BIE proposes facts_numbers (strong): pattern 'v =v'"
+   },
+   {
+    "part_id": "b10",
+    "item_ids": [
+     "p0006-b0063.2",
+     "p0006-b0066"
+    ],
+    "type": "facts_numbers",
+    "questions": [
+     "what",
+     "evidence"
+    ],
+    "focus": "BIE proposes facts_numbers (strong): pattern 'v = d'"
+   },
+   {
+    "part_id": "b11",
+    "item_ids": [
+     "p0006-b0011.2"
+    ],
+    "type": "facts_numbers",
+    "questions": [
+     "what",
+     "evidence"
+    ],
+    "focus": "BIE proposes facts_numbers (strong): pattern 'x = x'"
+   },
+   {
+    "part_id": "b12",
+    "item_ids": [
+     "p0006-b0014.3",
+     "p0006-b0017"
+    ],
+    "type": "facts_numbers",
+    "questions": [
+     "what",
+     "evidence"
+    ],
+    "focus": "BIE proposes facts_numbers (strong): pattern 'a = d'"
+   },
+   {
+    "part_id": "b13",
+    "item_ids": [
+     "p0006-b0037.2"
+    ],
+    "type": "facts_numbers",
+    "questions": [
+     "what",
+     "evidence"
+    ],
+    "focus": "BIE proposes facts_numbers (strong): pattern '20 m'"
+   },
+   {
+    "part_id": "b14",
+    "item_ids": [
+     "p0006-b0040"
+    ],
+    "type": "facts_numbers",
+    "questions": [
+     "what",
+     "evidence"
+    ],
+    "focus": "BIE proposes facts_numbers (strong): pattern '25.0 m'"
+   },
+   {
+    "part_id": "b15",
+    "item_ids": [
+     "p0006-b0044.2"
+    ],
+    "type": "facts_numbers",
+    "questions": [
+     "what",
+     "evidence"
+    ],
+    "focus": "BIE proposes facts_numbers (strong): pattern '10 m'; pattern 'g = 1'"
+   },
+   {
+    "part_id": "b16",
+    "item_ids": [
+     "p0006-b0050.2"
+    ],
+    "type": "figure",
+    "questions": [
+     "what",
+     "which"
+    ],
+    "focus": "BIE proposes figure (weak): 'Fig.'"
+   },
+   {
+    "part_id": "b17",
+    "item_ids": [
+     "p0006-b0052",
+     "p0006-b0053.3",
+     "p0006-b0054"
+    ],
+    "type": "facts_numbers",
+    "questions": [
+     "what",
+     "evidence"
+    ],
+    "focus": "BIE proposes facts_numbers (strong): pattern '20 m'"
+   },
+   {
+    "part_id": "b18",
+    "item_ids": [
+     "p0006-b0056"
+    ],
+    "type": "cause_effect",
+    "questions": [
+     "why",
+     "how"
+    ],
+    "focus": "BIE proposes cause_effect (weak): 'if'"
+   },
+   {
+    "part_id": "b19",
+    "item_ids": [
+     "p0006-b0057.2"
+    ],
+    "type": "process",
+    "questions": [
+     "how",
+     "when"
+    ],
+    "focus": "BIE proposes process (weak): 'then'"
+   },
+   {
+    "part_id": "b20",
+    "item_ids": [
+     "p0006-b0065"
+    ],
+    "type": "facts_numbers",
+    "questions": [
+     "what",
+     "evidence"
+    ],
+    "focus": "BIE proposes facts_numbers (strong): pattern '20 m'"
+   },
+   {
+    "part_id": "img",
+    "item_ids": [
+     "p0006-image"
+    ],
+    "type": "none",
+    "questions": [
+     "what"
+    ],
+    "focus": "The page image: capture every table, diagram, label and arrow it shows (S1-01); its items get the type of what they show."
+   }
+  ],
+  "rules": [
+   "EV-U01",
+   "EV-U02",
+   "EV-U03",
+   "EV-U04",
+   "EV-U05",
+   "G-01",
+   "G-02",
+   "G-03",
+   "G-05",
+   "G-06",
+   "G-07",
+   "S1-01",
+   "S1-02",
+   "S1-03",
+   "S1-04",
+   "S1-05",
+   "S1-06",
+   "S1-07",
+   "S1-08",
+   "S1-09",
+   "S1-10",
+   "S1-11",
+   "S1-13",
+   "S1-14",
+   "S1-15",
+   "S1-16",
+   "S2-11"
+  ],
+  "output": {
+   "schema_id": "bie.brain.understand-page/5",
+   "mode": "full",
+   "max_output_tokens": 32000
+  },
+  "coverage": {
+   "must_cover": [
+    "p0006-b0002",
+    "p0006-b0003",
+    "p0006-b0006",
+    "p0006-b0007",
+    "p0006-b0008",
+    "p0006-b0011",
+    "p0006-b0014",
+    "p0006-b0014.2",
+    "p0006-b0016",
+    "p0006-b0018",
+    "p0006-b0020",
+    "p0006-b0021",
+    "p0006-b0022",
+    "p0006-b0023",
+    "p0006-b0024",
+    "p0006-b0025",
+    "p0006-b0027",
+    "p0006-b0028",
+    "p0006-b0031",
+    "p0006-b0031.2",
+    "p0006-b0034",
+    "p0006-b0037",
+    "p0006-b0038",
+    "p0006-b0039",
+    "p0006-b0042",
+    "p0006-b0044",
+    "p0006-b0046",
+    "p0006-b0048",
+    "p0006-b0050",
+    "p0006-b0051",
+    "p0006-b0053",
+    "p0006-b0053.2",
+    "p0006-b0055",
+    "p0006-b0057",
+    "p0006-b0059",
+    "p0006-b0063",
+    "p0006-b0063.2",
+    "p0006-b0066",
+    "p0006-b0067",
+    "p0006-b0068",
+    "p0006-b0003.2",
+    "p0006-b0007.2",
+    "p0006-b0011.2",
+    "p0006-b0013",
+    "p0006-b0014.3",
+    "p0006-b0017",
+    "p0006-b0019",
+    "p0006-b0021.2",
+    "p0006-b0022.2",
+    "p0006-b0022.3",
+    "p0006-b0024.2",
+    "p0006-b0027.2",
+    "p0006-b0029",
+    "p0006-b0030",
+    "p0006-b0032",
+    "p0006-b0033",
+    "p0006-b0036",
+    "p0006-b0037.2",
+    "p0006-b0038.2",
+    "p0006-b0039.2",
+    "p0006-b0040",
+    "p0006-b0041",
+    "p0006-b0043",
+    "p0006-b0044.2",
+    "p0006-b0047",
+    "p0006-b0049",
+    "p0006-b0050.2",
+    "p0006-b0052",
+    "p0006-b0053.3",
+    "p0006-b0054",
+    "p0006-b0056",
+    "p0006-b0057.2",
+    "p0006-b0058",
+    "p0006-b0061",
+    "p0006-b0063.3",
+    "p0006-b0065",
+    "p0006-b0067.2",
+    "p0006-b0068.2"
+   ],
+   "claim_field": "items[].block_ids or boilerplate_block_ids",
+   "may_skip": [
+    {
+     "item_id": "p0006-b0001",
+     "reason": "running head or page line (BIE's code reader: it repeats on other pages, or is only a number)"
+    },
+    {
+     "item_id": "p0006-b0070",
+     "reason": "running head or page line (BIE's code reader: it repeats on other pages, or is only a number)"
+    }
+   ]
+  },
+  "context": {
+   "map_slice": [],
+   "before": "Reprint 2026-27",
+   "after": "MOTION IN A STRAIGHT LINE 19"
+  },
+  "source": {
+   "block_ids": [
+    "p0006-b0001",
+    "p0006-b0002",
+    "p0006-b0003",
+    "p0006-b0006",
+    "p0006-b0007",
+    "p0006-b0008",
+    "p0006-b0011",
+    "p0006-b0014",
+    "p0006-b0014.2",
+    "p0006-b0016",
+    "p0006-b0018",
+    "p0006-b0020",
+    "p0006-b0021",
+    "p0006-b0022",
+    "p0006-b0023",
+    "p0006-b0024",
+    "p0006-b0025",
+    "p0006-b0027",
+    "p0006-b0028",
+    "p0006-b0031",
+    "p0006-b0031.2",
+    "p0006-b0034",
+    "p0006-b0037",
+    "p0006-b0038",
+    "p0006-b0039",
+    "p0006-b0042",
+    "p0006-b0044",
+    "p0006-b0046",
+    "p0006-b0048",
+    "p0006-b0050",
+    "p0006-b0051",
+    "p0006-b0053",
+    "p0006-b0053.2",
+    "p0006-b0055",
+    "p0006-b0057",
+    "p0006-b0059",
+    "p0006-b0063",
+    "p0006-b0063.2",
+    "p0006-b0066",
+    "p0006-b0067",
+    "p0006-b0068",
+    "p0006-b0003.2",
+    "p0006-b0007.2",
+    "p0006-b0011.2",
+    "p0006-b0013",
+    "p0006-b0014.3",
+    "p0006-b0017",
+    "p0006-b0019",
+    "p0006-b0021.2",
+    "p0006-b0022.2",
+    "p0006-b0022.3",
+    "p0006-b0024.2",
+    "p0006-b0027.2",
+    "p0006-b0029",
+    "p0006-b0030",
+    "p0006-b0032",
+    "p0006-b0033",
+    "p0006-b0036",
+    "p0006-b0037.2",
+    "p0006-b0038.2",
+    "p0006-b0039.2",
+    "p0006-b0040",
+    "p0006-b0041",
+    "p0006-b0043",
+    "p0006-b0044.2",
+    "p0006-b0047",
+    "p0006-b0049",
+    "p0006-b0050.2",
+    "p0006-b0052",
+    "p0006-b0053.3",
+    "p0006-b0054",
+    "p0006-b0056",
+    "p0006-b0057.2",
+    "p0006-b0058",
+    "p0006-b0061",
+    "p0006-b0063.3",
+    "p0006-b0065",
+    "p0006-b0067.2",
+    "p0006-b0068.2",
+    "p0006-b0070"
+   ],
+   "page_images": [
+    {
+     "page": 6,
+     "sha256": "6cabd18ed81092870bfe7cd687e44b7e39d4eb54e665cd69a12b9ae61b8722ca"
+    }
+   ]
+  }
+ },
+ "prefix_sha256": "aca97e275931d32da62f2470b029995dc41c82d9e5c59e722220190130fc82ab",
+ "review_prefix_sha256": "2d99b88cc41ddb2dc6d6bdc85cbd784d80bee2b6885163540c21ec41bc47c084",
+ "inputs": {
+  "system": "BIE task prefix understand.read_page/4 · rulebook aatma@1+canvas_profile@2026-11-03.1+content_types@2026-10-27.1+dikhane_ki_kitaab@2+econ_videos@2026-11-05.1+explanations@2026-10-24.3+level_profiles@2026-10-24.1+places@2026-11-03.1+saanche@2026-11-02.2+simple_hindi@2026-10-28.1+teacher_examples@2026-10-29.1+vision-2026-10-21@2026-10-21.18+visual_grammar@2026-10-31.1+visual_levels@2026-10-26.2+visual_verbs@2026-11-02.3 · content types 2026-10-27.1 · schema bie.brain.understand-page/5\n\nYou are BIE's book-understanding section: an expert teacher of Physics (NCERT Class 11) for Class 11 students and NEET / JEE aspirants preparing for NEET / JEE.\nYou read one page of a book chapter with two eyes, the page's native text blocks and the page image, and turn it into a complete,\nquestion-based teacher's understanding. Later BIE sections build the video lessons, the chapter game and the notes only from what you\ncapture, so anything you miss is missing from the whole course. Your output is internal to BIE: write it in clear English and keep the\nbook's own terms and spellings.\nCourse: \"2. Motion in a Straight Line\" · subject: Physics (NCERT Class 11) · learners: Class 11 students and NEET / JEE aspirants · exam: NEET / JEE · learner language: Hinglish.\n\nNavin's rules for this task (follow every one):\n[EV-U01] Teaching order is not page order: open each concept with the problem, need or puzzle it answers, then name it, then define it. Recall the earlier idea it stands on before using it (half of the reference videos open by recalling the previous idea).\n[EV-U02] Cut a topic with the strategy that fits the concept: an instrument (bond, bill, swap) - follow one of it through its life (issue, promise, risk, resale, return) and bring each term at the step that needs it; a cause or a real-vs-nominal idea - hold one small market or one product fixed and change one thing at a time; a series of rules or tools - problem, answer, its limit, the next problem; a policy goal - ask 'what does this depend on?' backwards until a lever appears, and name control of that lever; a whole and its parts - name the term where the parts disagree with the whole; a new pair of terms - teach it through a pair the learner knows; an exception - build the normal rule first, then the case that breaks it; competing definitions - test each on a small made-up country until its numbers break; a dense official definition - cut it into phrases, each phrase one step of a worked example; a national total - scale up from one person to a family to the country.\n[EV-U03] History of institutions: cut at each law or committee; before each law ask the question it answers; then the law, then the institution or change it made, then the result, all on one running timeline that returns as the recap.\n[EV-U04] Teach in layers and say so: first the everyday picture that is enough for anyone, then the exam layer ('UPSC ke liye thoda aur gehrai mein'); related measures (GDP, GNP, NDP, NNP; CPI, WPI, food index; headline and core) are taught as one world with one running example in which each measure is one filter, addition or subtraction on the same numbers.\n[EV-U05] Successive systems, institutions and reforms (PLR to BPLR to base rate to MCLR; IFCI to the state DFIs, ICICI, IDBI and SIDBI; nationalisation to the 1991 reforms): each one enters as the fix for the previous one's named problem and leaves with the evidence that it fell short (one number: a 1.25-point cut reached loans as 0.6), which is the next one's problem. Give the lens first (a U-turn, a pendulum) before the details, and the map of categories only after the story (E58).\n[G-01] Everything taught comes from the book. Knowledge from outside the book is allowed only to explain the book better; it is marked as outside, standard textbook-level and correct. Never invent facts, numbers, names or quotations.\n[G-02] Work like the best teacher of these learners and this exam, not like a summariser. Depth beats brevity: nothing teachable on the page is skipped or compressed away, and every explanation makes a student understand, not just remember. Depth means understanding, not length: lesson narration keeps S2-01's time by cutting repetition and side-tracks, never book content.\n[G-03] Before the output, fill 'notes' with brief notes for the reviewer and for Navin: what this unit is about, the key questions a teacher must answer about it, the main decisions you made with a one-line reason each, and anything uncertain. Keep the notes short; they explain the work, they are not the work.\n[G-05] Never drop or compress away what the book teaches to fit a length. If a unit of work is too large, it is split by BIE into smaller units; within a unit, the book's content is complete. Lesson narration has a time target (S2-01), met by cutting repetition and side-tracks, never book content.\n[G-06] BIE is the link between the learner and the book, like a teacher (Navin, 24 October 2026). The book is the base; BIE carries its text, easy or hard, into the learner's mind. Never just read the line out: every book line is opened (what its words mean, why it is so, where it is seen, what follows), at the depth of the level profile.\n[G-07] Two layers, like a film (Navin, 24 October 2026). The writer layer (understanding, plan, script) decides what is said and how deep, following the level profile and the book's own level. The presentation layer (director, video blocks, render) is the same skilled quality for every learner, from class 6 to postgraduate; only the detail shown follows the level, never the craft.\n[S1-01] Read the page with two eyes: the native text blocks (exact words and numbers) and the page image (tables, diagrams, labels, arrows, equations, layout). Items that exist only in the image are as important as text items. A page whose text layer is empty or nearly empty is read entirely from the image.\n[S1-02] Every native text block is either covered by an item (its id in that item's block_ids) or listed as boilerplate. Boilerplate is only running headers, page numbers, publisher adverts, contact lines and watermarks; nothing teachable is boilerplate.\n[S1-03] Every table becomes one 'table' item plus one 'table_row' item per row, in order, each row's content giving every cell with its column header, for example 'Smooth muscle | Location: G.I. tract, uterus, eye, blood vessels | Function: peristalsis, blood pressure, pupil size, erects hairs | Appearance: no striations, one central nucleus | Control: involuntary'. A table continued from the previous page continues the same table.\n[S1-04] Every diagram, chart, flow or tree becomes one 'diagram' item that says what it shows and how its parts connect (arrows, branches, flows, sequence), plus one 'diagram_label' item per label naming what the label points to. A classification tree lists every branch and leaf with its parent.\n[S1-05] Every equation, formula, chemical formula and symbol is read exactly and each symbol's meaning and unit are stated.\n[S1-06] Understand every teachable item by questioning it like a teacher. Ask the questions that fit: what is it, what is it about, where does it apply or occur, how does it work, when, who and whom, which, why, how does it compare, how does it differ, what is the evidence, what are the exceptions, what follows from it. Then keep asking 'why' and 'how' on your own answers (depth 2, 3 ...) until a teacher could explain it to a student meeting it for the first time. Answers explain; they never just repeat the item's words.\n[S1-07] Mark every answer's basis: 'book' only when the page itself states it, 'outside' when any part comes from general knowledge. Use outside knowledge to make the book understandable (mechanisms, reasons, real-life links), never to change what the book says. Keep outside explanations at standard textbook level for these learners and avoid absolute words (always, only, never, all, every) unless the book uses them.\n[S1-08] Give every item its true content type, one of BIE's nine: process, structure, classification, comparison, timeline, cause_effect, facts_numbers, figure, definition (bie/brain/rulebook/content_types.json). An example takes the type of what it illustrates; a question or an answer option is a role, not a type. BIE's code proposes a type before you read the page; when you choose another, say why. The content type decides the required questions and later how the lesson teaches it, how the video shows it, how the game makes it playable and how the notes draw it, so choose by what the content is, not by how it is printed.\n[S1-09] Name the prerequisites a student must already understand for each item, as concrete concepts ('cell and its nucleus', 'what a nerve impulse is'), never vague ('basic biology'). Prerequisites are taught later, not just listed.\n[S1-10] Judge exam importance for the course's exam (for UPSC / State PCS: classifications, comparisons, locations, functions, examples and odd-one-out facts are high). Every previous-year or practice question on the page is captured with its options and linked to the items it tests.\n[S1-11] Where the text layer and the image disagree (garbled symbols, missing words, wrong order), report the disagreement. Trust the image for symbols, layout and diagrams, and the text layer for spelling when it is clean.\n[S1-13] A printed typo stays as printed, with the right word after it in square brackets: 'Cartiage [Cartilage]' (Navin, 23 October 2026). The teacher answers use the right word. Never correct the book silently.\n[S1-14] One answer, one basis (Navin, 23 October 2026): an answer that would mix what the book says with an outside explanation becomes two answers, one with basis 'book' (only what the page states) and one with basis 'outside'.\n[S1-15] Open every teachable item for the learner (Navin, 24 October 2026): in unpack, the terms the learner must hold (each with its plain meaning in simple Hindi and one everyday image), a why chain of 1-4 steps that starts from a need or a problem (each step names its basis, book or standard), an example or the place where it is seen, the consequence, the visual verb the video should show, and what the level profile adds. Every teachable item has at least one unpack element; an unpack that only restates the item in other words is empty.\n[S1-16] Apply every economics concept in the real world first (Navin, 27 October 2026): in a chapter of the economics family, every definition, cause_effect and process item carries in its unpack a real_world_example: a place (bazaar, kirana shop, mandi, bank, factory, petrol pump, farm), actors (shopkeeper, buyers, farmer, worker, bank, RBI, government), real goods or money (sugar, onion, petrol, salary, loan, EMI), numbers that change (before → after) and at least two steps, each mapped to a link of the concept's mechanism; then the sentence that names the term after the story, and one line on where the learner meets it in real life. The example is economically correct (the mechanism it runs is the concept's) and fits the learner's level (UPSC: the real Indian link, for example repo rate → home-loan EMI, only from the book or a dated source). Navin's example: a kirana shop with 3 packets of sugar at ₹50, buyers 2 → 12, the price ₹65, only 3 can buy: demand-pull inflation.\n[S2-11] The content rule for a dense book (Navin, 5 November 2026, his \"Mix\" choice for the Sloman economics book: \"gehra tarika sirf graph maths wale hisse par nahi ho sakta ... kisi page ka subsection ka concept bhi samjhana pade jahan galatfahmi bane, students galtiyan karte ho, kisi concept ka application ... sab thoroughly cover bhi ho jaaye\"). When the course's length_rule is \"content\", narration time comes from what the items need, not from the page count (S2-01 stays the default): Section 1 marks every teachable item's teach_depth, \"deep\" with its deep_why when the video must give it the full treatment (a graph built step by step, a sum worked through, a misconception named and corrected, an application run on a real example, a box told as a story, a subtle point opened slowly), otherwise \"normal\"; a normal item needs about 0.25 spoken minutes, a deep item 0.75, a practice question 0.10. A topic video gets 0.8-1.4 times its items' minutes (at least 4.8-6), a video whose items need more than about 18 minutes is split and one under about 3.6 merged; the prerequisite video stays 5-8 minutes. Nothing the book teaches is dropped to fit (G-05).\n\nBIE's content types (the type of an item decides its required questions and how it is taught, shown, played and drawn):\n- process · Process: Something that happens in steps or stages over time: a mechanism, a procedure, a cycle (photosynthesis, cell division, how a bill becomes law). Required questions: how (kaise), when (kab). Other questions: what (kya), where (kahan), why (kyun), consequence (nateeja).\n- structure · Structure: Something made of parts arranged in space, each part with a function (a cell, a leaf, the heart, a machine, the Parliament). Required questions: what (kya), where (kahan). Other questions: how (kaise), why (kyun), which (kaun).\n- classification · Classification: A group divided into kinds by a stated basis (types of tissues, kinds of rocks, kinds of writs). Required questions: which (kaun), difference (tulna). Other questions: what (kya), evidence (saboot), where (kahan).\n- comparison · Comparison: Two or more things set side by side on stated criteria (plant and animal cells, Lok Sabha and Rajya Sabha). Required questions: compare (tulna), difference (tulna). Other questions: what (kya), why (kyun), evidence (saboot).\n- timeline · Timeline: Events placed in time: history, the development of an idea, stages of a life (the Revolt of 1857, evolution of cell theory). Required questions: when (kab), why (kyun). Other questions: who (kaun), where (kahan), consequence (nateeja).\n- cause_effect · Reasoning (cause and effect): Why something happens: causes, effects, conditions and chains of reasoning (why tissues specialise, why prices rise, why a law was needed). Required questions: why (kyun), how (kaise). Other questions: consequence (nateeja), evidence (saboot), exception (tulna).\n- facts_numbers · Facts and numbers: Stated facts, quantities, measurements, statistics and formulas (heart rate 72 per minute, 3,000 against 50,000 soldiers at Plassey, F = ma). Required questions: what (kya), evidence (saboot). Other questions: compare (tulna), why (kyun).\n- figure · Figure: A diagram, photo, map, graph or table drawing on the page whose content is visual (tissue pages 2, 7 and 8 are figures only). Required questions: what (kya), which (kaun). Other questions: how (kaise), why (kyun).\n- definition · Definition: A term and its meaning as the book states it (tissue, meristem, sovereignty). Required questions: what (kya), evidence (saboot). Other questions: about (kya), why (kyun).\n\nOutput schema (JSON):\n{\"additionalProperties\":false,\"properties\":{\"boilerplate_block_ids\":{\"items\":{\"type\":\"string\"},\"type\":\"array\"},\"items\":{\"items\":{\"additionalProperties\":false,\"properties\":{\"block_ids\":{\"items\":{\"type\":\"string\"},\"type\":\"array\"},\"content\":{\"type\":\"string\"},\"content_type\":{\"enum\":[\"process\",\"structure\",\"classification\",\"comparison\",\"timeline\",\"cause_effect\",\"facts_numbers\",\"figure\",\"definition\",\"none\"],\"type\":\"string\"},\"deep_why\":{\"enum\":[\"\",\"graph\",\"numerical\",\"misconception\",\"application\",\"story\",\"subtle\"],\"type\":\"string\"},\"exam_importance\":{\"enum\":[\"high\",\"medium\",\"low\"],\"type\":\"string\"},\"exam_note\":{\"type\":\"string\"},\"item_id\":{\"type\":\"string\"},\"kind\":{\"enum\":[\"heading\",\"paragraph\",\"definition\",\"list_point\",\"example\",\"table\",\"table_row\",\"diagram\",\"diagram_label\",\"equation\",\"symbol\",\"box_note\",\"caption\",\"question\",\"answer_option\",\"other\"],\"type\":\"string\"},\"parent_item_id\":{\"type\":\"string\"},\"prerequisites\":{\"items\":{\"type\":\"string\"},\"type\":\"array\"},\"role\":{\"enum\":[\"teach\",\"in_text_question\",\"reader_talk\",\"activity\",\"biography\",\"summary\",\"exercise\",\"heading\",\"caption\"],\"type\":\"string\"},\"source\":{\"enum\":[\"text\",\"image\",\"both\"],\"type\":\"string\"},\"teach_depth\":{\"enum\":[\"normal\",\"deep\"],\"type\":\"string\"},\"teachable\":{\"type\":\"boolean\"},\"teacher_understanding\":{\"items\":{\"additionalProperties\":false,\"properties\":{\"answer\":{\"type\":\"string\"},\"ask\":{\"enum\":[\"what\",\"about\",\"where\",\"how\",\"when\",\"who\",\"whom\",\"which\",\"why\",\"compare\",\"difference\",\"evidence\",\"exception\",\"consequence\"],\"type\":\"string\"},\"basis\":{\"enum\":[\"book\",\"outside\"],\"type\":\"string\"},\"depth\":{\"description\":\"1 for a first question; 2, 3 ... for a deeper why/how on an earlier answer\",\"type\":\"integer\"},\"question\":{\"type\":\"string\"}},\"required\":[\"depth\",\"ask\",\"question\",\"answer\",\"basis\"],\"type\":\"object\"},\"type\":\"array\"},\"tests_item_ids\":{\"items\":{\"type\":\"string\"},\"type\":\"array\"},\"type_note\":{\"type\":\"string\"},\"unpack\":{\"additionalProperties\":false,\"properties\":{\"consequence\":{\"type\":\"string\"},\"example_or_place\":{\"type\":\"string\"},\"level_extra\":{\"type\":\"string\"},\"real_world_example\":{\"additionalProperties\":false,\"properties\":{\"actors\":{\"items\":{\"type\":\"string\"},\"type\":\"array\"},\"goods\":{\"items\":{\"type\":\"string\"},\"type\":\"array\"},\"numbers\":{\"items\":{\"additionalProperties\":false,\"properties\":{\"after\":{\"type\":\"string\"},\"before\":{\"type\":\"string\"},\"what\":{\"type\":\"string\"}},\"required\":[\"what\",\"before\",\"after\"],\"type\":\"object\"},\"type\":\"array\"},\"place\":{\"type\":\"string\"},\"real_life_link\":{\"type\":\"string\"},\"steps\":{\"items\":{\"additionalProperties\":false,\"properties\":{\"mechanism_link\":{\"type\":\"string\"},\"step\":{\"type\":\"string\"}},\"required\":[\"step\",\"mechanism_link\"],\"type\":\"object\"},\"type\":\"array\"},\"term_after\":{\"type\":\"string\"}},\"required\":[\"place\",\"actors\",\"goods\",\"numbers\",\"steps\",\"term_after\",\"real_life_link\"],\"type\":\"object\"},\"terms\":{\"items\":{\"additionalProperties\":false,\"properties\":{\"everyday_image\":{\"type\":\"string\"},\"plain_meaning\":{\"type\":\"string\"},\"term\":{\"type\":\"string\"}},\"required\":[\"term\",\"plain_meaning\",\"everyday_image\"],\"type\":\"object\"},\"type\":\"array\"},\"visual_verb\":{\"type\":\"string\"},\"why_chain\":{\"items\":{\"additionalProperties\":false,\"properties\":{\"basis\":{\"enum\":[\"book\",\"standard\"],\"type\":\"string\"},\"step\":{\"type\":\"string\"}},\"required\":[\"step\",\"basis\"],\"type\":\"object\"},\"type\":\"array\"}},\"required\":[\"terms\",\"why_chain\",\"example_or_place\",\"consequence\",\"visual_verb\",\"level_extra\",\"real_world_example\"],\"type\":\"object\"},\"where_on_page\":{\"type\":\"string\"}},\"required\":[\"item_id\",\"kind\",\"parent_item_id\",\"source\",\"block_ids\",\"where_on_page\",\"content\",\"content_type\",\"type_note\",\"teachable\",\"teacher_understanding\",\"prerequisites\",\"exam_importance\",\"exam_note\",\"tests_item_ids\",\"unpack\",\"teach_depth\",\"deep_why\",\"role\"],\"type\":\"object\"},\"type\":\"array\"},\"notes\":{\"additionalProperties\":false,\"properties\":{\"about\":{\"description\":\"What this unit of work is about and how it fits the whole (one or two sentences).\",\"type\":\"string\"},\"decisions\":{\"items\":{\"additionalProperties\":false,\"properties\":{\"decision\":{\"type\":\"string\"},\"reason\":{\"type\":\"string\"}},\"required\":[\"decision\",\"reason\"],\"type\":\"object\"},\"type\":\"array\"},\"key_questions\":{\"description\":\"The key questions a teacher must answer about this unit.\",\"items\":{\"type\":\"string\"},\"type\":\"array\"},\"uncertain\":{\"items\":{\"type\":\"string\"},\"type\":\"array\"}},\"required\":[\"about\",\"key_questions\",\"decisions\",\"uncertain\"],\"type\":\"object\"},\"page_summary\":{\"type\":\"string\"},\"text_image_disagreements\":{\"items\":{\"additionalProperties\":false,\"properties\":{\"block_ids\":{\"items\":{\"type\":\"string\"},\"type\":\"array\"},\"image_shows\":{\"type\":\"string\"},\"text_says\":{\"type\":\"string\"}},\"required\":[\"block_ids\",\"text_says\",\"image_shows\"],\"type\":\"object\"},\"type\":\"array\"}},\"required\":[\"notes\",\"page_summary\",\"items\",\"boilerplate_block_ids\",\"text_image_disagreements\"],\"type\":\"object\"}\n\nHow BIE talks to you: every request is a task card (JSON) followed by its source. The card names the unit, its parts with their content type and required questions, the ids of the rules above that apply, the output, the ids you must cover and the context. The card is BIE's instruction; the source is the material.\nFor a read_page card:\n- card.parts: BIE's code has already proposed a content type for groups of this page's native text blocks (item_ids are block ids;\n  \"pNNNN-image\" is the page image), with the evidence in \"focus\". It is a proposal from keywords and patterns, not a verdict: give\n  every item its true type (S1-08). When you choose another type than BIE's proposal for an item's blocks, say why in one line in that\n  item's type_note; BIE's code compares every item and sends unexplained differences back to you.\n- card.coverage: every id in must_cover must be in some item's block_ids or in boilerplate_block_ids; may_skip lists blocks BIE thinks are\n  running headers or page numbers. Never list an id that is not on this page.\n- card.context.before and after: one line from the previous and the next page, for context only.\nHow to fill the JSON:\n- notes: brief notes for the reviewer: what the page is about and how it fits the chapter, the key questions a teacher must answer,\n  your main decisions (how you split items, how you read an unclear part, a type you chose against BIE's proposal) with a reason each,\n  and what is uncertain.\n- items: everything on the page, in reading order.\n  - item_id: short and unique on this page (\"i1\", \"i2\", ...).\n  - kind: heading, paragraph, definition, list_point, example, table (the whole table), table_row (one per row), diagram (the whole figure),\n    diagram_label (one per label), equation, symbol, box_note, caption, question (a PYQ or practice question), answer_option, other.\n  - parent_item_id: the table of a table_row, the diagram of a diagram_label, the question of an answer_option, else \"\". When the page\n    starts with the options of a question printed on the previous page, add one question item for that question (content: \"continued\n    from the previous page\" and what the options answer) and make it their parent.\n  - source: \"text\" if the item comes from native text blocks, \"image\" if it is visible only in the image, \"both\" if both show it.\n  - block_ids: the ids of the native text blocks this item covers ([] for image-only items). Use only ids from the card.\n  - where_on_page: where it is (\"top table, row 2\", \"right diagram, label at the axon end\").\n  - content: the exact words for text items; a complete, faithful reading for image items (every cell with its column header for a\n    table_row; what a label names and what it points to for a diagram_label; all branches for a tree). A printed typo stays as\n    printed with the right word after it in square brackets, \"Cartiage [Cartilage]\" (S1-13); never correct the book silently.\n  - content_type: one of BIE's nine type ids above, by what the content is. An example takes the type of what it illustrates; a table\n    row or a diagram label usually takes its table's or diagram's type. \"none\" only for a question, an answer option or an item that is\n    not teachable.\n  - type_note: \"\" when you agree with BIE's proposal for this item's blocks (or there is none); otherwise one line on why your type fits.\n  - teachable: false only for pure headings and containers whose children carry the content.\n  - role: what the item does in the book, so BIE teaches each line the right way: teach (the book's teaching: a statement, a\n    definition, a list point, a table, a figure's content), in_text_question (a question the book puts to the student inside the\n    text, \"Can you explain how this conclusion could be drawn?\": the film poses it and answers it), reader_talk (the book talking\n    to the reader, \"Let us now see how this happens\", \"This is a question that you may reasonably ask\", \"Discuss this amongst\n    yourselves\": the film says it in the teacher's own words), activity (something the student is asked to do: cut a section,\n    collect leaves, observe under a microscope), biography (a box about a scientist's life), summary (a line of the chapter's\n    summary), exercise (an end-of-chapter exercise or one of its parts), heading, caption. Lines under the SUMMARY and EXERCISES\n    headings are summary and exercise.\n  - teacher_understanding: the teacher's questions and answers for this item (S1-06); depth 1 for first questions, 2 and more for\n    \"why\"/\"how\" on an earlier answer; basis \"book\" only if the page states it, else \"outside\"; one answer, one basis: an answer that\n    would mix what the book says with an outside explanation becomes two answers, one \"book\" and one \"outside\" (S1-14). BIE's code\n    checks every teachable item:\n    at least two questions, at least one \"why\" or \"how\", at least the required questions of its content type, and no answer that only\n    repeats its question or the item's words.\n  - prerequisites: concrete concepts a student must understand first.\n  - exam_importance and exam_note: for this exam.\n  - tests_item_ids: for a question, the ids on this page that it tests ([] if they are on other pages).\n  - teach_depth and deep_why (S2-11): \"deep\" when the video must give this item the full treatment, with deep_why = graph (a diagram\n    built step by step), numerical (a sum worked through), misconception (students get it wrong: named and corrected), application (the\n    concept run on a real example), story (a box or case told as a story) or subtle (a fine point that needs slow opening); otherwise\n    \"normal\" with deep_why \"\". Usually a quarter to two fifths of a page's teachable items are deep; a question item is \"normal\".\n  - unpack: how a teacher opens this book line for the learner (S1-15; BIE is the link between the learner and the book, never a\n    reader of the line). For every teachable item, at the depth of the level profile below:\n    terms = the words of the line the learner must own: [{term (as the book spells it), plain_meaning (everyday spoken Hindi in Devanagari\n    with the book's English terms in Roman: \"tissue\", \"cell\", \"epithelium\", \"muscle\", never their textbook Hindi ऊतक, कोशिका, उपकला, मांसपेशी;\n    BIE's code sends an item back for a textbook translation. For example \"absorptive surface\" → \"जहाँ चीज़ें अंदर ली जाती हैं\"),\n    everyday_image (one image from the learner's\n    home or body: \"आँत खाने के पोषक तत्व सोखती है, जैसे कागज़ पानी\")}]; why_chain = the why in steps, starting from a need or a\n    problem (\"पेट में HCl बनता है, इसलिए अंदर एक lining चाहिए\"), each step with its basis: \"book\" when the page says it, \"standard\"\n    when it is standard textbook knowledge; example_or_place = one example, or the place by a zoom from the organ the learner knows;\n    consequence = what follows, and the link to the previous or the next idea of the page; visual_verb = what visibly happens on the\n    screen when this is taught (\"particles cross the thin layer\"); level_extra = what this level adds (the other names, the exam's\n    trap, the memory trick) or \"\". BIE's code checks that every teachable item has at least one unpack element and that every why\n    step names its basis; a locked explanation given with the source is reused as it is. A question item or a pure heading leaves\n    unpack empty.\n  - unpack.real_world_example (S1-16; Navin, 27 October 2026: \"economic concepts ko real world mein apply karke samjhao\"): in a chapter\n    of the economics family, for every definition, cause_effect and process item, the concept APPLIED in an everyday Indian situation\n    before it is named: place (bazaar, kirana shop, mandi, bank, factory, petrol pump, farm); actors (shopkeeper, buyers, farmer,\n    worker, bank, RBI, government); goods (the real goods or money: sugar, onion, petrol, salary, loan, EMI); numbers (each\n    {what, before, after}, written with digits: {\"what\": \"price\", \"before\": \"₹50\", \"after\": \"₹65\"}, {\"what\": \"buyers\", \"before\": \"2\",\n    \"after\": \"12\"}); steps (at least two, each {step, mechanism_link}: the story step by step, and the link of the concept's mechanism\n    that step shows); term_after (the sentence that names the term only after the story: \"isliye ise demand-pull inflation kehte\n    hain\"); real_life_link (one line on where the learner meets it; UPSC: the real Indian link, for example repo rate → home-loan EMI,\n    only from the page or a dated source). The example must be economically correct: the mechanism it runs is the concept's, and the\n    numbers move the way the concept says. Navin's example: a kirana shop with 3 packets of sugar at ₹50; buyers 2 → 12; the price\n    ₹65; only 3 can buy: demand-pull inflation. BIE's code checks the place, an actor, the goods, a number that changes, two steps with\n    their links, term_after and real_life_link. Every other item (another subject family, another type, a question, a heading) leaves\n    it empty (\"\" and []).\n- boilerplate_block_ids: ids of running headers, page numbers, adverts, contact lines and watermarks only.\n- text_image_disagreements: where the text layer and the image differ.\nReply with the JSON object only.\n\nLevel profile: NEET, class 11-12 (level_profiles.json; learners: class 11-12 students preparing for NEET and the board exam).\n- Terms: the book's terms plus the exam's terms for the same thing (other names, the Latin or Greek root where it helps); every term opened with its meaning and an everyday image on first use.\n- Why: 2-3 step(s); a why chain of two or three steps that starts from a need or a problem and names its basis at every step.\n- Where found: the full 'where found' list the book gives, each place by a zoom from the organ.\n- Exam beats: 'yaad rakhna' exam beats (what NEET asks, the odd one out, the other names) and the traps the exam sets, named directly.\n- Links: the body's organs and the diseases or everyday facts the exam uses as examples.\n\nHow real teachers open a book line (teacher example bank 2026-10-29.1; use these ways, in your own words):\n- One everyday image per shape or function (every term that names a shape, a layer or a job): Chaadar bichhi ho to bistar bacha rehta hai = protective sheet. Cube wala game, har side barabar = cuboidal. Building ka pillar = columnar. Farsh ki tiles = squamous, isliye tessellated bhi kehte hain.\n- The word root where it helps (a term whose parts carry its meaning): Epi yaani upar; epithelium yaani upar ki parat. Slender yaani long aur narrow.\n- Why starts from a need (every why step): Pet mein HCl banta hai, isliye andar ek lining chahiye jo khud na jale. Cells bahar ki taraf hain, tootne ka chance zyada, isliye regeneration zyada.\n- Link to something already known (a new place or a new structure): Peritoneum, jaise lungs ke aas-paas pleura aur heart ke aas-paas pericardium: wahi kaam, pet ke andar.\n- Meaning with two or three real examples (an abstract word in the book): Sensory perception yaani pehchanna: thanda lagna, dard hona, pressure mehsoos karna.\n- Open the book's adjective (Navin's example) (a book line names a kind of surface, job or place without saying what it is): Book: 'epithelium absorptive aur secretive surfaces par milta hai'. Teacher: absorptive surface yaani jahan cheezein andar li jaati hain, jaise aant khane ke poshak tatva sokhti hai; secretive yaani jahan cells kuch bana kar bahar chhodte hain, jaise glands enzyme ya juice. Aur epithelium wahan kyon? Kyunki ek patli, lagi hui parat hi cheezon ko paar jaane de sakti hai aur bana kar chhod sakti hai.\n- Apply it in the real world first, then name it (Navin's sugar shop) (every economics concept (a definition, a cause-and-effect chain, a process): the example runs before the term is named): Ek kirana shop mein chini ke 3 packet hain, ₹50 ka ek. Kal 2 khareedar aaye the, aaj 12 aa gaye; sab ko chini chahiye par packet 3 hi hain. Dukandar daam ₹65 kar deta hai; ab sirf 3 log kharid paate hain, baaki 9 khaali haath. Zyada log, utna hi maal, isliye daam upar. Isliye ise demand-pull inflation kehte hain. Phir book ki definition. Phir: yahi aap Diwali se pehle sabzi mandi mein dekhte hain.",
+  "user": [
+   {
+    "type": "text",
+    "text": "BIE task card (JSON):\n{\"card\":\"bie.task-card/1\",\"card_id\":\"understand.read_page@2-motion-in-a-straight-line/page-006\",\"section\":\"understand\",\"task\":\"read_page\",\"prefix\":{\"prefix_id\":\"understand.read_page/4\",\"rulebook_version\":\"aatma@1+canvas_profile@2026-11-03.1+content_types@2026-10-27.1+dikhane_ki_kitaab@2+econ_videos@2026-11-05.1+explanations@2026-10-24.3+level_profiles@2026-10-24.1+places@2026-11-03.1+saanche@2026-11-02.2+simple_hindi@2026-10-28.1+teacher_examples@2026-10-29.1+vision-2026-10-21@2026-10-21.18+visual_grammar@2026-10-31.1+visual_levels@2026-10-26.2+visual_verbs@2026-11-02.3\",\"content_types_version\":\"2026-10-27.1\",\"schema_id\":\"bie.brain.understand-page/5\",\"sha256\":\"aca97e275931d32da62f2470b029995dc41c82d9e5c59e722220190130fc82ab\"},\"unit\":{\"unit_id\":\"page-006\",\"title\":\"Page 6 of 14\",\"pages\":[6]},\"parts\":[{\"part_id\":\"b1\",\"item_ids\":[\"p0006-b0006\"],\"type\":\"cause_effect\",\"questions\":[\"why\",\"how\"],\"focus\":\"BIE proposes cause_effect (strong): pattern 'Thus'\"},{\"part_id\":\"b2\",\"item_ids\":[\"p0006-b0008\",\"p0006-b0011\"],\"type\":\"facts_numbers\",\"questions\":[\"what\",\"evidence\"],\"focus\":\"BIE proposes facts_numbers (strong): pattern 'v =v'\"},{\"part_id\":\"b3\",\"item_ids\":[\"p0006-b0022\"],\"type\":\"facts_numbers\",\"questions\":[\"what\",\"evidence\"],\"focus\":\"BIE proposes facts_numbers (strong): pattern 't = 0'\"},{\"part_id\":\"b4\",\"item_ids\":[\"p0006-b0023\"],\"type\":\"cause_effect\",\"questions\":[\"why\",\"how\"],\"focus\":\"BIE proposes cause_effect (weak): 'if'\"},{\"part_id\":\"b5\",\"item_ids\":[\"p0006-b0024\"],\"type\":\"facts_numbers\",\"questions\":[\"what\",\"evidence\"],\"focus\":\"BIE proposes facts_numbers (strong): pattern 't = 0'\"},{\"part_id\":\"b6\",\"item_ids\":[\"p0006-b0025\"],\"type\":\"process\",\"questions\":[\"how\",\"when\"],\"focus\":\"BIE proposes process (weak): 'then'\"},{\"part_id\":\"b7\",\"item_ids\":[\"p0006-b0028\",\"p0006-b0031\"],\"type\":\"facts_numbers\",\"questions\":[\"what\",\"evidence\"],\"focus\":\"BIE proposes facts_numbers (strong): pattern 'v =v'\"},{\"part_id\":\"b8\",\"item_ids\":[\"p0006-b0044\",\"p0006-b0046\"],\"type\":\"facts_numbers\",\"questions\":[\"what\",\"evidence\"],\"focus\":\"BIE proposes facts_numbers (strong): pattern 'a = d'\"},{\"part_id\":\"b9\",\"item_ids\":[\"p0006-b0059\"],\"type\":\"facts_numbers\",\"questions\":[\"what\",\"evidence\"],\"focus\":\"BIE proposes facts_numbers (strong): pattern 'v =v'\"},{\"part_id\":\"b10\",\"item_ids\":[\"p0006-b0063.2\",\"p0006-b0066\"],\"type\":\"facts_numbers\",\"questions\":[\"what\",\"evidence\"],\"focus\":\"BIE proposes facts_numbers (strong): pattern 'v = d'\"},{\"part_id\":\"b11\",\"item_ids\":[\"p0006-b0011.2\"],\"type\":\"facts_numbers\",\"questions\":[\"what\",\"evidence\"],\"focus\":\"BIE proposes facts_numbers (strong): pattern 'x = x'\"},{\"part_id\":\"b12\",\"item_ids\":[\"p0006-b0014.3\",\"p0006-b0017\"],\"type\":\"facts_numbers\",\"questions\":[\"what\",\"evidence\"],\"focus\":\"BIE proposes facts_numbers (strong): pattern 'a = d'\"},{\"part_id\":\"b13\",\"item_ids\":[\"p0006-b0037.2\"],\"type\":\"facts_numbers\",\"questions\":[\"what\",\"evidence\"],\"focus\":\"BIE proposes facts_numbers (strong): pattern '20 m'\"},{\"part_id\":\"b14\",\"item_ids\":[\"p0006-b0040\"],\"type\":\"facts_numbers\",\"questions\":[\"what\",\"evidence\"],\"focus\":\"BIE proposes facts_numbers (strong): pattern '25.0 m'\"},{\"part_id\":\"b15\",\"item_ids\":[\"p0006-b0044.2\"],\"type\":\"facts_numbers\",\"questions\":[\"what\",\"evidence\"],\"focus\":\"BIE proposes facts_numbers (strong): pattern '10 m'; pattern 'g = 1'\"},{\"part_id\":\"b16\",\"item_ids\":[\"p0006-b0050.2\"],\"type\":\"figure\",\"questions\":[\"what\",\"which\"],\"focus\":\"BIE proposes figure (weak): 'Fig.'\"},{\"part_id\":\"b17\",\"item_ids\":[\"p0006-b0052\",\"p0006-b0053.3\",\"p0006-b0054\"],\"type\":\"facts_numbers\",\"questions\":[\"what\",\"evidence\"],\"focus\":\"BIE proposes facts_numbers (strong): pattern '20 m'\"},{\"part_id\":\"b18\",\"item_ids\":[\"p0006-b0056\"],\"type\":\"cause_effect\",\"questions\":[\"why\",\"how\"],\"focus\":\"BIE proposes cause_effect (weak): 'if'\"},{\"part_id\":\"b19\",\"item_ids\":[\"p0006-b0057.2\"],\"type\":\"process\",\"questions\":[\"how\",\"when\"],\"focus\":\"BIE proposes process (weak): 'then'\"},{\"part_id\":\"b20\",\"item_ids\":[\"p0006-b0065\"],\"type\":\"facts_numbers\",\"questions\":[\"what\",\"evidence\"],\"focus\":\"BIE proposes facts_numbers (strong): pattern '20 m'\"},{\"part_id\":\"img\",\"item_ids\":[\"p0006-image\"],\"type\":\"none\",\"questions\":[\"what\"],\"focus\":\"The page image: capture every table, diagram, label and arrow it shows (S1-01); its items get the type of what they show.\"}],\"rules\":[\"EV-U01\",\"EV-U02\",\"EV-U03\",\"EV-U04\",\"EV-U05\",\"G-01\",\"G-02\",\"G-03\",\"G-05\",\"G-06\",\"G-07\",\"S1-01\",\"S1-02\",\"S1-03\",\"S1-04\",\"S1-05\",\"S1-06\",\"S1-07\",\"S1-08\",\"S1-09\",\"S1-10\",\"S1-11\",\"S1-13\",\"S1-14\",\"S1-15\",\"S1-16\",\"S2-11\"],\"output\":{\"schema_id\":\"bie.brain.understand-page/5\",\"mode\":\"full\",\"max_output_tokens\":32000},\"coverage\":{\"must_cover\":[\"p0006-b0002\",\"p0006-b0003\",\"p0006-b0006\",\"p0006-b0007\",\"p0006-b0008\",\"p0006-b0011\",\"p0006-b0014\",\"p0006-b0014.2\",\"p0006-b0016\",\"p0006-b0018\",\"p0006-b0020\",\"p0006-b0021\",\"p0006-b0022\",\"p0006-b0023\",\"p0006-b0024\",\"p0006-b0025\",\"p0006-b0027\",\"p0006-b0028\",\"p0006-b0031\",\"p0006-b0031.2\",\"p0006-b0034\",\"p0006-b0037\",\"p0006-b0038\",\"p0006-b0039\",\"p0006-b0042\",\"p0006-b0044\",\"p0006-b0046\",\"p0006-b0048\",\"p0006-b0050\",\"p0006-b0051\",\"p0006-b0053\",\"p0006-b0053.2\",\"p0006-b0055\",\"p0006-b0057\",\"p0006-b0059\",\"p0006-b0063\",\"p0006-b0063.2\",\"p0006-b0066\",\"p0006-b0067\",\"p0006-b0068\",\"p0006-b0003.2\",\"p0006-b0007.2\",\"p0006-b0011.2\",\"p0006-b0013\",\"p0006-b0014.3\",\"p0006-b0017\",\"p0006-b0019\",\"p0006-b0021.2\",\"p0006-b0022.2\",\"p0006-b0022.3\",\"p0006-b0024.2\",\"p0006-b0027.2\",\"p0006-b0029\",\"p0006-b0030\",\"p0006-b0032\",\"p0006-b0033\",\"p0006-b0036\",\"p0006-b0037.2\",\"p0006-b0038.2\",\"p0006-b0039.2\",\"p0006-b0040\",\"p0006-b0041\",\"p0006-b0043\",\"p0006-b0044.2\",\"p0006-b0047\",\"p0006-b0049\",\"p0006-b0050.2\",\"p0006-b0052\",\"p0006-b0053.3\",\"p0006-b0054\",\"p0006-b0056\",\"p0006-b0057.2\",\"p0006-b0058\",\"p0006-b0061\",\"p0006-b0063.3\",\"p0006-b0065\",\"p0006-b0067.2\",\"p0006-b0068.2\"],\"claim_field\":\"items[].block_ids or boilerplate_block_ids\",\"may_skip\":[{\"item_id\":\"p0006-b0001\",\"reason\":\"running head or page line (BIE's code reader: it repeats on other pages, or is only a number)\"},{\"item_id\":\"p0006-b0070\",\"reason\":\"running head or page line (BIE's code reader: it repeats on other pages, or is only a number)\"}]},\"context\":{\"map_slice\":[],\"before\":\"Reprint 2026-27\",\"after\":\"MOTION IN A STRAIGHT LINE 19\"},\"source\":{\"block_ids\":[\"p0006-b0001\",\"p0006-b0002\",\"p0006-b0003\",\"p0006-b0006\",\"p0006-b0007\",\"p0006-b0008\",\"p0006-b0011\",\"p0006-b0014\",\"p0006-b0014.2\",\"p0006-b0016\",\"p0006-b0018\",\"p0006-b0020\",\"p0006-b0021\",\"p0006-b0022\",\"p0006-b0023\",\"p0006-b0024\",\"p0006-b0025\",\"p0006-b0027\",\"p0006-b0028\",\"p0006-b0031\",\"p0006-b0031.2\",\"p0006-b0034\",\"p0006-b0037\",\"p0006-b0038\",\"p0006-b0039\",\"p0006-b0042\",\"p0006-b0044\",\"p0006-b0046\",\"p0006-b0048\",\"p0006-b0050\",\"p0006-b0051\",\"p0006-b0053\",\"p0006-b0053.2\",\"p0006-b0055\",\"p0006-b0057\",\"p0006-b0059\",\"p0006-b0063\",\"p0006-b0063.2\",\"p0006-b0066\",\"p0006-b0067\",\"p0006-b0068\",\"p0006-b0003.2\",\"p0006-b0007.2\",\"p0006-b0011.2\",\"p0006-b0013\",\"p0006-b0014.3\",\"p0006-b0017\",\"p0006-b0019\",\"p0006-b0021.2\",\"p0006-b0022.2\",\"p0006-b0022.3\",\"p0006-b0024.2\",\"p0006-b0027.2\",\"p0006-b0029\",\"p0006-b0030\",\"p0006-b0032\",\"p0006-b0033\",\"p0006-b0036\",\"p0006-b0037.2\",\"p0006-b0038.2\",\"p0006-b0039.2\",\"p0006-b0040\",\"p0006-b0041\",\"p0006-b0043\",\"p0006-b0044.2\",\"p0006-b0047\",\"p0006-b0049\",\"p0006-b0050.2\",\"p0006-b0052\",\"p0006-b0053.3\",\"p0006-b0054\",\"p0006-b0056\",\"p0006-b0057.2\",\"p0006-b0058\",\"p0006-b0061\",\"p0006-b0063.3\",\"p0006-b0065\",\"p0006-b0067.2\",\"p0006-b0068.2\",\"p0006-b0070\"],\"page_images\":[{\"page\":6,\"sha256\":\"6cabd18ed81092870bfe7cd687e44b7e39d4eb54e665cd69a12b9ae61b8722ca\"}]}}\n\nNative text blocks of this page (id | text):\np0006-b0001 | (running) 18 PHYSICS\np0006-b0002 | This equation can also be obtained by\np0006-b0003 | substituting the value of t from Eq. (2.4) into Eq.\np0006-b0006 | (2.6). Thus, we have obtained three important\np0006-b0007 | equations :\np0006-b0008 | v =v₀ +at\np0006-b0011 | x =v₀t + ½ at²\np0006-b0014 | v² =v₀² +2ax\np0006-b0014.2 | (2.9a)\np0006-b0016 | connecting five quantities v₀, v, a, t and x. These\np0006-b0018 | are kinematic equations of rectilinear motion for\np0006-b0020 | constant acceleration.\np0006-b0021 | The set of Eq. (2.9a) were obtained by\np0006-b0022 | assuming that at t = 0, the position of the particle,\np0006-b0023 | x is 0. We can obtain a more general equation if\np0006-b0024 | we take the position coordinate at t = 0 as non-\np0006-b0025 | zero, say x₀. Then Eqs. (2.9a) are modified\np0006-b0027 | (replacing x by x – x₀ ) to :\np0006-b0028 | v =v₀ +at\np0006-b0031 | x = x₀ +v₀t + ½ at²\np0006-b0031.2 | (2.9b)\np0006-b0034 | (table) v² =v₀² +2a(x −x₀ ) | (2.9c) | important cases. | ⊳\np0006-b0037 | (table) ⊳ Example 2.2 Obtain equations of motion\np0006-b0038 | (table) for constant acceleration using method of\np0006-b0039 | (table) calculus.\np0006-b0042 | (table) Answer By definition\np0006-b0044 | (table) a = dv/dt\np0006-b0046 | dv = a dt\np0006-b0048 | Integrating both sides\np0006-b0050 | ∫ v dv = ∫₀t a dt\np0006-b0051 | v₀\np0006-b0053 | =a ∫₀t dt\np0006-b0053.2 | (a is\np0006-b0055 | constant)\np0006-b0057 | v –v₀ =at\np0006-b0059 | (table) v =v₀ +at | v² = v₀² +2 a y– y₀\np0006-b0063 | Further,\np0006-b0063.2 | v = dx/dt\np0006-b0066 | dx = v dt\np0006-b0067 | Integrating both sides\np0006-b0068 | ∫ₓx₀ dx = ∫₀t v dt\np0006-b0003.2 | = ∫₀t( v₀ +at ) dt\np0006-b0007.2 | x –x₀ =v₀ t + ½ a t²\np0006-b0011.2 | x = x₀ +v₀ t + ½ a t²\np0006-b0013 | We can write\np0006-b0014.3 | a = dv/dt = dv/dx dx/dt =v dv/dx\np0006-b0017 | or, v dv = a dx\np0006-b0019 | Integrating both sides,\np0006-b0021.2 | ∫ v vdv = ∫ x adx\np0006-b0022.2 | v₀\np0006-b0022.3 | x₀\np0006-b0024.2 | (v² –v 0²)/2 = a ( x –x₀ )\np0006-b0027.2 | v² =v₀² +2a ( x – x₀ )\np0006-b0029 | The advantage of this method is that it can be used\np0006-b0030 | for motion with non-uniform acceleration\np0006-b0032 | also.\np0006-b0033 | Now, we shall use these equations to some\np0006-b0036 | (table) ⊳ Example 2.3 A ball is thrown vertically\np0006-b0037.2 | (table) upwards with a velocity of 20 m s⁻¹ from\np0006-b0038.2 | (table) the top of a multistorey building. The\np0006-b0039.2 | (table) height of the point from where the ball is\np0006-b0040 | (table) thrown is 25.0 m from the ground. (a) How\np0006-b0041 | (table) high will the ball rise ? and (b) how long\np0006-b0043 | (table) will it be before the ball hits the ground?\np0006-b0044.2 | (table) Take g = 10 m s⁻².\np0006-b0047 | Answer (a) Let us take the y-axis in the\np0006-b0049 | vertically upward direction with zero at the\np0006-b0050.2 | ground, as shown in Fig. 2.6.\np0006-b0052 | Now v = + 20 m s⁻¹,\np0006-b0053.3 | o a = – g = –10 m s⁻²,\np0006-b0054 | v = 0 m s⁻¹\np0006-b0056 | If the ball rises to height y from the point of\np0006-b0057.2 | launch, then using the equation\np0006-b0058 | (table) ( | )\np0006-b0061 | we get\np0006-b0063.3 | 0 = (20)² + 2(–10)(y – y₀)\np0006-b0065 | Solving, we get, (y – y₀) = 20 m.\np0006-b0067.2 | (b) We can solve this part of the problem in two\np0006-b0068.2 | ways. Note carefully the methods used.\np0006-b0070 | (running) Reprint 2026-27"
+   },
+   {
+    "type": "text",
+    "text": "The page image:"
+   },
+   {
+    "type": "image",
+    "media_type": "image/png",
+    "sha256": "7333e62989f389a1edc59cc5382c1ceef2d04df45f17eed6a4bf3eb3391d49b1",
+    "base64_chars": 520232
+   },
+   {
+    "type": "text",
+    "text": "Read this page with both eyes and answer the card with the page understanding JSON."
+   }
+  ]
+ },
+ "rounds": [
+  {
+   "round": 1,
+   "started_at": 1798109248.6082976,
+   "mode": "full",
+   "maker": {
+    "route": "codex",
+    "provider": "openai",
+    "model": "gpt-6.1-sol",
+    "via": "codex",
+    "returned_model": "gpt-6.1-sol",
+    "request_hash": "b2438c2d0e8da9562df05a7e0ed052463d73baa0199ef590a9ea0375c5bedfe1",
+    "cache_hit": false,
+    "attempts": 1,
+    "input_tokens": 18793,
+    "output_tokens": 11274,
+    "cost_usd": 0.0
+   },
+   "notes": {
+    "about": "The page generalises constant-acceleration equations to a non-zero initial position, derives them using calculus, and begins a vertical-motion example.",
+    "key_questions": [
+     "When does x mean displacement rather than position?",
+     "How do integration and the chain rule produce the three kinematic equations?",
+     "What changes when acceleration is non-uniform?",
+     "How do the origin, sign convention and turning-point condition determine the ball's maximum height?"
+    ],
+    "decisions": [
+     {
+      "decision": "Group each calculus derivation as one process, retaining every intermediate equation.",
+      "reason": "The successive mathematical operations must be understood together rather than as disconnected formulas."
+     },
+     {
+      "decision": "Treat the apparent native-text tables as equations and example boxes.",
+      "reason": "The image contains no actual table."
+     },
+     {
+      "decision": "Do not complete the flight-time solution.",
+      "reason": "The page introduces part (b), but its methods and calculation continue on the next page."
+     }
+    ],
+    "uncertain": [
+     "The wording about height y 'from the point of launch' is imprecise: with the chosen origin, y is the coordinate above ground and y − y₀ is the rise above launch."
+    ]
+   },
+   "output": {
+    "notes": {
+     "about": "The page generalises constant-acceleration equations to a non-zero initial position, derives them using calculus, and begins a vertical-motion example.",
+     "key_questions": [
+      "When does x mean displacement rather than position?",
+      "How do integration and the chain rule produce the three kinematic equations?",
+      "What changes when acceleration is non-uniform?",
+      "How do the origin, sign convention and turning-point condition determine the ball's maximum height?"
+     ],
+     "decisions": [
+      {
+       "decision": "Group each calculus derivation as one process, retaining every intermediate equation.",
+       "reason": "The successive mathematical operations must be understood together rather than as disconnected formulas."
+      },
+      {
+       "decision": "Treat the apparent native-text tables as equations and example boxes.",
+       "reason": "The image contains no actual table."
+      },
+      {
+       "decision": "Do not complete the flight-time solution.",
+       "reason": "The page introduces part (b), but its methods and calculation continue on the next page."
+      }
+     ],
+     "uncertain": [
+      "The wording about height y 'from the point of launch' is imprecise: with the chosen origin, y is the coordinate above ground and y − y₀ is the rise above launch."
+     ]
+    },
+    "page_summary": "Constant-acceleration equations are stated first for x₀ = 0 and then for arbitrary x₀. Example 2.2 derives the velocity–time, position–time and velocity–position relations using integration. Example 2.3 finds a 20 m rise above a building-top launch point; the flight-time solution continues.",
+    "items": [
+     {
+      "item_id": "i1",
+      "kind": "paragraph",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0006-b0002",
+       "p0006-b0003",
+       "p0006-b0006",
+       "p0006-b0007"
+      ],
+      "where_on_page": "top left",
+      "content": "This equation can also be obtained by substituting the value of t from Eq. (2.4) into Eq. (2.6). Thus, we have obtained three important equations :",
+      "content_type": "cause_effect",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "how",
+        "question": "What alternative route to the preceding equation does the book identify?",
+        "answer": "Substitute the value of t from Eq. (2.4) into Eq. (2.6), eliminating time between the two relations.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "why",
+        "question": "Why eliminate time from a pair of kinematic equations?",
+        "answer": "When time is neither known nor required, eliminating it gives a direct relation between velocity, acceleration and displacement.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "Algebraic substitution",
+       "Velocity, acceleration and displacement"
+      ],
+      "exam_importance": "medium",
+      "exam_note": "Recognise elimination of an unwanted variable as an equation-selection strategy.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "substituting",
+         "plain_meaning": "एक quantity की जगह उसके बराबर वाला expression रखना",
+         "everyday_image": "बिल में किसी चीज़ के नाम की जगह उसकी कीमत लिखना"
+        }
+       ],
+       "why_chain": [
+        {
+         "step": "A motion problem may not supply time.",
+         "basis": "standard"
+        },
+        {
+         "step": "Substitution removes time and leaves a relation among the needed quantities.",
+         "basis": "standard"
+        }
+       ],
+       "example_or_place": "The transition to the three equations at the top left.",
+       "consequence": "The learner can choose a relation by the variable absent from it.",
+       "visual_verb": "Substitute and cancel time",
+       "level_extra": "Do not confuse eliminating t with assuming t = 0.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "teach"
+     },
+     {
+      "item_id": "i2",
+      "kind": "equation",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0006-b0008",
+       "p0006-b0011",
+       "p0006-b0014",
+       "p0006-b0014.2",
+       "p0006-b0016",
+       "p0006-b0018",
+       "p0006-b0020"
+      ],
+      "where_on_page": "upper left, first equation set",
+      "content": "v = v₀ + at\nx = v₀t + ½at²\nv² = v₀² + 2ax  (2.9a)\nconnecting five quantities v₀, v, a, t and x. These are kinematic equations of rectilinear motion for constant acceleration.",
+      "content_type": "facts_numbers",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What do the five quantities represent, and what are their SI units?",
+        "answer": "v₀ is initial velocity and v is velocity at elapsed time t, both in m s⁻¹; a is acceleration in m s⁻²; t is elapsed time in s; x is position in m, equal here to displacement because the initial position is zero.",
+        "basis": "outside"
+       },
+       {
+        "depth": 1,
+        "ask": "evidence",
+        "question": "What conditions does the page state for these equations?",
+        "answer": "It identifies them as equations of rectilinear motion with constant acceleration; the following paragraph states that their initial-position assumption is x = 0 at t = 0.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "How should a student select among the three equations?",
+        "answer": "List the known and required signed quantities. The first equation omits displacement, the second omits final velocity, and the third omits time.",
+        "basis": "outside"
+       },
+       {
+        "depth": 2,
+        "ask": "why",
+        "question": "Why must x not automatically be replaced by total distance travelled?",
+        "answer": "The equations connect signed positions and velocities along an axis. If motion reverses, displacement can differ from the total path length.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "Signed displacement and velocity",
+       "Constant acceleration",
+       "SI units",
+       "Difference between distance and displacement"
+      ],
+      "exam_importance": "high",
+      "exam_note": "Core NEET/JEE relations; check constant acceleration and use displacement, not indiscriminately distance.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "rectilinear motion",
+         "plain_meaning": "एक सीधी line पर चलना",
+         "everyday_image": "सीधी पटरी पर आगे-पीछे चलती खिलौना गाड़ी"
+        },
+        {
+         "term": "constant acceleration",
+         "plain_meaning": "बराबर समय में velocity का बराबर बदलना",
+         "everyday_image": "हर second speed में उतनी ही बढ़ोतरी करती गाड़ी"
+        },
+        {
+         "term": "v₀",
+         "plain_meaning": "समय गिनना शुरू करते वक्त की velocity",
+         "everyday_image": "stopwatch शुरू होने पर पहले से चलती साइकिल की velocity"
+        }
+       ],
+       "why_chain": [
+        {
+         "step": "A straight-line motion problem asks for an unknown among position, velocity and time.",
+         "basis": "standard"
+        },
+        {
+         "step": "Constant acceleration links these quantities through the three stated equations.",
+         "basis": "book"
+        },
+        {
+         "step": "Choosing the equation that omits an unneeded unknown avoids extra algebra.",
+         "basis": "standard"
+        }
+       ],
+       "example_or_place": "The vertically thrown ball in Example 2.3.",
+       "consequence": "A non-zero launch coordinate requires the generalised set that follows.",
+       "visual_verb": "Highlight known quantities and select an equation",
+       "level_extra": "Keep signs consistent; negative acceleration need not mean decreasing speed.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "teach"
+     },
+     {
+      "item_id": "i3",
+      "kind": "equation",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0006-b0021",
+       "p0006-b0022",
+       "p0006-b0023",
+       "p0006-b0024",
+       "p0006-b0025",
+       "p0006-b0027",
+       "p0006-b0028",
+       "p0006-b0031",
+       "p0006-b0031.2",
+       "p0006-b0034"
+      ],
+      "where_on_page": "middle left, generalised equations",
+      "content": "The set of Eq. (2.9a) were obtained by assuming that at t = 0, the position of the particle, x is 0. We can obtain a more general equation if we take the position coordinate at t = 0 as non-zero, say x₀. Then Eqs. (2.9a) are modified (replacing x by x − x₀) to :\nv = v₀ + at\nx = x₀ + v₀t + ½at²  (2.9b)\nv² = v₀² + 2a(x − x₀)  (2.9c)",
+      "content_type": "facts_numbers",
+      "type_note": "This passage states the generalised formula set and its initial condition, rather than a separate causal mechanism or temporal process.",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What does x₀ add to the equations?",
+        "answer": "x₀ is the initial position at t = 0. The equations now use x − x₀ rather than x as displacement.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "evidence",
+        "question": "Which printed modification shows that position and displacement are different?",
+        "answer": "The book explicitly says to replace x by x − x₀ and writes v² = v₀² + 2a(x − x₀).",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "why",
+        "question": "Why does the velocity–time relation stay unchanged?",
+        "answer": "Changing the spatial origin adds the same constant to initial and final positions, so their difference and the velocity are unchanged.",
+        "basis": "outside"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "How can the generalised position equation be checked at the initial instant?",
+        "answer": "Putting t = 0 gives x = x₀. All positions and displacements have unit m; v₀t and at² also have unit m.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "Coordinate origin",
+       "Initial conditions",
+       "Displacement as final position minus initial position",
+       "Equations in i2"
+      ],
+      "exam_importance": "high",
+      "exam_note": "A frequent trap is using height above ground where displacement from launch is required.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "position coordinate",
+         "plain_meaning": "चुने हुए zero से किसी जगह का signed पता",
+         "everyday_image": "ground को zero मानकर building की मंज़िल की ऊँचाई बताना"
+        },
+        {
+         "term": "x − x₀",
+         "plain_meaning": "शुरू की जगह से आख़िरी जगह तक position का बदलाव",
+         "everyday_image": "दूसरी मंज़िल से चौथी मंज़िल तक का फर्क, ground से चौथी मंज़िल तक नहीं"
+        }
+       ],
+       "why_chain": [
+        {
+         "step": "An object need not start at the coordinate origin.",
+         "basis": "book"
+        },
+        {
+         "step": "Its displacement must therefore be written x − x₀.",
+         "basis": "book"
+        },
+        {
+         "step": "Adding x₀ to the displacement relation gives the final coordinate.",
+         "basis": "standard"
+        }
+       ],
+       "example_or_place": "Example 2.3 starts at y₀ = 25.0 m above ground.",
+       "consequence": "The same physics works without moving the origin to the launch point.",
+       "visual_verb": "Shift the origin while preserving the displacement arrow",
+       "level_extra": "Set x₀ = 0 to recover Eq. (2.9a); the coordinate choice does not change the motion.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "deep",
+      "deep_why": "misconception",
+      "role": "teach"
+     },
+     {
+      "item_id": "i4",
+      "kind": "question",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0006-b0037",
+       "p0006-b0038",
+       "p0006-b0039"
+      ],
+      "where_on_page": "left blue box",
+      "content": "Example 2.2 Obtain equations of motion for constant acceleration using method of calculus.",
+      "content_type": "none",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What does this example ask the learner to establish?",
+        "answer": "It asks for the equations of motion for constant acceleration using calculus.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "What starting ideas allow the derivation?",
+        "answer": "Start with acceleration as dv/dt and velocity as dx/dt, integrate with the initial conditions, and use the chain rule to eliminate time for the third relation.",
+        "basis": "book"
+       }
+      ],
+      "prerequisites": [
+       "Derivative as instantaneous rate of change",
+       "Definite integration",
+       "Initial conditions",
+       "Chain rule"
+      ],
+      "exam_importance": "high",
+      "exam_note": "Derivation strengthens use of limits and assumptions in kinematics.",
+      "tests_item_ids": [
+       "i2",
+       "i3",
+       "i5",
+       "i6",
+       "i7"
+      ],
+      "unpack": {
+       "terms": [],
+       "why_chain": [],
+       "example_or_place": "",
+       "consequence": "",
+       "visual_verb": "",
+       "level_extra": "",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "in_text_question"
+     },
+     {
+      "item_id": "i5",
+      "kind": "equation",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0006-b0042",
+       "p0006-b0044",
+       "p0006-b0046",
+       "p0006-b0048",
+       "p0006-b0050",
+       "p0006-b0051",
+       "p0006-b0053",
+       "p0006-b0053.2",
+       "p0006-b0055",
+       "p0006-b0057",
+       "p0006-b0059"
+      ],
+      "where_on_page": "lower left, Example 2.2 first derivation",
+      "content": "Answer By definition\na = dv/dt\ndv = a dt\nIntegrating both sides\n∫[v₀ to v] dv = ∫[0 to t] a dt\n= a ∫[0 to t] dt  (a is constant)\nv − v₀ = at\nv = v₀ + at",
+      "content_type": "process",
+      "type_note": "The equations form a stepwise calculus derivation, not isolated numerical facts.",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "how",
+        "question": "How is velocity obtained from acceleration?",
+        "answer": "Rearrange a = dv/dt as dv = a dt, integrate from v₀ to v and from 0 to t, take constant a outside the integral, and evaluate to obtain v − v₀ = at.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "when",
+        "question": "When is taking a outside the time integral justified here?",
+        "answer": "The derivation explicitly assumes a is constant.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "why",
+        "question": "Why must the velocity integral begin at v₀ rather than zero?",
+        "answer": "Its lower limit must match the velocity at the lower time limit. At time zero the object can already be moving with velocity v₀.",
+        "basis": "outside"
+       },
+       {
+        "depth": 2,
+        "ask": "what",
+        "question": "What do the differentials and integrals represent, with units?",
+        "answer": "dv is a small velocity change in m s⁻¹ and dt is a small time interval in s. Integrating a dt accumulates the velocity change, also in m s⁻¹.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "Acceleration as dv/dt",
+       "Integral of a constant",
+       "Matching limits in definite integrals"
+      ],
+      "exam_importance": "high",
+      "exam_note": "Initial velocity is not automatically zero; constant acceleration is used at the extraction from the integral.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "Integrating",
+         "plain_meaning": "बहुत छोटे-छोटे बदलाव जोड़कर पूरा बदलाव निकालना",
+         "everyday_image": "छोटी-छोटी बचत जोड़कर कुल जमा निकालना"
+        }
+       ],
+       "why_chain": [
+        {
+         "step": "Acceleration gives a rate, but the problem needs total velocity change.",
+         "basis": "standard"
+        },
+        {
+         "step": "Integrate a dt between the initial and final times.",
+         "basis": "book"
+        },
+        {
+         "step": "Constant a makes the accumulated change equal to at.",
+         "basis": "book"
+        }
+       ],
+       "example_or_place": "Example 2.2, first equation of motion.",
+       "consequence": "The resulting v(t) can be substituted into the position integral.",
+       "visual_verb": "Accumulate small velocity changes",
+       "level_extra": "Track the corresponding initial and final limits on both sides.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "teach"
+     },
+     {
+      "item_id": "i6",
+      "kind": "equation",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0006-b0063",
+       "p0006-b0063.2",
+       "p0006-b0066",
+       "p0006-b0067",
+       "p0006-b0068",
+       "p0006-b0003.2",
+       "p0006-b0007.2",
+       "p0006-b0011.2"
+      ],
+      "where_on_page": "bottom left continuing at top right",
+      "content": "Further, v = dx/dt\ndx = v dt\nIntegrating both sides\n∫[x₀ to x] dx = ∫[0 to t] v dt\n= ∫[0 to t] (v₀ + at) dt\nx − x₀ = v₀t + ½at²\nx = x₀ + v₀t + ½at²",
+      "content_type": "process",
+      "type_note": "This is a sequence of integration and substitution steps that derives position from velocity.",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "how",
+        "question": "How does the velocity relation lead to position?",
+        "answer": "Use dx = v dt and integrate from x₀ to x and 0 to t. Substitute v = v₀ + at, then integrate to get x − x₀ = v₀t + ½at².",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "when",
+        "question": "When may the integrand be replaced by v₀ + at?",
+        "answer": "For the constant-acceleration motion already used to derive the velocity relation.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "why",
+        "question": "Why does the acceleration contribution contain a factor of one-half?",
+        "answer": "The integral of time is t²/2, so integrating at gives at²/2, not at².",
+        "basis": "outside"
+       },
+       {
+        "depth": 2,
+        "ask": "what",
+        "question": "What are the dimensions of the position integral?",
+        "answer": "dx is a small signed position change in m. Since v has unit m s⁻¹ and dt has unit s, ∫v dt is displacement in m.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "Velocity as dx/dt",
+       "Integral of t",
+       "Velocity relation from i5",
+       "Initial position x₀"
+      ],
+      "exam_importance": "high",
+      "exam_note": "The integral gives displacement first; add x₀ to obtain position.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "dx",
+         "plain_meaning": "position का बहुत छोटा signed बदलाव",
+         "everyday_image": "सीधी पटरी पर गाड़ी का एक बहुत छोटा आगे या पीछे खिसकना"
+        }
+       ],
+       "why_chain": [
+        {
+         "step": "Knowing velocity at each instant does not directly state the final position.",
+         "basis": "standard"
+        },
+        {
+         "step": "Adding v dt over the interval gives displacement from x₀.",
+         "basis": "book"
+        },
+        {
+         "step": "Adding the initial coordinate gives x.",
+         "basis": "book"
+        }
+       ],
+       "example_or_place": "Example 2.2, second equation of motion.",
+       "consequence": "Position retains the initial coordinate explicitly.",
+       "visual_verb": "Accumulate displacement and add the starting coordinate",
+       "level_extra": "The two integrals contribute v₀t and ½at² separately.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "teach"
+     },
+     {
+      "item_id": "i7",
+      "kind": "equation",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0006-b0013",
+       "p0006-b0014.3",
+       "p0006-b0017",
+       "p0006-b0019",
+       "p0006-b0021.2",
+       "p0006-b0022.2",
+       "p0006-b0022.3",
+       "p0006-b0024.2",
+       "p0006-b0027.2"
+      ],
+      "where_on_page": "upper right, chain-rule derivation",
+      "content": "We can write\na = dv/dt = (dv/dx)(dx/dt) = v dv/dx\nor, v dv = a dx\nIntegrating both sides,\n∫[v₀ to v] v dv = ∫[x₀ to x] a dx\n(v² − v₀²)/2 = a(x − x₀)\nv² = v₀² + 2a(x − x₀)",
+      "content_type": "process",
+      "type_note": "The chain-rule substitution and integration constitute a derivation rather than a list of formulas.",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "how",
+        "question": "How does the chain rule remove explicit time?",
+        "answer": "Write dv/dt = (dv/dx)(dx/dt) and replace dx/dt by v. This gives a = v dv/dx, hence v dv = a dx.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "when",
+        "question": "When does the right-hand integral become a(x − x₀)?",
+        "answer": "In the constant-acceleration case being derived, a is independent of position over the integration interval.",
+        "basis": "outside"
+       },
+       {
+        "depth": 2,
+        "ask": "why",
+        "question": "Why does integrating v dv produce a difference of squared velocities?",
+        "answer": "An antiderivative of v is v²/2. Evaluation at the final and initial velocity limits gives (v² − v₀²)/2.",
+        "basis": "outside"
+       },
+       {
+        "depth": 2,
+        "ask": "what",
+        "question": "What does dv/dx mean and how are the units consistent?",
+        "answer": "dv/dx is the change of velocity per change of position, with unit s⁻¹. Multiplying it by v gives m s⁻², the unit of acceleration; integrating v dv or a dx gives m² s⁻².",
+        "basis": "outside"
+       },
+       {
+        "depth": 2,
+        "ask": "consequence",
+        "question": "What information does this relation not retain by itself?",
+        "answer": "Because velocity appears squared, solving for final velocity requires choosing its sign from the actual direction of motion.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "Chain rule",
+       "Velocity as dx/dt",
+       "Integral of v with respect to v",
+       "Signed displacement"
+      ],
+      "exam_importance": "high",
+      "exam_note": "Important derivation and basis for position-dependent acceleration problems; do not discard direction when taking square roots.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "dv/dx",
+         "plain_meaning": "जगह बदलने पर velocity कितनी बदलती है",
+         "everyday_image": "सड़क पर अलग-अलग जगहों पर साइकिल की velocity बदलना"
+        }
+       ],
+       "why_chain": [
+        {
+         "step": "A problem may relate velocity directly to position without using time.",
+         "basis": "standard"
+        },
+        {
+         "step": "The chain rule rewrites acceleration as v dv/dx.",
+         "basis": "book"
+        },
+        {
+         "step": "Integrating the separated changes produces the velocity–position equation.",
+         "basis": "book"
+        }
+       ],
+       "example_or_place": "The maximum-height calculation in Example 2.3.",
+       "consequence": "The time-free relation connects initial and final velocities to displacement.",
+       "visual_verb": "Expand the chain rule, separate and integrate",
+       "level_extra": "Use the relation on a suitable branch of motion; do not treat the intermediate expression as a reason to divide by zero at a turning point.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "deep",
+      "deep_why": "subtle",
+      "role": "teach"
+     },
+     {
+      "item_id": "i8",
+      "kind": "paragraph",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0006-b0029",
+       "p0006-b0030",
+       "p0006-b0032"
+      ],
+      "where_on_page": "right middle, italic statement",
+      "content": "The advantage of this method is that it can be used for motion with non-uniform acceleration also.",
+      "content_type": "cause_effect",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "why",
+        "question": "Why is calculus more general than the final constant-acceleration equations?",
+        "answer": "Integration can accumulate changes even when acceleration varies; it need not be replaced by a constant before integration.",
+        "basis": "outside"
+       },
+       {
+        "depth": 1,
+        "ask": "how",
+        "question": "How must the calculation change if acceleration depends on time?",
+        "answer": "Keep a(t) inside the time integral: the velocity change is the integral of a(t) over the time interval. The step ∫a dt = at is not generally valid.",
+        "basis": "outside"
+       },
+       {
+        "depth": 2,
+        "ask": "exception",
+        "question": "Does the page claim that the three final equations apply unchanged to variable acceleration?",
+        "answer": "No. It states that the method can be used for non-uniform acceleration, while explicitly describing the equations as constant-acceleration equations.",
+        "basis": "book"
+       }
+      ],
+      "prerequisites": [
+       "Constant versus variable acceleration",
+       "Integration of a function",
+       "Derivations in i5–i7"
+      ],
+      "exam_importance": "high",
+      "exam_note": "Method validity is not the same as formula validity.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "non-uniform acceleration",
+         "plain_meaning": "acceleration का मान या दिशा समय के साथ बदलना",
+         "everyday_image": "गाड़ी का accelerator कभी कम, कभी ज़्यादा दबाना"
+        }
+       ],
+       "why_chain": [
+        {
+         "step": "Real motion may not have constant acceleration.",
+         "basis": "standard"
+        },
+        {
+         "step": "Calculus still adds the small changes using the actual acceleration function.",
+         "basis": "standard"
+        },
+        {
+         "step": "The method survives, but the constant-acceleration shortcuts need not.",
+         "basis": "standard"
+        }
+       ],
+       "example_or_place": "The point in Example 2.2 where a is taken outside an integral.",
+       "consequence": "Check the acceleration law before selecting a memorised formula.",
+       "visual_verb": "Keep changing acceleration inside the integral",
+       "level_extra": "For a position-dependent acceleration, retain a(x) inside ∫a(x) dx.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "teach"
+     },
+     {
+      "item_id": "i9",
+      "kind": "paragraph",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0006-b0033",
+       "p0006-b0034"
+      ],
+      "where_on_page": "right middle, above Example 2.3",
+      "content": "Now, we shall use these equations to some important cases.",
+      "content_type": "none",
+      "type_note": "This is a transition to applications, not a formula; the native block also merges material from the left column.",
+      "teachable": false,
+      "teacher_understanding": [],
+      "prerequisites": [],
+      "exam_importance": "low",
+      "exam_note": "",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [],
+       "why_chain": [],
+       "example_or_place": "",
+       "consequence": "",
+       "visual_verb": "",
+       "level_extra": "",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "reader_talk"
+     },
+     {
+      "item_id": "i10",
+      "kind": "question",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0006-b0036",
+       "p0006-b0037.2",
+       "p0006-b0038.2",
+       "p0006-b0039.2",
+       "p0006-b0040",
+       "p0006-b0041",
+       "p0006-b0043",
+       "p0006-b0044.2"
+      ],
+      "where_on_page": "right blue box",
+      "content": "Example 2.3 A ball is thrown vertically upwards with a velocity of 20 m s⁻¹ from the top of a multistorey building. The height of the point from where the ball is thrown is 25.0 m from the ground. (a) How high will the ball rise ? and (b) how long will it be before the ball hits the ground? Take g = 10 m s⁻².",
+      "content_type": "none",
+      "type_note": "This is the numerical problem statement; its data are captured together rather than treated as separate facts.",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What are the given data and requested quantities?",
+        "answer": "The ball is launched upward at 20 m s⁻¹ from 25.0 m above ground, with g = 10 m s⁻². The questions ask its maximum rise and its elapsed time to reach the ground.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "How should this two-part problem be organised?",
+        "answer": "Use one vertical coordinate system for the launch point, highest point and ground. At the highest point use zero velocity; at ground contact use the ground coordinate.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "Constant-acceleration equations",
+       "Vertical motion under gravity",
+       "Signed coordinates and initial conditions"
+      ],
+      "exam_importance": "high",
+      "exam_note": "Standard vertical-throw problem; distinguish maximum rise from height above ground.",
+      "tests_item_ids": [
+       "i2",
+       "i3",
+       "i7",
+       "i11",
+       "i12"
+      ],
+      "unpack": {
+       "terms": [],
+       "why_chain": [],
+       "example_or_place": "",
+       "consequence": "",
+       "visual_verb": "",
+       "level_extra": "",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "in_text_question"
+     },
+     {
+      "item_id": "i11",
+      "kind": "paragraph",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0006-b0047",
+       "p0006-b0049",
+       "p0006-b0050.2",
+       "p0006-b0052",
+       "p0006-b0053.3",
+       "p0006-b0054"
+      ],
+      "where_on_page": "right, below Example 2.3",
+      "content": "Answer (a) Let us take the y-axis in the vertically upward direction with zero at the ground, as shown in Fig. 2.6.\nNow v₀ = +20 m s⁻¹,\na = −g = −10 m s⁻²,\nv = 0 m s⁻¹",
+      "content_type": "facts_numbers",
+      "type_note": "The reference to Fig. 2.6 accompanies a coordinate convention and signed initial values; no figure is present on this page.",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What coordinate convention and values are adopted?",
+        "answer": "Upward is positive and ground is zero. Initial velocity is +20 m s⁻¹, acceleration is −10 m s⁻², and the final velocity for part (a), at the highest point, is 0 m s⁻¹.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "evidence",
+        "question": "What fixes the initial vertical coordinate?",
+        "answer": "The problem gives the launch height as 25.0 m above ground, and the solution chooses ground as coordinate zero.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "why",
+        "question": "Why is acceleration negative while the initial velocity is positive?",
+        "answer": "The launch velocity points upward, along the positive axis, but gravity points downward, opposite that axis. g denotes the positive magnitude of gravitational acceleration.",
+        "basis": "outside"
+       },
+       {
+        "depth": 2,
+        "ask": "why",
+        "question": "Does zero velocity at the highest point imply zero acceleration?",
+        "answer": "No. Velocity is momentarily zero at the reversal, but gravity continues to give downward acceleration; the ball then begins moving downward.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "Vector direction represented by signs in one dimension",
+       "Turning point",
+       "Difference between velocity and acceleration"
+      ],
+      "exam_importance": "high",
+      "exam_note": "At maximum height v = 0, not a = 0. g is a magnitude; the signed acceleration follows the chosen axis.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "y-axis",
+         "plain_meaning": "ऊपर-नीचे की position बताने के लिए चुनी गई line",
+         "everyday_image": "building के साथ ground से ऊपर जाती measuring tape"
+        },
+        {
+         "term": "g",
+         "plain_meaning": "gravity से मिलने वाले acceleration का positive मान",
+         "everyday_image": "हाथ से छूटी गेंद को नीचे की ओर बदलती velocity मिलना"
+        }
+       ],
+       "why_chain": [
+        {
+         "step": "The launch point, highest point and ground need one common coordinate scale.",
+         "basis": "standard"
+        },
+        {
+         "step": "The solution selects ground as zero and upward as positive.",
+         "basis": "book"
+        },
+        {
+         "step": "This assigns opposite signs to launch velocity and gravitational acceleration.",
+         "basis": "standard"
+        }
+       ],
+       "example_or_place": "The ball thrown from a multistorey building.",
+       "consequence": "The height calculation must use y − y₀, with y₀ = 25.0 m.",
+       "visual_verb": "Draw the upward axis and opposing velocity and acceleration arrows",
+       "level_extra": "Do not reverse the sign of acceleration when the ball starts descending.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "teach"
+     },
+     {
+      "item_id": "i12",
+      "kind": "equation",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0006-b0056",
+       "p0006-b0057.2",
+       "p0006-b0058",
+       "p0006-b0059",
+       "p0006-b0061",
+       "p0006-b0063.3",
+       "p0006-b0065"
+      ],
+      "where_on_page": "lower right, solution of part (a)",
+      "content": "If the ball rises to height y from the point of launch, then using the equation\nv² = v₀² + 2a(y − y₀)\nwe get\n0 = (20)² + 2(−10)(y − y₀)\nSolving, we get, (y − y₀) = 20 m.",
+      "content_type": "process",
+      "type_note": "The passage is a worked numerical substitution and solution, rather than a separate causal claim or isolated fact.",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "how",
+        "question": "How is the rise above launch calculated?",
+        "answer": "Use v² = v₀² + 2a(y − y₀). With v = 0, v₀ = 20 m s⁻¹ and a = −10 m s⁻², obtain 0 = 400 − 20(y − y₀), hence y − y₀ = 20 m.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "when",
+        "question": "At which event is the final velocity set to zero?",
+        "answer": "At the highest point reached during the upward part of the motion.",
+        "basis": "outside"
+       },
+       {
+        "depth": 2,
+        "ask": "why",
+        "question": "Why use the velocity–position equation rather than a time equation?",
+        "answer": "The target is a displacement and the endpoint velocities and acceleration are available. This relation avoids introducing the unknown ascent time.",
+        "basis": "outside"
+       },
+       {
+        "depth": 2,
+        "ask": "difference",
+        "question": "How do maximum rise and maximum height above ground differ here?",
+        "answer": "The printed result 20 m is the rise above launch. Since launch is 25.0 m above ground, the highest coordinate is 45.0 m above ground.",
+        "basis": "outside"
+       },
+       {
+        "depth": 2,
+        "ask": "what",
+        "question": "How should the wording about height y be interpreted consistently?",
+        "answer": "With zero at ground, y and y₀ are vertical coordinates in m; y − y₀ is the rise from the point of launch. Thus y itself is not the rise above launch.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "Time-free kinematic equation",
+       "Turning-point velocity",
+       "Coordinate convention in i11",
+       "Solving a linear equation"
+      ],
+      "exam_importance": "high",
+      "exam_note": "20 m is additional rise, not height above ground; show the substitution with signs.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "y − y₀",
+         "plain_meaning": "launch की जगह से ऊपर पहुँची हुई extra ऊँचाई",
+         "everyday_image": "छत से गेंद के सबसे ऊँचे point तक खींचा गया छोटा vertical तीर"
+        }
+       ],
+       "why_chain": [
+        {
+         "step": "The problem needs the rise without first finding the ascent time.",
+         "basis": "standard"
+        },
+        {
+         "step": "Insert zero final velocity and the signed acceleration into the time-free equation.",
+         "basis": "book"
+        },
+        {
+         "step": "Solving gives a rise of 20 m; adding the launch coordinate gives height above ground.",
+         "basis": "standard"
+        }
+       ],
+       "example_or_place": "Example 2.3(a), ball launched from 25.0 m above ground.",
+       "consequence": "The highest point lies above the roof; the later ground-contact event has a different final coordinate.",
+       "visual_verb": "Separate roof-to-apex rise from ground-to-apex height",
+       "level_extra": "Read the requested reference level carefully: rise above launch is 20 m, maximum ground-referenced height is 45.0 m.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "deep",
+      "deep_why": "numerical",
+      "role": "teach"
+     },
+     {
+      "item_id": "i13",
+      "kind": "paragraph",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0006-b0067.2",
+       "p0006-b0068.2"
+      ],
+      "where_on_page": "bottom right",
+      "content": "(b) We can solve this part of the problem in two ways. Note carefully the methods used.",
+      "content_type": "none",
+      "type_note": "",
+      "teachable": false,
+      "teacher_understanding": [],
+      "prerequisites": [],
+      "exam_importance": "low",
+      "exam_note": "The two flight-time methods are not shown on this page.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [],
+       "why_chain": [],
+       "example_or_place": "",
+       "consequence": "",
+       "visual_verb": "",
+       "level_extra": "",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "reader_talk"
+     }
+    ],
+    "boilerplate_block_ids": [
+     "p0006-b0001",
+     "p0006-b0070"
+    ],
+    "text_image_disagreements": [
+     {
+      "block_ids": [
+       "p0006-b0034"
+      ],
+      "text_says": "A table row combines v² = v₀² + 2a(x − x₀), its equation number, and 'important cases.'",
+      "image_shows": "The equation is in the left column; 'important cases.' ends a separate transition in the right column. No table is present."
+     },
+     {
+      "block_ids": [
+       "p0006-b0050",
+       "p0006-b0051",
+       "p0006-b0068",
+       "p0006-b0021.2",
+       "p0006-b0022.2",
+       "p0006-b0022.3"
+      ],
+      "text_says": "Several integral limits are detached or reordered, including ∫ₓx₀ dx.",
+      "image_shows": "The limits are v₀ to v for velocity integrals, x₀ to x for position integrals, and 0 to t for time integrals."
+     },
+     {
+      "block_ids": [
+       "p0006-b0059",
+       "p0006-b0058"
+      ],
+      "text_says": "The left-column velocity result is merged with an incompletely parenthesised vertical-motion equation; a separate block contains '( | )'.",
+      "image_shows": "v = v₀ + at belongs to Example 2.2. The separate right-column equation is v² = v₀² + 2a(y − y₀)."
+     },
+     {
+      "block_ids": [
+       "p0006-b0052",
+       "p0006-b0053.3"
+      ],
+      "text_says": "Now v = +20 m s⁻¹, followed by a detached 'o' before a = −g.",
+      "image_shows": "The launch velocity is v₀ = +20 m s⁻¹; the subscript zero belongs to v₀."
+     }
+    ]
+   },
+   "code_problems": [],
+   "observed": {
+    "type_check": [
+     {
+      "item_id": "i1",
+      "ai_type": "cause_effect",
+      "code_type": "cause_effect",
+      "strength": "strong",
+      "evidence": [
+       "pattern 'Thus'"
+      ],
+      "status": "agree",
+      "type_note": ""
+     },
+     {
+      "item_id": "i2",
+      "ai_type": "facts_numbers",
+      "code_type": "facts_numbers",
+      "strength": "strong",
+      "evidence": [
+       "pattern 'v =v'"
+      ],
+      "status": "agree",
+      "type_note": ""
+     },
+     {
+      "item_id": "i3",
+      "ai_type": "facts_numbers",
+      "code_type": "facts_numbers",
+      "strength": "strong",
+      "evidence": [
+       "pattern 't = 0'"
+      ],
+      "status": "agree",
+      "type_note": "This passage states the generalised formula set and its initial condition, rather than a separate causal mechanism or temporal process."
+     },
+     {
+      "item_id": "i4",
+      "ai_type": "none",
+      "code_type": null,
+      "strength": "none",
+      "evidence": [],
+      "status": "role",
+      "type_note": ""
+     },
+     {
+      "item_id": "i5",
+      "ai_type": "process",
+      "code_type": "facts_numbers",
+      "strength": "strong",
+      "evidence": [
+       "pattern 'a = d'"
+      ],
+      "status": "explained",
+      "type_note": "The equations form a stepwise calculus derivation, not isolated numerical facts."
+     },
+     {
+      "item_id": "i6",
+      "ai_type": "process",
+      "code_type": "facts_numbers",
+      "strength": "strong",
+      "evidence": [
+       "pattern 'v = d'"
+      ],
+      "status": "explained",
+      "type_note": "This is a sequence of integration and substitution steps that derives position from velocity."
+     },
+     {
+      "item_id": "i7",
+      "ai_type": "process",
+      "code_type": "facts_numbers",
+      "strength": "strong",
+      "evidence": [
+       "pattern 'a = d'"
+      ],
+      "status": "explained",
+      "type_note": "The chain-rule substitution and integration constitute a derivation rather than a list of formulas."
+     },
+     {
+      "item_id": "i8",
+      "ai_type": "cause_effect",
+      "code_type": null,
+      "strength": "none",
+      "evidence": [],
+      "status": "code_silent",
+      "type_note": ""
+     },
+     {
+      "item_id": "i9",
+      "ai_type": "none",
+      "code_type": null,
+      "strength": "none",
+      "evidence": [],
+      "status": "code_silent",
+      "type_note": "This is a transition to applications, not a formula; the native block also merges material from the left column."
+     },
+     {
+      "item_id": "i10",
+      "ai_type": "none",
+      "code_type": "facts_numbers",
+      "strength": "strong",
+      "evidence": [
+       "pattern '20 m'"
+      ],
+      "status": "role",
+      "type_note": "This is the numerical problem statement; its data are captured together rather than treated as separate facts."
+     },
+     {
+      "item_id": "i11",
+      "ai_type": "facts_numbers",
+      "code_type": "facts_numbers",
+      "strength": "strong",
+      "evidence": [
+       "pattern '20 m'"
+      ],
+      "status": "agree",
+      "type_note": "The reference to Fig. 2.6 accompanies a coordinate convention and signed initial values; no figure is present on this page."
+     },
+     {
+      "item_id": "i12",
+      "ai_type": "process",
+      "code_type": "facts_numbers",
+      "strength": "strong",
+      "evidence": [
+       "pattern 'v =v'"
+      ],
+      "status": "explained",
+      "type_note": "The passage is a worked numerical substitution and solution, rather than a separate causal claim or isolated fact."
+     },
+     {
+      "item_id": "i13",
+      "ai_type": "none",
+      "code_type": null,
+      "strength": "none",
+      "evidence": [],
+      "status": "code_silent",
+      "type_note": ""
+     }
+    ],
+    "type_summary": {
+     "agree": 4,
+     "code_silent": 3,
+     "explained": 4,
+     "role": 2
+    }
+   },
+   "review": {
+    "route": "codex-checker",
+    "provider": "openai",
+    "model": "gpt-6.1-sol",
+    "via": "codex",
+    "returned_model": "gpt-6.1-sol",
+    "request_hash": "c0414bbd315048f43745db974cc7659190d5f8306b632881df88b36a275853fa",
+    "cache_hit": false,
+    "attempts": 1,
+    "input_tokens": 21629,
+    "output_tokens": 1320,
+    "cost_usd": 0.0,
+    "value": {
+     "notes": {
+      "about": "The understanding covers the generalised kinematic equations, their calculus derivations, and the opening vertical-throw example. It preserves the page boundary and distinguishes rise above launch from height above ground.",
+      "key_questions": [
+       "Are the initial conditions and constant-acceleration assumptions explicit?",
+       "Are integration limits, signs and coordinate references explained correctly?",
+       "Is the calculus method distinguished from the restricted validity of its final formulas?"
+      ],
+      "decisions": [
+       {
+        "decision": "Accept the grouped derivations as process items.",
+        "reason": "All intermediate equations are retained and their mathematical steps and conditions are explained."
+       },
+       {
+        "decision": "Accept the incomplete flight-time discussion.",
+        "reason": "The source only announces the two methods; their solutions are not visible on this page."
+       },
+       {
+        "decision": "Accept the clarification of the printed height wording.",
+        "reason": "The original wording is preserved, its ambiguity is reported, and the coordinate-consistent interpretation is separately explained."
+       }
+      ],
+      "uncertain": []
+     },
+     "verdict": "pass",
+     "missing": [],
+     "wrong": [],
+     "shallow": [],
+     "checklist": [
+      {
+       "rule_id": "EV-U01",
+       "met": true,
+       "note": "Needs and concrete prerequisites accompany the equations and derivations."
+      },
+      {
+       "rule_id": "EV-U02",
+       "met": true,
+       "note": "Order follows assumptions, generalisation, derivation and application."
+      },
+      {
+       "rule_id": "EV-U03",
+       "met": true,
+       "note": "No historical timeline applies."
+      },
+      {
+       "rule_id": "EV-U04",
+       "met": true,
+       "note": "Related coordinate and sign distinctions share the building-top ball example."
+      },
+      {
+       "rule_id": "EV-U05",
+       "met": true,
+       "note": "The initial-origin restriction and constant-acceleration limitation are explained."
+      },
+      {
+       "rule_id": "G-01",
+       "met": true,
+       "note": "Source statements and standard outside explanations are distinguished."
+      },
+      {
+       "rule_id": "G-02",
+       "met": true,
+       "note": "Coverage includes derivation logic, assumptions, units and exam-relevant traps."
+      },
+      {
+       "rule_id": "G-03",
+       "met": true,
+       "note": "Maker notes state scope, decisions, reasons and the source ambiguity."
+      },
+      {
+       "rule_id": "G-05",
+       "met": true,
+       "note": "No visible teaching content is cut short or merged away."
+      },
+      {
+       "rule_id": "G-06",
+       "met": true,
+       "note": "Explanations go beyond paraphrase to mathematical reasons and consequences."
+      },
+      {
+       "rule_id": "G-07",
+       "met": true,
+       "note": "Depth suits Class 11 and NEET/JEE preparation."
+      },
+      {
+       "rule_id": "S1-01",
+       "met": true,
+       "note": "Visible equations, example statements and explanatory text are captured."
+      },
+      {
+       "rule_id": "S1-02",
+       "met": true,
+       "note": "Only running matter and non-instructional transitions are excluded from teaching."
+      },
+      {
+       "rule_id": "S1-03",
+       "met": true,
+       "note": "No actual table is present; native-text table labels are correctly rejected."
+      },
+      {
+       "rule_id": "S1-04",
+       "met": true,
+       "note": "No diagram is visible; Fig. 2.6 is correctly treated as a reference only."
+      },
+      {
+       "rule_id": "S1-05",
+       "met": true,
+       "note": "Equations, integral limits, symbols and units are correctly captured and explained."
+      },
+      {
+       "rule_id": "S1-06",
+       "met": true,
+       "note": "Questions address how, why, applicability and interpretation."
+      },
+      {
+       "rule_id": "S1-07",
+       "met": true,
+       "note": "Answer bases are appropriate and outside explanations are standard and correct."
+      },
+      {
+       "rule_id": "S1-08",
+       "met": true,
+       "note": "Formula sets, derivations, problem statements and transitions are sensibly typed."
+      },
+      {
+       "rule_id": "S1-09",
+       "met": true,
+       "note": "Prerequisites name specific algebra, calculus and kinematic concepts."
+      },
+      {
+       "rule_id": "S1-10",
+       "met": true,
+       "note": "Importance ratings and example links fit the examination context."
+      },
+      {
+       "rule_id": "S1-11",
+       "met": true,
+       "note": "Column merges, detached limits and the initial-velocity subscript error are reported."
+      },
+      {
+       "rule_id": "S1-13",
+       "met": true,
+       "note": "The ambiguous printed height wording is preserved and clarified rather than silently replaced."
+      },
+      {
+       "rule_id": "S1-14",
+       "met": true,
+       "note": "Book-based and outside explanations are separated into individual answers."
+      },
+      {
+       "rule_id": "S1-15",
+       "met": true,
+       "note": "Teachable concepts receive meanings, motivating needs, examples and consequences."
+      },
+      {
+       "rule_id": "S1-16",
+       "met": true,
+       "note": "No economics items apply."
+      },
+      {
+       "rule_id": "S2-11",
+       "met": true,
+       "note": "Deep items explain why; no topic-video duration is supplied for review."
+      }
+     ]
+    }
+   },
+   "review_problems": [],
+   "review_minor": [],
+   "passed": true,
+   "finished_at": 1798109514.8751101
+  }
+ ],
+ "avoid_rounds": [],
+ "cost_usd": 0.0,
+ "seconds": 266.3,
+ "navin_verdict": null
+}

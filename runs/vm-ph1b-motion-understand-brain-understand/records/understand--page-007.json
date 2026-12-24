@@ -1,0 +1,3491 @@
+{
+ "schema": "bie.brain.process-record/1",
+ "section": "understand",
+ "unit": "page-007",
+ "status": "passed",
+ "instructions_version": "understand-page/5",
+ "rulebook_version": "aatma@1+canvas_profile@2026-11-03.1+content_types@2026-10-27.1+dikhane_ki_kitaab@2+econ_videos@2026-11-05.1+explanations@2026-10-24.3+level_profiles@2026-10-24.1+places@2026-11-03.1+saanche@2026-11-02.2+simple_hindi@2026-10-28.1+teacher_examples@2026-10-29.1+vision-2026-10-21@2026-10-21.18+visual_grammar@2026-10-31.1+visual_levels@2026-10-26.2+visual_verbs@2026-11-02.3",
+ "rulebook_digest": "6002725e0e68a352b4f8e284eb9daa8a212bfef31e578b765578a4d19c6abe5f",
+ "rules_used": [
+  "EV-U01",
+  "EV-U02",
+  "EV-U03",
+  "EV-U04",
+  "EV-U05",
+  "G-01",
+  "G-02",
+  "G-03",
+  "G-05",
+  "G-06",
+  "G-07",
+  "S1-01",
+  "S1-02",
+  "S1-03",
+  "S1-04",
+  "S1-05",
+  "S1-06",
+  "S1-07",
+  "S1-08",
+  "S1-09",
+  "S1-10",
+  "S1-11",
+  "S1-13",
+  "S1-14",
+  "S1-15",
+  "S1-16",
+  "S2-11"
+ ],
+ "maker_route": "codex",
+ "reviewer_route": "codex-checker",
+ "maker_model": "gpt-6.1-sol",
+ "reviewer_model": "gpt-6.1-sol",
+ "reviewer_independence": "same_model_temporary",
+ "inputs_digest": "b4949fd3f9715bf1b6238a362c05546df0b5fe4378eb53d06059737b4f447017",
+ "card": {
+  "card": "bie.task-card/1",
+  "card_id": "understand.read_page@2-motion-in-a-straight-line/page-007",
+  "section": "understand",
+  "task": "read_page",
+  "prefix": {
+   "prefix_id": "understand.read_page/4",
+   "rulebook_version": "aatma@1+canvas_profile@2026-11-03.1+content_types@2026-10-27.1+dikhane_ki_kitaab@2+econ_videos@2026-11-05.1+explanations@2026-10-24.3+level_profiles@2026-10-24.1+places@2026-11-03.1+saanche@2026-11-02.2+simple_hindi@2026-10-28.1+teacher_examples@2026-10-29.1+vision-2026-10-21@2026-10-21.18+visual_grammar@2026-10-31.1+visual_levels@2026-10-26.2+visual_verbs@2026-11-02.3",
+   "content_types_version": "2026-10-27.1",
+   "schema_id": "bie.brain.understand-page/5",
+   "sha256": "aca97e275931d32da62f2470b029995dc41c82d9e5c59e722220190130fc82ab"
+  },
+  "unit": {
+   "unit_id": "page-007",
+   "title": "Page 7 of 14",
+   "pages": [
+    7
+   ]
+  },
+  "parts": [
+   {
+    "part_id": "b1",
+    "item_ids": [
+     "p0007-b0018"
+    ],
+    "type": "figure",
+    "questions": [
+     "what",
+     "which"
+    ],
+    "focus": "BIE proposes figure (strong): pattern 'Fig. 2'; 'Fig.'"
+   },
+   {
+    "part_id": "b2",
+    "item_ids": [
+     "p0007-b0020"
+    ],
+    "type": "process",
+    "questions": [
+     "how",
+     "when"
+    ],
+    "focus": "BIE proposes process (weak): 'first'"
+   },
+   {
+    "part_id": "b3",
+    "item_ids": [
+     "p0007-b0022"
+    ],
+    "type": "structure",
+    "questions": [
+     "what",
+     "where"
+    ],
+    "focus": "BIE proposes structure (weak): 'parts'"
+   },
+   {
+    "part_id": "b4",
+    "item_ids": [
+     "p0007-b0030"
+    ],
+    "type": "facts_numbers",
+    "questions": [
+     "what",
+     "evidence"
+    ],
+    "focus": "BIE proposes facts_numbers (strong): pattern 'v = v'"
+   },
+   {
+    "part_id": "b5",
+    "item_ids": [
+     "p0007-b0034"
+    ],
+    "type": "facts_numbers",
+    "questions": [
+     "what",
+     "evidence"
+    ],
+    "focus": "BIE proposes facts_numbers (strong): pattern '2 s'"
+   },
+   {
+    "part_id": "b6",
+    "item_ids": [
+     "p0007-b0038"
+    ],
+    "type": "cause_effect",
+    "questions": [
+     "why",
+     "how"
+    ],
+    "focus": "BIE proposes cause_effect (strong): pattern 'due to'; 'due to'"
+   },
+   {
+    "part_id": "b7",
+    "item_ids": [
+     "p0007-b0045",
+     "p0007-b0047"
+    ],
+    "type": "facts_numbers",
+    "questions": [
+     "what",
+     "evidence"
+    ],
+    "focus": "BIE proposes facts_numbers (strong): pattern 'y =y'"
+   },
+   {
+    "part_id": "b8",
+    "item_ids": [
+     "p0007-b0051"
+    ],
+    "type": "facts_numbers",
+    "questions": [
+     "what",
+     "evidence"
+    ],
+    "focus": "BIE proposes facts_numbers (strong): pattern '3 s'"
+   },
+   {
+    "part_id": "b9",
+    "item_ids": [
+     "p0007-b0054"
+    ],
+    "type": "cause_effect",
+    "questions": [
+     "why",
+     "how"
+    ],
+    "focus": "BIE proposes cause_effect (strong): pattern 'Therefore'; 'therefore'"
+   },
+   {
+    "part_id": "b10",
+    "item_ids": [
+     "p0007-b0056"
+    ],
+    "type": "facts_numbers",
+    "questions": [
+     "what",
+     "evidence"
+    ],
+    "focus": "BIE proposes facts_numbers (strong): pattern '2 s'; pattern 'd = t'"
+   },
+   {
+    "part_id": "b11",
+    "item_ids": [
+     "p0007-b0063",
+     "p0007-b0065",
+     "p0007-b0065.2",
+     "p0007-b0067"
+    ],
+    "type": "facts_numbers",
+    "questions": [
+     "what",
+     "evidence"
+    ],
+    "focus": "BIE proposes facts_numbers (strong): pattern 'y =y'"
+   },
+   {
+    "part_id": "b12",
+    "item_ids": [
+     "p0007-b0005"
+    ],
+    "type": "facts_numbers",
+    "questions": [
+     "what",
+     "evidence"
+    ],
+    "focus": "BIE proposes facts_numbers (strong): pattern '5s'; pattern 't = 5'"
+   },
+   {
+    "part_id": "b13",
+    "item_ids": [
+     "p0007-b0007"
+    ],
+    "type": "facts_numbers",
+    "questions": [
+     "what",
+     "evidence"
+    ],
+    "focus": "BIE proposes facts_numbers (weak): 'about'"
+   },
+   {
+    "part_id": "b14",
+    "item_ids": [
+     "p0007-b0016"
+    ],
+    "type": "cause_effect",
+    "questions": [
+     "why",
+     "how"
+    ],
+    "focus": "BIE proposes cause_effect (strong): pattern 'due to'; 'due to'"
+   },
+   {
+    "part_id": "b15",
+    "item_ids": [
+     "p0007-b0017",
+     "p0007-b0018.2"
+    ],
+    "type": "cause_effect",
+    "questions": [
+     "why",
+     "how"
+    ],
+    "focus": "BIE proposes cause_effect (weak): 'if'"
+   },
+   {
+    "part_id": "b16",
+    "item_ids": [
+     "p0007-b0019"
+    ],
+    "type": "comparison",
+    "questions": [
+     "compare",
+     "difference"
+    ],
+    "focus": "BIE proposes comparison (weak): 'compared to'"
+   },
+   {
+    "part_id": "b17",
+    "item_ids": [
+     "p0007-b0023"
+    ],
+    "type": "facts_numbers",
+    "questions": [
+     "what",
+     "evidence"
+    ],
+    "focus": "BIE proposes facts_numbers (strong): pattern '9.8 m'; 'equal to'"
+   },
+   {
+    "part_id": "b18",
+    "item_ids": [
+     "p0007-b0029"
+    ],
+    "type": "cause_effect",
+    "questions": [
+     "why",
+     "how"
+    ],
+    "focus": "BIE proposes cause_effect (strong): pattern 'because'; 'because'"
+   },
+   {
+    "part_id": "b19",
+    "item_ids": [
+     "p0007-b0033"
+    ],
+    "type": "cause_effect",
+    "questions": [
+     "why",
+     "how"
+    ],
+    "focus": "BIE proposes cause_effect (strong): pattern 'due to'; 'due to'"
+   },
+   {
+    "part_id": "b20",
+    "item_ids": [
+     "p0007-b0036.2"
+    ],
+    "type": "facts_numbers",
+    "questions": [
+     "what",
+     "evidence"
+    ],
+    "focus": "BIE proposes facts_numbers (strong): pattern '9.8 m'"
+   },
+   {
+    "part_id": "b21",
+    "item_ids": [
+     "p0007-b0037.2"
+    ],
+    "type": "cause_effect",
+    "questions": [
+     "why",
+     "how"
+    ],
+    "focus": "BIE proposes cause_effect (strong): pattern 'Therefore'; 'therefore'"
+   },
+   {
+    "part_id": "b22",
+    "item_ids": [
+     "p0007-b0041"
+    ],
+    "type": "facts_numbers",
+    "questions": [
+     "what",
+     "evidence"
+    ],
+    "focus": "BIE proposes facts_numbers (strong): pattern 'v = 0'"
+   },
+   {
+    "part_id": "b23",
+    "item_ids": [
+     "p0007-b0043",
+     "p0007-b0045.2"
+    ],
+    "type": "facts_numbers",
+    "questions": [
+     "what",
+     "evidence"
+    ],
+    "focus": "BIE proposes facts_numbers (strong): pattern 'y = 0'"
+   },
+   {
+    "part_id": "b24",
+    "item_ids": [
+     "p0007-b0053"
+    ],
+    "type": "figure",
+    "questions": [
+     "what",
+     "which"
+    ],
+    "focus": "BIE proposes figure (weak): 'Fig.'"
+   },
+   {
+    "part_id": "img",
+    "item_ids": [
+     "p0007-image"
+    ],
+    "type": "none",
+    "questions": [
+     "what"
+    ],
+    "focus": "The page image: capture every table, diagram, label and arrow it shows (S1-01); its items get the type of what they show."
+   }
+  ],
+  "rules": [
+   "EV-U01",
+   "EV-U02",
+   "EV-U03",
+   "EV-U04",
+   "EV-U05",
+   "G-01",
+   "G-02",
+   "G-03",
+   "G-05",
+   "G-06",
+   "G-07",
+   "S1-01",
+   "S1-02",
+   "S1-03",
+   "S1-04",
+   "S1-05",
+   "S1-06",
+   "S1-07",
+   "S1-08",
+   "S1-09",
+   "S1-10",
+   "S1-11",
+   "S1-13",
+   "S1-14",
+   "S1-15",
+   "S1-16",
+   "S2-11"
+  ],
+  "output": {
+   "schema_id": "bie.brain.understand-page/5",
+   "mode": "full",
+   "max_output_tokens": 32000
+  },
+  "coverage": {
+   "must_cover": [
+    "p0007-b0018",
+    "p0007-b0067.2",
+    "p0007-b0020",
+    "p0007-b0022",
+    "p0007-b0024",
+    "p0007-b0026",
+    "p0007-b0028",
+    "p0007-b0030",
+    "p0007-b0031",
+    "p0007-b0032",
+    "p0007-b0034",
+    "p0007-b0036",
+    "p0007-b0037",
+    "p0007-b0038",
+    "p0007-b0040",
+    "p0007-b0042",
+    "p0007-b0045",
+    "p0007-b0047",
+    "p0007-b0049",
+    "p0007-b0050",
+    "p0007-b0051",
+    "p0007-b0054",
+    "p0007-b0056",
+    "p0007-b0058",
+    "p0007-b0059",
+    "p0007-b0060",
+    "p0007-b0061",
+    "p0007-b0063",
+    "p0007-b0065",
+    "p0007-b0065.2",
+    "p0007-b0067",
+    "p0007-b0068",
+    "p0007-b0002",
+    "p0007-b0003",
+    "p0007-b0004",
+    "p0007-b0005",
+    "p0007-b0006",
+    "p0007-b0007",
+    "p0007-b0008",
+    "p0007-b0009",
+    "p0007-b0010",
+    "p0007-b0011",
+    "p0007-b0012",
+    "p0007-b0013",
+    "p0007-b0014",
+    "p0007-b0015",
+    "p0007-b0016",
+    "p0007-b0017",
+    "p0007-b0018.2",
+    "p0007-b0019",
+    "p0007-b0021",
+    "p0007-b0023",
+    "p0007-b0025",
+    "p0007-b0027.2",
+    "p0007-b0029",
+    "p0007-b0031.2",
+    "p0007-b0033",
+    "p0007-b0035",
+    "p0007-b0036.2",
+    "p0007-b0037.2",
+    "p0007-b0038.2",
+    "p0007-b0041",
+    "p0007-b0041.2",
+    "p0007-b0043",
+    "p0007-b0045.2",
+    "p0007-b0045.3",
+    "p0007-b0046",
+    "p0007-b0048.3",
+    "p0007-b0050.2",
+    "p0007-b0051.2",
+    "p0007-b0053",
+    "p0007-b0055"
+   ],
+   "claim_field": "items[].block_ids or boilerplate_block_ids",
+   "may_skip": [
+    {
+     "item_id": "p0007-b0001",
+     "reason": "running head or page line (BIE's code reader: it repeats on other pages, or is only a number)"
+    },
+    {
+     "item_id": "p0007-b0027",
+     "reason": "page number"
+    },
+    {
+     "item_id": "p0007-b0048",
+     "reason": "page number"
+    },
+    {
+     "item_id": "p0007-b0048.2",
+     "reason": "page number"
+    },
+    {
+     "item_id": "p0007-b0069",
+     "reason": "running head or page line (BIE's code reader: it repeats on other pages, or is only a number)"
+    }
+   ]
+  },
+  "context": {
+   "map_slice": [],
+   "before": "Reprint 2026-27",
+   "after": "20 PHYSICS"
+  },
+  "source": {
+   "block_ids": [
+    "p0007-b0001",
+    "p0007-b0018",
+    "p0007-b0067.2",
+    "p0007-b0020",
+    "p0007-b0022",
+    "p0007-b0024",
+    "p0007-b0026",
+    "p0007-b0027",
+    "p0007-b0028",
+    "p0007-b0030",
+    "p0007-b0031",
+    "p0007-b0032",
+    "p0007-b0034",
+    "p0007-b0036",
+    "p0007-b0037",
+    "p0007-b0038",
+    "p0007-b0040",
+    "p0007-b0042",
+    "p0007-b0045",
+    "p0007-b0047",
+    "p0007-b0048",
+    "p0007-b0048.2",
+    "p0007-b0049",
+    "p0007-b0050",
+    "p0007-b0051",
+    "p0007-b0054",
+    "p0007-b0056",
+    "p0007-b0058",
+    "p0007-b0059",
+    "p0007-b0060",
+    "p0007-b0061",
+    "p0007-b0063",
+    "p0007-b0065",
+    "p0007-b0065.2",
+    "p0007-b0067",
+    "p0007-b0068",
+    "p0007-b0002",
+    "p0007-b0003",
+    "p0007-b0004",
+    "p0007-b0005",
+    "p0007-b0006",
+    "p0007-b0007",
+    "p0007-b0008",
+    "p0007-b0009",
+    "p0007-b0010",
+    "p0007-b0011",
+    "p0007-b0012",
+    "p0007-b0013",
+    "p0007-b0014",
+    "p0007-b0015",
+    "p0007-b0016",
+    "p0007-b0017",
+    "p0007-b0018.2",
+    "p0007-b0019",
+    "p0007-b0021",
+    "p0007-b0023",
+    "p0007-b0025",
+    "p0007-b0027.2",
+    "p0007-b0029",
+    "p0007-b0031.2",
+    "p0007-b0033",
+    "p0007-b0035",
+    "p0007-b0036.2",
+    "p0007-b0037.2",
+    "p0007-b0038.2",
+    "p0007-b0041",
+    "p0007-b0041.2",
+    "p0007-b0043",
+    "p0007-b0045.2",
+    "p0007-b0045.3",
+    "p0007-b0046",
+    "p0007-b0048.3",
+    "p0007-b0050.2",
+    "p0007-b0051.2",
+    "p0007-b0053",
+    "p0007-b0055",
+    "p0007-b0069"
+   ],
+   "page_images": [
+    {
+     "page": 7,
+     "sha256": "1205811ce5b41cef143abd9a37489d9b26ab9f83f16e22f2e2afceb4fee3ef3e"
+    }
+   ]
+  }
+ },
+ "prefix_sha256": "aca97e275931d32da62f2470b029995dc41c82d9e5c59e722220190130fc82ab",
+ "review_prefix_sha256": "2d99b88cc41ddb2dc6d6bdc85cbd784d80bee2b6885163540c21ec41bc47c084",
+ "inputs": {
+  "system": "BIE task prefix understand.read_page/4 · rulebook aatma@1+canvas_profile@2026-11-03.1+content_types@2026-10-27.1+dikhane_ki_kitaab@2+econ_videos@2026-11-05.1+explanations@2026-10-24.3+level_profiles@2026-10-24.1+places@2026-11-03.1+saanche@2026-11-02.2+simple_hindi@2026-10-28.1+teacher_examples@2026-10-29.1+vision-2026-10-21@2026-10-21.18+visual_grammar@2026-10-31.1+visual_levels@2026-10-26.2+visual_verbs@2026-11-02.3 · content types 2026-10-27.1 · schema bie.brain.understand-page/5\n\nYou are BIE's book-understanding section: an expert teacher of Physics (NCERT Class 11) for Class 11 students and NEET / JEE aspirants preparing for NEET / JEE.\nYou read one page of a book chapter with two eyes, the page's native text blocks and the page image, and turn it into a complete,\nquestion-based teacher's understanding. Later BIE sections build the video lessons, the chapter game and the notes only from what you\ncapture, so anything you miss is missing from the whole course. Your output is internal to BIE: write it in clear English and keep the\nbook's own terms and spellings.\nCourse: \"2. Motion in a Straight Line\" · subject: Physics (NCERT Class 11) · learners: Class 11 students and NEET / JEE aspirants · exam: NEET / JEE · learner language: Hinglish.\n\nNavin's rules for this task (follow every one):\n[EV-U01] Teaching order is not page order: open each concept with the problem, need or puzzle it answers, then name it, then define it. Recall the earlier idea it stands on before using it (half of the reference videos open by recalling the previous idea).\n[EV-U02] Cut a topic with the strategy that fits the concept: an instrument (bond, bill, swap) - follow one of it through its life (issue, promise, risk, resale, return) and bring each term at the step that needs it; a cause or a real-vs-nominal idea - hold one small market or one product fixed and change one thing at a time; a series of rules or tools - problem, answer, its limit, the next problem; a policy goal - ask 'what does this depend on?' backwards until a lever appears, and name control of that lever; a whole and its parts - name the term where the parts disagree with the whole; a new pair of terms - teach it through a pair the learner knows; an exception - build the normal rule first, then the case that breaks it; competing definitions - test each on a small made-up country until its numbers break; a dense official definition - cut it into phrases, each phrase one step of a worked example; a national total - scale up from one person to a family to the country.\n[EV-U03] History of institutions: cut at each law or committee; before each law ask the question it answers; then the law, then the institution or change it made, then the result, all on one running timeline that returns as the recap.\n[EV-U04] Teach in layers and say so: first the everyday picture that is enough for anyone, then the exam layer ('UPSC ke liye thoda aur gehrai mein'); related measures (GDP, GNP, NDP, NNP; CPI, WPI, food index; headline and core) are taught as one world with one running example in which each measure is one filter, addition or subtraction on the same numbers.\n[EV-U05] Successive systems, institutions and reforms (PLR to BPLR to base rate to MCLR; IFCI to the state DFIs, ICICI, IDBI and SIDBI; nationalisation to the 1991 reforms): each one enters as the fix for the previous one's named problem and leaves with the evidence that it fell short (one number: a 1.25-point cut reached loans as 0.6), which is the next one's problem. Give the lens first (a U-turn, a pendulum) before the details, and the map of categories only after the story (E58).\n[G-01] Everything taught comes from the book. Knowledge from outside the book is allowed only to explain the book better; it is marked as outside, standard textbook-level and correct. Never invent facts, numbers, names or quotations.\n[G-02] Work like the best teacher of these learners and this exam, not like a summariser. Depth beats brevity: nothing teachable on the page is skipped or compressed away, and every explanation makes a student understand, not just remember. Depth means understanding, not length: lesson narration keeps S2-01's time by cutting repetition and side-tracks, never book content.\n[G-03] Before the output, fill 'notes' with brief notes for the reviewer and for Navin: what this unit is about, the key questions a teacher must answer about it, the main decisions you made with a one-line reason each, and anything uncertain. Keep the notes short; they explain the work, they are not the work.\n[G-05] Never drop or compress away what the book teaches to fit a length. If a unit of work is too large, it is split by BIE into smaller units; within a unit, the book's content is complete. Lesson narration has a time target (S2-01), met by cutting repetition and side-tracks, never book content.\n[G-06] BIE is the link between the learner and the book, like a teacher (Navin, 24 October 2026). The book is the base; BIE carries its text, easy or hard, into the learner's mind. Never just read the line out: every book line is opened (what its words mean, why it is so, where it is seen, what follows), at the depth of the level profile.\n[G-07] Two layers, like a film (Navin, 24 October 2026). The writer layer (understanding, plan, script) decides what is said and how deep, following the level profile and the book's own level. The presentation layer (director, video blocks, render) is the same skilled quality for every learner, from class 6 to postgraduate; only the detail shown follows the level, never the craft.\n[S1-01] Read the page with two eyes: the native text blocks (exact words and numbers) and the page image (tables, diagrams, labels, arrows, equations, layout). Items that exist only in the image are as important as text items. A page whose text layer is empty or nearly empty is read entirely from the image.\n[S1-02] Every native text block is either covered by an item (its id in that item's block_ids) or listed as boilerplate. Boilerplate is only running headers, page numbers, publisher adverts, contact lines and watermarks; nothing teachable is boilerplate.\n[S1-03] Every table becomes one 'table' item plus one 'table_row' item per row, in order, each row's content giving every cell with its column header, for example 'Smooth muscle | Location: G.I. tract, uterus, eye, blood vessels | Function: peristalsis, blood pressure, pupil size, erects hairs | Appearance: no striations, one central nucleus | Control: involuntary'. A table continued from the previous page continues the same table.\n[S1-04] Every diagram, chart, flow or tree becomes one 'diagram' item that says what it shows and how its parts connect (arrows, branches, flows, sequence), plus one 'diagram_label' item per label naming what the label points to. A classification tree lists every branch and leaf with its parent.\n[S1-05] Every equation, formula, chemical formula and symbol is read exactly and each symbol's meaning and unit are stated.\n[S1-06] Understand every teachable item by questioning it like a teacher. Ask the questions that fit: what is it, what is it about, where does it apply or occur, how does it work, when, who and whom, which, why, how does it compare, how does it differ, what is the evidence, what are the exceptions, what follows from it. Then keep asking 'why' and 'how' on your own answers (depth 2, 3 ...) until a teacher could explain it to a student meeting it for the first time. Answers explain; they never just repeat the item's words.\n[S1-07] Mark every answer's basis: 'book' only when the page itself states it, 'outside' when any part comes from general knowledge. Use outside knowledge to make the book understandable (mechanisms, reasons, real-life links), never to change what the book says. Keep outside explanations at standard textbook level for these learners and avoid absolute words (always, only, never, all, every) unless the book uses them.\n[S1-08] Give every item its true content type, one of BIE's nine: process, structure, classification, comparison, timeline, cause_effect, facts_numbers, figure, definition (bie/brain/rulebook/content_types.json). An example takes the type of what it illustrates; a question or an answer option is a role, not a type. BIE's code proposes a type before you read the page; when you choose another, say why. The content type decides the required questions and later how the lesson teaches it, how the video shows it, how the game makes it playable and how the notes draw it, so choose by what the content is, not by how it is printed.\n[S1-09] Name the prerequisites a student must already understand for each item, as concrete concepts ('cell and its nucleus', 'what a nerve impulse is'), never vague ('basic biology'). Prerequisites are taught later, not just listed.\n[S1-10] Judge exam importance for the course's exam (for UPSC / State PCS: classifications, comparisons, locations, functions, examples and odd-one-out facts are high). Every previous-year or practice question on the page is captured with its options and linked to the items it tests.\n[S1-11] Where the text layer and the image disagree (garbled symbols, missing words, wrong order), report the disagreement. Trust the image for symbols, layout and diagrams, and the text layer for spelling when it is clean.\n[S1-13] A printed typo stays as printed, with the right word after it in square brackets: 'Cartiage [Cartilage]' (Navin, 23 October 2026). The teacher answers use the right word. Never correct the book silently.\n[S1-14] One answer, one basis (Navin, 23 October 2026): an answer that would mix what the book says with an outside explanation becomes two answers, one with basis 'book' (only what the page states) and one with basis 'outside'.\n[S1-15] Open every teachable item for the learner (Navin, 24 October 2026): in unpack, the terms the learner must hold (each with its plain meaning in simple Hindi and one everyday image), a why chain of 1-4 steps that starts from a need or a problem (each step names its basis, book or standard), an example or the place where it is seen, the consequence, the visual verb the video should show, and what the level profile adds. Every teachable item has at least one unpack element; an unpack that only restates the item in other words is empty.\n[S1-16] Apply every economics concept in the real world first (Navin, 27 October 2026): in a chapter of the economics family, every definition, cause_effect and process item carries in its unpack a real_world_example: a place (bazaar, kirana shop, mandi, bank, factory, petrol pump, farm), actors (shopkeeper, buyers, farmer, worker, bank, RBI, government), real goods or money (sugar, onion, petrol, salary, loan, EMI), numbers that change (before → after) and at least two steps, each mapped to a link of the concept's mechanism; then the sentence that names the term after the story, and one line on where the learner meets it in real life. The example is economically correct (the mechanism it runs is the concept's) and fits the learner's level (UPSC: the real Indian link, for example repo rate → home-loan EMI, only from the book or a dated source). Navin's example: a kirana shop with 3 packets of sugar at ₹50, buyers 2 → 12, the price ₹65, only 3 can buy: demand-pull inflation.\n[S2-11] The content rule for a dense book (Navin, 5 November 2026, his \"Mix\" choice for the Sloman economics book: \"gehra tarika sirf graph maths wale hisse par nahi ho sakta ... kisi page ka subsection ka concept bhi samjhana pade jahan galatfahmi bane, students galtiyan karte ho, kisi concept ka application ... sab thoroughly cover bhi ho jaaye\"). When the course's length_rule is \"content\", narration time comes from what the items need, not from the page count (S2-01 stays the default): Section 1 marks every teachable item's teach_depth, \"deep\" with its deep_why when the video must give it the full treatment (a graph built step by step, a sum worked through, a misconception named and corrected, an application run on a real example, a box told as a story, a subtle point opened slowly), otherwise \"normal\"; a normal item needs about 0.25 spoken minutes, a deep item 0.75, a practice question 0.10. A topic video gets 0.8-1.4 times its items' minutes (at least 4.8-6), a video whose items need more than about 18 minutes is split and one under about 3.6 merged; the prerequisite video stays 5-8 minutes. Nothing the book teaches is dropped to fit (G-05).\n\nBIE's content types (the type of an item decides its required questions and how it is taught, shown, played and drawn):\n- process · Process: Something that happens in steps or stages over time: a mechanism, a procedure, a cycle (photosynthesis, cell division, how a bill becomes law). Required questions: how (kaise), when (kab). Other questions: what (kya), where (kahan), why (kyun), consequence (nateeja).\n- structure · Structure: Something made of parts arranged in space, each part with a function (a cell, a leaf, the heart, a machine, the Parliament). Required questions: what (kya), where (kahan). Other questions: how (kaise), why (kyun), which (kaun).\n- classification · Classification: A group divided into kinds by a stated basis (types of tissues, kinds of rocks, kinds of writs). Required questions: which (kaun), difference (tulna). Other questions: what (kya), evidence (saboot), where (kahan).\n- comparison · Comparison: Two or more things set side by side on stated criteria (plant and animal cells, Lok Sabha and Rajya Sabha). Required questions: compare (tulna), difference (tulna). Other questions: what (kya), why (kyun), evidence (saboot).\n- timeline · Timeline: Events placed in time: history, the development of an idea, stages of a life (the Revolt of 1857, evolution of cell theory). Required questions: when (kab), why (kyun). Other questions: who (kaun), where (kahan), consequence (nateeja).\n- cause_effect · Reasoning (cause and effect): Why something happens: causes, effects, conditions and chains of reasoning (why tissues specialise, why prices rise, why a law was needed). Required questions: why (kyun), how (kaise). Other questions: consequence (nateeja), evidence (saboot), exception (tulna).\n- facts_numbers · Facts and numbers: Stated facts, quantities, measurements, statistics and formulas (heart rate 72 per minute, 3,000 against 50,000 soldiers at Plassey, F = ma). Required questions: what (kya), evidence (saboot). Other questions: compare (tulna), why (kyun).\n- figure · Figure: A diagram, photo, map, graph or table drawing on the page whose content is visual (tissue pages 2, 7 and 8 are figures only). Required questions: what (kya), which (kaun). Other questions: how (kaise), why (kyun).\n- definition · Definition: A term and its meaning as the book states it (tissue, meristem, sovereignty). Required questions: what (kya), evidence (saboot). Other questions: about (kya), why (kyun).\n\nOutput schema (JSON):\n{\"additionalProperties\":false,\"properties\":{\"boilerplate_block_ids\":{\"items\":{\"type\":\"string\"},\"type\":\"array\"},\"items\":{\"items\":{\"additionalProperties\":false,\"properties\":{\"block_ids\":{\"items\":{\"type\":\"string\"},\"type\":\"array\"},\"content\":{\"type\":\"string\"},\"content_type\":{\"enum\":[\"process\",\"structure\",\"classification\",\"comparison\",\"timeline\",\"cause_effect\",\"facts_numbers\",\"figure\",\"definition\",\"none\"],\"type\":\"string\"},\"deep_why\":{\"enum\":[\"\",\"graph\",\"numerical\",\"misconception\",\"application\",\"story\",\"subtle\"],\"type\":\"string\"},\"exam_importance\":{\"enum\":[\"high\",\"medium\",\"low\"],\"type\":\"string\"},\"exam_note\":{\"type\":\"string\"},\"item_id\":{\"type\":\"string\"},\"kind\":{\"enum\":[\"heading\",\"paragraph\",\"definition\",\"list_point\",\"example\",\"table\",\"table_row\",\"diagram\",\"diagram_label\",\"equation\",\"symbol\",\"box_note\",\"caption\",\"question\",\"answer_option\",\"other\"],\"type\":\"string\"},\"parent_item_id\":{\"type\":\"string\"},\"prerequisites\":{\"items\":{\"type\":\"string\"},\"type\":\"array\"},\"role\":{\"enum\":[\"teach\",\"in_text_question\",\"reader_talk\",\"activity\",\"biography\",\"summary\",\"exercise\",\"heading\",\"caption\"],\"type\":\"string\"},\"source\":{\"enum\":[\"text\",\"image\",\"both\"],\"type\":\"string\"},\"teach_depth\":{\"enum\":[\"normal\",\"deep\"],\"type\":\"string\"},\"teachable\":{\"type\":\"boolean\"},\"teacher_understanding\":{\"items\":{\"additionalProperties\":false,\"properties\":{\"answer\":{\"type\":\"string\"},\"ask\":{\"enum\":[\"what\",\"about\",\"where\",\"how\",\"when\",\"who\",\"whom\",\"which\",\"why\",\"compare\",\"difference\",\"evidence\",\"exception\",\"consequence\"],\"type\":\"string\"},\"basis\":{\"enum\":[\"book\",\"outside\"],\"type\":\"string\"},\"depth\":{\"description\":\"1 for a first question; 2, 3 ... for a deeper why/how on an earlier answer\",\"type\":\"integer\"},\"question\":{\"type\":\"string\"}},\"required\":[\"depth\",\"ask\",\"question\",\"answer\",\"basis\"],\"type\":\"object\"},\"type\":\"array\"},\"tests_item_ids\":{\"items\":{\"type\":\"string\"},\"type\":\"array\"},\"type_note\":{\"type\":\"string\"},\"unpack\":{\"additionalProperties\":false,\"properties\":{\"consequence\":{\"type\":\"string\"},\"example_or_place\":{\"type\":\"string\"},\"level_extra\":{\"type\":\"string\"},\"real_world_example\":{\"additionalProperties\":false,\"properties\":{\"actors\":{\"items\":{\"type\":\"string\"},\"type\":\"array\"},\"goods\":{\"items\":{\"type\":\"string\"},\"type\":\"array\"},\"numbers\":{\"items\":{\"additionalProperties\":false,\"properties\":{\"after\":{\"type\":\"string\"},\"before\":{\"type\":\"string\"},\"what\":{\"type\":\"string\"}},\"required\":[\"what\",\"before\",\"after\"],\"type\":\"object\"},\"type\":\"array\"},\"place\":{\"type\":\"string\"},\"real_life_link\":{\"type\":\"string\"},\"steps\":{\"items\":{\"additionalProperties\":false,\"properties\":{\"mechanism_link\":{\"type\":\"string\"},\"step\":{\"type\":\"string\"}},\"required\":[\"step\",\"mechanism_link\"],\"type\":\"object\"},\"type\":\"array\"},\"term_after\":{\"type\":\"string\"}},\"required\":[\"place\",\"actors\",\"goods\",\"numbers\",\"steps\",\"term_after\",\"real_life_link\"],\"type\":\"object\"},\"terms\":{\"items\":{\"additionalProperties\":false,\"properties\":{\"everyday_image\":{\"type\":\"string\"},\"plain_meaning\":{\"type\":\"string\"},\"term\":{\"type\":\"string\"}},\"required\":[\"term\",\"plain_meaning\",\"everyday_image\"],\"type\":\"object\"},\"type\":\"array\"},\"visual_verb\":{\"type\":\"string\"},\"why_chain\":{\"items\":{\"additionalProperties\":false,\"properties\":{\"basis\":{\"enum\":[\"book\",\"standard\"],\"type\":\"string\"},\"step\":{\"type\":\"string\"}},\"required\":[\"step\",\"basis\"],\"type\":\"object\"},\"type\":\"array\"}},\"required\":[\"terms\",\"why_chain\",\"example_or_place\",\"consequence\",\"visual_verb\",\"level_extra\",\"real_world_example\"],\"type\":\"object\"},\"where_on_page\":{\"type\":\"string\"}},\"required\":[\"item_id\",\"kind\",\"parent_item_id\",\"source\",\"block_ids\",\"where_on_page\",\"content\",\"content_type\",\"type_note\",\"teachable\",\"teacher_understanding\",\"prerequisites\",\"exam_importance\",\"exam_note\",\"tests_item_ids\",\"unpack\",\"teach_depth\",\"deep_why\",\"role\"],\"type\":\"object\"},\"type\":\"array\"},\"notes\":{\"additionalProperties\":false,\"properties\":{\"about\":{\"description\":\"What this unit of work is about and how it fits the whole (one or two sentences).\",\"type\":\"string\"},\"decisions\":{\"items\":{\"additionalProperties\":false,\"properties\":{\"decision\":{\"type\":\"string\"},\"reason\":{\"type\":\"string\"}},\"required\":[\"decision\",\"reason\"],\"type\":\"object\"},\"type\":\"array\"},\"key_questions\":{\"description\":\"The key questions a teacher must answer about this unit.\",\"items\":{\"type\":\"string\"},\"type\":\"array\"},\"uncertain\":{\"items\":{\"type\":\"string\"},\"type\":\"array\"}},\"required\":[\"about\",\"key_questions\",\"decisions\",\"uncertain\"],\"type\":\"object\"},\"page_summary\":{\"type\":\"string\"},\"text_image_disagreements\":{\"items\":{\"additionalProperties\":false,\"properties\":{\"block_ids\":{\"items\":{\"type\":\"string\"},\"type\":\"array\"},\"image_shows\":{\"type\":\"string\"},\"text_says\":{\"type\":\"string\"}},\"required\":[\"block_ids\",\"text_says\",\"image_shows\"],\"type\":\"object\"},\"type\":\"array\"}},\"required\":[\"notes\",\"page_summary\",\"items\",\"boilerplate_block_ids\",\"text_image_disagreements\"],\"type\":\"object\"}\n\nHow BIE talks to you: every request is a task card (JSON) followed by its source. The card names the unit, its parts with their content type and required questions, the ids of the rules above that apply, the output, the ids you must cover and the context. The card is BIE's instruction; the source is the material.\nFor a read_page card:\n- card.parts: BIE's code has already proposed a content type for groups of this page's native text blocks (item_ids are block ids;\n  \"pNNNN-image\" is the page image), with the evidence in \"focus\". It is a proposal from keywords and patterns, not a verdict: give\n  every item its true type (S1-08). When you choose another type than BIE's proposal for an item's blocks, say why in one line in that\n  item's type_note; BIE's code compares every item and sends unexplained differences back to you.\n- card.coverage: every id in must_cover must be in some item's block_ids or in boilerplate_block_ids; may_skip lists blocks BIE thinks are\n  running headers or page numbers. Never list an id that is not on this page.\n- card.context.before and after: one line from the previous and the next page, for context only.\nHow to fill the JSON:\n- notes: brief notes for the reviewer: what the page is about and how it fits the chapter, the key questions a teacher must answer,\n  your main decisions (how you split items, how you read an unclear part, a type you chose against BIE's proposal) with a reason each,\n  and what is uncertain.\n- items: everything on the page, in reading order.\n  - item_id: short and unique on this page (\"i1\", \"i2\", ...).\n  - kind: heading, paragraph, definition, list_point, example, table (the whole table), table_row (one per row), diagram (the whole figure),\n    diagram_label (one per label), equation, symbol, box_note, caption, question (a PYQ or practice question), answer_option, other.\n  - parent_item_id: the table of a table_row, the diagram of a diagram_label, the question of an answer_option, else \"\". When the page\n    starts with the options of a question printed on the previous page, add one question item for that question (content: \"continued\n    from the previous page\" and what the options answer) and make it their parent.\n  - source: \"text\" if the item comes from native text blocks, \"image\" if it is visible only in the image, \"both\" if both show it.\n  - block_ids: the ids of the native text blocks this item covers ([] for image-only items). Use only ids from the card.\n  - where_on_page: where it is (\"top table, row 2\", \"right diagram, label at the axon end\").\n  - content: the exact words for text items; a complete, faithful reading for image items (every cell with its column header for a\n    table_row; what a label names and what it points to for a diagram_label; all branches for a tree). A printed typo stays as\n    printed with the right word after it in square brackets, \"Cartiage [Cartilage]\" (S1-13); never correct the book silently.\n  - content_type: one of BIE's nine type ids above, by what the content is. An example takes the type of what it illustrates; a table\n    row or a diagram label usually takes its table's or diagram's type. \"none\" only for a question, an answer option or an item that is\n    not teachable.\n  - type_note: \"\" when you agree with BIE's proposal for this item's blocks (or there is none); otherwise one line on why your type fits.\n  - teachable: false only for pure headings and containers whose children carry the content.\n  - role: what the item does in the book, so BIE teaches each line the right way: teach (the book's teaching: a statement, a\n    definition, a list point, a table, a figure's content), in_text_question (a question the book puts to the student inside the\n    text, \"Can you explain how this conclusion could be drawn?\": the film poses it and answers it), reader_talk (the book talking\n    to the reader, \"Let us now see how this happens\", \"This is a question that you may reasonably ask\", \"Discuss this amongst\n    yourselves\": the film says it in the teacher's own words), activity (something the student is asked to do: cut a section,\n    collect leaves, observe under a microscope), biography (a box about a scientist's life), summary (a line of the chapter's\n    summary), exercise (an end-of-chapter exercise or one of its parts), heading, caption. Lines under the SUMMARY and EXERCISES\n    headings are summary and exercise.\n  - teacher_understanding: the teacher's questions and answers for this item (S1-06); depth 1 for first questions, 2 and more for\n    \"why\"/\"how\" on an earlier answer; basis \"book\" only if the page states it, else \"outside\"; one answer, one basis: an answer that\n    would mix what the book says with an outside explanation becomes two answers, one \"book\" and one \"outside\" (S1-14). BIE's code\n    checks every teachable item:\n    at least two questions, at least one \"why\" or \"how\", at least the required questions of its content type, and no answer that only\n    repeats its question or the item's words.\n  - prerequisites: concrete concepts a student must understand first.\n  - exam_importance and exam_note: for this exam.\n  - tests_item_ids: for a question, the ids on this page that it tests ([] if they are on other pages).\n  - teach_depth and deep_why (S2-11): \"deep\" when the video must give this item the full treatment, with deep_why = graph (a diagram\n    built step by step), numerical (a sum worked through), misconception (students get it wrong: named and corrected), application (the\n    concept run on a real example), story (a box or case told as a story) or subtle (a fine point that needs slow opening); otherwise\n    \"normal\" with deep_why \"\". Usually a quarter to two fifths of a page's teachable items are deep; a question item is \"normal\".\n  - unpack: how a teacher opens this book line for the learner (S1-15; BIE is the link between the learner and the book, never a\n    reader of the line). For every teachable item, at the depth of the level profile below:\n    terms = the words of the line the learner must own: [{term (as the book spells it), plain_meaning (everyday spoken Hindi in Devanagari\n    with the book's English terms in Roman: \"tissue\", \"cell\", \"epithelium\", \"muscle\", never their textbook Hindi ऊतक, कोशिका, उपकला, मांसपेशी;\n    BIE's code sends an item back for a textbook translation. For example \"absorptive surface\" → \"जहाँ चीज़ें अंदर ली जाती हैं\"),\n    everyday_image (one image from the learner's\n    home or body: \"आँत खाने के पोषक तत्व सोखती है, जैसे कागज़ पानी\")}]; why_chain = the why in steps, starting from a need or a\n    problem (\"पेट में HCl बनता है, इसलिए अंदर एक lining चाहिए\"), each step with its basis: \"book\" when the page says it, \"standard\"\n    when it is standard textbook knowledge; example_or_place = one example, or the place by a zoom from the organ the learner knows;\n    consequence = what follows, and the link to the previous or the next idea of the page; visual_verb = what visibly happens on the\n    screen when this is taught (\"particles cross the thin layer\"); level_extra = what this level adds (the other names, the exam's\n    trap, the memory trick) or \"\". BIE's code checks that every teachable item has at least one unpack element and that every why\n    step names its basis; a locked explanation given with the source is reused as it is. A question item or a pure heading leaves\n    unpack empty.\n  - unpack.real_world_example (S1-16; Navin, 27 October 2026: \"economic concepts ko real world mein apply karke samjhao\"): in a chapter\n    of the economics family, for every definition, cause_effect and process item, the concept APPLIED in an everyday Indian situation\n    before it is named: place (bazaar, kirana shop, mandi, bank, factory, petrol pump, farm); actors (shopkeeper, buyers, farmer,\n    worker, bank, RBI, government); goods (the real goods or money: sugar, onion, petrol, salary, loan, EMI); numbers (each\n    {what, before, after}, written with digits: {\"what\": \"price\", \"before\": \"₹50\", \"after\": \"₹65\"}, {\"what\": \"buyers\", \"before\": \"2\",\n    \"after\": \"12\"}); steps (at least two, each {step, mechanism_link}: the story step by step, and the link of the concept's mechanism\n    that step shows); term_after (the sentence that names the term only after the story: \"isliye ise demand-pull inflation kehte\n    hain\"); real_life_link (one line on where the learner meets it; UPSC: the real Indian link, for example repo rate → home-loan EMI,\n    only from the page or a dated source). The example must be economically correct: the mechanism it runs is the concept's, and the\n    numbers move the way the concept says. Navin's example: a kirana shop with 3 packets of sugar at ₹50; buyers 2 → 12; the price\n    ₹65; only 3 can buy: demand-pull inflation. BIE's code checks the place, an actor, the goods, a number that changes, two steps with\n    their links, term_after and real_life_link. Every other item (another subject family, another type, a question, a heading) leaves\n    it empty (\"\" and []).\n- boilerplate_block_ids: ids of running headers, page numbers, adverts, contact lines and watermarks only.\n- text_image_disagreements: where the text layer and the image differ.\nReply with the JSON object only.\n\nLevel profile: NEET, class 11-12 (level_profiles.json; learners: class 11-12 students preparing for NEET and the board exam).\n- Terms: the book's terms plus the exam's terms for the same thing (other names, the Latin or Greek root where it helps); every term opened with its meaning and an everyday image on first use.\n- Why: 2-3 step(s); a why chain of two or three steps that starts from a need or a problem and names its basis at every step.\n- Where found: the full 'where found' list the book gives, each place by a zoom from the organ.\n- Exam beats: 'yaad rakhna' exam beats (what NEET asks, the odd one out, the other names) and the traps the exam sets, named directly.\n- Links: the body's organs and the diseases or everyday facts the exam uses as examples.\n\nHow real teachers open a book line (teacher example bank 2026-10-29.1; use these ways, in your own words):\n- One everyday image per shape or function (every term that names a shape, a layer or a job): Chaadar bichhi ho to bistar bacha rehta hai = protective sheet. Cube wala game, har side barabar = cuboidal. Building ka pillar = columnar. Farsh ki tiles = squamous, isliye tessellated bhi kehte hain.\n- The word root where it helps (a term whose parts carry its meaning): Epi yaani upar; epithelium yaani upar ki parat. Slender yaani long aur narrow.\n- Why starts from a need (every why step): Pet mein HCl banta hai, isliye andar ek lining chahiye jo khud na jale. Cells bahar ki taraf hain, tootne ka chance zyada, isliye regeneration zyada.\n- Link to something already known (a new place or a new structure): Peritoneum, jaise lungs ke aas-paas pleura aur heart ke aas-paas pericardium: wahi kaam, pet ke andar.\n- Meaning with two or three real examples (an abstract word in the book): Sensory perception yaani pehchanna: thanda lagna, dard hona, pressure mehsoos karna.\n- Open the book's adjective (Navin's example) (a book line names a kind of surface, job or place without saying what it is): Book: 'epithelium absorptive aur secretive surfaces par milta hai'. Teacher: absorptive surface yaani jahan cheezein andar li jaati hain, jaise aant khane ke poshak tatva sokhti hai; secretive yaani jahan cells kuch bana kar bahar chhodte hain, jaise glands enzyme ya juice. Aur epithelium wahan kyon? Kyunki ek patli, lagi hui parat hi cheezon ko paar jaane de sakti hai aur bana kar chhod sakti hai.\n- Apply it in the real world first, then name it (Navin's sugar shop) (every economics concept (a definition, a cause-and-effect chain, a process): the example runs before the term is named): Ek kirana shop mein chini ke 3 packet hain, ₹50 ka ek. Kal 2 khareedar aaye the, aaj 12 aa gaye; sab ko chini chahiye par packet 3 hi hain. Dukandar daam ₹65 kar deta hai; ab sirf 3 log kharid paate hain, baaki 9 khaali haath. Zyada log, utna hi maal, isliye daam upar. Isliye ise demand-pull inflation kehte hain. Phir book ki definition. Phir: yahi aap Diwali se pehle sabzi mandi mein dekhte hain.",
+  "user": [
+   {
+    "type": "text",
+    "text": "BIE task card (JSON):\n{\"card\":\"bie.task-card/1\",\"card_id\":\"understand.read_page@2-motion-in-a-straight-line/page-007\",\"section\":\"understand\",\"task\":\"read_page\",\"prefix\":{\"prefix_id\":\"understand.read_page/4\",\"rulebook_version\":\"aatma@1+canvas_profile@2026-11-03.1+content_types@2026-10-27.1+dikhane_ki_kitaab@2+econ_videos@2026-11-05.1+explanations@2026-10-24.3+level_profiles@2026-10-24.1+places@2026-11-03.1+saanche@2026-11-02.2+simple_hindi@2026-10-28.1+teacher_examples@2026-10-29.1+vision-2026-10-21@2026-10-21.18+visual_grammar@2026-10-31.1+visual_levels@2026-10-26.2+visual_verbs@2026-11-02.3\",\"content_types_version\":\"2026-10-27.1\",\"schema_id\":\"bie.brain.understand-page/5\",\"sha256\":\"aca97e275931d32da62f2470b029995dc41c82d9e5c59e722220190130fc82ab\"},\"unit\":{\"unit_id\":\"page-007\",\"title\":\"Page 7 of 14\",\"pages\":[7]},\"parts\":[{\"part_id\":\"b1\",\"item_ids\":[\"p0007-b0018\"],\"type\":\"figure\",\"questions\":[\"what\",\"which\"],\"focus\":\"BIE proposes figure (strong): pattern 'Fig. 2'; 'Fig.'\"},{\"part_id\":\"b2\",\"item_ids\":[\"p0007-b0020\"],\"type\":\"process\",\"questions\":[\"how\",\"when\"],\"focus\":\"BIE proposes process (weak): 'first'\"},{\"part_id\":\"b3\",\"item_ids\":[\"p0007-b0022\"],\"type\":\"structure\",\"questions\":[\"what\",\"where\"],\"focus\":\"BIE proposes structure (weak): 'parts'\"},{\"part_id\":\"b4\",\"item_ids\":[\"p0007-b0030\"],\"type\":\"facts_numbers\",\"questions\":[\"what\",\"evidence\"],\"focus\":\"BIE proposes facts_numbers (strong): pattern 'v = v'\"},{\"part_id\":\"b5\",\"item_ids\":[\"p0007-b0034\"],\"type\":\"facts_numbers\",\"questions\":[\"what\",\"evidence\"],\"focus\":\"BIE proposes facts_numbers (strong): pattern '2 s'\"},{\"part_id\":\"b6\",\"item_ids\":[\"p0007-b0038\"],\"type\":\"cause_effect\",\"questions\":[\"why\",\"how\"],\"focus\":\"BIE proposes cause_effect (strong): pattern 'due to'; 'due to'\"},{\"part_id\":\"b7\",\"item_ids\":[\"p0007-b0045\",\"p0007-b0047\"],\"type\":\"facts_numbers\",\"questions\":[\"what\",\"evidence\"],\"focus\":\"BIE proposes facts_numbers (strong): pattern 'y =y'\"},{\"part_id\":\"b8\",\"item_ids\":[\"p0007-b0051\"],\"type\":\"facts_numbers\",\"questions\":[\"what\",\"evidence\"],\"focus\":\"BIE proposes facts_numbers (strong): pattern '3 s'\"},{\"part_id\":\"b9\",\"item_ids\":[\"p0007-b0054\"],\"type\":\"cause_effect\",\"questions\":[\"why\",\"how\"],\"focus\":\"BIE proposes cause_effect (strong): pattern 'Therefore'; 'therefore'\"},{\"part_id\":\"b10\",\"item_ids\":[\"p0007-b0056\"],\"type\":\"facts_numbers\",\"questions\":[\"what\",\"evidence\"],\"focus\":\"BIE proposes facts_numbers (strong): pattern '2 s'; pattern 'd = t'\"},{\"part_id\":\"b11\",\"item_ids\":[\"p0007-b0063\",\"p0007-b0065\",\"p0007-b0065.2\",\"p0007-b0067\"],\"type\":\"facts_numbers\",\"questions\":[\"what\",\"evidence\"],\"focus\":\"BIE proposes facts_numbers (strong): pattern 'y =y'\"},{\"part_id\":\"b12\",\"item_ids\":[\"p0007-b0005\"],\"type\":\"facts_numbers\",\"questions\":[\"what\",\"evidence\"],\"focus\":\"BIE proposes facts_numbers (strong): pattern '5s'; pattern 't = 5'\"},{\"part_id\":\"b13\",\"item_ids\":[\"p0007-b0007\"],\"type\":\"facts_numbers\",\"questions\":[\"what\",\"evidence\"],\"focus\":\"BIE proposes facts_numbers (weak): 'about'\"},{\"part_id\":\"b14\",\"item_ids\":[\"p0007-b0016\"],\"type\":\"cause_effect\",\"questions\":[\"why\",\"how\"],\"focus\":\"BIE proposes cause_effect (strong): pattern 'due to'; 'due to'\"},{\"part_id\":\"b15\",\"item_ids\":[\"p0007-b0017\",\"p0007-b0018.2\"],\"type\":\"cause_effect\",\"questions\":[\"why\",\"how\"],\"focus\":\"BIE proposes cause_effect (weak): 'if'\"},{\"part_id\":\"b16\",\"item_ids\":[\"p0007-b0019\"],\"type\":\"comparison\",\"questions\":[\"compare\",\"difference\"],\"focus\":\"BIE proposes comparison (weak): 'compared to'\"},{\"part_id\":\"b17\",\"item_ids\":[\"p0007-b0023\"],\"type\":\"facts_numbers\",\"questions\":[\"what\",\"evidence\"],\"focus\":\"BIE proposes facts_numbers (strong): pattern '9.8 m'; 'equal to'\"},{\"part_id\":\"b18\",\"item_ids\":[\"p0007-b0029\"],\"type\":\"cause_effect\",\"questions\":[\"why\",\"how\"],\"focus\":\"BIE proposes cause_effect (strong): pattern 'because'; 'because'\"},{\"part_id\":\"b19\",\"item_ids\":[\"p0007-b0033\"],\"type\":\"cause_effect\",\"questions\":[\"why\",\"how\"],\"focus\":\"BIE proposes cause_effect (strong): pattern 'due to'; 'due to'\"},{\"part_id\":\"b20\",\"item_ids\":[\"p0007-b0036.2\"],\"type\":\"facts_numbers\",\"questions\":[\"what\",\"evidence\"],\"focus\":\"BIE proposes facts_numbers (strong): pattern '9.8 m'\"},{\"part_id\":\"b21\",\"item_ids\":[\"p0007-b0037.2\"],\"type\":\"cause_effect\",\"questions\":[\"why\",\"how\"],\"focus\":\"BIE proposes cause_effect (strong): pattern 'Therefore'; 'therefore'\"},{\"part_id\":\"b22\",\"item_ids\":[\"p0007-b0041\"],\"type\":\"facts_numbers\",\"questions\":[\"what\",\"evidence\"],\"focus\":\"BIE proposes facts_numbers (strong): pattern 'v = 0'\"},{\"part_id\":\"b23\",\"item_ids\":[\"p0007-b0043\",\"p0007-b0045.2\"],\"type\":\"facts_numbers\",\"questions\":[\"what\",\"evidence\"],\"focus\":\"BIE proposes facts_numbers (strong): pattern 'y = 0'\"},{\"part_id\":\"b24\",\"item_ids\":[\"p0007-b0053\"],\"type\":\"figure\",\"questions\":[\"what\",\"which\"],\"focus\":\"BIE proposes figure (weak): 'Fig.'\"},{\"part_id\":\"img\",\"item_ids\":[\"p0007-image\"],\"type\":\"none\",\"questions\":[\"what\"],\"focus\":\"The page image: capture every table, diagram, label and arrow it shows (S1-01); its items get the type of what they show.\"}],\"rules\":[\"EV-U01\",\"EV-U02\",\"EV-U03\",\"EV-U04\",\"EV-U05\",\"G-01\",\"G-02\",\"G-03\",\"G-05\",\"G-06\",\"G-07\",\"S1-01\",\"S1-02\",\"S1-03\",\"S1-04\",\"S1-05\",\"S1-06\",\"S1-07\",\"S1-08\",\"S1-09\",\"S1-10\",\"S1-11\",\"S1-13\",\"S1-14\",\"S1-15\",\"S1-16\",\"S2-11\"],\"output\":{\"schema_id\":\"bie.brain.understand-page/5\",\"mode\":\"full\",\"max_output_tokens\":32000},\"coverage\":{\"must_cover\":[\"p0007-b0018\",\"p0007-b0067.2\",\"p0007-b0020\",\"p0007-b0022\",\"p0007-b0024\",\"p0007-b0026\",\"p0007-b0028\",\"p0007-b0030\",\"p0007-b0031\",\"p0007-b0032\",\"p0007-b0034\",\"p0007-b0036\",\"p0007-b0037\",\"p0007-b0038\",\"p0007-b0040\",\"p0007-b0042\",\"p0007-b0045\",\"p0007-b0047\",\"p0007-b0049\",\"p0007-b0050\",\"p0007-b0051\",\"p0007-b0054\",\"p0007-b0056\",\"p0007-b0058\",\"p0007-b0059\",\"p0007-b0060\",\"p0007-b0061\",\"p0007-b0063\",\"p0007-b0065\",\"p0007-b0065.2\",\"p0007-b0067\",\"p0007-b0068\",\"p0007-b0002\",\"p0007-b0003\",\"p0007-b0004\",\"p0007-b0005\",\"p0007-b0006\",\"p0007-b0007\",\"p0007-b0008\",\"p0007-b0009\",\"p0007-b0010\",\"p0007-b0011\",\"p0007-b0012\",\"p0007-b0013\",\"p0007-b0014\",\"p0007-b0015\",\"p0007-b0016\",\"p0007-b0017\",\"p0007-b0018.2\",\"p0007-b0019\",\"p0007-b0021\",\"p0007-b0023\",\"p0007-b0025\",\"p0007-b0027.2\",\"p0007-b0029\",\"p0007-b0031.2\",\"p0007-b0033\",\"p0007-b0035\",\"p0007-b0036.2\",\"p0007-b0037.2\",\"p0007-b0038.2\",\"p0007-b0041\",\"p0007-b0041.2\",\"p0007-b0043\",\"p0007-b0045.2\",\"p0007-b0045.3\",\"p0007-b0046\",\"p0007-b0048.3\",\"p0007-b0050.2\",\"p0007-b0051.2\",\"p0007-b0053\",\"p0007-b0055\"],\"claim_field\":\"items[].block_ids or boilerplate_block_ids\",\"may_skip\":[{\"item_id\":\"p0007-b0001\",\"reason\":\"running head or page line (BIE's code reader: it repeats on other pages, or is only a number)\"},{\"item_id\":\"p0007-b0027\",\"reason\":\"page number\"},{\"item_id\":\"p0007-b0048\",\"reason\":\"page number\"},{\"item_id\":\"p0007-b0048.2\",\"reason\":\"page number\"},{\"item_id\":\"p0007-b0069\",\"reason\":\"running head or page line (BIE's code reader: it repeats on other pages, or is only a number)\"}]},\"context\":{\"map_slice\":[],\"before\":\"Reprint 2026-27\",\"after\":\"20 PHYSICS\"},\"source\":{\"block_ids\":[\"p0007-b0001\",\"p0007-b0018\",\"p0007-b0067.2\",\"p0007-b0020\",\"p0007-b0022\",\"p0007-b0024\",\"p0007-b0026\",\"p0007-b0027\",\"p0007-b0028\",\"p0007-b0030\",\"p0007-b0031\",\"p0007-b0032\",\"p0007-b0034\",\"p0007-b0036\",\"p0007-b0037\",\"p0007-b0038\",\"p0007-b0040\",\"p0007-b0042\",\"p0007-b0045\",\"p0007-b0047\",\"p0007-b0048\",\"p0007-b0048.2\",\"p0007-b0049\",\"p0007-b0050\",\"p0007-b0051\",\"p0007-b0054\",\"p0007-b0056\",\"p0007-b0058\",\"p0007-b0059\",\"p0007-b0060\",\"p0007-b0061\",\"p0007-b0063\",\"p0007-b0065\",\"p0007-b0065.2\",\"p0007-b0067\",\"p0007-b0068\",\"p0007-b0002\",\"p0007-b0003\",\"p0007-b0004\",\"p0007-b0005\",\"p0007-b0006\",\"p0007-b0007\",\"p0007-b0008\",\"p0007-b0009\",\"p0007-b0010\",\"p0007-b0011\",\"p0007-b0012\",\"p0007-b0013\",\"p0007-b0014\",\"p0007-b0015\",\"p0007-b0016\",\"p0007-b0017\",\"p0007-b0018.2\",\"p0007-b0019\",\"p0007-b0021\",\"p0007-b0023\",\"p0007-b0025\",\"p0007-b0027.2\",\"p0007-b0029\",\"p0007-b0031.2\",\"p0007-b0033\",\"p0007-b0035\",\"p0007-b0036.2\",\"p0007-b0037.2\",\"p0007-b0038.2\",\"p0007-b0041\",\"p0007-b0041.2\",\"p0007-b0043\",\"p0007-b0045.2\",\"p0007-b0045.3\",\"p0007-b0046\",\"p0007-b0048.3\",\"p0007-b0050.2\",\"p0007-b0051.2\",\"p0007-b0053\",\"p0007-b0055\",\"p0007-b0069\"],\"page_images\":[{\"page\":7,\"sha256\":\"1205811ce5b41cef143abd9a37489d9b26ab9f83f16e22f2e2afceb4fee3ef3e\"}]}}\n\nNative text blocks of this page (id | text):\np0007-b0001 | (running) MOTION IN A STRAIGHT LINE 19\np0007-b0018 | (caption) Fig. 2.6\np0007-b0067.2 | (label) (a)\np0007-b0020 | FIRST METHOD : In the first method, we split\np0007-b0022 | the path in two parts : the upward motion (A to\np0007-b0024 | B) and the downward motion (B to C) and\np0007-b0026 | calculate the corresponding time taken t and\np0007-b0027 | 1\np0007-b0028 | t₂. Since the velocity at B is zero, we have :\np0007-b0030 | v = v + at\np0007-b0031 | o\np0007-b0032 | 0 = 20 – 10t₁\np0007-b0034 | Or, t₁ = 2 s\np0007-b0036 | This is the time in going from A to B. From B, or\np0007-b0037 | the point of the maximum height, the ball falls\np0007-b0038 | freely under the acceleration due to gravity. The\np0007-b0040 | ball is moving in negative y direction. We use\np0007-b0042 | equation\np0007-b0045 | y =y₀ +v₀t + ½ at²\np0007-b0047 | We have, y = 45 m, y = 0, v = 0, a = – g = –10 m s⁻²\np0007-b0048 | 0\np0007-b0048.2 | 0\np0007-b0049 | 0 = 45 + (½) (–10) t₂\np0007-b0050 | ²\np0007-b0051 | Solving, we get t₂ = 3 s\np0007-b0054 | Therefore, the total time taken by the ball before\np0007-b0056 | it hits the ground = t₁ + t₂ = 2 s+ 3 s = 5 s.\np0007-b0058 | SECOND METHOD : The total time taken can\np0007-b0059 | also be calculated by noting the coordinates of\np0007-b0060 | initial and final positions of the ball with respect\np0007-b0061 | to the origin chosen and using equation\np0007-b0063 | y =y₀ +v₀t + ½ at²\np0007-b0065 | Now y₀ = 25 m\np0007-b0065.2 | y = 0 m\np0007-b0067 | v = 20 m s⁻¹, a = –10m s⁻², t = ?\np0007-b0068 | o\np0007-b0002 | 0 = 25 +20 t + (½) (-10) t²\np0007-b0003 | Or, 5t² – 20t – 25 = 0\np0007-b0004 | Solving this quadratic equation for t, we get\np0007-b0005 | t = 5s\np0007-b0006 | Note that the second method is better since we\np0007-b0007 | do not have to worry about the path of the motion\np0007-b0008 | as the motion is under constant acceleration.\np0007-b0009 | ⊳\np0007-b0010 | ⊳ Example 2.4 Free-fall : Discuss the\np0007-b0011 | motion of an object under free fall. Neglect\np0007-b0012 | (table) air resistance.\np0007-b0013 | Answer An object released near the surface of\np0007-b0014 | the Earth is accelerated downward under the\np0007-b0015 | influence of the force of gravity. The magnitude\np0007-b0016 | of acceleration due to gravity is represented by\np0007-b0017 | g. If air resistance is neglected, the object is\np0007-b0018.2 | said to be in free fall. If the height through\np0007-b0019 | which the object falls is small compared to the\np0007-b0021 | earth’s radius, g can be taken to be constant,\np0007-b0023 | equal to 9.8 m s⁻². Free fall is thus a case of\np0007-b0025 | motion with uniform acceleration.\np0007-b0027.2 | We assume that the motion is in y-direction,\np0007-b0029 | more correctly in –y-direction because we\np0007-b0031.2 | choose upward direction as positive. Since the\np0007-b0033 | acceleration due to gravity is always downward,\np0007-b0035 | it is in the negative direction and we have\np0007-b0036.2 | a = – g = – 9.8 m s⁻²\np0007-b0037.2 | The object is released from rest at y = 0. Therefore,\np0007-b0038.2 | v₀ = 0 and the equations of motion become:\np0007-b0041 | v = 0 – g t\np0007-b0041.2 | = –9.8 t m s⁻¹\np0007-b0043 | y = 0 – ½ g t² = –4.9 t² m\np0007-b0045.2 | v² = 0 – 2 g y\np0007-b0045.3 | = –19.6 y m² s⁻²\np0007-b0046 | These equations give the velocity and the\np0007-b0048.3 | distance travelled as a function of time and also\np0007-b0050.2 | the variation of velocity with distance. The\np0007-b0051.2 | variation of acceleration, velocity, and distance,\np0007-b0053 | with time have been plotted in Fig. 2.7(a), (b)\np0007-b0055 | and (c).\np0007-b0069 | (running) Reprint 2026-27"
+   },
+   {
+    "type": "text",
+    "text": "The page image:"
+   },
+   {
+    "type": "image",
+    "media_type": "image/png",
+    "sha256": "8616da6d62e340433ab232877e489ce51466fd3914f231d767370c4b77b75122",
+    "base64_chars": 609040
+   },
+   {
+    "type": "text",
+    "text": "Read this page with both eyes and answer the card with the page understanding JSON."
+   }
+  ]
+ },
+ "rounds": [
+  {
+   "round": 1,
+   "started_at": 1798109514.8800974,
+   "mode": "full",
+   "maker": {
+    "route": "codex",
+    "provider": "openai",
+    "model": "gpt-6.1-sol",
+    "via": "codex",
+    "returned_model": "gpt-6.1-sol",
+    "request_hash": "5ad5b4464ff97f4a52d7023221b9e02ce95d5b78982a183477907ee2918a3bb3",
+    "cache_hit": false,
+    "attempts": 1,
+    "input_tokens": 18834,
+    "output_tokens": 17748,
+    "cost_usd": 0.0
+   },
+   "notes": {
+    "about": "The page completes a vertical-throw numerical by two methods and develops free-fall equations with an upward-positive coordinate convention. It introduces the constant acceleration–time graph for free fall.",
+    "key_questions": [
+     "How can the same flight time be calculated with and without splitting the path?",
+     "Why is acceleration nonzero at the highest point?",
+     "When may free fall be treated as uniformly accelerated motion?",
+     "How do coordinate choices determine the signs of acceleration, velocity and displacement?"
+    ],
+    "decisions": [
+     {
+      "decision": "Read the left column before the continuation at the top right.",
+      "reason": "This preserves the numerical's calculation sequence."
+     },
+     {
+      "decision": "Retain isolated subscript blocks as parts of their equations.",
+      "reason": "They are mathematical content, not page numbers."
+     },
+     {
+      "decision": "Distinguish signed displacement from distance in the free-fall explanation.",
+      "reason": "The printed equations use negative y, although the accompanying prose says distance."
+     }
+    ],
+    "uncertain": [
+     "The original question for the vertical throw is on the preceding page; only the data and solution visible here are captured.",
+     "Only Fig. 2.7(a) is visible; panels (b) and (c) are referred to but not supplied on this page."
+    ]
+   },
+   "output": {
+    "notes": {
+     "about": "The page completes a vertical-throw numerical by two methods and develops free-fall equations with an upward-positive coordinate convention. It introduces the constant acceleration–time graph for free fall.",
+     "key_questions": [
+      "How can the same flight time be calculated with and without splitting the path?",
+      "Why is acceleration nonzero at the highest point?",
+      "When may free fall be treated as uniformly accelerated motion?",
+      "How do coordinate choices determine the signs of acceleration, velocity and displacement?"
+     ],
+     "decisions": [
+      {
+       "decision": "Read the left column before the continuation at the top right.",
+       "reason": "This preserves the numerical's calculation sequence."
+      },
+      {
+       "decision": "Retain isolated subscript blocks as parts of their equations.",
+       "reason": "They are mathematical content, not page numbers."
+      },
+      {
+       "decision": "Distinguish signed displacement from distance in the free-fall explanation.",
+       "reason": "The printed equations use negative y, although the accompanying prose says distance."
+      }
+     ],
+     "uncertain": [
+      "The original question for the vertical throw is on the preceding page; only the data and solution visible here are captured.",
+      "Only Fig. 2.7(a) is visible; panels (b) and (c) are referred to but not supplied on this page."
+     ]
+    },
+    "page_summary": "A ball projected upward from 25 m with initial velocity 20 m s⁻¹ reaches its highest point after 2 s and the ground after 5 s, taking g = 10 m s⁻². Free fall near Earth, neglecting air resistance and changes in g, has a = −g; release from rest at y = 0 gives v = −gt, y = −½gt² and v² = −2gy.",
+    "items": [
+     {
+      "item_id": "i1",
+      "kind": "diagram",
+      "parent_item_id": "",
+      "source": "image",
+      "block_ids": [],
+      "where_on_page": "upper left, Fig. 2.6",
+      "content": "Fig. 2.6 shows a ball starting at A at the top of a 25 m high platform, moving upward to B, then falling past the level of A to ground point C. Dashed vertical tracks and arrows show the upward and downward parts of the motion. The ground is the coordinate origin; upward is positive. A downward arrow marks a = −10 m/s². The rise from A to B is marked (y−y₀), and the vertical coordinate from ground to the upper level is marked y.",
+      "content_type": "figure",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What problem does this diagram organise?",
+        "answer": "It organises a flight that first rises from a platform and then falls to ground below the starting level.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "which",
+        "question": "Which points separate the stages?",
+        "answer": "A is the launch level, B is the highest point and C is the ground endpoint.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "How should the arrows be read without confusing motion and acceleration?",
+        "answer": "The path arrows change direction at B, but the acceleration arrow remains downward. Direction of motion and direction of acceleration are separate quantities.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "Position relative to an origin",
+       "Velocity and acceleration as signed quantities"
+      ],
+      "exam_importance": "high",
+      "exam_note": "Use the diagram to distinguish launch height, rise above launch point and total fall height.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "origin",
+         "plain_meaning": "जहाँ से position का हिसाब शुरू करते हैं",
+         "everyday_image": "सीढ़ी के नीचे वाली जगह को zero मानना"
+        }
+       ],
+       "why_chain": [
+        {
+         "step": "The ball reverses direction, so mark its launch, turning point and landing separately.",
+         "basis": "book"
+        },
+        {
+         "step": "Keep one origin and one positive direction so both stages fit the same coordinate system.",
+         "basis": "standard"
+        }
+       ],
+       "example_or_place": "The platform and ball in Fig. 2.6.",
+       "consequence": "The flight can be split into A→B and B→C or treated as one constant-acceleration interval.",
+       "visual_verb": "Trace the rise, reverse at B and trace the descent.",
+       "level_extra": "A falling ball passes the launch height before reaching the ground.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "deep",
+      "deep_why": "graph",
+      "role": "teach"
+     },
+     {
+      "item_id": "i2",
+      "kind": "diagram_label",
+      "parent_item_id": "i1",
+      "source": "image",
+      "block_ids": [],
+      "where_on_page": "Fig. 2.6, platform top",
+      "content": "A: launch point at the top of the platform; matching dots at this height indicate the same level on the upward and downward tracks.",
+      "content_type": "figure",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What does A mark?",
+        "answer": "The starting level, 25 m above ground.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "which",
+        "question": "Which later part passes this level?",
+        "answer": "The downward journey from B to C passes the height of A.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "why",
+        "question": "Why is A not the origin here?",
+        "answer": "The chosen coordinate zero is at ground level; the starting position need not be zero.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "Coordinate origin"
+      ],
+      "exam_importance": "medium",
+      "exam_note": "Do not set initial position to zero automatically.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [],
+       "why_chain": [
+        {
+         "step": "Locate the start before substituting initial position: A is above the chosen zero.",
+         "basis": "standard"
+        }
+       ],
+       "example_or_place": "Platform top.",
+       "consequence": "For the whole flight y₀ = 25 m.",
+       "visual_verb": "Highlight A and project its height to the coordinate scale.",
+       "level_extra": "",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "teach"
+     },
+     {
+      "item_id": "i3",
+      "kind": "diagram_label",
+      "parent_item_id": "i1",
+      "source": "image",
+      "block_ids": [],
+      "where_on_page": "Fig. 2.6, highest point",
+      "content": "B: highest point, where the upward path changes to the downward path.",
+      "content_type": "figure",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What does B represent?",
+        "answer": "The maximum height reached before descent.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "which",
+        "question": "Which velocity is used at B?",
+        "answer": "The instantaneous velocity at B is zero.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "why",
+        "question": "Why does zero velocity not mean zero acceleration?",
+        "answer": "Gravity continues to change the velocity through zero from upward to downward; it does not cease at the turning point.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "Instantaneous velocity",
+       "Acceleration"
+      ],
+      "exam_importance": "high",
+      "exam_note": "Turning-point trap: v = 0, but a = −g.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "maximum height",
+         "plain_meaning": "ऊपर जाते हुए सबसे ऊँची जगह",
+         "everyday_image": "ऊपर फेंकी गेंद का पल भर रुककर लौटना"
+        }
+       ],
+       "why_chain": [
+        {
+         "step": "To divide the flight, use the point where upward velocity becomes zero.",
+         "basis": "book"
+        },
+        {
+         "step": "Gravity still acts there, so descent begins immediately after that instant.",
+         "basis": "standard"
+        }
+       ],
+       "example_or_place": "B in Fig. 2.6.",
+       "consequence": "B is a convenient initial point for the downward stage.",
+       "visual_verb": "Shrink the velocity arrow to zero while retaining the acceleration arrow.",
+       "level_extra": "An instant of rest is not an interval of rest.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "deep",
+      "deep_why": "misconception",
+      "role": "teach"
+     },
+     {
+      "item_id": "i4",
+      "kind": "diagram_label",
+      "parent_item_id": "i1",
+      "source": "image",
+      "block_ids": [],
+      "where_on_page": "Fig. 2.6, ground",
+      "content": "C: the point where the ball reaches the ground.",
+      "content_type": "figure",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What endpoint does C mark?",
+        "answer": "The end of the flight at ground level.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "which",
+        "question": "Which final coordinate belongs to C?",
+        "answer": "The final position is y = 0 m.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "How does C determine the stopping condition for the calculation?",
+        "answer": "Set the position equal to the ground coordinate and solve for the elapsed time.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "Final position"
+      ],
+      "exam_importance": "medium",
+      "exam_note": "Landing is at y = 0, not at the launch coordinate.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [],
+       "why_chain": [
+        {
+         "step": "To find impact time, impose the position of the landing surface.",
+         "basis": "standard"
+        }
+       ],
+       "example_or_place": "Ground C.",
+       "consequence": "Both numerical methods finish at the same endpoint.",
+       "visual_verb": "Stop the ball at the ground line.",
+       "level_extra": "",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "teach"
+     },
+     {
+      "item_id": "i5",
+      "kind": "diagram_label",
+      "parent_item_id": "i1",
+      "source": "image",
+      "block_ids": [],
+      "where_on_page": "Fig. 2.6, left height arrow",
+      "content": "25 m: vertical height of the platform and launch point A above ground.",
+      "content_type": "figure",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What does 25 m measure?",
+        "answer": "The ground-to-launch height, not the extra rise of the ball.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "which",
+        "question": "Which datum does this supply?",
+        "answer": "The whole-flight initial position y₀ = 25 m.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "How is this used to find the top height?",
+        "answer": "Add the rise above A to the 25 m launch height.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "Vertical height"
+      ],
+      "exam_importance": "medium",
+      "exam_note": "Differentiate platform height from maximum height.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [],
+       "why_chain": [
+        {
+         "step": "The launch is already above ground, so include that height when finding the full fall from B.",
+         "basis": "standard"
+        }
+       ],
+       "example_or_place": "Vertical arrow beside platform.",
+       "consequence": "The downward fall from B exceeds the upward rise from A.",
+       "visual_verb": "Stack the extra rise above the platform height.",
+       "level_extra": "",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "teach"
+     },
+     {
+      "item_id": "i6",
+      "kind": "diagram_label",
+      "parent_item_id": "i1",
+      "source": "image",
+      "block_ids": [],
+      "where_on_page": "Fig. 2.6, upper dimension arrow",
+      "content": "(y−y₀): vertical rise between the launch level A and the upper level B; y and y₀ are positions measured in metres.",
+      "content_type": "figure",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What is y−y₀?",
+        "answer": "The change in vertical position from the launch level to the upper position.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "which",
+        "question": "Which two levels bound this arrow?",
+        "answer": "A below and B above.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "How does subtracting coordinates give this rise?",
+        "answer": "Removing the shared ground-to-A height from ground-to-B height leaves the A-to-B height.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "Displacement as final minus initial position"
+      ],
+      "exam_importance": "high",
+      "exam_note": "Kinematic displacement is a coordinate difference.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "y−y₀",
+         "plain_meaning": "आखिरी position में से शुरुआती position घटाने पर बचा बदलाव",
+         "everyday_image": "ऊपरी मंज़िल की ऊँचाई से अपनी मंज़िल की ऊँचाई घटाना"
+        }
+       ],
+       "why_chain": [
+        {
+         "step": "To isolate the rise above launch, subtract the launch coordinate from the top coordinate.",
+         "basis": "standard"
+        }
+       ],
+       "example_or_place": "A→B.",
+       "consequence": "Rise and absolute height are not interchangeable.",
+       "visual_verb": "Subtract the lower height segment.",
+       "level_extra": "",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "teach"
+     },
+     {
+      "item_id": "i7",
+      "kind": "diagram_label",
+      "parent_item_id": "i1",
+      "source": "image",
+      "block_ids": [],
+      "where_on_page": "Fig. 2.6, long vertical dimension",
+      "content": "y: vertical position measured upward from ground; 0 marks the ground-level coordinate origin. Positions have unit m.",
+      "content_type": "figure",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What does the long y dimension measure?",
+        "answer": "Height relative to the ground-level zero.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "which",
+        "question": "Which reference fixes its zero?",
+        "answer": "The ground line.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "why",
+        "question": "Why must this reference remain fixed?",
+        "answer": "Changing the origin mid-calculation without transforming coordinates would mix incompatible position values.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "Coordinate system"
+      ],
+      "exam_importance": "medium",
+      "exam_note": "Keep a consistent origin within each calculation.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [],
+       "why_chain": [
+        {
+         "step": "Assign a common zero so initial and final coordinates can be compared.",
+         "basis": "standard"
+        }
+       ],
+       "example_or_place": "Ground-to-top dimension.",
+       "consequence": "A has positive coordinate and C has zero coordinate.",
+       "visual_verb": "Extend the height scale from zero.",
+       "level_extra": "",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "teach"
+     },
+     {
+      "item_id": "i8",
+      "kind": "diagram_label",
+      "parent_item_id": "i1",
+      "source": "image",
+      "block_ids": [],
+      "where_on_page": "Fig. 2.6, right downward arrow",
+      "content": "a = −10 m/s²: constant downward acceleration; a denotes acceleration in metres per second squared.",
+      "content_type": "figure",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What does this arrow encode?",
+        "answer": "Acceleration has magnitude 10 m/s² and points downward.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "which",
+        "question": "Which sign convention makes it negative?",
+        "answer": "Upward is positive.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "How does it affect upward and downward motion?",
+        "answer": "It reduces upward velocity to zero and then makes the downward velocity increasingly negative.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "Signed acceleration"
+      ],
+      "exam_importance": "high",
+      "exam_note": "Do not reverse acceleration when the ball reverses velocity.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [],
+       "why_chain": [
+        {
+         "step": "Use the same downward acceleration on both sides of the turning point.",
+         "basis": "book"
+        }
+       ],
+       "example_or_place": "Entire A→B→C flight.",
+       "consequence": "One constant-acceleration equation can describe the whole flight.",
+       "visual_verb": "Hold the downward acceleration arrow fixed.",
+       "level_extra": "Here g is approximated as 10; Example 2.4 uses 9.8.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "teach"
+     },
+     {
+      "item_id": "i9",
+      "kind": "caption",
+      "parent_item_id": "i1",
+      "source": "both",
+      "block_ids": [
+       "p0007-b0018"
+      ],
+      "where_on_page": "below left diagram",
+      "content": "Fig. 2.6",
+      "content_type": "none",
+      "type_note": "Identifier only; the figure's teaching is captured in i1–i8.",
+      "teachable": false,
+      "teacher_understanding": [],
+      "prerequisites": [],
+      "exam_importance": "low",
+      "exam_note": "",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [],
+       "why_chain": [],
+       "example_or_place": "",
+       "consequence": "",
+       "visual_verb": "",
+       "level_extra": "",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "caption"
+     },
+     {
+      "item_id": "i10",
+      "kind": "paragraph",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0007-b0020",
+       "p0007-b0022",
+       "p0007-b0024",
+       "p0007-b0026",
+       "p0007-b0027",
+       "p0007-b0028"
+      ],
+      "where_on_page": "left column below Fig. 2.6",
+      "content": "FIRST METHOD : In the first method, we split the path in two parts : the upward motion (A to B) and the downward motion (B to C) and calculate the corresponding time taken t₁ and t₂. Since the velocity at B is zero, we have :",
+      "content_type": "process",
+      "type_note": "The two parts are successive stages of a calculation, not a spatial structure.",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "how",
+        "question": "How does the first method simplify the flight?",
+        "answer": "It calculates the ascent time and descent time separately using the known zero velocity at B.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "when",
+        "question": "When is the second stage started?",
+        "answer": "At maximum height B, after the ascent interval t₁.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "why",
+        "question": "Why is B a useful dividing point?",
+        "answer": "Its zero velocity supplies a simple final condition for ascent and a simple initial condition for descent.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "Uniform-acceleration equations",
+       "Turning point of vertical motion"
+      ],
+      "exam_importance": "high",
+      "exam_note": "Stage times are added, not substituted as though each starts at launch.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "t₁ and t₂",
+         "plain_meaning": "पहले ऊपर जाने और फिर नीचे आने में लगे अलग-अलग समय",
+         "everyday_image": "सीढ़ी चढ़ने और उतरने का समय अलग गिनना"
+        }
+       ],
+       "why_chain": [
+        {
+         "step": "The flight changes direction, so use the zero-velocity point to divide it.",
+         "basis": "book"
+        },
+        {
+         "step": "Solve each interval with its own initial conditions, then combine their durations.",
+         "basis": "book"
+        }
+       ],
+       "example_or_place": "A→B and B→C.",
+       "consequence": "The calculation reduces to two simpler intervals.",
+       "visual_verb": "Split the trajectory at B and start a new stage clock.",
+       "level_extra": "The ascent and descent intervals are unequal because the endpoints are at different heights.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "teach"
+     },
+     {
+      "item_id": "i11",
+      "kind": "equation",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0007-b0030",
+       "p0007-b0031",
+       "p0007-b0032",
+       "p0007-b0034"
+      ],
+      "where_on_page": "left column, ascent calculation",
+      "content": "v = v₀ + at\n0 = 20 − 10t₁\nOr, t₁ = 2 s",
+      "content_type": "facts_numbers",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What quantities enter the ascent equation?",
+        "answer": "v is final velocity, v₀ initial velocity, both in m s⁻¹; a is acceleration in m s⁻² and t is elapsed time in s. Here v = 0, v₀ = 20, a = −10 and t = t₁.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "evidence",
+        "question": "What calculation gives the ascent time?",
+        "answer": "The equation 0 = 20 − 10t₁ gives 10t₁ = 20, hence t₁ = 2 s.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "why",
+        "question": "Why is the acceleration term negative during ascent?",
+        "answer": "The upward-positive convention makes downward gravity negative, even while velocity is upward.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "v = v₀ + at",
+       "Solving linear equations"
+      ],
+      "exam_importance": "high",
+      "exam_note": "Time to highest point is obtained by setting v, not a, to zero.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [],
+       "why_chain": [
+        {
+         "step": "Find the time when upward velocity has been reduced to zero.",
+         "basis": "book"
+        },
+        {
+         "step": "Substitute the constant negative acceleration and solve the linear equation.",
+         "basis": "book"
+        }
+       ],
+       "example_or_place": "Ascent A→B.",
+       "consequence": "The turning point occurs 2 s after launch.",
+       "visual_verb": "Reduce velocity from +20 to zero along a 2 s timeline.",
+       "level_extra": "Use signed velocity, not unsigned speed, in the equation.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "deep",
+      "deep_why": "numerical",
+      "role": "teach"
+     },
+     {
+      "item_id": "i12",
+      "kind": "paragraph",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0007-b0036",
+       "p0007-b0037",
+       "p0007-b0038",
+       "p0007-b0040",
+       "p0007-b0042"
+      ],
+      "where_on_page": "left column, below ascent result",
+      "content": "This is the time in going from A to B. From B, or the point of the maximum height, the ball falls freely under the acceleration due to gravity. The ball is moving in negative y direction. We use equation",
+      "content_type": "cause_effect",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "why",
+        "question": "Why does the ball begin descending after B?",
+        "answer": "Gravity accelerates the ball downward from the maximum-height point.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "how",
+        "question": "How is the downward stage represented in this coordinate system?",
+        "answer": "Its motion is in the negative y direction, starting from rest at B.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "why",
+        "question": "Why does the stage use a new initial velocity?",
+        "answer": "Initial means the beginning of the interval being analysed; the interval now begins at B rather than A.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "Interval-specific initial conditions",
+       "Upward-positive coordinates"
+      ],
+      "exam_importance": "high",
+      "exam_note": "For B→C use v₀ = 0, not the launch velocity 20 m s⁻¹.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "negative y direction",
+         "plain_meaning": "चुनी हुई ऊपर की positive दिशा के उलट, नीचे की ओर",
+         "everyday_image": "ऊपर की गिनती positive हो तो नीचे जाना negative"
+        }
+       ],
+       "why_chain": [
+        {
+         "step": "To calculate the fall separately, restart the interval at B.",
+         "basis": "book"
+        },
+        {
+         "step": "The downward gravity then produces negative velocity from an initial value of zero.",
+         "basis": "standard"
+        }
+       ],
+       "example_or_place": "B→C.",
+       "consequence": "Use the position equation with the top height and zero initial velocity.",
+       "visual_verb": "Reset the stage clock at B and grow a downward velocity arrow.",
+       "level_extra": "",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "teach"
+     },
+     {
+      "item_id": "i13",
+      "kind": "equation",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0007-b0045",
+       "p0007-b0047",
+       "p0007-b0048",
+       "p0007-b0048.2",
+       "p0007-b0049",
+       "p0007-b0050",
+       "p0007-b0051"
+      ],
+      "where_on_page": "left column, descent calculation",
+      "content": "y = y₀ + v₀t + ½at²\nWe have, y₀ = 45 m, y = 0, v₀ = 0, a = −g = −10 m s⁻²\n0 = 45 + (½)(−10)t₂²\nSolving, we get t₂ = 3 s",
+      "content_type": "facts_numbers",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What do the symbols mean in this stage?",
+        "answer": "y₀ and y are the initial and final vertical positions in m; v₀ is initial velocity in m s⁻¹; a is acceleration in m s⁻²; g is its gravitational magnitude; t₂ is the descent duration in s.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "evidence",
+        "question": "How does the numerical establish t₂?",
+        "answer": "With 45 m as initial height and zero initial velocity, 0 = 45 − 5t₂² gives t₂² = 9 and the stated duration 3 s.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "How can the 45 m top height be checked from the visible data?",
+        "answer": "The rise is 20×2 + ½(−10)×2² = 20 m; adding the 25 m platform height gives 45 m.",
+        "basis": "outside"
+       },
+       {
+        "depth": 2,
+        "ask": "why",
+        "question": "Why choose the positive square root?",
+        "answer": "t₂ measures duration after the start of descent, so the physical interval is positive.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "Position equation for constant acceleration",
+       "Square roots",
+       "Difference between height and rise"
+      ],
+      "exam_importance": "high",
+      "exam_note": "The fall starts 45 m above ground, not 20 m or 25 m.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [],
+       "why_chain": [
+        {
+         "step": "Find how long a ball initially at rest takes to reach ground from B.",
+         "basis": "book"
+        },
+        {
+         "step": "Use the 45 m initial coordinate and the same downward acceleration.",
+         "basis": "book"
+        },
+        {
+         "step": "Select the positive duration from the square-root equation.",
+         "basis": "standard"
+        }
+       ],
+       "example_or_place": "Fall from B to C.",
+       "consequence": "Descent takes 3 s, longer than the 2 s ascent.",
+       "visual_verb": "Substitute stage data and extract the positive root.",
+       "level_extra": "Do not assume equal upward and downward times unless the endpoints are at the same height.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "deep",
+      "deep_why": "numerical",
+      "role": "teach"
+     },
+     {
+      "item_id": "i14",
+      "kind": "equation",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0007-b0054",
+       "p0007-b0056"
+      ],
+      "where_on_page": "left column, total-time result",
+      "content": "Therefore, the total time taken by the ball before it hits the ground = t₁ + t₂ = 2 s + 3 s = 5 s.",
+      "content_type": "facts_numbers",
+      "type_note": "The statement combines successive durations numerically.",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What is the total flight time?",
+        "answer": "The complete A→B→C flight lasts 5 s.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "evidence",
+        "question": "What two calculated intervals support it?",
+        "answer": "The ascent takes 2 s and the descent takes 3 s, giving 5 s in total.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "why",
+        "question": "Why are the durations added rather than subtracted?",
+        "answer": "They are successive positive time intervals; reversing spatial direction does not reverse elapsed time.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "Addition of successive time intervals"
+      ],
+      "exam_importance": "high",
+      "exam_note": "Time is not signed according to upward or downward motion.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [],
+       "why_chain": [
+        {
+         "step": "The complete trip includes both stages, so add their durations.",
+         "basis": "book"
+        }
+       ],
+       "example_or_place": "A→B→C.",
+       "consequence": "The result can be checked by the single-interval method.",
+       "visual_verb": "Join the 2 s and 3 s timeline segments.",
+       "level_extra": "",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "teach"
+     },
+     {
+      "item_id": "i15",
+      "kind": "example",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0007-b0058",
+       "p0007-b0059",
+       "p0007-b0060",
+       "p0007-b0061",
+       "p0007-b0063",
+       "p0007-b0065",
+       "p0007-b0065.2",
+       "p0007-b0067",
+       "p0007-b0068",
+       "p0007-b0002",
+       "p0007-b0003",
+       "p0007-b0004",
+       "p0007-b0005"
+      ],
+      "where_on_page": "bottom left, continued at top right",
+      "content": "SECOND METHOD : The total time taken can also be calculated by noting the coordinates of initial and final positions of the ball with respect to the origin chosen and using equation\ny = y₀ + v₀t + ½at²\nNow y₀ = 25 m, y = 0 m\nv₀ = 20 m s⁻¹, a = −10 m s⁻², t = ?\n0 = 25 + 20t + (½)(−10)t²\nOr, 5t² − 20t − 25 = 0\nSolving this quadratic equation for t, we get\nt = 5 s",
+      "content_type": "facts_numbers",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "Which data describe the whole flight?",
+        "answer": "Initial position y₀ = 25 m, final position y = 0 m, initial velocity v₀ = +20 m s⁻¹ and acceleration a = −10 m s⁻²; t is elapsed time in s.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "evidence",
+        "question": "What equation yields the total time directly?",
+        "answer": "Substitution in the position equation gives 5t² − 20t − 25 = 0 and the stated physical result t = 5 s.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "How are the two algebraic roots interpreted?",
+        "answer": "Dividing by 5 gives t² − 4t − 5 = (t−5)(t+1) = 0. The roots are 5 s and −1 s; only 5 s lies after the chosen launch instant.",
+        "basis": "outside"
+       },
+       {
+        "depth": 2,
+        "ask": "why",
+        "question": "Why is the displacement not the complete path length?",
+        "answer": "The equation uses y−y₀ = −25 m, which depends only on endpoints, whereas the ball first rises and then falls.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "Constant-acceleration position equation",
+       "Quadratic equations",
+       "Displacement versus distance"
+      ],
+      "exam_importance": "high",
+      "exam_note": "Reject negative elapsed-time roots for a post-launch impact; do not insert total path length as displacement.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "quadratic equation",
+         "plain_meaning": "ऐसी equation जिसमें unknown की सबसे बड़ी power 2 हो",
+         "everyday_image": "समय का हिसाब जिसमें t और t² दोनों हों"
+        }
+       ],
+       "why_chain": [
+        {
+         "step": "Seek impact time without calculating the turning point.",
+         "basis": "book"
+        },
+        {
+         "step": "Use the endpoint coordinates because acceleration remains constant throughout.",
+         "basis": "book"
+        },
+        {
+         "step": "Choose the root that corresponds to the future impact.",
+         "basis": "standard"
+        }
+       ],
+       "example_or_place": "Whole flight from A to C.",
+       "consequence": "The same 5 s result needs no separate ascent and descent calculations.",
+       "visual_verb": "Insert endpoint data, factor the quadratic and select +5 s.",
+       "level_extra": "Distinguish the whole-flight v₀ = 20 from the descent-stage v₀ = 0.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "deep",
+      "deep_why": "numerical",
+      "role": "teach"
+     },
+     {
+      "item_id": "i16",
+      "kind": "paragraph",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0007-b0006",
+       "p0007-b0007",
+       "p0007-b0008",
+       "p0007-b0009"
+      ],
+      "where_on_page": "upper right, after t = 5 s",
+      "content": "Note that the second method is better since we do not have to worry about the path of the motion as the motion is under constant acceleration. ◀",
+      "content_type": "comparison",
+      "type_note": "This compares the efficiency and conditions of the two methods, rather than stating a numerical fact.",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "compare",
+        "question": "How do the two methods differ?",
+        "answer": "The first calculates two stage durations; the second uses the initial and final coordinates for the whole motion.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "difference",
+        "question": "What makes the second method preferable here?",
+        "answer": "It does not require separately following the upward and downward path because acceleration is constant.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "why",
+        "question": "Why does a reversal not invalidate one constant-acceleration equation?",
+        "answer": "The equation permits velocity to pass continuously through zero while acceleration remains unchanged.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "Constant acceleration",
+       "Signed velocity"
+      ],
+      "exam_importance": "high",
+      "exam_note": "A change in velocity direction is not necessarily a change in acceleration.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [],
+       "why_chain": [
+        {
+         "step": "A split path creates extra calculations.",
+         "basis": "book"
+        },
+        {
+         "step": "Constant acceleration allows one interval equation, removing that extra work.",
+         "basis": "book"
+        }
+       ],
+       "example_or_place": "The two solutions just completed.",
+       "consequence": "Choose a method by the information required, not merely by whether the object turns.",
+       "visual_verb": "Collapse two stage equations into one endpoint equation.",
+       "level_extra": "If acceleration changes, check intervals before applying a single constant-a formula.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "teach"
+     },
+     {
+      "item_id": "i17",
+      "kind": "question",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0007-b0010",
+       "p0007-b0011",
+       "p0007-b0012"
+      ],
+      "where_on_page": "right column, blue example box",
+      "content": "Example 2.4 Free-fall : Discuss the motion of an object under free fall. Neglect air resistance.",
+      "content_type": "none",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What does this example ask us to describe?",
+        "answer": "The motion of an object in free fall when air resistance is neglected.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "How is the requested discussion developed on this page?",
+        "answer": "It identifies gravitational acceleration, chooses a coordinate convention and obtains equations for release from rest.",
+        "basis": "book"
+       }
+      ],
+      "prerequisites": [
+       "Equations of uniformly accelerated motion"
+      ],
+      "exam_importance": "high",
+      "exam_note": "A standard source for free-fall sign and graph questions.",
+      "tests_item_ids": [
+       "i18",
+       "i19",
+       "i20",
+       "i21",
+       "i22",
+       "i23",
+       "i24"
+      ],
+      "unpack": {
+       "terms": [],
+       "why_chain": [],
+       "example_or_place": "",
+       "consequence": "",
+       "visual_verb": "",
+       "level_extra": "",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "in_text_question"
+     },
+     {
+      "item_id": "i18",
+      "kind": "definition",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0007-b0013",
+       "p0007-b0014",
+       "p0007-b0015",
+       "p0007-b0016",
+       "p0007-b0017",
+       "p0007-b0018.2"
+      ],
+      "where_on_page": "right column, beginning of Answer",
+      "content": "Answer An object released near the surface of the Earth is accelerated downward under the influence of the force of gravity. The magnitude of acceleration due to gravity is represented by g. If air resistance is neglected, the object is said to be in free fall.",
+      "content_type": "definition",
+      "type_note": "This introduces free fall and the meaning of g; the cause is included in the definition's explanation.",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What idealisation is called free fall here?",
+        "answer": "The released object accelerates downward under gravity while air resistance is neglected.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "evidence",
+        "question": "Which wording identifies the neglected influence?",
+        "answer": "The answer explicitly makes neglect of air resistance the condition for the stated free-fall description.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "why",
+        "question": "Why does the object acquire downward velocity after release?",
+        "answer": "Earth's gravitational force produces downward acceleration.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "How does g differ from the signed acceleration a?",
+        "answer": "g is a magnitude and is positive; the sign of a additionally encodes the chosen coordinate direction.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "Gravity",
+       "Acceleration",
+       "Magnitude versus signed component"
+      ],
+      "exam_importance": "high",
+      "exam_note": "Free fall does not mean zero force or zero acceleration.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "free fall",
+         "plain_meaning": "ऐसी motion जिसमें हवा की रुकावट छोड़कर gravity का असर लेते हैं",
+         "everyday_image": "हाथ से छोड़ी गेंद को हवा की रुकावट के बिना सोचना"
+        },
+        {
+         "term": "g",
+         "plain_meaning": "gravity से मिलने वाले acceleration का परिमाण",
+         "everyday_image": "नीचे खींचने वाले acceleration के arrow की लंबाई"
+        }
+       ],
+       "why_chain": [
+        {
+         "step": "To predict a released object's motion simply, neglect air resistance.",
+         "basis": "book"
+        },
+        {
+         "step": "Gravity then gives the downward acceleration represented in magnitude by g.",
+         "basis": "book"
+        }
+       ],
+       "example_or_place": "An object released near Earth's surface.",
+       "consequence": "The next question is when g can be treated as constant.",
+       "visual_verb": "Release the object and grow a downward velocity arrow.",
+       "level_extra": "The example studies release from rest; gravitational free motion is not generally defined by v₀ = 0.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "deep",
+      "deep_why": "misconception",
+      "role": "teach"
+     },
+     {
+      "item_id": "i19",
+      "kind": "paragraph",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0007-b0019",
+       "p0007-b0021",
+       "p0007-b0023",
+       "p0007-b0025"
+      ],
+      "where_on_page": "right column, free-fall assumptions",
+      "content": "If the height through which the object falls is small compared to the earth’s radius, g can be taken to be constant, equal to 9.8 m s⁻². Free fall is thus a case of motion with uniform acceleration.",
+      "content_type": "cause_effect",
+      "type_note": "The central point is the condition leading to the constant-g approximation and uniform acceleration, not a comparison of quantities.",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "why",
+        "question": "Why can the constant-acceleration equations be used here?",
+        "answer": "For a fall height small compared with Earth's radius, the page takes g as constant at 9.8 m s⁻².",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "how",
+        "question": "How does the assumption limit the result?",
+        "answer": "Uniform acceleration is the stated approximation for this small-height fall, rather than a claim for arbitrarily large falls.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "why",
+        "question": "Why does comparison with Earth's radius matter?",
+        "answer": "Gravitational acceleration changes with distance from Earth's centre; a small height change relative to that distance produces a small change in g.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "Uniform acceleration",
+       "Meaning of approximation",
+       "Earth's radius"
+      ],
+      "exam_importance": "high",
+      "exam_note": "Constant g and neglected air resistance are separate assumptions.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "uniform acceleration",
+         "plain_meaning": "बराबर समय में velocity का बराबर बदलाव",
+         "everyday_image": "हर second velocity में एक ही जितना बदलाव होना"
+        }
+       ],
+       "why_chain": [
+        {
+         "step": "The constant-a formulas need acceleration that does not vary appreciably.",
+         "basis": "standard"
+        },
+        {
+         "step": "For a short fall compared with Earth's radius, take g = 9.8 m s⁻² as constant.",
+         "basis": "book"
+        },
+        {
+         "step": "The free fall can therefore be modelled as uniformly accelerated motion.",
+         "basis": "book"
+        }
+       ],
+       "example_or_place": "A short fall near Earth's surface.",
+       "consequence": "The standard three kinematic equations apply.",
+       "visual_verb": "Compare a tiny fall segment with Earth's radius, then hold g fixed.",
+       "level_extra": "Do not interpret 9.8 as a universal exact value at every location and height.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "teach"
+     },
+     {
+      "item_id": "i20",
+      "kind": "equation",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0007-b0027.2",
+       "p0007-b0029",
+       "p0007-b0031.2",
+       "p0007-b0033",
+       "p0007-b0035",
+       "p0007-b0036.2"
+      ],
+      "where_on_page": "right column, sign convention",
+      "content": "We assume that the motion is in y-direction, more correctly in −y-direction because we choose upward direction as positive. Since the acceleration due to gravity is always downward, it is in the negative direction and we have\na = −g = −9.8 m s⁻²",
+      "content_type": "cause_effect",
+      "type_note": "The equation expresses the consequence of the stated coordinate choice.",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "why",
+        "question": "Why is a negative?",
+        "answer": "Upward is chosen positive and gravitational acceleration points downward.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "how",
+        "question": "How are magnitude and component written?",
+        "answer": "The gravitational magnitude is g, while its y-component is a = −g = −9.8 m s⁻².",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "How would a downward-positive choice alter the signs?",
+        "answer": "The gravitational component would be +g; the physical motion would remain the same if all positions and velocities were transformed consistently.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "Coordinate direction",
+       "Vector component and magnitude"
+      ],
+      "exam_importance": "high",
+      "exam_note": "Negative acceleration need not mean decreasing speed.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [],
+       "why_chain": [
+        {
+         "step": "A formula needs a direction convention before signs can be assigned.",
+         "basis": "standard"
+        },
+        {
+         "step": "Choose upward positive; downward gravity then has component −g.",
+         "basis": "book"
+        }
+       ],
+       "example_or_place": "Example 2.4.",
+       "consequence": "The falling object's velocity and displacement become negative.",
+       "visual_verb": "Draw the positive axis upward and gravity downward.",
+       "level_extra": "During descent both v and a are negative, so speed increases.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "deep",
+      "deep_why": "misconception",
+      "role": "teach"
+     },
+     {
+      "item_id": "i21",
+      "kind": "paragraph",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0007-b0037.2",
+       "p0007-b0038.2"
+      ],
+      "where_on_page": "right column, immediately before free-fall equations",
+      "content": "The object is released from rest at y = 0. Therefore, v₀ = 0 and the equations of motion become:",
+      "content_type": "cause_effect",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "why",
+        "question": "Why is v₀ zero?",
+        "answer": "The object is released from rest.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "how",
+        "question": "How are the position and velocity initial conditions different?",
+        "answer": "The page places the release point at y = 0 and separately states that the object starts at rest, giving v₀ = 0.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "why",
+        "question": "Why does y = 0 not by itself imply rest?",
+        "answer": "Position specifies where an object is; velocity specifies how its position is changing. Either can be zero independently.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "Initial position",
+       "Initial velocity"
+      ],
+      "exam_importance": "high",
+      "exam_note": "In this example zero is the release point, unlike the ground origin of the preceding numerical.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "released from rest",
+         "plain_meaning": "शुरुआत में बिना velocity दिए छोड़ना",
+         "everyday_image": "हाथ में रुकी गेंद से हाथ हटा लेना"
+        }
+       ],
+       "why_chain": [
+        {
+         "step": "To simplify the general equations, specify the starting conditions.",
+         "basis": "standard"
+        },
+        {
+         "step": "Release at the origin from rest sets y₀ = 0 and v₀ = 0.",
+         "basis": "book"
+        }
+       ],
+       "example_or_place": "Release point in Example 2.4.",
+       "consequence": "Only the gravity terms remain in the equations.",
+       "visual_verb": "Mark the release point zero and erase initial-velocity terms.",
+       "level_extra": "Coordinate zero is a choice; rest is a physical initial condition.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "teach"
+     },
+     {
+      "item_id": "i22",
+      "kind": "equation",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0007-b0041",
+       "p0007-b0041.2"
+      ],
+      "where_on_page": "right column, first free-fall equation",
+      "content": "v = 0 − gt = −9.8t m s⁻¹",
+      "content_type": "facts_numbers",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What does this equation predict?",
+        "answer": "Velocity v at elapsed time t for release from rest, with g = 9.8 m s⁻² and upward positive. v is in m s⁻¹ and t is in s.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "evidence",
+        "question": "What initial condition appears in the equation?",
+        "answer": "The initial-velocity term is zero because the object is released from rest.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "How does it follow from the general velocity equation?",
+        "answer": "Substitute v₀ = 0 and a = −g into v = v₀ + at.",
+        "basis": "outside"
+       },
+       {
+        "depth": 2,
+        "ask": "why",
+        "question": "Why can velocity decrease while speed increases?",
+        "answer": "Velocity becomes more negative, but its magnitude, the speed gt, grows.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "v = v₀ + at",
+       "Speed versus velocity"
+      ],
+      "exam_importance": "high",
+      "exam_note": "The velocity–time relation is linear with negative slope.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [],
+       "why_chain": [
+        {
+         "step": "To know velocity after release, start with the constant-a velocity equation.",
+         "basis": "standard"
+        },
+        {
+         "step": "Zero initial velocity and a = −g leave v = −gt.",
+         "basis": "book"
+        }
+       ],
+       "example_or_place": "Released object near Earth's surface.",
+       "consequence": "Velocity is downward and its magnitude increases proportionally to time.",
+       "visual_verb": "Lengthen a downward velocity arrow uniformly.",
+       "level_extra": "The negative sign indicates direction, not negative speed.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "teach"
+     },
+     {
+      "item_id": "i23",
+      "kind": "equation",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0007-b0043"
+      ],
+      "where_on_page": "right column, second free-fall equation",
+      "content": "y = 0 − ½gt² = −4.9t² m",
+      "content_type": "facts_numbers",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What does y represent here?",
+        "answer": "The vertical position relative to the release point, in metres; with initial position zero it is also the signed displacement. t is elapsed time in seconds.",
+        "basis": "outside"
+       },
+       {
+        "depth": 1,
+        "ask": "evidence",
+        "question": "What coefficient is printed for the time-squared term?",
+        "answer": "The equation gives −4.9t² m, using half of g = 9.8 m s⁻².",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "How does distance fallen relate to negative y?",
+        "answer": "For this downward-only motion from the origin, distance fallen is −y = ½gt² and is positive.",
+        "basis": "outside"
+       },
+       {
+        "depth": 2,
+        "ask": "why",
+        "question": "Why does displacement depend on t² rather than t?",
+        "answer": "The object begins at rest and continually speeds up; the constant-acceleration position formula therefore contains the ½at² term.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "Position equation",
+       "Displacement versus distance"
+      ],
+      "exam_importance": "high",
+      "exam_note": "Doubling fall time quadruples distance; y is not a negative distance.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [],
+       "why_chain": [
+        {
+         "step": "To locate the object, use the position equation with zero starting position and velocity.",
+         "basis": "book"
+        },
+        {
+         "step": "Downward acceleration gives negative y proportional to t².",
+         "basis": "book"
+        },
+        {
+         "step": "Take its magnitude when asked for distance fallen.",
+         "basis": "standard"
+        }
+       ],
+       "example_or_place": "Below the release point.",
+       "consequence": "The position–time graph curves downward rather than remaining straight.",
+       "visual_verb": "Place successive positions at increasingly large downward gaps.",
+       "level_extra": "Distinguish signed coordinate y from positive distance h = −y.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "deep",
+      "deep_why": "subtle",
+      "role": "teach"
+     },
+     {
+      "item_id": "i24",
+      "kind": "equation",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0007-b0045.2",
+       "p0007-b0045.3"
+      ],
+      "where_on_page": "right column, third free-fall equation",
+      "content": "v² = 0 − 2gy = −19.6y m² s⁻²",
+      "content_type": "facts_numbers",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What is useful about this equation?",
+        "answer": "It relates squared velocity to position without explicitly containing time.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "evidence",
+        "question": "What coefficient results from the stated g?",
+        "answer": "Twice 9.8 gives 19.6, producing the printed relation v² = −19.6y m² s⁻².",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "How are the symbols and units understood?",
+        "answer": "v is velocity in m s⁻¹, g acceleration magnitude in m s⁻² and y the signed position in m. The product 2gy has units m² s⁻²; the printed numerical form uses the numerical value of y in metres.",
+        "basis": "outside"
+       },
+       {
+        "depth": 2,
+        "ask": "why",
+        "question": "Why is the right side positive during the fall?",
+        "answer": "Below the release origin y is negative, so −2gy is positive. On taking a square root, downward motion requires v = −√(−2gy).",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "v² = v₀² + 2a(y−y₀)",
+       "Square roots and signs"
+      ],
+      "exam_importance": "high",
+      "exam_note": "v² cannot determine direction by itself; choose the velocity sign physically.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [],
+       "why_chain": [
+        {
+         "step": "When time is not given, connect velocity directly with position.",
+         "basis": "standard"
+        },
+        {
+         "step": "Insert zero initial conditions and a = −g into the time-independent equation.",
+         "basis": "standard"
+        },
+        {
+         "step": "Use negative y below the origin so v² remains nonnegative.",
+         "basis": "standard"
+        }
+       ],
+       "example_or_place": "Any point below release during the fall.",
+       "consequence": "With distance h = −y, the speed is √(2gh).",
+       "visual_verb": "Replace negative y by a positive fall distance and choose the downward velocity root.",
+       "level_extra": "Avoid substituting a positive fall distance directly for signed y in −2gy.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "deep",
+      "deep_why": "misconception",
+      "role": "teach"
+     },
+     {
+      "item_id": "i25",
+      "kind": "paragraph",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0007-b0046",
+       "p0007-b0048.3",
+       "p0007-b0050.2",
+       "p0007-b0051.2",
+       "p0007-b0053",
+       "p0007-b0055"
+      ],
+      "where_on_page": "right column, below equations",
+      "content": "These equations give the velocity and the distance travelled as a function of time and also the variation of velocity with distance. The variation of acceleration, velocity, and distance, with time have been plotted in Fig. 2.7(a), (b) and (c).",
+      "content_type": "figure",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What relationships are being organised?",
+        "answer": "Velocity with time, distance with time, and velocity with distance; the text also refers to time plots of acceleration, velocity and distance.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "which",
+        "question": "Which referenced plot is actually visible on this page?",
+        "answer": "Panel (a), the acceleration–time plot.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "How should the word distance be reconciled with the signed equations?",
+        "answer": "The equations display the coordinate y. For this downward-only fall, distance travelled is its positive magnitude, −y.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "Functions and graphs",
+       "Signed displacement"
+      ],
+      "exam_importance": "medium",
+      "exam_note": "Read graph axes before deciding whether a curve represents coordinate or distance.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "function of time",
+         "plain_meaning": "समय बदलने पर उस quantity की value कैसे बदलती है",
+         "everyday_image": "हर second गेंद कहाँ है और कितनी तेज़ है, उसका हिसाब"
+        }
+       ],
+       "why_chain": [
+        {
+         "step": "Equations predict several quantities, so graphs can make their time dependence visible.",
+         "basis": "standard"
+        },
+        {
+         "step": "Separate the constant acceleration, changing velocity and changing position relationships.",
+         "basis": "book"
+        }
+       ],
+       "example_or_place": "Fig. 2.7, with only panel (a) on this page.",
+       "consequence": "The next visual displays unchanged downward acceleration.",
+       "visual_verb": "Match each equation to its pair of graph axes.",
+       "level_extra": "Do not infer unseen panels' printed labels from this page.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "teach"
+     },
+     {
+      "item_id": "i26",
+      "kind": "diagram",
+      "parent_item_id": "",
+      "source": "image",
+      "block_ids": [],
+      "where_on_page": "bottom right, Fig. 2.7(a)",
+      "content": "Acceleration–time graph: horizontal time axis points right and is labelled t(s), with ticks 1 and 2; vertical acceleration axis is labelled a (m/s²), with values 0, −5 and −10. A horizontal blue line below zero, close to the −10 tick, is labelled −9.8 m/s². The panel identifier is (a).",
+      "content_type": "figure",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What physical statement does the graph show?",
+        "answer": "Acceleration stays at −9.8 m/s² as time passes.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "which",
+        "question": "Which feature indicates constancy and which indicates direction?",
+        "answer": "The horizontal line indicates constancy; its position below zero indicates negative acceleration.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "why",
+        "question": "Why does a horizontal acceleration graph not mean constant velocity?",
+        "answer": "The vertical value is acceleration, not velocity. A constant nonzero acceleration produces a changing velocity.",
+        "basis": "outside"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "How does the graph connect to v = −gt?",
+        "answer": "The signed area under the acceleration–time graph is the velocity change, −gt; initial velocity is zero here.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "Graph axes",
+       "Constant acceleration",
+       "Area under an acceleration–time graph"
+      ],
+      "exam_importance": "high",
+      "exam_note": "Horizontal a–t line means constant acceleration, not rest or constant velocity.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [],
+       "why_chain": [
+        {
+         "step": "To show whether acceleration changes with time, plot a vertically against t horizontally.",
+         "basis": "standard"
+        },
+        {
+         "step": "The same negative value at every time produces a horizontal line below zero.",
+         "basis": "book"
+        },
+        {
+         "step": "Its accumulated area accounts for increasing downward velocity.",
+         "basis": "standard"
+        }
+       ],
+       "example_or_place": "Free fall from rest in Example 2.4.",
+       "consequence": "The graph agrees with v = −gt.",
+       "visual_verb": "Sweep along time while holding acceleration at −9.8.",
+       "level_extra": "A negative area represents a negative velocity change, not a negative elapsed time.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "deep",
+      "deep_why": "graph",
+      "role": "teach"
+     },
+     {
+      "item_id": "i27",
+      "kind": "diagram_label",
+      "parent_item_id": "i26",
+      "source": "image",
+      "block_ids": [],
+      "where_on_page": "graph, horizontal axis",
+      "content": "t(s): elapsed time in seconds on the rightward horizontal axis; marked times 1 s and 2 s.",
+      "content_type": "figure",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What is the horizontal variable?",
+        "answer": "Elapsed time t measured in seconds.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "which",
+        "question": "Which time ticks are labelled?",
+        "answer": "1 and 2 seconds.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "How does a later time appear?",
+        "answer": "It is a point farther to the right, without changing the acceleration value on the horizontal line.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "Horizontal graph axis"
+      ],
+      "exam_importance": "medium",
+      "exam_note": "Time is in seconds.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [],
+       "why_chain": [
+        {
+         "step": "To compare successive instants, move along the time axis from left to right.",
+         "basis": "standard"
+        }
+       ],
+       "example_or_place": "Time ticks 1 and 2.",
+       "consequence": "Different times share the same acceleration.",
+       "visual_verb": "Slide a cursor from 1 s to 2 s.",
+       "level_extra": "",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "teach"
+     },
+     {
+      "item_id": "i28",
+      "kind": "diagram_label",
+      "parent_item_id": "i26",
+      "source": "image",
+      "block_ids": [],
+      "where_on_page": "graph, vertical axis",
+      "content": "a (m/s²): signed acceleration on the vertical axis; marks 0, −5 and −10.",
+      "content_type": "figure",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What does the vertical axis measure?",
+        "answer": "Acceleration in metres per second squared.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "which",
+        "question": "Which side of zero contains the free-fall line?",
+        "answer": "The negative side, near −10.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "why",
+        "question": "Why are the displayed acceleration values negative?",
+        "answer": "The chosen positive direction is upward, opposite to gravitational acceleration.",
+        "basis": "book"
+       }
+      ],
+      "prerequisites": [
+       "Signed acceleration"
+      ],
+      "exam_importance": "medium",
+      "exam_note": "Read a as acceleration, not velocity or position.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [],
+       "why_chain": [
+        {
+         "step": "To read the line's physical value, use the acceleration scale rather than the time scale.",
+         "basis": "standard"
+        }
+       ],
+       "example_or_place": "Vertical marks 0, −5 and −10.",
+       "consequence": "The plotted line represents downward acceleration.",
+       "visual_verb": "Project the line onto the acceleration scale.",
+       "level_extra": "",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "teach"
+     },
+     {
+      "item_id": "i29",
+      "kind": "diagram_label",
+      "parent_item_id": "i26",
+      "source": "image",
+      "block_ids": [],
+      "where_on_page": "graph, blue horizontal line",
+      "content": "−9.8 m/s²: label identifying the constant value of the blue acceleration line.",
+      "content_type": "figure",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What exact value does the line label specify?",
+        "answer": "a = −9.8 m/s².",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "which",
+        "question": "Which nearby tick must not replace the line's stated value?",
+        "answer": "The −10 tick is a scale reference, not the exact labelled acceleration.",
+        "basis": "outside"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "How does the label resolve the approximate placement near −10?",
+        "answer": "It explicitly states the intended value, so read the curve as −9.8 rather than rounding it to −10.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "Graph scale and curve annotation"
+      ],
+      "exam_importance": "medium",
+      "exam_note": "Use the stated g for the particular problem.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [],
+       "why_chain": [
+        {
+         "step": "A line may lie close to a round-number tick, so use its explicit annotation for the intended value.",
+         "basis": "standard"
+        }
+       ],
+       "example_or_place": "Blue line near −10.",
+       "consequence": "The graph matches Example 2.4's 9.8 rather than the previous numerical's 10.",
+       "visual_verb": "Highlight the −9.8 annotation beside the −10 scale mark.",
+       "level_extra": "",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "teach"
+     },
+     {
+      "item_id": "i30",
+      "kind": "diagram_label",
+      "parent_item_id": "i26",
+      "source": "both",
+      "block_ids": [
+       "p0007-b0067.2"
+      ],
+      "where_on_page": "under bottom-right graph",
+      "content": "(a): panel identifier for the acceleration–time graph referred to as Fig. 2.7(a).",
+      "content_type": "none",
+      "type_note": "Panel identifier only; graph teaching is captured in i26–i29.",
+      "teachable": false,
+      "teacher_understanding": [],
+      "prerequisites": [],
+      "exam_importance": "low",
+      "exam_note": "",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [],
+       "why_chain": [],
+       "example_or_place": "",
+       "consequence": "",
+       "visual_verb": "",
+       "level_extra": "",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "caption"
+     }
+    ],
+    "boilerplate_block_ids": [
+     "p0007-b0001",
+     "p0007-b0069"
+    ],
+    "text_image_disagreements": [
+     {
+      "block_ids": [
+       "p0007-b0030",
+       "p0007-b0031",
+       "p0007-b0047",
+       "p0007-b0048",
+       "p0007-b0048.2",
+       "p0007-b0067",
+       "p0007-b0068"
+      ],
+      "text_says": "Several subscripts are detached as separate o or 0 blocks, leaving forms such as v = v + at and y = 45 m.",
+      "image_shows": "The intended expressions have attached subscripts: v = v₀ + at, y₀ = 45 m and v₀ = 0; the whole-flight initial velocity is v₀ = 20 m s⁻¹."
+     },
+     {
+      "block_ids": [
+       "p0007-b0026",
+       "p0007-b0027",
+       "p0007-b0049",
+       "p0007-b0050"
+      ],
+      "text_says": "The subscript 1 of t₁ and the exponent 2 of t₂² are split into separate blocks.",
+      "image_shows": "The stage times are t₁ and t₂, and the descent equation contains t₂²."
+     },
+     {
+      "block_ids": [
+       "p0007-b0012"
+      ],
+      "text_says": "The words air resistance are tagged as a table.",
+      "image_shows": "They complete the Example 2.4 question inside a shaded box; no table is present."
+     },
+     {
+      "block_ids": [
+       "p0007-b0009"
+      ],
+      "text_says": "⊳",
+      "image_shows": "A left-pointing blue triangular end marker appears after the completed numerical."
+     }
+    ]
+   },
+   "code_problems": [],
+   "observed": {
+    "type_check": [
+     {
+      "item_id": "i1",
+      "ai_type": "figure",
+      "code_type": null,
+      "strength": "none",
+      "evidence": [],
+      "status": "code_silent",
+      "type_note": ""
+     },
+     {
+      "item_id": "i2",
+      "ai_type": "figure",
+      "code_type": null,
+      "strength": "none",
+      "evidence": [],
+      "status": "follows_parent",
+      "type_note": ""
+     },
+     {
+      "item_id": "i3",
+      "ai_type": "figure",
+      "code_type": null,
+      "strength": "none",
+      "evidence": [],
+      "status": "follows_parent",
+      "type_note": ""
+     },
+     {
+      "item_id": "i4",
+      "ai_type": "figure",
+      "code_type": null,
+      "strength": "none",
+      "evidence": [],
+      "status": "follows_parent",
+      "type_note": ""
+     },
+     {
+      "item_id": "i5",
+      "ai_type": "figure",
+      "code_type": null,
+      "strength": "none",
+      "evidence": [],
+      "status": "follows_parent",
+      "type_note": ""
+     },
+     {
+      "item_id": "i6",
+      "ai_type": "figure",
+      "code_type": null,
+      "strength": "none",
+      "evidence": [],
+      "status": "follows_parent",
+      "type_note": ""
+     },
+     {
+      "item_id": "i7",
+      "ai_type": "figure",
+      "code_type": null,
+      "strength": "none",
+      "evidence": [],
+      "status": "follows_parent",
+      "type_note": ""
+     },
+     {
+      "item_id": "i8",
+      "ai_type": "figure",
+      "code_type": null,
+      "strength": "none",
+      "evidence": [],
+      "status": "follows_parent",
+      "type_note": ""
+     },
+     {
+      "item_id": "i9",
+      "ai_type": "none",
+      "code_type": "figure",
+      "strength": "strong",
+      "evidence": [
+       "pattern 'Fig. 2'",
+       "'Fig.'"
+      ],
+      "status": "explained",
+      "type_note": "Identifier only; the figure's teaching is captured in i1–i8."
+     },
+     {
+      "item_id": "i10",
+      "ai_type": "process",
+      "code_type": "process",
+      "strength": "weak",
+      "evidence": [
+       "'first'"
+      ],
+      "status": "agree",
+      "type_note": "The two parts are successive stages of a calculation, not a spatial structure."
+     },
+     {
+      "item_id": "i11",
+      "ai_type": "facts_numbers",
+      "code_type": "facts_numbers",
+      "strength": "strong",
+      "evidence": [
+       "pattern 'v = v'"
+      ],
+      "status": "agree",
+      "type_note": ""
+     },
+     {
+      "item_id": "i12",
+      "ai_type": "cause_effect",
+      "code_type": "cause_effect",
+      "strength": "strong",
+      "evidence": [
+       "pattern 'due to'",
+       "'due to'"
+      ],
+      "status": "agree",
+      "type_note": ""
+     },
+     {
+      "item_id": "i13",
+      "ai_type": "facts_numbers",
+      "code_type": "facts_numbers",
+      "strength": "strong",
+      "evidence": [
+       "pattern 'y =y'"
+      ],
+      "status": "agree",
+      "type_note": ""
+     },
+     {
+      "item_id": "i14",
+      "ai_type": "facts_numbers",
+      "code_type": "cause_effect",
+      "strength": "weak",
+      "evidence": [
+       "its blocks point to cause_effect, facts_numbers"
+      ],
+      "status": "explained",
+      "type_note": "The statement combines successive durations numerically."
+     },
+     {
+      "item_id": "i15",
+      "ai_type": "facts_numbers",
+      "code_type": "facts_numbers",
+      "strength": "strong",
+      "evidence": [
+       "pattern 'y =y'"
+      ],
+      "status": "agree",
+      "type_note": ""
+     },
+     {
+      "item_id": "i16",
+      "ai_type": "comparison",
+      "code_type": "facts_numbers",
+      "strength": "weak",
+      "evidence": [
+       "'about'"
+      ],
+      "status": "explained",
+      "type_note": "This compares the efficiency and conditions of the two methods, rather than stating a numerical fact."
+     },
+     {
+      "item_id": "i17",
+      "ai_type": "none",
+      "code_type": null,
+      "strength": "none",
+      "evidence": [],
+      "status": "role",
+      "type_note": ""
+     },
+     {
+      "item_id": "i18",
+      "ai_type": "definition",
+      "code_type": "cause_effect",
+      "strength": "strong",
+      "evidence": [
+       "pattern 'due to'",
+       "'due to'"
+      ],
+      "status": "explained",
+      "type_note": "This introduces free fall and the meaning of g; the cause is included in the definition's explanation."
+     },
+     {
+      "item_id": "i19",
+      "ai_type": "cause_effect",
+      "code_type": "facts_numbers",
+      "strength": "strong",
+      "evidence": [
+       "pattern '9.8 m'",
+       "'equal to'"
+      ],
+      "status": "explained",
+      "type_note": "The central point is the condition leading to the constant-g approximation and uniform acceleration, not a comparison of quantities."
+     },
+     {
+      "item_id": "i20",
+      "ai_type": "cause_effect",
+      "code_type": "cause_effect",
+      "strength": "weak",
+      "evidence": [
+       "its blocks point to cause_effect, facts_numbers"
+      ],
+      "status": "agree",
+      "type_note": "The equation expresses the consequence of the stated coordinate choice."
+     },
+     {
+      "item_id": "i21",
+      "ai_type": "cause_effect",
+      "code_type": "cause_effect",
+      "strength": "strong",
+      "evidence": [
+       "pattern 'Therefore'",
+       "'therefore'"
+      ],
+      "status": "agree",
+      "type_note": ""
+     },
+     {
+      "item_id": "i22",
+      "ai_type": "facts_numbers",
+      "code_type": "facts_numbers",
+      "strength": "strong",
+      "evidence": [
+       "pattern 'v = 0'"
+      ],
+      "status": "agree",
+      "type_note": ""
+     },
+     {
+      "item_id": "i23",
+      "ai_type": "facts_numbers",
+      "code_type": "facts_numbers",
+      "strength": "strong",
+      "evidence": [
+       "pattern 'y = 0'"
+      ],
+      "status": "agree",
+      "type_note": ""
+     },
+     {
+      "item_id": "i24",
+      "ai_type": "facts_numbers",
+      "code_type": "facts_numbers",
+      "strength": "strong",
+      "evidence": [
+       "pattern '2 g'"
+      ],
+      "status": "agree",
+      "type_note": ""
+     },
+     {
+      "item_id": "i25",
+      "ai_type": "figure",
+      "code_type": "figure",
+      "strength": "weak",
+      "evidence": [
+       "'Fig.'"
+      ],
+      "status": "agree",
+      "type_note": ""
+     },
+     {
+      "item_id": "i26",
+      "ai_type": "figure",
+      "code_type": null,
+      "strength": "none",
+      "evidence": [],
+      "status": "code_silent",
+      "type_note": ""
+     },
+     {
+      "item_id": "i27",
+      "ai_type": "figure",
+      "code_type": null,
+      "strength": "none",
+      "evidence": [],
+      "status": "follows_parent",
+      "type_note": ""
+     },
+     {
+      "item_id": "i28",
+      "ai_type": "figure",
+      "code_type": null,
+      "strength": "none",
+      "evidence": [],
+      "status": "follows_parent",
+      "type_note": ""
+     },
+     {
+      "item_id": "i29",
+      "ai_type": "figure",
+      "code_type": null,
+      "strength": "none",
+      "evidence": [],
+      "status": "follows_parent",
+      "type_note": ""
+     },
+     {
+      "item_id": "i30",
+      "ai_type": "none",
+      "code_type": null,
+      "strength": "none",
+      "evidence": [],
+      "status": "follows_parent",
+      "type_note": "Panel identifier only; graph teaching is captured in i26–i29."
+     }
+    ],
+    "type_summary": {
+     "agree": 11,
+     "code_silent": 2,
+     "explained": 5,
+     "follows_parent": 11,
+     "role": 1
+    }
+   },
+   "review": {
+    "route": "codex-checker",
+    "provider": "openai",
+    "model": "gpt-6.1-sol",
+    "via": "codex",
+    "returned_model": "gpt-6.1-sol",
+    "request_hash": "b2ef148183c2616d614b3bbffc6b40dd47f3255294dbeefe2e521b7e3b875a9b",
+    "cache_hit": false,
+    "attempts": 1,
+    "input_tokens": 27325,
+    "output_tokens": 1471,
+    "cost_usd": 0.0,
+    "value": {
+     "notes": {
+      "about": "The understanding completes the vertical-throw example using two methods, then develops near-surface free fall and its acceleration–time graph. It captures the page's calculations, coordinate conventions and principal exam traps.",
+      "key_questions": [
+       "Why can one constant-acceleration equation describe motion through a turning point?",
+       "How do stage-specific initial conditions differ from whole-flight initial conditions?",
+       "What assumptions justify constant-g free fall?",
+       "How are signed position, distance, velocity and acceleration distinguished?"
+      ],
+      "decisions": [
+       {
+        "decision": "Accept the coverage and teaching depth.",
+        "reason": "The numerical steps, physical assumptions, diagram labels and visible graph are captured with explanations and relevant misconceptions."
+       },
+       {
+        "decision": "Accept the content-type changes.",
+        "reason": "They reflect the actual teaching function: successive calculation stages, method comparison and the constant-g causal condition."
+       },
+       {
+        "decision": "Accept the clarification of distance versus signed coordinate.",
+        "reason": "The printed wording is retained, while separate outside explanations correctly identify distance fallen as −y for this motion."
+       }
+      ],
+      "uncertain": [
+       "The preceding numerical's original question and Fig. 2.7(b)–(c) are not visible; the understanding appropriately limits its claims."
+      ]
+     },
+     "verdict": "pass",
+     "missing": [],
+     "wrong": [],
+     "shallow": [],
+     "checklist": [
+      {
+       "rule_id": "EV-U01",
+       "met": true,
+       "note": "The calculation needs and physical questions are introduced, with concrete prerequisites and initial conditions."
+      },
+      {
+       "rule_id": "EV-U02",
+       "met": true,
+       "note": "The order follows the worked calculation, method comparison, assumptions, sign convention, equations and graph."
+      },
+      {
+       "rule_id": "EV-U03",
+       "met": true,
+       "note": "Not applicable: no historical development."
+      },
+      {
+       "rule_id": "EV-U04",
+       "met": true,
+       "note": "The two numerical methods share one flight; the free-fall equations share one coordinate convention."
+      },
+      {
+       "rule_id": "EV-U05",
+       "met": true,
+       "note": "The extra work of splitting the flight motivates the direct endpoint method; no historical system sequence is present."
+      },
+      {
+       "rule_id": "G-01",
+       "met": true,
+       "note": "Source statements are retained and added physical explanations are identified as outside or standard knowledge."
+      },
+      {
+       "rule_id": "G-02",
+       "met": true,
+       "note": "Includes derivations, root selection, height checks, coordinate interpretation and exam misconceptions."
+      },
+      {
+       "rule_id": "G-03",
+       "met": true,
+       "note": "Maker notes explain scope, sequencing decisions and unavailable context."
+      },
+      {
+       "rule_id": "G-05",
+       "met": true,
+       "note": "No substantive visible teaching is cut short or omitted."
+      },
+      {
+       "rule_id": "G-06",
+       "met": true,
+       "note": "The explanations develop meaning, application and consequences rather than merely paraphrasing."
+      },
+      {
+       "rule_id": "G-07",
+       "met": true,
+       "note": "Depth and sign-convention traps suit Class 11 and NEET/JEE preparation."
+      },
+      {
+       "rule_id": "S1-01",
+       "met": true,
+       "note": "Visible text, equations, figure dimensions, labels, motion arrows and graph annotations are covered."
+      },
+      {
+       "rule_id": "S1-02",
+       "met": true,
+       "note": "Only running matter is boilerplate; detached mathematical subscripts are recovered."
+      },
+      {
+       "rule_id": "S1-03",
+       "met": true,
+       "note": "No table is present; the erroneous native table tag is explicitly reported."
+      },
+      {
+       "rule_id": "S1-04",
+       "met": true,
+       "note": "Both diagrams have their axes, dimensions, point labels, arrows and physical interpretation captured."
+      },
+      {
+       "rule_id": "S1-05",
+       "met": true,
+       "note": "Equations, subscripts, powers, signs and units are correctly reconstructed from the image and explained."
+      },
+      {
+       "rule_id": "S1-06",
+       "met": true,
+       "note": "Questions address why and how, including nonzero acceleration at the turning point and valid elapsed-time roots."
+      },
+      {
+       "rule_id": "S1-07",
+       "met": true,
+       "note": "Book-based answers and standard outside explanations are appropriately distinguished."
+      },
+      {
+       "rule_id": "S1-08",
+       "met": true,
+       "note": "Types match the content; identifiers and the question prompt are handled separately from their teaching."
+      },
+      {
+       "rule_id": "S1-09",
+       "met": true,
+       "note": "Prerequisites name specific mathematical and physical concepts."
+      },
+      {
+       "rule_id": "S1-10",
+       "met": true,
+       "note": "Importance ratings and the example's links to its answering items are sensible."
+      },
+      {
+       "rule_id": "S1-11",
+       "met": true,
+       "note": "Detached symbols, the false table tag and the end-marker direction are explicitly reported."
+      },
+      {
+       "rule_id": "S1-13",
+       "met": true,
+       "note": "Printed wording is preserved; the distance terminology and numerical-unit convention are clarified rather than silently replaced."
+      },
+      {
+       "rule_id": "S1-14",
+       "met": true,
+       "note": "Book answers and outside derivations or interpretive extensions appear in separate answers."
+      },
+      {
+       "rule_id": "S1-15",
+       "met": true,
+       "note": "Substantive items include meaning, rationale, an example or visual reference, and consequences."
+      },
+      {
+       "rule_id": "S1-16",
+       "met": true,
+       "note": "Not applicable: this is physics, not economics."
+      },
+      {
+       "rule_id": "S2-11",
+       "met": true,
+       "note": "Every deep item includes explanatory reasoning; no topic-video durations are supplied for review."
+      }
+     ]
+    }
+   },
+   "review_problems": [],
+   "review_minor": [],
+   "passed": true,
+   "finished_at": 1798109910.909881
+  }
+ ],
+ "avoid_rounds": [],
+ "cost_usd": 0.0,
+ "seconds": 396.0,
+ "navin_verdict": null
+}

@@ -1,0 +1,1536 @@
+{
+ "schema": "bie.brain.process-record/1",
+ "section": "understand",
+ "unit": "page-001",
+ "status": "passed",
+ "instructions_version": "understand-page/5",
+ "rulebook_version": "aatma@1+canvas_profile@2026-11-03.1+content_types@2026-10-27.1+dikhane_ki_kitaab@2+econ_videos@2026-11-05.1+explanations@2026-10-24.3+level_profiles@2026-10-24.1+places@2026-11-03.1+saanche@2026-11-02.2+simple_hindi@2026-10-28.1+teacher_examples@2026-10-29.1+vision-2026-10-21@2026-10-21.18+visual_grammar@2026-10-31.1+visual_levels@2026-10-26.2+visual_verbs@2026-11-02.3",
+ "rulebook_digest": "6002725e0e68a352b4f8e284eb9daa8a212bfef31e578b765578a4d19c6abe5f",
+ "rules_used": [
+  "EV-U01",
+  "EV-U02",
+  "EV-U03",
+  "EV-U04",
+  "EV-U05",
+  "G-01",
+  "G-02",
+  "G-03",
+  "G-05",
+  "G-06",
+  "G-07",
+  "S1-01",
+  "S1-02",
+  "S1-03",
+  "S1-04",
+  "S1-05",
+  "S1-06",
+  "S1-07",
+  "S1-08",
+  "S1-09",
+  "S1-10",
+  "S1-11",
+  "S1-13",
+  "S1-14",
+  "S1-15",
+  "S1-16",
+  "S2-11"
+ ],
+ "maker_route": "codex",
+ "reviewer_route": "codex-checker",
+ "maker_model": "gpt-6.1-sol",
+ "reviewer_model": "gpt-6.1-sol",
+ "reviewer_independence": "same_model_temporary",
+ "inputs_digest": "efa3d6068413b43a945f2553fbced3d0ebacbac4a4f3830583bbbee6c2879137",
+ "card": {
+  "card": "bie.task-card/1",
+  "card_id": "understand.read_page@2-motion-in-a-straight-line/page-001",
+  "section": "understand",
+  "task": "read_page",
+  "prefix": {
+   "prefix_id": "understand.read_page/4",
+   "rulebook_version": "aatma@1+canvas_profile@2026-11-03.1+content_types@2026-10-27.1+dikhane_ki_kitaab@2+econ_videos@2026-11-05.1+explanations@2026-10-24.3+level_profiles@2026-10-24.1+places@2026-11-03.1+saanche@2026-11-02.2+simple_hindi@2026-10-28.1+teacher_examples@2026-10-29.1+vision-2026-10-21@2026-10-21.18+visual_grammar@2026-10-31.1+visual_levels@2026-10-26.2+visual_verbs@2026-11-02.3",
+   "content_types_version": "2026-10-27.1",
+   "schema_id": "bie.brain.understand-page/5",
+   "sha256": "aca97e275931d32da62f2470b029995dc41c82d9e5c59e722220190130fc82ab"
+  },
+  "unit": {
+   "unit_id": "page-001",
+   "title": "Page 1 of 14",
+   "pages": [
+    1
+   ]
+  },
+  "parts": [
+   {
+    "part_id": "b1",
+    "item_ids": [
+     "p0001-b0026"
+    ],
+    "type": "process",
+    "questions": [
+     "how",
+     "when"
+    ],
+    "focus": "BIE proposes process (weak): 'finally'"
+   },
+   {
+    "part_id": "b2",
+    "item_ids": [
+     "p0001-b0035"
+    ],
+    "type": "cause_effect",
+    "questions": [
+     "why",
+     "how"
+    ],
+    "focus": "BIE proposes cause_effect (weak): 'causes'"
+   },
+   {
+    "part_id": "b3",
+    "item_ids": [
+     "p0001-b0036"
+    ],
+    "type": "process",
+    "questions": [
+     "how",
+     "when"
+    ],
+    "focus": "BIE proposes process (weak): 'next'"
+   },
+   {
+    "part_id": "img",
+    "item_ids": [
+     "p0001-image"
+    ],
+    "type": "none",
+    "questions": [
+     "what"
+    ],
+    "focus": "The page image: capture every table, diagram, label and arrow it shows (S1-01); its items get the type of what they show."
+   }
+  ],
+  "rules": [
+   "EV-U01",
+   "EV-U02",
+   "EV-U03",
+   "EV-U04",
+   "EV-U05",
+   "G-01",
+   "G-02",
+   "G-03",
+   "G-05",
+   "G-06",
+   "G-07",
+   "S1-01",
+   "S1-02",
+   "S1-03",
+   "S1-04",
+   "S1-05",
+   "S1-06",
+   "S1-07",
+   "S1-08",
+   "S1-09",
+   "S1-10",
+   "S1-11",
+   "S1-13",
+   "S1-14",
+   "S1-15",
+   "S1-16",
+   "S2-11"
+  ],
+  "output": {
+   "schema_id": "bie.brain.understand-page/5",
+   "mode": "full",
+   "max_output_tokens": 32000
+  },
+  "coverage": {
+   "must_cover": [
+    "p0001-b0001",
+    "p0001-b0003",
+    "p0001-b0005",
+    "p0001-b0006",
+    "p0001-b0007",
+    "p0001-b0008.2",
+    "p0001-b0009.2",
+    "p0001-b0010.2",
+    "p0001-b0012.2",
+    "p0001-b0013.2",
+    "p0001-b0014.2",
+    "p0001-b0015.2",
+    "p0001-b0016",
+    "p0001-b0018",
+    "p0001-b0020",
+    "p0001-b0022",
+    "p0001-b0023",
+    "p0001-b0024",
+    "p0001-b0025",
+    "p0001-b0026",
+    "p0001-b0027",
+    "p0001-b0028",
+    "p0001-b0029",
+    "p0001-b0030",
+    "p0001-b0031",
+    "p0001-b0032",
+    "p0001-b0033",
+    "p0001-b0034",
+    "p0001-b0035",
+    "p0001-b0036",
+    "p0001-b0037",
+    "p0001-b0008",
+    "p0001-b0009",
+    "p0001-b0010",
+    "p0001-b0011",
+    "p0001-b0012",
+    "p0001-b0013",
+    "p0001-b0014",
+    "p0001-b0015",
+    "p0001-b0017",
+    "p0001-b0019",
+    "p0001-b0021"
+   ],
+   "claim_field": "items[].block_ids or boilerplate_block_ids",
+   "may_skip": [
+    {
+     "item_id": "p0001-b0038",
+     "reason": "running head or page line (BIE's code reader: it repeats on other pages, or is only a number)"
+    }
+   ]
+  },
+  "context": {
+   "map_slice": [],
+   "before": "",
+   "after": "14 PHYSICS"
+  },
+  "source": {
+   "block_ids": [
+    "p0001-b0001",
+    "p0001-b0003",
+    "p0001-b0005",
+    "p0001-b0006",
+    "p0001-b0007",
+    "p0001-b0008.2",
+    "p0001-b0009.2",
+    "p0001-b0010.2",
+    "p0001-b0012.2",
+    "p0001-b0013.2",
+    "p0001-b0014.2",
+    "p0001-b0015.2",
+    "p0001-b0016",
+    "p0001-b0018",
+    "p0001-b0020",
+    "p0001-b0022",
+    "p0001-b0023",
+    "p0001-b0024",
+    "p0001-b0025",
+    "p0001-b0026",
+    "p0001-b0027",
+    "p0001-b0028",
+    "p0001-b0029",
+    "p0001-b0030",
+    "p0001-b0031",
+    "p0001-b0032",
+    "p0001-b0033",
+    "p0001-b0034",
+    "p0001-b0035",
+    "p0001-b0036",
+    "p0001-b0037",
+    "p0001-b0008",
+    "p0001-b0009",
+    "p0001-b0010",
+    "p0001-b0011",
+    "p0001-b0012",
+    "p0001-b0013",
+    "p0001-b0014",
+    "p0001-b0015",
+    "p0001-b0017",
+    "p0001-b0019",
+    "p0001-b0021",
+    "p0001-b0038"
+   ],
+   "page_images": [
+    {
+     "page": 1,
+     "sha256": "412dce194ac9409190bb572ec8c4eac244a0328f97e3c39606949a5c478bc38c"
+    }
+   ]
+  }
+ },
+ "prefix_sha256": "aca97e275931d32da62f2470b029995dc41c82d9e5c59e722220190130fc82ab",
+ "review_prefix_sha256": "2d99b88cc41ddb2dc6d6bdc85cbd784d80bee2b6885163540c21ec41bc47c084",
+ "inputs": {
+  "system": "BIE task prefix understand.read_page/4 · rulebook aatma@1+canvas_profile@2026-11-03.1+content_types@2026-10-27.1+dikhane_ki_kitaab@2+econ_videos@2026-11-05.1+explanations@2026-10-24.3+level_profiles@2026-10-24.1+places@2026-11-03.1+saanche@2026-11-02.2+simple_hindi@2026-10-28.1+teacher_examples@2026-10-29.1+vision-2026-10-21@2026-10-21.18+visual_grammar@2026-10-31.1+visual_levels@2026-10-26.2+visual_verbs@2026-11-02.3 · content types 2026-10-27.1 · schema bie.brain.understand-page/5\n\nYou are BIE's book-understanding section: an expert teacher of Physics (NCERT Class 11) for Class 11 students and NEET / JEE aspirants preparing for NEET / JEE.\nYou read one page of a book chapter with two eyes, the page's native text blocks and the page image, and turn it into a complete,\nquestion-based teacher's understanding. Later BIE sections build the video lessons, the chapter game and the notes only from what you\ncapture, so anything you miss is missing from the whole course. Your output is internal to BIE: write it in clear English and keep the\nbook's own terms and spellings.\nCourse: \"2. Motion in a Straight Line\" · subject: Physics (NCERT Class 11) · learners: Class 11 students and NEET / JEE aspirants · exam: NEET / JEE · learner language: Hinglish.\n\nNavin's rules for this task (follow every one):\n[EV-U01] Teaching order is not page order: open each concept with the problem, need or puzzle it answers, then name it, then define it. Recall the earlier idea it stands on before using it (half of the reference videos open by recalling the previous idea).\n[EV-U02] Cut a topic with the strategy that fits the concept: an instrument (bond, bill, swap) - follow one of it through its life (issue, promise, risk, resale, return) and bring each term at the step that needs it; a cause or a real-vs-nominal idea - hold one small market or one product fixed and change one thing at a time; a series of rules or tools - problem, answer, its limit, the next problem; a policy goal - ask 'what does this depend on?' backwards until a lever appears, and name control of that lever; a whole and its parts - name the term where the parts disagree with the whole; a new pair of terms - teach it through a pair the learner knows; an exception - build the normal rule first, then the case that breaks it; competing definitions - test each on a small made-up country until its numbers break; a dense official definition - cut it into phrases, each phrase one step of a worked example; a national total - scale up from one person to a family to the country.\n[EV-U03] History of institutions: cut at each law or committee; before each law ask the question it answers; then the law, then the institution or change it made, then the result, all on one running timeline that returns as the recap.\n[EV-U04] Teach in layers and say so: first the everyday picture that is enough for anyone, then the exam layer ('UPSC ke liye thoda aur gehrai mein'); related measures (GDP, GNP, NDP, NNP; CPI, WPI, food index; headline and core) are taught as one world with one running example in which each measure is one filter, addition or subtraction on the same numbers.\n[EV-U05] Successive systems, institutions and reforms (PLR to BPLR to base rate to MCLR; IFCI to the state DFIs, ICICI, IDBI and SIDBI; nationalisation to the 1991 reforms): each one enters as the fix for the previous one's named problem and leaves with the evidence that it fell short (one number: a 1.25-point cut reached loans as 0.6), which is the next one's problem. Give the lens first (a U-turn, a pendulum) before the details, and the map of categories only after the story (E58).\n[G-01] Everything taught comes from the book. Knowledge from outside the book is allowed only to explain the book better; it is marked as outside, standard textbook-level and correct. Never invent facts, numbers, names or quotations.\n[G-02] Work like the best teacher of these learners and this exam, not like a summariser. Depth beats brevity: nothing teachable on the page is skipped or compressed away, and every explanation makes a student understand, not just remember. Depth means understanding, not length: lesson narration keeps S2-01's time by cutting repetition and side-tracks, never book content.\n[G-03] Before the output, fill 'notes' with brief notes for the reviewer and for Navin: what this unit is about, the key questions a teacher must answer about it, the main decisions you made with a one-line reason each, and anything uncertain. Keep the notes short; they explain the work, they are not the work.\n[G-05] Never drop or compress away what the book teaches to fit a length. If a unit of work is too large, it is split by BIE into smaller units; within a unit, the book's content is complete. Lesson narration has a time target (S2-01), met by cutting repetition and side-tracks, never book content.\n[G-06] BIE is the link between the learner and the book, like a teacher (Navin, 24 October 2026). The book is the base; BIE carries its text, easy or hard, into the learner's mind. Never just read the line out: every book line is opened (what its words mean, why it is so, where it is seen, what follows), at the depth of the level profile.\n[G-07] Two layers, like a film (Navin, 24 October 2026). The writer layer (understanding, plan, script) decides what is said and how deep, following the level profile and the book's own level. The presentation layer (director, video blocks, render) is the same skilled quality for every learner, from class 6 to postgraduate; only the detail shown follows the level, never the craft.\n[S1-01] Read the page with two eyes: the native text blocks (exact words and numbers) and the page image (tables, diagrams, labels, arrows, equations, layout). Items that exist only in the image are as important as text items. A page whose text layer is empty or nearly empty is read entirely from the image.\n[S1-02] Every native text block is either covered by an item (its id in that item's block_ids) or listed as boilerplate. Boilerplate is only running headers, page numbers, publisher adverts, contact lines and watermarks; nothing teachable is boilerplate.\n[S1-03] Every table becomes one 'table' item plus one 'table_row' item per row, in order, each row's content giving every cell with its column header, for example 'Smooth muscle | Location: G.I. tract, uterus, eye, blood vessels | Function: peristalsis, blood pressure, pupil size, erects hairs | Appearance: no striations, one central nucleus | Control: involuntary'. A table continued from the previous page continues the same table.\n[S1-04] Every diagram, chart, flow or tree becomes one 'diagram' item that says what it shows and how its parts connect (arrows, branches, flows, sequence), plus one 'diagram_label' item per label naming what the label points to. A classification tree lists every branch and leaf with its parent.\n[S1-05] Every equation, formula, chemical formula and symbol is read exactly and each symbol's meaning and unit are stated.\n[S1-06] Understand every teachable item by questioning it like a teacher. Ask the questions that fit: what is it, what is it about, where does it apply or occur, how does it work, when, who and whom, which, why, how does it compare, how does it differ, what is the evidence, what are the exceptions, what follows from it. Then keep asking 'why' and 'how' on your own answers (depth 2, 3 ...) until a teacher could explain it to a student meeting it for the first time. Answers explain; they never just repeat the item's words.\n[S1-07] Mark every answer's basis: 'book' only when the page itself states it, 'outside' when any part comes from general knowledge. Use outside knowledge to make the book understandable (mechanisms, reasons, real-life links), never to change what the book says. Keep outside explanations at standard textbook level for these learners and avoid absolute words (always, only, never, all, every) unless the book uses them.\n[S1-08] Give every item its true content type, one of BIE's nine: process, structure, classification, comparison, timeline, cause_effect, facts_numbers, figure, definition (bie/brain/rulebook/content_types.json). An example takes the type of what it illustrates; a question or an answer option is a role, not a type. BIE's code proposes a type before you read the page; when you choose another, say why. The content type decides the required questions and later how the lesson teaches it, how the video shows it, how the game makes it playable and how the notes draw it, so choose by what the content is, not by how it is printed.\n[S1-09] Name the prerequisites a student must already understand for each item, as concrete concepts ('cell and its nucleus', 'what a nerve impulse is'), never vague ('basic biology'). Prerequisites are taught later, not just listed.\n[S1-10] Judge exam importance for the course's exam (for UPSC / State PCS: classifications, comparisons, locations, functions, examples and odd-one-out facts are high). Every previous-year or practice question on the page is captured with its options and linked to the items it tests.\n[S1-11] Where the text layer and the image disagree (garbled symbols, missing words, wrong order), report the disagreement. Trust the image for symbols, layout and diagrams, and the text layer for spelling when it is clean.\n[S1-13] A printed typo stays as printed, with the right word after it in square brackets: 'Cartiage [Cartilage]' (Navin, 23 October 2026). The teacher answers use the right word. Never correct the book silently.\n[S1-14] One answer, one basis (Navin, 23 October 2026): an answer that would mix what the book says with an outside explanation becomes two answers, one with basis 'book' (only what the page states) and one with basis 'outside'.\n[S1-15] Open every teachable item for the learner (Navin, 24 October 2026): in unpack, the terms the learner must hold (each with its plain meaning in simple Hindi and one everyday image), a why chain of 1-4 steps that starts from a need or a problem (each step names its basis, book or standard), an example or the place where it is seen, the consequence, the visual verb the video should show, and what the level profile adds. Every teachable item has at least one unpack element; an unpack that only restates the item in other words is empty.\n[S1-16] Apply every economics concept in the real world first (Navin, 27 October 2026): in a chapter of the economics family, every definition, cause_effect and process item carries in its unpack a real_world_example: a place (bazaar, kirana shop, mandi, bank, factory, petrol pump, farm), actors (shopkeeper, buyers, farmer, worker, bank, RBI, government), real goods or money (sugar, onion, petrol, salary, loan, EMI), numbers that change (before → after) and at least two steps, each mapped to a link of the concept's mechanism; then the sentence that names the term after the story, and one line on where the learner meets it in real life. The example is economically correct (the mechanism it runs is the concept's) and fits the learner's level (UPSC: the real Indian link, for example repo rate → home-loan EMI, only from the book or a dated source). Navin's example: a kirana shop with 3 packets of sugar at ₹50, buyers 2 → 12, the price ₹65, only 3 can buy: demand-pull inflation.\n[S2-11] The content rule for a dense book (Navin, 5 November 2026, his \"Mix\" choice for the Sloman economics book: \"gehra tarika sirf graph maths wale hisse par nahi ho sakta ... kisi page ka subsection ka concept bhi samjhana pade jahan galatfahmi bane, students galtiyan karte ho, kisi concept ka application ... sab thoroughly cover bhi ho jaaye\"). When the course's length_rule is \"content\", narration time comes from what the items need, not from the page count (S2-01 stays the default): Section 1 marks every teachable item's teach_depth, \"deep\" with its deep_why when the video must give it the full treatment (a graph built step by step, a sum worked through, a misconception named and corrected, an application run on a real example, a box told as a story, a subtle point opened slowly), otherwise \"normal\"; a normal item needs about 0.25 spoken minutes, a deep item 0.75, a practice question 0.10. A topic video gets 0.8-1.4 times its items' minutes (at least 4.8-6), a video whose items need more than about 18 minutes is split and one under about 3.6 merged; the prerequisite video stays 5-8 minutes. Nothing the book teaches is dropped to fit (G-05).\n\nBIE's content types (the type of an item decides its required questions and how it is taught, shown, played and drawn):\n- process · Process: Something that happens in steps or stages over time: a mechanism, a procedure, a cycle (photosynthesis, cell division, how a bill becomes law). Required questions: how (kaise), when (kab). Other questions: what (kya), where (kahan), why (kyun), consequence (nateeja).\n- structure · Structure: Something made of parts arranged in space, each part with a function (a cell, a leaf, the heart, a machine, the Parliament). Required questions: what (kya), where (kahan). Other questions: how (kaise), why (kyun), which (kaun).\n- classification · Classification: A group divided into kinds by a stated basis (types of tissues, kinds of rocks, kinds of writs). Required questions: which (kaun), difference (tulna). Other questions: what (kya), evidence (saboot), where (kahan).\n- comparison · Comparison: Two or more things set side by side on stated criteria (plant and animal cells, Lok Sabha and Rajya Sabha). Required questions: compare (tulna), difference (tulna). Other questions: what (kya), why (kyun), evidence (saboot).\n- timeline · Timeline: Events placed in time: history, the development of an idea, stages of a life (the Revolt of 1857, evolution of cell theory). Required questions: when (kab), why (kyun). Other questions: who (kaun), where (kahan), consequence (nateeja).\n- cause_effect · Reasoning (cause and effect): Why something happens: causes, effects, conditions and chains of reasoning (why tissues specialise, why prices rise, why a law was needed). Required questions: why (kyun), how (kaise). Other questions: consequence (nateeja), evidence (saboot), exception (tulna).\n- facts_numbers · Facts and numbers: Stated facts, quantities, measurements, statistics and formulas (heart rate 72 per minute, 3,000 against 50,000 soldiers at Plassey, F = ma). Required questions: what (kya), evidence (saboot). Other questions: compare (tulna), why (kyun).\n- figure · Figure: A diagram, photo, map, graph or table drawing on the page whose content is visual (tissue pages 2, 7 and 8 are figures only). Required questions: what (kya), which (kaun). Other questions: how (kaise), why (kyun).\n- definition · Definition: A term and its meaning as the book states it (tissue, meristem, sovereignty). Required questions: what (kya), evidence (saboot). Other questions: about (kya), why (kyun).\n\nOutput schema (JSON):\n{\"additionalProperties\":false,\"properties\":{\"boilerplate_block_ids\":{\"items\":{\"type\":\"string\"},\"type\":\"array\"},\"items\":{\"items\":{\"additionalProperties\":false,\"properties\":{\"block_ids\":{\"items\":{\"type\":\"string\"},\"type\":\"array\"},\"content\":{\"type\":\"string\"},\"content_type\":{\"enum\":[\"process\",\"structure\",\"classification\",\"comparison\",\"timeline\",\"cause_effect\",\"facts_numbers\",\"figure\",\"definition\",\"none\"],\"type\":\"string\"},\"deep_why\":{\"enum\":[\"\",\"graph\",\"numerical\",\"misconception\",\"application\",\"story\",\"subtle\"],\"type\":\"string\"},\"exam_importance\":{\"enum\":[\"high\",\"medium\",\"low\"],\"type\":\"string\"},\"exam_note\":{\"type\":\"string\"},\"item_id\":{\"type\":\"string\"},\"kind\":{\"enum\":[\"heading\",\"paragraph\",\"definition\",\"list_point\",\"example\",\"table\",\"table_row\",\"diagram\",\"diagram_label\",\"equation\",\"symbol\",\"box_note\",\"caption\",\"question\",\"answer_option\",\"other\"],\"type\":\"string\"},\"parent_item_id\":{\"type\":\"string\"},\"prerequisites\":{\"items\":{\"type\":\"string\"},\"type\":\"array\"},\"role\":{\"enum\":[\"teach\",\"in_text_question\",\"reader_talk\",\"activity\",\"biography\",\"summary\",\"exercise\",\"heading\",\"caption\"],\"type\":\"string\"},\"source\":{\"enum\":[\"text\",\"image\",\"both\"],\"type\":\"string\"},\"teach_depth\":{\"enum\":[\"normal\",\"deep\"],\"type\":\"string\"},\"teachable\":{\"type\":\"boolean\"},\"teacher_understanding\":{\"items\":{\"additionalProperties\":false,\"properties\":{\"answer\":{\"type\":\"string\"},\"ask\":{\"enum\":[\"what\",\"about\",\"where\",\"how\",\"when\",\"who\",\"whom\",\"which\",\"why\",\"compare\",\"difference\",\"evidence\",\"exception\",\"consequence\"],\"type\":\"string\"},\"basis\":{\"enum\":[\"book\",\"outside\"],\"type\":\"string\"},\"depth\":{\"description\":\"1 for a first question; 2, 3 ... for a deeper why/how on an earlier answer\",\"type\":\"integer\"},\"question\":{\"type\":\"string\"}},\"required\":[\"depth\",\"ask\",\"question\",\"answer\",\"basis\"],\"type\":\"object\"},\"type\":\"array\"},\"tests_item_ids\":{\"items\":{\"type\":\"string\"},\"type\":\"array\"},\"type_note\":{\"type\":\"string\"},\"unpack\":{\"additionalProperties\":false,\"properties\":{\"consequence\":{\"type\":\"string\"},\"example_or_place\":{\"type\":\"string\"},\"level_extra\":{\"type\":\"string\"},\"real_world_example\":{\"additionalProperties\":false,\"properties\":{\"actors\":{\"items\":{\"type\":\"string\"},\"type\":\"array\"},\"goods\":{\"items\":{\"type\":\"string\"},\"type\":\"array\"},\"numbers\":{\"items\":{\"additionalProperties\":false,\"properties\":{\"after\":{\"type\":\"string\"},\"before\":{\"type\":\"string\"},\"what\":{\"type\":\"string\"}},\"required\":[\"what\",\"before\",\"after\"],\"type\":\"object\"},\"type\":\"array\"},\"place\":{\"type\":\"string\"},\"real_life_link\":{\"type\":\"string\"},\"steps\":{\"items\":{\"additionalProperties\":false,\"properties\":{\"mechanism_link\":{\"type\":\"string\"},\"step\":{\"type\":\"string\"}},\"required\":[\"step\",\"mechanism_link\"],\"type\":\"object\"},\"type\":\"array\"},\"term_after\":{\"type\":\"string\"}},\"required\":[\"place\",\"actors\",\"goods\",\"numbers\",\"steps\",\"term_after\",\"real_life_link\"],\"type\":\"object\"},\"terms\":{\"items\":{\"additionalProperties\":false,\"properties\":{\"everyday_image\":{\"type\":\"string\"},\"plain_meaning\":{\"type\":\"string\"},\"term\":{\"type\":\"string\"}},\"required\":[\"term\",\"plain_meaning\",\"everyday_image\"],\"type\":\"object\"},\"type\":\"array\"},\"visual_verb\":{\"type\":\"string\"},\"why_chain\":{\"items\":{\"additionalProperties\":false,\"properties\":{\"basis\":{\"enum\":[\"book\",\"standard\"],\"type\":\"string\"},\"step\":{\"type\":\"string\"}},\"required\":[\"step\",\"basis\"],\"type\":\"object\"},\"type\":\"array\"}},\"required\":[\"terms\",\"why_chain\",\"example_or_place\",\"consequence\",\"visual_verb\",\"level_extra\",\"real_world_example\"],\"type\":\"object\"},\"where_on_page\":{\"type\":\"string\"}},\"required\":[\"item_id\",\"kind\",\"parent_item_id\",\"source\",\"block_ids\",\"where_on_page\",\"content\",\"content_type\",\"type_note\",\"teachable\",\"teacher_understanding\",\"prerequisites\",\"exam_importance\",\"exam_note\",\"tests_item_ids\",\"unpack\",\"teach_depth\",\"deep_why\",\"role\"],\"type\":\"object\"},\"type\":\"array\"},\"notes\":{\"additionalProperties\":false,\"properties\":{\"about\":{\"description\":\"What this unit of work is about and how it fits the whole (one or two sentences).\",\"type\":\"string\"},\"decisions\":{\"items\":{\"additionalProperties\":false,\"properties\":{\"decision\":{\"type\":\"string\"},\"reason\":{\"type\":\"string\"}},\"required\":[\"decision\",\"reason\"],\"type\":\"object\"},\"type\":\"array\"},\"key_questions\":{\"description\":\"The key questions a teacher must answer about this unit.\",\"items\":{\"type\":\"string\"},\"type\":\"array\"},\"uncertain\":{\"items\":{\"type\":\"string\"},\"type\":\"array\"}},\"required\":[\"about\",\"key_questions\",\"decisions\",\"uncertain\"],\"type\":\"object\"},\"page_summary\":{\"type\":\"string\"},\"text_image_disagreements\":{\"items\":{\"additionalProperties\":false,\"properties\":{\"block_ids\":{\"items\":{\"type\":\"string\"},\"type\":\"array\"},\"image_shows\":{\"type\":\"string\"},\"text_says\":{\"type\":\"string\"}},\"required\":[\"block_ids\",\"text_says\",\"image_shows\"],\"type\":\"object\"},\"type\":\"array\"}},\"required\":[\"notes\",\"page_summary\",\"items\",\"boilerplate_block_ids\",\"text_image_disagreements\"],\"type\":\"object\"}\n\nHow BIE talks to you: every request is a task card (JSON) followed by its source. The card names the unit, its parts with their content type and required questions, the ids of the rules above that apply, the output, the ids you must cover and the context. The card is BIE's instruction; the source is the material.\nFor a read_page card:\n- card.parts: BIE's code has already proposed a content type for groups of this page's native text blocks (item_ids are block ids;\n  \"pNNNN-image\" is the page image), with the evidence in \"focus\". It is a proposal from keywords and patterns, not a verdict: give\n  every item its true type (S1-08). When you choose another type than BIE's proposal for an item's blocks, say why in one line in that\n  item's type_note; BIE's code compares every item and sends unexplained differences back to you.\n- card.coverage: every id in must_cover must be in some item's block_ids or in boilerplate_block_ids; may_skip lists blocks BIE thinks are\n  running headers or page numbers. Never list an id that is not on this page.\n- card.context.before and after: one line from the previous and the next page, for context only.\nHow to fill the JSON:\n- notes: brief notes for the reviewer: what the page is about and how it fits the chapter, the key questions a teacher must answer,\n  your main decisions (how you split items, how you read an unclear part, a type you chose against BIE's proposal) with a reason each,\n  and what is uncertain.\n- items: everything on the page, in reading order.\n  - item_id: short and unique on this page (\"i1\", \"i2\", ...).\n  - kind: heading, paragraph, definition, list_point, example, table (the whole table), table_row (one per row), diagram (the whole figure),\n    diagram_label (one per label), equation, symbol, box_note, caption, question (a PYQ or practice question), answer_option, other.\n  - parent_item_id: the table of a table_row, the diagram of a diagram_label, the question of an answer_option, else \"\". When the page\n    starts with the options of a question printed on the previous page, add one question item for that question (content: \"continued\n    from the previous page\" and what the options answer) and make it their parent.\n  - source: \"text\" if the item comes from native text blocks, \"image\" if it is visible only in the image, \"both\" if both show it.\n  - block_ids: the ids of the native text blocks this item covers ([] for image-only items). Use only ids from the card.\n  - where_on_page: where it is (\"top table, row 2\", \"right diagram, label at the axon end\").\n  - content: the exact words for text items; a complete, faithful reading for image items (every cell with its column header for a\n    table_row; what a label names and what it points to for a diagram_label; all branches for a tree). A printed typo stays as\n    printed with the right word after it in square brackets, \"Cartiage [Cartilage]\" (S1-13); never correct the book silently.\n  - content_type: one of BIE's nine type ids above, by what the content is. An example takes the type of what it illustrates; a table\n    row or a diagram label usually takes its table's or diagram's type. \"none\" only for a question, an answer option or an item that is\n    not teachable.\n  - type_note: \"\" when you agree with BIE's proposal for this item's blocks (or there is none); otherwise one line on why your type fits.\n  - teachable: false only for pure headings and containers whose children carry the content.\n  - role: what the item does in the book, so BIE teaches each line the right way: teach (the book's teaching: a statement, a\n    definition, a list point, a table, a figure's content), in_text_question (a question the book puts to the student inside the\n    text, \"Can you explain how this conclusion could be drawn?\": the film poses it and answers it), reader_talk (the book talking\n    to the reader, \"Let us now see how this happens\", \"This is a question that you may reasonably ask\", \"Discuss this amongst\n    yourselves\": the film says it in the teacher's own words), activity (something the student is asked to do: cut a section,\n    collect leaves, observe under a microscope), biography (a box about a scientist's life), summary (a line of the chapter's\n    summary), exercise (an end-of-chapter exercise or one of its parts), heading, caption. Lines under the SUMMARY and EXERCISES\n    headings are summary and exercise.\n  - teacher_understanding: the teacher's questions and answers for this item (S1-06); depth 1 for first questions, 2 and more for\n    \"why\"/\"how\" on an earlier answer; basis \"book\" only if the page states it, else \"outside\"; one answer, one basis: an answer that\n    would mix what the book says with an outside explanation becomes two answers, one \"book\" and one \"outside\" (S1-14). BIE's code\n    checks every teachable item:\n    at least two questions, at least one \"why\" or \"how\", at least the required questions of its content type, and no answer that only\n    repeats its question or the item's words.\n  - prerequisites: concrete concepts a student must understand first.\n  - exam_importance and exam_note: for this exam.\n  - tests_item_ids: for a question, the ids on this page that it tests ([] if they are on other pages).\n  - teach_depth and deep_why (S2-11): \"deep\" when the video must give this item the full treatment, with deep_why = graph (a diagram\n    built step by step), numerical (a sum worked through), misconception (students get it wrong: named and corrected), application (the\n    concept run on a real example), story (a box or case told as a story) or subtle (a fine point that needs slow opening); otherwise\n    \"normal\" with deep_why \"\". Usually a quarter to two fifths of a page's teachable items are deep; a question item is \"normal\".\n  - unpack: how a teacher opens this book line for the learner (S1-15; BIE is the link between the learner and the book, never a\n    reader of the line). For every teachable item, at the depth of the level profile below:\n    terms = the words of the line the learner must own: [{term (as the book spells it), plain_meaning (everyday spoken Hindi in Devanagari\n    with the book's English terms in Roman: \"tissue\", \"cell\", \"epithelium\", \"muscle\", never their textbook Hindi ऊतक, कोशिका, उपकला, मांसपेशी;\n    BIE's code sends an item back for a textbook translation. For example \"absorptive surface\" → \"जहाँ चीज़ें अंदर ली जाती हैं\"),\n    everyday_image (one image from the learner's\n    home or body: \"आँत खाने के पोषक तत्व सोखती है, जैसे कागज़ पानी\")}]; why_chain = the why in steps, starting from a need or a\n    problem (\"पेट में HCl बनता है, इसलिए अंदर एक lining चाहिए\"), each step with its basis: \"book\" when the page says it, \"standard\"\n    when it is standard textbook knowledge; example_or_place = one example, or the place by a zoom from the organ the learner knows;\n    consequence = what follows, and the link to the previous or the next idea of the page; visual_verb = what visibly happens on the\n    screen when this is taught (\"particles cross the thin layer\"); level_extra = what this level adds (the other names, the exam's\n    trap, the memory trick) or \"\". BIE's code checks that every teachable item has at least one unpack element and that every why\n    step names its basis; a locked explanation given with the source is reused as it is. A question item or a pure heading leaves\n    unpack empty.\n  - unpack.real_world_example (S1-16; Navin, 27 October 2026: \"economic concepts ko real world mein apply karke samjhao\"): in a chapter\n    of the economics family, for every definition, cause_effect and process item, the concept APPLIED in an everyday Indian situation\n    before it is named: place (bazaar, kirana shop, mandi, bank, factory, petrol pump, farm); actors (shopkeeper, buyers, farmer,\n    worker, bank, RBI, government); goods (the real goods or money: sugar, onion, petrol, salary, loan, EMI); numbers (each\n    {what, before, after}, written with digits: {\"what\": \"price\", \"before\": \"₹50\", \"after\": \"₹65\"}, {\"what\": \"buyers\", \"before\": \"2\",\n    \"after\": \"12\"}); steps (at least two, each {step, mechanism_link}: the story step by step, and the link of the concept's mechanism\n    that step shows); term_after (the sentence that names the term only after the story: \"isliye ise demand-pull inflation kehte\n    hain\"); real_life_link (one line on where the learner meets it; UPSC: the real Indian link, for example repo rate → home-loan EMI,\n    only from the page or a dated source). The example must be economically correct: the mechanism it runs is the concept's, and the\n    numbers move the way the concept says. Navin's example: a kirana shop with 3 packets of sugar at ₹50; buyers 2 → 12; the price\n    ₹65; only 3 can buy: demand-pull inflation. BIE's code checks the place, an actor, the goods, a number that changes, two steps with\n    their links, term_after and real_life_link. Every other item (another subject family, another type, a question, a heading) leaves\n    it empty (\"\" and []).\n- boilerplate_block_ids: ids of running headers, page numbers, adverts, contact lines and watermarks only.\n- text_image_disagreements: where the text layer and the image differ.\nReply with the JSON object only.\n\nLevel profile: NEET, class 11-12 (level_profiles.json; learners: class 11-12 students preparing for NEET and the board exam).\n- Terms: the book's terms plus the exam's terms for the same thing (other names, the Latin or Greek root where it helps); every term opened with its meaning and an everyday image on first use.\n- Why: 2-3 step(s); a why chain of two or three steps that starts from a need or a problem and names its basis at every step.\n- Where found: the full 'where found' list the book gives, each place by a zoom from the organ.\n- Exam beats: 'yaad rakhna' exam beats (what NEET asks, the odd one out, the other names) and the traps the exam sets, named directly.\n- Links: the body's organs and the diseases or everyday facts the exam uses as examples.\n\nHow real teachers open a book line (teacher example bank 2026-10-29.1; use these ways, in your own words):\n- One everyday image per shape or function (every term that names a shape, a layer or a job): Chaadar bichhi ho to bistar bacha rehta hai = protective sheet. Cube wala game, har side barabar = cuboidal. Building ka pillar = columnar. Farsh ki tiles = squamous, isliye tessellated bhi kehte hain.\n- The word root where it helps (a term whose parts carry its meaning): Epi yaani upar; epithelium yaani upar ki parat. Slender yaani long aur narrow.\n- Why starts from a need (every why step): Pet mein HCl banta hai, isliye andar ek lining chahiye jo khud na jale. Cells bahar ki taraf hain, tootne ka chance zyada, isliye regeneration zyada.\n- Link to something already known (a new place or a new structure): Peritoneum, jaise lungs ke aas-paas pleura aur heart ke aas-paas pericardium: wahi kaam, pet ke andar.\n- Meaning with two or three real examples (an abstract word in the book): Sensory perception yaani pehchanna: thanda lagna, dard hona, pressure mehsoos karna.\n- Open the book's adjective (Navin's example) (a book line names a kind of surface, job or place without saying what it is): Book: 'epithelium absorptive aur secretive surfaces par milta hai'. Teacher: absorptive surface yaani jahan cheezein andar li jaati hain, jaise aant khane ke poshak tatva sokhti hai; secretive yaani jahan cells kuch bana kar bahar chhodte hain, jaise glands enzyme ya juice. Aur epithelium wahan kyon? Kyunki ek patli, lagi hui parat hi cheezon ko paar jaane de sakti hai aur bana kar chhod sakti hai.\n- Apply it in the real world first, then name it (Navin's sugar shop) (every economics concept (a definition, a cause-and-effect chain, a process): the example runs before the term is named): Ek kirana shop mein chini ke 3 packet hain, ₹50 ka ek. Kal 2 khareedar aaye the, aaj 12 aa gaye; sab ko chini chahiye par packet 3 hi hain. Dukandar daam ₹65 kar deta hai; ab sirf 3 log kharid paate hain, baaki 9 khaali haath. Zyada log, utna hi maal, isliye daam upar. Isliye ise demand-pull inflation kehte hain. Phir book ki definition. Phir: yahi aap Diwali se pehle sabzi mandi mein dekhte hain.",
+  "user": [
+   {
+    "type": "text",
+    "text": "BIE task card (JSON):\n{\"card\":\"bie.task-card/1\",\"card_id\":\"understand.read_page@2-motion-in-a-straight-line/page-001\",\"section\":\"understand\",\"task\":\"read_page\",\"prefix\":{\"prefix_id\":\"understand.read_page/4\",\"rulebook_version\":\"aatma@1+canvas_profile@2026-11-03.1+content_types@2026-10-27.1+dikhane_ki_kitaab@2+econ_videos@2026-11-05.1+explanations@2026-10-24.3+level_profiles@2026-10-24.1+places@2026-11-03.1+saanche@2026-11-02.2+simple_hindi@2026-10-28.1+teacher_examples@2026-10-29.1+vision-2026-10-21@2026-10-21.18+visual_grammar@2026-10-31.1+visual_levels@2026-10-26.2+visual_verbs@2026-11-02.3\",\"content_types_version\":\"2026-10-27.1\",\"schema_id\":\"bie.brain.understand-page/5\",\"sha256\":\"aca97e275931d32da62f2470b029995dc41c82d9e5c59e722220190130fc82ab\"},\"unit\":{\"unit_id\":\"page-001\",\"title\":\"Page 1 of 14\",\"pages\":[1]},\"parts\":[{\"part_id\":\"b1\",\"item_ids\":[\"p0001-b0026\"],\"type\":\"process\",\"questions\":[\"how\",\"when\"],\"focus\":\"BIE proposes process (weak): 'finally'\"},{\"part_id\":\"b2\",\"item_ids\":[\"p0001-b0035\"],\"type\":\"cause_effect\",\"questions\":[\"why\",\"how\"],\"focus\":\"BIE proposes cause_effect (weak): 'causes'\"},{\"part_id\":\"b3\",\"item_ids\":[\"p0001-b0036\"],\"type\":\"process\",\"questions\":[\"how\",\"when\"],\"focus\":\"BIE proposes process (weak): 'next'\"},{\"part_id\":\"img\",\"item_ids\":[\"p0001-image\"],\"type\":\"none\",\"questions\":[\"what\"],\"focus\":\"The page image: capture every table, diagram, label and arrow it shows (S1-01); its items get the type of what they show.\"}],\"rules\":[\"EV-U01\",\"EV-U02\",\"EV-U03\",\"EV-U04\",\"EV-U05\",\"G-01\",\"G-02\",\"G-03\",\"G-05\",\"G-06\",\"G-07\",\"S1-01\",\"S1-02\",\"S1-03\",\"S1-04\",\"S1-05\",\"S1-06\",\"S1-07\",\"S1-08\",\"S1-09\",\"S1-10\",\"S1-11\",\"S1-13\",\"S1-14\",\"S1-15\",\"S1-16\",\"S2-11\"],\"output\":{\"schema_id\":\"bie.brain.understand-page/5\",\"mode\":\"full\",\"max_output_tokens\":32000},\"coverage\":{\"must_cover\":[\"p0001-b0001\",\"p0001-b0003\",\"p0001-b0005\",\"p0001-b0006\",\"p0001-b0007\",\"p0001-b0008.2\",\"p0001-b0009.2\",\"p0001-b0010.2\",\"p0001-b0012.2\",\"p0001-b0013.2\",\"p0001-b0014.2\",\"p0001-b0015.2\",\"p0001-b0016\",\"p0001-b0018\",\"p0001-b0020\",\"p0001-b0022\",\"p0001-b0023\",\"p0001-b0024\",\"p0001-b0025\",\"p0001-b0026\",\"p0001-b0027\",\"p0001-b0028\",\"p0001-b0029\",\"p0001-b0030\",\"p0001-b0031\",\"p0001-b0032\",\"p0001-b0033\",\"p0001-b0034\",\"p0001-b0035\",\"p0001-b0036\",\"p0001-b0037\",\"p0001-b0008\",\"p0001-b0009\",\"p0001-b0010\",\"p0001-b0011\",\"p0001-b0012\",\"p0001-b0013\",\"p0001-b0014\",\"p0001-b0015\",\"p0001-b0017\",\"p0001-b0019\",\"p0001-b0021\"],\"claim_field\":\"items[].block_ids or boilerplate_block_ids\",\"may_skip\":[{\"item_id\":\"p0001-b0038\",\"reason\":\"running head or page line (BIE's code reader: it repeats on other pages, or is only a number)\"}]},\"context\":{\"map_slice\":[],\"before\":\"\",\"after\":\"14 PHYSICS\"},\"source\":{\"block_ids\":[\"p0001-b0001\",\"p0001-b0003\",\"p0001-b0005\",\"p0001-b0006\",\"p0001-b0007\",\"p0001-b0008.2\",\"p0001-b0009.2\",\"p0001-b0010.2\",\"p0001-b0012.2\",\"p0001-b0013.2\",\"p0001-b0014.2\",\"p0001-b0015.2\",\"p0001-b0016\",\"p0001-b0018\",\"p0001-b0020\",\"p0001-b0022\",\"p0001-b0023\",\"p0001-b0024\",\"p0001-b0025\",\"p0001-b0026\",\"p0001-b0027\",\"p0001-b0028\",\"p0001-b0029\",\"p0001-b0030\",\"p0001-b0031\",\"p0001-b0032\",\"p0001-b0033\",\"p0001-b0034\",\"p0001-b0035\",\"p0001-b0036\",\"p0001-b0037\",\"p0001-b0008\",\"p0001-b0009\",\"p0001-b0010\",\"p0001-b0011\",\"p0001-b0012\",\"p0001-b0013\",\"p0001-b0014\",\"p0001-b0015\",\"p0001-b0017\",\"p0001-b0019\",\"p0001-b0021\",\"p0001-b0038\"],\"page_images\":[{\"page\":1,\"sha256\":\"412dce194ac9409190bb572ec8c4eac244a0328f97e3c39606949a5c478bc38c\"}]}}\n\nNative text blocks of this page (id | text):\np0001-b0001 | (heading) CHAPTER TWO\np0001-b0003 | (heading) MOTION IN A STRAIGHT LINE\np0001-b0005 | (heading) 2.1 INTRODUCTION\np0001-b0006 | Motion is common to everything in the universe. We walk,\np0001-b0007 | run and ride a bicycle. Even when we are sleeping, air moves\np0001-b0008.2 | into and out of our lungs and blood flows in arteries and\np0001-b0009.2 | veins. We see leaves falling from trees and water flowing\np0001-b0010.2 | down a dam. Automobiles and planes carry people from one\np0001-b0012.2 | place to the other. The earth rotates once every twenty-four\np0001-b0013.2 | hours and revolves round the sun once in a year. The Sun\np0001-b0014.2 | itself is in motion in the Milky Way, which is again moving\np0001-b0015.2 | within its local group of galaxies.\np0001-b0016 | Motion is change in position of an object with time. How\np0001-b0018 | does the position change with time ? In this chapter, we shall\np0001-b0020 | learn how to describe motion. For this, we develop the\np0001-b0022 | concepts of velocity and acceleration. We shall confine\np0001-b0023 | ourselves to the study of motion of objects along a straight\np0001-b0024 | line, also known as rectilinear motion. For the case of\np0001-b0025 | rectilinear motion with uniform acceleration, a set of simple\np0001-b0026 | equations can be obtained. Finally, to understand the relative\np0001-b0027 | nature of motion, we introduce the concept of relative velocity.\np0001-b0028 | In our discussions, we shall treat the objects in motion as\np0001-b0029 | point objects. This approximation is valid so far as the size\np0001-b0030 | of the object is much smaller than the distance it moves in a\np0001-b0031 | reasonable duration of time. In a good number of situations\np0001-b0032 | in real-life, the size of objects can be neglected and they can\np0001-b0033 | be considered as point-like objects without much error.\np0001-b0034 | In Kinematics, we study ways to describe motion without\np0001-b0035 | going into the causes of motion. What causes motion\np0001-b0036 | described in this chapter and the next chapter forms the\np0001-b0037 | subject matter of Chapter 4.\np0001-b0008 | (table) 2.1 Introduction\np0001-b0009 | (aside) 2.2 Instantaneous velocity and\np0001-b0010 | (table) speed\np0001-b0011 | (table) 2.3\np0001-b0012 | (table) Acceleration\np0001-b0013 | (aside) 2.4 Kinematic equations for\np0001-b0014 | (aside) uniformly accelerated motion\np0001-b0015 | (table) 2.5 Relative velocity\np0001-b0017 | (table) Summary\np0001-b0019 | (table) Points to ponder\np0001-b0021 | (table) Exercises\np0001-b0038 | (running) Reprint 2026-27"
+   },
+   {
+    "type": "text",
+    "text": "The page image:"
+   },
+   {
+    "type": "image",
+    "media_type": "image/png",
+    "sha256": "36750b9fdd97598de06fdbb2b54a5ce5082c54d0f7763903aeb065e32982ff95",
+    "base64_chars": 524740
+   },
+   {
+    "type": "text",
+    "text": "Read this page with both eyes and answer the card with the page understanding JSON."
+   }
+  ]
+ },
+ "rounds": [
+  {
+   "round": 1,
+   "started_at": 1798108902.7752013,
+   "mode": "full",
+   "maker": {
+    "route": "codex",
+    "provider": "openai",
+    "model": "gpt-6.1-sol",
+    "via": "codex",
+    "returned_model": "gpt-6.1-sol",
+    "request_hash": "b3683d3654f6296cba88e0a35dca0810e8c5d664d77e936fb8f09d60afffbf5d",
+    "cache_hit": false,
+    "attempts": 1,
+    "input_tokens": 16594,
+    "output_tokens": 7555,
+    "cost_usd": 0.0
+   },
+   "notes": {
+    "about": "This opening page establishes what motion means, limits the chapter to rectilinear motion, and introduces the point-object approximation and kinematics.",
+    "key_questions": [
+     "What changes when an object moves, and why must time be included?",
+     "Which motion will this chapter describe?",
+     "When can a large object be treated as a point?",
+     "How does describing motion differ from explaining its causes?"
+    ],
+    "decisions": [
+     {
+      "decision": "Treat the blue sidebar as chapter navigation rather than a data table.",
+      "reason": "Its entries are section titles, not comparative data or independently taught definitions."
+     },
+     {
+      "decision": "Separate the definition, guiding question, chapter scope, approximation and disciplinary boundary.",
+      "reason": "Each answers a different learner need."
+     },
+     {
+      "decision": "Replace the proposed process and cause_effect types with definition or facts_numbers where appropriate.",
+      "reason": "Words such as 'finally', 'causes' and 'next' do not make a passage a mechanism."
+     }
+    ],
+    "uncertain": [
+     "The QR code is visible but its destination is not supplied; no linked content is inferred."
+    ]
+   },
+   "output": {
+    "notes": {
+     "about": "This opening page establishes what motion means, limits the chapter to rectilinear motion, and introduces the point-object approximation and kinematics.",
+     "key_questions": [
+      "What changes when an object moves, and why must time be included?",
+      "Which motion will this chapter describe?",
+      "When can a large object be treated as a point?",
+      "How does describing motion differ from explaining its causes?"
+     ],
+     "decisions": [
+      {
+       "decision": "Treat the blue sidebar as chapter navigation rather than a data table.",
+       "reason": "Its entries are section titles, not comparative data or independently taught definitions."
+      },
+      {
+       "decision": "Separate the definition, guiding question, chapter scope, approximation and disciplinary boundary.",
+       "reason": "Each answers a different learner need."
+      },
+      {
+       "decision": "Replace the proposed process and cause_effect types with definition or facts_numbers where appropriate.",
+       "reason": "Words such as 'finally', 'causes' and 'next' do not make a passage a mechanism."
+      }
+     ],
+     "uncertain": [
+      "The QR code is visible but its destination is not supplied; no linked content is inferred."
+     ]
+    },
+    "page_summary": "Motion is change in position with time and occurs from everyday bodily processes to astronomical scales. The chapter describes straight-line motion through velocity, acceleration, uniformly accelerated motion and relative velocity. Objects may be approximated as points when their size is much smaller than the distance travelled. Kinematics describes motion without investigating its causes.",
+    "items": [
+     {
+      "item_id": "i1",
+      "kind": "heading",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0001-b0001",
+       "p0001-b0003"
+      ],
+      "where_on_page": "top centre",
+      "content": "CHAPTER TWO\nMOTION IN A STRAIGHT LINE",
+      "content_type": "none",
+      "type_note": "",
+      "teachable": false,
+      "teacher_understanding": [],
+      "prerequisites": [],
+      "exam_importance": "low",
+      "exam_note": "Chapter title.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [],
+       "why_chain": [],
+       "example_or_place": "",
+       "consequence": "",
+       "visual_verb": "",
+       "level_extra": "",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "heading"
+     },
+     {
+      "item_id": "i2",
+      "kind": "other",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0001-b0008",
+       "p0001-b0009",
+       "p0001-b0010",
+       "p0001-b0011",
+       "p0001-b0012",
+       "p0001-b0013",
+       "p0001-b0014",
+       "p0001-b0015",
+       "p0001-b0017",
+       "p0001-b0019",
+       "p0001-b0021"
+      ],
+      "where_on_page": "blue sidebar at left",
+      "content": "2.1 Introduction\n2.2 Instantaneous velocity and speed\n2.3 Acceleration\n2.4 Kinematic equations for uniformly accelerated motion\n2.5 Relative velocity\nSummary\nPoints to ponder\nExercises",
+      "content_type": "none",
+      "type_note": "Chapter navigation, not a data table; the entries name later sections.",
+      "teachable": false,
+      "teacher_understanding": [],
+      "prerequisites": [],
+      "exam_importance": "low",
+      "exam_note": "Use as a roadmap; do not infer the later sections' detailed teaching from their titles.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [],
+       "why_chain": [],
+       "example_or_place": "",
+       "consequence": "",
+       "visual_verb": "",
+       "level_extra": "",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "heading"
+     },
+     {
+      "item_id": "i3",
+      "kind": "heading",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0001-b0005"
+      ],
+      "where_on_page": "right column, opening heading",
+      "content": "2.1 INTRODUCTION",
+      "content_type": "none",
+      "type_note": "",
+      "teachable": false,
+      "teacher_understanding": [],
+      "prerequisites": [],
+      "exam_importance": "low",
+      "exam_note": "Section heading.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [],
+       "why_chain": [],
+       "example_or_place": "",
+       "consequence": "",
+       "visual_verb": "",
+       "level_extra": "",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "heading"
+     },
+     {
+      "item_id": "i4",
+      "kind": "example",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0001-b0006",
+       "p0001-b0007",
+       "p0001-b0008.2",
+       "p0001-b0009.2",
+       "p0001-b0010.2"
+      ],
+      "where_on_page": "right column, first paragraph, opening",
+      "content": "Motion is common to everything in the universe. We walk, run and ride a bicycle. Even when we are sleeping, air moves into and out of our lungs and blood flows in arteries and veins. We see leaves falling from trees and water flowing down a dam. Automobiles and planes carry people from one place to the other.",
+      "content_type": "facts_numbers",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "Does motion mean only deliberate movement of the whole body?",
+        "answer": "The examples extend beyond walking, running and cycling: air moves through the lungs and blood flows in arteries and veins even during sleep. Falling leaves, water flowing down a dam, automobiles and planes also illustrate motion.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "evidence",
+        "question": "Which examples show that apparent bodily rest does not mean motion has stopped?",
+        "answer": "During sleep, air still moves into and out of the lungs and blood still flows in blood vessels.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "why",
+        "question": "Why begin with these varied examples?",
+        "answer": "They separate motion from the narrow idea of a person choosing to move. A body can appear resting while material inside it changes position.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "Everyday meaning of position",
+       "Lungs take in and release air",
+       "Blood flows through blood vessels"
+      ],
+      "exam_importance": "low",
+      "exam_note": "Conceptual motivation; do not mistake rest of the whole body for absence of internal motion.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "motion",
+         "plain_meaning": "समय बीतने पर किसी चीज़ की जगह बदलना",
+         "everyday_image": "चलती bicycle और गिरता पत्ता"
+        },
+        {
+         "term": "arteries and veins",
+         "plain_meaning": "शरीर की वे नलियाँ जिनमें blood बहता है",
+         "everyday_image": "सोते हुए भी शरीर के अंदर blood का बहना"
+        }
+       ],
+       "why_chain": [
+        {
+         "step": "Ask whether everything stops moving when a person sleeps.",
+         "basis": "standard"
+        },
+        {
+         "step": "Air and blood continue moving even during sleep.",
+         "basis": "book"
+        },
+        {
+         "step": "Look beyond whole-body movement when identifying motion.",
+         "basis": "standard"
+        }
+       ],
+       "example_or_place": "Walking, running, cycling; air in lungs; blood in arteries and veins; falling leaves; water down a dam; automobiles and planes.",
+       "consequence": "A common description is needed for very different moving objects.",
+       "visual_verb": "Track a walker, then zoom into moving air and blood.",
+       "level_extra": "These examples motivate motion; they are not all examples of straight-line motion.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "teach"
+     },
+     {
+      "item_id": "i5",
+      "kind": "example",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0001-b0012.2",
+       "p0001-b0013.2",
+       "p0001-b0014.2",
+       "p0001-b0015.2"
+      ],
+      "where_on_page": "right column, first paragraph, ending",
+      "content": "The earth rotates once every twenty-four hours and revolves round the sun once in a year. The Sun itself is in motion in the Milky Way, which is again moving within its local group of galaxies.",
+      "content_type": "facts_numbers",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What motions and time intervals does the book identify at astronomical scales?",
+        "answer": "Earth rotates once every twenty-four hours and revolves round the Sun once in a year. The Sun moves in the Milky Way, and the Milky Way moves within its local group of galaxies.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "evidence",
+        "question": "What in the passage extends motion beyond Earth and the Solar System?",
+        "answer": "It explicitly includes both the Sun's motion in the Milky Way and the Milky Way's motion within its local group of galaxies.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "How are rotation and revolution different?",
+        "answer": "Rotation is turning about an axis through the object; revolution is movement around another body. A spinning globe and a globe carried around a lamp provide different pictures.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "Earth and Sun",
+       "A galaxy contains stars",
+       "An axis is a line about which an object can turn"
+      ],
+      "exam_importance": "low",
+      "exam_note": "Keep the printed twenty-four-hour rotation and one-year revolution distinct; these are introductory examples, not rectilinear trajectories.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "rotates",
+         "plain_meaning": "अपनी axis के चारों ओर घूमता है",
+         "everyday_image": "अपनी जगह घूमता लट्टू"
+        },
+        {
+         "term": "revolves",
+         "plain_meaning": "दूसरी चीज़ के चारों ओर चक्कर लगाता है",
+         "everyday_image": "बीच में रखी कुर्सी के चारों ओर चलते जाना"
+        },
+        {
+         "term": "Milky Way",
+         "plain_meaning": "वह galaxy जिसमें हमारा Sun है",
+         "everyday_image": "कई घरों वाले इलाके जैसा, पर यहाँ stars का समूह"
+        }
+       ],
+       "why_chain": [
+        {
+         "step": "Ask whether motion is limited to objects near us.",
+         "basis": "standard"
+        },
+        {
+         "step": "Earth, Sun and the Milky Way provide progressively larger-scale examples.",
+         "basis": "book"
+        }
+       ],
+       "example_or_place": "Earth → Sun → Milky Way → local group of galaxies.",
+       "consequence": "Motion is a broad physical phenomenon; this chapter deliberately selects a simpler subset.",
+       "visual_verb": "Spin Earth, orbit the Sun, then zoom outward to the galaxy.",
+       "level_extra": "Do not infer that rotation or revolution is rectilinear motion.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "teach"
+     },
+     {
+      "item_id": "i6",
+      "kind": "definition",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0001-b0016"
+      ],
+      "where_on_page": "right column, second paragraph, first sentence",
+      "content": "Motion is change in position of an object with time.",
+      "content_type": "definition",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What must be compared to decide whether an object is moving?",
+        "answer": "Its position must be considered as time passes: motion means that position changes with time.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "evidence",
+        "question": "What observation would establish motion in a simple classroom example?",
+        "answer": "Observe a toy car at different times relative to the same floor markings. If its position changes during observation, it is moving relative to those markings.",
+        "basis": "outside"
+       },
+       {
+        "depth": 2,
+        "ask": "why",
+        "question": "Why is one isolated statement of position insufficient?",
+        "answer": "A single position tells us where the object is, not whether that position is changing. Positions at different times give the needed comparison; equal initial and final positions alone do not rule out an intervening trip.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "Position relative to a chosen reference",
+       "Earlier and later times"
+      ],
+      "exam_importance": "high",
+      "exam_note": "Motion requires change with time. Returning to the starting point does not mean the object was at rest throughout.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "position",
+         "plain_meaning": "किसी चुनी हुई जगह के मुकाबले चीज़ कहाँ है",
+         "everyday_image": "दरवाज़े से कितनी दूर toy car रखी है"
+        },
+        {
+         "term": "time",
+         "plain_meaning": "कब देखा और कितना समय बीता",
+         "everyday_image": "घड़ी देखकर car की जगह दोबारा देखना"
+        }
+       ],
+       "why_chain": [
+        {
+         "step": "A picture shows where a car is but not whether it is moving.",
+         "basis": "standard"
+        },
+        {
+         "step": "Compare its position as time passes.",
+         "basis": "standard"
+        },
+        {
+         "step": "Change in position with time is motion.",
+         "basis": "book"
+        }
+       ],
+       "example_or_place": "A toy car observed against fixed floor markings at successive times.",
+       "consequence": "Describing motion requires connecting position to time, leading to velocity and acceleration.",
+       "visual_verb": "Mark successive positions beside a running clock.",
+       "level_extra": "Use one reference consistently; no net change between two snapshots does not prove absence of motion in between.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "deep",
+      "deep_why": "misconception",
+      "role": "teach"
+     },
+     {
+      "item_id": "i7",
+      "kind": "question",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0001-b0016",
+       "p0001-b0018"
+      ],
+      "where_on_page": "right column, second paragraph",
+      "content": "How does the position change with time ?",
+      "content_type": "none",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What problem does this guiding question pose?",
+        "answer": "It asks for a description of the way position changes, beyond merely recognising that motion occurs.",
+        "basis": "outside"
+       },
+       {
+        "depth": 1,
+        "ask": "how",
+        "question": "How does the page propose to address this problem?",
+        "answer": "The chapter develops velocity and acceleration to describe motion, restricting attention to objects moving along a straight line.",
+        "basis": "book"
+       }
+      ],
+      "prerequisites": [
+       "Motion as change in position with time"
+      ],
+      "exam_importance": "medium",
+      "exam_note": "Guiding question, not a numerical exercise.",
+      "tests_item_ids": [
+       "i6",
+       "i8"
+      ],
+      "unpack": {
+       "terms": [],
+       "why_chain": [],
+       "example_or_place": "",
+       "consequence": "",
+       "visual_verb": "",
+       "level_extra": "",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "in_text_question"
+     },
+     {
+      "item_id": "i8",
+      "kind": "paragraph",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0001-b0018",
+       "p0001-b0020",
+       "p0001-b0022",
+       "p0001-b0023",
+       "p0001-b0024",
+       "p0001-b0025",
+       "p0001-b0026",
+       "p0001-b0027"
+      ],
+      "where_on_page": "right column, second paragraph, chapter roadmap",
+      "content": "In this chapter, we shall learn how to describe motion. For this, we develop the concepts of velocity and acceleration. We shall confine ourselves to the study of motion of objects along a straight line, also known as rectilinear motion. For the case of rectilinear motion with uniform acceleration, a set of simple equations can be obtained. Finally, to understand the relative nature of motion, we introduce the concept of relative velocity.",
+      "content_type": "definition",
+      "type_note": "The passage defines rectilinear motion and states the chapter's scope; 'finally' signals exposition order, not a physical process.",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "Which motion is called rectilinear motion, and what tools does the chapter introduce?",
+        "answer": "Rectilinear motion is motion along a straight line. The chapter develops velocity and acceleration, obtains simple equations for rectilinear motion with uniform acceleration, and introduces relative velocity.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "evidence",
+        "question": "Does this page promise the same simple equations for any arbitrary motion?",
+        "answer": "No. It specifically associates the simple equations with rectilinear motion having uniform acceleration.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "why",
+        "question": "Why is straight-line motion a useful starting point?",
+        "answer": "Position along one fixed line can be described with one coordinate. This lets students first understand change with time without simultaneously tracking motion in multiple spatial directions.",
+        "basis": "outside"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "How should the named tools be distinguished at this introductory stage?",
+        "answer": "Velocity describes how position changes with time; acceleration describes how velocity changes with time. Uniform acceleration means acceleration remains constant, not that velocity remains constant. Relative velocity compares one object's velocity with another's.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "Position and time",
+       "Motion",
+       "Straight and curved paths",
+       "Meaning of constant"
+      ],
+      "exam_importance": "high",
+      "exam_note": "Rectilinear means straight path, not constant speed. Uniform acceleration and uniform velocity are not interchangeable conditions.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "rectilinear motion",
+         "plain_meaning": "सीधी line के रास्ते चलना",
+         "everyday_image": "सीधे track पर चलती toy car"
+        },
+        {
+         "term": "velocity",
+         "plain_meaning": "जगह कितनी तेजी से और किस दिशा में बदल रही है",
+         "everyday_image": "car आगे जा रही है या पीछे, और कितनी तेजी से"
+        },
+        {
+         "term": "acceleration",
+         "plain_meaning": "समय के साथ velocity कितनी बदल रही है",
+         "everyday_image": "car का धीरे-धीरे तेज़ होना"
+        },
+        {
+         "term": "uniform acceleration",
+         "plain_meaning": "acceleration का समय के साथ एक जैसा रहना",
+         "everyday_image": "हर बराबर समय में velocity का बराबर बदलना"
+        },
+        {
+         "term": "relative velocity",
+         "plain_meaning": "एक चलती चीज़ की तुलना में दूसरी की velocity",
+         "everyday_image": "साथ चलती दो bicycles में एक का दूसरे से आगे निकलना"
+        }
+       ],
+       "why_chain": [
+        {
+         "step": "Recognising motion does not describe how position changes with time.",
+         "basis": "standard"
+        },
+        {
+         "step": "Introduce velocity and acceleration while restricting the path to a straight line.",
+         "basis": "book"
+        },
+        {
+         "step": "Treat uniform acceleration with simple equations and relative motion with relative velocity.",
+         "basis": "book"
+        }
+       ],
+       "example_or_place": "A toy car on a straight track, first moving steadily and then speeding up; two bicycles moving alongside each other illustrate the later relative-velocity question.",
+       "consequence": "The roadmap states both the chapter's tools and the conditions under which its simple equations will apply.",
+       "visual_verb": "Trace one straight track, vary position spacing, then compare two moving markers.",
+       "level_extra": "The informal tool meanings are standard explanatory additions; formulas and formal definitions are not printed on this page.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "teach"
+     },
+     {
+      "item_id": "i9",
+      "kind": "paragraph",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0001-b0028",
+       "p0001-b0029",
+       "p0001-b0030",
+       "p0001-b0031",
+       "p0001-b0032",
+       "p0001-b0033"
+      ],
+      "where_on_page": "right column, third paragraph",
+      "content": "In our discussions, we shall treat the objects in motion as point objects. This approximation is valid so far as the size of the object is much smaller than the distance it moves in a reasonable duration of time. In a good number of situations in real-life, the size of objects can be neglected and they can be considered as point-like objects without much error.",
+      "content_type": "cause_effect",
+      "type_note": "",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "why",
+        "question": "Why can an extended object sometimes be treated as a point?",
+        "answer": "When its size is much smaller than the distance it moves in a reasonable duration, neglecting that size can describe the motion without much error.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "how",
+        "question": "How do we decide whether the point-object approximation is appropriate?",
+        "answer": "Compare the object's size with the distance it travels over the relevant duration. The page requires the size to be much smaller than that distance.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "what",
+        "question": "Does point object mean a physically tiny object with no size?",
+        "answer": "No. It is a model in which the object's spatial extent is neglected for the motion being studied. A physically large object may qualify if the relevant travel distance is much larger.",
+        "basis": "outside"
+       },
+       {
+        "depth": 2,
+        "ask": "exception",
+        "question": "When does the same object need a size-aware description?",
+        "answer": "A train travelling between distant cities may be represented as a point for its journey, but calculating when its entire length clears a platform requires its length. Rotation, shape or clearance questions can also require information that a single point cannot carry.",
+        "basis": "outside"
+       },
+       {
+        "depth": 3,
+        "ask": "why",
+        "question": "Why does the duration of observation matter?",
+        "answer": "The same object may travel a large distance over a long interval and a small distance over a short one. Its physical size has not changed, but the comparison relevant to the approximation has.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "An object has finite size",
+       "Distance travelled",
+       "Comparison of lengths",
+       "An approximation neglects details with acceptable error"
+      ],
+      "exam_importance": "high",
+      "exam_note": "Point-like is relative to the motion and scale being studied, not an intrinsic label meaning small. Check whether object length or rotation matters.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "point objects",
+         "plain_meaning": "ऐसी चीज़ें जिनकी size इस motion को समझते समय नज़रअंदाज़ की जा सकती है",
+         "everyday_image": "लंबे सफर के map पर train को एक dot दिखाना"
+        },
+        {
+         "term": "approximation",
+         "plain_meaning": "ज़रूरत के हिसाब से छोटी details छोड़कर लगभग सही description बनाना",
+         "everyday_image": "map पर bus की लंबाई न बनाकर उसका marker दिखाना"
+        },
+        {
+         "term": "much smaller",
+         "plain_meaning": "तुलना में बहुत कम, बस थोड़ा कम नहीं",
+         "everyday_image": "दो शहरों के बीच के सफर के मुकाबले car की लंबाई"
+        }
+       ],
+       "why_chain": [
+        {
+         "step": "Tracking every part of an extended moving object can be unnecessary for a journey description.",
+         "basis": "standard"
+        },
+        {
+         "step": "If its size is much smaller than the distance travelled in the relevant duration, that size can be neglected with little error.",
+         "basis": "book"
+        },
+        {
+         "step": "Represent it as a point, but restore size when the question needs length or orientation.",
+         "basis": "standard"
+        }
+       ],
+       "example_or_place": "Outside illustration: the same train on a long intercity journey versus the train clearing a platform.",
+       "consequence": "A simplified position-based description becomes useful, but its validity must be checked for the actual question.",
+       "visual_verb": "Shrink a train to a dot on a long route, then restore its length beside a platform.",
+       "level_extra": "NEET/JEE trap: a large object can be point-like and a small object can require finite-size treatment; size alone is not the criterion.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "deep",
+      "deep_why": "application",
+      "role": "teach"
+     },
+     {
+      "item_id": "i10",
+      "kind": "definition",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0001-b0034",
+       "p0001-b0035"
+      ],
+      "where_on_page": "right column, final paragraph, opening sentence",
+      "content": "In Kinematics, we study ways to describe motion without going into the causes of motion.",
+      "content_type": "definition",
+      "type_note": "This defines kinematics by its scope; mentioning excluded causes is not an explanation of a cause-effect mechanism.",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "What kind of question does kinematics answer?",
+        "answer": "It concerns ways of describing motion while leaving its causes outside that study.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "evidence",
+        "question": "Which phrase fixes the boundary of kinematics on this page?",
+        "answer": "The phrase 'without going into the causes of motion' excludes explaining causes from the chapter's descriptive task.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "how",
+        "question": "How can a student distinguish a descriptive question from a causal question?",
+        "answer": "Asking where a car is, how fast it moves or how its velocity changes is descriptive. Asking what interaction makes its velocity change is causal. The presence of acceleration in a question does not by itself make it a causal question.",
+        "basis": "outside"
+       },
+       {
+        "depth": 2,
+        "ask": "why",
+        "question": "Why does ignoring causes here not mean motion has no causes?",
+        "answer": "A chosen scope sets aside a question rather than denying it. One can record and analyse how motion changes before investigating the interactions responsible.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "Motion",
+       "Difference between describing an observation and explaining its cause",
+       "Introductory meaning of velocity and acceleration"
+      ],
+      "exam_importance": "medium",
+      "exam_note": "Kinematics can include acceleration; it excludes causal analysis, not changes in velocity.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [
+        {
+         "term": "Kinematics",
+         "plain_meaning": "motion कैसे हो रहा है, उसका description; उसे पैदा करने वाली वजह अभी नहीं",
+         "everyday_image": "car कहाँ है और कितनी तेजी से चल रही है यह देखना, engine की वजह अभी न पूछना"
+        },
+        {
+         "term": "causes of motion",
+         "plain_meaning": "motion होने या बदलने के पीछे की वजहें",
+         "everyday_image": "cart की चाल लिखने के बजाय पूछना कि उसे किसने धक्का दिया"
+        }
+       ],
+       "why_chain": [
+        {
+         "step": "A moving car raises both 'how does it move?' and 'why does its motion change?' questions.",
+         "basis": "standard"
+        },
+        {
+         "step": "Kinematics selects description and sets causes aside.",
+         "basis": "book"
+        },
+        {
+         "step": "Therefore measuring acceleration can still belong to kinematics without explaining the responsible interaction.",
+         "basis": "standard"
+        }
+       ],
+       "example_or_place": "Record a cart's positions and changing speed; separately ask about the push producing the change.",
+       "consequence": "Students can distinguish the chapter's descriptive tools from later causal explanations.",
+       "visual_verb": "Separate a position-time record from a sketch of a pushing hand.",
+       "level_extra": "Do not define kinematics as motion without acceleration or motion without forces.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "teach"
+     },
+     {
+      "item_id": "i11",
+      "kind": "paragraph",
+      "parent_item_id": "",
+      "source": "both",
+      "block_ids": [
+       "p0001-b0035",
+       "p0001-b0036",
+       "p0001-b0037"
+      ],
+      "where_on_page": "right column, final sentence",
+      "content": "What causes motion described in this chapter and the next chapter forms the subject matter of Chapter 4.",
+      "content_type": "facts_numbers",
+      "type_note": "This is a chapter-location statement, not a process or a causal explanation.",
+      "teachable": true,
+      "teacher_understanding": [
+       {
+        "depth": 1,
+        "ask": "what",
+        "question": "Where does the book place the investigation of causes?",
+        "answer": "Chapter 4 considers what causes the motion described in this chapter and the next chapter.",
+        "basis": "book"
+       },
+       {
+        "depth": 1,
+        "ask": "evidence",
+        "question": "What shows that causes are postponed rather than rejected?",
+        "answer": "The page assigns their study to Chapter 4 after identifying this chapter's task as describing motion.",
+        "basis": "book"
+       },
+       {
+        "depth": 2,
+        "ask": "why",
+        "question": "Why is this forward link useful to a learner?",
+        "answer": "It prevents mixing two tasks: first build a precise description of motion, then investigate the physical reasons for it.",
+        "basis": "outside"
+       }
+      ],
+      "prerequisites": [
+       "Kinematics as description of motion",
+       "Difference between description and cause"
+      ],
+      "exam_importance": "low",
+      "exam_note": "Chapter number is navigational rather than an examination fact.",
+      "tests_item_ids": [],
+      "unpack": {
+       "terms": [],
+       "why_chain": [
+        {
+         "step": "A description of motion leaves the question of causes open.",
+         "basis": "standard"
+        },
+        {
+         "step": "The book reserves causes of this and the next chapter's motion for Chapter 4.",
+         "basis": "book"
+        }
+       ],
+       "example_or_place": "The book's progression from describing motion to investigating causes.",
+       "consequence": "Keep causal questions for the later treatment without treating them as irrelevant.",
+       "visual_verb": "Connect the present description panel to a later causes panel.",
+       "level_extra": "No laws or force formulas are introduced on this page.",
+       "real_world_example": {
+        "place": "",
+        "actors": [],
+        "goods": [],
+        "numbers": [],
+        "steps": [],
+        "term_after": "",
+        "real_life_link": ""
+       }
+      },
+      "teach_depth": "normal",
+      "deep_why": "",
+      "role": "reader_talk"
+     }
+    ],
+    "boilerplate_block_ids": [
+     "p0001-b0038"
+    ],
+    "text_image_disagreements": []
+   },
+   "code_problems": [],
+   "observed": {
+    "type_check": [
+     {
+      "item_id": "i1",
+      "ai_type": "none",
+      "code_type": null,
+      "strength": "none",
+      "evidence": [],
+      "status": "code_silent",
+      "type_note": ""
+     },
+     {
+      "item_id": "i2",
+      "ai_type": "none",
+      "code_type": null,
+      "strength": "none",
+      "evidence": [],
+      "status": "code_silent",
+      "type_note": "Chapter navigation, not a data table; the entries name later sections."
+     },
+     {
+      "item_id": "i3",
+      "ai_type": "none",
+      "code_type": null,
+      "strength": "none",
+      "evidence": [],
+      "status": "code_silent",
+      "type_note": ""
+     },
+     {
+      "item_id": "i4",
+      "ai_type": "facts_numbers",
+      "code_type": null,
+      "strength": "none",
+      "evidence": [],
+      "status": "code_silent",
+      "type_note": ""
+     },
+     {
+      "item_id": "i5",
+      "ai_type": "facts_numbers",
+      "code_type": null,
+      "strength": "none",
+      "evidence": [],
+      "status": "code_silent",
+      "type_note": ""
+     },
+     {
+      "item_id": "i6",
+      "ai_type": "definition",
+      "code_type": null,
+      "strength": "none",
+      "evidence": [],
+      "status": "code_silent",
+      "type_note": ""
+     },
+     {
+      "item_id": "i7",
+      "ai_type": "none",
+      "code_type": null,
+      "strength": "none",
+      "evidence": [],
+      "status": "role",
+      "type_note": ""
+     },
+     {
+      "item_id": "i8",
+      "ai_type": "definition",
+      "code_type": "process",
+      "strength": "weak",
+      "evidence": [
+       "'finally'"
+      ],
+      "status": "explained",
+      "type_note": "The passage defines rectilinear motion and states the chapter's scope; 'finally' signals exposition order, not a physical process."
+     },
+     {
+      "item_id": "i9",
+      "ai_type": "cause_effect",
+      "code_type": null,
+      "strength": "none",
+      "evidence": [],
+      "status": "code_silent",
+      "type_note": ""
+     },
+     {
+      "item_id": "i10",
+      "ai_type": "definition",
+      "code_type": "cause_effect",
+      "strength": "weak",
+      "evidence": [
+       "'causes'"
+      ],
+      "status": "explained",
+      "type_note": "This defines kinematics by its scope; mentioning excluded causes is not an explanation of a cause-effect mechanism."
+     },
+     {
+      "item_id": "i11",
+      "ai_type": "facts_numbers",
+      "code_type": "cause_effect",
+      "strength": "weak",
+      "evidence": [
+       "'causes'"
+      ],
+      "status": "explained",
+      "type_note": "This is a chapter-location statement, not a process or a causal explanation."
+     }
+    ],
+    "type_summary": {
+     "code_silent": 7,
+     "explained": 3,
+     "role": 1
+    }
+   },
+   "review": {
+    "route": "codex-checker",
+    "provider": "openai",
+    "model": "gpt-6.1-sol",
+    "via": "codex",
+    "returned_model": "gpt-6.1-sol",
+    "request_hash": "c37f8b8362b80b0ffd46f2e08d748c84a5547fc47c29ecddd588b5a95ae33e07",
+    "cache_hit": false,
+    "attempts": 1,
+    "input_tokens": 17022,
+    "output_tokens": 1366,
+    "cost_usd": 0.0,
+    "value": {
+     "notes": {
+      "about": "The page introduces motion, rectilinear motion, the point-object approximation and the descriptive scope of kinematics. The reviewed understanding covers these ideas and preserves the chapter roadmap.",
+      "key_questions": [
+       "How does change in position with time establish motion?",
+       "What restrictions define this chapter's scope?",
+       "When is the point-object approximation appropriate?",
+       "How does describing motion differ from explaining its causes?"
+      ],
+      "decisions": [
+       {
+        "decision": "Accept the sidebar as navigation rather than a scientific table.",
+        "reason": "All entries are preserved, and they name later sections rather than present data requiring separate instruction."
+       },
+       {
+        "decision": "Accept the revised content types.",
+        "reason": "The roadmap and chapter reference do not describe physical processes; kinematics is defined rather than explained as a causal mechanism."
+       },
+       {
+        "decision": "Pass the understanding.",
+        "reason": "All substantive source content is covered with appropriate explanations, examples, limitations and separation of book and outside answers."
+       }
+      ],
+      "uncertain": [
+       "The QR destination is unavailable; the maker appropriately does not infer its contents."
+      ]
+     },
+     "verdict": "pass",
+     "missing": [],
+     "wrong": [],
+     "shallow": [],
+     "checklist": [
+      {
+       "rule_id": "EV-U01",
+       "met": true,
+       "note": "Needs and concrete prerequisites are supplied through questions and why chains."
+      },
+      {
+       "rule_id": "EV-U02",
+       "met": true,
+       "note": "Examples lead to definition, scope, approximation and disciplinary boundary."
+      },
+      {
+       "rule_id": "EV-U03",
+       "met": true,
+       "note": "No historical development or timeline is taught."
+      },
+      {
+       "rule_id": "EV-U04",
+       "met": true,
+       "note": "The roadmap announces the layers; the straight-track car connects the introductory measures."
+      },
+      {
+       "rule_id": "EV-U05",
+       "met": true,
+       "note": "No sequence of competing systems occurs; the point model's need and limitations are explained."
+      },
+      {
+       "rule_id": "G-01",
+       "met": true,
+       "note": "Book claims are faithful, and explanatory additions are standard and identified."
+      },
+      {
+       "rule_id": "G-02",
+       "met": true,
+       "note": "Teacher-level treatment includes applicability, counterexamples and exam misconceptions."
+      },
+      {
+       "rule_id": "G-03",
+       "met": true,
+       "note": "Notes state scope, decisions with reasons and the QR uncertainty."
+      },
+      {
+       "rule_id": "G-05",
+       "met": true,
+       "note": "No substantive source teaching is cut short or omitted."
+      },
+      {
+       "rule_id": "G-06",
+       "met": true,
+       "note": "Explanations go beyond paraphrase through examples, reasoning and consequences."
+      },
+      {
+       "rule_id": "G-07",
+       "met": true,
+       "note": "Depth suits Class 11 entrance preparation without prematurely teaching later sections."
+      },
+      {
+       "rule_id": "S1-01",
+       "met": true,
+       "note": "Titles, prose and sidebar entries are captured; the QR is acknowledged in notes. No scientific diagram is present."
+      },
+      {
+       "rule_id": "S1-02",
+       "met": true,
+       "note": "Only the reprint line is assigned to boilerplate."
+      },
+      {
+       "rule_id": "S1-03",
+       "met": true,
+       "note": "No actual data table occurs; all navigation entries are retained."
+      },
+      {
+       "rule_id": "S1-04",
+       "met": true,
+       "note": "No instructional diagram with labels or arrows occurs."
+      },
+      {
+       "rule_id": "S1-05",
+       "met": true,
+       "note": "No printed equations occur; stated astronomical intervals are preserved."
+      },
+      {
+       "rule_id": "S1-06",
+       "met": true,
+       "note": "Questions address meaning, evidence, application, conditions and misconceptions."
+      },
+      {
+       "rule_id": "S1-07",
+       "met": true,
+       "note": "Answer bases are appropriate, and outside explanations are correct at this level."
+      },
+      {
+       "rule_id": "S1-08",
+       "met": true,
+       "note": "Content types reflect actual instructional roles rather than keyword-based proposals."
+      },
+      {
+       "rule_id": "S1-09",
+       "met": true,
+       "note": "Prerequisites name concrete concepts such as position, time, length comparison and constant quantities."
+      },
+      {
+       "rule_id": "S1-10",
+       "met": true,
+       "note": "Exam priorities and guiding-question links are sensible."
+      },
+      {
+       "rule_id": "S1-11",
+       "met": true,
+       "note": "No substantive text-image disagreement is apparent."
+      },
+      {
+       "rule_id": "S1-13",
+       "met": true,
+       "note": "No printed typo requiring correction is apparent."
+      },
+      {
+       "rule_id": "S1-14",
+       "met": true,
+       "note": "Book-derived answers and outside explanatory answers are kept separate."
+      },
+      {
+       "rule_id": "S1-15",
+       "met": true,
+       "note": "Core concepts receive plain meanings, concrete images, needs and consequences; the guiding question is answered through linked teaching."
+      },
+      {
+       "rule_id": "S1-16",
+       "met": true,
+       "note": "Not applicable: no economics content."
+      },
+      {
+       "rule_id": "S2-11",
+       "met": true,
+       "note": "Both deep items include substantive why explanations. No topic-video durations are supplied for review."
+      }
+     ]
+    }
+   },
+   "review_problems": [],
+   "review_minor": [],
+   "passed": true,
+   "finished_at": 1798109092.9972715
+  }
+ ],
+ "avoid_rounds": [],
+ "cost_usd": 0.0,
+ "seconds": 190.2,
+ "navin_verdict": null
+}
