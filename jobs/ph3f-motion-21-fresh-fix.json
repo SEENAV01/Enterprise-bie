@@ -1,0 +1,31 @@
+{
+ "job": "bie.vm-job/1",
+ "section": "studio",
+ "stage": "script",
+ "maker": "claude",
+ "from_run": "https://raw.githubusercontent.com/SEENAV01/Enterprise-bie/blindtest-results/runs/vm-ph3-motion-21-fresh-brain-studio",
+ "chapter_map": "https://raw.githubusercontent.com/SEENAV01/Enterprise-bie/blindtest-results/runs/vm-ph2b-motion-naksha-brain-studio",
+ "course": "NEET / JEE + Class 11 Physics (NCERT), Chapter 2: Motion in a Straight Line",
+ "language": "Hinglish",
+ "max_inr": 1,
+ "id": "ph3f-motion-21-fresh-fix",
+ "videos": "h2-1",
+ "fresh": true,
+ "fixes": {
+  "h2-1": {
+   "finding": "Navin chose this script (B) as the teaching and storytelling reference, 24 December 2026, from an independent AI review; keep its one train story, its plain explanations and its why-how; no rewrite. Fix only these: (1) 2.1-k6: 'Takkar ka zor relative velocity se tay hota hai' is not right as said: how hard a collision is also depends on the masses, how much each velocity changes and how quickly (force = change of momentum / time); say only that the closing speed (relative velocity) matters a lot, or drop the collision lines. (2) 2.1-k7: 'much smaller' has no fixed number; 'sau guna, hazaar guna' sounds like a rule. Say there is no fixed line: the smaller the size against the distance moved, the better the approximation, and how small is small enough depends on the question and the accuracy wanted. The ten-second case: say the train's size and the distance are about the same, so treating it as a point is no longer a good approximation, not that it is forbidden. (3) 2.1-k8, its screen: with the engine at the bridge's start at 0 s, at 20 s the engine is at the far end while the last coach is still 200 m BEFORE the bridge (not on it); the last coach comes onto the bridge at 30 s and leaves it at 50 s. Make the screen show these moments with the clock exactly so. (4) 2.1-k4, its screen: the farmer measures the position along the track from the point in front of his field, not the straight-line distance from the field. (5) 2.1-k11: a speedometer gives the speed at an instant, not the direction; velocity is that speed with its direction. Keep the open question about the velocity at one instant. (6) 2.1-k5: give the learner a real prediction before the answer, and make position, velocity and acceleration three different things to the eye: the train from rest gaining 1 m/s every second has velocity 0, 1, 2, 3 m/s at 0, 1, 2, 3 s, but has gone 0, 0.5, 2, 4.5 m; ask first how far it went in 3 s (most will say 3 m), then show it; metre, metre per second and metre per second per second are three different units. Keep it short, the full working comes in 2.2 and 2.3. (7) 2.1-k6: before 'Ab wahi train ulti disha se aaye' is answered, let the learner predict first (a short 'pehle socho').",
+   "lines": [
+    "Kisaan aapki position apne khet se naap raha hai. Uske liye aap har second lagbhag 28 metre aage nikal rahe ho.",
+    "Ab socho, train ki velocity har second barabar badhe, 0, phir 1, phir 2, phir 3 metre per second; tab uska acceleration ek jaisa rehta hai.",
+    "Ab wahi train ulti disha se aaye, toh kya hoga? Ulti disha se aati train saamne se pal bhar mein sarr se nikal jaati hai.",
+    "Takkar ka zor bhi isi relative velocity se tay hota hai. Lagbhag ek hi raftaar se saath chalti do gaadiyan halke se chhoo jaayein, toh chot na ke barabar lagti hai.",
+    "Much smaller yaani thoda sa nahi, bahut chhota: sau guna, hazaar guna chhota.",
+    "Par sawaal sirf das second ka ho, toh 100 km per ghanta wali train lagbhag 280 metre hi chalti hai. Yeh uski apni lambai se bhi kam hai, toh tab use bindu nahi maan sakte.",
+    "Engine ke pul par chadhne se aakhri dibbe ke utarne tak, engine ko do doori chalni padti hai. Pul ke 400 metre, aur train ki apni lambai ke 600 metre: kul 1000 metre.",
+    "Ab ek nayi uljhan. Velocity naapne ke liye position ka badlav aur samay dono chahiye. Par gaadi ka speedometer ek pal ki raftaar bata deta hai.",
+    "Jis pal mein koi samay beeta hi nahi, us ek pal ki velocity aakhir hoti kya hai, yeh aage hum dekhenge."
+   ]
+  }
+ },
+ "note": "Navin, 24 December 2026, 20:03: script B (ph3, the production writer) chosen as the teaching and storytelling reference from an independent AI review; scientific approval waits on these fixes (2.1-k6, k7, k8's screen), with the distinction of position, velocity and acceleration and real predictions strengthened; no complete rewrite. The fixes under the S-12 line guard. Claude plan, Rs 0."
+}
