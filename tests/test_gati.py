@@ -1,0 +1,104 @@
+"""Gati: one motion, every view (bie/brain/saancha/gati.py; Physics, NCERT keph102; Navin, 24 December 2026)."""
+import copy
+import sys
+import unittest
+from fractions import Fraction as F
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+from bie.brain.saancha import gati  # noqa: E402
+
+
+def model(**gati_of):
+    return {"schema": gati.SCHEMA, "ikai": {"x": "m", "t": "s"}, "cheezein": {c: {"naam": c} for c in gati_of},
+            "gati": gati_of, "kitab": []}
+
+
+class OneMotion(unittest.TestCase):
+    def test_the_books_limit_table_comes_back_exactly(self):
+        m = model(kan=[{"t": [0, 6], "x": ["0", "0", "0", "0.08"]}])
+        rows = gati.secant_table(m, "kan", 4)
+        self.assertEqual([r[-1] for r in rows], [F("3.92"), F("3.86"), F("3.845"), F("3.8402"), F("3.840002")])
+        self.assertEqual(rows[0][1:6], [3, 5, F("2.16"), F("10"), F("7.84")])
+        self.assertEqual(gati.v(m, "kan", 4), F("3.84"))
+
+    def test_example_2_1(self):
+        m = model(gaadi=[{"t": [0, 5], "x": ["8.5", "0", "2.5"]}])
+        self.assertEqual(gati.v(m, "gaadi", 0), 0)
+        self.assertEqual(gati.v(m, "gaadi", 2), 10)
+        self.assertEqual(gati.nikalo(m, {"ausat_v": "gaadi", "t": [2, 4]}), 15)
+        self.assertEqual(gati.a(m, "gaadi", 3), 5)
+
+    def test_a_ball_thrown_up_from_a_building(self):
+        m = model(gend=[{"t": [0, 5], "x0": 25, "v0": 20, "a": -10}])
+        self.assertAlmostEqual(gati.nikalo(m, {"ucchtam": "gend"}), 45)
+        self.assertAlmostEqual(gati.nikalo(m, {"rukna": "gend"}), 2)
+        self.assertAlmostEqual(gati.nikalo(m, {"kab": "gend", "x": 0}), 5)
+        self.assertEqual(gati.x(m, "gend", 5), 0)
+
+    def test_the_tired_mans_walk_speed_against_velocity(self):
+        m = model(aadmi=[{"t": [0, "1/2"], "x0": 0, "v0": 5, "jhatka": True},
+                         {"t": ["1/2", "5/6"], "v0": "-7.5", "jhatka": True}])
+        m["ikai"] = {"x": "km", "t": "h"}
+        self.assertEqual(gati.nikalo(m, {"ausat_v": "aadmi", "t": [0, "1/2"]}), 5)
+        self.assertEqual(gati.nikalo(m, {"ausat_v": "aadmi", "t": [0, "5/6"]}), 0)
+        self.assertEqual(gati.nikalo(m, {"ausat_chaal": "aadmi", "t": [0, "5/6"]}), 6)
+        self.assertEqual(gati.nikalo(m, {"ausat_v": "aadmi", "t": [0, "2/3"]}), F("1.875"))
+        self.assertEqual(gati.nikalo(m, {"ausat_chaal": "aadmi", "t": [0, "2/3"]}), F("5.625"))
+        self.assertEqual(gati.jaanch(m), [])
+
+    def test_relative_velocity(self):
+        kmh = F(5, 18)
+        m = model(van=[{"t": [0, 1], "x0": 0, "v0": 30 * kmh}], car=[{"t": [0, 1], "x0": 0, "v0": 192 * kmh}],
+                  goli=[{"t": [0, 1], "x0": 0, "v0": 150 + 30 * kmh}])
+        self.assertEqual(gati.nikalo(m, {"sapeksh_v": ["goli", "car"], "t": "0.5"}), 105)
+
+    def test_graph_points_come_from_the_same_motion(self):
+        m = model(kan=[{"t": [0, 4], "x": ["0", "0", "0", "0.08"]}])
+        pts = gati.namune(m, "kan", 5)
+        self.assertEqual([p[0] for p in pts], [0, 1, 2, 3, 4])
+        self.assertAlmostEqual(pts[-1][1], 5.12)
+        self.assertAlmostEqual(pts[-1][2], 3.84)
+
+
+class TheCheck(unittest.TestCase):
+    def test_a_whole_model_with_the_books_numbers_passes(self):
+        m = model(kan=[{"t": [0, 6], "x": ["0", "0", "0", "0.08"]}])
+        m["kitab"] = [{"kya": "v at t = 4 s", "kitna": "3.84", "ikai": "m/s", "kahan": "p002-i1", "nikalo": {"v": "kan", "t": 4}}]
+        self.assertEqual(gati.jaanch(m), [])
+        self.assertEqual(gati.kitab_rows(m)[0][:3], ["v at t = 4 s", "3.84", 3.84])
+
+    def test_each_fault_is_told(self):
+        base = model(kan=[{"t": [0, 2], "x0": 0, "v0": 1}, {"t": [2, 4], "a": 1}])
+        self.assertEqual(gati.jaanch(base), [])
+        faults = {
+            "x jumps": lambda m: m["gati"]["kan"][1].update(x0=9),
+            "v jumps": lambda m: m["gati"]["kan"][1].update(v0=5),
+            "do not join": lambda m: m["gati"]["kan"][1].update(t=[3, 4]),
+            "unit of x": lambda m: m["ikai"].pop("x"),
+            "has no motion": lambda m: m["cheezein"].update(doosra={"naam": "doosra"}),
+            "the motion gives": lambda m: m["kitab"].append({"kya": "x at 4", "kitna": 7, "kahan": "p1", "nikalo": {"x": "kan", "t": 4}}),
+            "but not where": lambda m: m["kitab"].append({"kya": "x at 4", "kitna": 6, "nikalo": {"x": "kan", "t": 4}}),
+            "cannot work it out": lambda m: m["kitab"].append({"kya": "x at 9", "kitna": 1, "kahan": "p1", "nikalo": {"x": "kan", "t": 9}}),
+        }
+        for words, fault in faults.items():
+            m = copy.deepcopy(base)
+            fault(m)
+            wrong = gati.jaanch(m)
+            self.assertTrue(any(words in w for w in wrong), (words, wrong))
+
+    def test_an_idealised_kink_is_allowed_only_when_marked(self):
+        m = model(kan=[{"t": [0, 1], "x0": 0, "v0": 2}, {"t": [1, 2], "v0": -1, "jhatka": True}])
+        self.assertEqual(gati.jaanch(m), [])
+
+    def test_every_saved_model_passes(self):
+        for name in gati.sab():
+            with self.subTest(name):
+                self.assertEqual(gati.jaanch(gati.lao(name)), [])
+
+
+if __name__ == "__main__":
+    unittest.main()
