@@ -7799,3 +7799,27 @@ its line. Each was mended once. Still weak: line 18 does not show what "the path
 engine now shows changes on some lines of 12.2c, d, e and 12.6a, b, e, f, not looked at on the screen. Only a practice
 heading; no unseen heading; no learner. Level: INTEGRATED (12.6c's own run, formed by BIE's code), waiting for Navin's
 verdict on the page "Amino acid ka hissa".
+
+## 24 December 2026: BIE writes a heading's shared model itself, 12.4.2 (job m1-saancha-1242)
+
+- **Run:** VM job m1-saancha-1242, stage `saancha` (PR #554), heading 12.4.2 (ETS and oxidative phosphorylation) of
+  Chapter 12 from the chapter map of run x5b2. Maker: the VM's writer, a new Claude Code session on Navin's plan (opus,
+  effort xhigh), given the heading's book items and one small example of another subject; Claude's model
+  (`shwasan_ets.json`) refused to it. Checker: BIE's code (`likho.bano`, `saancha.jaanch`), then `mel` against Claude's
+  model. Navin's yes: 24 December, 13:01.
+- **Taught:** round 1: 2 problems named by the code, 9.1 minutes, 235,290 tokens in and 60,856 out; round 2: 0 problems,
+  0.6 minutes, 205,997 in and 3,352 out. Writer 9.7 minutes, job 20.8 minutes, ₹0. `mel`: steps 6 of 6, none missing,
+  none new; counts 5 of 6. The count apart is a basis, not a fact: the book's figure prints "2H⁺ at IV" (p008-i31, per
+  ½O₂) and BIE took it as printed; Claude's model had turned it into 4 per O₂. BIE's model cites two book facts Claude's
+  lacks (½O₂ + 2H⁺ → H₂O, p008-i32; 4H⁺ through F₀ for each ATP, p009-i3) and names more of what it leaves out (speed,
+  heat, the small carriers FMN, Fe-S, cytochromes b, c₁, a, a₃, CuA, CuB, F₀'s turning). Its "what if" questions: 4 (one
+  Claude's lacks: no cytochrome c); Claude's 5 (cyanide on complex IV, complex III stopped). The round-1 problems' own
+  words are not kept in the run: SUMMARY counts them only.
+- **Changed in BIE:** nothing yet from this run. What it asks for: `mel` to compare a count on one basis (per O₂, per
+  two electrons) so a basis is not counted as a disagreement; each round's problem words kept in SUMMARY; Claude's model
+  given the two book facts BIE found.
+- **Measured:** first try did not pass (2 problems), the second did. Tokens per model: 441,287 in, 64,208 out; each round
+  read about 200,000, the cost to cut.
+- **Limits:** one heading, a practice one; no film, game or notes has used this model yet, so it stays IMPLEMENTED with
+  one live run.
+
