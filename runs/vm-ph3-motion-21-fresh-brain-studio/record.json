@@ -1,0 +1,31 @@
+{
+ "rounds": [
+  {
+   "section": "2.1",
+   "rounds": [
+    {
+     "round": 1,
+     "problems": [
+      "2.1-k1 line 1: 5 of its 15 words are English (chapter, physical, quantity, number, unit); say ordinary words in Hindi as a teacher speaks to children, keep the book's terms",
+      "2.1-k5 line 15: 4 of its 12 words are English (plus, minus, number, line); say ordinary words in Hindi as a teacher speaks to children, keep the book's terms",
+      "2.1-k8 line 3: 4 of its 12 words are English (train, use, metre, second); say ordinary words in Hindi as a teacher speaks to children, keep the book's terms",
+      "2.1-k8 line 6: 4 of its 10 words are English (metre, second, metre, second); say ordinary words in Hindi as a teacher speaks to children, keep the book's terms"
+     ],
+     "writer": "claude"
+    }
+   ]
+  }
+ ],
+ "problems": {
+  "2.1": [
+   "2.1-k1 line 1: 5 of its 15 words are English (chapter, physical, quantity, number, unit); say ordinary words in Hindi as a teacher speaks to children, keep the book's terms",
+   "2.1-k5 line 15: 4 of its 12 words are English (plus, minus, number, line); say ordinary words in Hindi as a teacher speaks to children, keep the book's terms",
+   "2.1-k8 line 3: 4 of its 12 words are English (train, use, metre, second); say ordinary words in Hindi as a teacher speaks to children, keep the book's terms",
+   "2.1-k8 line 6: 4 of its 10 words are English (metre, second, metre, second); say ordinary words in Hindi as a teacher speaks to children, keep the book's terms"
+  ]
+ },
+ "usage": {
+  "input_tokens": 12079503,
+  "output_tokens": 152008
+ }
+}
