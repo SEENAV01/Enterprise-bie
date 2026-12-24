@@ -394,3 +394,27 @@ session. When it grows past about 300 lines, fold old entries into the skill or 
 - Both writers kept the S-14 forms of 12.2 the way the brief asked: the exam's "hexokinase phosphorylates glucose and
   fructose" with "fructose se seedhe fructose-6-phosphate"; the figure's "triose phosphate (3-phosphoglyceric acid)"
   said as an acid; Krebs' cycle "also called aerobic respiration" said as its large part, using no O₂ directly.
+
+## 2026-12-24 · Physics 2.1 by both writers, read blind by ChatGPT, Gemini and a reader with no science; Navin's choice
+
+- Both reviewers and Navin's non-science friend chose the new writer's script (ChatGPT 8.1 against 7.5, Gemini 8.2
+  against 7.0, the friend B); Navin leans the same way. Both scripts were understood; B was chosen for what follows.
+- One running misaal through the whole heading: B kept one train (the boy, the uncle, the farmer, the bridge, the time
+  table) from the question to the recap; A's bed, car, school bus and train were read as stories stitched together.
+- Name the term when its idea comes: A explained "a chosen place to measure from" and never said "reference point".
+- Let the learner predict before the answer: one "ruko, socho" in 22 minutes was read as too few. Ask, give a moment,
+  let the common wrong guess be made, then show (3 s from rest at 1 m/s each second is 4.5 m, not 3 m).
+- Keep position, velocity and acceleration apart with their units: metre, metre per second, metre per second per second.
+- Direction with the plus-minus number line: another thing's velocity as seen from you is its velocity minus yours
+  (80 − 100 = −20; −80 − 100 = −180), said once in words; not "same way subtract, opposite way add".
+- Show a conversion the first time it is used (100 km per ghanta ÷ 3.6 ≈ 28 metre per second), and say every number with
+  its unit, on the screen too.
+- A teacher's extra must be right as said: "a collision's force is set by relative velocity" was wrong (mass and how
+  fast the velocity changes matter too; that is force, Chapter 4). No made-up threshold: "much smaller" has no fixed
+  number ("sau guna, hazaar guna" sounded like a rule).
+- The screen must be true at the moment shown: a 600 m train on a 400 m bridge at 20 m per second has its engine at the far
+  end at 20 s while its last coach is still 200 m before the bridge; the coach comes on at 30 s and leaves at 50 s.
+- A learner from zero is not told "Class 9 mein aapne padha tha"; open the idea instead. Blood vessels are "khoon ki
+  naliyan", not "nasein" (heard as nerves).
+- Cost, for the way of working: the new writer spent 104 turns (12.1 M tokens read) on 2.1 and 121 (14.9 M) on 2.2,
+  about half of them searching chapter_map.json for its own heading; the lean way 35 turns (2.3 M) on 2.1.
