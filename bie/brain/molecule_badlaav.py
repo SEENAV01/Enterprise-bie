@@ -156,23 +156,6 @@ def saath(a_smiles: str, b_smiles: str) -> bool:
         return False
 
 
-def _placed_3d(mol, seed: int = 7, fixed: dict | None = None):
-    """3D places of a molecule with hydrogens (ETKDG, the kit's seed), the atoms of ``fixed`` held where given."""
-    from rdkit.Chem import AllChem
-    from rdkit.Geometry import Point3D
-    params = AllChem.ETKDGv3()
-    params.randomSeed = seed
-    if fixed:
-        params.SetCoordMap({i: Point3D(*xyz) for i, xyz in fixed.items()})
-    if AllChem.EmbedMolecule(mol, params) != 0:
-        params.useRandomCoords = True
-        if AllChem.EmbedMolecule(mol, params) != 0:
-            raise ValueError("RDKit could not place the molecule in 3D")
-    if not fixed and mol.GetNumAtoms() > 1:
-        AllChem.MMFFOptimizeMolecule(mol, maxIters=2000)
-    return mol
-
-
 def jodi(a_smiles: str, b_smiles: str) -> dict:
     """Both molecules as kit drawings whose parts carry ids, b laid on a: {"a": {"parts", "formula"}, "b": {...},
     "gone": [{"ids", "label"}], "came": [{"ids", "label"}], "carbons": [ids], "share"}. An atom part is
