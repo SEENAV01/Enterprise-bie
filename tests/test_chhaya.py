@@ -59,7 +59,9 @@ class Heading(unittest.TestCase):
         films = chhaya.films(kosh(), parts)
         self.assertEqual(sorted(films), ["h11-7-2a", "h11-7-2b"])
         self.assertEqual(films["h11-7-2b"]["schema"], sawaal.SCHEMA)
-        self.assertEqual(films["h11-7-2b"]["vastu_kosh"], kosh()["vastu_kosh"])          # one kosh for every film
+        self.assertEqual([{k: v for k, v in x.items() if k != "id"} for x in films["h11-7-2b"]["vastu_kosh"]],
+                         kosh()["vastu_kosh"])                                          # one kosh for every film
+        self.assertEqual(films["h11-7-2b"]["vastu_kosh"][0]["id"], "anu.carbon-dioxide")   # and each thing's id, by code
         self.assertEqual(chhaya.check_heading(kosh(), parts, TEXTS), [])
 
     def test_the_kosh_is_checked_once_and_each_films_lines_with_its_name(self):

@@ -1,0 +1,147 @@
+<title>__TITLE__</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Mukta:wght@400;600&display=swap">
+<style>
+/* VOICE  everyday: a learner's working model
+   IDEA   the cell's wall cut open: a tank above, a hall below, machines standing through the wall
+   PICTURE the cutaway itself, everything on it countable and tappable
+   COLOUR BIE's own key: wall deep teal, H+ gold-orange, electrons blue, ATP green, hall ivory
+   TYPE   Baloo 2 for names, Mukta for sentences
+   LAYOUT cutaway left, the talk right; on a phone the cutaway first, buttons at the thumb */
+:root{--hall:#fbf6e9;--ink:#17282b;--soft:#4c6165;--line:#d9d2bf;--tank:#ffd98a;--tankink:#4a2c00;--wall:#0d5a5e;--wallink:#f3fffd;--card:#fff;--h:#e8780c;--e:#1e63d0;--atp:#1b7f45;--no:#b3261e;--page:#f3ecdb;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--hall:#15282b;--ink:#eef4f1;--soft:#a9bcbd;--line:#2d4549;--tank:#5a3a08;--tankink:#ffe6b3;--wall:#0b4346;--wallink:#e9fffc;--card:#1c3337;--h:#ff9b3d;--e:#7fb0ff;--atp:#5fd08d;--no:#ff8f86;--page:#0d1b1e;color-scheme:dark}}
+:root[data-theme="dark"]{--hall:#15282b;--ink:#eef4f1;--soft:#a9bcbd;--line:#2d4549;--tank:#5a3a08;--tankink:#ffe6b3;--wall:#0b4346;--wallink:#e9fffc;--card:#1c3337;--h:#ff9b3d;--e:#7fb0ff;--atp:#5fd08d;--no:#ff8f86;--page:#0d1b1e;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--page);color:var(--ink);font:400 16px/1.5 Mukta,system-ui,sans-serif;padding:14px max(3vw,16px,env(safe-area-inset-right,0px)) 40px max(3vw,16px,env(safe-area-inset-left,0px))}
+.in{max-width:1240px;margin:auto}
+h1{font:700 clamp(24px,3.4vw,36px)/1.1 "Baloo 2",Mukta,sans-serif;margin:0;letter-spacing:-.01em}
+h2{font:700 20px/1.2 "Baloo 2",Mukta,sans-serif;margin:0 0 6px}
+.top{display:flex;flex-wrap:wrap;gap:4px 18px;align-items:baseline;margin-bottom:10px}
+.top p{margin:0;color:var(--soft)}
+.two{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:18px;align-items:start}
+.cut{position:relative;border-radius:18px;overflow:hidden;border:1px solid var(--line)}
+.band{position:relative;padding:10px 12px 14px}
+.band>b{display:block;font:700 15px/1.2 "Baloo 2",Mukta,sans-serif;margin-bottom:8px}
+.out{background:var(--tank);color:var(--tankink);min-height:120px}
+.hall{background:var(--hall);min-height:150px}
+.wall{background:var(--wall);color:var(--wallink);padding-block:8px 12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-width:84px;padding:5px 10px 6px;border-radius:12px;background:var(--card);color:var(--ink);border:1.5px solid var(--line);font-weight:600;line-height:1.2;transition:opacity .3s,box-shadow .2s}
+.chip span{display:flex;justify-content:space-between;gap:8px;font-size:15px}
+.chip i{display:block;font:400 13px/1.25 Mukta,sans-serif;opacity:.85}
+.chip em{font-style:normal;font-variant-numeric:tabular-nums;font-size:17px}
+.chip.zero{opacity:.5}
+.chip.hit{box-shadow:0 0 0 3px var(--ink)}
+.chip[data-r=h]{border-color:var(--h)}.chip[data-r=h] em{color:var(--h)}
+.chip[data-r=e]{border-color:var(--e)}.chip[data-r=e] em{color:var(--e)}
+.chip[data-r=atp]{border-color:var(--atp)}.chip[data-r=atp] em{color:var(--atp)}
+.mach{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:8px;margin:-20px 0 10px}
+.mach button{appearance:none;border:0;cursor:pointer;min-height:104px;padding:10px 4px;border-radius:44% 44% 38% 38%/26% 26% 22% 22%;background:#d8f0ea;color:#0c3437;font:700 clamp(14px,1.6vw,18px)/1.1 "Baloo 2",Mukta,sans-serif;box-shadow:inset 0 -10px 0 rgba(12,52,55,.14);transition:transform .2s,background .2s;min-width:0;overflow-wrap:anywhere}
+.mach button small{display:block;font:400 13px/1.15 Mukta,sans-serif;margin-top:4px}
+.mach button.on{background:#fff2b8;transform:scale(1.06)}
+.mach button[aria-pressed=true]{background:repeating-linear-gradient(45deg,#c9c9c4 0 9px,#dededa 9px 18px);color:#5c1410}
+.mach button[aria-pressed=true]::after{content:"Band";display:block;font-size:14px;color:#a01c14}
+.mach button:focus-visible,.go button:focus-visible,.q button:focus-visible{outline:3px solid var(--e);outline-offset:2px}
+.fly{position:absolute;left:0;top:0;z-index:5;padding:2px 9px;border-radius:99px;font:700 15px/1.4 "Baloo 2",Mukta,sans-serif;background:var(--ink);color:var(--hall);pointer-events:none;white-space:nowrap}
+.fly[data-r=h]{background:#e8780c;color:#1c0d00}.fly[data-r=e]{background:#1e63d0;color:#fff}.fly[data-r=atp]{background:#1b7f45;color:#fff}
+.go{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.go button,.q button{appearance:none;cursor:pointer;border:1.5px solid var(--wall);background:var(--card);color:var(--ink);font:600 16px/1.2 Mukta,sans-serif;padding:10px 16px;border-radius:12px;min-height:44px}
+.go .main{background:var(--wall);color:var(--wallink)}
+.say{min-height:76px;padding:12px 14px;border-radius:14px;background:var(--card);border:1px solid var(--line);font-size:17px}
+.say b{display:block;font:700 17px/1.2 "Baloo 2",Mukta,sans-serif}
+.panel{display:grid;gap:20px;min-width:0}
+.q{display:grid;gap:8px}
+.q button{text-align:left}
+.q button[aria-pressed=true]{background:var(--wall);color:var(--wallink)}
+.ans{padding:12px 14px;border-radius:14px;background:var(--card);border:1px solid var(--line)}
+.ans p{margin:0 0 6px}.ans p:last-child{margin:0}
+.ans b.no{color:var(--no)}
+.below{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:26px;margin-top:28px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:8px 10px 8px 0;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--soft)}
+td.n{font-variant-numeric:tabular-nums;font-weight:600;white-space:nowrap}
+td small{display:block;color:var(--soft);font-size:14px}
+ol{margin:0;padding-left:22px}li{margin-bottom:8px}
+@media (max-width:900px){.two{grid-template-columns:minmax(0,1fr)}.below{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:560px){.band{padding-inline:8px}.mach{gap:4px}.mach button small{display:none}.mach button{min-height:78px;font-size:13px;padding-inline:2px}.chip{min-width:72px;padding-inline:8px}.chip span{font-size:14px}.go{position:sticky;bottom:env(safe-area-inset-bottom,0px);z-index:6;background:var(--page);padding-block:8px;margin-block:6px}.go button{flex:1;padding-inline:8px}}
+@media (prefers-reduced-motion:reduce){.mach button,.chip{transition:none}}
+</style>
+<div class="in">
+<div class="top"><h1 id="name"></h1><p id="src"></p></div>
+<div class="two">
+ <div>
+  <div class="cut" id="cut"></div>
+  <div class="go"><button class="main" id="play" type="button">Chalao</button><button id="one" type="button">Ek kadam</button><button id="back" type="button">Shuru se</button></div>
+  <div class="say" id="say" aria-live="polite"></div>
+ </div>
+ <div class="panel">
+  <div class="q" id="q"><h2>Agar… to kya hoga?</h2></div>
+  <div class="ans" id="ans" hidden></div>
+ </div>
+</div>
+<div class="below">
+ <section><h2>Kitab ki ginti, model ki ginti</h2><div class="scroll"><table id="book"><tr><th>Baat</th><th>Kitab</th><th>Model</th></tr></table></div></section>
+ <section><h2>Model ke kadam</h2><ol id="steps"></ol></section>
+</div>
+</div>
+<script>/*ENGINE*/</script>
+<script>
+const M=/*MODEL*/null;
+(function(){
+'use strict';
+const $=id=>document.getElementById(id),el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e;};
+const T=SAANCHA.thing,th=k=>M.cheezein[T(k)]||{},name=k=>th(k).naam||T(k),bare=s=>String(s).replace(/\s*\(.*\)\s*$/,''),sub=s=>(String(s).match(/\((.*)\)\s*$/)||[])[1]||'';
+const tone=k=>th(k).rang||(th(k).electron?'e':'');
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let band=[],bina=[],here={},busy=false,play=false,asked=null,fast=false,run=0,count=0;
+$('name').textContent=M.naam;$('src').textContent=(M.srot||{}).kitab||'';
+// where each thing stands: outside, the wall itself, inside; a model with no wall is its places one under another
+const wall=Object.keys(M.jagahen).find(p=>M.jagahen[p].beech),inside=wall?M.jagahen[wall].beech[0]:null,out=wall?M.jagahen[wall].beech[1]:null;
+const order=wall?[out,wall,inside,...Object.keys(M.jagahen).filter(p=>![out,wall,inside].includes(p))]:Object.keys(M.jagahen);
+const keys=[];const add=k=>{if(!keys.includes(k))keys.push(k);};
+M.kadam.forEach(s=>{Object.keys(s.leta||{}).forEach(add);Object.keys(s.deta||{}).forEach(add);});Object.keys(M.shuru||{}).forEach(add);
+const machines=[];M.kadam.forEach(s=>{if(s.kaun&&!machines.includes(s.kaun))machines.push(s.kaun);});
+const chip={},mach={};
+order.forEach((p,i)=>{
+  const b=el('div','band '+(p===wall?'wall':p===out||(!wall&&i===0)?'out':'hall'));
+  if(p===wall||(!wall&&i===0&&machines.length)){const row=el('div','mach');machines.forEach(m=>{const x=el('button','',bare(name(m)));x.type='button';x.setAttribute('aria-pressed','false');const s=sub(name(m));if(s)x.append(el('small','',s));x.onclick=()=>{toggle(m);};mach[m]=x;row.append(x);});if(p!==wall)row.style.marginTop='0';b.append(row);}
+  b.append(el('b','',M.jagahen[p].naam||p));
+  const c=el('div','chips');keys.filter(k=>k.split('@')[1]===p).forEach(k=>{const x=el('div','chip'),n=el('span');n.append(el('strong','',bare(name(k))),el('em'));x.append(n);const s=sub(name(k));if(s)x.append(el('i','',s));if(tone(k))x.dataset.r=tone(k);chip[k]=x;c.append(x);});
+  b.append(c);$('cut').append(b);
+});
+function show(){keys.forEach(k=>{const n=here[k]||0;chip[k].querySelector('em').textContent=n;chip[k].classList.toggle('zero',!n);});machines.forEach(m=>mach[m].setAttribute('aria-pressed',String(band.includes(m))));}
+function say(head,text){$('say').replaceChildren(el('b','',head),document.createTextNode(text||''));}
+function reset(text){run++;play=false;busy=false;count=0;here=SAANCHA.shuru(M,bina);document.querySelectorAll('.fly').forEach(x=>x.remove());machines.forEach(m=>mach[m].classList.remove('on'));$('play').textContent='Chalao';show();say(text||'Taiyaar','“Chalao” dabao, ya ek-ek kadam dekho. Kisi machine ko chhuo to woh band ho jaayegi.');}
+function toggle(m){asked=null;$('ans').hidden=true;marks();const on=!band.includes(m);band=on?[...band,m]:band.filter(x=>x!==m);reset(bare(name(m))+(on?' band':' phir chalu'));}
+function centre(e){const a=e.getBoundingClientRect(),b=$('cut').getBoundingClientRect();return[a.left-b.left+a.width/2,a.top-b.top+a.height/2];}
+function fly(from,to,k,n,ms,i,of){if(still||ms<120)return Promise.resolve();const f=el('div','fly',(n>1?n+' ':'')+bare(name(k)));if(tone(k))f.dataset.r=tone(k);$('cut').append(f);const w=f.offsetWidth/2,h=f.offsetHeight/2,a=centre(from),b=centre(to),up=((i||0)-((of||1)-1)/2)*28;(from.classList.contains('chip')?b:a)[1]+=up;
+  return f.animate([{transform:`translate(${a[0]-w}px,${a[1]-h}px)`},{transform:`translate(${b[0]-w}px,${b[1]-h}px)`}],{duration:ms,easing:'ease-in-out',fill:'forwards'}).finished.catch(()=>{}).then(()=>f.remove());}
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+async function step(){
+  if(busy)return true;const s=SAANCHA.agla(M,here,band,bina);if(!s){done();return false;}
+  busy=true;const my=run,ms=fast?260:850,m=mach[s.kaun]||$('cut');count++;
+  say(s.naam||s.id,s.kehna||'');if(mach[s.kaun])m.classList.add('on');
+  const take=Object.entries(s.leta||{}),give=Object.entries(s.deta||{});
+  take.forEach(([k])=>chip[k].classList.add('hit'));
+  await Promise.all(take.map(([k,n],i)=>fly(chip[k],m,k,n,ms,i,take.length)));if(my!==run)return false;
+  take.forEach(([k])=>chip[k].classList.remove('hit'));
+  await Promise.all(give.map(([k,n],i)=>fly(m,chip[k],k,n,ms,i,give.length)));if(my!==run)return false;
+  SAANCHA.karo(M,here,s,bina);show();m.classList.remove('on');await wait(fast?40:still?900:250);if(my!==run)return false;busy=false;return true;}
+async function go(){if(play){play=false;$('play').textContent='Chalao';return;}if(!SAANCHA.agla(M,here,band,bina))reset();play=true;$('play').textContent='Ruko';const my=run;while(play&&my===run&&await step());if(my===run){play=false;$('play').textContent='Chalao';}}
+function done(){fast=false;say(count?'Ab aage kuch nahi ho sakta':'Shuru hi nahi ho sakta',count+' kadam hue.');if(asked)answer(asked);}
+const list=o=>Object.keys(o).map(k=>bare(name(k))+(sub(name(k))?' ('+sub(name(k))+')':'')+' '+o[k]).join(', ');
+function answer(q){const r=SAANCHA.agar(M,q.band,q.bina),a=$('ans'),row=(b,t,c)=>{if(!t)return;const p=el('p'),h=el('b',c||'',b+' ');p.append(h,document.createTextNode(t));a.append(p);};a.replaceChildren();
+  row('Ruka:',r.ruke.map(i=>(M.kadam.find(s=>s.id===i)||{}).naam||i).join('; '),'no');row('Zyada:',list(r.jama));row('Kam:',list(r.kam));row('Kyun:',q.kyun);a.hidden=false;}
+const qs=[];function marks(){qs.forEach(([b,q])=>b.setAttribute('aria-pressed',String(q===asked)));}
+(M.agar||[]).forEach(q=>{const b=el('button','',q.sawaal);b.type='button';b.onclick=()=>{asked=q;marks();band=[...(q.band||[])];bina=[...(q.bina||[])];const a=$('ans');a.replaceChildren(el('p','','Pehle sochiye: kya rukega, aur kya jama hoga? Model chal raha hai…'));a.hidden=false;reset(q.sawaal);fast=true;go();};qs.push([b,q]);$('q').append(b);});
+if(!qs.length)$('q').hidden=true;
+marks();
+$('play').onclick=()=>{fast=false;go();};$('one').onclick=()=>{fast=false;play=false;$('play').textContent='Chalao';step();};
+$('back').onclick=()=>{asked=null;band=[];bina=[];$('ans').hidden=true;marks();reset();};
+(M.kitab||[]).forEach(f=>{const r=el('tr'),d=el('td','',f.kya);if(f.farak)d.append(el('small','',f.farak));r.append(d,el('td','n',f.kitna),el('td','n',f.model));$('book').append(r);});
+M.kadam.forEach(s=>{const l=el('li');l.append(el('b','',(s.naam||s.id)+'. '),document.createTextNode(s.kehna||''));$('steps').append(l);});
+reset();
+})();
+</script>

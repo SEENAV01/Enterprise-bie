@@ -72,7 +72,7 @@ EXAMPLE: the chhaya of another heading ({example_name}, a passed film, tagged li
 
 BOOK ITEMS this heading teaches:
 {book}
-
+{model}
 TEACHER LINES ({n} in all; n starts at 1 in each film):
 {lines}
 
@@ -83,6 +83,12 @@ WRITE in {work}:
    with one entry per teacher line of that film: n, kaam, shape, duniya, cheezein, kriya, shabd, raasta, badlaav, hisaab
    (when it is due), dekhna, and naya only when needed.
 When every file is written, reply DONE."""
+
+MODEL = """
+THE HEADING'S CHECKED MODEL (what takes part in each step, how many and where; BIE holds every hisaab to it, so take your
+counts from here and never work them out again):
+{model}
+"""
 
 AGAIN = """BIE checked the chhaya in {work} against the sawaal-suchi and found these problems:
 {problems}
@@ -202,7 +208,7 @@ def run_tags(args, *, run=None, binary: str = "") -> dict:
     import vm_claude
     import vm_studio
     import chhaya_board
-    from bie.brain import chhaya, sawaal, studio_script
+    from bie.brain import chhaya, pehchaan, saancha, sawaal, studio_script
     run = run or subprocess.run
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
@@ -242,10 +248,12 @@ def run_tags(args, *, run=None, binary: str = "") -> dict:
         example_name, example = example_for(hold)
         summary["example"] = example_name
         n_all = sum(len(t) for t in texts.values())
+        known = saancha.for_heading(heading.get("section") or "")     # the heading's one checked model, where it has one
         fill = dict(work=work, title=heading.get("title") or args.videos, heading=heading.get("section") or args.videos,
                     films_note=", ".join(f"{f} ({len(texts[f])} lines)" for f in films), n=n_all,
                     lists=brief_lists(sawaal.load()), example_name=example_name, example=example,
                     book="\n\n".join(f"[{i}] {items[i].get('content', '')}" for i in taught) or "(none)",
+                    model=MODEL.format(model=saancha.brief(known)) if known else "",
                     lines=heading_lines(questions), files=", ".join(f"lines-{f}.json" for f in films))
         env = vm_claude.environment()
         binary = binary or shutil.which("claude") or "claude"
@@ -267,6 +275,8 @@ def run_tags(args, *, run=None, binary: str = "") -> dict:
             kosh, parts, problems = read_chhaya(work, films)
             if kosh is not None:
                 problems += chhaya.check_heading(kosh, parts, texts)
+                if known:
+                    problems += [f"lines-{f}.json {m}" for f, part in parts.items() for m in saancha.film_jaanch(part, fill["heading"])]
             summary["steps"].append({"round": round_no, "turns": result.get("num_turns"), "usage": got,
                                      "minutes": round((time.time() - step_started) / 60, 1), "problems": len(problems),
                                      "reply": str(result.get("result") or "")[-300:]})
@@ -285,7 +295,8 @@ def run_tags(args, *, run=None, binary: str = "") -> dict:
                       "films": {f: {"title": (q.get("heading") or {}).get("title") or "", "lines": texts[f],
                                     "tags": tags_by_film[f]} for f, q in zip(films, questions) if f in tags_by_film},
                       "problems": problems, "jaan": chhaya.jaan(list(tags_by_film.values())),
-                      "almaari": chhaya.almaari(kosh), "naye": chhaya.naye(tags_by_film)}
+                      "almaari": chhaya.almaari(kosh), "naye": chhaya.naye(tags_by_film),
+                      "pehchaan": pehchaan.clashes(kosh)}         # one thing under two names, or a wrong structure: said
             (work / "chhaya.json").write_text(json.dumps(bundle, ensure_ascii=False, indent=1), encoding="utf-8")
             summary["jaan"] = bundle["jaan"]
         summary.update(status="ok" if not problems else "needs_fix", problems=problems, rounds=len(summary["steps"]),

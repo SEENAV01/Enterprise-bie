@@ -36,7 +36,7 @@ WEEK_TOKENS = 2_600_000_000
 # the goal of 21 December, shared over the book's headings (19 chapters, about 280 headings: Chapter 11 and 12's count)
 GOAL = {"week_percent": 50.0, "hours": 72.0, "headings": 280}
 PARTS = ("kitaab", "naksha", "script", "chhaya", "film", "game", "notes", "aur")
-STAGE = {"understand": "kitaab", "naksha": "naksha", "script": "script", "chapter": "script", "tags": "chhaya",
+STAGE = {"understand": "kitaab", "naksha": "naksha", "script": "script", "chapter": "script", "tags": "chhaya", "saancha": "naksha",
          "film": "film", "khel": "game", "book": "notes"}
 
 

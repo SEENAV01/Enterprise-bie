@@ -73,7 +73,7 @@ COLLECTIONS = ("source", "knowledge", "teaching", "visual", "scientific", "corre
                "evaluation", "unsorted")
 BY_STAGE = {("understand", None): "source", ("studio", "naksha"): "knowledge", ("studio", "chapter"): "knowledge",
             ("studio", "questions"): "knowledge", ("chain", None): "knowledge", ("lesson", None): "teaching",
-            ("studio", "script"): "teaching", ("studio", "tags"): "teaching", ("studio", "pyq"): "teaching",
+            ("studio", "script"): "teaching", ("studio", "tags"): "teaching", ("studio", "saancha"): "scientific", ("studio", "pyq"): "teaching",
             ("studio", "book"): "teaching", ("studio", "student"): "teaching", ("notespages", None): "teaching",
             ("studio", "khel"): "teaching", ("gamelevels", None): "teaching", ("game", None): "teaching",
             ("studio", "film"): "visual", ("studio", "films"): "visual", ("studio", "dub"): "visual",

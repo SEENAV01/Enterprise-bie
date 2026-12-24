@@ -123,11 +123,11 @@ def passed(only=()) -> list:
 def checked(film: dict, one: dict) -> list:
     """Every message of BIE's checks on a form (the same checks for the old form and the new one)."""
     import film_check
-    from bie.brain import chhaya_film, sach
+    from bie.brain import bola_dikha, chhaya_film, sach
     maps = chhaya_film.clean_part_ids(json.loads(one["inputs"].get("maps.json") or '{"worlds": {}}'))
     drawn = json.loads(one["inputs"]["pictures.json"]) if one["inputs"].get("pictures.json") else None
     got = [m for v in film_check.check(film, one["question"], drawn).values() if isinstance(v, list) for m in v]
-    return [str(m) for m in got] + [str(m) for m in sach.picture(film, maps)]
+    return [str(m) for m in got + sach.picture(film, maps) + bola_dikha.faults(film, maps, one.get("chhaya") or {})]
 
 
 def showing(film: dict) -> dict:

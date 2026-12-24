@@ -811,6 +811,8 @@ class Writer:
         self.said = bole_naam.said(chhaya, lines, actor, studio_film.KIT["molecules"])     # every name the script says it by
         studio_film.SAID_NAMES.clear()
         studio_film.SAID_NAMES.update(self.said)
+        from . import saancha
+        self.model = saancha.for_heading(chhaya.get("heading") or "")      # the heading's one checked model, where it has one
         self.rows = sorted(chhaya.get("lines") or [], key=lambda r: r.get("n") or 0)
         self.gaps: list = []
         self.here, self.wants = "", {}     # the world being written, and what each world's map must give
@@ -2688,11 +2690,17 @@ class Writer:
         cycle se", "Pᵢ: fats se" and "CoA: tel ki boondein se", because those names stood nearest (23 December 2026; no
         check had caught it). Known are: what an earlier line of the film made it from ("Acetyl CoA: Fatty acid se"); the
         dissolved carriers and small ions every enzyme takes from the space around it (``POOL``), with that space's name
-        when the world has one; CO₂ and O₂, from the air. The rest waits for the script's own why-how chain."""
+        when the world has one; CO₂ and O₂, from the air; and the one step of the heading's own model that makes it
+        (``saancha``). The rest waits for the script's own why-how chain."""
         made = getattr(self, "made_from", {}).get(what)
         key = norm(what)
         if made and key not in POOL and made not in {self.shown_name(str(m)) for m in makes}:
             return f"{made} se"         # never "Fatty acid: Fat molecule se" where a fat is being made from it
+        if self.model:
+            from . import pehchaan, saancha
+            gives = saancha.kahan_se(self.model, pehchaan.cid(what))
+            if len(gives) == 1 and gives[0][1]:             # the model has one step that makes it ("UQH₂: Complex I se")
+                return re.sub(r"\s*\([^)]*\)", "", saancha.naam(self.model, gives[0][1])).strip() + " se"
         if key in GASES:
             return "hawa se"
         if key not in POOL:

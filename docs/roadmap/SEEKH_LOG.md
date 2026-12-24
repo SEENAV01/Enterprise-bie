@@ -7605,3 +7605,80 @@ Research record (register form, in proportion).
     has a view of its own for that screen (`tall.html`, letters 1.78 times as large), which this ruler does not see;
     register 1.10.
   - Teaching quality is Navin's to judge; he has not seen these films.
+
+## 24 December 2026: one id for a thing, and the first shared model (Raasta 2, B0; register L.18 and 2.2; research register)
+
+- **Problem.** Film, game, notes and tutor each named a thing in their own words and each worked out for itself what
+  happens in a process. "Pyruvic acid" in a film and "Pyruvate" in a note were two things to BIE, and nothing but words
+  could be compared. Navin's fifth adjustment (23 December, 23:09): the shared scientific model and the common ids come
+  before film, game, Living Book and tutor.
+- **Baseline.** On the 13 saved films of 12.6 and 12.2 the chhayas carry 153 names of things and no id. No output of BIE
+  could be checked against a model of its process, only against lists of facts (`gyaan.py`) and rules on wording.
+- **Changed in BIE: the ids** (`bie/brain/pehchaan.py`, `pehchaan.json`). A thing's id comes from its structure when it
+  has one (the first block of its InChIKey, so an acid and its salt are one thing), else from the book's name for it. Two
+  different things of one skeleton (NADH and NAD⁺, UQ and UQH₂) keep their own ids. Each thing of a chhaya, a film, a
+  game and a notes page now carries its id, and `milan` compares any two outputs. 153 names → 144 ids on the 13 films.
+- **Changed in BIE: the model** (`bie/brain/saancha/`). A process is held once, as data: things, places, and steps that
+  take and give counted things ("complex I takes 1 NADH, 1 UQ and 5 H⁺ from the matrix; it gives 1 NAD⁺, 1 UQH₂ and 4 H⁺
+  on the other side"). It is a net of steps over counted things (a Petri net, known since 1962 and used for metabolism;
+  not an invention). From that one data the code answers:
+  - is it true: atoms and charge kept in every step, no carrier emptied that nothing fills, and the book's own numbers met;
+  - what happens, step by step, from any start; and what if (a complex blocked, no oxygen): what stops and what piles up;
+  - where a thing comes from and where it goes: the film's origin corner reads it now (rule E4);
+  - does a line's hisaab agree with the step it shows: a film of a heading with a model is held to it.
+- **The first model: NCERT 12.4.2** (`shwasan_ets.json`): six steps, each with its book item. It meets the figure's 4, 4
+  and 2 H⁺ and one water for ½O₂. **It also shows where the book disagrees with itself:** 10 H⁺ at 4 H⁺ an ATP give 2.5 ATP
+  for an NADH and 1.5 for an FADH₂, while the text says 3 and 2. The model keeps both, with what each is for (the exam, the
+  understanding), and a difference left unexplained fails its check. Both written scripts of 12.4.2 say the same.
+- **A page that runs the model** (`tools/saancha_page.py`, for any model): every count on the screen, one step at a time,
+  a tap stops a machine, and the model's own what-ifs (no oxygen, cyanide, oligomycin, complex I or III stopped). Its
+  engine (`chalao.js`) is for the game, the film's "Andar jao" and the tutor too; a test runs it beside the Python one on
+  every machine and thing removed, and both must agree.
+- **Mutation test.** Eight wrong facts put in one at a time (one water from an O₂, 3 H⁺ at complex I, ATP without
+  phosphate, UQ never filled, ...): all eight caught. The water cycle runs on the same engine in the tests, so it is not
+  tied to biology.
+- **Measured on saved outputs.** Forms of the 13 films and the 3 passed films unchanged (390 → 118; 38 → 25; exam 82/82).
+  12.4.2 has no film yet, so the model's effect on a film is not measured.
+- **Level.** The ids: IMPLEMENTED, wired into chhaya, film, game and notes; no live run has used them. The model engine:
+  IMPLEMENTED. The 12.4.2 model: checked by code and against the book's items; not yet read by Navin.
+- **Limits.** The 12.4.2 model was written by Claude as the first example, not by BIE. BIE writing a heading's model itself
+  from the book (held by the same checks, and compared with this one) is register 2.9's work for this capability. The model
+  counts; it has no speeds (no slowing as H⁺ fills up, no leak through the membrane).
+
+## 24 December 2026: said and shown, and one page for a heading (Raasta 2, B1a; register 4.4, 4.5, 4.6, 4.7, 2.13)
+
+- **Problem.** No check of BIE read a side or a colour a line says against the picture; reading time was not measured; a
+  new rule could find fault with a film Navin passed and nobody would see it; and Navin had to look for a heading's films,
+  game and notes one by one.
+- **Changed in BIE.** `bie/brain/bola_dikha.py`: "X ke neeche Y hai" and "sabse upar X" against the picture's own map; "hara
+  phosphate" against the vastu-kosh's colour; words to read that the voice does not say, against the line's time; and the
+  film's pace, as two numbers in its report. `teen_set.json` now holds how many faults each passed film carries, and a test
+  fails when a rule finds more. `tools/heading_page.py` puts a heading's films, game, notes, lines, open faults and cost on
+  one page, with a place for the verdict on each part.
+- **Measured.** On the 13 practice films and the 3 passed ones: one line is reported (12.6d, about 0.9 s long by its
+  words, with four words to read) and nothing false. With the pictures turned upside down, 5 lines are caught (12.6f, 12.2c). Forms: 391 → 119.
+- **Pace.** A picture stays 11 to 28 s on average and 62 s in 12.6f, against the 3 to 5 s that the October rule names for
+  biology. The camera and what happens on the picture are not counted in this number, so it is a report, not a fault.
+- **A ruler that read the wrong page (register 1.10).** Letters on an upright phone were judged on the 16:9 frame shrunk to
+  68 mm, but such a phone plays the film's own upright page, whose letters are 1.78 times as large. Opened at 390 x 844
+  (12.6b), its smallest name is 15 px high, 30 arcminutes against a bar of 24. With the ruler set right no word is too
+  small; what is left are things: 6 lines before today's changes, 16 of 388 after them (29 to 39 against a bar of 40;
+  carbon balls and electrons, smaller since molecules no longer cover the picture). The screens' total by this ruler: 170
+  before, 98 after (183 and 111 by the old one).
+- **Level.** TECHNICALLY VERIFIED on saved films. Still open in 4.6: hearing the finished film's voice and matching it with
+  the script (it waits for the voice decision, register 9.1).
+
+## 24 December 2026: BIE writes a heading's model itself (Raasta 2, B1b begins; register 2.9 for 2.2)
+
+- **Problem.** The first shared model (NCERT 12.4.2) was written by Claude. A capability counts only when BIE makes it, and
+  every new chapter needs its own models.
+- **Changed in BIE.** A new VM stage, `saancha` (`tools/vm_claude_saancha.py`): BIE's writer gets a heading's book items and
+  one small example from chemistry, and writes the process in names ("NADH@Matrix": 1). Code gives each name its id and
+  holds the draft (`bie/brain/saancha/likho.py`): atoms, charge, electrons, a book item for every step, the book's numbers,
+  what-ifs that really stop something. Faults go back in the writer's own words, at most three times. The writer has no
+  command and reads no file, as in the chhaya stage; it is refused the repository's own model of the same heading, and the
+  run says how far the two agree step by step (`mel`). The chhaya's writer now gets a heading's model in its message, and
+  its hisaab is held to it.
+- **Measured.** In tests only, with a stand-in writer: the first model said in names comes back with 6 of 6 steps and 6 of 6
+  numbers; seven faults put in are each told.
+- **Level.** IMPLEMENTED. No live run yet. The first one is 12.4.2 itself, so that BIE's model stands beside the first.

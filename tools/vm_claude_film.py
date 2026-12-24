@@ -893,6 +893,8 @@ def code_form(work: Path, shadow: dict, question: dict, passed: dict | None = No
             shot["visual"]["image_prompt"] = said
     from bie.brain import naqsha                     # a diagram's names stand in its own boxes (rule N5)
     naqsha.write_names(film["shots"], lambda shot: worlds.get(chhaya_film.norm(shot["place"])))
+    from bie.brain import pehchaan                   # what the film shows, by the ids the game and the notes use too
+    film["cheezein"] = pehchaan.of_film(shadow)
     kept = None
     if passed is not None:                           # a passed film continued: only the shots its notes name change
         film, kept = chhaya_film.keep_shots(passed, film, again)
@@ -914,6 +916,11 @@ def code_form(work: Path, shadow: dict, question: dict, passed: dict | None = No
     # membrane with no ATP synthase, a name far from the thing it names
     from bie.brain import sach
     checked["science"] = list(checked.get("science") or []) + sach.picture(film, maps)
+    from bie.brain import saancha                    # each line's hisaab against the heading's one model, where it has one
+    checked["science"] += saancha.film_jaanch(shadow)
+    from bie.brain import bola_dikha                 # a side, a colour or a word to read the voice and the picture disagree on
+    checked["bola"] = bola_dikha.faults(film, maps, shadow)
+    report["raftaar"] = bola_dikha.raftaar(film)
     report = dict(report, missing_voices=sum(1 for l in lines if not l["voice"]),
                   checks={k: v for k, v in checked.items() if isinstance(v, list) and v})
     if fixed:

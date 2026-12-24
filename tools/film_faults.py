@@ -172,6 +172,9 @@ SCREENS = {"phone_upright": (68.0, 300.0), "phone_sideways": (140.0, 300.0), "la
 THING_ARCMIN = 40.0   # the thing a line acts on (a molecule, an ion, an electron): about 3.5 mm on a phone 30 cm away.
                       # Navin called the water small in Claude's demo v2 of 11.6.3b (11:40): it made about 24' upright
 WORD_ARCMIN = 24.0    # a word's box (a name card, a big word): about 2 mm high upright, easy to read at 30 cm
+LETTERS = {"phone_upright": 1.78}   # an upright phone plays the film's own upright page (tall.html, and its MP4), whose
+                      # letters are 1.78 times as large beside the picture as in the 16:9 frame measured here. Measured on
+                      # that page at 390 x 844 (12.6b, 24 December 2026): the smallest name is 15 px high, 30'
 WORD_HELD = 2         # a word counts once it stays this many steps (a word flying past is not judged)
 
 
@@ -200,7 +203,7 @@ def screen_sizes(steps: list, view_px: float = 1280.0) -> dict:
     word = min(held) if held else None
     return {"thing_px": thing, "word_px": word, "frame_px": view_px,
             "screens": {name: {"thing": None if thing is None else round(arcmin(thing, name, view_px), 1),
-                               "word": None if word is None else round(arcmin(word, name, view_px), 1)}
+                               "word": None if word is None else round(arcmin(word * LETTERS.get(name, 1), name, view_px), 1)}
                         for name in SCREENS}}
 
 
