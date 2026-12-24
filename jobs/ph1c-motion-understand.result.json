@@ -1,0 +1,75 @@
+{
+ "cost_inr": 0.0,
+ "error": null,
+ "exit_code": 1,
+ "failed_parts": null,
+ "finished_at": 1798114882.0162632,
+ "ganit": {
+  "ready": true
+ },
+ "job": "ph1c-motion-understand",
+ "map_status": "passed",
+ "minutes": 19.9,
+ "ocr": {
+  "how": "unpacked earlier",
+  "version": "tesseract 5.3.4"
+ },
+ "plan_usage_after": {
+  "codex": {
+   "rateLimitResetCredits.availableCount": 1,
+   "rateLimits.planType": "prolite",
+   "rateLimits.primary.resetsAt": 1798339957,
+   "rateLimits.primary.usedPercent": 19,
+   "rateLimits.primary.windowDurationMins": 10080,
+   "rateLimitsByLimitId.codex.planType": "prolite",
+   "rateLimitsByLimitId.codex.primary.resetsAt": 1798339957,
+   "rateLimitsByLimitId.codex.primary.usedPercent": 19,
+   "rateLimitsByLimitId.codex.primary.windowDurationMins": 10080
+  },
+  "codex-checker": {
+   "rateLimitResetCredits.availableCount": 1,
+   "rateLimits.planType": "prolite",
+   "rateLimits.primary.resetsAt": 1798339957,
+   "rateLimits.primary.usedPercent": 19,
+   "rateLimits.primary.windowDurationMins": 10080,
+   "rateLimitsByLimitId.codex.planType": "prolite",
+   "rateLimitsByLimitId.codex.primary.resetsAt": 1798339957,
+   "rateLimitsByLimitId.codex.primary.usedPercent": 19,
+   "rateLimitsByLimitId.codex.primary.windowDurationMins": 10080
+  }
+ },
+ "quality": {
+  "cost_usd": 0.0,
+  "cost_usd_per_page": 0.0,
+  "deeper_questions": 361,
+  "items": 289,
+  "items_from_image": 289,
+  "items_unpacked": 237,
+  "map_passed": true,
+  "naksha_tokens_estimate": 17136,
+  "outside_answers": 512,
+  "pages": 14,
+  "pages_passed": 14,
+  "pages_reused": 14,
+  "real_world_filled": 0,
+  "real_world_from_ai": 0,
+  "real_world_from_library": 0,
+  "real_world_needed": 0,
+  "real_world_ok": 0,
+  "teachable_items": 263,
+  "teacher_questions": 867,
+  "terms_opened": 219,
+  "type_check": {
+   "agree": 64,
+   "code_silent": 58,
+   "explained": 43,
+   "follows_parent": 98,
+   "role": 26
+  },
+  "why_steps": 470
+ },
+ "results": "blindtest-results:runs/vm-ph1c-motion-understand-brain-understand",
+ "started_at": 1798113689.5936944,
+ "status": "ok",
+ "stop_reason": null
+}
