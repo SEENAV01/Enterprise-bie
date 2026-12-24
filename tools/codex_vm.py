@@ -89,6 +89,12 @@ STUDIO_STAGES = ("questions", "naksha", "script", "films", "games", "book", "pyq
 # CPU (Rs 0) with its built-in voice or Navin's clip (/etc/bie/voice, "sirf VM par private"); the audio stays in
 # BIE_HOME/private/voice/<job id>/ and only numbers (seconds, characters, durations.json) are published.
 REFERENCES = ("default", "navin")
+# level: Navin's answer when BIE's level check stops a reading run ("stopped: level"): the run teaches at this profile
+# and trusts it (run_brain --level <id> --trust-level). Only the ids of bie/brain/rulebook/level_profiles.json, and only
+# for the sections run_brain reads a book in (Navin, 24 December 2026, on a card: Physics Chapter 2 at "Class 11, NEET/JEE",
+# and his security yes "Haan, 'level' khaana jodo"; the book read as school because physics words are short).
+LEVELS = tuple(sorted(json.loads((ROOT / "bie" / "brain" / "rulebook" / "level_profiles.json").read_text(encoding="utf-8"))["profiles"]))
+LEVEL_SECTIONS = ("understand", "lesson", "director", "notes", "game", "visual", "chain")
 # stage tags may name the writer's model and effort (Navin, 6 December 2026, 01:33: "sasti jaanch kar lete hai tg2 ko
 # halke model par dobara chala kar"): a Claude Code alias and an effort level, nothing else
 WRITER_MODELS = ("opus", "sonnet", "haiku")
@@ -148,7 +154,7 @@ def validate(job: dict) -> dict:
                "keep_from",
                "per_window", "plan", "voice_from", "review", "film_from", "redo", "mp4", "tall", "writer_model", "effort",
                "chhaya",
-               "form", "form_again", "commit", "action", "layout", "slim", "memory", "place_fresh"}
+               "form", "form_again", "commit", "action", "layout", "slim", "memory", "place_fresh", "level"}
     unknown = sorted(set(job) - allowed)
     if unknown:
         raise JobError("unknown fields: " + ", ".join(unknown))
@@ -164,6 +170,8 @@ def validate(job: dict) -> dict:
             raise JobError("backup: only id, action (backup or verify) and a note")
     elif out.get("action"):
         raise JobError("action: only for backup")
+    if "level" in out and (out["level"] not in LEVELS or out["section"] not in LEVEL_SECTIONS):
+        raise JobError("level: one of " + ", ".join(LEVELS) + ", only for " + ", ".join(LEVEL_SECTIONS))
     if out.get("look") and out["look"] not in LOOKS:      # how a studio film's pictures are drawn (Navin, 24 November 2026)
         raise JobError("look: one of " + ", ".join(LOOKS))
     if out["maker"] not in MAKERS or out["reviewer"] not in REVIEWERS:
@@ -449,6 +457,8 @@ def argv(job: dict, out: Path, python: str = sys.executable) -> list:
     for name in ("with_visual", "with_canvas", "with_show", "render", "fake"):
         if job.get(name):
             cmd.append("--" + name.replace("_", "-"))
+    if job.get("level"):                            # Navin's answer to a level stop, trusted (24 December 2026)
+        cmd += ["--level", str(job["level"]), "--trust-level"]
     return cmd
 
 
