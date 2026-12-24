@@ -1,0 +1,5107 @@
+{
+ "chapter_title": "2. Motion in a Straight Line",
+ "naksha": true,
+ "questions": [
+  {
+   "id": "a01",
+   "pillar": "2.1",
+   "question": "Motion ko describe karne ke liye kya dekhna chahiye?",
+   "hook": "Scene: sota hua insaan—kya uske andar sab kuch ruk gaya?",
+   "points": [
+    {
+     "block_ids": [
+      "p0001-b0006",
+      "p0001-b0007",
+      "p0001-b0008.2",
+      "p0001-b0009.2",
+      "p0001-b0010.2"
+     ],
+     "point": "Motion is common to everything in the universe. We walk, run and ride a bicycle. Even when we are sleeping, air moves into and out of our lungs and blood flows in arteries and veins. We see leaves fal",
+     "kind": "facts_numbers",
+     "item_id": "p001-i4"
+    },
+    {
+     "block_ids": [
+      "p0001-b0012.2",
+      "p0001-b0013.2",
+      "p0001-b0014.2",
+      "p0001-b0015.2"
+     ],
+     "point": "The earth rotates once every twenty-four hours and revolves round the sun once in a year. The Sun itself is in motion in the Milky Way, which is again moving within its local group of galaxies.",
+     "kind": "facts_numbers",
+     "item_id": "p001-i5"
+    },
+    {
+     "block_ids": [
+      "p0001-b0016"
+     ],
+     "point": "Motion is change in position of an object with time.",
+     "kind": "definition",
+     "item_id": "p001-i6"
+    },
+    {
+     "block_ids": [
+      "p0001-b0016",
+      "p0001-b0018"
+     ],
+     "point": "How does the position change with time ?",
+     "kind": "none",
+     "item_id": "p001-i7"
+    },
+    {
+     "block_ids": [
+      "p0001-b0018",
+      "p0001-b0020",
+      "p0001-b0022",
+      "p0001-b0023",
+      "p0001-b0024",
+      "p0001-b0025",
+      "p0001-b0026",
+      "p0001-b0027"
+     ],
+     "point": "In this chapter, we shall learn how to describe motion. For this, we develop the concepts of velocity and acceleration. We shall confine ourselves to the study of motion of objects along a straight li",
+     "kind": "definition",
+     "item_id": "p001-i8"
+    },
+    {
+     "block_ids": [
+      "p0001-b0028",
+      "p0001-b0029",
+      "p0001-b0030",
+      "p0001-b0031",
+      "p0001-b0032",
+      "p0001-b0033"
+     ],
+     "point": "In our discussions, we shall treat the objects in motion as point objects. This approximation is valid so far as the size of the object is much smaller than the distance it moves in a reasonable durat",
+     "kind": "cause_effect",
+     "item_id": "p001-i9"
+    },
+    {
+     "block_ids": [
+      "p0001-b0034",
+      "p0001-b0035"
+     ],
+     "point": "In Kinematics, we study ways to describe motion without going into the causes of motion.",
+     "kind": "definition",
+     "item_id": "p001-i10"
+    },
+    {
+     "block_ids": [
+      "p0001-b0035",
+      "p0001-b0036",
+      "p0001-b0037"
+     ],
+     "point": "What causes motion described in this chapter and the next chapter forms the subject matter of Chapter 4.",
+     "kind": "facts_numbers",
+     "item_id": "p001-i11"
+    }
+   ],
+   "film": {
+    "length": "long",
+    "showing_moment": "Sleeping person with lungs and blood-flow inset"
+   },
+   "game_stage": {
+    "mechanic": "choose_and_see",
+    "idea": ""
+   },
+   "naksha": {
+    "id": "a01",
+    "section": "2.1",
+    "title": "Sote waqt bhi motion hota hai?",
+    "question": "Motion ko describe karne ke liye kya dekhna chahiye?",
+    "teaches": [
+     "p001-i4",
+     "p001-i5",
+     "p001-i6",
+     "p001-i7",
+     "p001-i8",
+     "p001-i9",
+     "p001-i10",
+     "p001-i11"
+    ],
+    "recalls": [],
+    "builds_on": [],
+    "prerequisite": "Everyday position, earlier/later time aur length comparison.",
+    "opens_with": "Scene: sota hua insaan—kya uske andar sab kuch ruk gaya?",
+    "recall_line": "",
+    "next_question": "Interval ki average velocity se kisi ek pal ki velocity kaise milegi?",
+    "story": [
+     "Breathing aur blood flow se motion identify karo; Earth rotation se Sun aur Milky Way tak scale badhao.",
+     "Worked example: toy car ko fixed floor markings aur successive clock readings ke saamne track karo; position time ke saath badalne ko motion kaho.",
+     "'Position time ke saath kaise badalti hai?' pose karke velocity aur acceleration ke descriptive roles batao.",
+     "Rectilinear motion, uniform acceleration aur relative velocity ko roadmap-level meaning do.",
+     "Concrete example: long journey par train ko point maano, platform clear karte waqt uski length restore karo.",
+     "Kinematics ko description tak rakho; causes ka discussion later Chapter 4 ke liye hone ki baat apne shabdon mein kaho."
+    ],
+    "analogy": {
+     "for": "Point-object approximation",
+     "picture": "Long-route map par train ka dot",
+     "why_it_fits": "Journey scale par size negligible ho sakti hai, platform-clearance mein nahi."
+    },
+    "examples": [
+     "Toy car ki successive timed positions; intercity train versus platform clearance."
+    ],
+    "real_world": [
+     "Sleeping mein breathing aur blood flow",
+     "Intercity train journey aur platform clearance"
+    ],
+    "terms": [
+     "motion",
+     "arteries and veins",
+     "rotates",
+     "revolves",
+     "Milky Way",
+     "position",
+     "time",
+     "rectilinear motion",
+     "velocity",
+     "acceleration",
+     "uniform acceleration",
+     "relative velocity",
+     "point objects",
+     "approximation",
+     "much smaller",
+     "Kinematics",
+     "causes of motion"
+    ],
+    "outside_book": [
+     {
+      "what": "Train journey versus platform-clearance illustration",
+      "why": "Point approximation ki scale dependence dikhana."
+     }
+    ],
+    "saman": [
+     {
+      "id": "s1",
+      "shows": "Sleeping person with lungs and blood-flow inset",
+      "kind": "cutaway",
+      "for_items": [
+       "p001-i4"
+      ],
+      "why": "Whole-body rest internal motion ko nahi rokta.",
+      "reuse_of": ""
+     },
+     {
+      "id": "s2",
+      "shows": "Earth rotation, solar orbit aur galactic scale",
+      "kind": "diagram",
+      "for_items": [
+       "p001-i5"
+      ],
+      "why": "Motion ke larger-scale examples.",
+      "reuse_of": ""
+     },
+     {
+      "id": "s3",
+      "shows": "Timed toy-car positions, straight track aur two moving bicycle markers",
+      "kind": "diagram",
+      "for_items": [
+       "p001-i6",
+       "p001-i7",
+       "p001-i8"
+      ],
+      "why": "Definition aur chapter roadmap ko concrete banana.",
+      "reuse_of": ""
+     },
+     {
+      "id": "s4",
+      "shows": "Train as route dot versus extended train; description and causes panels",
+      "kind": "diagram",
+      "for_items": [
+       "p001-i9",
+       "p001-i10",
+       "p001-i11"
+      ],
+      "why": "Approximation aur kinematics ka scope clarify karna.",
+      "reuse_of": ""
+     }
+    ],
+    "minutes": 7,
+    "before": [],
+    "after": [
+     "a02: Ek pal ki velocity kaise naapoge?",
+     "a03: Velocity ka sign aur speed ka magnitude",
+     "a04: Velocity ki slope, area aur badlav",
+     "a05: Teen equations, do derivation routes",
+     "a06: Upar phenko ya chhodo: gravity wahi",
+     "a07: Brake lagne se pehle aur baad"
+    ]
+   }
+  },
+  {
+   "id": "a02",
+   "pillar": "2.2",
+   "question": "Time interval zero ke paas jaaye toh velocity ka kya hota hai?",
+   "hook": "Number puzzle: 3.92, 3.86, 3.845—yeh kis value ki taraf ja rahe hain?",
+   "points": [
+    {
+     "block_ids": [
+      "p0002-b0004",
+      "p0002-b0005",
+      "p0002-b0006",
+      "p0002-b0007",
+      "p0002-b0008",
+      "p0002-b0009"
+     ],
+     "point": "The average velocity tells us how fast an object has been moving over a given time interval but does not tell us how fast it moves at different instants of time during that interval. For this, we defi",
+     "kind": "comparison",
+     "item_id": "p002-i2"
+    },
+    {
+     "block_ids": [
+      "p0002-b0010",
+      "p0002-b0011",
+      "p0002-b0012"
+     ],
+     "point": "The velocity at an instant is defined as the limit of the average velocity as the time interval Δt becomes infinitesimally small. In other words,",
+     "kind": "definition",
+     "item_id": "p002-i3"
+    },
+    {
+     "block_ids": [
+      "p0002-b0014",
+      "p0002-b0015",
+      "p0002-b0016",
+      "p0002-b0019",
+      "p0002-b0020"
+     ],
+     "point": "v = lim(Δt → 0) Δx/Δt  (2.1a)\n= dx/dt  (2.1b)",
+     "kind": "facts_numbers",
+     "item_id": "p002-i4"
+    },
+    {
+     "block_ids": [
+      "p0002-b0022",
+      "p0002-b0023",
+      "p0002-b0024",
+      "p0002-b0025",
+      "p0002-b0027",
+      "p0002-b0028",
+      "p0002-b0029",
+      "p0002-b0032",
+      "p0002-b0035"
+     ],
+     "point": "where the symbol lim(Δt→0) stands for the operation of taking limit as Δt→0 of the quantity on its right. In the language of calculus, the quantity on the right hand side of Eq. (2.1a) is the differen",
+     "kind": "definition",
+     "item_id": "p002-i5"
+    },
+    {
+     "block_ids": [
+      "p0002-b0036",
+      "p0002-b0037",
+      "p0002-b0038",
+      "p0002-b0039",
+      "p0002-b0040",
+      "p0002-b0041",
+      "p0002-b0042",
+      "p0002-b0043",
+      "p0002-b0045",
+      "p0002-b0046"
+     ],
+     "point": "We can use Eq. (2.1a) for obtaining the value of velocity at an instant either graphically or numerically. Suppose that we want to obtain graphically the value of velocity at time t = 4 s (point P) fo",
+     "kind": "process",
+     "item_id": "p002-i6"
+    },
+    {
+     "block_ids": [],
+     "point": "Position-time graph with horizontal t(s) axis from 2 to 6 s and vertical x(m) axis from 0 to 20 m. The blue curve rises increasingly steeply. P is at t = 4 s. P₁ and P₂ mark t = 3 s and 5 s; Q₁ and Q₂",
+     "kind": "figure",
+     "item_id": "p002-i7"
+    },
+    {
+     "block_ids": [
+      "p0002-b0023.2",
+      "p0002-b0025.2",
+      "p0002-b0027.2",
+      "p0002-b0028.2",
+      "p0002-b0029.2",
+      "p0002-b0031",
+      "p0002-b0032.2",
+      "p0002-b0034"
+     ],
+     "point": "Now, we decrease the value of Δt from 2 s to 1 s. Then line P₁P₂ becomes Q₁Q₂ and its slope gives the value of the average velocity over the interval 3.5 s to 4.5 s. In the limit Δt → 0, the line P₁P₂",
+     "kind": "process",
+     "item_id": "p002-i18"
+    },
+    {
+     "block_ids": [
+      "p0002-b0035.2",
+      "p0002-b0036.2",
+      "p0002-b0037.2",
+      "p0002-b0038.2",
+      "p0002-b0039.2",
+      "p0002-b0040.2",
+      "p0002-b0041.2",
+      "p0002-b0042.2",
+      "p0002-b0044",
+      "p0002-b0045.2",
+      "p0002-b0047"
+     ],
+     "point": "process graphically. But if we use numerical method to obtain the value of the velocity, the meaning of the limiting process becomes clear. For the graph shown in Fig. 2.1, x = 0.08 t³. Table 2.1 give",
+     "kind": "process",
+     "item_id": "p002-i19"
+    },
+    {
+     "block_ids": [
+      "p0002-b0049",
+      "p0002-b9001",
+      "p0002-b9002"
+     ],
+     "point": "Table 2.1 Limiting value of Δx/Δt at t = 4 s. Columns: Δt (s); t₁ (s); t₂ (s); x(t₁) (m); x(t₂) (m); Δx (m); Δx/Δt (m s⁻¹).",
+     "kind": "figure",
+     "item_id": "p002-i20"
+    },
+    {
+     "block_ids": [
+      "p0003-b0002",
+      "p0003-b0004",
+      "p0003-b0005",
+      "p0003-b0006",
+      "p0003-b0007",
+      "p0003-b0010",
+      "p0003-b0012",
+      "p0003-b0014",
+      "p0003-b0015"
+     ],
+     "point": "corresponding values of x, i.e. x(t₁) = 0.08 t₁³ and x(t₂) = 0.08 t₂³. The sixth column lists the difference Δx = x(t₂) − x(t₁) and the last column gives the ratio of Δx and Δt, i.e. the average veloc",
+     "kind": "facts_numbers",
+     "item_id": "p003-i1"
+    },
+    {
+     "block_ids": [
+      "p0003-b0016",
+      "p0003-b0017",
+      "p0003-b0018",
+      "p0003-b0019",
+      "p0003-b0022",
+      "p0003-b0025",
+      "p0003-b0027"
+     ],
+     "point": "We see from Table 2.1 that as we decrease the value of Δt from 2.0 s to 0.010 s, the value of the average velocity approaches the limiting value 3.84 m s⁻¹ which is the value of velocity at t = 4.0 s,",
+     "kind": "facts_numbers",
+     "item_id": "p003-i2"
+    }
+   ],
+   "film": {
+    "length": "long",
+    "showing_moment": "Complete Table 2.1 with stabilising quotient digits"
+   },
+   "game_stage": {
+    "mechanic": "choose_and_see",
+    "idea": ""
+   },
+   "naksha": {
+    "id": "a02",
+    "section": "2.2",
+    "title": "Ek pal ki velocity kaise naapoge?",
+    "question": "Time interval zero ke paas jaaye toh velocity ka kya hota hai?",
+    "teaches": [
+     "p002-i2",
+     "p002-i3",
+     "p002-i4",
+     "p002-i5",
+     "p002-i6",
+     "p002-i7",
+     "p002-i18",
+     "p002-i19",
+     "p002-i20",
+     "p003-i1",
+     "p003-i2"
+    ],
+    "recalls": [
+     "p001-i6"
+    ],
+    "builds_on": [
+     "a01"
+    ],
+    "prerequisite": "Signed coordinate differences, elapsed time, function substitution aur rise/run.",
+    "opens_with": "Number puzzle: 3.92, 3.86, 3.845—yeh kis value ki taraf ja rahe hain?",
+    "recall_line": "Motion time ke saath position ka badlav hai.",
+    "next_question": "Exact position formula se velocity aur speed kaise niklenge?",
+    "story": [
+     "Prerequisite bridge mein displacement final-minus-initial aur average velocity Δx/Δt kholo.",
+     "Fig. 2.1 ke saare labels read karo; centred 3–5 s secant ko 3.5–4.5 s tak contract karo.",
+     "Limit ko division by zero se alag rakho; tangent slope ko dx/dt naam do.",
+     "Worked example: x=0.08t³ par t=4 s ke aas-paas Table 2.1 ki sab rows calculate aur compare karo; Δt=2 s par Δx=7.84 m se 3.92 m s⁻¹ milta hai.",
+     "Smaller intervals ke ratios 3.86, 3.845, 3.8402 aur 3.8400 se limiting velocity 3.84 m s⁻¹ establish karo."
+    ],
+    "analogy": {
+     "for": "Local rate",
+     "picture": "Progressively tighter camera time-window",
+     "why_it_fits": "Tighter window selected instant par focus karta hai."
+    },
+    "examples": [
+     "Table 2.1: x=0.08t³ at t=4 s; shrinking intervals give 3.84 m s⁻¹."
+    ],
+    "real_world": [],
+    "terms": [
+     "average velocity",
+     "instantaneous velocity",
+     "limit",
+     "infinitesimally small",
+     "dx/dt",
+     "differential coefficient",
+     "centred at t = 4 s",
+     "tangent",
+     "slope",
+     "numerical method",
+     "Δx",
+     "limiting value"
+    ],
+    "outside_book": [
+     {
+      "what": "Signed coordinates, elapsed time aur graph-slope prerequisite bridge",
+      "why": "Supplied section in foundations ko already known maanta hai."
+     }
+    ],
+    "saman": [
+     {
+      "id": "s1",
+      "shows": "Complete Table 2.1 with stabilising quotient digits",
+      "kind": "table",
+      "for_items": [
+       "p002-i19",
+       "p002-i20",
+       "p003-i1",
+       "p003-i2"
+      ],
+      "why": "Numerical convergence visible karna.",
+      "reuse_of": ""
+     },
+     {
+      "id": "s2",
+      "shows": "Complete Fig. 2.1 with all labels and contracting centred interval",
+      "kind": "graph",
+      "for_items": [
+       "p002-i2",
+       "p002-i3",
+       "p002-i4",
+       "p002-i5",
+       "p002-i6",
+       "p002-i7",
+       "p002-i18"
+      ],
+      "why": "Secant-to-tangent limiting process explain karna.",
+      "reuse_of": ""
+     }
+    ],
+    "minutes": 11,
+    "before": [
+     {
+      "id": "a01",
+      "title": "Sote waqt bhi motion hota hai?",
+      "question": "Motion ko describe karne ke liye kya dekhna chahiye?",
+      "taught": [
+       "Motion is common to everything in the universe. We walk, run and ride a bicycle. Even when we are sleeping, air moves in",
+       "The earth rotates once every twenty-four hours and revolves round the sun once in a year. The Sun itself is in motion in",
+       "Motion is change in position of an object with time.",
+       "How does the position change with time ?",
+       "In this chapter, we shall learn how to describe motion. For this, we develop the concepts of velocity and acceleration. ",
+       "In our discussions, we shall treat the objects in motion as point objects. This approximation is valid so far as the siz",
+       "In Kinematics, we study ways to describe motion without going into the causes of motion.",
+       "What causes motion described in this chapter and the next chapter forms the subject matter of Chapter 4."
+      ],
+      "analogy": "Long-route map par train ka dot",
+      "opening": "Sleeping person with lungs and blood-flow inset"
+     }
+    ],
+    "after": [
+     "a03: Velocity ka sign aur speed ka magnitude",
+     "a04: Velocity ki slope, area aur badlav",
+     "a05: Teen equations, do derivation routes",
+     "a06: Upar phenko ya chhodo: gravity wahi",
+     "a07: Brake lagne se pehle aur baad"
+    ]
+   }
+  },
+  {
+   "id": "a03",
+   "pillar": "2.2",
+   "question": "Average speed aur average velocity ka magnitude same kyun nahi?",
+   "hook": "Question: +24 aur −24 m s⁻¹ par speedometer kya dikhayega?",
+   "points": [
+    {
+     "block_ids": [
+      "p0003-b0029",
+      "p0003-b0031",
+      "p0003-b0033",
+      "p0003-b0034",
+      "p0003-b0035",
+      "p0003-b0036",
+      "p0003-b0037",
+      "p0003-b0038",
+      "p0003-b0039",
+      "p0003-b0040",
+      "p0003-b0041",
+      "p0003-b0042",
+      "p0003-b0043",
+      "p0003-b0046",
+      "p0003-b0048"
+     ],
+     "point": "The graphical method for the determination of the instantaneous velocity is always not a convenient method. For this, we must carefully plot the position–time graph and calculate the value of average ",
+     "kind": "process",
+     "item_id": "p003-i3"
+    },
+    {
+     "block_ids": [
+      "p0003-b0050",
+      "p0003-b0050.2",
+      "p0003-b0051",
+      "p0003-b0052",
+      "p0003-b0053",
+      "p0003-b0054",
+      "p0003-b0055"
+     ],
+     "point": "Example 2.1 The position of an object moving along x-axis is given by x = a + bt² where a = 8.5 m, b = 2.5 m s⁻² and t is measured in seconds. What is its velocity at t = 0 s and t = 2.0 s. What is th",
+     "kind": "none",
+     "item_id": "p003-i4"
+    },
+    {
+     "block_ids": [
+      "p0003-b0056",
+      "p0003-b0058",
+      "p0003-b0059",
+      "p0003-b0062",
+      "p0003-b0064"
+     ],
+     "point": "Answer In notation of differential calculus, the velocity is v = dx/dt = d/dt(a + bt²) = 2bt = 5.0 t m s⁻¹. At t = 0 s, v = 0 m s⁻¹ and at t = 2.0 s, v = 10 m s⁻¹.",
+     "kind": "facts_numbers",
+     "item_id": "p003-i5"
+    },
+    {
+     "block_ids": [
+      "p0003-b0066",
+      "p0003-b0067",
+      "p0003-b0068",
+      "p0003-b0069",
+      "p0003-b0002.2",
+      "p0003-b0005.2"
+     ],
+     "point": "Average velocity = [x(4.0) − x(2.0)]/(4.0 − 2.0) = (a + 16b − a − 4b)/2.0 = 6.0 × b = 6.0 × 2.5 = 15 m s⁻¹.",
+     "kind": "facts_numbers",
+     "item_id": "p003-i6"
+    },
+    {
+     "block_ids": [
+      "p0003-b0013",
+      "p0003-b0014.2",
+      "p0003-b0015.2"
+     ],
+     "point": "Note that for uniform motion, velocity is the same as the average velocity at all instants.",
+     "kind": "comparison",
+     "item_id": "p003-i7"
+    },
+    {
+     "block_ids": [
+      "p0003-b0016.2",
+      "p0003-b0017.2",
+      "p0003-b0018.2",
+      "p0003-b0019.2"
+     ],
+     "point": "Instantaneous speed or simply speed is the magnitude of velocity. For example, a velocity of +24.0 m s⁻¹ and a velocity of −24.0 m s⁻¹ — both have an associated speed of 24.0 m s⁻¹.",
+     "kind": "definition",
+     "item_id": "p003-i8"
+    },
+    {
+     "block_ids": [
+      "p0003-b0020",
+      "p0003-b0022.2",
+      "p0003-b0024",
+      "p0003-b0026",
+      "p0003-b0028"
+     ],
+     "point": "It should be noted that though average speed over a finite interval of time is greater or equal to the magnitude of the average velocity, instantaneous speed at an instant is equal to the magnitude of",
+     "kind": "comparison",
+     "item_id": "p003-i9"
+    },
+    {
+     "block_ids": [
+      "p0003-b0030"
+     ],
+     "point": "Why so?",
+     "kind": "none",
+     "item_id": "p003-i10"
+    }
+   ],
+   "film": {
+    "length": "long",
+    "showing_moment": "Opposite ±24 velocity arrows with equal speed readings"
+   },
+   "game_stage": {
+    "mechanic": "choose_and_see",
+    "idea": ""
+   },
+   "naksha": {
+    "id": "a03",
+    "section": "2.2",
+    "title": "Velocity ka sign aur speed ka magnitude",
+    "question": "Average speed aur average velocity ka magnitude same kyun nahi?",
+    "teaches": [
+     "p003-i3",
+     "p003-i4",
+     "p003-i5",
+     "p003-i6",
+     "p003-i7",
+     "p003-i8",
+     "p003-i9",
+     "p003-i10"
+    ],
+    "recalls": [
+     "p002-i4"
+    ],
+    "builds_on": [
+     "a02"
+    ],
+    "prerequisite": "Constant aur t² ke derivatives, absolute value aur path length.",
+    "opens_with": "Question: +24 aur −24 m s⁻¹ par speedometer kya dikhayega?",
+    "recall_line": "Instantaneous velocity position-time tangent slope, ya dx/dt, hai.",
+    "next_question": "Velocity khud badle toh us badlav aur graph ki area ka kya matlab hoga?",
+    "story": [
+     "Graph, nearby data aur exact formula ke calculation routes distinguish karo.",
+     "Worked example: Example 2.1 pose aur solve karo; x=8.5+2.5t² se v=5t, v(0)=0 aur v(2)=10 m s⁻¹ nikalo.",
+     "Isi example mein 2–4 s ka displacement 30 m aur average velocity 15 m s⁻¹ calculate karo; a constant initial position hai, acceleration nahi.",
+     "Uniform motion mein average aur instantaneous velocity ki equality establish karo.",
+     "±24 m s⁻¹ se instantaneous speed=|v| kholo; return journey mein distance aur displacement cancellation compare karo.",
+     "'Why so?' pose aur answer karo: finite averaging aur magnitude ka order matter karta hai, local speed hamesha |v| hai, smooth turning instant par bhi."
+    ],
+    "analogy": {
+     "for": "Distance versus displacement",
+     "picture": "Travel record versus start-to-finish arrow",
+     "why_it_fits": "Travel record saare segments rakhta hai; net arrow opposite changes cancel karta hai."
+    },
+    "examples": [
+     "Example 2.1: x=8.5+2.5t² gives v(2)=10 m s⁻¹ and average velocity 15 m s⁻¹ over 2–4 s."
+    ],
+    "real_world": [
+     "Outward-and-return walking journey"
+    ],
+    "terms": [
+     "differential calculus",
+     "a",
+     "b",
+     "uniform motion",
+     "magnitude",
+     "finite interval"
+    ],
+    "outside_book": [
+     {
+      "what": "Polynomial differentiation and path-length/time prerequisite bridge",
+      "why": "Worked calculation aur average comparison support karna."
+     }
+    ],
+    "saman": [
+     {
+      "id": "s1",
+      "shows": "Opposite ±24 velocity arrows with equal speed readings",
+      "kind": "diagram",
+      "for_items": [
+       "p003-i8"
+      ],
+      "why": "Sign aur magnitude separate karna.",
+      "reuse_of": ""
+     },
+     {
+      "id": "s2",
+      "shows": "Example 2.1 derivative and endpoint calculations",
+      "kind": "table",
+      "for_items": [
+       "p003-i3",
+       "p003-i4",
+       "p003-i5",
+       "p003-i6",
+       "p003-i7"
+      ],
+      "why": "Instantaneous versus interval computation compare karna.",
+      "reuse_of": ""
+     },
+     {
+      "id": "s3",
+      "shows": "Return path with accumulated distance and cancelling displacement",
+      "kind": "diagram",
+      "for_items": [
+       "p003-i9",
+       "p003-i10"
+      ],
+      "why": "Finite inequality aur local equality explain karna.",
+      "reuse_of": ""
+     }
+    ],
+    "minutes": 8,
+    "before": [
+     {
+      "id": "a01",
+      "title": "Sote waqt bhi motion hota hai?",
+      "question": "Motion ko describe karne ke liye kya dekhna chahiye?",
+      "taught": [
+       "Motion is common to everything in the universe. We walk, run and ride a bicycle. Even when we are sleeping, air moves in",
+       "The earth rotates once every twenty-four hours and revolves round the sun once in a year. The Sun itself is in motion in",
+       "Motion is change in position of an object with time.",
+       "How does the position change with time ?",
+       "In this chapter, we shall learn how to describe motion. For this, we develop the concepts of velocity and acceleration. ",
+       "In our discussions, we shall treat the objects in motion as point objects. This approximation is valid so far as the siz",
+       "In Kinematics, we study ways to describe motion without going into the causes of motion.",
+       "What causes motion described in this chapter and the next chapter forms the subject matter of Chapter 4."
+      ],
+      "analogy": "Long-route map par train ka dot",
+      "opening": "Sleeping person with lungs and blood-flow inset"
+     },
+     {
+      "id": "a02",
+      "title": "Ek pal ki velocity kaise naapoge?",
+      "question": "Time interval zero ke paas jaaye toh velocity ka kya hota hai?",
+      "taught": [
+       "The average velocity tells us how fast an object has been moving over a given time interval but does not tell us how fas",
+       "The velocity at an instant is defined as the limit of the average velocity as the time interval Δt becomes infinitesimal",
+       "v = lim(Δt → 0) Δx/Δt  (2.1a)\n= dx/dt  (2.1b)",
+       "where the symbol lim(Δt→0) stands for the operation of taking limit as Δt→0 of the quantity on its right. In the languag",
+       "We can use Eq. (2.1a) for obtaining the value of velocity at an instant either graphically or numerically. Suppose that ",
+       "Position-time graph with horizontal t(s) axis from 2 to 6 s and vertical x(m) axis from 0 to 20 m. The blue curve rises ",
+       "Now, we decrease the value of Δt from 2 s to 1 s. Then line P₁P₂ becomes Q₁Q₂ and its slope gives the value of the avera",
+       "process graphically. But if we use numerical method to obtain the value of the velocity, the meaning of the limiting pro"
+      ],
+      "analogy": "Progressively tighter camera time-window",
+      "opening": "Complete Table 2.1 with stabilising quotient digits"
+     }
+    ],
+    "after": [
+     "a04: Velocity ki slope, area aur badlav",
+     "a05: Teen equations, do derivation routes",
+     "a06: Upar phenko ya chhodo: gravity wahi",
+     "a07: Brake lagne se pehle aur baad"
+    ]
+   }
+  },
+  {
+   "id": "a04",
+   "pillar": "2.3",
+   "question": "Acceleration aur displacement ko motion graphs se kaise padhein?",
+   "hook": "Historical puzzle: Galileo velocity change ko har metre se compare karein ya har second se?",
+   "points": [
+    {
+     "block_ids": [
+      "p0003-b0034.2",
+      "p0003-b0035.2",
+      "p0003-b0036.2",
+      "p0003-b0037.2",
+      "p0003-b0038.2",
+      "p0003-b0039.2",
+      "p0003-b0040.2",
+      "p0003-b0041.2",
+      "p0003-b0042.2",
+      "p0003-b0043.2",
+      "p0003-b0044",
+      "p0003-b0046.2",
+      "p0003-b0047",
+      "p0003-b0048.2",
+      "p0003-b0049",
+      "p0003-b0050.3",
+      "p0003-b0051.2"
+     ],
+     "point": "The velocity of an object, in general, changes during its course of motion. How to describe this change? Should it be described as the rate of change in velocity with distance or with time? This was a",
+     "kind": "cause_effect",
+     "item_id": "p003-i12"
+    },
+    {
+     "block_ids": [
+      "p0003-b0052.2",
+      "p0003-b0053.2",
+      "p0003-b0054.2"
+     ],
+     "point": "The average acceleration ā over a time interval is defined as the change of velocity divided by the time interval:",
+     "kind": "definition",
+     "item_id": "p003-i13"
+    },
+    {
+     "block_ids": [
+      "p0003-b0056.2",
+      "p0003-b0056.3",
+      "p0003-b0058.2",
+      "p0003-b0059.2",
+      "p0003-b0061",
+      "p0003-b0063"
+     ],
+     "point": "ā = (v₂ − v₁)/(t₂ − t₁) = Δv/Δt  (2.2)\nwhere v₂ and v₁ are the instantaneous velocities or simply velocities at time t₂ and t₁. It is the average change of velocity per unit time. The SI unit of accel",
+     "kind": "facts_numbers",
+     "item_id": "p003-i14"
+    },
+    {
+     "block_ids": [
+      "p0003-b0065",
+      "p0003-b0066.2",
+      "p0003-b0068.2",
+      "p0003-b0070"
+     ],
+     "point": "On a plot of velocity versus time, the average acceleration is the slope of the straight line connecting the points corresponding to (v₂, t₂) and (v₁, t₁).",
+     "kind": "facts_numbers",
+     "item_id": "p003-i15"
+    },
+    {
+     "block_ids": [
+      "p0004-b0002",
+      "p0004-b0003"
+     ],
+     "point": "Instantaneous acceleration is defined in the same way as the instantaneous velocity :",
+     "kind": "definition",
+     "item_id": "p004-i1"
+    },
+    {
+     "block_ids": [
+      "p0004-b0005",
+      "p0004-b0005.2",
+      "p0004-b0006"
+     ],
+     "point": "a = lim_{Δt→0} (Δv/Δt) = dv/dt   (2.3). Here a is instantaneous acceleration; v is velocity; t is time; Δv is the velocity change over Δt; dv/dt denotes the derivative of velocity with respect to time",
+     "kind": "facts_numbers",
+     "item_id": "p004-i2"
+    },
+    {
+     "block_ids": [
+      "p0004-b0008",
+      "p0004-b0009",
+      "p0004-b0010"
+     ],
+     "point": "The acceleration at an instant is the slope of the tangent to the v–t curve at that instant.",
+     "kind": "figure",
+     "item_id": "p004-i3"
+    },
+    {
+     "block_ids": [
+      "p0004-b0011",
+      "p0004-b0012",
+      "p0004-b0013",
+      "p0004-b0014",
+      "p0004-b0015",
+      "p0004-b0016",
+      "p0004-b0017",
+      "p0004-b0018"
+     ],
+     "point": "Since velocity is a quantity having both magnitude and direction, a change in velocity may involve either or both of these factors. Acceleration, therefore, may result from a change in speed (magnitud",
+     "kind": "cause_effect",
+     "item_id": "p004-i4"
+    },
+    {
+     "block_ids": [
+      "p0004-b0019",
+      "p0004-b0020",
+      "p0004-b0021",
+      "p0004-b0022",
+      "p0004-b0023",
+      "p0004-b0024"
+     ],
+     "point": "Position-time graphs for motion with positive, negative and zero acceleration are shown in Figs. 2.4 [Fig. 2.2] (a), (b) and (c), respectively. Note that the graph curves upward for positive accelerat",
+     "kind": "figure",
+     "item_id": "p004-i5"
+    },
+    {
+     "block_ids": [
+      "p0004-b0025",
+      "p0004-b0026",
+      "p0004-b0027",
+      "p0004-b0028",
+      "p0004-b0029",
+      "p0004-b0030",
+      "p0004-b0031",
+      "p0004-b0032"
+     ],
+     "point": "Although acceleration can vary with time, our study in this chapter will be restricted to motion with constant acceleration. In this case, the average acceleration equals the constant value of acceler",
+     "kind": "facts_numbers",
+     "item_id": "p004-i6"
+    },
+    {
+     "block_ids": [
+      "p0004-b0034",
+      "p0004-b0035"
+     ],
+     "point": "ā = (v − v₀)/(t − 0) or, v = v₀ + at   (2.4). ā denotes average acceleration; a is the constant acceleration; v₀ is velocity at time zero; v is velocity at time t.",
+     "kind": "facts_numbers",
+     "item_id": "p004-i7"
+    },
+    {
+     "block_ids": [],
+     "point": "Three position–time panels: (a) a blue concave-up curve decreases to a minimum and then increases, labelled Positive a; (b) a blue concave-down curve increases to a maximum and then decreases, labelle",
+     "kind": "figure",
+     "item_id": "p004-i8"
+    },
+    {
+     "block_ids": [
+      "p0004-b0043",
+      "p0004-b0044",
+      "p0004-b0046",
+      "p0004-b0048"
+     ],
+     "point": "Let us see how velocity-time graph looks like for some simple cases. Fig. 2.3 shows velocity-time graph for motion with constant acceleration for the following cases :",
+     "kind": "figure",
+     "item_id": "p004-i13"
+    },
+    {
+     "block_ids": [
+      "p0004-b0050",
+      "p0004-b0052"
+     ],
+     "point": "(a) An object is moving in a positive direction with a positive acceleration.",
+     "kind": "figure",
+     "item_id": "p004-i14"
+    },
+    {
+     "block_ids": [
+      "p0004-b0054",
+      "p0004-b0056"
+     ],
+     "point": "(b) An object is moving in positive direction with a negative acceleration.",
+     "kind": "figure",
+     "item_id": "p004-i15"
+    },
+    {
+     "block_ids": [
+      "p0004-b0002.2",
+      "p0004-b0003.2"
+     ],
+     "point": "(c) An object is moving in negative direction with a negative acceleration.",
+     "kind": "figure",
+     "item_id": "p004-i16"
+    },
+    {
+     "block_ids": [
+      "p0004-b0004",
+      "p0004-b0005.3",
+      "p0004-b0007"
+     ],
+     "point": "(d) An object is moving in positive direction till time t₁, and then turns back with the same negative acceleration.",
+     "kind": "process",
+     "item_id": "p004-i17"
+    },
+    {
+     "block_ids": [
+      "p0004-b0009.2",
+      "p0004-b0010.2",
+      "p0004-b0011.2",
+      "p0004-b0012.2",
+      "p0004-b0013.2",
+      "p0004-b0014.2",
+      "p0004-b0015.2",
+      "p0004-b0016.2",
+      "p0004-b0017.2"
+     ],
+     "point": "An interesting feature of a velocity-time graph for any moving object is that the area under the curve represents the displacement over a given time interval. A general proof of this statement require",
+     "kind": "figure",
+     "item_id": "p004-i18"
+    },
+    {
+     "block_ids": [],
+     "point": "Four velocity–time panels with vertical velocity axes and rightward time axes. (a) A straight blue line rises from v₀ at time 0 to v at time t, entirely above the time axis; dashed horizontal and vert",
+     "kind": "figure",
+     "item_id": "p004-i19"
+    },
+    {
+     "block_ids": [],
+     "point": "Velocity–time graph: vertical v-axis and horizontal t-axis, with a horizontal blue line at velocity u from time 0 to T. The shaded rectangle beneath it has height u and base T; the positive time direc",
+     "kind": "figure",
+     "item_id": "p005-i1"
+    },
+    {
+     "block_ids": [
+      "p0005-b0004",
+      "p0005-b0005",
+      "p0005-b0006",
+      "p0005-b0007",
+      "p0005-b0009"
+     ],
+     "point": "The v-t curve is a straight line parallel to the time axis and the area under it between t = 0 and t = T is the area of the rectangle of height u and base T. Therefore, area = u × T = uT which is the ",
+     "kind": "cause_effect",
+     "item_id": "p005-i5"
+    },
+    {
+     "block_ids": [
+      "p0005-b0009",
+      "p0005-b0010",
+      "p0005-b0011",
+      "p0005-b0012",
+      "p0005-b0013"
+     ],
+     "point": "How come in this case an area is equal to a distance? Think! Note the dimensions of quantities on the two coordinate axes, and you will arrive at the answer.",
+     "kind": "none",
+     "item_id": "p005-i6"
+    },
+    {
+     "block_ids": [
+      "p0005-b0015",
+      "p0005-b0016",
+      "p0005-b0018",
+      "p0005-b0019",
+      "p0005-b0021",
+      "p0005-b0022",
+      "p0005-b0024",
+      "p0005-b0025",
+      "p0005-b0027",
+      "p0005-b0028",
+      "p0005-b0029"
+     ],
+     "point": "Note that the x-t, v-t, and a-t graphs shown in several figures in this chapter have sharp kinks at some points implying that the functions are not differentiable at these points. In any realistic sit",
+     "kind": "cause_effect",
+     "item_id": "p005-i7"
+    }
+   ],
+   "film": {
+    "length": "long",
+    "showing_moment": "Inclined plane with equal-time and equal-distance markers"
+   },
+   "game_stage": {
+    "mechanic": "choose_and_see",
+    "idea": ""
+   },
+   "naksha": {
+    "id": "a04",
+    "section": "2.3",
+    "title": "Velocity ki slope, area aur badlav",
+    "question": "Acceleration aur displacement ko motion graphs se kaise padhein?",
+    "teaches": [
+     "p003-i12",
+     "p003-i13",
+     "p003-i14",
+     "p003-i15",
+     "p004-i1",
+     "p004-i2",
+     "p004-i3",
+     "p004-i4",
+     "p004-i5",
+     "p004-i6",
+     "p004-i7",
+     "p004-i8",
+     "p004-i13",
+     "p004-i14",
+     "p004-i15",
+     "p004-i16",
+     "p004-i17",
+     "p004-i18",
+     "p004-i19",
+     "p005-i1",
+     "p005-i5",
+     "p005-i6",
+     "p005-i7"
+    ],
+    "recalls": [
+     "p002-i3",
+     "p003-i8"
+    ],
+    "builds_on": [
+     "a03"
+    ],
+    "prerequisite": "Signed subtraction, slope, rectangle area aur dimensions of products.",
+    "opens_with": "Historical puzzle: Galileo velocity change ko har metre se compare karein ya har second se?",
+    "recall_line": "Velocity ka sign direction aur uska magnitude speed batata hai.",
+    "next_question": "Constant acceleration ki sloping v–t line se equations kaise derive hongi?",
+    "story": [
+     "Galileo ke free-fall aur inclined-plane studies ka short story moment do; time-rate ko distance-rate se distinguish karo.",
+     "Worked example: velocity 2 se 8 m s⁻¹ in 3 s badle toh average acceleration 2 m s⁻²; v–t secant shrink karke instantaneous acceleration dv/dt aur tangent slope kholo.",
+     "Velocity magnitude ya direction badalne se acceleration ho sakta hai; turning-car statement general hai, chapter calculations one-dimensional hain.",
+     "Fig. 2.2 ke successive tangent slopes se positive, negative aur zero acceleration padho; curvature aur velocity sign separate rakho.",
+     "Constant acceleration mein average equals instantaneous value se v=v₀+at nikalo; teacher apne shabdon mein Fig. 2.3 ke chaar cases dekhne ka invitation de.",
+     "Fig. 2.3 ke sab labels read karo. Panel (c) mein negative velocity aur negative acceleration speed badhate hain; panel (d) mein t₁ par velocity zero hai, acceleration unchanged.",
+     "Fig. 2.4 mein area uT displacement hai. Worked case u=3 m s⁻¹ aur T=2 s se +6 m nikalo; 'area distance kaise?' ka answer units (m s⁻¹)s=m se do.",
+     "General curve ke signed strips aur reversal mein opposite areas ki cancellation samjhao; signed area displacement, absolute areas ka sum distance hai.",
+     "Sharp kinks ko idealisation batao: unique derivative nahi milta; realistic transition ko rounded graph se compare karo. Related Points to ponder ka sign aur turning-point recap karo."
+    ],
+    "analogy": {
+     "for": "Signed accumulation",
+     "picture": "Plus aur minus contributions ka ledger",
+     "why_it_fits": "Opposite-direction contributions net displacement mein cancel hote hain."
+    },
+    "examples": [
+     "Velocity 2 to 8 m s⁻¹ in 3 s gives 2 m s⁻²; Fig. 2.3(c) shows negative acceleration with increasing speed; 3 m s⁻¹ for 2 s gives +6 m."
+    ],
+    "real_world": [
+     "Inclined-plane motion",
+     "Straight-road braking",
+     "Smooth vehicle acceleration transitions"
+    ],
+    "terms": [
+     "free fall",
+     "inclined plane",
+     "average acceleration",
+     "Δv",
+     "m s⁻²",
+     "Instantaneous acceleration",
+     "dv/dt",
+     "direction",
+     "curves upward",
+     "constant acceleration",
+     "v₀",
+     "Position-time graph",
+     "turns back",
+     "Velocity–time graph",
+     "area under the curve",
+     "displacement",
+     "v–t curve",
+     "parallel to the time axis",
+     "sharp kinks",
+     "differentiable",
+     "Δ",
+     "parabola",
+     "Speeding up",
+     "Opposite direction",
+     "Sign of acceleration",
+     "Momentarily at rest",
+     "Uppermost point"
+    ],
+    "outside_book": [
+     {
+      "what": "2 to 8 m s⁻¹ in 3 s numerical illustration",
+      "why": "Average acceleration aur units concrete banana."
+     },
+     {
+      "what": "3 m s⁻¹ for 2 s case and narrow signed-strip explanation",
+      "why": "Graph-area units aur general signed accumulation clarify karna."
+     }
+    ],
+    "saman": [
+     {
+      "id": "s1",
+      "shows": "Inclined plane with equal-time and equal-distance markers",
+      "kind": "diagram",
+      "for_items": [
+       "p003-i12"
+      ],
+      "why": "Time-rate select karne ka motivation.",
+      "reuse_of": ""
+     },
+     {
+      "id": "s2",
+      "shows": "Velocity readings and v–t secant contracting into tangent",
+      "kind": "graph",
+      "for_items": [
+       "p003-i13",
+       "p003-i14",
+       "p003-i15",
+       "p004-i1",
+       "p004-i2",
+       "p004-i3"
+      ],
+      "why": "Average aur instantaneous rates connect karna.",
+      "reuse_of": ""
+     },
+     {
+      "id": "s3",
+      "shows": "Velocity arrows changing length and direction",
+      "kind": "diagram",
+      "for_items": [
+       "p004-i4"
+      ],
+      "why": "Velocity-change possibilities dikhana.",
+      "reuse_of": ""
+     },
+     {
+      "id": "s4",
+      "shows": "Complete Fig. 2.2 with moving tangent markers",
+      "kind": "graph",
+      "for_items": [
+       "p004-i5",
+       "p004-i8"
+      ],
+      "why": "Curvature ko changing slope se read karna.",
+      "reuse_of": ""
+     },
+     {
+      "id": "s5",
+      "shows": "Complete Fig. 2.3 four panels and all coordinate guides",
+      "kind": "graph",
+      "for_items": [
+       "p004-i6",
+       "p004-i7",
+       "p004-i13",
+       "p004-i14",
+       "p004-i15",
+       "p004-i16",
+       "p004-i17",
+       "p004-i19"
+      ],
+      "why": "Velocity, acceleration aur reversal independently read karna.",
+      "reuse_of": ""
+     },
+     {
+      "id": "s6",
+      "shows": "Complete Fig. 2.4 u-by-T rectangle, unit product and signed-strip inset",
+      "kind": "graph",
+      "for_items": [
+       "p004-i18",
+       "p005-i1",
+       "p005-i5",
+       "p005-i6"
+      ],
+      "why": "Area-displacement derivation aur dimensional answer.",
+      "reuse_of": ""
+     },
+     {
+      "id": "s7",
+      "shows": "Sharp corner alongside rounded transition",
+      "kind": "graph",
+      "for_items": [
+       "p005-i7"
+      ],
+      "why": "Idealisation aur derivative limitation distinguish karna.",
+      "reuse_of": ""
+     }
+    ],
+    "minutes": 12,
+    "before": [
+     {
+      "id": "a01",
+      "title": "Sote waqt bhi motion hota hai?",
+      "question": "Motion ko describe karne ke liye kya dekhna chahiye?",
+      "taught": [
+       "Motion is common to everything in the universe. We walk, run and ride a bicycle. Even when we are sleeping, air moves in",
+       "The earth rotates once every twenty-four hours and revolves round the sun once in a year. The Sun itself is in motion in",
+       "Motion is change in position of an object with time.",
+       "How does the position change with time ?",
+       "In this chapter, we shall learn how to describe motion. For this, we develop the concepts of velocity and acceleration. ",
+       "In our discussions, we shall treat the objects in motion as point objects. This approximation is valid so far as the siz",
+       "In Kinematics, we study ways to describe motion without going into the causes of motion.",
+       "What causes motion described in this chapter and the next chapter forms the subject matter of Chapter 4."
+      ],
+      "analogy": "Long-route map par train ka dot",
+      "opening": "Sleeping person with lungs and blood-flow inset"
+     },
+     {
+      "id": "a02",
+      "title": "Ek pal ki velocity kaise naapoge?",
+      "question": "Time interval zero ke paas jaaye toh velocity ka kya hota hai?",
+      "taught": [
+       "The average velocity tells us how fast an object has been moving over a given time interval but does not tell us how fas",
+       "The velocity at an instant is defined as the limit of the average velocity as the time interval Δt becomes infinitesimal",
+       "v = lim(Δt → 0) Δx/Δt  (2.1a)\n= dx/dt  (2.1b)",
+       "where the symbol lim(Δt→0) stands for the operation of taking limit as Δt→0 of the quantity on its right. In the languag",
+       "We can use Eq. (2.1a) for obtaining the value of velocity at an instant either graphically or numerically. Suppose that ",
+       "Position-time graph with horizontal t(s) axis from 2 to 6 s and vertical x(m) axis from 0 to 20 m. The blue curve rises ",
+       "Now, we decrease the value of Δt from 2 s to 1 s. Then line P₁P₂ becomes Q₁Q₂ and its slope gives the value of the avera",
+       "process graphically. But if we use numerical method to obtain the value of the velocity, the meaning of the limiting pro"
+      ],
+      "analogy": "Progressively tighter camera time-window",
+      "opening": "Complete Table 2.1 with stabilising quotient digits"
+     },
+     {
+      "id": "a03",
+      "title": "Velocity ka sign aur speed ka magnitude",
+      "question": "Average speed aur average velocity ka magnitude same kyun nahi?",
+      "taught": [
+       "The graphical method for the determination of the instantaneous velocity is always not a convenient method. For this, we",
+       "Example 2.1 The position of an object moving along x-axis is given by x = a + bt² where a = 8.5 m, b = 2.5 m s⁻² and t i",
+       "Answer In notation of differential calculus, the velocity is v = dx/dt = d/dt(a + bt²) = 2bt = 5.0 t m s⁻¹. At t = 0 s, ",
+       "Average velocity = [x(4.0) − x(2.0)]/(4.0 − 2.0) = (a + 16b − a − 4b)/2.0 = 6.0 × b = 6.0 × 2.5 = 15 m s⁻¹.",
+       "Note that for uniform motion, velocity is the same as the average velocity at all instants.",
+       "Instantaneous speed or simply speed is the magnitude of velocity. For example, a velocity of +24.0 m s⁻¹ and a velocity ",
+       "It should be noted that though average speed over a finite interval of time is greater or equal to the magnitude of the ",
+       "Why so?"
+      ],
+      "analogy": "Travel record versus start-to-finish arrow",
+      "opening": "Opposite ±24 velocity arrows with equal speed readings"
+     }
+    ],
+    "after": [
+     "a05: Teen equations, do derivation routes",
+     "a06: Upar phenko ya chhodo: gravity wahi",
+     "a07: Brake lagne se pehle aur baad"
+    ]
+   }
+  },
+  {
+   "id": "a05",
+   "pillar": "2.3",
+   "question": "Constant acceleration ki equations yaad kiye bina kaise banengi?",
+   "hook": "Construction task: sloping v–t line ke neeche rectangle aur triangle alag karo.",
+   "points": [
+    {
+     "block_ids": [
+      "p0005-b0036",
+      "p0005-b0037",
+      "p0005-b0039",
+      "p0005-b0041",
+      "p0005-b0043",
+      "p0005-b0044",
+      "p0005-b0046"
+     ],
+     "point": "For uniformly accelerated motion, we can derive some simple equations that relate displacement (x), time taken (t), initial velocity (v₀), final velocity (v) and acceleration (a). Equation (2.4) alrea",
+     "kind": "facts_numbers",
+     "item_id": "p005-i9"
+    },
+    {
+     "block_ids": [
+      "p0005-b0048",
+      "p0005-b0048.2"
+     ],
+     "point": "v = v₀ + at    (2.4)",
+     "kind": "facts_numbers",
+     "item_id": "p005-i10"
+    },
+    {
+     "block_ids": [
+      "p0005-b0051",
+      "p0005-b0053",
+      "p0005-b0054",
+      "p0005-b0064",
+      "p0005-b0066",
+      "p0005-b0067"
+     ],
+     "point": "This relation is graphically represented in Fig. 2.5. The area under this curve is:\nArea between instants 0 and t = Area of triangle ABC + Area of rectangle OACD\n= ½(v − v₀)t + v₀t",
+     "kind": "cause_effect",
+     "item_id": "p005-i11"
+    },
+    {
+     "block_ids": [],
+     "point": "Velocity–time graph for uniform positive acceleration: the straight line AB runs from A at (0, v₀) to B at (t, v). O is the origin, C is (t, v₀), and D is (t, 0). Grey rectangle OACD lies below the in",
+     "kind": "figure",
+     "item_id": "p005-i12"
+    },
+    {
+     "block_ids": [
+      "p0005-b0012.2",
+      "p0005-b0013.2",
+      "p0005-b0014",
+      "p0005-b0016.2",
+      "p0005-b0016.3",
+      "p0005-b0017",
+      "p0005-b0017.2",
+      "p0005-b0017.3"
+     ],
+     "point": "As explained in the previous section, the area under v-t curve represents the displacement. Therefore, the displacement x of the object is:\nx = ½(v − v₀)t + v₀t    (2.5)",
+     "kind": "cause_effect",
+     "item_id": "p005-i21"
+    },
+    {
+     "block_ids": [
+      "p0005-b0020",
+      "p0005-b0020.2",
+      "p0005-b0023",
+      "p0005-b0026",
+      "p0005-b0026.2",
+      "p0005-b0026.3"
+     ],
+     "point": "But v − v₀ = at.\nTherefore, x = ½at² + v₀t\nor, x = v₀t + ½at²    (2.6)",
+     "kind": "facts_numbers",
+     "item_id": "p005-i22"
+    },
+    {
+     "block_ids": [
+      "p0005-b0028.2",
+      "p0005-b0031"
+     ],
+     "point": "Equation (2.5) can also be written as\nx = [(v + v₀)/2]t = v̄t    (2.7a)",
+     "kind": "facts_numbers",
+     "item_id": "p005-i23"
+    },
+    {
+     "block_ids": [
+      "p0005-b0035",
+      "p0005-b0038",
+      "p0005-b0039.2",
+      "p0005-b0042",
+      "p0005-b0044.2",
+      "p0005-b0046.2",
+      "p0005-b0047",
+      "p0005-b0048.3"
+     ],
+     "point": "where,\nv̄ = (v + v₀)/2    (constant acceleration only)    (2.7b)\nEquations (2.7a) and (2.7b) mean that the object has undergone displacement x with an average velocity equal to the arithmetic average ",
+     "kind": "facts_numbers",
+     "item_id": "p005-i24"
+    },
+    {
+     "block_ids": [
+      "p0005-b0050",
+      "p0005-b0052",
+      "p0005-b0054.2",
+      "p0005-b0054.3",
+      "p0005-b0054.4",
+      "p0005-b0055",
+      "p0005-b0056",
+      "p0005-b0057",
+      "p0005-b0058",
+      "p0005-b0059",
+      "p0005-b0060",
+      "p0005-b0061",
+      "p0005-b0062",
+      "p0005-b0063"
+     ],
+     "point": "From Eq. (2.4), t = (v − v₀)/a. Substituting this in Eq. (2.7a), we get\nx = v̄t = [(v + v₀)/2][(v − v₀)/a] = (v² − v₀²)/(2a)",
+     "kind": "facts_numbers",
+     "item_id": "p005-i25"
+    },
+    {
+     "block_ids": [
+      "p0005-b0067"
+     ],
+     "point": "v² = v₀² + 2ax    (2.8)",
+     "kind": "facts_numbers",
+     "item_id": "p005-i26"
+    },
+    {
+     "block_ids": [
+      "p0006-b0002",
+      "p0006-b0003",
+      "p0006-b0006",
+      "p0006-b0007"
+     ],
+     "point": "This equation can also be obtained by substituting the value of t from Eq. (2.4) into Eq. (2.6). Thus, we have obtained three important equations :",
+     "kind": "cause_effect",
+     "item_id": "p006-i1"
+    },
+    {
+     "block_ids": [
+      "p0006-b0008",
+      "p0006-b0011",
+      "p0006-b0014",
+      "p0006-b0014.2",
+      "p0006-b0016",
+      "p0006-b0018",
+      "p0006-b0020"
+     ],
+     "point": "v = v₀ + at\nx = v₀t + ½at²\nv² = v₀² + 2ax  (2.9a)\nconnecting five quantities v₀, v, a, t and x. These are kinematic equations of rectilinear motion for constant acceleration.",
+     "kind": "facts_numbers",
+     "item_id": "p006-i2"
+    },
+    {
+     "block_ids": [
+      "p0006-b0021",
+      "p0006-b0022",
+      "p0006-b0023",
+      "p0006-b0024",
+      "p0006-b0025",
+      "p0006-b0027",
+      "p0006-b0028",
+      "p0006-b0031",
+      "p0006-b0031.2",
+      "p0006-b0034"
+     ],
+     "point": "The set of Eq. (2.9a) were obtained by assuming that at t = 0, the position of the particle, x is 0. We can obtain a more general equation if we take the position coordinate at t = 0 as non-zero, say ",
+     "kind": "facts_numbers",
+     "item_id": "p006-i3"
+    },
+    {
+     "block_ids": [
+      "p0006-b0037",
+      "p0006-b0038",
+      "p0006-b0039"
+     ],
+     "point": "Example 2.2 Obtain equations of motion for constant acceleration using method of calculus.",
+     "kind": "none",
+     "item_id": "p006-i4"
+    },
+    {
+     "block_ids": [
+      "p0006-b0042",
+      "p0006-b0044",
+      "p0006-b0046",
+      "p0006-b0048",
+      "p0006-b0050",
+      "p0006-b0051",
+      "p0006-b0053",
+      "p0006-b0053.2",
+      "p0006-b0055",
+      "p0006-b0057",
+      "p0006-b0059"
+     ],
+     "point": "Answer By definition\na = dv/dt\ndv = a dt\nIntegrating both sides\n∫[v₀ to v] dv = ∫[0 to t] a dt\n= a ∫[0 to t] dt  (a is constant)\nv − v₀ = at\nv = v₀ + at",
+     "kind": "process",
+     "item_id": "p006-i5"
+    },
+    {
+     "block_ids": [
+      "p0006-b0063",
+      "p0006-b0063.2",
+      "p0006-b0066",
+      "p0006-b0067",
+      "p0006-b0068",
+      "p0006-b0003.2",
+      "p0006-b0007.2",
+      "p0006-b0011.2"
+     ],
+     "point": "Further, v = dx/dt\ndx = v dt\nIntegrating both sides\n∫[x₀ to x] dx = ∫[0 to t] v dt\n= ∫[0 to t] (v₀ + at) dt\nx − x₀ = v₀t + ½at²\nx = x₀ + v₀t + ½at²",
+     "kind": "process",
+     "item_id": "p006-i6"
+    },
+    {
+     "block_ids": [
+      "p0006-b0013",
+      "p0006-b0014.3",
+      "p0006-b0017",
+      "p0006-b0019",
+      "p0006-b0021.2",
+      "p0006-b0022.2",
+      "p0006-b0022.3",
+      "p0006-b0024.2",
+      "p0006-b0027.2"
+     ],
+     "point": "We can write\na = dv/dt = (dv/dx)(dx/dt) = v dv/dx\nor, v dv = a dx\nIntegrating both sides,\n∫[v₀ to v] v dv = ∫[x₀ to x] a dx\n(v² − v₀²)/2 = a(x − x₀)\nv² = v₀² + 2a(x − x₀)",
+     "kind": "process",
+     "item_id": "p006-i7"
+    },
+    {
+     "block_ids": [
+      "p0006-b0029",
+      "p0006-b0030",
+      "p0006-b0032"
+     ],
+     "point": "The advantage of this method is that it can be used for motion with non-uniform acceleration also.",
+     "kind": "cause_effect",
+     "item_id": "p006-i8"
+    },
+    {
+     "block_ids": [
+      "p0006-b0033",
+      "p0006-b0034"
+     ],
+     "point": "Now, we shall use these equations to some important cases.",
+     "kind": "none",
+     "item_id": "p006-i9"
+    }
+   ],
+   "film": {
+    "length": "long",
+    "showing_moment": "Complete Fig. 2.5 with rectangle and triangle decomposition"
+   },
+   "game_stage": {
+    "mechanic": "choose_and_see",
+    "idea": ""
+   },
+   "naksha": {
+    "id": "a05",
+    "section": "2.3",
+    "title": "Teen equations, do derivation routes",
+    "question": "Constant acceleration ki equations yaad kiye bina kaise banengi?",
+    "teaches": [
+     "p005-i9",
+     "p005-i10",
+     "p005-i11",
+     "p005-i12",
+     "p005-i21",
+     "p005-i22",
+     "p005-i23",
+     "p005-i24",
+     "p005-i25",
+     "p005-i26",
+     "p006-i1",
+     "p006-i2",
+     "p006-i3",
+     "p006-i4",
+     "p006-i5",
+     "p006-i6",
+     "p006-i7",
+     "p006-i8",
+     "p006-i9"
+    ],
+    "recalls": [
+     "p004-i7",
+     "p004-i18"
+    ],
+    "builds_on": [
+     "a04"
+    ],
+    "prerequisite": "Triangle area, algebra, definite integrals aur chain rule.",
+    "opens_with": "Construction task: sloping v–t line ke neeche rectangle aur triangle alag karo.",
+    "recall_line": "Velocity-time graph ki signed area displacement deti hai.",
+    "next_question": "Roof se upar phenki ball aur rest se girti ball par equations kaise lagenगी?",
+    "story": [
+     "Earlier velocity relation recall karo; Fig. 2.5 ke sab labels aur triangle height v−v₀ identify karo.",
+     "Rectangle plus triangle se x=v₀t+½at² aur x=[(v+v₀)/2]t derive karo; endpoint mean sirf constant acceleration mein use karo.",
+     "Time eliminate karke v²=v₀²+2ax nikalo; alternate substitution dikhao aur a=0 mein division avoid karo.",
+     "Initial coordinate nonzero ho toh displacement x−x₀ use karo.",
+     "Worked example: v₀=4 m s⁻¹, a=2 m s⁻², t=3 s se v=10 m s⁻¹ aur displacement 21 m verify karo.",
+     "Example 2.2 pose aur answer karo: matching limits ke saath dv=a dt, dx=v dt aur chain-rule form v dv=a dx integrate karo.",
+     "Variable acceleration mein calculus method valid hai, lekin variable quantity integral ke andar rahegi. Exact definitions aur constant-acceleration shortcuts ki validity recap karo.",
+     "Teacher apne shabdon mein important applications ka door khole."
+    ],
+    "analogy": {
+     "for": "Integration",
+     "picture": "Chhote signed changes ko jodna",
+     "why_it_fits": "Local rates se total changes milte hain."
+    },
+    "examples": [
+     "Example 2.2 calculus derivation; v₀=4, a=2, t=3 gives v=10 m s⁻¹ and displacement 21 m."
+    ],
+    "real_world": [],
+    "terms": [
+     "uniformly accelerated motion",
+     "initial velocity",
+     "final velocity",
+     "at",
+     "Area of triangle ABC",
+     "x",
+     "½at²",
+     "v̄",
+     "arithmetic average",
+     "Substituting",
+     "2ax",
+     "position coordinate",
+     "x − x₀",
+     "Integrating",
+     "dx",
+     "dv/dx",
+     "non-uniform acceleration",
+     "kinematic equations of motion",
+     "initial velocity v₀",
+     "v²",
+     "x₀",
+     "Algebraic",
+     "Exact",
+     "Magnitude and direction"
+    ],
+    "outside_book": [
+     {
+      "what": "Elementary integration and chain-rule bridge; 4,2,3 numerical verification",
+      "why": "Calculus prerequisites aur equation consistency clarify karna."
+     },
+     {
+      "what": "Exercise-preparation support: vA/B=vA−vB and Galilean velocity addition in common SI units",
+      "why": "Exercise 2.14 requires relative velocity; separate body treatment is absent from the supplied file."
+     }
+    ],
+    "saman": [
+     {
+      "id": "s1",
+      "shows": "Complete Fig. 2.5 with rectangle and triangle decomposition",
+      "kind": "graph",
+      "for_items": [
+       "p005-i9",
+       "p005-i10",
+       "p005-i11",
+       "p005-i12",
+       "p005-i21",
+       "p005-i22",
+       "p005-i23",
+       "p005-i24"
+      ],
+      "why": "Displacement relations ka geometric origin.",
+      "reuse_of": ""
+     },
+     {
+      "id": "s2",
+      "shows": "Equation selection, time elimination and shifted-origin calculation",
+      "kind": "table",
+      "for_items": [
+       "p005-i25",
+       "p005-i26",
+       "p006-i1",
+       "p006-i2",
+       "p006-i3"
+      ],
+      "why": "Missing variable aur displacement convention organise karna.",
+      "reuse_of": ""
+     },
+     {
+      "id": "s3",
+      "shows": "Three definite-integral derivations with matching limits",
+      "kind": "diagram",
+      "for_items": [
+       "p006-i4",
+       "p006-i5",
+       "p006-i6",
+       "p006-i7",
+       "p006-i8",
+       "p006-i9"
+      ],
+      "why": "Assumptions har step par visible rakhna.",
+      "reuse_of": ""
+     }
+    ],
+    "minutes": 12,
+    "before": [
+     {
+      "id": "a01",
+      "title": "Sote waqt bhi motion hota hai?",
+      "question": "Motion ko describe karne ke liye kya dekhna chahiye?",
+      "taught": [
+       "Motion is common to everything in the universe. We walk, run and ride a bicycle. Even when we are sleeping, air moves in",
+       "The earth rotates once every twenty-four hours and revolves round the sun once in a year. The Sun itself is in motion in",
+       "Motion is change in position of an object with time.",
+       "How does the position change with time ?",
+       "In this chapter, we shall learn how to describe motion. For this, we develop the concepts of velocity and acceleration. ",
+       "In our discussions, we shall treat the objects in motion as point objects. This approximation is valid so far as the siz",
+       "In Kinematics, we study ways to describe motion without going into the causes of motion.",
+       "What causes motion described in this chapter and the next chapter forms the subject matter of Chapter 4."
+      ],
+      "analogy": "Long-route map par train ka dot",
+      "opening": "Sleeping person with lungs and blood-flow inset"
+     },
+     {
+      "id": "a02",
+      "title": "Ek pal ki velocity kaise naapoge?",
+      "question": "Time interval zero ke paas jaaye toh velocity ka kya hota hai?",
+      "taught": [
+       "The average velocity tells us how fast an object has been moving over a given time interval but does not tell us how fas",
+       "The velocity at an instant is defined as the limit of the average velocity as the time interval Δt becomes infinitesimal",
+       "v = lim(Δt → 0) Δx/Δt  (2.1a)\n= dx/dt  (2.1b)",
+       "where the symbol lim(Δt→0) stands for the operation of taking limit as Δt→0 of the quantity on its right. In the languag",
+       "We can use Eq. (2.1a) for obtaining the value of velocity at an instant either graphically or numerically. Suppose that ",
+       "Position-time graph with horizontal t(s) axis from 2 to 6 s and vertical x(m) axis from 0 to 20 m. The blue curve rises ",
+       "Now, we decrease the value of Δt from 2 s to 1 s. Then line P₁P₂ becomes Q₁Q₂ and its slope gives the value of the avera",
+       "process graphically. But if we use numerical method to obtain the value of the velocity, the meaning of the limiting pro"
+      ],
+      "analogy": "Progressively tighter camera time-window",
+      "opening": "Complete Table 2.1 with stabilising quotient digits"
+     },
+     {
+      "id": "a03",
+      "title": "Velocity ka sign aur speed ka magnitude",
+      "question": "Average speed aur average velocity ka magnitude same kyun nahi?",
+      "taught": [
+       "The graphical method for the determination of the instantaneous velocity is always not a convenient method. For this, we",
+       "Example 2.1 The position of an object moving along x-axis is given by x = a + bt² where a = 8.5 m, b = 2.5 m s⁻² and t i",
+       "Answer In notation of differential calculus, the velocity is v = dx/dt = d/dt(a + bt²) = 2bt = 5.0 t m s⁻¹. At t = 0 s, ",
+       "Average velocity = [x(4.0) − x(2.0)]/(4.0 − 2.0) = (a + 16b − a − 4b)/2.0 = 6.0 × b = 6.0 × 2.5 = 15 m s⁻¹.",
+       "Note that for uniform motion, velocity is the same as the average velocity at all instants.",
+       "Instantaneous speed or simply speed is the magnitude of velocity. For example, a velocity of +24.0 m s⁻¹ and a velocity ",
+       "It should be noted that though average speed over a finite interval of time is greater or equal to the magnitude of the ",
+       "Why so?"
+      ],
+      "analogy": "Travel record versus start-to-finish arrow",
+      "opening": "Opposite ±24 velocity arrows with equal speed readings"
+     },
+     {
+      "id": "a04",
+      "title": "Velocity ki slope, area aur badlav",
+      "question": "Acceleration aur displacement ko motion graphs se kaise padhein?",
+      "taught": [
+       "The velocity of an object, in general, changes during its course of motion. How to describe this change? Should it be de",
+       "The average acceleration ā over a time interval is defined as the change of velocity divided by the time interval:",
+       "ā = (v₂ − v₁)/(t₂ − t₁) = Δv/Δt  (2.2)\nwhere v₂ and v₁ are the instantaneous velocities or simply velocities at time t₂ ",
+       "On a plot of velocity versus time, the average acceleration is the slope of the straight line connecting the points corr",
+       "Instantaneous acceleration is defined in the same way as the instantaneous velocity :",
+       "a = lim_{Δt→0} (Δv/Δt) = dv/dt   (2.3). Here a is instantaneous acceleration; v is velocity; t is time; Δv is the veloci",
+       "The acceleration at an instant is the slope of the tangent to the v–t curve at that instant.",
+       "Since velocity is a quantity having both magnitude and direction, a change in velocity may involve either or both of the"
+      ],
+      "analogy": "Plus aur minus contributions ka ledger",
+      "opening": "Inclined plane with equal-time and equal-distance markers"
+     }
+    ],
+    "after": [
+     "a06: Upar phenko ya chhodo: gravity wahi",
+     "a07: Brake lagne se pehle aur baad"
+    ]
+   }
+  },
+  {
+   "id": "a06",
+   "pillar": "2.3",
+   "question": "Vertical flight ka time aur equal-slot fall distances kaise milengi?",
+   "hook": "Scene: 25 m roof se ball +20 m s⁻¹ se upar gayi—ground tak clock kab rukega?",
+   "points": [
+    {
+     "block_ids": [
+      "p0006-b0036",
+      "p0006-b0037.2",
+      "p0006-b0038.2",
+      "p0006-b0039.2",
+      "p0006-b0040",
+      "p0006-b0041",
+      "p0006-b0043",
+      "p0006-b0044.2"
+     ],
+     "point": "Example 2.3 A ball is thrown vertically upwards with a velocity of 20 m s⁻¹ from the top of a multistorey building. The height of the point from where the ball is thrown is 25.0 m from the ground. (a)",
+     "kind": "none",
+     "item_id": "p006-i10"
+    },
+    {
+     "block_ids": [
+      "p0006-b0047",
+      "p0006-b0049",
+      "p0006-b0050.2",
+      "p0006-b0052",
+      "p0006-b0053.3",
+      "p0006-b0054"
+     ],
+     "point": "Answer (a) Let us take the y-axis in the vertically upward direction with zero at the ground, as shown in Fig. 2.6.\nNow v₀ = +20 m s⁻¹,\na = −g = −10 m s⁻²,\nv = 0 m s⁻¹",
+     "kind": "facts_numbers",
+     "item_id": "p006-i11"
+    },
+    {
+     "block_ids": [
+      "p0006-b0056",
+      "p0006-b0057.2",
+      "p0006-b0058",
+      "p0006-b0059",
+      "p0006-b0061",
+      "p0006-b0063.3",
+      "p0006-b0065"
+     ],
+     "point": "If the ball rises to height y from the point of launch, then using the equation\nv² = v₀² + 2a(y − y₀)\nwe get\n0 = (20)² + 2(−10)(y − y₀)\nSolving, we get, (y − y₀) = 20 m.",
+     "kind": "process",
+     "item_id": "p006-i12"
+    },
+    {
+     "block_ids": [
+      "p0006-b0067.2",
+      "p0006-b0068.2"
+     ],
+     "point": "(b) We can solve this part of the problem in two ways. Note carefully the methods used.",
+     "kind": "none",
+     "item_id": "p006-i13"
+    },
+    {
+     "block_ids": [],
+     "point": "Fig. 2.6 shows a ball starting at A at the top of a 25 m high platform, moving upward to B, then falling past the level of A to ground point C. Dashed vertical tracks and arrows show the upward and do",
+     "kind": "figure",
+     "item_id": "p007-i1"
+    },
+    {
+     "block_ids": [
+      "p0007-b0020",
+      "p0007-b0022",
+      "p0007-b0024",
+      "p0007-b0026",
+      "p0007-b0027",
+      "p0007-b0028"
+     ],
+     "point": "FIRST METHOD : In the first method, we split the path in two parts : the upward motion (A to B) and the downward motion (B to C) and calculate the corresponding time taken t₁ and t₂. Since the velocit",
+     "kind": "process",
+     "item_id": "p007-i10"
+    },
+    {
+     "block_ids": [
+      "p0007-b0030",
+      "p0007-b0031",
+      "p0007-b0032",
+      "p0007-b0034"
+     ],
+     "point": "v = v₀ + at\n0 = 20 − 10t₁\nOr, t₁ = 2 s",
+     "kind": "facts_numbers",
+     "item_id": "p007-i11"
+    },
+    {
+     "block_ids": [
+      "p0007-b0036",
+      "p0007-b0037",
+      "p0007-b0038",
+      "p0007-b0040",
+      "p0007-b0042"
+     ],
+     "point": "This is the time in going from A to B. From B, or the point of the maximum height, the ball falls freely under the acceleration due to gravity. The ball is moving in negative y direction. We use equat",
+     "kind": "cause_effect",
+     "item_id": "p007-i12"
+    },
+    {
+     "block_ids": [
+      "p0007-b0045",
+      "p0007-b0047",
+      "p0007-b0048",
+      "p0007-b0048.2",
+      "p0007-b0049",
+      "p0007-b0050",
+      "p0007-b0051"
+     ],
+     "point": "y = y₀ + v₀t + ½at²\nWe have, y₀ = 45 m, y = 0, v₀ = 0, a = −g = −10 m s⁻²\n0 = 45 + (½)(−10)t₂²\nSolving, we get t₂ = 3 s",
+     "kind": "facts_numbers",
+     "item_id": "p007-i13"
+    },
+    {
+     "block_ids": [
+      "p0007-b0054",
+      "p0007-b0056"
+     ],
+     "point": "Therefore, the total time taken by the ball before it hits the ground = t₁ + t₂ = 2 s + 3 s = 5 s.",
+     "kind": "facts_numbers",
+     "item_id": "p007-i14"
+    },
+    {
+     "block_ids": [
+      "p0007-b0058",
+      "p0007-b0059",
+      "p0007-b0060",
+      "p0007-b0061",
+      "p0007-b0063",
+      "p0007-b0065",
+      "p0007-b0065.2",
+      "p0007-b0067",
+      "p0007-b0068",
+      "p0007-b0002",
+      "p0007-b0003",
+      "p0007-b0004",
+      "p0007-b0005"
+     ],
+     "point": "SECOND METHOD : The total time taken can also be calculated by noting the coordinates of initial and final positions of the ball with respect to the origin chosen and using equation\ny = y₀ + v₀t + ½at",
+     "kind": "facts_numbers",
+     "item_id": "p007-i15"
+    },
+    {
+     "block_ids": [
+      "p0007-b0006",
+      "p0007-b0007",
+      "p0007-b0008",
+      "p0007-b0009"
+     ],
+     "point": "Note that the second method is better since we do not have to worry about the path of the motion as the motion is under constant acceleration. ◀",
+     "kind": "comparison",
+     "item_id": "p007-i16"
+    },
+    {
+     "block_ids": [
+      "p0007-b0010",
+      "p0007-b0011",
+      "p0007-b0012"
+     ],
+     "point": "Example 2.4 Free-fall : Discuss the motion of an object under free fall. Neglect air resistance.",
+     "kind": "none",
+     "item_id": "p007-i17"
+    },
+    {
+     "block_ids": [
+      "p0007-b0013",
+      "p0007-b0014",
+      "p0007-b0015",
+      "p0007-b0016",
+      "p0007-b0017",
+      "p0007-b0018.2"
+     ],
+     "point": "Answer An object released near the surface of the Earth is accelerated downward under the influence of the force of gravity. The magnitude of acceleration due to gravity is represented by g. If air re",
+     "kind": "definition",
+     "item_id": "p007-i18"
+    },
+    {
+     "block_ids": [
+      "p0007-b0019",
+      "p0007-b0021",
+      "p0007-b0023",
+      "p0007-b0025"
+     ],
+     "point": "If the height through which the object falls is small compared to the earth’s radius, g can be taken to be constant, equal to 9.8 m s⁻². Free fall is thus a case of motion with uniform acceleration.",
+     "kind": "cause_effect",
+     "item_id": "p007-i19"
+    },
+    {
+     "block_ids": [
+      "p0007-b0027.2",
+      "p0007-b0029",
+      "p0007-b0031.2",
+      "p0007-b0033",
+      "p0007-b0035",
+      "p0007-b0036.2"
+     ],
+     "point": "We assume that the motion is in y-direction, more correctly in −y-direction because we choose upward direction as positive. Since the acceleration due to gravity is always downward, it is in the negat",
+     "kind": "cause_effect",
+     "item_id": "p007-i20"
+    },
+    {
+     "block_ids": [
+      "p0007-b0037.2",
+      "p0007-b0038.2"
+     ],
+     "point": "The object is released from rest at y = 0. Therefore, v₀ = 0 and the equations of motion become:",
+     "kind": "cause_effect",
+     "item_id": "p007-i21"
+    },
+    {
+     "block_ids": [
+      "p0007-b0041",
+      "p0007-b0041.2"
+     ],
+     "point": "v = 0 − gt = −9.8t m s⁻¹",
+     "kind": "facts_numbers",
+     "item_id": "p007-i22"
+    },
+    {
+     "block_ids": [
+      "p0007-b0043"
+     ],
+     "point": "y = 0 − ½gt² = −4.9t² m",
+     "kind": "facts_numbers",
+     "item_id": "p007-i23"
+    },
+    {
+     "block_ids": [
+      "p0007-b0045.2",
+      "p0007-b0045.3"
+     ],
+     "point": "v² = 0 − 2gy = −19.6y m² s⁻²",
+     "kind": "facts_numbers",
+     "item_id": "p007-i24"
+    },
+    {
+     "block_ids": [
+      "p0007-b0046",
+      "p0007-b0048.3",
+      "p0007-b0050.2",
+      "p0007-b0051.2",
+      "p0007-b0053",
+      "p0007-b0055"
+     ],
+     "point": "These equations give the velocity and the distance travelled as a function of time and also the variation of velocity with distance. The variation of acceleration, velocity, and distance, with time ha",
+     "kind": "figure",
+     "item_id": "p007-i25"
+    },
+    {
+     "block_ids": [],
+     "point": "Acceleration–time graph: horizontal time axis points right and is labelled t(s), with ticks 1 and 2; vertical acceleration axis is labelled a (m/s²), with values 0, −5 and −10. A horizontal blue line ",
+     "kind": "figure",
+     "item_id": "p007-i26"
+    },
+    {
+     "block_ids": [],
+     "point": "Velocity–time graph for free fall from rest: a straight blue line descends from (0 s, 0 m/s) to approximately (5 s, −49 m/s). The horizontal time axis is at v = 0; negative velocities lie below it.",
+     "kind": "figure",
+     "item_id": "p008-i1"
+    },
+    {
+     "block_ids": [],
+     "point": "A blue y–t curve begins at (0 s, 0 m), initially horizontal, and curves downward with increasingly negative slope, reaching approximately −78 m at 4 s. It represents free fall from rest.",
+     "kind": "figure",
+     "item_id": "p008-i5"
+    },
+    {
+     "block_ids": [
+      "p0008-b0040",
+      "p0008-b0041",
+      "p0008-b0042",
+      "p0008-b0044",
+      "p0008-b0046",
+      "p0008-b0047"
+     ],
+     "point": "Example 2.5 Galileo’s law of odd numbers: “The distances traversed, during equal intervals of time, by a body falling from rest, stand to one another in the same ratio as the odd numbers beginning wit",
+     "kind": "cause_effect",
+     "item_id": "p008-i10"
+    },
+    {
+     "block_ids": [
+      "p0008-b0050",
+      "p0008-b0051",
+      "p0008-b0052",
+      "p0008-b0002",
+      "p0008-b0003"
+     ],
+     "point": "Answer Let us divide the time interval of motion of an object under free fall into many equal intervals τ and find out the distances traversed during successive intervals of time. Since initial veloci",
+     "kind": "process",
+     "item_id": "p008-i11"
+    },
+    {
+     "block_ids": [
+      "p0008-b0005"
+     ],
+     "point": "y = −½gt². Here y is vertical position relative to the release point (m), g is the positive magnitude of gravitational acceleration (m/s²), and t is elapsed time (s); upward is positive and initial ve",
+     "kind": "facts_numbers",
+     "item_id": "p008-i12"
+    },
+    {
+     "block_ids": [
+      "p0008-b0007",
+      "p0008-b0008",
+      "p0008-b0009",
+      "p0008-b0010",
+      "p0008-b0011",
+      "p0008-b0012",
+      "p0008-b0013",
+      "p0008-b0015",
+      "p0008-b0016",
+      "p0008-b0017.2",
+      "p0008-b0018",
+      "p0008-b0019",
+      "p0008-b0020",
+      "p0008-b0021",
+      "p0008-b0022"
+     ],
+     "point": "Using this equation, we can calculate the position of the object after different time intervals, 0, τ, 2τ, 3τ... which are given in second column of Table 2.2. If we take (−1/2)gτ² as y₀—the position ",
+     "kind": "cause_effect",
+     "item_id": "p008-i13"
+    },
+    {
+     "block_ids": [
+      "p0008-b0023",
+      "p0008-b0024",
+      "p0008-b0025"
+     ],
+     "point": "in the last column. This law was established by Galileo Galilei (1564–1642) who was the first to make quantitative studies of free fall.",
+     "kind": "timeline",
+     "item_id": "p008-i14"
+    },
+    {
+     "block_ids": [
+      "p0008-b0053",
+      "p0008-b9001",
+      "p0008-b9002",
+      "p0008-b9003"
+     ],
+     "point": "Table 2.2. Columns: t; y; y in terms of y₀ [= (−½)gτ²]; Distance traversed in successive intervals; Ratio of distances traversed. Rows run from t = 0 to 6τ. The table compares square-number positions ",
+     "kind": "figure",
+     "item_id": "p008-i19"
+    }
+   ],
+   "film": {
+    "length": "long",
+    "showing_moment": "Complete Fig. 2.6 with A, B, C, roof height and rise"
+   },
+   "game_stage": {
+    "mechanic": "choose_and_see",
+    "idea": ""
+   },
+   "naksha": {
+    "id": "a06",
+    "section": "2.3",
+    "title": "Upar phenko ya chhodo: gravity wahi",
+    "question": "Vertical flight ka time aur equal-slot fall distances kaise milengi?",
+    "teaches": [
+     "p006-i10",
+     "p006-i11",
+     "p006-i12",
+     "p006-i13",
+     "p007-i1",
+     "p007-i10",
+     "p007-i11",
+     "p007-i12",
+     "p007-i13",
+     "p007-i14",
+     "p007-i15",
+     "p007-i16",
+     "p007-i17",
+     "p007-i18",
+     "p007-i19",
+     "p007-i20",
+     "p007-i21",
+     "p007-i22",
+     "p007-i23",
+     "p007-i24",
+     "p007-i25",
+     "p007-i26",
+     "p008-i1",
+     "p008-i5",
+     "p008-i10",
+     "p008-i11",
+     "p008-i12",
+     "p008-i13",
+     "p008-i14",
+     "p008-i19"
+    ],
+    "recalls": [
+     "p006-i3",
+     "p004-i17"
+    ],
+    "builds_on": [
+     "a05"
+    ],
+    "prerequisite": "Quadratic roots, downward gravity, squares aur adjacent differences.",
+    "opens_with": "Scene: 25 m roof se ball +20 m s⁻¹ se upar gayi—ground tak clock kab rukega?",
+    "recall_line": "Equations mein displacement x−x₀ aur signed constant acceleration use hota hai.",
+    "next_question": "Ye equations braking distance aur human reaction delay kaise naapengi?",
+    "story": [
+     "Example 2.3 pose karo; upward positive, ground origin aur a=−10 m s⁻² fix karo. Fig. 2.6 ke saare labels map karo.",
+     "Top par v=0 lekin acceleration unchanged; time-free equation se rise 20 m aur ground se apex height 45 m nikalo.",
+     "First method ka invitation do: ascent 2 s; apex se descent ke new initial data 45 m aur zero velocity se 3 s; total 5 s.",
+     "Second method mein 0=25+20t−5t² se future root 5 s choose karo aur −1 s reject karo; reversal ke bawajood acceleration constant hai.",
+     "Example 2.4 pose karo; negligible air resistance aur small fall height relative to Earth radius se constant g=9.8 m s⁻² justify karo.",
+     "Release point origin aur upward positive se a=−9.8, v=−9.8t, y=−4.9t² aur v²=−19.6y nikalo; Fig. 2.7 ke complete three panels link karo.",
+     "Example 2.5 ka claim pose karo; equal τ slots aur Table 2.2 ki sab rows se cumulative 1,4,9,16,25,36 aur successive 1,3,5,7,9,11 nikalo.",
+     "Printed negative y₀ coordinate hai; distances |y₀| ke multiples hain. n²−(n−1)²=2n−1 se proof complete karo; Galileo 1564–1642 ka quantitative-measurement story moment do.",
+     "Recap check: axis reverse karne se v aur a ke signs badalte hain, physical speeding/slowing nahi; same gravity ascent slow aur descent fast karti hai."
+    ],
+    "analogy": {
+     "for": "Cumulative versus successive fall",
+     "picture": "Square-number bars ke beech strips",
+     "why_it_fits": "Adjacent totals ka difference interval distance deta hai."
+    },
+    "examples": [
+     "Example 2.3 gives 20 m rise, 45 m apex height and 5 s impact time; Example 2.5 gives third-slot distance 5|y₀|."
+    ],
+    "real_world": [
+     "Building se upward projection ka idealised flight",
+     "Near-Earth short falls with negligible air resistance"
+    ],
+    "terms": [
+     "y-axis",
+     "g",
+     "y − y₀",
+     "origin",
+     "t₁ and t₂",
+     "negative y direction",
+     "quadratic equation",
+     "released from rest",
+     "function of time",
+     "successive intervals",
+     "unity",
+     "τ",
+     "y₀",
+     "quantitative",
+     "ratio",
+     "Positive direction",
+     "Acceleration due to gravity"
+    ],
+    "outside_book": [
+     {
+      "what": "Quadratic factoring and physical-root selection bridge",
+      "why": "Single-interval method ka future impact choose karna."
+     },
+     {
+      "what": "a–t area as velocity change and square-difference identity",
+      "why": "Linked graphs aur general odd-number proof support karna."
+     }
+    ],
+    "saman": [
+     {
+      "id": "s1",
+      "shows": "Complete Fig. 2.6 with A, B, C, roof height and rise",
+      "kind": "diagram",
+      "for_items": [
+       "p006-i10",
+       "p006-i11",
+       "p006-i12",
+       "p006-i13",
+       "p007-i1"
+      ],
+      "why": "Rise aur height above ground distinguish karna.",
+      "reuse_of": ""
+     },
+     {
+      "id": "s2",
+      "shows": "Two-stage versus single-interval initial data and calculations",
+      "kind": "table",
+      "for_items": [
+       "p007-i10",
+       "p007-i11",
+       "p007-i12",
+       "p007-i13",
+       "p007-i14",
+       "p007-i15",
+       "p007-i16"
+      ],
+      "why": "Stage reset aur method efficiency compare karna.",
+      "reuse_of": ""
+     },
+     {
+      "id": "s3",
+      "shows": "Released object with Earth-radius scale inset and chosen origin",
+      "kind": "diagram",
+      "for_items": [
+       "p007-i17",
+       "p007-i18",
+       "p007-i19",
+       "p007-i20",
+       "p007-i21"
+      ],
+      "why": "Initial conditions aur constant-g approximation.",
+      "reuse_of": ""
+     },
+     {
+      "id": "s4",
+      "shows": "Complete Fig. 2.7 coordinated a–t, v–t and y–t graphs",
+      "kind": "graph",
+      "for_items": [
+       "p007-i22",
+       "p007-i23",
+       "p007-i24",
+       "p007-i25",
+       "p007-i26",
+       "p008-i1",
+       "p008-i5"
+      ],
+      "why": "Acceleration, velocity aur signed position connect karna.",
+      "reuse_of": ""
+     },
+     {
+      "id": "s5",
+      "shows": "Complete Table 2.2 with signed coordinates and positive distances distinguished",
+      "kind": "table",
+      "for_items": [
+       "p008-i10",
+       "p008-i11",
+       "p008-i12",
+       "p008-i13",
+       "p008-i19"
+      ],
+      "why": "Cumulative versus successive pattern aur sign ambiguity clarify karna.",
+      "reuse_of": ""
+     },
+     {
+      "id": "s6",
+      "shows": "Galileo lifespan beside equal-time measurement record",
+      "kind": "diagram",
+      "for_items": [
+       "p008-i14"
+      ],
+      "why": "Historical attribution ko quantitative work se jodna.",
+      "reuse_of": ""
+     }
+    ],
+    "minutes": 12,
+    "before": [
+     {
+      "id": "a01",
+      "title": "Sote waqt bhi motion hota hai?",
+      "question": "Motion ko describe karne ke liye kya dekhna chahiye?",
+      "taught": [
+       "Motion is common to everything in the universe. We walk, run and ride a bicycle. Even when we are sleeping, air moves in",
+       "The earth rotates once every twenty-four hours and revolves round the sun once in a year. The Sun itself is in motion in",
+       "Motion is change in position of an object with time.",
+       "How does the position change with time ?",
+       "In this chapter, we shall learn how to describe motion. For this, we develop the concepts of velocity and acceleration. ",
+       "In our discussions, we shall treat the objects in motion as point objects. This approximation is valid so far as the siz",
+       "In Kinematics, we study ways to describe motion without going into the causes of motion.",
+       "What causes motion described in this chapter and the next chapter forms the subject matter of Chapter 4."
+      ],
+      "analogy": "Long-route map par train ka dot",
+      "opening": "Sleeping person with lungs and blood-flow inset"
+     },
+     {
+      "id": "a02",
+      "title": "Ek pal ki velocity kaise naapoge?",
+      "question": "Time interval zero ke paas jaaye toh velocity ka kya hota hai?",
+      "taught": [
+       "The average velocity tells us how fast an object has been moving over a given time interval but does not tell us how fas",
+       "The velocity at an instant is defined as the limit of the average velocity as the time interval Δt becomes infinitesimal",
+       "v = lim(Δt → 0) Δx/Δt  (2.1a)\n= dx/dt  (2.1b)",
+       "where the symbol lim(Δt→0) stands for the operation of taking limit as Δt→0 of the quantity on its right. In the languag",
+       "We can use Eq. (2.1a) for obtaining the value of velocity at an instant either graphically or numerically. Suppose that ",
+       "Position-time graph with horizontal t(s) axis from 2 to 6 s and vertical x(m) axis from 0 to 20 m. The blue curve rises ",
+       "Now, we decrease the value of Δt from 2 s to 1 s. Then line P₁P₂ becomes Q₁Q₂ and its slope gives the value of the avera",
+       "process graphically. But if we use numerical method to obtain the value of the velocity, the meaning of the limiting pro"
+      ],
+      "analogy": "Progressively tighter camera time-window",
+      "opening": "Complete Table 2.1 with stabilising quotient digits"
+     },
+     {
+      "id": "a03",
+      "title": "Velocity ka sign aur speed ka magnitude",
+      "question": "Average speed aur average velocity ka magnitude same kyun nahi?",
+      "taught": [
+       "The graphical method for the determination of the instantaneous velocity is always not a convenient method. For this, we",
+       "Example 2.1 The position of an object moving along x-axis is given by x = a + bt² where a = 8.5 m, b = 2.5 m s⁻² and t i",
+       "Answer In notation of differential calculus, the velocity is v = dx/dt = d/dt(a + bt²) = 2bt = 5.0 t m s⁻¹. At t = 0 s, ",
+       "Average velocity = [x(4.0) − x(2.0)]/(4.0 − 2.0) = (a + 16b − a − 4b)/2.0 = 6.0 × b = 6.0 × 2.5 = 15 m s⁻¹.",
+       "Note that for uniform motion, velocity is the same as the average velocity at all instants.",
+       "Instantaneous speed or simply speed is the magnitude of velocity. For example, a velocity of +24.0 m s⁻¹ and a velocity ",
+       "It should be noted that though average speed over a finite interval of time is greater or equal to the magnitude of the ",
+       "Why so?"
+      ],
+      "analogy": "Travel record versus start-to-finish arrow",
+      "opening": "Opposite ±24 velocity arrows with equal speed readings"
+     },
+     {
+      "id": "a04",
+      "title": "Velocity ki slope, area aur badlav",
+      "question": "Acceleration aur displacement ko motion graphs se kaise padhein?",
+      "taught": [
+       "The velocity of an object, in general, changes during its course of motion. How to describe this change? Should it be de",
+       "The average acceleration ā over a time interval is defined as the change of velocity divided by the time interval:",
+       "ā = (v₂ − v₁)/(t₂ − t₁) = Δv/Δt  (2.2)\nwhere v₂ and v₁ are the instantaneous velocities or simply velocities at time t₂ ",
+       "On a plot of velocity versus time, the average acceleration is the slope of the straight line connecting the points corr",
+       "Instantaneous acceleration is defined in the same way as the instantaneous velocity :",
+       "a = lim_{Δt→0} (Δv/Δt) = dv/dt   (2.3). Here a is instantaneous acceleration; v is velocity; t is time; Δv is the veloci",
+       "The acceleration at an instant is the slope of the tangent to the v–t curve at that instant.",
+       "Since velocity is a quantity having both magnitude and direction, a change in velocity may involve either or both of the"
+      ],
+      "analogy": "Plus aur minus contributions ka ledger",
+      "opening": "Inclined plane with equal-time and equal-distance markers"
+     },
+     {
+      "id": "a05",
+      "title": "Teen equations, do derivation routes",
+      "question": "Constant acceleration ki equations yaad kiye bina kaise banengi?",
+      "taught": [
+       "For uniformly accelerated motion, we can derive some simple equations that relate displacement (x), time taken (t), init",
+       "v = v₀ + at    (2.4)",
+       "This relation is graphically represented in Fig. 2.5. The area under this curve is:\nArea between instants 0 and t = Area",
+       "Velocity–time graph for uniform positive acceleration: the straight line AB runs from A at (0, v₀) to B at (t, v). O is ",
+       "As explained in the previous section, the area under v-t curve represents the displacement. Therefore, the displacement ",
+       "But v − v₀ = at.\nTherefore, x = ½at² + v₀t\nor, x = v₀t + ½at²    (2.6)",
+       "Equation (2.5) can also be written as\nx = [(v + v₀)/2]t = v̄t    (2.7a)",
+       "where,\nv̄ = (v + v₀)/2    (constant acceleration only)    (2.7b)\nEquations (2.7a) and (2.7b) mean that the object has un"
+      ],
+      "analogy": "Chhote signed changes ko jodna",
+      "opening": "Complete Fig. 2.5 with rectangle and triangle decomposition"
+     }
+    ],
+    "after": [
+     "a07: Brake lagne se pehle aur baad"
+    ]
+   }
+  },
+  {
+   "id": "a07",
+   "pillar": "2.3",
+   "question": "Double speed par braking distance kitni, aur reaction time kaise milega?",
+   "hook": "Road scene: school-zone hazard dikha—car turant rukegi?",
+   "points": [
+    {
+     "block_ids": [
+      "p0008-b0026",
+      "p0008-b0027",
+      "p0008-b0028",
+      "p0008-b0029",
+      "p0008-b0030.2",
+      "p0008-b0031",
+      "p0008-b0033",
+      "p0008-b0035",
+      "p0008-b0037.3",
+      "p0008-b0038",
+      "p0008-b0039"
+     ],
+     "point": "Example 2.6 Stopping distance of vehicles: When brakes are applied to a moving vehicle, the distance it travels before stopping is called stopping distance. It is an important factor for road safety a",
+     "kind": "definition",
+     "item_id": "p008-i15"
+    },
+    {
+     "block_ids": [
+      "p0008-b0040.2",
+      "p0008-b0041.2",
+      "p0008-b0042.2",
+      "p0008-b0043",
+      "p0008-b0044.2",
+      "p0008-b0045"
+     ],
+     "point": "Answer Let the distance travelled by the vehicle before it stops be dₛ. Then, using equation of motion v² = v₀² + 2ax, and noting that v = 0, we have the stopping distance",
+     "kind": "process",
+     "item_id": "p008-i16"
+    },
+    {
+     "block_ids": [
+      "p0008-b0047.2",
+      "p0008-b0048",
+      "p0008-b0049"
+     ],
+     "point": "dₛ = −v₀²/(2a). dₛ is stopping distance (m), v₀ is initial velocity (m/s), and a is signed acceleration (m/s²) in this printed formula.",
+     "kind": "facts_numbers",
+     "item_id": "p008-i17"
+    },
+    {
+     "block_ids": [
+      "p0008-b0051.2",
+      "p0008-b0052.2"
+     ],
+     "point": "Thus, the stopping distance is proportional to the square of the initial velocity. Doubling the",
+     "kind": "cause_effect",
+     "item_id": "p008-i18"
+    },
+    {
+     "block_ids": [
+      "p0009-b0002",
+      "p0009-b0003"
+     ],
+     "point": "initial velocity increases the stopping distance by a factor of 4 (for the same deceleration).",
+     "kind": "cause_effect",
+     "item_id": "p009-i1"
+    },
+    {
+     "block_ids": [
+      "p0009-b0004",
+      "p0009-b0005",
+      "p0009-b0006",
+      "p0009-b0007",
+      "p0009-b0008"
+     ],
+     "point": "For the car of a particular make, the braking distance was found to be 10 m, 20 m, 34 m and 50 m corresponding to velocities of 11, 15, 20 and 25 m/s which are nearly consistent with the above formula",
+     "kind": "facts_numbers",
+     "item_id": "p009-i2"
+    },
+    {
+     "block_ids": [
+      "p0009-b0009",
+      "p0009-b0010",
+      "p0009-b0011",
+      "p0009-b0011.2"
+     ],
+     "point": "Stopping distance is an important factor considered in setting speed limits, for example, in school zones.",
+     "kind": "cause_effect",
+     "item_id": "p009-i3"
+    },
+    {
+     "block_ids": [
+      "p0009-b0012",
+      "p0009-b0013",
+      "p0009-b0014",
+      "p0009-b0015",
+      "p0009-b0016",
+      "p0009-b0018",
+      "p0009-b0019",
+      "p0009-b0020",
+      "p0009-b0021",
+      "p0009-b0023",
+      "p0009-b0025",
+      "p0009-b0026"
+     ],
+     "point": "Example 2.7 Reaction time : When a situation demands our immediate action, it takes some time before we really respond. Reaction time is the time a person takes to observe, think and act. For example,",
+     "kind": "definition",
+     "item_id": "p009-i4"
+    },
+    {
+     "block_ids": [
+      "p0009-b0027",
+      "p0009-b0028",
+      "p0009-b0029",
+      "p0009-b0030",
+      "p0009-b0031",
+      "p0009-b0033",
+      "p0009-b0035"
+     ],
+     "point": "You can measure your reaction time by a simple experiment. Take a ruler and ask your friend to drop it vertically through the gap between your thumb and forefinger (Fig. 2.8). After you catch it, find",
+     "kind": "process",
+     "item_id": "p009-i5"
+    },
+    {
+     "block_ids": [
+      "p0009-b0036",
+      "p0009-b0038"
+     ],
+     "point": "In a particular case, d was found to be 21.0 cm. Estimate reaction time.",
+     "kind": "none",
+     "item_id": "p009-i6"
+    },
+    {
+     "block_ids": [],
+     "point": "A ruler is held vertically by a friend's hand near its upper end. Your hand is lower down, with thumb and forefinger on opposite sides of the ruler, ready to catch it after release. The ruler falls ve",
+     "kind": "figure",
+     "item_id": "p009-i7"
+    },
+    {
+     "block_ids": [
+      "p0009-b0020.2",
+      "p0009-b0021.2",
+      "p0009-b0022",
+      "p0009-b0023.2",
+      "p0009-b0024",
+      "p0009-b0025.2",
+      "p0009-b0030.2"
+     ],
+     "point": "Answer The ruler drops under free fall. Therefore, v₀ = 0, and a = −g = −9.8 m s⁻². The distance travelled d and the reaction time t_r are related by d = ½gt_r². Or, t_r = √(2d/g) s",
+     "kind": "facts_numbers",
+     "item_id": "p009-i12"
+    },
+    {
+     "block_ids": [
+      "p0009-b0032",
+      "p0009-b0034",
+      "p0009-b0037"
+     ],
+     "point": "Given d = 21.0 cm and g = 9.8 m s⁻² the reaction time is t_r = √((2 × 0.21)/9.8) s ≅ 0.2 s.",
+     "kind": "facts_numbers",
+     "item_id": "p009-i13"
+    }
+   ],
+   "film": {
+    "length": "long",
+    "showing_moment": "School-zone hazard, response delay and brake-to-stop distance"
+   },
+   "game_stage": {
+    "mechanic": "choose_and_see",
+    "idea": ""
+   },
+   "naksha": {
+    "id": "a07",
+    "section": "2.3",
+    "title": "Brake lagne se pehle aur baad",
+    "question": "Double speed par braking distance kitni, aur reaction time kaise milega?",
+    "teaches": [
+     "p008-i15",
+     "p008-i16",
+     "p008-i17",
+     "p008-i18",
+     "p009-i1",
+     "p009-i2",
+     "p009-i3",
+     "p009-i4",
+     "p009-i5",
+     "p009-i6",
+     "p009-i7",
+     "p009-i12",
+     "p009-i13"
+    ],
+    "recalls": [
+     "p005-i26",
+     "p007-i23",
+     "p006-i8"
+    ],
+    "builds_on": [
+     "a06"
+    ],
+    "prerequisite": "SI conversion, proportionality aur square roots.",
+    "opens_with": "Road scene: school-zone hazard dikha—car turant rukegi?",
+    "recall_line": "Free-fall distance se elapsed time nikaal sakte hain.",
+    "next_question": "",
+    "story": [
+     "Example 2.6 pose karo; brakes lagne se stop tak stopping distance define karo.",
+     "v=0 se dₛ=−v₀²/(2a), a<0 derive karo; same deceleration par double speed gives fourfold distance.",
+     "Printed car-data pairs compare karo aur school-zone speed limits ka link do.",
+     "Reaction time ko notice-think-act delay kholo; person aur situation dependence aur braking interval se distinction rakho.",
+     "Activity: friend vertical ruler release kare, learner catch kare aur initial level se fall distance measure kare.",
+     "Worked example: Example 2.7 ka 21.0 cm question pose aur solve karo; 0.21 m use karke tᵣ=√(2d/g)≈0.2 s nikalo.",
+     "Summary tables se units aur dimensions consolidate karo; speed row ko |dx/dt| padho, signed derivative ko negative speed nahi.",
+     "Exercise preparation mein single-valued graphs, nonnegative speed, accumulating path length, a–t pulse area aur elementary oscillating-graph signs apply karo; strip labels ko calibrated times mat samjho."
+    ],
+    "analogy": {
+     "for": "",
+     "picture": "",
+     "why_it_fits": ""
+    },
+    "examples": [
+     "Example 2.7: a ruler falling 21.0 cm gives reaction time about 0.2 s."
+    ],
+    "real_world": [
+     "School-zone speed limits",
+     "Measured braking distances",
+     "Ruler-catch reaction-time experiment"
+    ],
+    "terms": [
+     "stopping distance",
+     "deceleration",
+     "dₛ",
+     "signed acceleration",
+     "proportional to the square",
+     "braking distance",
+     "speed limits",
+     "Reaction time",
+     "distance d"
+    ],
+    "outside_book": [
+     {
+      "what": "Exercise-preparation bridge: function single-valuedness, nonnegative speed, nondecreasing path length, a–t pulse area and elementary SHM sign reading",
+      "why": "Exercise-zone figures interpret karna without promoting them to body teaching."
+     }
+    ],
+    "saman": [
+     {
+      "id": "s1",
+      "shows": "School-zone hazard, response delay and brake-to-stop distance",
+      "kind": "diagram",
+      "for_items": [
+       "p008-i15",
+       "p008-i16",
+       "p008-i17",
+       "p008-i18",
+       "p009-i1",
+       "p009-i3",
+       "p009-i4"
+      ],
+      "why": "Reaction aur braking intervals separate rakhna.",
+      "reuse_of": ""
+     },
+     {
+      "id": "s2",
+      "shows": "Printed four speed–braking-distance pairs",
+      "kind": "table",
+      "for_items": [
+       "p009-i2"
+      ],
+      "why": "Measured trend compare karna.",
+      "reuse_of": ""
+     },
+     {
+      "id": "s3",
+      "shows": "Complete Fig. 2.8 hands and ruler with initial level and fall distance",
+      "kind": "diagram",
+      "for_items": [
+       "p009-i5",
+       "p009-i6",
+       "p009-i7",
+       "p009-i12",
+       "p009-i13"
+      ],
+      "why": "Activity aur length-to-time calculation explain karna.",
+      "reuse_of": ""
+     }
+    ],
+    "minutes": 12,
+    "before": [
+     {
+      "id": "a01",
+      "title": "Sote waqt bhi motion hota hai?",
+      "question": "Motion ko describe karne ke liye kya dekhna chahiye?",
+      "taught": [
+       "Motion is common to everything in the universe. We walk, run and ride a bicycle. Even when we are sleeping, air moves in",
+       "The earth rotates once every twenty-four hours and revolves round the sun once in a year. The Sun itself is in motion in",
+       "Motion is change in position of an object with time.",
+       "How does the position change with time ?",
+       "In this chapter, we shall learn how to describe motion. For this, we develop the concepts of velocity and acceleration. ",
+       "In our discussions, we shall treat the objects in motion as point objects. This approximation is valid so far as the siz",
+       "In Kinematics, we study ways to describe motion without going into the causes of motion.",
+       "What causes motion described in this chapter and the next chapter forms the subject matter of Chapter 4."
+      ],
+      "analogy": "Long-route map par train ka dot",
+      "opening": "Sleeping person with lungs and blood-flow inset"
+     },
+     {
+      "id": "a02",
+      "title": "Ek pal ki velocity kaise naapoge?",
+      "question": "Time interval zero ke paas jaaye toh velocity ka kya hota hai?",
+      "taught": [
+       "The average velocity tells us how fast an object has been moving over a given time interval but does not tell us how fas",
+       "The velocity at an instant is defined as the limit of the average velocity as the time interval Δt becomes infinitesimal",
+       "v = lim(Δt → 0) Δx/Δt  (2.1a)\n= dx/dt  (2.1b)",
+       "where the symbol lim(Δt→0) stands for the operation of taking limit as Δt→0 of the quantity on its right. In the languag",
+       "We can use Eq. (2.1a) for obtaining the value of velocity at an instant either graphically or numerically. Suppose that ",
+       "Position-time graph with horizontal t(s) axis from 2 to 6 s and vertical x(m) axis from 0 to 20 m. The blue curve rises ",
+       "Now, we decrease the value of Δt from 2 s to 1 s. Then line P₁P₂ becomes Q₁Q₂ and its slope gives the value of the avera",
+       "process graphically. But if we use numerical method to obtain the value of the velocity, the meaning of the limiting pro"
+      ],
+      "analogy": "Progressively tighter camera time-window",
+      "opening": "Complete Table 2.1 with stabilising quotient digits"
+     },
+     {
+      "id": "a03",
+      "title": "Velocity ka sign aur speed ka magnitude",
+      "question": "Average speed aur average velocity ka magnitude same kyun nahi?",
+      "taught": [
+       "The graphical method for the determination of the instantaneous velocity is always not a convenient method. For this, we",
+       "Example 2.1 The position of an object moving along x-axis is given by x = a + bt² where a = 8.5 m, b = 2.5 m s⁻² and t i",
+       "Answer In notation of differential calculus, the velocity is v = dx/dt = d/dt(a + bt²) = 2bt = 5.0 t m s⁻¹. At t = 0 s, ",
+       "Average velocity = [x(4.0) − x(2.0)]/(4.0 − 2.0) = (a + 16b − a − 4b)/2.0 = 6.0 × b = 6.0 × 2.5 = 15 m s⁻¹.",
+       "Note that for uniform motion, velocity is the same as the average velocity at all instants.",
+       "Instantaneous speed or simply speed is the magnitude of velocity. For example, a velocity of +24.0 m s⁻¹ and a velocity ",
+       "It should be noted that though average speed over a finite interval of time is greater or equal to the magnitude of the ",
+       "Why so?"
+      ],
+      "analogy": "Travel record versus start-to-finish arrow",
+      "opening": "Opposite ±24 velocity arrows with equal speed readings"
+     },
+     {
+      "id": "a04",
+      "title": "Velocity ki slope, area aur badlav",
+      "question": "Acceleration aur displacement ko motion graphs se kaise padhein?",
+      "taught": [
+       "The velocity of an object, in general, changes during its course of motion. How to describe this change? Should it be de",
+       "The average acceleration ā over a time interval is defined as the change of velocity divided by the time interval:",
+       "ā = (v₂ − v₁)/(t₂ − t₁) = Δv/Δt  (2.2)\nwhere v₂ and v₁ are the instantaneous velocities or simply velocities at time t₂ ",
+       "On a plot of velocity versus time, the average acceleration is the slope of the straight line connecting the points corr",
+       "Instantaneous acceleration is defined in the same way as the instantaneous velocity :",
+       "a = lim_{Δt→0} (Δv/Δt) = dv/dt   (2.3). Here a is instantaneous acceleration; v is velocity; t is time; Δv is the veloci",
+       "The acceleration at an instant is the slope of the tangent to the v–t curve at that instant.",
+       "Since velocity is a quantity having both magnitude and direction, a change in velocity may involve either or both of the"
+      ],
+      "analogy": "Plus aur minus contributions ka ledger",
+      "opening": "Inclined plane with equal-time and equal-distance markers"
+     },
+     {
+      "id": "a05",
+      "title": "Teen equations, do derivation routes",
+      "question": "Constant acceleration ki equations yaad kiye bina kaise banengi?",
+      "taught": [
+       "For uniformly accelerated motion, we can derive some simple equations that relate displacement (x), time taken (t), init",
+       "v = v₀ + at    (2.4)",
+       "This relation is graphically represented in Fig. 2.5. The area under this curve is:\nArea between instants 0 and t = Area",
+       "Velocity–time graph for uniform positive acceleration: the straight line AB runs from A at (0, v₀) to B at (t, v). O is ",
+       "As explained in the previous section, the area under v-t curve represents the displacement. Therefore, the displacement ",
+       "But v − v₀ = at.\nTherefore, x = ½at² + v₀t\nor, x = v₀t + ½at²    (2.6)",
+       "Equation (2.5) can also be written as\nx = [(v + v₀)/2]t = v̄t    (2.7a)",
+       "where,\nv̄ = (v + v₀)/2    (constant acceleration only)    (2.7b)\nEquations (2.7a) and (2.7b) mean that the object has un"
+      ],
+      "analogy": "Chhote signed changes ko jodna",
+      "opening": "Complete Fig. 2.5 with rectangle and triangle decomposition"
+     },
+     {
+      "id": "a06",
+      "title": "Upar phenko ya chhodo: gravity wahi",
+      "question": "Vertical flight ka time aur equal-slot fall distances kaise milengi?",
+      "taught": [
+       "Example 2.3 A ball is thrown vertically upwards with a velocity of 20 m s⁻¹ from the top of a multistorey building. The ",
+       "Answer (a) Let us take the y-axis in the vertically upward direction with zero at the ground, as shown in Fig. 2.6.\nNow ",
+       "If the ball rises to height y from the point of launch, then using the equation\nv² = v₀² + 2a(y − y₀)\nwe get\n0 = (20)² +",
+       "(b) We can solve this part of the problem in two ways. Note carefully the methods used.",
+       "Fig. 2.6 shows a ball starting at A at the top of a 25 m high platform, moving upward to B, then falling past the level ",
+       "FIRST METHOD : In the first method, we split the path in two parts : the upward motion (A to B) and the downward motion ",
+       "v = v₀ + at\n0 = 20 − 10t₁\nOr, t₁ = 2 s",
+       "This is the time in going from A to B. From B, or the point of the maximum height, the ball falls freely under the accel"
+      ],
+      "analogy": "Square-number bars ke beech strips",
+      "opening": "Complete Fig. 2.6 with A, B, C, roof height and rise"
+     }
+    ],
+    "after": []
+   }
+  },
+  {
+   "id": "b01",
+   "pillar": "2.1",
+   "question": "Motion ko describe kaise karein, aur object ko point kab maan sakte hain?",
+   "hook": "Scene: tum so rahe ho—kya tumhare andar sab motion ruk gaya?",
+   "points": [
+    {
+     "block_ids": [
+      "p0001-b0008",
+      "p0001-b0009",
+      "p0001-b0010",
+      "p0001-b0011",
+      "p0001-b0012",
+      "p0001-b0013",
+      "p0001-b0014",
+      "p0001-b0015",
+      "p0001-b0017",
+      "p0001-b0019",
+      "p0001-b0021"
+     ],
+     "point": "2.1 Introduction\n2.2 Instantaneous velocity and speed\n2.3 Acceleration\n2.4 Kinematic equations for uniformly accelerated motion\n2.5 Relative velocity\nSummary\nPoints to ponder\nExercises",
+     "kind": "none",
+     "item_id": "p001-i2"
+    },
+    {
+     "block_ids": [
+      "p0001-b0005"
+     ],
+     "point": "2.1 INTRODUCTION",
+     "kind": "none",
+     "item_id": "p001-i3"
+    },
+    {
+     "block_ids": [
+      "p0001-b0006",
+      "p0001-b0007",
+      "p0001-b0008.2",
+      "p0001-b0009.2",
+      "p0001-b0010.2"
+     ],
+     "point": "Motion is common to everything in the universe. We walk, run and ride a bicycle. Even when we are sleeping, air moves into and out of our lungs and blood flows in arteries and veins. We see leaves fal",
+     "kind": "facts_numbers",
+     "item_id": "p001-i4"
+    },
+    {
+     "block_ids": [
+      "p0001-b0012.2",
+      "p0001-b0013.2",
+      "p0001-b0014.2",
+      "p0001-b0015.2"
+     ],
+     "point": "The earth rotates once every twenty-four hours and revolves round the sun once in a year. The Sun itself is in motion in the Milky Way, which is again moving within its local group of galaxies.",
+     "kind": "facts_numbers",
+     "item_id": "p001-i5"
+    },
+    {
+     "block_ids": [
+      "p0001-b0016"
+     ],
+     "point": "Motion is change in position of an object with time.",
+     "kind": "definition",
+     "item_id": "p001-i6"
+    },
+    {
+     "block_ids": [
+      "p0001-b0016",
+      "p0001-b0018"
+     ],
+     "point": "How does the position change with time ?",
+     "kind": "none",
+     "item_id": "p001-i7"
+    },
+    {
+     "block_ids": [
+      "p0001-b0018",
+      "p0001-b0020",
+      "p0001-b0022",
+      "p0001-b0023",
+      "p0001-b0024",
+      "p0001-b0025",
+      "p0001-b0026",
+      "p0001-b0027"
+     ],
+     "point": "In this chapter, we shall learn how to describe motion. For this, we develop the concepts of velocity and acceleration. We shall confine ourselves to the study of motion of objects along a straight li",
+     "kind": "definition",
+     "item_id": "p001-i8"
+    },
+    {
+     "block_ids": [
+      "p0001-b0028",
+      "p0001-b0029",
+      "p0001-b0030",
+      "p0001-b0031",
+      "p0001-b0032",
+      "p0001-b0033"
+     ],
+     "point": "In our discussions, we shall treat the objects in motion as point objects. This approximation is valid so far as the size of the object is much smaller than the distance it moves in a reasonable durat",
+     "kind": "cause_effect",
+     "item_id": "p001-i9"
+    },
+    {
+     "block_ids": [
+      "p0001-b0034",
+      "p0001-b0035"
+     ],
+     "point": "In Kinematics, we study ways to describe motion without going into the causes of motion.",
+     "kind": "definition",
+     "item_id": "p001-i10"
+    },
+    {
+     "block_ids": [
+      "p0001-b0035",
+      "p0001-b0036",
+      "p0001-b0037"
+     ],
+     "point": "What causes motion described in this chapter and the next chapter forms the subject matter of Chapter 4.",
+     "kind": "facts_numbers",
+     "item_id": "p001-i11"
+    }
+   ],
+   "film": {
+    "length": "long",
+    "showing_moment": "Sleeping learner, moving lung air aur blood vessels."
+   },
+   "game_stage": {
+    "mechanic": "choose_and_see",
+    "idea": ""
+   },
+   "naksha": {
+    "id": "b01",
+    "section": "2.1",
+    "title": "Sote hue bhi motion kaise chalta hai?",
+    "question": "Motion ko describe kaise karein, aur object ko point kab maan sakte hain?",
+    "teaches": [
+     "p001-i2",
+     "p001-i3",
+     "p001-i4",
+     "p001-i5",
+     "p001-i6",
+     "p001-i7",
+     "p001-i8",
+     "p001-i9",
+     "p001-i10",
+     "p001-i11"
+    ],
+    "recalls": [],
+    "builds_on": [],
+    "prerequisite": "Earlier-later times, reference ke muqable position aur lengths ki comparison.",
+    "opens_with": "Scene: tum so rahe ho—kya tumhare andar sab motion ruk gaya?",
+    "recall_line": "",
+    "next_question": "Poore interval ka average kisi ek pal ki velocity kyun nahi batata?",
+    "story": [
+     "Air aur blood ke motion se shuru karo; arteries and veins kholo, phir Earth ke rotation, revolution aur Milky Way tak scale badhao.",
+     "Concrete worked example: fixed floor markings ke saamne toy car ko successive clock readings par locate karo; position badalne se motion identify karo. 'Position time ke saath kaise badalti hai?' poochkar position record se jawab do.",
+     "Rectilinear motion ki boundary aur velocity, acceleration, uniform acceleration aur relative velocity ka introductory roadmap kholo.",
+     "Train ki long journey mein size neglect karo, platform clearance mein length restore karo; approximation aur much smaller ka matlab question ke scale se samjhao.",
+     "Kinematics description hai, cause ka explanation nahi; teacher apne shabdon mein bataye ki causes ka detailed treatment Chapter 4 mein aayega."
+    ],
+    "analogy": {
+     "for": "Point-object approximation",
+     "picture": "Long-route map par train ka dot, platform ke paas poori train.",
+     "why_it_fits": "Relevant scale badalne par neglected size dobara important ho sakti hai."
+    },
+    "examples": [
+     "Toy car ki successive clock readings par positions compare karke motion identify karna.",
+     "Long intercity journey versus platform-clearance mein train ki point-object validity check karna."
+    ],
+    "real_world": [
+     "Neend mein lungs ki air aur blood circulation.",
+     "Train ki intercity journey aur platform clearance."
+    ],
+    "terms": [
+     "motion",
+     "arteries and veins",
+     "rotates",
+     "revolves",
+     "Milky Way",
+     "position",
+     "time",
+     "rectilinear motion",
+     "velocity",
+     "acceleration",
+     "uniform acceleration",
+     "relative velocity",
+     "point objects",
+     "approximation",
+     "much smaller",
+     "Kinematics",
+     "causes of motion"
+    ],
+    "outside_book": [
+     {
+      "what": "Train ki long journey versus platform-clearance comparison.",
+      "why": "Point approximation ki question-dependent validity clear karta hai."
+     }
+    ],
+    "saman": [
+     {
+      "id": "s1",
+      "shows": "Sleeping learner, moving lung air aur blood vessels.",
+      "kind": "cutaway",
+      "for_items": [
+       "p001-i4"
+      ],
+      "why": "Whole-body rest aur internal motion alag dikhte hain.",
+      "reuse_of": ""
+     },
+     {
+      "id": "s2",
+      "shows": "Earth rotation, solar orbit aur Milky Way ka nested diagram.",
+      "kind": "diagram",
+      "for_items": [
+       "p001-i5"
+      ],
+      "why": "Motion ke progressively bade scales dikhata hai.",
+      "reuse_of": ""
+     },
+     {
+      "id": "s3",
+      "shows": "Clock ke saath toy-car positions, straight track aur two moving markers.",
+      "kind": "diagram",
+      "for_items": [
+       "p001-i6",
+       "p001-i7",
+       "p001-i8"
+      ],
+      "why": "Position change aur chapter roadmap ko evidence deta hai.",
+      "reuse_of": ""
+     },
+     {
+      "id": "s4",
+      "shows": "Route-map train dot, finite-length train beside platform aur description/cause panels.",
+      "kind": "diagram",
+      "for_items": [
+       "p001-i9",
+       "p001-i10",
+       "p001-i11"
+      ],
+      "why": "Approximation aur kinematics ki boundaries clear karta hai.",
+      "reuse_of": ""
+     }
+    ],
+    "minutes": 5,
+    "before": [],
+    "after": [
+     "b02: Ek pal ki velocity: secant se tangent tak",
+     "b03: Acceleration se equations aur unke applications tak"
+    ]
+   }
+  },
+  {
+   "id": "b02",
+   "pillar": "2.2",
+   "question": "Instantaneous velocity aur speed kaise nikaalte hain?",
+   "hook": "Puzzle: car ka interval average mil gaya—kya 4 s par bhi wahi velocity thi?",
+   "points": [
+    {
+     "block_ids": [
+      "p0002-b0002"
+     ],
+     "point": "2.2 INSTANTANEOUS VELOCITY AND SPEED",
+     "kind": "none",
+     "item_id": "p002-i1"
+    },
+    {
+     "block_ids": [
+      "p0002-b0004",
+      "p0002-b0005",
+      "p0002-b0006",
+      "p0002-b0007",
+      "p0002-b0008",
+      "p0002-b0009"
+     ],
+     "point": "The average velocity tells us how fast an object has been moving over a given time interval but does not tell us how fast it moves at different instants of time during that interval. For this, we defi",
+     "kind": "comparison",
+     "item_id": "p002-i2"
+    },
+    {
+     "block_ids": [
+      "p0002-b0010",
+      "p0002-b0011",
+      "p0002-b0012"
+     ],
+     "point": "The velocity at an instant is defined as the limit of the average velocity as the time interval Δt becomes infinitesimally small. In other words,",
+     "kind": "definition",
+     "item_id": "p002-i3"
+    },
+    {
+     "block_ids": [
+      "p0002-b0014",
+      "p0002-b0015",
+      "p0002-b0016",
+      "p0002-b0019",
+      "p0002-b0020"
+     ],
+     "point": "v = lim(Δt → 0) Δx/Δt  (2.1a)\n= dx/dt  (2.1b)",
+     "kind": "facts_numbers",
+     "item_id": "p002-i4"
+    },
+    {
+     "block_ids": [
+      "p0002-b0022",
+      "p0002-b0023",
+      "p0002-b0024",
+      "p0002-b0025",
+      "p0002-b0027",
+      "p0002-b0028",
+      "p0002-b0029",
+      "p0002-b0032",
+      "p0002-b0035"
+     ],
+     "point": "where the symbol lim(Δt→0) stands for the operation of taking limit as Δt→0 of the quantity on its right. In the language of calculus, the quantity on the right hand side of Eq. (2.1a) is the differen",
+     "kind": "definition",
+     "item_id": "p002-i5"
+    },
+    {
+     "block_ids": [
+      "p0002-b0036",
+      "p0002-b0037",
+      "p0002-b0038",
+      "p0002-b0039",
+      "p0002-b0040",
+      "p0002-b0041",
+      "p0002-b0042",
+      "p0002-b0043",
+      "p0002-b0045",
+      "p0002-b0046"
+     ],
+     "point": "We can use Eq. (2.1a) for obtaining the value of velocity at an instant either graphically or numerically. Suppose that we want to obtain graphically the value of velocity at time t = 4 s (point P) fo",
+     "kind": "process",
+     "item_id": "p002-i6"
+    },
+    {
+     "block_ids": [],
+     "point": "Position-time graph with horizontal t(s) axis from 2 to 6 s and vertical x(m) axis from 0 to 20 m. The blue curve rises increasingly steeply. P is at t = 4 s. P₁ and P₂ mark t = 3 s and 5 s; Q₁ and Q₂",
+     "kind": "figure",
+     "item_id": "p002-i7"
+    },
+    {
+     "block_ids": [
+      "p0002-b0017"
+     ],
+     "point": "Fig. 2.1 Determining velocity from position-time graph. Velocity at t = 4 s is the slope of the tangent to the graph at that instant.",
+     "kind": "figure",
+     "item_id": "p002-i17"
+    },
+    {
+     "block_ids": [
+      "p0002-b0023.2",
+      "p0002-b0025.2",
+      "p0002-b0027.2",
+      "p0002-b0028.2",
+      "p0002-b0029.2",
+      "p0002-b0031",
+      "p0002-b0032.2",
+      "p0002-b0034"
+     ],
+     "point": "Now, we decrease the value of Δt from 2 s to 1 s. Then line P₁P₂ becomes Q₁Q₂ and its slope gives the value of the average velocity over the interval 3.5 s to 4.5 s. In the limit Δt → 0, the line P₁P₂",
+     "kind": "process",
+     "item_id": "p002-i18"
+    },
+    {
+     "block_ids": [
+      "p0002-b0035.2",
+      "p0002-b0036.2",
+      "p0002-b0037.2",
+      "p0002-b0038.2",
+      "p0002-b0039.2",
+      "p0002-b0040.2",
+      "p0002-b0041.2",
+      "p0002-b0042.2",
+      "p0002-b0044",
+      "p0002-b0045.2",
+      "p0002-b0047"
+     ],
+     "point": "process graphically. But if we use numerical method to obtain the value of the velocity, the meaning of the limiting process becomes clear. For the graph shown in Fig. 2.1, x = 0.08 t³. Table 2.1 give",
+     "kind": "process",
+     "item_id": "p002-i19"
+    },
+    {
+     "block_ids": [
+      "p0002-b0049",
+      "p0002-b9001",
+      "p0002-b9002"
+     ],
+     "point": "Table 2.1 Limiting value of Δx/Δt at t = 4 s. Columns: Δt (s); t₁ (s); t₂ (s); x(t₁) (m); x(t₂) (m); Δx (m); Δx/Δt (m s⁻¹).",
+     "kind": "figure",
+     "item_id": "p002-i20"
+    },
+    {
+     "block_ids": [
+      "p0003-b0002",
+      "p0003-b0004",
+      "p0003-b0005",
+      "p0003-b0006",
+      "p0003-b0007",
+      "p0003-b0010",
+      "p0003-b0012",
+      "p0003-b0014",
+      "p0003-b0015"
+     ],
+     "point": "corresponding values of x, i.e. x(t₁) = 0.08 t₁³ and x(t₂) = 0.08 t₂³. The sixth column lists the difference Δx = x(t₂) − x(t₁) and the last column gives the ratio of Δx and Δt, i.e. the average veloc",
+     "kind": "facts_numbers",
+     "item_id": "p003-i1"
+    },
+    {
+     "block_ids": [
+      "p0003-b0016",
+      "p0003-b0017",
+      "p0003-b0018",
+      "p0003-b0019",
+      "p0003-b0022",
+      "p0003-b0025",
+      "p0003-b0027"
+     ],
+     "point": "We see from Table 2.1 that as we decrease the value of Δt from 2.0 s to 0.010 s, the value of the average velocity approaches the limiting value 3.84 m s⁻¹ which is the value of velocity at t = 4.0 s,",
+     "kind": "facts_numbers",
+     "item_id": "p003-i2"
+    },
+    {
+     "block_ids": [
+      "p0003-b0029",
+      "p0003-b0031",
+      "p0003-b0033",
+      "p0003-b0034",
+      "p0003-b0035",
+      "p0003-b0036",
+      "p0003-b0037",
+      "p0003-b0038",
+      "p0003-b0039",
+      "p0003-b0040",
+      "p0003-b0041",
+      "p0003-b0042",
+      "p0003-b0043",
+      "p0003-b0046",
+      "p0003-b0048"
+     ],
+     "point": "The graphical method for the determination of the instantaneous velocity is always not a convenient method. For this, we must carefully plot the position–time graph and calculate the value of average ",
+     "kind": "process",
+     "item_id": "p003-i3"
+    },
+    {
+     "block_ids": [
+      "p0003-b0050",
+      "p0003-b0050.2",
+      "p0003-b0051",
+      "p0003-b0052",
+      "p0003-b0053",
+      "p0003-b0054",
+      "p0003-b0055"
+     ],
+     "point": "Example 2.1 The position of an object moving along x-axis is given by x = a + bt² where a = 8.5 m, b = 2.5 m s⁻² and t is measured in seconds. What is its velocity at t = 0 s and t = 2.0 s. What is th",
+     "kind": "none",
+     "item_id": "p003-i4"
+    },
+    {
+     "block_ids": [
+      "p0003-b0056",
+      "p0003-b0058",
+      "p0003-b0059",
+      "p0003-b0062",
+      "p0003-b0064"
+     ],
+     "point": "Answer In notation of differential calculus, the velocity is v = dx/dt = d/dt(a + bt²) = 2bt = 5.0 t m s⁻¹. At t = 0 s, v = 0 m s⁻¹ and at t = 2.0 s, v = 10 m s⁻¹.",
+     "kind": "facts_numbers",
+     "item_id": "p003-i5"
+    },
+    {
+     "block_ids": [
+      "p0003-b0066",
+      "p0003-b0067",
+      "p0003-b0068",
+      "p0003-b0069",
+      "p0003-b0002.2",
+      "p0003-b0005.2"
+     ],
+     "point": "Average velocity = [x(4.0) − x(2.0)]/(4.0 − 2.0) = (a + 16b − a − 4b)/2.0 = 6.0 × b = 6.0 × 2.5 = 15 m s⁻¹.",
+     "kind": "facts_numbers",
+     "item_id": "p003-i6"
+    },
+    {
+     "block_ids": [
+      "p0003-b0013",
+      "p0003-b0014.2",
+      "p0003-b0015.2"
+     ],
+     "point": "Note that for uniform motion, velocity is the same as the average velocity at all instants.",
+     "kind": "comparison",
+     "item_id": "p003-i7"
+    },
+    {
+     "block_ids": [
+      "p0003-b0016.2",
+      "p0003-b0017.2",
+      "p0003-b0018.2",
+      "p0003-b0019.2"
+     ],
+     "point": "Instantaneous speed or simply speed is the magnitude of velocity. For example, a velocity of +24.0 m s⁻¹ and a velocity of −24.0 m s⁻¹ — both have an associated speed of 24.0 m s⁻¹.",
+     "kind": "definition",
+     "item_id": "p003-i8"
+    },
+    {
+     "block_ids": [
+      "p0003-b0020",
+      "p0003-b0022.2",
+      "p0003-b0024",
+      "p0003-b0026",
+      "p0003-b0028"
+     ],
+     "point": "It should be noted that though average speed over a finite interval of time is greater or equal to the magnitude of the average velocity, instantaneous speed at an instant is equal to the magnitude of",
+     "kind": "comparison",
+     "item_id": "p003-i9"
+    },
+    {
+     "block_ids": [
+      "p0003-b0030"
+     ],
+     "point": "Why so?",
+     "kind": "none",
+     "item_id": "p003-i10"
+    }
+   ],
+   "film": {
+    "length": "long",
+    "showing_moment": "Journey interval aur highlighted 4 s instant."
+   },
+   "game_stage": {
+    "mechanic": "choose_and_see",
+    "idea": ""
+   },
+   "naksha": {
+    "id": "b02",
+    "section": "2.2",
+    "title": "Ek pal ki velocity: secant se tangent tak",
+    "question": "Instantaneous velocity aur speed kaise nikaalte hain?",
+    "teaches": [
+     "p002-i1",
+     "p002-i2",
+     "p002-i3",
+     "p002-i4",
+     "p002-i5",
+     "p002-i6",
+     "p002-i7",
+     "p002-i17",
+     "p002-i18",
+     "p002-i19",
+     "p002-i20",
+     "p003-i1",
+     "p003-i2",
+     "p003-i3",
+     "p003-i4",
+     "p003-i5",
+     "p003-i6",
+     "p003-i7",
+     "p003-i8",
+     "p003-i9",
+     "p003-i10"
+    ],
+    "recalls": [
+     "p001-i6"
+    ],
+    "builds_on": [
+     "b01"
+    ],
+    "prerequisite": "Signed axis, displacement/path length, interval averages, SI units, rise/run aur polynomial substitution ka just-in-time bridge.",
+    "opens_with": "Puzzle: car ka interval average mil gaya—kya 4 s par bhi wahi velocity thi?",
+    "recall_line": "Pichhli film mein motion ko time ke saath position badalne ke roop mein pehchaana tha.",
+    "next_question": "Jab velocity khud badalti hai, uski rate aur usse hone wala displacement kaise nikaalein?",
+    "story": [
+     "Average velocity ka interval aur instantaneous velocity ka instant alag karo; prerequisite bridge mein displacement/time aur path length/time establish karo.",
+     "Fig. 2.1 mein 3–5 s aur 3.5–4.5 s ke secants dikhao; shrinking interval se tangent aur dx/dt kholo, quotient ka denominator zero mat rakho.",
+     "Concrete worked example: x = 0.08t³ ke liye Table 2.1 ki saari rows mein endpoints substitute karo; averages 3.92, 3.86, 3.845, 3.8402 aur 3.8400 m s⁻¹ ko limiting 3.84 se connect karo.",
+     "Example 2.1 pose aur solve karo: x = a + bt² se v = 2bt; 0 s par 0, 2 s par 10 aur 2–4 s average 15 m s⁻¹. Is example ka a initial position hai.",
+     "Uniform motion ki equality aur ±24 m s⁻¹ ki common speed kholo.",
+     "'Why so?' pose aur answer karo: finite return journey mein displacement cancel hota hai, distance nahi; instantaneous speed local magnitude |v| hai, smooth reversal par dono zero hain."
+    ],
+    "analogy": {
+     "for": "Instantaneous rate",
+     "picture": "Camera ka time-window lagataar chhota karna.",
+     "why_it_fits": "Interval ki mixed information se selected instant ki local information tak pahunchte hain."
+    },
+    "examples": [
+     "x = 0.08t³ ke shrinking centred intervals se t = 4 s par 3.84 m s⁻¹ obtain karna.",
+     "Example 2.1 mein derivative se instantaneous velocities aur endpoint displacement se interval average calculate karna."
+    ],
+    "real_world": [
+     "Vehicle speedometer instantaneous speed batata hai, journey ki average velocity nahi."
+    ],
+    "terms": [
+     "average velocity",
+     "instantaneous velocity",
+     "limit",
+     "infinitesimally small",
+     "dx/dt",
+     "differential coefficient",
+     "centred at t = 4 s",
+     "tangent",
+     "slope",
+     "numerical method",
+     "Δx",
+     "limiting value",
+     "differential calculus",
+     "a",
+     "b",
+     "uniform motion",
+     "magnitude",
+     "finite interval"
+    ],
+    "outside_book": [
+     {
+      "what": "Signed number line, displacement/path length, interval averages aur polynomial derivative rules ka bridge.",
+      "why": "Section in tools ko assume karta hai."
+     },
+     {
+      "what": "Speedometer aur shrinking camera-window analogy.",
+      "why": "Instantaneous aur interval information ka farq relatable banata hai."
+     },
+     {
+      "what": "Practice support: graph ka vertical-line test aur accumulated path length ki nondecreasing property.",
+      "why": "Exercise graph-admissibility questions ke liye prerequisite checks deta hai."
+     },
+     {
+      "what": "Practice support: one-dimensional relative velocity v_AB = v_A − v_B aur Galilean velocity addition.",
+      "why": "Body mein relative-velocity treatment absent hai; highway exercise ke reference frames ko prepare karta hai."
+     }
+    ],
+    "saman": [
+     {
+      "id": "s1",
+      "shows": "Journey interval aur highlighted 4 s instant.",
+      "kind": "diagram",
+      "for_items": [
+       "p002-i2",
+       "p002-i3",
+       "p002-i4",
+       "p002-i5"
+      ],
+      "why": "Finite quotient aur local derivative distinguish karta hai.",
+      "reuse_of": ""
+     },
+     {
+      "id": "s2",
+      "shows": "Fig. 2.1 ke saare labels aur ticks; shrinking secants aur tangent.",
+      "kind": "graph",
+      "for_items": [
+       "p002-i6",
+       "p002-i7",
+       "p002-i17",
+       "p002-i18"
+      ],
+      "why": "Velocity ko tangent slope ke roop mein establish karta hai.",
+      "reuse_of": ""
+     },
+     {
+      "id": "s3",
+      "shows": "Table 2.1 ki saari columns aur paanch rows.",
+      "kind": "table",
+      "for_items": [
+       "p002-i19",
+       "p002-i20",
+       "p003-i1",
+       "p003-i2",
+       "p003-i3"
+      ],
+      "why": "Numerical convergence visible hoti hai.",
+      "reuse_of": ""
+     },
+     {
+      "id": "s4",
+      "shows": "Example 2.1 ka function, derivative aur endpoint calculation.",
+      "kind": "table",
+      "for_items": [
+       "p003-i4",
+       "p003-i5",
+       "p003-i6",
+       "p003-i7"
+      ],
+      "why": "Instantaneous aur average calculations compare karta hai.",
+      "reuse_of": ""
+     },
+     {
+      "id": "s5",
+      "shows": "Opposite equal velocity arrows aur return-path distance/displacement counters.",
+      "kind": "diagram",
+      "for_items": [
+       "p003-i8",
+       "p003-i9",
+       "p003-i10"
+      ],
+      "why": "Magnitude aur finite-average inequality explain karta hai.",
+      "reuse_of": ""
+     }
+    ],
+    "minutes": 11,
+    "before": [
+     {
+      "id": "b01",
+      "title": "Sote hue bhi motion kaise chalta hai?",
+      "question": "Motion ko describe kaise karein, aur object ko point kab maan sakte hain?",
+      "taught": [
+       "2.1 Introduction\n2.2 Instantaneous velocity and speed\n2.3 Acceleration\n2.4 Kinematic equations for uniformly accelerated",
+       "2.1 INTRODUCTION",
+       "Motion is common to everything in the universe. We walk, run and ride a bicycle. Even when we are sleeping, air moves in",
+       "The earth rotates once every twenty-four hours and revolves round the sun once in a year. The Sun itself is in motion in",
+       "Motion is change in position of an object with time.",
+       "How does the position change with time ?",
+       "In this chapter, we shall learn how to describe motion. For this, we develop the concepts of velocity and acceleration. ",
+       "In our discussions, we shall treat the objects in motion as point objects. This approximation is valid so far as the siz"
+      ],
+      "analogy": "Long-route map par train ka dot, platform ke paas poori train.",
+      "opening": "Sleeping learner, moving lung air aur blood vessels."
+     }
+    ],
+    "after": [
+     "b03: Acceleration se equations aur unke applications tak"
+    ]
+   }
+  },
+  {
+   "id": "b03",
+   "pillar": "2.3",
+   "question": "Velocity ka badlav kaise naapte hain aur constant acceleration se motion kaise predict karein?",
+   "hook": "Experiment: inclined plane par equal-time aur equal-distance markers compare karo—velocity change kis comparison mein regular milta hai?",
+   "points": [
+    {
+     "block_ids": [
+      "p0003-b0032"
+     ],
+     "point": "2.3 ACCELERATION",
+     "kind": "none",
+     "item_id": "p003-i11"
+    },
+    {
+     "block_ids": [
+      "p0003-b0034.2",
+      "p0003-b0035.2",
+      "p0003-b0036.2",
+      "p0003-b0037.2",
+      "p0003-b0038.2",
+      "p0003-b0039.2",
+      "p0003-b0040.2",
+      "p0003-b0041.2",
+      "p0003-b0042.2",
+      "p0003-b0043.2",
+      "p0003-b0044",
+      "p0003-b0046.2",
+      "p0003-b0047",
+      "p0003-b0048.2",
+      "p0003-b0049",
+      "p0003-b0050.3",
+      "p0003-b0051.2"
+     ],
+     "point": "The velocity of an object, in general, changes during its course of motion. How to describe this change? Should it be described as the rate of change in velocity with distance or with time? This was a",
+     "kind": "cause_effect",
+     "item_id": "p003-i12"
+    },
+    {
+     "block_ids": [
+      "p0003-b0052.2",
+      "p0003-b0053.2",
+      "p0003-b0054.2"
+     ],
+     "point": "The average acceleration ā over a time interval is defined as the change of velocity divided by the time interval:",
+     "kind": "definition",
+     "item_id": "p003-i13"
+    },
+    {
+     "block_ids": [
+      "p0003-b0056.2",
+      "p0003-b0056.3",
+      "p0003-b0058.2",
+      "p0003-b0059.2",
+      "p0003-b0061",
+      "p0003-b0063"
+     ],
+     "point": "ā = (v₂ − v₁)/(t₂ − t₁) = Δv/Δt  (2.2)\nwhere v₂ and v₁ are the instantaneous velocities or simply velocities at time t₂ and t₁. It is the average change of velocity per unit time. The SI unit of accel",
+     "kind": "facts_numbers",
+     "item_id": "p003-i14"
+    },
+    {
+     "block_ids": [
+      "p0003-b0065",
+      "p0003-b0066.2",
+      "p0003-b0068.2",
+      "p0003-b0070"
+     ],
+     "point": "On a plot of velocity versus time, the average acceleration is the slope of the straight line connecting the points corresponding to (v₂, t₂) and (v₁, t₁).",
+     "kind": "facts_numbers",
+     "item_id": "p003-i15"
+    },
+    {
+     "block_ids": [
+      "p0004-b0002",
+      "p0004-b0003"
+     ],
+     "point": "Instantaneous acceleration is defined in the same way as the instantaneous velocity :",
+     "kind": "definition",
+     "item_id": "p004-i1"
+    },
+    {
+     "block_ids": [
+      "p0004-b0005",
+      "p0004-b0005.2",
+      "p0004-b0006"
+     ],
+     "point": "a = lim_{Δt→0} (Δv/Δt) = dv/dt   (2.3). Here a is instantaneous acceleration; v is velocity; t is time; Δv is the velocity change over Δt; dv/dt denotes the derivative of velocity with respect to time",
+     "kind": "facts_numbers",
+     "item_id": "p004-i2"
+    },
+    {
+     "block_ids": [
+      "p0004-b0008",
+      "p0004-b0009",
+      "p0004-b0010"
+     ],
+     "point": "The acceleration at an instant is the slope of the tangent to the v–t curve at that instant.",
+     "kind": "figure",
+     "item_id": "p004-i3"
+    },
+    {
+     "block_ids": [
+      "p0004-b0011",
+      "p0004-b0012",
+      "p0004-b0013",
+      "p0004-b0014",
+      "p0004-b0015",
+      "p0004-b0016",
+      "p0004-b0017",
+      "p0004-b0018"
+     ],
+     "point": "Since velocity is a quantity having both magnitude and direction, a change in velocity may involve either or both of these factors. Acceleration, therefore, may result from a change in speed (magnitud",
+     "kind": "cause_effect",
+     "item_id": "p004-i4"
+    },
+    {
+     "block_ids": [
+      "p0004-b0019",
+      "p0004-b0020",
+      "p0004-b0021",
+      "p0004-b0022",
+      "p0004-b0023",
+      "p0004-b0024"
+     ],
+     "point": "Position-time graphs for motion with positive, negative and zero acceleration are shown in Figs. 2.4 [Fig. 2.2] (a), (b) and (c), respectively. Note that the graph curves upward for positive accelerat",
+     "kind": "figure",
+     "item_id": "p004-i5"
+    },
+    {
+     "block_ids": [
+      "p0004-b0025",
+      "p0004-b0026",
+      "p0004-b0027",
+      "p0004-b0028",
+      "p0004-b0029",
+      "p0004-b0030",
+      "p0004-b0031",
+      "p0004-b0032"
+     ],
+     "point": "Although acceleration can vary with time, our study in this chapter will be restricted to motion with constant acceleration. In this case, the average acceleration equals the constant value of acceler",
+     "kind": "facts_numbers",
+     "item_id": "p004-i6"
+    },
+    {
+     "block_ids": [
+      "p0004-b0034",
+      "p0004-b0035"
+     ],
+     "point": "ā = (v − v₀)/(t − 0) or, v = v₀ + at   (2.4). ā denotes average acceleration; a is the constant acceleration; v₀ is velocity at time zero; v is velocity at time t.",
+     "kind": "facts_numbers",
+     "item_id": "p004-i7"
+    },
+    {
+     "block_ids": [],
+     "point": "Three position–time panels: (a) a blue concave-up curve decreases to a minimum and then increases, labelled Positive a; (b) a blue concave-down curve increases to a maximum and then decreases, labelle",
+     "kind": "figure",
+     "item_id": "p004-i8"
+    },
+    {
+     "block_ids": [
+      "p0004-b0037"
+     ],
+     "point": "Fig. 2.2 Position-time graph for motion with (a) positive acceleration; (b) negative acceleration, and (c) zero acceleration.",
+     "kind": "figure",
+     "item_id": "p004-i12"
+    },
+    {
+     "block_ids": [
+      "p0004-b0043",
+      "p0004-b0044",
+      "p0004-b0046",
+      "p0004-b0048"
+     ],
+     "point": "Let us see how velocity-time graph looks like for some simple cases. Fig. 2.3 shows velocity-time graph for motion with constant acceleration for the following cases :",
+     "kind": "figure",
+     "item_id": "p004-i13"
+    },
+    {
+     "block_ids": [
+      "p0004-b0050",
+      "p0004-b0052"
+     ],
+     "point": "(a) An object is moving in a positive direction with a positive acceleration.",
+     "kind": "figure",
+     "item_id": "p004-i14"
+    },
+    {
+     "block_ids": [
+      "p0004-b0054",
+      "p0004-b0056"
+     ],
+     "point": "(b) An object is moving in positive direction with a negative acceleration.",
+     "kind": "figure",
+     "item_id": "p004-i15"
+    },
+    {
+     "block_ids": [
+      "p0004-b0002.2",
+      "p0004-b0003.2"
+     ],
+     "point": "(c) An object is moving in negative direction with a negative acceleration.",
+     "kind": "figure",
+     "item_id": "p004-i16"
+    },
+    {
+     "block_ids": [
+      "p0004-b0004",
+      "p0004-b0005.3",
+      "p0004-b0007"
+     ],
+     "point": "(d) An object is moving in positive direction till time t₁, and then turns back with the same negative acceleration.",
+     "kind": "process",
+     "item_id": "p004-i17"
+    },
+    {
+     "block_ids": [
+      "p0004-b0009.2",
+      "p0004-b0010.2",
+      "p0004-b0011.2",
+      "p0004-b0012.2",
+      "p0004-b0013.2",
+      "p0004-b0014.2",
+      "p0004-b0015.2",
+      "p0004-b0016.2",
+      "p0004-b0017.2"
+     ],
+     "point": "An interesting feature of a velocity-time graph for any moving object is that the area under the curve represents the displacement over a given time interval. A general proof of this statement require",
+     "kind": "figure",
+     "item_id": "p004-i18"
+    },
+    {
+     "block_ids": [],
+     "point": "Four velocity–time panels with vertical velocity axes and rightward time axes. (a) A straight blue line rises from v₀ at time 0 to v at time t, entirely above the time axis; dashed horizontal and vert",
+     "kind": "figure",
+     "item_id": "p004-i19"
+    },
+    {
+     "block_ids": [
+      "p0004-b0036",
+      "p0004-b0036.2",
+      "p0004-b0038",
+      "p0004-b0040",
+      "p0004-b0042",
+      "p0004-b0043.2",
+      "p0004-b0044.2",
+      "p0004-b0045",
+      "p0004-b0047",
+      "p0004-b0049",
+      "p0004-b0051",
+      "p0004-b0053",
+      "p0004-b0055"
+     ],
+     "point": "Fig. 2.3 Velocity–time graph for motions with constant acceleration. (a) Motion in positive direction with positive acceleration, (b) Motion in positive direction with negative acceleration, (c) Motio",
+     "kind": "figure",
+     "item_id": "p004-i29"
+    },
+    {
+     "block_ids": [],
+     "point": "Velocity–time graph: vertical v-axis and horizontal t-axis, with a horizontal blue line at velocity u from time 0 to T. The shaded rectangle beneath it has height u and base T; the positive time direc",
+     "kind": "figure",
+     "item_id": "p005-i1"
+    },
+    {
+     "block_ids": [
+      "p0005-b0002"
+     ],
+     "point": "Fig. 2.4 Area under v–t curve equals displacement of the object over a given time interval.",
+     "kind": "figure",
+     "item_id": "p005-i4"
+    },
+    {
+     "block_ids": [
+      "p0005-b0004",
+      "p0005-b0005",
+      "p0005-b0006",
+      "p0005-b0007",
+      "p0005-b0009"
+     ],
+     "point": "The v-t curve is a straight line parallel to the time axis and the area under it between t = 0 and t = T is the area of the rectangle of height u and base T. Therefore, area = u × T = uT which is the ",
+     "kind": "cause_effect",
+     "item_id": "p005-i5"
+    },
+    {
+     "block_ids": [
+      "p0005-b0009",
+      "p0005-b0010",
+      "p0005-b0011",
+      "p0005-b0012",
+      "p0005-b0013"
+     ],
+     "point": "How come in this case an area is equal to a distance? Think! Note the dimensions of quantities on the two coordinate axes, and you will arrive at the answer.",
+     "kind": "none",
+     "item_id": "p005-i6"
+    },
+    {
+     "block_ids": [
+      "p0005-b0015",
+      "p0005-b0016",
+      "p0005-b0018",
+      "p0005-b0019",
+      "p0005-b0021",
+      "p0005-b0022",
+      "p0005-b0024",
+      "p0005-b0025",
+      "p0005-b0027",
+      "p0005-b0028",
+      "p0005-b0029"
+     ],
+     "point": "Note that the x-t, v-t, and a-t graphs shown in several figures in this chapter have sharp kinks at some points implying that the functions are not differentiable at these points. In any realistic sit",
+     "kind": "cause_effect",
+     "item_id": "p005-i7"
+    },
+    {
+     "block_ids": [
+      "p0005-b0032",
+      "p0005-b0034"
+     ],
+     "point": "2.4 KINEMATIC EQUATIONS FOR UNIFORMLY ACCELERATED MOTION",
+     "kind": "none",
+     "item_id": "p005-i8"
+    },
+    {
+     "block_ids": [
+      "p0005-b0036",
+      "p0005-b0037",
+      "p0005-b0039",
+      "p0005-b0041",
+      "p0005-b0043",
+      "p0005-b0044",
+      "p0005-b0046"
+     ],
+     "point": "For uniformly accelerated motion, we can derive some simple equations that relate displacement (x), time taken (t), initial velocity (v₀), final velocity (v) and acceleration (a). Equation (2.4) alrea",
+     "kind": "facts_numbers",
+     "item_id": "p005-i9"
+    },
+    {
+     "block_ids": [
+      "p0005-b0048",
+      "p0005-b0048.2"
+     ],
+     "point": "v = v₀ + at    (2.4)",
+     "kind": "facts_numbers",
+     "item_id": "p005-i10"
+    },
+    {
+     "block_ids": [
+      "p0005-b0051",
+      "p0005-b0053",
+      "p0005-b0054",
+      "p0005-b0064",
+      "p0005-b0066",
+      "p0005-b0067"
+     ],
+     "point": "This relation is graphically represented in Fig. 2.5. The area under this curve is:\nArea between instants 0 and t = Area of triangle ABC + Area of rectangle OACD\n= ½(v − v₀)t + v₀t",
+     "kind": "cause_effect",
+     "item_id": "p005-i11"
+    },
+    {
+     "block_ids": [],
+     "point": "Velocity–time graph for uniform positive acceleration: the straight line AB runs from A at (0, v₀) to B at (t, v). O is the origin, C is (t, v₀), and D is (t, 0). Grey rectangle OACD lies below the in",
+     "kind": "figure",
+     "item_id": "p005-i12"
+    },
+    {
+     "block_ids": [
+      "p0005-b0008",
+      "p0005-b0008.2",
+      "p0005-b0009.2"
+     ],
+     "point": "Fig. 2.5 Area under v-t curve for an object with uniform acceleration.",
+     "kind": "figure",
+     "item_id": "p005-i20"
+    },
+    {
+     "block_ids": [
+      "p0005-b0012.2",
+      "p0005-b0013.2",
+      "p0005-b0014",
+      "p0005-b0016.2",
+      "p0005-b0016.3",
+      "p0005-b0017",
+      "p0005-b0017.2",
+      "p0005-b0017.3"
+     ],
+     "point": "As explained in the previous section, the area under v-t curve represents the displacement. Therefore, the displacement x of the object is:\nx = ½(v − v₀)t + v₀t    (2.5)",
+     "kind": "cause_effect",
+     "item_id": "p005-i21"
+    },
+    {
+     "block_ids": [
+      "p0005-b0020",
+      "p0005-b0020.2",
+      "p0005-b0023",
+      "p0005-b0026",
+      "p0005-b0026.2",
+      "p0005-b0026.3"
+     ],
+     "point": "But v − v₀ = at.\nTherefore, x = ½at² + v₀t\nor, x = v₀t + ½at²    (2.6)",
+     "kind": "facts_numbers",
+     "item_id": "p005-i22"
+    },
+    {
+     "block_ids": [
+      "p0005-b0028.2",
+      "p0005-b0031"
+     ],
+     "point": "Equation (2.5) can also be written as\nx = [(v + v₀)/2]t = v̄t    (2.7a)",
+     "kind": "facts_numbers",
+     "item_id": "p005-i23"
+    },
+    {
+     "block_ids": [
+      "p0005-b0035",
+      "p0005-b0038",
+      "p0005-b0039.2",
+      "p0005-b0042",
+      "p0005-b0044.2",
+      "p0005-b0046.2",
+      "p0005-b0047",
+      "p0005-b0048.3"
+     ],
+     "point": "where,\nv̄ = (v + v₀)/2    (constant acceleration only)    (2.7b)\nEquations (2.7a) and (2.7b) mean that the object has undergone displacement x with an average velocity equal to the arithmetic average ",
+     "kind": "facts_numbers",
+     "item_id": "p005-i24"
+    },
+    {
+     "block_ids": [
+      "p0005-b0050",
+      "p0005-b0052",
+      "p0005-b0054.2",
+      "p0005-b0054.3",
+      "p0005-b0054.4",
+      "p0005-b0055",
+      "p0005-b0056",
+      "p0005-b0057",
+      "p0005-b0058",
+      "p0005-b0059",
+      "p0005-b0060",
+      "p0005-b0061",
+      "p0005-b0062",
+      "p0005-b0063"
+     ],
+     "point": "From Eq. (2.4), t = (v − v₀)/a. Substituting this in Eq. (2.7a), we get\nx = v̄t = [(v + v₀)/2][(v − v₀)/a] = (v² − v₀²)/(2a)",
+     "kind": "facts_numbers",
+     "item_id": "p005-i25"
+    },
+    {
+     "block_ids": [
+      "p0005-b0067"
+     ],
+     "point": "v² = v₀² + 2ax    (2.8)",
+     "kind": "facts_numbers",
+     "item_id": "p005-i26"
+    },
+    {
+     "block_ids": [
+      "p0006-b0002",
+      "p0006-b0003",
+      "p0006-b0006",
+      "p0006-b0007"
+     ],
+     "point": "This equation can also be obtained by substituting the value of t from Eq. (2.4) into Eq. (2.6). Thus, we have obtained three important equations :",
+     "kind": "cause_effect",
+     "item_id": "p006-i1"
+    },
+    {
+     "block_ids": [
+      "p0006-b0008",
+      "p0006-b0011",
+      "p0006-b0014",
+      "p0006-b0014.2",
+      "p0006-b0016",
+      "p0006-b0018",
+      "p0006-b0020"
+     ],
+     "point": "v = v₀ + at\nx = v₀t + ½at²\nv² = v₀² + 2ax  (2.9a)\nconnecting five quantities v₀, v, a, t and x. These are kinematic equations of rectilinear motion for constant acceleration.",
+     "kind": "facts_numbers",
+     "item_id": "p006-i2"
+    },
+    {
+     "block_ids": [
+      "p0006-b0021",
+      "p0006-b0022",
+      "p0006-b0023",
+      "p0006-b0024",
+      "p0006-b0025",
+      "p0006-b0027",
+      "p0006-b0028",
+      "p0006-b0031",
+      "p0006-b0031.2",
+      "p0006-b0034"
+     ],
+     "point": "The set of Eq. (2.9a) were obtained by assuming that at t = 0, the position of the particle, x is 0. We can obtain a more general equation if we take the position coordinate at t = 0 as non-zero, say ",
+     "kind": "facts_numbers",
+     "item_id": "p006-i3"
+    },
+    {
+     "block_ids": [
+      "p0006-b0037",
+      "p0006-b0038",
+      "p0006-b0039"
+     ],
+     "point": "Example 2.2 Obtain equations of motion for constant acceleration using method of calculus.",
+     "kind": "none",
+     "item_id": "p006-i4"
+    },
+    {
+     "block_ids": [
+      "p0006-b0042",
+      "p0006-b0044",
+      "p0006-b0046",
+      "p0006-b0048",
+      "p0006-b0050",
+      "p0006-b0051",
+      "p0006-b0053",
+      "p0006-b0053.2",
+      "p0006-b0055",
+      "p0006-b0057",
+      "p0006-b0059"
+     ],
+     "point": "Answer By definition\na = dv/dt\ndv = a dt\nIntegrating both sides\n∫[v₀ to v] dv = ∫[0 to t] a dt\n= a ∫[0 to t] dt  (a is constant)\nv − v₀ = at\nv = v₀ + at",
+     "kind": "process",
+     "item_id": "p006-i5"
+    },
+    {
+     "block_ids": [
+      "p0006-b0063",
+      "p0006-b0063.2",
+      "p0006-b0066",
+      "p0006-b0067",
+      "p0006-b0068",
+      "p0006-b0003.2",
+      "p0006-b0007.2",
+      "p0006-b0011.2"
+     ],
+     "point": "Further, v = dx/dt\ndx = v dt\nIntegrating both sides\n∫[x₀ to x] dx = ∫[0 to t] v dt\n= ∫[0 to t] (v₀ + at) dt\nx − x₀ = v₀t + ½at²\nx = x₀ + v₀t + ½at²",
+     "kind": "process",
+     "item_id": "p006-i6"
+    },
+    {
+     "block_ids": [
+      "p0006-b0013",
+      "p0006-b0014.3",
+      "p0006-b0017",
+      "p0006-b0019",
+      "p0006-b0021.2",
+      "p0006-b0022.2",
+      "p0006-b0022.3",
+      "p0006-b0024.2",
+      "p0006-b0027.2"
+     ],
+     "point": "We can write\na = dv/dt = (dv/dx)(dx/dt) = v dv/dx\nor, v dv = a dx\nIntegrating both sides,\n∫[v₀ to v] v dv = ∫[x₀ to x] a dx\n(v² − v₀²)/2 = a(x − x₀)\nv² = v₀² + 2a(x − x₀)",
+     "kind": "process",
+     "item_id": "p006-i7"
+    },
+    {
+     "block_ids": [
+      "p0006-b0029",
+      "p0006-b0030",
+      "p0006-b0032"
+     ],
+     "point": "The advantage of this method is that it can be used for motion with non-uniform acceleration also.",
+     "kind": "cause_effect",
+     "item_id": "p006-i8"
+    },
+    {
+     "block_ids": [
+      "p0006-b0033",
+      "p0006-b0034"
+     ],
+     "point": "Now, we shall use these equations to some important cases.",
+     "kind": "none",
+     "item_id": "p006-i9"
+    },
+    {
+     "block_ids": [
+      "p0006-b0036",
+      "p0006-b0037.2",
+      "p0006-b0038.2",
+      "p0006-b0039.2",
+      "p0006-b0040",
+      "p0006-b0041",
+      "p0006-b0043",
+      "p0006-b0044.2"
+     ],
+     "point": "Example 2.3 A ball is thrown vertically upwards with a velocity of 20 m s⁻¹ from the top of a multistorey building. The height of the point from where the ball is thrown is 25.0 m from the ground. (a)",
+     "kind": "none",
+     "item_id": "p006-i10"
+    },
+    {
+     "block_ids": [
+      "p0006-b0047",
+      "p0006-b0049",
+      "p0006-b0050.2",
+      "p0006-b0052",
+      "p0006-b0053.3",
+      "p0006-b0054"
+     ],
+     "point": "Answer (a) Let us take the y-axis in the vertically upward direction with zero at the ground, as shown in Fig. 2.6.\nNow v₀ = +20 m s⁻¹,\na = −g = −10 m s⁻²,\nv = 0 m s⁻¹",
+     "kind": "facts_numbers",
+     "item_id": "p006-i11"
+    },
+    {
+     "block_ids": [
+      "p0006-b0056",
+      "p0006-b0057.2",
+      "p0006-b0058",
+      "p0006-b0059",
+      "p0006-b0061",
+      "p0006-b0063.3",
+      "p0006-b0065"
+     ],
+     "point": "If the ball rises to height y from the point of launch, then using the equation\nv² = v₀² + 2a(y − y₀)\nwe get\n0 = (20)² + 2(−10)(y − y₀)\nSolving, we get, (y − y₀) = 20 m.",
+     "kind": "process",
+     "item_id": "p006-i12"
+    },
+    {
+     "block_ids": [
+      "p0006-b0067.2",
+      "p0006-b0068.2"
+     ],
+     "point": "(b) We can solve this part of the problem in two ways. Note carefully the methods used.",
+     "kind": "none",
+     "item_id": "p006-i13"
+    },
+    {
+     "block_ids": [],
+     "point": "Fig. 2.6 shows a ball starting at A at the top of a 25 m high platform, moving upward to B, then falling past the level of A to ground point C. Dashed vertical tracks and arrows show the upward and do",
+     "kind": "figure",
+     "item_id": "p007-i1"
+    },
+    {
+     "block_ids": [
+      "p0007-b0018"
+     ],
+     "point": "Fig. 2.6",
+     "kind": "none",
+     "item_id": "p007-i9"
+    },
+    {
+     "block_ids": [
+      "p0007-b0020",
+      "p0007-b0022",
+      "p0007-b0024",
+      "p0007-b0026",
+      "p0007-b0027",
+      "p0007-b0028"
+     ],
+     "point": "FIRST METHOD : In the first method, we split the path in two parts : the upward motion (A to B) and the downward motion (B to C) and calculate the corresponding time taken t₁ and t₂. Since the velocit",
+     "kind": "process",
+     "item_id": "p007-i10"
+    },
+    {
+     "block_ids": [
+      "p0007-b0030",
+      "p0007-b0031",
+      "p0007-b0032",
+      "p0007-b0034"
+     ],
+     "point": "v = v₀ + at\n0 = 20 − 10t₁\nOr, t₁ = 2 s",
+     "kind": "facts_numbers",
+     "item_id": "p007-i11"
+    },
+    {
+     "block_ids": [
+      "p0007-b0036",
+      "p0007-b0037",
+      "p0007-b0038",
+      "p0007-b0040",
+      "p0007-b0042"
+     ],
+     "point": "This is the time in going from A to B. From B, or the point of the maximum height, the ball falls freely under the acceleration due to gravity. The ball is moving in negative y direction. We use equat",
+     "kind": "cause_effect",
+     "item_id": "p007-i12"
+    },
+    {
+     "block_ids": [
+      "p0007-b0045",
+      "p0007-b0047",
+      "p0007-b0048",
+      "p0007-b0048.2",
+      "p0007-b0049",
+      "p0007-b0050",
+      "p0007-b0051"
+     ],
+     "point": "y = y₀ + v₀t + ½at²\nWe have, y₀ = 45 m, y = 0, v₀ = 0, a = −g = −10 m s⁻²\n0 = 45 + (½)(−10)t₂²\nSolving, we get t₂ = 3 s",
+     "kind": "facts_numbers",
+     "item_id": "p007-i13"
+    },
+    {
+     "block_ids": [
+      "p0007-b0054",
+      "p0007-b0056"
+     ],
+     "point": "Therefore, the total time taken by the ball before it hits the ground = t₁ + t₂ = 2 s + 3 s = 5 s.",
+     "kind": "facts_numbers",
+     "item_id": "p007-i14"
+    },
+    {
+     "block_ids": [
+      "p0007-b0058",
+      "p0007-b0059",
+      "p0007-b0060",
+      "p0007-b0061",
+      "p0007-b0063",
+      "p0007-b0065",
+      "p0007-b0065.2",
+      "p0007-b0067",
+      "p0007-b0068",
+      "p0007-b0002",
+      "p0007-b0003",
+      "p0007-b0004",
+      "p0007-b0005"
+     ],
+     "point": "SECOND METHOD : The total time taken can also be calculated by noting the coordinates of initial and final positions of the ball with respect to the origin chosen and using equation\ny = y₀ + v₀t + ½at",
+     "kind": "facts_numbers",
+     "item_id": "p007-i15"
+    },
+    {
+     "block_ids": [
+      "p0007-b0006",
+      "p0007-b0007",
+      "p0007-b0008",
+      "p0007-b0009"
+     ],
+     "point": "Note that the second method is better since we do not have to worry about the path of the motion as the motion is under constant acceleration. ◀",
+     "kind": "comparison",
+     "item_id": "p007-i16"
+    },
+    {
+     "block_ids": [
+      "p0007-b0010",
+      "p0007-b0011",
+      "p0007-b0012"
+     ],
+     "point": "Example 2.4 Free-fall : Discuss the motion of an object under free fall. Neglect air resistance.",
+     "kind": "none",
+     "item_id": "p007-i17"
+    },
+    {
+     "block_ids": [
+      "p0007-b0013",
+      "p0007-b0014",
+      "p0007-b0015",
+      "p0007-b0016",
+      "p0007-b0017",
+      "p0007-b0018.2"
+     ],
+     "point": "Answer An object released near the surface of the Earth is accelerated downward under the influence of the force of gravity. The magnitude of acceleration due to gravity is represented by g. If air re",
+     "kind": "definition",
+     "item_id": "p007-i18"
+    },
+    {
+     "block_ids": [
+      "p0007-b0019",
+      "p0007-b0021",
+      "p0007-b0023",
+      "p0007-b0025"
+     ],
+     "point": "If the height through which the object falls is small compared to the earth’s radius, g can be taken to be constant, equal to 9.8 m s⁻². Free fall is thus a case of motion with uniform acceleration.",
+     "kind": "cause_effect",
+     "item_id": "p007-i19"
+    },
+    {
+     "block_ids": [
+      "p0007-b0027.2",
+      "p0007-b0029",
+      "p0007-b0031.2",
+      "p0007-b0033",
+      "p0007-b0035",
+      "p0007-b0036.2"
+     ],
+     "point": "We assume that the motion is in y-direction, more correctly in −y-direction because we choose upward direction as positive. Since the acceleration due to gravity is always downward, it is in the negat",
+     "kind": "cause_effect",
+     "item_id": "p007-i20"
+    },
+    {
+     "block_ids": [
+      "p0007-b0037.2",
+      "p0007-b0038.2"
+     ],
+     "point": "The object is released from rest at y = 0. Therefore, v₀ = 0 and the equations of motion become:",
+     "kind": "cause_effect",
+     "item_id": "p007-i21"
+    },
+    {
+     "block_ids": [
+      "p0007-b0041",
+      "p0007-b0041.2"
+     ],
+     "point": "v = 0 − gt = −9.8t m s⁻¹",
+     "kind": "facts_numbers",
+     "item_id": "p007-i22"
+    },
+    {
+     "block_ids": [
+      "p0007-b0043"
+     ],
+     "point": "y = 0 − ½gt² = −4.9t² m",
+     "kind": "facts_numbers",
+     "item_id": "p007-i23"
+    },
+    {
+     "block_ids": [
+      "p0007-b0045.2",
+      "p0007-b0045.3"
+     ],
+     "point": "v² = 0 − 2gy = −19.6y m² s⁻²",
+     "kind": "facts_numbers",
+     "item_id": "p007-i24"
+    },
+    {
+     "block_ids": [
+      "p0007-b0046",
+      "p0007-b0048.3",
+      "p0007-b0050.2",
+      "p0007-b0051.2",
+      "p0007-b0053",
+      "p0007-b0055"
+     ],
+     "point": "These equations give the velocity and the distance travelled as a function of time and also the variation of velocity with distance. The variation of acceleration, velocity, and distance, with time ha",
+     "kind": "figure",
+     "item_id": "p007-i25"
+    },
+    {
+     "block_ids": [],
+     "point": "Acceleration–time graph: horizontal time axis points right and is labelled t(s), with ticks 1 and 2; vertical acceleration axis is labelled a (m/s²), with values 0, −5 and −10. A horizontal blue line ",
+     "kind": "figure",
+     "item_id": "p007-i26"
+    },
+    {
+     "block_ids": [],
+     "point": "Velocity–time graph for free fall from rest: a straight blue line descends from (0 s, 0 m/s) to approximately (5 s, −49 m/s). The horizontal time axis is at v = 0; negative velocities lie below it.",
+     "kind": "figure",
+     "item_id": "p008-i1"
+    },
+    {
+     "block_ids": [],
+     "point": "A blue y–t curve begins at (0 s, 0 m), initially horizontal, and curves downward with increasingly negative slope, reaching approximately −78 m at 4 s. It represents free fall from rest.",
+     "kind": "figure",
+     "item_id": "p008-i5"
+    },
+    {
+     "block_ids": [
+      "p0008-b0032"
+     ],
+     "point": "Fig. 2.7 Motion of an object under free fall. (a) Variation of acceleration with time. (b) Variation of velocity with time. (c) Variation of distance with time.",
+     "kind": "figure",
+     "item_id": "p008-i9"
+    },
+    {
+     "block_ids": [
+      "p0008-b0040",
+      "p0008-b0041",
+      "p0008-b0042",
+      "p0008-b0044",
+      "p0008-b0046",
+      "p0008-b0047"
+     ],
+     "point": "Example 2.5 Galileo’s law of odd numbers: “The distances traversed, during equal intervals of time, by a body falling from rest, stand to one another in the same ratio as the odd numbers beginning wit",
+     "kind": "cause_effect",
+     "item_id": "p008-i10"
+    },
+    {
+     "block_ids": [
+      "p0008-b0050",
+      "p0008-b0051",
+      "p0008-b0052",
+      "p0008-b0002",
+      "p0008-b0003"
+     ],
+     "point": "Answer Let us divide the time interval of motion of an object under free fall into many equal intervals τ and find out the distances traversed during successive intervals of time. Since initial veloci",
+     "kind": "process",
+     "item_id": "p008-i11"
+    },
+    {
+     "block_ids": [
+      "p0008-b0005"
+     ],
+     "point": "y = −½gt². Here y is vertical position relative to the release point (m), g is the positive magnitude of gravitational acceleration (m/s²), and t is elapsed time (s); upward is positive and initial ve",
+     "kind": "facts_numbers",
+     "item_id": "p008-i12"
+    },
+    {
+     "block_ids": [
+      "p0008-b0007",
+      "p0008-b0008",
+      "p0008-b0009",
+      "p0008-b0010",
+      "p0008-b0011",
+      "p0008-b0012",
+      "p0008-b0013",
+      "p0008-b0015",
+      "p0008-b0016",
+      "p0008-b0017.2",
+      "p0008-b0018",
+      "p0008-b0019",
+      "p0008-b0020",
+      "p0008-b0021",
+      "p0008-b0022"
+     ],
+     "point": "Using this equation, we can calculate the position of the object after different time intervals, 0, τ, 2τ, 3τ... which are given in second column of Table 2.2. If we take (−1/2)gτ² as y₀—the position ",
+     "kind": "cause_effect",
+     "item_id": "p008-i13"
+    },
+    {
+     "block_ids": [
+      "p0008-b0023",
+      "p0008-b0024",
+      "p0008-b0025"
+     ],
+     "point": "in the last column. This law was established by Galileo Galilei (1564–1642) who was the first to make quantitative studies of free fall.",
+     "kind": "timeline",
+     "item_id": "p008-i14"
+    },
+    {
+     "block_ids": [
+      "p0008-b0026",
+      "p0008-b0027",
+      "p0008-b0028",
+      "p0008-b0029",
+      "p0008-b0030.2",
+      "p0008-b0031",
+      "p0008-b0033",
+      "p0008-b0035",
+      "p0008-b0037.3",
+      "p0008-b0038",
+      "p0008-b0039"
+     ],
+     "point": "Example 2.6 Stopping distance of vehicles: When brakes are applied to a moving vehicle, the distance it travels before stopping is called stopping distance. It is an important factor for road safety a",
+     "kind": "definition",
+     "item_id": "p008-i15"
+    },
+    {
+     "block_ids": [
+      "p0008-b0040.2",
+      "p0008-b0041.2",
+      "p0008-b0042.2",
+      "p0008-b0043",
+      "p0008-b0044.2",
+      "p0008-b0045"
+     ],
+     "point": "Answer Let the distance travelled by the vehicle before it stops be dₛ. Then, using equation of motion v² = v₀² + 2ax, and noting that v = 0, we have the stopping distance",
+     "kind": "process",
+     "item_id": "p008-i16"
+    },
+    {
+     "block_ids": [
+      "p0008-b0047.2",
+      "p0008-b0048",
+      "p0008-b0049"
+     ],
+     "point": "dₛ = −v₀²/(2a). dₛ is stopping distance (m), v₀ is initial velocity (m/s), and a is signed acceleration (m/s²) in this printed formula.",
+     "kind": "facts_numbers",
+     "item_id": "p008-i17"
+    },
+    {
+     "block_ids": [
+      "p0008-b0051.2",
+      "p0008-b0052.2"
+     ],
+     "point": "Thus, the stopping distance is proportional to the square of the initial velocity. Doubling the",
+     "kind": "cause_effect",
+     "item_id": "p008-i18"
+    },
+    {
+     "block_ids": [
+      "p0008-b0053",
+      "p0008-b9001",
+      "p0008-b9002",
+      "p0008-b9003"
+     ],
+     "point": "Table 2.2. Columns: t; y; y in terms of y₀ [= (−½)gτ²]; Distance traversed in successive intervals; Ratio of distances traversed. Rows run from t = 0 to 6τ. The table compares square-number positions ",
+     "kind": "figure",
+     "item_id": "p008-i19"
+    },
+    {
+     "block_ids": [
+      "p0008-b0037.2",
+      "p0008-b0025.2"
+     ],
+     "point": "Blue triangular end markers.",
+     "kind": "none",
+     "item_id": "p008-i27"
+    },
+    {
+     "block_ids": [
+      "p0009-b0002",
+      "p0009-b0003"
+     ],
+     "point": "initial velocity increases the stopping distance by a factor of 4 (for the same deceleration).",
+     "kind": "cause_effect",
+     "item_id": "p009-i1"
+    },
+    {
+     "block_ids": [
+      "p0009-b0004",
+      "p0009-b0005",
+      "p0009-b0006",
+      "p0009-b0007",
+      "p0009-b0008"
+     ],
+     "point": "For the car of a particular make, the braking distance was found to be 10 m, 20 m, 34 m and 50 m corresponding to velocities of 11, 15, 20 and 25 m/s which are nearly consistent with the above formula",
+     "kind": "facts_numbers",
+     "item_id": "p009-i2"
+    },
+    {
+     "block_ids": [
+      "p0009-b0009",
+      "p0009-b0010",
+      "p0009-b0011",
+      "p0009-b0011.2"
+     ],
+     "point": "Stopping distance is an important factor considered in setting speed limits, for example, in school zones.",
+     "kind": "cause_effect",
+     "item_id": "p009-i3"
+    },
+    {
+     "block_ids": [
+      "p0009-b0012",
+      "p0009-b0013",
+      "p0009-b0014",
+      "p0009-b0015",
+      "p0009-b0016",
+      "p0009-b0018",
+      "p0009-b0019",
+      "p0009-b0020",
+      "p0009-b0021",
+      "p0009-b0023",
+      "p0009-b0025",
+      "p0009-b0026"
+     ],
+     "point": "Example 2.7 Reaction time : When a situation demands our immediate action, it takes some time before we really respond. Reaction time is the time a person takes to observe, think and act. For example,",
+     "kind": "definition",
+     "item_id": "p009-i4"
+    },
+    {
+     "block_ids": [
+      "p0009-b0027",
+      "p0009-b0028",
+      "p0009-b0029",
+      "p0009-b0030",
+      "p0009-b0031",
+      "p0009-b0033",
+      "p0009-b0035"
+     ],
+     "point": "You can measure your reaction time by a simple experiment. Take a ruler and ask your friend to drop it vertically through the gap between your thumb and forefinger (Fig. 2.8). After you catch it, find",
+     "kind": "process",
+     "item_id": "p009-i5"
+    },
+    {
+     "block_ids": [
+      "p0009-b0036",
+      "p0009-b0038"
+     ],
+     "point": "In a particular case, d was found to be 21.0 cm. Estimate reaction time.",
+     "kind": "none",
+     "item_id": "p009-i6"
+    },
+    {
+     "block_ids": [],
+     "point": "A ruler is held vertically by a friend's hand near its upper end. Your hand is lower down, with thumb and forefinger on opposite sides of the ruler, ready to catch it after release. The ruler falls ve",
+     "kind": "figure",
+     "item_id": "p009-i7"
+    },
+    {
+     "block_ids": [
+      "p0009-b0017"
+     ],
+     "point": "Fig. 2.8 Measuring the reaction time.",
+     "kind": "none",
+     "item_id": "p009-i11"
+    },
+    {
+     "block_ids": [
+      "p0009-b0020.2",
+      "p0009-b0021.2",
+      "p0009-b0022",
+      "p0009-b0023.2",
+      "p0009-b0024",
+      "p0009-b0025.2",
+      "p0009-b0030.2"
+     ],
+     "point": "Answer The ruler drops under free fall. Therefore, v₀ = 0, and a = −g = −9.8 m s⁻². The distance travelled d and the reaction time t_r are related by d = ½gt_r². Or, t_r = √(2d/g) s",
+     "kind": "facts_numbers",
+     "item_id": "p009-i12"
+    },
+    {
+     "block_ids": [
+      "p0009-b0032",
+      "p0009-b0034",
+      "p0009-b0037"
+     ],
+     "point": "Given d = 21.0 cm and g = 9.8 m s⁻² the reaction time is t_r = √((2 × 0.21)/9.8) s ≅ 0.2 s.",
+     "kind": "facts_numbers",
+     "item_id": "p009-i13"
+    }
+   ],
+   "film": {
+    "length": "long",
+    "showing_moment": "Inclined-plane equal-time aur equal-distance observations."
+   },
+   "game_stage": {
+    "mechanic": "choose_and_see",
+    "idea": ""
+   },
+   "naksha": {
+    "id": "b03",
+    "section": "2.3",
+    "title": "Acceleration se equations aur unke applications tak",
+    "question": "Velocity ka badlav kaise naapte hain aur constant acceleration se motion kaise predict karein?",
+    "teaches": [
+     "p003-i11",
+     "p003-i12",
+     "p003-i13",
+     "p003-i14",
+     "p003-i15",
+     "p004-i1",
+     "p004-i2",
+     "p004-i3",
+     "p004-i4",
+     "p004-i5",
+     "p004-i6",
+     "p004-i7",
+     "p004-i8",
+     "p004-i12",
+     "p004-i13",
+     "p004-i14",
+     "p004-i15",
+     "p004-i16",
+     "p004-i17",
+     "p004-i18",
+     "p004-i19",
+     "p004-i29",
+     "p005-i1",
+     "p005-i4",
+     "p005-i5",
+     "p005-i6",
+     "p005-i7",
+     "p005-i8",
+     "p005-i9",
+     "p005-i10",
+     "p005-i11",
+     "p005-i12",
+     "p005-i20",
+     "p005-i21",
+     "p005-i22",
+     "p005-i23",
+     "p005-i24",
+     "p005-i25",
+     "p005-i26",
+     "p006-i1",
+     "p006-i2",
+     "p006-i3",
+     "p006-i4",
+     "p006-i5",
+     "p006-i6",
+     "p006-i7",
+     "p006-i8",
+     "p006-i9",
+     "p006-i10",
+     "p006-i11",
+     "p006-i12",
+     "p006-i13",
+     "p007-i1",
+     "p007-i9",
+     "p007-i10",
+     "p007-i11",
+     "p007-i12",
+     "p007-i13",
+     "p007-i14",
+     "p007-i15",
+     "p007-i16",
+     "p007-i17",
+     "p007-i18",
+     "p007-i19",
+     "p007-i20",
+     "p007-i21",
+     "p007-i22",
+     "p007-i23",
+     "p007-i24",
+     "p007-i25",
+     "p007-i26",
+     "p008-i1",
+     "p008-i5",
+     "p008-i9",
+     "p008-i10",
+     "p008-i11",
+     "p008-i12",
+     "p008-i13",
+     "p008-i14",
+     "p008-i15",
+     "p008-i16",
+     "p008-i17",
+     "p008-i18",
+     "p008-i19",
+     "p008-i27",
+     "p009-i1",
+     "p009-i2",
+     "p009-i3",
+     "p009-i4",
+     "p009-i5",
+     "p009-i6",
+     "p009-i7",
+     "p009-i11",
+     "p009-i12",
+     "p009-i13"
+    ],
+    "recalls": [
+     "p002-i4",
+     "p003-i8"
+    ],
+    "builds_on": [
+     "b02"
+    ],
+    "prerequisite": "Signed subtraction, geometric areas, algebraic rearrangement, quadratic roots, polynomial integration aur chain rule ka compact support.",
+    "opens_with": "Experiment: inclined plane par equal-time aur equal-distance markers compare karo—velocity change kis comparison mein regular milta hai?",
+    "recall_line": "Ab instantaneous velocity aur uski magnitude speed ko alag pehchaan sakte hain.",
+    "next_question": "",
+    "story": [
+     "Galileo ki studies ka short historical moment do; velocity change per time ko acceleration chuno, per distance ko nahi.",
+     "Average Δv/Δt aur m s⁻² se shrinking interval ke dv/dt tak jao; v–t secant aur tangent distinguish karo. Magnitude ya direction badalne se velocity badalti hai.",
+     "Fig. 2.2 ke successive x–t tangents se acceleration sign padho; constant acceleration par v = v₀ + at obtain karo. Apne shabdon mein chaar v–t cases dekhne ka invitation do.",
+     "Fig. 2.3 ke chaar cases mein height se direction aur slope se acceleration padho; reversal par velocity zero hai, acceleration zaroori nahi.",
+     "Fig. 2.4 ke rectangle se signed displacement uT nikalo. 'Area distance kaise?' pose karke units (m s⁻¹)s = m se answer do. Kinks ko simplified idealisation aur smooth transitions ko physical model ke roop mein distinguish karo.",
+     "Fig. 2.5 ka rectangle plus triangle use karke displacement equation derive karo; constant-a endpoint mean samjhao, time eliminate karo aur nonzero initial coordinate ke liye x − x₀ rakho.",
+     "Example 2.2 pose aur solve karo: matched-limit velocity aur position integrals, phir chain rule a = v dv/dx. Variable acceleration mein calculus method valid rehta hai, constant-a formulas automatic nahi.",
+     "Concrete worked example: Example 2.3 ka building throw solve karo—rise 20 m, apex 45 m; split flight 2 + 3 = 5 s aur whole-flight quadratic ka future root 5 s compare karo.",
+     "Example 2.4 pose aur answer karo: air resistance neglect aur small-height constant-g assumptions se a = −g, v = −gt, y = −½gt², v² = −2gy; Fig. 2.7 ke teen graphs link karo.",
+     "Example 2.5 ka odd-number claim pose aur prove karo. Table 2.2 ki saari rows se cumulative squares aur successive odds separate karo; distance ke liye |y₀| lo. Table printed baad mein hai par apne proof ke saath padho; Galileo ke quantitative work aur lifespan ka short story moment do.",
+     "Example 2.6 mein v = 0 se dₛ = −v₀²/(2a) derive karo; braking a < 0 rakho. Same deceleration par double speed se fourfold distance, printed car data aur school zones connect karo.",
+     "Example 2.7 ka notice-think-act delay kholo; friend ke saath ruler-drop activity karvao ya dikhao. 21.0 cm question pose karke 0.21 m conversion aur √(2d/g) ≈ 0.2 s solve karo.",
+     "Recap mein Points to ponder ke six checks lagao: axis pehle, v–a relative directions, top par nonzero acceleration, signed substitutions aur exact definitions versus conditional equations."
+    ],
+    "analogy": {
+     "for": "Signed graph area",
+     "picture": "Positive aur negative entries ka ledger.",
+     "why_it_fits": "Opposite contributions net displacement mein cancel hote hain, total travel mein nahi."
+    },
+    "examples": [
+     "Example 2.3: 25 m building se 20 m s⁻¹ upward throw ka apex aur 5 s impact time.",
+     "Example 2.7: 21.0 cm falling-ruler distance se lagbhag 0.2 s reaction time."
+    ],
+    "real_world": [
+     "Vehicle braking aur school-zone speed limits.",
+     "Near-Earth free fall aur vertical ball throw.",
+     "Falling-ruler reaction-time measurement aur driver response delay."
+    ],
+    "terms": [
+     "free fall",
+     "inclined plane",
+     "average acceleration",
+     "Δv",
+     "m s⁻²",
+     "Instantaneous acceleration",
+     "dv/dt",
+     "direction",
+     "curves upward",
+     "constant acceleration",
+     "v₀",
+     "Position-time graph",
+     "turns back",
+     "area under the curve",
+     "displacement",
+     "Velocity–time graph",
+     "v–t curve",
+     "parallel to the time axis",
+     "sharp kinks",
+     "differentiable",
+     "uniformly accelerated motion",
+     "initial velocity",
+     "final velocity",
+     "at",
+     "Area of triangle ABC",
+     "x",
+     "½at²",
+     "v̄",
+     "arithmetic average",
+     "Substituting",
+     "2ax",
+     "position coordinate",
+     "x − x₀",
+     "Integrating",
+     "dx",
+     "dv/dx",
+     "non-uniform acceleration",
+     "y-axis",
+     "g",
+     "y − y₀",
+     "origin",
+     "t₁ and t₂",
+     "negative y direction",
+     "quadratic equation",
+     "released from rest",
+     "function of time",
+     "successive intervals",
+     "unity",
+     "τ",
+     "y₀",
+     "quantitative",
+     "stopping distance",
+     "deceleration",
+     "dₛ",
+     "signed acceleration",
+     "proportional to the square",
+     "ratio",
+     "braking distance",
+     "speed limits",
+     "Reaction time",
+     "distance d"
+    ],
+    "outside_book": [
+     {
+      "what": "Area formulas, difference of squares, quadratic-root selection, elementary integration aur chain-rule refresher.",
+      "why": "Printed derivations aur numerical solutions ko executable banata hai."
+     },
+     {
+      "what": "Signed ledger analogy.",
+      "why": "Displacement aur total distance ke contributions distinguish karta hai."
+     },
+     {
+      "what": "Practice support: a–t area gives Δv; bounce joins idealised hain; SHM detail ke bina x–t height, slope aur curvature se signs padho.",
+      "why": "Exercise graphs ke interpretation ko prepare karta hai."
+     }
+    ],
+    "saman": [
+     {
+      "id": "s1",
+      "shows": "Inclined-plane equal-time aur equal-distance observations.",
+      "kind": "diagram",
+      "for_items": [
+       "p003-i12"
+      ],
+      "why": "Time-rate select karne ki motivation dikhata hai.",
+      "reuse_of": ""
+     },
+     {
+      "id": "s2",
+      "shows": "v–t endpoints, secant, tangent aur signed arrows.",
+      "kind": "graph",
+      "for_items": [
+       "p003-i13",
+       "p003-i14",
+       "p003-i15",
+       "p004-i1",
+       "p004-i2",
+       "p004-i3",
+       "p004-i4"
+      ],
+      "why": "Average aur instantaneous acceleration distinguish karta hai.",
+      "reuse_of": ""
+     },
+     {
+      "id": "s3",
+      "shows": "Fig. 2.2 ke teen panels, saare labels aur successive tangents.",
+      "kind": "graph",
+      "for_items": [
+       "p004-i5",
+       "p004-i8",
+       "p004-i12"
+      ],
+      "why": "Slope change se acceleration sign milta hai.",
+      "reuse_of": ""
+     },
+     {
+      "id": "s4",
+      "shows": "Fig. 2.3 ke chaar fully labelled panels aur reversal marker.",
+      "kind": "graph",
+      "for_items": [
+       "p004-i6",
+       "p004-i7",
+       "p004-i13",
+       "p004-i14",
+       "p004-i15",
+       "p004-i16",
+       "p004-i17",
+       "p004-i19",
+       "p004-i29"
+      ],
+      "why": "Height aur slope ki independent reading karata hai.",
+      "reuse_of": ""
+     },
+     {
+      "id": "s5",
+      "shows": "Fig. 2.4 rectangle, physical units aur signed-area inset.",
+      "kind": "graph",
+      "for_items": [
+       "p004-i18",
+       "p005-i1",
+       "p005-i4",
+       "p005-i5",
+       "p005-i6"
+      ],
+      "why": "Area ko displacement aur units se jodta hai.",
+      "reuse_of": ""
+     },
+     {
+      "id": "s6",
+      "shows": "Sharp join versus rounded transition.",
+      "kind": "graph",
+      "for_items": [
+       "p005-i7"
+      ],
+      "why": "Kink par derivative ka issue dikhata hai.",
+      "reuse_of": ""
+     },
+     {
+      "id": "s7",
+      "shows": "Fig. 2.5 ke saare labels, rectangle, triangle aur equal-area mean-height rectangle.",
+      "kind": "graph",
+      "for_items": [
+       "p005-i8",
+       "p005-i9",
+       "p005-i10",
+       "p005-i11",
+       "p005-i12",
+       "p005-i20",
+       "p005-i21",
+       "p005-i22",
+       "p005-i23",
+       "p005-i24"
+      ],
+      "why": "Equation terms ka geometric origin dikhata hai.",
+      "reuse_of": ""
+     },
+     {
+      "id": "s8",
+      "shows": "Time elimination, equation chooser aur shifted-origin coordinates.",
+      "kind": "table",
+      "for_items": [
+       "p005-i25",
+       "p005-i26",
+       "p006-i1",
+       "p006-i2",
+       "p006-i3"
+      ],
+      "why": "Equation choice aur displacement distinction clear karta hai.",
+      "reuse_of": ""
+     },
+     {
+      "id": "s9",
+      "shows": "Example 2.2 ke matched-limit integrals aur variable acceleration inside integral.",
+      "kind": "diagram",
+      "for_items": [
+       "p006-i4",
+       "p006-i5",
+       "p006-i6",
+       "p006-i7",
+       "p006-i8"
+      ],
+      "why": "Constant-a assumption ki location dikhata hai.",
+      "reuse_of": ""
+     },
+     {
+      "id": "s10",
+      "shows": "Fig. 2.6 saare labels ke saath; rise, apex height aur two flight timelines.",
+      "kind": "diagram",
+      "for_items": [
+       "p006-i9",
+       "p006-i10",
+       "p006-i11",
+       "p006-i12",
+       "p006-i13",
+       "p007-i1",
+       "p007-i9",
+       "p007-i10",
+       "p007-i11",
+       "p007-i12",
+       "p007-i13",
+       "p007-i14",
+       "p007-i15",
+       "p007-i16"
+      ],
+      "why": "Stage conditions aur whole-flight endpoints compare karta hai.",
+      "reuse_of": ""
+     },
+     {
+      "id": "s11",
+      "shows": "Release-origin object aur Fig. 2.7 ke fully labelled teen graphs.",
+      "kind": "graph",
+      "for_items": [
+       "p007-i17",
+       "p007-i18",
+       "p007-i19",
+       "p007-i20",
+       "p007-i21",
+       "p007-i22",
+       "p007-i23",
+       "p007-i24",
+       "p007-i25",
+       "p007-i26",
+       "p008-i1",
+       "p008-i5",
+       "p008-i9"
+      ],
+      "why": "Constant, linear aur quadratic dependencies link karta hai.",
+      "reuse_of": ""
+     },
+     {
+      "id": "s12",
+      "shows": "Table 2.2 ki saari rows, neighboring differences aur positive distance magnitudes; Galileo lifespan.",
+      "kind": "table",
+      "for_items": [
+       "p008-i10",
+       "p008-i11",
+       "p008-i12",
+       "p008-i13",
+       "p008-i14",
+       "p008-i19"
+      ],
+      "why": "Squares aur successive odds distinguish karta hai.",
+      "reuse_of": ""
+     },
+     {
+      "id": "s13",
+      "shows": "Braking derivation, speed-distance ratio bars aur four measured pairs.",
+      "kind": "table",
+      "for_items": [
+       "p008-i15",
+       "p008-i16",
+       "p008-i17",
+       "p008-i18",
+       "p009-i1",
+       "p009-i2",
+       "p009-i3"
+      ],
+      "why": "Signed acceleration aur road-safety result connect karta hai.",
+      "reuse_of": ""
+     },
+     {
+      "id": "s14",
+      "shows": "Fig. 2.8 ke labelled hands aur ruler, fall distance aur response timeline.",
+      "kind": "diagram",
+      "for_items": [
+       "p009-i4",
+       "p009-i5",
+       "p009-i6",
+       "p009-i7",
+       "p009-i11",
+       "p009-i12",
+       "p009-i13"
+      ],
+      "why": "Measured length se reaction duration infer karna dikhata hai.",
+      "reuse_of": ""
+     }
+    ],
+    "minutes": 12,
+    "before": [
+     {
+      "id": "b01",
+      "title": "Sote hue bhi motion kaise chalta hai?",
+      "question": "Motion ko describe kaise karein, aur object ko point kab maan sakte hain?",
+      "taught": [
+       "2.1 Introduction\n2.2 Instantaneous velocity and speed\n2.3 Acceleration\n2.4 Kinematic equations for uniformly accelerated",
+       "2.1 INTRODUCTION",
+       "Motion is common to everything in the universe. We walk, run and ride a bicycle. Even when we are sleeping, air moves in",
+       "The earth rotates once every twenty-four hours and revolves round the sun once in a year. The Sun itself is in motion in",
+       "Motion is change in position of an object with time.",
+       "How does the position change with time ?",
+       "In this chapter, we shall learn how to describe motion. For this, we develop the concepts of velocity and acceleration. ",
+       "In our discussions, we shall treat the objects in motion as point objects. This approximation is valid so far as the siz"
+      ],
+      "analogy": "Long-route map par train ka dot, platform ke paas poori train.",
+      "opening": "Sleeping learner, moving lung air aur blood vessels."
+     },
+     {
+      "id": "b02",
+      "title": "Ek pal ki velocity: secant se tangent tak",
+      "question": "Instantaneous velocity aur speed kaise nikaalte hain?",
+      "taught": [
+       "2.2 INSTANTANEOUS VELOCITY AND SPEED",
+       "The average velocity tells us how fast an object has been moving over a given time interval but does not tell us how fas",
+       "The velocity at an instant is defined as the limit of the average velocity as the time interval Δt becomes infinitesimal",
+       "v = lim(Δt → 0) Δx/Δt  (2.1a)\n= dx/dt  (2.1b)",
+       "where the symbol lim(Δt→0) stands for the operation of taking limit as Δt→0 of the quantity on its right. In the languag",
+       "We can use Eq. (2.1a) for obtaining the value of velocity at an instant either graphically or numerically. Suppose that ",
+       "Position-time graph with horizontal t(s) axis from 2 to 6 s and vertical x(m) axis from 0 to 20 m. The blue curve rises ",
+       "Fig. 2.1 Determining velocity from position-time graph. Velocity at t = 4 s is the slope of the tangent to the graph at "
+      ],
+      "analogy": "Camera ka time-window lagataar chhota karna.",
+      "opening": "Journey interval aur highlighted 4 s instant."
+     }
+    ],
+    "after": []
+   }
+  }
+ ]
+}
