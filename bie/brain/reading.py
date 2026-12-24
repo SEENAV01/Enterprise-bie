@@ -2448,6 +2448,34 @@ def read(pdf_bytes: bytes, blocks_by_page: dict, *, ocr="auto", math="auto") -> 
     return out
 
 
+COMBINING = re.compile(r"[\u0300-\u036f]")      # marks printed over or under a letter (an underline: S̲U̲M̲)
+
+
+def _plain_marks(text: str) -> str:
+    return COMBINING.sub("", text)
+
+
+def _section_key(number: str) -> tuple:
+    return tuple(int(part) for part in number.rstrip(".").split("."))
+
+
+def _missed_heading(text: str, current: str) -> bool:
+    """Is this text-or-table block a heading the reader did not mark? A zone's name alone (SUMMARY, EXERCISES), or a
+    numbered title in capitals that comes after the current section of the same chapter."""
+    if text in ZONES:
+        return True
+    if not SECTION.match(text) or len(text) > HEADING_CHARS or _upper_share(text) < 0.8:
+        return False
+    number = text.split()[0].rstrip(".")
+    if not current:
+        return False                          # the opening's contents list is no heading; the first comes marked
+    try:
+        new, old = _section_key(number), _section_key(current)
+    except ValueError:
+        return False
+    return new[0] == old[0] and new > old
+
+
 def chapter_structure(pages) -> dict:
     """The chapter's printed structure from the reader's headings, by code: ``headings`` in reading order (the numbered
     sections "11.6", "11.6.1" ... and the zones SUMMARY, EXERCISES) and ``of_block``: {block id: {"section", "title",
@@ -2456,9 +2484,21 @@ def chapter_structure(pages) -> dict:
     current = {"section": "", "title": "", "zone": "body"}
     headings, of_block = [], {}
     for page in pages:
-        for block in page.blocks:
+        blocks = list(page.blocks)
+        for at, block in enumerate(blocks):
             kind = getattr(block, "kind", "text") or "text"
-            text = " ".join((block.text or "").split())
+            text = " ".join(_plain_marks((block.text or "").replace("|", " ") if kind == "table" else (block.text or "")).split())
+            if kind in ("text", "table") and _missed_heading(text, current["section"]):
+                # A heading the reader took for a table or plain text (Physics keph102, 24 December 2026: "2.4 KINEMATIC
+                # EQUATIONS FOR" in widely spaced capitals read as three cells, its title going on in the next block;
+                # "S̲U̲M̲M̲A̲R̲Y̲" underlined letter by letter): only capitals, short, and for a section, numbered after the
+                # one before it in the same chapter. Its title takes the next block too when that goes on in capitals.
+                kind = "heading"
+                nxt = blocks[at + 1] if at + 1 < len(blocks) else None
+                more = " ".join(_plain_marks(getattr(nxt, "text", "") or "").split()) if nxt is not None else ""
+                if SECTION.match(text) and more and len(text) + len(more) < HEADING_CHARS and _upper_share(more) >= 0.8 \
+                        and not SECTION.match(more) and more not in ZONES:
+                    text = f"{text} {more}"
             if kind == "heading" and SECTION.match(text):
                 number = text.split()[0].rstrip(".")
                 current = {"section": number, "title": text[len(text.split()[0]):].strip(), "zone": "body"}

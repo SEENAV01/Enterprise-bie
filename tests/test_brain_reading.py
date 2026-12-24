@@ -400,6 +400,27 @@ class Structure(unittest.TestCase):
         self.assertEqual(where["p0001-b0011"]["zone"], "exercise")
         self.assertNotIn("p0001-b0001", where)
 
+    def test_a_heading_read_as_a_table_or_underlined_is_still_a_heading(self):
+        """Physics keph102 (24 December 2026): "2.4 KINEMATIC EQUATIONS FOR" in spaced capitals read as table cells, its
+        title going on in the next block, and SUMMARY underlined letter by letter; a contents list and mixed-case text
+        are not headings, nor a number that does not come after the section before it."""
+        def b(i, text, kind="text"):
+            return Block(f"p0001-b{i:04d}", text, (0, 0, 1, 1), kind)
+        page = Page(1, (b(1, "2.1 Introduction 2.2 Instantaneous velocity 2.3 Acceleration"), b(2, "2.3 ACCELERATION", "heading"),
+                        b(3, "Velocity changes."), b(4, "2.4 KINEMATIC | EQUATIONS | FOR", "table"),
+                        b(5, "UNIFORMLY ACCELERATED MOTION"), b(6, "v = v0 + at"), b(7, "2.2 OLD NUMBER", "table"),
+                        b(8, "2.10 A man walks on a straight road"), b(9, "S\u0332U\u0332M\u0332M\u0332A\u0332R\u0332Y\u0332", "table"),
+                        b(10, "1. An object is in motion.")))
+        found = reading.chapter_structure([page])
+        self.assertEqual([(h["number"], h["zone"], h["title"]) for h in found["headings"]],
+                         [("2.3", "body", "ACCELERATION"), ("2.4", "body", "KINEMATIC EQUATIONS FOR UNIFORMLY ACCELERATED MOTION"),
+                          ("", "summary", "Summary")])
+        where = found["of_block"]
+        self.assertEqual(where["p0001-b0001"]["section"], "")
+        self.assertEqual(where["p0001-b0006"]["section"], "2.4")
+        self.assertEqual(where["p0001-b0008"]["section"], "2.4")
+        self.assertEqual(where["p0001-b0010"]["zone"], "summary")
+
     def test_section_one_places_every_item_and_checks_its_role(self):
         from bie.brain import understanding
         items = {"p001-i1": {"page": 1, "block_ids": ["p0001-b0004"]}, "p001-i2": {"page": 1, "block_ids": []},
