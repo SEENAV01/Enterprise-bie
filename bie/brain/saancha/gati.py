@@ -1,0 +1,295 @@
+"""Gati: one motion, every view (the saancha of a motion; Physics, NCERT keph102 first; Navin, 24 December 2026, 13:57:
+"pehala chapter physics ka motion in a straight line hoga").
+
+The books work on keph102 (``docs/vision/khaka/keph102.md``, "One function, many views") found the one idea that removes a
+whole class of film errors in mechanics: the object on the screen, its x–t, v–t and a–t graphs, the book's table and
+the numbers the narration says all come from one motion, held once as data. Nothing is drawn by eye and no number is
+typed twice.
+
+A gati model holds, for each thing that moves (``cheezein``), its motion in pieces (``gati``). A piece covers a span of
+time and says x(t) either as a polynomial in t (``"x": ["8.5", "0", "2.5"]`` is x = 8.5 + 2.5 t²) or as the start of a
+uniformly accelerated motion (``"x0"``, ``"v0"``, ``"a"``, at the piece's own start; a missing x0 or v0 is carried from the
+piece before). Numbers are exact fractions from their decimal text, so 0.08 t³ at t = 4 is 5.12, not 5.1199999.
+
+From that data code answers:
+
+- ``x``, ``v``, ``a``: where, how fast, how it changes, at any time (exact);
+- ``namune``: points for a graph or a frame of film, all from the same motion;
+- ``secant_table``: Δx/Δt over shrinking spans round a time (the book's Table 2.1, which its text layer loses);
+- ``nikalo``: one asked quantity (average velocity and speed, path length, displacement as the area under v–t, when a
+  position is reached, the highest point, the velocity of one thing as seen from another);
+- ``jaanch``: is it whole and true? pieces in order and joined, no jump in x, no jump in v unless the book's own graph is
+  idealised (``"jhatka": true``), units named, and every number the book states (``kitab``) agrees with the motion.
+
+No AI is asked. The same model will drive the film's synced motion and graphs, the game's graph puzzles, the notes'
+worked numbers and the tutor's "what if".
+"""
+from __future__ import annotations
+
+import json
+import math
+from fractions import Fraction
+from functools import lru_cache
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent / "gati_namune"
+SCHEMA = "bie.gati/1"
+CHHOOT = Fraction(1, 100)          # a book number agrees when within 1 % (or the fact's own "chhoot")
+
+
+def num(value) -> Fraction:
+    """An exact number from "0.08", "1/3", 4 or 2.5 (a float is read through its shortest text)."""
+    if isinstance(value, Fraction):
+        return value
+    if isinstance(value, bool):
+        raise ValueError("a number, not true/false")
+    if isinstance(value, float):
+        value = repr(value)
+    return Fraction(str(value).strip())
+
+
+@lru_cache(maxsize=32)
+def lao(name: str) -> dict:
+    """The gati model of that name, from ``gati_namune``."""
+    model = json.loads((HERE / f"{name}.json").read_text(encoding="utf-8"))
+    if model.get("schema") != SCHEMA:
+        raise ValueError(f"{name}: not a {SCHEMA}")
+    return model
+
+
+def sab() -> list:
+    return sorted(p.stem for p in HERE.glob("*.json"))
+
+
+# ---- polynomials in t, exact -----------------------------------------------------------------------------------
+def _val(poly: list, t: Fraction) -> Fraction:
+    out = Fraction(0)
+    for c in reversed(poly):
+        out = out * t + c
+    return out
+
+
+def _der(poly: list) -> list:
+    return [k * c for k, c in enumerate(poly)][1:] or [Fraction(0)]
+
+
+def _int(poly: list) -> list:
+    return [Fraction(0)] + [c / (k + 1) for k, c in enumerate(poly)]
+
+
+def _shift(x0, v0, a, t0) -> list:
+    """x0 + v0 (t − t0) + ½ a (t − t0)², as a polynomial in t."""
+    h = a / 2
+    return [x0 - v0 * t0 + h * t0 * t0, v0 - 2 * h * t0, h]
+
+
+def tukde(model: dict, cheez: str) -> list:
+    """The pieces of one thing's motion as (t0, t1, x-polynomial, jhatka), in order, starts carried from piece to piece."""
+    out, last = [], None
+    for p in (model.get("gati") or {}).get(cheez) or []:
+        t0, t1 = (num(v) for v in p["t"])
+        if "x" in p:
+            poly = [num(c) for c in p["x"]]
+        else:
+            x0 = num(p["x0"]) if "x0" in p else (_val(last[2], t0) if last else Fraction(0))
+            v0 = num(p["v0"]) if "v0" in p else (_val(_der(last[2]), t0) if last else Fraction(0))
+            poly = _shift(x0, v0, num(p.get("a", 0)), t0)
+        last = (t0, t1, poly, bool(p.get("jhatka")))
+        out.append(last)
+    return out
+
+
+def _piece(model: dict, cheez: str, t) -> tuple:
+    t = num(t)
+    parts = tukde(model, cheez)
+    if not parts:
+        raise KeyError(f"{cheez}: no motion")
+    for i, part in enumerate(parts):
+        last = i == len(parts) - 1
+        if part[0] <= t < part[1] or (last and t == part[1]):
+            return part, t
+    raise ValueError(f"{cheez}: t = {float(t):g} is outside {float(parts[0][0]):g}..{float(parts[-1][1]):g}")
+
+
+def x(model: dict, cheez: str, t) -> Fraction:
+    part, t = _piece(model, cheez, t)
+    return _val(part[2], t)
+
+
+def v(model: dict, cheez: str, t) -> Fraction:
+    part, t = _piece(model, cheez, t)
+    return _val(_der(part[2]), t)
+
+
+def a(model: dict, cheez: str, t) -> Fraction:
+    part, t = _piece(model, cheez, t)
+    return _val(_der(_der(part[2])), t)
+
+
+def span(model: dict, cheez: str) -> tuple:
+    parts = tukde(model, cheez)
+    return parts[0][0], parts[-1][1]
+
+
+def namune(model: dict, cheez: str, n: int = 61) -> list:
+    """n evenly spaced points [t, x, v, a] (floats) over the whole motion, with every join twice (each side's value)."""
+    t0, t1 = span(model, cheez)
+    times = sorted({t0 + (t1 - t0) * k / (n - 1) for k in range(n)} | {p[1] for p in tukde(model, cheez)[:-1]})
+    return [[float(t), float(x(model, cheez, t)), float(v(model, cheez, t)), float(a(model, cheez, t))] for t in times]
+
+
+def secant_table(model: dict, cheez: str, t, spans=("2", "1", "0.5", "0.1", "0.01")) -> list:
+    """Rows of the limit table round time t: [Δt, t₁, t₂, x(t₁), x(t₂), Δx, Δx/Δt] (the book's Table 2.1 for x = 0.08 t³)."""
+    t, rows = num(t), []
+    for d in spans:
+        d = num(d)
+        t1, t2 = t - d / 2, t + d / 2
+        x1, x2 = x(model, cheez, t1), x(model, cheez, t2)
+        rows.append([d, t1, t2, x1, x2, x2 - x1, (x2 - x1) / d])
+    return rows
+
+
+def _roots(poly: list, lo: Fraction, hi: Fraction) -> list:
+    """Real roots of a polynomial in [lo, hi], as floats, from the sign changes on a fine grid then bisection."""
+    f = lambda s: float(_val(poly, Fraction(s)))
+    out, steps = [], 2000
+    grid = [float(lo) + (float(hi) - float(lo)) * k / steps for k in range(steps + 1)]
+    for p, q in zip(grid, grid[1:]):
+        fp, fq = f(p), f(q)
+        if fp == 0:
+            out.append(p)
+        elif fp * fq < 0:
+            for _ in range(80):
+                m = (p + q) / 2
+                if f(p) * f(m) <= 0:
+                    q = m
+                else:
+                    p = m
+            out.append((p + q) / 2)
+    if f(grid[-1]) == 0:
+        out.append(grid[-1])
+    return sorted({round(r, 12) for r in out})
+
+
+def path(model: dict, cheez: str, t1, t2) -> Fraction | float:
+    """Path length between two times: |Δx| over each stretch where v keeps its sign."""
+    t1, t2 = num(t1), num(t2)
+    cuts = {t1, t2}
+    for p0, p1, poly, _ in tukde(model, cheez):
+        lo, hi = max(p0, t1), min(p1, t2)
+        if lo < hi:
+            cuts |= {Fraction(r).limit_denominator(10 ** 9) for r in _roots(_der(poly), lo, hi)}
+            cuts |= {p0, p1} & {c for c in (p0, p1) if t1 <= c <= t2}
+    cuts = sorted(cuts)
+    return sum(abs(x(model, cheez, q) - x(model, cheez, p)) for p, q in zip(cuts, cuts[1:]))
+
+
+def nikalo(model: dict, ask: dict):
+    """One quantity the model is asked for. Kinds (key names the thing, "t" the time or span):
+    {"x": c, "t": T}, {"v": c, "t": T}, {"a": c, "t": T}, {"chaal": c, "t": T} (|v|),
+    {"ausat_v": c, "t": [t1, t2]}, {"ausat_chaal": c, "t": [t1, t2]}, {"doori": c, "t": [t1, t2]} (path length),
+    {"visthapan": c, "t": [t1, t2]} (Δx, the area under v–t), {"secant": c, "t": T, "dt": d},
+    {"kab": c, "x": X} (first time x = X), {"rukna": c} (first time v = 0 after the start),
+    {"ucchtam": c} (the largest x), {"sapeksh_v": [b, a], "t": T} (b's velocity as seen from a)."""
+    if "x" in ask and "t" in ask:
+        return x(model, ask["x"], ask["t"])
+    for key, fn in (("v", v), ("a", a)):
+        if key in ask:
+            return fn(model, ask[key], ask["t"])
+    if "chaal" in ask:
+        return abs(v(model, ask["chaal"], ask["t"]))
+    if "ausat_v" in ask or "visthapan" in ask:
+        c = ask.get("ausat_v") or ask.get("visthapan")
+        t1, t2 = (num(s) for s in ask["t"])
+        d = x(model, c, t2) - x(model, c, t1)
+        return d / (t2 - t1) if "ausat_v" in ask else d
+    if "ausat_chaal" in ask or "doori" in ask:
+        c = ask.get("ausat_chaal") or ask.get("doori")
+        t1, t2 = (num(s) for s in ask["t"])
+        d = path(model, c, t1, t2)
+        return d / (t2 - t1) if "ausat_chaal" in ask else d
+    if "secant" in ask:
+        return secant_table(model, ask["secant"], ask["t"], (ask["dt"],))[0][-1]
+    if "kab" in ask or "rukna" in ask:
+        c = ask.get("kab") or ask.get("rukna")
+        for p0, p1, poly, _ in tukde(model, c):
+            target = _der(poly) if "rukna" in ask else [poly[0] - num(ask["x"])] + poly[1:]
+            found = [r for r in _roots(target, p0, p1) if "kab" in ask or r > float(p0)]
+            if found:
+                return found[0]
+        return None
+    if "ucchtam" in ask:
+        c = ask["ucchtam"]
+        best = None
+        for p0, p1, poly, _ in tukde(model, c):
+            for s in [float(p0), float(p1)] + _roots(_der(poly), p0, p1):
+                val = float(_val(poly, Fraction(s).limit_denominator(10 ** 9)))
+                best = val if best is None else max(best, val)
+        return best
+    if "sapeksh_v" in ask:
+        b, a_ = ask["sapeksh_v"]
+        return v(model, b, ask["t"]) - v(model, a_, ask["t"])
+    raise ValueError(f"cannot work out {ask}")
+
+
+def jaanch(model: dict) -> list:
+    """What is wrong with the model, in plain words; [] when it is whole and agrees with the book."""
+    wrong = []
+    if model.get("schema") != SCHEMA:
+        wrong.append(f"schema is not {SCHEMA}")
+    units = model.get("ikai") or {}
+    for need in ("x", "t"):
+        if not units.get(need):
+            wrong.append(f"the unit of {need} is not named (ikai.{need})")
+    things = model.get("cheezein") or {}
+    for c in things:
+        if not (model.get("gati") or {}).get(c):
+            wrong.append(f"{c}: has no motion")
+    for c in (model.get("gati") or {}):
+        if c not in things:
+            wrong.append(f"{c}: moves but is not among the cheezein")
+            continue
+        try:
+            parts = tukde(model, c)
+        except (KeyError, ValueError, ZeroDivisionError) as exc:
+            wrong.append(f"{c}: a piece cannot be read ({exc})")
+            continue
+        for p, q in zip(parts, parts[1:]):
+            if p[1] != q[0]:
+                wrong.append(f"{c}: the pieces do not join at t = {float(p[1]):g} (next starts at {float(q[0]):g})")
+                continue
+            if _val(p[2], p[1]) != _val(q[2], q[0]):
+                wrong.append(f"{c}: x jumps at t = {float(p[1]):g}; a thing cannot be in two places")
+            if not q[3] and _val(_der(p[2]), p[1]) != _val(_der(q[2]), q[0]):
+                wrong.append(f"{c}: v jumps at t = {float(p[1]):g}; a real velocity cannot jump (mark the piece"
+                             f" \"jhatka\": true only when the book's own graph is idealised)")
+        for p in parts:
+            if p[0] >= p[1]:
+                wrong.append(f"{c}: a piece runs backwards in time ({float(p[0]):g} to {float(p[1]):g})")
+    for f in model.get("kitab") or []:
+        name = f.get("kya") or "?"
+        if not f.get("kahan"):
+            wrong.append(f"the book says \"{name}\" but not where (kahan)")
+        try:
+            got = nikalo(model, f["nikalo"])
+        except Exception as exc:  # the fact asks for what the model cannot say
+            wrong.append(f"\"{name}\": the model cannot work it out ({type(exc).__name__}: {exc})")
+            continue
+        if got is None:
+            wrong.append(f"\"{name}\": never happens in the motion")
+            continue
+        want = num(f["kitna"])
+        tol = num(f.get("chhoot", CHHOOT))
+        gap = abs(Fraction(got) - want) if isinstance(got, Fraction) else Fraction(abs(got - float(want))).limit_denominator(10 ** 9)
+        if gap > tol * max(abs(want), Fraction(1)):
+            wrong.append(f"\"{name}\": the book says {f['kitna']} {f.get('ikai', '')}, the motion gives {float(got):.6g}".rstrip())
+    return wrong
+
+
+def kitab_rows(model: dict) -> list:
+    """[kya, book's number, the motion's number, unit, where] for a page or the notes."""
+    rows = []
+    for f in model.get("kitab") or []:
+        got = nikalo(model, f["nikalo"])
+        rows.append([f.get("kya"), f.get("kitna"), None if got is None else round(float(got), 6), f.get("ikai", ""), f.get("kahan", "")])
+    return rows
