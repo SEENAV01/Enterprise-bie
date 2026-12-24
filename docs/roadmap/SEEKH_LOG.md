@@ -7748,3 +7748,54 @@ Research record (register form, in proportion).
   (a, lines 1 to 6), the same figure for 33 lines (f), the same railway for many (g). The passed films have pictures made for
   what each line does. This is not a rule of code: it is the choice of pictures in the plan (register 1.16, 2.10).
 - **Level.** TECHNICALLY VERIFIED on saved films. Navin has not seen them.
+
+## 24 December 2026: the passed films again, and 12.6 film C's amino acids made through BIE (research register)
+
+Navin, 08:05: "12.6 ki films meri taraf se FAILED hain ... Chapter 11 ki meri approved films k18, b2 aur b6c ko dobara
+samjho ... 12.6 Film C mein Alanine se Pyruvate aur doosre amino acids ke respiratory pathway mein entry wale teaching
+sequence ko lo. Ek aise bachche ke liye banao jise is concept ki pehle se koi knowledge nahi hai." One focused attempt.
+
+**What the passed films had (k18, b2, b6c, from their frames, forms and plans).**
+- The picture of each line is the place the line is about, close: PS II's water site for "paani tootna", FNR on the
+  stroma side for NADPH. 6 to 12 pictures a film; a new place gets a new picture.
+- What the line says happens on its own molecule: water breaks into its own H, H and O, a hydrogen's electron leaves and
+  its proton stays, NADP⁺ takes its H⁺ from the stroma. The molecules are real (RDKit) and the change is theirs.
+- One everyday thing for one idea, drawn for that idea, with its mapping written on it: the bucket and balloon
+  ("= lumen", "= stroma"), the lemon for pH, the dam's lower water "= stroma".
+- Counting is seen (a counter 2 → 4), the question of the part stays at the top, and the corner says where we are.
+- The planner checked the chhaya's science before any picture (k18's plan: charges of NADPH, which side the H⁺ cross).
+
+**What 12.6 film C did not have, layer by layer.** The script and the chhaya were right ("alanine ka NH₂ jhanda utre,
+uski jagah C=O aaye; teen carbon ka dhaancha wahi rahe"). The VM's planner wrote on 21 December what the code could not
+do (two amino acids on one line drawn as one reaction; one mover a line) and nothing acted on it. The film engine was
+the gap: `reaction` drew alanine into a flash and pyruvate out of it, so nothing showed what stayed, what went, how.
+The pictures were fit to teach (the chain, the ladder, the railway); none was needed new.
+
+**What was built (general, any subject with structures).**
+- `bie/brain/molecule_badlaav.py`: what stays, goes and comes between two molecules (RDKit MCS with each atom's
+  hydrogens and neighbours, so a symmetric skeleton fits the right way round: glutamic acid's first match put
+  α-ketoglutaric acid's C=O at the far end), both drawn flat as a book draws them, kept atoms exactly still, the new O
+  where the N stood; `bina_amino` (an amino acid's skeleton without NH₂) and `pehchaan_ek` (one molecule by structure).
+- `chhaya_film.atom_by_atom`: a hisaab's one-into-one change, a "tulna" line's two molecules, and an amino group taken
+  off are drawn atom by atom (`badle`, `milao`); two changes on one line are two; the world steps back (`manch`) unless
+  the new molecule goes to its station. A molecule rearranged (DHAP and PGAL) and a group handed from one to the other
+  (ATP's phosphate to glucose) keep the old way until the player can carry a group across.
+- `bie/brain/saancha/amino.py`: the amino acids' entry as a shared model made by code from structures, every step with
+  its water, NAD⁺, ammonia, NADH and H⁺ (`saancha.jaanch`: 0 faults); `socho`: "pehle socho" and "ulta socho", answered
+  by the model. `socho_lagao` puts the first before the next amino acid's change and the second at the film's end; the
+  player waits for a tap (14 s) and says why.
+- The refusal's ✕ now stands where the thing turned back (`cannot_cross`), and `tools/film_hissa.py` plays a part of a
+  film alone (player `F.hissa`).
+
+**Measured.** BIE's checks, the same checks on both forms: 12.6c 5 → 5; the 13 practice films 116 → 116 (exam
+249/294 both); the passed films k18, b2, b6c the same faults and the same showing, exam 82/82. Tests: 1,297 run OK
+(14 new). The sequence lasts 93 s against 67 s (two questions about 36 s of it). Cost: no AI, no VM; pictures, plan,
+script and voices reused.
+
+**Failures and limits.** First tries drew the molecules in the kit's 3D: atoms hid behind atoms and aspartic acid's new
+O sat on its first carbon; the groups flew off the frame and into the big words; the trip to the station ended after
+its line. Each was mended once. Still weak: line 18 does not show what "the pathway" is to someone who knows nothing
+(a script and world matter, the VM's writer is on hold); line 12's "nitrogen" name stays on later lines; the same
+engine now shows changes on some lines of 12.2c, d, e and 12.6a, b, e, f, not looked at on the screen. Only a practice
+heading; no unseen heading; no learner. Level: INTEGRATED (12.6c's own run, formed by BIE's code), waiting for Navin's
+verdict on the page "Amino acid ka hissa".
