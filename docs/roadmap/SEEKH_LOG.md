@@ -7719,3 +7719,32 @@ Research record (register form, in proportion).
 - **Limits.** Read by Claude, not by Navin. The rules were made on these two scripts, so 97 % is a practice number; the next
   heading's is the one that counts. Lines about history, structure or an example get no chain, which is right.
 - **Level.** IMPLEMENTED. No film has been made with it.
+
+## 24 December 2026: 12.6's films looked at frame by frame (Raasta 2, B1a; register 1.11, 4.1)
+
+- **Problem.** The counts of B1a fell by two thirds (forms 391 → 119). Claude then looked at one frame of every line of
+  12.6's seven films (232 lines), as a learner sees them. Several were wrong in ways no check had named:
+  - 12.6a, line 14: "carbohydrates, fats aur proteins" sent a starch out of all three stores. Wrong science.
+  - 12.6c and 12.6g: a golden drop went to every station where an amino acid should board.
+  - 12.6f, lines 23 to 27: the green ring of the Krebs' cycle travelled across the figure and lay on other boxes.
+  - 12.6b, line 25: pyruvic acid went into the Krebs' cycle on the line about acetyl CoA.
+  - 12.6e, line 33: a green drop crossed the grass for the frog, under "jagah jeeta hai = amphibolic raasta jo dono".
+  - 12.6c, lines 15 and 20: "PROTE -ASE -ASE", "AMIN AMIN".
+- **Root cause.** The chhaya was right on almost all of them; the code moved one thing a line, along every road of the line. The
+  film's planner knew that limit and wrote around it ("code ek line mein ek hi cheez chalata ... to do boondein").
+- **Changed in BIE, by rule** (`chhaya_film.py`): each road of a line carries its own thing (whose place it starts at, who
+  boards there in brackets, else what the last stop is named after); what a road ends at does not travel it; a place of the
+  road stays in its place; a drop is only for a liquid or a sac; a thing of everyday size that the picture has not cut gets
+  its road drawn, and the next picture is asked for it; an analogy's card ends where its phrase ends; the same big word
+  stands once. The planner is told the limit is gone.
+- **Measured.** 21 lines of the 13 films changed, each read against its chhaya. The three passed films' forms did not change by
+  one entry. Forms 391 → 116; exam 249/294 (same). The counts hardly moved: they do not measure this.
+- **On the VM** (jobs w12a to w12g, with PR #553's code, before these rules; pictures, plan and voices of w11 kept): all seven films
+  made again by code alone, 0 tokens, 28 machine minutes against 311; BIE's own count of build and look faults
+  279 → 103. Each still ends as "needs_fix".
+- **Taught.** A falling count of faults is not a good film. The look by eye stays a step of its own before Navin sees a film,
+  and a fault found by eye becomes a rule once.
+- **Still seen, not mended.** Many lines of 12.6 are talk over one general picture with a small molecule on it: blank paper
+  (a, lines 1 to 6), the same figure for 33 lines (f), the same railway for many (g). The passed films have pictures made for
+  what each line does. This is not a rule of code: it is the choice of pictures in the plan (register 1.16, 2.10).
+- **Level.** TECHNICALLY VERIFIED on saved films. Navin has not seen them.

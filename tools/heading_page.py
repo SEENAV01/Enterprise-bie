@@ -21,9 +21,10 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-BACK = ('<a href="../index.html" style="position:fixed;left:8px;top:calc(8px + env(safe-area-inset-top,0px));z-index:99999;'
-        'font:600 14px/1 system-ui,sans-serif;padding:9px 12px;border-radius:10px;background:rgba(10,20,24,.72);color:#fff;'
-        'text-decoration:none">← Sab hisse</a>')
+# a narrow tab on the left edge: at the top it lay over the game's own menu button and the film's name (24 December 2026)
+BACK = ('<a href="../index.html" aria-label="Sab hisse par wapas" style="position:fixed;left:env(safe-area-inset-left,0px);top:50%;'
+        'transform:translateY(-50%);z-index:99999;writing-mode:vertical-rl;font:600 13px/1 system-ui,sans-serif;padding:14px 7px;'
+        'border-radius:0 10px 10px 0;background:rgba(10,20,24,.72);color:#fff;text-decoration:none">↑ Sab hisse</a>')
 
 
 def _json(path: Path) -> dict:
