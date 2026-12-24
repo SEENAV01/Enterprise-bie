@@ -1,0 +1,132 @@
+{
+ "schema": "bie.istemal-run/1",
+ "how": "sys.monitoring",
+ "python": "3.12.3",
+ "ran": {
+  "bie/__init__.py": [
+   "<module>"
+  ],
+  "bie/brain/__init__.py": [
+   "<module>"
+  ],
+  "bie/brain/hisaab.py": [
+   "<module>",
+   "Equation",
+   "NotAFormula",
+   "Term",
+   "_group",
+   "atoms"
+  ],
+  "bie/brain/pehchaan.py": [
+   "<module>",
+   "book",
+   "cid",
+   "named_in_book",
+   "plain",
+   "slug",
+   "slug.<locals>.<genexpr>"
+  ],
+  "bie/brain/reading.py": [
+   "<module>",
+   "Glyph",
+   "Line",
+   "PageReading",
+   "Piece"
+  ],
+  "bie/brain/saancha/__init__.py": [
+   "<module>",
+   "_at",
+   "_endless",
+   "_sum",
+   "agar",
+   "agla",
+   "agla.<locals>.<genexpr>",
+   "chalao",
+   "jaanch",
+   "jaanch.<locals>.<genexpr>",
+   "kahan_se",
+   "kahan_se.<locals>.<genexpr>",
+   "lao",
+   "naam",
+   "naap",
+   "naap.<locals>.<genexpr>",
+   "sab",
+   "sab.<locals>.<genexpr>"
+  ],
+  "bie/brain/saancha/likho.py": [
+   "<module>",
+   "_change",
+   "_change.<locals>.<genexpr>",
+   "_ids",
+   "bano",
+   "bano.<locals>.key",
+   "bano.<locals>.named",
+   "bano.<locals>.side",
+   "mel",
+   "mel.<locals>.<genexpr>",
+   "mel.<locals>.<genexpr>.<genexpr>"
+  ],
+  "bie/brain/saancha/sawaal.py": [
+   "<module>",
+   "_mix",
+   "_mix.<locals>.<lambda>",
+   "_one",
+   "_placed",
+   "_short",
+   "_states",
+   "_step_name",
+   "_step_name.<locals>.<genexpr>",
+   "banao",
+   "banao.<locals>.<genexpr>",
+   "banao.<locals>.<lambda>",
+   "chalta",
+   "raaste"
+  ],
+  "bie/brain/studio.py": [
+   "<module>",
+   "_arr",
+   "_obj"
+  ],
+  "tools/istemal.py": [
+   "Trace.stop",
+   "Trace.write",
+   "traced.<locals>.<lambda>",
+   "traced.<locals>.<lambda>.<locals>.<genexpr>"
+  ],
+  "tools/saancha_page.py": [
+   "<module>",
+   "page"
+  ],
+  "tools/vm_claude.py": [
+   "<module>",
+   "Limit",
+   "call_writer",
+   "environment",
+   "main",
+   "read_result",
+   "refused",
+   "refused.<locals>.<genexpr>",
+   "usage_of"
+  ],
+  "tools/vm_claude_saancha.py": [
+   "<module>",
+   "held",
+   "run_saancha",
+   "run_saancha.<locals>.<genexpr>",
+   "section_of"
+  ],
+  "tools/vm_claude_tags.py": [
+   "<module>",
+   "command",
+   "read_json"
+  ],
+  "tools/vm_studio.py": [
+   "<module>",
+   "_Done",
+   "read_bytes",
+   "read_json"
+  ]
+ },
+ "stage": "saancha",
+ "entry": "vm_claude.py"
+}

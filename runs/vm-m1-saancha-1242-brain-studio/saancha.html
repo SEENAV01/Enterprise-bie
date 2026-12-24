@@ -1,0 +1,203 @@
+<title>Electron transport system aur oxidative phosphorylation: NADH aur FADH₂ se ATP</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Mukta:wght@400;600&display=swap">
+<style>
+/* VOICE  everyday: a learner's working model
+   IDEA   the cell's wall cut open: a tank above, a hall below, machines standing through the wall
+   PICTURE the cutaway itself, everything on it countable and tappable
+   COLOUR BIE's own key: wall deep teal, H+ gold-orange, electrons blue, ATP green, hall ivory
+   TYPE   Baloo 2 for names, Mukta for sentences
+   LAYOUT cutaway left, the talk right; on a phone the cutaway first, buttons at the thumb */
+:root{--hall:#fbf6e9;--ink:#17282b;--soft:#4c6165;--line:#d9d2bf;--tank:#ffd98a;--tankink:#4a2c00;--wall:#0d5a5e;--wallink:#f3fffd;--card:#fff;--h:#e8780c;--e:#1e63d0;--atp:#1b7f45;--no:#b3261e;--page:#f3ecdb;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--hall:#15282b;--ink:#eef4f1;--soft:#a9bcbd;--line:#2d4549;--tank:#5a3a08;--tankink:#ffe6b3;--wall:#0b4346;--wallink:#e9fffc;--card:#1c3337;--h:#ff9b3d;--e:#7fb0ff;--atp:#5fd08d;--no:#ff8f86;--page:#0d1b1e;color-scheme:dark}}
+:root[data-theme="dark"]{--hall:#15282b;--ink:#eef4f1;--soft:#a9bcbd;--line:#2d4549;--tank:#5a3a08;--tankink:#ffe6b3;--wall:#0b4346;--wallink:#e9fffc;--card:#1c3337;--h:#ff9b3d;--e:#7fb0ff;--atp:#5fd08d;--no:#ff8f86;--page:#0d1b1e;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--page);color:var(--ink);font:400 16px/1.5 Mukta,system-ui,sans-serif;padding:14px max(3vw,16px,env(safe-area-inset-right,0px)) 40px max(3vw,16px,env(safe-area-inset-left,0px))}
+.in{max-width:1240px;margin:auto}
+h1{font:700 clamp(24px,3.4vw,36px)/1.1 "Baloo 2",Mukta,sans-serif;margin:0;letter-spacing:-.01em}
+h2{font:700 20px/1.2 "Baloo 2",Mukta,sans-serif;margin:0 0 6px}
+.top{display:flex;flex-wrap:wrap;gap:4px 18px;align-items:baseline;margin-bottom:10px}
+.top p{margin:0;color:var(--soft)}
+.two{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:18px;align-items:start}
+.cut{position:relative;border-radius:18px;overflow:hidden;border:1px solid var(--line)}
+.band{position:relative;padding:10px 12px 14px}
+.band>b{display:block;font:700 15px/1.2 "Baloo 2",Mukta,sans-serif;margin-bottom:8px}
+.out{background:var(--tank);color:var(--tankink);min-height:120px}
+.hall{background:var(--hall);min-height:150px}
+.wall{background:var(--wall);color:var(--wallink);padding-block:8px 12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-width:84px;padding:5px 10px 6px;border-radius:12px;background:var(--card);color:var(--ink);border:1.5px solid var(--line);font-weight:600;line-height:1.2;transition:opacity .3s,box-shadow .2s}
+.chip span{display:flex;justify-content:space-between;gap:8px;font-size:15px}
+.chip i{display:block;font:400 13px/1.25 Mukta,sans-serif;opacity:.85}
+.chip em{font-style:normal;font-variant-numeric:tabular-nums;font-size:17px}
+.chip.zero{opacity:.5}
+.chip.hit{box-shadow:0 0 0 3px var(--ink)}
+.chip[data-r=h]{border-color:var(--h)}.chip[data-r=h] em{color:var(--h)}
+.chip[data-r=e]{border-color:var(--e)}.chip[data-r=e] em{color:var(--e)}
+.chip[data-r=atp]{border-color:var(--atp)}.chip[data-r=atp] em{color:var(--atp)}
+.mach{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:8px;margin:-20px 0 10px}
+.mach button{appearance:none;border:0;cursor:pointer;min-height:104px;padding:10px 4px;border-radius:44% 44% 38% 38%/26% 26% 22% 22%;background:#d8f0ea;color:#0c3437;font:700 clamp(14px,1.6vw,18px)/1.1 "Baloo 2",Mukta,sans-serif;box-shadow:inset 0 -10px 0 rgba(12,52,55,.14);transition:transform .2s,background .2s;min-width:0;overflow-wrap:anywhere}
+.mach button small{display:block;font:400 13px/1.15 Mukta,sans-serif;margin-top:4px}
+.mach button.on{background:#fff2b8;transform:scale(1.06)}
+.mach button[aria-pressed=true]{background:repeating-linear-gradient(45deg,#c9c9c4 0 9px,#dededa 9px 18px);color:#5c1410}
+.mach button[aria-pressed=true]::after{content:"Band";display:block;font-size:14px;color:#a01c14}
+.mach button:focus-visible,.go button:focus-visible,.q button:focus-visible{outline:3px solid var(--e);outline-offset:2px}
+.fly{position:absolute;left:0;top:0;z-index:5;padding:2px 9px;border-radius:99px;font:700 15px/1.4 "Baloo 2",Mukta,sans-serif;background:var(--ink);color:var(--hall);pointer-events:none;white-space:nowrap}
+.fly[data-r=h]{background:#e8780c;color:#1c0d00}.fly[data-r=e]{background:#1e63d0;color:#fff}.fly[data-r=atp]{background:#1b7f45;color:#fff}
+.go{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.go button,.q button{appearance:none;cursor:pointer;border:1.5px solid var(--wall);background:var(--card);color:var(--ink);font:600 16px/1.2 Mukta,sans-serif;padding:10px 16px;border-radius:12px;min-height:44px}
+.go .main{background:var(--wall);color:var(--wallink)}
+.say{min-height:76px;padding:12px 14px;border-radius:14px;background:var(--card);border:1px solid var(--line);font-size:17px}
+.say b{display:block;font:700 17px/1.2 "Baloo 2",Mukta,sans-serif}
+.panel{display:grid;gap:20px;min-width:0}
+.q{display:grid;gap:8px}
+.q button{text-align:left}
+.q button[aria-pressed=true]{background:var(--wall);color:var(--wallink)}
+.ans{padding:12px 14px;border-radius:14px;background:var(--card);border:1px solid var(--line)}
+.ans p{margin:0 0 6px}.ans p:last-child{margin:0}
+.ans b.no{color:var(--no)}
+.below{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:26px;margin-top:28px}
+.qn{margin:0;color:var(--soft)}.qt{font-size:19px;font-weight:600;margin:4px 0 10px}
+.opts{display:grid;gap:8px}.opts button{appearance:none;text-align:left;cursor:pointer;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:400 17px/1.3 Mukta,sans-serif;padding:10px 14px;border-radius:12px;min-height:44px}
+.opts button.right{border-color:var(--atp);box-shadow:inset 0 0 0 2px var(--atp);font-weight:600}.opts button.wrong{border-color:var(--no);box-shadow:inset 0 0 0 2px var(--no)}
+.opts button:focus-visible{outline:3px solid var(--e);outline-offset:2px}#quiz .ans{margin-top:10px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:8px 10px 8px 0;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--soft)}
+td.n{font-variant-numeric:tabular-nums;font-weight:600;white-space:nowrap}
+td small{display:block;color:var(--soft);font-size:14px}
+ol{margin:0;padding-left:22px}li{margin-bottom:8px}
+@media (max-width:900px){.two{grid-template-columns:minmax(0,1fr)}.below{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:560px){.band{padding-inline:8px}.mach{gap:4px}.mach button small{display:none}.mach button{min-height:78px;font-size:13px;padding-inline:2px}.chip{min-width:72px;padding-inline:8px}.chip span{font-size:14px}.go{position:sticky;bottom:env(safe-area-inset-bottom,0px);z-index:6;background:var(--page);padding-block:8px;margin-block:6px}.go button{flex:1;padding-inline:8px}}
+@media (prefers-reduced-motion:reduce){.mach button,.chip{transition:none}}
+</style>
+<div class="in">
+<div class="top"><h1 id="name"></h1><p id="src"></p></div>
+<div class="two">
+ <div>
+  <div class="cut" id="cut"></div>
+  <div class="go"><button class="main" id="play" type="button">Chalao</button><button id="one" type="button">Ek kadam</button><button id="back" type="button">Shuru se</button></div>
+  <div class="say" id="say" aria-live="polite"></div>
+ </div>
+ <div class="panel">
+  <div class="q" id="q"><h2>Agar… to kya hoga?</h2></div>
+  <div class="ans" id="ans" hidden></div>
+ </div>
+</div>
+<div class="below">
+ <section id="quiz" hidden><h2>Khud jaancho</h2><p class="qn" id="qn"></p><p class="qt" id="qt"></p><div class="opts" id="opts"></div><div class="ans" id="qa" hidden></div><div class="go"><button class="main" id="qnext" type="button">Agla sawaal</button><button id="qshow" type="button" hidden>Model mein dekho</button></div></section>
+ <section><h2>Kitab ki ginti, model ki ginti</h2><div class="scroll"><table id="book"><tr><th>Baat</th><th>Kitab</th><th>Model</th></tr></table></div></section>
+ <section><h2>Model ke kadam</h2><ol id="steps"></ol></section>
+</div>
+</div>
+<script>// The saancha's engine for pages (film, game, notes, tutor): the twin of agla, chalao and agar in bie/brain/saancha.
+// tests/test_saancha.py runs both on every model and every machine blocked, and they must agree.
+var SAANCHA = (function () {
+  'use strict';
+  function thing(k) { return k.split('@')[0]; }
+  function endless(m, bina, id) { return !!(m.cheezein[id] || {}).bhandaar && bina.indexOf(id) < 0; }
+  // the step that happens next where `here` is what is where, or null
+  function agla(m, here, band, bina) {
+    band = band || []; bina = bina || [];
+    for (var i = 0; i < m.kadam.length; i++) {
+      var s = m.kadam[i], take = s.leta || {};
+      if (band.indexOf(s.kaun) >= 0 || band.indexOf(s.id) >= 0) continue;
+      if (Object.keys(take).every(function (k) { return endless(m, bina, thing(k)) || (here[k] || 0) >= take[k]; })) return s;
+    }
+    return null;
+  }
+  function karo(m, here, s, bina) {
+    Object.keys(s.leta || {}).forEach(function (k) { if (!endless(m, bina || [], thing(k))) here[k] = (here[k] || 0) - s.leta[k]; });
+    Object.keys(s.deta || {}).forEach(function (k) { here[k] = (here[k] || 0) + s.deta[k]; });
+    return here;
+  }
+  function shuru(m, bina, start) {
+    var from = start || m.shuru || {}, here = {};
+    Object.keys(from).forEach(function (k) { if ((bina || []).indexOf(thing(k)) < 0) here[k] = from[k]; });
+    return here;
+  }
+  function chalao(m, start, band, bina, limit) {
+    var here = shuru(m, bina, start), done = [], s;
+    while (done.length < (limit || 2000) && (s = agla(m, here, band, bina))) { karo(m, here, s, bina); done.push(s.id); }
+    var hai = {};
+    Object.keys(here).forEach(function (k) { if (here[k] > 0) hai[k] = here[k]; });
+    return {ghatna: done, hai: hai, ruke: m.kadam.map(function (x) { return x.id; }).filter(function (x) { return done.indexOf(x) < 0; })};
+  }
+  function agar(m, band, bina, start) {
+    var whole = chalao(m, start), now = chalao(m, start, band, bina), jama = {}, kam = {};
+    Object.keys(now.hai).forEach(function (k) { var d = now.hai[k] - (whole.hai[k] || 0); if (d > 0) jama[k] = d; });
+    Object.keys(whole.hai).forEach(function (k) {
+      var d = whole.hai[k] - (now.hai[k] || 0); if (d > 0 && (bina || []).indexOf(thing(k)) < 0) kam[k] = d;
+    });
+    return {ruke: now.ruke.filter(function (x) { return whole.ruke.indexOf(x) < 0; }), jama: jama, kam: kam};
+  }
+  return {thing: thing, agla: agla, karo: karo, shuru: shuru, chalao: chalao, agar: agar};
+})();
+if (typeof module !== 'undefined') module.exports = SAANCHA;
+</script>
+<script>
+const M={"schema": "bie.saancha/1", "id": "h12-4-2", "naam": "Electron transport system aur oxidative phosphorylation: NADH aur FADH₂ se ATP", "heading": ["12.4.2"], "srot": {"kitab": "Class 11 Biology, Chapter 12 Respiration in Plants, 12.4.2"}, "had": "Yeh model raftaar, energy aur garmi ki maatra, gradient ki taakat, complex ke andar ke chhote carrier (FMN, Fe-S, Cyt b, Cyt c₁, Cyt a, Cyt a₃, CuA, CuB) ke kadam aur F₀ ke ghoomne ka tareeka nahi dikhata.", "jagahen": {"koshika.inter-membrane-space": {"naam": "Inter-membrane space"}, "koshika.inner-mitochondrial-membrane": {"naam": "Inner mitochondrial membrane", "beech": ["koshika.matrix", "koshika.inter-membrane-space"]}, "koshika.matrix": {"naam": "Matrix"}}, "cheezein": {"anu.nadh": {"naam": "NADH", "sutra": "C21H29N7O14P2", "electron": 2, "aaya": "matrix mein citric acid cycle se bana"}, "anu.nad-plus": {"naam": "NAD⁺", "sutra": "C21H28N7O14P2", "charge": 1}, "anu.succinate": {"naam": "Succinate", "sutra": "C4H4O4", "charge": -2, "aaya": "matrix mein chalti citric acid cycle ka ek hissa"}, "anu.fumarate": {"naam": "Fumarate", "sutra": "C4H2O4", "charge": -2}, "anu.fad": {"naam": "FAD", "sutra": "C27H33N9O15P2", "aaya": "complex II ke andar pehle se juda hua"}, "anu.fadh2": {"naam": "FADH₂", "sutra": "C27H35N9O15P2", "electron": 2}, "koshika.ubiquinone": {"naam": "Ubiquinone", "sutra": "C59H90O4", "aaya": "inner membrane mein pehle se ghula hua, cell ka apna"}, "koshika.ubiquinol": {"naam": "Ubiquinol", "sutra": "C59H92O4", "electron": 2}, "koshika.cytochrome-c": {"naam": "Cytochrome c", "charge": 3, "aaya": "cell ka apna chhota protein, inner membrane ki bahari satah par"}, "koshika.cytochrome-c-bhara": {"naam": "Reduced cytochrome c", "charge": 2, "electron": 1}, "anu.oxygen": {"naam": "O₂", "sutra": "O2", "aaya": "saans se li hawa, khoon ke raaste cell tak"}, "kan.h-plus": {"naam": "H⁺", "sutra": "H", "charge": 1, "aaya": "matrix ke paani mein pehle se"}, "anu.water": {"naam": "H₂O", "sutra": "H2O"}, "anu.adp": {"naam": "ADP", "sutra": "C10H12N5O10P2", "charge": -3, "aaya": "cell ke kaamon mein ATP kharch hone se bacha"}, "anu.phosphate": {"naam": "Pᵢ", "sutra": "H2PO4", "charge": -1, "aaya": "ATP kharch hone par alag hua phosphate"}, "anu.atp": {"naam": "ATP", "sutra": "C10H12N5O13P3", "charge": -4}, "koshika.complex-i": {"naam": "Complex I (NADH dehydrogenase)", "machine": true}, "koshika.complex-ii": {"naam": "Complex II (Succinate dehydrogenase)", "machine": true}, "koshika.complex-iii": {"naam": "Complex III (Cytochrome bc₁)", "machine": true}, "koshika.complex-iv": {"naam": "Complex IV (Cytochrome c oxidase)", "machine": true}, "koshika.atp-synthase": {"naam": "ATP synthase (complex V)", "machine": true}}, "shuru": {"anu.nadh@koshika.matrix": 2, "anu.succinate@koshika.matrix": 2, "anu.fad@koshika.inner-mitochondrial-membrane": 2, "koshika.ubiquinone@koshika.inner-mitochondrial-membrane": 2, "koshika.cytochrome-c@koshika.inter-membrane-space": 4, "anu.oxygen@koshika.matrix": 2, "kan.h-plus@koshika.matrix": 40, "anu.adp@koshika.matrix": 10, "anu.phosphate@koshika.matrix": 10}, "kadam": [{"id": "nadh-se-ubiquinone", "naam": "NADH se ubiquinone", "kitab": "p008-i1", "leta": {"anu.nadh@koshika.matrix": 1, "kan.h-plus@koshika.matrix": 5, "koshika.ubiquinone@koshika.inner-mitochondrial-membrane": 1}, "deta": {"anu.nad-plus@koshika.matrix": 1, "koshika.ubiquinol@koshika.inner-mitochondrial-membrane": 1, "kan.h-plus@koshika.inter-membrane-space": 4}, "kehna": "Complex I matrix ke NADH + H⁺ se 2 electron leta hai aur FMN aur Fe-S se hote hue membrane ke ubiquinone ko de deta hai, jo ubiquinol ban jaata hai. Electron ke guzarne ki taakat se complex I 4H⁺ matrix se inter-membrane space mein pump karta hai.", "kaun": "koshika.complex-i", "electron": {"se": "anu.nadh", "ko": "koshika.ubiquinone", "n": 2}}, {"id": "succinate-se-fadh2", "naam": "Succinate se FADH₂", "kitab": "p008-i1", "leta": {"anu.succinate@koshika.matrix": 1, "anu.fad@koshika.inner-mitochondrial-membrane": 1}, "deta": {"anu.fumarate@koshika.matrix": 1, "anu.fadh2@koshika.inner-mitochondrial-membrane": 1}, "kehna": "Complex II matrix ke succinate ko fumarate mein badalta hai. Succinate se nikle 2 electron (hydrogen ke saath) complex II ke andar ke FAD par aate hain aur FAD, FADH₂ ban jaata hai.", "kaun": "koshika.complex-ii"}, {"id": "fadh2-se-ubiquinone", "naam": "FADH₂ se ubiquinone", "kitab": "p008-i1", "leta": {"anu.fadh2@koshika.inner-mitochondrial-membrane": 1, "koshika.ubiquinone@koshika.inner-mitochondrial-membrane": 1}, "deta": {"anu.fad@koshika.inner-mitochondrial-membrane": 1, "koshika.ubiquinol@koshika.inner-mitochondrial-membrane": 1}, "kehna": "FADH₂ apne 2 electron Fe-S se hote hue ubiquinone ko de deta hai aur phir se FAD ban jaata hai. Complex II koi H⁺ pump nahi karta, isliye yeh raasta complex I ka pump chhod deta hai.", "kaun": "koshika.complex-ii", "electron": {"se": "anu.fadh2", "ko": "koshika.ubiquinone", "n": 2}}, {"id": "ubiquinol-se-cytochrome-c", "naam": "Ubiquinol se cytochrome c", "kitab": "p008-i2", "leta": {"koshika.ubiquinol@koshika.inner-mitochondrial-membrane": 1, "kan.h-plus@koshika.matrix": 2, "koshika.cytochrome-c@koshika.inter-membrane-space": 2}, "deta": {"koshika.ubiquinone@koshika.inner-mitochondrial-membrane": 1, "koshika.cytochrome-c-bhara@koshika.inter-membrane-space": 2, "kan.h-plus@koshika.inter-membrane-space": 4}, "kehna": "Complex III ubiquinol ke 2 electron ek-ek karke do cytochrome c ko deta hai (har ek ka heme iron Fe³⁺ se Fe²⁺ ban jaata hai), aur ubiquinol phir ubiquinone ban kar dobara kaam aata hai. Is dauran 4H⁺ inter-membrane space mein chhode jaate hain (2 ubiquinol ke apne, 2 matrix se kheenche hue).", "kaun": "koshika.complex-iii", "electron": {"se": "koshika.ubiquinol", "ko": "koshika.cytochrome-c", "n": 2}}, {"id": "cytochrome-c-se-o2", "naam": "Cytochrome c se O₂", "kitab": "p008-i26", "leta": {"koshika.cytochrome-c-bhara@koshika.inter-membrane-space": 4, "anu.oxygen@koshika.matrix": 1, "kan.h-plus@koshika.matrix": 8}, "deta": {"koshika.cytochrome-c@koshika.inter-membrane-space": 4, "anu.water@koshika.matrix": 2, "kan.h-plus@koshika.inter-membrane-space": 4}, "kehna": "Chalta-phirta cytochrome c membrane ki bahari satah par electron complex IV tak laata hai, aur complex IV 4 electron O₂ ko deta hai jo matrix ke H⁺ se judkar paani ban jaata hai. Saath hi complex IV H⁺ bahar pump karta hai; O₂ aakhri hydrogen lene wala hai, isliye wahi poori chain ko chalta rakhta hai.", "kaun": "koshika.complex-iv", "electron": {"se": "koshika.cytochrome-c-bhara", "ko": "anu.oxygen", "n": 4}}, {"id": "atp-banna", "naam": "ATP banna", "kitab": "p009-i3", "leta": {"kan.h-plus@koshika.inter-membrane-space": 4, "anu.adp@koshika.matrix": 1, "anu.phosphate@koshika.matrix": 1}, "deta": {"kan.h-plus@koshika.matrix": 4, "anu.atp@koshika.matrix": 1, "anu.water@koshika.matrix": 1}, "kehna": "Inter-membrane space mein jama H⁺ gradient ke saath F₀ ke channel se matrix mein lautte hain. Har 4H⁺ ke guzarne par matrix ki taraf ka F₁ sira ADP aur Pᵢ ko jod kar ek ATP banata hai.", "kaun": "koshika.atp-synthase"}], "kitab": [{"kya": "Complex I se bahar pump hue H⁺", "kitna": 4, "kahan": "p008-i31", "cheez": "kan.h-plus@koshika.inter-membrane-space", "kadam": "nadh-se-ubiquinone", "model": 4}, {"kya": "Complex III se bahar pump hue H⁺", "kitna": 4, "kahan": "p008-i31", "cheez": "kan.h-plus@koshika.inter-membrane-space", "kadam": "ubiquinol-se-cytochrome-c", "model": 4}, {"kya": "Complex IV se bahar pump hue H⁺", "kitna": 2, "kahan": "p008-i31", "farak": "Exam mein: complex IV par 2H⁺ (kitab yeh ek NADH ke 2 electron, yaani ½O₂, par ginti hai). Aadha O₂ molecule model mein nahi ho sakta, isliye yeh kadam poore O₂ ko 4 electron deta hai aur 4H⁺ pump karta hai: har 2 electron par wahi 2H⁺.", "cheez": "kan.h-plus@koshika.inter-membrane-space", "kadam": "cytochrome-c-se-o2", "model": 4}, {"kya": "½O₂ aur 2H⁺ se H₂O", "kitna": 1, "kahan": "p008-i32", "farak": "Exam mein: ½O₂ + 2H⁺ → H₂O. Poore O₂ wala kadam O₂ + 4H⁺ se 2 H₂O banata hai; anupaat wahi hai, har ½O₂ par 1 H₂O.", "cheez": "anu.water@koshika.matrix", "kadam": "cytochrome-c-se-o2", "model": 2}, {"kya": "har ATP ke liye F₀ se matrix mein lautne wale H⁺", "kitna": 4, "kahan": "p009-i3", "cheez": "kan.h-plus@koshika.matrix", "kadam": "atp-banna", "model": 4}, {"kya": "ek NADH ke oxidation se ATP", "kitna": 3, "kahan": "p008-i6", "har": 2, "farak": "Exam mein: 1 NADH = 3 ATP (kitab ka text). Kitab ke apne figure ke kadam chalane par 1 NADH se 4 + 4 + 2 = 10H⁺ bahar jaate hain aur har ATP ke liye 4H⁺ lautte hain, to 10 ÷ 4 = 2.5 ATP (2 NADH se 5 ATP); 3 purani ginti hai.", "cheez": "anu.atp@koshika.matrix", "shuru": {"anu.nadh@koshika.matrix": 2, "kan.h-plus@koshika.matrix": 30, "koshika.ubiquinone@koshika.inner-mitochondrial-membrane": 2, "koshika.cytochrome-c@koshika.inter-membrane-space": 4, "anu.oxygen@koshika.matrix": 1, "anu.adp@koshika.matrix": 6, "anu.phosphate@koshika.matrix": 6}, "model": 2.5}, {"kya": "ek FADH₂ ke oxidation se ATP", "kitna": 2, "kahan": "p008-i6", "har": 2, "farak": "Exam mein: 1 FADH₂ = 2 ATP (kitab ka text). Kadam chalane par FADH₂ complex I ko chhod kar aata hai, to sirf 4 + 2 = 6H⁺ bahar jaate hain: 6 ÷ 4 = 1.5 ATP (2 FADH₂ se 3 ATP); 2 purani ginti hai.", "cheez": "anu.atp@koshika.matrix", "shuru": {"anu.fadh2@koshika.inner-mitochondrial-membrane": 2, "kan.h-plus@koshika.matrix": 20, "koshika.ubiquinone@koshika.inner-mitochondrial-membrane": 2, "koshika.cytochrome-c@koshika.inter-membrane-space": 4, "anu.oxygen@koshika.matrix": 1, "anu.adp@koshika.matrix": 4, "anu.phosphate@koshika.matrix": 4}, "model": 1.5}], "agar": [{"sawaal": "O₂ na ho to?", "kyun": "Complex IV electron kisi ko de nahi pata; thodi hi der mein cytochrome c aur ubiquinol electron se bhar kar atak jaate hain aur complex III, I aur II bhi ruk jaate hain. H⁺ pump band, to ATP bhi band: O₂ hi aakhri hydrogen lene wala ban kar poori chain chalata hai.", "bina": ["anu.oxygen"]}, {"sawaal": "Complex I kaam karna band kar de to?", "kyun": "NADH ke electron chain mein ghus hi nahi paate, to NADH se ATP nahi banta. Succinate wala raasta complex II se ubiquinone tak chalta rehta hai, isliye thoda ATP phir bhi banta hai.", "band": ["koshika.complex-i"]}, {"sawaal": "Cytochrome c na ho to?", "kyun": "Complex III aur IV ke beech chalne wala pul hi nahi; complex III ubiquinol ke electron kisi ko de nahi pata aur complex IV tak electron pahunchte hi nahi, to O₂ se paani nahi banta.", "bina": ["koshika.cytochrome-c"]}, {"sawaal": "ATP synthase band ho jaaye to?", "kyun": "H⁺ inter-membrane space mein jama hote rehte hain par F₀ ka raasta band hai, to na H⁺ matrix mein laut paate hain, na F₁ par ATP banta hai.", "band": ["koshika.atp-synthase"]}], "sawaal": [{"id": "agar-jama.1", "kism": "agar-jama", "sawaal": "O₂ na ho to? Uske saamne kya jama hota jaata hai?", "options": ["Reduced cytochrome c", "H₂O", "Ubiquinone", "Cytochrome c"], "sahi": 0, "kyun": "Complex IV electron kisi ko de nahi pata; thodi hi der mein cytochrome c aur ubiquinol electron se bhar kar atak jaate hain aur complex III, I aur II bhi ruk jaate hain. H⁺ pump band, to ATP bhi band: O₂ hi aakhri hydrogen lene wala ban kar poori chain chalata hai.", "band": [], "bina": ["anu.oxygen"]}, {"id": "agar-chalega.1.nadh-se-ubiquinone", "kism": "agar-chalega", "options": ["Haan, chalta rahega", "Nahi, thodi der mein ruk jaayega"], "sahi": 1, "sawaal": "O₂ na ho to? \"NADH se ubiquinone\" wala kadam chalta rahega?", "kyun": "Complex IV electron kisi ko de nahi pata; thodi hi der mein cytochrome c aur ubiquinol electron se bhar kar atak jaate hain aur complex III, I aur II bhi ruk jaate hain. H⁺ pump band, to ATP bhi band: O₂ hi aakhri hydrogen lene wala ban kar poori chain chalata hai.", "band": [], "bina": ["anu.oxygen"]}, {"id": "agar-jama.2", "kism": "agar-jama", "sawaal": "Complex I kaam karna band kar de to? Uske saamne kya jama hota jaata hai?", "options": ["ATP", "NAD⁺", "H₂O", "NADH"], "sahi": 3, "kyun": "NADH ke electron chain mein ghus hi nahi paate, to NADH se ATP nahi banta. Succinate wala raasta complex II se ubiquinone tak chalta rehta hai, isliye thoda ATP phir bhi banta hai.", "band": ["koshika.complex-i"], "bina": []}, {"id": "agar-chalega.2.succinate-se-fadh2", "kism": "agar-chalega", "options": ["Haan, chalta rahega", "Nahi, thodi der mein ruk jaayega"], "sahi": 0, "sawaal": "Complex I kaam karna band kar de to? \"Succinate se FADH₂\" wala kadam chalta rahega?", "kyun": "NADH ke electron chain mein ghus hi nahi paate, to NADH se ATP nahi banta. Succinate wala raasta complex II se ubiquinone tak chalta rehta hai, isliye thoda ATP phir bhi banta hai.", "band": ["koshika.complex-i"], "bina": []}, {"id": "agar-jama.3", "kism": "agar-jama", "sawaal": "Cytochrome c na ho to? Uske saamne kya jama hota jaata hai?", "options": ["H₂O", "Ubiquinol", "FAD", "Ubiquinone"], "sahi": 1, "kyun": "Complex III aur IV ke beech chalne wala pul hi nahi; complex III ubiquinol ke electron kisi ko de nahi pata aur complex IV tak electron pahunchte hi nahi, to O₂ se paani nahi banta.", "band": [], "bina": ["koshika.cytochrome-c"]}, {"id": "agar-chalega.3.nadh-se-ubiquinone", "kism": "agar-chalega", "options": ["Haan, chalta rahega", "Nahi, thodi der mein ruk jaayega"], "sahi": 1, "sawaal": "Cytochrome c na ho to? \"NADH se ubiquinone\" wala kadam chalta rahega?", "kyun": "Complex III aur IV ke beech chalne wala pul hi nahi; complex III ubiquinol ke electron kisi ko de nahi pata aur complex IV tak electron pahunchte hi nahi, to O₂ se paani nahi banta.", "band": [], "bina": ["koshika.cytochrome-c"]}, {"id": "agar-jama.4", "kism": "agar-jama", "sawaal": "ATP synthase band ho jaaye to? Uske saamne kya jama hota jaata hai?", "options": ["ATP", "H₂O", "H⁺ (Inter-membrane space mein)"], "sahi": 2, "kyun": "H⁺ inter-membrane space mein jama hote rehte hain par F₀ ka raasta band hai, to na H⁺ matrix mein laut paate hain, na F₁ par ATP banta hai.", "band": ["koshika.atp-synthase"], "bina": []}, {"id": "agar-chalega.4.nadh-se-ubiquinone", "kism": "agar-chalega", "options": ["Haan, chalta rahega", "Nahi, thodi der mein ruk jaayega"], "sahi": 1, "sawaal": "ATP synthase band ho jaaye to? \"NADH se ubiquinone\" wala kadam chalta rahega?", "kyun": "H⁺ inter-membrane space mein jama hote rehte hain par F₀ ka raasta band hai, to na H⁺ matrix mein laut paate hain, na F₁ par ATP banta hai.", "band": ["koshika.atp-synthase"], "bina": []}, {"id": "banna.anu.nad-plus", "kism": "banna", "sawaal": "NAD⁺ kahan banta hai?", "options": ["Complex I", "Complex II", "Complex IV", "Complex III"], "sahi": 0, "kyun": "Complex I matrix ke NADH + H⁺ se 2 electron leta hai aur FMN aur Fe-S se hote hue membrane ke ubiquinone ko de deta hai, jo ubiquinol ban jaata hai. Electron ke guzarne ki taakat se complex I 4H⁺ matrix se inter-membrane space mein pump karta hai.", "cheez": "anu.nad-plus"}, {"id": "banna.anu.fumarate", "kism": "banna", "sawaal": "Fumarate kahan banta hai?", "options": ["Complex IV", "Complex III", "Complex I", "Complex II"], "sahi": 3, "kyun": "Complex II matrix ke succinate ko fumarate mein badalta hai. Succinate se nikle 2 electron (hydrogen ke saath) complex II ke andar ke FAD par aate hain aur FAD, FADH₂ ban jaata hai.", "cheez": "anu.fumarate"}, {"id": "banna.anu.fadh2", "kism": "banna", "sawaal": "FADH₂ kahan banta hai?", "options": ["Complex IV", "Complex I", "Complex III", "Complex II"], "sahi": 3, "kyun": "Complex II matrix ke succinate ko fumarate mein badalta hai. Succinate se nikle 2 electron (hydrogen ke saath) complex II ke andar ke FAD par aate hain aur FAD, FADH₂ ban jaata hai.", "cheez": "anu.fadh2"}, {"id": "banna.anu.atp", "kism": "banna", "sawaal": "ATP kahan banta hai?", "options": ["Complex I", "Complex II", "ATP synthase", "Complex III"], "sahi": 2, "kyun": "Inter-membrane space mein jama H⁺ gradient ke saath F₀ ke channel se matrix mein lautte hain. Har 4H⁺ ke guzarne par matrix ki taraf ka F₁ sira ADP aur Pᵢ ko jod kar ek ATP banata hai.", "cheez": "anu.atp"}, {"id": "ginti.1", "kism": "ginti", "sawaal": "Exam mein kitna likhoge: Complex I se bahar pump hue H⁺?", "options": ["4", "2", "1", "3"], "sahi": 0, "kyun": "Complex I matrix ke NADH + H⁺ se 2 electron leta hai aur FMN aur Fe-S se hote hue membrane ke ubiquinone ko de deta hai, jo ubiquinol ban jaata hai. Electron ke guzarne ki taakat se complex I 4H⁺ matrix se inter-membrane space mein pump karta hai.", "kahan": "p008-i31"}, {"id": "ginti.2", "kism": "ginti", "sawaal": "Exam mein kitna likhoge: Complex III se bahar pump hue H⁺?", "options": ["2", "3", "4", "1"], "sahi": 2, "kyun": "Complex III ubiquinol ke 2 electron ek-ek karke do cytochrome c ko deta hai (har ek ka heme iron Fe³⁺ se Fe²⁺ ban jaata hai), aur ubiquinol phir ubiquinone ban kar dobara kaam aata hai. Is dauran 4H⁺ inter-membrane space mein chhode jaate hain (2 ubiquinol ke apne, 2 matrix se kheenche hue).", "kahan": "p008-i31"}, {"id": "ginti.3", "kism": "ginti", "sawaal": "Exam mein kitna likhoge: Complex IV se bahar pump hue H⁺?", "options": ["4", "1", "2", "3"], "sahi": 2, "kyun": "Exam mein: complex IV par 2H⁺ (kitab yeh ek NADH ke 2 electron, yaani ½O₂, par ginti hai). Aadha O₂ molecule model mein nahi ho sakta, isliye yeh kadam poore O₂ ko 4 electron deta hai aur 4H⁺ pump karta hai: har 2 electron par wahi 2H⁺.", "kahan": "p008-i31"}, {"id": "ginti.4", "kism": "ginti", "sawaal": "Exam mein kitna likhoge: ½O₂ aur 2H⁺ se H₂O?", "options": ["4", "2", "3", "1"], "sahi": 3, "kyun": "Exam mein: ½O₂ + 2H⁺ → H₂O. Poore O₂ wala kadam O₂ + 4H⁺ se 2 H₂O banata hai; anupaat wahi hai, har ½O₂ par 1 H₂O.", "kahan": "p008-i32"}, {"id": "ginti.5", "kism": "ginti", "sawaal": "Exam mein kitna likhoge: har ATP ke liye F₀ se matrix mein lautne wale H⁺?", "options": ["3", "4", "2", "1"], "sahi": 1, "kyun": "Inter-membrane space mein jama H⁺ gradient ke saath F₀ ke channel se matrix mein lautte hain. Har 4H⁺ ke guzarne par matrix ki taraf ka F₁ sira ADP aur Pᵢ ko jod kar ek ATP banata hai.", "kahan": "p009-i3"}, {"id": "ginti.6", "kism": "ginti", "sawaal": "Exam mein kitna likhoge: ek NADH ke oxidation se ATP?", "options": ["2", "3", "4", "1"], "sahi": 1, "kyun": "Exam mein: 1 NADH = 3 ATP (kitab ka text). Kitab ke apne figure ke kadam chalane par 1 NADH se 4 + 4 + 2 = 10H⁺ bahar jaate hain aur har ATP ke liye 4H⁺ lautte hain, to 10 ÷ 4 = 2.5 ATP (2 NADH se 5 ATP); 3 purani ginti hai.", "kahan": "p008-i6"}, {"id": "ginti.7", "kism": "ginti", "sawaal": "Exam mein kitna likhoge: ek FADH₂ ke oxidation se ATP?", "options": ["4", "3", "1", "2"], "sahi": 3, "kyun": "Exam mein: 1 FADH₂ = 2 ATP (kitab ka text). Kadam chalane par FADH₂ complex I ko chhod kar aata hai, to sirf 4 + 2 = 6H⁺ bahar jaate hain: 6 ÷ 4 = 1.5 ATP (2 FADH₂ se 3 ATP); 2 purani ginti hai.", "kahan": "p008-i6"}]};
+(function(){
+'use strict';
+const $=id=>document.getElementById(id),el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e;};
+const T=SAANCHA.thing,th=k=>M.cheezein[T(k)]||{},name=k=>th(k).naam||T(k),bare=s=>String(s).replace(/\s*\(.*\)\s*$/,''),sub=s=>(String(s).match(/\((.*)\)\s*$/)||[])[1]||'';
+const tone=k=>th(k).rang||(th(k).electron?'e':'');
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let band=[],bina=[],here={},busy=false,play=false,asked=null,fast=false,run=0,count=0;
+$('name').textContent=M.naam;$('src').textContent=(M.srot||{}).kitab||'';
+// where each thing stands: outside, the wall itself, inside; a model with no wall is its places one under another
+const wall=Object.keys(M.jagahen).find(p=>M.jagahen[p].beech),inside=wall?M.jagahen[wall].beech[0]:null,out=wall?M.jagahen[wall].beech[1]:null;
+const order=wall?[out,wall,inside,...Object.keys(M.jagahen).filter(p=>![out,wall,inside].includes(p))]:Object.keys(M.jagahen);
+const keys=[];const add=k=>{if(!keys.includes(k))keys.push(k);};
+M.kadam.forEach(s=>{Object.keys(s.leta||{}).forEach(add);Object.keys(s.deta||{}).forEach(add);});Object.keys(M.shuru||{}).forEach(add);
+const machines=[];M.kadam.forEach(s=>{if(s.kaun&&!machines.includes(s.kaun))machines.push(s.kaun);});
+const chip={},mach={};
+order.forEach((p,i)=>{
+  const b=el('div','band '+(p===wall?'wall':p===out||(!wall&&i===0)?'out':'hall'));
+  if(p===wall||(!wall&&i===0&&machines.length)){const row=el('div','mach');machines.forEach(m=>{const x=el('button','',bare(name(m)));x.type='button';x.setAttribute('aria-pressed','false');const s=sub(name(m));if(s)x.append(el('small','',s));x.onclick=()=>{toggle(m);};mach[m]=x;row.append(x);});if(p!==wall)row.style.marginTop='0';b.append(row);}
+  b.append(el('b','',M.jagahen[p].naam||p));
+  const c=el('div','chips');keys.filter(k=>k.split('@')[1]===p).forEach(k=>{const x=el('div','chip'),n=el('span');n.append(el('strong','',bare(name(k))),el('em'));x.append(n);const s=sub(name(k));if(s)x.append(el('i','',s));if(tone(k))x.dataset.r=tone(k);chip[k]=x;c.append(x);});
+  b.append(c);$('cut').append(b);
+});
+function show(){keys.forEach(k=>{const n=here[k]||0;chip[k].querySelector('em').textContent=n;chip[k].classList.toggle('zero',!n);});machines.forEach(m=>mach[m].setAttribute('aria-pressed',String(band.includes(m))));}
+function say(head,text){$('say').replaceChildren(el('b','',head),document.createTextNode(text||''));}
+function reset(text){run++;play=false;busy=false;count=0;here=SAANCHA.shuru(M,bina);document.querySelectorAll('.fly').forEach(x=>x.remove());machines.forEach(m=>mach[m].classList.remove('on'));$('play').textContent='Chalao';show();say(text||'Taiyaar','“Chalao” dabao, ya ek-ek kadam dekho. Kisi machine ko chhuo to woh band ho jaayegi.');}
+function toggle(m){asked=null;$('ans').hidden=true;marks();const on=!band.includes(m);band=on?[...band,m]:band.filter(x=>x!==m);reset(bare(name(m))+(on?' band':' phir chalu'));}
+function centre(e){const a=e.getBoundingClientRect(),b=$('cut').getBoundingClientRect();return[a.left-b.left+a.width/2,a.top-b.top+a.height/2];}
+function fly(from,to,k,n,ms,i,of){if(still||ms<120)return Promise.resolve();const f=el('div','fly',(n>1?n+' ':'')+bare(name(k)));if(tone(k))f.dataset.r=tone(k);$('cut').append(f);const w=f.offsetWidth/2,h=f.offsetHeight/2,a=centre(from),b=centre(to),up=((i||0)-((of||1)-1)/2)*28;(from.classList.contains('chip')?b:a)[1]+=up;
+  return f.animate([{transform:`translate(${a[0]-w}px,${a[1]-h}px)`},{transform:`translate(${b[0]-w}px,${b[1]-h}px)`}],{duration:ms,easing:'ease-in-out',fill:'forwards'}).finished.catch(()=>{}).then(()=>f.remove());}
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+async function step(){
+  if(busy)return true;const s=SAANCHA.agla(M,here,band,bina);if(!s){done();return false;}
+  busy=true;const my=run,ms=fast?260:850,m=mach[s.kaun]||$('cut');count++;
+  say(s.naam||s.id,s.kehna||'');if(mach[s.kaun])m.classList.add('on');
+  const take=Object.entries(s.leta||{}),give=Object.entries(s.deta||{});
+  take.forEach(([k])=>chip[k].classList.add('hit'));
+  await Promise.all(take.map(([k,n],i)=>fly(chip[k],m,k,n,ms,i,take.length)));if(my!==run)return false;
+  take.forEach(([k])=>chip[k].classList.remove('hit'));
+  await Promise.all(give.map(([k,n],i)=>fly(m,chip[k],k,n,ms,i,give.length)));if(my!==run)return false;
+  SAANCHA.karo(M,here,s,bina);show();m.classList.remove('on');await wait(fast?40:still?900:250);if(my!==run)return false;busy=false;return true;}
+async function go(){if(play){play=false;$('play').textContent='Chalao';return;}if(!SAANCHA.agla(M,here,band,bina))reset();play=true;$('play').textContent='Ruko';const my=run;while(play&&my===run&&await step());if(my===run){play=false;$('play').textContent='Chalao';}}
+function done(){fast=false;say(count?'Ab aage kuch nahi ho sakta':'Shuru hi nahi ho sakta',count+' kadam hue.');if(asked)answer(asked);}
+const list=o=>Object.keys(o).map(k=>bare(name(k))+(sub(name(k))?' ('+sub(name(k))+')':'')+' '+o[k]).join(', ');
+function answer(q){const r=SAANCHA.agar(M,q.band,q.bina),a=$('ans'),row=(b,t,c)=>{if(!t)return;const p=el('p'),h=el('b',c||'',b+' ');p.append(h,document.createTextNode(t));a.append(p);};a.replaceChildren();
+  row('Ruka:',r.ruke.map(i=>(M.kadam.find(s=>s.id===i)||{}).naam||i).join('; '),'no');row('Zyada:',list(r.jama));row('Kam:',list(r.kam));row('Kyun:',q.kyun);a.hidden=false;}
+const qs=[];function marks(){qs.forEach(([b,q])=>b.setAttribute('aria-pressed',String(q===asked)));}
+(M.agar||[]).forEach(q=>{const b=el('button','',q.sawaal);b.type='button';b.onclick=()=>{asked=q;marks();band=[...(q.band||[])];bina=[...(q.bina||[])];const a=$('ans');a.replaceChildren(el('p','','Pehle sochiye: kya rukega, aur kya jama hoga? Model chal raha hai…'));a.hidden=false;reset(q.sawaal);fast=true;go();};qs.push([b,q]);$('q').append(b);});
+if(!qs.length)$('q').hidden=true;
+marks();
+$('play').onclick=()=>{fast=false;go();};$('one').onclick=()=>{fast=false;play=false;$('play').textContent='Chalao';step();};
+$('back').onclick=()=>{asked=null;band=[];bina=[];$('ans').hidden=true;marks();reset();};
+(M.kitab||[]).forEach(f=>{const r=el('tr'),d=el('td','',f.kya);if(f.farak)d.append(el('small','',f.farak));r.append(d,el('td','n',f.kitna),el('td','n',f.model));$('book').append(r);});
+M.kadam.forEach(s=>{const l=el('li');l.append(el('b','',(s.naam||s.id)+'. '),document.createTextNode(s.kehna||''));$('steps').append(l);});
+// questions the model answers itself; the order is new each time the page opens
+const Q=(M.sawaal||[]).map(q=>[Math.random(),q]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);let qi=0,right=0,told=0;
+function ask(){const q=Q[qi];$('qn').textContent='Sawaal '+(qi+1)+' / '+Q.length+(told?', sahi '+right+' / '+told:'');$('qt').textContent=q.sawaal;$('qa').hidden=true;$('qshow').hidden=true;$('opts').replaceChildren();
+  q.options.forEach((o,i)=>{const b=el('button','',o);b.type='button';b.onclick=()=>{told++;if(i===q.sahi)right++;[...$('opts').children].forEach((x,j)=>{x.disabled=true;if(j===q.sahi)x.className='right';});if(i!==q.sahi)b.className='wrong';
+    $('qa').replaceChildren(el('b',i===q.sahi?'':'no',i===q.sahi?'Sahi. ':'Sahi jawab: '+q.options[q.sahi]+'. '),document.createTextNode(q.kyun||''));$('qa').hidden=false;$('qshow').hidden=!((q.band||[]).length||(q.bina||[]).length);
+    $('qn').textContent='Sawaal '+(qi+1)+' / '+Q.length+', sahi '+right+' / '+told;};$('opts').append(b);});}
+if(Q.length){$('quiz').hidden=false;$('qnext').onclick=()=>{qi=(qi+1)%Q.length;ask();};$('qshow').onclick=()=>{const q=Q[qi];asked=null;marks();$('ans').hidden=true;band=[...(q.band||[])];bina=[...(q.bina||[])];reset(q.sawaal);$('cut').scrollIntoView({behavior:still?'auto':'smooth',block:'start'});fast=true;go();};ask();}
+reset();
+})();
+</script>

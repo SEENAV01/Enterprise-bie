@@ -1,0 +1,367 @@
+{
+ "schema": "bie.saancha/1",
+ "id": "h12-4-2",
+ "naam": "Electron transport system aur oxidative phosphorylation: NADH aur FADH₂ se ATP",
+ "heading": [
+  "12.4.2"
+ ],
+ "srot": {
+  "kitab": "Class 11 Biology, Chapter 12 Respiration in Plants, 12.4.2"
+ },
+ "had": "Yeh model raftaar, energy aur garmi ki maatra, gradient ki taakat, complex ke andar ke chhote carrier (FMN, Fe-S, Cyt b, Cyt c₁, Cyt a, Cyt a₃, CuA, CuB) ke kadam aur F₀ ke ghoomne ka tareeka nahi dikhata.",
+ "jagahen": {
+  "koshika.inter-membrane-space": {
+   "naam": "Inter-membrane space"
+  },
+  "koshika.inner-mitochondrial-membrane": {
+   "naam": "Inner mitochondrial membrane",
+   "beech": [
+    "koshika.matrix",
+    "koshika.inter-membrane-space"
+   ]
+  },
+  "koshika.matrix": {
+   "naam": "Matrix"
+  }
+ },
+ "cheezein": {
+  "anu.nadh": {
+   "naam": "NADH",
+   "sutra": "C21H29N7O14P2",
+   "electron": 2,
+   "aaya": "matrix mein citric acid cycle se bana"
+  },
+  "anu.nad-plus": {
+   "naam": "NAD⁺",
+   "sutra": "C21H28N7O14P2",
+   "charge": 1
+  },
+  "anu.succinate": {
+   "naam": "Succinate",
+   "sutra": "C4H4O4",
+   "charge": -2,
+   "aaya": "matrix mein chalti citric acid cycle ka ek hissa"
+  },
+  "anu.fumarate": {
+   "naam": "Fumarate",
+   "sutra": "C4H2O4",
+   "charge": -2
+  },
+  "anu.fad": {
+   "naam": "FAD",
+   "sutra": "C27H33N9O15P2",
+   "aaya": "complex II ke andar pehle se juda hua"
+  },
+  "anu.fadh2": {
+   "naam": "FADH₂",
+   "sutra": "C27H35N9O15P2",
+   "electron": 2
+  },
+  "koshika.ubiquinone": {
+   "naam": "Ubiquinone",
+   "sutra": "C59H90O4",
+   "aaya": "inner membrane mein pehle se ghula hua, cell ka apna"
+  },
+  "koshika.ubiquinol": {
+   "naam": "Ubiquinol",
+   "sutra": "C59H92O4",
+   "electron": 2
+  },
+  "koshika.cytochrome-c": {
+   "naam": "Cytochrome c",
+   "charge": 3,
+   "aaya": "cell ka apna chhota protein, inner membrane ki bahari satah par"
+  },
+  "koshika.cytochrome-c-bhara": {
+   "naam": "Reduced cytochrome c",
+   "charge": 2,
+   "electron": 1
+  },
+  "anu.oxygen": {
+   "naam": "O₂",
+   "sutra": "O2",
+   "aaya": "saans se li hawa, khoon ke raaste cell tak"
+  },
+  "kan.h-plus": {
+   "naam": "H⁺",
+   "sutra": "H",
+   "charge": 1,
+   "aaya": "matrix ke paani mein pehle se"
+  },
+  "anu.water": {
+   "naam": "H₂O",
+   "sutra": "H2O"
+  },
+  "anu.adp": {
+   "naam": "ADP",
+   "sutra": "C10H12N5O10P2",
+   "charge": -3,
+   "aaya": "cell ke kaamon mein ATP kharch hone se bacha"
+  },
+  "anu.phosphate": {
+   "naam": "Pᵢ",
+   "sutra": "H2PO4",
+   "charge": -1,
+   "aaya": "ATP kharch hone par alag hua phosphate"
+  },
+  "anu.atp": {
+   "naam": "ATP",
+   "sutra": "C10H12N5O13P3",
+   "charge": -4
+  },
+  "koshika.complex-i": {
+   "naam": "Complex I (NADH dehydrogenase)",
+   "machine": true
+  },
+  "koshika.complex-ii": {
+   "naam": "Complex II (Succinate dehydrogenase)",
+   "machine": true
+  },
+  "koshika.complex-iii": {
+   "naam": "Complex III (Cytochrome bc₁)",
+   "machine": true
+  },
+  "koshika.complex-iv": {
+   "naam": "Complex IV (Cytochrome c oxidase)",
+   "machine": true
+  },
+  "koshika.atp-synthase": {
+   "naam": "ATP synthase (complex V)",
+   "machine": true
+  }
+ },
+ "shuru": {
+  "anu.nadh@koshika.matrix": 2,
+  "anu.succinate@koshika.matrix": 2,
+  "anu.fad@koshika.inner-mitochondrial-membrane": 2,
+  "koshika.ubiquinone@koshika.inner-mitochondrial-membrane": 2,
+  "koshika.cytochrome-c@koshika.inter-membrane-space": 4,
+  "anu.oxygen@koshika.matrix": 2,
+  "kan.h-plus@koshika.matrix": 40,
+  "anu.adp@koshika.matrix": 10,
+  "anu.phosphate@koshika.matrix": 10
+ },
+ "kadam": [
+  {
+   "id": "nadh-se-ubiquinone",
+   "naam": "NADH se ubiquinone",
+   "kitab": "p008-i1",
+   "leta": {
+    "anu.nadh@koshika.matrix": 1,
+    "kan.h-plus@koshika.matrix": 5,
+    "koshika.ubiquinone@koshika.inner-mitochondrial-membrane": 1
+   },
+   "deta": {
+    "anu.nad-plus@koshika.matrix": 1,
+    "koshika.ubiquinol@koshika.inner-mitochondrial-membrane": 1,
+    "kan.h-plus@koshika.inter-membrane-space": 4
+   },
+   "kehna": "Complex I matrix ke NADH + H⁺ se 2 electron leta hai aur FMN aur Fe-S se hote hue membrane ke ubiquinone ko de deta hai, jo ubiquinol ban jaata hai. Electron ke guzarne ki taakat se complex I 4H⁺ matrix se inter-membrane space mein pump karta hai.",
+   "kaun": "koshika.complex-i",
+   "electron": {
+    "se": "anu.nadh",
+    "ko": "koshika.ubiquinone",
+    "n": 2
+   }
+  },
+  {
+   "id": "succinate-se-fadh2",
+   "naam": "Succinate se FADH₂",
+   "kitab": "p008-i1",
+   "leta": {
+    "anu.succinate@koshika.matrix": 1,
+    "anu.fad@koshika.inner-mitochondrial-membrane": 1
+   },
+   "deta": {
+    "anu.fumarate@koshika.matrix": 1,
+    "anu.fadh2@koshika.inner-mitochondrial-membrane": 1
+   },
+   "kehna": "Complex II matrix ke succinate ko fumarate mein badalta hai. Succinate se nikle 2 electron (hydrogen ke saath) complex II ke andar ke FAD par aate hain aur FAD, FADH₂ ban jaata hai.",
+   "kaun": "koshika.complex-ii"
+  },
+  {
+   "id": "fadh2-se-ubiquinone",
+   "naam": "FADH₂ se ubiquinone",
+   "kitab": "p008-i1",
+   "leta": {
+    "anu.fadh2@koshika.inner-mitochondrial-membrane": 1,
+    "koshika.ubiquinone@koshika.inner-mitochondrial-membrane": 1
+   },
+   "deta": {
+    "anu.fad@koshika.inner-mitochondrial-membrane": 1,
+    "koshika.ubiquinol@koshika.inner-mitochondrial-membrane": 1
+   },
+   "kehna": "FADH₂ apne 2 electron Fe-S se hote hue ubiquinone ko de deta hai aur phir se FAD ban jaata hai. Complex II koi H⁺ pump nahi karta, isliye yeh raasta complex I ka pump chhod deta hai.",
+   "kaun": "koshika.complex-ii",
+   "electron": {
+    "se": "anu.fadh2",
+    "ko": "koshika.ubiquinone",
+    "n": 2
+   }
+  },
+  {
+   "id": "ubiquinol-se-cytochrome-c",
+   "naam": "Ubiquinol se cytochrome c",
+   "kitab": "p008-i2",
+   "leta": {
+    "koshika.ubiquinol@koshika.inner-mitochondrial-membrane": 1,
+    "kan.h-plus@koshika.matrix": 2,
+    "koshika.cytochrome-c@koshika.inter-membrane-space": 2
+   },
+   "deta": {
+    "koshika.ubiquinone@koshika.inner-mitochondrial-membrane": 1,
+    "koshika.cytochrome-c-bhara@koshika.inter-membrane-space": 2,
+    "kan.h-plus@koshika.inter-membrane-space": 4
+   },
+   "kehna": "Complex III ubiquinol ke 2 electron ek-ek karke do cytochrome c ko deta hai (har ek ka heme iron Fe³⁺ se Fe²⁺ ban jaata hai), aur ubiquinol phir ubiquinone ban kar dobara kaam aata hai. Is dauran 4H⁺ inter-membrane space mein chhode jaate hain (2 ubiquinol ke apne, 2 matrix se kheenche hue).",
+   "kaun": "koshika.complex-iii",
+   "electron": {
+    "se": "koshika.ubiquinol",
+    "ko": "koshika.cytochrome-c",
+    "n": 2
+   }
+  },
+  {
+   "id": "cytochrome-c-se-o2",
+   "naam": "Cytochrome c se O₂",
+   "kitab": "p008-i26",
+   "leta": {
+    "koshika.cytochrome-c-bhara@koshika.inter-membrane-space": 4,
+    "anu.oxygen@koshika.matrix": 1,
+    "kan.h-plus@koshika.matrix": 8
+   },
+   "deta": {
+    "koshika.cytochrome-c@koshika.inter-membrane-space": 4,
+    "anu.water@koshika.matrix": 2,
+    "kan.h-plus@koshika.inter-membrane-space": 4
+   },
+   "kehna": "Chalta-phirta cytochrome c membrane ki bahari satah par electron complex IV tak laata hai, aur complex IV 4 electron O₂ ko deta hai jo matrix ke H⁺ se judkar paani ban jaata hai. Saath hi complex IV H⁺ bahar pump karta hai; O₂ aakhri hydrogen lene wala hai, isliye wahi poori chain ko chalta rakhta hai.",
+   "kaun": "koshika.complex-iv",
+   "electron": {
+    "se": "koshika.cytochrome-c-bhara",
+    "ko": "anu.oxygen",
+    "n": 4
+   }
+  },
+  {
+   "id": "atp-banna",
+   "naam": "ATP banna",
+   "kitab": "p009-i3",
+   "leta": {
+    "kan.h-plus@koshika.inter-membrane-space": 4,
+    "anu.adp@koshika.matrix": 1,
+    "anu.phosphate@koshika.matrix": 1
+   },
+   "deta": {
+    "kan.h-plus@koshika.matrix": 4,
+    "anu.atp@koshika.matrix": 1,
+    "anu.water@koshika.matrix": 1
+   },
+   "kehna": "Inter-membrane space mein jama H⁺ gradient ke saath F₀ ke channel se matrix mein lautte hain. Har 4H⁺ ke guzarne par matrix ki taraf ka F₁ sira ADP aur Pᵢ ko jod kar ek ATP banata hai.",
+   "kaun": "koshika.atp-synthase"
+  }
+ ],
+ "kitab": [
+  {
+   "kya": "Complex I se bahar pump hue H⁺",
+   "kitna": 4,
+   "kahan": "p008-i31",
+   "cheez": "kan.h-plus@koshika.inter-membrane-space",
+   "kadam": "nadh-se-ubiquinone"
+  },
+  {
+   "kya": "Complex III se bahar pump hue H⁺",
+   "kitna": 4,
+   "kahan": "p008-i31",
+   "cheez": "kan.h-plus@koshika.inter-membrane-space",
+   "kadam": "ubiquinol-se-cytochrome-c"
+  },
+  {
+   "kya": "Complex IV se bahar pump hue H⁺",
+   "kitna": 2,
+   "kahan": "p008-i31",
+   "farak": "Exam mein: complex IV par 2H⁺ (kitab yeh ek NADH ke 2 electron, yaani ½O₂, par ginti hai). Aadha O₂ molecule model mein nahi ho sakta, isliye yeh kadam poore O₂ ko 4 electron deta hai aur 4H⁺ pump karta hai: har 2 electron par wahi 2H⁺.",
+   "cheez": "kan.h-plus@koshika.inter-membrane-space",
+   "kadam": "cytochrome-c-se-o2"
+  },
+  {
+   "kya": "½O₂ aur 2H⁺ se H₂O",
+   "kitna": 1,
+   "kahan": "p008-i32",
+   "farak": "Exam mein: ½O₂ + 2H⁺ → H₂O. Poore O₂ wala kadam O₂ + 4H⁺ se 2 H₂O banata hai; anupaat wahi hai, har ½O₂ par 1 H₂O.",
+   "cheez": "anu.water@koshika.matrix",
+   "kadam": "cytochrome-c-se-o2"
+  },
+  {
+   "kya": "har ATP ke liye F₀ se matrix mein lautne wale H⁺",
+   "kitna": 4,
+   "kahan": "p009-i3",
+   "cheez": "kan.h-plus@koshika.matrix",
+   "kadam": "atp-banna"
+  },
+  {
+   "kya": "ek NADH ke oxidation se ATP",
+   "kitna": 3,
+   "kahan": "p008-i6",
+   "har": 2,
+   "farak": "Exam mein: 1 NADH = 3 ATP (kitab ka text). Kitab ke apne figure ke kadam chalane par 1 NADH se 4 + 4 + 2 = 10H⁺ bahar jaate hain aur har ATP ke liye 4H⁺ lautte hain, to 10 ÷ 4 = 2.5 ATP (2 NADH se 5 ATP); 3 purani ginti hai.",
+   "cheez": "anu.atp@koshika.matrix",
+   "shuru": {
+    "anu.nadh@koshika.matrix": 2,
+    "kan.h-plus@koshika.matrix": 30,
+    "koshika.ubiquinone@koshika.inner-mitochondrial-membrane": 2,
+    "koshika.cytochrome-c@koshika.inter-membrane-space": 4,
+    "anu.oxygen@koshika.matrix": 1,
+    "anu.adp@koshika.matrix": 6,
+    "anu.phosphate@koshika.matrix": 6
+   }
+  },
+  {
+   "kya": "ek FADH₂ ke oxidation se ATP",
+   "kitna": 2,
+   "kahan": "p008-i6",
+   "har": 2,
+   "farak": "Exam mein: 1 FADH₂ = 2 ATP (kitab ka text). Kadam chalane par FADH₂ complex I ko chhod kar aata hai, to sirf 4 + 2 = 6H⁺ bahar jaate hain: 6 ÷ 4 = 1.5 ATP (2 FADH₂ se 3 ATP); 2 purani ginti hai.",
+   "cheez": "anu.atp@koshika.matrix",
+   "shuru": {
+    "anu.fadh2@koshika.inner-mitochondrial-membrane": 2,
+    "kan.h-plus@koshika.matrix": 20,
+    "koshika.ubiquinone@koshika.inner-mitochondrial-membrane": 2,
+    "koshika.cytochrome-c@koshika.inter-membrane-space": 4,
+    "anu.oxygen@koshika.matrix": 1,
+    "anu.adp@koshika.matrix": 4,
+    "anu.phosphate@koshika.matrix": 4
+   }
+  }
+ ],
+ "agar": [
+  {
+   "sawaal": "O₂ na ho to?",
+   "kyun": "Complex IV electron kisi ko de nahi pata; thodi hi der mein cytochrome c aur ubiquinol electron se bhar kar atak jaate hain aur complex III, I aur II bhi ruk jaate hain. H⁺ pump band, to ATP bhi band: O₂ hi aakhri hydrogen lene wala ban kar poori chain chalata hai.",
+   "bina": [
+    "anu.oxygen"
+   ]
+  },
+  {
+   "sawaal": "Complex I kaam karna band kar de to?",
+   "kyun": "NADH ke electron chain mein ghus hi nahi paate, to NADH se ATP nahi banta. Succinate wala raasta complex II se ubiquinone tak chalta rehta hai, isliye thoda ATP phir bhi banta hai.",
+   "band": [
+    "koshika.complex-i"
+   ]
+  },
+  {
+   "sawaal": "Cytochrome c na ho to?",
+   "kyun": "Complex III aur IV ke beech chalne wala pul hi nahi; complex III ubiquinol ke electron kisi ko de nahi pata aur complex IV tak electron pahunchte hi nahi, to O₂ se paani nahi banta.",
+   "bina": [
+    "koshika.cytochrome-c"
+   ]
+  },
+  {
+   "sawaal": "ATP synthase band ho jaaye to?",
+   "kyun": "H⁺ inter-membrane space mein jama hote rehte hain par F₀ ka raasta band hai, to na H⁺ matrix mein laut paate hain, na F₁ par ATP banta hai.",
+   "band": [
+    "koshika.atp-synthase"
+   ]
+  }
+ ]
+}

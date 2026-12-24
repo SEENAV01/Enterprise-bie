@@ -1,0 +1,63 @@
+{
+ "schema": "bie.studio-run/1",
+ "section": "studio",
+ "stage": "saancha",
+ "status": "ok",
+ "maker": "claude (Claude Code on Navin's Claude plan): BIE's writer writing a heading's shared model",
+ "model": "opus, effort xhigh",
+ "cost": {
+  "total_inr": 0.0
+ },
+ "error": null,
+ "steps": [
+  {
+   "round": 0,
+   "turns": 3,
+   "usage": {
+    "input_tokens": 235290,
+    "output_tokens": 60856
+   },
+   "problems": 2,
+   "minutes": 9.1
+  },
+  {
+   "round": 1,
+   "turns": 3,
+   "usage": {
+    "input_tokens": 205997,
+    "output_tokens": 3352
+   },
+   "problems": 0,
+   "minutes": 0.6
+  }
+ ],
+ "film": "h12-4-2",
+ "heading": "12.4.2",
+ "held": [
+  "bie/brain/saancha/shwasan_ets.json"
+ ],
+ "kadam": 6,
+ "cheezein": 21,
+ "agar": 4,
+ "mel": {
+  "shwasan_ets": {
+   "kadam": [
+    6,
+    6
+   ],
+   "kam": [],
+   "naye": [],
+   "ginti": [
+    5,
+    6
+   ]
+  }
+ },
+ "problems": [],
+ "rounds": 2,
+ "usage": {
+  "input_tokens": 441287,
+  "output_tokens": 64208
+ },
+ "minutes": 9.7
+}
