@@ -511,6 +511,17 @@ class TeacherWay(unittest.TestCase):
         part["points"][0]["roles"] = ["link", "plain", "term", "plain"]
         self.assertIn("11.6-k1: teaches a cause (p001-i3) but no line says why", check(1, part))
 
+    def test_units_and_signs_are_terms_but_everyday_words_still_count(self):
+        # Physics keph102, 24 Dec 2026: "2 metre per second", "minus 9.8" are said just so in a Hindi class
+        ch = {"items": {"p1": {"content": "The velocity changes from 2 metre per second to minus 2 metre per second in "
+                                          "one second; the unit of acceleration is metre per second square.",
+                               "terms": ["velocity", "acceleration"]}}}
+        studio_script._VOCAB.pop(id(ch), None)    # the vocabulary is kept by the chapter's id, which Python reuses
+        said = "Velocity 2 metre per second se ghatkar minus 2 metre per second ho gayi, har second mein."
+        self.assertEqual(studio_script.english_words(said, ch)[0], [])
+        self.assertEqual(studio_script.english_words("Acceleration ki unit metre per second square hai.", ch)[0], [])
+        self.assertEqual(studio_script.english_words("Velocity changes in one second.", ch)[0], ["changes", "one"])
+
     def test_a_line_that_says_the_books_line_again_is_counted_not_sent_back(self):
         # the 11.6.3 rewrite (25 Nov 2026): all four lines the word overlap flagged were questions, answers and recalls
         ch = chapter()

@@ -203,6 +203,13 @@ RESTATE_FROM = 4       # never sent back (the 11.6.3 rewrite, 25 November 2026: 
 CLASH = frozenset("the to me par main do so hi us is are ki ke ka na ho jo se ye yeh wo woh hai hain aur mein kar tab ab "
                   "jab kab bhi tha thi pe ek koi kuch log raha rahi aage peeche andar bahar upar neeche saath sath baat din "
                   "raat paani dekho socho".split())
+# A unit and a sign are the book's terms, said in English in a Hindi class ("2 metre per second", "minus 9.8"): Physics
+# keph102 (24 December 2026) had 21 of its 22 'words are English' findings on 2.1 and 2.3 from them alone (metre, second,
+# per, unit, plus, minus), lines a teacher says just so. Everyday words ("change", "number line") are still counted.
+NOTATION = frozenset("metre metres meter meters centimetre centimetres millimetre millimetres kilometre kilometres second "
+                     "seconds minute minutes hour hours kilogram kilograms gram grams newton newtons joule joules watt watts "
+                     "kelvin pascal volt volts ampere coulomb hertz litre litres per square cube unit units plus minus "
+                     "into".split())
 # How the teacher speaks, measured on the gold standard (Navin, 26 November 2026: "sentence ki lambai order sankya se hi
 # clear ho rha hai kon teacher ki tarah samjha rha hai aur kaun ab bhi jyu ka tyo likh rha hai"): the passed 11.6.3 c2-c3
 # says its three book lines and figure in 68 sentences of 15.1 words on average, 25 % of them spoken to the learner and 34 %
@@ -925,7 +932,7 @@ def english_words(sentence: str, chapter: dict, keep=frozenset()) -> tuple:
     chapter's term list missed it; Navin, 25 November 2026: terms are taught, never cut)."""
     english, terms = vocabulary(chapter)
     words = [w for w in _tokens(sentence) if len(w) > 2]
-    return [w for w in words if w in english and w not in terms and w not in keep and w not in CLASH], words
+    return [w for w in words if w in english and w not in terms and w not in keep and w not in CLASH and w not in NOTATION], words
 
 
 def english_share(sentence: str, chapter: dict, keep=frozenset()) -> float:
