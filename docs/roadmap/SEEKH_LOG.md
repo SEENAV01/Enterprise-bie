@@ -7823,3 +7823,38 @@ verdict on the page "Amino acid ka hissa".
 - **Limits:** one heading, a practice one; no film, game or notes has used this model yet, so it stays IMPLEMENTED with
   one live run.
 
+
+## 24 December 2026: Physics Chapter 2 begins; two writers on 2.1, blind (research register)
+
+- **Problem:** the first chapter of the chapter-by-chapter way (Navin, 09:57 and 13:57) is Physics, Motion in a Straight
+  Line, at Class 11 NEET/JEE level (NIYAM S-19, PH-1). The new-session writer is the production writer (S-18, 20 December)
+  but costs about 8.5-14.9 M input tokens a heading; the lean way costs a quarter of that and had not yet been judged on
+  a subject it had never seen.
+- **Reading at his level:** job ph1 stopped at the level check (the book reads as school by its short words); the job
+  form's `level` field (PR #559, his security yes) passed `neet_11_12`. ph1b then missed 2.4 (its heading read as a
+  table's cells) and the Summary (underlined letter by letter with combining marks); `reading._missed_heading` (PR #561)
+  takes both as headings: keph102 5 → 7 parts, kebo111 and kebo112 unchanged. ph1c reused the read pages: 47.6 → 19.9
+  minutes.
+- **The motion model (PR #560):** `bie.gati/1` holds a motion once, exactly (fractions from the decimal text), and gives
+  x, v, a, a graph's points, Table 2.1's secants (the text layer loses the table; the test now has 3.8402, read from the
+  page image, where a first guess had 3.8408) and asked quantities; its `jaanch` checks units, joins, jumps and the book's
+  own facts. The models of 2.2 and 2.4 (car, object, ball, ruler) are written and check clean (not yet pushed); none is in a
+  film yet.
+- **Hypothesis:** the lean way teaches 2.1 as well as the new writer, at about a fifth of the tokens.
+- **Run (isolated, both from naksha ph2b, same memory):** B, the new writer (ph3): 104 turns (46 of them Grep), 12.08 M
+  in, 152 k out, 32.2 minutes, 4 problems (English advice). A, lean (ph3c): 35 turns, 2.33 M in, 104 k out, 25.3 minutes,
+  0 problems. Both 130 sentences, about 21 minutes spoken.
+- **Evaluation:** blind, by Navin's own route: ChatGPT (B 8.1, A 7.5: "Script B selected as the teaching and storytelling
+  reference"), Gemini (B 8.2, A 7.0), a friend who reads no science (understood both, chose B), Navin (21:42: "shayad mera
+  bhi verdict b hi hai"). He splits the work: the science check is the two AIs', teaching and feel are his (20:23).
+- **Result:** the hypothesis failed on 2.1: lean is cheaper (−81 % input tokens) but one step below in teaching. What the
+  reviews found (one running example; naming each idea's term; predictions before answers; units with every number; the
+  signed number line; ÷3.6; true screens, such as the bridge's moments; no "Class 9") went into the writer's memory for
+  both ways (PR #563). B fixed on the reviews (ph3f): the line guard held, 22 of 24 named lines changed, 5.93 M in.
+- **Cost:** 2.2 (ph4) and 2.4 (ph5) by the new writer: 14.93 M and 14.47 M in, 121 and 141 turns, 48.6 and 50.9 minutes;
+  2.4 speaks about 50 minutes (283 sentences). Grep is the biggest single tool (34-47 calls a heading): the writer hunts
+  through the chapter map.
+- **Next experiment (Navin, 21:52: "jo haan aajmao"):** 2.3 by three ways on the same memory, shown blind to him, his
+  friend and two AIs: ph6a the new writer (control), ph6b the same with its heading's book material laid out in files by
+  code (lost his blind test on 19 December with the taught writer; tried again only beside the control), ph6c lean.
+  Measured: turns, tokens, minutes, BIE's problems, and the blind verdicts. The cheapest that matches the control is kept.
