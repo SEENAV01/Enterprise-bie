@@ -7858,3 +7858,14 @@ verdict on the page "Amino acid ka hissa".
   friend and two AIs: ph6a the new writer (control), ph6b the same with its heading's book material laid out in files by
   code (lost his blind test on 19 December with the taught writer; tried again only beside the control), ph6c lean.
   Measured: turns, tokens, minutes, BIE's problems, and the blind verdicts. The cheapest that matches the control is kept.
+
+## 25 December 2026: a unit and a sign are terms (seekh → BIE from Physics 2.1 and 2.3)
+
+- **Run:** Physics keph102 scripts ph3, ph3f (2.1) and ph6a (2.3). BIE's check "N of its M words are English" sent back
+  lines a teacher says just so in a Hindi class: "metre per second", "plus", "minus", "unit".
+- **Changed in BIE:** `studio_script.NOTATION`: units (metre, second, kilometre, hour, kilogram, newton, joule, per,
+  square, unit, …) and the signs plus, minus, into are not counted as everyday English. Everyday words still are.
+- **Measured (BIE's self-check, `tools/script_writer_check.py`, on the eight Physics scripts):** English findings 2.1 B
+  4 → 0, 2.1 B fixed 5 → 0, 2.3 (new writer) 12 → 0; 2.1 A, 2.2, 2.3 per-heading and lean, 2.4 0 → 0. Other problems
+  unchanged (2.3 lean 1, 2.4 1). The gold standard and the passed scripts still pass (tests 153 OK).
+- **Limits:** the list is closed; a unit not in it is still counted until it is added.
