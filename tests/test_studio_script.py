@@ -219,6 +219,21 @@ class Script(unittest.TestCase):
         part["points"].append(point("11.6.1-k4", "analogy", [], ["Socho ek seedhi par gend neeche ludhakti hai aur energy deti hai."]))
         self.assertIn("11.6.1-k4: this analogy repeats 11.6-k3's", check(2, part))
 
+    def test_the_opening_question_comes_back_at_the_end(self):
+        # rule B3 (Navin, 27 Nov 2026: "ant mein shuru ka sawal"); Physics 2.3 and 2.4 (25 Dec) were sent back for it
+        opening = "Aaj ka sawaal: PS II ke khoye hue electrons ki kami aakhir kaun bharta hai?"
+        part = copy.deepcopy(parts()[2])
+        part["points"][0]["says"][0] = opening
+        part["points"][-1]["says"] = ["Ab shuru ka sawaal phir se: PS II ke khoye hue electrons ki kami aakhir kaun bharta hai?",
+                                      "Paani tootkar unki kami bharta hai."]
+        self.assertNotIn("11.6.1-k8 sentence 1 says again", check(2, part))
+        middle = copy.deepcopy(part)                     # the same question in the middle is still a repeat
+        middle["points"][4]["says"] = [opening]
+        self.assertIn("11.6.1-k5 sentence 1 says again what 11.6.1-k1 said", check(2, middle))
+        told = copy.deepcopy(part)                       # and a closing line that is not a question is still a repeat
+        told["points"][-1]["says"] = ["Paani tootta hai aur PS II ke khoye electrons ki jagah bharta hai."]
+        self.assertIn("11.6.1-k8 sentence 1 says again what 11.6.1-k2 said", check(2, told))
+
     def test_a_teachers_voice_on_screen_without_caution_lines(self):
         part = copy.deepcopy(parts()[1])
         part["points"][0]["says"].append("पानी टूटता है")
