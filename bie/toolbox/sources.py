@@ -104,11 +104,17 @@ def fetch(url: str, *, opener=None, timeout: float = 300.0, max_bytes: int = MAX
     return data
 
 
+# GitHub's raw file server refuses for a while when many files are asked at once ("503 Backend.max_conn reached", the
+# canonical gate of PR #575, 25 December 2026: two icons failed after three tries in 15 s). A cached file is asked once
+# ever, so it may wait longer: five tries, about a minute in all.
+CACHED_TRIES = 5
+
+
 def cached(url: str, name: str, *, opener=None) -> Path:
     """A big download kept once in the cache folder (outside git)."""
     path = cache_dir() / name
     if not path.exists() or path.stat().st_size == 0:
-        data = fetch(url, opener=opener)
+        data = fetch(url, opener=opener, tries=CACHED_TRIES)
         tmp = path.with_suffix(path.suffix + ".part")
         tmp.write_bytes(data)
         tmp.replace(path)

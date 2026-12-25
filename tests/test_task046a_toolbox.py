@@ -355,6 +355,24 @@ class Sources(unittest.TestCase):
         with self.assertRaises(sources.SourceError):
             sources.fetch("http://insecure.example/x")
 
+    def test_a_cached_file_waits_out_a_busy_github(self):
+        # PR #575's canonical gate (25 December 2026): raw.githubusercontent.com answered "503 Backend.max_conn reached"
+        # three times in 15 s for two icons; a cached file is asked once ever, so it gets five tries
+        import urllib.error
+        busy = urllib.error.HTTPError("https://raw.githubusercontent.com/x.svg", 503, "Backend.max_conn reached", {}, None)
+        answers = [busy, busy, busy, busy, b"<svg/>"]
+
+        def opener(request, timeout=None):
+            got = answers.pop(0)
+            if isinstance(got, Exception):
+                raise got
+            return FakeResponse(got)
+        with mock.patch.dict(os.environ, {"BIE_ASSET_CACHE": str(Path(self.tmp.name) / "cache2")}), \
+                mock.patch("time.sleep") as slept:
+            path = sources.cached("https://raw.githubusercontent.com/x.svg", "icon-x.svg", opener=opener)
+        self.assertEqual(path.read_bytes(), b"<svg/>")
+        self.assertEqual(slept.call_count, 4)
+
 
 class BatchThreeSources(unittest.TestCase):
     """Task 046a batch 3: maps, World Bank, India Code, Commons, Openverse, the script font and the Indic NLP tables."""
