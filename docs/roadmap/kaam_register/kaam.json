@@ -2195,7 +2195,7 @@
   "lv": "5",
   "ran": true,
   "first": "2026-11-19",
-  "last": "2026-12-24",
+  "last": "2026-12-25",
   "nf": 1,
   "files": [
    "bie/brain/studio_film.py"
@@ -2405,7 +2405,7 @@
   "lv": "3",
   "ran": true,
   "first": "2026-11-19",
-  "last": "2026-12-24",
+  "last": "2026-12-25",
   "nf": 1,
   "files": [
    "bie/brain/studio_film.py"
@@ -2519,7 +2519,7 @@
   "lv": "2",
   "ran": true,
   "first": "2026-11-19",
-  "last": "2026-12-24",
+  "last": "2026-12-25",
   "nf": 1,
   "files": [
    "bie/brain/studio_film.py"
@@ -2549,7 +2549,7 @@
   "lv": "2",
   "ran": true,
   "first": "2026-11-19",
-  "last": "2026-12-24",
+  "last": "2026-12-25",
   "nf": 1,
   "files": [
    "bie/brain/studio_film.py"
@@ -2577,7 +2577,7 @@
   "lv": "2",
   "ran": true,
   "first": "2026-11-19",
-  "last": "2026-12-24",
+  "last": "2026-12-25",
   "nf": 1,
   "files": [
    "bie/brain/studio_film.py"
@@ -6395,9 +6395,9 @@
   "n": "Ek chaal, har roop: gati model (saancha gati, bie.gati/1)",
   "ky": "Navin (24 Dec 13:57): pehla chapter Physics ka Motion in a Straight Line; PH-1: chaal aur graph saath chalein. Kitabon ke kaam (keph102, 'One function, many views') ki seekh: screen ki cheez, x–t, v–t, a–t graph, kitaab ki table aur bole gaye number ek hi chaal se aayein.",
   "k": "Har chalti cheez ki chaal tukdon mein (polynomial ya x0, v0, a), number poore bhinn (0.08 t³ par t = 4 → 5.12 hi). Code se: x, v, a kisi bhi pal; graph aur film ke namune; Table 2.1 ki ghatti Δt wali secant table; nikalo (ausat velocity aur chaal, doori, visthapan v–t ke neeche ka kshetra, kab pahunchi, sabse upar, ek se doosre ki velocity); jaanch (units, jod, x aur v ke jhatke, kitaab ke facts 1% mein ya chhoot ke saath).",
-  "u": "Physics keph102: Table 2.1 (3.92, 3.86, 3.845, 3.8402, 3.840002) test mein; 2.2 aur 2.4 ke model (car, vastu, gend, ruler) alag branch par (naya), jaanch 0 galti.",
-  "s": "1 IMPLEMENTED (10 test); asli film abhi isse nahi bani.",
-  "h": "PR #560, main par (24 Dec).",
+  "u": "Physics keph102: Table 2.1 (3.92, 3.86, 3.845, 3.8402, 3.840002) test mein; 2.1, 2.2 aur 2.4 ke model (do trainein, pul, car, vastu, gend, ruler) main par (PR #572), jaanch 0 galti; 2.1 ka model 3D rail duniya ki trainein chalata hai.",
+  "s": "2 INTEGRATED (3D rail duniya ki har train isi se, PR #572); film mein namuna chal raha.",
+  "h": "PR #560 aur #572, main par (24 aur 25 Dec): lambai, pichhla_sira, script ke number (likha) bhi jaanch mein.",
   "as": "→ 7.1, 2.4",
   "b": "bie/brain/saancha/gati.py (lao, tukde, x, v, a, namune, secant_table, nikalo, jaanch, kitab_rows)",
   "d": "Chaal ka data, graph ke namune, sawaalon ke jawab, jaanch ki suchi.",
@@ -6405,10 +6405,10 @@
   "r": [
    "PH-1"
   ],
-  "lv": "1",
-  "ran": false,
+  "lv": "2",
+  "ran": true,
   "first": "2026-12-24",
-  "last": "2026-12-24",
+  "last": "2026-12-25",
   "nf": 1,
   "files": [
    "bie/brain/saancha/gati.py"
@@ -6442,5 +6442,34 @@
   "last": null,
   "nf": 0,
   "files": []
+ },
+ {
+  "id": "K165",
+  "a": "07 Film",
+  "m": [
+   "L5",
+   "L7"
+  ],
+  "n": "3D rail duniya (scene3d set rail): gati model se chalti trainein",
+  "ky": "Navin (25 Dec 12:34 aur 13:17): ek 3D duniya jo film, game, living book aur tutor saath istemal karein; 3D wahan jahan behtar samjhaye (physics, geography, history, polity); card: 'Pehle chhota namuna, dono tareeke'.",
+  "k": "Code se bani duniya: patriyan aur sleeper, khet, ped aur khambe (chaal dikhane ko), nadi par pul, nishaan; trainein ya bindu (point object) jinki jagah har frame par gati model se; camera train mein baithe (pos_on) ya use dekhe (at_on), apna fov; khidki ka frame, kahani ki ghadi, line ke shabd, naam aur train ki asli lambai ki patti screen par (door se padhne layak); jis train mein camera ho woh nahi dikhti.",
+  "u": "Film jobs ph9d (80.8 minute; 4 shot 3D: r1, r2, r3, st1) aur ph9e (108.3 minute; 3 shot 3D: upar, asli-train, pul; VM ka MP4 khaali, cloud mein dobara bana) beside ph8d aur ph8e (abhi ka tareeka; ph8e mein pul par train hili hi nahi); andha namuna Navin ko (P/Q, R/S).",
+  "s": "2 INTEGRATED (film path: scene3d.html → film_3d → vm_studio.scene_clips → film); Navin ka verdict baaki.",
+  "h": "PR #572, main par (25 Dec).",
+  "as": "→ 7.1, 2.3",
+  "b": "bie/brain/scene3d.html (set rail), bie/brain/studio_film.py (_rail_problems, rail_paths), tools/film_3d.py",
+  "d": "Har line ke 3D frames (webp), film mein clip.",
+  "ag": "Andha namuna k6/k8 ka nateeja (7.1); kirdaar-namuna (Blender se, phone par live); player mein live 3D (2.3).",
+  "r": [
+   "PH-1"
+  ],
+  "lv": "2",
+  "ran": true,
+  "first": "2026-11-19",
+  "last": "2026-12-25",
+  "nf": 1,
+  "files": [
+   "bie/brain/studio_film.py"
+  ]
  }
 ]
