@@ -27,6 +27,25 @@ def coach_on(ground=(255, 255, 255), size=(230, 60)):
     return im
 
 
+class Regions(unittest.TestCase):
+    def test_regions_are_found_with_scipy_or_without_it(self):
+        # the canonical gate's machine has no scipy (26 December 2026): Pillow's flood fill finds the regions there
+        import numpy as np
+        from unittest import mock
+        mask = np.zeros((6, 8), bool)
+        mask[0:2, 0:3] = True                    # one region
+        mask[4:6, 1] = True                      # a second
+        mask[3, 5:8] = True                      # a third, touching the second only at a corner
+        mask[4, 4] = True                        # a fourth: corners do not join
+        for blocked in (False, True):
+            with mock.patch.dict(sys.modules, {"scipy": None, "scipy.ndimage": None} if blocked else {}):
+                labels, count = manch._label(mask)
+            self.assertEqual(count, 4, blocked)
+            self.assertEqual(len({labels[0, 0], labels[1, 2]}), 1)
+            self.assertEqual(len({labels[0, 0], labels[4, 1], labels[3, 6], labels[4, 4]}), 4)
+            self.assertEqual(int(labels[~mask].max()), 0)
+
+
 class Cut(unittest.TestCase):
     def test_the_ground_goes_and_the_things_own_white_stays(self):
         im = manch.cut(coach_on(), feather=0)
@@ -138,6 +157,32 @@ class Stage(unittest.TestCase):
             st = manch.stage(scene, pictures_in(Path(d)))
         self.assertAlmostEqual(st["movers"][0]["length_m"], 260, delta=0.2)
         self.assertEqual(set(st["tracks"]), {"near"})
+
+
+def span_on_white(w=500, h=200):
+    """A bridge span as Codex is asked to draw it: a truss above a deck, two piers in a river, white all round."""
+    im = Image.new("RGB", (w, h), (255, 255, 255))
+    d = ImageDraw.Draw(im)
+    d.rectangle((0, 160, w, h), fill=(120, 90, 60))                      # the river, across the whole bottom
+    for x in (20, w - 40):
+        d.rectangle((x, 110, x + 20, 160), fill=(150, 150, 150))          # the piers
+    d.rectangle((0, 100, w, 110), fill=(70, 75, 80))                      # the deck
+    for k in range(0, w, 50):                                             # the truss
+        d.line((k, 100, k + 25, 30), fill=(70, 75, 80), width=5)
+        d.line((k + 25, 30, k + 50, 100), fill=(70, 75, 80), width=5)
+    d.rectangle((10, 26, w - 10, 34), fill=(70, 75, 80))                  # the top chord
+    return im
+
+
+class Fixture(unittest.TestCase):
+    def test_the_deck_is_found_above_the_piers_and_the_span_repeats_to_length(self):
+        sprite = manch.cut(span_on_white(), shut_in=1.0)
+        top = 200 - sprite.height                                          # the cut drops the white above the truss
+        self.assertLess(abs(manch.deck_row(sprite) * sprite.height + top - 100), 3)
+        strip = manch.fixture_strip(span_on_white(), 400)
+        self.assertEqual(strip["spans"], 8)                                # 400 m of 50 m spans
+        self.assertTrue(strip["img"].startswith("data:image/png;base64,"))
+        self.assertGreater(strip["h_m"], 10)
 
 
 class Scene(unittest.TestCase):

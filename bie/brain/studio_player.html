@@ -1328,14 +1328,19 @@ function stageBuild(s){const st=s.stage,c=el('canvas','mstage');$('world').appen
   if(st.anchor&&MS.starts[st.anchor.line|0]!=null){const d=(+st.anchor.t||0)-MS.starts[st.anchor.line|0];MS.starts=MS.starts.map(x=>x+d);MS.end+=d;MS.line0=MS.starts[0];}
   MS.cams=msTimes(st.cams);MS.views=msTimes(st.views);MS.cards=msTimes(st.cards);
   const my=MS,load=(k,u)=>{const m=new Image();m.onload=()=>{if(k==='plate'&&MS===my)my.bands=msBands(msSeam(m));};m.src=u||'';my.img[k]=m;};
-  load('plate',st.plate);(st.movers||[]).forEach(m=>load(m.id,m.img));}
+  load('plate',st.plate);(st.movers||[]).forEach(m=>load(m.id,m.img));(st.fixtures||[]).forEach(f=>load('fx:'+f.naam,f.img));}
 function stageLine(k){if(!MS)return;MS.line0=MS.starts[k]!=null?MS.starts[k]:MS.line0;MS.start=performance.now();MS.held=null;}
 function stageTime(now){if(!MS)return 0;if(!playing){if(MS.held==null)MS.held=MS.line0+(now-MS.start)/1000;return MS.held;}
   if(MS.held!=null){MS.line0=MS.held;MS.start=now;MS.held=null;}return MS.line0+(now-MS.start)/1000;}
 // a ground camera (mode "ground"; a watcher standing by the track) stands where the movers will be in the middle of its
 // stretch, so they cross the frame while its lines are spoken; each later ground camera is a cut to a new place along
 function msGround(k,cs){const c=cs[k],t0=c.t,t1=k+1<cs.length?cs[k+1].t:MS.end,mid=(t0+t1)/2,ids=c.movers||(MS.st.movers||[]).map(m=>m.id);
-  if(c._c==null){const L=id=>((MS.st.movers||[]).find(m=>m.id===id)||{}).length_m||0;c._c=ids.reduce((a,id)=>a+msX(id,mid)-Math.min(L(id),+c.w||120)/2,0)/Math.max(1,ids.length);}return c._c;}
+  // a long mover is looked at by the end its line speaks of (look: "front", its engine; "tail", its last coach)
+  if(c._c==null){const L=id=>((MS.st.movers||[]).find(m=>m.id===id)||{}).length_m||0,w=+c.w||120;
+    c._c=ids.reduce((a,id)=>a+(c.look==='front'?msX(id,mid)-w*.15:c.look==='tail'?msX(id,mid)-L(id)+w*.15:msX(id,mid)-Math.min(L(id),w)/2),0)/Math.max(1,ids.length);}return c._c;}
+// a fixed thing (a bridge from 0 to 400 m) stands at its own place on its track, its deck on the track's line
+function msFixture(X,f,cam){const im=MS.img['fx:'+f.naam];if(!im||!im.naturalWidth)return;const s=f.lane==='far'?(+MS.st.far_scale||.86):1,pxm=MSW/cam.w*s;
+  const x0=MSW/2+(f.x0-cam.c)*MSW/cam.w,w=(f.x1-f.x0)*pxm,h=f.h_m*pxm,y=(MS.st.tracks||{})[f.lane]*MSH;if(x0>MSW+20||x0+w<-20)return;X.drawImage(im,x0,y-f.deck*h,w,h);}
 function msCam(t){const cs=MS.cams.length?MS.cams:[{t:0,mode:'fixed',c:0,w:120}];let k=Math.max(0,msAt(cs,t));
   const one=(c,i)=>({c:c.mode==='follow'?msX(c.mover,t)+(+c.offset||0):c.mode==='ground'?msGround(i,cs):+c.c||0,w:+c.w||120,ride:c.mode==='follow'?c.mover:null});
   const now=one(cs[k],k),ch=+cs[k].ease||0;if(!k||!ch||t>=cs[k].t+ch)return now;
@@ -1377,6 +1382,7 @@ function stageStep(now){if(!MS||!MS.c.isConnected)return;const W=$('world'),r=Ma
   if(!w||!h)return;const C=MS.c;if(C.width!==w||C.height!==h){C.width=w;C.height=h;}const X=C.getContext('2d');X.setTransform(1,0,0,1,0,0);X.clearRect(0,0,w,h);
   X.setTransform(w/MSW,0,0,h/MSH,0,0);const t=stageTime(now),cam=msCam(t),pxm=MSW/cam.w,st=MS.st;
   if(MS.bands){const tw=MS.bands[0].c.width;for(const b of MS.bands){let off=((cam.c-(+st.plate_c||0))*pxm*b.speed)%tw;if(off<0)off+=tw;for(let x=-off-tw;x<MSW+tw;x+=tw)X.drawImage(b.c,Math.round(x),b.y0);}}
+  for(const f of st.fixtures||[])msFixture(X,f,cam);
   const boxes={};for(const m of [...(st.movers||[])].sort((a,b)=>a.lane==='far'?-1:1))boxes[m.id]=msTrain(X,m,msX(m.id,t),cam,msV(m.id,t));
   msLine(X,cam);
   // velocities as the one who watches sees them: from the ground, or from the mover the camera rides

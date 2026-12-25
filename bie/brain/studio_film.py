@@ -795,6 +795,13 @@ def manch_problems(scene: dict, lines: int) -> list:
         for e in scene.get(field) or []:
             if not isinstance(e.get("line"), int) or not 0 <= e["line"] < max(1, lines):
                 out.append(f"manch: a {field[:-1]} is keyed to line {e.get('line')!r}, not a line of the shot")
+    for f in scene.get("fixtures") or []:
+        try:
+            ok = bool(str(f.get("img") or "").strip()) and float(f["x"][0]) < float(f["x"][1])
+        except (KeyError, IndexError, TypeError, ValueError):
+            ok = False
+        if not ok:
+            out.append(f"manch: the fixed thing {f.get('naam')!r} needs its picture and x as [from, to]")
     anchor = scene.get("anchor") or {}
     if anchor and not (isinstance(anchor.get("line"), int) and 0 <= anchor["line"] < max(1, lines)):
         out.append(f"manch: the anchor is keyed to line {anchor.get('line')!r}, not a line of the shot")

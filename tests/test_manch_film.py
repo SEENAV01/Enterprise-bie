@@ -72,7 +72,7 @@ class Planned(unittest.TestCase):
         from bie.brain import manch
         question, script = two_one()
         plan = manch.plan(question, script, "Physics Class 11")
-        same, back = plan["scenes"]
+        same, back, bridge = plan["scenes"]
         self.assertEqual((same["cheez"], back["cheez"]), (["apni", "bagal"], ["apni", "ulti"]))
         text = [x["roman"] for x in question["teacher_lines"]]
         self.assertEqual(text[same["lines"][0]], SAYS[0])
@@ -80,7 +80,12 @@ class Planned(unittest.TestCase):
         self.assertTrue(text[back["lines"][0]].startswith("Ab wahi train"))
         self.assertEqual(text[back["anchor"][0]], "Yaani woh peeche bhaagti dikhti hai.")   # t = 26 on "line 9"
         self.assertEqual([f["lines"] for f in same["facts"]], [[same["lines"][5]]])        # "80 − 100 = −20"
-        self.assertEqual(plan["waiting"][0]["jagah"], "pul")                               # no bridge plate yet
+        self.assertEqual(bridge["sthir"], [{"naam": "pul", "x": [0.0, 400.0]}])               # the bridge, 0 to 400 m
+        self.assertEqual([p["id"] for p in manch.pictures({"scenes": [bridge]})],
+                         ["plate-rail2", "pul-span", "engine-red", "coach-red"])
+        from unittest import mock
+        with mock.patch.dict(manch.JAGAH_FIXTURES, {"pul": {}}):                            # a place not drawn yet waits
+            self.assertEqual(manch.plan(question, script, "Physics")["waiting"][0]["jagah"], "pul")
         self.assertEqual(manch.plan(question, script, "Biology"), {})
 
     def test_the_lines_move_to_the_scenes_world_and_keep_where_they_are_seen_from(self):

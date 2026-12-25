@@ -33,6 +33,23 @@ PLATES = {
               "empty: no train, no people, no animals. " + NO_TEXT),
 }
 
+# the plate each place is drawn on, and the picture of each fixed thing a place has (a bridge is the farmland's track with
+# the bridge's own spans standing from its start to its end)
+JAGAH_PLATE = {"rail2": "rail2", "pul": "rail2"}
+JAGAH_FIXTURES = {"pul": {"pul": "pul-span"}}
+SPAN_M = 50.0                    # the length of the one span a fixture's picture shows (asked so in its prompt)
+
+# fixed things that stand on the line of x at their own place (a bridge from 0 to 400 m): drawn alone, cut, and repeated
+# span by span to their length, so the place they stand is the model's, not the picture's
+FIXTURES = {
+    "pul-span": ("Photorealistic side elevation of ONE span of a steel through-truss railway bridge in India, grey steel, "
+                 "seen exactly from the side and perfectly level, the span about 50 metres long filling the width of the "
+                 "picture: the straight track deck along the bottom chord, the triangular truss above it, two concrete "
+                 "piers under its two ends standing in a calm brown river, the water surface running straight across the "
+                 "whole bottom of the picture. Everything above and beside the bridge is plain pure white: no sky, no "
+                 "banks, no trees, no train, no people. " + NO_TEXT),
+}
+
 # the things that move, each alone on white, side view, facing right, so code can cut it and join copies end to end
 MOVERS = {
     "engine-red": ("Photorealistic side elevation of a modern Indian electric locomotive painted red with a cream band, "
@@ -66,19 +83,47 @@ def prompts(ids) -> dict:
     """A bie.image-prompts/1 file for the plates and movers named (ids "plate-rail2", "engine-red", ...)."""
     out = []
     for i in ids:
-        text = PLATES[i[len("plate-"):]] if i.startswith("plate-") else MOVERS[i]
+        text = PLATES[i[len("plate-"):]] if i.startswith("plate-") else FIXTURES.get(i) or MOVERS[i]
         out.append({"id": i, "prompt": text})
     return {"schema": "bie.image-prompts/1", "version": "2026-12-25.manch", "prompts": out}
 
 
 # ---- cutting a mover from its plain ground ------------------------------------------------------------------------------
-def cut(image, box=None, tol: float = 28.0, feather: float = 1.2, strict: float = 6.0):
+def _label(mask):
+    """The 4-connected regions of a mask as (labels, count), like scipy.ndimage.label. Without scipy (the canonical
+    gate's machine has none, 26 December 2026) each region is filled from its first pixel by Pillow's flood fill, which
+    runs in C (a first try, letting each pixel take its neighbours' smallest label until none changed, took 43 s on one
+    Codex engine picture)."""
+    import numpy as np
+    try:
+        from scipy import ndimage
+        return ndimage.label(mask)
+    except ImportError:
+        pass
+    from PIL import Image, ImageDraw
+    h, w = mask.shape
+    out = np.zeros((h, w), np.int32)
+    left = mask.copy()
+    count = 0
+    canvas = Image.fromarray(np.where(mask, 255, 0).astype(np.uint8), "L").copy()   # a copy: a fill on the array's own
+    # image changes nothing (Pillow 13)
+    while left.any():
+        y, x = divmod(int(np.argmax(left)), w)
+        ImageDraw.floodfill(canvas, (x, y), 128, thresh=0)      # this region only: 255 joined to (x, y) becomes 128
+        got = np.asarray(canvas) == 128
+        count += 1
+        out[got] = count
+        left &= ~got
+        canvas.paste(0, mask=Image.fromarray((got * 255).astype(np.uint8), "L"))
+    return out, count
+
+
+def cut(image, box=None, tol: float = 28.0, feather: float = 1.2, strict: float = 6.0, shut_in: float = 0.03):
     """The mover alone, as RGBA: the ground is the colour of the picture's border (white, or a studio grey), and every
     pixel near that colour and joined to the border becomes clear; the edge is softened by ``feather`` pixels. ``box``
     (left, top, right, bottom) crops first. A thing's own white parts (a window, a band) stay, being shut in by it."""
     import numpy as np
     from PIL import Image, ImageFilter
-    from scipy import ndimage
     im = (Image.open(image) if not hasattr(image, "convert") else image).convert("RGB")
     if box:
         im = im.crop(tuple(int(v) for v in box))
@@ -86,16 +131,16 @@ def cut(image, box=None, tol: float = 28.0, feather: float = 1.2, strict: float 
     border = np.concatenate([a[0], a[-1], a[:, 0], a[:, -1]])
     ground = np.median(border, axis=0)
     near = np.sqrt(((a - ground) ** 2).sum(axis=2)) < tol
-    labels, _ = ndimage.label(near)
+    labels, _ = _label(near)
     edge = set(np.unique(np.concatenate([labels[0], labels[-1], labels[:, 0], labels[:, -1]]))) - {0}
     clear = np.isin(labels, list(edge))
     # the ground shut in by the thing (inside a pantograph's frame, between two struts) is the ground's own colour
     # almost exactly; a thing's own pale parts (a cream band, a lit window) are not
     exact = np.sqrt(((a - ground) ** 2).sum(axis=2)) < strict
-    small, count = ndimage.label(exact & ~clear)
+    small, count = _label(exact & ~clear)
     if count:
-        sizes = ndimage.sum(np.ones_like(small), small, index=range(1, count + 1))
-        tiny = [k + 1 for k, s in enumerate(sizes) if s < 0.03 * small.size]
+        sizes = np.bincount(small.ravel(), minlength=count + 1)[1:]
+        tiny = [k + 1 for k, s in enumerate(sizes) if s < shut_in * small.size]   # a bridge's arches: shut_in 1
         clear |= np.isin(small, tiny)
     alpha = Image.fromarray(np.where(clear, 0, 255).astype(np.uint8), "L")
     if feather:
@@ -239,6 +284,42 @@ def _uri(img, kind: str = "PNG", quality: int = 86) -> str:
     return f"data:image/{kind.lower()};base64," + base64.b64encode(buf.getvalue()).decode()
 
 
+def deck_row(sprite) -> float:
+    """Where a bridge span's deck is, as a fraction of its picture's height: from the bottom up, past the water (rows
+    nearly all solid), past the piers (rows solid only in places), the next nearly solid band is the deck; its top is
+    where the rails lie. With no water below, the lowest nearly solid band."""
+    import numpy as np
+    a = np.asarray(sprite.convert("RGBA"))[:, :, 3] > 128
+    full = a.mean(axis=1) >= 0.9
+    h = len(full)
+    y = h - 1
+    if full[y]:
+        while y >= 0 and full[y]:
+            y -= 1                                       # the water
+        while y >= 0 and not full[y]:
+            y -= 1                                       # the piers
+    else:
+        while y >= 0 and not full[y]:
+            y -= 1
+    while y > 0 and full[y - 1]:
+        y -= 1                                           # up to the deck's top
+    return round(max(0, y) / max(1, h), 4)
+
+
+def fixture_strip(picture, length_m: float) -> dict:
+    """A fixed thing's strip for the stage: its one span cut from the ground and repeated to ``length_m`` (each copy the
+    same whole number of spans' share of the length), the deck's row, and the strip's height in metres."""
+    from PIL import Image
+    span = cut(picture, shut_in=1.0)              # the white under the deck, shut in by the piers and the river, is ground
+    copies = max(1, round(length_m / SPAN_M))
+    each = length_m / copies
+    one = to_length(span, each, PX_PER_M)
+    strip = Image.new("RGBA", (one.width * copies, one.height), (0, 0, 0, 0))
+    for k in range(copies):
+        strip.alpha_composite(one, (k * one.width, 0))
+    return {"img": _uri(strip), "deck": deck_row(span), "h_m": one.height / PX_PER_M, "spans": copies}
+
+
 def default_layers(lines: dict) -> list:
     """The plate's bands from its wheel lines: sky and far fields slide at a quarter of the track's speed, the tracks at
     the movers' own scale, the crop in front a third faster (a riding camera sees near things fly and far things creep)."""
@@ -276,10 +357,14 @@ def stage(scene: dict, pictures: dict, model: dict | None = None) -> dict:
             strip = to_length(engine, length, PX_PER_M)
         out.append({"id": m["id"], "img": _uri(strip), "lane": m.get("lane", "near"), "length_m": strip.width / PX_PER_M,
                     "naam": m.get("naam") or m["id"], "colour": m.get("colour") or COLOURS[n % len(COLOURS)]})
+    fixtures = []
+    for f in scene.get("fixtures") or []:
+        fixtures.append(dict(fixture_strip(Image.open(pictures[f["img"]]), float(f["x"][1]) - float(f["x"][0])),
+                             naam=f.get("naam") or "", x0=float(f["x"][0]), x1=float(f["x"][1]), lane=f.get("lane", "near")))
     width = round(plate.width * 720 / plate.height)
     return {"plate": _uri(plate.resize((width, 720)), "JPEG"), "tracks": lines,
             "layers": scene.get("layers") or default_layers(lines), "far_scale": float(scene.get("far_scale") or 0.85),
-            "plate_c": float(scene.get("plate_c") or 0), "movers": out,
+            "plate_c": float(scene.get("plate_c") or 0), "movers": out, "fixtures": fixtures,
             "gati": {m["id"]: pieces(model, m["cheez"]) for m in movers}, "from": float(scene.get("from") or 0),
             "cams": list(scene.get("cams") or []), "views": list(scene.get("views") or []),
             "cards": list(scene.get("cards") or []), "marks": dict(scene.get("marks") or {}), "laid": laid,
@@ -294,6 +379,8 @@ TRAIN_LOOKS = (("engine-red", "coach-red", "#c62828"), ("cab-yellow", "car-yello
 COMMON = {"disha", "mein", "train", "ghanta", "wahi", "kilometre", "metre", "second", "lambi", "chalti", "chalta", "wali",
           "wala", "aati", "jaati", "hota", "hoti", "par"}
 WORLD = "Manch: "                    # the chhaya world a scene's lines are moved to, so code's shots follow the scenes
+TAIL = re.compile(r"(?i)aakhri dibb|pichhl\w* (?:sir|dibb)|peeche ka sira|last coach")
+FRONT = re.compile(r"(?i)\bengine\b|aagl\w* sira|aage ka sira")
 RIDE = re.compile(r"(?i)khidki|andar|train se|apni train|aapki train|seat|dibb|saath chalt\w* camera|camera\W+(?:\w+\W+){0,3}saath")
 GROUND = re.compile(r"(?i)kisaan|khet|zameen|platform|station|patri ka|do patri|kinare")
 
@@ -330,7 +417,8 @@ def plan(question: dict, script: dict, course: str = "") -> dict:
             lines = sorted(i for i, where in at.items() if where in shown)
             if not lines:
                 continue
-            if d.get("jagah") not in PLATES:
+            missing = [s.get("naam") for s in d.get("sthir") or [] if s.get("naam") not in JAGAH_FIXTURES.get(d.get("jagah"), {})]
+            if d.get("jagah") not in JAGAH_PLATE or missing:
                 waiting.append({"naam": d.get("naam"), "jagah": d.get("jagah"), "lines": lines})
                 continue
             anchor = None
@@ -343,7 +431,8 @@ def plan(question: dict, script: dict, course: str = "") -> dict:
                      for f in model.get("likha") or [] if set(gati.kahan_lines(f.get("kahan"))) & shown]
             scenes.append({"id": f"{name}#{k}", "naam": str(d.get("naam") or f"drishya {k + 1}"), "model": name,
                            "cheez": list(d.get("cheez") or []), "jagah": d["jagah"], "lines": lines, "anchor": anchor,
-                           "facts": [f for f in facts if f["lines"]]})
+                           "facts": [f for f in facts if f["lines"]],
+                           "sthir": [{"naam": s["naam"], "x": [float(gati.num(v)) for v in s["x"]]} for s in d.get("sthir") or []]})
     return {"scenes": scenes, "waiting": waiting} if scenes or waiting else {}
 
 
@@ -378,7 +467,8 @@ def pictures(the_plan: dict) -> list:
     """The pictures a plan's scenes need, as the film run asks Codex for them: [{"id", "prompt"}]."""
     ids = []
     for scene in the_plan.get("scenes") or []:
-        ids.append("plate-" + scene["jagah"])
+        ids.append("plate-" + JAGAH_PLATE[scene["jagah"]])
+        ids += [JAGAH_FIXTURES[scene["jagah"]][s["naam"]] for s in scene.get("sthir") or []]
         for n, _ in enumerate(scene["cheez"][:len(TRAIN_LOOKS)]):
             ids += list(TRAIN_LOOKS[n][:2])
     return prompts(list(dict.fromkeys(ids)))["prompts"]
@@ -391,8 +481,20 @@ def _short(naam: str) -> str:
 
 
 def _card(fact: dict) -> str:
-    inside = re.findall(r"\(([^()]*[0-9][^()]*)\)", str(fact.get("kya") or ""))
-    return (inside[-1] if inside else str(fact.get("kya") or "")).strip()[:70]
+    """A checked fact as a card: its own working when the fact writes one ("80 − 100 = −20 km per ghanta"), else what it
+    is and its value ("engine pul ke us paar pahunchta hai: 20 s")."""
+    from .saancha import gati
+    kya = str(fact.get("kya") or "")
+    inside = [x for x in re.findall(r"\(([^()]*[0-9][^()]*)\)", kya) if "=" in x]
+    if inside:
+        return inside[-1].strip()[:70]
+    try:
+        value = float(gati.num(fact.get("kitna")))
+        shown = (f"{value:.2f}".rstrip("0").rstrip(".") or "0").replace("-", "−")
+    except (TypeError, ValueError, ZeroDivisionError):
+        shown = str(fact.get("kitna") or "")
+    plain = re.sub(r"\s*\([^()]*\)", "", kya).strip()
+    return f"{plain}: {shown} {fact.get('ikai') or ''}".strip()[:80]
 
 
 PICTURE_FIELDS = ("pins", "arrows", "moves", "acts", "focus", "sketch", "unsketch", "words", "reacts", "cycles", "grows",
@@ -428,6 +530,8 @@ def apply(film: dict, the_plan: dict) -> dict:
                            "naam": str((things.get(c) or {}).get("chhota") or _short((things.get(c) or {}).get("naam") or c)),
                            "colour": colour})
         rider = movers[0]["id"]
+        longest = max([float(gati.lambai(model, m["id"])) for m in movers] or [0])
+        wide = 120 if longest <= 300 else 220             # a 600 m train needs a wider look than a 260 m one
         cams, views, cards, last = [], [], [], None
         # the words only one mover's name has (four letters or more): a line that says them looks at that mover
         words = {m["id"]: set(re.findall(r"\w{4,}", _norm((things.get(m["id"]) or {}).get("naam")))) - COMMON for m in movers}
@@ -445,11 +549,14 @@ def apply(film: dict, the_plan: dict) -> dict:
             named = [m["id"] for m in movers if own[m["id"]] & said] or watched
             # a ground camera is a new place along the track on every line (the movers cross it while the line is
             # spoken); a riding camera stays on until the line is seen from elsewhere
+            # a long mover is looked at by the end the line speaks of: its last coach, or its engine
+            end = "tail" if TAIL.search(said_text) else "front" if FRONT.search(said_text) else ""
             if mode == "ground":
-                cams.append(dict({"line": k, "mode": "ground", "w": 120}, **({"movers": named} if named else {})))
+                cams.append(dict({"line": k, "mode": "ground", "w": wide}, **({"movers": named} if named else {}),
+                                 **({"look": end} if end and longest > 300 else {})))
                 watched = named
             elif last != "follow":
-                cams.append({"line": k, "mode": "follow", "mover": rider, "offset": -40, "w": 120, "ease": 1.2})
+                cams.append({"line": k, "mode": "follow", "mover": rider, "offset": -40, "w": wide, "ease": 1.2})
             text = ("Kisaan ki nazar se" if re.search(r"(?i)kisaan", seen + " " + said_text) else "Zameen se") \
                 if mode == "ground" else movers[0]["naam"].capitalize() + " se"
             if not views or views[-1]["text"] != text:
@@ -459,7 +566,11 @@ def apply(film: dict, the_plan: dict) -> dict:
             here = [i - first_line for i in fact["lines"] if first_line <= i < line_no]
             if here:
                 best = max(here, key=lambda k: len(re.findall(r"\d", str(sentences[k].get("roman") or ""))))
-                cards.append({"line": best, "text": _card(fact), "x": 0.4, "y": 0.24})
+                same = next((c for c in cards if c["line"] == best), None)
+                if same:                                   # two checked numbers on one line share its card
+                    same["text"] = (same["text"] + " · " + _card(fact))[:110]
+                else:
+                    cards.append({"line": best, "text": _card(fact), "x": 0.4, "y": 0.24})
         rules = the_plan.get("sutra") or {}               # a rule the chhaya writes on a line, where no number card is
         for k in range(len(sentences)):
             rule = rules.get(str(first_line + k))
@@ -468,7 +579,9 @@ def apply(film: dict, the_plan: dict) -> dict:
         cards.sort(key=lambda c: c["line"])
         for a, b in zip(cards, cards[1:]):               # one card at a time: each stays until the next comes
             a["until"] = b["line"]
-        scene_form = {"gati": scene["model"], "plate": "plate-" + scene["jagah"], "from": 0, "movers": movers,
+        scene_form = {"gati": scene["model"], "plate": "plate-" + JAGAH_PLATE[scene["jagah"]], "from": 0, "movers": movers,
+                      "fixtures": [{"naam": s["naam"], "img": JAGAH_FIXTURES[scene["jagah"]][s["naam"]], "x": s["x"],
+                                    "lane": "near"} for s in scene.get("sthir") or []],
                       "cams": cams, "views": views, "cards": cards,
                       "marks": {"number_line": {"y": 0.78, "zero": 0, "step": 20, "label": "0"}, "clock": True,
                                 "graph": {"title": "x–t graph (gati model se)"}}}
