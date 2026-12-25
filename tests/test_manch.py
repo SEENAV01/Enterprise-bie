@@ -86,6 +86,60 @@ class Plate(unittest.TestCase):
         self.assertEqual(two.getpixel((10, int(0.8 * 450))), plate.getpixel((10, int(0.8 * 450))))
 
 
+class Tracks(unittest.TestCase):
+    def test_two_rails_close_together_are_one_track_and_a_far_one_is_laid(self):
+        plate = field_with_track()
+        self.assertEqual(len(manch.tracks(plate)), 1)
+        two, lines, info = manch.lay_tracks(plate, 2)
+        self.assertTrue(info["laid_far"])
+        self.assertEqual(len(manch.tracks(two)), 2)
+        self.assertLess(abs(lines["near"] - 0.551), 0.01)                     # the wheels on the nearer rail
+        self.assertLess(lines["far"], lines["near"] - 0.02)
+        one, lines1, info1 = manch.lay_tracks(plate, 1)                         # one lane: nothing laid
+        self.assertFalse(info1["laid_far"])
+        self.assertEqual(set(lines1), {"near"})
+
+
+def pictures_in(base: Path) -> dict:
+    field_with_track(1672, 941).save(base / "plate.png")
+    coach_on().save(base / "coach.png")
+    coach_on(size=(200, 64)).save(base / "engine.png")
+    coach_on(ground=(250, 250, 250), size=(180, 70)).save(base / "car.png")
+    return {"plate": base / "plate.png", "coach": base / "coach.png", "engine": base / "engine.png", "car": base / "car.png"}
+
+
+SCENE = {"gati": "keph102_2_1", "plate": "plate", "from": 0,
+         "movers": [{"id": "bagal", "cheez": "bagal", "lane": "far", "engine": "engine", "coach": "coach", "naam": "doosri"},
+                    {"id": "apni", "cheez": "apni", "lane": "near", "engine": "engine", "coach": "coach", "naam": "aapki"}],
+         "cams": [{"line": 0, "mode": "ground", "w": 115}, {"line": 1, "mode": "follow", "mover": "apni", "offset": -70, "w": 115}],
+         "views": [{"line": 0, "text": "Kisaan ki nazar se"}], "cards": [{"line": 1, "text": "80 − 100 = −20 km/h"}],
+         "marks": {"number_line": {"y": 0.78, "zero": 60}, "clock": True, "graph": {"x_min": 0, "x_max": 460}}}
+
+
+class Stage(unittest.TestCase):
+    def test_the_stage_carries_the_plate_the_movers_and_the_models_motion(self):
+        from bie.brain.saancha import gati
+        with tempfile.TemporaryDirectory() as d:
+            st = manch.stage(SCENE, pictures_in(Path(d)))
+        self.assertTrue(st["plate"].startswith("data:image/jpeg;base64,"))
+        self.assertEqual(set(st["tracks"]), {"near", "far"})
+        self.assertEqual([m["id"] for m in st["movers"]], ["bagal", "apni"])
+        apni = next(m for m in st["movers"] if m["id"] == "apni")
+        self.assertLess(abs(apni["length_m"] - 260), 23.6)                       # the model's own length, within a coach
+        model = gati.lao("keph102_2_1")
+        t0, t1, c = st["gati"]["apni"][0]
+        self.assertAlmostEqual(sum(ci * 7 ** i for i, ci in enumerate(c)), float(gati.x(model, "apni", 7)))
+        self.assertEqual(st["layers"][0]["speed"], 0.25)
+        self.assertEqual(st["cams"][1]["mode"], "follow")
+
+    def test_one_picture_is_a_whole_mover(self):
+        scene = dict(SCENE, movers=[{"id": "apni", "cheez": "apni", "engine": "car"}])
+        with tempfile.TemporaryDirectory() as d:
+            st = manch.stage(scene, pictures_in(Path(d)))
+        self.assertAlmostEqual(st["movers"][0]["length_m"], 260, delta=0.2)
+        self.assertEqual(set(st["tracks"]), {"near"})
+
+
 class Scene(unittest.TestCase):
     def test_every_frame_comes_from_the_gati_model(self):
         import film_manch

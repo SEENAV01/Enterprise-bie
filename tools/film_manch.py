@@ -69,8 +69,10 @@ def build(scene: dict, base: Path, out: Path, fps: int) -> dict:
 def render(out: Path, spec: dict, fps: int) -> int:
     """Every frame drawn at its own time in a headless browser (so the result does not depend on the machine's speed)."""
     from playwright.sync_api import sync_playwright
-    handler = functools.partial(http.server.SimpleHTTPRequestHandler, directory=str(out))
-    handler.log_message = lambda *a, **k: None
+    class Quiet(http.server.SimpleHTTPRequestHandler):
+        def log_message(self, *args):                   # no line per request
+            pass
+    handler = functools.partial(Quiet, directory=str(out))
     server = http.server.ThreadingHTTPServer(("127.0.0.1", 0), handler)
     threading.Thread(target=server.serve_forever, daemon=True).start()
     frames = out / "frames"
@@ -86,6 +88,7 @@ def render(out: Path, spec: dict, fps: int) -> int:
             page.locator("canvas").screenshot(path=str(frames / f"f{i:04d}.png"))
         browser.close()
     server.shutdown()
+    server.server_close()
     return n + 1
 
 

@@ -125,27 +125,68 @@ def train(engine, coach, length_m: float, px_per_m: float, engine_m: float = 20.
     return out
 
 
-def rails(plate, top: float = 0.35, bottom: float = 0.97, keep: int = 4) -> list:
-    """The rows (fractions of the height, top first) where a rail runs straight across the whole plate: a rail is an
-    edge across every column, so the row's median vertical change is high, while a field's edges come and go. The
-    strongest ``keep`` rows at least 1 % of the height apart are returned; a mover's wheels stand on the one above its
-    track's ballast. Used to set a plate's ``tracks`` when Codex did not put them where it was asked."""
+def rails(plate, top: float = 0.3, bottom: float = 0.97, keep: int = 4) -> list:
+    """The rows (fractions of the height, top first) where a rail runs across the whole plate. A rail is a thin dark line
+    on lighter ballast, so in nearly every column its row is darker than the rows a few pixels above and below it; the
+    score is the median over the columns of that difference (two thicknesses tried), and the strongest ``keep`` rows at
+    least 0.6 % of the height apart, each at least 40 % of the best, are returned. (The first try, the median vertical
+    change of a row, also took the ballast's stones for rails: plate manch-k6-d, 26 December 2026.)"""
     import numpy as np
     from PIL import Image
     im = (Image.open(plate) if not hasattr(plate, "convert") else plate).convert("L")
     a = np.asarray(im).astype(np.float32)
     h = a.shape[0]
-    g = np.abs(a[2:] - a[:-2])
-    score = np.median(g, axis=1)
-    lo, hi = int(top * h), int(bottom * h) - 2
+    score = np.zeros(h, np.float32)
+    for d in (3, 5):
+        s = np.median(np.minimum(a[:-2 * d], a[2 * d:]) - a[d:-d], axis=1)
+        score[d:h - d] = np.maximum(score[d:h - d], s)
+    lo, hi = int(top * h), int(bottom * h)
     rows = sorted(range(lo, hi), key=lambda y: -score[y])
+    best = float(score[rows[0]]) if rows else 0.0
     out = []
     for y in rows:
-        if all(abs(y - o) > 0.01 * h for o in out):
+        if best <= 0 or score[y] < 0.4 * best:
+            break
+        if all(abs(y - o) > 0.006 * h for o in out):
             out.append(y)
         if len(out) == keep:
             break
     return sorted(round((y + 1) / h, 4) for y in out)
+
+
+def tracks(plate) -> list:
+    """The plate's tracks, nearest first, as (upper rail, lower rail) fractions: two rails less than 3 % of the height
+    apart are one track; a mover's wheels stand on its track's lower (nearer) rail."""
+    found, out = rails(plate, keep=8), []
+    while len(found) >= 2:
+        low = found.pop()
+        if low - found[-1] < 0.03:
+            out.append((found.pop(), low))
+    return out
+
+
+def lay_tracks(plate, lanes: int = 2, scale: float = 0.85) -> tuple:
+    """The plate with as many tracks as the scene has lanes, and each lane's wheel line: {"near": y, "far": y}. Codex
+    drew one track where two were asked (jobs manch-k6-c and -d, 25 December 2026); then the far one is laid from the
+    plate's own track (``add_track``), just behind it with a strip of field between."""
+    from PIL import Image
+    im = (Image.open(plate) if not hasattr(plate, "convert") else plate).convert("RGB")
+    found = tracks(im)
+    if not found:
+        raise ValueError("no track found on the plate")
+    near = found[0]
+    laid = False
+    if lanes > 1 and len(found) < 2:
+        gauge = near[1] - near[0]
+        band = (near[0] - 0.4 * gauge, near[1] + 3.0 * gauge)           # the rails and the ballast below them
+        to_top = band[0] - (band[1] - band[0]) * scale
+        im = add_track(im, band, to_top, scale, feather=0.006)
+        found = tracks(im)
+        laid = True
+    lines = {"near": round(found[0][1] + 0.001, 4)}
+    if lanes > 1 and len(found) > 1:
+        lines["far"] = round(found[1][1] + 0.001, 4)
+    return im, lines, {"tracks_found": len(found), "laid_far": laid}
 
 
 def add_track(plate, band: tuple, to_top: float, scale: float = 0.86, feather: float = 0.02):
@@ -169,3 +210,65 @@ def add_track(plate, band: tuple, to_top: float, scale: float = 0.86, feather: f
     out = im.copy()
     out.paste(row, (0, int(to_top * h)), Image.fromarray(alpha, "L"))
     return out
+
+
+# ---- the stage a film shot carries (studio_film visual type "manch"; the player draws it live) ------------------------
+PX_PER_M = 10.0          # a mover's strip in the film page: 260 m of train is 2600 px wide, sharp at 1280 px for 115 m
+COLOURS = ("#c62828", "#b07d00", "#1565c0", "#2e7d32", "#6a1b9a")
+
+
+def _uri(img, kind: str = "PNG", quality: int = 86) -> str:
+    import base64
+    import io
+    buf = io.BytesIO()
+    if kind == "JPEG":
+        img.convert("RGB").save(buf, "JPEG", quality=quality, optimize=True)
+    else:
+        img.save(buf, "PNG", optimize=True)
+    return f"data:image/{kind.lower()};base64," + base64.b64encode(buf.getvalue()).decode()
+
+
+def default_layers(lines: dict) -> list:
+    """The plate's bands from its wheel lines: sky and far fields slide at a quarter of the track's speed, the tracks at
+    the movers' own scale, the crop in front a third faster (a riding camera sees near things fly and far things creep)."""
+    top = min(lines.values()) - 0.06
+    bottom = max(lines.values()) + 0.07
+    return [{"top": 0, "bottom": round(top, 3), "speed": 0.25}, {"top": round(top, 3), "bottom": round(bottom, 3), "speed": 1},
+            {"top": round(bottom, 3), "bottom": 1, "speed": 1.3}]
+
+
+def pieces(model: dict, cheez: str) -> list:
+    """One thing's motion as the player reads it: [t0, t1, [c0, c1, c2 ...]] with x = c0 + c1 t + c2 t² ... (floats)."""
+    from .saancha import gati
+    return [[float(t0), float(t1), [float(c) for c in poly]] for t0, t1, poly, _ in gati.tukde(model, cheez)]
+
+
+def stage(scene: dict, pictures: dict, model: dict | None = None) -> dict:
+    """The player's stage for a manch shot (``s.stage`` in studio_player.html) from the shot's ``visual.manch`` and the
+    drawn pictures ({picture id: path}): the plate with its tracks laid (``lay_tracks``) as a JPEG, each mover cut from
+    its ground and put together to the model's own length, each mover's motion as polynomial pieces from the gati model,
+    and the camera, the watcher's views, the cards and the marks as the scene gives them (each keyed to its line)."""
+    from PIL import Image
+    from .saancha import gati
+    model = model or gati.lao(scene["gati"])
+    movers = scene.get("movers") or []
+    lanes = len({m.get("lane", "near") for m in movers}) or 1
+    plate, lines, laid = lay_tracks(Image.open(pictures[scene["plate"]]), lanes)
+    out = []
+    for n, m in enumerate(movers):
+        engine = cut(Image.open(pictures[m["engine"]]))
+        length = float(gati.lambai(model, m["cheez"])) or float(m.get("length_m") or 4)
+        if m.get("coach"):
+            strip = train(engine, cut(Image.open(pictures[m["coach"]])), length, PX_PER_M,
+                          float(m.get("engine_m") or 20), float(m.get("coach_m") or 23))
+        else:                                       # one picture is the whole mover: a car, a ball, a runner
+            strip = to_length(engine, length, PX_PER_M)
+        out.append({"id": m["id"], "img": _uri(strip), "lane": m.get("lane", "near"), "length_m": strip.width / PX_PER_M,
+                    "naam": m.get("naam") or m["id"], "colour": m.get("colour") or COLOURS[n % len(COLOURS)]})
+    width = round(plate.width * 720 / plate.height)
+    return {"plate": _uri(plate.resize((width, 720)), "JPEG"), "tracks": lines,
+            "layers": scene.get("layers") or default_layers(lines), "far_scale": float(scene.get("far_scale") or 0.85),
+            "plate_c": float(scene.get("plate_c") or 0), "movers": out,
+            "gati": {m["id"]: pieces(model, m["cheez"]) for m in movers}, "from": float(scene.get("from") or 0),
+            "cams": list(scene.get("cams") or []), "views": list(scene.get("views") or []),
+            "cards": list(scene.get("cards") or []), "marks": dict(scene.get("marks") or {}), "laid": laid}

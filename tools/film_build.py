@@ -117,6 +117,18 @@ def build(spec_path: Path) -> dict:
             continue                                   # a missing picture: studio_film.missing_pictures names it
         images[sid] = vm_studio.image_uri(paths[sid])
     stepped = {sid: [vm_studio.image_uri(p) for p in ps] for sid, ps in states.items()}
+    # the photo-look manch's shots (bie/brain/manch.py): the plate with its tracks, the movers cut and put together to
+    # their true length, their motion from the gati model; the player draws them live
+    stages, stage_problems = {}, []
+    manch_pictures = {k: _p(base, v) for k, v in (spec.get("manch_pictures") or {}).items()}
+    for shot in film["shots"]:
+        scene = (shot.get("visual") or {}).get("manch") if (shot.get("visual") or {}).get("type") == "manch" else None
+        if scene:
+            from bie.brain import manch
+            try:
+                stages[shot["id"]] = manch.stage(scene, manch_pictures)
+            except (KeyError, OSError, ValueError) as exc:
+                stage_problems.append(f"{shot['id']}: the manch stage could not be made: {type(exc).__name__}: {exc}")
 
     # 2 · cut parts: kept cuts first, then the film's own placement cut once and kept
     layers, plates, cut = {}, {}, {"wanted": 0, "cut": 0, "problems": []}
@@ -227,7 +239,7 @@ def build(spec_path: Path) -> dict:
     data = studio_film.player_data(film, images=images, audio=audio, chapter=chapter, question=question,
                                    tint=studio.subject_tint(spec.get("subject") or ""), parts=layers, steps=stepped,
                                    english=english, sounds=vm_studio.film_sounds(), depths=depths, voices=voices,
-                                   clips=clips, formulas=rendered)
+                                   clips=clips, formulas=rendered, stages=stages)
     page = studio_film.html(data, vm_studio.PLAYER.read_text(encoding="utf-8"))
     page_path = out / (spec.get("page") or "film.html")
     page_path.write_text(page, encoding="utf-8")
@@ -237,8 +249,8 @@ def build(spec_path: Path) -> dict:
     report = {"page": str(page_path), "tall": str(tall_path), "voice": studio_voice.name() if voice else f"no voice ({why})",
               # each line's English beside it, as film_check puts it, so rule E8 reads the act in any language
               "problems": studio_film.problems(_with_english(film, english), question),
-              "dream_problems": studio_film.dream_problems(film) + askew_spins(film, layers) + formula_problems,
-              "missing": studio_film.missing_pictures(film, images), "no_english": [f"{s}|{k}" for (s, k), t in english.items() if not t],
+              "dream_problems": studio_film.dream_problems(film) + askew_spins(film, layers) + formula_problems + stage_problems,
+              "missing": studio_film.missing_pictures(film, images) + studio_film.missing_stages(film, stages), "no_english": [f"{s}|{k}" for (s, k), t in english.items() if not t],
               "parts": cut, "side_voices": len(voices), "flip_books": len(clips), "jumps": jumps,
               "cuts": sorted(p for p, r in jumps.items() if r["how"] == "cut"),
               "minutes": round(sum(s["dur"] for sh in data["shots"] for s in sh["sentences"]) / 60, 1),

@@ -72,6 +72,10 @@ def known(what) -> bool:
     return what in ACTORS or (isinstance(what, str) and what in KIT["molecules"])
 COLOURS = ("gold", "green", "blue", "red", "white", "purple")
 VISUALS = ("photo", "cutaway", "diagram")
+# the photo-look manch (Navin, 25 December 2026, 20:32: "Photo jaisa look cahhiye jisme cheejen code se chale";
+# bie/brain/manch.py): a shot whose place is a Codex photograph and whose movers go where the heading's gati model puts
+# them, drawn live by the player. Code writes it (chhaya_film), so it is not in the maker's SCHEMA.
+CODE_VISUALS = VISUALS + ("manch",)
 # what a sentence does to a part cut out of its AI picture (Navin, 23 November 2026, routeS: "pressure moving rotating khulna
 # band hona jaise nigalna pakdna kisi jagah par chipkana"); bie/brain/picture_parts.py cuts the parts, the player moves them
 # Navin, 24 November 2026, on the r2 remake of 11.6.3b: "hilte huye lage jaise compress hone suction effect koi chij suck
@@ -760,6 +764,49 @@ def _library_part(question: dict) -> str:
     return LIBRARY_PART.format(entries=text)
 
 
+def _on_manch(shot: dict) -> bool:
+    """A manch shot's lines happen on its stage: the movers go as the gati model says on every line."""
+    return (shot.get("visual") or {}).get("type") == "manch" and bool((shot.get("visual") or {}).get("manch"))
+
+
+def manch_problems(scene: dict, lines: int) -> list:
+    """A manch shot's scene (``visual.manch``): its gati model is one of BIE's, every mover is a thing of that model with
+    its pictures named, the plate is named, and every camera, view and card is keyed to a line of the shot."""
+    from .saancha import gati
+    out = []
+    try:
+        model = gati.lao(str(scene.get("gati") or ""))
+    except (OSError, ValueError, KeyError):
+        return [f"manch: no gati model {scene.get('gati')!r}"]
+    if not str(scene.get("plate") or "").strip():
+        out.append("manch: the plate picture is not named")
+    things = (model.get("gati") or {})
+    movers = scene.get("movers") or []
+    if not movers:
+        out.append("manch: no movers")
+    for m in movers:
+        if m.get("cheez") not in things:
+            out.append(f"manch: mover {m.get('id')!r} is not a thing of the gati model ({m.get('cheez')!r})")
+        if not str(m.get("engine") or "").strip():
+            out.append(f"manch: mover {m.get('id')!r} names no picture")
+    if len({m.get("id") for m in movers}) != len(movers):
+        out.append("manch: two movers share an id")
+    for field in ("cams", "views", "cards"):
+        for e in scene.get(field) or []:
+            if not isinstance(e.get("line"), int) or not 0 <= e["line"] < max(1, lines):
+                out.append(f"manch: a {field[:-1]} is keyed to line {e.get('line')!r}, not a line of the shot")
+    for c in scene.get("cams") or []:
+        if c.get("mode") == "follow" and c.get("mover") not in {m.get("id") for m in movers}:
+            out.append(f"manch: the camera rides {c.get('mover')!r}, not a mover of the shot")
+    return out
+
+
+def missing_stages(film: dict, stages: dict) -> list:
+    """The manch shots the build could not make a stage for (a picture missing or not cut): each would be a black screen."""
+    return [s.get("id") for s in (film or {}).get("shots") or []
+            if (s.get("visual") or {}).get("type") == "manch" and not (stages or {}).get(s.get("id"))]
+
+
 def missing_pictures(film: dict, images: dict) -> list:
     """The shots that need a picture (photo, cutaway) and have none in ``images``: each would play as a black screen with
     only its labels (11.6.2's gulel shot, film f3, 28 November 2026)."""
@@ -1163,6 +1210,8 @@ def problems(film, question: dict) -> list:
             diagrams += 1
             out += [f"{sid}: {p}" for p in svg_problems(visual.get("svg") or "") + illustration_problems(visual.get("svg") or "")]
             ids = svg_ids(visual.get("svg") or "")
+        elif visual.get("type") == "manch":
+            out += [f"{sid}: {p}" for p in manch_problems(visual.get("manch") or {}, len(shot.get("sentences") or []))]
         else:
             out.append(f"{sid}: visual.type must be photo, cutaway or diagram")
         if ((shot.get("figure") or {}).get("svg") or "").strip():          # N5: the book figure's parts light by id too
@@ -1236,7 +1285,7 @@ def problems(film, question: dict) -> list:
             found_motion = motion_problems(sentence, spoken, where)
             out += found_motion
             total += 1
-            if moves(sentence):
+            if moves(sentence) or _on_manch(shot):           # a manch shot's movers go on every line
                 moving_shots.add(sid)
                 moving += 1
             if SOURCE_WORDS.search(roman) or SOURCE_WORDS.search(voice):
@@ -2068,7 +2117,7 @@ def _on_figure(shot: dict, k: int) -> bool:
 # what each way of the book needs to be seen on its line (A7, the review of 1 December 2026: the director follows the
 # scene plan line by line, checked by code; Navin on g1: "baaki kucch cheejen to tumne hi final kar di")
 WAY_NEEDS = {
-    "ghatna": (lambda shot, s, k: _does_something(s), "the event happens on its line (reacts, moves, acts or effects)"),
+    "ghatna": (lambda shot, s, k: _does_something(s) or _on_manch(shot), "the event happens on its line (reacts, moves, acts or effects)"),
     "mechanism": (lambda shot, s, k: bool(s.get("acts") or s.get("reacts") or s.get("to_step") or (shot.get("visual") or {}).get("steps")),
                   "the machine works on its line (acts on its parts, a step picture, or reacts at the site)"),
     "kahani": (lambda shot, s, k: (shot.get("visual") or {}).get("type") in ("photo", "diagram"),
@@ -2776,7 +2825,8 @@ def image_prompt(shot: dict, look: str = "", style: str | None = None) -> str:
 def player_data(film: dict, *, images: dict, audio: dict, chapter: str, question: dict, tint: str = "#2c6e87",
                 parts: dict | None = None, english: dict | None = None, steps: dict | None = None,
                 sounds: dict | None = None, depths: dict | None = None, tweens: dict | None = None,
-                clips: dict | None = None, voices: dict | None = None, formulas: dict | None = None) -> dict:
+                clips: dict | None = None, voices: dict | None = None, formulas: dict | None = None,
+                stages: dict | None = None) -> dict:
     """The JSON the film player reads: shots with their visual (image data URI or SVG) and timed sentences. A voiced
     sentence carries ``after``, the silence before the next one (``studio_voice.gaps``: the teacher study's pauses).
     ``parts`` ({shot id: [{id, img, box, centre}]}) are the parts cut from that shot's picture; the sentences' acts move
@@ -2940,6 +2990,8 @@ def player_data(film: dict, *, images: dict, audio: dict, chapter: str, question
                       "table": list(shot.get("table") or []),
                       "figure": inset_of(shot, images),
                       **({"aside": True} if shot.get("aside") else {}),   # the board of open questions hides on a story
+                      # the photo-look manch, drawn live by the player from its gati pieces (bie/brain/manch.py)
+                      **({"stage": stages[shot.get("id")]} if (stages or {}).get(shot.get("id")) else {}),
                       **({"depth": maps} if maps and visual.get("type") == "photo" else {}),
                       **({"tweens": [list(t) for t in (tweens or {}).get(shot.get("id"))]}
                          if (tweens or {}).get(shot.get("id")) else {}),
