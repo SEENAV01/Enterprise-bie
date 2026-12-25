@@ -133,6 +133,56 @@ def manners_page() -> str:
     return studio_film.html(data, PLAYER)
 
 
+class ALineSpeaksOfMoving(unittest.TestCase):
+    """Rule E8 in one place (Navin, 25 December 2026, 16:40 and 17:10): any form of a verb, the line's English, its kriya."""
+
+    def test_every_form_of_a_verb_is_made_from_its_root(self):
+        # Physics 2.1's chhaya (job ph7): lines of "aana-jaana" the old word list did not know
+        for line in ("3 second mein woh kitni door gayi?", "Khoon nasoN mein behta rehta hai.",
+                     "Earth Sun ke chaaron taraf chakkar lagati hai.", "Aapki position badal rahi hai.",
+                     "Agle station ke paas train dheemi hoti hai.", "Gend neeche girti hai, phir uchhalti hai.",
+                     "Pani ubalne lagta hai.", "Toh unke liye aapki position badli hi nahi.", "Isse dabaao.",
+                     "Kisaan ke liye dono tez bhaag rahi hain.", "Isliye kehte hain ki Earth rotates."):
+            self.assertTrue(kriya_kosh.speaks_of_moving(line), line)
+        for line in ("Ruko, pehle khud socho.", "Ab socho ki is figure mein kya hai.",
+                     "Aaj yahi do naap sabse zyada kaam aayenge.", "Inhe hum aage dekhenge.",
+                     "Is figure ka naam 'Gir Forest' hai."):
+            self.assertFalse(kriya_kosh.speaks_of_moving(line), line)
+
+    def test_the_old_words_still_speak(self):
+        for line in ("Electron chain par aage jaata hai.", "Proton bahar nikal jaata hai.", "Water flows down."):
+            self.assertTrue(kriya_kosh.speaks_of_moving(line), line)
+        self.assertIs(studio_film.MOVING_WORDS, kriya_kosh.MOVING_WORDS)
+
+    def test_the_english_and_the_kriya_speak_in_any_language(self):
+        dubbed = "ரயில் வேகமாக செல்கிறது."              # a dubbed line: no Hinglish word to read
+        self.assertFalse(kriya_kosh.speaks_of_moving(dubbed))
+        self.assertTrue(kriya_kosh.speaks_of_moving(dubbed, english="The train runs fast."))
+        self.assertTrue(kriya_kosh.speaks_of_moving(dubbed, kriya="aana-jaana"))
+        self.assertFalse(kriya_kosh.speaks_of_moving(dubbed, english="This is the station.", kriya="dikhna"))
+
+    def test_rule_e8_reads_them_from_the_films_folder(self):
+        import film_check
+        line = "Ab uski baari."                          # names no train and says no Hinglish verb of moving
+        film = {"shots": [{"id": "S1", "sentences": [{"roman": line, "moves": [
+            {"what": "train", "points": [[10, 50], [90, 50]], "ms": 3000}]}]}]}
+        question = {"teacher_lines": [{"roman": line}]}
+        self.assertTrue(studio_film.unspoken_move_problems(film))
+        with tempfile.TemporaryDirectory() as d:
+            english = Path(d) / "english.json"
+            english.write_text(json.dumps({line: "Now it is next."}), encoding="utf-8")
+            seen = film_check.with_said(film, question, d)
+            self.assertEqual(seen["shots"][0]["sentences"][0]["english"], "Now it is next.")
+            self.assertTrue(studio_film.unspoken_move_problems(seen))
+            english.write_text(json.dumps({line: "Now it moves ahead."}), encoding="utf-8")
+            self.assertEqual(studio_film.unspoken_move_problems(film_check.with_said(film, question, d)), [])
+            english.unlink()
+            (Path(d) / "chhaya.json").write_text(json.dumps({"lines": [{"n": 1, "kriya": "aana-jaana"}]}),
+                                                  encoding="utf-8")
+            self.assertEqual(studio_film.unspoken_move_problems(film_check.with_said(film, question, d)), [])
+        self.assertNotIn("kriya", film["shots"][0]["sentences"][0])           # the film itself is not changed
+
+
 class InTheBrowser(unittest.TestCase):
     def test_the_wall_ripples_and_the_thing_springs_back(self):
         try:

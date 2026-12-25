@@ -7934,3 +7934,26 @@ verdict on the page "Amino acid ka hissa".
 - **Changed in BIE:** `MOVING_WORDS` takes bhaag-, "ja rah-/aa rah-" (and "chuk-"), sarak-, palat-. "Ruko, pehle khud
   socho" is still not a moving line.
 - **Measured:** the six physics lines of the test now count as moving; film suites 781 tests OK.
+
+## 25 December 2026: one check for "the line speaks of moving", by root, English and kriya (seekh → BIE; Navin 16:40 and 17:10)
+
+- **Problem:** Navin, 16:40: basic verbs (failna, judna, tootna, dabna, jaana) should have been known long ago; 17:10: a film
+  dubbed into another language would lose every act, so read the script's English. Rule E8 (a thing moves only on a line
+  that speaks of moving) and E2 (a part acts only on a line that speaks of acting) read one hand-written word list, so a
+  verb form not on it ("gayi", "behta", "chakkar lagati", "badal rahi", "dheemi hoti") made the maker remove the move.
+  The kriya kosh (33 families) was a second, separate list.
+- **Baseline (main):** of the chhaya lines whose kriya moves or changes a thing, the word list missed Physics 2.1 35 of
+  107, Biology 12.2 34 of 111, Biology 12.6 34 of 148.
+- **Changed in BIE:** one check, `kriya_kosh.speaks_of_moving(roman, english, kriya)`, used by E8, E2 and the gauge
+  needle: the chhaya's own kriya for the line; the line's English (`english.json`, which every film has; `film_check`
+  and `film_build` put it on each sentence of a copy); every form of 80 Hinglish roots of moving and changing made by
+  code (gir → gira, giri, girte, girega, girkar, gir raha, gir chuka; badal → badle, badli); "tez/dheemi ho-", "chakkar
+  laga-", "paar kar-"; words of motion itself (motion, gati, velocity, speed, chakkar, rotate); the kosh's own
+  families; and the old list (`studio_film.MOVING_WORDS` is now the kosh's). "kaam aayenge" and words in quotes are not acts.
+- **Measured:** misses with words alone 35 → 10, 34 → 23, 34 → 21; with the kriya 0, 0, 0. Lines of other kriya now
+  read as moving: 48 → 69 (Physics, mostly velocity and "badalti" lines), 46 → 52, 31 → 39. The four finished 2.1
+  films: E8 and E2 findings 0 → 0. A dubbed line with no Hinglish verb now moves by its English or its kriya. Film,
+  look, reading, chhaya, kosh and passed-output suites: 22 files OK.
+- **Limits:** the looser reading lets a figurative "aayegi" or "uthta hai" count as moving (small risk of an unasked move
+  going unflagged); 10 Physics lines still need their kriya (definitions on a picture). The 15-line gap named on 25
+  December is closed for films made from a chhaya.

@@ -48,7 +48,7 @@ import xml.etree.ElementTree as ET
 from collections import Counter
 from pathlib import Path
 
-from . import bole_naam, film_frame
+from . import bole_naam, film_frame, kriya_kosh
 from . import studio as studio_terms
 from .studio import SOURCE_WORDS, parse
 from .studio_voice import unsaid
@@ -1289,14 +1289,16 @@ def problems(film, question: dict) -> list:
 
 
 SHOWS = ("pins", "arrows", "moves", "grows", "fuses", "reacts", "cycles", "acts", "effects", "focus", "badle", "milao")
-# a line that speaks of moving or changing, in Hinglish or English (rule E8)
-MOVING_WORDS = re.compile(r"(?i)\b(?:ja(?:a|ata|ate|ati|ta|te|ti|yega|yenge|kar)|aa(?:ta|te|ti|ya|ye|kar|yega)|pahunch\w*|chal\w*|"
-                          r"daud\w*|bah\w*|ghoom\w*|laut\w*|nikal\w*|chhod\w*|chhoot\w*|utha\w*|tair\w*|fail\w*|phail\w*|gir\w*|"
-                          r"chadh\w*|utar\w*|ludhak\w*|ghus\w*|bhar\w*|khisak\w*|dhakel\w*|ghum\w*|mud\w*|badh\w*|ghat\w*|"
-                          r"ban(?:ta|te|ti|a|e|i|kar)|tut\w*|toot\w*|jud\w*|mil(?:ta|te|ti|kar)|de(?:ta|te|ti)|le(?:ta|te|ti)|"
-                          r"bhej\w*|guzar\w*|nikaal\w*|"         # sending, passing through, taking out (12.6a, g)
-                          r"bhaag\w*|(?:ja|aa)\s+(?:rah|chuk)\w*|sarak\w*|palat\w*|"   # running, going and coming (Physics 2.1d)
-                          r"move\w*|flow\w*|travel\w*|enter\w*|leav\w*|pass\w*|cross\w*|pump\w*|carr\w*|releas\w*)\b")
+# a line that speaks of moving or changing (rule E8): one check for every engine, kept in bie/brain/kriya_kosh.py with
+# the kosh (Navin, 25 December 2026); the old word list stays there under this name
+MOVING_WORDS = kriya_kosh.MOVING_WORDS
+
+
+def speaks_of_moving(sentence: dict) -> bool:
+    """A film sentence speaks of moving: by its words, its English (english.json, which film_check puts on the sentence)
+    or its chhaya kriya (chhaya.json)."""
+    return kriya_kosh.speaks_of_moving(sentence.get("roman") or "", sentence.get("english") or "",
+                                       sentence.get("kriya") or "")
 
 
 PATH_END_GAP = 12.0            # percent: how far a path may end from the pin of the place its line takes it to (E1)
@@ -1511,7 +1513,7 @@ def unspoken_move_problems(film: dict) -> list:
     out = []
     for where, shot, sentence in _sentences(film):
         roman = sentence.get("roman") or ""
-        if MOVING_WORDS.search(roman):
+        if speaks_of_moving(sentence):
             continue
         about = set(sentence.get("about") or [])         # what the line points at without its name (chhaya_film)
         for move in word_times(sentence, roman, 6.0)["moves"]:
@@ -1542,7 +1544,7 @@ def naming_act_problems(film: dict) -> list:
     out = []
     for where, shot, sentence in _sentences(film):
         roman = sentence.get("roman") or ""
-        if MOVING_WORDS.search(roman) or ACTING_WORDS.search(roman) or DOES_WORK.search(roman):
+        if speaks_of_moving(sentence) or ACTING_WORDS.search(roman) or DOES_WORK.search(roman):
             continue
         names = {str(p.get("id")): str(p.get("name") or p.get("id")) for p in (shot.get("visual") or {}).get("parts") or []}
         flowing = any(m.get("loop") and m.get("what") in ("water", "drop") for m in sentence.get("moves") or [])

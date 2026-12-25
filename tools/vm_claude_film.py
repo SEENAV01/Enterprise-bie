@@ -918,7 +918,7 @@ def code_form(work: Path, shadow: dict, question: dict, passed: dict | None = No
         (work / "placed.json").write_text(json.dumps(placed, ensure_ascii=False, indent=1), encoding="utf-8")
     checked = film_check.check(film, question,
                                json.loads((work / "pictures.json").read_text(encoding="utf-8"))
-                               if (work / "pictures.json").exists() else None)
+                               if (work / "pictures.json").exists() else None, folder=work)
     # settled science on the picture (bie.brain.sach, 17 December 2026): electrons back along their chain, H⁺ through the
     # membrane with no ATP synthase, a name far from the thing it names
     from bie.brain import sach
