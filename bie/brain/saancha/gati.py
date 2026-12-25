@@ -35,7 +35,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent / "gati_namune"
 SCHEMA = "bie.gati/1"
 # the places a scene of the model is shown in (bie/brain/manch.py PLATES; the photo-look manch, 25 December 2026)
-JAGAH = ("rail2", "pul", "sadak")
+JAGAH = ("rail2", "pul", "sadak", "imarat")
 CHHOOT = Fraction(1, 100)          # a book number agrees when within 1 % (or the fact's own "chhoot")
 
 

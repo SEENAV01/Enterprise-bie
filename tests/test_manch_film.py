@@ -283,6 +283,36 @@ class ShownOnly(unittest.TestCase):
         self.assertFalse([x for x in shot["sentences"][0]["stage_texts"] if "km/h" in x])
 
 
+class Upright(unittest.TestCase):
+    def test_a_ball_thrown_up_stands_on_end_watched_whole(self):
+        from unittest import mock
+        from bie.brain import manch
+        from bie.brain.saancha import gati
+        model = {"schema": "bie.gati/1", "id": "u", "naam": "u", "heading": ["2.4"], "ikai": {"x": "m", "t": "s"},
+                 "cheezein": {"gend": {"naam": "Ball (Example 2.3)", "chhota": "gend"}},
+                 "gati": {"gend": [{"t": [0, 5], "x0": 25, "v0": 20, "a": -10}]},
+                 "drishya": [{"naam": "Imarat se upar phenki gend", "cheez": ["gend"], "jagah": "imarat", "kahan": ["2.4-k3 lines 1-2"]}]}
+        self.assertEqual(gati.jaanch(model), [])
+        says = ["Gend 25 m oonchi imarat se 20 m/s se upar phenki.", "Woh upar jaakar wapas zameen par girti hai."]
+        script = {"parts": [{"points": [{"id": "2.4-k3", "says": says}]}]}
+        question = {"heading": {"section": "2.4"}, "course": "Physics", "teacher_lines": [{"roman": x, "point": "2.4-k3"} for x in says]}
+        with mock.patch.object(gati, "sab", lambda: ["u"]), mock.patch.object(gati, "lao", lambda name: model):
+            plan = manch.plan(question, script, "Physics")
+            self.assertEqual([p["id"] for p in manch.pictures(plan)], ["plate-imarat", "ball-red"])
+            plan["dekha_se"] = {}
+            film = {"shots": [{"id": "S1", "place": manch.WORLD + "Imarat se upar phenki gend", "visual": {"type": "photo"},
+                               "sentences": [{"roman": x} for x in says]}]}
+            form = manch.apply(film, plan)["shots"][0]["visual"]["manch"]
+            with tempfile.TemporaryDirectory() as d:
+                from PIL import Image
+                Image.new("RGB", (800, 450), (150, 190, 230)).save(Path(d) / "plate.png")
+                Image.new("RGB", (60, 60), (255, 255, 255)).save(Path(d) / "ball.png")
+                stage = manch.stage(form, {"plate-imarat": Path(d) / "plate.png", "ball-red": Path(d) / "ball.png"}, model)
+        self.assertEqual(form["cams"], [{"line": 0, "mode": "fixed", "c": 0, "w": 55.0}])
+        self.assertNotIn("number_line", form["marks"])
+        self.assertEqual((stage["axis"], stage["tracks"], stage["plate_span"]), ("y", {"near": 0.9}, 55.0))
+
+
 class Scenes(unittest.TestCase):
     def test_a_models_scenes_are_checked(self):
         from bie.brain.saancha import gati

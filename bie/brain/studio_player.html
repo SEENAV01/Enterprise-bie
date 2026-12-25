@@ -1376,6 +1376,25 @@ function msCam(t){const cs=MS.cams.length?MS.cams:[{t:0,mode:'fixed',c:0,w:120}]
   const one=(c,i)=>({c:c.mode==='follow'?msX(c.mover,t)+(+c.offset||0):c.mode==='ground'?msGround(i,cs):+c.c||0,w:+c.w||120,ride:c.mode==='follow'?c.mover:null});
   const now=one(cs[k],k),ch=+cs[k].ease||0;if(!k||!ch||t>=cs[k].t+ch)return now;
   const before=one(cs[k-1],k-1),u=ease((t-cs[k].t)/ch);return {c:before.c+(now.c-before.c)*u,w:before.w+(now.w-before.w)*u,ride:u>.5?now.ride:before.ride};}
+// AN UPRIGHT PLACE (2.4's ball thrown up from a building): the plate stands still, x is the height above its ground line
+// (plate_span metres up the frame from it), each mover in its own column with a trail of where it has been, a velocity
+// arrow up or down, a height scale beside it, the graph and the cards as on any manch
+function msUpright(X,t){const st=MS.st,g=((st.tracks||{}).near||.9)*MSH,span=+st.plate_span||55,ppm=g/span,im=MS.img.plate;
+  if(im&&im.naturalWidth){const s=Math.max(MSW/im.naturalWidth,MSH/im.naturalHeight);X.drawImage(im,(MSW-im.naturalWidth*s)/2,(MSH-im.naturalHeight*s)/2,im.naturalWidth*s,im.naturalHeight*s);}
+  const Y=x=>g-x*ppm;X.save();X.strokeStyle='rgba(15,16,20,.75)';X.fillStyle='rgba(255,255,255,.9)';X.font='700 14px Figtree, system-ui';X.textAlign='left';X.textBaseline='middle';
+  const col0=MSW*.42,sc=col0+(st.movers||[]).length*70+40;X.lineWidth=2;X.beginPath();X.moveTo(sc,Y(0));X.lineTo(sc,Y(span*.95));X.stroke();
+  for(let m=0;m<=span*.95;m+=span>30?5:2){X.beginPath();X.moveTo(sc-6,Y(m));X.lineTo(sc+6,Y(m));X.stroke();if(m%(span>30?10:4)===0){X.fillStyle='rgba(15,16,20,.85)';X.fillText(m+' m',sc+10,Y(m));}}
+  X.restore();
+  const ln=MS.k|0;(st.movers||[]).forEach((m,i)=>{const col=col0+i*70,im2=MS.img[m.id],x=msX(m.id,t),v=msV(m.id,t),size=Math.max(22,m.length_m*ppm);
+    X.fillStyle=m.colour;for(let j=1;j<=14;j++){const tt=t-j*.18;if(tt<MS.span[0])break;X.globalAlpha=.32*(1-j/15);X.beginPath();X.arc(col,Y(msX(m.id,tt)),size*.22,0,7);X.fill();}X.globalAlpha=1;
+    if(im2&&im2.naturalWidth)X.drawImage(im2,col-size/2,Y(x)-size/2,size,size);else{X.beginPath();X.arc(col,Y(x),size/2,0,7);X.fill();}
+    if(Math.abs(v)>.05){const L=Math.max(-150,Math.min(150,-v*7)),ax=col+size*.9;X.save();X.strokeStyle=m.colour;X.fillStyle=m.colour;X.lineWidth=6;X.beginPath();X.moveTo(ax,Y(x));X.lineTo(ax,Y(x)+L-Math.sign(L)*12);X.stroke();
+      X.beginPath();X.moveTo(ax,Y(x)+L);X.lineTo(ax-10,Y(x)+L-Math.sign(L)*18);X.lineTo(ax+10,Y(x)+L-Math.sign(L)*18);X.closePath();X.fill();X.restore();}
+    msLabel(X,col+size*.9+90,Y(x),m.anumaan?m.naam:m.naam+': '+(+Math.abs(v).toFixed(1))+' m/s '+(v>.05?'↑':v<-.05?'↓':''),m.colour,'#fff',17);});
+  const vs=(st.views||[]).filter(v=>(v.line|0)<=ln),vv=vs[vs.length-1];if(vv)msLabel(X,MSW-150,MSH*.62,vv.text,vv.colour||'#17181c','#fff',20);
+  if((st.marks||{}).clock&&!(st.movers||[]).every(m=>m.anumaan))msLabel(X,MSW-150,MSH*.62+44,'t = '+t.toFixed(1)+' s','#17181c','#fff',19);
+  for(const c of MS.cards)if(c.line<=ln&&(c.until==null||ln<c.until))msLabel(X,MSW*.72,MSH*.5,c.text,'#17181c','#fff',20);
+  msGraph(X,t);}
 // a lane's line on the screen, the plate drawn larger about the near lane's line (MS.zoom)
 function msLane(lane){const T=MS.st.tracks||{},yT=(T.near||.6)*MSH;return yT+((T[lane]!=null?T[lane]:T.near||.6)*MSH-yT)*(MS.zoom||1);}
 function msRR(X,x,y,w,h,r){X.beginPath();X.moveTo(x+r,y);X.arcTo(x+w,y,x+w,y+h,r);X.arcTo(x+w,y+h,x,y+h,r);X.arcTo(x,y+h,x,y,r);X.arcTo(x,y,x+w,y,r);X.closePath();}
@@ -1446,6 +1465,7 @@ function msGraph(X,t){const G=(MS.st.marks||{}).graph,TB=(MS.st.marks||{}).table
 function stageStep(now){if(!MS||!MS.c.isConnected)return;const W=$('world'),r=Math.min(2,window.devicePixelRatio||1),w=Math.round(W.clientWidth*r),h=Math.round(W.clientHeight*r);
   if(!w||!h)return;const C=MS.c;if(C.width!==w||C.height!==h){C.width=w;C.height=h;}const X=C.getContext('2d');X.setTransform(1,0,0,1,0,0);X.clearRect(0,0,w,h);
   X.setTransform(w/MSW,0,0,h/MSH,0,0);const t=stageTime(now),cam=msCam(t),pxm=MSW/cam.w,st=MS.st;
+  if(st.axis==='y'){msUpright(X,t);return;}
   // the plate shows plate_span metres across: a nearer look draws it larger, about the near lane's line, so a car keeps
   // its true size against the road (a 4 m car on an 80 m plate seen 30 m wide; 26 December 2026); never smaller
   MS.zoom=Math.max(1,(+st.plate_span||cam.w)/cam.w);const Z=MS.zoom,yT=((st.tracks||{}).near||.6)*MSH;

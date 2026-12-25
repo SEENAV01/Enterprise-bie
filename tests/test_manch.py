@@ -199,10 +199,11 @@ class Kinds(unittest.TestCase):
     def test_a_things_kind_is_read_from_its_name_and_each_gets_its_own_look(self):
         self.assertEqual([manch.kind_of(n) for n in ("Aapki train (100 km per ghanta)", "Car (Fig. 2.1)", "Bus (12 m)",
                                                      "Cycle wala", "Ball (Example 2.3)", "Ghar se dukaan jaata aadmi")],
-                         ["train", "car", "bus", "cycle", None, "person"])
+                         ["train", "car", "bus", "cycle", "ball", "person"])
+        self.assertIsNone(manch.kind_of("Ruler (Example 2.7)"))
         self.assertTrue(manch.KINDS["person"].get("turns"))                   # a person walking back turns round
-        model = {"cheezein": {"a": {"naam": "Car 1"}, "b": {"naam": "Car 2"}, "g": {"naam": "Gend"}}}
-        looks = manch.looks_for(model, ["a", "b", "g"])
+        model = {"cheezein": {"a": {"naam": "Car 1"}, "b": {"naam": "Car 2"}, "r": {"naam": "Ruler"}}}
+        looks = manch.looks_for(model, ["a", "b", "r"])
         self.assertEqual([x[1] for x in looks[:2]], ["car-red", "car-blue"])
         self.assertIsNone(looks[2])
 

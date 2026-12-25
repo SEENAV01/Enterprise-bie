@@ -31,6 +31,12 @@ PLATES = {
               "Single sleepers are too small to make out. Green wheat fields fill the bottom third in front of the line, "
               "flat fields with a few trees and electric poles beyond it, a wide pale blue sky above. The tracks are "
               "empty: no train, no people, no animals. " + NO_TEXT),
+    # a place where things go up and down: the height is the line of x (2.4's ball from a building, a falling stone)
+    "imarat": ("16:9 wide " + PHOTO + " The side of a plain six-storey concrete building in an Indian town, about 25 metres "
+               "tall, standing in the left third of the picture, its flat roof edge clear against the sky, seen from about 70 "
+               "metres away, level, so the frame shows about 55 metres from the ground to the top: the ground (a plain open "
+               "dusty plot) along the bottom tenth, the building rising from it, and a wide empty pale blue sky above and to "
+               "the right of it for the upper half of the picture. No people, no birds, no vehicles. " + NO_TEXT),
     "sadak": ("16:9 wide " + PHOTO + " A straight two-lane road crossing flat farmland in North India, seen from the side "
               "from about 60 metres away across a field, from a slightly raised viewpoint: the frame shows about 80 metres "
               "of road from left to right. The grey asphalt road runs perfectly straight and level from the left edge to "
@@ -41,11 +47,11 @@ PLATES = {
 }
 
 # how many metres across each plate shows (asked so in its prompt): the player draws a plate larger for a nearer look
-PLATE_SPAN_M = {"rail2": 150.0, "sadak": 80.0}
+PLATE_SPAN_M = {"rail2": 150.0, "sadak": 80.0, "imarat": 55.0}   # imarat: metres from the ground line up
 
 # the plate each place is drawn on, and the picture of each fixed thing a place has (a bridge is the farmland's track with
 # the bridge's own spans standing from its start to its end)
-JAGAH_PLATE = {"rail2": "rail2", "pul": "rail2", "sadak": "sadak"}
+JAGAH_PLATE = {"rail2": "rail2", "pul": "rail2", "sadak": "sadak", "imarat": "imarat"}
 JAGAH_FIXTURES = {"pul": {"pul": "pul-span"}}
 SPAN_M = 50.0                    # the length of the one span a fixture's picture shows (asked so in its prompt)
 
@@ -91,6 +97,8 @@ MOVERS = {
     "cycle-green": ("Photorealistic side view of a young man in a green shirt riding an ordinary black bicycle, seen exactly "
                     "from the side, perfectly level, going right, the whole rider and both wheels in view. Alone on a plain "
                     "pure white background, no road, no ground, no shadow, nothing else in the picture. " + NO_TEXT),
+    "ball-red": ("Photorealistic red cricket ball with its white stitched seam, seen from the side, sharp, alone on a plain "
+                 "pure white background, no shadow, nothing else in the picture. " + NO_TEXT),
     "walker": ("Photorealistic side view of a young Indian man in a white kurta and blue jeans walking, seen exactly from the "
                "side, perfectly level, going right, mid-stride, the whole figure from head to shoes in view. Alone on a plain "
                "pure white background, no ground, no shadow, nothing else in the picture. " + NO_TEXT),
@@ -180,7 +188,7 @@ def cut(image, box=None, tol: float = 28.0, feather: float = 1.2, strict: float 
 # real lengths in metres of the movers' pictures, so a train is put together to scale (an Indian coach about 23 m, an
 # electric locomotive about 20 m, a suburban car about 21 m)
 LENGTH_M = {"engine-red": 20.0, "coach-red": 23.0, "cab-yellow": 21.0, "car-yellow": 21.0, "engine-blue": 20.0,
-            "coach-blue": 23.0, "car-red": 3.8, "car-blue": 4.6, "bus-yellow": 12.0, "cycle-green": 1.8, "walker": 0.6}
+            "coach-blue": 23.0, "car-red": 3.8, "car-blue": 4.6, "bus-yellow": 12.0, "cycle-green": 1.8, "walker": 0.6, "ball-red": 0.072}
 
 
 def to_length(sprite, metres: float, px_per_m: float):
@@ -399,7 +407,10 @@ def stage(scene: dict, pictures: dict, model: dict | None = None) -> dict:
     model = model or gati.lao(scene["gati"])
     movers = scene.get("movers") or []
     lanes = len({m.get("lane", "near") for m in movers}) or 1
-    if scene.get("jagah") == "sadak":                   # a road has lanes, not rails
+    if scene.get("jagah") in UP:                         # an upright place: x is the height above its ground line
+        plate = Image.open(pictures[scene["plate"]]).convert("RGB")
+        lines, laid = {"near": 0.9}, {"up": True}
+    elif scene.get("jagah") == "sadak":                   # a road has lanes, not rails
         plate = Image.open(pictures[scene["plate"]]).convert("RGB")
         lines, laid = road_lanes(plate, lanes), {"road": True}
     else:
@@ -411,9 +422,11 @@ def stage(scene: dict, pictures: dict, model: dict | None = None) -> dict:
         if m.get("coach"):
             strip = train(engine, cut(Image.open(pictures[m["coach"]])), length, PX_PER_M,
                           float(m.get("engine_m") or 20), float(m.get("coach_m") or 23))
-        else:                                       # one picture is the whole mover: a car, a ball, a runner
-            strip = to_length(engine, length, PX_PER_M)
-        out.append({"id": m["id"], "img": _uri(strip), "lane": m.get("lane", "near"), "length_m": strip.width / PX_PER_M,
+            metres = strip.width / PX_PER_M
+        else:                                       # one picture is the whole mover: a car, a ball, a runner, kept
+            # at least 256 pixels across (a 4 m car seen 30 m wide is drawn 160 pixels long; a 7 cm ball larger than life)
+            strip, metres = to_length(engine, length, max(PX_PER_M, 256.0 / max(length, 1e-3))), length
+        out.append({"id": m["id"], "img": _uri(strip), "lane": m.get("lane", "near"), "length_m": metres,
                     "naam": m.get("naam") or m["id"], "colour": m.get("colour") or COLOURS[n % len(COLOURS)],
                     **({"tags": dict(m["tags"])} if m.get("tags") else {}), **({"turns": True} if m.get("turns") else {}),
                     **({"anumaan": True} if m.get("anumaan") else {})})
@@ -430,7 +443,8 @@ def stage(scene: dict, pictures: dict, model: dict | None = None) -> dict:
             "cards": list(scene.get("cards") or []), "marks": dict(scene.get("marks") or {}), "laid": laid,
             **({"anchor": dict(scene["anchor"])} if scene.get("anchor") else {}),
             **({"anchors": [dict(a) for a in scene["anchors"]]} if scene.get("anchors") else {}),
-            **({"loop": True} if scene.get("loop") else {}), **({"unit": scene["unit"]} if scene.get("unit") else {})}
+            **({"loop": True} if scene.get("loop") else {}), **({"unit": scene["unit"]} if scene.get("unit") else {}),
+            **({"axis": "y"} if scene.get("jagah") in UP else {})}
 
 
 # ---- the film line: which lines go on the manch, and the shots code writes for them -----------------------------------
@@ -451,7 +465,10 @@ KINDS = {
                                    r"\bdaudne wal|\bchalne wal|\bpaidal\b"), "looks": (("walker", None, "#6a1b9a"),),
                "turns": True},
 }
-JAGAH_KINDS = {"rail2": {"train"}, "pul": {"train"}, "sadak": {"car", "bus", "cycle", "person"}}
+KINDS["ball"] = {"words": re.compile(r"(?i)\bgend\b|\bball\b|\bpatthar\b|\bstone\b|\bkankar\b"),
+                 "looks": (("ball-red", None, "#c62828"),)}
+JAGAH_KINDS = {"rail2": {"train"}, "pul": {"train"}, "sadak": {"car", "bus", "cycle", "person"}, "imarat": {"ball"}}
+UP = {"imarat"}                      # the places whose line of x runs up: the stage stands it on end
 
 
 def kind_of(naam: str) -> str | None:
@@ -779,6 +796,10 @@ def apply(film: dict, the_plan: dict) -> dict:
         # the unit the script speaks: km per ghanta when a fact of the scene says it, else metres per second
         scene_form["unit"] = "km/h" if any(re.search(r"(?i)\bkm\b", str(f.get("kya") or "")) for f in scene.get("facts") or []) \
             or any(re.search(r"(?i)km per ghanta|km/h", str(s.get("roman") or "")) for s in sentences) else "m/s"
+        if scene["jagah"] in UP:                       # an upright place is watched whole from where it stands
+            scene_form["cams"] = [{"line": 0, "mode": "fixed", "c": 0, "w": PLATE_SPAN_M.get(scene["jagah"], 55.0)}]
+            scene_form["views"] = [{"line": 0, "text": "Zameen se", "colour": "#2e7d32"}]
+            scene_form["marks"].pop("number_line", None)
         if scene_form["fixtures"]:
             # a scene round a fixed thing is watched whole from one place: the bridge and its two ends in view while the
             # long train crosses it (a riding or cutting camera lost the bridge in 2.1e's first try)
