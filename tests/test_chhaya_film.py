@@ -2322,6 +2322,16 @@ class TheTwelveSixForms(unittest.TestCase):
                      "Phir wahan se acetyl CoA nikaal kar fatty acids banaye gaye."):
             self.assertTrue(studio_film.MOVING_WORDS.search(line), line)
 
+    def test_running_going_and_coming_are_moving(self):
+        # Physics 2.1d (job ph8d, 25 Dec 2026): four lines lost their trains' acts because E8 knew none of these forms
+        for line in ("Kisaan ke liye dono tez bhaag rahi hain.", "Doosri train usi disha mein ja rahi hai.",
+                     "Woh 180 km per ghanta ki raftaar se aapke peeche ki taraf bhaagti dikhti hai.",
+                     "Do gaadiyan ek doosre ki taraf aa rahi hain.", "Bagal ki train peeche sarakti dikhti hai.",
+                     "Gend upar jaakar palat jaati hai."):
+            self.assertTrue(studio_film.MOVING_WORDS.search(line), line)
+        for line in ("Ruko, pehle khud socho.", "Yeh baat yaad rakho: speed bas uska size hai."):
+            self.assertFalse(studio_film.MOVING_WORDS.search(line), line)
+
     def test_a_quoted_name_of_the_picture_is_written_on_it_and_a_quoted_word_said_is_a_card(self):
         # 12.6f: "beech ka dabba 'Carbohydrates' roshan" left the box with no name ("no table says how to show them");
         # 12.6a: 'shartein' said with nothing in the picture to stand on
