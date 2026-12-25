@@ -357,6 +357,9 @@ def look_again(points: list) -> dict:
 
 
 NAVINS_FORM = ("retell", "overview")         # points whose lines say again what the heading teaches, by rule B3
+# the points that close a heading: B3 (Navin, 27 November 2026, "ant mein shuru ka sawal") brings the opening question back
+# there, so asking it again is not a repeat
+CLOSING = ("summary", "retell", "overview")
 POINTER = re.compile(r"(?i)^\s*(?:toh\s+)?(?:yaad\s+(?:karo|rakhein|rakho|hai)|humne\s+dekha|aapne\s+dekha|pichhli\s+baar|"
                      r"shuru(?:aat)?\s+ka\s+sawaal)")
 
@@ -1535,18 +1538,25 @@ def problems(answer, heading: dict, chapter: dict, earlier: list, later_terms: l
                     break
     # no repetition: sentences, analogies, examples
     said = list(before["sentences"])
-    for p in points:
+    asked = []          # this heading's questions; B3 brings the opening one back in its closing point
+    for n, p in enumerate(points):
         roles = [str(r).strip().lower() for r in p.get("roles") or []]
+        closing = p.get("kind") in CLOSING or n == len(points) - 1
         for k, sentence in enumerate(p.get("says") or [], 1):
             words = _words(sentence)
             limit = KNOWN_SAME if k <= len(roles) and roles[k - 1] == "known" else SAME_SENTENCE   # a base recalled
+            question = "?" in (sentence or "")
             if len(words) >= 6:
                 for other, other_words in said:
                     if len(other_words) >= 6 and _same(words, other_words) >= limit:
+                        if closing and question and any(o is other_words for o in asked):
+                            continue    # the heading's opening question asked again at its end (B3), not a repeat
                         out.append(f"{p.get('id')} sentence {k} says again what {other} said; say something new or "
                                    "remind in a few words")
                         break
             said.append((p.get("id"), words))
+            if question:
+                asked.append(words)
     for kind, used, limit in (("analogy", before["analogies"], SAME_ANALOGY), ("example", before["examples"], SAME_EXAMPLE)):
         used = list(used)
         for p in points:

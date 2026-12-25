@@ -7895,3 +7895,16 @@ verdict on the page "Amino acid ka hissa".
 - **Next:** Y fixed on both reviews and Z's strengths (job ph6f, the S-12 line guard, 30 named lines; his rules B3, the
   opening recap, and S-10, the book's figure walk, kept where a reviewer asked otherwise). A lean way that carries the new
   writer's strengths at a fraction of its cost is not designed yet.
+
+## 25 December 2026: the opening question comes back at the end (seekh → BIE from Physics 2.3 and 2.4)
+
+- **Run:** ph6a, ph6c and ph6f (2.3) and ph5 (2.4). Each was held as needs_fix for one problem: "2.3-k19 sentence 1 says
+  again what 2.3-k1 said". Each time the line was the heading's opening question asked again in its closing point ("Ab
+  shuru ka sawaal phir se: ..."), which is Navin's rule B3 (27 November: "ant mein shuru ka sawal"). The check fought a
+  decided rule.
+- **Changed in BIE:** `studio_script.problems`: a question in a closing point (summary, retell or overview, or the
+  heading's last point) that asks again a question of the same heading is not a repeat. The same question elsewhere in
+  the heading, a closing line that is not a question, and a question from an earlier heading are still sent back.
+- **Measured (`tools/script_writer_check.py`, the nine Physics scripts):** repeat findings 4 → 0 (2.3 new writer, lean
+  and fixed; 2.4), every other finding unchanged (all 0); the gold standard and the passed scripts still pass (tests
+  154 OK; films, dub and khel suites 336 OK).
