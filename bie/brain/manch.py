@@ -674,12 +674,16 @@ def _card(fact: dict) -> str:
     inside = [x for x in re.findall(r"\(([^()]*[0-9][^()]*)\)", kya) if "=" in x]
     if inside:
         return inside[-1].strip()[:70]
+    plain = re.sub(r"\s*\([^()]*\)", "", kya).strip()
     try:
         value = float(gati.num(fact.get("kitna")))
+        # a card that says the way in words says the distance alone: "pul se peeche: 200 m", never "peeche: −200 m"
+        # (2.1e: the last coach's place, −200 m, under words that already say behind)
+        if value < 0 and re.search(r"(?i)\bpeeche\b|\bpehle\b|\bdoor\b|\bdoori\b", plain):
+            value = -value
         shown = (f"{value:.2f}".rstrip("0").rstrip(".") or "0").replace("-", "−")
     except (TypeError, ValueError, ZeroDivisionError):
         shown = str(fact.get("kitna") or "")
-    plain = re.sub(r"\s*\([^()]*\)", "", kya).strip()
     return f"{plain}: {shown} {fact.get('ikai') or ''}".strip()[:80]
 
 

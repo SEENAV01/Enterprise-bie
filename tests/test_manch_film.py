@@ -402,6 +402,13 @@ class TaughtByPh13d(unittest.TestCase):
         self.assertEqual(studio_film.time_mark({"roman": "Gend 10 km per ghanta se aage ludhkaiye."}), "")
         self.assertEqual(studio_film.time_mark({"roman": "Isme kai hafte lagte hain."}), "kai hafte")
 
+    def test_a_card_whose_words_say_behind_gives_the_distance_alone(self):
+        from bie.brain import manch
+        self.assertEqual(manch._card({"kya": "tab aakhri dibba pul se peeche", "kitna": "-200", "ikai": "m"}),
+                         "tab aakhri dibba pul se peeche: 200 m")
+        self.assertEqual(manch._card({"kya": "ulti train ki velocity", "kitna": "-20", "ikai": "m/s"}),
+                         "ulti train ki velocity: −20 m/s")                    # a velocity keeps its sign
+
 
 class Built(unittest.TestCase):
     def test_the_player_draws_the_stage_and_its_clock_runs(self):
