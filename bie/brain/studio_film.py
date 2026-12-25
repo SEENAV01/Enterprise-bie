@@ -1295,6 +1295,7 @@ MOVING_WORDS = re.compile(r"(?i)\b(?:ja(?:a|ata|ate|ati|ta|te|ti|yega|yenge|kar)
                           r"chadh\w*|utar\w*|ludhak\w*|ghus\w*|bhar\w*|khisak\w*|dhakel\w*|ghum\w*|mud\w*|badh\w*|ghat\w*|"
                           r"ban(?:ta|te|ti|a|e|i|kar)|tut\w*|toot\w*|jud\w*|mil(?:ta|te|ti|kar)|de(?:ta|te|ti)|le(?:ta|te|ti)|"
                           r"bhej\w*|guzar\w*|nikaal\w*|"         # sending, passing through, taking out (12.6a, g)
+                          r"bhaag\w*|(?:ja|aa)\s+(?:rah|chuk)\w*|sarak\w*|palat\w*|"   # running, going and coming (Physics 2.1d)
                           r"move\w*|flow\w*|travel\w*|enter\w*|leav\w*|pass\w*|cross\w*|pump\w*|carr\w*|releas\w*)\b")
 
 

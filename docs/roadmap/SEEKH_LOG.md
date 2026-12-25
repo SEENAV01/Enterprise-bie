@@ -7925,3 +7925,12 @@ verdict on the page "Amino acid ka hissa".
   workspace's CPU: 34 and 42 frames at 4 frames a second in about 1 minute each; every train within 1 cm of its model
   at every frame (test). Teaching value is not measured yet: that is the blind sample.
 - **Next:** 2.1's film the current way and with the rail world, k6 and k8 shown blind to Navin.
+
+## 25 December 2026: running, going and coming are moving (seekh → BIE from Physics 2.1d, job ph8d)
+
+- **Run:** ph8d (2.1's film part d, the current way). Its planner wrote that four lines ("bhaag rahi", "ja rahi",
+  "bhaagti", "aa rahi") could not move their trains: BIE's rule E8 (`studio_film.MOVING_WORDS`) knew none of these forms,
+  so it refused any act on those lines, and the film showed speed lines instead.
+- **Changed in BIE:** `MOVING_WORDS` takes bhaag-, "ja rah-/aa rah-" (and "chuk-"), sarak-, palat-. "Ruko, pehle khud
+  socho" is still not a moving line.
+- **Measured:** the six physics lines of the test now count as moving; film suites 781 tests OK.
