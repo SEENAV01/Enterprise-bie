@@ -147,11 +147,14 @@ The form (schema "bie.gati/1"):
 - drishya: the scenes BIE's film shows on its photo-look stage, where these things are SEEN moving: for each stretch of
   the script that shows some of them moving together, one scene with "naam" (Hinglish), "cheez" (the ids that move in it,
   at most two, the one the learner rides or follows first), "jagah" (the place: "rail2" a straight double railway through
-  fields, "pul" the same railway with a bridge, "sadak" a straight road through fields; only these), "kahan" (the lines
+  fields, "pul" the same railway with a bridge, "sadak" a straight road through fields, "imarat" a building beside open
+  ground where x is the height above the ground, plus upward (a ball thrown up from its roof, a stone dropped); only
+  these), "kahan" (the lines
   it covers: ["<point id> lines <a>-<b>"]), and when the script ties a moment of the motion to a line (an engine reaching
   the bridge when the clock reads 0), "t_par": {{"kahan": "<point id> line <n>", "t": "<the model's time then>"}}; a
-  thing that stands still in the scene (a bridge) as "sthir": [{{"naam": "pul", "x": ["<from>", "<to>"]}}]. Leave out a
-  stretch that happens nowhere among these places (a ball rolling inside a coach, a ball thrown up).
+  thing that stands still in the scene (a bridge, a building's roof) as "sthir": [{{"naam": "pul", "x": ["<from>",
+  "<to>"]}}] or [{{"naam": "imarat", "x": ["0", "<its height>"]}}]. Leave out a stretch that happens nowhere among these
+  places (a ball rolling inside a coach).
 Choose x = 0 and the start times so that the script's own story reads true (a train that reaches a bridge after some
 seconds starts that far back). Never bend a motion to reach a number: if the script's number cannot come out of a true
 motion, keep the motion and say so in kya ("script kehti hai …, gati se …").

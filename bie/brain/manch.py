@@ -582,7 +582,9 @@ def plan(question: dict, script: dict, course: str = "") -> dict:
             lines = sorted(i for i, where in at.items() if where in shown)
             if not lines:
                 continue
-            missing = [s.get("naam") for s in d.get("sthir") or [] if s.get("naam") not in JAGAH_FIXTURES.get(d.get("jagah"), {})]
+            # an upright place's building is its plate (its sthir only says how tall it is)
+            missing = [s.get("naam") for s in d.get("sthir") or [] if d.get("jagah") not in UP and
+                       s.get("naam") not in JAGAH_FIXTURES.get(d.get("jagah"), {})]
             drawn = looks_for(model, list(d.get("cheez") or [])[:2])
             missing += [c for c, look in zip(d.get("cheez") or [], drawn)
                         if not look or look[0] not in JAGAH_KINDS.get(d.get("jagah"), set())]
@@ -640,7 +642,7 @@ def pictures(the_plan: dict) -> list:
     ids = []
     for scene in the_plan.get("scenes") or []:
         ids.append("plate-" + JAGAH_PLATE[scene["jagah"]])
-        ids += [JAGAH_FIXTURES[scene["jagah"]][s["naam"]] for s in scene.get("sthir") or []]
+        ids += [JAGAH_FIXTURES[scene["jagah"]][s["naam"]] for s in scene.get("sthir") or [] if scene["jagah"] not in UP]
         from .saancha import gati
         for look in looks_for(gati.lao(scene["model"]), scene["cheez"][:2]):
             ids += [x for x in look[1:3] if x]
@@ -788,7 +790,8 @@ def apply(film: dict, the_plan: dict) -> dict:
         scene_form = {"gati": scene["model"], "jagah": scene["jagah"], "plate": "plate-" + JAGAH_PLATE[scene["jagah"]],
                       "from": 0, "movers": movers,
                       "fixtures": [{"naam": s["naam"], "img": JAGAH_FIXTURES[scene["jagah"]][s["naam"]], "x": s["x"],
-                                    "lane": "near"} for s in scene.get("sthir") or []],
+                                    "lane": "near"} for s in scene.get("sthir") or [] if scene["jagah"] not in UP],
+                      **({"sthir": [dict(s) for s in scene.get("sthir") or []]} if scene["jagah"] in UP else {}),
                       "cams": cams, "views": views, "cards": cards,
                       "marks": {"number_line": {"y": 0.78, "zero": 0, "step": 20 if wide >= 100 else 10 if wide > 45 else 5,
                                                 "label": "0"}, "clock": True,

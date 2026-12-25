@@ -298,14 +298,16 @@ class Upright(unittest.TestCase):
         model = {"schema": "bie.gati/1", "id": "u", "naam": "u", "heading": ["2.4"], "ikai": {"x": "m", "t": "s"},
                  "cheezein": {"gend": {"naam": "Ball (Example 2.3)", "chhota": "gend"}},
                  "gati": {"gend": [{"t": [0, 5], "x0": 25, "v0": 20, "a": -10}]},
-                 "drishya": [{"naam": "Imarat se upar phenki gend", "cheez": ["gend"], "jagah": "imarat", "kahan": ["2.4-k3 lines 1-2"]}]}
+                 "drishya": [{"naam": "Imarat se upar phenki gend", "cheez": ["gend"], "jagah": "imarat", "kahan": ["2.4-k3 lines 1-2"],
+                              "sthir": [{"naam": "imarat", "x": ["0", "25"]}]}]}
         self.assertEqual(gati.jaanch(model), [])
         says = ["Gend 25 m oonchi imarat se 20 m/s se upar phenki.", "Woh upar jaakar wapas zameen par girti hai."]
         script = {"parts": [{"points": [{"id": "2.4-k3", "says": says}]}]}
         question = {"heading": {"section": "2.4"}, "course": "Physics", "teacher_lines": [{"roman": x, "point": "2.4-k3"} for x in says]}
         with mock.patch.object(gati, "sab", lambda: ["u"]), mock.patch.object(gati, "lao", lambda name: model):
             plan = manch.plan(question, script, "Physics")
-            self.assertEqual([p["id"] for p in manch.pictures(plan)], ["plate-imarat", "ball-red"])
+            self.assertEqual([p["id"] for p in manch.pictures(plan)], ["plate-imarat", "ball-red"])   # the building is the plate
+            self.assertEqual(plan.get("waiting") or [], [])
             plan["dekha_se"] = {}
             film = {"shots": [{"id": "S1", "place": manch.WORLD + "Imarat se upar phenki gend", "visual": {"type": "photo"},
                                "sentences": [{"roman": x} for x in says]}]}
@@ -318,6 +320,7 @@ class Upright(unittest.TestCase):
         self.assertEqual(form["cams"], [{"line": 0, "mode": "fixed", "c": 0, "w": 55.0}])
         self.assertNotIn("number_line", form["marks"])
         self.assertEqual((stage["axis"], stage["tracks"], stage["plate_span"]), ("y", {"near": 0.9}, 55.0))
+        self.assertEqual((form["fixtures"], stage["roof_m"]), ([], 25.0))           # as tall as the model's building
 
 
 class Scenes(unittest.TestCase):
