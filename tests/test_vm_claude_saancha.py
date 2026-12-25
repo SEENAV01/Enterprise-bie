@@ -132,5 +132,53 @@ class Stage(unittest.TestCase):
             self.assertFalse((out / "work").exists())
 
 
+class MotionModel(unittest.TestCase):
+    """A Physics heading about motion: BIE's writer writes its gati model (Navin, 25 December 2026, 19:07)."""
+    COURSE = "NEET / JEE + Class 11 Physics (NCERT), Chapter 2: Motion in a Straight Line"
+
+    def test_the_writer_writes_the_motion_checked_by_code_and_compared(self):
+        from bie.brain.saancha import gati
+        theirs = gati.lao("keph102_2_1")
+        with tempfile.TemporaryDirectory() as tmp:
+            run_dir, out = Path(tmp) / "run", Path(tmp) / "out"
+            run_dir.mkdir()
+            items = {"p001-i4": {"content": "Motion is common to everything in the universe.", "ncert_section": "2.1",
+                                 "ncert_title": "Introduction"}}
+            (run_dir / "chapter_map.json").write_text(json.dumps({"items": items}), encoding="utf-8")
+            points = [{"id": f"2.1-k{k}", "says": [f"Line {n} of k{k}." for n in range(1, 10)]} for k in (6, 8)]
+            (run_dir / "script.json").write_text(json.dumps({"parts": [{"section": "2.1", "points": points}]}), encoding="utf-8")
+            cmds = []
+
+            def writer(cmd, **kw):
+                cmds.append(cmd)
+                draft = copy.deepcopy(theirs)
+                if len(cmds) == 1:
+                    draft["likha"][2]["kitna"] = "25"                    # the engine reaches the far end at 20 s, not 25
+                    draft["likha"][3]["kahan"] = "2.1-k8 line 40"          # no such line
+                (out / "work" / "gati.json").write_text(json.dumps(draft, ensure_ascii=False), encoding="utf-8")
+                return argparse.Namespace(returncode=0, stderr="", stdout=json.dumps({"result": "DONE", "session_id": "s", "num_turns": 2}))
+            args = argparse.Namespace(out=str(out), from_run=str(run_dir), chapter_map="", videos="h2-1", course=self.COURSE)
+            got = vs.run_saancha(args, run=writer, binary="claude")
+            self.assertEqual((got["status"], got["kind"], got["rounds"], got["error"]), ("ok", "gati", 2, None), got)
+            self.assertEqual(got["mel"]["keph102_2_1"]["facts"], [6, 6])
+            self.assertIn("2.1-k6", cmds[0][2])                             # the script's points, numbered
+            self.assertIn("line 9: Line 9 of k6.", cmds[0][2])
+            self.assertIn("motion gives 20", cmds[1][2])
+            self.assertIn("point 2.1-k8 has lines 1 to 9", cmds[1][2])
+            refused = cmds[0][cmds[0].index("--disallowedTools") + 1:]
+            self.assertIn(f"Read(/{ROOT / 'bie/brain/saancha/gati_namune/keph102_2_1.json'})", refused)
+            self.assertEqual(gati.jaanch(json.loads((out / "gati.json").read_text(encoding="utf-8"))), [])
+            self.assertFalse((out / "work").exists())
+
+    def test_only_a_physics_motion_heading_takes_this_way(self):
+        self.assertTrue(vs.is_motion(self.COURSE, "Introduction"))
+        self.assertFalse(vs.is_motion("NEET + Class 11 Biology (NCERT), Chapter 12: Respiration in Plants", "ETS"))
+        self.assertFalse(vs.is_motion("Class 11 Physics, Chapter 1: Units and Measurement", "Introduction"))
+
+    def test_the_example_the_writer_learns_from_holds(self):
+        from bie.brain.saancha import gati
+        self.assertEqual(gati.jaanch(vs.GATI_EXAMPLE), [])
+
+
 if __name__ == "__main__":
     unittest.main()

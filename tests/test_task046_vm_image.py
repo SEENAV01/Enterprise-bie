@@ -88,6 +88,35 @@ class ImagesThroughThePlan(Base):
         self.assertFalse(call["api_key_visible"])
         self.assertIn("read-only", call["args"])
 
+    def test_two_pictures_at_once_take_turns_and_each_keeps_its_own_file(self):
+        # jobs manch-k6-a and manch-k6-b (25 December 2026) ran at the same moment on the VM and both took the newest
+        # new file of Codex's shared folder: the plate was lost; now a lock in CODEX_HOME makes the second call wait
+        import threading
+        import fcntl
+        results, held = {}, []
+        real = self.client()._generate_image
+
+        def slow(*a, **k):
+            with open(self.home / ".bie-image.lock") as probe:          # the lock is held while a picture is taken
+                try:
+                    fcntl.flock(probe, fcntl.LOCK_EX | fcntl.LOCK_NB)
+                    held.append(False)
+                    fcntl.flock(probe, fcntl.LOCK_UN)
+                except BlockingIOError:
+                    held.append(True)
+            return real(*a, **k)
+        def one(name):
+            c = self.client()
+            c._generate_image = slow
+            results[name] = c.generate_image(PROMPT, self.base / "out" / name)
+        threads = [threading.Thread(target=one, args=(n,)) for n in ("p-1", "p-2")]
+        for th in threads:
+            th.start()
+        for th in threads:
+            th.join()
+        self.assertEqual(held, [True, True])
+        self.assertEqual({r["file"] for r in results.values()}, {"p-1.png", "p-2.png"})
+
     def test_an_image_only_in_the_event_stream_is_decoded_and_none_is_an_error(self):
         info = self.client(image="base64").generate_image(PROMPT, self.base / "out" / "r2-2")
         self.assertEqual(info["found_by"], "event_base64")

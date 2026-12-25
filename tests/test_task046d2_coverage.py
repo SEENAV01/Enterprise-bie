@@ -19,6 +19,12 @@ sys.path.insert(0, str(ROOT / "tests"))
 from bie.brain import canvas_director as cd
 from bie.brain import visual_thinking as vt
 from bie.toolbox import icons
+import icon_seed  # noqa: E402
+
+
+def setUpModule():
+    icon_seed.seed()        # the icons it draws, without the network (tests/fixtures/icon_cache; CI 26 December 2026)
+
 
 BEATS = [{"beat_id": "b1", "say": "राम के पास एक साइकिल है।"}, {"beat_id": "b2", "say": "लैब में एक टेस्ट ट्यूब रखी है।"},
          {"beat_id": "b3", "say": "मेज़ पर एक किताब है।"}]
