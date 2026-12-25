@@ -1307,19 +1307,20 @@ function msX(id,t){const P=MS.st.gati[id];if(!P||!P.length)return 0;const q=msPi
 function msV(id,t){const P=MS.st.gati[id];if(!P||!P.length)return 0;const sp=msSpan(P);if(t<sp[0]||t>sp[1])return 0;const q=msPiece(P,t);return msPoly(msDer(q[0][2]),q[1]);}
 function msAt(list,t){let k=-1;(list||[]).forEach((e,i)=>{if(t>=e.t)k=i;});return k;}
 function msTimes(list){return (list||[]).map(e=>Object.assign({},e,{t:(MS.starts[Math.max(0,Math.min(MS.starts.length-1,e.line|0))]||0)+(+e.at||0)}));}
-function msSeam(img){const c=document.createElement('canvas'),s=MSH/img.height,w=Math.round(img.width*s),o=Math.round(w*.12);
-  c.width=w-o;c.height=MSH;const g=c.getContext('2d');g.drawImage(img,0,0,w,MSH);
-  const tmp=document.createElement('canvas');tmp.width=o;tmp.height=MSH;const q=tmp.getContext('2d');q.drawImage(img,-(w-o),0,w,MSH);
-  const m=q.createLinearGradient(0,0,o,0);m.addColorStop(0,'rgba(0,0,0,1)');m.addColorStop(1,'rgba(0,0,0,0)');q.globalCompositeOperation='destination-in';q.fillStyle=m;q.fillRect(0,0,o,MSH);
-  g.drawImage(tmp,0,0);return c;}
+// the plate made seamless once, at its own resolution (at least the stage's height: a nearer look draws it larger)
+function msSeam(img){const H=Math.max(MSH,img.height),c=document.createElement('canvas'),s=H/img.height,w=Math.round(img.width*s),o=Math.round(w*.12);
+  c.width=w-o;c.height=H;const g=c.getContext('2d');g.drawImage(img,0,0,w,H);
+  const tmp=document.createElement('canvas');tmp.width=o;tmp.height=H;const q=tmp.getContext('2d');q.drawImage(img,-(w-o),0,w,H);
+  const m=q.createLinearGradient(0,0,o,0);m.addColorStop(0,'rgba(0,0,0,1)');m.addColorStop(1,'rgba(0,0,0,0)');q.globalCompositeOperation='destination-in';q.fillStyle=m;q.fillRect(0,0,o,H);
+  g.drawImage(tmp,0,0);c.k=H/MSH;return c;}
 // each band after the first fades in over a few rows at its top; one fill over the whole band, because destination-in
 // empties every pixel outside the shape it fills (manch.html, 26 December 2026)
-function msBands(seam){const L=MS.st.layers&&MS.st.layers.length?MS.st.layers:[{top:0,bottom:1,speed:1}],tw=seam.width,f=Math.round(MSH*.012);
-  return L.map((b,k)=>{const y0=Math.max(0,Math.round(b.top*MSH)-(k?f:0)),y1=Math.round(b.bottom*MSH),c=document.createElement('canvas');
+function msBands(seam){const L=MS.st.layers&&MS.st.layers.length?MS.st.layers:[{top:0,bottom:1,speed:1}],tw=seam.width,SH=seam.height,f=Math.round(SH*.012);
+  return L.map((b,k)=>{const y0=Math.max(0,Math.round(b.top*SH)-(k?f:0)),y1=Math.round(b.bottom*SH),c=document.createElement('canvas');
     c.width=tw;c.height=Math.max(1,y1-y0);const g=c.getContext('2d');g.drawImage(seam,0,y0,tw,y1-y0,0,0,tw,y1-y0);
     if(k){const m=g.createLinearGradient(0,0,0,c.height);m.addColorStop(0,'rgba(0,0,0,0)');m.addColorStop(Math.min(1,f/c.height),'rgba(0,0,0,1)');m.addColorStop(1,'rgba(0,0,0,1)');
       g.globalCompositeOperation='destination-in';g.fillStyle=m;g.fillRect(0,0,tw,c.height);}
-    return {c,y0,speed:+b.speed||1};});}
+    return {c,y0:y0/seam.k,k:seam.k,speed:+b.speed||1};});}
 function stageBuild(s){const st=s.stage,c=el('canvas','mstage');$('world').appendChild(c);
   MS={s,st,c,img:{},bands:null,starts:[],line0:+st.from||0,start:performance.now(),held:null};
   // the voice's own clock: each line starts after the lines before it (voice and pause)
@@ -1355,7 +1356,7 @@ function msGround(k,cs){const c=cs[k],t0=c.t,t1=k+1<cs.length?cs[k+1].t:MS.end,m
     c._c=ids.reduce((a,id)=>a+(c.look==='front'?msX(id,mid)-w*.15:c.look==='tail'?msX(id,mid)-L(id)+w*.15:msX(id,mid)-Math.min(L(id),w)/2),0)/Math.max(1,ids.length);}return c._c;}
 // a fixed thing (a bridge from 0 to 400 m) stands at its own place on its track, its deck on the track's line
 function msFixture(X,f,cam){const im=MS.img['fx:'+f.naam];if(!im||!im.naturalWidth)return;const s=f.lane==='far'?(+MS.st.far_scale||.86):1,pxm=MSW/cam.w*s;
-  const x0=MSW/2+(f.x0-cam.c)*MSW/cam.w,w=(f.x1-f.x0)*pxm,h=f.h_m*pxm,y=(MS.st.tracks||{})[f.lane]*MSH;if(x0>MSW+20||x0+w<-20)return;
+  const x0=MSW/2+(f.x0-cam.c)*MSW/cam.w,w=(f.x1-f.x0)*pxm,h=f.h_m*pxm,y=msLane(f.lane);if(x0>MSW+20||x0+w<-20)return;
   // under a bridge the ground is its river: from just under the deck down over the plate's ballast and verge, water in
   // the colour of the picture's own river, darker at the top, with thin ripples that drift; its two ends faded into the
   // banks; the span is drawn over it, piers standing in it (the picture's own rows, stretched or repeated, read as a
@@ -1375,6 +1376,8 @@ function msCam(t){const cs=MS.cams.length?MS.cams:[{t:0,mode:'fixed',c:0,w:120}]
   const one=(c,i)=>({c:c.mode==='follow'?msX(c.mover,t)+(+c.offset||0):c.mode==='ground'?msGround(i,cs):+c.c||0,w:+c.w||120,ride:c.mode==='follow'?c.mover:null});
   const now=one(cs[k],k),ch=+cs[k].ease||0;if(!k||!ch||t>=cs[k].t+ch)return now;
   const before=one(cs[k-1],k-1),u=ease((t-cs[k].t)/ch);return {c:before.c+(now.c-before.c)*u,w:before.w+(now.w-before.w)*u,ride:u>.5?now.ride:before.ride};}
+// a lane's line on the screen, the plate drawn larger about the near lane's line (MS.zoom)
+function msLane(lane){const T=MS.st.tracks||{},yT=(T.near||.6)*MSH;return yT+((T[lane]!=null?T[lane]:T.near||.6)*MSH-yT)*(MS.zoom||1);}
 function msRR(X,x,y,w,h,r){X.beginPath();X.moveTo(x+r,y);X.arcTo(x+w,y,x+w,y+h,r);X.arcTo(x+w,y+h,x,y+h,r);X.arcTo(x,y+h,x,y,r);X.arcTo(x,y,x+w,y,r);X.closePath();}
 function msLabel(X,x,y,txt,bg,fg,size){X.font=`700 ${size||22}px Figtree, system-ui, sans-serif`;const w=X.measureText(txt).width+22;X.fillStyle=bg;msRR(X,x-w/2,y-18,w,36,10);X.fill();
   X.fillStyle=fg;X.textAlign='center';X.textBaseline='middle';X.fillText(txt,x,y+1);}
@@ -1382,7 +1385,7 @@ function msArrow(X,x,y,len,col,txt){const s=Math.sign(len)||1;X.save();X.shadowC
   if(Math.abs(len)>6){X.beginPath();X.moveTo(x,y);X.lineTo(x+len-s*16,y);X.stroke();X.beginPath();X.moveTo(x+len,y);X.lineTo(x+len-s*22,y-13);X.lineTo(x+len-s*22,y+13);X.closePath();X.fill();}
   else{X.beginPath();X.arc(x,y,8,0,7);X.fill();}X.restore();msLabel(X,x+len/2,y-32,txt,col,'#fff',20);}
 function msTrain(X,m,front,cam,v){const im=MS.img[m.id];if(!im||!im.naturalWidth)return null;const s=m.lane==='far'?(+MS.st.far_scale||.86):1,pxm=MSW/cam.w*s;
-  const w=m.length_m*pxm,h=im.naturalHeight*w/im.naturalWidth,x1=MSW/2+(front-cam.c)*MSW/cam.w,y=(MS.st.tracks||{})[m.lane]*MSH;
+  const w=m.length_m*pxm,h=im.naturalHeight*w/im.naturalWidth,x1=MSW/2+(front-cam.c)*MSW/cam.w,y=msLane(m.lane);
   if(x1<-20||x1-w>MSW+20)return null;X.fillStyle='rgba(0,0,0,.28)';X.beginPath();X.ellipse(x1-w/2,y+2,w/2,4*s,0,0,7);X.fill();
   const bob=reduced?0:Math.sin(front*1.7)*.6*s;X.drawImage(im,x1-w,y-h+bob,w,h);
   // the wheels turn with the ground speed: the band of bogies blurs, however the camera moves
@@ -1439,19 +1442,30 @@ function msGraph(X,t){const G=(MS.st.marks||{}).graph;if(!G)return;const k=MS.k|
 function stageStep(now){if(!MS||!MS.c.isConnected)return;const W=$('world'),r=Math.min(2,window.devicePixelRatio||1),w=Math.round(W.clientWidth*r),h=Math.round(W.clientHeight*r);
   if(!w||!h)return;const C=MS.c;if(C.width!==w||C.height!==h){C.width=w;C.height=h;}const X=C.getContext('2d');X.setTransform(1,0,0,1,0,0);X.clearRect(0,0,w,h);
   X.setTransform(w/MSW,0,0,h/MSH,0,0);const t=stageTime(now),cam=msCam(t),pxm=MSW/cam.w,st=MS.st;
-  if(MS.bands){const tw=MS.bands[0].c.width;for(const b of MS.bands){let off=((cam.c-(+st.plate_c||0))*pxm*b.speed)%tw;if(off<0)off+=tw;for(let x=-off-tw;x<MSW+tw;x+=tw)X.drawImage(b.c,Math.round(x),b.y0);}}
+  // the plate shows plate_span metres across: a nearer look draws it larger, about the near lane's line, so a car keeps
+  // its true size against the road (a 4 m car on an 80 m plate seen 30 m wide; 26 December 2026); never smaller
+  MS.zoom=Math.max(1,(+st.plate_span||cam.w)/cam.w);const Z=MS.zoom,yT=((st.tracks||{}).near||.6)*MSH;
+  if(MS.bands){const tw=MS.bands[0].c.width/MS.bands[0].k*Z;for(const b of MS.bands){let off=((cam.c-(+st.plate_c||0))*pxm*b.speed)%tw;if(off<0)off+=tw;
+    const y=yT+(b.y0-yT)*Z,h=b.c.height/b.k*Z;for(let x=-off-tw;x<MSW+tw;x+=tw)X.drawImage(b.c,Math.round(x),y,Math.ceil(tw)+1,h);}}
   for(const f of st.fixtures||[])msFixture(X,f,cam);
   const boxes={};for(const m of [...(st.movers||[])].sort((a,b)=>a.lane==='far'?-1:1))boxes[m.id]=msTrain(X,m,msX(m.id,t),cam,msV(m.id,t));
   msLine(X,cam);
   // velocities as the one who watches sees them: from the ground, or from the mover the camera rides
   const ref=cam.ride?msV(cam.ride,t):0,k=+(st.marks||{}).arrow_px_per_ms||5,G=(st.marks||{}).graph;
   for(const m of st.movers||[]){const b=boxes[m.id];if(!b)continue;const v=msV(m.id,t)-ref,kmh=Math.round(v*3.6);
-    const txt=m.naam+': '+(cam.ride===m.id?'aapke liye 0':kmh+' km/h');
+    // in the unit the script speaks (km per ghanta for the trains of 2.1, m/s for the car of 2.2)
+    const txt=m.naam+': '+(cam.ride===m.id?'aapke liye 0':st.unit==='m/s'?(+v.toFixed(1)+'').replace('-','−')+' m/s':kmh+' km/h');
     const ay=m.lane==='far'?b.top-30:b.y+52,right=G&&ay-60<250?MSW-560:MSW-170;   // a label never sits on the graph
     const mid=Math.max(170,Math.min(right,(Math.max(0,b.x0)+Math.min(MSW,b.x1))/2));msArrow(X,mid-v*k/2,ay,v*k,m.colour,txt);}
-  for(const c of MS.cards)if(t>=c.t&&t<(c.until!=null?MS.starts[c.until]||1e9:1e9)){X.globalAlpha=Math.min(1,(t-c.t)/.5);msLabel(X,(+c.x||.4)*MSW,(+c.y||.24)*MSH,c.text,'#17181c','#fff',+c.size||24);X.globalAlpha=1;}
-  const vk=msAt(MS.views,t);if(vk>=0){const v=MS.views[vk];msLabel(X,150,36,v.text,v.colour||'#17181c','#fff',22);}
-  if((st.marks||{}).clock)msLabel(X,150,82,'t = '+t.toFixed(1)+' s','#17181c','#fff',20);
+  // cards and the watcher's name go by the line (a replaying motion's clock wraps); beside a big graph they stand on its
+  // right, smaller, a long card in two lines
+  const ln=MS.k|0,bigG=((st.marks||{}).graph&&((st.marks.graph.big||[]).includes(ln))),cx=bigG?1040:null,since=(performance.now()-MS.start)/1000;
+  for(const c of MS.cards)if(c.line<=ln&&(c.until==null||ln<c.until)){X.globalAlpha=c.line===ln?Math.min(1,since/.5):1;
+    if(bigG){const words=String(c.text).split(' '),lines=[''];X.font='700 18px Figtree, system-ui';for(const w of words){const tryL=(lines[lines.length-1]+' '+w).trim();if(X.measureText(tryL).width>400&&lines[lines.length-1])lines.push(w);else lines[lines.length-1]=tryL;}
+      lines.slice(0,3).forEach((L,i)=>msLabel(X,cx,(+c.y||.24)*MSH+i*40,L,'#17181c','#fff',18));}
+    else msLabel(X,(+c.x||.4)*MSW,(+c.y||.24)*MSH,c.text,'#17181c','#fff',+c.size||24);X.globalAlpha=1;}
+  const vs=(st.views||[]).filter(v=>(v.line|0)<=ln),v=vs[vs.length-1];if(v)msLabel(X,bigG?cx:150,bigG?MSH*.07:36,v.text,v.colour||'#17181c','#fff',22);
+  if((st.marks||{}).clock)msLabel(X,bigG?cx:150,bigG?MSH*.07+46:82,'t = '+t.toFixed(1)+' s','#17181c','#fff',20);
   msGraph(X,t);}
 function clearShot(){clip=null;MS=null;actors=[];fields=[];fxc=null;labels=[];texts=[];parts={};riders=[];alive=null;if(ask){ask.card.remove();ask=null;}$('world').innerHTML='';$('ssvg').innerHTML='';$('labels').innerHTML='';}
 function placeSides(){document.querySelectorAll('#stage>.side').forEach(c=>{const a=Math.max(0,toScreen(+c.dataset.lo,50)[0]),b=Math.min(100,toScreen(+c.dataset.hi,50)[0]);

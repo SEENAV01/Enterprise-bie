@@ -40,6 +40,9 @@ PLATES = {
               "vehicle, no people, no animals. " + NO_TEXT),
 }
 
+# how many metres across each plate shows (asked so in its prompt): the player draws a plate larger for a nearer look
+PLATE_SPAN_M = {"rail2": 150.0, "sadak": 80.0}
+
 # the plate each place is drawn on, and the picture of each fixed thing a place has (a bridge is the farmland's track with
 # the bridge's own spans standing from its start to its end)
 JAGAH_PLATE = {"rail2": "rail2", "pul": "rail2", "sadak": "sadak"}
@@ -414,8 +417,8 @@ def stage(scene: dict, pictures: dict, model: dict | None = None) -> dict:
     for f in scene.get("fixtures") or []:
         fixtures.append(dict(fixture_strip(Image.open(pictures[f["img"]]), float(f["x"][1]) - float(f["x"][0])),
                              naam=f.get("naam") or "", x0=float(f["x"][0]), x1=float(f["x"][1]), lane=f.get("lane", "near")))
-    width = round(plate.width * 720 / plate.height)
-    return {"plate": _uri(plate.resize((width, 720)), "JPEG"), "tracks": lines,
+    span = PLATE_SPAN_M.get(str(scene.get("plate") or "").replace("plate-", ""))
+    return {"plate": _uri(plate, "JPEG"), "tracks": lines, **({"plate_span": span} if span else {}),
             "layers": scene.get("layers") or default_layers(lines), "far_scale": float(scene.get("far_scale") or 0.85),
             "plate_c": float(scene.get("plate_c") or 0), "movers": out, "fixtures": fixtures,
             "gati": {m["id"]: pieces(model, m["cheez"]) for m in movers}, "from": float(scene.get("from") or 0),
@@ -423,7 +426,7 @@ def stage(scene: dict, pictures: dict, model: dict | None = None) -> dict:
             "cards": list(scene.get("cards") or []), "marks": dict(scene.get("marks") or {}), "laid": laid,
             **({"anchor": dict(scene["anchor"])} if scene.get("anchor") else {}),
             **({"anchors": [dict(a) for a in scene["anchors"]]} if scene.get("anchors") else {}),
-            **({"loop": True} if scene.get("loop") else {})}
+            **({"loop": True} if scene.get("loop") else {}), **({"unit": scene["unit"]} if scene.get("unit") else {})}
 
 
 # ---- the film line: which lines go on the manch, and the shots code writes for them -----------------------------------
@@ -689,7 +692,8 @@ def apply(film: dict, the_plan: dict) -> dict:
                       "fixtures": [{"naam": s["naam"], "img": JAGAH_FIXTURES[scene["jagah"]][s["naam"]], "x": s["x"],
                                     "lane": "near"} for s in scene.get("sthir") or []],
                       "cams": cams, "views": views, "cards": cards,
-                      "marks": {"number_line": {"y": 0.78, "zero": 0, "step": 20, "label": "0"}, "clock": True,
+                      "marks": {"number_line": {"y": 0.78, "zero": 0, "step": 20 if wide >= 100 else 10 if wide > 45 else 5,
+                                                "label": "0"}, "clock": True,
                                 "graph": {"title": "x–t graph (gati model se)"}}}
         # the graph: big on the lines about the graph, v-t on the lines about velocity against time, and each checked
         # fact's own geometry on its line (a secant, a tangent, a point)
@@ -732,6 +736,15 @@ def apply(film: dict, the_plan: dict) -> dict:
         said = sum(max(2.5, 0.075 * len(str(s.get("roman") or ""))) for s in sentences)
         if not anchors and length < 0.6 * said:
             scene_form["loop"] = True
+            # a replaying motion is watched whole from one place: the stretch it covers, with room on both sides
+            reach = [float(gati.x(model, m["cheez"], p)) for m in movers for p in gati.span(model, m["cheez"])]
+            lo, hi = min(reach), max(reach)
+            scene_form["cams"] = [{"line": 0, "mode": "fixed", "c": (lo + hi) / 2 + longest / 2,
+                                   "w": round(max(wide, 1.4 * (hi - lo + longest)), 1)}]
+            scene_form["views"] = [{"line": 0, "text": "Zameen se", "colour": "#2e7d32"}]
+        # the unit the script speaks: km per ghanta when a fact of the scene says it, else metres per second
+        scene_form["unit"] = "km/h" if any(re.search(r"(?i)\bkm\b", str(f.get("kya") or "")) for f in scene.get("facts") or []) \
+            or any(re.search(r"(?i)km per ghanta|km/h", str(s.get("roman") or "")) for s in sentences) else "m/s"
         if scene_form["fixtures"]:
             # a scene round a fixed thing is watched whole from one place: the bridge and its two ends in view while the
             # long train crosses it (a riding or cutting camera lost the bridge in 2.1e's first try)
