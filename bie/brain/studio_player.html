@@ -1387,7 +1387,9 @@ function msArrow(X,x,y,len,col,txt){const s=Math.sign(len)||1;X.save();X.shadowC
 function msTrain(X,m,front,cam,v){const im=MS.img[m.id];if(!im||!im.naturalWidth)return null;const s=m.lane==='far'?(+MS.st.far_scale||.86):1,pxm=MSW/cam.w*s;
   const w=m.length_m*pxm,h=im.naturalHeight*w/im.naturalWidth,x1=MSW/2+(front-cam.c)*MSW/cam.w,y=msLane(m.lane);
   if(x1<-20||x1-w>MSW+20)return null;X.fillStyle='rgba(0,0,0,.28)';X.beginPath();X.ellipse(x1-w/2,y+2,w/2,4*s,0,0,7);X.fill();
-  const bob=reduced?0:Math.sin(front*1.7)*.6*s;X.drawImage(im,x1-w,y-h+bob,w,h);
+  // a person going back turns round (a picture drawn facing right, mirrored); a vehicle backs up facing as it was
+  const bob=reduced?0:Math.sin(front*1.7)*.6*s,back=m.turns&&v<-.05;
+  if(back){X.save();X.translate(2*x1-w,0);X.scale(-1,1);X.drawImage(im,x1-w,y-h+bob,w,h);X.restore();}else X.drawImage(im,x1-w,y-h+bob,w,h);
   // the wheels turn with the ground speed: the band of bogies blurs, however the camera moves
   if(Math.abs(v)>.5&&!reduced){const band=h*.17;X.save();X.beginPath();X.rect(x1-w,y-band+bob,w,band);X.clip();X.filter=`blur(${Math.min(3,Math.abs(v)/8).toFixed(1)}px)`;X.drawImage(im,x1-w,y-h+bob,w,h);X.restore();}
   // a long mover's two ends named (the 600 m train on the bridge: its engine, its last coach)

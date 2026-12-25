@@ -91,6 +91,9 @@ MOVERS = {
     "cycle-green": ("Photorealistic side view of a young man in a green shirt riding an ordinary black bicycle, seen exactly "
                     "from the side, perfectly level, going right, the whole rider and both wheels in view. Alone on a plain "
                     "pure white background, no road, no ground, no shadow, nothing else in the picture. " + NO_TEXT),
+    "walker": ("Photorealistic side view of a young Indian man in a white kurta and blue jeans walking, seen exactly from the "
+               "side, perfectly level, going right, mid-stride, the whole figure from head to shoes in view. Alone on a plain "
+               "pure white background, no ground, no shadow, nothing else in the picture. " + NO_TEXT),
     "engine-blue": ("Photorealistic side elevation of a modern Indian electric locomotive painted blue with a white band, "
                     "seen exactly from the side, perfectly level, facing right with its driver's cab at the right end, the "
                     "whole body, bogies and wheels in view, a pantograph folded on the roof. Alone on a plain pure white "
@@ -177,7 +180,7 @@ def cut(image, box=None, tol: float = 28.0, feather: float = 1.2, strict: float 
 # real lengths in metres of the movers' pictures, so a train is put together to scale (an Indian coach about 23 m, an
 # electric locomotive about 20 m, a suburban car about 21 m)
 LENGTH_M = {"engine-red": 20.0, "coach-red": 23.0, "cab-yellow": 21.0, "car-yellow": 21.0, "engine-blue": 20.0,
-            "coach-blue": 23.0, "car-red": 3.8, "car-blue": 4.6, "bus-yellow": 12.0, "cycle-green": 1.8}
+            "coach-blue": 23.0, "car-red": 3.8, "car-blue": 4.6, "bus-yellow": 12.0, "cycle-green": 1.8, "walker": 0.6}
 
 
 def to_length(sprite, metres: float, px_per_m: float):
@@ -412,7 +415,7 @@ def stage(scene: dict, pictures: dict, model: dict | None = None) -> dict:
             strip = to_length(engine, length, PX_PER_M)
         out.append({"id": m["id"], "img": _uri(strip), "lane": m.get("lane", "near"), "length_m": strip.width / PX_PER_M,
                     "naam": m.get("naam") or m["id"], "colour": m.get("colour") or COLOURS[n % len(COLOURS)],
-                    **({"tags": dict(m["tags"])} if m.get("tags") else {})})
+                    **({"tags": dict(m["tags"])} if m.get("tags") else {}), **({"turns": True} if m.get("turns") else {})})
     fixtures = []
     for f in scene.get("fixtures") or []:
         fixtures.append(dict(fixture_strip(Image.open(pictures[f["img"]]), float(f["x"][1]) - float(f["x"][0])),
@@ -442,8 +445,12 @@ KINDS = {
     "cycle": {"words": re.compile(r"(?i)cycle|saikil|bicycle"), "looks": (("cycle-green", None, "#2e7d32"),)},
     "car": {"words": re.compile(r"(?i)\bcar\b|\bkaar\b|\bgaadi\b"), "looks": (("car-red", None, "#c62828"),
                                                                           ("car-blue", None, "#1565c0"))},
+    # a person walking or running (2.2g: home to the shop and back); a person turns round to walk back, a vehicle does not
+    "person": {"words": re.compile(r"(?i)\baadmi\b|\binsaan\b|\bladk[aie]\b|\bvyakti\b|\bperson\b|\brunner\b|"
+                                   r"\bdaudne wal|\bchalne wal|\bpaidal\b"), "looks": (("walker", None, "#6a1b9a"),),
+               "turns": True},
 }
-JAGAH_KINDS = {"rail2": {"train"}, "pul": {"train"}, "sadak": {"car", "bus", "cycle"}}
+JAGAH_KINDS = {"rail2": {"train"}, "pul": {"train"}, "sadak": {"car", "bus", "cycle", "person"}}
 
 
 def kind_of(naam: str) -> str | None:
@@ -632,6 +639,7 @@ def apply(film: dict, the_plan: dict) -> dict:
         for n, (c, look) in enumerate(zip(scene["cheez"][:2], looks_for(model, scene["cheez"][:2]))):   # near and far lanes
             kind, engine, coach, colour = look
             movers.append({"id": c, "cheez": c, "lane": "near" if n == 0 else "far", "engine": engine,
+                           **({"turns": True} if KINDS[kind].get("turns") else {}),
                            **({"coach": coach, "coach_m": LENGTH_M[coach]} if coach else {"length_m": LENGTH_M[engine]}),
                            "engine_m": LENGTH_M[engine],
                            "naam": str((things.get(c) or {}).get("chhota") or _short((things.get(c) or {}).get("naam") or c)),

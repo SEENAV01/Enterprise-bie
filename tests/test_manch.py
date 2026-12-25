@@ -198,8 +198,9 @@ def field_with_road(w=800, h=450, road=(0.6, 0.66)):
 class Kinds(unittest.TestCase):
     def test_a_things_kind_is_read_from_its_name_and_each_gets_its_own_look(self):
         self.assertEqual([manch.kind_of(n) for n in ("Aapki train (100 km per ghanta)", "Car (Fig. 2.1)", "Bus (12 m)",
-                                                     "Cycle wala", "Ball (Example 2.3)")],
-                         ["train", "car", "bus", "cycle", None])
+                                                     "Cycle wala", "Ball (Example 2.3)", "Ghar se dukaan jaata aadmi")],
+                         ["train", "car", "bus", "cycle", None, "person"])
+        self.assertTrue(manch.KINDS["person"].get("turns"))                   # a person walking back turns round
         model = {"cheezein": {"a": {"naam": "Car 1"}, "b": {"naam": "Car 2"}, "g": {"naam": "Gend"}}}
         looks = manch.looks_for(model, ["a", "b", "g"])
         self.assertEqual([x[1] for x in looks[:2]], ["car-red", "car-blue"])
