@@ -952,9 +952,6 @@ console.log(JSON.stringify({d,points:out}));"""
         self.assertIn("d:ringPath(P)", area)
 
 
-if __name__ == "__main__":
-    unittest.main()
-
 
 def said(roman, voice, pins=()):
     return sentence(roman, voice, pins)
@@ -3514,3 +3511,26 @@ class NamesKeepOffStrokes(unittest.TestCase):
         # sideways, away from the part's middle, never off the frame's foot (job b6b: S9's name was pushed out)
         self.assertIn("const t=turning.find(", page)
         self.assertIn("up=a.bottom-(st.bottom-EDGE_GAP*SW)", page)
+
+
+class AskedMotionIsShown(unittest.TestCase):
+    """Navin, 25 December 2026, 19:15, on 2.1's four films: the chhaya asked for motion that the screen did not show."""
+
+    def film(self, **sentence):
+        return {"shots": [{"id": "S1", "visual": {"type": "photo", "steps": ["a", "b"]},
+                           "sentences": [dict({"roman": "Train chal padti hai."}, **sentence)]}]}
+
+    def test_a_moving_kriya_needs_something_that_moves(self):
+        self.assertTrue(studio_film.asked_motion_problems(self.film(kriya="aana-jaana")))
+        self.assertTrue(studio_film.asked_motion_problems(self.film(kriya="aana-jaana", acts=[{"part": "t", "do": "glow"}])))
+        for shown in ({"moves": [{"what": "dot", "points": [[1, 1], [9, 9]]}]}, {"acts": [{"part": "t", "do": "go"}]},
+                      {"to_step": 1}, {"effects": [{"kind": "spread"}]}):
+            self.assertEqual(studio_film.asked_motion_problems(self.film(kriya="aana-jaana", **shown)), [], shown)
+
+    def test_a_still_kriya_or_no_chhaya_is_not_asked(self):
+        self.assertEqual(studio_film.asked_motion_problems(self.film(kriya="dikhna")), [])
+        self.assertEqual(studio_film.asked_motion_problems(self.film()), [])
+
+
+if __name__ == "__main__":
+    unittest.main()
