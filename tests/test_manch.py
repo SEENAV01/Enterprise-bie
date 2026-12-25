@@ -195,6 +195,14 @@ def field_with_road(w=800, h=450, road=(0.6, 0.66)):
     return im
 
 
+class Roof(unittest.TestCase):
+    def test_a_buildings_roof_is_found_against_the_sky(self):
+        im = Image.new("RGB", (800, 450), (150, 190, 235))
+        ImageDraw.Draw(im).rectangle((60, 90, 260, 405), fill=(200, 196, 188))       # the building, roof at 90 px
+        ImageDraw.Draw(im).rectangle((0, 405, 800, 450), fill=(180, 150, 110))        # the ground
+        self.assertLess(abs(manch.roof_row(im) - 90 / 450), 0.01)
+
+
 class Kinds(unittest.TestCase):
     def test_a_things_kind_is_read_from_its_name_and_each_gets_its_own_look(self):
         self.assertEqual([manch.kind_of(n) for n in ("Aapki train (100 km per ghanta)", "Car (Fig. 2.1)", "Bus (12 m)",

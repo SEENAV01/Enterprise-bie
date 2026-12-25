@@ -257,6 +257,23 @@ def tracks(plate) -> list:
     return out
 
 
+def roof_row(plate, ground: float = 0.9) -> float:
+    """Where an upright place's building ends at the top, as a fraction of the plate's height: the first row from the top
+    where the left half differs from the sky (the top-right corner's colour) across a tenth of the width or more. The
+    building of job manch-imarat-a's plate ends at 0.13: the frame shows 29 m, not the 55 m asked."""
+    import numpy as np
+    from PIL import Image
+    im = (Image.open(plate) if not hasattr(plate, "convert") else plate).convert("RGB")
+    a = np.asarray(im).astype(np.float32)
+    h, w, _ = a.shape
+    sky = np.median(a[: max(2, h // 20), int(w * 0.85):].reshape(-1, 3), axis=0)
+    for y in range(int(0.02 * h), int(ground * h)):
+        row = a[y, : w // 2]
+        if (np.sqrt(((row - sky) ** 2).sum(axis=1)) > 40).mean() > 0.2:
+            return round(y / h, 4)
+    return round(ground * 0.2, 4)
+
+
 def road_lanes(plate, lanes: int = 2) -> dict:
     """A road plate's lanes as wheel lines: the road is the widest band of rows that are grey (little colour) and of a
     middle brightness across the whole width; a near-lane vehicle's wheels stand three quarters down the band, a far
@@ -412,6 +429,11 @@ def stage(scene: dict, pictures: dict, model: dict | None = None) -> dict:
     if scene.get("jagah") in UP:                         # an upright place: x is the height above its ground line
         plate = Image.open(pictures[scene["plate"]]).convert("RGB")
         lines, laid = {"near": 0.9}, {"up": True}
+        # its building is as tall as the model says (a fixed thing "imarat", else where the first mover starts): the
+        # roof found on the plate, the plate drawn to that scale and the sky carried on above it
+        tall = [float(s["x"][1]) for s in scene.get("sthir") or [] if s.get("naam") == "imarat"] or \
+            [max(float(gati.x(model, m["cheez"], gati.span(model, m["cheez"])[0])), 0.0) for m in movers[:1]]
+        up = {"roof": roof_row(plate), "roof_m": tall[0] if tall and tall[0] > 0 else 25.0}
     elif scene.get("jagah") == "sadak":                   # a road has lanes, not rails
         plate = Image.open(pictures[scene["plate"]]).convert("RGB")
         lines, laid = road_lanes(plate, lanes), {"road": True}
@@ -446,7 +468,7 @@ def stage(scene: dict, pictures: dict, model: dict | None = None) -> dict:
             **({"anchor": dict(scene["anchor"])} if scene.get("anchor") else {}),
             **({"anchors": [dict(a) for a in scene["anchors"]]} if scene.get("anchors") else {}),
             **({"loop": True} if scene.get("loop") else {}), **({"unit": scene["unit"]} if scene.get("unit") else {}),
-            **({"axis": "y"} if scene.get("jagah") in UP else {})}
+            **({"axis": "y", **up} if scene.get("jagah") in UP else {})}
 
 
 # ---- the film line: which lines go on the manch, and the shots code writes for them -----------------------------------
