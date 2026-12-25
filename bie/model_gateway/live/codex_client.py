@@ -323,6 +323,21 @@ class CodexExecClient:
         return Path(self.codex_home or os.environ.get("CODEX_HOME") or Path.home() / ".codex")
 
     def generate_image(self, prompt: str, out: Path, *, model: str | None = None, reference: Path | None = None) -> dict:
+        """One picture at a time on this machine: Codex saves every picture into one shared folder and the newest new file
+        there is taken as this call's, so two calls at once could take the same file (jobs manch-k6-a and manch-k6-b,
+        25 December 2026: both got the yellow car and the plate was lost). A lock file in ``$CODEX_HOME`` makes a second
+        call wait until the first has taken its picture."""
+        import fcntl
+        home = self.home()
+        home.mkdir(parents=True, exist_ok=True)
+        with open(home / ".bie-image.lock", "a") as lock:
+            fcntl.flock(lock, fcntl.LOCK_EX)
+            try:
+                return self._generate_image(prompt, out, model=model, reference=reference)
+            finally:
+                fcntl.flock(lock, fcntl.LOCK_UN)
+
+    def _generate_image(self, prompt: str, out: Path, *, model: str | None = None, reference: Path | None = None) -> dict:
         """One picture from Codex's built-in ``image_gen`` tool through the ChatGPT plan, saved to ``out`` (its suffix
         follows the image's format). Returns where Codex put it, the seconds, the usage and the event types seen. The run
         is read-only and starts in an empty folder; only the image tool is on. ``reference``: a picture attached to the
