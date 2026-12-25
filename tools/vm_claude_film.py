@@ -885,6 +885,7 @@ def code_form(work: Path, shadow: dict, question: dict, passed: dict | None = No
         from bie.brain import manch
         film = manch.apply(film, json.loads((work / "manch.json").read_text(encoding="utf-8")))
         report["manch"] = [s["id"] for s in film["shots"] if (s.get("visual") or {}).get("type") == "manch"]
+        report["gaps"] = manch.off_stage_gaps(report.get("gaps"), shadow)   # the manch shows its own lines
     # which of the question's points each shot covers: the script points its lines come from (rule: every point is
     # covered by a shot; job b1 covered none, as code never said)
     points = question.get("points") or []

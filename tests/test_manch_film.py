@@ -342,6 +342,64 @@ class Exam(unittest.TestCase):
         self.assertEqual(imtihaan.ask(film, {}, asked)["passed"], ["q"])
 
 
+class TaughtByPh13d(unittest.TestCase):
+    """Job ph13d (BIE's first 2.1d film on the manch, 26 December 2026): what its review found, fixed in code."""
+
+    def film(self):
+        from bie.brain import manch
+        question, script = two_one()
+        plan = manch.plan(question, script, "Physics")
+        rows = [{"duniya": "Apni khidki se" if "khidki" in x["roman"] else "Do patriyan"} for x in question["teacher_lines"]]
+        manch.on_stage({"lines": rows, "duniya": []}, plan)
+        text = [x["roman"] for x in question["teacher_lines"]]
+        same, back = plan["scenes"][:2]
+        film = {"shots": [{"id": f"S{n}", "place": manch.WORLD + s["naam"], "visual": {"type": "photo"},
+                           "sentences": [{"roman": text[i]} for i in s["lines"]]} for n, s in enumerate((same, back), 1)]}
+        return manch.apply(film, plan)
+
+    def test_the_train_from_the_other_side_faces_its_way_and_riding_keeps_the_other_in_frame(self):
+        one, two = (s["visual"]["manch"] for s in self.film()["shots"])
+        self.assertEqual([m.get("faces") for m in two["movers"]], [None, "left"])       # engine first, body behind
+        ride = next(c for c in one["cams"] if c["mode"] == "follow")
+        self.assertEqual(ride["frame"], ["bagal"])
+
+    def test_the_gap_line_measures_between_the_fronts_and_minus_points_back(self):
+        shot = self.film()["shots"][0]
+        form, said = shot["visual"]["manch"], [s["roman"] for s in shot["sentences"]]
+        gap = said.index("Har ghante woh 20 km peeche ho jaati hai.")
+        self.assertEqual(form["marks"]["gap"], {"lines": [gap], "a": "apni", "b": "bagal"})
+        cam = next(c for c in form["cams"] if c["line"] == gap)
+        self.assertEqual((cam["look"], cam["movers"]), ("fronts", ["apni", "bagal"]))
+        back = said.index("Minus yaani peeche ki taraf.")
+        self.assertEqual(form["marks"]["number_line"]["minus"], [back])
+        self.assertNotIn(said.index("Yahan 80 minus 100, yaani minus 20 km per ghanta."), form["marks"]["number_line"]["minus"])
+        self.assertIn("doori: aapki train se doosri train", shot["sentences"][gap]["stage_texts"])
+        self.assertIn("− disha", shot["sentences"][back]["stage_texts"])
+        from bie.brain import manch
+        self.assertTrue(manch.PLUS.search("Ise number line par likho: apni train ki disha ko plus maano."))
+
+    def test_a_line_on_a_fact_between_two_movers_watches_both(self):
+        shot = self.film()["shots"][1]
+        form = shot["visual"]["manch"]
+        card = next(c for c in form["cards"] if "180" in c["text"])
+        cam = [c for c in form["cams"] if c["line"] <= card["line"]][-1]
+        self.assertEqual(sorted(cam["movers"]), ["apni", "ulti"])
+
+    def test_the_manchs_own_lines_are_not_gaps_and_its_shots_pass_the_picture_checks(self):
+        from bie.brain import manch
+        chhaya = {"lines": [{"n": 1, "duniya": manch.WORLD + "Do trainein"}, {"n": 2, "duniya": "Station"}]}
+        gaps = ["world 'Manch: Do trainein': no map", "line 1: aana-jaana, but none of ['Train'] is a thing BIE can move",
+                "line 2: naapna, but the map gives no two levels to measure between"]
+        self.assertEqual(manch.off_stage_gaps(gaps, chhaya), gaps[2:])
+        film = self.film()
+        film["shots"][0]["aside"] = True                       # the chhaya's everyday example: an aside, on the manch
+        self.assertEqual(studio_film.still_line_problems(film), [])
+        self.assertEqual(studio_film.place_problems(film), [])
+        self.assertFalse([p for p in studio_film.teaching_problems(film, {}) if "everyday picture" in p])
+        self.assertEqual(studio_film.time_mark({"roman": "Gend 10 km per ghanta se aage ludhkaiye."}), "")
+        self.assertEqual(studio_film.time_mark({"roman": "Isme kai hafte lagte hain."}), "kai hafte")
+
+
 class Built(unittest.TestCase):
     def test_the_player_draws_the_stage_and_its_clock_runs(self):
         try:
@@ -383,6 +441,43 @@ class Built(unittest.TestCase):
                 self.assertGreater(sum(first.getpixel((w // 2, int(y * h)))), 90, y)
             clock = (0, 0, int(w * 0.25), int(h * 0.16))                    # the clock and the view in the corner
             self.assertNotEqual(first.crop(clock).tobytes(), second.crop(clock).tobytes())
+
+    def test_the_player_faces_frames_and_starts_as_the_model_does(self):
+        try:
+            from playwright.sync_api import sync_playwright
+        except ImportError:
+            self.skipTest("playwright is not installed here")
+        import film_build
+        scene = dict(SCENE, movers=[dict(SCENE["movers"][0]), dict(SCENE["movers"][1], faces="left")],
+                     cams=[{"line": 0, "mode": "ground", "w": 120, "movers": ["apni", "bagal"], "look": "fronts"}],
+                     anchors=[{"line": 1, "t": 1.0}], marks=dict(SCENE.get("marks") or {}, gap={"lines": [0], "a": "apni", "b": "bagal"}))
+        with tempfile.TemporaryDirectory() as d:
+            base = Path(d)
+            pics = pictures_in(base)
+            (base / "film.json").write_text(json.dumps(film_with(scene), ensure_ascii=False), encoding="utf-8")
+            (base / "spec.json").write_text(json.dumps({"film": "film.json", "out": "out", "cache": "cache",
+                                                        "manch_pictures": {k: p.name for k, p in pics.items()}}),
+                                            encoding="utf-8")
+            report = film_build.build(base / "spec.json")
+            with sync_playwright() as pw:
+                browser = pw.chromium.launch()
+                tab = browser.new_page(viewport={"width": 1280, "height": 900})
+                errors = []
+                tab.on("pageerror", lambda e: errors.append(str(e)))
+                tab.goto(Path(report["page"]).as_uri())
+                tab.wait_for_timeout(600)
+                tab.click("#play")
+                time.sleep(1.0)
+                got = tab.evaluate("""()=>{const t=stageTime(performance.now()),cam=msCam(t),m=MS.st.movers[1];
+                    const X=document.createElement('canvas').getContext('2d'),b=msTrain(X,m,msX(m.id,t),cam,msV(m.id,t));
+                    const wide=msFrame(['apni','bagal'],[0],120,300,null,true);
+                    return {start:MS.starts[0],from:MS.span[0],front:b&&b.front,x0:b&&b.x0,zoom:(MS.st.plate_span||cam.w)/cam.w,
+                            wide:wide&&wide.w}}""")
+                browser.close()
+            self.assertEqual(errors, [])
+            self.assertGreaterEqual(got["start"], got["from"])          # never before the model's first piece
+            self.assertAlmostEqual(got["front"], got["x0"], delta=1)       # facing left: its front is its left end
+            self.assertIsNotNone(got["wide"])
 
 
 if __name__ == "__main__":

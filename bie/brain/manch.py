@@ -453,6 +453,7 @@ def stage(scene: dict, pictures: dict, model: dict | None = None) -> dict:
         out.append({"id": m["id"], "img": _uri(strip), "lane": m.get("lane", "near"), "length_m": metres,
                     "naam": m.get("naam") or m["id"], "colour": m.get("colour") or COLOURS[n % len(COLOURS)],
                     **({"tags": dict(m["tags"])} if m.get("tags") else {}), **({"turns": True} if m.get("turns") else {}),
+                    **({"faces": "left"} if m.get("faces") == "left" else {}),
                     **({"anumaan": True} if m.get("anumaan") else {})})
     fixtures = []
     for f in scene.get("fixtures") or []:
@@ -530,6 +531,23 @@ FRONT = re.compile(r"(?i)\bengine\b|aagl\w* sira|aage ka sira")
 RIDE = re.compile(r"(?i)khidki|train ke andar|dibbe? ke andar|andar se|train se|apni train|aapki train|seat|"
                   r"saath chalt\w* camera|camera\W+(?:\w+\W+){0,3}saath")
 GROUND = re.compile(r"(?i)kisaan|khet|zameen|platform|station|patri ka|do patri|kinare")
+# a line that fixes the plus direction ("apni train ki disha ko plus maano"), one that says minus is the other way ("minus
+# yaani peeche ki taraf", "ulti disha"), and one that says the gap between two movers grows or shrinks ("har ghante woh
+# aapse 20 km aur peeche ho jaati hai"): the number line's + and − arrows, and a measure between the two fronts (2.1d's
+# review, job ph13d: lines 5 and 6 showed neither)
+PLUS = re.compile(r"(?i)\b(?:plus|positive|dhanaatmak|dhanatmak)\b")
+MINUS = re.compile(r"(?i)\bminus\b.{0,30}\bpeeche\b|\bminus\s+(?:yaani|matlab|ka matlab)\b|\bulti disha|\bdisha ulti")
+GAP = re.compile(r"(?i)peeche ho (?:jaat|gay|rah)|aage nikal|peeche reh|\bdoori\b|\bfaasl|\bfasl|\bgap\b")
+
+
+def off_stage_gaps(gaps: list, chhaya: dict) -> list:
+    """The form's gaps (what code could not show) less those of lines on the manch: the manch shows those lines itself, so
+    "the map of 'Manch: ...' has no place ..." is not a gap (job ph13d listed 34, every one a manch line's)."""
+    on = {str(r.get("n")) for r in chhaya.get("lines") or [] if str(r.get("duniya") or "").startswith(WORLD)}
+    def staged(g):
+        found = re.match(r"line (\S+?)[: ]", str(g))
+        return WORLD in str(g) or bool(found and found.group(1) in on)
+    return [g for g in gaps or [] if not staged(g)]
 
 
 def _norm(text: str) -> str:
@@ -635,6 +653,17 @@ def _short(naam: str) -> str:
     return " ".join(base.split()[:4]) or "cheez"
 
 
+def _leftward(model: dict, c: str) -> bool:
+    """A vehicle that goes the minus way faces it: the train coming from the other side runs engine first, its body behind
+    its model front (2.1d, job ph13d: it ran cab-last, its body 220 m ahead of where the model put it)."""
+    from .saancha import gati
+    a, b = gati.span(model, c)
+    try:
+        return float(gati.x(model, c, b)) < float(gati.x(model, c, a))
+    except (TypeError, ValueError):
+        return False
+
+
 def _card(fact: dict) -> str:
     """A checked fact as a card: its own working when the fact writes one ("80 − 100 = −20 km per ghanta"), else what it
     is and its value ("engine pul ke us paar pahunchta hai: 20 s")."""
@@ -686,7 +715,7 @@ def apply(film: dict, the_plan: dict) -> dict:
                            **({"coach": coach, "coach_m": LENGTH_M[coach]} if coach else {"length_m": LENGTH_M[engine]}),
                            "engine_m": LENGTH_M[engine],
                            "naam": str((things.get(c) or {}).get("chhota") or _short((things.get(c) or {}).get("naam") or c)),
-                           "colour": colour})
+                           "colour": colour, **({"faces": "left"} if _leftward(model, c) and not KINDS[kind].get("turns") else {})})
         rider = movers[0]["id"]
         longest = max([float(gati.lambai(model, m["cheez"])) or float(m.get("length_m") or 0) for m in movers] or [0])
         # a 600 m train needs a wider look than a 260 m one; cars and cycles a much nearer one
@@ -697,6 +726,16 @@ def apply(film: dict, the_plan: dict) -> dict:
         own = {i: w - set().union(*(v for j, v in words.items() if j != i)) for i, w in words.items()}
         looks = the_plan.get("dekhna") or {}
         watched = None                                          # the movers the last ground camera looked at
+        # a line whose checked fact is between two movers (sapeksh_v: the other train seen from yours) looks at both:
+        # 2.1d's line 13 subtracts our train's 100 while only the opposite train was watched (job ph13d)
+        pairs = {}
+        for fact in scene.get("facts") or []:
+            between = [x for v in (fact.get("nikalo") or {}).values() for x in (v if isinstance(v, list) else [v])
+                       if isinstance(x, str) and x in [m["id"] for m in movers]]
+            if len(set(between)) > 1:
+                for i in fact["lines"]:
+                    if first_line <= i < line_no:
+                        pairs[i - first_line] = list(dict.fromkeys(between))
         for k in range(len(sentences)):
             seen = str(rows.get(str(first_line + k)) or "")
             shown = str(looks.get(str(first_line + k)) or "")
@@ -710,12 +749,20 @@ def apply(film: dict, the_plan: dict) -> dict:
             # spoken); a riding camera stays on until the line is seen from elsewhere
             # a long mover is looked at by the end the line speaks of: its last coach, or its engine
             end = "tail" if TAIL.search(said_text) else "front" if FRONT.search(said_text) else ""
+            gap = GAP.search(said_text) and len(movers) > 1   # the gap between the two fronts: both in view all along
+            if gap:
+                named = [m["id"] for m in movers[:2]]
+            elif k in pairs:
+                named = pairs[k]
             if mode == "ground":
                 cams.append(dict({"line": k, "mode": "ground", "w": wide}, **({"movers": named} if named else {}),
-                                 **({"look": end} if end and longest > 300 else {})))
+                                 **({"look": "fronts"} if gap else {"look": end} if end and longest > 300 else {})))
                 watched = named
             elif last != "follow":
-                cams.append({"line": k, "mode": "follow", "mover": rider, "offset": -40, "w": wide, "ease": 1.2})
+                # a riding camera keeps the other movers in its frame where they fit (2.1d line 9: the other train was
+                # 200-245 m behind, outside a fixed -40 m look, while the line spoke of it)
+                cams.append(dict({"line": k, "mode": "follow", "mover": rider, "offset": -40, "w": wide, "ease": 1.2},
+                                 **({"frame": [m["id"] for m in movers[1:]]} if len(movers) > 1 else {})))
             text = ("Kisaan ki nazar se" if re.search(r"(?i)kisaan", seen + " " + said_text) else "Zameen se") \
                 if mode == "ground" else movers[0]["naam"].capitalize() + " se"
             if not views or views[-1]["text"] != text:
@@ -784,6 +831,14 @@ def apply(film: dict, the_plan: dict) -> dict:
             scene_form["anchors"] = [{"line": k, "t": t} for k, t in anchors]
             scene_form["anchor"] = scene_form["anchors"][0]
         scene_form["marks"]["graph"].update(big=big, vt=vt, marks=marks)
+        plus = [k for k, s in enumerate(sentences) if PLUS.search(str(s.get("roman") or "")) and
+                re.search(r"(?i)disha|taraf", str(s.get("roman") or ""))]
+        minus = [k for k, s in enumerate(sentences) if MINUS.search(str(s.get("roman") or ""))]
+        if plus or minus:
+            scene_form["marks"]["number_line"].update(plus=plus, minus=minus)
+        gaps = [k for k, s in enumerate(sentences) if GAP.search(str(s.get("roman") or ""))]
+        if gaps and len(movers) > 1:
+            scene_form["marks"]["gap"] = {"lines": gaps, "a": movers[0]["id"], "b": movers[1]["id"]}
         # the book's limit table (Table 2.1) on the lines whose world is a table: a row for each secant a fact checks, in
         # the order the lines say them, worked out by the model (gati.secant_table)
         table_lines = [k for k in range(len(sentences)) if re.search(r"(?i)\btable\b", str(rows.get(str(first_line + k)) or ""))]
@@ -857,8 +912,13 @@ def apply(film: dict, the_plan: dict) -> dict:
             labels = [m["naam"] if m.get("anumaan") else f"{m['naam']}: " +
                       ("aapke liye 0" if cam["mode"] == "follow" and cam["mover"] == m["id"]
                        else f"{round((v_of(m['id']) - ref) * 3.6)} km/h") for m in movers]
+            nl = scene_form["marks"].get("number_line") or {}
+            signs = (["+ disha"] if any(p <= k for p in nl.get("plus") or []) or k in (nl.get("minus") or []) else []) + \
+                (["− disha"] if k in (nl.get("minus") or []) else [])
+            gap = scene_form["marks"].get("gap") or {}
+            between = [f"doori: {movers[0]['naam']} se {movers[1]['naam']}"] if k in (gap.get("lines") or []) else []
             s["stage_texts"] = [view] + labels + [c["text"] for c in cards if c["line"] <= k < c.get("until", 10 ** 6)] + \
-                [x for m in movers for x in (m.get("tags") or {}).values()]
+                [x for m in movers for x in (m.get("tags") or {}).values()] + signs + between
         shot["visual"] = {"type": "manch", "manch": scene_form}
         for field in ("parts", "figure", "split", "table", "frame", "dive", "enter_at"):
             shot.pop(field, None)
