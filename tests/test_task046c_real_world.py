@@ -21,6 +21,11 @@ sys.path.insert(0, str(ROOT / "tools"))
 sys.path.insert(0, str(ROOT / "tests"))
 
 import test_task046_canvas_director as tcd  # noqa: E402
+import icon_seed  # noqa: E402
+
+
+def setUpModule():
+    icon_seed.seed()        # the icons it draws, without the network (tests/fixtures/icon_cache)
 from bie.brain import canvas_director as cd, content_types as ct, fake, lesson, regression, rulebook, soul, understanding  # noqa: E402
 from bie.brain.common import checklist_text  # noqa: E402
 from bie.brain.pages import Block, Page  # noqa: E402
