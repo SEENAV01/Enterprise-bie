@@ -1387,21 +1387,29 @@ function msRide(k,cs){const c=cs[k],w=+c.w||120;if(c._off==null){c._off=+c.offse
   return c._off;}
 // a fixed thing (a bridge from 0 to 400 m) stands at its own place on its track, its deck on the track's line
 function msFixture(X,f,cam){const im=MS.img['fx:'+f.naam];if(!im||!im.naturalWidth)return;const s=f.lane==='far'?(+MS.st.far_scale||.86):1,pxm=MSW/cam.w*s;
-  const x0=MSW/2+(f.x0-cam.c)*MSW/cam.w,w=(f.x1-f.x0)*pxm,h=f.h_m*pxm,y=msLane(f.lane);if(x0>MSW+20||x0+w<-20)return;
+  const x0=MSW/2+(f.x0-cam.c)*MSW/cam.w,w=(f.x1-f.x0)*pxm,h=f.h_m*pxm*(MS.tall||1),y=msLane(f.lane);if(x0>MSW+20||x0+w<-20)return;
   // under a bridge the ground is its river: from just under the deck down over the plate's ballast and verge, water in
   // the colour of the picture's own river, darker at the top, with thin ripples that drift; its two ends faded into the
   // banks; the span is drawn over it, piers standing in it (the picture's own rows, stretched or repeated, read as a
   // wall in the wide view: 2.1e, 26 December 2026)
-  const top=y-f.deck*h,bot=top+h,from=top+h*Math.min(.98,f.deck+.06),down=Math.max(bot,y+MSH*.09);
+  const top=y-f.deck*h,bot=top+h,from=top+h*Math.min(.98,f.deck+.06),down=Math.max(bot,y+MSH*.09*Math.min(1,MS.zoom||1));
   if(down>from+1&&w>4){if(!f._rgb){const c=document.createElement('canvas');c.width=8;c.height=2;const q=c.getContext('2d');q.drawImage(im,0,im.naturalHeight*.95,im.naturalWidth,im.naturalHeight*.05,0,0,8,2);
       const d=q.getImageData(0,0,8,2).data;let r=0,g=0,bl=0,n=0;for(let i=0;i<d.length;i+=4)if(d[i+3]>100){r+=d[i];g+=d[i+1];bl+=d[i+2];n++;}f._rgb=n?[r/n,g/n,bl/n]:[110,100,80];}
-    const [r,g,bl]=f._rgb,band=document.createElement('canvas');band.width=Math.max(2,Math.round(w));band.height=Math.max(2,Math.round(down-from));const q=band.getContext('2d');
-    const gr=q.createLinearGradient(0,0,0,band.height);gr.addColorStop(0,`rgb(${r*.7|0},${g*.7|0},${bl*.7|0})`);gr.addColorStop(1,`rgb(${Math.min(255,r*1.08)|0},${Math.min(255,g*1.08)|0},${Math.min(255,bl*1.1)|0})`);
-    q.fillStyle=gr;q.fillRect(0,0,band.width,band.height);const drift=(performance.now()/1000)%60;
-    for(let i=0;i<Math.round(band.height*band.width/900);i++){const yy=((i*37.7)%band.height),xx=((i*131.3+drift*(6+i%5))%band.width),L=12+(i*17)%40;
-      q.strokeStyle=i%2?'rgba(255,255,255,.18)':'rgba(0,0,0,.16)';q.lineWidth=1;q.beginPath();q.moveTo(xx,yy);q.lineTo(xx+L,yy);q.stroke();}
-    const fade=q.createLinearGradient(0,0,band.width,0),e=Math.min(.12,40/Math.max(1,w));fade.addColorStop(0,'rgba(0,0,0,0)');fade.addColorStop(e,'rgba(0,0,0,1)');fade.addColorStop(1-e,'rgba(0,0,0,1)');fade.addColorStop(1,'rgba(0,0,0,0)');
-    q.globalCompositeOperation='destination-in';q.fillStyle=fade;q.fillRect(0,0,band.width,band.height);X.drawImage(band,x0,from);}
+    // the river's base, made once per size (not every frame): dark under the deck, the sky's light further out, the
+    // bridge's own reflection upside down and faint, its two ends faded into the banks (2.1e's wide look read the plain
+    // band as a grey slab)
+    const [r,g,bl]=f._rgb,H=down-from,key=Math.round(w/8)+'x'+Math.round(H/4);
+    if(f._wk!==key){const band=document.createElement('canvas');band.width=Math.max(2,Math.round(w));band.height=Math.max(2,Math.round(H));const q=band.getContext('2d'),c=v=>Math.max(0,Math.min(255,v))|0;
+      const gr=q.createLinearGradient(0,0,0,band.height);gr.addColorStop(0,`rgb(${c(r*.6)},${c(g*.62)},${c(bl*.66)})`);gr.addColorStop(.5,`rgb(${c(r*.9)},${c(g*.93)},${c(bl)})`);
+      gr.addColorStop(1,`rgb(${c(r*.9+28)},${c(g*.92+38)},${c(bl*.92+55)})`);q.fillStyle=gr;q.fillRect(0,0,band.width,band.height);
+      q.save();q.globalAlpha=.2;q.scale(1,-1);q.drawImage(im,0,0,im.naturalWidth,im.naturalHeight*Math.min(.98,f.deck+.06),0,-band.height*.9,band.width,band.height*.9);q.restore();
+      const fade=q.createLinearGradient(0,0,band.width,0),e=Math.min(.12,40/Math.max(1,w));fade.addColorStop(0,'rgba(0,0,0,0)');fade.addColorStop(e,'rgba(0,0,0,1)');fade.addColorStop(1-e,'rgba(0,0,0,1)');fade.addColorStop(1,'rgba(0,0,0,0)');
+      q.globalCompositeOperation='destination-in';q.fillStyle=fade;q.fillRect(0,0,band.width,band.height);f._wk=key;f._water=band;}
+    X.drawImage(f._water,x0,from,w,H);
+    // thin ripples drift on it, drawn on the frame itself, clipped inside its banks
+    X.save();X.beginPath();X.rect(x0+w*.05,from,w*.9,H);X.clip();X.lineWidth=1;const drift=(performance.now()/1000)%600,n=Math.min(180,Math.round(H*w/900)),k=Math.min(1,.4+w/700);
+    for(let i=0;i<n;i++){const yy=from+((i*37.7)%H),xx=x0+((i*131.3+drift*(6+i%5))%w),L=(12+(i*17)%40)*k;X.strokeStyle=i%2?'rgba(255,255,255,.22)':'rgba(0,0,0,.14)';
+      X.beginPath();X.moveTo(xx,yy);X.lineTo(xx+L,yy);X.stroke();}X.restore();}
   X.drawImage(im,x0,top,w,h);}
 function msCam(t){const cs=MS.cams.length?MS.cams:[{t:0,mode:'fixed',c:0,w:120}];let k=Math.max(0,msAt(cs,t));
   const one=(c,i)=>({c:c.mode==='follow'?msX(c.mover,t)+msRide(i,cs):c.mode==='ground'?msGround(i,cs):+c.c||0,w:c._w||+c.w||120,ride:c.mode==='follow'?c.mover:null});
@@ -1447,7 +1455,7 @@ function msArrow(X,x,y,len,col,txt){const s=Math.sign(len)||1;X.save();X.shadowC
   else{X.beginPath();X.arc(x,y,8,0,7);X.fill();}X.restore();msLabel(X,x+len/2,y-32,txt,col,'#fff',20);}
 function msTrain(X,m,front,cam,v){const im=MS.img[m.id];if(!im||!im.naturalWidth)return null;const s=m.lane==='far'?(+MS.st.far_scale||.86):1,pxm=MSW/cam.w*s;
   // a vehicle that goes the minus way (faces "left") is drawn mirrored, its front at the model's x and its body behind it
-  const w=m.length_m*pxm,h=im.naturalHeight*w/im.naturalWidth,xf=MSW/2+(front-cam.c)*MSW/cam.w,y=msLane(m.lane),left=m.faces==='left',x1=left?xf+w:xf;
+  const w=m.length_m*pxm,h=im.naturalHeight*w/im.naturalWidth*(MS.tall||1),xf=MSW/2+(front-cam.c)*MSW/cam.w,y=msLane(m.lane),left=m.faces==='left',x1=left?xf+w:xf;
   if(x1<-20||x1-w>MSW+20)return null;X.fillStyle='rgba(0,0,0,.28)';X.beginPath();X.ellipse(x1-w/2,y+2,w/2,4*s,0,0,7);X.fill();
   // a person going back turns round (a picture drawn facing right, mirrored); a vehicle backs up facing as it was
   const bob=reduced?0:Math.sin(front*1.7)*.6*s,back=m.turns?v<-.05:left;
@@ -1525,7 +1533,9 @@ function stageStep(now){if(!MS||!MS.c.isConnected)return;const W=$('world'),r=Ma
   // ... and a wider look draws it smaller, so the movers keep their size against it (2.1d's 240 m looks drew the trains
   // thin against a 150 m field, job ph13d): the sky goes on above it and the field below. A scene round a fixed thing
   // keeps the field whole: its 580 m look at a 400 m bridge drawn to scale left the bridge a grey line (2.1e)
-  MS.zoom=Math.max((st.fixtures||[]).length?1:.3,(+st.plate_span||cam.w)/cam.w);const Z=MS.zoom,yT=((st.tracks||{}).near||.6)*MSH;
+  // A scene round a fixed thing goes down only to half: and in a far look (the 400 m bridge seen 580 m wide) the fixed
+  // thing and the movers stand up to twice as tall as true, so the bridge and the train read (MS.tall)
+  const trueZ=(+st.plate_span||cam.w)/cam.w;MS.zoom=Math.max((st.fixtures||[]).length?.5:.3,trueZ);MS.tall=(st.fixtures||[]).length?Math.max(1,Math.min(2,MS.zoom/trueZ)):1;const Z=MS.zoom,yT=((st.tracks||{}).near||.6)*MSH;
   if(MS.bands){const tw=MS.bands[0].c.width/MS.bands[0].k*Z,tiles=(b,fn)=>{let off=((cam.c-(+st.plate_c||0))*pxm*b.speed)%tw;if(off<0)off+=tw;for(let x=-off-tw;x<MSW+tw;x+=tw)fn(Math.round(x));};
     for(const b of MS.bands){const y=yT+(b.y0-yT)*Z,h=b.c.height/b.k*Z;tiles(b,x=>X.drawImage(b.c,x,y,Math.ceil(tw)+1,h));}
     if(Z<1){const b0=MS.bands[0],bl=MS.bands[MS.bands.length-1],yTop=yT+(b0.y0-yT)*Z,hb=bl.c.height/bl.k*Z,yBot=yT+(bl.y0-yT)*Z+hb;
