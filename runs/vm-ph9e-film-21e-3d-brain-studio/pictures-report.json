@@ -1,0 +1,57 @@
+{
+ "made": {
+  "phone": [
+   "phone.png"
+  ],
+  "naksha": [
+   "naksha.png"
+  ],
+  "taraaju": [
+   "taraaju-1.png",
+   "taraaju-2.png",
+   "taraaju-3.png",
+   "taraaju-4.png"
+  ],
+  "das-second": [
+   "das-second.png"
+  ],
+  "kankar": [
+   "kankar.png"
+  ],
+  "lattu": [
+   "lattu.png"
+  ]
+ },
+ "failed": [],
+ "pairs": {
+  "taraaju-1|taraaju-2": {
+   "jump": 1.85,
+   "face": null
+  },
+  "taraaju-2|taraaju-3": {
+   "jump": 2.08,
+   "face": null
+  },
+  "taraaju-3|taraaju-4": {
+   "jump": 1.92,
+   "face": null
+  }
+ },
+ "room": {
+  "naksha.png": [
+   "top"
+  ],
+  "taraaju-1.png": [
+   "bottom"
+  ],
+  "taraaju-2.png": [
+   "bottom"
+  ],
+  "taraaju-3.png": [
+   "bottom"
+  ],
+  "taraaju-4.png": [
+   "bottom"
+  ]
+ }
+}
