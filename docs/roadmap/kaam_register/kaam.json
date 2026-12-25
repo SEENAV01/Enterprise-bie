@@ -6471,5 +6471,63 @@
   "files": [
    "bie/brain/studio_film.py"
   ]
+ },
+ {
+  "id": "K166",
+  "a": "10 Film: jaanch",
+  "m": [
+   "L5",
+   "L7"
+  ],
+  "n": "Chaal ki ek jaanch: chhaya ki kriya, line ka English, har kriya ke saare roop code se",
+  "ky": "Navin (25 Dec 16:40): 'itne basic kaam ... failna judna tutna dabna'; 17:10: film dub hui to Hinglish shabd nahi pehchane jaayenge, script ka English version kaam aayega.",
+  "k": "Niyam E8 aur E2 (line chaal ki baat kare tabhi cheez chale) ek hi jaanch se: chhaya ki kriya, line ka English (english.json, har film mein), 80 Hinglish kriyaon ke saare roop code se (gir → gira, giri, girte, girega, gir raha, gir chuka), 'tez/dheemi ho-', 'chakkar laga-', gati ke shabd, kosh ke parivaar aur purani suchi; uddharan mein likhe shabd aur 'kaam aayenge' chaal nahi.",
+  "u": "Physics 2.1 aur Biology 12.2, 12.6 ki chhaya; 2.1 ki chaar filmein (E8/E2 0 → 0).",
+  "s": "3 TECHNICALLY VERIFIED: chaal wali lines jo chhoot rahi thi 35 → 0 (Physics 2.1), 34 → 0 aur 34 → 0 (Biology); 22 test files theek.",
+  "h": "PR #575 (25 Dec).",
+  "as": "→ 7.1",
+  "b": "bie/brain/kriya_kosh.py (speaks_of_moving), studio_film.speaks_of_moving, tools/film_check.py (with_said), tools/film_build.py",
+  "d": "Line chalti hai ya nahi, kis wajah se.",
+  "ag": "Agli filmein (7.1); kosh ke Hinglish roop bhi code se (7.1).",
+  "r": [
+   "E8",
+   "E2"
+  ],
+  "lv": "3",
+  "ran": true,
+  "first": "2026-12-03",
+  "last": "2026-12-24",
+  "nf": 2,
+  "files": [
+   "bie/brain/kriya_kosh.py",
+   "tools/film_check.py"
+  ]
+ },
+ {
+  "id": "K167",
+  "a": "21 Kitabon aur courses ka kaam",
+  "m": [
+   "L5"
+  ],
+  "n": "Taiyaari ki jaanch, film se pehle: kitabon ke ideas BIE ke kits se",
+  "ky": "Navin (25 Dec 16:55): 'to tumne kitabon aur courses wale kaam ke dauran kya kiya tha yaad hai na'; 9 Dec ki TAIYAARI ne 2.1 ki do trainein kami batayi thi.",
+  "k": "18 kits ki ek table (state: hai, aadha, nahi; kahan; bulane wale shabd); chapter ke ideas ek baar kits se jode; code ginta hai kitne dikh sakte, kaunsa kit sabse zyada kholega; chhaya ki har line ke shabd se kami wale kit.",
+  "u": "Physics keph102: 22 ideas, aaj 5 dikh sakte (9 Dec ko 3), aadhe 3, nahi 14; sabse badi kami gati model se x–t / v–t graph (8 ideas); 2.1 ki chhaya ki 215 lines mein 12 ko kami wala kit, 58 ko aadha.",
+  "s": "2 INTEGRATED (asli chapter aur chhaya par report).",
+  "h": "PR #576 (25 Dec).",
+  "as": "→ 8.1, 2.3",
+  "b": "bie/brain/taiyaari.py, bie/brain/taiyaari_kits.json, tools/taiyaari_check.py",
+  "d": "Chapter ki taiyaari report.",
+  "ag": "Har naye chapter se pehle (8.1); Astra ke kits ka kram (2.3).",
+  "r": [],
+  "lv": "2",
+  "ran": false,
+  "first": null,
+  "last": null,
+  "nf": 2,
+  "files": [
+   "bie/brain/taiyaari.py",
+   "tools/taiyaari_check.py"
+  ]
  }
 ]
