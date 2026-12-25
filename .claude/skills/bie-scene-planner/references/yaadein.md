@@ -223,7 +223,7 @@ recorded (the same chat did both).
   (their fronts, or where their bodies lie side by side, or the gap) and draws the field smaller with a wider look.
 - Run film_check exactly as the step's text writes it; the session refused it in another form and the review was
   checked only by reading the JSON.
-- Faults this film found in BIE, now code (PR #586): the train from the other side faces its way; a scene never starts
+- Faults this film found in BIE, now code (PR #586 and the PR after it): the train from the other side faces its way; a scene never starts
   before its model; a riding camera keeps the other train in frame; a gap line measures between the two fronts;
   "+ disha" and "− disha" on the number line; a teer-bal line that names a cut part moves it; a speed is no time span
   for the corner mark ("Asli mein: 10 km per ghanta" is gone); an answered board question leaves the board; a ball
