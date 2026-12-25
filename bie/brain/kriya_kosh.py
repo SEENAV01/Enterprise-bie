@@ -52,6 +52,64 @@ def found(text: str, moving: bool = True) -> list:
     return hits
 
 
+# ---- a line that speaks of moving or changing (rule E8), in one place (Navin, 25 December 2026, 16:40: "itne basic kaam
+# ... failna judna tutna dabna"; 17:10: "script ka english version ... film ki kriyayein physics agar hinglish words nhi
+# pehchanta"). Physics 2.1's chhaya had 62 lines of "aana-jaana"; the word list missed 15 of them ("gayi", "behta",
+# "chakkar lagati", "badal rahi", "dheemi hoti"). So a line speaks of moving when any of these says so: the chhaya's own
+# kriya for it, the English of the line (every film has its english.json, whatever language it is dubbed into), a
+# Hinglish verb in any of its forms (made here from its root by code, not written word by word), the kosh's own
+# Hinglish words, or a word of motion itself ("motion", "velocity").
+SAID = (r"ja(?:a|ata|ate|ati|ta|te|ti|yega|yenge|kar)|aa(?:ta|te|ti|ya|ye|kar|yega)|pahunch\w*|chal\w*|"
+        r"daud\w*|bah\w*|ghoom\w*|laut\w*|nikal\w*|chhod\w*|chhoot\w*|utha\w*|tair\w*|fail\w*|phail\w*|gir\w*|"
+        r"chadh\w*|utar\w*|ludhak\w*|ghus\w*|bhar\w*|khisak\w*|dhakel\w*|ghum\w*|mud\w*|badh\w*|ghat\w*|"
+        r"ban(?:ta|te|ti|a|e|i|kar)|tut\w*|toot\w*|jud\w*|mil(?:ta|te|ti|kar)|de(?:ta|te|ti)|le(?:ta|te|ti)|"
+        r"bhej\w*|guzar\w*|nikaal\w*|"         # sending, passing through, taking out (12.6a, g)
+        r"bhaag\w*|(?:ja|aa)\s+(?:rah|chuk)\w*|sarak\w*|palat\w*|"   # running, going and coming (Physics 2.1d)
+        r"move\w*|flow\w*|travel\w*|enter\w*|leav\w*|pass\w*|cross\w*|pump\w*|carr\w*|releas\w*")
+MOVING_WORDS = re.compile(r"(?i)\b(?:" + SAID + r")\b")      # the words of rule E8 as they stood to 25 December 2026
+# Hinglish roots of moving and changing; every form is made from the root: gir -> gira, giri, girte, girega, girkar,
+# gir raha, gir chuka. The last four are roots whose a drops before an ending (badal -> badle, nikal -> nikli).
+ROOTS = ("jaa ja chal bhaag bhag daud daur beh bah ghoom ghum laut gir chadh charh utar sarak khisak palat mud badal "
+         "badh barh ghat phail fail jud jod toot tut tod khul khol bhar nikal nikaal ghus pahunch ludhak uchhal tair ud "
+         "ur phenk phek dhakel kheench khinch chhoot chhod uth hil kaanp guzar takra pighal ubal sookh ghul dab daba "
+         "sikud phool phisal sambhal badl nikl pighl uchhl phisl sambhl").split()
+TAILS = (r"(?:a|aa|e|i|ee|o|ao|aao|iye|na|ne|ni|ta|te|ti|tin|tee|ega|egi|enge|engi|oge|unga|ungi|ein|en|kar|ke|ya|yi|"
+         r"ye|yin|aya|ayi|aye|aate|aata|aati|aana|aane|aaya|aayi|aaye|aaenge|aayega|aayegi)?")
+AFTER = r"(?:\s+(?:rah|chuk|gay|ja|jaa|di|de|le|li|pad|baith|lag)\w*)?"
+IRREGULAR = r"gaya|gayi|gaye|gayin|gai|aaya|aayi|aaye|aayin|aai|aate|aata|aati|aaega|aayega|aayegi|aayenge"
+CHANGE = (r"(?:tez|dheem\w*|dheer\w*|kam|zyada|jyada|chhot\w*|bad\w*|garam|thanda|ulta|seedh\w*|khaali|band|ikattha|"
+          r"jama|alag)\s+(?:ho|kar)\w*(?:\s+(?:rah|ja|jaa|ga|chuk)\w*)?")
+TURN = r"chakkar\s+laga\w*|paar\s+kar\w*|peeche\s+(?:chhod|reh)\w*|aage\s+nikal\w*"
+MOTION = r"motion|gati|raftaar|velocity|speed|acceleration|retardation|displacement|vistha\w*|chakkar|rotat\w*|revol\w*"
+HINDI_MOVING = re.compile(r"(?i)\b(?:(?:" + "|".join(sorted(ROOTS, key=len, reverse=True)) + r")" + TAILS + AFTER +
+                          r"|" + IRREGULAR + r"|" + CHANGE + r"|" + TURN + r"|" + MOTION + r")\b")
+USEFUL = re.compile(r"(?i)\bkaam\s+a\w*\b")     # "kaam aayenge": of use, not coming
+ENGLISH_MOVING = ("move go come run travel fall rise roll slide turn rotate spin flow spread reach leave return cross pass "
+                  "enter exit approach accelerate slow speed change increase decrease grow shrink break split join combine "
+                  "open close push pull drop climb descend overtake reverse revolve circle orbit shift carry bring take "
+                  "throw float sink melt boil freeze dissolve expand contract fill empty swell burst release escape "
+                  "chase pump bounce swing drift").split()
+ENGLISH_VERBS = re.compile(r"(?i)\b(?:" + "|".join(_english(v) for v in ENGLISH_MOVING) +
+                           r"|went|gone|came|ran|fell|rose|drove|flew|threw|broke|took|brought|sped|slid|swung|sank|"
+                           r"motion|velocity|speed|acceleration|displacement)\b")
+# the chhaya's kriya (bie/brain/sawaal_suchi.json) that move or change a thing
+MOVING_KRIYA = frozenset(("aana-jaana", "le jaana", "judna", "tootna", "ghoomna", "khulna-band", "pakadna-chhodna",
+                          "bharna-khaali", "failna", "roop badalna"))
+
+
+def speaks_of_moving(roman: str, english: str = "", kriya: str = "") -> bool:
+    """Whether a line speaks of moving or changing (rule E8): its chhaya kriya, its English, any form of a Hinglish verb
+    of moving, the kosh's own Hinglish words, or the old word list. Words in quotes are screen words, not acts."""
+    if str(kriya or "").strip() in MOVING_KRIYA:
+        return True
+    text = USEFUL.sub(" ", QUOTED.sub(" ", str(roman or "")))
+    if MOVING_WORDS.search(text) or HINDI_MOVING.search(text):
+        return True
+    if english and ENGLISH_VERBS.search(USEFUL.sub(" ", QUOTED.sub(" ", str(english)))):
+        return True
+    return bool(found(text, moving=True))
+
+
 def family_of(*texts) -> dict | None:
     """The first family (by ``pehle``) that the first text saying any family says: a line's dekhna first, then its
     badlaav and raasta, the narration last."""
