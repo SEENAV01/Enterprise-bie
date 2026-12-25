@@ -102,3 +102,21 @@ class TheCheck(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class Heading21(unittest.TestCase):
+    """Heading 2.1's own examples (its passed script, job ph3f): two trains side by side and a long train on a bridge."""
+
+    def test_the_script_numbers_agree_with_the_motion(self):
+        m = gati.lao("keph102_2_1")
+        self.assertEqual(gati.jaanch(m), [])
+        self.assertEqual(gati.nikalo(m, {"sapeksh_v": ["bagal", "apni"], "t": 0}) * F(36, 10), -20)    # km per ghanta
+        self.assertEqual(gati.nikalo(m, {"sapeksh_v": ["ulti", "apni"], "t": 0}) * F(36, 10), -180)
+        self.assertEqual(gati.nikalo(m, {"pichhla_sira": "pul_train", "t": 20}), -200)   # the last coach, 200 m short
+        self.assertEqual(gati.nikalo(m, {"pichhla_sira": "pul_train", "t": 50}), 400)    # off the bridge at 50 s
+        self.assertEqual(gati.lambai(m, "pul_train"), 600)
+
+    def test_a_wrong_number_in_the_script_is_named(self):
+        m = copy.deepcopy(gati.lao("keph102_2_1"))
+        m["likha"][2]["kitna"] = "25"
+        self.assertEqual(gati.jaanch(m), ['"engine pul ke us paar (400 m) pahunchta hai": 2.1-k8 line 5 says 25 s, the motion gives 20'])

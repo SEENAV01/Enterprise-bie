@@ -190,7 +190,8 @@ def nikalo(model: dict, ask: dict):
     {"ausat_v": c, "t": [t1, t2]}, {"ausat_chaal": c, "t": [t1, t2]}, {"doori": c, "t": [t1, t2]} (path length),
     {"visthapan": c, "t": [t1, t2]} (Δx, the area under v–t), {"secant": c, "t": T, "dt": d},
     {"kab": c, "x": X} (first time x = X), {"rukna": c} (first time v = 0 after the start),
-    {"ucchtam": c} (the largest x), {"sapeksh_v": [b, a], "t": T} (b's velocity as seen from a)."""
+    {"ucchtam": c} (the largest x), {"sapeksh_v": [b, a], "t": T} (b's velocity as seen from a),
+    {"pichhla_sira": c, "t": T} (where a long thing's back end is: x is its front, ``cheezein[c].lambai`` its length)."""
     if "x" in ask and "t" in ask:
         return x(model, ask["x"], ask["t"])
     for key, fn in (("v", v), ("a", a)):
@@ -229,7 +230,15 @@ def nikalo(model: dict, ask: dict):
     if "sapeksh_v" in ask:
         b, a_ = ask["sapeksh_v"]
         return v(model, b, ask["t"]) - v(model, a_, ask["t"])
+    if "pichhla_sira" in ask:
+        c = ask["pichhla_sira"]
+        return x(model, c, ask["t"]) - lambai(model, c) * (-1 if v(model, c, ask["t"]) < 0 else 1)
     raise ValueError(f"cannot work out {ask}")
+
+
+def lambai(model: dict, cheez: str) -> Fraction:
+    """A thing's own length (``cheezein[c].lambai``, in the model's unit of x); 0 for a point object."""
+    return num(((model.get("cheezein") or {}).get(cheez) or {}).get("lambai") or 0)
 
 
 def jaanch(model: dict) -> list:
@@ -266,10 +275,11 @@ def jaanch(model: dict) -> list:
         for p in parts:
             if p[0] >= p[1]:
                 wrong.append(f"{c}: a piece runs backwards in time ({float(p[0]):g} to {float(p[1]):g})")
-    for f in model.get("kitab") or []:
+    # every number the book states (kitab) and every number the script says (likha) agrees with the motion
+    for f in (model.get("kitab") or []) + (model.get("likha") or []):
         name = f.get("kya") or "?"
         if not f.get("kahan"):
-            wrong.append(f"the book says \"{name}\" but not where (kahan)")
+            wrong.append(f"the book or script says \"{name}\" but not where (kahan)")
         try:
             got = nikalo(model, f["nikalo"])
         except Exception as exc:  # the fact asks for what the model cannot say
@@ -282,7 +292,7 @@ def jaanch(model: dict) -> list:
         tol = num(f.get("chhoot", CHHOOT))
         gap = abs(Fraction(got) - want) if isinstance(got, Fraction) else Fraction(abs(got - float(want))).limit_denominator(10 ** 9)
         if gap > tol * max(abs(want), Fraction(1)):
-            wrong.append(f"\"{name}\": the book says {f['kitna']} {f.get('ikai', '')}, the motion gives {float(got):.6g}".rstrip())
+            wrong.append(f"\"{name}\": {f.get('kahan')} says {f['kitna']} {f.get('ikai', '')}, the motion gives {float(got):.6g}".rstrip())
     return wrong
 
 

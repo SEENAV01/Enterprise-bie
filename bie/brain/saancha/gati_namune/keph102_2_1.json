@@ -1,0 +1,152 @@
+{
+ "schema": "bie.gati/1",
+ "id": "keph102-2-1",
+ "naam": "Relative velocity of two trains, and a long train crossing a bridge (heading 2.1's own examples)",
+ "heading": [
+  "2.1"
+ ],
+ "srot": {
+  "kitab": "Class 11 Physics, Chapter 2 Motion in a Straight Line, 2.1",
+  "likha": "heading 2.1's passed script (job ph3f), points 2.1-k6 and 2.1-k8"
+ },
+ "had": "Seedhi patri par ek jaisi chaal; x engine ke aage ke sire ki jagah hai, metre mein, patri ke saath; apni train ki disha plus. Pul 0 se 400 metre tak.",
+ "ikai": {
+  "x": "m",
+  "t": "s",
+  "v": "m/s",
+  "a": "m/s²"
+ },
+ "cheezein": {
+  "apni": {
+   "naam": "Aapki train (100 km per ghanta)",
+   "lambai": "260"
+  },
+  "bagal": {
+   "naam": "Bagal ki patri par doosri train, usi disha mein (80 km per ghanta)",
+   "lambai": "220"
+  },
+  "ulti": {
+   "naam": "Wahi train ulti disha se aati (80 km per ghanta)",
+   "lambai": "220"
+  },
+  "pul_train": {
+   "naam": "600 metre lambi train, 20 metre har second, 400 metre ka pul",
+   "lambai": "600"
+  }
+ },
+ "gati": {
+  "apni": [
+   {
+    "t": [
+     0,
+     60
+    ],
+    "x0": "0",
+    "v0": "250/9",
+    "a": "0"
+   }
+  ],
+  "bagal": [
+   {
+    "t": [
+     0,
+     60
+    ],
+    "x0": "60",
+    "v0": "200/9",
+    "a": "0"
+   }
+  ],
+  "ulti": [
+   {
+    "t": [
+     0,
+     60
+    ],
+    "x0": "1500",
+    "v0": "-200/9",
+    "a": "0"
+   }
+  ],
+  "pul_train": [
+   {
+    "t": [
+     -15,
+     60
+    ],
+    "x0": "-300",
+    "v0": "20",
+    "a": "0"
+   }
+  ]
+ },
+ "kitab": [],
+ "likha": [
+  {
+   "kya": "doosri train ki velocity, aapse dekhne par (80 − 100 = −20 km per ghanta)",
+   "kitna": "-50/9",
+   "ikai": "m/s",
+   "kahan": "2.1-k6 line 5",
+   "nikalo": {
+    "sapeksh_v": [
+     "bagal",
+     "apni"
+    ],
+    "t": 0
+   }
+  },
+  {
+   "kya": "ulti disha se aati train ki velocity, aapse dekhne par (−80 − 100 = −180 km per ghanta)",
+   "kitna": "-50",
+   "ikai": "m/s",
+   "kahan": "2.1-k6 line 8",
+   "nikalo": {
+    "sapeksh_v": [
+     "ulti",
+     "apni"
+    ],
+    "t": 0
+   }
+  },
+  {
+   "kya": "engine pul ke us paar (400 m) pahunchta hai",
+   "kitna": "20",
+   "ikai": "s",
+   "kahan": "2.1-k8 line 5",
+   "nikalo": {
+    "kab": "pul_train",
+    "x": 400
+   }
+  },
+  {
+   "kya": "tab aakhri dibba pul se peeche (engine 400 m par, train 600 m lambi)",
+   "kitna": "-200",
+   "ikai": "m",
+   "kahan": "2.1-k8 line 5",
+   "nikalo": {
+    "pichhla_sira": "pul_train",
+    "t": 20
+   }
+  },
+  {
+   "kya": "aakhri dibba pul par chadhta hai (engine 600 m par)",
+   "kitna": "30",
+   "ikai": "s",
+   "kahan": "2.1-k8 line 6",
+   "nikalo": {
+    "kab": "pul_train",
+    "x": 600
+   }
+  },
+  {
+   "kya": "aakhri dibba pul se utarta hai (engine 1000 m par)",
+   "kitna": "50",
+   "ikai": "s",
+   "kahan": "2.1-k8 line 8",
+   "nikalo": {
+    "kab": "pul_train",
+    "x": 1000
+   }
+  }
+ ]
+}

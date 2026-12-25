@@ -291,6 +291,62 @@ class RoundThree(unittest.TestCase):
             self.assertIn(needed, page)
 
 
+class RailWorld(unittest.TestCase):
+    """Navin, 25 December 2026: a 3D world built by code where it explains better (physics: who watches from where);
+    his card: "Pehle chhota namuna, dono tareeke". Each train moves by a gati model, so the picture and the numbers
+    the teacher says are one motion."""
+
+    SCENE = {"set": "rail", "patri": [0, 5.3], "movers": [
+        {"id": "apni", "gati": "keph102_2_1", "cheez": "apni", "patri": 1, "label": "100 km/h"},
+        {"id": "bagal", "gati": "keph102_2_1", "cheez": "bagal", "patri": 0, "label": "80 km/h"}],
+        "lines": {"3": {"kahani": {"from": 2, "rate": 1}, "khidki": {"from": 4.6}, "ghadi": True,
+                        "camera": [{"t": 0, "pos": [-60, 6, 90], "at": [-120, 3, 2], "at_on": "apni"},
+                                   {"t": 4.6, "pos": [-130, 3, 4.3], "pos_on": "apni", "at": [-130, 2.8, 0],
+                                    "at_on": "apni", "fov": 62}],
+                        "hud": [{"text": "Kisaan ki nazar se", "at": "tc", "to": 4.4}]}}}
+
+    def test_a_rail_scene_needs_no_people_and_its_movers_need_a_model(self):
+        self.assertEqual(studio_film.scene3d_problems("k6", json.dumps(self.SCENE)), [])
+        bad = json.loads(json.dumps(self.SCENE))
+        bad["movers"][0]["gati"] = "keph999"
+        bad["movers"][1]["cheez"] = "rocket"
+        bad["lines"]["3"]["camera"][1]["pos_on"] = "tram"
+        bad["lines"]["3"]["kahani"] = {"from": 0, "rate": 0}
+        bad["lines"]["3"]["movers"] = ["bus"]
+        found = " | ".join(studio_film.scene3d_problems("k6", json.dumps(bad)))
+        for words in ("gati names a model BIE holds", "cheez is one of", "camera pos_on 'tram'", "kahani is",
+                      "shows 'bus'"):
+            self.assertIn(words, found)
+        self.assertIn("rail has no movers", " | ".join(studio_film.scene3d_problems("k6", json.dumps(dict(self.SCENE, movers=[])))))
+        self.assertTrue(studio_film.drawn_in_3d({"scene3d": json.dumps(self.SCENE)}))
+
+    def test_each_train_is_where_its_model_puts_it_at_every_frame(self):
+        from fractions import Fraction
+        from bie.brain.saancha import gati
+        sh = shot("k6", [sentence("Aapki train."), sentence("Bagal ki train."), sentence("Kisaan ke liye dono tez.")])
+        sh["visual"]["scene3d"] = json.dumps(self.SCENE)
+        seg = studio_film.scene_segments(sh, {2: 7.5}, fps=4)
+        self.assertEqual(len(seg), 1)
+        movers = {m["id"]: m for m in seg[0]["scene"]["movers"]}
+        model = gati.lao("keph102_2_1")
+        for t, x in movers["apni"]["path"]:
+            self.assertAlmostEqual(x, float(gati.x(model, "apni", 2 + Fraction(t).limit_denominator(1000))), places=2)
+        self.assertEqual((movers["apni"]["length"], movers["apni"]["dir"], movers["apni"]["patri"]), (260.0, 1, 1))
+        self.assertEqual(seg[0]["scene"]["ghadi"], {"from": 2, "rate": 1, "at": "tr"})
+        self.assertEqual(seg[0]["scene"]["khidki"], {"from": 4.6})
+        one = json.loads(json.dumps(self.SCENE))
+        one["lines"]["3"]["movers"] = ["bagal"]                                    # a line can show some movers only
+        sh["visual"]["scene3d"] = json.dumps(one)
+        self.assertEqual([m["id"] for m in studio_film.scene_segments(sh, {2: 7.5}, fps=4)[0]["scene"]["movers"]], ["bagal"])
+
+    def test_the_page_builds_the_rail_world(self):
+        import film_3d
+        page = film_3d.PAGE.read_text(encoding="utf-8")
+        for needed in ("S.set === 'rail'", "pathX(", "pos_on", "at_on", "windowFrame()", "S.ghadi", "m.sire",
+                       "InstancedMesh", "m.id !== riding"):
+            self.assertIn(needed, page)
+
+
 class TurnedPicture(unittest.TestCase):
     def test_the_membrane_stands_up_with_its_lumen_on_the_left(self):
         import vm_studio
