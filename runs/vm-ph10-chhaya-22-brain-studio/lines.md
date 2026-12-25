@@ -1,0 +1,545 @@
+== h2-2a: Instantaneous velocity and speed (43 lines) ==
+1. Pichhli film mein humne dekha ki motion kya hai: samay ke saath position ka badalna.
+   (recall · screen: Pichhli film ki jhalak: sota hua bachcha aur uske phephdon mein aati-jaati hawa, apni dhuri par ghoomti Dharti; door se dikhti train ek bindu jaisi; 'Yaad rakhein' card: kab kahan, kitni tezi; phir seedhi sadak par chalti gaadi ek pal par thami hui, aur sawaal: ek pal ki velocity kaise?)
+2. Sote hue bhi hamare phephdon mein hawa aati-jaati hai, aur Dharti apni dhuri par ghoomti rehti hai.
+   (recall)
+3. Humne yeh bhi dekha ki chalti cheez ko ek point maan sakte hain.
+   (recall)
+4. Shart itni hai ki uska size uske chale raaste ke saamne bahut chhota ho.
+   (recall)
+5. Yaad rakhein: is chapter mein hum motion ko bas describe karenge.
+   (recall)
+6. Yaani cheez kab kahan thi, aur kitni tezi se jagah badal rahi thi.
+   (recall)
+7. Aage hum dekhenge ki is 'kitni tezi' ko ek pal par naapne mein ek gehri paheli chhupi hai.
+   (recall)
+8. Socho, ek pal mein na samay beetta hai, na gaadi aage khisakti hai; toh us ek pal ki velocity kaise nikle?
+   (recall)
+9. Is paheli tak pahunchne se pehle teen cheezein pakki kar lo: position, displacement aur average velocity.
+   (explain · screen: Seedhi sadak, kinare bijli ka khamba (O); sadak par x-axis ki number line, daayein +, baayein −; gaadi +20 m aur −20 m par; gaadi 20 m se 50 m, teer 'Δx = +30 m'; bada Δ = delta, 'kitna badla'; Δt = t₂ − t₁; 50 m se 30 m, 'Δx = −20 m'; safar 20 → 50 → 30: path length 50 m, displacement +10 m; units ke card: metre, second.)
+10. Ek seedhi sadak socho, jiske kinare ek bijli ka khamba khada hai.
+   (explain)
+11. Hum khambe se naapna shuru karte hain; is shuruaati nishaan ko origin kehte hain, aur O likhte hain.
+   (explain)
+12. Ab sadak ko ek number line samjho, jise x-axis kehte hain: khambe se daayein positive, baayein negative.
+   (explain)
+13. Socho, gaadi khambe se daayein 20 m par hai, toh x = +20 m.
+   (explain)
+14. Baayein 20 m par ho, toh x = −20 m.
+   (explain)
+15. Sign isliye zaroori hai, kyunki seedhi line par do hi dishaayein hain, aur plus-minus unhe alag pehchaante hain.
+   (explain)
+16. Ab gaadi 20 m se chalkar 50 m par pahunchi; uski position 30 m badli.
+   (explain)
+17. Position ke is badlaav ko hum displacement kehte hain: baad ki position minus pehle ki position, yaani Δx = x₂ − x₁.
+   (explain)
+18. Yeh Δ Greek akshar delta hai, jiska matlab hai 'kitna badla'.
+   (explain)
+19. Isi tarah Δt = t₂ − t₁ batata hai ki kitna samay beeta, jise time interval kehte hain.
+   (explain)
+20. Agar gaadi 50 m se wapas 30 m par aaye, toh Δx = 30 − 50 = −20 m.
+   (explain)
+21. Minus batata hai ki gaadi baayein, yaani origin ki taraf, chali.
+   (explain)
+22. Ab poora safar dekho: gaadi 20 m se 50 m gayi, phir wapas 30 m par aayi.
+   (explain)
+23. Usne kul 30 + 20 = 50 m sadak naapi; is kul chali gayi lambaai ko path length kehte hain.
+   (explain)
+24. Par poore safar ka displacement sirf pehli aur aakhri jagah dekhta hai: 30 − 20 = +10 m.
+   (explain)
+25. Isliye path length kabhi negative nahi hoti, aur safar mein ghatti bhi nahi.
+   (explain)
+26. Par displacement plus, minus ya zero, kuch bhi ho sakta hai.
+   (explain)
+27. Aksar path length ko hi distance kehte hain.
+   (explain)
+28. Par kahin-kahin bina sign wale displacement ko bhi distance keh dete hain, isliye hum saaf naam lenge: path length aur displacement.
+   (explain)
+29. Lambaai hum metre mein naapte hain aur samay second mein; yahi inki SI unit hai.
+   (explain)
+30. Pichhli classes mein aapne speed ko doori ÷ samay ki tarah padha hai.
+   (explain · screen: Pichhli classes ki yaad: speed = doori ÷ samay; velocity: 'Δx/Δt = average velocity'; unit m s⁻¹ = metre per second; do shehar, 200 km ki seedhi highway, ghadi par 4 ghante, '50 km/h'; speedometer ki sui 0, 80, 30 par jhoolti; police ki speed gun ek pal par; 'instant = pal', v; sawaal: Δt = 0?)
+31. Velocity mein hum doori ki jagah displacement lete hain, taaki tezi ke saath disha bhi pata chale.
+   (explain)
+32. Toh displacement ko lage hue samay se bhaag do, yaani Δx/Δt; isi ko average velocity kehte hain.
+   (explain)
+33. Iski SI unit metre per second hai, aur ise m s⁻¹ likhte hain; s⁻¹ ka matlab hi 'per second' hai.
+   (explain)
+34. Ab ek safar socho: do shehar seedhi highway par 200 km door hain, aur gaadi ko 4 ghante lage.
+   (explain)
+35. Toh average velocity nikli 200 km ÷ 4 h = 50 km/h.
+   (explain)
+36. Par kya gaadi ke speedometer ki sui poore raaste 50 par hi tiki rahi?
+   (explain)
+37. Nahi, sui poore raaste 50 par nahi tiki: signal par woh 0 par thi, highway par 80, aur bheed mein 30.
+   (explain)
+38. Average velocity poore interval ka ek hi number deti hai; beech ke palon mein kya hua, woh hamein nahi dikhta.
+   (explain)
+39. Police ki speed gun bhi safar ka average nahi poochti; woh us pal ki tezi naapti hai, jab gaadi uske saamne thi.
+   (explain)
+40. Ab ek pal t ki baat karo: us pal cheez kitni tezi se, kis disha mein chal rahi hai.
+   (explain)
+41. Is velocity ko instantaneous velocity kehte hain; instant yaani pal.
+   (explain)
+42. Ise chhote mein sirf velocity kehte hain aur v likhte hain; aage hum 'velocity' kahein, toh matlab yahi ek pal wali velocity.
+   (explain)
+43. Par wahi paheli phir saamne hai: ek pal mein Δt zero hai, toh yeh v nikle kaise?
+   (explain)
+
+== h2-2b: Instantaneous velocity and speed (31 lines) ==
+1. Is paheli ko kholne ke liye ek tarkeeb socho.
+   (analogy · screen: Sadak ke kinare camera; 3 s aur 5 s ki do photo saath-saath, gaadi do jagah; photo ke beech khiskaav 'Δx', click ke beech gap 'Δt'; click 3.5–4.5 s, phir 3.9–4.1 s par paas aate hue; neeche ek number jo badalte-badalte tik jaata hai; '4 s ki velocity'.)
+2. Sadak ke kinare ek camera hai, jo chalti gaadi ki do photo kheenchta hai.
+   (analogy)
+3. Pehli click 3 second par hoti hai aur doosri 5 second par; dono photo mein gaadi alag jagah dikhti hai.
+   (analogy)
+4. Do photo ke beech gaadi jitna khiski, woh Δx hai; aur do click ke beech ka gap Δt hai.
+   (analogy)
+5. Toh Δx ÷ Δt un 2 second ki average velocity hai.
+   (analogy)
+6. Par beech mein gaadi ne kya kiya, yeh do photo hamein nahi batati.
+   (analogy)
+7. Toh beech ka haal zyada saaf kaise dikhe?
+   (analogy)
+8. Beech ka haal saaf dikhane ke liye dono click ko 4 second ki taraf paas laao.
+   (analogy)
+9. Pehle 3.5 aur 4.5 second par, phir 3.9 aur 4.1 second par.
+   (analogy)
+10. Gap jitna chhota, gaadi ko beech mein raftaar badalne ka mauka utna kam.
+   (analogy)
+11. Isliye average us pal ki asli tezi ke utna paas aata hai.
+   (analogy)
+12. Dekho, ek had ke baad gap aur chhota karo, tab bhi number lagbhag nahi badalta.
+   (analogy)
+13. Wahi tika hua number 4 second wale pal ki velocity hai, aur aaj ki poori baat ki chaabi yahi hai.
+   (analogy)
+14. Aksar hum sochte hain ki bas Δt ko zero rakh do, kaam ho gaya.
+   (explain · screen: 'Δt = 0?' rakhte hi 'Δx = 0' aur '0/0 = ?' par kaata nishaan; Zeno aur udta teer, har pal ek jagah thama; Newton aur Leibniz ke chehre, beech mein 'calculus'; Δt ki patti chhoti hoti hui (1, 0.1, 0.01 ...), zero ki taraf teer jo zero ko chhoota nahi; ratio ek maan ki taraf badhta, 'limit'; 'infinitesimally small'; definition ka card.)
+15. Par tab Δx bhi zero ho jaata hai, aur 0/0 ka koi matlab nahi.
+   (explain)
+16. Yahi paheli lagbhag dhai hazaar saal pehle Yunani vichaarak Zeno ne poochi thi.
+   (explain)
+17. Udta teer har pal ek hi jagah tika hota hai, toh woh chalta kab hai?
+   (explain)
+18. Teer chalta kaise hai, is paheli ka pakka jawab calculus ne diya.
+   (explain)
+19. Calculus ko lagbhag 350 saal pehle Newton aur Leibniz ne alag-alag banaya.
+   (explain)
+20. Calculus kehta hai: Δt ko zero mat banao, bas zero ki taraf le jao.
+   (explain)
+21. Phir dekho ki Δx/Δt kis maan ke paas pahunchta hai.
+   (explain)
+22. Bilkul camera ke click ki tarah: gap chhota, aur chhota, par kabhi bilkul zero nahi.
+   (explain)
+23. Jis maan ke paas yeh ratio pahunchta jaata hai, use limit kehte hain.
+   (explain)
+24. Limit yaani woh maan, jiske hum lagaataar paas jaate hain.
+   (explain)
+25. Aur Δt ko hum zero ke jitna chaaho utna paas le ja sakte hain.
+   (explain)
+26. Aise Δt ko infinitesimally small kehte hain; infinitesimal yaani behisaab chhota.
+   (explain)
+27. Ab poori baat ek line mein: kisi pal ki velocity, us pal ke aaspaas ki average velocity ki limit hai.
+   (explain)
+28. Yeh limit tab li jaati hai, jab time interval Δt infinitesimally small ho jaata hai.
+   (explain)
+29. Yeh tarkeeb isliye kaam karti hai, kyunki hum 0/0 kabhi karte hi nahi.
+   (explain)
+30. Har baar ek asli, chhota Δt lete hain, aur dekhte hain ki jawab kahan ja raha hai.
+   (explain)
+31. Isliye Zeno ka teer ek pal mein khisakta nahi, phir bhi us pal uski velocity zero nahi hoti.
+   (explain)
+
+== h2-2c: Instantaneous velocity and speed (34 lines) ==
+1. Ab is limit ko likhna seekhte hain, kyunki exam mein yahi likhawat aati hai.
+   (explain · screen: Equation bade akshar mein: v = lim(Δt→0) Δx/Δt, har hissa tab chamke jab bola jaaye; 'lim' ke neeche 'Δt→0' aur daayein ratio; phir '= dx/dt' ke saath 'dee x by dee t'; 'differential coefficient' aur 'derivative'; chhota dt aur chhota dx = (dx/dt) × dt; 'rate of change of position with respect to time'.)
+2. Hum likhte hain: v = lim Δt→0 Δx/Δt.
+   (explain)
+3. Aur padhte hain: v barabar limit, Δt tends to zero, Δx by Δt.
+   (explain)
+4. lim ke neeche ka Δt→0 batata hai ki Δt zero ki taraf ja raha hai.
+   (explain)
+5. Aur jo ratio uske daayein hai, hum usi ki limit le rahe hain.
+   (explain)
+6. Calculus ki bhasha mein isi limit ko chhote mein dx/dt likhte hain, aur padhte hain 'dee x by dee t'.
+   (explain)
+7. Toh dx/dt koi naya hisaab nahi hai; yeh wahi limit hai, bas chhote naam se.
+   (explain)
+8. Hum dx/dt ko x ka t ke saath differential coefficient kehte hain, aur exam mein iska aam naam derivative hai.
+   (explain)
+9. Naam ka raaz yeh hai: bahut chhote samay dt mein x ka chhota badlaav dx, lagbhag (dx/dt) × dt hota hai.
+   (explain)
+10. dt ke saath laga yeh gunak, yaani coefficient, hi differential coefficient hai.
+   (explain)
+11. Iska arth hai us pal position ke badalne ki dar; ise rate of change of position with respect to time kehte hain.
+   (explain)
+12. Rate isliye, kyunki yeh batata hai ki har second mein position kitni badlegi, agar gaadi isi raftaar se chalti rahe.
+   (explain)
+13. Ab asli sawaal: yeh limit nikalte kaise hain?
+   (overview · screen: Do raaston ke nishaan: 'graphically' (graph) aur 'numerically' (table); chaar kadam ek-ek karke: 1 pal chuno, 2 dono taraf barabar interval aur average velocity, 3 interval chhota, 4 tikta hua maan; camera ke click paas aate hue.)
+14. Limit nikalte hain do raaston se: graphically, yaani graph se, aur numerically, yaani numbers ki table se.
+   (overview)
+15. Dono raaston mein chaar kadam ek jaise hain.
+   (overview)
+16. Pehla, woh pal chuno jiski velocity chahiye; doosra, us pal ke dono taraf barabar interval lekar average velocity nikalo.
+   (overview)
+17. Teesra, interval ko chhota karte jao; chautha, dekho ki average velocity kis maan par tikti hai.
+   (overview)
+18. Yeh wahi camera ke click paas laana hai, bas ek baar graph par aur ek baar numbers mein.
+   (overview)
+19. Pehle graph wala raasta lete hain: ek gaadi seedhi sadak par chal rahi hai, aur hum uska position-time graph banate hain.
+   (explain · screen: Seedhi sadak par gaadi aur saath mein khaali graph: leti axis time, khadi axis position; har pal ek point, phir jud kar curve; pahaadi sadak: 100 m aage, 10 m upar, 'slope = 10/100'; graph par Δx upar aur Δt aage, 'slope = Δx/Δt = average velocity'; units m aur s, 'm s⁻¹'; ek hi rekha do alag scale par, kona alag par velocity wahi; neeche girti rekha, 'slope minus'; t = 4 s par P; 3 s se 5 s ki patti, beech mein 4 s; P₁, P₂ aur unhe jodti rekha P₁P₂ ('chord / secant').)
+20. Hum har pal gaadi ki position naapte hain, aur graph par ek point lagate hain.
+   (explain)
+21. Time leti axis par, position khadi par.
+   (explain)
+22. In points ko jodo, toh ek curve banta hai.
+   (explain)
+23. Ab slope yaad karo: koi seedhi rekha aage badhne ke mukable kitna upar chadhti hai.
+   (explain)
+24. Jaise pahaadi sadak par aap 100 m aage chalo aur 10 m upar chadho, toh uska slope 10 ÷ 100 hai.
+   (explain)
+25. Position-time graph par upar chadhna Δx hai aur aage badhna Δt; isliye kisi rekha ka slope Δx/Δt hai, yaani average velocity.
+   (explain)
+26. Slope ko axes ki units se naapo: Δx metre mein, Δt second mein, toh slope m s⁻¹ mein aata hai.
+   (explain)
+27. Kaagaz par rekha ka kona mat naapo: graph ka scale badlo toh kona badal jaata hai, par velocity wahi rehti hai.
+   (explain)
+28. Aur rekha neeche gire, toh Δx minus, slope minus, yaani velocity minus: gaadi ulti disha mein chal rahi hai.
+   (explain)
+29. Ab hamein t = 4 s par velocity chahiye, aur graph par us pal ka point P hai.
+   (explain)
+30. Δt = 2 s ka aisa interval lo, jiske theek beech mein 4 s ho, yaani 3 s se 5 s tak.
+   (explain)
+31. Ise kehte hain interval centred at t = 4 s.
+   (explain)
+32. 3 s par curve ka point P₁ hai aur 5 s par P₂, aur in dono ko jodne wali seedhi rekha P₁P₂ hai.
+   (explain)
+33. Curve ke do points ko jodne wali aisi rekha ko chord, ya secant, kehte hain.
+   (explain)
+34. Toh P₁P₂ ka slope 3 s se 5 s ki average velocity hai, 4 s ki velocity nahi.
+   (explain)
+
+== h2-2d: Instantaneous velocity and speed (34 lines) ==
+1. Chalo, is figure mein ek-ek hissa par chalte hue samajhte hain.
+   (figure · screen: BIE ka apna position-time graph, har hissa tabhi jab line uska naam le: khadi axis x(m) 0–20 m, leti axis t(s) 2–6 s, axes ke sire par teer; curve jo aage tez chadhta hai; saath mein seedhi sadak par gaadi jo sirf aage khisakti hai (curve raasta nahi); ek t par ek hi point; P (4 s), P₁ (3 s), P₂ (5 s), Q₁ (3.5 s), Q₂ (4.5 s); P par tangent, uske sire T₁ aur T₂; aakhir mein 'velocity = tangent ka slope'.)
+2. Khadi axis x(m) hai: position x, metre mein, 0 se 20 m tak, har 2 m par ek nishaan.
+   (figure)
+3. Leti axis t(s) hai: time t, second mein, 2 s se 6 s tak, har aadhe second par nishaan.
+   (figure)
+4. Dono axes ke sire par teer hain: upar jaane par x badhta hai, aur daayein jaane par t.
+   (figure)
+5. Beech ka curve gaadi ki position batata hai.
+   (figure)
+6. Aage jaakar yeh aur tezi se chadhta hai, kyunki gaadi tez hoti ja rahi hai.
+   (figure)
+7. Aksar log is curve ko gaadi ka raasta samajh lete hain, par aisa nahi hai.
+   (figure)
+8. Gaadi seedhi sadak par hi hai; curve sirf batata hai ki kis pal gaadi kahan thi.
+   (figure)
+9. Isliye har t ke upar curve ka ek hi point hai, kyunki ek pal mein gaadi ek hi jagah ho sakti hai.
+   (figure)
+10. Yeh P hai: 4 s wale pal par curve ka point, jahan ki velocity hum dhoondh rahe hain.
+   (figure)
+11. Dekho, yeh P₁ hai, t = 3 s par, aur yeh P₂, t = 5 s par: 2 s wale interval ke do sire.
+   (figure)
+12. Yeh Q₁ hai, t = 3.5 s par, aur yeh Q₂, t = 4.5 s par: 1 s wale chhote interval ke do sire.
+   (figure)
+13. Aur P se ek seedhi rekha guzarti hai, jo curve ko P par bas chhooti hai.
+   (figure)
+14. T₁ uska neeche-baayein hissa hai, aur T₂ upar-daayein.
+   (figure)
+15. Aisi rekha, jo curve ko ek point par bas chhooti hai aur wahan curve ki hi disha mein hoti hai, tangent kehlati hai.
+   (figure)
+16. Is figure ki seekh ek line mein: t = 4 s par velocity, us pal tangent ka slope hai.
+   (figure)
+17. Abhi humne dekha ki P₁P₂ ka slope 3 s se 5 s ki average velocity deta hai.
+   (explain · screen: Wahi graph: chord P₁P₂; phir Q₁Q₂, thodi kam jhuki; chords ke sire P ki taraf khisakte hue, saath mein camera ke click paas aate; aakhir mein chord P par tangent T₁T₂ ban jaati hai; chhota drishya: gol Dharti par khada insaan, pairon ke neeche seedhi lagti zameen; curve par P ke paas zoom, curve seedha hota dikhe; 'ek point par slope = tangent ka slope'; rekhaayein itni paas ki farq na dikhe.)
+18. Ab Δt ko 2 s se ghataakar 1 s karo: hamara interval ban jaata hai 3.5 s se 4.5 s.
+   (explain)
+19. Ab P₁P₂ ki jagah rekha Q₁Q₂ aa jaati hai.
+   (explain)
+20. Q₁Q₂ ka slope 3.5 s se 4.5 s ki average velocity hai, aur yeh rekha P₁P₂ se thodi kam jhuki hai.
+   (explain)
+21. Yeh camera ke click paas laane jaisa hai: click paas aaye, toh rekha ke dono sire bhi P ki taraf khisak aaye.
+   (explain)
+22. Δt ko aur chhota karte jao.
+   (explain)
+23. Dono sire P se chipakte jaate hain, aur rekha curve ko P par bas chhoone lagti hai.
+   (explain)
+24. Limit mein, jab Δt → 0, rekha P₁P₂ point P par curve ka tangent ban jaati hai.
+   (explain)
+25. Aur t = 4 s par velocity usi tangent ka slope hai.
+   (explain)
+26. Ise aise bhi samjho: Dharti gol hai, par uspar khade hokar hamein zameen seedhi lagti hai.
+   (explain)
+27. Kyunki hum uska bahut chhota hissa hi dekhte hain.
+   (explain)
+28. Waise hi curve ko P ke paas zoom karte jao.
+   (explain)
+29. Ek had ke baad woh seedhi rekha jaisa dikhne lagta hai, aur wahi rekha tangent hai.
+   (explain)
+30. Isliye ek point par slope ka matlab tangent ka slope hai, chord ka nahi.
+   (explain)
+31. Chord toh do points ke beech ka average hi deta hai.
+   (explain)
+32. Par graph par limit ki yeh prakriya dikhana mushkil hai.
+   (explain)
+33. Rekhaayein itni paas aa jaati hain ki aankh farq nahi pakad paati.
+   (explain)
+34. Isliye ab doosra raasta dekhte hain, numbers wala, jahan limit ka matlab saaf dikhta hai.
+   (explain)
+
+== h2-2e: Instantaneous velocity and speed (40 lines) ==
+1. Is gaadi ki position ka formula hai x = 0.08 t³, jahan x metre mein aur t second mein hai.
+   (example · screen: Formula x = 0.08 t³ aur t³ = t × t × t; BIE ki apni table, khaali, column-dar-column bharti hui: Δt (s), t₁ (s), t₂ (s), x(t₁) (m), x(t₂) (m), Δx (m), Δx/Δt (m s⁻¹); pehli row ka hisaab khul kar: 0.08 × 27 = 2.16, 0.08 × 125 = 10.0, 10.0 − 2.16 = 7.84, 7.84 ÷ 2.0 = 3.92; phir baaki chaar rows ek-ek karke; graph par saath-saath har row ki chord P ki taraf khisakti.)
+2. Yahan t³ yaani t × t × t, t ka cube.
+   (example)
+3. Jaise t = 2 s par x = 0.08 × 8 = 0.64 m.
+   (example)
+4. Ek ke baad ek chhote interval lekar numbers se nateeja dekhne ke is tareeke ko numerical method kehte hain.
+   (example)
+5. Ab t = 4.0 s ke dono taraf barabar interval lo: Δt = 2.0 s, 1.0 s, 0.5 s, 0.1 s aur 0.01 s.
+   (example)
+6. Har interval t₁ = t − Δt/2 par shuru hota hai, aur t₂ = t + Δt/2 par khatam hota hai.
+   (example)
+7. Chalo, ab is table ko column-dar-column bharte hain.
+   (example)
+8. Pehle column ka naam Δt (s) hai, yaani second mein Δt; doosre aur teesre mein t₁ aur t₂ hain.
+   (example)
+9. Chauthe aur paanchve column mein unki positions hain: x(t₁) = 0.08 t₁³ aur x(t₂) = 0.08 t₂³.
+   (example)
+10. Chhathe mein Δx = x(t₂) − x(t₁) hai, aur saatve mein Δx/Δt, yaani us interval ki average velocity.
+   (example)
+11. Pehli row dekho: Δt = 2.0 s, toh t₁ = 3.0 s aur t₂ = 5.0 s.
+   (example)
+12. Ab x(t₁) = 0.08 × 27 = 2.16 m.
+   (example)
+13. Aur x(t₂) = 0.08 × 125 = 10.0 m.
+   (example)
+14. Toh Δx = 10.0 − 2.16 = 7.84 m, aur Δx/Δt = 7.84 ÷ 2.0 = 3.92 m s⁻¹.
+   (example)
+15. Doosri row mein Δt = 1.0 s hai, toh t₁ = 3.5 s aur t₂ = 4.5 s.
+   (example)
+16. Positions 3.43 m aur 7.29 m hain, Δx = 3.86 m, aur Δt = 1 hone se average velocity bhi 3.86 m s⁻¹.
+   (example)
+17. Ab teesri row dekho: Δt = 0.5 s.
+   (example)
+18. 3.75 s par gaadi 4.21875 m par hai, aur 4.25 s par 6.14125 m par.
+   (example)
+19. Δx = 1.9225 m, aur 0.5 se bhaag dene par 3.845 m s⁻¹.
+   (example)
+20. Chauthi row mein hamara Δt = 0.1 s hai.
+   (example)
+21. Positions 4.93039 m aur 5.31441 m hain, farq 0.38402 m, aur average velocity 3.8402 m s⁻¹.
+   (example)
+22. Aakhri row mein Δt sirf 0.01 s hai, yaani 3.995 s se 4.005 s.
+   (example)
+23. Gaadi 5.100824 m se 5.139224 m tak khiski, toh Δx = 0.0384 m, aur ratio aaya 3.8400 m s⁻¹.
+   (example)
+24. Har row mein hum wahi do kaam karte hain: subtraction se Δx, phir Δt se division; bas Δt har baar chhota hota gaya.
+   (example)
+25. Ruko, pehle khud socho.
+   (checkpoint · screen: Ruko ka nishaan aur chhoti ghadi; aakhri column ke number ek ke neeche ek; 3 second ka thehraav; phir number line par 3.84 ke paas sikudti chhalaangein; '0.001 s → 3.84000002'; 3.84 par ek nishaan jise number chhoote nahi, bas paas aate hain.)
+26. Aakhri column ke number 3.92, 3.86, 3.845, 3.8402, 3.8400 kis maan ki taraf ja rahe hain?
+   (checkpoint)
+27. Aur Δt = 0.001 s ki agli row mein, kya theek wahi maan aayega?
+   (checkpoint)
+28. Aapne socha hoga ki yeh number 3.84 ki taraf ja rahe hain, aur yeh bilkul sahi hai.
+   (checkpoint)
+29. Par Δt = 0.001 s par average velocity 3.84000002 m s⁻¹ aati hai: 3.84 ke aur paas, phir bhi theek 3.84 nahi.
+   (checkpoint)
+30. Is gaadi ke liye har asli Δt par average thoda sa upar hi rehta hai; theek 3.84 sirf limit mein milta hai.
+   (checkpoint)
+31. Table ne dikhaya ki Δt 2.0 s se ghatkar 0.010 s tak aaya.
+   (explain · screen: Table ka aakhri column chamakta: 3.92 → 3.86 → 3.845 → 3.8402 → 3.8400, aur 3.84 par tikta teer; camera ke click paas; 'limiting value = 3.84 m s⁻¹ = dx/dt, t = 4.0 s par'; 3.8400 ke neeche chhota card '3.840002, round karke'; speedometer jaisi sui lagbhag 13.8 km/h par.)
+32. Saath hi average velocity 3.84 m s⁻¹ ke paas pahunchti gayi.
+   (explain)
+33. Camera ke click jitne paas aaye, number utna hi 3.84 par jamta gaya.
+   (explain)
+34. Is tike hue maan ko limiting value kehte hain: woh maan jiske paas ratio pahunchta hai, jab Δt zero ki taraf jaata hai.
+   (explain)
+35. Toh t = 4.0 s par gaadi ki velocity 3.84 m s⁻¹ hai, aur yahi us pal dx/dt ka maan hai.
+   (explain)
+36. Dhyan do, aakhri row ka 3.8400 bhi 0.01 s ka ek average hi hai.
+   (explain)
+37. Poore ankon tak nikaalo toh yeh 3.840002 aata hai; table mein ise round karke chhota kar diya gaya hai.
+   (explain)
+38. Kya 3.84 m s⁻¹ ka jawab theek lagta hai?
+   (explain)
+39. Haan, 3.84 m s⁻¹ theek lagta hai: yeh lagbhag 13.8 km/h hai, jaise abhi-abhi chal padi gaadi ki raftaar.
+   (explain)
+40. Isi tarah aap kisi bhi pal ke liye aisi table banakar gaadi ki us pal ki velocity nikaal sakte ho.
+   (explain)
+
+== h2-2f: Instantaneous velocity and speed (42 lines) ==
+1. Graph wala raasta har baar aasaan nahi hota.
+   (explain · screen: Haath se graph banata ek haath, chhote Δt par mushkil; do raaston ke card: 'data → table → limit' aur 'formula → differential calculus → dx/dt'; niyam: constant ka derivative 0; tⁿ → n tⁿ⁻¹, t² → 2t, t³ → 3t²; (t + Δt)² − t² khulta hua, Δt se bhaag, Δt → 0 par 2t; gaadi par: 0.08 t³ → 0.24 t², t = 4 s par 3.84, table ke 3.84 ke saath ek tick.)
+2. Graph bahut dhyan se banana padta hai, aur har chhote Δt par average velocity nikaalni padti hai.
+   (explain)
+3. Kaam tab aasaan hota hai jab hamare paas alag-alag pal ki positions ka data ho, ya position ka poora formula.
+   (explain)
+4. Data ho, toh table ki tarah chhote hote Δt par Δx/Δt nikaalo, aur dekho woh kahan tikta hai.
+   (explain)
+5. Formula ho, toh seedha dx/dt nikaal lo; is kaam ko differential calculus kehte hain.
+   (explain)
+6. Yeh maths ka woh hissa hai, jo kisi pal par badalne ki rate nikaalna sikhata hai.
+   (explain)
+7. Iske do chhote niyam yaad rakho.
+   (explain)
+8. Pehla, kisi constant ka derivative zero hai, kyunki jo badalta hi nahi, uske badalne ki rate zero hai.
+   (explain)
+9. Doosra, tⁿ ka derivative n tⁿ⁻¹ hota hai: jaise t² ka 2t, aur t³ ka 3t².
+   (explain)
+10. t² ka 2t kyon?
+   (explain)
+11. Dekho, (t + Δt)² − t² = 2tΔt + (Δt)² hota hai.
+   (explain)
+12. Ise Δt se bhaag do toh 2t + Δt bachta hai, aur Δt → 0 par yeh 2t ban jaata hai.
+   (explain)
+13. Ab apni gaadi par lagao: x = 0.08 t³, toh v = dx/dt = 0.08 × 3t² = 0.24 t².
+   (explain)
+14. t = 4 s par v = 0.24 × 16 = 3.84 m s⁻¹, theek wahi jo table ne dikhaya tha.
+   (explain)
+15. Yaani formula koi jaadu nahi hai; woh wahi limit hai, jo pehle se nikaal kar rakh di gayi.
+   (explain)
+16. Yeh niyam aap aage maths mein vistaar se padhoge; abhi ke liye bas itna jaan lo.
+   (explain)
+17. Ab ek sawaal poora haath se karte hain.
+   (example · screen: Sawaal ka card: x = a + bt², a = 8.5 m, b = 2.5 m s⁻²; x-axis par chalti cheez, t = 0 par 8.5 m par; v = d/dt(a + bt²) = 2bt, a wala hissa mit-ta hua; v = 5.0 t; t = 0 par 0, t = 2.0 s par 10 m s⁻¹; x(4.0) = a + 16b, x(2.0) = a + 4b, Δx = 12b; 12b ÷ 2.0 = 15 m s⁻¹; velocity ki seedhi line 10 se 20 tak, beech mein 15; shuruaati jagah khiskaane par bhi velocity wahi.)
+18. Ek cheez x-axis par chal rahi hai, aur uski position x = a + bt² hai.
+   (example)
+19. Yahan a = 8.5 m aur b = 2.5 m s⁻² hai, aur time t ko hum second mein naapte hain.
+   (example)
+20. a batata hai ki t = 0 par cheez kahan thi.
+   (example)
+21. b woh constant hai jo t² ke saath juda hai, aur yahi tay karta hai ki position kitni tezi se badhti hai.
+   (example)
+22. Pehla sawaal: t = 0 s aur t = 2.0 s par is cheez ki velocity kya hai?
+   (example)
+23. Is cheez ki velocity nikaalne ke liye hum dx/dt lete hain: v = d/dt(a + bt²) = 2bt.
+   (example)
+24. a ka derivative zero hai, kyunki a constant hai; aur bt² ka derivative 2bt hai, abhi wale niyam se.
+   (example)
+25. b = 2.5 m s⁻² rakho, toh v = 5.0 t m s⁻¹.
+   (example)
+26. Toh t = 0 s par v = 0 m s⁻¹, aur t = 2.0 s par v = 5.0 × 2.0 = 10 m s⁻¹.
+   (example)
+27. Doosra sawaal: 2.0 s se 4.0 s ke beech average velocity kitni hai?
+   (example)
+28. Average velocity ke liye hamein dono siron ki positions chahiye, 2.0 s aur 4.0 s par.
+   (example)
+29. x(4.0) = a + 16b aur x(2.0) = a + 4b, toh Δx = 12b, kyunki a kat jaata hai.
+   (example)
+30. Average velocity = 12b ÷ 2.0 = 6.0 × b = 6.0 × 2.5 = 15 m s⁻¹.
+   (example)
+31. Kya 15 m s⁻¹ ka jawab theek lagta hai?
+   (example)
+32. Haan, 15 m s⁻¹ theek lagta hai.
+   (example)
+33. 2.0 s par velocity 10 m s⁻¹ thi, aur 4.0 s par 5.0 × 4.0 = 20 m s⁻¹.
+   (example)
+34. Is beech velocity 10 se 20 tak lagaataar badhti rahi, isliye average inke beech hi aana tha.
+   (example)
+35. Aur dhyan do, a ka is hisaab mein koi kaam nahi pada: shuruaat ki jagah badalne se velocity nahi badalti.
+   (example)
+36. Ab ek khaas haalat socho: gaadi har second theek 10 m aage badhti hai, na kam na zyada.
+   (explain · screen: Seedhi sadak par gaadi, har second ek barabar kadam (10 m) ke nishaan; position-time graph seedhi rekha; us par chord aur tangent ek-doosre par chadhe, ek hi rekha; 'v = average velocity = 10 m s⁻¹'; paas mein pehli gaadi ka mudta curve jahan dono alag.)
+37. Seedhi line par barabar samay mein barabar displacement wale motion ko uniform motion kehte hain.
+   (explain)
+38. Iska position-time graph ek seedhi rekha hota hai, kyunki har second x utna hi badhta hai.
+   (explain)
+39. Dekho, seedhi rekha par chord aur tangent ek hi rekha hain.
+   (explain)
+40. Isliye kisi bhi interval ka slope wahi hai, jo kisi bhi pal ka.
+   (explain)
+41. Toh uniform motion mein har pal ki velocity, average velocity ke barabar hoti hai; yahan dono 10 m s⁻¹ hain.
+   (explain)
+42. Par jab velocity badalti hai, jaise hamari pehli gaadi mein, tab yeh dono alag nikalte hain.
+   (explain)
+
+== h2-2g: Instantaneous velocity and speed (42 lines) ==
+1. Velocity mein do baatein hoti hain: kitni tezi, aur kis disha.
+   (explain · screen: Velocity ka teer: lambaai = tezi, sir = disha; x-axis par + aur −; sign hatate hi '|v| = magnitude'; '+24.0' aur '−24.0' dono se '24.0 m s⁻¹'; ulti dishaon mein do gaadiyan, dono speedometer lagbhag 86 km/h par; reverse gear mein bhi sui plus mein; 'speed kabhi minus nahi'; 'speed 0 → v = 0'.)
+2. Seedhi line par disha sign se aati hai: plus yaani positive x ki taraf, aur minus yaani ulti taraf.
+   (explain)
+3. Ab hum sign hata dete hain aur sirf number rakhte hain; is number ko velocity ka magnitude kehte hain.
+   (explain)
+4. Instantaneous speed, ya sirf speed, velocity ka magnitude hai.
+   (explain)
+5. Jaise +24.0 m s⁻¹ aur −24.0 m s⁻¹, dono ki speed 24.0 m s⁻¹ hai.
+   (explain)
+6. Socho do gaadiyan ulti dishaon mein 24.0 m s⁻¹ se ja rahi hain; dono ke speedometer lagbhag 86 km/h dikhayenge.
+   (explain)
+7. Isiliye reverse gear mein bhi speedometer minus nahi dikhata; woh speed batata hai, disha nahi.
+   (explain)
+8. Toh speed kabhi negative nahi hoti, jabki velocity plus, minus ya zero kuch bhi ho sakti hai.
+   (explain)
+9. Aur agar kisi pal speed zero hai, toh us pal velocity bhi zero hai.
+   (explain)
+10. Jiska magnitude zero ho, woh khud bhi zero hota hai.
+   (explain)
+11. Yaad karo, path length kul chali gayi lambaai hai, aur displacement sirf shuru se ant tak ka badlaav.
+   (explain · screen: Ghar aur 300 m door dukaan; jaate aur aate do teer; ghadi par 10 min = 600 s; 'path length 600 m → average speed 1 m s⁻¹'; 'displacement 0 → average velocity 0'; 'average speed ≥ |average velocity|'; seedhe aur laut-pher wale raaste ki tulna; ruko ka nishaan aur sawaal; ek pal ke aaspaas zoom, itna chhota interval ki mudne ki jagah nahi; mudne wale pal par v = 0; 'speed = |v|'.)
+12. Kul path length ko kul samay se bhaag do, toh hamein average speed milti hai.
+   (explain)
+13. Socho aap ghar se 300 m door dukaan gaye, aur wapas ghar aa gaye.
+   (explain)
+14. Poore safar mein 10 minute, yaani 600 s, lage.
+   (explain)
+15. Aapki path length 600 m hai, toh average speed 600 m ÷ 600 s = 1 m s⁻¹ hai.
+   (explain)
+16. Par aap wahin laut aaye, isliye displacement zero hai, aur average velocity bhi zero.
+   (explain)
+17. Isliye kisi finite interval mein average speed, average velocity ke magnitude se kam nahi hoti: ya zyada hoti hai, ya barabar.
+   (explain)
+18. Wajah yeh hai ki path length kabhi displacement ke magnitude se chhoti nahi ho sakti.
+   (explain)
+19. Seedha jaana sabse chhota raasta hai, aur laut-pher sirf path length badhata hai.
+   (explain)
+20. Dono barabar tabhi hote hain, jab cheez us interval mein bina mude ek hi disha mein chale.
+   (explain)
+21. Par ek pal par aisa koi farq nahi: wahan instantaneous speed, instantaneous velocity ke magnitude ke barabar hi hoti hai.
+   (explain)
+22. Ruko, pehle khud socho: averages mein farq hota hai, toh ek pal par kyon nahi?
+   (explain)
+23. Aapne socha hoga ki ek pal ke aaspaas itne chhote samay mein cheez mud hi nahi paati, aur yahi asli wajah hai.
+   (explain)
+24. Speed aur velocity dono limit se nikalti hain, jab Δt zero ki taraf jaata hai.
+   (explain)
+25. Itne chhote interval mein path length aur displacement ka magnitude barabar ho jaate hain, isliye unki limit bhi barabar hai.
+   (explain)
+26. Aur jis pal cheez mudti hai, us pal speed aur velocity dono zero hoti hain.
+   (explain)
+27. Toh wahan bhi dono barabar hain.
+   (explain)
+28. Isliye ek pal par speed = |v|; |v| yaani v ka magnitude, sign hata kar.
+   (explain)
+29. Ab poori baat ek saath.
+   (retell · screen: Ek ke baad ek chhote drishya: pal ke dono taraf interval; chord ka slope = Δx/Δt; chord ghoomkar tangent, table ke number 3.84 par; 'v = dx/dt', '|v| = speed'; shuruaat ka sawaal phir screen par, thami hui gaadi; camera ke click paas aate; gaadi ki velocity 4 s par 3.84 aur 5 s par 6.0 m s⁻¹ dikhati sui; aakhir mein khula sawaal: velocity ke badalne ki tezi?)
+30. Kisi pal ki velocity chahiye, toh us pal ke dono taraf barabar, chhota interval lo.
+   (retell)
+31. Us interval ki average velocity Δx/Δt nikalo; graph par yeh chord ka slope hai.
+   (retell)
+32. Phir interval ko chhota karte jao.
+   (retell)
+33. Chord ghoomkar tangent ban jaati hai, aur table ke number ek maan par tik jaate hain.
+   (retell)
+34. Wahi tika hua maan, yaani limit, us pal ki velocity v = dx/dt hai, aur uska magnitude us pal ki speed.
+   (retell)
+35. Toh shuruaat ka sawaal phir se: jab ek pal mein Δt zero hai, tab velocity kaise nikle?
+   (retell)
+36. Us pal ki velocity aise nikalti hai: Δt ko zero rakhte nahi, zero ki taraf le jaate hain.
+   (retell)
+37. Phir Δx/Δt jis maan par tikta hai, wahi velocity hai.
+   (retell)
+38. Bilkul camera ke click ki tarah, jo paas aate-aate ek pal ki tezi pakad lete hain.
+   (retell)
+39. Ab ek nayi baat par gaur karo: hamari gaadi ki velocity 4 s par 3.84 m s⁻¹ thi, aur 5 s par 6.0 m s⁻¹.
+   (retell)
+40. Yaani velocity khud bhi badal rahi thi.
+   (retell)
+41. Toh velocity ke badalne ki tezi ko hum kaise naapenge?
+   (retell)
+42. Velocity ke badalne ki tezi kaise naapte hain, yeh aage hum dekhenge.
+   (retell)
