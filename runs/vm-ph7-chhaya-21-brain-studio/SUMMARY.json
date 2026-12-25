@@ -1,0 +1,88 @@
+{
+ "schema": "bie.studio-run/1",
+ "section": "studio",
+ "stage": "tags",
+ "status": "ok",
+ "maker": "claude (Claude Code on Navin's Claude plan): BIE's writer writing the chhaya with the sawaal-suchi",
+ "model": "opus, effort xhigh",
+ "cost": {
+  "total_inr": 0.0
+ },
+ "error": null,
+ "steps": [
+  {
+   "round": 0,
+   "turns": 9,
+   "usage": {
+    "input_tokens": 714450,
+    "output_tokens": 166990
+   },
+   "minutes": 22.1,
+   "problems": 23,
+   "reply": "ether: h2-1a line 25\n  - continuous zoom out and zoom in: h2-1b lines 1 and 21, h2-1e line 3\n  - Earth's day measured against a far star and against the Sun: h2-1b line 10\n  - a row of panels from breath to galaxy: h2-1b line 20\n  - an \"instant\" that shrinks distance and time together: h2-1f line 42"
+  },
+  {
+   "round": 1,
+   "turns": 24,
+   "usage": {
+    "input_tokens": 494426,
+    "output_tokens": 11336
+   },
+   "minutes": 1.4,
+   "problems": 0,
+   "reply": " into velocity. I added a badlaav saying so.\n\nOn those two lines I also changed what goes with the new kriya. On line 10 that is the shabd, now \"din aur raat bante\", and the dekhna; on line 41 it is only the new badlaav, since its dekhna already showed the joining. Nothing else in the files changed."
+  }
+ ],
+ "film": "h2-1",
+ "held": [],
+ "example": "11.6.3a",
+ "jaan": {
+  "lines": 215,
+  "happening": 122,
+  "happening_percent": 56.7,
+  "still": 93,
+  "trips": 69,
+  "changes": 40,
+  "worlds": 38,
+  "worlds_flowing": 20,
+  "asks": 16,
+  "asks_by_action": 12,
+  "misaal": 9,
+  "kahani": 6,
+  "prayog": 0,
+  "kriya": {
+   "aana-jaana": 62,
+   "dikhna": 53,
+   "chamakna": 23,
+   "naapna": 18,
+   "roop badalna": 15,
+   "ghoomna": 14,
+   "bharna-khaali": 6,
+   "ginna": 5,
+   "bas dikhana": 3,
+   "dhoondhna": 3,
+   "le jaana": 3,
+   "mitna": 3,
+   "tootna": 3,
+   "judna": 2,
+   "khulna-band": 2
+  },
+  "naye": 9
+ },
+ "problems": [],
+ "rounds": 2,
+ "lines": 215,
+ "films": [
+  "h2-1a",
+  "h2-1b",
+  "h2-1c",
+  "h2-1d",
+  "h2-1e",
+  "h2-1f"
+ ],
+ "usage": {
+  "input_tokens": 1208876,
+  "output_tokens": 178326
+ },
+ "minutes": 23.6
+}
