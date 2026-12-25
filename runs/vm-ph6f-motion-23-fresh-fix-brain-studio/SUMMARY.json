@@ -1,0 +1,486 @@
+{
+ "schema": "bie.studio-run/1",
+ "section": "studio",
+ "stage": "script",
+ "status": "needs_fix",
+ "maker": "claude (Claude Code on Navin's Claude plan, the bie-script-writer skill)",
+ "model": "opus, effort xhigh",
+ "cost": {
+  "total_inr": 0.0
+ },
+ "error": null,
+ "memory": "whole",
+ "layout": "file",
+ "base_session": false,
+ "usage": {
+  "input_tokens": 6800302,
+  "output_tokens": 97087
+ },
+ "turns": 117,
+ "writer_reply": "t is there on purpose (rule B3) and was there before the fix.\n\n- **Growth:** the 19 % is over the skill's ~15 % patching line. Nearly all of it is material the list asked me to add: the two ramps, the climbing ball with downhill taken as plus, the wall example, and the 0/0 reason.\n- **Fields beyond `says`:** for the points I changed, the `roles`, `uses`, `screen` and `outside_book` follow the new lines. I reworded facts f11, f12, f33, f37, f59, f60, f61, f92, f96 and f104, and added f123–f126. I also changed one term meaning (k10, constant acceleration). If BIE's guard counts term meanings or the facts list as unlisted, k10's term and these facts are the places to look.\n- **Finding 3 (two ramps):** I said \"har second 1 / 2 metre per second\" instead of \"1 / 2 metre per second square\". The unit's name only comes two lines later in k3, and the science is the same.\n- **Finding 14 (car):** I wrote \"pair thoda utha leta hai\". If the driver takes the foot off completely, a real car slows down instead of holding its speed.\n- **Numbers checked again:** v = 3 − t gives 2, 1, 0, −1, −2 m/s at 1–5 s. The ball is 4.5 m up at 3 s and 2.5 m up at 5 s. The floor example gives +12 − 6 = +6 m displacement and 18 m distance. No other heading was touched.\n- **Notes:** the memory lines are in `YAADEIN_NEW.md`. Two lines I didn't touch are still on the check's \"look again\" list for sure words: k3 \"Badlav hamesha baad wala minus pehle wala\" (true by definition) and k18 line 9 (the book's own line).",
+ "notional_usd": 5.0433682000000015,
+ "turn_log": {
+  "calls": 42,
+  "tools": {
+   "Edit": 93,
+   "Bash": 10,
+   "Read": 7,
+   "Grep": 5,
+   "Write": 1
+  },
+  "reads": {
+   "work/script.json": 4,
+   ".claude/skills/bie-script-writer/references/navin-ki-baatein.md": 1,
+   "bie/brain/namuna/script_11.6.3.json": 1,
+   "work/jaanch.json": 1
+  },
+  "writes": {
+   "Edit work/script.json": 93,
+   "Write work/YAADEIN_NEW.md": 1
+  },
+  "checks": 5,
+  "searches": {
+   "\"id\": \"2.3-k @ work/script.json": 1,
+   "\"(number|heading|section|title|goal|misaal)\":  @ work/script.json": 1,
+   "[\\x{0900}-\\x{097F}] @ work/script.json": 1,
+   "^     \"(says|roles|uses)\": \\[|^     \\],?$|\"id\": \"2\\.3-k @ work/script.json": 1,
+   "speed gin rahe|1 metre kyon nahi|Gend 1 metre isliye|ausatan @ work/script.json": 1
+  },
+  "read_in_pieces": {
+   "work/script.json": 4
+  },
+  "context": {
+   "first": 38435,
+   "last": 236643,
+   "max": 236643,
+   "per_call": [
+    38435,
+    45977,
+    58710,
+    66676,
+    75805,
+    77372,
+    77872,
+    87281,
+    98013,
+    111126,
+    111923,
+    123822,
+    126390,
+    166231,
+    169111,
+    171731,
+    174115,
+    175648,
+    177317,
+    179493,
+    180877,
+    182557,
+    183739,
+    185593,
+    187421,
+    188659,
+    190642,
+    192059,
+    194807,
+    195686,
+    196129,
+    200530,
+    201882,
+    203547,
+    214164,
+    217961,
+    219769,
+    222770,
+    224703,
+    231866,
+    235250,
+    236643
+   ]
+  }
+ },
+ "guard": {
+  "2.3": {
+   "ok": true,
+   "strayed": [],
+   "moved": false,
+   "added": [
+    "Chalo, hum bhi apne ramp par nishaan lagaate hain. Socho ruki hui gend ko chhoda, aur uski speed har second 1 metre per second badhti hai. Pehle second ke ant par 1, doosre ke ant par 2, aur teesre ke ant par 3.",
+    "Abhi hum sirf speed gin rahe hain, yaani gend kitni tez hai; disha agle hisse mein tay karenge.",
+    "Yahan ek sawaal uthta hai: pehle second ke ant par speed 1 metre per second thi, toh us second mein gend 1 metre kyon nahi chali?",
+    "Gend 1 metre isliye nahi chali, kyunki us second mein uski speed 0 se ek jaisi badhte hue 1 tak pahunchi. Toh us second ki average speed beech wali, 0.5 metre per second thi, aur gend 0.5 metre chali. 1 metre per second toh bas us second ke ant ki speed hai.",
+    "Har metre par badlav ek jaisa nahi rehta, ghat-ta jaata hai. Pehle 0.5 metre mein speed 1 metre per second badhi, yaani in 0.5 metre par har metre par ausatan 2.",
+    "Agle 1.5 metre mein bhi woh 1 hi badhi, yaani har metre par ausatan lagbhag 0.67. Aur usse agle 2.5 metre mein phir 1, yaani har metre par ausatan sirf 0.4.",
+    "Yeh har ek metre ka apna badlav nahi, us poore hisse ka ausat hai, aur iski unit metre per second per metre hai.",
+    "Socho do lambe ramp hain, aur dono par ruki gend chhodi. Dono par gend ki speed 6 metre per second tak pahunchti hai. Ek par 6 second mein, aur doosre, zyada dhalwaan ramp par, sirf 3 second mein. Badlav dono mein barabar hai; toh phir time se bhaag kyon dete hain?",
+    "Time se bhaag isliye dete hain, kyunki badlav barabar hone par bhi samay alag hai. 6 bata 6 yaani har second 1 metre per second, aur 6 bata 3 yaani har second 2 metre per second. Time se bhaag dene par hi dikhta hai ki doosre ramp par velocity do guni tezi se badli.",
+    "Toh yeh 2.8 poore 10 second ka average hai. Kisi ek pal par acceleration kitna tha, yeh sirf average se pata nahi chalta. Jaise abhi dekha, shuru mein woh zyada tha, aur baad mein kam.",
+    "Phir hum ek pal ka acceleration kaise nikaalein?",
+    "Yahan bhi wahi karo. Car ke v–t graph par 2 second wala bindu pakka rakho, aur doosra bindu uske paas laate jaao. Pehle doosra bindu 4 second par lo, phir 3, phir 2.5, phir 2.1 second par.",
+    "Par Δt ko seedhe zero nahi rakh sakte: tab Δv bhi zero hoga, aur 0 bata 0 ka koi matlab nahi.",
+    "Isliye Δt ko zero ke bahut kareeb le jaate hain, aur dekhte hain ki Δv bata Δt kis maan par tikta hai. Woh maan us ek pal ka acceleration hai.",
+    "Ise instantaneous acceleration kehte hain; instantaneous yaani ek pal ka.",
+    "Car ke graph mein shuru ki tangent bahut dhalwaan hai, aur baad ki tangents chapti hoti jaati hain. Toh batao, car ka acceleration kab zyada hai?",
+    "Car ka acceleration shuru mein zyada hai, jahan tangent bahut dhalwaan hai, aur baad mein kam, jahan tangent chapti hai.",
+    "Acceleration time ke saath badal bhi sakta hai, jaise humne car mein dekha. Par is chapter mein hum sirf woh motion padhenge, jisme kisi bhi barabar samay mein velocity ka badlav barabar ho.",
+    "Yeh sirf har poore second ki reading par nahi. Har aadhe second mein bhi, aur usse bhi chhote har barabar tukde mein, badlav barabar rehta hai.",
+    "Hamari ramp wali gend aisi hi hai: uske meter ka nishaan har second theek ek metre per second khiskta hai. Har aadhe second mein woh theek aadha khiskta hai, ek hi chaal se, lagaataar.",
+    "Is formula mein at ka matlab yeh hai. a har second velocity ka badlav hai, yaani ek dar; toh t second mein kul badlav a into t, yaani at hua. Unit bhi yahi kehti hai: metre per second square into second, yaani metre per second.",
+    "Aur at apne sign ke saath judta hai. a minus ho, toh at bhi minus hota hai, aur v, v₀ se kam aata hai, jaise abhi hamari upar dhakeli gend mein dekhenge.",
+    "Isliye aakhri velocity barabar shuru ki velocity plus t second ka kul badlav.",
+    "Gend ko upar ki taraf dhakela. Jis pal dhakka khatam hua, us pal uski velocity plus 3 metre per second thi. Ghadi usi pal chalu karo, toh v₀ plus 3 hai, aur acceleration minus 1 metre per second square.",
+    "Minus ka matlab hai ki gend ab neeche ki taraf 2 metre per second se aa rahi hai; woh laut chuki hai.",
+    "Meter par dekho: 3 second par nishaan zero par tha, 4 second par minus 1 par aaya, aur 5 second par minus 2 par. Nishaan zero ko paar karke neeche chala gaya.",
+    "Jaise ek car, jo pehle se aage ki taraf chal rahi hai, aur ab driver accelerator dabata hai. Ghadi usi pal chalu karo, toh t = 0 par uski velocity v₀ hai, zero nahi.",
+    "Kuch der tak uska acceleration ek jaisa rahe, toh woh aage ki taraf chalti hai, aur aage ki taraf hi tez hoti hai.",
+    "Ek ishaara: dekho ki yeh line zero se door ja rahi hai, ya uski taraf aa rahi hai.",
+    "Cheez tez ho rahi hai. Line zero se door ja rahi hai: −v, −v₀ se zero se zyada door hai, yaani velocity ka size badh raha hai.",
+    "Us pal uska acceleration wahi minus 1 metre per second square hai, kyunki line ka jhukaav t₁ par bhi wahi hai.",
+    "Us pal bhi velocity badal rahi hai: ek pal pehle woh plus thi, ek pal baad minus hogi. Aur dharti ka kheench us pal bhi utna hi hai. Woh seedha neeche lagta hai, aur uska ramp ke saath wala hissa gend ko ramp par neeche ki taraf kheenchta hai.",
+    "Ab isi nayi ginti mein chadhti gend ko dekho. Upar jaati gend ki velocity ab minus hai: ek second mein woh minus 3 se minus 2 metre per second ho jaati hai.",
+    "Toh batao, iske acceleration ka sign kya hai, aur uski speed badh rahi hai ya ghat rahi hai?",
+    "Iske acceleration ka sign plus hai. Badlav baad wala minus pehle wala: minus 2 mein se minus 3 ghatao, toh plus 1 metre per second. Yeh ek second mein hua, toh acceleration plus 1 metre per second square.",
+    "Uski speed ghat rahi hai, 3 se 2 metre per second. Toh gend plus acceleration ke saath dheemi ho rahi hai, kyunki uski velocity minus hai, yaani acceleration ki ulti disha mein.",
+    "Dono sign palat gaye, par neeche jaati gend tab bhi tez hai, aur chadhti gend tab bhi dheemi. Disha chunne se gend ki motion nahi badalti, bas use likhne ka hamara tareeka badalta hai.",
+    "Ab hamari gend ramp se utar kar chikne farsh par aati hai. Ramp par 3 second ludhak kar uski speed 3 metre per second ho gayi thi. Socho ki ramp ke nichle sire par mudte hue yeh speed zara bhi nahi ghatti.",
+    "Farsh par nayi ghadi chalu karo: jis pal gend farsh par aayi, wahi t = 0. Farsh par uski chaal ki disha ko plus lo, toh woh plus 3 metre per second se ludhakti rehti hai.",
+    "Hamari farsh wali gend se dekho. 0 se 4 second tak woh plus 3 metre per second se chali: aayat time axis ke upar, toh area plus 12, yaani displacement plus 12 metre. Phir woh ek deewaar se takra kar 2 metre per second se lauti, 4 se 7 second tak. Yeh aayat axis ke neeche hai, oonchai minus 2 aur chaudai 3, toh area minus 6, yaani displacement minus 6 metre.",
+    "Toh kul displacement plus 12 aur minus 6, yaani plus 6 metre: gend shuru ki jagah se 6 metre aage hai. Par chali doori 12 aur 6, yaani 18 metre. Deewaar se takkar ka bahut chhota samay hum yahan chhod rahe hain. Woh bhi ek pal ka nahi hota, yeh thodi der mein dekhenge.",
+    "Aur jab tak cheez ek hi disha mein chale, chali doori uske displacement ka size hoti hai, yaani doori barabar Δx ka size. Jaise pehle 4 second mein: 12 metre doori, aur plus 12 metre displacement.",
+    "Jahan cheez laut aaye, wahan dono alag ho jaate hain, jaise deewaar se lautti gend mein: displacement plus 6 metre, par doori 18 metre. Area displacement deta hai, poori chali doori nahi.",
+    "Ek seedhi sadak par chalti car socho, uski chaal ki disha plus. Pehle woh ek jaisi raftaar se tez hoti hai, har second 1 metre per second. Toh uski v–t line tirchhi chadhti hai, slope 1 metre per second square.",
+    "Phir driver accelerator se pair thoda utha leta hai, aur car ek hi speed se chalne lagti hai; toh line leti ho jaati hai.",
+    "Dekho, jahan driver ne pair uthaya, wahan v–t graph mein ek nukila kona ban jaata hai.",
+    "Aur a-t graph mein acceleration usi jagah ek jhatke mein 1 se zero par aa jaata hai, jaise zeene ka ek kadam.",
+    "Asli car mein pair uthaane ka asar ek chhote se samay mein hota hai. Us samay mein acceleration 1 se zero tak dheere utarta hai. Toh v-t ka kona ek chhota sa ghumaav ban jaata hai, aur a-t ka kadam ek chhoti si dhalaan.",
+    "Bahut tez badlav bhi ek pal ka nahi hota. Ek misaal: balle se takraate waqt cricket gend ki velocity lagbhag ek millisecond mein palat-ti hai, yaani second ke hazaarvein hisse mein. Yeh samay har shot mein thoda alag hota hai."
+   ],
+   "outside": [],
+   "too_many_added": false,
+   "unfixed": [
+    "Nishaan dikhate hain ki tab tak gend kul 0.5 metre, 2 metre aur 4.5 metre chal chuki hai.",
+    "Yeh velocity ka har second ka average badlav hai: poore interval ka badlav, hum har second par baraabar baant dete hain.",
+    "Dekho, har baar dono bindu jodne wali line thoda ghoomti hai. Aakhir mein aisi line ban jaati hai jo 2 second wale bindu par curve ko bas chhooti hai.",
+    "Ab ramp ke neeche ki taraf ko plus lekar dekho. Neeche ludhakti gend ki velocity bhi plus ho jaati hai, aur acceleration bhi plus; graph (c) jaisi line (a) jaisi dikhne lagti hai.",
+    "Aur time axis ke neeche ka area minus gina jaata hai, kyunki wahan velocity minus hai, yaani cheez ulti disha mein chali. Poori chali doori chahiye ho, toh har hisse ka area bina sign ke jodo.",
+    "Ab ek naya sawaal. Chaal ki disha ko plus lekar, ramp par gend ki v–t line 0 se 3 metre per second tak tirchhi chadhti thi. Us line aur time axis ke beech ek tikona banta hai."
+   ],
+   "lines_same": 174
+  }
+ },
+ "put_back": [],
+ "rewritten": [
+  "2.3"
+ ],
+ "problems": {
+  "2.3": [
+   "2.3-k19 sentence 1 says again what 2.3-k1 said; say something new or remind in a few words"
+  ]
+ },
+ "script": {
+  "headings": 1,
+  "points": 19,
+  "summary_taught": 0,
+  "summary": 24,
+  "exercises_prepared": 8,
+  "exercises": 61,
+  "checkpoints": 1,
+  "sentences": 229,
+  "words": 5718,
+  "minutes": 44,
+  "covered": 23,
+  "coverable": 108,
+  "analogies": 1,
+  "examples": 1,
+  "real_world": 1,
+  "outside_book": 19,
+  "questions": 19,
+  "question_share": 0.051,
+  "fragments": 0,
+  "retells": 0,
+  "facts": 126,
+  "english_heavy": 0,
+  "english_share": 0.037,
+  "goals": 1,
+  "baatein": {
+   "book": 37,
+   "word": 33,
+   "base": 11,
+   "label": 16,
+   "extra": 29
+  },
+  "names_unsaid": 0,
+  "galat": 2,
+  "misaal": 1,
+  "bolchaal": 0,
+  "unopened": 0,
+  "book_figure": 0
+ },
+ "fixes": {
+  "2.3": "Navin, 25 December 2026, 10:23: \"2.3 par mera verdict bhi Y hai with sudhaar and lean writer ki khoobi\". This script (Y, the production writer) was chosen as the reference by two independent blind ChatGPT reviews (8.5 and 8.6) and by Navin. Keep its voice, its one ramp and ball, its signed velocity meter and its order; no rewrite. Fix only the listed lines (each may become up to three lines; the point's screen may follow its new lines):\n(1) 2.3-k2, the ramp numbers before a direction is chosen: say they are speeds (\"abhi hum sirf speed gin rahe hain; disha agle hisse mein tay karenge\"), so the plus signs of k3 (upar ko plus) do not clash. Answer the learner's own question here: in the first second the speed rose evenly from 0 to 1 metre per second, so its average was 0.5 and the ball went 0.5 metre, while its speed at the end of that second was 1; show both readings together on the screen.\n(2) 2.3-k2 line 10: the 2, 0.67 and 0.4 are averages per metre over stretches of 0.5, 1.5 and 2.5 metre (\"har metre par ausatan\"), not the gain of each single metre; on the screen label them average change of speed per metre, unit (m/s)/m, beside the per-second column in m/s per second.\n(3) 2.3-k3 line 9, the lean writer's strength (its two ramps): add one equal change of velocity over unequal times, to show why we divide by time: the same 6 metre per second gained in 6 seconds on one ramp and in 3 seconds on a steeper one gives 1 and 2 metre per second square.\n(4) 2.3-k6 line 5: an average is not \"kisi ek pal ka sach nahi\"; a smooth run has its average value at some instant. Say: 2.8 is the average of the whole 10 seconds; how much it was at any one instant the average alone cannot tell (more at the start, less later).\n(5) 2.3-k7 lines 2 and 3: centred chords on a smooth curve need not turn; keep the point at 2 seconds fixed and bring the other end closer (4, 3, 2.5, 2.1 seconds) so the joining line turns until it touches the curve at 2 seconds. Line 5, the lean writer's strength: say why Δt cannot simply be put equal to zero (0 bata 0 ka koi matlab nahi), so it is taken very close to zero. Lines 9 and 10: no \"khadi\" tangent: a vertical tangent has no finite slope; say the early tangent is steep (\"bahut dhalwaan\") and the later ones flatter; the screen draws a steep finite tangent.\n(6) 2.3-k10 lines 0 and 3: constant acceleration means equal changes of velocity in any equal intervals, however small (not only at one-second readings). Line 8: a is the change of velocity each second (a rate); at is the whole change in t seconds, with its sign: it can be minus.\n(7) 2.3-k11 line 1: plus 3 metre per second is the velocity just after the push ends. Line 6: add the 4 second reading, minus 1, as the mark crosses zero, before 5 seconds at minus 2.\n(8) 2.3-k12 line 8: graph (a) starts at v₀ more than zero, so not \"signal se chali car\" (that starts at zero): a car already moving forward whose driver now presses the accelerator, the clock started at that instant, its acceleration steady for a while. Screen: the velocity ruler stays upright beside the v axis (not lying down), the zero line horizontal with room below for (c) and (d).\n(9) 2.3-k13 lines 2 and 4: line 2 gives the answer before \"Ruko, pehle khud socho\"; let line 2 only ask the learner to look at whether the line goes away from zero or towards it, and let line 4 give the answer plainly (no \"aapne socha hoga ki ...\"): the size of the velocity grows, so it speeds up.\n(10) 2.3-k15 line 1: give the answer plainly, no \"aapne socha hoga\". Line 3: the earth's pull is drawn straight down; its part along the ramp pulls the ball down the ramp; label the ramp arrow acceleration. At the instant v = 0, show v = 0 with no direction.\n(11) 2.3-k15 lines 9 and 10, the lean writer's strength (all four sign pairs): after taking downhill as plus, look at the CLIMBING ball in this new reckoning: its velocity goes from minus 3 to minus 2 metre per second in one second; ask first (\"acceleration ka sign kya hai? aur speed?\"), then reveal plus 1 metre per second square while the speed falls from 3 to 2: slowing with a plus acceleration. Keep the closing thought that choosing a direction changes how we write the motion, not the motion.\n(12) 2.3-k16 line 0: a new clock (t = 0) as the ball reaches the floor, the direction of travel on the floor plus; ideal turn at the ramp's foot (speed kept). Line 16, the lean writer's strength (a worked signed area): one numerical example that keeps 2.4's triangle question open, so with rectangles only: the floor ball goes at plus 3 metre per second for 4 seconds (plus 12 metre), hits a wall and comes back at 2 metre per second for 3 seconds (minus 6 metre; the short contact time is left out, as k18 says): displacement plus 6 metre, distance 18 metre. Area is signed from its first use.\n(13) 2.3-k17 line 7: in one direction the distance is the size of the displacement (distance = |Δx|); with a return they differ.\n(14) 2.3-k18 lines 3, 4 and 10: a bend at the ramp's foot also turns the velocity's direction, which is more physics than the kink needs; use a car on a straight road that speeds up steadily (slope 1 metre per second square) and then the driver lifts the foot and it runs at a steady speed: a corner in v–t and a step in a–t; the ideal corner has no single slope; a real change takes a short time, a small rounding. Line 11: the cricket ball's contact time is an example of how short it can be (\"lagbhag, ek misaal\"), not a fixed number.\n(15) 2.3-k19 line 5: the spoken words can stay; its screen must show the plus arrow turning to downhill before the triangle appears; the three v–t lines of the three balls are parallel, each from its own starting velocity at t = 0 (not one on top of another).\nCheck every number again after the change (the ball v = 3 − t with uphill plus; 4.5 metre up at 3 seconds; 2.5 metre up at 5 seconds)."
+ },
+ "verdict_changes": {
+  "2.3": {
+   "points_changed": [
+    {
+     "id": "2.3-k2",
+     "added": false,
+     "removed": false,
+     "lines_removed": [
+      "Chalo, hum bhi apne ramp par nishaan lagaate hain. Socho gend har second 1 metre per second aur tez hoti hai: pehle second ke ant par 1, doosre ke ant par 2, aur teesre ke ant par 3.",
+      "Har metre par velocity ka badlav ghat-ta jaata hai. Pehle 0.5 metre mein velocity 1 badhi, yaani har metre par 2. Agle 1.5 metre mein bhi woh 1 hi badhi, yaani har metre par lagbhag 0.67. Aur usse agle 2.5 metre mein phir 1, yaani har metre par sirf 0.4."
+     ],
+     "lines_added": [
+      "Chalo, hum bhi apne ramp par nishaan lagaate hain. Socho ruki hui gend ko chhoda, aur uski speed har second 1 metre per second badhti hai. Pehle second ke ant par 1, doosre ke ant par 2, aur teesre ke ant par 3.",
+      "Abhi hum sirf speed gin rahe hain, yaani gend kitni tez hai; disha agle hisse mein tay karenge.",
+      "Yahan ek sawaal uthta hai: pehle second ke ant par speed 1 metre per second thi, toh us second mein gend 1 metre kyon nahi chali?",
+      "Gend 1 metre isliye nahi chali, kyunki us second mein uski speed 0 se ek jaisi badhte hue 1 tak pahunchi. Toh us second ki average speed beech wali, 0.5 metre per second thi, aur gend 0.5 metre chali. 1 metre per second toh bas us second ke ant ki speed hai.",
+      "Har metre par badlav ek jaisa nahi rehta, ghat-ta jaata hai. Pehle 0.5 metre mein speed 1 metre per second badhi, yaani in 0.5 metre par har metre par ausatan 2.",
+      "Agle 1.5 metre mein bhi woh 1 hi badhi, yaani har metre par ausatan lagbhag 0.67. Aur usse agle 2.5 metre mein phir 1, yaani har metre par ausatan sirf 0.4.",
+      "Yeh har ek metre ka apna badlav nahi, us poore hisse ka ausat hai, aur iski unit metre per second per metre hai."
+     ],
+     "fields": [
+      "outside_book",
+      "roles",
+      "screen"
+     ]
+    },
+    {
+     "id": "2.3-k3",
+     "added": false,
+     "removed": false,
+     "lines_removed": [],
+     "lines_added": [
+      "Socho do lambe ramp hain, aur dono par ruki gend chhodi. Dono par gend ki speed 6 metre per second tak pahunchti hai. Ek par 6 second mein, aur doosre, zyada dhalwaan ramp par, sirf 3 second mein. Badlav dono mein barabar hai; toh phir time se bhaag kyon dete hain?",
+      "Time se bhaag isliye dete hain, kyunki badlav barabar hone par bhi samay alag hai. 6 bata 6 yaani har second 1 metre per second, aur 6 bata 3 yaani har second 2 metre per second. Time se bhaag dene par hi dikhta hai ki doosre ramp par velocity do guni tezi se badli."
+     ],
+     "fields": [
+      "outside_book",
+      "roles",
+      "screen",
+      "uses"
+     ]
+    },
+    {
+     "id": "2.3-k6",
+     "added": false,
+     "removed": false,
+     "lines_removed": [
+      "Toh yeh 2.8 kisi ek pal ka sach nahi, poore 10 second ka average hai. Phir hum ek pal ka acceleration kaise nikaalein?"
+     ],
+     "lines_added": [
+      "Toh yeh 2.8 poore 10 second ka average hai. Kisi ek pal par acceleration kitna tha, yeh sirf average se pata nahi chalta. Jaise abhi dekha, shuru mein woh zyada tha, aur baad mein kam.",
+      "Phir hum ek pal ka acceleration kaise nikaalein?"
+     ],
+     "fields": [
+      "roles",
+      "screen"
+     ]
+    },
+    {
+     "id": "2.3-k7",
+     "added": false,
+     "removed": false,
+     "lines_removed": [
+      "Yahan bhi wahi karo. Car ke v–t graph par 2 second ke aas-paas interval lo: pehle 1 se 3 second, phir 1.5 se 2.5, phir 1.9 se 2.1.",
+      "Δt ko zero ke bahut kareeb le jaane par Δv bata Δt jis maan par tikta hai, woh us ek pal ka acceleration hai. Ise instantaneous acceleration kehte hain; instantaneous yaani ek pal ka.",
+      "Car ke graph mein shuru ki tangent khadi hai, aur baad ki tangents letti jaati hain. Toh batao, car ka acceleration kab zyada hai?",
+      "Car ka acceleration shuru mein zyada hai, jahan tangent khadi hai, aur baad mein kam."
+     ],
+     "lines_added": [
+      "Yahan bhi wahi karo. Car ke v–t graph par 2 second wala bindu pakka rakho, aur doosra bindu uske paas laate jaao. Pehle doosra bindu 4 second par lo, phir 3, phir 2.5, phir 2.1 second par.",
+      "Par Δt ko seedhe zero nahi rakh sakte: tab Δv bhi zero hoga, aur 0 bata 0 ka koi matlab nahi.",
+      "Isliye Δt ko zero ke bahut kareeb le jaate hain, aur dekhte hain ki Δv bata Δt kis maan par tikta hai. Woh maan us ek pal ka acceleration hai.",
+      "Ise instantaneous acceleration kehte hain; instantaneous yaani ek pal ka.",
+      "Car ke graph mein shuru ki tangent bahut dhalwaan hai, aur baad ki tangents chapti hoti jaati hain. Toh batao, car ka acceleration kab zyada hai?",
+      "Car ka acceleration shuru mein zyada hai, jahan tangent bahut dhalwaan hai, aur baad mein kam, jahan tangent chapti hai."
+     ],
+     "fields": [
+      "outside_book",
+      "roles",
+      "screen"
+     ]
+    },
+    {
+     "id": "2.3-k10",
+     "added": false,
+     "removed": false,
+     "lines_removed": [
+      "Acceleration time ke saath badal bhi sakta hai, jaise humne car mein dekha. Par is chapter mein hum sirf woh motion padhenge, jisme har second velocity mein ek jaisa badlav ho.",
+      "Hamari ramp wali gend aisi hi hai: uske meter ka nishaan har second theek ek metre per second khiskta hai.",
+      "Is formula mein at ka matlab hai ki a har second ka badlav hai, aur woh t second tak judta raha, toh kul badlav at hua. Isliye aakhri velocity barabar shuru ki velocity plus judi hui velocity."
+     ],
+     "lines_added": [
+      "Acceleration time ke saath badal bhi sakta hai, jaise humne car mein dekha. Par is chapter mein hum sirf woh motion padhenge, jisme kisi bhi barabar samay mein velocity ka badlav barabar ho.",
+      "Yeh sirf har poore second ki reading par nahi. Har aadhe second mein bhi, aur usse bhi chhote har barabar tukde mein, badlav barabar rehta hai.",
+      "Hamari ramp wali gend aisi hi hai: uske meter ka nishaan har second theek ek metre per second khiskta hai. Har aadhe second mein woh theek aadha khiskta hai, ek hi chaal se, lagaataar.",
+      "Is formula mein at ka matlab yeh hai. a har second velocity ka badlav hai, yaani ek dar; toh t second mein kul badlav a into t, yaani at hua. Unit bhi yahi kehti hai: metre per second square into second, yaani metre per second.",
+      "Aur at apne sign ke saath judta hai. a minus ho, toh at bhi minus hota hai, aur v, v₀ se kam aata hai, jaise abhi hamari upar dhakeli gend mein dekhenge.",
+      "Isliye aakhri velocity barabar shuru ki velocity plus t second ka kul badlav."
+     ],
+     "fields": [
+      "outside_book",
+      "roles",
+      "screen",
+      "terms"
+     ]
+    },
+    {
+     "id": "2.3-k11",
+     "added": false,
+     "removed": false,
+     "lines_removed": [
+      "Gend ko upar ki taraf 3 metre per second se dhakela, toh v₀ plus 3 hai, aur acceleration minus 1 metre per second square.",
+      "Minus ka matlab hai ki gend ab neeche ki taraf 2 metre per second se aa rahi hai; woh laut chuki hai, aur meter ka nishaan zero ko paar karke neeche chala gaya."
+     ],
+     "lines_added": [
+      "Gend ko upar ki taraf dhakela. Jis pal dhakka khatam hua, us pal uski velocity plus 3 metre per second thi. Ghadi usi pal chalu karo, toh v₀ plus 3 hai, aur acceleration minus 1 metre per second square.",
+      "Minus ka matlab hai ki gend ab neeche ki taraf 2 metre per second se aa rahi hai; woh laut chuki hai.",
+      "Meter par dekho: 3 second par nishaan zero par tha, 4 second par minus 1 par aaya, aur 5 second par minus 2 par. Nishaan zero ko paar karke neeche chala gaya."
+     ],
+     "fields": [
+      "outside_book",
+      "roles",
+      "screen"
+     ]
+    },
+    {
+     "id": "2.3-k12",
+     "added": false,
+     "removed": false,
+     "lines_removed": [
+      "Jaise signal se chali car, jiska accelerator daba hai: woh aage ki taraf chal rahi hai, aur aage ki taraf hi tez ho rahi hai."
+     ],
+     "lines_added": [
+      "Jaise ek car, jo pehle se aage ki taraf chal rahi hai, aur ab driver accelerator dabata hai. Ghadi usi pal chalu karo, toh t = 0 par uski velocity v₀ hai, zero nahi.",
+      "Kuch der tak uska acceleration ek jaisa rahe, toh woh aage ki taraf chalti hai, aur aage ki taraf hi tez hoti hai."
+     ],
+     "fields": [
+      "outside_book",
+      "roles",
+      "screen",
+      "uses"
+     ]
+    },
+    {
+     "id": "2.3-k13",
+     "added": false,
+     "removed": false,
+     "lines_removed": [
+      "Dhyan se dekho: −v, −v₀ se zero se zyada door hai; yaani velocity ka size badh gaya.",
+      "Aapne socha hoga ki cheez tez ho rahi hai, kyunki uski velocity ka size badh raha hai; aur yahi sahi hai."
+     ],
+     "lines_added": [
+      "Ek ishaara: dekho ki yeh line zero se door ja rahi hai, ya uski taraf aa rahi hai.",
+      "Cheez tez ho rahi hai. Line zero se door ja rahi hai: −v, −v₀ se zero se zyada door hai, yaani velocity ka size badh raha hai."
+     ],
+     "fields": [
+      "screen"
+     ]
+    },
+    {
+     "id": "2.3-k15",
+     "added": false,
+     "removed": false,
+     "lines_removed": [
+      "Aapne socha hoga ki line ka jhukaav t₁ par bhi wahi hai, toh acceleration bhi wahi minus 1 metre per second square hai; aur yahi sahi hai.",
+      "Us pal bhi velocity badal rahi hai: ek pal pehle woh plus thi, ek pal baad minus hogi. Aur gend ko neeche kheenchne wala dharti ka kheench us pal bhi utna hi hai.",
+      "Dono sign palat gaye, par gend tab bhi tez ho rahi hai. Disha chunne se gend ki motion nahi badalti, bas use likhne ka hamara tareeka badalta hai."
+     ],
+     "lines_added": [
+      "Us pal uska acceleration wahi minus 1 metre per second square hai, kyunki line ka jhukaav t₁ par bhi wahi hai.",
+      "Us pal bhi velocity badal rahi hai: ek pal pehle woh plus thi, ek pal baad minus hogi. Aur dharti ka kheench us pal bhi utna hi hai. Woh seedha neeche lagta hai, aur uska ramp ke saath wala hissa gend ko ramp par neeche ki taraf kheenchta hai.",
+      "Ab isi nayi ginti mein chadhti gend ko dekho. Upar jaati gend ki velocity ab minus hai: ek second mein woh minus 3 se minus 2 metre per second ho jaati hai.",
+      "Toh batao, iske acceleration ka sign kya hai, aur uski speed badh rahi hai ya ghat rahi hai?",
+      "Iske acceleration ka sign plus hai. Badlav baad wala minus pehle wala: minus 2 mein se minus 3 ghatao, toh plus 1 metre per second. Yeh ek second mein hua, toh acceleration plus 1 metre per second square.",
+      "Uski speed ghat rahi hai, 3 se 2 metre per second. Toh gend plus acceleration ke saath dheemi ho rahi hai, kyunki uski velocity minus hai, yaani acceleration ki ulti disha mein.",
+      "Dono sign palat gaye, par neeche jaati gend tab bhi tez hai, aur chadhti gend tab bhi dheemi. Disha chunne se gend ki motion nahi badalti, bas use likhne ka hamara tareeka badalta hai."
+     ],
+     "fields": [
+      "outside_book",
+      "roles",
+      "screen",
+      "uses"
+     ]
+    },
+    {
+     "id": "2.3-k16",
+     "added": false,
+     "removed": false,
+     "lines_removed": [
+      "Ab hamari gend ramp se utar kar chikne farsh par aati hai. Ramp par 3 second ludhak kar woh 3 metre per second tak pahunchi thi, aur farsh par isi velocity se ludhakti rehti hai."
+     ],
+     "lines_added": [
+      "Ab hamari gend ramp se utar kar chikne farsh par aati hai. Ramp par 3 second ludhak kar uski speed 3 metre per second ho gayi thi. Socho ki ramp ke nichle sire par mudte hue yeh speed zara bhi nahi ghatti.",
+      "Farsh par nayi ghadi chalu karo: jis pal gend farsh par aayi, wahi t = 0. Farsh par uski chaal ki disha ko plus lo, toh woh plus 3 metre per second se ludhakti rehti hai.",
+      "Hamari farsh wali gend se dekho. 0 se 4 second tak woh plus 3 metre per second se chali: aayat time axis ke upar, toh area plus 12, yaani displacement plus 12 metre. Phir woh ek deewaar se takra kar 2 metre per second se lauti, 4 se 7 second tak. Yeh aayat axis ke neeche hai, oonchai minus 2 aur chaudai 3, toh area minus 6, yaani displacement minus 6 metre.",
+      "Toh kul displacement plus 12 aur minus 6, yaani plus 6 metre: gend shuru ki jagah se 6 metre aage hai. Par chali doori 12 aur 6, yaani 18 metre. Deewaar se takkar ka bahut chhota samay hum yahan chhod rahe hain. Woh bhi ek pal ka nahi hota, yeh thodi der mein dekhenge."
+     ],
+     "fields": [
+      "outside_book",
+      "roles",
+      "screen",
+      "uses"
+     ]
+    },
+    {
+     "id": "2.3-k17",
+     "added": false,
+     "removed": false,
+     "lines_removed": [
+      "Aur yahan doori aur displacement ek hi hain, kyunki gend ek hi disha mein chal rahi hai. Jahan cheez laut aaye, wahan area displacement deta hai, poori chali doori nahi."
+     ],
+     "lines_added": [
+      "Aur jab tak cheez ek hi disha mein chale, chali doori uske displacement ka size hoti hai, yaani doori barabar Δx ka size. Jaise pehle 4 second mein: 12 metre doori, aur plus 12 metre displacement.",
+      "Jahan cheez laut aaye, wahan dono alag ho jaate hain, jaise deewaar se lautti gend mein: displacement plus 6 metre, par doori 18 metre. Area displacement deta hai, poori chali doori nahi."
+     ],
+     "fields": [
+      "outside_book",
+      "roles",
+      "screen"
+     ]
+    },
+    {
+     "id": "2.3-k18",
+     "added": false,
+     "removed": false,
+     "lines_removed": [
+      "Hamari gend ka v–t graph socho, uski chaal ki disha ko plus lekar. Ramp par velocity har second 1 badhti hai, toh line tirchhi chadhti hai. Farsh par velocity ek jaisi rehti hai, toh line leti ho jaati hai.",
+      "Dekho, jahan ramp khatam hua, wahan graph mein ek nukila kona ban jaata hai.",
+      "Asli ramp ka nichla sira thoda gol hota hai. Wahan gend ka acceleration ek chhote se samay mein 1 se zero tak utarta hai, aur graph ka kona ek chhota sa ghumaav ban jaata hai.",
+      "Bahut tez badlav bhi ek pal ka nahi hota: balle se takraate waqt cricket gend ki velocity lagbhag ek millisecond, yaani second ke hazaarvein hisse, mein palat-ti hai."
+     ],
+     "lines_added": [
+      "Ek seedhi sadak par chalti car socho, uski chaal ki disha plus. Pehle woh ek jaisi raftaar se tez hoti hai, har second 1 metre per second. Toh uski v–t line tirchhi chadhti hai, slope 1 metre per second square.",
+      "Phir driver accelerator se pair thoda utha leta hai, aur car ek hi speed se chalne lagti hai; toh line leti ho jaati hai.",
+      "Dekho, jahan driver ne pair uthaya, wahan v–t graph mein ek nukila kona ban jaata hai.",
+      "Aur a-t graph mein acceleration usi jagah ek jhatke mein 1 se zero par aa jaata hai, jaise zeene ka ek kadam.",
+      "Asli car mein pair uthaane ka asar ek chhote se samay mein hota hai. Us samay mein acceleration 1 se zero tak dheere utarta hai. Toh v-t ka kona ek chhota sa ghumaav ban jaata hai, aur a-t ka kadam ek chhoti si dhalaan.",
+      "Bahut tez badlav bhi ek pal ka nahi hota. Ek misaal: balle se takraate waqt cricket gend ki velocity lagbhag ek millisecond mein palat-ti hai, yaani second ke hazaarvein hisse mein. Yeh samay har shot mein thoda alag hota hai."
+     ],
+     "fields": [
+      "outside_book",
+      "roles",
+      "screen"
+     ]
+    },
+    {
+     "id": "2.3-k19",
+     "added": false,
+     "removed": false,
+     "lines_removed": [],
+     "lines_added": [],
+     "fields": [
+      "screen"
+     ]
+    }
+   ],
+   "points_same": 6,
+   "fields_changed": [
+    "facts"
+   ]
+  }
+ },
+ "forks_deleted": 1,
+ "minutes": 15.0
+}
