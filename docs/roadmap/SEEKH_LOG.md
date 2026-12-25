@@ -7992,3 +7992,17 @@ verdict on the page "Amino acid ka hissa".
   first (BIE's socho), names anchored to masks and checked after rendering, the still-screen rule, the phone layout.
   **Not taken:** any clip or picture of the seven lessons (their licences do not allow reuse; methods only), PhET code
   (BIE's own model). 3D and characters stay research.
+## 25 December 2026: BIE writes a heading's motion model itself (seekh → BIE; register 2.9; Navin 19:07)
+
+- **Problem:** Physics 2.1 to 2.4's motion models (`gati_namune`) were written by Claude by hand (PRs #560, #572); BIE's
+  own model stage (`saancha`, 24 December) wrote only process models (atoms and charge), so a Physics heading had no way
+  to get its model from BIE. Navin, 19:07: Claude must keep track of what each heading still needs; the 21 December
+  "one path" asks every part to be made by BIE itself.
+- **Changed in BIE:** stage `saancha` takes a Physics motion heading (course Physics, a word of motion) the gati way: the
+  writer gets the heading's book items and its passed script (points with numbered lines) and writes `gati.json`
+  (`bie.gati/1`); code checks it (`gati.jaanch`: pieces joined, no jump, every number agrees with the motion;
+  `gati.kahan_problems`: each script number names its real line, each book number a real item) and sends faults back up
+  to three times; the repository's model is refused to the writer and compared after (`gati.mel`: the numbers both hold).
+  No new job field: the job's course decides.
+- **Measured:** tests (the writer's first draft with a wrong time and a wrong line is sent back and mended; the
+  comparison 6 of 6 on Claude's model). The live run on 2.1 follows.

@@ -303,3 +303,46 @@ def kitab_rows(model: dict) -> list:
         got = nikalo(model, f["nikalo"])
         rows.append([f.get("kya"), f.get("kitna"), None if got is None else round(float(got), 6), f.get("ikai", ""), f.get("kahan", "")])
     return rows
+
+
+# ---- BIE writes the model itself (stage saancha, register 2.9; Navin, 25 December 2026, 19:07) --------------------------
+def kahan_problems(model: dict, points: dict, items) -> list:
+    """Every script number (``likha``) names a real line of the heading's script ("2.1-k6 line 5": the point and its line,
+    counted from 1), and every book number (``kitab``) a real book item of the heading. ``points``: point id → its
+    lines; ``items``: the heading's book item ids."""
+    out = []
+    for f in model.get("likha") or []:
+        where = str(f.get("kahan") or "").strip()
+        pid, _, rest = where.partition(" line ")
+        if pid not in points:
+            out.append(f"likha \"{f.get('kya')}\": kahan {where!r} names no point of this heading's script "
+                       f"(write \"<point id> line <n>\", e.g. \"{next(iter(points), '2.1-k1')} line 2\")")
+        elif not rest.strip().isdigit() or not 1 <= int(rest) <= len(points[pid]):
+            out.append(f"likha \"{f.get('kya')}\": {where!r}: point {pid} has lines 1 to {len(points[pid])}")
+    for f in model.get("kitab") or []:
+        if str(f.get("kahan") or "") not in set(items):
+            out.append(f"kitab \"{f.get('kya')}\": kahan {f.get('kahan')!r} is not a book item of this heading")
+    return out
+
+
+def _facts(model: dict) -> list:
+    out = []
+    for f in (model.get("likha") or []) + (model.get("kitab") or []):
+        try:
+            out.append((str(f.get("kahan") or "").partition(" line ")[0], num(f["kitna"]), str(f.get("ikai") or ""),
+                        num(f.get("chhoot", CHHOOT)), str(f.get("kya") or "")))
+        except (KeyError, ValueError, ZeroDivisionError):
+            continue
+    return out
+
+
+def mel(theirs: dict, ours: dict) -> dict:
+    """How far two models of one heading agree, by the numbers they hold: each of ``theirs``'s facts (a number the script
+    or the book says) is met when ``ours`` holds the same number, in the same unit, at the same point. Returns
+    {"facts": [met, of], "kam": what ours lacks, "naye": how many of ours theirs does not hold}."""
+    a, b = _facts(theirs), _facts(ours)
+    def same(f, g):
+        return f[0] == g[0] and f[2] == g[2] and abs(f[1] - g[1]) <= max(f[3], g[3]) * max(abs(f[1]), Fraction(1))
+    met = [f for f in a if any(same(f, g) for g in b)]
+    return {"facts": [len(met), len(a)], "kam": [f[4] for f in a if f not in met],
+            "naye": sum(1 for g in b if not any(same(f, g) for f in a))}
