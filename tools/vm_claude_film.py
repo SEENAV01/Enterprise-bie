@@ -844,6 +844,10 @@ def spec_of(work: Path, film: dict, pictures: dict, flips: dict, *, python: str,
             "states": {sid: [names[n] for n in ns if n in names] for sid, ns in (pictures.get("states") or {}).items()
                        if isinstance(ns, list) and all(n in names for n in ns)},
             "depth": [sid for sid in pictures.get("depth") or [] if sid in shots]}
+    if (work / "manch.json").exists():                   # the manch's pictures by id (bie/brain/manch.py)
+        from bie.brain import manch
+        spec["manch_pictures"] = {p["id"]: f"pictures/{p['id']}.png"
+                                  for p in manch.pictures(json.loads((work / "manch.json").read_text(encoding="utf-8")))}
     if three and not three.startswith("missing"):
         spec["three"] = three
     if mathjax and not mathjax.startswith("missing"):
@@ -877,6 +881,10 @@ def code_form(work: Path, shadow: dict, question: dict, passed: dict | None = No
     film, report = chhaya_film.write(shadow, maps, lines, title=str((question.get("heading") or {}).get("title") or ""),
                                      look=str(maps.get("look") or ""), flips=flips if isinstance(flips, dict) else {},
                                      states=drawn.get("states") if isinstance(drawn.get("states"), dict) else {})
+    if (work / "manch.json").exists():               # the scenes' shots on the photo-look manch (bie/brain/manch.py)
+        from bie.brain import manch
+        film = manch.apply(film, json.loads((work / "manch.json").read_text(encoding="utf-8")))
+        report["manch"] = [s["id"] for s in film["shots"] if (s.get("visual") or {}).get("type") == "manch"]
     # which of the question's points each shot covers: the script points its lines come from (rule: every point is
     # covered by a shot; job b1 covered none, as code never said)
     points = question.get("points") or []
@@ -1052,9 +1060,22 @@ def run_film(args, *, run=subprocess.run, binary: str = "", client=None, image_r
             from bie.brain import chhaya_film
             if chhaya_from:                              # a thin space's close-up world, in the chhaya the plan reads
                 shadow = chhaya_film.close_ups(shadow)
+                # the photo-look manch (bie/brain/manch.py; Navin, 25 December 2026): the lines a scene of the heading's
+                # gati model covers go to that scene's own world, so code's shots follow the scenes and the movers go
+                # where the model puts them; their pictures are the manch's (plate and movers), not the plan's
+                from bie.brain import manch
+                staged = manch.plan(question, script, getattr(args, "course", "") or "")
+                if staged.get("scenes"):
+                    shadow = manch.on_stage(shadow, staged)
+                    (work / "manch.json").write_text(json.dumps(staged, ensure_ascii=False, indent=1), encoding="utf-8")
+                if staged:
+                    summary["manch"] = {"scenes": [{"naam": s["naam"], "lines": len(s["lines"])} for s in staged.get("scenes") or []],
+                                        "waiting": [{"naam": s["naam"], "jagah": s["jagah"], "lines": len(s["lines"])}
+                                                    for s in staged.get("waiting") or []]}
                 (work / "chhaya.json").write_text(json.dumps(shadow, ensure_ascii=False, indent=1), encoding="utf-8")
             outline = chhaya_film.needs(shadow, [{"roman": str(x.get("roman") or "")}
                                                  for x in question.get("teacher_lines") or []])
+            outline["worlds"] = {k: v for k, v in outline["worlds"].items() if not str(k).startswith("Manch: ")}
             (work / "shots.json").write_text(json.dumps(outline["shots"], ensure_ascii=False, indent=1), encoding="utf-8")
             (work / "needs.json").write_text(json.dumps(outline["worlds"], ensure_ascii=False, indent=1), encoding="utf-8")
             summary["form"] = {"by": "code", "shots": len(outline["shots"]), "worlds": len(outline["worlds"])}
@@ -1182,6 +1203,11 @@ def run_film(args, *, run=subprocess.run, binary: str = "", client=None, image_r
             # before anything is drawn, and a chhaya entry that fights it is reported for BIE's writer
             pictures, summary["colour_key"] = colour_key(pictures, work, getattr(args, "course", "") or "")
         wanted = (pictures.get("pictures") or [])[:MAX_PICTURES]
+        if (work / "manch.json").exists():               # the manch's plate and movers, drawn with the plan's pictures
+            from bie.brain import manch
+            have = {str(p.get("id")) for p in wanted}
+            wanted = wanted + [p for p in manch.pictures(json.loads((work / "manch.json").read_text(encoding="utf-8")))
+                               if p["id"] not in have]
         if "pictures" not in done:
             with timed(summary, "codex: pictures"):
                 drawn = draw(wanted, work / "pictures", client=client, image_run=image_run)

@@ -783,7 +783,8 @@ def check(film: dict, maps: dict, n: int, c: dict) -> tuple[bool, str]:
         texts = [str(x.get("text") or "") for x in s.get("sketch") or []] + [str(p.get("label") or "") for p in s.get("pins") or []] + \
             [str(w.get("text") or "") for w in s.get("words") or [] if w.get("do") != "gone"] + \
             [str(m.get("label") or "") for m in s.get("moves") or []] + [str(v.get("text") or "") for v in s.get("voices") or []] + \
-            [str((s.get("board") or {}).get("lit") or "")] + [str(a) for a in (s.get("board") or {}).get("add") or []]
+            [str((s.get("board") or {}).get("lit") or "")] + [str(a) for a in (s.get("board") or {}).get("add") or []] + \
+            [str(x) for x in s.get("stage_texts") or []]        # what a manch shot's stage shows (bie/brain/manch.py)
         said = " ".join(texts).lower()
         word = str(c["word"]).lower()
         if word in said:

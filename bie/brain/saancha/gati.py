@@ -34,6 +34,8 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent / "gati_namune"
 SCHEMA = "bie.gati/1"
+# the places a scene of the model is shown in (bie/brain/manch.py PLATES; the photo-look manch, 25 December 2026)
+JAGAH = ("rail2", "pul")
 CHHOOT = Fraction(1, 100)          # a book number agrees when within 1 % (or the fact's own "chhoot")
 
 
@@ -293,6 +295,7 @@ def jaanch(model: dict) -> list:
         gap = abs(Fraction(got) - want) if isinstance(got, Fraction) else Fraction(abs(got - float(want))).limit_denominator(10 ** 9)
         if gap > tol * max(abs(want), Fraction(1)):
             wrong.append(f"\"{name}\": {f.get('kahan')} says {f['kitna']} {f.get('ikai', '')}, the motion gives {float(got):.6g}".rstrip())
+    wrong += drishya_problems(model)
     return wrong
 
 
@@ -303,3 +306,51 @@ def kitab_rows(model: dict) -> list:
         got = nikalo(model, f["nikalo"])
         rows.append([f.get("kya"), f.get("kitna"), None if got is None else round(float(got), 6), f.get("ikai", ""), f.get("kahan", "")])
     return rows
+
+
+# ---- scenes: which things move together where, and on which lines of the script (the photo-look manch) -------------
+def kahan_lines(text: str) -> list:
+    """("2.1-k6", n) for each script line a place names: "2.1-k6 line 5", "2.1-k6 lines 2-6"."""
+    import re
+    m = re.fullmatch(r"\s*(\S+)\s+lines?\s+(\d+)(?:\s*-\s*(\d+))?\s*", str(text or ""))
+    if not m:
+        return []
+    a, b = int(m.group(2)), int(m.group(3) or m.group(2))
+    return [(m.group(1), n) for n in range(a, b + 1)] if a <= b else []
+
+
+def drishya_problems(model: dict) -> list:
+    """A model's scenes (``drishya``): each names things of the model that move in it, a place BIE can show (``JAGAH``)
+    and the script lines it is shown on; its anchor (``t_par``: this story time at the start of that line) is one of
+    them; a fixed thing (``sthir``: a bridge) has a span on the line of x."""
+    wrong = []
+    things = model.get("cheezein") or {}
+    for n, d in enumerate(model.get("drishya") or [], 1):
+        name = d.get("naam") or f"drishya {n}"
+        for c in d.get("cheez") or []:
+            if c not in things:
+                wrong.append(f"{name}: {c} is not among the cheezein")
+        if not d.get("cheez"):
+            wrong.append(f"{name}: no thing moves in it")
+        if d.get("jagah") not in JAGAH:
+            wrong.append(f"{name}: jagah {d.get('jagah')!r} is not one BIE can show ({', '.join(JAGAH)})")
+        shown = [x for k in d.get("kahan") or [] for x in kahan_lines(k)]
+        if not shown:
+            wrong.append(f"{name}: no script line is named (kahan: \"2.1-k6 lines 2-6\")")
+        anchor = d.get("t_par") or {}
+        if anchor:
+            at = kahan_lines(anchor.get("kahan"))
+            if len(at) != 1 or at[0] not in shown:
+                wrong.append(f"{name}: its anchor names a line that is not one of its own")
+            try:
+                num(anchor.get("t"))
+            except (TypeError, ValueError, ZeroDivisionError):
+                wrong.append(f"{name}: its anchor's time cannot be read")
+        for s in d.get("sthir") or []:
+            try:
+                a, b = (num(v) for v in s.get("x") or [])
+                if a >= b:
+                    raise ValueError
+            except (TypeError, ValueError, ZeroDivisionError):
+                wrong.append(f"{name}: the fixed thing {s.get('naam')!r} needs x as [from, to]")
+    return wrong

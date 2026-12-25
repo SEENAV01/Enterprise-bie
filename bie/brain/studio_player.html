@@ -1323,6 +1323,9 @@ function msBands(seam){const L=MS.st.layers&&MS.st.layers.length?MS.st.layers:[{
 function stageBuild(s){const st=s.stage,c=el('canvas','mstage');$('world').appendChild(c);
   MS={s,st,c,img:{},bands:null,starts:[],line0:+st.from||0,start:performance.now(),held:null};
   let acc=+st.from||0;s.sentences.forEach(t=>{MS.starts.push(acc);acc+=(+t.dur||0)+(t.after!=null?+t.after:.45);});MS.end=acc;
+  // an anchor: this story second at the start of that line (the model's own moment, such as an engine reaching the bridge
+  // at t = 0, falls on the line that says it), the whole clock moved to match
+  if(st.anchor&&MS.starts[st.anchor.line|0]!=null){const d=(+st.anchor.t||0)-MS.starts[st.anchor.line|0];MS.starts=MS.starts.map(x=>x+d);MS.end+=d;MS.line0=MS.starts[0];}
   MS.cams=msTimes(st.cams);MS.views=msTimes(st.views);MS.cards=msTimes(st.cards);
   const my=MS,load=(k,u)=>{const m=new Image();m.onload=()=>{if(k==='plate'&&MS===my)my.bands=msBands(msSeam(m));};m.src=u||'';my.img[k]=m;};
   load('plate',st.plate);(st.movers||[]).forEach(m=>load(m.id,m.img));}
@@ -1360,7 +1363,10 @@ function msGraph(X,t){const G=(MS.st.marks||{}).graph;if(!G)return;const gx=MSW-
   X.fillStyle='#17181c';X.font='800 17px Figtree, system-ui';X.textAlign='left';X.textBaseline='alphabetic';X.fillText(G.title||'x–t graph',gx+14,gy+24);
   const ox=gx+46,oy=gy+gh-30,pw=gw-64,ph=gh-66;X.strokeStyle='#17181c';X.lineWidth=2;X.beginPath();X.moveTo(ox,gy+38);X.lineTo(ox,oy);X.lineTo(ox+pw,oy);X.stroke();
   X.font='600 13px Figtree, system-ui';X.fillText('t (s)',ox+pw-28,oy+20);X.fillText('x (m)',gx+8,gy+48);
-  const t0=+MS.st.from||0,T=Math.max(1,MS.end-t0),lo=+G.x_min||0,hi=+G.x_max||100,P=(tt,x)=>[ox+(tt-t0)/T*pw,oy-(x-lo)/(hi-lo||1)*ph];let lx=ox+8;
+  if(G._lo==null){if(G.x_min!=null&&G.x_max!=null){G._lo=+G.x_min;G._hi=+G.x_max;}else{let a=1e9,b=-1e9;   // the movers' own reach over the shot
+      for(const m of MS.st.movers||[])for(let i=0;i<=40;i++){const x=msX(m.id,MS.starts[0]+(MS.end-MS.starts[0])*i/40);a=Math.min(a,x);b=Math.max(b,x);}
+      const pad=Math.max(1,(b-a)*.06);G._lo=a-pad;G._hi=b+pad;}}
+  const t0=MS.starts[0]||0,T=Math.max(1,MS.end-t0),lo=G._lo,hi=G._hi,P=(tt,x)=>[ox+(tt-t0)/T*pw,oy-(x-lo)/(hi-lo||1)*ph];let lx=ox+8;
   for(const m of MS.st.movers||[]){X.strokeStyle=m.colour;X.lineWidth=3.5;X.beginPath();const n=Math.max(2,Math.ceil((Math.min(t,MS.end)-t0)*6));
     for(let i=0;i<=n;i++){const tt=t0+(Math.min(t,MS.end)-t0)*i/n,[px,py]=P(tt,msX(m.id,tt));i?X.lineTo(px,py):X.moveTo(px,py);}X.stroke();
     const [px,py]=P(Math.min(t,MS.end),msX(m.id,t));X.fillStyle=m.colour;X.beginPath();X.arc(px,py,5.5,0,7);X.fill();X.strokeStyle=m.colour;X.lineWidth=2;X.beginPath();X.arc(px,py,10,0,7);X.stroke();

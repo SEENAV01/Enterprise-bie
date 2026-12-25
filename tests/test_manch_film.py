@@ -48,6 +48,105 @@ class Checks(unittest.TestCase):
         self.assertEqual(studio_film.missing_stages(film_with(SCENE), {"k6": {"plate": "x"}}), [])
 
 
+SAYS = ["Chalo, apni train par aazmaate hain.",
+        "Aapki train 100 km per ghanta se, aur bagal ki patri par doosri train 80 se.",
+        "Kisaan ke liye dono tez bhaag rahi hain. Par aapki khidki se doosri train peeche khisakti dikhti hai.",
+        "Har ghante woh 20 km peeche ho jaati hai.", "Yahan 80 minus 100, yaani minus 20 km per ghanta.",
+        "Minus yaani peeche ki taraf.", "Ab wahi train ulti disha se aaye, toh kya hoga?",
+        "Uski velocity minus 80 hai; minus 80 minus 100, yaani minus 180 km per ghanta.",
+        "Yaani woh peeche bhaagti dikhti hai. Isiliye woh sarr se nikal jaati hai.", "Station par aisa lagta hai."]
+BRIDGE = ["Ek sawaal.", "Ek train 600 metre lambi hai aur 400 metre ka pul paar karti hai."]
+
+
+def two_one():
+    """A film question and script of heading 2.1 shaped like job ph3f's (the lines are short stand-ins)."""
+    script = {"parts": [{"points": [{"id": "2.1-k6", "says": SAYS}, {"id": "2.1-k8", "says": BRIDGE}]}]}
+    lines = [{"roman": x.strip() + ("" if x.strip().endswith(("?", ".")) else "."), "point": "2.1-k6"}
+             for said in SAYS for x in __import__("re").split(r"(?<=[.?])\s+", said) if x.strip()]
+    lines += [{"roman": said, "point": "2.1-k8"} for said in BRIDGE]
+    return {"heading": {"section": "2.1"}, "teacher_lines": lines, "course": "Physics Class 11"}, script
+
+
+class Planned(unittest.TestCase):
+    def test_the_models_scenes_take_their_own_lines(self):
+        from bie.brain import manch
+        question, script = two_one()
+        plan = manch.plan(question, script, "Physics Class 11")
+        same, back = plan["scenes"]
+        self.assertEqual((same["cheez"], back["cheez"]), (["apni", "bagal"], ["apni", "ulti"]))
+        text = [x["roman"] for x in question["teacher_lines"]]
+        self.assertEqual(text[same["lines"][0]], SAYS[0])
+        self.assertTrue(text[same["lines"][-1]].startswith("Minus yaani"))
+        self.assertTrue(text[back["lines"][0]].startswith("Ab wahi train"))
+        self.assertEqual(text[back["anchor"][0]], "Yaani woh peeche bhaagti dikhti hai.")   # t = 26 on "line 9"
+        self.assertEqual([f["lines"] for f in same["facts"]], [[same["lines"][5]]])        # "80 − 100 = −20"
+        self.assertEqual(plan["waiting"][0]["jagah"], "pul")                               # no bridge plate yet
+        self.assertEqual(manch.plan(question, script, "Biology"), {})
+
+    def test_the_lines_move_to_the_scenes_world_and_keep_where_they_are_seen_from(self):
+        from bie.brain import manch
+        question, script = two_one()
+        plan = manch.plan(question, script, "Physics")
+        rows = [{"duniya": "Apni khidki se" if "khidki" in x["roman"] else "Do patriyan", "dekhna": "", "shape": "ek baat"}
+                for x in question["teacher_lines"]]
+        rows[5].update(shape="sutra", dekhna='sutra bane "doosri ki velocity − apni velocity"')
+        staged = manch.on_stage({"lines": rows, "duniya": [{"naam": "Do patriyan"}]}, plan)
+        self.assertTrue(staged["lines"][0]["duniya"].startswith(manch.WORLD))
+        self.assertEqual(rows[0]["duniya"], "Do patriyan")                                 # the chhaya itself unchanged
+        self.assertEqual(plan["dekha_se"]["3"], "Apni khidki se")
+        self.assertEqual(plan["sutra"]["5"], "doosri ki velocity − apni velocity")
+        self.assertIn(manch.WORLD + "Do trainein, ek hi disha mein", [d["naam"] for d in staged["duniya"]])
+
+    def test_code_writes_the_shot_cameras_views_cards_and_what_the_stage_shows(self):
+        from bie.brain import manch
+        question, script = two_one()
+        plan = manch.plan(question, script, "Physics")
+        rows = [{"duniya": "Apni khidki se" if "khidki" in x["roman"] else "Do patriyan"} for x in question["teacher_lines"]]
+        manch.on_stage({"lines": rows, "duniya": []}, plan)
+        text = [x["roman"] for x in question["teacher_lines"]]
+        scene = plan["scenes"][0]
+        film = {"shots": [{"id": "S1", "place": manch.WORLD + scene["naam"], "visual": {"type": "photo"},
+                           "sentences": [{"roman": text[i], "pins": [{"label": "x"}]} for i in scene["lines"]]},
+                          {"id": "S2", "place": "Station", "visual": {"type": "photo"},
+                           "sentences": [{"roman": text[i]} for i in range(scene["lines"][-1] + 1, len(text))]}]}
+        film = manch.apply(film, plan)
+        shot = film["shots"][0]
+        form = shot["visual"]["manch"]
+        self.assertEqual(shot["visual"]["type"], "manch")
+        self.assertEqual(film["shots"][1]["visual"]["type"], "photo")
+        self.assertEqual(studio_film.manch_problems(form, len(shot["sentences"])), [])
+        self.assertEqual(form["cams"][0]["mode"], "ground")
+        ride = next(c for c in form["cams"] if c["mode"] == "follow")
+        self.assertIn("khidki", shot["sentences"][ride["line"]]["roman"])
+        self.assertEqual([m["naam"] for m in form["movers"]], ["aapki train", "doosri train"])   # the model's chhota
+        card = next(c for c in form["cards"] if "−20" in c["text"])
+        self.assertIn("80 minus 100", shot["sentences"][card["line"]]["roman"])
+        self.assertIn("doosri train: -20 km/h", shot["sentences"][ride["line"]]["stage_texts"])
+        self.assertNotIn("pins", shot["sentences"][0])                                     # the picture's marks left out
+
+
+class Scenes(unittest.TestCase):
+    def test_a_models_scenes_are_checked(self):
+        from bie.brain.saancha import gati
+        model = gati.lao("keph102_2_1")
+        self.assertEqual(gati.drishya_problems(model), [])
+        bad = dict(model, drishya=[{"naam": "x", "cheez": ["cycle"], "jagah": "chand", "kahan": ["2.1-k6"],
+                                    "t_par": {"kahan": "2.1-k9 line 1", "t": "abc"}, "sthir": [{"naam": "pul", "x": ["5", "1"]}]}])
+        found = " | ".join(gati.drishya_problems(bad))
+        for what in ("cycle is not among", "jagah 'chand'", "no script line", "anchor names a line", "anchor's time",
+                     "fixed thing 'pul'"):
+            self.assertIn(what, found)
+
+
+class Exam(unittest.TestCase):
+    def test_the_exam_reads_what_the_stage_shows(self):
+        from bie.brain import imtihaan
+        film = {"shots": [{"id": "S1", "visual": {"type": "manch"},
+                           "sentences": [{"roman": "a", "stage_texts": ["aapki train: 100 km/h"]}]}]}
+        asked = [{"id": "q", "line": 1, "checks": [{"kind": "shows", "word": "100 km/h"}]}]
+        self.assertEqual(imtihaan.ask(film, {}, asked)["passed"], ["q"])
+
+
 class Built(unittest.TestCase):
     def test_the_player_draws_the_stage_and_its_clock_runs(self):
         try:

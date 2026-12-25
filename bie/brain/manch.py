@@ -14,6 +14,8 @@ ki jaankari").
 """
 from __future__ import annotations
 
+import re
+
 NO_TEXT = "No text, no letters, no numbers, no logos, no signs anywhere, no captions, no watermark."
 PHOTO = "Real photograph, natural colours, documentary quality, everything sharp, soft morning daylight from the left."
 
@@ -49,6 +51,14 @@ MOVERS = {
                    "maroon band and a row of windows and two sliding doors, seen exactly from the side, perfectly level, "
                    "the whole car, bogies and wheels in view, no cab at either end. Alone on a plain pure white "
                    "background, no rails, no ground, no shadow, nothing else in the picture. " + NO_TEXT),
+    "engine-blue": ("Photorealistic side elevation of a modern Indian electric locomotive painted blue with a white band, "
+                    "seen exactly from the side, perfectly level, facing right with its driver's cab at the right end, the "
+                    "whole body, bogies and wheels in view, a pantograph folded on the roof. Alone on a plain pure white "
+                    "background, no rails, no ground, no shadow, nothing else in the picture. " + NO_TEXT),
+    "coach-blue": ("Photorealistic side elevation of an Indian Railways passenger coach painted blue with a white band, a "
+                   "row of windows and a door near each end, seen exactly from the side, perfectly level, the whole coach, "
+                   "bogies and wheels in view. Alone on a plain pure white background, no rails, no ground, no shadow, "
+                   "nothing else in the picture. " + NO_TEXT),
 }
 
 
@@ -98,7 +108,8 @@ def cut(image, box=None, tol: float = 28.0, feather: float = 1.2, strict: float 
 
 # real lengths in metres of the movers' pictures, so a train is put together to scale (an Indian coach about 23 m, an
 # electric locomotive about 20 m, a suburban car about 21 m)
-LENGTH_M = {"engine-red": 20.0, "coach-red": 23.0, "cab-yellow": 21.0, "car-yellow": 21.0}
+LENGTH_M = {"engine-red": 20.0, "coach-red": 23.0, "cab-yellow": 21.0, "car-yellow": 21.0, "engine-blue": 20.0,
+            "coach-blue": 23.0}
 
 
 def to_length(sprite, metres: float, px_per_m: float):
@@ -271,4 +282,216 @@ def stage(scene: dict, pictures: dict, model: dict | None = None) -> dict:
             "plate_c": float(scene.get("plate_c") or 0), "movers": out,
             "gati": {m["id"]: pieces(model, m["cheez"]) for m in movers}, "from": float(scene.get("from") or 0),
             "cams": list(scene.get("cams") or []), "views": list(scene.get("views") or []),
-            "cards": list(scene.get("cards") or []), "marks": dict(scene.get("marks") or {}), "laid": laid}
+            "cards": list(scene.get("cards") or []), "marks": dict(scene.get("marks") or {}), "laid": laid,
+            **({"anchor": dict(scene["anchor"])} if scene.get("anchor") else {})}
+
+
+# ---- the film line: which lines go on the manch, and the shots code writes for them -----------------------------------
+# a scene's trains: the first thing (the one the learner rides, near track) red, the next yellow (far track), then blue
+TRAIN_LOOKS = (("engine-red", "coach-red", "#c62828"), ("cab-yellow", "car-yellow", "#b07d00"),
+               ("engine-blue", "coach-blue", "#1565c0"))
+# words too common in a line to say which mover it looks at ("disha" is in "apni train ki disha" and "usi disha mein")
+COMMON = {"disha", "mein", "train", "ghanta", "wahi", "kilometre", "metre", "second", "lambi", "chalti", "chalta", "wali",
+          "wala", "aati", "jaati", "hota", "hoti", "par"}
+WORLD = "Manch: "                    # the chhaya world a scene's lines are moved to, so code's shots follow the scenes
+RIDE = re.compile(r"(?i)khidki|andar|train se|apni train|aapki train|seat|dibb|saath chalt\w* camera|camera\W+(?:\w+\W+){0,3}saath")
+GROUND = re.compile(r"(?i)kisaan|khet|zameen|platform|station|patri ka|do patri|kinare")
+
+
+def _norm(text: str) -> str:
+    return re.sub(r"\s+", " ", re.sub(r"[^\w\s]", " ", str(text or "").lower())).strip()
+
+
+def plan(question: dict, script: dict, course: str = "") -> dict:
+    """Which of a film's lines go on the manch: the scenes (``drishya``) of the gati models of the film's heading whose
+    place BIE can show, each with the film's lines it covers (a film line belongs to a scene when it is a sentence of a
+    script line the scene names: "2.1-k6 lines 1-6") and its anchor (``t_par``) as a film line. {} for a film that is not
+    Physics or has no such scene."""
+    from .saancha import gati
+    if "physics" not in str(course or question.get("course") or "").lower():
+        return {}
+    section = str((question.get("heading") or {}).get("section") or "")
+    says = {str(p.get("id")): list(p.get("says") or []) for part in (script or {}).get("parts") or []
+            for p in part.get("points") or []}
+    at = {}
+    for i, line in enumerate(question.get("teacher_lines") or []):
+        mine = _norm(line.get("roman"))
+        for n, said in enumerate(says.get(str(line.get("point") or ""), []), 1):
+            if mine and mine in _norm(said):
+                at[i] = (str(line.get("point")), n)
+                break
+    scenes, waiting = [], []
+    for name in gati.sab():
+        model = gati.lao(name)
+        if section not in [str(h) for h in model.get("heading") or []] or gati.jaanch(model):
+            continue
+        for k, d in enumerate(model.get("drishya") or []):
+            shown = {x for spec in d.get("kahan") or [] for x in gati.kahan_lines(spec)}
+            lines = sorted(i for i, where in at.items() if where in shown)
+            if not lines:
+                continue
+            if d.get("jagah") not in PLATES:
+                waiting.append({"naam": d.get("naam"), "jagah": d.get("jagah"), "lines": lines})
+                continue
+            anchor = None
+            if d.get("t_par"):
+                where = gati.kahan_lines(d["t_par"].get("kahan"))[0]
+                first = [i for i in lines if at[i] == where]
+                if first:
+                    anchor = [first[0], str(d["t_par"].get("t"))]
+            facts = [dict(f, lines=[i for i in lines if at[i] in set(gati.kahan_lines(f.get("kahan")))])
+                     for f in model.get("likha") or [] if set(gati.kahan_lines(f.get("kahan"))) & shown]
+            scenes.append({"id": f"{name}#{k}", "naam": str(d.get("naam") or f"drishya {k + 1}"), "model": name,
+                           "cheez": list(d.get("cheez") or []), "jagah": d["jagah"], "lines": lines, "anchor": anchor,
+                           "facts": [f for f in facts if f["lines"]]})
+    return {"scenes": scenes, "waiting": waiting} if scenes or waiting else {}
+
+
+def on_stage(chhaya: dict, the_plan: dict) -> dict:
+    """The chhaya with each scene's lines moved to that scene's own world (``WORLD`` + its name), so code's shots follow
+    the scenes; each line's own world is kept as ``dekha_se`` (where it is seen from: a window rides the train, a field
+    stands on the ground)."""
+    import copy
+    out = copy.deepcopy(chhaya)
+    rows = out.get("lines") or []
+    seen = the_plan.setdefault("dekha_se", {})          # kept in the plan too: apply reads it after code wrote the shots
+    for scene in the_plan.get("scenes") or []:
+        world = WORLD + scene["naam"]
+        for i in scene["lines"]:
+            if i < len(rows):
+                seen[str(i)] = rows[i]["dekha_se"] = str(rows[i].get("duniya") or "")
+                the_plan.setdefault("dekhna", {})[str(i)] = str(rows[i].get("dekhna") or "")
+                if rows[i].get("shape") == "sutra":            # a rule written on the screen: its quoted words
+                    said = re.findall(r'"([^"]{3,80})"', str(rows[i].get("dekhna") or "") + " " + str(rows[i].get("badlaav") or ""))
+                    rule = [x for x in said if re.search(r"[−=+×/-]", x)]
+                    if rule:
+                        the_plan.setdefault("sutra", {})[str(i)] = rule[0]
+                rows[i]["duniya"] = world
+        if not any(str(d.get("naam")) == world for d in out.get("duniya") or []):
+            out.setdefault("duniya", []).append({"naam": world, "scale": "roz", "jagahen": [],
+                                                 "cheezon_ki_jagah": "the photo-look manch (bie/brain/manch.py)",
+                                                 "misaal_ka_mel": "", "peeche_chalti": ""})
+    return out
+
+
+def pictures(the_plan: dict) -> list:
+    """The pictures a plan's scenes need, as the film run asks Codex for them: [{"id", "prompt"}]."""
+    ids = []
+    for scene in the_plan.get("scenes") or []:
+        ids.append("plate-" + scene["jagah"])
+        for n, _ in enumerate(scene["cheez"][:len(TRAIN_LOOKS)]):
+            ids += list(TRAIN_LOOKS[n][:2])
+    return prompts(list(dict.fromkeys(ids)))["prompts"]
+
+
+def _short(naam: str) -> str:
+    """A thing's name for its arrow: "Aapki train (100 km per ghanta)" → "aapki train"; at most four words."""
+    base = re.split(r"[(,;:]", str(naam or ""))[0].strip().lower()
+    return " ".join(base.split()[:4]) or "cheez"
+
+
+def _card(fact: dict) -> str:
+    inside = re.findall(r"\(([^()]*[0-9][^()]*)\)", str(fact.get("kya") or ""))
+    return (inside[-1] if inside else str(fact.get("kya") or "")).strip()[:70]
+
+
+PICTURE_FIELDS = ("pins", "arrows", "moves", "acts", "focus", "sketch", "unsketch", "words", "reacts", "cycles", "grows",
+                  "fuses", "effects", "to_step", "step", "count", "names", "both", "block", "badle", "milao", "shrink",
+                  "manch")
+
+
+def apply(film: dict, the_plan: dict) -> dict:
+    """Code's shots on the manch: each shot in a scene's world becomes a manch shot (``visual.manch``) with the scene's
+    movers (trains in TRAIN_LOOKS, the first on the near track), a camera per line from where the line is seen (a window
+    rides the first mover, a field or a platform stands on the ground, any other line keeps the camera before it), the
+    watcher's name on each change, a card on the line where the script states a number the model checks (``likha``),
+    the number line, the clock and the x-t graph. What the line did on a picture (pins, moves, acts...) is left out: the
+    stage shows the motion itself."""
+    from .saancha import gati
+    by_world = {WORLD + s["naam"]: s for s in the_plan.get("scenes") or []}
+    rows = the_plan.get("dekha_se") or {}
+    line_no = 0
+    for shot in film.get("shots") or []:
+        sentences = shot.get("sentences") or []
+        scene = by_world.get(str(shot.get("place") or ""))
+        first_line = line_no
+        line_no += len(sentences)
+        if not scene:
+            continue
+        model = gati.lao(scene["model"])
+        things = model.get("cheezein") or {}
+        movers = []
+        for n, c in enumerate(scene["cheez"][:2]):              # two tracks: near and far
+            engine, coach, colour = TRAIN_LOOKS[n]
+            movers.append({"id": c, "cheez": c, "lane": "near" if n == 0 else "far", "engine": engine, "coach": coach,
+                           "engine_m": LENGTH_M[engine], "coach_m": LENGTH_M[coach],
+                           "naam": str((things.get(c) or {}).get("chhota") or _short((things.get(c) or {}).get("naam") or c)),
+                           "colour": colour})
+        rider = movers[0]["id"]
+        cams, views, cards, last = [], [], [], None
+        # the words only one mover's name has (four letters or more): a line that says them looks at that mover
+        words = {m["id"]: set(re.findall(r"\w{4,}", _norm((things.get(m["id"]) or {}).get("naam")))) - COMMON for m in movers}
+        own = {i: w - set().union(*(v for j, v in words.items() if j != i)) for i, w in words.items()}
+        looks = the_plan.get("dekhna") or {}
+        watched = None                                          # the movers the last ground camera looked at
+        for k in range(len(sentences)):
+            seen = str(rows.get(str(first_line + k)) or "")
+            shown = str(looks.get(str(first_line + k)) or "")
+            said_text = str(sentences[k].get("roman") or "")
+            # where the line is seen from: its own world first, then what the chhaya says to see, else as the line before
+            mode = "follow" if RIDE.search(seen) else "ground" if GROUND.search(seen) else \
+                "follow" if RIDE.search(shown) else last or "ground"
+            said = set(re.findall(r"\w{4,}", _norm(said_text)))
+            named = [m["id"] for m in movers if own[m["id"]] & said] or watched
+            # a ground camera is a new place along the track on every line (the movers cross it while the line is
+            # spoken); a riding camera stays on until the line is seen from elsewhere
+            if mode == "ground":
+                cams.append(dict({"line": k, "mode": "ground", "w": 120}, **({"movers": named} if named else {})))
+                watched = named
+            elif last != "follow":
+                cams.append({"line": k, "mode": "follow", "mover": rider, "offset": -40, "w": 120, "ease": 1.2})
+            text = ("Kisaan ki nazar se" if re.search(r"(?i)kisaan", seen + " " + said_text) else "Zameen se") \
+                if mode == "ground" else movers[0]["naam"].capitalize() + " se"
+            if not views or views[-1]["text"] != text:
+                views.append({"line": k, "text": text, "colour": "#2e7d32" if mode == "ground" else movers[0]["colour"]})
+            last = mode
+        for fact in scene.get("facts") or []:
+            here = [i - first_line for i in fact["lines"] if first_line <= i < line_no]
+            if here:
+                best = max(here, key=lambda k: len(re.findall(r"\d", str(sentences[k].get("roman") or ""))))
+                cards.append({"line": best, "text": _card(fact), "x": 0.4, "y": 0.24})
+        rules = the_plan.get("sutra") or {}               # a rule the chhaya writes on a line, where no number card is
+        for k in range(len(sentences)):
+            rule = rules.get(str(first_line + k))
+            if rule and not any(c["line"] == k for c in cards):
+                cards.append({"line": k, "text": rule[:70], "x": 0.4, "y": 0.24})
+        cards.sort(key=lambda c: c["line"])
+        for a, b in zip(cards, cards[1:]):               # one card at a time: each stays until the next comes
+            a["until"] = b["line"]
+        scene_form = {"gati": scene["model"], "plate": "plate-" + scene["jagah"], "from": 0, "movers": movers,
+                      "cams": cams, "views": views, "cards": cards,
+                      "marks": {"number_line": {"y": 0.78, "zero": 0, "step": 20, "label": "0"}, "clock": True,
+                                "graph": {"title": "x–t graph (gati model se)"}}}
+        if scene.get("anchor") and first_line <= scene["anchor"][0] < line_no:
+            scene_form["anchor"] = {"line": scene["anchor"][0] - first_line, "t": float(gati.num(scene["anchor"][1]))}
+        # what the stage shows on each line, as words BIE's checks and the chhaya's own exam read (the player draws
+        # them on its canvas): the watcher's name, each mover's velocity as that watcher sees it, the cards so far
+        def v_of(c):
+            span = gati.span(model, c)
+            return float(gati.v(model, c, span[0]))
+        for k, s in enumerate(sentences):
+            cam = ([c for c in cams if c["line"] <= k] or [{"mode": "ground"}])[-1]
+            ref = v_of(cam["mover"]) if cam["mode"] == "follow" else 0.0
+            view = ([v for v in views if v["line"] <= k] or [{"text": ""}])[-1]["text"]
+            labels = [f"{m['naam']}: " + ("aapke liye 0" if cam["mode"] == "follow" and cam["mover"] == m["id"]
+                                          else f"{round((v_of(m['id']) - ref) * 3.6)} km/h") for m in movers]
+            s["stage_texts"] = [view] + labels + [c["text"] for c in cards if c["line"] <= k < c.get("until", 10 ** 6)]
+        shot["visual"] = {"type": "manch", "manch": scene_form}
+        for field in ("parts", "figure", "split", "table", "frame", "dive", "enter_at"):
+            shot.pop(field, None)
+        shot["dive"] = {"x": -1, "y": -1}
+        for s in sentences:
+            for field in PICTURE_FIELDS:
+                s.pop(field, None)
+            s["zoom"] = {"x": 50, "y": 50, "scale": 1.0}
+    return film

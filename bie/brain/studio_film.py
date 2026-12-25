@@ -795,6 +795,9 @@ def manch_problems(scene: dict, lines: int) -> list:
         for e in scene.get(field) or []:
             if not isinstance(e.get("line"), int) or not 0 <= e["line"] < max(1, lines):
                 out.append(f"manch: a {field[:-1]} is keyed to line {e.get('line')!r}, not a line of the shot")
+    anchor = scene.get("anchor") or {}
+    if anchor and not (isinstance(anchor.get("line"), int) and 0 <= anchor["line"] < max(1, lines)):
+        out.append(f"manch: the anchor is keyed to line {anchor.get('line')!r}, not a line of the shot")
     for c in scene.get("cams") or []:
         if c.get("mode") == "follow" and c.get("mover") not in {m.get("id") for m in movers}:
             out.append(f"manch: the camera rides {c.get('mover')!r}, not a mover of the shot")
