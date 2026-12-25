@@ -13,6 +13,7 @@ Exit status 0 when nothing is found, 1 otherwise.
 from __future__ import annotations
 
 import argparse
+import copy
 import json
 import re
 import sys
@@ -160,7 +161,53 @@ def repeat_notes(film: dict) -> list:
     return out
 
 
-def check(film: dict, question: dict, pictures: dict | None = None) -> dict:
+def _key(text) -> str:
+    return " ".join(str(text or "").split()).lower()
+
+
+def with_said(film: dict, question: dict, folder) -> dict:
+    """The film with each sentence's English (english.json) and chhaya kriya (chhaya.json) beside it, from the film's
+    folder, so rule E8 reads a line's act in any language (Navin, 25 December 2026, 17:10). The film is not changed."""
+    folder = Path(folder) if folder else None
+    if not folder:
+        return film
+    def read(name):
+        try:
+            return json.loads((folder / name).read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            return None
+    english = {_key(k): v for k, v in (read("english.json") or {}).items() if isinstance(v, str)} \
+        if isinstance(read("english.json"), dict) else {}
+    kriya = {}
+    shadow = read("chhaya.json")
+    lines = (shadow or {}).get("lines") if isinstance(shadow, dict) else None
+    teacher = [x.get("roman") for x in question.get("teacher_lines") or []]
+    for row in lines or []:
+        if not isinstance(row, dict) or not row.get("kriya"):
+            continue
+        said = row.get("says")
+        if not said:
+            try:
+                said = teacher[int(row.get("n")) - 1]
+            except (TypeError, ValueError, IndexError):
+                said = None
+        if said:
+            kriya[_key(said)] = str(row["kriya"])
+    if not english and not kriya:
+        return film
+    film = copy.deepcopy(film)
+    for shot in film.get("shots") or []:
+        for sentence in shot.get("sentences") or []:
+            k = _key(sentence.get("roman"))
+            if k in english and not sentence.get("english"):
+                sentence["english"] = english[k]
+            if k in kriya and not sentence.get("kriya"):
+                sentence["kriya"] = kriya[k]
+    return film
+
+
+def check(film: dict, question: dict, pictures: dict | None = None, folder=None) -> dict:
+    film = with_said(film, question, folder)
     q = dict(question)
     q["chapter_terms"] = frozenset(q.get("chapter_terms") or [])
     out = {"problems": studio_film.problems(film, q), "dream_problems": studio_film.dream_problems(film),
@@ -189,7 +236,7 @@ def main(argv=None) -> int:
     film = json.loads(Path(args.film).read_text(encoding="utf-8"))
     question = json.loads(Path(args.question).read_text(encoding="utf-8"))
     pictures = json.loads(Path(args.pictures).read_text(encoding="utf-8")) if args.pictures else None
-    result = check(film, question, pictures)
+    result = check(film, question, pictures, folder=Path(args.film).resolve().parent)
     text = json.dumps(result, ensure_ascii=False, indent=1)
     if args.json:
         Path(args.json).write_text(text, encoding="utf-8")

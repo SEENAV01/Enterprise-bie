@@ -235,7 +235,8 @@ def build(spec_path: Path) -> dict:
     tall_path = page_path.with_name("tall.html")
     tall_path.write_text(studio_film.tall_html(page_path.name, str(film.get("title") or "BIE film")), encoding="utf-8")
     report = {"page": str(page_path), "tall": str(tall_path), "voice": studio_voice.name() if voice else f"no voice ({why})",
-              "problems": studio_film.problems(film, question),
+              # each line's English beside it, as film_check puts it, so rule E8 reads the act in any language
+              "problems": studio_film.problems(_with_english(film, english), question),
               "dream_problems": studio_film.dream_problems(film) + askew_spins(film, layers) + formula_problems,
               "missing": studio_film.missing_pictures(film, images), "no_english": [f"{s}|{k}" for (s, k), t in english.items() if not t],
               "parts": cut, "side_voices": len(voices), "flip_books": len(clips), "jumps": jumps,
@@ -266,6 +267,17 @@ def roundness(img) -> float | None:
         return None
     small, big = np.sort(np.linalg.eigvalsh(np.cov(np.vstack([xs, ys]).astype(float))))
     return round(float(np.sqrt(small / big)), 2) if big > 0 else None
+
+
+def _with_english(film: dict, english: dict) -> dict:
+    """A copy of the film with each sentence's English on it (rule E8 reads it); the built film is not changed."""
+    import copy
+    film = copy.deepcopy(film)
+    for sh in film.get("shots") or []:
+        for k, s in enumerate(sh.get("sentences") or []):
+            if english.get((sh.get("id"), k)) and not s.get("english"):
+                s["english"] = english[(sh.get("id"), k)]
+    return film
 
 
 def askew_spins(film: dict, layers: dict) -> list:

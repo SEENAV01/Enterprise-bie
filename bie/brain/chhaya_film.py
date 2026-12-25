@@ -3804,7 +3804,7 @@ class Writer:
         """The needle's tip slides from one reading to the other and stops there, carrying whose needle it is, when the
         line speaks of the change ("lumen ka pH gir jaata hai"); a still arrow alone left the strip still for 5 to 7 s
         (job b1, L19 and L25). False when the line says nothing moves (rule E8)."""
-        if not studio_film.MOVING_WORDS.search(s["roman"]) or abs(b[0] - a[0]) < 3:
+        if not studio_film.speaks_of_moving(s) or abs(b[0] - a[0]) < 3:
             return False
         # it slides through most of the line and goes with it: a tip left standing sat under the next lines' words
         s["moves"].append({"what": "dot", "colour": "gold", "label": "",
