@@ -98,8 +98,8 @@ GATI_EXAMPLE = {
     "heading": ["9.9"], "srot": {"kitab": "Class 9, an example", "likha": "the heading's script, points 9.9-k3 and 9.9-k4"},
     "had": "Seedhi sadak; x bus ke aage ke sire ki jagah, stop se, metre mein; aage ki disha plus.",
     "ikai": {"x": "m", "t": "s", "v": "m/s", "a": "m/s²"},
-    "cheezein": {"bus": {"naam": "Bus (12 metre lambi), stop se 1 m/s² se chali", "lambai": "12"},
-                 "cycle": {"naam": "Cycle wala, 18 km per ghanta (5 m/s)"}},
+    "cheezein": {"bus": {"naam": "Bus (12 metre lambi), stop se 1 m/s² se chali", "lambai": "12", "chhota": "bus"},
+                 "cycle": {"naam": "Cycle wala, 18 km per ghanta (5 m/s)", "chhota": "cycle wala"}},
     "gati": {"bus": [{"t": [0, 10], "x0": "0", "v0": "0", "a": "1"}, {"t": [10, 30], "a": "0"}],
              "cycle": [{"t": [0, 30], "x0": "0", "v0": "5", "a": "0"}]},
     "kitab": [],
@@ -110,7 +110,9 @@ GATI_EXAMPLE = {
               {"kya": "cycle wale se dekhne par bus ki velocity, 20 second par", "kitna": "5", "ikai": "m/s",
                "kahan": "9.9-k4 line 1", "nikalo": {"sapeksh_v": ["bus", "cycle"], "t": 20}},
               {"kya": "pehle 10 second mein bus ki doori, lagbhag 50 metre", "kitna": "50", "ikai": "m", "chhoot": "0.05",
-               "kahan": "9.9-k4 line 3", "nikalo": {"doori": "bus", "t": [0, 10]}}]}
+               "kahan": "9.9-k4 line 3", "nikalo": {"doori": "bus", "t": [0, 10]}}],
+    "drishya": [{"naam": "Bus aur cycle ek hi sadak par", "cheez": ["cycle", "bus"], "jagah": "sadak",
+                 "kahan": ["9.9-k3 lines 1-4", "9.9-k4 lines 1-3"]}]}
 
 GATI_TASK = """You are BIE's writer. Write the motion model (gati) of heading {heading} ({title}): every motion this heading's
 script and book tell with numbers, held once as data, so that BIE's film, graphs, game, notes and tutor all show the
@@ -137,6 +139,15 @@ The form (schema "bie.gati/1"):
   {{"sapeksh_v": [b, a], "t": T}} (b's velocity as seen from a), {{"pichhla_sira": c, "t": T}} (where a long thing's back
   end is). Where the script rounds ("lagbhag"), give "chhoot" (the share it may differ by, "0.05").
 - kitab: each number the BOOK ITEMS state about a motion, the same way, with "kahan" the book item's id.
+- chhota: in each thing, a short name for its arrow on the screen ("aapki train", "doosri train", "bus").
+- drishya: the scenes BIE's film shows on its photo-look stage, where these things are SEEN moving: for each stretch of
+  the script that shows some of them moving together, one scene with "naam" (Hinglish), "cheez" (the ids that move in it,
+  at most two, the one the learner rides or follows first), "jagah" (the place: "rail2" a straight double railway through
+  fields, "pul" the same railway with a bridge, "sadak" a straight road through fields; only these), "kahan" (the lines
+  it covers: ["<point id> lines <a>-<b>"]), and when the script ties a moment of the motion to a line (an engine reaching
+  the bridge when the clock reads 0), "t_par": {{"kahan": "<point id> line <n>", "t": "<the model's time then>"}}; a
+  thing that stands still in the scene (a bridge) as "sthir": [{{"naam": "pul", "x": ["<from>", "<to>"]}}]. Leave out a
+  stretch that happens nowhere among these places (a ball rolling inside a coach, a ball thrown up).
 Choose x = 0 and the start times so that the script's own story reads true (a train that reaches a bridge after some
 seconds starts that far back). Never bend a motion to reach a number: if the script's number cannot come out of a true
 motion, keep the motion and say so in kya ("script kehti hai …, gati se …").

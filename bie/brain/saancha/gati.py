@@ -35,7 +35,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent / "gati_namune"
 SCHEMA = "bie.gati/1"
 # the places a scene of the model is shown in (bie/brain/manch.py PLATES; the photo-look manch, 25 December 2026)
-JAGAH = ("rail2", "pul")
+JAGAH = ("rail2", "pul", "sadak")
 CHHOOT = Fraction(1, 100)          # a book number agrees when within 1 % (or the fact's own "chhoot")
 
 
@@ -325,6 +325,12 @@ def kahan_problems(model: dict, points: dict, items) -> list:
     for f in model.get("kitab") or []:
         if str(f.get("kahan") or "") not in set(items):
             out.append(f"kitab \"{f.get('kya')}\": kahan {f.get('kahan')!r} is not a book item of this heading")
+    for d in model.get("drishya") or []:               # a scene's lines are lines of this heading's script too
+        for spec in list(d.get("kahan") or []) + ([d["t_par"].get("kahan")] if d.get("t_par") else []):
+            for pid, n in kahan_lines(spec):
+                if pid not in points or not 1 <= n <= len(points[pid]):
+                    out.append(f"drishya \"{d.get('naam')}\": {spec!r} names no line of this heading's script")
+                    break
     return out
 
 

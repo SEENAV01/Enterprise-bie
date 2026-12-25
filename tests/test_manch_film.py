@@ -130,6 +130,70 @@ class Planned(unittest.TestCase):
         self.assertNotIn("pins", shot["sentences"][0])                                     # the picture's marks left out
 
 
+class TheBridge(unittest.TestCase):
+    def test_the_bridge_scene_is_anchored_on_its_moments_and_watched_at_its_ends(self):
+        from bie.brain import manch
+        says = ["Ek sawaal.", "Ek train 600 metre lambi hai aur 400 metre ka pul paar karti hai.", "Bindu maano toh 20 second.",
+                "Pul tab paar hua jab aakhri dibba bhi utar jaaye.",
+                "Engine pul par chadhta hai, tab ghadi 0 par hai. 20 second mein engine pul ke us paar pahunch jaata hai.",
+                "Aakhri dibba 30 second par pul par chadhta hai.", "Kul 1000 metre.", "1000 metre chalne mein 50 second lagte hain.",
+                "Farq bada hai."]
+        script = {"parts": [{"points": [{"id": "2.1-k8", "says": says}]}]}
+        lines = [{"roman": x, "point": "2.1-k8"} for s in says for x in __import__("re").split(r"(?<=[.])\s+", s)]
+        question = {"heading": {"section": "2.1"}, "teacher_lines": lines, "course": "Physics"}
+        plan = manch.plan(question, script, "Physics")
+        bridge = next(s for s in plan["scenes"] if s["jagah"] == "pul")
+        text = [x["roman"] for x in lines]
+        self.assertTrue(text[bridge["anchor"][0]].startswith("Engine pul par chadhta"))
+        self.assertEqual([(text[i][:12], t) for i, t in bridge["moments"]],
+                         [("20 second me", "20"), ("Aakhri dibba", "30"), ("1000 metre c", "50")])
+        film = {"shots": [{"id": "S1", "place": manch.WORLD + bridge["naam"], "visual": {"type": "photo"},
+                           "sentences": [{"roman": text[i]} for i in bridge["lines"]]}]}
+        plan["dekha_se"] = {}
+        form = manch.apply(film, {"scenes": [bridge], "dekha_se": {}})["shots"][0]["visual"]["manch"]
+        first = bridge["lines"][0]
+        self.assertEqual([a["t"] for a in form["anchors"]], [0.0, 20.0, 30.0, 50.0])
+        self.assertEqual(form["cams"][0]["w"], 580)                                    # the whole bridge and its ends
+        ends = {text[first + c["line"]][:12]: c["c"] for c in form["cams"] if c["w"] == 160}
+        self.assertEqual(ends["Engine pul p"], 0.0)                                     # gets on: the near end
+        self.assertEqual(ends["20 second me"], 400.0)                                   # reaches the far end
+        self.assertEqual(form["movers"][0]["tags"], {"front": "engine", "tail": "aakhri dibba"})
+        self.assertEqual(form["fixtures"][0]["img"], "pul-span")
+        self.assertEqual(studio_film.manch_problems(form, len(film["shots"][0]["sentences"])), [])
+
+
+class OnTheRoad(unittest.TestCase):
+    def test_a_road_scene_gets_road_pictures_and_a_near_look_and_a_ball_waits(self):
+        from unittest import mock
+        from bie.brain import manch
+        from bie.brain.saancha import gati
+        model = {"schema": "bie.gati/1", "id": "t", "naam": "t", "heading": ["9.9"], "ikai": {"x": "m", "t": "s"},
+                 "cheezein": {"bus": {"naam": "Bus (12 metre lambi)", "lambai": "12"}, "cycle": {"naam": "Cycle wala"},
+                              "gend": {"naam": "Gend upar phenki"}},
+                 "gati": {"bus": [{"t": [0, 30], "x0": "0", "v0": "0", "a": "1"}],
+                          "cycle": [{"t": [0, 30], "x0": "0", "v0": "5", "a": "0"}],
+                          "gend": [{"t": [0, 2], "x0": "0", "v0": "10", "a": "-10"}]},
+                 "drishya": [{"naam": "Sadak par", "cheez": ["cycle", "bus"], "jagah": "sadak", "kahan": ["9.9-k1 lines 1-2"]},
+                             {"naam": "Gend", "cheez": ["gend"], "jagah": "sadak", "kahan": ["9.9-k1 line 3"]}]}
+        self.assertEqual(gati.jaanch(model), [])
+        script = {"parts": [{"points": [{"id": "9.9-k1", "says": ["Bus chali.", "Cycle saath.", "Gend upar gayi."]}]}]}
+        question = {"heading": {"section": "9.9"}, "course": "Physics",
+                    "teacher_lines": [{"roman": x, "point": "9.9-k1"} for x in ("Bus chali.", "Cycle saath.", "Gend upar gayi.")]}
+        with mock.patch.object(gati, "sab", lambda: ["t"]), mock.patch.object(gati, "lao", lambda name: model):
+            plan = manch.plan(question, script, "Physics")
+            self.assertEqual([s["naam"] for s in plan["scenes"]], ["Sadak par"])
+            self.assertEqual(plan["waiting"][0]["naam"], "Gend")                         # a ball thrown up: not yet
+            self.assertEqual([p["id"] for p in manch.pictures(plan)], ["plate-sadak", "cycle-green", "bus-yellow"])
+            film = {"shots": [{"id": "S1", "place": manch.WORLD + "Sadak par", "visual": {"type": "photo"},
+                               "sentences": [{"roman": "Bus chali."}, {"roman": "Cycle saath."}]}]}
+            plan["dekha_se"] = {"0": "Sadak", "1": "Sadak"}
+            form = manch.apply(film, plan)["shots"][0]["visual"]["manch"]
+        self.assertEqual(form["jagah"], "sadak")
+        self.assertEqual(form["cams"][0]["w"], 80)                                       # near: 8 bus lengths, at most 80 m
+        self.assertNotIn("coach", form["movers"][0])
+        self.assertEqual(form["movers"][1]["length_m"], 12.0)
+
+
 class Scenes(unittest.TestCase):
     def test_a_models_scenes_are_checked(self):
         from bie.brain.saancha import gati

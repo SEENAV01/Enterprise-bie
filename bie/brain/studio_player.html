@@ -1322,16 +1322,26 @@ function msBands(seam){const L=MS.st.layers&&MS.st.layers.length?MS.st.layers:[{
     return {c,y0,speed:+b.speed||1};});}
 function stageBuild(s){const st=s.stage,c=el('canvas','mstage');$('world').appendChild(c);
   MS={s,st,c,img:{},bands:null,starts:[],line0:+st.from||0,start:performance.now(),held:null};
-  let acc=+st.from||0;s.sentences.forEach(t=>{MS.starts.push(acc);acc+=(+t.dur||0)+(t.after!=null?+t.after:.45);});MS.end=acc;
-  // an anchor: this story second at the start of that line (the model's own moment, such as an engine reaching the bridge
-  // at t = 0, falls on the line that says it), the whole clock moved to match
-  if(st.anchor&&MS.starts[st.anchor.line|0]!=null){const d=(+st.anchor.t||0)-MS.starts[st.anchor.line|0];MS.starts=MS.starts.map(x=>x+d);MS.end+=d;MS.line0=MS.starts[0];}
+  // the voice's own clock: each line starts after the lines before it (voice and pause)
+  let acc=0;MS.voice=[];s.sentences.forEach(t=>{MS.voice.push(acc);acc+=(+t.dur||0)+(t.after!=null?+t.after:.45);});MS.voiceEnd=acc;
+  // story time from the voice's: anchors put the model's own moments on the lines that say them (an engine reaching the
+  // bridge at t = 0, its far end at 20 s, the last coach off at 50 s); between two anchors the story runs as fast as it
+  // must (a time-lapse the clock shows), before the first and after the last at its real pace; with none it starts at
+  // st.from
+  const A=(st.anchors&&st.anchors.length?st.anchors:st.anchor?[st.anchor]:[]).filter(a=>MS.voice[a.line|0]!=null)
+    .map(a=>[MS.voice[a.line|0],+a.t||0]).sort((p,q)=>p[0]-q[0]).filter((p,i,arr)=>!i||p[0]>arr[i-1][0]&&p[1]>arr[i-1][1]);
+  MS.at=v=>{if(!A.length)return (+st.from||0)+v;if(v<=A[0][0])return A[0][1]-(A[0][0]-v);
+    for(let i=1;i<A.length;i++)if(v<=A[i][0])return A[i-1][1]+(v-A[i-1][0])*(A[i][1]-A[i-1][1])/(A[i][0]-A[i-1][0]);
+    const L=A[A.length-1];return L[1]+(v-L[0]);};
+  MS.starts=MS.voice.map(v=>MS.at(v));MS.end=MS.at(MS.voiceEnd);MS.v0=0;MS.line0=MS.starts[0];
   MS.cams=msTimes(st.cams);MS.views=msTimes(st.views);MS.cards=msTimes(st.cards);
   const my=MS,load=(k,u)=>{const m=new Image();m.onload=()=>{if(k==='plate'&&MS===my)my.bands=msBands(msSeam(m));};m.src=u||'';my.img[k]=m;};
   load('plate',st.plate);(st.movers||[]).forEach(m=>load(m.id,m.img));(st.fixtures||[]).forEach(f=>load('fx:'+f.naam,f.img));}
-function stageLine(k){if(!MS)return;MS.line0=MS.starts[k]!=null?MS.starts[k]:MS.line0;MS.start=performance.now();MS.held=null;}
-function stageTime(now){if(!MS)return 0;if(!playing){if(MS.held==null)MS.held=MS.line0+(now-MS.start)/1000;return MS.held;}
-  if(MS.held!=null){MS.line0=MS.held;MS.start=now;MS.held=null;}return MS.line0+(now-MS.start)/1000;}
+function stageLine(k){if(!MS)return;MS.v0=MS.voice[k]!=null?MS.voice[k]:MS.v0;MS.start=performance.now();MS.held=null;}
+// the story second now: the voice's position (the line's start and the seconds since) through the anchors; held while
+// the film is stopped
+function stageTime(now){if(!MS)return 0;if(!playing){if(MS.held==null)MS.held=MS.v0+(now-MS.start)/1000;return MS.at(MS.held);}
+  if(MS.held!=null){MS.v0=MS.held;MS.start=now;MS.held=null;}return MS.at(MS.v0+(now-MS.start)/1000);}
 // a ground camera (mode "ground"; a watcher standing by the track) stands where the movers will be in the middle of its
 // stretch, so they cross the frame while its lines are spoken; each later ground camera is a cut to a new place along
 function msGround(k,cs){const c=cs[k],t0=c.t,t1=k+1<cs.length?cs[k+1].t:MS.end,mid=(t0+t1)/2,ids=c.movers||(MS.st.movers||[]).map(m=>m.id);
@@ -1340,7 +1350,22 @@ function msGround(k,cs){const c=cs[k],t0=c.t,t1=k+1<cs.length?cs[k+1].t:MS.end,m
     c._c=ids.reduce((a,id)=>a+(c.look==='front'?msX(id,mid)-w*.15:c.look==='tail'?msX(id,mid)-L(id)+w*.15:msX(id,mid)-Math.min(L(id),w)/2),0)/Math.max(1,ids.length);}return c._c;}
 // a fixed thing (a bridge from 0 to 400 m) stands at its own place on its track, its deck on the track's line
 function msFixture(X,f,cam){const im=MS.img['fx:'+f.naam];if(!im||!im.naturalWidth)return;const s=f.lane==='far'?(+MS.st.far_scale||.86):1,pxm=MSW/cam.w*s;
-  const x0=MSW/2+(f.x0-cam.c)*MSW/cam.w,w=(f.x1-f.x0)*pxm,h=f.h_m*pxm,y=(MS.st.tracks||{})[f.lane]*MSH;if(x0>MSW+20||x0+w<-20)return;X.drawImage(im,x0,y-f.deck*h,w,h);}
+  const x0=MSW/2+(f.x0-cam.c)*MSW/cam.w,w=(f.x1-f.x0)*pxm,h=f.h_m*pxm,y=(MS.st.tracks||{})[f.lane]*MSH;if(x0>MSW+20||x0+w<-20)return;
+  // under a bridge the ground is its river: from just under the deck down over the plate's ballast and verge, water in
+  // the colour of the picture's own river, darker at the top, with thin ripples that drift; its two ends faded into the
+  // banks; the span is drawn over it, piers standing in it (the picture's own rows, stretched or repeated, read as a
+  // wall in the wide view: 2.1e, 26 December 2026)
+  const top=y-f.deck*h,bot=top+h,from=top+h*Math.min(.98,f.deck+.06),down=Math.max(bot,y+MSH*.09);
+  if(down>from+1&&w>4){if(!f._rgb){const c=document.createElement('canvas');c.width=8;c.height=2;const q=c.getContext('2d');q.drawImage(im,0,im.naturalHeight*.95,im.naturalWidth,im.naturalHeight*.05,0,0,8,2);
+      const d=q.getImageData(0,0,8,2).data;let r=0,g=0,bl=0,n=0;for(let i=0;i<d.length;i+=4)if(d[i+3]>100){r+=d[i];g+=d[i+1];bl+=d[i+2];n++;}f._rgb=n?[r/n,g/n,bl/n]:[110,100,80];}
+    const [r,g,bl]=f._rgb,band=document.createElement('canvas');band.width=Math.max(2,Math.round(w));band.height=Math.max(2,Math.round(down-from));const q=band.getContext('2d');
+    const gr=q.createLinearGradient(0,0,0,band.height);gr.addColorStop(0,`rgb(${r*.7|0},${g*.7|0},${bl*.7|0})`);gr.addColorStop(1,`rgb(${Math.min(255,r*1.08)|0},${Math.min(255,g*1.08)|0},${Math.min(255,bl*1.1)|0})`);
+    q.fillStyle=gr;q.fillRect(0,0,band.width,band.height);const drift=(performance.now()/1000)%60;
+    for(let i=0;i<Math.round(band.height*band.width/900);i++){const yy=((i*37.7)%band.height),xx=((i*131.3+drift*(6+i%5))%band.width),L=12+(i*17)%40;
+      q.strokeStyle=i%2?'rgba(255,255,255,.18)':'rgba(0,0,0,.16)';q.lineWidth=1;q.beginPath();q.moveTo(xx,yy);q.lineTo(xx+L,yy);q.stroke();}
+    const fade=q.createLinearGradient(0,0,band.width,0),e=Math.min(.12,40/Math.max(1,w));fade.addColorStop(0,'rgba(0,0,0,0)');fade.addColorStop(e,'rgba(0,0,0,1)');fade.addColorStop(1-e,'rgba(0,0,0,1)');fade.addColorStop(1,'rgba(0,0,0,0)');
+    q.globalCompositeOperation='destination-in';q.fillStyle=fade;q.fillRect(0,0,band.width,band.height);X.drawImage(band,x0,from);}
+  X.drawImage(im,x0,top,w,h);}
 function msCam(t){const cs=MS.cams.length?MS.cams:[{t:0,mode:'fixed',c:0,w:120}];let k=Math.max(0,msAt(cs,t));
   const one=(c,i)=>({c:c.mode==='follow'?msX(c.mover,t)+(+c.offset||0):c.mode==='ground'?msGround(i,cs):+c.c||0,w:+c.w||120,ride:c.mode==='follow'?c.mover:null});
   const now=one(cs[k],k),ch=+cs[k].ease||0;if(!k||!ch||t>=cs[k].t+ch)return now;
@@ -1357,6 +1382,10 @@ function msTrain(X,m,front,cam,v){const im=MS.img[m.id];if(!im||!im.naturalWidth
   const bob=reduced?0:Math.sin(front*1.7)*.6*s;X.drawImage(im,x1-w,y-h+bob,w,h);
   // the wheels turn with the ground speed: the band of bogies blurs, however the camera moves
   if(Math.abs(v)>.5&&!reduced){const band=h*.17;X.save();X.beginPath();X.rect(x1-w,y-band+bob,w,band);X.clip();X.filter=`blur(${Math.min(3,Math.abs(v)/8).toFixed(1)}px)`;X.drawImage(im,x1-w,y-h+bob,w,h);X.restore();}
+  // a long mover's two ends named (the 600 m train on the bridge: its engine, its last coach)
+  if(m.tags){X.font='700 15px Figtree, system-ui';X.textAlign='center';X.textBaseline='bottom';for(const [k,x] of [['front',x1],['tail',x1-w]])if(m.tags[k]&&x>-40&&x<MSW+40){
+    X.fillStyle='rgba(15,16,20,.78)';const tw=X.measureText(m.tags[k]).width+12;msRR(X,x-tw/2,y-h-30,tw,22,6);X.fill();X.fillStyle='#fff';X.fillText(m.tags[k],x,y-h-12);
+    X.strokeStyle='rgba(15,16,20,.78)';X.lineWidth=2;X.beginPath();X.moveTo(x,y-h-8);X.lineTo(x,y-h+2);X.stroke();}}
   return {x0:x1-w,x1,top:y-h,y};}
 function msLine(X,cam){const NL=(MS.st.marks||{}).number_line;if(!NL)return;const y=(+NL.y||.78)*MSH,sx=x=>MSW/2+(x-cam.c)*MSW/cam.w;X.save();X.fillStyle='rgba(255,255,255,.82)';X.fillRect(0,y-4,MSW,40);
   X.strokeStyle='#17181c';X.lineWidth=3;X.beginPath();X.moveTo(0,y);X.lineTo(MSW,y);X.stroke();X.font='700 16px Figtree, system-ui';X.fillStyle='#17181c';X.textAlign='center';X.textBaseline='alphabetic';
