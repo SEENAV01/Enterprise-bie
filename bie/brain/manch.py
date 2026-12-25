@@ -99,7 +99,9 @@ MOVERS = {
                     "pure white background, no road, no ground, no shadow, nothing else in the picture. " + NO_TEXT),
     "ball-red": ("Photorealistic red cricket ball with its white stitched seam, seen from the side, sharp, alone on a plain "
                  "pure white background, no shadow, nothing else in the picture. " + NO_TEXT),
-    "walker": ("Photorealistic side view of a young Indian man in a white kurta and blue jeans walking, seen exactly from the "
+    # nothing white on a thing drawn on white (job manch-walker-a, 26 December 2026: the cut took the white kurta's
+    # shoulder for the ground)
+    "walker": ("Photorealistic side view of a young Indian man in a maroon shirt and dark grey trousers walking, seen exactly from the "
                "side, perfectly level, going right, mid-stride, the whole figure from head to shoes in view. Alone on a plain "
                "pure white background, no ground, no shadow, nothing else in the picture. " + NO_TEXT),
     "engine-blue": ("Photorealistic side elevation of a modern Indian electric locomotive painted blue with a white band, "
