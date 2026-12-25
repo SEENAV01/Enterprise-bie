@@ -418,3 +418,39 @@ session. When it grows past about 300 lines, fold old entries into the skill or 
   naliyan", not "nasein" (heard as nerves).
 - Cost, for the way of working: the new writer spent 104 turns (12.1 M tokens read) on 2.1 and 121 (14.9 M) on 2.2,
   about half of them searching chapter_map.json for its own heading; the lean way 35 turns (2.3 M) on 2.1.
+
+## 2026-12-25 · Physics 2.3 (acceleration) by three writers, read blind by two ChatGPT sessions
+
+- Two sessions (one that had worked with Navin before, one fresh) read the three scripts as X, Y and Z and chose the same
+  one (8.5 and 8.6, the others 7.9 to 8.2). Which writer made which is held back until Navin's own reading. What made it
+  best: one device carried the whole heading, a signed velocity ruler with zero in the middle beside the ramp. The ball
+  climbs while the mark moves down; at the top the ball stops for an instant and the mark keeps moving; then the ruler
+  stands up as the v–t graph's axis. "Nishaan zero se jitna door, gend utni tez" needs no algebra.
+- Signs: choose the positive direction on the screen before the first signed number, and show every switch on the screen
+  too. Numbers given before a direction is chosen are speeds, and are called speeds. (All three slipped here: downhill
+  readings shown as plus before "upar ko plus maan lo".)
+- Units: a change of velocity is in m/s, an acceleration in m/s²: "4 bata 2, yaani 2 metre per second square", never "2
+  metre per second". Pieces added to a velocity are aΔt (2 m/s² × 1 s = 2 m/s), never "+a". A rate per metre is (m/s)/m
+  and is an average over that stretch; label it so.
+- Average and instant: never say an average is "kisi ek pal ka sach nahi"; a smooth motion has its average value at
+  some instant. Say "sirf average se pata nahi chalta ki kisi ek pal par kitna tha".
+- A tangent can be steep, never "khadi": a vertical tangent has no finite slope, on any graph against time.
+- One instant is not a stretch of time: a = 0 at one instant does not keep a body at rest. "Tab gend wahin tiki reh
+  jaati" was the most serious error of the three; only "a zero ho, aur zero hi rahe" keeps it there. A straight piece of
+  an x–t graph means a = 0 over that piece; a single zero says little about what comes next.
+- The example must match its figure: "signal se chali car" (starting from 0) beside a graph that starts at v₀ > 0 was
+  wrong; take a car or a ball that is already moving.
+- Ask, then wait: "aapne socha hoga ki ..." right after the question, or a line that gives the answer before "ruko",
+  takes the learner's thinking away. Put the pause before the reveal.
+- The learner's own question: the distance gone in a second against the velocity at its end. From 3 to 2 m/s the ball
+  goes 2.5 m in that second; show both readings together.
+- The picture's physics: gravity is drawn straight down, and only its part along the ramp moves the ball, so the ramp's
+  arrow is labelled acceleration. A corner in v–t (a step in a–t) is not a jump (an ideal bounce) and not a quick smooth
+  change. In one direction, distance = |Δx|. A speedometer shows speed, not acceleration; what is felt in a lift is not
+  a meter of acceleration.
+- Praised: area signed from its first appearance (+4 m and −4 m, displacement 0, distance 8 m); all four pairs of signs of
+  v and a taught one by one; equal changes of velocity over unequal times (why we divide by time); the x–t graph seen
+  with its axis turned round.
+- Missing in all three: an unfamiliar graph for the learner to read alone. End a graph heading with one fresh prediction
+  (in the manner of the book's exercise 2.18).
+- BIE's own checks caught none of these. The science is still checked by two AI readers and Navin.
