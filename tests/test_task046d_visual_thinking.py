@@ -25,6 +25,11 @@ sys.path.insert(0, str(ROOT / "tests"))
 from bie.brain import assets, canvas, canvas_director as cd, formats, look, rulebook, visual_thinking as vt  # noqa: E402
 from bie.brain.video import screen_text, world  # noqa: E402
 from bie.toolbox import icons  # noqa: E402
+import icon_seed  # noqa: E402
+
+
+def setUpModule():
+    icon_seed.seed()        # the icons it draws, without the network (tests/fixtures/icon_cache)
 
 
 def _tool(name):

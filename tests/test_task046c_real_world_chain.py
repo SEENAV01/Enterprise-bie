@@ -17,6 +17,11 @@ sys.path.insert(0, str(ROOT / "tools"))
 sys.path.insert(0, str(ROOT / "tests"))
 
 import test_task045_cards as t045  # noqa: E402
+import icon_seed  # noqa: E402
+
+
+def setUpModule():
+    icon_seed.seed()        # the icons it draws, without the network (tests/fixtures/icon_cache)
 from bie.brain import content_types as ct, lesson, rulebook  # noqa: E402
 from bie.brain.understanding import Course  # noqa: E402
 
