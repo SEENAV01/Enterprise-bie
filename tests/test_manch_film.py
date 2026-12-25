@@ -194,6 +194,43 @@ class OnTheRoad(unittest.TestCase):
         self.assertEqual(form["movers"][1]["length_m"], 12.0)
 
 
+class TheGraph(unittest.TestCase):
+    def test_each_checked_fact_draws_its_geometry_and_a_short_motion_replays(self):
+        from unittest import mock
+        from bie.brain import manch
+        from bie.brain.saancha import gati
+        model = {"schema": "bie.gati/1", "id": "g", "naam": "g", "heading": ["2.2"], "ikai": {"x": "m", "t": "s"},
+                 "cheezein": {"car": {"naam": "Gaadi (Fig. 2.1)", "chhota": "gaadi"}},
+                 "gati": {"car": [{"t": [0, 6], "x": ["0", "0", "0", "0.08"]}]},
+                 "likha": [{"kya": "3 s se 5 s ki average velocity", "kitna": "3.92", "ikai": "m/s", "kahan": "2.2-k8 line 2",
+                            "nikalo": {"ausat_v": "car", "t": [3, 5]}},
+                           {"kya": "Δt = 1 s ki secant", "kitna": "3.86", "ikai": "m/s", "kahan": "2.2-k8 line 3",
+                            "nikalo": {"secant": "car", "t": 4, "dt": 1}},
+                           {"kya": "4 s par velocity", "kitna": "3.84", "ikai": "m/s", "kahan": "2.2-k8 line 4",
+                            "nikalo": {"v": "car", "t": 4}}],
+                 "drishya": [{"naam": "Gaadi aur graph", "cheez": ["car"], "jagah": "sadak", "kahan": ["2.2-k8 lines 1-4"]}]}
+        self.assertEqual(gati.jaanch(model), [])
+        says = ["Gaadi seedhi sadak par chal rahi hai, aur hum uska position-time graph banate hain.",
+                "3 s se 5 s ki chord ka slope 3.92 hai.", "Δt 1 s karo: slope 3.86.", "4 s par tangent ka slope 3.84 m/s hai."]
+        script = {"parts": [{"points": [{"id": "2.2-k8", "says": says}]}]}
+        question = {"heading": {"section": "2.2"}, "course": "Physics",
+                    "teacher_lines": [{"roman": x, "point": "2.2-k8"} for x in says]}
+        with mock.patch.object(gati, "sab", lambda: ["g"]), mock.patch.object(gati, "lao", lambda name: model):
+            plan = manch.plan(question, script, "Physics")
+            rows = [{"duniya": "Position-time graph" if i else "Seedhi sadak", "shape": "graph" if i else "ek baat"}
+                    for i in range(4)]
+            manch.on_stage({"lines": rows, "duniya": []}, plan)
+            film = {"shots": [{"id": "S1", "place": manch.WORLD + "Gaadi aur graph", "visual": {"type": "photo"},
+                               "sentences": [{"roman": x} for x in says]}]}
+            form = manch.apply(film, plan)["shots"][0]["visual"]["manch"]
+        graph = form["marks"]["graph"]
+        self.assertEqual(graph["big"], [1, 2, 3])                                       # the lines about the graph
+        self.assertEqual([(g["kind"], g["line"]) for g in graph["marks"]], [("secant", 1), ("secant", 2), ("tangent", 3)])
+        self.assertEqual((graph["marks"][0]["t1"], graph["marks"][0]["t2"]), (3.0, 5.0))
+        self.assertEqual((graph["marks"][1]["t1"], graph["marks"][1]["t2"]), (3.5, 4.5))  # centred on 4 s, as the book
+        self.assertTrue(form["loop"])                                                     # 6 s of motion, minutes of talk
+
+
 class Scenes(unittest.TestCase):
     def test_a_models_scenes_are_checked(self):
         from bie.brain.saancha import gati

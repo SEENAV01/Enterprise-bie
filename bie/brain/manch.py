@@ -422,7 +422,8 @@ def stage(scene: dict, pictures: dict, model: dict | None = None) -> dict:
             "cams": list(scene.get("cams") or []), "views": list(scene.get("views") or []),
             "cards": list(scene.get("cards") or []), "marks": dict(scene.get("marks") or {}), "laid": laid,
             **({"anchor": dict(scene["anchor"])} if scene.get("anchor") else {}),
-            **({"anchors": [dict(a) for a in scene["anchors"]]} if scene.get("anchors") else {})}
+            **({"anchors": [dict(a) for a in scene["anchors"]]} if scene.get("anchors") else {}),
+            **({"loop": True} if scene.get("loop") else {})}
 
 
 # ---- the film line: which lines go on the manch, and the shots code writes for them -----------------------------------
@@ -550,6 +551,7 @@ def on_stage(chhaya: dict, the_plan: dict) -> dict:
             if i < len(rows):
                 seen[str(i)] = rows[i]["dekha_se"] = str(rows[i].get("duniya") or "")
                 the_plan.setdefault("dekhna", {})[str(i)] = str(rows[i].get("dekhna") or "")
+                the_plan.setdefault("shape", {})[str(i)] = str(rows[i].get("shape") or "")
                 if rows[i].get("shape") == "sutra":            # a rule written on the screen: its quoted words
                     said = re.findall(r'"([^"]{3,80})"', str(rows[i].get("dekhna") or "") + " " + str(rows[i].get("badlaav") or ""))
                     rule = [x for x in said if re.search(r"[−=+×/-]", x)]
@@ -689,11 +691,47 @@ def apply(film: dict, the_plan: dict) -> dict:
                       "cams": cams, "views": views, "cards": cards,
                       "marks": {"number_line": {"y": 0.78, "zero": 0, "step": 20, "label": "0"}, "clock": True,
                                 "graph": {"title": "x–t graph (gati model se)"}}}
+        # the graph: big on the lines about the graph, v-t on the lines about velocity against time, and each checked
+        # fact's own geometry on its line (a secant, a tangent, a point)
+        shapes = the_plan.get("shape") or {}
+        big = [k for k in range(len(sentences)) if shapes.get(str(first_line + k)) == "graph"
+               or re.search(r"(?i)graph", str(rows.get(str(first_line + k)) or ""))]
+        vt = [k for k in big if re.search(r"(?i)v\s*[-–]\s*t|velocity[- ]time", str(rows.get(str(first_line + k)) or "")
+                                          + " " + str(sentences[k].get("roman") or ""))]
+        marks = []
+        for fact in scene.get("facts") or []:
+            here = [i - first_line for i in fact["lines"] if first_line <= i < line_no]
+            ask = fact.get("nikalo") or {}
+            if not here:
+                continue
+            k = max(here, key=lambda j: len(re.findall(r"\d", str(sentences[j].get("roman") or ""))))
+            try:
+                if "secant" in ask and ask["secant"] in scene["cheez"]:
+                    tt, d = float(gati.num(ask["t"])), float(gati.num(ask["dt"]))
+                    marks.append({"line": k, "kind": "secant", "mover": ask["secant"], "t1": tt - d / 2, "t2": tt + d / 2})
+                elif "ausat_v" in ask and ask["ausat_v"] in scene["cheez"]:
+                    t1, t2 = (float(gati.num(x)) for x in ask["t"])
+                    marks.append({"line": k, "kind": "secant", "mover": ask["ausat_v"], "t1": t1, "t2": t2})
+                elif "v" in ask and ask["v"] in scene["cheez"]:
+                    marks.append({"line": k, "kind": "tangent", "mover": ask["v"], "t": float(gati.num(ask["t"]))})
+                elif "x" in ask and ask["x"] in scene["cheez"] and "t" in ask:
+                    marks.append({"line": k, "kind": "point", "mover": ask["x"], "t": float(gati.num(ask["t"]))})
+                elif "kab" in ask and ask["kab"] in scene["cheez"]:
+                    marks.append({"line": k, "kind": "point", "mover": ask["kab"], "t": float(gati.num(fact["kitna"]))})
+            except (TypeError, ValueError, KeyError, ZeroDivisionError):
+                continue
         moments = ([scene["anchor"]] if scene.get("anchor") else []) + list(scene.get("moments") or [])
         anchors = sorted({(i - first_line, float(gati.num(t))) for i, t in moments if first_line <= i < line_no})
         if anchors:
             scene_form["anchors"] = [{"line": k, "t": t} for k, t in anchors]
             scene_form["anchor"] = scene_form["anchors"][0]
+        scene_form["marks"]["graph"].update(big=big, vt=vt, marks=marks)
+        # a motion much shorter than its lines (2.2's car moves 6 s under minutes of talk) replays, its graph whole
+        spans = [gati.span(model, m["cheez"]) for m in movers]
+        length = float(max(b for a, b in spans) - min(a for a, b in spans)) if spans else 0.0
+        said = sum(max(2.5, 0.075 * len(str(s.get("roman") or ""))) for s in sentences)
+        if not anchors and length < 0.6 * said:
+            scene_form["loop"] = True
         if scene_form["fixtures"]:
             # a scene round a fixed thing is watched whole from one place: the bridge and its two ends in view while the
             # long train crosses it (a riding or cutting camera lost the bridge in 2.1e's first try)

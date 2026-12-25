@@ -1333,11 +1333,16 @@ function stageBuild(s){const st=s.stage,c=el('canvas','mstage');$('world').appen
   MS.at=v=>{if(!A.length)return (+st.from||0)+v;if(v<=A[0][0])return A[0][1]-(A[0][0]-v);
     for(let i=1;i<A.length;i++)if(v<=A[i][0])return A[i-1][1]+(v-A[i-1][0])*(A[i][1]-A[i-1][1])/(A[i][0]-A[i-1][0]);
     const L=A[A.length-1];return L[1]+(v-L[0]);};
-  MS.starts=MS.voice.map(v=>MS.at(v));MS.end=MS.at(MS.voiceEnd);MS.v0=0;MS.line0=MS.starts[0];
+  // the motion's own span; a motion much shorter than its shot (2.2's car, 6 s) replays with a short pause, the graph
+  // drawing its whole curve faintly
+  {let a=1e9,b=-1e9;for(const id in st.gati||{})for(const p of st.gati[id]){a=Math.min(a,p[0]);b=Math.max(b,p[1]);}MS.span=a<b?[a,b]:[0,1];}
+  if(st.loop){const plain=MS.at,L=MS.span[1]-MS.span[0]+1.5;MS.at=v=>{const x=plain(v)-MS.span[0];return MS.span[0]+Math.min(MS.span[1]-MS.span[0],((x%L)+L)%L);};}
+  MS.starts=MS.voice.map(v=>MS.at(v));MS.end=MS.at(MS.voiceEnd);MS.v0=0;MS.k=0;MS.line0=MS.starts[0];
+  if(st.loop)MS.end=MS.span[1];
   MS.cams=msTimes(st.cams);MS.views=msTimes(st.views);MS.cards=msTimes(st.cards);
   const my=MS,load=(k,u)=>{const m=new Image();m.onload=()=>{if(k==='plate'&&MS===my)my.bands=msBands(msSeam(m));};m.src=u||'';my.img[k]=m;};
   load('plate',st.plate);(st.movers||[]).forEach(m=>load(m.id,m.img));(st.fixtures||[]).forEach(f=>load('fx:'+f.naam,f.img));}
-function stageLine(k){if(!MS)return;MS.v0=MS.voice[k]!=null?MS.voice[k]:MS.v0;MS.start=performance.now();MS.held=null;}
+function stageLine(k){if(!MS)return;MS.k=k;MS.v0=MS.voice[k]!=null?MS.voice[k]:MS.v0;MS.start=performance.now();MS.held=null;}
 // the story second now: the voice's position (the line's start and the seconds since) through the anchors; held while
 // the film is stopped
 function stageTime(now){if(!MS)return 0;if(!playing){if(MS.held==null)MS.held=MS.v0+(now-MS.start)/1000;return MS.at(MS.held);}
@@ -1393,18 +1398,42 @@ function msLine(X,cam){const NL=(MS.st.marks||{}).number_line;if(!NL)return;cons
   const z=sx(z0);if(z>-30&&z<MSW+30){X.fillStyle='#2e7d32';X.beginPath();X.moveTo(z,y-30);X.lineTo(z+18,y-24);X.lineTo(z,y-18);X.fill();X.fillRect(z-1.5,y-32,3,30);}
   X.restore();if(NL.label&&z>-30&&z<MSW+30)msLabel(X,z,y-48,NL.label,'#2e7d32','#fff',17);}
 // the x-t graph grows with the story: each mover's line up to now, a ring on its point, the events once they happen
-function msGraph(X,t){const G=(MS.st.marks||{}).graph;if(!G)return;const gx=MSW-410,gy=20,gw=390,gh=220;X.fillStyle='rgba(255,255,255,.94)';msRR(X,gx,gy,gw,gh,14);X.fill();
-  X.fillStyle='#17181c';X.font='800 17px Figtree, system-ui';X.textAlign='left';X.textBaseline='alphabetic';X.fillText(G.title||'x–t graph',gx+14,gy+24);
-  const ox=gx+46,oy=gy+gh-30,pw=gw-64,ph=gh-66;X.strokeStyle='#17181c';X.lineWidth=2;X.beginPath();X.moveTo(ox,gy+38);X.lineTo(ox,oy);X.lineTo(ox+pw,oy);X.stroke();
-  X.font='600 13px Figtree, system-ui';X.fillText('t (s)',ox+pw-28,oy+20);X.fillText('x (m)',gx+8,gy+48);
-  if(G._lo==null){if(G.x_min!=null&&G.x_max!=null){G._lo=+G.x_min;G._hi=+G.x_max;}else{let a=1e9,b=-1e9;   // the movers' own reach over the shot
-      for(const m of MS.st.movers||[])for(let i=0;i<=40;i++){const x=msX(m.id,MS.starts[0]+(MS.end-MS.starts[0])*i/40);a=Math.min(a,x);b=Math.max(b,x);}
-      const pad=Math.max(1,(b-a)*.06);G._lo=a-pad;G._hi=b+pad;}}
-  const t0=MS.starts[0]||0,T=Math.max(1,MS.end-t0),lo=G._lo,hi=G._hi,P=(tt,x)=>[ox+(tt-t0)/T*pw,oy-(x-lo)/(hi-lo||1)*ph];let lx=ox+8;
-  for(const m of MS.st.movers||[]){X.strokeStyle=m.colour;X.lineWidth=3.5;X.beginPath();const n=Math.max(2,Math.ceil((Math.min(t,MS.end)-t0)*6));
-    for(let i=0;i<=n;i++){const tt=t0+(Math.min(t,MS.end)-t0)*i/n,[px,py]=P(tt,msX(m.id,tt));i?X.lineTo(px,py):X.moveTo(px,py);}X.stroke();
-    const [px,py]=P(Math.min(t,MS.end),msX(m.id,t));X.fillStyle=m.colour;X.beginPath();X.arc(px,py,5.5,0,7);X.fill();X.strokeStyle=m.colour;X.lineWidth=2;X.beginPath();X.arc(px,py,10,0,7);X.stroke();
-    X.font='700 13px Figtree, system-ui';X.fillStyle=m.colour;X.fillText(m.naam,lx,gy+58);lx+=X.measureText(m.naam).width+18;}
+// the graph (BIE's graph kit on the manch; Astra's rules of 25 December: one instant everywhere, a ring on the mover's
+// point, a secant dashed and a tangent solid): small in the corner, or big on the lines that are about the graph; x-t, or
+// v-t on the lines about velocity against time; each checked fact draws its own geometry on its line (a secant over its
+// span, a tangent at its moment, a point), the newest strong and the older faint; a motion shorter than its shot draws
+// its whole curve faintly while the mover replays it
+function msGraph(X,t){const G=(MS.st.marks||{}).graph;if(!G)return;const k=MS.k|0,big=(G.big||[]).includes(k),vt=(G.vt||[]).includes(k);
+  const gx=big?40:MSW-410,gy=big?24:20,gw=big?760:390,gh=big?370:220,fs=big?1.25:1;X.fillStyle='rgba(255,255,255,.95)';msRR(X,gx,gy,gw,gh,14);X.fill();
+  X.fillStyle='#17181c';X.font=`800 ${17*fs|0}px Figtree, system-ui`;X.textAlign='left';X.textBaseline='alphabetic';X.fillText(vt?'v–t graph (gati model se)':(G.title||'x–t graph'),gx+14,gy+24*fs);
+  const ox=gx+52*fs,oy=gy+gh-32*fs,pw=gw-72*fs,ph=gh-74*fs;X.strokeStyle='#17181c';X.lineWidth=2;X.beginPath();X.moveTo(ox,gy+40*fs);X.lineTo(ox,oy);X.lineTo(ox+pw,oy);X.stroke();
+  X.font=`600 ${13*fs|0}px Figtree, system-ui`;X.fillText('t (s)',ox+pw-30*fs,oy+20*fs);X.fillText(vt?'v (m/s)':'x (m)',gx+8,gy+50*fs);
+  const span=MS.span,looped=!!MS.st.loop,t0=looped?span[0]:(MS.starts[0]||0),t1=looped?span[1]:MS.end,T=Math.max(1e-6,t1-t0),f=vt?msV:msX,key=vt?'_v':'_x';
+  if(G[key]==null){let a=1e9,b=-1e9;for(const m of MS.st.movers||[])for(let i=0;i<=60;i++){const y=f(m.id,t0+T*i/60);a=Math.min(a,y);b=Math.max(b,y);}
+    if(!vt&&G.x_min!=null&&G.x_max!=null){a=+G.x_min;b=+G.x_max;}if(vt){a=Math.min(a,0);}const pad=Math.max(.5,(b-a)*.08);G[key]=[a-pad,b+pad];}
+  const [lo,hi]=G[key],P=(tt,y)=>[ox+(tt-t0)/T*pw,oy-(y-lo)/(hi-lo||1)*ph],now=Math.min(Math.max(t,t0),t1);
+  // ticks on both axes, a few round numbers
+  X.font=`600 ${11*fs|0}px Figtree, system-ui`;X.fillStyle='#55585f';const nice=r=>{const s=Math.pow(10,Math.floor(Math.log10(r/4)));return [1,2,5,10].map(m=>m*s).find(m=>r/m<=6)||s;};
+  for(let v=Math.ceil(t0/nice(T))*nice(T);v<=t1+1e-9;v+=nice(T)){const [px]=P(v,lo);X.fillRect(px-.5,oy,1,5);X.textAlign='center';X.fillText(+v.toFixed(2)+'',px,oy+15*fs);}
+  for(let v=Math.ceil(lo/nice(hi-lo))*nice(hi-lo);v<=hi+1e-9;v+=nice(hi-lo)){const [,py]=P(t0,v);X.fillRect(ox-5,py-.5,5,1);X.textAlign='right';X.fillText(+v.toFixed(2)+'',ox-7,py+4);}
+  X.textAlign='left';let lx=ox+8;
+  for(const m of MS.st.movers||[]){if(looped){X.strokeStyle=m.colour;X.globalAlpha=.25;X.lineWidth=3;X.beginPath();for(let i=0;i<=80;i++){const tt=t0+T*i/80,[px,py]=P(tt,f(m.id,tt));i?X.lineTo(px,py):X.moveTo(px,py);}X.stroke();X.globalAlpha=1;}
+    X.strokeStyle=m.colour;X.lineWidth=3.5;X.beginPath();const n=Math.max(2,Math.ceil((now-t0)/T*80));
+    for(let i=0;i<=n;i++){const tt=t0+(now-t0)*i/n,[px,py]=P(tt,f(m.id,tt));i?X.lineTo(px,py):X.moveTo(px,py);}X.stroke();
+    const [px,py]=P(now,f(m.id,now));X.fillStyle=m.colour;X.beginPath();X.arc(px,py,5.5,0,7);X.fill();X.strokeStyle=m.colour;X.lineWidth=2;X.beginPath();X.arc(px,py,10,0,7);X.stroke();
+    X.font=`700 ${13*fs|0}px Figtree, system-ui`;X.fillStyle=m.colour;X.fillText(m.naam,lx,gy+(big?66:58));lx+=X.measureText(m.naam).width+18;}
+  if(!vt){const shown=(G.marks||[]).filter(g=>g.line<=k),last=shown.length?shown[shown.length-1]:null;   // the facts' geometry
+    for(const g of shown){const m=g.mover,strong=g===last||g.line===k;X.globalAlpha=strong?1:.35;X.strokeStyle='#17181c';X.fillStyle='#17181c';X.lineWidth=strong?2.5:1.5;
+      X.font=`700 ${13*fs|0}px Figtree, system-ui`;const fmt=v=>(+v.toFixed(2)+'').replace('-','−');
+      if(g.kind==='secant'){const x1=msX(m,g.t1),x2=msX(m,g.t2),s=(x2-x1)/((g.t2-g.t1)||1e-9),e=(g.t2-g.t1)*.35,[ax,ay]=P(g.t1-e,x1-s*e),[bx,by]=P(g.t2+e,x2+s*e);
+        X.setLineDash([7,5]);X.beginPath();X.moveTo(ax,ay);X.lineTo(bx,by);X.stroke();X.setLineDash([]);for(const [tt,xx] of [[g.t1,x1],[g.t2,x2]]){const [qx,qy]=P(tt,xx);X.beginPath();X.arc(qx,qy,4,0,7);X.fill();}
+        if(strong)X.fillText('Δx/Δt = '+fmt(s)+' m/s',Math.min(bx+6,gx+gw-170*fs),by-6);}
+      else if(g.kind==='tangent'){const x0=msX(m,g.t),s=msV(m,g.t),e=T*.12,[ax,ay]=P(g.t-e,x0-s*e),[bx,by]=P(g.t+e,x0+s*e);
+        X.beginPath();X.moveTo(ax,ay);X.lineTo(bx,by);X.stroke();const [qx,qy]=P(g.t,x0);X.beginPath();X.arc(qx,qy,5,0,7);X.fill();
+        if(strong)X.fillText('v = '+fmt(s)+' m/s',Math.min(bx+6,gx+gw-130*fs),by-6);}
+      else if(g.kind==='point'){const [qx,qy]=P(g.t,msX(m,g.t));X.beginPath();X.arc(qx,qy,6,0,7);X.stroke();X.setLineDash([3,4]);X.beginPath();X.moveTo(qx,qy);X.lineTo(qx,oy);X.moveTo(qx,qy);X.lineTo(ox,qy);X.stroke();X.setLineDash([]);
+        if(strong)X.fillText('t = '+fmt(g.t)+' s, x = '+fmt(msX(m,g.t))+' m',Math.min(qx+8,gx+gw-200*fs),qy-8);}
+      X.globalAlpha=1;}}
   for(const e of G.events||[])if(t>=e.t){const [px,py]=P(e.t,e.x);X.strokeStyle='#17181c';X.setLineDash([4,4]);X.lineWidth=1.5;X.beginPath();X.moveTo(px,py);X.lineTo(px,oy);X.stroke();X.setLineDash([]);
     X.fillStyle='#17181c';X.font='700 13px Figtree, system-ui';X.fillText(e.text,Math.min(px-30,gx+gw-150),py-8);}}
 function stageStep(now){if(!MS||!MS.c.isConnected)return;const W=$('world'),r=Math.min(2,window.devicePixelRatio||1),w=Math.round(W.clientWidth*r),h=Math.round(W.clientHeight*r);
