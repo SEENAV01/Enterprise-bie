@@ -1,0 +1,625 @@
+{
+ "schema": "bie.studio-run/1",
+ "section": "studio",
+ "stage": "film",
+ "status": "needs_fix",
+ "maker": "claude (Claude Code on Navin's Claude plan, the bie-scene-planner skill); pictures by Codex image_gen",
+ "brain": "claude",
+ "model": "opus, effort xhigh",
+ "cost": {
+  "total_inr": 0.0
+ },
+ "error": null,
+ "steps": [
+  {
+   "step": "plan",
+   "reply": "aksha` S8; S1–S2 manch ki apni) · Noted: line 16 (koi jhatka nahi lagta, baccha train ke saath nahi khisakna chahiye), 20 (baccha gend ke peeche nahi chalna chahiye), 21 (gend ka raasta pehle aur uski shuruaat), 22–23 (\"Do gaadiyan\" ek hi cheez hai, isliye ab dhoosar gaadi peeche se paas aakar zara sa chhooti hai). Sudhaar fixes.json mein hain; duniya ki galtiyan BIE ke writer ke liye plan.md mein (station par platform dono trainon ke beech likha hai, dibbe ke andar ki taraf ulti, gend asli naap mein dikhti nahi). Bash band tha, isliye JSON aur lines ka mel code se nahi jaancha, sirf padh kar.",
+   "turns": 61,
+   "usage": {
+    "input_tokens": 8125585,
+    "output_tokens": 85428
+   },
+   "turn_log": {
+    "calls": 43,
+    "tools": {
+     "Read": 30,
+     "Grep": 19,
+     "Write": 5,
+     "Bash": 4,
+     "Glob": 2
+    },
+    "reads": {
+     "bie/brain/chhaya_film.py": 6,
+     "tools/vm_claude_film.py": 3,
+     "docs/roadmap/STATUS.md": 2,
+     ".claude/skills/bie-scene-planner/SKILL.md": 1,
+     "work/lines.md": 1,
+     "work/question.json": 1,
+     "work/book.md": 1,
+     "work/shots.json": 1,
+     "work/needs.json": 1,
+     "work/manch.json": 1,
+     "work/chhaya.json": 1,
+     ".claude/skills/bie-scene-planner/references/film-verdicts.md": 1,
+     ".claude/skills/bie-scene-planner/references/yaadein.md": 1,
+     ".claude/skills/bie-scene-planner/references/golden-prompts.md": 1,
+     ".claude/skills/bie-scene-planner/references/film-ki-raaye.md": 1,
+     ".claude/skills/bie-scene-planner/references/tools.md": 1,
+     ".claude/skills/bie-scene-planner/references/kya-try-kiya.md": 1,
+     ".claude/skills/bie-scene-planner/references/tippani-se-seekh.md": 1,
+     ".claude/skills/bie-scene-planner/references/golden-kaise-bana.md": 1,
+     ".claude/skills/bie-scene-planner/references/vyakaran.md": 1,
+     "bie/brain/manch.py": 1,
+     "docs/roadmap/NIYAM.md": 1
+    },
+    "writes": {
+     "Write work/plan.md": 1,
+     "Write work/fixes.json": 1,
+     "Write work/pictures.json": 1,
+     "Write work/english.json": 1,
+     "Write work/voices.json": 1
+    },
+    "checks": 0,
+    "searches": {
+     "manch|Manch @ tools/vm_claude_film.py": 1,
+     "def plan_task|PLAN_CODE|manch @ tools/vm_claude_film.py": 1,
+     "[Mm]anch @ bie/brain/chhaya_film.py": 1,
+     "25 Dec|25 December @ docs/roadmap/STATUS.md": 1,
+     "PH-|F-1|D1-06|S-10|people|chehr|log  @ docs/roadmap/NIYAM.md": 1,
+     "def needs @ bie/brain/chhaya_film.py": 1,
+     "def (roads|_roads|raasta|route|stops|carrier_of|road_thing) @ bie/brain/chhaya_film.py": 1,
+     "its own thing|whose place|starts at|def mover_for|def _mover @ bie/brain/chhaya_film.py": 1,
+     "need\\(\"people\" @ bie/brain/chhaya_film.py": 1,
+     "self\\.people\\( @ bie/brain/chhaya_film.py": 1,
+     "gend|\"ball\"|tennis @ bie/brain/chhaya_film.py": 1,
+     "^def actor|def mover\\(|def who_moves|def goer @ bie/brain/chhaya_film.py": 1,
+     "\"do\": \"go\"|'go'|\"go\", @ bie/brain/chhaya_film.py": 1,
+     "\\bgo\\b @ bie/brain/chhaya_film.py": 1,
+     "do === \"go\"|'go'\\)|\"go\"\\)|case \"go\" @ bie/brain/studio_player.html": 1,
+     "\\bgo\\b.*toward|toward.*\\bgo\\b @ bie/brain/studio_player.html": 1,
+     "\"go\"|'go' @ bie/brain": 1,
+     "घंटा @ /var/lib/bie/repo": 1,
+     "def missing_pictures @ bie/brain/studio_film.py": 1
+    },
+    "read_in_pieces": {
+     "bie/brain/chhaya_film.py": 6,
+     "tools/vm_claude_film.py": 3,
+     "docs/roadmap/STATUS.md": 2,
+     "docs/roadmap/NIYAM.md": 1
+    },
+    "context": {
+     "first": 36962,
+     "last": 285174,
+     "max": 285174,
+     "per_call": [
+      36962,
+      48027,
+      48410,
+      70306,
+      70711,
+      100962,
+      125224,
+      129047,
+      135859,
+      136877,
+      143901,
+      144455,
+      160760,
+      163957,
+      164564,
+      174319,
+      177116,
+      178034,
+      188218,
+      188829,
+      189472,
+      198325,
+      202356,
+      203264,
+      205318,
+      220281,
+      222043,
+      229018,
+      235142,
+      240051,
+      241024,
+      243858,
+      247411,
+      249369,
+      249592,
+      250972,
+      259703,
+      259892,
+      266795,
+      275798,
+      279731,
+      284458,
+      285174
+     ]
+    }
+   },
+   "notional_usd": 5.453794200000002,
+   "split": {
+    "input_tokens": 86,
+    "cache_read_input_tokens": 7853731,
+    "cache_creation_input_tokens": 271768,
+    "output_tokens": 85428
+   }
+  },
+  {
+   "step": "place",
+   "reply": "a hissa tasveer mein bana hua hai, isliye woh nahi sarkega; sirf chhat ke upar wali train sarkegi.\n- **Peeche chalti cheezein (flow) nahi rakhin:** khet (S4), dibba (S5) aur sadak (S7) mein BIE inhe 7 bindu bana kar chalata, jo khet ya sadak nahi lagte. BIE ise \"nahi dikh paaya\" ki suchi mein likhega.\n- **Baccha cut part nahi hai:** S3 aur S5 photo hain, aur photo par kaata hua insaan peeche nishaan chhod deta hai.\n- **Levels nahi diye:** S3 mein \"levels\" maanga gaya tha (paani ki do sataah), par station mein paani nahi hai.\n- **Gaadiyon mein chehre nahi dikhte:** S7 upar se li gayi photo hai.",
+   "turns": 13,
+   "usage": {
+    "input_tokens": 2414468,
+    "output_tokens": 16047
+   },
+   "turn_log": {
+    "calls": 8,
+    "tools": {
+     "Read": 7,
+     "Write": 3,
+     "Glob": 1,
+     "Grep": 1
+    },
+    "reads": {
+     "work/pictures-report.json": 1,
+     "work/pictures/ruled/station.jpg": 1,
+     "work/pictures/ruled/khet.jpg": 1,
+     "bie/brain/chhaya_film.py": 1,
+     "work/pictures/ruled/dibba.jpg": 1,
+     "work/pictures/ruled/sadak.jpg": 1,
+     "work/pictures/ruled/naksha.jpg": 1
+    },
+    "writes": {
+     "Write work/maps.json": 1,
+     "Write work/flips.json": 1,
+     "Write work/redraw.json": 1
+    },
+    "checks": 0,
+    "searches": {
+     "world.get\\(\"flow\"\\)|w.get\\(\"flow\"\\) @ bie/brain/chhaya_film.py": 1
+    },
+    "read_in_pieces": {
+     "bie/brain/chhaya_film.py": 1
+    },
+    "context": {
+     "first": 288166,
+     "last": 321406,
+     "max": 321406,
+     "per_call": [
+      288166,
+      292388,
+      294534,
+      299432,
+      302696,
+      304287,
+      311559,
+      321406
+     ]
+    }
+   },
+   "notional_usd": 6.540298200000001,
+   "split": {
+    "input_tokens": 16,
+    "cache_read_input_tokens": 2378220,
+    "cache_creation_input_tokens": 36232,
+    "output_tokens": 16047
+   }
+  },
+  {
+   "step": "place again",
+   "reply": "Naya station theek bana hai: ab koi khambha peeli train ke aage nahi hai. Maine maps.json mein station ke saare naam iski asli jagah par likh diye hain; peeli train \"peeche\" ki taraf karib 16 % baayein sarkegi, aur khidki mein dikhta hissa cut part se bahar rakha hai. flips.json pehle jaisa khaali hai, koi grid nahi.",
+   "turns": 4,
+   "usage": {
+    "input_tokens": 981537,
+    "output_tokens": 2441
+   },
+   "turn_log": {
+    "calls": 3,
+    "tools": {
+     "Read": 2,
+     "Edit": 1
+    },
+    "reads": {
+     "work/pictures/ruled/station.jpg": 1,
+     "work/pictures-report.json": 1
+    },
+    "writes": {
+     "Edit work/maps.json": 1
+    },
+    "checks": 0,
+    "searches": {},
+    "read_in_pieces": {},
+    "context": {
+     "first": 322846,
+     "last": 330442,
+     "max": 330442,
+     "per_call": [
+      322846,
+      328249,
+      330442
+     ]
+    }
+   },
+   "notional_usd": 6.855929200000001,
+   "split": {
+    "input_tokens": 6,
+    "cache_read_input_tokens": 972495,
+    "cache_creation_input_tokens": 9036,
+    "output_tokens": 2441
+   }
+  },
+  {
+   "step": "review",
+   "reply": "hai. Jo badla: line 9 aur 13 par camera ab dono trainein dikhata hai, line 17 par doori ka naap aaya, line 20–21 mein gend aur train sach mein chalte hain aur teer jude hain, line 24 par \"takkar ka zor\" ka teer gaadiyon se nikalta hai, line 25 par magenta force teer aaya, aur purana sawaal board se hata. Kuch galtiyan form se theek nahi hotin, BIE ke code mein theek karni hongi: line 20–21 par \"Asli mein: … km per ghanta\" ka corner nishaan, line 10 par khadi train par \"0 km/h\", ulti train ka cab peeche hokar chalna, aur line 15 par khaali patri; ye review.md aur YAADEIN_NEW.md mein likhe hain.",
+   "turns": 101,
+   "usage": {
+    "input_tokens": 24542533,
+    "output_tokens": 53891
+   },
+   "turn_log": {
+    "calls": 57,
+    "tools": {
+     "Read": 53,
+     "Edit": 21,
+     "Grep": 13,
+     "Glob": 8,
+     "Write": 3,
+     "Bash": 2
+    },
+    "reads": {
+     "work/film.json": 7,
+     "bie/brain/studio_player.html": 2,
+     "work/watch.json": 1,
+     "work/form-report.json": 1,
+     "work/frames/01-0002.0.jpg": 1,
+     "work/frames/02-0010.0.jpg": 1,
+     "work/frames/04-0020.0.jpg": 1,
+     "work/frames/05-0026.0.jpg": 1,
+     "work/frames/07-0040.0.jpg": 1,
+     "work/frames/08-0046.0.jpg": 1,
+     "work/frames/09-0052.0.jpg": 1,
+     "work/frames/06-0031.0.jpg": 1,
+     "work/frames/09-0047.5.jpg": 1,
+     "work/frames/10-0058.0.jpg": 1,
+     "work/frames/11-0065.0.jpg": 1,
+     "work/frames/09-0049.5.jpg": 1,
+     "work/frames/10-0060.5.jpg": 1,
+     "work/frames/12-0072.0.jpg": 1,
+     "work/frames/13-0079.0.jpg": 1,
+     "work/frames/13-0085.0.jpg": 1,
+     "work/frames/14-0089.0.jpg": 1,
+     "work/frames/14-0092.0.jpg": 1,
+     "work/frames/15-0097.0.jpg": 1,
+     "work/frames/15-0100.0.jpg": 1,
+     "bie/brain/saancha/gati_namune/keph102_2_1.json": 1
+    },
+    "writes": {
+     "Edit work/film.json": 21,
+     "Write work/placed.json": 1,
+     "Write work/review.md": 1,
+     "Write work/YAADEIN_NEW.md": 1
+    },
+    "checks": 2,
+    "searches": {
+     "offset|\\.w\\b|ease @ bie/brain/manch.html": 1,
+     "\"cams\" @ work/film.json": 1,
+     "mode==='ground'|\\.movers|look==='tail'|anchor @ bie/brain/studio_player.html": 1,
+     "\"id\": \"S[3-8]\" @ work/film.json": 1,
+     "\"parts\"|\"id\": \"gend\"|\"id\": \"train\" @ work/maps.json": 1,
+     "Asli mein @ bie/brain": 1,
+     "\"when\"|\\bwhen\\b.*=|def _when|real_time @ bie/brain/studio_film.py": 1,
+     "\"add\": \\[\\s*\"|\"lit\": \"[^\"] @ work/film.json": 1,
+     "board\\.add|\\.board\\b @ bie/brain/studio_player.html": 1,
+     "\"acts\": @ bie/brain/studio_film.py": 1,
+     "def act_times @ bie/brain/studio_film.py": 1,
+     "\"id\": \"teer22\",\\s*\\n\\s*\"how\" @ work/film.json": 1,
+     "\"id\": \"(teer20|teer20t|teer21a|teer21c|teer24|teer24t|chinh2 @ work/film.json": 1
+    },
+    "read_in_pieces": {
+     "work/film.json": 7,
+     "bie/brain/studio_player.html": 2,
+     "work/maps.json": 1,
+     "bie/brain/studio_film.py": 1
+    },
+    "context": {
+     "first": 331947,
+     "last": 487189,
+     "max": 487189,
+     "per_call": [
+      331947,
+      359173,
+      360080,
+      361787,
+      366768,
+      368867,
+      370590,
+      372452,
+      373825,
+      379381,
+      382475,
+      384813,
+      386813,
+      388740,
+      391260,
+      399846,
+      401094,
+      403010,
+      403546,
+      409082,
+      413397,
+      414787,
+      423759,
+      428986,
+      431004,
+      433078,
+      433585,
+      434835,
+      436041,
+      441590,
+      443695,
+      452248,
+      455120,
+      456344,
+      459979,
+      460907,
+      463024,
+      463396,
+      463838,
+      464883,
+      465700,
+      467121,
+      468860,
+      469866,
+      471583,
+      472258,
+      472699,
+      473876,
+      474506,
+      475349,
+      476478,
+      477129,
+      478490,
+      479053,
+      480925,
+      481406,
+      487189
+     ]
+    }
+   },
+   "notional_usd": 14.065315599999998,
+   "split": {
+    "input_tokens": 114,
+    "cache_read_input_tokens": 24385672,
+    "cache_creation_input_tokens": 156747,
+    "output_tokens": 53891
+   }
+  }
+ ],
+ "chhaya": {
+  "from": "https://raw.githubusercontent.com/SEENAV01/Enterprise-bie/blindtest-results/runs/vm-ph7-chhaya-21-brain-studio",
+  "lines": 25,
+  "worlds": 8,
+  "things": 16
+ },
+ "manch": {
+  "scenes": [
+   {
+    "naam": "Do trainein, ek hi disha mein",
+    "lines": 9
+   },
+   {
+    "naam": "Ulti disha se aati train",
+    "lines": 6
+   }
+  ],
+  "waiting": []
+ },
+ "form": {
+  "by": "code",
+  "shots": 8,
+  "worlds": 5,
+  "gaps": 34,
+  "missing_voices": 0,
+  "checks": 19,
+  "unshown": [
+   "world 'Manch: Do trainein, ek hi disha mein': no map",
+   "line 2: the map of 'Manch: Do trainein, ek hi disha mein' has no place 'apni patri par baayein'",
+   "line 2: the map of 'Manch: Do trainein, ek hi disha mein' has no place 'daayein'",
+   "line 2: the map of 'Manch: Do trainein, ek hi disha mein' has no place 'bagal ki patri par baayein'",
+   "line 2: the map of 'Manch: Do trainein, ek hi disha mein' has no place 'daayein'",
+   "line 2: aana-jaana, but none of ['Train', 'Doosri train', 'Velocity ka teer'] is a thing BIE can move",
+   "line 2: teer '100 km/h', but no two ends for it in the map of 'Manch: Do trainein, ek hi disha mein'",
+   "line 3: the map of 'Manch: Do trainein, ek hi disha mein' has no place 'kisaan ka khet ke saamne: dono patriyan par baayein'",
+   "line 3: the map of 'Manch: Do trainein, ek hi disha mein' has no place 'daayein'",
+   "line 3: aana-jaana, but none of ['Kisaan', 'Train', 'Doosri train'] is a thing BIE can move",
+   "line 4: the map of 'Manch: Do trainein, ek hi disha mein' has no place 'khidki ke aage'",
+   "line 4: the map of 'Manch: Do trainein, ek hi disha mein' has no place 'khidki ke peeche (dheere)'",
+   "line 4: aana-jaana, but none of ['Khidki', 'Doosri train'] is a thing BIE can move",
+   "line 5: naapna, but the map gives no two levels to measure between",
+   "line 6: screen words '+': no table says how to show them",
+   "line 9: the map of 'Manch: Do trainein, ek hi disha mein' has no place 'nishaan (0)'",
+   "line 9: the map of 'Manch: Do trainein, ek hi disha mein' has no place 'minus taraf (baayein)'",
+   "line 9: aana-jaana, but none of ['Doosri train', 'Velocity ka teer', 'Number line'] is a thing BIE can move",
+   "line 9: screen words '−': no table says how to show them",
+   "world 'Manch: Ulti disha se aati train': no map",
+   "line 10: the map of 'Manch: Ulti disha se aati train' has no place 'bagal ki patri par daayein'",
+   "line 10: the map of 'Manch: Ulti disha se aati train' has no place 'baayein'",
+   "line 10: aana-jaana, but none of ['Doosri train', 'Train'] is a thing BIE can move",
+   "line 10: label '−80' is not said in the line",
+   "line 10: label '?' is not said in the line",
+   "line 13: teer '−80', but no two ends for it in the map of 'Manch: Ulti disha se aati train'",
+   "line 14: the map of 'Manch: Ulti disha se aati train' has no place 'khidki ke aage'",
+   "line 14: the map of 'Manch: Ulti disha se aati train' has no place 'khidki ke peeche (bahut tez)'",
+   "line 14: aana-jaana, but none of ['Doosri train', 'Khidki', 'Velocity ka teer'] is a thing BIE can move",
+   "line 14: teer '180 km/h', but no two ends for it in the map of 'Manch: Ulti disha se aati train'",
+   "line 15: the map of 'Manch: Ulti disha se aati train' has no place 'khidki ke aage'",
+   "line 15: the map of 'Manch: Ulti disha se aati train' has no place 'khidki ke peeche (pal bhar mein)'",
+   "line 15: aana-jaana, but none of ['Doosri train', 'Khidki'] is a thing BIE can move",
+   "line 17: naapna, but the map gives no two levels to measure between"
+  ]
+ },
+ "tools": {
+  "python": "/var/lib/bie/voice-venv/bin/python",
+  "parts_extras": {
+   "installed": false
+  },
+  "three": "/var/lib/bie/film-tools/node_modules/three",
+  "mathjax": "/var/lib/bie/film-tools",
+  "opencv": "4.10.0",
+  "torch": "2.6.0+cpu",
+  "browser": "ok"
+ },
+ "held": [],
+ "times": {
+  "claude: plan": 14.49,
+  "codex: pictures": 6.05,
+  "pairs measured": 0.0,
+  "claude: place": 3.08,
+  "codex: pictures again": 1.15,
+  "claude: place again": 0.51,
+  "eyes": 0.37,
+  "code: form": 0.0,
+  "build 1": 1.45,
+  "look 1": 0.65,
+  "frames": 0.0,
+  "claude: review": 10.61,
+  "build 2": 0.97,
+  "look 2": 1.14,
+  "render mp4": 3.86,
+  "mp4": 0.33
+ },
+ "notional_usd": 32.9153,
+ "colour_key": {
+  "book": "",
+  "fixed": [],
+  "kosh": []
+ },
+ "pictures": {
+  "wanted": 10,
+  "made": 10,
+  "failed": [],
+  "redrawn": 1
+ },
+ "almaari": {
+  "from_almaari": 0,
+  "new_cards": 5,
+  "filled": [],
+  "missing": [],
+  "faces_by_eyes": true,
+  "sam": true
+ },
+ "sawaal": {
+  "asked": 17,
+  "passed": 17,
+  "failed": [],
+  "unchecked": 36
+ },
+ "first_build": {
+  "problems": [
+   "S1 sentence 2: nothing new on the picture while it is said; give it what the line speaks of (a label, a move, a part's act, a camera turn) or let it name a part already on the picture, which BIE lights",
+   "S1 sentence 3: nothing new on the picture while it is said; give it what the line speaks of (a label, a move, a part's act, a camera turn) or let it name a part already on the picture, which BIE lights",
+   "S1 sentence 4: nothing new on the picture while it is said; give it what the line speaks of (a label, a move, a part's act, a camera turn) or let it name a part already on the picture, which BIE lights",
+   "S1 sentence 5: nothing new on the picture while it is said; give it what the line speaks of (a label, a move, a part's act, a camera turn) or let it name a part already on the picture, which BIE lights",
+   "S1 sentence 6: nothing new on the picture while it is said; give it what the line speaks of (a label, a move, a part's act, a camera turn) or let it name a part already on the picture, which BIE lights",
+   "S1 sentence 7: nothing new on the picture while it is said; give it what the line speaks of (a label, a move, a part's act, a camera turn) or let it name a part already on the picture, which BIE lights",
+   "S1 sentence 8: nothing new on the picture while it is said; give it what the line speaks of (a label, a move, a part's act, a camera turn) or let it name a part already on the picture, which BIE lights",
+   "S1 sentence 9: nothing new on the picture while it is said; give it what the line speaks of (a label, a move, a part's act, a camera turn) or let it name a part already on the picture, which BIE lights",
+   "S2 sentence 2: nothing new on the picture while it is said; give it what the line speaks of (a label, a move, a part's act, a camera turn) or let it name a part already on the picture, which BIE lights",
+   "S2 sentence 3: nothing new on the picture while it is said; give it what the line speaks of (a label, a move, a part's act, a camera turn) or let it name a part already on the picture, which BIE lights",
+   "S2 sentence 4: nothing new on the picture while it is said; give it what the line speaks of (a label, a move, a part's act, a camera turn) or let it name a part already on the picture, which BIE lights",
+   "S2 sentence 5: nothing new on the picture while it is said; give it what the line speaks of (a label, a move, a part's act, a camera turn) or let it name a part already on the picture, which BIE lights",
+   "S2 sentence 6: nothing new on the picture while it is said; give it what the line speaks of (a label, a move, a part's act, a camera turn) or let it name a part already on the picture, which BIE lights",
+   "S1: an aside is an everyday picture, a photo of the analogy's own thing",
+   "S2: an aside is an everyday picture, a photo of the analogy's own thing",
+   "S1: place names what this picture shows in 1 to 4 words (\"Thylakoid\", \"ATP synthase\")",
+   "S2: place names what this picture shows in 1 to 4 words (\"Thylakoid\", \"ATP synthase\")"
+  ],
+  "dream_problems": [],
+  "missing": [],
+  "cuts": [],
+  "minutes": 2.6
+ },
+ "frames": 352,
+ "session_steps": 4,
+ "mp4_how": "render",
+ "mp4_parts": {
+  "cut_at_shot": 2,
+  "seam": 0.0,
+  "redone": false,
+  "minutes": [
+   3.2,
+   2.45
+  ]
+ },
+ "problems": [
+  "S1 sentence 2: nothing new on the picture while it is said; give it what the line speaks of (a label, a move, a part's act, a camera turn) or let it name a part already on the picture, which BIE lights",
+  "S1 sentence 3: nothing new on the picture while it is said; give it what the line speaks of (a label, a move, a part's act, a camera turn) or let it name a part already on the picture, which BIE lights",
+  "S1 sentence 4: nothing new on the picture while it is said; give it what the line speaks of (a label, a move, a part's act, a camera turn) or let it name a part already on the picture, which BIE lights",
+  "S1 sentence 5: nothing new on the picture while it is said; give it what the line speaks of (a label, a move, a part's act, a camera turn) or let it name a part already on the picture, which BIE lights",
+  "S1 sentence 6: nothing new on the picture while it is said; give it what the line speaks of (a label, a move, a part's act, a camera turn) or let it name a part already on the picture, which BIE lights",
+  "S1 sentence 7: nothing new on the picture while it is said; give it what the line speaks of (a label, a move, a part's act, a camera turn) or let it name a part already on the picture, which BIE lights",
+  "S1 sentence 8: nothing new on the picture while it is said; give it what the line speaks of (a label, a move, a part's act, a camera turn) or let it name a part already on the picture, which BIE lights",
+  "S1 sentence 9: nothing new on the picture while it is said; give it what the line speaks of (a label, a move, a part's act, a camera turn) or let it name a part already on the picture, which BIE lights",
+  "S2 sentence 2: nothing new on the picture while it is said; give it what the line speaks of (a label, a move, a part's act, a camera turn) or let it name a part already on the picture, which BIE lights",
+  "S2 sentence 3: nothing new on the picture while it is said; give it what the line speaks of (a label, a move, a part's act, a camera turn) or let it name a part already on the picture, which BIE lights",
+  "S2 sentence 4: nothing new on the picture while it is said; give it what the line speaks of (a label, a move, a part's act, a camera turn) or let it name a part already on the picture, which BIE lights",
+  "S2 sentence 5: nothing new on the picture while it is said; give it what the line speaks of (a label, a move, a part's act, a camera turn) or let it name a part already on the picture, which BIE lights",
+  "S2 sentence 6: nothing new on the picture while it is said; give it what the line speaks of (a label, a move, a part's act, a camera turn) or let it name a part already on the picture, which BIE lights",
+  "S1: an aside is an everyday picture, a photo of the analogy's own thing",
+  "S2: an aside is an everyday picture, a photo of the analogy's own thing",
+  "S1: place names what this picture shows in 1 to 4 words (\"Thylakoid\", \"ATP synthase\")",
+  "S2: place names what this picture shows in 1 to 4 words (\"Thylakoid\", \"ATP synthase\")",
+  "line 10 (S2): the screen stays still for 4.0 s",
+  "line 13 (S2): the screen stays still for 12.0 s",
+  "line 21 (S6): the screen stays still for 4.0 s",
+  "line 24 (S7): the screen stays still for 3.5 s"
+ ],
+ "film": "h2-1d",
+ "played": true,
+ "for_navin": {
+  "ready": false,
+  "unshown": 34,
+  "problems": 21
+ },
+ "made": {
+  "schema": "bie.claude-film-made/1",
+  "done": [
+   "plan",
+   "pictures",
+   "place",
+   "place again",
+   "review"
+  ],
+  "pictures": [
+   "cab-yellow",
+   "car-yellow",
+   "coach-red",
+   "dibba",
+   "engine-red",
+   "khet",
+   "naksha",
+   "plate-rail2",
+   "sadak",
+   "station"
+  ],
+  "ids": {
+   "cab-yellow": "a03245cd9832bc23f98a0450bbf3752eb45efd98",
+   "car-yellow": "eb0d4886cfcf69564b34b60e74cb34bfeec60c0a",
+   "coach-red": "dbbcda05a872171621550100c58b71000efc77fe",
+   "dibba": "c2b85a41eead117ae73f89c5dc7de625ff7310f2",
+   "engine-red": "df725870d9ae9ba3a15ff5671dc4635408a49285",
+   "khet": "1e41c8a61ac79fe1d8abb4b12c32684cbca53148",
+   "naksha": "eb544db6a35799b8a065b43f8fa89e80901b7e1f",
+   "plate-rail2": "3fb7130a8b6c3bdc7b3e0527ed6396bd84d526f3",
+   "sadak": "07984da82d21370936d7781b2578d500e1d563f4",
+   "station": "ebab9570949a4d1a9c5c2f211b1789279da8e501"
+  }
+ },
+ "usage": {
+  "input_tokens": 36064123,
+  "output_tokens": 157807
+ },
+ "minutes": 44.9
+}

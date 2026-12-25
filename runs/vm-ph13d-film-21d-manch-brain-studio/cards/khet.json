@@ -1,0 +1,641 @@
+{
+ "schema": "bie.picture-card/1",
+ "id": "1e41c8a61ac79fe1d8abb4b12c32684cbca53148",
+ "picture": "khet",
+ "world": "Kisaan ka khet",
+ "size": [
+  1672,
+  941
+ ],
+ "prompt": "16:9 wide real photograph, natural colours, documentary quality, everything sharp, soft morning daylight from the left. Flat North Indian farmland seen from just behind the right shoulder of a farmer standing in his green wheat field. The farmer, a generic man seen from behind and a little from the side, his face not shown: white dhoti and kurta, a green turban, standing still at the far left (x 2 to 15), from y 28 down to the bottom edge, the wheat up to his waist. In front of him, about 15 metres away, a straight railway track on a low grey ballast embankment runs perfectly level across the whole picture from the left edge to the right edge, its rails at y 66. On it a long Indian Railways passenger train painted red with a cream band, running towards the right: we see its last coach and the coach in front of it; the last coach's rear end is at x 26, so open empty track shows between the farmer and the train (x 15 to 26); the rest of the train runs on beyond the right edge. The last coach (x 26 to 64, body y 36 to 64) is shown as a clean photoreal cutaway: its whole near side wall is removed so its inside is seen: seats along the far wall, the far-side windows showing fields beyond, and on the seat at its rear end (x 30 to 38, y 42 to 60) a boy of about 11 in a plain yellow t-shirt sits, leaning a little forward; on the coach floor just in front of him a bright yellow-green tennis ball, drawn a little larger than life so it is clearly seen; the coach floor ahead of the ball, up to x 60, is clear and empty. A pale clear morning sky with a low distant tree line above the train; the sky above the coaches is open and clear. Green wheat in front of the track fills the bottom of the picture. Where things are, in percent of the picture (x from the left, y from the top), each clearly apart and in view: Kisaan (the farmer) at x 9 y 46; patri (baayein) (the open track left of the train) at x 20 y 67; Gend (the ball) at x 40 y 60; dibbe ke andar gend aage (the clear coach floor ahead of the ball) at x 58 y 60; Train (the next coach, not cut) at x 82 y 48; patri (daayein) (the track under the right end) at x 92 y 67; Velocity ka teer (clear sky above the cutaway coach) at x 46 y 22. No other people, no animals. No text, no letters, no numbers, no logos, no signs anywhere, no captions, no watermark.",
+ "naksha": {
+  "people": [],
+  "clear": {
+   "big": [
+    {
+     "at": [
+      62.5,
+      16.7
+     ],
+     "box": [
+      45.3,
+      11.1,
+      79.7,
+      22.2
+     ],
+     "busy": 0.018
+    },
+    {
+     "at": [
+      79.7,
+      27.8
+     ],
+     "box": [
+      62.5,
+      22.2,
+      96.9,
+      33.3
+     ],
+     "busy": 0.019
+    },
+    {
+     "at": [
+      25.0,
+      19.4
+     ],
+     "box": [
+      7.8,
+      13.9,
+      42.2,
+      25.0
+     ],
+     "busy": 0.02
+    },
+    {
+     "at": [
+      20.3,
+      30.6
+     ],
+     "box": [
+      3.1,
+      25.0,
+      37.5,
+      36.1
+     ],
+     "busy": 0.041
+    }
+   ],
+   "label": [
+    {
+     "at": [
+      68.8,
+      18.1
+     ],
+     "box": [
+      60.9,
+      13.9,
+      76.6,
+      22.2
+     ],
+     "busy": 0.015
+    },
+    {
+     "at": [
+      10.9,
+      34.7
+     ],
+     "box": [
+      3.1,
+      30.6,
+      18.8,
+      38.9
+     ],
+     "busy": 0.016
+    },
+    {
+     "at": [
+      57.8,
+      9.7
+     ],
+     "box": [
+      50.0,
+      5.6,
+      65.6,
+      13.9
+     ],
+     "busy": 0.017
+    },
+    {
+     "at": [
+      23.4,
+      20.8
+     ],
+     "box": [
+      15.6,
+      16.7,
+      31.2,
+      25.0
+     ],
+     "busy": 0.017
+    }
+   ],
+   "mark": [
+    {
+     "at": [
+      8.6,
+      37.5
+     ],
+     "box": [
+      4.7,
+      33.3,
+      12.5,
+      41.7
+     ],
+     "busy": 0.013
+    },
+    {
+     "at": [
+      66.4,
+      18.1
+     ],
+     "box": [
+      62.5,
+      13.9,
+      70.3,
+      22.2
+     ],
+     "busy": 0.015
+    },
+    {
+     "at": [
+      74.2,
+      18.1
+     ],
+     "box": [
+      70.3,
+      13.9,
+      78.1,
+      22.2
+     ],
+     "busy": 0.016
+    },
+    {
+     "at": [
+      50.8,
+      12.5
+     ],
+     "box": [
+      46.9,
+      8.3,
+      54.7,
+      16.7
+     ],
+     "busy": 0.016
+    }
+   ]
+  },
+  "at": {
+   "Kisaan": [
+    10,
+    66
+   ],
+   "patri (baayein)": [
+    21,
+    68.6
+   ],
+   "Gend": [
+    48.6,
+    61.2
+   ],
+   "dibbe ke andar gend aage": [
+    66,
+    61
+   ],
+   "Train": [
+    90,
+    53
+   ],
+   "patri (daayein)": [
+    92,
+    68.6
+   ],
+   "Velocity ka teer": [
+    50,
+    25
+   ]
+  },
+  "parts": [
+   {
+    "id": "gend",
+    "name": "Gend",
+    "seen": "front",
+    "looks": "a yellow-green tennis ball on the cut coach's floor",
+    "box": [
+     47.6,
+     59.6,
+     49.7,
+     62.9
+    ],
+    "inside": [
+     [
+      48.6,
+      61.2
+     ]
+    ],
+    "outside": [
+     [
+      46.4,
+      61.6
+     ],
+     [
+      51,
+      61.6
+     ],
+     [
+      48.6,
+      64.2
+     ],
+     [
+      48.6,
+      58.2
+     ]
+    ]
+   },
+   {
+    "id": "train",
+    "name": "Train",
+    "seen": "side",
+    "looks": "the red passenger train with a cream band: its cut-open last coach (boy and seats inside) and the coach in front",
+    "box": [
+     27.6,
+     37.6,
+     100,
+     69.6
+    ],
+    "inside": [
+     [
+      30,
+      47
+     ],
+     [
+      36,
+      55
+     ],
+     [
+      60,
+      42
+     ],
+     [
+      60,
+      54
+     ],
+     [
+      75,
+      50
+     ],
+     [
+      90,
+      52
+     ],
+     [
+      70,
+      66
+     ],
+     [
+      99,
+      45
+     ]
+    ],
+    "outside": [
+     [
+      48.6,
+      61.2
+     ],
+     [
+      20,
+      50
+     ],
+     [
+      50,
+      30
+     ],
+     [
+      85,
+      34
+     ],
+     [
+      50,
+      72
+     ],
+     [
+      24,
+      64
+     ]
+    ]
+   }
+  ],
+  "type": "cutaway",
+  "areas": {
+   "Kisaan": {
+    "poly": [
+     [
+      10.0,
+      56.1
+     ],
+     [
+      12.3,
+      58.9
+     ],
+     [
+      13.8,
+      68.1
+     ],
+     [
+      14.5,
+      75.6
+     ],
+     [
+      10.8,
+      83.1
+     ],
+     [
+      5.6,
+      83.3
+     ],
+     [
+      4.8,
+      68.6
+     ],
+     [
+      5.2,
+      61.4
+     ],
+     [
+      5.6,
+      59.4
+     ],
+     [
+      8.1,
+      56.1
+     ]
+    ],
+    "box": [
+     4.8,
+     56.1,
+     14.5,
+     83.3
+    ],
+    "share": 2.0,
+    "by": "sam"
+   },
+   "patri (baayein)": {
+    "poly": [
+     [
+      13.9,
+      68.1
+     ],
+     [
+      14.4,
+      70.0
+     ],
+     [
+      18.9,
+      70.3
+     ],
+     [
+      46.6,
+      70.0
+     ],
+     [
+      47.7,
+      72.5
+     ],
+     [
+      48.8,
+      70.0
+     ],
+     [
+      99.8,
+      71.4
+     ],
+     [
+      98.9,
+      69.7
+     ],
+     [
+      32.5,
+      70.0
+     ],
+     [
+      31.2,
+      68.1
+     ]
+    ],
+    "box": [
+     13.9,
+     68.1,
+     99.8,
+     72.5
+    ],
+    "share": 0.5,
+    "by": "grow"
+   },
+   "dibbe ke andar gend aage": {
+    "poly": [
+     [
+      33.3,
+      41.9
+     ],
+     [
+      34.1,
+      51.1
+     ],
+     [
+      33.1,
+      62.8
+     ],
+     [
+      47.3,
+      61.4
+     ],
+     [
+      48.4,
+      58.9
+     ],
+     [
+      49.7,
+      61.4
+     ],
+     [
+      77.5,
+      61.9
+     ],
+     [
+      77.2,
+      53.3
+     ],
+     [
+      75.9,
+      60.6
+     ],
+     [
+      75.2,
+      59.7
+     ],
+     [
+      75.2,
+      54.2
+     ],
+     [
+      72.2,
+      53.6
+     ],
+     [
+      65.0,
+      54.7
+     ],
+     [
+      37.7,
+      53.9
+     ],
+     [
+      38.3,
+      58.1
+     ],
+     [
+      34.8,
+      58.3
+     ],
+     [
+      33.8,
+      54.2
+     ],
+     [
+      35.2,
+      52.5
+     ],
+     [
+      34.5,
+      50.8
+     ],
+     [
+      35.8,
+      50.3
+     ],
+     [
+      35.9,
+      45.8
+     ],
+     [
+      35.2,
+      47.5
+     ],
+     [
+      34.2,
+      46.7
+     ]
+    ],
+    "box": [
+     33.1,
+     41.9,
+     77.5,
+     62.8
+    ],
+    "share": 2.4,
+    "by": "grow"
+   },
+   "Train": {
+    "poly": [
+     [
+      92.3,
+      49.4
+     ],
+     [
+      92.5,
+      50.0
+     ],
+     [
+      92.5,
+      54.2
+     ],
+     [
+      89.1,
+      54.2
+     ],
+     [
+      88.9,
+      50.6
+     ],
+     [
+      89.1,
+      49.4
+     ],
+     [
+      89.2,
+      49.2
+     ],
+     [
+      92.0,
+      49.2
+     ]
+    ],
+    "box": [
+     88.9,
+     49.2,
+     92.5,
+     54.2
+    ],
+    "share": 0.2,
+    "by": "sam"
+   },
+   "Velocity ka teer": {
+    "poly": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      50.8
+     ],
+     [
+      10.2,
+      46.9
+     ],
+     [
+      12.0,
+      54.2
+     ],
+     [
+      19.1,
+      56.7
+     ],
+     [
+      21.7,
+      51.4
+     ],
+     [
+      28.3,
+      53.6
+     ],
+     [
+      28.6,
+      43.1
+     ],
+     [
+      30.6,
+      37.8
+     ],
+     [
+      99.8,
+      38.3
+     ],
+     [
+      99.8,
+      0.0
+     ]
+    ],
+    "box": [
+     0.0,
+     0.0,
+     99.8,
+     56.7
+    ],
+    "share": 42.4,
+    "by": "grow"
+   }
+  },
+  "areas_v": 5
+ },
+ "source": {
+  "faces": "aankh",
+  "clear": "aankh",
+  "at": "ai-place",
+  "parts": "ai-place",
+  "type": "ai-place",
+  "areas": "aankh"
+ },
+ "used_in": [],
+ "verdicts": [],
+ "file": "pictures/khet.jpg"
+}

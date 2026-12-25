@@ -1,0 +1,537 @@
+{
+ "schema": "bie.picture-card/1",
+ "id": "c2b85a41eead117ae73f89c5dc7de625ff7310f2",
+ "picture": "dibba",
+ "world": "Train ke andar",
+ "size": [
+  1672,
+  941
+ ],
+ "prompt": "16:9 real photograph, natural colours, documentary quality, everything sharp, soft morning daylight from the left. The inside of an Indian Railways passenger coach seen from the side, as if its near side wall were removed: the camera level with the seats, looking straight at the far side wall. The coach's front end is at the right. The far wall has two wide windows (x 18 to 46 and x 54 to 80, y 12 to 42) showing green fields, a few trees and electric poles outside. Along the far wall at the left (x 4 to 30, y 44 to 64) a long padded bench seat; on its right end sits a boy of about 11 in a plain yellow t-shirt (x 18 to 32, y 26 to 66), leaning forward to the right, his right hand low near the floor just behind a bright yellow-green tennis ball, as if he has just rolled it forward. The ball rests on the clean plain grey floor. The floor (y 68 to 82) runs clear and empty from the ball to the coach's front end. At the right (x 88 to 98, y 8 to 84) the coach's front end: a plain partition wall with a closed sliding door. Between the windows and the floor the far wall's lower panel is plain (x 36 to 86, y 44 to 66). Below y 84 only plain floor. Where things are, in percent of the picture (x from the left, y from the top), each clearly apart and in view: bacche ki seat (the empty part of the bench) at x 12 y 56; Baccha (aap) (the boy) at x 25 y 44; Gend (the ball) at x 36 y 75; Velocity ka teer (the plain wall panel above the floor) at x 58 y 58; dibbe ka aagla sira (the floor just before the front end) at x 84 y 75. No other people. No text, no letters, no numbers, no logos, no signs anywhere, no captions, no watermark.",
+ "naksha": {
+  "people": [
+   {
+    "face": [
+     25.9,
+     45.2
+    ],
+    "box": [
+     24.1,
+     41.3,
+     27.7,
+     49.1
+    ],
+    "mouth": [
+     26.2,
+     47.9
+    ],
+    "voice": "",
+    "score": 0.9,
+    "seen": "aankh"
+   }
+  ],
+  "clear": {
+   "big": [
+    {
+     "at": [
+      53.1,
+      58.3
+     ],
+     "box": [
+      35.9,
+      52.8,
+      70.3,
+      63.9
+     ],
+     "busy": 0.031
+    },
+    {
+     "at": [
+      53.1,
+      72.2
+     ],
+     "box": [
+      35.9,
+      66.7,
+      70.3,
+      77.8
+     ],
+     "busy": 0.389
+    },
+    {
+     "at": [
+      20.3,
+      11.1
+     ],
+     "box": [
+      3.1,
+      5.6,
+      37.5,
+      16.7
+     ],
+     "busy": 0.513
+    },
+    {
+     "at": [
+      71.9,
+      8.3
+     ],
+     "box": [
+      54.7,
+      2.8,
+      89.1,
+      13.9
+     ],
+     "busy": 0.529
+    }
+   ],
+   "label": [
+    {
+     "at": [
+      51.6,
+      56.9
+     ],
+     "box": [
+      43.8,
+      52.8,
+      59.4,
+      61.1
+     ],
+     "busy": 0.028
+    },
+    {
+     "at": [
+      70.3,
+      56.9
+     ],
+     "box": [
+      62.5,
+      52.8,
+      78.1,
+      61.1
+     ],
+     "busy": 0.03
+    },
+    {
+     "at": [
+      43.8,
+      65.3
+     ],
+     "box": [
+      35.9,
+      61.1,
+      51.6,
+      69.4
+     ],
+     "busy": 0.032
+    },
+    {
+     "at": [
+      64.1,
+      65.3
+     ],
+     "box": [
+      56.2,
+      61.1,
+      71.9,
+      69.4
+     ],
+     "busy": 0.035
+    }
+   ],
+   "mark": [
+    {
+     "at": [
+      55.5,
+      56.9
+     ],
+     "box": [
+      51.6,
+      52.8,
+      59.4,
+      61.1
+     ],
+     "busy": 0.026
+    },
+    {
+     "at": [
+      41.4,
+      56.9
+     ],
+     "box": [
+      37.5,
+      52.8,
+      45.3,
+      61.1
+     ],
+     "busy": 0.028
+    },
+    {
+     "at": [
+      74.2,
+      56.9
+     ],
+     "box": [
+      70.3,
+      52.8,
+      78.1,
+      61.1
+     ],
+     "busy": 0.028
+    },
+    {
+     "at": [
+      46.1,
+      65.3
+     ],
+     "box": [
+      42.2,
+      61.1,
+      50.0,
+      69.4
+     ],
+     "busy": 0.031
+    }
+   ]
+  },
+  "at": {
+   "Baccha (aap)": [
+    19,
+    52
+   ],
+   "bacche ki seat": [
+    8,
+    62
+   ],
+   "dibbe ka aagla sira": [
+    84,
+    81
+   ],
+   "Gend": [
+    34.3,
+    84.3
+   ],
+   "Velocity ka teer": [
+    58,
+    56
+   ]
+  },
+  "parts": [
+   {
+    "id": "gend",
+    "name": "Gend",
+    "seen": "front",
+    "looks": "a yellow-green tennis ball on the coach floor",
+    "box": [
+     32.8,
+     81.9,
+     35.8,
+     86.8
+    ],
+    "inside": [
+     [
+      34.3,
+      84.3
+     ]
+    ],
+    "outside": [
+     [
+      31.4,
+      84.5
+     ],
+     [
+      37.2,
+      84.5
+     ],
+     [
+      34.3,
+      88.6
+     ],
+     [
+      34.3,
+      80.2
+     ],
+     [
+      29,
+      80
+     ]
+    ]
+   }
+  ],
+  "type": "photo",
+  "areas": {
+   "Baccha (aap)": {
+    "poly": [
+     [
+      24.2,
+      48.3
+     ],
+     [
+      23.9,
+      47.8
+     ],
+     [
+      23.4,
+      47.8
+     ],
+     [
+      22.5,
+      48.9
+     ],
+     [
+      21.9,
+      48.1
+     ],
+     [
+      21.4,
+      45.0
+     ],
+     [
+      21.4,
+      42.8
+     ],
+     [
+      20.2,
+      43.1
+     ],
+     [
+      16.6,
+      45.8
+     ],
+     [
+      15.0,
+      47.8
+     ],
+     [
+      12.5,
+      52.8
+     ],
+     [
+      11.2,
+      57.5
+     ],
+     [
+      11.2,
+      60.0
+     ],
+     [
+      11.6,
+      61.4
+     ],
+     [
+      12.3,
+      61.1
+     ],
+     [
+      13.6,
+      59.2
+     ],
+     [
+      15.6,
+      57.2
+     ],
+     [
+      18.6,
+      56.7
+     ],
+     [
+      20.3,
+      57.5
+     ],
+     [
+      22.0,
+      57.5
+     ],
+     [
+      22.0,
+      53.1
+     ],
+     [
+      22.7,
+      52.2
+     ],
+     [
+      23.6,
+      52.2
+     ],
+     [
+      24.2,
+      51.7
+     ]
+    ],
+    "box": [
+     11.2,
+     42.8,
+     24.2,
+     61.4
+    ],
+    "share": 1.3,
+    "by": "sam"
+   },
+   "bacche ki seat": {
+    "poly": [
+     [
+      18.3,
+      64.7
+     ],
+     [
+      18.8,
+      66.1
+     ],
+     [
+      16.1,
+      71.7
+     ],
+     [
+      0.0,
+      98.9
+     ],
+     [
+      0.0,
+      67.8
+     ],
+     [
+      6.6,
+      61.7
+     ],
+     [
+      10.2,
+      60.3
+     ]
+    ],
+    "box": [
+     0.0,
+     60.3,
+     18.8,
+     98.9
+    ],
+    "share": 3.7,
+    "by": "sam"
+   },
+   "dibbe ka aagla sira": {
+    "poly": [
+     [
+      0.0,
+      99.4
+     ],
+     [
+      99.8,
+      99.7
+     ],
+     [
+      82.3,
+      78.1
+     ],
+     [
+      30.9,
+      77.8
+     ],
+     [
+      31.2,
+      81.7
+     ],
+     [
+      29.5,
+      83.6
+     ],
+     [
+      27.2,
+      80.6
+     ],
+     [
+      24.1,
+      85.3
+     ],
+     [
+      20.8,
+      85.8
+     ],
+     [
+      14.7,
+      82.8
+     ],
+     [
+      13.9,
+      76.4
+     ],
+     [
+      9.5,
+      83.9
+     ],
+     [
+      9.5,
+      95.6
+     ],
+     [
+      6.6,
+      95.6
+     ],
+     [
+      7.2,
+      87.5
+     ]
+    ],
+    "box": [
+     0.0,
+     76.4,
+     99.8,
+     99.7
+    ],
+    "share": 17.7,
+    "by": "sam"
+   },
+   "Velocity ka teer": {
+    "poly": [
+     [
+      81.4,
+      48.1
+     ],
+     [
+      81.1,
+      72.2
+     ],
+     [
+      80.2,
+      72.8
+     ],
+     [
+      33.6,
+      72.2
+     ],
+     [
+      33.8,
+      46.4
+     ],
+     [
+      69.4,
+      45.6
+     ],
+     [
+      78.8,
+      46.4
+     ]
+    ],
+    "box": [
+     33.6,
+     45.6,
+     81.4,
+     72.8
+    ],
+    "share": 12.4,
+    "by": "sam"
+   }
+  },
+  "areas_v": 5
+ },
+ "source": {
+  "faces": "aankh",
+  "clear": "aankh",
+  "at": "ai-place",
+  "parts": "ai-place",
+  "type": "ai-place",
+  "areas": "aankh"
+ },
+ "used_in": [],
+ "verdicts": [],
+ "file": "pictures/dibba.jpg"
+}

@@ -1,0 +1,741 @@
+{
+ "schema": "bie.picture-card/1",
+ "id": "ebab9570949a4d1a9c5c2f211b1789279da8e501",
+ "picture": "station",
+ "world": "Station par do trainein",
+ "size": [
+  1672,
+  941
+ ],
+ "prompt": "16:9 wide real photograph, natural colours, documentary quality, everything sharp, soft morning daylight from the left. An Indian railway station seen from a raised viewpoint above the platform, looking down at about 45 degrees across two trains standing side by side on two adjacent tracks, with NO platform and nothing else between the two trains. Bottom band (y 70 to 86): the empty station platform, plain grey concrete floor with a painted yellow edge strip along its top edge at y 70, two plain iron pillars and one empty bench; below y 86 only plain platform floor. Middle band (y 42 to 70): along the platform a long Indian Railways passenger train painted red with a cream band, standing still, running across the whole width from the left edge to the right edge. One coach of it in the middle (x 36 to 70) is shown as a clean photoreal cutaway: its roof and the upper half of its platform-side wall are removed, so we look down into it: rows of seats, a clean floor, and alone at the far-side window (the window that faces the other train) a boy of about 11 in a plain yellow t-shirt sits still on the seat, his head turned towards that window. That window, large and open, with a grey metal frame and two thin bars, has the other train right outside it. Top band (y 12 to 40): on the next track, close beyond the red train, a long Indian suburban electric train painted yellow with a maroon band, its driver's cab at the left end at x 4, its last car ending at x 90, so clear empty track and sky show from x 90 to the right edge. A pale clear morning sky above y 12. Where things are, in percent of the picture (x from the left, y from the top), each clearly apart and in view: Doosri train (the yellow train) at x 22 y 26; khidki ka frame mein bagal wali train aage (the yellow train's side just beyond the boy's window) at x 60 y 28; peeche (the yellow train's side further towards the left) at x 30 y 26; Naap ki lakeer (the yellow train's side just left of the window) at x 44 y 34; Khidki (the boy's window) at x 56 y 43; sirf yahi dikhta (the plain inside wall right of that window) at x 68 y 46; Baccha (aap) (the boy) at x 52 y 52; apni train chal padi? (empty seats left of the boy's head, clear for a thought bubble) at x 40 y 52; Train (a red coach left of the cutaway) at x 16 y 56; Platform at x 24 y 78. The whole yellow train is in view on its own track with clear sky above it. No other people anywhere, no animals, nothing moving. No text, no letters, no numbers, no logos, no signs, no station name boards anywhere, no captions, no watermark.",
+ "naksha": {
+  "people": [],
+  "clear": {
+   "big": [
+    {
+     "at": [
+      71.9,
+      11.1
+     ],
+     "box": [
+      54.7,
+      5.6,
+      89.1,
+      16.7
+     ],
+     "busy": 0.027
+    },
+    {
+     "at": [
+      37.5,
+      8.3
+     ],
+     "box": [
+      20.3,
+      2.8,
+      54.7,
+      13.9
+     ],
+     "busy": 0.068
+    },
+    {
+     "at": [
+      71.9,
+      50.0
+     ],
+     "box": [
+      54.7,
+      44.4,
+      89.1,
+      55.6
+     ],
+     "busy": 0.769
+    },
+    {
+     "at": [
+      18.8,
+      47.2
+     ],
+     "box": [
+      1.6,
+      41.7,
+      35.9,
+      52.8
+     ],
+     "busy": 0.871
+    }
+   ],
+   "label": [
+    {
+     "at": [
+      81.2,
+      9.7
+     ],
+     "box": [
+      73.4,
+      5.6,
+      89.1,
+      13.9
+     ],
+     "busy": 0.025
+    },
+    {
+     "at": [
+      31.2,
+      12.5
+     ],
+     "box": [
+      23.4,
+      8.3,
+      39.1,
+      16.7
+     ],
+     "busy": 0.025
+    },
+    {
+     "at": [
+      59.4,
+      9.7
+     ],
+     "box": [
+      51.6,
+      5.6,
+      67.2,
+      13.9
+     ],
+     "busy": 0.027
+    },
+    {
+     "at": [
+      10.9,
+      9.7
+     ],
+     "box": [
+      3.1,
+      5.6,
+      18.8,
+      13.9
+     ],
+     "busy": 0.053
+    }
+   ],
+   "mark": [
+    {
+     "at": [
+      28.9,
+      12.5
+     ],
+     "box": [
+      25.0,
+      8.3,
+      32.8,
+      16.7
+     ],
+     "busy": 0.024
+    },
+    {
+     "at": [
+      82.0,
+      9.7
+     ],
+     "box": [
+      78.1,
+      5.6,
+      85.9,
+      13.9
+     ],
+     "busy": 0.025
+    },
+    {
+     "at": [
+      72.7,
+      12.5
+     ],
+     "box": [
+      68.8,
+      8.3,
+      76.6,
+      16.7
+     ],
+     "busy": 0.025
+    },
+    {
+     "at": [
+      36.7,
+      12.5
+     ],
+     "box": [
+      32.8,
+      8.3,
+      40.6,
+      16.7
+     ],
+     "busy": 0.026
+    }
+   ]
+  },
+  "at": {
+   "Doosri train": [
+    46,
+    29
+   ],
+   "khidki ka frame mein bagal wali train aage": [
+    58,
+    29
+   ],
+   "peeche": [
+    31,
+    29
+   ],
+   "Naap ki lakeer": [
+    40,
+    33
+   ],
+   "Khidki": [
+    57,
+    51
+   ],
+   "sirf yahi dikhta": [
+    57,
+    43
+   ],
+   "Baccha (aap)": [
+    53,
+    58
+   ],
+   "apni train chal padi?": [
+    69,
+    49
+   ],
+   "Train": [
+    10,
+    56
+   ],
+   "Platform": [
+    25,
+    81
+   ]
+  },
+  "parts": [
+   {
+    "id": "doosri-train",
+    "name": "Doosri train",
+    "seen": "side",
+    "looks": "the yellow suburban electric train with a maroon band on the far track, above the red coach's roof",
+    "box": [
+     6,
+     15.5,
+     89,
+     38
+    ],
+    "inside": [
+     [
+      12,
+      30
+     ],
+     [
+      25,
+      29
+     ],
+     [
+      47,
+      29
+     ],
+     [
+      70,
+      29
+     ],
+     [
+      86,
+      29
+     ],
+     [
+      20,
+      19
+     ]
+    ],
+    "outside": [
+     [
+      50,
+      10
+     ],
+     [
+      50,
+      41
+     ],
+     [
+      57,
+      51
+     ],
+     [
+      43,
+      50
+     ],
+     [
+      29,
+      50
+     ],
+     [
+      92,
+      30
+     ],
+     [
+      3,
+      30
+     ],
+     [
+      48,
+      39.5
+     ]
+    ]
+   }
+  ],
+  "type": "cutaway",
+  "areas": {
+   "Naap ki lakeer": {
+    "poly": [
+     [
+      41.6,
+      32.5
+     ],
+     [
+      41.6,
+      35.0
+     ],
+     [
+      33.4,
+      35.0
+     ],
+     [
+      33.3,
+      34.7
+     ],
+     [
+      33.3,
+      32.8
+     ],
+     [
+      33.4,
+      32.2
+     ],
+     [
+      41.2,
+      32.2
+     ]
+    ],
+    "box": [
+     33.3,
+     32.2,
+     41.6,
+     35.0
+    ],
+    "share": 0.2,
+    "by": "sam"
+   },
+   "sirf yahi dikhta": {
+    "poly": [
+     [
+      0.0,
+      40.8
+     ],
+     [
+      8.3,
+      25.3
+     ],
+     [
+      11.9,
+      23.3
+     ],
+     [
+      87.2,
+      25.0
+     ],
+     [
+      99.8,
+      41.7
+     ],
+     [
+      99.8,
+      77.8
+     ],
+     [
+      0.0,
+      77.8
+     ]
+    ],
+    "box": [
+     0.0,
+     23.3,
+     99.8,
+     77.8
+    ],
+    "share": 43.9,
+    "by": "sam"
+   },
+   "Baccha (aap)": {
+    "poly": [
+     [
+      51.4,
+      59.7
+     ],
+     [
+      51.4,
+      58.9
+     ],
+     [
+      51.4,
+      58.3
+     ],
+     [
+      51.4,
+      57.8
+     ],
+     [
+      51.4,
+      56.9
+     ],
+     [
+      51.4,
+      56.4
+     ],
+     [
+      51.6,
+      56.1
+     ],
+     [
+      51.7,
+      55.6
+     ],
+     [
+      51.9,
+      55.3
+     ],
+     [
+      52.0,
+      55.0
+     ],
+     [
+      52.3,
+      55.0
+     ],
+     [
+      52.5,
+      55.0
+     ],
+     [
+      52.8,
+      55.0
+     ],
+     [
+      53.0,
+      55.0
+     ],
+     [
+      53.3,
+      55.3
+     ],
+     [
+      53.4,
+      55.8
+     ],
+     [
+      53.6,
+      56.1
+     ],
+     [
+      53.8,
+      56.7
+     ],
+     [
+      53.9,
+      57.2
+     ],
+     [
+      54.1,
+      57.8
+     ],
+     [
+      54.2,
+      58.6
+     ],
+     [
+      54.2,
+      59.2
+     ],
+     [
+      54.2,
+      59.7
+     ],
+     [
+      54.2,
+      60.6
+     ],
+     [
+      54.2,
+      61.1
+     ],
+     [
+      54.1,
+      61.7
+     ],
+     [
+      54.1,
+      62.2
+     ],
+     [
+      53.9,
+      62.5
+     ],
+     [
+      53.8,
+      62.8
+     ],
+     [
+      53.6,
+      63.1
+     ],
+     [
+      53.3,
+      63.1
+     ],
+     [
+      53.1,
+      63.3
+     ],
+     [
+      52.8,
+      63.1
+     ],
+     [
+      52.7,
+      63.1
+     ],
+     [
+      52.3,
+      62.8
+     ],
+     [
+      52.2,
+      62.2
+     ],
+     [
+      52.0,
+      61.9
+     ],
+     [
+      51.9,
+      61.4
+     ],
+     [
+      51.7,
+      60.8
+     ],
+     [
+      51.6,
+      60.3
+     ]
+    ],
+    "box": [
+     51.4,
+     55.0,
+     54.2,
+     63.3
+    ],
+    "share": 0.2,
+    "by": "sam"
+   },
+   "apni train chal padi?": {
+    "poly": [
+     [
+      99.8,
+      46.9
+     ],
+     [
+      78.4,
+      42.8
+     ],
+     [
+      99.5,
+      41.1
+     ],
+     [
+      99.2,
+      36.9
+     ],
+     [
+      0.0,
+      38.9
+     ],
+     [
+      22.5,
+      43.6
+     ],
+     [
+      77.7,
+      43.1
+     ],
+     [
+      76.1,
+      50.8
+     ],
+     [
+      70.8,
+      46.7
+     ],
+     [
+      62.3,
+      50.3
+     ],
+     [
+      66.9,
+      63.3
+     ],
+     [
+      73.4,
+      53.3
+     ],
+     [
+      76.9,
+      55.6
+     ],
+     [
+      77.3,
+      68.6
+     ],
+     [
+      22.7,
+      69.4
+     ],
+     [
+      22.2,
+      49.2
+     ],
+     [
+      22.3,
+      70.6
+     ],
+     [
+      78.0,
+      70.6
+     ],
+     [
+      78.8,
+      47.2
+     ]
+    ],
+    "box": [
+     0.0,
+     36.9,
+     99.8,
+     70.6
+    ],
+    "share": 4.8,
+    "by": "grow"
+   },
+   "Train": {
+    "poly": [
+     [
+      12.3,
+      53.1
+     ],
+     [
+      12.7,
+      53.9
+     ],
+     [
+      12.7,
+      59.7
+     ],
+     [
+      12.5,
+      60.0
+     ],
+     [
+      11.7,
+      60.3
+     ],
+     [
+      8.0,
+      60.6
+     ],
+     [
+      7.5,
+      60.0
+     ],
+     [
+      7.2,
+      59.2
+     ],
+     [
+      7.2,
+      54.4
+     ],
+     [
+      7.3,
+      53.6
+     ],
+     [
+      7.7,
+      53.1
+     ],
+     [
+      8.1,
+      52.8
+     ],
+     [
+      12.0,
+      52.8
+     ]
+    ],
+    "box": [
+     7.2,
+     52.8,
+     12.7,
+     60.6
+    ],
+    "share": 0.4,
+    "by": "sam"
+   },
+   "Platform": {
+    "poly": [
+     [
+      99.8,
+      80.6
+     ],
+     [
+      99.8,
+      99.7
+     ],
+     [
+      0.0,
+      99.7
+     ],
+     [
+      0.0,
+      80.6
+     ]
+    ],
+    "box": [
+     0.0,
+     80.6,
+     99.8,
+     99.7
+    ],
+    "share": 17.1,
+    "by": "grow"
+   }
+  },
+  "areas_v": 5
+ },
+ "source": {
+  "faces": "aankh",
+  "clear": "aankh",
+  "at": "ai-place",
+  "parts": "ai-place",
+  "type": "ai-place",
+  "areas": "aankh"
+ },
+ "used_in": [],
+ "verdicts": [],
+ "file": "pictures/station.jpg"
+}

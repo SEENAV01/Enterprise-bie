@@ -1,0 +1,669 @@
+{
+ "schema": "bie.picture-card/1",
+ "id": "07984da82d21370936d7781b2578d500e1d563f4",
+ "picture": "sadak",
+ "world": "Saath chalti gaadiyan",
+ "size": [
+  1672,
+  941
+ ],
+ "prompt": "16:9 real photograph, natural colours, documentary quality, everything sharp, no motion blur, soft morning daylight from the left. A drone photograph looking straight down at a straight two-lane highway in India that runs perfectly level across the whole picture from the left edge to the right edge, both lanes carrying traffic to the right. The road, dark grey asphalt, fills y 24 to 64, with a dashed white line between its two lanes at y 44 and solid white edge lines at y 25 and y 63. In the upper lane, ahead, a blue hatchback car seen from directly above (x 50 to 64, y 28 to 41), its front to the right. In the lower lane, behind, a grey sedan car seen from directly above (x 13 to 29, y 47 to 61), its front to the right. Nothing else on the road: the rest of both lanes is clear and empty. Above the road (y 0 to 24) a plain strip of short dry grass verge; below it (y 64 to 100) a plain strip of short green grass verge. Where things are, in percent of the picture (x from the left, y from the top), each clearly apart and in view: Do gaadiyan (the two cars, between them) at x 39 y 44; dono lane par peeche (the grey car) at x 21 y 54; Vajan ka nishaan (the blue car's roof) at x 57 y 34; paas (the empty lower lane right beside the blue car) at x 57 y 55; baayan lane ki or (zara sa) (just above that, near the dashed line) at x 57 y 48; daayan lane (the lower lane ahead) at x 84 y 55; aage (the upper lane ahead of the blue car) at x 86 y 34; Velocity ka teer (the upper verge above the cars) at x 36 y 16; kam at x 62 y 8, kam wali taraf at x 68 y 17, zyada wali taraf at x 86 y 17 and zyada at x 92 y 8, all on the plain upper verge. No people outside the cars, no other vehicles, no animals. No text, no letters, no numbers, no logos, no number plates, no road signs anywhere, no captions, no watermark.",
+ "naksha": {
+  "people": [],
+  "clear": {
+   "big": [
+    {
+     "at": [
+      20.3,
+      38.9
+     ],
+     "box": [
+      3.1,
+      33.3,
+      37.5,
+      44.4
+     ],
+     "busy": 0.098
+    },
+    {
+     "at": [
+      62.5,
+      63.9
+     ],
+     "box": [
+      45.3,
+      58.3,
+      79.7,
+      69.4
+     ],
+     "busy": 0.101
+    },
+    {
+     "at": [
+      82.8,
+      38.9
+     ],
+     "box": [
+      65.6,
+      33.3,
+      100.0,
+      44.4
+     ],
+     "busy": 0.242
+    },
+    {
+     "at": [
+      21.9,
+      16.7
+     ],
+     "box": [
+      4.7,
+      11.1,
+      39.1,
+      22.2
+     ],
+     "busy": 0.537
+    }
+   ],
+   "label": [
+    {
+     "at": [
+      10.9,
+      40.3
+     ],
+     "box": [
+      3.1,
+      36.1,
+      18.8,
+      44.4
+     ],
+     "busy": 0.086
+    },
+    {
+     "at": [
+      53.1,
+      59.7
+     ],
+     "box": [
+      45.3,
+      55.6,
+      60.9,
+      63.9
+     ],
+     "busy": 0.093
+    },
+    {
+     "at": [
+      89.1,
+      59.7
+     ],
+     "box": [
+      81.2,
+      55.6,
+      96.9,
+      63.9
+     ],
+     "busy": 0.093
+    },
+    {
+     "at": [
+      35.9,
+      40.3
+     ],
+     "box": [
+      28.1,
+      36.1,
+      43.8,
+      44.4
+     ],
+     "busy": 0.093
+    }
+   ],
+   "mark": [
+    {
+     "at": [
+      53.9,
+      59.7
+     ],
+     "box": [
+      50.0,
+      55.6,
+      57.8,
+      63.9
+     ],
+     "busy": 0.082
+    },
+    {
+     "at": [
+      7.0,
+      40.3
+     ],
+     "box": [
+      3.1,
+      36.1,
+      10.9,
+      44.4
+     ],
+     "busy": 0.085
+    },
+    {
+     "at": [
+      14.8,
+      40.3
+     ],
+     "box": [
+      10.9,
+      36.1,
+      18.8,
+      44.4
+     ],
+     "busy": 0.085
+    },
+    {
+     "at": [
+      86.7,
+      59.7
+     ],
+     "box": [
+      82.8,
+      55.6,
+      90.6,
+      63.9
+     ],
+     "busy": 0.089
+    }
+   ]
+  },
+  "at": {
+   "Do gaadiyan": [
+    39,
+    50
+   ],
+   "dono lane par peeche": [
+    21.5,
+    62
+   ],
+   "Vajan ka nishaan": [
+    55,
+    38
+   ],
+   "paas": [
+    57,
+    62
+   ],
+   "baayan lane ki or (zara sa)": [
+    57,
+    55
+   ],
+   "daayan lane": [
+    84,
+    62
+   ],
+   "aage": [
+    86,
+    39
+   ],
+   "Velocity ka teer": [
+    36,
+    14
+   ],
+   "kam": [
+    62,
+    7
+   ],
+   "kam wali taraf": [
+    68,
+    16
+   ],
+   "zyada wali taraf": [
+    86,
+    16
+   ],
+   "zyada": [
+    92,
+    7
+   ]
+  },
+  "parts": [
+   {
+    "id": "do-gaadiyan",
+    "name": "Do gaadiyan",
+    "seen": "",
+    "looks": "the grey sedan seen from above with its shadow (the car that closes in and touches; the blue car stays in the plate)",
+    "box": [
+     12,
+     53.5,
+     34.5,
+     72.5
+    ],
+    "inside": [
+     [
+      21,
+      62
+     ],
+     [
+      27,
+      62
+     ],
+     [
+      16,
+      62
+     ],
+     [
+      33,
+      67
+     ]
+    ],
+    "outside": [
+     [
+      21,
+      50
+     ],
+     [
+      21,
+      75.5
+     ],
+     [
+      9,
+      62
+     ],
+     [
+      38,
+      62
+     ],
+     [
+      57,
+      39
+     ]
+    ]
+   }
+  ],
+  "type": "photo",
+  "areas": {
+   "dono lane par peeche": {
+    "poly": [
+     [
+      22.7,
+      57.5
+     ],
+     [
+      23.0,
+      60.8
+     ],
+     [
+      23.0,
+      63.1
+     ],
+     [
+      22.8,
+      65.6
+     ],
+     [
+      22.5,
+      66.4
+     ],
+     [
+      17.0,
+      66.1
+     ],
+     [
+      16.9,
+      65.8
+     ],
+     [
+      16.7,
+      64.7
+     ],
+     [
+      16.7,
+      59.7
+     ],
+     [
+      17.0,
+      57.5
+     ],
+     [
+      22.5,
+      57.2
+     ]
+    ],
+    "box": [
+     16.7,
+     57.2,
+     23.0,
+     66.4
+    ],
+    "share": 0.5,
+    "by": "sam"
+   },
+   "Vajan ka nishaan": {
+    "poly": [
+     [
+      57.8,
+      34.4
+     ],
+     [
+      58.0,
+      35.3
+     ],
+     [
+      58.0,
+      39.7
+     ],
+     [
+      57.8,
+      41.4
+     ],
+     [
+      57.7,
+      41.7
+     ],
+     [
+      51.7,
+      41.7
+     ],
+     [
+      51.6,
+      41.4
+     ],
+     [
+      51.4,
+      39.7
+     ],
+     [
+      52.5,
+      34.7
+     ],
+     [
+      53.0,
+      34.4
+     ],
+     [
+      55.2,
+      34.2
+     ],
+     [
+      56.9,
+      34.2
+     ]
+    ],
+    "box": [
+     51.4,
+     34.2,
+     58.0,
+     41.7
+    ],
+    "share": 0.4,
+    "by": "grow"
+   },
+   "paas": {
+    "poly": [
+     [
+      99.8,
+      29.4
+     ],
+     [
+      99.8,
+      73.1
+     ],
+     [
+      0.0,
+      72.8
+     ],
+     [
+      0.0,
+      29.4
+     ]
+    ],
+    "box": [
+     0.0,
+     29.4,
+     99.8,
+     73.1
+    ],
+    "share": 38.1,
+    "by": "grow"
+   },
+   "baayan lane ki or (zara sa)": {
+    "poly": [
+     [
+      99.8,
+      29.4
+     ],
+     [
+      99.8,
+      73.1
+     ],
+     [
+      0.0,
+      72.8
+     ],
+     [
+      0.0,
+      29.4
+     ]
+    ],
+    "box": [
+     0.0,
+     29.4,
+     99.8,
+     73.1
+    ],
+    "share": 38.1,
+    "by": "grow"
+   },
+   "daayan lane": {
+    "poly": [
+     [
+      99.8,
+      29.4
+     ],
+     [
+      99.8,
+      73.1
+     ],
+     [
+      0.0,
+      72.8
+     ],
+     [
+      0.0,
+      29.4
+     ]
+    ],
+    "box": [
+     0.0,
+     29.4,
+     99.8,
+     73.1
+    ],
+    "share": 38.1,
+    "by": "grow"
+   },
+   "aage": {
+    "poly": [
+     [
+      99.8,
+      29.4
+     ],
+     [
+      99.8,
+      73.1
+     ],
+     [
+      0.0,
+      72.8
+     ],
+     [
+      0.0,
+      29.4
+     ]
+    ],
+    "box": [
+     0.0,
+     29.4,
+     99.8,
+     73.1
+    ],
+    "share": 38.2,
+    "by": "grow"
+   },
+   "Velocity ka teer": {
+    "poly": [
+     [
+      99.8,
+      0.0
+     ],
+     [
+      99.8,
+      27.2
+     ],
+     [
+      0.0,
+      26.9
+     ],
+     [
+      0.0,
+      0.0
+     ]
+    ],
+    "box": [
+     0.0,
+     0.0,
+     99.8,
+     27.2
+    ],
+    "share": 25.6,
+    "by": "grow"
+   },
+   "kam": {
+    "poly": [
+     [
+      99.8,
+      0.0
+     ],
+     [
+      99.8,
+      26.7
+     ],
+     [
+      0.0,
+      26.1
+     ],
+     [
+      0.0,
+      0.0
+     ]
+    ],
+    "box": [
+     0.0,
+     0.0,
+     99.8,
+     26.7
+    ],
+    "share": 26.2,
+    "by": "grow"
+   },
+   "kam wali taraf": {
+    "poly": [
+     [
+      99.8,
+      0.0
+     ],
+     [
+      99.8,
+      26.9
+     ],
+     [
+      0.0,
+      26.7
+     ],
+     [
+      0.0,
+      0.0
+     ]
+    ],
+    "box": [
+     0.0,
+     0.0,
+     99.8,
+     26.9
+    ],
+    "share": 26.0,
+    "by": "grow"
+   },
+   "zyada wali taraf": {
+    "poly": [
+     [
+      99.8,
+      0.0
+     ],
+     [
+      99.8,
+      26.7
+     ],
+     [
+      0.0,
+      25.3
+     ],
+     [
+      0.0,
+      0.0
+     ]
+    ],
+    "box": [
+     0.0,
+     0.0,
+     99.8,
+     26.7
+    ],
+    "share": 24.5,
+    "by": "grow"
+   },
+   "zyada": {
+    "poly": [
+     [
+      99.8,
+      0.0
+     ],
+     [
+      99.8,
+      26.9
+     ],
+     [
+      1.6,
+      26.7
+     ],
+     [
+      0.0,
+      23.9
+     ],
+     [
+      0.0,
+      0.0
+     ]
+    ],
+    "box": [
+     0.0,
+     0.0,
+     99.8,
+     26.9
+    ],
+    "share": 23.6,
+    "by": "grow"
+   }
+  },
+  "areas_v": 5
+ },
+ "source": {
+  "faces": "aankh",
+  "clear": "aankh",
+  "at": "ai-place",
+  "parts": "ai-place",
+  "type": "ai-place",
+  "areas": "aankh"
+ },
+ "used_in": [],
+ "verdicts": [],
+ "file": "pictures/sadak.jpg"
+}

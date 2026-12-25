@@ -1,0 +1,438 @@
+{
+ "schema": "bie.picture-card/1",
+ "id": "eb544db6a35799b8a065b43f8fa89e80901b7e1f",
+ "picture": "naksha",
+ "world": "Chapter ka naksha",
+ "size": [
+  1672,
+  941
+ ],
+ "prompt": "16:9 real photograph, natural colours, documentary quality, everything sharp, soft morning daylight from the left. Looking straight down at a plain light wooden study table. On the left, lying flat, a small glossy photo print with a white border (x 8 to 36, y 30 to 60) of a top view of a straight two-lane road with a blue car ahead in the upper lane and a grey car behind in the lower lane. On the right, lying flat, a thick closed textbook with a plain dark-blue cover with no writing (x 56 to 92, y 26 to 76); three paper tab markers stick up out of its top edge, a blue one at x 62, a green one at x 74 and a magenta one at x 86 (each y 18 to 26). The table between the print and the book (x 38 to 54) is clear and empty, and nothing else is on the table; the bottom 20 % is plain table. Where things are, in percent of the picture (x from the left, y from the top), each clearly apart and in view: Saath chalti gaadiyan (the print) at x 22 y 45; Force ka teer (the clear table between print and book) at x 46 y 46; Chapter ke nishaan (the three tabs) at x 74 y 22; Chapter 4: force (the plain cover below the magenta tab) at x 80 y 48. No people, no hands. No text, no letters, no numbers, no logos, no titles on the book anywhere, no captions, no watermark.",
+ "naksha": {
+  "people": [],
+  "clear": {
+   "big": [
+    {
+     "at": [
+      29.7,
+      25.0
+     ],
+     "box": [
+      12.5,
+      19.4,
+      46.9,
+      30.6
+     ],
+     "busy": 0.144
+    },
+    {
+     "at": [
+      46.9,
+      11.1
+     ],
+     "box": [
+      29.7,
+      5.6,
+      64.1,
+      16.7
+     ],
+     "busy": 0.2
+    },
+    {
+     "at": [
+      81.2,
+      33.3
+     ],
+     "box": [
+      64.1,
+      27.8,
+      98.4,
+      38.9
+     ],
+     "busy": 0.232
+    },
+    {
+     "at": [
+      81.2,
+      75.0
+     ],
+     "box": [
+      64.1,
+      69.4,
+      98.4,
+      80.6
+     ],
+     "busy": 0.259
+    }
+   ],
+   "label": [
+    {
+     "at": [
+      79.7,
+      76.4
+     ],
+     "box": [
+      71.9,
+      72.2,
+      87.5,
+      80.6
+     ],
+     "busy": 0.048
+    },
+    {
+     "at": [
+      81.2,
+      45.8
+     ],
+     "box": [
+      73.4,
+      41.7,
+      89.1,
+      50.0
+     ],
+     "busy": 0.051
+    },
+    {
+     "at": [
+      79.7,
+      54.2
+     ],
+     "box": [
+      71.9,
+      50.0,
+      87.5,
+      58.3
+     ],
+     "busy": 0.052
+    },
+    {
+     "at": [
+      81.2,
+      37.5
+     ],
+     "box": [
+      73.4,
+      33.3,
+      89.1,
+      41.7
+     ],
+     "busy": 0.053
+    }
+   ],
+   "mark": [
+    {
+     "at": [
+      85.2,
+      76.4
+     ],
+     "box": [
+      81.2,
+      72.2,
+      89.1,
+      80.6
+     ],
+     "busy": 0.046
+    },
+    {
+     "at": [
+      83.6,
+      31.9
+     ],
+     "box": [
+      79.7,
+      27.8,
+      87.5,
+      36.1
+     ],
+     "busy": 0.048
+    },
+    {
+     "at": [
+      74.2,
+      76.4
+     ],
+     "box": [
+      70.3,
+      72.2,
+      78.1,
+      80.6
+     ],
+     "busy": 0.048
+    },
+    {
+     "at": [
+      85.2,
+      48.6
+     ],
+     "box": [
+      81.2,
+      44.4,
+      89.1,
+      52.8
+     ],
+     "busy": 0.049
+    }
+   ]
+  },
+  "at": {
+   "Saath chalti gaadiyan": [
+    21,
+    54
+   ],
+   "Force ka teer": [
+    47,
+    52
+   ],
+   "Chapter ke nishaan": [
+    75.5,
+    19
+   ],
+   "Chapter 4: force": [
+    78,
+    40
+   ]
+  },
+  "type": "photo",
+  "areas": {
+   "Saath chalti gaadiyan": {
+    "poly": [
+     [
+      35.5,
+      43.1
+     ],
+     [
+      35.6,
+      65.8
+     ],
+     [
+      7.0,
+      65.8
+     ],
+     [
+      7.5,
+      43.1
+     ]
+    ],
+    "box": [
+     7.0,
+     43.1,
+     35.6,
+     65.8
+    ],
+    "share": 5.2,
+    "by": "grow"
+   },
+   "Force ka teer": {
+    "poly": [
+     [
+      0.0,
+      99.7
+     ],
+     [
+      56.9,
+      99.7
+     ],
+     [
+      64.5,
+      95.3
+     ],
+     [
+      57.8,
+      91.7
+     ],
+     [
+      59.8,
+      85.8
+     ],
+     [
+      56.6,
+      76.1
+     ],
+     [
+      60.0,
+      58.9
+     ],
+     [
+      58.3,
+      37.8
+     ],
+     [
+      60.5,
+      23.6
+     ],
+     [
+      64.4,
+      22.2
+     ],
+     [
+      66.9,
+      13.6
+     ],
+     [
+      70.5,
+      13.6
+     ],
+     [
+      73.3,
+      22.2
+     ],
+     [
+      74.2,
+      14.4
+     ],
+     [
+      90.2,
+      10.8
+     ],
+     [
+      84.4,
+      5.0
+     ],
+     [
+      98.8,
+      8.6
+     ],
+     [
+      99.8,
+      5.0
+     ],
+     [
+      75.5,
+      0.0
+     ],
+     [
+      6.2,
+      0.0
+     ],
+     [
+      4.4,
+      5.6
+     ],
+     [
+      0.2,
+      5.3
+     ],
+     [
+      8.0,
+      11.4
+     ],
+     [
+      0.0,
+      20.6
+     ],
+     [
+      0.0,
+      25.6
+     ],
+     [
+      5.5,
+      26.9
+     ],
+     [
+      0.9,
+      29.2
+     ],
+     [
+      6.7,
+      30.3
+     ],
+     [
+      4.2,
+      33.9
+     ],
+     [
+      36.2,
+      34.4
+     ],
+     [
+      36.4,
+      75.3
+     ],
+     [
+      0.0,
+      72.8
+     ]
+    ],
+    "box": [
+     0.0,
+     0.0,
+     99.8,
+     99.7
+    ],
+    "share": 44.3,
+    "by": "grow"
+   },
+   "Chapter ke nishaan": {
+    "poly": [
+     [
+      77.5,
+      15.0
+     ],
+     [
+      77.7,
+      21.7
+     ],
+     [
+      77.5,
+      22.8
+     ],
+     [
+      74.1,
+      22.8
+     ],
+     [
+      74.1,
+      15.0
+     ]
+    ],
+    "box": [
+     74.1,
+     15.0,
+     77.7,
+     22.8
+    ],
+    "share": 0.3,
+    "by": "sam"
+   },
+   "Chapter 4: force": {
+    "poly": [
+     [
+      90.0,
+      23.3
+     ],
+     [
+      91.7,
+      84.2
+     ],
+     [
+      62.0,
+      84.4
+     ],
+     [
+      62.0,
+      23.3
+     ]
+    ],
+    "box": [
+     62.0,
+     23.3,
+     91.7,
+     84.4
+    ],
+    "share": 17.8,
+    "by": "grow"
+   }
+  },
+  "areas_v": 5
+ },
+ "source": {
+  "faces": "aankh",
+  "clear": "aankh",
+  "at": "ai-place",
+  "type": "ai-place",
+  "areas": "aankh"
+ },
+ "used_in": [],
+ "verdicts": [],
+ "file": "pictures/naksha.jpg"
+}

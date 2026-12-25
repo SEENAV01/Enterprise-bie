@@ -1,0 +1,94 @@
+{
+ "gaps": [
+  "world 'Manch: Do trainein, ek hi disha mein': no map",
+  "line 2: the map of 'Manch: Do trainein, ek hi disha mein' has no place 'apni patri par baayein'",
+  "line 2: the map of 'Manch: Do trainein, ek hi disha mein' has no place 'daayein'",
+  "line 2: the map of 'Manch: Do trainein, ek hi disha mein' has no place 'bagal ki patri par baayein'",
+  "line 2: the map of 'Manch: Do trainein, ek hi disha mein' has no place 'daayein'",
+  "line 2: aana-jaana, but none of ['Train', 'Doosri train', 'Velocity ka teer'] is a thing BIE can move",
+  "line 2: teer '100 km/h', but no two ends for it in the map of 'Manch: Do trainein, ek hi disha mein'",
+  "line 3: the map of 'Manch: Do trainein, ek hi disha mein' has no place 'kisaan ka khet ke saamne: dono patriyan par baayein'",
+  "line 3: the map of 'Manch: Do trainein, ek hi disha mein' has no place 'daayein'",
+  "line 3: aana-jaana, but none of ['Kisaan', 'Train', 'Doosri train'] is a thing BIE can move",
+  "line 4: the map of 'Manch: Do trainein, ek hi disha mein' has no place 'khidki ke aage'",
+  "line 4: the map of 'Manch: Do trainein, ek hi disha mein' has no place 'khidki ke peeche (dheere)'",
+  "line 4: aana-jaana, but none of ['Khidki', 'Doosri train'] is a thing BIE can move",
+  "line 5: naapna, but the map gives no two levels to measure between",
+  "line 6: screen words '+': no table says how to show them",
+  "line 9: the map of 'Manch: Do trainein, ek hi disha mein' has no place 'nishaan (0)'",
+  "line 9: the map of 'Manch: Do trainein, ek hi disha mein' has no place 'minus taraf (baayein)'",
+  "line 9: aana-jaana, but none of ['Doosri train', 'Velocity ka teer', 'Number line'] is a thing BIE can move",
+  "line 9: screen words '−': no table says how to show them",
+  "world 'Manch: Ulti disha se aati train': no map",
+  "line 10: the map of 'Manch: Ulti disha se aati train' has no place 'bagal ki patri par daayein'",
+  "line 10: the map of 'Manch: Ulti disha se aati train' has no place 'baayein'",
+  "line 10: aana-jaana, but none of ['Doosri train', 'Train'] is a thing BIE can move",
+  "line 10: label '−80' is not said in the line",
+  "line 10: label '?' is not said in the line",
+  "line 13: teer '−80', but no two ends for it in the map of 'Manch: Ulti disha se aati train'",
+  "line 14: the map of 'Manch: Ulti disha se aati train' has no place 'khidki ke aage'",
+  "line 14: the map of 'Manch: Ulti disha se aati train' has no place 'khidki ke peeche (bahut tez)'",
+  "line 14: aana-jaana, but none of ['Doosri train', 'Khidki', 'Velocity ka teer'] is a thing BIE can move",
+  "line 14: teer '180 km/h', but no two ends for it in the map of 'Manch: Ulti disha se aati train'",
+  "line 15: the map of 'Manch: Ulti disha se aati train' has no place 'khidki ke aage'",
+  "line 15: the map of 'Manch: Ulti disha se aati train' has no place 'khidki ke peeche (pal bhar mein)'",
+  "line 15: aana-jaana, but none of ['Doosri train', 'Khidki'] is a thing BIE can move",
+  "line 17: naapna, but the map gives no two levels to measure between"
+ ],
+ "shots": 8,
+ "lines": 25,
+ "jagah": [
+  "L17: the name 'sirf yahi dikhta' keeps off the picture's parts ([57.0, 43.0] -> [57.0, 46.0])",
+  "L18: the name 'Platform' points inside Platform"
+ ],
+ "manch": [
+  "S1",
+  "S2"
+ ],
+ "raftaar": {
+  "drishya_second": 20.2,
+  "sabse_lamba": 53.0
+ },
+ "missing_voices": 0,
+ "checks": {
+  "problems": [
+   "S1 sentence 2: nothing new on the picture while it is said; give it what the line speaks of (a label, a move, a part's act, a camera turn) or let it name a part already on the picture, which BIE lights",
+   "S1 sentence 3: nothing new on the picture while it is said; give it what the line speaks of (a label, a move, a part's act, a camera turn) or let it name a part already on the picture, which BIE lights",
+   "S1 sentence 4: nothing new on the picture while it is said; give it what the line speaks of (a label, a move, a part's act, a camera turn) or let it name a part already on the picture, which BIE lights",
+   "S1 sentence 5: nothing new on the picture while it is said; give it what the line speaks of (a label, a move, a part's act, a camera turn) or let it name a part already on the picture, which BIE lights",
+   "S1 sentence 6: nothing new on the picture while it is said; give it what the line speaks of (a label, a move, a part's act, a camera turn) or let it name a part already on the picture, which BIE lights",
+   "S1 sentence 7: nothing new on the picture while it is said; give it what the line speaks of (a label, a move, a part's act, a camera turn) or let it name a part already on the picture, which BIE lights",
+   "S1 sentence 8: nothing new on the picture while it is said; give it what the line speaks of (a label, a move, a part's act, a camera turn) or let it name a part already on the picture, which BIE lights",
+   "S1 sentence 9: nothing new on the picture while it is said; give it what the line speaks of (a label, a move, a part's act, a camera turn) or let it name a part already on the picture, which BIE lights",
+   "S2 sentence 2: nothing new on the picture while it is said; give it what the line speaks of (a label, a move, a part's act, a camera turn) or let it name a part already on the picture, which BIE lights",
+   "S2 sentence 3: nothing new on the picture while it is said; give it what the line speaks of (a label, a move, a part's act, a camera turn) or let it name a part already on the picture, which BIE lights",
+   "S2 sentence 4: nothing new on the picture while it is said; give it what the line speaks of (a label, a move, a part's act, a camera turn) or let it name a part already on the picture, which BIE lights",
+   "S2 sentence 5: nothing new on the picture while it is said; give it what the line speaks of (a label, a move, a part's act, a camera turn) or let it name a part already on the picture, which BIE lights",
+   "S2 sentence 6: nothing new on the picture while it is said; give it what the line speaks of (a label, a move, a part's act, a camera turn) or let it name a part already on the picture, which BIE lights",
+   "S1: an aside is an everyday picture, a photo of the analogy's own thing",
+   "S2: an aside is an everyday picture, a photo of the analogy's own thing",
+   "S1: place names what this picture shows in 1 to 4 words (\"Thylakoid\", \"ATP synthase\")",
+   "S2: place names what this picture shows in 1 to 4 words (\"Thylakoid\", \"ATP synthase\")"
+  ],
+  "pictures": [
+   "shot S1: no picture in pictures.json",
+   "shot S2: no picture in pictures.json"
+  ]
+ },
+ "fixes": [
+  "line 16 dekhna: 'khidki ke frame mein sirf bagal wali train dikhe aur sarakne lage; baccha halka jhatka mehsoos kare, soch ka bulbula \"apni train chal padi?\"' -> 'khidki ke frame mein sirf bagal wali peeli train dikhe aur dheere-dheere peeche sarakne lage; baccha seat par chupchaap baitha khidki se dekhta rahe; soch ka bulbula \"apni train chal padi?\"'",
+  "line 16 cheezein: ['Khidki', 'Doosri train', 'Baccha (aap)'] -> ['Khidki', 'Doosri train']",
+  "line 20 cheezein: ['Gend', 'Baccha (aap)', 'Velocity ka teer'] -> ['Gend', 'Velocity ka teer']",
+  "line 21 raasta: 'patri (baayein) → patri (daayein); dibbe ke andar gend aage' -> 'Gend → dibbe ke andar gend aage; patri (baayein) → patri (daayein)'",
+  "line 22 raasta: 'door → paas' -> 'dono lane par peeche → paas'",
+  "line 22 dekhna: 'do gaadiyan ek-doosre ki or badhein; beech ki doori ghat-ti jaaye aur us par teer \"kitni tezi se paas = relative velocity\"' -> 'peeche se daayein lane ki dhoosar gaadi aage chalti neeli gaadi ke paas aaye; dono ke beech ki doori ghat-ti jaaye aur us par teer \"kitni tezi se paas = relative velocity\"'",
+  "line 23 raasta: 'dono lane par peeche → aage; daayan lane → baayan lane ki or (zara sa)' -> 'paas → baayan lane ki or (zara sa)'",
+  "line 23 dekhna: 'do gaadiyan bagal-bagal ek jaisi raftaar se chalein, dono ke hare teer barabar; halke se chhoo jaayein, bas ek chhota sa nishaan' -> 'dono gaadiyan bagal-bagal ek jaisi raftaar se chalein, dono ke hare teer barabar; daayein lane ki gaadi zara sa baayein khiske aur halke se chhoo jaaye, bas ek chhota sa nishaan'"
+ ],
+ "sawaal": {
+  "asked": 17,
+  "passed": 17,
+  "failed": [],
+  "unchecked": 36
+ }
+}
