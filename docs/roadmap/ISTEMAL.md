@@ -2,7 +2,7 @@
 
 Made by `python -B tools/istemal.py` (Navin, 21 December 2026: what BIE has built is worth something only when production uses it). **Ran** means a recorded run's own process called it (each VM studio job writes `ISTEMAL.json`); **reachable** means a stage's code could reach it by imports and file names, which over-counts. Read this before building anything new: reuse what runs, wire in or retire what does not.
 
-Recorded runs: 40 (film, naksha, saancha, script, tags): vm-m1-saancha-1242-brain-studio, vm-ph2b-motion-naksha-brain-studio, vm-ph3-motion-21-fresh-brain-studio, vm-ph3c-motion-21-lean-brain-studio, vm-ph3f-motion-21-fresh-fix-brain-studio, vm-ph4-motion-22-fresh-brain-studio, vm-ph5-motion-24-fresh-brain-studio, vm-ph6a-motion-23-fresh-brain-studio, vm-ph6b-motion-23-perheading-brain-studio, vm-ph6c-motion-23-lean-brain-studio, vm-w10-chhaya-122-brain-studio, vm-w10a-film-122a-brain-studio, vm-w10b-film-122b-brain-studio, vm-w10c-film-122c-brain-studio, vm-w10d-film-122d-brain-studio, vm-w10e-film-122e-brain-studio, vm-w10f-film-122f-brain-studio, vm-w11-chhaya-126-brain-studio, vm-w11a-film-126a-brain-studio, vm-w11b-film-126b-brain-studio ...
+Recorded runs: 41 (film, naksha, saancha, script, tags): vm-m1-saancha-1242-brain-studio, vm-ph2b-motion-naksha-brain-studio, vm-ph3-motion-21-fresh-brain-studio, vm-ph3c-motion-21-lean-brain-studio, vm-ph3f-motion-21-fresh-fix-brain-studio, vm-ph4-motion-22-fresh-brain-studio, vm-ph5-motion-24-fresh-brain-studio, vm-ph6a-motion-23-fresh-brain-studio, vm-ph6b-motion-23-perheading-brain-studio, vm-ph6c-motion-23-lean-brain-studio, vm-ph6f-motion-23-fresh-fix-brain-studio, vm-w10-chhaya-122-brain-studio, vm-w10a-film-122a-brain-studio, vm-w10b-film-122b-brain-studio, vm-w10c-film-122c-brain-studio, vm-w10d-film-122d-brain-studio, vm-w10e-film-122e-brain-studio, vm-w10f-film-122f-brain-studio, vm-w11-chhaya-126-brain-studio, vm-w11a-film-126a-brain-studio ...
 
 - bie/brain (the new brain): 126 files; 123 reachable; 46 ran in a recorded run; functions: 721 of 2472 ran
 - tools: 165 files; 57 reachable; 17 ran in a recorded run; functions: 181 of 1076 ran
@@ -22,6 +22,7 @@ Recorded runs: 40 (film, naksha, saancha, script, tags): vm-m1-saancha-1242-brai
 | vm-ph6a-motion-23-fresh-brain-studio | script | needs_fix |  |
 | vm-ph6b-motion-23-perheading-brain-studio | script | ok |  |
 | vm-ph6c-motion-23-lean-brain-studio | script | needs_fix |  |
+| vm-ph6f-motion-23-fresh-fix-brain-studio | script | needs_fix |  |
 | vm-w10-chhaya-122-brain-studio | tags | ok |  |
 | vm-w10a-film-122a-brain-studio | film | needs_fix | claude: plan 17.04, codex: pictures 6.92, pairs measured 0, claude: place 3.92, codex: pictures again 2.73, claude: place again 1.45, waited for the machine 18, eyes 0.51, code: form 0, build 1 1.28, look 1 1.29, render mp4 8.87, mp4 0.27; review: off |
 | vm-w10b-film-122b-brain-studio | film | needs_fix | waited for the machine 3.16, claude: plan 16.65, codex: pictures 6.23, pairs measured 0.02, claude: place 4.54, codex: pictures again 1.14, claude: place again 0.33, eyes 0.54, code: form 0.01, in-between frames 1 2.5, build 1 1.96, look 1 3.12, render mp4 12.43, mp4 0.57; review: off |
@@ -185,7 +186,7 @@ Built (most with tests). In the runs recorded here no function of theirs was cal
 | `studio_film.py` | 4561 | 106 of 161 | film, script, tags | The film-first course studio, stage 2: one film per approved student question (Navin, 18 November 20 |
 | `studio_marks.py` | 147 | 2 of 10 | film | A symbol's small letters on screen and in the voice (16 December 2026). The book reader (``reading.p |
 | `studio_naksha.py` | 512 | 14 of 15 | film, naksha, script, tags | The chapter's teaching naksha: how the whole chapter is taught, film by film, before any film is wri |
-| `studio_script.py` | 2058 | 48 of 66 | film, script, tags | The chapter's script: the whole chapter taught once, in one teacher's own words, before any video, n |
+| `studio_script.py` | 2068 | 48 of 66 | film, script, tags | The chapter's script: the whole chapter taught once, in one teacher's own words, before any video, n |
 | `studio_voice.py` | 625 | 21 of 34 | film, script, tags | The studio's narrator voice, per language, with BIE's teacher pauses and (when it is set up) Navin's |
 | `taaza.py` | 121 | 1 of 2 | script | Dated facts: what a book states as current that has changed since (books half A, part 4; register R4 |
 | `tathya.py` | 367 | 2 of 3 | script | Facts, claims, qualifiers, history, sensitive words and misconceptions: the book's statements that n |
