@@ -2992,9 +2992,10 @@ def player_data(film: dict, *, images: dict, audio: dict, chapter: str, question
                                          "overlay": bool(made.get("overlay")), "at": made.get("at", 0),
                                          **({"order": [int(i) for i in made["order"]]} if made.get("order") else {})}
             board = sentence.get("board") or {}
-            if board.get("add") or str(board.get("lit") or "").strip():
+            if board.get("add") or str(board.get("lit") or "").strip() or board.get("drop"):
                 sentences[-1]["board"] = {"add": [str(q) for q in board.get("add") or [] if str(q).strip()],
-                                          "lit": str(board.get("lit") or "")}
+                                          "lit": str(board.get("lit") or ""),
+                                          **({"drop": [str(q) for q in board["drop"] if str(q).strip()]} if board.get("drop") else {})}
             block = sentence.get("block") or {}
             if block.get("name"):       # a toolbox block through the bridge, from its word (bie/brain/film_bridge.py)
                 at = said_at([block["on"]], text, sentences[-1]["dur"]) if block.get("on") else None

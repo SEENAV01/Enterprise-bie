@@ -1966,7 +1966,9 @@ let shardN=0;
 // the board: the film's open questions in a corner, through the whole film; the one the line points to glows
 function boardDo(b){let e=$('stage').querySelector('.board');if(!e&&(b.add||[]).length){e=el('div','board');$('stage').appendChild(e);}if(!e)return;e.style.display=(F.shots[si]||{}).aside?'none':'';
   (b.add||[]).forEach(q=>{if(![...e.children].some(c=>MK.raw(c)===q))e.appendChild(el('span','',q));});
-  [...e.children].forEach(c=>c.classList.toggle('lit',!!b.lit&&MK.raw(c)===b.lit));if(b.lit)dreamEvent('chime',{soft:1});}
+  [...e.children].forEach(c=>c.classList.toggle('lit',!!b.lit&&MK.raw(c)===b.lit));if(b.lit)dreamEvent('chime',{soft:1});
+  // an answered question leaves the board: it glows once and fades (job ph13d, 2.1d line 12)
+  (b.drop||[]).forEach(q=>{const c=[...e.children].find(c=>MK.raw(c)===q);if(!c)return;c.classList.add('lit');setTimeout(()=>{c.style.transition='opacity .8s';c.style.opacity='0';setTimeout(()=>c.remove(),850);},900);});}
 function dreamLine(t,now){dreamEvent('line',{dur:t.dur||0,text:t.text||''});
   if(t.clip&&t.clip.frames&&t.clip.frames.length&&!reduced)later(t.clip.at||0,()=>flip(t.clip.frames,t.clip.fps||12,!!t.clip.overlay,null,true,t.clip.order));
   (t.words||[]).forEach(w=>later(w.at,()=>wordDo(w)));(t.sketch||[]).forEach(it=>later(it.at,()=>{sketchDo(it);if(it.kind==='bubble')dreamEvent('pop');}));

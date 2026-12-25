@@ -110,6 +110,7 @@ RANG = (("baingani", "purple"), ("lavender", "purple"), ("neel", "blue"), ("laal
 # "X se Y tak": the two ends a teer, a thought or a slope runs between
 FROM_TO = re.compile(r"(?i)\b([\w⁺₁₀ᵢ'+-]+(?:\s+[\w⁺₁₀ᵢ'+-]+){0,3}?)\s+se\s+([\w⁺₁₀ᵢ'+-]+(?:\s+[\w⁺₁₀ᵢ'+-]+){0,3}?)\s+tak\b")
 POSTPOSITION = re.compile(r"(?i)\s+(?:par|pe|mein|ko|ke paas|ke upar|ke neeche|ki taraf)\s+")
+ANSWER_NEAR = 4                         # an answer this many lines after a board question takes it off the board
 ASIDE_SCALES = ("roz", "lab")          # a story, an everyday example or an analogy is an aside from the science world
 CARD_AT, CARD_Y = 50, 12
 FIRST_ZOOM = {"x": 50, "y": 50, "scale": 1.0}
@@ -867,6 +868,7 @@ class Writer:
         self.fading: list = []             # the last line's passing sketches (a claim, a pointer, a mark): faded next line
         self.numbers: dict = {}            # world -> {k: point}: places a line numbered in order ("number 1 par")
         self.fade_next: set = set()        # written words that sat on a thing that moves on: faded next line
+        self.open_qs = []                  # the board's open questions (line, words), newest last
         self.kept: dict = {}
         self.stay_ends: list = []
         self.on_screen: list = []          # the shot's big words still on screen, and the parts a split left
@@ -1278,6 +1280,7 @@ class Writer:
         self.both_crowds(s, row, world)
         self.level_fall(s, row, world, text, word)
         self.atp_turns(s, row, world)
+        self.close_question(s, row)
         self.open_question(s, row, text)
         if re.search(r"chamk|chamak", norm(row.get("dekhna"))) and not any(x["kind"] in ("sparkle", "ring", "area") for x in s["sketch"]):
             # a thing that shines gets the sparkle on it ("medal chamke", "khaali jagah chamke": the place the words
@@ -2012,6 +2015,8 @@ class Writer:
                 s["acts"].append({"part": p["id"], "do": "spin", "toward": [], "turns": 0, "rider": "", "with_part": "",
                                   "follow": False})
 
+    open_qs: list = []                     # (line, question) on the board, newest last; set per film in __init__
+
     def open_question(self, s: dict, row: dict, text: str) -> None:
         """A question the next lines answer only slowly goes up on the board in the corner and stays there (Claude's demo
         v2, L16-24: "H⁺ lumen mein kaise pahunche?"; Navin's blind A/B of job k12, 10 December 2026, where BIE's film
@@ -2025,6 +2030,19 @@ class Writer:
         q = short_question(text)
         if q and q not in s["board"]["add"]:
             s["board"]["add"].append(q)
+            self.open_qs.append((n, q))
+
+    def close_question(self, s: dict, row: dict) -> None:
+        """A question on the board leaves it when an answer comes within a few lines (job ph13d, 2.1d: line 10's "Ab wahi
+        train ulti disha se aaye, toh kya hoga?" stayed in the corner to line 25, long after line 12 answered it); one
+        answered much later (a heading's opening question) stays, as before."""
+        if "jawab" not in self.kaam(row) or not getattr(self, "open_qs", None):
+            return
+        n = int(row.get("n") or 0)
+        asked, q = self.open_qs[-1]
+        if 0 < n - asked <= ANSWER_NEAR:
+            self.open_qs.pop()
+            s["board"].setdefault("drop", []).append(q)
 
     def said_area(self, row: dict, world: dict, thing: str) -> list:
         """The area of the place the dekhna puts a thing in ("lumen mein H⁺ ki bheed", "H⁺ lumen mein jama"), from the
@@ -2687,10 +2705,15 @@ class Writer:
             back = any(st["back"] for st in stretches)
             pusher = parts[1] if len(parts) > 1 else {}
             do = "try" if back else ("push" if pusher else "go")
+            # a "pusher" many times the thing's size carries it (the train the ball rolls in): the camera stays whole so
+            # both are seen going; a close follow saw only the ball (job ph13d, 2.1d line 21)
+            area = lambda p: max(0.0, (p.get("box") or [0, 0, 0, 0])[2] - (p.get("box") or [0, 0, 0, 0])[0]) * \
+                max(0.0, (p.get("box") or [0, 0, 0, 0])[3] - (p.get("box") or [0, 0, 0, 0])[1]) if len(p.get("box") or []) == 4 else 0.0
+            carries = bool(pusher) and area(pusher) > 4 * max(area(parts[0]), 1e-6)
             if goal:
                 s["acts"].append({"part": parts[0]["id"], "do": do, "toward": [_clip(goal[0]), _clip(goal[1])], "turns": 0,
                                   "rider": "", "with_part": pusher.get("id", "") if do == "push" else "",
-                                  "follow": do == "push"})
+                                  "follow": do == "push" and not carries})
             return
         if not who:
             # nothing the kit can move and no cut part, but the first thing of the line has a place in the picture: a
