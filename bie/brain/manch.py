@@ -415,7 +415,8 @@ def stage(scene: dict, pictures: dict, model: dict | None = None) -> dict:
             strip = to_length(engine, length, PX_PER_M)
         out.append({"id": m["id"], "img": _uri(strip), "lane": m.get("lane", "near"), "length_m": strip.width / PX_PER_M,
                     "naam": m.get("naam") or m["id"], "colour": m.get("colour") or COLOURS[n % len(COLOURS)],
-                    **({"tags": dict(m["tags"])} if m.get("tags") else {}), **({"turns": True} if m.get("turns") else {})})
+                    **({"tags": dict(m["tags"])} if m.get("tags") else {}), **({"turns": True} if m.get("turns") else {}),
+                    **({"anumaan": True} if m.get("anumaan") else {})})
     fixtures = []
     for f in scene.get("fixtures") or []:
         fixtures.append(dict(fixture_strip(Image.open(pictures[f["img"]]), float(f["x"][1]) - float(f["x"][0])),
@@ -640,6 +641,7 @@ def apply(film: dict, the_plan: dict) -> dict:
             kind, engine, coach, colour = look
             movers.append({"id": c, "cheez": c, "lane": "near" if n == 0 else "far", "engine": engine,
                            **({"turns": True} if KINDS[kind].get("turns") else {}),
+                           **({"anumaan": True} if (things.get(c) or {}).get("anumaan") else {}),
                            **({"coach": coach, "coach_m": LENGTH_M[coach]} if coach else {"length_m": LENGTH_M[engine]}),
                            "engine_m": LENGTH_M[engine],
                            "naam": str((things.get(c) or {}).get("chhota") or _short((things.get(c) or {}).get("naam") or c)),
@@ -807,8 +809,9 @@ def apply(film: dict, the_plan: dict) -> dict:
             cam = ([c for c in scene_form["cams"] if c["line"] <= k] or [{"mode": "ground"}])[-1]
             ref = v_of(cam["mover"]) if cam["mode"] == "follow" else 0.0
             view = ([v for v in scene_form["views"] if v["line"] <= k] or [{"text": ""}])[-1]["text"]
-            labels = [f"{m['naam']}: " + ("aapke liye 0" if cam["mode"] == "follow" and cam["mover"] == m["id"]
-                                          else f"{round((v_of(m['id']) - ref) * 3.6)} km/h") for m in movers]
+            labels = [m["naam"] if m.get("anumaan") else f"{m['naam']}: " +
+                      ("aapke liye 0" if cam["mode"] == "follow" and cam["mover"] == m["id"]
+                       else f"{round((v_of(m['id']) - ref) * 3.6)} km/h") for m in movers]
             s["stage_texts"] = [view] + labels + [c["text"] for c in cards if c["line"] <= k < c.get("until", 10 ** 6)] + \
                 [x for m in movers for x in (m.get("tags") or {}).values()]
         shot["visual"] = {"type": "manch", "manch": scene_form}

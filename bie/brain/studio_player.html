@@ -1419,7 +1419,8 @@ function msGraph(X,t){const G=(MS.st.marks||{}).graph,TB=(MS.st.marks||{}).table
     if(!vt&&G.x_min!=null&&G.x_max!=null){a=+G.x_min;b=+G.x_max;}if(vt){a=Math.min(a,0);}const pad=Math.max(.5,(b-a)*.08);G[key]=[a-pad,b+pad];}
   const [lo,hi]=G[key],P=(tt,y)=>[ox+(tt-t0)/T*pw,oy-(y-lo)/(hi-lo||1)*ph],now=Math.min(Math.max(t,t0),t1);
   // ticks on both axes, a few round numbers
-  X.font=`600 ${11*fs|0}px Figtree, system-ui`;X.fillStyle='#55585f';const nice=r=>{const s=Math.pow(10,Math.floor(Math.log10(r/4)));return [1,2,5,10].map(m=>m*s).find(m=>r/m<=6)||s;};
+  const guessed=(MS.st.movers||[]).every(m=>m.anumaan);   // a shown-only motion: the graph's shape, no numbers
+  X.font=`600 ${11*fs|0}px Figtree, system-ui`;X.fillStyle=guessed?'rgba(0,0,0,0)':'#55585f';const nice=r=>{const s=Math.pow(10,Math.floor(Math.log10(r/4)));return [1,2,5,10].map(m=>m*s).find(m=>r/m<=6)||s;};
   for(let v=Math.ceil(t0/nice(T))*nice(T);v<=t1+1e-9;v+=nice(T)){const [px]=P(v,lo);X.fillRect(px-.5,oy,1,5);X.textAlign='center';X.fillText(+v.toFixed(2)+'',px,oy+15*fs);}
   for(let v=Math.ceil(lo/nice(hi-lo))*nice(hi-lo);v<=hi+1e-9;v+=nice(hi-lo)){const [,py]=P(t0,v);X.fillRect(ox-5,py-.5,5,1);X.textAlign='right';X.fillText(+v.toFixed(2)+'',ox-7,py+4);}
   X.textAlign='left';let lx=ox+8;
@@ -1457,7 +1458,8 @@ function stageStep(now){if(!MS||!MS.c.isConnected)return;const W=$('world'),r=Ma
   const ref=cam.ride?msV(cam.ride,t):0,k=+(st.marks||{}).arrow_px_per_ms||5,G=(st.marks||{}).graph;
   for(const m of st.movers||[]){const b=boxes[m.id];if(!b)continue;const v=msV(m.id,t)-ref,kmh=Math.round(v*3.6);
     // in the unit the script speaks (km per ghanta for the trains of 2.1, m/s for the car of 2.2)
-    const txt=m.naam+': '+(cam.ride===m.id?'aapke liye 0':st.unit==='m/s'?(+v.toFixed(1)+'').replace('-','−')+' m/s':kmh+' km/h');
+    // a motion the script shows without numbers (anumaan) is named, never numbered
+    const txt=m.anumaan?m.naam:m.naam+': '+(cam.ride===m.id?'aapke liye 0':st.unit==='m/s'?(+v.toFixed(1)+'').replace('-','−')+' m/s':kmh+' km/h');
     const ay=m.lane==='far'?b.top-30:b.y+52,right=G&&ay-60<250?MSW-560:MSW-170;   // a label never sits on the graph
     const mid=Math.max(170,Math.min(right,(Math.max(0,b.x0)+Math.min(MSW,b.x1))/2));msArrow(X,mid-v*k/2,ay,v*k,m.colour,txt);}
   // cards and the watcher's name go by the line (a replaying motion's clock wraps); beside a big graph they stand on its
@@ -1469,7 +1471,7 @@ function stageStep(now){if(!MS||!MS.c.isConnected)return;const W=$('world'),r=Ma
       lines.slice(0,3).forEach((L,i)=>msLabel(X,cx,(+c.y||.24)*MSH+i*40,L,'#17181c','#fff',18));}
     else msLabel(X,(+c.x||.4)*MSW,(+c.y||.24)*MSH,c.text,'#17181c','#fff',+c.size||24);X.globalAlpha=1;}
   const vs=(st.views||[]).filter(v=>(v.line|0)<=ln),v=onTable?null:vs[vs.length-1];if(v)msLabel(X,bigG?cx:150,bigG?MSH*.07:36,v.text,v.colour||'#17181c','#fff',22);
-  if((st.marks||{}).clock&&!onTable)msLabel(X,bigG?cx:150,bigG?MSH*.07+46:82,'t = '+t.toFixed(1)+' s','#17181c','#fff',20);
+  if((st.marks||{}).clock&&!onTable&&!(st.movers||[]).every(m=>m.anumaan))msLabel(X,bigG?cx:150,bigG?MSH*.07+46:82,'t = '+t.toFixed(1)+' s','#17181c','#fff',20);
   msSpans(X,cam);msGraph(X,t);msTable(X);}
 // a displacement a fact checks: an arrow on the number line from where the mover was to where it got, and its Δx
 function msSpans(X,cam){const G=(MS.st.marks||{}).graph,NL=(MS.st.marks||{}).number_line;if(!G||!NL)return;const ln=MS.k|0,y=(+NL.y||.78)*MSH-14,sx=x=>MSW/2+(x-cam.c)*MSW/cam.w;

@@ -374,6 +374,13 @@ def drishya_problems(model: dict) -> list:
     them; a fixed thing (``sthir``: a bridge) has a span on the line of x."""
     wrong = []
     things = model.get("cheezein") or {}
+    guessed = {c for c, v in things.items() if (v or {}).get("anumaan")}
+    for f in (model.get("likha") or []) + (model.get("kitab") or []):     # a shown-only motion has no number of its own
+        named = {str(v) for v in (f.get("nikalo") or {}).values() if isinstance(v, str)} | \
+            {str(x) for v in (f.get("nikalo") or {}).values() if isinstance(v, list) for x in v}
+        if named & guessed:
+            wrong.append(f"\"{f.get('kya')}\" is about {', '.join(sorted(named & guessed))}, a motion marked anumaan "
+                         "(numbers of BIE's choosing): the script's numbers come only from motions it states")
     for n, d in enumerate(model.get("drishya") or [], 1):
         name = d.get("naam") or f"drishya {n}"
         for c in d.get("cheez") or []:

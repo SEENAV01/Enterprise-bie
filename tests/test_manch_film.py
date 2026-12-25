@@ -257,6 +257,32 @@ class TheGraph(unittest.TestCase):
         self.assertEqual([(r["line"], r["cells"][0]) for r in second["rows"]], [(-1, 2.0), (0, 1.0)])   # the first row kept
 
 
+class ShownOnly(unittest.TestCase):
+    def test_a_motion_shown_without_numbers_is_named_never_numbered(self):
+        from unittest import mock
+        from bie.brain import manch
+        from bie.brain.saancha import gati
+        model = {"schema": "bie.gati/1", "id": "a", "naam": "a", "heading": ["2.1"], "ikai": {"x": "m", "t": "s"},
+                 "cheezein": {"chalti": {"naam": "Platform se chal padti train", "chhota": "train", "anumaan": True}},
+                 "gati": {"chalti": [{"t": [0, 40], "x0": "0", "v0": "0", "a": "0.5"}]},
+                 "drishya": [{"naam": "Chal padti gaadi", "cheez": ["chalti"], "jagah": "rail2", "kahan": ["2.1-k3 lines 1-2"]}]}
+        self.assertEqual(gati.jaanch(model), [])
+        bad = dict(model, likha=[{"kya": "x", "kitna": "1", "ikai": "m/s", "kahan": "2.1-k3 line 1", "nikalo": {"v": "chalti", "t": 2}}])
+        self.assertIn("marked anumaan", " ".join(gati.jaanch(bad)))
+        says = ["Train platform se chal padti hai.", "Dheere dheere tez hoti jaati hai."]
+        script = {"parts": [{"points": [{"id": "2.1-k3", "says": says}]}]}
+        question = {"heading": {"section": "2.1"}, "course": "Physics", "teacher_lines": [{"roman": x, "point": "2.1-k3"} for x in says]}
+        with mock.patch.object(gati, "sab", lambda: ["a"]), mock.patch.object(gati, "lao", lambda name: model):
+            plan = manch.plan(question, script, "Physics")
+            plan["dekha_se"] = {}
+            film = {"shots": [{"id": "S1", "place": manch.WORLD + "Chal padti gaadi", "visual": {"type": "photo"},
+                               "sentences": [{"roman": x} for x in says]}]}
+            shot = manch.apply(film, plan)["shots"][0]
+        self.assertTrue(shot["visual"]["manch"]["movers"][0]["anumaan"])
+        self.assertIn("train", shot["sentences"][0]["stage_texts"])
+        self.assertFalse([x for x in shot["sentences"][0]["stage_texts"] if "km/h" in x])
+
+
 class Scenes(unittest.TestCase):
     def test_a_models_scenes_are_checked(self):
         from bie.brain.saancha import gati

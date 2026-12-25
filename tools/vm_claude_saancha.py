@@ -140,6 +140,10 @@ The form (schema "bie.gati/1"):
   end is). Where the script rounds ("lagbhag"), give "chhoot" (the share it may differ by, "0.05").
 - kitab: each number the BOOK ITEMS state about a motion, the same way, with "kahan" the book item's id.
 - chhota: in each thing, a short name for its arrow on the screen ("aapki train", "doosri train", "bus").
+- anumaan: a motion the script SHOWS without giving numbers (a train starting from the platform, a train going round a
+  bend's straight part, a person walking to a shop) may be in the model too, so the film can show it moving: give it
+  plain true numbers of your choice (a train starting at 0.5 m/s²) and mark the thing "anumaan": true; BIE then shows
+  it moving but never writes its numbers on the screen, and no fact (likha) may be about it.
 - drishya: the scenes BIE's film shows on its photo-look stage, where these things are SEEN moving: for each stretch of
   the script that shows some of them moving together, one scene with "naam" (Hinglish), "cheez" (the ids that move in it,
   at most two, the one the learner rides or follows first), "jagah" (the place: "rail2" a straight double railway through
