@@ -1,0 +1,1824 @@
+{
+ "schema": "bie.line-tags/1",
+ "film": "h2-4k",
+ "heading": "2.4",
+ "vastu_kosh": [
+  {
+   "naam": "Gaadi",
+   "asli_shakal": "seedhi sadak par chalti chhoti car, bagal se",
+   "rang": "laal",
+   "hilte_hisse": "pahiye ghoomte (saamne se), brake light jalti",
+   "duniya": "Sadak",
+   "scale": "roz",
+   "asli_naap": "lagbhag 4 m lambi",
+   "id": "roz.gaadi"
+  },
+  {
+   "naam": "Sadak",
+   "asli_shakal": "seedhi pakki sadak, beech mein safed patti",
+   "rang": "kaala-dhoosar",
+   "hilte_hisse": "nahi",
+   "duniya": "Sadak",
+   "scale": "roz",
+   "asli_naap": "sau metre se lambi",
+   "id": "roz.sadak"
+  },
+  {
+   "naam": "Metre ke pathar",
+   "asli_shakal": "sadak kinare chhote milestone, har ek par metre ka number (0, 10, 20 ... 100, 140 m)",
+   "rang": "safed, upar peela",
+   "hilte_hisse": "nahi",
+   "duniya": "Sadak",
+   "scale": "roz",
+   "asli_naap": "lagbhag 50 cm oonche",
+   "id": "roz.metre-ke-pathar"
+  },
+  {
+   "naam": "Speedometer",
+   "asli_shakal": "gol dial, 0 se 40 m/s ke number, beech se ghoomti sui",
+   "rang": "kaala dial, safed number, laal sui",
+   "hilte_hisse": "sui dial ke beech se ghoomti hai",
+   "duniya": "Gaadi ke andar",
+   "scale": "roz",
+   "asli_naap": "lagbhag 10 cm",
+   "id": "roz.speedometer"
+  },
+  {
+   "naam": "Ghadi",
+   "asli_shakal": "haath ki stopwatch, sui aur second ke number",
+   "rang": "peeli frame (t ka rang)",
+   "hilte_hisse": "sui chalti hai, number badalte hain",
+   "duniya": "Gaadi ke andar",
+   "scale": "roz",
+   "asli_naap": "lagbhag 5 cm",
+   "id": "roz.ghadi"
+  },
+  {
+   "naam": "Driver",
+   "asli_shakal": "steering par baitha insaan",
+   "rang": "neeli kameez",
+   "hilte_hisse": "pair brake dabata, sir ghumata",
+   "duniya": "Gaadi ke andar",
+   "scale": "roz",
+   "asli_naap": "insaan jitna",
+   "id": "roz.driver"
+  },
+  {
+   "naam": "Brake pedal",
+   "asli_shakal": "driver ke pair ke neeche pedal",
+   "rang": "kaala",
+   "hilte_hisse": "dabta hai",
+   "duniya": "Gaadi ke andar",
+   "scale": "roz",
+   "asli_naap": "lagbhag 10 cm",
+   "id": "roz.brake-pedal"
+  },
+  {
+   "naam": "v₀ ka teer",
+   "asli_shakal": "shuru ki velocity ka teer, sir-poonch wala",
+   "rang": "neela",
+   "hilte_hisse": "lamba-chhota hota",
+   "duniya": "Sadak",
+   "scale": "abstract",
+   "asli_naap": "nahi (teer)",
+   "id": "abstract.v0-ka-teer"
+  },
+  {
+   "naam": "v ka teer",
+   "asli_shakal": "velocity ka teer, lambai = size, sir = disha",
+   "rang": "hara",
+   "hilte_hisse": "chhota-lamba hota, disha palat-ti",
+   "duniya": "Sadak",
+   "scale": "abstract",
+   "asli_naap": "nahi (teer)",
+   "id": "abstract.v-ka-teer"
+  },
+  {
+   "naam": "a ka teer",
+   "asli_shakal": "acceleration ka teer",
+   "rang": "laal",
+   "hilte_hisse": "nahi badalta, disha wahi",
+   "duniya": "Sadak",
+   "scale": "abstract",
+   "asli_naap": "nahi (teer)",
+   "id": "abstract.a-ka-teer"
+  },
+  {
+   "naam": "Displacement ka teer",
+   "asli_shakal": "shuru ki jagah se aakhri jagah tak ek seedha teer",
+   "rang": "narangi",
+   "hilte_hisse": "lamba hota hai",
+   "duniya": "Sadak",
+   "scale": "abstract",
+   "asli_naap": "nahi (teer)",
+   "id": "abstract.displacement-ka-teer"
+  },
+  {
+   "naam": "Distance ki lakeer",
+   "asli_shakal": "poore chale raaste par bichhti lakeer",
+   "rang": "bhoori dotted",
+   "hilte_hisse": "raaste ke saath badhti hai",
+   "duniya": "Sadak",
+   "scale": "abstract",
+   "asli_naap": "nahi",
+   "id": "abstract.distance-ki-lakeer"
+  },
+  {
+   "naam": "Paanch khaane",
+   "asli_shakal": "paanch dabbe: x, t, v₀, v, a",
+   "rang": "har khaana apne rang mein (x narangi, t peela, v₀ neela, v hara, a laal)",
+   "hilte_hisse": "khaane bharte, chamakte, khaali rehte",
+   "duniya": "Equation ka board",
+   "scale": "abstract",
+   "asli_naap": "nahi",
+   "id": "abstract.paanch-khaane"
+  },
+  {
+   "naam": "Pehli equation",
+   "asli_shakal": "v = v₀ + at (2.4)",
+   "rang": "safed chalk, har akshar apne rang mein",
+   "hilte_hisse": "akshar ude aur jude",
+   "duniya": "Equation ka board",
+   "scale": "abstract",
+   "asli_naap": "nahi",
+   "id": "abstract.pehli-equation"
+  },
+  {
+   "naam": "Doosri equation",
+   "asli_shakal": "x = v₀t + ½at² (2.6); do hisse v₀t neela, ½at² laal",
+   "rang": "safed chalk, har akshar apne rang mein",
+   "hilte_hisse": "hisse alag hote, jude",
+   "duniya": "Equation ka board",
+   "scale": "abstract",
+   "asli_naap": "nahi",
+   "id": "abstract.doosri-equation"
+  },
+  {
+   "naam": "Teesri equation",
+   "asli_shakal": "v² = v₀² + 2ax (2.8)",
+   "rang": "safed chalk, har akshar apne rang mein",
+   "hilte_hisse": "akshar ude aur jude",
+   "duniya": "Equation ka board",
+   "scale": "abstract",
+   "asli_naap": "nahi",
+   "id": "abstract.teesri-equation"
+  },
+  {
+   "naam": "Average equation",
+   "asli_shakal": "x = [(v + v₀)/2] × t = v̄t (2.7a), v̄ = (v + v₀)/2 (2.7b)",
+   "rang": "safed chalk, v̄ baingani",
+   "hilte_hisse": "akshar ude aur jude",
+   "duniya": "Equation ka board",
+   "scale": "abstract",
+   "asli_naap": "nahi",
+   "id": "abstract.average-equation"
+  },
+  {
+   "naam": "Equation (2.5)",
+   "asli_shakal": "x = ½(v − v₀)t + v₀t",
+   "rang": "safed chalk, ½(v − v₀)t laal, v₀t neela",
+   "hilte_hisse": "hisse jude",
+   "duniya": "Equation ka board",
+   "scale": "abstract",
+   "asli_naap": "nahi",
+   "id": "abstract.equation"
+  },
+  {
+   "naam": "General equations",
+   "asli_shakal": "v = v₀ + at, x = x₀ + v₀t + ½at² (2.9b), v² = v₀² + 2a(x − x₀) (2.9c)",
+   "rang": "safed chalk, x₀ gehra narangi",
+   "hilte_hisse": "x ki jagah x − x₀ aata",
+   "duniya": "Equation ka board",
+   "scale": "abstract",
+   "asli_naap": "nahi",
+   "id": "abstract.general-equations"
+  },
+  {
+   "naam": "Hisaab",
+   "asli_shakal": "board par numbers ka kadam-dar-kadam hisaab",
+   "rang": "safed chalk, jawab sunehra",
+   "hilte_hisse": "ek-ek kadam likha jaata, jawab chamakta",
+   "duniya": "Equation ka board",
+   "scale": "abstract",
+   "asli_naap": "nahi",
+   "id": "abstract.hisaab"
+  },
+  {
+   "naam": "Sawaal-chinh",
+   "asli_shakal": "bada '?' aur paas mein chhoti ghadi",
+   "rang": "safed, peeli ghadi",
+   "hilte_hisse": "dhadakta hai",
+   "duniya": "Equation ka board",
+   "scale": "abstract",
+   "asli_naap": "nahi",
+   "id": "abstract.sawaal-chinh"
+  },
+  {
+   "naam": "Pichhli film ka graph",
+   "asli_shakal": "v–t graph: seedhi chadhti line, neeche bhara area",
+   "rang": "line hara, area halka narangi",
+   "hilte_hisse": "slope aur area chamakte",
+   "duniya": "Pichhli film ka graph",
+   "scale": "abstract",
+   "asli_naap": "nahi",
+   "id": "abstract.pichhli-film-ka-graph"
+  },
+  {
+   "naam": "v–t graph",
+   "asli_shakal": "do axis: khadi velocity, leti t (s), kone mein O",
+   "rang": "safed axis, gehra neela peeche",
+   "hilte_hisse": "axis khud bante",
+   "duniya": "v–t graph (Fig. 2.5)",
+   "scale": "abstract",
+   "asli_naap": "nahi",
+   "id": "abstract.v-t-graph"
+  },
+  {
+   "naam": "Line AB",
+   "asli_shakal": "A (0, v₀) se B (t, v) tak upar jaati seedhi line",
+   "rang": "hara",
+   "hilte_hisse": "khud banti hai",
+   "duniya": "v–t graph (Fig. 2.5)",
+   "scale": "abstract",
+   "asli_naap": "nahi",
+   "id": "abstract.line-ab"
+  },
+  {
+   "naam": "Graph ke bindu",
+   "asli_shakal": "O, A, B, C, D label wale bindu",
+   "rang": "safed",
+   "hilte_hisse": "chamakte",
+   "duniya": "v–t graph (Fig. 2.5)",
+   "scale": "abstract",
+   "asli_naap": "nahi",
+   "id": "abstract.graph-ke-bindu"
+  },
+  {
+   "naam": "Dashed rekhaen",
+   "asli_shakal": "B se D khadi dashed, A se C leti dashed",
+   "rang": "dhoosar",
+   "hilte_hisse": "khud banti",
+   "duniya": "v–t graph (Fig. 2.5)",
+   "scale": "abstract",
+   "asli_naap": "nahi",
+   "id": "abstract.dashed-rekhaen"
+  },
+  {
+   "naam": "Rectangle OACD",
+   "asli_shakal": "neeche ka rectangle, unchai v₀, chaudai t",
+   "rang": "halka neela (v₀ ka rang)",
+   "hilte_hisse": "bharta hai",
+   "duniya": "v–t graph (Fig. 2.5)",
+   "scale": "abstract",
+   "asli_naap": "nahi",
+   "id": "abstract.rectangle-oacd"
+  },
+  {
+   "naam": "Triangle ABC",
+   "asli_shakal": "rectangle ke upar ka triangle, unchai v − v₀",
+   "rang": "halka laal (a ka rang)",
+   "hilte_hisse": "bharta hai",
+   "duniya": "v–t graph (Fig. 2.5)",
+   "scale": "abstract",
+   "asli_naap": "nahi",
+   "id": "abstract.triangle-abc"
+  },
+  {
+   "naam": "Do-munha teer",
+   "asli_shakal": "B aur C ke beech khada do-munha teer, label v − v₀",
+   "rang": "laal",
+   "hilte_hisse": "khinchta hai",
+   "duniya": "v–t graph (Fig. 2.5)",
+   "scale": "abstract",
+   "asli_naap": "nahi",
+   "id": "abstract.do-munha-teer"
+  },
+  {
+   "naam": "Patli pattiyan",
+   "asli_shakal": "graph ke neeche bahut patli khadi pattiyan",
+   "rang": "halka narangi",
+   "hilte_hisse": "ek-ek karke judti",
+   "duniya": "v–t graph (Fig. 2.5)",
+   "scale": "abstract",
+   "asli_naap": "nahi",
+   "id": "abstract.patli-pattiyan"
+  },
+  {
+   "naam": "Brake graph ki line",
+   "asli_shakal": "20 m/s se 4 s mein 0 tak utarti seedhi line",
+   "rang": "hara",
+   "hilte_hisse": "khud banti",
+   "duniya": "Brake gaadi ka v–t graph",
+   "scale": "abstract",
+   "asli_naap": "nahi",
+   "id": "abstract.brake-graph-ki-line"
+  },
+  {
+   "naam": "Brake triangle",
+   "asli_shakal": "line ke neeche ka triangle, base 4 s, unchai 20 m/s",
+   "rang": "narangi (x ka rang)",
+   "hilte_hisse": "bharta hai",
+   "duniya": "Brake gaadi ka v–t graph",
+   "scale": "abstract",
+   "asli_naap": "nahi",
+   "id": "abstract.brake-triangle"
+  },
+  {
+   "naam": "80 m ka rectangle",
+   "asli_shakal": "20 × 4 ka poora rectangle, triangle ke upar tak",
+   "rang": "dhoosar dhundhla",
+   "hilte_hisse": "bahar ka hissa kat jaata",
+   "duniya": "Brake gaadi ka v–t graph",
+   "scale": "abstract",
+   "asli_naap": "nahi",
+   "id": "abstract.80-m-ka-rectangle"
+  },
+  {
+   "naam": "Average ki leti line",
+   "asli_shakal": "v–t graph par 10 m/s ki leti line",
+   "rang": "baingani (v̄)",
+   "hilte_hisse": "khinchti",
+   "duniya": "Brake gaadi ka v–t graph",
+   "scale": "abstract",
+   "asli_naap": "nahi",
+   "id": "abstract.average-ki-leti-line"
+  },
+  {
+   "naam": "Barabar tikone",
+   "asli_shakal": "leti line ke upar aur neeche ke do barabar chhote tikone",
+   "rang": "halka baingani",
+   "hilte_hisse": "ek doosre par aakar kat jaate",
+   "duniya": "Brake gaadi ka v–t graph",
+   "scale": "abstract",
+   "asli_naap": "nahi",
+   "id": "abstract.barabar-tikone"
+  },
+  {
+   "naam": "Number line",
+   "asli_shakal": "0 se 20 m/s ki seedhi number line",
+   "rang": "safed",
+   "hilte_hisse": "nahi",
+   "duniya": "Average ki number line",
+   "scale": "abstract",
+   "asli_naap": "nahi",
+   "id": "abstract.number-line"
+  },
+  {
+   "naam": "Average ka bindu",
+   "asli_shakal": "v₀ aur v ke theek beech ka bindu, label v̄",
+   "rang": "baingani",
+   "hilte_hisse": "beech mein aakar baithta",
+   "duniya": "Average ki number line",
+   "scale": "abstract",
+   "asli_naap": "nahi",
+   "id": "abstract.average-ka-bindu"
+  },
+  {
+   "naam": "Doosri gaadi ki line",
+   "asli_shakal": "1 s mein 0 se 20 tak chadhti, phir 3 s 20 par leti line",
+   "rang": "gehra hara",
+   "hilte_hisse": "khud banti",
+   "duniya": "Doosri gaadi ka graph",
+   "scale": "abstract",
+   "asli_naap": "nahi",
+   "id": "abstract.doosri-gaadi-ki-line"
+  },
+  {
+   "naam": "Doosri gaadi",
+   "asli_shakal": "safed car, tezi se chalti",
+   "rang": "safed",
+   "hilte_hisse": "pahiye ghoomte",
+   "duniya": "Doosri gaadi ka graph",
+   "scale": "roz",
+   "asli_naap": "lagbhag 4 m",
+   "id": "roz.doosri-gaadi"
+  },
+  {
+   "naam": "Traffic police",
+   "asli_shakal": "khaki vardi mein police wala, sadak kinare",
+   "rang": "khaki",
+   "hilte_hisse": "speed-gun uthata, sir khujata",
+   "duniya": "Traffic police ki sadak",
+   "scale": "roz",
+   "asli_naap": "insaan jitna",
+   "id": "roz.traffic-police"
+  },
+  {
+   "naam": "Speed-gun",
+   "asli_shakal": "haath wali radar speed-gun, chhoti screen",
+   "rang": "kaala-peela",
+   "hilte_hisse": "screen par number aata",
+   "duniya": "Traffic police ki sadak",
+   "scale": "roz",
+   "asli_naap": "lagbhag 25 cm",
+   "id": "roz.speed-gun"
+  },
+  {
+   "naam": "Film ki reel",
+   "asli_shakal": "purani film reel, patti par frames",
+   "rang": "kaali, chamakti dhaatu",
+   "hilte_hisse": "reel ghoomti (saamne se), frames chalte",
+   "duniya": "Kinema ki reel",
+   "scale": "roz",
+   "asli_naap": "lagbhag 30 cm",
+   "id": "roz.film-ki-reel"
+  },
+  {
+   "naam": "Force ka teer",
+   "asli_shakal": "dhakelne wala mota teer, saath mein '?'",
+   "rang": "jamuni",
+   "hilte_hisse": "dhundhla aata, door chala jaata",
+   "duniya": "Kinema ki reel",
+   "scale": "abstract",
+   "asli_naap": "nahi",
+   "id": "abstract.force-ka-teer"
+  },
+  {
+   "naam": "Equations ki table",
+   "asli_shakal": "chaar equations ki rows, paanch column (x, v, t, a, v₀); har row ka gayab khaana",
+   "rang": "safed, gayab khaana chamakta",
+   "hilte_hisse": "gayab khaana ek-ek chamakta",
+   "duniya": "Equation ka board",
+   "scale": "abstract",
+   "asli_naap": "nahi",
+   "id": "abstract.equations-ki-table"
+  },
+  {
+   "naam": "Calculus ke tukde",
+   "asli_shakal": "dv aur dt ke bahut chhote tukde",
+   "rang": "dv hara, dt peela, dx narangi",
+   "hilte_hisse": "chhote tukde judte",
+   "duniya": "Calculus ka board",
+   "scale": "abstract",
+   "asli_naap": "nahi",
+   "id": "abstract.calculus-ke-tukde"
+  },
+  {
+   "naam": "Integral nishaan",
+   "asli_shakal": "∫, lamba S",
+   "rang": "safed",
+   "hilte_hisse": "bada hota hai",
+   "duniya": "Calculus ka board",
+   "scale": "abstract",
+   "asli_naap": "nahi",
+   "id": "abstract.integral-nishaan"
+  },
+  {
+   "naam": "Zanjeer",
+   "asli_shakal": "lohe ki zanjeer ki teen kadiyan: dv, dx, dt",
+   "rang": "dhaatu dhoosar",
+   "hilte_hisse": "kadiyan ek doosre mein judti",
+   "duniya": "Zanjeer",
+   "scale": "roz",
+   "asli_naap": "har kadi lagbhag 5 cm",
+   "id": "roz.zanjeer"
+  },
+  {
+   "naam": "Building",
+   "asli_shakal": "oonchi multistorey building, chhat zameen se 25.0 m upar",
+   "rang": "dhoosar concrete, neela kaanch",
+   "hilte_hisse": "nahi",
+   "duniya": "Building aur ball",
+   "scale": "roz",
+   "asli_naap": "chhat 25.0 m oonchi",
+   "id": "roz.building"
+  },
+  {
+   "naam": "Ball",
+   "asli_shakal": "gol gend",
+   "rang": "laal",
+   "hilte_hisse": "upar uthti, rukti, neeche girti",
+   "duniya": "Building aur ball",
+   "scale": "roz",
+   "asli_naap": "lagbhag 7 cm",
+   "id": "roz.ball"
+  },
+  {
+   "naam": "Zameen",
+   "asli_shakal": "zameen ki sateh, y = 0",
+   "rang": "bhoori",
+   "hilte_hisse": "nahi",
+   "duniya": "Building aur ball",
+   "scale": "roz",
+   "asli_naap": "nahi",
+   "id": "roz.zameen"
+  },
+  {
+   "naam": "g ka card",
+   "asli_shakal": "card 'g = 10 m/s²'; paas mein '9.8' wala card",
+   "rang": "peela card",
+   "hilte_hisse": "9.8 wala card kat-ta hai",
+   "duniya": "Building aur ball",
+   "scale": "abstract",
+   "asli_naap": "nahi",
+   "id": "abstract.g-ka-card"
+  },
+  {
+   "naam": "Khadi sadak",
+   "asli_shakal": "zameen se seedhi upar jaati sadak, kinare unchai ke pathar",
+   "rang": "kaala-dhoosar",
+   "hilte_hisse": "ghoom kar khadi hoti",
+   "duniya": "Khadi sadak",
+   "scale": "roz",
+   "asli_naap": "dasiyon metre",
+   "id": "roz.khadi-sadak"
+  },
+  {
+   "naam": "Gravity ka pair",
+   "asli_shakal": "neeche ki or dabta bada pair, pedal par",
+   "rang": "laal (a ka rang)",
+   "hilte_hisse": "hamesha neeche dabta, zor ek jaisa",
+   "duniya": "Khadi sadak",
+   "scale": "roz",
+   "asli_naap": "nahi (misaal)",
+   "id": "roz.gravity-ka-pair"
+  },
+  {
+   "naam": "Ball ka chitra",
+   "asli_shakal": "BIE ka chitra (Fig. 2.6): zameen y = 0, 25 m ki chhat par A, upar B, zameen par C",
+   "rang": "safed lakeerein, gehra neela peeche",
+   "hilte_hisse": "hissa-hissa banta",
+   "duniya": "Ball ka chitra (Fig. 2.6)",
+   "scale": "abstract",
+   "asli_naap": "nahi",
+   "id": "abstract.ball-ka-chitra"
+  },
+  {
+   "naam": "Ball ke raaste",
+   "asli_shakal": "do dashed raaste: A se B upar, B se C neeche",
+   "rang": "A–B halka neela, B–C narangi",
+   "hilte_hisse": "khud bante",
+   "duniya": "Ball ka chitra (Fig. 2.6)",
+   "scale": "abstract",
+   "asli_naap": "nahi",
+   "id": "abstract.ball-ke-raaste"
+  },
+  {
+   "naam": "y-axis",
+   "asli_shakal": "khadi axis, zero aur upar plus ka teer",
+   "rang": "safed",
+   "hilte_hisse": "palat sakti",
+   "duniya": "Ball ka chitra (Fig. 2.6)",
+   "scale": "abstract",
+   "asli_naap": "nahi",
+   "id": "abstract.y-axis"
+  },
+  {
+   "naam": "Signs ka card",
+   "asli_shakal": "card: v₀ = +20, a = −10, top par v = 0",
+   "rang": "safed card, + hara, − laal",
+   "hilte_hisse": "signs palat-te",
+   "duniya": "Ball ka chitra (Fig. 2.6)",
+   "scale": "abstract",
+   "asli_naap": "nahi",
+   "id": "abstract.signs-ka-card"
+  },
+  {
+   "naam": "Haath",
+   "asli_shakal": "insaan ka khula haath",
+   "rang": "twacha ka rang",
+   "hilte_hisse": "khulta, cheez chhodta",
+   "duniya": "Haath se chhodi gend",
+   "scale": "roz",
+   "asli_naap": "insaan jitna",
+   "id": "roz.haath"
+  },
+  {
+   "naam": "Kaagaz ka panna",
+   "asli_shakal": "khula A4 panna",
+   "rang": "safed",
+   "hilte_hisse": "lehrata, dheere girta",
+   "duniya": "Kaagaz aur pathar",
+   "scale": "roz",
+   "asli_naap": "lagbhag 30 cm",
+   "id": "roz.kaagaz-ka-panna"
+  },
+  {
+   "naam": "Pathar",
+   "asli_shakal": "chhota gol pathar",
+   "rang": "dhoosar",
+   "hilte_hisse": "tez girta",
+   "duniya": "Kaagaz aur pathar",
+   "scale": "roz",
+   "asli_naap": "lagbhag 5 cm",
+   "id": "roz.pathar"
+  },
+  {
+   "naam": "Hawa ke teer",
+   "asli_shakal": "kaagaz ke neeche upar ki or chhote teer",
+   "rang": "halka safed-neela",
+   "hilte_hisse": "kaagaz ko rokte",
+   "duniya": "Kaagaz aur pathar",
+   "scale": "abstract",
+   "asli_naap": "nahi",
+   "id": "abstract.hawa-ke-teer"
+  },
+  {
+   "naam": "David Scott",
+   "asli_shakal": "Apollo 15 astronaut, safed spacesuit (NASA photo)",
+   "rang": "safed suit, sunehra visor",
+   "hilte_hisse": "haath kholta",
+   "duniya": "Chaand ki sateh (1971)",
+   "scale": "roz",
+   "asli_naap": "insaan jitna",
+   "id": "roz.david-scott"
+  },
+  {
+   "naam": "Hathoda",
+   "asli_shakal": "geologist ka hathoda",
+   "rang": "dhaatu sir, bhoora handle",
+   "hilte_hisse": "girta hai",
+   "duniya": "Chaand ki sateh (1971)",
+   "scale": "roz",
+   "asli_naap": "lagbhag 30 cm, 1.32 kg",
+   "id": "roz.hathoda"
+  },
+  {
+   "naam": "Pankh",
+   "asli_shakal": "baaz ka pankh",
+   "rang": "bhoora-safed",
+   "hilte_hisse": "girta hai",
+   "duniya": "Chaand ki sateh (1971)",
+   "scale": "roz",
+   "asli_naap": "lagbhag 30 cm, 30 g",
+   "id": "roz.pankh"
+  },
+  {
+   "naam": "Earth ka gola",
+   "asli_shakal": "Earth ka globe, neele samudra, hare-bhoore desh",
+   "rang": "neela-hara",
+   "hilte_hisse": "dheere ghoomta (saamne se)",
+   "duniya": "Earth ka gola",
+   "scale": "dharti",
+   "asli_naap": "radius lagbhag 6400 km",
+   "id": "abstract.earth-ka-gola"
+  },
+  {
+   "naam": "g ke label",
+   "asli_shakal": "globe par label: equator 9.78, poles 9.83, beech 9.8 m/s²",
+   "rang": "peele label",
+   "hilte_hisse": "dikhte hain",
+   "duniya": "Earth ka gola",
+   "scale": "abstract",
+   "asli_naap": "nahi",
+   "id": "abstract.g-ke-label"
+  },
+  {
+   "naam": "a–t ki line",
+   "asli_shakal": "−9.8 m/s² par leti line (Fig. 2.7a)",
+   "rang": "laal",
+   "hilte_hisse": "khud banti",
+   "duniya": "a–t graph (Fig. 2.7a)",
+   "scale": "abstract",
+   "asli_naap": "nahi",
+   "id": "abstract.a-t-ki-line"
+  },
+  {
+   "naam": "v–t ki utarti line",
+   "asli_shakal": "(0, 0) se (5 s, −49 m/s) tak utarti seedhi line (Fig. 2.7b)",
+   "rang": "hara",
+   "hilte_hisse": "khud banti",
+   "duniya": "v–t graph (Fig. 2.7b)",
+   "scale": "abstract",
+   "asli_naap": "nahi",
+   "id": "abstract.v-t-ki-utarti-line"
+  },
+  {
+   "naam": "Slope ka tikona",
+   "asli_shakal": "line par chhota tikona: 1 s aage, 9.8 neeche",
+   "rang": "laal",
+   "hilte_hisse": "banta hai",
+   "duniya": "v–t graph (Fig. 2.7b)",
+   "scale": "abstract",
+   "asli_naap": "nahi",
+   "id": "abstract.slope-ka-tikona"
+  },
+  {
+   "naam": "y–t curve",
+   "asli_shakal": "zero par leti shuru, neeche mudti curve, 4 s par −78.4 m (Fig. 2.7c)",
+   "rang": "narangi",
+   "hilte_hisse": "khud banti",
+   "duniya": "y–t graph (Fig. 2.7c)",
+   "scale": "abstract",
+   "asli_naap": "nahi",
+   "id": "abstract.y-t-curve"
+  },
+  {
+   "naam": "Tangent rekha",
+   "asli_shakal": "curve ko chhooti chhoti seedhi line",
+   "rang": "safed",
+   "hilte_hisse": "curve par khiskti, tedhi hoti",
+   "duniya": "y–t graph (Fig. 2.7c)",
+   "scale": "abstract",
+   "asli_naap": "nahi",
+   "id": "abstract.tangent-rekha"
+  },
+  {
+   "naam": "Graph ki axis",
+   "asli_shakal": "khadi aur leti axis, nishaan aur unit ke saath",
+   "rang": "safed",
+   "hilte_hisse": "khud bante",
+   "duniya": "a–t graph (Fig. 2.7a)",
+   "scale": "abstract",
+   "asli_naap": "nahi",
+   "id": "abstract.graph-ki-axis"
+  },
+  {
+   "naam": "Gend ki tasveerein",
+   "asli_shakal": "ek hi girti gend ki barabar τ par li gayi kai tasveerein, ek khadi line mein",
+   "rang": "laal gend, kaala peeche",
+   "hilte_hisse": "ek-ek tasveer jud-ti",
+   "duniya": "Gend ki tasveerein",
+   "scale": "roz",
+   "asli_naap": "gend lagbhag 7 cm",
+   "id": "roz.gend-ki-tasveerein"
+  },
+  {
+   "naam": "Doori ke nishaan",
+   "asli_shakal": "tasveeron ke beech ki dooriyon par khade label 1, 3, 5, 7",
+   "rang": "narangi",
+   "hilte_hisse": "dikhte",
+   "duniya": "Gend ki tasveerein",
+   "scale": "abstract",
+   "asli_naap": "nahi",
+   "id": "abstract.doori-ke-nishaan"
+  },
+  {
+   "naam": "Time ki patti",
+   "asli_shakal": "lambi patti, barabar τ ke tukde",
+   "rang": "peela (t ka rang)",
+   "hilte_hisse": "tukde bante",
+   "duniya": "Gend ki tasveerein",
+   "scale": "abstract",
+   "asli_naap": "nahi",
+   "id": "abstract.time-ki-patti"
+  },
+  {
+   "naam": "Table 2.2",
+   "asli_shakal": "BIE ki apni table: t, y, y₀ ki ikaai mein, har τ ki doori, ratio",
+   "rang": "safed, column ek-ek chamakta",
+   "hilte_hisse": "column ek-ek bharta",
+   "duniya": "Table 2.2",
+   "scale": "abstract",
+   "asli_naap": "nahi",
+   "id": "abstract.table-2-2"
+  },
+  {
+   "naam": "Squares ki seedhi",
+   "asli_shakal": "seedhi ke dande 1, 4, 9, 16; beech ke fark 3, 5, 7",
+   "rang": "neele dande, narangi fark",
+   "hilte_hisse": "dande bante, fark chamakte",
+   "duniya": "Table 2.2",
+   "scale": "abstract",
+   "asli_naap": "nahi",
+   "id": "abstract.squares-ki-seedhi"
+  },
+  {
+   "naam": "Galileo Galilei",
+   "asli_shakal": "Galileo ki purani painting (public domain)",
+   "rang": "painting ke rang",
+   "hilte_hisse": "photo frame thoda badalta",
+   "duniya": "Galileo ka kamra",
+   "scale": "roz",
+   "asli_naap": "insaan jitna",
+   "id": "roz.galileo-galilei"
+  },
+  {
+   "naam": "Galileo ki dhalaan",
+   "asli_shakal": "lambi lakdi ki halki dhalaan, beech mein nali, kaanse ki gend",
+   "rang": "bhoori lakdi, kaansa gend",
+   "hilte_hisse": "gend lurhakti",
+   "duniya": "Galileo ki dhalaan",
+   "scale": "lab",
+   "asli_naap": "lagbhag 5-6 m lambi",
+   "id": "abstract.galileo-ki-dhalaan"
+  },
+  {
+   "naam": "Paani ki ghadi",
+   "asli_shakal": "oonche bartan se patli dhaar, neeche pyaala aur tarazu",
+   "rang": "taamba, paani neela",
+   "hilte_hisse": "paani tapakta, pyaala bharta",
+   "duniya": "Galileo ki dhalaan",
+   "scale": "lab",
+   "asli_naap": "lagbhag 50 cm",
+   "id": "abstract.paani-ki-ghadi"
+  },
+  {
+   "naam": "dₛ ka teer",
+   "asli_shakal": "brake ki jagah se rukne ki jagah tak teer, label dₛ",
+   "rang": "narangi",
+   "hilte_hisse": "lamba hota",
+   "duniya": "Sadak",
+   "scale": "abstract",
+   "asli_naap": "nahi",
+   "id": "abstract.ds-ka-teer"
+  },
+  {
+   "naam": "Doori ki pattiyan",
+   "asli_shakal": "leti pattiyan jinki lambai doori hai",
+   "rang": "narangi",
+   "hilte_hisse": "badhti, ghat-ti",
+   "duniya": "Braking test",
+   "scale": "abstract",
+   "asli_naap": "nahi",
+   "id": "abstract.doori-ki-pattiyan"
+  },
+  {
+   "naam": "Speed limit board",
+   "asli_shakal": "gol board, laal ghera, beech mein kam speed",
+   "rang": "safed, laal ghera",
+   "hilte_hisse": "nahi",
+   "duniya": "School zone",
+   "scale": "roz",
+   "asli_naap": "lagbhag 60 cm",
+   "id": "roz.speed-limit-board"
+  },
+  {
+   "naam": "School",
+   "asli_shakal": "school ka gate, bahar sadak paar karte bachche",
+   "rang": "peeli deewar",
+   "hilte_hisse": "bachche chalte",
+   "duniya": "School zone",
+   "scale": "roz",
+   "asli_naap": "building",
+   "id": "roz.school"
+  },
+  {
+   "naam": "Bachcha",
+   "asli_shakal": "sadak par achanak aata chhota bachcha",
+   "rang": "neeli school dress",
+   "hilte_hisse": "daud kar aata",
+   "duniya": "Sadak par bachcha",
+   "scale": "roz",
+   "asli_naap": "lagbhag 1.2 m",
+   "id": "roz.bachcha"
+  },
+  {
+   "naam": "Reaction ki ghadi",
+   "asli_shakal": "chhoti ghadi jo aankh se pair tak chalti",
+   "rang": "peeli",
+   "hilte_hisse": "chalti, rukti",
+   "duniya": "Sadak par bachcha",
+   "scale": "abstract",
+   "asli_naap": "nahi",
+   "id": "abstract.reaction-ki-ghadi"
+  },
+  {
+   "naam": "Ruler",
+   "asli_shakal": "30 cm ki ruler, centimetre ke nishaan",
+   "rang": "peeli, kaale nishaan",
+   "hilte_hisse": "seedhi neeche girti",
+   "duniya": "Ruler ka prayog",
+   "scale": "lab",
+   "asli_naap": "30 cm",
+   "id": "abstract.ruler"
+  },
+  {
+   "naam": "Dost ka haath",
+   "asli_shakal": "ruler ko upar ke sire se pakde haath",
+   "rang": "twacha ka rang, laal aasteen",
+   "hilte_hisse": "ruler chhodta",
+   "duniya": "Ruler ka prayog",
+   "scale": "roz",
+   "asli_naap": "insaan jitna",
+   "id": "roz.dost-ka-haath"
+  },
+  {
+   "naam": "Aapka haath",
+   "asli_shakal": "neeche ka haath, thumb aur forefinger ruler ke dono taraf khule",
+   "rang": "twacha ka rang, neeli aasteen",
+   "hilte_hisse": "ungliyan band hoti",
+   "duniya": "Ruler ka prayog",
+   "scale": "roz",
+   "asli_naap": "insaan jitna",
+   "id": "roz.aapka-haath"
+  },
+  {
+   "naam": "Tirchhi ball",
+   "asli_shakal": "tirchha phenki gend aur uska mudta raasta",
+   "rang": "laal gend, safed raasta",
+   "hilte_hisse": "aage aur upar-neeche chalti",
+   "duniya": "Tirchhi phenk",
+   "scale": "roz",
+   "asli_naap": "lagbhag 7 cm",
+   "id": "roz.tirchhi-ball"
+  }
+ ],
+ "duniya": [
+  {
+   "naam": "Sadak",
+   "scale": "roz",
+   "jagahen": [
+    "brake ki jagah (0 m)",
+    "rukne ki jagah (40 m)",
+    "kinare ke pathar",
+    "100 m pathar",
+    "140 m pathar",
+    "aage ki sadak"
+   ],
+   "cheezon_ki_jagah": "Seedhi sadak bagal se: gaadi baayein se daayein chalti; neeche kinare metre ke pathar; upar kone mein speedometer aur ghadi ki chhoti khidki; teer gaadi ke upar.",
+   "misaal_ka_mel": "",
+   "peeche_chalti": "gaadi daayein chalti rahe, pahiye ghoomte rahein; brake ke baad har second dheemi, sui saath mein neeche"
+  },
+  {
+   "naam": "Gaadi ke andar",
+   "scale": "roz",
+   "jagahen": [
+    "speedometer",
+    "ghadi",
+    "steering",
+    "brake pedal"
+   ],
+   "cheezon_ki_jagah": "Dashboard saamne se: beech mein speedometer, baayein driver ke haath mein ghadi, neeche pair aur brake pedal.",
+   "misaal_ka_mel": "",
+   "peeche_chalti": "brake ke baad speedometer ki sui har second 5 m/s neeche khiskti rahe, ghadi chalti rahe"
+  },
+  {
+   "naam": "Equation ka board",
+   "scale": "abstract",
+   "jagahen": [
+    "paanch khaane (upar)",
+    "equation ki jagah (beech)",
+    "hisaab ki jagah (neeche)",
+    "card ki jagah (daayein)"
+   ],
+   "cheezon_ki_jagah": "Gehra board: upar paanch rangeen khaane x, t, v₀, v, a; beech mein equations; neeche hisaab; daayein chhota card.",
+   "misaal_ka_mel": "",
+   "peeche_chalti": ""
+  },
+  {
+   "naam": "Pichhli film ka graph",
+   "scale": "abstract",
+   "jagahen": [
+    "line",
+    "line ke neeche ka area",
+    "slope ka tikona"
+   ],
+   "cheezon_ki_jagah": "Pichhli film ka v–t graph beech mein, line par slope ka tikona, neeche bhara area.",
+   "misaal_ka_mel": "",
+   "peeche_chalti": ""
+  },
+  {
+   "naam": "v–t graph (Fig. 2.5)",
+   "scale": "abstract",
+   "jagahen": [
+    "O",
+    "A (0, v₀)",
+    "B (t, v)",
+    "C (t, v₀)",
+    "D (t, 0)",
+    "khadi axis",
+    "leti axis"
+   ],
+   "cheezon_ki_jagah": "BIE ka apna v–t graph: kone mein O, khadi axis par A, daayein upar B, B ke neeche C aur D; neeche rectangle, upar triangle.",
+   "misaal_ka_mel": "",
+   "peeche_chalti": ""
+  },
+  {
+   "naam": "Brake gaadi ka v–t graph",
+   "scale": "abstract",
+   "jagahen": [
+    "20 m/s (khadi axis)",
+    "4 s (leti axis)",
+    "triangle",
+    "10 m/s ki unchai"
+   ],
+   "cheezon_ki_jagah": "Graph: khadi axis par 20 m/s, wahan se line 4 s par zero tak utarti; neeche narangi triangle.",
+   "misaal_ka_mel": "",
+   "peeche_chalti": ""
+  },
+  {
+   "naam": "Average ki number line",
+   "scale": "abstract",
+   "jagahen": [
+    "v₀",
+    "beech",
+    "v"
+   ],
+   "cheezon_ki_jagah": "Leti number line: baayein v₀ (neela), daayein v (hara), beech mein baingani v̄.",
+   "misaal_ka_mel": "",
+   "peeche_chalti": ""
+  },
+  {
+   "naam": "Doosri gaadi ka graph",
+   "scale": "abstract",
+   "jagahen": [
+    "0 s",
+    "1 s",
+    "4 s",
+    "20 m/s ki unchai"
+   ],
+   "cheezon_ki_jagah": "Graph: baayein tezi se chadhti line, phir 20 par leti; upar kone mein safed doosri gaadi.",
+   "misaal_ka_mel": "",
+   "peeche_chalti": ""
+  },
+  {
+   "naam": "Traffic police ki sadak",
+   "scale": "roz",
+   "jagahen": [
+    "sadak kinare police",
+    "sadak",
+    "speed-gun ki screen"
+   ],
+   "cheezon_ki_jagah": "Sadak kinare police wala speed-gun ke saath, saamne se gaadi aati; upar ghadi ka card.",
+   "misaal_ka_mel": "",
+   "peeche_chalti": "gaadi saamne se aati rahe"
+  },
+  {
+   "naam": "Kinema ki reel",
+   "scale": "roz",
+   "jagahen": [
+    "reel",
+    "frames ki patti",
+    "parda"
+   ],
+   "cheezon_ki_jagah": "Baayein ghoomti film reel, beech mein frames ki patti, daayein chhota parda jahan chalti tasveer.",
+   "misaal_ka_mel": "",
+   "peeche_chalti": "reel ghoomti rahe, frames chalte rahein"
+  },
+  {
+   "naam": "Calculus ka board",
+   "scale": "abstract",
+   "jagahen": [
+    "baayi taraf",
+    "barabar ka nishaan",
+    "daayi taraf",
+    "neeche graph"
+   ],
+   "cheezon_ki_jagah": "Board: equation ke baayi aur daayi taraf, neeche chhota v–t graph jahan pattiyan judti.",
+   "misaal_ka_mel": "",
+   "peeche_chalti": ""
+  },
+  {
+   "naam": "Zanjeer",
+   "scale": "roz",
+   "jagahen": [
+    "pehli kadi",
+    "beech ki kadi",
+    "aakhri kadi"
+   ],
+   "cheezon_ki_jagah": "Teen kadiyon ki zanjeer leti: baayein dv, beech dx, daayein dt.",
+   "misaal_ka_mel": "kadiyan = dv/dx aur dx/dt; beech ki kadi dx = beech ki cheez jisse badlaav guzarta hai",
+   "peeche_chalti": ""
+  },
+  {
+   "naam": "Building aur ball",
+   "scale": "roz",
+   "jagahen": [
+    "zameen",
+    "chhat (25.0 m)",
+    "chhat ke upar",
+    "sabse oonchi jagah"
+   ],
+   "cheezon_ki_jagah": "Building baayein, chhat par ball; daayein khaali aasmaan jahan ball upar jaati; neeche zameen.",
+   "misaal_ka_mel": "",
+   "peeche_chalti": ""
+  },
+  {
+   "naam": "Khadi sadak",
+   "scale": "roz",
+   "jagahen": [
+    "zameen",
+    "chhat ki unchai",
+    "sabse upar",
+    "kinare ke pathar"
+   ],
+   "cheezon_ki_jagah": "Sadak khadi: neeche zameen, upar aasmaan; kinare unchai ke pathar; sadak ke upar gravity ka pair neeche dabta.",
+   "misaal_ka_mel": "khadi sadak = upar-neeche ki line; gravity ka pair = gravity; upar jaati ball par pair = brake; neeche aati ball par pair = accelerator",
+   "peeche_chalti": "gravity ka pair hamesha neeche dabta rahe, ek jaise zor se"
+  },
+  {
+   "naam": "Ball ka chitra (Fig. 2.6)",
+   "scale": "abstract",
+   "jagahen": [
+    "zameen (y = 0)",
+    "A (chhat, 25 m)",
+    "B (sabse ooncha)",
+    "C (zameen)",
+    "A ki unchai",
+    "daayi taraf"
+   ],
+   "cheezon_ki_jagah": "BIE ka chitra: neeche zameen, baayi taraf 25 m ka nishaan aur chhat par A; upar B; A–B dashed raasta, B se C doosra raasta; daayi taraf neeche ka teer a.",
+   "misaal_ka_mel": "",
+   "peeche_chalti": ""
+  },
+  {
+   "naam": "Haath se chhodi gend",
+   "scale": "roz",
+   "jagahen": [
+    "haath",
+    "neeche",
+    "zameen"
+   ],
+   "cheezon_ki_jagah": "Upar khula haath, neeche zameen tak khaali jagah; gend ke saath neeche ka teer.",
+   "misaal_ka_mel": "",
+   "peeche_chalti": ""
+  },
+  {
+   "naam": "Kaagaz aur pathar",
+   "scale": "roz",
+   "jagahen": [
+    "haath",
+    "beech ki hawa",
+    "zameen"
+   ],
+   "cheezon_ki_jagah": "Do haath ek hi unchai par: baayein kaagaz, daayein pathar; neeche zameen.",
+   "misaal_ka_mel": "",
+   "peeche_chalti": ""
+  },
+  {
+   "naam": "Chaand ki sateh (1971)",
+   "scale": "antariksh",
+   "jagahen": [
+    "astronaut ke haath",
+    "chaand ki zameen",
+    "kaala aasmaan"
+   ],
+   "cheezon_ki_jagah": "Chaand ki bhoori zameen, kaala aasmaan; beech mein David Scott, ek haath mein hathoda, doosre mein pankh.",
+   "misaal_ka_mel": "",
+   "peeche_chalti": ""
+  },
+  {
+   "naam": "Earth ka gola",
+   "scale": "dharti",
+   "jagahen": [
+    "equator",
+    "poles",
+    "beech ki jagah",
+    "sateh par building"
+   ],
+   "cheezon_ki_jagah": "Globe beech mein, kendra se sateh tak radius ki lakeer; sateh par building ek bindu.",
+   "misaal_ka_mel": "",
+   "peeche_chalti": "globe dheere ghoomta rahe"
+  },
+  {
+   "naam": "Free fall ki y line",
+   "scale": "abstract",
+   "jagahen": [
+    "y = 0 (chhodne ki jagah)",
+    "neeche (minus y)",
+    "1 s ki jagah",
+    "2 s ki jagah"
+   ],
+   "cheezon_ki_jagah": "Khadi y line, upar plus; y = 0 par gend; neeche 1 s aur 2 s ki jagah; gend ke paas a aur v ke teer.",
+   "misaal_ka_mel": "",
+   "peeche_chalti": "jab gend girti ho, a ka laal teer neeche bana rahe"
+  },
+  {
+   "naam": "a–t graph (Fig. 2.7a)",
+   "scale": "abstract",
+   "jagahen": [
+    "leti axis t(s)",
+    "khadi axis a (m/s²)",
+    "−9.8 ki line"
+   ],
+   "cheezon_ki_jagah": "BIE ka graph (a): leti axis beech mein zero par, neeche −5 aur −10 ke nishaan.",
+   "misaal_ka_mel": "",
+   "peeche_chalti": ""
+  },
+  {
+   "naam": "v–t graph (Fig. 2.7b)",
+   "scale": "abstract",
+   "jagahen": [
+    "zero",
+    "5 s",
+    "−49 m/s"
+   ],
+   "cheezon_ki_jagah": "BIE ka graph (b): leti axis upar zero par, line neeche daayein jaati.",
+   "misaal_ka_mel": "",
+   "peeche_chalti": ""
+  },
+  {
+   "naam": "y–t graph (Fig. 2.7c)",
+   "scale": "abstract",
+   "jagahen": [
+    "zero",
+    "4 s",
+    "−78.4 m"
+   ],
+   "cheezon_ki_jagah": "BIE ka graph (c): leti axis upar zero par, khadi axis 0 se −90; curve neeche mudti.",
+   "misaal_ka_mel": "",
+   "peeche_chalti": ""
+  },
+  {
+   "naam": "Gend ki tasveerein",
+   "scale": "roz",
+   "jagahen": [
+    "chhodne ki jagah",
+    "pehla τ",
+    "doosra τ",
+    "teesra τ",
+    "chautha τ"
+   ],
+   "cheezon_ki_jagah": "Kaale peeche ke saamne khadi line mein gend ki tasveerein, upar paas-paas, neeche door-door; baayein time ki patti.",
+   "misaal_ka_mel": "",
+   "peeche_chalti": ""
+  },
+  {
+   "naam": "Table 2.2",
+   "scale": "abstract",
+   "jagahen": [
+    "column t",
+    "column y",
+    "column y₀ ki ikaai",
+    "column doori",
+    "column ratio"
+   ],
+   "cheezon_ki_jagah": "Paanch column ki table baayein se daayein; neeche squares ki seedhi.",
+   "misaal_ka_mel": "",
+   "peeche_chalti": ""
+  },
+  {
+   "naam": "Galileo ka kamra",
+   "scale": "roz",
+   "jagahen": [
+    "chehra",
+    "naam ka card"
+   ],
+   "cheezon_ki_jagah": "Galileo ki painting beech mein, neeche naam aur saal ka card.",
+   "misaal_ka_mel": "",
+   "peeche_chalti": ""
+  },
+  {
+   "naam": "Galileo ki dhalaan",
+   "scale": "lab",
+   "jagahen": [
+    "dhalaan ka upar",
+    "dhalaan ka neeche",
+    "paani ki ghadi"
+   ],
+   "cheezon_ki_jagah": "Lambi halki dhalaan baayein upar se daayein neeche; daayein kone mein paani ki ghadi.",
+   "misaal_ka_mel": "",
+   "peeche_chalti": ""
+  },
+  {
+   "naam": "Braking test",
+   "scale": "abstract",
+   "jagahen": [
+    "11 m/s",
+    "15 m/s",
+    "20 m/s",
+    "25 m/s"
+   ],
+   "cheezon_ki_jagah": "Chaar leti pattiyan ek ke neeche ek, baayein speed, patti ki lambai doori.",
+   "misaal_ka_mel": "",
+   "peeche_chalti": ""
+  },
+  {
+   "naam": "School zone",
+   "scale": "roz",
+   "jagahen": [
+    "school gate",
+    "sadak",
+    "speed limit board"
+   ],
+   "cheezon_ki_jagah": "Sadak ke kinare school ka gate, aage speed limit board, sadak par dheere aati gaadi.",
+   "misaal_ka_mel": "",
+   "peeche_chalti": "bachche gate se nikalte rahein"
+  },
+  {
+   "naam": "Sadak par bachcha",
+   "scale": "roz",
+   "jagahen": [
+    "driver ki aankh",
+    "driver ka dimaag",
+    "brake pedal",
+    "sadak ka kinara",
+    "sadak par bachcha"
+   ],
+   "cheezon_ki_jagah": "Driver ki seat se aage sadak; beech mein achanak bachcha; neeche pair aur brake pedal.",
+   "misaal_ka_mel": "",
+   "peeche_chalti": ""
+  },
+  {
+   "naam": "Ruler ka prayog",
+   "scale": "lab",
+   "jagahen": [
+    "upar dost ka haath",
+    "beech ki ruler",
+    "neeche aapka haath",
+    "ungliyon ka gap"
+   ],
+   "cheezon_ki_jagah": "BIE ka chitra (Fig. 2.8): upar dost ka haath ruler pakde, ruler khadi, neeche aapka thumb aur forefinger ruler ke dono taraf.",
+   "misaal_ka_mel": "",
+   "peeche_chalti": ""
+  },
+  {
+   "naam": "Tirchhi phenk",
+   "scale": "roz",
+   "jagahen": [
+    "phenkne ki jagah",
+    "sabse oonchi jagah",
+    "girne ki jagah"
+   ],
+   "cheezon_ki_jagah": "Khula maidan bagal se: baayein phenkne wala, daayein khaali jagah jahan gend mudti hai.",
+   "misaal_ka_mel": "",
+   "peeche_chalti": ""
+  }
+ ],
+ "lines": [
+  {
+   "n": 1,
+   "kaam": [
+    "yaad",
+    "ishaara"
+   ],
+   "shape": "kram",
+   "duniya": "Sadak",
+   "cheezein": [
+    "Gaadi",
+    "dₛ ka teer"
+   ],
+   "kriya": "aana-jaana",
+   "shabd": "brake wali gaadi par lautte",
+   "raasta": "brake ki jagah (0 m) → rukne ki jagah (40 m)",
+   "badlaav": "",
+   "dekhna": "laal gaadi phir sadak par; brake lage aur woh dheemi ho"
+  },
+  {
+   "n": 2,
+   "kaam": [
+    "daava"
+   ],
+   "shape": "kram",
+   "duniya": "Sadak",
+   "cheezein": [
+    "Gaadi",
+    "Brake pedal"
+   ],
+   "kriya": "aana-jaana",
+   "shabd": "kuch doori aur chalti",
+   "raasta": "brake ki jagah (0 m) → rukne ki jagah (40 m)",
+   "badlaav": "",
+   "dekhna": "brake light jale; gaadi turant na ruke, aage fisalti chale"
+  },
+  {
+   "n": 3,
+   "kaam": [
+    "naya shabd"
+   ],
+   "shape": "ek baat",
+   "duniya": "Sadak",
+   "cheezein": [
+    "dₛ ka teer",
+    "Gaadi"
+   ],
+   "kriya": "dikhna",
+   "shabd": "stopping distance",
+   "raasta": "",
+   "badlaav": "",
+   "dekhna": "brake ki jagah se ruki gaadi tak narangi teer 'dₛ'; bade shabd 'STOPPING DISTANCE' ud kar teer par"
+  },
+  {
+   "n": 4,
+   "kaam": [
+    "daava"
+   ],
+   "shape": "ek baat",
+   "duniya": "Sadak",
+   "cheezein": [
+    "dₛ ka teer",
+    "Gaadi"
+   ],
+   "kriya": "chamakna",
+   "shabd": "Road safety",
+   "raasta": "",
+   "badlaav": "",
+   "dekhna": "dₛ ka teer chamke; uske aage sadak par chhota chetaavni ka nishaan"
+  },
+  {
+   "n": 5,
+   "kaam": [
+    "samjhaana"
+   ],
+   "shape": "kaaran-nateeja",
+   "duniya": "Sadak",
+   "cheezein": [
+    "v₀ ka teer",
+    "a ka teer",
+    "dₛ ka teer"
+   ],
+   "kriya": "dikhna",
+   "shabd": "do cheezon",
+   "raasta": "",
+   "badlaav": "",
+   "dekhna": "do card apne shabd par: neela 'v₀', laal 'brake ki taakat'; dono se teer dₛ tak"
+  },
+  {
+   "n": 6,
+   "kaam": [
+    "naya shabd"
+   ],
+   "shape": "ek baat",
+   "duniya": "Sadak",
+   "cheezein": [
+    "a ka teer"
+   ],
+   "kriya": "dikhna",
+   "shabd": "deceleration",
+   "raasta": "",
+   "badlaav": "",
+   "dekhna": "laal teer par bade shabd 'DECELERATION', neeche chhota 'retardation'"
+  },
+  {
+   "n": 7,
+   "kaam": [
+    "kyun"
+   ],
+   "shape": "teer-bal",
+   "duniya": "Sadak",
+   "cheezein": [
+    "v ka teer",
+    "a ka teer",
+    "Gaadi"
+   ],
+   "kriya": "dikhna",
+   "shabd": "ulti disha",
+   "raasta": "",
+   "badlaav": "",
+   "dekhna": "gaadi par hara teer aage, laal teer peeche; teer se 'dheemi'"
+  },
+  {
+   "n": 8,
+   "kaam": [
+    "samjhaana"
+   ],
+   "shape": "teer-bal",
+   "duniya": "Sadak",
+   "cheezein": [
+    "v₀ ka teer",
+    "a ka teer"
+   ],
+   "kriya": "dikhna",
+   "shabd": "a minus",
+   "raasta": "",
+   "badlaav": "",
+   "dekhna": "neele teer par '+', laal teer par '−'"
+  },
+  {
+   "n": 9,
+   "kaam": [
+    "samjhaana"
+   ],
+   "shape": "ek baat",
+   "duniya": "Sadak",
+   "cheezein": [
+    "Gaadi",
+    "v ka teer"
+   ],
+   "kriya": "mitna",
+   "shabd": "v = 0",
+   "raasta": "",
+   "badlaav": "ruki gaadi ka hara teer simat kar 0",
+   "dekhna": "gaadi ruke, hara teer simat kar bindu bane, label 'v = 0'"
+  },
+  {
+   "n": 10,
+   "kaam": [
+    "samjhaana"
+   ],
+   "shape": "sutra",
+   "duniya": "Equation ka board",
+   "cheezein": [
+    "Teesri equation",
+    "Paanch khaane"
+   ],
+   "kriya": "dikhna",
+   "shabd": "0 = v₀² + 2a dₛ",
+   "raasta": "",
+   "badlaav": "",
+   "dekhna": "t ka khaana khaali; v² = v₀² + 2ax chune; v = 0 aur x ki jagah dₛ baithe: 0 = v₀² + 2a dₛ"
+  },
+  {
+   "n": 11,
+   "kaam": [
+    "samjhaana"
+   ],
+   "shape": "sutra",
+   "duniya": "Equation ka board",
+   "cheezein": [
+    "Teesri equation"
+   ],
+   "kriya": "roop badalna",
+   "shabd": "dₛ = −v₀²/2a",
+   "raasta": "",
+   "badlaav": "0 = v₀² + 2a dₛ ab dₛ = −v₀²/2a",
+   "dekhna": "v₀² paar jaakar minus bane, 2a neeche jaaye: dₛ = −v₀²/2a"
+  },
+  {
+   "n": 12,
+   "kaam": [
+    "kyun"
+   ],
+   "shape": "ginti",
+   "duniya": "Equation ka board",
+   "cheezein": [
+    "Teesri equation",
+    "Hisaab"
+   ],
+   "kriya": "roop badalna",
+   "shabd": "dₛ plus aata",
+   "raasta": "",
+   "badlaav": "a = −5 rakhte hi do minus mil kar dₛ plus",
+   "dekhna": "a ki jagah laal '−5' baithe; upar ka minus aur a ka minus mil kar '+' bane; dₛ = +40 m"
+  },
+  {
+   "n": 13,
+   "kaam": [
+    "exam"
+   ],
+   "shape": "tulna",
+   "duniya": "Equation ka board",
+   "cheezein": [
+    "Teesri equation"
+   ],
+   "kriya": "dikhna",
+   "shabd": "dₛ = v₀²/2a",
+   "raasta": "",
+   "badlaav": "",
+   "dekhna": "chhota exam-nishaan; paas mein doosra roop dₛ = v₀²/2a, a ke paas '|a| (size)'"
+  },
+  {
+   "n": 14,
+   "kaam": [
+    "daava"
+   ],
+   "shape": "tulna",
+   "duniya": "Equation ka board",
+   "cheezein": [
+    "Teesri equation"
+   ],
+   "kriya": "chamakna",
+   "shabd": "ek hi baat",
+   "raasta": "",
+   "badlaav": "",
+   "dekhna": "dono roop saath, beech mein '=' chamke"
+  },
+  {
+   "n": 15,
+   "kaam": [
+    "samjhaana"
+   ],
+   "shape": "sutra",
+   "duniya": "Equation ka board",
+   "cheezein": [
+    "Teesri equation"
+   ],
+   "kriya": "chamakna",
+   "shabd": "v₀ ka square",
+   "raasta": "",
+   "badlaav": "",
+   "dekhna": "v₀² ka '²' chamke"
+  },
+  {
+   "n": 16,
+   "kaam": [
+    "naya shabd"
+   ],
+   "shape": "sutra",
+   "duniya": "Equation ka board",
+   "cheezein": [
+    "Teesri equation"
+   ],
+   "kriya": "dikhna",
+   "shabd": "proportional to the square",
+   "raasta": "",
+   "badlaav": "",
+   "dekhna": "dₛ ∝ v₀² bane; bade shabd 'PROPORTIONAL TO THE SQUARE'"
+  },
+  {
+   "n": 17,
+   "kaam": [
+    "matlab"
+   ],
+   "shape": "ginti",
+   "duniya": "Sadak",
+   "cheezein": [
+    "dₛ ka teer",
+    "v₀ ka teer"
+   ],
+   "kriya": "naapna",
+   "shabd": "chaar guna",
+   "raasta": "",
+   "badlaav": "",
+   "dekhna": "neela v₀ teer do guna ho; dₛ ka teer chaar barabar tukdon jitna lamba ho jaaye"
+  },
+  {
+   "n": 18,
+   "kaam": [
+    "yaad"
+   ],
+   "shape": "kram",
+   "duniya": "Sadak",
+   "cheezein": [
+    "Gaadi",
+    "dₛ ka teer"
+   ],
+   "kriya": "aana-jaana",
+   "shabd": "40 m mein rukti",
+   "raasta": "brake ki jagah (0 m) → rukne ki jagah (40 m)",
+   "badlaav": "",
+   "dekhna": "upar ki lane mein gaadi 20 m/s se brake lagakar 40 m par ruke, narangi patti '40 m'"
+  },
+  {
+   "n": 19,
+   "kaam": [
+    "samjhaana"
+   ],
+   "shape": "tulna",
+   "duniya": "Sadak",
+   "cheezein": [
+    "Gaadi",
+    "dₛ ka teer"
+   ],
+   "kriya": "aana-jaana",
+   "shabd": "160 m mein rukegi",
+   "raasta": "brake ki jagah (0 m) → aage ki sadak (160 m)",
+   "badlaav": "",
+   "dekhna": "neeche ki lane mein wahi gaadi 40 m/s se brake lagakar 160 m par ruke; patti upar wali se chaar guna"
+  },
+  {
+   "n": 20,
+   "kaam": [
+    "daava"
+   ],
+   "shape": "tulna",
+   "duniya": "Sadak",
+   "cheezein": [
+    "dₛ ka teer"
+   ],
+   "kriya": "naapna",
+   "shabd": "bahut zyada badh gayi",
+   "raasta": "",
+   "badlaav": "",
+   "dekhna": "speed ka chhota teer thoda badhe aur dₛ ki patti bahut lambi khinche"
+  },
+  {
+   "n": 21,
+   "kaam": [
+    "prayog"
+   ],
+   "shape": "ginti",
+   "duniya": "Braking test",
+   "cheezein": [
+    "Doori ki pattiyan"
+   ],
+   "kriya": "bharna-khaali",
+   "shabd": "10 m, 20 m, 34 m aur 50 m",
+   "raasta": "",
+   "badlaav": "chaar pattiyan bhari: 11 m/s par 10 m, 15 par 20 m, 20 par 34 m, 25 par 50 m",
+   "dekhna": "chaar test: har speed ke saamne patti apne number tak bhare"
+  },
+  {
+   "n": 22,
+   "kaam": [
+    "sawaal"
+   ],
+   "shape": "ek baat",
+   "duniya": "Braking test",
+   "cheezein": [
+    "Doori ki pattiyan"
+   ],
+   "kriya": "chamakna",
+   "shabd": "mel khata",
+   "raasta": "",
+   "badlaav": "",
+   "dekhna": "pattiyon ke paas 'v₀²?' aur '?'"
+  },
+  {
+   "n": 23,
+   "kaam": [
+    "jawab"
+   ],
+   "shape": "ek baat",
+   "duniya": "Braking test",
+   "cheezein": [
+    "Doori ki pattiyan"
+   ],
+   "kriya": "chamakna",
+   "shabd": "lagbhag mel khata",
+   "raasta": "",
+   "badlaav": "",
+   "dekhna": "v₀² ki halki curve pattiyon ke siron ke paas se guzre; ✓ 'lagbhag'"
+  },
+  {
+   "n": 24,
+   "kaam": [
+    "samjhaana"
+   ],
+   "shape": "ginti",
+   "duniya": "Braking test",
+   "cheezein": [
+    "Doori ki pattiyan",
+    "Hisaab"
+   ],
+   "kriya": "dikhna",
+   "shabd": "2.3 ka square lagbhag 5.2",
+   "raasta": "",
+   "badlaav": "",
+   "dekhna": "25/11 ≈ 2.3 aur 2.3² ≈ 5.2 likha jaaye"
+  },
+  {
+   "n": 25,
+   "kaam": [
+    "samjhaana"
+   ],
+   "shape": "ginti",
+   "duniya": "Braking test",
+   "cheezein": [
+    "Doori ki pattiyan"
+   ],
+   "kriya": "naapna",
+   "shabd": "5 guna",
+   "raasta": "",
+   "badlaav": "",
+   "dekhna": "10 m ki patti uth kar 50 m ki patti par 5 baar baithe"
+  },
+  {
+   "n": 26,
+   "kaam": [
+    "samjhaana"
+   ],
+   "shape": "ginti",
+   "duniya": "Braking test",
+   "cheezein": [
+    "Doori ki pattiyan",
+    "Hisaab"
+   ],
+   "kriya": "dikhna",
+   "shabd": "5.6 se 6.3 m/s²",
+   "raasta": "",
+   "badlaav": "",
+   "dekhna": "har patti ke aage v₀²/2dₛ: 6.05, 5.6, 5.9, 6.25 m/s²; sab ek patli patti '5.6–6.3' mein"
+  },
+  {
+   "n": 27,
+   "kaam": [
+    "kyun"
+   ],
+   "shape": "kaaran-nateeja",
+   "duniya": "School zone",
+   "cheezein": [
+    "Speed limit board",
+    "School"
+   ],
+   "kriya": "dikhna",
+   "shabd": "speed limits kam",
+   "raasta": "",
+   "badlaav": "",
+   "dekhna": "school gate ke paas kam speed ka board"
+  },
+  {
+   "n": 28,
+   "kaam": [
+    "daava"
+   ],
+   "shape": "kaaran-nateeja",
+   "duniya": "School zone",
+   "cheezein": [
+    "Speed limit board",
+    "dₛ ka teer"
+   ],
+   "kriya": "chamakna",
+   "shabd": "badi wajah",
+   "raasta": "",
+   "badlaav": "",
+   "dekhna": "dₛ ka teer se board tak teer chamke"
+  },
+  {
+   "n": 29,
+   "kaam": [
+    "misaal"
+   ],
+   "shape": "ginti",
+   "duniya": "School zone",
+   "cheezein": [
+    "Gaadi",
+    "dₛ ka teer"
+   ],
+   "kriya": "naapna",
+   "shabd": "ek-chauthai",
+   "raasta": "",
+   "badlaav": "",
+   "dekhna": "speed aadhi hote hi dₛ ki patti chaar tukdon mein se ek reh jaaye"
+  },
+  {
+   "n": 30,
+   "kaam": [
+    "misaal"
+   ],
+   "shape": "kaaran-nateeja",
+   "duniya": "School zone",
+   "cheezein": [
+    "Gaadi",
+    "Bachcha",
+    "School"
+   ],
+   "kriya": "aana-jaana",
+   "shabd": "bacha sakti",
+   "raasta": "sadak → school gate",
+   "badlaav": "",
+   "dekhna": "dheemi gaadi brake lage aur sadak paar karte bachche se pehle ruk jaaye; beech ki bachi doori chamke"
+  }
+ ]
+}

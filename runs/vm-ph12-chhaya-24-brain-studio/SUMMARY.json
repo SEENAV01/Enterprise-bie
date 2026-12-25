@@ -1,0 +1,83 @@
+{
+ "schema": "bie.studio-run/1",
+ "section": "studio",
+ "stage": "tags",
+ "status": "ok",
+ "maker": "claude (Claude Code on Navin's Claude plan): BIE's writer writing the chhaya with the sawaal-suchi",
+ "model": "opus, effort xhigh",
+ "cost": {
+  "total_inr": 0.0
+ },
+ "error": null,
+ "steps": [
+  {
+   "round": 0,
+   "turns": 20,
+   "usage": {
+    "input_tokens": 3213477,
+    "output_tokens": 302696
+   },
+   "minutes": 39.7,
+   "problems": 0,
+   "reply": "hai, isliye kisi line mein `hisaab`, `smiles` ya `sutra` nahi hai.\n- Kisi line ko `naya` ki zaroorat nahi padi.\n\nHar `shabd` maine haath se mila kar dekha ki woh apni line mein hubahu hai. Par Bash ki ijazat nahi mili, isliye JSON ki machine jaanch nahi chala saka; asli jaanch BIE ka checker karega."
+  }
+ ],
+ "film": "h2-4",
+ "held": [],
+ "example": "11.6.3a",
+ "jaan": {
+  "lines": 460,
+  "happening": 200,
+  "happening_percent": 43.5,
+  "still": 260,
+  "trips": 91,
+  "changes": 100,
+  "worlds": 32,
+  "worlds_flowing": 8,
+  "asks": 31,
+  "asks_by_action": 31,
+  "misaal": 12,
+  "kahani": 6,
+  "prayog": 9,
+  "kriya": {
+   "dikhna": 165,
+   "aana-jaana": 90,
+   "chamakna": 59,
+   "roop badalna": 35,
+   "naapna": 29,
+   "bharna-khaali": 19,
+   "judna": 14,
+   "mitna": 10,
+   "bas dikhana": 9,
+   "ghoomna": 6,
+   "ginna": 6,
+   "tootna": 6,
+   "pakadna-chhodna": 5,
+   "dhoondhna": 4,
+   "khulna-band": 3
+  },
+  "naye": 0
+ },
+ "problems": [],
+ "rounds": 1,
+ "lines": 460,
+ "films": [
+  "h2-4a",
+  "h2-4b",
+  "h2-4c",
+  "h2-4d",
+  "h2-4e",
+  "h2-4f",
+  "h2-4g",
+  "h2-4h",
+  "h2-4i",
+  "h2-4j",
+  "h2-4k",
+  "h2-4l"
+ ],
+ "usage": {
+  "input_tokens": 3213477,
+  "output_tokens": 302696
+ },
+ "minutes": 39.7
+}
