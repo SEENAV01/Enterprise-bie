@@ -1,0 +1,555 @@
+{
+ "title": "h2-1d · relative velocity apni train par (25 lines)",
+ "look": "Indian railway countryside in warm late-morning daylight. Aapki train: red coaches with one yellow stripe and a red engine. Doosri (bagal wali) train: an all-yellow electric passenger train with a driver's cab at each end. Rails steel grey on brown ballast with wooden sleepers. The farmer: white dhoti and kurta, green turban. The boy (aap): about eleven, yellow t-shirt; the uncle: light-blue shirt. The ball: a white tennis ball. The cars: one blue, one grey. The two tracks, the number line, the farmer's field, the station from above and the chapter models as clean photoreal museum-model railway dioramas on a plain soft light-grey background, matte natural materials; the inside of the train and the road as real photographs in natural light. Velocity arrows green, the number line blue, the force arrow magenta.",
+ "shots": [
+  {
+   "id": "S1", "title": "Do patriyan", "key": "Do trainein ek hi disha mein: aapki 100, doosri 80 km per ghanta.", "covers": [],
+   "visual": {"type": "cutaway",
+    "image_prompt": "16:9 photoreal 3D cutaway render, like a museum model railway diorama, on a plain soft light-grey studio background, simple clear shapes, even soft light, matte natural materials, everything sharp. A high side view, seen from the side and a little above, so two straight parallel railway tracks are both fully in view, one above the other, running exactly from the left edge to the right edge: the far track with its rails at y 38 to 42 and the near track with its rails at y 62 to 66, steel-grey rails on brown ballast with wooden sleepers, a strip of short green grass between the two tracks (y 43 to 58). On the far track a short all-yellow electric passenger train facing right: a driver's cab at each end and one coach between them, from x 14 to x 42, its body from y 24 to y 41, its wheels on the rails. On the near track a short passenger train facing right: a red engine at the front (its nose at x 52) and two red coaches with one yellow stripe along their side and a row of windows, from x 18 to x 52, its body from y 47 to y 65, its wheels on the rails. The two trains do not overlap each other. The track ahead of both trains (x 54 to 97) is open and empty. In the lower-left corner, in front of the near track, a small patch of green crops (x 0 to 16, y 70 to 84) with a farmer figure standing in it at x 7 (from y 50 to y 82): white dhoti, white kurta, green turban, facing the tracks with his face turned a little towards the viewer. The background above the far train (y 3 to 22) is plain and clear. The bottom of the picture (y 84 to 100) is plain light-grey ground. No people other than the farmer. No text, no letters, no numbers, no signboards, no logos anywhere.",
+    "svg": "", "library": "", "same_as": "", "turn": 0, "scene3d": "",
+    "parts": [
+     {"id": "red_train", "name": "Aapki train", "looks": "the short red passenger train with one yellow stripe on the near track, from x 14 to its engine's nose at x 69, y 48 to 67", "seen": "", "state": 0, "whole_from": "", "fill_from": []},
+     {"id": "yellow_train", "name": "Doosri train", "looks": "the short all-yellow electric passenger train on the far track, from x 3 to x 46, y 19 to 41, a driver's cab at each end", "seen": "", "state": 0, "whole_from": "", "fill_from": []}
+    ],
+    "steps": []},
+   "dive": {"x": -1, "y": -1}, "place": "Do patriyan", "aside": true, "analogy": false, "split": {"left": "", "right": ""}, "table": [],
+   "figure": {"svg": "", "title": "", "on": [], "shot": "", "corner": ""}, "enter": "", "enter_at": {"x": -1, "y": -1}, "mood": "bright",
+   "sentences": [
+    {"roman": "Chalo, relative velocity ko apni train par aazmaate hain.",
+     "voice": "चलो, रिलेटिव वेलोसिटी को अपनी ट्रेन पर आज़माते हैं।",
+     "pins": [], "arrows": [], "effects": [], "focus": [], "zoom": {"x": 50, "y": 50, "scale": 1.0},
+     "moves": [], "grows": [], "fuses": [], "reacts": [], "cycles": [],
+     "acts": [
+      {"part": "red_train", "do": "glow", "toward": [], "turns": 0, "rider": "", "with_part": "", "follow": false},
+      {"part": "yellow_train", "do": "arrive", "toward": [3, 31], "turns": 0, "rider": "", "with_part": "", "follow": false}
+     ],
+     "step": 0, "count": {"x": 50, "y": 86, "groups": [], "then": []}, "teaches": [], "beyond": "", "part": "concept", "real_time": "", "to_step": -1,
+     "words": [], "sketch": [], "unsketch": [], "board": {"add": [], "lit": ""}, "sounds": [], "voices": []},
+    {"roman": "Aapki train 100 km per ghanta se chal rahi hai, aur bagal ki patri par doosri train usi disha mein 80 km per ghanta se.",
+     "voice": "आपकी ट्रेन सौ किलोमीटर पर घंटा से चल रही है, और बगल की पटरी पर दूसरी ट्रेन उसी दिशा में अस्सी किलोमीटर पर घंटा से।",
+     "pins": [], "arrows": [], "effects": [], "focus": [], "zoom": {"x": 50, "y": 50, "scale": 1.0},
+     "moves": [], "grows": [], "fuses": [], "reacts": [], "cycles": [],
+     "acts": [
+      {"part": "red_train", "do": "go", "toward": [62, 57], "turns": 0, "rider": "", "with_part": "", "follow": false},
+      {"part": "yellow_train", "do": "go", "toward": [40.5, 31], "turns": 0, "rider": "", "with_part": "", "follow": false}
+     ],
+     "step": 0, "count": {"x": 50, "y": 86, "groups": [], "then": []}, "teaches": [], "beyond": "", "part": "concept", "real_time": "", "to_step": -1,
+     "words": [],
+     "sketch": [
+      {"id": "v_red", "kind": "arrow", "points": [[56, 75], [80, 75]], "text": "100 km/h", "style": "ink", "colour": "green", "hand": true, "icon": "", "on": "100"},
+      {"id": "v_yellow", "kind": "arrow", "points": [[38, 14], [57, 14]], "text": "80 km/h", "style": "ink", "colour": "green", "hand": true, "icon": "", "on": "80"}
+     ],
+     "unsketch": [], "board": {"add": [], "lit": ""}, "sounds": [], "voices": []},
+    {"roman": "Kisaan ke liye dono tez bhaag rahi hain.",
+     "voice": "किसान के लिए दोनों तेज़ भाग रही हैं।",
+     "pins": [], "arrows": [], "effects": [], "focus": [], "zoom": {"x": 50, "y": 50, "scale": 1.0},
+     "moves": [], "grows": [], "fuses": [], "reacts": [], "cycles": [], "acts": [],
+     "step": 0, "count": {"x": 50, "y": 86, "groups": [], "then": []}, "teaches": [], "beyond": "", "part": "concept", "real_time": "", "to_step": -1,
+     "words": [],
+     "sketch": [
+      {"id": "eye_kisaan", "kind": "icon", "points": [[12, 52]], "text": "", "style": "ink", "colour": "white", "hand": false, "size": 3, "icon": "eye", "on": "Kisaan"},
+      {"id": "nazar", "kind": "line", "points": [[14, 52], [31, 46]], "text": "", "style": "thought", "colour": "", "hand": false, "icon": "", "on": "Kisaan"},
+      {"id": "sr1", "kind": "line", "points": [[26, 53], [32, 53]], "text": "", "style": "ink", "colour": "white", "hand": true, "icon": "", "on": "tez"},
+      {"id": "sr2", "kind": "line", "points": [[25, 58], [32, 58]], "text": "", "style": "ink", "colour": "white", "hand": true, "icon": "", "on": "tez"},
+      {"id": "sr3", "kind": "line", "points": [[26, 63], [32, 63]], "text": "", "style": "ink", "colour": "white", "hand": true, "icon": "", "on": "tez"},
+      {"id": "sy1", "kind": "line", "points": [[12, 27], [17, 27]], "text": "", "style": "ink", "colour": "white", "hand": true, "icon": "", "on": "bhaag"},
+      {"id": "sy2", "kind": "line", "points": [[11, 32], [17, 32]], "text": "", "style": "ink", "colour": "white", "hand": true, "icon": "", "on": "bhaag"},
+      {"id": "sy3", "kind": "line", "points": [[12, 37], [17, 37]], "text": "", "style": "ink", "colour": "white", "hand": true, "icon": "", "on": "bhaag"}
+     ],
+     "unsketch": [], "board": {"add": [], "lit": ""}, "sounds": [{"kind": "whoosh", "on": "bhaag"}], "voices": []}
+   ]
+  },
+  {
+   "id": "S2", "title": "Apni khidki se", "key": "Aapki khidki se doosri train dheere peeche khisakti dikhti hai.", "covers": [],
+   "visual": {"type": "photo",
+    "image_prompt": "16:9 real photograph from inside a moving Indian passenger train coach, the camera at seat height looking straight out sideways through a wide open window, its glass pane slid down and no bars. The window opening fills the whole width of the picture, from the left edge to the right edge, between the dark-grey metal top of the window frame (y 0 to 10) and the grey metal window sill (y 66 to 74); below the sill the coach's plain cream inner wall (y 74 to 100). Through the window, very close on the next track, an all-yellow electric passenger train running the same way: its long yellow side with a row of windows fills the view from the left edge to its driver's cab at the right end (the cab's front at x 68), its body from y 22 to y 62, sharp and whole. To the right of the cab (x 70 to 100) the open track ahead and green fields. Above the yellow train (y 10 to 22) blue sky and distant fields and trees, slightly motion-blurred as seen from a fast train. No people. Natural daylight, natural colour. No text, no letters, no numbers, no logos anywhere.",
+    "svg": "", "library": "", "same_as": "", "turn": 0, "scene3d": "",
+    "parts": [
+     {"id": "yellow_train", "name": "Doosri train", "looks": "the all-yellow passenger train seen through the window, its side from the left edge to its driver's cab at x 72, y 20 to 68", "seen": "", "state": 0, "whole_from": "", "fill_from": []}
+    ],
+    "steps": []},
+   "dive": {"x": -1, "y": -1}, "place": "Apni khidki se", "aside": true, "analogy": false, "split": {"left": "", "right": ""}, "table": [],
+   "figure": {"svg": "", "title": "", "on": [], "shot": "", "corner": ""}, "enter": "", "enter_at": {"x": -1, "y": -1}, "mood": "bright",
+   "sentences": [
+    {"roman": "Par aapki khidki se doosri train dheere-dheere peeche khisakti dikhti hai.",
+     "voice": "पर आपकी खिड़की से दूसरी ट्रेन धीरे-धीरे पीछे खिसकती दिखती है।",
+     "pins": [{"label": "Khidki", "x": 84, "y": 80, "card": false, "bubble": false}],
+     "arrows": [], "effects": [], "focus": [], "zoom": {"x": 50, "y": 50, "scale": 1.0},
+     "moves": [], "grows": [], "fuses": [], "reacts": [], "cycles": [],
+     "acts": [
+      {"part": "yellow_train", "do": "go", "toward": [18, 45], "turns": 0, "rider": "", "with_part": "", "follow": false}
+     ],
+     "step": 0, "count": {"x": 50, "y": 86, "groups": [], "then": []}, "teaches": [], "beyond": "", "part": "concept", "real_time": "", "to_step": -1,
+     "words": [],
+     "sketch": [
+      {"id": "peeche_k", "kind": "arrow", "points": [[62, 15], [46, 15]], "text": "peeche", "style": "ink", "colour": "white", "hand": true, "icon": "", "on": "peeche"}
+     ],
+     "unsketch": [], "board": {"add": [], "lit": ""}, "sounds": [], "voices": []}
+   ]
+  },
+  {
+   "id": "S3", "title": "Do patriyan: har ghante 20 km", "key": "Har ghante doosri train aapse 20 km aur peeche.", "covers": [],
+   "visual": {"type": "cutaway",
+    "image_prompt": "16:9 photoreal 3D cutaway render, like a museum model railway diorama, on a plain soft light-grey studio background, simple clear shapes, even soft light, matte natural materials, everything sharp. A high side view, seen from the side and a little above, so two straight parallel railway tracks are both fully in view, one above the other, running exactly from the left edge to the right edge: the far track with its rails at y 38 to 42 and the near track with its rails at y 62 to 66, steel-grey rails on brown ballast with wooden sleepers, a strip of short green grass between the two tracks (y 43 to 58). On the far track a short all-yellow electric passenger train facing right: a driver's cab at each end and one coach between them, from x 14 to x 42, its body from y 24 to y 41, its wheels on the rails. On the near track a short passenger train facing right: a red engine at the front (its nose at x 52) and two red coaches with one yellow stripe along their side and a row of windows, from x 18 to x 52, its body from y 47 to y 65, its wheels on the rails. The two trains do not overlap each other. The track ahead of both trains (x 54 to 97) is open and empty. In the lower-left corner, in front of the near track, a small patch of green crops (x 0 to 16, y 70 to 84) with a farmer figure standing in it at x 7 (from y 50 to y 82): white dhoti, white kurta, green turban, facing the tracks with his face turned a little towards the viewer. The background above the far train (y 3 to 22) is plain and clear. The bottom of the picture (y 84 to 100) is plain light-grey ground. No people other than the farmer. No text, no letters, no numbers, no signboards, no logos anywhere.",
+    "svg": "", "library": "", "same_as": "S1", "turn": 0, "scene3d": "",
+    "parts": [
+     {"id": "yellow_train", "name": "Doosri train", "looks": "the short all-yellow electric passenger train on the far track, from x 3 to x 46, y 19 to 41, a driver's cab at each end", "seen": "", "state": 0, "whole_from": "", "fill_from": []}
+    ],
+    "steps": []},
+   "dive": {"x": -1, "y": -1}, "place": "Do patriyan", "aside": true, "analogy": false, "split": {"left": "", "right": ""}, "table": [],
+   "figure": {"svg": "", "title": "", "on": [], "shot": "", "corner": ""}, "enter": "", "enter_at": {"x": -1, "y": -1}, "mood": "bright",
+   "sentences": [
+    {"roman": "Har ghante woh aapse 20 km aur peeche ho jaati hai.",
+     "voice": "हर घंटे वह आपसे बीस किलोमीटर और पीछे हो जाती है।",
+     "pins": [], "arrows": [], "effects": [], "focus": [], "zoom": {"x": 50, "y": 50, "scale": 1.0},
+     "moves": [], "grows": [], "fuses": [], "reacts": [], "cycles": [],
+     "acts": [
+      {"part": "yellow_train", "do": "glow", "toward": [], "turns": 0, "rider": "", "with_part": "", "follow": false}
+     ],
+     "step": 0, "count": {"x": 50, "y": 86, "groups": [], "then": []}, "teaches": [], "beyond": "", "part": "concept", "real_time": "", "to_step": -1,
+     "words": [],
+     "sketch": [
+      {"id": "ghadi_5", "kind": "icon", "points": [[80, 12]], "text": "", "style": "ink", "colour": "white", "hand": false, "size": 5, "icon": "clock", "on": "ghante"},
+      {"id": "doori_20", "kind": "measure", "points": [[46, 22], [69, 22]], "text": "20 km", "style": "ink", "colour": "white", "hand": true, "icon": "", "on": "20"},
+      {"id": "peeche_5", "kind": "arrow", "points": [[40, 13], [26, 13]], "text": "peeche", "style": "ink", "colour": "white", "hand": true, "icon": "", "on": "peeche"}
+     ],
+     "unsketch": [], "board": {"add": [], "lit": ""}, "sounds": [{"kind": "tick", "on": "ghante"}], "voices": []}
+   ]
+  },
+  {
+   "id": "S4", "title": "Patri ki number line", "key": "Aapse dekhne par: doosri ki velocity minus aapki velocity = −20 km per ghanta.", "covers": [], "abstract": true,
+   "visual": {"type": "cutaway",
+    "image_prompt": "16:9 photoreal 3D render, like a museum model railway diorama, on a plain soft light-grey studio background, simple clear shapes, even soft light, matte natural materials, everything sharp. A high side view of two straight parallel railway tracks running exactly from the left edge to the right edge, one above the other: the far track with its rails at y 36 to 40 and the near track with its rails at y 54 to 58, steel-grey rails on brown ballast with wooden sleepers. On the far track a short all-yellow electric passenger train facing right, a driver's cab at each end and one coach between them, from x 22 to x 48, its body from y 24 to y 39. On the near track a short passenger train facing right: a red engine at the front (its nose at x 50) and two red coaches with one yellow stripe, from x 16 to x 50, its body from y 42 to y 57. Below the near track a long flat blue strip like a ruler (y 64 to 68) runs from x 3 to x 97, with one white upright mark at its exact centre (x 50) and no other marks. The background above the trains (y 3 to 22) is plain and clear, kept empty for writing. The bottom of the picture (y 70 to 100) is plain light-grey ground. No people. No text, no letters, no numbers, no signboards, no logos anywhere.",
+    "svg": "", "library": "", "same_as": "", "turn": 0, "scene3d": "",
+    "parts": [
+     {"id": "red_train", "name": "Aapki train", "looks": "the red passenger train with one yellow stripe on the near track, from x 11 to its engine's nose at x 87, y 54 to 70", "seen": "", "state": 0, "whole_from": "", "fill_from": []},
+     {"id": "yellow_train", "name": "Doosri train", "looks": "the all-yellow electric passenger train on the far track, from x 16 to x 66, y 33 to 51", "seen": "", "state": 0, "whole_from": "", "fill_from": []}
+    ],
+    "steps": []},
+   "dive": {"x": -1, "y": -1}, "place": "Patri ki number line", "aside": false, "split": {"left": "", "right": ""}, "table": [],
+   "figure": {"svg": "", "title": "", "on": [], "shot": "", "corner": ""}, "enter": "", "enter_at": {"x": -1, "y": -1}, "mood": "calm",
+   "sentences": [
+    {"roman": "Ise number line par likho, jo abhi dekhi: apni train ki disha ko plus maano.",
+     "voice": "इसे नंबर लाइन पर लिखो, जो अभी देखी: अपनी ट्रेन की दिशा को प्लस मानो।",
+     "pins": [{"label": "Number line", "x": 14, "y": 78, "card": false, "bubble": false}],
+     "arrows": [], "effects": [], "focus": [], "zoom": {"x": 50, "y": 50, "scale": 1.0},
+     "moves": [], "grows": [], "fuses": [], "reacts": [], "cycles": [], "acts": [],
+     "step": 0, "count": {"x": 50, "y": 86, "groups": [], "then": []}, "teaches": [], "beyond": "", "part": "prerequisite", "real_time": "", "to_step": -1,
+     "words": [],
+     "sketch": [
+      {"id": "zero_a", "kind": "text", "points": [[50, 74]], "text": "0", "style": "ink", "colour": "white", "hand": false, "icon": "", "on": "number line"},
+      {"id": "plus_a", "kind": "arrow", "points": [[52, 78], [72, 78]], "text": "+", "style": "ink", "colour": "green", "hand": true, "icon": "", "on": "plus"},
+      {"id": "plus_side_a", "kind": "text", "points": [[94, 74]], "text": "+", "style": "ink", "colour": "white", "hand": false, "icon": "", "on": "plus"},
+      {"id": "minus_side_a", "kind": "text", "points": [[6, 74]], "text": "−", "style": "ink", "colour": "white", "hand": false, "icon": "", "on": "maano"}
+     ],
+     "unsketch": [], "board": {"add": [], "lit": ""}, "sounds": [], "voices": []},
+    {"roman": "Aapse dekhne par doosri train ki velocity hoti hai: zameen ke hisaab se uski velocity, minus aapki velocity.",
+     "voice": "आपसे देखने पर दूसरी ट्रेन की वेलोसिटी होती है: ज़मीन के हिसाब से उसकी वेलोसिटी, माइनस आपकी वेलोसिटी।",
+     "pins": [], "arrows": [], "effects": [], "focus": [], "zoom": {"x": 50, "y": 50, "scale": 1.0},
+     "moves": [], "grows": [], "fuses": [], "reacts": [], "cycles": [],
+     "acts": [
+      {"part": "yellow_train", "do": "glow", "toward": [], "turns": 0, "rider": "", "with_part": "", "follow": false},
+      {"part": "red_train", "do": "glow", "toward": [], "turns": 0, "rider": "", "with_part": "", "follow": false}
+     ],
+     "step": 0, "count": {"x": 50, "y": 86, "groups": [], "then": []}, "teaches": [], "beyond": "", "part": "concept", "real_time": "", "to_step": -1,
+     "words": [],
+     "sketch": [
+      {"id": "niyam_a", "kind": "formula", "points": [[50, 9]], "text": "v_{\\text{aapse}} = v_{\\text{doosri}} - v_{\\text{aapki}}", "style": "ink", "colour": "", "hand": false, "icon": "", "on": "velocity"},
+      {"id": "jod_doosri", "kind": "line", "points": [[48, 13], [44, 35]], "text": "", "style": "thought", "colour": "", "hand": false, "icon": "", "on": "zameen"},
+      {"id": "jod_aapki", "kind": "line", "points": [[62, 13], [78, 54]], "text": "", "style": "thought", "colour": "", "hand": false, "icon": "", "on": "aapki"}
+     ],
+     "unsketch": [], "board": {"add": [], "lit": ""}, "sounds": [], "voices": []},
+    {"roman": "Yahan 80 minus 100, yaani minus 20 km per ghanta.",
+     "voice": "यहाँ अस्सी माइनस सौ, यानी माइनस बीस किलोमीटर पर घंटा।",
+     "pins": [], "arrows": [], "effects": [], "focus": [], "zoom": {"x": 50, "y": 50, "scale": 1.0},
+     "moves": [], "grows": [], "fuses": [], "reacts": [], "cycles": [], "acts": [],
+     "step": 0, "count": {"x": 50, "y": 86, "groups": [], "then": []}, "teaches": [], "beyond": "", "part": "concept", "real_time": "", "to_step": -1,
+     "words": [],
+     "sketch": [
+      {"id": "hisaab_a", "kind": "formula", "points": [[50, 21]], "text": "80 - 100 = -20\\ \\text{km/h}", "style": "ink", "colour": "", "hand": false, "icon": "", "on": "80"},
+      {"id": "teer_m20", "kind": "arrow", "points": [[50, 78], [45, 78]], "text": "", "style": "ink", "colour": "green", "hand": true, "icon": "", "on": "20"},
+      {"id": "nishaan_m20", "kind": "text", "points": [[45, 74]], "text": "−20", "style": "ink", "colour": "white", "hand": false, "icon": "", "on": "20"}
+     ],
+     "unsketch": [{"id": "jod_doosri", "how": "fade", "on": "Yahan"}, {"id": "jod_aapki", "how": "fade", "on": "Yahan"}], "board": {"add": [], "lit": ""}, "sounds": [], "voices": []},
+    {"roman": "Minus yaani peeche ki taraf: aapke hisaab se woh bas 20 km per ghanta se peeche ja rahi hai.",
+     "voice": "माइनस यानी पीछे की तरफ़: आपके हिसाब से वह बस बीस किलोमीटर पर घंटा से पीछे जा रही है।",
+     "pins": [], "arrows": [], "effects": [], "focus": [], "zoom": {"x": 50, "y": 50, "scale": 1.0},
+     "moves": [], "grows": [], "fuses": [], "reacts": [], "cycles": [],
+     "acts": [
+      {"part": "yellow_train", "do": "glow", "toward": [], "turns": 0, "rider": "", "with_part": "", "follow": false}
+     ],
+     "step": 0, "count": {"x": 50, "y": 86, "groups": [], "then": []}, "teaches": [], "beyond": "", "part": "concept", "real_time": "", "to_step": -1,
+     "words": [
+      {"text": "−", "do": "show", "on": "Minus", "x": 56, "y": 27, "parts": [], "to": [], "colour": "white"},
+      {"text": "−", "do": "fly", "on": "taraf", "x": 56, "y": 27, "parts": [], "to": [46, 75], "colour": "white"}
+     ],
+     "sketch": [
+      {"id": "peeche_n", "kind": "arrow", "points": [[44, 29], [30, 29]], "text": "peeche", "style": "ink", "colour": "white", "hand": true, "icon": "", "on": "peeche"}
+     ],
+     "unsketch": [], "board": {"add": [], "lit": ""}, "sounds": [], "voices": []}
+   ]
+  },
+  {
+   "id": "S5", "title": "Do patriyan: ulti disha", "key": "Ab doosri train ulti disha se aati hai.", "covers": [],
+   "visual": {"type": "cutaway",
+    "image_prompt": "16:9 photoreal 3D cutaway render, like a museum model railway diorama, on a plain soft light-grey studio background, simple clear shapes, even soft light, matte natural materials, everything sharp. A high side view, seen from the side and a little above, so two straight parallel railway tracks are both fully in view, one above the other, running exactly from the left edge to the right edge: the far track with its rails at y 38 to 42 and the near track with its rails at y 62 to 66, steel-grey rails on brown ballast with wooden sleepers, a strip of short green grass between the two tracks (y 43 to 58). On the far track a short all-yellow electric passenger train facing right: a driver's cab at each end and one coach between them, from x 14 to x 42, its body from y 24 to y 41, its wheels on the rails. On the near track a short passenger train facing right: a red engine at the front (its nose at x 52) and two red coaches with one yellow stripe along their side and a row of windows, from x 18 to x 52, its body from y 47 to y 65, its wheels on the rails. The two trains do not overlap each other. The track ahead of both trains (x 54 to 97) is open and empty. In the lower-left corner, in front of the near track, a small patch of green crops (x 0 to 16, y 70 to 84) with a farmer figure standing in it at x 7 (from y 50 to y 82): white dhoti, white kurta, green turban, facing the tracks with his face turned a little towards the viewer. The background above the far train (y 3 to 22) is plain and clear. The bottom of the picture (y 84 to 100) is plain light-grey ground. No people other than the farmer. No text, no letters, no numbers, no signboards, no logos anywhere.",
+    "svg": "", "library": "", "same_as": "S1", "turn": 0, "scene3d": "",
+    "parts": [
+     {"id": "yellow_train", "name": "Doosri train", "looks": "the short all-yellow electric passenger train on the far track, from x 3 to x 46, y 19 to 41, a driver's cab at each end", "seen": "", "state": 0, "whole_from": "", "fill_from": []}
+    ],
+    "steps": []},
+   "dive": {"x": -1, "y": -1}, "place": "Do patriyan", "aside": true, "analogy": false, "split": {"left": "", "right": ""}, "table": [],
+   "figure": {"svg": "", "title": "", "on": [], "shot": "", "corner": ""}, "enter": "", "enter_at": {"x": -1, "y": -1}, "mood": "bright",
+   "sentences": [
+    {"roman": "Ab wahi train ulti disha se aaye, toh kya hoga?",
+     "voice": "अब वही ट्रेन उल्टी दिशा से आए, तो क्या होगा?",
+     "pins": [], "arrows": [], "effects": [], "focus": [], "zoom": {"x": 50, "y": 50, "scale": 1.0},
+     "moves": [], "grows": [], "fuses": [], "reacts": [], "cycles": [],
+     "acts": [
+      {"part": "yellow_train", "do": "arrive", "toward": [94, 31], "turns": 0, "rider": "", "with_part": "", "follow": false}
+     ],
+     "step": 0, "count": {"x": 50, "y": 86, "groups": [], "then": []}, "teaches": [], "beyond": "", "part": "concept", "real_time": "", "to_step": -1,
+     "words": [],
+     "sketch": [
+      {"id": "ulti_teer", "kind": "arrow", "points": [[40, 15], [22, 15]], "text": "−80", "style": "ink", "colour": "green", "hand": true, "icon": "", "on": "ulti"}
+     ],
+     "unsketch": [], "board": {"add": [], "lit": ""}, "sounds": [], "voices": []}
+   ]
+  },
+  {
+   "id": "S6", "title": "Patri ki number line: ulti disha", "key": "Usi niyam se: −80 − 100 = −180 km per ghanta.", "covers": [], "abstract": true,
+   "visual": {"type": "cutaway",
+    "image_prompt": "16:9 photoreal 3D render, like a museum model railway diorama, on a plain soft light-grey studio background, simple clear shapes, even soft light, matte natural materials, everything sharp. A high side view of two straight parallel railway tracks running exactly from the left edge to the right edge, one above the other: the far track with its rails at y 36 to 40 and the near track with its rails at y 54 to 58, steel-grey rails on brown ballast with wooden sleepers. On the far track a short all-yellow electric passenger train facing right, a driver's cab at each end and one coach between them, from x 22 to x 48, its body from y 24 to y 39. On the near track a short passenger train facing right: a red engine at the front (its nose at x 50) and two red coaches with one yellow stripe, from x 16 to x 50, its body from y 42 to y 57. Below the near track a long flat blue strip like a ruler (y 64 to 68) runs from x 3 to x 97, with one white upright mark at its exact centre (x 50) and no other marks. The background above the trains (y 3 to 22) is plain and clear, kept empty for writing. The bottom of the picture (y 70 to 100) is plain light-grey ground. No people. No text, no letters, no numbers, no signboards, no logos anywhere.",
+    "svg": "", "library": "", "same_as": "S4", "turn": 0, "scene3d": "", "parts": [], "steps": []},
+   "dive": {"x": -1, "y": -1}, "place": "Patri ki number line", "aside": false, "split": {"left": "", "right": ""}, "table": [],
+   "figure": {"svg": "", "title": "", "on": [], "shot": "", "corner": ""}, "enter": "", "enter_at": {"x": -1, "y": -1}, "mood": "calm",
+   "sentences": [
+    {"roman": "Pehle socho: aapke hisaab se uski velocity ab kitni hogi?",
+     "voice": "पहले सोचो: आपके हिसाब से उसकी वेलोसिटी अब कितनी होगी?",
+     "pins": [], "arrows": [], "effects": [], "focus": [], "zoom": {"x": 50, "y": 50, "scale": 1.0},
+     "moves": [], "grows": [], "fuses": [], "reacts": [], "cycles": [], "acts": [],
+     "step": 0, "count": {"x": 50, "y": 86, "groups": [], "then": []}, "teaches": [], "beyond": "", "part": "concept", "real_time": "", "to_step": -1,
+     "words": [],
+     "sketch": [
+      {"id": "zero_b", "kind": "text", "points": [[50, 74]], "text": "0", "style": "ink", "colour": "white", "hand": false, "icon": "", "on": ""},
+      {"id": "plus_side_b", "kind": "text", "points": [[94, 74]], "text": "+", "style": "ink", "colour": "white", "hand": false, "icon": "", "on": ""},
+      {"id": "minus_side_b", "kind": "text", "points": [[6, 74]], "text": "−", "style": "ink", "colour": "white", "hand": false, "icon": "", "on": ""},
+      {"id": "sawaal_b", "kind": "formula", "points": [[50, 17]], "text": "-80 - 100 = \\;?", "style": "ink", "colour": "", "hand": false, "icon": "", "on": "velocity"}
+     ],
+     "unsketch": [], "board": {"add": [], "lit": ""}, "sounds": [], "voices": []},
+    {"roman": "Aapke hisaab se uski velocity ab bhi usi niyam se niklegi.",
+     "voice": "आपके हिसाब से उसकी वेलोसिटी अब भी उसी नियम से निकलेगी।",
+     "pins": [], "arrows": [], "effects": [], "focus": [], "zoom": {"x": 50, "y": 50, "scale": 1.0},
+     "moves": [], "grows": [], "fuses": [], "reacts": [], "cycles": [], "acts": [],
+     "step": 0, "count": {"x": 50, "y": 86, "groups": [], "then": []}, "teaches": [], "beyond": "", "part": "concept", "real_time": "", "to_step": -1,
+     "words": [],
+     "sketch": [
+      {"id": "niyam_b", "kind": "formula", "points": [[72, 27]], "text": "v_{\\text{aapse}} = v_{\\text{doosri}} - v_{\\text{aapki}}", "style": "gold", "colour": "", "hand": false, "icon": "", "on": "niyam"}
+     ],
+     "unsketch": [], "board": {"add": [], "lit": ""}, "sounds": [], "voices": []},
+    {"roman": "Uski disha ulti hai, toh zameen ke hisaab se uski velocity minus 80 km per ghanta hai; minus 80 minus 100, yaani minus 180 km per ghanta.",
+     "voice": "उसकी दिशा उल्टी है, तो ज़मीन के हिसाब से उसकी वेलोसिटी माइनस अस्सी किलोमीटर पर घंटा है; माइनस अस्सी माइनस सौ, यानी माइनस एक सौ अस्सी किलोमीटर पर घंटा।",
+     "pins": [], "arrows": [], "effects": [], "focus": [], "zoom": {"x": 50, "y": 50, "scale": 1.0},
+     "moves": [], "grows": [], "fuses": [], "reacts": [], "cycles": [], "acts": [],
+     "step": 0, "count": {"x": 50, "y": 86, "groups": [], "then": []}, "teaches": [], "beyond": "", "part": "concept", "real_time": "", "to_step": -1,
+     "words": [],
+     "sketch": [
+      {"id": "teer_m80", "kind": "arrow", "points": [[46, 29], [26, 29]], "text": "−80", "style": "ink", "colour": "green", "hand": true, "icon": "", "on": "ulti"},
+      {"id": "jawab_b", "kind": "formula", "points": [[50, 9]], "text": "-80 - 100 = -180\\ \\text{km/h}", "style": "ink", "colour": "", "hand": false, "icon": "", "on": "180"},
+      {"id": "teer_m180", "kind": "arrow", "points": [[50, 78], [6, 78]], "text": "", "style": "ink", "colour": "green", "hand": true, "icon": "", "on": "180"},
+      {"id": "nishaan_m180", "kind": "text", "points": [[9, 74]], "text": "−180", "style": "ink", "colour": "white", "hand": false, "icon": "", "on": "180"}
+     ],
+     "unsketch": [{"id": "sawaal_b", "how": "fade", "on": "disha"}, {"id": "minus_side_b", "how": "fade", "on": "180"}],
+     "board": {"add": [], "lit": ""}, "sounds": [], "voices": []}
+   ]
+  },
+  {
+   "id": "S7", "title": "Apni khidki se: ulti disha", "key": "Ulti disha ki train 180 km per ghanta se peeche bhaagti dikhti hai.", "covers": [],
+   "visual": {"type": "photo",
+    "image_prompt": "16:9 real photograph from inside a moving Indian passenger train coach, the camera at seat height looking straight out sideways through a wide open window, its glass pane slid down and no bars. The window opening fills the whole width of the picture, from the left edge to the right edge, between the dark-grey metal top of the window frame (y 0 to 10) and the grey metal window sill (y 66 to 74); below the sill the coach's plain cream inner wall (y 74 to 100). Through the window, very close on the next track, an all-yellow electric passenger train running the same way: its long yellow side with a row of windows fills the view from the left edge to its driver's cab at the right end (the cab's front at x 68), its body from y 22 to y 62, sharp and whole. To the right of the cab (x 70 to 100) the open track ahead and green fields. Above the yellow train (y 10 to 22) blue sky and distant fields and trees, slightly motion-blurred as seen from a fast train. No people. Natural daylight, natural colour. No text, no letters, no numbers, no logos anywhere.",
+    "svg": "", "library": "", "same_as": "S2", "turn": 0, "scene3d": "",
+    "parts": [
+     {"id": "yellow_train", "name": "Peeli gaadi", "looks": "the all-yellow passenger train seen through the window, its side from the left edge to its driver's cab at x 72, y 20 to 68", "seen": "", "state": 0, "whole_from": "", "fill_from": []}
+    ],
+    "steps": []},
+   "dive": {"x": -1, "y": -1}, "place": "Apni khidki se", "aside": true, "analogy": false, "split": {"left": "", "right": ""}, "table": [],
+   "figure": {"svg": "", "title": "", "on": [], "shot": "", "corner": ""}, "enter": "", "enter_at": {"x": -1, "y": -1}, "mood": "tense",
+   "sentences": [
+    {"roman": "Yaani woh 180 km per ghanta ki raftaar se aapke peeche ki taraf bhaagti dikhti hai.",
+     "voice": "यानी वह एक सौ अस्सी किलोमीटर पर घंटा की रफ़्तार से आपके पीछे की तरफ़ भागती दिखती है।",
+     "pins": [], "arrows": [], "effects": [], "focus": [], "zoom": {"x": 50, "y": 50, "scale": 1.0},
+     "moves": [], "grows": [], "fuses": [], "reacts": [], "cycles": [],
+     "acts": [
+      {"part": "yellow_train", "do": "glow", "toward": [], "turns": 0, "rider": "", "with_part": "", "follow": false}
+     ],
+     "step": 0, "count": {"x": 50, "y": 86, "groups": [], "then": []}, "teaches": [], "beyond": "", "part": "concept", "real_time": "", "to_step": -1,
+     "words": [],
+     "sketch": [
+      {"id": "teer_180", "kind": "arrow", "points": [[70, 15], [14, 15]], "text": "180 km/h", "style": "ink", "colour": "green", "hand": true, "icon": "", "on": "180"},
+      {"id": "sk1", "kind": "line", "points": [[74, 38], [83, 38]], "text": "", "style": "ink", "colour": "white", "hand": true, "icon": "", "on": "bhaagti"},
+      {"id": "sk2", "kind": "line", "points": [[74, 46], [86, 46]], "text": "", "style": "ink", "colour": "white", "hand": true, "icon": "", "on": "bhaagti"},
+      {"id": "sk3", "kind": "line", "points": [[74, 54], [83, 54]], "text": "", "style": "ink", "colour": "white", "hand": true, "icon": "", "on": "bhaagti"}
+     ],
+     "unsketch": [], "board": {"add": [], "lit": ""}, "sounds": [], "voices": []},
+    {"roman": "Isiliye ulti disha se aati train saamne se pal bhar mein sarr se nikal jaati hai.",
+     "voice": "इसीलिए उल्टी दिशा से आती ट्रेन सामने से पल भर में सर्र से निकल जाती है।",
+     "pins": [], "arrows": [], "effects": [], "focus": [], "zoom": {"x": 50, "y": 50, "scale": 1.0},
+     "moves": [], "grows": [], "fuses": [], "reacts": [], "cycles": [],
+     "acts": [
+      {"part": "yellow_train", "do": "leave", "toward": [3, 45], "turns": 0, "rider": "", "with_part": "", "follow": false}
+     ],
+     "step": 0, "count": {"x": 50, "y": 86, "groups": [], "then": []}, "teaches": [], "beyond": "", "part": "concept", "real_time": "", "to_step": -1,
+     "words": [], "sketch": [],
+     "unsketch": [{"id": "teer_180", "how": "fade", "on": "nikal"}, {"id": "sk1", "how": "fade", "on": "nikal"}, {"id": "sk2", "how": "fade", "on": "nikal"}, {"id": "sk3", "how": "fade", "on": "nikal"}],
+     "board": {"add": [], "lit": ""}, "sounds": [{"kind": "whoosh", "on": "sarr"}], "voices": []}
+   ]
+  },
+  {
+   "id": "S8", "title": "Station: khidki se", "key": "Khidki se sirf bagal wali train dikhti hai, isliye lagta hai apni train chal padi.", "covers": [],
+   "visual": {"type": "photo",
+    "image_prompt": "16:9 real photograph from inside a standing Indian passenger train coach at a railway station, the camera at seat height looking out sideways. On the left, a wide open window with its glass slid down and no bars: the window opening runs from the left edge to x 70, between the dark-grey top of the frame (y 0 to 8) and the grey metal sill (y 62 to 70); below the sill the coach's plain cream inner wall (y 70 to 100). Through the window, very close on the next track, the side of an all-yellow passenger coach fills the whole opening (from y 12 to y 60): a row of its windows and one closed door near x 40, sharp and whole; no platform is seen between the two trains. On the right (x 70 to 100) a plain cream wall panel of the coach, and in front of it a boy of about eleven in a yellow t-shirt sitting on the seat, seen from the side, from the waist up (x 74 to 96, y 24 to 84), turned to the left and looking out of the window, his face in profile at about x 80, y 34. Soft daylight. A generic boy, not any real person. No text, no letters, no numbers, no logos anywhere.",
+    "svg": "", "library": "", "same_as": "", "turn": 0, "scene3d": "",
+    "parts": [
+     {"id": "coach_front", "name": "Bagal wali train", "looks": "the right half of the yellow coach seen through the window, from its door's left edge at x 33 to the window frame at x 69, y 3 to 72, with the door", "seen": "", "state": 0, "whole_from": "", "fill_from": []},
+     {"id": "coach_back", "name": "Bagal wali train ka pichhla hissa", "looks": "the left half of the yellow coach seen through the window, from the left edge to the door's left edge at x 33, y 3 to 72, two windows", "seen": "", "state": 0, "whole_from": "", "fill_from": []}
+    ],
+    "steps": []},
+   "dive": {"x": -1, "y": -1}, "place": "Station par khidki", "aside": true, "analogy": false, "split": {"left": "", "right": ""}, "table": [],
+   "figure": {"svg": "", "title": "", "on": [], "shot": "", "corner": ""}, "enter": "", "enter_at": {"x": -1, "y": -1}, "mood": "calm",
+   "sentences": [
+    {"roman": "Aapne station par yeh zaroor mehsoos kiya hoga: bagal wali train chalne lagti hai, aur lagta hai ki apni train chal padi.",
+     "voice": "आपने स्टेशन पर यह ज़रूर महसूस किया होगा: बगल वाली ट्रेन चलने लगती है, और लगता है कि अपनी ट्रेन चल पड़ी।",
+     "pins": [], "arrows": [], "effects": [], "focus": [], "zoom": {"x": 50, "y": 50, "scale": 1.0},
+     "moves": [], "grows": [], "fuses": [], "reacts": [], "cycles": [],
+     "acts": [
+      {"part": "coach_front", "do": "push", "toward": [43, 37.5], "turns": 0, "rider": "", "with_part": "coach_back", "follow": false}
+     ],
+     "step": 0, "count": {"x": 50, "y": 86, "groups": [], "then": []}, "teaches": [], "beyond": "", "part": "concept", "real_time": "", "to_step": -1,
+     "words": [],
+     "sketch": [
+      {"id": "soch", "kind": "cloud", "points": [[56, 4], [96, 18], [84, 22]], "text": "", "style": "thought", "colour": "", "hand": true, "icon": "", "on": "lagta"},
+      {"id": "soch_text", "kind": "text", "points": [[76, 11]], "text": "Apni train chal padi?", "style": "ink", "colour": "white", "hand": false, "icon": "", "on": "lagta"},
+      {"id": "jhatka", "kind": "shake", "points": [[84, 33]], "text": "", "style": "ink", "colour": "white", "hand": false, "icon": "", "on": "padi"}
+     ],
+     "unsketch": [], "board": {"add": [], "lit": ""}, "sounds": [], "voices": []},
+    {"roman": "Aisa isliye lagta hai kyunki khidki se aapko sirf bagal wali train dikh rahi hai, aur usse aapki doori badal rahi hai.",
+     "voice": "ऐसा इसलिए लगता है क्योंकि खिड़की से आपको सिर्फ़ बगल वाली ट्रेन दिख रही है, और उससे आपकी दूरी बदल रही है।",
+     "pins": [{"label": "Khidki", "x": 36, "y": 79, "card": false, "bubble": false}],
+     "arrows": [], "effects": [], "focus": [], "zoom": {"x": 50, "y": 50, "scale": 1.0},
+     "moves": [], "grows": [], "fuses": [], "reacts": [], "cycles": [], "acts": [],
+     "step": 0, "count": {"x": 50, "y": 86, "groups": [], "then": []}, "teaches": [], "beyond": "", "part": "concept", "real_time": "", "to_step": -1,
+     "words": [],
+     "sketch": [
+      {"id": "sirf_yahi", "kind": "line", "points": [[1, 4], [68, 4], [68, 72], [1, 72], [1, 4]], "text": "", "style": "ink", "colour": "gold", "hand": true, "icon": "", "on": "sirf"},
+      {"id": "sirf_text", "kind": "text", "points": [[18, 66]], "text": "Sirf yahi dikhta", "style": "ink", "colour": "gold", "hand": false, "icon": "", "on": "sirf"},
+      {"id": "doori_s", "kind": "measure", "points": [[76, 45], [31, 45]], "text": "doori", "style": "ink", "colour": "white", "hand": true, "icon": "", "on": "doori"}
+     ],
+     "unsketch": [{"id": "soch", "how": "fade", "on": "Aisa"}, {"id": "soch_text", "how": "fade", "on": "Aisa"}, {"id": "jhatka", "how": "fade", "on": "Aisa"}], "board": {"add": [], "lit": ""}, "sounds": [], "voices": []}
+   ]
+  },
+  {
+   "id": "S9", "title": "Station: platform ke saath", "key": "Platform dekho: apni train ruki hai, bagal wali chal rahi hai.", "covers": [],
+   "visual": {"type": "cutaway",
+    "image_prompt": "16:9 photoreal 3D cutaway render, like a museum model railway diorama of a small Indian railway station, on a plain soft light-grey studio background, simple clear shapes, even soft light, matte natural materials, everything sharp, seen from above at a high three-quarter angle. From front to back: a long grey platform with a yellow edge strip along its back edge (y 62 to 80), with two benches, three lamp posts and four small waiting people; right beside the platform, on the first track, a long red passenger train with one yellow stripe standing still (x 6 to 94, its body from y 44 to y 60), one window of its middle coach at x 50; behind the red train, on the second track, an all-yellow passenger train with a driver's cab at each end (x 24 to 84, its body from y 26 to y 42), with no platform between the two trains. The background above the trains (y 3 to 24) is plain and clear. The bottom of the picture (y 82 to 100) is plain light-grey ground. No text, no letters, no numbers, no signboards, no logos anywhere.",
+    "svg": "", "library": "", "same_as": "", "turn": 0, "scene3d": "",
+    "parts": [
+     {"id": "yellow_train", "name": "Bagal wali train", "looks": "the all-yellow passenger train on the second track behind the red train, x 12 to 88, y 21 to 39", "seen": "", "state": 0, "whole_from": "", "fill_from": []}
+    ],
+    "steps": []},
+   "dive": {"x": -1, "y": -1}, "place": "Station", "aside": true, "analogy": false, "split": {"left": "", "right": ""}, "table": [],
+   "figure": {"svg": "", "title": "", "on": [], "shot": "", "corner": ""}, "enter": "zoom_out", "enter_at": {"x": 51, "y": 42}, "mood": "calm",
+   "sentences": [
+    {"roman": "Kaun chala, yeh platform dekhe bina pata nahi chalta.",
+     "voice": "कौन चला, यह प्लेटफ़ॉर्म देखे बिना पता नहीं चलता।",
+     "pins": [{"label": "Platform", "x": 70, "y": 77, "card": false, "bubble": false}],
+     "arrows": [], "effects": [], "focus": [], "zoom": {"x": 50, "y": 50, "scale": 1.0},
+     "moves": [], "grows": [], "fuses": [], "reacts": [], "cycles": [],
+     "acts": [
+      {"part": "yellow_train", "do": "go", "toward": [36, 30], "turns": 0, "rider": "", "with_part": "", "follow": false}
+     ],
+     "step": 0, "count": {"x": 50, "y": 86, "groups": [], "then": []}, "teaches": [], "beyond": "", "part": "concept", "real_time": "", "to_step": -1,
+     "words": [],
+     "sketch": [
+      {"id": "chali", "kind": "arrow", "points": [[66, 15], [50, 15]], "text": "chali", "style": "ink", "colour": "white", "hand": true, "icon": "", "on": "chala"},
+      {"id": "platform_kinara", "kind": "line", "points": [[2, 72], [98, 72]], "text": "", "style": "ink", "colour": "gold", "hand": true, "icon": "", "on": "platform"},
+      {"id": "ruki", "kind": "text", "points": [[75, 45]], "text": "Apni train: ruki", "style": "ink", "colour": "white", "hand": false, "icon": "", "on": "dekhe"}
+     ],
+     "unsketch": [], "board": {"add": [], "lit": ""}, "sounds": [], "voices": []}
+   ]
+  },
+  {
+   "id": "S10", "title": "Kisaan ka khet", "key": "Ab kisaan ki nazar se, zameen par khade hokar.", "covers": [],
+   "visual": {"type": "cutaway",
+    "image_prompt": "16:9 photoreal 3D cutaway render, like a museum model railway diorama, on a plain soft light-grey studio background, simple clear shapes, even soft light, matte natural materials, everything sharp. In the foreground at the lower left a farmer figure seen from behind and a little from the side, from the waist up (x 2 to 18, y 50 to 100): white kurta, green turban, his head turned a little to the right, looking at the train; he stands in green crops (x 0 to 40, y 80 to 100). Beyond him a straight railway track runs exactly from the left edge to the right edge (rails at y 62 to 66), steel-grey rails on brown ballast. On it a SHORT red passenger train facing right, wholly inside the picture with plain background on both sides of it: one red coach with one yellow stripe from x 24 to x 50 and a red engine from x 50 to its nose at x 70 (the train's body from y 36 to y 64); the track to the right of the engine (x 72 to 100) and to the left of the coach (x 0 to 22) is empty, and no other coach is in the picture. The coach is shown cut open along its side like a cutaway model, so its inside is clearly visible: its floor, two seats, a boy in a yellow t-shirt sitting on the left seat, a man in a light-blue shirt sitting on the right seat, and on the floor between them a white ball, clearly visible (at x 37, y 58). The background above the train (y 3 to 32) is plain and clear. No text, no letters, no numbers, no logos anywhere.",
+    "svg": "", "library": "", "same_as": "", "turn": 0, "scene3d": "", "parts": [], "steps": []},
+   "dive": {"x": -1, "y": -1}, "place": "Kisaan ka khet", "aside": true, "analogy": false, "split": {"left": "", "right": ""}, "table": [],
+   "figure": {"svg": "", "title": "", "on": [], "shot": "", "corner": ""}, "enter": "", "enter_at": {"x": -1, "y": -1}, "mood": "warm",
+   "sentences": [
+    {"roman": "Ab kisaan ki nazar se socho.",
+     "voice": "अब किसान की नज़र से सोचो।",
+     "pins": [{"label": "Kisaan", "x": 11, "y": 50, "card": false, "bubble": false}],
+     "arrows": [], "effects": [], "focus": [], "zoom": {"x": 34, "y": 58, "scale": 1.1},
+     "moves": [], "grows": [], "fuses": [], "reacts": [], "cycles": [], "acts": [],
+     "step": 0, "count": {"x": 50, "y": 86, "groups": [], "then": []}, "teaches": [], "beyond": "", "part": "concept", "real_time": "", "to_step": -1,
+     "words": [],
+     "sketch": [
+      {"id": "eye_k2", "kind": "icon", "points": [[20, 60]], "text": "", "style": "ink", "colour": "white", "hand": false, "size": 3, "icon": "eye", "on": "nazar"},
+      {"id": "nazar_k2", "kind": "line", "points": [[22, 60], [36, 57]], "text": "", "style": "thought", "colour": "", "hand": false, "icon": "", "on": "nazar"}
+     ],
+     "unsketch": [], "board": {"add": [], "lit": ""}, "sounds": [], "voices": []}
+   ]
+  },
+  {
+   "id": "S11", "title": "Train ke andar", "key": "Chalti train mein gend aage 10 km per ghanta se.", "covers": [],
+   "visual": {"type": "photo",
+    "image_prompt": "16:9 real photograph inside a moving Indian passenger train coach, seen from the side across the aisle with the camera low, at knee height, so the floor is clearly in view. The coach's long floor runs from left to right across the lower part of the picture (y 62 to 100), plain and clean; the coach's front end with a closed door at the far right (x 88 to 100); along the back wall a row of windows (y 16 to 50) showing green fields and trees, slightly motion-blurred by the train's speed. On the left, a boy of about eleven in a yellow t-shirt sits on a seat (x 4 to 24, y 24 to 80), leaning forward, his right hand low near the floor, just having let go of a white tennis ball, which rests on the floor in front of his feet at x 30, y 76, whole and fully in view. On the right, a man in a light-blue shirt sits on the opposite seat facing the aisle (x 66 to 84, y 26 to 66), his feet tucked back under his seat. The floor between the ball and the front end (x 34 to 86, y 66 to 84) is open and clear. Warm daylight from the windows. Generic people, not any real person. No text, no letters, no numbers, no logos anywhere.",
+    "svg": "", "library": "", "same_as": "", "turn": 0, "scene3d": "",
+    "parts": [
+     {"id": "gend", "name": "Gend", "looks": "the white tennis ball on the floor right of the boy's hand, x 29 to 32.5, y 81.5 to 88", "seen": "front", "state": 0, "whole_from": "", "fill_from": []}
+    ],
+    "steps": []},
+   "dive": {"x": -1, "y": -1}, "place": "Train ke andar", "aside": true, "analogy": false, "split": {"left": "", "right": ""}, "table": [],
+   "figure": {"svg": "", "title": "", "on": [], "shot": "", "corner": ""}, "enter": "", "enter_at": {"x": -1, "y": -1}, "mood": "warm",
+   "sentences": [
+    {"roman": "Chalti train mein aap ek gend aage ki taraf 10 km per ghanta se ludhkao.",
+     "voice": "चलती ट्रेन में आप एक गेंद आगे की तरफ़ दस किलोमीटर पर घंटा से लुढ़काओ।",
+     "pins": [], "arrows": [], "effects": [], "focus": [], "zoom": {"x": 50, "y": 50, "scale": 1.0},
+     "moves": [], "grows": [], "fuses": [], "reacts": [], "cycles": [],
+     "acts": [
+      {"part": "gend", "do": "go", "toward": [70, 80], "turns": 0, "rider": "", "with_part": "", "follow": false}
+     ],
+     "step": 0, "count": {"x": 50, "y": 86, "groups": [], "then": []}, "teaches": [], "beyond": "", "part": "concept", "real_time": "", "to_step": -1,
+     "words": [],
+     "sketch": [
+      {"id": "v_gend", "kind": "arrow", "points": [[38, 76], [52, 76]], "text": "", "style": "ink", "colour": "green", "hand": true, "icon": "", "on": "10"},
+      {"id": "v_gend_text", "kind": "text", "points": [[45, 72]], "text": "10 km/h (train se)", "style": "ink", "colour": "white", "hand": false, "icon": "", "on": "10"}
+     ],
+     "unsketch": [], "board": {"add": [], "lit": ""}, "sounds": [], "voices": []}
+   ]
+  },
+  {
+   "id": "S12", "title": "Kisaan ka khet: gend 110", "key": "Kisaan ke hisaab se gend: 100 + 10 = 110 km per ghanta.", "covers": [],
+   "visual": {"type": "cutaway",
+    "image_prompt": "16:9 photoreal 3D cutaway render, like a museum model railway diorama, on a plain soft light-grey studio background, simple clear shapes, even soft light, matte natural materials, everything sharp. In the foreground at the lower left a farmer figure seen from behind and a little from the side, from the waist up (x 2 to 18, y 50 to 100): white kurta, green turban, his head turned a little to the right, looking at the train; he stands in green crops (x 0 to 40, y 80 to 100). Beyond him a straight railway track runs exactly from the left edge to the right edge (rails at y 62 to 66), steel-grey rails on brown ballast. On it a SHORT red passenger train facing right, wholly inside the picture with plain background on both sides of it: one red coach with one yellow stripe from x 24 to x 50 and a red engine from x 50 to its nose at x 70 (the train's body from y 36 to y 64); the track to the right of the engine (x 72 to 100) and to the left of the coach (x 0 to 22) is empty, and no other coach is in the picture. The coach is shown cut open along its side like a cutaway model, so its inside is clearly visible: its floor, two seats, a boy in a yellow t-shirt sitting on the left seat, a man in a light-blue shirt sitting on the right seat, and on the floor between them a white ball, clearly visible (at x 37, y 58). The background above the train (y 3 to 32) is plain and clear. No text, no letters, no numbers, no logos anywhere.",
+    "svg": "", "library": "", "same_as": "S10", "turn": 0, "scene3d": "",
+    "parts": [
+     {"id": "train", "name": "Train", "looks": "the whole short red train on the track, its cut-open coach from x 17.5 and its engine to the nose at x 86, y 32 to 70, with the people and the ball inside it", "seen": "", "state": 0, "whole_from": "", "fill_from": []}
+    ],
+    "steps": []},
+   "dive": {"x": -1, "y": -1}, "place": "Kisaan ka khet", "aside": true, "analogy": false, "split": {"left": "", "right": ""}, "table": [],
+   "figure": {"svg": "", "title": "", "on": [], "shot": "", "corner": ""}, "enter": "", "enter_at": {"x": -1, "y": -1}, "mood": "warm",
+   "sentences": [
+    {"roman": "Kisaan ke hisaab se woh gend 110 km per ghanta se chal rahi hai.",
+     "voice": "किसान के हिसाब से वह गेंद एक सौ दस किलोमीटर पर घंटा से चल रही है।",
+     "pins": [], "arrows": [], "effects": [], "focus": [], "zoom": {"x": 50, "y": 50, "scale": 1.0},
+     "moves": [], "grows": [], "fuses": [], "reacts": [], "cycles": [],
+     "acts": [
+      {"part": "train", "do": "go", "toward": [60, 51], "turns": 0, "rider": "", "with_part": "", "follow": false}
+     ],
+     "step": 0, "count": {"x": 50, "y": 86, "groups": [], "then": []}, "teaches": [], "beyond": "", "part": "concept", "real_time": "", "to_step": -1,
+     "words": [],
+     "sketch": [
+      {"id": "gend_ring", "kind": "ring", "points": [[45, 58.5], [48, 58.5]], "text": "", "style": "ink", "colour": "white", "hand": true, "icon": "", "on": "gend"},
+      {"id": "v_train_k", "kind": "arrow", "points": [[30, 27], [66, 27]], "text": "", "style": "ink", "colour": "green", "hand": true, "icon": "", "on": "gend"},
+      {"id": "v_train_k_text", "kind": "text", "points": [[48, 23]], "text": "100", "style": "ink", "colour": "white", "hand": false, "icon": "", "on": "gend"},
+      {"id": "v_gend_k", "kind": "arrow", "points": [[66, 27], [70, 27]], "text": "", "style": "ink", "colour": "green", "hand": true, "icon": "", "on": "110"},
+      {"id": "v_gend_k_text", "kind": "text", "points": [[72, 23]], "text": "10", "style": "ink", "colour": "white", "hand": false, "icon": "", "on": "110"},
+      {"id": "v_jod", "kind": "arrow", "points": [[30, 31], [70, 31]], "text": "", "style": "ink", "colour": "gold", "hand": true, "icon": "", "on": "ghanta"},
+      {"id": "jod_formula", "kind": "formula", "points": [[55, 12]], "text": "100 + 10 = 110\\ \\text{km/h}", "style": "ink", "colour": "", "hand": false, "icon": "", "on": "110"}
+     ],
+     "unsketch": [], "board": {"add": [], "lit": ""}, "sounds": [], "voices": []}
+   ]
+  },
+  {
+   "id": "S13", "title": "Saath chalti gaadiyan", "key": "Takkar ka zor relative velocity, mass aur velocity ke badalne par tika hai.", "covers": [],
+   "visual": {"type": "photo",
+    "image_prompt": "16:9 real aerial photograph looking straight down from a drone at a straight two-lane asphalt highway running exactly from the left edge to the right edge (the road from y 30 to y 66), a dashed white line between the two lanes at y 48 and solid white edge lines; green grass verges above (y 0 to 29) and below (y 67 to 100). Two cars drive side by side towards the right, both facing right, their fronts level at x 44: a blue hatchback in the upper lane (x 30 to 44, y 33 to 44) and a grey hatchback in the lower lane (x 30 to 44, y 52 to 63), a clear strip of road between them. The road ahead of the cars (x 46 to 97) and behind them (x 3 to 28) is empty. Daylight, sharp, natural colour. No text, no letters, no readable number plates, no logos anywhere.",
+    "svg": "", "library": "", "same_as": "", "turn": 0, "scene3d": "",
+    "parts": [
+     {"id": "blue_car", "name": "Neeli car", "looks": "the blue hatchback in the upper lane, x 26 to 45, y 30 to 48, seen from above", "seen": "", "state": 0, "whole_from": "", "fill_from": []},
+     {"id": "grey_car", "name": "Dhoosar car", "looks": "the grey hatchback in the lower lane, x 26 to 45, y 51 to 69, seen from above", "seen": "", "state": 0, "whole_from": "", "fill_from": []}
+    ],
+    "steps": []},
+   "dive": {"x": -1, "y": -1}, "place": "Sadak", "aside": true, "analogy": false, "split": {"left": "", "right": ""}, "table": [],
+   "figure": {"svg": "", "title": "", "on": [], "shot": "", "corner": ""}, "enter": "", "enter_at": {"x": -1, "y": -1}, "mood": "tense",
+   "sentences": [
+    {"roman": "Takkar mein bhi yeh relative velocity bahut maayne rakhti hai, kyunki yahi batati hai ki do gaadiyan kitni tezi se ek doosre ke paas aa rahi hain.",
+     "voice": "टक्कर में भी यह रिलेटिव वेलोसिटी बहुत मायने रखती है, क्योंकि यही बताती है कि दो गाड़ियाँ कितनी तेज़ी से एक दूसरे के पास आ रही हैं।",
+     "pins": [], "arrows": [], "effects": [], "focus": [], "zoom": {"x": 50, "y": 50, "scale": 1.0},
+     "moves": [], "grows": [], "fuses": [], "reacts": [], "cycles": [],
+     "acts": [
+      {"part": "blue_car", "do": "glow", "toward": [], "turns": 0, "rider": "", "with_part": "", "follow": false},
+      {"part": "grey_car", "do": "glow", "toward": [], "turns": 0, "rider": "", "with_part": "", "follow": false}
+     ],
+     "step": 0, "count": {"x": 50, "y": 86, "groups": [], "then": []}, "teaches": [], "beyond": "", "part": "use", "real_time": "", "to_step": -1,
+     "words": [],
+     "sketch": [
+      {"id": "paas_1", "kind": "arrow", "points": [[50, 34], [50, 45]], "text": "", "style": "ink", "colour": "green", "hand": true, "icon": "", "on": "paas"},
+      {"id": "paas_2", "kind": "arrow", "points": [[50, 66], [50, 55]], "text": "", "style": "ink", "colour": "green", "hand": true, "icon": "", "on": "paas"},
+      {"id": "paas_text", "kind": "text", "points": [[64, 16]], "text": "Kitni tezi se paas = relative velocity", "style": "ink", "colour": "white", "hand": false, "icon": "", "on": "tezi"}
+     ],
+     "unsketch": [], "board": {"add": [], "lit": ""}, "sounds": [], "voices": []},
+    {"roman": "Lagbhag ek hi raftaar se saath chalti do gaadiyan halke se chhoo jaayein, toh chot aam taur par bahut kam lagti hai.",
+     "voice": "लगभग एक ही रफ़्तार से साथ चलती दो गाड़ियाँ हल्के से छू जाएँ, तो चोट आम तौर पर बहुत कम लगती है।",
+     "pins": [], "arrows": [], "effects": [], "focus": [], "zoom": {"x": 50, "y": 50, "scale": 1.0},
+     "moves": [], "grows": [], "fuses": [], "reacts": [], "cycles": [],
+     "acts": [
+      {"part": "blue_car", "do": "push", "toward": [56, 39], "turns": 0, "rider": "", "with_part": "grey_car", "follow": false},
+      {"part": "grey_car", "do": "stick", "toward": [57, 56.5], "turns": 0, "rider": "", "with_part": "", "follow": false}
+     ],
+     "step": 0, "count": {"x": 50, "y": 86, "groups": [], "then": []}, "teaches": [], "beyond": "", "part": "use", "real_time": "", "to_step": -1,
+     "words": [],
+     "sketch": [
+      {"id": "v_neeli", "kind": "arrow", "points": [[68, 39], [80, 39]], "text": "", "style": "ink", "colour": "green", "hand": true, "icon": "", "on": "chalti"},
+      {"id": "v_dhoosar", "kind": "arrow", "points": [[68, 57], [80, 57]], "text": "", "style": "ink", "colour": "green", "hand": true, "icon": "", "on": "chalti"},
+      {"id": "chhoo", "kind": "burst", "points": [[56, 48]], "text": "", "style": "ink", "colour": "white", "hand": false, "icon": "", "on": "chhoo"},
+      {"id": "chot_kam", "kind": "text", "points": [[70, 16]], "text": "Chot bahut kam", "style": "ink", "colour": "white", "hand": false, "icon": "", "on": "kam"}
+     ],
+     "unsketch": [{"id": "paas_1", "how": "fade", "on": "Lagbhag"}, {"id": "paas_2", "how": "fade", "on": "Lagbhag"}, {"id": "paas_text", "how": "fade", "on": "Lagbhag"}],
+     "board": {"add": [], "lit": ""}, "sounds": [{"kind": "pop", "on": "chhoo"}], "voices": []},
+    {"roman": "Par takkar kitni zor ki hogi, yeh gaadiyon ke mass par bhi tika hai, aur is par ki unki velocity kitni aur kitni jaldi badli.",
+     "voice": "पर टक्कर कितनी ज़ोर की होगी, यह गाड़ियों के मास पर भी टिका है, और इस पर कि उनकी वेलोसिटी कितनी और कितनी जल्दी बदली।",
+     "pins": [], "arrows": [], "effects": [], "focus": [], "zoom": {"x": 50, "y": 50, "scale": 1.0},
+     "moves": [], "grows": [], "fuses": [], "reacts": [], "cycles": [], "acts": [],
+     "step": 0, "count": {"x": 50, "y": 86, "groups": [], "then": []}, "teaches": [], "beyond": "", "part": "use", "real_time": "", "to_step": -1,
+     "words": [],
+     "sketch": [
+      {"id": "zor_text", "kind": "text", "points": [[80, 79]], "text": "Takkar ka zor = ?", "style": "ink", "colour": "white", "hand": false, "icon": "", "on": "takkar"},
+      {"id": "kg_neeli", "kind": "text", "points": [[56, 39]], "text": "kg", "style": "ink", "colour": "white", "hand": false, "icon": "", "on": "mass"},
+      {"id": "kg_dhoosar", "kind": "text", "points": [[57, 57]], "text": "kg", "style": "ink", "colour": "white", "hand": false, "icon": "", "on": "mass"},
+      {"id": "v_lamba", "kind": "arrow", "points": [[12, 12], [36, 12]], "text": "", "style": "ink", "colour": "green", "hand": true, "icon": "", "on": "velocity"},
+      {"id": "v_chhota", "kind": "arrow", "points": [[12, 20], [18, 20]], "text": "", "style": "ink", "colour": "green", "hand": true, "icon": "", "on": "jaldi"},
+      {"id": "ghadi_v", "kind": "icon", "points": [[24, 20]], "text": "", "style": "ink", "colour": "white", "hand": false, "size": 4, "icon": "clock", "on": "jaldi"},
+      {"id": "jaldi_text", "kind": "text", "points": [[44, 20]], "text": "velocity kitni jaldi badli", "style": "ink", "colour": "white", "hand": false, "icon": "", "on": "jaldi"}
+     ],
+     "unsketch": [{"id": "chot_kam", "how": "fade", "on": "Par"}], "board": {"add": [], "lit": ""}, "sounds": [], "voices": []}
+   ]
+  },
+  {
+   "id": "S14", "title": "Chapter ka naksha", "key": "Takkar ka zor force ki baat hai: Chapter 4.", "covers": [], "abstract": true,
+   "visual": {"type": "cutaway",
+    "image_prompt": "16:9 photoreal 3D render of a small museum display, on a plain soft light-grey studio background, simple clear shapes, even soft light, matte natural materials, everything sharp. Three small square white display plinths stand in a row, evenly spaced, their centres at x 20, x 50 and x 80, their tops at y 52 and their bases at y 78. On each plinth one small model (from y 34 to y 52): LEFT, a short straight piece of railway track with a tiny red train on it, facing right; MIDDLE, a flat square board seen a little from above with a small white ball on it and a faint curved groove across the board; RIGHT, a small grey cart on a short straight track with a big coiled metal spring pressed against its back (its left side). The background above the plinths (y 3 to 30) is plain and clear. The bottom of the picture (y 80 to 100) is plain light-grey ground. No people. No text, no letters, no numbers, no logos anywhere.",
+    "svg": "", "library": "", "same_as": "", "turn": 0, "scene3d": "", "parts": [], "steps": []},
+   "dive": {"x": -1, "y": -1}, "place": "Chapter ka naksha", "aside": false, "split": {"left": "", "right": ""}, "table": [],
+   "figure": {"svg": "", "title": "", "on": [], "shot": "", "corner": ""}, "enter": "", "enter_at": {"x": -1, "y": -1}, "mood": "calm",
+   "sentences": [
+    {"roman": "Yeh force ki baat hai, jo Chapter 4 mein aayegi.",
+     "voice": "यह फ़ोर्स की बात है, जो चैप्टर चार में आएगी।",
+     "pins": [],
+     "arrows": [], "effects": [], "focus": [], "zoom": {"x": 50, "y": 50, "scale": 1.0},
+     "moves": [], "grows": [], "fuses": [], "reacts": [], "cycles": [], "acts": [],
+     "step": 0, "count": {"x": 50, "y": 86, "groups": [], "then": []}, "teaches": [], "beyond": "", "part": "use", "real_time": "", "to_step": -1,
+     "words": [],
+     "sketch": [
+      {"id": "ch2", "kind": "text", "points": [[18, 30]], "text": "Chapter 2", "style": "ink", "colour": "white", "hand": false, "icon": "", "on": ""},
+      {"id": "ch3", "kind": "text", "points": [[50, 30]], "text": "Chapter 3", "style": "ink", "colour": "white", "hand": false, "icon": "", "on": ""},
+      {"id": "aage_1", "kind": "arrow", "points": [[25, 30], [42, 30]], "text": "", "style": "gold", "colour": "", "hand": true, "icon": "", "on": "baat"},
+      {"id": "aage_2", "kind": "arrow", "points": [[58, 30], [74, 30]], "text": "", "style": "gold", "colour": "", "hand": true, "icon": "", "on": "Chapter"},
+      {"id": "ch4", "kind": "text", "points": [[83, 30]], "text": "Chapter 4: force", "style": "ink", "colour": "white", "hand": false, "icon": "", "on": "Chapter"},
+      {"id": "force_teer", "kind": "arrow", "points": [[71, 39], [80, 39]], "text": "force", "style": "ink", "colour": "magenta", "hand": false, "icon": "", "on": "force"}
+     ],
+     "unsketch": [], "board": {"add": [], "lit": ""}, "sounds": [], "voices": []}
+   ]
+  }
+ ]
+}
