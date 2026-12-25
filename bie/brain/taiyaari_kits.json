@@ -1,0 +1,53 @@
+{
+ "schema": "bie.taiyaari-kits/1",
+ "why": "The readiness check before a chapter's films (Navin, 25 December 2026, 16:55: \"kitabon aur courses wale kaam ke dauran kya kiya tha yaad hai na\"; the books work of 9 December, docs/vision/khaka/TAIYAARI.md, had named 2.1's two trains as missing). Each kit is a way BIE's film line shows something; its state says what BIE has today, with where. The chapter's golden-film ideas (taiyaari.json) are read once into the kits they need; code then says which ideas are showable and which kits are missing, and a chhaya's lines are swept by their words before a film is made. Change a kit's state only with its evidence (the PR or file that built it).",
+ "states": {"hai": "BIE's film line has it and a real film used it", "aadha": "a part exists (another subject, the toolbox, or by hand), not yet for this", "nahi": "missing, to build"},
+ "kits": [
+  {"id": "photo", "naam": "asli photo, logon ki kahani", "state": "hai", "kahan": "studio_film visual photo; Codex pictures",
+   "words": "\\b(photo|tasveer|kahani)\\b"},
+  {"id": "zoom", "naam": "zoom aur dive", "state": "hai", "kahan": "studio_film zoom, enter zoom_out",
+   "words": "\\b(zoom\\w*|door se|paas se|dive|aasmaan se|upar se dekh\\w*)\\b"},
+  {"id": "rail", "naam": "3D rail duniya: patriyan, do train, camera ek par", "state": "hai", "kahan": "bie/brain/scene3d.html set rail, PR #572",
+   "words": "\\b(train\\w*|rail|patri\\w*|platform|station|dibb\\w*|coach|khidki)\\b"},
+  {"id": "gati", "naam": "gati ka ek model, har ank usi se", "state": "aadha", "kahan": "bie/brain/saancha/gati.py; 2.1-2.4 ke model Claude ne likhe, BIE khud abhi nahi likhta",
+   "words": "\\b(velocity|speed|raftaar|km\\s*(per|/)\\s*(ghanta|h)|m/s)\\b"},
+  {"id": "board", "naam": "board par hisaab, ank code se", "state": "hai", "kahan": "studio_film board; gati likha check",
+   "words": "\\b(hisaab|board|calculat\\w*|guna|bhaag do|divide)\\b"},
+  {"id": "number_line", "naam": "number line: origin, daayein +, baayein −", "state": "aadha", "kahan": "rail duniya ke chinh aur patti; alag number line nahi",
+   "words": "(number line|\\borigin\\b|mool bindu|\\bx\\s*=\\s*-?\\d|plus.{0,20}minus|daayein.{0,20}baayein)"},
+  {"id": "motion_graph", "naam": "x–t / v–t graph gati model se, cheez ke saath bane", "state": "nahi", "kahan": "graph_data mein sirf Biology ke curves; bridge ka function_graph hai",
+   "words": "(\\bgraph\\b|\\bx[–-]t\\b|\\bv[–-]t\\b|\\bcurve\\b|parabola)"},
+  {"id": "area", "naam": "v–t ke neeche ka area bhare, counter ginti kare", "state": "nahi", "kahan": "",
+   "words": "\\b(area|kshetrafal|trapezium|neeche ka hissa)\\b"},
+  {"id": "slope", "naam": "secant se tangent (limit dikhe)", "state": "nahi", "kahan": "Biology mein tasveer par dhalaan ki lakeer (11.6.3a); secant-tangent nahi",
+   "words": "\\b(slope|dhalaan|tangent|secant)\\b"},
+  {"id": "gauge", "naam": "speedometer aur odometer ki suee", "state": "aadha", "kahan": "chhaya_film needle_tip (pH ki patti); gauge saancha toolbox mein",
+   "words": "\\b(speedometer|odometer|suee|needle|meter)\\b"},
+  {"id": "vertical", "naam": "upar-neeche ki gati: gend, imarat, lift, free fall", "state": "nahi", "kahan": "rail duniya sirf seedhi zameen par",
+   "words": "(upar fenk|neeche gir|free fall|imarat|building|\\blift\\b|\\bgend\\b|\\bball\\b|ruler)"},
+  {"id": "strobe", "naam": "barabar samay par chamak (strobe)", "state": "nahi", "kahan": "",
+   "words": "(strobe|flash|barabar samay|equal time|1\\s*:\\s*3\\s*:\\s*5)"},
+  {"id": "incline", "naam": "dhalaan wali satah (Galileo ki naali)", "state": "nahi", "kahan": "",
+   "words": "\\b(inclined|groove|galileo|dhalaan wali)\\b"},
+  {"id": "road", "naam": "sadak aur gaadi: brake, rukne ki doori", "state": "nahi", "kahan": "",
+   "words": "\\b(sadak|road|car|cars|brake\\w*|rukne ki doori)\\b"},
+  {"id": "kirdaar", "naam": "bolte kirdaar, bhaav ke saath", "state": "aadha", "kahan": "scene3d hall/lab ke log (baithe, taali, sir hilana); Blender kirdaar baaki",
+   "words": "\\b(kisaan|aadmi|teacher|dost|kirdaar|bolta|bolti)\\b"},
+  {"id": "formula", "naam": "formula (MathJax)", "state": "hai", "kahan": "film_almaari formulas",
+   "words": "\\b(formula|equation|sameekaran)\\b"},
+  {"id": "tulna", "naam": "aamne-saamne (split, table)", "state": "hai", "kahan": "studio_film split, table",
+   "words": "\\b(tulna|table|aamne|split)\\b"},
+  {"id": "switch_axis", "naam": "disha badlne wala axis (up = + ↔ down = +)", "state": "nahi", "kahan": "game ke liye bhi",
+   "words": "(sign convention|up\\s*=\\s*\\+|down\\s*=\\s*\\+)"}
+ ],
+ "ideas": {
+  "keph102": {
+   "914": ["photo", "zoom"], "915": ["photo", "zoom"], "916": ["number_line"], "917": ["number_line", "gauge"],
+   "918": ["board", "gati"], "919": ["photo", "board"], "920": ["motion_graph", "slope", "board"], "921": ["gauge", "road"],
+   "922": ["incline", "strobe"], "923": ["motion_graph", "number_line"], "924": ["motion_graph", "area", "board"],
+   "925": ["motion_graph"], "926": ["motion_graph", "area", "formula"], "927": ["vertical", "motion_graph", "board"],
+   "928": ["vertical", "strobe"], "929": ["road", "motion_graph"], "930": ["photo", "vertical", "board"],
+   "931": ["switch_axis", "vertical"], "932": ["rail"], "933": ["rail"], "934": ["motion_graph", "rail"], "935": ["road", "board"]
+  }
+ }
+}

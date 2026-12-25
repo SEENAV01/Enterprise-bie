@@ -148,3 +148,19 @@ Claude's analysis, not BIE output and not a teaching-quality verdict. Review pag
   already shows.
 - After the bridge the readiest chapters are Chemistry Unit 5 (Thermodynamics, 79%), Geography Part II Chapter 14 (Biodiversity, 89%) and
   Physics Chapter 13 (Oscillations, 100% with the wave block).
+
+## 25 December 2026: the check in code, before each chapter's films
+
+Navin, 25 December 2026, 16:55: "to tumne kitabon aur courses wale kaam ke dauran kya kiya tha yaad hai na". This file had
+named Physics 2.1's two trains (ideas 932, 933) as missing on 9 December; the films of 2.1 reached them only on 25
+December. So the readiness is now a check BIE runs before a chapter's films (`tools/taiyaari_check.py`,
+`bie/brain/taiyaari.py`):
+
+- The kits are one table, `bie/brain/taiyaari_kits.json`: each way of showing with its state today (hai, aadha, nahi),
+  where it lives, and the words that call for it. A chapter's ideas are read into the kits they need once (Claude's
+  reading, as on 9 December); code then counts what is showable, and a kit built changes one state and every count.
+- A chapter's chhaya is swept line by line for kits BIE lacks before a film is made.
+- Physics Chapter 2 (keph102), 25 December 2026: 22 ideas; showable 5 (9 December: 3; the rail world added 932 and 933);
+  partly 3; not 14. The kit that unlocks most: x–t and v–t graphs from the motion model (needed by 8 ideas, alone 2),
+  then motion up and down (ball, building, lift, free fall: 4), the number line (3), road and car (3).
+  2.1's chhaya: of 215 lines, 12 need a kit that is missing and 58 one that is half there.

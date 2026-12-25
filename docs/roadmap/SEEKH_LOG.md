@@ -7934,3 +7934,16 @@ verdict on the page "Amino acid ka hissa".
 - **Changed in BIE:** `MOVING_WORDS` takes bhaag-, "ja rah-/aa rah-" (and "chuk-"), sarak-, palat-. "Ruko, pehle khud
   socho" is still not a moving line.
 - **Measured:** the six physics lines of the test now count as moving; film suites 781 tests OK.
+
+## 25 December 2026: the readiness check before a chapter's films (seekh → BIE; Navin 16:55)
+
+- **Problem:** the books work of 9 December (TAIYAARI) had named 2.1's two trains as missing, but nothing in BIE read
+  it before the films; the gap was found on 25 December by the film makers themselves.
+- **Changed in BIE:** `bie/brain/taiyaari_kits.json` (18 kits: state, where, words; keph102's 22 ideas read into kits),
+  `bie/brain/taiyaari.py` (chapter count, chhaya sweep, table check), `tools/taiyaari_check.py` (the Hinglish report),
+  tests `tests/test_taiyaari.py` (8).
+- **Measured:** keph102 showable 3 → 5 of 22 since 9 December; first missing kit: motion graphs from the gati model
+  (8 ideas). 2.1's chhaya: 12 of 215 lines need a missing kit (road 7, up-and-down motion 4, graph 1), 58 a half kit
+  (gati model written by Claude, number line, characters, gauge).
+- **Limits:** the idea → kit reading is Claude's, one reader, done per chapter; a line's kits are found by words, so a
+  few lines may be missed or wrongly called (one false call, "gaadi" for a train, was removed before merging).
