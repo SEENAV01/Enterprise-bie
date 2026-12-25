@@ -7970,6 +7970,28 @@ verdict on the page "Amino acid ka hissa".
   going unflagged); 10 Physics lines still need their kriya (definitions on a picture). The 15-line gap named on 25
   December is closed for films made from a chhaya.
 
+## 25 December 2026: Astra's research note for Physics Chapter 2, read and weighed (research register)
+
+- **Asked (Navin's message to Astra, 19:31):** motion graphics references, motion with its graph, label placement, Chapter
+  2's missing kits, cheap realistic 3D, speaking characters; each with evidence and licence. Then (his own message): every
+  physical process, not motion alone (NIYAM PH-2).
+- **Got:** 13 pages: 7 video lessons as references (Khan Academy, Flipping Physics ×2, 3Blue1Brown ×2, Cognito,
+  FuseSchool) with 28 design rules; the learning evidence (PhET Moving Man, Brasell 1987, Beichner 1990 and 1994 TUG-K,
+  Richter 2016, Crouch 2004: "why" answers 22 % no demo, 24 % watched, 30 % predicted, 32 % discussed); label placement
+  (D3FC label layout, MIT; vega-label, BSD-3; occupancy bitmap) with an anchor-in-mask check after rendering; the
+  designs of motion up and down, the number line and the road with NCERT exercise mapping; 3D (Poly Haven and ambientCG
+  CC0, HDRI, PBR; 2–4 days a scene) and characters (Blender, MPFB, Rhubarb lip sync; 4–8 person-days a bust), research
+  only; proposed film checks (asked motion 100 %, still screen 0 by a model-vs-screen rule, graph–clock offset 0 frames,
+  names 0 wrong, phone 30 fps) and an understanding test (6 new questions, target 5 of 6).
+- **Checked by Claude:** every worked number on pages 1, 2, 6, 8, 9 and 10 recomputed and right (slowing and speeding
+  strips 3+1 and 5+7 m; the bridge 20/30/40/50 s; x = 4t − t²; 29.4 m/s → 44.1 m and 6 s; 20 m/s from 25 m → 45 m and
+  5 s; 5, 20, 45 m and 5 : 15 : 25; the lift 2 + 4 + 2 m; the walk 9 m against 3 m; the drunkard 37 s; braking 20 + 40 m;
+  126 km/h in 200 m → −3.0625 m/s² and 11.43 s; the ruler 0.20 s). One wording to read with care: page 2's "aakhri dibba
+  pul par … 40 s" is the last coach in the middle of the bridge; it goes on at 30 s, as the script says.
+- **Taken into BIE's plan:** the one-instant rule (the manch draws everything from one t), the graph rules, predict
+  first (BIE's socho), names anchored to masks and checked after rendering, the still-screen rule, the phone layout.
+  **Not taken:** any clip or picture of the seven lessons (their licences do not allow reuse; methods only), PhET code
+  (BIE's own model). 3D and characters stay research.
 ## 25 December 2026: a line the chhaya asks to move is shown moving (seekh → BIE from the failed 2.1 sample)
 
 - **Run:** ph8d, ph8e, ph9d, ph9e (2.1's parts d and e, both ways), failed by Navin at 19:15. On lines whose chhaya kriya
