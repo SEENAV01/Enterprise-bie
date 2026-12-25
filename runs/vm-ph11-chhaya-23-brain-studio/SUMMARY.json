@@ -1,0 +1,90 @@
+{
+ "schema": "bie.studio-run/1",
+ "section": "studio",
+ "stage": "tags",
+ "status": "ok",
+ "maker": "claude (Claude Code on Navin's Claude plan): BIE's writer writing the chhaya with the sawaal-suchi",
+ "model": "opus, effort xhigh",
+ "cost": {
+  "total_inr": 0.0
+ },
+ "error": null,
+ "steps": [
+  {
+   "round": 0,
+   "turns": 15,
+   "usage": {
+    "input_tokens": 2289366,
+    "output_tokens": 277952
+   },
+   "minutes": 36.6,
+   "problems": 15,
+   "reply": "nt ban jaaye.\n3. **Position se curve** (h2-3e 25): gend ki position khadi axis par, time aage badhe, aur dono milkar x–t curve banayein.\n4. **Patli pattiyan aur kink** (h2-3h 29, h2-3j 12): area patli pattiyon mein kate aur phir jude; aur kink par tangent dono slope ke beech jhoolti rahe, tike nahi."
+  },
+  {
+   "round": 1,
+   "turns": 15,
+   "usage": {
+    "input_tokens": 475812,
+    "output_tokens": 6561
+   },
+   "minutes": 0.9,
+   "problems": 0,
+   "reply": "er bane.\n  - h2-3i 11 (kriya ab judna): axes se 'm s⁻¹' aur 's' aa kar judein aur graph ke aayat ki unit 'm' bane. Zameen ke aayat 'm²' ke saath '=' par ✕ wahi hai.\n  - Dono mein badlaav aur dekhna bhi isi hisaab se badle.\n- **h2-3j 32 aur 35 ka dekhna** ab 30 shabdon se chhota hai, dikhna wahi hai."
+  }
+ ],
+ "film": "h2-3",
+ "held": [],
+ "example": "11.6.3a",
+ "jaan": {
+  "lines": 372,
+  "happening": 161,
+  "happening_percent": 43.3,
+  "still": 211,
+  "trips": 109,
+  "changes": 61,
+  "worlds": 35,
+  "worlds_flowing": 3,
+  "asks": 19,
+  "asks_by_action": 19,
+  "misaal": 38,
+  "kahani": 6,
+  "prayog": 8,
+  "kriya": {
+   "dikhna": 149,
+   "aana-jaana": 108,
+   "chamakna": 53,
+   "ginna": 16,
+   "roop badalna": 12,
+   "naapna": 10,
+   "bharna-khaali": 7,
+   "ghoomna": 6,
+   "judna": 3,
+   "mitna": 3,
+   "pakadna-chhodna": 2,
+   "tootna": 2,
+   "failna": 1
+  },
+  "naye": 6
+ },
+ "problems": [],
+ "rounds": 2,
+ "lines": 372,
+ "films": [
+  "h2-3a",
+  "h2-3b",
+  "h2-3c",
+  "h2-3d",
+  "h2-3e",
+  "h2-3f",
+  "h2-3g",
+  "h2-3h",
+  "h2-3i",
+  "h2-3j"
+ ],
+ "usage": {
+  "input_tokens": 2765178,
+  "output_tokens": 284513
+ },
+ "minutes": 37.6
+}

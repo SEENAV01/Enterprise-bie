@@ -1,0 +1,223 @@
+{
+ "schema": "bie.istemal-run/1",
+ "how": "sys.monitoring",
+ "python": "3.12.3",
+ "ran": {
+  "bie/__init__.py": [
+   "<module>"
+  ],
+  "bie/brain/__init__.py": [
+   "<module>"
+  ],
+  "bie/brain/bole_naam.py": [
+   "<module>"
+  ],
+  "bie/brain/chapter_file.py": [
+   "<module>"
+  ],
+  "bie/brain/chhaya.py": [
+   "<module>",
+   "_kaam",
+   "_key",
+   "_key.<locals>.<genexpr>",
+   "_norm",
+   "almaari",
+   "almaari.<locals>.<genexpr>",
+   "almaari.<locals>.<genexpr>.<genexpr>",
+   "almaari_index",
+   "almaari_index.<locals>.<genexpr>",
+   "check_heading",
+   "films",
+   "golden_jaan",
+   "happening",
+   "jaan",
+   "jaan.<locals>.<genexpr>",
+   "jaan.<locals>.<lambda>",
+   "naye"
+  ],
+  "bie/brain/daave.py": [
+   "<module>",
+   "problems"
+  ],
+  "bie/brain/film_almaari.py": [
+   "<module>",
+   "resolve"
+  ],
+  "bie/brain/film_frame.py": [
+   "<module>"
+  ],
+  "bie/brain/gyaan.py": [
+   "<module>",
+   "Claim"
+  ],
+  "bie/brain/molecule_hisaab.py": [
+   "<module>",
+   "_key",
+   "_rdkit",
+   "changes",
+   "kosh_problems",
+   "line_problems",
+   "named",
+   "needs_hisaab",
+   "needs_hisaab.<locals>.<genexpr>"
+  ],
+  "bie/brain/naam.py": [
+   "<module>"
+  ],
+  "bie/brain/pehchaan.py": [
+   "<module>",
+   "book",
+   "cid",
+   "clashes",
+   "named_in_book",
+   "of_chhaya",
+   "plain",
+   "slug",
+   "slug.<locals>.<genexpr>"
+  ],
+  "bie/brain/rasayan.py": [
+   "<module>",
+   "_jar",
+   "_sha256",
+   "_sha256.<locals>.<lambda>",
+   "available",
+   "fetch",
+   "folder",
+   "java",
+   "smiles"
+  ],
+  "bie/brain/reading.py": [
+   "<module>",
+   "Glyph",
+   "Line",
+   "PageReading",
+   "Piece"
+  ],
+  "bie/brain/saancha/__init__.py": [
+   "<module>",
+   "for_heading",
+   "for_heading.<locals>.<genexpr>",
+   "lao",
+   "sab",
+   "sab.<locals>.<genexpr>"
+  ],
+  "bie/brain/sawaal.py": [
+   "<module>",
+   "_plain",
+   "_words",
+   "check",
+   "check.<locals>.<genexpr>",
+   "load",
+   "names"
+  ],
+  "bie/brain/studio.py": [
+   "<module>",
+   "_arr",
+   "_obj"
+  ],
+  "bie/brain/studio_book.py": [
+   "<module>",
+   "_arr",
+   "_obj"
+  ],
+  "bie/brain/studio_film.py": [
+   "<genexpr>",
+   "<module>",
+   "_arr",
+   "_obj"
+  ],
+  "bie/brain/studio_naksha.py": [
+   "<module>",
+   "_arr",
+   "_obj"
+  ],
+  "bie/brain/studio_script.py": [
+   "<genexpr>",
+   "<module>",
+   "_arr",
+   "_cut",
+   "_obj",
+   "film_id",
+   "film_questions",
+   "film_questions.<locals>.<genexpr>",
+   "film_questions.<locals>.<lambda>",
+   "sentences"
+  ],
+  "bie/brain/studio_voice.py": [
+   "<module>",
+   "IndicEngine",
+   "KokoroEngine",
+   "Tone",
+   "Voice"
+  ],
+  "tools/chhaya_board.py": [
+   "<module>",
+   "_same",
+   "cells",
+   "cells.<locals>.<genexpr>",
+   "cells.<locals>.<lambda>",
+   "colour",
+   "esc",
+   "frame",
+   "frame.<locals>.<genexpr>",
+   "kind",
+   "label",
+   "mark",
+   "mark.<locals>.<genexpr>",
+   "meter",
+   "page",
+   "page.<locals>.<genexpr>",
+   "page.<locals>.cost_row",
+   "shape",
+   "short"
+  ],
+  "tools/istemal.py": [
+   "Trace.stop",
+   "Trace.write",
+   "traced.<locals>.<lambda>",
+   "traced.<locals>.<lambda>.<locals>.<genexpr>"
+  ],
+  "tools/vm_claude.py": [
+   "<module>",
+   "Limit",
+   "call_writer",
+   "environment",
+   "main",
+   "read_result",
+   "refused",
+   "refused.<locals>.<genexpr>",
+   "usage_of"
+  ],
+  "tools/vm_claude_film.py": [
+   "<module>",
+   "golden_of",
+   "held"
+  ],
+  "tools/vm_claude_tags.py": [
+   "<module>",
+   "brief_lists",
+   "brief_lists.<locals>.<genexpr>",
+   "command",
+   "example_for",
+   "film_id_of",
+   "heading_lines",
+   "heading_lines.<locals>.<genexpr>",
+   "held",
+   "line_texts",
+   "lines_md",
+   "read_chhaya",
+   "read_json",
+   "run_tags",
+   "run_tags.<locals>.<genexpr>"
+  ],
+  "tools/vm_studio.py": [
+   "<module>",
+   "_Done",
+   "maybe_json",
+   "read_bytes",
+   "read_json"
+  ]
+ },
+ "stage": "tags",
+ "entry": "vm_claude.py"
+}
