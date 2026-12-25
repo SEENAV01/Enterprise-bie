@@ -143,8 +143,10 @@ PLAN_FORM_CODE = """2. pictures.json: {{"pictures": [{{"id": "...", "prompt": ".
    or "<picture id>-<frame 1-4>" for a frame of a grid}}}}, one picture for each shot of shots.json without same_as.
    Prompts as the skill says (no text in a picture, generic people, a grid of four story frames where only heads move a
    little), and each prompt says where every name of its world in needs.json sits, in percent of the picture, each
-   clearly apart and in view (a hidden name cannot be shown). At most {max_pictures} pictures. "states" and "depth" as
-   the skill says, when a shot needs them.{no3d}
+   clearly apart and in view (a hidden name cannot be shown). Nothing stands in front of a thing a line moves (a pillar,
+   a pole, a person before a train that slides away): it would be cut with it or leave a hole (job ph13d's station
+   picture was drawn again for its two pillars). At most {max_pictures} pictures. "states" and "depth" as the skill
+   says, when a shot needs them.{no3d}
 3. english.json: {{"<script line, word for word>": "<its English, technical words as they are>"}} for every line (the
    subtitle under the film, rule F-1).
 4. voices.json: {{"<script line, word for word>": "<the same line in Devanagari, as the narrator says it>"}} for every line.

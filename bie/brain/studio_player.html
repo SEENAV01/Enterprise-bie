@@ -1523,8 +1523,9 @@ function stageStep(now){if(!MS||!MS.c.isConnected)return;const W=$('world'),r=Ma
   // the plate shows plate_span metres across: a nearer look draws it larger, about the near lane's line, so a car keeps
   // its true size against the road (a 4 m car on an 80 m plate seen 30 m wide; 26 December 2026); never smaller
   // ... and a wider look draws it smaller, so the movers keep their size against it (2.1d's 240 m looks drew the trains
-  // thin against a 150 m field, job ph13d): the sky goes on above it and the field below
-  MS.zoom=Math.max(.3,(+st.plate_span||cam.w)/cam.w);const Z=MS.zoom,yT=((st.tracks||{}).near||.6)*MSH;
+  // thin against a 150 m field, job ph13d): the sky goes on above it and the field below. A scene round a fixed thing
+  // keeps the field whole: its 580 m look at a 400 m bridge drawn to scale left the bridge a grey line (2.1e)
+  MS.zoom=Math.max((st.fixtures||[]).length?1:.3,(+st.plate_span||cam.w)/cam.w);const Z=MS.zoom,yT=((st.tracks||{}).near||.6)*MSH;
   if(MS.bands){const tw=MS.bands[0].c.width/MS.bands[0].k*Z,tiles=(b,fn)=>{let off=((cam.c-(+st.plate_c||0))*pxm*b.speed)%tw;if(off<0)off+=tw;for(let x=-off-tw;x<MSW+tw;x+=tw)fn(Math.round(x));};
     for(const b of MS.bands){const y=yT+(b.y0-yT)*Z,h=b.c.height/b.k*Z;tiles(b,x=>X.drawImage(b.c,x,y,Math.ceil(tw)+1,h));}
     if(Z<1){const b0=MS.bands[0],bl=MS.bands[MS.bands.length-1],yTop=yT+(b0.y0-yT)*Z,hb=bl.c.height/bl.k*Z,yBot=yT+(bl.y0-yT)*Z+hb;
@@ -1548,7 +1549,10 @@ function stageStep(now){if(!MS||!MS.c.isConnected)return;const W=$('world'),r=Ma
   if(!onTable)for(const c of MS.cards)if(c.line<=ln&&(c.until==null||ln<c.until)){X.globalAlpha=c.line===ln?Math.min(1,since/.5):1;
     if(bigG){const words=String(c.text).split(' '),lines=[''];X.font='700 18px Figtree, system-ui';for(const w of words){const tryL=(lines[lines.length-1]+' '+w).trim();if(X.measureText(tryL).width>400&&lines[lines.length-1])lines.push(w);else lines[lines.length-1]=tryL;}
       lines.slice(0,3).forEach((L,i)=>msLabel(X,cx,(+c.y||.24)*MSH+i*40,L,'#17181c','#fff',18));}
-    else msLabel(X,(+c.x||.4)*MSW,(+c.y||.24)*MSH,c.text,'#17181c','#fff',+c.size||24);X.globalAlpha=1;}
+    // a long card (two checked facts on one line) breaks into lines that stay clear of the small graph (2.1e)
+    else{const sz=+c.size||24,maxW=G?600:1000;X.font=`700 ${sz}px Figtree, system-ui, sans-serif`;const parts=String(c.text).split(' · '),lines=[];
+      for(const part of parts){let cur='';for(const w of part.split(' ')){const tryL=(cur+' '+w).trim();if(X.measureText(tryL).width>maxW&&cur){lines.push(cur);cur=w;}else cur=tryL;}lines.push(cur);}
+      lines.slice(0,4).forEach((L,i)=>msLabel(X,(+c.x||.4)*MSW,(+c.y||.24)*MSH+i*(sz+18),L,'#17181c','#fff',sz));}X.globalAlpha=1;}
   const vs=(st.views||[]).filter(v=>(v.line|0)<=ln),v=onTable?null:vs[vs.length-1];if(v)msLabel(X,bigG?cx:150,bigG?MSH*.07:36,v.text,v.colour||'#17181c','#fff',22);
   if((st.marks||{}).clock&&!onTable&&!(st.movers||[]).every(m=>m.anumaan))msLabel(X,bigG?cx:150,bigG?MSH*.07+46:82,'t = '+t.toFixed(1)+' s','#17181c','#fff',20);
   msSpans(X,cam);msGraph(X,t);msTable(X);}
