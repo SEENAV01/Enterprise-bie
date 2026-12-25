@@ -7869,3 +7869,29 @@ verdict on the page "Amino acid ka hissa".
   4 → 0, 2.1 B fixed 5 → 0, 2.3 (new writer) 12 → 0; 2.1 A, 2.2, 2.3 per-heading and lean, 2.4 0 → 0. Other problems
   unchanged (2.3 lean 1, 2.4 1). The gold standard and the passed scripts still pass (tests 153 OK).
 - **Limits:** the list is closed; a unit not in it is still counted until it is added.
+
+## 25 December 2026: heading 2.3 by three writers, blind; the new writer kept (research register)
+
+- **Hypothesis (24 December):** on 2.3 one of the cheaper ways (lean; the new writer with its heading's book material laid
+  out in files) teaches as well as the new writer as it is.
+- **Run (isolated, from naksha ph2b, the same memory, PR #563):** ph6a, the new writer (Y): 100 turns, 9.19 M in, 223 k
+  out, 51.0 minutes, 204 sentences. ph6b, per-heading files (X): 90 turns, 9.02 M, 225 k, 40.9 minutes, 244 sentences.
+  ph6c, lean (Z): 54 turns, 8.35 M, 224 k, 40.5 minutes, 213 sentences (its context grew to 422 k over 41 calls; on 2.1,
+  220 k over 19). All three about 37-39 minutes spoken; each covers the same 23 of 108 coverable items. BIE's check: Y 13
+  (12 of them unit words, cleared by PR #565), X 0, Z 1.
+- **Evaluation:** blind, two ChatGPT sessions of Navin's (one that had worked with him, one new), each with weights of its
+  own: Y 8.5 and 8.6, X 8.1 and 8.1, Z 7.9 and 8.2. Both: Y teaches a beginner best (one signed velocity ruler carries the
+  heading), Z has the deepest exam reasoning (9.2, 9.5; all four sign pairs, a worked signed area) and the most serious
+  error (2.3-k11: "a = 0 at that instant, the ball would stay there"), X the safest conditions and a unit slip (m/s for an
+  acceleration). Claude checked Y k6, k7, k12 and Z k11 in the text: the reviewers are right. Navin (25 December, 10:23):
+  "2.3 par mera verdict bhi Y hai with sudhaar and lean writer ki khoobi".
+- **Result:** the hypothesis failed again. On 2.3 the cheap ways were not cheap (−2 % and −9 % input tokens) and not as
+  good. With 2.1 (lean −81 % tokens, one step below) and 11.7.1 (19 December, per-heading lost), the new writer stays the
+  production writer (S-18). Navin's condition for lean (10:23): the new writer's quality and a cost cut as dramatic as on
+  2.1. Both are needed; neither run had both.
+- **Failure kept as evidence:** BIE's own check found none of the science errors the reviewers found (signs before
+  numbers, m/s against m/s², an average said to hold at no instant, a vertical tangent, one instant taken for a stretch, an
+  example that does not match its figure). The lessons for every heading went into the writer's memory (PR #567).
+- **Next:** Y fixed on both reviews and Z's strengths (job ph6f, the S-12 line guard, 30 named lines; his rules B3, the
+  opening recap, and S-10, the book's figure walk, kept where a reviewer asked otherwise). A lean way that carries the new
+  writer's strengths at a fraction of its cost is not designed yet.
