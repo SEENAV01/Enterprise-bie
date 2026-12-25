@@ -100,6 +100,19 @@ class TheCheck(unittest.TestCase):
                 self.assertEqual(gati.jaanch(gati.lao(name)), [])
 
 
+class WrittenByBIE(unittest.TestCase):
+    def test_each_number_names_its_real_line_and_two_models_are_compared(self):
+        m = gati.lao("keph102_2_1")
+        lines = {"2.1-k6": ["a"] * 9, "2.1-k8": ["b"] * 9}
+        self.assertEqual(gati.kahan_problems(m, lines, []), [])
+        self.assertTrue(gati.kahan_problems(m, {"2.1-k6": ["a"] * 9}, []))           # k8 is not in this script
+        other = copy.deepcopy(m)
+        other["likha"] = other["likha"][:4]
+        other["likha"][0]["kitna"] = "-20"                                         # km per ghanta written as m/s
+        self.assertEqual(gati.mel(m, other)["facts"], [3, 6])
+        self.assertEqual(gati.mel(m, other)["naye"], 1)
+
+
 if __name__ == "__main__":
     unittest.main()
 
