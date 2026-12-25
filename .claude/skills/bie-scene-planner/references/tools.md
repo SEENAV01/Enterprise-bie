@@ -81,6 +81,13 @@ something not listed, write it on the needs list and build it in BIE with a test
 - `tools/film_depth.py` / `vm_studio.depth_maps`: depth maps (Depth Anything V2 Small, CPU) for the 2.5D camera.
 - `tools/film_3d.py`, `bie/brain/scene3d.html`, `vm_studio.scene_clips`: three.js scenes (people, sets lab, mlab,
   beakers, hall, none) rendered frame by frame. Navin did not take up 3D people; keep it for objects.
+- The rail world (set `rail`, 25 December 2026): tracks, trains, a bridge over a river, fields, trees and poles, built by
+  code; each train moves by a gati model BIE holds (`bie/brain/saancha/gati_namune/`, e.g. `keph102_2_1`: `apni`,
+  `bagal`, `ulti`, `pul_train`), so the picture and the teacher's numbers are one motion. Use it where the line is about
+  WHO WATCHES FROM WHERE (a farmer's field, a train window: camera keys with `pos_on`/`at_on`), a long thing against a
+  point (`bindu`), or a moment on a clock (`ghadi`). Navin, 25 December: 3D where it explains better (physics,
+  geography, history, polity), not for biology's molecules; the way is still chosen line by line (photo for real people
+  and places, 2D for graphs and numbers).
 - `bie/brain/film_sound.py`: every sound made by code (no library), the music bed by mood, the 14-person applause.
 - `bie/brain/studio_voice.py`: Kokoro (hf_alpha, female) for the teacher until Navin's own voice is ready; `side_say`
   for the people's words.

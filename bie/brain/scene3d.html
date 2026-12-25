@@ -18,13 +18,13 @@ const S = window.SCENE;
 const W = S.width || 960, H = S.height || 540;
 const renderer = new THREE.WebGLRenderer({antialias: true, alpha: true, preserveDrawingBuffer: true});
 renderer.setPixelRatio(1); renderer.setSize(W, H); renderer.outputColorSpace = THREE.SRGBColorSpace;
-renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.shadowMap.enabled = S.set !== 'rail'; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = S.exposure || 1.05;
 document.body.appendChild(renderer.domElement);
 const outline = S.style === 'flat' ? new OutlineEffect(renderer, {defaultThickness: S.line || 0.006, defaultColor: [0.12, 0.12, 0.14]}) : null;
 const scene = new THREE.Scene();
 if (S.set !== 'none') scene.background = new THREE.Color(S.background || '#cbbfa9');
-const camera = new THREE.PerspectiveCamera(S.fov || 38, W / H, 0.05, 100);
+const camera = new THREE.PerspectiveCamera(S.fov || 38, W / H, S.set === 'rail' ? 0.3 : 0.05, S.set === 'rail' ? 6000 : 100);
 scene.add(new THREE.HemisphereLight('#fff6e6', '#5a4a3a', S.set === 'none' ? 1.6 : 1.1));
 const sun = new THREE.DirectionalLight('#fff1d6', S.set === 'none' ? 1.8 : 2.2);
 sun.position.set(...(S.sun || [-4, 7, 5])); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048);
@@ -78,6 +78,99 @@ if (S.set === 'beakers') {                 // a bench with the acid beaker and t
     const m = new THREE.Mesh(new THREE.SphereGeometry(0.018, 10, 8), mat('#3f8f3a', 0.5));
     m.position.set(bx + 0.09 * Math.cos(i * 2.4), 1.0 + 0.025 * (i % 4), bzz + 0.09 * Math.sin(i * 2.4)); scene.add(m); } });
 }
+
+// ---- the rail world (Navin, 25 December 2026: "3d duniya ... physics geography history polity ke liye"; his card,
+// "Pehle chhota namuna, dono tareeke"): straight tracks, trains, a bridge over a river, fields, trees and poles that
+// show the motion, all built by code. x runs along the track in metres; a train's x is its engine's front, given for
+// every frame by BIE's gati model (tools/film_3d.py gets the path from bie/brain/studio_film.scene_segments). The
+// camera can ride a train (pos_on) or watch one (at_on); a clock, labels and a window frame are drawn over the picture.
+const movers = {}, hudItems = [];
+let rng = 7; const rand = () => ((rng = (rng * 16807) % 2147483647) / 2147483647);   // the same trees every frame
+function sprite(text, o = {}) {
+  const c = document.createElement('canvas'), g = c.getContext('2d'), size = o.px || 44;
+  g.font = `600 ${size}px sans-serif`; const w = Math.ceil(g.measureText(text).width) + size, h = Math.ceil(size * 1.6);
+  c.width = w; c.height = h; g.font = `600 ${size}px sans-serif`;
+  if (o.bg !== false) { g.fillStyle = o.bg || 'rgba(255,255,255,0.92)'; const r = h / 2.6;
+    g.beginPath(); g.roundRect(0, 0, w, h, r); g.fill(); }
+  g.fillStyle = o.ink || '#1d2b36'; g.textBaseline = 'middle'; g.textAlign = 'center'; g.fillText(text, w / 2, h / 2 + 1);
+  const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace;
+  const s = new THREE.Sprite(new THREE.SpriteMaterial({map: tex, depthTest: o.depth !== false, transparent: true}));
+  s.userData.aspect = w / h; return s;
+}
+if (S.set === 'rail') {
+  scene.background = new THREE.Color(S.background || '#bcd7ea'); scene.fog = new THREE.Fog(S.background || '#bcd7ea', 400, S.fog || 2600);
+  const X0 = S.from_x ?? -1500, X1 = S.to_x ?? 2600, L = X1 - X0, MID = (X0 + X1) / 2;
+  const tracks = S.patri || [0, 5], pul = S.pul || null;
+  const ground = new THREE.Mesh(new THREE.PlaneGeometry(L + 3000, 3000), mat('#8fb069', 1)); ground.rotation.x = -Math.PI / 2;
+  ground.position.set(MID, -0.6, 0); scene.add(ground);
+  for (let i = 0; i < 26; i++) {           // fields of other greens and a ploughed brown, for a sense of distance
+    const f = new THREE.Mesh(new THREE.PlaneGeometry(120 + rand() * 220, 60 + rand() * 160), mat(['#9cbc6f', '#7fa45c', '#b6a76f', '#a7c47a'][i % 4], 1));
+    f.rotation.x = -Math.PI / 2; f.position.set(X0 + rand() * L, -0.55, (rand() < 0.5 ? -1 : 1) * (30 + rand() * 260)); scene.add(f); }
+  if (pul) {                               // the river runs across under the bridge
+    const river = new THREE.Mesh(new THREE.PlaneGeometry(pul.to - pul.from, 3000), new THREE.MeshStandardMaterial({color: '#4f8fb8', roughness: 0.35, metalness: 0.1}));
+    river.rotation.x = -Math.PI / 2; river.position.set((pul.from + pul.to) / 2, -0.5, 0); scene.add(river);
+    for (const side of [pul.from, pul.to]) box(6, 3, 3000, '#9c8a68', side, -1.6, 0, 1); }
+  const sleeper = new THREE.InstancedMesh(new THREE.BoxGeometry(0.25, 0.18, 2.7), mat('#6d5a48', 1), Math.ceil(L / 2) * tracks.length);
+  let n = 0; const m4 = new THREE.Matrix4();
+  tracks.forEach(z => {
+    box(L, 0.5, 3.6, '#8f8676', MID, -0.35, z, 1);                                  // ballast
+    for (const g of [-0.84, 0.84]) box(L, 0.16, 0.08, '#8a8f96', MID, 0.02, z + g, 0.4);   // the two rails (broad gauge)
+    for (let x = X0; x < X1; x += 2) { m4.makeTranslation(x, -0.08, z); sleeper.setMatrixAt(n++, m4); } });
+  sleeper.count = n; scene.add(sleeper);
+  if (pul) { const zs = tracks, zmin = Math.min(...zs) - 3, zmax = Math.max(...zs) + 3, span = pul.to - pul.from;
+    box(span, 0.6, zmax - zmin, '#5f6670', (pul.from + pul.to) / 2, -0.75, (zmin + zmax) / 2, 0.6);   // deck
+    for (const z of [zmin, zmax]) { box(span, 1.2, 0.8, S.pul_rang || '#c0603a', (pul.from + pul.to) / 2, 8.2, z, 0.5);   // girders
+      for (let x = pul.from; x <= pul.to + 0.1; x += 20) box(0.8, 8.4, 0.8, S.pul_rang || '#c0603a', x, 3.8, z, 0.5); }
+    for (let x = pul.from + 50; x < pul.to; x += 50) box(4, 6, zmax - zmin - 1, '#8d8477', x, -4, (zmin + zmax) / 2, 1); }   // piers
+  const trunk = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.35, 0.5, 5, 6), mat('#6b4f35', 1), 400);
+  const crown = new THREE.InstancedMesh(new THREE.SphereGeometry(3.2, 8, 6), mat('#4f7f3a', 1), 400);
+  let k = 0;
+  for (let x = X0; x < X1 && k < 400; x += 22 + rand() * 30) {                     // trees beside the line
+    const z = (rand() < 0.5 ? -1 : 1) * (14 + rand() * 40); if (pul && x > pul.from - 8 && x < pul.to + 8) continue;
+    const s = 0.8 + rand() * 0.6; m4.compose(new THREE.Vector3(x, 1.9 * s, z), new THREE.Quaternion(), new THREE.Vector3(s, s, s)); trunk.setMatrixAt(k, m4);
+    m4.compose(new THREE.Vector3(x, 6.2 * s, z), new THREE.Quaternion(), new THREE.Vector3(s, s * 0.9, s)); crown.setMatrixAt(k, m4); k++; }
+  trunk.count = crown.count = k; scene.add(trunk, crown);
+  const zp = Math.min(...tracks) - 6;                                                  // telegraph poles every 50 m
+  for (let x = Math.ceil(X0 / 50) * 50; x < X1; x += 50) { if (pul && x > pul.from && x < pul.to) continue; box(0.25, 7, 0.25, '#7b6a55', x, 3, zp, 1); }
+  (S.chinh || []).forEach(c => {          // a standing post at the mark, its words drawn on the screen (readable from far)
+    box(0.6, 10, 0.6, '#f4efe2', c.x, 5, c.z ?? Math.min(...tracks) - 4, 0.6); });
+  (S.movers || []).forEach(m => {
+    const g = new THREE.Group(), z = tracks[m.patri || 0] ?? 0, dir = m.dir || 1;
+    if (m.bindu) { const dot = new THREE.Mesh(new THREE.SphereGeometry(m.r || 5, 20, 14), new THREE.MeshStandardMaterial({color: m.colour || '#e2483a', emissive: '#7a1a10', emissiveIntensity: 0.5}));
+      dot.position.y = 4; g.add(dot); }
+    else { const len = m.length || 200, engine = Math.min(20, len), body = m.colour || '#2f5fa8', top = m.roof || '#d9d4c8';
+      const glass = mat('#2a3a46', 0.25), band = mat(m.band || '#e9e3d3', 0.7), dark = mat('#1f2328', 0.9);
+      const part = (x0, x1, c, h = 4.2, engine = false) => { const w = x1 - x0, cx = -dir * (x0 + w / 2);
+        const b = new THREE.Mesh(new THREE.BoxGeometry(w, h, 3.1), mat(c, 0.6)); b.position.set(cx, 0.4 + h / 2, 0); g.add(b);
+        const stripe = new THREE.Mesh(new THREE.BoxGeometry(w, 0.35, 3.14), band); stripe.position.set(cx, 1.6, 0); g.add(stripe);
+        const roof = new THREE.Mesh(new THREE.BoxGeometry(w, 0.35, 3.0), mat(top, 0.8)); roof.position.set(cx, 0.6 + h, 0); g.add(roof);
+        const under = new THREE.Mesh(new THREE.BoxGeometry(w - 1, 0.9, 2.4), dark); under.position.set(cx, 0.15, 0); g.add(under);
+        if (engine) { const front = new THREE.Mesh(new THREE.BoxGeometry(0.2, 1.4, 2.6), glass); front.position.set(-dir * 0.05, 3.2, 0); g.add(front); return; }
+        for (let wx = x0 + 2.2; wx < x1 - 2; wx += 2.3) {                        // windows, one by one, so a passing coach shows its motion
+          const pane = new THREE.Mesh(new THREE.BoxGeometry(1.3, 1.0, 3.18), glass); pane.position.set(-dir * wx, 2.9, 0); g.add(pane); }
+        for (const dx of [0.9, w - 0.9]) { const door = new THREE.Mesh(new THREE.BoxGeometry(0.9, 2.6, 3.17), mat(m.door || '#c8c2b0', 0.6));
+          door.position.set(-dir * (x0 + dx), 1.9, 0); g.add(door); } };
+      part(0, engine, m.engine || '#c2412d', 4.6, true);
+      for (let x = engine + 1; x < len; x += 24) part(x, Math.min(len, x + 23), body); }
+    g.position.set(0, 0, z); scene.add(g);
+    movers[m.id] = {m, g, dir, len: m.bindu ? 0 : (m.length || 200), z};
+  });
+}
+const pathX = (m, t) => { const p = m.path || [[0, 0]]; if (t <= p[0][0]) return p[0][1];
+  for (let i = 1; i < p.length; i++) if (p[i][0] >= t) { const a = p[i - 1], b = p[i], u = (t - a[0]) / Math.max(1e-9, b[0] - a[0]); return a[1] + (b[1] - a[1]) * u; }
+  return p[p.length - 1][1]; };
+const hudScene = new THREE.Scene(), hudCam = new THREE.OrthographicCamera(0, W, H, 0, -10, 10);
+const hudMade = new Map();
+function hudText(text, where, o = {}) { const key = [text, where, o.h, o.bg, o.ink].join('|');
+  if (hudMade.has(key)) { const s0 = hudMade.get(key); hudScene.add(s0); return s0; }
+  const s = sprite(text, o), h = o.h || 46; s.scale.set(h * s.userData.aspect, h, 1); s.material.depthTest = false; hudMade.set(key, s);
+  const m = 26, x = {l: m + s.scale.x / 2, c: W / 2, r: W - m - s.scale.x / 2}[where[1] || 'c'], y = {t: H - m - h / 2, m: H / 2, b: m + h / 2}[where[0] || 't'];
+  s.position.set(x, y, 0); hudScene.add(s); return s; }
+function windowFrame() { const g = new THREE.Group(), c = '#2b2f33', e = Math.round(W * 0.09), f = Math.round(H * 0.12);
+  for (const [w, h, x, y] of [[W, f, W / 2, H - f / 2], [W, f, W / 2, f / 2], [e, H, e / 2, H / 2], [e, H, W - e / 2, H / 2]]) {
+    const b = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({color: c})); b.position.set(x, y, 0); g.add(b); }
+  const rim = new THREE.Mesh(new THREE.PlaneGeometry(W - 2 * e + 16, 10), new THREE.MeshBasicMaterial({color: '#6c7279'})); rim.position.set(W / 2, f + 5, 0.1); g.add(rim);
+  return g; }
 const people = [], loader = new GLTFLoader();
 const ready = Promise.all((S.people || []).map(p => new Promise(ok => loader.load(p.model, g => {
   const o = SkeletonUtils.clone(g.scene);
@@ -112,10 +205,12 @@ const ready = Promise.all((S.people || []).map(p => new Promise(ok => loader.loa
   people.push(person); ok();
 }, undefined, () => ok()))));
 const lerp = (a, b, u) => a + (b - a) * u, ease = u => u < 0 ? 0 : u > 1 ? 1 : u * u * (3 - 2 * u);
-function track(keys, t) {             // camera keys: [{t, pos:[x,y,z], at:[x,y,z]}]
+function track(keys, t) {             // camera keys: [{t, pos:[x,y,z], at:[x,y,z]}]; pos_on / at_on: a mover's x is added
   let i = 0; while (i < keys.length - 1 && keys[i + 1].t <= t) i++;
   const a = keys[i], b = keys[Math.min(i + 1, keys.length - 1)], u = b === a ? 0 : ease((t - a.t) / Math.max(1e-6, b.t - a.t));
-  return {pos: a.pos.map((v, k) => lerp(v, b.pos[k], u)), at: a.at.map((v, k) => lerp(v, b.at[k], u))};
+  const on = (key, which) => { const id = key[which + '_on'], v = key[which].slice(); if (id && movers[id]) v[0] += pathX(movers[id].m, t); return v; };
+  const pa = on(a, 'pos'), pb = on(b, 'pos'), aa = on(a, 'at'), ab = on(b, 'at'), fa = a.fov || S.fov || 38, fb = b.fov || S.fov || 38;
+  return {pos: pa.map((v, k) => lerp(v, pb[k], u)), at: aa.map((v, k) => lerp(v, ab[k], u)), fov: lerp(fa, fb, u)};
 }
 function anim(person, t) {            // the person's animation at time t: its clip for the segment, head moves on top
   const seg = (person.p.acts || []).filter(a => a.t <= t).pop() || {};
@@ -142,10 +237,36 @@ function anim(person, t) {            // the person's animation at time t: its c
     person.upper.rotation.x += -1.4 * ua; person.upper.rotation.z += 1.4 * ua; person.lower.rotation.z += 1.8 * ua;
     person.upperL.rotation.x += -1.4 * ua; person.upperL.rotation.z += -1.4 * ua; person.lowerL.rotation.z += -1.8 * ua; }
 }
+let frameOn = null;
 window.frame = t => {
   people.forEach(person => anim(person, t));
-  const c = track(S.camera || [{t: 0, pos: [0, 1.6, 6], at: [0, 1, 0]}], t);
-  camera.position.set(...c.pos); camera.lookAt(...c.at); (outline || renderer).render(scene, camera); return true;
+  const keys = S.camera || [{t: 0, pos: [0, 1.6, 6], at: [0, 1, 0]}];
+  let ki = 0; while (ki < keys.length - 1 && keys[ki + 1].t <= t) ki++;
+  const riding = keys[ki].pos_on;            // the train the camera rides is not drawn: its window frame stands for it
+  Object.values(movers).forEach(({m, g}) => { g.position.x = pathX(m, t); g.visible = (m.from ?? -1) <= t && t <= (m.to ?? 1e9) && m.id !== riding; });
+  const c = track(keys, t);
+  if (Math.abs(camera.fov - c.fov) > 1e-6) { camera.fov = c.fov; camera.updateProjectionMatrix(); }
+  camera.position.set(...c.pos); camera.lookAt(...c.at); (outline || renderer).render(scene, camera);
+  if (S.set === 'rail') {               // over the picture: the line's words, the clock, the window
+    hudScene.children.forEach(c => { if (c.userData.bar) { c.geometry.dispose(); c.material.dispose(); } }); hudScene.clear();
+    const screen = (x, y, z) => { const v = new THREE.Vector3(x, y, z).project(camera);
+      return v.z < 1 && Math.abs(v.x) <= 1.05 && Math.abs(v.y) <= 1.05 ? [(v.x + 1) / 2 * W, (v.y + 1) / 2 * H] : null; };
+    const bar = (a, b, colour, thick) => { if (!a || !b) return; const dx = b[0] - a[0], dy = b[1] - a[1], len = Math.hypot(dx, dy);
+      const q = new THREE.Mesh(new THREE.PlaneGeometry(Math.max(len, 2), thick), new THREE.MeshBasicMaterial({color: colour, transparent: true, opacity: 0.9}));
+      q.position.set((a[0] + b[0]) / 2, (a[1] + b[1]) / 2, -1); q.rotation.z = Math.atan2(dy, dx); q.userData.bar = true; hudScene.add(q); };
+    const tagAt = (p, text, o) => { if (!p) return; const s = hudText(text, 'tl', o); s.position.set(p[0], Math.min(H - 30, p[1] + (o.up || 34)), 0); };
+    if (S.pul && S.pul_patti) bar(screen(S.pul.from, 0, 0), screen(S.pul.to, 0, 0), S.pul_rang || '#c0603a', 10);
+    (S.chinh || []).forEach(c => tagAt(screen(c.x, 10, c.z ?? 0), c.text, {h: c.h || 34, up: 26}));
+    Object.values(movers).forEach(({m, g, dir, len}) => { if (!g.visible) return; const x = g.position.x, z = g.position.z;
+      const front = screen(x, 3, z), back = screen(x - dir * len, 3, z), mid = screen(x - dir * len / 2, 5, z);
+      if (m.patti) bar(m.bindu ? null : back, front, m.colour || '#2f5fa8', m.patti === true ? 12 : m.patti);
+      if (m.label) tagAt(mid, m.label, {h: m.label_h || 40});
+      if (m.sire && !m.bindu) { tagAt(front, m.sire.aage || 'engine', {h: 34, bg: '#e2f0ff', up: 30}); tagAt(back, m.sire.peeche || 'aakhri dibba', {h: 34, bg: '#ffe7c2', up: 30}); } });
+    const kh = S.khidki; if (kh && (kh === true || ((kh.from ?? 0) <= t && t <= (kh.to ?? 1e9)))) hudScene.add(frameOn || (frameOn = windowFrame()));
+    (S.hud || []).filter(h => (h.from ?? 0) <= t && t <= (h.to ?? 1e9)).forEach(h => hudText(h.text, h.at || 'tc', {h: h.h || 44, bg: h.bg, ink: h.ink}));
+    if (S.ghadi) hudText(`t = ${Math.round((S.ghadi.from || 0) + (S.ghadi.rate || 1) * t)} s`, S.ghadi.at || 'tr', {h: 52, bg: '#fff7d6'});
+    renderer.autoClear = false; renderer.clearDepth(); renderer.render(hudScene, hudCam); renderer.autoClear = true; }
+  return true;
 };
 window.sceneReady = ready.then(() => { window.frame(0); return people.length; });
 </script></body></html>

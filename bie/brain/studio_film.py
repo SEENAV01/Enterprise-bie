@@ -513,7 +513,18 @@ with a process written inside a box instead of happening on screen):
   "freeze": seconds (a still pose of its animation)}}], "lines": {{"<sentence number from 1>": {{"camera": [{{"t", "pos":
   [x,y,z], "at": [x,y,z]}}], "acts": {{"<person id>": {{"anim": Sitting|Clapping|Idle|Standing, "head":
   ""|shake|nod|up|turn|down, "arm": ""|raise (the right hand up, "nahi")|lift (a held lens brought up), "at": seconds into
-  the line it starts}}}}}}}}}}. A sketch of kind lens is a magnifier that searches along its points through
+  the line it starts}}}}}}}}}}. "rail" (Physics, a motion on a straight track, above all where the lesson is WHO
+  WATCHES FROM WHERE: Navin, 25 December 2026) is a world built by code: straight tracks across ("patri": [z, ...] in
+  metres), fields, trees and poles that show the motion, a bridge over a river ("pul": {{"from", "to"}} along the track, "pul_patti": true for its span as a bar),
+  standing marks ("chinh": [{{"x", "text"}}]); words stay readable from far, no people needed; a camera on the +z
+  side looking at the track sees +x (the plus direction) to the right; its "movers" are trains (or a dot, "bindu": true, for a
+  point object), each {{"id", "gati": a gati model BIE holds, "cheez": the thing in it, "patri", "colour", "label", "sire": {{"aage", "peeche"}} to name its
+  two ends (the engine, the last coach), "patti": true to draw its exact span as a bar seen from far}}, so
+  each train is exactly where the heading's numbers put it at every frame; a line adds "kahani": {{"from": the story's
+  second at the line's start, "rate": story seconds a second}}, "movers": [the ids it shows], "ghadi": true (a clock of
+  the story's time), "khidki": true or {{"from", "to"}} (a train window frame over the picture), "hud": [{{"text", "at": "tl|tc|tr|bl|bc|br",
+  "from", "to"}}], and camera keys (each may set its own "fov") whose "pos_on" or "at_on" names a mover (its x is added: ride a train, or watch one
+  from a farmer's field). A sketch of kind lens is a magnifier that searches along its points through
   the line (something looked for and not found). Acts on a round part on the ground (a ball): push takes it to toward with the part named in with_part
   going along (the hands that push it), try rolls it a little toward toward and lets it roll back by itself, back rolls
   it home; follow true keeps the camera on it as it goes. A part half hidden in its frame (the ball under the hands)
@@ -3659,7 +3670,7 @@ SCENE_MODELS = ("man_suit", "man_shirt", "woman_dress", "woman_casual")
 SCENE_ANIMS = ("Sitting", "Clapping", "Idle", "Standing", "Walk")
 SCENE_HEADS = ("", "shake", "nod", "up", "turn", "down")
 SCENE_ARMS = ("", "raise", "lift")               # the right arm raised palm forward ("nahi"), or brought up (a lens held up)
-SCENE_SETS = ("hall", "lab", "mlab", "beakers", "none")
+SCENE_SETS = ("hall", "lab", "mlab", "beakers", "rail", "none")    # "none" stays last: the people alone, over a photo
 SCENE_HOLDS = ("", "medal", "magnifier")
 
 
@@ -3690,8 +3701,12 @@ def scene3d_problems(sid: str, text: str) -> list:
             out.append(f"{sid}: scene3d person {person.get('id')!r} holds one of {', '.join(h for h in SCENE_HOLDS if h)}")
         if not all(isinstance(person.get(k), (int, float)) for k in ("x", "z")):
             out.append(f"{sid}: scene3d person {person.get('id')!r} needs x and z")
-    if not scene.get("people"):
+    rail = scene.get("set") == "rail"
+    if not scene.get("people") and not rail:
         out.append(f"{sid}: scene3d has no people")
+    movers = {}
+    if rail:
+        out += _rail_problems(sid, scene, movers)
     for key, line in (scene.get("lines") or {}).items():
         if not str(key).isdigit():
             out.append(f"{sid}: scene3d lines are keyed by the sentence number from 1")
@@ -3708,6 +3723,74 @@ def scene3d_problems(sid: str, text: str) -> list:
         for cam in (line or {}).get("camera") or []:
             if not (len(cam.get("pos") or []) == 3 and len(cam.get("at") or []) == 3):
                 out.append(f"{sid}: scene3d line {key}: each camera key has pos and at as [x, y, z]")
+            for which in ("pos_on", "at_on"):
+                if cam.get(which) and cam[which] not in movers:
+                    out.append(f"{sid}: scene3d line {key}: camera {which} {cam[which]!r} is not a mover of the scene")
+        if rail:
+            story = (line or {}).get("kahani") or {}
+            if not isinstance(story, dict) or not all(isinstance(story.get(k, 1), (int, float)) for k in ("from", "rate")) \
+                    or story.get("rate", 1) <= 0:
+                out.append(f"{sid}: scene3d line {key}: kahani is {{\"from\": the story's seconds at the line's start, "
+                           f"\"rate\": story seconds a second (more than 0)}}")
+            for mid in (line or {}).get("movers") or []:
+                if mid not in movers:
+                    out.append(f"{sid}: scene3d line {key} shows {mid!r}, which is not a mover of the scene")
+    return out
+
+
+def _rail_problems(sid: str, scene: dict, movers: dict) -> list:
+    """The rail world (set "rail"): its tracks, its bridge and its movers, each moving by a gati model BIE holds, so the
+    picture can never disagree with the numbers the teacher says (one motion, every view)."""
+    from .saancha import gati
+    out, tracks = [], scene.get("patri", [0, 5])
+    if not (isinstance(tracks, list) and tracks and all(isinstance(z, (int, float)) for z in tracks)):
+        out.append(f"{sid}: scene3d patri is a list of track positions across, in metres")
+        tracks = [0]
+    bridge = scene.get("pul")
+    if bridge is not None and not (isinstance(bridge, dict) and all(isinstance(bridge.get(k), (int, float)) for k in ("from", "to"))
+                                   and bridge["from"] < bridge["to"]):
+        out.append(f"{sid}: scene3d pul is {{\"from\", \"to\"}} in metres along the track")
+    if not scene.get("movers"):
+        out.append(f"{sid}: scene3d rail has no movers")
+    for m in scene.get("movers") or []:
+        mid = str(m.get("id") or "")
+        if not mid or mid in movers:
+            out.append(f"{sid}: scene3d mover ids are given and different ({mid!r})")
+        movers[mid] = m
+        if not isinstance(m.get("patri", 0), int) or not 0 <= m.get("patri", 0) < len(tracks):
+            out.append(f"{sid}: scene3d mover {mid!r}: patri is the number of its track, from 0")
+        try:
+            model = gati.lao(str(m.get("gati") or ""))
+        except (OSError, ValueError):
+            out.append(f"{sid}: scene3d mover {mid!r}: gati names a model BIE holds ({', '.join(gati.sab())})")
+            continue
+        if m.get("cheez") not in (model.get("cheezein") or {}):
+            out.append(f"{sid}: scene3d mover {mid!r}: cheez is one of {', '.join(model.get('cheezein') or {})} "
+                       f"of the model {m.get('gati')}")
+    return out
+
+
+def rail_paths(scene: dict, line: dict, seconds: float, fps: int) -> list:
+    """Each mover of a rail scene for one line: its front's x at every frame, worked out by its gati model at the story
+    time of that frame (the line's kahani: from + rate × t), its length from the model, and which way it faces."""
+    from .saancha import gati
+    story = (line or {}).get("kahani") or {}
+    start, rate = story.get("from", 0), story.get("rate", 1)
+    shown = set((line or {}).get("movers") or [m.get("id") for m in scene.get("movers") or []])
+    out = []
+    for m in scene.get("movers") or []:
+        if m.get("id") not in shown:
+            continue
+        model = gati.lao(m["gati"])
+        lo, hi = gati.span(model, m["cheez"])
+        path, facing = [], 1
+        for k in range(max(1, round(seconds * fps)) + 1):
+            ts = min(max(gati.num(start) + gati.num(rate) * gati.num(k) / fps, lo), hi)
+            path.append([round(k / fps, 4), round(float(gati.x(model, m["cheez"], ts)), 3)])
+            facing = -1 if gati.v(model, m["cheez"], ts) < 0 else 1
+        out.append({key: m[key] for key in ("id", "patri", "colour", "engine", "roof", "band", "door", "label", "label_h", "bindu", "r",
+                                            "sire", "patti") if key in m}
+                   | {"path": path, "dir": facing, "length": 0 if m.get("bindu") else float(gati.lambai(model, m["cheez"]))})
     return out
 
 
@@ -3727,12 +3810,21 @@ def scene_segments(shot: dict, seconds: dict, fps: int = 12) -> list:
                                acts=[{"t": act.get("at", 0), "anim": act.get("anim", person.get("anim", "Idle")),
                                       "head": act.get("head", ""), "arm": act.get("arm", ""), "yaw": act.get("yaw", 0.6),
                                       "dur": seconds[k] + 1 - act.get("at", 0)}]))
+        made = {"people": people, "camera": (line or {}).get("camera") or scene.get("camera") or []}
+        if scene.get("set") == "rail":      # the rail world: movers from the gati model, the line's words, clock, window
+            window = (line or {}).get("khidki")
+            made |= {"movers": rail_paths(scene, line, seconds[k] + 0.5, fps), "hud": (line or {}).get("hud") or [],
+                     "khidki": window if isinstance(window, dict) else bool(window)}
+            if (line or {}).get("ghadi"):
+                story = (line or {}).get("kahani") or {}
+                made["ghadi"] = {"from": story.get("from", 0), "rate": story.get("rate", 1),
+                                 "at": (line["ghadi"] if isinstance(line["ghadi"], str) else "tr")}
         out.append({"id": f"{shot.get('id')}-{k}", "k": k, "seconds": seconds[k] + 0.5, "fps": fps,
                     "overlay": scene.get("set") == "none",
                     "scene": {key2: scene[key2] for key2 in ("set", "benches", "desk", "marks", "background", "sun", "fov",
                                                              "exposure", "shadow", "ground", "cut_below", "bench_z",
-                                                             "scope_x") if key2 in scene}
-                    | {"people": people, "camera": (line or {}).get("camera") or scene.get("camera") or []}})
+                                                             "scope_x", "patri", "pul", "pul_rang", "pul_patti", "chinh", "from_x", "to_x", "fog")
+                              if key2 in scene} | made})
     return out
 
 

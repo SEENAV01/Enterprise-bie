@@ -7908,3 +7908,20 @@ verdict on the page "Amino acid ka hissa".
 - **Measured (`tools/script_writer_check.py`, the nine Physics scripts):** repeat findings 4 → 0 (2.3 new writer, lean
   and fixed; 2.4), every other finding unchanged (all 0); the gold standard and the passed scripts still pass (tests
   154 OK; films, dub and khel suites 336 OK).
+
+## 25 December 2026: a 3D rail world driven by the motion model (research register; Navin's card "Pehle chhota namuna, dono tareeke")
+
+- **Problem:** heading 2.1 teaches who watches from where (a farmer's field, a train window) and when a long train is a
+  point. A photo cut and moved cannot change the viewer's place; a picture drawn by eye can disagree with the numbers.
+  Navin and Astra (25 December, 12:34) asked for one 3D world that film, game, living book and tutor share.
+- **Built (`bie/brain/scene3d.html`, `bie/brain/studio_film.py`, `tools/film_3d.py` unchanged):** set `rail`: tracks,
+  sleepers, fields, trees and poles (the motion cues), a bridge over a river, standing marks, all by code; trains (or a
+  dot for a point object) whose front is placed at every frame by a gati model (`keph102_2_1`: `apni`, `bagal`, `ulti`,
+  `pul_train`); camera keys that ride a train or watch one (`pos_on`, `at_on`, their own `fov`); a train window frame,
+  a clock of the story's time, the line's words, and labels and exact spans drawn on the screen so they read from far.
+  A camera on the +z side sees the plus direction to the right. The gati model gains a thing's length (`lambai`), its
+  back end (`pichhla_sira`) and the script's own numbers (`likha`) checked like the book's.
+- **Measured:** test renders of 2.1-k6 line 3 (farmer, then window) and k8 line 5 (the bridge, the clock) on the cloud
+  workspace's CPU: 34 and 42 frames at 4 frames a second in about 1 minute each; every train within 1 cm of its model
+  at every frame (test). Teaching value is not measured yet: that is the blind sample.
+- **Next:** 2.1's film the current way and with the rail world, k6 and k8 shown blind to Navin.
