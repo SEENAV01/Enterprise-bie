@@ -1016,7 +1016,7 @@
   "n": "Script writer ki skill (.claude/skills/bie-script-writer)",
   "ky": "Writer ka tareeka ek jagah: Navin ke shabd, gold ka tareeka, self-check, yaadein (26 Nov se). Project ki files bhi yahi (SKILL.md, navin-ki-baatein, jode, yaadein).",
   "k": "SKILL.md (kaise likhna), references: navin-ki-baatein.md (har niyam unke shabdon mein), jode.md, yaadein.md (har verdict ki seekh), benchmark 11.6.2 aur 11.7.2.",
-  "u": "Har script job; chat Claude (Bie Script Writer project). 24 Dec: Physics ke Navin ke shabd (PR #562) aur 2.1 ke do AI review ki seekh (PR #563) jude.",
+  "u": "Har script job; chat Claude (Bie Script Writer project). 24 Dec: Physics ke Navin ke shabd (PR #562) aur 2.1 ke do AI review ki seekh (PR #563) jude; 25 Dec: 2.3 ke do andhe review ki seekh (PR #567).",
   "s": "2 INTEGRATED.",
   "h": "Hai; YAADEIN_NEW.md har run se aata hai, reviewed PR se judta hai.",
   "as": "Sirf istemal: aage ke chapter/heading mein chalta rahega, naya kaam nahi",
@@ -1072,7 +1072,7 @@
   ],
   "n": "Script ka roop aur BIE ke checks (studio_script.py)",
   "ky": "Poora chapter ek teacher ke shabdon mein pehle, phir film, notes, game (Navin, 22 Nov: \"mai apni ek script banaunga poore chapter par\").",
-  "k": "Headings, terms (★ pehli baar, baad wale), exercises, memory (pehle kya kaha), padhai pehle (S-2) ke checks, teacher ka tareeka (B1), bolchaal/kholo shabd, kitaab dohraana, figure lines (S-10 advice), unsaid names, look_again, teacher_brief; SCRIPT.html (S-16); film mein kaatna. Ikai aur chinh (metre, second, per, plus, minus) term gine jaate hain, aam English nahi (PR #565, 25 Dec: Physics 2.1 aur 2.3 ke 21 galat nishaan hate).",
+  "k": "Headings, terms (★ pehli baar, baad wale), exercises, memory (pehle kya kaha), padhai pehle (S-2) ke checks, teacher ka tareeka (B1), bolchaal/kholo shabd, kitaab dohraana, figure lines (S-10 advice), unsaid names, look_again, teacher_brief; SCRIPT.html (S-16); film mein kaatna. Ikai aur chinh (metre, second, per, plus, minus) term gine jaate hain, aam English nahi (PR #565, 25 Dec: Physics 2.1 aur 2.3 ke 21 galat nishaan hate); heading ke ant mein shuru ka sawaal dobara (B3) dohraana nahi gina jaata (PR #569: 4 galat nishaan hate).",
   "u": "Har script job aur self-check (script_writer_check); Chapter 11 aur 12.",
   "s": "3 TECHNICALLY VERIFIED (gold ko koi check wapas nahi bhejta: KahaniPehle).",
   "h": "Hai, 2,058 lines, 67 functions; 7 functions film runs mein chale (film_id, film_questions).",
@@ -1094,7 +1094,7 @@
   "lv": "3",
   "ran": true,
   "first": "2026-11-22",
-  "last": "2026-12-21",
+  "last": "2026-12-25",
   "nf": 1,
   "files": [
    "bie/brain/studio_script.py"
@@ -1149,7 +1149,7 @@
   "lv": "2",
   "ran": true,
   "first": "2026-11-22",
-  "last": "2026-12-21",
+  "last": "2026-12-25",
   "nf": 1,
   "files": [
    "bie/brain/studio_script.py"
@@ -6425,8 +6425,8 @@
   "ky": "Navin (24 Dec 09:57 aur 13:57): chapter dar chapter, har heading end to end; pehla chapter Physics Class 11 Ch 2, NEET/JEE level (S-19, PH-1).",
   "k": "VM jobs: samajh ph1b (47.6 minute, 289 item, 14/14 page) aur ph1c (19.9 minute, sahi 7 hisse); naksha ph2b (4 filmein, 2.1–2.4); scripts: 2.1 naya (ph3) aur lean (ph3c), sudhari B (ph3f, dono AI ke review se), 2.2 (ph4, 0 galti, ~32 minute bolna), 2.4 (ph5, 1 chhoti galti, ~50 minute bolna); 2.3 teen writer se (ph6a, ph6b, ph6c: 40–51 minute job, har ek 84–92 lakh token, bolne mein 37–39 minute).",
   "u": "Navin aur dost ne 2.1 padhi (A aur B); ChatGPT aur Gemini ke review (B 8.1 aur 8.2, A 7.5 aur 7.0). Script ke page Navin ke liye.",
-  "s": "2 INTEGRATED (asli kitaab par VM writer); Navin ka pakka verdict baaki.",
-  "h": "2.3 ki teeno scripts bani (25 Dec); naam chhupa kar X, Y, Z ke roop mein Navin, dost aur do AI ke paas; kaun kiska, verdict ke baad.",
+  "s": "2.1 ki script 5 FOUNDER ACCEPTED (Navin, 25 Dec 10:23: '2.1 ki sudhari b passed'); 2.2, 2.3, 2.4 abhi 2 INTEGRATED.",
+  "h": "2.3 ki teeno scripts bani (25 Dec); Astra ke do andhe review dono Y (naya writer jaisa hai, ph6a): 8.5 aur 8.6, X (naya + kitaab ki lines file mein) 8.1 aur 8.1, Z (lean) 7.9 aur 8.2; Navin ka verdict bhi Y, sudhaar aur lean ki khoobi ke saath: fix job ph6f (24.9 minute, 6.8 M token, 30 named lines se 49 nayi, guard theek, ~44 minute bolna); page Navin ko, verdict baaki.",
   "as": "→ 8.1, 3.1, 7.1",
   "b": "tools/codex_vm.py (level), tools/vm_claude.py (fresh, lean, layout, fixes), bie/brain/reading.py, bie/brain/studio_script.py",
   "d": "Chapter map, naksha, har heading ki script (script.json, SCRIPT.md).",
