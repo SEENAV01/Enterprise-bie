@@ -21,6 +21,14 @@ from unittest import mock
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "tools"))
+sys.path.insert(0, str(ROOT / "tests"))
+
+import icon_seed  # noqa: E402
+
+
+def setUpModule():
+    icon_seed.seed()        # the icons it draws, without the network (tests/fixtures/icon_cache; CI 26 December 2026)
+
 
 from bie.brain import canvas, canvas_director as cd, fake, rulebook  # noqa: E402
 from bie.brain.runner import SectionRunner  # noqa: E402
