@@ -7,24 +7,24 @@ Har naya kaam shuru karne se pehle yahan dekho: bana hai? chala? kahan judega? (
 ## Poorapan
 
 - bie/brain ki Python files kisi kaam mein: 129/129; tools: 165/165; purane packages: 1777/1777.
-- Functions: 9050 (bie/brain 2696); 21 December se recorded VM runs (41) mein chale: 922. Code check messages: 1039.
+- Functions: 9053 (bie/brain 2699); 21 December se recorded VM runs (46) mein chale: 951. Code check messages: 1049.
 - NIYAM ke 103 rows mein 93 ka code-ghar likha; baaki 10 verdict rows (mana ki gayi cheezein, demo, BIE output) par 'code-ghar nahi' aur unka demo ya seekh ka ghar likha.
-- Samay-rekha: 557 PRs (544 merge hue, koi khula nahi), 286 SEEKH_LOG entries.
-- bie/brain files jinka koi function 21 Dec se recorded run mein nahi chala (81): ank.py, assets.py, band.py, bola_dikha.py, canvas.py, canvas_director.py, cards.py, coder.py, common.py, content_types.py, cost.py, coverage.py, dikhana.py, director.py, engines.py, explanations.py, fake.py, fake_codex.py, film_review.py, formats.py, game.py, game_build.py, game_levels.py, game_runtime.py, ganit.py, gold/money_v2/__init__.py, gold/money_v2/builder.py, gold/money_v2/script_data.py, graph_data.py, hinglish.py, khel.py, khel_jod.py, khel_world.py, lesson.py, level.py, look.py, molecule_badlaav.py, naksha.py, notes.py, notes_pages.py, notes_render.py, pages.py, part_bend.py, prerequisites.py, pyq_bio.py, pyq_chem.py, pyq_math.py, pyq_models.py, reading.py, regression.py, rulebook.py, runner.py, saancha/__init__.py, saancha/amino.py, saancha/gati.py, saancha/kadi.py, saanche.py, shots.py, show_director.py, show_writers.py, soul.py, studio_dub.py, studio_game.py, studio_pyq.py, studio_student.py, understanding.py, video/box_rules.py, video/boxes.py, video/econ_graph.py, video/models3d.py, video/narration.py, video/render.py, video/saanche.py, video/screen_text.py, video/shown_said.py, video/showplan.py, video/text_audit.py, video/timing.py, video/world.py, visual.py, visual_thinking.py. Faisla: Hissa 2, charan 5.
+- Samay-rekha: 560 PRs (544 merge hue, koi khula nahi), 288 SEEKH_LOG entries.
+- bie/brain files jinka koi function 21 Dec se recorded run mein nahi chala (80): ank.py, assets.py, band.py, bola_dikha.py, canvas.py, canvas_director.py, cards.py, coder.py, common.py, content_types.py, cost.py, coverage.py, dikhana.py, director.py, engines.py, explanations.py, fake.py, fake_codex.py, film_review.py, formats.py, game.py, game_build.py, game_levels.py, game_runtime.py, ganit.py, gold/money_v2/__init__.py, gold/money_v2/builder.py, gold/money_v2/script_data.py, graph_data.py, hinglish.py, khel.py, khel_jod.py, khel_world.py, lesson.py, level.py, look.py, molecule_badlaav.py, naksha.py, notes.py, notes_pages.py, notes_render.py, pages.py, part_bend.py, prerequisites.py, pyq_bio.py, pyq_chem.py, pyq_math.py, pyq_models.py, reading.py, regression.py, rulebook.py, runner.py, saancha/__init__.py, saancha/amino.py, saancha/kadi.py, saanche.py, shots.py, show_director.py, show_writers.py, soul.py, studio_dub.py, studio_game.py, studio_pyq.py, studio_student.py, understanding.py, video/box_rules.py, video/boxes.py, video/econ_graph.py, video/models3d.py, video/narration.py, video/render.py, video/saanche.py, video/screen_text.py, video/shown_said.py, video/showplan.py, video/text_audit.py, video/timing.py, video/world.py, visual.py, visual_thinking.py. Faisla: Hissa 2, charan 5.
 - 12.2 aur 12.6 ki 13 filmon ki galtiyan kind ke hisaab se: molecule naam nahi liya (F-0a) 171; screen der tak ruki (A5) 66; kahan se aaya nahi dikha (E4) 64; bina bole chala (E8) 62; shabd ek doosre par / teer shabd par 40; anya 38; chalti cheez label ke neeche chhupi 30; screen ke shabd: koi table nahi (unshown) 24; bahut molecule ek saath 23; shabd zameen se kam alag (contrast) 19; phone khada: line toot-ti 17; move ki cheez kit se bahar 16; picture line ke level ki nahi 16; baaki unshown 14; MP4 khaali stretch 13; ginti: counter nahi (unshown) 12; bade shabd zyada 8; shots ki ginti / use sentence 6; raasta pin par khatam nahi (E1) 5; line kehti hai part, kuch nahi hila (K1) 3.
-- bie/brain + tools ke 3849 functions: janm PR 3849, aakhri badlaav PR 3849, kaun bulata 3849 (dunder chhode; bulane wale naam se, sirf wahi file jo module ka naam leti hai).
-- PR bahi: 556/557 merged PR ki Hinglish line; 13 band PR ka kaaran.
+- bie/brain + tools ke 3852 functions: janm PR 3852, aakhri badlaav PR 3852, kaun bulata 3852 (dunder chhode; bulane wale naam se, sirf wahi file jo module ka naam leti hai).
+- PR bahi: 560/560 merged PR ki Hinglish line; 13 band PR ka kaaran.
 - Kitaab ke item alag-alag: Anumaanit galti aur uska check 600, Auzaar aur BIE haal 321, Nayi line kism 685, Chapter ka idea 252, Padhai ki khoj (reading finding) 211, Writer ke liye section item (jaal, galti, shart...) 441, Golden-film idea (TAIYAARI) 1187, 'Kitaab galat hai' daava, dobara jaancha (JAANCH) 307, Course (SUCHI) 30, Research disha aur observation 16 (poori suchi `kaam_register/books.json.gz`).
-- Artifacts: 140/140 ki kism aur kaam likha; verdict/card/blind/Astra hisse: 436; Astra ki baatein: 21.
+- Artifacts: 140/140 ki kism aur kaam likha; verdict/card/blind/Astra hisse: 439; Astra ki baatein: 21.
 - Purana BIE: 26 packages aur 30 baaki folder, har ek ka faisla aur aage.
 - Hissa 2: 123/123 kadam ke chhote kadam (516); 123/123 kadam ke 'kaise use, kaise call, kab call, kya hoga'.
-- Har file ek line mein: 294/294 bie/brain + tools files ki Hinglish line; 154 kisi VM kaam mein pahunchti hain (import se). Functions jinka return code mein likha: 3849/3849.
-- Baatein (chat ke likhe record, memory, docs, Astra): 456 (AADHA 163, NAHI 75, BIE 48, KHULA 46, TAY 89, DEMO 16, ROKA 19); demos 39; libraries/models/programs/data 222 (BIE 72, AADHA 92, NAHI 49, KHULA 1, ROKA 8); niyam har jagah se 885.
-- Har function ki Hinglish line: 3849/3849 (bie/brain + tools; andar ke 245 chhote sahayak bhi, har ek ka code padh kar). Kaun bulata, import aur object ki class tak pakka (brain, tools, toolbox, model_gateway): code 3997, sirf test 105, Python/framework 97, koi nahi (saabit) 103, kul 4302; object ke method jinka bulana class tak saabit 139, naam se milte par saabit nahi 51, getattr se (data ke naam par) 17.
-- Recorded VM runs (41) mein sach mein chali bie/brain + tools files: 67 (file ka 'VM kaam' pahunch import se, 'sach mein chali' runs se).
+- Har file ek line mein: 294/294 bie/brain + tools files ki Hinglish line; 155 kisi VM kaam mein pahunchti hain (import se). Functions jinka return code mein likha: 3852/3852.
+- Baatein (chat ke likhe record, memory, docs, Astra): 464 (AADHA 171, NAHI 75, BIE 48, KHULA 46, TAY 89, DEMO 16, ROKA 19); demos 39; libraries/models/programs/data 222 (BIE 72, AADHA 92, NAHI 49, KHULA 1, ROKA 8); niyam har jagah se 885.
+- Har function ki Hinglish line: 3852/3852 (bie/brain + tools; andar ke 245 chhote sahayak bhi, har ek ka code padh kar). Kaun bulata, import aur object ki class tak pakka (brain, tools, toolbox, model_gateway): code 4002, sirf test 103, Python/framework 97, koi nahi (saabit) 103, kul 4305; object ke method jinka bulana class tak saabit 139, naam se milte par saabit nahi 51, getattr se (data ke naam par) 17.
+- Recorded VM runs (46) mein sach mein chali bie/brain + tools files: 68 (file ka 'VM kaam' pahunch import se, 'sach mein chali' runs se).
 - Hissa 2 ke chhote kadam jinka apna 'kaise, kab' likha: 516/516; kism ke hisaab se: done 9, pr 18, code 326, vm 43, test 27, regression 2, page 22, navin 27, docs 9, research 28, retire 5.
 - Chat: Navin ki 22 December ki chat PDF (1,507 panne, T0–T3114) poori padhi gayi, 71 hisson mein; 23 December ko uske 2,196 notes-items ek-ek register se milaye (1,915 pehle se, 236 sirf jaankari, 45 naye). Usse milti baatein 'Baatein' mein (src "chat cNNN TNNNN"). Chat ke notes private hain, repo mein nahi.
-- Ab bhi andaaze par (saaf): 51 methods ka bulana sirf naam se mila (object list ya argument se aaya, class code se tay nahi), isliye 'koi nahi (saabit)' mein gine; getattr wale 17 (showplan op_*) plan ke data par chalte hain; 'VM kaam' pahunch import graph se, aur 'sach mein chali' sirf 41 recorded runs (21 December se) se.
+- Ab bhi andaaze par (saaf): 51 methods ka bulana sirf naam se mila (object list ya argument se aaya, class code se tay nahi), isliye 'koi nahi (saabit)' mein gine; getattr wale 17 (showplan op_*) plan ke data par chalte hain; 'VM kaam' pahunch import graph se, aur 'sach mein chali' sirf 46 recorded runs (21 December se) se.
 
 ## Poorapan jaanch (code se, har build par)
 
@@ -1169,7 +1169,7 @@ Har suchi ka har khaana aur har khuli cheez ka aage ka ghar code ginta hai; sab 
 - **Aage:** Har film jahan cheez khud chale (F-0c).
 - **Aage ka kadam (Hissa 2):** Sirf istemal: aage ke chapter/heading mein chalta rahega, naya kaam nahi
 - **NIYAM:** E2, F-0c, I2
-- **Code (5 files):** `bie/brain/picture_parts.py` (419 lines, chale 3/25, tests 1); `bie/brain/part_bend.py` (145 lines, chale 0/6, tests 1); `bie/brain/part_spin.py` (198 lines, chale 1/9, tests 2); `tools/picture_parts_worker.py` (76 lines, chale 0/1, tests 1); `tools/vm_studio.py` (1727 lines, chale 20/59, tests 15)
+- **Code (5 files):** `bie/brain/picture_parts.py` (419 lines, chale 3/25, tests 1); `bie/brain/part_bend.py` (145 lines, chale 0/6, tests 1); `bie/brain/part_spin.py` (198 lines, chale 6/9, tests 2); `tools/picture_parts_worker.py` (76 lines, chale 0/1, tests 1); `tools/vm_studio.py` (1727 lines, chale 21/59, tests 15)
 - **PRs (49):** #166, #169, #171, #174, #176, #177, #179, #181, #183, #184, #185, #188, #190, #191, #192, #199, #200, #203, #204, #207, #208, #209, #212, #214, #215, #223, #237, #253, #254, #255, #260, #261, #262, #266, #270, #271, #272, #273, #274, #275 …
 
 #### K072 · Tasveer ke rang ki jaanch (picture_colours.py)
@@ -1201,7 +1201,7 @@ Har suchi ka har khaana aur har khuli cheez ka aage ka ghar code ginta hai; sab 
 - **Aage:** Har subject ka saaman (icons, formula) yahan; TG-5 ka 'almaari se lo'.
 - **Aage ka kadam (Hissa 2):** → A.7
 - **NIYAM:** D8, TG-5
-- **Code (1 files):** `bie/brain/film_almaari.py` (235 lines, chale 12/15, tests 2)
+- **Code (1 files):** `bie/brain/film_almaari.py` (235 lines, chale 14/15, tests 2)
 - **PRs (2):** #288, #359
 
 #### K074 · Picture cupboard: rakhi tasveerein (picture_library.py, vm_studio.kept_pictures)
@@ -1240,7 +1240,7 @@ Har suchi ka har khaana aur har khuli cheez ka aage ka ghar code ginta hai; sab 
 
 #### K076 · Film form ka roop aur player data (studio_film.py: player_data, finish_for_player, timing)
 
-- **Maksad:** L3 · **Darja:** 5 FOUNDER ACCEPTED · chala (21 Dec se) · **Tareekh:** 2026-11-19 → 2026-12-24
+- **Maksad:** L3 · **Darja:** 5 FOUNDER ACCEPTED · chala (21 Dec se) · **Tareekh:** 2026-11-19 → 2026-12-25
 - **Kyon laaya:** Film-first course studio stage 2 (Navin, 18 Nov). Har sentence par screen par kya (pins, moves, reacts) aur shabd par samay.
 - **Kya karta:** Player JSON: shots, visual, pins, moves, reacts, words, sketches, camera track, roshni, figure panel, time mark (N8), timeline, word/act times, held moves, in_time, woken; kit sirf film ke molecule; film['molecules'] (take_molecules).
 - **Kahan use hua:** Har film (ISTEMAL 97/157 studio_film functions).
@@ -1251,8 +1251,8 @@ Har suchi ka har khaana aur har khuli cheez ka aage ka ghar code ginta hai; sab 
 - **Aage:** Har film; tutor (L9) isi data par rukega.
 - **Aage ka kadam (Hissa 2):** → 2.6
 - **NIYAM:** G2, N8, F-4, C4, H3
-- **Code (1 files):** `bie/brain/studio_film.py` (4562 lines, chale 106/164, tests 26)
-- **PRs (78):** #166, #169, #174, #175, #176, #177, #178, #179, #181, #183, #188, #190, #194, #196, #199, #200, #201, #202, #203, #204, #205, #206, #207, #209, #210, #211, #212, #213, #223, #237, #245, #249, #250, #252, #253, #255, #256, #259, #260, #262 …
+- **Code (1 files):** `bie/brain/studio_film.py` (4655 lines, chale 114/166, tests 26)
+- **PRs (80):** #166, #169, #174, #175, #176, #177, #178, #179, #181, #183, #188, #190, #194, #196, #199, #200, #201, #202, #203, #204, #205, #206, #207, #209, #210, #211, #212, #213, #223, #237, #245, #249, #250, #252, #253, #255, #256, #259, #260, #262 …
 
 #### K077 · Film player (studio_player.html, studio_tall.html, studio_voice_player.js)
 
@@ -1348,7 +1348,7 @@ Har suchi ka har khaana aur har khuli cheez ka aage ka ghar code ginta hai; sab 
 
 #### K083 · Film form ke niyam checks (studio_film.problems aur rule checks)
 
-- **Maksad:** L3, V · **Darja:** 3 TECHNICALLY VERIFIED · chala (21 Dec se) · **Tareekh:** 2026-11-19 → 2026-12-24
+- **Maksad:** L3, V · **Darja:** 3 TECHNICALLY VERIFIED · chala (21 Dec se) · **Tareekh:** 2026-11-19 → 2026-12-25
 - **Kyon laaya:** NIYAM ke film niyam code se: E1, E4, E8, A5, E2, D8, F-3, N5/N6/N8, W4; ek waqt ek cheez (MAX_KINDS).
 - **Kya karta:** 189 check messages: kaali shot, almaari, motion, joining/came_from (E4), path end (E1), bina bole chaal (E8), naming act (E2), still line (A5), sawaal, carry, place, parts, picture, teaching, teacher, plan, mechanism, layout, book lines, screen (MAX_KINDS), crowd, overlay, aatma, photo, compare, time, dream, figure.
 - **Kahan use hua:** Har film run; 12.2/12.6 ke 647 issues inhi se.
@@ -1359,8 +1359,8 @@ Har suchi ka har khaana aur har khuli cheez ka aage ka ghar code ginta hai; sab 
 - **Aage:** 12.2/12.6 ke 4 bade kinds (F-0a 171, A5 66, E4 64, E8 62) ka general hal (Hissa 2).
 - **Aage ka kadam (Hissa 2):** → 1.4, 1.5, 1.6
 - **NIYAM:** E1, E4, E8, A5, E2, D8, F-3, N5, N6, N8, W4, E5, D6
-- **Code (1 files):** `bie/brain/studio_film.py` (4562 lines, chale 106/164, tests 26)
-- **PRs (78):** #166, #169, #174, #175, #176, #177, #178, #179, #181, #183, #188, #190, #194, #196, #199, #200, #201, #202, #203, #204, #205, #206, #207, #209, #210, #211, #212, #213, #223, #237, #245, #249, #250, #252, #253, #255, #256, #259, #260, #262 …
+- **Code (1 files):** `bie/brain/studio_film.py` (4655 lines, chale 114/166, tests 26)
+- **PRs (80):** #166, #169, #174, #175, #176, #177, #178, #179, #181, #183, #188, #190, #194, #196, #199, #200, #201, #202, #203, #204, #205, #206, #207, #209, #210, #211, #212, #213, #223, #237, #245, #249, #250, #252, #253, #255, #256, #259, #260, #262 …
 
 #### K084 · Galti ki jaatiyan (film_faults.py) — W7
 
@@ -1412,7 +1412,7 @@ Har suchi ka har khaana aur har khuli cheez ka aage ka ghar code ginta hai; sab 
 
 #### K087 · Director ki hidayat aur tasveer ke prompt (studio_film: messages, look_for, image_prompt)
 
-- **Maksad:** L3 · **Darja:** 2 INTEGRATED · chala (21 Dec se) · **Tareekh:** 2026-11-19 → 2026-12-24
+- **Maksad:** L3 · **Darja:** 2 INTEGRATED · chala (21 Dec se) · **Tareekh:** 2026-11-19 → 2026-12-25
 - **Kyon laaya:** Film maker (AI) ko ek jaisi hidayat: Navin ke film niyam, aatma, naksha, golden, kitaab; tasveer ka look ek (F-0b Hybrid; science matte).
 - **Kya karta:** Maker ke messages (niyam, golden, almaari, teacher, kitaab ke hisse); tasveer ka prompt (look, close view, structure words, route clause, E2 step prompt); purane studio path ka write/_ask.
 - **Kahan use hua:** Film runs (plan step ka message); Nov studio films.
@@ -1423,12 +1423,12 @@ Har suchi ka har khaana aur har khuli cheez ka aage ka ghar code ginta hai; sab 
 - **Aage:** Formats pehle se dene se token kam (Hissa 2: 3.2).
 - **Aage ka kadam (Hissa 2):** → 3.2
 - **NIYAM:** F-0b, D6, K1
-- **Code (1 files):** `bie/brain/studio_film.py` (4562 lines, chale 106/164, tests 26)
-- **PRs (78):** #166, #169, #174, #175, #176, #177, #178, #179, #181, #183, #188, #190, #194, #196, #199, #200, #201, #202, #203, #204, #205, #206, #207, #209, #210, #211, #212, #213, #223, #237, #245, #249, #250, #252, #253, #255, #256, #259, #260, #262 …
+- **Code (1 files):** `bie/brain/studio_film.py` (4655 lines, chale 114/166, tests 26)
+- **PRs (80):** #166, #169, #174, #175, #176, #177, #178, #179, #181, #183, #188, #190, #194, #196, #199, #200, #201, #202, #203, #204, #205, #206, #207, #209, #210, #211, #212, #213, #223, #237, #245, #249, #250, #252, #253, #255, #256, #259, #260, #262 …
 
 #### K088 · NCERT line → film: coverage (studio_film.coverage, coverage_page, taught_elsewhere)
 
-- **Maksad:** L3, L2 · **Darja:** 2 INTEGRATED · chala (21 Dec se) · **Tareekh:** 2026-11-19 → 2026-12-24
+- **Maksad:** L3, L2 · **Darja:** 2 INTEGRATED · chala (21 Dec se) · **Tareekh:** 2026-11-19 → 2026-12-25
 - **Kyon laaya:** Navin, 29 Oct: "har video ke saath dikhao ki kitaab ki kaun-si lines usne padhaayi"; F-0a: har NCERT line padhai jaaye.
 - **Kya karta:** Har book line kaunse sentence ne padhayi, kya kitaab se aage; heading ke parts milake jaanch; Navin ke liye NCERT-to-film page.
 - **Kahan use hua:** Film runs; heading films (vm_studio.heading_book_lines).
@@ -1439,14 +1439,14 @@ Har suchi ka har khaana aur har khuli cheez ka aage ka ghar code ginta hai; sab 
 - **Aage:** Har film; notes ke liye bhi.
 - **Aage ka kadam (Hissa 2):** Sirf istemal: aage ke chapter/heading mein chalta rahega, naya kaam nahi
 - **NIYAM:** F-0a, B2
-- **Code (1 files):** `bie/brain/studio_film.py` (4562 lines, chale 106/164, tests 26)
-- **PRs (78):** #166, #169, #174, #175, #176, #177, #178, #179, #181, #183, #188, #190, #194, #196, #199, #200, #201, #202, #203, #204, #205, #206, #207, #209, #210, #211, #212, #213, #223, #237, #245, #249, #250, #252, #253, #255, #256, #259, #260, #262 …
+- **Code (1 files):** `bie/brain/studio_film.py` (4655 lines, chale 114/166, tests 26)
+- **PRs (80):** #166, #169, #174, #175, #176, #177, #178, #179, #181, #183, #188, #190, #194, #196, #199, #200, #201, #202, #203, #204, #205, #206, #207, #209, #210, #211, #212, #213, #223, #237, #245, #249, #250, #252, #253, #255, #256, #259, #260, #262 …
 
 ### 08 Film: tasveer aur aankh
 
 #### K089 · Points rakhna aur parts maangna (studio_film: place_items, apply_places, part_requests, parts_record)
 
-- **Maksad:** L3 · **Darja:** 2 INTEGRATED · chala (21 Dec se) · **Tareekh:** 2026-11-19 → 2026-12-24
+- **Maksad:** L3 · **Darja:** 2 INTEGRATED · chala (21 Dec se) · **Tareekh:** 2026-11-19 → 2026-12-25
 - **Kyon laaya:** Maker tasveer par points rakhe (place step); I2: har tasveer ke kate parts ka record, dobara kaam aaye.
 - **Kya karta:** Shot ke har point ki suchi, checker ke points wapas (sahi hon to), kaun part katna hai, cutter ke liye requests, parts record, pehle ke parts ka guide, acts page.
 - **Kahan use hua:** Film runs (place step).
@@ -1457,8 +1457,8 @@ Har suchi ka har khaana aur har khuli cheez ka aage ka ghar code ginta hai; sab 
 - **Aage:** Almaari: kate parts dobara.
 - **Aage ka kadam (Hissa 2):** → A.7
 - **NIYAM:** I2
-- **Code (1 files):** `bie/brain/studio_film.py` (4562 lines, chale 106/164, tests 26)
-- **PRs (78):** #166, #169, #174, #175, #176, #177, #178, #179, #181, #183, #188, #190, #194, #196, #199, #200, #201, #202, #203, #204, #205, #206, #207, #209, #210, #211, #212, #213, #223, #237, #245, #249, #250, #252, #253, #255, #256, #259, #260, #262 …
+- **Code (1 files):** `bie/brain/studio_film.py` (4655 lines, chale 114/166, tests 26)
+- **PRs (80):** #166, #169, #174, #175, #176, #177, #178, #179, #181, #183, #188, #190, #194, #196, #199, #200, #201, #202, #203, #204, #205, #206, #207, #209, #210, #211, #212, #213, #223, #237, #245, #249, #250, #252, #253, #255, #256, #259, #260, #262 …
 
 ### 11 Awaaz aur bhasha
 
@@ -1773,7 +1773,7 @@ Har suchi ka har khaana aur har khuli cheez ka aage ka ghar code ginta hai; sab 
 - **Kya deta:** Stage ke outputs.
 - **Aage:** Purane stages ko retire ya vm_claude_* mein milana; naksha/book/dub stages chalte rahenge.
 - **Aage ka kadam (Hissa 2):** → 5.4
-- **Code (1 files):** `tools/vm_studio.py` (1727 lines, chale 20/59, tests 15)
+- **Code (1 files):** `tools/vm_studio.py` (1727 lines, chale 21/59, tests 15)
 - **PRs (47):** #166, #169, #171, #174, #176, #177, #179, #181, #183, #184, #185, #188, #190, #191, #192, #199, #200, #203, #204, #207, #208, #209, #212, #214, #215, #223, #237, #253, #254, #255, #260, #261, #262, #266, #270, #271, #272, #273, #274, #275 …
 
 #### K110 · GitHub Actions ke live runs aur one-button (task038-live-ai.yml, p1-one-button.yml, run_brain.py, run_blind_test.py)
@@ -2439,7 +2439,7 @@ Har suchi ka har khaana aur har khuli cheez ka aage ka ghar code ginta hai; sab 
 - **Kya deta:** Har cheez ka id.
 - **Aage:** Merge ke baad agle VM run se; naya vishay aaye to kosh badhega.
 - **Aage ka kadam (Hissa 2):** → L.18
-- **Code (1 files):** `bie/brain/pehchaan.py` (202 lines, chale 5/15, tests 2)
+- **Code (1 files):** `bie/brain/pehchaan.py` (202 lines, chale 7/15, tests 2)
 - **PRs (1):** #554
 
 #### K155 · Saanjha model: prakriya ka chalta saancha (saancha), uska page aur BIE ka use khud likhna
@@ -2454,7 +2454,7 @@ Har suchi ka har khaana aur har khuli cheez ka aage ka ghar code ginta hai; sab 
 - **Kya deta:** Model json, hisaab, what-if, page.
 - **Aage:** Milaan (mel) mein aadhaar samjhe (aadha O₂ ya poora); har round ki galtiyan run mein rakhi jayein; agle namune ke chapter ka model BIE khud likhe (2.9, 8.1).
 - **Aage ka kadam (Hissa 2):** → 2.2, 2.9
-- **Code (4 files):** `bie/brain/saancha/__init__.py` (295 lines, chale 0/21, tests 4); `bie/brain/saancha/likho.py` (151 lines, chale 4/7, tests 1); `tools/saancha_page.py` (52 lines, chale 1/2, tests 1); `tools/vm_claude_saancha.py` (174 lines, chale 3/3, tests 1)
+- **Code (4 files):** `bie/brain/saancha/__init__.py` (295 lines, chale 0/21, tests 5); `bie/brain/saancha/likho.py` (151 lines, chale 4/7, tests 1); `tools/saancha_page.py` (52 lines, chale 1/2, tests 1); `tools/vm_claude_saancha.py` (174 lines, chale 3/3, tests 1)
 - **PRs (2):** #554, #555
 
 ### 12 Game (khel)
@@ -2578,19 +2578,19 @@ Har suchi ka har khaana aur har khuli cheez ka aage ka ghar code ginta hai; sab 
 
 #### K163 · Ek chaal, har roop: gati model (saancha gati, bie.gati/1)
 
-- **Maksad:** L1, L4, L5 · **Darja:** 1 IMPLEMENTED · **Tareekh:** 2026-12-24 → 2026-12-24
+- **Maksad:** L1, L4, L5 · **Darja:** 2 INTEGRATED · chala (21 Dec se) · **Tareekh:** 2026-12-24 → 2026-12-25
 - **Kyon laaya:** Navin (24 Dec 13:57): pehla chapter Physics ka Motion in a Straight Line; PH-1: chaal aur graph saath chalein. Kitabon ke kaam (keph102, 'One function, many views') ki seekh: screen ki cheez, x–t, v–t, a–t graph, kitaab ki table aur bole gaye number ek hi chaal se aayein.
 - **Kya karta:** Har chalti cheez ki chaal tukdon mein (polynomial ya x0, v0, a), number poore bhinn (0.08 t³ par t = 4 → 5.12 hi). Code se: x, v, a kisi bhi pal; graph aur film ke namune; Table 2.1 ki ghatti Δt wali secant table; nikalo (ausat velocity aur chaal, doori, visthapan v–t ke neeche ka kshetra, kab pahunchi, sabse upar, ek se doosre ki velocity); jaanch (units, jod, x aur v ke jhatke, kitaab ke facts 1% mein ya chhoot ke saath).
-- **Kahan use hua:** Physics keph102: Table 2.1 (3.92, 3.86, 3.845, 3.8402, 3.840002) test mein; 2.2 aur 2.4 ke model (car, vastu, gend, ruler) alag branch par (naya), jaanch 0 galti.
-- **Darja (saboot):** 1 IMPLEMENTED (10 test); asli film abhi isse nahi bani.
-- **Haal:** PR #560, main par (24 Dec).
+- **Kahan use hua:** Physics keph102: Table 2.1 (3.92, 3.86, 3.845, 3.8402, 3.840002) test mein; 2.1, 2.2 aur 2.4 ke model (do trainein, pul, car, vastu, gend, ruler) main par (PR #572), jaanch 0 galti; 2.1 ka model 3D rail duniya ki trainein chalata hai.
+- **Darja (saboot):** 2 INTEGRATED (3D rail duniya ki har train isi se, PR #572); film mein namuna chal raha.
+- **Haal:** PR #560 aur #572, main par (24 aur 25 Dec): lambai, pichhla_sira, script ke number (likha) bhi jaanch mein.
 - **BIE mein kahan, kab, kaise:** bie/brain/saancha/gati.py (lao, tukde, x, v, a, namune, secant_table, nikalo, jaanch, kitab_rows)
 - **Kya deta:** Chaal ka data, graph ke namune, sawaalon ke jawab, jaanch ki suchi.
 - **Aage:** Physics film ka graph aur chaal ek data se (7.1), game ke 'agar' sawaal (2.4); BIE khud model likhe (2.9).
 - **Aage ka kadam (Hissa 2):** → 7.1, 2.4
 - **NIYAM:** PH-1
-- **Code (1 files):** `bie/brain/saancha/gati.py` (296 lines, chale 0/20, tests 1)
-- **PRs (1):** #560
+- **Code (1 files):** `bie/brain/saancha/gati.py` (306 lines, chale 11/21, tests 2)
+- **PRs (2):** #560, #572
 
 ### 05 Script
 
@@ -2607,6 +2607,24 @@ Har suchi ka har khaana aur har khuli cheez ka aage ka ghar code ginta hai; sab 
 - **Aage:** 2.1 par verdict ke baad tags, film, game, notes (8.1); sasta writer chunna (3.1); Physics film ki disha (7.1).
 - **Aage ka kadam (Hissa 2):** → 8.1, 3.1, 7.1
 - **NIYAM:** S-19, PH-1, S-12
+
+### 07 Film
+
+#### K165 · 3D rail duniya (scene3d set rail): gati model se chalti trainein
+
+- **Maksad:** L5, L7 · **Darja:** 2 INTEGRATED · chala (21 Dec se) · **Tareekh:** 2026-11-19 → 2026-12-25
+- **Kyon laaya:** Navin (25 Dec 12:34 aur 13:17): ek 3D duniya jo film, game, living book aur tutor saath istemal karein; 3D wahan jahan behtar samjhaye (physics, geography, history, polity); card: 'Pehle chhota namuna, dono tareeke'.
+- **Kya karta:** Code se bani duniya: patriyan aur sleeper, khet, ped aur khambe (chaal dikhane ko), nadi par pul, nishaan; trainein ya bindu (point object) jinki jagah har frame par gati model se; camera train mein baithe (pos_on) ya use dekhe (at_on), apna fov; khidki ka frame, kahani ki ghadi, line ke shabd, naam aur train ki asli lambai ki patti screen par (door se padhne layak); jis train mein camera ho woh nahi dikhti.
+- **Kahan use hua:** Film jobs ph9d (80.8 minute; 4 shot 3D: r1, r2, r3, st1) aur ph9e (108.3 minute; 3 shot 3D: upar, asli-train, pul; VM ka MP4 khaali, cloud mein dobara bana) beside ph8d aur ph8e (abhi ka tareeka; ph8e mein pul par train hili hi nahi); andha namuna Navin ko (P/Q, R/S).
+- **Darja (saboot):** 2 INTEGRATED (film path: scene3d.html → film_3d → vm_studio.scene_clips → film); Navin ka verdict baaki.
+- **Haal:** PR #572, main par (25 Dec).
+- **BIE mein kahan, kab, kaise:** bie/brain/scene3d.html (set rail), bie/brain/studio_film.py (_rail_problems, rail_paths), tools/film_3d.py
+- **Kya deta:** Har line ke 3D frames (webp), film mein clip.
+- **Aage:** Andha namuna k6/k8 ka nateeja (7.1); kirdaar-namuna (Blender se, phone par live); player mein live 3D (2.3).
+- **Aage ka kadam (Hissa 2):** → 7.1, 2.3
+- **NIYAM:** PH-1
+- **Code (1 files):** `bie/brain/studio_film.py` (4655 lines, chale 114/166, tests 26)
+- **PRs (80):** #166, #169, #174, #175, #176, #177, #178, #179, #181, #183, #188, #190, #194, #196, #199, #200, #201, #202, #203, #204, #205, #206, #207, #209, #210, #211, #212, #213, #223, #237, #245, #249, #250, #252, #253, #255, #256, #259, #260, #262 …
 
 ## Hissa 2: aage ka kaam (minute level)
 
@@ -5671,7 +5689,7 @@ VM kaam: S script, T tags/chhaya, F film, K khel, C Codex studio, B purane brain
 | `bie/brain/explanations.py` | Explanation library: Navin ke verdict se lock hue arth, roz ki misaal, analogy aur kyon-chain. Script likhte waqt padhi ja sakti hai. | B | 0/21 |
 | `bie/brain/fake.py` | Nakli maker/reviewer AI: bina network ke test chalane ke liye. Sirf tests mein. | B | 0/32 |
 | `bie/brain/fake_codex.py` | Nakli codex program: Codex raah ke offline test ke liye. Sirf tests mein. | — | 0/10 |
-| `bie/brain/film_almaari.py` | Film almaari: rang, nishaan, formula aur haath ki rekhaayein jo koi bhi film le sakti hai. Film banate waqt. | FKSCT | 12/15 |
+| `bie/brain/film_almaari.py` | Film almaari: rang, nishaan, formula aur haath ki rekhaayein jo koi bhi film le sakti hai. Film banate waqt. | FKSCT | 14/15 |
 | `bie/brain/film_bridge.py` | Pul: BIE ke purane toolbox blocks ko nayi film ke andar chalana (Raasta 2a). Film banate waqt, jab line ko toolbox block chahiye. | FKSCT | 2/6 |
 | `bie/brain/film_frame.py` | Camera jo dikhata hai use kabhi nahi kaatta (frame ke andar poori cheez). Film render se pehle. | FKSCT | 13/14 |
 | `bie/brain/film_review.py` | Film ka line-dar-line review page: har line ke teen frame. Review ke waqt (haath se chalaya). | C | 0/6 |
@@ -5713,8 +5731,8 @@ VM kaam: S script, T tags/chhaya, F film, K khel, C Codex studio, B purane brain
 | `bie/brain/notes_render.py` | Purane notes ko ek interactive HTML deck banana. Purani raah. | B | 0/1 |
 | `bie/brain/pages.py` | Kitaab ke page: text block aur page ki tasveer, brain ke liye. Samajh section mein. | BC | 0/6 |
 | `bie/brain/part_bend.py` | Kata hua hissa apne pixel mod kar khulta-band hota hai (E2). Film mein, jab hisse ko mudna ho. | C | 0/6 |
-| `bie/brain/part_spin.py` | Kata hua hissa sach mein ghoomta hai. Film mein, jab hisse ko ghoomna ho. | C | 1/9 |
-| `bie/brain/pehchaan.py` | Har cheez ki ek pakki id: chhaya, film, game, notes mein ek hi. Har stage mein. | FKSCT | 5/15 |
+| `bie/brain/part_spin.py` | Kata hua hissa sach mein ghoomta hai. Film mein, jab hisse ko ghoomna ho. | C | 6/9 |
+| `bie/brain/pehchaan.py` | Har cheez ki ek pakki id: chhaya, film, game, notes mein ek hi. Har stage mein. | FKSCT | 7/15 |
 | `bie/brain/picture_colours.py` | Tasveer ne har hissa film ke diye rang mein rangaa ya nahi. Film jaanch mein. | FC | 8/19 |
 | `bie/brain/picture_parts.py` | Photo jaisi tasveer ke hilne wale hisse alag parton mein kaatna. Film banate waqt. | KC | 3/25 |
 | `bie/brain/prerequisites.py` | Chapter ki zaroori purani jaankari ko chhota karna. Purani raah. | B | 0/7 |
@@ -5728,9 +5746,9 @@ VM kaam: S script, T tags/chhaya, F film, K khel, C Codex studio, B purane brain
 | `bie/brain/regression.py` | Pehle pass hue output aaj ke code check par bhi pass rahein. CI aur PR se pehle. | — | 0/9 |
 | `bie/brain/rulebook.py` | Navin ki vision ke niyam versioned files mein; har section aur reviewer padhta hai. Purani brain raah. | B | 0/7 |
 | `bie/brain/runner.py` | Section runner: har section ek hi tarah chalta hai (step, maker, reviewer). Purani brain raah. | B | 0/16 |
-| `bie/brain/saancha/__init__.py` | Saanjha model ka engine: prakriya ko data ki tarah rakhna, jaanchna, chalana, 'agar' poochhna. | FKST | 0/21 |
+| `bie/brain/saancha/__init__.py` | Saanjha model ka engine: prakriya ko data ki tarah rakhna, jaanchna, chalana, 'agar' poochhna. | FKSCT | 0/21 |
 | `bie/brain/saancha/amino.py` | Amino acid raaste mein kaise aate, iska model code se; uske sawaal. Film aur game ke liye. | FS | 0/5 |
-| `bie/brain/saancha/gati.py` | Ek chaal, har roop: cheez kahan, kitni tez, kaise badli; graph, film aur kitaab ki table ek hi data se. Physics film aur sawaal ke liye. | — | 0/20 |
+| `bie/brain/saancha/gati.py` | Ek chaal, har roop: cheez kahan, kitni tez, kaise badli; graph, film aur kitaab ki table ek hi data se. Physics film aur sawaal ke liye. | FKSCT | 11/21 |
 | `bie/brain/saancha/kadi.py` | Har line ki kyun-kaise kadi, model se. Film mein tap par khulti hai. | F | 0/10 |
 | `bie/brain/saancha/likho.py` | BIE ke writer ke likhe naam wale model ko id wala model banana aur jaanchna. VM ke saancha stage mein. | S | 4/7 |
 | `bie/brain/saancha/sawaal.py` | Model se sawaal, jinka jawab model khud nikaalta hai. Game ke maker ko aur model ke page par. | FKS | 9/11 |
@@ -5745,7 +5763,7 @@ VM kaam: S script, T tags/chhaya, F film, K khel, C Codex studio, B purane brain
 | `bie/brain/studio.py` | Studio stage 1: chapter ke student sawaal. Codex studio job mein. | FKSCT | 6/25 |
 | `bie/brain/studio_book.py` | Studio stage 4: Living Book (chapter ke notes). Codex studio job mein; abhi chhota. | FKSCT | 2/8 |
 | `bie/brain/studio_dub.py` | Autodub: bani film ko doosri bhasha mein dobara bolna. Codex studio dub job mein. | C | 0/13 |
-| `bie/brain/studio_film.py` | Studio stage 2: har sawaal ki film, shot dar shot; film player aur page. Film aur studio job mein. | FKSCT | 106/164 |
+| `bie/brain/studio_film.py` | Studio stage 2: har sawaal ki film, shot dar shot; film player aur page. Film aur studio job mein. | FKSCT | 114/166 |
 | `bie/brain/studio_game.py` | Studio stage 3: chapter ka revision game. Codex studio job mein. | C | 0/12 |
 | `bie/brain/studio_marks.py` | Symbol ke chhote akshar screen aur awaaz mein. Film page banate waqt. | FKSCT | 2/11 |
 | `bie/brain/studio_naksha.py` | Chapter ka padhane ka naksha, film dar film, film likhne se pehle. Codex studio naksha job mein. | FKSCT | 14/15 |
@@ -5932,7 +5950,7 @@ VM kaam: S script, T tags/chhaya, F film, K khel, C Codex studio, B purane brain
 | `tools/vm_free_film.py` | Codex ka khula namuna: BIE ke niyam bina Codex se film (tulna ke liye). Studio free job. | C | 0/12 |
 | `tools/vm_image.py` | ChatGPT plan se tasveer banwana, Navin ki Codex machine par. Film ko nayi tasveer chahiye tab. | PF | 2/5 |
 | `tools/vm_look.py` | LOOK-01 check VM par muft Google reviewer se. Purani raah. | P | 0/12 |
-| `tools/vm_studio.py` | VM par Codex studio ka darwaza (sawaal, naksha, films, game, book, pyq, dub, student, reviewer). Jab 'studio' job aati hai. | C | 20/59 |
+| `tools/vm_studio.py` | VM par Codex studio ka darwaza (sawaal, naksha, films, game, book, pyq, dub, student, reviewer). Jab 'studio' job aati hai. | C | 21/59 |
 | `tools/vm_tesseract.py` | VM par Tesseract (root ke bina): page ke chhape shabd padhna. Kitaab padhte waqt. | P | 0/4 |
 | `tools/vm_voice.py` | Navin ki awaaz ka clip aur clone awaaz, private machine par. Awaaz job se. | V | 0/24 |
 | `tools/vm_voice_worker.py` | Clone awaaz ka worker (vm_voice bulata hai, haath se kabhi nahi). | V | 0/6 |
@@ -6402,6 +6420,14 @@ Haal: BIE (bana aur juda) · AADHA · DEMO · NAHI (baat hui, BIE mein nahi) · 
 - **AADHA** · 25 Dec · Navin, 10:23 · Vichar (awaaz): Apni awaaz ki recording bheji (Script X padhte hue), taaki film ke tutor aur living book ke teacher ki awaaz par kaam ho sake. — *BIE mein:* 24.8 minute, 48 kHz mono, clipping lagbhag nahi; sirf Claude ke private folder mein (repo, kisi AI ya CI mein nahi). VM par clip ka raasta pehle se: ek-baar ka upload page (10–30 s clip, Navin khud chalata hai). — *Aage:* → 2.3, 9.1 · Awaaz ka plan film ki baat ke baad
 - **KHULA** · 25 Dec · Navin, 10:23 · Vichar (film): Astra se ek baat chal rahi hai; film banane se pehle woh bhi dikhayenge. — *BIE mein:* Film ka kaam (2.1 ki chhaya aur film) us baat tak ruka. — *Aage:* → 7.1, 8.1 · Navin Astra wali baat dikhayenge
 - **KHULA** · 25 Dec · Navin, 12:34 · Vichar (film): Do YouTube shorts (kursi + pankha = helicopter; escalator ki seedhiyan) aur Astra se baat: ek baar bani 3D duniya jiske har hisse ko chhoo kar ghuma sakein, conditions badal sakein; film, game, living book aur tutor usi ko chalayein; code duniya jode; 2D, 2.5D ya 3D zaroorat ke hisaab se; alag bada project nahi. Aur: player mein AI tutor, aur 50 chapter par apna model kin kaamon ke liye. — *BIE mein:* Claude ki raay Navin ko: duniya ka dil model hai (gati jaisa: har cheez ka id, haalat, niyam), 3D sirf dikhane ka ek tareeka; BIE ke paas three.js (film_3d.py, scene3d.html) aur kadam 2.3 pehle se. 2.1 ke liye sujhaav: ek chhoti 3D duniya code se, gati model chalaye, camera = dekhne wale ki jagah (frame of reference). Navin ka jawab baaki; tutor aur apne model ki baat agla point. — *Aage:* → 2.3, 7.1 · Navin ka jawab 3D duniya par
+- **AADHA** · 25 Dec · Navin, 13:17 aur card · Faisla (film): Kya duniya BIE ka code banayega; photo kaatna-hilana band hoga kya; 3D kitna samay lega; dono tareeke ya blend (baandh jaisa), ya 3D sirf game, notes aur tutor mein. Card: 'Pehle chhota namuna, dono tareeke (Recommended)'. — *BIE mein:* Jawab: BIE ka code banata hai (three.js), photo tareeka rehta hai, blend line ke hisaab se (photo, 3D, 2D). Rail duniya PR #572 (gati model se har frame par train). 2.1 ki chhaya ph7 (6 hisse); hissa d (k6) aur e (k7, k8) abhi ke tareeke se (ph8d, ph8e) aur 3D ke saath (ph9d, ph9e); andha. — *Aage:* → 7.1, 2.3 · Andha namuna k6 aur k8
+- **AADHA** · 25 Dec · Navin, 13:29 · Vichar (film): Film ke tutor ke liye bhi 3D sahi; 3D biology samjhane mein kharab laga; physics, geography, history, polity mein bolte kirdaar badhiya, emotions ke saath; nahi to motion graphics, effects aur icons hain hi; 'mai to just baat kar rha hun order nhi de rha'. — *BIE mein:* Claude ki haan: 3D wahan jahan behtar samjhaye; 2 Dec ke 3D kirdaar Navin ko nahi jache the, isliye bolta kirdaar alag namune se pehle. — *Aage:* → 2.3, 7.1 · Kirdaar-namuna
+- **AADHA** · 25 Dec · Navin, 14:04 aur 14:08 · Vichar (film): YouTube short: 'is video mein aadmi dekho kaisa achha lag rha hai'; video file bheji (kursi aur pankhe se helicopter). — *BIE mein:* Claude ne frame dar frame dekha: Bharatiya chehra, sahi anupaat, narm roshni, chehre ke bhaav, kahani mein shaamil, ek hi kirdaar; BIE ke CC0 low-poly log isse peeche. — *Aage:* → 2.3, 7.1 · Kirdaar-namuna
+- **AADHA** · 25 Dec · Navin, 14:13 · Faisla (film): Kirdaar-namuna: 'ok haan hai but render na krne pade vm par bhi ban jaaye aur blender jitni capability rakhta ho; blender ko use krke aisa krna jo hum vm par bhi kar sakein, jaldi bhi kar sakein aur rendering bhi na krni pade'. — *BIE mein:* Raasta: Blender (bpy, bina screen) se kirdaar (MakeHuman/MPFB, core assets CC0), haddiyaan, bhaav, chaal; roshni ek baar bake; .glb phone par three.js mein live. Seema: Cycles jitna nahi, Eevee ke kareeb; player mein live 3D jodna; VM par Blender job ke liye Navin ki security haan. k6/k8 namune ke baad, pehle cloud workspace mein. — *Aage:* → 2.3, 7.1 · Kirdaar-namuna
+- **AADHA** · 25 Dec · Navin, 16:40 · Seekh: 'itne basic kaam ... tumne ab jode hain kya'; films, games, living book banane hain phir bhi bhaagna, jaana, aana, failna, judna, tootna, dabna jaisi basic kriyaon aur physics prakriyaon ke baare mein kabhi nahi socha. — *BIE mein:* Claude ne chook maani aur naapa: PR #573 ke baad bhi 2.1 ki 62 'aana-jaana' lines mein se 15 E8 nahi pehchanta (gayi, behta, chakkar lagati, badal rahi, dheemi hoti); 'dabna' bhi nahi. Asli kami: E8 chhaya ki kriya nahi padhta; do alag kriya kosh. Raasta: chhaya ki kriya, ek kosh, roop code se, chapter se pehle taiyaari ki jaanch. — *Aage:* → 4.1, 7.1 · Kriya ek kosh aur taiyaari ki jaanch
+- **AADHA** · 25 Dec · Navin, 16:55 · Seekh: Kitabon aur courses wale kaam mein kya kiya tha yaad hai; saancha-kit isiliye roki thi ki kitabon aur courses ke baad behtar bane. — *BIE mein:* Claude: khaka (62 chapter, 1,187 vichar, TAIYAARI: physics 11 % dikhane layak; banane ka kram bridge, phir asli niyam se chalti cheezein); keph102 mein 'do patriyan, camera ek par' N-sim likha tha; kriya kosh (12 Dec) angrezi kitabon se, Hinglish roop haath se. Naksha tha, istemal nahi kiya. Ab TAIYAARI ko checklist bana kar Ch 2 dobara ginna. — *Aage:* → 3.1, 7.1 · Kriya ek kosh aur taiyaari ki jaanch
+- **AADHA** · 25 Dec · Navin, 17:10 · Vichar: Doosri bhasha mein dub par Hinglish shabd-suchi kaam nahi karegi; script ka angrezi roop lekar film ki kriyaen pehchano, narration Hinglish hi. 'mai just casually baat kar rha hun'; do-do line mein: kaun si kit, kaun sa tool, science jaanch, asli duniya jaisa. — *BIE mein:* Claude ne haan kaha (angrezi roop aur chhaya ki kriya se, dub-proof) aur 10 cheezen di: chalta graph, teer aur bal, 3D library, physics engine, player mein live 3D, kirdaar, ankon ka engine, BIE khud model likhe, andhi science review, chapter se pehle taiyaari. — *Aage:* → 2.7, 7.1 · Kriya ek kosh aur taiyaari ki jaanch
+- **AADHA** · 25 Dec · Navin, 17:34 · Sawaal: Yeh suchi sirf current chapter ke liye ya broad level par; isiliye maangi thi ki sab banane ka kaam Astra se karwa sakun. — *BIE mein:* Claude: zyadatar broad; Astra ke liye 12 cheezon ka message (har ek ki jagah BIE mein aur kab poora); 1 aur 2 (kriya, taiyaari) Claude ke paas, baaki Astra le sakta hai. — *Aage:* → 7.1 · Astra ki suchi par Navin
 
 ## Demos (Claude aur Astra)
 
@@ -6972,10 +6998,10 @@ Haal: BIE (bana aur juda) · AADHA · DEMO · NAHI (baat hui, BIE mein nahi) · 
 - **#172** 2026-11-19 · naya BIE · 4 files — Studio player: diagram ke shabd padhne layak.
 - **#173** 2026-11-19 · naya BIE · 8 files — PYQ lab ke pehle VM runs: PDF se bahar ke glyph chhodo; taps, label theek. · kaam: K127
 - **#174** 2026-11-20 · naya BIE · 12 files — Living films: chalne wali awaaz, molecule kit, reacts aur cycles, ek duniya. · kaam: K071, K076, K083, K087, K088, K089
-- **#175** 2026-11-20 · naya BIE · 5 files — Pehli living film ne jo dikhaya, usse safai. · kaam: K076, K083, K087, K088, K089
+- **#175** 2026-11-20 · naya BIE · 5 files — Pehli living film ne jo dikhaya, usse safai. · kaam: K076, K083, K087, K088, K089, K165
 - **#176** 2026-11-20 · naya BIE · 7 files — Studio films: har NCERT line padhai jaye, ek film, ek baar ek cheez. · kaam: K028, K071, K076, K083, K087, K088
 - **#177** 2026-11-20 · naya BIE · 5 files — Label tasveer par, badhta scale; Q14 remake report. · kaam: K071, K076, K083, K087, K088, K089
-- **#178** 2026-11-20 · naya BIE · 4 files — Dhaanche ka rang sirf uski tasveer par; H+ label naam se bole. · kaam: K076, K083, K087, K088, K089
+- **#178** 2026-11-20 · naya BIE · 4 files — Dhaanche ka rang sirf uski tasveer par; H+ label naam se bole. · kaam: K076, K083, K087, K088, K089, K165
 - **#179** 2026-11-20 · naya BIE · 8 files — Teacher ka bolne ka tareeka (Navin ki Q14 script), uski apni lines mode. · kaam: K071, K076, K083, K087, K088, K089
 - **#180** 2026-11-20 · ? · 0 files — F-20: confinement test mein beech mein khatam hua child gaya hua maana.
 - **#181** 2026-11-21 · naya BIE · 6 files — Tasveeron ki almaari; jagah/size ke shabd dhaancha na laayein. · kaam: K071, K074, K076, K083, K087, K088
@@ -6998,8 +7024,8 @@ Haal: BIE (bana aur juda) · AADHA · DEMO · NAHI (baat hui, BIE mein nahi) · 
 - **#198** 2026-11-22 · naya BIE · 6 files — Script aur naksha chaar Chapter 11 teachers se seekhein. · kaam: K027, K038, K040
 - **#199** 2026-11-23 · naya BIE · 9 files — Awaaz teachers ke viraam aur raftaar seekhe. · kaam: K071, K076, K083, K087, K088, K089
 - **#200** 2026-11-23 · naya BIE · 9 files — Script se film: har process ek tasveer, ginti wale moti, upma ki apni tasveer. · kaam: K038, K040, K071, K076, K083, K087
-- **#201** 2026-11-23 · naya BIE · 5 files — Heading films: subscript, station naam, asides padhe; player label ek naam ek. · kaam: K076, K083, K087, K088, K089
-- **#202** 2026-11-23 · naya BIE · 6 files — Cheez khud chale, tasveer wahi dikhaye jo bola, glossy wapas. · kaam: K076, K083, K087, K088, K089
+- **#201** 2026-11-23 · naya BIE · 5 files — Heading films: subscript, station naam, asides padhe; player label ek naam ek. · kaam: K076, K083, K087, K088, K089, K165
+- **#202** 2026-11-23 · naya BIE · 6 files — Cheez khud chale, tasveer wahi dikhaye jo bola, glossy wapas. · kaam: K076, K083, K087, K088, K089, K165
 - **#203** 2026-11-23 · naya BIE · 5 files — Atki maker call ek baar dobara; ek film gire to baaki na rukein. · kaam: K071, K076, K083, K087, K088, K089
 - **#204** 2026-11-23 · naya BIE · 11 files — routeS: AI tasveer + SAM 2 se hilne wale parts. · kaam: K071, K076, K083, K087, K088, K089
 - **#205** 2026-11-23 · naya BIE · 8 files — Moving-parts runs aur do 11.6.3b films ki seekh. · kaam: K076, K083, K087, K088, K089, K093
@@ -7007,7 +7033,7 @@ Haal: BIE (bana aur juda) · AADHA · DEMO · NAHI (baat hui, BIE mein nahi) · 
 - **#207** 2026-11-24 · naya BIE · 7 files — Job ki apni almaari; rakhi tasveer apne shabd rakhe; parts dikhne layak hilein. · kaam: K071, K076, K083, K087, K088, K089
 - **#208** 2026-11-24 · naya BIE · 7 files — Side se ghoomta part sach mein ghoome (r2). · kaam: K071, K109
 - **#209** 2026-11-24 · naya BIE · 9 files — Hybrid look, camera shabdon ke saath, raaste dhaancha, press/pull/grip. · kaam: K068, K071, K076, K083, K087, K088
-- **#210** 2026-11-24 · naya BIE · 5 files — r3 ki seekh: raasta sirf carrier se, halki dimming. · kaam: K076, K083, K087, K088, K089
+- **#210** 2026-11-24 · naya BIE · 5 files — r3 ki seekh: raasta sirf carrier se, halki dimming. · kaam: K076, K083, K087, K088, K089, K165
 - **#211** 2026-11-24 · naya BIE · 8 files — Jeeti duniya, screen par sawaal, pump jo le jaye, andar ghusna (r4). · kaam: K068, K076, K083, K087, K088, K089
 - **#212** 2026-11-24 · naya BIE · 7 files — Look asli aur asli_mixed (r4 teen tarah). · kaam: K071, K076, K083, K087, K088, K089
 - **#213** 2026-11-24 · naya BIE · 7 files — r4 ki seekh: opener script line se pehle, zabardasti sawaal nahi. · kaam: K076, K083, K087, K088, K089, K090
@@ -7045,13 +7071,13 @@ Haal: BIE (bana aur juda) · AADHA · DEMO · NAHI (baat hui, BIE mein nahi) · 
 - **#246** 2026-11-30 · naya BIE · 4 files — Script check: kitaab ki units poori padho (µlL⁻¹). · kaam: K038, K040
 - **#247** 2026-11-30 · naya BIE · 6 files — Hindi awaaz line ek saans mein bole, har shabd apni dhwani mein. · kaam: K090, K091
 - **#248** 2026-11-30 · docs · 2 files — PR 247 ka voice naap theek kiya.
-- **#249** 2026-11-30 · naya BIE · 5 files — Film build 2a: director ginti ke bina (A5, E8, E5, D6). · kaam: K076, K083, K087, K088, K089
-- **#250** 2026-11-30 · naya BIE · 5 files — Film build 2b: raasta wahin khatam jahan line kahe (E1). · kaam: K076, K083, K087, K088, K089
+- **#249** 2026-11-30 · naya BIE · 5 files — Film build 2a: director ginti ke bina (A5, E8, E5, D6). · kaam: K076, K083, K087, K088, K089, K165
+- **#250** 2026-11-30 · naya BIE · 5 files — Film build 2b: raasta wahin khatam jahan line kahe (E1). · kaam: K076, K083, K087, K088, K089, K165
 - **#252** 2026-11-30 · naya BIE · 8 files — Film build 2c: asli samay, split screen, kitaab ka figure (N8, N6, N5). · kaam: K076, K083, K087, K088, K089, K093
 - **#253** 2026-11-30 · naya BIE · 12 files — Film build 2d+3: E4 inset, asli molecule, mudne wale parts, carrier move. · kaam: K071, K076, K083, K087, K088, K089
 - **#254** 2026-11-30 · naya BIE · 5 files — Voice step 2: har chapter ki apni shabd-suchi banana aur sunna; IndicF5 test. · kaam: K071, K092, K109
 - **#255** 2026-11-30 · naya BIE · 6 files — Film build 4: job p4 ki seekh (state tasveer, heading ki kitaab lines). · kaam: K071, K076, K083, K087, K088, K089
-- **#256** 2026-12-01 · naya BIE · 4 files — Sirf kitaab ke figure ka naam lene wala pin kuch nahi jalata. · kaam: K076, K083, K087, K088, K089
+- **#256** 2026-12-01 · naya BIE · 4 files — Sirf kitaab ke figure ka naam lene wala pin kuch nahi jalata. · kaam: K076, K083, K087, K088, K089, K165
 - **#257** 2026-12-01 · docs · 1 files — p4 film par Navin ka verdict aur Claude ki jaanch.
 - **#258** 2026-12-01 · docs · 2 files — Job p5 (p4 ke fixes ke saath 11.6.3 dobara).
 - **#259** 2026-12-01 · naya BIE · 9 files — 1 Dec ke niyam: 29 Nov light-camera band, K1, andar voice fix. · kaam: K076, K083, K087, K088, K089, K091
@@ -7087,7 +7113,7 @@ Haal: BIE (bana aur juda) · AADHA · DEMO · NAHI (baat hui, BIE mein nahi) · 
 - **#290** 2026-12-03 · naya BIE · 10 files — 11.6.3c par brain test: A ke gap B se mile, BIE aur skill mein. · kaam: K066, K076, K079, K083, K085, K087
 - **#291** 2026-12-03 · naya BIE · 7 files — Codex VM Claude ke level par: jo dekhna-padhna maange BIE de. · kaam: K053, K054, K066, K069
 - **#292** 2026-12-03 · naya BIE · 8 files — Film bina chalaye dekho: film_look.py. · kaam: K032, K033, K034, K035, K053, K054
-- **#293** 2026-12-03 · naya BIE · 5 files — Film A ka doosra review (cf3r): skill mein seekh, do gap theek. · kaam: K076, K083, K087, K088, K089
+- **#293** 2026-12-03 · naya BIE · 5 files — Film A ka doosra review (cf3r): skill mein seekh, do gap theek. · kaam: K076, K083, K087, K088, K089, K165
 - **#294** 2026-12-03 · naya BIE · 3 files — Galat key jo sahi padding chhode wo bhi fail unlock (vault). · kaam: K032, K033, K034, K035
 - **#295** 2026-12-03 · naya BIE · 4 files — Codex lambi file tukdon mein padhe; frames line aur second se. · kaam: K066
 - **#296** 2026-12-04 · baaki · 3 files — Codex test 2 par Navin ka verdict.
@@ -7141,12 +7167,12 @@ Haal: BIE (bana aur juda) · AADHA · DEMO · NAHI (baat hui, BIE mein nahi) · 
 - **#345** 2026-12-09 · naya BIE · 10 files — Kadam 9: shabdon ki kriyaein, k7 review ka baaki. · kaam: K051, K054, K055, K056, K057, K058
 - **#346** 2026-12-09 · naya BIE · 8 files — Kadam 10: k8 ne kya dikhaya (eyes v2, ek electron). · kaam: K054, K055, K056, K057, K058, K059
 - **#347** 2026-12-09 · naya BIE · 6 files — Chhaya ki apni pariksha: code se sawaal. · kaam: K051, K053, K054, K069
-- **#348** 2026-12-09 · naya BIE · 4 files — Still-line check shabd aur drawing gine (A5). · kaam: K076, K083, K087, K088, K089
+- **#348** 2026-12-09 · naya BIE · 4 files — Still-line check shabd aur drawing gine (A5). · kaam: K076, K083, K087, K088, K089, K165
 - **#349** 2026-12-09 · naya BIE · 7 files — Har screen 1: har screen par size naapo, size ki farsh. · kaam: K079, K084
 - **#350** 2026-12-09 · naya BIE · 9 files — Har screen 2: khade phone ke liye film (tall). · kaam: K053, K054, K069, K076, K078, K079
 - **#351** 2026-12-09 · naya BIE · 5 files — Naam diya gaya cheez pehle paida ho (H se H+). · kaam: K054, K055, K056, K057, K058, K059
 - **#352** 2026-12-09 · naya BIE · 4 files — Eyes v3: saaf outline. · kaam: K070
-- **#353** 2026-12-09 · naya BIE · 4 files — Ek mulaqat mein paanch utpaad, teen kism tak. · kaam: K076, K083, K087, K088, K089
+- **#353** 2026-12-09 · naya BIE · 4 files — Ek mulaqat mein paanch utpaad, teen kism tak. · kaam: K076, K083, K087, K088, K089, K165
 - **#355** 2026-12-09 · naya BIE · 5 files — 9:16 recording sirf maangne par. · kaam: K032, K033, K034, K035, K053, K054
 - **#356** 2026-12-09 · docs · 3 files — Khaka: 1,187 golden-film ideas ki taiyaari.
 - **#357** 2026-12-09 · docs · 3 files — Maksad ka raasta (9 Dec).
@@ -7362,7 +7388,10 @@ Haal: BIE (bana aur juda) · AADHA · DEMO · NAHI (baat hui, BIE mein nahi) · 
 - **#567** 2026-12-25 · baaki · 1 files — Writer ki yaadein: Physics 2.3 ke do andhe review ki seekh (disha pehle, m/s aur m/s², average aur ek pal, ek pal ek samay nahi).
 - **#568** 2026-12-25 · docs · 3 files — STATUS, NIYAM S-18, SEEKH_LOG: 2.1 pass; 2.3 ke writer khule, Navin ka verdict Y sudhaar ke saath; lean ki shart; Navin ki awaaz.
 - **#569** 2026-12-25 · naya BIE · 3 files — Script ki jaanch: heading ke ant mein shuru ka sawaal dobara poochhna (B3) dohraana nahi. · kaam: K038, K040
-- **#570** 2026-12-25 · docs · 7 files — Register and STATUS: 2.3's Y fixed (ph6f), PR #569, today's verdicts and talks
+- **#570** 2026-12-25 · docs · 7 files — Register aur STATUS: 2.3 ki Y sudhari (ph6f), PR #569.
+- **#571** 2026-12-25 · docs · 3 files — Register: 3D duniya ki baat (25 Dec 12:34).
+- **#572** 2026-12-25 · naya BIE · 10 files — 3D rail duniya: gati model se trainein, camera train mein ya kisaan ki jagah, ghadi, khidki, door se padhne layak naam. · kaam: K076, K083, K087, K088, K089, K163
+- **#573** 2026-12-25 · naya BIE · 3 files — Chaal ke shabd (niyam E8): bhaagna, ja rahi, aa rahi, sarakna, palatna. · kaam: K076, K083, K087, K088, K089, K165
 
 ### Band PR (merge nahi hue)
 
@@ -7570,7 +7599,7 @@ O = BIE ka banaya · R = review page · B = blind test · D = Claude ka demo · 
 | 2026-10-19 | P | [BIE Vision Spec](https://claude.ai/artifact/WHs2q3BaoBpBBwrN8MQa56) | Vision spec (19 Oct). |
 | 2026-10-19 | P | [BIE Technical Audit — Oct 2026](https://claude.ai/artifact/RbN5zeikriU3egxYp8f1ra) | Technical audit (19 Oct). |
 
-Verdict, card, blind test aur Astra ke 436 hisse (STATUS, SEEKH_LOG, ROADMAP, NIYAM se): `kaam_register/data.json.gz` (`faisle.ver`).
+Verdict, card, blind test aur Astra ke 439 hisse (STATUS, SEEKH_LOG, ROADMAP, NIYAM se): `kaam_register/data.json.gz` (`faisle.ver`).
 
 ## Purana BIE: har package aur folder
 

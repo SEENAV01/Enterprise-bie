@@ -2,10 +2,10 @@
 
 Made by `python -B tools/istemal.py` (Navin, 21 December 2026: what BIE has built is worth something only when production uses it). **Ran** means a recorded run's own process called it (each VM studio job writes `ISTEMAL.json`); **reachable** means a stage's code could reach it by imports and file names, which over-counts. Read this before building anything new: reuse what runs, wire in or retire what does not.
 
-Recorded runs: 41 (film, naksha, saancha, script, tags): vm-m1-saancha-1242-brain-studio, vm-ph2b-motion-naksha-brain-studio, vm-ph3-motion-21-fresh-brain-studio, vm-ph3c-motion-21-lean-brain-studio, vm-ph3f-motion-21-fresh-fix-brain-studio, vm-ph4-motion-22-fresh-brain-studio, vm-ph5-motion-24-fresh-brain-studio, vm-ph6a-motion-23-fresh-brain-studio, vm-ph6b-motion-23-perheading-brain-studio, vm-ph6c-motion-23-lean-brain-studio, vm-ph6f-motion-23-fresh-fix-brain-studio, vm-w10-chhaya-122-brain-studio, vm-w10a-film-122a-brain-studio, vm-w10b-film-122b-brain-studio, vm-w10c-film-122c-brain-studio, vm-w10d-film-122d-brain-studio, vm-w10e-film-122e-brain-studio, vm-w10f-film-122f-brain-studio, vm-w11-chhaya-126-brain-studio, vm-w11a-film-126a-brain-studio ...
+Recorded runs: 46 (film, naksha, saancha, script, tags): vm-m1-saancha-1242-brain-studio, vm-ph2b-motion-naksha-brain-studio, vm-ph3-motion-21-fresh-brain-studio, vm-ph3c-motion-21-lean-brain-studio, vm-ph3f-motion-21-fresh-fix-brain-studio, vm-ph4-motion-22-fresh-brain-studio, vm-ph5-motion-24-fresh-brain-studio, vm-ph6a-motion-23-fresh-brain-studio, vm-ph6b-motion-23-perheading-brain-studio, vm-ph6c-motion-23-lean-brain-studio, vm-ph6f-motion-23-fresh-fix-brain-studio, vm-ph7-chhaya-21-brain-studio, vm-ph8d-film-21d-abhi-brain-studio, vm-ph8e-film-21e-abhi-brain-studio, vm-ph9d-film-21d-3d-brain-studio, vm-ph9e-film-21e-3d-brain-studio, vm-w10-chhaya-122-brain-studio, vm-w10a-film-122a-brain-studio, vm-w10b-film-122b-brain-studio, vm-w10c-film-122c-brain-studio ...
 
-- bie/brain (the new brain): 126 files; 123 reachable; 46 ran in a recorded run; functions: 721 of 2472 ran
-- tools: 165 files; 57 reachable; 17 ran in a recorded run; functions: 181 of 1076 ran
+- bie/brain (the new brain): 126 files; 124 reachable; 47 ran in a recorded run; functions: 749 of 2475 ran
+- tools: 165 files; 57 reachable; 17 ran in a recorded run; functions: 182 of 1076 ran
 - the older bie packages: 1723 files; 768 reachable; 3 ran in a recorded run; functions: 18 of 6131 ran
 
 ## The steps each recorded run took (minutes)
@@ -23,6 +23,11 @@ Recorded runs: 41 (film, naksha, saancha, script, tags): vm-m1-saancha-1242-brai
 | vm-ph6b-motion-23-perheading-brain-studio | script | ok |  |
 | vm-ph6c-motion-23-lean-brain-studio | script | needs_fix |  |
 | vm-ph6f-motion-23-fresh-fix-brain-studio | script | needs_fix |  |
+| vm-ph7-chhaya-21-brain-studio | tags | ok |  |
+| vm-ph8d-film-21d-abhi-brain-studio | film | needs_fix | claude: plan 20.83, codex: pictures 6.61, pairs measured 0, claude: place 6.41, codex: pictures again 1.04, claude: place again 0.68, build 1 2.16, look 1 1.25, frames 0, claude: review 6.3, waited for the machine 3.67, build 2 1.35, look 2 1.04, render mp4 4.47, mp4 0.3 |
+| vm-ph8e-film-21e-abhi-brain-studio | film | needs_fix | waited for the machine 2.46, claude: plan 27.15, codex: pictures 5.09, pairs measured 0.03, claude: place 6.52, codex: pictures again 1.66, claude: place again 2.93, in-between frames 1 1.27, build 1 1.91, look 1 2.36, frames 0, claude: review 7.11, build 2 0.89, look 2 1.57, render mp4 14.39, mp4 0.4 |
+| vm-ph9d-film-21d-3d-brain-studio | film | needs_fix | claude: plan 25.4, codex: pictures 4.49, pairs measured 0, claude: place 4.34, build 1 4.69, look 1 1.5, frames 0, claude: review 6.8, waited for the machine 4.98, build 2 2.56, look 2 1.49, render mp4 14.28, mp4 0.36 |
+| vm-ph9e-film-21e-3d-brain-studio | film | needs_fix | waited for the machine 18.39, claude: plan 28.65, codex: pictures 4.14, pairs measured 0.03, claude: place 6.01, codex: pictures again 1.36, claude: place again 1, in-between frames 1 4.03, build 1 5.31, look 1 1.67, frames 0, claude: review 9.05, in-between frames 2 0, build 2 3.8, look 2 1.67, render mp4 12.82, mp4 0.41 |
 | vm-w10-chhaya-122-brain-studio | tags | ok |  |
 | vm-w10a-film-122a-brain-studio | film | needs_fix | claude: plan 17.04, codex: pictures 6.92, pairs measured 0, claude: place 3.92, codex: pictures again 2.73, claude: place again 1.45, waited for the machine 18, eyes 0.51, code: form 0, build 1 1.28, look 1 1.29, render mp4 8.87, mp4 0.27; review: off |
 | vm-w10b-film-122b-brain-studio | film | needs_fix | waited for the machine 3.16, claude: plan 16.65, codex: pictures 6.23, pairs measured 0.02, claude: place 4.54, codex: pictures again 1.14, claude: place again 0.33, eyes 0.54, code: form 0.01, in-between frames 1 2.5, build 1 1.96, look 1 3.12, render mp4 12.43, mp4 0.57; review: off |
@@ -113,7 +118,6 @@ Built (most with tests). In the runs recorded here no function of theirs was cal
 | `rulebook.py` | 105 | 7 | script, chhaya, saancha, film, game, studio | The vision rulebook: Navin's vision as versioned rules that every BIE section and reviewer loads. A  |
 | `runner.py` | 410 | 16 | script, chhaya, saancha, film, game, studio | The section runner: how every BIE section works, the same way every time. One step is one unit of wo |
 | `saancha/amino.py` | 119 | 5 | script, chhaya, saancha, film, game, studio | How amino acids enter respiration, as a shared model made by code from their structures (heading 12. |
-| `saancha/gati.py` | 295 | 20 | nothing | Gati: one motion, every view (the saancha of a motion; Physics, NCERT keph102 first; Navin, 24 Decem |
 | `saancha/kadi.py` | 131 | 10 | script, chhaya, saancha, film, game, studio | The why-how chain of a line, from the heading's shared model (register 2.10; Navin, 22 December 2026 |
 | `saanche.py` | 130 | 6 | script, chhaya, saancha, film, game, studio | The saancha library (Phase 1, part B1; agreement of 3 November 2026, decision 2: assets are parametr |
 | `shots.py` | 936 | 32 | script, chhaya, saancha, film, game, studio | The shot-list director (Task 046, Part A): one spoken sentence → one shot, decided by code. Input: a |
@@ -148,13 +152,13 @@ Built (most with tests). In the runs recorded here no function of theirs was cal
 | `aankh.py` | 819 | 25 of 31 | film | BIE's eyes (aankh): what a film picture holds, read by code, written once on the picture's card (pad |
 | `aatma.py` | 355 | 3 of 18 | film | Aatma ki almaari: what a passed film's way of teaching was, kept without its subject's words (Navin, |
 | `bole_ginti.py` | 112 | 3 of 3 | film | Boli hui ginti: what a line counts, read from the line itself, so a counter on the screen never says |
-| `bole_naam.py` | 165 | 8 of 8 | film, script | Bole naam: every name a script says a thing by, found by code for any chapter. Heading 12.6 and 12.2 |
+| `bole_naam.py` | 165 | 8 of 8 | film, script, tags | Bole naam: every name a script says a thing by, found by code for any chapter. Heading 12.6 and 12.2 |
 | `bolna.py` | 236 | 10 of 12 | film | How BIE's Hindi voice says a Roman Hinglish line: in one go, every word in its own sound. Navin, 30  |
 | `chapter_file.py` | 245 | 8 of 8 | film, naksha, script, tags | The chapter file ("kitaab ki file"): the whole chapter, as BIE understood it, in one file an AI can  |
 | `chhaya.py` | 196 | 11 of 11 | tags | The chhaya (shadow) of a heading: BIE's blueprint of what every teacher line shows, written after th |
 | `chhaya_film.py` | 6456 | 184 of 223 | film | The film form written by code from a heading's chhaya (padav 4, 7 December 2026). Job cf4 (7 Decembe |
 | `daave.py` | 220 | 1 of 12 | film, tags | Daave: the checkable scientific claims a teacher line makes, written by BIE's writer with the chhaya |
-| `film_almaari.py` | 234 | 12 of 14 | film, tags | BIE's film cupboard (almaari), part 1: colours, marks, formulas and hand-drawn lines that any film m |
+| `film_almaari.py` | 234 | 14 of 14 | film, tags | BIE's film cupboard (almaari), part 1: colours, marks, formulas and hand-drawn lines that any film m |
 | `film_bridge.py` | 142 | 2 of 6 | film | The bridge: BIE's own toolbox blocks inside a film (Raasta 2a, ROADMAP "Agreed on 9 December 2026"). |
 | `film_frame.py` | 303 | 13 of 13 | film, script, tags | The camera never cuts what it shows (Navin, 10 December 2026, on job k17 beside Claude's demo of 11. |
 | `film_sound.py` | 267 | 13 of 13 | film | The sound of a BIE film besides its voice (Navin's card of 2 December 2026, "Awaazein + halka music" |
@@ -170,12 +174,13 @@ Built (most with tests). In the runs recorded here no function of theirs was cal
 | `molecule_real.py` | 266 | 10 of 12 | film | The film kit's molecules drawn from their real structures (rule E2, Navin, 28 November 2026: "a mole |
 | `naam.py` | 337 | 7 of 11 | film, script, tags | The name register: names, terms and their right forms (books half A, part 4; register R6, with R4's  |
 | `naqsha.py` | 303 | 13 of 13 | film | A picture that is a diagram (a flowchart, a map of a process, a drawn figure of blank boxes): each b |
-| `part_spin.py` | 197 | 1 of 8 | film | A cut part that spins, turning for real on screen (Navin, 24 November 2026, on the remade 11.6.3b: " |
-| `pehchaan.py` | 201 | 5 of 15 | saancha | Pehchaan: one id for a thing, wherever BIE shows it: film, game, notes, Living Book, tutor (register |
+| `part_spin.py` | 197 | 6 of 8 | film | A cut part that spins, turning for real on screen (Navin, 24 November 2026, on the remade 11.6.3b: " |
+| `pehchaan.py` | 201 | 7 of 15 | saancha, tags | Pehchaan: one id for a thing, wherever BIE shows it: film, game, notes, Living Book, tutor (register |
 | `picture_colours.py` | 310 | 8 of 16 | film | Does a drawn picture paint each named part in the colour the film gave it? (r4 of 11.6.3b, 24 Novemb |
 | `picture_parts.py` | 418 | 3 of 25 | film | A picture's moving parts, cut into layers that the film player moves (Navin, 23 November 2026: "phot |
 | `rang_kunji.py` | 193 | 13 of 13 | film | One colour key for a book: the same thing in the same colour in every film of the book (books half A |
 | `rasayan.py` | 296 | 10 of 19 | script, tags | Chemical names: every systematic name a text prints, read by OPSIN, the open IUPAC name-to-structure |
+| `saancha/gati.py` | 305 | 11 of 21 | film | Gati: one motion, every view (the saancha of a motion; Physics, NCERT keph102 first; Navin, 24 Decem |
 | `saancha/likho.py` | 150 | 4 of 4 | saancha | A model written in names, made into a model of ids (register 2.9 for the shared model: BIE writes a  |
 | `saancha/sawaal.py` | 160 | 9 of 11 | saancha | Questions made from a shared model, with answers the model itself works out (register 2.4, 2.8, L.14 |
 | `sach.py` | 404 | 21 of 21 | film | Sach: a film challenged against what is settled about its process (research directions R2 and R7; Na |
@@ -183,7 +188,7 @@ Built (most with tests). In the runs recorded here no function of theirs was cal
 | `sawaal_banao.py` | 162 | 4 of 4 | film | Sawaal banao: the imtihaan's questions made by code from a heading's chhaya, for every heading (pada |
 | `studio.py` | 538 | 6 of 25 | film, naksha, saancha, script, tags | The film-first course studio, stage 1: a chapter's student questions (Navin, 18 November 2026). Navi |
 | `studio_book.py` | 168 | 2 of 8 | film, script, tags | The film-first course studio, stage 4: the Living Book, the chapter's notes (Navin, 18 November 2026 |
-| `studio_film.py` | 4561 | 106 of 161 | film, script, tags | The film-first course studio, stage 2: one film per approved student question (Navin, 18 November 20 |
+| `studio_film.py` | 4654 | 114 of 163 | film, script, tags | The film-first course studio, stage 2: one film per approved student question (Navin, 18 November 20 |
 | `studio_marks.py` | 147 | 2 of 10 | film | A symbol's small letters on screen and in the voice (16 December 2026). The book reader (``reading.p |
 | `studio_naksha.py` | 512 | 14 of 15 | film, naksha, script, tags | The chapter's teaching naksha: how the whole chapter is taught, film by film, before any film is wri |
 | `studio_script.py` | 2068 | 48 of 66 | film, script, tags | The chapter's script: the whole chapter taught once, in one teacher's own words, before any video, n |
@@ -212,7 +217,7 @@ Built (most with tests). In the runs recorded here no function of theirs was cal
 | `tools/vm_claude_saancha.py` | 3 of 3 | saancha |
 | `tools/vm_claude_tags.py` | 11 of 11 | saancha, tags |
 | `tools/vm_image.py` | 2 of 5 | film |
-| `tools/vm_studio.py` | 20 of 54 | film, naksha, saancha, script, tags |
+| `tools/vm_studio.py` | 21 of 54 | film, naksha, saancha, script, tags |
 
 ## Not reachable by any production job
 
@@ -221,7 +226,6 @@ No stage's code even reaches these by imports or file names.
 | File | Lines | What it is |
 |---|---|---|
 | `bie/brain/fake_codex.py` | 200 | A deterministic stand-in for the ``codex`` CLI, for offline tests of the Codex maker route. Run as ``python -m |
-| `bie/brain/saancha/gati.py` | 295 | Gati: one motion, every view (the saancha of a motion; Physics, NCERT keph102 first; Navin, 24 December 2026,  |
 | `bie/brain/video/econ_graph.py` | 608 | Economics graphs from their economics, not from hand-placed points (the Sloman book, 5 November 2026). The gra |
 | `tools/abc_experiment.py` | 351 | The three-approach experiment, run 1, on public development material (Navin, 18 December 2026: A the existing  |
 | `tools/build_preview_test_fixtures.py` | 73 | Synthetic local fixture compiler, NOT a production/Linux worker fallback. Uses actual unchanged BIE compile_ga |
@@ -358,6 +362,9 @@ No stage's code even reaches these by imports or file names.
 - `bie/brain/namuna_tags/11.6.3c.json`
 - `bie/brain/rulebook/econ_videos.json`
 - `bie/brain/rulebook/vision-2026-10-21.json`
+- `bie/brain/saancha/gati_namune/keph102_2_1.json`
+- `bie/brain/saancha/gati_namune/keph102_2_2.json`
+- `bie/brain/saancha/gati_namune/keph102_2_4.json`
 - `bie/brain/teen_set.json`
 - `bie/brain/video/engine/saanche.d/econ_charts.json`
 - `bie/brain/video/engine/saanche.d/econ_finance.json`
