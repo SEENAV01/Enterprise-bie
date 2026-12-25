@@ -1406,7 +1406,8 @@ function msLine(X,cam){const NL=(MS.st.marks||{}).number_line;if(!NL)return;cons
 // v-t on the lines about velocity against time; each checked fact draws its own geometry on its line (a secant over its
 // span, a tangent at its moment, a point), the newest strong and the older faint; a motion shorter than its shot draws
 // its whole curve faintly while the mover replays it
-function msGraph(X,t){const G=(MS.st.marks||{}).graph;if(!G)return;const k=MS.k|0,big=(G.big||[]).includes(k),vt=(G.vt||[]).includes(k);
+function msGraph(X,t){const G=(MS.st.marks||{}).graph,TB=(MS.st.marks||{}).table;if(!G||TB&&(TB.lines||[]).includes(MS.k|0))return;   // the table stands alone
+  const k=MS.k|0,big=(G.big||[]).includes(k),vt=(G.vt||[]).includes(k);
   const gx=big?40:MSW-410,gy=big?24:20,gw=big?760:390,gh=big?370:220,fs=big?1.25:1;X.fillStyle='rgba(255,255,255,.95)';msRR(X,gx,gy,gw,gh,14);X.fill();
   X.fillStyle='#17181c';X.font=`800 ${17*fs|0}px Figtree, system-ui`;X.textAlign='left';X.textBaseline='alphabetic';X.fillText(vt?'v–t graph (gati model se)':(G.title||'x–t graph'),gx+14,gy+24*fs);
   const ox=gx+52*fs,oy=gy+gh-32*fs,pw=gw-72*fs,ph=gh-74*fs;X.strokeStyle='#17181c';X.lineWidth=2;X.beginPath();X.moveTo(ox,gy+40*fs);X.lineTo(ox,oy);X.lineTo(ox+pw,oy);X.stroke();
@@ -1459,14 +1460,28 @@ function stageStep(now){if(!MS||!MS.c.isConnected)return;const W=$('world'),r=Ma
     const mid=Math.max(170,Math.min(right,(Math.max(0,b.x0)+Math.min(MSW,b.x1))/2));msArrow(X,mid-v*k/2,ay,v*k,m.colour,txt);}
   // cards and the watcher's name go by the line (a replaying motion's clock wraps); beside a big graph they stand on its
   // right, smaller, a long card in two lines
-  const ln=MS.k|0,bigG=((st.marks||{}).graph&&((st.marks.graph.big||[]).includes(ln))),cx=bigG?1040:null,since=(performance.now()-MS.start)/1000;
-  for(const c of MS.cards)if(c.line<=ln&&(c.until==null||ln<c.until)){X.globalAlpha=c.line===ln?Math.min(1,since/.5):1;
+  const ln=MS.k|0,bigG=((st.marks||{}).graph&&((st.marks.graph.big||[]).includes(ln))),cx=bigG?1040:null,since=(performance.now()-MS.start)/1000,
+    onTable=((st.marks||{}).table&&(st.marks.table.lines||[]).includes(ln));   // on the table's lines its newest row is the card
+  if(!onTable)for(const c of MS.cards)if(c.line<=ln&&(c.until==null||ln<c.until)){X.globalAlpha=c.line===ln?Math.min(1,since/.5):1;
     if(bigG){const words=String(c.text).split(' '),lines=[''];X.font='700 18px Figtree, system-ui';for(const w of words){const tryL=(lines[lines.length-1]+' '+w).trim();if(X.measureText(tryL).width>400&&lines[lines.length-1])lines.push(w);else lines[lines.length-1]=tryL;}
       lines.slice(0,3).forEach((L,i)=>msLabel(X,cx,(+c.y||.24)*MSH+i*40,L,'#17181c','#fff',18));}
     else msLabel(X,(+c.x||.4)*MSW,(+c.y||.24)*MSH,c.text,'#17181c','#fff',+c.size||24);X.globalAlpha=1;}
-  const vs=(st.views||[]).filter(v=>(v.line|0)<=ln),v=vs[vs.length-1];if(v)msLabel(X,bigG?cx:150,bigG?MSH*.07:36,v.text,v.colour||'#17181c','#fff',22);
-  if((st.marks||{}).clock)msLabel(X,bigG?cx:150,bigG?MSH*.07+46:82,'t = '+t.toFixed(1)+' s','#17181c','#fff',20);
-  msGraph(X,t);}
+  const vs=(st.views||[]).filter(v=>(v.line|0)<=ln),v=onTable?null:vs[vs.length-1];if(v)msLabel(X,bigG?cx:150,bigG?MSH*.07:36,v.text,v.colour||'#17181c','#fff',22);
+  if((st.marks||{}).clock&&!onTable)msLabel(X,bigG?cx:150,bigG?MSH*.07+46:82,'t = '+t.toFixed(1)+' s','#17181c','#fff',20);
+  msSpans(X,cam);msGraph(X,t);msTable(X);}
+// a displacement a fact checks: an arrow on the number line from where the mover was to where it got, and its Δx
+function msSpans(X,cam){const G=(MS.st.marks||{}).graph,NL=(MS.st.marks||{}).number_line;if(!G||!NL)return;const ln=MS.k|0,y=(+NL.y||.78)*MSH-14,sx=x=>MSW/2+(x-cam.c)*MSW/cam.w;
+  for(const g of (G.marks||[]).filter(g=>g.kind==='span'&&g.line<=ln)){const a=msX(g.mover,g.t1),b=msX(g.mover,g.t2),pa=sx(a),pb=sx(b),strong=g.line===ln;X.globalAlpha=strong?1:.4;
+    X.strokeStyle='#6a1b9a';X.fillStyle='#6a1b9a';X.lineWidth=5;X.beginPath();X.moveTo(pa,y);X.lineTo(pb-Math.sign(pb-pa)*12,y);X.stroke();
+    X.beginPath();X.moveTo(pb,y);X.lineTo(pb-Math.sign(pb-pa||1)*16,y-9);X.lineTo(pb-Math.sign(pb-pa||1)*16,y+9);X.closePath();X.fill();
+    if(strong)msLabel(X,Math.max(120,Math.min(MSW-120,(pa+pb)/2)),y-26,'Δx = '+(+(b-a).toFixed(2)+'').replace('-','−')+' m','#6a1b9a','#fff',18);X.globalAlpha=1;}}
+// the book's limit table: a row for each secant on the lines whose world is the table, the newest row lit
+function msTable(X){const T=(MS.st.marks||{}).table,ln=MS.k|0;if(!T||!(T.lines||[]).includes(ln))return;const rows=(T.rows||[]).filter(r=>r.line<=ln);
+  const head=['Δt (s)','t₁ (s)','t₂ (s)','x(t₁) (m)','x(t₂) (m)','Δx (m)','Δx/Δt (m/s)'],cw=128,x0=MSW/2-cw*3.5,y0=40,rh=40;
+  X.fillStyle='rgba(255,255,255,.96)';msRR(X,x0-10,y0-10,cw*7+20,rh*(rows.length+1)+20,12);X.fill();X.textAlign='center';X.textBaseline='middle';
+  X.font='800 16px Figtree, system-ui';X.fillStyle='#17181c';head.forEach((h,i)=>X.fillText(h,x0+cw*i+cw/2,y0+rh/2));
+  rows.forEach((r,j)=>{const last=j===rows.length-1;if(last){X.fillStyle='rgba(255,213,79,.45)';X.fillRect(x0,y0+rh*(j+1),cw*7,rh);}
+    X.fillStyle='#17181c';X.font=(last?'800 ':'600 ')+'16px Figtree, system-ui';r.cells.forEach((v,i)=>X.fillText((+v.toPrecision(6)+'').replace('-','−'),x0+cw*i+cw/2,y0+rh*(j+1)+rh/2));});}
 function clearShot(){clip=null;MS=null;actors=[];fields=[];fxc=null;labels=[];texts=[];parts={};riders=[];alive=null;if(ask){ask.card.remove();ask=null;}$('world').innerHTML='';$('ssvg').innerHTML='';$('labels').innerHTML='';}
 function placeSides(){document.querySelectorAll('#stage>.side').forEach(c=>{const a=Math.max(0,toScreen(+c.dataset.lo,50)[0]),b=Math.min(100,toScreen(+c.dataset.hi,50)[0]);
   c.style.left=((a+b)/2)+'%';c.style.opacity=b-a>=14?1:0;});}

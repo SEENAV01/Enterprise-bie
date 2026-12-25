@@ -713,6 +713,9 @@ def apply(film: dict, the_plan: dict) -> dict:
                 if "secant" in ask and ask["secant"] in scene["cheez"]:
                     tt, d = float(gati.num(ask["t"])), float(gati.num(ask["dt"]))
                     marks.append({"line": k, "kind": "secant", "mover": ask["secant"], "t1": tt - d / 2, "t2": tt + d / 2})
+                elif "visthapan" in ask and ask["visthapan"] in scene["cheez"]:
+                    t1, t2 = (float(gati.num(x)) for x in ask["t"])
+                    marks.append({"line": k, "kind": "span", "mover": ask["visthapan"], "t1": t1, "t2": t2})
                 elif "ausat_v" in ask and ask["ausat_v"] in scene["cheez"]:
                     t1, t2 = (float(gati.num(x)) for x in ask["t"])
                     marks.append({"line": k, "kind": "secant", "mover": ask["ausat_v"], "t1": t1, "t2": t2})
@@ -730,6 +733,27 @@ def apply(film: dict, the_plan: dict) -> dict:
             scene_form["anchors"] = [{"line": k, "t": t} for k, t in anchors]
             scene_form["anchor"] = scene_form["anchors"][0]
         scene_form["marks"]["graph"].update(big=big, vt=vt, marks=marks)
+        # the book's limit table (Table 2.1) on the lines whose world is a table: a row for each secant a fact checks, in
+        # the order the lines say them, worked out by the model (gati.secant_table)
+        table_lines = [k for k in range(len(sentences)) if re.search(r"(?i)\btable\b", str(rows.get(str(first_line + k)) or ""))]
+        if table_lines:
+            table = []
+            # every secant the scene's facts check up to this shot's end: those said in an earlier shot are on the table
+            # from the start (line -1), so a table carried over two shots keeps its first rows
+            for fact in scene.get("facts") or []:
+                ask = fact.get("nikalo") or {}
+                if "secant" not in ask or ask["secant"] not in scene["cheez"] or not fact["lines"]:
+                    continue
+                said = [i for i in fact["lines"] if i < line_no]
+                if not said:
+                    continue
+                here = [i - first_line for i in said if i >= first_line]
+                k = max(here, key=lambda j: len(re.findall(r"\d", str(sentences[j].get("roman") or "")))) if here else -1
+                row = gati.secant_table(model, ask["secant"], ask["t"], (ask["dt"],))[0]
+                table.append({"line": k, "cells": [float(v) for v in row]})
+            table.sort(key=lambda r: (r["line"], -r["cells"][0]))
+            if table:
+                scene_form["marks"]["table"] = {"lines": table_lines, "rows": table}
         # a motion much shorter than its lines (2.2's car moves 6 s under minutes of talk) replays, its graph whole
         spans = [gati.span(model, m["cheez"]) for m in movers]
         length = float(max(b for a, b in spans) - min(a for a, b in spans)) if spans else 0.0

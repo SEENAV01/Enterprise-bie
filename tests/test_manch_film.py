@@ -230,6 +230,32 @@ class TheGraph(unittest.TestCase):
         self.assertEqual((graph["marks"][1]["t1"], graph["marks"][1]["t2"]), (3.5, 4.5))  # centred on 4 s, as the book
         self.assertTrue(form["loop"])                                                     # 6 s of motion, minutes of talk
 
+    def test_the_books_limit_table_fills_row_by_row_from_the_facts(self):
+        from unittest import mock
+        from bie.brain import manch
+        from bie.brain.saancha import gati
+        model = {"schema": "bie.gati/1", "id": "g", "naam": "g", "heading": ["2.2"], "ikai": {"x": "m", "t": "s"},
+                 "cheezein": {"car": {"naam": "Gaadi (Fig. 2.1)"}}, "gati": {"car": [{"t": [0, 6], "x": ["0", "0", "0", "0.08"]}]},
+                 "likha": [{"kya": f"Δt = {d} s", "kitna": k, "ikai": "m/s", "kahan": f"2.2-k11 line {n}", "chhoot": "0.001",
+                            "nikalo": {"secant": "car", "t": 4, "dt": d}} for n, (d, k) in enumerate([("2", "3.92"), ("1", "3.86")], 2)],
+                 "drishya": [{"naam": "Table", "cheez": ["car"], "jagah": "sadak", "kahan": ["2.2-k11 lines 1-3"]}]}
+        self.assertEqual(gati.jaanch(model), [])
+        says = ["Table bharte hain.", "Pehli row: 2.0 s, 3.92.", "Doosri row: 1.0 s, 3.86."]
+        script = {"parts": [{"points": [{"id": "2.2-k11", "says": says}]}]}
+        question = {"heading": {"section": "2.2"}, "course": "Physics", "teacher_lines": [{"roman": x, "point": "2.2-k11"} for x in says]}
+        with mock.patch.object(gati, "sab", lambda: ["g"]), mock.patch.object(gati, "lao", lambda name: model):
+            plan = manch.plan(question, script, "Physics")
+            manch.on_stage({"lines": [{"duniya": "Table 2.1", "shape": "varg"} for _ in says], "duniya": []}, plan)
+            film = {"shots": [{"id": "S1", "place": manch.WORLD + "Table", "visual": {"type": "photo"},
+                               "sentences": [{"roman": x} for x in says[:2]]},
+                              {"id": "S2", "place": manch.WORLD + "Table", "visual": {"type": "photo"},
+                               "sentences": [{"roman": says[2]}]}]}
+            shots = manch.apply(film, plan)["shots"]
+        first, second = (s["visual"]["manch"]["marks"]["table"] for s in shots)
+        self.assertEqual(first["lines"], [0, 1])
+        self.assertEqual([(r["line"], r["cells"][0], round(r["cells"][-1], 4)) for r in first["rows"]], [(1, 2.0, 3.92)])
+        self.assertEqual([(r["line"], r["cells"][0]) for r in second["rows"]], [(-1, 2.0), (0, 1.0)])   # the first row kept
+
 
 class Scenes(unittest.TestCase):
     def test_a_models_scenes_are_checked(self):
