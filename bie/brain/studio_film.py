@@ -1632,6 +1632,8 @@ def _shows_motion(shot: dict, sentence: dict, step_before=None) -> bool:
     flies, splits or joins."""
     if any(sentence.get(k) for k in ("moves", "effects", "reacts", "fuses", "grows", "cycles")):
         return True
+    if _on_manch(shot):                              # the manch's movers go on every line (bie/brain/manch.py)
+        return True
     if any(a.get("do") and a.get("do") != "glow" for a in sentence.get("acts") or []):
         return True
     if sentence.get("to_step") not in (None, "") and sentence.get("to_step") != step_before and \

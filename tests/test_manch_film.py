@@ -43,6 +43,13 @@ class Checks(unittest.TestCase):
         self.assertFalse([p for p in found if "nothing moves" in p or "sentences move" in p], found)
         self.assertFalse([p for p in found if "visual.type must be" in p], found)
 
+    def test_a_line_asked_to_move_is_shown_moving_on_the_manch(self):
+        # rule of PR #579: a line whose chhaya kriya moves a thing shows it moving; the manch's movers always go
+        film = film_with(SCENE)
+        for s in film["shots"][0]["sentences"]:
+            s["kriya"] = "aana-jaana"
+        self.assertEqual(studio_film.asked_motion_problems(film), [])
+
     def test_a_shot_without_its_stage_is_missing(self):
         self.assertEqual(studio_film.missing_stages(film_with(SCENE), {}), ["k6"])
         self.assertEqual(studio_film.missing_stages(film_with(SCENE), {"k6": {"plate": "x"}}), [])
