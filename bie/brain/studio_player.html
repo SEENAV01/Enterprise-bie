@@ -235,7 +235,7 @@ canvas.fxc{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .bst{opacity:0;animation:bst .5s ease-out 3 both}@keyframes bst{0%{opacity:0}30%{opacity:1}100%{opacity:0}}.skt{font-size:2.1px;font-weight:800;fill:#fff;paint-order:stroke;stroke:rgba(5,14,18,.92);stroke-width:.5px;stroke-linejoin:round}
 .skt.thought{fill:#7a4c14;stroke:rgba(255,248,230,.85)}.skfill{fill:rgba(240,220,180,.12)}.skdraw{animation:skd 1.2s ease-out both}
 @keyframes skd{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}
-canvas.deep,canvas.clipc{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+canvas.deep,canvas.clipc,canvas.mstage{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .part.p-ball{filter:drop-shadow(0 .55vw .35vw rgba(0,0,0,.45))}
 .film.cinema{max-width:none;padding:0;width:100vw;height:100vh;background:#000;display:flex;align-items:center;justify-content:center;position:relative}
 .film.cinema .top,.film.cinema .ctl,.film.cinema .vnote,.film.cinema .key{display:none}
@@ -1083,7 +1083,7 @@ function partsReplay(k){const s=F.shots[si];for(let j=0;j<k;j++)for(const a of (
   if(st){stepAt=st;$('world').querySelectorAll(':scope>img.stepimg').forEach((m,j)=>{m.style.transition='none';m.style.opacity=j+1<=st?1:0;
     requestAnimationFrame(()=>m.style.transition='');});}framedParts();}
 
-function tick(now){camStep(now);edgeCut(now);partsStep(now);aliveStep(now);deepStep(now);clipStep(now);ridersStep(now);fieldsStep(now);followStep(now);
+function tick(now){camStep(now);edgeCut(now);stageStep(now);partsStep(now);aliveStep(now);deepStep(now);clipStep(now);ridersStep(now);fieldsStep(now);followStep(now);
   for(const ac of actors){const t=now-ac.born;
     if(ac.kind==='move'){if(ac.by)carrierStep(ac,t,now);ac.items.forEach((g,i)=>{const hide=()=>{g.style.opacity=0;(ac.tails[i]||[]).forEach(c=>c.style.opacity=0);};
         const local=t-i*ac.gap;if(local<0){hide();return;}let u=local/ac.ms,rep=ac.loop;
@@ -1291,7 +1291,111 @@ function remember(){const s=F.shots[lastBuilt],key=pictureKey(s);if(!key||!label
   seen[key]=labels.filter(l=>(!l.math||l.boxed)&&!l.moving).map(l=>({text:l.text,short:l.short,x:l.x,y:l.y,boxed:l.boxed}));}
 function recall(i){const key=pictureKey(F.shots[i]);(seen[key]||[]).forEach(n=>{const l=addLabel(n.text,n.x,n.y,n.boxed?'pin boxed':'pin',0,{short:n.short,boxed:n.boxed});if(n.boxed){l.k=-1;return;}
   if(l&&l.box){l.k=-1;l.box.classList.add('old');MK.fill(l.box,l.short||l.text);l.lead.classList.add('oldl');l.dot.classList.add('oldd');}});}
-function clearShot(){clip=null;actors=[];fields=[];fxc=null;labels=[];texts=[];parts={};riders=[];alive=null;if(ask){ask.card.remove();ask=null;}$('world').innerHTML='';$('ssvg').innerHTML='';$('labels').innerHTML='';}
+// THE PHOTO-LOOK MANCH (Navin, 25 December 2026, 20:32: "Photo jaisa look cahhiye jisme cheejen code se chale";
+// bie/brain/manch.py): a Codex photograph of the place in bands that slide at their own speed, Codex's movers cut and put
+// together to their true length, and every place at every moment from the heading's gati model (s.stage.gati: each
+// thing's pieces [t0, t1, polynomial of x in t]), so the picture, the arrows, the number line and the x-t graph always
+// show one instant. Story time runs on from the shot's start: each line begins at the story second after the lines
+// before it (voice and pause); the camera, the watcher's view and the cards change on their line.
+let MS=null;const MSW=1280,MSH=720;
+function msPoly(c,t){let o=0;for(let i=c.length-1;i>=0;i--)o=o*t+c[i];return o;}
+function msDer(c){return c.slice(1).map((v,i)=>v*(i+1));}
+function msSpan(P){return [P[0][0],P[P.length-1][1]];}
+function msPiece(P,t){const sp=msSpan(P),u=Math.max(sp[0],Math.min(sp[1],t));for(const p of P)if(u>=p[0]&&u<=p[1])return [p,u];return [P[P.length-1],u];}
+// before its motion begins or after it ends a thing stands where it was then
+function msX(id,t){const P=MS.st.gati[id];if(!P||!P.length)return 0;const q=msPiece(P,t);return msPoly(q[0][2],q[1]);}
+function msV(id,t){const P=MS.st.gati[id];if(!P||!P.length)return 0;const sp=msSpan(P);if(t<sp[0]||t>sp[1])return 0;const q=msPiece(P,t);return msPoly(msDer(q[0][2]),q[1]);}
+function msAt(list,t){let k=-1;(list||[]).forEach((e,i)=>{if(t>=e.t)k=i;});return k;}
+function msTimes(list){return (list||[]).map(e=>Object.assign({},e,{t:(MS.starts[Math.max(0,Math.min(MS.starts.length-1,e.line|0))]||0)+(+e.at||0)}));}
+function msSeam(img){const c=document.createElement('canvas'),s=MSH/img.height,w=Math.round(img.width*s),o=Math.round(w*.12);
+  c.width=w-o;c.height=MSH;const g=c.getContext('2d');g.drawImage(img,0,0,w,MSH);
+  const tmp=document.createElement('canvas');tmp.width=o;tmp.height=MSH;const q=tmp.getContext('2d');q.drawImage(img,-(w-o),0,w,MSH);
+  const m=q.createLinearGradient(0,0,o,0);m.addColorStop(0,'rgba(0,0,0,1)');m.addColorStop(1,'rgba(0,0,0,0)');q.globalCompositeOperation='destination-in';q.fillStyle=m;q.fillRect(0,0,o,MSH);
+  g.drawImage(tmp,0,0);return c;}
+// each band after the first fades in over a few rows at its top; one fill over the whole band, because destination-in
+// empties every pixel outside the shape it fills (manch.html, 26 December 2026)
+function msBands(seam){const L=MS.st.layers&&MS.st.layers.length?MS.st.layers:[{top:0,bottom:1,speed:1}],tw=seam.width,f=Math.round(MSH*.012);
+  return L.map((b,k)=>{const y0=Math.max(0,Math.round(b.top*MSH)-(k?f:0)),y1=Math.round(b.bottom*MSH),c=document.createElement('canvas');
+    c.width=tw;c.height=Math.max(1,y1-y0);const g=c.getContext('2d');g.drawImage(seam,0,y0,tw,y1-y0,0,0,tw,y1-y0);
+    if(k){const m=g.createLinearGradient(0,0,0,c.height);m.addColorStop(0,'rgba(0,0,0,0)');m.addColorStop(Math.min(1,f/c.height),'rgba(0,0,0,1)');m.addColorStop(1,'rgba(0,0,0,1)');
+      g.globalCompositeOperation='destination-in';g.fillStyle=m;g.fillRect(0,0,tw,c.height);}
+    return {c,y0,speed:+b.speed||1};});}
+function stageBuild(s){const st=s.stage,c=el('canvas','mstage');$('world').appendChild(c);
+  MS={s,st,c,img:{},bands:null,starts:[],line0:+st.from||0,start:performance.now(),held:null};
+  let acc=+st.from||0;s.sentences.forEach(t=>{MS.starts.push(acc);acc+=(+t.dur||0)+(t.after!=null?+t.after:.45);});MS.end=acc;
+  // an anchor: this story second at the start of that line (the model's own moment, such as an engine reaching the bridge
+  // at t = 0, falls on the line that says it), the whole clock moved to match
+  if(st.anchor&&MS.starts[st.anchor.line|0]!=null){const d=(+st.anchor.t||0)-MS.starts[st.anchor.line|0];MS.starts=MS.starts.map(x=>x+d);MS.end+=d;MS.line0=MS.starts[0];}
+  MS.cams=msTimes(st.cams);MS.views=msTimes(st.views);MS.cards=msTimes(st.cards);
+  const my=MS,load=(k,u)=>{const m=new Image();m.onload=()=>{if(k==='plate'&&MS===my)my.bands=msBands(msSeam(m));};m.src=u||'';my.img[k]=m;};
+  load('plate',st.plate);(st.movers||[]).forEach(m=>load(m.id,m.img));(st.fixtures||[]).forEach(f=>load('fx:'+f.naam,f.img));}
+function stageLine(k){if(!MS)return;MS.line0=MS.starts[k]!=null?MS.starts[k]:MS.line0;MS.start=performance.now();MS.held=null;}
+function stageTime(now){if(!MS)return 0;if(!playing){if(MS.held==null)MS.held=MS.line0+(now-MS.start)/1000;return MS.held;}
+  if(MS.held!=null){MS.line0=MS.held;MS.start=now;MS.held=null;}return MS.line0+(now-MS.start)/1000;}
+// a ground camera (mode "ground"; a watcher standing by the track) stands where the movers will be in the middle of its
+// stretch, so they cross the frame while its lines are spoken; each later ground camera is a cut to a new place along
+function msGround(k,cs){const c=cs[k],t0=c.t,t1=k+1<cs.length?cs[k+1].t:MS.end,mid=(t0+t1)/2,ids=c.movers||(MS.st.movers||[]).map(m=>m.id);
+  // a long mover is looked at by the end its line speaks of (look: "front", its engine; "tail", its last coach)
+  if(c._c==null){const L=id=>((MS.st.movers||[]).find(m=>m.id===id)||{}).length_m||0,w=+c.w||120;
+    c._c=ids.reduce((a,id)=>a+(c.look==='front'?msX(id,mid)-w*.15:c.look==='tail'?msX(id,mid)-L(id)+w*.15:msX(id,mid)-Math.min(L(id),w)/2),0)/Math.max(1,ids.length);}return c._c;}
+// a fixed thing (a bridge from 0 to 400 m) stands at its own place on its track, its deck on the track's line
+function msFixture(X,f,cam){const im=MS.img['fx:'+f.naam];if(!im||!im.naturalWidth)return;const s=f.lane==='far'?(+MS.st.far_scale||.86):1,pxm=MSW/cam.w*s;
+  const x0=MSW/2+(f.x0-cam.c)*MSW/cam.w,w=(f.x1-f.x0)*pxm,h=f.h_m*pxm,y=(MS.st.tracks||{})[f.lane]*MSH;if(x0>MSW+20||x0+w<-20)return;X.drawImage(im,x0,y-f.deck*h,w,h);}
+function msCam(t){const cs=MS.cams.length?MS.cams:[{t:0,mode:'fixed',c:0,w:120}];let k=Math.max(0,msAt(cs,t));
+  const one=(c,i)=>({c:c.mode==='follow'?msX(c.mover,t)+(+c.offset||0):c.mode==='ground'?msGround(i,cs):+c.c||0,w:+c.w||120,ride:c.mode==='follow'?c.mover:null});
+  const now=one(cs[k],k),ch=+cs[k].ease||0;if(!k||!ch||t>=cs[k].t+ch)return now;
+  const before=one(cs[k-1],k-1),u=ease((t-cs[k].t)/ch);return {c:before.c+(now.c-before.c)*u,w:before.w+(now.w-before.w)*u,ride:u>.5?now.ride:before.ride};}
+function msRR(X,x,y,w,h,r){X.beginPath();X.moveTo(x+r,y);X.arcTo(x+w,y,x+w,y+h,r);X.arcTo(x+w,y+h,x,y+h,r);X.arcTo(x,y+h,x,y,r);X.arcTo(x,y,x+w,y,r);X.closePath();}
+function msLabel(X,x,y,txt,bg,fg,size){X.font=`700 ${size||22}px Figtree, system-ui, sans-serif`;const w=X.measureText(txt).width+22;X.fillStyle=bg;msRR(X,x-w/2,y-18,w,36,10);X.fill();
+  X.fillStyle=fg;X.textAlign='center';X.textBaseline='middle';X.fillText(txt,x,y+1);}
+function msArrow(X,x,y,len,col,txt){const s=Math.sign(len)||1;X.save();X.shadowColor='rgba(0,0,0,.35)';X.shadowBlur=6;X.strokeStyle=col;X.fillStyle=col;X.lineWidth=8;X.lineCap='round';
+  if(Math.abs(len)>6){X.beginPath();X.moveTo(x,y);X.lineTo(x+len-s*16,y);X.stroke();X.beginPath();X.moveTo(x+len,y);X.lineTo(x+len-s*22,y-13);X.lineTo(x+len-s*22,y+13);X.closePath();X.fill();}
+  else{X.beginPath();X.arc(x,y,8,0,7);X.fill();}X.restore();msLabel(X,x+len/2,y-32,txt,col,'#fff',20);}
+function msTrain(X,m,front,cam,v){const im=MS.img[m.id];if(!im||!im.naturalWidth)return null;const s=m.lane==='far'?(+MS.st.far_scale||.86):1,pxm=MSW/cam.w*s;
+  const w=m.length_m*pxm,h=im.naturalHeight*w/im.naturalWidth,x1=MSW/2+(front-cam.c)*MSW/cam.w,y=(MS.st.tracks||{})[m.lane]*MSH;
+  if(x1<-20||x1-w>MSW+20)return null;X.fillStyle='rgba(0,0,0,.28)';X.beginPath();X.ellipse(x1-w/2,y+2,w/2,4*s,0,0,7);X.fill();
+  const bob=reduced?0:Math.sin(front*1.7)*.6*s;X.drawImage(im,x1-w,y-h+bob,w,h);
+  // the wheels turn with the ground speed: the band of bogies blurs, however the camera moves
+  if(Math.abs(v)>.5&&!reduced){const band=h*.17;X.save();X.beginPath();X.rect(x1-w,y-band+bob,w,band);X.clip();X.filter=`blur(${Math.min(3,Math.abs(v)/8).toFixed(1)}px)`;X.drawImage(im,x1-w,y-h+bob,w,h);X.restore();}
+  return {x0:x1-w,x1,top:y-h,y};}
+function msLine(X,cam){const NL=(MS.st.marks||{}).number_line;if(!NL)return;const y=(+NL.y||.78)*MSH,sx=x=>MSW/2+(x-cam.c)*MSW/cam.w;X.save();X.fillStyle='rgba(255,255,255,.82)';X.fillRect(0,y-4,MSW,40);
+  X.strokeStyle='#17181c';X.lineWidth=3;X.beginPath();X.moveTo(0,y);X.lineTo(MSW,y);X.stroke();X.font='700 16px Figtree, system-ui';X.fillStyle='#17181c';X.textAlign='center';X.textBaseline='alphabetic';
+  const st=+NL.step||20,z0=+NL.zero||0;for(let m=Math.ceil((cam.c-cam.w/2-z0)/st)*st;m<=cam.c+cam.w/2-z0;m+=st){const p=sx(m+z0);X.fillRect(p-1.5,y-9,3,18);X.fillText((m>0?'+':'')+m+' m',p,y+30);}
+  const z=sx(z0);if(z>-30&&z<MSW+30){X.fillStyle='#2e7d32';X.beginPath();X.moveTo(z,y-30);X.lineTo(z+18,y-24);X.lineTo(z,y-18);X.fill();X.fillRect(z-1.5,y-32,3,30);}
+  X.restore();if(NL.label&&z>-30&&z<MSW+30)msLabel(X,z,y-48,NL.label,'#2e7d32','#fff',17);}
+// the x-t graph grows with the story: each mover's line up to now, a ring on its point, the events once they happen
+function msGraph(X,t){const G=(MS.st.marks||{}).graph;if(!G)return;const gx=MSW-410,gy=20,gw=390,gh=220;X.fillStyle='rgba(255,255,255,.94)';msRR(X,gx,gy,gw,gh,14);X.fill();
+  X.fillStyle='#17181c';X.font='800 17px Figtree, system-ui';X.textAlign='left';X.textBaseline='alphabetic';X.fillText(G.title||'x–t graph',gx+14,gy+24);
+  const ox=gx+46,oy=gy+gh-30,pw=gw-64,ph=gh-66;X.strokeStyle='#17181c';X.lineWidth=2;X.beginPath();X.moveTo(ox,gy+38);X.lineTo(ox,oy);X.lineTo(ox+pw,oy);X.stroke();
+  X.font='600 13px Figtree, system-ui';X.fillText('t (s)',ox+pw-28,oy+20);X.fillText('x (m)',gx+8,gy+48);
+  if(G._lo==null){if(G.x_min!=null&&G.x_max!=null){G._lo=+G.x_min;G._hi=+G.x_max;}else{let a=1e9,b=-1e9;   // the movers' own reach over the shot
+      for(const m of MS.st.movers||[])for(let i=0;i<=40;i++){const x=msX(m.id,MS.starts[0]+(MS.end-MS.starts[0])*i/40);a=Math.min(a,x);b=Math.max(b,x);}
+      const pad=Math.max(1,(b-a)*.06);G._lo=a-pad;G._hi=b+pad;}}
+  const t0=MS.starts[0]||0,T=Math.max(1,MS.end-t0),lo=G._lo,hi=G._hi,P=(tt,x)=>[ox+(tt-t0)/T*pw,oy-(x-lo)/(hi-lo||1)*ph];let lx=ox+8;
+  for(const m of MS.st.movers||[]){X.strokeStyle=m.colour;X.lineWidth=3.5;X.beginPath();const n=Math.max(2,Math.ceil((Math.min(t,MS.end)-t0)*6));
+    for(let i=0;i<=n;i++){const tt=t0+(Math.min(t,MS.end)-t0)*i/n,[px,py]=P(tt,msX(m.id,tt));i?X.lineTo(px,py):X.moveTo(px,py);}X.stroke();
+    const [px,py]=P(Math.min(t,MS.end),msX(m.id,t));X.fillStyle=m.colour;X.beginPath();X.arc(px,py,5.5,0,7);X.fill();X.strokeStyle=m.colour;X.lineWidth=2;X.beginPath();X.arc(px,py,10,0,7);X.stroke();
+    X.font='700 13px Figtree, system-ui';X.fillStyle=m.colour;X.fillText(m.naam,lx,gy+58);lx+=X.measureText(m.naam).width+18;}
+  for(const e of G.events||[])if(t>=e.t){const [px,py]=P(e.t,e.x);X.strokeStyle='#17181c';X.setLineDash([4,4]);X.lineWidth=1.5;X.beginPath();X.moveTo(px,py);X.lineTo(px,oy);X.stroke();X.setLineDash([]);
+    X.fillStyle='#17181c';X.font='700 13px Figtree, system-ui';X.fillText(e.text,Math.min(px-30,gx+gw-150),py-8);}}
+function stageStep(now){if(!MS||!MS.c.isConnected)return;const W=$('world'),r=Math.min(2,window.devicePixelRatio||1),w=Math.round(W.clientWidth*r),h=Math.round(W.clientHeight*r);
+  if(!w||!h)return;const C=MS.c;if(C.width!==w||C.height!==h){C.width=w;C.height=h;}const X=C.getContext('2d');X.setTransform(1,0,0,1,0,0);X.clearRect(0,0,w,h);
+  X.setTransform(w/MSW,0,0,h/MSH,0,0);const t=stageTime(now),cam=msCam(t),pxm=MSW/cam.w,st=MS.st;
+  if(MS.bands){const tw=MS.bands[0].c.width;for(const b of MS.bands){let off=((cam.c-(+st.plate_c||0))*pxm*b.speed)%tw;if(off<0)off+=tw;for(let x=-off-tw;x<MSW+tw;x+=tw)X.drawImage(b.c,Math.round(x),b.y0);}}
+  for(const f of st.fixtures||[])msFixture(X,f,cam);
+  const boxes={};for(const m of [...(st.movers||[])].sort((a,b)=>a.lane==='far'?-1:1))boxes[m.id]=msTrain(X,m,msX(m.id,t),cam,msV(m.id,t));
+  msLine(X,cam);
+  // velocities as the one who watches sees them: from the ground, or from the mover the camera rides
+  const ref=cam.ride?msV(cam.ride,t):0,k=+(st.marks||{}).arrow_px_per_ms||5,G=(st.marks||{}).graph;
+  for(const m of st.movers||[]){const b=boxes[m.id];if(!b)continue;const v=msV(m.id,t)-ref,kmh=Math.round(v*3.6);
+    const txt=m.naam+': '+(cam.ride===m.id?'aapke liye 0':kmh+' km/h');
+    const ay=m.lane==='far'?b.top-30:b.y+52,right=G&&ay-60<250?MSW-560:MSW-170;   // a label never sits on the graph
+    const mid=Math.max(170,Math.min(right,(Math.max(0,b.x0)+Math.min(MSW,b.x1))/2));msArrow(X,mid-v*k/2,ay,v*k,m.colour,txt);}
+  for(const c of MS.cards)if(t>=c.t&&t<(c.until!=null?MS.starts[c.until]||1e9:1e9)){X.globalAlpha=Math.min(1,(t-c.t)/.5);msLabel(X,(+c.x||.4)*MSW,(+c.y||.24)*MSH,c.text,'#17181c','#fff',+c.size||24);X.globalAlpha=1;}
+  const vk=msAt(MS.views,t);if(vk>=0){const v=MS.views[vk];msLabel(X,150,36,v.text,v.colour||'#17181c','#fff',22);}
+  if((st.marks||{}).clock)msLabel(X,150,82,'t = '+t.toFixed(1)+' s','#17181c','#fff',20);
+  msGraph(X,t);}
+function clearShot(){clip=null;MS=null;actors=[];fields=[];fxc=null;labels=[];texts=[];parts={};riders=[];alive=null;if(ask){ask.card.remove();ask=null;}$('world').innerHTML='';$('ssvg').innerHTML='';$('labels').innerHTML='';}
 function placeSides(){document.querySelectorAll('#stage>.side').forEach(c=>{const a=Math.max(0,toScreen(+c.dataset.lo,50)[0]),b=Math.min(100,toScreen(+c.dataset.hi,50)[0]);
   c.style.left=((a+b)/2)+'%';c.style.opacity=b-a>=14?1:0;});}
 function sideLayers(s){document.querySelectorAll('#stage>.fig,#stage>.tbl,#stage>.side').forEach(e=>e.remove());blockGone();
@@ -1356,8 +1460,9 @@ function clipStep(now){const C=clip;if(!C)return;if(C.my!==token){clip=null;retu
   const m=C.ims[k];if(!m.complete||!m.naturalWidth)return;ctx.clearRect(0,0,w,h);ctx.drawImage(m,0,0,w,h);}
 // a cut part of a story frame (its state) is seen only with its frame; a part of the picture as drawn only before the first change
 function framedParts(){document.querySelectorAll('#world .part').forEach(d=>{d.style.visibility=(+d.dataset.state||0)===stepAt?'':'hidden';});}
-function build(i){const s=F.shots[i];remember();clearShot();{const wb=$('stage').querySelector('.words');if(wb)wb.remove();const bd=$('stage').querySelector('.board');if(bd)bd.style.display=s.aside?'none':'';}follow=null;met=new Set();
-  if(s.type==='diagram'){const d=el('div','svg base');d.innerHTML=s.svg;$('world').appendChild(d);}else{const im=el('img');im.alt='';im.src=s.img||'';$('world').appendChild(im);}
+function build(i){const s=F.shots[i];remember();clearShot();{const wb=$('stage').querySelector('.words');if(wb)wb.remove();const bd=$('stage').querySelector('.board');if(bd)bd.style.display=s.aside||s.type==='manch'?'none':'';}follow=null;met=new Set();
+  if(s.type==='manch'&&s.stage)stageBuild(s);
+  else if(s.type==='diagram'){const d=el('div','svg base');d.innerHTML=s.svg;$('world').appendChild(d);}else{const im=el('img');im.alt='';im.src=s.img||'';$('world').appendChild(im);}
   (s.steps||[]).slice(1).forEach(u=>{const im=el('img','stepimg');im.alt='';im.src=u;$('world').appendChild(im);});stepAt=0;
   (s.parts||[]).forEach(p=>{if(p.img&&p.box)$('world').appendChild(partEl(p));});framedParts();
   aliveLayer(s);deepLayer(s);worldLayers();if(s.type==='diagram')textLayer();sideLayers(s);MK.fill($('key'),s.key||'');MK.fill($('sc'),s.title||'');recall(i);lastBuilt=i;}
@@ -1432,11 +1537,11 @@ function askStep(t,k){if(ask&&(ask.si!==si||k!==ask.k))askGone();
 // electrons ran under a question and the term lines; Navin, 9 December 2026: "jaise electron ka flow")
 let HUSH=null;
 function hushOf(now){if(!HUSH)return 1;return HUSH.on?Math.max(0,1-(now-HUSH.t)/350):Math.min(1,(now-HUSH.t)/500);}
-function sentence(k){const s=F.shots[si];const t=s.sentences[k];if(!t)return;ki=k;labelRound++;retireLabels();
+function sentence(k){const s=F.shots[si];const t=s.sentences[k];if(!t)return;ki=k;if(MS&&MS.s===s)stageLine(k);labelRound++;retireLabels();
   {const was=k>0&&HUSH&&HUSH.on,now0=performance.now();HUSH=t.hush?{on:true,t:was?HUSH.t:now0}:(was?{on:false,t:now0}:null);}
   // the voice stays Hinglish; the line under the film is its English when BIE's autodub gave one (29 November 2026)
   whyFor(t);MK.fill($('sub'),t.en||t.text);pathClear();const now=performance.now();bar(si,k,playing);askStep(t,k);
-  {const w=$('when');if(t.when){w.textContent='Asli mein: '+t.when;w.classList.add('on');}else w.classList.remove('on');}
+  {const w=$('when');if(t.when&&s.type!=='manch'){w.textContent='Asli mein: '+t.when;w.classList.add('on');}else w.classList.remove('on');}
   cam.litMany=t.both&&t.both.length?t.both:null;if(k===s.sentences.length-1)showTable(s);cameInset(t);yearsStep(t);if(t.to_step>=0)stepTo(t.to_step,400,t.step_at);
   // N5: the book's figure only on its own lines; a diagram's later things (data-from) come in on their line (job g1)
   {const fl=s.figure&&s.figure.lines;document.querySelectorAll('#stage>.fig').forEach(f=>{f.style.display=!fl||fl.indexOf(k)>=0?'':'none';});

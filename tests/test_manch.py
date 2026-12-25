@@ -1,0 +1,239 @@
+"""The photo-look manch (Navin, 25 December 2026, 20:32: "Photo jaisa look chahiye jisme cheejen code se chale"): Codex's
+movers cut from their plain ground, trains put together to their true length, every place from the gati model."""
+import json
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+for one in (str(ROOT), str(ROOT / "tools")):
+    if one not in sys.path:
+        sys.path.insert(0, one)
+
+from PIL import Image, ImageDraw  # noqa: E402
+
+from bie.brain import manch  # noqa: E402
+
+
+def coach_on(ground=(255, 255, 255), size=(230, 60)):
+    """A red coach with white windows on a plain ground, as Codex draws a mover alone."""
+    im = Image.new("RGB", (size[0] + 40, size[1] + 40), ground)
+    d = ImageDraw.Draw(im)
+    d.rectangle((20, 20, 20 + size[0], 20 + size[1]), fill=(200, 40, 40))
+    for k in range(5):
+        d.rectangle((40 + k * 40, 30, 60 + k * 40, 45), fill=(214, 228, 240))     # pale windows, the coach's own
+    d.rectangle((60, 5, 90, 19), outline=(60, 60, 60), width=2)                    # a pantograph frame on the roof
+    return im
+
+
+class Regions(unittest.TestCase):
+    def test_regions_are_found_with_scipy_or_without_it(self):
+        # the canonical gate's machine has no scipy (26 December 2026): Pillow's flood fill finds the regions there
+        import numpy as np
+        from unittest import mock
+        mask = np.zeros((6, 8), bool)
+        mask[0:2, 0:3] = True                    # one region
+        mask[4:6, 1] = True                      # a second
+        mask[3, 5:8] = True                      # a third, touching the second only at a corner
+        mask[4, 4] = True                        # a fourth: corners do not join
+        for blocked in (False, True):
+            with mock.patch.dict(sys.modules, {"scipy": None, "scipy.ndimage": None} if blocked else {}):
+                labels, count = manch._label(mask)
+            self.assertEqual(count, 4, blocked)
+            self.assertEqual(len({labels[0, 0], labels[1, 2]}), 1)
+            self.assertEqual(len({labels[0, 0], labels[4, 1], labels[3, 6], labels[4, 4]}), 4)
+            self.assertEqual(int(labels[~mask].max()), 0)
+
+
+class Cut(unittest.TestCase):
+    def test_the_ground_goes_and_the_things_own_white_stays(self):
+        im = manch.cut(coach_on(), feather=0)
+        self.assertEqual(im.size, (231, 76))                 # cropped to the coach and its pantograph
+        self.assertEqual(im.getpixel((5, 25))[:3], (200, 40, 40))
+        self.assertEqual(im.getpixel((55, 6))[3], 0)          # the ground shut inside the frame goes
+        self.assertEqual(im.getpixel((25, 30))[3], 255)       # a pale window, shut in by the coach, stays
+        grey = manch.cut(coach_on(ground=(200, 201, 203)), feather=0)
+        self.assertEqual(grey.size, (231, 76))                # a studio grey ground goes too
+
+
+class Train(unittest.TestCase):
+    def test_a_train_is_as_long_as_its_model_says(self):
+        engine, coach = manch.cut(coach_on(size=(200, 64))), manch.cut(coach_on())
+        t = manch.train(engine, coach, 260, 10)
+        # 11 coaches of 23 m with 0.6 m between, and the engine of 20 m: within one coach of 260 m
+        self.assertLess(abs(t.width / 10 - 260), 23)
+        self.assertEqual(manch.train(engine, coach, 20, 10).width, manch.to_length(engine, 20, 10).width)
+
+    def test_the_prompts_are_a_picture_job(self):
+        import vm_image
+        data = manch.prompts(["plate-rail2", "engine-red", "coach-red", "cab-yellow"])
+        self.assertEqual(len(vm_image.load_prompts(json.dumps(data))["prompts"]), 4)
+        for p in data["prompts"]:
+            self.assertIn("No text", p["prompt"])
+        self.assertIn("empty", manch.PLATES["rail2"])
+
+
+def field_with_track(w=800, h=450, rails=(0.53, 0.55)):
+    """A plate as Codex drew it on 25 December 2026: a noisy field, a grey ballast band and two rails across it."""
+    import numpy as np
+    rng = np.random.default_rng(7)
+    a = (rng.normal(0, 18, (h, w, 3)) + (110, 150, 80)).clip(0, 255).astype("uint8")
+    im = Image.fromarray(a)
+    d = ImageDraw.Draw(im)
+    d.rectangle((0, int(rails[0] * h) - 4, w, int(rails[1] * h) + 14), fill=(170, 168, 160))
+    for r in rails:
+        d.rectangle((0, int(r * h) - 1, w, int(r * h) + 1), fill=(90, 60, 45))
+    return im
+
+
+class Plate(unittest.TestCase):
+    def test_the_rails_are_found_where_they_run_across(self):
+        found = manch.rails(field_with_track(), keep=2)
+        self.assertEqual(len(found), 2)
+        for got, want in zip(found, (0.53, 0.55)):
+            self.assertLess(abs(got - want), 0.012)
+
+    def test_a_second_track_is_laid_behind_from_the_plates_own(self):
+        # Codex drew one track where two were asked; the far one is the plate's own band, smaller, above it
+        plate = field_with_track()
+        two = manch.add_track(plate, (0.515, 0.59), 0.44, 0.85, feather=0.004)
+        self.assertEqual(two.size, plate.size)
+        found = manch.rails(two, keep=4)
+        self.assertEqual(sum(1 for y in found if y < 0.51), 2)                 # the far track's two rails
+        self.assertEqual(sum(1 for y in found if 0.52 < y < 0.56), 2)          # the near track untouched
+        self.assertEqual(two.getpixel((10, int(0.8 * 450))), plate.getpixel((10, int(0.8 * 450))))
+
+
+class Tracks(unittest.TestCase):
+    def test_two_rails_close_together_are_one_track_and_a_far_one_is_laid(self):
+        plate = field_with_track()
+        self.assertEqual(len(manch.tracks(plate)), 1)
+        two, lines, info = manch.lay_tracks(plate, 2)
+        self.assertTrue(info["laid_far"])
+        self.assertEqual(len(manch.tracks(two)), 2)
+        self.assertLess(abs(lines["near"] - 0.551), 0.01)                     # the wheels on the nearer rail
+        self.assertLess(lines["far"], lines["near"] - 0.02)
+        one, lines1, info1 = manch.lay_tracks(plate, 1)                         # one lane: nothing laid
+        self.assertFalse(info1["laid_far"])
+        self.assertEqual(set(lines1), {"near"})
+
+
+def pictures_in(base: Path) -> dict:
+    field_with_track(1672, 941).save(base / "plate.png")
+    coach_on().save(base / "coach.png")
+    coach_on(size=(200, 64)).save(base / "engine.png")
+    coach_on(ground=(250, 250, 250), size=(180, 70)).save(base / "car.png")
+    return {"plate": base / "plate.png", "coach": base / "coach.png", "engine": base / "engine.png", "car": base / "car.png"}
+
+
+SCENE = {"gati": "keph102_2_1", "plate": "plate", "from": 0,
+         "movers": [{"id": "bagal", "cheez": "bagal", "lane": "far", "engine": "engine", "coach": "coach", "naam": "doosri"},
+                    {"id": "apni", "cheez": "apni", "lane": "near", "engine": "engine", "coach": "coach", "naam": "aapki"}],
+         "cams": [{"line": 0, "mode": "ground", "w": 115}, {"line": 1, "mode": "follow", "mover": "apni", "offset": -70, "w": 115}],
+         "views": [{"line": 0, "text": "Kisaan ki nazar se"}], "cards": [{"line": 1, "text": "80 − 100 = −20 km/h"}],
+         "marks": {"number_line": {"y": 0.78, "zero": 60}, "clock": True, "graph": {"x_min": 0, "x_max": 460}}}
+
+
+class Stage(unittest.TestCase):
+    def test_the_stage_carries_the_plate_the_movers_and_the_models_motion(self):
+        from bie.brain.saancha import gati
+        with tempfile.TemporaryDirectory() as d:
+            st = manch.stage(SCENE, pictures_in(Path(d)))
+        self.assertTrue(st["plate"].startswith("data:image/jpeg;base64,"))
+        self.assertEqual(set(st["tracks"]), {"near", "far"})
+        self.assertEqual([m["id"] for m in st["movers"]], ["bagal", "apni"])
+        apni = next(m for m in st["movers"] if m["id"] == "apni")
+        self.assertLess(abs(apni["length_m"] - 260), 23.6)                       # the model's own length, within a coach
+        model = gati.lao("keph102_2_1")
+        t0, t1, c = st["gati"]["apni"][0]
+        self.assertAlmostEqual(sum(ci * 7 ** i for i, ci in enumerate(c)), float(gati.x(model, "apni", 7)))
+        self.assertEqual(st["layers"][0]["speed"], 0.25)
+        self.assertEqual(st["cams"][1]["mode"], "follow")
+
+    def test_one_picture_is_a_whole_mover(self):
+        scene = dict(SCENE, movers=[{"id": "apni", "cheez": "apni", "engine": "car"}])
+        with tempfile.TemporaryDirectory() as d:
+            st = manch.stage(scene, pictures_in(Path(d)))
+        self.assertAlmostEqual(st["movers"][0]["length_m"], 260, delta=0.2)
+        self.assertEqual(set(st["tracks"]), {"near"})
+
+
+def span_on_white(w=500, h=200):
+    """A bridge span as Codex is asked to draw it: a truss above a deck, two piers in a river, white all round."""
+    im = Image.new("RGB", (w, h), (255, 255, 255))
+    d = ImageDraw.Draw(im)
+    d.rectangle((0, 160, w, h), fill=(120, 90, 60))                      # the river, across the whole bottom
+    for x in (20, w - 40):
+        d.rectangle((x, 110, x + 20, 160), fill=(150, 150, 150))          # the piers
+    d.rectangle((0, 100, w, 110), fill=(70, 75, 80))                      # the deck
+    for k in range(0, w, 50):                                             # the truss
+        d.line((k, 100, k + 25, 30), fill=(70, 75, 80), width=5)
+        d.line((k + 25, 30, k + 50, 100), fill=(70, 75, 80), width=5)
+    d.rectangle((10, 26, w - 10, 34), fill=(70, 75, 80))                  # the top chord
+    return im
+
+
+class Fixture(unittest.TestCase):
+    def test_the_deck_is_found_above_the_piers_and_the_span_repeats_to_length(self):
+        sprite = manch.cut(span_on_white(), shut_in=1.0)
+        top = 200 - sprite.height                                          # the cut drops the white above the truss
+        self.assertLess(abs(manch.deck_row(sprite) * sprite.height + top - 100), 3)
+        strip = manch.fixture_strip(span_on_white(), 400)
+        self.assertEqual(strip["spans"], 8)                                # 400 m of 50 m spans
+        self.assertTrue(strip["img"].startswith("data:image/png;base64,"))
+        self.assertGreater(strip["h_m"], 10)
+
+
+class Scene(unittest.TestCase):
+    def test_every_frame_comes_from_the_gati_model(self):
+        import film_manch
+        from bie.brain.saancha import gati
+        with tempfile.TemporaryDirectory() as d:
+            base = Path(d)
+            Image.new("RGB", (1672, 941), (120, 160, 90)).save(base / "plate.jpg")
+            coach_on().save(base / "coach.png")
+            coach_on(size=(200, 64)).save(base / "engine.png")
+            scene = {"plate": "plate.jpg", "gati": "keph102_2_1", "seconds": 2,
+                     "movers": [{"id": "apni", "cheez": "apni", "engine": "engine.png", "coach": "coach.png", "cut": True}],
+                     "camera": [{"from": 0, "mode": "fixed", "c": 60, "w": 140}],
+                     "layers": [{"top": 0, "bottom": 0.45, "speed": 0.25}, {"top": 0.45, "bottom": 1, "speed": 1}]}
+            spec = film_manch.build(scene, base, base / "out", 10)
+            model = gati.lao("keph102_2_1")
+            self.assertEqual(len(spec["frames"]), 21)
+            self.assertAlmostEqual(spec["frames"][10]["x"]["apni"], float(gati.x(model, "apni", 1)))
+            self.assertAlmostEqual(spec["frames"][10]["v"]["apni"] * 3.6, 100)
+            self.assertTrue((base / "out" / "apni.png").is_file() and (base / "out" / "manch.html").is_file())
+            self.assertEqual(json.loads((base / "out" / "spec.json").read_text())["layers"][0]["speed"], 0.25)   # far fields slide slower
+
+
+class Drawn(unittest.TestCase):
+    def test_every_band_of_the_plate_is_drawn_and_the_riding_camera_moves_it(self):
+        # 26 December 2026: a band's fade cleared the band (destination-in empties all outside the filled shape), so the
+        # track and the crop below the sky were black, and the frame was not cleared, so labels smeared over each other
+        try:
+            import playwright.sync_api  # noqa: F401
+        except ImportError:
+            self.skipTest("playwright is not installed here")
+        import film_manch
+        with tempfile.TemporaryDirectory() as d:
+            base = Path(d)
+            field_with_track(1672, 941).save(base / "plate.jpg")
+            coach_on().save(base / "coach.png")
+            coach_on(size=(200, 64)).save(base / "engine.png")
+            scene = {"plate": "plate.jpg", "gati": "keph102_2_1", "seconds": 1, "tracks": {"near": 0.55, "far": 0.5},
+                     "movers": [{"id": "apni", "cheez": "apni", "engine": "engine.png", "coach": "coach.png", "cut": True}],
+                     "camera": [{"from": 0, "mode": "follow", "mover": "apni", "offset": -40, "w": 120}],
+                     "layers": [{"top": 0, "bottom": 0.45, "speed": 0.25}, {"top": 0.45, "bottom": 0.62, "speed": 1},
+                                {"top": 0.62, "bottom": 1, "speed": 1.3}]}
+            out = base / "out"
+            spec = film_manch.build(scene, base, out, 2)
+            self.assertEqual(film_manch.render(out, spec, 2), 3)
+            first, last = (Image.open(out / "frames" / f"f000{i}.png").convert("RGB") for i in (0, 2))
+            for y in (100, 400, 650):                                              # sky, track and crop all drawn
+                self.assertGreater(sum(first.getpixel((640, y))), 120, y)
+            self.assertNotEqual(first.crop((0, 600, 1280, 720)).tobytes(), last.crop((0, 600, 1280, 720)).tobytes())
+
+
+if __name__ == "__main__":
+    unittest.main()

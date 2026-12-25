@@ -19,19 +19,23 @@
  "cheezein": {
   "apni": {
    "naam": "Aapki train (100 km per ghanta)",
-   "lambai": "260"
+   "lambai": "260",
+   "chhota": "aapki train"
   },
   "bagal": {
    "naam": "Bagal ki patri par doosri train, usi disha mein (80 km per ghanta)",
-   "lambai": "220"
+   "lambai": "220",
+   "chhota": "doosri train"
   },
   "ulti": {
    "naam": "Wahi train ulti disha se aati (80 km per ghanta)",
-   "lambai": "220"
+   "lambai": "220",
+   "chhota": "ulti train"
   },
   "pul_train": {
    "naam": "600 metre lambi train, 20 metre har second, 400 metre ka pul",
-   "lambai": "600"
+   "lambai": "600",
+   "chhota": "train"
   }
  },
  "gati": {
@@ -147,6 +151,57 @@
     "kab": "pul_train",
     "x": 1000
    }
+  }
+ ],
+ "drishya": [
+  {
+   "naam": "Do trainein, ek hi disha mein",
+   "cheez": [
+    "apni",
+    "bagal"
+   ],
+   "jagah": "rail2",
+   "kahan": [
+    "2.1-k6 lines 1-6"
+   ]
+  },
+  {
+   "naam": "Ulti disha se aati train",
+   "cheez": [
+    "apni",
+    "ulti"
+   ],
+   "jagah": "rail2",
+   "kahan": [
+    "2.1-k6 lines 7-9"
+   ],
+   "t_par": {
+    "kahan": "2.1-k6 line 9",
+    "t": "26"
+   }
+  },
+  {
+   "naam": "600 metre ki train, 400 metre ka pul",
+   "cheez": [
+    "pul_train"
+   ],
+   "jagah": "pul",
+   "kahan": [
+    "2.1-k8 lines 2-9"
+   ],
+   "t_par": {
+    "kahan": "2.1-k8 line 5",
+    "t": "0"
+   },
+   "sthir": [
+    {
+     "naam": "pul",
+     "x": [
+      "0",
+      "400"
+     ]
+    }
+   ]
   }
  ]
 }
