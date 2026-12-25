@@ -1339,7 +1339,7 @@ def problems(film, question: dict) -> list:
             # to Navin's own screen plan: D6's no-inset (above), A5's something-new on every line (words were pinned on
             # empty places to pass it), E8's no move the line does not speak of, and E2's naming line that may only glow
             + (still_line_problems(film) + unspoken_move_problems(film) + naming_act_problems(film)
-               if scripted and not golden else []))
+               + asked_motion_problems(film) if scripted and not golden else []))
     return (out + book_problems(film, question) + screen_problems(film, question) + layout_problems(film)
             + teacher_problems(film, question) + plan_problems(film, question) + library_problems(film, question)
             + same_as_problems(film)
@@ -1617,6 +1617,44 @@ def naming_act_problems(film: dict) -> list:
 
 
 WHEEL = re.compile(r"(?i)\b(turbine|pahiya|chakki|wheel|pankha|rotor)\b")
+
+
+# what the chhaya's kriya asks the screen to do (bie/brain/sawaal_suchi.json, "kriya" with its "bie" way), and what in a
+# film sentence does it (Navin, 25 December 2026, 19:15, on the four films of 2.1 he failed: the chhaya asked for motion
+# on 14 or 15 lines of each and something moved on only 8 to 11)
+ASKED_MOTION = {"aana-jaana": "moves", "le jaana": "moves", "ghoomna": "turns", "judna": "joins", "tootna": "breaks",
+                "khulna-band": "opens", "pakadna-chhodna": "grips", "bharna-khaali": "fills", "failna": "spreads"}
+
+
+def _shows_motion(shot: dict, sentence: dict, step_before=None) -> bool:
+    """Something on the screen moves or changes on this line: a move, an act other than a glow, an effect, a reaction, a
+    joining, a growing, a cycle, a step picture other than the one already shown, a 3D clip of the shot, or a word that
+    flies, splits or joins."""
+    if any(sentence.get(k) for k in ("moves", "effects", "reacts", "fuses", "grows", "cycles")):
+        return True
+    if any(a.get("do") and a.get("do") != "glow" for a in sentence.get("acts") or []):
+        return True
+    if sentence.get("to_step") not in (None, "") and sentence.get("to_step") != step_before and \
+            (shot.get("visual") or {}).get("steps"):
+        return True
+    if (shot.get("visual") or {}).get("scene3d") or sentence.get("unsketch"):
+        return True
+    return any(w.get("do") in ("fly", "split", "join") for w in sentence.get("words") or [])
+
+
+def asked_motion_problems(film: dict) -> list:
+    """A line whose chhaya kriya moves or changes a thing shows it moving or changing. The kriya is on the sentence when
+    film_check reads the film's chhaya.json (``tools/film_check.with_said``); a film with no chhaya is not checked."""
+    out, step = [], {}
+    for where, shot, sentence in _sentences(film):
+        kriya = str(sentence.get("kriya") or "").strip()
+        before = step.get(id(shot), 0)
+        if sentence.get("to_step") not in (None, ""):
+            step[id(shot)] = sentence.get("to_step")
+        if kriya in ASKED_MOTION and not _shows_motion(shot, sentence, before):
+            out.append(f"{where}: the chhaya asks this line to show a thing that {ASKED_MOTION[kriya]} (kriya {kriya}), "
+                       "but nothing on the screen moves or changes; show it (a move, a part's act, an effect, a step)")
+    return out
 
 
 def still_line_problems(film: dict) -> list:

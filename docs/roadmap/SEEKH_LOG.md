@@ -8006,3 +8006,13 @@ verdict on the page "Amino acid ka hissa".
   No new job field: the job's course decides.
 - **Measured:** tests (the writer's first draft with a wrong time and a wrong line is sent back and mended; the
   comparison 6 of 6 on Claude's model). The live run on 2.1 follows.
+## 25 December 2026: a line the chhaya asks to move is shown moving (seekh → BIE from the failed 2.1 sample)
+
+- **Run:** ph8d, ph8e, ph9d, ph9e (2.1's parts d and e, both ways), failed by Navin at 19:15. On lines whose chhaya kriya
+  moves a thing, the screen moved on only 8 to 11 of 14 or 15.
+- **Changed in BIE:** rule check `studio_film.asked_motion_problems`: a sentence whose chhaya kriya moves or changes a
+  thing (aana-jaana, le jaana, ghoomna, judna, tootna, khulna-band, pakadna-chhodna, bharna-khaali, failna) needs a move,
+  an act other than a glow, an effect, a reaction, a new step picture, a 3D clip or a flying word. It runs when the kriya
+  is on the sentence (film_check reads chhaya.json, PR #575); a film with no chhaya is not checked.
+- **Measured:** on the four films' forms 3, 0, 2 and 1 lines. The larger gap was on the screen, not in the form (parts
+  the form moved stood still when their cut failed); that is the 2D stage's work (moving things drawn by code).
