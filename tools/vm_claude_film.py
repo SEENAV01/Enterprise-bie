@@ -302,7 +302,9 @@ Rules:
      {{"naam": "number line", "card": "naap.rekha", "x": 50, "y": 36, "maan": {{"se": 3.8, "tak": 3.95, "kadam": 0.01}}}},
      {{"naam": "Ratio ka bindu", "card": "naap.bindu", "par": "number line", "maan": {{"maan": 3.92}}}}]}}}}
    tasveer: neela, slate or saanjh, a quiet ground made by code in place of the drawn picture; "" keeps the drawn picture
-   and puts the things on it (a speedometer beside a car, where the picture is empty). x and y: percent of the picture,
+   and puts the things on it (a speedometer beside a car, where the picture is empty). A scale painted in a picture (the
+   seconds under a road) gets a number line laid over it, so dots and bars can move on it: its x, y and chaudai from the
+   map's points of two of its marks, se and tak from their values, "ank": 0, the painted numbers staying. x and y: percent of the picture,
    the thing's own middle; a thing with "par" stands on that thing's values instead. At most 14 things. Give each thing the
    name the chhaya gives it. Everything stands inside the picture, no two words on each other: BIE's code checks it on
    every line. "dikhe": 0 keeps a thing unseen until a line changes it to 1 (every card has dikhe and size).
