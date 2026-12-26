@@ -129,6 +129,21 @@ class Tracks(unittest.TestCase):
         self.assertFalse(info1["laid_far"])
         self.assertEqual(set(lines1), {"near"})
 
+    def test_the_plates_own_track_stays_near_when_the_laid_one_is_all_a_search_finds(self):
+        # job ph18d: after laying, a second search found only the laid track and both lanes went onto it
+        from unittest import mock
+        plate = field_with_track()
+        own = manch.tracks(plate)
+        calls = []
+        def search(im):
+            calls.append(1)
+            return own if len(calls) == 1 else [(0.49, 0.495)]                 # later searches see only the laid one
+        with mock.patch.object(manch, "tracks", search):
+            two, lines, info = manch.lay_tracks(plate, 2)
+        self.assertTrue(info["laid_far"])
+        self.assertLess(abs(lines["near"] - own[0][1] - 0.001), 1e-3)
+        self.assertLess(lines["far"], lines["near"] - 0.02)
+
 
 def pictures_in(base: Path) -> dict:
     field_with_track(1672, 941).save(base / "plate.png")
@@ -212,6 +227,20 @@ class Roof(unittest.TestCase):
         ImageDraw.Draw(im).rectangle((60, 90, 260, 405), fill=(200, 196, 188))       # the building, roof at 90 px
         ImageDraw.Draw(im).rectangle((0, 405, 800, 450), fill=(180, 150, 110))        # the ground
         self.assertLess(abs(manch.roof_row(im) - 90 / 450), 0.01)
+
+
+class TheRoad(unittest.TestCase):
+    def test_the_road_is_the_even_grey_band_not_a_hazy_tree_line(self):
+        im = Image.new("RGB", (800, 450), (170, 200, 235))
+        d = ImageDraw.Draw(im)
+        for x in range(0, 800, 40):                                                 # a hazy, uneven tree line
+            d.rectangle((x, 240, x + 22, 262), fill=(150, 155, 150))
+            d.rectangle((x + 22, 240, x + 40, 262), fill=(205, 210, 215))
+        d.rectangle((0, 262, 800, 290), fill=(100, 150, 60))                        # field
+        d.rectangle((0, 290, 800, 312), fill=(128, 128, 130))                       # the road
+        d.rectangle((0, 312, 800, 450), fill=(95, 145, 55))
+        lanes = manch.road_lanes(im, 2)
+        self.assertTrue(290 / 450 < lanes["far"] < lanes["near"] < 312 / 450, lanes)
 
 
 class LoneRail(unittest.TestCase):

@@ -130,7 +130,8 @@ The form (schema "bie.gati/1"):
 - ikai: {{"x": "m", "t": "s", "v": "m/s", "a": "m/s²"}}. had: one line in Hinglish: the frame (where x = 0, which way is
   plus, what x measures: a long thing's front end) and what the model does not show.
 - likha: EVERY number the script says about these motions, each as a fact: "kya" (what, in Hinglish, with the script's
-  own working), "kitna" (the number in the model's units: a speed said in km per ghanta becomes m/s here, its km per
+  own working; it becomes a card on the screen, so at most 60 letters, the working in brackets: "doosri train ki
+  velocity (80 − 100 = −20 km per ghanta)"; a note about the script or a wrong guess is never a fact's kya), "kitna" (the number in the model's units: a speed said in km per ghanta becomes m/s here, its km per
   ghanta stays in kya), "ikai", "kahan" ("<point id> line <n>": the point and its line counted from 1, as listed below),
   and "nikalo": how code works it out of the motion, one of:
   {{"x": c, "t": T}}, {{"v": c, "t": T}}, {{"a": c, "t": T}}, {{"chaal": c, "t": T}}, {{"ausat_v": c, "t": [t1, t2]}},
@@ -152,8 +153,9 @@ The form (schema "bie.gati/1"):
   these), "kahan" (the lines
   it covers: ["<point id> lines <a>-<b>"]), and when the script ties a moment of the motion to a line (an engine reaching
   the bridge when the clock reads 0), "t_par": {{"kahan": "<point id> line <n>", "t": "<the model's time then>"}}; a
-  thing that stands still in the scene (a bridge, a building's roof) as "sthir": [{{"naam": "pul", "x": ["<from>",
-  "<to>"]}}] or [{{"naam": "imarat", "x": ["0", "<its height>"]}}]. Leave out a stretch that happens nowhere among these
+  thing that stands still in the scene (a bridge, a building's roof, and every named place the lines measure from or
+  stop at: a station, a pole, a farmer standing by the track) as "sthir": [{{"naam": "pul", "x": ["<from>", "<to>"]}}],
+  [{{"naam": "Kota station", "x": ["<from>", "<to>"]}}] or [{{"naam": "imarat", "x": ["0", "<its height>"]}}]. Leave out a stretch that happens nowhere among these
   places (a ball rolling inside a coach).
 Choose x = 0 and the start times so that the script's own story reads true (a train that reaches a bridge after some
 seconds starts that far back). Never bend a motion to reach a number: if the script's number cannot come out of a true

@@ -302,8 +302,14 @@ def road_lanes(plate, lanes: int = 2) -> dict:
     im = (Image.open(plate) if not hasattr(plate, "convert") else plate).convert("HSV")
     a = np.asarray(im).astype(np.float32)
     sat, val = np.median(a[:, :, 1], axis=1), np.median(a[:, :, 2], axis=1)
-    grey = (sat < 50) & (val > 60) & (val < 200)
+    # and even across the width: a hazy tree line is grey too, but trees and gaps make its row uneven (job ph18a's
+    # plate: the road was found in the trees, and the bus ran on the field behind them)
+    even = np.std(a[:, :, 2], axis=1) < 18
+    grey = (sat < 40) & (val > 60) & (val < 210) & even
     h = len(grey)
+    for y in range(1, h - 2):                      # a lane marking's row breaks the band for a row or two
+        if not grey[y] and grey[y - 1] and (grey[y + 1] or grey[y + 2]):
+            grey[y] = True
     best, start = (0, 0), None
     for y in range(int(0.3 * h), h):
         if grey[y] and start is None:
@@ -337,10 +343,11 @@ def lay_tracks(plate, lanes: int = 2, scale: float = 0.85) -> tuple:
         band = (near[0] - 0.4 * gauge, near[1] + 3.0 * gauge)           # the rails and the ballast below them
         to_top = band[0] - (band[1] - band[0]) * scale
         im = add_track(im, band, to_top, scale, feather=0.006)
-        found = tracks(im)
         laid = True
-        if len(found) < 2:                  # the laid track's rails are where it was laid, found or not (job ph17)
-            found = [found[0] if found else near, (to_top + 0.4 * gauge * scale, to_top + 1.4 * gauge * scale)]
+        # the plate's own track stays the near one and the laid band is the far one, exactly where it was laid: a second
+        # search found only the laid track and put both lanes on it (job ph18d: both trains on one pair of rails, the
+        # opposite train meeting ours head-on)
+        found = [near, (to_top + 0.4 * gauge * scale, to_top + 1.4 * gauge * scale)]
     lines = {"near": round(found[0][1] + 0.001, 4)}
     if lanes > 1 and len(found) > 1:
         lines["far"] = round(found[1][1] + 0.001, 4)
@@ -512,6 +519,8 @@ def stage(scene: dict, pictures: dict, model: dict | None = None) -> dict:
     if span_m and "far" in lines and tall.get("near") and tall.get("far") and scene.get("jagah") not in UP:
         per = plate.width / plate.height / span_m                          # metres to fractions of the plate's height
         need = (tall["near"] - 0.4 * tall["far"] * far_scale) * per
+        if float(lines["near"]) - float(lines["far"]) < 0.004:            # two lanes on one line: never (job ph18d)
+            lines = {**lines, "far": round(float(lines["near"]) - need, 4)}
         plate, lines = spread_tracks(plate, lines, need)
     fixtures = []
     for f in scene.get("fixtures") or []:
@@ -529,6 +538,8 @@ def stage(scene: dict, pictures: dict, model: dict | None = None) -> dict:
             **({"anchors": [dict(a) for a in scene["anchors"]]} if scene.get("anchors") else {}),
             **({"loop": True} if scene.get("loop") else {}), **({"unit": scene["unit"]} if scene.get("unit") else {}),
             **({"numbers_from": int(scene["numbers_from"])} if scene.get("numbers_from") is not None else {}),
+            **({"fit": [float(x) for x in scene["fit"]]} if scene.get("fit") else {}),
+            **({"hold": float(scene["hold"])} if scene.get("hold") is not None else {}),
             **({"axis": "y", **up} if scene.get("jagah") in UP else {})}
 
 
@@ -589,11 +600,15 @@ COMMON = {"disha", "mein", "train", "ghanta", "wahi", "kilometre", "metre", "sec
           "wala", "aati", "jaati", "hota", "hoti", "par"}
 WORLD = "Manch: "                    # the chhaya world a scene's lines are moved to, so code's shots follow the scenes
 ON = re.compile(r"(?i)\bchadh|\bchadt|\bchadha|\bchadhe")              # gets on (a bridge)
+NOTE = re.compile(r"(?i)script kehti|gati se\b|galat andaaz|aam galti|\bgalat\b.*\bsoch")       # a fact that is a note
 OFF = re.compile(r"(?i)\butar|us paar|\bpaar pahunch")                      # gets off, reaches the far end
 TAIL = re.compile(r"(?i)aakhri dibb|pichhl\w* (?:sir|dibb)|peeche ka sira|last coach")
+SUPPOSE = re.compile(r"(?i)\bmaan(?:o|\s+kar|\s+lo|\s+lein|\s+lijiye|te\s+hue)\b|\bagar\b|\bsocho\b|\bsuppose\b")
 FRONT = re.compile(r"(?i)\bengine\b|aagl\w* sira|aage ka sira")
 # "dibba" alone is not a ride: "aakhri dibba pul se utre" is watched from the ground (2.1e, 26 December 2026)
-RIDE = re.compile(r"(?i)khidki|train ke andar|dibbe? ke andar|andar se|train se|apni train|aapki train|seat|"
+# "train se chhoti" compares, it does not ride (2.1e's L18: "lakeer train se chhoti" put the camera on the train)
+RIDE = re.compile(r"(?i)khidki|train ke andar|dibbe? ke andar|andar se|"
+                  r"train se(?!\s+(?:chhot|bad[ae]|badi|lamb|kam\b|zyad|aage|peeche|door|pehle))|apni train|aapki train|seat|"
                   r"saath chalt\w* camera|camera\W+(?:\w+\W+){0,3}saath")
 GROUND = re.compile(r"(?i)kisaan|khet|zameen|platform|station|patri ka|do patri|kinare")
 # a line that fixes the plus direction ("apni train ki disha ko plus maano"), one that says minus is the other way ("minus
@@ -668,14 +683,127 @@ def plan(question: dict, script: dict, course: str = "") -> dict:
                     anchor = [first[0], str(d["t_par"].get("t"))]
             facts = [dict(f, lines=[i for i in lines if at[i] in set(gati.kahan_lines(f.get("kahan")))])
                      for f in model.get("likha") or [] if set(gati.kahan_lines(f.get("kahan"))) & shown]
-            # a fact that asks "when" (nikalo kab) is a moment of the motion its line says: it anchors the clock there
+            # a fact that asks "when" (nikalo kab) is a moment of the motion its line says: it anchors the clock there;
+            # never a supposition ("bindu maan kar 400 metre, yaani 20 second": job ph18e anchored it at 20 s before
+            # line 5's 0 s, and the clock dropped every later moment)
             moments = [[f["lines"][-1], str(f.get("kitna"))] for f in facts
-                       if f["lines"] and "kab" in (f.get("nikalo") or {})]
+                       if f["lines"] and "kab" in (f.get("nikalo") or {}) and not SUPPOSE.search(str(f.get("kya") or ""))]
+            if not anchor and not moments:
+                # with no moment, a short window a line speaks of ("das second mein 280 metre", t 3600 to 3610) is that
+                # line's own time: it starts the window and the next line ends it (job ph18e's L17-L18, set by hand)
+                for f in facts:
+                    ask = f.get("nikalo") or {}
+                    span = ask.get("t") if isinstance(ask.get("t"), list) and len(ask.get("t")) == 2 else None
+                    if not (f["lines"] and span) or SUPPOSE.search(str(f.get("kya") or "")):
+                        continue
+                    try:
+                        t1, t2 = (float(gati.num(x)) for x in span)
+                    except (TypeError, ValueError, ZeroDivisionError):
+                        continue
+                    i = f["lines"][-1]
+                    try:                           # only inside a motion far too long to show (a short one replays whole)
+                        whole = max(float(b) - float(a) for a, b in (gati.span(model, c) for c in d.get("cheez") or []))
+                    except (TypeError, ValueError, KeyError):
+                        whole = 0.0
+                    if 0 < t2 - t1 <= 60 and whole > max(120.0, 10 * (t2 - t1)) and i + 1 in lines:
+                        moments = [[i, str(t1)], [i + 1, str(t2)]]
+                        break
             scenes.append({"id": f"{name}#{k}", "naam": str(d.get("naam") or f"drishya {k + 1}"), "model": name,
                            "cheez": list(d.get("cheez") or []), "jagah": d["jagah"], "lines": lines, "anchor": anchor,
                            "facts": [f for f in facts if f["lines"]], "moments": moments,
                            "sthir": [{"naam": s["naam"], "x": [float(gati.num(v)) for v in s["x"]]} for s in d.get("sthir") or []]})
     return {"scenes": scenes, "waiting": waiting} if scenes or waiting else {}
+
+
+def forward(first, moments: list) -> list:
+    """The clock's anchors, one per line, never going back in time as the lines go on: the scene's own anchor (t_par)
+    stays, a later line keeps its latest moment that is not before the last kept one, an earlier line its earliest that is
+    not after the next (job ph18e: 20 s at line 3 then 0 s at line 5, and the player dropped every later moment)."""
+    by_line = {}
+    for k, t in moments:
+        by_line.setdefault(k, []).append(t)
+    kept = [first] if first else []
+    last = first[1] if first else None
+    for k in sorted(x for x in by_line if not first or x > first[0]):
+        ok = [t for t in by_line[k] if last is None or t >= last]
+        if ok:
+            kept.append((k, max(ok)))
+            last = max(ok)
+    if first:
+        nxt = first[1]
+        for k in sorted((x for x in by_line if x < first[0]), reverse=True):
+            ok = [t for t in by_line[k] if t <= nxt]
+            if ok:
+                kept.append((k, min(ok)))
+                nxt = min(ok)
+    return sorted(kept)
+
+
+def read_line(the_plan: dict, i: int, row: dict) -> None:
+    """What the manch keeps of a chhaya line: how it is seen, its shape and, for a rule written on the screen, its
+    quoted words (the plan's ``sutra``; none when the line no longer writes one)."""
+    the_plan.setdefault("dekhna", {})[str(i)] = str(row.get("dekhna") or "")
+    the_plan.setdefault("shape", {})[str(i)] = str(row.get("shape") or "")
+    rule = []
+    if row.get("shape") == "sutra":                     # a rule written on the screen: its quoted words
+        said = re.findall(r'"([^"]{3,80})"', str(row.get("dekhna") or "") + " " + str(row.get("badlaav") or ""))
+        rule = [x for x in said if re.search(r"[−=+×/-]", x)]
+    if rule:
+        the_plan.setdefault("sutra", {})[str(i)] = rule[0]
+    else:
+        (the_plan.get("sutra") or {}).pop(str(i), None)
+
+
+def reread(the_plan: dict, chhaya: dict) -> dict:
+    """The plan with its scene lines read again from a chhaya the planner's fixes corrected (job ph18d: a fix made line 11
+    ask "Aapke hisaab se: ? km/h", but the manch had taken "−80 − 100 = ?" before the fixes were read, and the card gave
+    lines 12-13 away). The worlds stay as ``on_stage`` set them."""
+    import copy
+    out = copy.deepcopy(the_plan)
+    rows = chhaya.get("lines") or []
+    for scene in out.get("scenes") or []:
+        for i in scene["lines"]:
+            if i < len(rows):
+                read_line(out, i, rows[i])
+    return out
+
+
+def elsewhere(scene: dict, rows: list) -> set:
+    """The scene's lines whose picture is not its motion, left in their own world (job ph18c, 2.1c: L28's three boxes and
+    L30's school in the 'Station se chali gaadi' scene left the stage with only cards): a line seen from another world
+    than most of the scene's lines, whose things name none of the scene's movers and nothing the manch draws (its track,
+    field, station, road, bridge, marks, clock, number line, arrows, its fixed things)."""
+    from collections import Counter
+    from .saancha import gati
+    try:
+        model = gati.lao(scene["model"])
+    except Exception:
+        return set()
+    things = model.get("cheezein") or {}
+    def words(text: str) -> set:
+        return set(re.findall(r"[a-z]{3,}", text.lower()))
+    shown = words(" ".join(str((things.get(k) or {}).get("chhota") or "") + " " + k for k in scene.get("cheez") or []))
+    if any(re.search(r"(?i)train|gaadi", str((things.get(k) or {}).get("naam") or "")) for k in scene.get("cheez") or []):
+        shown |= {"train", "gaadi", "rail", "engine", "coach"}                   # never "dabba": a box too
+    shown |= {"patri", "khet", "station", "platform", "sadak", "pul", "nishaan", "ghadi", "number", "teer", "imarat"}
+    shown |= words(" ".join(str(s.get("naam") or "") for s in scene.get("sthir") or []))
+    here = [i for i in scene["lines"] if i < len(rows)]
+    main = Counter(str(rows[i].get("duniya") or "") for i in here).most_common(1)
+    main = main[0][0] if main else ""
+    apart = {i for i in here if str(rows[i].get("duniya") or "") != main and rows[i].get("cheezein")
+             and not words(" ".join(str(x) for x in rows[i].get("cheezein") or [])) & shown}
+    # a line of the same other world next to one that left goes with it, so that world is one shot, not three (2.1c's
+    # L29, the boxes and the clock, between L28's boxes and L30's school)
+    grew = True
+    while grew:
+        grew = False
+        for i in here:
+            world = str(rows[i].get("duniya") or "")
+            if i not in apart and world != main and any(j in apart and str(rows[j].get("duniya") or "") == world
+                                                        for j in (i - 1, i + 1)):
+                apart.add(i)
+                grew = True
+    return apart
 
 
 def on_stage(chhaya: dict, the_plan: dict) -> dict:
@@ -688,16 +816,15 @@ def on_stage(chhaya: dict, the_plan: dict) -> dict:
     seen = the_plan.setdefault("dekha_se", {})          # kept in the plan too: apply reads it after code wrote the shots
     for scene in the_plan.get("scenes") or []:
         world = WORLD + scene["naam"]
+        apart = elsewhere(scene, rows)
+        if apart:
+            the_plan.setdefault("apart", {}).update({str(i): str(rows[i].get("duniya") or "") for i in apart})
         for i in scene["lines"]:
+            if i in apart:                                 # shown in its own world: the manch has nothing of it to show
+                continue
             if i < len(rows):
                 seen[str(i)] = rows[i]["dekha_se"] = str(rows[i].get("duniya") or "")
-                the_plan.setdefault("dekhna", {})[str(i)] = str(rows[i].get("dekhna") or "")
-                the_plan.setdefault("shape", {})[str(i)] = str(rows[i].get("shape") or "")
-                if rows[i].get("shape") == "sutra":            # a rule written on the screen: its quoted words
-                    said = re.findall(r'"([^"]{3,80})"', str(rows[i].get("dekhna") or "") + " " + str(rows[i].get("badlaav") or ""))
-                    rule = [x for x in said if re.search(r"[−=+×/-]", x)]
-                    if rule:
-                        the_plan.setdefault("sutra", {})[str(i)] = rule[0]
+                read_line(the_plan, i, rows[i])
                 rows[i]["duniya"] = world
         if not any(str(d.get("naam")) == world for d in out.get("duniya") or []):
             out.setdefault("duniya", []).append({"naam": world, "scale": "roz", "jagahen": [],
@@ -741,12 +868,15 @@ def _card(fact: dict, unit: str = "") -> str:
     is and its value ("engine pul ke us paar pahunchta hai: 20 s")."""
     from .saancha import gati
     kya = str(fact.get("kya") or "")
-    inside = [x for x in re.findall(r"\(([^()]*[0-9][^()]*)\)", kya) if "=" in x]
+    # working is a sum ("250/9 x 10 = 277.8"); "(x = 0)" only names a place and is not a card (job ph18e's bridge cards
+    # read "x = 0", "x = 400")
+    inside = [x for x in re.findall(r"\(([^()]*[0-9][^()]*)\)", kya)
+              if "=" in x and re.search(r"\d\s*[-−+×x*/÷]\s*\d", x)]
     if inside:
         return inside[-1].strip()[:70]
     plain = re.sub(r"\s*\([^()]*\)", "", kya).strip()
-    if len(plain) > 64:                         # a long name is cut at a word, never the number it is there for
-        plain = plain[:64].rsplit(" ", 1)[0].rstrip(",:;") + " …"
+    if len(plain) > 100:                        # a long name is cut at a word, never the number it is there for
+        plain = plain[:100].rsplit(" ", 1)[0].rstrip(",:;") + " …"
     try:
         value = float(gati.num(fact.get("kitna")))
         # a card that says the way in words says the distance alone: "pul se peeche: 200 m", never "peeche: −200 m"
@@ -757,13 +887,36 @@ def _card(fact: dict, unit: str = "") -> str:
         # and a number its words already say is not said twice ("Aapki train 100 km per ghanta")
         if fact.get("ikai") == "m/s" and (unit == "km/h" or re.search(r"(?i)km per ghanta|km/h|km\s*h\b|har ghante[^.]*\bkm\b", kya)):
             value, fact = value * 3.6, dict(fact, ikai="km/h")
+        # a long way in a km scene in km ("200000 m" is "200 km")
+        if fact.get("ikai") == "m" and abs(value) >= 1000 and (unit == "km/h" or re.search(r"(?i)\bkm\b", kya)):
+            value, fact = value / 1000, dict(fact, ikai="km")
         said = re.findall(r"−?-?\d+(?:\.\d+)?", plain.replace("−", "-"))
         if any(abs(abs(float(x)) - abs(value)) < 0.01 * max(1.0, abs(value)) for x in said):
-            return plain.rstrip(" :;,")
+            return plain.rstrip(" :;,") + _at(fact, plain)
         shown = (f"{value:.2f}".rstrip("0").rstrip(".") or "0").replace("-", "−")
     except (TypeError, ValueError, ZeroDivisionError):
         shown = str(fact.get("kitna") or "")
-    return f"{plain}: {shown} {fact.get('ikai') or ''}".strip()
+    return f"{plain}: {shown} {fact.get('ikai') or ''}".strip() + _at(fact, plain)
+
+
+def _at(fact: dict, plain: str) -> str:
+    """When a card's number is the motion at a moment the stage may not be showing (a position after two hours, while
+    the stage plays seconds: job ph18b, "Delhi station se 200 km aage" over a train at 1.2 km), the card names that
+    moment, unless its words already say a time."""
+    from .saancha import gati
+    ask = fact.get("nikalo") or {}
+    if not ({"x", "v", "chaal"} & set(ask)) or "t" not in ask or isinstance(ask.get("t"), list) or \
+            re.search(r"(?i)\bghant|\bminat|\bminute|\bsecond\b|\bsekand|\bbaad\b|\bpar\b.*\bs\b", plain):
+        return ""
+    try:
+        tt = float(gati.num(ask["t"]))
+    except (TypeError, ValueError, ZeroDivisionError):
+        return ""
+    if tt >= 3600:
+        return f" ({tt / 3600:g} ghante par)"
+    if tt >= 120:
+        return f" ({tt / 60:g} minute par)"
+    return f" (t = {tt:g} s par)" if tt else ""
 
 
 PICTURE_FIELDS = ("pins", "arrows", "moves", "acts", "focus", "sketch", "unsketch", "words", "reacts", "cycles", "grows",
@@ -869,6 +1022,10 @@ def apply(film: dict, the_plan: dict) -> dict:
             or any(re.search(r"(?i)km per ghanta|km/h", str(s.get("roman") or "")) for s in sentences) else "m/s"
         for fact in scene.get("facts") or []:
             here = [i - first_line for i in fact["lines"] if first_line <= i < line_no]
+            # a fact whose words are a note about the script ("script kehti hai …, gati se …") or a wrong guess is a check,
+            # never a card (job ph18c: the note went onto the screen word for word and gave the answer away)
+            if NOTE.search(str(fact.get("kya") or "")):
+                continue
             if here:
                 best = max(here, key=lambda k: len(re.findall(r"\d", str(sentences[k].get("roman") or ""))))
                 same = next((c for c in cards if c["line"] == best), None)
@@ -928,8 +1085,10 @@ def apply(film: dict, the_plan: dict) -> dict:
                     marks.append({"line": k, "kind": "point", "mover": ask["kab"], "t": float(gati.num(fact["kitna"]))})
             except (TypeError, ValueError, KeyError, ZeroDivisionError):
                 continue
-        moments = ([scene["anchor"]] if scene.get("anchor") else []) + list(scene.get("moments") or [])
-        anchors = sorted({(i - first_line, float(gati.num(t))) for i, t in moments if first_line <= i < line_no})
+        moments = [(i - first_line, float(gati.num(t))) for i, t in list(scene.get("moments") or []) if first_line <= i < line_no]
+        first = scene.get("anchor")
+        first = (first[0] - first_line, float(gati.num(first[1]))) if first and first_line <= first[0] < line_no else None
+        anchors = forward(first, moments)
         if anchors:
             scene_form["anchors"] = [{"line": k, "t": t} for k, t in anchors]
             scene_form["anchor"] = scene_form["anchors"][0]
@@ -967,7 +1126,41 @@ def apply(film: dict, the_plan: dict) -> dict:
         spans = [gati.span(model, m["cheez"]) for m in movers]
         length = float(max(b for a, b in spans) - min(a for a, b in spans)) if spans else 0.0
         said = sum(max(2.5, 0.075 * len(str(s.get("roman") or ""))) for s in sentences)
-        if not anchors and length < 0.6 * said:
+        # the last moment the scene's facts speak of: the stage shows the motion up to it, never past it (job ph18c: "3
+        # second mein 4.5 metre" while the clock ran on to 54 s and the car to 15 m/s and 700 m)
+        told = []
+        for fact in scene.get("facts") or []:
+            ask = fact.get("nikalo") or {}
+            try:
+                if isinstance(ask.get("t"), list):
+                    told.append(max(float(gati.num(x)) for x in ask["t"]))
+                elif "t" in ask:
+                    told.append(float(gati.num(ask["t"])) + (float(gati.num(ask["dt"])) / 2 if "dt" in ask else 0.0))
+                elif "kab" in ask:
+                    told.append(float(gati.num(fact.get("kitna"))))
+            except (TypeError, ValueError, ZeroDivisionError):
+                continue
+        start = min(a for a, b in spans) if spans else 0.0
+        upto = max(told) if told else None
+        end_ = float(max(b for a, b in spans)) if spans else 0.0
+        # an anchor that only says the scene starts at the motion's start is no anchor for this
+        loose = not anchors or (len(anchors) == 1 and anchors[0][0] == 0 and abs(anchors[0][1] - start) < 1e-6)
+        short = loose and length < 0.6 * said                 # a short motion replays whole (below), told or not
+        if short:
+            pass
+        elif not loose and upto is not None and upto > start + 1.0 and upto < end_ - 0.5:
+            scene_form["hold"] = round(float(upto), 3)         # anchored: the clock stops at the last told moment
+        elif loose and upto is not None and upto > start + 1.0 and upto < end_ - 0.5:
+            # the voice runs over [start, upto]: a slow motion when the told stretch is short, a time-lapse when long
+            scene_form["fit"] = [round(float(start), 3), round(float(upto), 3)]
+        elif loose and all(m.get("anumaan") for m in movers) and length > 1.5 * said:
+            # a shown-only motion much longer than its lines is shown whole as a time-lapse (2.1c: the local train's
+            # speeding up, steady run and slowing over three lines)
+            scene_form["fit"] = [round(float(start), 3), round(float(max(b for a, b in spans)), 3)]
+        if "fit" in scene_form:                               # the told stretch sets the clock, not the start anchor
+            scene_form.pop("anchors", None)
+            scene_form.pop("anchor", None)
+        if short:
             scene_form["loop"] = True
             # a replaying motion is watched whole from one place: the stretch it covers, with room on both sides
             reach = [float(gati.x(model, m["cheez"], p)) for m in movers for p in gati.span(model, m["cheez"])]
@@ -1010,6 +1203,11 @@ def apply(film: dict, the_plan: dict) -> dict:
             scene_form["cams"] = cams2
             scene_form["views"] = [{"line": 0, "text": "Zameen se", "colour": "#2e7d32"}]
             scene_form["marks"]["number_line"]["step"] = 100
+        if movers and all(m.get("anumaan") for m in movers):
+            # a motion the script shows without numbers has no ruler and no graph either (PH-5; job ph18a's road scene
+            # put a number line and an x-t graph under a bus and a cycle the script gives no numbers for)
+            scene_form["marks"].pop("number_line", None)
+            scene_form["marks"].pop("graph", None)
         for m in movers:
             if float(gati.lambai(model, m["cheez"])) > 300:           # a long thing's two ends are named on it
                 m["tags"] = {"front": "engine" if m.get("coach") else "aage", "tail": "aakhri dibba" if m.get("coach") else "peeche"}
@@ -1024,7 +1222,8 @@ def apply(film: dict, the_plan: dict) -> dict:
             view = ([v for v in scene_form["views"] if v["line"] <= k] or [{"text": ""}])[-1]["text"]
             labels = [m["naam"] if m.get("anumaan") or k < scene_form["numbers_from"] else f"{m['naam']}: " +
                       ("aapke liye 0" if cam["mode"] == "follow" and cam["mover"] == m["id"]
-                       else f"{round((v_of(m['id']) - ref) * 3.6)} km/h") for m in movers]
+                       else (f"{round((v_of(m['id']) - ref) * 3.6)} km/h" if scene_form.get("unit") == "km/h" else
+                             f"{round(v_of(m['id']) - ref, 1):g} m/s".replace("-", "−"))) for m in movers]
             nl = scene_form["marks"].get("number_line") or {}
             signs = (["+ disha"] if any(p <= k for p in nl.get("plus") or []) or k in (nl.get("minus") or []) else []) + \
                 (["− disha"] if k in (nl.get("minus") or []) else [])

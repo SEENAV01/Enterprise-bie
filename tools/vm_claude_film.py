@@ -885,7 +885,10 @@ def code_form(work: Path, shadow: dict, question: dict, passed: dict | None = No
                                      states=drawn.get("states") if isinstance(drawn.get("states"), dict) else {})
     if (work / "manch.json").exists():               # the scenes' shots on the photo-look manch (bie/brain/manch.py)
         from bie.brain import manch
-        film = manch.apply(film, json.loads((work / "manch.json").read_text(encoding="utf-8")))
+        staged = json.loads((work / "manch.json").read_text(encoding="utf-8"))
+        if fixed:                                    # the planner's fixes reach the manch's cards too (job ph18d)
+            staged = manch.reread(staged, shadow)
+        film = manch.apply(film, staged)
         report["manch"] = [s["id"] for s in film["shots"] if (s.get("visual") or {}).get("type") == "manch"]
         report["gaps"] = manch.off_stage_gaps(report.get("gaps"), shadow)   # the manch shows its own lines
     # which of the question's points each shot covers: the script points its lines come from (rule: every point is
