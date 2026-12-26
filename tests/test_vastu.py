@@ -118,6 +118,17 @@ class AWorldOfThings(unittest.TestCase):
             with self.assertRaises(vastu.VastuError):
                 vastu.things({"cheezein": graph + [dict(meter, jod=bad)]})
 
+    def test_thin_strips_come_nearer_the_true_area(self):
+        """"Jitne patle tukde, utna sahi jawab" is true of strips as high as the line at their start, and false of strips
+        as high as its middle, which are exact at once: the card says which it draws."""
+        card = vastu.cards()["naap.kshetra"]
+        def area(n, kahan=0.0):
+            got = vastu.draw(card, {"m": 2, "tak": 5, "tukde": n, "kahan": kahan}, vastu.STAND_IN | {"Y": lambda v: float(v)})
+            return sum((g["at"][4] - g["at"][0]) * g["at"][3] for g in got if g["kind"] == "poly" and "bhara" in g)
+        off = [25 - area(n) for n in (2, 10, 50)]
+        self.assertTrue(off[0] > off[1] > off[2] > 0)
+        self.assertAlmostEqual(area(2, 0.5), 25)
+
     def test_nothing_on_a_scale_runs_past_its_ends(self):
         """Claude's preview of 2.2b, L30: the line zoomed out while the bar was still long, and the bar left the picture."""
         w = vastu.things(LIMIT)

@@ -58,6 +58,13 @@
    "type": "color",
    "default": "gold",
    "kya": "its colour"
+  },
+  "kahan": {
+   "type": "number",
+   "default": 0,
+   "min": 0,
+   "max": 1,
+   "kya": "a strip's height is the line's at its start (0), its middle (0.5) or its end (1); from its start the strips come nearer the true area as they grow thin, from its middle a straight line's strips are exact at once"
   }
  },
  "hisaab": {
@@ -99,7 +106,7 @@
    "op": 0.42,
    "mano": {
     "a": "se + i * h",
-    "v": "y0 + m * (a + h / 2)"
+    "v": "y0 + m * (a + h * kahan)"
    },
    "poly": [
     [
@@ -130,7 +137,7 @@
    "kab": "1 - whole",
    "mano": {
     "a": "se + i * h",
-    "v": "y0 + m * (a + h / 2)"
+    "v": "y0 + m * (a + h * kahan)"
    },
    "poly": [
     [
