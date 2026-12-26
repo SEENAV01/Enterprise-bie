@@ -1538,6 +1538,15 @@ class Writer:
         n = int(row.get("n") or 0)
         s["unsketch"] += [{"id": i, "how": "fade", "on": ""} for i in self.fading]
         keep, zoom = [], None
+        # a mark on a thing this line moves is drawn where the thing goes, not where it leaves (job ph19-k1b, 2.1d line
+        # 21: the arrows stayed on the rail car's old place as it went, and the labels ran into each other)
+        goes = {}
+        for e in row.get("karo") or []:
+            if isinstance(e, dict) and e.get("chale") and karo_point(world, e.get("tak")):
+                goes[norm(e["chale"])] = karo_point(world, e["tak"])
+
+        def here(name):
+            return goes.get(norm(name)) or karo_point(world, name)
         for k, e in enumerate(row.get("karo") or []):
             verb = next((v for v in e if v in KARO_VERBS), "")
             what, sid = e.get(verb), f"karo{n}-{k}"
@@ -1566,9 +1575,10 @@ class Writer:
                                   "do": {"ghoome": "spin", "ruke": "stop", "chamke": "glow"}[verb],
                                   "toward": [], "turns": 0, "rider": "", "with_part": "", "follow": False})
             elif verb == "chamke" and at:
+                at = here(what)
                 s["sketch"].append(sk(sid, "ring", [[at[0], at[1]], [_clip(at[0] + 4), at[1]]], "gold", on))
             elif verb == "likho":
-                where = karo_point(world, e.get("par")) if e.get("par") and norm(e["par"]) != "upar" else []
+                where = here(e.get("par")) if e.get("par") and norm(e["par"]) != "upar" else []
                 if where:
                     s["sketch"].append(sk(sid, "text", [[_clip(where[0]), _clip(where[1] - 7, 4, BAND_TOP)]], "ink", on,
                                           str(what)))
@@ -1580,12 +1590,13 @@ class Writer:
                 s["words"].append({"text": str(what), "do": "show", "on": on, "x": 50, "y": 14, "parts": [], "to": [],
                                    "colour": ""})
             elif verb in ("teer", "naap") and isinstance(what, list) and len(what) == 2:
-                a, b = karo_point(world, what[0]), karo_point(world, what[1])
+                a, b = here(what[0]), here(what[1])
                 if a and b:
                     s["sketch"].append(sk(sid, "arrow" if verb == "teer" else "measure",
                                           [[_clip(a[0]), _clip(a[1], 4, BAND_TOP)], [_clip(b[0]), _clip(b[1], 4, BAND_TOP)]],
                                           "gold", on, str(e.get("likho") or ""), hand=verb == "naap"))
             elif verb == "kaato" and at:
+                at = here(what)
                 s["sketch"].append(sk(sid, "text", [[_clip(at[0]), _clip(at[1] - 2, 4, BAND_TOP)]], "red", on, "✕"))
             elif verb == "formula":
                 where = karo_point(world, e.get("par")) if e.get("par") else []
