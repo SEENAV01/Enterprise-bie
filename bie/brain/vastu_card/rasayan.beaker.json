@@ -1,0 +1,151 @@
+{
+ "schema": "bie.vastu-card/1",
+ "id": "rasayan.beaker",
+ "naam": "Beaker",
+ "kya": "a clear glass beaker on a bench with a liquid in it; its level rises and falls and its colour changes by their own numbers",
+ "shabd": [
+  "beaker",
+  "jar",
+  "solution",
+  "ghol",
+  "liquid",
+  "taral",
+  "paani ka level",
+  "acid",
+  "base"
+ ],
+ "maan": {
+  "bhara": {
+   "type": "number",
+   "default": 0.5,
+   "min": 0,
+   "max": 1,
+   "kya": "how full it is: 0 empty, 1 up to just under its rim"
+  },
+  "rang": {
+   "type": "color",
+   "default": "blue",
+   "kya": "the liquid's colour"
+  },
+  "gehra": {
+   "type": "number",
+   "default": 0.6,
+   "min": 0,
+   "max": 1,
+   "kya": "how deep the colour is: 0 clear as water, 1 deep"
+  },
+  "chaudai": {
+   "type": "number",
+   "default": 100,
+   "min": 20,
+   "max": 100,
+   "kya": "how wide its picture is on the screen, of 100"
+  }
+ },
+ "hisaab": {
+  "s": "chaudai / 100",
+  "rx": "15.35 * s",
+  "yb": "17.2 * s",
+  "rb": "1.95 * s",
+  "ys": "yb - (0.2 + 31.5 * bhara) * s",
+  "rs": "(1.95 - 0.95 * bhara) * s"
+ },
+ "banao": [
+  {
+   "tasveer": "beaker-khaali",
+   "box": [
+    "-50 * s",
+    "-28.125 * s",
+    "100 * s",
+    "56.25 * s"
+   ]
+  },
+  {
+   "kab": "bhara > 0.004",
+   "curve": {
+    "se": 0,
+    "tak": 2,
+    "n": 80,
+    "i": "u",
+    "x": "0 - rx * cos(3.14159 * u)",
+    "y": "(u < 1) * (ys + rs * sin(3.14159 * u)) + (u >= 1) * (yb - rb * sin(3.14159 * u))"
+   },
+   "bhara": 1,
+   "rang": "rang",
+   "op": "0.25 + 0.6 * gehra",
+   "milao": "multiply"
+  },
+  {
+   "kab": "bhara > 0.004",
+   "curve": {
+    "se": 0,
+    "tak": 2,
+    "n": 80,
+    "i": "u",
+    "x": "0 - rx * cos(3.14159 * u)",
+    "y": "ys + rs * sin(3.14159 * u)"
+   },
+   "bhara": 1,
+   "rang": "rang",
+   "op": "0.2 + 0.35 * gehra",
+   "milao": "multiply"
+  },
+  {
+   "kab": "bhara > 0.004",
+   "curve": {
+    "se": 0,
+    "tak": 2,
+    "n": 80,
+    "i": "u",
+    "x": "0 - rx * cos(3.14159 * u)",
+    "y": "ys + rs * sin(3.14159 * u)"
+   },
+   "mota": "0.16 * s",
+   "rang": "white",
+   "op": 0.55,
+   "milao": "screen"
+  }
+ ],
+ "jagah": {
+  "beech": [
+   "0",
+   "(ys + yb) / 2"
+  ],
+  "satah": [
+   "0",
+   "ys"
+  ],
+  "munh": [
+   "0",
+   "-18.3 * s"
+  ],
+  "tala": [
+   "0",
+   "yb"
+  ],
+  "daayein": [
+   "19 * s",
+   "0"
+  ],
+  "baayein": [
+   "-19 * s",
+   "0"
+  ]
+ },
+ "avastha": {
+  "khaali": {
+   "bhara": 0
+  },
+  "aadha": {
+   "bhara": 0.5
+  },
+  "bhara": {
+   "bhara": 0.95
+  }
+ },
+ "nayi_tasveer": [
+  "upar se",
+  "ubalta hua",
+  "tuta hua"
+ ]
+}
