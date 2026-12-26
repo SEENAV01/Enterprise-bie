@@ -535,6 +535,8 @@ def stage(scene: dict, pictures: dict, model: dict | None = None) -> dict:
             **({"anchors": [dict(a) for a in scene["anchors"]]} if scene.get("anchors") else {}),
             **({"loop": True} if scene.get("loop") else {}), **({"unit": scene["unit"]} if scene.get("unit") else {}),
             **({"numbers_from": int(scene["numbers_from"])} if scene.get("numbers_from") is not None else {}),
+            **({"fit": [float(x) for x in scene["fit"]]} if scene.get("fit") else {}),
+            **({"hold": float(scene["hold"])} if scene.get("hold") is not None else {}),
             **({"axis": "y", **up} if scene.get("jagah") in UP else {})}
 
 
@@ -595,6 +597,7 @@ COMMON = {"disha", "mein", "train", "ghanta", "wahi", "kilometre", "metre", "sec
           "wala", "aati", "jaati", "hota", "hoti", "par"}
 WORLD = "Manch: "                    # the chhaya world a scene's lines are moved to, so code's shots follow the scenes
 ON = re.compile(r"(?i)\bchadh|\bchadt|\bchadha|\bchadhe")              # gets on (a bridge)
+NOTE = re.compile(r"(?i)script kehti|gati se\b|galat andaaz|aam galti|\bgalat\b.*\bsoch")       # a fact that is a note
 OFF = re.compile(r"(?i)\butar|us paar|\bpaar pahunch")                      # gets off, reaches the far end
 TAIL = re.compile(r"(?i)aakhri dibb|pichhl\w* (?:sir|dibb)|peeche ka sira|last coach")
 FRONT = re.compile(r"(?i)\bengine\b|aagl\w* sira|aage ka sira")
@@ -898,6 +901,10 @@ def apply(film: dict, the_plan: dict) -> dict:
             or any(re.search(r"(?i)km per ghanta|km/h", str(s.get("roman") or "")) for s in sentences) else "m/s"
         for fact in scene.get("facts") or []:
             here = [i - first_line for i in fact["lines"] if first_line <= i < line_no]
+            # a fact whose words are a note about the script ("script kehti hai …, gati se …") or a wrong guess is a check,
+            # never a card (job ph18c: the note went onto the screen word for word and gave the answer away)
+            if NOTE.search(str(fact.get("kya") or "")):
+                continue
             if here:
                 best = max(here, key=lambda k: len(re.findall(r"\d", str(sentences[k].get("roman") or ""))))
                 same = next((c for c in cards if c["line"] == best), None)
@@ -996,7 +1003,41 @@ def apply(film: dict, the_plan: dict) -> dict:
         spans = [gati.span(model, m["cheez"]) for m in movers]
         length = float(max(b for a, b in spans) - min(a for a, b in spans)) if spans else 0.0
         said = sum(max(2.5, 0.075 * len(str(s.get("roman") or ""))) for s in sentences)
-        if not anchors and length < 0.6 * said:
+        # the last moment the scene's facts speak of: the stage shows the motion up to it, never past it (job ph18c: "3
+        # second mein 4.5 metre" while the clock ran on to 54 s and the car to 15 m/s and 700 m)
+        told = []
+        for fact in scene.get("facts") or []:
+            ask = fact.get("nikalo") or {}
+            try:
+                if isinstance(ask.get("t"), list):
+                    told.append(max(float(gati.num(x)) for x in ask["t"]))
+                elif "t" in ask:
+                    told.append(float(gati.num(ask["t"])) + (float(gati.num(ask["dt"])) / 2 if "dt" in ask else 0.0))
+                elif "kab" in ask:
+                    told.append(float(gati.num(fact.get("kitna"))))
+            except (TypeError, ValueError, ZeroDivisionError):
+                continue
+        start = min(a for a, b in spans) if spans else 0.0
+        upto = max(told) if told else None
+        end_ = float(max(b for a, b in spans)) if spans else 0.0
+        # an anchor that only says the scene starts at the motion's start is no anchor for this
+        loose = not anchors or (len(anchors) == 1 and anchors[0][0] == 0 and abs(anchors[0][1] - start) < 1e-6)
+        short = loose and length < 0.6 * said                 # a short motion replays whole (below), told or not
+        if short:
+            pass
+        elif not loose and upto is not None and upto > start + 1.0 and upto < end_ - 0.5:
+            scene_form["hold"] = round(float(upto), 3)         # anchored: the clock stops at the last told moment
+        elif loose and upto is not None and upto > start + 1.0 and upto < end_ - 0.5:
+            # the voice runs over [start, upto]: a slow motion when the told stretch is short, a time-lapse when long
+            scene_form["fit"] = [round(float(start), 3), round(float(upto), 3)]
+        elif loose and all(m.get("anumaan") for m in movers) and length > 1.5 * said:
+            # a shown-only motion much longer than its lines is shown whole as a time-lapse (2.1c: the local train's
+            # speeding up, steady run and slowing over three lines)
+            scene_form["fit"] = [round(float(start), 3), round(float(max(b for a, b in spans)), 3)]
+        if "fit" in scene_form:                               # the told stretch sets the clock, not the start anchor
+            scene_form.pop("anchors", None)
+            scene_form.pop("anchor", None)
+        if short:
             scene_form["loop"] = True
             # a replaying motion is watched whole from one place: the stretch it covers, with room on both sides
             reach = [float(gati.x(model, m["cheez"], p)) for m in movers for p in gati.span(model, m["cheez"])]
@@ -1058,7 +1099,8 @@ def apply(film: dict, the_plan: dict) -> dict:
             view = ([v for v in scene_form["views"] if v["line"] <= k] or [{"text": ""}])[-1]["text"]
             labels = [m["naam"] if m.get("anumaan") or k < scene_form["numbers_from"] else f"{m['naam']}: " +
                       ("aapke liye 0" if cam["mode"] == "follow" and cam["mover"] == m["id"]
-                       else f"{round((v_of(m['id']) - ref) * 3.6)} km/h") for m in movers]
+                       else (f"{round((v_of(m['id']) - ref) * 3.6)} km/h" if scene_form.get("unit") == "km/h" else
+                             f"{round(v_of(m['id']) - ref, 1):g} m/s".replace("-", "−"))) for m in movers]
             nl = scene_form["marks"].get("number_line") or {}
             signs = (["+ disha"] if any(p <= k for p in nl.get("plus") or []) or k in (nl.get("minus") or []) else []) + \
                 (["− disha"] if k in (nl.get("minus") or []) else [])

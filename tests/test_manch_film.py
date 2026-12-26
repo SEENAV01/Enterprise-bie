@@ -495,6 +495,41 @@ class TaughtByPh16(unittest.TestCase):
         self.assertEqual(manch._card({"kya": "Aapki train 100 km per ghanta", "kitna": "250/9", "ikai": "m/s"}),
                          "Aapki train 100 km per ghanta")                             # its number not said twice
 
+class TaughtByPh18c(unittest.TestCase):
+    """Job ph18c (2.1c from BIE's own model): the clock never runs past the script's last told moment."""
+
+    def scene(self, anchored):
+        from unittest import mock
+        from bie.brain import manch
+        from bie.brain.saancha import gati
+        model = {"schema": "bie.gati/1", "id": "s", "naam": "s", "heading": ["2.1"], "ikai": {"x": "m", "t": "s"},
+                 "cheezein": {"gaadi": {"naam": "Station se chali gaadi", "chhota": "gaadi"}},
+                 "gati": {"gaadi": [{"t": [0, 54], "x0": 0, "v0": 0, "a": 1}]},
+                 "likha": [{"kya": "3 second mein gaadi 4.5 metre", "kitna": "4.5", "ikai": "m", "kahan": "2.1-k5 line 2",
+                            "nikalo": {"x": "gaadi", "t": 3}},
+                           {"kya": "Aam galat andaaza: script kehti hai 3 m", "kitna": "4.5", "ikai": "m",
+                            "kahan": "2.1-k5 line 3", "nikalo": {"x": "gaadi", "t": 3}}],
+                 "drishya": [dict({"naam": "Chali gaadi", "cheez": ["gaadi"], "jagah": "rail2", "kahan": ["2.1-k5 lines 1-4"]},
+                                  **({"t_par": {"kahan": "2.1-k5 line 2", "t": "3"}} if anchored else {}))]}
+        self.assertEqual(gati.jaanch(model), [])
+        says = ["Gaadi station se chalti hai.", "3 second mein woh 4.5 metre jaati hai.", "Kai log 3 metre sochte hain.",
+                "Velocity har second 1 badhti hai."]
+        script = {"parts": [{"points": [{"id": "2.1-k5", "says": says}]}]}
+        question = {"heading": {"section": "2.1"}, "course": "Physics", "teacher_lines": [{"roman": x, "point": "2.1-k5"} for x in says]}
+        with mock.patch.object(gati, "sab", lambda: ["s"]), mock.patch.object(gati, "lao", lambda name: model):
+            plan = manch.plan(question, script, "Physics")
+            plan["dekha_se"] = {}
+            film = {"shots": [{"id": "S1", "place": manch.WORLD + "Chali gaadi", "visual": {"type": "photo"},
+                               "sentences": [{"roman": x} for x in says]}]}
+            return manch.apply(film, plan)["shots"][0]["visual"]["manch"]
+
+    def test_the_voice_runs_over_the_told_stretch_or_the_clock_stops_at_it(self):
+        loose = self.scene(False)
+        self.assertEqual(loose["fit"], [0.0, 3.0])
+        self.assertFalse([c for c in loose["cards"] if "script kehti" in c["text"]])     # a note is never a card
+        anchored = self.scene(True)
+        self.assertEqual(anchored["hold"], 3.0)
+
 class Built(unittest.TestCase):
     def test_the_player_draws_the_stage_and_its_clock_runs(self):
         try:

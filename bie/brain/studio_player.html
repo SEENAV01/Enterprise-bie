@@ -1335,9 +1335,13 @@ function stageBuild(s){const st=s.stage,c=el('canvas','mstage');$('world').appen
   // a scene never starts before its motion does: 2.1d's opposite train stood at "0 km/h" for 4 s before the model's first
   // piece (job ph13d); its first line starts at the model's start and the stretch to the first anchor runs a little faster
   if(A.length&&!st.loop&&A[0][0]>0&&A[0][1]-A[0][0]<MS.span[0]&&A[0][1]>MS.span[0])A.unshift([0,MS.span[0]]);
-  MS.at=v=>{if(!A.length)return (+st.from||0)+v;if(v<=A[0][0])return A[0][1]-(A[0][0]-v);
+  // with no anchor but a told stretch (fit: the script's own moments, or a shown-only motion whole), the voice runs over it
+  const F=!A.length&&Array.isArray(st.fit)&&st.fit.length===2&&MS.voiceEnd>0?st.fit.map(Number):null;
+  const at0=v=>{if(F)return F[0]+Math.max(0,Math.min(1,v/MS.voiceEnd))*(F[1]-F[0]);if(!A.length)return (+st.from||0)+v;if(v<=A[0][0])return A[0][1]-(A[0][0]-v);
     for(let i=1;i<A.length;i++)if(v<=A[i][0])return A[i-1][1]+(v-A[i-1][0])*(A[i][1]-A[i-1][1])/(A[i][0]-A[i-1][0]);
     const L=A[A.length-1];return L[1]+(v-L[0]);};
+  // never past the last moment the scene's facts tell (job ph18c: the clock ran to 54 s past "3 second mein 4.5 metre")
+  MS.at=v=>st.hold!=null?Math.min(+st.hold,at0(v)):at0(v);
   // the motion's own span; a motion much shorter than its shot (2.2's car, 6 s) replays with a short pause, the graph
   // drawing its whole curve faintly
   if(st.loop){const plain=MS.at,L=MS.span[1]-MS.span[0]+1.5;MS.at=v=>{const x=plain(v)-MS.span[0];return MS.span[0]+Math.min(MS.span[1]-MS.span[0],((x%L)+L)%L);};}
