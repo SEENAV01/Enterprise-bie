@@ -1,0 +1,163 @@
+{
+ "schema": "bie.karo/1",
+ "duniya": {
+  "Camera wali sadak": {
+   "tasveer": "",
+   "cheezein": [
+    {"naam": "samay patti", "card": "naap.rekha", "x": 54.1, "y": 71.6,
+     "maan": {"se": 3, "tak": 5, "kadam": 0.5, "chaudai": 33, "ank": 1}},
+    {"naam": "Pehli click", "card": "naap.bindu", "par": "samay patti", "maan": {"maan": 3, "ank": 0, "bada": 0.7}},
+    {"naam": "Doosri click", "card": "naap.bindu", "par": "samay patti", "maan": {"ank": 0, "bada": 0.7},
+     "jod": {"maan": "8 - {Pehli click.maan}"}},
+    {"naam": "Velocity teer", "card": "naap.teer", "x": 48.5, "y": 46.5,
+     "maan": {"maan": 3.84, "per": 3.8, "disha": 0, "naam": "v", "ikai": "m/s", "rang": "cyan", "dikhe": 0}},
+    {"naam": "Average ka number", "card": "naap.bhaag", "x": 80, "y": 42,
+     "maan": {"size": 0.6, "rang": "gold", "dikhe": 0},
+     "jod": {"upar": "0.08 * (pow({Doosri click.maan}, 3) - pow({Pehli click.maan}, 3))",
+             "neeche": "{Doosri click.maan} - {Pehli click.maan}"}}
+   ]
+  },
+  "Zeno ka Yunan": {
+   "tasveer": "",
+   "cheezein": [
+    {"naam": "Zeno", "card": "naap.dabba", "x": 28, "y": 13,
+     "maan": {"naam": "Zeno", "neeche": "lagbhag 2500 saal pehle", "chaudai": 27, "unchai": 10, "rang": "gold", "dikhe": 0}}
+   ]
+  },
+  "Zeno ka teer": {
+   "tasveer": "",
+   "cheezein": [
+    {"naam": "Velocity teer", "card": "naap.teer", "x": 38, "y": 47,
+     "maan": {"maan": 10, "per": 1.6, "disha": 0, "naam": "v ≠ 0", "ank": 0, "rang": "cyan", "dikhe": 0}}
+   ]
+  },
+  "Newton aur Leibniz": {
+   "tasveer": "",
+   "cheezein": [
+    {"naam": "Calculus", "card": "naap.dabba", "x": 50, "y": 32,
+     "maan": {"naam": "Calculus", "neeche": "lagbhag 350 saal pehle", "chaudai": 24, "unchai": 10, "rang": "gold", "dikhe": 0}},
+    {"naam": "Newton", "card": "naap.dabba", "x": 39, "y": 10,
+     "maan": {"naam": "Newton", "neeche": "England", "chaudai": 13, "unchai": 8, "rang": "gold", "dikhe": 0}},
+    {"naam": "Leibniz", "card": "naap.dabba", "x": 60, "y": 10,
+     "maan": {"naam": "Leibniz", "neeche": "Germany", "chaudai": 12.5, "unchai": 8, "rang": "gold", "dikhe": 0}}
+   ]
+  },
+  "Limit ki patti": {
+   "tasveer": "neela",
+   "cheezein": [
+    {"naam": "number line", "card": "naap.rekha", "x": 50, "y": 36,
+     "maan": {"se": 3.8, "tak": 3.95, "kadam": 0.01, "naam": "Δx/Δt (m/s)"}},
+    {"naam": "Limit ka nishaan", "card": "naap.nishan", "par": "number line",
+     "maan": {"maan": 3.84, "naam": "limit", "lamba": 8, "dikhe": 0}},
+    {"naam": "samay ki line", "card": "naap.rekha", "x": 50, "y": 72,
+     "maan": {"se": 0, "tak": 2.5, "kadam": 0.5, "naam": "samay (s)"}},
+    {"naam": "Δt patti", "card": "naap.patti", "par": "samay ki line",
+     "maan": {"shuru": 0, "lambai": 2, "naam": "Δt", "ikai": "s"}},
+    {"naam": "Ratio ka bindu", "card": "naap.bindu", "par": "number line", "maan": {"dikhe": 0, "ank_neeche": 1},
+     "jod": {"maan": "3.84 + 0.02 * pow({Δt patti.lambai}, 2)"}},
+    {"naam": "galat hisaab", "card": "naap.dabba", "x": 14, "y": 50,
+     "maan": {"naam": "Δt = 0", "chaudai": 12, "unchai": 8, "rang": "red", "dikhe": 0}}
+   ]
+  }
+ },
+ "lines": {
+  "1": [
+   {"chamke": "Camera", "shabd": "tarkeeb"}
+  ],
+  "14": [
+   {"chamke": "Purani soch", "shabd": "sochte"},
+   {"badlo": "Pehli click", "maan": {"maan": 4}, "shabd": "zero"},
+   {"likho": "Δt = 0", "par": "samay patti: 4", "shabd": "zero", "rahe": true}
+  ],
+  "15": [
+   {"likho": "Δx = 0", "par": "Gaadi", "shabd": "Δx"},
+   {"formula": "\\frac{0}{0} = ?", "par": "Purani soch", "shabd": "0/0"},
+   {"kaato": "Purani soch", "shabd": "nahi"},
+   {"badlo": "Pehli click", "maan": {"maan": 3}, "shabd": "nahi"}
+  ],
+  "16": [
+   {"badlo": "Zeno", "maan": {"dikhe": 1}, "shabd": "dhai"},
+   {"badlo": "Zeno", "maan": {"roshan": 1}, "shabd": "Zeno"}
+  ],
+  "17": [
+   {"likho": "har pal ek hi jagah", "par": "Zeno ka teer", "shabd": "pal"},
+   {"chamke": "Zeno ka teer", "shabd": "tika"}
+  ],
+  "18": [
+   {"chale": "Zeno ka teer", "tak": "nishana", "shabd": "chalta"},
+   {"bada": "CALCULUS", "shabd": "calculus"}
+  ],
+  "19": [
+   {"badlo": "Calculus", "maan": {"dikhe": 1}, "shabd": "Calculus"},
+   {"badlo": "Newton", "maan": {"dikhe": 1}, "shabd": "Newton"},
+   {"badlo": "Leibniz", "maan": {"dikhe": 1}, "shabd": "Leibniz"},
+   {"teer": ["Newton: neeche", "Calculus: upar"], "shabd": "banaya"},
+   {"teer": ["Leibniz: neeche", "Calculus: upar"], "shabd": "banaya"}
+  ],
+  "20": [
+   {"badlo": "galat hisaab", "maan": {"dikhe": 1}, "shabd": "zero"},
+   {"kaato": "galat hisaab", "shabd": "mat"},
+   {"badlo": "Δt patti", "maan": {"lambai": 0.01}, "shabd": "bas"}
+  ],
+  "21": [
+   {"badlo": "galat hisaab", "maan": {"dikhe": 0}, "shabd": "Phir"},
+   {"badlo": "Δt patti", "maan": {"lambai": 2}, "shabd": "Phir"},
+   {"badlo": "Ratio ka bindu", "maan": {"dikhe": 1}, "shabd": "maan"},
+   {"badlo": "Δt patti", "maan": {"lambai": 0.5}, "shabd": "pahunchta"}
+  ],
+  "22": [
+   {"chamke": "Camera", "shabd": "camera"},
+   {"badlo": "Pehli click", "maan": {"maan": 3.9}, "shabd": "gap"},
+   {"likho": "Δt = 0.2 s, kabhi zero nahi", "par": "samay patti: 4", "shabd": "kabhi"}
+  ],
+  "23": [
+   {"chamke": "Ratio ka bindu", "shabd": "ratio"},
+   {"badlo": "Limit ka nishaan", "maan": {"dikhe": 1}, "shabd": "limit"},
+   {"bada": "LIMIT", "shabd": "limit"}
+  ],
+  "24": [
+   {"badlo": "number line", "maan": {"se": 3.839, "tak": 3.849, "kadam": 0.001}, "shabd": "Limit"},
+   {"chamke": "Limit ka nishaan", "shabd": "paas"},
+   {"badlo": "Δt patti", "maan": {"lambai": 0.2}, "shabd": "lagaataar"}
+  ],
+  "25": [
+   {"badlo": "Ratio ka bindu", "maan": {"dikhe": 0}, "shabd": "Aur"},
+   {"badlo": "Δt patti", "maan": {"lambai": 0.01}, "shabd": "zero"},
+   {"badlo": "samay ki line", "maan": {"tak": 0.025, "kadam": 0.005}, "shabd": "utna"}
+  ],
+  "26": [
+   {"bada": "INFINITESIMALLY SMALL", "shabd": "infinitesimally"},
+   {"badlo": "Δt patti", "maan": {"lambai": 0.0001}, "shabd": "small"},
+   {"likho": "infinitesimal = behisaab chhota", "par": "Δt patti", "shabd": "behisaab"}
+  ],
+  "27": [
+   {"badlo": "Pehli click", "maan": {"maan": 3}, "shabd": "Ab"},
+   {"badlo": "Velocity teer", "maan": {"dikhe": 1}, "shabd": "velocity"},
+   {"badlo": "Average ka number", "maan": {"dikhe": 1}, "shabd": "aaspaas"},
+   {"badlo": "Pehli click", "maan": {"maan": 3.9}, "shabd": "aaspaas"}
+  ],
+  "28": [
+   {"chamke": "Limit ka nishaan", "shabd": "limit"},
+   {"formula": "v = \\lim_{\\Delta t \\to 0} \\frac{\\Delta x}{\\Delta t}", "shabd": "Δt"},
+   {"chamke": "Δt patti", "shabd": "small"}
+  ],
+  "29": [
+   {"badlo": "galat hisaab", "maan": {"naam": "0/0", "dikhe": 1}, "shabd": "0/0"},
+   {"chamke": "Δt patti", "shabd": "kabhi"},
+   {"kaato": "galat hisaab", "shabd": "nahi"}
+  ],
+  "30": [
+   {"badlo": "galat hisaab", "maan": {"dikhe": 0}, "shabd": "Har"},
+   {"badlo": "samay ki line", "maan": {"tak": 2.5, "kadam": 0.5}, "shabd": "Har"},
+   {"badlo": "Δt patti", "maan": {"lambai": 0.5}, "shabd": "Har"},
+   {"badlo": "Ratio ka bindu", "maan": {"dikhe": 1}, "shabd": "lete"},
+   {"badlo": "Δt patti", "maan": {"lambai": 0.2}, "shabd": "dekhte"},
+   {"chamke": "Limit ka nishaan", "shabd": "kahan"}
+  ],
+  "31": [
+   {"chamke": "Zeno ka teer", "shabd": "khisakta"},
+   {"badlo": "Velocity teer", "maan": {"dikhe": 1}, "shabd": "velocity"},
+   {"chamke": "Velocity teer: sira", "shabd": "zero"}
+  ]
+ }
+}
