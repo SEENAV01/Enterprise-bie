@@ -529,7 +529,53 @@ def off_the_model(now: dict, model: dict | None) -> list:
         poly = [float(thing["maan"][k]) for k in names] if names and model else []
         if poly and any(poly[2:]) and not gati.hai(model, poly):
             out.append(f"{naam}: {gati._likho([gati.num(repr(c)) for c in poly])} is no motion of the heading's model")
+        for row in (thing["card"].get("sach") or {}).get("secant") or []:
+            said = secant_row(str(thing["maan"].get("naam") or ""), str(thing["maan"].get(row) or ""), model)
+            if said:
+                out.append(f"{naam}, {row}: {said}")
     return out
+
+
+# the columns of a limit table (the book's Table 2.1), read from its head row
+SECANT_COLUMNS = (("r", r"^(?:Δx\s*/\s*Δt|average|ausat)"), ("dt", r"^Δt\b"), ("dx", r"^Δx\b"), ("x1", r"^x\s*\(\s*t(?:₁|1)\s*\)"),
+                  ("x2", r"^x\s*\(\s*t(?:₂|2)\s*\)"), ("t1", r"^t(?:₁|1)"), ("t2", r"^t(?:₂|2)"))
+
+
+def secant_row(head: str, row: str, model: dict | None) -> str:
+    """What is wrong in a filled row of a limit table: each number worked out again from the others and from the heading's
+    own motion, to the places it is written with; "" when it is right, or the table is another kind."""
+    from .saancha import gati
+    at = {}
+    for i, name in enumerate(x.strip() for x in head.split("|")):
+        key = next((k for k, how in SECANT_COLUMNS if re.match(how, name, re.I)), "")
+        if key and key not in at.values():
+            at[i] = key
+    if not {"dt", "r"} & set(at.values()) or not {"t1", "x1"} & set(at.values()):
+        return ""
+    got, places = {}, {}
+    for i, box in enumerate(x.strip() for x in row.split("|")):
+        m = re.fullmatch(r"[-−]?\d+(?:\.(\d+))?", box)
+        if m and i in at:
+            got[at[i]], places[at[i]] = float(box.replace("−", "-")), len(m.group(1) or "")
+    def off(key, want):
+        return key in got and abs(got[key] - want) > 0.51 * 10 ** -places[key]
+    if {"t1", "t2", "dt"} <= set(got) and off("dt", got["t2"] - got["t1"]):
+        return f"Δt is {got['dt']:g}, t₂ − t₁ is {got['t2'] - got['t1']:g}"
+    movers = [c for c in (model or {}).get("gati") or {}]
+    wrong = []
+    for c in movers:                                     # right for one of the heading's motions is right
+        try:
+            if not {"t1", "t2"} <= set(got):
+                return ""
+            x1, x2 = (float(gati.x(model, c, gati.num(repr(got[k])))) for k in ("t1", "t2"))
+        except (TypeError, ValueError, KeyError, ZeroDivisionError):
+            continue
+        want = {"x1": x1, "x2": x2, "dx": x2 - x1, "r": (x2 - x1) / ((got["t2"] - got["t1"]) or 1e-9)}
+        bad = [f"{k} is {got[k]:g}, the model gives {v:.6g}" for k, v in want.items() if off(k, v)]
+        if not bad:
+            return ""
+        wrong.append(bad[0])
+    return min(wrong, key=len) if wrong else ""
 
 
 def measuring(chhaya: dict) -> list:
@@ -592,6 +638,8 @@ def karo_problems(karo: dict, maps: dict, chhaya: dict, lines: list, only: list 
                     vastu.change(standing, what, new, state)
                 except vastu.VastuError as exc:
                     out.append(f"line {n}, karo {k + 1}: {exc}")
+        if standing and any(isinstance(e, dict) and e.get("badlo") for e in entries):
+            out += [f"line {n}: {x}" for x in off_the_model(standing, motions(chhaya)) if f": {x}" not in " ".join(out)]
         if standing:
             out += [f"line {n}: {x} leaves the picture" for x in vastu.outside(standing)]
             out += [f"line {n}: {a} and {b} stand on each other (move one, or its ank_neeche or ank)"

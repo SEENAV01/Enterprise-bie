@@ -386,6 +386,27 @@ class InTheFixedForm(unittest.TestCase):
         self.assertEqual(vastu.words("{x|~4} s", {"x": 0.00003}), "0.00003 s")
         self.assertEqual(vastu.words("{x|~4} s", {"x": 0.0}), "0 s")
 
+    def test_a_table_fills_by_its_rows_and_a_wrong_number_is_named(self):
+        """69 lines of Chapter 2 stand in a table or a list; 2.2e's 24 (job ph19e) had numbers printed over each other."""
+        from bie.brain import chhaya_film
+        head = "Δt (s) | t₁ (s) | t₂ (s) | x(t₁) (m) | x(t₂) (m) | Δx (m) | Δx/Δt (m/s)"
+        table = {"naam": "Table 2.1", "card": "naap.talika", "x": 50, "y": 42,
+                 "maan": {"khaane": 7, "panktiyan": 5, "chaudai": 92, "naam": head, "p1": "2.0", "p2": "1.0"}}
+        w = vastu.things({"cheezein": [table]})
+        said = lambda: [q["text"] for q in vastu.draw(w["Table 2.1"]["card"], w["Table 2.1"]["maan"]) if q["kind"] == "text"]
+        self.assertEqual(said(), [x.strip() for x in head.split("|")] + ["2.0", "1.0"])                # an empty box draws nothing
+        vastu.change(w, "Table 2.1", {"p1": "2.0|3.0|5.0|2.16|10.0|7.84|3.92", "roshan_p": 1, "roshan_k": 7})
+        self.assertIn("3.92", said())
+        self.assertEqual((vastu.outside(w), vastu.crowded(w)), ([], []))
+        model = chhaya_film.motions({"heading": "2.2"})
+        self.assertEqual(chhaya_film.off_the_model(w, model), [])
+        for row in ("0.5|3.75|4.25|4.21875|6.14125|1.9225|3.845", "0.1|3.95|4.05|4.93039|5.31441|0.38402|3.8402",
+                    "0.01|3.995|4.005|5.100824|5.139224|0.0384|3.8400", "0.5|3.75|4.25"):                 # as the book prints them
+            self.assertEqual(chhaya_film.secant_row(head, row, model), "", row)
+        self.assertIn("the model gives", chhaya_film.secant_row(head, "1.0|3.5|4.5|3.43|7.29|3.86|3.68", model))
+        self.assertIn("Δt is", chhaya_film.secant_row(head, "1.0|3.5|5.5", model))
+        self.assertEqual(chhaya_film.secant_row("Cheez | Kitna", "Sui | 40", model), "")                 # another kind of table
+
     def test_a_fresh_films_measuring_worlds_are_asked_from_the_cards_alone(self):
         """54 % of Physics Chapter 2's lines stand in worlds that only measure: no picture, no place step, for them."""
         from bie.brain import chhaya_film

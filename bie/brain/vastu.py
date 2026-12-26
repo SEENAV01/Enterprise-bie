@@ -189,9 +189,15 @@ HOLE = re.compile(r"\{([^{}|]+)(?:\|(~?)(\d))?\}")
 
 
 def words(template: str, env: dict) -> str:
-    """A text with its holes filled: "{naam}" a word, "{maan|2}" two decimals, "{maan|~3}" at most three."""
+    """A text with its holes filled: "{naam}" a word, "{maan|2}" two decimals, "{maan|~3}" at most three, "{p1#i}" the
+    i-th piece (from 0) of a word whose pieces stand between bars ("2.0 | 3.0 | 5.0": a table's row)."""
     def fill(m):
         name = m.group(1).strip()
+        if "#" in name:
+            word, at = name.split("#", 1)
+            pieces = str(env.get(word.strip(), "")).split("|")
+            i = int(value(at, env))
+            return pieces[i].strip() if 0 <= i < len(pieces) else ""
         if isinstance(env.get(name), str):
             return env[name]
         got, places = value(name, env), int(m.group(3) or 0)

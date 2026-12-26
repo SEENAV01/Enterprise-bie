@@ -1,0 +1,413 @@
+{
+ "schema": "bie.vastu-card/1",
+ "id": "naap.talika",
+ "naam": "Table",
+ "kya": "a table whose boxes fill one by one as the voice says them, a row or a column lit; for the book's tables, workings and lists of numbers",
+ "shabd": [
+  "table",
+  "talika",
+  "row",
+  "column",
+  "list",
+  "suchi"
+ ],
+ "maan": {
+  "khaane": {
+   "type": "number",
+   "default": 4,
+   "min": 1,
+   "max": 8,
+   "kya": "how many columns"
+  },
+  "panktiyan": {
+   "type": "number",
+   "default": 3,
+   "min": 1,
+   "max": 8,
+   "kya": "how many rows (without the head row)"
+  },
+  "chaudai": {
+   "type": "number",
+   "default": 80,
+   "min": 20,
+   "max": 94,
+   "kya": "its width"
+  },
+  "unchai": {
+   "type": "number",
+   "default": 4.6,
+   "min": 3,
+   "max": 8,
+   "kya": "a row's height"
+  },
+  "aks": {
+   "type": "number",
+   "default": 2.1,
+   "min": 1.4,
+   "max": 3.4,
+   "kya": "the size of its words"
+  },
+  "naam": {
+   "type": "text",
+   "default": "",
+   "max": 160,
+   "kya": "the head row, its columns between bars: \"Δt (s) | t₁ (s) | t₂ (s)\"; a column not named yet is left empty"
+  },
+  "p1": {
+   "type": "text",
+   "default": "",
+   "max": 160,
+   "kya": "row 1, its boxes between bars in the columns' order; a box not filled yet is left empty, and filled by a later badlo with the whole row"
+  },
+  "p2": {
+   "type": "text",
+   "default": "",
+   "max": 160,
+   "kya": "row 2, its boxes between bars in the columns' order; a box not filled yet is left empty, and filled by a later badlo with the whole row"
+  },
+  "p3": {
+   "type": "text",
+   "default": "",
+   "max": 160,
+   "kya": "row 3, its boxes between bars in the columns' order; a box not filled yet is left empty, and filled by a later badlo with the whole row"
+  },
+  "p4": {
+   "type": "text",
+   "default": "",
+   "max": 160,
+   "kya": "row 4, its boxes between bars in the columns' order; a box not filled yet is left empty, and filled by a later badlo with the whole row"
+  },
+  "p5": {
+   "type": "text",
+   "default": "",
+   "max": 160,
+   "kya": "row 5, its boxes between bars in the columns' order; a box not filled yet is left empty, and filled by a later badlo with the whole row"
+  },
+  "p6": {
+   "type": "text",
+   "default": "",
+   "max": 160,
+   "kya": "row 6, its boxes between bars in the columns' order; a box not filled yet is left empty, and filled by a later badlo with the whole row"
+  },
+  "p7": {
+   "type": "text",
+   "default": "",
+   "max": 160,
+   "kya": "row 7, its boxes between bars in the columns' order; a box not filled yet is left empty, and filled by a later badlo with the whole row"
+  },
+  "p8": {
+   "type": "text",
+   "default": "",
+   "max": 160,
+   "kya": "row 8, its boxes between bars in the columns' order; a box not filled yet is left empty, and filled by a later badlo with the whole row"
+  },
+  "roshan_p": {
+   "type": "number",
+   "default": 0,
+   "min": 0,
+   "max": 8,
+   "kya": "the row that is lit (0 none); it glides to the next one"
+  },
+  "roshan_k": {
+   "type": "number",
+   "default": 0,
+   "min": 0,
+   "max": 8,
+   "kya": "the column that is lit (0 none); it glides to the next one"
+  },
+  "rang": {
+   "type": "color",
+   "default": "gold",
+   "kya": "the light's colour"
+  }
+ },
+ "hisaab": {
+  "kw": "chaudai / khaane",
+  "hh": "unchai * 1.15",
+  "high": "hh + panktiyan * unchai",
+  "x0": "-chaudai / 2",
+  "y0": "-high / 2",
+  "on_p": "clamp(roshan_p, 0, 1) * (roshan_p <= panktiyan)",
+  "on_k": "clamp(roshan_k, 0, 1) * (roshan_k <= khaane)",
+  "rx": "x0 + (max(roshan_k, 1) - 1) * kw",
+  "ry": "y0 + hh + (max(roshan_p, 1) - 1) * unchai"
+ },
+ "banao": [
+  {
+   "rect": [
+    "x0",
+    "y0",
+    "chaudai",
+    "high"
+   ],
+   "gol": 0.9,
+   "bhara": 1,
+   "rang": "#0b2030",
+   "op": 0.82
+  },
+  {
+   "rect": [
+    "x0",
+    "y0",
+    "chaudai",
+    "hh"
+   ],
+   "gol": 0.9,
+   "bhara": 1,
+   "rang": "#1d4d6e",
+   "op": 0.95
+  },
+  {
+   "kab": "on_p > 0",
+   "rect": [
+    "x0",
+    "ry",
+    "chaudai",
+    "unchai"
+   ],
+   "bhara": 1,
+   "rang": "rang",
+   "op": "0.24 * on_p"
+  },
+  {
+   "kab": "on_k > 0",
+   "rect": [
+    "rx",
+    "y0",
+    "kw",
+    "high"
+   ],
+   "bhara": 1,
+   "rang": "rang",
+   "op": "0.2 * on_k"
+  },
+  {
+   "dohrao": {
+    "i": "j",
+    "n": "panktiyan"
+   },
+   "line": [
+    "x0",
+    "y0 + hh + j * unchai",
+    "x0 + chaudai",
+    "y0 + hh + j * unchai"
+   ],
+   "mota": 0.12,
+   "rang": "white",
+   "op": 0.35
+  },
+  {
+   "dohrao": {
+    "i": "j",
+    "n": "khaane - 1"
+   },
+   "line": [
+    "x0 + (j + 1) * kw",
+    "y0",
+    "x0 + (j + 1) * kw",
+    "y0 + high"
+   ],
+   "mota": 0.12,
+   "rang": "white",
+   "op": 0.35
+  },
+  {
+   "rect": [
+    "x0",
+    "y0",
+    "chaudai",
+    "high"
+   ],
+   "gol": 0.9,
+   "mota": 0.25,
+   "rang": "white",
+   "op": 0.8
+  },
+  {
+   "dohrao": {
+    "i": "k",
+    "n": "khaane"
+   },
+   "text": "{naam#k}",
+   "at": [
+    "x0 + (k + 0.5) * kw",
+    "y0 + hh / 2 + aks * 0.33"
+   ],
+   "size": "min(aks, kw / 7)",
+   "rang": "gold"
+  },
+  {
+   "kab": "panktiyan >= 1",
+   "dohrao": {
+    "i": "k",
+    "n": "khaane"
+   },
+   "text": "{p1#k}",
+   "at": [
+    "x0 + (k + 0.5) * kw",
+    "y0 + hh + 0.5 * unchai + aks * 0.35"
+   ],
+   "size": "min(aks, kw / 4.9)",
+   "rang": "white"
+  },
+  {
+   "kab": "panktiyan >= 2",
+   "dohrao": {
+    "i": "k",
+    "n": "khaane"
+   },
+   "text": "{p2#k}",
+   "at": [
+    "x0 + (k + 0.5) * kw",
+    "y0 + hh + 1.5 * unchai + aks * 0.35"
+   ],
+   "size": "min(aks, kw / 4.9)",
+   "rang": "white"
+  },
+  {
+   "kab": "panktiyan >= 3",
+   "dohrao": {
+    "i": "k",
+    "n": "khaane"
+   },
+   "text": "{p3#k}",
+   "at": [
+    "x0 + (k + 0.5) * kw",
+    "y0 + hh + 2.5 * unchai + aks * 0.35"
+   ],
+   "size": "min(aks, kw / 4.9)",
+   "rang": "white"
+  },
+  {
+   "kab": "panktiyan >= 4",
+   "dohrao": {
+    "i": "k",
+    "n": "khaane"
+   },
+   "text": "{p4#k}",
+   "at": [
+    "x0 + (k + 0.5) * kw",
+    "y0 + hh + 3.5 * unchai + aks * 0.35"
+   ],
+   "size": "min(aks, kw / 4.9)",
+   "rang": "white"
+  },
+  {
+   "kab": "panktiyan >= 5",
+   "dohrao": {
+    "i": "k",
+    "n": "khaane"
+   },
+   "text": "{p5#k}",
+   "at": [
+    "x0 + (k + 0.5) * kw",
+    "y0 + hh + 4.5 * unchai + aks * 0.35"
+   ],
+   "size": "min(aks, kw / 4.9)",
+   "rang": "white"
+  },
+  {
+   "kab": "panktiyan >= 6",
+   "dohrao": {
+    "i": "k",
+    "n": "khaane"
+   },
+   "text": "{p6#k}",
+   "at": [
+    "x0 + (k + 0.5) * kw",
+    "y0 + hh + 5.5 * unchai + aks * 0.35"
+   ],
+   "size": "min(aks, kw / 4.9)",
+   "rang": "white"
+  },
+  {
+   "kab": "panktiyan >= 7",
+   "dohrao": {
+    "i": "k",
+    "n": "khaane"
+   },
+   "text": "{p7#k}",
+   "at": [
+    "x0 + (k + 0.5) * kw",
+    "y0 + hh + 6.5 * unchai + aks * 0.35"
+   ],
+   "size": "min(aks, kw / 4.9)",
+   "rang": "white"
+  },
+  {
+   "kab": "panktiyan >= 8",
+   "dohrao": {
+    "i": "k",
+    "n": "khaane"
+   },
+   "text": "{p8#k}",
+   "at": [
+    "x0 + (k + 0.5) * kw",
+    "y0 + hh + 7.5 * unchai + aks * 0.35"
+   ],
+   "size": "min(aks, kw / 4.9)",
+   "rang": "white"
+  },
+  {
+   "kab": "on_p * on_k > 0",
+   "rect": [
+    "rx",
+    "ry",
+    "kw",
+    "unchai"
+   ],
+   "gol": 0.4,
+   "mota": 0.35,
+   "rang": "rang",
+   "chamak": 1
+  }
+ ],
+ "jagah": {
+  "beech": [
+   "0",
+   "0"
+  ],
+  "upar": [
+   "0",
+   "y0"
+  ],
+  "neeche": [
+   "0",
+   "y0 + high"
+  ],
+  "roshan khaana": [
+   "rx + kw / 2",
+   "ry + unchai / 2"
+  ],
+  "aakhri khaana": [
+   "x0 + chaudai - kw / 2",
+   "ry + unchai / 2"
+  ],
+  "daayein": [
+   "x0 + chaudai",
+   "0"
+  ],
+  "baayein": [
+   "x0",
+   "0"
+  ]
+ },
+ "avastha": {
+  "koi roshan nahi": {
+   "roshan_p": 0,
+   "roshan_k": 0
+  }
+ },
+ "sach": {
+  "secant": [
+   "p1",
+   "p2",
+   "p3",
+   "p4",
+   "p5",
+   "p6",
+   "p7",
+   "p8"
+  ]
+ }
+}

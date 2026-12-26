@@ -1676,7 +1676,7 @@ function thRead(src){const T=[];TOK.lastIndex=0;const s=String(src).trimEnd();wh
       if(k.o==='('){const a=cmp();i++;return a;}throw new Error(s+': '+k.o);};
   return cmp();}
 function thNum(x,e){if(typeof x==='number')return x;if(typeof x==='boolean')return +x;let f=TEX.get(x);if(!f){f=thRead(x);TEX.set(x,f);}return f(e);}
-function thWords(q,e){return String(q).replace(/\{([^{}|]+)(?:\|(~?)(\d))?\}/g,(m,n,z,d)=>{n=n.trim();if(typeof e[n]==='string')return e[n];const g=thNum(n,e);let s=d!=null?Math.abs(g).toFixed(+d):String(+Math.abs(g).toPrecision(6));
+function thWords(q,e){return String(q).replace(/\{([^{}|]+)(?:\|(~?)(\d))?\}/g,(m,n,z,d)=>{n=n.trim();if(n.includes('#')){const [w,at]=n.split('#'),i=Math.trunc(thNum(at,e)),P=String(e[w.trim()]==null?'':e[w.trim()]).split('|');return P[i]!=null?P[i].trim():'';}if(typeof e[n]==='string')return e[n];const g=thNum(n,e);let s=d!=null?Math.abs(g).toFixed(+d):String(+Math.abs(g).toPrecision(6));
   if(z&&+s===0&&Math.abs(g)>1e-9&&Math.abs(g)<1)s=Math.abs(g).toFixed(Math.ceil(-Math.log10(Math.abs(g))));
   if(z&&s.includes('.'))s=s.replace(/0+$/,'').replace(/\.$/,'');return(g<0&&+s?'\u2212':'')+s;});}
 const THC={white:'#f5f2ea',ink:'#17181c',gold:'#f2c75c',green:'#5fd35a',blue:'#5fb8e6',red:'#ff6a55',purple:'#b48be6',cyan:'#4fd6d2',grey:'#aab6bf'},THS=['line','rect','circle','poly','curve','text','tasveer','khulna'];
