@@ -532,6 +532,16 @@ class TaughtByPh18c(unittest.TestCase):
         anchored = self.scene(True)
         self.assertEqual(anchored["hold"], 3.0)
 
+    def test_a_motion_that_goes_on_as_told_is_never_held(self):
+        # job ph19-k1b (2.1d): a hold at the anchor's own 60 s froze both trains for 8 lines
+        from bie.brain import manch
+        from bie.brain.saancha import gati
+        model = {"gati": {"t": [{"t": [0, 3600], "x0": 0, "v0": "250/9", "a": 0}],
+                          "c": [{"t": [0, 10], "x0": 0, "v0": 0, "a": 1}]}, "cheezein": {"t": {}, "c": {}}}
+        self.assertTrue(manch.uniform_after(model, ["t"], 60))
+        self.assertFalse(manch.uniform_after(model, ["c"], 3))
+        self.assertFalse(manch.uniform_after(model, ["t", "c"], 3))
+
     def test_a_line_of_boxes_or_a_school_stays_in_its_own_world(self):
         from unittest import mock
         from bie.brain import manch

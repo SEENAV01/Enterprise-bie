@@ -766,6 +766,21 @@ def said_marks(sentences: list, mover: str, span, have: list) -> list:
     return out
 
 
+def uniform_after(model: dict, cheezein: list, t0: float) -> bool:
+    """True when every mover goes on after ``t0`` at the velocity it has there: the clock running on shows nothing the
+    script did not say."""
+    from .saancha import gati
+    for c in cheezein:
+        try:
+            a, b = (float(x) for x in gati.span(model, c))
+            v0 = float(gati.v(model, c, t0))
+            if any(abs(float(gati.v(model, c, t0 + (b - t0) * i / 12)) - v0) > 1e-6 for i in range(1, 13) if t0 < b):
+                return False
+        except (TypeError, ValueError, KeyError):
+            return False
+    return True
+
+
 def forward(first, moments: list) -> list:
     """The clock's anchors, one per line, never going back in time as the lines go on: the scene's own anchor (t_par)
     stays, a later line keeps its latest moment after the last kept one, an earlier line its earliest before the next (job ph18e: 20 s at line 3 then 0 s at line 5, and the player dropped every later moment)."""
@@ -1216,8 +1231,14 @@ def apply(film: dict, the_plan: dict) -> dict:
         if short:
             scene_form.pop("anchors", None)
             scene_form.pop("anchor", None)
-        elif not loose and upto is not None and upto > start + 1.0 and upto < end_ - 0.5:
-            scene_form["hold"] = round(float(upto), 3)         # anchored: the clock stops at the last told moment
+        elif not loose and upto is not None and upto > start + 1.0 and upto < end_ - 0.5 and \
+                not uniform_after(model, [m["cheez"] for m in movers], upto):
+            # anchored: the clock stops at the last told moment when what comes after would show untold numbers (2.1c's
+            # car speeding up to 15 m/s past "3 second mein 4.5 metre"), never before the scene's last anchor, and not
+            # when the motion only goes on as told (job ph19-k1b, 2.1d: a hold at 60 s froze both trains for 8 lines,
+            # and a hold at 30 s before the anchor at 36 s froze them nose to nose)
+            last = max((float(gati.num(t)) for _, t in anchors), default=upto)
+            scene_form["hold"] = round(float(max(upto, last)), 3)
         elif loose and upto is not None and upto > start + 1.0 and upto < end_ - 0.5:
             # the voice runs over [start, upto]: a slow motion when the told stretch is short, a time-lapse when long
             scene_form["fit"] = [round(float(start), 3), round(float(upto), 3)]

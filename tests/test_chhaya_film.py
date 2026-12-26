@@ -2494,6 +2494,7 @@ class TheFixedForm(unittest.TestCase):
         self.assertEqual(s[0]["board"]["add"], [])                                   # "kab" was dekhna, not karo
         self.assertEqual(s[0]["zoom"], {"x": 50, "y": 50, "scale": 1.0})
         self.assertEqual(report["karo"], [1])
+        self.assertEqual(s[0]["sketch"][0]["points"], [[60.0, 43.0]])                # by the box where it goes (ph19-k1b)
 
     def test_the_form_is_checked_before_the_film_is_built(self):
         chhaya = {"lines": [dict(self.ROW), dict(self.ROW, n=2), dict(self.ROW, n=3, duniya="Manch: Pul")]}
