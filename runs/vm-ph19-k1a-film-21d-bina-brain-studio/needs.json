@@ -1,0 +1,82 @@
+{
+ "Kisaan ka khet": {
+  "names": [
+   "dibbe ke andar gend aage",
+   "Gend",
+   "Kisaan",
+   "patri (baayein)",
+   "patri (daayein)",
+   "Train",
+   "Velocity ka teer"
+  ],
+  "people": false,
+  "parts": [
+   "Gend",
+   "Train"
+  ],
+  "levels": false,
+  "air": false,
+  "flow": "jab train ho, patri par baayein se daayein guzarti rahe; fasal hawa mein halki hile",
+  "dive_from": "",
+  "turn_after": ""
+ },
+ "Train ke andar": {
+  "names": [
+   "Baccha (aap)",
+   "bacche ki seat",
+   "dibbe ka aagla sira",
+   "Gend",
+   "Velocity ka teer"
+  ],
+  "people": false,
+  "parts": [
+   "Gend",
+   "Baccha (aap)"
+  ],
+  "levels": false,
+  "air": false,
+  "flow": "khidki ke bahar khet, khambe aur ped peeche ki or bhaagte rahein: train chal rahi hai",
+  "dive_from": "Kisaan ka khet",
+  "turn_after": ""
+ },
+ "Saath chalti gaadiyan": {
+  "names": [
+   "aage",
+   "baayan lane ki or (zara sa)",
+   "daayan lane",
+   "Do gaadiyan",
+   "dono lane par peeche",
+   "kam",
+   "kam wali taraf",
+   "paas",
+   "Vajan ka nishaan",
+   "Velocity ka teer",
+   "zyada",
+   "zyada wali taraf"
+  ],
+  "people": true,
+  "parts": [
+   "Do gaadiyan"
+  ],
+  "levels": false,
+  "air": false,
+  "flow": "dono gaadiyan sadak par aage chalti rahein",
+  "dive_from": "",
+  "turn_after": ""
+ },
+ "Chapter ka naksha": {
+  "names": [
+   "Chapter 4: force",
+   "Chapter ke nishaan",
+   "Force ka teer",
+   "Saath chalti gaadiyan"
+  ],
+  "people": false,
+  "parts": [],
+  "levels": false,
+  "air": false,
+  "flow": "",
+  "dive_from": "",
+  "turn_after": ""
+ }
+}

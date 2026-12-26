@@ -1,0 +1,351 @@
+{
+ "schema": "bie.studio-run/1",
+ "section": "studio",
+ "stage": "film",
+ "status": "needs_fix",
+ "maker": "claude (Claude Code on Navin's Claude plan, the bie-scene-planner skill); pictures by Codex image_gen",
+ "brain": "claude",
+ "model": "opus, effort xhigh",
+ "cost": {
+  "total_inr": 0.0
+ },
+ "error": null,
+ "steps": [
+  {
+   "step": "review",
+   "reply": "eck` finds 1 problem, the same as before (S8's chapter map was drawn as toy cars and needs a new picture), and nothing is seen on screen until BIE builds again — the main fault was a `hold` that froze the manch clock at 60 s and 30 s, so the trains stood still on lines 2–9 and 14–15 (removed), plus the local train's 3-minute time-lapse (now real speed), short cards instead of whole lines, line 21's vanished ball and still train (ball now inside the train's cut, train moves, 100 + 10 = 110 arrows head-to-tail), clean arrows and a still camera on lines 20–25, and the lessons in `YAADEIN_NEW.md`.",
+   "turns": 155,
+   "usage": {
+    "input_tokens": 13970836,
+    "output_tokens": 80266
+   },
+   "turn_log": {
+    "calls": 70,
+    "tools": {
+     "Read": 90,
+     "Edit": 36,
+     "Grep": 14,
+     "Bash": 9,
+     "Glob": 4,
+     "Write": 1
+    },
+    "reads": {
+     "work/maps.json": 4,
+     "bie/brain/studio_player.html": 3,
+     "bie/brain/studio_film.py": 3,
+     "work/placed.json": 2,
+     ".claude/skills/bie-scene-planner/SKILL.md": 1,
+     "/var/lib/bie/claude/projects/-var-lib-bie-repo/2ec0a2c8-e81a-4d7b-89e4-330fbafaeafb/tool-results/bkih5hxm2.txt": 1,
+     "work/lines.md": 1,
+     "work/plan.md": 1,
+     "work/review.md": 1,
+     "work/YAADEIN_NEW.md": 1,
+     "work/form-report.json": 1,
+     "work/build-report.json": 1,
+     "work/film-check.json": 1,
+     "work/flips.json": 1,
+     "work/fixes.json": 1,
+     "work/pictures-report.json": 1,
+     "work/shots.json": 1,
+     "work/spec.json": 1,
+     "work/eyes.json": 1,
+     "work/film.json": 1,
+     "work/watch.json": 1,
+     "work/frames/01-0000.5.jpg": 1,
+     "work/frames/01-0004.0.jpg": 1,
+     "work/frames/02-0006.0.jpg": 1,
+     "work/frames/02-0012.0.jpg": 1
+    },
+    "writes": {
+     "Edit work/film.json": 32,
+     "Edit work/maps.json": 2,
+     "Edit work/placed.json": 1,
+     "Write work/review.md": 1,
+     "Edit work/YAADEIN_NEW.md": 1
+    },
+    "checks": 2,
+    "searches": {
+     "hold|anchor @ bie/brain": 1,
+     "aapke liye @ /var/lib/bie/repo": 1,
+     "\\.hold|anchors|\\.fit\\b|st\\.loop|ride @ bie/brain/studio_player.html": 1,
+     "\"gati\":\\{[^}]*\\} @ work/built/film.html": 1,
+     "\"(16|17|18|20|21|22|23|24|25)\"|dekhna @ work/chhaya.json": 1,
+     "s\\.stage|\\.stage\\)|stage\\? @ bie/brain/studio_player.html": 1,
+     "manch @ bie/brain/studio_film.py": 1,
+     "def act_times @ bie/brain/studio_film.py": 1,
+     "^def |things|subject @ bie/brain/film_frame.py": 1,
+     "do==='go'|'go' @ bie/brain/studio_player.html": 1,
+     "sadak|Do gaadiyan|grey|Vajan|kam|zyada|paas|aage @ work/maps.json": 1,
+     "magenta|gulabi|\"hara\"|aasmani @ bie/brain/film_almaari.py": 1,
+     "SKETCH_KINDS|SKETCH_STYLES|\"unsketch\"|UNSKETCH|def sketch_pr @ bie/brain/studio_film.py": 1,
+     "manch\\.json|film-code|def step3|review @ tools/vm_claude_film.py": 1
+    },
+    "read_in_pieces": {
+     "work/maps.json": 4,
+     "bie/brain/studio_player.html": 3,
+     "bie/brain/studio_film.py": 3,
+     "bie/brain/manch.py": 1,
+     "bie/brain/film_frame.py": 1,
+     "work/manch.json": 1,
+     "tools/vm_claude_film.py": 1,
+     "work/placed.json": 1
+    },
+    "context": {
+     "first": 33792,
+     "last": 298290,
+     "max": 298290,
+     "per_call": [
+      33792,
+      51091,
+      52588,
+      52751,
+      61420,
+      62116,
+      66703,
+      97786,
+      114794,
+      116397,
+      118070,
+      120343,
+      122635,
+      129294,
+      131046,
+      143970,
+      145671,
+      149696,
+      157531,
+      158799,
+      171516,
+      174114,
+      176653,
+      179109,
+      184614,
+      185089,
+      190375,
+      191907,
+      195845,
+      198573,
+      200167,
+      202173,
+      204941,
+      207562,
+      210160,
+      212604,
+      215776,
+      217451,
+      218796,
+      221741,
+      225076,
+      226749,
+      232140,
+      233178,
+      233380,
+      235640,
+      237821,
+      240370,
+      242353,
+      243226,
+      246194,
+      254544,
+      255404,
+      269403,
+      272853,
+      274501,
+      276135,
+      277112,
+      278461,
+      279795,
+      281999,
+      282834,
+      285253,
+      287224,
+      288107,
+      289249,
+      289942,
+      290777,
+      297167,
+      298290
+     ]
+    }
+   },
+   "notional_usd": 6.606202400000001,
+   "split": {
+    "input_tokens": 140,
+    "cache_read_input_tokens": 13687852,
+    "cache_creation_input_tokens": 282844,
+    "output_tokens": 80266
+   }
+  }
+ ],
+ "chhaya": {
+  "from": "https://raw.githubusercontent.com/SEENAV01/Enterprise-bie/blindtest-results/runs/vm-ph7-chhaya-21-brain-studio",
+  "lines": 25,
+  "worlds": 8,
+  "things": 16
+ },
+ "manch": {
+  "scenes": [
+   {
+    "naam": "Bagal ki patri par usi disha mein doosri train peeche khisakti hai",
+    "lines": 9
+   },
+   {
+    "naam": "Ulti disha se aati train sarr se nikal jaati hai",
+    "lines": 6
+   },
+   {
+    "naam": "Station par bagal wali train chal padi: kaun chala?",
+    "lines": 3
+   }
+  ],
+  "waiting": []
+ },
+ "form": {
+  "by": "code",
+  "shots": 8,
+  "worlds": 4,
+  "gaps": 0,
+  "missing_voices": 0,
+  "checks": 1,
+  "unshown": []
+ },
+ "tools": {
+  "python": "/var/lib/bie/voice-venv/bin/python",
+  "parts_extras": {
+   "installed": false
+  },
+  "three": "/var/lib/bie/film-tools/node_modules/three",
+  "mathjax": "/var/lib/bie/film-tools",
+  "opencv": "4.10.0",
+  "torch": "2.6.0+cpu",
+  "browser": "ok"
+ },
+ "resumed": {
+  "from": "https://raw.githubusercontent.com/SEENAV01/Enterprise-bie/blindtest-results/runs/vm-ph18d-film-21d-manch-brain-studio",
+  "done": [
+   "plan",
+   "pictures",
+   "place"
+  ],
+  "redo": [
+   "review"
+  ]
+ },
+ "held": [],
+ "pictures": {
+  "wanted": 9,
+  "made": 9,
+  "failed": [],
+  "taken_back": true
+ },
+ "almaari": {
+  "from_almaari": 4,
+  "new_cards": 0,
+  "filled": [],
+  "missing": [],
+  "faces_by_eyes": true,
+  "sam": true
+ },
+ "times": {
+  "eyes": 0.13,
+  "code: form": 0.01,
+  "build 1": 2.12,
+  "look 1": 0.91,
+  "frames": 0.0,
+  "claude: review": 12.29,
+  "build 2": 1.45,
+  "look 2": 0.87,
+  "render mp4": 12.62,
+  "waited for the machine": 0.94,
+  "mp4": 0.36
+ },
+ "sawaal": {
+  "asked": 16,
+  "passed": 14,
+  "failed": [
+   "L16: 'apni train chal padi?' is on the screen — 'apni train chal padi?' not shown",
+   "L17: 'sirf yahi dikhta' is on the screen — 'sirf yahi dikhta' not shown"
+  ],
+  "unchecked": 37
+ },
+ "first_build": {
+  "problems": [
+   "S8: the photo asks for a 'toy'; a photo shows the real thing where it is, at its real size (a real dam and its turbine, not a model of them)"
+  ],
+  "dream_problems": [],
+  "missing": [],
+  "cuts": [],
+  "minutes": 2.6
+ },
+ "first_look": {
+  "problems": 19
+ },
+ "frames": 352,
+ "notional_usd": 6.6062,
+ "film_check": {
+  "before_review": 1,
+  "after_review": 1,
+  "new": 0
+ },
+ "session_steps": 1,
+ "mp4_how": "render",
+ "mp4_parts": "redone in one browser: the two halves showed an empty stage at [[0.0, 55.0], [68.5, 100.0]]",
+ "problems": [
+  "S8: the photo asks for a 'toy'; a photo shows the real thing where it is, at its real size (a real dam and its turbine, not a model of them)",
+  "line 1 (S1): the screen stays still for 4.0 s",
+  "line 2 (S1): the screen stays still for 9.0 s",
+  "line 7 (S1): the screen stays still for 4.5 s",
+  "line 10 (S2): the screen stays still for 4.5 s",
+  "line 11 (S2): the screen stays still for 7.0 s",
+  "line 12 (S2): the screen stays still for 4.0 s",
+  "line 16 (S3): the screen stays still for 8.0 s",
+  "line 17 (S3): the screen stays still for 6.0 s",
+  "line 18 (S3): the screen stays still for 4.0 s",
+  "line 21 (S6): the screen stays still for 3.5 s",
+  "line 23 (S7): the screen stays still for 4.5 s",
+  "line 24 (S7): the screen stays still for 4.0 s"
+ ],
+ "film": "h2-1d",
+ "played": true,
+ "for_navin": {
+  "ready": false,
+  "unshown": 0,
+  "problems": 13
+ },
+ "made": {
+  "schema": "bie.claude-film-made/1",
+  "done": [
+   "plan",
+   "pictures",
+   "place",
+   "review"
+  ],
+  "pictures": [
+   "cab-yellow",
+   "car-yellow",
+   "coach-red",
+   "dibba",
+   "engine-red",
+   "khet",
+   "naksha",
+   "plate-rail2",
+   "sadak"
+  ],
+  "ids": {
+   "cab-yellow": "b1b4df6bc33af49b1bdc8dc44ee39e042ea3ae15",
+   "car-yellow": "bbf13de32bb5d7d823805d3286e6afec6ad6f078",
+   "coach-red": "1bcd1544c4409f45ea344da8fa36530db444fc8c",
+   "dibba": "d87f4b5ada33a46857c78e6bc2d99bb380a8728d",
+   "engine-red": "16fdfc8febbc01d9250c0392652f46542cebc120",
+   "khet": "503124bd6f133d015162da125a41d376a5d84f78",
+   "naksha": "8d1229108ee43e132181a8764ff7abf5ef34721d",
+   "plate-rail2": "cf19d1010cffa82ae3a163bc2cca85858d5fbf08",
+   "sadak": "9c00f9186cfbe03631cb13122c7e1b357d815812"
+  }
+ },
+ "usage": {
+  "input_tokens": 13970836,
+  "output_tokens": 80266
+ },
+ "minutes": 32.0
+}
