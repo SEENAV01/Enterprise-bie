@@ -214,6 +214,20 @@ class Roof(unittest.TestCase):
         self.assertLess(abs(manch.roof_row(im) - 90 / 450), 0.01)
 
 
+class TheRoad(unittest.TestCase):
+    def test_the_road_is_the_even_grey_band_not_a_hazy_tree_line(self):
+        im = Image.new("RGB", (800, 450), (170, 200, 235))
+        d = ImageDraw.Draw(im)
+        for x in range(0, 800, 40):                                                 # a hazy, uneven tree line
+            d.rectangle((x, 240, x + 22, 262), fill=(150, 155, 150))
+            d.rectangle((x + 22, 240, x + 40, 262), fill=(205, 210, 215))
+        d.rectangle((0, 262, 800, 290), fill=(100, 150, 60))                        # field
+        d.rectangle((0, 290, 800, 312), fill=(128, 128, 130))                       # the road
+        d.rectangle((0, 312, 800, 450), fill=(95, 145, 55))
+        lanes = manch.road_lanes(im, 2)
+        self.assertTrue(290 / 450 < lanes["far"] < lanes["near"] < 312 / 450, lanes)
+
+
 class LoneRail(unittest.TestCase):
     def test_a_track_whose_second_rail_is_faint_is_still_a_track_and_a_far_one_is_laid(self):
         im = Image.new("RGB", (800, 450), (150, 190, 235))

@@ -1553,7 +1553,12 @@ function stageStep(now){if(!MS||!MS.c.isConnected)return;const W=$('world'),r=Ma
   if(MS.bands){const tw=MS.bands[0].c.width/MS.bands[0].k*Z,tiles=(b,fn)=>{let off=((cam.c-(+st.plate_c||0))*pxm*b.speed)%tw;if(off<0)off+=tw;for(let x=-off-tw;x<MSW+tw;x+=tw)fn(Math.round(x));};
     for(const b of MS.bands){const y=yT+(b.y0-yT)*Z,h=b.c.height/b.k*Z;tiles(b,x=>X.drawImage(b.c,x,y,Math.ceil(tw)+1,h));}
     if(Z<1){const b0=MS.bands[0],bl=MS.bands[MS.bands.length-1],yTop=yT+(b0.y0-yT)*Z,hb=bl.c.height/bl.k*Z,yBot=yT+(bl.y0-yT)*Z+hb;
-      if(yTop>0)tiles(b0,x=>X.drawImage(b0.c,0,0,b0.c.width,Math.max(2,Math.round(b0.c.height*.03)),x,0,Math.ceil(tw)+1,Math.ceil(yTop)+1));
+      // above it the sky goes on in the plate's own top colour, flat (its top rows stretched up smeared a tree into streaks
+      // when the plate's top was not all sky: job ph18a's road)
+      if(yTop>0){if(!MS.skyTop){const c=document.createElement('canvas');c.width=16;c.height=2;const q=c.getContext('2d');q.drawImage(b0.c,0,0,b0.c.width,Math.max(2,Math.round(b0.c.height*.02)),0,0,16,2);
+          const d=q.getImageData(0,0,16,2).data;let r=0,g=0,bl=0;for(let i=0;i<d.length;i+=4){r+=d[i];g+=d[i+1];bl+=d[i+2];}const n=d.length/4;MS.skyTop=[r/n|0,g/n|0,bl/n|0];}
+        const [r,g,bl]=MS.skyTop,gr=X.createLinearGradient(0,0,0,yTop+1);gr.addColorStop(0,`rgb(${Math.max(0,r-18)},${Math.max(0,g-14)},${Math.min(255,bl+4)})`);gr.addColorStop(1,`rgb(${r},${g},${bl})`);
+        X.fillStyle=gr;X.fillRect(0,0,MSW,Math.ceil(yTop)+1);}
       for(let y=yBot-1;y<MSH;y+=hb*.4-1)tiles(bl,x=>X.drawImage(bl.c,0,Math.round(bl.c.height*.6),bl.c.width,Math.round(bl.c.height*.4),x,y,Math.ceil(tw)+1,hb*.4));}}
   for(const f of st.fixtures||[])msFixture(X,f,cam);
   const boxes={};for(const m of [...(st.movers||[])].sort((a,b)=>a.lane==='far'?-1:1))boxes[m.id]=msTrain(X,m,msX(m.id,t),cam,msV(m.id,t));

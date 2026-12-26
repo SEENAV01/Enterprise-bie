@@ -299,6 +299,9 @@ class ShownOnly(unittest.TestCase):
         self.assertTrue(shot["visual"]["manch"]["movers"][0]["anumaan"])
         self.assertIn("train", shot["sentences"][0]["stage_texts"])
         self.assertFalse([x for x in shot["sentences"][0]["stage_texts"] if "km/h" in x])
+        marks = shot["visual"]["manch"]["marks"]                                     # no ruler, no graph (job ph18a)
+        self.assertNotIn("number_line", marks)
+        self.assertNotIn("graph", marks)
 
 
 class Upright(unittest.TestCase):

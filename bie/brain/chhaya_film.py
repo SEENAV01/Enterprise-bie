@@ -110,6 +110,8 @@ RANG = (("baingani", "purple"), ("lavender", "purple"), ("neel", "blue"), ("laal
 # "X se Y tak": the two ends a teer, a thought or a slope runs between
 FROM_TO = re.compile(r"(?i)\b([\w⁺₁₀ᵢ'+-]+(?:\s+[\w⁺₁₀ᵢ'+-]+){0,3}?)\s+se\s+([\w⁺₁₀ᵢ'+-]+(?:\s+[\w⁺₁₀ᵢ'+-]+){0,3}?)\s+tak\b")
 POSTPOSITION = re.compile(r"(?i)\s+(?:par|pe|mein|ko|ke paas|ke upar|ke neeche|ki taraf)\s+")
+CARRIED = re.compile(r"dhakel|dhakk|\bpush|le ja|\blekar\b|\bleke\b|uthaa|saath le|ke andar|dibbe mein|gaadi mein|"
+                     r"train mein|\bcarr")          # a line that says one thing pushes or carries another
 ANSWER_NEAR = 4                         # an answer this many lines after a board question takes it off the board
 ASIDE_SCALES = ("roz", "lab")          # a story, an everyday example or an analogy is an aside from the science world
 CARD_AT, CARD_Y = 50, 12
@@ -2703,7 +2705,9 @@ class Writer:
         if parts and not who:
             goal = stretches[0]["points"][-1] if stretches and stretches[0]["points"] else None
             back = any(st["back"] for st in stretches)
-            pusher = parts[1] if len(parts) > 1 else {}
+            # a second cut part pushes or carries the first only when the line says so (job ph18a: two things on one
+            # road, the second was taken as the first one's rider and nothing went its own way)
+            pusher = parts[1] if len(parts) > 1 and CARRIED.search(dek + " " + norm(text)) else {}
             do = "try" if back else ("push" if pusher else "go")
             # a "pusher" many times the thing's size carries it (the train the ball rolls in): the camera stays whole so
             # both are seen going; a close follow saw only the ball (job ph13d, 2.1d line 21)

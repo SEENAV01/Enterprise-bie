@@ -302,8 +302,14 @@ def road_lanes(plate, lanes: int = 2) -> dict:
     im = (Image.open(plate) if not hasattr(plate, "convert") else plate).convert("HSV")
     a = np.asarray(im).astype(np.float32)
     sat, val = np.median(a[:, :, 1], axis=1), np.median(a[:, :, 2], axis=1)
-    grey = (sat < 50) & (val > 60) & (val < 200)
+    # and even across the width: a hazy tree line is grey too, but trees and gaps make its row uneven (job ph18a's
+    # plate: the road was found in the trees, and the bus ran on the field behind them)
+    even = np.std(a[:, :, 2], axis=1) < 18
+    grey = (sat < 40) & (val > 60) & (val < 210) & even
     h = len(grey)
+    for y in range(1, h - 2):                      # a lane marking's row breaks the band for a row or two
+        if not grey[y] and grey[y - 1] and (grey[y + 1] or grey[y + 2]):
+            grey[y] = True
     best, start = (0, 0), None
     for y in range(int(0.3 * h), h):
         if grey[y] and start is None:
@@ -745,8 +751,8 @@ def _card(fact: dict, unit: str = "") -> str:
     if inside:
         return inside[-1].strip()[:70]
     plain = re.sub(r"\s*\([^()]*\)", "", kya).strip()
-    if len(plain) > 64:                         # a long name is cut at a word, never the number it is there for
-        plain = plain[:64].rsplit(" ", 1)[0].rstrip(",:;") + " …"
+    if len(plain) > 100:                        # a long name is cut at a word, never the number it is there for
+        plain = plain[:100].rsplit(" ", 1)[0].rstrip(",:;") + " …"
     try:
         value = float(gati.num(fact.get("kitna")))
         # a card that says the way in words says the distance alone: "pul se peeche: 200 m", never "peeche: −200 m"
@@ -1010,6 +1016,11 @@ def apply(film: dict, the_plan: dict) -> dict:
             scene_form["cams"] = cams2
             scene_form["views"] = [{"line": 0, "text": "Zameen se", "colour": "#2e7d32"}]
             scene_form["marks"]["number_line"]["step"] = 100
+        if movers and all(m.get("anumaan") for m in movers):
+            # a motion the script shows without numbers has no ruler and no graph either (PH-5; job ph18a's road scene
+            # put a number line and an x-t graph under a bus and a cycle the script gives no numbers for)
+            scene_form["marks"].pop("number_line", None)
+            scene_form["marks"].pop("graph", None)
         for m in movers:
             if float(gati.lambai(model, m["cheez"])) > 300:           # a long thing's two ends are named on it
                 m["tags"] = {"front": "engine" if m.get("coach") else "aage", "tail": "aakhri dibba" if m.get("coach") else "peeche"}
