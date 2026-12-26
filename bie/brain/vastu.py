@@ -10,8 +10,11 @@ A card is data only (``vastu_card/*.json``, ``bie.vastu-card/1``); this module a
 card by name, so a new thing needs a new file and no new code:
 
 - ``maan``: the properties code can change, each with a type, a default and limits (as ``saanche.py``'s manifest);
-- ``banao``: what is drawn, in order: line, rect, circle, poly, curve and text, every number a small expression of the
-  properties ("(maan - se) / (tak - se) * chaudai"); ``dohrao`` repeats a piece, ``kab`` shows it only when true;
+- ``banao``: what is drawn, in order: line, rect, circle, poly, curve, text, tasveer (a picture of its own from
+  ``vastu_card/tasveer/``: a real dial under code's needle) and khulna (one picture of a thing standing open, a stoma, a
+  valve, which code closes and opens by moving its two walls; the way is Astra's route A of 27 December 2026, written
+  again for BIE's player), every number a small expression of the properties
+  ("(maan - se) / (tak - se) * chaudai"); ``dohrao`` repeats a piece, ``kab`` shows it only when true;
 - ``naksha``: for a thing others stand on (a number line, a graph): X(v) and Y(v), where a value is on it, so a dot or a
   bar whose ``par`` is that thing goes to 3.84 by saying 3.84; XL and XH, its two ends, which nothing on it runs past;
 - ``jagah``: its named places (its tip, its value), for words, arrows and the camera;
@@ -27,6 +30,8 @@ in the same unit from its own origin, times its ``size``.
 """
 from __future__ import annotations
 
+import base64
+import hashlib
 import json
 import math
 import re
@@ -39,7 +44,8 @@ TYPES = ("number", "text", "color", "choice")
 HIGH = 56.25                       # the world's height in its own unit
 COMMON = {"dikhe": {"type": "number", "default": 1, "min": 0, "max": 1, "kya": "seen (1) or not (0)"},
           "size": {"type": "number", "default": 1, "min": 0.2, "max": 4, "kya": "how many times its drawn size"}}
-SHAPES = ("line", "rect", "circle", "poly", "curve", "text")
+SHAPES = ("line", "rect", "circle", "poly", "curve", "text", "tasveer", "khulna")
+PICTURES = CARDS / "tasveer"       # a card's own pictures (BIE's, by Codex), cut to a clear ground, each with where it came from
 COLOURS = ("white", "ink", "gold", "green", "blue", "red", "purple", "cyan", "grey")
 ID = re.compile(r"^[a-z][a-z0-9]*(?:\.[a-z0-9-]+)+$")
 MANY = 400                         # the most pieces one thing may draw
@@ -277,6 +283,10 @@ def card_problems(card: dict) -> list:
     for piece in card.get("banao") or []:
         if len([k for k in piece if k in SHAPES]) != 1:
             out.append(f"a piece draws one of {', '.join(SHAPES)}: {json.dumps(piece)[:80]}")
+        elif ("tasveer" in piece or "khulna" in piece) and not picture(piece.get("tasveer") or piece["khulna"]):
+            out.append(f"no picture {(piece.get('tasveer') or piece['khulna'])!r} in vastu_card/tasveer with where it came from")
+        elif "khulna" in piece and not walls(piece["khulna"]):
+            out.append(f"the walls of {piece['khulna']!r}'s opening are not known (tools/vastu_tasveer.py --khulna)")
     if out:
         return out
     base = defaults(card)
@@ -301,6 +311,25 @@ def card_problems(card: dict) -> list:
             out.append(f"at {({k: v for k, v in props.items() if base.get(k) != v}) or 'its defaults'}: {exc}")
             break
     return out
+
+
+def walls(name: str) -> dict:
+    """An open thing's two walls as found in its picture: {"profile": [[y, left, right]], "axis", "reach"}, in shares."""
+    try:
+        return dict(json.loads((PICTURES / "kahan_se.json").read_text(encoding="utf-8"))[str(name)].get("khulna") or {})
+    except (OSError, ValueError, KeyError):
+        return {}
+
+
+def picture(name: str) -> Path | None:
+    """A card's own picture, when it is there with its record (``tasveer/kahan_se.json``: the job, the prompt, its sha256)."""
+    try:
+        said = json.loads((PICTURES / "kahan_se.json").read_text(encoding="utf-8")).get(str(name)) or {}
+    except (OSError, ValueError):
+        return None
+    path = PICTURES / f"{name}.webp"
+    return path if said.get("job") and said.get("prompt") and path.exists() and \
+        hashlib.sha256(path.read_bytes()).hexdigest() == said.get("sha256") else None
 
 
 # ---- drawing ------------------------------------------------------------------------------------------------------------
@@ -355,6 +384,10 @@ def draw(card: dict, props: dict, parent: dict | None = None, t: float = 0.0) ->
             got = {"kind": kind, "op": op, "rang": colour(piece.get("rang", "white"), e)}
             if kind in ("line", "rect", "circle"):
                 got["at"] = [value(x, e) for x in piece[kind]]
+            elif kind in ("tasveer", "khulna"):
+                got["at"], got["src"] = [value(x, e) for x in piece["box"]], piece[kind]
+                if kind == "khulna":                     # 1 as open as its picture, 0 closed
+                    got["khula"] = max(0.0, min(1.0, value(piece["kitna"], e)))
             elif kind == "poly":
                 got["at"] = [value(x, e) for q in piece["poly"] for x in q]
             elif kind == "curve":
@@ -557,7 +590,7 @@ def boxes(world: dict) -> list:
                 w, h = LETTER * g["size"] * len(g["text"]), g["size"] * 0.8
                 left = a[0] - {"middle": w / 2, "end": w}.get(g["anchor"], 0.0)
                 b = (left, a[1] - h, left + w, a[1])
-            elif g["kind"] == "rect":
+            elif g["kind"] in ("rect", "tasveer", "khulna"):
                 b = (a[0], a[1], a[0] + a[2], a[1] + a[3])
             elif g["kind"] == "circle":
                 b = (a[0] - a[2], a[1] - a[2], a[0] + a[2], a[1] + a[2])
@@ -603,8 +636,18 @@ def for_player(spec: dict) -> list:
 def cards_of(ids) -> dict:
     """The cards the player needs, with only what it draws from."""
     keep = ("id", "maan", "banao", "naksha", "hisaab", "jagah")
-    lib = cards()
-    return {i: {k: lib[i][k] for k in keep if k in lib[i]} for i in sorted(set(ids)) if i in lib}
+    lib, out = cards(), {}
+    for i in sorted(set(ids)):
+        if i not in lib:
+            continue
+        out[i] = {k: lib[i][k] for k in keep if k in lib[i]}
+        mine = {p.get("tasveer") or p.get("khulna") for p in lib[i]["banao"]} - {None}
+        if mine:
+            out[i]["tasveer"] = {n: "data:image/webp;base64," + base64.b64encode(picture(n).read_bytes()).decode() for n in sorted(mine)}
+            open_ones = {p["khulna"] for p in lib[i]["banao"] if "khulna" in p}
+            if open_ones:
+                out[i]["khulna"] = {n: walls(n) for n in sorted(open_ones)}
+    return out
 
 
 def catalogue() -> str:

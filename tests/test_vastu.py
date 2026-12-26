@@ -45,6 +45,25 @@ class TheCards(unittest.TestCase):
         self.assertTrue(vastu.card_problems(dict(good, maan={"maan": {"type": "number"}})))
         self.assertTrue(vastu.card_problems(dict(good, banao=[{"image": "x"}])))
 
+    def test_a_picture_with_no_known_source_enters_no_card(self):
+        good = vastu.cards()["naap.meter"]
+        self.assertTrue(vastu.picture("meter-dial"))
+        self.assertIsNone(vastu.picture("kahin-se"))
+        self.assertIn("where it came from", " ".join(vastu.card_problems(dict(good, banao=[{"tasveer": "kahin-se", "box": ["0", "0", "1", "1"]}]))))
+
+    def test_an_openings_walls_are_found_in_the_picture(self):
+        import vastu_tasveer
+        from PIL import Image, ImageDraw
+        im = Image.new("RGB", (800, 450), (150, 190, 110))
+        ImageDraw.Draw(im).ellipse((360, 100, 440, 350), fill=(12, 20, 10))
+        got = vastu_tasveer.opening(im, [50, 50])
+        mid = min(got["profile"], key=lambda r: abs(r[0] - 0.5))
+        self.assertAlmostEqual(mid[1], 0.45, delta=0.01)
+        self.assertAlmostEqual(mid[2], 0.55, delta=0.01)
+        self.assertAlmostEqual(got["axis"][0][0], 100 / 450, delta=0.02)
+        with self.assertRaises(SystemExit):
+            vastu_tasveer.opening(im, [10, 10])                                # no opening in the plain leaf
+
     def test_no_engine_code_knows_a_card(self):
         """Astra's first engine asked "is it card 2?" in 29 places, so a fifth card needed new code (26 December 2026)."""
         player = (ROOT / "bie/brain/studio_player.html").read_text(encoding="utf-8")
@@ -218,6 +237,23 @@ class OnTheScreen(unittest.TestCase):
                 self.assertEqual((a["kind"], a["rang"], a.get("text")), (b["kind"], b["rang"], b.get("text")))
                 for x, y in zip(a["at"], b["at"]):
                     self.assertAlmostEqual(x, y, delta=1e-6 * max(1, abs(x)), msg=case["id"] + " " + case["of"])
+        self.assertEqual(self.errors, [])
+
+    def test_one_picture_of_an_open_stoma_closes_by_code_and_the_leaf_stays_still(self):
+        """BIE's own picture (job vastu-dial-a), one for every state: an image model asked again for the closed one changed a
+        guard cell's width by 9.65 % (Astra, 26 December 2026); here no pixel beyond the cells' reach moves."""
+        card = vastu.cards_of(["jeev.stoma"])["jeev.stoma"]
+        got = self.tab.evaluate("""async(C)=>{const g=document.createElementNS(NS,'g'),out=[];wsvg.appendChild(g);const it={C,g};
+            const say=k=>thPaint(it,thDraw(C,thEnv(C,{khula:k,chaudai:100},null,0,0)));say(1);
+            const fo=g.querySelector('foreignObject');for(let i=0;i<60&&fo._w.need;i++)await new Promise(r=>setTimeout(r,50));
+            for(const k of [1,.5,.2,0]){say(k);const {gl}=fo._w,w=gl.drawingBufferWidth,h=gl.drawingBufferHeight,row=new Uint8Array(w*4),far=new Uint8Array(40*h*4);
+              gl.readPixels(0,h>>1,w,1,gl.RGBA,gl.UNSIGNED_BYTE,row);gl.readPixels(0,0,40,h,gl.RGBA,gl.UNSIGNED_BYTE,far);
+              let dark=0,sum=0;for(let i=w*.35|0;i<w*.65;i++)if(row[i*4]+row[i*4+1]+row[i*4+2]<90)dark++;for(const v of far)sum=(sum*31+v)%1000003;out.push([dark/w,sum]);}g.remove();return out;}""", card)
+        pore = [x[0] for x in got]
+        self.assertAlmostEqual(pore[0], 0.075, delta=0.01)                     # as open as its picture
+        self.assertTrue(pore[0] > pore[1] > pore[2] > pore[3], pore)
+        self.assertAlmostEqual(pore[1] / pore[0], 0.5, delta=0.06)
+        self.assertEqual(len({x[1] for x in got}), 1)                          # the leaf at the side: not one pixel moved
         self.assertEqual(self.errors, [])
 
     def test_a_tied_number_is_right_on_the_way_too(self):
