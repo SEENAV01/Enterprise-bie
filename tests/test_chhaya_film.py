@@ -365,6 +365,19 @@ class TheBoardLetsGo(unittest.TestCase):
         self.assertFalse(s[-1]["board"].get("drop"))
 
 
+class AWrongIdeaInItsOwnWords(unittest.TestCase):
+    """Job ph17 (2.1e, 26 December 2026), line 22: a broken thought drew the golden film's "e⁻ → ? → ADP" in Physics."""
+
+    def test_the_thought_says_the_chhayas_own_words_or_only_a_question_mark(self):
+        z = {"Z": {"at": {"Train": [40, 50]}, "people": [{"face": [30, 40]}]}}
+        rows = [{"n": 1, "duniya": "Z", "kaam": ["galatfahmi"], "dekhna": "log sochte hain 'train bhi bindu'"},
+                {"n": 2, "duniya": "Z", "kriya": "tootna", "kaam": ["galatfahmi"], "dekhna": "soch ka badal toot jaaye"}]
+        s, _ = written(rows, z, texts={1: "Log sochte hain ki train bhi bindu hai.", 2: "Par yahan yeh galat hai."})
+        thought = [x.get("text") for x in s[1]["sketch"] if x.get("kind") == "text" and x.get("style") == "thought"]
+        self.assertNotIn("e⁻ → ? → ADP", thought)
+        self.assertTrue(thought and thought[0] in ("train bhi bindu", "?"), thought)
+
+
 class OneSpaceTwoNames(unittest.TestCase):
     """Job k12, L7 (Navin's blind A/B, 10 December 2026: "A mein placement of things ekdum perfect hai"): "Chloroplast mein
     H⁺ is gubbare ke andar, yaani lumen mein, jama hote hain" gathered twice, in the lumen and in the bucket's water by

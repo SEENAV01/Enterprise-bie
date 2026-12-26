@@ -248,12 +248,31 @@ def rails(plate, top: float = 0.3, bottom: float = 0.97, keep: int = 4) -> list:
 
 def tracks(plate) -> list:
     """The plate's tracks, nearest first, as (upper rail, lower rail) fractions: two rails less than 3 % of the height
-    apart are one track; a mover's wheels stand on its track's lower (nearer) rail."""
+    apart are one track; a mover's wheels stand on its track's lower (nearer) rail. A rail found alone (its partner too
+    faint beside the strong one: job ph17's plate, one track under wires, gave "no track found" and a black manch shot)
+    takes the faint rail just below it, else one a usual gauge below, if it lies on the ground half of the plate."""
     found, out = rails(plate, keep=8), []
     while len(found) >= 2:
         low = found.pop()
         if low - found[-1] < 0.03:
             out.append((found.pop(), low))
+    if not out:
+        lone = [r for r in rails(plate, keep=8) if r > 0.4]
+        if lone:
+            import numpy as np
+            from PIL import Image
+            im = (Image.open(plate) if not hasattr(plate, "convert") else plate).convert("L")
+            a = np.asarray(im).astype(np.float32)
+            h = a.shape[0]
+            score = np.zeros(h, np.float32)
+            for d in (2, 3):
+                score[d:h - d] = np.maximum(score[d:h - d], np.median(np.minimum(a[:-2 * d], a[2 * d:]) - a[d:-d], axis=1))
+            r = lone[-1]
+            y0, y1 = int((r + 0.004) * h), min(h - 1, int((r + 0.03) * h))
+            y = y0 + int(np.argmax(score[y0:y1])) if y1 > y0 else 0
+            best = float(score[int(r * h) - 1]) if 0 < int(r * h) <= h else 0.0
+            low = round((y + 1) / h, 4) if y1 > y0 and score[y] > 0.15 * max(best, 1e-6) else round(r + 0.012, 4)
+            out.append((r, low))
     return out
 
 
@@ -320,6 +339,8 @@ def lay_tracks(plate, lanes: int = 2, scale: float = 0.85) -> tuple:
         im = add_track(im, band, to_top, scale, feather=0.006)
         found = tracks(im)
         laid = True
+        if len(found) < 2:                  # the laid track's rails are where it was laid, found or not (job ph17)
+            found = [found[0] if found else near, (to_top + 0.4 * gauge * scale, to_top + 1.4 * gauge * scale)]
     lines = {"near": round(found[0][1] + 0.001, 4)}
     if lanes > 1 and len(found) > 1:
         lines["far"] = round(found[1][1] + 0.001, 4)
@@ -460,7 +481,13 @@ def stage(scene: dict, pictures: dict, model: dict | None = None) -> dict:
         plate = Image.open(pictures[scene["plate"]]).convert("RGB")
         lines, laid = road_lanes(plate, lanes), {"road": True}
     else:
-        plate, lines, laid = lay_tracks(Image.open(pictures[scene["plate"]]), lanes)
+        try:
+            plate, lines, laid = lay_tracks(Image.open(pictures[scene["plate"]]), lanes)
+        except ValueError:
+            # a plate whose track no finder reads still makes a stage, its lanes where a field plate's tracks usually
+            # lie, never a black shot (job ph17: "no track found on the plate" played 74 s of black)
+            plate = Image.open(pictures[scene["plate"]]).convert("RGB")
+            lines, laid = ({"near": 0.62, "far": 0.56} if lanes > 1 else {"near": 0.62}), {"guessed": True}
     out, tall = [], {}
     for n, m in enumerate(movers):
         engine = cut(Image.open(pictures[m["engine"]]))

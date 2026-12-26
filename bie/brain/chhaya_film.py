@@ -3586,7 +3586,12 @@ class Writer:
             x0, x1 = (_clip(face[0] + 14, 1, 70), _clip(face[0] + 44, 30, 99)) if face[0] < 60 else \
                 (_clip(face[0] - 44, 1, 70), _clip(face[0] - 14, 30, 99))
             s["sketch"].append(sk(sid, "cloud", [[x0, 3], [x1, 17], [face[0], _clip(face[1] - 4, 1, 99)]], "thought"))
-            s["sketch"].append(sk(sid, "text", [[(x0 + x1) / 2, 11]], "thought", "", "e⁻ → ? → ADP"))
+            # the wrong idea in the chhaya's own words: quoted in this line's dekhna, else in the line before it (the
+            # galatfahmi it breaks), else a bare "?" (job ph17, 2.1e line 22 drew the golden film's "e⁻ → ? → ADP")
+            before = self.rows[n - 2] if 1 < n <= len(self.rows) else {}
+            said = [q["text"] for q in quoted(str(row.get("dekhna") or ""))] or \
+                [q["text"] for q in quoted(str(before.get("dekhna") or ""))]
+            s["sketch"].append(sk(sid, "text", [[(x0 + x1) / 2, 11]], "thought", "", (said[0] if said else "?")[:40]))
             s["unsketch"].append({"id": sid, "how": "shatter", "on": word})
             return
         if not quiet:
