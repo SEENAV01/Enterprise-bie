@@ -1,0 +1,25 @@
+{
+ "lines": {
+  "1": {
+   "raasta": "Haath → P ke paas",
+   "why": "the road started at the graph paper, which never moves; the pencil hand is what goes (code would draw hand → middle of the paper → P)"
+  },
+  "4": {
+   "raasta": "Data card → table wala raasta → manzil: v",
+   "dekhna": "data card table wale raaste par padaav-padaav chale, Table 2.1 ke padaav se guzre aur manzil v tak pahunche; manzil par '3.84' tike",
+   "why": "the road started at the start's middle, where the data card does not stand (line 3 puts it on the left), and Do raaste is a map of roads with no table rows to fill (the rows are Table 2.1's own world, line 14)"
+  },
+  "5": {
+   "raasta": "Sutra → calculus wala raasta → manzil: v",
+   "why": "the road started at the start's middle, where the formula does not stand (line 3 puts it on the right): it would first go to the middle, then down; now it goes straight down its own road"
+  },
+  "8": {
+   "dekhna": "khambe ki position har pal wahi; graph par uski leti seedhi rekha (khamba O par hai, isliye t-axis ke saath hi), uska slope 0; graph ke paas 'd(constant)/dt = 0'",
+   "why": "world Sadak aur graph has no niyam 1 box (the box is on Niyam ka board); and the khamba is O, so its x stays 0 and its flat line is the time axis itself, not a line at a made-up height"
+  },
+  "9": {
+   "dekhna": "niyam 1 ke khaane mein 'd(constant)/dt = 0' likha rahe; niyam 2 ke khaane mein tⁿ ki power 'n' neeche utar kar aage aaye, upar n−1 bache; phir usi chaal se t² → 2t aur t³ → 3t²",
+   "why": "line 8's rule could not be written in box 1 from the road world; back on the board, box 1 holds it while rule 2 forms in box 2"
+  }
+ }
+}

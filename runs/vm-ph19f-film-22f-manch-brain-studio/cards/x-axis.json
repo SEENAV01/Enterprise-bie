@@ -1,0 +1,745 @@
+{
+ "schema": "bie.picture-card/1",
+ "id": "015e7bbcaab37f8a0bacfefce1475710fa2be39a",
+ "picture": "x-axis",
+ "world": "Example ki x-axis",
+ "size": [
+  1672,
+  941
+ ],
+ "prompt": "16:9 real photograph, seen straight on and level, of a clean empty dark-green classroom chalkboard filling the picture, its thin wooden frame just inside the picture edges and a wooden chalk ledge along its bottom at y 86. Drawn on the board in white chalk, and nothing else written: one long straight horizontal line (an axis) at y 64 from x 8 to x 94, ending at the right in a small chalk arrowhead; on it eleven short upright chalk tick marks at equal spacing, at x 10, 18, 26, 34, 42, 50, 58, 66, 74, 82 and 90, with no numbers. One small shiny bronze metal ball (a round magnet, about 4 % of the picture wide) sits on the chalk line at x 23.6, its bottom touching the line (its centre at y 60.5), whole and fully in view, nothing in front of it and nothing along the line to its right. The board above the line, from x 8 to x 92 and y 6 to y 52, is completely empty (a big clear space for working), and the board just below the line (y 67 to y 80) is empty too. Where things sit (percent of the picture): O, the line's left end at the first tick, at x 10 y 64; 8.5 m, the point of the line under the ball, at x 23.6 y 64; Chalti cheez, the ball, at x 23.6 y 60.5; 18.5 m at x 39.6 y 64; aage at x 66 y 64; 48.5 m at x 87.6 y 64; Velocity teer, the open board just right of and above the ball, at x 31 y 55; Displacement teer, the open board above the line between x 40 and x 88, at x 64 y 55; Naap patti, the open board just below the line between O and the ball, at x 17 y 71; Sutra, the open board's middle, at x 44 y 26; s, the open board's upper right, at x 84 y 18; each clearly apart and in view. Soft even classroom light, no glare, everything sharp. No people, no hands. No text, no letters, no numbers, no logos, no watermark anywhere.",
+ "naksha": {
+  "people": [],
+  "clear": {
+   "big": [
+    {
+     "at": [
+      50.0,
+      22.2
+     ],
+     "box": [
+      32.8,
+      16.7,
+      67.2,
+      27.8
+     ],
+     "busy": 0.031
+    },
+    {
+     "at": [
+      31.2,
+      50.0
+     ],
+     "box": [
+      14.1,
+      44.4,
+      48.4,
+      55.6
+     ],
+     "busy": 0.032
+    },
+    {
+     "at": [
+      40.6,
+      36.1
+     ],
+     "box": [
+      23.4,
+      30.6,
+      57.8,
+      41.7
+     ],
+     "busy": 0.033
+    },
+    {
+     "at": [
+      65.6,
+      58.3
+     ],
+     "box": [
+      48.4,
+      52.8,
+      82.8,
+      63.9
+     ],
+     "busy": 0.035
+    }
+   ],
+   "label": [
+    {
+     "at": [
+      40.6,
+      23.6
+     ],
+     "box": [
+      32.8,
+      19.4,
+      48.4,
+      27.8
+     ],
+     "busy": 0.028
+    },
+    {
+     "at": [
+      31.2,
+      51.4
+     ],
+     "box": [
+      23.4,
+      47.2,
+      39.1,
+      55.6
+     ],
+     "busy": 0.029
+    },
+    {
+     "at": [
+      23.4,
+      31.9
+     ],
+     "box": [
+      15.6,
+      27.8,
+      31.2,
+      36.1
+     ],
+     "busy": 0.03
+    },
+    {
+     "at": [
+      56.2,
+      20.8
+     ],
+     "box": [
+      48.4,
+      16.7,
+      64.1,
+      25.0
+     ],
+     "busy": 0.03
+    }
+   ],
+   "mark": [
+    {
+     "at": [
+      52.3,
+      31.9
+     ],
+     "box": [
+      48.4,
+      27.8,
+      56.2,
+      36.1
+     ],
+     "busy": 0.026
+    },
+    {
+     "at": [
+      41.4,
+      23.6
+     ],
+     "box": [
+      37.5,
+      19.4,
+      45.3,
+      27.8
+     ],
+     "busy": 0.027
+    },
+    {
+     "at": [
+      41.4,
+      62.5
+     ],
+     "box": [
+      37.5,
+      58.3,
+      45.3,
+      66.7
+     ],
+     "busy": 0.027
+    },
+    {
+     "at": [
+      32.0,
+      48.6
+     ],
+     "box": [
+      28.1,
+      44.4,
+      35.9,
+      52.8
+     ],
+     "busy": 0.027
+    }
+   ]
+  },
+  "at": {
+   "O": [
+    8,
+    71.5
+   ],
+   "8.5 m": [
+    21.9,
+    71.5
+   ],
+   "Chalti cheez": [
+    21.5,
+    68.5
+   ],
+   "18.5 m": [
+    38.3,
+    71.5
+   ],
+   "aage": [
+    65.5,
+    71.5
+   ],
+   "48.5 m": [
+    87.5,
+    71.5
+   ],
+   "Velocity teer": [
+    29,
+    63
+   ],
+   "Displacement teer": [
+    63,
+    63
+   ],
+   "Naap patti": [
+    15,
+    76
+   ],
+   "Sutra": [
+    44,
+    28
+   ],
+   "s": [
+    84,
+    18
+   ]
+  },
+  "parts": [
+   {
+    "id": "chalti-cheez",
+    "name": "Chalti cheez",
+    "seen": "front",
+    "looks": "a small shiny bronze metal ball (a round magnet) sitting on the chalk x-axis",
+    "box": [
+     19.6,
+     65.4,
+     23.5,
+     71.6
+    ],
+    "inside": [
+     [
+      21.5,
+      68.4
+     ],
+     [
+      21,
+      67.4
+     ]
+    ],
+    "outside": [
+     [
+      17.5,
+      68
+     ],
+     [
+      25.5,
+      68
+     ],
+     [
+      21.5,
+      63.5
+     ],
+     [
+      21.5,
+      74.5
+     ],
+     [
+      18,
+      72
+     ],
+     [
+      25,
+      72
+     ]
+    ]
+   }
+  ],
+  "type": "cutaway",
+  "areas": {
+   "Chalti cheez": {
+    "poly": [
+     [
+      20.6,
+      70.8
+     ],
+     [
+      20.5,
+      70.6
+     ],
+     [
+      20.3,
+      70.3
+     ],
+     [
+      20.2,
+      69.7
+     ],
+     [
+      20.2,
+      69.4
+     ],
+     [
+      20.0,
+      69.2
+     ],
+     [
+      20.0,
+      68.6
+     ],
+     [
+      20.0,
+      68.3
+     ],
+     [
+      20.2,
+      67.8
+     ],
+     [
+      20.2,
+      67.5
+     ],
+     [
+      20.3,
+      67.2
+     ],
+     [
+      20.5,
+      66.9
+     ],
+     [
+      20.6,
+      66.7
+     ],
+     [
+      20.9,
+      66.4
+     ],
+     [
+      21.1,
+      66.4
+     ],
+     [
+      21.2,
+      66.1
+     ],
+     [
+      21.6,
+      66.1
+     ],
+     [
+      21.7,
+      66.1
+     ],
+     [
+      22.0,
+      66.4
+     ],
+     [
+      22.2,
+      66.4
+     ],
+     [
+      22.3,
+      66.7
+     ],
+     [
+      22.5,
+      66.9
+     ],
+     [
+      22.7,
+      67.2
+     ],
+     [
+      22.8,
+      67.8
+     ],
+     [
+      23.0,
+      68.1
+     ],
+     [
+      23.0,
+      68.3
+     ],
+     [
+      23.0,
+      68.9
+     ],
+     [
+      23.0,
+      69.2
+     ],
+     [
+      23.0,
+      69.7
+     ],
+     [
+      22.8,
+      70.0
+     ],
+     [
+      22.7,
+      70.3
+     ],
+     [
+      22.5,
+      70.6
+     ],
+     [
+      22.3,
+      70.8
+     ],
+     [
+      22.2,
+      71.1
+     ],
+     [
+      21.9,
+      71.4
+     ],
+     [
+      21.7,
+      71.4
+     ],
+     [
+      21.6,
+      71.4
+     ],
+     [
+      21.2,
+      71.4
+     ],
+     [
+      21.1,
+      71.1
+     ],
+     [
+      20.8,
+      71.1
+     ]
+    ],
+    "box": [
+     20.0,
+     66.1,
+     23.0,
+     71.4
+    ],
+    "share": 0.1,
+    "by": "sam"
+   },
+   "18.5 m": {
+    "poly": [
+     [
+      94.5,
+      71.7
+     ],
+     [
+      93.4,
+      69.7
+     ],
+     [
+      90.8,
+      71.1
+     ],
+     [
+      90.0,
+      69.4
+     ],
+     [
+      89.4,
+      71.1
+     ],
+     [
+      82.8,
+      71.1
+     ],
+     [
+      82.2,
+      69.7
+     ],
+     [
+      81.2,
+      71.1
+     ],
+     [
+      74.5,
+      71.1
+     ],
+     [
+      73.8,
+      69.4
+     ],
+     [
+      72.2,
+      71.4
+     ],
+     [
+      66.2,
+      71.1
+     ],
+     [
+      65.6,
+      69.7
+     ],
+     [
+      62.5,
+      71.4
+     ],
+     [
+      58.1,
+      71.4
+     ],
+     [
+      57.5,
+      69.7
+     ],
+     [
+      56.7,
+      71.4
+     ],
+     [
+      49.8,
+      71.4
+     ],
+     [
+      49.2,
+      69.7
+     ],
+     [
+      48.4,
+      71.4
+     ],
+     [
+      41.7,
+      71.4
+     ],
+     [
+      41.1,
+      69.7
+     ],
+     [
+      40.3,
+      71.4
+     ],
+     [
+      33.6,
+      71.4
+     ],
+     [
+      32.8,
+      69.7
+     ],
+     [
+      32.2,
+      71.4
+     ],
+     [
+      25.3,
+      71.4
+     ],
+     [
+      24.5,
+      69.7
+     ],
+     [
+      22.7,
+      71.7
+     ],
+     [
+      24.5,
+      73.3
+     ],
+     [
+      25.3,
+      71.7
+     ],
+     [
+      32.2,
+      71.7
+     ],
+     [
+      32.8,
+      73.1
+     ],
+     [
+      33.6,
+      71.7
+     ],
+     [
+      40.3,
+      71.7
+     ],
+     [
+      41.1,
+      73.3
+     ],
+     [
+      41.7,
+      71.7
+     ],
+     [
+      48.4,
+      71.7
+     ],
+     [
+      49.1,
+      73.1
+     ],
+     [
+      49.8,
+      71.7
+     ],
+     [
+      56.7,
+      71.7
+     ],
+     [
+      57.3,
+      73.1
+     ],
+     [
+      58.1,
+      71.7
+     ],
+     [
+      64.8,
+      71.7
+     ],
+     [
+      65.5,
+      73.1
+     ],
+     [
+      68.1,
+      71.4
+     ],
+     [
+      73.8,
+      73.1
+     ],
+     [
+      76.6,
+      71.4
+     ],
+     [
+      80.6,
+      71.4
+     ],
+     [
+      82.0,
+      73.1
+     ],
+     [
+      82.8,
+      71.4
+     ],
+     [
+      89.4,
+      71.4
+     ],
+     [
+      90.0,
+      73.1
+     ],
+     [
+      90.8,
+      71.4
+     ]
+    ],
+    "box": [
+     22.7,
+     69.4,
+     94.5,
+     73.3
+    ],
+    "share": 0.6,
+    "by": "grow"
+   },
+   "48.5 m": {
+    "poly": [
+     [
+      94.8,
+      71.4
+     ],
+     [
+      65.6,
+      69.7
+     ],
+     [
+      65.0,
+      71.4
+     ],
+     [
+      20.5,
+      71.9
+     ],
+     [
+      8.0,
+      70.3
+     ],
+     [
+      5.6,
+      71.9
+     ],
+     [
+      8.0,
+      73.6
+     ],
+     [
+      24.1,
+      71.9
+     ],
+     [
+      24.7,
+      73.6
+     ],
+     [
+      25.3,
+      71.9
+     ],
+     [
+      65.8,
+      73.3
+     ]
+    ],
+    "box": [
+     5.6,
+     69.7,
+     94.8,
+     73.6
+    ],
+    "share": 0.9,
+    "by": "sam"
+   }
+  },
+  "areas_v": 5
+ },
+ "source": {
+  "faces": "aankh",
+  "clear": "aankh",
+  "at": "ai-place",
+  "parts": "ai-place",
+  "type": "ai-place",
+  "areas": "aankh"
+ },
+ "used_in": [],
+ "verdicts": [],
+ "file": "pictures/x-axis.jpg"
+}

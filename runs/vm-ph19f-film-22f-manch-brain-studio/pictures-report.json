@@ -1,0 +1,74 @@
+{
+ "made": {
+  "graf-kaagaz": [
+   "graf-kaagaz.png"
+  ],
+  "do-raaste": [
+   "do-raaste.png"
+  ],
+  "seedhi-sadak": [
+   "seedhi-sadak.png"
+  ],
+  "niyam-board": [
+   "niyam-board.png"
+  ],
+  "sadak-graph": [
+   "sadak-graph.png"
+  ],
+  "varg": [
+   "varg-1.png",
+   "varg-2.png",
+   "varg-3.png",
+   "varg-4.png"
+  ],
+  "table": [
+   "table.png"
+  ],
+  "x-axis": [
+   "x-axis.png"
+  ],
+  "vt-graph": [
+   "vt-graph.png"
+  ],
+  "tulna-graph": [
+   "tulna-graph.png"
+  ],
+  "plate-sadak": [
+   "plate-sadak.png"
+  ],
+  "car-red": [
+   "car-red.png"
+  ]
+ },
+ "failed": [],
+ "pairs": {
+  "varg-1|varg-2": {
+   "jump": 2.84,
+   "face": null
+  },
+  "varg-2|varg-3": {
+   "jump": 3.15,
+   "face": null
+  },
+  "varg-3|varg-4": {
+   "jump": 1.54,
+   "face": null
+  }
+ },
+ "room": {
+  "graf-kaagaz.png": [
+   "top",
+   "bottom"
+  ],
+  "table.png": [
+   "left",
+   "top",
+   "right",
+   "bottom"
+  ],
+  "tulna-graph.png": [
+   "left",
+   "right"
+  ]
+ }
+}

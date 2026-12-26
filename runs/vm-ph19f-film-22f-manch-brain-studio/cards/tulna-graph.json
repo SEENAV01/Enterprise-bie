@@ -1,0 +1,238 @@
+{
+ "schema": "bie.picture-card/1",
+ "id": "413868c1d64ce4e4ba17bf4d4f8146a6889aa419",
+ "picture": "tulna-graph",
+ "world": "Uniform gaadi ka graph",
+ "size": [
+  1672,
+  941
+ ],
+ "prompt": "16:9 real photograph, seen straight on, of one clean sheet of white graph paper with a faint light-blue square grid, lying flat and filling the frame, soft even daylight, everything sharp. The sheet holds two separate graphs side by side, with an empty strip of paper between them from x 47 to x 53. Each graph has a black ink vertical axis and a black ink horizontal axis with small arrowheads. LEFT graph: axes from the corner at x 10 y 76 (vertical up to y 10, horizontal to x 44); one straight line rising evenly from x 12 y 73 to x 42 y 18, drawn as a solid violet ink line with an amber dashed line lying exactly on top of it along its whole length, so the two read as one line. RIGHT graph: axes from the corner at x 57 y 76 (vertical up to y 10, horizontal to x 92); one smooth blue ink curve that starts low at x 59 y 73, rises slowly and then more and more steeply, through x 66 y 67, x 76 y 54 and x 85 y 28, to x 88 y 12; an amber dashed straight line (a chord) joining the two points of the curve at x 66 y 67 and x 85 y 28, lying above the curve between them; and a solid violet straight line (a tangent) touching the curve at one point between them, at x 76 y 54, from x 70 y 64 to x 84 y 41, lying below the curve and clearly apart from the dashed chord. Nothing else is drawn. Where things sit (percent of the picture): Chord, the right graph's dashed chord, at x 76 y 46; Tangent, the right graph's violet tangent, lower part, at x 72 y 61; Curve, the right graph's blue curve, upper end, at x 87 y 16; each clearly apart and in view; the left graph's line at x 27 y 46. The paper under y 80 is plain. No text, no letters, no numbers, no tick labels, no logos, no watermark anywhere.",
+ "naksha": {
+  "people": [],
+  "clear": {
+   "big": [
+    {
+     "at": [
+      28.1,
+      13.9
+     ],
+     "box": [
+      10.9,
+      8.3,
+      45.3,
+      19.4
+     ],
+     "busy": 0.226
+    },
+    {
+     "at": [
+      75.0,
+      11.1
+     ],
+     "box": [
+      57.8,
+      5.6,
+      92.2,
+      16.7
+     ],
+     "busy": 0.238
+    },
+    {
+     "at": [
+      34.4,
+      61.1
+     ],
+     "box": [
+      17.2,
+      55.6,
+      51.6,
+      66.7
+     ],
+     "busy": 0.266
+    },
+    {
+     "at": [
+      73.4,
+      25.0
+     ],
+     "box": [
+      56.2,
+      19.4,
+      90.6,
+      30.6
+     ],
+     "busy": 0.375
+    }
+   ],
+   "label": [
+    {
+     "at": [
+      14.1,
+      15.3
+     ],
+     "box": [
+      6.2,
+      11.1,
+      21.9,
+      19.4
+     ],
+     "busy": 0.185
+    },
+    {
+     "at": [
+      43.8,
+      15.3
+     ],
+     "box": [
+      35.9,
+      11.1,
+      51.6,
+      19.4
+     ],
+     "busy": 0.195
+    },
+    {
+     "at": [
+      81.2,
+      15.3
+     ],
+     "box": [
+      73.4,
+      11.1,
+      89.1,
+      19.4
+     ],
+     "busy": 0.197
+    },
+    {
+     "at": [
+      14.1,
+      26.4
+     ],
+     "box": [
+      6.2,
+      22.2,
+      21.9,
+      30.6
+     ],
+     "busy": 0.201
+    }
+   ],
+   "mark": [
+    {
+     "at": [
+      11.7,
+      15.3
+     ],
+     "box": [
+      7.8,
+      11.1,
+      15.6,
+      19.4
+     ],
+     "busy": 0.177
+    },
+    {
+     "at": [
+      24.2,
+      15.3
+     ],
+     "box": [
+      20.3,
+      11.1,
+      28.1,
+      19.4
+     ],
+     "busy": 0.186
+    },
+    {
+     "at": [
+      77.3,
+      15.3
+     ],
+     "box": [
+      73.4,
+      11.1,
+      81.2,
+      19.4
+     ],
+     "busy": 0.19
+    },
+    {
+     "at": [
+      41.4,
+      15.3
+     ],
+     "box": [
+      37.5,
+      11.1,
+      45.3,
+      19.4
+     ],
+     "busy": 0.19
+    }
+   ]
+  },
+  "at": {
+   "Chord": [
+    77,
+    49.5
+   ],
+   "Tangent": [
+    87,
+    49
+   ],
+   "Curve": [
+    91.5,
+    22
+   ],
+   "seedhi rekha": [
+    24,
+    45
+   ]
+  },
+  "type": "cutaway",
+  "areas": {
+   "seedhi rekha": {
+    "poly": [
+     [
+      42.3,
+      22.5
+     ],
+     [
+      35.5,
+      30.3
+     ],
+     [
+      6.2,
+      67.5
+     ],
+     [
+      6.2,
+      68.3
+     ]
+    ],
+    "box": [
+     6.2,
+     22.5,
+     42.3,
+     68.3
+    ],
+    "share": 0.4,
+    "by": "sam"
+   }
+  },
+  "areas_v": 5
+ },
+ "source": {
+  "faces": "aankh",
+  "clear": "aankh",
+  "at": "ai-place",
+  "type": "ai-place",
+  "areas": "aankh"
+ },
+ "used_in": [],
+ "verdicts": [],
+ "file": "pictures/tulna-graph.jpg"
+}

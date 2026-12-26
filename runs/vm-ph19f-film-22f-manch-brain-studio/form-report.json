@@ -1,0 +1,63 @@
+{
+ "gaps": [
+  "line 1: Haath goes somewhere, and the picture has no cut part of it; its road is drawn",
+  "line 1: a graph is asked for but no curve in graph_data fits",
+  "line 2: naapna, but the map gives no two levels to measure between",
+  "line 8: naapna, but the map gives no two levels to measure between",
+  "line 8: a graph is asked for but no curve in graph_data fits",
+  "line 9: label 'd(constant)/dt = 0' is not said in the line",
+  "line 15: screen words '=': no table says how to show them",
+  "line 20: naapna, but the map gives no two levels to measure between",
+  "line 20: label 'a' is not said in the line",
+  "line 24: mitna, but its badlaav names none of ['Sutra']",
+  "line 28: label '?' is not said in the line",
+  "line 29: mitna, but its badlaav names none of ['Sutra']",
+  "line 31: a graph is asked for but no curve in graph_data fits",
+  "line 33: a graph is asked for but no curve in graph_data fits",
+  "line 42: a graph is asked for but no curve in graph_data fits"
+ ],
+ "shots": 15,
+ "lines": 42,
+ "jagah": [],
+ "manch": [
+  "S14"
+ ],
+ "raftaar": {
+  "drishya_second": 18.5,
+  "sabse_lamba": 98.9
+ },
+ "missing_voices": 0,
+ "checks": {
+  "problems": [
+   "there are 15 shots; this long film needs 5 to 14",
+   "S7 sentence 1: roman is missing or too short",
+   "S13 sentence 1: part 'Chalti cheez' gos here but the line does not name it (dikhaya = bola)",
+   "S4: the image_prompt asks the picture for a 'empty boxes'; BIE draws counts and lists over the picture, so write only that the space is left clear",
+   "S1 sentence 1: the chhaya asks this line to show a thing that moves (kriya aana-jaana), but nothing on the screen moves or changes; show it (a move, a part's act, an effect, a step)",
+   "S11 sentence 10: the chhaya asks this line to show a thing that moves (kriya aana-jaana), but nothing on the screen moves or changes; show it (a move, a part's act, an effect, a step)",
+   "no sentence is a prerequisite (what the learner must know first); every film has at least one"
+  ],
+  "pictures": [
+   "shot S14: no picture in pictures.json"
+  ]
+ },
+ "fixes": [
+  "line 1 raasta: 'graph kaagaz → P ke paas' -> 'Haath → P ke paas'",
+  "line 4 raasta: 'shuruaat → table wala raasta → manzil: v' -> 'Data card → table wala raasta → manzil: v'",
+  "line 4 dekhna: 'data card table wale raaste par chale; rows bharein, aakhri column 3.84 par tike' -> \"data card table wale raaste par padaav-padaav chale, Table 2.1 ke padaav se guzre aur manzil v tak pahunche; manzil par '3.84' tike\"",
+  "line 5 raasta: 'shuruaat → calculus wala raasta → manzil: v' -> 'Sutra → calculus wala raasta → manzil: v'",
+  "line 8 dekhna: \"khambe ki position har pal wahi; graph par leti seedhi rekha, uska slope 0; niyam 1 ke khaane mein 'd(constant)/dt = 0'\" -> \"khambe ki position har pal wahi; graph par uski leti seedhi rekha (khamba O par hai, isliye t-axis ke saath hi), uska slope 0; graph ke paas 'd(constant)/dt = 0'\"",
+  "line 9 dekhna: \"tⁿ ki power 'n' neeche utar kar aage aaye, upar n−1 bache; phir usi chaal se t² → 2t aur t³ → 3t²\" -> \"niyam 1 ke khaane mein 'd(constant)/dt = 0' likha rahe; niyam 2 ke khaane mein tⁿ ki power 'n' neeche utar kar aage aaye, upar n−1 bache; phir usi chaal se t² → 2t aur t³ → 3t²\""
+ ],
+ "sawaal": {
+  "asked": 12,
+  "passed": 8,
+  "failed": [
+   "L9: 'd(constant)/dt = 0' is on the screen — 'd(constant)/dt = 0' not shown",
+   "L40: '10 m s⁻¹' is on the screen — '10 m s⁻¹' not shown",
+   "L41: 'v = 10 m s⁻¹' is on the screen — 'v = 10 m s⁻¹' not shown",
+   "L41: 'average = 10 m s⁻¹' is on the screen — 'average = 10 m s⁻¹' not shown"
+  ],
+  "unchecked": 72
+ }
+}

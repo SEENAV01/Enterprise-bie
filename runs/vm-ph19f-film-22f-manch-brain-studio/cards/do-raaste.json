@@ -1,0 +1,956 @@
+{
+ "schema": "bie.picture-card/1",
+ "id": "76b3e83594341dabc584cb4a258fc082a1823fe4",
+ "picture": "do-raaste",
+ "world": "Do raaste",
+ "size": [
+  1672,
+  941
+ ],
+ "prompt": "16:9 real aerial photograph taken by a drone looking straight down from high above, of flat open dry land (pale ochre earth with sparse low green scrub and a few small round trees), calm and simple, soft morning light, everything sharp. Two round paved plazas of light-grey stone, each about 12 % of the picture wide: the START plaza near the top right, centred at x 70 y 15, and the END plaza lower down, centred at x 70 y 68. Three roads join them, clearly apart from one another: (1) the RIGHT road: a wide dark asphalt road with one white centre line, running perfectly straight down along x 70 from the bottom of the start plaza (y 26) to the top of the end plaza (y 57); (2) the MIDDLE road: a narrower light-grey paved road that leaves the start plaza at its lower left (x 65 y 24) and bows out to the left in one smooth arc through x 49 at y 46, coming back into the end plaza at its left side (x 64 y 68); along it four small round stopping circles of paved stone, at about x 57 y 31, x 50 y 40, x 49 y 51 and x 55 y 61; beside the second circle, on its left at x 40 y 40, one small empty square of paved stone; (3) the LEFT road: a thin pale winding dirt track that leaves the start plaza on its left (x 64 y 13), runs left across the top to x 32 y 10, then winds down the left third of the picture in many tight bends (between x 12 and x 30, from y 14 to y 72), and at the bottom runs right along y 79 into the end plaza from its lower left. Where things sit (percent of the picture): shuruaat, the start plaza's middle, at x 70 y 15; Data card, the head of the middle road just below the start plaza, at x 58 y 30; Sutra, the head of the right road just below the start plaza, at x 70 y 31; table wala raasta, the middle road, from x 65 y 24 through x 57 y 31, x 50 y 40, x 49 y 51, x 55 y 61 to x 64 y 68; Table 2.1, the small paved square, at x 40 y 40; calculus wala raasta, the right road, at x 70 y 45; manzil: v, the end plaza's middle, at x 70 y 68; each clearly apart and in view. The land under y 84 is plain and empty. No vehicles, no people, no animals, no buildings, no poles. No text, no letters, no numbers, no signs, no road markings except the one white centre line, no logos, no watermark anywhere.",
+ "naksha": {
+  "people": [],
+  "clear": {
+   "big": [
+    {
+     "at": [
+      81.2,
+      75.0
+     ],
+     "box": [
+      64.1,
+      69.4,
+      98.4,
+      80.6
+     ],
+     "busy": 0.623
+    },
+    {
+     "at": [
+      81.2,
+      11.1
+     ],
+     "box": [
+      64.1,
+      5.6,
+      98.4,
+      16.7
+     ],
+     "busy": 0.644
+    },
+    {
+     "at": [
+      42.2,
+      22.2
+     ],
+     "box": [
+      25.0,
+      16.7,
+      59.4,
+      27.8
+     ],
+     "busy": 0.732
+    },
+    {
+     "at": [
+      45.3,
+      61.1
+     ],
+     "box": [
+      28.1,
+      55.6,
+      62.5,
+      66.7
+     ],
+     "busy": 0.751
+    }
+   ],
+   "label": [
+    {
+     "at": [
+      71.9,
+      76.4
+     ],
+     "box": [
+      64.1,
+      72.2,
+      79.7,
+      80.6
+     ],
+     "busy": 0.521
+    },
+    {
+     "at": [
+      71.9,
+      12.5
+     ],
+     "box": [
+      64.1,
+      8.3,
+      79.7,
+      16.7
+     ],
+     "busy": 0.532
+    },
+    {
+     "at": [
+      39.1,
+      59.7
+     ],
+     "box": [
+      31.2,
+      55.6,
+      46.9,
+      63.9
+     ],
+     "busy": 0.56
+    },
+    {
+     "at": [
+      9.4,
+      76.4
+     ],
+     "box": [
+      1.6,
+      72.2,
+      17.2,
+      80.6
+     ],
+     "busy": 0.564
+    }
+   ],
+   "mark": [
+    {
+     "at": [
+      69.5,
+      73.6
+     ],
+     "box": [
+      65.6,
+      69.4,
+      73.4,
+      77.8
+     ],
+     "busy": 0.232
+    },
+    {
+     "at": [
+      69.5,
+      15.3
+     ],
+     "box": [
+      65.6,
+      11.1,
+      73.4,
+      19.4
+     ],
+     "busy": 0.267
+    },
+    {
+     "at": [
+      43.0,
+      59.7
+     ],
+     "box": [
+      39.1,
+      55.6,
+      46.9,
+      63.9
+     ],
+     "busy": 0.512
+    },
+    {
+     "at": [
+      30.5,
+      62.5
+     ],
+     "box": [
+      26.6,
+      58.3,
+      34.4,
+      66.7
+     ],
+     "busy": 0.534
+    }
+   ]
+  },
+  "at": {
+   "shuruaat": [
+    69,
+    12
+   ],
+   "Data card": [
+    60,
+    22.5
+   ],
+   "Sutra": [
+    69,
+    30
+   ],
+   "table wala raasta": [
+    [
+     57.5,
+     26
+    ],
+    [
+     51,
+     38
+    ],
+    [
+     49,
+     52.5
+    ],
+    [
+     54,
+     64
+    ],
+    [
+     63,
+     71
+    ]
+   ],
+   "Table 2.1": [
+    43,
+    38
+   ],
+   "calculus wala raasta": [
+    69,
+    45
+   ],
+   "manzil: v": [
+    69,
+    74
+   ]
+  },
+  "type": "cutaway",
+  "areas": {
+   "shuruaat": {
+    "poly": [
+     [
+      68.8,
+      24.2
+     ],
+     [
+      67.8,
+      23.9
+     ],
+     [
+      67.0,
+      23.6
+     ],
+     [
+      66.1,
+      23.1
+     ],
+     [
+      65.3,
+      22.2
+     ],
+     [
+      64.7,
+      21.1
+     ],
+     [
+      64.1,
+      20.0
+     ],
+     [
+      63.7,
+      18.6
+     ],
+     [
+      63.3,
+      17.2
+     ],
+     [
+      63.1,
+      15.6
+     ],
+     [
+      63.1,
+      14.2
+     ],
+     [
+      63.1,
+      12.5
+     ],
+     [
+      63.4,
+      11.1
+     ],
+     [
+      63.7,
+      9.7
+     ],
+     [
+      64.2,
+      8.3
+     ],
+     [
+      64.8,
+      7.2
+     ],
+     [
+      65.5,
+      6.4
+     ],
+     [
+      66.2,
+      5.6
+     ],
+     [
+      67.2,
+      5.0
+     ],
+     [
+      68.0,
+      4.7
+     ],
+     [
+      68.9,
+      4.4
+     ],
+     [
+      69.8,
+      4.7
+     ],
+     [
+      70.6,
+      5.0
+     ],
+     [
+      71.6,
+      5.6
+     ],
+     [
+      72.3,
+      6.4
+     ],
+     [
+      73.0,
+      7.5
+     ],
+     [
+      73.6,
+      8.6
+     ],
+     [
+      73.9,
+      10.0
+     ],
+     [
+      74.4,
+      11.4
+     ],
+     [
+      74.5,
+      13.1
+     ],
+     [
+      74.5,
+      14.4
+     ],
+     [
+      74.5,
+      16.1
+     ],
+     [
+      74.2,
+      17.5
+     ],
+     [
+      73.9,
+      18.9
+     ],
+     [
+      73.4,
+      20.3
+     ],
+     [
+      72.8,
+      21.4
+     ],
+     [
+      72.2,
+      22.2
+     ],
+     [
+      71.4,
+      23.1
+     ],
+     [
+      70.5,
+      23.6
+     ],
+     [
+      69.7,
+      23.9
+     ]
+    ],
+    "box": [
+     63.1,
+     4.4,
+     74.5,
+     24.2
+    ],
+    "share": 1.8,
+    "by": "sam"
+   },
+   "Data card": {
+    "poly": [
+     [
+      68.1,
+      4.2
+     ],
+     [
+      63.9,
+      8.6
+     ],
+     [
+      63.1,
+      18.9
+     ],
+     [
+      56.2,
+      23.9
+     ],
+     [
+      48.6,
+      37.2
+     ],
+     [
+      40.6,
+      34.4
+     ],
+     [
+      40.6,
+      41.1
+     ],
+     [
+      49.1,
+      39.2
+     ],
+     [
+      47.3,
+      53.6
+     ],
+     [
+      52.7,
+      66.1
+     ],
+     [
+      62.7,
+      73.6
+     ],
+     [
+      65.3,
+      82.2
+     ],
+     [
+      69.5,
+      84.2
+     ],
+     [
+      73.0,
+      81.4
+     ],
+     [
+      74.7,
+      75.6
+     ],
+     [
+      74.4,
+      70.6
+     ],
+     [
+      72.3,
+      65.6
+     ],
+     [
+      69.4,
+      63.9
+     ],
+     [
+      68.9,
+      61.7
+     ],
+     [
+      62.7,
+      71.4
+     ],
+     [
+      55.9,
+      65.8
+     ],
+     [
+      55.5,
+      62.2
+     ],
+     [
+      53.1,
+      62.2
+     ],
+     [
+      50.2,
+      55.8
+     ],
+     [
+      50.8,
+      51.4
+     ],
+     [
+      49.5,
+      49.2
+     ],
+     [
+      50.3,
+      41.7
+     ],
+     [
+      52.3,
+      39.4
+     ],
+     [
+      52.2,
+      35.3
+     ],
+     [
+      55.2,
+      29.7
+     ],
+     [
+      58.6,
+      28.6
+     ],
+     [
+      60.0,
+      24.2
+     ],
+     [
+      63.9,
+      20.3
+     ],
+     [
+      69.1,
+      23.9
+     ],
+     [
+      73.4,
+      20.0
+     ],
+     [
+      74.5,
+      15.6
+     ],
+     [
+      73.8,
+      8.9
+     ],
+     [
+      71.1,
+      5.0
+     ]
+    ],
+    "box": [
+     40.6,
+     4.2,
+     74.7,
+     84.2
+    ],
+    "share": 5.6,
+    "by": "grow"
+   },
+   "Table 2.1": {
+    "poly": [
+     [
+      68.0,
+      4.2
+     ],
+     [
+      63.7,
+      8.9
+     ],
+     [
+      63.1,
+      18.9
+     ],
+     [
+      56.2,
+      23.9
+     ],
+     [
+      48.8,
+      36.9
+     ],
+     [
+      40.6,
+      34.4
+     ],
+     [
+      40.5,
+      39.7
+     ],
+     [
+      43.6,
+      41.4
+     ],
+     [
+      45.5,
+      39.2
+     ],
+     [
+      49.1,
+      39.2
+     ],
+     [
+      47.2,
+      52.5
+     ],
+     [
+      52.8,
+      66.7
+     ],
+     [
+      62.7,
+      73.6
+     ],
+     [
+      65.3,
+      82.2
+     ],
+     [
+      69.7,
+      84.2
+     ],
+     [
+      72.8,
+      81.7
+     ],
+     [
+      74.5,
+      76.7
+     ],
+     [
+      74.5,
+      71.1
+     ],
+     [
+      72.3,
+      65.6
+     ],
+     [
+      69.2,
+      63.6
+     ],
+     [
+      68.9,
+      60.6
+     ],
+     [
+      68.9,
+      63.1
+     ],
+     [
+      65.3,
+      65.6
+     ],
+     [
+      63.0,
+      71.1
+     ],
+     [
+      59.5,
+      69.7
+     ],
+     [
+      55.9,
+      65.8
+     ],
+     [
+      55.5,
+      62.2
+     ],
+     [
+      53.0,
+      61.9
+     ],
+     [
+      50.2,
+      55.8
+     ],
+     [
+      50.8,
+      51.4
+     ],
+     [
+      49.5,
+      49.2
+     ],
+     [
+      50.3,
+      41.7
+     ],
+     [
+      52.5,
+      38.9
+     ],
+     [
+      52.2,
+      35.3
+     ],
+     [
+      56.1,
+      28.6
+     ],
+     [
+      58.6,
+      28.6
+     ],
+     [
+      59.8,
+      24.4
+     ],
+     [
+      63.9,
+      20.3
+     ],
+     [
+      69.2,
+      23.9
+     ],
+     [
+      73.6,
+      19.7
+     ],
+     [
+      74.5,
+      15.6
+     ],
+     [
+      73.6,
+      8.3
+     ]
+    ],
+    "box": [
+     40.5,
+     4.2,
+     74.5,
+     84.2
+    ],
+    "share": 5.6,
+    "by": "grow"
+   },
+   "calculus wala raasta": {
+    "poly": [
+     [
+      70.6,
+      23.9
+     ],
+     [
+      70.8,
+      64.2
+     ],
+     [
+      67.2,
+      63.9
+     ],
+     [
+      67.0,
+      24.2
+     ]
+    ],
+    "box": [
+     67.0,
+     23.9,
+     70.8,
+     64.2
+    ],
+    "share": 1.6,
+    "by": "sam"
+   },
+   "manzil: v": {
+    "poly": [
+     [
+      68.4,
+      84.2
+     ],
+     [
+      67.7,
+      84.2
+     ],
+     [
+      66.7,
+      83.6
+     ],
+     [
+      65.9,
+      82.8
+     ],
+     [
+      65.2,
+      81.9
+     ],
+     [
+      64.5,
+      80.8
+     ],
+     [
+      63.9,
+      79.4
+     ],
+     [
+      63.4,
+      78.1
+     ],
+     [
+      63.1,
+      76.7
+     ],
+     [
+      63.0,
+      75.0
+     ],
+     [
+      63.0,
+      73.3
+     ],
+     [
+      63.1,
+      71.9
+     ],
+     [
+      63.4,
+      70.3
+     ],
+     [
+      63.9,
+      68.9
+     ],
+     [
+      64.4,
+      67.5
+     ],
+     [
+      65.0,
+      66.4
+     ],
+     [
+      65.8,
+      65.6
+     ],
+     [
+      66.6,
+      64.7
+     ],
+     [
+      67.5,
+      64.2
+     ],
+     [
+      68.3,
+      63.9
+     ],
+     [
+      69.2,
+      63.9
+     ],
+     [
+      70.2,
+      64.2
+     ],
+     [
+      71.1,
+      64.7
+     ],
+     [
+      71.9,
+      65.3
+     ],
+     [
+      72.7,
+      66.4
+     ],
+     [
+      73.3,
+      67.5
+     ],
+     [
+      73.8,
+      68.6
+     ],
+     [
+      74.2,
+      70.0
+     ],
+     [
+      74.5,
+      71.7
+     ],
+     [
+      74.7,
+      73.3
+     ],
+     [
+      74.7,
+      74.7
+     ],
+     [
+      74.5,
+      76.4
+     ],
+     [
+      74.4,
+      78.1
+     ],
+     [
+      73.9,
+      79.4
+     ],
+     [
+      73.4,
+      80.6
+     ],
+     [
+      72.8,
+      81.7
+     ],
+     [
+      72.0,
+      82.8
+     ],
+     [
+      71.2,
+      83.6
+     ],
+     [
+      70.3,
+      83.9
+     ],
+     [
+      69.4,
+      84.2
+     ]
+    ],
+    "box": [
+     63.0,
+     63.9,
+     74.7,
+     84.2
+    ],
+    "share": 1.9,
+    "by": "sam"
+   }
+  },
+  "areas_v": 5
+ },
+ "source": {
+  "faces": "aankh",
+  "clear": "aankh",
+  "at": "ai-place",
+  "type": "ai-place",
+  "areas": "aankh"
+ },
+ "used_in": [],
+ "verdicts": [],
+ "file": "pictures/do-raaste.jpg"
+}

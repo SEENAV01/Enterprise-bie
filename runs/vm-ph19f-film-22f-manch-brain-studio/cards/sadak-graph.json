@@ -1,0 +1,342 @@
+{
+ "schema": "bie.picture-card/1",
+ "id": "3e1f1da3b7bda27df6cbddb488d6433874295850",
+ "picture": "sadak-graph",
+ "world": "Sadak aur graph",
+ "size": [
+  1672,
+  941
+ ],
+ "prompt": "16:9 picture in two parts, like a television science explainer. LOWER PART (from y 46 down): a real photograph, side view, of a straight empty road crossing flat farmland in North India, running level from the left edge to the right edge, its far edge at y 64 and its near edge at y 74; on the near roadside at x 22, one plain grey concrete electric pole stands from its foot at y 74 up to its top at y 48, with a short crossbar; a green field in front of the road fills the bottom (plain under y 80); flat fields and a pale-blue sky above the far side. UPPER PART: one flat clean white graph panel with slightly rounded corners and a thin grey border, floating over the sky from x 32 to x 92 and y 5 to y 44, with a faint light-grey square grid; on it two axis lines with small arrowheads: a thin black vertical axis at x 38 from y 40 up to y 9, and the horizontal axis at y 40 from x 38 to x 88, this horizontal axis drawn as a bold mid-grey line (the same grey as the pole); nothing else on the panel: no curve, no points. Nothing stands in front of the pole or the panel. Where things sit (percent of the picture): Bijli ka khamba, the pole, at x 22 y 61; Position-time graph, the panel's open middle, at x 56 y 20; d(constant)/dt = 0, just above the bold horizontal axis on the right, at x 75 y 34; each clearly apart and in view. Natural daylight in the photograph, everything sharp. No people, no vehicles, no animals. No text, no letters, no numbers, no tick labels, no logos, no watermark anywhere.",
+ "naksha": {
+  "people": [],
+  "clear": {
+   "big": [
+    {
+     "at": [
+      37.5,
+      61.1
+     ],
+     "box": [
+      20.3,
+      55.6,
+      54.7,
+      66.7
+     ],
+     "busy": 0.164
+    },
+    {
+     "at": [
+      67.2,
+      36.1
+     ],
+     "box": [
+      50.0,
+      30.6,
+      84.4,
+      41.7
+     ],
+     "busy": 0.243
+    },
+    {
+     "at": [
+      67.2,
+      13.9
+     ],
+     "box": [
+      50.0,
+      8.3,
+      84.4,
+      19.4
+     ],
+     "busy": 0.254
+    },
+    {
+     "at": [
+      60.9,
+      25.0
+     ],
+     "box": [
+      43.8,
+      19.4,
+      78.1,
+      30.6
+     ],
+     "busy": 0.29
+    }
+   ],
+   "label": [
+    {
+     "at": [
+      12.5,
+      26.4
+     ],
+     "box": [
+      4.7,
+      22.2,
+      20.3,
+      30.6
+     ],
+     "busy": 0.032
+    },
+    {
+     "at": [
+      20.3,
+      15.3
+     ],
+     "box": [
+      12.5,
+      11.1,
+      28.1,
+      19.4
+     ],
+     "busy": 0.034
+    },
+    {
+     "at": [
+      10.9,
+      37.5
+     ],
+     "box": [
+      3.1,
+      33.3,
+      18.8,
+      41.7
+     ],
+     "busy": 0.067
+    },
+    {
+     "at": [
+      50.0,
+      62.5
+     ],
+     "box": [
+      42.2,
+      58.3,
+      57.8,
+      66.7
+     ],
+     "busy": 0.087
+    }
+   ],
+   "mark": [
+    {
+     "at": [
+      10.2,
+      51.4
+     ],
+     "box": [
+      6.2,
+      47.2,
+      14.1,
+      55.6
+     ],
+     "busy": 0.029
+    },
+    {
+     "at": [
+      7.0,
+      40.3
+     ],
+     "box": [
+      3.1,
+      36.1,
+      10.9,
+      44.4
+     ],
+     "busy": 0.03
+    },
+    {
+     "at": [
+      24.2,
+      12.5
+     ],
+     "box": [
+      20.3,
+      8.3,
+      28.1,
+      16.7
+     ],
+     "busy": 0.03
+    },
+    {
+     "at": [
+      16.4,
+      26.4
+     ],
+     "box": [
+      12.5,
+      22.2,
+      20.3,
+      30.6
+     ],
+     "busy": 0.031
+    }
+   ]
+  },
+  "at": {
+   "Bijli ka khamba": [
+    17.6,
+    61
+   ],
+   "Position-time graph": [
+    62,
+    28
+   ],
+   "d(constant)/dt = 0": [
+    74,
+    43
+   ]
+  },
+  "type": "cutaway",
+  "areas": {
+   "Bijli ka khamba": {
+    "poly": [
+     [
+      17.5,
+      43.6
+     ],
+     [
+      16.7,
+      45.3
+     ],
+     [
+      15.3,
+      44.4
+     ],
+     [
+      15.0,
+      45.6
+     ],
+     [
+      16.7,
+      46.1
+     ],
+     [
+      17.3,
+      46.9
+     ],
+     [
+      17.0,
+      78.1
+     ],
+     [
+      18.1,
+      78.3
+     ],
+     [
+      18.1,
+      46.7
+     ],
+     [
+      18.8,
+      45.8
+     ],
+     [
+      20.2,
+      46.1
+     ],
+     [
+      20.0,
+      44.7
+     ],
+     [
+      19.4,
+      45.6
+     ],
+     [
+      18.8,
+      45.6
+     ],
+     [
+      18.1,
+      44.7
+     ],
+     [
+      18.0,
+      43.6
+     ]
+    ],
+    "box": [
+     15.0,
+     43.6,
+     20.2,
+     78.3
+    ],
+    "share": 0.4,
+    "by": "sam"
+   },
+   "Position-time graph": {
+    "poly": [
+     [
+      88.4,
+      6.4
+     ],
+     [
+      88.1,
+      54.7
+     ],
+     [
+      30.2,
+      54.2
+     ],
+     [
+      30.8,
+      5.6
+     ]
+    ],
+    "box": [
+     30.2,
+     5.6,
+     88.4,
+     54.7
+    ],
+    "share": 28.2,
+    "by": "grow"
+   },
+   "d(constant)/dt = 0": {
+    "poly": [
+     [
+      88.4,
+      6.4
+     ],
+     [
+      88.6,
+      53.6
+     ],
+     [
+      87.8,
+      55.0
+     ],
+     [
+      30.2,
+      54.4
+     ],
+     [
+      30.6,
+      5.6
+     ]
+    ],
+    "box": [
+     30.2,
+     5.6,
+     88.6,
+     55.0
+    ],
+    "share": 28.3,
+    "by": "grow"
+   }
+  },
+  "areas_v": 5
+ },
+ "source": {
+  "faces": "aankh",
+  "clear": "aankh",
+  "at": "ai-place",
+  "type": "ai-place",
+  "areas": "aankh"
+ },
+ "used_in": [],
+ "verdicts": [],
+ "file": "pictures/sadak-graph.jpg"
+}

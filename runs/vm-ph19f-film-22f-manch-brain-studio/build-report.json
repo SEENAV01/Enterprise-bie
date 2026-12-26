@@ -1,0 +1,50 @@
+{
+ "page": "/var/lib/bie/runs/ph19f-film-22f-manch/work/built/film.html",
+ "tall": "/var/lib/bie/runs/ph19f-film-22f-manch/work/built/tall.html",
+ "voice": "kokoro hf_alpha",
+ "problems": [
+  "there are 15 shots; this long film needs 5 to 14",
+  "S2 sentence 3: move label 'x = 0.08 t³' is not spoken in this sentence (dikhaya = bola)",
+  "S6 sentence 1: pin 'Niyam 1' is not spoken in this sentence (dikhaya = bola)",
+  "S6 sentence 1: pin 'Niyam 2' is not spoken in this sentence (dikhaya = bola)",
+  "S7 sentence 1: roman is missing or too short",
+  "S9 sentence 1: move label '3.84' is not spoken in this sentence (dikhaya = bola)",
+  "S11 sentence 10: part 'Chalti cheez' gos here but the line does not name it (dikhaya = bola)",
+  "S13 sentence 1: part 'Chalti cheez' gos here but the line does not name it (dikhaya = bola)",
+  "S1 sentence 1: dot ends at 'P ke paas', which the line does not say; to is the place the line itself names (rule E1)",
+  "S1 sentence 1: dot moves but the line neither names it nor speaks of moving (rule E8); remove the move: the light, labels and camera keep the picture alive",
+  "S11 sentence 4: the line only names chalti_cheez and does not say it acts; light it (glow) instead of go (rule E2)",
+  "S11 sentence 10: the line only names chalti_cheez and does not say it acts; light it (glow) instead of go (rule E2)",
+  "no sentence is a prerequisite (what the learner must know first); every film has at least one"
+ ],
+ "dream_problems": [],
+ "missing": [],
+ "no_english": [],
+ "parts": {
+  "wanted": 2,
+  "cut": 2,
+  "problems": []
+ },
+ "side_voices": 0,
+ "flip_books": 1,
+ "jumps": {
+  "varg-1|varg-2": {
+   "jump": 2.84,
+   "face": null,
+   "how": "film"
+  },
+  "varg-2|varg-3": {
+   "jump": 3.15,
+   "face": null,
+   "how": "film"
+  },
+  "varg-3|varg-4": {
+   "jump": 1.54,
+   "face": null,
+   "how": "film"
+  }
+ },
+ "cuts": [],
+ "minutes": 4.9,
+ "page_mb": 6.0
+}

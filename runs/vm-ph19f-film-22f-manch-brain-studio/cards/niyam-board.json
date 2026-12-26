@@ -1,0 +1,482 @@
+{
+ "schema": "bie.picture-card/1",
+ "id": "eee0b38184f7d5e65ad98ceb9ce2518c13292592",
+ "picture": "niyam-board",
+ "world": "Niyam ka board",
+ "size": [
+  1672,
+  941
+ ],
+ "prompt": "16:9 real photograph, seen straight on and level, of a clean empty dark-green classroom chalkboard filling the picture, its thin wooden frame just inside the picture edges (at x 3, x 97 and y 3) and a wooden chalk ledge along its bottom at y 80, the plain cream wall below the ledge. Nothing is written on the board. Fixed at the top of the board with four small round black magnets: one large plain white card from x 14 to x 86 and y 7 to y 35, divided by one thin vertical grey line at x 50 into two equal empty boxes. Below the card the board is open and empty from x 8 to x 72, y 40 to y 76 (a big clear space for working). On the right of the board, taped by its corners with clear tape at x 79 to x 92 and y 40 to y 54: one small printed photograph of a small red hatchback car seen from the side. Standing on the chalk ledge at the bottom right, leaning against the board, one closed hardback book with a plain dark-blue cover facing the camera, from x 79 to x 91 and y 60 to y 79. Three short sticks of white chalk lie on the ledge at the far left. Where things sit (percent of the picture): Niyam card, the white card's middle, at x 50 y 21; Niyam 1, the left box, at x 32 y 21; Niyam 2, the right box, at x 66 y 23; n, the upper right of the right box, at x 77 y 13; Sutra, the open board below the card, at x 40 y 58; Gaadi, the car photograph, at x 85 y 47; Maths ki kitaab, the blue book, at x 85 y 70; each clearly apart and in view. Soft even classroom light, no glare on the board, everything sharp. No people. No text, no letters, no numbers, no formulas, no logos, no watermark anywhere: nothing written on the card, the board, the book or the photograph.",
+ "naksha": {
+  "people": [],
+  "clear": {
+   "big": [
+    {
+     "at": [
+      54.7,
+      50.0
+     ],
+     "box": [
+      37.5,
+      44.4,
+      71.9,
+      55.6
+     ],
+     "busy": 0.024
+    },
+    {
+     "at": [
+      21.9,
+      66.7
+     ],
+     "box": [
+      4.7,
+      61.1,
+      39.1,
+      72.2
+     ],
+     "busy": 0.024
+    },
+    {
+     "at": [
+      57.8,
+      63.9
+     ],
+     "box": [
+      40.6,
+      58.3,
+      75.0,
+      69.4
+     ],
+     "busy": 0.025
+    },
+    {
+     "at": [
+      57.8,
+      75.0
+     ],
+     "box": [
+      40.6,
+      69.4,
+      75.0,
+      80.6
+     ],
+     "busy": 0.026
+    }
+   ],
+   "label": [
+    {
+     "at": [
+      73.4,
+      20.8
+     ],
+     "box": [
+      65.6,
+      16.7,
+      81.2,
+      25.0
+     ],
+     "busy": 0.015
+    },
+    {
+     "at": [
+      39.1,
+      20.8
+     ],
+     "box": [
+      31.2,
+      16.7,
+      46.9,
+      25.0
+     ],
+     "busy": 0.016
+    },
+    {
+     "at": [
+      26.6,
+      29.2
+     ],
+     "box": [
+      18.8,
+      25.0,
+      34.4,
+      33.3
+     ],
+     "busy": 0.017
+    },
+    {
+     "at": [
+      73.4,
+      29.2
+     ],
+     "box": [
+      65.6,
+      25.0,
+      81.2,
+      33.3
+     ],
+     "busy": 0.018
+    }
+   ],
+   "mark": [
+    {
+     "at": [
+      77.3,
+      20.8
+     ],
+     "box": [
+      73.4,
+      16.7,
+      81.2,
+      25.0
+     ],
+     "busy": 0.013
+    },
+    {
+     "at": [
+      39.8,
+      20.8
+     ],
+     "box": [
+      35.9,
+      16.7,
+      43.8,
+      25.0
+     ],
+     "busy": 0.014
+    },
+    {
+     "at": [
+      66.4,
+      20.8
+     ],
+     "box": [
+      62.5,
+      16.7,
+      70.3,
+      25.0
+     ],
+     "busy": 0.016
+    },
+    {
+     "at": [
+      22.7,
+      29.2
+     ],
+     "box": [
+      18.8,
+      25.0,
+      26.6,
+      33.3
+     ],
+     "busy": 0.016
+    }
+   ]
+  },
+  "at": {
+   "Niyam card": [
+    50,
+    22
+   ],
+   "Niyam 1": [
+    32,
+    15
+   ],
+   "Niyam 2": [
+    67,
+    15
+   ],
+   "n": [
+    76,
+    24
+   ],
+   "d(constant)/dt = 0": [
+    32,
+    27
+   ],
+   "Sutra": [
+    38,
+    60
+   ],
+   "Gaadi": [
+    85.5,
+    51
+   ],
+   "Maths ki kitaab": [
+    85,
+    75
+   ]
+  },
+  "type": "cutaway",
+  "areas": {
+   "Niyam card": {
+    "poly": [
+     [
+      84.2,
+      9.7
+     ],
+     [
+      84.2,
+      34.7
+     ],
+     [
+      82.7,
+      37.5
+     ],
+     [
+      17.2,
+      37.8
+     ],
+     [
+      15.6,
+      34.7
+     ],
+     [
+      15.6,
+      9.4
+     ],
+     [
+      17.5,
+      7.5
+     ],
+     [
+      82.7,
+      7.5
+     ]
+    ],
+    "box": [
+     15.6,
+     7.5,
+     84.2,
+     37.8
+    ],
+    "share": 20.7,
+    "by": "grow"
+   },
+   "Niyam 1": {
+    "poly": [
+     [
+      84.2,
+      11.7
+     ],
+     [
+      84.2,
+      34.4
+     ],
+     [
+      82.5,
+      37.5
+     ],
+     [
+      17.0,
+      37.5
+     ],
+     [
+      15.6,
+      34.4
+     ],
+     [
+      15.6,
+      10.3
+     ],
+     [
+      17.5,
+      7.8
+     ],
+     [
+      82.5,
+      7.5
+     ]
+    ],
+    "box": [
+     15.6,
+     7.5,
+     84.2,
+     37.5
+    ],
+    "share": 20.5,
+    "by": "grow"
+   },
+   "Niyam 2": {
+    "poly": [
+     [
+      84.1,
+      10.3
+     ],
+     [
+      84.2,
+      34.4
+     ],
+     [
+      82.5,
+      37.5
+     ],
+     [
+      17.2,
+      37.5
+     ],
+     [
+      15.6,
+      34.4
+     ],
+     [
+      15.6,
+      10.6
+     ],
+     [
+      17.5,
+      7.8
+     ],
+     [
+      82.5,
+      7.5
+     ]
+    ],
+    "box": [
+     15.6,
+     7.5,
+     84.2,
+     37.5
+    ],
+    "share": 20.5,
+    "by": "grow"
+   },
+   "n": {
+    "poly": [
+     [
+      84.1,
+      10.3
+     ],
+     [
+      84.2,
+      34.4
+     ],
+     [
+      82.5,
+      37.5
+     ],
+     [
+      17.2,
+      37.5
+     ],
+     [
+      15.6,
+      34.4
+     ],
+     [
+      15.6,
+      10.6
+     ],
+     [
+      17.5,
+      7.8
+     ],
+     [
+      82.5,
+      7.5
+     ]
+    ],
+    "box": [
+     15.6,
+     7.5,
+     84.2,
+     37.5
+    ],
+    "share": 20.5,
+    "by": "grow"
+   },
+   "d(constant)/dt = 0": {
+    "poly": [
+     [
+      84.1,
+      10.3
+     ],
+     [
+      84.2,
+      34.4
+     ],
+     [
+      82.5,
+      37.5
+     ],
+     [
+      17.2,
+      37.5
+     ],
+     [
+      15.6,
+      34.4
+     ],
+     [
+      15.6,
+      10.6
+     ],
+     [
+      17.5,
+      7.8
+     ],
+     [
+      82.5,
+      7.5
+     ]
+    ],
+    "box": [
+     15.6,
+     7.5,
+     84.2,
+     37.5
+    ],
+    "share": 20.5,
+    "by": "grow"
+   },
+   "Maths ki kitaab": {
+    "poly": [
+     [
+      90.5,
+      63.6
+     ],
+     [
+      90.9,
+      83.6
+     ],
+     [
+      90.8,
+      87.8
+     ],
+     [
+      80.0,
+      87.8
+     ],
+     [
+      79.7,
+      86.9
+     ],
+     [
+      79.7,
+      63.9
+     ]
+    ],
+    "box": [
+     79.7,
+     63.6,
+     90.9,
+     87.8
+    ],
+    "share": 2.7,
+    "by": "grow"
+   }
+  },
+  "areas_v": 5
+ },
+ "source": {
+  "faces": "aankh",
+  "clear": "aankh",
+  "at": "ai-place",
+  "type": "ai-place",
+  "areas": "aankh"
+ },
+ "used_in": [],
+ "verdicts": [],
+ "file": "pictures/niyam-board.jpg"
+}

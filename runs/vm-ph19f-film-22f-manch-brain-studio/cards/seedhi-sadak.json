@@ -1,0 +1,518 @@
+{
+ "schema": "bie.picture-card/1",
+ "id": "050318b5eec5c3ffa5d96ed36a8fa86efd1f4125",
+ "picture": "seedhi-sadak",
+ "world": "Seedhi sadak",
+ "size": [
+  1672,
+  941
+ ],
+ "prompt": "16:9 real photograph, side view at road level from about 25 metres away, of a straight empty two-lane road crossing flat farmland in North India, running perfectly straight and level from the left edge to the right edge, its far edge at y 58 and its near edge at y 70. A small red hatchback car on the near lane, seen exactly from the side, perfectly level, facing right, its body from x 16 to x 34 and y 50 to y 68, its wheels on the road. In front of the car the road from x 36 to x 70 is open and empty (a clear place for an arrow drawn later). On the far side of the road, at x 78, one plain grey concrete electric pole stands from the road edge up to y 22, with one thin wire; nothing stands between the camera and the car. Along the near edge of the road, small white painted tick marks at equal spacing, about every 8 % of the width, with no numbers. A green wheat field in front of the road fills the bottom of the picture (plain under y 72); flat fields and a few trees beyond the road; a wide clear pale-blue sky fills the upper half, open above the car and the road ahead. Where things sit (percent of the picture): Gaadi, the red car, at x 25 y 59; Velocity teer, the open road just ahead of the car's front, at x 42 y 59; gaadi ka us pal ka cyan teer, the open road further ahead, at x 55 y 59; each clearly apart and in view. Natural soft daylight from the left, documentary quality, everything sharp. No people, no animals, no other vehicles. No text, no letters, no numbers, no signs, no logos, no watermark anywhere.",
+ "naksha": {
+  "people": [],
+  "clear": {
+   "big": [
+    {
+     "at": [
+      50.0,
+      41.7
+     ],
+     "box": [
+      32.8,
+      36.1,
+      67.2,
+      47.2
+     ],
+     "busy": 0.03
+    },
+    {
+     "at": [
+      71.9,
+      13.9
+     ],
+     "box": [
+      54.7,
+      8.3,
+      89.1,
+      19.4
+     ],
+     "busy": 0.033
+    },
+    {
+     "at": [
+      23.4,
+      19.4
+     ],
+     "box": [
+      6.2,
+      13.9,
+      40.6,
+      25.0
+     ],
+     "busy": 0.034
+    },
+    {
+     "at": [
+      21.9,
+      8.3
+     ],
+     "box": [
+      4.7,
+      2.8,
+      39.1,
+      13.9
+     ],
+     "busy": 0.085
+    }
+   ],
+   "label": [
+    {
+     "at": [
+      37.5,
+      40.3
+     ],
+     "box": [
+      29.7,
+      36.1,
+      45.3,
+      44.4
+     ],
+     "busy": 0.026
+    },
+    {
+     "at": [
+      71.9,
+      37.5
+     ],
+     "box": [
+      64.1,
+      33.3,
+      79.7,
+      41.7
+     ],
+     "busy": 0.027
+    },
+    {
+     "at": [
+      70.3,
+      48.6
+     ],
+     "box": [
+      62.5,
+      44.4,
+      78.1,
+      52.8
+     ],
+     "busy": 0.029
+    },
+    {
+     "at": [
+      54.7,
+      40.3
+     ],
+     "box": [
+      46.9,
+      36.1,
+      62.5,
+      44.4
+     ],
+     "busy": 0.029
+    }
+   ],
+   "mark": [
+    {
+     "at": [
+      52.3,
+      37.5
+     ],
+     "box": [
+      48.4,
+      33.3,
+      56.2,
+      41.7
+     ],
+     "busy": 0.023
+    },
+    {
+     "at": [
+      39.8,
+      40.3
+     ],
+     "box": [
+      35.9,
+      36.1,
+      43.8,
+      44.4
+     ],
+     "busy": 0.023
+    },
+    {
+     "at": [
+      63.3,
+      43.1
+     ],
+     "box": [
+      59.4,
+      38.9,
+      67.2,
+      47.2
+     ],
+     "busy": 0.025
+    },
+    {
+     "at": [
+      75.8,
+      37.5
+     ],
+     "box": [
+      71.9,
+      33.3,
+      79.7,
+      41.7
+     ],
+     "busy": 0.026
+    }
+   ]
+  },
+  "at": {
+   "Gaadi": [
+    25.5,
+    63
+   ],
+   "Velocity teer": [
+    43,
+    62
+   ],
+   "gaadi ka us pal ka cyan teer": [
+    55,
+    62
+   ]
+  },
+  "type": "photo",
+  "areas": {
+   "Gaadi": {
+    "poly": [
+     [
+      23.9,
+      55.0
+     ],
+     [
+      23.6,
+      55.8
+     ],
+     [
+      23.8,
+      59.4
+     ],
+     [
+      23.4,
+      60.0
+     ],
+     [
+      23.6,
+      60.8
+     ],
+     [
+      23.6,
+      65.0
+     ],
+     [
+      23.8,
+      65.3
+     ],
+     [
+      23.6,
+      67.2
+     ],
+     [
+      23.8,
+      67.5
+     ],
+     [
+      23.8,
+      68.6
+     ],
+     [
+      28.4,
+      68.6
+     ],
+     [
+      28.6,
+      68.9
+     ],
+     [
+      28.7,
+      68.6
+     ],
+     [
+      29.4,
+      68.6
+     ],
+     [
+      29.8,
+      69.2
+     ],
+     [
+      30.5,
+      67.8
+     ],
+     [
+      30.3,
+      67.2
+     ],
+     [
+      30.6,
+      65.3
+     ],
+     [
+      30.6,
+      61.7
+     ],
+     [
+      30.5,
+      60.8
+     ],
+     [
+      30.0,
+      60.6
+     ],
+     [
+      29.2,
+      60.8
+     ],
+     [
+      28.6,
+      60.3
+     ],
+     [
+      28.3,
+      59.7
+     ],
+     [
+      28.3,
+      59.2
+     ],
+     [
+      28.7,
+      58.3
+     ],
+     [
+      28.7,
+      57.8
+     ],
+     [
+      28.1,
+      56.9
+     ],
+     [
+      27.0,
+      56.1
+     ]
+    ],
+    "box": [
+     23.4,
+     55.0,
+     30.6,
+     69.2
+    ],
+    "share": 0.8,
+    "by": "sam"
+   },
+   "Velocity teer": {
+    "poly": [
+     [
+      84.1,
+      34.4
+     ],
+     [
+      84.1,
+      61.1
+     ],
+     [
+      83.4,
+      61.9
+     ],
+     [
+      56.7,
+      61.9
+     ],
+     [
+      53.6,
+      56.9
+     ],
+     [
+      51.4,
+      57.5
+     ],
+     [
+      52.5,
+      60.0
+     ],
+     [
+      51.6,
+      62.5
+     ],
+     [
+      50.3,
+      60.6
+     ],
+     [
+      38.4,
+      61.4
+     ],
+     [
+      37.0,
+      58.9
+     ],
+     [
+      37.7,
+      64.4
+     ],
+     [
+      38.3,
+      62.5
+     ],
+     [
+      81.4,
+      61.9
+     ],
+     [
+      83.8,
+      63.6
+     ],
+     [
+      84.1,
+      68.9
+     ]
+    ],
+    "box": [
+     37.0,
+     34.4,
+     84.1,
+     68.9
+    ],
+    "share": 0.6,
+    "by": "grow"
+   },
+   "gaadi ka us pal ka cyan teer": {
+    "poly": [
+     [
+      84.4,
+      28.3
+     ],
+     [
+      83.4,
+      61.7
+     ],
+     [
+      76.4,
+      61.7
+     ],
+     [
+      74.5,
+      58.1
+     ],
+     [
+      74.4,
+      61.7
+     ],
+     [
+      72.0,
+      60.0
+     ],
+     [
+      71.2,
+      61.7
+     ],
+     [
+      57.2,
+      61.7
+     ],
+     [
+      53.6,
+      56.7
+     ],
+     [
+      50.9,
+      56.9
+     ],
+     [
+      50.0,
+      52.8
+     ],
+     [
+      48.0,
+      51.1
+     ],
+     [
+      45.9,
+      52.2
+     ],
+     [
+      49.1,
+      51.9
+     ],
+     [
+      50.2,
+      59.4
+     ],
+     [
+      52.8,
+      57.5
+     ],
+     [
+      54.5,
+      61.4
+     ],
+     [
+      38.3,
+      60.8
+     ],
+     [
+      36.6,
+      58.6
+     ],
+     [
+      37.5,
+      63.9
+     ],
+     [
+      38.1,
+      62.2
+     ],
+     [
+      83.0,
+      62.2
+     ],
+     [
+      84.1,
+      63.6
+     ],
+     [
+      84.2,
+      68.6
+     ]
+    ],
+    "box": [
+     36.6,
+     28.3,
+     84.4,
+     68.6
+    ],
+    "share": 0.8,
+    "by": "grow"
+   }
+  },
+  "areas_v": 5
+ },
+ "source": {
+  "faces": "aankh",
+  "clear": "aankh",
+  "at": "ai-place",
+  "type": "ai-place",
+  "areas": "aankh"
+ },
+ "used_in": [],
+ "verdicts": [],
+ "file": "pictures/seedhi-sadak.jpg"
+}

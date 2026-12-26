@@ -1,0 +1,230 @@
+{
+ "schema": "bie.picture-card/1",
+ "id": "8da3b04c7381ec215b9176a1f02ac0d440dd9283",
+ "picture": "varg-1",
+ "world": "Varg ka kshetra",
+ "size": [
+  1280,
+  720
+ ],
+ "prompt": "16:9 photorealistic image divided into a 2 by 2 grid of four equal 16:9 panels with thin white gaps, like four frames of one film shot a moment apart. All four panels: the SAME plain pale-grey desk seen straight down from above by the SAME fixed camera, with the same soft even daylight and almost no shadows. In every panel one flat square of light-blue card lies on the desk in exactly the same place and size: its left edge at x 16 and its bottom edge at y 68 of the panel, its side 44 % of the panel's height (from x 16 to x 41, y 24 to y 68). The right half of every panel (x 52 to x 92, y 15 to y 72) is empty desk. Panel 1 (top left): the light-blue square alone. Panel 2 (top right): the same square, and one thin strip of green card laid touching its right side, as tall as the square and one seventh as wide (x 41 to x 44.5, y 24 to y 68). Panel 3 (bottom left): the same as panel 2, and a second thin green strip of the same size laid touching the square's top side (x 16 to x 41, y 17.8 to y 24). Panel 4 (bottom right): the same as panel 3, and one small green square filling the top-right corner between the two strips (x 41 to x 44.5, y 17.8 to y 24), so the whole shape is now one bigger square. Where things sit (percent of each panel): t ka varg, the light-blue square's middle, at x 28 y 46; Sutra, the empty desk on the right, at x 72 y 42; clearly apart and in view in every panel. Nothing else on the desk. No hands, no people. No text, no letters, no numbers, no logos, no watermark anywhere, no captions.",
+ "naksha": {
+  "people": [],
+  "clear": {
+   "big": [
+    {
+     "at": [
+      78.1,
+      13.9
+     ],
+     "box": [
+      60.9,
+      8.3,
+      95.3,
+      19.4
+     ],
+     "busy": 0.077
+    },
+    {
+     "at": [
+      79.7,
+      41.7
+     ],
+     "box": [
+      62.5,
+      36.1,
+      96.9,
+      47.2
+     ],
+     "busy": 0.078
+    },
+    {
+     "at": [
+      78.1,
+      58.3
+     ],
+     "box": [
+      60.9,
+      52.8,
+      95.3,
+      63.9
+     ],
+     "busy": 0.079
+    },
+    {
+     "at": [
+      26.6,
+      11.1
+     ],
+     "box": [
+      9.4,
+      5.6,
+      43.8,
+      16.7
+     ],
+     "busy": 0.08
+    }
+   ],
+   "label": [
+    {
+     "at": [
+      85.9,
+      51.4
+     ],
+     "box": [
+      78.1,
+      47.2,
+      93.8,
+      55.6
+     ],
+     "busy": 0.068
+    },
+    {
+     "at": [
+      76.6,
+      18.1
+     ],
+     "box": [
+      68.8,
+      13.9,
+      84.4,
+      22.2
+     ],
+     "busy": 0.069
+    },
+    {
+     "at": [
+      79.7,
+      9.7
+     ],
+     "box": [
+      71.9,
+      5.6,
+      87.5,
+      13.9
+     ],
+     "busy": 0.071
+    },
+    {
+     "at": [
+      75.0,
+      34.7
+     ],
+     "box": [
+      67.2,
+      30.6,
+      82.8,
+      38.9
+     ],
+     "busy": 0.074
+    }
+   ],
+   "mark": [
+    {
+     "at": [
+      74.2,
+      18.1
+     ],
+     "box": [
+      70.3,
+      13.9,
+      78.1,
+      22.2
+     ],
+     "busy": 0.066
+    },
+    {
+     "at": [
+      83.6,
+      51.4
+     ],
+     "box": [
+      79.7,
+      47.2,
+      87.5,
+      55.6
+     ],
+     "busy": 0.066
+    },
+    {
+     "at": [
+      83.6,
+      15.3
+     ],
+     "box": [
+      79.7,
+      11.1,
+      87.5,
+      19.4
+     ],
+     "busy": 0.069
+    },
+    {
+     "at": [
+      91.4,
+      76.4
+     ],
+     "box": [
+      87.5,
+      72.2,
+      95.3,
+      80.6
+     ],
+     "busy": 0.069
+    }
+   ]
+  },
+  "at": {
+   "t ka varg": [
+    26.5,
+    52
+   ],
+   "Sutra": [
+    72,
+    45
+   ]
+  },
+  "type": "cutaway",
+  "areas": {
+   "t ka varg": {
+    "poly": [
+     [
+      43.1,
+      21.9
+     ],
+     [
+      43.1,
+      81.7
+     ],
+     [
+      10.2,
+      81.9
+     ],
+     [
+      10.0,
+      22.2
+     ]
+    ],
+    "box": [
+     10.0,
+     21.9,
+     43.1,
+     81.9
+    ],
+    "share": 20.0,
+    "by": "grow"
+   }
+  },
+  "areas_v": 5
+ },
+ "source": {
+  "faces": "aankh",
+  "clear": "aankh",
+  "at": "ai-place",
+  "type": "ai-place",
+  "areas": "aankh"
+ },
+ "used_in": [],
+ "verdicts": [],
+ "file": "pictures/varg-1.jpg"
+}

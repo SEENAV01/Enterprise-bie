@@ -1,0 +1,346 @@
+{
+ "schema": "bie.picture-card/1",
+ "id": "1a4f5bca59edd6f2f42e7603d17c037bb4c23fd1",
+ "picture": "table",
+ "world": "Table 2.1",
+ "size": [
+  1672,
+  941
+ ],
+ "prompt": "16:9 real photograph, seen straight down from above, of one clean white sheet of paper lying flat on a pale wooden desk, filling the frame from x 6 to x 94 and y 4 to y 86, plain desk at the edges. Printed on the sheet in thin black lines: one empty table of seven equal columns and seven rows (one header row and six rows below it), from x 10 to x 90 and y 30 to y 76; every cell is empty. The last column on the right (x 78.6 to x 90) is shaded a very pale gold all the way down. Above the table, the paper from x 10 to x 90 and y 8 to y 26 is blank (a clear space for working). Nothing on the paper: no pencil, no hand. Where things sit (percent of the picture): Table 2.1, the table's middle, at x 50 y 53; Δx/Δt khaana, the last column's cell in the fifth row, at x 84 y 66; Sutra, the blank space above the table on the left, at x 34 y 17; hisaab ki jagah, the blank space above the table on the right, at x 64 y 17; each clearly apart and in view. Soft even daylight, everything sharp. No text, no letters, no numbers, no headings, no logos, no watermark anywhere; every cell blank.",
+ "naksha": {
+  "people": [],
+  "clear": {
+   "big": [
+    {
+     "at": [
+      43.8,
+      25.0
+     ],
+     "box": [
+      26.6,
+      19.4,
+      60.9,
+      30.6
+     ],
+     "busy": 0.027
+    },
+    {
+     "at": [
+      26.6,
+      11.1
+     ],
+     "box": [
+      9.4,
+      5.6,
+      43.8,
+      16.7
+     ],
+     "busy": 0.071
+    },
+    {
+     "at": [
+      62.5,
+      11.1
+     ],
+     "box": [
+      45.3,
+      5.6,
+      79.7,
+      16.7
+     ],
+     "busy": 0.079
+    },
+    {
+     "at": [
+      78.1,
+      25.0
+     ],
+     "box": [
+      60.9,
+      19.4,
+      95.3,
+      30.6
+     ],
+     "busy": 0.234
+    }
+   ],
+   "label": [
+    {
+     "at": [
+      50.0,
+      18.1
+     ],
+     "box": [
+      42.2,
+      13.9,
+      57.8,
+      22.2
+     ],
+     "busy": 0.024
+    },
+    {
+     "at": [
+      34.4,
+      12.5
+     ],
+     "box": [
+      26.6,
+      8.3,
+      42.2,
+      16.7
+     ],
+     "busy": 0.026
+    },
+    {
+     "at": [
+      31.2,
+      26.4
+     ],
+     "box": [
+      23.4,
+      22.2,
+      39.1,
+      30.6
+     ],
+     "busy": 0.026
+    },
+    {
+     "at": [
+      82.8,
+      15.3
+     ],
+     "box": [
+      75.0,
+      11.1,
+      90.6,
+      19.4
+     ],
+     "busy": 0.027
+    }
+   ],
+   "mark": [
+    {
+     "at": [
+      46.1,
+      18.1
+     ],
+     "box": [
+      42.2,
+      13.9,
+      50.0,
+      22.2
+     ],
+     "busy": 0.024
+    },
+    {
+     "at": [
+      13.3,
+      20.8
+     ],
+     "box": [
+      9.4,
+      16.7,
+      17.2,
+      25.0
+     ],
+     "busy": 0.024
+    },
+    {
+     "at": [
+      58.6,
+      20.8
+     ],
+     "box": [
+      54.7,
+      16.7,
+      62.5,
+      25.0
+     ],
+     "busy": 0.024
+    },
+    {
+     "at": [
+      69.5,
+      15.3
+     ],
+     "box": [
+      65.6,
+      11.1,
+      73.4,
+      19.4
+     ],
+     "busy": 0.024
+    }
+   ]
+  },
+  "at": {
+   "Table 2.1": [
+    45,
+    62
+   ],
+   "Δx/Δt khaana": [
+    83,
+    76.5
+   ],
+   "Sutra": [
+    34,
+    18
+   ],
+   "hisaab ki jagah": [
+    64,
+    18
+   ]
+  },
+  "type": "cutaway",
+  "areas": {
+   "Table 2.1": {
+    "poly": [
+     [
+      55.3,
+      59.2
+     ],
+     [
+      55.3,
+      64.7
+     ],
+     [
+      55.0,
+      65.0
+     ],
+     [
+      46.1,
+      65.0
+     ],
+     [
+      44.8,
+      64.7
+     ],
+     [
+      44.7,
+      64.4
+     ],
+     [
+      44.7,
+      59.2
+     ],
+     [
+      44.8,
+      58.6
+     ],
+     [
+      55.2,
+      58.6
+     ]
+    ],
+    "box": [
+     44.7,
+     58.6,
+     55.3,
+     65.0
+    ],
+    "share": 0.7,
+    "by": "grow"
+   },
+   "Δx/Δt khaana": {
+    "poly": [
+     [
+      88.4,
+      73.3
+     ],
+     [
+      88.4,
+      79.2
+     ],
+     [
+      88.3,
+      79.4
+     ],
+     [
+      78.0,
+      79.4
+     ],
+     [
+      78.0,
+      73.3
+     ]
+    ],
+    "box": [
+     78.0,
+     73.3,
+     88.4,
+     79.4
+    ],
+    "share": 0.7,
+    "by": "grow"
+   },
+   "Sutra": {
+    "poly": [
+     [
+      93.3,
+      3.6
+     ],
+     [
+      93.1,
+      96.1
+     ],
+     [
+      6.4,
+      96.1
+     ],
+     [
+      6.4,
+      3.6
+     ]
+    ],
+    "box": [
+     6.4,
+     3.6,
+     93.3,
+     96.1
+    ],
+    "share": 40.2,
+    "by": "grow"
+   },
+   "hisaab ki jagah": {
+    "poly": [
+     [
+      93.3,
+      3.6
+     ],
+     [
+      93.1,
+      96.1
+     ],
+     [
+      6.4,
+      96.1
+     ],
+     [
+      6.4,
+      3.6
+     ]
+    ],
+    "box": [
+     6.4,
+     3.6,
+     93.3,
+     96.1
+    ],
+    "share": 40.3,
+    "by": "grow"
+   }
+  },
+  "areas_v": 5
+ },
+ "source": {
+  "faces": "aankh",
+  "clear": "aankh",
+  "at": "ai-place",
+  "type": "ai-place",
+  "areas": "aankh"
+ },
+ "used_in": [],
+ "verdicts": [],
+ "file": "pictures/table.jpg"
+}
