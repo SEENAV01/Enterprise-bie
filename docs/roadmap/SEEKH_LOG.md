@@ -8063,3 +8063,31 @@ verdict on the page "Amino acid ka hissa".
 - **Measured:** on job ph13d's own inputs through BIE's code form: gaps 34 → 1, BIE's film problems 17 → 0; the film
   suites and the passed-output suites pass.
 - **Not proved yet:** the fixed film made again on the VM; Navin's verdict on the manch's look.
+
+
+## 26 December 2026, morning: BIE's own gati models, and what jobs ph16 and ph17 taught
+
+- **Runs:** ph14 and ph15 (stage `saancha`, BIE's writer writes 2.2's and 2.1's motion models, PR #586's instructions);
+  ph16 (2.1d made again on the manch) and ph17 (2.1e, the bridge).
+- **What they taught, and what changed in BIE (PR #588):**
+  - BIE's models count "line n" by sentence (as the writer is shown the script and its facts are checked); the manch
+    counted "says" items, which put BIE's 2.1d scenes on 25 lines instead of 15: the manch now counts sentences.
+  - BIE's 2.1 model stands a farmer by the track as a fixed thing with no picture: such a thing is a named mark, not a
+    scene that waits; on rails a "gaadi" is a train; a short name or id ("aap") can say a thing's kind.
+  - A train the model gives no length was a lone 21 m cab: as long as the scene's other train, else 230 m.
+  - The far track lay 2-3 % above the near one and the far train hid wholly behind the near one: the tracks are spread
+    until 60 % of the far train shows (`manch.spread_tracks`).
+  - "ulti train: −80 km/h" stood on the screen while the next line asked the learner to think: numbers wait for the
+    scene's first line that says one.
+  - A ground camera lost its train for 5.5 s of a long line: it turns to keep one mover in view.
+  - Cards said "100 km per ghanta: 27.78 m/s": cards in the scene's unit, a number the words say not repeated, at most
+    two facts on a card; the graph's fact marks kept inside the plot.
+  - Codex's plate had one track under wires; the finder read only one rail and the bridge shot played 74 s black: a
+    lone rail is a track, a laid far track keeps its line, and a stage is never black.
+  - A broken wrong idea drew the golden film's "e⁻ → ? → ADP" in Physics: its cloud says the chhaya's own words.
+  - Both reviews could not run film_check (the session refused their way of calling it); the film maker's memory
+    (`bie-scene-planner` yaadein) now says to run it exactly as the step writes it.
+- **Measured:** BIE's models: 0 problems at the first round, 6/6 and 9/9 facts agree with Claude's; manch lines 2.1
+  25 → 93 of 215, 2.2 0 → 53 of 266; job ph16's problems 21 → 7 against ph13d (before PR #588's fixes).
+- **Not proved yet:** the films made from BIE's models (after PR #588); Navin's verdict on the manch's look.
+
