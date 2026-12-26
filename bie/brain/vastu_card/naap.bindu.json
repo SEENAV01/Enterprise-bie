@@ -1,0 +1,117 @@
+{
+ "schema": "bie.vastu-card/1",
+ "id": "naap.bindu",
+ "naam": "Bindu",
+ "kya": "a dot at a value of the line or graph it stands on; it goes to a value and shows it as it goes",
+ "shabd": [
+  "bindu",
+  "dot",
+  "click",
+  "ratio"
+ ],
+ "chahiye_par": true,
+ "maan": {
+  "maan": {
+   "type": "number",
+   "default": 0,
+   "min": -1000000.0,
+   "max": 1000000.0,
+   "kya": "the value it stands at"
+  },
+  "uncha": {
+   "type": "number",
+   "default": 0,
+   "min": -1000000.0,
+   "max": 1000000.0,
+   "kya": "on a graph, its value up the graph"
+  },
+  "naam": {
+   "type": "text",
+   "default": "",
+   "max": 24,
+   "kya": "a name in place of the number"
+  },
+  "ank": {
+   "type": "number",
+   "default": 1,
+   "min": 0,
+   "max": 1,
+   "kya": "its value written over it (1) or not (0)"
+  },
+  "bada": {
+   "type": "number",
+   "default": 1.1,
+   "min": 0.4,
+   "max": 4,
+   "kya": "its size"
+  },
+  "rang": {
+   "type": "color",
+   "default": "white",
+   "kya": "its colour"
+  },
+  "ank_neeche": {
+   "type": "number",
+   "default": 0,
+   "min": 0,
+   "max": 1,
+   "kya": "its number under the line (1), when a mark stands over the same place, or over it (0)"
+  }
+ },
+ "hisaab": {
+  "x": "X(maan)",
+  "y": "Y(uncha)",
+  "ya": "agar(ank_neeche, y + 6.6, y - bada - 1.5)"
+ },
+ "banao": [
+  {
+   "circle": [
+    "x",
+    "y",
+    "bada * 1.9"
+   ],
+   "op": 0.22,
+   "rang": "rang",
+   "bhara": 1
+  },
+  {
+   "circle": [
+    "x",
+    "y",
+    "bada"
+   ],
+   "bhara": 1,
+   "chamak": 1,
+   "rang": "rang"
+  },
+  {
+   "kab": "ank",
+   "text": "{maan|~4}",
+   "at": [
+    "x",
+    "ya"
+   ],
+   "size": 2.3,
+   "rang": "rang"
+  },
+  {
+   "text": "{naam}",
+   "at": [
+    "x",
+    "agar(ank_neeche, ya + ank * 2.6, ya - ank * 2.6)"
+   ],
+   "size": 2.1,
+   "rang": "rang"
+  }
+ ],
+ "jagah": {
+  "beech": [
+   "x",
+   "y"
+  ],
+  "upar": [
+   "x",
+   "y - bada - 2"
+  ]
+ }
+}

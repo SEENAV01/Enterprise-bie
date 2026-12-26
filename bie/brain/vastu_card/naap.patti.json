@@ -1,0 +1,135 @@
+{
+ "schema": "bie.vastu-card/1",
+ "id": "naap.patti",
+ "naam": "Lambai wali patti",
+ "kya": "a bar that starts at a value of the number line it stands on and is as long as its lambai; it can shrink towards zero and stay seen",
+ "shabd": [
+  "patti",
+  "bar",
+  "Δt patti",
+  "gap"
+ ],
+ "chahiye_par": true,
+ "maan": {
+  "shuru": {
+   "type": "number",
+   "default": 0,
+   "min": -1000000.0,
+   "max": 1000000.0,
+   "kya": "the value where it starts"
+  },
+  "lambai": {
+   "type": "number",
+   "default": 1,
+   "min": 0,
+   "max": 1000000.0,
+   "kya": "how long it is, in the line's own unit",
+   "badle": "log"
+  },
+  "mota": {
+   "type": "number",
+   "default": 2.6,
+   "min": 0.6,
+   "max": 8,
+   "kya": "how thick it is"
+  },
+  "naam": {
+   "type": "text",
+   "default": "",
+   "max": 24,
+   "kya": "its name before the number (Δt)"
+  },
+  "ikai": {
+   "type": "text",
+   "default": "",
+   "max": 12,
+   "kya": "its unit"
+  },
+  "ank": {
+   "type": "number",
+   "default": 1,
+   "min": 0,
+   "max": 1,
+   "kya": "its length written over it (1) or not (0)"
+  },
+  "rang": {
+   "type": "color",
+   "default": "green",
+   "kya": "its colour"
+  }
+ },
+ "hisaab": {
+  "x0": "X(shuru)",
+  "x1": "X(shuru + lambai)",
+  "w": "max(0.18, x1 - x0)",
+  "ym": "-mota / 2 - 1.1",
+  "xt": "max(x0 + 0.1, (x0 + x1) / 2)",
+  "chhota": "w < 12"
+ },
+ "banao": [
+  {
+   "rect": [
+    "x0",
+    "ym - mota / 2",
+    "w",
+    "mota"
+   ],
+   "gol": "min(w, mota) / 2",
+   "bhara": 1,
+   "chamak": 1,
+   "rang": "rang"
+  },
+  {
+   "kab": "ank * chhota",
+   "line": [
+    "x0 + w / 2",
+    "ym - mota / 2 - 0.4",
+    "x0 + w / 2 + 1.6",
+    "ym - mota / 2 - 2"
+   ],
+   "mota": 0.2,
+   "rang": "rang"
+  },
+  {
+   "kab": "ank * (1 - chhota)",
+   "text": "{naam} = {lambai|~4} {ikai}",
+   "at": [
+    "xt",
+    "ym - mota / 2 - 1.2"
+   ],
+   "size": 2.5,
+   "rang": "white"
+  },
+  {
+   "kab": "ank * chhota",
+   "text": "{naam} = {lambai|~4} {ikai}",
+   "at": [
+    "x0 + w / 2 + 2",
+    "ym - mota / 2 - 1.9"
+   ],
+   "size": 2.5,
+   "anchor": "start",
+   "rang": "white"
+  }
+ ],
+ "jagah": {
+  "beech": [
+   "(x0 + x1) / 2",
+   "ym"
+  ],
+  "shuru": [
+   "x0",
+   "ym"
+  ],
+  "sira": [
+   "x1",
+   "ym"
+  ]
+ },
+ "avastha": {
+  "khatam": {
+   "lambai": 0,
+   "ank": 0
+  }
+ }
+}

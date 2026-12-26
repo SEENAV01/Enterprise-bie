@@ -1,0 +1,114 @@
+{
+ "schema": "bie.vastu-card/1",
+ "id": "naap.nishan",
+ "naam": "Nishaan",
+ "kya": "a mark that stands at a value (a limit, a target) and does not move",
+ "shabd": [
+  "nishaan",
+  "limit",
+  "target",
+  "mark"
+ ],
+ "chahiye_par": true,
+ "maan": {
+  "maan": {
+   "type": "number",
+   "default": 0,
+   "min": -1000000.0,
+   "max": 1000000.0,
+   "kya": "the value it marks"
+  },
+  "naam": {
+   "type": "text",
+   "default": "",
+   "max": 24,
+   "kya": "its word, over it"
+  },
+  "ank": {
+   "type": "number",
+   "default": 1,
+   "min": 0,
+   "max": 1,
+   "kya": "its number under its word (1) or not (0)"
+  },
+  "lamba": {
+   "type": "number",
+   "default": 5,
+   "min": 2,
+   "max": 20,
+   "kya": "how tall it stands"
+  },
+  "rang": {
+   "type": "color",
+   "default": "gold",
+   "kya": "its colour"
+  }
+ },
+ "hisaab": {
+  "x": "X(maan)"
+ },
+ "banao": [
+  {
+   "line": [
+    "x",
+    "-lamba",
+    "x",
+    "1.6"
+   ],
+   "mota": 0.42,
+   "rang": "rang",
+   "chamak": 1
+  },
+  {
+   "poly": [
+    [
+     "x - 1.1",
+     "-lamba"
+    ],
+    [
+     "x + 1.1",
+     "-lamba"
+    ],
+    [
+     "x",
+     "-lamba + 1.7"
+    ]
+   ],
+   "rang": "rang",
+   "bhara": 1
+  },
+  {
+   "kab": "ank",
+   "text": "{maan|~4}",
+   "at": [
+    "x",
+    "-lamba - 1.1"
+   ],
+   "size": 2.4,
+   "rang": "rang"
+  },
+  {
+   "text": "{naam}",
+   "at": [
+    "x",
+    "-lamba - 1.1 - ank * 2.8"
+   ],
+   "size": 2.6,
+   "rang": "rang"
+  }
+ ],
+ "jagah": {
+  "beech": [
+   "x",
+   "-lamba / 2"
+  ],
+  "upar": [
+   "x",
+   "-lamba - 3"
+  ],
+  "neeche": [
+   "x",
+   "0"
+  ]
+ }
+}

@@ -375,6 +375,7 @@ def _events(s: dict, prev: dict | None) -> list[str]:
     out += [f"move:{m.get('what')}" for m in s.get("moves") or [] if not m.get("loop")]
     out += [f"react:{r['outputs'][0].get('what') if r.get('outputs') else ''}" for r in s.get("reacts") or []]
     out += [f"act:{a.get('part')}" for a in s.get("acts") or []]
+    out += [f"badlo:{b.get('thing')}" for b in s.get("badlo") or []]
     out += [f"sketch:{x.get('kind')}:{x.get('on', '')}" for x in s.get("sketch") or []]
     out += [f"word:{w.get('text')}:{w.get('do')}" for w in s.get("words") or []]
     old = {p.get("label") for p in (prev or {}).get("pins") or []}
@@ -523,7 +524,8 @@ def check(film: dict, maps: dict, n: int, c: dict) -> tuple[bool, str]:
                 seen |= {(x.get("kind"), x.get("text"), json.dumps(x.get("points"))) for x in t.get("sketch") or []}
         mine = {(x.get("kind"), x.get("text"), json.dumps(x.get("points"))) for x in s.get("sketch") or []}
         fresh = [x for x in mine if x not in seen]
-        others = [m for m in s.get("moves") or [] if not m.get("loop")] + list(s.get("reacts") or []) + list(s.get("acts") or [])
+        others = [m for m in s.get("moves") or [] if not m.get("loop")] + list(s.get("reacts") or []) + list(s.get("acts") or []) \
+            + list(s.get("badlo") or [])
         ok = bool(fresh) or bool(others)
         return ok, "something new" if ok else "only a repeat of an earlier drawing"
 
