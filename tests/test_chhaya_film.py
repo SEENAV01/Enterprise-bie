@@ -347,6 +347,18 @@ class ACutPartOnAnArrowLine(unittest.TestCase):
         self.assertEqual((act["with_part"], act["follow"]), ("train", False))
 
 
+    def test_a_train_going_to_a_stop_keeps_to_its_rails(self):
+        # job ph18c's review: aimed at the stop's point, the train's middle went there and it rose off its rails
+        z = {"Do station ke beech": {"at": {"pehla station": [15, 40], "agla station": [85, 40]},
+                                     "parts": [{"id": "local", "name": "Local train", "box": [10, 52, 40, 70],
+                                                "centre": [25, 62]}]}}
+        s, _ = written([{"n": 1, "duniya": "Do station ke beech", "shape": "ek baat", "kriya": "aana-jaana",
+                         "cheezein": ["Local train"], "raasta": "pehla station → agla station",
+                         "dekhna": "local train agle station tak chale"}], z,
+                       texts={1: "Local train agle station tak jaati hai."})
+        (act,) = [a for a in s[0]["acts"] if a.get("part") == "local"]
+        self.assertEqual(act["toward"], [85.0, 62.0])                            # along, at its own height
+
 class TheBoardLetsGo(unittest.TestCase):
     """Job ph13d (2.1d): a question on the board leaves it when its answer comes a few lines later."""
 

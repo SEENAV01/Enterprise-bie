@@ -462,6 +462,10 @@ def mover(line: dict, vastu: dict, made=(), ends=()) -> str:
     return kit[0] if kit else ""
 
 
+ON_WHEELS = re.compile(r"(?i)\btrain\b|\bgaadi\b|\brail\b|\bengine\b|\bcar\b|\bbus\b|\btruck\b|\bcycle\b|\bscooter\b|"
+                       r"\bbike\b|\bauto\b|\btram\b|\bmetro\b|\blocal\b")
+
+
 def part_of(world: dict, name) -> dict:
     for p in world.get("parts") or []:
         if norm(p.get("name")) == norm(name) or norm(p.get("id")) == norm(name) or bare(p.get("name")) == bare(name):
@@ -2714,6 +2718,12 @@ class Writer:
             area = lambda p: max(0.0, (p.get("box") or [0, 0, 0, 0])[2] - (p.get("box") or [0, 0, 0, 0])[0]) * \
                 max(0.0, (p.get("box") or [0, 0, 0, 0])[3] - (p.get("box") or [0, 0, 0, 0])[1]) if len(p.get("box") or []) == 4 else 0.0
             carries = bool(pusher) and area(pusher) > 4 * max(area(parts[0]), 1e-6)
+            if goal and ON_WHEELS.search(" ".join(str(parts[0].get(k) or "") for k in ("name", "id"))) and \
+                    len(parts[0].get("box") or []) == 4:
+                # a vehicle keeps to its own rails or road: it goes along, its height kept (job ph18c's review: aimed at a
+                # stop's point, the train's middle went there and it rose off its rails)
+                own_y = (parts[0].get("centre") or [0, (parts[0]["box"][1] + parts[0]["box"][3]) / 2])[1]
+                goal = [goal[0], own_y]
             if goal:
                 s["acts"].append({"part": parts[0]["id"], "do": do, "toward": [_clip(goal[0]), _clip(goal[1])], "turns": 0,
                                   "rider": "", "with_part": pusher.get("id", "") if do == "push" else "",
