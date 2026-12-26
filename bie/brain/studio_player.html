@@ -1448,7 +1448,7 @@ function msUpright(X,t){const st=MS.st,g=((st.tracks||{}).near||.9)*MSH,im=MS.im
     if(im2&&im2.naturalWidth)X.drawImage(im2,col-size/2,Y(x)-size/2,size,size);else{X.beginPath();X.arc(col,Y(x),size/2,0,7);X.fill();}
     if(Math.abs(v)>.05){const L=Math.max(-150,Math.min(150,-v*7)),ax=col+size*.9;X.save();X.strokeStyle=m.colour;X.fillStyle=m.colour;X.lineWidth=6;X.beginPath();X.moveTo(ax,Y(x));X.lineTo(ax,Y(x)+L-Math.sign(L)*12);X.stroke();
       X.beginPath();X.moveTo(ax,Y(x)+L);X.lineTo(ax-10,Y(x)+L-Math.sign(L)*18);X.lineTo(ax+10,Y(x)+L-Math.sign(L)*18);X.closePath();X.fill();X.restore();}
-    msLabel(X,col+size*.9+90,Y(x),m.anumaan||(MS.k|0)<(+st.numbers_from||0)?m.naam:m.naam+': '+(+Math.abs(v).toFixed(1))+' m/s '+(v>.05?'↑':v<-.05?'↓':''),m.colour,'#fff',17);});
+    msLabel(X,col+size*.9+90,Y(x),m.anumaan||(MS.k|0)<(+st.numbers_from||0)?m.naam:m.naam+': '+msSpeed(Math.abs(v),u=>+u.toFixed(1)+'')+' '+(v>.05?'↑':v<-.05?'↓':''),m.colour,'#fff',17);});
   const vs=(st.views||[]).filter(v=>(v.line|0)<=ln),vv=vs[vs.length-1];if(vv)msLabel(X,MSW-150,MSH*.62,vv.text,vv.colour||'#17181c','#fff',20);
   if((st.marks||{}).clock&&!(st.movers||[]).every(m=>m.anumaan))msLabel(X,MSW-150,MSH*.62+44,'t = '+t.toFixed(1)+' s','#17181c','#fff',19);
   for(const c of MS.cards)if(c.line<=ln&&(c.until==null||ln<c.until))msLabel(X,MSW*.72,MSH*.5,c.text,'#17181c','#fff',20);
@@ -1503,6 +1503,8 @@ function msGap(X,cam,boxes,t){const G=(MS.st.marks||{}).gap,ln=MS.k|0;if(!G||!(G
 // v-t on the lines about velocity against time; each checked fact draws its own geometry on its line (a secant over its
 // span, a tangent at its moment, a point), the newest strong and the older faint; a motion shorter than its shot draws
 // its whole curve faintly while the mover replays it
+// a velocity in the unit the scene speaks: the graph's tangent said "−22.22 m/s" in a km/h scene (job ph18d)
+function msSpeed(v,fmt){return MS.st&&MS.st.unit==='km/h'?Math.round(v*3.6).toString().replace('-','−')+' km/h':fmt(v)+' m/s';}
 function msGraph(X,t){const G=(MS.st.marks||{}).graph,TB=(MS.st.marks||{}).table;if(!G||TB&&(TB.lines||[]).includes(MS.k|0))return;   // the table stands alone
   const k=MS.k|0,big=(G.big||[]).includes(k),vt=(G.vt||[]).includes(k);
   const gx=big?40:MSW-410,gy=big?24:20,gw=big?760:390,gh=big?370:220,fs=big?1.25:1;X.fillStyle='rgba(255,255,255,.95)';msRR(X,gx,gy,gw,gh,14);X.fill();
@@ -1529,13 +1531,13 @@ function msGraph(X,t){const G=(MS.st.marks||{}).graph,TB=(MS.st.marks||{}).table
   X.save();X.beginPath();X.rect(ox,gy+30*fs,pw,oy-gy-30*fs);X.clip();
   if(!vt){const shown=(G.marks||[]).filter(g=>g.line<=k&&g.t!==undefined?g.t>=t0-1e-6&&g.t<=t1+1e-6:g.line<=k),last=shown.length?shown[shown.length-1]:null;
     for(const g of shown){const m=g.mover,strong=g===last||g.line===k;X.globalAlpha=strong?1:.35;X.strokeStyle='#17181c';X.fillStyle='#17181c';X.lineWidth=strong?2.5:1.5;
-      X.font=`700 ${13*fs|0}px Figtree, system-ui`;const fmt=v=>(+v.toFixed(2)+'').replace('-','−');
+      X.font=`700 ${13*fs|0}px Figtree, system-ui`;const fmt=v=>(+v.toFixed(2)+'').replace('-','−'),sp=v=>msSpeed(v,fmt);
       if(g.kind==='secant'){const x1=msX(m,g.t1),x2=msX(m,g.t2),s=(x2-x1)/((g.t2-g.t1)||1e-9),e=(g.t2-g.t1)*.35,[ax,ay]=P(g.t1-e,x1-s*e),[bx,by]=P(g.t2+e,x2+s*e);
         X.setLineDash([7,5]);X.beginPath();X.moveTo(ax,ay);X.lineTo(bx,by);X.stroke();X.setLineDash([]);for(const [tt,xx] of [[g.t1,x1],[g.t2,x2]]){const [qx,qy]=P(tt,xx);X.beginPath();X.arc(qx,qy,4,0,7);X.fill();}
-        if(strong)X.fillText('Δx/Δt = '+fmt(s)+' m/s',Math.min(bx+6,gx+gw-170*fs),by-6);}
+        if(strong)X.fillText('Δx/Δt = '+sp(s),Math.min(bx+6,gx+gw-170*fs),by-6);}
       else if(g.kind==='tangent'){const x0=msX(m,g.t),s=msV(m,g.t),e=T*.12,[ax,ay]=P(g.t-e,x0-s*e),[bx,by]=P(g.t+e,x0+s*e);
         X.beginPath();X.moveTo(ax,ay);X.lineTo(bx,by);X.stroke();const [qx,qy]=P(g.t,x0);X.beginPath();X.arc(qx,qy,5,0,7);X.fill();
-        if(strong)X.fillText('v = '+fmt(s)+' m/s',Math.min(bx+6,gx+gw-130*fs),by-6);}
+        if(strong)X.fillText('v = '+sp(s),Math.min(bx+6,gx+gw-130*fs),by-6);}
       else if(g.kind==='point'){const [qx,qy]=P(g.t,msX(m,g.t));X.beginPath();X.arc(qx,qy,6,0,7);X.stroke();X.setLineDash([3,4]);X.beginPath();X.moveTo(qx,qy);X.lineTo(qx,oy);X.moveTo(qx,qy);X.lineTo(ox,qy);X.stroke();X.setLineDash([]);
         if(strong)X.fillText('t = '+fmt(g.t)+' s, x = '+fmt(msX(m,g.t))+' m',Math.min(qx+8,gx+gw-200*fs),qy-8);}
       X.globalAlpha=1;}}

@@ -530,6 +530,21 @@ class TaughtByPh18c(unittest.TestCase):
         anchored = self.scene(True)
         self.assertEqual(anchored["hold"], 3.0)
 
+class TaughtByPh18d(unittest.TestCase):
+    """Job ph18d (2.1d): the planner's fixes reach the manch's written rules."""
+
+    def test_a_fixed_line_no_longer_writes_the_old_rule(self):
+        from bie.brain import manch
+        rows = [{"duniya": "Patri", "shape": "sutra", "dekhna": 'card "−80 − 100 = ?"'},
+                {"duniya": "Patri", "shape": "chal", "dekhna": "train chalti"}]
+        plan = {"scenes": [{"naam": "Ulti disha", "lines": [0, 1]}]}
+        staged = manch.on_stage({"lines": rows, "duniya": []}, plan)
+        self.assertEqual(plan["sutra"], {"0": "−80 − 100 = ?"})
+        fixed = dict(staged, lines=[dict(staged["lines"][0], dekhna='card "Aapke hisaab se: ? km/h"'), staged["lines"][1]])
+        again = manch.reread(plan, fixed)
+        self.assertNotIn("0", again.get("sutra") or {})                                  # gave lines 12-13 away
+        self.assertEqual(again["dekha_se"], plan["dekha_se"])                            # the worlds stay
+
 class Built(unittest.TestCase):
     def test_the_player_draws_the_stage_and_its_clock_runs(self):
         try:

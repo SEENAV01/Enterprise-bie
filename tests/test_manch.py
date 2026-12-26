@@ -129,6 +129,21 @@ class Tracks(unittest.TestCase):
         self.assertFalse(info1["laid_far"])
         self.assertEqual(set(lines1), {"near"})
 
+    def test_the_plates_own_track_stays_near_when_the_laid_one_is_all_a_search_finds(self):
+        # job ph18d: after laying, a second search found only the laid track and both lanes went onto it
+        from unittest import mock
+        plate = field_with_track()
+        own = manch.tracks(plate)
+        calls = []
+        def search(im):
+            calls.append(1)
+            return own if len(calls) == 1 else [(0.49, 0.495)]                 # later searches see only the laid one
+        with mock.patch.object(manch, "tracks", search):
+            two, lines, info = manch.lay_tracks(plate, 2)
+        self.assertTrue(info["laid_far"])
+        self.assertLess(abs(lines["near"] - own[0][1] - 0.001), 1e-3)
+        self.assertLess(lines["far"], lines["near"] - 0.02)
+
 
 def pictures_in(base: Path) -> dict:
     field_with_track(1672, 941).save(base / "plate.png")

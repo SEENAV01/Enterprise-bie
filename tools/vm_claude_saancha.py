@@ -130,7 +130,8 @@ The form (schema "bie.gati/1"):
 - ikai: {{"x": "m", "t": "s", "v": "m/s", "a": "m/s²"}}. had: one line in Hinglish: the frame (where x = 0, which way is
   plus, what x measures: a long thing's front end) and what the model does not show.
 - likha: EVERY number the script says about these motions, each as a fact: "kya" (what, in Hinglish, with the script's
-  own working), "kitna" (the number in the model's units: a speed said in km per ghanta becomes m/s here, its km per
+  own working; it becomes a card on the screen, so at most 60 letters, the working in brackets: "doosri train ki
+  velocity (80 − 100 = −20 km per ghanta)"; a note about the script or a wrong guess is never a fact's kya), "kitna" (the number in the model's units: a speed said in km per ghanta becomes m/s here, its km per
   ghanta stays in kya), "ikai", "kahan" ("<point id> line <n>": the point and its line counted from 1, as listed below),
   and "nikalo": how code works it out of the motion, one of:
   {{"x": c, "t": T}}, {{"v": c, "t": T}}, {{"a": c, "t": T}}, {{"chaal": c, "t": T}}, {{"ausat_v": c, "t": [t1, t2]}},

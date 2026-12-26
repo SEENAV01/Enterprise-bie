@@ -343,10 +343,11 @@ def lay_tracks(plate, lanes: int = 2, scale: float = 0.85) -> tuple:
         band = (near[0] - 0.4 * gauge, near[1] + 3.0 * gauge)           # the rails and the ballast below them
         to_top = band[0] - (band[1] - band[0]) * scale
         im = add_track(im, band, to_top, scale, feather=0.006)
-        found = tracks(im)
         laid = True
-        if len(found) < 2:                  # the laid track's rails are where it was laid, found or not (job ph17)
-            found = [found[0] if found else near, (to_top + 0.4 * gauge * scale, to_top + 1.4 * gauge * scale)]
+        # the plate's own track stays the near one and the laid band is the far one, exactly where it was laid: a second
+        # search found only the laid track and put both lanes on it (job ph18d: both trains on one pair of rails, the
+        # opposite train meeting ours head-on)
+        found = [near, (to_top + 0.4 * gauge * scale, to_top + 1.4 * gauge * scale)]
     lines = {"near": round(found[0][1] + 0.001, 4)}
     if lanes > 1 and len(found) > 1:
         lines["far"] = round(found[1][1] + 0.001, 4)
@@ -518,6 +519,8 @@ def stage(scene: dict, pictures: dict, model: dict | None = None) -> dict:
     if span_m and "far" in lines and tall.get("near") and tall.get("far") and scene.get("jagah") not in UP:
         per = plate.width / plate.height / span_m                          # metres to fractions of the plate's height
         need = (tall["near"] - 0.4 * tall["far"] * far_scale) * per
+        if float(lines["near"]) - float(lines["far"]) < 0.004:            # two lanes on one line: never (job ph18d)
+            lines = {**lines, "far": round(float(lines["near"]) - need, 4)}
         plate, lines = spread_tracks(plate, lines, need)
     fixtures = []
     for f in scene.get("fixtures") or []:
@@ -687,6 +690,35 @@ def plan(question: dict, script: dict, course: str = "") -> dict:
     return {"scenes": scenes, "waiting": waiting} if scenes or waiting else {}
 
 
+def read_line(the_plan: dict, i: int, row: dict) -> None:
+    """What the manch keeps of a chhaya line: how it is seen, its shape and, for a rule written on the screen, its
+    quoted words (the plan's ``sutra``; none when the line no longer writes one)."""
+    the_plan.setdefault("dekhna", {})[str(i)] = str(row.get("dekhna") or "")
+    the_plan.setdefault("shape", {})[str(i)] = str(row.get("shape") or "")
+    rule = []
+    if row.get("shape") == "sutra":                     # a rule written on the screen: its quoted words
+        said = re.findall(r'"([^"]{3,80})"', str(row.get("dekhna") or "") + " " + str(row.get("badlaav") or ""))
+        rule = [x for x in said if re.search(r"[−=+×/-]", x)]
+    if rule:
+        the_plan.setdefault("sutra", {})[str(i)] = rule[0]
+    else:
+        (the_plan.get("sutra") or {}).pop(str(i), None)
+
+
+def reread(the_plan: dict, chhaya: dict) -> dict:
+    """The plan with its scene lines read again from a chhaya the planner's fixes corrected (job ph18d: a fix made line 11
+    ask "Aapke hisaab se: ? km/h", but the manch had taken "−80 − 100 = ?" before the fixes were read, and the card gave
+    lines 12-13 away). The worlds stay as ``on_stage`` set them."""
+    import copy
+    out = copy.deepcopy(the_plan)
+    rows = chhaya.get("lines") or []
+    for scene in out.get("scenes") or []:
+        for i in scene["lines"]:
+            if i < len(rows):
+                read_line(out, i, rows[i])
+    return out
+
+
 def on_stage(chhaya: dict, the_plan: dict) -> dict:
     """The chhaya with each scene's lines moved to that scene's own world (``WORLD`` + its name), so code's shots follow
     the scenes; each line's own world is kept as ``dekha_se`` (where it is seen from: a window rides the train, a field
@@ -700,13 +732,7 @@ def on_stage(chhaya: dict, the_plan: dict) -> dict:
         for i in scene["lines"]:
             if i < len(rows):
                 seen[str(i)] = rows[i]["dekha_se"] = str(rows[i].get("duniya") or "")
-                the_plan.setdefault("dekhna", {})[str(i)] = str(rows[i].get("dekhna") or "")
-                the_plan.setdefault("shape", {})[str(i)] = str(rows[i].get("shape") or "")
-                if rows[i].get("shape") == "sutra":            # a rule written on the screen: its quoted words
-                    said = re.findall(r'"([^"]{3,80})"', str(rows[i].get("dekhna") or "") + " " + str(rows[i].get("badlaav") or ""))
-                    rule = [x for x in said if re.search(r"[−=+×/-]", x)]
-                    if rule:
-                        the_plan.setdefault("sutra", {})[str(i)] = rule[0]
+                read_line(the_plan, i, rows[i])
                 rows[i]["duniya"] = world
         if not any(str(d.get("naam")) == world for d in out.get("duniya") or []):
             out.setdefault("duniya", []).append({"naam": world, "scale": "roz", "jagahen": [],
