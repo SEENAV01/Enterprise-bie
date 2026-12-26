@@ -284,6 +284,19 @@ class InTheFixedForm(unittest.TestCase):
                                                                         {"badlo": "Ratio ka bindu", "maan": {"maan": 3.8402}}])))
         self.assertIn("goes to a value", " ".join(self.problems(l2=[{"chale": "Ratio ka bindu", "tak": "samay ki line"}])))
 
+    def test_a_fresh_films_measuring_worlds_are_asked_from_the_cards_alone(self):
+        """54 % of Physics Chapter 2's lines stand in worlds that only measure: no picture, no place step, for them."""
+        from bie.brain import chhaya_film
+        chhaya = dict(self.CHHAYA, duniya=self.CHHAYA["duniya"] + [{"naam": "Sadak", "scale": "roz"}, {"naam": "Khaali", "scale": "abstract"}],
+                      lines=self.CHHAYA["lines"][:2] + [dict(self.CHHAYA["lines"][2], duniya="Sadak")])
+        self.assertEqual(chhaya_film.measuring(chhaya), ["Limit ki patti"])          # one no line uses is not asked for
+        ask = lambda karo: chhaya_film.karo_problems(karo, {"worlds": {"Sadak": {"at": {"gaadi": [40, 40]}}}}, chhaya, self.said(),
+                                                     only=["Limit ki patti"])
+        karo = dict(self.KARO, lines={k: v for k, v in self.KARO["lines"].items() if k != "3"})
+        self.assertEqual(ask(karo), [])                                              # the road's line is BIE's own to show
+        self.assertIn("no drawn picture", " ".join(ask(dict(karo, duniya={}))))
+        self.assertIn("no karo", " ".join(ask(dict(karo, lines={}))))
+
     def test_a_curve_that_is_no_motion_of_the_heading_is_asked_about(self):
         """A graph's number made up looks as true as the book's: 2.2's gaadi is x = 0.08 t³ in BIE's checked model."""
         from bie.brain import chhaya_film
@@ -362,6 +375,10 @@ class LaidInTheRun(unittest.TestCase):
         for card in vastu.cards():
             self.assertIn(f"- {card}:", task)
         self.assertNotIn("{{", task)
+        some = vm_claude_film.karo_task(Path("/w"), ["Limit ki patti", "v–t graph"])
+        self.assertIn("Limit ki patti; v–t graph", some)
+        self.assertNotIn("does not begin", some)
+        self.assertFalse(vm_claude_film.FRESH_CARDS)                       # off until a BIE run with the cards meets its bar
         self.assertEqual(json.loads(task.strip().splitlines()[-2].replace(", ...]", "]"))["schema"], "bie.karo/1")
 
 
