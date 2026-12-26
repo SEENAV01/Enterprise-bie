@@ -451,6 +451,9 @@ class BIEsOwnModels(unittest.TestCase):
         self.assertEqual((form["fixtures"], form["markers"]), ([], [{"naam": "kisaan", "x": 41.0}]))
         self.assertIn("kisaan", shot["sentences"][2]["stage_texts"])
         self.assertEqual(form["movers"][0]["engine"], "engine-red")
+        from bie.brain import manch
+        self.assertEqual(manch._card({"kya": "Position ka udaharan, Delhi station se 200 km aage: aapki train ka engine 2 "
+                                             "ghante baad", "kitna": "200000", "ikai": "m"})[-10:], ": 200000 m")   # the number kept
 
 class Built(unittest.TestCase):
     def test_the_player_draws_the_stage_and_its_clock_runs(self):

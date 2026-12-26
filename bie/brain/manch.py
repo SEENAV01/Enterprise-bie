@@ -686,6 +686,8 @@ def _card(fact: dict) -> str:
     if inside:
         return inside[-1].strip()[:70]
     plain = re.sub(r"\s*\([^()]*\)", "", kya).strip()
+    if len(plain) > 64:                         # a long name is cut at a word, never the number it is there for
+        plain = plain[:64].rsplit(" ", 1)[0].rstrip(",:;") + " …"
     try:
         value = float(gati.num(fact.get("kitna")))
         # a card that says the way in words says the distance alone: "pul se peeche: 200 m", never "peeche: −200 m"
@@ -695,7 +697,7 @@ def _card(fact: dict) -> str:
         shown = (f"{value:.2f}".rstrip("0").rstrip(".") or "0").replace("-", "−")
     except (TypeError, ValueError, ZeroDivisionError):
         shown = str(fact.get("kitna") or "")
-    return f"{plain}: {shown} {fact.get('ikai') or ''}".strip()[:80]
+    return f"{plain}: {shown} {fact.get('ikai') or ''}".strip()
 
 
 PICTURE_FIELDS = ("pins", "arrows", "moves", "acts", "focus", "sketch", "unsketch", "words", "reacts", "cycles", "grows",
@@ -758,8 +760,12 @@ def apply(film: dict, the_plan: dict) -> dict:
             shown = str(looks.get(str(first_line + k)) or "")
             said_text = str(sentences[k].get("roman") or "")
             # where the line is seen from: its own world first, then what the chhaya says to see, else as the line before
-            mode = "follow" if RIDE.search(seen) else "ground" if GROUND.search(seen) else \
-                "follow" if RIDE.search(shown) else last or "ground"
+            # a window, a seat or "train se" rides only a train (BIE's 2.1a: "Khidki ke bahar" over a road with a bus and a
+            # cycle rode the bus, "Bus se"); "camera saath" rides whatever moves first
+            rides = lambda text: bool(RIDE.search(text)) and (movers[0].get("coach") is not None or
+                                                              bool(re.search(r"(?i)camera", text)))
+            mode = "follow" if rides(seen) else "ground" if GROUND.search(seen) else \
+                "follow" if rides(shown) else last or "ground"
             said = set(re.findall(r"\w{4,}", _norm(said_text)))
             named = [m["id"] for m in movers if own[m["id"]] & said] or watched
             # a ground camera is a new place along the track on every line (the movers cross it while the line is
