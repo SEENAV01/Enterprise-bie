@@ -2877,6 +2877,10 @@ def image_prompt(shot: dict, look: str = "", style: str | None = None) -> str:
     return prompt + shared + route_clause(shot) + suffix
 
 
+# subjects whose pictures are not living things: their cutaways stand still
+NOT_ALIVE = re.compile(r"(?i)physics|bhautik|math|ganit|chemistry|rasayan|geograph|bhugol|econom|histor|engineering")
+
+
 def player_data(film: dict, *, images: dict, audio: dict, chapter: str, question: dict, tint: str = "#2c6e87",
                 parts: dict | None = None, english: dict | None = None, steps: dict | None = None,
                 sounds: dict | None = None, depths: dict | None = None, tweens: dict | None = None,
@@ -3034,8 +3038,10 @@ def player_data(film: dict, *, images: dict, audio: dict, chapter: str, question
                       "place": place, "path": list(path) if path else None,
                       # the living world moves by itself: a membrane ripples, its proteins sway (Navin, 24 November 2026:
                       # "thoda hilti lage na jaise ek living organism ke andar cells wagarh aise hilti hai")
-                      "alive": visual.get("type") == "cutaway" and not shot.get("aside"),   # a dam's cutaway in an
-                      # analogy is not a living thing (Claude's dream film, 2 December 2026)
+                      "alive": visual.get("type") == "cutaway" and not shot.get("aside") and not NOT_ALIVE.search(
+                          str((question or {}).get("course") or "")),   # a dam's cutaway in an analogy is not a living
+                      # thing (Claude's dream film, 2 December 2026), nor a road or a graph in Physics (jobs ph19b and
+                      # ph19c, 2.2: the number line wobbled and the x-t graph's grid and axis were drawn bent)
                       "svg": visual.get("svg", "") if visual.get("type") == "diagram" else "", "sentences": sentences,
                       "parts": layers,
                       "steps": list(steps.get(shot.get("id")) or []),

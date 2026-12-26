@@ -71,6 +71,22 @@ class Permissions(unittest.TestCase):
         self.assertEqual(vm_claude_film.held("h11-6-3b"), [])               # no golden film there: nothing held
 
 
+class CodeRunsTheCheck(unittest.TestCase):
+    """Option b (Navin, 26 December 2026): code runs film_check after the review and hands back only what its fixes
+    brought; the session's allowed commands are not changed."""
+
+    def test_only_the_findings_the_review_brought_go_back(self):
+        before = {"problems": ["S1: an aside is an everyday picture"], "lines": [], "found": 1}
+        after = {"problems": ["S1: an aside is an everyday picture"], "lines": ["line 3 is said before line 2"],
+                 "notes": ["a repeated word"], "found": 2}
+        self.assertEqual(vm_claude_film.check_lines(after, before), ["- lines: line 3 is said before line 2"])
+        self.assertEqual(vm_claude_film.check_lines(before, before), [])
+        env = {"CLAUDE_CONFIG_DIR": "/var/lib/bie/claude", "BIE_HOME": "/var/lib/bie"}
+        cmd = vm_claude_film.command("x", Path("/var/lib/bie/out/work"), binary="claude", python="py", env=env)
+        allowed = cmd[cmd.index("--allowedTools") + 1:cmd.index("--disallowedTools")]
+        self.assertEqual([a for a in allowed if a.startswith("Bash(")], ["Bash(py tools/film_check.py *)"])
+
+
 class FilmCheck(unittest.TestCase):
     def test_the_makers_check_finds_a_missing_picture_and_lines_out_of_order(self):
         import film_check
@@ -82,6 +98,9 @@ class FilmCheck(unittest.TestCase):
         self.assertTrue(found["lines"])
         self.assertIn("shot S1: no picture in pictures.json", found["pictures"])
         self.assertFalse([p for p in found["pictures"] if "S2" in p])          # the same picture again needs none
+        film["shots"].append({"id": "M1", "visual": {"type": "manch", "manch": {}}, "sentences": []})
+        self.assertFalse([p for p in film_check.check(film, q, {"pictures": [], "shots": {}})["pictures"] if "M1" in p])
+        film["shots"].pop()                                                    # a manch shot draws its own (jobs ph18, ph19)
         good = film_check.picture_problems({"pictures": [{"id": "lab", "prompt": "x" * 50, "grid": True}],
                                             "shots": {"S1": "lab-3"}}, film)
         self.assertEqual(good, [])
@@ -873,6 +892,84 @@ class CodeForm(ChhayaRuns, unittest.TestCase):
                 self.assertTrue((out / name).exists(), name)
             self.assertEqual(looks[:2], ["watch-1", "watch-1-again"])          # a frozen look is looked at again
             self.assertNotIn("stays still", json.dumps(summary.get("problems") or []))
+
+    def test_the_fixed_form_is_written_checked_once_and_done_as_written(self):
+        # the karo experiment (Navin, 26 December 2026): asked by redo "karo"; a form with a fault goes back once
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp = Path(tmp)
+            run_dir, n = self._script_run(tmp)
+            tags_dir = self._tags_run(tmp, n)
+            out = tmp / "out"
+            tasks, seen = [], {}
+
+            def fake_run(cmd, **kw):
+                if cmd[0] == "claude":
+                    task, work = cmd[2], out / "work"
+                    tasks.append(task)
+                    if "Step 1 of 3" in task:
+                        shots = json.loads((work / "shots.json").read_text(encoding="utf-8"))
+                        lines = [l.split(". ", 1)[1] for l in (work / "lines.md").read_text().splitlines() if l]
+                        pics = {"pictures": [{"id": "dam", "prompt": "x" * 50, "grid": False},
+                                             {"id": "membrane", "prompt": "y" * 50, "grid": False}],
+                                "shots": {sh["id"]: ("dam" if sh["world"] == "Baandh" else "membrane")
+                                          for sh in shots if not sh["same_as"]}}
+                        (work / "pictures.json").write_text(json.dumps(pics))
+                        (work / "voices.json").write_text(json.dumps({l: "देवनागरी" for l in lines}, ensure_ascii=False))
+                    elif "Step 2 of 3" in task:
+                        maps = {"schema": "bie.world-map/1", "worlds": {
+                            "Baandh": {"picture": "dam", "type": "cutaway", "at": {"upar": [20, 30], "neeche": [80, 80],
+                                                                                   "Paani": [20, 30]}},
+                            "Membrane": {"picture": "membrane", "type": "cutaway",
+                                         "at": {"upar": [50, 20], "neeche": [50, 80], "ATP synthase": [60, 50]}}}}
+                        (work / "maps.json").write_text(json.dumps(maps))
+                    elif "The fixed form (karo)" in task:
+                        (work / "karo.json").write_text(json.dumps({"schema": "bie.karo/1", "lines": {
+                            str(k): [{"ghoome": "upar"}] for k in range(1, n + 1)}}))
+                    elif "BIE's code checked" in task:
+                        seen["fix"] = task
+                        (work / "karo.json").write_text(json.dumps({"schema": "bie.karo/1", "lines": {
+                            str(k): [{"chamke": "upar"}, {"likho": "ऊपर", "par": "neeche"}] for k in range(1, n + 1)}}))
+                    elif "Step 3 of 3" in task:
+                        seen["form"] = json.loads((work / "film.json").read_text(encoding="utf-8"))
+                        seen["report"] = json.loads((work / "form-report.json").read_text(encoding="utf-8"))
+                        (work / "review.md").write_text("fine")
+                    return SimpleNamespace(returncode=0, stdout=json.dumps({"result": "ok", "session_id": "s1",
+                                           "usage": {"input_tokens": 1, "output_tokens": 1}}), stderr="")
+                return SimpleNamespace(returncode=0, stdout="4.10.0\n", stderr="")
+
+            def fake_draw(prompts, folder, **kw):
+                from PIL import Image
+                (folder / "images").mkdir(parents=True, exist_ok=True)
+                for p in prompts["prompts"]:
+                    Image.new("RGB", (1600, 900), (90, 120, 60)).save(folder / "images" / f"{p['id']}.png")
+                return {"status": "ok"}
+
+            def fake_build(spec):
+                page = spec.parent / "built" / "film.html"
+                page.parent.mkdir(exist_ok=True)
+                page.write_text("<html>")
+                return {"page": str(page), "problems": [], "dream_problems": [], "missing": [], "cuts": [], "minutes": 1}
+
+            def fake_look(page, folder):
+                from PIL import Image
+                (folder / "frames").mkdir(parents=True, exist_ok=True)
+                Image.new("RGB", (64, 36)).save(folder / "frames" / "01-0000.5.jpg")
+                return {"how": "film_look", "problems": [], "lines": [{"n": 1, "start": 0.0, "end": 1.2, "moving": 80}]}
+
+            venv = tmp / "venv" / "bin"
+            venv.mkdir(parents=True)
+            args = argparse.Namespace(out=str(out), from_run=str(run_dir), chapter_map="", videos="h11-6", course="NEET",
+                                      language="Hinglish", chhaya=str(tags_dir), form="code", redo="karo")
+            summary = vm_claude_film.run_film(args, run=fake_run, binary="claude", image_run=fake_draw, build=fake_build,
+                                              look=fake_look, python=str(venv / "python"),
+                                              measure_pair=lambda a, b: {"jump": 4.0, "face": None})
+            self.assertIsNone(summary["error"], summary)
+            self.assertIn("'upar' is not a cut part", seen["fix"])                 # the first form went back once
+            self.assertEqual(summary["karo"]["problems_after"], 0)
+            self.assertEqual(seen["report"]["karo"], list(range(1, n + 1)))       # every line done as written
+            first = seen["form"]["shots"][0]["sentences"][0]
+            self.assertEqual([x["kind"] for x in first["sketch"]], ["ring", "text"])
+            self.assertEqual(first["moves"], [])                                  # nothing guessed from the dekhna
 
 class SciencePictures(unittest.TestCase):
     """Navin, 8 December 2026, on 11.6.3b (3 of 10): "tasveere bhi khilona jaisi lagi"."""

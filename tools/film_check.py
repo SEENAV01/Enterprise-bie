@@ -99,7 +99,9 @@ def picture_problems(pictures: dict, film: dict) -> list:
     shots = pictures.get("shots") if isinstance(pictures.get("shots"), dict) else {}
     for shot in film.get("shots") or []:
         visual = shot.get("visual") or {}
-        if (visual.get("same_as") or "").strip() or visual.get("scene3d"):
+        # a manch shot draws its own plate and movers (bie/brain/manch.py): every review of jobs ph18 and ph19 named
+        # "no picture in pictures.json" for it
+        if (visual.get("same_as") or "").strip() or visual.get("scene3d") or visual.get("type") == "manch":
             continue
         name = shots.get(shot.get("id"))
         if not name:
