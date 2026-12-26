@@ -529,7 +529,53 @@ def off_the_model(now: dict, model: dict | None) -> list:
         poly = [float(thing["maan"][k]) for k in names] if names and model else []
         if poly and any(poly[2:]) and not gati.hai(model, poly):
             out.append(f"{naam}: {gati._likho([gati.num(repr(c)) for c in poly])} is no motion of the heading's model")
+        for row in (thing["card"].get("sach") or {}).get("secant") or []:
+            said = secant_row(str(thing["maan"].get("naam") or ""), str(thing["maan"].get(row) or ""), model)
+            if said:
+                out.append(f"{naam}, {row}: {said}")
     return out
+
+
+# the columns of a limit table (the book's Table 2.1), read from its head row
+SECANT_COLUMNS = (("r", r"^(?:Δx\s*/\s*Δt|average|ausat)"), ("dt", r"^Δt\b"), ("dx", r"^Δx\b"), ("x1", r"^x\s*\(\s*t(?:₁|1)\s*\)"),
+                  ("x2", r"^x\s*\(\s*t(?:₂|2)\s*\)"), ("t1", r"^t(?:₁|1)"), ("t2", r"^t(?:₂|2)"))
+
+
+def secant_row(head: str, row: str, model: dict | None) -> str:
+    """What is wrong in a filled row of a limit table: each number worked out again from the others and from the heading's
+    own motion, to the places it is written with; "" when it is right, or the table is another kind."""
+    from .saancha import gati
+    at = {}
+    for i, name in enumerate(x.strip() for x in head.split("|")):
+        key = next((k for k, how in SECANT_COLUMNS if re.match(how, name, re.I)), "")
+        if key and key not in at.values():
+            at[i] = key
+    if not {"dt", "r"} & set(at.values()) or not {"t1", "x1"} & set(at.values()):
+        return ""
+    got, places = {}, {}
+    for i, box in enumerate(x.strip() for x in row.split("|")):
+        m = re.fullmatch(r"[-−]?\d+(?:\.(\d+))?", box)
+        if m and i in at:
+            got[at[i]], places[at[i]] = float(box.replace("−", "-")), len(m.group(1) or "")
+    def off(key, want):
+        return key in got and abs(got[key] - want) > 0.51 * 10 ** -places[key]
+    if {"t1", "t2", "dt"} <= set(got) and off("dt", got["t2"] - got["t1"]):
+        return f"Δt is {got['dt']:g}, t₂ − t₁ is {got['t2'] - got['t1']:g}"
+    movers = [c for c in (model or {}).get("gati") or {}]
+    wrong = []
+    for c in movers:                                     # right for one of the heading's motions is right
+        try:
+            if not {"t1", "t2"} <= set(got):
+                return ""
+            x1, x2 = (float(gati.x(model, c, gati.num(repr(got[k])))) for k in ("t1", "t2"))
+        except (TypeError, ValueError, KeyError, ZeroDivisionError):
+            continue
+        want = {"x1": x1, "x2": x2, "dx": x2 - x1, "r": (x2 - x1) / ((got["t2"] - got["t1"]) or 1e-9)}
+        bad = [f"{k} is {got[k]:g}, the model gives {v:.6g}" for k, v in want.items() if off(k, v)]
+        if not bad:
+            return ""
+        wrong.append(bad[0])
+    return min(wrong, key=len) if wrong else ""
 
 
 def measuring(chhaya: dict) -> list:
@@ -556,6 +602,7 @@ def karo_problems(karo: dict, maps: dict, chhaya: dict, lines: list, only: list 
             continue
         try:
             now = vastu.things(spec if isinstance(spec, dict) else {})
+            out += painted_still(name, worlds.get(norm(name)) or {}, spec, now)
             worlds[norm(name)] = things_world(worlds.get(norm(name)) or {}, spec, now)
             out += [f"duniya {name!r}: {x} leaves the picture" for x in vastu.outside(now)]
             out += [f"duniya {name!r}: {a} and {b} stand on each other" for a, b in vastu.crowded(now)]
@@ -591,6 +638,8 @@ def karo_problems(karo: dict, maps: dict, chhaya: dict, lines: list, only: list 
                     vastu.change(standing, what, new, state)
                 except vastu.VastuError as exc:
                     out.append(f"line {n}, karo {k + 1}: {exc}")
+        if standing and any(isinstance(e, dict) and e.get("badlo") for e in entries):
+            out += [f"line {n}: {x}" for x in off_the_model(standing, motions(chhaya)) if f": {x}" not in " ".join(out)]
         if standing:
             out += [f"line {n}: {x} leaves the picture" for x in vastu.outside(standing)]
             out += [f"line {n}: {a} and {b} stand on each other (move one, or its ank_neeche or ank)"
@@ -644,8 +693,32 @@ def things_world(world: dict, spec: dict, now: dict) -> dict:
     """The map of a world of things: every place known exactly from the cards. With a ``tasveer`` of its own the picture
     made by code replaces the drawn one; without one the things stand on the world's drawn picture."""
     drawn = {} if spec.get("tasveer") else world
-    return dict(world, at=dict(drawn.get("at") or {}, **vastu.places(spec)), parts=list(drawn.get("parts") or []),
-                areas=dict(drawn.get("areas") or {}), vastu=spec, vastu_now=now)
+    parts = list(drawn.get("parts") or []) + list(drawn.get("hidden") or [])
+    hidden = [p for p in parts if norm(p.get("name") or p.get("id")) in {norm(x) for x in spec.get("chhupao") or []}]
+    return dict(world, at=dict(drawn.get("at") or {}, **vastu.places(spec)), parts=[p for p in parts if p not in hidden],
+                hidden=hidden, areas=dict(drawn.get("areas") or {}), vastu=spec, vastu_now=now)
+
+
+# a painted thing that shows an amount: a card that shows the same amount moves and this one cannot
+PAINTED_AMOUNT = re.compile(r"(?i)\b(patti|bar|gap|sui|needle|graph|vakra|curve|line|teer|arrow)\b")
+
+
+def painted_still(name: str, world: dict, spec: dict, now: dict) -> list:
+    """What is wrong between a world's painted picture and the things of code on it: a name to hide that is no cut part,
+    and a painted bar, needle or arrow left standing while a scale of code carries the same amount (job ph20-a, 2.2b: the
+    painted 2-second bar stayed under "Δt = 0" as the two clicks met)."""
+    if not isinstance(spec, dict):
+        return []
+    parts = {norm(p.get("name") or p.get("id")): str(p.get("name") or p.get("id"))
+             for p in list(world.get("parts") or []) + list(world.get("hidden") or [])}
+    hide = {norm(x) for x in spec.get("chhupao") or []}
+    out = [f"duniya {name!r}: chhupao {x!r} is not a cut part of its picture (\"parts\")" for x in spec.get("chhupao") or []
+           if norm(x) not in parts]
+    if spec.get("tasveer") or not any((t["card"].get("naksha") or {}).get("X") for t in now.values()):
+        return out
+    return out + [f"duniya {name!r}: the painted {said!r} stays as it is while your scale changes; hide it (chhupao) and "
+                  "give it as a card if the lines speak of it" for low, said in parts.items()
+                  if PAINTED_AMOUNT.search(said) and low not in hide]
 
 
 def things_change(now: dict, e: dict):
@@ -865,7 +938,8 @@ def clean_part_ids(maps: dict) -> dict:
     worlds, changed = {}, False
     for name, w in ((maps or {}).get("worlds") or {}).items():
         parts, seen = [], set()
-        for p in (w or {}).get("parts") or []:
+        shown = len((w or {}).get("parts") or [])          # the rest are the painted parts a thing of code stands for
+        for p in list((w or {}).get("parts") or []) + list((w or {}).get("hidden") or []):
             pid = str(p.get("id") or "")
             new = re.sub(r"[^a-z0-9_]+", "_", pid.lower()).strip("_")[:24] or "part"
             if not new[0].isalpha():
@@ -877,7 +951,7 @@ def clean_part_ids(maps: dict) -> dict:
             seen.add(new)
             changed = changed or new != pid
             parts.append(dict(p, id=new) if new != pid else p)
-        worlds[name] = dict(w, parts=parts) if (w or {}).get("parts") else w
+        worlds[name] = dict(w, parts=parts[:shown], **({"hidden": parts[shown:]} if w.get("hidden") else {})) if parts else w
     return dict(maps, worlds=worlds) if changed else maps
 
 
@@ -1177,8 +1251,9 @@ class Writer:
                                "image_prompt": self.prompt(run["world"], w, d, kind), "svg": "", "library": "",
                                "same_as": first or "", "turn": turn, "steps": [],
                                "parts": [{"id": p["id"], "name": p.get("name") or p["id"], "looks": p.get("looks") or "",
-                                          "seen": p.get("seen") or "", "state": int(p.get("state") or 0)}
-                                         for p in w.get("parts") or []]},
+                                          "seen": p.get("seen") or "", "state": int(p.get("state") or 0),
+                                          **({"hide": True} if p in (w.get("hidden") or []) else {})}
+                                         for p in list(w.get("parts") or []) + list(w.get("hidden") or [])]},
                     "dive": dive, "enter": "", "mood": "", "sentences": []}
             if w.get("vastu"):                    # the things code draws on this picture, as they stand when it opens
                 w["vastu_now"] = self.things_now.setdefault(norm(run["world"]), w.get("vastu_now") or vastu.things(w["vastu"]))
@@ -1306,6 +1381,9 @@ class Writer:
                         best = (len(said), left, " ".join(said), at)
             if best:
                 _, left, right, at = best
+                if int(row.get("n") or 0) in self.karo_lines:
+                    continue      # a line written in the fixed form shows what its form says, nothing added: the mapping
+                                  # nobody said there sat on the moving bar and on the car (job ph20-a, L22 and L27)
                 left = short_side(left, 3, last=True)          # "upar ka paani = lumen ke bahut H⁺"
                 short = short_side(right, 4)
                 label = f"{left} = {short}"
@@ -1347,7 +1425,7 @@ class Writer:
         """A cut part nothing acts on is not cut (BIE's parts rule): it stays in the picture."""
         acted = {a.get("part") for s in shot["sentences"] for a in s.get("acts") or []} | \
                 {a.get("with_part") for s in shot["sentences"] for a in s.get("acts") or []}
-        shot["visual"]["parts"] = [p for p in shot["visual"]["parts"] if p["id"] in acted]
+        shot["visual"]["parts"] = [p for p in shot["visual"]["parts"] if p["id"] in acted or p.get("hide")]
 
     def text(self, row: dict) -> str:
         n = int(row.get("n") or 0)
@@ -1666,6 +1744,11 @@ class Writer:
         def here(name):
             return goes.get(norm(name)) or karo_point(world, name)
 
+        def waits(name):
+            """The things whose change moves what a mark stands on: the mark comes when they are done."""
+            moving = vastu.moved_by(now, str(name)) if now else []
+            return {"wait": moving} if moving else {}
+
         def clear(words, tries, size):
             """Where words stand clear of the world's things (its numbers, its bar): only in a world of things."""
             w, h = vastu.LETTER * size * len(words) + 0.6, size * 1.1
@@ -1703,7 +1786,7 @@ class Writer:
                                   "toward": [], "turns": 0, "rider": "", "with_part": "", "follow": False})
             elif verb == "chamke" and at:
                 at = here(what)
-                s["sketch"].append(sk(sid, "ring", [[at[0], at[1]], [_clip(at[0] + 4), at[1]]], "gold", on))
+                s["sketch"].append(dict(sk(sid, "ring", [[at[0], at[1]], [_clip(at[0] + 4), at[1]]], "gold", on), **waits(what)))
             elif verb == "likho":
                 where = here(e.get("par")) if e.get("par") and norm(e["par"]) != "upar" else []
                 if where and now:
@@ -1732,7 +1815,7 @@ class Writer:
                                           "gold", on, str(e.get("likho") or ""), hand=verb == "naap"))
             elif verb == "kaato" and at:
                 at = here(what)
-                s["sketch"].append(sk(sid, "text", [[_clip(at[0]), _clip(at[1] - 2, 4, BAND_TOP)]], "red", on, "✕"))
+                s["sketch"].append(dict(sk(sid, "text", [[_clip(at[0]), _clip(at[1] - 2, 4, BAND_TOP)]], "red", on, "✕"), **waits(what)))
             elif verb == "formula":
                 where = karo_point(world, e.get("par")) if e.get("par") else []
                 s["sketch"].append(sk(sid, "formula", [[_clip(where[0]) if where else 50,
@@ -4216,6 +4299,8 @@ class Writer:
         its tiles on the shot's first line and stay (job b1: "lumen ki sui: 7 → 5" over an unnumbered strip)."""
         if getattr(self, "numbered_scale", None) == self.shot_id or not self.scale_at(world, 7):
             return
+        if vastu.writes_a_scale(world.get("vastu_now") or {}):
+            return                              # the scale of code laid on it has its own (job ph20-a: every number twice)
         ticks = sorted(float(m.group(1)) for k in (world.get("at") or {})
                        for m in [re.match(r"\s*(\d+(?:\.\d+)?)\b", str(k))] if m)
         lo, hi = int(ticks[0]), int(ticks[-1])

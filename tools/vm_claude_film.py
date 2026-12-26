@@ -293,7 +293,8 @@ Rules:
 3. A thing that measures or shows (a clock, a meter, a board, a camera, a scale) never goes and never pushes.
 4. Words by a thing, never on an empty place; likho at most 40 letters, bada at most 24. A word card (likho without
    par) only for words the line says.
-5. Every line shows something on its word: when nothing moves, a chamke or a likho on the thing it speaks of.
+5. Every line shows something on its word: when nothing moves, a chamke or a likho on the thing it speaks of. A line that
+   asks a question is put on the screen by BIE itself, with a "?" on what it asks about: never write the question again.
 6. The chhaya's dekhna and fixes.json say what each line should show; write that, in this form.
 7. Things drawn by code. A world that only measures or counts (a number line, a bar, a graph, a meter, a worked fraction:
    the chhaya's scale "abstract") is made of BIE's own cards, not of its drawn picture: a painted bar cannot shrink, a
@@ -304,7 +305,9 @@ Rules:
    tasveer: neela, slate or saanjh, a quiet ground made by code in place of the drawn picture; "" keeps the drawn picture
    and puts the things on it (a speedometer beside a car, where the picture is empty). A scale painted in a picture (the
    seconds under a road) gets a number line laid over it, so dots and bars can move on it: its x, y and chaudai from the
-   map's points of two of its marks, se and tak from their values, "ank": 0, the painted numbers staying. x and y: percent of the picture,
+   map's points of two of its marks, se and tak from their values. What the picture has painted and your things now show
+   (a bar, a needle, a drawn arrow) cannot change with them: hide it, "chhupao": ["<a name of the map's parts>"] beside
+   "cheezein", and give it as a card when the lines speak of it. x and y: percent of the picture,
    the thing's own middle; a thing with "par" stands on that thing's values instead. At most 14 things. Give each thing the
    name the chhaya gives it. Everything stands inside the picture, no two words on each other: BIE's code checks it on
    every line. "dikhe": 0 keeps a thing unseen until a line changes it to 1 (every card has dikhe and size).
@@ -1039,7 +1042,7 @@ def code_form(work: Path, shadow: dict, question: dict, passed: dict | None = No
     for shot in film["shots"]:
         world = {chhaya_film.norm(k): v for k, v in (maps.get("worlds") or {}).items()}.get(chhaya_film.norm(shot["place"]))
         acting = {p["id"] for p in shot["visual"].get("parts") or []}
-        for part in (world or {}).get("parts") or []:
+        for part in list((world or {}).get("parts") or []) + list((world or {}).get("hidden") or []):
             if part.get("id") in acting and part.get("box"):
                 where = {k: part[k] for k in ("inside", "outside", "box", "disc") if part.get(k)}
                 placed.setdefault(shot["id"], {"parts": {}})["parts"][part["id"]] = where

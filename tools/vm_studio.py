@@ -621,7 +621,7 @@ def cut_parts(film: dict, placed: dict, paths: dict, folder: Path, *, python=Non
             # I2 (Navin, 29 November 2026): the same picture again with the same parts is cut once and its cuts reused
             import hashlib
             row_id = sid if state == 0 else f"{sid}~{state}"
-            key = (hashlib.sha1(Path(image).read_bytes()).hexdigest(), tuple(sorted(w["id"] for w in mine)))
+            key = (hashlib.sha1(Path(image).read_bytes()).hexdigest(), tuple(sorted((w["id"], bool(w["moves"])) for w in mine)))
             if key in first:
                 again[row_id] = first[key]
                 continue

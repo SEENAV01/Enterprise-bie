@@ -189,13 +189,21 @@ HOLE = re.compile(r"\{([^{}|]+)(?:\|(~?)(\d))?\}")
 
 
 def words(template: str, env: dict) -> str:
-    """A text with its holes filled: "{naam}" a word, "{maan|2}" two decimals, "{maan|~3}" at most three."""
+    """A text with its holes filled: "{naam}" a word, "{maan|2}" two decimals, "{maan|~3}" at most three, "{p1#i}" the
+    i-th piece (from 0) of a word whose pieces stand between bars ("2.0 | 3.0 | 5.0": a table's row)."""
     def fill(m):
         name = m.group(1).strip()
+        if "#" in name:
+            word, at = name.split("#", 1)
+            pieces = str(env.get(word.strip(), "")).split("|")
+            i = int(value(at, env))
+            return pieces[i].strip() if 0 <= i < len(pieces) else ""
         if isinstance(env.get(name), str):
             return env[name]
         got, places = value(name, env), int(m.group(3) or 0)
         said = f"{abs(got) + 0.0:.{places}f}" if m.group(3) else f"{abs(got):g}"
+        if m.group(2) and float(said) == 0 and 1e-9 < abs(got) < 1:
+            said = f"{abs(got):.{math.ceil(-math.log10(abs(got)))}f}"      # small, never written as zero (job ph20-a, "Δt = 0 s")
         if m.group(2) and "." in said:
             said = said.rstrip("0").rstrip(".")
         return ("\u2212" if got < 0 and float(said) else "") + said
@@ -285,7 +293,8 @@ def card_problems(card: dict) -> list:
             out.append(f"a piece draws one of {', '.join(SHAPES)}: {json.dumps(piece)[:80]}")
         elif ("tasveer" in piece or "khulna" in piece) and not picture(piece.get("tasveer") or piece["khulna"]):
             out.append(f"no picture {(piece.get('tasveer') or piece['khulna'])!r} in vastu_card/tasveer with where it came from")
-        elif "khulna" in piece and not walls(piece["khulna"]):
+        elif "khulna" in piece and len(walls(piece["khulna"]).get("openings") or []) != \
+                (len(piece["kitna"]) if isinstance(piece.get("kitna"), list) else 1):
             out.append(f"the walls of {piece['khulna']!r}'s opening are not known (tools/vastu_tasveer.py --khulna)")
     if out:
         return out
@@ -314,7 +323,8 @@ def card_problems(card: dict) -> list:
 
 
 def walls(name: str) -> dict:
-    """An open thing's two walls as found in its picture: {"profile": [[y, left, right]], "axis", "reach"}, in shares."""
+    """An open thing's walls as found in its picture: {"openings": [{"profile": [[y, left, right]], "axis"}], "reach"}, in
+    shares of the picture; one opening (a stoma) or two, one over the other (a carrier protein, open at both ends)."""
     try:
         return dict(json.loads((PICTURES / "kahan_se.json").read_text(encoding="utf-8"))[str(name)].get("khulna") or {})
     except (OSError, ValueError, KeyError):
@@ -386,8 +396,9 @@ def draw(card: dict, props: dict, parent: dict | None = None, t: float = 0.0) ->
                 got["at"] = [value(x, e) for x in piece[kind]]
             elif kind in ("tasveer", "khulna"):
                 got["at"], got["src"] = [value(x, e) for x in piece["box"]], piece[kind]
-                if kind == "khulna":                     # 1 as open as its picture, 0 closed
-                    got["khula"] = max(0.0, min(1.0, value(piece["kitna"], e)))
+                if kind == "khulna":                     # 1 as open as its picture, 0 closed; one number for each opening
+                    ask = piece["kitna"] if isinstance(piece["kitna"], list) else [piece["kitna"]]
+                    got["khula"] = [max(0.0, min(1.0, value(x, e))) for x in ask]
             elif kind == "poly":
                 got["at"] = [value(x, e) for q in piece["poly"] for x in q]
             elif kind == "curve":
@@ -404,11 +415,13 @@ def draw(card: dict, props: dict, parent: dict | None = None, t: float = 0.0) ->
                 got["anchor"] = piece.get("anchor", "middle")
                 if not got["text"]:
                     continue
-            for key in ("mota", "gol", "chamak", "bhara", "ghoom"):
+            for key in ("mota", "gol", "chamak", "bhara", "ghoom", "dhundh"):
                 if key in piece:
                     got[key] = value(piece[key], e)
             if "dhuri" in piece:
                 got["dhuri"] = [value(x, e) for x in piece["dhuri"]]
+            if piece.get("milao") in ("multiply", "screen"):      # how it lies on the picture under it: a liquid's colour, a light
+                got["milao"] = piece["milao"]
             if piece.get("tapka"):
                 got["tapka"] = [float(x) for x in piece["tapka"]]
             out.append(got)
@@ -492,6 +505,23 @@ def things(spec: dict) -> dict:
                      "jod": linked(naam, card, x.get("jod") or {}, out)}
     follow(out)
     return out
+
+
+def moved_by(world: dict, name: str) -> list:
+    """The things whose change moves this one: itself, what it stands on, and what its numbers follow (``jod``)."""
+    out, look = [], [named(world, name)[0]]
+    while look:
+        naam = look.pop()
+        if naam and naam not in out:
+            out.append(naam)
+            look += [world[naam]["par"]] + [r[0] for link in world[naam]["jod"].values() for r in link["refs"]]
+    return out
+
+
+def writes_a_scale(world: dict) -> bool:
+    """Whether a thing here is a scale with its own numbers written: code writes no second row of them."""
+    return any((t["card"].get("naksha") or {}).get("X") and not t["par"] and float(t["maan"].get("ank") or 0) > 0
+               for t in world.values())
 
 
 def named(world: dict, name: str) -> tuple:

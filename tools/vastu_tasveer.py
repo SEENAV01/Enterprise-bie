@@ -32,7 +32,7 @@ def face(cut) -> tuple:
     return (row.min() + row.max()) / 2, y, (row.max() - row.min() + 1) / 2
 
 
-def opening(picture, at: list, dark: float = 0.5) -> dict:
+def opening(picture, at: list, dark: float = 0.5, smooth_walls: bool = False) -> dict:
     """An opening's two walls in a picture that shows it open (a stoma's pore, a valve): from ``at`` (percent, a point in
     the dark of it) the dark grows row by row, and each row's two edges are kept, smoothed, as shares of the picture:
     {"profile": [[y, left, right], ...], "axis": [[y0, x0], [y1, x1]], the line the walls close on, from tip to tip}."""
@@ -44,6 +44,8 @@ def opening(picture, at: list, dark: float = 0.5) -> dict:
     x0, y0 = int(at[0] / 100 * w), int(at[1] / 100 * h)
     inside = float(np.median(g[y0 - 4:y0 + 5, x0 - 4:x0 + 5]))
     ring = float(np.median(g))
+    if ring - inside < 25:                    # a thing on a dark ground (a protein in the membrane): what stands beside
+        ring = float(np.percentile(g[y0 - 4:y0 + 5, max(0, x0 - w // 5):x0 + w // 5], 75))         # the opening is its wall
     edge = inside + (ring - inside) * dark
     rows = {}
     for step in (1, -1):
@@ -62,6 +64,8 @@ def opening(picture, at: list, dark: float = 0.5) -> dict:
                 b += 1
             if b - a > 0.4 * w:                          # the dark ran out into the ground: no opening there
                 break
+            if b - a < 0.004 * w and abs(y - y0) > 0.05 * h:      # its two walls have met: past it is only a crease
+                break
             rows[y] = (a, b + 1)
             x, y = (a + b) // 2, y + step
     ys = sorted(rows)
@@ -71,24 +75,40 @@ def opening(picture, at: list, dark: float = 0.5) -> dict:
     k = max(3, len(ys) // 24) | 1
     smooth = lambda v: np.convolve(np.pad(v, k // 2, mode="edge"), np.ones(k) / k, mode="valid")
     left, right = smooth(left), smooth(right)
+    if smooth_walls:
+        fits = [np.polyfit(ys, v, 2) for v in (left, right)]
+        # the arms' tips past the last row the dark was found in go with them
+        ys = list(range(max(0, ys[0] - h // 25), ys[0])) + ys if right[0] - left[0] > right[-1] - left[-1] else \
+            ys + list(range(ys[-1] + 1, min(h, ys[-1] + h // 25)))
+        left, right = (np.polyval(f, ys) for f in fits)
+        right = np.maximum(left + 1, right)
     tips = [(ys[0], (left[0] + right[0]) / 2), (ys[-1], (left[-1] + right[-1]) / 2)]
     keep = sorted({ys[0], ys[-1], *ys[::max(1, len(ys) // 48)]})
     out = [[round(y / h, 5), round(left[ys.index(y)] / w, 5), round(right[ys.index(y)] / w, 5)] for y in keep]
     return {"profile": out, "axis": [[round(y / h, 5), round(x / w, 5)] for y, x in tips]}
 
 
-def put_opening(picture: Path, name: str, job: str, prompt: str, at: list, reach: float, folder: Path | None = None) -> dict:
-    """A picture of something open, whole (not cut out), with its walls found: code then closes and opens it."""
+def put_opening(picture: Path, name: str, job: str, prompt: str, at: list, reach: float, folder: Path | None = None,
+                badan: float = 0.0, sthir: list | None = None) -> dict:
+    """A picture of something open, whole (not cut out), with its walls found: code then closes and opens it. ``at``: a
+    point in the dark of each opening (one, or two one over the other). ``badan``: how wide its wall's own body is (a
+    share of the width), when it stands on a plain ground and goes over whole;
+    its walls are then taken as smooth lines, so the arm goes as one body and its bumps stay bumps. ``sthir``: the rows
+    (shares of the height) of what it stands in, which never moves."""
     from PIL import Image
 
     from bie.brain import vastu
     folder = folder or vastu.PICTURES
     folder.mkdir(parents=True, exist_ok=True)
     im = Image.open(picture).convert("RGB")
-    found = opening(im, at)
+    found = sorted((opening(im, p, smooth_walls=bool(badan)) for p in at), key=lambda o: o["profile"][0][0])
+    if len(found) > 2 or any(a["profile"][-1][0] > b["profile"][0][0] for a, b in zip(found, found[1:])):
+        raise SystemExit("at most two openings, one over the other")
     path = folder / f"{name}.webp"
     im.resize((1280, round(im.height * 1280 / im.width)), Image.LANCZOS).save(path, "WEBP", quality=86, method=6)
-    return record(folder, name, path, job, prompt, {"size": list(Image.open(path).size), "khulna": dict(found, reach=reach)})
+    return record(folder, name, path, job, prompt, {"size": list(Image.open(path).size), "khulna": {"openings": found, "reach": reach,
+                                                                                                         **({"badan": badan} if badan else {}),
+                                                                                                         **({"sthir": sthir} if sthir else {})}})
 
 
 def record(folder: Path, name: str, path: Path, job: str, prompt: str, more: dict) -> dict:
@@ -129,12 +149,15 @@ if __name__ == "__main__":
     ask.add_argument("--job", required=True)
     ask.add_argument("--prompts", required=True)
     ask.add_argument("--gol", action="store_true", help="a round face: its middle set in the middle, its radius kept")
-    ask.add_argument("--khulna", help="x,y in percent: a point in the dark of an opening; its walls are found")
+    ask.add_argument("--khulna", action="append", help="x,y in percent: a point in the dark of an opening; its walls are found")
     ask.add_argument("--reach", type=float, default=0.24, help="how far from the opening its walls move, a share of the width")
+    ask.add_argument("--badan", type=float, default=0.0, help="its wall's own width, when it stands on a plain ground and goes over whole")
+    ask.add_argument("--sthir", help="y0,y1 (shares of the height): the rows of what it stands in, which never moves")
     a = ask.parse_args()
     said = {p["id"]: p["prompt"] for p in json.loads(Path(a.prompts).read_text(encoding="utf-8"))["prompts"]}
     if a.khulna:
-        got = put_opening(Path(a.picture), a.name, a.job, said[a.name], [float(v) for v in a.khulna.split(",")], a.reach)
+        got = put_opening(Path(a.picture), a.name, a.job, said[a.name], [[float(v) for v in p.split(",")] for p in a.khulna], a.reach,
+                          badan=a.badan, sthir=[float(v) for v in a.sthir.split(",")] if a.sthir else None)
     else:
         got = put(Path(a.picture), a.name, a.job, said[a.name], a.gol)
     print(json.dumps(got, ensure_ascii=False, indent=1))

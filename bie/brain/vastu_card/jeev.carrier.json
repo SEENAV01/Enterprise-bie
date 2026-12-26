@@ -1,0 +1,97 @@
+{
+ "schema": "bie.vastu-card/1",
+ "id": "jeev.carrier",
+ "naam": "Carrier protein",
+ "kya": "a carrier protein standing through a membrane, seen from the side: open above or open below, never both; it carries a thing across by changing its shape",
+ "shabd": [
+  "carrier",
+  "carrier protein",
+  "transporter",
+  "symport",
+  "antiport",
+  "uniport",
+  "facilitated diffusion"
+ ],
+ "maan": {
+  "upar": {
+   "type": "number",
+   "default": 1,
+   "min": 0,
+   "max": 1,
+   "kya": "how open its upper mouth is: 1 open, 0 closed"
+  },
+  "neeche": {
+   "type": "number",
+   "default": 0,
+   "min": 0,
+   "max": 1,
+   "kya": "how open its lower mouth is: 1 open, 0 closed"
+  },
+  "chaudai": {
+   "type": "number",
+   "default": 100,
+   "min": 20,
+   "max": 100,
+   "kya": "how wide its picture is on the screen, of 100"
+  }
+ },
+ "banao": [
+  {
+   "khulna": "carrier-khula",
+   "box": [
+    "-chaudai / 2",
+    "-chaudai * 0.28125",
+    "chaudai",
+    "chaudai * 0.5625"
+   ],
+   "kitna": [
+    "upar",
+    "neeche"
+   ]
+  }
+ ],
+ "jagah": {
+  "beech": [
+   "0",
+   "-0.01 * chaudai"
+  ],
+  "upar ka munh": [
+   "0",
+   "-0.13 * chaudai"
+  ],
+  "neeche ka munh": [
+   "0",
+   "0.15 * chaudai"
+  ],
+  "upar": [
+   "0",
+   "-0.25 * chaudai"
+  ],
+  "neeche": [
+   "0",
+   "0.25 * chaudai"
+  ],
+  "jhilli": [
+   "0.34 * chaudai",
+   "0.01 * chaudai"
+  ]
+ },
+ "avastha": {
+  "upar khula": {
+   "upar": 1,
+   "neeche": 0
+  },
+  "band": {
+   "upar": 0,
+   "neeche": 0
+  },
+  "neeche khula": {
+   "upar": 0,
+   "neeche": 1
+  }
+ },
+ "nayi_tasveer": [
+  "upar se",
+  "membrane ke bina"
+ ]
+}

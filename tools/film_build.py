@@ -152,6 +152,10 @@ def build(spec_path: Path) -> dict:
             # them left out, so a maker's own film could not cut them)
             their_states = {sid: ps for sid, ps in states.items() if sid in wanted}
             keyed = [wanted, {s: hashlib.sha1(paths[s].read_bytes()).hexdigest() for s in wanted}]
+            # which parts leave their place is part of the cut: a part that glowed at the first build and leaves after the
+            # review needs the picture cleaned under it
+            keyed.append({s["id"]: sorted(r["id"] for r in studio_film.part_requests(s, wanted[s["id"]].get("parts") or {})
+                                          if r["moves"]) for s in film["shots"] if s["id"] in wanted})
             if their_states:                               # (a film without state pictures keeps its old cache key)
                 keyed.append({s: [hashlib.sha1(p.read_bytes()).hexdigest() for p in ps if p.exists()]
                               for s, ps in their_states.items()})

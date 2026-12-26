@@ -1681,6 +1681,7 @@ def still_line_problems(film: dict) -> list:
             drawn = [w for w in sentence.get("words") or [] if w.get("do") != "gone"] + list(sentence.get("sketch") or [])
             board = sentence.get("board") or {}
             new = (any(sentence.get(key) for key in SHOWS) or ((sentence.get("count") or {}).get("groups"))
+                   or bool(sentence.get("badlo"))          # a thing of code changes (job ph20-a: two lines called still)
                    or bool(drawn) or bool(board.get("add") or board.get("lit"))
                    or (last_zoom is not None and here != last_zoom) or bool(spoken & names))
             if k > 1 and not new:
@@ -1868,8 +1869,9 @@ def parts_problems(film: dict) -> list:
                            "its own clearly separate shape")
         carriers = {str(m.get("by") or "") for s in sentences for m in s.get("moves") or []} - {""}
         carriers |= {str(a.get("with_part") or "") for a in acted} - {""}     # the hands that go along with a push
+        hidden = {str(p.get("id") or "") for p in parts if p.get("hide")}      # a painted part a card stands for
         for pid in names:
-            if not any(a.get("part") == pid for a in acted) and pid not in carriers:
+            if not any(a.get("part") == pid for a in acted) and pid not in carriers | hidden:
                 out.append(f"{sid}: part {pid!r} is listed but nothing happens to it; act on it or leave it out")
         for pid in sorted(carriers - set(names)):
             out.append(f"{sid}: a move is carried by {pid!r}, which this shot's visual.parts does not list (rule E3)")
@@ -2918,6 +2920,7 @@ def player_data(film: dict, *, images: dict, audio: dict, chapter: str, question
         names = {p.get("id"): p.get("name") or "" for p in visual.get("parts") or [] if isinstance(p, dict)}
         seen_as = {p.get("id"): str(p.get("seen") or "") for p in visual.get("parts") or [] if isinstance(p, dict)}
         whole = {p.get("id"): str(p.get("whole_from") or "") for p in visual.get("parts") or [] if isinstance(p, dict)}
+        hidden = {p.get("id") for p in visual.get("parts") or [] if isinstance(p, dict) and p.get("hide")}
         cuts = {layer.get("id"): layer for layer in layers}
         for layer in layers:                 # a half-hidden part takes the pixels of the same thing cut whole (the dream film)
             src = cuts.get(whole.get(layer.get("id")))
@@ -2931,6 +2934,8 @@ def player_data(film: dict, *, images: dict, audio: dict, chapter: str, question
                 layer["z"] = z
         for layer in layers:                 # a part is named on screen as the voice names it (Navin, 24 November 2026)
             layer["name"] = names.get(layer.get("id"), "")
+            if layer.get("id") in hidden:       # painted, but a thing of code stands for it (bie/brain/vastu.py)
+                layer["hide"] = True
             if seen_as.get(layer.get("id")):  # a round part seen face-on (a ball, a wheel) rolls when it moves
                 layer["seen"] = seen_as[layer.get("id")]
         sentences = []
@@ -2962,7 +2967,8 @@ def player_data(film: dict, *, images: dict, audio: dict, chapter: str, question
                               "acts": act_times([{"part": a.get("part"), "do": a.get("do"), "toward": a.get("toward") or [],
                                                   "turns": a.get("turns") or 0, "rider": a.get("rider") or "",
                                                   **({"with": a["with_part"]} if a.get("with_part") in cut else {}),
-                                                  **({"follow": True} if a.get("follow") else {})}
+                                                  **({"follow": True} if a.get("follow") else {}),
+                                                  **({"named": False} if a.get("named") is False else {})}
                                                  for a in sentence.get("acts") or [] if a.get("part") in cut],
                                                 names, text, clip.get("dur") or max(2.5, 0.075 * len(text)))})
             seconds = sentences[-1]["dur"]
@@ -2978,6 +2984,9 @@ def player_data(film: dict, *, images: dict, audio: dict, chapter: str, question
             for field in ("words", "sketch", "unsketch", "sounds", "voices", "badlo"):   # badlo: a thing's card changes
                 if sentence.get(field):
                     sentences[-1][field] = on_times(sentence[field], text, seconds)
+            if sentences[-1].get("badlo"):
+                sentences[-1]["badlo"] = in_the_line(sentences[-1]["badlo"], seconds)
+                sentences[-1]["sketch"] = after_the_change(sentences[-1].get("sketch") or [], sentences[-1]["badlo"], seconds)
             for field in ("badle", "milao", "socho"):   # a change atom by atom, two molecules side by side, the
                 if sentence.get(field):                 # learner's turn (chhaya_film.atom_by_atom, socho_lagao)
                     sentences[-1][field] = sentence[field]
@@ -3012,7 +3021,13 @@ def player_data(film: dict, *, images: dict, audio: dict, chapter: str, question
                                                     sentences[-1]["to_step"])
                 state = sentences[-1]["to_step"]
             if text.rstrip().endswith("?"):  # the question is on the screen while it is asked (Navin, 24 November 2026)
-                sentences[-1]["ask"] = dict({"q": ask_card(text)}, **(question_subject(text, shot, layers) or {}))
+                ask = dict({"q": ask_card(text)}, **(question_subject(text, shot, layers) or {}))
+                if ask.get("x") is not None and any(
+                        x.get("kind") in ("text", "formula") and x.get("points") and abs(x["points"][0][1] - (ask["y"] - 8)) < 7
+                        and abs(x["points"][0][0] - ask["x"]) < 4 + 0.6 * len(str(x.get("text") or ""))
+                        for x in sentences[-1].get("sketch") or []):
+                    ask["mark"] = False      # the line's own words stand there: no "?" over them (job ph20-a, L17)
+                sentences[-1]["ask"] = ask
             sentences[-1]["track"] = camera_track(sentences[-1], layers,
                                                   last=k == len(shot.get("sentences") or []) - 1,
                                                   question=text.rstrip().endswith("?"))
@@ -3794,6 +3809,36 @@ def on_times(items: list, roman: str, seconds: float) -> list:
     return out
 
 
+def in_the_line(changes: list, seconds: float) -> list:
+    """Each change of a thing ends inside its line, and before the same thing's next change begins (job ph20-a: a bar
+    on its way to 0.01 s was at 0.03 s when the next line came): it goes faster, and when its word comes too late, a
+    little before its word."""
+    out = [dict(b) for b in changes]
+    for i, b in enumerate(out):
+        if set(b.get("maan") or {}) <= {"dikhe"}:
+            continue
+        end = seconds - 0.3
+        for later in out[i + 1:]:
+            if later.get("thing") == b.get("thing") and set(later.get("maan") or {}) & set(b["maan"]):
+                end = min(end, float(later["at"]))
+        room = max(0.7, min(float(b.get("ms") or 1200) / 1000, end - float(b["at"])))
+        b["at"], b["ms"] = round(max(0.1, min(float(b["at"]), end - room)), 2), round(room * 1000)
+    return out
+
+
+def after_the_change(marks: list, changes: list, seconds: float) -> list:
+    """A mark on a thing that this line is still changing (``wait``: the things it waits for) comes when the change is
+    done: a ring drawn while the scale zoomed stood on an empty place (job ph20-a, L24)."""
+    out = []
+    for x in marks:
+        ends = [b["at"] + b["ms"] / 1000 for b in changes if b.get("thing") in (x.get("wait") or [])
+                and b["at"] <= float(x.get("at") or 0) + 0.2]
+        if ends:
+            x = dict(x, at=round(max(float(x.get("at") or 0), min(max(ends), seconds - 0.9)), 2))
+        out.append({k: v for k, v in x.items() if k != "wait"})
+    return out
+
+
 def entering(shot: dict) -> dict:
     """The shot's way in, its point and its mood for the player (only what is set)."""
     out, enter, at = {}, str(shot.get("enter") or ""), shot.get("enter_at") or {}
@@ -4169,6 +4214,16 @@ def word_times(sentence: dict, roman: str, seconds: float) -> dict:
     return {"pins": pins, "moves": moves, "arrows": arrows}
 
 
+def says_name(low: str, word: str) -> bool:
+    """Whether a line says a part's name: the word itself, or it as a noun in the line ("darwaze", "teeron", "parts"),
+    never a verb or a longer word that only begins or ends like it (job ph20-a, 2.2b: "sochte" put the name card
+    "Purani soch" on the cloud, and it stood over a formula four lines later)."""
+    w = re.escape(word)
+    if re.search(rf"(?<![a-z0-9]){w}(?:s|es|e|on|o|en|an|yan|yon|iyan|iyon)?(?![a-z0-9])", low):
+        return True
+    return len(word) > 3 and word[-1] in "ai" and bool(re.search(rf"(?<![a-z0-9]){re.escape(word[:-1])}(?:e|on|o|iyan|iyon)(?![a-z0-9])", low))
+
+
 def act_times(acts: list, names: dict, roman: str, seconds: float) -> list:
     """When each act starts, in seconds after its sentence starts: as the line names the part (a jaw closes as the voice
     says "beta kasta hai"), each act at least 1.2 s after the one before it (one thing at a time), and every act early
@@ -4186,7 +4241,8 @@ def act_times(acts: list, names: dict, roman: str, seconds: float) -> list:
             cursor = min(found) + 1
         at = min(max(0.3, guess, last + 1.2), max(0.3, seconds - 1.6))
         act["at"] = round(at, 2)
-        act["named"] = bool(found)                # the player names a part on screen only when the line says its name
+        # the player names a part on screen only when the line says its name, and never when the form says not to
+        act["named"] = act.get("named") is not False and any(says_name(low, w) for w in words)
         last = at
         out.append(act)
     return out
@@ -4565,6 +4621,7 @@ def acted_parts(shot: dict) -> list:
     acted = {a.get("part") for s in shot.get("sentences") or [] for a in s.get("acts") or []}
     acted |= {m.get("by") for s in shot.get("sentences") or [] for m in s.get("moves") or [] if m.get("by")}   # E3 carriers
     acted |= {a.get("with_part") for s in shot.get("sentences") or [] for a in s.get("acts") or [] if a.get("with_part")}
+    acted |= {p.get("id") for p in (shot.get("visual") or {}).get("parts") or [] if isinstance(p, dict) and p.get("hide")}
     if (shot.get("visual") or {}).get("type") not in ("photo", "cutaway"):
         return []
     return [p for p in (shot.get("visual") or {}).get("parts") or [] if isinstance(p, dict) and p.get("id") in acted]
@@ -4658,7 +4715,7 @@ def part_requests(shot: dict, pointed: dict) -> list:
         # own PQ stayed at home beside the carried one (film A of 11.6.3c, line 42: two PQs)
         carries = any(m.get("by") == part.get("id") for s in shot.get("sentences") or [] for m in s.get("moves") or [])
         out.append({"id": part["id"], "inside": got.get("inside") or [], "outside": got.get("outside") or [],
-                    "box": got.get("box") or [], "moves": bool(does & set(UNCOVERS)) or carries,
+                    "box": got.get("box") or [], "moves": bool(does & set(UNCOVERS)) or carries or bool(part.get("hide")),
                     "molecule": _molecule_part(part),
                     **({"disc": True} if got.get("disc") else {}),
                     "state": max(0, int(part.get("state") or 0))})

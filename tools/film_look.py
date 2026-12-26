@@ -268,6 +268,8 @@ def look(page: Path, out: Path, every: float = EVERY, limit_s: float = 3600.0, s
     for t, _, _, im, see in kept:
         n = next((k for k, (a, b) in order.items() if a <= t < b), None)
         words = (see.get("words") or []) if n is not None else []
+        if n is not None and lines[n - 1]["k"] == 0 and n > 1 and t - order[n][0] < 0.7:
+            continue                        # the picture before is still fading out: its words are not this line's
         for w, ink in zip(words, see.get("wordl") or [None] * len(words)):
             box = film_faults.contrast_box(w[1:5], im.width, im.height)
             if box:
