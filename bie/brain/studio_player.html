@@ -912,7 +912,8 @@ function partEl(p){const d=el('div','part');d.dataset.part=p.id;const b=el('div'
   sh.appendChild(el('i'));b.appendChild(sh);const roll=rollEl(p.spin);if(roll)b.appendChild(roll);d.appendChild(b);
   const bend=bendEl(p.bend);if(bend){d.appendChild(bend.el);d.classList.add('p-bend');}
   const c=p.centre||[(p.box[0]+p.box[2])/2,(p.box[1]+p.box[3])/2];
-  d.style.transformOrigin=c[0]+'% '+c[1]+'%';d.dataset.state=p.state||0;parts[p.id]={z:p.z==null?null:p.z,id:p.id,name:p.name||'',seen:p.seen||'',el:d,box:p.box,c,now:REST(),from:null,to:null,t0:0,ms:1,chew:0,jawT:null,riders:[],roll:!!roll,pulse:null,bend:bend};return d;}
+  d.style.transformOrigin=c[0]+'% '+c[1]+'%';d.dataset.state=p.state||0;parts[p.id]={z:p.z==null?null:p.z,id:p.id,name:p.name||'',seen:p.seen||'',el:d,box:p.box,c,now:REST(),from:null,to:null,t0:0,ms:1,chew:0,jawT:null,riders:[],roll:!!roll,pulse:null,bend:bend};
+  if(p.hide)d.style.display='none';return d;}   // painted, but a thing of code stands for it: the picture under it shows
 // E2: the bent frames of a part that opens or closes, side by side; k is the frame shown (rest at first)
 function bendEl(b){if(!b||!b.frames||!(b.n>1)||!b.box)return null;const e=el('div','bend'),im=el('img');im.alt='';im.src=b.frames;
   e.style.left=b.box[0]+'%';e.style.top=b.box[1]+'%';e.style.width=(b.box[2]-b.box[0])+'%';e.style.height=(b.box[3]-b.box[1])+'%';
@@ -1345,7 +1346,8 @@ function stageBuild(s){const st=s.stage,c=el('canvas','mstage');$('world').appen
   MS.at=v=>st.hold!=null?Math.min(+st.hold,at0(v)):at0(v);
   // the motion's own span; a motion much shorter than its shot (2.2's car, 6 s) replays with a short pause, the graph
   // drawing its whole curve faintly
-  if(st.loop){const plain=MS.at,L=MS.span[1]-MS.span[0]+1.5;MS.at=v=>{const x=plain(v)-MS.span[0];return MS.span[0]+Math.min(MS.span[1]-MS.span[0],((x%L)+L)%L);};}
+  if(st.loop){const plain=MS.at,a=st.loop_from!=null?+st.loop_from:MS.span[0],b=st.loop_to!=null?+st.loop_to:MS.span[1],L=b-a+(b-a<MS.span[1]-MS.span[0]?.8:1.5);
+    MS.at=v=>{const x=plain(v)-MS.span[0];return a+Math.min(b-a,((x%L)+L)%L);};}
   MS.starts=MS.voice.map(v=>MS.at(v));MS.end=MS.at(MS.voiceEnd);MS.v0=0;MS.k=0;MS.line0=MS.starts[0];
   if(st.loop)MS.end=MS.span[1];
   MS.cams=msTimes(st.cams);MS.views=msTimes(st.views);MS.cards=msTimes(st.cards);
@@ -1461,7 +1463,7 @@ function msLabel(X,x,y,txt,bg,fg,size){X.font=`700 ${size||22}px Figtree, system
   X.fillStyle=fg;X.textAlign='center';X.textBaseline='middle';X.fillText(txt,x,y+1);}
 function msArrow(X,x,y,len,col,txt){const s=Math.sign(len)||1;X.save();X.shadowColor='rgba(0,0,0,.35)';X.shadowBlur=6;X.strokeStyle=col;X.fillStyle=col;X.lineWidth=8;X.lineCap='round';
   if(Math.abs(len)>6){X.beginPath();X.moveTo(x,y);X.lineTo(x+len-s*16,y);X.stroke();X.beginPath();X.moveTo(x+len,y);X.lineTo(x+len-s*22,y-13);X.lineTo(x+len-s*22,y+13);X.closePath();X.fill();}
-  else{X.beginPath();X.arc(x,y,8,0,7);X.fill();}X.restore();msLabel(X,x+len/2,y-32,txt,col,'#fff',20);}
+  else{X.beginPath();X.arc(x,y,8,0,7);X.fill();}X.restore();if(txt)msLabel(X,x+len/2,y-32,txt,col,'#fff',20);}
 function msTrain(X,m,front,cam,v){const im=MS.img[m.id];if(!im||!im.naturalWidth)return null;const s=m.lane==='far'?(+MS.st.far_scale||.86):1,pxm=MSW/cam.w*s;
   // a vehicle that goes the minus way (faces "left") is drawn mirrored, its front at the model's x and its body behind it
   const w=m.length_m*pxm,h=im.naturalHeight*w/im.naturalWidth*(MS.tall||1),xf=MSW/2+(front-cam.c)*MSW/cam.w,y=msLane(m.lane),left=m.faces==='left',x1=left?xf+w:xf;
@@ -1511,9 +1513,33 @@ function msGap(X,cam,boxes,t){const G=(MS.st.marks||{}).gap,ln=MS.k|0;if(!G||!(G
 // its whole curve faintly while the mover replays it
 // a velocity in the unit the scene speaks: the graph's tangent said "−22.22 m/s" in a km/h scene (job ph18d)
 function msSpeed(v,fmt){return MS.st&&MS.st.unit==='km/h'?Math.round(v*3.6).toString().replace('-','−')+' km/h':fmt(v)+' m/s';}
+// THE CHORD THAT CLOSES (job ph20-a, 2.2b: the lines that bring two clicks together had a still graph): the chord the voice
+// has reached, on its way from the one before it; a tangent is where its two ends meet. Its numbers are the model's at
+// every frame. ``again`` (manch.closing) goes the whole way once more from the widest one
+function msVoice(){return MS.held!=null?MS.held:MS.v0+((MS.now||MS.start)-MS.start)/1000;}
+function msChord(G){if(MS._cl)return msChordAt(MS._cl);const L=[],V=MS.voice||[];const all=(G.marks||[]).filter(g=>g.kind==='secant'||g.kind==='tangent');
+  for(const ln of [...new Set(all.map(g=>g.line))].sort((a,b)=>a-b)){const own=all.filter(g=>g.line===ln),a=V[ln]||0,b=V[ln+1]!=null?V[ln+1]:MS.voiceEnd;own.forEach((g,i)=>L.push({g,at:a+(b-a)*i/own.length+.15,len:Math.max(1.2,Math.min(g.close?6:2.4,(b-a)/own.length*(g.close?.72:.4)))}));}
+  MS._cl=L;return msChordAt(L);}
+function msEnds(g){return g.kind==='tangent'?[g.t,g.t]:[g.t1,g.t2];}
+function msChordAt(L){const tv=msVoice();let i=-1;for(let j=0;j<L.length;j++)if(L[j].at<=tv)i=j;if(i<0)return null;const {g,at,len}=L[i],to=msEnds(g),q=i>0&&L[i-1].g.mover===g.mover?msEnds(L[i-1].g):null,from=g.again||q;
+  const u=reduced?1:ease(Math.max(0,Math.min(1,(tv-at)/len))),w=from?u:1;return {mover:g.mover,t1:from?from[0]+(to[0]-from[0])*w:to[0],t2:from?from[1]+(to[1]-from[1])*w:to[1],on:from?1:u,done:u>=1,tangent:g.kind==='tangent'};}
+function msNum(v){const a=Math.abs(v);return (+(a>=100?v.toFixed(0):a>=1?v.toFixed(2):v.toPrecision(2))+'').replace('-','−');}
+// the two clicks on the road: the mover as it stood at the chord's two moments (or at the moments said so far), faint, each
+// with its time, and what it covered between them; a short flash as the replayed mover passes one. Small movers that replay
+function msClicks(X,cam,t){const G=(MS.st.marks||{}).graph;if(!G||!MS.st.loop)return;const k=MS.k|0,C=msChord(G);let id,ts;
+  if(C){id=C.mover;ts=C.t2-C.t1<1e-6?[C.t1]:[C.t1,C.t2];}else{const P=(G.marks||[]).filter(g=>g.kind==='point'&&g.line<=k);if(!P.length)return;id=P[P.length-1].mover;ts=[...new Set(P.filter(g=>g.mover===id).map(g=>g.t))].slice(-2).sort((a,b)=>a-b);}
+  const m=(MS.st.movers||[]).find(q=>q.id===id);if(!m||m.length_m>12)return;const B=[];
+  for(const q of ts){X.globalAlpha=.42;const b=msTrain(X,m,msX(id,q),cam,0);X.globalAlpha=1;if(!b)continue;B.push(Object.assign(b,{q}));
+    const f=t-q;if(f>=0&&f<.22&&!reduced){X.globalAlpha=.75*(1-f/.22);X.fillStyle='#fff';msRR(X,b.x0-10,b.top-10,b.x1-b.x0+20,b.y-b.top+20,12);X.fill();X.globalAlpha=1;}}
+  if(!B.length)return;const near=B.length>1&&Math.abs(B[1].x1-B[0].x1)<96,pill=(x,y,s)=>msLabel(X,Math.max(70,Math.min(MSW-70,x)),y,s,'rgba(15,16,20,.86)','#fff',17);
+  if(near)pill((B[0].x0+B[1].x1)/2,B[0].top-22,msNum(B[0].q)+' s – '+msNum(B[1].q)+' s');else for(const b of B)pill((b.x0+b.x1)/2,b.top-22,msNum(b.q)+' s');
+  if(B.length>1&&G.dx_from!=null&&k>=G.dx_from){const y=B[0].y+20,a=B[0].front,b=B[1].front,s=Math.sign(b-a)||1;X.strokeStyle='#ffd54f';X.fillStyle='#ffd54f';X.lineWidth=5;
+    if(Math.abs(b-a)>34){X.beginPath();X.moveTo(a,y);X.lineTo(b-s*12,y);X.stroke();X.beginPath();X.moveTo(b,y);X.lineTo(b-s*17,y-9);X.lineTo(b-s*17,y+9);X.closePath();X.fill();}else{X.fillRect(Math.min(a,b),y-3,Math.max(3,Math.abs(b-a)),6);}
+    MS.dxAt=[(a+b)/2,y];}else MS.dxAt=null;}
 function msGraph(X,t){const G=(MS.st.marks||{}).graph,TB=(MS.st.marks||{}).table;if(!G||TB&&(TB.lines||[]).includes(MS.k|0))return;   // the table stands alone
   const k=MS.k|0,big=(G.big||[]).includes(k),vt=(G.vt||[]).includes(k);
-  const gx=big?40:MSW-410,gy=big?24:20,gw=big?760:390,gh=big?370:220,fs=big?1.25:1;X.fillStyle='rgba(255,255,255,.95)';msRR(X,gx,gy,gw,gh,14);X.fill();
+  const C=vt?null:msChord(G);
+  const gx=big?40:MSW-410,gy=big?18:20,gw=big?760:390,gh=big?328:220,fs=big?1.4:1;X.fillStyle='rgba(255,255,255,.95)';msRR(X,gx,gy,gw,gh,14);X.fill();
   X.fillStyle='#17181c';X.font=`800 ${17*fs|0}px Figtree, system-ui`;X.textAlign='left';X.textBaseline='alphabetic';X.fillText(vt?'v–t graph (gati model se)':(G.title||'x–t graph'),gx+14,gy+24*fs);
   const ox=gx+52*fs,oy=gy+gh-32*fs,pw=gw-72*fs,ph=gh-74*fs;X.strokeStyle='#17181c';X.lineWidth=2;X.beginPath();X.moveTo(ox,gy+40*fs);X.lineTo(ox,oy);X.lineTo(ox+pw,oy);X.stroke();
   X.font=`600 ${13*fs|0}px Figtree, system-ui`;X.fillText('t (s)',ox+pw-30*fs,oy+20*fs);X.fillText(vt?'v (m/s)':'x (m)',gx+8,gy+50*fs);
@@ -1540,7 +1566,17 @@ function msGraph(X,t){const G=(MS.st.marks||{}).graph,TB=(MS.st.marks||{}).table
     // numbers printed over each other (jobs ph19-k2a and k2b, 2.2b L9)
     const own=shown.filter(g=>g.line===k&&(g.kind==='secant'||g.kind==='tangent')),a0=MS.voice[k]||0,a1=MS.voice[k+1]!=null?MS.voice[k+1]:MS.voiceEnd,
       at=MS.held!=null?MS.held:MS.v0+((MS.now||MS.start)-MS.start)/1000,turn=own.length>1?own[Math.max(0,Math.min(own.length-1,Math.floor((at-a0)/Math.max(.1,a1-a0)*own.length)))]:null;
-    for(const g of shown){if(turn&&own.includes(g)&&own.indexOf(g)>own.indexOf(turn))continue;
+    if(C){const m=C.mover,x1=msX(m,C.t1),x2=msX(m,C.t2),same=C.t2-C.t1<1e-6,s=same?msV(m,C.t1):(x2-x1)/(C.t2-C.t1),mid=(C.t1+C.t2)/2,xm=same?x1:(x1+x2)/2,e=Math.max(T*.13,(C.t2-C.t1)*.72);
+      X.globalAlpha=C.on;X.strokeStyle='#17181c';X.fillStyle='#17181c';X.lineWidth=big?4:2.5;const [ax,ay]=P(mid-e,xm-s*e),[bx,by]=P(mid+e,xm+s*e);X.setLineDash(C.tangent&&C.done?[]:[9,6]);X.beginPath();X.moveTo(ax,ay);X.lineTo(bx,by);X.stroke();X.setLineDash([]);
+      const [px1,py1]=P(C.t1,x1),[px2,py2]=P(C.t2,x2);if(big&&px2-px1>16&&G.dx_from!=null&&k>=G.dx_from){X.strokeStyle='#e07b00';X.lineWidth=3;X.beginPath();X.moveTo(px1,py1);X.lineTo(px2,py1);X.lineTo(px2,py2);X.stroke();
+        X.font=`800 ${13*fs|0}px Figtree, system-ui`;X.fillStyle='#b35f00';if(px2-px1>40){X.textAlign='center';X.fillText('Δt',(px1+px2)/2,py1+18);}X.textAlign='left';if(py1-py2>22)X.fillText('Δx',px2+8,(py1+py2)/2+5);}
+      X.fillStyle='#17181c';for(const [qx,qy] of [[px1,py1],[px2,py2]]){X.beginPath();X.arc(qx,qy,big?7:4,0,7);X.fill();}
+      if(!big){const fm=v=>(+v.toFixed(2)+'').replace('-','−');X.font='700 13px Figtree, system-ui';X.fillText((same?'v = ':'Δx/Δt = ')+msSpeed(s,fm),Math.min(bx+6,gx+gw-(same?130:170)),by-6);}
+      X.globalAlpha=1;MS.read=big?{same,dt:C.t2-C.t1,dx:x2-x1,s,t:mid,on:C.on}:null;}
+    else if(big&&G.dx_from!=null&&k>=G.dx_from){const p=shown.filter(g=>g.kind==='point').slice(-2).sort((a,b)=>a.t-b.t);if(p.length>1){const [x1,y1]=P(p[0].t,msX(p[0].mover,p[0].t)),[x2,y2]=P(p[1].t,msX(p[1].mover,p[1].t));
+      X.strokeStyle='#e07b00';X.lineWidth=4;X.beginPath();X.moveTo(x1,y1);X.lineTo(x2,y1);X.lineTo(x2,y2);X.stroke();X.font=`800 ${13*fs|0}px Figtree, system-ui`;X.fillStyle='#b35f00';X.textAlign='center';X.fillText('Δt',(x1+x2)/2,y1+18);X.textAlign='left';X.fillText('Δx',x2+8,(y1+y2)/2+5);
+      MS.read={dt:p[1].t-p[0].t,dx:msX(p[1].mover,p[1].t)-msX(p[0].mover,p[0].t),on:1};}}
+    for(const g of shown){if(C&&(g.kind==='secant'||g.kind==='tangent')&&(g.mover===C.mover||g.line===k))continue;if(C&&big&&g.kind==='point'&&g.line<k)continue;
       const m=g.mover,strong=turn&&own.includes(g)?g===turn:g===last||g.line===k;X.globalAlpha=strong?1:.35;X.strokeStyle='#17181c';X.fillStyle='#17181c';X.lineWidth=strong?2.5:1.5;
       X.font=`700 ${13*fs|0}px Figtree, system-ui`;const fmt=v=>(+v.toFixed(2)+'').replace('-','−'),sp=v=>msSpeed(v,fmt);
       if(g.kind==='secant'){const x1=msX(m,g.t1),x2=msX(m,g.t2),s=(x2-x1)/((g.t2-g.t1)||1e-9),e=(g.t2-g.t1)*.35,[ax,ay]=P(g.t1-e,x1-s*e),[bx,by]=P(g.t2+e,x2+s*e);
@@ -1550,7 +1586,7 @@ function msGraph(X,t){const G=(MS.st.marks||{}).graph,TB=(MS.st.marks||{}).table
         X.beginPath();X.moveTo(ax,ay);X.lineTo(bx,by);X.stroke();const [qx,qy]=P(g.t,x0);X.beginPath();X.arc(qx,qy,5,0,7);X.fill();
         if(strong)X.fillText('v = '+sp(s),Math.min(bx+6,gx+gw-130*fs),by-6);}
       else if(g.kind==='point'){const [qx,qy]=P(g.t,msX(m,g.t));X.beginPath();X.arc(qx,qy,6,0,7);X.stroke();X.setLineDash([3,4]);X.beginPath();X.moveTo(qx,qy);X.lineTo(qx,oy);X.moveTo(qx,qy);X.lineTo(ox,qy);X.stroke();X.setLineDash([]);
-        if(strong)X.fillText('t = '+fmt(g.t)+' s, x = '+fmt(msX(m,g.t))+' m',Math.min(qx+8,gx+gw-200*fs),qy-8);}
+        if(strong&&!C)X.fillText('t = '+fmt(g.t)+' s, x = '+fmt(msX(m,g.t))+' m',Math.min(qx+8,gx+gw-200*fs),qy-8);}
       X.globalAlpha=1;}}
   X.restore();
   for(const e of G.events||[])if(t>=e.t){const [px,py]=P(e.t,e.x);X.strokeStyle='#17181c';X.setLineDash([4,4]);X.lineWidth=1.5;X.beginPath();X.moveTo(px,py);X.lineTo(px,oy);X.stroke();X.setLineDash([]);
@@ -1578,6 +1614,7 @@ function stageStep(now){if(!MS||!MS.c.isConnected)return;MS.now=now;const W=$('w
         X.fillStyle=gr;X.fillRect(0,0,MSW,Math.ceil(yTop)+1);}
       for(let y=yBot-1;y<MSH;y+=hb*.4-1)tiles(bl,x=>X.drawImage(bl.c,0,Math.round(bl.c.height*.6),bl.c.width,Math.round(bl.c.height*.4),x,y,Math.ceil(tw)+1,hb*.4));}}
   for(const f of st.fixtures||[])msFixture(X,f,cam);
+  MS.dxAt=null;msClicks(X,cam,t);
   const boxes={};for(const m of [...(st.movers||[])].sort((a,b)=>a.lane==='far'?-1:1))boxes[m.id]=msTrain(X,m,msX(m.id,t),cam,msV(m.id,t));
   msLine(X,cam);msGap(X,cam,boxes,t);msMarkers(X,cam);
   // velocities as the one who watches sees them: from the ground, or from the mover the camera rides
@@ -1586,7 +1623,8 @@ function stageStep(now){if(!MS||!MS.c.isConnected)return;MS.now=now;const W=$('w
     // in the unit the script speaks (km per ghanta for the trains of 2.1, m/s for the car of 2.2)
     // a motion the script shows without numbers (anumaan) is named, never numbered
     // its number from the first line that says one (numbers_from); before it, and always for a shown-only motion, its name
-    const txt=m.anumaan||(MS.k|0)<(+st.numbers_from||0)?m.naam:m.naam+': '+(cam.ride===m.id?'aapke liye 0':st.unit==='m/s'?(+v.toFixed(1)+'').replace('-','−')+' m/s':kmh+' km/h');
+    // while the two clicks and what lies between them are the subject, its arrow alone (no line there says its number)
+    const txt=MS.dxAt&&G&&(G.big||[]).includes(MS.k|0)?'':m.anumaan||(MS.k|0)<(+st.numbers_from||0)?m.naam:m.naam+': '+(cam.ride===m.id?'aapke liye 0':st.unit==='m/s'?(+v.toFixed(1)+'').replace('-','−')+' m/s':kmh+' km/h');
     const ay=m.lane==='far'?b.top-30:b.y+52,right=G&&ay-60<250?MSW-560:MSW-170;   // a label never sits on the graph
     const mid=Math.max(170,Math.min(right,(Math.max(0,b.x0)+Math.min(MSW,b.x1))/2));msArrow(X,mid-v*k/2,ay,v*k,m.colour,txt);}
   // cards and the watcher's name go by the line (a replaying motion's clock wraps); beside a big graph they stand on its
@@ -1595,14 +1633,18 @@ function stageStep(now){if(!MS||!MS.c.isConnected)return;MS.now=now;const W=$('w
     onTable=((st.marks||{}).table&&(st.marks.table.lines||[]).includes(ln));   // on the table's lines its newest row is the card
   if(!onTable)for(const c of MS.cards)if(c.line<=ln&&(c.until==null||ln<c.until)){X.globalAlpha=c.line===ln?Math.min(1,since/.5):1;
     if(bigG){const words=String(c.text).split(' '),lines=[''];X.font='700 18px Figtree, system-ui';for(const w of words){const tryL=(lines[lines.length-1]+' '+w).trim();if(X.measureText(tryL).width>400&&lines[lines.length-1])lines.push(w);else lines[lines.length-1]=tryL;}
-      lines.slice(0,3).forEach((L,i)=>msLabel(X,cx,(+c.y||.24)*MSH+i*40,L,'#17181c','#fff',18));}
+      const under=msChord(st.marks.graph)?320:(+c.y||.24)*MSH;lines.slice(0,3).forEach((L,i)=>msLabel(X,cx,under+i*40,L,'#17181c','#fff',18));}
     // a long card (two checked facts on one line) breaks into lines that stay clear of the small graph (2.1e)
     else{const sz=+c.size||24,maxW=G?600:1000;X.font=`700 ${sz}px Figtree, system-ui, sans-serif`;const parts=String(c.text).split(' · '),lines=[];
       for(const part of parts){let cur='';for(const w of part.split(' ')){const tryL=(cur+' '+w).trim();if(X.measureText(tryL).width>maxW&&cur){lines.push(cur);cur=w;}else cur=tryL;}lines.push(cur);}
       lines.slice(0,4).forEach((L,i)=>msLabel(X,(+c.x||.4)*MSW,(+c.y||.24)*MSH+i*(sz+18),L,'#17181c','#fff',sz));}X.globalAlpha=1;}
   const vs=(st.views||[]).filter(v=>(v.line|0)<=ln),v=onTable?null:vs[vs.length-1];if(v)msLabel(X,bigG?cx:150,bigG?MSH*.07:36,v.text,v.colour||'#17181c','#fff',22);
   if((st.marks||{}).clock&&!onTable&&!(st.movers||[]).every(m=>m.anumaan))msLabel(X,bigG?cx:150,bigG?MSH*.07+46:82,'t = '+t.toFixed(1)+' s','#17181c','#fff',20);
-  msSpans(X,cam);msGraph(X,t);msTable(X);}
+  msSpans(X,cam);MS.read=null;msGraph(X,t);msTable(X);
+  // beside a big graph, the chord's own numbers as they change: Δt, Δx and what they give
+  if(MS.read&&!onTable){const R=MS.read,F=v=>(+v.toFixed(2)+'').replace('-','−'),rows=R.same?[['t = '+msNum(R.t)+' s','#17181c',22],['v = '+msSpeed(R.s,F),'#b71c1c',30]]:[['Δt = '+msNum(R.dt)+' s','#17181c',22],['Δx = '+msNum(R.dx)+' m','#17181c',22],...(R.s!=null?[['Δx/Δt = '+msSpeed(R.s,F),'#b35f00',28]]:[])];
+    X.globalAlpha=R.on;const h=rows.length*44+20;X.fillStyle='rgba(255,255,255,.95)';msRR(X,850,130,380,h,14);X.fill();X.textAlign='center';X.textBaseline='middle';rows.forEach(([s,c,z],i)=>{X.font=`800 ${z}px Figtree, system-ui`;X.fillStyle=c;X.fillText(s,1040,130+32+i*44);});X.globalAlpha=1;}
+  if(MS.dxAt)msLabel(X,Math.max(60,Math.min(MSW-60,MS.dxAt[0])),MS.dxAt[1]+26,'Δx','#ffd54f','#17181c',18);}
 // a displacement a fact checks: an arrow on the number line from where the mover was to where it got, and its Δx
 function msSpans(X,cam){const G=(MS.st.marks||{}).graph,NL=(MS.st.marks||{}).number_line;if(!G||!NL)return;const ln=MS.k|0,y=(+NL.y||.78)*MSH-14,sx=x=>MSW/2+(x-cam.c)*MSW/cam.w;
   for(const g of (G.marks||[]).filter(g=>g.kind==='span'&&g.line<=ln)){const a=msX(g.mover,g.t1),b=msX(g.mover,g.t2),pa=sx(a),pb=sx(b),strong=g.line===ln;X.globalAlpha=strong?1:.4;
@@ -1635,6 +1677,7 @@ function thRead(src){const T=[];TOK.lastIndex=0;const s=String(src).trimEnd();wh
   return cmp();}
 function thNum(x,e){if(typeof x==='number')return x;if(typeof x==='boolean')return +x;let f=TEX.get(x);if(!f){f=thRead(x);TEX.set(x,f);}return f(e);}
 function thWords(q,e){return String(q).replace(/\{([^{}|]+)(?:\|(~?)(\d))?\}/g,(m,n,z,d)=>{n=n.trim();if(typeof e[n]==='string')return e[n];const g=thNum(n,e);let s=d!=null?Math.abs(g).toFixed(+d):String(+Math.abs(g).toPrecision(6));
+  if(z&&+s===0&&Math.abs(g)>1e-9&&Math.abs(g)<1)s=Math.abs(g).toFixed(Math.ceil(-Math.log10(Math.abs(g))));
   if(z&&s.includes('.'))s=s.replace(/0+$/,'').replace(/\.$/,'');return(g<0&&+s?'\u2212':'')+s;});}
 const THC={white:'#f5f2ea',ink:'#17181c',gold:'#f2c75c',green:'#5fd35a',blue:'#5fb8e6',red:'#ff6a55',purple:'#b48be6',cyan:'#4fd6d2',grey:'#aab6bf'},THS=['line','rect','circle','poly','curve','text','tasveer','khulna'];
 function thColour(n,e){return typeof e[n]==='string'?e[n]:n;}
@@ -1851,7 +1894,7 @@ function askStep(t,k){if(ask&&(ask.si!==si||k!==ask.k))askGone();
   const c=el('div','qcard');c.appendChild(el('b','','?'));c.appendChild(el('span','',t.ask.q));$('stage').appendChild(c);ask={card:c,si,k};
   if(t.think){const clock=el('i','qclock');c.appendChild(clock);const t0=performance.now()+Math.max(0,(t.dur||3)-THINK_TAIL)*1000,span=Math.max(1,(t.after||2.1)+THINK_TAIL)*1000,my=token;
     const run=now=>{if(my!==token||!clock.isConnected)return;const u=Math.max(0,Math.min(1,(now-t0)/span));clock.style.setProperty('--a',(u*360).toFixed(1)+'deg');if(u<1)requestAnimationFrame(run);};requestAnimationFrame(run);}
-  if(t.ask.x!=null&&fxBox){const m=el('div','qmark','?');m.style.left=t.ask.x+'%';m.style.top=Math.max(5,t.ask.y-8)+'%';fxBox.appendChild(m);}}
+  if(t.ask.x!=null&&t.ask.mark!==false&&fxBox){const m=el('div','qmark','?');m.style.left=t.ask.x+'%';m.style.top=Math.max(5,t.ask.y-8)+'%';fxBox.appendChild(m);}}
 // a line that pauses the shot's running flows fades them out and the next line brings them back (job k7, 11.6.3b: seven
 // electrons ran under a question and the term lines; Navin, 9 December 2026: "jaise electron ka flow")
 let HUSH=null;

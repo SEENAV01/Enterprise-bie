@@ -196,6 +196,8 @@ def words(template: str, env: dict) -> str:
             return env[name]
         got, places = value(name, env), int(m.group(3) or 0)
         said = f"{abs(got) + 0.0:.{places}f}" if m.group(3) else f"{abs(got):g}"
+        if m.group(2) and float(said) == 0 and 1e-9 < abs(got) < 1:
+            said = f"{abs(got):.{math.ceil(-math.log10(abs(got)))}f}"      # small, never written as zero (job ph20-a, "Δt = 0 s")
         if m.group(2) and "." in said:
             said = said.rstrip("0").rstrip(".")
         return ("\u2212" if got < 0 and float(said) else "") + said
@@ -497,6 +499,23 @@ def things(spec: dict) -> dict:
                      "jod": linked(naam, card, x.get("jod") or {}, out)}
     follow(out)
     return out
+
+
+def moved_by(world: dict, name: str) -> list:
+    """The things whose change moves this one: itself, what it stands on, and what its numbers follow (``jod``)."""
+    out, look = [], [named(world, name)[0]]
+    while look:
+        naam = look.pop()
+        if naam and naam not in out:
+            out.append(naam)
+            look += [world[naam]["par"]] + [r[0] for link in world[naam]["jod"].values() for r in link["refs"]]
+    return out
+
+
+def writes_a_scale(world: dict) -> bool:
+    """Whether a thing here is a scale with its own numbers written: code writes no second row of them."""
+    return any((t["card"].get("naksha") or {}).get("X") and not t["par"] and float(t["maan"].get("ank") or 0) > 0
+               for t in world.values())
 
 
 def named(world: dict, name: str) -> tuple:

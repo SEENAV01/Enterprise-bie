@@ -320,6 +320,56 @@ class InTheFixedForm(unittest.TestCase):
                                                                         {"badlo": "Ratio ka bindu", "maan": {"maan": 3.8402}}])))
         self.assertIn("goes to a value", " ".join(self.problems(l2=[{"chale": "Ratio ka bindu", "tak": "samay ki line"}])))
 
+    def test_a_painted_bar_does_not_stand_beside_the_card_that_replaced_it(self):
+        """Job ph20-a (2.2b): the painted 2-second bar stayed under "Δt = 0" while the two clicks met."""
+        from bie.brain import chhaya_film, studio_film
+        world = {"type": "photo", "at": {"3 s": [37, 71], "5 s": [70, 71]},
+                 "parts": [{"id": "dt-patti", "name": "Δt patti", "looks": "a flat green bar", "box": [37, 66, 71, 69]},
+                           {"id": "badal", "name": "Purani soch", "looks": "a pale thought cloud", "box": [73, 4, 96, 32]}]}
+        line = {"naam": "samay patti", "card": "naap.rekha", "x": 54, "y": 72, "maan": {"se": 3, "tak": 5, "kadam": 0.5, "chaudai": 33}}
+        spec = {"tasveer": "", "cheezein": [line]}
+        now = vastu.things(spec)
+        self.assertIn("'Δt patti' stays as it is", " ".join(chhaya_film.painted_still("Sadak", world, spec, now)))
+        spec["chhupao"] = ["Δt patti"]
+        self.assertEqual(chhaya_film.painted_still("Sadak", world, spec, now), [])
+        self.assertIn("not a cut part", " ".join(chhaya_film.painted_still("Sadak", world, dict(spec, chhupao=["pul"]), now)))
+        laid = chhaya_film.things_world(world, spec, now)
+        self.assertEqual([p["name"] for p in laid["parts"]], ["Purani soch"])
+        self.assertEqual([p["name"] for p in chhaya_film.things_world(laid, spec, now)["hidden"]], ["Δt patti"])      # laid twice
+        clean = chhaya_film.clean_part_ids({"worlds": {"Sadak": laid}})["worlds"]["Sadak"]
+        self.assertEqual([p["id"] for p in clean["hidden"]], ["dt_patti"])
+        shot = {"id": "S1", "visual": {"type": "photo", "parts": [dict(clean["hidden"][0], hide=True)]}, "sentences": [{"acts": []}]}
+        self.assertEqual([(r["id"], r["moves"]) for r in studio_film.part_requests(shot, {"dt_patti": {"box": [37, 66, 71, 69]}})],
+                         [("dt_patti", True)])                                          # cut, and the picture made whole under it
+        self.assertTrue(vastu.writes_a_scale(now))                                      # code writes no second row of numbers
+
+    def test_a_change_ends_in_its_line_and_a_mark_waits_for_it(self):
+        from bie.brain import studio_film
+        bar = lambda at, ms, v: {"thing": "patti", "maan": {"lambai": v}, "at": at, "ms": ms}
+        one, two = studio_film.in_the_line([bar(0.3, 2600, 2), bar(2.0, 2600, 0.5)], 4.0)
+        self.assertEqual((one["at"], one["ms"]), (0.3, 1700))                            # done as the next one begins
+        self.assertEqual((two["at"], two["ms"]), (2.0, 1700))
+        late = studio_film.in_the_line([bar(3.9, 2000, 0.01)], 4.0)[0]
+        self.assertLessEqual(late["at"] + late["ms"] / 1000, 3.7001)                      # its word came last: a little before it
+        ring = studio_film.after_the_change([{"id": "r", "at": 0.5, "wait": ["patti"]}, {"id": "q", "at": 0.5}], [one], 4.0)
+        self.assertEqual([(x["id"], x["at"], "wait" in x) for x in ring], [("r", 2.0, False), ("q", 0.5, False)])
+        w = vastu.things(LIMIT)
+        self.assertEqual(vastu.moved_by(w, "Ratio ka bindu"), ["Ratio ka bindu", "number line"])
+
+    def test_a_part_is_named_only_when_the_line_says_its_name(self):
+        from bie.brain import studio_film
+        act = lambda text, **more: studio_film.act_times([dict({"part": "p", "do": "glow"}, **more)], {"p": "Purani soch"}, text, 5.0)[0]["named"]
+        self.assertFalse(act("Aksar hum sochte hain ki bas Δt ko zero maan lo."))          # job ph20-a, L14
+        self.assertTrue(act("Purani soch yahi thi."))
+        self.assertFalse(act("Purani soch yahi thi.", named=False))                          # the form says not to
+        self.assertTrue(studio_film.says_name("darwaze khul gaye", "darwaza"))
+        self.assertTrue(studio_film.says_name("dono parts hile", "part"))
+        self.assertFalse(studio_film.says_name("teerth yatra", "teer"))
+
+    def test_a_small_number_is_never_written_as_zero(self):
+        self.assertEqual(vastu.words("{x|~4} s", {"x": 0.00003}), "0.00003 s")
+        self.assertEqual(vastu.words("{x|~4} s", {"x": 0.0}), "0 s")
+
     def test_a_fresh_films_measuring_worlds_are_asked_from_the_cards_alone(self):
         """54 % of Physics Chapter 2's lines stand in worlds that only measure: no picture, no place step, for them."""
         from bie.brain import chhaya_film

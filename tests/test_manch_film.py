@@ -690,6 +690,23 @@ class TaughtByPh19b(unittest.TestCase):
                          (3, "secant", None, 3.5, 4.5), (3, "secant", None, 3.9, 4.1), (5, "tangent", 4.0, None, None)} <= marks)
         self.assertNotIn((1, "secant", None, 3.0, 5.0), marks)
         self.assertFalse([m for m in marks if m[0] == 2 and m[1] != "secant"])                      # "un 2 second" is a stretch, no moment
+        # job ph20-a: "gap aur chhota karo, tab bhi number nahi badalta" had a still graph; now the chord goes on closing
+        self.assertIn((4, "secant", None, 3.99, 4.01), marks)
+        self.assertEqual(form["marks"]["graph"]["big"], [2, 3, 4, 5])                                # the graph is the picture there
+        self.assertEqual((form["loop_from"], form["loop_to"]), (1.5, 6.0))                           # no two seconds of a standing car
+        self.assertLess(form["cams"][0]["w"], 26)
+
+    def test_a_line_that_brings_two_moments_together_closes_the_chord(self):
+        from bie.brain import manch
+        g = lambda line, a, b: {"line": line, "kind": "secant", "mover": "car", "t1": a, "t2": b}
+        said = lambda *x: [{"roman": r} for r in x]
+        lines = said("Average nikalo.", "Dono click ko 4 second ki taraf paas laao.", "Pehle 3.5 aur 4.5 second par.",
+                     "Gap jitna chhota, raftaar badalne ka mauka utna kam.", "Gaadi laal hai.")
+        got = manch.closing(lines, [g(0, 3, 5), g(2, 3.5, 4.5)])
+        self.assertEqual([(x["line"], x["t1"], x["t2"], x.get("again")) for x in got],
+                         [(1, 3.5, 4.5, None), (3, 3.5, 4.5, [3, 5])])          # to the next named one; else the whole way again
+        self.assertEqual(manch.closing(lines, []), [])
+        self.assertEqual(manch.graph_big(lines, [], [4]), [4])
 
 class TaughtByPh19a(unittest.TestCase):
     """Job ph19a (2.2a): the pole's short trip watched from one place; the highway's clock not started at its end."""
@@ -848,6 +865,46 @@ class Built(unittest.TestCase):
                 browser.close()
             self.assertEqual(errors, [])
             self.assertEqual([[w.split(" = ")[0] for w in x] for x in got], [["Δx/Δt"], ["v"]])
+
+    def test_the_chord_closes_on_the_way_and_only_the_told_stretch_replays(self):
+        """Job ph20-a (2.2b): "dono click paas laao" had a still graph, and the car stood still at the start of every replay."""
+        try:
+            from playwright.sync_api import sync_playwright
+        except ImportError:
+            self.skipTest("playwright is not installed here")
+        import film_build
+        mover = SCENE["movers"][1]["id"]
+        graph = {"big": [0, 1], "dx_from": 0, "marks": [{"line": 0, "kind": "secant", "mover": mover, "t1": 1.0, "t2": 3.0},
+                                                       {"line": 1, "kind": "secant", "mover": mover, "t1": 1.9, "t2": 2.1, "close": True}]}
+        scene = dict(SCENE, loop=True, loop_from=1.0, loop_to=3.0, marks=dict(SCENE.get("marks") or {}, graph=graph))
+        scene.pop("anchors", None)
+        with tempfile.TemporaryDirectory() as d:
+            base = Path(d)
+            pics = pictures_in(base)
+            (base / "film.json").write_text(json.dumps(film_with(scene), ensure_ascii=False), encoding="utf-8")
+            (base / "spec.json").write_text(json.dumps({"film": "film.json", "out": "out", "cache": "cache",
+                                                        "manch_pictures": {k: p.name for k, p in pics.items()}}), encoding="utf-8")
+            report = film_build.build(base / "spec.json")
+            with sync_playwright() as pw:
+                browser = pw.chromium.launch()
+                tab = browser.new_page(viewport={"width": 1280, "height": 900})
+                errors = []
+                tab.on("pageerror", lambda e: errors.append(str(e)))
+                tab.goto(Path(report["page"]).as_uri())
+                tab.wait_for_timeout(600)
+                tab.click("#play")
+                time.sleep(0.4)
+                got = tab.evaluate("""()=>{const G=MS.st.marks.graph,a=MS.voice[1],b=MS.voice[2]!=null?MS.voice[2]:MS.voiceEnd,out=[];
+                    for(const p of [0,.5,1]){MS.held=a+.16+(b-a)*.95*p;const c=msChord(G);out.push([c.t1,c.t2]);}
+                    let lo=1e9,hi=-1e9;for(let v=0;v<30;v+=.1){const t=MS.at(v);lo=Math.min(lo,t);hi=Math.max(hi,t);}return {out,lo,hi};}""")
+                browser.close()
+            self.assertEqual(errors, [])
+            wide = [b - a for a, b in got["out"]]
+            self.assertAlmostEqual(wide[0], 2.0, delta=0.05)                    # it starts as the line before left it
+            self.assertTrue(wide[0] > wide[1] > wide[2], wide)
+            self.assertAlmostEqual(wide[2], 0.2, delta=0.02)
+            self.assertAlmostEqual(got["lo"], 1.0, delta=0.02)
+            self.assertAlmostEqual(got["hi"], 3.0, delta=0.02)
 
 
 if __name__ == "__main__":

@@ -539,6 +539,7 @@ def stage(scene: dict, pictures: dict, model: dict | None = None) -> dict:
             **({"loop": True} if scene.get("loop") else {}), **({"unit": scene["unit"]} if scene.get("unit") else {}),
             **({"numbers_from": int(scene["numbers_from"])} if scene.get("numbers_from") is not None else {}),
             **({"fit": [float(x) for x in scene["fit"]]} if scene.get("fit") else {}),
+            **({k: float(scene[k]) for k in ("loop_from", "loop_to") if scene.get(k) is not None}),
             **({"hold": float(scene["hold"])} if scene.get("hold") is not None else {}),
             **({"dot": [int(k) for k in scene["dot"]]} if scene.get("dot") else {}),
             **({"axis": "y", **up} if scene.get("jagah") in UP else {})}
@@ -775,6 +776,65 @@ def said_marks(sentences: list, mover: str, span, have: list) -> list:
         for t0 in singles:
             add({"line": k, "kind": "tangent" if PAL_V.search(text) else "point", "mover": mover, "t": t0})
     return out
+
+
+# a line whose two moments come together: "dono click ko 4 second ki taraf paas laao", "gap jitna chhota", "Δt chhota karo"
+CLOSER = re.compile(r"(?i)\b(?:gap|faasla|fasla|Δt|delta t|clicks?)\b[^.;?!]*\b(?:chhot[aei]\w*|kam|ghat\w*|sikud\w*|paas\s+(?:la|aa)\w*)|"
+                    r"\bpaas\s+(?:la|aa)\w*[^.;?!]*\b(?:clicks?|pal)\b")
+STILL_CLOSER = re.compile(r"(?i)\baur\s+(?:bhi\s+)?(?:chhot[aei]|kam|paas)|\bchhot[aei]\s+hota\s+ja|\bzero\s+ki\s+(?:taraf|or)\b")
+
+
+def closing(sentences: list, marks: list) -> list:
+    """The chords of the lines that bring two moments together without saying which (job ph20-a, 2.2b lines 7, 9 and 11:
+    "Gap jitna chhota ...", "gap aur chhota karo, tab bhi number lagbhag nahi badalta" had a still graph): towards the
+    chord the next lines name; past the last one named, a tenth of it, about the same moment; else the whole way again,
+    from the widest chord to the narrowest. The numbers are the model's, worked out by the player at every frame."""
+    out, named_ = [], sorted((g for g in marks if g.get("kind") == "secant"), key=lambda g: g["line"])
+    if not named_:
+        return []
+    said = {g["line"] for g in marks if g.get("kind") in ("secant", "tangent")}
+    limit = min([g["line"] for g in marks if g.get("kind") == "tangent"] or [len(sentences)])
+    for k, s in enumerate(sentences):
+        text = str(s.get("roman") or "")
+        before = [g for g in named_ if g["line"] < k]
+        if k in said or not before or not (CLOSER.search(text) or STILL_CLOSER.search(text)):
+            continue
+        then = [g for g in named_ if g["line"] > k and g["line"] < limit]
+        last, first = before[-1], before[0]
+        if then:
+            out.append(dict(then[0], line=k, close=True))
+        elif STILL_CLOSER.search(text):
+            mid, half = (last["t1"] + last["t2"]) / 2, (last["t2"] - last["t1"]) / 20
+            out.append(dict(last, line=k, t1=round(mid - half, 6), t2=round(mid + half, 6), close=True))
+        elif last["t2"] - last["t1"] < first["t2"] - first["t1"]:
+            out.append(dict(last, line=k, close=True, again=[first["t1"], first["t2"]]))
+    return out
+
+
+def replayed(marks: list, start: float, end: float) -> tuple:
+    """The stretch of a short motion that is played again and again: a second and a half before the first moment its
+    lines speak of, a second after the last. 2.2b's car (x = 0.08 t³) stood almost still for the first two seconds of
+    every replay while the lines spoke of 3 to 5 seconds (job ph20-a: "the screen stays still" on seven lines)."""
+    said = [float(g[f]) for g in marks for f in ("t", "t1", "t2") if g.get(f) is not None]
+    if not said:
+        return start, end
+    a, b = max(start, min(said) - 1.5), min(end, max(said) + 1.0)
+    return (a, b) if b - a >= 2.0 else (start, end)
+
+
+def graph_big(sentences: list, marks: list, big: list) -> list:
+    """The lines on which the graph is the picture: those that draw a chord or a tangent on it, those that name Δx or Δt
+    once a chord is coming, and the one or two lines between them (a graph that grows and shrinks at every line is
+    noise). A corner graph on such a line left the learner a small car on a wide road (job ph20-a, lines 2 to 13)."""
+    draws = {g["line"] for g in marks if g.get("kind") in ("secant", "tangent")}
+    if not draws:
+        return sorted(big)
+    draws |= {k for k, s in enumerate(sentences) if k < max(draws) and re.search(r"Δ\s*[xt]", str(s.get("roman") or ""))}
+    all_ = sorted(draws | set(big))
+    for a, b in zip(all_, all_[1:]):
+        if b - a <= 3:
+            all_ += range(a + 1, b)
+    return sorted(set(all_))
 
 
 def uniform_after(model: dict, cheezein: list, t0: float) -> bool:
@@ -1175,7 +1235,10 @@ def apply(film: dict, the_plan: dict) -> dict:
                 marks += said_marks(sentences, scene["cheez"][0], gati.span(model, scene["cheez"][0]), marks)
             except (TypeError, ValueError, KeyError):
                 pass
-        scene_form["marks"]["graph"].update(big=big, vt=vt, marks=marks)
+        marks += closing(sentences, marks)
+        big = graph_big(sentences, marks, big) if scene["jagah"] not in UP else big
+        dx = [k for k, s in enumerate(sentences) if re.search(r"Δ\s*x|\bkhisk\w*", str(s.get("roman") or ""))]
+        scene_form["marks"]["graph"].update(big=big, vt=vt, marks=marks, **({"dx_from": dx[0]} if dx else {}))
         plus = [k for k, s in enumerate(sentences) if PLUS.search(str(s.get("roman") or "")) and
                 re.search(r"(?i)disha|taraf", str(s.get("roman") or ""))]
         minus = [k for k, s in enumerate(sentences) if MINUS.search(str(s.get("roman") or ""))]
@@ -1263,10 +1326,14 @@ def apply(film: dict, the_plan: dict) -> dict:
         if short:
             scene_form["loop"] = True
             # a replaying motion is watched whole from one place: the stretch it covers, with room on both sides
-            reach = [float(gati.x(model, m["cheez"], p)) for m in movers for p in gati.span(model, m["cheez"])]
+            a_, b_ = replayed(marks, start, end_)
+            if (a_, b_) != (start, end_):
+                scene_form["loop_from"], scene_form["loop_to"] = round(a_, 3), round(b_, 3)
+            reach = [float(gati.x(model, m["cheez"], min(max(p, float(gati.span(model, m["cheez"])[0])),
+                                                             float(gati.span(model, m["cheez"])[1])))) for m in movers for p in (a_, b_)]
             lo, hi = min(reach), max(reach)
-            scene_form["cams"] = [{"line": 0, "mode": "fixed", "c": (lo + hi) / 2 + longest / 2,
-                                   "w": round(max(wide, 1.4 * (hi - lo + longest)), 1)}]
+            scene_form["cams"] = [{"line": 0, "mode": "fixed", "c": round((lo + hi) / 2 - longest / 2, 2),
+                                   "w": round(max(5 * longest, 1.2 * (hi - lo + longest)), 1)}]
             scene_form["views"] = [{"line": 0, "text": "Zameen se", "colour": "#2e7d32"}]
         # the movers' numbers wait for the first line of the scene that says a number (dikhaya = bola; job ph16, 2.1d line
         # 10: "ulti train: −80 km/h" stood on the screen while line 11 asked the learner to think what it would be)
