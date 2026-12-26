@@ -1,0 +1,651 @@
+{
+ "schema": "bie.picture-card/1",
+ "id": "13ee207c96f5ee8ef542b388bd34f28cf95d6929",
+ "picture": "sadak-graph",
+ "world": "Sadak aur graph",
+ "size": [
+  1672,
+  941
+ ],
+ "prompt": "16:9 crisp, clean scientific diagram in the style of a fine modern physics textbook figure: plain soft off-white background (very pale warm grey), thin smooth precise lines, flat 2D, no shadows, everything sharp; two parts side by side. LEFT: a narrow straight road seen exactly from above, running straight up the picture: a strip of plain, even, smooth grey asphalt from x 3 to x 10, from y 80 up to y 6, with a thin dashed white line along its middle and thin solid white edge lines. Across the road at y 70 a solid white start line, and just right of the road at x 11.5 y 70 a small red-and-white marker post seen from above. On the road, just above the start line, one small red hatchback car seen exactly from above, facing up the road (towards the top of the picture): its body from y 58 to y 69, centred at x 6.5, whole and sharp, with a clear outline and a soft edge shadow only. Nothing else on the road: the asphalt above the car up to y 6 is empty and even, nothing stands on or over it. RIGHT: a position-time graph: a black vertical axis at x 18 from y 70 up to a solid arrowhead whose tip is at x 18 y 5; a black horizontal axis at y 70 from x 18 to a solid arrowhead whose tip is at x 92 y 70; 11 short black ticks across the vertical axis at y 70, 64, 58, 52, 46, 40, 34, 28, 22, 16 and 10, and 9 short black ticks across the horizontal axis at x 18, 26.5, 35, 43.5, 52, 60.5, 69, 77.5 and 86; a faint light-grey grid through every tick only inside x 18 to 86, y 10 to 70; one smooth royal-blue curve, a little thicker than the axes, from x 18 y 68.1 through x 26.5 y 66.3, x 35 y 63.5, x 43.5 y 59.7, x 52 y 54.6, x 60.5 y 48.1, x 69 y 40, x 77.5 y 30.1 to x 86 y 18.2, nearly flat at the left and ever steeper at the right. No dots and no other lines on the graph. EMPTY PLACES: the upper left of the graph (x 21 to 46, y 10 to 44), the lower right of the graph (x 71 to 88, y 46 to 66), the space between road and axis (x 11 to 16) apart from the post, and the whole bottom strip (y 82 to 100). For placing BIE's own labels later, in code, never drawn here: O = the start line (x 6.5 y 70); aage = the far top end of the road (x 6.5 y 14); Gaadi = the car (middle x 6.5 y 63.5); Curve = the blue line; kam and kam wali taraf = its nearly flat left part (around x 27 y 66); zyada and zyada wali taraf = its steep right part (around x 80 y 27). No people. No text, no letters, no numbers, no tick labels, no axis labels, no symbols, no logos anywhere.",
+ "naksha": {
+  "people": [],
+  "clear": {
+   "big": [
+    {
+     "at": [
+      81.2,
+      8.3
+     ],
+     "box": [
+      64.1,
+      2.8,
+      98.4,
+      13.9
+     ],
+     "busy": 0.193
+    },
+    {
+     "at": [
+      42.2,
+      8.3
+     ],
+     "box": [
+      25.0,
+      2.8,
+      59.4,
+      13.9
+     ],
+     "busy": 0.205
+    },
+    {
+     "at": [
+      45.3,
+      33.3
+     ],
+     "box": [
+      28.1,
+      27.8,
+      62.5,
+      38.9
+     ],
+     "busy": 0.224
+    },
+    {
+     "at": [
+      64.1,
+      22.2
+     ],
+     "box": [
+      46.9,
+      16.7,
+      81.2,
+      27.8
+     ],
+     "busy": 0.246
+    }
+   ],
+   "label": [
+    {
+     "at": [
+      89.1,
+      6.9
+     ],
+     "box": [
+      81.2,
+      2.8,
+      96.9,
+      11.1
+     ],
+     "busy": 0.064
+    },
+    {
+     "at": [
+      29.7,
+      6.9
+     ],
+     "box": [
+      21.9,
+      2.8,
+      37.5,
+      11.1
+     ],
+     "busy": 0.069
+    },
+    {
+     "at": [
+      54.7,
+      6.9
+     ],
+     "box": [
+      46.9,
+      2.8,
+      62.5,
+      11.1
+     ],
+     "busy": 0.069
+    },
+    {
+     "at": [
+      71.9,
+      6.9
+     ],
+     "box": [
+      64.1,
+      2.8,
+      79.7,
+      11.1
+     ],
+     "busy": 0.069
+    }
+   ],
+   "mark": [
+    {
+     "at": [
+      94.5,
+      9.7
+     ],
+     "box": [
+      90.6,
+      5.6,
+      98.4,
+      13.9
+     ],
+     "busy": 0.05
+    },
+    {
+     "at": [
+      94.5,
+      37.5
+     ],
+     "box": [
+      90.6,
+      33.3,
+      98.4,
+      41.7
+     ],
+     "busy": 0.053
+    },
+    {
+     "at": [
+      94.5,
+      26.4
+     ],
+     "box": [
+      90.6,
+      22.2,
+      98.4,
+      30.6
+     ],
+     "busy": 0.053
+    },
+    {
+     "at": [
+      94.5,
+      56.9
+     ],
+     "box": [
+      90.6,
+      52.8,
+      98.4,
+      61.1
+     ],
+     "busy": 0.053
+    }
+   ]
+  },
+  "at": {
+   "O": [
+    6.9,
+    74.3
+   ],
+   "aage": [
+    6.9,
+    12
+   ],
+   "Gaadi": [
+    6.9,
+    65.7
+   ],
+   "2 s": [
+    18.7,
+    74.6
+   ],
+   "3 s": [
+    36.6,
+    74.6
+   ],
+   "4 s": [
+    54.3,
+    74.6
+   ],
+   "5 s": [
+    72.1,
+    74.6
+   ],
+   "6 s": [
+    89.8,
+    74.6
+   ],
+   "Curve": [
+    [
+     18.7,
+     73
+    ],
+    [
+     27.7,
+     72.5
+    ],
+    [
+     36.6,
+     71
+    ],
+    [
+     45.5,
+     68.6
+    ],
+    [
+     54.3,
+     64.8
+    ],
+    [
+     63.2,
+     57.3
+    ],
+    [
+     72.1,
+     47.5
+    ],
+    [
+     80.9,
+     35.5
+    ],
+    [
+     89.8,
+     17.5
+    ]
+   ],
+   "kam": [
+    32,
+    71.5
+   ],
+   "kam wali taraf": [
+    32,
+    71.5
+   ],
+   "zyada": [
+    84,
+    29
+   ],
+   "zyada wali taraf": [
+    84,
+    29
+   ]
+  },
+  "parts": [
+   {
+    "id": "gaadi",
+    "name": "Gaadi",
+    "seen": "",
+    "looks": "small red hatchback seen from above, facing up the road",
+    "box": [
+     4.6,
+     58.5,
+     9.2,
+     73
+    ],
+    "inside": [
+     [
+      6.9,
+      61
+     ],
+     [
+      6.9,
+      66
+     ],
+     [
+      6.9,
+      70
+     ],
+     [
+      6,
+      65.7
+     ],
+     [
+      7.8,
+      65.7
+     ]
+    ],
+    "outside": [
+     [
+      6.9,
+      54
+     ],
+     [
+      6.9,
+      76.5
+     ],
+     [
+      3,
+      65.7
+     ],
+     [
+      10.5,
+      65.7
+     ]
+    ]
+   }
+  ],
+  "type": "cutaway",
+  "areas": {
+   "Gaadi": {
+    "poly": [
+     [
+      6.9,
+      58.9
+     ],
+     [
+      7.7,
+      59.2
+     ],
+     [
+      8.3,
+      60.0
+     ],
+     [
+      8.4,
+      60.6
+     ],
+     [
+      8.8,
+      63.6
+     ],
+     [
+      8.4,
+      70.8
+     ],
+     [
+      8.1,
+      71.9
+     ],
+     [
+      7.5,
+      72.2
+     ],
+     [
+      6.2,
+      72.2
+     ],
+     [
+      5.6,
+      71.9
+     ],
+     [
+      5.5,
+      71.4
+     ],
+     [
+      5.2,
+      63.9
+     ],
+     [
+      5.3,
+      61.1
+     ],
+     [
+      5.6,
+      59.7
+     ]
+    ],
+    "box": [
+     5.2,
+     58.9,
+     8.8,
+     72.2
+    ],
+    "share": 0.4,
+    "by": "sam"
+   },
+   "kam": {
+    "poly": [
+     [
+      28.0,
+      66.9
+     ],
+     [
+      28.1,
+      67.2
+     ],
+     [
+      28.1,
+      71.7
+     ],
+     [
+      27.8,
+      72.2
+     ],
+     [
+      28.1,
+      72.5
+     ],
+     [
+      28.6,
+      72.5
+     ],
+     [
+      28.7,
+      72.2
+     ],
+     [
+      30.0,
+      72.2
+     ],
+     [
+      30.2,
+      71.9
+     ],
+     [
+      30.5,
+      71.9
+     ],
+     [
+      30.6,
+      72.2
+     ],
+     [
+      30.8,
+      71.9
+     ],
+     [
+      32.8,
+      71.9
+     ],
+     [
+      33.3,
+      71.4
+     ],
+     [
+      33.6,
+      71.4
+     ],
+     [
+      33.8,
+      71.1
+     ],
+     [
+      34.5,
+      71.1
+     ],
+     [
+      34.7,
+      70.8
+     ],
+     [
+      35.6,
+      70.8
+     ],
+     [
+      36.1,
+      71.4
+     ],
+     [
+      36.1,
+      71.1
+     ],
+     [
+      36.6,
+      70.6
+     ],
+     [
+      36.4,
+      70.0
+     ],
+     [
+      36.4,
+      69.4
+     ],
+     [
+      36.6,
+      69.2
+     ],
+     [
+      36.6,
+      66.9
+     ],
+     [
+      36.4,
+      66.7
+     ],
+     [
+      28.1,
+      66.7
+     ]
+    ],
+    "box": [
+     27.8,
+     66.7,
+     36.6,
+     72.5
+    ],
+    "share": 0.5,
+    "by": "sam"
+   },
+   "kam wali taraf": {
+    "poly": [
+     [
+      28.0,
+      66.9
+     ],
+     [
+      28.1,
+      67.2
+     ],
+     [
+      28.1,
+      71.7
+     ],
+     [
+      27.8,
+      72.2
+     ],
+     [
+      28.1,
+      72.5
+     ],
+     [
+      28.6,
+      72.5
+     ],
+     [
+      28.7,
+      72.2
+     ],
+     [
+      30.0,
+      72.2
+     ],
+     [
+      30.2,
+      71.9
+     ],
+     [
+      30.5,
+      71.9
+     ],
+     [
+      30.6,
+      72.2
+     ],
+     [
+      30.8,
+      71.9
+     ],
+     [
+      32.8,
+      71.9
+     ],
+     [
+      33.3,
+      71.4
+     ],
+     [
+      33.6,
+      71.4
+     ],
+     [
+      33.8,
+      71.1
+     ],
+     [
+      34.5,
+      71.1
+     ],
+     [
+      34.7,
+      70.8
+     ],
+     [
+      35.6,
+      70.8
+     ],
+     [
+      36.1,
+      71.4
+     ],
+     [
+      36.1,
+      71.1
+     ],
+     [
+      36.6,
+      70.6
+     ],
+     [
+      36.4,
+      70.0
+     ],
+     [
+      36.4,
+      69.4
+     ],
+     [
+      36.6,
+      69.2
+     ],
+     [
+      36.6,
+      66.9
+     ],
+     [
+      36.4,
+      66.7
+     ],
+     [
+      28.1,
+      66.7
+     ]
+    ],
+    "box": [
+     27.8,
+     66.7,
+     36.6,
+     72.5
+    ],
+    "share": 0.5,
+    "by": "sam"
+   }
+  },
+  "areas_v": 5
+ },
+ "source": {
+  "faces": "aankh",
+  "clear": "aankh",
+  "at": "ai-place",
+  "parts": "ai-place",
+  "type": "ai-place",
+  "areas": "aankh"
+ },
+ "used_in": [],
+ "verdicts": [],
+ "file": "pictures/sadak-graph.jpg"
+}

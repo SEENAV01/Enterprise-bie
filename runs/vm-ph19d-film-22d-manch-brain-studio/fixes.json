@@ -1,0 +1,34 @@
+{
+ "lines": {
+  "6": {
+   "dekhna": "baayein khadi sadak par (x axis ke saath, O se upar ki or) gaadi har second pehle se lamba kadam le; daayein curve aage jaakar zyada kada chadhe; beech mein teer 'gaadi tez → curve kada'",
+   "why": "gaadi ki jagah x hai, jo graph ki khadi axis par hai; sadak ko leti t axis ke neeche rakhne se jagah time jaisi dikhti hai, wahi galatfahmi jo line 7 todti hai"
+  },
+  "8": {
+   "dekhna": "gaadi neeche seedhi sadak par hi chale; graph par usi pal ka bindu curve par chale, aur us bindu ki oonchai (x) utni jitni gaadi O se door hai; curve par 'kab, kahan'",
+   "why": "gaadi se seedhi upar curve tak khadi lakeer gaadi ki jagah ko leti t axis se jodti hai; jagah x khadi axis par padhi jaati hai (yeh line manch par hai, writer ke liye)"
+  },
+  "21": {
+   "raasta": "P₁ (3 s) → Q₁ (3.5 s); P₂ (5 s) → Q₂ (4.5 s)",
+   "dekhna": "kone mein chhota camera; do click paas aayein, saath mein chord ke dono sire curve par P₁ se Q₁ aur P₂ se Q₂ tak P ki or khiskein; P tak nahi",
+   "cheezein": ["Camera", "Chord", "P₁ aur P₂", "P"],
+   "why": "sire P tak pahunchein to Δt = 0 ho gaya, jabki line 22 Δt ko aur chhota karti hai aur limit line 23-24 mein aati hai; aur khiskne wale sire P₁ aur P₂ hain, P nahi (P apni jagah se nahi hilta)"
+  },
+  "23": {
+   "cheezein": ["Chord", "Q₁ aur Q₂", "P", "Curve"],
+   "why": "P tak khiskne wale sire Q₁ aur Q₂ hain; inke bina code raaste par aakhri padaav P ko hi bhejta, jabki P sthir hai"
+  },
+  "24": {
+   "dekhna": "Δt → 0 par amber chord ke dono sire P par aa milein; chord thoda neeche khisak kar P se guzre aur thodi kam kadi ho kar baingani tangent T₁T₂ par baith jaaye, baingani ho jaaye",
+   "why": "bina jhuke chord P ke gird nahi ghoomti: P₁P₂ P se 0.96 m upar aur Q₁Q₂ 0.24 m upar se guzarti hai; woh neeche khisakti hai aur slope 3.92 → 3.86 → 3.84 m s⁻¹ ho jaata hai"
+  },
+  "26": {
+   "badlaav": "tasveer agli haalat mein: antariksh se gol Dharti → insaan ke pairon ke paas seedhi lagti zameen",
+   "why": "ek tasveer par camera gol kinare ko seedha nahi kar sakta; wahi insaan seedhi zameen par khada, agli haalat ki tasveer chahiye"
+  },
+  "28": {
+   "badlaav": "tasveer agli haalat mein: P ke paas ka curve bada hota, mod halka hota",
+   "why": "camera 1.3 tak hi paas jaata hai, itne mein curve ka mod nahi ghatta; P ke paas lagbhag 12 guna kareeb ki tasveer chahiye jismein curve tangent par chadha dikhe"
+  }
+ }
+}

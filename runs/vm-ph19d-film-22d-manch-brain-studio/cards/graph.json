@@ -1,0 +1,1173 @@
+{
+ "schema": "bie.picture-card/1",
+ "id": "fc75fe6292647fa9cb9f091dc87e590421f647ba",
+ "picture": "graph",
+ "world": "Position-time graph",
+ "size": [
+  1672,
+  941
+ ],
+ "prompt": "16:9 crisp, clean scientific diagram of one position-time graph, like a figure in a fine modern physics textbook: thin, smooth, precise vector-like lines on a plain soft off-white background (very pale warm grey), flat 2D, no perspective, no shadows, no glow, no texture, everything sharp. AXES, black: the vertical axis is a straight line at x 18 from y 70 up to a solid arrowhead whose tip is at x 18 y 5; the horizontal axis is a straight line at y 70 from x 18 to a solid arrowhead whose tip is at x 92 y 70; they meet in a corner at x 18 y 70. TICKS: 11 short black ticks across the vertical axis at y 70, 64, 58, 52, 46, 40, 34, 28, 22, 16 and 10 (equal steps), and 9 short black ticks across the horizontal axis at x 18, 26.5, 35, 43.5, 52, 60.5, 69, 77.5 and 86 (equal steps). A faint light-grey grid through every tick, only inside x 18 to 86, y 10 to 70. THE CURVE, one smooth royal-blue line a little thicker than the axes: it starts at x 18 y 68.1 and bends upward ever more steeply, passing exactly through x 26.5 y 66.3, x 35 y 63.5, x 43.5 y 59.7, x 52 y 54.6, x 60.5 y 48.1, x 69 y 40, x 77.5 y 30.1, and ends at x 86 y 18.2; nearly flat at the left, steep at the right, bending one way only, never coming down. FIVE small round filled dots exactly on the blue curve, each about 1.3 % of the picture wide: one black dot at x 52 y 54.6, and four amber (deep yellow-orange) dots at x 35 y 63.5, x 69 y 40, x 43.5 y 59.7 and x 60.5 y 48.1. TWO straight dashed amber lines: a long one joining the amber dots at x 35 y 63.5 and x 69 y 40, and a short one joining the amber dots at x 43.5 y 59.7 and x 60.5 y 48.1; each ends at its two dots, both pass a little above the black dot, the long one further above it than the short one. ONE straight solid purple line, a little thicker than the dashed lines, from x 36.7 y 65 (lower left) to x 67.3 y 44.3 (upper right): it passes exactly through the black dot and only touches the blue curve there; on both sides of the dot it runs just below the curve and never crosses it. EMPTY PLACES, only the faint grid or plain background: the upper left of the graph (x 21 to 46, y 10 to 44); the lower right of the graph (x 71 to 88, y 46 to 66); left of the top arrowhead (x 6 to 16, y 3 to 11); under the right arrowhead (x 84 to 97, y 73 to 80); and the whole bottom strip (y 82 to 100). For placing BIE's own labels later, in code, never drawn here: Position-time graph = the whole graph (middle x 52 y 40); khadi axis x(m) = the vertical axis (middle x 18 y 38), its name x(m) beside its top at x 11 y 7, upar = its top arrowhead (x 18 y 5); leti axis t(s) = the horizontal axis (middle x 55 y 70), its name t(s) under its right end at x 91 y 76, daayein = its right arrowhead (x 92 y 70); Curve = the blue line; P and P (4 s) = the black dot; P₁ (3 s) = the amber dot at x 35, P₂ (5 s) = at x 69, together P₁ aur P₂; Q₁ (3.5 s) = at x 43.5, Q₂ (4.5 s) = at x 60.5, together Q₁ aur Q₂; Chord = the long dashed line; Tangent and rekha = the purple line, T₁ its lower-left end, T₂ its upper-right end; zyada = the steeper long dashed line (around x 64 y 43.5), kam = the less steep short one (around x 58.5 y 49.5); Slope ka tikona = under the upper half of the purple line (around x 62 y 52); Δt patti = on the horizontal axis between x 35 and x 69; Camera = the empty upper left at x 26 y 16; Magnifier = around the black dot; the slope and average labels = the two empty places. No people, no objects, no frame, no title. No text, no letters, no numbers, no tick labels, no axis labels, no symbols, no logos anywhere.",
+ "naksha": {
+  "people": [],
+  "clear": {
+   "big": [
+    {
+     "at": [
+      46.9,
+      19.4
+     ],
+     "box": [
+      29.7,
+      13.9,
+      64.1,
+      25.0
+     ],
+     "busy": 0.193
+    },
+    {
+     "at": [
+      79.7,
+      8.3
+     ],
+     "box": [
+      62.5,
+      2.8,
+      96.9,
+      13.9
+     ],
+     "busy": 0.207
+    },
+    {
+     "at": [
+      81.2,
+      58.3
+     ],
+     "box": [
+      64.1,
+      52.8,
+      98.4,
+      63.9
+     ],
+     "busy": 0.208
+    },
+    {
+     "at": [
+      46.9,
+      33.3
+     ],
+     "box": [
+      29.7,
+      27.8,
+      64.1,
+      38.9
+     ],
+     "busy": 0.214
+    }
+   ],
+   "label": [
+    {
+     "at": [
+      90.6,
+      56.9
+     ],
+     "box": [
+      82.8,
+      52.8,
+      98.4,
+      61.1
+     ],
+     "busy": 0.053
+    },
+    {
+     "at": [
+      90.6,
+      9.7
+     ],
+     "box": [
+      82.8,
+      5.6,
+      98.4,
+      13.9
+     ],
+     "busy": 0.054
+    },
+    {
+     "at": [
+      90.6,
+      37.5
+     ],
+     "box": [
+      82.8,
+      33.3,
+      98.4,
+      41.7
+     ],
+     "busy": 0.058
+    },
+    {
+     "at": [
+      90.6,
+      68.1
+     ],
+     "box": [
+      82.8,
+      63.9,
+      98.4,
+      72.2
+     ],
+     "busy": 0.059
+    }
+   ],
+   "mark": [
+    {
+     "at": [
+      88.3,
+      68.1
+     ],
+     "box": [
+      84.4,
+      63.9,
+      92.2,
+      72.2
+     ],
+     "busy": 0.007
+    },
+    {
+     "at": [
+      88.3,
+      56.9
+     ],
+     "box": [
+      84.4,
+      52.8,
+      92.2,
+      61.1
+     ],
+     "busy": 0.007
+    },
+    {
+     "at": [
+      89.8,
+      34.7
+     ],
+     "box": [
+      85.9,
+      30.6,
+      93.8,
+      38.9
+     ],
+     "busy": 0.008
+    },
+    {
+     "at": [
+      11.7,
+      51.4
+     ],
+     "box": [
+      7.8,
+      47.2,
+      15.6,
+      55.6
+     ],
+     "busy": 0.01
+    }
+   ]
+  },
+  "at": {
+   "Position-time graph": [
+    50,
+    45
+   ],
+   "khadi axis x(m)": [
+    18.7,
+    42
+   ],
+   "x(m)": [
+    13,
+    7
+   ],
+   "upar": [
+    18.7,
+    6
+   ],
+   "leti axis t(s)": [
+    50,
+    78
+   ],
+   "t(s)": [
+    88,
+    73
+   ],
+   "daayein": [
+    89,
+    78
+   ],
+   "2 s": [
+    18.7,
+    78
+   ],
+   "3 s": [
+    34.6,
+    78
+   ],
+   "4 s": [
+    50.3,
+    78
+   ],
+   "5 s": [
+    66.1,
+    78
+   ],
+   "6 s": [
+    81.8,
+    78
+   ],
+   "Curve": [
+    [
+     18.7,
+     75.5
+    ],
+    [
+     26.7,
+     73.7
+    ],
+    [
+     34.6,
+     69.4
+    ],
+    [
+     42.5,
+     64.7
+    ],
+    [
+     50.3,
+     61
+    ],
+    [
+     58.2,
+     54
+    ],
+    [
+     66.1,
+     45
+    ],
+    [
+     74,
+     34
+    ],
+    [
+     81.8,
+     18.5
+    ]
+   ],
+   "P": [
+    50.3,
+    61
+   ],
+   "P (4 s)": [
+    50.3,
+    61
+   ],
+   "P₁ (3 s)": [
+    34.6,
+    69.4
+   ],
+   "P₂ (5 s)": [
+    66.1,
+    45
+   ],
+   "P₁ aur P₂": [
+    [
+     34.6,
+     69.4
+    ],
+    [
+     66.1,
+     45
+    ]
+   ],
+   "Q₁ (3.5 s)": [
+    42.5,
+    64.7
+   ],
+   "Q₂ (4.5 s)": [
+    58.2,
+    54
+   ],
+   "Q₁ aur Q₂": [
+    [
+     42.5,
+     64.7
+    ],
+    [
+     58.2,
+     54
+    ]
+   ],
+   "Chord": [
+    [
+     34.6,
+     69.4
+    ],
+    [
+     66.1,
+     45
+    ]
+   ],
+   "Tangent": [
+    [
+     35.5,
+     71.8
+    ],
+    [
+     65.5,
+     49.8
+    ]
+   ],
+   "rekha": [
+    [
+     35.5,
+     71.8
+    ],
+    [
+     65.5,
+     49.8
+    ]
+   ],
+   "T₁": [
+    35.5,
+    71.8
+   ],
+   "T₂": [
+    65.5,
+    49.8
+   ],
+   "Slope ka tikona": [
+    61,
+    58
+   ],
+   "Δt patti": [
+    [
+     34.6,
+     78
+    ],
+    [
+     66.1,
+     78
+    ]
+   ],
+   "Camera": [
+    28,
+    18
+   ],
+   "Magnifier": [
+    46,
+    60
+   ],
+   "kam": [
+    55,
+    56.2
+   ],
+   "kam wali taraf": [
+    55,
+    56.2
+   ],
+   "zyada": [
+    60,
+    49.7
+   ],
+   "zyada wali taraf": [
+    60,
+    49.7
+   ],
+   "average (3–5 s)": [
+    32,
+    32
+   ],
+   "v (4 s) = slope": [
+    76,
+    62
+   ],
+   "v (4 s) = tangent ka slope": [
+    76,
+    62
+   ]
+  },
+  "levels": {
+   "P₁ ki oonchai": 69.4,
+   "P₂ ki oonchai": 45
+  },
+  "type": "cutaway",
+  "areas": {
+   "Position-time graph": {
+    "poly": [
+     [
+      19.1,
+      70.3
+     ],
+     [
+      19.8,
+      65.0
+     ],
+     [
+      26.1,
+      65.3
+     ],
+     [
+      26.1,
+      70.6
+     ],
+     [
+      19.7,
+      71.7
+     ],
+     [
+      30.6,
+      70.8
+     ],
+     [
+      26.9,
+      70.0
+     ],
+     [
+      27.5,
+      65.0
+     ],
+     [
+      34.2,
+      67.8
+     ],
+     [
+      38.6,
+      65.3
+     ],
+     [
+      34.7,
+      63.3
+     ],
+     [
+      35.3,
+      58.3
+     ],
+     [
+      41.6,
+      58.3
+     ],
+     [
+      42.8,
+      61.9
+     ],
+     [
+      43.3,
+      58.3
+     ],
+     [
+      47.3,
+      58.3
+     ],
+     [
+      43.0,
+      57.5
+     ],
+     [
+      43.4,
+      51.7
+     ],
+     [
+      49.4,
+      51.7
+     ],
+     [
+      50.0,
+      55.3
+     ],
+     [
+      51.1,
+      51.9
+     ],
+     [
+      55.9,
+      51.9
+     ],
+     [
+      50.8,
+      50.8
+     ],
+     [
+      51.1,
+      45.3
+     ],
+     [
+      57.2,
+      45.3
+     ],
+     [
+      58.8,
+      50.0
+     ],
+     [
+      58.9,
+      45.3
+     ],
+     [
+      65.2,
+      45.0
+     ],
+     [
+      58.9,
+      44.4
+     ],
+     [
+      58.3,
+      39.4
+     ],
+     [
+      65.2,
+      38.6
+     ],
+     [
+      66.4,
+      43.6
+     ],
+     [
+      66.6,
+      38.9
+     ],
+     [
+      70.5,
+      37.8
+     ],
+     [
+      66.6,
+      37.5
+     ],
+     [
+      66.2,
+      32.8
+     ],
+     [
+      73.6,
+      32.8
+     ],
+     [
+      74.1,
+      26.4
+     ],
+     [
+      78.0,
+      24.7
+     ],
+     [
+      74.4,
+      24.4
+     ],
+     [
+      74.1,
+      19.7
+     ],
+     [
+      82.2,
+      18.6
+     ],
+     [
+      81.9,
+      11.7
+     ],
+     [
+      19.8,
+      11.7
+     ],
+     [
+      26.4,
+      13.3
+     ],
+     [
+      25.8,
+      18.3
+     ],
+     [
+      19.2,
+      19.2
+     ],
+     [
+      26.1,
+      19.2
+     ],
+     [
+      25.8,
+      24.7
+     ],
+     [
+      19.2,
+      24.4
+     ],
+     [
+      25.6,
+      25.3
+     ],
+     [
+      26.4,
+      30.6
+     ],
+     [
+      19.5,
+      31.1
+     ],
+     [
+      19.1,
+      50.6
+     ],
+     [
+      25.8,
+      51.7
+     ],
+     [
+      26.4,
+      56.9
+     ],
+     [
+      19.5,
+      57.5
+     ]
+    ],
+    "box": [
+     19.1,
+     11.7,
+     82.2,
+     71.7
+    ],
+    "share": 5.8,
+    "by": "grow"
+   },
+   "T₂": {
+    "poly": [
+     [
+      73.6,
+      65.0
+     ],
+     [
+      67.5,
+      64.4
+     ],
+     [
+      66.2,
+      63.1
+     ],
+     [
+      66.6,
+      50.0
+     ],
+     [
+      65.6,
+      48.6
+     ],
+     [
+      66.4,
+      46.7
+     ],
+     [
+      65.6,
+      46.1
+     ],
+     [
+      59.7,
+      53.1
+     ],
+     [
+      59.2,
+      55.0
+     ],
+     [
+      50.9,
+      61.1
+     ],
+     [
+      56.6,
+      57.8
+     ],
+     [
+      58.0,
+      59.4
+     ],
+     [
+      57.7,
+      64.2
+     ],
+     [
+      49.8,
+      63.9
+     ],
+     [
+      50.2,
+      70.3
+     ],
+     [
+      47.8,
+      70.8
+     ],
+     [
+      50.0,
+      72.2
+     ],
+     [
+      50.0,
+      76.4
+     ],
+     [
+      51.1,
+      71.4
+     ],
+     [
+      57.3,
+      71.1
+     ],
+     [
+      58.1,
+      75.3
+     ],
+     [
+      58.6,
+      71.9
+     ],
+     [
+      60.9,
+      71.1
+     ],
+     [
+      58.3,
+      70.0
+     ],
+     [
+      58.8,
+      65.3
+     ],
+     [
+      65.2,
+      65.0
+     ],
+     [
+      65.9,
+      69.4
+     ],
+     [
+      64.5,
+      71.1
+     ],
+     [
+      65.9,
+      72.5
+     ],
+     [
+      66.1,
+      75.8
+     ],
+     [
+      66.4,
+      71.4
+     ],
+     [
+      70.2,
+      71.4
+     ],
+     [
+      66.7,
+      70.8
+     ],
+     [
+      66.7,
+      65.3
+     ]
+    ],
+    "box": [
+     47.8,
+     46.1,
+     73.6,
+     76.4
+    ],
+    "share": 0.9,
+    "by": "grow"
+   },
+   "Camera": {
+    "poly": [
+     [
+      34.4,
+      12.8
+     ],
+     [
+      34.4,
+      18.3
+     ],
+     [
+      27.0,
+      18.3
+     ],
+     [
+      26.9,
+      18.1
+     ],
+     [
+      26.9,
+      13.6
+     ],
+     [
+      27.2,
+      12.5
+     ],
+     [
+      34.2,
+      12.5
+     ]
+    ],
+    "box": [
+     26.9,
+     12.5,
+     34.4,
+     18.3
+    ],
+    "share": 0.5,
+    "by": "sam"
+   },
+   "Magnifier": {
+    "poly": [
+     [
+      34.7,
+      67.5
+     ],
+     [
+      36.1,
+      67.5
+     ],
+     [
+      36.7,
+      66.4
+     ],
+     [
+      37.2,
+      66.9
+     ],
+     [
+      38.1,
+      66.7
+     ],
+     [
+      40.3,
+      65.3
+     ],
+     [
+      42.3,
+      63.1
+     ],
+     [
+      43.0,
+      63.3
+     ],
+     [
+      43.6,
+      62.5
+     ],
+     [
+      44.8,
+      63.1
+     ],
+     [
+      47.7,
+      61.7
+     ],
+     [
+      49.2,
+      60.6
+     ],
+     [
+      50.0,
+      58.6
+     ],
+     [
+      48.0,
+      58.3
+     ],
+     [
+      47.0,
+      58.6
+     ],
+     [
+      46.4,
+      59.4
+     ],
+     [
+      45.8,
+      58.3
+     ],
+     [
+      42.8,
+      58.3
+     ],
+     [
+      42.3,
+      58.9
+     ],
+     [
+      41.7,
+      58.3
+     ],
+     [
+      35.0,
+      58.3
+     ],
+     [
+      34.7,
+      58.9
+     ]
+    ],
+    "box": [
+     34.7,
+     58.3,
+     50.0,
+     67.5
+    ],
+    "share": 0.7,
+    "by": "grow"
+   },
+   "zyada": {
+    "poly": [
+     [
+      65.6,
+      38.6
+     ],
+     [
+      65.9,
+      39.2
+     ],
+     [
+      65.9,
+      43.1
+     ],
+     [
+      63.3,
+      47.5
+     ],
+     [
+      60.3,
+      50.8
+     ],
+     [
+      58.4,
+      52.5
+     ],
+     [
+      58.3,
+      52.2
+     ],
+     [
+      58.3,
+      38.9
+     ],
+     [
+      58.4,
+      38.6
+     ]
+    ],
+    "box": [
+     58.3,
+     38.6,
+     65.9,
+     52.5
+    ],
+    "share": 0.7,
+    "by": "grow"
+   },
+   "zyada wali taraf": {
+    "poly": [
+     [
+      65.6,
+      38.6
+     ],
+     [
+      65.9,
+      39.2
+     ],
+     [
+      65.9,
+      43.1
+     ],
+     [
+      63.3,
+      47.5
+     ],
+     [
+      60.3,
+      50.8
+     ],
+     [
+      58.4,
+      52.5
+     ],
+     [
+      58.3,
+      52.2
+     ],
+     [
+      58.3,
+      38.9
+     ],
+     [
+      58.4,
+      38.6
+     ]
+    ],
+    "box": [
+     58.3,
+     38.6,
+     65.9,
+     52.5
+    ],
+    "share": 0.7,
+    "by": "grow"
+   },
+   "average (3–5 s)": {
+    "poly": [
+     [
+      34.4,
+      32.2
+     ],
+     [
+      34.4,
+      37.5
+     ],
+     [
+      34.2,
+      38.1
+     ],
+     [
+      27.2,
+      38.1
+     ],
+     [
+      27.0,
+      37.8
+     ],
+     [
+      27.0,
+      32.2
+     ]
+    ],
+    "box": [
+     27.0,
+     32.2,
+     34.4,
+     38.1
+    ],
+    "share": 0.5,
+    "by": "sam"
+   },
+   "v (4 s) = slope": {
+    "poly": [
+     [
+      81.6,
+      58.9
+     ],
+     [
+      81.6,
+      63.9
+     ],
+     [
+      81.4,
+      64.2
+     ],
+     [
+      74.4,
+      64.4
+     ],
+     [
+      74.1,
+      63.9
+     ],
+     [
+      74.1,
+      59.2
+     ],
+     [
+      74.2,
+      58.6
+     ],
+     [
+      75.0,
+      58.3
+     ],
+     [
+      81.2,
+      58.3
+     ]
+    ],
+    "box": [
+     74.1,
+     58.3,
+     81.6,
+     64.4
+    ],
+    "share": 0.5,
+    "by": "grow"
+   },
+   "v (4 s) = tangent ka slope": {
+    "poly": [
+     [
+      81.6,
+      58.9
+     ],
+     [
+      81.6,
+      63.9
+     ],
+     [
+      81.4,
+      64.2
+     ],
+     [
+      74.4,
+      64.4
+     ],
+     [
+      74.1,
+      63.9
+     ],
+     [
+      74.1,
+      59.2
+     ],
+     [
+      74.2,
+      58.6
+     ],
+     [
+      75.0,
+      58.3
+     ],
+     [
+      81.2,
+      58.3
+     ]
+    ],
+    "box": [
+     74.1,
+     58.3,
+     81.6,
+     64.4
+    ],
+    "share": 0.5,
+    "by": "grow"
+   }
+  },
+  "areas_v": 5
+ },
+ "source": {
+  "faces": "aankh",
+  "clear": "aankh",
+  "at": "ai-place",
+  "levels": "ai-place",
+  "type": "ai-place",
+  "areas": "aankh"
+ },
+ "used_in": [],
+ "verdicts": [],
+ "file": "pictures/graph.jpg"
+}

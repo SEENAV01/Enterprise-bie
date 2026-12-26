@@ -1,0 +1,640 @@
+{
+ "schema": "bie.studio-run/1",
+ "section": "studio",
+ "stage": "film",
+ "status": "needs_fix",
+ "maker": "claude (Claude Code on Navin's Claude plan, the bie-scene-planner skill); pictures by Codex image_gen",
+ "brain": "claude",
+ "model": "opus, effort xhigh",
+ "cost": {
+  "total_inr": 0.0
+ },
+ "error": null,
+ "steps": [
+  {
+   "step": "plan",
+   "reply": "Six pictures for 4 shots: `graph` (S1, reused by S4, S5 and S7), its close-up `graph-paas` as S7's next state, `sadak-graph` (S2), `dharti` with `zameen` as S6's next state, and `raaste` (S8); S3 is the manch's own. Lines noted and fixed in fixes.json: 6 and 8 (the car's place was tied to the t axis, but it belongs on the x axis), 21 (the ends reached P too early), 23 (P itself was sent along the road), 24 (the chord pivoting round P is wrong geometry), 26 and 28 (each needs a next-state picture). plan.md also asks BIE for a live code-drawn graph for lines 1-5 and 10-33.",
+   "turns": 62,
+   "usage": {
+    "input_tokens": 8077534,
+    "output_tokens": 103489
+   },
+   "turn_log": {
+    "calls": 49,
+    "tools": {
+     "Read": 26,
+     "Grep": 25,
+     "Write": 5,
+     "Glob": 4,
+     "Bash": 1
+    },
+    "reads": {
+     "bie/brain/chhaya_film.py": 6,
+     "tools/vm_claude_film.py": 4,
+     "bie/brain/manch.py": 2,
+     ".claude/skills/bie-scene-planner/SKILL.md": 1,
+     "work/lines.md": 1,
+     "work/question.json": 1,
+     "work/book.md": 1,
+     "work/chhaya.json": 1,
+     "work/shots.json": 1,
+     "work/needs.json": 1,
+     ".claude/skills/bie-scene-planner/references/yaadein.md": 1,
+     ".claude/skills/bie-scene-planner/references/film-verdicts.md": 1,
+     ".claude/skills/bie-scene-planner/references/golden-prompts.md": 1,
+     ".claude/skills/bie-scene-planner/references/tools.md": 1,
+     "work/manch.json": 1,
+     "docs/roadmap/NIYAM.md": 1,
+     "work/voices.json": 1
+    },
+    "writes": {
+     "Write work/fixes.json": 1,
+     "Write work/plan.md": 1,
+     "Write work/pictures.json": 1,
+     "Write work/english.json": 1,
+     "Write work/voices.json": 1
+    },
+    "checks": 0,
+    "searches": {
+     "manch|Manch @ tools/vm_claude_film.py": 1,
+     "^def |^    \\\"\\\"\\\" @ bie/brain/manch.py": 1,
+     "def plan_task|PLAN_CODE|manch|states|depth @ tools/vm_claude_film.py": 1,
+     "graph|grafik|axis|axes @ bie/brain/chhaya_film.py": 1,
+     "def find|GRAPH_WORDS =|position|tangent|x-t|CURVES|def  @ bie/brain/graph_data.py": 1,
+     "kam wali taraf|zyada wali @ bie/brain": 1,
+     "def needs|\"people\"|people =|PEOPLE @ bie/brain/chhaya_film.py": 1,
+     "^REACTIONS|self.need\\(\"people\"\\)|def people @ bie/brain/chhaya_film.py": 1,
+     "dhoondhna|\"lens\" @ bie/brain/chhaya_film.py": 1,
+     "P₁|tangent|Tangent @ bie/brain": 1,
+     "tangent|Tangent|chord @ bie/brain/manch.py": 1,
+     "tangent|chord|P₁ @ bie/brain/studio_player.html": 1,
+     "def part_act @ bie/brain/chhaya_film.py": 1,
+     "rekha|lakeer @ bie/brain/chhaya_film.py": 1,
+     "states @ bie/brain/chhaya_film.py": 1,
+     "kriya == \"dikhna\"|def showing|def measuring|def shape_change @ bie/brain/chhaya_film.py": 1,
+     "def apply_fixes @ bie/brain/chhaya_film.py": 1,
+     "PH-\\d|graph @ docs/roadmap/NIYAM.md": 1,
+     "^\\| PH-(1|2|3|7)  @ docs/roadmap/NIYAM.md": 1,
+     "(?i)physics|keph|tangent|curve|secant|chord @ bie/brain/rang_kunji.py": 1,
+     "^MOLECULAR @ tools/film_check.py": 1,
+     "\\[\"states\"\\]|get\\(\"states\"\\)|\"states\": @ bie/brain/chhaya_film.py": 1,
+     "to_step @ bie/brain/studio_player.html": 1,
+     "needs\\.json|def prompt_names|names.*prompt @ tools": 1,
+     "Ab P₁P₂ ki jagah rekha Q₁Q₂ aa jaati hai\\.|Limit mein, jab Δ @ /var/lib/bie/runs/ph19d-film-22d-manch/work": 1
+    },
+    "read_in_pieces": {
+     "bie/brain/chhaya_film.py": 6,
+     "tools/vm_claude_film.py": 4,
+     "bie/brain/manch.py": 2,
+     "docs/roadmap/NIYAM.md": 1
+    },
+    "context": {
+     "first": 34370,
+     "last": 277041,
+     "max": 277041,
+     "per_call": [
+      34370,
+      47706,
+      54976,
+      70134,
+      78904,
+      93086,
+      97272,
+      98494,
+      104417,
+      104880,
+      105521,
+      106000,
+      108139,
+      112442,
+      119795,
+      121369,
+      138233,
+      140041,
+      143123,
+      154237,
+      155362,
+      159664,
+      161449,
+      164050,
+      165569,
+      166308,
+      168874,
+      170424,
+      173042,
+      174183,
+      178677,
+      193218,
+      208232,
+      209088,
+      209300,
+      212936,
+      223398,
+      223704,
+      224083,
+      224727,
+      225932,
+      228366,
+      237301,
+      239173,
+      261488,
+      263615,
+      268705,
+      276486,
+      277041
+     ]
+    }
+   },
+   "notional_usd": 5.726100200000002,
+   "split": {
+    "input_tokens": 98,
+    "cache_read_input_tokens": 7815841,
+    "cache_creation_input_tokens": 261595,
+    "output_tokens": 103489
+   }
+  },
+  {
+   "step": "place",
+   "reply": "Two of the six pictures came out with a science fault and go back for one redraw: in `graph` and `sadak-graph` the curve falls instead of rising, and the axes sit inside the subtitle band (redraw.json asks again, with the curve described as rising); `graph-paas`, `dharti`, `zameen` and `raaste` are good. maps.json is written, but the two graph worlds still carry the asked coordinates and must be mapped again once the redraws come back; flips.json is empty because no photo frames move.",
+   "turns": 18,
+   "usage": {
+    "input_tokens": 3029171,
+    "output_tokens": 19744
+   },
+   "turn_log": {
+    "calls": 10,
+    "tools": {
+     "Read": 11,
+     "Write": 3,
+     "Grep": 2,
+     "Glob": 1
+    },
+    "reads": {
+     "bie/brain/chhaya_film.py": 2,
+     "work/pictures-report.json": 1,
+     "work/pictures/ruled/graph.jpg": 1,
+     "work/pictures/ruled/graph-paas.jpg": 1,
+     "work/pictures/ruled/sadak-graph.jpg": 1,
+     "work/pictures/ruled/dharti.jpg": 1,
+     "work/pictures/ruled/zameen.jpg": 1,
+     "work/pictures/ruled/raaste.jpg": 1,
+     "work/pictures/ruled/plate-sadak.jpg": 1,
+     "work/pictures/ruled/car-red.jpg": 1
+    },
+    "writes": {
+     "Write work/redraw.json": 1,
+     "Write work/flips.json": 1,
+     "Write work/maps.json": 1
+    },
+    "checks": 0,
+    "searches": {
+     "def scale_at @ bie/brain/chhaya_film.py": 1,
+     "    def label\\( @ bie/brain/chhaya_film.py": 1
+    },
+    "read_in_pieces": {
+     "bie/brain/chhaya_film.py": 2
+    },
+    "context": {
+     "first": 279425,
+     "last": 324884,
+     "max": 324884,
+     "per_call": [
+      279425,
+      283527,
+      285674,
+      296947,
+      302694,
+      309052,
+      310898,
+      314136,
+      321934,
+      324884
+     ]
+    }
+   },
+   "notional_usd": 7.100065800000003,
+   "split": {
+    "input_tokens": 20,
+    "cache_read_input_tokens": 2981308,
+    "cache_creation_input_tokens": 47843,
+    "output_tokens": 19744
+   }
+  },
+  {
+   "step": "place again",
+   "reply": "I mapped all four worlds again in maps.json, now that the redrawn `graph` and `sadak-graph` curves rise the right way. flips.json stays empty because no photo frames move. One thing to fix in the review: the close-up `graph-paas` has P at (50, 50) while the main graph has it at (50.3, 61), so names placed on P will sit about 11 % off on lines 29-30.",
+   "turns": 8,
+   "usage": {
+    "input_tokens": 2019561,
+    "output_tokens": 8433
+   },
+   "turn_log": {
+    "calls": 6,
+    "tools": {
+     "Read": 4,
+     "Grep": 2,
+     "Write": 1
+    },
+    "reads": {
+     "work/pictures-report.json": 1,
+     "work/pictures/ruled/graph.jpg": 1,
+     "work/pictures/ruled/sadak-graph.jpg": 1,
+     "bie/brain/chhaya_film.py": 1
+    },
+    "writes": {
+     "Write work/maps.json": 1
+    },
+    "checks": 0,
+    "searches": {
+     "^BAND_TOP|^FIRST_ZOOM @ bie/brain/chhaya_film.py": 1,
+     "def journey|def road_thing|starts at @ bie/brain/chhaya_film.py": 1
+    },
+    "read_in_pieces": {
+     "bie/brain/chhaya_film.py": 1
+    },
+    "context": {
+     "first": 325977,
+     "last": 345931,
+     "max": 345931,
+     "per_call": [
+      325977,
+      333552,
+      335515,
+      337191,
+      341395,
+      345931
+     ]
+    }
+   },
+   "notional_usd": 7.836850200000002,
+   "split": {
+    "input_tokens": 12,
+    "cache_read_input_tokens": 1998502,
+    "cache_creation_input_tokens": 21047,
+    "output_tokens": 8433
+   }
+  },
+  {
+   "step": "review",
+   "reply": ".\n  - Line 31 goes back to the whole graph from the close-up.\n  - The car's old spot on the road is patched with clean road.\n  - Line 34 no longer cuts the card; a labelled dot and an arrow carry \"v = ?\" to the table road.\n- **Files:** film.json is rewritten, placed.json no longer cuts the card, flips.json is unchanged, and the lessons are in YAADEIN_NEW.md.\n- **Still for BIE's code:** the manch should act out line 7's wrong idea and line 9's vertical line, and these graph lines need a live graph drawn from the motion model. The step check also wrongly flags the two-picture steps in S6 and S7.",
+   "turns": 112,
+   "usage": {
+    "input_tokens": 30597904,
+    "output_tokens": 114882
+   },
+   "turn_log": {
+    "calls": 64,
+    "tools": {
+     "Read": 72,
+     "Grep": 30,
+     "Write": 4,
+     "Glob": 2,
+     "Bash": 2,
+     "Edit": 1
+    },
+    "reads": {
+     "work/film.json": 13,
+     "bie/brain/studio_film.py": 7,
+     "bie/brain/studio_player.html": 4,
+     "work/form-report.json": 1,
+     "work/watch.json": 1,
+     "work/frames/01-0003.5.jpg": 1,
+     "work/frames/02-0009.0.jpg": 1,
+     "work/frames/03-0018.0.jpg": 1,
+     "work/frames/04-0024.0.jpg": 1,
+     "work/frames/05-0030.0.jpg": 1,
+     "work/frames/02-0012.0.jpg": 1,
+     "work/frames/06-0033.0.jpg": 1,
+     "work/frames/06-0035.5.jpg": 1,
+     "work/frames/06-0037.5.jpg": 1,
+     "work/frames/07-0039.5.jpg": 1,
+     "work/frames/07-0042.5.jpg": 1,
+     "work/frames/08-0046.0.jpg": 1,
+     "work/frames/09-0052.0.jpg": 1,
+     "work/frames/09-0056.0.jpg": 1,
+     "work/frames/10-0059.0.jpg": 1,
+     "work/frames/11-0068.0.jpg": 1,
+     "work/frames/12-0080.0.jpg": 1,
+     "work/frames/13-0087.0.jpg": 1,
+     "work/frames/14-0092.0.jpg": 1,
+     "work/frames/15-0099.0.jpg": 1
+    },
+    "writes": {
+     "Write work/review.md": 1,
+     "Write work/placed.json": 1,
+     "Write work/film.json": 1,
+     "Edit work/film.json": 1,
+     "Write work/YAADEIN_NEW.md": 1
+    },
+    "checks": 2,
+    "searches": {
+     "\"roman\"|\"id\": \"S\\d\" @ work/film.json": 1,
+     "manch @ bie/brain/studio_player.html": 1,
+     "t\\.sketch\\|\\||\\.sketch\\)|sketchAdd|function addSketch @ bie/brain/studio_player.html": 1,
+     "manch @ bie/brain/studio_film.py": 1,
+     "same_as|sameAs|function retireLabels|function remember|keptL @ bie/brain/studio_player.html": 1,
+     "it\\.keep|\\.keep\\b @ bie/brain/studio_player.html": 1,
+     "function sketchDo @ bie/brain/studio_player.html": 1,
+     "\"steps\"|\"to_step\": [0-9]|\"same_as\" @ work/film.json": 1,
+     "rule E2 @ bie/brain/studio_film.py": 1,
+     "def player_data|\\\"at\\\": *_at|def _at\\(|word_at|def at_word @ bie/brain/studio_film.py": 1,
+     "sketch @ bie/brain/studio_film.py": 1,
+     "^SKETCH_KINDS|^SKETCH_STYLES|^UNSKETCH|^WORD_DOES|^SOUNDS @ bie/brain/studio_film.py": 1,
+     "def said_at @ bie/brain/studio_film.py": 1,
+     "passing @ bie/brain/studio_film.py": 1,
+     "def problems\\(|def dream_problems\\(|rule E1\\)|at most 8|stay @ bie/brain/studio_film.py": 1,
+     "^MOVING_WORDS|^SPEAKS_MOVING|def speaks_of_moving @ bie/brain/studio_film.py": 1,
+     "\"(amber|purple|baingani|orange|narangi|green|hara|gold|blue| @ bie/brain/film_almaari.py": 1,
+     "^def problems @ bie/brain/film_almaari.py": 1,
+     "\"camera|\"search\"|\"x\"|\"check\"|\"eye\" @ bie/brain/almaari/icons.json": 1,
+     "fill_from @ bie/brain/studio_film.py": 1,
+     "fill_from @ tools/film_build.py": 1,
+     "fill_from @ bie/brain": 1,
+     "fill_from|patch_plates @ tools": 1,
+     "def motion_problems @ bie/brain/studio_film.py": 1,
+     "^ZOOM_MAX|^PIN_GAP|^PICTURE_PINS|^SPRITES @ bie/brain/studio_film.py": 1
+    },
+    "read_in_pieces": {
+     "work/film.json": 13,
+     "bie/brain/studio_film.py": 7,
+     "bie/brain/studio_player.html": 4,
+     "tools/vm_studio.py": 1
+    },
+    "context": {
+     "first": 351520,
+     "last": 600160,
+     "max": 600160,
+     "per_call": [
+      351520,
+      358661,
+      388763,
+      393046,
+      395168,
+      399188,
+      401276,
+      404053,
+      406321,
+      409299,
+      410168,
+      413037,
+      413743,
+      415824,
+      418034,
+      421002,
+      427364,
+      430237,
+      432906,
+      433755,
+      435761,
+      439779,
+      444982,
+      447435,
+      450723,
+      452984,
+      456853,
+      461989,
+      463448,
+      465756,
+      467431,
+      468651,
+      474928,
+      477002,
+      484857,
+      488481,
+      492152,
+      492549,
+      493530,
+      494173,
+      495124,
+      499330,
+      501430,
+      503140,
+      506997,
+      508957,
+      509242,
+      529139,
+      533643,
+      535274,
+      535540,
+      535949,
+      537092,
+      542620,
+      551706,
+      552069,
+      563125,
+      593818,
+      596012,
+      596970,
+      597512,
+      597788,
+      598438,
+      600160
+     ]
+    }
+   },
+   "notional_usd": 18.237543600000002,
+   "split": {
+    "input_tokens": 128,
+    "cache_read_input_tokens": 30343547,
+    "cache_creation_input_tokens": 254229,
+    "output_tokens": 114882
+   }
+  }
+ ],
+ "chhaya": {
+  "from": "https://raw.githubusercontent.com/SEENAV01/Enterprise-bie/blindtest-results/runs/vm-ph10-chhaya-22-brain-studio",
+  "lines": 34,
+  "worlds": 4,
+  "things": 18
+ },
+ "manch": {
+  "scenes": [
+   {
+    "naam": "Curve gaadi ka raasta nahi: gaadi seedhi sadak par hi hai",
+    "lines": 3
+   }
+  ],
+  "waiting": []
+ },
+ "form": {
+  "by": "code",
+  "shots": 8,
+  "worlds": 4,
+  "gaps": 14,
+  "missing_voices": 0,
+  "checks": 6,
+  "unshown": [
+   "line 1: a graph is asked for but no curve in graph_data fits",
+   "line 5: a graph is asked for but no curve in graph_data fits",
+   "line 6: a graph is asked for but no curve in graph_data fits",
+   "line 13: a graph is asked for but no curve in graph_data fits",
+   "line 15: a graph is asked for but no curve in graph_data fits",
+   "line 18: bharna-khaali, but nothing of the kit fills and no water rises",
+   "line 19: a graph is asked for but no curve in graph_data fits",
+   "line 21: Camera goes somewhere, and the picture has no cut part of it; its road is drawn",
+   "line 21: a graph is asked for but no curve in graph_data fits",
+   "line 22: bharna-khaali, but nothing of the kit fills and no water rises",
+   "line 23: a graph is asked for but no curve in graph_data fits",
+   "line 28: a graph is asked for but no curve in graph_data fits",
+   "line 29: a graph is asked for but no curve in graph_data fits",
+   "line 34: a graph is asked for but no curve in graph_data fits"
+  ]
+ },
+ "tools": {
+  "python": "/var/lib/bie/voice-venv/bin/python",
+  "parts_extras": {
+   "installed": false
+  },
+  "three": "/var/lib/bie/film-tools/node_modules/three",
+  "mathjax": "/var/lib/bie/film-tools",
+  "opencv": "4.10.0",
+  "torch": "2.6.0+cpu",
+  "browser": "ok"
+ },
+ "held": [],
+ "times": {
+  "claude: plan": 17.18,
+  "codex: pictures": 5.97,
+  "pairs measured": 0.0,
+  "claude: place": 2.99,
+  "codex: pictures again": 2.3,
+  "claude: place again": 1.21,
+  "eyes": 0.29,
+  "code: form": 0.01,
+  "build 1": 1.62,
+  "look 1": 1.72,
+  "frames": 0.0,
+  "claude: review": 16.59,
+  "build 2": 0.53,
+  "look 2": 1.68,
+  "render mp4": 7.68,
+  "waited for the machine": 0.05,
+  "mp4": 0.38
+ },
+ "notional_usd": 38.9006,
+ "colour_key": {
+  "book": "",
+  "fixed": [],
+  "kosh": []
+ },
+ "pictures": {
+  "wanted": 8,
+  "made": 8,
+  "failed": [],
+  "redrawn": 2
+ },
+ "almaari": {
+  "from_almaari": 0,
+  "new_cards": 4,
+  "filled": [],
+  "missing": [],
+  "faces_by_eyes": true,
+  "sam": true
+ },
+ "sawaal": {
+  "asked": 12,
+  "passed": 12,
+  "failed": [],
+  "unchecked": 56
+ },
+ "first_build": {
+  "problems": [
+   "S4: 10 different pins on one picture; at most 8",
+   "S6: steps are 3 to 5 short states of the picture's subject, the first as drawn (rule E2)",
+   "S7 sentence 1: to_step 1 is not one of this picture's steps (or -1)",
+   "S4 sentence 14: dot goes to 'P (4 s)' but its path ends at 54, 61, 14% from the 'P' pin at 41, 55; end the path on that pin (rule E1)",
+   "S8 sentence 1: the line only names sawaal and does not say it acts; light it (glow) instead of go (rule E2)"
+  ],
+  "dream_problems": [],
+  "missing": [],
+  "cuts": [],
+  "minutes": 3.3
+ },
+ "frames": 441,
+ "session_steps": 4,
+ "mp4_how": "render",
+ "mp4_parts": null,
+ "problems": [
+  "S6: steps are 3 to 5 short states of the picture's subject, the first as drawn (rule E2)",
+  "S7: steps are 3 to 5 short states of the picture's subject, the first as drawn (rule E2)",
+  "no sentence is a prerequisite (what the learner must know first); every film has at least one",
+  "line 1 (S1): the screen stays still for 3.5 s",
+  "line 2 (S1): the screen stays still for 5.0 s",
+  "line 3 (S1): the screen stays still for 7.5 s",
+  "line 7 (S3): the screen stays still for 4.5 s",
+  "line 9 (S3): the screen stays still for 4.0 s",
+  "line 10 (S4): the screen stays still for 4.0 s",
+  "line 11 (S4): the screen stays still for 8.0 s",
+  "line 12 (S4): the screen stays still for 10.0 s",
+  "line 12 (S4): the stroke dt1a runs through the word 'Δt = 2 s'",
+  "line 14 (S4): the screen stays still for 4.0 s",
+  "line 15 (S4): the screen stays still for 5.5 s",
+  "line 16 (S4): the stroke tk16h runs through the word 'Δt = 2 s'",
+  "line 18 (S4): the screen stays still for 9.5 s",
+  "line 20 (S4): the screen stays still for 4.0 s",
+  "line 21 (S4): the screen stays still for 5.5 s",
+  "line 24 (S5): the screen stays still for 6.0 s",
+  "line 25 (S5): the screen stays still for 4.0 s",
+  "line 26 (S6): the screen stays still for 3.5 s",
+  "line 29 (S7): the screen stays still for 5.5 s",
+  "line 30 (S7): the screen stays still for 5.0 s",
+  "line 12 (S4): words that stand out too little from their ground (under 3:1): 'Q₁' 1.86:1, 'Q₂' 2.07:1",
+  "line 13 (S4): words that stand out too little from their ground (under 3:1): 'Q₁' 2.26:1, 'Q₂' 2.78:1",
+  "line 14 (S4): words that stand out too little from their ground (under 3:1): 'T₂' 1.89:1, 'Q₁' 1.96:1, 'T₁' 2.11:1, 'P₁' 2.45:1, 'Q₂' 2.61:1",
+  "line 15 (S4): words that stand out too little from their ground (under 3:1): 'Q₁' 1.91:1, 'T₂' 1.95:1, 'T₁' 2.01:1, 'Q₂' 2.54:1",
+  "line 16 (S4): words that stand out too little from their ground (under 3:1): 'Q₁' 1.88:1, 'T₁' 1.88:1, 'T₂' 1.96:1, 'Q₂' 2.36:1",
+  "line 17 (S4): words that stand out too little from their ground (under 3:1): 'T₁' 1.85:1, 'Q₁' 1.99:1, 'Q₂' 2.26:1, 'T₂' 2.26:1",
+  "line 18 (S4): words that stand out too little from their ground (under 3:1): 'T₁' 1.83:1, 'T₂' 1.96:1, 'Q₁' 1.99:1, 'Q₂' 2.52:1",
+  "line 19 (S4): words that stand out too little from their ground (under 3:1): 'T₁' 1.93:1, 'Q₁' 1.97:1, 'P₂' 2.83:1",
+  "line 20 (S4): words that stand out too little from their ground (under 3:1): 'T₂' 1.91:1, 'Q₁' 1.94:1, 'T₁' 1.95:1, 'Q₂' 2.08:1",
+  "line 21 (S4): words that stand out too little from their ground (under 3:1): 'T₁' 1.85:1, 'Q₁' 1.88:1, 'P₁' 2.87:1",
+  "line 22 (S4): words that stand out too little from their ground (under 3:1): 'T₁' 1.83:1, 'Q₁' 2.29:1, 'Q₂' 2.43:1",
+  "line 23 (S4): words that stand out too little from their ground (under 3:1): 'T₁' 1.91:1, 'Q₁' 1.92:1, 'T₂' 2.07:1, 'Q₂' 2.52:1",
+  "line 24 (S5): words that stand out too little from their ground (under 3:1): 'T₁' 1.85:1",
+  "line 25 (S5): words that stand out too little from their ground (under 3:1): 'T₁' 1.93:1, 'v (4 s) = slope' 1.96:1",
+  "line 31 (S7): words that stand out too little from their ground (under 3:1): 'P₁' 2.88:1",
+  "on a phone held upright the line's thing is under 40' on 5 of 5 lines: line 4 32.9', line 19 34.7', line 21 34.7', line 23 35.9', line 34 39.0'"
+ ],
+ "film": "h2-2d",
+ "played": true,
+ "for_navin": {
+  "ready": false,
+  "unshown": 14,
+  "problems": 39
+ },
+ "made": {
+  "schema": "bie.claude-film-made/1",
+  "done": [
+   "plan",
+   "pictures",
+   "place",
+   "place again",
+   "review"
+  ],
+  "pictures": [
+   "car-red",
+   "dharti",
+   "graph-paas",
+   "graph",
+   "plate-sadak",
+   "raaste",
+   "sadak-graph",
+   "zameen"
+  ],
+  "ids": {
+   "car-red": "c238829ad8c036f591923c52304e90a8ed30b2c3",
+   "dharti": "6c9e3de485420d007c6a1ca38754991ad1d70711",
+   "graph-paas": "b764f4d99537a9513d245d4e02dd3c595c70ac34",
+   "graph": "fc75fe6292647fa9cb9f091dc87e590421f647ba",
+   "plate-sadak": "822e9669d1c26cc786f725a5f0823a3563f1afe9",
+   "raaste": "bb47dec0fe63c57f5e266f809dabd14bf6618b93",
+   "sadak-graph": "13ee207c96f5ee8ef542b388bd34f28cf95d6929",
+   "zameen": "d37eab1d17296b26e8c45e2a5034edd02e0529bd"
+  }
+ },
+ "usage": {
+  "input_tokens": 43724170,
+  "output_tokens": 246548
+ },
+ "minutes": 60.5
+}

@@ -1,0 +1,465 @@
+{
+ "schema": "bie.picture-card/1",
+ "id": "bb47dec0fe63c57f5e266f809dabd14bf6618b93",
+ "picture": "raaste",
+ "world": "Do raaste",
+ "size": [
+  1672,
+  941
+ ],
+ "prompt": "16:9 photoreal 3D render, like a museum diorama model, on a plain soft light-grey studio background, simple clear shapes, even studio light, everything sharp, seen from the front and a little above. A small model landscape of soft green grass on a low base. At the top middle (x 50, y 20) a small round pale-stone platform, the start. From it two smooth pale-stone footpaths fork downwards: the LEFT path curves down and to the left, ending at x 22 y 54; the RIGHT path curves down and to the right, ending at x 78 y 54. On the left path, just below the fork, at x 40 y 32, a small blank white card with a thin cyan border stands upright on a tiny wooden stand, facing the viewer, whole and clear, with only the path behind it and nothing in front of it. At the end of the left path a small upright white board on two legs (x 10 to 34, y 40 to 70) shows a simple graph: two black axes and one smooth blue curve rising ever more steeply. At the end of the right path a small upright white board on two legs (x 66 to 90, y 40 to 70) shows an empty table: a grid of thin black lines, seven columns and seven rows, every cell blank. The grass around is open and plain; nothing stands in front of the card, the paths or the boards. The bottom strip (y 82 to 100) is plain light-grey background. For placing BIE's own labels later, in code, never drawn here: Limit ka sawaal = the card (x 40 y 32); graph wala raasta = the left path (middle x 32 y 40); table wala raasta = the right path (middle x 66 y 38); Position-time graph = the left board (x 22 y 55); Table 2.1 = the right board (x 78 y 55). No people. No text, no letters, no numbers, no labels, no logos anywhere.",
+ "naksha": {
+  "people": [],
+  "clear": {
+   "big": [
+    {
+     "at": [
+      50.0,
+      61.1
+     ],
+     "box": [
+      32.8,
+      55.6,
+      67.2,
+      66.7
+     ],
+     "busy": 0.278
+    },
+    {
+     "at": [
+      73.4,
+      19.4
+     ],
+     "box": [
+      56.2,
+      13.9,
+      90.6,
+      25.0
+     ],
+     "busy": 0.295
+    },
+    {
+     "at": [
+      18.8,
+      22.2
+     ],
+     "box": [
+      1.6,
+      16.7,
+      35.9,
+      27.8
+     ],
+     "busy": 0.397
+    },
+    {
+     "at": [
+      79.7,
+      5.6
+     ],
+     "box": [
+      62.5,
+      0.0,
+      96.9,
+      11.1
+     ],
+     "busy": 0.425
+    }
+   ],
+   "label": [
+    {
+     "at": [
+      9.4,
+      6.9
+     ],
+     "box": [
+      1.6,
+      2.8,
+      17.2,
+      11.1
+     ],
+     "busy": 0.188
+    },
+    {
+     "at": [
+      90.6,
+      6.9
+     ],
+     "box": [
+      82.8,
+      2.8,
+      98.4,
+      11.1
+     ],
+     "busy": 0.192
+    },
+    {
+     "at": [
+      53.1,
+      6.9
+     ],
+     "box": [
+      45.3,
+      2.8,
+      60.9,
+      11.1
+     ],
+     "busy": 0.209
+    },
+    {
+     "at": [
+      26.6,
+      6.9
+     ],
+     "box": [
+      18.8,
+      2.8,
+      34.4,
+      11.1
+     ],
+     "busy": 0.229
+    }
+   ],
+   "mark": [
+    {
+     "at": [
+      49.2,
+      6.9
+     ],
+     "box": [
+      45.3,
+      2.8,
+      53.1,
+      11.1
+     ],
+     "busy": 0.115
+    },
+    {
+     "at": [
+      94.5,
+      6.9
+     ],
+     "box": [
+      90.6,
+      2.8,
+      98.4,
+      11.1
+     ],
+     "busy": 0.125
+    },
+    {
+     "at": [
+      5.5,
+      6.9
+     ],
+     "box": [
+      1.6,
+      2.8,
+      9.4,
+      11.1
+     ],
+     "busy": 0.13
+    },
+    {
+     "at": [
+      16.4,
+      43.1
+     ],
+     "box": [
+      12.5,
+      38.9,
+      20.3,
+      47.2
+     ],
+     "busy": 0.17
+    }
+   ]
+  },
+  "at": {
+   "Limit ka sawaal": [
+    40,
+    26
+   ],
+   "graph wala raasta": [
+    [
+     41,
+     33
+    ],
+    [
+     46,
+     25
+    ],
+    [
+     49,
+     18
+    ]
+   ],
+   "table wala raasta": [
+    [
+     51,
+     18
+    ],
+    [
+     57,
+     28
+    ],
+    [
+     66,
+     40
+    ],
+    [
+     74,
+     52
+    ]
+   ],
+   "Position-time graph": [
+    18,
+    45
+   ],
+   "Table 2.1": [
+    81,
+    45
+   ]
+  },
+  "parts": [
+   {
+    "id": "sawaal",
+    "name": "Limit ka sawaal",
+    "seen": "front",
+    "looks": "blank white card with a thin cyan border on a small wooden stand",
+    "box": [
+     35.5,
+     20.5,
+     44.5,
+     34
+    ],
+    "inside": [
+     [
+      40,
+      26
+     ],
+     [
+      38,
+      29
+     ],
+     [
+      42,
+      23
+     ],
+     [
+      40,
+      32.5
+     ]
+    ],
+    "outside": [
+     [
+      47,
+      24
+     ],
+     [
+      33,
+      27
+     ],
+     [
+      40,
+      38
+     ],
+     [
+      40,
+      17
+     ]
+    ]
+   }
+  ],
+  "type": "cutaway",
+  "areas": {
+   "Limit ka sawaal": {
+    "poly": [
+     [
+      43.6,
+      22.2
+     ],
+     [
+      43.6,
+      31.4
+     ],
+     [
+      43.4,
+      31.7
+     ],
+     [
+      36.6,
+      31.7
+     ],
+     [
+      36.4,
+      31.4
+     ],
+     [
+      36.4,
+      22.2
+     ]
+    ],
+    "box": [
+     36.4,
+     22.2,
+     43.6,
+     31.7
+    ],
+    "share": 0.7,
+    "by": "grow"
+   },
+   "Position-time graph": {
+    "poly": [
+     [
+      26.1,
+      33.9
+     ],
+     [
+      28.1,
+      48.3
+     ],
+     [
+      26.2,
+      57.2
+     ],
+     [
+      10.3,
+      56.4
+     ],
+     [
+      10.3,
+      33.9
+     ]
+    ],
+    "box": [
+     10.3,
+     33.9,
+     28.1,
+     57.2
+    ],
+    "share": 3.3,
+    "by": "grow"
+   },
+   "Table 2.1": {
+    "poly": [
+     [
+      44.2,
+      26.7
+     ],
+     [
+      44.2,
+      31.7
+     ],
+     [
+      45.2,
+      32.5
+     ],
+     [
+      50.3,
+      22.8
+     ],
+     [
+      54.1,
+      31.1
+     ],
+     [
+      62.3,
+      39.2
+     ],
+     [
+      66.4,
+      45.6
+     ],
+     [
+      69.2,
+      56.4
+     ],
+     [
+      73.4,
+      63.6
+     ],
+     [
+      73.6,
+      57.8
+     ],
+     [
+      75.2,
+      56.9
+     ],
+     [
+      76.2,
+      66.7
+     ],
+     [
+      87.5,
+      66.7
+     ],
+     [
+      78.3,
+      58.1
+     ],
+     [
+      79.2,
+      56.7
+     ],
+     [
+      89.8,
+      56.4
+     ],
+     [
+      90.2,
+      34.2
+     ],
+     [
+      74.4,
+      35.6
+     ],
+     [
+      73.6,
+      33.9
+     ],
+     [
+      73.0,
+      47.2
+     ],
+     [
+      68.6,
+      39.2
+     ],
+     [
+      55.6,
+      27.2
+     ],
+     [
+      52.2,
+      18.1
+     ],
+     [
+      48.1,
+      18.1
+     ]
+    ],
+    "box": [
+     44.2,
+     18.1,
+     90.2,
+     66.7
+    ],
+    "share": 5.7,
+    "by": "grow"
+   }
+  },
+  "areas_v": 5
+ },
+ "source": {
+  "faces": "aankh",
+  "clear": "aankh",
+  "at": "ai-place",
+  "parts": "ai-place",
+  "type": "ai-place",
+  "areas": "aankh"
+ },
+ "used_in": [],
+ "verdicts": [],
+ "file": "pictures/raaste.jpg"
+}
