@@ -170,7 +170,8 @@ class TheBridge(unittest.TestCase):
         plan["dekha_se"] = {}
         form = manch.apply(film, {"scenes": [bridge], "dekha_se": {}})["shots"][0]["visual"]["manch"]
         first = bridge["lines"][0]
-        self.assertEqual([a["t"] for a in form["anchors"]], [0.0, 20.0, 30.0, 50.0])
+        # the train comes into the bridge's look first (its front at the look's near edge, -90 m, 4.5 s before 0)
+        self.assertEqual([a["t"] for a in form["anchors"]], [-4.5, 0.0, 20.0, 30.0, 50.0])
         self.assertEqual(form["cams"][0]["w"], 580)                                    # the whole bridge and its ends
         ends = {text[first + c["line"]][:12]: c["c"] for c in form["cams"] if c["w"] == 160}
         self.assertEqual(ends["Engine pul p"], 0.0)                                     # gets on: the near end
@@ -600,6 +601,36 @@ class TaughtByPh18e(unittest.TestCase):
         with mock.patch.object(gati, "sab", lambda: ["w"]), mock.patch.object(gati, "lao", lambda name: model):
             plan = manch.plan(question, script, "Physics")
             self.assertEqual(plan["scenes"][0]["moments"], [[1, "3600.0"], [2, "3610.0"]])
+
+    def test_a_line_that_takes_the_train_as_a_point_draws_a_dot_and_the_bridge_starts_with_it_coming(self):
+        from unittest import mock
+        from bie.brain import manch
+        from bie.brain.saancha import gati
+        model = {"schema": "bie.gati/1", "id": "p", "naam": "p", "heading": ["2.1"], "ikai": {"x": "m", "t": "s"},
+                 "cheezein": {"pultrain": {"naam": "600 metre lambi train", "chhota": "train", "lambai": "600"}},
+                 "gati": {"pultrain": [{"t": [-30, 90], "x0": "-600", "v0": "20", "a": "0"}]},
+                 "likha": [{"kya": "Engine pul par chadhta hai, tab ghadi 0 second par hai", "kitna": "0", "ikai": "s",
+                            "kahan": "2.1-k8 line 3", "nikalo": {"kab": "pultrain", "x": 0}}],
+                 "drishya": [{"naam": "Pul", "cheez": ["pultrain"], "jagah": "pul", "kahan": ["2.1-k8 lines 1-4"],
+                              "t_par": {"kahan": "2.1-k8 line 3", "t": "0"}, "sthir": [{"naam": "pul", "x": ["0", "400"]}]}]}
+        self.assertEqual(gati.jaanch(model), [])
+        says = ["Ek train 600 metre lambi hai.", "Train ko bindu maano, toh 20 second.", "Engine pul par chadhta hai, tab ghadi 0 second par hai.",
+                "Isliye is sawaal mein woh bindu nahi hai."]
+        script = {"parts": [{"points": [{"id": "2.1-k8", "says": says}]}]}
+        question = {"heading": {"section": "2.1"}, "course": "Physics", "teacher_lines": [{"roman": x, "point": "2.1-k8"} for x in says]}
+        with mock.patch.object(gati, "sab", lambda: ["p"]), mock.patch.object(gati, "lao", lambda name: model):
+            plan = manch.plan(question, script, "Physics")
+            plan["dekha_se"] = {}
+            film = {"shots": [{"id": "S1", "place": manch.WORLD + "Pul", "visual": {"type": "photo"},
+                               "sentences": [{"roman": x} for x in says]}]}
+            shot = manch.apply(film, plan)["shots"][0]
+        form = shot["visual"]["manch"]
+        self.assertEqual(form["dot"], [1])                                       # "bindu nahi" brings the body back
+        self.assertIn("bindu", shot["sentences"][1]["stage_texts"])
+        first = form["anchors"][0]
+        self.assertEqual(first["line"], 0)                                       # the train comes into the bridge's look
+        edge = form["cams"][0]["c"] - form["cams"][0]["w"] / 2
+        self.assertLess(abs(float(gati.x(model, "pultrain", first["t"])) - edge), 1.0)
 
     def test_only_a_sum_in_brackets_is_a_cards_working(self):
         from bie.brain import manch
