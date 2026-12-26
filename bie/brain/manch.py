@@ -719,6 +719,44 @@ def reread(the_plan: dict, chhaya: dict) -> dict:
     return out
 
 
+def elsewhere(scene: dict, rows: list) -> set:
+    """The scene's lines whose picture is not its motion, left in their own world (job ph18c, 2.1c: L28's three boxes and
+    L30's school in the 'Station se chali gaadi' scene left the stage with only cards): a line seen from another world
+    than most of the scene's lines, whose things name none of the scene's movers and nothing the manch draws (its track,
+    field, station, road, bridge, marks, clock, number line, arrows, its fixed things)."""
+    from collections import Counter
+    from .saancha import gati
+    try:
+        model = gati.lao(scene["model"])
+    except Exception:
+        return set()
+    things = model.get("cheezein") or {}
+    def words(text: str) -> set:
+        return set(re.findall(r"[a-z]{3,}", text.lower()))
+    shown = words(" ".join(str((things.get(k) or {}).get("chhota") or "") + " " + k for k in scene.get("cheez") or []))
+    if any(re.search(r"(?i)train|gaadi", str((things.get(k) or {}).get("naam") or "")) for k in scene.get("cheez") or []):
+        shown |= {"train", "gaadi", "rail", "engine", "coach"}                   # never "dabba": a box too
+    shown |= {"patri", "khet", "station", "platform", "sadak", "pul", "nishaan", "ghadi", "number", "teer", "imarat"}
+    shown |= words(" ".join(str(s.get("naam") or "") for s in scene.get("sthir") or []))
+    here = [i for i in scene["lines"] if i < len(rows)]
+    main = Counter(str(rows[i].get("duniya") or "") for i in here).most_common(1)
+    main = main[0][0] if main else ""
+    apart = {i for i in here if str(rows[i].get("duniya") or "") != main and rows[i].get("cheezein")
+             and not words(" ".join(str(x) for x in rows[i].get("cheezein") or [])) & shown}
+    # a line of the same other world next to one that left goes with it, so that world is one shot, not three (2.1c's
+    # L29, the boxes and the clock, between L28's boxes and L30's school)
+    grew = True
+    while grew:
+        grew = False
+        for i in here:
+            world = str(rows[i].get("duniya") or "")
+            if i not in apart and world != main and any(j in apart and str(rows[j].get("duniya") or "") == world
+                                                        for j in (i - 1, i + 1)):
+                apart.add(i)
+                grew = True
+    return apart
+
+
 def on_stage(chhaya: dict, the_plan: dict) -> dict:
     """The chhaya with each scene's lines moved to that scene's own world (``WORLD`` + its name), so code's shots follow
     the scenes; each line's own world is kept as ``dekha_se`` (where it is seen from: a window rides the train, a field
@@ -729,7 +767,12 @@ def on_stage(chhaya: dict, the_plan: dict) -> dict:
     seen = the_plan.setdefault("dekha_se", {})          # kept in the plan too: apply reads it after code wrote the shots
     for scene in the_plan.get("scenes") or []:
         world = WORLD + scene["naam"]
+        apart = elsewhere(scene, rows)
+        if apart:
+            the_plan.setdefault("apart", {}).update({str(i): str(rows[i].get("duniya") or "") for i in apart})
         for i in scene["lines"]:
+            if i in apart:                                 # shown in its own world: the manch has nothing of it to show
+                continue
             if i < len(rows):
                 seen[str(i)] = rows[i]["dekha_se"] = str(rows[i].get("duniya") or "")
                 read_line(the_plan, i, rows[i])

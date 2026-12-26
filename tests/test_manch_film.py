@@ -530,6 +530,24 @@ class TaughtByPh18c(unittest.TestCase):
         anchored = self.scene(True)
         self.assertEqual(anchored["hold"], 3.0)
 
+    def test_a_line_of_boxes_or_a_school_stays_in_its_own_world(self):
+        from unittest import mock
+        from bie.brain import manch
+        from bie.brain.saancha import gati
+        model = {"cheezein": {"gaadi": {"naam": "Station par ruki gaadi jo chal padti hai", "chhota": "gaadi"}}}
+        rows = [{"duniya": "Chal padti gaadi", "cheezein": ["Train", "Ghadi"]},
+                {"duniya": "Chal padti gaadi", "cheezein": ["Velocity ki pankti", "Position ki pankti"]},
+                {"duniya": "Teen dabbe", "cheezein": ["Position ka dabba", "Velocity ka dabba"]},
+                {"duniya": "Teen dabbe", "cheezein": ["Acceleration ka dabba", "Ghadi"]},
+                {"duniya": "School", "cheezein": ["School uniform", "Acceleration ka dabba"]},
+                {"duniya": "Kisaan ka khet", "cheezein": ["Kisaan", "Khet", "Patri"]}]
+        scene = {"naam": "Chali gaadi", "model": "s", "cheez": ["gaadi"], "lines": list(range(6))}
+        with mock.patch.object(gati, "lao", lambda name: model):
+            self.assertEqual(manch.elsewhere(scene, rows), {2, 3, 4})       # the field and its track stay on the stage
+            plan = {"scenes": [scene]}
+            out = manch.on_stage({"lines": rows, "duniya": []}, plan)
+        self.assertEqual([r["duniya"].startswith(manch.WORLD) for r in out["lines"]], [True, True, False, False, False, True])
+
 class TaughtByPh18d(unittest.TestCase):
     """Job ph18d (2.1d): the planner's fixes reach the manch's written rules."""
 
