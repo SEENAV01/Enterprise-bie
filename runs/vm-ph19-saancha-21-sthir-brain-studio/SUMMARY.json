@@ -1,0 +1,69 @@
+{
+ "schema": "bie.studio-run/1",
+ "section": "studio",
+ "stage": "saancha",
+ "status": "ok",
+ "maker": "claude (Claude Code on Navin's Claude plan): BIE's writer writing a heading's shared model",
+ "model": "opus, effort xhigh",
+ "cost": {
+  "total_inr": 0.0
+ },
+ "error": null,
+ "steps": [
+  {
+   "round": 0,
+   "turns": 3,
+   "usage": {
+    "input_tokens": 339950,
+    "output_tokens": 104172
+   },
+   "problems": 0,
+   "minutes": 15.7
+  }
+ ],
+ "film": "h2-1",
+ "heading": "2.1",
+ "held": [
+  "bie/brain/saancha/gati_namune/keph102_2_1.json"
+ ],
+ "kind": "gati",
+ "cheezein": 15,
+ "likha": 40,
+ "kitab": 0,
+ "mel": {
+  "keph102_2_1": {
+   "facts": [
+    51,
+    69
+   ],
+   "kam": [
+    "Uncle ki seat se dekho toh aap ghante bhar (3600 second) se hile tak nahi: uncle ke hisaab se aapki velocity 0",
+    "Earth Sun ke chaaron taraf ek chakkar (lagbhag 94 crore km ka raasta) ek saal mein poora karti hai: ek saal = 365.25 din = 31,557,600 second",
+    "Position ka udaharan, Delhi station se 200 km aage (200000 metre): aapki train ka engine 2 ghante (7200 second) baad yahan hai",
+    "Ghante bhar baad bhi aap uncle se utni hi door: uncle ke hisaab se aapki velocity 0",
+    "Andaaze ka sawaal itne samay ki doori poochhta hai: 3 second",
+    "Velocity har second barabar 1 metre per second ghatti hai: acceleration -1 m/s², yeh bhi uniform acceleration",
+    "Train lagbhag 600 metre lambi: jab engine Delhi (x = 0) par hai, aakhri dibba 600 metre peeche hai",
+    "Delhi se Mumbai ka rail raasta lagbhag 1400 km: poore safar (14 ghante) mein aapki train ki doori",
+    "Poore din ke safar mein train lagbhag 1400 km chalti hai (model mein 14 ghante, 100 km per ghanta)",
+    "100 km per ghanta wali train (250/9 m/s)",
+    "Train 600 metre lambi: ghadi 0 par engine pul ke shuru (x = 0) par, aakhri dibba 600 metre peeche",
+    "Phir train ki apni lambai ke 600 metre (20 se 50 second)",
+    "Train ki lambai 600 metre: ghadi 0 par aakhri dibba engine se 600 metre peeche; yeh chali hui 1000 metre doori ke aadhe se zyada hai",
+    "Earth ka diameter lagbhag 12,700 km (asal 12,742 km): raaste par aage ka sira 0 par ho, toh pichhla sira itna peeche",
+    "Ek saal (31,557,600 second) mein Earth Sun ke chaaron taraf lagbhag 94 crore km chalti hai",
+    "Uncle ki seat ke hisaab se aap ruke hue ho: velocity 0",
+    "Khet mein khada kisaan bhi Sun ke hisaab se Earth ke saath lagbhag 30 km har second se bhaag raha hai (Earth ki ausat chaal 29.78 km/s; Earth ke ghoomne ka chhota hissa, 0.4 km/s tak, model mein nahi)",
+    "Book: Earth Sun ke chaaron taraf ek saal mein ek chakkar lagati hai (revolves round the sun once in a year); ek chakkar lagbhag 94 crore km, ek saal = 365.25 din = 31,557,600 second"
+   ],
+   "naye": 1
+  }
+ },
+ "problems": [],
+ "rounds": 1,
+ "usage": {
+  "input_tokens": 339950,
+  "output_tokens": 104172
+ },
+ "minutes": 15.8
+}
