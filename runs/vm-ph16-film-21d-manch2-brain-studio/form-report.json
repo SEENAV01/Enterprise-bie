@@ -1,0 +1,42 @@
+{
+ "gaps": [
+  "line 17: naapna, but the map gives no two levels to measure between",
+  "line 22: the map of 'Saath chalti gaadiyan' has no place 'door'"
+ ],
+ "shots": 8,
+ "lines": 25,
+ "jagah": [],
+ "manch": [
+  "S1",
+  "S2"
+ ],
+ "raftaar": {
+  "drishya_second": 20.2,
+  "sabse_lamba": 53.0
+ },
+ "missing_voices": 0,
+ "checks": {
+  "problems": [
+   "S3: an aside is an everyday picture, a photo of the analogy's own thing"
+  ],
+  "pictures": [
+   "shot S1: no picture in pictures.json",
+   "shot S2: no picture in pictures.json"
+  ]
+ },
+ "fixes": [
+  "line 10 dekhna: 'peeli train ab daayein se, ulti disha se aati dikhe; uske upar \"−80\" aur \"?\"; sawaal chaal se' -> 'peeli train ab daayein se, ulti disha se aati dikhe; uske upar \"?\"; sawaal chaal se'",
+  "line 11 dekhna: 'sutra \"−80 − 100 = ?\" mein jawab ki khaali jagah chamke; chhoti ghadi chale' -> 'sutra \"aapse dekhne par velocity = ?\" mein jawab ki khaali jagah chamke; chhoti ghadi chale'",
+  "line 21 raasta: 'patri (baayein) → patri (daayein); dibbe ke andar gend aage' -> 'Gend → dibbe ke andar gend aage'",
+  "line 23 raasta: 'dono lane par peeche → aage; daayan lane → baayan lane ki or (zara sa)' -> 'daayan lane → baayan lane ki or (zara sa)'"
+ ],
+ "sawaal": {
+  "asked": 19,
+  "passed": 17,
+  "failed": [
+   "L11: 'aapse dekhne par velocity = ?' is on the screen — 'aapse dekhne par velocity = ?' not shown",
+   "L17: Khidki lights as a whole — Khidki not lit"
+  ],
+  "unchecked": 34
+ }
+}

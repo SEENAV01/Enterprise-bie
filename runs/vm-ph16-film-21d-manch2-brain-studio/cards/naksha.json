@@ -1,0 +1,334 @@
+{
+ "schema": "bie.picture-card/1",
+ "id": "53c2d18290d5353938bc82d3725fbeb09e26cab5",
+ "picture": "naksha",
+ "world": "Chapter ka naksha",
+ "size": [
+  1672,
+  941
+ ],
+ "prompt": "16:9 real photograph taken from straight above a plain light wooden study desk in soft even daylight, everything sharp. Across the middle of the desk three plain white cards lie flat in a row from left to right, the same size, evenly spaced with clear gaps of bare desk between them: card one at x 8 to 30, card two at x 39 to 61, card three at x 70 to 92, all from y 18 to y 58. The top third of each card (y 19 to 32) is blank white. Below it, on each card, one simple neat black ink sketch: card one, a straight railway track running across the card with a small train on it; card two, a ball's curved arc rising and falling over flat ground; card three, a hand pushing a small box along the floor from its left side (the hand at x 72 to 79, the box at x 80 to 88, both at y 38 to 52). Below the cards, at the lower left of the desk (x 12 to 32, y 63 to 80), a small printed photograph lies flat: two cars driving side by side on a road, seen from above. The rest of the desk is bare and plain, above all its bottom (y 82 to 100) and the gaps between the cards. No pens, no books, no other objects. No text, no letters, no numbers, no logos anywhere, not on the cards either, no arrows, no captions, no watermark.",
+ "naksha": {
+  "people": [],
+  "clear": {
+   "big": [
+    {
+     "at": [
+      56.2,
+      66.7
+     ],
+     "box": [
+      39.1,
+      61.1,
+      73.4,
+      72.2
+     ],
+     "busy": 0.167
+    },
+    {
+     "at": [
+      50.0,
+      11.1
+     ],
+     "box": [
+      32.8,
+      5.6,
+      67.2,
+      16.7
+     ],
+     "busy": 0.186
+    },
+    {
+     "at": [
+      25.0,
+      33.3
+     ],
+     "box": [
+      7.8,
+      27.8,
+      42.2,
+      38.9
+     ],
+     "busy": 0.263
+    },
+    {
+     "at": [
+      75.0,
+      27.8
+     ],
+     "box": [
+      57.8,
+      22.2,
+      92.2,
+      33.3
+     ],
+     "busy": 0.273
+    }
+   ],
+   "label": [
+    {
+     "at": [
+      84.4,
+      26.4
+     ],
+     "box": [
+      76.6,
+      22.2,
+      92.2,
+      30.6
+     ],
+     "busy": 0.023
+    },
+    {
+     "at": [
+      15.6,
+      26.4
+     ],
+     "box": [
+      7.8,
+      22.2,
+      23.4,
+      30.6
+     ],
+     "busy": 0.027
+    },
+    {
+     "at": [
+      53.1,
+      26.4
+     ],
+     "box": [
+      45.3,
+      22.2,
+      60.9,
+      30.6
+     ],
+     "busy": 0.039
+    },
+    {
+     "at": [
+      53.1,
+      70.8
+     ],
+     "box": [
+      45.3,
+      66.7,
+      60.9,
+      75.0
+     ],
+     "busy": 0.149
+    }
+   ],
+   "mark": [
+    {
+     "at": [
+      88.3,
+      26.4
+     ],
+     "box": [
+      84.4,
+      22.2,
+      92.2,
+      30.6
+     ],
+     "busy": 0.022
+    },
+    {
+     "at": [
+      80.5,
+      26.4
+     ],
+     "box": [
+      76.6,
+      22.2,
+      84.4,
+      30.6
+     ],
+     "busy": 0.023
+    },
+    {
+     "at": [
+      11.7,
+      26.4
+     ],
+     "box": [
+      7.8,
+      22.2,
+      15.6,
+      30.6
+     ],
+     "busy": 0.025
+    },
+    {
+     "at": [
+      44.5,
+      26.4
+     ],
+     "box": [
+      40.6,
+      22.2,
+      48.4,
+      30.6
+     ],
+     "busy": 0.025
+    }
+   ]
+  },
+  "at": {
+   "Chapter ke nishaan": [
+    50,
+    24
+   ],
+   "Chapter 4: force": [
+    81,
+    24
+   ],
+   "Force ka teer": [
+    84,
+    44
+   ],
+   "Saath chalti gaadiyan": [
+    18,
+    75
+   ]
+  },
+  "type": "photo",
+  "areas": {
+   "Chapter ke nishaan": {
+    "poly": [
+     [
+      63.7,
+      17.5
+     ],
+     [
+      63.9,
+      55.6
+     ],
+     [
+      36.2,
+      55.6
+     ],
+     [
+      36.4,
+      17.5
+     ]
+    ],
+    "box": [
+     36.2,
+     17.5,
+     63.9,
+     55.6
+    ],
+    "share": 10.2,
+    "by": "grow"
+   },
+   "Chapter 4: force": {
+    "poly": [
+     [
+      95.0,
+      17.2
+     ],
+     [
+      95.3,
+      55.8
+     ],
+     [
+      67.5,
+      55.6
+     ],
+     [
+      67.7,
+      17.2
+     ]
+    ],
+    "box": [
+     67.5,
+     17.2,
+     95.3,
+     55.8
+    ],
+    "share": 9.1,
+    "by": "grow"
+   },
+   "Force ka teer": {
+    "poly": [
+     [
+      88.0,
+      39.4
+     ],
+     [
+      88.0,
+      49.7
+     ],
+     [
+      80.9,
+      49.7
+     ],
+     [
+      80.8,
+      49.4
+     ],
+     [
+      80.8,
+      39.7
+     ],
+     [
+      80.9,
+      39.4
+     ]
+    ],
+    "box": [
+     80.8,
+     39.4,
+     88.0,
+     49.7
+    ],
+    "share": 0.8,
+    "by": "grow"
+   },
+   "Saath chalti gaadiyan": {
+    "poly": [
+     [
+      29.2,
+      63.1
+     ],
+     [
+      29.5,
+      64.4
+     ],
+     [
+      29.4,
+      90.0
+     ],
+     [
+      8.1,
+      89.7
+     ],
+     [
+      8.1,
+      63.1
+     ]
+    ],
+    "box": [
+     8.1,
+     63.1,
+     29.5,
+     90.0
+    ],
+    "share": 5.4,
+    "by": "sam"
+   }
+  },
+  "areas_v": 5
+ },
+ "source": {
+  "faces": "aankh",
+  "clear": "aankh",
+  "at": "ai-place",
+  "type": "ai-place",
+  "areas": "aankh"
+ },
+ "used_in": [],
+ "verdicts": [],
+ "file": "pictures/naksha.jpg"
+}

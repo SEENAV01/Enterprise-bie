@@ -1,0 +1,445 @@
+{
+ "schema": "bie.world-map/1",
+ "worlds": {
+  "Station par do trainein": {
+   "picture": "station",
+   "type": "cutaway",
+   "at": {
+    "Platform": [
+     25,
+     16
+    ],
+    "apni train chal padi?": [
+     68,
+     15
+    ],
+    "Train": [
+     28,
+     33
+    ],
+    "Khidki": [
+     62,
+     42
+    ],
+    "Baccha (aap)": [
+     53.5,
+     40.5
+    ],
+    "sirf yahi dikhta": [
+     58,
+     64
+    ],
+    "khidki ka frame mein bagal wali train aage": [
+     62,
+     72.2
+    ],
+    "peeche": [
+     40,
+     72.2
+    ],
+    "Doosri train": [
+     88,
+     62
+    ],
+    "Naap ki lakeer": [
+     52,
+     54
+    ]
+   },
+   "people": [
+    {
+     "face": [
+      53.5,
+      40.5
+     ],
+     "mouth": [
+      53.5,
+      43
+     ],
+     "voice": "man"
+    }
+   ],
+   "clear": [
+    [
+     20,
+     16
+    ],
+    [
+     82,
+     16
+    ]
+   ],
+   "parts": [
+    {
+     "id": "doosri-train",
+     "name": "Doosri train",
+     "seen": "side",
+     "looks": "the yellow suburban train with a maroon band on the near track, its whole long side from the roof to the wheels, across the whole picture",
+     "box": [
+      0,
+      50.5,
+      100,
+      94
+     ],
+     "inside": [
+      [
+       12,
+       66
+      ],
+      [
+       35,
+       76
+      ],
+      [
+       60,
+       80
+      ],
+      [
+       88,
+       66
+      ],
+      [
+       50,
+       54
+      ],
+      [
+       76,
+       70
+      ]
+     ],
+     "outside": [
+      [
+       50,
+       40
+      ],
+      [
+       30,
+       44
+      ],
+      [
+       80,
+       44
+      ],
+      [
+       50,
+       97
+      ],
+      [
+       20,
+       97
+      ]
+     ]
+    }
+   ]
+  },
+  "Kisaan ka khet": {
+   "picture": "khet",
+   "type": "cutaway",
+   "at": {
+    "Kisaan": [
+     12,
+     72
+    ],
+    "Train": [
+     17,
+     46
+    ],
+    "Gend": [
+     47.7,
+     58
+    ],
+    "dibbe ke andar gend aage": [
+     66,
+     58
+    ],
+    "patri (baayein)": [
+     24,
+     62.5
+    ],
+    "patri (daayein)": [
+     85,
+     62.5
+    ],
+    "Velocity ka teer": [
+     52,
+     26
+    ]
+   },
+   "clear": [
+    [
+     25,
+     15
+    ],
+    [
+     75,
+     15
+    ]
+   ],
+   "parts": [
+    {
+     "id": "gend-khet",
+     "name": "Gend",
+     "seen": "front",
+     "looks": "the small white tennis ball on the floor of the cut-open coach",
+     "box": [
+      46.8,
+      56.9,
+      48.6,
+      59.1
+     ],
+     "inside": [
+      [
+       47.7,
+       58
+      ]
+     ],
+     "outside": [
+      [
+       45.6,
+       58.4
+      ],
+      [
+       49.8,
+       58.2
+      ],
+      [
+       47.7,
+       55.6
+      ],
+      [
+       47.7,
+       60.2
+      ]
+     ]
+    }
+   ]
+  },
+  "Train ke andar": {
+   "picture": "dibba",
+   "type": "cutaway",
+   "at": {
+    "Baccha (aap)": [
+     23.5,
+     37
+    ],
+    "bacche ki seat": [
+     12,
+     55
+    ],
+    "Gend": [
+     35.6,
+     78
+    ],
+    "dibbe ka aagla sira": [
+     81,
+     78
+    ],
+    "Velocity ka teer": [
+     46,
+     73
+    ]
+   },
+   "clear": [
+    [
+     55,
+     60
+    ],
+    [
+     60,
+     15
+    ]
+   ],
+   "parts": [
+    {
+     "id": "gend",
+     "name": "Gend",
+     "seen": "front",
+     "looks": "the white tennis ball on the coach floor in front of the boy's feet",
+     "box": [
+      34,
+      75.5,
+      37.3,
+      80.5
+     ],
+     "inside": [
+      [
+       35.6,
+       78
+      ]
+     ],
+     "outside": [
+      [
+       32.6,
+       79.5
+      ],
+      [
+       38.6,
+       78
+      ],
+      [
+       35.6,
+       74
+      ],
+      [
+       29,
+       79
+      ]
+     ]
+    }
+   ],
+   "from": {
+    "world": "Kisaan ka khet",
+    "at": [
+     44,
+     52
+    ]
+   }
+  },
+  "Saath chalti gaadiyan": {
+   "picture": "sadak",
+   "type": "photo",
+   "at": {
+    "Do gaadiyan": [
+     28.2,
+     60
+    ],
+    "dono lane par peeche": [
+     9,
+     50.5
+    ],
+    "daayan lane": [
+     12,
+     60
+    ],
+    "paas": [
+     58,
+     60
+    ],
+    "baayan lane ki or (zara sa)": [
+     58,
+     53.4
+    ],
+    "aage": [
+     88,
+     50.5
+    ],
+    "Velocity ka teer": [
+     76,
+     41.5
+    ],
+    "Vajan ka nishaan": [
+     58,
+     27
+    ],
+    "zyada": [
+     72,
+     18
+    ],
+    "zyada wali taraf": [
+     88,
+     18
+    ],
+    "kam": [
+     72,
+     79
+    ],
+    "kam wali taraf": [
+     88,
+     79
+    ]
+   },
+   "clear": [
+    [
+     24,
+     16
+    ],
+    [
+     44,
+     79
+    ]
+   ],
+   "parts": [
+    {
+     "id": "gaadi-dhoosar",
+     "name": "Do gaadiyan",
+     "seen": "",
+     "looks": "the grey hatchback in the lower lane, seen from straight above, with its short shadow",
+     "box": [
+      21.5,
+      54.5,
+      35,
+      67.5
+     ],
+     "inside": [
+      [
+       28,
+       58
+      ],
+      [
+       31,
+       61
+      ],
+      [
+       25,
+       60
+      ],
+      [
+       25,
+       65.5
+      ]
+     ],
+     "outside": [
+      [
+       18,
+       60
+      ],
+      [
+       40,
+       60
+      ],
+      [
+       28,
+       52
+      ],
+      [
+       28,
+       69.5
+      ]
+     ]
+    }
+   ]
+  },
+  "Chapter ka naksha": {
+   "picture": "naksha",
+   "type": "photo",
+   "at": {
+    "Chapter ke nishaan": [
+     50,
+     24
+    ],
+    "Chapter 4: force": [
+     81,
+     24
+    ],
+    "Force ka teer": [
+     84,
+     44
+    ],
+    "Saath chalti gaadiyan": [
+     18,
+     75
+    ]
+   },
+   "clear": [
+    [
+     45,
+     72
+    ],
+    [
+     70,
+     70
+    ]
+   ]
+  }
+ }
+}
