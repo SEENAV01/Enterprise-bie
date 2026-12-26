@@ -1,0 +1,13 @@
+{
+ "job": "bie.vm-job/1",
+ "id": "ph15-saancha-21",
+ "section": "studio",
+ "stage": "saancha",
+ "maker": "claude",
+ "from_run": "https://raw.githubusercontent.com/SEENAV01/Enterprise-bie/blindtest-results/runs/vm-ph3f-motion-21-fresh-fix-brain-studio",
+ "course": "NEET / JEE + Class 11 Physics (NCERT), Chapter 2: Motion in a Straight Line",
+ "language": "Hinglish",
+ "max_inr": 1,
+ "videos": "h2-1",
+ "note": "Register step 2.9 for Physics: BIE's writer writes heading 2.1's motion model itself (gati, PR #577) with its scenes (drishya), short names and shown-only motions (PR #586), from the book and the passed script (job ph3f); BIE's code checks it; the repository's model (Claude's, scenes added by hand in PR #585) is refused to the writer and compared after. Claude plan, no API key, Rs 0."
+}
