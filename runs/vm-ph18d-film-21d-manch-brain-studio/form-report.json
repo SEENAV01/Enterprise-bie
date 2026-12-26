@@ -1,0 +1,44 @@
+{
+ "gaps": [],
+ "shots": 8,
+ "lines": 25,
+ "jagah": [],
+ "manch": [
+  "S1",
+  "S2",
+  "S3"
+ ],
+ "raftaar": {
+  "drishya_second": 20.2,
+  "sabse_lamba": 53.0
+ },
+ "missing_voices": 0,
+ "checks": {
+  "problems": [
+   "S8: the photo asks for a 'toy'; a photo shows the real thing where it is, at its real size (a real dam and its turbine, not a model of them)"
+  ],
+  "pictures": [
+   "shot S1: no picture in pictures.json",
+   "shot S2: no picture in pictures.json",
+   "shot S3: no picture in pictures.json"
+  ]
+ },
+ "fixes": [
+  "line 10 dekhna: 'peeli train ab daayein se, ulti disha se aati dikhe; uske upar \"−80\" aur \"?\"; sawaal chaal se' -> 'peeli train ab daayein se, ulti disha se aati dikhe; uske upar bas \"?\"; sawaal chaal se'",
+  "line 11 dekhna: 'sutra \"−80 − 100 = ?\" mein jawab ki khaali jagah chamke; chhoti ghadi chale' -> 'peeli train ke upar bada \"?\" chamke, jawab ki khaali jagah; chhoti ghadi chale'",
+  "line 16 dekhna: 'khidki ke frame mein sirf bagal wali train dikhe aur sarakne lage; baccha halka jhatka mehsoos kare, soch ka bulbula \"apni train chal padi?\"' -> 'khidki ke frame mein sirf bagal wali train dikhe aur sarakne lage; baccha chaunk kar khidki se dekhe, koi jhatka nahi; soch ka bulbula \"apni train chal padi?\"'",
+  "line 20 cheezein: ['Gend', 'Baccha (aap)', 'Velocity ka teer'] -> ['Gend', 'Velocity ka teer']",
+  "line 22 raasta: 'door → paas' -> 'dono lane par peeche → paas'",
+  "line 23 raasta: 'dono lane par peeche → aage; daayan lane → baayan lane ki or (zara sa)' -> 'daayan lane → baayan lane ki or (zara sa)'",
+  "line 24 dekhna: 'gaadiyon par vajan ka nishaan \"kg\" chamke; hara teer kitni jaldi chhota hua, us par chamak; dono se teer \"takkar ka zor\" ki or' -> 'gaadiyon par mass ka nishaan \"kg\" chamke; hara teer kitni jaldi chhota hua, us par chamak; dono se teer \"takkar ka zor\" ki or'"
+ ],
+ "sawaal": {
+  "asked": 16,
+  "passed": 14,
+  "failed": [
+   "L16: 'apni train chal padi?' is on the screen — 'apni train chal padi?' not shown",
+   "L17: 'sirf yahi dikhta' is on the screen — 'sirf yahi dikhta' not shown"
+  ],
+  "unchecked": 37
+ }
+}

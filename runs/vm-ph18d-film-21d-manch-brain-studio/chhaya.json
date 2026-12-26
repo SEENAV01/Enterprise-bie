@@ -1,0 +1,760 @@
+{
+ "schema": "bie.line-tags/1",
+ "film": "h2-1d",
+ "heading": "2.1",
+ "duniya": [
+  {
+   "naam": "Train ke andar",
+   "scale": "roz",
+   "jagahen": [
+    "bacche ki seat",
+    "uncle ki seat",
+    "khidki",
+    "dibbe ka farsh",
+    "dibbe ka aagla sira"
+   ],
+   "cheezon_ki_jagah": "Dibba andar se, bagal se: baayein khidki ke paas seat par baccha, daayein saamne ki seat par uncle; peeche khidki, jisme bahar khet aur door kisaan dikh sake.",
+   "misaal_ka_mel": "",
+   "peeche_chalti": "khidki ke bahar khet, khambe aur ped peeche ki or bhaagte rahein: train chal rahi hai"
+  },
+  {
+   "naam": "Kisaan ka khet",
+   "scale": "roz",
+   "jagahen": [
+    "khet",
+    "khet ke saamne ka nishaan",
+    "patri (baayein)",
+    "patri (daayein)",
+    "dibbe ke andar (kata hua)"
+   ],
+   "cheezon_ki_jagah": "Aage khet mein kisaan khada; peeche patri baayein se daayein; patri ke kinare khet ke saamne nishaan ka jhanda; guzarti train ka ek dibba aadha kata, andar uncle aur baccha dikhein.",
+   "misaal_ka_mel": "",
+   "peeche_chalti": "jab train ho, patri par baayein se daayein guzarti rahe; fasal hawa mein halki hile"
+  },
+  {
+   "naam": "Patri ki number line",
+   "scale": "abstract",
+   "jagahen": [
+    "nishaan (0)",
+    "plus taraf (daayein)",
+    "minus taraf (baayein)",
+    "sutra ki jagah (upar)"
+   ],
+   "cheezon_ki_jagah": "Patri bagal se, uske neeche neeli number line: beech mein nishaan (0), daayein +, baayein −; trainein patri par, upar sutra ki jagah.",
+   "misaal_ka_mel": "",
+   "peeche_chalti": ""
+  },
+  {
+   "naam": "Do patriyan",
+   "scale": "roz",
+   "jagahen": [
+    "apni patri",
+    "bagal ki patri",
+    "kisaan ka khet",
+    "apni khidki"
+   ],
+   "cheezon_ki_jagah": "Bagal se: aage apni patri par laal train, uske peeche bagal ki patri par peeli train; neeche kone mein khet aur kisaan; laal train ki ek khidki chamak sakti hai.",
+   "misaal_ka_mel": "",
+   "peeche_chalti": "dono trainein apni-apni patri par chalti rahein"
+  },
+  {
+   "naam": "Apni khidki se",
+   "scale": "roz",
+   "jagahen": [
+    "khidki ka frame",
+    "khidki ke aage",
+    "khidki ke peeche"
+   ],
+   "cheezon_ki_jagah": "Laal train ke andar se khidki ka frame; frame mein bagal ki patri aur peeli train; aage = train ki chalne ki disha.",
+   "misaal_ka_mel": "",
+   "peeche_chalti": "khidki ke bahar khet aur khambe peeche bhaagte rahein"
+  },
+  {
+   "naam": "Station par do trainein",
+   "scale": "roz",
+   "jagahen": [
+    "apni train",
+    "bagal wali train",
+    "khidki ka frame",
+    "platform"
+   ],
+   "cheezon_ki_jagah": "Pehle sirf khidki ka frame aur usme bagal wali train; camera peeche ho to platform, uske ek taraf apni train, doosri taraf bagal wali.",
+   "misaal_ka_mel": "",
+   "peeche_chalti": ""
+  },
+  {
+   "naam": "Saath chalti gaadiyan",
+   "scale": "roz",
+   "jagahen": [
+    "baayan lane",
+    "daayan lane",
+    "door",
+    "paas"
+   ],
+   "cheezon_ki_jagah": "Upar se sadak: do lane mein do gaadiyan bagal-bagal; har gaadi par hara velocity teer.",
+   "misaal_ka_mel": "",
+   "peeche_chalti": "dono gaadiyan sadak par aage chalti rahein"
+  },
+  {
+   "naam": "Chapter ka naksha",
+   "scale": "abstract",
+   "jagahen": [
+    "Chapter 2",
+    "Chapter 3",
+    "Chapter 4"
+   ],
+   "cheezon_ki_jagah": "Baayein Chapter 2 (seedhi line), beech Chapter 3 (samtal sateh), daayein Chapter 4 (force); beech mein teeron ki jagah.",
+   "misaal_ka_mel": "",
+   "peeche_chalti": ""
+  },
+  {
+   "naam": "Manch: Bagal ki patri par usi disha mein doosri train peeche khisakti hai",
+   "scale": "roz",
+   "jagahen": [],
+   "cheezon_ki_jagah": "the photo-look manch (bie/brain/manch.py)",
+   "misaal_ka_mel": "",
+   "peeche_chalti": ""
+  },
+  {
+   "naam": "Manch: Ulti disha se aati train sarr se nikal jaati hai",
+   "scale": "roz",
+   "jagahen": [],
+   "cheezon_ki_jagah": "the photo-look manch (bie/brain/manch.py)",
+   "misaal_ka_mel": "",
+   "peeche_chalti": ""
+  },
+  {
+   "naam": "Manch: Station par bagal wali train chal padi: kaun chala?",
+   "scale": "roz",
+   "jagahen": [],
+   "cheezon_ki_jagah": "the photo-look manch (bie/brain/manch.py)",
+   "misaal_ka_mel": "",
+   "peeche_chalti": ""
+  }
+ ],
+ "vastu_kosh": [
+  {
+   "naam": "Ghadi",
+   "asli_shakal": "gol stopwatch, second ki sui aur number",
+   "rang": "kaala frame, safed dial",
+   "hilte_hisse": "sui ghoomti hai (saamne se), number badalte hain",
+   "duniya": "Pichhle chapter ki jhalak",
+   "scale": "roz",
+   "asli_naap": "lagbhag 5 cm",
+   "id": "roz.ghadi"
+  },
+  {
+   "naam": "Train",
+   "asli_shakal": "lambi passenger train: aage engine, peeche kai dibbe aur khidkiyan",
+   "rang": "laal dibbe, peeli patti",
+   "hilte_hisse": "pahiye ghoomte hain (saamne se), patri par chalti, tez-dheemi hoti, rukti",
+   "duniya": "Patri ka safar",
+   "scale": "roz",
+   "asli_naap": "lagbhag 600 m lambi",
+   "id": "roz.train"
+  },
+  {
+   "naam": "Doosri train",
+   "asli_shakal": "bagal ki patri par doosri passenger train",
+   "rang": "peele dibbe",
+   "hilte_hisse": "pahiye ghoomte, aage ya ulti disha mein chalti",
+   "duniya": "Do patriyan",
+   "scale": "roz",
+   "asli_naap": "lagbhag 600 m lambi",
+   "id": "roz.doosri-train"
+  },
+  {
+   "naam": "Patri",
+   "asli_shakal": "seedhi rail patri: do lohe ki pattiyan, beech mein slipper",
+   "rang": "dhaatu dhoosar",
+   "hilte_hisse": "nahi",
+   "duniya": "Patri ka safar",
+   "scale": "roz",
+   "asli_naap": "pattiyon ke beech lagbhag 1.7 m",
+   "id": "roz.patri"
+  },
+  {
+   "naam": "Baccha (aap)",
+   "asli_shakal": "train ki seat par baitha 10-12 saal ka baccha",
+   "rang": "peeli t-shirt",
+   "hilte_hisse": "chupchaap baitha rehta, aankhein band karke sota, gend ludhkata",
+   "duniya": "Train ke andar",
+   "scale": "roz",
+   "asli_naap": "lagbhag 1.4 m",
+   "id": "roz.baccha"
+  },
+  {
+   "naam": "Kisaan",
+   "asli_shakal": "khet mein khada kisaan, sir par pagdi",
+   "rang": "safed dhoti, hari pagdi",
+   "hilte_hisse": "sir ghuma kar train dekhta, bolta; khud sthir khada",
+   "duniya": "Kisaan ka khet",
+   "scale": "roz",
+   "asli_naap": "insaan jitna",
+   "id": "roz.kisaan"
+  },
+  {
+   "naam": "Khidki",
+   "asli_shakal": "train ki khidki ka frame, lohe ki salakhein",
+   "rang": "dhoosar frame",
+   "hilte_hisse": "nahi",
+   "duniya": "Train ke andar",
+   "scale": "roz",
+   "asli_naap": "lagbhag 1 m",
+   "id": "roz.khidki"
+  },
+  {
+   "naam": "Naap ki lakeer",
+   "asli_shakal": "do sir wali naap ki lakeer, upar number aur unit",
+   "rang": "safed",
+   "hilte_hisse": "lambi-chhoti hoti, number badalta",
+   "duniya": "Rail ka naksha",
+   "scale": "abstract",
+   "asli_naap": "nahi (naap)",
+   "id": "abstract.naap-ki-lakeer"
+  },
+  {
+   "naam": "Velocity ka teer",
+   "asli_shakal": "chalti cheez ke upar seedha teer: lambai = raftaar, sir = disha",
+   "rang": "hara",
+   "hilte_hisse": "lamba-chhota hota, palatta, mudta; teer sir-poonch judte",
+   "duniya": "Do station ke beech",
+   "scale": "abstract",
+   "asli_naap": "nahi (teer)",
+   "id": "abstract.velocity-ka-teer"
+  },
+  {
+   "naam": "Gend",
+   "asli_shakal": "gol tennis gend",
+   "rang": "safed",
+   "hilte_hisse": "upar jaati, rukti, girti; ludhakti",
+   "duniya": "Gend ka uchhaal",
+   "scale": "roz",
+   "asli_naap": "lagbhag 6.7 cm",
+   "id": "roz.gend"
+  },
+  {
+   "naam": "Number line",
+   "asli_shakal": "patri ke saath number line: beech mein 0, daayein +1 +2, baayein -1 -2",
+   "rang": "neeli",
+   "hilte_hisse": "nahi",
+   "duniya": "Patri ki number line",
+   "scale": "abstract",
+   "asli_naap": "nahi",
+   "id": "abstract.number-line"
+  },
+  {
+   "naam": "Platform",
+   "asli_shakal": "station ka platform: khambe, bench, kinare ki peeli patti",
+   "rang": "dhoosar farsh, peeli kinari",
+   "hilte_hisse": "nahi (sthir reference)",
+   "duniya": "Station par do trainein",
+   "scale": "roz",
+   "asli_naap": "kai sau metre",
+   "id": "roz.platform"
+  },
+  {
+   "naam": "Do gaadiyan",
+   "asli_shakal": "sadak par bagal-bagal chalti do car",
+   "rang": "ek neeli, ek dhoosar",
+   "hilte_hisse": "pahiye ghoomte, aage chalti, halke se chhooti",
+   "duniya": "Saath chalti gaadiyan",
+   "scale": "roz",
+   "asli_naap": "har ek lagbhag 4 m",
+   "id": "roz.do-gaadiyan"
+  },
+  {
+   "naam": "Vajan ka nishaan",
+   "asli_shakal": "vajan ka chhota nishaan \"kg\" (mass)",
+   "rang": "kaala",
+   "hilte_hisse": "chamakta",
+   "duniya": "Saath chalti gaadiyan",
+   "scale": "abstract",
+   "asli_naap": "nahi (nishaan)",
+   "id": "abstract.vajan-ka-nishaan"
+  },
+  {
+   "naam": "Chapter ke nishaan",
+   "asli_shakal": "kitaab ke chapter ke tab: Chapter 2, Chapter 3, Chapter 4",
+   "rang": "safed tab, kaale akshar",
+   "hilte_hisse": "chamakte, beech mein teer",
+   "duniya": "Chapter ka naksha",
+   "scale": "abstract",
+   "asli_naap": "nahi",
+   "id": "abstract.chapter-ke-nishaan"
+  },
+  {
+   "naam": "Force ka teer",
+   "asli_shakal": "mota dhakke ka teer (wajah)",
+   "rang": "magenta",
+   "hilte_hisse": "dhakelta, rokta, ek taraf rakha jaata",
+   "duniya": "Engine aur signal",
+   "scale": "abstract",
+   "asli_naap": "nahi (teer)",
+   "id": "abstract.force-ka-teer"
+  }
+ ],
+ "lines": [
+  {
+   "n": 1,
+   "kaam": [
+    "samjhaana"
+   ],
+   "shape": "ek baat",
+   "duniya": "Manch: Bagal ki patri par usi disha mein doosri train peeche khisakti hai",
+   "cheezein": [
+    "Train",
+    "Doosri train",
+    "Patri"
+   ],
+   "kriya": "dikhna",
+   "shabd": "apni train",
+   "raasta": "",
+   "badlaav": "",
+   "dekhna": "do patriyan; aage apni laal train, bagal ki patri par peeli doosri train aa kar saath ho",
+   "dekha_se": "Do patriyan"
+  },
+  {
+   "n": 2,
+   "kaam": [
+    "samjhaana"
+   ],
+   "shape": "teer-bal",
+   "duniya": "Manch: Bagal ki patri par usi disha mein doosri train peeche khisakti hai",
+   "cheezein": [
+    "Train",
+    "Doosri train",
+    "Velocity ka teer"
+   ],
+   "kriya": "aana-jaana",
+   "shabd": "usi disha mein",
+   "raasta": "apni patri par baayein → daayein; bagal ki patri par baayein → daayein",
+   "badlaav": "",
+   "dekhna": "dono trainein ek hi disha mein chalein; laal par lamba hara teer \"100 km/h\", peeli par thoda chhota \"80 km/h\"",
+   "dekha_se": "Do patriyan"
+  },
+  {
+   "n": 3,
+   "kaam": [
+    "samjhaana"
+   ],
+   "shape": "ek baat",
+   "duniya": "Manch: Bagal ki patri par usi disha mein doosri train peeche khisakti hai",
+   "cheezein": [
+    "Kisaan",
+    "Train",
+    "Doosri train"
+   ],
+   "kriya": "aana-jaana",
+   "shabd": "tez bhaag",
+   "raasta": "kisaan ka khet ke saamne: dono patriyan par baayein → daayein",
+   "badlaav": "",
+   "dekhna": "kisaan ki nazar se dono trainein uske saamne se tez guzrein",
+   "dekha_se": "Do patriyan"
+  },
+  {
+   "n": 4,
+   "kaam": [
+    "samjhaana"
+   ],
+   "shape": "ek baat",
+   "duniya": "Manch: Bagal ki patri par usi disha mein doosri train peeche khisakti hai",
+   "cheezein": [
+    "Khidki",
+    "Doosri train"
+   ],
+   "kriya": "aana-jaana",
+   "shabd": "peeche khisakti",
+   "raasta": "khidki ke aage → khidki ke peeche (dheere)",
+   "badlaav": "",
+   "dekhna": "khidki ke frame mein peeli train dheere-dheere peeche sarke, jabki uske peeche khet tez bhaagein",
+   "dekha_se": "Apni khidki se"
+  },
+  {
+   "n": 5,
+   "kaam": [
+    "samjhaana"
+   ],
+   "shape": "ginti",
+   "duniya": "Manch: Bagal ki patri par usi disha mein doosri train peeche khisakti hai",
+   "cheezein": [
+    "Train",
+    "Doosri train",
+    "Naap ki lakeer",
+    "Ghadi"
+   ],
+   "kriya": "naapna",
+   "shabd": "20 km aur peeche",
+   "raasta": "",
+   "badlaav": "har ghante doori 20 km badhe: 20, 40, 60 km",
+   "dekhna": "laal aur peeli train ke aagle sire ke beech naap ki lakeer; ghadi har ghanta aage aur lakeer 20, 40, 60 km",
+   "dekha_se": "Do patriyan"
+  },
+  {
+   "n": 6,
+   "kaam": [
+    "yaad"
+   ],
+   "shape": "teer-bal",
+   "duniya": "Manch: Bagal ki patri par usi disha mein doosri train peeche khisakti hai",
+   "cheezein": [
+    "Number line",
+    "Train"
+   ],
+   "kriya": "dikhna",
+   "shabd": "plus maano",
+   "raasta": "",
+   "badlaav": "",
+   "dekhna": "patri ke neeche neeli number line aaye; laal train ki disha mein \"+\" ka teer",
+   "dekha_se": "Patri ki number line"
+  },
+  {
+   "n": 7,
+   "kaam": [
+    "niyam"
+   ],
+   "shape": "sutra",
+   "duniya": "Manch: Bagal ki patri par usi disha mein doosri train peeche khisakti hai",
+   "cheezein": [
+    "Doosri train",
+    "Train",
+    "Velocity ka teer"
+   ],
+   "kriya": "dikhna",
+   "shabd": "minus aapki velocity",
+   "raasta": "",
+   "badlaav": "",
+   "dekhna": "upar sutra bane \"doosri train ki velocity − apni velocity\"; pehla hissa peeli train ke teer se, doosra laal train ke teer se jude",
+   "dekha_se": "Patri ki number line"
+  },
+  {
+   "n": 8,
+   "kaam": [
+    "samjhaana"
+   ],
+   "shape": "sutra",
+   "duniya": "Manch: Bagal ki patri par usi disha mein doosri train peeche khisakti hai",
+   "cheezein": [
+    "Velocity ka teer",
+    "Doosri train",
+    "Train"
+   ],
+   "kriya": "roop badalna",
+   "shabd": "minus 20",
+   "raasta": "",
+   "badlaav": "\"80 − 100\" ab \"−20 km per ghanta\"",
+   "dekhna": "sutra mein 80 aur 100 bharein; \"80 − 100\" badal kar \"−20 km per ghanta\"; number line par chhota teer 0 se −20 ki or",
+   "dekha_se": "Patri ki number line"
+  },
+  {
+   "n": 9,
+   "kaam": [
+    "matlab"
+   ],
+   "shape": "teer-bal",
+   "duniya": "Manch: Bagal ki patri par usi disha mein doosri train peeche khisakti hai",
+   "cheezein": [
+    "Doosri train",
+    "Velocity ka teer",
+    "Number line"
+   ],
+   "kriya": "aana-jaana",
+   "shabd": "peeche ki taraf",
+   "raasta": "nishaan (0) → minus taraf (baayein)",
+   "badlaav": "",
+   "dekhna": "\"−\" ka chinh ude peeche ki or ishaara karte chhote teer par; laal train ke saath chalte camera mein peeli train dheere peeche sarke",
+   "dekha_se": "Patri ki number line"
+  },
+  {
+   "n": 10,
+   "kaam": [
+    "sawaal"
+   ],
+   "shape": "teer-bal",
+   "duniya": "Manch: Ulti disha se aati train sarr se nikal jaati hai",
+   "cheezein": [
+    "Doosri train",
+    "Train"
+   ],
+   "kriya": "aana-jaana",
+   "shabd": "ulti disha",
+   "raasta": "bagal ki patri par daayein → baayein",
+   "badlaav": "",
+   "dekhna": "peeli train ab daayein se, ulti disha se aati dikhe; uske upar \"−80\" aur \"?\"; sawaal chaal se",
+   "dekha_se": "Do patriyan"
+  },
+  {
+   "n": 11,
+   "kaam": [
+    "sawaal"
+   ],
+   "shape": "sutra",
+   "duniya": "Manch: Ulti disha se aati train sarr se nikal jaati hai",
+   "cheezein": [
+    "Doosri train",
+    "Velocity ka teer",
+    "Ghadi"
+   ],
+   "kriya": "chamakna",
+   "shabd": "kitni hogi",
+   "raasta": "",
+   "badlaav": "",
+   "dekhna": "sutra \"−80 − 100 = ?\" mein jawab ki khaali jagah chamke; chhoti ghadi chale",
+   "dekha_se": "Patri ki number line"
+  },
+  {
+   "n": 12,
+   "kaam": [
+    "jawab",
+    "niyam"
+   ],
+   "shape": "sutra",
+   "duniya": "Manch: Ulti disha se aati train sarr se nikal jaati hai",
+   "cheezein": [
+    "Velocity ka teer"
+   ],
+   "kriya": "dikhna",
+   "shabd": "usi niyam",
+   "raasta": "",
+   "badlaav": "",
+   "dekhna": "pehle wala sutra \"doosri ki velocity − apni velocity\" wapas aaye aur chamke",
+   "dekha_se": "Patri ki number line"
+  },
+  {
+   "n": 13,
+   "kaam": [
+    "samjhaana"
+   ],
+   "shape": "sutra",
+   "duniya": "Manch: Ulti disha se aati train sarr se nikal jaati hai",
+   "cheezein": [
+    "Doosri train",
+    "Train",
+    "Velocity ka teer"
+   ],
+   "kriya": "roop badalna",
+   "shabd": "minus 180",
+   "raasta": "",
+   "badlaav": "\"−80 − 100\" ab \"−180 km per ghanta\"",
+   "dekhna": "peeli train ka hara teer baayein ki or, \"−80\"; sutra mein \"−80 − 100\" bane aur badal kar \"−180 km per ghanta\"",
+   "dekha_se": "Patri ki number line"
+  },
+  {
+   "n": 14,
+   "kaam": [
+    "matlab"
+   ],
+   "shape": "teer-bal",
+   "duniya": "Manch: Ulti disha se aati train sarr se nikal jaati hai",
+   "cheezein": [
+    "Doosri train",
+    "Khidki",
+    "Velocity ka teer"
+   ],
+   "kriya": "aana-jaana",
+   "shabd": "peeche ki taraf bhaagti",
+   "raasta": "khidki ke aage → khidki ke peeche (bahut tez)",
+   "badlaav": "",
+   "dekhna": "khidki se peeli train bahut tez peeche ki or bhaage; uske lambe teer par \"180 km/h\"",
+   "dekha_se": "Apni khidki se"
+  },
+  {
+   "n": 15,
+   "kaam": [
+    "samjhaana"
+   ],
+   "shape": "kaaran-nateeja",
+   "duniya": "Manch: Ulti disha se aati train sarr se nikal jaati hai",
+   "cheezein": [
+    "Doosri train",
+    "Khidki"
+   ],
+   "kriya": "aana-jaana",
+   "shabd": "sarr se nikal",
+   "raasta": "khidki ke aage → khidki ke peeche (pal bhar mein)",
+   "badlaav": "",
+   "dekhna": "peeli train khidki ke saamne se pal bhar mein sarr se nikal jaaye; hawa ki sarr ki aawaaz",
+   "dekha_se": "Apni khidki se"
+  },
+  {
+   "n": 16,
+   "kaam": [
+    "misaal"
+   ],
+   "shape": "ek baat",
+   "duniya": "Manch: Station par bagal wali train chal padi: kaun chala?",
+   "cheezein": [
+    "Khidki",
+    "Doosri train",
+    "Baccha (aap)"
+   ],
+   "kriya": "aana-jaana",
+   "shabd": "chalne lagti",
+   "raasta": "khidki ka frame mein bagal wali train aage → peeche",
+   "badlaav": "",
+   "dekhna": "khidki ke frame mein sirf bagal wali train dikhe aur sarakne lage; baccha halka jhatka mehsoos kare, soch ka bulbula \"apni train chal padi?\"",
+   "dekha_se": "Station par do trainein"
+  },
+  {
+   "n": 17,
+   "kaam": [
+    "kyun"
+   ],
+   "shape": "kaaran-nateeja",
+   "duniya": "Manch: Station par bagal wali train chal padi: kaun chala?",
+   "cheezein": [
+    "Khidki",
+    "Doosri train",
+    "Naap ki lakeer"
+   ],
+   "kriya": "naapna",
+   "shabd": "doori badal",
+   "raasta": "",
+   "badlaav": "",
+   "dekhna": "khidki ka frame chamke (\"sirf yahi dikhta\"); bacche se bagal wali train ke ek dibbe tak naap ki lakeer lambi hoti jaaye",
+   "dekha_se": "Station par do trainein"
+  },
+  {
+   "n": 18,
+   "kaam": [
+    "daava"
+   ],
+   "shape": "ek baat",
+   "duniya": "Manch: Station par bagal wali train chal padi: kaun chala?",
+   "cheezein": [
+    "Platform",
+    "Train",
+    "Doosri train"
+   ],
+   "kriya": "dikhna",
+   "shabd": "platform dekhe",
+   "raasta": "",
+   "badlaav": "",
+   "dekhna": "camera peeche hate, platform dikhe: apni train platform ke saath ruki, bagal wali chal rahi; platform jhande ki tarah chamke",
+   "dekha_se": "Station par do trainein"
+  },
+  {
+   "n": 19,
+   "kaam": [
+    "samjhaana"
+   ],
+   "shape": "ek baat",
+   "duniya": "Kisaan ka khet",
+   "cheezein": [
+    "Kisaan",
+    "Train"
+   ],
+   "kriya": "dikhna",
+   "shabd": "kisaan ki nazar",
+   "raasta": "",
+   "badlaav": "",
+   "dekhna": "camera kisaan ke kandhe ke peeche; saamne patri par laal train aati"
+  },
+  {
+   "n": 20,
+   "kaam": [
+    "samjhaana"
+   ],
+   "shape": "teer-bal",
+   "duniya": "Train ke andar",
+   "cheezein": [
+    "Gend",
+    "Baccha (aap)",
+    "Velocity ka teer"
+   ],
+   "kriya": "aana-jaana",
+   "shabd": "ludhkao",
+   "raasta": "bacche ki seat → dibbe ka aagla sira",
+   "badlaav": "",
+   "dekhna": "dibbe ke farsh par baccha gend aage ludhkaye; gend par chhota hara teer \"10 km/h (train se)\""
+  },
+  {
+   "n": 21,
+   "kaam": [
+    "samjhaana"
+   ],
+   "shape": "teer-bal",
+   "duniya": "Kisaan ka khet",
+   "cheezein": [
+    "Gend",
+    "Train",
+    "Kisaan",
+    "Velocity ka teer"
+   ],
+   "kriya": "aana-jaana",
+   "shabd": "110 km per ghanta",
+   "raasta": "patri (baayein) → patri (daayein); dibbe ke andar gend aage",
+   "badlaav": "",
+   "dekhna": "kisaan ki nazar se kate dibbe mein ludhakti gend; train ka teer 100 aur gend ka teer 10 sir-poonch jud kar ek lamba teer \"100 + 10 = 110 km/h\""
+  },
+  {
+   "n": 22,
+   "kaam": [
+    "kyun"
+   ],
+   "shape": "kaaran-nateeja",
+   "duniya": "Saath chalti gaadiyan",
+   "cheezein": [
+    "Do gaadiyan",
+    "Velocity ka teer"
+   ],
+   "kriya": "aana-jaana",
+   "shabd": "ek doosre ke paas aa rahi",
+   "raasta": "door → paas",
+   "badlaav": "",
+   "dekhna": "do gaadiyan ek-doosre ki or badhein; beech ki doori ghat-ti jaaye aur us par teer \"kitni tezi se paas = relative velocity\""
+  },
+  {
+   "n": 23,
+   "kaam": [
+    "samjhaana"
+   ],
+   "shape": "ek baat",
+   "duniya": "Saath chalti gaadiyan",
+   "cheezein": [
+    "Do gaadiyan",
+    "Velocity ka teer"
+   ],
+   "kriya": "aana-jaana",
+   "shabd": "halke se chhoo",
+   "raasta": "dono lane par peeche → aage; daayan lane → baayan lane ki or (zara sa)",
+   "badlaav": "",
+   "dekhna": "do gaadiyan bagal-bagal ek jaisi raftaar se chalein, dono ke hare teer barabar; halke se chhoo jaayein, bas ek chhota sa nishaan"
+  },
+  {
+   "n": 24,
+   "kaam": [
+    "samjhaana"
+   ],
+   "shape": "kaaran-nateeja",
+   "duniya": "Saath chalti gaadiyan",
+   "cheezein": [
+    "Do gaadiyan",
+    "Vajan ka nishaan",
+    "Velocity ka teer"
+   ],
+   "kriya": "dikhna",
+   "shabd": "mass",
+   "raasta": "",
+   "badlaav": "",
+   "dekhna": "gaadiyon par vajan ka nishaan \"kg\" chamke; hara teer kitni jaldi chhota hua, us par chamak; dono se teer \"takkar ka zor\" ki or"
+  },
+  {
+   "n": 25,
+   "kaam": [
+    "ishaara"
+   ],
+   "shape": "ek baat",
+   "duniya": "Chapter ka naksha",
+   "cheezein": [
+    "Chapter ke nishaan",
+    "Force ka teer"
+   ],
+   "kriya": "dikhna",
+   "shabd": "Chapter 4",
+   "raasta": "",
+   "badlaav": "",
+   "dekhna": "chhota nishaan \"Chapter 4: force\", us par magenta force ka teer; teer aage ki or"
+  }
+ ]
+}

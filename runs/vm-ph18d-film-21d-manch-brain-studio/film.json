@@ -1,0 +1,2752 @@
+{
+ "title": "h2-1d",
+ "look": "one look across the film: photoreal structural-biology cutaways for molecules, real photographs for people and everyday places, soft natural light",
+ "shots": [
+  {
+   "id": "S1",
+   "title": "Manch: Bagal ki patri par usi disha mein doosri train peeche khisakti hai",
+   "key": "Chalo, relative velocity ko apni train par aazmaate hain.",
+   "covers": [],
+   "place": "Manch: Bagal ki patri par usi disha mein doosri train peeche khisakti hai",
+   "aside": true,
+   "analogy": false,
+   "visual": {
+    "type": "manch",
+    "manch": {
+     "gati": "keph102_2_1",
+     "jagah": "rail2",
+     "plate": "plate-rail2",
+     "from": 0,
+     "movers": [
+      {
+       "id": "aapki",
+       "cheez": "aapki",
+       "lane": "near",
+       "engine": "engine-red",
+       "coach": "coach-red",
+       "coach_m": 23.0,
+       "engine_m": 20.0,
+       "naam": "aapki train",
+       "colour": "#c62828",
+       "tags": {
+        "front": "engine",
+        "tail": "aakhri dibba"
+       }
+      },
+      {
+       "id": "doosri",
+       "cheez": "doosri",
+       "lane": "far",
+       "engine": "cab-yellow",
+       "coach": "car-yellow",
+       "coach_m": 21.0,
+       "engine_m": 21.0,
+       "naam": "doosri train",
+       "colour": "#b07d00",
+       "train_m": 400.0
+      }
+     ],
+     "fixtures": [],
+     "cams": [
+      {
+       "line": 0,
+       "mode": "ground",
+       "w": 220
+      },
+      {
+       "line": 1,
+       "mode": "ground",
+       "w": 220,
+       "movers": [
+        "aapki",
+        "doosri"
+       ]
+      },
+      {
+       "line": 2,
+       "mode": "ground",
+       "w": 220,
+       "movers": [
+        "aapki",
+        "doosri"
+       ]
+      },
+      {
+       "line": 3,
+       "mode": "follow",
+       "mover": "aapki",
+       "offset": -40,
+       "w": 220,
+       "ease": 1.2,
+       "frame": [
+        "doosri"
+       ]
+      },
+      {
+       "line": 4,
+       "mode": "ground",
+       "w": 220,
+       "movers": [
+        "aapki",
+        "doosri"
+       ],
+       "look": "fronts"
+      },
+      {
+       "line": 5,
+       "mode": "ground",
+       "w": 220,
+       "movers": [
+        "aapki",
+        "doosri"
+       ]
+      },
+      {
+       "line": 6,
+       "mode": "ground",
+       "w": 220,
+       "movers": [
+        "aapki",
+        "doosri"
+       ]
+      },
+      {
+       "line": 7,
+       "mode": "ground",
+       "w": 220,
+       "movers": [
+        "aapki",
+        "doosri"
+       ]
+      },
+      {
+       "line": 8,
+       "mode": "follow",
+       "mover": "aapki",
+       "offset": -40,
+       "w": 220,
+       "ease": 1.2,
+       "frame": [
+        "doosri"
+       ]
+      }
+     ],
+     "views": [
+      {
+       "line": 0,
+       "text": "Zameen se",
+       "colour": "#2e7d32"
+      },
+      {
+       "line": 2,
+       "text": "Kisaan ki nazar se",
+       "colour": "#2e7d32"
+      },
+      {
+       "line": 3,
+       "text": "Aapki train se",
+       "colour": "#c62828"
+      },
+      {
+       "line": 4,
+       "text": "Zameen se",
+       "colour": "#2e7d32"
+      },
+      {
+       "line": 8,
+       "text": "Aapki train se",
+       "colour": "#c62828"
+      }
+     ],
+     "cards": [
+      {
+       "line": 1,
+       "text": "Dono ek hi disha mein →",
+       "x": 0.4,
+       "y": 0.24,
+       "until": 4
+      },
+      {
+       "line": 4,
+       "text": "Har ghante 20 km aur peeche",
+       "x": 0.4,
+       "y": 0.24,
+       "until": 6
+      },
+      {
+       "line": 6,
+       "text": "doosri train ki velocity − apni velocity",
+       "x": 0.4,
+       "y": 0.24,
+       "until": 7
+      },
+      {
+       "line": 7,
+       "text": "80 − 100 = −20 km/h",
+       "x": 0.4,
+       "y": 0.24,
+       "until": 8
+      },
+      {
+       "line": 8,
+       "text": "Minus = peeche ki taraf",
+       "x": 0.4,
+       "y": 0.24
+      }
+     ],
+     "marks": {
+      "number_line": {
+       "y": 0.78,
+       "zero": 0,
+       "step": 20,
+       "label": "0",
+       "plus": [
+        5
+       ],
+       "minus": [
+        8
+       ]
+      },
+      "clock": true,
+      "graph": {
+       "title": "x–t graph (gati model se)",
+       "big": [],
+       "vt": [],
+       "marks": [
+        {
+         "line": 1,
+         "kind": "tangent",
+         "mover": "aapki",
+         "t": 60.0
+        },
+        {
+         "line": 1,
+         "kind": "tangent",
+         "mover": "doosri",
+         "t": 60.0
+        },
+        {
+         "line": 7,
+         "kind": "tangent",
+         "mover": "doosri",
+         "t": 60.0
+        }
+       ]
+      },
+      "gap": {
+       "lines": [
+        4
+       ],
+       "a": "aapki",
+       "b": "doosri"
+      }
+     },
+     "numbers_from": 1,
+     "unit": "km/h"
+    }
+   },
+   "enter": "",
+   "mood": "",
+   "sentences": [
+    {
+     "roman": "Chalo, relative velocity ko apni train par aazmaate hain.",
+     "voice": "चलो, रिलेटिव वेलोसिटी को अपनी ट्रेन पर आज़माते हैं।",
+     "zoom": {
+      "x": 50,
+      "y": 50,
+      "scale": 1.0
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "stage_texts": [
+      "Zameen se",
+      "aapki train",
+      "doosri train",
+      "engine",
+      "aakhri dibba"
+     ]
+    },
+    {
+     "roman": "Aapki train 100 km per ghanta se chal rahi hai, aur bagal ki patri par doosri train usi disha mein 80 km per ghanta se.",
+     "voice": "आपकी ट्रेन सौ किलोमीटर पर घंटा से चल रही है, और बगल की पटरी पर दूसरी ट्रेन उसी दिशा में अस्सी किलोमीटर पर घंटा से।",
+     "zoom": {
+      "x": 50,
+      "y": 50,
+      "scale": 1.0
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "stage_texts": [
+      "Zameen se",
+      "aapki train: 100 km/h",
+      "doosri train: 80 km/h",
+      "Dono ek hi disha mein →",
+      "engine",
+      "aakhri dibba"
+     ]
+    },
+    {
+     "roman": "Kisaan ke liye dono tez bhaag rahi hain.",
+     "voice": "किसान के लिए दोनों तेज़ भाग रही हैं।",
+     "zoom": {
+      "x": 50,
+      "y": 50,
+      "scale": 1.0
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "stage_texts": [
+      "Kisaan ki nazar se",
+      "aapki train: 100 km/h",
+      "doosri train: 80 km/h",
+      "Dono ek hi disha mein →",
+      "engine",
+      "aakhri dibba"
+     ]
+    },
+    {
+     "roman": "Par aapki khidki se doosri train dheere-dheere peeche khisakti dikhti hai.",
+     "voice": "पर आपकी खिड़की से दूसरी ट्रेन धीरे-धीरे पीछे खिसकती दिखती है।",
+     "zoom": {
+      "x": 50,
+      "y": 50,
+      "scale": 1.0
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "stage_texts": [
+      "Aapki train se",
+      "aapki train: aapke liye 0",
+      "doosri train: -20 km/h",
+      "Dono ek hi disha mein →",
+      "engine",
+      "aakhri dibba"
+     ]
+    },
+    {
+     "roman": "Har ghante woh aapse 20 km aur peeche ho jaati hai.",
+     "voice": "हर घंटे वह आपसे बीस किलोमीटर और पीछे हो जाती है।",
+     "zoom": {
+      "x": 50,
+      "y": 50,
+      "scale": 1.0
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "stage_texts": [
+      "Zameen se",
+      "aapki train: 100 km/h",
+      "doosri train: 80 km/h",
+      "Har ghante 20 km aur peeche",
+      "engine",
+      "aakhri dibba",
+      "doori: aapki train se doosri train"
+     ]
+    },
+    {
+     "roman": "Ise number line par likho, jo abhi dekhi: apni train ki disha ko plus maano.",
+     "voice": "इसे नंबर लाइन पर लिखो, जो अभी देखी: अपनी ट्रेन की दिशा को प्लस मानो।",
+     "zoom": {
+      "x": 50,
+      "y": 50,
+      "scale": 1.0
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "prerequisite",
+     "real_time": "",
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "stage_texts": [
+      "Zameen se",
+      "aapki train: 100 km/h",
+      "doosri train: 80 km/h",
+      "Har ghante 20 km aur peeche",
+      "engine",
+      "aakhri dibba",
+      "+ disha"
+     ]
+    },
+    {
+     "roman": "Aapse dekhne par doosri train ki velocity hoti hai: zameen ke hisaab se uski velocity, minus aapki velocity.",
+     "voice": "आपसे देखने पर दूसरी ट्रेन की वेलोसिटी होती है: ज़मीन के हिसाब से उसकी वेलोसिटी, माइनस आपकी वेलोसिटी।",
+     "zoom": {
+      "x": 50,
+      "y": 50,
+      "scale": 1.0
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "stage_texts": [
+      "Zameen se",
+      "aapki train: 100 km/h",
+      "doosri train: 80 km/h",
+      "doosri train ki velocity − apni velocity",
+      "engine",
+      "aakhri dibba",
+      "+ disha"
+     ]
+    },
+    {
+     "roman": "Yahan 80 minus 100, yaani minus 20 km per ghanta.",
+     "voice": "यहाँ अस्सी माइनस सौ, यानी माइनस बीस किलोमीटर पर घंटा।",
+     "zoom": {
+      "x": 50,
+      "y": 50,
+      "scale": 1.0
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "stage_texts": [
+      "Zameen se",
+      "aapki train: 100 km/h",
+      "doosri train: 80 km/h",
+      "80 − 100 = −20 km/h",
+      "engine",
+      "aakhri dibba",
+      "+ disha"
+     ]
+    },
+    {
+     "roman": "Minus yaani peeche ki taraf: aapke hisaab se woh bas 20 km per ghanta se peeche ja rahi hai.",
+     "voice": "माइनस यानी पीछे की तरफ़: आपके हिसाब से वह बस बीस किलोमीटर पर घंटा से पीछे जा रही है।",
+     "zoom": {
+      "x": 50,
+      "y": 50,
+      "scale": 1.0
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "stage_texts": [
+      "Aapki train se",
+      "aapki train: aapke liye 0",
+      "doosri train: -20 km/h",
+      "Minus = peeche ki taraf",
+      "engine",
+      "aakhri dibba",
+      "+ disha",
+      "− disha"
+     ]
+    }
+   ],
+   "dive": {
+    "x": -1,
+    "y": -1
+   }
+  },
+  {
+   "id": "S2",
+   "title": "Manch: Ulti disha se aati train sarr se nikal jaati hai",
+   "key": "Ab wahi train ulti disha se aaye, toh kya hoga?",
+   "covers": [],
+   "place": "Manch: Ulti disha se aati train sarr se nikal jaati hai",
+   "aside": true,
+   "analogy": false,
+   "visual": {
+    "type": "manch",
+    "manch": {
+     "gati": "keph102_2_1",
+     "jagah": "rail2",
+     "plate": "plate-rail2",
+     "from": 0,
+     "movers": [
+      {
+       "id": "aapki",
+       "cheez": "aapki",
+       "lane": "near",
+       "engine": "engine-red",
+       "coach": "coach-red",
+       "coach_m": 23.0,
+       "engine_m": 20.0,
+       "naam": "aapki train",
+       "colour": "#c62828",
+       "tags": {
+        "front": "engine",
+        "tail": "aakhri dibba"
+       }
+      },
+      {
+       "id": "ulti",
+       "cheez": "ulti",
+       "lane": "far",
+       "engine": "cab-yellow",
+       "coach": "car-yellow",
+       "coach_m": 21.0,
+       "engine_m": 21.0,
+       "naam": "ulti train",
+       "colour": "#b07d00",
+       "faces": "left",
+       "train_m": 400.0
+      }
+     ],
+     "fixtures": [],
+     "cams": [
+      {
+       "line": 0,
+       "mode": "ground",
+       "w": 220,
+       "movers": [
+        "ulti"
+       ]
+      },
+      {
+       "line": 1,
+       "mode": "ground",
+       "w": 220,
+       "movers": [
+        "ulti"
+       ]
+      },
+      {
+       "line": 2,
+       "mode": "ground",
+       "w": 220,
+       "movers": [
+        "ulti"
+       ]
+      },
+      {
+       "line": 3,
+       "mode": "ground",
+       "w": 220,
+       "movers": [
+        "ulti"
+       ]
+      },
+      {
+       "line": 4,
+       "mode": "follow",
+       "mover": "aapki",
+       "offset": -40,
+       "w": 220,
+       "ease": 1.2,
+       "frame": [
+        "ulti"
+       ]
+      }
+     ],
+     "views": [
+      {
+       "line": 0,
+       "text": "Zameen se",
+       "colour": "#2e7d32"
+      },
+      {
+       "line": 4,
+       "text": "Aapki train se",
+       "colour": "#c62828"
+      }
+     ],
+     "cards": [
+      {
+       "line": 1,
+       "text": "Aapke hisaab se: ? km/h",
+       "x": 0.4,
+       "y": 0.24,
+       "until": 2
+      },
+      {
+       "line": 2,
+       "text": "doosri ki velocity − apni velocity",
+       "x": 0.4,
+       "y": 0.24,
+       "until": 3
+      },
+      {
+       "line": 3,
+       "text": "−80 − 100 = −180 km/h",
+       "x": 0.4,
+       "y": 0.24,
+       "until": 4
+      },
+      {
+       "line": 4,
+       "text": "Minus = aapke peeche ki taraf",
+       "x": 0.4,
+       "y": 0.24
+      }
+     ],
+     "marks": {
+      "number_line": {
+       "y": 0.78,
+       "zero": 0,
+       "step": 20,
+       "label": "0",
+       "plus": [],
+       "minus": [
+        0,
+        3,
+        5
+       ]
+      },
+      "clock": true,
+      "graph": {
+       "title": "x–t graph (gati model se)",
+       "big": [],
+       "vt": [],
+       "marks": [
+        {
+         "line": 3,
+         "kind": "tangent",
+         "mover": "ulti",
+         "t": 30.0
+        }
+       ]
+      }
+     },
+     "anchors": [
+      {
+       "line": 5,
+       "t": 36.0
+      }
+     ],
+     "anchor": {
+      "line": 5,
+      "t": 36.0
+     },
+     "numbers_from": 3,
+     "unit": "km/h"
+    }
+   },
+   "enter": "",
+   "mood": "",
+   "sentences": [
+    {
+     "roman": "Ab wahi train ulti disha se aaye, toh kya hoga?",
+     "voice": "अब वही ट्रेन उल्टी दिशा से आए, तो क्या होगा?",
+     "zoom": {
+      "x": 50,
+      "y": 50,
+      "scale": 1.0
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "board": {
+      "add": [
+       "Wahi train ulti disha se aaye, toh kya hoga?"
+      ],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "stage_texts": [
+      "Zameen se",
+      "aapki train",
+      "ulti train",
+      "engine",
+      "aakhri dibba",
+      "+ disha",
+      "− disha"
+     ]
+    },
+    {
+     "roman": "Pehle socho: aapke hisaab se uski velocity ab kitni hogi?",
+     "voice": "पहले सोचो: आपके हिसाब से उसकी वेलोसिटी अब कितनी होगी?",
+     "zoom": {
+      "x": 50,
+      "y": 50,
+      "scale": 1.0
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "stage_texts": [
+      "Zameen se",
+      "aapki train",
+      "ulti train",
+      "Aapke hisaab se: ? km/h",
+      "engine",
+      "aakhri dibba"
+     ]
+    },
+    {
+     "roman": "Aapke hisaab se uski velocity ab bhi usi niyam se niklegi.",
+     "voice": "आपके हिसाब से उसकी वेलोसिटी अब भी उसी नियम से निकलेगी।",
+     "zoom": {
+      "x": 50,
+      "y": 50,
+      "scale": 1.0
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "board": {
+      "add": [],
+      "lit": "",
+      "drop": [
+       "Wahi train ulti disha se aaye, toh kya hoga?"
+      ]
+     },
+     "sounds": [],
+     "voices": [],
+     "stage_texts": [
+      "Zameen se",
+      "aapki train",
+      "ulti train",
+      "doosri ki velocity − apni velocity",
+      "engine",
+      "aakhri dibba"
+     ]
+    },
+    {
+     "roman": "Uski disha ulti hai, toh zameen ke hisaab se uski velocity minus 80 km per ghanta hai; minus 80 minus 100, yaani minus 180 km per ghanta.",
+     "voice": "उसकी दिशा उल्टी है, तो ज़मीन के हिसाब से उसकी वेलोसिटी माइनस अस्सी किलोमीटर पर घंटा है; माइनस अस्सी माइनस सौ, यानी माइनस एक सौ अस्सी किलोमीटर पर घंटा।",
+     "zoom": {
+      "x": 50,
+      "y": 50,
+      "scale": 1.0
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "stage_texts": [
+      "Zameen se",
+      "aapki train: 100 km/h",
+      "ulti train: -80 km/h",
+      "−80 − 100 = −180 km/h",
+      "engine",
+      "aakhri dibba",
+      "+ disha",
+      "− disha"
+     ]
+    },
+    {
+     "roman": "Yaani woh 180 km per ghanta ki raftaar se aapke peeche ki taraf bhaagti dikhti hai.",
+     "voice": "यानी वह एक सौ अस्सी किलोमीटर पर घंटा की रफ़्तार से आपके पीछे की तरफ़ भागती दिखती है।",
+     "zoom": {
+      "x": 50,
+      "y": 50,
+      "scale": 1.0
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "stage_texts": [
+      "Aapki train se",
+      "aapki train: aapke liye 0",
+      "ulti train: -180 km/h",
+      "Minus = aapke peeche ki taraf",
+      "engine",
+      "aakhri dibba"
+     ]
+    },
+    {
+     "roman": "Isiliye ulti disha se aati train saamne se pal bhar mein sarr se nikal jaati hai.",
+     "voice": "इसीलिए उल्टी दिशा से आती ट्रेन सामने से पल भर में सर्र से निकल जाती है।",
+     "zoom": {
+      "x": 50,
+      "y": 50,
+      "scale": 1.0
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [
+      {
+       "kind": "whoosh",
+       "on": "nikal"
+      }
+     ],
+     "voices": [],
+     "stage_texts": [
+      "Aapki train se",
+      "aapki train: aapke liye 0",
+      "ulti train: -180 km/h",
+      "Minus = aapke peeche ki taraf",
+      "engine",
+      "aakhri dibba",
+      "+ disha",
+      "− disha"
+     ]
+    }
+   ],
+   "dive": {
+    "x": -1,
+    "y": -1
+   }
+  },
+  {
+   "id": "S3",
+   "title": "Manch: Station par bagal wali train chal padi: kaun chala?",
+   "key": "Aapne station par yeh zaroor mehsoos kiya hoga: bagal wali train chalne lagti hai, aur lagta hai ki apni train chal padi",
+   "covers": [],
+   "place": "Manch: Station par bagal wali train chal padi: kaun chala?",
+   "aside": true,
+   "analogy": false,
+   "visual": {
+    "type": "manch",
+    "manch": {
+     "gati": "keph102_2_1",
+     "jagah": "rail2",
+     "plate": "plate-rail2",
+     "from": 0,
+     "movers": [
+      {
+       "id": "khadi",
+       "cheez": "khadi",
+       "lane": "near",
+       "engine": "engine-red",
+       "anumaan": true,
+       "coach": "coach-red",
+       "coach_m": 23.0,
+       "engine_m": 20.0,
+       "naam": "aapki train",
+       "colour": "#c62828",
+       "train_m": 230.0
+      },
+      {
+       "id": "local",
+       "cheez": "local",
+       "lane": "far",
+       "engine": "cab-yellow",
+       "anumaan": true,
+       "coach": "car-yellow",
+       "coach_m": 21.0,
+       "engine_m": 21.0,
+       "naam": "local train",
+       "colour": "#b07d00",
+       "train_m": 230.0
+      }
+     ],
+     "fixtures": [],
+     "cams": [
+      {
+       "line": 0,
+       "mode": "ground",
+       "w": 120,
+       "movers": [
+        "khadi",
+        "local"
+       ]
+      },
+      {
+       "line": 1,
+       "mode": "ground",
+       "w": 120,
+       "movers": [
+        "khadi",
+        "local"
+       ],
+       "look": "fronts"
+      },
+      {
+       "line": 2,
+       "mode": "ground",
+       "w": 120,
+       "movers": [
+        "khadi",
+        "local"
+       ]
+      }
+     ],
+     "views": [
+      {
+       "line": 0,
+       "text": "Zameen se",
+       "colour": "#2e7d32"
+      }
+     ],
+     "cards": [],
+     "marks": {
+      "number_line": {
+       "y": 0.78,
+       "zero": 0,
+       "step": 20,
+       "label": "0"
+      },
+      "clock": true,
+      "graph": {
+       "title": "x–t graph (gati model se)",
+       "big": [],
+       "vt": [],
+       "marks": []
+      },
+      "gap": {
+       "lines": [
+        1
+       ],
+       "a": "khadi",
+       "b": "local"
+      }
+     },
+     "anchors": [
+      {
+       "line": 0,
+       "t": 0.0
+      }
+     ],
+     "anchor": {
+      "line": 0,
+      "t": 0.0
+     },
+     "numbers_from": 3,
+     "unit": "m/s"
+    }
+   },
+   "enter": "",
+   "mood": "",
+   "sentences": [
+    {
+     "roman": "Aapne station par yeh zaroor mehsoos kiya hoga: bagal wali train chalne lagti hai, aur lagta hai ki apni train chal padi.",
+     "voice": "आपने स्टेशन पर यह ज़रूर महसूस किया होगा: बगल वाली ट्रेन चलने लगती है, और लगता है कि अपनी ट्रेन चल पड़ी।",
+     "zoom": {
+      "x": 50,
+      "y": 50,
+      "scale": 1.0
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "use",
+     "real_time": "",
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "stage_texts": [
+      "Zameen se",
+      "aapki train",
+      "local train"
+     ]
+    },
+    {
+     "roman": "Aisa isliye lagta hai kyunki khidki se aapko sirf bagal wali train dikh rahi hai, aur usse aapki doori badal rahi hai.",
+     "voice": "ऐसा इसलिए लगता है क्योंकि खिड़की से आपको सिर्फ़ बगल वाली ट्रेन दिख रही है, और उससे आपकी दूरी बदल रही है।",
+     "zoom": {
+      "x": 50,
+      "y": 50,
+      "scale": 1.0
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "stage_texts": [
+      "Zameen se",
+      "aapki train",
+      "local train",
+      "doori: aapki train se local train"
+     ]
+    },
+    {
+     "roman": "Kaun chala, yeh platform dekhe bina pata nahi chalta.",
+     "voice": "कौन चला, यह प्लेटफ़ॉर्म देखे बिना पता नहीं चलता।",
+     "zoom": {
+      "x": 50,
+      "y": 50,
+      "scale": 1.0
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "stage_texts": [
+      "Zameen se",
+      "aapki train",
+      "local train"
+     ]
+    }
+   ],
+   "dive": {
+    "x": -1,
+    "y": -1
+   }
+  },
+  {
+   "id": "S4",
+   "title": "Kisaan ka khet",
+   "key": "Ab kisaan ki nazar se socho.",
+   "covers": [],
+   "place": "Kisaan ka khet",
+   "aside": true,
+   "analogy": false,
+   "visual": {
+    "type": "photo",
+    "image_prompt": "16:9 wide real photograph, natural colours, documentary quality, everything sharp, soft morning daylight from the left, of flat farmland in North India. One straight railway track on a pale grey ballast bed runs perfectly level across the whole picture from the left edge to the right edge at about 50 percent of the height from the top. On the track stands ONE short red passenger rail car with a cream band along its side and a driver's cab at its right end, facing right, the whole car and its wheels in view, from x 10 to x 56 and from y 27 to y 49; the track to its right, from x 57 to the right edge, is clear and empty. The car is shown as a clean cutaway: the middle of its near side wall, from x 20 to x 46, is cut away like a museum cutaway, so its lit inside is open to view: a blue bench seat along the far wall under the windows, a boy of about eleven in a yellow t-shirt sitting on that bench near the left end of the opening (his head at about x 24, y 36), and a clearly visible white ball on the car's plain dark grey floor in front of him at x 31, y 46, drawn large enough to be seen clearly, with open empty floor ahead of it from x 34 to x 45. In the foreground at the bottom left, a farmer seen from behind over his right shoulder, standing still in the wheat and looking at the train: a white dhoti and kurta and a green turban, his head and shoulders at x 6 to x 22, y 56 to y 80, his body below; he stays wholly below and to the left of the car and overlaps nothing of the car or the track. Low green wheat fields fill the ground in front of the track (y 52 to 100) and stay below the rails, so the rails, the car's wheels and its whole body are fully visible; flat fields with a few distant trees beyond the track; a wide clear pale blue sky above the car, plain and empty from y 4 to y 24. Nothing stands between the camera and the car or the track: no poles, no wires, no signals, no trees, no other train, no other people. The places the film uses, each clearly apart and in view (for placing only, never written in the picture): Kisaan, the farmer's head, at x 14, y 62; Train, the rail car's middle, at x 33, y 38; Gend, the white ball, at x 31, y 46; dibbe ke andar gend aage, the open floor ahead of the ball inside the car, at x 40, y 46; patri (baayein), the left part of the track, at x 10, y 50; patri (daayein), the right part of the track, at x 88, y 50; Velocity ka teer, the clear sky above the car, at x 40, y 16. No text, no letters, no numbers, no logos, no signs anywhere, no captions, no watermark.",
+    "svg": "",
+    "library": "",
+    "same_as": "",
+    "turn": 0,
+    "steps": [],
+    "parts": []
+   },
+   "dive": {
+    "x": -1,
+    "y": -1
+   },
+   "enter": "",
+   "mood": "",
+   "sentences": [
+    {
+     "roman": "Ab kisaan ki nazar se socho.",
+     "voice": "अब किसान की नज़र से सोचो।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 36,
+      "y": 60,
+      "scale": 1.1
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [
+      {
+       "id": "area19",
+       "kind": "area",
+       "points": [
+        [
+         17.2,
+         68.9
+        ],
+        [
+         19.4,
+         71.9
+        ],
+        [
+         20.0,
+         73.6
+        ],
+        [
+         21.4,
+         88.6
+        ],
+        [
+         21.2,
+         91.9
+        ],
+        [
+         16.9,
+         94.4
+        ],
+        [
+         12.8,
+         94.7
+        ],
+        [
+         11.6,
+         93.6
+        ],
+        [
+         9.5,
+         85.8
+        ],
+        [
+         11.1,
+         72.8
+        ],
+        [
+         12.2,
+         70.3
+        ],
+        [
+         14.8,
+         68.3
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "on": "kisaan"
+      }
+     ],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "names": [
+      {
+       "on": "kisaan",
+       "x": 15.0,
+       "y": 76.0,
+       "poly": [
+        [
+         17.2,
+         68.9
+        ],
+        [
+         19.4,
+         71.9
+        ],
+        [
+         20.0,
+         73.6
+        ],
+        [
+         21.4,
+         88.6
+        ],
+        [
+         21.2,
+         91.9
+        ],
+        [
+         16.9,
+         94.4
+        ],
+        [
+         12.8,
+         94.7
+        ],
+        [
+         11.6,
+         93.6
+        ],
+        [
+         9.5,
+         85.8
+        ],
+        [
+         11.1,
+         72.8
+        ],
+        [
+         12.2,
+         70.3
+        ],
+        [
+         14.8,
+         68.3
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "frame": {
+    "things": [
+     [
+      9.5,
+      68.3,
+      21.4,
+      94.7
+     ],
+     [
+      28.4,
+      36.7,
+      50.8,
+      51.1
+     ],
+     [
+      52.0,
+      44.4,
+      65.5,
+      51.4
+     ],
+     [
+      31.3,
+      47.3,
+      35.0,
+      52.6
+     ],
+     [
+      10.0,
+      26.5,
+      68.0,
+      58.0
+     ]
+    ],
+    "subject": [
+     9.5,
+     36.7,
+     65.5,
+     94.7
+    ]
+   }
+  },
+  {
+   "id": "S5",
+   "title": "Train ke andar",
+   "key": "Chalti train mein aap ek gend aage ki taraf 10 km per ghanta se ludhkao.",
+   "covers": [],
+   "place": "Train ke andar",
+   "aside": true,
+   "analogy": false,
+   "visual": {
+    "type": "photo",
+    "image_prompt": "16:9 real photograph, natural colours, documentary quality, everything sharp, soft daylight through the windows, of the inside of the same red Indian rail car (cream walls, blue bench seats, plain dark grey floor), seen square-on from the near side as if its near wall were taken away, the car's length running left to right across the whole picture: its rear end at the left edge and its front end at the right, where a plain cream end wall with a closed door stands from x 86 to x 96. Along the far wall a row of wide windows (x 8 to x 84, y 18 to y 44) shows green fields, electric poles and trees outside, slightly motion-blurred as the train moves. Under the windows a long blue bench seat runs along the far wall (y 46 to y 62). A boy of about eleven in a yellow t-shirt and dark shorts sits on the bench near the left end (his body from x 9 to x 23, his head at about x 16, y 34), leaning forward a little, his right hand low near the floor as if he has just rolled the ball, his feet on the floor at x 12 to x 22. A white ball lies on the plain dark grey floor at x 29, y 74, whole and sharp with a soft shadow, clearly apart from his feet. The floor in front of the bench runs open and empty from the ball to the front end wall (x 31 to x 86, y 64 to y 82). The bottom of the picture (y 84 to 100) is plain floor. No other people, no bags, no poles or anything on the floor between the ball and the front end. The places the film uses, each clearly apart and in view (for placing only, never written in the picture): Baccha (aap), the boy's middle, at x 16, y 44; bacche ki seat, the empty bench just right of him, at x 28, y 55; Gend, the white ball, at x 29, y 74; Velocity ka teer, the clear space just above the floor ahead of the ball, at x 44, y 68; dibbe ka aagla sira, where the floor meets the front end wall, at x 86, y 74. No text, no letters, no numbers, no logos, no signs anywhere, no captions, no watermark.",
+    "svg": "",
+    "library": "",
+    "same_as": "",
+    "turn": 0,
+    "steps": [],
+    "parts": [
+     {
+      "id": "gend",
+      "name": "Gend",
+      "looks": "white football on the dark grey floor of the coach",
+      "seen": "front",
+      "state": 0
+     }
+    ]
+   },
+   "dive": {
+    "x": 37.0,
+    "y": 42.0
+   },
+   "enter": "",
+   "mood": "",
+   "sentences": [
+    {
+     "roman": "Chalti train mein aap ek gend aage ki taraf 10 km per ghanta se ludhkao.",
+     "voice": "चलती ट्रेन में आप एक गेंद आगे की तरफ़ दस किलोमीटर पर घंटा से लुढ़काओ।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 34,
+      "y": 75,
+      "scale": 1.25
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [
+      {
+       "part": "gend",
+       "do": "go",
+       "toward": [
+        91.0,
+        82.0
+       ],
+       "turns": 0,
+       "rider": "",
+       "with_part": "",
+       "follow": false
+      }
+     ],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [
+      {
+       "id": "teer20",
+       "kind": "arrow",
+       "points": [
+        [
+         31.0,
+         75.0
+        ],
+        [
+         46.0,
+         75.0
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "colour": "hara",
+       "on": "ludhkao",
+       "hand": true
+      },
+      {
+       "id": "teer20t",
+       "kind": "text",
+       "points": [
+        [
+         38.5,
+         70.5
+        ]
+       ],
+       "text": "10 km/h (train se)",
+       "style": "gold",
+       "colour": "hara",
+       "on": "ludhkao"
+      }
+     ],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "names": [
+      {
+       "on": "aap",
+       "x": 16.0,
+       "y": 55.0,
+       "poly": [
+        [
+         20.0,
+         47.8
+        ],
+        [
+         19.5,
+         47.8
+        ],
+        [
+         18.4,
+         49.4
+        ],
+        [
+         17.7,
+         49.4
+        ],
+        [
+         17.7,
+         50.3
+        ],
+        [
+         17.0,
+         51.1
+        ],
+        [
+         15.9,
+         49.2
+        ],
+        [
+         15.5,
+         45.6
+        ],
+        [
+         13.3,
+         47.2
+        ],
+        [
+         11.9,
+         49.4
+        ],
+        [
+         10.5,
+         53.3
+        ],
+        [
+         10.3,
+         54.7
+        ],
+        [
+         9.5,
+         56.7
+        ],
+        [
+         9.7,
+         58.3
+        ],
+        [
+         10.0,
+         58.3
+        ],
+        [
+         11.1,
+         56.9
+        ],
+        [
+         14.1,
+         57.2
+        ],
+        [
+         14.1,
+         56.7
+        ],
+        [
+         14.7,
+         55.8
+        ],
+        [
+         15.5,
+         55.8
+        ],
+        [
+         16.1,
+         56.7
+        ],
+        [
+         16.6,
+         56.7
+        ],
+        [
+         18.4,
+         52.8
+        ],
+        [
+         18.8,
+         52.5
+        ],
+        [
+         19.2,
+         53.1
+        ],
+        [
+         20.5,
+         52.8
+        ],
+        [
+         20.8,
+         52.2
+        ]
+       ]
+      },
+      {
+       "on": "gend",
+       "x": 27.5,
+       "y": 82.0
+      }
+     ]
+    }
+   ],
+   "frame": {
+    "things": [
+     [
+      9.5,
+      45.6,
+      20.8,
+      58.3
+     ],
+     [
+      22.7,
+      60.6,
+      35.0,
+      65.0
+     ],
+     [
+      25.6,
+      78.9,
+      29.5,
+      85.6
+     ],
+     [
+      25.3,
+      78.3,
+      29.8,
+      86.3
+     ]
+    ],
+    "subject": [
+     9.5,
+     45.6,
+     35.0,
+     85.6
+    ]
+   }
+  },
+  {
+   "id": "S6",
+   "title": "Kisaan ka khet",
+   "key": "Kisaan ke hisaab se woh gend 110 km per ghanta se chal rahi hai.",
+   "covers": [],
+   "place": "Kisaan ka khet",
+   "aside": true,
+   "analogy": false,
+   "visual": {
+    "type": "photo",
+    "image_prompt": "16:9 wide real photograph, natural colours, documentary quality, everything sharp, soft morning daylight from the left, of flat farmland in North India. One straight railway track on a pale grey ballast bed runs perfectly level across the whole picture from the left edge to the right edge at about 50 percent of the height from the top. On the track stands ONE short red passenger rail car with a cream band along its side and a driver's cab at its right end, facing right, the whole car and its wheels in view, from x 10 to x 56 and from y 27 to y 49; the track to its right, from x 57 to the right edge, is clear and empty. The car is shown as a clean cutaway: the middle of its near side wall, from x 20 to x 46, is cut away like a museum cutaway, so its lit inside is open to view: a blue bench seat along the far wall under the windows, a boy of about eleven in a yellow t-shirt sitting on that bench near the left end of the opening (his head at about x 24, y 36), and a clearly visible white ball on the car's plain dark grey floor in front of him at x 31, y 46, drawn large enough to be seen clearly, with open empty floor ahead of it from x 34 to x 45. In the foreground at the bottom left, a farmer seen from behind over his right shoulder, standing still in the wheat and looking at the train: a white dhoti and kurta and a green turban, his head and shoulders at x 6 to x 22, y 56 to y 80, his body below; he stays wholly below and to the left of the car and overlaps nothing of the car or the track. Low green wheat fields fill the ground in front of the track (y 52 to 100) and stay below the rails, so the rails, the car's wheels and its whole body are fully visible; flat fields with a few distant trees beyond the track; a wide clear pale blue sky above the car, plain and empty from y 4 to y 24. Nothing stands between the camera and the car or the track: no poles, no wires, no signals, no trees, no other train, no other people. The places the film uses, each clearly apart and in view (for placing only, never written in the picture): Kisaan, the farmer's head, at x 14, y 62; Train, the rail car's middle, at x 33, y 38; Gend, the white ball, at x 31, y 46; dibbe ke andar gend aage, the open floor ahead of the ball inside the car, at x 40, y 46; patri (baayein), the left part of the track, at x 10, y 50; patri (daayein), the right part of the track, at x 88, y 50; Velocity ka teer, the clear sky above the car, at x 40, y 16. No text, no letters, no numbers, no logos, no signs anywhere, no captions, no watermark.",
+    "svg": "",
+    "library": "",
+    "same_as": "S4",
+    "turn": 0,
+    "steps": [],
+    "parts": [
+     {
+      "id": "train",
+      "name": "Train",
+      "looks": "red rail car with a cream band and a cab at its right end, its side cut open with the boy and the ball inside",
+      "seen": "",
+      "state": 0
+     }
+    ]
+   },
+   "dive": {
+    "x": -1,
+    "y": -1
+   },
+   "enter": "",
+   "mood": "",
+   "sentences": [
+    {
+     "roman": "Kisaan ke hisaab se woh gend 110 km per ghanta se chal rahi hai.",
+     "voice": "किसान के हिसाब से वह गेंद एक सौ दस किलोमीटर पर घंटा से चल रही है।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 36,
+      "y": 46,
+      "scale": 1.0
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [
+      {
+       "part": "train",
+       "do": "go",
+       "toward": [
+        63.6,
+        42.1
+       ],
+       "turns": 0,
+       "rider": "",
+       "with_part": "",
+       "follow": false
+      }
+     ],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [
+      {
+       "id": "teer21a",
+       "kind": "arrow",
+       "points": [
+        [
+         12.0,
+         19.0
+        ],
+        [
+         56.0,
+         19.0
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "colour": "hara",
+       "on": "hisaab",
+       "hand": true
+      },
+      {
+       "id": "teer21at",
+       "kind": "text",
+       "points": [
+        [
+         34.0,
+         14.5
+        ]
+       ],
+       "text": "train: 100 km/h",
+       "style": "gold",
+       "colour": "hara",
+       "on": "hisaab"
+      },
+      {
+       "id": "teer21b",
+       "kind": "arrow",
+       "points": [
+        [
+         56.0,
+         19.0
+        ],
+        [
+         61.0,
+         19.0
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "colour": "aasmani",
+       "on": "gend",
+       "hand": true
+      },
+      {
+       "id": "teer21bt",
+       "kind": "text",
+       "points": [
+        [
+         66.0,
+         19.0
+        ]
+       ],
+       "text": "gend: 10",
+       "style": "gold",
+       "colour": "aasmani",
+       "on": "gend"
+      },
+      {
+       "id": "teer21c",
+       "kind": "arrow",
+       "points": [
+        [
+         12.0,
+         9.0
+        ],
+        [
+         61.0,
+         9.0
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "on": "110",
+       "hand": true
+      },
+      {
+       "id": "teer21ct",
+       "kind": "text",
+       "points": [
+        [
+         78.0,
+         9.0
+        ]
+       ],
+       "text": "100 + 10 = 110 km/h",
+       "style": "gold",
+       "on": "110"
+      }
+     ],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "names": [
+      {
+       "on": "Kisaan",
+       "x": 15.0,
+       "y": 76.0,
+       "poly": [
+        [
+         17.2,
+         68.9
+        ],
+        [
+         19.4,
+         71.9
+        ],
+        [
+         20.0,
+         73.6
+        ],
+        [
+         21.4,
+         88.6
+        ],
+        [
+         21.2,
+         91.9
+        ],
+        [
+         16.9,
+         94.4
+        ],
+        [
+         12.8,
+         94.7
+        ],
+        [
+         11.6,
+         93.6
+        ],
+        [
+         9.5,
+         85.8
+        ],
+        [
+         11.1,
+         72.8
+        ],
+        [
+         12.2,
+         70.3
+        ],
+        [
+         14.8,
+         68.3
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "frame": {
+    "things": [
+     [
+      9.5,
+      68.3,
+      21.4,
+      94.7
+     ],
+     [
+      28.4,
+      36.7,
+      50.8,
+      51.1
+     ],
+     [
+      52.0,
+      44.4,
+      65.5,
+      51.4
+     ],
+     [
+      31.3,
+      47.3,
+      35.0,
+      52.6
+     ],
+     [
+      10.0,
+      26.5,
+      68.0,
+      58.0
+     ]
+    ],
+    "subject": [
+     9.5,
+     36.7,
+     65.5,
+     94.7
+    ]
+   }
+  },
+  {
+   "id": "S7",
+   "title": "Saath chalti gaadiyan",
+   "key": "Takkar mein bhi yeh relative velocity bahut maayne rakhti hai, kyunki yahi batati hai ki do gaadiyan kitni tezi se ek do",
+   "covers": [],
+   "place": "Saath chalti gaadiyan",
+   "aside": true,
+   "analogy": false,
+   "visual": {
+    "type": "photo",
+    "image_prompt": "16:9 real aerial photograph taken by a drone looking straight down, natural colours, documentary quality, everything sharp, soft morning daylight from the left, of a straight two-lane grey asphalt road crossing flat green farmland in North India. The road runs perfectly straight and level across the whole picture from the left edge to the right edge, between y 34 and y 64, with a white dashed centre line along y 49: the upper (left-hand) lane from y 35 to y 48 and the lower (right-hand) lane from y 50 to y 63. Two cars, both facing right and driving to the right, each whole and sharp with a soft shadow, seen exactly from above: a grey sedan in the upper lane from x 50 to x 62 (its middle at x 56, y 42), and a blue sedan in the lower lane behind it, further left, from x 14 to x 26 (its middle at x 20, y 56). The rest of the road is empty, above all the lower lane beside, just under and ahead of the grey car, and the whole road ahead of the grey car (x 64 to the right edge). Flat green crop fields fill the picture above the road (y 0 to 33) and below it (y 65 to 100), plain and open; the field just above the grey car and the field areas at the upper left (x 10 to x 34, y 8 to y 26) and the upper right (x 66 to x 90, y 8 to y 26) stay plain and empty. No other vehicles, no people, no animals, no trees, poles or wires over the road or anywhere near the cars, nothing over the cars. The places the film uses, each clearly apart and in view (for placing only, never written in the picture): Do gaadiyan, the two cars, the blue one at x 20, y 56 and the grey one at x 56, y 42; dono lane par peeche, the empty road behind them at the left end, at x 6, y 49; paas, the empty lower lane beside and just behind the grey car, at x 55, y 57; baayan lane ki or (zara sa), the empty strip of the lower lane just under the grey car, at x 56, y 50; daayan lane, the empty lower lane further ahead, at x 78, y 57; aage, the empty road ahead, at x 88, y 49; Velocity ka teer, the empty upper lane just ahead of the grey car, at x 74, y 42; Vajan ka nishaan, the plain field just above the grey car, at x 56, y 28; kam, the plain field at the upper left, at x 16, y 14; kam wali taraf, at x 30, y 22; zyada, the plain field at the upper right, at x 84, y 14; zyada wali taraf, at x 70, y 22. No text, no letters, no numbers, no logos, no road signs, no road writing anywhere, no captions, no watermark.",
+    "svg": "",
+    "library": "",
+    "same_as": "",
+    "turn": 0,
+    "steps": [],
+    "parts": [
+     {
+      "id": "neeli_gaadi",
+      "name": "Do gaadiyan",
+      "looks": "the blue sedan in the lower lane, seen from above, with its shadow",
+      "seen": "",
+      "state": 0
+     }
+    ]
+   },
+   "dive": {
+    "x": -1,
+    "y": -1
+   },
+   "enter": "",
+   "mood": "",
+   "sentences": [
+    {
+     "roman": "Takkar mein bhi yeh relative velocity bahut maayne rakhti hai, kyunki yahi batati hai ki do gaadiyan kitni tezi se ek doosre ke paas aa rahi hain.",
+     "voice": "टक्कर में भी यह रिलेटिव वेलोसिटी बहुत मायने रखती है, क्योंकि यही बताती है कि दो गाड़ियाँ कितनी तेज़ी से एक दूसरे के पास आ रही हैं।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 52,
+      "y": 52,
+      "scale": 1.0
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [
+      {
+       "part": "neeli_gaadi",
+       "do": "go",
+       "toward": [
+        57.5,
+        61.0
+       ],
+       "turns": 0,
+       "rider": "",
+       "with_part": "",
+       "follow": false
+      }
+     ],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [
+      {
+       "id": "teer22",
+       "kind": "arrow",
+       "points": [
+        [
+         27.0,
+         60.5
+        ],
+        [
+         49.0,
+         60.5
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "on": "paas",
+       "hand": true
+      },
+      {
+       "id": "teer22t",
+       "kind": "text",
+       "points": [
+        [
+         38.0,
+         73.0
+        ]
+       ],
+       "text": "kitni tezi se paas = relative velocity",
+       "style": "gold",
+       "on": "paas"
+      }
+     ],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "names": [
+      {
+       "on": "velocity",
+       "x": 76.0,
+       "y": 47.5,
+       "poly": [
+        [
+         99.8,
+         41.9
+        ],
+        [
+         99.8,
+         66.1
+        ],
+        [
+         0.0,
+         66.1
+        ],
+        [
+         0.0,
+         42.2
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "roman": "Lagbhag ek hi raftaar se saath chalti do gaadiyan halke se chhoo jaayein, toh chot aam taur par bahut kam lagti hai.",
+     "voice": "लगभग एक ही रफ़्तार से साथ चलती दो गाड़ियाँ हल्के से छू जाएँ, तो चोट आम तौर पर बहुत कम लगती है।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 52,
+      "y": 52,
+      "scale": 1.06
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [
+      {
+       "part": "neeli_gaadi",
+       "do": "go",
+       "toward": [
+        57.5,
+        55.8
+       ],
+       "turns": 0,
+       "rider": "",
+       "with_part": "",
+       "follow": false
+      }
+     ],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [
+      {
+       "id": "v23a",
+       "kind": "arrow",
+       "points": [
+        [
+         65.0,
+         47.5
+        ],
+        [
+         77.0,
+         47.5
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "colour": "hara",
+       "on": "raftaar",
+       "hand": true
+      },
+      {
+       "id": "v23b",
+       "kind": "arrow",
+       "points": [
+        [
+         65.0,
+         56.5
+        ],
+        [
+         77.0,
+         56.5
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "colour": "hara",
+       "on": "raftaar",
+       "hand": true
+      },
+      {
+       "id": "chhoo23",
+       "kind": "ring",
+       "points": [
+        [
+         56.0,
+         51.6
+        ]
+       ],
+       "size": 3,
+       "text": "",
+       "style": "gold",
+       "on": "chhoo"
+      }
+     ],
+     "unsketch": [
+      {
+       "id": "teer22",
+       "how": "fade",
+       "on": "Lagbhag"
+      },
+      {
+       "id": "teer22t",
+       "how": "fade",
+       "on": "Lagbhag"
+      }
+     ],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [
+      {
+       "kind": "pop",
+       "on": "chhoo"
+      }
+     ],
+     "voices": []
+    },
+    {
+     "roman": "Par takkar kitni zor ki hogi, yeh gaadiyon ke mass par bhi tika hai, aur is par ki unki velocity kitni aur kitni jaldi badli.",
+     "voice": "पर टक्कर कितनी ज़ोर की होगी, यह गाड़ियों के मास पर भी टिका है, और इस पर कि उनकी वेलोसिटी कितनी और कितनी जल्दी बदली।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 53,
+      "y": 47,
+      "scale": 1.0
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [
+      {
+       "id": "zor24",
+       "kind": "text",
+       "points": [
+        [
+         56.0,
+         30.0
+        ]
+       ],
+       "text": "takkar ka zor",
+       "style": "gold",
+       "on": "zor"
+      },
+      {
+       "id": "zor24r",
+       "kind": "ring",
+       "points": [
+        [
+         56.0,
+         51.6
+        ]
+       ],
+       "size": 4,
+       "text": "",
+       "style": "gold",
+       "on": "zor"
+      },
+      {
+       "id": "chinh24-1",
+       "kind": "text",
+       "points": [
+        [
+         58.0,
+         38.5
+        ]
+       ],
+       "text": "mass (kg)",
+       "style": "gold",
+       "on": "mass"
+      },
+      {
+       "id": "chinh24-2",
+       "kind": "text",
+       "points": [
+        [
+         55.5,
+         64.0
+        ]
+       ],
+       "text": "mass (kg)",
+       "style": "gold",
+       "on": "mass"
+      },
+      {
+       "id": "chamak24",
+       "kind": "sparkle",
+       "points": [
+        [
+         58.0,
+         47.5
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "on": "mass"
+      },
+      {
+       "id": "chamak24b",
+       "kind": "sparkle",
+       "points": [
+        [
+         55.5,
+         55.8
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "on": "mass"
+      },
+      {
+       "id": "v24a",
+       "kind": "arrow",
+       "points": [
+        [
+         65.0,
+         47.5
+        ],
+        [
+         69.0,
+         47.5
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "colour": "hara",
+       "on": "badli",
+       "hand": true
+      },
+      {
+       "id": "v24b",
+       "kind": "arrow",
+       "points": [
+        [
+         65.0,
+         56.5
+        ],
+        [
+         69.0,
+         56.5
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "colour": "hara",
+       "on": "badli",
+       "hand": true
+      },
+      {
+       "id": "v24t",
+       "kind": "text",
+       "points": [
+        [
+         84.0,
+         52.0
+        ]
+       ],
+       "text": "velocity kitni jaldi badli",
+       "style": "gold",
+       "colour": "hara",
+       "on": "jaldi"
+      }
+     ],
+     "unsketch": [
+      {
+       "id": "chhoo23",
+       "how": "fade",
+       "on": "takkar"
+      },
+      {
+       "id": "v23a",
+       "how": "fade",
+       "on": "badli"
+      },
+      {
+       "id": "v23b",
+       "how": "fade",
+       "on": "badli"
+      }
+     ],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [
+      {
+       "kind": "chime",
+       "on": "mass"
+      }
+     ],
+     "voices": [],
+     "names": [
+      {
+       "on": "velocity",
+       "x": 76.0,
+       "y": 47.5,
+       "poly": [
+        [
+         99.8,
+         41.9
+        ],
+        [
+         99.8,
+         66.1
+        ],
+        [
+         0.0,
+         66.1
+        ],
+        [
+         0.0,
+         42.2
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "frame": {
+    "things": [
+     [
+      15.0,
+      55.5,
+      30.0,
+      66.5
+     ]
+    ],
+    "subject": null
+   }
+  },
+  {
+   "id": "S8",
+   "title": "Chapter ka naksha",
+   "key": "Yeh force ki baat hai, jo Chapter 4 mein aayegi.",
+   "covers": [],
+   "place": "Chapter ka naksha",
+   "aside": false,
+   "visual": {
+    "type": "photo",
+    "image_prompt": "16:9 real photograph seen from straight above, natural colours, everything sharp, soft daylight from the left, of a plain light wooden table top. On the left, two small die-cast toy cars side by side, one blue and one grey, both facing right, from x 8 to x 24 and y 46 to y 66. To their right, three plain blank cream paper cards in one row, each like a book's chapter divider with a small tab on its top edge, evenly spaced and clearly apart: the left card from x 32 to x 48, the middle card from x 54 to x 70, the right card from x 76 to x 92, all three from y 36 to y 70. The cards are completely blank: nothing printed, written or drawn on them. Plain open table above the cards (y 6 to y 32) and below them (y 72 to 100), and plain gaps between the cards. Nothing else on the table: no pens, no books, no hands. The places the film uses, each clearly apart and in view (for placing only, never written in the picture): Saath chalti gaadiyan, the two toy cars, at x 16, y 56; Chapter ke nishaan, the middle card, at x 62, y 53; Chapter 4: force, the upper half of the right card, at x 84, y 46; Force ka teer, the lower half of the right card, at x 84, y 62. No text, no letters, no numbers, no logos, no signs anywhere, no captions, no watermark.",
+    "svg": "",
+    "library": "",
+    "same_as": "",
+    "turn": 0,
+    "steps": [],
+    "parts": []
+   },
+   "dive": {
+    "x": -1,
+    "y": -1
+   },
+   "enter": "zoom_out",
+   "mood": "",
+   "sentences": [
+    {
+     "roman": "Yeh force ki baat hai, jo Chapter 4 mein aayegi.",
+     "voice": "यह फ़ोर्स की बात है, जो चैप्टर चार में आएगी।",
+     "pins": [
+      {
+       "label": "Chapter 4: force",
+       "x": 86.5,
+       "y": 44.0,
+       "card": false,
+       "bubble": false
+      }
+     ],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 50,
+      "y": 50,
+      "scale": 1.0
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "hook",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [
+      {
+       "id": "area25",
+       "kind": "area",
+       "points": [
+        [
+         95.9,
+         37.2
+        ],
+        [
+         95.9,
+         68.9
+        ],
+        [
+         95.6,
+         69.4
+        ],
+        [
+         77.0,
+         69.2
+        ],
+        [
+         77.2,
+         36.7
+        ],
+        [
+         88.3,
+         33.3
+        ],
+        [
+         92.5,
+         33.3
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "on": "Chapter"
+      },
+      {
+       "id": "jod25",
+       "kind": "arrow",
+       "points": [
+        [
+         17.0,
+         68.0
+        ],
+        [
+         17.0,
+         77.0
+        ],
+        [
+         84.0,
+         77.0
+        ],
+        [
+         84.0,
+         71.5
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "on": "baat",
+       "hand": true
+      },
+      {
+       "id": "force25",
+       "kind": "arrow",
+       "points": [
+        [
+         79.0,
+         60.0
+        ],
+        [
+         93.0,
+         60.0
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "colour": "#d81b60",
+       "on": "force",
+       "hand": true
+      }
+     ],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "names": [
+      {
+       "on": "force",
+       "x": 86.5,
+       "y": 44.0,
+       "poly": [
+        [
+         95.9,
+         37.2
+        ],
+        [
+         95.9,
+         68.9
+        ],
+        [
+         95.6,
+         69.4
+        ],
+        [
+         77.0,
+         69.2
+        ],
+        [
+         77.2,
+         36.7
+        ],
+        [
+         88.3,
+         33.3
+        ],
+        [
+         92.5,
+         33.3
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "abstract": true,
+   "frame": {
+    "things": [
+     [
+      54.7,
+      33.3,
+      73.3,
+      69.4
+     ],
+     [
+      77.0,
+      33.3,
+      95.9,
+      69.4
+     ],
+     [
+      77.0,
+      33.3,
+      95.9,
+      69.4
+     ]
+    ],
+    "subject": [
+     54.7,
+     33.3,
+     95.9,
+     69.4
+    ]
+   },
+   "enter_at": {
+    "x": 16,
+    "y": 57
+   }
+  }
+ ],
+ "cheezein": {
+  "roz.train": {
+   "names": [
+    "Train"
+   ],
+   "lines": [
+    1,
+    2,
+    3,
+    5,
+    6,
+    7,
+    8,
+    10,
+    13,
+    18,
+    19,
+    21
+   ]
+  },
+  "roz.doosri-train": {
+   "names": [
+    "Doosri train"
+   ],
+   "lines": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    7,
+    8,
+    9,
+    10,
+    11,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18
+   ]
+  },
+  "roz.patri": {
+   "names": [
+    "Patri"
+   ],
+   "lines": [
+    1
+   ]
+  },
+  "abstract.velocity-ka-teer": {
+   "names": [
+    "Velocity ka teer"
+   ],
+   "lines": [
+    2,
+    7,
+    8,
+    9,
+    11,
+    12,
+    13,
+    14,
+    20,
+    21,
+    22,
+    23,
+    24
+   ]
+  },
+  "roz.kisaan": {
+   "names": [
+    "Kisaan"
+   ],
+   "lines": [
+    3,
+    19,
+    21
+   ]
+  },
+  "roz.khidki": {
+   "names": [
+    "Khidki"
+   ],
+   "lines": [
+    4,
+    14,
+    15,
+    16,
+    17
+   ]
+  },
+  "abstract.naap-ki-lakeer": {
+   "names": [
+    "Naap ki lakeer"
+   ],
+   "lines": [
+    5,
+    17
+   ]
+  },
+  "roz.ghadi": {
+   "names": [
+    "Ghadi"
+   ],
+   "lines": [
+    5,
+    11
+   ]
+  },
+  "abstract.number-line": {
+   "names": [
+    "Number line"
+   ],
+   "lines": [
+    6,
+    9
+   ]
+  },
+  "roz.baccha": {
+   "names": [
+    "Baccha (aap)"
+   ],
+   "lines": [
+    16
+   ]
+  },
+  "roz.platform": {
+   "names": [
+    "Platform"
+   ],
+   "lines": [
+    18
+   ]
+  },
+  "roz.gend": {
+   "names": [
+    "Gend"
+   ],
+   "lines": [
+    20,
+    21
+   ]
+  },
+  "roz.do-gaadiyan": {
+   "names": [
+    "Do gaadiyan"
+   ],
+   "lines": [
+    22,
+    23,
+    24
+   ]
+  },
+  "abstract.vajan-ka-nishaan": {
+   "names": [
+    "Vajan ka nishaan"
+   ],
+   "lines": [
+    24
+   ]
+  },
+  "abstract.chapter-ke-nishaan": {
+   "names": [
+    "Chapter ke nishaan"
+   ],
+   "lines": [
+    25
+   ]
+  },
+  "abstract.force-ka-teer": {
+   "names": [
+    "Force ka teer"
+   ],
+   "lines": [
+    25
+   ]
+  }
+ }
+}

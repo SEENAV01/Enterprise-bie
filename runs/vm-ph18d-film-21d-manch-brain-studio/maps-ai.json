@@ -1,0 +1,409 @@
+{
+ "schema": "bie.world-map/1",
+ "worlds": {
+  "Kisaan ka khet": {
+   "picture": "khet",
+   "type": "photo",
+   "at": {
+    "Kisaan": [
+     15,
+     76
+    ],
+    "Train": [
+     58,
+     44
+    ],
+    "Gend": [
+     33.1,
+     50
+    ],
+    "dibbe ke andar gend aage": [
+     44,
+     51
+    ],
+    "patri (baayein)": [
+     5,
+     58
+    ],
+    "patri (daayein)": [
+     60,
+     50
+    ],
+    "Velocity ka teer": [
+     40,
+     16
+    ]
+   },
+   "clear": [
+    [
+     25,
+     12
+    ],
+    [
+     60,
+     12
+    ],
+    [
+     86,
+     30
+    ]
+   ],
+   "parts": [
+    {
+     "id": "gend",
+     "name": "Gend",
+     "seen": "front",
+     "looks": "white ball on the floor of the cut-open rail car",
+     "box": [
+      31.3,
+      47.3,
+      35,
+      52.6
+     ],
+     "inside": [
+      [
+       33.1,
+       50
+      ]
+     ],
+     "outside": [
+      [
+       30,
+       50.5
+      ],
+      [
+       36.5,
+       50.5
+      ],
+      [
+       33,
+       46
+      ],
+      [
+       28,
+       47
+      ]
+     ]
+    },
+    {
+     "id": "train",
+     "name": "Train",
+     "seen": "",
+     "looks": "red rail car with a cream band and a cab at its right end, its side cut open with the boy and the ball inside",
+     "box": [
+      10,
+      26.5,
+      68,
+      58
+     ],
+     "inside": [
+      [
+       15,
+       42
+      ],
+      [
+       60,
+       42
+      ],
+      [
+       40,
+       29
+      ],
+      [
+       37,
+       38
+      ],
+      [
+       64,
+       40
+      ],
+      [
+       25,
+       55.5
+      ],
+      [
+       52,
+       55.5
+      ]
+     ],
+     "outside": [
+      [
+       5,
+       20
+      ],
+      [
+       75,
+       45
+      ],
+      [
+       40,
+       62
+      ],
+      [
+       5,
+       58
+      ],
+      [
+       75,
+       58
+      ],
+      [
+       72,
+       52
+      ]
+     ]
+    }
+   ]
+  },
+  "Train ke andar": {
+   "picture": "dibba",
+   "type": "photo",
+   "at": {
+    "Baccha (aap)": [
+     16,
+     55
+    ],
+    "bacche ki seat": [
+     32,
+     62
+    ],
+    "Gend": [
+     27.5,
+     82
+    ],
+    "Velocity ka teer": [
+     40,
+     77
+    ],
+    "dibbe ka aagla sira": [
+     91,
+     82
+    ]
+   },
+   "clear": [
+    [
+     50,
+     6
+    ],
+    [
+     80,
+     6
+    ],
+    [
+     62,
+     80
+    ]
+   ],
+   "from": {
+    "world": "Kisaan ka khet",
+    "at": [
+     37,
+     42
+    ]
+   },
+   "parts": [
+    {
+     "id": "gend",
+     "name": "Gend",
+     "seen": "front",
+     "looks": "white football on the dark grey floor of the coach",
+     "box": [
+      25.3,
+      78.3,
+      29.8,
+      86.3
+     ],
+     "inside": [
+      [
+       27.5,
+       82
+      ]
+     ],
+     "outside": [
+      [
+       23,
+       82
+      ],
+      [
+       32,
+       82
+      ],
+      [
+       27.5,
+       76
+      ],
+      [
+       21,
+       77
+      ]
+     ]
+    }
+   ]
+  },
+  "Saath chalti gaadiyan": {
+   "picture": "sadak",
+   "type": "photo",
+   "at": {
+    "Do gaadiyan": [
+     [
+      20.5,
+      60.3
+     ],
+     [
+      58,
+      47.5
+     ]
+    ],
+    "dono lane par peeche": [
+     8,
+     53.5
+    ],
+    "paas": [
+     57.5,
+     61
+    ],
+    "baayan lane ki or (zara sa)": [
+     57.5,
+     55.8
+    ],
+    "daayan lane": [
+     80,
+     60.5
+    ],
+    "aage": [
+     88,
+     53.5
+    ],
+    "Velocity ka teer": [
+     76,
+     47.5
+    ],
+    "Vajan ka nishaan": [
+     58,
+     32
+    ],
+    "kam": [
+     14,
+     18
+    ],
+    "kam wali taraf": [
+     30,
+     26
+    ],
+    "zyada": [
+     86,
+     18
+    ],
+    "zyada wali taraf": [
+     70,
+     26
+    ]
+   },
+   "people": [],
+   "clear": [
+    [
+     42,
+     16
+    ],
+    [
+     42,
+     80
+    ],
+    [
+     20,
+     32
+    ]
+   ],
+   "parts": [
+    {
+     "id": "neeli_gaadi",
+     "name": "Do gaadiyan",
+     "seen": "",
+     "looks": "the blue sedan in the lower lane, seen from above, with its shadow",
+     "box": [
+      15,
+      55.5,
+      30,
+      66.5
+     ],
+     "inside": [
+      [
+       20.5,
+       60
+      ],
+      [
+       17,
+       60
+      ],
+      [
+       24,
+       60
+      ],
+      [
+       27.5,
+       62.5
+      ]
+     ],
+     "outside": [
+      [
+       12,
+       60
+      ],
+      [
+       33,
+       60
+      ],
+      [
+       20,
+       53.5
+      ],
+      [
+       20,
+       68
+      ],
+      [
+       58,
+       47.5
+      ]
+     ]
+    }
+   ]
+  },
+  "Chapter ka naksha": {
+   "picture": "naksha",
+   "type": "photo",
+   "at": {
+    "Saath chalti gaadiyan": [
+     16,
+     57
+    ],
+    "Chapter ke nishaan": [
+     64,
+     52
+    ],
+    "Chapter 4: force": [
+     86.5,
+     44
+    ],
+    "Force ka teer": [
+     86.5,
+     60
+    ]
+   },
+   "clear": [
+    [
+     50,
+     15
+    ],
+    [
+     20,
+     30
+    ],
+    [
+     50,
+     80
+    ]
+   ]
+  }
+ }
+}
