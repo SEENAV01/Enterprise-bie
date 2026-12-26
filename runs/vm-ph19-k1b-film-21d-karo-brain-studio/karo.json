@@ -1,0 +1,49 @@
+{
+ "schema": "bie.karo/1",
+ "lines": {
+  "19": [
+   {"chamke": "Kisaan", "shabd": "kisaan"},
+   {"camera": "poora"}
+  ],
+  "20": [
+   {"chamke": "Baccha (aap)", "shabd": "aap"},
+   {"teer": ["Gend", "Velocity ka teer"], "shabd": "aage"},
+   {"likho": "10 km/h (train se)", "par": "Velocity ka teer", "shabd": "aage"},
+   {"chale": "Gend", "tak": "dibbe ka aagla sira", "shabd": "ludhkao"},
+   {"camera": "poora"}
+  ],
+  "21": [
+   {"chale": "Train", "tak": "patri (daayein)", "shabd": "chal"},
+   {"teer": ["Train", "patri (daayein)"], "shabd": "hisaab"},
+   {"likho": "train: 100 km/h", "par": "patri (daayein)", "shabd": "hisaab"},
+   {"teer": ["Gend", "dibbe ke andar gend aage"], "shabd": "gend"},
+   {"likho": "gend: 10 km/h (train se)", "par": "dibbe ke andar gend aage", "shabd": "gend"},
+   {"formula": "100 + 10 = 110\\ \\text{km/h}", "shabd": "110"}
+  ],
+  "22": [
+   {"bada": "Relative velocity", "shabd": "relative"},
+   {"chale": "Do gaadiyan", "tak": "paas", "shabd": "paas"},
+   {"teer": ["Do gaadiyan", "paas"], "shabd": "tezi"},
+   {"likho": "kitni tezi se paas", "par": "paas", "shabd": "tezi"},
+   {"camera": "poora"}
+  ],
+  "23": [
+   {"teer": ["baayan lane ki or (zara sa)", "aage"], "shabd": "raftaar"},
+   {"likho": "ek hi raftaar", "par": "aage", "shabd": "raftaar"},
+   {"chale": "Do gaadiyan", "tak": "baayan lane ki or (zara sa)", "shabd": "chhoo"},
+   {"chamke": "baayan lane ki or (zara sa)", "shabd": "chhoo"},
+   {"camera": "poora"}
+  ],
+  "24": [
+   {"likho": "mass (kg)", "par": "Vajan ka nishaan", "shabd": "mass"},
+   {"likho": "mass (kg)", "par": "paas", "shabd": "mass"},
+   {"likho": "velocity kitni jaldi badli", "par": "Velocity ka teer", "shabd": "badli"},
+   {"camera": "poora"}
+  ],
+  "25": [
+   {"teer": ["Saath chalti gaadiyan", "Force ka teer"], "shabd": "force"},
+   {"likho": "Chapter 4: force", "par": "Chapter 4: force", "shabd": "Chapter"},
+   {"camera": "poora"}
+  ]
+ }
+}
