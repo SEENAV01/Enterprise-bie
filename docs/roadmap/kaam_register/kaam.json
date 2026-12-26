@@ -6529,5 +6529,38 @@
    "bie/brain/taiyaari.py",
    "tools/taiyaari_check.py"
   ]
+ },
+ {
+  "id": "K168",
+  "a": "09 Film: player, look aur render",
+  "m": [
+   "L1",
+   "L3",
+   "L5"
+  ],
+  "n": "Cheezon ke card (vastu): ek cheez, code se har avastha; aur photo-look manch",
+  "ky": "Navin (26 Dec 21:22): library ka asli kaam states aur properties hain, code se, bina AI (tag id); 23:20: film mein chitra jaisa roop nahi (PH-8). 2.2b ki dono review: 'Δt patti sikud nahi sakti'.",
+  "k": "Card = data ki file (properties hadd ke saath, banao, naksha, jagah, avastha, HOLD); cheez doosri ke number par khadi hoti hai (bindu number line par, jeeva graph par), 'jod' se number ek hi sach se; film ke tay form mein duniya (cheezein) aur badlo; banne se pehle jaanch: frame se bahar, shabd par shabd, hadd, heading ke model se bahar ki rekha. Manch: ek photo ki jagah par gati model se chalti cheezein.",
+  "u": "16 card (number line, patti, bindu, nishaan, meter, teer, bhaag, ghadi, graph, vakra, jeeva, tukde, area, tikona, leti, dabba): pehle 4 ke baad engine band, baaki 12 sirf data. Ginti: Ch 2 ki 1313 lines mein 712 (54%) naap wali duniya mein. 2.2b ki limit wali 9 lines ki Claude ki jhalak: pehli nazar mein 15 galti, code sudharne ke baad 2 (BIE run nahi).",
+  "s": "1 IMPLEMENTED (card); manch 2 INTEGRATED.",
+  "h": "PR #596, main par (27 Dec): card, engine, tay form mein; asli roop (dial, stoma) PR #597.",
+  "as": "→ 7.1, 2.9",
+  "b": "bie/brain/vastu.py; bie/brain/vastu_card/; bie/brain/manch.py; studio_player.html (things, stage); tools/vm_claude_film.py (karo_task, lay_things); tools/film_manch.py",
+  "d": "Film ki naap wali duniya, bina Codex ki tasveer aur bina jagah wale AI kadam ke.",
+  "ag": "2.2b VM par (job ph20-a), phir nayi filmon mein naap wali duniya bina tasveer (7.1).",
+  "r": [
+   "PH-3",
+   "PH-8"
+  ],
+  "lv": "1",
+  "ran": false,
+  "first": null,
+  "last": null,
+  "nf": 3,
+  "files": [
+   "bie/brain/vastu.py",
+   "bie/brain/manch.py",
+   "tools/film_manch.py"
+  ]
  }
 ]
