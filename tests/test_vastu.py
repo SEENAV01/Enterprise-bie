@@ -256,6 +256,22 @@ class OnTheScreen(unittest.TestCase):
         self.assertEqual(len({x[1] for x in got}), 1)                          # the leaf at the side: not one pixel moved
         self.assertEqual(self.errors, [])
 
+    def test_a_carriers_mouths_close_by_turns_and_the_membrane_stays_still(self):
+        """BIE's own picture (job vastu-roop-b) of a carrier open at both ends: one picture for its three states."""
+        card = vastu.cards_of(["jeev.carrier"])["jeev.carrier"]
+        got = self.tab.evaluate("""async(C)=>{const g=document.createElementNS(NS,'g'),out=[];wsvg.appendChild(g);const it={C,g};
+            const say=(u,n)=>thPaint(it,thDraw(C,thEnv(C,{upar:u,neeche:n,chaudai:100},null,0,0)));say(1,0);
+            const fo=g.querySelector('foreignObject');for(let i=0;i<60&&fo._w.need;i++)await new Promise(r=>setTimeout(r,50));
+            for(const [u,n] of [[1,0],[0,0],[0,1]]){say(u,n);const {gl}=fo._w,w=gl.drawingBufferWidth,h=gl.drawingBufferHeight,far=new Uint8Array(4*(w*.3|0)*(h*.2|0));
+              const dark=y=>{const r=new Uint8Array(w*4);gl.readPixels(0,h-1-(h*y|0),w,1,gl.RGBA,gl.UNSIGNED_BYTE,r);let d=0;for(let i=w*.4|0;i<w*.6;i++)if(r[i*4+1]<60)d++;return d/w;};
+              gl.readPixels(0,h*.36|0,w*.3|0,h*.2|0,gl.RGBA,gl.UNSIGNED_BYTE,far);let sum=0;for(const v of far)sum=(sum*31+v)%1000003;out.push([dark(.2),dark(.82),sum]);}g.remove();return out;}""", card)
+        up, shut, down = got
+        self.assertTrue(up[0] > 0.08 and up[1] < 0.03, got)                    # open above, closed below
+        self.assertTrue(shut[0] < 0.03 and shut[1] < 0.03, got)
+        self.assertTrue(down[0] < 0.03 and down[1] > 0.08, got)
+        self.assertEqual(len({x[2] for x in got}), 1)                          # the membrane beside it: not one pixel moved
+        self.assertEqual(self.errors, [])
+
     def test_a_tied_number_is_right_on_the_way_too(self):
         got = self.tab.evaluate("""()=>{const G={x_se:0,x_tak:6,x_kadam:1,y_se:0,y_tak:20,y_kadam:5};
             const it=(naam,maan,jod)=>({naam,C:{maan:{},banao:[]},par:'',x:0,y:0,dx:0,dy:0,now:maan,jod:jod||{},tw:{},dirty:true,g:document.createElementNS(NS,'g')});

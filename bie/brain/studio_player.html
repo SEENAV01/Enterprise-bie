@@ -1715,10 +1715,13 @@ function thPaint(it,G){const box=it.g,f=v=>(+v).toFixed(3);let j=0;
 // one picture of a thing standing open, closed and opened by code: each row's two walls go towards the line they close on,
 // what is near a wall goes with it whole, farther on it eases to nothing, and beyond its reach no pixel moves (the way of
 // Astra's route A, 27 December 2026; one picture, no drift). The graphics chip does it, so a tablet keeps its pace.
-const THW='precision highp float;varying vec2 v;uniform sampler2D t,p;uniform vec4 y,ax;uniform vec2 q2;uniform float reach;'+
+const THW='precision highp float;varying vec2 v;uniform sampler2D t,p;uniform vec4 y,ax;uniform vec2 q2;uniform vec2 sthir;uniform float reach,badan;'+
   'float un(vec2 c){return c.x*255./256.+c.y*255./65536.;}'+
   'void go(vec2 y,vec2 ax,float q,float line,inout vec2 s,inout float sh){if(v.y>y.x&&v.y<y.y){float u=(v.y-y.x)/(y.y-y.x);vec4 r=texture2D(p,vec2(u*(255./256.)+.5/256.,line));float L=un(r.rg),R=un(r.ba),c=mix(ax.x,ax.y,u);'+
-  'float lo=L+(c-L)*q,hi=R-(R-c)*q,near=.012;if(v.x<lo||v.x>hi){float side=v.x>hi?1.:-1.,d=side>0.?v.x-hi:lo-v.x,k=side>0.?R-c:c-L;float w=1.-smoothstep(reach*.3,reach,d);'+
+  'float lo=L+(c-L)*q,hi=R-(R-c)*q,near=.012;if(v.x<lo||v.x>hi){float side=v.x>hi?1.:-1.,d=side>0.?v.x-hi:lo-v.x,k=side>0.?R-c:c-L;'+
+  // a thing with a body of its own on a plain ground (a protein's arm) goes over whole, badan wide, and the ground beyond
+  // it takes up the rest; in the rows of ``sthir`` (the membrane it stands in) nothing beyond the body moves
+  'float m=badan>0.?smoothstep(.01,.04,k)*smoothstep(0.,.11,max(sthir.x-v.y,v.y-sthir.y)):0.,a0=mix(reach*.3,badan,m),a1=mix(reach,badan+max(.2,2.*k),m);float w=1.-smoothstep(a0,a1,d);'+
   's.x=v.x+side*k*q*w;sh=1.-.45*q*(1.-smoothstep(0.,near,d))*smoothstep(0.,.03,k);}else{sh=1.-.5*q*smoothstep(0.,.03,R-L);}}}'+
   'void main(){vec2 s=v;float sh=1.;go(y.xy,ax.xy,q2.x,.25,s,sh);go(y.zw,ax.zw,q2.y,.75,s,sh);gl_FragColor=vec4(texture2D(t,s).rgb*sh,1.);}';
 function thWalls(host,it,q){let D=host._w;if(!D){D=host._w={need:1};const cv=document.createElement('canvas');cv.style.cssText='width:100%;height:100%;display:block';host.appendChild(cv);
@@ -1732,7 +1735,7 @@ function thWalls(host,it,q){let D=host._w;if(!D){D=host._w={need:1};const cv=doc
         [1,2].forEach((c,n)=>{const z=Math.round((A[c]+(B[c]-A[c])*u)*65535);row[k*1024+i*4+n*2]=z>>8;row[k*1024+i*4+n*2+1]=z&255;});}});
       const tex=(n,put,fil)=>{gl.activeTexture(gl.TEXTURE0+n);gl.bindTexture(gl.TEXTURE_2D,gl.createTexture());put();[gl.TEXTURE_MIN_FILTER,gl.TEXTURE_MAG_FILTER].forEach(k=>gl.texParameteri(gl.TEXTURE_2D,k,fil));[gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T].forEach(k=>gl.texParameteri(gl.TEXTURE_2D,k,gl.CLAMP_TO_EDGE));};
       tex(0,()=>gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,im),gl.LINEAR);tex(1,()=>gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,256,2,0,gl.RGBA,gl.UNSIGNED_BYTE,row),gl.NEAREST);
-      const U=n=>gl.getUniformLocation(pr,n);gl.uniform1i(U('t'),0);gl.uniform1i(U('p'),1);gl.uniform4f(U('y'),...ys);gl.uniform4f(U('ax'),...axs);gl.uniform1f(U('reach'),+W.reach||.24);
+      const U=n=>gl.getUniformLocation(pr,n);gl.uniform1i(U('t'),0);gl.uniform1i(U('p'),1);gl.uniform4f(U('y'),...ys);gl.uniform4f(U('ax'),...axs);gl.uniform1f(U('reach'),+W.reach||.24);gl.uniform1f(U('badan'),+W.badan||0);gl.uniform2f(U('sthir'),...(W.sthir||[2,-2]));
       gl.viewport(0,0,cv.width,cv.height);D.gl=gl;D.q=U('q2');D.need=0;D.go();};
     D.go=()=>{if(D.need)return;D.gl.uniform2f(D.q,1-D.open[0],1-(D.open.length>1?D.open[1]:1));D.gl.drawArrays(D.gl.TRIANGLE_STRIP,0,4);};im.src=(it.C.tasveer||{})[q.src]||'';}
   if(String(D.open)!==String(q.khula)){D.open=q.khula;D.go();}}
