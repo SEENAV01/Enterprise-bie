@@ -1,0 +1,45 @@
+{
+ "cost_inr": 0.0,
+ "error": null,
+ "exit_code": 0,
+ "failed_parts": null,
+ "finished_at": 1798320115.5750644,
+ "ganit": {
+  "ready": true
+ },
+ "images_made": 2,
+ "job": "vastu-roop-b",
+ "map_status": null,
+ "minutes": 13.6,
+ "ocr": {
+  "how": "unpacked earlier",
+  "version": "tesseract 5.3.4"
+ },
+ "plan_usage_after": {
+  "rateLimitResetCredits.availableCount": 0,
+  "rateLimits.planType": "prolite",
+  "rateLimits.primary.resetsAt": 1798843785,
+  "rateLimits.primary.usedPercent": 6,
+  "rateLimits.primary.windowDurationMins": 10080,
+  "rateLimitsByLimitId.codex.planType": "prolite",
+  "rateLimitsByLimitId.codex.primary.resetsAt": 1798843785,
+  "rateLimitsByLimitId.codex.primary.usedPercent": 6,
+  "rateLimitsByLimitId.codex.primary.windowDurationMins": 10080
+ },
+ "plan_usage_before": {
+  "rateLimitResetCredits.availableCount": 0,
+  "rateLimits.planType": "prolite",
+  "rateLimits.primary.resetsAt": 1798843786,
+  "rateLimits.primary.usedPercent": 6,
+  "rateLimits.primary.windowDurationMins": 10080,
+  "rateLimitsByLimitId.codex.planType": "prolite",
+  "rateLimitsByLimitId.codex.primary.resetsAt": 1798843786,
+  "rateLimitsByLimitId.codex.primary.usedPercent": 6,
+  "rateLimitsByLimitId.codex.primary.windowDurationMins": 10080
+ },
+ "quality": null,
+ "results": "blindtest-results:runs/vm-vastu-roop-b-brain-image",
+ "started_at": 1798319298.5208154,
+ "status": "ok",
+ "stop_reason": null
+}
