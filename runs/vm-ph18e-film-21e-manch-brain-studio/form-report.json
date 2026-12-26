@@ -1,0 +1,61 @@
+{
+ "gaps": [
+  "line 2: Phone goes somewhere, and the picture has no cut part of it; its road is drawn",
+  "line 9: Taraaju goes somewhere, and the picture has no cut part of it; its road is drawn",
+  "line 10: bharna-khaali, but nothing of the kit fills and no water rises",
+  "line 12: bharna-khaali, but nothing of the kit fills and no water rises",
+  "line 13: bharna-khaali, but nothing of the kit fills and no water rises",
+  "line 23: bharna-khaali, but nothing of the kit fills and no water rises"
+ ],
+ "shots": 9,
+ "lines": 38,
+ "jagah": [
+  "L2: the name 'naqshe ka bindu = point object' points inside naqshe ka bindu",
+  "L14: the name 'mota jawab' keeps off the picture's parts ([82.0, 70.0] -> [88.0, 76.0])",
+  "L23: the name 'bindu nahi' points inside Bindu"
+ ],
+ "manch": [
+  "S4",
+  "S9"
+ ],
+ "raftaar": {
+  "drishya_second": 27.5,
+  "sabse_lamba": 76.3
+ },
+ "missing_voices": 0,
+ "checks": {
+  "problems": [
+   "S7 sentence 1: 4 pins; at most 3 per sentence",
+   "S3: the photo asks for a 'model'; a photo shows the real thing where it is, at its real size (a real dam and its turbine, not a model of them)",
+   "S1 sentence 2: the chhaya asks this line to show a thing that moves (kriya aana-jaana), but nothing on the screen moves or changes; show it (a move, a part's act, an effect, a step)",
+   "S3 sentence 1: the chhaya asks this line to show a thing that moves (kriya aana-jaana), but nothing on the screen moves or changes; show it (a move, a part's act, an effect, a step)",
+   "S3 sentence 4: the chhaya asks this line to show a thing that fills (kriya bharna-khaali), but nothing on the screen moves or changes; show it (a move, a part's act, an effect, a step)",
+   "no sentence is a prerequisite (what the learner must know first); every film has at least one"
+  ],
+  "pictures": [
+   "shot S4: no picture in pictures.json",
+   "shot S9: no picture in pictures.json"
+  ]
+ },
+ "fixes": [
+  "line 23 badlaav: 'train ke taraaju mein doori ka palda neeche; kankar ke taraaju mein palde barabar' -> 'kankar: size aur chali hui doori lagbhag barabar; train: chali hui doori size se bahut lambi'",
+  "line 23 dekhna: 'kankar apni lambai jitna khiske, uske taraaju ke palde barabar; train lambe raaste par chale, uska doori ka palda neeche; ✓ train par' -> 'kankar apni lambai jitna khiske: size ki naap ki lakeer aur chali hui doori ki naap ki lakeer lagbhag barabar, kankar par ✕ \"bindu nahi\"; train lambe raaste par chale: size ki chhoti lakeer, chali hui doori ki bahut lambi lakeer, ✓ train par'",
+  "line 23 cheezein: ['Kankar', 'Train', 'Taraaju'] -> ['Kankar', 'Train']"
+ ],
+ "sawaal": {
+  "asked": 33,
+  "passed": 24,
+  "failed": [
+   "L16: 'bindu' is on the screen — 'bindu' not shown",
+   "L17: '280 m' is on the screen — '280 m' not shown",
+   "L19: 'bindu nahi' is on the screen — 'bindu nahi' not shown",
+   "L21: 'bindu nahi' is on the screen — 'bindu nahi' not shown",
+   "L28: '600 m' is on the screen — '600 m' not shown",
+   "L28: '400 m' is on the screen — '400 m' not shown",
+   "L30: 'yahan utre tab paar' is on the screen — 'yahan utre tab paar' not shown",
+   "L31: '0 s' is on the screen — '0 s' not shown",
+   "L35: '1000 ÷ 20 = 50 s' is on the screen — '1000 ÷ 20 = 50 s' not shown"
+  ],
+  "unchecked": 50
+ }
+}

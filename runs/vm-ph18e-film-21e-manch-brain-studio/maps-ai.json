@@ -1,0 +1,485 @@
+{
+ "schema": "bie.world-map/1",
+ "worlds": {
+  "Phone ka naqsha": {
+   "picture": "phone-naqsha",
+   "type": "photo",
+   "at": {
+    "Phone": [
+     47.5,
+     56
+    ],
+    "naqshe ki rail line par baayein": [
+     25,
+     77.6
+    ],
+    "daayein": [
+     70,
+     68.7
+    ],
+    "naqshe ka bindu": [
+     32,
+     76.2
+    ],
+    "Bindu": [
+     40,
+     74.6
+    ],
+    "Train": [
+     55,
+     23
+    ]
+   },
+   "clear": [
+    [
+     30,
+     6
+    ],
+    [
+     70,
+     7
+    ],
+    [
+     58,
+     52
+    ]
+   ]
+  },
+  "Rail ka naksha": {
+   "picture": "rail-naksha",
+   "type": "photo",
+   "at": {
+    "Rail line": [
+     [
+      77.6,
+      8.5
+     ],
+     [
+      70,
+      19.5
+     ],
+     [
+      64,
+      26
+     ],
+     [
+      60,
+      31.5
+     ],
+     [
+      55,
+      38
+     ],
+     [
+      50,
+      43
+     ],
+     [
+      40,
+      49.4
+     ],
+     [
+      30,
+      57
+     ],
+     [
+      20,
+      62.7
+     ],
+     [
+      9.4,
+      70.5
+     ]
+    ],
+    "Train": [
+     74.5,
+     13.8
+    ],
+    "Bindu": [
+     68.5,
+     21.8
+    ],
+    "Car": [
+     66,
+     32
+    ],
+    "Hawai jahaaz": [
+     58,
+     9.8
+    ],
+    "lagbhag 1400 km": [
+     38,
+     38
+    ],
+    "lagbhag sahi tasveer": [
+     85,
+     30
+    ]
+   },
+   "clear": [
+    [
+     38,
+     38
+    ],
+    [
+     85,
+     30
+    ],
+    [
+     62,
+     72
+    ]
+   ]
+  },
+  "Taraaju": {
+   "picture": "taraaju-4",
+   "type": "photo",
+   "at": {
+    "Taraaju": [
+     48,
+     55
+    ],
+    "kaanta (beech)": [
+     48.5,
+     12
+    ],
+    "baayein": [
+     42,
+     11
+    ],
+    "daayein": [
+     55,
+     11
+    ],
+    "beech": [
+     48.5,
+     4.5
+    ],
+    "Train": [
+     27.5,
+     53
+    ],
+    "Rail line": [
+     68,
+     74
+    ],
+    "Ghadi": [
+     67.8,
+     65.3
+    ],
+    "palde wali ghadi": [
+     67.8,
+     59.5
+    ],
+    "aapke sawaal ka samay": [
+     81,
+     52
+    ],
+    "much smaller": [
+     27,
+     68
+    ],
+    "bahut chhota": [
+     27,
+     76
+    ],
+    "sateek jawab": [
+     82,
+     28
+    ],
+    "sawaal?": [
+     82,
+     40
+    ],
+    "mota jawab": [
+     82,
+     70
+    ]
+   },
+   "clear": [
+    [
+     72,
+     12
+    ],
+    [
+     10,
+     30
+    ],
+    [
+     88,
+     10
+    ]
+   ]
+  },
+  "Kankar aur train": {
+   "picture": "kankar-train",
+   "type": "photo",
+   "at": {
+    "Kankar": [
+     16.3,
+     63.2
+    ],
+    "Bindu": [
+     16.3,
+     55
+    ],
+    "Train": [
+     66,
+     57
+    ],
+    "Taraaju": [
+     50,
+     28
+    ]
+   },
+   "clear": [
+    [
+     25,
+     20
+    ],
+    [
+     72,
+     25
+    ],
+    [
+     50,
+     40
+    ]
+   ]
+  },
+  "Lattu": {
+   "picture": "lattu",
+   "type": "photo",
+   "at": {
+    "Lattu": [
+     27,
+     48
+    ],
+    "Bindu": [
+     72.6,
+     47.4
+    ],
+    "Ghoomne ka teer": [
+     73,
+     33.5
+    ],
+    "aage": [
+     88,
+     47
+    ],
+    "peeche": [
+     56,
+     47
+    ],
+    "upar": [
+     72.6,
+     22
+    ],
+    "neeche": [
+     72.6,
+     72
+    ]
+   },
+   "painted": [
+    "Bindu"
+   ],
+   "clear": [
+    [
+     50,
+     12
+    ],
+    [
+     90,
+     20
+    ],
+    [
+     56,
+     76
+    ]
+   ],
+   "parts": [
+    {
+     "id": "lattu",
+     "name": "Lattu",
+     "seen": "front",
+     "looks": "laal-peeli dhaariyon wala lakdi ka lattu, upar se, gol",
+     "box": [
+      9,
+      17,
+      45,
+      79
+     ],
+     "inside": [
+      [
+       27,
+       47
+      ],
+      [
+       18,
+       35
+      ],
+      [
+       36,
+       62
+      ],
+      [
+       27,
+       25
+      ]
+     ],
+     "outside": [
+      [
+       50,
+       47
+      ],
+      [
+       27,
+       84
+      ],
+      [
+       5,
+       47
+      ],
+      [
+       27,
+       12
+      ]
+     ]
+    },
+    {
+     "id": "ghoomne-ka-teer",
+     "name": "Ghoomne ka teer",
+     "seen": "front",
+     "looks": "peela gol teer, bindu ke chaaron taraf",
+     "box": [
+      64,
+      31,
+      81.5,
+      63
+     ],
+     "inside": [
+      [
+       64.9,
+       47
+      ],
+      [
+       80.6,
+       47
+      ],
+      [
+       72.5,
+       61.6
+      ],
+      [
+       73,
+       34
+      ]
+     ],
+     "outside": [
+      [
+       72.6,
+       41
+      ],
+      [
+       60,
+       47
+      ],
+      [
+       86,
+       47
+      ],
+      [
+       72.5,
+       68
+      ]
+     ]
+    },
+    {
+     "id": "bindu",
+     "name": "Bindu",
+     "seen": "front",
+     "looks": "chhota gulabi bindu",
+     "box": [
+      71.2,
+      45.2,
+      74,
+      49.6
+     ],
+     "inside": [
+      [
+       72.6,
+       47.4
+      ]
+     ],
+     "outside": [
+      [
+       72.6,
+       42
+      ],
+      [
+       68.5,
+       47.4
+      ],
+      [
+       76.5,
+       47.4
+      ]
+     ]
+    }
+   ]
+  },
+  "Nadi ka pul": {
+   "picture": "nadi-pul",
+   "type": "photo",
+   "at": {
+    "Pul": [
+     60,
+     48
+    ],
+    "Train": [
+     13,
+     50
+    ]
+   },
+   "flow": {
+    "what": "water",
+    "points": [
+     [
+      3,
+      72
+     ],
+     [
+      30,
+      71
+     ],
+     [
+      55,
+      71
+     ],
+     [
+      80,
+      70
+     ],
+     [
+      97,
+      70
+     ]
+    ]
+   },
+   "clear": [
+    [
+     25,
+     20
+    ],
+    [
+     60,
+     22
+    ],
+    [
+     85,
+     25
+    ]
+   ]
+  }
+ }
+}

@@ -1,0 +1,529 @@
+{
+ "schema": "bie.picture-card/1",
+ "id": "680d052ee174f7b1a5f7f2673e2474a541aacef4",
+ "picture": "lattu",
+ "world": "Lattu",
+ "size": [
+  1672,
+  941
+ ],
+ "prompt": "16:9 real photograph seen from straight above, natural colours, everything sharp as if caught by a fast shutter, soft daylight: a plain light wooden table top fills the whole picture. On it at the left-centre a wooden spinning top stands spinning on its point, seen from directly above so its round crown is a perfect circle facing the camera: the small round knob at the top of its axis at x 32 y 44 [lattu ki khadi line], its round body from x 19 to x 45 and y 21 to y 67 [Lattu, at x 32 y 56], painted with bold red and yellow stripes that run out from the centre like the spokes of a wheel (radial wedges, so a turn is easy to see), a soft round shadow around its edge; the upper-right stripes at x 40 y 34 [lattu ka apni jagah ghoomna]. On the right half, plain empty wood, a small glowing pink dot at x 72 y 44 [Bindu], about 2 % of the picture wide, a flat clean mark, not a bead; around it a thin bright yellow curved arrow drawn as a near-full circle of radius about 7 % of the picture width, centred on the dot, its arrowhead at the top at x 72 y 32 [Ghoomne ka teer]. Plain wood around the dot for four marks: to its right x 88 y 44 [aage], to its left x 56 y 44 [peeche], above x 72 y 20 [upar], below x 72 y 66 [neeche]. Nothing else on the table; the bottom 15 % (y 85 to y 100) is plain wood. The words in square brackets are only names for the editor: never write them or any other text in the picture. No text, no letters, no numbers, no logos anywhere, no captions, no watermark.",
+ "naksha": {
+  "people": [],
+  "clear": {
+   "big": [
+    {
+     "at": [
+      76.6,
+      19.4
+     ],
+     "box": [
+      59.4,
+      13.9,
+      93.8,
+      25.0
+     ],
+     "busy": 0.402
+    },
+    {
+     "at": [
+      28.1,
+      11.1
+     ],
+     "box": [
+      10.9,
+      5.6,
+      45.3,
+      16.7
+     ],
+     "busy": 0.408
+    },
+    {
+     "at": [
+      64.1,
+      69.4
+     ],
+     "box": [
+      46.9,
+      63.9,
+      81.2,
+      75.0
+     ],
+     "busy": 0.438
+    },
+    {
+     "at": [
+      67.2,
+      8.3
+     ],
+     "box": [
+      50.0,
+      2.8,
+      84.4,
+      13.9
+     ],
+     "busy": 0.474
+    }
+   ],
+   "label": [
+    {
+     "at": [
+      23.4,
+      9.7
+     ],
+     "box": [
+      15.6,
+      5.6,
+      31.2,
+      13.9
+     ],
+     "busy": 0.364
+    },
+    {
+     "at": [
+      85.9,
+      26.4
+     ],
+     "box": [
+      78.1,
+      22.2,
+      93.8,
+      30.6
+     ],
+     "busy": 0.37
+    },
+    {
+     "at": [
+      71.9,
+      9.7
+     ],
+     "box": [
+      64.1,
+      5.6,
+      79.7,
+      13.9
+     ],
+     "busy": 0.372
+    },
+    {
+     "at": [
+      82.8,
+      70.8
+     ],
+     "box": [
+      75.0,
+      66.7,
+      90.6,
+      75.0
+     ],
+     "busy": 0.38
+    }
+   ],
+   "mark": [
+    {
+     "at": [
+      68.0,
+      9.7
+     ],
+     "box": [
+      64.1,
+      5.6,
+      71.9,
+      13.9
+     ],
+     "busy": 0.329
+    },
+    {
+     "at": [
+      61.7,
+      29.2
+     ],
+     "box": [
+      57.8,
+      25.0,
+      65.6,
+      33.3
+     ],
+     "busy": 0.343
+    },
+    {
+     "at": [
+      89.8,
+      20.8
+     ],
+     "box": [
+      85.9,
+      16.7,
+      93.8,
+      25.0
+     ],
+     "busy": 0.347
+    },
+    {
+     "at": [
+      14.8,
+      12.5
+     ],
+     "box": [
+      10.9,
+      8.3,
+      18.8,
+      16.7
+     ],
+     "busy": 0.351
+    }
+   ]
+  },
+  "at": {
+   "Lattu": [
+    27,
+    48
+   ],
+   "Bindu": [
+    72.6,
+    47.4
+   ],
+   "Ghoomne ka teer": [
+    73,
+    33.5
+   ],
+   "aage": [
+    88,
+    47
+   ],
+   "peeche": [
+    56,
+    47
+   ],
+   "upar": [
+    72.6,
+    22
+   ],
+   "neeche": [
+    72.6,
+    72
+   ]
+  },
+  "parts": [
+   {
+    "id": "lattu",
+    "name": "Lattu",
+    "seen": "front",
+    "looks": "laal-peeli dhaariyon wala lakdi ka lattu, upar se, gol",
+    "box": [
+     9,
+     17,
+     45,
+     79
+    ],
+    "inside": [
+     [
+      27,
+      47
+     ],
+     [
+      18,
+      35
+     ],
+     [
+      36,
+      62
+     ],
+     [
+      27,
+      25
+     ]
+    ],
+    "outside": [
+     [
+      50,
+      47
+     ],
+     [
+      27,
+      84
+     ],
+     [
+      5,
+      47
+     ],
+     [
+      27,
+      12
+     ]
+    ]
+   },
+   {
+    "id": "ghoomne-ka-teer",
+    "name": "Ghoomne ka teer",
+    "seen": "front",
+    "looks": "peela gol teer, bindu ke chaaron taraf",
+    "box": [
+     64,
+     31,
+     81.5,
+     63
+    ],
+    "inside": [
+     [
+      64.9,
+      47
+     ],
+     [
+      80.6,
+      47
+     ],
+     [
+      72.5,
+      61.6
+     ],
+     [
+      73,
+      34
+     ]
+    ],
+    "outside": [
+     [
+      72.6,
+      41
+     ],
+     [
+      60,
+      47
+     ],
+     [
+      86,
+      47
+     ],
+     [
+      72.5,
+      68
+     ]
+    ]
+   },
+   {
+    "id": "bindu",
+    "name": "Bindu",
+    "seen": "front",
+    "looks": "chhota gulabi bindu",
+    "box": [
+     71.2,
+     45.2,
+     74,
+     49.6
+    ],
+    "inside": [
+     [
+      72.6,
+      47.4
+     ]
+    ],
+    "outside": [
+     [
+      72.6,
+      42
+     ],
+     [
+      68.5,
+      47.4
+     ],
+     [
+      76.5,
+      47.4
+     ]
+    ]
+   }
+  ],
+  "painted": [
+   "Bindu"
+  ],
+  "type": "photo",
+  "areas": {
+   "Lattu": {
+    "poly": [
+     [
+      26.4,
+      51.9
+     ],
+     [
+      25.9,
+      51.7
+     ],
+     [
+      25.6,
+      51.4
+     ],
+     [
+      25.2,
+      51.1
+     ],
+     [
+      24.8,
+      50.6
+     ],
+     [
+      24.7,
+      50.0
+     ],
+     [
+      24.4,
+      49.2
+     ],
+     [
+      24.4,
+      48.3
+     ],
+     [
+      24.2,
+      47.8
+     ],
+     [
+      24.2,
+      46.9
+     ],
+     [
+      24.2,
+      46.1
+     ],
+     [
+      24.4,
+      45.6
+     ],
+     [
+      24.5,
+      44.7
+     ],
+     [
+      24.8,
+      44.2
+     ],
+     [
+      25.2,
+      43.6
+     ],
+     [
+      25.5,
+      43.1
+     ],
+     [
+      25.9,
+      42.8
+     ],
+     [
+      26.2,
+      42.5
+     ],
+     [
+      26.7,
+      42.5
+     ],
+     [
+      27.2,
+      42.5
+     ],
+     [
+      27.5,
+      42.5
+     ],
+     [
+      28.0,
+      42.8
+     ],
+     [
+      28.4,
+      43.1
+     ],
+     [
+      28.7,
+      43.6
+     ],
+     [
+      29.1,
+      44.2
+     ],
+     [
+      29.4,
+      44.7
+     ],
+     [
+      29.5,
+      45.3
+     ],
+     [
+      29.7,
+      46.1
+     ],
+     [
+      29.7,
+      46.9
+     ],
+     [
+      29.7,
+      47.5
+     ],
+     [
+      29.7,
+      48.3
+     ],
+     [
+      29.5,
+      49.2
+     ],
+     [
+      29.4,
+      49.7
+     ],
+     [
+      29.1,
+      50.3
+     ],
+     [
+      28.7,
+      50.8
+     ],
+     [
+      28.4,
+      51.4
+     ],
+     [
+      28.1,
+      51.7
+     ],
+     [
+      27.7,
+      51.9
+     ],
+     [
+      27.2,
+      52.2
+     ],
+     [
+      26.9,
+      52.2
+     ]
+    ],
+    "box": [
+     24.2,
+     42.5,
+     29.7,
+     52.2
+    ],
+    "share": 0.4,
+    "by": "sam"
+   }
+  },
+  "areas_v": 5
+ },
+ "source": {
+  "faces": "aankh",
+  "clear": "aankh",
+  "at": "ai-place",
+  "parts": "ai-place",
+  "painted": "ai-place",
+  "type": "ai-place",
+  "areas": "aankh"
+ },
+ "used_in": [],
+ "verdicts": [],
+ "file": "pictures/lattu.jpg"
+}

@@ -1,0 +1,534 @@
+{
+ "schema": "bie.picture-card/1",
+ "id": "9b1d69276a897fa7473afaa23f3360a168999b8e",
+ "picture": "kankar-train",
+ "world": "Kankar aur train",
+ "size": [
+  1672,
+  941
+ ],
+ "prompt": "16:9 real photograph, natural colours, documentary quality, everything sharp, soft morning daylight from the left. On the left in the foreground, the corner of a plain wooden table stands on a grassy hilltop: its top fills x 3 to x 40 and y 60 to y 80, and on it, alone, one small smooth grey pebble about 2 cm across at x 21 y 66 [Kankar], seen close and clearly a small pebble, with plain open air just above it at x 21 y 56 [Bindu]. Behind and to the right, far below the hill, wide flat green farmland with one long straight railway track running from x 44 y 64 to the right edge at y 56, and on it a long red Indian passenger train with a cream band, seen side-on, its locomotive at the right near x 92 y 57, its many coaches stretching back to x 48, its middle at x 70 y 59 [Train]. Nothing stands in front of the pebble or the train. A wide clear pale blue sky fills the upper part (y 0 to y 42) with nothing in it, room for a thought cloud; open sky at x 50 y 28 [Taraaju]. The bottom 15 % (y 85 to y 100) shows only grass and the table's legs, nothing that matters. The words in square brackets are only names for the editor: never write them or any other text in the picture. No text, no letters, no numbers, no logos, no signs anywhere, no captions, no watermark.",
+ "naksha": {
+  "people": [],
+  "clear": {
+   "big": [
+    {
+     "at": [
+      28.1,
+      38.9
+     ],
+     "box": [
+      10.9,
+      33.3,
+      45.3,
+      44.4
+     ],
+     "busy": 0.037
+    },
+    {
+     "at": [
+      67.2,
+      38.9
+     ],
+     "box": [
+      50.0,
+      33.3,
+      84.4,
+      44.4
+     ],
+     "busy": 0.039
+    },
+    {
+     "at": [
+      56.2,
+      22.2
+     ],
+     "box": [
+      39.1,
+      16.7,
+      73.4,
+      27.8
+     ],
+     "busy": 0.04
+    },
+    {
+     "at": [
+      20.3,
+      13.9
+     ],
+     "box": [
+      3.1,
+      8.3,
+      37.5,
+      19.4
+     ],
+     "busy": 0.04
+    }
+   ],
+   "label": [
+    {
+     "at": [
+      60.9,
+      40.3
+     ],
+     "box": [
+      53.1,
+      36.1,
+      68.8,
+      44.4
+     ],
+     "busy": 0.033
+    },
+    {
+     "at": [
+      10.9,
+      37.5
+     ],
+     "box": [
+      3.1,
+      33.3,
+      18.8,
+      41.7
+     ],
+     "busy": 0.035
+    },
+    {
+     "at": [
+      40.6,
+      40.3
+     ],
+     "box": [
+      32.8,
+      36.1,
+      48.4,
+      44.4
+     ],
+     "busy": 0.036
+    },
+    {
+     "at": [
+      85.9,
+      9.7
+     ],
+     "box": [
+      78.1,
+      5.6,
+      93.8,
+      13.9
+     ],
+     "busy": 0.038
+    }
+   ],
+   "mark": [
+    {
+     "at": [
+      58.6,
+      40.3
+     ],
+     "box": [
+      54.7,
+      36.1,
+      62.5,
+      44.4
+     ],
+     "busy": 0.032
+    },
+    {
+     "at": [
+      68.0,
+      40.3
+     ],
+     "box": [
+      64.1,
+      36.1,
+      71.9,
+      44.4
+     ],
+     "busy": 0.033
+    },
+    {
+     "at": [
+      14.8,
+      40.3
+     ],
+     "box": [
+      10.9,
+      36.1,
+      18.8,
+      44.4
+     ],
+     "busy": 0.034
+    },
+    {
+     "at": [
+      43.0,
+      40.3
+     ],
+     "box": [
+      39.1,
+      36.1,
+      46.9,
+      44.4
+     ],
+     "busy": 0.034
+    }
+   ]
+  },
+  "at": {
+   "Kankar": [
+    16.3,
+    63.2
+   ],
+   "Bindu": [
+    16.3,
+    55
+   ],
+   "Train": [
+    66,
+    57
+   ],
+   "Taraaju": [
+    50,
+    28
+   ]
+  },
+  "type": "photo",
+  "areas": {
+   "Kankar": {
+    "poly": [
+     [
+      16.4,
+      66.1
+     ],
+     [
+      15.9,
+      66.1
+     ],
+     [
+      15.6,
+      66.1
+     ],
+     [
+      15.2,
+      66.1
+     ],
+     [
+      14.8,
+      65.8
+     ],
+     [
+      14.5,
+      65.6
+     ],
+     [
+      14.2,
+      65.3
+     ],
+     [
+      13.9,
+      65.0
+     ],
+     [
+      13.8,
+      64.4
+     ],
+     [
+      13.8,
+      64.2
+     ],
+     [
+      13.6,
+      63.6
+     ],
+     [
+      13.6,
+      63.1
+     ],
+     [
+      13.8,
+      62.8
+     ],
+     [
+      13.9,
+      62.2
+     ],
+     [
+      14.1,
+      61.9
+     ],
+     [
+      14.4,
+      61.4
+     ],
+     [
+      14.7,
+      61.1
+     ],
+     [
+      15.0,
+      60.8
+     ],
+     [
+      15.5,
+      60.6
+     ],
+     [
+      15.8,
+      60.6
+     ],
+     [
+      16.2,
+      60.6
+     ],
+     [
+      16.7,
+      60.6
+     ],
+     [
+      17.0,
+      60.6
+     ],
+     [
+      17.5,
+      60.6
+     ],
+     [
+      17.8,
+      60.8
+     ],
+     [
+      18.1,
+      61.1
+     ],
+     [
+      18.4,
+      61.4
+     ],
+     [
+      18.6,
+      61.7
+     ],
+     [
+      18.9,
+      62.2
+     ],
+     [
+      18.9,
+      62.5
+     ],
+     [
+      19.1,
+      63.1
+     ],
+     [
+      18.9,
+      63.3
+     ],
+     [
+      18.9,
+      63.9
+     ],
+     [
+      18.8,
+      64.4
+     ],
+     [
+      18.6,
+      64.7
+     ],
+     [
+      18.3,
+      65.0
+     ],
+     [
+      18.0,
+      65.6
+     ],
+     [
+      17.7,
+      65.8
+     ],
+     [
+      17.2,
+      65.8
+     ],
+     [
+      16.9,
+      66.1
+     ]
+    ],
+    "box": [
+     13.6,
+     60.6,
+     19.1,
+     66.1
+    ],
+    "share": 0.3,
+    "by": "sam"
+   },
+   "Bindu": {
+    "poly": [
+     [
+      0.0,
+      55.6
+     ],
+     [
+      13.6,
+      56.9
+     ],
+     [
+      12.7,
+      55.6
+     ],
+     [
+      14.1,
+      54.2
+     ],
+     [
+      15.0,
+      55.3
+     ],
+     [
+      14.1,
+      56.9
+     ],
+     [
+      36.4,
+      59.7
+     ],
+     [
+      38.4,
+      61.1
+     ],
+     [
+      38.9,
+      59.2
+     ],
+     [
+      41.1,
+      60.6
+     ],
+     [
+      48.6,
+      60.6
+     ],
+     [
+      47.7,
+      59.4
+     ],
+     [
+      48.4,
+      56.9
+     ],
+     [
+      31.2,
+      55.6
+     ],
+     [
+      30.8,
+      57.2
+     ],
+     [
+      29.2,
+      57.8
+     ],
+     [
+      28.1,
+      55.3
+     ],
+     [
+      30.6,
+      53.3
+     ],
+     [
+      27.3,
+      53.3
+     ],
+     [
+      26.9,
+      55.3
+     ],
+     [
+      25.5,
+      54.7
+     ],
+     [
+      25.2,
+      53.3
+     ],
+     [
+      6.7,
+      53.9
+     ],
+     [
+      5.8,
+      55.6
+     ],
+     [
+      1.4,
+      53.6
+     ]
+    ],
+    "box": [
+     0.0,
+     53.3,
+     48.6,
+     61.1
+    ],
+    "share": 1.4,
+    "by": "grow"
+   },
+   "Taraaju": {
+    "poly": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      38.6,
+      0.0
+     ],
+     [
+      99.8,
+      8.1
+     ],
+     [
+      99.8,
+      49.2
+     ],
+     [
+      36.9,
+      50.6
+     ],
+     [
+      1.6,
+      47.5
+     ],
+     [
+      0.0,
+      38.1
+     ]
+    ],
+    "box": [
+     0.0,
+     0.0,
+     99.8,
+     50.6
+    ],
+    "share": 44.8,
+    "by": "grow"
+   }
+  },
+  "areas_v": 5
+ },
+ "source": {
+  "faces": "aankh",
+  "clear": "aankh",
+  "at": "ai-place",
+  "type": "ai-place",
+  "areas": "aankh"
+ },
+ "used_in": [],
+ "verdicts": [],
+ "file": "pictures/kankar-train.jpg"
+}

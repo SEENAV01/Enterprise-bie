@@ -1,0 +1,64 @@
+{
+ "schema": "bie.istemal-run/1",
+ "how": "sys.monitoring",
+ "python": "3.12.3",
+ "ran": {
+  "bie/__init__.py": [
+   "<module>"
+  ],
+  "bie/brain/__init__.py": [
+   "<module>"
+  ],
+  "bie/brain/film_sound.py": [
+   "<module>",
+   "_band",
+   "_db",
+   "_lowpass",
+   "_noise",
+   "_norm",
+   "_t",
+   "music",
+   "read_clip",
+   "sound",
+   "sound.<locals>.<genexpr>",
+   "track",
+   "write_wav"
+  ],
+  "tools/film_look.py": [
+   "<module>"
+  ],
+  "tools/film_render.py": [
+   "_report",
+   "_report.<locals>.<genexpr>",
+   "_seam",
+   "_step_js",
+   "_two_halves",
+   "_two_halves.<locals>.<genexpr>",
+   "alone_on_machine.__enter__",
+   "alone_on_machine.__exit__",
+   "empty_stretches",
+   "empty_stretches.<locals>.<genexpr>",
+   "encoder",
+   "line_starts",
+   "lines_of",
+   "lines_of.<locals>.<lambda>",
+   "main",
+   "memory_free_gib",
+   "render",
+   "render_part",
+   "split_shot",
+   "split_shot.<locals>.<genexpr>"
+  ],
+  "tools/film_watch.py": [
+   "<module>",
+   "film_data",
+   "mp4",
+   "mp4.<locals>.<genexpr>"
+  ],
+  "tools/istemal.py": [
+   "Trace.stop",
+   "Trace.write"
+  ]
+ },
+ "entry": "film_render.py"
+}

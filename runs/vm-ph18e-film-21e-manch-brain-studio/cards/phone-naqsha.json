@@ -1,0 +1,306 @@
+{
+ "schema": "bie.picture-card/1",
+ "id": "cf71809d08c4d431e4080ec532664cab4425e65b",
+ "picture": "phone-naqsha",
+ "world": "Phone ka naqsha",
+ "size": [
+  1672,
+  941
+ ],
+ "prompt": "16:9 real photograph, natural colours, documentary quality, everything sharp, soft morning daylight from the left. Seen through the eyes of a person standing on a low grassy embankment beside flat farmland in North India. In the lower middle of the picture both of their hands hold a black smartphone sideways (landscape), its screen facing the viewer: the phone's body from x 20 to x 80 and from y 40 to y 80 of the picture, its screen from x 23 to x 77 and y 43 to y 77. The hands hold it only at its two short ends, fingers on the frame outside the screen (left of x 22 and right of x 78), so nothing of the screen is covered. The screen shows only a plain street-map style map, full screen: pale cream land, a few light green patches, a few thin white roads, and one bold dark grey railway line running across the lower half of the screen from its left edge to its right edge, in a gentle straight run from x 28 y 69 [naqshe ki rail line par baayein] to x 72 y 63 [daayein]; on that line, near its left end, the place where the vehicle's dot will start, x 36 y 68 [naqshe ka bindu], and a little further along x 44 y 67 [Bindu]; the middle of the phone, above the railway line, x 50 y 52 [Phone]. The screen has no dot, pin, train icon, arrow, button, status bar, letters or labels of any kind. Beyond the phone, in the upper part of the picture (y 12 to y 34), a long red Indian passenger train with a cream band runs left to right along a straight raised track across the green fields, seen side-on from about 150 metres: its locomotive at the right near x 86 y 24, its many coaches stretching back to the left edge, its middle at x 60 y 24 [Train]. The phone does not cover the train and nothing stands in front of it. A wide pale sky above the train (y 0 to y 12). The words in square brackets are only names for the editor: never write them or any other text in the picture. No text, no letters, no numbers, no logos, no signs anywhere, no captions, no watermark.",
+ "naksha": {
+  "people": [],
+  "clear": {
+   "big": [
+    {
+     "at": [
+      50.0,
+      61.1
+     ],
+     "box": [
+      32.8,
+      55.6,
+      67.2,
+      66.7
+     ],
+     "busy": 0.058
+    },
+    {
+     "at": [
+      26.6,
+      8.3
+     ],
+     "box": [
+      9.4,
+      2.8,
+      43.8,
+      13.9
+     ],
+     "busy": 0.082
+    },
+    {
+     "at": [
+      81.2,
+      8.3
+     ],
+     "box": [
+      64.1,
+      2.8,
+      98.4,
+      13.9
+     ],
+     "busy": 0.09
+    },
+    {
+     "at": [
+      43.8,
+      50.0
+     ],
+     "box": [
+      26.6,
+      44.4,
+      60.9,
+      55.6
+     ],
+     "busy": 0.417
+    }
+   ],
+   "label": [
+    {
+     "at": [
+      18.8,
+      9.7
+     ],
+     "box": [
+      10.9,
+      5.6,
+      26.6,
+      13.9
+     ],
+     "busy": 0.022
+    },
+    {
+     "at": [
+      50.0,
+      54.2
+     ],
+     "box": [
+      42.2,
+      50.0,
+      57.8,
+      58.3
+     ],
+     "busy": 0.022
+    },
+    {
+     "at": [
+      87.5,
+      9.7
+     ],
+     "box": [
+      79.7,
+      5.6,
+      95.3,
+      13.9
+     ],
+     "busy": 0.022
+    },
+    {
+     "at": [
+      34.4,
+      65.3
+     ],
+     "box": [
+      26.6,
+      61.1,
+      42.2,
+      69.4
+     ],
+     "busy": 0.048
+    }
+   ],
+   "mark": [
+    {
+     "at": [
+      52.3,
+      56.9
+     ],
+     "box": [
+      48.4,
+      52.8,
+      56.2,
+      61.1
+     ],
+     "busy": 0.011
+    },
+    {
+     "at": [
+      83.6,
+      9.7
+     ],
+     "box": [
+      79.7,
+      5.6,
+      87.5,
+      13.9
+     ],
+     "busy": 0.02
+    },
+    {
+     "at": [
+      64.8,
+      59.7
+     ],
+     "box": [
+      60.9,
+      55.6,
+      68.8,
+      63.9
+     ],
+     "busy": 0.021
+    },
+    {
+     "at": [
+      38.3,
+      9.7
+     ],
+     "box": [
+      34.4,
+      5.6,
+      42.2,
+      13.9
+     ],
+     "busy": 0.021
+    }
+   ]
+  },
+  "at": {
+   "Phone": [
+    47.5,
+    56
+   ],
+   "naqshe ki rail line par baayein": [
+    25,
+    77.6
+   ],
+   "daayein": [
+    70,
+    68.7
+   ],
+   "naqshe ka bindu": [
+    32,
+    76.2
+   ],
+   "Bindu": [
+    40,
+    74.6
+   ],
+   "Train": [
+    55,
+    23
+   ]
+  },
+  "type": "photo",
+  "areas": {
+   "Phone": {
+    "poly": [
+     [
+      70.6,
+      45.6
+     ],
+     [
+      70.6,
+      67.8
+     ],
+     [
+      23.8,
+      76.9
+     ],
+     [
+      23.8,
+      53.6
+     ],
+     [
+      30.6,
+      44.4
+     ],
+     [
+      62.5,
+      44.2
+     ],
+     [
+      69.8,
+      44.4
+     ]
+    ],
+    "box": [
+     23.8,
+     44.2,
+     70.6,
+     76.9
+    ],
+    "share": 12.4,
+    "by": "grow"
+   },
+   "naqshe ka bindu": {
+    "poly": [
+     [
+      70.8,
+      68.3
+     ],
+     [
+      23.8,
+      78.1
+     ],
+     [
+      43.6,
+      75.0
+     ]
+    ],
+    "box": [
+     23.8,
+     68.3,
+     70.8,
+     78.1
+    ],
+    "share": 0.5,
+    "by": "sam"
+   },
+   "Bindu": {
+    "poly": [
+     [
+      70.8,
+      68.3
+     ],
+     [
+      23.8,
+      78.1
+     ],
+     [
+      43.6,
+      75.0
+     ]
+    ],
+    "box": [
+     23.8,
+     68.3,
+     70.8,
+     78.1
+    ],
+    "share": 0.5,
+    "by": "sam"
+   }
+  },
+  "areas_v": 5
+ },
+ "source": {
+  "faces": "aankh",
+  "clear": "aankh",
+  "at": "ai-place",
+  "type": "ai-place",
+  "areas": "aankh"
+ },
+ "used_in": [],
+ "verdicts": [],
+ "file": "pictures/phone-naqsha.jpg"
+}
