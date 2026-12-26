@@ -14,6 +14,17 @@ for one in (str(ROOT), str(ROOT / "tools")):
 from PIL import Image, ImageDraw  # noqa: E402
 
 from bie.brain import manch  # noqa: E402
+if str(ROOT / "tests") not in sys.path:
+    sys.path.insert(0, str(ROOT / "tests"))
+import claude_gati  # noqa: E402
+
+
+def setUpModule():          # Claude's models of 2.1 and 2.2 (tests/claude_gati.py)
+    claude_gati.start()
+
+
+def tearDownModule():
+    claude_gati.stop()
 
 
 def coach_on(ground=(255, 255, 255), size=(230, 60)):
@@ -201,6 +212,21 @@ class Roof(unittest.TestCase):
         ImageDraw.Draw(im).rectangle((60, 90, 260, 405), fill=(200, 196, 188))       # the building, roof at 90 px
         ImageDraw.Draw(im).rectangle((0, 405, 800, 450), fill=(180, 150, 110))        # the ground
         self.assertLess(abs(manch.roof_row(im) - 90 / 450), 0.01)
+
+
+class LoneRail(unittest.TestCase):
+    def test_a_track_whose_second_rail_is_faint_is_still_a_track_and_a_far_one_is_laid(self):
+        im = Image.new("RGB", (800, 450), (150, 190, 235))
+        d = ImageDraw.Draw(im)
+        d.rectangle((0, 225, 800, 450), fill=(110, 150, 70))                        # field
+        d.rectangle((0, 236, 800, 262), fill=(150, 145, 140))                       # ballast
+        d.line((0, 241, 800, 241), fill=(40, 35, 30), width=2)                      # a strong rail
+        d.line((0, 247, 800, 247), fill=(118, 113, 108), width=1)                   # a faint one
+        (near,) = manch.tracks(im)
+        self.assertLess(abs(near[0] - 242 / 450), 0.006)
+        plate, lines, laid = manch.lay_tracks(im, 2)
+        self.assertTrue(laid["laid_far"])
+        self.assertLess(lines["far"], lines["near"])
 
 
 class Kinds(unittest.TestCase):

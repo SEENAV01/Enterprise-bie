@@ -14,6 +14,17 @@ for one in (str(ROOT), str(ROOT / "tools"), str(ROOT / "tests")):
 
 from bie.brain import studio_film  # noqa: E402
 from test_manch import SCENE, pictures_in  # noqa: E402
+if str(ROOT / "tests") not in sys.path:
+    sys.path.insert(0, str(ROOT / "tests"))
+import claude_gati  # noqa: E402
+
+
+def setUpModule():          # Claude's models of 2.1 and 2.2 (tests/claude_gati.py)
+    claude_gati.start()
+
+
+def tearDownModule():
+    claude_gati.stop()
 
 LINES = ["Aapki train sau kilometre per ghanta se chal rahi hai, aur bagal ki patri par doosri train assi se.",
          "Par aapki khidki se doosri train dheere dheere peeche khisakti dikhti hai."]
@@ -298,14 +309,16 @@ class Upright(unittest.TestCase):
         model = {"schema": "bie.gati/1", "id": "u", "naam": "u", "heading": ["2.4"], "ikai": {"x": "m", "t": "s"},
                  "cheezein": {"gend": {"naam": "Ball (Example 2.3)", "chhota": "gend"}},
                  "gati": {"gend": [{"t": [0, 5], "x0": 25, "v0": 20, "a": -10}]},
-                 "drishya": [{"naam": "Imarat se upar phenki gend", "cheez": ["gend"], "jagah": "imarat", "kahan": ["2.4-k3 lines 1-2"]}]}
+                 "drishya": [{"naam": "Imarat se upar phenki gend", "cheez": ["gend"], "jagah": "imarat", "kahan": ["2.4-k3 lines 1-2"],
+                              "sthir": [{"naam": "imarat", "x": ["0", "25"]}]}]}
         self.assertEqual(gati.jaanch(model), [])
         says = ["Gend 25 m oonchi imarat se 20 m/s se upar phenki.", "Woh upar jaakar wapas zameen par girti hai."]
         script = {"parts": [{"points": [{"id": "2.4-k3", "says": says}]}]}
         question = {"heading": {"section": "2.4"}, "course": "Physics", "teacher_lines": [{"roman": x, "point": "2.4-k3"} for x in says]}
         with mock.patch.object(gati, "sab", lambda: ["u"]), mock.patch.object(gati, "lao", lambda name: model):
             plan = manch.plan(question, script, "Physics")
-            self.assertEqual([p["id"] for p in manch.pictures(plan)], ["plate-imarat", "ball-red"])
+            self.assertEqual([p["id"] for p in manch.pictures(plan)], ["plate-imarat", "ball-red"])   # the building is the plate
+            self.assertEqual(plan.get("waiting") or [], [])
             plan["dekha_se"] = {}
             film = {"shots": [{"id": "S1", "place": manch.WORLD + "Imarat se upar phenki gend", "visual": {"type": "photo"},
                                "sentences": [{"roman": x} for x in says]}]}
@@ -318,6 +331,7 @@ class Upright(unittest.TestCase):
         self.assertEqual(form["cams"], [{"line": 0, "mode": "fixed", "c": 0, "w": 55.0}])
         self.assertNotIn("number_line", form["marks"])
         self.assertEqual((stage["axis"], stage["tracks"], stage["plate_span"]), ("y", {"near": 0.9}, 55.0))
+        self.assertEqual((form["fixtures"], stage["roof_m"]), ([], 25.0))           # as tall as the model's building
 
 
 class Scenes(unittest.TestCase):
@@ -399,6 +413,80 @@ class TaughtByPh13d(unittest.TestCase):
         self.assertEqual(studio_film.time_mark({"roman": "Gend 10 km per ghanta se aage ludhkaiye."}), "")
         self.assertEqual(studio_film.time_mark({"roman": "Isme kai hafte lagte hain."}), "kai hafte")
 
+    def test_a_card_whose_words_say_behind_gives_the_distance_alone(self):
+        from bie.brain import manch
+        self.assertEqual(manch._card({"kya": "tab aakhri dibba pul se peeche", "kitna": "-200", "ikai": "m"}),
+                         "tab aakhri dibba pul se peeche: 200 m")
+        self.assertEqual(manch._card({"kya": "ulti train ki velocity", "kitna": "-20", "ikai": "m/s"}),
+                         "ulti train ki velocity: −20 m/s")                    # a velocity keeps its sign
+
+
+class BIEsOwnModels(unittest.TestCase):
+    """BIE's own gati models of 2.1 and 2.2 (jobs ph15 and ph14, 26 December 2026) in the film line."""
+
+    def test_a_farmer_by_the_track_is_a_named_mark_and_a_gaadi_on_rails_is_a_train(self):
+        from unittest import mock
+        from bie.brain import manch
+        from bie.brain.saancha import gati
+        model = {"schema": "bie.gati/1", "id": "r", "naam": "r", "heading": ["2.1"], "ikai": {"x": "m", "t": "s"},
+                 "cheezein": {"gaadi": {"naam": "Station par ruki gaadi jo chal padti hai", "chhota": "gaadi"}},
+                 "gati": {"gaadi": [{"t": [0, 10], "x0": 0, "v0": 0, "a": 1}]},
+                 "drishya": [{"naam": "Station se chali gaadi", "cheez": ["gaadi"], "jagah": "rail2",
+                              "kahan": ["2.1-k5 lines 1-3"], "sthir": [{"naam": "kisaan", "x": ["40", "42"]}]}]}
+        self.assertEqual(gati.jaanch(model), [])
+        says = ["Station par gaadi khadi hai. Woh chal padti hai.", "Kisaan ke saamne se nikalti hai."]
+        script = {"parts": [{"points": [{"id": "2.1-k5", "says": says}]}]}
+        lines = [{"roman": x, "point": "2.1-k5"} for x in ("Station par gaadi khadi hai.", "Woh chal padti hai.",
+                                                          "Kisaan ke saamne se nikalti hai.")]
+        question = {"heading": {"section": "2.1"}, "course": "Physics", "teacher_lines": lines}
+        with mock.patch.object(gati, "sab", lambda: ["r"]), mock.patch.object(gati, "lao", lambda name: model):
+            plan = manch.plan(question, script, "Physics")
+            self.assertEqual((plan.get("waiting") or [], plan["scenes"][0]["lines"]), ([], [0, 1, 2]))   # sentence by sentence
+            self.assertEqual([p["id"] for p in manch.pictures(plan)], ["plate-rail2", "engine-red", "coach-red"])
+            plan["dekha_se"] = {}
+            film = {"shots": [{"id": "S1", "place": manch.WORLD + "Station se chali gaadi", "visual": {"type": "photo"},
+                               "sentences": [{"roman": x["roman"]} for x in lines]}]}
+            shot = manch.apply(film, plan)["shots"][0]
+        form = shot["visual"]["manch"]
+        self.assertEqual((form["fixtures"], form["markers"]), ([], [{"naam": "kisaan", "x": 41.0}]))
+        self.assertIn("kisaan", shot["sentences"][2]["stage_texts"])
+        self.assertEqual(form["movers"][0]["engine"], "engine-red")
+        from bie.brain import manch
+        self.assertEqual(manch._card({"kya": "Position ka udaharan, Delhi station se 200 km aage: aapki train ka engine 2 "
+                                             "ghante baad", "kitna": "200000", "ikai": "m"})[-10:], ": 200000 m")   # the number kept
+
+class TaughtByPh16(unittest.TestCase):
+    """Job ph16 (2.1d made again, 26 December 2026) and Claude's preview of 2.1d from BIE's own model."""
+
+    def test_the_far_track_is_spread_so_a_far_train_shows_over_a_near_one(self):
+        from PIL import Image as Img
+        from bie.brain import manch
+        plate = Img.new("RGB", (1600, 900), (120, 160, 90))
+        out, lines = manch.spread_tracks(plate, {"near": 0.60, "far": 0.58}, 0.05)
+        self.assertAlmostEqual(lines["near"] - lines["far"], 0.05, delta=0.002)
+        self.assertEqual(out.size, plate.size)
+        self.assertEqual(manch.spread_tracks(plate, {"near": 0.60, "far": 0.50}, 0.05)[1]["far"], 0.50)   # wide enough
+
+    def test_numbers_wait_for_the_first_line_that_says_one_and_a_train_without_a_length_gets_one(self):
+        from bie.brain import manch
+        question, script = two_one()
+        plan = manch.plan(question, script, "Physics")
+        rows = [{"duniya": "Do patriyan"} for _ in question["teacher_lines"]]
+        manch.on_stage({"lines": rows, "duniya": []}, plan)
+        text = [x["roman"] for x in question["teacher_lines"]]
+        back = plan["scenes"][1]
+        film = {"shots": [{"id": "S2", "place": manch.WORLD + back["naam"], "visual": {"type": "photo"},
+                           "sentences": [{"roman": text[i]} for i in back["lines"]]}]}
+        shot = manch.apply(film, {"scenes": [back], "dekha_se": {}})["shots"][0]
+        form = shot["visual"]["manch"]
+        first = next(k for k, s in enumerate(shot["sentences"]) if any(ch.isdigit() for ch in s["roman"]))
+        self.assertEqual(form["numbers_from"], first)
+        self.assertNotIn("km/h", " ".join(shot["sentences"][0]["stage_texts"]))     # "Ab wahi train ulti disha se aaye?"
+        self.assertIn("km/h", " ".join(shot["sentences"][first]["stage_texts"]))
+        self.assertEqual(manch._card({"kya": "ulti train ki velocity", "kitna": "-200/9", "ikai": "m/s"}, "km/h"),
+                         "ulti train ki velocity: −80 km/h")                          # in the scene's unit
+        self.assertEqual(manch._card({"kya": "Aapki train 100 km per ghanta", "kitna": "250/9", "ikai": "m/s"}),
+                         "Aapki train 100 km per ghanta")                             # its number not said twice
 
 class Built(unittest.TestCase):
     def test_the_player_draws_the_stage_and_its_clock_runs(self):
@@ -450,7 +538,8 @@ class Built(unittest.TestCase):
         import film_build
         scene = dict(SCENE, movers=[dict(SCENE["movers"][0]), dict(SCENE["movers"][1], faces="left")],
                      cams=[{"line": 0, "mode": "ground", "w": 120, "movers": ["apni", "bagal"], "look": "fronts"}],
-                     anchors=[{"line": 1, "t": 1.0}], marks=dict(SCENE.get("marks") or {}, gap={"lines": [0], "a": "apni", "b": "bagal"}))
+                     anchors=[{"line": 1, "t": 1.0}], marks=dict(SCENE.get("marks") or {}, gap={"lines": [0], "a": "apni", "b": "bagal"}),
+                     markers=[{"naam": "kisaan", "x": 20.0}])
         with tempfile.TemporaryDirectory() as d:
             base = Path(d)
             pics = pictures_in(base)

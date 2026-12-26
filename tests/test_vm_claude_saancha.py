@@ -16,6 +16,17 @@ import codex_vm  # noqa: E402
 import vm_claude_saancha as vs  # noqa: E402
 from bie.brain import saancha  # noqa: E402
 from bie.brain.saancha import likho  # noqa: E402
+if str(ROOT / "tests") not in sys.path:
+    sys.path.insert(0, str(ROOT / "tests"))
+import claude_gati  # noqa: E402
+
+
+def setUpModule():          # Claude's models of 2.1 and 2.2 (tests/claude_gati.py)
+    claude_gati.start()
+
+
+def tearDownModule():
+    claude_gati.stop()
 
 
 def in_names(model: dict) -> dict:
@@ -145,7 +156,7 @@ class MotionModel(unittest.TestCase):
             items = {"p001-i4": {"content": "Motion is common to everything in the universe.", "ncert_section": "2.1",
                                  "ncert_title": "Introduction"}}
             (run_dir / "chapter_map.json").write_text(json.dumps({"items": items}), encoding="utf-8")
-            points = [{"id": f"2.1-k{k}", "says": [f"Line {n} of k{k}." for n in range(1, 10)]} for k in (6, 8)]
+            points = [{"id": f"2.1-k{k}", "says": [f"Line {n} of k{k}." for n in range(1, 13)]} for k in (6, 8)]
             (run_dir / "script.json").write_text(json.dumps({"parts": [{"section": "2.1", "points": points}]}), encoding="utf-8")
             cmds = []
 
@@ -164,7 +175,7 @@ class MotionModel(unittest.TestCase):
             self.assertIn("2.1-k6", cmds[0][2])                             # the script's points, numbered
             self.assertIn("line 9: Line 9 of k6.", cmds[0][2])
             self.assertIn("motion gives 20", cmds[1][2])
-            self.assertIn("point 2.1-k8 has lines 1 to 9", cmds[1][2])
+            self.assertIn("point 2.1-k8 has lines 1 to 12", cmds[1][2])
             refused = cmds[0][cmds[0].index("--disallowedTools") + 1:]
             self.assertIn(f"Read(/{ROOT / 'bie/brain/saancha/gati_namune/keph102_2_1.json'})", refused)
             self.assertEqual(gati.jaanch(json.loads((out / "gati.json").read_text(encoding="utf-8"))), [])

@@ -1,207 +1,164 @@
 {
- "schema": "bie.gati/1",
- "id": "keph102-2-1",
- "naam": "Relative velocity of two trains, and a long train crossing a bridge (heading 2.1's own examples)",
- "heading": [
-  "2.1"
- ],
- "srot": {
-  "kitab": "Class 11 Physics, Chapter 2 Motion in a Straight Line, 2.1",
-  "likha": "heading 2.1's passed script (job ph3f), points 2.1-k6 and 2.1-k8"
- },
- "had": "Seedhi patri par ek jaisi chaal; x engine ke aage ke sire ki jagah hai, metre mein, patri ke saath; apni train ki disha plus. Pul 0 se 400 metre tak.",
- "ikai": {
-  "x": "m",
-  "t": "s",
-  "v": "m/s",
-  "a": "m/s²"
- },
- "cheezein": {
-  "apni": {
-   "naam": "Aapki train (100 km per ghanta)",
-   "lambai": "260",
-   "chhota": "aapki train"
+  "schema": "bie.gati/1",
+  "id": "ch2-2.1-safar",
+  "naam": "Delhi-Mumbai ki train, bagal ki trainen, station ki gaadi, pul wali train aur Earth: 2.1 ki chaalein",
+  "heading": ["2.1"],
+  "srot": {
+    "kitab": "Class 11 Physics (NCERT), Chapter 2 Motion in a Straight Line, heading 2.1 Introduction, book items p001-i2 to p001-i11",
+    "likha": "the heading's script, points 2.1-k1 to 2.1-k11"
   },
-  "bagal": {
-   "naam": "Bagal ki patri par doosri train, usi disha mein (80 km per ghanta)",
-   "lambai": "220",
-   "chhota": "doosri train"
+  "had": "Seedhi patri ya sadak par aage ki disha (aapki train ki, Delhi se Mumbai ki taraf) plus; x metre mein, lambi cheez ke aage ke sire (engine) ki jagah. Aapki train, aap, uncle, doosri aur ulti train, gend aur Agra wali train: x = 0 Delhi station, t = 0 jab aapki train ka engine 100 km per ghanta par Delhi se guzarta hai (train poore 1400 km ek-si chaal se chalti hai; Delhi se chalna, beech ke station aur Mumbai par rukna model mein nahi). Gaadi, local aur khadi train: x = 0 apna station, t = 0 jab woh chalna shuru karti hai; dheemi train x = 0 par rukti hai, t = 0 jab uski velocity 3 m/s hai. Pul wali train: x = 0 pul ka shuru, t = 0 jab engine pul par chadhta hai (ghadi 0); woh 30 second pehle 600 metre peeche se aati hai. Sadak: x = 0 bus ki shuru ki jagah. Earth: x Sun ke chaaron taraf uske raaste par chali doori (raasta gol hai, seedha nahi), ek-si ausat chaal 29.78 km/s maani (asal chaal saal bhar 29.3 se 30.3 km/s ke beech badalti hai). Model Earth ka apni axis par ghoomna (24 ghante, 23 ghante 56 minute, roz 4 minute), Sun aur Milky Way ki chaal, sharir ke andar ki chaal, upar phenki gend, aur size-doori ke anupaat (2300 guna, 74 hazaar guna) nahi dikhata.",
+  "ikai": {"x": "m", "t": "s", "v": "m/s", "a": "m/s²"},
+  "cheezein": {
+    "aapki": {"naam": "Aapki train, Delhi se Mumbai, 100 km per ghanta (250/9 m/s), lagbhag 600 metre lambi", "lambai": "600", "chhota": "aapki train"},
+    "aap": {"naam": "Aap, apni seat par chupchaap (train ke beech mein, engine se 300 metre peeche): kisaan ke liye 100 km per ghanta, uncle ke liye ruke hue", "chhota": "aap"},
+    "uncle": {"naam": "Saamne ki seat par baithe uncle (aapse 1.5 metre aage, train ke saath)", "chhota": "uncle"},
+    "doosri": {"naam": "Bagal ki patri par doosri train, usi disha mein 80 km per ghanta (200/9 m/s)", "chhota": "doosri train"},
+    "ulti": {"naam": "Wahi doosri train, ab ulti disha se, 80 km per ghanta (zameen ke hisaab se -200/9 m/s)", "chhota": "ulti train"},
+    "gend": {"naam": "Gend jo aap chalti train mein aage ki taraf 10 km per ghanta se ludhkaate ho (kisaan ke liye 110 km per ghanta)", "chhota": "gend"},
+    "gaadi": {"naam": "Station par ruki gaadi jo chal padti hai, velocity har second 1 metre per second badhti: 0, 1, 2, 3", "chhota": "gaadi"},
+    "dheemi": {"naam": "Dheemi hoti train, velocity har second 1 metre per second ghatti: 3, 2, 1, 0", "chhota": "dheemi train"},
+    "pultrain": {"naam": "600 metre lambi train jo 400 metre lamba pul paar karti hai, har second 20 metre", "lambai": "600", "chhota": "train"},
+    "dharti": {"naam": "Earth, Sun ke chaaron taraf ek saal mein ek chakkar (lagbhag 94 crore km), lagbhag 30 km har second; diameter lagbhag 12,700 km", "lambai": "12742000", "chhota": "Earth"},
+    "bus": {"naam": "Sadak par daudti bus", "chhota": "bus", "anumaan": true},
+    "cycle": {"naam": "Sadak par cycle chalata ladka", "chhota": "cycle wala", "anumaan": true},
+    "agra": {"naam": "Train jo subah Delhi par khadi thi, Agra jaakar laut aayi, aur shaam ko phir Delhi par khadi hai", "chhota": "train", "anumaan": true},
+    "local": {"naam": "Station se chal kar tez hoti, phir agle station ke paas dheemi ho kar rukti train", "chhota": "local train", "anumaan": true},
+    "khadi": {"naam": "Platform par khadi train jismein aap baithe ho, jab bagal wali train chalne lagti hai", "chhota": "aapki train", "anumaan": true}
   },
-  "ulti": {
-   "naam": "Wahi train ulti disha se aati (80 km per ghanta)",
-   "lambai": "220",
-   "chhota": "ulti train"
+  "gati": {
+    "aapki": [{"t": [0, 50400], "x0": "0", "v0": "250/9", "a": "0"}],
+    "aap": [{"t": [0, 50400], "x0": "-300", "v0": "250/9", "a": "0"}],
+    "uncle": [{"t": [0, 50400], "x0": "-597/2", "v0": "250/9", "a": "0"}],
+    "doosri": [{"t": [0, 3600], "x0": "0", "v0": "200/9", "a": "0"}],
+    "ulti": [{"t": [0, 90], "x0": "1500", "v0": "-200/9", "a": "0"}],
+    "gend": [{"t": [0, 4], "x0": "-300", "v0": "275/9", "a": "0"}],
+    "gaadi": [
+      {"t": [0, 15], "x0": "0", "v0": "0", "a": "1"},
+      {"t": [15, 60], "a": "0"}
+    ],
+    "dheemi": [
+      {"t": [0, 3], "x0": "-9/2", "v0": "3", "a": "-1"},
+      {"t": [3, 30], "a": "0"}
+    ],
+    "pultrain": [{"t": [-30, 90], "x0": "-600", "v0": "20", "a": "0"}],
+    "dharti": [{"t": [0, 31622400], "x0": "0", "v0": "29780", "a": "0"}],
+    "bus": [{"t": [0, 40], "x0": "0", "v0": "25/2", "a": "0"}],
+    "cycle": [{"t": [0, 40], "x0": "60", "v0": "25/6", "a": "0"}],
+    "agra": [
+      {"t": [0, 100], "x0": "0", "v0": "0", "a": "1/4"},
+      {"t": [100, 8000], "a": "0"},
+      {"t": [8000, 8100], "a": "-1/4"},
+      {"t": [8100, 15300], "a": "0"},
+      {"t": [15300, 15400], "a": "-1/4"},
+      {"t": [15400, 23300], "a": "0"},
+      {"t": [23300, 23400], "a": "1/4"},
+      {"t": [23400, 25200], "a": "0"}
+    ],
+    "local": [
+      {"t": [0, 40], "x0": "0", "v0": "0", "a": "1/2"},
+      {"t": [40, 100], "a": "0"},
+      {"t": [100, 140], "a": "-1/2"},
+      {"t": [140, 180], "a": "0"}
+    ],
+    "khadi": [{"t": [0, 60], "x0": "0", "v0": "0", "a": "0"}]
   },
-  "pul_train": {
-   "naam": "600 metre lambi train, 20 metre har second, 400 metre ka pul",
-   "lambai": "600",
-   "chhota": "train"
-  }
- },
- "gati": {
-  "apni": [
-   {
-    "t": [
-     0,
-     60
-    ],
-    "x0": "0",
-    "v0": "250/9",
-    "a": "0"
-   }
+  "kitab": [
+    {"kya": "Book: Earth Sun ke chaaron taraf ek saal mein ek chakkar lagati hai (revolves round the sun once in a year); ek chakkar lagbhag 94 crore km, ek saal = 365.25 din = 31,557,600 second", "kitna": "31557600", "ikai": "s", "chhoot": "0.01", "kahan": "p001-i5", "nikalo": {"kab": "dharti", "x": 940000000000}}
   ],
-  "bagal": [
-   {
-    "t": [
-     0,
-     60
-    ],
-    "x0": "60",
-    "v0": "200/9",
-    "a": "0"
-   }
+  "likha": [
+    {"kya": "Uncle ki seat se dekho toh aap ghante bhar (3600 second) se hile tak nahi: uncle ke hisaab se aapki velocity 0", "kitna": "0", "ikai": "m/s", "kahan": "2.1-k1 line 7", "nikalo": {"sapeksh_v": ["aap", "uncle"], "t": 1800}},
+    {"kya": "Kisaan ke hisaab se aap 100 km per ghanta se bhaag rahe ho: 100000 metre / 3600 second = 250/9 m/s (lagbhag 27.8)", "kitna": "250/9", "ikai": "m/s", "kahan": "2.1-k1 line 9", "nikalo": {"v": "aap", "t": 3600}},
+
+    {"kya": "Earth Sun ke chaaron taraf ek chakkar (lagbhag 94 crore km ka raasta) ek saal mein poora karti hai: ek saal = 365.25 din = 31,557,600 second", "kitna": "31557600", "ikai": "s", "chhoot": "0.01", "kahan": "2.1-k3 line 7", "nikalo": {"kab": "dharti", "x": 940000000000}},
+
+    {"kya": "Position ka udaharan, Delhi station se 200 km aage (200000 metre): aapki train ka engine 2 ghante (7200 second) baad yahan hai", "kitna": "200000", "ikai": "m", "kahan": "2.1-k4 line 8", "nikalo": {"x": "aapki", "t": 7200}},
+    {"kya": "Ghante bhar baad bhi aap uncle se utni hi door: uncle ke hisaab se aapki velocity 0", "kitna": "0", "ikai": "m/s", "kahan": "2.1-k4 line 13", "nikalo": {"sapeksh_v": ["aap", "uncle"], "t": 3600}},
+    {"kya": "Kisaan ke nishaan se aap har second lagbhag 28 metre aage nikalte ho (asal mein 250/9 = 27.8 metre)", "kitna": "28", "ikai": "m/s", "chhoot": "0.02", "kahan": "2.1-k4 line 16", "nikalo": {"chaal": "aap", "t": 3600}},
+    {"kya": "100 km yaani ek lakh metre: ek ghante (0 se 3600 second) mein aapki train itna chalti hai", "kitna": "100000", "ikai": "m", "kahan": "2.1-k4 line 17", "nikalo": {"doori": "aapki", "t": [0, 3600]}},
+    {"kya": "Ek ghanta yaani 3,600 second: itne samay mein aapki train ka engine Delhi se 100 km (ek lakh metre) aage pahunchta hai", "kitna": "3600", "ikai": "s", "kahan": "2.1-k4 line 17", "nikalo": {"kab": "aapki", "x": 100000}},
+    {"kya": "Ek lakh ko 3,600 se bhaag do (100000 / 3600 = 27.8): ghante bhar ki ausat velocity lagbhag 28 metre har second", "kitna": "28", "ikai": "m/s", "chhoot": "0.02", "kahan": "2.1-k4 line 18", "nikalo": {"ausat_v": "aapki", "t": [0, 3600]}},
+    {"kya": "Chhota tareeka: 100 km per ghanta ko 3.6 se bhaag do, 100 / 3.6 = 250/9 = 27.8 m/s", "kitna": "250/9", "ikai": "m/s", "kahan": "2.1-k4 line 19", "nikalo": {"v": "aapki", "t": 3600}},
+
+    {"kya": "Station par ruki gaadi chal padti hai: 0 second par velocity 0", "kitna": "0", "ikai": "m/s", "kahan": "2.1-k5 line 23", "nikalo": {"v": "gaadi", "t": 0}},
+    {"kya": "1 second par gaadi ki velocity 1 metre per second", "kitna": "1", "ikai": "m/s", "kahan": "2.1-k5 line 23", "nikalo": {"v": "gaadi", "t": 1}},
+    {"kya": "2 second par gaadi ki velocity 2 metre per second", "kitna": "2", "ikai": "m/s", "kahan": "2.1-k5 line 23", "nikalo": {"v": "gaadi", "t": 2}},
+    {"kya": "3 second par gaadi ki velocity 3 metre per second", "kitna": "3", "ikai": "m/s", "kahan": "2.1-k5 line 23", "nikalo": {"v": "gaadi", "t": 3}},
+    {"kya": "Velocity har second barabar 1 metre per second badhti hai: acceleration 1 m/s²", "kitna": "1", "ikai": "m/s²", "kahan": "2.1-k5 line 23", "nikalo": {"a": "gaadi", "t": 1.5}},
+    {"kya": "Andaaze ka sawaal itne samay ki doori poochhta hai: 3 second", "kitna": "3", "ikai": "s", "kahan": "2.1-k5 line 24", "nikalo": {"kab": "gaadi", "x": 4.5}},
+    {"kya": "Aam galat andaaza: script kehti hai aapne socha hoga 3 metre (har second 1 metre maan kar); gati se 3 second mein gaadi 4.5 metre jaati hai", "kitna": "4.5", "ikai": "m", "kahan": "2.1-k5 line 25", "nikalo": {"doori": "gaadi", "t": [0, 3]}},
+    {"kya": "0 second par gaadi 0 metre par (station par)", "kitna": "0", "ikai": "m", "kahan": "2.1-k5 line 26", "nikalo": {"x": "gaadi", "t": 0}},
+    {"kya": "1 second par gaadi 0.5 metre par", "kitna": "0.5", "ikai": "m", "kahan": "2.1-k5 line 26", "nikalo": {"x": "gaadi", "t": 1}},
+    {"kya": "2 second par gaadi 2 metre par", "kitna": "2", "ikai": "m", "kahan": "2.1-k5 line 26", "nikalo": {"x": "gaadi", "t": 2}},
+    {"kya": "3 second par gaadi 4.5 metre par", "kitna": "4.5", "ikai": "m", "kahan": "2.1-k5 line 26", "nikalo": {"x": "gaadi", "t": 3}},
+    {"kya": "3 second mein gaadi 4.5 metre gayi", "kitna": "4.5", "ikai": "m", "kahan": "2.1-k5 line 26", "nikalo": {"doori": "gaadi", "t": [0, 3]}},
+    {"kya": "Har second 1 velocity mein judta hai, doori mein nahi: acceleration 1 m/s²", "kitna": "1", "ikai": "m/s²", "kahan": "2.1-k5 line 27", "nikalo": {"a": "gaadi", "t": 2.5}},
+    {"kya": "Dheemi hoti train: 0 second par velocity 3 metre per second", "kitna": "3", "ikai": "m/s", "kahan": "2.1-k5 line 31", "nikalo": {"v": "dheemi", "t": 0}},
+    {"kya": "Dheemi hoti train: 1 second par velocity 2 metre per second", "kitna": "2", "ikai": "m/s", "kahan": "2.1-k5 line 31", "nikalo": {"v": "dheemi", "t": 1}},
+    {"kya": "Dheemi hoti train: 2 second par velocity 1 metre per second", "kitna": "1", "ikai": "m/s", "kahan": "2.1-k5 line 31", "nikalo": {"v": "dheemi", "t": 2}},
+    {"kya": "Dheemi hoti train: 3 second par velocity 0, woh ruk gayi", "kitna": "0", "ikai": "m/s", "kahan": "2.1-k5 line 31", "nikalo": {"v": "dheemi", "t": 3}},
+    {"kya": "Velocity har second barabar 1 metre per second ghatti hai: acceleration -1 m/s², yeh bhi uniform acceleration", "kitna": "-1", "ikai": "m/s²", "kahan": "2.1-k5 line 31", "nikalo": {"a": "dheemi", "t": 1.5}},
+
+    {"kya": "Aapki train 100 km per ghanta (250/9 m/s)", "kitna": "250/9", "ikai": "m/s", "kahan": "2.1-k6 line 2", "nikalo": {"v": "aapki", "t": 60}},
+    {"kya": "Bagal ki patri par doosri train usi disha mein 80 km per ghanta (200/9 m/s)", "kitna": "200/9", "ikai": "m/s", "kahan": "2.1-k6 line 2", "nikalo": {"v": "doosri", "t": 60}},
+    {"kya": "Har ghante doosri train aapse 20 km aur peeche: aapse dekhne par uski velocity -20 km per ghanta (-50/9 m/s)", "kitna": "-50/9", "ikai": "m/s", "kahan": "2.1-k6 line 5", "nikalo": {"sapeksh_v": ["doosri", "aap"], "t": 60}},
+    {"kya": "Zameen ke hisaab se doosri train ki velocity 80 km per ghanta (200/9 m/s)", "kitna": "200/9", "ikai": "m/s", "kahan": "2.1-k6 line 8", "nikalo": {"v": "doosri", "t": 60}},
+    {"kya": "Aapki velocity 100 km per ghanta (250/9 m/s)", "kitna": "250/9", "ikai": "m/s", "kahan": "2.1-k6 line 8", "nikalo": {"v": "aap", "t": 60}},
+    {"kya": "80 minus 100, yaani -20 km per ghanta (-50/9 m/s): aapse dekhne par doosri train ki velocity", "kitna": "-50/9", "ikai": "m/s", "kahan": "2.1-k6 line 8", "nikalo": {"sapeksh_v": ["doosri", "aap"], "t": 60}},
+    {"kya": "Minus yaani peeche ki taraf: aapke hisaab se doosri train 20 km per ghanta se peeche ja rahi hai (-50/9 m/s)", "kitna": "-50/9", "ikai": "m/s", "kahan": "2.1-k6 line 9", "nikalo": {"sapeksh_v": ["doosri", "aap"], "t": 60}},
+    {"kya": "Ulti disha se aati train: zameen ke hisaab se velocity -80 km per ghanta (-200/9 m/s)", "kitna": "-200/9", "ikai": "m/s", "kahan": "2.1-k6 line 13", "nikalo": {"v": "ulti", "t": 30}},
+    {"kya": "Aapki velocity 100 km per ghanta (250/9 m/s), jo minus hoti hai", "kitna": "250/9", "ikai": "m/s", "kahan": "2.1-k6 line 13", "nikalo": {"v": "aap", "t": 30}},
+    {"kya": "Minus 80 minus 100, yaani -180 km per ghanta (-50 m/s): aapse dekhne par ulti train ki velocity", "kitna": "-50", "ikai": "m/s", "kahan": "2.1-k6 line 13", "nikalo": {"sapeksh_v": ["ulti", "aap"], "t": 30}},
+    {"kya": "Ulti train aapke hisaab se 180 km per ghanta (50 m/s) ki raftaar se peeche ki taraf bhaagti dikhti hai: velocity -50 m/s", "kitna": "-50", "ikai": "m/s", "kahan": "2.1-k6 line 14", "nikalo": {"sapeksh_v": ["ulti", "aap"], "t": 30}},
+    {"kya": "Chalti train mein aap gend aage ki taraf 10 km per ghanta se ludhkaate ho: aapse dekhne par gend ki velocity 25/9 m/s", "kitna": "25/9", "ikai": "m/s", "kahan": "2.1-k6 line 20", "nikalo": {"sapeksh_v": ["gend", "aap"], "t": 2}},
+    {"kya": "Kisaan ke hisaab se gend 100 + 10 = 110 km per ghanta (275/9 m/s) se chal rahi hai", "kitna": "275/9", "ikai": "m/s", "kahan": "2.1-k6 line 21", "nikalo": {"v": "gend", "t": 2}},
+
+    {"kya": "Train lagbhag 600 metre lambi: jab engine Delhi (x = 0) par hai, aakhri dibba 600 metre peeche hai", "kitna": "-600", "ikai": "m", "kahan": "2.1-k7 line 3", "nikalo": {"pichhla_sira": "aapki", "t": 0}},
+    {"kya": "Delhi se Mumbai ka rail raasta lagbhag 1400 km: poore safar (14 ghante) mein aapki train ki doori", "kitna": "1400000", "ikai": "m", "chhoot": "0.05", "kahan": "2.1-k7 line 4", "nikalo": {"doori": "aapki", "t": [0, 50400]}},
+    {"kya": "Poore din ke safar mein train lagbhag 1400 km chalti hai (model mein 14 ghante, 100 km per ghanta)", "kitna": "1400000", "ikai": "m", "chhoot": "0.05", "kahan": "2.1-k7 line 16", "nikalo": {"doori": "aapki", "t": [0, 50400]}},
+    {"kya": "100 km per ghanta wali train (250/9 m/s)", "kitna": "250/9", "ikai": "m/s", "kahan": "2.1-k7 line 17", "nikalo": {"v": "aapki", "t": 3600}},
+    {"kya": "Das second mein 100 km per ghanta wali train lagbhag 280 metre chalti hai (250/9 x 10 = 277.8 metre)", "kitna": "280", "ikai": "m", "chhoot": "0.02", "kahan": "2.1-k7 line 17", "nikalo": {"doori": "aapki", "t": [3600, 3610]}},
+
+    {"kya": "Train har second 20 metre chalti hai", "kitna": "20", "ikai": "m/s", "kahan": "2.1-k8 line 2", "nikalo": {"chaal": "pultrain", "t": 10}},
+    {"kya": "Train 600 metre lambi: ghadi 0 par engine pul ke shuru (x = 0) par, aakhri dibba 600 metre peeche", "kitna": "-600", "ikai": "m", "kahan": "2.1-k8 line 2", "nikalo": {"pichhla_sira": "pultrain", "t": 0}},
+    {"kya": "Train ko bindu maano toh use bas pul ke 400 metre chalne hain: pehle 20 second mein engine 400 metre chalta hai", "kitna": "400", "ikai": "m", "kahan": "2.1-k8 line 3", "nikalo": {"doori": "pultrain", "t": [0, 20]}},
+    {"kya": "Bindu maan kar 400 metre, yaani 20 second: engine pul ke us paar (x = 400) 20 second par", "kitna": "20", "ikai": "s", "kahan": "2.1-k8 line 3", "nikalo": {"kab": "pultrain", "x": 400}},
+    {"kya": "Engine pul par chadhta hai (x = 0), tab ghadi 0 second par hai", "kitna": "0", "ikai": "s", "kahan": "2.1-k8 line 5", "nikalo": {"kab": "pultrain", "x": 0}},
+    {"kya": "20 second mein engine pul ke us paar (x = 400) pahunch jaata hai", "kitna": "20", "ikai": "s", "kahan": "2.1-k8 line 6", "nikalo": {"kab": "pultrain", "x": 400}},
+    {"kya": "Tab (20 second par) aakhri dibba pul se abhi 200 metre peeche hai", "kitna": "-200", "ikai": "m", "kahan": "2.1-k8 line 6", "nikalo": {"pichhla_sira": "pultrain", "t": 20}},
+    {"kya": "Aakhri dibba 30 second par pul par chadhta hai: tab engine 600 metre (train ki lambai) aage hai", "kitna": "30", "ikai": "s", "kahan": "2.1-k8 line 7", "nikalo": {"kab": "pultrain", "x": 600}},
+    {"kya": "Aakhri dibba bhi poora 400 metre ka pul paar karta hai: 50 second par woh pul ke us paar (x = 400) hai", "kitna": "400", "ikai": "m", "kahan": "2.1-k8 line 7", "nikalo": {"pichhla_sira": "pultrain", "t": 50}},
+    {"kya": "Engine pehle pul ke 400 metre chalta hai (0 se 20 second)", "kitna": "400", "ikai": "m", "kahan": "2.1-k8 line 8", "nikalo": {"doori": "pultrain", "t": [0, 20]}},
+    {"kya": "Phir train ki apni lambai ke 600 metre (20 se 50 second)", "kitna": "600", "ikai": "m", "kahan": "2.1-k8 line 8", "nikalo": {"doori": "pultrain", "t": [20, 50]}},
+    {"kya": "Aakhri dibbe ke utarne tak engine kul 400 + 600 = 1000 metre chalta hai", "kitna": "1000", "ikai": "m", "kahan": "2.1-k8 line 8", "nikalo": {"doori": "pultrain", "t": [0, 50]}},
+    {"kya": "20 metre har second ki chaal", "kitna": "20", "ikai": "m/s", "kahan": "2.1-k8 line 9", "nikalo": {"chaal": "pultrain", "t": 25}},
+    {"kya": "1000 metre chalne mein 1000 / 20 = 50 second lagte hain: engine 1000 metre par 50 second par", "kitna": "50", "ikai": "s", "kahan": "2.1-k8 line 9", "nikalo": {"kab": "pultrain", "x": 1000}},
+    {"kya": "Bindu maan kar jawab 20 second (engine pul ke us paar)", "kitna": "20", "ikai": "s", "kahan": "2.1-k8 line 10", "nikalo": {"kab": "pultrain", "x": 400}},
+    {"kya": "Sahi jawab 50 second (aakhri dibba pul se utra)", "kitna": "50", "ikai": "s", "kahan": "2.1-k8 line 10", "nikalo": {"kab": "pultrain", "x": 1000}},
+    {"kya": "Train ki lambai 600 metre: ghadi 0 par aakhri dibba engine se 600 metre peeche; yeh chali hui 1000 metre doori ke aadhe se zyada hai", "kitna": "-600", "ikai": "m", "kahan": "2.1-k8 line 11", "nikalo": {"pichhla_sira": "pultrain", "t": 0}},
+
+    {"kya": "Earth ka diameter lagbhag 12,700 km (asal 12,742 km): raaste par aage ka sira 0 par ho, toh pichhla sira itna peeche", "kitna": "-12700000", "ikai": "m", "chhoot": "0.01", "kahan": "2.1-k9 line 5", "nikalo": {"pichhla_sira": "dharti", "t": 0}},
+    {"kya": "Ek saal (31,557,600 second) mein Earth Sun ke chaaron taraf lagbhag 94 crore km chalti hai", "kitna": "940000000000", "ikai": "m", "chhoot": "0.01", "kahan": "2.1-k9 line 5", "nikalo": {"doori": "dharti", "t": [0, 31557600]}},
+
+    {"kya": "Uncle ki seat ke hisaab se aap ruke hue ho: velocity 0", "kitna": "0", "ikai": "m/s", "kahan": "2.1-k11 line 3", "nikalo": {"sapeksh_v": ["aap", "uncle"], "t": 3600}},
+    {"kya": "Kisaan ke khet ke hisaab se aap 100 km per ghanta (250/9 m/s) par chal rahe ho", "kitna": "250/9", "ikai": "m/s", "kahan": "2.1-k11 line 3", "nikalo": {"v": "aap", "t": 3600}},
+    {"kya": "Khet mein khada kisaan bhi Sun ke hisaab se Earth ke saath lagbhag 30 km har second se bhaag raha hai (Earth ki ausat chaal 29.78 km/s; Earth ke ghoomne ka chhota hissa, 0.4 km/s tak, model mein nahi)", "kitna": "30000", "ikai": "m/s", "chhoot": "0.01", "kahan": "2.1-k11 line 6", "nikalo": {"chaal": "dharti", "t": 0}}
   ],
-  "ulti": [
-   {
-    "t": [
-     0,
-     60
-    ],
-    "x0": "1500",
-    "v0": "-200/9",
-    "a": "0"
-   }
-  ],
-  "pul_train": [
-   {
-    "t": [
-     -15,
-     60
-    ],
-    "x0": "-300",
-    "v0": "20",
-    "a": "0"
-   }
+  "drishya": [
+    {"naam": "Aap train mein chupchaap, uncle saamne, bahar khet mein kisaan", "cheez": ["aapki"], "jagah": "rail2", "kahan": ["2.1-k1 lines 6-12"], "t_par": {"kahan": "2.1-k1 line 9", "t": "3600"}, "sthir": [{"naam": "kisaan", "x": ["99699", "99701"]}]},
+    {"naam": "Khidki ke bahar: sadak par bus aur cycle wala", "cheez": ["bus", "cycle"], "jagah": "sadak", "kahan": ["2.1-k2 lines 2-6"]},
+    {"naam": "Do photo: train Kota par, phir Kota se aage", "cheez": ["aapki"], "jagah": "rail2", "kahan": ["2.1-k4 lines 2-10"]},
+    {"naam": "Uncle ke nishaan se ruke, kisaan ke nishaan se har second 28 metre", "cheez": ["aapki"], "jagah": "rail2", "kahan": ["2.1-k4 lines 12-21"], "t_par": {"kahan": "2.1-k4 line 13", "t": "3600"}, "sthir": [{"naam": "kisaan", "x": ["99699", "99701"]}]},
+    {"naam": "Subah Delhi par, Agra jaakar laut aayi, shaam ko phir Delhi par", "cheez": ["agra"], "jagah": "rail2", "kahan": ["2.1-k4 lines 24-26"], "t_par": {"kahan": "2.1-k4 line 24", "t": "0"}},
+    {"naam": "Station se nikal kar tez hoti, agle station ke paas dheemi hoti train", "cheez": ["local"], "jagah": "rail2", "kahan": ["2.1-k5 lines 11-13"], "t_par": {"kahan": "2.1-k5 line 11", "t": "0"}},
+    {"naam": "Seedhi patri par daudti train: rectilinear motion", "cheez": ["aapki"], "jagah": "rail2", "kahan": ["2.1-k5 lines 15-22"]},
+    {"naam": "Station se chali gaadi: velocity 0, 1, 2, 3", "cheez": ["gaadi"], "jagah": "rail2", "kahan": ["2.1-k5 lines 23-30"], "t_par": {"kahan": "2.1-k5 line 23", "t": "0"}},
+    {"naam": "Dheemi hoti train: velocity 3, 2, 1, 0", "cheez": ["dheemi"], "jagah": "rail2", "kahan": ["2.1-k5 lines 31-33"], "t_par": {"kahan": "2.1-k5 line 31", "t": "0"}},
+    {"naam": "Bagal ki patri par usi disha mein doosri train peeche khisakti hai", "cheez": ["aapki", "doosri"], "jagah": "rail2", "kahan": ["2.1-k6 lines 1-9"]},
+    {"naam": "Ulti disha se aati train sarr se nikal jaati hai", "cheez": ["aapki", "ulti"], "jagah": "rail2", "kahan": ["2.1-k6 lines 10-15"], "t_par": {"kahan": "2.1-k6 line 15", "t": "36"}},
+    {"naam": "Station par bagal wali train chal padi: kaun chala?", "cheez": ["khadi", "local"], "jagah": "rail2", "kahan": ["2.1-k6 lines 16-18"], "t_par": {"kahan": "2.1-k6 line 16", "t": "0"}},
+    {"naam": "Das second mein train lagbhag 280 metre, apni lambai se bhi kam", "cheez": ["aapki"], "jagah": "rail2", "kahan": ["2.1-k7 lines 16-19"]},
+    {"naam": "600 metre ki train 400 metre ka pul paar karti hai", "cheez": ["pultrain"], "jagah": "pul", "kahan": ["2.1-k8 lines 2-12"], "t_par": {"kahan": "2.1-k8 line 5", "t": "0"}, "sthir": [{"naam": "pul", "x": ["0", "400"]}]},
+    {"naam": "Uncle aur kisaan dono sach: reference point", "cheez": ["aapki"], "jagah": "rail2", "kahan": ["2.1-k11 lines 1-4"], "t_par": {"kahan": "2.1-k11 line 3", "t": "3600"}, "sthir": [{"naam": "kisaan", "x": ["99699", "99701"]}]}
   ]
- },
- "kitab": [],
- "likha": [
-  {
-   "kya": "doosri train ki velocity, aapse dekhne par (80 − 100 = −20 km per ghanta)",
-   "kitna": "-50/9",
-   "ikai": "m/s",
-   "kahan": "2.1-k6 line 5",
-   "nikalo": {
-    "sapeksh_v": [
-     "bagal",
-     "apni"
-    ],
-    "t": 0
-   }
-  },
-  {
-   "kya": "ulti disha se aati train ki velocity, aapse dekhne par (−80 − 100 = −180 km per ghanta)",
-   "kitna": "-50",
-   "ikai": "m/s",
-   "kahan": "2.1-k6 line 8",
-   "nikalo": {
-    "sapeksh_v": [
-     "ulti",
-     "apni"
-    ],
-    "t": 0
-   }
-  },
-  {
-   "kya": "engine pul ke us paar (400 m) pahunchta hai",
-   "kitna": "20",
-   "ikai": "s",
-   "kahan": "2.1-k8 line 5",
-   "nikalo": {
-    "kab": "pul_train",
-    "x": 400
-   }
-  },
-  {
-   "kya": "tab aakhri dibba pul se peeche (engine 400 m par, train 600 m lambi)",
-   "kitna": "-200",
-   "ikai": "m",
-   "kahan": "2.1-k8 line 5",
-   "nikalo": {
-    "pichhla_sira": "pul_train",
-    "t": 20
-   }
-  },
-  {
-   "kya": "aakhri dibba pul par chadhta hai (engine 600 m par)",
-   "kitna": "30",
-   "ikai": "s",
-   "kahan": "2.1-k8 line 6",
-   "nikalo": {
-    "kab": "pul_train",
-    "x": 600
-   }
-  },
-  {
-   "kya": "aakhri dibba pul se utarta hai (engine 1000 m par)",
-   "kitna": "50",
-   "ikai": "s",
-   "kahan": "2.1-k8 line 8",
-   "nikalo": {
-    "kab": "pul_train",
-    "x": 1000
-   }
-  }
- ],
- "drishya": [
-  {
-   "naam": "Do trainein, ek hi disha mein",
-   "cheez": [
-    "apni",
-    "bagal"
-   ],
-   "jagah": "rail2",
-   "kahan": [
-    "2.1-k6 lines 1-6"
-   ]
-  },
-  {
-   "naam": "Ulti disha se aati train",
-   "cheez": [
-    "apni",
-    "ulti"
-   ],
-   "jagah": "rail2",
-   "kahan": [
-    "2.1-k6 lines 7-9"
-   ],
-   "t_par": {
-    "kahan": "2.1-k6 line 9",
-    "t": "26"
-   }
-  },
-  {
-   "naam": "600 metre ki train, 400 metre ka pul",
-   "cheez": [
-    "pul_train"
-   ],
-   "jagah": "pul",
-   "kahan": [
-    "2.1-k8 lines 2-9"
-   ],
-   "t_par": {
-    "kahan": "2.1-k8 line 5",
-    "t": "0"
-   },
-   "sthir": [
-    {
-     "naam": "pul",
-     "x": [
-      "0",
-      "400"
-     ]
-    }
-   ]
-  }
- ]
 }

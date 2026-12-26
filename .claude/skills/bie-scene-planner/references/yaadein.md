@@ -213,3 +213,21 @@ recorded (the same chat did both).
   language, saanche, engines, checks), never in one session's memory; the less a brain guesses (points, timing, cuts),
   the more alike two brains' films come out. Read every turn of a brain's records, not only the end.
 
+
+## 26 December 2026 · 2.1d (Physics, relative velocity), job ph13d: BIE's first film on the photo-look manch
+
+- The lines of the gati model's scenes (`drishya`) come to you as manch shots (`visual.type` "manch") that code wrote
+  from the model: the movers, the cameras, the cards, the number line, the graph. Look at their frames like any other,
+  but mend a manch shot's camera in code's terms (`look`, `movers`, `frame`), not by hand-made widths: the review's
+  700 m look at line 13, made without film_check, drew the trains as lines. BIE now keeps two movers in view itself
+  (their fronts, or where their bodies lie side by side, or the gap) and draws the field smaller with a wider look.
+- Run film_check exactly as the step's text writes it; the session refused it in another form and the review was
+  checked only by reading the JSON.
+- Faults this film found in BIE, now code (PR #586 and the PR after it): the train from the other side faces its way; a scene never starts
+  before its model; a riding camera keeps the other train in frame; a gap line measures between the two fronts;
+  "+ disha" and "− disha" on the number line; a teer-bal line that names a cut part moves it; a speed is no time span
+  for the corner mark ("Asli mein: 10 km per ghanta" is gone); an answered board question leaves the board; a ball
+  carried by a train keeps the camera whole (follow false, the train as with_part).
+- Still yours to do: a person's thought is a cloud with its tail to the head, in the picture's sky, not a pin on a
+  blank wall; ask in the first prompt that nothing stands in front of a thing a line moves (the station's two pillars
+  cost a redraw).

@@ -335,6 +335,48 @@ class ACutPartOnAnArrowLine(unittest.TestCase):
                        texts={1: "Chalti train mein aap ek gend aage ki taraf 10 km per ghanta se ludhkaate hain."})
         self.assertIn("gend", [a.get("part") for a in s[0]["acts"]])           # the ball goes, not only an arrow
 
+    def test_a_train_that_carries_the_ball_keeps_the_camera_whole(self):
+        z = {"Kisaan ka khet": {"at": {"patri (baayein)": [20, 60], "patri (daayein)": [80, 60]},
+                                "parts": [{"id": "gend", "name": "Gend", "box": [40, 55, 43, 58]},
+                                          {"id": "train", "name": "Train", "box": [20, 40, 90, 70]}]}}
+        s, _ = written([{"n": 1, "duniya": "Kisaan ka khet", "shape": "teer-bal", "kriya": "aana-jaana",
+                         "cheezein": ["Gend", "Train", "Kisaan"], "raasta": "patri (baayein) → patri (daayein)",
+                         "dekhna": "kisaan ki nazar se kate dibbe mein ludhakti gend; train ka teer"}], z,
+                       texts={1: "Kisaan ke hisaab se woh gend 110 km per ghanta se chal rahi hai."})
+        (act,) = [a for a in s[0]["acts"] if a.get("part") == "gend"]
+        self.assertEqual((act["with_part"], act["follow"]), ("train", False))
+
+
+class TheBoardLetsGo(unittest.TestCase):
+    """Job ph13d (2.1d): a question on the board leaves it when its answer comes a few lines later."""
+
+    def test_an_answered_question_leaves_the_board_and_a_late_answer_keeps_it(self):
+        z = {"Z": {"at": {"Train": [40, 50]}}}
+        rows = [{"n": 1, "duniya": "Z", "kaam": ["sawaal"]}, {"n": 2, "duniya": "Z", "kaam": ["sawaal"]},
+                {"n": 3, "duniya": "Z", "kaam": ["jawab"]}]
+        texts = {1: "Ab wahi train ulti disha se aaye, toh kya hoga?", 2: "Pehle socho: uski velocity kitni hogi?",
+                 3: "Aapke hisaab se uski velocity ab bhi usi niyam se niklegi."}
+        s, _ = written(rows, z, texts=texts)
+        asked = s[0]["board"]["add"]
+        self.assertTrue(asked)
+        self.assertEqual(s[2]["board"].get("drop"), asked)
+        late = rows[:2] + [{"n": k, "duniya": "Z"} for k in range(3, 8)] + [{"n": 8, "duniya": "Z", "kaam": ["jawab"]}]
+        s, _ = written(late, z, texts=texts)
+        self.assertFalse(s[-1]["board"].get("drop"))
+
+
+class AWrongIdeaInItsOwnWords(unittest.TestCase):
+    """Job ph17 (2.1e, 26 December 2026), line 22: a broken thought drew the golden film's "e⁻ → ? → ADP" in Physics."""
+
+    def test_the_thought_says_the_chhayas_own_words_or_only_a_question_mark(self):
+        z = {"Z": {"at": {"Train": [40, 50]}, "people": [{"face": [30, 40]}]}}
+        rows = [{"n": 1, "duniya": "Z", "kaam": ["galatfahmi"], "dekhna": "log sochte hain 'train bhi bindu'"},
+                {"n": 2, "duniya": "Z", "kriya": "tootna", "kaam": ["galatfahmi"], "dekhna": "soch ka badal toot jaaye"}]
+        s, _ = written(rows, z, texts={1: "Log sochte hain ki train bhi bindu hai.", 2: "Par yahan yeh galat hai."})
+        thought = [x.get("text") for x in s[1]["sketch"] if x.get("kind") == "text" and x.get("style") == "thought"]
+        self.assertNotIn("e⁻ → ? → ADP", thought)
+        self.assertTrue(thought and thought[0] in ("train bhi bindu", "?"), thought)
+
 
 class OneSpaceTwoNames(unittest.TestCase):
     """Job k12, L7 (Navin's blind A/B, 10 December 2026: "A mein placement of things ekdum perfect hai"): "Chloroplast mein

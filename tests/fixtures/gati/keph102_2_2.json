@@ -1,0 +1,155 @@
+{
+ "schema": "bie.gati/1",
+ "id": "keph102-2-2",
+ "naam": "Instantaneous velocity: the car of Fig. 2.1 (x = 0.08 t³) and Example 2.1",
+ "heading": [
+  "2.2"
+ ],
+ "srot": {
+  "kitab": "Class 11 Physics, Chapter 2 Motion in a Straight Line, 2.2"
+ },
+ "had": "Sirf seedhi line ki gati; car ek bindu (point object); Example 2.1 ki gati t = 0 se 4 s tak.",
+ "ikai": {
+  "x": "m",
+  "t": "s",
+  "v": "m/s",
+  "a": "m/s²"
+ },
+ "cheezein": {
+  "car": {
+   "naam": "Car (Fig. 2.1)"
+  },
+  "vastu": {
+   "naam": "Object of Example 2.1"
+  }
+ },
+ "gati": {
+  "car": [
+   {
+    "t": [
+     0,
+     6
+    ],
+    "x": [
+     "0",
+     "0",
+     "0",
+     "0.08"
+    ]
+   }
+  ],
+  "vastu": [
+   {
+    "t": [
+     0,
+     4
+    ],
+    "x": [
+     "8.5",
+     "0",
+     "2.5"
+    ]
+   }
+  ]
+ },
+ "kitab": [
+  {
+   "kya": "Δx/Δt over Δt = 2 s round t = 4 s (Table 2.1)",
+   "kitna": "3.92",
+   "ikai": "m/s",
+   "kahan": "p002-i21",
+   "nikalo": {
+    "secant": "car",
+    "t": 4,
+    "dt": "2"
+   }
+  },
+  {
+   "kya": "Δx/Δt over Δt = 1 s round t = 4 s (Table 2.1)",
+   "kitna": "3.86",
+   "ikai": "m/s",
+   "kahan": "p002-i22",
+   "nikalo": {
+    "secant": "car",
+    "t": 4,
+    "dt": "1"
+   }
+  },
+  {
+   "kya": "Δx/Δt over Δt = 0.5 s round t = 4 s (Table 2.1)",
+   "kitna": "3.845",
+   "ikai": "m/s",
+   "kahan": "p002-i23",
+   "nikalo": {
+    "secant": "car",
+    "t": 4,
+    "dt": "0.5"
+   }
+  },
+  {
+   "kya": "Δx/Δt over Δt = 0.1 s round t = 4 s (Table 2.1)",
+   "kitna": "3.8402",
+   "ikai": "m/s",
+   "kahan": "p002-i24",
+   "nikalo": {
+    "secant": "car",
+    "t": 4,
+    "dt": "0.1"
+   }
+  },
+  {
+   "kya": "Δx/Δt over Δt = 0.01 s round t = 4 s (Table 2.1)",
+   "kitna": "3.8400",
+   "ikai": "m/s",
+   "kahan": "p002-i25",
+   "nikalo": {
+    "secant": "car",
+    "t": 4,
+    "dt": "0.01"
+   }
+  },
+  {
+   "kya": "velocity at t = 4 s, the limit of Δx/Δt",
+   "kitna": "3.84",
+   "ikai": "m/s",
+   "kahan": "p003-i2",
+   "nikalo": {
+    "v": "car",
+    "t": 4
+   }
+  },
+  {
+   "kya": "Example 2.1: velocity at t = 0 s",
+   "kitna": "0",
+   "ikai": "m/s",
+   "kahan": "p003-i5",
+   "nikalo": {
+    "v": "vastu",
+    "t": 0
+   }
+  },
+  {
+   "kya": "Example 2.1: velocity at t = 2.0 s",
+   "kitna": "10",
+   "ikai": "m/s",
+   "kahan": "p003-i5",
+   "nikalo": {
+    "v": "vastu",
+    "t": 2
+   }
+  },
+  {
+   "kya": "Example 2.1: average velocity between t = 2.0 s and 4.0 s",
+   "kitna": "15",
+   "ikai": "m/s",
+   "kahan": "p003-i6",
+   "nikalo": {
+    "ausat_v": "vastu",
+    "t": [
+     2,
+     4
+    ]
+   }
+  }
+ ]
+}
