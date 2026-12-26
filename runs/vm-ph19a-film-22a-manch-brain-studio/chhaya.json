@@ -1,0 +1,1114 @@
+{
+ "schema": "bie.line-tags/1",
+ "film": "h2-2a",
+ "heading": "2.2",
+ "duniya": [
+  {
+   "naam": "Seedhi sadak",
+   "scale": "roz",
+   "jagahen": [
+    "sadak",
+    "khamba (O)",
+    "−20 m",
+    "+20 m",
+    "+30 m",
+    "+50 m",
+    "baayein (−)",
+    "daayein (+)",
+    "aage",
+    "upar sutra ki jagah"
+   ],
+   "cheezon_ki_jagah": "Sadak bagal se, baayein se daayein; beech mein bijli ka khamba (O); sadak par x-axis ki safed number line, har 10 m par nishaan, daayein +, baayein −; laal gaadi sadak par; upar baayein ghadi, upar beech mein sutra ki jagah.",
+   "misaal_ka_mel": "",
+   "peeche_chalti": ""
+  },
+  {
+   "naam": "Sone ka kamra",
+   "scale": "sharir",
+   "jagahen": [
+    "bistar",
+    "naak",
+    "phephde"
+   ],
+   "cheezon_ki_jagah": "Raat ka kamra, bistar par sota bachcha bagal se; seene ka halka cutaway, andar do phephde; naak se phephdon tak hawa ka raasta.",
+   "misaal_ka_mel": "",
+   "peeche_chalti": "hawa naak se phephdon tak aati-jaati rahe, seena dheere uthta-girta rahe"
+  },
+  {
+   "naam": "Door ka maidan",
+   "scale": "bhoo",
+   "jagahen": [
+    "paas ki patri",
+    "patri ka lamba raasta",
+    "door kshitij"
+   ],
+   "cheezon_ki_jagah": "Upar se, door se: lambi patri kshitij tak jaati, us par train; camera jitna door, train utni chhoti.",
+   "misaal_ka_mel": "",
+   "peeche_chalti": "train patri par chalti rahe"
+  },
+  {
+   "naam": "Do shehron ki highway",
+   "scale": "bhoo",
+   "jagahen": [
+    "Shehar A",
+    "highway",
+    "Shehar B",
+    "samay patti (4 ghante)"
+   ],
+   "cheezon_ki_jagah": "Upar se dekha ilaaka: baayein Shehar A, daayein Shehar B, beech mein 200 km ki seedhi highway; upar ghadi, neeche 4 ghante ki samay patti.",
+   "misaal_ka_mel": "",
+   "peeche_chalti": ""
+  },
+  {
+   "naam": "Gaadi ka dashboard",
+   "scale": "roz",
+   "jagahen": [
+    "speedometer",
+    "khidki: signal",
+    "khidki: khuli highway",
+    "khidki: bheed"
+   ],
+   "cheezon_ki_jagah": "Laal gaadi ke andar se: neeche bada speedometer, upar khidki se bahar ka raasta (signal, khuli highway, bheed).",
+   "misaal_ka_mel": "",
+   "peeche_chalti": "jab gaadi chale, khidki ke bahar raasta peeche bhaagta rahe"
+  },
+  {
+   "naam": "Police naka",
+   "scale": "roz",
+   "jagahen": [
+    "sadak kinare",
+    "sadak",
+    "speed gun ki screen"
+   ],
+   "cheezon_ki_jagah": "Sadak bagal se: baayein kinare police wala speed gun taane, sadak par daayein se laal gaadi aati; kone mein speed gun ki screen badi.",
+   "misaal_ka_mel": "",
+   "peeche_chalti": "sadak par gaadiyan guzarti rahein"
+  },
+  {
+   "naam": "Manch: Bijli ka khamba origin O: gaadi 20 m se 50 m, phir wapas 30 m",
+   "scale": "roz",
+   "jagahen": [],
+   "cheezon_ki_jagah": "the photo-look manch (bie/brain/manch.py)",
+   "misaal_ka_mel": "",
+   "peeche_chalti": ""
+  },
+  {
+   "naam": "Manch: Do shehron ke beech 200 km ki seedhi highway, 4 ghante",
+   "scale": "roz",
+   "jagahen": [],
+   "cheezon_ki_jagah": "the photo-look manch (bie/brain/manch.py)",
+   "misaal_ka_mel": "",
+   "peeche_chalti": ""
+  }
+ ],
+ "vastu_kosh": [
+  {
+   "naam": "Gaadi",
+   "asli_shakal": "chhoti hatchback car, bagal se; chaar pahiye",
+   "rang": "laal",
+   "hilte_hisse": "pahiye ghoomte hain (bagal se); gaadi sadak par aage-peeche chalti, tez-dheemi hoti",
+   "duniya": "Seedhi sadak",
+   "scale": "roz",
+   "asli_naap": "lagbhag 4 m lambi",
+   "id": "roz.gaadi"
+  },
+  {
+   "naam": "Seedhi sadak",
+   "asli_shakal": "seedhi samtal sadak, beech mein safed patti",
+   "rang": "dhoosar asphalt",
+   "hilte_hisse": "nahi",
+   "duniya": "Seedhi sadak",
+   "scale": "roz",
+   "asli_naap": "kuch sau metre dikhe",
+   "id": "roz.seedhi-sadak"
+  },
+  {
+   "naam": "Bijli ka khamba",
+   "asli_shakal": "sadak kinare seedha concrete khamba, upar taar; iski jagah origin O",
+   "rang": "dhoosar",
+   "hilte_hisse": "nahi (iski position kabhi nahi badalti)",
+   "duniya": "Seedhi sadak",
+   "scale": "roz",
+   "asli_naap": "lagbhag 9 m ooncha",
+   "id": "roz.bijli-ka-khamba"
+  },
+  {
+   "naam": "x-axis",
+   "asli_shakal": "sadak par bichhi number line: O par 0, har 10 m par nishaan, daayein + aur baayein − ke ank, daayein sire par teer",
+   "rang": "safed lakeer, kaale ank",
+   "hilte_hisse": "nahi",
+   "duniya": "Seedhi sadak",
+   "scale": "abstract",
+   "asli_naap": "har nishaan 10 m",
+   "id": "abstract.x-axis"
+  },
+  {
+   "naam": "Displacement teer",
+   "asli_shakal": "pehli jagah se aakhri jagah tak seedha teer, upar Δx aur uska sign",
+   "rang": "narangi",
+   "hilte_hisse": "lambaai badalti, sir disha dikhata aur palat sakta, zero par mit jaata",
+   "duniya": "Seedhi sadak",
+   "scale": "abstract",
+   "asli_naap": "jitna Δx (jaise 30 m)",
+   "id": "abstract.displacement-teer"
+  },
+  {
+   "naam": "Path length lakeer",
+   "asli_shakal": "chalti cheez ke peeche chhootti moti lakeer, saath mein uski ginti",
+   "rang": "peeli",
+   "hilte_hisse": "sirf badhti hai, kabhi ghatti nahi",
+   "duniya": "Seedhi sadak",
+   "scale": "abstract",
+   "asli_naap": "jitni lambaai chali gayi (jaise 50 m)",
+   "id": "abstract.path-length-lakeer"
+  },
+  {
+   "naam": "Ghadi",
+   "asli_shakal": "stopwatch: gol dial, ank second mein",
+   "rang": "safed dial, hari sui",
+   "hilte_hisse": "sui ghoomti hai (saamne se), ruk sakti hai",
+   "duniya": "Seedhi sadak",
+   "scale": "roz",
+   "asli_naap": "lagbhag 5 cm",
+   "id": "roz.ghadi"
+  },
+  {
+   "naam": "Naap patti",
+   "asli_shakal": "kaali-safed dhaariyon wali naap ki patti, sire par number",
+   "rang": "kaala-safed",
+   "hilte_hisse": "khul kar lambaai dikhati",
+   "duniya": "Seedhi sadak",
+   "scale": "abstract",
+   "asli_naap": "jo naapna ho",
+   "id": "abstract.naap-patti"
+  },
+  {
+   "naam": "Δ",
+   "asli_shakal": "bada Greek akshar delta (tikona)",
+   "rang": "Δx ke saath narangi, Δt ke saath hara",
+   "hilte_hisse": "udta hai aur apni maatra par baithta",
+   "duniya": "Seedhi sadak",
+   "scale": "abstract",
+   "asli_naap": "nahi (chinh)",
+   "id": "abstract.δ"
+  },
+  {
+   "naam": "Velocity teer",
+   "asli_shakal": "chalti cheez se juda teer: lambaai = tezi, sir = disha",
+   "rang": "cyan",
+   "hilte_hisse": "lambaai badalti, sir palatta, zero par sirf bindu bachta",
+   "duniya": "Seedhi sadak",
+   "scale": "abstract",
+   "asli_naap": "lambaai tezi ke anupaat mein",
+   "id": "abstract.velocity-teer"
+  },
+  {
+   "naam": "Sutra",
+   "asli_shakal": "formula ki likhawat (TeX), hissa-hissa banti",
+   "rang": "safed akshar; Δx narangi, Δt hara, v cyan",
+   "hilte_hisse": "hisse chamakte, ude, judte, sikudte, mitte",
+   "duniya": "Sutra ka board",
+   "scale": "abstract",
+   "asli_naap": "nahi",
+   "id": "abstract.sutra"
+  },
+  {
+   "naam": "Sota bachcha",
+   "asli_shakal": "bistar par sota bachcha bagal se, seene ka halka cutaway jisme do phephde",
+   "rang": "halki neeli chaadar, gulabi phephde",
+   "hilte_hisse": "seena uthta-girta, phephde phoolte-sikudte",
+   "duniya": "Sone ka kamra",
+   "scale": "sharir",
+   "asli_naap": "lagbhag 1 m",
+   "id": "sharir.sota-bachcha"
+  },
+  {
+   "naam": "Hawa",
+   "asli_shakal": "naak se phephdon tak aati-jaati halki dhaara",
+   "rang": "halki safed-neeli",
+   "hilte_hisse": "andar jaati, bahar aati",
+   "duniya": "Sone ka kamra",
+   "scale": "sharir",
+   "asli_naap": "nahi (gas ki dhaara)",
+   "id": "sharir.hawa"
+  },
+  {
+   "naam": "Dharti",
+   "asli_shakal": "gol globe: mahadweep, samundar, baadal; jhuki dhuri",
+   "rang": "neela-hara-safed",
+   "hilte_hisse": "apni dhuri par ghoomti (saamne se)",
+   "duniya": "Gol Dharti par insaan",
+   "scale": "dharti",
+   "asli_naap": "vyas lagbhag 12,742 km",
+   "id": "abstract.dharti"
+  },
+  {
+   "naam": "Train",
+   "asli_shakal": "lambi passenger train, kai dibbe",
+   "rang": "maroon dibbe",
+   "hilte_hisse": "patri par chalti; door se ek bindu jaisi",
+   "duniya": "Door ka maidan",
+   "scale": "roz",
+   "asli_naap": "lagbhag 500 m lambi",
+   "id": "roz.train"
+  },
+  {
+   "naam": "Do shehar",
+   "asli_shakal": "do shehron ki imaaraton ke jhund, upar se",
+   "rang": "dhoosar-bhoore",
+   "hilte_hisse": "nahi",
+   "duniya": "Do shehron ki highway",
+   "scale": "bhoo",
+   "asli_naap": "ek doosre se 200 km door",
+   "id": "abstract.do-shehar"
+  },
+  {
+   "naam": "Highway",
+   "asli_shakal": "do shehron ko jodti seedhi chaudi sadak, upar se",
+   "rang": "gehra dhoosar",
+   "hilte_hisse": "nahi",
+   "duniya": "Do shehron ki highway",
+   "scale": "bhoo",
+   "asli_naap": "200 km",
+   "id": "abstract.highway"
+  },
+  {
+   "naam": "Speedometer",
+   "asli_shakal": "gol dial 0 se 160 km/h, beech se ek sui",
+   "rang": "kaala dial, safed ank, laal sui",
+   "hilte_hisse": "sui ghoomti hai (saamne se); kabhi 0 se neeche nahi jaati",
+   "duniya": "Gaadi ka dashboard",
+   "scale": "roz",
+   "asli_naap": "lagbhag 10 cm",
+   "id": "roz.speedometer"
+  },
+  {
+   "naam": "Traffic signal",
+   "asli_shakal": "khambe par laal, peeli, hari battiyan",
+   "rang": "kaala dhaancha, laal aur hari batti",
+   "hilte_hisse": "batti badalti",
+   "duniya": "Gaadi ka dashboard",
+   "scale": "roz",
+   "asli_naap": "lagbhag 3 m ooncha",
+   "id": "roz.traffic-signal"
+  },
+  {
+   "naam": "Gaadiyon ki bheed",
+   "asli_shakal": "aage-peeche ruki, dheere khiskti gaadiyan",
+   "rang": "dhoosar aur safed gaadiyan",
+   "hilte_hisse": "dheere khiskti",
+   "duniya": "Gaadi ka dashboard",
+   "scale": "roz",
+   "asli_naap": "har gaadi lagbhag 4 m",
+   "id": "roz.gaadiyon-ki-bheed"
+  },
+  {
+   "naam": "Police wala",
+   "asli_shakal": "khaki vardi mein traffic police wala, sadak kinare",
+   "rang": "khaki",
+   "hilte_hisse": "speed gun taanta",
+   "duniya": "Police naka",
+   "scale": "roz",
+   "asli_naap": "insaan jitna",
+   "id": "roz.police-wala"
+  },
+  {
+   "naam": "Speed gun",
+   "asli_shakal": "haath wala radar gun, peeche chhoti screen",
+   "rang": "kaala, screen par laal ank",
+   "hilte_hisse": "kiran nikalti, screen par us pal ka number aata",
+   "duniya": "Police naka",
+   "scale": "roz",
+   "asli_naap": "lagbhag 25 cm",
+   "id": "roz.speed-gun"
+  },
+  {
+   "naam": "Δt patti",
+   "asli_shakal": "samay ki rekha par do nishaanon ke beech ki patti",
+   "rang": "hari",
+   "hilte_hisse": "sikudti aur badhti; 0 ki or jaati par 0 ko nahi chhooti",
+   "duniya": "Limit ki patti",
+   "scale": "abstract",
+   "asli_naap": "jitna Δt (2 s se 0.001 s)",
+   "id": "abstract.δt-patti"
+  }
+ ],
+ "lines": [
+  {
+   "n": 1,
+   "kaam": [
+    "yaad"
+   ],
+   "shape": "kram",
+   "duniya": "Seedhi sadak",
+   "cheezein": [
+    "Gaadi",
+    "Ghadi"
+   ],
+   "kriya": "aana-jaana",
+   "shabd": "position ka badalna",
+   "raasta": "khamba (O) → +20 m → +50 m",
+   "badlaav": "",
+   "dekhna": "ghadi chale aur laal gaadi sadak par aage khiske; har tik par gaadi nayi jagah: samay ke saath position badle"
+  },
+  {
+   "n": 2,
+   "kaam": [
+    "yaad"
+   ],
+   "shape": "ek baat",
+   "duniya": "Sone ka kamra",
+   "cheezein": [
+    "Sota bachcha",
+    "Hawa",
+    "Dharti"
+   ],
+   "kriya": "aana-jaana",
+   "shabd": "aati-jaati",
+   "raasta": "naak → phephde → naak",
+   "badlaav": "",
+   "dekhna": "sote bachche ka seena uthe-gire aur hawa naak se phephdon tak jaaye aur laute; saath ke chhote khaane mein Dharti apni dhuri par ghoome (saamne se)",
+   "naya": "ek line mein do duniya (phephdon ki hawa aur antariksh mein ghoomti Dharti): jhalak ke liye do-khaane wala saancha chahiye, har khaana apni chaal ke saath"
+  },
+  {
+   "n": 3,
+   "kaam": [
+    "yaad"
+   ],
+   "shape": "badlaav",
+   "duniya": "Door ka maidan",
+   "cheezein": [
+    "Train"
+   ],
+   "kriya": "roop badalna",
+   "shabd": "ek point",
+   "raasta": "",
+   "badlaav": "lambi train ab patri par ek chalta bindu (point)",
+   "dekhna": "camera door jaaye; lambi train sikud kar patri par ek chalta bindu ban jaaye"
+  },
+  {
+   "n": 4,
+   "kaam": [
+    "yaad"
+   ],
+   "shape": "tulna",
+   "duniya": "Door ka maidan",
+   "cheezein": [
+    "Train",
+    "Naap patti"
+   ],
+   "kriya": "naapna",
+   "shabd": "bahut chhota",
+   "raasta": "",
+   "badlaav": "",
+   "dekhna": "train ki lambaai par chhoti naap patti (lagbhag 500 m) aur patri ke lambe raaste par badi naap patti (sainkdon km); raaste ke saamne train bindu jitni"
+  },
+  {
+   "n": 5,
+   "kaam": [
+    "yaad",
+    "daava"
+   ],
+   "shape": "ek baat",
+   "duniya": "Seedhi sadak",
+   "cheezein": [
+    "Gaadi",
+    "Ghadi"
+   ],
+   "kriya": "dikhna",
+   "shabd": "describe",
+   "raasta": "",
+   "badlaav": "",
+   "dekhna": "gaadi chale; saath mein bas do pin ubhrein: ghadi par 'kab', sadak par 'kahan'; dhakke ya bal ka koi teer nahi"
+  },
+  {
+   "n": 6,
+   "kaam": [
+    "matlab",
+    "yaad"
+   ],
+   "shape": "kram",
+   "duniya": "Seedhi sadak",
+   "cheezein": [
+    "Gaadi",
+    "Ghadi",
+    "x-axis"
+   ],
+   "kriya": "aana-jaana",
+   "shabd": "kab kahan",
+   "raasta": "khamba (O) → +50 m",
+   "badlaav": "",
+   "dekhna": "gaadi chale; 'kab' ude ghadi par, 'kahan' ude number line par gaadi ki jagah, 'kitni tezi' ude gaadi ke ghoomte pahiyon par"
+  },
+  {
+   "n": 7,
+   "kaam": [
+    "ishaara"
+   ],
+   "shape": "ek baat",
+   "duniya": "Seedhi sadak",
+   "cheezein": [
+    "Gaadi",
+    "Ghadi"
+   ],
+   "kriya": "dikhna",
+   "shabd": "gehri paheli",
+   "raasta": "",
+   "badlaav": "",
+   "dekhna": "'kitni tezi' se aage ki khaali jagah par shaakhon wala teer, sire par ghadi ka ek akela tik: 'ek pal par?'"
+  },
+  {
+   "n": 8,
+   "kaam": [
+    "sawaal"
+   ],
+   "shape": "ek baat",
+   "duniya": "Seedhi sadak",
+   "cheezein": [
+    "Gaadi",
+    "Ghadi"
+   ],
+   "kriya": "aana-jaana",
+   "shabd": "khisakti",
+   "raasta": "+20 m → aage → +20 m",
+   "badlaav": "",
+   "dekhna": "tasveer ek pal par jam jaaye: ghadi ki sui ruki, gaadi aage khisakne ki koshish kare aur wahin laut aaye; sawaal chaal se, card nahi"
+  },
+  {
+   "n": 9,
+   "kaam": [
+    "ishaara"
+   ],
+   "shape": "varg",
+   "duniya": "Seedhi sadak",
+   "cheezein": [
+    "Gaadi",
+    "Displacement teer",
+    "Velocity teer"
+   ],
+   "kriya": "dikhna",
+   "shabd": "teen cheezein",
+   "raasta": "",
+   "badlaav": "",
+   "dekhna": "teen khaane ek-ek karke apne shabd par: 'position' (sadak par gaadi ki jagah), 'displacement' (narangi teer), 'average velocity' (Δx/Δt)"
+  },
+  {
+   "n": 10,
+   "kaam": [
+    "samjhaana"
+   ],
+   "shape": "ek baat",
+   "duniya": "Manch: Bijli ka khamba origin O: gaadi 20 m se 50 m, phir wapas 30 m",
+   "cheezein": [
+    "Seedhi sadak",
+    "Bijli ka khamba"
+   ],
+   "kriya": "dikhna",
+   "shabd": "bijli ka khamba",
+   "raasta": "",
+   "badlaav": "",
+   "dekhna": "seedhi sadak bagal se bane, kinare bijli ka khamba khada ho",
+   "dekha_se": "Seedhi sadak"
+  },
+  {
+   "n": 11,
+   "kaam": [
+    "naya shabd"
+   ],
+   "shape": "ek baat",
+   "duniya": "Manch: Bijli ka khamba origin O: gaadi 20 m se 50 m, phir wapas 30 m",
+   "cheezein": [
+    "Bijli ka khamba",
+    "x-axis"
+   ],
+   "kriya": "dikhna",
+   "shabd": "origin",
+   "raasta": "",
+   "badlaav": "",
+   "dekhna": "khambe ke pair par sadak par nishaan 'O' lage; bade shabd 'ORIGIN' usi nishaan par utrein",
+   "dekha_se": "Seedhi sadak"
+  },
+  {
+   "n": 12,
+   "kaam": [
+    "naya shabd"
+   ],
+   "shape": "graph",
+   "duniya": "Manch: Bijli ka khamba origin O: gaadi 20 m se 50 m, phir wapas 30 m",
+   "cheezein": [
+    "Seedhi sadak",
+    "x-axis",
+    "Bijli ka khamba"
+   ],
+   "kriya": "dikhna",
+   "shabd": "x-axis",
+   "raasta": "",
+   "badlaav": "",
+   "dekhna": "sadak par number line ubhre: O par 0, daayein +10, +20 ..., baayein −10, −20 ...; bade shabd 'X-AXIS'; 'positive' daayein aur 'negative' baayein apne shabd par",
+   "dekha_se": "Seedhi sadak"
+  },
+  {
+   "n": 13,
+   "kaam": [
+    "samjhaana"
+   ],
+   "shape": "graph",
+   "duniya": "Manch: Bijli ka khamba origin O: gaadi 20 m se 50 m, phir wapas 30 m",
+   "cheezein": [
+    "Gaadi",
+    "x-axis",
+    "Naap patti"
+   ],
+   "kriya": "naapna",
+   "shabd": "daayein 20 m",
+   "raasta": "",
+   "badlaav": "",
+   "dekhna": "gaadi O ke daayein; O se gaadi tak naap patti khule '20 m'; gaadi par label 'x = +20 m'",
+   "dekha_se": "Seedhi sadak"
+  },
+  {
+   "n": 14,
+   "kaam": [
+    "samjhaana"
+   ],
+   "shape": "graph",
+   "duniya": "Manch: Bijli ka khamba origin O: gaadi 20 m se 50 m, phir wapas 30 m",
+   "cheezein": [
+    "Gaadi",
+    "x-axis",
+    "Naap patti"
+   ],
+   "kriya": "naapna",
+   "shabd": "Baayein 20 m",
+   "raasta": "",
+   "badlaav": "",
+   "dekhna": "gaadi O ke baayein; O se gaadi tak naap patti '20 m'; label 'x = −20 m'",
+   "dekha_se": "Seedhi sadak"
+  },
+  {
+   "n": 15,
+   "kaam": [
+    "kyun"
+   ],
+   "shape": "tulna",
+   "duniya": "Manch: Bijli ka khamba origin O: gaadi 20 m se 50 m, phir wapas 30 m",
+   "cheezein": [
+    "Gaadi",
+    "x-axis",
+    "Bijli ka khamba"
+   ],
+   "kriya": "chamakna",
+   "shabd": "do hi dishaayein",
+   "raasta": "",
+   "badlaav": "",
+   "dekhna": "gaadi +20 m par aur uski halki parchhaai −20 m par, dono O se barabar door; daayein disha ka '+' aur baayein ka '−' chamke: doori ek, sign alag",
+   "dekha_se": "Seedhi sadak"
+  },
+  {
+   "n": 16,
+   "kaam": [
+    "samjhaana"
+   ],
+   "shape": "kram",
+   "duniya": "Manch: Bijli ka khamba origin O: gaadi 20 m se 50 m, phir wapas 30 m",
+   "cheezein": [
+    "Gaadi",
+    "x-axis"
+   ],
+   "kriya": "aana-jaana",
+   "shabd": "chalkar",
+   "raasta": "+20 m → +50 m",
+   "badlaav": "",
+   "dekhna": "gaadi +20 m se chal kar +50 m par ruke; neeche '30 m badli'",
+   "dekha_se": "Seedhi sadak"
+  },
+  {
+   "n": 17,
+   "kaam": [
+    "naya shabd"
+   ],
+   "shape": "sutra",
+   "duniya": "Manch: Bijli ka khamba origin O: gaadi 20 m se 50 m, phir wapas 30 m",
+   "cheezein": [
+    "Displacement teer",
+    "Gaadi",
+    "Sutra"
+   ],
+   "kriya": "dikhna",
+   "shabd": "displacement",
+   "raasta": "",
+   "badlaav": "",
+   "dekhna": "+20 se +50 tak narangi teer 'Δx = +30 m', us par bade shabd 'DISPLACEMENT'; sutra Δx = x₂ − x₁ mein 50 aur 20 sadak se ude",
+   "dekha_se": "Seedhi sadak"
+  },
+  {
+   "n": 18,
+   "kaam": [
+    "matlab"
+   ],
+   "shape": "ek baat",
+   "duniya": "Manch: Bijli ka khamba origin O: gaadi 20 m se 50 m, phir wapas 30 m",
+   "cheezein": [
+    "Δ",
+    "Displacement teer"
+   ],
+   "kriya": "dikhna",
+   "shabd": "delta",
+   "raasta": "",
+   "badlaav": "",
+   "dekhna": "Δx ka Δ bada hokar alag dikhe, label 'delta'; 'kitna badla' ude narangi teer ki lambaai par",
+   "dekha_se": "Seedhi sadak"
+  },
+  {
+   "n": 19,
+   "kaam": [
+    "naya shabd"
+   ],
+   "shape": "sutra",
+   "duniya": "Manch: Bijli ka khamba origin O: gaadi 20 m se 50 m, phir wapas 30 m",
+   "cheezein": [
+    "Ghadi",
+    "Δt patti",
+    "Sutra"
+   ],
+   "kriya": "naapna",
+   "shabd": "time interval",
+   "raasta": "",
+   "badlaav": "",
+   "dekhna": "ghadi par t₁ se t₂ tak hari patti bhar jaaye; sutra Δt = t₂ − t₁; bade shabd 'TIME INTERVAL' hari patti par",
+   "dekha_se": "Seedhi sadak"
+  },
+  {
+   "n": 20,
+   "kaam": [
+    "samjhaana"
+   ],
+   "shape": "kram",
+   "duniya": "Manch: Bijli ka khamba origin O: gaadi 20 m se 50 m, phir wapas 30 m",
+   "cheezein": [
+    "Gaadi",
+    "Displacement teer"
+   ],
+   "kriya": "aana-jaana",
+   "shabd": "wapas",
+   "raasta": "+50 m → +30 m",
+   "badlaav": "",
+   "dekhna": "gaadi +50 m se wapas +30 m par aaye; baayein mukha narangi teer 'Δx = 30 − 50 = −20 m'",
+   "dekha_se": "Seedhi sadak"
+  },
+  {
+   "n": 21,
+   "kaam": [
+    "matlab"
+   ],
+   "shape": "teer-bal",
+   "duniya": "Manch: Bijli ka khamba origin O: gaadi 20 m se 50 m, phir wapas 30 m",
+   "cheezein": [
+    "Displacement teer",
+    "Bijli ka khamba"
+   ],
+   "kriya": "chamakna",
+   "shabd": "Minus",
+   "raasta": "",
+   "badlaav": "",
+   "dekhna": "'−' ka chinh ude narangi teer ke baayein sire par; teer ki disha khambe (O) ki or chamke",
+   "dekha_se": "Seedhi sadak"
+  },
+  {
+   "n": 22,
+   "kaam": [
+    "samjhaana"
+   ],
+   "shape": "kram",
+   "duniya": "Manch: Bijli ka khamba origin O: gaadi 20 m se 50 m, phir wapas 30 m",
+   "cheezein": [
+    "Gaadi",
+    "Path length lakeer"
+   ],
+   "kriya": "aana-jaana",
+   "shabd": "poora safar",
+   "raasta": "+20 m → +50 m → +30 m",
+   "badlaav": "",
+   "dekhna": "gaadi +20 m se +50 m jaaye, phir mud kar +30 m par aaye; peeche peeli lakeer chhootti jaaye",
+   "dekha_se": "Seedhi sadak"
+  },
+  {
+   "n": 23,
+   "kaam": [
+    "naya shabd"
+   ],
+   "shape": "ginti",
+   "duniya": "Manch: Bijli ka khamba origin O: gaadi 20 m se 50 m, phir wapas 30 m",
+   "cheezein": [
+    "Path length lakeer",
+    "Gaadi"
+   ],
+   "kriya": "naapna",
+   "shabd": "path length",
+   "raasta": "",
+   "badlaav": "jaane ke 30 m aur aane ke 20 m jud kar 50 m",
+   "dekhna": "jaane ki peeli lakeer 30 m aur aane ki 20 m seedhi hokar ek patti mein judein: 30 + 20 = 50 m; bade shabd 'PATH LENGTH'",
+   "dekha_se": "Seedhi sadak"
+  },
+  {
+   "n": 24,
+   "kaam": [
+    "samjhaana"
+   ],
+   "shape": "tulna",
+   "duniya": "Manch: Bijli ka khamba origin O: gaadi 20 m se 50 m, phir wapas 30 m",
+   "cheezein": [
+    "Displacement teer",
+    "Path length lakeer"
+   ],
+   "kriya": "naapna",
+   "shabd": "pehli aur aakhri jagah",
+   "raasta": "",
+   "badlaav": "",
+   "dekhna": "beech ka safar halka ho jaaye; sirf +20 m aur +30 m ke nishaan chamkein, unke beech narangi teer '+10 m'; saath mein peeli 50 m ki patti",
+   "dekha_se": "Seedhi sadak"
+  },
+  {
+   "n": 25,
+   "kaam": [
+    "daava"
+   ],
+   "shape": "ginti",
+   "duniya": "Seedhi sadak",
+   "cheezein": [
+    "Path length lakeer",
+    "Gaadi"
+   ],
+   "kriya": "bharna-khaali",
+   "shabd": "ghatti bhi nahi",
+   "raasta": "",
+   "badlaav": "path length ki ginti sirf badhi: 30, phir 50",
+   "dekhna": "gaadi aage-peeche chale; peeli path length ki ginti har chal par sirf badhe, wapas aane par bhi; 'negative' par ✕"
+  },
+  {
+   "n": 26,
+   "kaam": [
+    "daava"
+   ],
+   "shape": "tulna",
+   "duniya": "Seedhi sadak",
+   "cheezein": [
+    "Gaadi",
+    "Displacement teer"
+   ],
+   "kriya": "aana-jaana",
+   "shabd": "plus, minus ya zero",
+   "raasta": "+20 m → +50 m; +50 m → +30 m; +20 m → +50 m → +20 m",
+   "badlaav": "",
+   "dekhna": "teen chhote safar ek ke baad ek: +20 → +50 (narangi teer +30), +50 → +30 (teer −20), +20 → +50 → +20 (laut kar wahin: teer shoonya, sirf bindu)"
+  },
+  {
+   "n": 27,
+   "kaam": [
+    "naya shabd"
+   ],
+   "shape": "ek baat",
+   "duniya": "Seedhi sadak",
+   "cheezein": [
+    "Path length lakeer"
+   ],
+   "kriya": "dikhna",
+   "shabd": "distance",
+   "raasta": "",
+   "badlaav": "",
+   "dekhna": "peeli path length lakeer par doosra label 'distance' bhi lage"
+  },
+  {
+   "n": 28,
+   "kaam": [
+    "samjhaana"
+   ],
+   "shape": "tulna",
+   "duniya": "Seedhi sadak",
+   "cheezein": [
+    "Path length lakeer",
+    "Displacement teer"
+   ],
+   "kriya": "dikhna",
+   "shabd": "saaf naam",
+   "raasta": "",
+   "badlaav": "",
+   "dekhna": "label 'distance' ek baar peeli lakeer par, ek baar bina sign wale narangi teer par lage aur dhundhla ho; phir do saaf label: peeli par 'path length', narangi par 'displacement'"
+  },
+  {
+   "n": 29,
+   "kaam": [
+    "daava",
+    "naya shabd"
+   ],
+   "shape": "ek baat",
+   "duniya": "Seedhi sadak",
+   "cheezein": [
+    "Naap patti",
+    "Ghadi"
+   ],
+   "kriya": "naapna",
+   "shabd": "metre",
+   "raasta": "",
+   "badlaav": "",
+   "dekhna": "sadak par naap patti par 'm' (metre), ghadi par 's' (second); dono ke saath 'SI unit'"
+  },
+  {
+   "n": 30,
+   "kaam": [
+    "yaad"
+   ],
+   "shape": "sutra",
+   "duniya": "Seedhi sadak",
+   "cheezein": [
+    "Sutra",
+    "Path length lakeer",
+    "Ghadi"
+   ],
+   "kriya": "dikhna",
+   "shabd": "doori ÷ samay",
+   "raasta": "",
+   "badlaav": "",
+   "dekhna": "sutra 'speed = doori ÷ samay' bane: 'doori' peeli lakeer se ude, 'samay' ghadi se"
+  },
+  {
+   "n": 31,
+   "kaam": [
+    "kyun"
+   ],
+   "shape": "sutra",
+   "duniya": "Seedhi sadak",
+   "cheezein": [
+    "Sutra",
+    "Displacement teer",
+    "Path length lakeer"
+   ],
+   "kriya": "roop badalna",
+   "shabd": "doori ki jagah displacement",
+   "raasta": "",
+   "badlaav": "doori ÷ samay ab displacement ÷ samay",
+   "dekhna": "sutra mein peeli 'doori' hat kar narangi teer 'displacement' baithe; teer ka sir chamke: disha bhi"
+  },
+  {
+   "n": 32,
+   "kaam": [
+    "naya shabd"
+   ],
+   "shape": "sutra",
+   "duniya": "Seedhi sadak",
+   "cheezein": [
+    "Displacement teer",
+    "Ghadi",
+    "Sutra"
+   ],
+   "kriya": "aana-jaana",
+   "shabd": "bhaag do",
+   "raasta": "sadak → upar sutra ki jagah",
+   "badlaav": "",
+   "dekhna": "narangi Δx teer upar aur ghadi ki hari Δt neeche aakar Δx/Δt bane; bade shabd 'AVERAGE VELOCITY'"
+  },
+  {
+   "n": 33,
+   "kaam": [
+    "naya shabd",
+    "matlab"
+   ],
+   "shape": "sutra",
+   "duniya": "Seedhi sadak",
+   "cheezein": [
+    "Sutra",
+    "Naap patti",
+    "Ghadi"
+   ],
+   "kriya": "dikhna",
+   "shabd": "m s⁻¹",
+   "raasta": "",
+   "badlaav": "",
+   "dekhna": "'m' naap patti se aur 's⁻¹' ghadi se ud kar 'm s⁻¹' bane; 's⁻¹' ke neeche 'per second'"
+  },
+  {
+   "n": 34,
+   "kaam": [
+    "samjhaana"
+   ],
+   "shape": "kram",
+   "duniya": "Manch: Do shehron ke beech 200 km ki seedhi highway, 4 ghante",
+   "cheezein": [
+    "Do shehar",
+    "Highway",
+    "Gaadi",
+    "Ghadi"
+   ],
+   "kriya": "aana-jaana",
+   "shabd": "200 km",
+   "raasta": "Shehar A → highway → Shehar B",
+   "badlaav": "",
+   "dekhna": "upar se: laal gaadi Shehar A se Shehar B tak highway par chale; highway par '200 km', ghadi 4 ghante ghoome",
+   "dekha_se": "Do shehron ki highway"
+  },
+  {
+   "n": 35,
+   "kaam": [
+    "samjhaana"
+   ],
+   "shape": "sutra",
+   "duniya": "Manch: Do shehron ke beech 200 km ki seedhi highway, 4 ghante",
+   "cheezein": [
+    "Sutra",
+    "Highway",
+    "Ghadi"
+   ],
+   "kriya": "dikhna",
+   "shabd": "50 km/h",
+   "raasta": "",
+   "badlaav": "",
+   "dekhna": "'200 km' highway se aur '4 h' ghadi se ud kar 200 km ÷ 4 h = 50 km/h bane; poori highway par ek hi patti '50 km/h'",
+   "dekha_se": "Do shehron ki highway"
+  },
+  {
+   "n": 36,
+   "kaam": [
+    "sawaal"
+   ],
+   "shape": "ek baat",
+   "duniya": "Manch: Do shehron ke beech 200 km ki seedhi highway, 4 ghante",
+   "cheezein": [
+    "Speedometer",
+    "Gaadi"
+   ],
+   "kriya": "ghoomna",
+   "shabd": "sui",
+   "raasta": "",
+   "badlaav": "",
+   "dekhna": "speedometer ki sui 50 par; khidki ke bahar raasta badle, sui hilne ko kaanpe aur 50 par laut aaye; sawaal chaal se",
+   "dekha_se": "Gaadi ka dashboard"
+  },
+  {
+   "n": 37,
+   "kaam": [
+    "jawab"
+   ],
+   "shape": "kram",
+   "duniya": "Manch: Do shehron ke beech 200 km ki seedhi highway, 4 ghante",
+   "cheezein": [
+    "Speedometer",
+    "Traffic signal",
+    "Gaadiyon ki bheed"
+   ],
+   "kriya": "ghoomna",
+   "shabd": "0 par",
+   "raasta": "khidki: signal → khidki: khuli highway → khidki: bheed",
+   "badlaav": "",
+   "dekhna": "khidki mein laal signal: sui 0; khuli highway: sui 80; bheed: sui 30; har ek apne shabd par",
+   "dekha_se": "Gaadi ka dashboard"
+  },
+  {
+   "n": 38,
+   "kaam": [
+    "daava"
+   ],
+   "shape": "samay",
+   "duniya": "Manch: Do shehron ke beech 200 km ki seedhi highway, 4 ghante",
+   "cheezein": [
+    "Highway",
+    "Speedometer"
+   ],
+   "kriya": "mitna",
+   "shabd": "nahi dikhta",
+   "raasta": "",
+   "badlaav": "beech ke pal (0, 80, 30) '50 km/h' ki patti ke neeche chhup gaye",
+   "dekhna": "4 ghante ki samay patti par beech ke pal (0, 80, 30) chhote speedometer bankar dikhein; phir '50 km/h' ki ek patti unhe dhak de aur woh mit jaayein",
+   "dekha_se": "Do shehron ki highway"
+  },
+  {
+   "n": 39,
+   "kaam": [
+    "misaal"
+   ],
+   "shape": "ek baat",
+   "duniya": "Manch: Do shehron ke beech 200 km ki seedhi highway, 4 ghante",
+   "cheezein": [
+    "Police wala",
+    "Speed gun",
+    "Gaadi"
+   ],
+   "kriya": "naapna",
+   "shabd": "us pal ki tezi",
+   "raasta": "",
+   "badlaav": "",
+   "dekhna": "police wala speed gun taane; gaadi saamne aate hi kiran us par pade aur screen par us pal ka number jame; 'safar ka average' par ✕",
+   "dekha_se": "Police naka"
+  },
+  {
+   "n": 40,
+   "kaam": [
+    "samjhaana"
+   ],
+   "shape": "teer-bal",
+   "duniya": "Seedhi sadak",
+   "cheezein": [
+    "Gaadi",
+    "Velocity teer",
+    "Ghadi"
+   ],
+   "kriya": "dikhna",
+   "shabd": "kis disha",
+   "raasta": "",
+   "badlaav": "",
+   "dekhna": "ghadi ek pal t par ruke; gaadi par cyan velocity teer ubhre: lambaai par 'kitni tezi', sir par 'kis disha'"
+  },
+  {
+   "n": 41,
+   "kaam": [
+    "naya shabd",
+    "matlab"
+   ],
+   "shape": "ek baat",
+   "duniya": "Seedhi sadak",
+   "cheezein": [
+    "Velocity teer",
+    "Ghadi"
+   ],
+   "kriya": "dikhna",
+   "shabd": "instantaneous velocity",
+   "raasta": "",
+   "badlaav": "",
+   "dekhna": "bade shabd 'INSTANTANEOUS VELOCITY' cyan teer par; 'INSTANT' ude ghadi ke ek tik par: 'pal'"
+  },
+  {
+   "n": 42,
+   "kaam": [
+    "naya shabd"
+   ],
+   "shape": "ek baat",
+   "duniya": "Seedhi sadak",
+   "cheezein": [
+    "Velocity teer",
+    "Gaadi"
+   ],
+   "kriya": "dikhna",
+   "shabd": "v likhte",
+   "raasta": "",
+   "badlaav": "",
+   "dekhna": "lamba naam sikud kar 'velocity' bane, phir cyan teer ke sir par chhota 'v'"
+  },
+  {
+   "n": 43,
+   "kaam": [
+    "sawaal"
+   ],
+   "shape": "sutra",
+   "duniya": "Seedhi sadak",
+   "cheezein": [
+    "Gaadi",
+    "Ghadi",
+    "Sutra"
+   ],
+   "kriya": "chamakna",
+   "shabd": "Δt zero",
+   "raasta": "",
+   "badlaav": "",
+   "dekhna": "gaadi ek pal par thami; ghadi par Δt = 0; sutra Δx/Δt mein upar 0, neeche 0; v ki khaali jagah chamke; sawaal chaal se"
+  }
+ ]
+}

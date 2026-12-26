@@ -1,0 +1,672 @@
+{
+ "schema": "bie.studio-run/1",
+ "section": "studio",
+ "stage": "film",
+ "status": "needs_fix",
+ "maker": "claude (Claude Code on Navin's Claude plan, the bie-scene-planner skill); pictures by Codex image_gen",
+ "brain": "claude",
+ "model": "opus, effort xhigh",
+ "cost": {
+  "total_inr": 0.0
+ },
+ "error": null,
+ "steps": [
+  {
+   "step": "plan",
+   "reply": "n-train for S3; BIE draws the manch shots S5/S6/S8 itself); 3 chhaya lines fixed in fixes.json: 8 (the car no longer moves forward and back while the line says it does not move; the freeze shows Δt = 0, Δx = 0), 31 (the sutra now becomes velocity = displacement ÷ samay instead of \"speed = displacement ÷ samay\"), 43 (the car stays moving with its v arrow, not stopped, and the sutra shows 0/0); the manch's missing pole at O and its missing speedometer and speed gun for lines 36, 37 and 39 are on the needs list in plan.md; all 43 English and Devanagari keys checked word for word against lines.md.",
+   "turns": 59,
+   "usage": {
+    "input_tokens": 7943491,
+    "output_tokens": 88936
+   },
+   "turn_log": {
+    "calls": 41,
+    "tools": {
+     "Read": 27,
+     "Grep": 19,
+     "Bash": 6,
+     "Write": 5,
+     "Glob": 1
+    },
+    "reads": {
+     "tools/vm_claude_film.py": 3,
+     "bie/brain/manch.py": 3,
+     "bie/brain/chhaya_film.py": 3,
+     ".claude/skills/bie-scene-planner/SKILL.md": 1,
+     "work/lines.md": 1,
+     "work/chhaya.json": 1,
+     "work/shots.json": 1,
+     "work/needs.json": 1,
+     "work/manch.json": 1,
+     "work/book.md": 1,
+     "work/question.json": 1,
+     "work/chapter.txt": 1,
+     ".claude/skills/bie-scene-planner/references/yaadein.md": 1,
+     ".claude/skills/bie-scene-planner/references/film-verdicts.md": 1,
+     ".claude/skills/bie-scene-planner/references/tools.md": 1,
+     ".claude/skills/bie-scene-planner/references/golden-prompts.md": 1,
+     ".claude/skills/bie-scene-planner/references/kya-try-kiya.md": 1,
+     ".claude/skills/bie-scene-planner/references/tippani-se-seekh.md": 1,
+     ".claude/skills/bie-scene-planner/references/golden-kaise-bana.md": 1,
+     ".claude/skills/bie-scene-planner/references/vyakaran.md": 1,
+     "tools/film_check.py": 1
+    },
+    "writes": {
+     "Write work/fixes.json": 1,
+     "Write work/pictures.json": 1,
+     "Write work/english.json": 1,
+     "Write work/voices.json": 1,
+     "Write work/plan.md": 1
+    },
+    "checks": 0,
+    "searches": {
+     "^def |^    def  @ bie/brain/manch.py": 1,
+     "Manch|manch @ bie/brain/chhaya_film.py": 1,
+     "pictures\\.json|\"shots\"|\\[\"shots\"\\] @ tools/vm_claude_film.py": 1,
+     "def needs @ bie/brain/chhaya_film.py": 1,
+     "\\[\"people\"\\]\\s*=|\"people\": True|\\[\"levels\"\\]\\s*=|\\[\"parts\"\\] @ bie/brain/chhaya_film.py": 1,
+     "wants @ bie/brain/chhaya_film.py": 1,
+     "states @ bie/brain/chhaya_film.py": 1,
+     "roop badal|to_step\"\\] = |\"to_step\":  @ bie/brain/chhaya_film.py": 1,
+     "aana-jaana @ bie/brain/chhaya_film.py": 1,
+     "self\\.people\\(|self\\.need\\(\"levels\"|self\\.need\\(\"people\" @ bie/brain/chhaya_film.py": 1,
+     "clearly apart|each name|where every name @ tools": 1,
+     "prompt @ tools/film_check.py": 1,
+     "needs\\.json @ /var/lib/bie/repo": 1,
+     "^ \" @ /var/lib/bie/runs/ph19a-film-22a-manch/work": 1,
+     "−|₂|⁻¹|÷|Δ @ /var/lib/bie/runs/ph19a-film-22a-manch/work": 1,
+     "^\\d+\\. (Socho, gaadi khambe se daayein 20 m par hai, toh x = @ work/lines.md": 1,
+     "^\\d+\\. (Sote hue bhi hamare phephdon mein hawa aati-jaati ha @ work/lines.md": 1,
+     "^\\d+\\. (Pichhli film mein humne dekha ki motion kya hai: sam @ work/lines.md": 1,
+     "^ \"(Socho, gaadi khambe se daayein 20 m par hai, toh x = \\+2 @ /var/lib/bie/runs/ph19a-film-22a-manch/work": 1
+    },
+    "read_in_pieces": {
+     "tools/vm_claude_film.py": 3,
+     "bie/brain/manch.py": 3,
+     "bie/brain/chhaya_film.py": 3,
+     "tools/film_check.py": 1
+    },
+    "context": {
+     "first": 37097,
+     "last": 286588,
+     "max": 286588,
+     "per_call": [
+      37097,
+      48351,
+      82396,
+      83723,
+      102916,
+      126732,
+      134587,
+      141564,
+      142091,
+      149229,
+      149724,
+      150713,
+      164777,
+      166649,
+      174488,
+      178724,
+      181362,
+      181808,
+      182145,
+      184499,
+      187460,
+      188945,
+      201987,
+      208955,
+      215107,
+      227989,
+      228506,
+      229081,
+      232166,
+      237726,
+      245650,
+      263471,
+      269526,
+      270099,
+      278488,
+      279401,
+      280458,
+      281438,
+      282274,
+      284601,
+      286588
+     ]
+    }
+   },
+   "notional_usd": 5.4826374,
+   "split": {
+    "input_tokens": 82,
+    "cache_read_input_tokens": 7672267,
+    "cache_creation_input_tokens": 271142,
+    "output_tokens": 88936
+   }
+  },
+  {
+   "step": "place",
+   "reply": "son` khaali hai kyunki is film mein koi photo-frame grid nahi hai. Kamra-Dharti aur maidan-train ki tasveerein jaisi bani waisi map ki hain; `redraw.json` mein sirf sadak-ghadi dobara maangi hai, kyunki usmein gaadi frame ki 11 % lambi bani (maanga tha 5 %) aur sahi naap par 0 se +50 m frame mein nahi samata; nayi tasveer aane tak sadak-ghadi ki jagahen kheench kar rakhi hain (O x 14.35, +50 m x 86). Dharti aur stopwatch ka dial gol \"disc\" parts hain (spin ke liye), seena-phephde ka part saans ke saath phoolega, aur sadak va maidan par code wali seedhi naap-rekha dikhe isliye levels nahi diye.",
+   "turns": 19,
+   "usage": {
+    "input_tokens": 4681113,
+    "output_tokens": 24901
+   },
+   "turn_log": {
+    "calls": 15,
+    "tools": {
+     "Read": 10,
+     "Grep": 4,
+     "Write": 3,
+     "Glob": 1
+    },
+    "reads": {
+     "work/pictures-report.json": 1,
+     "work/pictures/ruled/sadak-ghadi.jpg": 1,
+     "work/pictures/sadak-ghadi.png": 1,
+     "work/pictures/ruled/plate-sadak.jpg": 1,
+     "work/pictures/car-red.png": 1,
+     "work/pictures/ruled/kamra-dharti.jpg": 1,
+     "work/pictures/ruled/maidan-train.jpg": 1,
+     "bie/brain/picture_parts.py": 1,
+     "work/pictures/kamra-dharti.png": 1,
+     "bie/brain/chhaya_film.py": 1
+    },
+    "writes": {
+     "Write work/maps.json": 1,
+     "Write work/flips.json": 1,
+     "Write work/redraw.json": 1
+    },
+    "checks": 0,
+    "searches": {
+     "\"go\"|=== ?'go'|case 'go'|do === \"go\" @ bie/brain/studio_player.html": 1,
+     "\\\"disc\\\"|\\['disc'\\]|\\.disc\\b|get\\(\"disc\"\\) @ /var/lib/bie/repo": 1,
+     "def name_flows|def background_flow|\\(world\\.get\\(\"flow\"\\)|w\\ @ bie/brain/chhaya_film.py": 1,
+     "\"air\"|'air'|\"hawa\"|\"O2\": @ bie/brain": 1
+    },
+    "read_in_pieces": {
+     "bie/brain/picture_parts.py": 1,
+     "bie/brain/chhaya_film.py": 1
+    },
+    "context": {
+     "first": 288577,
+     "last": 336472,
+     "max": 336472,
+     "per_call": [
+      288577,
+      289504,
+      291657,
+      295360,
+      299961,
+      304394,
+      310319,
+      315239,
+      316253,
+      320950,
+      321887,
+      324410,
+      331147,
+      334983,
+      336472
+     ]
+    }
+   },
+   "notional_usd": 7.306096800000001,
+   "split": {
+    "input_tokens": 32,
+    "cache_read_input_tokens": 4631197,
+    "cache_creation_input_tokens": 49884,
+    "output_tokens": 24901
+   }
+  },
+  {
+   "step": "place again",
+   "reply": "Nayi sadak-ghadi tasveer theek bani hai: gaadi ab 5.2 % lambi hai, yaani sahi naap se lagbhag 1.3 % per metre, khambe ke daayein, aur usse aage sadak khaali hai. `maps.json` mein Seedhi sadak dobara map kar di hai: O khambe par x 15.25, +20 m x 41.25, +30 m x 54.25, +50 m x 80.25, aage x 90, sab gaadi ki oonchai y 69.8 par; gaadi aur stopwatch ke dial (\"disc\") ke naye box bhi daale hain. Kamra-Dharti aur maidan-train ke maps jaise the waise hi rakhe hain, aur `flips.json` khaali hai kyunki kisi line mein photo-frame nahi chalte.",
+   "turns": 5,
+   "usage": {
+    "input_tokens": 1375177,
+    "output_tokens": 4551
+   },
+   "turn_log": {
+    "calls": 4,
+    "tools": {
+     "Read": 3,
+     "Edit": 1
+    },
+    "reads": {
+     "work/pictures-report.json": 1,
+     "work/pictures/ruled/sadak-ghadi.jpg": 1,
+     "work/pictures/sadak-ghadi.png": 1
+    },
+    "writes": {
+     "Edit work/maps.json": 1
+    },
+    "checks": 0,
+    "searches": {},
+    "read_in_pieces": {},
+    "context": {
+     "first": 337725,
+     "last": 349160,
+     "max": 349160,
+     "per_call": [
+      337725,
+      343014,
+      345278,
+      349160
+     ]
+    }
+   },
+   "notional_usd": 7.771149,
+   "split": {
+    "input_tokens": 8,
+    "cache_read_input_tokens": 1362481,
+    "cache_creation_input_tokens": 12688,
+    "output_tokens": 4551
+   }
+  },
+  {
+   "step": "review",
+   "reply": "aced.json` mein S9 ke kate hue parts hata diye; ab S9 mein koi part nahi hilta, kyunki pal jama hai. `flips.json` khaali hi hai (koi grid nahi).\n\nAbhi bhi baaki hai:\n- Manch par speedometer ki sui aur police ki speed gun nahi bante (lines 36, 37, 39); yeh BIE ki needs list par hai.\n- Line 22 ka poora safar (20 → 50 → 30) dobara nahi dikhta, kyunki manch ki ghadi sirf aage chalti hai.\n- `maps.json` mein point theek hain, par BIE ki aankh ke purane area abhi bhi wahi hain; agli baar aankh chalne par naye banenge.\n\nPoori line-by-line jaankari `review.md` mein hai, aur seekh `YAADEIN_NEW.md` mein.",
+   "turns": 111,
+   "usage": {
+    "input_tokens": 33452362,
+    "output_tokens": 109104
+   },
+   "turn_log": {
+    "calls": 71,
+    "tools": {
+     "Read": 54,
+     "Grep": 29,
+     "Edit": 15,
+     "Bash": 8,
+     "Write": 3,
+     "Glob": 1
+    },
+    "reads": {
+     "work/film.json": 12,
+     "bie/brain/studio_player.html": 3,
+     "work/maps.json": 2,
+     "work/watch.json": 1,
+     "work/form-report.json": 1,
+     "work/frames/01-0003.0.jpg": 1,
+     "work/frames/01-0006.0.jpg": 1,
+     "bie/brain/studio_film.py": 1,
+     "work/frames/02-0010.0.jpg": 1,
+     "work/frames/02-0013.0.jpg": 1,
+     "work/frames/03-0017.0.jpg": 1,
+     "work/frames/04-0023.0.jpg": 1,
+     "work/frames/05-0029.0.jpg": 1,
+     "work/frames/06-0034.0.jpg": 1,
+     "work/frames/07-0040.0.jpg": 1,
+     "work/frames/08-0048.0.jpg": 1,
+     "work/frames/09-0058.0.jpg": 1,
+     "work/frames/11-0070.0.jpg": 1,
+     "work/frames/16-0104.0.jpg": 1,
+     "work/frames/20-0137.0.jpg": 1,
+     "work/frames/35-0244.0.jpg": 1,
+     "work/frames/37-0259.0.jpg": 1,
+     "work/frames/39-0275.0.jpg": 1,
+     "work/frames/24-0165.0.jpg": 1,
+     "work/frames/23-0156.0.jpg": 1
+    },
+    "writes": {
+     "Edit work/film.json": 7,
+     "Edit work/maps.json": 5,
+     "Edit work/placed.json": 2,
+     "Write work/film.json": 1,
+     "Edit work/voices.json": 1,
+     "Write work/review.md": 1,
+     "Write work/YAADEIN_NEW.md": 1
+    },
+    "checks": 8,
+    "searches": {
+     "do==='spin'|a\\.do==='turn'|do==='stop' @ bie/brain/studio_player.html": 1,
+     "p-spin|p-wheel @ bie/brain/studio_player.html": 1,
+     "@keyframes spin|function wheelLike @ bie/brain/studio_player.html": 1,
+     "acts.*\\.on\\b|\\.acts\\b.*forEach|function doAct @ bie/brain/studio_player.html": 1,
+     "for a in .*acts|act\\[\"at\"\\]|a\\[\"at\"\\]|\\[\"acts\"\\] @ bie/brain/studio_film.py": 1,
+     "m\\.size|\\.size\\|\\||size\\? @ bie/brain/studio_player.html": 1,
+     "function floored|function sized @ bie/brain/studio_player.html": 1,
+     "^   \"id\": \"S\\d\"|\"roman\":  @ work/film.json": 1,
+     "\"kind\": \"(measure|arrow|ring|text|icon|formula|line)\" @ work/film.json": 1,
+     "anchors @ bie/brain/studio_player.html": 1,
+     "st\\.markers|mode==='fixed'|\\.mode===\"fixed\"|'fixed' @ bie/brain/studio_player.html": 1,
+     "def command|allowedTools|allowed_tools|Bash\\( @ tools/vm_claude_film.py": 1,
+     "\"python\" @ /var/lib/bie/runs/ph19a-film-22a-manch/work": 1,
+     "ExecStart=.*python|/var/lib/bie/\\S*venv\\S*/bin/python @ /var/lib/bie/repo": 1,
+     "function lineCam|first event|firstEvent|function camFor @ bie/brain/studio_player.html": 1,
+     "1\\.3|whole picture|still camera|keepWhole|t\\.zoom @ bie/brain/studio_player.html": 1,
+     "kind.*==.*\"formula\"|\"formula\"|it\\.kind==='formula' @ bie/brain": 1,
+     "function askStep @ bie/brain/studio_player.html": 1,
+     "^ \"[a-z_]+\" @ work/film.json": 1,
+     "\"kind\": \"area\"|\"id\": \"area|\"poly\": \\[ @ work/film.json": 1,
+     "t\\.names|\\.names\\b @ bie/brain/studio_player.html": 1,
+     "\"names\"|\\[\"names\"\\] @ bie/brain/studio_film.py": 1,
+     "t\\.named|\\.named\\b @ bie/brain/studio_player.html": 1,
+     "named\\)|\\.named\\|\\||named\\.forEach|named&& @ bie/brain/studio_player.html": 1,
+     "\"groups\"|groups.*then|def _count|count\\[\"groups\"\\] @ bie/brain/studio_film.py": 1
+    },
+    "read_in_pieces": {
+     "work/film.json": 12,
+     "bie/brain/studio_player.html": 3,
+     "work/maps.json": 2,
+     "bie/brain/studio_film.py": 1,
+     "bie/brain/film_almaari.py": 1,
+     "work/pictures.json": 1
+    },
+    "context": {
+     "first": 350076,
+     "last": 585565,
+     "max": 585565,
+     "per_call": [
+      350076,
+      387315,
+      393280,
+      394732,
+      396127,
+      396792,
+      397400,
+      399070,
+      400228,
+      401684,
+      402615,
+      404640,
+      405470,
+      407477,
+      410158,
+      412596,
+      414090,
+      419149,
+      420109,
+      422471,
+      428246,
+      430274,
+      433992,
+      435710,
+      438225,
+      439355,
+      443634,
+      447239,
+      448128,
+      450542,
+      451888,
+      453322,
+      455758,
+      457181,
+      457715,
+      458587,
+      459300,
+      459530,
+      459981,
+      460600,
+      463907,
+      466917,
+      470202,
+      472645,
+      479448,
+      482134,
+      488160,
+      489046,
+      489293,
+      489740,
+      489985,
+      496992,
+      504667,
+      518353,
+      519917,
+      527504,
+      561533,
+      564168,
+      565468,
+      568965,
+      570503,
+      571271,
+      571811,
+      573216,
+      575435,
+      576081,
+      577076,
+      578032,
+      579167,
+      580475,
+      585565
+     ]
+    }
+   },
+   "notional_usd": 18.48820760000001,
+   "split": {
+    "input_tokens": 144,
+    "cache_read_input_tokens": 33215813,
+    "cache_creation_input_tokens": 236405,
+    "output_tokens": 109104
+   }
+  }
+ ],
+ "chhaya": {
+  "from": "https://raw.githubusercontent.com/SEENAV01/Enterprise-bie/blindtest-results/runs/vm-ph10-chhaya-22-brain-studio",
+  "lines": 43,
+  "worlds": 6,
+  "things": 23
+ },
+ "manch": {
+  "scenes": [
+   {
+    "naam": "Bijli ka khamba origin O: gaadi 20 m se 50 m, phir wapas 30 m",
+    "lines": 15
+   },
+   {
+    "naam": "Do shehron ke beech 200 km ki seedhi highway, 4 ghante",
+    "lines": 6
+   }
+  ],
+  "waiting": []
+ },
+ "form": {
+  "by": "code",
+  "shots": 9,
+  "worlds": 3,
+  "gaps": 4,
+  "missing_voices": 0,
+  "checks": 9,
+  "unshown": [
+   "line 4: naapna, but the map gives no two levels to measure between",
+   "line 25: bharna-khaali, but nothing of the kit fills and no water rises",
+   "line 29: naapna, but the map gives no two levels to measure between",
+   "line 31: screen words 'speed': no table says how to show them"
+  ]
+ },
+ "times": {
+  "waited for the machine": 12.76,
+  "claude: plan": 14.43,
+  "codex: pictures": 6.46,
+  "pairs measured": 0.0,
+  "claude: place": 4.75,
+  "codex: pictures again": 1.15,
+  "claude: place again": 0.87,
+  "eyes": 0.26,
+  "code: form": 0.01,
+  "build 1": 2.19,
+  "look 1": 1.75,
+  "frames": 0.0,
+  "claude: review": 19.13,
+  "build 2": 0.31,
+  "look 2": 1.48,
+  "render mp4": 13.17,
+  "mp4": 0.67
+ },
+ "tools": {
+  "python": "/var/lib/bie/voice-venv/bin/python",
+  "parts_extras": {
+   "installed": false
+  },
+  "three": "/var/lib/bie/film-tools/node_modules/three",
+  "mathjax": "/var/lib/bie/film-tools",
+  "opencv": "4.10.0",
+  "torch": "2.6.0+cpu",
+  "browser": "ok"
+ },
+ "held": [],
+ "notional_usd": 39.048,
+ "colour_key": {
+  "book": "",
+  "fixed": [],
+  "kosh": []
+ },
+ "pictures": {
+  "wanted": 5,
+  "made": 5,
+  "failed": [],
+  "redrawn": 1
+ },
+ "almaari": {
+  "from_almaari": 0,
+  "new_cards": 3,
+  "filled": [],
+  "missing": [],
+  "faces_by_eyes": true,
+  "sam": true
+ },
+ "sawaal": {
+  "asked": 57,
+  "passed": 37,
+  "failed": [
+   "L6: 'kitni tezi' is on the screen — 'kitni tezi' not shown",
+   "L11: 'lage; bade shabd' is on the screen — 'lage; bade shabd' not shown",
+   "L12: 'X-AXIS' is on the screen — 'X-AXIS' not shown",
+   "L12: 'positive' is on the screen — 'positive' not shown",
+   "L12: 'negative' is on the screen — 'negative' not shown",
+   "L16: '30 m badli' is on the screen — '30 m badli' not shown",
+   "L17: 'Δx = +30 m' is on the screen — 'Δx = +30 m' not shown",
+   "L17: 'DISPLACEMENT' is on the screen — 'DISPLACEMENT' not shown",
+   "L18: 'delta' is on the screen — 'delta' not shown",
+   "L18: 'kitna badla' is on the screen — 'kitna badla' not shown",
+   "L19: 'TIME INTERVAL' is on the screen — 'TIME INTERVAL' not shown",
+   "L29: '(metre), ghadi par' is on the screen — '(metre), ghadi par' not shown",
+   "L29: '(second); dono ke saath' is on the screen — '(second); dono ke saath' not shown",
+   "L31: 'speed' is on the screen — 'speed' not shown",
+   "L33: 'naap patti se aur' is on the screen — 'naap patti se aur' not shown",
+   "L33: 'ghadi se ud kar' is on the screen — 'ghadi se ud kar' not shown",
+   "L33: 'bane;' is on the screen — 'bane;' not shown",
+   "L33: 'ke neeche' is on the screen — 'ke neeche' not shown",
+   "L35: '50 km/h' is on the screen — '50 km/h' not shown",
+   "L38: '50 km/h' is on the screen — '50 km/h' not shown"
+  ],
+  "unchecked": 59
+ },
+ "first_build": {
+  "problems": [
+   "S7 sentence 9: 5 pins; at most 3 per sentence",
+   "S7: 12 different pins on one picture; at most 8",
+   "S2 sentence 1: part 'Sota bachcha' pushs here but the line does not name it (dikhaya = bola)",
+   "S1 sentence 1: the line asks a question; in voice end the question with ? and start its answer as a new sentence (the voice pauses there)",
+   "S5 sentence 14: the sentence counts (30 + 20 =); show the count with beads (count) while it is said"
+  ],
+  "dream_problems": [],
+  "missing": [],
+  "cuts": [],
+  "minutes": 4.6
+ },
+ "frames": 614,
+ "session_steps": 4,
+ "mp4_how": "render",
+ "mp4_parts": {
+  "cut_at_shot": 7,
+  "seam": 14.59,
+  "redone": true,
+  "minutes": [
+   7.59,
+   2.61
+  ],
+  "seam_after": 12.11
+ },
+ "problems": [
+  "line 4 (S3): the screen stays still for 4.0 s",
+  "line 4 (S3): the stroke naap4b runs through the word 'train: lagbhag 0.5 km'",
+  "line 6 (S4): the screen stays still for 3.5 s",
+  "line 7 (S4): the screen stays still for 5.0 s",
+  "line 7 (S4): the stroke arr7 runs through the word 'kitni tezi'",
+  "line 8 (S4): the screen stays still for 8.5 s",
+  "line 9 (S4): the screen stays still for 4.0 s",
+  "line 9 (S4): the stroke darr9 runs through the word 'position'",
+  "line 10 (S5): the screen stays still for 4.5 s",
+  "line 11 (S5): the screen stays still for 6.5 s",
+  "line 12 (S5): the screen stays still for 7.0 s",
+  "line 13 (S5): the screen stays still for 5.0 s",
+  "line 14 (S5): the screen stays still for 3.5 s",
+  "line 15 (S5): the screen stays still for 7.5 s",
+  "line 16 (S5): the screen stays still for 6.5 s",
+  "line 17 (S5): the screen stays still for 10.5 s",
+  "line 18 (S5): the screen stays still for 4.0 s",
+  "line 19 (S5): the screen stays still for 8.5 s",
+  "line 20 (S5): the screen stays still for 8.5 s",
+  "line 21 (S5): the screen stays still for 4.5 s",
+  "line 22 (S5): the screen stays still for 6.0 s",
+  "line 23 (S5): the screen stays still for 7.5 s",
+  "line 24 (S6): the screen stays still for 7.5 s",
+  "line 25 (S7): the screen stays still for 4.0 s",
+  "line 25 (S7): words cover each other: +50 m / 30 + 20 = 50 m",
+  "line 25 (S7): the stroke pl2 runs through the word '+30 m'",
+  "line 25 (S7): the stroke pl2 runs through the word '+50 m'",
+  "line 25 (S7): the stroke pl2 runs through the word '30 + 20 = 50 m'",
+  "line 26 (S7): words cover each other: +50 m / 30 + 20 = 50 m",
+  "line 26 (S7): the stroke pl2 runs through the word '+30 m'",
+  "line 26 (S7): the stroke pl2 runs through the word '+50 m'",
+  "line 26 (S7): the stroke pl2 runs through the word '30 + 20 = 50 m'",
+  "line 27 (S7): the screen stays still for 3.5 s",
+  "line 27 (S7): words cover each other: +30 m / path length = distance",
+  "line 27 (S7): words cover each other: +50 m / 30 + 20 = 50 m",
+  "line 27 (S7): the stroke pl2 runs through the word '+30 m'",
+  "line 27 (S7): the stroke pl2 runs through the word '+50 m'",
+  "line 27 (S7): the stroke pl2 runs through the word '30 + 20 = 50 m'",
+  "line 28 (S7): the screen stays still for 8.5 s",
+  "line 28 (S7): words cover each other: +30 m / path length = distance",
+  "line 28 (S7): words cover each other: +50 m / 30 + 20 = 50 m",
+  "line 28 (S7): the stroke pl2 runs through the word '+30 m'",
+  "line 28 (S7): the stroke pl2 runs through the word '+50 m'",
+  "line 28 (S7): the stroke pl2 runs through the word '30 + 20 = 50 m'",
+  "line 29 (S7): the screen stays still for 4.5 s",
+  "line 31 (S7): the screen stays still for 4.0 s",
+  "line 32 (S7): the screen stays still for 7.5 s",
+  "line 33 (S7): the screen stays still for 9.0 s",
+  "line 40 (S9): the screen stays still for 4.0 s",
+  "line 41 (S9): the screen stays still for 4.0 s",
+  "line 42 (S9): the screen stays still for 7.5 s",
+  "line 43 (S9): the screen stays still for 4.5 s",
+  "line 43 (S9): words cover each other: ?Par wahi paheli phir saamne hai: ek pal / formula"
+ ],
+ "film": "h2-2a",
+ "played": true,
+ "for_navin": {
+  "ready": false,
+  "unshown": 4,
+  "problems": 53
+ },
+ "made": {
+  "schema": "bie.claude-film-made/1",
+  "done": [
+   "plan",
+   "pictures",
+   "place",
+   "place again",
+   "review"
+  ],
+  "pictures": [
+   "car-red",
+   "kamra-dharti",
+   "maidan-train",
+   "plate-sadak",
+   "sadak-ghadi"
+  ],
+  "ids": {
+   "car-red": "5c0e0dd89843654cfa9635f98eab7c1e59db17b9",
+   "kamra-dharti": "d4b4cba48341b775132aa9cc19522018859e82d0",
+   "maidan-train": "008d533521f47fa852570bbd9f905c1deed1a1e7",
+   "plate-sadak": "7e996f2598a10d6f1b42024cbae7b4e3499beed9",
+   "sadak-ghadi": "b3c010d68335de78ae373a66a32a2b191414b2d5"
+  }
+ },
+ "usage": {
+  "input_tokens": 47452143,
+  "output_tokens": 227492
+ },
+ "minutes": 79.7
+}

@@ -1,0 +1,535 @@
+{
+ "schema": "bie.world-map/1",
+ "look": "Real photographs of North India in soft morning light. The small red hatchback is the same red in every picture; the stopwatch has a white dial and a green hand; displacement arrows orange (narangi), path length yellow (peeli), velocity arrows cyan, Δt green (hara); the Earth seen from above its North Pole, evenly lit; the train's coaches maroon.",
+ "worlds": {
+  "Seedhi sadak": {
+   "picture": "sadak-ghadi",
+   "type": "photo",
+   "at": {
+    "khamba (O)": [
+     15.25,
+     68
+    ],
+    "+20 m": [
+     41.25,
+     69.8
+    ],
+    "+30 m": [
+     54.25,
+     69.8
+    ],
+    "+50 m": [
+     80.25,
+     69.8
+    ],
+    "aage": [
+     90,
+     69.8
+    ],
+    "sadak": [
+     60,
+     72.8
+    ],
+    "Gaadi": [
+     23.8,
+     69.8
+    ],
+    "Ghadi": [
+     13.2,
+     23.6
+    ],
+    "ghadi ka ek tik": [
+     13.2,
+     14.5
+    ],
+    "pal": [
+     25,
+     12
+    ],
+    "samay": [
+     25,
+     19
+    ],
+    "s⁻¹": [
+     25,
+     26
+    ],
+    "Sutra": [
+     50,
+     12
+    ],
+    "upar sutra ki jagah": [
+     50,
+     15
+    ],
+    "speed = doori ÷ samay": [
+     50,
+     19
+    ],
+    "m s⁻¹": [
+     80,
+     12
+    ],
+    "per second": [
+     80,
+     19
+    ],
+    "SI unit": [
+     80,
+     26
+    ],
+    "Displacement teer": [
+     [
+      41.25,
+      62
+     ],
+     [
+      80.25,
+      62
+     ]
+    ],
+    "displacement": [
+     61,
+     58
+    ],
+    "Velocity teer": [
+     [
+      26.8,
+      69.8
+     ],
+     [
+      36,
+      69.8
+     ]
+    ],
+    "velocity": [
+     33,
+     64.5
+    ],
+    "kitni tezi": [
+     23.8,
+     62
+    ],
+    "Path length lakeer": [
+     [
+      41.25,
+      72.8
+     ],
+     [
+      80.25,
+      72.8
+     ]
+    ],
+    "path length": [
+     62,
+     78.5
+    ],
+    "doori": [
+     50,
+     78.5
+    ],
+    "distance": [
+     75,
+     78.5
+    ],
+    "x-axis": [
+     [
+      4,
+      75.5
+     ],
+     [
+      96,
+      75.5
+     ]
+    ],
+    "Naap patti": [
+     [
+      15.25,
+      80.5
+     ],
+     [
+      41.25,
+      80.5
+     ]
+    ],
+    "m": [
+     44.5,
+     80.5
+    ]
+   },
+   "people": [],
+   "painted": [],
+   "clear": [
+    [
+     50,
+     35
+    ],
+    [
+     75,
+     45
+    ],
+    [
+     35,
+     45
+    ]
+   ],
+   "parts": [
+    {
+     "id": "gaadi",
+     "name": "Gaadi",
+     "seen": "side",
+     "looks": "chhoti laal hatchback, bagal se, daayein mukh, do gol pahiye",
+     "box": [
+      21.05,
+      67.6,
+      26.6,
+      71.9
+     ],
+     "inside": [
+      [
+       23.8,
+       69.5
+      ],
+      [
+       22.3,
+       70.8
+      ],
+      [
+       25.3,
+       70.8
+      ],
+      [
+       23.3,
+       68.6
+      ]
+     ],
+     "outside": [
+      [
+       19.5,
+       69.5
+      ],
+      [
+       28.5,
+       69.5
+      ],
+      [
+       23.8,
+       66
+      ],
+      [
+       23.8,
+       73.5
+      ],
+      [
+       15.25,
+       66
+      ]
+     ]
+    },
+    {
+     "id": "ghadi",
+     "name": "Ghadi",
+     "seen": "front",
+     "looks": "stopwatch ka gol dial saamne se: safed dial, hari sui; crown dial ke bahar",
+     "box": [
+      6.9,
+      12.4,
+      19.5,
+      34.8
+     ],
+     "disc": true,
+     "inside": [
+      [
+       13.2,
+       23.6
+      ]
+     ],
+     "outside": [
+      [
+       13.2,
+       6.5
+      ],
+      [
+       22,
+       23.6
+      ],
+      [
+       4.5,
+       23.6
+      ],
+      [
+       13.2,
+       38
+      ]
+     ]
+    }
+   ]
+  },
+  "Sone ka kamra": {
+   "picture": "kamra-dharti",
+   "type": "photo",
+   "at": {
+    "naak": [
+     15.6,
+     45.6
+    ],
+    "Hawa": [
+     [
+      15.6,
+      45.8
+     ],
+     [
+      14.4,
+      47.2
+     ],
+     [
+      13.3,
+      50.5
+     ],
+     [
+      14.6,
+      53.8
+     ],
+     [
+      18.0,
+      55.0
+     ],
+     [
+      20.5,
+      55.0
+     ],
+     [
+      23.0,
+      57.4
+     ]
+    ],
+    "phephde": [
+     23.0,
+     57.4
+    ],
+    "Sota bachcha": [
+     30,
+     56
+    ],
+    "Dharti": [
+     81.6,
+     41.4
+    ]
+   },
+   "painted": [],
+   "clear": [
+    [
+     30,
+     38
+    ],
+    [
+     81,
+     74
+    ],
+    [
+     70,
+     9
+    ]
+   ],
+   "parts": [
+    {
+     "id": "seena",
+     "name": "Sota bachcha",
+     "seen": "side",
+     "looks": "sote bachche ka seena, andar do gulabi phephde (cutaway)",
+     "box": [
+      19.4,
+      51.5,
+      26.6,
+      63.0
+     ],
+     "inside": [
+      [
+       23.0,
+       57.4
+      ],
+      [
+       21.0,
+       55.0
+      ],
+      [
+       25.0,
+       60.0
+      ],
+      [
+       21.5,
+       60.5
+      ]
+     ],
+     "outside": [
+      [
+       17.5,
+       57
+      ],
+      [
+       28.5,
+       57
+      ],
+      [
+       23,
+       49
+      ],
+      [
+       23,
+       65.5
+      ],
+      [
+       31,
+       60
+      ]
+     ]
+    },
+    {
+     "id": "dharti",
+     "name": "Dharti",
+     "seen": "front",
+     "looks": "Dharti, North Pole ke upar se: gol, beech mein Arctic ki safed barf",
+     "box": [
+      68.3,
+      17.9,
+      94.8,
+      65.0
+     ],
+     "disc": true,
+     "inside": [
+      [
+       81.6,
+       41.4
+      ]
+     ],
+     "outside": [
+      [
+       66,
+       41.4
+      ],
+      [
+       97,
+       41.4
+      ],
+      [
+       81.6,
+       13
+      ],
+      [
+       81.6,
+       70
+      ]
+     ]
+    }
+   ],
+   "flow": {
+    "what": "dot",
+    "points": [
+     [
+      15.6,
+      45.8
+     ],
+     [
+      14.4,
+      47.2
+     ],
+     [
+      13.3,
+      50.5
+     ],
+     [
+      14.6,
+      53.8
+     ],
+     [
+      18.0,
+      55.0
+     ],
+     [
+      20.5,
+      55.0
+     ],
+     [
+      23.0,
+      57.4
+     ]
+    ]
+   }
+  },
+  "Door ka maidan": {
+   "picture": "maidan-train",
+   "type": "photo",
+   "at": {
+    "Train": [
+     46.4,
+     44.2
+    ],
+    "Naap patti": [
+     [
+      33.4,
+      49.3
+     ],
+     [
+      59.2,
+      33.3
+     ]
+    ],
+    "patri ka lamba raasta": [
+     [
+      2,
+      73.1
+     ],
+     [
+      85,
+      20.3
+     ]
+    ],
+    "paas ki patri": [
+     6,
+     70.6
+    ],
+    "door kshitij": [
+     85,
+     20.3
+    ]
+   },
+   "painted": [],
+   "clear": [
+    [
+     50,
+     8
+    ],
+    [
+     15,
+     9
+    ],
+    [
+     78,
+     68
+    ]
+   ],
+   "parts": [],
+   "flow": {
+    "what": "dot",
+    "points": [
+     [
+      46.4,
+      44.9
+     ],
+     [
+      59.2,
+      36.8
+     ],
+     [
+      72,
+      28.6
+     ],
+     [
+      85,
+      20.3
+     ]
+    ]
+   }
+  }
+ }
+}

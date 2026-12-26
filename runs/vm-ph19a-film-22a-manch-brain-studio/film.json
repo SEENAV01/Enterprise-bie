@@ -1,0 +1,781 @@
+{
+ "title": "Instantaneous velocity and speed",
+ "look": "Real photographs of North India in soft morning light. The small red hatchback is the same red in every picture; the stopwatch has a white dial and a green hand; displacement arrows orange (narangi), path length yellow (peeli), velocity arrows cyan, Δt green (hara); the Earth seen from above its North Pole, evenly lit; the train's coaches maroon.",
+ "shots": [
+  {
+   "id": "S1",
+   "title": "Seedhi sadak",
+   "key": "Pichhli film mein humne dekha ki motion kya hai: samay ke saath position ka badalna.",
+   "covers": [],
+   "place": "Seedhi sadak",
+   "aside": true,
+   "analogy": false,
+   "visual": {
+    "type": "photo",
+    "image_prompt": "16:9 wide real photograph, natural colours, documentary quality, everything sharp, soft morning daylight from the left. A long straight two-lane road crossing flat farmland in North India, seen exactly from the side from far away (about 120 metres) across a field, from a slightly raised viewpoint, so that a long stretch of road shows, about 80 metres from the left edge to the right edge, and everything on the road looks SMALL. The grey asphalt road runs perfectly straight and level from the left edge to the right edge, with a thin white line along its middle; its far edge at about y 64 and its near edge at about y 69 (percent of the height from the top). In front of the road, even green wheat fields fill the bottom (y 70 to 100), plain, with nothing standing in them. Beyond the road, low flat fields and only a few small distant trees along the horizon (their tops below y 58). A wide clear pale blue sky above. ONE grey concrete electric pole stands upright on the far roadside, its foot at x 14 y 63.5; it is about 9 metres tall, so in this far view it is only about 20 percent of the picture's height (its short crossbar with three white insulators at about y 43); two thin wires run from the crossbar out of the left edge of the picture. No other pole, post, sign, tree, wall or object anywhere along the road. ONE SMALL red hatchback car on the road, seen exactly from the side, perfectly level, facing right, whole, its two visible wheels round: a car is only about 4 metres long, so in this far view it is TINY, only about one twentieth of the picture's width (its body from x 20 to x 25) and less than half as long as the pole is tall; its wheels on the road at y 67.5, its roof at about y 64. The car must look small and far away, like the pole, never large or close. A clear strip of road between the pole and the car's rear; nothing in front of the car and nothing behind it but road and field; the road from the car to the right edge is empty. In the empty sky at the upper left, a large classic silver mechanical stopwatch with a small winding crown on top, seen exactly face-on, floating like a clean object placed on the photograph, whole, in the same soft light: its dial a perfect circle, centre at x 13 y 20, about 11 percent of the picture's width across (x 7.5 to 18.5, y 10 to 30), a plain white face inside a thin silver rim, a thin ring of small evenly spaced black tick marks round its edge and no numbers, and one long thin green hand from the centre pointing straight up to the top tick. Places along the road, measured from the pole (0 m at the pole's foot, x 14): 20 m at x 39, 30 m at x 51, 50 m at x 76, and the road ahead beyond it up to x 90; all plain open road. Clear places kept plain and empty for marks added later (nothing at all is drawn in them): the sky at the top centre (x 34 to 66, y 5 to 24); the sky just right of the stopwatch (x 21 to 31, y 8 to 28); the sky at the upper right (x 70 to 92, y 6 to 30); the band of sky and low fields just above the road (x 16 to 90, y 52 to 62); the road in front of the car (x 26 to 40); the strip of green field just below the road (x 4 to 96, y 70 to 80). Nothing important below y 82. No people, no animals, no other vehicles. No text, no letters, no numbers, no logos, no signs anywhere, no captions, no watermark.",
+    "svg": "",
+    "library": "",
+    "same_as": "",
+    "turn": 0,
+    "steps": [],
+    "parts": [
+     {"id": "gaadi", "name": "Gaadi", "looks": "chhoti laal hatchback, bagal se, daayein mukh, do gol pahiye", "seen": "side", "state": 0},
+     {"id": "ghadi", "name": "Ghadi", "looks": "stopwatch ka gol dial saamne se: safed dial, hari sui; crown dial ke bahar", "seen": "front", "state": 0}
+    ]
+   },
+   "dive": {"x": -1, "y": -1},
+   "enter": "",
+   "mood": "",
+   "sentences": [
+    {
+     "roman": "Pichhli film mein humne dekha ki motion kya hai: samay ke saath position ka badalna.",
+     "voice": "पिछली फ़िल्म में हमने देखा कि मोशन क्या है? समय के साथ पोज़िशन का बदलना।",
+     "pins": [], "arrows": [], "effects": [], "focus": [],
+     "zoom": {"x": 50, "y": 50, "scale": 1.0},
+     "moves": [], "grows": [], "fuses": [], "reacts": [], "cycles": [],
+     "acts": [
+      {"part": "ghadi", "do": "spin", "toward": [], "turns": 0, "rider": "", "with_part": "", "follow": false},
+      {"part": "gaadi", "do": "go", "toward": [80.25, 69.8], "turns": 0, "rider": "", "with_part": "", "follow": false}
+     ],
+     "step": 0, "count": {"x": 50, "y": 86, "groups": [], "then": []}, "teaches": [], "beyond": "", "part": "prerequisite",
+     "real_time": "", "to_step": -1, "words": [],
+     "sketch": [
+      {"id": "samay1", "kind": "text", "points": [[13.2, 39]], "text": "samay", "style": "gold", "on": "samay"},
+      {"id": "pos1", "kind": "text", "points": [[80.25, 62.5]], "text": "position", "style": "gold", "on": "position"}
+     ],
+     "unsketch": [], "board": {"add": [], "lit": ""}, "sounds": [], "voices": []
+    }
+   ],
+   "frame": {"things": [[13.9, 45.3, 16.6, 71.4], [7.0, 12.8, 18.8, 34.2], [21.1, 67.6, 26.6, 71.9], [6.9, 12.4, 19.5, 34.8]], "subject": [7.0, 12.8, 18.8, 71.4]}
+  },
+  {
+   "id": "S2",
+   "title": "Sone ka kamra",
+   "key": "Sote hue bhi hamare phephdon mein hawa aati-jaati hai, aur Dharti apni dhuri par ghoomti rehti hai.",
+   "covers": [],
+   "place": "Sone ka kamra",
+   "aside": false,
+   "visual": {
+    "type": "photo",
+    "image_prompt": "16:9 picture in two parts side by side, divided by a thin straight vertical dark grey gap from top to bottom at x 63 to 64 (percent of the width). LEFT PART (x 0 to 63): a calm night bedroom in an Indian home, photoreal, soft bluish moonlight from a window at the back left and the warm glow of a small night lamp, gentle and quiet. A child of about eight years (a generic child, not any real person) sleeps on their back in a low bed, seen from the side and a little from above, the whole child and the whole bed in view from x 6 to x 58, the bed from y 50 to y 76. The head rests on a white pillow at the left, the face turned up in profile, eyes and mouth closed, peaceful, the tip of the nose clear at about x 13 y 44. A light blue sheet covers the child from the waist down. The chest is shown as a soft, gently translucent cutaway, as in a university textbook's illustration with matte natural textures (not glossy): through it the windpipe runs from the nose and throat down into the chest, and two pink lungs sit side by side inside the chest (their middle at about x 26 y 53, together about 11 percent of the picture wide), the airway from the nostrils to the lungs visible as one clear continuous pale tube. Nothing covers the face, the throat or the chest. No air, mist, arrows or glow drawn. The floor in front of the bed (y 78 to 100) plain and dark. RIGHT PART (x 64 to 100): deep black outer space with a few faint stars, and the Earth as a real photograph from space seen from straight above its North Pole, so that its axis points at the viewer: one whole round globe, a perfect circle, centre at x 81 y 40, about 22 percent of the picture's width across (x 70 to 92, y 20 to 60), the white Arctic ice at its centre, the continents of North America, Europe and Asia around it, blue oceans and swirls of white cloud; lit evenly all over like a fully sunlit globe, with no night side and no shadow on it. Plain black space all round the globe, and the bottom of this part (y 66 to 100) plain black space. No other people. No text, no letters, no numbers, no labels, no arrows, no logos anywhere, no captions, no watermark.",
+    "svg": "",
+    "library": "",
+    "same_as": "",
+    "turn": 0,
+    "steps": [],
+    "parts": [
+     {"id": "seena", "name": "hawa aur phephde", "looks": "sote bachche ka seena, andar do gulabi phephde (cutaway)", "seen": "side", "state": 0},
+     {"id": "dharti", "name": "Dharti", "looks": "Dharti, North Pole ke upar se: gol, beech mein Arctic ki safed barf", "seen": "front", "state": 0}
+    ]
+   },
+   "dive": {"x": -1, "y": -1},
+   "enter": "",
+   "mood": "",
+   "sentences": [
+    {
+     "roman": "Sote hue bhi hamare phephdon mein hawa aati-jaati hai, aur Dharti apni dhuri par ghoomti rehti hai.",
+     "voice": "सोते हुए भी हमारे फेफड़ों में हवा आती-जाती है, और धरती अपनी धुरी पर घूमती रहती है।",
+     "pins": [], "arrows": [], "effects": [], "focus": [],
+     "zoom": {"x": 50, "y": 50, "scale": 1.0},
+     "moves": [
+      {"what": "dot", "colour": "sky", "label": "", "points": [[15.6, 45.8], [13.3, 50.5], [14.6, 53.8], [18.0, 55.0], [20.5, 55.0], [23.0, 57.4]], "count": 3, "ms": 3000, "loop": true, "to": "", "by": "", "size": 0}
+     ],
+     "grows": [], "fuses": [], "reacts": [], "cycles": [],
+     "acts": [
+      {"part": "seena", "do": "stretch", "toward": [23.0, 48.0], "turns": 0, "rider": "", "with_part": "", "follow": false},
+      {"part": "dharti", "do": "turn", "toward": [], "turns": -180, "rider": "", "with_part": "", "follow": false},
+      {"part": "dharti", "do": "turn", "toward": [], "turns": -180, "rider": "", "with_part": "", "follow": false}
+     ],
+     "step": 0, "count": {"x": 50, "y": 86, "groups": [], "then": []}, "teaches": [], "beyond": "", "part": "prerequisite",
+     "real_time": "", "to_step": -1, "words": [],
+     "sketch": [
+      {"id": "hawa2", "kind": "text", "points": [[21, 41]], "text": "hawa", "style": "gold", "on": "hawa"},
+      {"id": "dhuri2", "kind": "dot", "points": [[81.55, 41.45]], "text": "", "style": "gold", "on": "dhuri"},
+      {"id": "dhurit2", "kind": "text", "points": [[81.55, 70]], "text": "dhuri", "style": "gold", "on": "dhuri"}
+     ],
+     "unsketch": [], "board": {"add": [], "lit": ""}, "sounds": [], "voices": []
+    }
+   ],
+   "frame": {"things": [[20.0, 56.4, 25.9, 62.2], [28.4, 51.4, 63.1, 68.6], [78.3, 35.0, 83.6, 49.4], [19.4, 51.5, 26.6, 63.0], [68.3, 17.9, 94.8, 65.0]], "subject": [20.0, 35.0, 83.6, 68.6]}
+  },
+  {
+   "id": "S3",
+   "title": "Door ka maidan",
+   "key": "Humne yeh bhi dekha ki chalti cheez ko ek point maan sakte hain.",
+   "covers": [],
+   "place": "Door ka maidan",
+   "aside": false,
+   "visual": {
+    "type": "photo",
+    "image_prompt": "16:9 wide real aerial photograph, natural colours, documentary quality, everything sharp, soft morning daylight from the left, a light haze towards the horizon. Seen from high above and far away, as from a small aircraft about two kilometres up looking down at a slant: a vast flat plain of green and pale golden fields in North India stretching to a far, low horizon at about y 20 (percent of the height from the top), a pale blue sky above it (y 0 to 20). One railway line (a single straight double-rail track on a pale grey ballast bed, with no overhead wires and no masts) crosses the whole plain in one perfectly straight line: it comes in at the left edge at about x 0 y 76 (the near track) and runs up to the right, narrowing with distance, until it fades into the horizon at about x 82 y 20. On it, in the middle distance, one long maroon passenger train of about twenty coaches with its engine at the front, whole and sharp, travelling away towards the horizon: its last coach at about x 34 y 53 and its engine at about x 48 y 43, the whole train about 15 percent of the picture wide, small against the long track. The track in front of the train (up to the horizon) and behind it (down to the left edge) is empty. The fields beside the track are open and even for a good width on both sides: no trees, houses, roads, poles or people within about 6 percent of the track anywhere, and nothing in front of the train. Clear places kept plain for marks added later (nothing drawn in them): just above the train along its whole length (x 32 to 50, y 37 to 48) for a short measuring strip, and along the lower side of the track from x 4 to x 80 for a long one. The bottom of the picture (y 80 to 100) plain open fields. No text, no letters, no numbers, no logos, no signs anywhere, no captions, no watermark.",
+    "svg": "",
+    "library": "",
+    "same_as": "",
+    "turn": 0,
+    "steps": [],
+    "parts": []
+   },
+   "dive": {"x": -1, "y": -1},
+   "enter": "",
+   "mood": "",
+   "sentences": [
+    {
+     "roman": "Humne yeh bhi dekha ki chalti cheez ko ek point maan sakte hain.",
+     "voice": "हमने यह भी देखा कि चलती चीज़ को एक पॉइंट मान सकते हैं।",
+     "pins": [], "arrows": [], "effects": [], "focus": [],
+     "zoom": {"x": 46, "y": 44, "scale": 1.25},
+     "moves": [
+      {"what": "dot", "colour": "maroon", "label": "", "points": [[59.2, 36.8], [72.0, 28.6], [84.0, 21.0]], "count": 1, "ms": 4800, "loop": false, "to": "", "by": "", "size": 2}
+     ],
+     "grows": [], "fuses": [], "reacts": [], "cycles": [], "acts": [],
+     "step": 0, "count": {"x": 50, "y": 86, "groups": [], "then": []}, "teaches": [], "beyond": "", "part": "prerequisite",
+     "real_time": "", "to_step": -1, "words": [],
+     "sketch": [
+      {"id": "ring3", "kind": "ring", "points": [[46.3, 44.2], [60.0, 44.2]], "text": "", "style": "gold", "on": "cheez", "hand": true}
+     ],
+     "unsketch": [], "board": {"add": [], "lit": ""}, "sounds": [], "voices": []
+    },
+    {
+     "roman": "Shart itni hai ki uska size uske chale raaste ke saamne bahut chhota ho.",
+     "voice": "शर्त इतनी है कि उसका साइज़ उसके चले रास्ते के सामने बहुत छोटा हो।",
+     "pins": [], "arrows": [], "effects": [], "focus": [],
+     "zoom": {"x": 50, "y": 50, "scale": 1.0},
+     "moves": [], "grows": [], "fuses": [], "reacts": [], "cycles": [], "acts": [],
+     "step": 0, "count": {"x": 50, "y": 86, "groups": [], "then": []}, "teaches": [], "beyond": "", "part": "prerequisite",
+     "real_time": "", "to_step": -1, "words": [],
+     "sketch": [
+      {"id": "naap4a", "kind": "measure", "points": [[33.4, 48.6], [59.2, 32.4]], "text": "train: lagbhag 0.5 km", "style": "gold", "colour": "white", "on": "size", "hand": true},
+      {"id": "naap4b", "kind": "measure", "points": [[2.0, 78.0], [84.0, 25.0]], "text": "raasta: sainkdon km", "style": "gold", "colour": "white", "on": "raaste", "hand": true}
+     ],
+     "unsketch": [{"id": "ring3", "how": "fade", "on": ""}],
+     "board": {"add": [], "lit": ""}, "sounds": [], "voices": []
+    }
+   ],
+   "frame": {"things": [[33.1, 36.9, 58.9, 52.8]], "subject": [33.1, 36.9, 58.9, 52.8]}
+  },
+  {
+   "id": "S4",
+   "title": "Seedhi sadak",
+   "key": "Yaad rakhein: is chapter mein hum motion ko bas describe karenge.",
+   "covers": [],
+   "place": "Seedhi sadak",
+   "aside": true,
+   "analogy": false,
+   "visual": {
+    "type": "photo",
+    "image_prompt": "16:9 wide real photograph, natural colours, documentary quality, everything sharp, soft morning daylight from the left. A long straight two-lane road crossing flat farmland in North India, seen exactly from the side from far away (about 120 metres) across a field, from a slightly raised viewpoint, so that a long stretch of road shows, about 80 metres from the left edge to the right edge, and everything on the road looks SMALL. The grey asphalt road runs perfectly straight and level from the left edge to the right edge, with a thin white line along its middle; its far edge at about y 64 and its near edge at about y 69 (percent of the height from the top). In front of the road, even green wheat fields fill the bottom (y 70 to 100), plain, with nothing standing in them. Beyond the road, low flat fields and only a few small distant trees along the horizon (their tops below y 58). A wide clear pale blue sky above. ONE grey concrete electric pole stands upright on the far roadside, its foot at x 14 y 63.5; it is about 9 metres tall, so in this far view it is only about 20 percent of the picture's height (its short crossbar with three white insulators at about y 43); two thin wires run from the crossbar out of the left edge of the picture. No other pole, post, sign, tree, wall or object anywhere along the road. ONE SMALL red hatchback car on the road, seen exactly from the side, perfectly level, facing right, whole, its two visible wheels round: a car is only about 4 metres long, so in this far view it is TINY, only about one twentieth of the picture's width (its body from x 20 to x 25) and less than half as long as the pole is tall; its wheels on the road at y 67.5, its roof at about y 64. The car must look small and far away, like the pole, never large or close. A clear strip of road between the pole and the car's rear; nothing in front of the car and nothing behind it but road and field; the road from the car to the right edge is empty. In the empty sky at the upper left, a large classic silver mechanical stopwatch with a small winding crown on top, seen exactly face-on, floating like a clean object placed on the photograph, whole, in the same soft light: its dial a perfect circle, centre at x 13 y 20, about 11 percent of the picture's width across (x 7.5 to 18.5, y 10 to 30), a plain white face inside a thin silver rim, a thin ring of small evenly spaced black tick marks round its edge and no numbers, and one long thin green hand from the centre pointing straight up to the top tick. Places along the road, measured from the pole (0 m at the pole's foot, x 14): 20 m at x 39, 30 m at x 51, 50 m at x 76, and the road ahead beyond it up to x 90; all plain open road. Clear places kept plain and empty for marks added later (nothing at all is drawn in them): the sky at the top centre (x 34 to 66, y 5 to 24); the sky just right of the stopwatch (x 21 to 31, y 8 to 28); the sky at the upper right (x 70 to 92, y 6 to 30); the band of sky and low fields just above the road (x 16 to 90, y 52 to 62); the road in front of the car (x 26 to 40); the strip of green field just below the road (x 4 to 96, y 70 to 80). Nothing important below y 82. No people, no animals, no other vehicles. No text, no letters, no numbers, no logos, no signs anywhere, no captions, no watermark.",
+    "svg": "",
+    "library": "",
+    "same_as": "S1",
+    "turn": 0,
+    "steps": [],
+    "parts": [
+     {"id": "gaadi", "name": "Gaadi", "looks": "chhoti laal hatchback, bagal se, daayein mukh, do gol pahiye", "seen": "side", "state": 0},
+     {"id": "ghadi", "name": "Ghadi", "looks": "stopwatch ka gol dial saamne se: safed dial, hari sui; crown dial ke bahar", "seen": "front", "state": 0}
+    ]
+   },
+   "dive": {"x": -1, "y": -1},
+   "enter": "",
+   "mood": "",
+   "sentences": [
+    {
+     "roman": "Yaad rakhein: is chapter mein hum motion ko bas describe karenge.",
+     "voice": "याद रखें: इस चैप्टर में हम मोशन को बस डिस्क्राइब करेंगे।",
+     "pins": [], "arrows": [], "effects": [], "focus": [],
+     "zoom": {"x": 50, "y": 50, "scale": 1.0},
+     "moves": [], "grows": [], "fuses": [], "reacts": [], "cycles": [],
+     "acts": [
+      {"part": "ghadi", "do": "spin", "toward": [], "turns": 0, "rider": "", "with_part": "", "follow": false},
+      {"part": "gaadi", "do": "go", "toward": [41.25, 69.8], "turns": 0, "rider": "", "with_part": "", "follow": false}
+     ],
+     "step": 0, "count": {"x": 50, "y": 86, "groups": [], "then": []}, "teaches": [], "beyond": "", "part": "prerequisite",
+     "real_time": "", "to_step": -1, "words": [],
+     "sketch": [
+      {"id": "kab5", "kind": "text", "points": [[13.2, 39]], "text": "kab", "style": "gold", "on": "describe"},
+      {"id": "kahan5", "kind": "text", "points": [[41.25, 63]], "text": "kahan", "style": "gold", "on": "describe"}
+     ],
+     "unsketch": [], "board": {"add": [], "lit": ""}, "sounds": [], "voices": []
+    },
+    {
+     "roman": "Yaani cheez kab kahan thi, aur kitni tezi se jagah badal rahi thi.",
+     "voice": "यानी चीज़ कब कहाँ थी, और कितनी तेज़ी से जगह बदल रही थी।",
+     "pins": [], "arrows": [], "effects": [], "focus": [],
+     "zoom": {"x": 50, "y": 50, "scale": 1.0},
+     "moves": [], "grows": [], "fuses": [], "reacts": [], "cycles": [],
+     "acts": [
+      {"part": "ghadi", "do": "spin", "toward": [], "turns": 0, "rider": "", "with_part": "", "follow": false},
+      {"part": "gaadi", "do": "go", "toward": [80.25, 69.8], "turns": 0, "rider": "", "with_part": "", "follow": false}
+     ],
+     "step": 0, "count": {"x": 50, "y": 86, "groups": [], "then": []}, "teaches": [], "beyond": "", "part": "prerequisite",
+     "real_time": "", "to_step": -1, "words": [],
+     "sketch": [
+      {"id": "tezi6", "kind": "text", "points": [[80.25, 62]], "text": "kitni tezi", "style": "gold", "on": "tezi"}
+     ],
+     "unsketch": [{"id": "kahan5", "how": "fade", "on": "aur"}],
+     "board": {"add": [], "lit": ""}, "sounds": [], "voices": []
+    },
+    {
+     "roman": "Aage hum dekhenge ki is 'kitni tezi' ko ek pal par naapne mein ek gehri paheli chhupi hai.",
+     "voice": "आगे हम देखेंगे कि इस 'कितनी तेज़ी' को एक पल पर नापने में एक गहरी पहेली छुपी है।",
+     "pins": [], "arrows": [], "effects": [], "focus": [],
+     "zoom": {"x": 50, "y": 50, "scale": 1.0},
+     "moves": [], "grows": [], "fuses": [], "reacts": [], "cycles": [], "acts": [],
+     "step": 0, "count": {"x": 50, "y": 86, "groups": [], "then": []}, "teaches": [], "beyond": "", "part": "concept",
+     "real_time": "", "to_step": -1, "words": [],
+     "sketch": [
+      {"id": "arr7", "kind": "arrow", "points": [[76, 59.5], [64.5, 45]], "text": "", "style": "gold", "on": "pal", "hand": true},
+      {"id": "clk7", "kind": "icon", "points": [[61, 39]], "text": "", "style": "gold", "on": "pal", "icon": "clock", "size": 4},
+      {"id": "q7", "kind": "text", "points": [[61, 32]], "text": "ek pal par?", "style": "gold", "on": "paheli"}
+     ],
+     "unsketch": [], "board": {"add": [], "lit": ""}, "sounds": [{"kind": "tick", "on": "pal"}], "voices": []
+    },
+    {
+     "roman": "Socho, ek pal mein na samay beetta hai, na gaadi aage khisakti hai; toh us ek pal ki velocity kaise nikle?",
+     "voice": "सोचो, एक पल में न समय बीतता है, न गाड़ी आगे खिसकती है; तो उस एक पल की वेलॉसिटी कैसे निकले?",
+     "pins": [], "arrows": [], "effects": [], "focus": [],
+     "zoom": {"x": 50, "y": 50, "scale": 1.0},
+     "moves": [], "grows": [], "fuses": [], "reacts": [], "cycles": [],
+     "acts": [
+      {"part": "ghadi", "do": "stop", "toward": [], "turns": 0, "rider": "", "with_part": "", "follow": false}
+     ],
+     "step": 0, "count": {"x": 50, "y": 86, "groups": [], "then": []}, "teaches": [], "beyond": "", "part": "hook",
+     "real_time": "", "to_step": -1, "words": [],
+     "sketch": [
+      {"id": "dt8", "kind": "text", "points": [[25, 24]], "text": "Δt = 0", "style": "gold", "on": "samay"},
+      {"id": "dx8", "kind": "text", "points": [[80.25, 62]], "text": "Δx = 0", "style": "gold", "on": "khisakti"}
+     ],
+     "unsketch": [{"id": "tezi6", "how": "fade", "on": ""}, {"id": "arr7", "how": "fade", "on": ""}, {"id": "clk7", "how": "fade", "on": ""}, {"id": "q7", "how": "fade", "on": ""}],
+     "board": {"add": [], "lit": ""}, "sounds": [], "voices": []
+    },
+    {
+     "roman": "Is paheli tak pahunchne se pehle teen cheezein pakki kar lo: position, displacement aur average velocity.",
+     "voice": "इस पहेली तक पहुँचने से पहले तीन चीज़ें पक्की कर लो: पोज़िशन, डिस्प्लेसमेंट और एवरेज वेलॉसिटी।",
+     "pins": [], "arrows": [], "effects": [], "focus": [],
+     "zoom": {"x": 50, "y": 50, "scale": 1.0},
+     "moves": [], "grows": [], "fuses": [], "reacts": [], "cycles": [], "acts": [],
+     "step": 0, "count": {"x": 50, "y": 86, "groups": [], "then": []}, "teaches": [], "beyond": "", "part": "concept",
+     "real_time": "", "to_step": -1, "words": [],
+     "sketch": [
+      {"id": "pos9", "kind": "text", "points": [[80.25, 62]], "text": "position", "style": "gold", "on": "position"},
+      {"id": "darr9", "kind": "arrow", "points": [[41.25, 58], [79.0, 58]], "text": "", "style": "gold", "colour": "narangi", "on": "displacement", "hand": true},
+      {"id": "dtxt9", "kind": "text", "points": [[60.75, 54.5]], "text": "displacement", "style": "gold", "colour": "narangi", "on": "displacement"},
+      {"id": "f9", "kind": "formula", "points": [[50, 15]], "text": "\\dfrac{\\Delta x}{\\Delta t}", "style": "gold", "on": "average"},
+      {"id": "av9", "kind": "text", "points": [[50, 27]], "text": "average velocity", "style": "gold", "on": "velocity"}
+     ],
+     "unsketch": [{"id": "kab5", "how": "fade", "on": ""}, {"id": "dt8", "how": "fade", "on": ""}, {"id": "dx8", "how": "fade", "on": ""}],
+     "board": {"add": [], "lit": ""}, "sounds": [], "voices": []
+    }
+   ],
+   "frame": {"things": [[13.9, 45.3, 16.6, 71.4], [7.0, 12.8, 18.8, 34.2], [21.1, 67.6, 26.6, 71.9], [6.9, 12.4, 19.5, 34.8]], "subject": [7.0, 12.8, 18.8, 71.4]}
+  },
+  {
+   "id": "S5",
+   "title": "Manch: Bijli ka khamba origin O: gaadi 20 m se 50 m, phir wapas 30 m",
+   "key": "Ek seedhi sadak socho, jiske kinare ek bijli ka khamba khada hai.",
+   "covers": [],
+   "place": "Manch: Bijli ka khamba origin O: gaadi 20 m se 50 m, phir wapas 30 m",
+   "aside": true,
+   "analogy": false,
+   "visual": {
+    "type": "manch",
+    "manch": {
+     "gati": "keph102_2_2",
+     "jagah": "sadak",
+     "plate": "plate-sadak",
+     "from": 0,
+     "movers": [
+      {"id": "khambagaadi", "cheez": "khambagaadi", "lane": "near", "engine": "car-red", "length_m": 3.8, "engine_m": 3.8, "naam": "gaadi", "colour": "#c62828"}
+     ],
+     "fixtures": [],
+     "cams": [
+      {"line": 0, "mode": "fixed", "c": 15, "w": 84}
+     ],
+     "views": [
+      {"line": 0, "text": "Zameen se", "colour": "#2e7d32"}
+     ],
+     "cards": [
+      {"line": 3, "text": "Gaadi khambe se daayein 20 m par hai, toh x = +20 m", "x": 0.4, "y": 0.24, "until": 4},
+      {"line": 4, "text": "Gaadi khambe se baayein 20 m par ho, toh x = −20 m", "x": 0.4, "y": 0.24, "until": 6},
+      {"line": 6, "text": "Gaadi 20 m se chalkar 50 m par pahunchi · Δx = 50 − 20 = +30 m", "x": 0.4, "y": 0.24, "until": 10},
+      {"line": 10, "text": "Gaadi 50 m se wapas 30 m par aayi · Wapsi mein Δx = 30 − 50 = −20 m", "x": 0.4, "y": 0.24, "until": 12},
+      {"line": 12, "text": "Poora safar: gaadi 20 m se chali · Poora safar: phir wapas 30 m par aayi", "x": 0.4, "y": 0.24, "until": 13},
+      {"line": 13, "text": "Jaate hue 30 m sadak naapi · Kul path length 30 + 20 = 50 m", "x": 0.4, "y": 0.24}
+     ],
+     "marks": {
+      "number_line": {"y": 0.78, "zero": 0, "step": 10, "label": "0", "plus": [5], "minus": []},
+      "clock": true,
+      "graph": {
+       "title": "x–t graph (gati model se)",
+       "big": [2, 3, 4],
+       "vt": [],
+       "marks": [
+        {"line": 3, "kind": "point", "mover": "khambagaadi", "t": 5.0},
+        {"line": 6, "kind": "point", "mover": "khambagaadi", "t": 20.0},
+        {"line": 6, "kind": "span", "mover": "khambagaadi", "t1": 10.0, "t2": 20.0},
+        {"line": 10, "kind": "point", "mover": "khambagaadi", "t": 33.0},
+        {"line": 10, "kind": "span", "mover": "khambagaadi", "t1": 20.0, "t2": 33.0},
+        {"line": 12, "kind": "point", "mover": "khambagaadi", "t": 0.0},
+        {"line": 12, "kind": "point", "mover": "khambagaadi", "t": 20.0},
+        {"line": 12, "kind": "point", "mover": "khambagaadi", "t": 33.0}
+       ]
+      }
+     },
+     "markers": [{"naam": "khamba (O)", "x": 0}],
+     "anchors": [
+      {"line": 6, "t": 10.0},
+      {"line": 7, "t": 20.0},
+      {"line": 10, "t": 20.5},
+      {"line": 11, "t": 33.0}
+     ],
+     "anchor": {"line": 6, "t": 10.0},
+     "numbers_from": 3,
+     "unit": "m/s"
+    }
+   },
+   "enter": "",
+   "mood": "",
+   "sentences": [
+    {"roman": "Ek seedhi sadak socho, jiske kinare ek bijli ka khamba khada hai.", "voice": "एक सीधी सड़क सोचो, जिसके किनारे एक बिजली का खंभा खड़ा है।", "zoom": {"x": 50, "y": 50, "scale": 1.0}, "teaches": [], "beyond": "", "part": "concept", "real_time": "", "board": {"add": [], "lit": ""}, "sounds": [], "voices": [], "stage_texts": ["Zameen se", "gaadi", "khamba (O)"]},
+    {"roman": "Hum khambe se naapna shuru karte hain; is shuruaati nishaan ko origin kehte hain, aur O likhte hain.", "voice": "हम खंभे से नापना शुरू करते हैं; इस शुरुआती निशान को ओरिजिन कहते हैं, और ओ लिखते हैं।", "zoom": {"x": 50, "y": 50, "scale": 1.0}, "teaches": [], "beyond": "", "part": "concept", "real_time": "", "board": {"add": [], "lit": ""}, "sounds": [], "voices": [], "stage_texts": ["Zameen se", "gaadi", "khamba (O)"]},
+    {"roman": "Ab sadak ko ek number line samjho, jise x-axis kehte hain: khambe se daayein positive, baayein negative.", "voice": "अब सड़क को एक नंबर लाइन समझो, जिसे एक्स-ऐक्सिस कहते हैं: खंभे से दाएँ पॉज़िटिव, बाएँ नेगेटिव।", "zoom": {"x": 50, "y": 50, "scale": 1.0}, "teaches": [], "beyond": "", "part": "concept", "real_time": "", "board": {"add": [], "lit": ""}, "sounds": [], "voices": [], "stage_texts": ["Zameen se", "gaadi", "khamba (O)"]},
+    {"roman": "Socho, gaadi khambe se daayein 20 m par hai, toh x = +20 m.", "voice": "सोचो, गाड़ी खंभे से दाएँ बीस मीटर पर है, तो एक्स बराबर प्लस बीस मीटर।", "zoom": {"x": 50, "y": 50, "scale": 1.0}, "teaches": [], "beyond": "", "part": "concept", "real_time": "", "board": {"add": [], "lit": ""}, "sounds": [], "voices": [], "stage_texts": ["Zameen se", "gaadi: 0 km/h", "Gaadi khambe se daayein 20 m par hai, toh x = +20 m", "khamba (O)"]},
+    {"roman": "Baayein 20 m par ho, toh x = −20 m.", "voice": "बाएँ बीस मीटर पर हो, तो एक्स बराबर माइनस बीस मीटर।", "zoom": {"x": 50, "y": 50, "scale": 1.0}, "teaches": [], "beyond": "", "part": "concept", "real_time": "", "board": {"add": [], "lit": ""}, "sounds": [], "voices": [], "stage_texts": ["Zameen se", "gaadi: 0 km/h", "Gaadi khambe se baayein 20 m par ho, toh x = −20 m", "khamba (O)"]},
+    {"roman": "Sign isliye zaroori hai, kyunki seedhi line par do hi dishaayein hain, aur plus-minus unhe alag pehchaante hain.", "voice": "साइन इसलिए ज़रूरी है, क्योंकि सीधी लाइन पर दो ही दिशाएँ हैं, और प्लस-माइनस उन्हें अलग पहचानते हैं।", "zoom": {"x": 50, "y": 50, "scale": 1.0}, "teaches": [], "beyond": "", "part": "concept", "real_time": "", "board": {"add": [], "lit": ""}, "sounds": [], "voices": [], "stage_texts": ["Zameen se", "gaadi: 0 km/h", "Gaadi khambe se baayein 20 m par ho, toh x = −20 m", "+ disha", "khamba (O)"]},
+    {"roman": "Ab gaadi 20 m se chalkar 50 m par pahunchi; uski position 30 m badli.", "voice": "अब गाड़ी बीस मीटर से चलकर पचास मीटर पर पहुँची; उसकी पोज़िशन तीस मीटर बदली।", "zoom": {"x": 50, "y": 50, "scale": 1.0}, "teaches": [], "beyond": "", "part": "concept", "real_time": "", "board": {"add": [], "lit": ""}, "sounds": [], "voices": [], "stage_texts": ["Zameen se", "gaadi: 0 km/h", "Gaadi 20 m se chalkar 50 m par pahunchi · Δx = 50 − 20 = +30 m", "+ disha", "khamba (O)"]},
+    {"roman": "Position ke is badlaav ko hum displacement kehte hain: baad ki position minus pehle ki position, yaani Δx = x₂ − x₁.", "voice": "पोज़िशन के इस बदलाव को हम डिस्प्लेसमेंट कहते हैं: बाद की पोज़िशन माइनस पहले की पोज़िशन, यानी डेल्टा एक्स बराबर एक्स टू माइनस एक्स वन।", "zoom": {"x": 50, "y": 50, "scale": 1.0}, "teaches": [], "beyond": "", "part": "concept", "real_time": "", "board": {"add": [], "lit": ""}, "sounds": [], "voices": [], "stage_texts": ["Zameen se", "gaadi: 0 km/h", "Gaadi 20 m se chalkar 50 m par pahunchi · Δx = 50 − 20 = +30 m", "+ disha", "khamba (O)"]},
+    {"roman": "Yeh Δ Greek akshar delta hai, jiska matlab hai 'kitna badla'.", "voice": "यह डेल्टा ग्रीक अक्षर डेल्टा है, जिसका मतलब है 'कितना बदला'।", "zoom": {"x": 50, "y": 50, "scale": 1.0}, "teaches": [], "beyond": "", "part": "concept", "real_time": "", "board": {"add": [], "lit": ""}, "sounds": [], "voices": [], "stage_texts": ["Zameen se", "gaadi: 0 km/h", "Gaadi 20 m se chalkar 50 m par pahunchi · Δx = 50 − 20 = +30 m", "+ disha", "khamba (O)"]},
+    {"roman": "Isi tarah Δt = t₂ − t₁ batata hai ki kitna samay beeta, jise time interval kehte hain.", "voice": "इसी तरह डेल्टा टी बराबर टी टू माइनस टी वन बताता है कि कितना समय बीता, जिसे टाइम इंटरवल कहते हैं।", "zoom": {"x": 50, "y": 50, "scale": 1.0}, "teaches": [], "beyond": "", "part": "concept", "real_time": "", "board": {"add": [], "lit": ""}, "sounds": [], "voices": [], "stage_texts": ["Zameen se", "gaadi: 0 km/h", "Gaadi 20 m se chalkar 50 m par pahunchi · Δx = 50 − 20 = +30 m", "+ disha", "khamba (O)"]},
+    {"roman": "Agar gaadi 50 m se wapas 30 m par aaye, toh Δx = 30 − 50 = −20 m.", "voice": "अगर गाड़ी पचास मीटर से वापस तीस मीटर पर आए, तो डेल्टा एक्स बराबर तीस माइनस पचास, बराबर माइनस बीस मीटर।", "zoom": {"x": 50, "y": 50, "scale": 1.0}, "teaches": [], "beyond": "", "part": "concept", "real_time": "", "board": {"add": [], "lit": ""}, "sounds": [], "voices": [], "stage_texts": ["Zameen se", "gaadi: 0 km/h", "Gaadi 50 m se wapas 30 m par aayi · Wapsi mein Δx = 30 − 50 = −20 m", "+ disha", "khamba (O)"]},
+    {"roman": "Minus batata hai ki gaadi baayein, yaani origin ki taraf, chali.", "voice": "माइनस बताता है कि गाड़ी बाएँ, यानी ओरिजिन की तरफ़, चली।", "zoom": {"x": 50, "y": 50, "scale": 1.0}, "teaches": [], "beyond": "", "part": "concept", "real_time": "", "board": {"add": [], "lit": ""}, "sounds": [], "voices": [], "stage_texts": ["Zameen se", "gaadi: 0 km/h", "Gaadi 50 m se wapas 30 m par aayi · Wapsi mein Δx = 30 − 50 = −20 m", "+ disha", "khamba (O)"]},
+    {"roman": "Ab poora safar dekho: gaadi 20 m se 50 m gayi, phir wapas 30 m par aayi.", "voice": "अब पूरा सफ़र देखो: गाड़ी बीस मीटर से पचास मीटर गई, फिर वापस तीस मीटर पर आई।", "zoom": {"x": 50, "y": 50, "scale": 1.0}, "teaches": [], "beyond": "", "part": "concept", "real_time": "", "board": {"add": [], "lit": ""}, "sounds": [], "voices": [], "stage_texts": ["Zameen se", "gaadi: 0 km/h", "Poora safar: gaadi 20 m se chali · Poora safar: phir wapas 30 m par aayi", "+ disha", "khamba (O)"]},
+    {"roman": "Usne kul 30 + 20 = 50 m sadak naapi; is kul chali gayi lambaai ko path length kehte hain.", "voice": "उसने कुल तीस प्लस बीस, बराबर पचास मीटर सड़क नापी; इस कुल चली गई लंबाई को पाथ लेंथ कहते हैं।", "zoom": {"x": 50, "y": 50, "scale": 1.0}, "count": {"x": 50, "y": 48, "groups": [{"n": 3, "label": "30 m", "colour": "peela"}, {"n": 2, "label": "20 m", "colour": "peela"}], "then": [{"n": 5, "label": "50 m", "colour": "peela"}]}, "teaches": [], "beyond": "", "part": "concept", "real_time": "", "board": {"add": [], "lit": ""}, "sounds": [], "voices": [], "stage_texts": ["Zameen se", "gaadi: 0 km/h", "Jaate hue 30 m sadak naapi · Kul path length 30 + 20 = 50 m", "+ disha", "khamba (O)"]}
+   ],
+   "dive": {"x": -1, "y": -1}
+  },
+  {
+   "id": "S6",
+   "title": "Manch: Bijli ka khamba origin O: gaadi 20 m se 50 m, phir wapas 30 m",
+   "key": "Par poore safar ka displacement sirf pehli aur aakhri jagah dekhta hai: 30 − 20 = +10 m.",
+   "covers": [],
+   "place": "Manch: Bijli ka khamba origin O: gaadi 20 m se 50 m, phir wapas 30 m",
+   "aside": true,
+   "analogy": false,
+   "visual": {
+    "type": "manch",
+    "manch": {
+     "gati": "keph102_2_2",
+     "jagah": "sadak",
+     "plate": "plate-sadak",
+     "from": 0,
+     "movers": [
+      {"id": "khambagaadi", "cheez": "khambagaadi", "lane": "near", "engine": "car-red", "length_m": 3.8, "engine_m": 3.8, "naam": "gaadi", "colour": "#c62828"}
+     ],
+     "fixtures": [],
+     "cams": [{"line": 0, "mode": "fixed", "c": 15, "w": 84}],
+     "views": [{"line": 0, "text": "Zameen se", "colour": "#2e7d32"}],
+     "cards": [{"line": 0, "text": "Poore safar ka displacement 30 − 20 = +10 m", "x": 0.4, "y": 0.24}],
+     "marks": {
+      "number_line": {"y": 0.78, "zero": 0, "step": 10, "label": "0"},
+      "clock": true,
+      "graph": {"title": "x–t graph (gati model se)", "big": [], "vt": [], "marks": [{"line": 0, "kind": "span", "mover": "khambagaadi", "t1": 0.0, "t2": 33.0}]}
+     },
+     "markers": [{"naam": "khamba (O)", "x": 0}],
+     "numbers_from": 0,
+     "unit": "m/s"
+    }
+   },
+   "enter": "",
+   "mood": "",
+   "sentences": [
+    {"roman": "Par poore safar ka displacement sirf pehli aur aakhri jagah dekhta hai: 30 − 20 = +10 m.", "voice": "पर पूरे सफ़र का डिस्प्लेसमेंट सिर्फ़ पहली और आख़िरी जगह देखता है: तीस माइनस बीस, बराबर प्लस दस मीटर।", "zoom": {"x": 50, "y": 50, "scale": 1.0}, "teaches": [], "beyond": "", "part": "concept", "real_time": "", "board": {"add": [], "lit": ""}, "sounds": [], "voices": [], "stage_texts": ["Zameen se", "gaadi: 0 km/h", "Poore safar ka displacement 30 − 20 = +10 m", "khamba (O)"]}
+   ],
+   "dive": {"x": -1, "y": -1}
+  },
+  {
+   "id": "S7",
+   "title": "Seedhi sadak",
+   "key": "Isliye path length kabhi negative nahi hoti, aur safar mein ghatti bhi nahi.",
+   "covers": [0],
+   "place": "Seedhi sadak",
+   "aside": true,
+   "analogy": false,
+   "visual": {
+    "type": "photo",
+    "image_prompt": "16:9 wide real photograph, natural colours, documentary quality, everything sharp, soft morning daylight from the left. A long straight two-lane road crossing flat farmland in North India, seen exactly from the side from far away (about 120 metres) across a field, from a slightly raised viewpoint, so that a long stretch of road shows, about 80 metres from the left edge to the right edge, and everything on the road looks SMALL. The grey asphalt road runs perfectly straight and level from the left edge to the right edge, with a thin white line along its middle; its far edge at about y 64 and its near edge at about y 69 (percent of the height from the top). In front of the road, even green wheat fields fill the bottom (y 70 to 100), plain, with nothing standing in them. Beyond the road, low flat fields and only a few small distant trees along the horizon (their tops below y 58). A wide clear pale blue sky above. ONE grey concrete electric pole stands upright on the far roadside, its foot at x 14 y 63.5; it is about 9 metres tall, so in this far view it is only about 20 percent of the picture's height (its short crossbar with three white insulators at about y 43); two thin wires run from the crossbar out of the left edge of the picture. No other pole, post, sign, tree, wall or object anywhere along the road. ONE SMALL red hatchback car on the road, seen exactly from the side, perfectly level, facing right, whole, its two visible wheels round: a car is only about 4 metres long, so in this far view it is TINY, only about one twentieth of the picture's width (its body from x 20 to x 25) and less than half as long as the pole is tall; its wheels on the road at y 67.5, its roof at about y 64. The car must look small and far away, like the pole, never large or close. A clear strip of road between the pole and the car's rear; nothing in front of the car and nothing behind it but road and field; the road from the car to the right edge is empty. In the empty sky at the upper left, a large classic silver mechanical stopwatch with a small winding crown on top, seen exactly face-on, floating like a clean object placed on the photograph, whole, in the same soft light: its dial a perfect circle, centre at x 13 y 20, about 11 percent of the picture's width across (x 7.5 to 18.5, y 10 to 30), a plain white face inside a thin silver rim, a thin ring of small evenly spaced black tick marks round its edge and no numbers, and one long thin green hand from the centre pointing straight up to the top tick. Places along the road, measured from the pole (0 m at the pole's foot, x 14): 20 m at x 39, 30 m at x 51, 50 m at x 76, and the road ahead beyond it up to x 90; all plain open road. Clear places kept plain and empty for marks added later (nothing at all is drawn in them): the sky at the top centre (x 34 to 66, y 5 to 24); the sky just right of the stopwatch (x 21 to 31, y 8 to 28); the sky at the upper right (x 70 to 92, y 6 to 30); the band of sky and low fields just above the road (x 16 to 90, y 52 to 62); the road in front of the car (x 26 to 40); the strip of green field just below the road (x 4 to 96, y 70 to 80). Nothing important below y 82. No people, no animals, no other vehicles. No text, no letters, no numbers, no logos, no signs anywhere, no captions, no watermark.",
+    "svg": "",
+    "library": "",
+    "same_as": "S1",
+    "turn": 0,
+    "steps": [],
+    "parts": [
+     {"id": "gaadi", "name": "Gaadi", "looks": "chhoti laal hatchback, bagal se, daayein mukh, do gol pahiye", "seen": "side", "state": 0},
+     {"id": "ghadi", "name": "Ghadi", "looks": "stopwatch ka gol dial saamne se: safed dial, hari sui; crown dial ke bahar", "seen": "front", "state": 0}
+    ]
+   },
+   "dive": {"x": -1, "y": -1},
+   "enter": "",
+   "mood": "",
+   "sentences": [
+    {
+     "roman": "Isliye path length kabhi negative nahi hoti, aur safar mein ghatti bhi nahi.",
+     "voice": "इसलिए पाथ लेंथ कभी नेगेटिव नहीं होती, और सफ़र में घटती भी नहीं।",
+     "pins": [], "arrows": [], "effects": [], "focus": [],
+     "zoom": {"x": 50, "y": 55, "scale": 1.0},
+     "moves": [], "grows": [], "fuses": [], "reacts": [], "cycles": [],
+     "acts": [
+      {"part": "gaadi", "do": "go", "toward": [80.25, 69.8], "turns": 0, "rider": "", "with_part": "", "follow": false},
+      {"part": "gaadi", "do": "go", "toward": [54.25, 69.8], "turns": 0, "rider": "", "with_part": "", "follow": false}
+     ],
+     "step": 0, "count": {"x": 50, "y": 86, "groups": [], "then": []}, "teaches": [], "beyond": "", "part": "concept",
+     "real_time": "", "to_step": -1, "words": [],
+     "sketch": [
+      {"id": "nl0", "kind": "text", "points": [[15.25, 76.5]], "text": "O", "style": "gold", "on": ""},
+      {"id": "nl20", "kind": "text", "points": [[41.25, 76.5]], "text": "+20 m", "style": "gold", "on": ""},
+      {"id": "nl30", "kind": "text", "points": [[54.25, 76.5]], "text": "+30 m", "style": "gold", "on": ""},
+      {"id": "nl50", "kind": "text", "points": [[80.25, 76.5]], "text": "+50 m", "style": "gold", "on": ""},
+      {"id": "pl1", "kind": "line", "points": [[41.25, 72.4], [80.25, 72.4]], "text": "", "style": "gold", "colour": "peela", "on": "path", "hand": true},
+      {"id": "plc1", "kind": "text", "points": [[90, 72.4]], "text": "30 m", "style": "gold", "colour": "peela", "on": "path"},
+      {"id": "neg25", "kind": "text", "points": [[32, 55]], "text": "negative", "style": "gold", "on": "negative"},
+      {"id": "negx25", "kind": "icon", "points": [[32, 55]], "text": "", "style": "red", "on": "negative", "icon": "x", "size": 5},
+      {"id": "pl2", "kind": "line", "points": [[80.25, 73.6], [54.25, 73.6]], "text": "", "style": "gold", "colour": "peela", "on": "safar", "hand": true},
+      {"id": "plc2", "kind": "text", "points": [[90, 76.5]], "text": "30 + 20 = 50 m", "style": "gold", "colour": "peela", "on": "safar"}
+     ],
+     "unsketch": [{"id": "plc1", "how": "fade", "on": "safar"}],
+     "board": {"add": [], "lit": ""}, "sounds": [], "voices": []
+    },
+    {
+     "roman": "Par displacement plus, minus ya zero, kuch bhi ho sakta hai.",
+     "voice": "पर डिस्प्लेसमेंट प्लस, माइनस या ज़ीरो, कुछ भी हो सकता है।",
+     "pins": [], "arrows": [], "effects": [], "focus": [],
+     "zoom": {"x": 50, "y": 55, "scale": 1.0},
+     "moves": [], "grows": [], "fuses": [], "reacts": [], "cycles": [], "acts": [],
+     "step": 0, "count": {"x": 50, "y": 86, "groups": [], "then": []}, "teaches": [], "beyond": "", "part": "concept",
+     "real_time": "", "to_step": -1, "words": [],
+     "sketch": [
+      {"id": "dA", "kind": "arrow", "points": [[41.25, 59], [80.25, 59]], "text": "", "style": "gold", "colour": "narangi", "on": "plus", "hand": true},
+      {"id": "dAt", "kind": "text", "points": [[60.75, 55.5]], "text": "+30 m", "style": "gold", "colour": "narangi", "on": "plus"},
+      {"id": "dB", "kind": "arrow", "points": [[80.25, 63], [54.25, 63]], "text": "", "style": "gold", "colour": "narangi", "on": "minus", "hand": true},
+      {"id": "dBt", "kind": "text", "points": [[47.5, 63]], "text": "−20 m", "style": "gold", "colour": "narangi", "on": "minus"},
+      {"id": "dZ", "kind": "dot", "points": [[41.25, 50]], "text": "", "style": "gold", "colour": "narangi", "on": "zero"},
+      {"id": "dZt", "kind": "text", "points": [[54, 50]], "text": "laut kar wahin: 0 m", "style": "gold", "colour": "narangi", "on": "zero"}
+     ],
+     "unsketch": [{"id": "neg25", "how": "fade", "on": ""}, {"id": "negx25", "how": "fade", "on": ""}],
+     "board": {"add": [], "lit": ""}, "sounds": [], "voices": []
+    },
+    {
+     "roman": "Aksar path length ko hi distance kehte hain.",
+     "voice": "अक्सर पाथ लेंथ को ही डिस्टेंस कहते हैं।",
+     "pins": [], "arrows": [], "effects": [], "focus": [],
+     "zoom": {"x": 50, "y": 55, "scale": 1.0},
+     "moves": [], "grows": [], "fuses": [], "reacts": [], "cycles": [], "acts": [],
+     "step": 0, "count": {"x": 50, "y": 86, "groups": [], "then": []}, "teaches": [], "beyond": "", "part": "concept",
+     "real_time": "", "to_step": -1, "words": [],
+     "sketch": [
+      {"id": "plen27", "kind": "text", "points": [[60, 79.8]], "text": "path length = distance", "style": "gold", "colour": "peela", "on": "distance"}
+     ],
+     "unsketch": [{"id": "dB", "how": "fade", "on": ""}, {"id": "dBt", "how": "fade", "on": ""}, {"id": "dZ", "how": "fade", "on": ""}, {"id": "dZt", "how": "fade", "on": ""}],
+     "board": {"add": [], "lit": ""}, "sounds": [], "voices": []
+    },
+    {
+     "roman": "Par kahin-kahin bina sign wale displacement ko bhi distance keh dete hain, isliye hum saaf naam lenge: path length aur displacement.",
+     "voice": "पर कहीं-कहीं बिना साइन वाले डिस्प्लेसमेंट को भी डिस्टेंस कह देते हैं, इसलिए हम साफ़ नाम लेंगे: पाथ लेंथ और डिस्प्लेसमेंट।",
+     "pins": [], "arrows": [], "effects": [], "focus": [],
+     "zoom": {"x": 50, "y": 55, "scale": 1.0},
+     "moves": [], "grows": [], "fuses": [], "reacts": [], "cycles": [], "acts": [],
+     "step": 0, "count": {"x": 50, "y": 86, "groups": [], "then": []}, "teaches": [], "beyond": "", "part": "concept",
+     "real_time": "", "to_step": -1, "words": [],
+     "sketch": [
+      {"id": "dist28", "kind": "text", "points": [[60.75, 51.5]], "text": "30 m = distance?", "style": "gold", "colour": "white", "on": "sign"},
+      {"id": "plen28", "kind": "text", "points": [[60, 79.8]], "text": "path length", "style": "gold", "colour": "peela", "on": "path"},
+      {"id": "disp28", "kind": "text", "points": [[60.75, 51.5]], "text": "displacement", "style": "gold", "colour": "narangi", "on": "aur"}
+     ],
+     "unsketch": [{"id": "dist28", "how": "fade", "on": "saaf"}, {"id": "plen27", "how": "fade", "on": "saaf"}],
+     "board": {"add": [], "lit": ""}, "sounds": [], "voices": []
+    },
+    {
+     "roman": "Lambaai hum metre mein naapte hain aur samay second mein; yahi inki SI unit hai.",
+     "voice": "लंबाई हम मीटर में नापते हैं और समय सेकंड में; यही इनकी एस आई यूनिट है।",
+     "pins": [], "arrows": [], "effects": [], "focus": [],
+     "zoom": {"x": 50, "y": 50, "scale": 1.0},
+     "moves": [], "grows": [], "fuses": [], "reacts": [], "cycles": [],
+     "acts": [
+      {"part": "ghadi", "do": "glow", "toward": [], "turns": 0, "rider": "", "with_part": "", "follow": false}
+     ],
+     "step": 0, "count": {"x": 50, "y": 86, "groups": [], "then": []}, "teaches": [], "beyond": "", "part": "concept",
+     "real_time": "", "to_step": -1, "words": [],
+     "sketch": [
+      {"id": "naap29", "kind": "measure", "points": [[15.25, 77], [41.25, 77]], "text": "20 m", "style": "gold", "colour": "white", "on": "metre", "hand": true},
+      {"id": "m29", "kind": "text", "points": [[28.25, 80.5]], "text": "metre (m)", "style": "gold", "colour": "white", "on": "metre"},
+      {"id": "s29", "kind": "text", "points": [[13.2, 39]], "text": "second (s)", "style": "gold", "on": "second"},
+      {"id": "si29", "kind": "text", "points": [[45, 40]], "text": "SI unit: m aur s", "style": "gold", "on": "SI"}
+     ],
+     "unsketch": [{"id": "nl0", "how": "fade", "on": ""}, {"id": "nl20", "how": "fade", "on": ""}, {"id": "nl30", "how": "fade", "on": ""}, {"id": "nl50", "how": "fade", "on": ""}, {"id": "pl1", "how": "fade", "on": ""}, {"id": "pl2", "how": "fade", "on": ""}, {"id": "plc2", "how": "fade", "on": ""}, {"id": "dA", "how": "fade", "on": ""}, {"id": "dAt", "how": "fade", "on": ""}, {"id": "plen28", "how": "fade", "on": ""}, {"id": "disp28", "how": "fade", "on": ""}],
+     "board": {"add": [], "lit": ""}, "sounds": [], "voices": []
+    },
+    {
+     "roman": "Pichhli classes mein aapne speed ko doori ÷ samay ki tarah padha hai.",
+     "voice": "पिछली क्लासेज़ में आपने स्पीड को दूरी भाग समय की तरह पढ़ा है।",
+     "pins": [], "arrows": [], "effects": [], "focus": [],
+     "zoom": {"x": 50, "y": 50, "scale": 1.0},
+     "moves": [], "grows": [], "fuses": [], "reacts": [], "cycles": [],
+     "acts": [],
+     "step": 0, "count": {"x": 50, "y": 86, "groups": [], "then": []}, "teaches": [], "beyond": "", "part": "prerequisite",
+     "real_time": "", "to_step": -1, "words": [],
+     "sketch": [
+      {"id": "f30", "kind": "formula", "points": [[50, 15]], "text": "\\text{speed} = \\dfrac{\\text{doori}}{\\text{samay}}", "style": "gold", "on": "speed"},
+      {"id": "pl30", "kind": "line", "points": [[41.25, 72.4], [80.25, 72.4]], "text": "", "style": "gold", "colour": "peela", "on": "doori", "hand": true},
+      {"id": "doori30", "kind": "text", "points": [[60.75, 76.5]], "text": "doori", "style": "gold", "colour": "peela", "on": "doori"},
+      {"id": "samay30", "kind": "text", "points": [[13.2, 39]], "text": "samay", "style": "gold", "on": "samay"}
+     ],
+     "unsketch": [{"id": "naap29", "how": "fade", "on": ""}, {"id": "m29", "how": "fade", "on": ""}, {"id": "s29", "how": "fade", "on": ""}, {"id": "si29", "how": "fade", "on": ""}],
+     "board": {"add": [], "lit": ""}, "sounds": [], "voices": []
+    },
+    {
+     "roman": "Velocity mein hum doori ki jagah displacement lete hain, taaki tezi ke saath disha bhi pata chale.",
+     "voice": "वेलॉसिटी में हम दूरी की जगह डिस्प्लेसमेंट लेते हैं, ताकि तेज़ी के साथ दिशा भी पता चले।",
+     "pins": [], "arrows": [], "effects": [], "focus": [],
+     "zoom": {"x": 50, "y": 50, "scale": 1.0},
+     "moves": [], "grows": [], "fuses": [], "reacts": [], "cycles": [], "acts": [],
+     "step": 0, "count": {"x": 50, "y": 86, "groups": [], "then": []}, "teaches": [], "beyond": "", "part": "concept",
+     "real_time": "", "to_step": -1, "words": [],
+     "sketch": [
+      {"id": "dv31", "kind": "arrow", "points": [[41.25, 72.4], [80.25, 72.4]], "text": "", "style": "gold", "colour": "narangi", "on": "displacement", "hand": true},
+      {"id": "disp31", "kind": "text", "points": [[60.75, 76.5]], "text": "displacement", "style": "gold", "colour": "narangi", "on": "displacement"},
+      {"id": "f31", "kind": "formula", "points": [[50, 15]], "text": "\\text{velocity} = \\dfrac{\\text{displacement}}{\\text{samay}}", "style": "gold", "on": "displacement"},
+      {"id": "disha31", "kind": "text", "points": [[87, 72.4]], "text": "disha", "style": "gold", "colour": "narangi", "on": "disha"}
+     ],
+     "unsketch": [{"id": "f30", "how": "fade", "on": "displacement"}, {"id": "pl30", "how": "fade", "on": "displacement"}, {"id": "doori30", "how": "fade", "on": "displacement"}],
+     "board": {"add": [], "lit": ""}, "sounds": [], "voices": []
+    },
+    {
+     "roman": "Toh displacement ko lage hue samay se bhaag do, yaani Δx/Δt; isi ko average velocity kehte hain.",
+     "voice": "तो डिस्प्लेसमेंट को लगे हुए समय से भाग दो, यानी डेल्टा एक्स बटा डेल्टा टी; इसी को एवरेज वेलॉसिटी कहते हैं।",
+     "pins": [], "arrows": [], "effects": [], "focus": [],
+     "zoom": {"x": 50, "y": 50, "scale": 1.0},
+     "moves": [], "grows": [], "fuses": [], "reacts": [], "cycles": [], "acts": [],
+     "step": 0, "count": {"x": 50, "y": 86, "groups": [], "then": []}, "teaches": [], "beyond": "", "part": "concept",
+     "real_time": "", "to_step": -1,
+     "words": [
+      {"text": "AVERAGE VELOCITY", "do": "show", "on": "average", "x": 50, "y": 32, "parts": [], "to": [], "colour": ""}
+     ],
+     "sketch": [
+      {"id": "dx32", "kind": "text", "points": [[60.75, 68.5]], "text": "Δx", "style": "gold", "colour": "narangi", "on": "displacement"},
+      {"id": "dt32", "kind": "text", "points": [[13.2, 39]], "text": "Δt", "style": "gold", "colour": "hara", "on": "samay"},
+      {"id": "f32", "kind": "formula", "points": [[50, 15]], "text": "\\dfrac{\\Delta x}{\\Delta t}", "style": "gold", "on": "bhaag"}
+     ],
+     "unsketch": [{"id": "f31", "how": "fade", "on": ""}, {"id": "disha31", "how": "fade", "on": ""}, {"id": "samay30", "how": "fade", "on": ""}, {"id": "disp31", "how": "fade", "on": ""}],
+     "board": {"add": [], "lit": ""}, "sounds": [], "voices": []
+    },
+    {
+     "roman": "Iski SI unit metre per second hai, aur ise m s⁻¹ likhte hain; s⁻¹ ka matlab hi 'per second' hai.",
+     "voice": "इसकी एस आई यूनिट मीटर पर सेकंड है, और इसे एम एस की पावर माइनस वन लिखते हैं; एस की पावर माइनस वन का मतलब ही 'पर सेकंड' है।",
+     "pins": [], "arrows": [], "effects": [], "focus": [],
+     "zoom": {"x": 50, "y": 50, "scale": 1.0},
+     "moves": [], "grows": [], "fuses": [], "reacts": [], "cycles": [], "acts": [],
+     "step": 0, "count": {"x": 50, "y": 86, "groups": [], "then": []}, "teaches": [], "beyond": "", "part": "concept",
+     "real_time": "", "to_step": -1,
+     "words": [
+      {"text": "AVERAGE VELOCITY", "do": "gone", "on": "", "x": 50, "y": 32, "parts": [], "to": [], "colour": ""}
+     ],
+     "sketch": [
+      {"id": "f33", "kind": "formula", "points": [[80, 15]], "text": "\\text{m}\\,\\text{s}^{-1}", "style": "gold", "on": "metre"},
+      {"id": "ps33", "kind": "text", "points": [[80, 25]], "text": "s⁻¹ = per second", "style": "gold", "on": "matlab"}
+     ],
+     "unsketch": [],
+     "board": {"add": [], "lit": ""}, "sounds": [], "voices": []
+    }
+   ],
+   "frame": {"things": [[13.9, 45.3, 16.6, 71.4], [7.0, 12.8, 18.8, 34.2], [21.1, 67.6, 26.6, 71.9], [6.9, 12.4, 19.5, 34.8]], "subject": [7.0, 12.8, 18.8, 71.4]}
+  },
+  {
+   "id": "S8",
+   "title": "Manch: Do shehron ke beech 200 km ki seedhi highway, 4 ghante",
+   "key": "Ab ek safar socho: do shehar seedhi highway par 200 km door hain, aur gaadi ko 4 ghante lage.",
+   "covers": [0],
+   "place": "Manch: Do shehron ke beech 200 km ki seedhi highway, 4 ghante",
+   "aside": true,
+   "analogy": false,
+   "visual": {
+    "type": "manch",
+    "manch": {
+     "gati": "keph102_2_2",
+     "jagah": "sadak",
+     "plate": "plate-sadak",
+     "from": 0,
+     "movers": [
+      {"id": "highway", "cheez": "highway", "lane": "near", "engine": "car-red", "length_m": 3.8, "engine_m": 3.8, "naam": "highway gaadi", "colour": "#c62828"}
+     ],
+     "fixtures": [],
+     "cams": [
+      {"line": 0, "mode": "ground", "w": 30.4, "movers": ["highway"]},
+      {"line": 1, "mode": "ground", "w": 30.4, "movers": ["highway"]},
+      {"line": 2, "mode": "ground", "w": 30.4, "movers": ["highway"]},
+      {"line": 3, "mode": "ground", "w": 30.4, "movers": ["highway"]},
+      {"line": 4, "mode": "ground", "w": 30.4, "movers": ["highway"]},
+      {"line": 5, "mode": "ground", "w": 30.4, "movers": ["highway"]}
+     ],
+     "views": [{"line": 0, "text": "Zameen se", "colour": "#2e7d32"}],
+     "cards": [
+      {"line": 0, "text": "Shehar A se Shehar B: 200 km · 4 ghante", "x": 0.4, "y": 0.24, "until": 1},
+      {"line": 1, "text": "Average velocity 200 km ÷ 4 h = 50 km per ghanta = 125/9 m s⁻¹", "x": 0.4, "y": 0.24, "until": 3},
+      {"line": 3, "text": "Signal: 0 · Highway: 80 · Bheed: 30 (km per ghanta)", "x": 0.4, "y": 0.24, "until": 5},
+      {"line": 5, "text": "Speed gun: us pal ki tezi, safar ka average nahi", "x": 0.4, "y": 0.24}
+     ],
+     "marks": {
+      "number_line": {"y": 0.78, "zero": 0, "step": 5, "label": "0"},
+      "clock": true,
+      "graph": {
+       "title": "x–t graph (gati model se)",
+       "big": [],
+       "vt": [],
+       "marks": [
+        {"line": 0, "kind": "span", "mover": "highway", "t1": 0.0, "t2": 14400.0},
+        {"line": 0, "kind": "point", "mover": "highway", "t": 14400.0},
+        {"line": 1, "kind": "secant", "mover": "highway", "t1": 0.0, "t2": 14400.0}
+       ]
+      }
+     },
+     "anchors": [
+      {"line": 0, "t": 0.0},
+      {"line": 1, "t": 1000.0},
+      {"line": 2, "t": 2000.0},
+      {"line": 3, "t": 4130.0},
+      {"line": 4, "t": 7000.0},
+      {"line": 5, "t": 10000.0}
+     ],
+     "anchor": {"line": 0, "t": 0.0},
+     "numbers_from": 0,
+     "unit": "km/h"
+    }
+   },
+   "enter": "",
+   "mood": "",
+   "sentences": [
+    {"roman": "Ab ek safar socho: do shehar seedhi highway par 200 km door hain, aur gaadi ko 4 ghante lage.", "voice": "अब एक सफ़र सोचो: दो शहर सीधी हाईवे पर दो सौ किलोमीटर दूर हैं, और गाड़ी को चार घंटे लगे।", "zoom": {"x": 50, "y": 50, "scale": 1.0}, "teaches": [], "beyond": "", "part": "concept", "real_time": "", "board": {"add": [], "lit": ""}, "sounds": [], "voices": [], "stage_texts": ["Zameen se", "highway gaadi: 0 km/h", "Shehar A se Shehar B: 200 km · 4 ghante"]},
+    {"roman": "Toh average velocity nikli 200 km ÷ 4 h = 50 km/h.", "voice": "तो एवरेज वेलॉसिटी निकली दो सौ किलोमीटर भाग चार घंटे, बराबर पचास किलोमीटर प्रति घंटा।", "zoom": {"x": 50, "y": 50, "scale": 1.0}, "teaches": [], "beyond": "", "part": "concept", "real_time": "", "board": {"add": [], "lit": ""}, "sounds": [], "voices": [], "stage_texts": ["Zameen se", "highway gaadi", "Average velocity 200 km ÷ 4 h = 50 km per ghanta = 125/9 m s⁻¹"]},
+    {"roman": "Par kya gaadi ke speedometer ki sui poore raaste 50 par hi tiki rahi?", "voice": "पर क्या गाड़ी के स्पीडोमीटर की सुई पूरे रास्ते पचास पर ही टिकी रही?", "zoom": {"x": 50, "y": 50, "scale": 1.0}, "teaches": [], "beyond": "", "part": "concept", "real_time": "", "board": {"add": [], "lit": ""}, "sounds": [], "voices": [], "stage_texts": ["Zameen se", "highway gaadi: 30 km/h", "Average velocity 200 km ÷ 4 h = 50 km per ghanta = 125/9 m s⁻¹"]},
+    {"roman": "Nahi, sui poore raaste 50 par nahi tiki: signal par woh 0 par thi, highway par 80, aur bheed mein 30.", "voice": "नहीं, सुई पूरे रास्ते पचास पर नहीं टिकी: सिग्नल पर वह ज़ीरो पर थी, हाईवे पर अस्सी, और भीड़ में तीस।", "zoom": {"x": 50, "y": 50, "scale": 1.0}, "teaches": [], "beyond": "", "part": "concept", "real_time": "", "board": {"add": [], "lit": ""}, "sounds": [], "voices": [], "stage_texts": ["Zameen se", "highway gaadi: 0 km/h", "Signal: 0 · Highway: 80 · Bheed: 30 (km per ghanta)"]},
+    {"roman": "Average velocity poore interval ka ek hi number deti hai; beech ke palon mein kya hua, woh hamein nahi dikhta.", "voice": "एवरेज वेलॉसिटी पूरे इंटरवल का एक ही नंबर देती है; बीच के पलों में क्या हुआ, वह हमें नहीं दिखता।", "zoom": {"x": 50, "y": 50, "scale": 1.0}, "teaches": [], "beyond": "", "part": "concept", "real_time": "", "board": {"add": [], "lit": ""}, "sounds": [], "voices": [], "stage_texts": ["Zameen se", "highway gaadi: 80 km/h", "Signal: 0 · Highway: 80 · Bheed: 30 (km per ghanta)"]},
+    {"roman": "Police ki speed gun bhi safar ka average nahi poochti; woh us pal ki tezi naapti hai, jab gaadi uske saamne thi.", "voice": "पुलिस की स्पीड गन भी सफ़र का एवरेज नहीं पूछती; वह उस पल की तेज़ी नापती है, जब गाड़ी उसके सामने थी।", "zoom": {"x": 50, "y": 50, "scale": 1.0}, "teaches": [], "beyond": "", "part": "use", "real_time": "", "board": {"add": [], "lit": ""}, "sounds": [], "voices": [], "stage_texts": ["Zameen se", "highway gaadi", "Speed gun: us pal ki tezi, safar ka average nahi"]}
+   ],
+   "dive": {"x": -1, "y": -1}
+  },
+  {
+   "id": "S9",
+   "title": "Seedhi sadak",
+   "key": "Ab ek pal t ki baat karo: us pal cheez kitni tezi se, kis disha mein chal rahi hai.",
+   "covers": [0],
+   "place": "Seedhi sadak",
+   "aside": true,
+   "analogy": false,
+   "visual": {
+    "type": "photo",
+    "image_prompt": "16:9 wide real photograph, natural colours, documentary quality, everything sharp, soft morning daylight from the left. A long straight two-lane road crossing flat farmland in North India, seen exactly from the side from far away (about 120 metres) across a field, from a slightly raised viewpoint, so that a long stretch of road shows, about 80 metres from the left edge to the right edge, and everything on the road looks SMALL. The grey asphalt road runs perfectly straight and level from the left edge to the right edge, with a thin white line along its middle; its far edge at about y 64 and its near edge at about y 69 (percent of the height from the top). In front of the road, even green wheat fields fill the bottom (y 70 to 100), plain, with nothing standing in them. Beyond the road, low flat fields and only a few small distant trees along the horizon (their tops below y 58). A wide clear pale blue sky above. ONE grey concrete electric pole stands upright on the far roadside, its foot at x 14 y 63.5; it is about 9 metres tall, so in this far view it is only about 20 percent of the picture's height (its short crossbar with three white insulators at about y 43); two thin wires run from the crossbar out of the left edge of the picture. No other pole, post, sign, tree, wall or object anywhere along the road. ONE SMALL red hatchback car on the road, seen exactly from the side, perfectly level, facing right, whole, its two visible wheels round: a car is only about 4 metres long, so in this far view it is TINY, only about one twentieth of the picture's width (its body from x 20 to x 25) and less than half as long as the pole is tall; its wheels on the road at y 67.5, its roof at about y 64. The car must look small and far away, like the pole, never large or close. A clear strip of road between the pole and the car's rear; nothing in front of the car and nothing behind it but road and field; the road from the car to the right edge is empty. In the empty sky at the upper left, a large classic silver mechanical stopwatch with a small winding crown on top, seen exactly face-on, floating like a clean object placed on the photograph, whole, in the same soft light: its dial a perfect circle, centre at x 13 y 20, about 11 percent of the picture's width across (x 7.5 to 18.5, y 10 to 30), a plain white face inside a thin silver rim, a thin ring of small evenly spaced black tick marks round its edge and no numbers, and one long thin green hand from the centre pointing straight up to the top tick. Places along the road, measured from the pole (0 m at the pole's foot, x 14): 20 m at x 39, 30 m at x 51, 50 m at x 76, and the road ahead beyond it up to x 90; all plain open road. Clear places kept plain and empty for marks added later (nothing at all is drawn in them): the sky at the top centre (x 34 to 66, y 5 to 24); the sky just right of the stopwatch (x 21 to 31, y 8 to 28); the sky at the upper right (x 70 to 92, y 6 to 30); the band of sky and low fields just above the road (x 16 to 90, y 52 to 62); the road in front of the car (x 26 to 40); the strip of green field just below the road (x 4 to 96, y 70 to 80). Nothing important below y 82. No people, no animals, no other vehicles. No text, no letters, no numbers, no logos, no signs anywhere, no captions, no watermark.",
+    "svg": "",
+    "library": "",
+    "same_as": "S1",
+    "turn": 0,
+    "steps": [],
+    "parts": []
+   },
+   "dive": {"x": -1, "y": -1},
+   "enter": "",
+   "mood": "",
+   "sentences": [
+    {
+     "roman": "Ab ek pal t ki baat karo: us pal cheez kitni tezi se, kis disha mein chal rahi hai.",
+     "voice": "अब एक पल टी की बात करो: उस पल चीज़ कितनी तेज़ी से, किस दिशा में चल रही है।",
+     "pins": [], "arrows": [], "effects": [], "focus": [],
+     "zoom": {"x": 35, "y": 55, "scale": 1.1},
+     "moves": [], "grows": [], "fuses": [], "reacts": [], "cycles": [], "acts": [],
+     "step": 0, "count": {"x": 50, "y": 86, "groups": [], "then": []}, "teaches": [], "beyond": "", "part": "concept",
+     "real_time": "", "to_step": -1, "words": [],
+     "sketch": [
+      {"id": "palt40", "kind": "text", "points": [[13.2, 39]], "text": "pal t", "style": "gold", "on": "pal"},
+      {"id": "vt40", "kind": "arrow", "points": [[27, 69.8], [38, 69.8]], "text": "", "style": "gold", "colour": "cyan", "on": "tezi", "hand": true},
+      {"id": "tezi40", "kind": "text", "points": [[32, 64.5]], "text": "kitni tezi", "style": "gold", "colour": "cyan", "on": "tezi"},
+      {"id": "disha40", "kind": "text", "points": [[45, 69.8]], "text": "kis disha", "style": "gold", "colour": "cyan", "on": "disha"}
+     ],
+     "unsketch": [], "board": {"add": [], "lit": ""}, "sounds": [], "voices": []
+    },
+    {
+     "roman": "Is velocity ko instantaneous velocity kehte hain; instant yaani pal.",
+     "voice": "इस वेलॉसिटी को इंस्टेंटेनियस वेलॉसिटी कहते हैं; इंस्टेंट यानी पल।",
+     "pins": [], "arrows": [], "effects": [], "focus": [],
+     "zoom": {"x": 35, "y": 55, "scale": 1.1},
+     "moves": [], "grows": [], "fuses": [], "reacts": [], "cycles": [], "acts": [],
+     "step": 0, "count": {"x": 50, "y": 86, "groups": [], "then": []}, "teaches": [], "beyond": "", "part": "concept",
+     "real_time": "", "to_step": -1,
+     "words": [
+      {"text": "INSTANTANEOUS VELOCITY", "do": "show", "on": "instantaneous", "x": 50, "y": 36, "parts": [], "to": [], "colour": "cyan"}
+     ],
+     "sketch": [
+      {"id": "inst41", "kind": "text", "points": [[13.2, 39]], "text": "instant = pal", "style": "gold", "on": "yaani"}
+     ],
+     "unsketch": [{"id": "palt40", "how": "fade", "on": "yaani"}],
+     "board": {"add": [], "lit": ""}, "sounds": [], "voices": []
+    },
+    {
+     "roman": "Ise chhote mein sirf velocity kehte hain aur v likhte hain; aage hum 'velocity' kahein, toh matlab yahi ek pal wali velocity.",
+     "voice": "इसे छोटे में सिर्फ़ वेलॉसिटी कहते हैं और वी लिखते हैं; आगे हम 'वेलॉसिटी' कहें, तो मतलब यही एक पल वाली वेलॉसिटी।",
+     "pins": [], "arrows": [], "effects": [], "focus": [],
+     "zoom": {"x": 35, "y": 55, "scale": 1.1},
+     "moves": [], "grows": [], "fuses": [], "reacts": [], "cycles": [], "acts": [],
+     "step": 0, "count": {"x": 50, "y": 86, "groups": [], "then": []}, "teaches": [], "beyond": "", "part": "concept",
+     "real_time": "", "to_step": -1,
+     "words": [
+      {"text": "INSTANTANEOUS VELOCITY", "do": "gone", "on": "", "x": 50, "y": 36, "parts": [], "to": [], "colour": ""}
+     ],
+     "sketch": [
+      {"id": "vel42", "kind": "text", "points": [[32, 59.5]], "text": "velocity", "style": "gold", "colour": "cyan", "on": "velocity"},
+      {"id": "v42", "kind": "text", "points": [[39.5, 64.5]], "text": "v", "style": "gold", "colour": "cyan", "on": "likhte"}
+     ],
+     "unsketch": [],
+     "board": {"add": [], "lit": ""}, "sounds": [], "voices": []
+    },
+    {
+     "roman": "Par wahi paheli phir saamne hai: ek pal mein Δt zero hai, toh yeh v nikle kaise?",
+     "voice": "पर वही पहेली फिर सामने है: एक पल में डेल्टा टी ज़ीरो है, तो यह वी निकले कैसे?",
+     "pins": [], "arrows": [], "effects": [], "focus": [],
+     "zoom": {"x": 45, "y": 45, "scale": 1.0},
+     "moves": [], "grows": [], "fuses": [], "reacts": [], "cycles": [], "acts": [],
+     "step": 0, "count": {"x": 50, "y": 86, "groups": [], "then": []}, "teaches": [], "beyond": "", "part": "hook",
+     "real_time": "", "to_step": -1, "words": [],
+     "sketch": [
+      {"id": "dt43", "kind": "text", "points": [[25, 24]], "text": "Δt = 0", "style": "gold", "colour": "hara", "on": "zero"},
+      {"id": "f43", "kind": "formula", "points": [[55, 17]], "text": "v = \\dfrac{\\Delta x}{\\Delta t} = \\dfrac{0}{0}\\;?", "style": "gold", "on": "zero"},
+      {"id": "r43", "kind": "ring", "points": [[39.5, 64.5], [42.5, 64.5]], "text": "", "style": "gold", "on": "nikle", "hand": true}
+     ],
+     "unsketch": [{"id": "inst41", "how": "fade", "on": ""}, {"id": "vel42", "how": "fade", "on": ""}],
+     "board": {"add": [], "lit": ""}, "sounds": [], "voices": []
+    }
+   ],
+   "frame": {"things": [[13.9, 45.3, 16.6, 71.4], [7.0, 12.8, 18.8, 34.2], [21.1, 67.6, 26.6, 71.9], [6.9, 12.4, 19.5, 34.8]], "subject": [7.0, 12.8, 18.8, 71.4]}
+  }
+ ],
+ "cheezein": {
+  "roz.gaadi": {"names": ["Gaadi"], "lines": [1, 5, 6, 7, 8, 9, 13, 14, 15, 16, 17, 20, 22, 23, 25, 26, 34, 36, 39, 40, 42, 43]},
+  "roz.ghadi": {"names": ["Ghadi"], "lines": [1, 5, 6, 7, 8, 19, 29, 30, 32, 33, 34, 35, 40, 41, 43]},
+  "sharir.sota-bachcha": {"names": ["Sota bachcha"], "lines": [2]},
+  "sharir.hawa": {"names": ["Hawa"], "lines": [2]},
+  "abstract.dharti": {"names": ["Dharti"], "lines": [2]},
+  "roz.train": {"names": ["Train"], "lines": [3, 4]},
+  "abstract.naap-patti": {"names": ["Naap patti"], "lines": [4, 13, 14, 29, 33]},
+  "abstract.x-axis": {"names": ["x-axis"], "lines": [6, 11, 12, 13, 14, 15, 16]},
+  "abstract.displacement-teer": {"names": ["Displacement teer"], "lines": [9, 17, 18, 20, 21, 24, 26, 28, 31, 32]},
+  "abstract.velocity-teer": {"names": ["Velocity teer"], "lines": [9, 40, 41, 42]},
+  "roz.seedhi-sadak": {"names": ["Seedhi sadak"], "lines": [10, 12]},
+  "roz.bijli-ka-khamba": {"names": ["Bijli ka khamba"], "lines": [10, 11, 12, 15, 21]},
+  "abstract.sutra": {"names": ["Sutra"], "lines": [17, 19, 30, 31, 32, 33, 35, 43]},
+  "abstract.δ": {"names": ["Δ"], "lines": [18]},
+  "abstract.δt-patti": {"names": ["Δt patti"], "lines": [19]},
+  "abstract.path-length-lakeer": {"names": ["Path length lakeer"], "lines": [22, 23, 24, 25, 27, 28, 30, 31]},
+  "abstract.do-shehar": {"names": ["Do shehar"], "lines": [34]},
+  "abstract.highway": {"names": ["Highway"], "lines": [34, 35, 38]},
+  "roz.speedometer": {"names": ["Speedometer"], "lines": [36, 37, 38]},
+  "roz.traffic-signal": {"names": ["Traffic signal"], "lines": [37]},
+  "roz.gaadiyon-ki-bheed": {"names": ["Gaadiyon ki bheed"], "lines": [37]},
+  "roz.police-wala": {"names": ["Police wala"], "lines": [39]},
+  "roz.speed-gun": {"names": ["Speed gun"], "lines": [39]}
+ }
+}

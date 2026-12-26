@@ -1,0 +1,74 @@
+{
+ "gaps": [
+  "line 4: naapna, but the map gives no two levels to measure between",
+  "line 25: bharna-khaali, but nothing of the kit fills and no water rises",
+  "line 29: naapna, but the map gives no two levels to measure between",
+  "line 31: screen words 'speed': no table says how to show them"
+ ],
+ "shots": 9,
+ "lines": 43,
+ "jagah": [
+  "L27: the name 'distance' keeps off the picture's parts ([75.0, 76.0] -> [74.0, 76.7])",
+  "L28: the name 'distance' keeps off the picture's parts ([75.0, 76.0] -> [74.0, 76.7])",
+  "L28: the name 'path length' keeps off the picture's parts ([62.0, 76.0] -> [66.0, 76.7])"
+ ],
+ "manch": [
+  "S5",
+  "S6",
+  "S8"
+ ],
+ "raftaar": {
+  "drishya_second": 31.8,
+  "sabse_lamba": 92.4
+ },
+ "missing_voices": 0,
+ "checks": {
+  "problems": [
+   "S7 sentence 9: 5 pins; at most 3 per sentence",
+   "S7: 12 different pins on one picture; at most 8",
+   "S2 sentence 1: part 'Sota bachcha' pushs here but the line does not name it (dikhaya = bola)",
+   "S7 sentence 1: the chhaya asks this line to show a thing that fills (kriya bharna-khaali), but nothing on the screen moves or changes; show it (a move, a part's act, an effect, a step)",
+   "S1 sentence 1: the line asks a question; in voice end the question with ? and start its answer as a new sentence (the voice pauses there)",
+   "S5 sentence 14: the sentence counts (30 + 20 =); show the count with beads (count) while it is said"
+  ],
+  "pictures": [
+   "shot S5: no picture in pictures.json",
+   "shot S6: no picture in pictures.json",
+   "shot S8: no picture in pictures.json"
+  ]
+ },
+ "fixes": [
+  "line 8 raasta: '+20 m → aage → +20 m' -> ''",
+  "line 8 dekhna: 'tasveer ek pal par jam jaaye: ghadi ki sui ruki, gaadi aage khisakne ki koshish kare aur wahin laut aaye; sawaal chaal se, card nahi' -> 'chalti gaadi ek pal par jam jaaye: ghadi ki sui ek tik par ruki, gaadi jahan hai wahin bilkul na khiske, pahiye bhi ruke; us jame pal mein na samay beeta (Δt = 0), na jagah badli (Δx = 0); sawaal chaal se, card nahi'",
+  "line 31 badlaav: 'doori ÷ samay ab displacement ÷ samay' -> 'speed = doori ÷ samay ab velocity = displacement ÷ samay'",
+  "line 31 dekhna: \"sutra mein peeli 'doori' hat kar narangi teer 'displacement' baithe; teer ka sir chamke: disha bhi\" -> \"sutra mein 'speed' ki jagah 'velocity' aaye aur peeli 'doori' hat kar narangi teer 'displacement' baithe: velocity = displacement ÷ samay; teer ka sir chamke: disha bhi\"",
+  "line 43 dekhna: 'gaadi ek pal par thami; ghadi par Δt = 0; sutra Δx/Δt mein upar 0, neeche 0; v ki khaali jagah chamke; sawaal chaal se' -> 'tasveer ek pal par jam jaaye: gaadi chal rahi hai, bas us ek pal ki tasveer hai, isliye uska cyan v teer usi par bana rahe; ghadi par Δt = 0; sutra Δx/Δt mein upar 0, neeche 0; v ki khaali jagah chamke; sawaal chaal se'"
+ ],
+ "sawaal": {
+  "asked": 57,
+  "passed": 37,
+  "failed": [
+   "L6: 'kitni tezi' is on the screen — 'kitni tezi' not shown",
+   "L11: 'lage; bade shabd' is on the screen — 'lage; bade shabd' not shown",
+   "L12: 'X-AXIS' is on the screen — 'X-AXIS' not shown",
+   "L12: 'positive' is on the screen — 'positive' not shown",
+   "L12: 'negative' is on the screen — 'negative' not shown",
+   "L16: '30 m badli' is on the screen — '30 m badli' not shown",
+   "L17: 'Δx = +30 m' is on the screen — 'Δx = +30 m' not shown",
+   "L17: 'DISPLACEMENT' is on the screen — 'DISPLACEMENT' not shown",
+   "L18: 'delta' is on the screen — 'delta' not shown",
+   "L18: 'kitna badla' is on the screen — 'kitna badla' not shown",
+   "L19: 'TIME INTERVAL' is on the screen — 'TIME INTERVAL' not shown",
+   "L29: '(metre), ghadi par' is on the screen — '(metre), ghadi par' not shown",
+   "L29: '(second); dono ke saath' is on the screen — '(second); dono ke saath' not shown",
+   "L31: 'speed' is on the screen — 'speed' not shown",
+   "L33: 'naap patti se aur' is on the screen — 'naap patti se aur' not shown",
+   "L33: 'ghadi se ud kar' is on the screen — 'ghadi se ud kar' not shown",
+   "L33: 'bane;' is on the screen — 'bane;' not shown",
+   "L33: 'ke neeche' is on the screen — 'ke neeche' not shown",
+   "L35: '50 km/h' is on the screen — '50 km/h' not shown",
+   "L38: '50 km/h' is on the screen — '50 km/h' not shown"
+  ],
+  "unchecked": 59
+ }
+}
