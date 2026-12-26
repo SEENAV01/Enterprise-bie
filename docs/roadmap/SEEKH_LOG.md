@@ -8264,3 +8264,34 @@ verdict on the page "Amino acid ka hissa".
   no thing. Outside the moving part no pixel changes, but for the carrier's membrane, which shifts and is squeezed.
 - **Verdict (Navin, 00:51) and choice (his to Claude):** NIYAM PH-8. Its idea, a picture opened by moving its two walls in a
   shader, is written again in BIE (`khulna`) with BIE's own pictures; Astra's artwork is not used.
+
+## 27 December 2026, 04:50: job ph20-a's faults fixed in code (PR #599), and three more cards
+
+**What each fault became in BIE** (each with a test):
+
+| Fault in 2.2b (job ph20-a) | Now in code |
+| --- | --- |
+| Lines 2 to 13: a small car on a wide road, a small graph, nothing changing (7 of the 11 problems) | `manch.closing`: a line that brings two moments together closes the chord, Δt, Δx and Δx/Δt worked out from the model at every frame; `graph_big`: the graph is the picture on those lines; `replayed`: only the told stretch plays again; the two clicks stand on the road |
+| The painted 2-second bar stood under "Δt = 0" | `chhupao` in the form hides a painted part a card stands for; `painted_still` asks for it |
+| The name card "Purani soch" on a line that says "sochte" | `says_name`: the whole word, or the noun as a line bends it |
+| Each number of the scale written twice | a scale card that writes its own numbers stops code's row |
+| A bar still on its way when the next line came | `in_the_line`; a mark waits for the thing under it (`after_the_change`) |
+| "Δt = 0 s" for 0.00003 s | a small number is never written as zero |
+| film_check: "nothing new" on a line where a card changes | a card's change counts as new |
+| The look: low contrast on a word of the picture that was fading out | words in the first 0.7 s of a new picture are not judged |
+
+**Measured, with its limit.** Claude's local replay of the same form, pictures and maps on the new code, without AI, voice
+or part cutting: 11 problems at the first look are 4, the manch's 7 are 0 or 1, the look's measure of movement unchanged.
+The film is the one the faults were found on. The test that counts is job ph21-b: 2.2e, never used for the cards. Its bar
+is written in the job before the run.
+
+**Demand decided the next card.** 2.2e's plan stands in a table on 26 of its 40 lines, and there was no table card. The
+earlier film of it (job ph19e) kept 138 problems after its review, most of them numbers printed over each other.
+`naap.talika` fills row by row as the voice says the numbers, and each row of a limit table is worked out again from the
+heading's motion: a wrong number is named before the film is built.
+
+**A picture opened by code, from a dark ground.** The first try stretched the carrier's arms into streaks. Moving each arm
+as one body, with the ground beyond it taking up the difference and the membrane's rows held, closed it without a mark;
+a browser test finds not one changed pixel in the membrane beside it. The beaker's liquid is laid on the photo by
+multiplying, so the glass's own light stays on it: it does not look flat.
+
