@@ -1,0 +1,44 @@
+{
+ "made": {
+  "sadak": [
+   "sadak.png"
+  ],
+  "zeno-chowk": [
+   "zeno-chowk-1.png",
+   "zeno-chowk-2.png",
+   "zeno-chowk-3.png",
+   "zeno-chowk-4.png"
+  ],
+  "zeno-teer": [
+   "zeno-teer.png"
+  ],
+  "newton-leibniz": [
+   "newton-leibniz.png"
+  ],
+  "limit-patti": [
+   "limit-patti.png"
+  ],
+  "plate-sadak": [
+   "plate-sadak.png"
+  ],
+  "car-red": [
+   "car-red.png"
+  ]
+ },
+ "failed": [],
+ "pairs": {
+  "zeno-chowk-1|zeno-chowk-2": {
+   "jump": 3.2,
+   "face": 9.0
+  },
+  "zeno-chowk-2|zeno-chowk-3": {
+   "jump": 4.0,
+   "face": 8.6
+  },
+  "zeno-chowk-3|zeno-chowk-4": {
+   "jump": 3.24,
+   "face": 5.3
+  }
+ },
+ "room": {}
+}
