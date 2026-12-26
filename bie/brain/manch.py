@@ -326,6 +326,28 @@ def lay_tracks(plate, lanes: int = 2, scale: float = 0.85) -> tuple:
     return im, lines, {"tracks_found": len(found), "laid_far": laid}
 
 
+def spread_tracks(plate, lines: dict, need: float) -> tuple:
+    """The far track moved up until the two lanes' wheel lines are ``need`` apart (fractions of the plate's height): the
+    rows above a cut just below the far rails go up (the sky's top rows leave the frame) and the ground between the two
+    tracks is stretched to fill. Job ph16 (2.1d): the far track lay 2-3 % above the near one, so wherever the two trains
+    overlapped the far one hid wholly behind the near one, and the learner never saw the train the lines were about."""
+    from PIL import Image
+    im = (Image.open(plate) if not hasattr(plate, "convert") else plate).convert("RGB")
+    gap = float(lines.get("near", 0)) - float(lines.get("far", 0))
+    if "far" not in lines or gap <= 0 or gap >= need:
+        return im, dict(lines)
+    w, h = im.size
+    shift = int(round((need - gap) * h))
+    cut = int(round((float(lines["far"]) + 0.25 * gap) * h))             # just below the far rails
+    low = int(round((float(lines["near"]) - 0.35 * gap) * h))            # just above the near rails
+    if cut - shift < 1 or low <= cut:
+        return im, dict(lines)
+    out = im.copy()
+    out.paste(im.crop((0, shift, w, cut)), (0, 0))                       # sky, field and far track up by ``shift``
+    out.paste(im.crop((0, cut, w, low)).resize((w, low - cut + shift), Image.LANCZOS), (0, cut - shift))
+    return out, {**lines, "far": round(float(lines["far"]) - shift / h, 4)}
+
+
 def add_track(plate, band: tuple, to_top: float, scale: float = 0.86, feather: float = 0.02):
     """A second track behind the first, made from the plate's own track (Codex drew one track where two were asked, 25
     December 2026): the band of rows ``band`` (top, bottom fractions: rails and ballast) copied, made ``scale`` as large
@@ -439,10 +461,10 @@ def stage(scene: dict, pictures: dict, model: dict | None = None) -> dict:
         lines, laid = road_lanes(plate, lanes), {"road": True}
     else:
         plate, lines, laid = lay_tracks(Image.open(pictures[scene["plate"]]), lanes)
-    out = []
+    out, tall = [], {}
     for n, m in enumerate(movers):
         engine = cut(Image.open(pictures[m["engine"]]))
-        length = float(gati.lambai(model, m["cheez"])) or float(m.get("length_m") or 4)
+        length = float(gati.lambai(model, m["cheez"])) or float(m.get("train_m") or m.get("length_m") or 4)
         if m.get("coach"):
             strip = train(engine, cut(Image.open(pictures[m["coach"]])), length, PX_PER_M,
                           float(m.get("engine_m") or 20), float(m.get("coach_m") or 23))
@@ -450,11 +472,20 @@ def stage(scene: dict, pictures: dict, model: dict | None = None) -> dict:
         else:                                       # one picture is the whole mover: a car, a ball, a runner, kept
             # at least 256 pixels across (a 4 m car seen 30 m wide is drawn 160 pixels long; a 7 cm ball larger than life)
             strip, metres = to_length(engine, length, max(PX_PER_M, 256.0 / max(length, 1e-3))), length
+        tall[m.get("lane", "near")] = max(tall.get(m.get("lane", "near"), 0.0), strip.height / max(strip.width / metres, 1e-6))
         out.append({"id": m["id"], "img": _uri(strip), "lane": m.get("lane", "near"), "length_m": metres,
                     "naam": m.get("naam") or m["id"], "colour": m.get("colour") or COLOURS[n % len(COLOURS)],
                     **({"tags": dict(m["tags"])} if m.get("tags") else {}), **({"turns": True} if m.get("turns") else {}),
                     **({"faces": "left"} if m.get("faces") == "left" else {}),
                     **({"anumaan": True} if m.get("anumaan") else {})})
+    # two trains side by side both read: the far lane at least so far above the near one that 60 % of the far mover shows
+    # over the near one where they overlap (its height, at the plate's own metres across)
+    span_m = PLATE_SPAN_M.get(str(scene.get("plate") or "").replace("plate-", ""))
+    far_scale = float(scene.get("far_scale") or 0.85)
+    if span_m and "far" in lines and tall.get("near") and tall.get("far") and scene.get("jagah") not in UP:
+        per = plate.width / plate.height / span_m                          # metres to fractions of the plate's height
+        need = (tall["near"] - 0.4 * tall["far"] * far_scale) * per
+        plate, lines = spread_tracks(plate, lines, need)
     fixtures = []
     for f in scene.get("fixtures") or []:
         fixtures.append(dict(fixture_strip(Image.open(pictures[f["img"]]), float(f["x"][1]) - float(f["x"][0])),
@@ -470,6 +501,7 @@ def stage(scene: dict, pictures: dict, model: dict | None = None) -> dict:
             **({"anchor": dict(scene["anchor"])} if scene.get("anchor") else {}),
             **({"anchors": [dict(a) for a in scene["anchors"]]} if scene.get("anchors") else {}),
             **({"loop": True} if scene.get("loop") else {}), **({"unit": scene["unit"]} if scene.get("unit") else {}),
+            **({"numbers_from": int(scene["numbers_from"])} if scene.get("numbers_from") is not None else {}),
             **({"axis": "y", **up} if scene.get("jagah") in UP else {})}
 
 
@@ -677,7 +709,7 @@ def _leftward(model: dict, c: str) -> bool:
         return False
 
 
-def _card(fact: dict) -> str:
+def _card(fact: dict, unit: str = "") -> str:
     """A checked fact as a card: its own working when the fact writes one ("80 − 100 = −20 km per ghanta"), else what it
     is and its value ("engine pul ke us paar pahunchta hai: 20 s")."""
     from .saancha import gati
@@ -694,6 +726,13 @@ def _card(fact: dict) -> str:
         # (2.1e: the last coach's place, −200 m, under words that already say behind)
         if value < 0 and re.search(r"(?i)\bpeeche\b|\bpehle\b|\bdoor\b|\bdoori\b", plain):
             value = -value
+        # a speed the script says in km per ghanta is shown so (BIE's facts hold m/s: "100 km per ghanta: 27.78 m/s");
+        # and a number its words already say is not said twice ("Aapki train 100 km per ghanta")
+        if fact.get("ikai") == "m/s" and (unit == "km/h" or re.search(r"(?i)km per ghanta|km/h|km\s*h\b|har ghante[^.]*\bkm\b", kya)):
+            value, fact = value * 3.6, dict(fact, ikai="km/h")
+        said = re.findall(r"−?-?\d+(?:\.\d+)?", plain.replace("−", "-"))
+        if any(abs(abs(float(x)) - abs(value)) < 0.01 * max(1.0, abs(value)) for x in said):
+            return plain.rstrip(" :;,")
         shown = (f"{value:.2f}".rstrip("0").rstrip(".") or "0").replace("-", "−")
     except (TypeError, ValueError, ZeroDivisionError):
         shown = str(fact.get("kitna") or "")
@@ -736,7 +775,14 @@ def apply(film: dict, the_plan: dict) -> dict:
                            "naam": str((things.get(c) or {}).get("chhota") or _short((things.get(c) or {}).get("naam") or c)),
                            "colour": colour, **({"faces": "left"} if _leftward(model, c) and not KINDS[kind].get("turns") else {})})
         rider = movers[0]["id"]
-        longest = max([float(gati.lambai(model, m["cheez"])) or float(m.get("length_m") or 0) for m in movers] or [0])
+        # a train the model gives no length is as long as the scene's other train (up to 400 m), else 230 m: BIE's 2.1
+        # model gives only its 600 m train a length, and the other train was drawn as a lone 21 m cab (job ph15)
+        given = [float(gati.lambai(model, m["cheez"])) for m in movers if m.get("coach")]
+        for m in movers:
+            if m.get("coach") and not float(gati.lambai(model, m["cheez"])):
+                m["train_m"] = min(400.0, max([g for g in given if g] or [230.0]))
+        longest = max([float(gati.lambai(model, m["cheez"])) or float(m.get("train_m") or m.get("length_m") or 0)
+                       for m in movers] or [0])
         # a 600 m train needs a wider look than a 260 m one; cars and cycles a much nearer one
         wide = 220 if longest > 300 else 120 if any(m.get("coach") for m in movers) else max(30, min(80, 8 * longest))
         cams, views, cards, last = [], [], [], None
@@ -791,15 +837,20 @@ def apply(film: dict, the_plan: dict) -> dict:
             if not views or views[-1]["text"] != text:
                 views.append({"line": k, "text": text, "colour": "#2e7d32" if mode == "ground" else movers[0]["colour"]})
             last = mode
+        # the unit the script speaks (km per ghanta when a fact of the scene says it), for the cards as for the arrows
+        unit_ = "km/h" if any(re.search(r"(?i)\bkm\b", str(f.get("kya") or "")) for f in scene.get("facts") or []) \
+            or any(re.search(r"(?i)km per ghanta|km/h", str(s.get("roman") or "")) for s in sentences) else "m/s"
         for fact in scene.get("facts") or []:
             here = [i - first_line for i in fact["lines"] if first_line <= i < line_no]
             if here:
                 best = max(here, key=lambda k: len(re.findall(r"\d", str(sentences[k].get("roman") or ""))))
                 same = next((c for c in cards if c["line"] == best), None)
-                if same:                                   # two checked numbers on one line share its card
-                    same["text"] = (same["text"] + " · " + _card(fact))[:110]
+                if same:                                   # two checked numbers on one line share its card, at most two:
+                    # the first and the newest (2.1d line 13 had three, the last one's number pushed off the screen)
+                    parts_ = same["text"].split(" · ")
+                    same["text"] = " · ".join(parts_[:1] + [_card(fact, unit_)])
                 else:
-                    cards.append({"line": best, "text": _card(fact), "x": 0.4, "y": 0.24})
+                    cards.append({"line": best, "text": _card(fact, unit_), "x": 0.4, "y": 0.24})
         rules = the_plan.get("sutra") or {}               # a rule the chhaya writes on a line, where no number card is
         for k in range(len(sentences)):
             rule = rules.get(str(first_line + k))
@@ -897,6 +948,10 @@ def apply(film: dict, the_plan: dict) -> dict:
             scene_form["cams"] = [{"line": 0, "mode": "fixed", "c": (lo + hi) / 2 + longest / 2,
                                    "w": round(max(wide, 1.4 * (hi - lo + longest)), 1)}]
             scene_form["views"] = [{"line": 0, "text": "Zameen se", "colour": "#2e7d32"}]
+        # the movers' numbers wait for the first line of the scene that says a number (dikhaya = bola; job ph16, 2.1d line
+        # 10: "ulti train: −80 km/h" stood on the screen while line 11 asked the learner to think what it would be)
+        scene_form["numbers_from"] = next((k for k, s in enumerate(sentences) if re.search(r"\d", str(s.get("roman") or ""))),
+                                          len(sentences))
         # the unit the script speaks: km per ghanta when a fact of the scene says it, else metres per second
         scene_form["unit"] = "km/h" if any(re.search(r"(?i)\bkm\b", str(f.get("kya") or "")) for f in scene.get("facts") or []) \
             or any(re.search(r"(?i)km per ghanta|km/h", str(s.get("roman") or "")) for s in sentences) else "m/s"
@@ -940,7 +995,7 @@ def apply(film: dict, the_plan: dict) -> dict:
             cam = ([c for c in scene_form["cams"] if c["line"] <= k] or [{"mode": "ground"}])[-1]
             ref = v_of(cam["mover"]) if cam["mode"] == "follow" else 0.0
             view = ([v for v in scene_form["views"] if v["line"] <= k] or [{"text": ""}])[-1]["text"]
-            labels = [m["naam"] if m.get("anumaan") else f"{m['naam']}: " +
+            labels = [m["naam"] if m.get("anumaan") or k < scene_form["numbers_from"] else f"{m['naam']}: " +
                       ("aapke liye 0" if cam["mode"] == "follow" and cam["mover"] == m["id"]
                        else f"{round((v_of(m['id']) - ref) * 3.6)} km/h") for m in movers]
             nl = scene_form["marks"].get("number_line") or {}

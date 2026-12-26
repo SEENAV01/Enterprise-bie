@@ -455,6 +455,39 @@ class BIEsOwnModels(unittest.TestCase):
         self.assertEqual(manch._card({"kya": "Position ka udaharan, Delhi station se 200 km aage: aapki train ka engine 2 "
                                              "ghante baad", "kitna": "200000", "ikai": "m"})[-10:], ": 200000 m")   # the number kept
 
+class TaughtByPh16(unittest.TestCase):
+    """Job ph16 (2.1d made again, 26 December 2026) and Claude's preview of 2.1d from BIE's own model."""
+
+    def test_the_far_track_is_spread_so_a_far_train_shows_over_a_near_one(self):
+        from PIL import Image as Img
+        from bie.brain import manch
+        plate = Img.new("RGB", (1600, 900), (120, 160, 90))
+        out, lines = manch.spread_tracks(plate, {"near": 0.60, "far": 0.58}, 0.05)
+        self.assertAlmostEqual(lines["near"] - lines["far"], 0.05, delta=0.002)
+        self.assertEqual(out.size, plate.size)
+        self.assertEqual(manch.spread_tracks(plate, {"near": 0.60, "far": 0.50}, 0.05)[1]["far"], 0.50)   # wide enough
+
+    def test_numbers_wait_for_the_first_line_that_says_one_and_a_train_without_a_length_gets_one(self):
+        from bie.brain import manch
+        question, script = two_one()
+        plan = manch.plan(question, script, "Physics")
+        rows = [{"duniya": "Do patriyan"} for _ in question["teacher_lines"]]
+        manch.on_stage({"lines": rows, "duniya": []}, plan)
+        text = [x["roman"] for x in question["teacher_lines"]]
+        back = plan["scenes"][1]
+        film = {"shots": [{"id": "S2", "place": manch.WORLD + back["naam"], "visual": {"type": "photo"},
+                           "sentences": [{"roman": text[i]} for i in back["lines"]]}]}
+        shot = manch.apply(film, {"scenes": [back], "dekha_se": {}})["shots"][0]
+        form = shot["visual"]["manch"]
+        first = next(k for k, s in enumerate(shot["sentences"]) if any(ch.isdigit() for ch in s["roman"]))
+        self.assertEqual(form["numbers_from"], first)
+        self.assertNotIn("km/h", " ".join(shot["sentences"][0]["stage_texts"]))     # "Ab wahi train ulti disha se aaye?"
+        self.assertIn("km/h", " ".join(shot["sentences"][first]["stage_texts"]))
+        self.assertEqual(manch._card({"kya": "ulti train ki velocity", "kitna": "-200/9", "ikai": "m/s"}, "km/h"),
+                         "ulti train ki velocity: −80 km/h")                          # in the scene's unit
+        self.assertEqual(manch._card({"kya": "Aapki train 100 km per ghanta", "kitna": "250/9", "ikai": "m/s"}),
+                         "Aapki train 100 km per ghanta")                             # its number not said twice
+
 class Built(unittest.TestCase):
     def test_the_player_draws_the_stage_and_its_clock_runs(self):
         try:

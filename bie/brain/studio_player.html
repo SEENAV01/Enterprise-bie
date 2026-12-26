@@ -1377,7 +1377,11 @@ function msGround(k,cs){const c=cs[k],t0=c.t,t1=k+1<cs.length?cs[k+1].t:MS.end,m
     // two movers named on one line are both in view where they fit (2.1d line 13: a 120 m look on the approaching train
     // only, the train it is measured against never came); else the first one
     // a line about the gap between them keeps both fronts in view for the whole line (look "fronts")
-    if(ids.length>1&&(!c.look||c.look==='fronts')){const f=c.look==='fronts'?msFrame(ids,[t0,mid,t1],w,w*2.5,null,true):msFrame(ids,[mid],w,w*2.5);if(f){c._c=f.c;c._w=f.w;}else{const [a,b]=msSeen(ids[0],mid,w,.8);c._c=(a+b)/2;}}}
+    if(ids.length>1&&(!c.look||c.look==='fronts')){const f=c.look==='fronts'?msFrame(ids,[t0,mid,t1],w,w*2.5,null,true):msFrame(ids,[mid],w,w*2.5);if(f){c._c=f.c;c._w=f.w;}else{const [a,b]=msSeen(ids[0],mid,w,.8);c._c=(a+b)/2;c._one=ids[0];}}
+    else if(ids.length===1)c._one=ids[0];
+    // a watcher on the ground turns to keep one mover in view when the stretch is too long for it to cross the frame
+    // (job ph16, 2.1d line 13: the train was out of a fixed 120 m look for 5.5 s of a 12 s line)
+    if(c._one&&!c.look&&Math.abs(msX(c._one,t1)-msX(c._one,t0))>.8*(c._w||w))c._pan=c._one;}
   return c._c;}
 // a riding camera stays on its mover (the ground runs past) and keeps the others in frame where they fit: one offset and
 // one width for its whole stretch, from where they are at its start, middle and end
@@ -1412,7 +1416,7 @@ function msFixture(X,f,cam){const im=MS.img['fx:'+f.naam];if(!im||!im.naturalWid
       X.beginPath();X.moveTo(xx,yy);X.lineTo(xx+L,yy);X.stroke();}X.restore();}
   X.drawImage(im,x0,top,w,h);}
 function msCam(t){const cs=MS.cams.length?MS.cams:[{t:0,mode:'fixed',c:0,w:120}];let k=Math.max(0,msAt(cs,t));
-  const one=(c,i)=>({c:c.mode==='follow'?msX(c.mover,t)+msRide(i,cs):c.mode==='ground'?msGround(i,cs):+c.c||0,w:c._w||+c.w||120,ride:c.mode==='follow'?c.mover:null});
+  const one=(c,i)=>({c:c.mode==='follow'?msX(c.mover,t)+msRide(i,cs):c.mode==='ground'?(msGround(i,cs),c._pan?(()=>{const [a,b]=msSeen(c._pan,t,c._w||+c.w||120,.6);return (a+b)/2;})():c._c):+c.c||0,w:c._w||+c.w||120,ride:c.mode==='follow'?c.mover:null});
   const now=one(cs[k],k),ch=+cs[k].ease||0;if(!k||!ch||t>=cs[k].t+ch)return now;
   const before=one(cs[k-1],k-1),u=ease((t-cs[k].t)/ch);return {c:before.c+(now.c-before.c)*u,w:before.w+(now.w-before.w)*u,ride:u>.5?now.ride:before.ride};}
 // AN UPRIGHT PLACE (2.4's ball thrown up from a building): the plate stands still, x is the height above its ground line
@@ -1440,7 +1444,7 @@ function msUpright(X,t){const st=MS.st,g=((st.tracks||{}).near||.9)*MSH,im=MS.im
     if(im2&&im2.naturalWidth)X.drawImage(im2,col-size/2,Y(x)-size/2,size,size);else{X.beginPath();X.arc(col,Y(x),size/2,0,7);X.fill();}
     if(Math.abs(v)>.05){const L=Math.max(-150,Math.min(150,-v*7)),ax=col+size*.9;X.save();X.strokeStyle=m.colour;X.fillStyle=m.colour;X.lineWidth=6;X.beginPath();X.moveTo(ax,Y(x));X.lineTo(ax,Y(x)+L-Math.sign(L)*12);X.stroke();
       X.beginPath();X.moveTo(ax,Y(x)+L);X.lineTo(ax-10,Y(x)+L-Math.sign(L)*18);X.lineTo(ax+10,Y(x)+L-Math.sign(L)*18);X.closePath();X.fill();X.restore();}
-    msLabel(X,col+size*.9+90,Y(x),m.anumaan?m.naam:m.naam+': '+(+Math.abs(v).toFixed(1))+' m/s '+(v>.05?'↑':v<-.05?'↓':''),m.colour,'#fff',17);});
+    msLabel(X,col+size*.9+90,Y(x),m.anumaan||(MS.k|0)<(+st.numbers_from||0)?m.naam:m.naam+': '+(+Math.abs(v).toFixed(1))+' m/s '+(v>.05?'↑':v<-.05?'↓':''),m.colour,'#fff',17);});
   const vs=(st.views||[]).filter(v=>(v.line|0)<=ln),vv=vs[vs.length-1];if(vv)msLabel(X,MSW-150,MSH*.62,vv.text,vv.colour||'#17181c','#fff',20);
   if((st.marks||{}).clock&&!(st.movers||[]).every(m=>m.anumaan))msLabel(X,MSW-150,MSH*.62+44,'t = '+t.toFixed(1)+' s','#17181c','#fff',19);
   for(const c of MS.cards)if(c.line<=ln&&(c.until==null||ln<c.until))msLabel(X,MSW*.72,MSH*.5,c.text,'#17181c','#fff',20);
@@ -1516,7 +1520,10 @@ function msGraph(X,t){const G=(MS.st.marks||{}).graph,TB=(MS.st.marks||{}).table
     for(let i=0;i<=n;i++){const tt=t0+(now-t0)*i/n,[px,py]=P(tt,f(m.id,tt));i?X.lineTo(px,py):X.moveTo(px,py);}X.stroke();
     const [px,py]=P(now,f(m.id,now));X.fillStyle=m.colour;X.beginPath();X.arc(px,py,5.5,0,7);X.fill();X.strokeStyle=m.colour;X.lineWidth=2;X.beginPath();X.arc(px,py,10,0,7);X.stroke();
     X.font=`700 ${13*fs|0}px Figtree, system-ui`;X.fillStyle=m.colour;X.fillText(m.naam,lx,gy+(big?66:58));lx+=X.measureText(m.naam).width+18;}
-  if(!vt){const shown=(G.marks||[]).filter(g=>g.line<=k),last=shown.length?shown[shown.length-1]:null;   // the facts' geometry
+  // the facts' geometry stays inside the plot (a tangent at t = 0 ran out of the box and its words with it: job ph15's
+  // model, Claude's preview of 2.1d)
+  X.save();X.beginPath();X.rect(ox,gy+30*fs,pw,oy-gy-30*fs);X.clip();
+  if(!vt){const shown=(G.marks||[]).filter(g=>g.line<=k&&g.t!==undefined?g.t>=t0-1e-6&&g.t<=t1+1e-6:g.line<=k),last=shown.length?shown[shown.length-1]:null;
     for(const g of shown){const m=g.mover,strong=g===last||g.line===k;X.globalAlpha=strong?1:.35;X.strokeStyle='#17181c';X.fillStyle='#17181c';X.lineWidth=strong?2.5:1.5;
       X.font=`700 ${13*fs|0}px Figtree, system-ui`;const fmt=v=>(+v.toFixed(2)+'').replace('-','−');
       if(g.kind==='secant'){const x1=msX(m,g.t1),x2=msX(m,g.t2),s=(x2-x1)/((g.t2-g.t1)||1e-9),e=(g.t2-g.t1)*.35,[ax,ay]=P(g.t1-e,x1-s*e),[bx,by]=P(g.t2+e,x2+s*e);
@@ -1528,6 +1535,7 @@ function msGraph(X,t){const G=(MS.st.marks||{}).graph,TB=(MS.st.marks||{}).table
       else if(g.kind==='point'){const [qx,qy]=P(g.t,msX(m,g.t));X.beginPath();X.arc(qx,qy,6,0,7);X.stroke();X.setLineDash([3,4]);X.beginPath();X.moveTo(qx,qy);X.lineTo(qx,oy);X.moveTo(qx,qy);X.lineTo(ox,qy);X.stroke();X.setLineDash([]);
         if(strong)X.fillText('t = '+fmt(g.t)+' s, x = '+fmt(msX(m,g.t))+' m',Math.min(qx+8,gx+gw-200*fs),qy-8);}
       X.globalAlpha=1;}}
+  X.restore();
   for(const e of G.events||[])if(t>=e.t){const [px,py]=P(e.t,e.x);X.strokeStyle='#17181c';X.setLineDash([4,4]);X.lineWidth=1.5;X.beginPath();X.moveTo(px,py);X.lineTo(px,oy);X.stroke();X.setLineDash([]);
     X.fillStyle='#17181c';X.font='700 13px Figtree, system-ui';X.fillText(e.text,Math.min(px-30,gx+gw-150),py-8);}}
 function stageStep(now){if(!MS||!MS.c.isConnected)return;const W=$('world'),r=Math.min(2,window.devicePixelRatio||1),w=Math.round(W.clientWidth*r),h=Math.round(W.clientHeight*r);
@@ -1555,7 +1563,8 @@ function stageStep(now){if(!MS||!MS.c.isConnected)return;const W=$('world'),r=Ma
   for(const m of st.movers||[]){const b=boxes[m.id];if(!b)continue;const v=msV(m.id,t)-ref,kmh=Math.round(v*3.6);
     // in the unit the script speaks (km per ghanta for the trains of 2.1, m/s for the car of 2.2)
     // a motion the script shows without numbers (anumaan) is named, never numbered
-    const txt=m.anumaan?m.naam:m.naam+': '+(cam.ride===m.id?'aapke liye 0':st.unit==='m/s'?(+v.toFixed(1)+'').replace('-','−')+' m/s':kmh+' km/h');
+    // its number from the first line that says one (numbers_from); before it, and always for a shown-only motion, its name
+    const txt=m.anumaan||(MS.k|0)<(+st.numbers_from||0)?m.naam:m.naam+': '+(cam.ride===m.id?'aapke liye 0':st.unit==='m/s'?(+v.toFixed(1)+'').replace('-','−')+' m/s':kmh+' km/h');
     const ay=m.lane==='far'?b.top-30:b.y+52,right=G&&ay-60<250?MSW-560:MSW-170;   // a label never sits on the graph
     const mid=Math.max(170,Math.min(right,(Math.max(0,b.x0)+Math.min(MSW,b.x1))/2));msArrow(X,mid-v*k/2,ay,v*k,m.colour,txt);}
   // cards and the watcher's name go by the line (a replaying motion's clock wraps); beside a big graph they stand on its
