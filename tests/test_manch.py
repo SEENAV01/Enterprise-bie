@@ -14,6 +14,17 @@ for one in (str(ROOT), str(ROOT / "tools")):
 from PIL import Image, ImageDraw  # noqa: E402
 
 from bie.brain import manch  # noqa: E402
+if str(ROOT / "tests") not in sys.path:
+    sys.path.insert(0, str(ROOT / "tests"))
+import claude_gati  # noqa: E402
+
+
+def setUpModule():          # Claude's models of 2.1 and 2.2 (tests/claude_gati.py)
+    claude_gati.start()
+
+
+def tearDownModule():
+    claude_gati.stop()
 
 
 def coach_on(ground=(255, 255, 255), size=(230, 60)):

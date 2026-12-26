@@ -1,155 +1,209 @@
 {
- "schema": "bie.gati/1",
- "id": "keph102-2-2",
- "naam": "Instantaneous velocity: the car of Fig. 2.1 (x = 0.08 t³) and Example 2.1",
- "heading": [
-  "2.2"
- ],
- "srot": {
-  "kitab": "Class 11 Physics, Chapter 2 Motion in a Straight Line, 2.2"
- },
- "had": "Sirf seedhi line ki gati; car ek bindu (point object); Example 2.1 ki gati t = 0 se 4 s tak.",
- "ikai": {
-  "x": "m",
-  "t": "s",
-  "v": "m/s",
-  "a": "m/s²"
- },
- "cheezein": {
-  "car": {
-   "naam": "Car (Fig. 2.1)"
+  "schema": "bie.gati/1",
+  "id": "gati-2.2-pal-ki-velocity",
+  "naam": "Pal ki velocity aur speed: Fig. 2.1 ki gaadi (x = 0.08 t³), Example 2.1 ki cheez, aur script ki baaki gaadiyan aur safar",
+  "heading": ["2.2"],
+  "srot": {
+    "kitab": "the heading's book items p002-i1 to p003-i10 (Fig. 2.1, Table 2.1, Example 2.1, the ±24.0 m s⁻¹ example)",
+    "likha": "the heading's script, points 2.2-k2, 2.2-k3, 2.2-k4, 2.2-k8, 2.2-k9 and 2.2-k11 to 2.2-k19"
   },
-  "vastu": {
-   "naam": "Object of Example 2.1"
-  }
- },
- "gati": {
-  "car": [
-   {
-    "t": [
-     0,
-     6
+  "had": "Har cheez apni seedhi line par chalti hai; x metre mein uski apni origin se, aage (daayein) plus, aur sab point cheezein hain (koi lambai nahi): k2 ki gaadi ke liye bijli ka khamba O (x = −20 m wali gaadi bas sochi hui jagah par khadi hai); Fig. 2.1 ki gaadi aur Example 2.1 ki cheez ke liye unke formule ka x = 0 (gaadi t = 0 par wahin se ruki hui haalat se chali); highway gaadi pehle shehar se; uniform gaadi apni shuru ki jagah se; ±24.0 m s⁻¹ wali dono gaadiyan ek hi sadak par, plus wali ke shuru se (minus wali 480 m aage se ulti chalti hai); paidal (aap) ghar se. Model yeh nahi dikhata: k2 ki gaadi ke samay aur raftaar (script samay nahi deti, chune hue hain); highway safar mein raftaar kab-kitni badli (script ke sirf 200 km, 4 ghante aur 0, 30, 80 km per ghanta ke pal hain, baaki samay chune hue; gaadi 4 ghante par 200 km ka nishaan paar karke shehar mein lagbhag 700 m aage rukti hai); paidal ki chaal aur dukaan par 100 s rukna (chune hue; script ke sirf 300 m aur 600 s); Fig. 2.1 ki gaadi 6 s ke baad aur Example 2.1 ki cheez 5 s ke baad; pahaadi sadak ka slope, Zeno ka teer, Dharti aur phephde is model mein nahi.",
+  "ikai": {"x": "m", "t": "s", "v": "m/s", "a": "m/s²"},
+  "cheezein": {
+    "khambagaadi": {"naam": "Gaadi seedhi sadak par, bijli ke khambe (origin O) se daayein 20 m se chalkar 50 m tak, phir wapas 30 m par", "chhota": "gaadi"},
+    "baayeingaadi": {"naam": "Wahi gaadi agar khambe se baayein 20 m par khadi ho (x = −20 m)", "chhota": "baayein gaadi"},
+    "highway": {"naam": "Gaadi do shehron ke beech, 200 km seedhi highway, 4 ghante (average 50 km per ghanta; signal par 0, highway par 80, bheed mein 30 km per ghanta)", "chhota": "highway gaadi"},
+    "gaadi": {"naam": "Fig. 2.1 wali gaadi, seedhi sadak par abhi-abhi chali, x = 0.08 t³ (t = 4 s par velocity 3.84 m s⁻¹, 5 s par 6.0 m s⁻¹)", "chhota": "hamari gaadi"},
+    "cheez": {"naam": "Example 2.1 ki cheez x-axis par, x = a + bt², a = 8.5 m, b = 2.5 m s⁻² (v = 5.0 t m s⁻¹)", "chhota": "cheez"},
+    "uniform": {"naam": "Uniform motion wali gaadi, har second theek 10 m aage (10 m s⁻¹)", "chhota": "uniform gaadi"},
+    "plus": {"naam": "Gaadi +24.0 m s⁻¹ se, positive x ki taraf (speedometer lagbhag 86 km per ghanta)", "chhota": "plus wali gaadi"},
+    "minus": {"naam": "Gaadi −24.0 m s⁻¹ se, ulti disha mein (speed phir bhi 24.0 m s⁻¹)", "chhota": "minus wali gaadi"},
+    "paidal": {"naam": "Aap, ghar se 300 m door dukaan aur wapas ghar, 10 minute (600 s) mein", "chhota": "aap"}
+  },
+  "gati": {
+    "khambagaadi": [
+      {"t": [0, 10], "x0": "20", "v0": "0", "a": "0"},
+      {"t": [10, 15], "a": "6/5"},
+      {"t": [15, 20], "a": "-6/5"},
+      {"t": [20, 23], "a": "0"},
+      {"t": [23, 28], "a": "-4/5"},
+      {"t": [28, 33], "a": "4/5"},
+      {"t": [33, 36], "a": "0"}
     ],
-    "x": [
-     "0",
-     "0",
-     "0",
-     "0.08"
+    "baayeingaadi": [
+      {"t": [0, 36], "x0": "-20", "v0": "0", "a": "0"}
+    ],
+    "highway": [
+      {"t": [0, 50], "x0": "0", "v0": "0", "a": "1/6"},
+      {"t": [50, 4050], "a": "0"},
+      {"t": [4050, 4100], "a": "-1/6"},
+      {"t": [4100, 4160], "a": "0"},
+      {"t": [4160, 4260], "a": "2/9"},
+      {"t": [4260, 10016], "a": "0"},
+      {"t": [10016, 10116], "a": "-5/36"},
+      {"t": [10116, 14460], "a": "0"},
+      {"t": [14460, 14510], "a": "-1/6"}
+    ],
+    "gaadi": [
+      {"t": [0, 6], "x": ["0", "0", "0", "2/25"]}
+    ],
+    "cheez": [
+      {"t": [0, 5], "x": ["17/2", "0", "5/2"]}
+    ],
+    "uniform": [
+      {"t": [0, 12], "x0": "0", "v0": "10", "a": "0"}
+    ],
+    "plus": [
+      {"t": [0, 20], "x0": "0", "v0": "24", "a": "0"}
+    ],
+    "minus": [
+      {"t": [0, 20], "x0": "480", "v0": "-24", "a": "0"}
+    ],
+    "paidal": [
+      {"t": [0, 10], "x0": "0", "v0": "0", "a": "1/8"},
+      {"t": [10, 240], "a": "0"},
+      {"t": [240, 250], "a": "-1/8"},
+      {"t": [250, 350], "a": "0"},
+      {"t": [350, 360], "a": "-1/8"},
+      {"t": [360, 590], "a": "0"},
+      {"t": [590, 600], "a": "1/8"},
+      {"t": [600, 620], "a": "0"}
     ]
-   }
+  },
+  "kitab": [
+    {"kya": "Table 2.1, Δt = 2.0 s: x(t₁) = x(3.0 s) = 2.16 m", "kitna": "2.16", "ikai": "m", "kahan": "p002-i21", "nikalo": {"x": "gaadi", "t": 3}},
+    {"kya": "Table 2.1, Δt = 2.0 s: x(t₂) = x(5.0 s) = 10.0 m", "kitna": "10.0", "ikai": "m", "kahan": "p002-i21", "nikalo": {"x": "gaadi", "t": 5}},
+    {"kya": "Table 2.1, Δt = 2.0 s: Δx = 7.84 m", "kitna": "7.84", "ikai": "m", "kahan": "p002-i21", "nikalo": {"visthapan": "gaadi", "t": [3, 5]}},
+    {"kya": "Table 2.1, Δt = 2.0 s: Δx/Δt = 3.92 m s⁻¹", "kitna": "3.92", "ikai": "m/s", "kahan": "p002-i21", "nikalo": {"ausat_v": "gaadi", "t": [3, 5]}},
+    {"kya": "Table 2.1, Δt = 1.0 s: x(3.5 s) = 3.43 m", "kitna": "3.43", "ikai": "m", "kahan": "p002-i22", "nikalo": {"x": "gaadi", "t": 3.5}},
+    {"kya": "Table 2.1, Δt = 1.0 s: x(4.5 s) = 7.29 m", "kitna": "7.29", "ikai": "m", "kahan": "p002-i22", "nikalo": {"x": "gaadi", "t": 4.5}},
+    {"kya": "Table 2.1, Δt = 1.0 s: Δx = 3.86 m", "kitna": "3.86", "ikai": "m", "kahan": "p002-i22", "nikalo": {"visthapan": "gaadi", "t": [3.5, 4.5]}},
+    {"kya": "Table 2.1, Δt = 1.0 s: Δx/Δt = 3.86 m s⁻¹", "kitna": "3.86", "ikai": "m/s", "kahan": "p002-i22", "nikalo": {"ausat_v": "gaadi", "t": [3.5, 4.5]}},
+    {"kya": "Table 2.1, Δt = 0.5 s: x(3.75 s) = 4.21875 m", "kitna": "4.21875", "ikai": "m", "kahan": "p002-i23", "nikalo": {"x": "gaadi", "t": 3.75}},
+    {"kya": "Table 2.1, Δt = 0.5 s: x(4.25 s) = 6.14125 m", "kitna": "6.14125", "ikai": "m", "kahan": "p002-i23", "nikalo": {"x": "gaadi", "t": 4.25}},
+    {"kya": "Table 2.1, Δt = 0.5 s: Δx = 1.9225 m", "kitna": "1.9225", "ikai": "m", "kahan": "p002-i23", "nikalo": {"visthapan": "gaadi", "t": [3.75, 4.25]}},
+    {"kya": "Table 2.1, Δt = 0.5 s: Δx/Δt = 3.845 m s⁻¹", "kitna": "3.845", "ikai": "m/s", "kahan": "p002-i23", "nikalo": {"ausat_v": "gaadi", "t": [3.75, 4.25]}},
+    {"kya": "Table 2.1, Δt = 0.1 s: x(3.95 s) = 4.93039 m", "kitna": "4.93039", "ikai": "m", "kahan": "p002-i24", "nikalo": {"x": "gaadi", "t": 3.95}},
+    {"kya": "Table 2.1, Δt = 0.1 s: x(4.05 s) = 5.31441 m", "kitna": "5.31441", "ikai": "m", "kahan": "p002-i24", "nikalo": {"x": "gaadi", "t": 4.05}},
+    {"kya": "Table 2.1, Δt = 0.1 s: Δx = 0.38402 m", "kitna": "0.38402", "ikai": "m", "kahan": "p002-i24", "nikalo": {"visthapan": "gaadi", "t": [3.95, 4.05]}},
+    {"kya": "Table 2.1, Δt = 0.1 s: Δx/Δt = 3.8402 m s⁻¹", "kitna": "3.8402", "ikai": "m/s", "kahan": "p002-i24", "nikalo": {"ausat_v": "gaadi", "t": [3.95, 4.05]}},
+    {"kya": "Table 2.1, Δt = 0.01 s: x(3.995 s) = 5.100824 m (kitab ne round kiya; poora 5.10082399)", "kitna": "5.100824", "ikai": "m", "chhoot": "0.00001", "kahan": "p002-i25", "nikalo": {"x": "gaadi", "t": 3.995}},
+    {"kya": "Table 2.1, Δt = 0.01 s: x(4.005 s) = 5.139224 m (kitab ne round kiya; poora 5.13922401)", "kitna": "5.139224", "ikai": "m", "chhoot": "0.00001", "kahan": "p002-i25", "nikalo": {"x": "gaadi", "t": 4.005}},
+    {"kya": "Table 2.1, Δt = 0.01 s: Δx = 0.0384 m (round kiya; poora 0.03840002)", "kitna": "0.0384", "ikai": "m", "chhoot": "0.00001", "kahan": "p002-i25", "nikalo": {"visthapan": "gaadi", "t": [3.995, 4.005]}},
+    {"kya": "Table 2.1, Δt = 0.01 s: Δx/Δt = 3.8400 m s⁻¹ (round kiya; poora 3.840002)", "kitna": "3.8400", "ikai": "m/s", "chhoot": "0.00001", "kahan": "p002-i25", "nikalo": {"ausat_v": "gaadi", "t": [3.995, 4.005]}},
+    {"kya": "Average velocity ki limiting value 3.84 m s⁻¹: t = 4.0 s par gaadi ki velocity (dx/dt)", "kitna": "3.84", "ikai": "m/s", "kahan": "p003-i2", "nikalo": {"v": "gaadi", "t": 4}},
+    {"kya": "Example 2.1: a = 8.5 m, yaani t = 0 par cheez ki position", "kitna": "8.5", "ikai": "m", "kahan": "p003-i4", "nikalo": {"x": "cheez", "t": 0}},
+    {"kya": "Example 2.1: v = 2bt = 5.0 t m s⁻¹, har second velocity 5.0 m s⁻¹ badhti hai (2b = 2 × 2.5)", "kitna": "5", "ikai": "m/s²", "kahan": "p003-i5", "nikalo": {"a": "cheez", "t": 1}},
+    {"kya": "Example 2.1: t = 0 s par v = 0 m s⁻¹", "kitna": "0", "ikai": "m/s", "kahan": "p003-i5", "nikalo": {"v": "cheez", "t": 0}},
+    {"kya": "Example 2.1: t = 2.0 s par v = 5.0 × 2.0 = 10 m s⁻¹", "kitna": "10", "ikai": "m/s", "kahan": "p003-i5", "nikalo": {"v": "cheez", "t": 2}},
+    {"kya": "Example 2.1: 2.0 s se 4.0 s ki average velocity = (a + 16b − a − 4b)/2.0 = 6.0 × 2.5 = 15 m s⁻¹", "kitna": "15", "ikai": "m/s", "kahan": "p003-i6", "nikalo": {"ausat_v": "cheez", "t": [2, 4]}},
+    {"kya": "Velocity +24.0 m s⁻¹", "kitna": "24", "ikai": "m/s", "kahan": "p003-i8", "nikalo": {"v": "plus", "t": 10}},
+    {"kya": "Velocity −24.0 m s⁻¹", "kitna": "-24", "ikai": "m/s", "kahan": "p003-i8", "nikalo": {"v": "minus", "t": 10}},
+    {"kya": "+24.0 m s⁻¹ wali ki speed 24.0 m s⁻¹", "kitna": "24", "ikai": "m/s", "kahan": "p003-i8", "nikalo": {"chaal": "plus", "t": 10}},
+    {"kya": "−24.0 m s⁻¹ wali ki speed bhi 24.0 m s⁻¹", "kitna": "24", "ikai": "m/s", "kahan": "p003-i8", "nikalo": {"chaal": "minus", "t": 10}}
   ],
-  "vastu": [
-   {
-    "t": [
-     0,
-     4
-    ],
-    "x": [
-     "8.5",
-     "0",
-     "2.5"
-    ]
-   }
+  "likha": [
+    {"kya": "Gaadi khambe se daayein 20 m par hai, toh x = +20 m", "kitna": "20", "ikai": "m", "kahan": "2.2-k2 line 5", "nikalo": {"x": "khambagaadi", "t": 5}},
+    {"kya": "Gaadi khambe se baayein 20 m par ho, toh x = −20 m", "kitna": "-20", "ikai": "m", "kahan": "2.2-k2 line 6", "nikalo": {"x": "baayeingaadi", "t": 5}},
+    {"kya": "Gaadi 20 m se chalkar 50 m par pahunchi", "kitna": "50", "ikai": "m", "kahan": "2.2-k2 line 8", "nikalo": {"x": "khambagaadi", "t": 20}},
+    {"kya": "20 m se 50 m: uski position 30 m badli (Δx = 50 − 20 = +30 m)", "kitna": "30", "ikai": "m", "kahan": "2.2-k2 line 8", "nikalo": {"visthapan": "khambagaadi", "t": [10, 20]}},
+    {"kya": "Gaadi 50 m se wapas 30 m par aayi", "kitna": "30", "ikai": "m", "kahan": "2.2-k2 line 12", "nikalo": {"x": "khambagaadi", "t": 33}},
+    {"kya": "Wapsi mein Δx = 30 − 50 = −20 m (minus: gaadi baayein, origin ki taraf chali)", "kitna": "-20", "ikai": "m", "kahan": "2.2-k2 line 12", "nikalo": {"visthapan": "khambagaadi", "t": [20, 33]}},
+    {"kya": "Poora safar: gaadi 20 m se chali", "kitna": "20", "ikai": "m", "kahan": "2.2-k2 line 14", "nikalo": {"x": "khambagaadi", "t": 0}},
+    {"kya": "Poora safar: gaadi 50 m tak gayi", "kitna": "50", "ikai": "m", "kahan": "2.2-k2 line 14", "nikalo": {"x": "khambagaadi", "t": 20}},
+    {"kya": "Poora safar: phir wapas 30 m par aayi", "kitna": "30", "ikai": "m", "kahan": "2.2-k2 line 14", "nikalo": {"x": "khambagaadi", "t": 33}},
+    {"kya": "Jaate hue 30 m sadak naapi (20 m se 50 m)", "kitna": "30", "ikai": "m", "kahan": "2.2-k2 line 15", "nikalo": {"doori": "khambagaadi", "t": [10, 20]}},
+    {"kya": "Lautte hue 20 m sadak naapi (50 m se 30 m)", "kitna": "20", "ikai": "m", "kahan": "2.2-k2 line 15", "nikalo": {"doori": "khambagaadi", "t": [20, 33]}},
+    {"kya": "Kul path length 30 + 20 = 50 m", "kitna": "50", "ikai": "m", "kahan": "2.2-k2 line 15", "nikalo": {"doori": "khambagaadi", "t": [0, 33]}},
+    {"kya": "Poore safar ka displacement 30 − 20 = +10 m", "kitna": "10", "ikai": "m", "kahan": "2.2-k2 line 16", "nikalo": {"visthapan": "khambagaadi", "t": [0, 33]}},
+
+    {"kya": "Do shehar seedhi highway par 200 km door: poore safar ka displacement 200 km = 200000 m", "kitna": "200000", "ikai": "m", "kahan": "2.2-k3 line 5", "nikalo": {"visthapan": "highway", "t": [0, 14400]}},
+    {"kya": "Gaadi ko 4 ghante lage: 200 km ke nishaan tak 4 h = 14400 s", "kitna": "14400", "ikai": "s", "kahan": "2.2-k3 line 5", "nikalo": {"kab": "highway", "x": 200000}},
+    {"kya": "Average velocity 200 km ÷ 4 h = 50 km per ghanta = 125/9 m s⁻¹", "kitna": "125/9", "ikai": "m/s", "kahan": "2.2-k3 line 6", "nikalo": {"ausat_v": "highway", "t": [0, 14400]}},
+    {"kya": "Signal par speedometer ki sui 0 par (gaadi ruki hui)", "kitna": "0", "ikai": "m/s", "kahan": "2.2-k3 line 8", "nikalo": {"chaal": "highway", "t": 4130}},
+    {"kya": "Highway par sui 80: 80 km per ghanta = 200/9 m s⁻¹", "kitna": "200/9", "ikai": "m/s", "kahan": "2.2-k3 line 8", "nikalo": {"chaal": "highway", "t": 7000}},
+    {"kya": "Bheed mein sui 30: 30 km per ghanta = 25/3 m s⁻¹", "kitna": "25/3", "ikai": "m/s", "kahan": "2.2-k3 line 8", "nikalo": {"chaal": "highway", "t": 2000}},
+
+    {"kya": "t = 2 s par x = 0.08 × 8 = 0.64 m", "kitna": "0.64", "ikai": "m", "kahan": "2.2-k11 line 3", "nikalo": {"x": "gaadi", "t": 2}},
+    {"kya": "Pehli row: x(t₁) = 0.08 × 27 = 2.16 m (t₁ = 3.0 s)", "kitna": "2.16", "ikai": "m", "kahan": "2.2-k11 line 12", "nikalo": {"x": "gaadi", "t": 3}},
+    {"kya": "Pehli row: x(t₂) = 0.08 × 125 = 10.0 m (t₂ = 5.0 s)", "kitna": "10.0", "ikai": "m", "kahan": "2.2-k11 line 13", "nikalo": {"x": "gaadi", "t": 5}},
+    {"kya": "Pehli row: Δx = 10.0 − 2.16 = 7.84 m", "kitna": "7.84", "ikai": "m", "kahan": "2.2-k11 line 14", "nikalo": {"visthapan": "gaadi", "t": [3, 5]}},
+    {"kya": "Pehli row: Δx/Δt = 7.84 ÷ 2.0 = 3.92 m s⁻¹", "kitna": "3.92", "ikai": "m/s", "kahan": "2.2-k11 line 14", "nikalo": {"ausat_v": "gaadi", "t": [3, 5]}},
+    {"kya": "Doosri row: 3.5 s par position 3.43 m", "kitna": "3.43", "ikai": "m", "kahan": "2.2-k11 line 16", "nikalo": {"x": "gaadi", "t": 3.5}},
+    {"kya": "Doosri row: 4.5 s par position 7.29 m", "kitna": "7.29", "ikai": "m", "kahan": "2.2-k11 line 16", "nikalo": {"x": "gaadi", "t": 4.5}},
+    {"kya": "Doosri row: Δx = 7.29 − 3.43 = 3.86 m", "kitna": "3.86", "ikai": "m", "kahan": "2.2-k11 line 16", "nikalo": {"visthapan": "gaadi", "t": [3.5, 4.5]}},
+    {"kya": "Doosri row: Δt = 1 hone se average velocity bhi 3.86 m s⁻¹", "kitna": "3.86", "ikai": "m/s", "kahan": "2.2-k11 line 16", "nikalo": {"ausat_v": "gaadi", "t": [3.5, 4.5]}},
+    {"kya": "Teesri row: 3.75 s par gaadi 4.21875 m par", "kitna": "4.21875", "ikai": "m", "kahan": "2.2-k11 line 18", "nikalo": {"x": "gaadi", "t": 3.75}},
+    {"kya": "Teesri row: 4.25 s par gaadi 6.14125 m par", "kitna": "6.14125", "ikai": "m", "kahan": "2.2-k11 line 18", "nikalo": {"x": "gaadi", "t": 4.25}},
+    {"kya": "Teesri row: Δx = 6.14125 − 4.21875 = 1.9225 m", "kitna": "1.9225", "ikai": "m", "kahan": "2.2-k11 line 19", "nikalo": {"visthapan": "gaadi", "t": [3.75, 4.25]}},
+    {"kya": "Teesri row: 1.9225 ÷ 0.5 = 3.845 m s⁻¹", "kitna": "3.845", "ikai": "m/s", "kahan": "2.2-k11 line 19", "nikalo": {"ausat_v": "gaadi", "t": [3.75, 4.25]}},
+    {"kya": "Chauthi row: 3.95 s par position 4.93039 m", "kitna": "4.93039", "ikai": "m", "kahan": "2.2-k11 line 21", "nikalo": {"x": "gaadi", "t": 3.95}},
+    {"kya": "Chauthi row: 4.05 s par position 5.31441 m", "kitna": "5.31441", "ikai": "m", "kahan": "2.2-k11 line 21", "nikalo": {"x": "gaadi", "t": 4.05}},
+    {"kya": "Chauthi row: farq Δx = 5.31441 − 4.93039 = 0.38402 m", "kitna": "0.38402", "ikai": "m", "kahan": "2.2-k11 line 21", "nikalo": {"visthapan": "gaadi", "t": [3.95, 4.05]}},
+    {"kya": "Chauthi row: average velocity 0.38402 ÷ 0.1 = 3.8402 m s⁻¹", "kitna": "3.8402", "ikai": "m/s", "kahan": "2.2-k11 line 21", "nikalo": {"ausat_v": "gaadi", "t": [3.95, 4.05]}},
+    {"kya": "Aakhri row: 3.995 s par gaadi 5.100824 m par (round kiya hua; poora 5.10082399)", "kitna": "5.100824", "ikai": "m", "chhoot": "0.00001", "kahan": "2.2-k11 line 23", "nikalo": {"x": "gaadi", "t": 3.995}},
+    {"kya": "Aakhri row: 4.005 s par gaadi 5.139224 m par (round kiya hua; poora 5.13922401)", "kitna": "5.139224", "ikai": "m", "chhoot": "0.00001", "kahan": "2.2-k11 line 23", "nikalo": {"x": "gaadi", "t": 4.005}},
+    {"kya": "Aakhri row: Δx = 5.139224 − 5.100824 = 0.0384 m (round kiya hua; poora 0.03840002)", "kitna": "0.0384", "ikai": "m", "chhoot": "0.00001", "kahan": "2.2-k11 line 23", "nikalo": {"visthapan": "gaadi", "t": [3.995, 4.005]}},
+    {"kya": "Aakhri row: ratio 0.0384 ÷ 0.01 = 3.8400 m s⁻¹ (round kiya hua; poora 3.840002)", "kitna": "3.8400", "ikai": "m/s", "chhoot": "0.00001", "kahan": "2.2-k11 line 23", "nikalo": {"ausat_v": "gaadi", "t": [3.995, 4.005]}},
+
+    {"kya": "Aakhri column: Δt = 2.0 s par 3.92", "kitna": "3.92", "ikai": "m/s", "kahan": "2.2-k12 line 2", "nikalo": {"ausat_v": "gaadi", "t": [3, 5]}},
+    {"kya": "Aakhri column: Δt = 1.0 s par 3.86", "kitna": "3.86", "ikai": "m/s", "kahan": "2.2-k12 line 2", "nikalo": {"ausat_v": "gaadi", "t": [3.5, 4.5]}},
+    {"kya": "Aakhri column: Δt = 0.5 s par 3.845", "kitna": "3.845", "ikai": "m/s", "kahan": "2.2-k12 line 2", "nikalo": {"ausat_v": "gaadi", "t": [3.75, 4.25]}},
+    {"kya": "Aakhri column: Δt = 0.1 s par 3.8402", "kitna": "3.8402", "ikai": "m/s", "kahan": "2.2-k12 line 2", "nikalo": {"ausat_v": "gaadi", "t": [3.95, 4.05]}},
+    {"kya": "Aakhri column: Δt = 0.01 s par 3.8400 (round kiya hua; poora 3.840002)", "kitna": "3.8400", "ikai": "m/s", "chhoot": "0.00001", "kahan": "2.2-k12 line 2", "nikalo": {"ausat_v": "gaadi", "t": [3.995, 4.005]}},
+    {"kya": "Number 3.84 ki taraf ja rahe hain: t = 4 s par velocity", "kitna": "3.84", "ikai": "m/s", "kahan": "2.2-k12 line 4", "nikalo": {"v": "gaadi", "t": 4}},
+    {"kya": "Δt = 0.001 s (3.9995 s se 4.0005 s) par average velocity 3.84000002 m s⁻¹", "kitna": "3.84000002", "ikai": "m/s", "kahan": "2.2-k12 line 5", "nikalo": {"ausat_v": "gaadi", "t": [3.9995, 4.0005]}},
+    {"kya": "Theek 3.84: 4 s wale pal ki velocity, jiske paas average aata hai", "kitna": "3.84", "ikai": "m/s", "kahan": "2.2-k12 line 5", "nikalo": {"v": "gaadi", "t": 4}},
+    {"kya": "Theek 3.84 sirf limit mein: t = 4 s par velocity", "kitna": "3.84", "ikai": "m/s", "kahan": "2.2-k12 line 6", "nikalo": {"v": "gaadi", "t": 4}},
+
+    {"kya": "Average velocity 3.84 m s⁻¹ ke paas pahunchti gayi: t = 4 s par velocity", "kitna": "3.84", "ikai": "m/s", "kahan": "2.2-k13 line 2", "nikalo": {"v": "gaadi", "t": 4}},
+    {"kya": "Number 3.84 par jamta gaya: t = 4 s par velocity", "kitna": "3.84", "ikai": "m/s", "kahan": "2.2-k13 line 3", "nikalo": {"v": "gaadi", "t": 4}},
+    {"kya": "t = 4.0 s par gaadi ki velocity 3.84 m s⁻¹, yaani us pal dx/dt", "kitna": "3.84", "ikai": "m/s", "kahan": "2.2-k13 line 5", "nikalo": {"v": "gaadi", "t": 4}},
+    {"kya": "Aakhri row ka 3.8400 bhi 0.01 s ka ek average hai (round kiya hua)", "kitna": "3.8400", "ikai": "m/s", "chhoot": "0.00001", "kahan": "2.2-k13 line 6", "nikalo": {"ausat_v": "gaadi", "t": [3.995, 4.005]}},
+    {"kya": "Poore ankon tak: 0.01 s ka average 3.840002 m s⁻¹", "kitna": "3.840002", "ikai": "m/s", "kahan": "2.2-k13 line 7", "nikalo": {"ausat_v": "gaadi", "t": [3.995, 4.005]}},
+    {"kya": "Jawab 3.84 m s⁻¹: t = 4 s par velocity", "kitna": "3.84", "ikai": "m/s", "kahan": "2.2-k13 line 9", "nikalo": {"v": "gaadi", "t": 4}},
+    {"kya": "3.84 m s⁻¹ lagbhag 13.8 km per ghanta (3.84 × 3.6 = 13.824); 13.8 km per ghanta = 23/6 m s⁻¹", "kitna": "23/6", "ikai": "m/s", "chhoot": "0.005", "kahan": "2.2-k13 line 9", "nikalo": {"chaal": "gaadi", "t": 4}},
+    {"kya": "v = 0.24 t², toh t = 4 s par v = 0.24 × 16 = 3.84 m s⁻¹", "kitna": "3.84", "ikai": "m/s", "kahan": "2.2-k14 line 14", "nikalo": {"v": "gaadi", "t": 4}},
+
+    {"kya": "a = 8.5 m: t = 0 par cheez ki position", "kitna": "8.5", "ikai": "m", "kahan": "2.2-k15 line 3", "nikalo": {"x": "cheez", "t": 0}},
+    {"kya": "v = 5.0 t m s⁻¹: har second velocity 5.0 m s⁻¹ badhti hai (2b = 2 × 2.5)", "kitna": "5", "ikai": "m/s²", "kahan": "2.2-k15 line 9", "nikalo": {"a": "cheez", "t": 1}},
+    {"kya": "t = 0 s par v = 0 m s⁻¹", "kitna": "0", "ikai": "m/s", "kahan": "2.2-k15 line 10", "nikalo": {"v": "cheez", "t": 0}},
+    {"kya": "t = 2.0 s par v = 5.0 × 2.0 = 10 m s⁻¹", "kitna": "10", "ikai": "m/s", "kahan": "2.2-k15 line 10", "nikalo": {"v": "cheez", "t": 2}},
+    {"kya": "2.0 s se 4.0 s ki average velocity = 12b ÷ 2.0 = 6.0 × 2.5 = 15 m s⁻¹", "kitna": "15", "ikai": "m/s", "kahan": "2.2-k15 line 14", "nikalo": {"ausat_v": "cheez", "t": [2, 4]}},
+    {"kya": "15 m s⁻¹ ka jawab theek: 2.0 s se 4.0 s ki average velocity", "kitna": "15", "ikai": "m/s", "kahan": "2.2-k15 line 16", "nikalo": {"ausat_v": "cheez", "t": [2, 4]}},
+    {"kya": "2.0 s par velocity 10 m s⁻¹", "kitna": "10", "ikai": "m/s", "kahan": "2.2-k15 line 17", "nikalo": {"v": "cheez", "t": 2}},
+    {"kya": "4.0 s par velocity 5.0 × 4.0 = 20 m s⁻¹", "kitna": "20", "ikai": "m/s", "kahan": "2.2-k15 line 17", "nikalo": {"v": "cheez", "t": 4}},
+
+    {"kya": "Gaadi har second theek 10 m aage badhti hai", "kitna": "10", "ikai": "m", "kahan": "2.2-k16 line 1", "nikalo": {"visthapan": "uniform", "t": [0, 1]}},
+    {"kya": "Uniform motion mein har pal ki velocity 10 m s⁻¹", "kitna": "10", "ikai": "m/s", "kahan": "2.2-k16 line 6", "nikalo": {"v": "uniform", "t": 5}},
+    {"kya": "Aur average velocity bhi 10 m s⁻¹", "kitna": "10", "ikai": "m/s", "kahan": "2.2-k16 line 6", "nikalo": {"ausat_v": "uniform", "t": [0, 10]}},
+
+    {"kya": "Velocity +24.0 m s⁻¹", "kitna": "24", "ikai": "m/s", "kahan": "2.2-k17 line 5", "nikalo": {"v": "plus", "t": 10}},
+    {"kya": "Velocity −24.0 m s⁻¹", "kitna": "-24", "ikai": "m/s", "kahan": "2.2-k17 line 5", "nikalo": {"v": "minus", "t": 10}},
+    {"kya": "+24.0 m s⁻¹ wali ki speed 24.0 m s⁻¹", "kitna": "24", "ikai": "m/s", "kahan": "2.2-k17 line 5", "nikalo": {"chaal": "plus", "t": 10}},
+    {"kya": "−24.0 m s⁻¹ wali ki speed bhi 24.0 m s⁻¹", "kitna": "24", "ikai": "m/s", "kahan": "2.2-k17 line 5", "nikalo": {"chaal": "minus", "t": 10}},
+    {"kya": "Ulti dishaon mein ja rahi pehli gaadi 24.0 m s⁻¹ se", "kitna": "24", "ikai": "m/s", "kahan": "2.2-k17 line 6", "nikalo": {"chaal": "plus", "t": 5}},
+    {"kya": "Doosri gaadi bhi 24.0 m s⁻¹ se", "kitna": "24", "ikai": "m/s", "kahan": "2.2-k17 line 6", "nikalo": {"chaal": "minus", "t": 5}},
+    {"kya": "Pehli gaadi ka speedometer lagbhag 86 km per ghanta (24.0 × 3.6 = 86.4); 86 km per ghanta = 215/9 m s⁻¹", "kitna": "215/9", "ikai": "m/s", "chhoot": "0.01", "kahan": "2.2-k17 line 6", "nikalo": {"chaal": "plus", "t": 5}},
+    {"kya": "Doosri gaadi ka speedometer bhi lagbhag 86 km per ghanta (215/9 m s⁻¹)", "kitna": "215/9", "ikai": "m/s", "chhoot": "0.01", "kahan": "2.2-k17 line 6", "nikalo": {"chaal": "minus", "t": 5}},
+
+    {"kya": "Dukaan ghar se 300 m door", "kitna": "300", "ikai": "m", "kahan": "2.2-k18 line 3", "nikalo": {"x": "paidal", "t": 300}},
+    {"kya": "Jaana 300 m aur aana 300 m: path length 600 m", "kitna": "600", "ikai": "m", "kahan": "2.2-k18 line 5", "nikalo": {"doori": "paidal", "t": [0, 600]}},
+    {"kya": "Average speed 600 m ÷ 600 s (10 minute) = 1 m s⁻¹", "kitna": "1", "ikai": "m/s", "kahan": "2.2-k18 line 5", "nikalo": {"ausat_chaal": "paidal", "t": [0, 600]}},
+    {"kya": "Aap wahin laut aaye: displacement zero", "kitna": "0", "ikai": "m", "kahan": "2.2-k18 line 6", "nikalo": {"visthapan": "paidal", "t": [0, 600]}},
+    {"kya": "Average velocity bhi zero", "kitna": "0", "ikai": "m/s", "kahan": "2.2-k18 line 6", "nikalo": {"ausat_v": "paidal", "t": [0, 600]}},
+
+    {"kya": "Hamari gaadi ki velocity 4 s par 3.84 m s⁻¹", "kitna": "3.84", "ikai": "m/s", "kahan": "2.2-k19 line 11", "nikalo": {"v": "gaadi", "t": 4}},
+    {"kya": "Aur 5 s par 6.0 m s⁻¹ (0.24 × 25)", "kitna": "6.0", "ikai": "m/s", "kahan": "2.2-k19 line 11", "nikalo": {"v": "gaadi", "t": 5}}
+  ],
+  "drishya": [
+    {"naam": "Bijli ka khamba origin O: gaadi 20 m se 50 m, phir wapas 30 m", "cheez": ["khambagaadi"], "jagah": "sadak", "kahan": ["2.2-k2 lines 2-16"], "t_par": {"kahan": "2.2-k2 line 8", "t": "10"}},
+    {"naam": "Do shehron ke beech 200 km ki seedhi highway, 4 ghante", "cheez": ["highway"], "jagah": "sadak", "kahan": ["2.2-k3 lines 5-10"]},
+    {"naam": "Sadak kinare camera: chalti gaadi ki do click", "cheez": ["gaadi"], "jagah": "sadak", "kahan": ["2.2-k4 lines 2-13"], "t_par": {"kahan": "2.2-k4 line 3", "t": "3"}},
+    {"naam": "Seedhi sadak par gaadi: har pal uski position", "cheez": ["gaadi"], "jagah": "sadak", "kahan": ["2.2-k8 lines 1-4"]},
+    {"naam": "Curve gaadi ka raasta nahi: gaadi seedhi sadak par hi hai", "cheez": ["gaadi"], "jagah": "sadak", "kahan": ["2.2-k9 lines 7-9"]},
+    {"naam": "Har second theek 10 m: uniform motion", "cheez": ["uniform"], "jagah": "sadak", "kahan": ["2.2-k16 lines 1-6"]},
+    {"naam": "Do gaadiyan ulti dishaon mein, dono ki speed 24.0 m s⁻¹", "cheez": ["plus", "minus"], "jagah": "sadak", "kahan": ["2.2-k17 lines 5-7"]},
+    {"naam": "Ghar se 300 m door dukaan aur wapas ghar", "cheez": ["paidal"], "jagah": "sadak", "kahan": ["2.2-k18 lines 3-6"]}
   ]
- },
- "kitab": [
-  {
-   "kya": "Δx/Δt over Δt = 2 s round t = 4 s (Table 2.1)",
-   "kitna": "3.92",
-   "ikai": "m/s",
-   "kahan": "p002-i21",
-   "nikalo": {
-    "secant": "car",
-    "t": 4,
-    "dt": "2"
-   }
-  },
-  {
-   "kya": "Δx/Δt over Δt = 1 s round t = 4 s (Table 2.1)",
-   "kitna": "3.86",
-   "ikai": "m/s",
-   "kahan": "p002-i22",
-   "nikalo": {
-    "secant": "car",
-    "t": 4,
-    "dt": "1"
-   }
-  },
-  {
-   "kya": "Δx/Δt over Δt = 0.5 s round t = 4 s (Table 2.1)",
-   "kitna": "3.845",
-   "ikai": "m/s",
-   "kahan": "p002-i23",
-   "nikalo": {
-    "secant": "car",
-    "t": 4,
-    "dt": "0.5"
-   }
-  },
-  {
-   "kya": "Δx/Δt over Δt = 0.1 s round t = 4 s (Table 2.1)",
-   "kitna": "3.8402",
-   "ikai": "m/s",
-   "kahan": "p002-i24",
-   "nikalo": {
-    "secant": "car",
-    "t": 4,
-    "dt": "0.1"
-   }
-  },
-  {
-   "kya": "Δx/Δt over Δt = 0.01 s round t = 4 s (Table 2.1)",
-   "kitna": "3.8400",
-   "ikai": "m/s",
-   "kahan": "p002-i25",
-   "nikalo": {
-    "secant": "car",
-    "t": 4,
-    "dt": "0.01"
-   }
-  },
-  {
-   "kya": "velocity at t = 4 s, the limit of Δx/Δt",
-   "kitna": "3.84",
-   "ikai": "m/s",
-   "kahan": "p003-i2",
-   "nikalo": {
-    "v": "car",
-    "t": 4
-   }
-  },
-  {
-   "kya": "Example 2.1: velocity at t = 0 s",
-   "kitna": "0",
-   "ikai": "m/s",
-   "kahan": "p003-i5",
-   "nikalo": {
-    "v": "vastu",
-    "t": 0
-   }
-  },
-  {
-   "kya": "Example 2.1: velocity at t = 2.0 s",
-   "kitna": "10",
-   "ikai": "m/s",
-   "kahan": "p003-i5",
-   "nikalo": {
-    "v": "vastu",
-    "t": 2
-   }
-  },
-  {
-   "kya": "Example 2.1: average velocity between t = 2.0 s and 4.0 s",
-   "kitna": "15",
-   "ikai": "m/s",
-   "kahan": "p003-i6",
-   "nikalo": {
-    "ausat_v": "vastu",
-    "t": [
-     2,
-     4
-    ]
-   }
-  }
- ]
 }

@@ -1477,6 +1477,12 @@ function msLine(X,cam){const NL=(MS.st.marks||{}).number_line;if(!NL)return;cons
   // the plus direction, once a line has fixed it, and the minus one on the lines that say it: arrows at the line's ends
   const ln=MS.k|0,minus=(NL.minus||[]).includes(ln),plus=(NL.plus||[]).some(p=>p<=ln)||minus;
   if(plus){msArrow(X,MSW-250,y-22,190,'#1565c0','+ disha');}if(minus){msArrow(X,250,y-22,-190,'#c62828','− disha');}}
+// a fixed thing with no picture of its own (a farmer standing by the track, a pole): a post where it stands, its name
+// above, and a tick on the number line, so a line that measures from it has it in view (BIE's 2.1 model, job ph15)
+function msMarkers(X,cam){const NL=(MS.st.marks||{}).number_line,yN=NL?(+NL.y||.78)*MSH:MSH*.8,yG=msLane('near')+MSH*.05;
+  for(const m of MS.st.markers||[]){const p=MSW/2+(m.x-cam.c)*MSW/cam.w;if(p<-60||p>MSW+60)continue;X.save();X.strokeStyle='#4e342e';X.lineWidth=4;
+    X.beginPath();X.moveTo(p,yG);X.lineTo(p,yG-46);X.stroke();X.fillStyle='#ef6c00';X.beginPath();X.moveTo(p,yG-46);X.lineTo(p+26,yG-38);X.lineTo(p,yG-30);X.closePath();X.fill();
+    X.setLineDash([6,5]);X.lineWidth=2;X.beginPath();X.moveTo(p,yG);X.lineTo(p,yN);X.stroke();X.restore();msLabel(X,p,yG-70,m.naam,'#4e342e','#fff',18);}}
 // the gap between two movers' fronts, on the lines that speak of it: a measure between them, its length as it changes
 function msGap(X,cam,boxes,t){const G=(MS.st.marks||{}).gap,ln=MS.k|0;if(!G||!(G.lines||[]).includes(ln))return;const A=boxes[G.a],B=boxes[G.b];if(!A||!B)return;
   const d=Math.abs(msX(G.a,t)-msX(G.b,t)),y=Math.min(A.top,B.top)-26,pa=Math.max(8,Math.min(MSW-8,A.front)),pb=Math.max(8,Math.min(MSW-8,B.front));
@@ -1543,7 +1549,7 @@ function stageStep(now){if(!MS||!MS.c.isConnected)return;const W=$('world'),r=Ma
       for(let y=yBot-1;y<MSH;y+=hb*.4-1)tiles(bl,x=>X.drawImage(bl.c,0,Math.round(bl.c.height*.6),bl.c.width,Math.round(bl.c.height*.4),x,y,Math.ceil(tw)+1,hb*.4));}}
   for(const f of st.fixtures||[])msFixture(X,f,cam);
   const boxes={};for(const m of [...(st.movers||[])].sort((a,b)=>a.lane==='far'?-1:1))boxes[m.id]=msTrain(X,m,msX(m.id,t),cam,msV(m.id,t));
-  msLine(X,cam);msGap(X,cam,boxes,t);
+  msLine(X,cam);msGap(X,cam,boxes,t);msMarkers(X,cam);
   // velocities as the one who watches sees them: from the ground, or from the mover the camera rides
   const ref=cam.ride?msV(cam.ride,t):0,k=+(st.marks||{}).arrow_px_per_ms||5,G=(st.marks||{}).graph;
   for(const m of st.movers||[]){const b=boxes[m.id];if(!b)continue;const v=msV(m.id,t)-ref,kmh=Math.round(v*3.6);

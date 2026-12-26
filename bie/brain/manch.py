@@ -463,6 +463,7 @@ def stage(scene: dict, pictures: dict, model: dict | None = None) -> dict:
     return {"plate": _uri(plate, "JPEG"), "tracks": lines, **({"plate_span": span} if span else {}),
             "layers": scene.get("layers") or default_layers(lines), "far_scale": float(scene.get("far_scale") or 0.85),
             "plate_c": float(scene.get("plate_c") or 0), "movers": out, "fixtures": fixtures,
+            **({"markers": [dict(m) for m in scene["markers"]]} if scene.get("markers") else {}),
             "gati": {m["id"]: pieces(model, m["cheez"]) for m in movers}, "from": float(scene.get("from") or 0),
             "cams": list(scene.get("cams") or []), "views": list(scene.get("views") or []),
             "cards": list(scene.get("cards") or []), "marks": dict(scene.get("marks") or {}), "laid": laid,
@@ -487,7 +488,7 @@ KINDS = {
                                                                           ("car-blue", None, "#1565c0"))},
     # a person walking or running (2.2g: home to the shop and back); a person turns round to walk back, a vehicle does not
     "person": {"words": re.compile(r"(?i)\baadmi\b|\binsaan\b|\bladk[aie]\b|\bvyakti\b|\bperson\b|\brunner\b|"
-                                   r"\bdaudne wal|\bchalne wal|\bpaidal\b"), "looks": (("walker", None, "#6a1b9a"),),
+                                   r"\bdaudne wal|\bchalne wal|\bpaidal\b|^aap\b"), "looks": (("walker", None, "#6a1b9a"),),
                "turns": True},
 }
 KINDS["ball"] = {"words": re.compile(r"(?i)\bgend\b|\bball\b|\bpatthar\b|\bstone\b|\bkankar\b"),
@@ -504,13 +505,18 @@ def kind_of(naam: str) -> str | None:
     return None
 
 
-def looks_for(model: dict, cheez: list) -> list:
+def looks_for(model: dict, cheez: list, jagah: str = "") -> list:
     """Each thing's look in a scene: (kind, first picture, second picture or None, colour), the n-th thing of a kind in
-    its n-th look; None for a thing BIE cannot draw yet."""
+    its n-th look; None for a thing BIE cannot draw yet. On rails a "gaadi" is a train (BIE's 2.1 model, job ph15:
+    "Station par ruki gaadi jo chal padti hai" waited as a car)."""
     seen: dict = {}
     out = []
     for c in cheez:
-        kind = kind_of(((model.get("cheezein") or {}).get(c) or {}).get("naam"))
+        # its name says what it is; else its short name or its id ("paidal", chhota "aap": BIE's 2.2 model, job ph14)
+        thing = (model.get("cheezein") or {}).get(c) or {}
+        kind = kind_of(thing.get("naam")) or kind_of(thing.get("chhota")) or kind_of(c)
+        if kind == "car" and jagah in ("rail2", "pul"):
+            kind = "train"
         if not kind:
             out.append(None)
             continue
@@ -562,16 +568,19 @@ def plan(question: dict, script: dict, course: str = "") -> dict:
     from .saancha import gati
     if "physics" not in str(course or question.get("course") or "").lower():
         return {}
+    from .studio_script import sentences
     section = str((question.get("heading") or {}).get("section") or "")
-    says = {str(p.get("id")): list(p.get("says") or []) for part in (script or {}).get("parts") or []
-            for p in part.get("points") or []}
+    # a model's "line n" is the n-th SENTENCE of its point, as BIE's writer is shown the script (vm_claude_saancha
+    # script_points) and as its facts are checked; counting "says" items put BIE's own 2.1 scenes on the wrong lines
+    said_in = {str(p.get("id")): [_norm(s) for s in sentences(p)] for part in (script or {}).get("parts") or []
+               for p in part.get("points") or []}
     at = {}
     for i, line in enumerate(question.get("teacher_lines") or []):
-        mine = _norm(line.get("roman"))
-        for n, said in enumerate(says.get(str(line.get("point") or ""), []), 1):
-            if mine and mine in _norm(said):
-                at[i] = (str(line.get("point")), n)
-                break
+        mine, here = _norm(line.get("roman")), said_in.get(str(line.get("point") or ""), [])
+        n = next((k for k, s in enumerate(here, 1) if mine and mine == s), None) or \
+            next((k for k, s in enumerate(here, 1) if mine and (mine in s or s in mine)), None)
+        if n:
+            at[i] = (str(line.get("point")), n)
     scenes, waiting = [], []
     for name in gati.sab():
         model = gati.lao(name)
@@ -582,10 +591,11 @@ def plan(question: dict, script: dict, course: str = "") -> dict:
             lines = sorted(i for i, where in at.items() if where in shown)
             if not lines:
                 continue
-            # an upright place's building is its plate (its sthir only says how tall it is)
+            # the place's own fixed thing (the bridge of "pul") needs its picture, and waits for it; any other (a farmer
+            # standing by the track, a pole) is a named mark on its place, and an upright place's building is its plate
             missing = [s.get("naam") for s in d.get("sthir") or [] if d.get("jagah") not in UP and
-                       s.get("naam") not in JAGAH_FIXTURES.get(d.get("jagah"), {})]
-            drawn = looks_for(model, list(d.get("cheez") or [])[:2])
+                       s.get("naam") == d.get("jagah") and s.get("naam") not in JAGAH_FIXTURES.get(d.get("jagah"), {})]
+            drawn = looks_for(model, list(d.get("cheez") or [])[:2], str(d.get("jagah") or ""))
             missing += [c for c, look in zip(d.get("cheez") or [], drawn)
                         if not look or look[0] not in JAGAH_KINDS.get(d.get("jagah"), set())]
             if d.get("jagah") not in JAGAH_PLATE or missing:
@@ -642,9 +652,10 @@ def pictures(the_plan: dict) -> list:
     ids = []
     for scene in the_plan.get("scenes") or []:
         ids.append("plate-" + JAGAH_PLATE[scene["jagah"]])
-        ids += [JAGAH_FIXTURES[scene["jagah"]][s["naam"]] for s in scene.get("sthir") or [] if scene["jagah"] not in UP]
+        ids += [JAGAH_FIXTURES[scene["jagah"]][s["naam"]] for s in scene.get("sthir") or [] if scene["jagah"] not in UP
+                and s["naam"] in JAGAH_FIXTURES.get(scene["jagah"], {})]
         from .saancha import gati
-        for look in looks_for(gati.lao(scene["model"]), scene["cheez"][:2]):
+        for look in looks_for(gati.lao(scene["model"]), scene["cheez"][:2], scene["jagah"]):
             ids += [x for x in look[1:3] if x]
     return prompts(list(dict.fromkeys(ids)))["prompts"]
 
@@ -713,7 +724,7 @@ def apply(film: dict, the_plan: dict) -> dict:
         model = gati.lao(scene["model"])
         things = model.get("cheezein") or {}
         movers = []
-        for n, (c, look) in enumerate(zip(scene["cheez"][:2], looks_for(model, scene["cheez"][:2]))):   # near and far lanes
+        for n, (c, look) in enumerate(zip(scene["cheez"][:2], looks_for(model, scene["cheez"][:2], scene["jagah"]))):   # near and far lanes
             kind, engine, coach, colour = look
             movers.append({"id": c, "cheez": c, "lane": "near" if n == 0 else "far", "engine": engine,
                            **({"turns": True} if KINDS[kind].get("turns") else {}),
@@ -794,7 +805,8 @@ def apply(film: dict, the_plan: dict) -> dict:
         scene_form = {"gati": scene["model"], "jagah": scene["jagah"], "plate": "plate-" + JAGAH_PLATE[scene["jagah"]],
                       "from": 0, "movers": movers,
                       "fixtures": [{"naam": s["naam"], "img": JAGAH_FIXTURES[scene["jagah"]][s["naam"]], "x": s["x"],
-                                    "lane": "near"} for s in scene.get("sthir") or [] if scene["jagah"] not in UP],
+                                    "lane": "near"} for s in scene.get("sthir") or [] if scene["jagah"] not in UP
+                                   and s["naam"] in JAGAH_FIXTURES.get(scene["jagah"], {})],
                       **({"sthir": [dict(s) for s in scene.get("sthir") or []]} if scene["jagah"] in UP else {}),
                       "cams": cams, "views": views, "cards": cards,
                       "marks": {"number_line": {"y": 0.78, "zero": 0, "step": 20 if wide >= 100 else 10 if wide > 45 else 5,
@@ -886,6 +898,12 @@ def apply(film: dict, the_plan: dict) -> dict:
             scene_form["cams"] = [{"line": 0, "mode": "fixed", "c": 0, "w": PLATE_SPAN_M.get(scene["jagah"], 55.0)}]
             scene_form["views"] = [{"line": 0, "text": "Zameen se", "colour": "#2e7d32"}]
             scene_form["marks"].pop("number_line", None)
+        # a fixed thing with no picture of its own: a named mark where it stands (BIE's 2.1 model: the farmer at 99.7 km)
+        marks_ = [{"naam": str(s["naam"]), "x": (float(gati.num(s["x"][0])) + float(gati.num(s["x"][-1]))) / 2}
+                  for s in scene.get("sthir") or [] if scene["jagah"] not in UP
+                  and s["naam"] not in JAGAH_FIXTURES.get(scene["jagah"], {})]
+        if marks_:
+            scene_form["markers"] = marks_
         if scene_form["fixtures"]:
             # a scene round a fixed thing is watched whole from one place: the bridge and its two ends in view while the
             # long train crosses it (a riding or cutting camera lost the bridge in 2.1e's first try)
@@ -925,7 +943,8 @@ def apply(film: dict, the_plan: dict) -> dict:
             gap = scene_form["marks"].get("gap") or {}
             between = [f"doori: {movers[0]['naam']} se {movers[1]['naam']}"] if k in (gap.get("lines") or []) else []
             s["stage_texts"] = [view] + labels + [c["text"] for c in cards if c["line"] <= k < c.get("until", 10 ** 6)] + \
-                [x for m in movers for x in (m.get("tags") or {}).values()] + signs + between
+                [x for m in movers for x in (m.get("tags") or {}).values()] + signs + between + \
+                [mk["naam"] for mk in scene_form.get("markers") or []]
         shot["visual"] = {"type": "manch", "manch": scene_form}
         for field in ("parts", "figure", "split", "table", "frame", "dive", "enter_at"):
             shot.pop(field, None)

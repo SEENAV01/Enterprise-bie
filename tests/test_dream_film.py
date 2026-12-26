@@ -13,6 +13,17 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT), str(ROOT / "tools")]
 
 from bie.brain import film_sound, studio_film  # noqa: E402
+if str(ROOT / "tests") not in sys.path:
+    sys.path.insert(0, str(ROOT / "tests"))
+import claude_gati  # noqa: E402
+
+
+def setUpModule():          # Claude's models of 2.1 and 2.2 (tests/claude_gati.py)
+    claude_gati.start()
+
+
+def tearDownModule():
+    claude_gati.stop()
 
 PLAYER = (ROOT / "bie" / "brain" / "studio_player.html").read_text(encoding="utf-8")
 

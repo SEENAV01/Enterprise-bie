@@ -10,6 +10,17 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from bie.brain.saancha import gati  # noqa: E402
+if str(ROOT / "tests") not in sys.path:
+    sys.path.insert(0, str(ROOT / "tests"))
+import claude_gati  # noqa: E402
+
+
+def setUpModule():          # Claude's models of 2.1 and 2.2 (tests/claude_gati.py)
+    claude_gati.start()
+
+
+def tearDownModule():
+    claude_gati.stop()
 
 
 def model(**gati_of):
@@ -95,17 +106,20 @@ class TheCheck(unittest.TestCase):
         self.assertEqual(gati.jaanch(m), [])
 
     def test_every_saved_model_passes(self):
-        for name in gati.sab():
+        import json
+        for name in gati.sab():                       # the saved models themselves (BIE's own for 2.1 and 2.2)
             with self.subTest(name):
-                self.assertEqual(gati.jaanch(gati.lao(name)), [])
+                model = json.loads((gati.HERE / f"{name}.json").read_text(encoding="utf-8"))
+                self.assertEqual(gati.jaanch(model), [])
+                self.assertEqual(gati.drishya_problems(model), [])
 
 
 class WrittenByBIE(unittest.TestCase):
     def test_each_number_names_its_real_line_and_two_models_are_compared(self):
         m = gati.lao("keph102_2_1")
-        lines = {"2.1-k6": ["a"] * 9, "2.1-k8": ["b"] * 9}
+        lines = {"2.1-k6": ["a"] * 12, "2.1-k8": ["b"] * 10}                     # its sentences, as the writer counts them
         self.assertEqual(gati.kahan_problems(m, lines, []), [])
-        self.assertTrue(gati.kahan_problems(m, {"2.1-k6": ["a"] * 9}, []))           # k8 is not in this script
+        self.assertTrue(gati.kahan_problems(m, {"2.1-k6": ["a"] * 12}, []))          # k8 is not in this script
         other = copy.deepcopy(m)
         other["likha"] = other["likha"][:4]
         other["likha"][0]["kitna"] = "-20"                                         # km per ghanta written as m/s
@@ -132,4 +146,4 @@ class Heading21(unittest.TestCase):
     def test_a_wrong_number_in_the_script_is_named(self):
         m = copy.deepcopy(gati.lao("keph102_2_1"))
         m["likha"][2]["kitna"] = "25"
-        self.assertEqual(gati.jaanch(m), ['"engine pul ke us paar (400 m) pahunchta hai": 2.1-k8 line 5 says 25 s, the motion gives 20'])
+        self.assertEqual(gati.jaanch(m), ['"engine pul ke us paar (400 m) pahunchta hai": 2.1-k8 line 6 says 25 s, the motion gives 20'])

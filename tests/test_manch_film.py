@@ -14,6 +14,17 @@ for one in (str(ROOT), str(ROOT / "tools"), str(ROOT / "tests")):
 
 from bie.brain import studio_film  # noqa: E402
 from test_manch import SCENE, pictures_in  # noqa: E402
+if str(ROOT / "tests") not in sys.path:
+    sys.path.insert(0, str(ROOT / "tests"))
+import claude_gati  # noqa: E402
+
+
+def setUpModule():          # Claude's models of 2.1 and 2.2 (tests/claude_gati.py)
+    claude_gati.start()
+
+
+def tearDownModule():
+    claude_gati.stop()
 
 LINES = ["Aapki train sau kilometre per ghanta se chal rahi hai, aur bagal ki patri par doosri train assi se.",
          "Par aapki khidki se doosri train dheere dheere peeche khisakti dikhti hai."]
@@ -410,6 +421,37 @@ class TaughtByPh13d(unittest.TestCase):
                          "ulti train ki velocity: −20 m/s")                    # a velocity keeps its sign
 
 
+class BIEsOwnModels(unittest.TestCase):
+    """BIE's own gati models of 2.1 and 2.2 (jobs ph15 and ph14, 26 December 2026) in the film line."""
+
+    def test_a_farmer_by_the_track_is_a_named_mark_and_a_gaadi_on_rails_is_a_train(self):
+        from unittest import mock
+        from bie.brain import manch
+        from bie.brain.saancha import gati
+        model = {"schema": "bie.gati/1", "id": "r", "naam": "r", "heading": ["2.1"], "ikai": {"x": "m", "t": "s"},
+                 "cheezein": {"gaadi": {"naam": "Station par ruki gaadi jo chal padti hai", "chhota": "gaadi"}},
+                 "gati": {"gaadi": [{"t": [0, 10], "x0": 0, "v0": 0, "a": 1}]},
+                 "drishya": [{"naam": "Station se chali gaadi", "cheez": ["gaadi"], "jagah": "rail2",
+                              "kahan": ["2.1-k5 lines 1-3"], "sthir": [{"naam": "kisaan", "x": ["40", "42"]}]}]}
+        self.assertEqual(gati.jaanch(model), [])
+        says = ["Station par gaadi khadi hai. Woh chal padti hai.", "Kisaan ke saamne se nikalti hai."]
+        script = {"parts": [{"points": [{"id": "2.1-k5", "says": says}]}]}
+        lines = [{"roman": x, "point": "2.1-k5"} for x in ("Station par gaadi khadi hai.", "Woh chal padti hai.",
+                                                          "Kisaan ke saamne se nikalti hai.")]
+        question = {"heading": {"section": "2.1"}, "course": "Physics", "teacher_lines": lines}
+        with mock.patch.object(gati, "sab", lambda: ["r"]), mock.patch.object(gati, "lao", lambda name: model):
+            plan = manch.plan(question, script, "Physics")
+            self.assertEqual((plan.get("waiting") or [], plan["scenes"][0]["lines"]), ([], [0, 1, 2]))   # sentence by sentence
+            self.assertEqual([p["id"] for p in manch.pictures(plan)], ["plate-rail2", "engine-red", "coach-red"])
+            plan["dekha_se"] = {}
+            film = {"shots": [{"id": "S1", "place": manch.WORLD + "Station se chali gaadi", "visual": {"type": "photo"},
+                               "sentences": [{"roman": x["roman"]} for x in lines]}]}
+            shot = manch.apply(film, plan)["shots"][0]
+        form = shot["visual"]["manch"]
+        self.assertEqual((form["fixtures"], form["markers"]), ([], [{"naam": "kisaan", "x": 41.0}]))
+        self.assertIn("kisaan", shot["sentences"][2]["stage_texts"])
+        self.assertEqual(form["movers"][0]["engine"], "engine-red")
+
 class Built(unittest.TestCase):
     def test_the_player_draws_the_stage_and_its_clock_runs(self):
         try:
@@ -460,7 +502,8 @@ class Built(unittest.TestCase):
         import film_build
         scene = dict(SCENE, movers=[dict(SCENE["movers"][0]), dict(SCENE["movers"][1], faces="left")],
                      cams=[{"line": 0, "mode": "ground", "w": 120, "movers": ["apni", "bagal"], "look": "fronts"}],
-                     anchors=[{"line": 1, "t": 1.0}], marks=dict(SCENE.get("marks") or {}, gap={"lines": [0], "a": "apni", "b": "bagal"}))
+                     anchors=[{"line": 1, "t": 1.0}], marks=dict(SCENE.get("marks") or {}, gap={"lines": [0], "a": "apni", "b": "bagal"}),
+                     markers=[{"naam": "kisaan", "x": 20.0}])
         with tempfile.TemporaryDirectory() as d:
             base = Path(d)
             pics = pictures_in(base)
