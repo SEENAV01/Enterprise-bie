@@ -1,0 +1,477 @@
+{
+ "schema": "bie.vastu-card/1",
+ "id": "naap.board",
+ "naam": "Board (hisaab)",
+ "kya": "a board of working: an equation or a sum written line by line as the voice says it, one piece lit at a time, a wrong line struck out",
+ "shabd": [
+  "board",
+  "hisaab",
+  "equation",
+  "sutra",
+  "formula",
+  "derivation",
+  "working",
+  "copy"
+ ],
+ "maan": {
+  "chaudai": {
+   "type": "number",
+   "default": 72,
+   "min": 20,
+   "max": 94,
+   "kya": "its width"
+  },
+  "unchai": {
+   "type": "number",
+   "default": 6.4,
+   "min": 4,
+   "max": 12,
+   "kya": "a line's height"
+  },
+  "aks": {
+   "type": "number",
+   "default": 3.4,
+   "min": 1.8,
+   "max": 6,
+   "kya": "the size of its words; a long line is written smaller so that it fits"
+  },
+  "panktiyan": {
+   "type": "number",
+   "default": 4,
+   "min": 1,
+   "max": 8,
+   "kya": "for how many lines there is room"
+  },
+  "naam": {
+   "type": "text",
+   "default": "",
+   "max": 40,
+   "kya": "a heading over the lines, or empty"
+  },
+  "p1": {
+   "type": "text",
+   "default": "",
+   "max": 90,
+   "kya": "line 1, its pieces between bars, so that each can be lit as the voice says it: \"v | = | v₀ | + | at\"; empty until it is said"
+  },
+  "p2": {
+   "type": "text",
+   "default": "",
+   "max": 90,
+   "kya": "line 2, its pieces between bars, so that each can be lit as the voice says it: \"v | = | v₀ | + | at\"; empty until it is said"
+  },
+  "p3": {
+   "type": "text",
+   "default": "",
+   "max": 90,
+   "kya": "line 3, its pieces between bars, so that each can be lit as the voice says it: \"v | = | v₀ | + | at\"; empty until it is said"
+  },
+  "p4": {
+   "type": "text",
+   "default": "",
+   "max": 90,
+   "kya": "line 4, its pieces between bars, so that each can be lit as the voice says it: \"v | = | v₀ | + | at\"; empty until it is said"
+  },
+  "p5": {
+   "type": "text",
+   "default": "",
+   "max": 90,
+   "kya": "line 5, its pieces between bars, so that each can be lit as the voice says it: \"v | = | v₀ | + | at\"; empty until it is said"
+  },
+  "p6": {
+   "type": "text",
+   "default": "",
+   "max": 90,
+   "kya": "line 6, its pieces between bars, so that each can be lit as the voice says it: \"v | = | v₀ | + | at\"; empty until it is said"
+  },
+  "p7": {
+   "type": "text",
+   "default": "",
+   "max": 90,
+   "kya": "line 7, its pieces between bars, so that each can be lit as the voice says it: \"v | = | v₀ | + | at\"; empty until it is said"
+  },
+  "p8": {
+   "type": "text",
+   "default": "",
+   "max": 90,
+   "kya": "line 8, its pieces between bars, so that each can be lit as the voice says it: \"v | = | v₀ | + | at\"; empty until it is said"
+  },
+  "roshan_p": {
+   "type": "number",
+   "default": 0,
+   "min": 0,
+   "max": 8,
+   "kya": "the line that is lit (0 none); it glides to the next one"
+  },
+  "roshan_t": {
+   "type": "number",
+   "default": 0,
+   "min": 0,
+   "max": 24,
+   "kya": "the piece lit in that line (from 1; 0 none)"
+  },
+  "kata": {
+   "type": "number",
+   "default": 0,
+   "min": 0,
+   "max": 8,
+   "kya": "the line that is struck out (0 none)"
+  },
+  "takhta": {
+   "type": "number",
+   "default": 1,
+   "min": 0,
+   "max": 1,
+   "kya": "a board behind the lines (1) or none (0)"
+  },
+  "rang": {
+   "type": "color",
+   "default": "gold",
+   "kya": "the light's colour"
+  }
+ },
+ "hisaab": {
+  "hh": "agar(naam_l > 0, 5.2, 1.2)",
+  "high": "hh + panktiyan * unchai + 1.2",
+  "x0": "-chaudai / 2",
+  "y0": "-high / 2",
+  "on_p": "clamp(roshan_p, 0, 1) * (roshan_p <= panktiyan)",
+  "ry": "y0 + hh + (max(roshan_p, 1) - 1) * unchai"
+ },
+ "banao": [
+  {
+   "kab": "takhta > 0",
+   "rect": [
+    "x0",
+    "y0",
+    "chaudai",
+    "high"
+   ],
+   "gol": 1.2,
+   "bhara": 1,
+   "rang": "#0b2030",
+   "op": "0.82 * takhta"
+  },
+  {
+   "kab": "takhta > 0",
+   "rect": [
+    "x0",
+    "y0",
+    "chaudai",
+    "high"
+   ],
+   "gol": 1.2,
+   "mota": 0.25,
+   "rang": "white",
+   "op": "0.7 * takhta"
+  },
+  {
+   "text": "{naam}",
+   "at": [
+    "x0 + 3",
+    "y0 + 3.9"
+   ],
+   "size": "min(2.6, (chaudai - 6) / (0.58 * max(1, naam_l)))",
+   "anchor": "start",
+   "rang": "gold"
+  },
+  {
+   "kab": "on_p > 0",
+   "rect": [
+    "x0 + 1",
+    "ry",
+    "chaudai - 2",
+    "unchai"
+   ],
+   "gol": 0.8,
+   "bhara": 1,
+   "rang": "rang",
+   "op": "0.16 * on_p"
+  },
+  {
+   "kab": "on_p > 0",
+   "rect": [
+    "x0 + 1",
+    "ry",
+    "0.7",
+    "unchai"
+   ],
+   "gol": 0.3,
+   "bhara": 1,
+   "rang": "rang",
+   "op": "on_p"
+  },
+  {
+   "kab": "panktiyan >= 1",
+   "mano": {
+    "s": "min(aks, (chaudai - 6) / (0.58 * max(1, p1_l)))"
+   },
+   "text": "{p1}",
+   "tukde": "agar(floor(roshan_p + 0.5) == 1, roshan_t, 0)",
+   "roshan_rang": "rang",
+   "anchor": "start",
+   "at": [
+    "x0 + 3",
+    "y0 + hh + 0.5 * unchai + s * 0.35"
+   ],
+   "size": "s",
+   "rang": "white"
+  },
+  {
+   "kab": "kata == 1",
+   "mano": {
+    "s": "min(aks, (chaudai - 6) / (0.58 * max(1, p1_l)))"
+   },
+   "line": [
+    "x0 + 2.4",
+    "y0 + hh + 0.5 * unchai",
+    "x0 + 3.6 + 0.56 * s * p1_l",
+    "y0 + hh + 0.5 * unchai"
+   ],
+   "mota": 0.45,
+   "rang": "red"
+  },
+  {
+   "kab": "panktiyan >= 2",
+   "mano": {
+    "s": "min(aks, (chaudai - 6) / (0.58 * max(1, p2_l)))"
+   },
+   "text": "{p2}",
+   "tukde": "agar(floor(roshan_p + 0.5) == 2, roshan_t, 0)",
+   "roshan_rang": "rang",
+   "anchor": "start",
+   "at": [
+    "x0 + 3",
+    "y0 + hh + 1.5 * unchai + s * 0.35"
+   ],
+   "size": "s",
+   "rang": "white"
+  },
+  {
+   "kab": "kata == 2",
+   "mano": {
+    "s": "min(aks, (chaudai - 6) / (0.58 * max(1, p2_l)))"
+   },
+   "line": [
+    "x0 + 2.4",
+    "y0 + hh + 1.5 * unchai",
+    "x0 + 3.6 + 0.56 * s * p2_l",
+    "y0 + hh + 1.5 * unchai"
+   ],
+   "mota": 0.45,
+   "rang": "red"
+  },
+  {
+   "kab": "panktiyan >= 3",
+   "mano": {
+    "s": "min(aks, (chaudai - 6) / (0.58 * max(1, p3_l)))"
+   },
+   "text": "{p3}",
+   "tukde": "agar(floor(roshan_p + 0.5) == 3, roshan_t, 0)",
+   "roshan_rang": "rang",
+   "anchor": "start",
+   "at": [
+    "x0 + 3",
+    "y0 + hh + 2.5 * unchai + s * 0.35"
+   ],
+   "size": "s",
+   "rang": "white"
+  },
+  {
+   "kab": "kata == 3",
+   "mano": {
+    "s": "min(aks, (chaudai - 6) / (0.58 * max(1, p3_l)))"
+   },
+   "line": [
+    "x0 + 2.4",
+    "y0 + hh + 2.5 * unchai",
+    "x0 + 3.6 + 0.56 * s * p3_l",
+    "y0 + hh + 2.5 * unchai"
+   ],
+   "mota": 0.45,
+   "rang": "red"
+  },
+  {
+   "kab": "panktiyan >= 4",
+   "mano": {
+    "s": "min(aks, (chaudai - 6) / (0.58 * max(1, p4_l)))"
+   },
+   "text": "{p4}",
+   "tukde": "agar(floor(roshan_p + 0.5) == 4, roshan_t, 0)",
+   "roshan_rang": "rang",
+   "anchor": "start",
+   "at": [
+    "x0 + 3",
+    "y0 + hh + 3.5 * unchai + s * 0.35"
+   ],
+   "size": "s",
+   "rang": "white"
+  },
+  {
+   "kab": "kata == 4",
+   "mano": {
+    "s": "min(aks, (chaudai - 6) / (0.58 * max(1, p4_l)))"
+   },
+   "line": [
+    "x0 + 2.4",
+    "y0 + hh + 3.5 * unchai",
+    "x0 + 3.6 + 0.56 * s * p4_l",
+    "y0 + hh + 3.5 * unchai"
+   ],
+   "mota": 0.45,
+   "rang": "red"
+  },
+  {
+   "kab": "panktiyan >= 5",
+   "mano": {
+    "s": "min(aks, (chaudai - 6) / (0.58 * max(1, p5_l)))"
+   },
+   "text": "{p5}",
+   "tukde": "agar(floor(roshan_p + 0.5) == 5, roshan_t, 0)",
+   "roshan_rang": "rang",
+   "anchor": "start",
+   "at": [
+    "x0 + 3",
+    "y0 + hh + 4.5 * unchai + s * 0.35"
+   ],
+   "size": "s",
+   "rang": "white"
+  },
+  {
+   "kab": "kata == 5",
+   "mano": {
+    "s": "min(aks, (chaudai - 6) / (0.58 * max(1, p5_l)))"
+   },
+   "line": [
+    "x0 + 2.4",
+    "y0 + hh + 4.5 * unchai",
+    "x0 + 3.6 + 0.56 * s * p5_l",
+    "y0 + hh + 4.5 * unchai"
+   ],
+   "mota": 0.45,
+   "rang": "red"
+  },
+  {
+   "kab": "panktiyan >= 6",
+   "mano": {
+    "s": "min(aks, (chaudai - 6) / (0.58 * max(1, p6_l)))"
+   },
+   "text": "{p6}",
+   "tukde": "agar(floor(roshan_p + 0.5) == 6, roshan_t, 0)",
+   "roshan_rang": "rang",
+   "anchor": "start",
+   "at": [
+    "x0 + 3",
+    "y0 + hh + 5.5 * unchai + s * 0.35"
+   ],
+   "size": "s",
+   "rang": "white"
+  },
+  {
+   "kab": "kata == 6",
+   "mano": {
+    "s": "min(aks, (chaudai - 6) / (0.58 * max(1, p6_l)))"
+   },
+   "line": [
+    "x0 + 2.4",
+    "y0 + hh + 5.5 * unchai",
+    "x0 + 3.6 + 0.56 * s * p6_l",
+    "y0 + hh + 5.5 * unchai"
+   ],
+   "mota": 0.45,
+   "rang": "red"
+  },
+  {
+   "kab": "panktiyan >= 7",
+   "mano": {
+    "s": "min(aks, (chaudai - 6) / (0.58 * max(1, p7_l)))"
+   },
+   "text": "{p7}",
+   "tukde": "agar(floor(roshan_p + 0.5) == 7, roshan_t, 0)",
+   "roshan_rang": "rang",
+   "anchor": "start",
+   "at": [
+    "x0 + 3",
+    "y0 + hh + 6.5 * unchai + s * 0.35"
+   ],
+   "size": "s",
+   "rang": "white"
+  },
+  {
+   "kab": "kata == 7",
+   "mano": {
+    "s": "min(aks, (chaudai - 6) / (0.58 * max(1, p7_l)))"
+   },
+   "line": [
+    "x0 + 2.4",
+    "y0 + hh + 6.5 * unchai",
+    "x0 + 3.6 + 0.56 * s * p7_l",
+    "y0 + hh + 6.5 * unchai"
+   ],
+   "mota": 0.45,
+   "rang": "red"
+  },
+  {
+   "kab": "panktiyan >= 8",
+   "mano": {
+    "s": "min(aks, (chaudai - 6) / (0.58 * max(1, p8_l)))"
+   },
+   "text": "{p8}",
+   "tukde": "agar(floor(roshan_p + 0.5) == 8, roshan_t, 0)",
+   "roshan_rang": "rang",
+   "anchor": "start",
+   "at": [
+    "x0 + 3",
+    "y0 + hh + 7.5 * unchai + s * 0.35"
+   ],
+   "size": "s",
+   "rang": "white"
+  },
+  {
+   "kab": "kata == 8",
+   "mano": {
+    "s": "min(aks, (chaudai - 6) / (0.58 * max(1, p8_l)))"
+   },
+   "line": [
+    "x0 + 2.4",
+    "y0 + hh + 7.5 * unchai",
+    "x0 + 3.6 + 0.56 * s * p8_l",
+    "y0 + hh + 7.5 * unchai"
+   ],
+   "mota": 0.45,
+   "rang": "red"
+  }
+ ],
+ "jagah": {
+  "beech": [
+   "0",
+   "0"
+  ],
+  "upar": [
+   "0",
+   "y0"
+  ],
+  "neeche": [
+   "0",
+   "y0 + high"
+  ],
+  "roshan line": [
+   "0",
+   "ry + unchai / 2"
+  ],
+  "daayein": [
+   "x0 + chaudai",
+   "0"
+  ],
+  "baayein": [
+   "x0",
+   "0"
+  ]
+ },
+ "avastha": {
+  "koi roshan nahi": {
+   "roshan_p": 0,
+   "roshan_t": 0
+  }
+ }
+}

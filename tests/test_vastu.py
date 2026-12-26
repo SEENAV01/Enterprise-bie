@@ -226,7 +226,7 @@ class OnTheScreen(unittest.TestCase):
                 for v in ([None] if not name else [spec.get("min"), spec.get("max"), spec.get("default")] if spec["type"] == "number"
                           else ["Δt"] if spec["type"] == "text" else []):
                     props = dict(base, **({name: v} if v is not None and name else {}))
-                    cases.append({"card": {k: card.get(k) for k in ("banao", "hisaab", "naksha")}, "props": props, "id": card["id"], "of": name})
+                    cases.append({"card": {k: card.get(k) for k in ("banao", "hisaab", "naksha", "maan")}, "props": props, "id": card["id"], "of": name})
         got = self.tab.evaluate("""cs=>cs.map(c=>{const up={X:v=>v*2-7,Y:v=>-v,XL:v=>-40,XH:v=>40};const e=thEnv(c.card,c.props,up,1.25,0);return thDraw(c.card,e);})""", cases)
         up = {"X": lambda v: v * 2 - 7, "Y": lambda v: -v, "XL": lambda v: -40.0, "XH": lambda v: 40.0}
         self.assertGreater(len(cases), 30)
@@ -406,6 +406,20 @@ class InTheFixedForm(unittest.TestCase):
         self.assertIn("the model gives", chhaya_film.secant_row(head, "1.0|3.5|4.5|3.43|7.29|3.86|3.68", model))
         self.assertIn("Δt is", chhaya_film.secant_row(head, "1.0|3.5|5.5", model))
         self.assertEqual(chhaya_film.secant_row("Cheez | Kitna", "Sui | 40", model), "")                 # another kind of table
+
+    def test_a_board_lights_the_piece_the_voice_says(self):
+        """120 of 2.4's 301 measuring lines are working on a board: "v = v₀ + at likha jaaye, har hissa apne shabd par"."""
+        w = vastu.things({"cheezein": [{"naam": "Board", "card": "naap.board", "x": 50, "y": 40,
+                                        "maan": {"panktiyan": 3, "p1": "v | = | v₀ | + | at"}}]})
+        texts = lambda: {q["text"]: q for q in vastu.draw(w["Board"]["card"], w["Board"]["maan"]) if q["kind"] == "text"}
+        self.assertEqual(list(texts()), ["v = v₀ + at"])                                # a line not said yet, and no heading: nothing
+        vastu.change(w, "Board", {"roshan_p": 1, "roshan_t": 5, "p2": "t | = | (v − v₀)/a"})
+        got = texts()
+        self.assertEqual((got["v = v₀ + at"]["tukde"][4], got["v = v₀ + at"]["roshan"], got["t = (v − v₀)/a"]["roshan"]), ("at", 5, 0))
+        vastu.change(w, "Board", {"p3": "x | = | " + "v₀t + ½at² " * 6, "kata": 3})      # a long line is written smaller, and struck
+        self.assertEqual((vastu.outside(w), vastu.crowded(w)), ([], []))
+        board = next(b for b in vastu.boxes(w) if not b[1])
+        self.assertTrue(all(board[2] <= b[2] and b[4] <= board[4] for b in vastu.boxes(w) if b[1]))
 
     def test_a_fresh_films_measuring_worlds_are_asked_from_the_cards_alone(self):
         """54 % of Physics Chapter 2's lines stand in worlds that only measure: no picture, no place step, for them."""
