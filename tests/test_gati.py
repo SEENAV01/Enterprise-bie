@@ -28,6 +28,25 @@ def model(**gati_of):
             "gati": gati_of, "kitab": []}
 
 
+class AModelWrittenAgain(unittest.TestCase):
+    """Job ph19-saancha-21-sthir (26 December 2026): 2.1's model written again gave every scene its station and left out 18
+    of the 69 facts the held one had, the Earth's among them."""
+
+    def test_what_the_held_model_knew_comes_back_with_its_things(self):
+        fact = lambda kya, kitna, nikalo, ikai="m": {"kya": kya, "kitna": kitna, "ikai": ikai, "kahan": "2.1-k1 line 1", "nikalo": nikalo}
+        run = lambda v: [{"t": [0, 10], "x0": "0", "v0": v, "a": "0"}]
+        old = dict(model(train=run("20"), gend=run("3"), dharti=run("30000")), likha=[
+            fact("train 5 s mein", "100", {"x": "train", "t": 5}), fact("gend 2 s mein", "6", {"x": "gend", "t": 2}),
+            fact("Earth 1 s mein", "30000", {"x": "dharti", "t": 1})])
+        new = dict(model(rail=run("20"), gend=run("4")), likha=[fact("gend ab", "8", {"x": "gend", "t": 2})], drishya=[])
+        whole = gati.milao(new, old)
+        self.assertEqual(gati.mel(old, whole)["facts"], [3, 3])
+        self.assertEqual(gati.jaanch(whole), [])
+        self.assertEqual(sorted(whole["gati"]), ["dharti", "gend", "gend_pehle", "rail"])       # the train is the new "rail"
+        self.assertEqual(whole["likha"][0]["kya"], "gend ab")                                 # the new model's own stand
+        self.assertNotIn("dharti", new["gati"])                                               # and it is not changed itself
+
+
 class OneMotion(unittest.TestCase):
     def test_the_books_limit_table_comes_back_exactly(self):
         m = model(kan=[{"t": [0, 6], "x": ["0", "0", "0", "0.08"]}])

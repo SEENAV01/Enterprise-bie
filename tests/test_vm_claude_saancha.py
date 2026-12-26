@@ -166,12 +166,16 @@ class MotionModel(unittest.TestCase):
                 if len(cmds) == 1:
                     draft["likha"][2]["kitna"] = "25"                    # the engine reaches the far end at 20 s, not 25
                     draft["likha"][3]["kahan"] = "2.1-k8 line 40"          # no such line
+                else:
+                    draft["likha"] = draft["likha"][1:]                   # a fact the held model has is left out
                 (out / "work" / "gati.json").write_text(json.dumps(draft, ensure_ascii=False), encoding="utf-8")
                 return argparse.Namespace(returncode=0, stderr="", stdout=json.dumps({"result": "DONE", "session_id": "s", "num_turns": 2}))
             args = argparse.Namespace(out=str(out), from_run=str(run_dir), chapter_map="", videos="h2-1", course=self.COURSE)
             got = vs.run_saancha(args, run=writer, binary="claude")
             self.assertEqual((got["status"], got["kind"], got["rounds"], got["error"]), ("ok", "gati", 2, None), got)
-            self.assertEqual(got["mel"]["keph102_2_1"]["facts"], [6, 6])
+            self.assertEqual(got["mel"]["keph102_2_1"]["facts"], [5, 6])
+            self.assertEqual(got["milao"], {"keph102_2_1": [6, 6]})           # and comes back in (gati.milao)
+            self.assertEqual(len(json.loads((out / "gati-likha.json").read_text(encoding="utf-8"))["likha"]), len(theirs["likha"]) - 1)
             self.assertIn("2.1-k6", cmds[0][2])                             # the script's points, numbered
             self.assertIn("line 9: Line 9 of k6.", cmds[0][2])
             self.assertIn("motion gives 20", cmds[1][2])

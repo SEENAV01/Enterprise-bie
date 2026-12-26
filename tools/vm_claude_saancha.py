@@ -26,7 +26,7 @@ for one in (str(ROOT), str(ROOT / "tools")):
 
 MAKER = "claude (Claude Code on Navin's Claude plan): BIE's writer writing a heading's shared model"
 MAX_ROUNDS = 3
-PUBLISH = ("likha.json", "saancha.json", "saancha.html", "gati.json")
+PUBLISH = ("likha.json", "saancha.json", "saancha.html", "gati.json", "gati-likha.json")
 
 EXAMPLE = {
     "schema": "bie.saancha-likha/1", "naam": "Chune ka bhatta: limestone se bujha chuna", "srot": "Class 10 Science, Chapter 1",
@@ -265,6 +265,13 @@ def _run_gati(args, summary, out, work, items, title, heading, started, usage, r
                            kitab=len(draft.get("kitab") or []))
             if hold:
                 summary["mel"] = {p.stem: gati.mel(gati.lao(p.stem), draft) for p in hold}
+                if not problems:                        # what the held model knew and this one leaves out comes back in
+                    (work / "gati-likha.json").write_text(json.dumps(draft, ensure_ascii=False, indent=1), encoding="utf-8")
+                    whole = draft
+                    for p in hold:
+                        whole = gati.milao(whole, gati.lao(p.stem))
+                    (work / "gati.json").write_text(json.dumps(whole, ensure_ascii=False, indent=1), encoding="utf-8")
+                    summary["milao"] = {p.stem: gati.mel(gati.lao(p.stem), whole)["facts"] for p in hold}
         summary.update(status="ok" if not problems else "needs_fix", problems=problems, rounds=len(summary["steps"]))
     except SystemExit as exc:
         summary["error"] = str(exc)

@@ -395,6 +395,37 @@ def mel(theirs: dict, ours: dict) -> dict:
             "naye": sum(1 for g in b if not any(same(f, g) for f in a))}
 
 
+def milao(new: dict, old: dict) -> dict:
+    """A heading's model written again, with what the held one knew and the new one leaves out: each of ``old``'s facts
+    that ``new`` lacks (``mel``) comes in with the thing it is about (its motion as it was, under its own name, or the
+    new model's thing that moves just so). The new model's scenes and numbers stand; nothing BIE had checked is lost by
+    writing a model again (job ph19-saancha-21-sthir: 14 scenes with their stations, and 18 of 69 facts gone, the
+    Earth's among them)."""
+    out = json.loads(json.dumps(new))
+    lacks, moves = set(mel(old, new)["kam"]), old.get("gati") or {}
+    def like(cheez):
+        mine = tukde(old, cheez)
+        for c in out.get("gati") or {}:
+            if tukde(out, c) == mine and lambai(out, c) == lambai(old, c):
+                return c
+        name = cheez if cheez not in out["gati"] else cheez + "_pehle"
+        out["gati"][name] = moves[cheez]
+        out["cheezein"][name] = (old.get("cheezein") or {}).get(cheez) or {"naam": cheez}
+        return name
+    def named(x):
+        return [named(v) for v in x] if isinstance(x, list) else {k: named(v) for k, v in x.items()} if isinstance(x, dict) \
+            else like(x) if isinstance(x, str) and x in moves else x
+    for part in ("likha", "kitab"):
+        for f in old.get(part) or []:
+            if str(f.get("kya") or "") not in lacks:
+                continue
+            before = json.loads(json.dumps(out))
+            out.setdefault(part, []).append(dict(f, nikalo=named(f.get("nikalo") or {})))
+            if jaanch(out):                              # a fact the merged model cannot say stays out
+                out = before
+    return out
+
+
 # ---- scenes: which things move together where, and on which lines of the script (the photo-look manch) -------------
 def kahan_lines(text: str) -> list:
     """("2.1-k6", n) for each script line a place names: "2.1-k6 line 5", "2.1-k6 lines 2-6"."""
