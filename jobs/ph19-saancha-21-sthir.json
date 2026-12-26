@@ -1,0 +1,13 @@
+{
+ "job": "bie.vm-job/1",
+ "id": "ph19-saancha-21-sthir",
+ "section": "studio",
+ "stage": "saancha",
+ "maker": "claude",
+ "from_run": "https://raw.githubusercontent.com/SEENAV01/Enterprise-bie/blindtest-results/runs/vm-ph3f-motion-21-fresh-fix-brain-studio",
+ "course": "NEET / JEE + Class 11 Physics (NCERT), Chapter 2: Motion in a Straight Line",
+ "language": "Hinglish",
+ "max_inr": 1,
+ "videos": "h2-1",
+ "note": "BIE's writer writes heading 2.1's motion model again with PR #590's instructions: every named place (station, pole, farmer) as a fixed thing, fact words of at most 60 letters with the working in brackets, never a note about the script or a wrong guess as a fact (jobs ph18b to ph18e). BIE's code checks it; the model in the repository (BIE's own, job ph15) is compared after. Named to run before 2.2's remaining films. Claude plan, no API key, Rs 0."
+}
