@@ -1,0 +1,773 @@
+{
+ "schema": "bie.picture-card/1",
+ "id": "78a851e24e13d89228fa5660e7ca3889085e5a09",
+ "picture": "camera-sadak",
+ "world": "Camera wali sadak",
+ "size": [
+  1672,
+  941
+ ],
+ "prompt": "16:9 wide real photograph, natural colours, documentary quality, everything sharp, soft morning daylight from the left. A straight, level two-lane road crossing flat farmland in North India, seen exactly from the side from about 50 metres away across a field, from a slightly raised viewpoint; the grey asphalt road runs perfectly straight and level from the left edge to the right edge, its far edge at y 56, its near edge at y 64 and a thin white line along its middle. One small red hatchback car on the road with its middle at x 50 (from x 47 to x 53, y 55 to 63), seen exactly from the side, perfectly level, facing right, the whole car and its two visible wheels in view. On the far verge at x 27 a black camera stands on a tall black tripod (the camera from x 24 to x 30 at y 39 to 46, the tripod legs down to the verge at y 56), its lens turned towards the car; nothing else near it. Beyond the road, flat green fields with a few low trees far away. A wide clear pale blue sky above. In the open sky at the upper left (x 8 to 24, y 6 to 28) one large white-bordered printed photograph floats flat and face-on, as in an explainer film, the print showing a small red hatchback on a grey road in green fields; the rest of the sky from x 26 to x 94 and y 3 to y 46 is completely empty. In front of the road, short even green grass from y 64 to the bottom, plain and clear from y 66 to y 82. Nothing stands in front of the car, the road, the camera or the print; no other vehicles, no people, no animals, no poles or trees in front of the road. Places kept empty for the film's own marks, with nothing drawn on them: the sky row from x 26 to x 94 at y 6 to 28, where more prints will sit side by side; the clear air just above and ahead of the car (x 50 to 64, y 48 to 54) for its velocity arrow; the road's surface from x 38 to x 62 for the car's shift between two pictures; the plain grass strip from x 15 to x 85 at y 70 to 80 for a time strip with three evenly spaced points at x 35, x 50 and x 65, two click marks and the gap between them; the empty sky at the right around x 80, y 40 for a number. No text, no letters, no numbers, no logos, no signs anywhere, no captions, no watermark.",
+ "naksha": {
+  "people": [],
+  "clear": {
+   "big": [
+    {
+     "at": [
+      75.0,
+      44.4
+     ],
+     "box": [
+      57.8,
+      38.9,
+      92.2,
+      50.0
+     ],
+     "busy": 0.031
+    },
+    {
+     "at": [
+      79.7,
+      33.3
+     ],
+     "box": [
+      62.5,
+      27.8,
+      96.9,
+      38.9
+     ],
+     "busy": 0.033
+    },
+    {
+     "at": [
+      79.7,
+      22.2
+     ],
+     "box": [
+      62.5,
+      16.7,
+      96.9,
+      27.8
+     ],
+     "busy": 0.033
+    },
+    {
+     "at": [
+      79.7,
+      11.1
+     ],
+     "box": [
+      62.5,
+      5.6,
+      96.9,
+      16.7
+     ],
+     "busy": 0.035
+    }
+   ],
+   "label": [
+    {
+     "at": [
+      81.2,
+      43.1
+     ],
+     "box": [
+      73.4,
+      38.9,
+      89.1,
+      47.2
+     ],
+     "busy": 0.028
+    },
+    {
+     "at": [
+      60.9,
+      45.8
+     ],
+     "box": [
+      53.1,
+      41.7,
+      68.8,
+      50.0
+     ],
+     "busy": 0.028
+    },
+    {
+     "at": [
+      40.6,
+      45.8
+     ],
+     "box": [
+      32.8,
+      41.7,
+      48.4,
+      50.0
+     ],
+     "busy": 0.029
+    },
+    {
+     "at": [
+      14.1,
+      43.1
+     ],
+     "box": [
+      6.2,
+      38.9,
+      21.9,
+      47.2
+     ],
+     "busy": 0.029
+    }
+   ],
+   "mark": [
+    {
+     "at": [
+      63.3,
+      45.8
+     ],
+     "box": [
+      59.4,
+      41.7,
+      67.2,
+      50.0
+     ],
+     "busy": 0.024
+    },
+    {
+     "at": [
+      32.0,
+      43.1
+     ],
+     "box": [
+      28.1,
+      38.9,
+      35.9,
+      47.2
+     ],
+     "busy": 0.025
+    },
+    {
+     "at": [
+      44.5,
+      45.8
+     ],
+     "box": [
+      40.6,
+      41.7,
+      48.4,
+      50.0
+     ],
+     "busy": 0.025
+    },
+    {
+     "at": [
+      82.0,
+      43.1
+     ],
+     "box": [
+      78.1,
+      38.9,
+      85.9,
+      47.2
+     ],
+     "busy": 0.026
+    }
+   ]
+  },
+  "at": {
+   "Camera": [
+    24.5,
+    51.5
+   ],
+   "Photo": [
+    17.3,
+    21
+   ],
+   "3 s": [
+    35,
+    80
+   ],
+   "4 s": [
+    50,
+    80
+   ],
+   "5 s": [
+    65,
+    80
+   ],
+   "camera ki do click": [
+    [
+     35,
+     80
+    ],
+    [
+     65,
+     80
+    ]
+   ],
+   "click ka 4 s ki or paas aana": [
+    44,
+    80
+   ],
+   "click ka beech ka gap": [
+    50,
+    81
+   ],
+   "click ke beech ka gap": [
+    50,
+    81
+   ],
+   "do photo mein gaadi ka khiskaav": [
+    40,
+    21
+   ],
+   "gaadi ka khiskaav": [
+    51,
+    73
+   ],
+   "tika hua number": [
+    80,
+    40
+   ],
+   "Velocity teer": [
+    61,
+    50
+   ]
+  },
+  "flow": {
+   "what": "Gaadi",
+   "points": [
+    [
+     3,
+     62
+    ],
+    [
+     30,
+     62
+    ],
+    [
+     70,
+     62
+    ],
+    [
+     97,
+     62
+    ]
+   ]
+  },
+  "parts": [
+   {
+    "id": "photo",
+    "name": "Photo",
+    "seen": "front",
+    "looks": "white-bordered printed photograph of a red hatchback on a road",
+    "box": [
+     7,
+     6.8,
+     27.6,
+     35.3
+    ],
+    "inside": [
+     [
+      17,
+      21
+     ],
+     [
+      11,
+      12
+     ],
+     [
+      24,
+      31
+     ],
+     [
+      8.2,
+      20
+     ]
+    ],
+    "outside": [
+     [
+      30,
+      20
+     ],
+     [
+      17,
+      38.5
+     ],
+     [
+      5,
+      20
+     ],
+     [
+      17,
+      4
+     ]
+    ]
+   }
+  ],
+  "type": "photo",
+  "areas": {
+   "3 s": {
+    "poly": [
+     [
+      99.8,
+      77.8
+     ],
+     [
+      99.8,
+      99.7
+     ],
+     [
+      0.0,
+      99.7
+     ],
+     [
+      0.6,
+      77.5
+     ]
+    ],
+    "box": [
+     0.0,
+     77.5,
+     99.8,
+     99.7
+    ],
+    "share": 21.9,
+    "by": "grow"
+   },
+   "4 s": {
+    "poly": [
+     [
+      99.8,
+      78.1
+     ],
+     [
+      99.8,
+      99.7
+     ],
+     [
+      0.0,
+      99.7
+     ],
+     [
+      0.3,
+      77.8
+     ]
+    ],
+    "box": [
+     0.0,
+     77.8,
+     99.8,
+     99.7
+    ],
+    "share": 21.3,
+    "by": "grow"
+   },
+   "5 s": {
+    "poly": [
+     [
+      99.8,
+      78.1
+     ],
+     [
+      99.8,
+      99.7
+     ],
+     [
+      0.0,
+      99.7
+     ],
+     [
+      0.5,
+      77.5
+     ]
+    ],
+    "box": [
+     0.0,
+     77.5,
+     99.8,
+     99.7
+    ],
+    "share": 21.8,
+    "by": "grow"
+   },
+   "click ka 4 s ki or paas aana": {
+    "poly": [
+     [
+      99.8,
+      78.1
+     ],
+     [
+      99.8,
+      99.7
+     ],
+     [
+      0.0,
+      99.7
+     ],
+     [
+      0.3,
+      77.8
+     ]
+    ],
+    "box": [
+     0.0,
+     77.8,
+     99.8,
+     99.7
+    ],
+    "share": 21.1,
+    "by": "grow"
+   },
+   "click ka beech ka gap": {
+    "poly": [
+     [
+      99.8,
+      77.8
+     ],
+     [
+      99.8,
+      99.7
+     ],
+     [
+      0.0,
+      99.7
+     ],
+     [
+      0.2,
+      77.8
+     ]
+    ],
+    "box": [
+     0.0,
+     77.8,
+     99.8,
+     99.7
+    ],
+    "share": 21.3,
+    "by": "grow"
+   },
+   "click ke beech ka gap": {
+    "poly": [
+     [
+      99.8,
+      77.8
+     ],
+     [
+      99.8,
+      99.7
+     ],
+     [
+      0.0,
+      99.7
+     ],
+     [
+      0.2,
+      77.8
+     ]
+    ],
+    "box": [
+     0.0,
+     77.8,
+     99.8,
+     99.7
+    ],
+    "share": 21.3,
+    "by": "grow"
+   },
+   "gaadi ka khiskaav": {
+    "poly": [
+     [
+      99.8,
+      68.9
+     ],
+     [
+      99.8,
+      77.2
+     ],
+     [
+      0.0,
+      76.9
+     ],
+     [
+      0.3,
+      69.2
+     ]
+    ],
+    "box": [
+     0.0,
+     68.9,
+     99.8,
+     77.2
+    ],
+    "share": 8.5,
+    "by": "sam"
+   },
+   "tika hua number": {
+    "poly": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.6,
+      57.8
+     ],
+     [
+      4.4,
+      54.7
+     ],
+     [
+      7.5,
+      58.3
+     ],
+     [
+      11.1,
+      55.3
+     ],
+     [
+      22.7,
+      57.8
+     ],
+     [
+      23.6,
+      49.4
+     ],
+     [
+      26.2,
+      50.8
+     ],
+     [
+      24.4,
+      53.3
+     ],
+     [
+      25.3,
+      58.3
+     ],
+     [
+      41.1,
+      57.8
+     ],
+     [
+      46.4,
+      53.6
+     ],
+     [
+      56.2,
+      58.1
+     ],
+     [
+      68.0,
+      57.8
+     ],
+     [
+      70.5,
+      54.7
+     ],
+     [
+      74.4,
+      57.8
+     ],
+     [
+      79.7,
+      57.8
+     ],
+     [
+      81.1,
+      54.7
+     ],
+     [
+      85.3,
+      57.8
+     ],
+     [
+      99.8,
+      56.7
+     ],
+     [
+      99.8,
+      12.5
+     ],
+     [
+      49.4,
+      10.6
+     ],
+     [
+      28.0,
+      6.1
+     ],
+     [
+      22.7,
+      1.9
+     ],
+     [
+      17.3,
+      3.3
+     ],
+     [
+      15.6,
+      0.0
+     ]
+    ],
+    "box": [
+     0.0,
+     0.0,
+     99.8,
+     58.3
+    ],
+    "share": 43.8,
+    "by": "grow"
+   },
+   "Velocity teer": {
+    "poly": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      57.2
+     ],
+     [
+      1.4,
+      58.3
+     ],
+     [
+      4.2,
+      55.0
+     ],
+     [
+      7.3,
+      58.3
+     ],
+     [
+      10.8,
+      55.6
+     ],
+     [
+      21.9,
+      58.3
+     ],
+     [
+      23.8,
+      54.4
+     ],
+     [
+      25.3,
+      58.6
+     ],
+     [
+      41.6,
+      58.1
+     ],
+     [
+      43.3,
+      54.2
+     ],
+     [
+      47.8,
+      53.6
+     ],
+     [
+      56.2,
+      58.3
+     ],
+     [
+      68.0,
+      58.1
+     ],
+     [
+      70.5,
+      55.0
+     ],
+     [
+      72.2,
+      58.3
+     ],
+     [
+      79.5,
+      58.3
+     ],
+     [
+      81.1,
+      55.0
+     ],
+     [
+      85.3,
+      58.1
+     ],
+     [
+      99.8,
+      57.2
+     ],
+     [
+      99.8,
+      16.4
+     ],
+     [
+      98.0,
+      13.6
+     ],
+     [
+      94.4,
+      16.1
+     ],
+     [
+      86.4,
+      12.5
+     ],
+     [
+      85.2,
+      15.6
+     ],
+     [
+      77.2,
+      12.8
+     ],
+     [
+      62.8,
+      14.2
+     ],
+     [
+      58.8,
+      11.1
+     ],
+     [
+      56.4,
+      13.3
+     ],
+     [
+      30.0,
+      7.5
+     ],
+     [
+      13.3,
+      0.0
+     ]
+    ],
+    "box": [
+     0.0,
+     0.0,
+     99.8,
+     58.6
+    ],
+    "share": 42.4,
+    "by": "grow"
+   }
+  },
+  "areas_v": 5
+ },
+ "source": {
+  "faces": "aankh",
+  "clear": "aankh",
+  "at": "ai-place",
+  "flow": "ai-place",
+  "parts": "ai-place",
+  "type": "ai-place",
+  "areas": "aankh"
+ },
+ "used_in": [],
+ "verdicts": [],
+ "file": "pictures/camera-sadak.jpg"
+}

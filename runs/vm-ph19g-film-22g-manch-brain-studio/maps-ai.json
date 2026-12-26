@@ -1,0 +1,839 @@
+{
+ "schema": "bie.world-map/1",
+ "worlds": {
+  "Seedhi sadak": {
+   "picture": "sadak",
+   "type": "photo",
+   "at": {
+    "sadak": [
+     50,
+     76
+    ],
+    "x-axis": [
+     [
+      8,
+      77.2
+     ],
+     [
+      22.3,
+      77.2
+     ],
+     [
+      36.9,
+      77.2
+     ],
+     [
+      51.5,
+      77.2
+     ],
+     [
+      66.1,
+      77.2
+     ],
+     [
+      80.6,
+      77.2
+     ],
+     [
+      95.2,
+      77.2
+     ]
+    ],
+    "khamba (O)": [
+     22.3,
+     73
+    ],
+    "+20 m": [
+     51.5,
+     73
+    ],
+    "+30 m": [
+     66.1,
+     73
+    ],
+    "+50 m": [
+     94.6,
+     73
+    ],
+    "baayein (−)": [
+     10,
+     73
+    ],
+    "daayein (+)": [
+     80.6,
+     73
+    ],
+    "aage": [
+     70,
+     73
+    ],
+    "Gaadi": [
+     50.5,
+     73
+    ],
+    "Velocity teer": [
+     57,
+     67
+    ],
+    "teer ki lambaai": [
+     55,
+     67
+    ],
+    "disha": [
+     60,
+     67
+    ],
+    "Path length lakeer": [
+     [
+      22.3,
+      76
+     ],
+     [
+      51.5,
+      76
+     ],
+     [
+      80.6,
+      76
+     ]
+    ],
+    "Displacement teer": [
+     [
+      22.3,
+      80.5
+     ],
+     [
+      80.6,
+      80.5
+     ]
+    ],
+    "Ghadi": [
+     21.7,
+     50.4
+    ],
+    "Speedometer": [
+     87.7,
+     52.8
+    ],
+    "Gaadi ka dashboard": [
+     87.7,
+     47.3
+    ],
+    "Sutra": [
+     52,
+     22
+    ],
+    "upar sutra ki jagah": [
+     52,
+     17
+    ]
+   },
+   "people": [
+    {
+     "face": [
+      32.1,
+      67.6
+     ],
+     "mouth": [
+      32.2,
+      68.3
+     ],
+     "voice": "woman"
+    }
+   ],
+   "clear": [
+    [
+     52,
+     10
+    ],
+    [
+     66,
+     40
+    ],
+    [
+     40,
+     38
+    ]
+   ],
+   "parts": [
+    {
+     "id": "gaadi",
+     "name": "Gaadi",
+     "seen": "side",
+     "looks": "small red hatchback, seen exactly from the side, facing right",
+     "box": [
+      46,
+      69.3,
+      55,
+      76.6
+     ],
+     "inside": [
+      [
+       48.5,
+       71.5
+      ],
+      [
+       51,
+       72
+      ],
+      [
+       53,
+       73.5
+      ],
+      [
+       47.8,
+       75.5
+      ],
+      [
+       52.8,
+       75.5
+      ]
+     ],
+     "outside": [
+      [
+       44.5,
+       73
+      ],
+      [
+       56.5,
+       73
+      ],
+      [
+       50.5,
+       68
+      ],
+      [
+       50.5,
+       78.3
+      ]
+     ]
+    },
+    {
+     "id": "ghadi",
+     "name": "Ghadi",
+     "seen": "front",
+     "looks": "round white clock face with tick marks and one green hand",
+     "box": [
+      18.3,
+      44.6,
+      25,
+      56.4
+     ],
+     "inside": [
+      [
+       21.7,
+       50.4
+      ],
+      [
+       21.6,
+       46.5
+      ],
+      [
+       19.8,
+       53
+      ],
+      [
+       23.6,
+       53
+      ]
+     ],
+     "outside": [
+      [
+       16.5,
+       50
+      ],
+      [
+       27,
+       50
+      ],
+      [
+       21.7,
+       43
+      ],
+      [
+       21.6,
+       59
+      ]
+     ]
+    }
+   ]
+  },
+  "Ghar aur dukaan": {
+   "picture": "gali",
+   "type": "photo",
+   "at": {
+    "ghar": [
+     11,
+     61
+    ],
+    "dukaan": [
+     89,
+     60
+    ],
+    "Paidal yatri": [
+     25.5,
+     66
+    ],
+    "beech ki gali": [
+     52,
+     79
+    ],
+    "zoom ka chhota hissa": [
+     40,
+     79
+    ],
+    "aage": [
+     46,
+     79
+    ],
+    "Path length lakeer": [
+     [
+      24,
+      79.5
+     ],
+     [
+      52,
+      79.5
+     ],
+     [
+      80,
+      79.5
+     ]
+    ],
+    "Displacement teer": [
+     [
+      24,
+      71
+     ],
+     [
+      80,
+      71
+     ]
+    ],
+    "Velocity teer": [
+     35,
+     62
+    ],
+    "zyada": [
+     60,
+     14
+    ],
+    "zyada wali taraf": [
+     60,
+     26
+    ],
+    "kam": [
+     74,
+     34
+    ],
+    "kam wali taraf": [
+     74,
+     26
+    ]
+   },
+   "levels": {
+    "zyada": 14,
+    "kam": 34
+   },
+   "people": [
+    {
+     "face": [
+      27.3,
+      57.5
+     ],
+     "mouth": [
+      27.5,
+      59.2
+     ],
+     "voice": "man"
+    }
+   ],
+   "clear": [
+    [
+     44,
+     20
+    ],
+    [
+     88,
+     22
+    ],
+    [
+     40,
+     46
+    ]
+   ],
+   "parts": [
+    {
+     "id": "yatri",
+     "name": "Paidal yatri",
+     "seen": "side",
+     "looks": "young man in a maroon shirt and dark grey trousers walking, side view, facing right",
+     "box": [
+      21,
+      54.5,
+      30.6,
+      80.5
+     ],
+     "inside": [
+      [
+       26.6,
+       57.5
+      ],
+      [
+       25.5,
+       63
+      ],
+      [
+       25.5,
+       68.5
+      ],
+      [
+       23.5,
+       75.5
+      ],
+      [
+       28,
+       76.5
+      ]
+     ],
+     "outside": [
+      [
+       33,
+       60
+      ],
+      [
+       33,
+       71
+      ],
+      [
+       20,
+       64
+      ],
+      [
+       26,
+       83
+      ],
+      [
+       24,
+       52
+      ]
+     ]
+    }
+   ]
+  },
+  "Limit ki patti": {
+   "picture": "limit-patti",
+   "type": "cutaway",
+   "at": {
+    "3.84 ka nishaan": [
+     31.3,
+     35
+    ],
+    "3.92": [
+     74,
+     35
+    ],
+    "Limit ka nishaan": [
+     31.3,
+     30
+    ],
+    "Ratio ka bindu": [
+     74,
+     35
+    ],
+    "velocity": [
+     31.3,
+     22
+    ],
+    "Δt patti": [
+     [
+      12.1,
+      61.6
+     ],
+     [
+      90,
+      61.6
+     ]
+    ]
+   },
+   "clear": [
+    [
+     50,
+     15
+    ],
+    [
+     50,
+     48
+    ],
+    [
+     50,
+     76
+    ]
+   ]
+  },
+  "Position-time graph": {
+   "picture": "graph",
+   "type": "cutaway",
+   "at": {
+    "Position-time graph": [
+     28,
+     45
+    ],
+    "Curve": [
+     38.8,
+     67
+    ],
+    "P": [
+     32.6,
+     75.8
+    ],
+    "Chord": [
+     32.2,
+     70.4
+    ],
+    "Tangent": [
+     32.6,
+     75.8
+    ],
+    "Slope ka tikona": [
+     41,
+     81
+    ],
+    "Table 2.1": [
+     80,
+     30
+    ],
+    "Sutra": [
+     80,
+     66
+    ],
+    "Limit ka nishaan": [
+     90,
+     48
+    ],
+    "v = dx/dt": [
+     50,
+     62
+    ],
+    "|v| = speed": [
+     50,
+     69
+    ],
+    "Δt patti": [
+     [
+      19.6,
+      87.5
+     ],
+     [
+      44.9,
+      87.5
+     ]
+    ]
+   },
+   "levels": {
+    "P₁": 86.6,
+    "P₂": 54.2
+   },
+   "clear": [
+    [
+     80,
+     12
+    ],
+    [
+     80,
+     82
+    ],
+    [
+     70,
+     50
+    ]
+   ],
+   "parts": [
+    {
+     "id": "chord",
+     "name": "Chord",
+     "seen": "",
+     "looks": "straight thick amber line between two dots on the curve",
+     "box": [
+      18.5,
+      53,
+      46,
+      88
+     ],
+     "inside": [
+      [
+       22,
+       83.5
+      ],
+      [
+       32.2,
+       70.4
+      ],
+      [
+       42,
+       58
+      ]
+     ],
+     "outside": [
+      [
+       30,
+       76
+      ],
+      [
+       26,
+       70
+      ],
+      [
+       36,
+       58
+      ],
+      [
+       40,
+       76
+      ]
+     ]
+    }
+   ]
+  },
+  "Camera wali sadak": {
+   "picture": "camera-sadak",
+   "type": "photo",
+   "at": {
+    "Camera": [
+     24.5,
+     51.5
+    ],
+    "Photo": [
+     17.3,
+     21
+    ],
+    "3 s": [
+     35,
+     80
+    ],
+    "4 s": [
+     50,
+     80
+    ],
+    "5 s": [
+     65,
+     80
+    ],
+    "camera ki do click": [
+     [
+      35,
+      80
+     ],
+     [
+      65,
+      80
+     ]
+    ],
+    "click ka 4 s ki or paas aana": [
+     44,
+     80
+    ],
+    "click ka beech ka gap": [
+     50,
+     81
+    ],
+    "click ke beech ka gap": [
+     50,
+     81
+    ],
+    "do photo mein gaadi ka khiskaav": [
+     40,
+     21
+    ],
+    "gaadi ka khiskaav": [
+     51,
+     73
+    ],
+    "tika hua number": [
+     80,
+     40
+    ],
+    "Velocity teer": [
+     61,
+     50
+    ]
+   },
+   "flow": {
+    "what": "Gaadi",
+    "points": [
+     [
+      3,
+      62
+     ],
+     [
+      30,
+      62
+     ],
+     [
+      70,
+      62
+     ],
+     [
+      97,
+      62
+     ]
+    ]
+   },
+   "clear": [
+    [
+     55,
+     20
+    ],
+    [
+     88,
+     16
+    ],
+    [
+     40,
+     44
+    ]
+   ],
+   "parts": [
+    {
+     "id": "photo",
+     "name": "Photo",
+     "seen": "front",
+     "looks": "white-bordered printed photograph of a red hatchback on a road",
+     "box": [
+      7,
+      6.8,
+      27.6,
+      35.3
+     ],
+     "inside": [
+      [
+       17,
+       21
+      ],
+      [
+       11,
+       12
+      ],
+      [
+       24,
+       31
+      ],
+      [
+       8.2,
+       20
+      ]
+     ],
+     "outside": [
+      [
+       30,
+       20
+      ],
+      [
+       17,
+       38.5
+      ],
+      [
+       5,
+       20
+      ],
+      [
+       17,
+       4
+      ]
+     ]
+    }
+   ]
+  },
+  "Gaadi ka dashboard": {
+   "picture": "dashboard",
+   "type": "photo",
+   "at": {
+    "Speedometer": [
+     50.2,
+     65.7
+    ]
+   },
+   "flow": {
+    "what": "raasta",
+    "points": [
+     [
+      50.2,
+      14
+     ],
+     [
+      50.5,
+      22
+     ],
+     [
+      50.8,
+      31
+     ]
+    ]
+   },
+   "clear": [
+    [
+     22,
+     55
+    ],
+    [
+     80,
+     55
+    ],
+    [
+     80,
+     45
+    ]
+   ],
+   "parts": [
+    {
+     "id": "sui",
+     "name": "Speedometer",
+     "seen": "front",
+     "looks": "the speedometer's long red needle with its round hub",
+     "box": [
+      40.5,
+      61.5,
+      52.5,
+      85
+     ],
+     "inside": [
+      [
+       50.2,
+       65.7
+      ],
+      [
+       47.2,
+       71
+      ],
+      [
+       44.5,
+       77.5
+      ],
+      [
+       42.2,
+       82.5
+      ]
+     ],
+     "outside": [
+      [
+       45.5,
+       67
+      ],
+      [
+       53,
+       72
+      ],
+      [
+       40,
+       75
+      ],
+      [
+       55,
+       62
+      ]
+     ]
+    }
+   ]
+  }
+ }
+}

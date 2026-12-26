@@ -1,0 +1,568 @@
+{
+ "schema": "bie.picture-card/1",
+ "id": "9167c7e36ed6fa466fb21e71a453dd57de5cc4b0",
+ "picture": "graph",
+ "world": "Position-time graph",
+ "size": [
+  1672,
+  941
+ ],
+ "prompt": "16:9 clean graph on one sheet of smooth matte white paper seen straight on, soft even light, crisp and exact like a carefully drawn textbook figure. A faint light-grey square grid covers only the graph area, from x 10 to x 62 and y 8 to y 78. Two crisp black axes with small arrowheads: the vertical axis along x 10 from y 80 up to y 5, the horizontal axis along y 78 from x 8 to x 65, each with small evenly spaced tick marks and no numbers. One smooth, thick, deep-blue curve rises from left to right and gets steeper, passing exactly through these points: (x 10, y 75.8), (x 22.5, y 70.4), (x 28.8, y 66.0), (x 35, y 60.1), (x 41.3, y 52.5), (x 47.5, y 43.0), (x 53.8, y 31.4), (x 60, y 17.5). Five small solid black dots on the curve at (x 22.5, y 70.4), (x 28.8, y 66.0), (x 35, y 60.1), (x 41.3, y 52.5) and (x 47.5, y 43.0). One straight thick amber line joins only the two dots at (x 22.5, y 70.4) and (x 47.5, y 43.0) and ends exactly at them. The whole right part of the paper (x 66 to x 96, y 5 to y 82) is plain and empty, for a small table and formulas drawn later. Kept empty inside the graph area, with nothing drawn: the grid below the curve and right of the amber line (x 49 to 62, y 38 to 56) for two short formulas, the strip just above the horizontal axis from x 22 to x 48 (y 73 to 77) for a bar, and the grid on both sides of the middle dot at (x 35, y 60.1) where a straight line touching the curve will be drawn later from about (x 22.5, y 73.5) to (x 47.5, y 46.7). No tangent line, no triangles, no other lines, dots or shapes. No text, no letters, no numbers, no symbols, no logos anywhere, no captions, no watermark.",
+ "naksha": {
+  "people": [],
+  "clear": {
+   "big": [
+    {
+     "at": [
+      79.7,
+      75.0
+     ],
+     "box": [
+      62.5,
+      69.4,
+      96.9,
+      80.6
+     ],
+     "busy": -0.0
+    },
+    {
+     "at": [
+      79.7,
+      41.7
+     ],
+     "box": [
+      62.5,
+      36.1,
+      96.9,
+      47.2
+     ],
+     "busy": -0.0
+    },
+    {
+     "at": [
+      79.7,
+      22.2
+     ],
+     "box": [
+      62.5,
+      16.7,
+      96.9,
+      27.8
+     ],
+     "busy": -0.0
+    },
+    {
+     "at": [
+      79.7,
+      52.8
+     ],
+     "box": [
+      62.5,
+      47.2,
+      96.9,
+      58.3
+     ],
+     "busy": 0.0
+    }
+   ],
+   "label": [
+    {
+     "at": [
+      75.0,
+      73.6
+     ],
+     "box": [
+      67.2,
+      69.4,
+      82.8,
+      77.8
+     ],
+     "busy": -0.0
+    },
+    {
+     "at": [
+      70.3,
+      40.3
+     ],
+     "box": [
+      62.5,
+      36.1,
+      78.1,
+      44.4
+     ],
+     "busy": -0.0
+    },
+    {
+     "at": [
+      85.9,
+      20.8
+     ],
+     "box": [
+      78.1,
+      16.7,
+      93.8,
+      25.0
+     ],
+     "busy": -0.0
+    },
+    {
+     "at": [
+      70.3,
+      9.7
+     ],
+     "box": [
+      62.5,
+      5.6,
+      78.1,
+      13.9
+     ],
+     "busy": 0.0
+    }
+   ],
+   "mark": [
+    {
+     "at": [
+      78.9,
+      73.6
+     ],
+     "box": [
+      75.0,
+      69.4,
+      82.8,
+      77.8
+     ],
+     "busy": -0.0
+    },
+    {
+     "at": [
+      66.4,
+      40.3
+     ],
+     "box": [
+      62.5,
+      36.1,
+      70.3,
+      44.4
+     ],
+     "busy": -0.0
+    },
+    {
+     "at": [
+      89.8,
+      20.8
+     ],
+     "box": [
+      85.9,
+      16.7,
+      93.8,
+      25.0
+     ],
+     "busy": -0.0
+    },
+    {
+     "at": [
+      50.8,
+      62.5
+     ],
+     "box": [
+      46.9,
+      58.3,
+      54.7,
+      66.7
+     ],
+     "busy": 0.0
+    }
+   ]
+  },
+  "at": {
+   "Position-time graph": [
+    28,
+    45
+   ],
+   "Curve": [
+    38.8,
+    67
+   ],
+   "P": [
+    32.6,
+    75.8
+   ],
+   "Chord": [
+    32.2,
+    70.4
+   ],
+   "Tangent": [
+    32.6,
+    75.8
+   ],
+   "Slope ka tikona": [
+    41,
+    81
+   ],
+   "Table 2.1": [
+    80,
+    30
+   ],
+   "Sutra": [
+    80,
+    66
+   ],
+   "Limit ka nishaan": [
+    90,
+    48
+   ],
+   "v = dx/dt": [
+    50,
+    62
+   ],
+   "|v| = speed": [
+    50,
+    69
+   ],
+   "Δt patti": [
+    [
+     19.6,
+     87.5
+    ],
+    [
+     44.9,
+     87.5
+    ]
+   ]
+  },
+  "parts": [
+   {
+    "id": "chord",
+    "name": "Chord",
+    "seen": "",
+    "looks": "straight thick amber line between two dots on the curve",
+    "box": [
+     18.5,
+     53,
+     46,
+     88
+    ],
+    "inside": [
+     [
+      22,
+      83.5
+     ],
+     [
+      32.2,
+      70.4
+     ],
+     [
+      42,
+      58
+     ]
+    ],
+    "outside": [
+     [
+      30,
+      76
+     ],
+     [
+      26,
+      70
+     ],
+     [
+      36,
+      58
+     ],
+     [
+      40,
+      76
+     ]
+    ]
+   }
+  ],
+  "levels": {
+   "P₁": 86.6,
+   "P₂": 54.2
+  },
+  "type": "cutaway",
+  "areas": {
+   "Position-time graph": {
+    "poly": [
+     [
+      5.2,
+      3.6
+     ],
+     [
+      58.9,
+      8.3
+     ],
+     [
+      61.7,
+      93.3
+     ],
+     [
+      4.7,
+      93.6
+     ]
+    ],
+    "box": [
+     4.7,
+     3.6,
+     61.7,
+     93.6
+    ],
+    "share": 14.6,
+    "by": "grow"
+   },
+   "Slope ka tikona": {
+    "poly": [
+     [
+      5.9,
+      6.1
+     ],
+     [
+      5.9,
+      48.9
+     ],
+     [
+      8.1,
+      50.6
+     ],
+     [
+      6.1,
+      53.3
+     ],
+     [
+      8.1,
+      55.3
+     ],
+     [
+      6.1,
+      57.8
+     ],
+     [
+      8.1,
+      59.7
+     ],
+     [
+      6.1,
+      62.2
+     ],
+     [
+      8.1,
+      63.9
+     ],
+     [
+      6.1,
+      66.7
+     ],
+     [
+      8.1,
+      68.6
+     ],
+     [
+      6.1,
+      70.6
+     ],
+     [
+      8.1,
+      73.1
+     ],
+     [
+      6.1,
+      74.7
+     ],
+     [
+      8.1,
+      77.5
+     ],
+     [
+      6.1,
+      90.6
+     ],
+     [
+      20.2,
+      84.7
+     ],
+     [
+      20.2,
+      81.1
+     ],
+     [
+      23.9,
+      80.0
+     ],
+     [
+      22.8,
+      76.7
+     ],
+     [
+      25.0,
+      78.6
+     ],
+     [
+      37.5,
+      62.5
+     ],
+     [
+      36.9,
+      59.2
+     ],
+     [
+      43.9,
+      54.4
+     ],
+     [
+      46.4,
+      48.9
+     ],
+     [
+      45.0,
+      46.4
+     ],
+     [
+      49.4,
+      41.1
+     ],
+     [
+      50.2,
+      48.1
+     ],
+     [
+      47.3,
+      49.7
+     ],
+     [
+      58.6,
+      50.6
+     ],
+     [
+      58.3,
+      71.1
+     ],
+     [
+      42.8,
+      71.1
+     ],
+     [
+      42.2,
+      61.7
+     ],
+     [
+      33.4,
+      75.6
+     ],
+     [
+      33.0,
+      84.4
+     ],
+     [
+      30.9,
+      78.3
+     ],
+     [
+      22.3,
+      85.6
+     ],
+     [
+      43.9,
+      85.6
+     ],
+     [
+      45.2,
+      92.5
+     ],
+     [
+      60.2,
+      92.5
+     ],
+     [
+      58.9,
+      8.3
+     ]
+    ],
+    "box": [
+     5.9,
+     6.1,
+     60.2,
+     92.5
+    ],
+    "share": 15.6,
+    "by": "grow"
+   },
+   "v = dx/dt": {
+    "poly": [
+     [
+      58.6,
+      50.0
+     ],
+     [
+      58.6,
+      71.1
+     ],
+     [
+      42.2,
+      71.1
+     ],
+     [
+      42.2,
+      61.9
+     ],
+     [
+      47.3,
+      49.7
+     ]
+    ],
+    "box": [
+     42.2,
+     49.7,
+     58.6,
+     71.1
+    ],
+    "share": 3.3,
+    "by": "grow"
+   },
+   "|v| = speed": {
+    "poly": [
+     [
+      58.6,
+      50.0
+     ],
+     [
+      58.6,
+      71.1
+     ],
+     [
+      42.2,
+      71.1
+     ],
+     [
+      42.2,
+      61.9
+     ],
+     [
+      47.3,
+      49.7
+     ]
+    ],
+    "box": [
+     42.2,
+     49.7,
+     58.6,
+     71.1
+    ],
+    "share": 3.3,
+    "by": "grow"
+   }
+  },
+  "areas_v": 5
+ },
+ "source": {
+  "faces": "aankh",
+  "clear": "aankh",
+  "at": "ai-place",
+  "parts": "ai-place",
+  "levels": "ai-place",
+  "type": "ai-place",
+  "areas": "aankh"
+ },
+ "used_in": [],
+ "verdicts": [],
+ "file": "pictures/graph.jpg"
+}

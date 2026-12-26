@@ -1,0 +1,874 @@
+{
+ "schema": "bie.picture-card/1",
+ "id": "ce40841b15967c3a0bcd7ccbebf74674eb4b3949",
+ "picture": "gali",
+ "world": "Ghar aur dukaan",
+ "size": [
+  1672,
+  941
+ ],
+ "prompt": "16:9 wide real photograph, natural colours, documentary quality, everything sharp, soft morning daylight from the left. A quiet, straight, level lane of pale packed earth in a small Indian town, seen exactly from the side from a slightly raised viewpoint across an open dusty ground; the lane runs perfectly straight from the left edge to the right edge between y 62 and y 70. At the left end (x 8 to 23, y 34 to 64) a small one-storey house with white walls, a brown roof and a closed wooden door facing the lane. At the right end (x 78 to 92, y 40 to 64) a small kirana shop with a blue rolling shutter half open and a plain empty board above it. One young Indian man in a maroon shirt and dark grey trousers walks alone on the lane just right of the house (from x 25 to x 29, y 49 to 68), seen exactly from the side, facing right, mid-stride, the whole figure from head to shoes in view, his face in clear profile. Between the house and the shop the lane is empty and open from x 30 to x 76: no people, no animals, no carts, no poles, no trees in front of it. Behind the lane a long low plain wall and a few distant trees, nothing taller than y 44 between x 26 and x 76. A wide clear pale blue sky above, completely empty from x 28 to x 94 and y 3 to y 33. In front of the lane plain open dusty ground from y 70 to the bottom, clear and even from y 71 to y 82. Nothing stands in front of the man, the house or the shop. Places kept empty for the film's own marks, with nothing drawn on them: the lane's own surface from the house to the shop for a path line; the plain ground from x 16 to x 85 at y 73 to 79 for a straight displacement arrow; the air just ahead of the man at chest height (x 30 to 40, y 53 to 58) for his velocity arrow; the middle stretch of the lane around x 52; a short stretch of the lane around x 40 for a close look, and the lane just ahead of it around x 46; two side-by-side empty columns in the sky for two comparison bars, one at x 56 to 64 and one at x 70 to 78, each from y 6 to y 32. No text, no letters, no numbers, no logos, no signs anywhere, no captions, no watermark.",
+ "naksha": {
+  "people": [
+   {
+    "face": [
+     26.8,
+     57.2
+    ],
+    "box": [
+     26.3,
+     56.0,
+     27.3,
+     58.4
+    ],
+    "mouth": [
+     27.0,
+     57.9
+    ],
+    "voice": "man",
+    "score": 0.86,
+    "seen": "aankh"
+   }
+  ],
+  "clear": {
+   "big": [
+    {
+     "at": [
+      50.0,
+      11.1
+     ],
+     "box": [
+      32.8,
+      5.6,
+      67.2,
+      16.7
+     ],
+     "busy": 0.03
+    },
+    {
+     "at": [
+      51.6,
+      52.8
+     ],
+     "box": [
+      34.4,
+      47.2,
+      68.8,
+      58.3
+     ],
+     "busy": 0.031
+    },
+    {
+     "at": [
+      20.3,
+      25.0
+     ],
+     "box": [
+      3.1,
+      19.4,
+      37.5,
+      30.6
+     ],
+     "busy": 0.032
+    },
+    {
+     "at": [
+      76.6,
+      30.6
+     ],
+     "box": [
+      59.4,
+      25.0,
+      93.8,
+      36.1
+     ],
+     "busy": 0.032
+    }
+   ],
+   "label": [
+    {
+     "at": [
+      10.9,
+      23.6
+     ],
+     "box": [
+      3.1,
+      19.4,
+      18.8,
+      27.8
+     ],
+     "busy": 0.027
+    },
+    {
+     "at": [
+      54.7,
+      9.7
+     ],
+     "box": [
+      46.9,
+      5.6,
+      62.5,
+      13.9
+     ],
+     "busy": 0.028
+    },
+    {
+     "at": [
+      81.2,
+      12.5
+     ],
+     "box": [
+      73.4,
+      8.3,
+      89.1,
+      16.7
+     ],
+     "busy": 0.028
+    },
+    {
+     "at": [
+      39.1,
+      40.3
+     ],
+     "box": [
+      31.2,
+      36.1,
+      46.9,
+      44.4
+     ],
+     "busy": 0.029
+    }
+   ],
+   "mark": [
+    {
+     "at": [
+      66.4,
+      51.4
+     ],
+     "box": [
+      62.5,
+      47.2,
+      70.3,
+      55.6
+     ],
+     "busy": 0.025
+    },
+    {
+     "at": [
+      11.7,
+      26.4
+     ],
+     "box": [
+      7.8,
+      22.2,
+      15.6,
+      30.6
+     ],
+     "busy": 0.026
+    },
+    {
+     "at": [
+      52.3,
+      9.7
+     ],
+     "box": [
+      48.4,
+      5.6,
+      56.2,
+      13.9
+     ],
+     "busy": 0.026
+    },
+    {
+     "at": [
+      35.2,
+      12.5
+     ],
+     "box": [
+      31.2,
+      8.3,
+      39.1,
+      16.7
+     ],
+     "busy": 0.027
+    }
+   ]
+  },
+  "at": {
+   "ghar": [
+    11,
+    61
+   ],
+   "dukaan": [
+    89,
+    60
+   ],
+   "Paidal yatri": [
+    25.5,
+    66
+   ],
+   "beech ki gali": [
+    52,
+    79
+   ],
+   "zoom ka chhota hissa": [
+    40,
+    79
+   ],
+   "aage": [
+    46,
+    79
+   ],
+   "Path length lakeer": [
+    [
+     24,
+     79.5
+    ],
+    [
+     52,
+     79.5
+    ],
+    [
+     80,
+     79.5
+    ]
+   ],
+   "Displacement teer": [
+    [
+     24,
+     71
+    ],
+    [
+     80,
+     71
+    ]
+   ],
+   "Velocity teer": [
+    35,
+    62
+   ],
+   "zyada": [
+    60,
+    14
+   ],
+   "zyada wali taraf": [
+    60,
+    26
+   ],
+   "kam": [
+    74,
+    34
+   ],
+   "kam wali taraf": [
+    74,
+    26
+   ]
+  },
+  "parts": [
+   {
+    "id": "yatri",
+    "name": "Paidal yatri",
+    "seen": "side",
+    "looks": "young man in a maroon shirt and dark grey trousers walking, side view, facing right",
+    "box": [
+     21,
+     54.5,
+     30.6,
+     80.5
+    ],
+    "inside": [
+     [
+      26.6,
+      57.5
+     ],
+     [
+      25.5,
+      63
+     ],
+     [
+      25.5,
+      68.5
+     ],
+     [
+      23.5,
+      75.5
+     ],
+     [
+      28,
+      76.5
+     ]
+    ],
+    "outside": [
+     [
+      33,
+      60
+     ],
+     [
+      33,
+      71
+     ],
+     [
+      20,
+      64
+     ],
+     [
+      26,
+      83
+     ],
+     [
+      24,
+      52
+     ]
+    ]
+   }
+  ],
+  "levels": {
+   "zyada": 14,
+   "kam": 34
+  },
+  "type": "photo",
+  "areas": {
+   "ghar": {
+    "poly": [
+     [
+      21.1,
+      44.4
+     ],
+     [
+      23.1,
+      55.0
+     ],
+     [
+      20.9,
+      75.0
+     ],
+     [
+      18.0,
+      76.4
+     ],
+     [
+      0.0,
+      76.4
+     ],
+     [
+      0.0,
+      43.9
+     ]
+    ],
+    "box": [
+     0.0,
+     43.9,
+     23.1,
+     76.4
+    ],
+    "share": 7.0,
+    "by": "sam"
+   },
+   "Paidal yatri": {
+    "poly": [
+     [
+      25.8,
+      58.9
+     ],
+     [
+      25.6,
+      58.9
+     ],
+     [
+      25.0,
+      60.0
+     ],
+     [
+      25.0,
+      60.3
+     ],
+     [
+      24.8,
+      60.6
+     ],
+     [
+      24.8,
+      61.9
+     ],
+     [
+      24.7,
+      62.2
+     ],
+     [
+      24.7,
+      62.8
+     ],
+     [
+      24.4,
+      63.3
+     ],
+     [
+      24.4,
+      64.2
+     ],
+     [
+      24.1,
+      65.0
+     ],
+     [
+      24.2,
+      65.3
+     ],
+     [
+      24.2,
+      65.6
+     ],
+     [
+      24.4,
+      65.6
+     ],
+     [
+      24.8,
+      66.4
+     ],
+     [
+      24.8,
+      67.5
+     ],
+     [
+      25.2,
+      66.9
+     ],
+     [
+      25.3,
+      66.9
+     ],
+     [
+      25.5,
+      66.7
+     ],
+     [
+      26.1,
+      66.7
+     ],
+     [
+      26.2,
+      66.9
+     ],
+     [
+      26.4,
+      66.9
+     ],
+     [
+      26.6,
+      66.7
+     ],
+     [
+      26.7,
+      66.7
+     ],
+     [
+      26.7,
+      66.4
+     ],
+     [
+      27.3,
+      65.3
+     ],
+     [
+      27.2,
+      65.0
+     ],
+     [
+      27.0,
+      64.2
+     ],
+     [
+      26.7,
+      63.6
+     ],
+     [
+      26.7,
+      60.0
+     ],
+     [
+      26.6,
+      59.7
+     ],
+     [
+      26.6,
+      59.4
+     ],
+     [
+      26.4,
+      59.4
+     ],
+     [
+      26.2,
+      59.2
+     ],
+     [
+      25.9,
+      59.2
+     ]
+    ],
+    "box": [
+     24.1,
+     58.9,
+     27.3,
+     67.5
+    ],
+    "share": 0.2,
+    "by": "sam"
+   },
+   "beech ki gali": {
+    "poly": [
+     [
+      99.8,
+      78.1
+     ],
+     [
+      32.0,
+      78.1
+     ],
+     [
+      30.0,
+      80.0
+     ],
+     [
+      99.8,
+      81.1
+     ]
+    ],
+    "box": [
+     30.0,
+     78.1,
+     99.8,
+     81.1
+    ],
+    "share": 2.9,
+    "by": "sam"
+   },
+   "zoom ka chhota hissa": {
+    "poly": [
+     [
+      99.8,
+      78.1
+     ],
+     [
+      31.6,
+      78.1
+     ],
+     [
+      30.0,
+      80.6
+     ],
+     [
+      99.8,
+      81.1
+     ]
+    ],
+    "box": [
+     30.0,
+     78.1,
+     99.8,
+     81.1
+    ],
+    "share": 2.9,
+    "by": "sam"
+   },
+   "aage": {
+    "poly": [
+     [
+      99.8,
+      78.3
+     ],
+     [
+      31.9,
+      78.1
+     ],
+     [
+      30.0,
+      80.0
+     ],
+     [
+      99.8,
+      81.1
+     ]
+    ],
+    "box": [
+     30.0,
+     78.1,
+     99.8,
+     81.1
+    ],
+    "share": 2.9,
+    "by": "sam"
+   },
+   "Velocity teer": {
+    "poly": [
+     [
+      0.0,
+      8.9
+     ],
+     [
+      0.0,
+      43.3
+     ],
+     [
+      20.9,
+      43.9
+     ],
+     [
+      22.8,
+      55.3
+     ],
+     [
+      20.8,
+      56.1
+     ],
+     [
+      19.7,
+      51.4
+     ],
+     [
+      16.7,
+      58.6
+     ],
+     [
+      10.8,
+      58.3
+     ],
+     [
+      10.9,
+      61.1
+     ],
+     [
+      17.7,
+      61.4
+     ],
+     [
+      18.9,
+      66.7
+     ],
+     [
+      22.2,
+      61.1
+     ],
+     [
+      24.1,
+      63.1
+     ],
+     [
+      26.1,
+      54.4
+     ],
+     [
+      27.2,
+      63.9
+     ],
+     [
+      46.2,
+      61.4
+     ],
+     [
+      53.0,
+      64.2
+     ],
+     [
+      55.6,
+      61.4
+     ],
+     [
+      69.7,
+      64.7
+     ],
+     [
+      69.2,
+      61.7
+     ],
+     [
+      72.5,
+      58.3
+     ],
+     [
+      78.8,
+      61.1
+     ],
+     [
+      78.1,
+      50.0
+     ],
+     [
+      81.1,
+      42.5
+     ],
+     [
+      99.8,
+      43.9
+     ],
+     [
+      99.8,
+      29.7
+     ],
+     [
+      97.2,
+      26.1
+     ],
+     [
+      85.5,
+      26.9
+     ],
+     [
+      76.6,
+      21.7
+     ],
+     [
+      66.7,
+      24.7
+     ],
+     [
+      54.5,
+      20.6
+     ],
+     [
+      37.5,
+      21.7
+     ],
+     [
+      6.7,
+      7.8
+     ]
+    ],
+    "box": [
+     0.0,
+     7.8,
+     99.8,
+     66.7
+    ],
+    "share": 34.6,
+    "by": "grow"
+   },
+   "zyada": {
+    "poly": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      28.6
+     ],
+     [
+      1.9,
+      30.8
+     ],
+     [
+      0.0,
+      36.4
+     ],
+     [
+      5.8,
+      30.0
+     ],
+     [
+      14.7,
+      36.1
+     ],
+     [
+      18.0,
+      31.7
+     ],
+     [
+      20.8,
+      34.7
+     ],
+     [
+      27.2,
+      34.2
+     ],
+     [
+      30.0,
+      44.4
+     ],
+     [
+      33.9,
+      41.9
+     ],
+     [
+      42.8,
+      47.8
+     ],
+     [
+      44.8,
+      45.0
+     ],
+     [
+      58.6,
+      46.7
+     ],
+     [
+      59.7,
+      49.7
+     ],
+     [
+      55.3,
+      53.6
+     ],
+     [
+      58.1,
+      57.5
+     ],
+     [
+      71.9,
+      56.1
+     ],
+     [
+      76.1,
+      52.2
+     ],
+     [
+      75.6,
+      47.8
+     ],
+     [
+      77.5,
+      45.3
+     ],
+     [
+      78.0,
+      52.2
+     ],
+     [
+      80.9,
+      42.2
+     ],
+     [
+      99.8,
+      43.3
+     ],
+     [
+      99.8,
+      0.0
+     ]
+    ],
+    "box": [
+     0.0,
+     0.0,
+     99.8,
+     57.5
+    ],
+    "share": 42.9,
+    "by": "grow"
+   }
+  },
+  "areas_v": 5
+ },
+ "source": {
+  "faces": "aankh",
+  "clear": "aankh",
+  "at": "ai-place",
+  "parts": "ai-place",
+  "levels": "ai-place",
+  "type": "ai-place",
+  "areas": "aankh"
+ },
+ "used_in": [],
+ "verdicts": [],
+ "file": "pictures/gali.jpg"
+}

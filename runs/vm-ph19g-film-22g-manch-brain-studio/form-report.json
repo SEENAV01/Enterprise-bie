@@ -1,0 +1,61 @@
+{
+ "gaps": [
+  "line 3: mitna, but its badlaav names none of ['Velocity teer']",
+  "line 10: mitna, but its badlaav names none of ['Velocity teer']",
+  "line 17: screen words '≥': no table says how to show them",
+  "line 24: bharna-khaali, but nothing of the kit fills and no water rises",
+  "line 24: label '|v|' is not said in the line",
+  "line 28: mitna, but its badlaav names none of ['Velocity teer', 'Sutra']",
+  "line 29: a graph is asked for but no curve in graph_data fits",
+  "line 32: bharna-khaali, but nothing of the kit fills and no water rises",
+  "line 33: a graph is asked for but no curve in graph_data fits",
+  "line 36: bharna-khaali, but nothing of the kit fills and no water rises",
+  "line 40: bharna-khaali, but nothing of the kit fills and no water rises"
+ ],
+ "shots": 16,
+ "lines": 42,
+ "jagah": [],
+ "manch": [
+  "S2",
+  "S4"
+ ],
+ "raftaar": {
+  "drishya_second": 16.3,
+  "sabse_lamba": 32.6
+ },
+ "missing_voices": 0,
+ "checks": {
+  "problems": [
+   "S11 sentence 6: labels 'v = dx/dt' and '|v| = speed' are 7% apart, on top of each other; keep two labels (pins, and the end of a labelled move) at least 8% apart",
+   "S3 sentence 2: unsketch 'teer2' is not a sketch drawn earlier in this shot",
+   "S8 sentence 1: the chhaya asks this line to show a thing that fills (kriya bharna-khaali), but nothing on the screen moves or changes; show it (a move, a part's act, an effect, a step)",
+   "S13 sentence 1: the chhaya asks this line to show a thing that fills (kriya bharna-khaali), but nothing on the screen moves or changes; show it (a move, a part's act, an effect, a step)",
+   "S16 sentence 1: the chhaya asks this line to show a thing that fills (kriya bharna-khaali), but nothing on the screen moves or changes; show it (a move, a part's act, an effect, a step)",
+   "S11 sentence 5: the line says something turns ('ghoomkar'); show it turning: the turning part of the picture turns (acts: turn or spin), or a spin effect on a diagram"
+  ],
+  "dream_problems": [
+   "S3 sentence 2: unsketch 'teer2' is not a sketch drawn earlier in this shot"
+  ],
+  "pictures": [
+   "shot S2: no picture in pictures.json",
+   "shot S4: no picture in pictures.json"
+  ]
+ },
+ "fixes": [
+  "line 19 raasta: 'ghar → dukaan; ghar → beech ki gali → ghar → dukaan' -> 'ghar → beech ki gali → ghar → dukaan'",
+  "line 19 dekhna: 'do yatri: ek ghar se seedha dukaan; doosra beech ki gali tak jaa kar laute, phir dukaan; doosre ki peeli lakeer lambi, dono ka narangi teer 300 m' -> 'yatri ghar se beech ki gali tak jaa kar laute, phir dukaan tak; uski peeli lakeer badhti jaaye aur 300 m se lambi ho; aakhir mein narangi teer seedha ghar se dukaan, 300 m: seedha raasta sabse chhota'",
+  "line 24 dekhna: 'hari Δt patti 0 ki or sikude; do bindu (speed aur |v|) number line par ek hi jagah ki or' -> \"hari Δt patti 0 ki or sikude; ratio ka ek hi bindu number line par 3.92 se 3.84 ki or khiske, us par 'speed' aur '|v|' dono naam saath\"",
+  "line 33 dekhna: 'chord P ke gird ghoom kar tangent bane; saath ke chhote khaane mein table ke number 3.84 par tikein' -> 'chord ke dono sire curve par P ki or khisken; chord neeche P tak aate hue thoda ghoome (slope 3.92 se 3.84) aur P par tangent ban jaaye; saath ke chhote khaane mein table ke number 3.84 par tikein'",
+  "line 35 raasta: '+20 m → aage → +20 m' -> 'khamba (O) → +20 m'",
+  "line 35 dekhna: 'wahi thami gaadi: ghadi ruki, gaadi aage khisakne ki koshish kare aur laut aaye; sawaal chaal se' -> 'gaadi chalte-chalte +20 m par ek photo ki tarah jam jaaye aur ghadi ki sui bhi ruk jaaye: chalti gaadi ka ek pal, Δt = 0; sawaal chaal se'"
+ ],
+ "sawaal": {
+  "asked": 14,
+  "passed": 12,
+  "failed": [
+   "L2: '; phir baayein chale, teer palte aur' is on the screen — '; phir baayein chale, teer palte aur' not shown",
+   "L24: '|v|' is on the screen — '|v|' not shown"
+  ],
+  "unchecked": 72
+ }
+}
