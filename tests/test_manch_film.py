@@ -574,7 +574,7 @@ class TaughtByPh18e(unittest.TestCase):
         from bie.brain import manch
         # the bridge: t_par 0 s at line 3; a supposition's 20 s at line 1 must not stand before it
         self.assertEqual(manch.forward((3, 0.0), [(1, 20.0), (4, 20.0), (5, 30.0), (7, 50.0), (8, 20.0), (8, 50.0)]),
-                         [(3, 0.0), (4, 20.0), (5, 30.0), (7, 50.0), (8, 50.0)])
+                         [(3, 0.0), (4, 20.0), (5, 30.0), (7, 50.0)])                    # line 8's 50 s: clock runs on
         self.assertEqual(manch.forward(None, [(2, 5.0), (3, 1.0), (4, 9.0)]), [(2, 5.0), (4, 9.0)])
         self.assertTrue(manch.SUPPOSE.search("Bindu maan kar 400 metre, yaani 20 second"))
         self.assertTrue(manch.SUPPOSE.search("Train ko bindu maano toh"))
@@ -674,6 +674,49 @@ class TaughtByPh19b(unittest.TestCase):
         self.assertTrue({(1, "secant", None, 3.0, 5.0), (3, "secant", None, 3.5, 4.5), (3, "secant", None, 3.9, 4.1),
                          (5, "tangent", 4.0, None, None)} <= marks)
         self.assertFalse([m for m in marks if m[0] == 2])                      # "un 2 second" is a stretch, no moment
+
+class TaughtByPh19a(unittest.TestCase):
+    """Job ph19a (2.2a): the pole's short trip watched from one place; the highway's clock not started at its end."""
+
+    def model(self):
+        m = json.loads((ROOT / "bie" / "brain" / "saancha" / "gati_namune" / "keph102_2_2.json").read_text(encoding="utf-8"))
+        return m
+
+    def run_scene(self, model, scene, says, point):
+        from unittest import mock
+        from bie.brain import manch
+        from bie.brain.saancha import gati
+        model = dict(model, drishya=[scene])
+        script = {"parts": [{"points": [{"id": point, "says": says}]}]}
+        question = {"heading": {"section": "2.2"}, "course": "Physics", "teacher_lines": [{"roman": x, "point": point} for x in says]}
+        with mock.patch.object(gati, "sab", lambda: ["m"]), mock.patch.object(gati, "lao", lambda name: model):
+            plan = manch.plan(question, script, "Physics")
+            plan["dekha_se"] = {}
+            film = {"shots": [{"id": "S1", "place": manch.WORLD + scene["naam"], "visual": {"type": "photo"},
+                               "sentences": [{"roman": x} for x in says]}]}
+            return plan, manch.apply(film, plan)["shots"][0]["visual"]["manch"]
+
+    def test_the_pole_and_the_whole_short_trip_are_in_one_look(self):
+        m = self.model()
+        scene = {"naam": "Khamba", "cheez": ["khambagaadi"], "jagah": "sadak", "kahan": ["2.2-k2 lines 1-4"]}
+        says = ["Bijli ka khamba origin O hai.", "Gaadi khambe se 20 m daayein hai.", "Woh 50 m tak jaati hai.",
+                "Phir wapas 30 m par aati hai."]
+        plan, form = self.run_scene(m, scene, says, "2.2-k2")
+        (cam,) = form["cams"]
+        self.assertEqual(cam["mode"], "fixed")
+        self.assertLess(cam["c"] - cam["w"] / 2, 0.0)                                  # O in view
+        self.assertGreater(cam["c"] + cam["w"] / 2, 50.0)                              # and the far end of the trip
+
+    def test_the_trips_end_said_first_does_not_start_the_clock(self):
+        m = self.model()
+        m["likha"] = [f for f in m["likha"] if f["kahan"].startswith("2.2-k3")]
+        scene = {"naam": "Highway", "cheez": ["highway"], "jagah": "sadak", "kahan": ["2.2-k3 lines 5-10"]}
+        says = ["x"] * 4 + ["Do shehar 200 km door hain; gaadi ko 4 ghante lage.", "Average velocity 50 km per ghanta.",
+                            "Par safar mein raftaar badalti rahi.", "Signal par sui 0, highway par 80, bheed mein 30.",
+                            "Speedometer us pal ki tezi batata hai.", "Average poore safar ka hota hai."]
+        plan, form = self.run_scene(m, scene, says, "2.2-k3")
+        self.assertNotIn(14400.0, [float(x[1]) for x in plan["scenes"][0]["moments"]])
+        self.assertTrue(all(a["t"] < 14000 for a in form.get("anchors") or []))
 
 class Built(unittest.TestCase):
     def test_the_player_draws_the_stage_and_its_clock_runs(self):

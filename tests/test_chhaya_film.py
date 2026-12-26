@@ -380,6 +380,18 @@ class ACutPartOnAnArrowLine(unittest.TestCase):
                        z, texts={1: "Earth kisaan ko bhi saath le ja rahi hai."})
         self.assertEqual([(a["part"], a["with_part"]) for a in s[0]["acts"] if a["do"] in ("go", "push")], [("earth", "")])
 
+    def test_a_stopwatch_never_carries_the_car(self):
+        # job ph19a (2.2a): the stopwatch flew across the sky with the car as its "pusher" and left a copy behind
+        z = {"Sadak aur khamba": {"at": {"khamba": [20, 60], "50 m": [80, 60]},
+                                  "parts": [{"id": "gaadi", "name": "Gaadi", "box": [15, 55, 25, 65]},
+                                            {"id": "ghadi", "name": "Ghadi", "box": [70, 10, 80, 20]}]}}
+        s, _ = written([{"n": 1, "duniya": "Sadak aur khamba", "shape": "ek baat", "kriya": "le jaana",
+                         "cheezein": ["Gaadi", "Ghadi"], "raasta": "khamba → 50 m",
+                         "dekhna": "gaadi khambe se 50 m tak chale, ghadi saath chale"}], z,
+                       texts={1: "Gaadi khambe se 50 metre tak le jaati hai, ghadi saath chalti hai."})
+        (act,) = [a for a in s[0]["acts"] if a.get("part") == "gaadi"]
+        self.assertEqual((act["do"], act["with_part"]), ("go", ""))
+
 class AQuotedQuestionWord(unittest.TestCase):
     """Job ph18f (2.1f): "kab", "kahan", "kyon?" quoted in lines that ask nothing stood on the board to the film's end."""
 

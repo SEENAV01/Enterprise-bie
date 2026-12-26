@@ -464,6 +464,10 @@ def mover(line: dict, vastu: dict, made=(), ends=()) -> str:
 
 # the dekhna's word for a part going (a narrower list than GOES above, for choosing which part goes)
 PART_GOES = re.compile(r"(?i)\baa\s+jaa\w*|\bjaaye\b|\bsarak|\bchale\b|\bchalti\b|\bghus|\bpahunch|\bbadh\w*\s+jaa|\brakh[ae]\s+jaa|\bude\b")
+# a thing that measures or shows never pushes or carries (job ph19a, 2.2a: the stopwatch flew across the sky with the
+# car as its "pusher" on lines 1, 6 and 32, and left a copy behind)
+INSTRUMENT = re.compile(r"(?i)ghadi|stopwatch|clock|meter\b|speedometer|naksha|graph|board|camera|taraa?ju|scale\b|"
+                        r"number line|thermometer|sui\b")
 ON_WHEELS = re.compile(r"(?i)\btrain\b|\bgaadi\b|\brail\b|\bengine\b|\bcar\b|\bbus\b|\btruck\b|\bcycle\b|\bscooter\b|"
                        r"\bbike\b|\bauto\b|\btram\b|\bmetro\b|\blocal\b")
 
@@ -2732,7 +2736,7 @@ class Writer:
             route_words = norm(row.get("raasta"))
             pusher = parts[1] if len(parts) > 1 and CARRIED.search(dek + " " + norm(text)) and not (
                 norm(parts[1].get("name")) and re.search(r"(?<!\w)" + re.escape(norm(parts[1].get("name")).split()[-1]) + r"(?!\w)",
-                                                         route_words)) else {}
+                                                         route_words)) and not INSTRUMENT.search(str(parts[1].get("name") or "")) else {}
             do = "try" if back else ("push" if pusher else "go")
             # a "pusher" many times the thing's size carries it (the train the ball rolls in): the camera stays whole so
             # both are seen going; a close follow saw only the ball (job ph13d, 2.1d line 21)
