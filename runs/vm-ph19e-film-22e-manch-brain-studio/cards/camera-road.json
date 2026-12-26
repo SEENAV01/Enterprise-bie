@@ -1,0 +1,796 @@
+{
+ "schema": "bie.picture-card/1",
+ "id": "2a32f7c7844200d04ede62558b48f41f62fa9f70",
+ "picture": "camera-road",
+ "world": "Camera wali sadak",
+ "size": [
+  1672,
+  941
+ ],
+ "prompt": "16:9 real photograph in natural daylight of a quiet straight two-lane road in a clean Indian suburb, seen exactly from the side at road level from a short distance, everything sharp, natural colour. The road runs straight from the left edge to the right edge across the middle of the picture (grey asphalt from y 44 % to y 62 %), with a thin white edge line. A small red hatchback car (about 4 m long), seen exactly from the side and facing right, stands on the near lane, its body from x 20 % to x 38 % and its wheels on the road at y 60 %: whole, fully in view, with nothing in front of it; the road ahead of it, up to the right edge, is open and empty. On the far side of the road, on a grass verge, one black camera on a black tripod stands at x 80 % (camera head at y 34 %, feet at y 43 %), pointing across the road. Behind the far verge are low trees and a low wall, with open pale sky above (y 0 to 24 %), plain and empty. The near side, from the road's edge at y 62 % down to the bottom of the picture, is a plain smooth grey concrete footpath, completely empty. Where each name of this picture sits (BIE draws every mark later, keep these places plain): Camera at the camera head x 80 % y 34 %; do photo mein gaadi ka khiskaav and gaadi ka khiskaav in the empty sky at x 50 % y 12 %; on the empty footpath a time strip at y 70 % with 3 s at x 31 %, 4 s at x 50 % and 5 s at x 69 % (camera ki do click at x 31 % and x 69 %, click ka 4 s ki or paas aana at x 44 %, click ke beech ka gap and click ka beech ka gap at x 50 % y 66 %); Average ka number and tika hua number at x 50 % y 79 %. No people, no other vehicles, no poles, signs or trees in front of the road or the car. No text, no letters, no numbers, no number-plate characters, no logos anywhere.",
+ "naksha": {
+  "people": [],
+  "clear": {
+   "big": [
+    {
+     "at": [
+      29.7,
+      11.1
+     ],
+     "box": [
+      12.5,
+      5.6,
+      46.9,
+      16.7
+     ],
+     "busy": 0.03
+    },
+    {
+     "at": [
+      76.6,
+      11.1
+     ],
+     "box": [
+      59.4,
+      5.6,
+      93.8,
+      16.7
+     ],
+     "busy": 0.031
+    },
+    {
+     "at": [
+      31.2,
+      75.0
+     ],
+     "box": [
+      14.1,
+      69.4,
+      48.4,
+      80.6
+     ],
+     "busy": 0.16
+    },
+    {
+     "at": [
+      71.9,
+      75.0
+     ],
+     "box": [
+      54.7,
+      69.4,
+      89.1,
+      80.6
+     ],
+     "busy": 0.185
+    }
+   ],
+   "label": [
+    {
+     "at": [
+      79.7,
+      18.1
+     ],
+     "box": [
+      71.9,
+      13.9,
+      87.5,
+      22.2
+     ],
+     "busy": 0.027
+    },
+    {
+     "at": [
+      37.5,
+      15.3
+     ],
+     "box": [
+      29.7,
+      11.1,
+      45.3,
+      19.4
+     ],
+     "busy": 0.027
+    },
+    {
+     "at": [
+      89.1,
+      9.7
+     ],
+     "box": [
+      81.2,
+      5.6,
+      96.9,
+      13.9
+     ],
+     "busy": 0.028
+    },
+    {
+     "at": [
+      10.9,
+      9.7
+     ],
+     "box": [
+      3.1,
+      5.6,
+      18.8,
+      13.9
+     ],
+     "busy": 0.028
+    }
+   ],
+   "mark": [
+    {
+     "at": [
+      33.6,
+      18.1
+     ],
+     "box": [
+      29.7,
+      13.9,
+      37.5,
+      22.2
+     ],
+     "busy": 0.022
+    },
+    {
+     "at": [
+      89.8,
+      15.3
+     ],
+     "box": [
+      85.9,
+      11.1,
+      93.8,
+      19.4
+     ],
+     "busy": 0.025
+    },
+    {
+     "at": [
+      75.8,
+      18.1
+     ],
+     "box": [
+      71.9,
+      13.9,
+      79.7,
+      22.2
+     ],
+     "busy": 0.025
+    },
+    {
+     "at": [
+      7.0,
+      9.7
+     ],
+     "box": [
+      3.1,
+      5.6,
+      10.9,
+      13.9
+     ],
+     "busy": 0.026
+    }
+   ]
+  },
+  "at": {
+   "Camera": [
+    80.1,
+    36.7
+   ],
+   "3 s": [
+    31.0,
+    70.0
+   ],
+   "4 s": [
+    50.0,
+    70.0
+   ],
+   "5 s": [
+    69.0,
+    70.0
+   ],
+   "camera ki do click": [
+    [
+     31.0,
+     70.0
+    ],
+    [
+     69.0,
+     70.0
+    ]
+   ],
+   "click ke beech ka gap": [
+    40.0,
+    70.0
+   ],
+   "click ka beech ka gap": [
+    40.0,
+    70.0
+   ],
+   "click ka 4 s ki or paas aana": [
+    60.0,
+    70.0
+   ],
+   "do photo mein gaadi ka khiskaav": [
+    40.0,
+    10.0
+   ],
+   "gaadi ka khiskaav": [
+    60.0,
+    10.0
+   ],
+   "Average ka number": [
+    86.0,
+    74.0
+   ],
+   "tika hua number": [
+    86.0,
+    74.0
+   ],
+   "Gaadi": [
+    28.0,
+    50.0
+   ]
+  },
+  "type": "photo",
+  "areas": {
+   "3 s": {
+    "poly": [
+     [
+      99.8,
+      65.6
+     ],
+     [
+      99.8,
+      99.7
+     ],
+     [
+      0.0,
+      99.7
+     ],
+     [
+      0.0,
+      65.6
+     ]
+    ],
+    "box": [
+     0.0,
+     65.6,
+     99.8,
+     99.7
+    ],
+    "share": 34.4,
+    "by": "grow"
+   },
+   "4 s": {
+    "poly": [
+     [
+      99.8,
+      65.3
+     ],
+     [
+      99.8,
+      99.7
+     ],
+     [
+      0.0,
+      99.7
+     ],
+     [
+      0.0,
+      65.3
+     ]
+    ],
+    "box": [
+     0.0,
+     65.3,
+     99.8,
+     99.7
+    ],
+    "share": 34.4,
+    "by": "grow"
+   },
+   "5 s": {
+    "poly": [
+     [
+      99.8,
+      65.3
+     ],
+     [
+      99.8,
+      99.7
+     ],
+     [
+      0.0,
+      99.7
+     ],
+     [
+      0.0,
+      65.3
+     ]
+    ],
+    "box": [
+     0.0,
+     65.3,
+     99.8,
+     99.7
+    ],
+    "share": 34.4,
+    "by": "grow"
+   },
+   "click ke beech ka gap": {
+    "poly": [
+     [
+      99.8,
+      65.6
+     ],
+     [
+      99.8,
+      99.7
+     ],
+     [
+      0.0,
+      99.7
+     ],
+     [
+      0.0,
+      65.6
+     ]
+    ],
+    "box": [
+     0.0,
+     65.6,
+     99.8,
+     99.7
+    ],
+    "share": 34.4,
+    "by": "grow"
+   },
+   "click ka beech ka gap": {
+    "poly": [
+     [
+      99.8,
+      65.6
+     ],
+     [
+      99.8,
+      99.7
+     ],
+     [
+      0.0,
+      99.7
+     ],
+     [
+      0.0,
+      65.6
+     ]
+    ],
+    "box": [
+     0.0,
+     65.6,
+     99.8,
+     99.7
+    ],
+    "share": 34.4,
+    "by": "grow"
+   },
+   "click ka 4 s ki or paas aana": {
+    "poly": [
+     [
+      99.8,
+      65.3
+     ],
+     [
+      99.8,
+      99.7
+     ],
+     [
+      0.0,
+      99.7
+     ],
+     [
+      0.0,
+      65.3
+     ]
+    ],
+    "box": [
+     0.0,
+     65.3,
+     99.8,
+     99.7
+    ],
+    "share": 34.4,
+    "by": "grow"
+   },
+   "do photo mein gaadi ka khiskaav": {
+    "poly": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      24.2
+     ],
+     [
+      8.4,
+      18.3
+     ],
+     [
+      10.6,
+      21.1
+     ],
+     [
+      9.5,
+      24.4
+     ],
+     [
+      16.2,
+      20.6
+     ],
+     [
+      26.7,
+      21.9
+     ],
+     [
+      26.9,
+      26.7
+     ],
+     [
+      29.7,
+      26.9
+     ],
+     [
+      28.3,
+      30.8
+     ],
+     [
+      32.2,
+      32.5
+     ],
+     [
+      34.4,
+      27.5
+     ],
+     [
+      36.7,
+      31.7
+     ],
+     [
+      42.2,
+      27.2
+     ],
+     [
+      43.0,
+      33.9
+     ],
+     [
+      46.6,
+      21.7
+     ],
+     [
+      50.9,
+      22.5
+     ],
+     [
+      53.1,
+      17.8
+     ],
+     [
+      54.5,
+      23.3
+     ],
+     [
+      58.9,
+      21.7
+     ],
+     [
+      58.3,
+      25.3
+     ],
+     [
+      64.2,
+      32.5
+     ],
+     [
+      69.4,
+      28.1
+     ],
+     [
+      77.8,
+      37.5
+     ],
+     [
+      81.7,
+      28.6
+     ],
+     [
+      91.7,
+      33.1
+     ],
+     [
+      91.7,
+      28.1
+     ],
+     [
+      97.0,
+      25.8
+     ],
+     [
+      97.8,
+      33.9
+     ],
+     [
+      99.8,
+      28.1
+     ],
+     [
+      99.8,
+      0.0
+     ]
+    ],
+    "box": [
+     0.0,
+     0.0,
+     99.8,
+     37.5
+    ],
+    "share": 26.7,
+    "by": "grow"
+   },
+   "gaadi ka khiskaav": {
+    "poly": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      24.2
+     ],
+     [
+      8.4,
+      18.3
+     ],
+     [
+      10.6,
+      21.1
+     ],
+     [
+      9.5,
+      24.4
+     ],
+     [
+      16.2,
+      20.6
+     ],
+     [
+      26.7,
+      21.9
+     ],
+     [
+      26.9,
+      26.7
+     ],
+     [
+      29.8,
+      27.2
+     ],
+     [
+      28.3,
+      30.8
+     ],
+     [
+      32.2,
+      32.5
+     ],
+     [
+      35.9,
+      27.5
+     ],
+     [
+      36.7,
+      31.7
+     ],
+     [
+      42.2,
+      27.2
+     ],
+     [
+      43.0,
+      33.9
+     ],
+     [
+      46.6,
+      21.7
+     ],
+     [
+      50.9,
+      22.5
+     ],
+     [
+      53.1,
+      17.8
+     ],
+     [
+      54.5,
+      23.3
+     ],
+     [
+      58.9,
+      21.7
+     ],
+     [
+      58.3,
+      25.3
+     ],
+     [
+      64.2,
+      32.5
+     ],
+     [
+      69.4,
+      28.1
+     ],
+     [
+      77.8,
+      37.5
+     ],
+     [
+      81.7,
+      28.6
+     ],
+     [
+      91.7,
+      33.1
+     ],
+     [
+      91.7,
+      28.1
+     ],
+     [
+      97.0,
+      25.8
+     ],
+     [
+      97.8,
+      33.9
+     ],
+     [
+      99.8,
+      28.1
+     ],
+     [
+      99.8,
+      0.0
+     ]
+    ],
+    "box": [
+     0.0,
+     0.0,
+     99.8,
+     37.5
+    ],
+    "share": 26.7,
+    "by": "grow"
+   },
+   "Average ka number": {
+    "poly": [
+     [
+      99.8,
+      65.6
+     ],
+     [
+      99.8,
+      99.7
+     ],
+     [
+      0.0,
+      99.7
+     ],
+     [
+      0.0,
+      65.6
+     ]
+    ],
+    "box": [
+     0.0,
+     65.6,
+     99.8,
+     99.7
+    ],
+    "share": 34.4,
+    "by": "grow"
+   },
+   "tika hua number": {
+    "poly": [
+     [
+      99.8,
+      65.6
+     ],
+     [
+      99.8,
+      99.7
+     ],
+     [
+      0.0,
+      99.7
+     ],
+     [
+      0.0,
+      65.6
+     ]
+    ],
+    "box": [
+     0.0,
+     65.6,
+     99.8,
+     99.7
+    ],
+    "share": 34.4,
+    "by": "grow"
+   },
+   "Gaadi": {
+    "poly": [
+     [
+      25.6,
+      46.9
+     ],
+     [
+      30.2,
+      47.2
+     ],
+     [
+      33.1,
+      47.8
+     ],
+     [
+      33.4,
+      50.6
+     ],
+     [
+      33.4,
+      52.2
+     ],
+     [
+      33.1,
+      55.6
+     ],
+     [
+      32.7,
+      56.9
+     ],
+     [
+      25.9,
+      56.4
+     ],
+     [
+      25.8,
+      56.1
+     ]
+    ],
+    "box": [
+     25.6,
+     46.9,
+     33.4,
+     56.9
+    ],
+    "share": 0.7,
+    "by": "sam"
+   }
+  },
+  "areas_v": 5
+ },
+ "source": {
+  "faces": "aankh",
+  "clear": "aankh",
+  "at": "ai-place",
+  "type": "ai-place",
+  "areas": "aankh"
+ },
+ "used_in": [],
+ "verdicts": [],
+ "file": "pictures/camera-road.jpg"
+}

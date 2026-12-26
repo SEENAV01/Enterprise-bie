@@ -1,0 +1,637 @@
+{
+ "schema": "bie.picture-card/1",
+ "id": "1976bc20ceca2f2f742bd668722dd3bd17716ffe",
+ "picture": "dashboard",
+ "world": "Gaadi ka dashboard",
+ "size": [
+  1672,
+  941
+ ],
+ "prompt": "16:9 real photograph from inside a small red hatchback car, taken from between the two front seats, looking straight ahead at the dashboard and out through the windscreen, natural daylight, everything sharp, natural colour. Through the windscreen (the upper part, y 4 % to y 44 %): a straight clean city road going ahead into the distance with dashed white lane marks, its lanes empty, and close on the left roadside one traffic signal on a black pole: a black signal box from x 14 % to x 22 % and y 8 % to y 36 % with three round lamps one above the other, the top red lamp dark, the middle amber lamp dark and the bottom green lamp lit; nothing in front of the signal. The short red bonnet of the car shows at the bottom of the windscreen (y 38 % to y 44 %). The dashboard below is matte dark grey. In its middle, exactly face-on to the camera, one single large round analog speedometer dial, a perfect circle centred at x 50 % y 64 % and about 26 % of the picture tall (from y 51 % to y 77 %): a black face, a ring of white tick marks along a 240-degree arc from the lower left over the top to the lower right, no numerals, a small round hub at the centre and one thin red needle from the hub pointing at the first tick at the lower left (zero). Nothing in front of the dial; no steering wheel in front of it (the steering wheel is out of view). Where each name of this picture sits: Speedometer at the dial's centre x 50 % y 64 %; Traffic signal at its green lamp, x 18 % y 30 %. The bottom 18 % of the picture is plain dark dashboard. No people, no hands. No text, no letters, no numbers, no logos anywhere.",
+ "naksha": {
+  "people": [],
+  "clear": {
+   "big": [
+    {
+     "at": [
+      50.0,
+      66.7
+     ],
+     "box": [
+      32.8,
+      61.1,
+      67.2,
+      72.2
+     ],
+     "busy": 0.532
+    },
+    {
+     "at": [
+      53.1,
+      38.9
+     ],
+     "box": [
+      35.9,
+      33.3,
+      70.3,
+      44.4
+     ],
+     "busy": 0.658
+    },
+    {
+     "at": [
+      82.8,
+      52.8
+     ],
+     "box": [
+      65.6,
+      47.2,
+      100.0,
+      58.3
+     ],
+     "busy": 0.894
+    },
+    {
+     "at": [
+      17.2,
+      52.8
+     ],
+     "box": [
+      0.0,
+      47.2,
+      34.4,
+      58.3
+     ],
+     "busy": 0.895
+    }
+   ],
+   "label": [
+    {
+     "at": [
+      92.2,
+      73.6
+     ],
+     "box": [
+      84.4,
+      69.4,
+      100.0,
+      77.8
+     ],
+     "busy": 0.282
+    },
+    {
+     "at": [
+      7.8,
+      73.6
+     ],
+     "box": [
+      0.0,
+      69.4,
+      15.6,
+      77.8
+     ],
+     "busy": 0.29
+    },
+    {
+     "at": [
+      67.2,
+      76.4
+     ],
+     "box": [
+      59.4,
+      72.2,
+      75.0,
+      80.6
+     ],
+     "busy": 0.322
+    },
+    {
+     "at": [
+      32.8,
+      76.4
+     ],
+     "box": [
+      25.0,
+      72.2,
+      40.6,
+      80.6
+     ],
+     "busy": 0.354
+    }
+   ],
+   "mark": [
+    {
+     "at": [
+      8.6,
+      70.8
+     ],
+     "box": [
+      4.7,
+      66.7,
+      12.5,
+      75.0
+     ],
+     "busy": 0.084
+    },
+    {
+     "at": [
+      91.4,
+      70.8
+     ],
+     "box": [
+      87.5,
+      66.7,
+      95.3,
+      75.0
+     ],
+     "busy": 0.113
+    },
+    {
+     "at": [
+      50.8,
+      62.5
+     ],
+     "box": [
+      46.9,
+      58.3,
+      54.7,
+      66.7
+     ],
+     "busy": 0.133
+    },
+    {
+     "at": [
+      50.8,
+      76.4
+     ],
+     "box": [
+      46.9,
+      72.2,
+      54.7,
+      80.6
+     ],
+     "busy": 0.186
+    }
+   ]
+  },
+  "at": {
+   "Speedometer": [
+    49.9,
+    68.0
+   ],
+   "Traffic signal": [
+    19.3,
+    16.6
+   ]
+  },
+  "parts": [
+   {
+    "id": "speedometer",
+    "name": "Speedometer",
+    "seen": "front",
+    "looks": "the thin red needle of the speedometer with its round hub, from the dial's centre down-left to the zero tick (the box is centred on the hub, the needle's pivot)",
+    "box": [
+     42.4,
+     62.9,
+     57.4,
+     76.7
+    ],
+    "inside": [
+     [
+      49.9,
+      69.8
+     ],
+     [
+      48.2,
+      71.4
+     ],
+     [
+      46.5,
+      73.1
+     ],
+     [
+      44.8,
+      74.7
+     ]
+    ],
+    "outside": [
+     [
+      44.0,
+      70.5
+     ],
+     [
+      48.5,
+      76.5
+     ],
+     [
+      53.5,
+      72.0
+     ],
+     [
+      49.9,
+      64.0
+     ]
+    ]
+   },
+   {
+    "id": "traffic-signal",
+    "name": "Traffic signal",
+    "seen": "front",
+    "looks": "black signal box with three round lamps, red and amber dark, the bottom green lamp lit",
+    "box": [
+     15.6,
+     3.0,
+     23.0,
+     30.0
+    ],
+    "inside": [
+     [
+      19.4,
+      8.5
+     ],
+     [
+      19.4,
+      16.5
+     ],
+     [
+      19.4,
+      24.4
+     ]
+    ],
+    "outside": [
+     [
+      13.5,
+      20.0
+     ],
+     [
+      25.5,
+      12.0
+     ],
+     [
+      17.4,
+      38.0
+     ]
+    ]
+   }
+  ],
+  "type": "photo",
+  "areas": {
+   "Speedometer": {
+    "poly": [
+     [
+      58.6,
+      70.0
+     ],
+     [
+      58.3,
+      72.5
+     ],
+     [
+      57.8,
+      75.0
+     ],
+     [
+      57.0,
+      77.2
+     ],
+     [
+      56.1,
+      79.2
+     ],
+     [
+      55.0,
+      80.6
+     ],
+     [
+      53.8,
+      81.9
+     ],
+     [
+      52.5,
+      83.1
+     ],
+     [
+      51.1,
+      83.6
+     ],
+     [
+      49.7,
+      83.6
+     ],
+     [
+      48.3,
+      83.3
+     ],
+     [
+      46.9,
+      82.8
+     ],
+     [
+      45.6,
+      81.9
+     ],
+     [
+      44.4,
+      80.6
+     ],
+     [
+      43.3,
+      78.9
+     ],
+     [
+      42.5,
+      76.9
+     ],
+     [
+      41.7,
+      74.7
+     ],
+     [
+      41.2,
+      72.2
+     ],
+     [
+      40.9,
+      69.7
+     ],
+     [
+      40.8,
+      67.2
+     ],
+     [
+      40.9,
+      64.7
+     ],
+     [
+      41.2,
+      62.2
+     ],
+     [
+      41.9,
+      60.0
+     ],
+     [
+      42.7,
+      57.8
+     ],
+     [
+      43.6,
+      55.8
+     ],
+     [
+      44.7,
+      54.2
+     ],
+     [
+      45.8,
+      52.8
+     ],
+     [
+      47.2,
+      51.9
+     ],
+     [
+      48.6,
+      51.4
+     ],
+     [
+      50.0,
+      51.1
+     ],
+     [
+      51.4,
+      51.4
+     ],
+     [
+      52.7,
+      51.9
+     ],
+     [
+      54.1,
+      53.1
+     ],
+     [
+      55.2,
+      54.4
+     ],
+     [
+      56.2,
+      56.1
+     ],
+     [
+      57.2,
+      58.1
+     ],
+     [
+      57.8,
+      60.3
+     ],
+     [
+      58.4,
+      62.5
+     ],
+     [
+      58.8,
+      65.0
+     ],
+     [
+      58.8,
+      67.5
+     ]
+    ],
+    "box": [
+     40.8,
+     51.1,
+     58.8,
+     83.6
+    ],
+    "share": 4.2,
+    "by": "grow"
+   },
+   "Traffic signal": {
+    "poly": [
+     [
+      19.1,
+      19.7
+     ],
+     [
+      18.8,
+      19.4
+     ],
+     [
+      18.6,
+      19.2
+     ],
+     [
+      18.3,
+      18.9
+     ],
+     [
+      18.1,
+      18.6
+     ],
+     [
+      18.0,
+      18.3
+     ],
+     [
+      17.8,
+      17.8
+     ],
+     [
+      17.7,
+      17.5
+     ],
+     [
+      17.7,
+      16.9
+     ],
+     [
+      17.7,
+      16.7
+     ],
+     [
+      17.7,
+      16.1
+     ],
+     [
+      17.8,
+      15.6
+     ],
+     [
+      17.8,
+      15.3
+     ],
+     [
+      18.0,
+      14.7
+     ],
+     [
+      18.3,
+      14.4
+     ],
+     [
+      18.4,
+      14.2
+     ],
+     [
+      18.8,
+      14.2
+     ],
+     [
+      18.9,
+      13.9
+     ],
+     [
+      19.2,
+      13.9
+     ],
+     [
+      19.5,
+      13.9
+     ],
+     [
+      19.7,
+      13.9
+     ],
+     [
+      20.0,
+      13.9
+     ],
+     [
+      20.3,
+      14.2
+     ],
+     [
+      20.5,
+      14.4
+     ],
+     [
+      20.6,
+      14.7
+     ],
+     [
+      20.8,
+      15.3
+     ],
+     [
+      20.9,
+      15.6
+     ],
+     [
+      21.1,
+      16.1
+     ],
+     [
+      21.1,
+      16.4
+     ],
+     [
+      21.1,
+      16.9
+     ],
+     [
+      21.1,
+      17.5
+     ],
+     [
+      21.1,
+      17.8
+     ],
+     [
+      20.9,
+      18.3
+     ],
+     [
+      20.8,
+      18.6
+     ],
+     [
+      20.6,
+      18.9
+     ],
+     [
+      20.3,
+      19.2
+     ],
+     [
+      20.2,
+      19.4
+     ],
+     [
+      19.8,
+      19.4
+     ],
+     [
+      19.5,
+      19.7
+     ],
+     [
+      19.4,
+      19.7
+     ]
+    ],
+    "box": [
+     17.7,
+     13.9,
+     21.1,
+     19.7
+    ],
+    "share": 0.2,
+    "by": "sam"
+   }
+  },
+  "areas_v": 5
+ },
+ "source": {
+  "faces": "aankh",
+  "clear": "aankh",
+  "at": "ai-place",
+  "parts": "ai-place",
+  "type": "ai-place",
+  "areas": "aankh"
+ },
+ "used_in": [],
+ "verdicts": [],
+ "file": "pictures/dashboard.jpg"
+}

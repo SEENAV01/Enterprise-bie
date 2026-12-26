@@ -1,0 +1,390 @@
+{
+ "schema": "bie.picture-card/1",
+ "id": "a61a96e5989436d26020debffe199847bf5d39aa",
+ "picture": "graph",
+ "world": "Position-time graph",
+ "size": [
+  1672,
+  941
+ ],
+ "prompt": "16:9 clean flat scientific figure seen exactly straight on, like a crisp illustration in a modern physics textbook printed on matte off-white paper: one position-time graph and nothing else. Even soft light, no shadow, no perspective, no glow, no paper texture or folds, no hands, no objects. Faint light-grey square grid lines over the plot area only. Two dark charcoal axes meeting at x 12 % y 76 %: the vertical axis rises from y 76 % to y 9 % with a small arrowhead at its top; the horizontal axis runs from x 12 % to x 92 % with a small arrowhead at its right end. Short evenly spaced tick marks: on the horizontal axis at x 12, 25, 38, 51, 64, 77 and 90 % (t = 0 to 6 s, one each second); on the vertical axis every 6.6 % from y 76 % up to y 10 % (0 to 20 m, every 2 m). One thick, smooth, clean deep-blue curve (x = 0.08 t³) that lies almost flat along the bottom on the left and then rises ever more steeply: it starts at the corner x 12 % y 76 %, passes x 25 % y 75.7 %, x 38 % y 73.9 %, x 51 % y 68.9 %, x 57.5 % y 64.7 %, x 64 % y 59 %, x 70.5 % y 52 %, x 77 % y 43 %, x 83.5 % y 32 % and ends at x 90 % y 19 %. On the curve at x 64 % y 59 % one solid black dot (the point P, t = 4 s). Through that dot one straight violet line that just touches the curve there (its tangent), from x 48 % y 74.7 % up to x 82 % y 41.6 %, staying below the curve on both sides of the dot. Where each name of this picture sits (BIE draws every word later, keep these places plain): the formula (Sutra) at x 28 % y 20 % and its word 'cube' at x 44 % y 28 %, a small table (Table 2.1) at x 30 % y 44 %, all in a large completely empty area above the curve (x 16 to 56 %, y 10 to 56 %); the velocity label (v = dx/dt = 3.84 m s⁻¹ (t = 4.0 s)) at x 79 % y 66 % in an empty area below the tangent and the curve (x 66 to 92 %, y 56 to 72 %); P and P (4 s) at the black dot x 64 % y 59 %; 2 s on the curve at x 38 % y 73.9 %, 3 s at x 51 % y 68.9 %, 5 s at x 77 % y 43 %; the Curve along the blue line (its upper part near x 83.5 % y 32 %); the Tangent along the violet line. The bottom 18 % of the picture (below y 82 %) is plain off-white. No text, no letters, no numbers, no labels, no symbols, no logos anywhere.",
+ "naksha": {
+  "people": [],
+  "clear": {
+   "big": [
+    {
+     "at": [
+      34.4,
+      8.3
+     ],
+     "box": [
+      17.2,
+      2.8,
+      51.6,
+      13.9
+     ],
+     "busy": 0.104
+    },
+    {
+     "at": [
+      75.0,
+      8.3
+     ],
+     "box": [
+      57.8,
+      2.8,
+      92.2,
+      13.9
+     ],
+     "busy": 0.109
+    },
+    {
+     "at": [
+      34.4,
+      22.2
+     ],
+     "box": [
+      17.2,
+      16.7,
+      51.6,
+      27.8
+     ],
+     "busy": 0.136
+    },
+    {
+     "at": [
+      34.4,
+      58.3
+     ],
+     "box": [
+      17.2,
+      52.8,
+      51.6,
+      63.9
+     ],
+     "busy": 0.145
+    }
+   ],
+   "label": [
+    {
+     "at": [
+      43.8,
+      9.7
+     ],
+     "box": [
+      35.9,
+      5.6,
+      51.6,
+      13.9
+     ],
+     "busy": 0.094
+    },
+    {
+     "at": [
+      25.0,
+      9.7
+     ],
+     "box": [
+      17.2,
+      5.6,
+      32.8,
+      13.9
+     ],
+     "busy": 0.095
+    },
+    {
+     "at": [
+      65.6,
+      9.7
+     ],
+     "box": [
+      57.8,
+      5.6,
+      73.4,
+      13.9
+     ],
+     "busy": 0.098
+    },
+    {
+     "at": [
+      84.4,
+      9.7
+     ],
+     "box": [
+      76.6,
+      5.6,
+      92.2,
+      13.9
+     ],
+     "busy": 0.102
+    }
+   ],
+   "mark": [
+    {
+     "at": [
+      43.0,
+      9.7
+     ],
+     "box": [
+      39.1,
+      5.6,
+      46.9,
+      13.9
+     ],
+     "busy": 0.085
+    },
+    {
+     "at": [
+      80.5,
+      9.7
+     ],
+     "box": [
+      76.6,
+      5.6,
+      84.4,
+      13.9
+     ],
+     "busy": 0.088
+    },
+    {
+     "at": [
+      61.7,
+      9.7
+     ],
+     "box": [
+      57.8,
+      5.6,
+      65.6,
+      13.9
+     ],
+     "busy": 0.091
+    },
+    {
+     "at": [
+      21.1,
+      9.7
+     ],
+     "box": [
+      17.2,
+      5.6,
+      25.0,
+      13.9
+     ],
+     "busy": 0.094
+    }
+   ]
+  },
+  "at": {
+   "2 s": [
+    38.8,
+    76.3
+   ],
+   "3 s": [
+    52.2,
+    72.7
+   ],
+   "4 s": [
+    65.8,
+    65.9
+   ],
+   "5 s": [
+    79.3,
+    48.5
+   ],
+   "P": [
+    65.8,
+    65.9
+   ],
+   "P (4 s)": [
+    65.8,
+    65.9
+   ],
+   "Curve": [
+    86.7,
+    31.6
+   ],
+   "Tangent": [
+    82.5,
+    56.0
+   ],
+   "Sutra": [
+    28.0,
+    22.0
+   ],
+   "cube": [
+    41.0,
+    31.0
+   ],
+   "Table 2.1": [
+    28.0,
+    46.0
+   ],
+   "v = dx/dt = 3.84 m s⁻¹ (t = 4.0 s)": [
+    80.0,
+    68.0
+   ]
+  },
+  "type": "cutaway",
+  "areas": {
+   "cube": {
+    "poly": [
+     [
+      43.1,
+      29.4
+     ],
+     [
+      43.1,
+      35.0
+     ],
+     [
+      43.0,
+      35.3
+     ],
+     [
+      39.2,
+      35.3
+     ],
+     [
+      39.1,
+      35.0
+     ],
+     [
+      38.9,
+      32.2
+     ],
+     [
+      38.9,
+      30.6
+     ],
+     [
+      39.1,
+      29.2
+     ],
+     [
+      39.8,
+      28.9
+     ],
+     [
+      42.0,
+      28.9
+     ],
+     [
+      43.0,
+      29.2
+     ]
+    ],
+    "box": [
+     38.9,
+     28.9,
+     43.1,
+     35.3
+    ],
+    "share": 0.3,
+    "by": "sam"
+   },
+   "Table 2.1": {
+    "poly": [
+     [
+      29.5,
+      42.8
+     ],
+     [
+      29.5,
+      48.6
+     ],
+     [
+      29.4,
+      48.9
+     ],
+     [
+      25.6,
+      48.9
+     ],
+     [
+      25.5,
+      48.1
+     ],
+     [
+      25.5,
+      43.6
+     ],
+     [
+      25.6,
+      42.8
+     ]
+    ],
+    "box": [
+     25.5,
+     42.8,
+     29.5,
+     48.9
+    ],
+    "share": 0.3,
+    "by": "sam"
+   },
+   "v = dx/dt = 3.84 m s⁻¹ (t = 4.0 s)": {
+    "poly": [
+     [
+      83.6,
+      63.6
+     ],
+     [
+      83.8,
+      65.3
+     ],
+     [
+      83.8,
+      68.6
+     ],
+     [
+      83.6,
+      69.4
+     ],
+     [
+      82.7,
+      69.7
+     ],
+     [
+      80.0,
+      69.7
+     ],
+     [
+      79.7,
+      69.4
+     ],
+     [
+      79.5,
+      68.1
+     ],
+     [
+      79.5,
+      65.0
+     ],
+     [
+      79.7,
+      63.6
+     ]
+    ],
+    "box": [
+     79.5,
+     63.6,
+     83.8,
+     69.7
+    ],
+    "share": 0.3,
+    "by": "sam"
+   }
+  },
+  "areas_v": 5
+ },
+ "source": {
+  "faces": "aankh",
+  "clear": "aankh",
+  "at": "ai-place",
+  "type": "ai-place",
+  "areas": "aankh"
+ },
+ "used_in": [],
+ "verdicts": [],
+ "file": "pictures/graph.jpg"
+}

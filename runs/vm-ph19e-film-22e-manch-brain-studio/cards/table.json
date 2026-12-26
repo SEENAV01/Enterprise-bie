@@ -1,0 +1,1374 @@
+{
+ "schema": "bie.picture-card/1",
+ "id": "d82973b175059f520062e199956ec605da60b00b",
+ "picture": "table",
+ "world": "Table 2.1",
+ "size": [
+  1672,
+  941
+ ],
+ "prompt": "16:9 clean flat scientific figure seen exactly straight on, like a crisp illustration in a modern physics textbook printed on matte off-white paper. Even soft light, no shadow, no perspective, no glow, no paper texture, no hands, no objects. LEFT AND MIDDLE: one empty data table drawn with thin dark charcoal lines, from x 8 % to x 62 % and from y 34 % to y 75 %: seven equal columns (dividers at x 15.7, 23.4, 31.1, 38.9, 46.6 and 54.3 %) and six rows: a header row from y 34 % to y 41 % with a very pale grey fill, then five equal rows of plain white cells (dividers at y 47.8, 54.6, 61.4 and 68.2 %). Every cell is completely empty. Directly under the table, from y 75 % to y 81 %, a plain strip with no lines (room for one more row). Above the table, from y 15 % to y 31 % and x 8 % to x 62 %, a wide plain empty band. AT THE TOP: one thin dark charcoal horizontal time line at y 10 % from x 10 % to x 60 %, with five short evenly spaced ticks at x 15, 25, 35, 45 and 55 %, the middle tick at x 35 % taller than the others. TOP RIGHT: a small position-time graph: two charcoal axes meeting at x 66 % y 46 % (the vertical axis up to y 9 %, the horizontal axis to x 91 %), a faint grey grid, and one smooth deep-blue curve rising more and more steeply from x 67.5 % y 42.8 % through x 71 % y 40.4 %, x 74.5 % y 37.2 %, x 78 % y 32.8 %, x 81.5 % y 27.3 % and x 85 % y 20.3 % to x 88.5 % y 11.8 %; on it one black dot at x 78 % y 32.8 % (P) and four small amber dots at x 71 % y 40.4 % and x 85 % y 20.3 % (P₁ aur P₂) and at x 74.5 % y 37.2 % and x 81.5 % y 27.3 % (Q₁ aur Q₂); no straight lines between the dots. BOTTOM RIGHT, x 66 % to x 92 % and y 54 % to y 80 %: plain empty off-white. Where each name of this picture sits (BIE writes every word and number later, keep these places plain): Δt patti on the time line at x 35 % y 10 %, its ends t₁ = t − Δt/2 at x 15 % y 10 % and t₂ = t + Δt/2 at x 55 % y 10 %; Sutra at x 20 % y 23 % and hisaab ki jagah at x 42 % y 23 % in the empty band, average velocity at x 58 % y 30 %; the header cells t₁ (s) at x 19.6 %, t₂ (s) at x 27.3 %, x(t₁) (m) at x 35 %, x(t₂) (m) at x 42.7 %, Δx (m) at x 50.4 % and Δx/Δt (m s⁻¹) (saatve) at x 58.1 %, all at y 37.5 %; the first row's cells x(t₁) khaana at x 35 %, x(t₂) khaana at x 42.7 %, Δx khaana at x 50.4 % and Δx/Δt khaana at x 58.1 %, all at y 44.4 %; Table 2.1 at its middle x 35 % y 58 %; average at x 64 % y 71.6 % just right of the last row; Chord between the amber dots at x 78 % y 30.4 %; Limit ka nishaan at x 70 % y 70 % and Ruko ka nishaan at x 86 % y 60 % in the empty bottom-right area. The bottom 18 % of the picture (below y 82 %) is plain off-white. No text, no letters, no numbers, no labels, no symbols, no logos anywhere.",
+ "naksha": {
+  "people": [],
+  "clear": {
+   "big": [
+    {
+     "at": [
+      20.3,
+      22.2
+     ],
+     "box": [
+      3.1,
+      16.7,
+      37.5,
+      27.8
+     ],
+     "busy": 0.0
+    },
+    {
+     "at": [
+      81.2,
+      75.0
+     ],
+     "box": [
+      64.1,
+      69.4,
+      98.4,
+      80.6
+     ],
+     "busy": 0.213
+    },
+    {
+     "at": [
+      82.8,
+      58.3
+     ],
+     "box": [
+      65.6,
+      52.8,
+      100.0,
+      63.9
+     ],
+     "busy": 0.288
+    },
+    {
+     "at": [
+      18.8,
+      75.0
+     ],
+     "box": [
+      1.6,
+      69.4,
+      35.9,
+      80.6
+     ],
+     "busy": 0.386
+    }
+   ],
+   "label": [
+    {
+     "at": [
+      82.8,
+      65.3
+     ],
+     "box": [
+      75.0,
+      61.1,
+      90.6,
+      69.4
+     ],
+     "busy": -0.0
+    },
+    {
+     "at": [
+      35.9,
+      23.6
+     ],
+     "box": [
+      28.1,
+      19.4,
+      43.8,
+      27.8
+     ],
+     "busy": -0.0
+    },
+    {
+     "at": [
+      75.0,
+      76.4
+     ],
+     "box": [
+      67.2,
+      72.2,
+      82.8,
+      80.6
+     ],
+     "busy": 0.0
+    },
+    {
+     "at": [
+      76.6,
+      54.2
+     ],
+     "box": [
+      68.8,
+      50.0,
+      84.4,
+      58.3
+     ],
+     "busy": 0.0
+    }
+   ],
+   "mark": [
+    {
+     "at": [
+      77.3,
+      68.1
+     ],
+     "box": [
+      73.4,
+      63.9,
+      81.2,
+      72.2
+     ],
+     "busy": -0.0
+    },
+    {
+     "at": [
+      86.7,
+      65.3
+     ],
+     "box": [
+      82.8,
+      61.1,
+      90.6,
+      69.4
+     ],
+     "busy": -0.0
+    },
+    {
+     "at": [
+      88.3,
+      73.6
+     ],
+     "box": [
+      84.4,
+      69.4,
+      92.2,
+      77.8
+     ],
+     "busy": -0.0
+    },
+    {
+     "at": [
+      39.8,
+      23.6
+     ],
+     "box": [
+      35.9,
+      19.4,
+      43.8,
+      27.8
+     ],
+     "busy": -0.0
+    }
+   ]
+  },
+  "at": {
+   "Δt patti": [
+    37.9,
+    11.4
+   ],
+   "t₁ = t − Δt/2": [
+    15.3,
+    11.4
+   ],
+   "t₂ = t + Δt/2": [
+    60.2,
+    11.4
+   ],
+   "Sutra": [
+    22.0,
+    22.0
+   ],
+   "hisaab ki jagah": [
+    45.0,
+    22.0
+   ],
+   "average velocity": [
+    61.2,
+    29.0
+   ],
+   "column ke naam": [
+    36.7,
+    35.7
+   ],
+   "Δt (s)": [
+    12.2,
+    35.7
+   ],
+   "t₁ (s)": [
+    20.5,
+    35.7
+   ],
+   "t₂ (s)": [
+    28.7,
+    35.7
+   ],
+   "x(t₁) (m)": [
+    36.8,
+    35.7
+   ],
+   "x(t₂) (m)": [
+    44.9,
+    35.7
+   ],
+   "Δx (m)": [
+    53.0,
+    35.7
+   ],
+   "Δx/Δt (m s⁻¹)": [
+    61.2,
+    35.7
+   ],
+   "saatve": [
+    61.2,
+    35.7
+   ],
+   "Δt column": [
+    12.2,
+    54.9
+   ],
+   "t₁ column": [
+    20.5,
+    54.9
+   ],
+   "t₂ column": [
+    28.7,
+    54.9
+   ],
+   "x(t₁) khaana": [
+    36.8,
+    42.4
+   ],
+   "x(t₂) khaana": [
+    44.9,
+    42.4
+   ],
+   "Δx khaana": [
+    53.0,
+    42.4
+   ],
+   "Δx/Δt khaana": [
+    61.2,
+    42.4
+   ],
+   "doosri row ka Δx khaana": [
+    53.0,
+    48.6
+   ],
+   "doosri row ka Δx/Δt khaana": [
+    61.2,
+    48.6
+   ],
+   "teesri row ka x(t₁) khaana": [
+    36.8,
+    54.9
+   ],
+   "teesri row ka x(t₂) khaana": [
+    44.9,
+    54.9
+   ],
+   "teesri row ka Δx khaana": [
+    53.0,
+    54.9
+   ],
+   "teesri row ka Δx/Δt khaana": [
+    61.2,
+    54.9
+   ],
+   "chauthi row ka Δx khaana": [
+    53.0,
+    61.0
+   ],
+   "chauthi row ka Δx/Δt khaana": [
+    61.2,
+    61.0
+   ],
+   "aakhri row ka Δx khaana": [
+    53.0,
+    67.1
+   ],
+   "aakhri row ka Δx/Δt khaana": [
+    61.2,
+    67.1
+   ],
+   "agli row (0.001 s)": [
+    36.7,
+    73.5
+   ],
+   "agli row ka Δx/Δt khaana": [
+    61.2,
+    73.5
+   ],
+   "average": [
+    67.8,
+    67.1
+   ],
+   "Table 2.1": [
+    36.7,
+    51.0
+   ],
+   "P₁ aur P₂": [
+    [
+     76.1,
+     39.2
+    ],
+    [
+     91.3,
+     19.4
+    ]
+   ],
+   "Q₁ aur Q₂": [
+    [
+     80.4,
+     35.7
+    ],
+    [
+     87.9,
+     26.1
+    ]
+   ],
+   "P": [
+    84.3,
+    31.5
+   ],
+   "daayein chhota graph": [
+    83.0,
+    28.0
+   ],
+   "Limit ka nishaan": [
+    75.0,
+    63.0
+   ],
+   "Ruko ka nishaan": [
+    88.0,
+    57.0
+   ]
+  },
+  "type": "cutaway",
+  "areas": {
+   "column ke naam": {
+    "poly": [
+     [
+      40.5,
+      32.8
+     ],
+     [
+      40.5,
+      38.3
+     ],
+     [
+      40.3,
+      38.6
+     ],
+     [
+      33.0,
+      38.6
+     ],
+     [
+      33.0,
+      32.8
+     ],
+     [
+      33.1,
+      32.5
+     ],
+     [
+      40.3,
+      32.5
+     ]
+    ],
+    "box": [
+     33.0,
+     32.5,
+     40.5,
+     38.6
+    ],
+    "share": 0.5,
+    "by": "grow"
+   },
+   "Δt (s)": {
+    "poly": [
+     [
+      16.1,
+      32.5
+     ],
+     [
+      16.1,
+      38.6
+     ],
+     [
+      8.3,
+      38.6
+     ],
+     [
+      8.3,
+      32.5
+     ]
+    ],
+    "box": [
+     8.3,
+     32.5,
+     16.1,
+     38.6
+    ],
+    "share": 0.5,
+    "by": "grow"
+   },
+   "t₁ (s)": {
+    "poly": [
+     [
+      24.2,
+      32.5
+     ],
+     [
+      24.2,
+      38.6
+     ],
+     [
+      16.7,
+      38.6
+     ],
+     [
+      16.7,
+      32.5
+     ]
+    ],
+    "box": [
+     16.7,
+     32.5,
+     24.2,
+     38.6
+    ],
+    "share": 0.5,
+    "by": "grow"
+   },
+   "t₂ (s)": {
+    "poly": [
+     [
+      32.3,
+      32.5
+     ],
+     [
+      32.3,
+      38.6
+     ],
+     [
+      25.0,
+      38.6
+     ],
+     [
+      24.8,
+      38.3
+     ],
+     [
+      24.8,
+      32.8
+     ],
+     [
+      25.0,
+      32.5
+     ]
+    ],
+    "box": [
+     24.8,
+     32.5,
+     32.3,
+     38.6
+    ],
+    "share": 0.5,
+    "by": "grow"
+   },
+   "x(t₁) (m)": {
+    "poly": [
+     [
+      40.5,
+      32.8
+     ],
+     [
+      40.5,
+      38.3
+     ],
+     [
+      40.3,
+      38.6
+     ],
+     [
+      33.0,
+      38.6
+     ],
+     [
+      33.0,
+      32.8
+     ],
+     [
+      33.1,
+      32.5
+     ],
+     [
+      40.3,
+      32.5
+     ]
+    ],
+    "box": [
+     33.0,
+     32.5,
+     40.5,
+     38.6
+    ],
+    "share": 0.5,
+    "by": "grow"
+   },
+   "x(t₂) (m)": {
+    "poly": [
+     [
+      48.6,
+      32.5
+     ],
+     [
+      48.6,
+      38.6
+     ],
+     [
+      41.1,
+      38.6
+     ],
+     [
+      41.1,
+      32.5
+     ]
+    ],
+    "box": [
+     41.1,
+     32.5,
+     48.6,
+     38.6
+    ],
+    "share": 0.5,
+    "by": "grow"
+   },
+   "Δx (m)": {
+    "poly": [
+     [
+      56.6,
+      32.5
+     ],
+     [
+      56.6,
+      38.6
+     ],
+     [
+      49.4,
+      38.6
+     ],
+     [
+      49.2,
+      38.3
+     ],
+     [
+      49.2,
+      32.8
+     ],
+     [
+      49.4,
+      32.5
+     ]
+    ],
+    "box": [
+     49.2,
+     32.5,
+     56.6,
+     38.6
+    ],
+    "share": 0.5,
+    "by": "grow"
+   },
+   "Δx/Δt (m s⁻¹)": {
+    "poly": [
+     [
+      64.8,
+      32.5
+     ],
+     [
+      64.8,
+      38.6
+     ],
+     [
+      57.3,
+      38.6
+     ],
+     [
+      57.2,
+      38.3
+     ],
+     [
+      57.2,
+      32.8
+     ],
+     [
+      57.3,
+      32.5
+     ]
+    ],
+    "box": [
+     57.2,
+     32.5,
+     64.8,
+     38.6
+    ],
+    "share": 0.5,
+    "by": "grow"
+   },
+   "saatve": {
+    "poly": [
+     [
+      64.8,
+      32.5
+     ],
+     [
+      64.8,
+      38.6
+     ],
+     [
+      57.3,
+      38.6
+     ],
+     [
+      57.2,
+      38.3
+     ],
+     [
+      57.2,
+      32.8
+     ],
+     [
+      57.3,
+      32.5
+     ]
+    ],
+    "box": [
+     57.2,
+     32.5,
+     64.8,
+     38.6
+    ],
+    "share": 0.5,
+    "by": "grow"
+   },
+   "Δt column": {
+    "poly": [
+     [
+      16.1,
+      52.2
+     ],
+     [
+      16.1,
+      56.9
+     ],
+     [
+      15.9,
+      57.2
+     ],
+     [
+      8.3,
+      57.2
+     ],
+     [
+      8.3,
+      52.2
+     ]
+    ],
+    "box": [
+     8.3,
+     52.2,
+     16.1,
+     57.2
+    ],
+    "share": 0.4,
+    "by": "grow"
+   },
+   "t₁ column": {
+    "poly": [
+     [
+      24.2,
+      52.2
+     ],
+     [
+      24.2,
+      57.2
+     ],
+     [
+      16.9,
+      57.2
+     ],
+     [
+      16.7,
+      56.9
+     ],
+     [
+      16.7,
+      52.2
+     ]
+    ],
+    "box": [
+     16.7,
+     52.2,
+     24.2,
+     57.2
+    ],
+    "share": 0.4,
+    "by": "grow"
+   },
+   "t₂ column": {
+    "poly": [
+     [
+      32.3,
+      52.2
+     ],
+     [
+      32.3,
+      57.2
+     ],
+     [
+      25.0,
+      57.2
+     ],
+     [
+      24.8,
+      56.7
+     ],
+     [
+      24.8,
+      53.3
+     ],
+     [
+      25.0,
+      52.2
+     ]
+    ],
+    "box": [
+     24.8,
+     52.2,
+     32.3,
+     57.2
+    ],
+    "share": 0.4,
+    "by": "grow"
+   },
+   "x(t₁) khaana": {
+    "poly": [
+     [
+      40.5,
+      40.0
+     ],
+     [
+      40.5,
+      44.4
+     ],
+     [
+      40.3,
+      44.7
+     ],
+     [
+      33.1,
+      44.7
+     ],
+     [
+      33.0,
+      44.4
+     ],
+     [
+      33.0,
+      40.0
+     ],
+     [
+      33.1,
+      39.7
+     ],
+     [
+      40.3,
+      39.7
+     ]
+    ],
+    "box": [
+     33.0,
+     39.7,
+     40.5,
+     44.7
+    ],
+    "share": 0.4,
+    "by": "grow"
+   },
+   "x(t₂) khaana": {
+    "poly": [
+     [
+      48.6,
+      39.7
+     ],
+     [
+      48.6,
+      44.7
+     ],
+     [
+      41.1,
+      44.7
+     ],
+     [
+      41.1,
+      40.0
+     ],
+     [
+      41.2,
+      39.7
+     ]
+    ],
+    "box": [
+     41.1,
+     39.7,
+     48.6,
+     44.7
+    ],
+    "share": 0.4,
+    "by": "grow"
+   },
+   "Δx khaana": {
+    "poly": [
+     [
+      56.9,
+      39.7
+     ],
+     [
+      56.9,
+      45.0
+     ],
+     [
+      56.4,
+      45.3
+     ],
+     [
+      49.4,
+      45.3
+     ],
+     [
+      49.2,
+      44.7
+     ],
+     [
+      49.2,
+      40.0
+     ],
+     [
+      49.4,
+      39.7
+     ]
+    ],
+    "box": [
+     49.2,
+     39.7,
+     56.9,
+     45.3
+    ],
+    "share": 0.4,
+    "by": "sam"
+   },
+   "Δx/Δt khaana": {
+    "poly": [
+     [
+      64.8,
+      39.7
+     ],
+     [
+      64.8,
+      44.7
+     ],
+     [
+      57.3,
+      44.7
+     ],
+     [
+      57.3,
+      39.7
+     ]
+    ],
+    "box": [
+     57.3,
+     39.7,
+     64.8,
+     44.7
+    ],
+    "share": 0.4,
+    "by": "grow"
+   },
+   "doosri row ka Δx khaana": {
+    "poly": [
+     [
+      56.9,
+      45.8
+     ],
+     [
+      56.9,
+      51.1
+     ],
+     [
+      56.7,
+      51.4
+     ],
+     [
+      49.4,
+      51.4
+     ],
+     [
+      49.2,
+      50.6
+     ],
+     [
+      49.2,
+      46.1
+     ],
+     [
+      49.4,
+      45.8
+     ]
+    ],
+    "box": [
+     49.2,
+     45.8,
+     56.9,
+     51.4
+    ],
+    "share": 0.5,
+    "by": "sam"
+   },
+   "doosri row ka Δx/Δt khaana": {
+    "poly": [
+     [
+      57.3,
+      46.1
+     ],
+     [
+      57.5,
+      45.8
+     ],
+     [
+      64.8,
+      46.1
+     ],
+     [
+      64.8,
+      50.8
+     ],
+     [
+      64.7,
+      51.1
+     ],
+     [
+      57.3,
+      51.1
+     ]
+    ],
+    "box": [
+     57.3,
+     45.8,
+     64.8,
+     51.1
+    ],
+    "share": 0.4,
+    "by": "grow"
+   },
+   "teesri row ka x(t₁) khaana": {
+    "poly": [
+     [
+      40.5,
+      52.5
+     ],
+     [
+      40.5,
+      56.9
+     ],
+     [
+      40.3,
+      57.2
+     ],
+     [
+      33.1,
+      57.2
+     ],
+     [
+      33.0,
+      56.9
+     ],
+     [
+      33.0,
+      52.5
+     ],
+     [
+      33.1,
+      52.2
+     ],
+     [
+      40.3,
+      52.2
+     ]
+    ],
+    "box": [
+     33.0,
+     52.2,
+     40.5,
+     57.2
+    ],
+    "share": 0.4,
+    "by": "grow"
+   },
+   "teesri row ka x(t₂) khaana": {
+    "poly": [
+     [
+      48.6,
+      52.2
+     ],
+     [
+      48.6,
+      57.2
+     ],
+     [
+      41.1,
+      57.2
+     ],
+     [
+      41.1,
+      52.2
+     ]
+    ],
+    "box": [
+     41.1,
+     52.2,
+     48.6,
+     57.2
+    ],
+    "share": 0.4,
+    "by": "grow"
+   },
+   "teesri row ka Δx khaana": {
+    "poly": [
+     [
+      56.9,
+      52.2
+     ],
+     [
+      56.9,
+      57.2
+     ],
+     [
+      56.7,
+      57.5
+     ],
+     [
+      49.4,
+      57.5
+     ],
+     [
+      49.2,
+      56.9
+     ],
+     [
+      49.2,
+      52.2
+     ],
+     [
+      50.3,
+      51.9
+     ],
+     [
+      54.5,
+      51.9
+     ]
+    ],
+    "box": [
+     49.2,
+     51.9,
+     56.9,
+     57.5
+    ],
+    "share": 0.4,
+    "by": "sam"
+   },
+   "teesri row ka Δx/Δt khaana": {
+    "poly": [
+     [
+      64.8,
+      52.2
+     ],
+     [
+      64.8,
+      57.2
+     ],
+     [
+      57.3,
+      57.2
+     ],
+     [
+      57.3,
+      52.2
+     ]
+    ],
+    "box": [
+     57.3,
+     52.2,
+     64.8,
+     57.2
+    ],
+    "share": 0.4,
+    "by": "grow"
+   },
+   "chauthi row ka Δx khaana": {
+    "poly": [
+     [
+      56.9,
+      58.3
+     ],
+     [
+      56.9,
+      63.6
+     ],
+     [
+      56.6,
+      63.9
+     ],
+     [
+      49.4,
+      63.9
+     ],
+     [
+      49.2,
+      63.3
+     ],
+     [
+      49.2,
+      58.3
+     ],
+     [
+      49.5,
+      58.1
+     ],
+     [
+      56.2,
+      58.1
+     ]
+    ],
+    "box": [
+     49.2,
+     58.1,
+     56.9,
+     63.9
+    ],
+    "share": 0.5,
+    "by": "sam"
+   },
+   "chauthi row ka Δx/Δt khaana": {
+    "poly": [
+     [
+      64.8,
+      58.3
+     ],
+     [
+      64.8,
+      63.3
+     ],
+     [
+      57.3,
+      63.3
+     ],
+     [
+      57.3,
+      58.3
+     ]
+    ],
+    "box": [
+     57.3,
+     58.3,
+     64.8,
+     63.3
+    ],
+    "share": 0.4,
+    "by": "grow"
+   },
+   "aakhri row ka Δx khaana": {
+    "poly": [
+     [
+      56.9,
+      64.4
+     ],
+     [
+      56.9,
+      69.7
+     ],
+     [
+      49.4,
+      69.7
+     ],
+     [
+      49.2,
+      68.6
+     ],
+     [
+      49.2,
+      64.7
+     ],
+     [
+      49.4,
+      64.4
+     ]
+    ],
+    "box": [
+     49.2,
+     64.4,
+     56.9,
+     69.7
+    ],
+    "share": 0.4,
+    "by": "sam"
+   },
+   "aakhri row ka Δx/Δt khaana": {
+    "poly": [
+     [
+      64.8,
+      64.7
+     ],
+     [
+      64.8,
+      69.4
+     ],
+     [
+      57.3,
+      69.4
+     ],
+     [
+      57.3,
+      64.7
+     ],
+     [
+      57.5,
+      64.4
+     ],
+     [
+      64.7,
+      64.4
+     ]
+    ],
+    "box": [
+     57.3,
+     64.4,
+     64.8,
+     69.4
+    ],
+    "share": 0.4,
+    "by": "grow"
+   },
+   "Table 2.1": {
+    "poly": [
+     [
+      40.5,
+      46.1
+     ],
+     [
+      40.5,
+      50.8
+     ],
+     [
+      40.3,
+      51.1
+     ],
+     [
+      33.1,
+      51.1
+     ],
+     [
+      33.0,
+      50.8
+     ],
+     [
+      33.0,
+      46.1
+     ],
+     [
+      33.3,
+      45.8
+     ],
+     [
+      40.2,
+      45.8
+     ]
+    ],
+    "box": [
+     33.0,
+     45.8,
+     40.5,
+     51.1
+    ],
+    "share": 0.4,
+    "by": "grow"
+   },
+   "daayein chhota graph": {
+    "poly": [
+     [
+      84.1,
+      26.1
+     ],
+     [
+      84.1,
+      29.4
+     ],
+     [
+      83.8,
+      30.3
+     ],
+     [
+      80.9,
+      30.3
+     ],
+     [
+      80.9,
+      26.1
+     ],
+     [
+      81.1,
+      25.8
+     ],
+     [
+      83.9,
+      25.8
+     ]
+    ],
+    "box": [
+     80.9,
+     25.8,
+     84.1,
+     30.3
+    ],
+    "share": 0.2,
+    "by": "sam"
+   }
+  },
+  "areas_v": 5
+ },
+ "source": {
+  "faces": "aankh",
+  "clear": "aankh",
+  "at": "ai-place",
+  "type": "ai-place",
+  "areas": "aankh"
+ },
+ "used_in": [],
+ "verdicts": [],
+ "file": "pictures/table.jpg"
+}

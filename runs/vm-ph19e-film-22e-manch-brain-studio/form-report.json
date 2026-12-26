@@ -1,0 +1,64 @@
+{
+ "gaps": [
+  "line 1: a graph is asked for but no curve in graph_data fits",
+  "line 3: a graph is asked for but no curve in graph_data fits",
+  "line 6: naapna, but the map gives no two levels to measure between",
+  "line 11: a graph is asked for but no curve in graph_data fits",
+  "line 14: a graph is asked for but no curve in graph_data fits",
+  "line 15: a graph is asked for but no curve in graph_data fits",
+  "line 16: a graph is asked for but no curve in graph_data fits",
+  "line 19: a graph is asked for but no curve in graph_data fits",
+  "line 23: a graph is asked for but no curve in graph_data fits",
+  "line 24: label '−' is not said in the line",
+  "line 24: label '÷' is not said in the line",
+  "line 37: card '02' is not said in the line (dikhaya = bola)",
+  "line 40: a graph is asked for but no curve in graph_data fits"
+ ],
+ "shots": 13,
+ "lines": 40,
+ "jagah": [
+  "L8: the name 't₁ (s)' keeps off the picture's parts ([20.5, 35.7] -> [19.8, 35.0])",
+  "L8: the name 't₂ (s)' keeps off the picture's parts ([28.7, 35.7] -> [27.9, 35.0])",
+  "L9: the name 'x(t₁) (m)' keeps off the picture's parts ([36.8, 35.7] -> [36.6, 34.5])",
+  "L9: the name 'x(t₂) (m)' keeps off the picture's parts ([44.9, 35.7] -> [44.7, 34.5])",
+  "L10: the name 'Δx (m)' keeps off the picture's parts ([53.0, 35.7] -> [52.8, 34.5])",
+  "L18: two dot set off side by side, not one on the other",
+  "L33: dot ends apart ([50.0, 70.0] -> [44.0, 67.6])",
+  "L36: the name 'average' keeps off the picture's parts ([67.8, 67.1] -> [76.8, 76.1])"
+ ],
+ "raftaar": {
+  "drishya_second": 20.5,
+  "sabse_lamba": 106.8
+ },
+ "missing_voices": 0,
+ "checks": {
+  "problems": [
+   "S2: 11 different pins on one picture; at most 8"
+  ]
+ },
+ "fixes": [
+  "line 16 raasta: 'hisaab ki jagah → Δx khaana → Δx/Δt khaana' -> 'hisaab ki jagah → doosri row ka Δx khaana → doosri row ka Δx/Δt khaana'",
+  "line 18 raasta: 'hisaab ki jagah → x(t₁) khaana; hisaab ki jagah → x(t₂) khaana' -> 'hisaab ki jagah → teesri row ka x(t₁) khaana; hisaab ki jagah → teesri row ka x(t₂) khaana'",
+  "line 18 cheezein: ['Table 2.1', 'Gaadi'] -> ['Sutra', 'Table 2.1']",
+  "line 19 raasta: 'hisaab ki jagah → Δx khaana → Δx/Δt khaana' -> 'hisaab ki jagah → teesri row ka Δx khaana → teesri row ka Δx/Δt khaana'",
+  "line 21 raasta: 'hisaab ki jagah → Δx khaana → Δx/Δt khaana' -> 'hisaab ki jagah → chauthi row ka Δx khaana → chauthi row ka Δx/Δt khaana'",
+  "line 23 raasta: 'hisaab ki jagah → Δx khaana → Δx/Δt khaana' -> 'hisaab ki jagah → aakhri row ka Δx khaana → aakhri row ka Δx/Δt khaana'",
+  "line 26 raasta: '3.92 → khaali jagah (aage)' -> 'Ratio ka bindu → khaali jagah (aage)'",
+  "line 28 raasta: '3.92 → 3.84 ka nishaan' -> 'Ratio ka bindu → khaali jagah (aage)'",
+  "line 28 dekhna: \"khaali jagah par sunehra nishaan '3.84' ubhre; bindu uski or khiske; ✓\" -> \"3.84 ke nishaan par sunehra '3.84' ubhre; bindu uski or khiske aur uske theek upar ruk jaaye; ✓\"",
+  "line 29 raasta: '3.92 → 3.84 ka nishaan' -> 'Ratio ka bindu → khaali jagah (aage)'",
+  "line 30 raasta: 'upar ki taraf → 3.84 ka nishaan' -> 'upar ki taraf → khaali jagah (aage)'",
+  "line 33 cheezein: ['Camera', 'Average ka number'] -> ['Average ka number', 'Camera']",
+  "line 40 raasta: 'P (4 s) → 5 s → 2 s' -> 'P (4 s) → 5 s → 4 s → 3 s → 2 s'"
+ ],
+ "sawaal": {
+  "asked": 21,
+  "passed": 18,
+  "failed": [
+   "L1: ', t ke saath' is on the screen — ', t ke saath' not shown",
+   "L24: 'aur' is on the screen — 'aur' not shown",
+   "L31: Δt column lights as a whole — Δt column not lit"
+  ],
+  "unchecked": 67
+ }
+}
