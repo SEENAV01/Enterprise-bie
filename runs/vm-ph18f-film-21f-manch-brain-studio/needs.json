@@ -1,0 +1,209 @@
+{
+ "Kasauti": {
+  "names": [
+   "Ghadi",
+   "Ghoomne ka teer",
+   "Taraaju"
+  ],
+  "people": false,
+  "parts": [
+   "Taraaju"
+  ],
+  "levels": false,
+  "air": false,
+  "flow": "",
+  "dive_from": "",
+  "turn_after": ""
+ },
+ "Saur mandal": {
+  "names": [
+   "Bindu",
+   "Earth",
+   "Earth ka raasta",
+   "Earth ka raasta par aage (Sun ke chaaron taraf)",
+   "Kisaan",
+   "lagbhag 30 km har second",
+   "lagbhag 74 hazaar guna",
+   "Naap ki lakeer",
+   "Sun"
+  ],
+  "people": false,
+  "parts": [
+   "Earth",
+   "Sun"
+  ],
+  "levels": true,
+  "air": false,
+  "flow": "Earth apni axis par ghoomti rahe aur apne raaste par Sun ke chaaron taraf chalti rahe",
+  "dive_from": "",
+  "turn_after": ""
+ },
+ "Earth paas se": {
+  "names": [
+   "Axis ki line",
+   "Bindu",
+   "Earth",
+   "Saur mandal",
+   "Sun"
+  ],
+  "people": false,
+  "parts": [
+   "Earth",
+   "Axis ki line",
+   "Bindu",
+   "Sun"
+  ],
+  "levels": false,
+  "air": false,
+  "flow": "Earth apni axis par ghoomti rahe (saamne se)",
+  "dive_from": "Saur mandal",
+  "turn_after": ""
+ },
+ "Station ka board": {
+  "names": [
+   "Acceleration ka dabba",
+   "aur samay ka khaanon",
+   "bayaan ✓",
+   "Engine",
+   "Signal",
+   "Time table",
+   "Train",
+   "un dabbon",
+   "Velocity ka dabba"
+  ],
+  "people": false,
+  "parts": [],
+  "levels": false,
+  "air": false,
+  "flow": "",
+  "dive_from": "",
+  "turn_after": ""
+ },
+ "Engine aur signal": {
+  "names": [
+   "Brake",
+   "Engine",
+   "Force ka teer",
+   "Signal"
+  ],
+  "people": false,
+  "parts": [],
+  "levels": false,
+  "air": false,
+  "flow": "",
+  "dive_from": "",
+  "turn_after": ""
+ },
+ "Cinema": {
+  "names": [
+   "Cinema ki reel",
+   "KINEMA = chaal"
+  ],
+  "people": false,
+  "parts": [
+   "Cinema ki reel"
+  ],
+  "levels": false,
+  "air": false,
+  "flow": "reel ghoomti rahe aur parde par tasveerein chalti rahein",
+  "dive_from": "",
+  "turn_after": ""
+ },
+ "Do station ke beech": {
+  "names": [
+   "dono",
+   "Ghadi",
+   "Naap ki lakeer",
+   "Speedometer",
+   "teer hare velocity teer",
+   "Train",
+   "Velocity ka teer"
+  ],
+  "people": true,
+  "parts": [],
+  "levels": true,
+  "air": false,
+  "flow": "train patri par chalti rahe, hara velocity teer uske saath",
+  "dive_from": "",
+  "turn_after": ""
+ },
+ "Teen dabbe": {
+  "names": [
+   "Acceleration ka dabba",
+   "Force ka teer",
+   "ghere ke bahar",
+   "kinematics ka ghera",
+   "kona",
+   "Position ka dabba",
+   "Velocity ka dabba"
+  ],
+  "people": false,
+  "parts": [
+   "Position ka dabba",
+   "Velocity ka dabba",
+   "Acceleration ka dabba",
+   "Force ka teer"
+  ],
+  "levels": false,
+  "air": false,
+  "flow": "",
+  "dive_from": "",
+  "turn_after": ""
+ },
+ "Chapter ka naksha": {
+  "names": [
+   "Bindu",
+   "Chapter 2",
+   "Chapter 3",
+   "Chapter 3 ki sateh ka baayan kona",
+   "Chapter 3: Motion in a Plane",
+   "Chapter 4",
+   "Chapter ke nishaan",
+   "daayan kona (mud kar)",
+   "daayein",
+   "Force ka teer",
+   "Patri",
+   "PLANE = samtal sateh",
+   "seedhi line par baayein",
+   "Time table"
+  ],
+  "people": false,
+  "parts": [
+   "Bindu",
+   "Force ka teer"
+  ],
+  "levels": false,
+  "air": false,
+  "flow": "",
+  "dive_from": "",
+  "turn_after": ""
+ },
+ "Kisaan ka khet": {
+  "names": [
+   "Khet",
+   "Kisaan"
+  ],
+  "people": false,
+  "parts": [],
+  "levels": false,
+  "air": false,
+  "flow": "jab train ho, patri par baayein se daayein guzarti rahe; fasal hawa mein halki hile",
+  "dive_from": "",
+  "turn_after": ""
+ },
+ "Speedometer": {
+  "names": [
+   "Speedometer",
+   "Velocity ka teer"
+  ],
+  "people": false,
+  "parts": [
+   "Speedometer"
+  ],
+  "levels": false,
+  "air": false,
+  "flow": "",
+  "dive_from": "",
+  "turn_after": ""
+ }
+}

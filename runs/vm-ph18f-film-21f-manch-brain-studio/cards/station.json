@@ -1,0 +1,494 @@
+{
+ "schema": "bie.picture-card/1",
+ "id": "9438b4ff17fe53aa53709e0ae019f2313840af12",
+ "picture": "station",
+ "world": "Station ka board",
+ "size": [
+  1672,
+  941
+ ],
+ "prompt": "16:9 real photograph of an Indian railway station platform in daylight, seen side-on from the platform, natural colour, everything sharp. On the left, fixed flat on the station's pale wall, a large black timetable board (x 8 to 38, y 10 to 58) with a thin yellow frame and thin yellow lines dividing it into five empty rows, each row split into a wide left box for a station name (x 10 to 30) and a narrow right box for an arrival time (x 31 to 37); every box is blank, with nothing written in it. To the right of the board on the same wall, two small blank signboards one above the other: a green-framed one (x 41 to 51, y 12 to 26) and an orange-framed one (x 41 to 51, y 30 to 44), both empty inside. On the right half, beside the platform edge, a red passenger train with a yellow stripe stands on the track, seen from the side (x 55 to 88, y 40 to 72): its red electric engine at the right end (x 75 to 88) facing right, two red coaches with windows behind it (x 55 to 75). Beyond the engine's front, standing alone at the far right, a railway signal post (x 89, y 14 to 68) with a red lamp and a green lamp near its top (y 18 to 26). Nothing stands between the camera and the board, the signboards, the train or the signal: no pillars, no poles, no benches, no people in front of them. Where the names will sit, in percent of the picture: Time table on the board's middle at x 23 y 34 (its name column at x 20, its time column at x 34); aur samay ka khaanon on the time column at x 34 y 40; bayaan ✓ on the board's lowest row at x 20 y 52; Velocity ka dabba on the green signboard at x 46 y 19; Acceleration ka dabba on the orange signboard at x 46 y 37; un dabbon between the two signboards at x 46 y 28; Train on the coaches at x 64 y 56; Engine on the engine at x 82 y 55; Signal on the signal's lamps at x 89 y 22. A plain open stretch of platform floor along the bottom (y 76 to 100) with nothing on it. No text, no letters, no numbers, no logos, no station name anywhere.",
+ "naksha": {
+  "people": [],
+  "clear": {
+   "big": [
+    {
+     "at": [
+      73.4,
+      19.4
+     ],
+     "box": [
+      56.2,
+      13.9,
+      90.6,
+      25.0
+     ],
+     "busy": 0.024
+    },
+    {
+     "at": [
+      79.7,
+      8.3
+     ],
+     "box": [
+      62.5,
+      2.8,
+      96.9,
+      13.9
+     ],
+     "busy": 0.064
+    },
+    {
+     "at": [
+      29.7,
+      75.0
+     ],
+     "box": [
+      12.5,
+      69.4,
+      46.9,
+      80.6
+     ],
+     "busy": 0.388
+    },
+    {
+     "at": [
+      76.6,
+      30.6
+     ],
+     "box": [
+      59.4,
+      25.0,
+      93.8,
+      36.1
+     ],
+     "busy": 0.39
+    }
+   ],
+   "label": [
+    {
+     "at": [
+      82.8,
+      20.8
+     ],
+     "box": [
+      75.0,
+      16.7,
+      90.6,
+      25.0
+     ],
+     "busy": 0.02
+    },
+    {
+     "at": [
+      59.4,
+      18.1
+     ],
+     "box": [
+      51.6,
+      13.9,
+      67.2,
+      22.2
+     ],
+     "busy": 0.023
+    },
+    {
+     "at": [
+      71.9,
+      9.7
+     ],
+     "box": [
+      64.1,
+      5.6,
+      79.7,
+      13.9
+     ],
+     "busy": 0.024
+    },
+    {
+     "at": [
+      89.1,
+      9.7
+     ],
+     "box": [
+      81.2,
+      5.6,
+      96.9,
+      13.9
+     ],
+     "busy": 0.024
+    }
+   ],
+   "mark": [
+    {
+     "at": [
+      86.7,
+      26.4
+     ],
+     "box": [
+      82.8,
+      22.2,
+      90.6,
+      30.6
+     ],
+     "busy": 0.019
+    },
+    {
+     "at": [
+      77.3,
+      20.8
+     ],
+     "box": [
+      73.4,
+      16.7,
+      81.2,
+      25.0
+     ],
+     "busy": 0.021
+    },
+    {
+     "at": [
+      61.7,
+      18.1
+     ],
+     "box": [
+      57.8,
+      13.9,
+      65.6,
+      22.2
+     ],
+     "busy": 0.022
+    },
+    {
+     "at": [
+      93.0,
+      9.7
+     ],
+     "box": [
+      89.1,
+      5.6,
+      96.9,
+      13.9
+     ],
+     "busy": 0.022
+    }
+   ]
+  },
+  "at": {
+   "Time table": [
+    18,
+    38
+   ],
+   "station ke naam": [
+    13,
+    40
+   ],
+   "pahunchne ka samay": [
+    29.5,
+    40
+   ],
+   "aur samay ka khaanon": [
+    29.5,
+    46
+   ],
+   "bayaan ✓": [
+    14,
+    62
+   ],
+   "Velocity ka dabba": [
+    41.8,
+    24
+   ],
+   "Acceleration ka dabba": [
+    41.8,
+    49
+   ],
+   "un dabbon": [
+    41.8,
+    36.5
+   ],
+   "Train": [
+    62,
+    54
+   ],
+   "Engine": [
+    85,
+    52
+   ],
+   "Signal": [
+    96.3,
+    21.5
+   ]
+  },
+  "type": "photo",
+  "areas": {
+   "Time table": {
+    "poly": [
+     [
+      25.0,
+      38.3
+     ],
+     [
+      25.0,
+      46.9
+     ],
+     [
+      2.5,
+      46.9
+     ],
+     [
+      2.7,
+      38.1
+     ]
+    ],
+    "box": [
+     2.5,
+     38.1,
+     25.0,
+     46.9
+    ],
+    "share": 2.1,
+    "by": "sam"
+   },
+   "station ke naam": {
+    "poly": [
+     [
+      24.8,
+      38.3
+     ],
+     [
+      24.8,
+      46.7
+     ],
+     [
+      2.5,
+      46.4
+     ],
+     [
+      2.5,
+      38.3
+     ]
+    ],
+    "box": [
+     2.5,
+     38.3,
+     24.8,
+     46.7
+    ],
+    "share": 1.9,
+    "by": "grow"
+   },
+   "pahunchne ka samay": {
+    "poly": [
+     [
+      33.1,
+      38.3
+     ],
+     [
+      33.1,
+      46.4
+     ],
+     [
+      32.3,
+      46.7
+     ],
+     [
+      25.8,
+      46.7
+     ],
+     [
+      25.6,
+      46.4
+     ],
+     [
+      25.6,
+      38.6
+     ],
+     [
+      25.8,
+      38.3
+     ]
+    ],
+    "box": [
+     25.6,
+     38.3,
+     33.1,
+     46.7
+    ],
+    "share": 0.7,
+    "by": "grow"
+   },
+   "aur samay ka khaanon": {
+    "poly": [
+     [
+      33.1,
+      38.3
+     ],
+     [
+      33.1,
+      46.4
+     ],
+     [
+      32.5,
+      46.7
+     ],
+     [
+      25.8,
+      46.7
+     ],
+     [
+      25.6,
+      46.4
+     ],
+     [
+      25.6,
+      38.3
+     ]
+    ],
+    "box": [
+     25.6,
+     38.3,
+     33.1,
+     46.7
+    ],
+    "share": 0.7,
+    "by": "grow"
+   },
+   "bayaan ✓": {
+    "poly": [
+     [
+      24.8,
+      57.8
+     ],
+     [
+      24.8,
+      66.7
+     ],
+     [
+      2.5,
+      66.7
+     ],
+     [
+      2.5,
+      57.8
+     ]
+    ],
+    "box": [
+     2.5,
+     57.8,
+     24.8,
+     66.7
+    ],
+    "share": 2.1,
+    "by": "grow"
+   },
+   "Velocity ka dabba": {
+    "poly": [
+     [
+      36.4,
+      16.7
+     ],
+     [
+      36.6,
+      16.4
+     ],
+     [
+      46.9,
+      16.7
+     ],
+     [
+      47.0,
+      31.9
+     ],
+     [
+      36.7,
+      32.2
+     ],
+     [
+      36.4,
+      31.7
+     ]
+    ],
+    "box": [
+     36.4,
+     16.4,
+     47.0,
+     32.2
+    ],
+    "share": 1.7,
+    "by": "grow"
+   },
+   "Acceleration ka dabba": {
+    "poly": [
+     [
+      47.0,
+      41.1
+     ],
+     [
+      46.9,
+      56.9
+     ],
+     [
+      36.4,
+      56.7
+     ],
+     [
+      36.4,
+      41.1
+     ],
+     [
+      36.7,
+      40.8
+     ]
+    ],
+    "box": [
+     36.4,
+     40.8,
+     47.0,
+     56.9
+    ],
+    "share": 1.8,
+    "by": "grow"
+   },
+   "un dabbon": {
+    "poly": [
+     [
+      50.6,
+      1.1
+     ],
+     [
+      48.9,
+      82.2
+     ],
+     [
+      0.0,
+      82.5
+     ],
+     [
+      0.0,
+      0.0
+     ]
+    ],
+    "box": [
+     0.0,
+     0.0,
+     50.6,
+     82.5
+    ],
+    "share": 40.5,
+    "by": "sam"
+   }
+  },
+  "areas_v": 5
+ },
+ "source": {
+  "faces": "aankh",
+  "clear": "aankh",
+  "at": "ai-place",
+  "type": "ai-place",
+  "areas": "aankh"
+ },
+ "used_in": [],
+ "verdicts": [],
+ "file": "pictures/station.jpg"
+}

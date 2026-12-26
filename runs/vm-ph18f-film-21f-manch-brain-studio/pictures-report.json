@@ -1,0 +1,112 @@
+{
+ "made": {
+  "kasauti": [
+   "kasauti.png"
+  ],
+  "saur": [
+   "saur.png"
+  ],
+  "earth": [
+   "earth-1.png",
+   "earth-2.png",
+   "earth-3.png",
+   "earth-4.png"
+  ],
+  "station": [
+   "station.png"
+  ],
+  "engine": [
+   "engine.png"
+  ],
+  "cinema": [
+   "cinema.png"
+  ],
+  "dostation": [
+   "dostation.png"
+  ],
+  "dabbe": [
+   "dabbe.png"
+  ],
+  "naksha": [
+   "naksha.png"
+  ],
+  "khet": [
+   "khet-1.png",
+   "khet-2.png",
+   "khet-3.png",
+   "khet-4.png"
+  ],
+  "speedometer": [
+   "speedometer.png"
+  ],
+  "plate-rail2": [
+   "plate-rail2.png"
+  ],
+  "engine-red": [
+   "engine-red.png"
+  ],
+  "coach-red": [
+   "coach-red.png"
+  ]
+ },
+ "failed": [],
+ "pairs": {
+  "earth-1|earth-2": {
+   "jump": 3.82,
+   "face": null
+  },
+  "earth-2|earth-3": {
+   "jump": 3.92,
+   "face": null
+  },
+  "earth-3|earth-4": {
+   "jump": 3.79,
+   "face": null
+  },
+  "khet-1|khet-2": {
+   "jump": 55.75,
+   "face": 53.2
+  },
+  "khet-2|khet-3": {
+   "jump": 40.4,
+   "face": null
+  },
+  "khet-3|khet-4": {
+   "jump": 79.25,
+   "face": null
+  }
+ },
+ "room": {
+  "earth-1.png": [
+   "left",
+   "bottom"
+  ],
+  "earth-2.png": [
+   "left",
+   "bottom"
+  ],
+  "dabbe.png": [
+   "right"
+  ],
+  "khet-4.png": [
+   "top",
+   "bottom"
+  ],
+  "speedometer.png": [
+   "left",
+   "top",
+   "bottom"
+  ],
+  "cinema.png": [
+   "left",
+   "right",
+   "bottom"
+  ],
+  "naksha.png": [
+   "left",
+   "top",
+   "right",
+   "bottom"
+  ]
+ }
+}

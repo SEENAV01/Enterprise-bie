@@ -1,0 +1,337 @@
+{
+ "schema": "bie.picture-card/1",
+ "id": "55e1d09b36cf22125ae1ab6f13cfccb309406574",
+ "picture": "cinema",
+ "world": "Cinema",
+ "size": [
+  1672,
+  941
+ ],
+ "prompt": "16:9 real photograph of a small film-history display in a dim room against a plain dark wall, everything sharp. On the left a vintage 35 mm film reel standing upright on a small stand, seen exactly face-on (its axle pointing straight at the camera, so it is a true circle), about 22 % of the picture wide, centred at x 22 y 38, its metal spokes and the dark wound film clearly visible, nothing touching it. On the right a small cinema screen on a stand (x 50 to 90, y 12 to 56), lit, showing a photograph of a red passenger train with a yellow stripe running on a track through green fields. Along the bottom, separate from the reel with a clear gap between them, a straight strip of film lies flat on a softly glowing white lightbox (x 10 to 90, y 64 to 76): six frames in a row, each showing the same small red train, a little further to the right in each frame. Where the names will sit, in percent of the picture: Cinema ki reel on the reel at x 22 y 38; KINEMA = chaal in the clear dark wall at the top middle, x 50 y 6 (keep y 0 to 10 empty). The bottom 15 % of the picture is plain dark table. No people, no text, no letters, no numbers, no logos anywhere.",
+ "naksha": {
+  "people": [],
+  "clear": {
+   "big": [
+    {
+     "at": [
+      18.8,
+      8.3
+     ],
+     "box": [
+      1.6,
+      2.8,
+      35.9,
+      13.9
+     ],
+     "busy": 0.017
+    },
+    {
+     "at": [
+      81.2,
+      5.6
+     ],
+     "box": [
+      64.1,
+      0.0,
+      98.4,
+      11.1
+     ],
+     "busy": 0.052
+    },
+    {
+     "at": [
+      70.3,
+      61.1
+     ],
+     "box": [
+      53.1,
+      55.6,
+      87.5,
+      66.7
+     ],
+     "busy": 0.241
+    },
+    {
+     "at": [
+      20.3,
+      52.8
+     ],
+     "box": [
+      3.1,
+      47.2,
+      37.5,
+      58.3
+     ],
+     "busy": 0.394
+    }
+   ],
+   "label": [
+    {
+     "at": [
+      10.9,
+      12.5
+     ],
+     "box": [
+      3.1,
+      8.3,
+      18.8,
+      16.7
+     ],
+     "busy": 0.015
+    },
+    {
+     "at": [
+      28.1,
+      9.7
+     ],
+     "box": [
+      20.3,
+      5.6,
+      35.9,
+      13.9
+     ],
+     "busy": 0.016
+    },
+    {
+     "at": [
+      90.6,
+      6.9
+     ],
+     "box": [
+      82.8,
+      2.8,
+      98.4,
+      11.1
+     ],
+     "busy": 0.039
+    },
+    {
+     "at": [
+      45.3,
+      4.2
+     ],
+     "box": [
+      37.5,
+      0.0,
+      53.1,
+      8.3
+     ],
+     "busy": 0.043
+    }
+   ],
+   "mark": [
+    {
+     "at": [
+      11.7,
+      9.7
+     ],
+     "box": [
+      7.8,
+      5.6,
+      15.6,
+      13.9
+     ],
+     "busy": 0.013
+    },
+    {
+     "at": [
+      38.3,
+      56.9
+     ],
+     "box": [
+      34.4,
+      52.8,
+      42.2,
+      61.1
+     ],
+     "busy": 0.015
+    },
+    {
+     "at": [
+      36.7,
+      18.1
+     ],
+     "box": [
+      32.8,
+      13.9,
+      40.6,
+      22.2
+     ],
+     "busy": 0.015
+    },
+    {
+     "at": [
+      28.9,
+      9.7
+     ],
+     "box": [
+      25.0,
+      5.6,
+      32.8,
+      13.9
+     ],
+     "busy": 0.015
+    }
+   ]
+  },
+  "at": {
+   "Cinema ki reel": [
+    22.3,
+    40.5
+   ],
+   "KINEMA = chaal": [
+    50,
+    6
+   ]
+  },
+  "parts": [
+   {
+    "id": "reel",
+    "name": "Cinema ki reel",
+    "seen": "front",
+    "looks": "vintage film reel seen face-on, five spokes round its hub",
+    "box": [
+     10,
+     18.5,
+     34.5,
+     62.5
+    ],
+    "inside": [
+     [
+      22.3,
+      40.5
+     ],
+     [
+      16,
+      30
+     ],
+     [
+      29,
+      50
+     ]
+    ],
+    "outside": [
+     [
+      6,
+      40
+     ],
+     [
+      38,
+      40
+     ],
+     [
+      22,
+      14
+     ],
+     [
+      22,
+      65
+     ]
+    ]
+   }
+  ],
+  "type": "photo",
+  "areas": {
+   "KINEMA = chaal": {
+    "poly": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      62.8
+     ],
+     [
+      15.5,
+      62.2
+     ],
+     [
+      10.2,
+      46.1
+     ],
+     [
+      10.2,
+      35.6
+     ],
+     [
+      14.1,
+      24.2
+     ],
+     [
+      19.7,
+      18.9
+     ],
+     [
+      28.3,
+      21.1
+     ],
+     [
+      33.6,
+      31.4
+     ],
+     [
+      34.2,
+      46.7
+     ],
+     [
+      29.2,
+      62.2
+     ],
+     [
+      46.6,
+      61.9
+     ],
+     [
+      44.4,
+      56.4
+     ],
+     [
+      44.7,
+      13.1
+     ],
+     [
+      90.5,
+      12.2
+     ],
+     [
+      91.2,
+      56.1
+     ],
+     [
+      89.2,
+      62.5
+     ],
+     [
+      99.8,
+      63.1
+     ],
+     [
+      99.8,
+      0.0
+     ]
+    ],
+    "box": [
+     0.0,
+     0.0,
+     99.8,
+     63.1
+    ],
+    "share": 33.5,
+    "by": "sam"
+   }
+  },
+  "areas_v": 5
+ },
+ "source": {
+  "faces": "aankh",
+  "clear": "aankh",
+  "at": "ai-place",
+  "parts": "ai-place",
+  "type": "ai-place",
+  "areas": "aankh"
+ },
+ "used_in": [],
+ "verdicts": [],
+ "file": "pictures/cinema.jpg"
+}

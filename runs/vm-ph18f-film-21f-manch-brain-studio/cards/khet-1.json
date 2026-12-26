@@ -1,0 +1,358 @@
+{
+ "schema": "bie.picture-card/1",
+ "id": "338e39fae4658f8e5fbb564ad37b2e4a5db6279f",
+ "picture": "khet-1",
+ "world": "Kisaan ka khet",
+ "size": [
+  1280,
+  720
+ ],
+ "prompt": "16:9 photorealistic image divided into a 2 by 2 grid of four equal 16:9 panels with thin white gaps, like four frames of one camera rising straight up into the sky above the same spot, from the ground to space; natural colour, morning daylight, everything sharp. Panel 1 (top left): a real photograph at eye level of a farmer standing perfectly still in his green crop field on the flat plains of north India: a generic middle-aged man, not any real person, in a white dhoti and white kurta with a green turban, whole from head to feet, upright, facing the camera, arms at his sides, at x 34 from y 28 to y 74 of the panel; green crop all round him up to his knees; far behind him a railway track runs straight from left to right at y 50, empty, no train; flat fields and a clear sky behind. Nothing stands in front of him. Panel 2 (top right): the SAME place seen from straight above at about a hundred metres: the farmer a tiny figure in the middle of his green field, the field's edges, neighbouring fields in green and brown patches, the railway track a straight line across. Panel 3 (bottom left): the SAME place from very high, as from an aeroplane: many small fields, the track a thin line, a river, and at the top the horizon beginning to curve under a darkening blue sky. Panel 4 (bottom right): the SAME region seen from space: the round blue-green Earth with India in daylight, white clouds, its curved edge against black space. Where the names will sit, in percent of panel 1: Kisaan on the farmer at x 34 y 50; Khet on the green crop at x 66 y 68. The bottom 15 % of panel 1 is plain green crop. No text, no letters, no numbers, no logos anywhere, no captions.",
+ "naksha": {
+  "people": [
+   {
+    "face": [
+     35.3,
+     29.2
+    ],
+    "box": [
+     33.7,
+     25.8,
+     37.0,
+     32.6
+    ],
+    "mouth": [
+     35.4,
+     30.7
+    ],
+    "voice": "",
+    "score": 0.93,
+    "seen": "aankh"
+   }
+  ],
+  "clear": {
+   "big": [
+    {
+     "at": [
+      56.2,
+      16.7
+     ],
+     "box": [
+      39.1,
+      11.1,
+      73.4,
+      22.2
+     ],
+     "busy": 0.035
+    },
+    {
+     "at": [
+      20.3,
+      11.1
+     ],
+     "box": [
+      3.1,
+      5.6,
+      37.5,
+      16.7
+     ],
+     "busy": 0.038
+    },
+    {
+     "at": [
+      59.4,
+      27.8
+     ],
+     "box": [
+      42.2,
+      22.2,
+      76.6,
+      33.3
+     ],
+     "busy": 0.441
+    },
+    {
+     "at": [
+      75.0,
+      58.3
+     ],
+     "box": [
+      57.8,
+      52.8,
+      92.2,
+      63.9
+     ],
+     "busy": 0.571
+    }
+   ],
+   "label": [
+    {
+     "at": [
+      81.2,
+      23.6
+     ],
+     "box": [
+      73.4,
+      19.4,
+      89.1,
+      27.8
+     ],
+     "busy": 0.03
+    },
+    {
+     "at": [
+      10.9,
+      23.6
+     ],
+     "box": [
+      3.1,
+      19.4,
+      18.8,
+      27.8
+     ],
+     "busy": 0.031
+    },
+    {
+     "at": [
+      53.1,
+      18.1
+     ],
+     "box": [
+      45.3,
+      13.9,
+      60.9,
+      22.2
+     ],
+     "busy": 0.033
+    },
+    {
+     "at": [
+      53.1,
+      26.4
+     ],
+     "box": [
+      45.3,
+      22.2,
+      60.9,
+      30.6
+     ],
+     "busy": 0.034
+    }
+   ],
+   "mark": [
+    {
+     "at": [
+      8.6,
+      20.8
+     ],
+     "box": [
+      4.7,
+      16.7,
+      12.5,
+      25.0
+     ],
+     "busy": 0.028
+    },
+    {
+     "at": [
+      77.3,
+      23.6
+     ],
+     "box": [
+      73.4,
+      19.4,
+      81.2,
+      27.8
+     ],
+     "busy": 0.03
+    },
+    {
+     "at": [
+      85.2,
+      23.6
+     ],
+     "box": [
+      81.2,
+      19.4,
+      89.1,
+      27.8
+     ],
+     "busy": 0.031
+    },
+    {
+     "at": [
+      46.1,
+      26.4
+     ],
+     "box": [
+      42.2,
+      22.2,
+      50.0,
+      30.6
+     ],
+     "busy": 0.031
+    }
+   ]
+  },
+  "at": {
+   "Kisaan": [
+    35,
+    50
+   ],
+   "Khet": [
+    70,
+    70
+   ]
+  },
+  "type": "photo",
+  "areas": {
+   "Kisaan": {
+    "poly": [
+     [
+      35.5,
+      22.5
+     ],
+     [
+      33.0,
+      24.4
+     ],
+     [
+      33.8,
+      32.8
+     ],
+     [
+      30.6,
+      36.1
+     ],
+     [
+      29.1,
+      49.2
+     ],
+     [
+      29.4,
+      59.7
+     ],
+     [
+      31.2,
+      66.9
+     ],
+     [
+      30.9,
+      74.4
+     ],
+     [
+      32.0,
+      83.3
+     ],
+     [
+      32.7,
+      83.9
+     ],
+     [
+      33.8,
+      83.3
+     ],
+     [
+      35.0,
+      79.7
+     ],
+     [
+      36.2,
+      83.1
+     ],
+     [
+      37.7,
+      83.6
+     ],
+     [
+      38.9,
+      73.9
+     ],
+     [
+      38.9,
+      65.8
+     ],
+     [
+      39.5,
+      61.9
+     ],
+     [
+      40.8,
+      59.4
+     ],
+     [
+      40.8,
+      51.9
+     ],
+     [
+      41.2,
+      50.3
+     ],
+     [
+      39.8,
+      36.4
+     ],
+     [
+      36.6,
+      32.2
+     ],
+     [
+      37.8,
+      25.3
+     ],
+     [
+      36.9,
+      23.1
+     ]
+    ],
+    "box": [
+     29.1,
+     22.5,
+     41.2,
+     83.9
+    ],
+    "share": 5.1,
+    "by": "sam"
+   },
+   "Khet": {
+    "poly": [
+     [
+      99.8,
+      51.7
+     ],
+     [
+      99.8,
+      99.7
+     ],
+     [
+      0.0,
+      99.7
+     ],
+     [
+      0.0,
+      52.8
+     ]
+    ],
+    "box": [
+     0.0,
+     51.7,
+     99.8,
+     99.7
+    ],
+    "share": 44.3,
+    "by": "sam"
+   }
+  },
+  "areas_v": 5
+ },
+ "source": {
+  "faces": "aankh",
+  "clear": "aankh",
+  "at": "ai-place",
+  "type": "ai-place",
+  "areas": "aankh"
+ },
+ "used_in": [],
+ "verdicts": [],
+ "file": "pictures/khet-1.jpg"
+}

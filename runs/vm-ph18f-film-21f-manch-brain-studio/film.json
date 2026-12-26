@@ -1,0 +1,8412 @@
+{
+ "title": "h2-1f",
+ "look": "Earth blue-green with white clouds; Sun golden-orange; the Bindu a glowing pink dot; the Velocity ka teer green; the Force ka teer thick magenta; Position ka dabba blue, Velocity ka dabba green, Acceleration ka dabba orange; the train red with a yellow stripe; the time table black with yellow lines; the speedometer a black dial with white ticks and a red needle; the stopwatch black with a white dial; the taraaju brass; the turning sign yellow. Space and the stations as real-looking photographs; the taraaju, the engine's brake, the boxes and the chapter cards as clean museum-style renders.",
+ "shots": [
+  {
+   "id": "S1",
+   "title": "Kasauti",
+   "key": "Kasauti yaad rakho: cheez ka size uski chali hui doori se milao, aur dekho ki sawaal ghoomne ka toh nahi.",
+   "covers": [],
+   "place": "Kasauti",
+   "aside": false,
+   "visual": {
+    "type": "cutaway",
+    "image_prompt": "16:9 photoreal 3D render, like a museum display, on a plain soft light-grey background, even soft light, everything sharp. In the middle-left a polished brass two-pan balance scale seen exactly from the front, whole and upright: its central pillar at x 40 from y 24 down to a small round base at y 72, its straight beam level at y 30 from x 20 to x 60 with a small pointer at its centre, and two shallow brass pans hanging on thin chains, the left pan centred at x 22 y 58, the right pan centred at x 58 y 58. In the left pan a small blue-green ball (the moving thing); in the right pan a neatly coiled yellow measuring tape (the distance). On the right, standing apart from the scale with clear space between: at x 80 y 30 a bright yellow 3D curved arrow bent into almost a full circle (a sign for turning), about 12 % of the picture wide, standing on its edge facing the viewer; at x 80 y 64 a small round stopwatch with a black frame and a plain white dial with only tick marks and one thin hand, about 9 % of the picture wide. Where the names will sit, in percent of the picture: Taraaju on the balance scale at x 40 y 42; Ghoomne ka teer on the yellow curved arrow at x 80 y 30; Ghadi on the stopwatch at x 80 y 64. Clear empty background across the whole top (y 0 to 16) and between the scale and the two objects on the right. The bottom 15 % of the picture is plain background with nothing on it. No text, no letters, no numbers, no labels, no logos anywhere; the yellow curved arrow is the only arrow-shaped thing.",
+    "svg": "",
+    "library": "",
+    "same_as": "",
+    "turn": 0,
+    "steps": [],
+    "parts": [
+     {
+      "id": "ghoomne_teer",
+      "name": "Ghoomne ka teer",
+      "looks": "bright yellow curved arrow bent into almost a full circle, facing the viewer",
+      "seen": "front",
+      "state": 0
+     }
+    ]
+   },
+   "dive": {
+    "x": -1,
+    "y": -1
+   },
+   "enter": "",
+   "mood": "",
+   "sentences": [
+    {
+     "roman": "Kasauti yaad rakho: cheez ka size uski chali hui doori se milao, aur dekho ki sawaal ghoomne ka toh nahi.",
+     "voice": "कसौटी याद रखो: चीज़ का साइज़ उसकी चली हुई दूरी से मिलाओ, और देखो कि सवाल घूमने का तो नहीं।",
+     "pins": [
+      {
+       "label": "size",
+       "x": 17,
+       "y": 61,
+       "card": false,
+       "bubble": false
+      },
+      {
+       "label": "doori",
+       "x": 54.5,
+       "y": 62,
+       "card": false,
+       "bubble": false
+      },
+      {
+       "label": "Ghoomne ka teer",
+       "x": 74.2,
+       "y": 29.0,
+       "card": false,
+       "bubble": false
+      }
+     ],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 50,
+      "y": 50,
+      "scale": 1.0
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [
+      {
+       "part": "ghoomne_teer",
+       "do": "spin",
+       "toward": [],
+       "turns": 0,
+       "rider": "",
+       "with_part": "",
+       "follow": false
+      }
+     ],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "prerequisite",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [
+      {
+       "id": "area1",
+       "kind": "area",
+       "points": [
+        [
+         79.5,
+         21.7
+        ],
+        [
+         76.6,
+         23.6
+        ],
+        [
+         74.7,
+         26.7
+        ],
+        [
+         73.1,
+         32.8
+        ],
+        [
+         73.1,
+         38.1
+        ],
+        [
+         74.5,
+         43.6
+        ],
+        [
+         76.4,
+         46.7
+        ],
+        [
+         78.9,
+         48.3
+        ],
+        [
+         81.7,
+         48.3
+        ],
+        [
+         84.2,
+         46.7
+        ],
+        [
+         86.1,
+         43.6
+        ],
+        [
+         87.3,
+         37.5
+        ],
+        [
+         86.1,
+         37.2
+        ],
+        [
+         84.8,
+         41.7
+        ],
+        [
+         83.1,
+         44.4
+        ],
+        [
+         80.9,
+         45.8
+        ],
+        [
+         78.9,
+         45.6
+        ],
+        [
+         76.9,
+         43.6
+        ],
+        [
+         75.2,
+         39.7
+        ],
+        [
+         74.7,
+         36.9
+        ],
+        [
+         75.0,
+         31.4
+        ],
+        [
+         77.3,
+         26.1
+        ],
+        [
+         79.7,
+         24.4
+        ],
+        [
+         81.9,
+         24.7
+        ],
+        [
+         83.6,
+         26.1
+        ],
+        [
+         84.1,
+         27.8
+        ],
+        [
+         83.4,
+         29.4
+        ],
+        [
+         87.0,
+         31.1
+        ],
+        [
+         86.9,
+         23.9
+        ],
+        [
+         85.8,
+         25.3
+        ],
+        [
+         83.0,
+         22.2
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "on": "ghoomne"
+      }
+     ],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "names": [
+      {
+       "on": "size",
+       "x": 17,
+       "y": 61
+      },
+      {
+       "on": "doori",
+       "x": 54.5,
+       "y": 62
+      },
+      {
+       "on": "ghoomne",
+       "x": 74.2,
+       "y": 35.0,
+       "poly": [
+        [
+         79.5,
+         21.7
+        ],
+        [
+         76.6,
+         23.6
+        ],
+        [
+         74.7,
+         26.7
+        ],
+        [
+         73.1,
+         32.8
+        ],
+        [
+         73.1,
+         38.1
+        ],
+        [
+         74.5,
+         43.6
+        ],
+        [
+         76.4,
+         46.7
+        ],
+        [
+         78.9,
+         48.3
+        ],
+        [
+         81.7,
+         48.3
+        ],
+        [
+         84.2,
+         46.7
+        ],
+        [
+         86.1,
+         43.6
+        ],
+        [
+         87.3,
+         37.5
+        ],
+        [
+         86.1,
+         37.2
+        ],
+        [
+         84.8,
+         41.7
+        ],
+        [
+         83.1,
+         44.4
+        ],
+        [
+         80.9,
+         45.8
+        ],
+        [
+         78.9,
+         45.6
+        ],
+        [
+         76.9,
+         43.6
+        ],
+        [
+         75.2,
+         39.7
+        ],
+        [
+         74.7,
+         36.9
+        ],
+        [
+         75.0,
+         31.4
+        ],
+        [
+         77.3,
+         26.1
+        ],
+        [
+         79.7,
+         24.4
+        ],
+        [
+         81.9,
+         24.7
+        ],
+        [
+         83.6,
+         26.1
+        ],
+        [
+         84.1,
+         27.8
+        ],
+        [
+         83.4,
+         29.4
+        ],
+        [
+         87.0,
+         31.1
+        ],
+        [
+         86.9,
+         23.9
+        ],
+        [
+         85.8,
+         25.3
+        ],
+        [
+         83.0,
+         22.2
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "roman": "Ruko, pehle khud socho.",
+     "voice": "रुको, पहले ख़ुद सोचो।",
+     "pins": [
+      {
+       "label": "Ruko, pehle khud socho",
+       "x": 50,
+       "y": 12,
+       "card": true,
+       "bubble": false
+      }
+     ],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 50,
+      "y": 50,
+      "scale": 1.0
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [
+      {
+       "part": "ghoomne_teer",
+       "do": "stop",
+       "toward": [],
+       "turns": 0,
+       "rider": "",
+       "with_part": "",
+       "follow": false
+      }
+     ],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "hook",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [
+      {
+       "id": "ghadi2",
+       "kind": "ring",
+       "points": [
+        [
+         80.3,
+         70
+        ],
+        [
+         87.8,
+         70
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "on": "socho",
+       "hand": true
+      }
+     ],
+     "unsketch": [
+      {
+       "id": "area1",
+       "how": "fade",
+       "on": ""
+      }
+     ],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [
+      {
+       "kind": "tick",
+       "on": "socho"
+      }
+     ],
+     "voices": []
+    }
+   ],
+   "abstract": true,
+   "frame": {
+    "things": [
+     [
+      73.1,
+      21.7,
+      87.3,
+      48.3
+     ],
+     [
+      7.5,
+      18.5,
+      64.0,
+      84.0
+     ]
+    ],
+    "subject": [
+     73.1,
+     21.7,
+     87.3,
+     48.3
+    ]
+   }
+  },
+  {
+   "id": "S2",
+   "title": "Saur mandal",
+   "key": "Earth itni badi hai; Sun ke chaaron taraf uska chakkar samajhte waqt kya use bindu maan sakte hain?",
+   "covers": [],
+   "place": "Saur mandal",
+   "aside": false,
+   "visual": {
+    "type": "cutaway",
+    "image_prompt": "16:9 photoreal space visualisation, like a planetarium view of the Sun and the Earth's yearly path, seen from slightly above the plane of the path. Deep black space with faint small stars; one slightly brighter distant star at x 92 y 8. The Sun at x 50 y 41: a glowing golden-orange ball about 12 % of the picture wide, its glow soft and close around it (no long rays, no lens flare across the picture). Around it the Earth's path: one thin, faint, clean white ellipse centred on the Sun, from x 12 to x 88 and from y 18 to y 64 (its near side at the bottom, y 64; its far side at the top, y 18), one continuous line, nothing on it but the Earth. The Earth sits on the near part of the path at x 31 y 61: a small blue-green globe about 5 % of the picture wide, blue oceans, green-brown land, white clouds, the Indian subcontinent on its face, North Pole at the top, softly lit all round so its whole disc is clear. Where the names will sit, in percent of the picture: Sun at x 50 y 41; Earth at x 31 y 61; Bindu at the Earth's own spot, x 31 y 61 (the Earth will shrink to a point there); Kisaan at India on the Earth's face, x 31.5 y 60; Naap ki lakeer across the Earth's disc from x 28.5 to x 33.5 at y 61, with open dark space just above the Earth (x 24 to 38, y 50 to 56) for its number; Earth ka raasta on the path's right side at x 88 y 41; Earth ka raasta par aage (Sun ke chaaron taraf) on the near side of the path right of the Earth at x 60 y 63; lagbhag 30 km har second in open dark space below the path at x 50 y 75; lagbhag 74 hazaar guna in open dark space at the top left, x 17 y 10. Keep those spaces empty. The bottom 15 % of the picture is plain dark space. No other planets, no moon, no text, no letters, no numbers, no labels, no arrows, no logos anywhere.",
+    "svg": "",
+    "library": "",
+    "same_as": "",
+    "turn": 0,
+    "steps": [],
+    "parts": []
+   },
+   "dive": {
+    "x": -1,
+    "y": -1
+   },
+   "enter": "",
+   "mood": "",
+   "sentences": [
+    {
+     "roman": "Earth itni badi hai; Sun ke chaaron taraf uska chakkar samajhte waqt kya use bindu maan sakte hain?",
+     "voice": "अर्थ इतनी बड़ी है; सन के चारों तरफ़ उसका चक्कर समझते वक़्त क्या उसे बिंदु मान सकते हैं?",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 51,
+      "y": 48,
+      "scale": 1.0
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "hook",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [
+      {
+       "id": "ring3",
+       "kind": "ring",
+       "points": [
+        [
+         29.3,
+         68.0
+        ],
+        [
+         35.8,
+         68.0
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "on": "bindu",
+       "hand": true
+      }
+     ],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "names": [
+      {
+       "on": "Earth",
+       "x": 29.3,
+       "y": 68.0
+      },
+      {
+       "on": "Sun",
+       "x": 49.5,
+       "y": 46.0,
+       "poly": [
+        [
+         51.7,
+         57.5
+        ],
+        [
+         50.6,
+         57.8
+        ],
+        [
+         49.7,
+         58.1
+        ],
+        [
+         48.6,
+         57.8
+        ],
+        [
+         47.5,
+         57.2
+        ],
+        [
+         46.6,
+         56.7
+        ],
+        [
+         45.8,
+         55.6
+        ],
+        [
+         45.0,
+         54.4
+        ],
+        [
+         44.2,
+         52.8
+        ],
+        [
+         43.8,
+         51.4
+        ],
+        [
+         43.4,
+         49.7
+        ],
+        [
+         43.1,
+         47.8
+        ],
+        [
+         43.1,
+         45.8
+        ],
+        [
+         43.3,
+         44.2
+        ],
+        [
+         43.4,
+         42.2
+        ],
+        [
+         43.9,
+         40.6
+        ],
+        [
+         44.5,
+         39.2
+        ],
+        [
+         45.2,
+         37.8
+        ],
+        [
+         45.9,
+         36.4
+        ],
+        [
+         46.9,
+         35.6
+        ],
+        [
+         47.8,
+         35.0
+        ],
+        [
+         48.9,
+         34.4
+        ],
+        [
+         49.8,
+         34.4
+        ],
+        [
+         50.9,
+         34.4
+        ],
+        [
+         52.0,
+         35.0
+        ],
+        [
+         53.0,
+         35.8
+        ],
+        [
+         53.8,
+         36.7
+        ],
+        [
+         54.5,
+         38.1
+        ],
+        [
+         55.3,
+         39.4
+        ],
+        [
+         55.8,
+         41.1
+        ],
+        [
+         56.1,
+         42.8
+        ],
+        [
+         56.4,
+         44.4
+        ],
+        [
+         56.4,
+         46.4
+        ],
+        [
+         56.2,
+         48.3
+        ],
+        [
+         56.1,
+         50.0
+        ],
+        [
+         55.6,
+         51.7
+        ],
+        [
+         55.0,
+         53.3
+        ],
+        [
+         54.4,
+         54.7
+        ],
+        [
+         53.6,
+         55.8
+        ],
+        [
+         52.7,
+         56.7
+        ]
+       ]
+      },
+      {
+       "on": "bindu",
+       "x": 29.3,
+       "y": 68.0
+      }
+     ]
+    }
+   ],
+   "frame": {
+    "things": [
+     [
+      43.1,
+      34.4,
+      56.4,
+      58.1
+     ],
+     [
+      26.7,
+      63.1,
+      32.0,
+      72.5
+     ],
+     [
+      26.3,
+      62.5,
+      32.3,
+      73.5
+     ],
+     [
+      42.5,
+      33.5,
+      56.5,
+      59.0
+     ]
+    ],
+    "subject": [
+     26.7,
+     34.4,
+     56.4,
+     72.5
+    ]
+   }
+  },
+  {
+   "id": "S3",
+   "title": "Earth paas se",
+   "key": "Aapne socha hoga ki itni badi Earth bindu kaise ho sakti hai.",
+   "covers": [],
+   "place": "Earth paas se",
+   "aside": false,
+   "visual": {
+    "type": "cutaway",
+    "image_prompt": "16:9 photoreal space image divided into a 2 by 2 grid of four equal 16:9 panels with thin white gaps, like four frames of one film shot a moment apart. All four panels: the SAME view from the SAME fixed camera, the SAME light, the SAME Sun, the SAME upright line and the SAME pink dot in exactly the same places; between panels ONLY the Earth's surface turns a little about its upright axis (the land and the clouds slide a little from left to right across the face we see, as the real Earth turns west to east), and nothing else changes: the sunlight stays fixed, so the day half stays on the left and the night half stays on the right in every panel. In each panel, in percent of the panel: deep black space with faint small stars. The Sun at the far left at x 14 y 44: a glowing golden-orange ball about 10 % of the panel wide, whole, its glow soft and close (no rays across the picture, no lens flare). The Earth large in the middle, centred at x 54 y 44, filling y 14 to y 74 (about 34 % of the panel wide): a photoreal blue-green globe with blue oceans, green-brown land, mountains and white clouds, North Pole at the top, South Pole at the bottom, lit only by the Sun on the left: its left half in bright daylight, its right half in night with faint city lights, the line between day and night running straight down its middle from pole to pole. A thin straight white dashed line, the axis, runs exactly upright through both poles at x 54, from y 6 above the North Pole to y 82 below the South Pole, the same in all four panels. A small glowing pink dot, about 2 % of the panel wide, floats alone in dark space at x 85 y 44, right of the Earth. Panel 1 (top left): the Indian subcontinent is on the day half, left of the middle, at x 44 y 34, in bright sunlight. Panel 2 (top right): the Earth turned a little: India at x 48 y 34, still in daylight. Panel 3 (bottom left): turned a little more: India at x 53 y 34, right on the line between day and night, in evening light. Panel 4 (bottom right): turned a little more: India at x 58 y 34, just inside the night half, its cities' lights glowing faintly. Where the names will sit, in percent of each panel: Sun at x 14 y 44; Earth at x 54 y 44; Axis ki line on the dashed line above the North Pole at x 54 y 9; Bindu on the pink dot at x 85 y 44; Saur mandal in the open dark space at the upper right, x 86 y 14 (keep x 76 to 94, y 6 to 22 empty). The bottom 15 % of each panel is plain dark space. No other planets, no moon, no text, no letters, no numbers, no labels, no arrows, no logos anywhere, no captions.",
+    "svg": "",
+    "library": "",
+    "same_as": "",
+    "turn": 0,
+    "steps": [],
+    "parts": []
+   },
+   "dive": {
+    "x": 29.3,
+    "y": 68.0
+   },
+   "enter": "",
+   "mood": "",
+   "sentences": [
+    {
+     "roman": "Aapne socha hoga ki itni badi Earth bindu kaise ho sakti hai.",
+     "voice": "आपने सोचा होगा कि इतनी बड़ी अर्थ बिंदु कैसे हो सकती है।",
+     "pins": [
+      {
+       "label": "Earth",
+       "x": 45.0,
+       "y": 41.0,
+       "card": false,
+       "bubble": false
+      }
+     ],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 51,
+      "y": 45,
+      "scale": 1.0
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [
+      {
+       "id": "ring4",
+       "kind": "ring",
+       "points": [
+        [
+         51.2,
+         44.5
+        ],
+        [
+         71.0,
+         44.5
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "on": "badi",
+       "hand": true
+      },
+      {
+       "id": "galat4",
+       "kind": "text",
+       "points": [
+        [
+         84,
+         32
+        ]
+       ],
+       "text": "itni badi, bindu?",
+       "style": "thought",
+       "on": "bindu"
+      }
+     ],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "names": [
+      {
+       "on": "Earth",
+       "x": 45.0,
+       "y": 47.0
+      },
+      {
+       "on": "bindu",
+       "x": 84.0,
+       "y": 44.5
+      }
+     ]
+    }
+   ],
+   "frame": {
+    "things": [
+     [
+      7.2,
+      35.8,
+      17.2,
+      53.6
+     ]
+    ],
+    "subject": [
+     7.2,
+     6.7,
+     70.3,
+     83.1
+    ]
+   }
+  },
+  {
+   "id": "S4",
+   "title": "Saur mandal",
+   "key": "Par Earth ka vyas, yaani diameter, lagbhag 12,700 km hai, aur ek saal mein woh Sun ke chaaron taraf lagbhag 94 crore km ",
+   "covers": [],
+   "place": "Saur mandal",
+   "aside": false,
+   "visual": {
+    "type": "cutaway",
+    "image_prompt": "16:9 photoreal space visualisation, like a planetarium view of the Sun and the Earth's yearly path, seen from slightly above the plane of the path. Deep black space with faint small stars; one slightly brighter distant star at x 92 y 8. The Sun at x 50 y 41: a glowing golden-orange ball about 12 % of the picture wide, its glow soft and close around it (no long rays, no lens flare across the picture). Around it the Earth's path: one thin, faint, clean white ellipse centred on the Sun, from x 12 to x 88 and from y 18 to y 64 (its near side at the bottom, y 64; its far side at the top, y 18), one continuous line, nothing on it but the Earth. The Earth sits on the near part of the path at x 31 y 61: a small blue-green globe about 5 % of the picture wide, blue oceans, green-brown land, white clouds, the Indian subcontinent on its face, North Pole at the top, softly lit all round so its whole disc is clear. Where the names will sit, in percent of the picture: Sun at x 50 y 41; Earth at x 31 y 61; Bindu at the Earth's own spot, x 31 y 61 (the Earth will shrink to a point there); Kisaan at India on the Earth's face, x 31.5 y 60; Naap ki lakeer across the Earth's disc from x 28.5 to x 33.5 at y 61, with open dark space just above the Earth (x 24 to 38, y 50 to 56) for its number; Earth ka raasta on the path's right side at x 88 y 41; Earth ka raasta par aage (Sun ke chaaron taraf) on the near side of the path right of the Earth at x 60 y 63; lagbhag 30 km har second in open dark space below the path at x 50 y 75; lagbhag 74 hazaar guna in open dark space at the top left, x 17 y 10. Keep those spaces empty. The bottom 15 % of the picture is plain dark space. No other planets, no moon, no text, no letters, no numbers, no labels, no arrows, no logos anywhere.",
+    "svg": "",
+    "library": "",
+    "same_as": "S2",
+    "turn": 0,
+    "steps": [],
+    "parts": []
+   },
+   "dive": {
+    "x": -1,
+    "y": -1
+   },
+   "enter": "zoom_out",
+   "mood": "",
+   "sentences": [
+    {
+     "roman": "Par Earth ka vyas, yaani diameter, lagbhag 12,700 km hai, aur ek saal mein woh Sun ke chaaron taraf lagbhag 94 crore km chalti hai.",
+     "voice": "पर अर्थ का व्यास, यानी डायमीटर, लगभग बारह हज़ार सात सौ किलोमीटर है, और एक साल में वह सन के चारों तरफ़ लगभग चौरानवे करोड़ किलोमीटर चलती है।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 48,
+      "y": 50,
+      "scale": 1.0
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [
+      {
+       "id": "vyas5",
+       "kind": "measure",
+       "points": [
+        [
+         26.5,
+         61.5
+        ],
+        [
+         32.3,
+         61.5
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "on": "vyas",
+       "hand": true
+      },
+      {
+       "id": "vyasnaap5",
+       "kind": "text",
+       "points": [
+        [
+         29.5,
+         55
+        ]
+       ],
+       "text": "diameter ≈ 12,700 km",
+       "style": "gold",
+       "on": "12,700"
+      },
+      {
+       "id": "raah5",
+       "kind": "line",
+       "points": [[29.65, 68.15], [39.22, 70.65], [49.5, 71.5], [59.78, 70.65], [69.35, 68.15], [77.57, 64.18],
+                  [83.88, 59.0], [87.85, 52.97], [89.2, 46.5], [87.85, 40.03], [83.88, 34.0], [77.57, 28.82],
+                  [69.35, 24.85], [59.78, 22.35], [49.5, 21.5], [39.22, 22.35], [29.65, 24.85], [21.43, 28.82],
+                  [15.12, 34.0], [11.15, 40.03], [9.8, 46.5], [11.15, 52.97], [15.12, 59.0], [21.43, 64.18],
+                  [29.65, 68.15]],
+       "text": "",
+       "style": "gold",
+       "colour": "gold",
+       "hand": true,
+       "on": "saal"
+      },
+      {
+       "id": "raahnaap5",
+       "kind": "text",
+       "points": [
+        [
+         50,
+         14
+        ]
+       ],
+       "text": "ek saal ka raasta ≈ 94 crore km",
+       "style": "gold",
+       "on": "94"
+      }
+     ],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "names": [
+      {
+       "on": "Earth",
+       "x": 29.3,
+       "y": 68.0
+      },
+      {
+       "on": "Sun",
+       "x": 49.5,
+       "y": 46.0,
+       "poly": [
+        [
+         51.7,
+         57.5
+        ],
+        [
+         50.6,
+         57.8
+        ],
+        [
+         49.7,
+         58.1
+        ],
+        [
+         48.6,
+         57.8
+        ],
+        [
+         47.5,
+         57.2
+        ],
+        [
+         46.6,
+         56.7
+        ],
+        [
+         45.8,
+         55.6
+        ],
+        [
+         45.0,
+         54.4
+        ],
+        [
+         44.2,
+         52.8
+        ],
+        [
+         43.8,
+         51.4
+        ],
+        [
+         43.4,
+         49.7
+        ],
+        [
+         43.1,
+         47.8
+        ],
+        [
+         43.1,
+         45.8
+        ],
+        [
+         43.3,
+         44.2
+        ],
+        [
+         43.4,
+         42.2
+        ],
+        [
+         43.9,
+         40.6
+        ],
+        [
+         44.5,
+         39.2
+        ],
+        [
+         45.2,
+         37.8
+        ],
+        [
+         45.9,
+         36.4
+        ],
+        [
+         46.9,
+         35.6
+        ],
+        [
+         47.8,
+         35.0
+        ],
+        [
+         48.9,
+         34.4
+        ],
+        [
+         49.8,
+         34.4
+        ],
+        [
+         50.9,
+         34.4
+        ],
+        [
+         52.0,
+         35.0
+        ],
+        [
+         53.0,
+         35.8
+        ],
+        [
+         53.8,
+         36.7
+        ],
+        [
+         54.5,
+         38.1
+        ],
+        [
+         55.3,
+         39.4
+        ],
+        [
+         55.8,
+         41.1
+        ],
+        [
+         56.1,
+         42.8
+        ],
+        [
+         56.4,
+         44.4
+        ],
+        [
+         56.4,
+         46.4
+        ],
+        [
+         56.2,
+         48.3
+        ],
+        [
+         56.1,
+         50.0
+        ],
+        [
+         55.6,
+         51.7
+        ],
+        [
+         55.0,
+         53.3
+        ],
+        [
+         54.4,
+         54.7
+        ],
+        [
+         53.6,
+         55.8
+        ],
+        [
+         52.7,
+         56.7
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "roman": "Yeh raasta Earth ke size se lagbhag 74 hazaar guna lamba hai, isliye is chakkar ke liye Earth ko bindu maan sakte hain.",
+     "voice": "यह रास्ता अर्थ के साइज़ से लगभग चौहत्तर हज़ार गुना लंबा है, इसलिए इस चक्कर के लिए अर्थ को बिंदु मान सकते हैं।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 50,
+      "y": 49,
+      "scale": 1.0
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [
+      {
+       "text": "lagbhag 74 hazaar guna",
+       "do": "show",
+       "on": "74",
+       "x": 50,
+       "y": 13,
+       "parts": [],
+       "to": [],
+       "colour": ""
+      }
+     ],
+     "sketch": [
+      {
+       "id": "bindu6",
+       "kind": "dot",
+       "points": [
+        [
+         29.3,
+         68.0
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "colour": "pink",
+       "size": 2,
+       "on": "bindu"
+      },
+      {
+       "id": "sahi6",
+       "kind": "icon",
+       "points": [
+        [
+         35,
+         61
+        ]
+       ],
+       "style": "gold",
+       "on": "bindu",
+       "icon": "check",
+       "size": 4,
+       "text": "",
+       "colour": "green"
+      }
+     ],
+     "unsketch": [
+      {
+       "id": "vyas5",
+       "how": "fade",
+       "on": ""
+      },
+      {
+       "id": "vyasnaap5",
+       "how": "fade",
+       "on": ""
+      },
+      {
+       "id": "raahnaap5",
+       "how": "fade",
+       "on": ""
+      }
+     ],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "names": [
+      {
+       "on": "Earth",
+       "x": 29.3,
+       "y": 68.0
+      },
+      {
+       "on": "bindu",
+       "x": 29.3,
+       "y": 68.0
+      }
+     ]
+    }
+   ],
+   "enter_at": {
+    "x": 29,
+    "y": 68
+   },
+   "frame": {
+    "things": [
+     [
+      43.1,
+      34.4,
+      56.4,
+      58.1
+     ],
+     [
+      26.7,
+      63.1,
+      32.0,
+      72.5
+     ],
+     [
+      26.3,
+      62.5,
+      32.3,
+      73.5
+     ],
+     [
+      42.5,
+      33.5,
+      56.5,
+      59.0
+     ]
+    ],
+    "subject": [
+     26.7,
+     34.4,
+     56.4,
+     72.5
+    ]
+   }
+  },
+  {
+   "id": "S5",
+   "title": "Earth paas se",
+   "key": "Ab doosra sawaal: jab Earth apni axis par rotate karti hai, tab bhi kya woh bindu hai?",
+   "covers": [],
+   "place": "Earth paas se",
+   "aside": false,
+   "visual": {
+    "type": "cutaway",
+    "image_prompt": "16:9 photoreal space image divided into a 2 by 2 grid of four equal 16:9 panels with thin white gaps, like four frames of one film shot a moment apart. All four panels: the SAME view from the SAME fixed camera, the SAME light, the SAME Sun, the SAME upright line and the SAME pink dot in exactly the same places; between panels ONLY the Earth's surface turns a little about its upright axis (the land and the clouds slide a little from left to right across the face we see, as the real Earth turns west to east), and nothing else changes: the sunlight stays fixed, so the day half stays on the left and the night half stays on the right in every panel. In each panel, in percent of the panel: deep black space with faint small stars. The Sun at the far left at x 14 y 44: a glowing golden-orange ball about 10 % of the panel wide, whole, its glow soft and close (no rays across the picture, no lens flare). The Earth large in the middle, centred at x 54 y 44, filling y 14 to y 74 (about 34 % of the panel wide): a photoreal blue-green globe with blue oceans, green-brown land, mountains and white clouds, North Pole at the top, South Pole at the bottom, lit only by the Sun on the left: its left half in bright daylight, its right half in night with faint city lights, the line between day and night running straight down its middle from pole to pole. A thin straight white dashed line, the axis, runs exactly upright through both poles at x 54, from y 6 above the North Pole to y 82 below the South Pole, the same in all four panels. A small glowing pink dot, about 2 % of the panel wide, floats alone in dark space at x 85 y 44, right of the Earth. Panel 1 (top left): the Indian subcontinent is on the day half, left of the middle, at x 44 y 34, in bright sunlight. Panel 2 (top right): the Earth turned a little: India at x 48 y 34, still in daylight. Panel 3 (bottom left): turned a little more: India at x 53 y 34, right on the line between day and night, in evening light. Panel 4 (bottom right): turned a little more: India at x 58 y 34, just inside the night half, its cities' lights glowing faintly. Where the names will sit, in percent of each panel: Sun at x 14 y 44; Earth at x 54 y 44; Axis ki line on the dashed line above the North Pole at x 54 y 9; Bindu on the pink dot at x 85 y 44; Saur mandal in the open dark space at the upper right, x 86 y 14 (keep x 76 to 94, y 6 to 22 empty). The bottom 15 % of each panel is plain dark space. No other planets, no moon, no text, no letters, no numbers, no labels, no arrows, no logos anywhere, no captions.",
+    "svg": "",
+    "library": "",
+    "same_as": "S3",
+    "turn": 0,
+    "steps": [],
+    "parts": []
+   },
+   "dive": {
+    "x": 29.3,
+    "y": 68.0
+   },
+   "enter": "",
+   "mood": "",
+   "sentences": [
+    {
+     "roman": "Ab doosra sawaal: jab Earth apni axis par rotate karti hai, tab bhi kya woh bindu hai?",
+     "voice": "अब दूसरा सवाल: जब अर्थ अपनी ऐक्सिस पर रोटेट करती है, तब भी क्या वह बिंदु है?",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 60,
+      "y": 32,
+      "scale": 1.1
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "hook",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [
+      {
+       "id": "ring7",
+       "kind": "arrow",
+       "points": [
+        [
+         37,
+         60
+        ],
+        [
+         50,
+         63.5
+        ],
+        [
+         63,
+         60
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "on": "rotate",
+       "hand": true
+      }
+     ],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "names": [
+      {
+       "on": "Earth",
+       "x": 45.0,
+       "y": 47.0
+      },
+      {
+       "on": "axis",
+       "x": 52.0,
+       "y": 6.0,
+       "poly": [
+        [
+         29.2,
+         46.9
+        ],
+        [
+         29.2,
+         40.8
+        ],
+        [
+         29.8,
+         35.0
+        ],
+        [
+         30.9,
+         29.4
+        ],
+        [
+         32.3,
+         24.2
+        ],
+        [
+         34.4,
+         19.2
+        ],
+        [
+         36.7,
+         15.0
+        ],
+        [
+         39.4,
+         11.7
+        ],
+        [
+         42.2,
+         9.2
+        ],
+        [
+         45.3,
+         7.2
+        ],
+        [
+         48.6,
+         6.7
+        ],
+        [
+         51.7,
+         6.7
+        ],
+        [
+         55.0,
+         7.8
+        ],
+        [
+         58.0,
+         9.7
+        ],
+        [
+         60.8,
+         12.5
+        ],
+        [
+         63.4,
+         16.1
+        ],
+        [
+         65.6,
+         20.6
+        ],
+        [
+         67.5,
+         25.6
+        ],
+        [
+         68.9,
+         30.8
+        ],
+        [
+         69.8,
+         36.7
+        ],
+        [
+         70.3,
+         42.5
+        ],
+        [
+         70.3,
+         48.6
+        ],
+        [
+         69.7,
+         54.4
+        ],
+        [
+         68.8,
+         60.3
+        ],
+        [
+         67.2,
+         65.6
+        ],
+        [
+         65.2,
+         70.3
+        ],
+        [
+         63.0,
+         74.4
+        ],
+        [
+         60.3,
+         77.8
+        ],
+        [
+         57.3,
+         80.3
+        ],
+        [
+         54.2,
+         82.2
+        ],
+        [
+         51.1,
+         83.1
+        ],
+        [
+         47.8,
+         82.8
+        ],
+        [
+         44.7,
+         81.7
+        ],
+        [
+         41.6,
+         79.7
+        ],
+        [
+         38.8,
+         76.9
+        ],
+        [
+         36.1,
+         73.3
+        ],
+        [
+         33.9,
+         68.9
+        ],
+        [
+         32.0,
+         63.9
+        ],
+        [
+         30.6,
+         58.6
+        ],
+        [
+         29.7,
+         52.8
+        ]
+       ]
+      },
+      {
+       "on": "bindu",
+       "x": 84.0,
+       "y": 44.5
+      }
+     ]
+    },
+    {
+     "roman": "Rotate karti Earth ko bindu nahi maan sakte.",
+     "voice": "रोटेट करती अर्थ को बिंदु नहीं मान सकते।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 64,
+      "y": 46,
+      "scale": 1.1
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [
+      {
+       "id": "cross8",
+       "kind": "icon",
+       "points": [
+        [
+         84.0,
+         46.5
+        ]
+       ],
+       "style": "red",
+       "on": "bindu",
+       "icon": "x",
+       "size": 6,
+       "text": ""
+      }
+     ],
+     "unsketch": [
+      {
+       "id": "ring7",
+       "how": "fade",
+       "on": ""
+      }
+     ],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "names": [
+      {
+       "on": "Earth",
+       "x": 45.0,
+       "y": 47.0
+      },
+      {
+       "on": "bindu",
+       "x": 84.0,
+       "y": 44.5
+      }
+     ]
+    },
+    {
+     "roman": "Rotation mein uska ek hissa Sun ke saamne aata hai, aur doosra peeche chala jaata hai.",
+     "voice": "रोटेशन में उसका एक हिस्सा सन के सामने आता है, और दूसरा पीछे चला जाता है।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 28,
+      "y": 46,
+      "scale": 1.1
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [
+      {
+       "id": "area9",
+       "kind": "area",
+       "points": [
+        [
+         12.2,
+         53.6
+        ],
+        [
+         11.4,
+         53.3
+        ],
+        [
+         10.6,
+         53.1
+        ],
+        [
+         9.8,
+         52.5
+        ],
+        [
+         9.2,
+         51.7
+        ],
+        [
+         8.6,
+         50.8
+        ],
+        [
+         8.1,
+         49.7
+        ],
+        [
+         7.7,
+         48.6
+        ],
+        [
+         7.3,
+         47.2
+        ],
+        [
+         7.2,
+         46.1
+        ],
+        [
+         7.2,
+         44.7
+        ],
+        [
+         7.2,
+         43.3
+        ],
+        [
+         7.3,
+         41.9
+        ],
+        [
+         7.7,
+         40.6
+        ],
+        [
+         8.1,
+         39.4
+        ],
+        [
+         8.6,
+         38.3
+        ],
+        [
+         9.2,
+         37.5
+        ],
+        [
+         10.0,
+         36.9
+        ],
+        [
+         10.6,
+         36.4
+        ],
+        [
+         11.4,
+         36.1
+        ],
+        [
+         12.2,
+         35.8
+        ],
+        [
+         13.0,
+         36.1
+        ],
+        [
+         13.8,
+         36.4
+        ],
+        [
+         14.5,
+         36.9
+        ],
+        [
+         15.2,
+         37.8
+        ],
+        [
+         15.8,
+         38.6
+        ],
+        [
+         16.2,
+         39.7
+        ],
+        [
+         16.7,
+         40.8
+        ],
+        [
+         17.0,
+         42.2
+        ],
+        [
+         17.2,
+         43.6
+        ],
+        [
+         17.2,
+         44.7
+        ],
+        [
+         17.2,
+         46.1
+        ],
+        [
+         17.0,
+         47.5
+        ],
+        [
+         16.7,
+         48.9
+        ],
+        [
+         16.2,
+         50.0
+        ],
+        [
+         15.8,
+         51.1
+        ],
+        [
+         15.2,
+         51.9
+        ],
+        [
+         14.4,
+         52.5
+        ],
+        [
+         13.8,
+         53.1
+        ],
+        [
+         13.0,
+         53.3
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "on": "Sun"
+      },
+      {
+       "id": "ghoom9",
+       "kind": "arrow",
+       "points": [
+        [
+         37,
+         60
+        ],
+        [
+         50,
+         63.5
+        ],
+        [
+         63,
+         60
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "on": "Rotation",
+       "hand": true
+      }
+     ],
+     "unsketch": [
+      {
+       "id": "cross8",
+       "how": "fade",
+       "on": ""
+      }
+     ],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "names": [
+      {
+       "on": "Sun",
+       "x": 12.0,
+       "y": 45.0,
+       "poly": [
+        [
+         12.2,
+         53.6
+        ],
+        [
+         11.4,
+         53.3
+        ],
+        [
+         10.6,
+         53.1
+        ],
+        [
+         9.8,
+         52.5
+        ],
+        [
+         9.2,
+         51.7
+        ],
+        [
+         8.6,
+         50.8
+        ],
+        [
+         8.1,
+         49.7
+        ],
+        [
+         7.7,
+         48.6
+        ],
+        [
+         7.3,
+         47.2
+        ],
+        [
+         7.2,
+         46.1
+        ],
+        [
+         7.2,
+         44.7
+        ],
+        [
+         7.2,
+         43.3
+        ],
+        [
+         7.3,
+         41.9
+        ],
+        [
+         7.7,
+         40.6
+        ],
+        [
+         8.1,
+         39.4
+        ],
+        [
+         8.6,
+         38.3
+        ],
+        [
+         9.2,
+         37.5
+        ],
+        [
+         10.0,
+         36.9
+        ],
+        [
+         10.6,
+         36.4
+        ],
+        [
+         11.4,
+         36.1
+        ],
+        [
+         12.2,
+         35.8
+        ],
+        [
+         13.0,
+         36.1
+        ],
+        [
+         13.8,
+         36.4
+        ],
+        [
+         14.5,
+         36.9
+        ],
+        [
+         15.2,
+         37.8
+        ],
+        [
+         15.8,
+         38.6
+        ],
+        [
+         16.2,
+         39.7
+        ],
+        [
+         16.7,
+         40.8
+        ],
+        [
+         17.0,
+         42.2
+        ],
+        [
+         17.2,
+         43.6
+        ],
+        [
+         17.2,
+         44.7
+        ],
+        [
+         17.2,
+         46.1
+        ],
+        [
+         17.0,
+         47.5
+        ],
+        [
+         16.7,
+         48.9
+        ],
+        [
+         16.2,
+         50.0
+        ],
+        [
+         15.8,
+         51.1
+        ],
+        [
+         15.2,
+         51.9
+        ],
+        [
+         14.4,
+         52.5
+        ],
+        [
+         13.8,
+         53.1
+        ],
+        [
+         13.0,
+         53.3
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "roman": "Isi se din aur raat bante hain, par bindu ka koi hissa hota hi nahi.",
+     "voice": "इसी से दिन और रात बनते हैं, पर बिंदु का कोई हिस्सा होता ही नहीं।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 47,
+      "y": 46,
+      "scale": 1.0
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [
+      {
+       "id": "din10",
+       "kind": "text",
+       "points": [
+        [
+         40,
+         26
+        ]
+       ],
+       "text": "din",
+       "style": "gold",
+       "on": "din"
+      },
+      {
+       "id": "raat10",
+       "kind": "text",
+       "points": [
+        [
+         62,
+         26
+        ]
+       ],
+       "text": "raat",
+       "style": "chalk",
+       "on": "raat"
+      },
+      {
+       "id": "ring10",
+       "kind": "ring",
+       "points": [
+        [
+         84.0,
+         44.5
+        ],
+        [
+         90.5,
+         44.5
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "on": "bindu",
+       "hand": true
+      }
+     ],
+     "unsketch": [
+      {
+       "id": "area9",
+       "how": "fade",
+       "on": ""
+      }
+     ],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "names": [
+      {
+       "on": "bindu",
+       "x": 84.0,
+       "y": 44.5
+      }
+     ]
+    }
+   ],
+   "frame": {
+    "things": [
+     [
+      7.2,
+      35.8,
+      17.2,
+      53.6
+     ]
+    ],
+    "subject": [
+     7.2,
+     6.7,
+     70.3,
+     83.1
+    ]
+   }
+  },
+  {
+   "id": "S6",
+   "title": "Saur mandal",
+   "key": "Toh ek hi Earth ek sawaal mein bindu hai, aur doosre mein nahi.",
+   "covers": [],
+   "place": "Saur mandal",
+   "aside": false,
+   "visual": {
+    "type": "cutaway",
+    "image_prompt": "16:9 photoreal space visualisation, like a planetarium view of the Sun and the Earth's yearly path, seen from slightly above the plane of the path. Deep black space with faint small stars; one slightly brighter distant star at x 92 y 8. The Sun at x 50 y 41: a glowing golden-orange ball about 12 % of the picture wide, its glow soft and close around it (no long rays, no lens flare across the picture). Around it the Earth's path: one thin, faint, clean white ellipse centred on the Sun, from x 12 to x 88 and from y 18 to y 64 (its near side at the bottom, y 64; its far side at the top, y 18), one continuous line, nothing on it but the Earth. The Earth sits on the near part of the path at x 31 y 61: a small blue-green globe about 5 % of the picture wide, blue oceans, green-brown land, white clouds, the Indian subcontinent on its face, North Pole at the top, softly lit all round so its whole disc is clear. Where the names will sit, in percent of the picture: Sun at x 50 y 41; Earth at x 31 y 61; Bindu at the Earth's own spot, x 31 y 61 (the Earth will shrink to a point there); Kisaan at India on the Earth's face, x 31.5 y 60; Naap ki lakeer across the Earth's disc from x 28.5 to x 33.5 at y 61, with open dark space just above the Earth (x 24 to 38, y 50 to 56) for its number; Earth ka raasta on the path's right side at x 88 y 41; Earth ka raasta par aage (Sun ke chaaron taraf) on the near side of the path right of the Earth at x 60 y 63; lagbhag 30 km har second in open dark space below the path at x 50 y 75; lagbhag 74 hazaar guna in open dark space at the top left, x 17 y 10. Keep those spaces empty. The bottom 15 % of the picture is plain dark space. No other planets, no moon, no text, no letters, no numbers, no labels, no arrows, no logos anywhere.",
+    "svg": "",
+    "library": "",
+    "same_as": "S2",
+    "turn": 0,
+    "steps": [],
+    "parts": []
+   },
+   "dive": {
+    "x": -1,
+    "y": -1
+   },
+   "enter": "zoom_out",
+   "mood": "",
+   "sentences": [
+    {
+     "roman": "Toh ek hi Earth ek sawaal mein bindu hai, aur doosre mein nahi.",
+     "voice": "तो एक ही अर्थ एक सवाल में बिंदु है, और दूसरे में नहीं।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 50,
+      "y": 49,
+      "scale": 1.0
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [
+      {
+       "id": "raah11",
+       "kind": "line",
+       "points": [[29.65, 68.15], [39.22, 70.65], [49.5, 71.5], [59.78, 70.65], [69.35, 68.15], [77.57, 64.18],
+                  [83.88, 59.0], [87.85, 52.97], [89.2, 46.5], [87.85, 40.03], [83.88, 34.0], [77.57, 28.82],
+                  [69.35, 24.85], [59.78, 22.35], [49.5, 21.5], [39.22, 22.35], [29.65, 24.85], [21.43, 28.82],
+                  [15.12, 34.0], [11.15, 40.03], [9.8, 46.5], [11.15, 52.97], [15.12, 59.0], [21.43, 64.18],
+                  [29.65, 68.15]],
+       "text": "",
+       "style": "gold",
+       "hand": true,
+       "on": "sawaal"
+      },
+      {
+       "id": "bindu11",
+       "kind": "dot",
+       "points": [
+        [
+         29.3,
+         68.0
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "colour": "pink",
+       "size": 2,
+       "on": "bindu"
+      },
+      {
+       "id": "sahi11",
+       "kind": "text",
+       "points": [
+        [
+         50,
+         13
+        ]
+       ],
+       "text": "ek sawaal mein bindu ✓",
+       "style": "gold",
+       "on": "bindu"
+      },
+      {
+       "id": "cross11",
+       "kind": "text",
+       "points": [
+        [
+         25,
+         55
+        ]
+       ],
+       "text": "doosre mein nahi ✕",
+       "style": "red",
+       "on": "doosre"
+      }
+     ],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "names": [
+      {
+       "on": "Earth",
+       "x": 29.3,
+       "y": 68.0
+      },
+      {
+       "on": "bindu",
+       "x": 29.3,
+       "y": 68.0
+      }
+     ]
+    }
+   ],
+   "enter_at": {
+    "x": 29,
+    "y": 68
+   },
+   "frame": {
+    "things": [
+     [
+      43.1,
+      34.4,
+      56.4,
+      58.1
+     ],
+     [
+      26.7,
+      63.1,
+      32.0,
+      72.5
+     ],
+     [
+      26.3,
+      62.5,
+      32.3,
+      73.5
+     ],
+     [
+      42.5,
+      33.5,
+      56.5,
+      59.0
+     ]
+    ],
+    "subject": [
+     26.7,
+     34.4,
+     56.4,
+     72.5
+    ]
+   }
+  },
+  {
+   "id": "S7",
+   "title": "Kasauti",
+   "key": "Faisla hamesha sawaal dekh kar hota hai.",
+   "covers": [],
+   "place": "Kasauti",
+   "aside": false,
+   "visual": {
+    "type": "cutaway",
+    "image_prompt": "16:9 photoreal 3D render, like a museum display, on a plain soft light-grey background, even soft light, everything sharp. In the middle-left a polished brass two-pan balance scale seen exactly from the front, whole and upright: its central pillar at x 40 from y 24 down to a small round base at y 72, its straight beam level at y 30 from x 20 to x 60 with a small pointer at its centre, and two shallow brass pans hanging on thin chains, the left pan centred at x 22 y 58, the right pan centred at x 58 y 58. In the left pan a small blue-green ball (the moving thing); in the right pan a neatly coiled yellow measuring tape (the distance). On the right, standing apart from the scale with clear space between: at x 80 y 30 a bright yellow 3D curved arrow bent into almost a full circle (a sign for turning), about 12 % of the picture wide, standing on its edge facing the viewer; at x 80 y 64 a small round stopwatch with a black frame and a plain white dial with only tick marks and one thin hand, about 9 % of the picture wide. Where the names will sit, in percent of the picture: Taraaju on the balance scale at x 40 y 42; Ghoomne ka teer on the yellow curved arrow at x 80 y 30; Ghadi on the stopwatch at x 80 y 64. Clear empty background across the whole top (y 0 to 16) and between the scale and the two objects on the right. The bottom 15 % of the picture is plain background with nothing on it. No text, no letters, no numbers, no labels, no logos anywhere; the yellow curved arrow is the only arrow-shaped thing.",
+    "svg": "",
+    "library": "",
+    "same_as": "S1",
+    "turn": 0,
+    "steps": [],
+    "parts": [
+     {
+      "id": "taraaju",
+      "name": "Taraaju",
+      "looks": "brass two-pan balance scale, a ball in its left pan and a coiled tape in its right pan",
+      "seen": "front",
+      "state": 0
+     }
+    ]
+   },
+   "dive": {
+    "x": -1,
+    "y": -1
+   },
+   "enter": "",
+   "mood": "",
+   "sentences": [
+    {
+     "roman": "Faisla hamesha sawaal dekh kar hota hai.",
+     "voice": "फ़ैसला हमेशा सवाल देख कर होता है।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 50,
+      "y": 50,
+      "scale": 1.0
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [
+      {
+       "part": "taraaju",
+       "do": "glow",
+       "toward": [],
+       "turns": 0,
+       "rider": "",
+       "with_part": "",
+       "follow": false
+      }
+     ],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "use",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [
+      {
+       "id": "area12",
+       "kind": "area",
+       "points": [
+        [
+         79.5,
+         21.7
+        ],
+        [
+         76.6,
+         23.6
+        ],
+        [
+         74.7,
+         26.7
+        ],
+        [
+         73.1,
+         32.8
+        ],
+        [
+         73.1,
+         38.1
+        ],
+        [
+         74.5,
+         43.6
+        ],
+        [
+         76.4,
+         46.7
+        ],
+        [
+         78.9,
+         48.3
+        ],
+        [
+         81.7,
+         48.3
+        ],
+        [
+         84.2,
+         46.7
+        ],
+        [
+         86.1,
+         43.6
+        ],
+        [
+         87.3,
+         37.5
+        ],
+        [
+         86.1,
+         37.2
+        ],
+        [
+         84.8,
+         41.7
+        ],
+        [
+         83.1,
+         44.4
+        ],
+        [
+         80.9,
+         45.8
+        ],
+        [
+         78.9,
+         45.6
+        ],
+        [
+         76.9,
+         43.6
+        ],
+        [
+         75.2,
+         39.7
+        ],
+        [
+         74.7,
+         36.9
+        ],
+        [
+         75.0,
+         31.4
+        ],
+        [
+         77.3,
+         26.1
+        ],
+        [
+         79.7,
+         24.4
+        ],
+        [
+         81.9,
+         24.7
+        ],
+        [
+         83.6,
+         26.1
+        ],
+        [
+         84.1,
+         27.8
+        ],
+        [
+         83.4,
+         29.4
+        ],
+        [
+         87.0,
+         31.1
+        ],
+        [
+         86.9,
+         23.9
+        ],
+        [
+         85.8,
+         25.3
+        ],
+        [
+         83.0,
+         22.2
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "on": "sawaal"
+      },
+      {
+       "id": "sawaal12",
+       "kind": "text",
+       "points": [
+        [
+         50,
+         10
+        ]
+       ],
+       "text": "sawaal kya hai?",
+       "style": "gold",
+       "on": "sawaal"
+      }
+     ],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": []
+    }
+   ],
+   "abstract": true,
+   "frame": {
+    "things": [
+     [
+      73.1,
+      21.7,
+      87.3,
+      48.3
+     ],
+     [
+      7.5,
+      18.5,
+      64.0,
+      84.0
+     ]
+    ],
+    "subject": [
+     73.1,
+     21.7,
+     87.3,
+     48.3
+    ]
+   }
+  },
+  {
+   "id": "S8",
+   "title": "Station ka board",
+   "key": "Ab train ki samay-saarni, yaani time table, ko yaad karo.",
+   "covers": [
+    0,
+    1
+   ],
+   "place": "Station ka board",
+   "aside": true,
+   "analogy": false,
+   "visual": {
+    "type": "photo",
+    "image_prompt": "16:9 real photograph of an Indian railway station platform in daylight, seen side-on from the platform, natural colour, everything sharp. On the left, fixed flat on the station's pale wall, a large black timetable board (x 8 to 38, y 10 to 58) with a thin yellow frame and thin yellow lines dividing it into five empty rows, each row split into a wide left box for a station name (x 10 to 30) and a narrow right box for an arrival time (x 31 to 37); every box is blank, with nothing written in it. To the right of the board on the same wall, two small blank signboards one above the other: a green-framed one (x 41 to 51, y 12 to 26) and an orange-framed one (x 41 to 51, y 30 to 44), both empty inside. On the right half, beside the platform edge, a red passenger train with a yellow stripe stands on the track, seen from the side (x 55 to 88, y 40 to 72): its red electric engine at the right end (x 75 to 88) facing right, two red coaches with windows behind it (x 55 to 75). Beyond the engine's front, standing alone at the far right, a railway signal post (x 89, y 14 to 68) with a red lamp and a green lamp near its top (y 18 to 26). Nothing stands between the camera and the board, the signboards, the train or the signal: no pillars, no poles, no benches, no people in front of them. Where the names will sit, in percent of the picture: Time table on the board's middle at x 23 y 34 (its name column at x 20, its time column at x 34); aur samay ka khaanon on the time column at x 34 y 40; bayaan ✓ on the board's lowest row at x 20 y 52; Velocity ka dabba on the green signboard at x 46 y 19; Acceleration ka dabba on the orange signboard at x 46 y 37; un dabbon between the two signboards at x 46 y 28; Train on the coaches at x 64 y 56; Engine on the engine at x 82 y 55; Signal on the signal's lamps at x 89 y 22. A plain open stretch of platform floor along the bottom (y 76 to 100) with nothing on it. No text, no letters, no numbers, no logos, no station name anywhere.",
+    "svg": "",
+    "library": "",
+    "same_as": "",
+    "turn": 0,
+    "steps": [],
+    "parts": []
+   },
+   "dive": {
+    "x": -1,
+    "y": -1
+   },
+   "enter": "",
+   "mood": "",
+   "sentences": [
+    {
+     "roman": "Ab train ki samay-saarni, yaani time table, ko yaad karo.",
+     "voice": "अब ट्रेन की समय-सारणी, यानी टाइम टेबल, को याद करो।",
+     "pins": [
+      {
+       "label": "Time table",
+       "x": 17.9,
+       "y": 39.6,
+       "card": false,
+       "bubble": false
+      }
+     ],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 50,
+      "y": 50,
+      "scale": 1.06
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "prerequisite",
+     "real_time": "",
+     "to_step": -1,
+     "words": [
+      {
+       "text": "TIME TABLE",
+       "do": "show",
+       "on": "time",
+       "x": 73.4,
+       "y": 19.4,
+       "parts": [],
+       "to": [],
+       "colour": ""
+      }
+     ],
+     "sketch": [
+      {
+       "id": "area13",
+       "kind": "area",
+       "points": [
+        [
+         25.0,
+         38.3
+        ],
+        [
+         25.0,
+         46.9
+        ],
+        [
+         2.5,
+         46.9
+        ],
+        [
+         2.7,
+         38.1
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "on": "time"
+      }
+     ],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "names": [
+      {
+       "on": "train",
+       "x": 62.0,
+       "y": 54.0
+      },
+      {
+       "on": "time",
+       "x": 18.0,
+       "y": 38.0,
+       "poly": [
+        [
+         25.0,
+         38.3
+        ],
+        [
+         25.0,
+         46.9
+        ],
+        [
+         2.5,
+         46.9
+        ],
+        [
+         2.7,
+         38.1
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "roman": "Usme likha hota hai ki train kis station par kitne baje pahunchegi: yaani kab, aur kahan.",
+     "voice": "उसमें लिखा होता है कि ट्रेन किस स्टेशन पर कितने बजे पहुँचेगी: यानी कब, और कहाँ।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 50,
+      "y": 50,
+      "scale": 1.0
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [
+      {
+       "text": "TIME TABLE",
+       "do": "gone",
+       "on": "",
+       "x": 50,
+       "y": 14,
+       "parts": [],
+       "to": [],
+       "colour": ""
+      }
+     ],
+     "sketch": [
+      {
+       "id": "naamkhaane14",
+       "kind": "area",
+       "points": [[2.8, 17.5], [25.0, 17.5], [25.0, 67.2], [2.8, 67.2]],
+       "text": "",
+       "style": "gold",
+       "on": "station"
+      },
+      {
+       "id": "samaykhaane14",
+       "kind": "area",
+       "points": [[25.6, 17.5], [33.4, 17.5], [33.4, 67.2], [25.6, 67.2]],
+       "text": "",
+       "style": "gold",
+       "on": "baje"
+      },
+      {
+       "id": "kab14",
+       "kind": "text",
+       "points": [[29.5, 13]],
+       "text": "kab",
+       "style": "gold",
+       "on": "kab"
+      },
+      {
+       "id": "kahan14",
+       "kind": "text",
+       "points": [[14, 13]],
+       "text": "kahan",
+       "style": "gold",
+       "on": "kahan"
+      }
+     ],
+     "unsketch": [
+      {
+       "id": "area13",
+       "how": "fade",
+       "on": ""
+      }
+     ],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "names": [
+      {
+       "on": "train",
+       "x": 62.0,
+       "y": 54.0
+      },
+      {
+       "on": "station",
+       "x": 13.0,
+       "y": 40.0,
+       "poly": [
+        [
+         24.8,
+         38.3
+        ],
+        [
+         24.8,
+         46.7
+        ],
+        [
+         2.5,
+         46.4
+        ],
+        [
+         2.5,
+         38.3
+        ]
+       ]
+      },
+      {
+       "on": "aur",
+       "x": 29.5,
+       "y": 46.0,
+       "poly": [
+        [
+         33.1,
+         38.3
+        ],
+        [
+         33.1,
+         46.4
+        ],
+        [
+         32.5,
+         46.7
+        ],
+        [
+         25.8,
+         46.7
+        ],
+        [
+         25.6,
+         46.4
+        ],
+        [
+         25.6,
+         38.3
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "roman": "Velocity aur acceleration usme likhe nahi hote; unhe inhi jagahon aur samayon se nikaala jaata hai.",
+     "voice": "वेलोसिटी और एक्सेलरेशन उसमें लिखे नहीं होते; उन्हें इन्हीं जगहों और समयों से निकाला जाता है।",
+     "pins": [
+      {
+       "label": "Velocity ka dabba",
+       "x": 41.8,
+       "y": 18.0,
+       "card": false,
+       "bubble": false
+      },
+      {
+       "label": "Acceleration ka dabba",
+       "x": 41.8,
+       "y": 43.0,
+       "card": false,
+       "bubble": false
+      }
+     ],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 34,
+      "y": 37,
+      "scale": 1.25
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [
+      {
+       "id": "teer15",
+       "kind": "arrow",
+       "points": [
+        [
+         18.0,
+         38.0
+        ],
+        [
+         41.8,
+         24.0
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "on": "nikaala",
+       "hand": true
+      },
+      {
+       "id": "teer15b",
+       "kind": "arrow",
+       "points": [
+        [
+         20.0,
+         46.0
+        ],
+        [
+         41.8,
+         49.0
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "on": "nikaala",
+       "hand": true
+      },
+      {
+       "id": "area15",
+       "kind": "area",
+       "points": [
+        [
+         36.4,
+         16.7
+        ],
+        [
+         36.6,
+         16.4
+        ],
+        [
+         46.9,
+         16.7
+        ],
+        [
+         47.0,
+         31.9
+        ],
+        [
+         36.7,
+         32.2
+        ],
+        [
+         36.4,
+         31.7
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "on": "Velocity"
+      }
+     ],
+     "unsketch": [
+      {
+       "id": "naamkhaane14",
+       "how": "fade",
+       "on": ""
+      },
+      {
+       "id": "samaykhaane14",
+       "how": "fade",
+       "on": ""
+      },
+      {
+       "id": "kab14",
+       "how": "fade",
+       "on": ""
+      },
+      {
+       "id": "kahan14",
+       "how": "fade",
+       "on": ""
+      }
+     ],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "names": [
+      {
+       "on": "Velocity",
+       "x": 41.8,
+       "y": 24.0,
+       "poly": [
+        [
+         36.4,
+         16.7
+        ],
+        [
+         36.6,
+         16.4
+        ],
+        [
+         46.9,
+         16.7
+        ],
+        [
+         47.0,
+         31.9
+        ],
+        [
+         36.7,
+         32.2
+        ],
+        [
+         36.4,
+         31.7
+        ]
+       ]
+      },
+      {
+       "on": "aur",
+       "x": 29.5,
+       "y": 46.0,
+       "poly": [
+        [
+         33.1,
+         38.3
+        ],
+        [
+         33.1,
+         46.4
+        ],
+        [
+         32.5,
+         46.7
+        ],
+        [
+         25.8,
+         46.7
+        ],
+        [
+         25.6,
+         46.4
+        ],
+        [
+         25.6,
+         38.3
+        ]
+       ]
+      },
+      {
+       "on": "acceleration",
+       "x": 41.8,
+       "y": 49.0,
+       "poly": [
+        [
+         47.0,
+         41.1
+        ],
+        [
+         46.9,
+         56.9
+        ],
+        [
+         36.4,
+         56.7
+        ],
+        [
+         36.4,
+         41.1
+        ],
+        [
+         36.7,
+         40.8
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "roman": "Time table yeh nahi batata ki train chali kyon, ya Kota se pehle dheemi kyon hui.",
+     "voice": "टाइम टेबल यह नहीं बताता कि ट्रेन चली क्यों, या कोटा से पहले धीमी क्यों हुई।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 50,
+      "y": 50,
+      "scale": 1.0
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [
+      {
+       "id": "lens16",
+       "kind": "lens",
+       "points": [
+        [
+         4.0,
+         38.0
+        ],
+        [
+         30.0,
+         38.0
+        ],
+        [
+         30.0,
+         43.0
+        ],
+        [
+         18.0,
+         38.0
+        ]
+       ],
+       "text": "",
+       "style": "ink",
+       "on": "chali"
+      },
+      {
+       "id": "kyon16",
+       "kind": "text",
+       "points": [
+        [
+         18.0,
+         28.0
+        ]
+       ],
+       "text": "kyon? — likha nahi",
+       "style": "red",
+       "on": "kyon"
+      },
+      {
+       "id": "trainkyon16",
+       "kind": "text",
+       "points": [
+        [
+         64.0,
+         38.0
+        ]
+       ],
+       "text": "dheemi kyon?",
+       "style": "red",
+       "on": "dheemi"
+      }
+     ],
+     "unsketch": [
+      {
+       "id": "area15",
+       "how": "fade",
+       "on": ""
+      },
+      {
+       "id": "teer15",
+       "how": "fade",
+       "on": ""
+      },
+      {
+       "id": "teer15b",
+       "how": "fade",
+       "on": ""
+      }
+     ],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "names": [
+      {
+       "on": "Time",
+       "x": 18.0,
+       "y": 38.0,
+       "poly": [
+        [
+         25.0,
+         38.3
+        ],
+        [
+         25.0,
+         46.9
+        ],
+        [
+         2.5,
+         46.9
+        ],
+        [
+         2.7,
+         38.1
+        ]
+       ]
+      },
+      {
+       "on": "train",
+       "x": 62.0,
+       "y": 54.0
+      }
+     ]
+    }
+   ],
+   "frame": {
+    "things": [
+     [
+      2.5,
+      38.1,
+      25.0,
+      46.9
+     ],
+     [
+      2.5,
+      38.3,
+      24.8,
+      46.7
+     ],
+     [
+      25.6,
+      38.3,
+      33.1,
+      46.7
+     ],
+     [
+      25.6,
+      38.3,
+      33.1,
+      46.7
+     ],
+     [
+      2.5,
+      57.8,
+      24.8,
+      66.7
+     ],
+     [
+      36.4,
+      16.4,
+      47.0,
+      32.2
+     ],
+     [
+      36.4,
+      40.8,
+      47.0,
+      56.9
+     ]
+    ],
+    "subject": [
+     2.5,
+     16.4,
+     47.0,
+     66.7
+    ]
+   }
+  },
+  {
+   "id": "S9",
+   "title": "Engine aur signal",
+   "key": "Engine ka zor tha, brake the, ya signal, iska usme koi zikr nahi.",
+   "covers": [
+    0,
+    1
+   ],
+   "place": "Engine aur signal",
+   "aside": true,
+   "analogy": false,
+   "visual": {
+    "type": "cutaway",
+    "image_prompt": "16:9 photoreal 3D cutaway render, like a museum model of railway machinery, on a plain soft light-grey background, even soft light, everything sharp. A short straight piece of railway track runs across at y 74 from x 6 to x 94. On it at the left a red electric railway engine with a yellow stripe, seen exactly from the side, whole, facing right (x 10 to 48, y 30 to 72). Its front wheel (centre x 40 y 67) is shown cut open so its brake is clearly seen: a grey brake block pressed against the wheel's rim, held by its brake arm. On the right, standing alone, a railway signal post (x 86, from y 14 down to the track) with a lit red lamp and a green lamp below it near the top (y 18 to 28). Open clear background in front of the engine between it and the signal (x 52 to 78, y 32 to 62) and above the engine (x 10 to 50, y 10 to 26). Where the names will sit, in percent of the picture: Engine on the engine's body at x 28 y 48; Brake on the brake block at x 40 y 67; Force ka teer in the open space in front of the engine at x 64 y 46; Signal on the signal's lamps at x 86 y 22. Nothing in front of the engine or the signal. The bottom 15 % of the picture is plain background. No people, no text, no letters, no numbers, no labels, no arrows, no logos anywhere.",
+    "svg": "",
+    "library": "",
+    "same_as": "",
+    "turn": 0,
+    "steps": [],
+    "parts": []
+   },
+   "dive": {
+    "x": -1,
+    "y": -1
+   },
+   "enter": "",
+   "mood": "",
+   "sentences": [
+    {
+     "roman": "Engine ka zor tha, brake the, ya signal, iska usme koi zikr nahi.",
+     "voice": "इंजन का ज़ोर था, ब्रेक थे, या सिग्नल, इसका उसमें कोई ज़िक्र नहीं।",
+     "pins": [
+      {
+       "label": "Engine",
+       "x": 25.0,
+       "y": 36.0,
+       "card": false,
+       "bubble": false
+      },
+      {
+       "label": "Brake",
+       "x": 43.8,
+       "y": 66.0,
+       "card": false,
+       "bubble": false
+      },
+      {
+       "label": "Signal",
+       "x": 88.4,
+       "y": 20.0,
+       "card": false,
+       "bubble": false
+      }
+     ],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 50,
+      "y": 50,
+      "scale": 1.0
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [
+      {
+       "id": "q17a",
+       "kind": "text",
+       "points": [[25, 27]],
+       "text": "?",
+       "style": "red",
+       "on": "zor"
+      },
+      {
+       "id": "q17b",
+       "kind": "text",
+       "points": [[44, 52]],
+       "text": "?",
+       "style": "red",
+       "on": "brake"
+      },
+      {
+       "id": "q17c",
+       "kind": "text",
+       "points": [[93, 22]],
+       "text": "?",
+       "style": "red",
+       "on": "signal"
+      },
+      {
+       "id": "signal17",
+       "kind": "ring",
+       "points": [[88.4, 20], [92.5, 20]],
+       "text": "",
+       "style": "gold",
+       "on": "signal",
+       "hand": true
+      },
+      {
+       "id": "area17",
+       "kind": "area",
+       "points": [
+        [
+         29.7,
+         35.0
+        ],
+        [
+         29.5,
+         45.3
+        ],
+        [
+         29.2,
+         45.8
+        ],
+        [
+         22.3,
+         46.1
+        ],
+        [
+         21.9,
+         45.6
+        ],
+        [
+         21.7,
+         45.0
+        ],
+        [
+         21.7,
+         35.3
+        ],
+        [
+         23.8,
+         34.7
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "on": "Engine"
+      }
+     ],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "names": [
+      {
+       "on": "Engine",
+       "x": 25.0,
+       "y": 42.0,
+       "poly": [
+        [
+         29.7,
+         35.0
+        ],
+        [
+         29.5,
+         45.3
+        ],
+        [
+         29.2,
+         45.8
+        ],
+        [
+         22.3,
+         46.1
+        ],
+        [
+         21.9,
+         45.6
+        ],
+        [
+         21.7,
+         45.0
+        ],
+        [
+         21.7,
+         35.3
+        ],
+        [
+         23.8,
+         34.7
+        ]
+       ]
+      },
+      {
+       "on": "brake",
+       "x": 43.8,
+       "y": 67.0,
+       "poly": [
+        [
+         30.3,
+         56.7
+        ],
+        [
+         30.3,
+         57.5
+        ],
+        [
+         31.4,
+         57.2
+        ],
+        [
+         32.0,
+         58.1
+        ],
+        [
+         33.0,
+         58.3
+        ],
+        [
+         35.6,
+         58.1
+        ],
+        [
+         36.1,
+         57.5
+        ],
+        [
+         37.2,
+         58.1
+        ],
+        [
+         40.0,
+         58.1
+        ],
+        [
+         40.6,
+         58.9
+        ],
+        [
+         42.0,
+         66.4
+        ],
+        [
+         43.0,
+         67.5
+        ],
+        [
+         42.8,
+         68.6
+        ],
+        [
+         41.7,
+         71.1
+        ],
+        [
+         42.3,
+         72.2
+        ],
+        [
+         42.8,
+         72.2
+        ],
+        [
+         44.4,
+         68.6
+        ],
+        [
+         44.8,
+         65.3
+        ],
+        [
+         44.7,
+         62.2
+        ],
+        [
+         42.8,
+         61.9
+        ],
+        [
+         42.5,
+         61.4
+        ],
+        [
+         41.9,
+         57.2
+        ],
+        [
+         41.2,
+         56.1
+        ],
+        [
+         36.7,
+         56.4
+        ],
+        [
+         35.6,
+         55.3
+        ],
+        [
+         32.3,
+         55.3
+        ],
+        [
+         31.2,
+         56.7
+        ]
+       ]
+      },
+      {
+       "on": "signal",
+       "x": 88.4,
+       "y": 20.0
+      }
+     ]
+    }
+   ],
+   "frame": {
+    "things": [
+     [
+      21.7,
+      34.7,
+      29.7,
+      46.1
+     ],
+     [
+      30.3,
+      55.3,
+      44.8,
+      72.2
+     ],
+     [
+      86.7,
+      13.6,
+      90.2,
+      20.0
+     ]
+    ],
+    "subject": [
+     21.7,
+     13.6,
+     90.2,
+     72.2
+    ]
+   }
+  },
+  {
+   "id": "S10",
+   "title": "Station ka board",
+   "key": "Usme sirf chaal ka bayaan hai, chaal ki wajah nahi.",
+   "covers": [
+    0,
+    1
+   ],
+   "place": "Station ka board",
+   "aside": true,
+   "analogy": false,
+   "visual": {
+    "type": "photo",
+    "image_prompt": "16:9 real photograph of an Indian railway station platform in daylight, seen side-on from the platform, natural colour, everything sharp. On the left, fixed flat on the station's pale wall, a large black timetable board (x 8 to 38, y 10 to 58) with a thin yellow frame and thin yellow lines dividing it into five empty rows, each row split into a wide left box for a station name (x 10 to 30) and a narrow right box for an arrival time (x 31 to 37); every box is blank, with nothing written in it. To the right of the board on the same wall, two small blank signboards one above the other: a green-framed one (x 41 to 51, y 12 to 26) and an orange-framed one (x 41 to 51, y 30 to 44), both empty inside. On the right half, beside the platform edge, a red passenger train with a yellow stripe stands on the track, seen from the side (x 55 to 88, y 40 to 72): its red electric engine at the right end (x 75 to 88) facing right, two red coaches with windows behind it (x 55 to 75). Beyond the engine's front, standing alone at the far right, a railway signal post (x 89, y 14 to 68) with a red lamp and a green lamp near its top (y 18 to 26). Nothing stands between the camera and the board, the signboards, the train or the signal: no pillars, no poles, no benches, no people in front of them. Where the names will sit, in percent of the picture: Time table on the board's middle at x 23 y 34 (its name column at x 20, its time column at x 34); aur samay ka khaanon on the time column at x 34 y 40; bayaan ✓ on the board's lowest row at x 20 y 52; Velocity ka dabba on the green signboard at x 46 y 19; Acceleration ka dabba on the orange signboard at x 46 y 37; un dabbon between the two signboards at x 46 y 28; Train on the coaches at x 64 y 56; Engine on the engine at x 82 y 55; Signal on the signal's lamps at x 89 y 22. A plain open stretch of platform floor along the bottom (y 76 to 100) with nothing on it. No text, no letters, no numbers, no logos, no station name anywhere.",
+    "svg": "",
+    "library": "",
+    "same_as": "S8",
+    "turn": 0,
+    "steps": [],
+    "parts": []
+   },
+   "dive": {
+    "x": -1,
+    "y": -1
+   },
+   "enter": "",
+   "mood": "",
+   "sentences": [
+    {
+     "roman": "Usme sirf chaal ka bayaan hai, chaal ki wajah nahi.",
+     "voice": "उसमें सिर्फ़ चाल का बयान है, चाल की वजह नहीं।",
+     "pins": [
+      {
+       "label": "bayaan ✓",
+       "x": 14.0,
+       "y": 62.0,
+       "card": false,
+       "bubble": false,
+       "passing": true
+      },
+      {
+       "label": "wajah nahi",
+       "x": 91.0,
+       "y": 55.0,
+       "card": false,
+       "bubble": false,
+       "passing": true
+      }
+     ],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 66,
+      "y": 37,
+      "scale": 1.0
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [
+      {
+       "id": "area18",
+       "kind": "area",
+       "points": [[2.8, 9.0], [33.6, 9.0], [33.6, 67.5], [2.8, 67.5]],
+       "text": "",
+       "style": "gold",
+       "on": "bayaan"
+      },
+      {
+       "id": "cross18",
+       "kind": "icon",
+       "points": [
+        [
+         85.0,
+         54.0
+        ]
+       ],
+       "style": "red",
+       "on": "wajah",
+       "icon": "x",
+       "size": 6,
+       "text": ""
+      }
+     ],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "names": [
+      {
+       "on": "bayaan",
+       "x": 14.0,
+       "y": 62.0,
+       "poly": [
+        [
+         24.8,
+         57.8
+        ],
+        [
+         24.8,
+         66.7
+        ],
+        [
+         2.5,
+         66.7
+        ],
+        [
+         2.5,
+         57.8
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "roman": "Physics ka jo hissa motion ko isi tarah describe karta hai, uske causes mein jaaye bina, use Kinematics kehte hain.",
+     "voice": "फ़िज़िक्स का जो हिस्सा मोशन को इसी तरह डिस्क्राइब करता है, उसके कॉज़ेज़ में जाए बिना, उसे काइनेमैटिक्स कहते हैं।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 50,
+      "y": 50,
+      "scale": 1.0
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [
+      {
+       "text": "KINEMATICS",
+       "do": "show",
+       "on": "Kinematics",
+       "x": 73.4,
+       "y": 19.4,
+       "parts": [],
+       "to": [],
+       "colour": ""
+      }
+     ],
+     "sketch": [],
+     "unsketch": [
+      {
+       "id": "area18",
+       "how": "fade",
+       "on": ""
+      },
+      {
+       "id": "cross18",
+       "how": "fade",
+       "on": ""
+      },
+      {
+       "id": "sahi18",
+       "how": "fade",
+       "on": ""
+      }
+     ],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": []
+    }
+   ],
+   "frame": {
+    "things": [
+     [
+      2.5,
+      38.1,
+      25.0,
+      46.9
+     ],
+     [
+      2.5,
+      38.3,
+      24.8,
+      46.7
+     ],
+     [
+      25.6,
+      38.3,
+      33.1,
+      46.7
+     ],
+     [
+      25.6,
+      38.3,
+      33.1,
+      46.7
+     ],
+     [
+      2.5,
+      57.8,
+      24.8,
+      66.7
+     ],
+     [
+      36.4,
+      16.4,
+      47.0,
+      32.2
+     ],
+     [
+      36.4,
+      40.8,
+      47.0,
+      56.9
+     ]
+    ],
+    "subject": [
+     2.5,
+     16.4,
+     47.0,
+     66.7
+    ]
+   }
+  },
+  {
+   "id": "S11",
+   "title": "Cinema",
+   "key": "Kinematics Greek shabd kinema se bana hai, jiska matlab hai chaal; cinema shabd bhi isi se aaya hai, chalti tasveeron ke",
+   "covers": [
+    0,
+    1
+   ],
+   "place": "Cinema",
+   "aside": true,
+   "analogy": true,
+   "visual": {
+    "type": "photo",
+    "image_prompt": "16:9 real photograph of a small film-history display in a dim room against a plain dark wall, everything sharp. On the left a vintage 35 mm film reel standing upright on a small stand, seen exactly face-on (its axle pointing straight at the camera, so it is a true circle), about 22 % of the picture wide, centred at x 22 y 38, its metal spokes and the dark wound film clearly visible, nothing touching it. On the right a small cinema screen on a stand (x 50 to 90, y 12 to 56), lit, showing a photograph of a red passenger train with a yellow stripe running on a track through green fields. Along the bottom, separate from the reel with a clear gap between them, a straight strip of film lies flat on a softly glowing white lightbox (x 10 to 90, y 64 to 76): six frames in a row, each showing the same small red train, a little further to the right in each frame. Where the names will sit, in percent of the picture: Cinema ki reel on the reel at x 22 y 38; KINEMA = chaal in the clear dark wall at the top middle, x 50 y 6 (keep y 0 to 10 empty). The bottom 15 % of the picture is plain dark table. No people, no text, no letters, no numbers, no logos anywhere.",
+    "svg": "",
+    "library": "",
+    "same_as": "",
+    "turn": 0,
+    "steps": [],
+    "parts": [
+     {
+      "id": "reel",
+      "name": "Cinema ki reel",
+      "looks": "vintage film reel seen face-on, five spokes round its hub",
+      "seen": "front",
+      "state": 0
+     }
+    ]
+   },
+   "dive": {
+    "x": -1,
+    "y": -1
+   },
+   "enter": "",
+   "mood": "",
+   "sentences": [
+    {
+     "roman": "Kinematics Greek shabd kinema se bana hai, jiska matlab hai chaal; cinema shabd bhi isi se aaya hai, chalti tasveeron ke liye.",
+     "voice": "काइनेमैटिक्स ग्रीक शब्द किनेमा से बना है, जिसका मतलब है चाल; सिनेमा शब्द भी इसी से आया है, चलती तस्वीरों के लिए।",
+     "pins": [
+      {
+       "label": "KINEMA = chaal",
+       "x": 50,
+       "y": 12,
+       "card": true,
+       "bubble": false
+      }
+     ],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 50,
+      "y": 50,
+      "scale": 1.06
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [
+      {
+       "part": "reel",
+       "do": "spin",
+       "toward": [],
+       "turns": 0,
+       "rider": "",
+       "with_part": "",
+       "follow": false
+      }
+     ],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [
+      {
+       "text": "CINEMA",
+       "do": "show",
+       "on": "cinema",
+       "x": 22,
+       "y": 12,
+       "parts": [],
+       "to": [],
+       "colour": ""
+      }
+     ],
+     "sketch": [
+      {
+       "id": "tasveer20",
+       "kind": "arrow",
+       "points": [[32, 66.5], [86, 66.5]],
+       "text": "chalti tasveerein",
+       "style": "gold",
+       "on": "chalti",
+       "hand": true
+      }
+     ],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "names": [
+      {
+       "on": "cinema",
+       "x": 22.3,
+       "y": 40.5
+      }
+     ]
+    }
+   ],
+   "frame": {
+    "things": [
+     [
+      10.0,
+      18.5,
+      34.5,
+      62.5
+     ]
+    ],
+    "subject": null
+   }
+  },
+  {
+   "id": "S12",
+   "title": "Do station ke beech",
+   "key": "Kinematics poochta hai: cheez kab kahan hai, kitni tez aur kis disha mein chal rahi hai, aur uski velocity kitni jaldi b",
+   "covers": [
+    0,
+    1
+   ],
+   "place": "Do station ke beech",
+   "aside": true,
+   "analogy": false,
+   "visual": {
+    "type": "photo",
+    "image_prompt": "16:9 real photograph taken from far away with a long lens: a long straight railway track running exactly left to right across flat open green country, seen from the side, under a clear blue sky, natural daylight, everything sharp. The track runs across the whole picture at y 66. At the left a small country railway station (x 10 to 24, y 40 to 66): a low building with a round clock on its front wall at x 17 y 46 (the clock face plain white with only tick marks and two hands), a short platform behind the track, two generic waiting people standing on it well back from the edge, their faces turned towards the camera. At the right a second small station of the same kind (x 76 to 90, y 40 to 66) with two generic people standing well back on its platform. Between the two stations, on the open track with only fields and sky behind it, a short red passenger train with a yellow stripe (x 30 to 54, y 56 to 67): two coaches and a red electric engine at its right end facing right, whole, the engine's driver's cab window clearly visible at x 51 y 59. Where the names will sit, in percent of the picture: Train on its coaches at x 40 y 61; Ghadi on the station clock at x 17 y 46; Speedometer at the engine's cab window, x 51 y 59; Velocity ka teer in the open sky just above the train at x 42 y 46; teer hare velocity teer at the same arrow's tip at x 52 y 46; Naap ki lakeer along the open field just below the track, from x 30 to x 66 at y 74 (its middle x 48 y 74); dono in the open field below the left station at x 24 y 74. Clear open sky above the train (x 28 to 60, y 30 to 52) and open field below the track (x 24 to 70, y 70 to 80). Nothing stands in front of the train or the track between the stations: no poles, no fences, no trees, no people. The bottom 15 % is plain grass. No text, no letters, no numbers, no logos, no station names anywhere.",
+    "svg": "",
+    "library": "",
+    "same_as": "",
+    "turn": 0,
+    "steps": [],
+    "parts": [
+     {
+      "id": "train",
+      "name": "Train",
+      "looks": "short red passenger train with a yellow stripe, engine at the right end",
+      "seen": "side",
+      "state": 0
+     }
+    ]
+   },
+   "dive": {
+    "x": -1,
+    "y": -1
+   },
+   "enter": "",
+   "mood": "",
+   "sentences": [
+    {
+     "roman": "Kinematics poochta hai: cheez kab kahan hai, kitni tez aur kis disha mein chal rahi hai, aur uski velocity kitni jaldi badal rahi hai.",
+     "voice": "काइनेमैटिक्स पूछता है: चीज़ कब कहाँ है, कितनी तेज़ और किस दिशा में चल रही है, और उसकी वेलोसिटी कितनी जल्दी बदल रही है।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 50,
+      "y": 50,
+      "scale": 1.0
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [
+      {
+       "part": "train",
+       "do": "go",
+       "toward": [
+        58.0,
+        61.0
+       ],
+       "turns": 0,
+       "rider": "",
+       "with_part": "",
+       "follow": false
+      }
+     ],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [
+      {
+       "id": "ghadi21",
+       "kind": "ring",
+       "points": [[10.8, 57.4], [13.8, 57.4]],
+       "text": "",
+       "style": "gold",
+       "on": "kab",
+       "hand": true
+      },
+      {
+       "id": "kabkahan21",
+       "kind": "text",
+       "points": [[24, 40]],
+       "text": "kab? kahan?",
+       "style": "gold",
+       "on": "kab"
+      },
+      {
+       "id": "tez21",
+       "kind": "arrow",
+       "points": [[50, 47], [64, 47]],
+       "text": "kitni tez, kis disha",
+       "style": "gold",
+       "colour": "green",
+       "on": "tez",
+       "hand": true
+      },
+      {
+       "id": "jaldi21",
+       "kind": "arrow",
+       "points": [[50, 38], [76, 38]],
+       "text": "velocity kitni jaldi badli",
+       "style": "gold",
+       "colour": "orange",
+       "on": "jaldi",
+       "hand": true
+      }
+     ],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [
+      {
+       "kind": "chime",
+       "on": "kab"
+      }
+     ],
+     "voices": []
+    }
+   ],
+   "frame": {
+    "things": [
+     [
+      9.4,
+      54.7,
+      12.2,
+      60.0
+     ]
+    ],
+    "subject": [
+     9.4,
+     54.7,
+     12.2,
+     60.0
+    ]
+   }
+  },
+  {
+   "id": "S13",
+   "title": "Teen dabbe",
+   "key": "Dhyan do, acceleration bhi kinematics ka hissa hai; bahar sirf yeh sawaal hai ki velocity badli kyon.",
+   "covers": [
+    0,
+    1
+   ],
+   "place": "Teen dabbe",
+   "aside": false,
+   "visual": {
+    "type": "cutaway",
+    "image_prompt": "16:9 clean photoreal 3D render on a plain soft light-grey background, even soft light, everything sharp, like a simple museum display of four objects standing well apart on an empty floor. Three solid rounded box-shaped blocks, each about 11 % of the picture wide, each with a plain flat front face left empty: a blue block at x 18 to 29, y 30 to 44; a green block at x 34 to 45, y 30 to 44; an orange block at x 61 to 72, y 40 to 54. A thick magenta 3D arrow, about 14 % of the picture wide, lying level and pointing right, at x 77 to 91, y 60 to 70. Everything else is empty plain background: a large clear area round the blue and green blocks and below them (x 10 to 52, y 18 to 76), clear space between the green and the orange block, and an empty top-right corner (x 80 to 96, y 4 to 20). Where the names will sit, in percent of the picture: Position ka dabba on the blue block at x 23.5 y 37; Velocity ka dabba on the green block at x 39.5 y 37; kinematics ka ghera at the empty spot below the blue and green blocks, x 31 y 60 (BIE draws the circle round this area); Acceleration ka dabba on the orange block at x 66.5 y 47; ghere ke bahar at the orange block's own spot just outside that area, x 66.5 y 47; Force ka teer on the magenta arrow at x 84 y 65; kona in the empty top-right corner at x 88 y 12. The bottom 15 % plain. No circles or rings drawn, no people, no text, no letters, no numbers, no labels, no logos anywhere; the magenta arrow is the only arrow.",
+    "svg": "",
+    "library": "",
+    "same_as": "",
+    "turn": 0,
+    "steps": [],
+    "parts": [
+     {
+      "id": "acceleration_dabba",
+      "name": "Acceleration ka dabba",
+      "looks": "orange rounded block",
+      "seen": "front",
+      "state": 0
+     }
+    ]
+   },
+   "dive": {
+    "x": -1,
+    "y": -1
+   },
+   "enter": "",
+   "mood": "",
+   "sentences": [
+    {
+     "roman": "Dhyan do, acceleration bhi kinematics ka hissa hai; bahar sirf yeh sawaal hai ki velocity badli kyon.",
+     "voice": "ध्यान दो, एक्सेलरेशन भी काइनेमैटिक्स का हिस्सा है; बाहर सिर्फ़ यह सवाल है कि वेलोसिटी बदली क्यों।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 50,
+      "y": 50,
+      "scale": 1.0
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [
+      {
+       "part": "acceleration_dabba",
+       "do": "go",
+       "toward": [
+        58.5,
+        46.0
+       ],
+       "turns": 0,
+       "rider": "",
+       "with_part": "",
+       "follow": false
+      }
+     ],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [
+      {
+       "id": "ghera22",
+       "kind": "line",
+       "points": [[76, 45], [73.3, 53.4], [65.5, 60.6], [53.8, 65.3], [40, 67], [26.2, 65.3], [14.5, 60.6], [6.7, 53.4],
+                  [4, 45], [6.7, 36.6], [14.5, 29.4], [26.2, 24.7], [40, 23], [53.8, 24.7], [65.5, 29.4], [73.3, 36.6],
+                  [76, 45]],
+       "text": "",
+       "style": "gold",
+       "hand": true,
+       "on": "kinematics"
+      },
+      {
+       "id": "gheranaam22",
+       "kind": "text",
+       "points": [[40, 19]],
+       "text": "kinematics",
+       "style": "gold",
+       "on": "kinematics"
+      },
+      {
+       "id": "bahar22",
+       "kind": "text",
+       "points": [[84, 57]],
+       "text": "velocity badli kyon?",
+       "style": "red",
+       "on": "bahar"
+      }
+     ],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "names": [
+      {
+       "on": "acceleration",
+       "x": 66.0,
+       "y": 57.0,
+       "poly": [
+        [
+         73.3,
+         48.3
+        ],
+        [
+         73.4,
+         66.4
+        ],
+        [
+         72.8,
+         68.1
+        ],
+        [
+         60.8,
+         68.6
+        ],
+        [
+         59.8,
+         67.5
+        ],
+        [
+         59.4,
+         47.8
+        ],
+        [
+         72.5,
+         47.8
+        ]
+       ]
+      },
+      {
+       "on": "kinematics",
+       "x": 31.0,
+       "y": 69.0
+      },
+      {
+       "on": "velocity",
+       "x": 40.5,
+       "y": 45.0,
+       "poly": [
+        [
+         47.5,
+         35.6
+        ],
+        [
+         47.7,
+         53.6
+        ],
+        [
+         47.2,
+         55.6
+        ],
+        [
+         35.2,
+         55.8
+        ],
+        [
+         34.2,
+         54.4
+        ],
+        [
+         34.2,
+         34.2
+        ],
+        [
+         46.4,
+         34.4
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "abstract": true,
+   "frame": {
+    "things": [
+     [
+      15.2,
+      34.4,
+      28.6,
+      56.1
+     ],
+     [
+      34.2,
+      34.2,
+      47.7,
+      55.8
+     ],
+     [
+      59.4,
+      47.8,
+      73.4,
+      68.6
+     ],
+     [
+      59.4,
+      47.8,
+      73.4,
+      68.6
+     ],
+     [
+      76.7,
+      66.4,
+      94.2,
+      80.6
+     ],
+     [
+      13.5,
+      32.0,
+      29.5,
+      58.0
+     ],
+     [
+      32.5,
+      32.0,
+      48.5,
+      58.0
+     ],
+     [
+      58.0,
+      45.0,
+      74.5,
+      70.0
+     ],
+     [
+      76.0,
+      65.5,
+      95.0,
+      81.5
+     ]
+    ],
+    "subject": [
+     15.2,
+     34.2,
+     94.2,
+     80.6
+    ]
+   }
+  },
+  {
+   "id": "S14",
+   "title": "Engine aur signal",
+   "key": "Motion hone ya badalne ki wajah ko causes of motion kehte hain: kisne dhakela, kisne roka.",
+   "covers": [
+    0,
+    1
+   ],
+   "place": "Engine aur signal",
+   "aside": true,
+   "analogy": false,
+   "visual": {
+    "type": "cutaway",
+    "image_prompt": "16:9 photoreal 3D cutaway render, like a museum model of railway machinery, on a plain soft light-grey background, even soft light, everything sharp. A short straight piece of railway track runs across at y 74 from x 6 to x 94. On it at the left a red electric railway engine with a yellow stripe, seen exactly from the side, whole, facing right (x 10 to 48, y 30 to 72). Its front wheel (centre x 40 y 67) is shown cut open so its brake is clearly seen: a grey brake block pressed against the wheel's rim, held by its brake arm. On the right, standing alone, a railway signal post (x 86, from y 14 down to the track) with a lit red lamp and a green lamp below it near the top (y 18 to 28). Open clear background in front of the engine between it and the signal (x 52 to 78, y 32 to 62) and above the engine (x 10 to 50, y 10 to 26). Where the names will sit, in percent of the picture: Engine on the engine's body at x 28 y 48; Brake on the brake block at x 40 y 67; Force ka teer in the open space in front of the engine at x 64 y 46; Signal on the signal's lamps at x 86 y 22. Nothing in front of the engine or the signal. The bottom 15 % of the picture is plain background. No people, no text, no letters, no numbers, no labels, no arrows, no logos anywhere.",
+    "svg": "",
+    "library": "",
+    "same_as": "S9",
+    "turn": 0,
+    "steps": [],
+    "parts": []
+   },
+   "dive": {
+    "x": -1,
+    "y": -1
+   },
+   "enter": "",
+   "mood": "",
+   "sentences": [
+    {
+     "roman": "Motion hone ya badalne ki wajah ko causes of motion kehte hain: kisne dhakela, kisne roka.",
+     "voice": "मोशन होने या बदलने की वजह को कॉज़ेज़ ऑफ़ मोशन कहते हैं: किसने धकेला, किसने रोका।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 50,
+      "y": 50,
+      "scale": 1.06
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [
+      {
+       "text": "CAUSES OF MOTION",
+       "do": "show",
+       "on": "causes",
+       "x": 48.4,
+       "y": 11.1,
+       "parts": [],
+       "to": [],
+       "colour": ""
+      }
+     ],
+     "sketch": [],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": []
+    },
+    {
+     "roman": "Wajah hoti zaroor hai.",
+     "voice": "वजह होती ज़रूर है।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 50,
+      "y": 50,
+      "scale": 1.0
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [
+      {
+       "text": "CAUSES OF MOTION",
+       "do": "gone",
+       "on": "",
+       "x": 50,
+       "y": 14,
+       "parts": [],
+       "to": [],
+       "colour": ""
+      }
+     ],
+     "sketch": [
+      {
+       "id": "chamak24",
+       "kind": "sparkle",
+       "points": [
+        [
+         66.0,
+         45.0
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "on": "zaroor"
+      }
+     ],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": []
+    }
+   ],
+   "frame": {
+    "things": [
+     [
+      21.7,
+      34.7,
+      29.7,
+      46.1
+     ],
+     [
+      30.3,
+      55.3,
+      44.8,
+      72.2
+     ],
+     [
+      86.7,
+      13.6,
+      90.2,
+      20.0
+     ]
+    ],
+    "subject": [
+     21.7,
+     13.6,
+     90.2,
+     72.2
+    ]
+   }
+  },
+  {
+   "id": "S15",
+   "title": "Teen dabbe",
+   "key": "Kinematics bas use abhi ek taraf rakh deta hai, taaki pehle chaal ko theek se likhna aa jaaye.",
+   "covers": [
+    0,
+    1
+   ],
+   "place": "Teen dabbe",
+   "aside": false,
+   "visual": {
+    "type": "cutaway",
+    "image_prompt": "16:9 clean photoreal 3D render on a plain soft light-grey background, even soft light, everything sharp, like a simple museum display of four objects standing well apart on an empty floor. Three solid rounded box-shaped blocks, each about 11 % of the picture wide, each with a plain flat front face left empty: a blue block at x 18 to 29, y 30 to 44; a green block at x 34 to 45, y 30 to 44; an orange block at x 61 to 72, y 40 to 54. A thick magenta 3D arrow, about 14 % of the picture wide, lying level and pointing right, at x 77 to 91, y 60 to 70. Everything else is empty plain background: a large clear area round the blue and green blocks and below them (x 10 to 52, y 18 to 76), clear space between the green and the orange block, and an empty top-right corner (x 80 to 96, y 4 to 20). Where the names will sit, in percent of the picture: Position ka dabba on the blue block at x 23.5 y 37; Velocity ka dabba on the green block at x 39.5 y 37; kinematics ka ghera at the empty spot below the blue and green blocks, x 31 y 60 (BIE draws the circle round this area); Acceleration ka dabba on the orange block at x 66.5 y 47; ghere ke bahar at the orange block's own spot just outside that area, x 66.5 y 47; Force ka teer on the magenta arrow at x 84 y 65; kona in the empty top-right corner at x 88 y 12. The bottom 15 % plain. No circles or rings drawn, no people, no text, no letters, no numbers, no labels, no logos anywhere; the magenta arrow is the only arrow.",
+    "svg": "",
+    "library": "",
+    "same_as": "S13",
+    "turn": 0,
+    "steps": [],
+    "parts": [
+     {
+      "id": "acceleration_dabba",
+      "name": "Acceleration ka dabba",
+      "looks": "orange rounded block",
+      "seen": "front",
+      "state": 0
+     },
+     {
+      "id": "force_teer",
+      "name": "Force ka teer",
+      "looks": "thick magenta arrow pointing right",
+      "seen": "front",
+      "state": 0
+     }
+    ]
+   },
+   "dive": {
+    "x": -1,
+    "y": -1
+   },
+   "enter": "",
+   "mood": "",
+   "sentences": [
+    {
+     "roman": "Kinematics bas use abhi ek taraf rakh deta hai, taaki pehle chaal ko theek se likhna aa jaaye.",
+     "voice": "काइनेमैटिक्स बस उसे अभी एक तरफ़ रख देता है, ताकि पहले चाल को ठीक से लिखना आ जाए।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 52,
+      "y": 55,
+      "scale": 1.0
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [
+      {
+       "part": "acceleration_dabba",
+       "do": "go",
+       "toward": [
+        58.5,
+        46.0
+       ],
+       "turns": 0,
+       "rider": "",
+       "with_part": "",
+       "follow": false
+      },
+      {
+       "part": "force_teer",
+       "do": "go",
+       "toward": [
+        86.0,
+        14.0
+       ],
+       "turns": 0,
+       "rider": "",
+       "with_part": "",
+       "follow": false
+      }
+     ],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [
+      {
+       "id": "ghera25",
+       "kind": "line",
+       "points": [[76, 45], [73.3, 53.4], [65.5, 60.6], [53.8, 65.3], [40, 67], [26.2, 65.3], [14.5, 60.6], [6.7, 53.4],
+                  [4, 45], [6.7, 36.6], [14.5, 29.4], [26.2, 24.7], [40, 23], [53.8, 24.7], [65.5, 29.4], [73.3, 36.6],
+                  [76, 45]],
+       "text": "",
+       "style": "gold",
+       "hand": true,
+       "on": "chaal"
+      },
+      {
+       "id": "chaal25",
+       "kind": "text",
+       "points": [[40, 19]],
+       "text": "chaal ka bayaan",
+       "style": "gold",
+       "on": "chaal"
+      }
+     ],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "names": [
+      {
+       "on": "Kinematics",
+       "x": 31.0,
+       "y": 69.0
+      }
+     ]
+    }
+   ],
+   "abstract": true,
+   "frame": {
+    "things": [
+     [
+      15.2,
+      34.4,
+      28.6,
+      56.1
+     ],
+     [
+      34.2,
+      34.2,
+      47.7,
+      55.8
+     ],
+     [
+      59.4,
+      47.8,
+      73.4,
+      68.6
+     ],
+     [
+      59.4,
+      47.8,
+      73.4,
+      68.6
+     ],
+     [
+      76.7,
+      66.4,
+      94.2,
+      80.6
+     ],
+     [
+      13.5,
+      32.0,
+      29.5,
+      58.0
+     ],
+     [
+      32.5,
+      32.0,
+      48.5,
+      58.0
+     ],
+     [
+      58.0,
+      45.0,
+      74.5,
+      70.0
+     ],
+     [
+      76.0,
+      65.5,
+      95.0,
+      81.5
+     ]
+    ],
+    "subject": [
+     15.2,
+     34.2,
+     94.2,
+     80.6
+    ]
+   }
+  },
+  {
+   "id": "S16",
+   "title": "Chapter ka naksha",
+   "key": "Is chapter mein seedhi line ka motion hai.",
+   "covers": [
+    0,
+    1
+   ],
+   "place": "Chapter ka naksha",
+   "aside": false,
+   "visual": {
+    "type": "cutaway",
+    "image_prompt": "16:9 clean photoreal 3D render on a plain soft light-grey background, even soft light, everything sharp: three thick white cards standing upright like big book-chapter cards, each with a small blank tab on its top edge, set well apart with clear space between them. Card A at the upper left (x 8 to 38, y 8 to 40), its tab at x 14 to 32, y 8 to 13. On card A: a short straight railway track (two steel rails on wooden sleepers) lying straight across it at y 24 from x 11 to x 35; a small glowing pink dot sits on the track's left end at x 12 y 23; below the track, at the card's lower right, a small black timetable board with thin yellow empty rows (x 26 to 36, y 29 to 38). Card B at the lower left (x 8 to 38, y 46 to 80), its tab at x 14 to 32, y 46 to 51. On card B: a smooth flat pale-blue square slab (a flat surface, like a tabletop) seen from slightly above in perspective, filling x 11 to 36, y 56 to 77, its near left corner at x 12 y 76 and its far right corner at x 35 y 58, with nothing on it. Card C on the right (x 58 to 90, y 22 to 64), its tab at x 64 to 84, y 22 to 27. On card C: a thick magenta 3D arrow lying level, pointing right, at x 64 to 84, y 40 to 50. Where the names will sit, in percent of the picture: Chapter 2 on card A's tab at x 23 y 10.5; Chapter 3 on card B's tab at x 23 y 48.5; Chapter 4 on card C's tab at x 74 y 24.5; Chapter ke nishaan in the open space above card C at x 74 y 14; Patri on the track at x 23 y 24; Bindu on the pink dot at x 12 y 23; seedhi line par baayein at the track's left end, x 12 y 23; daayein at the track's right end, x 34.5 y 24; Time table on the small board at x 31 y 33.5; PLANE = samtal sateh on card B between its tab and the slab at x 23 y 53.5; Chapter 3 ki sateh ka baayan kona at the slab's near left corner, x 12.5 y 75; daayan kona (mud kar) at the slab's far right corner, x 34.5 y 58.5; Chapter 3: Motion in a Plane in the open space right of card B at x 47 y 68; Force ka teer on the magenta arrow at x 74 y 45. Clear empty background between card A and card C (x 38 to 58, y 8 to 40), between card B and card C (x 38 to 58, y 44 to 80) and above card C (x 58 to 90, y 6 to 20). The bottom 15 % of the picture is plain background. No people, no text, no letters, no numbers, no labels, no logos anywhere; the magenta arrow is the only arrow.",
+    "svg": "",
+    "library": "",
+    "same_as": "",
+    "turn": 0,
+    "steps": [],
+    "parts": [
+     {
+      "id": "bindu",
+      "name": "Bindu",
+      "looks": "small glowing pink ball",
+      "seen": "front",
+      "state": 0
+     },
+     {
+      "id": "force_teer",
+      "name": "Force ka teer",
+      "looks": "thick magenta arrow pointing right",
+      "seen": "front",
+      "state": 0
+     }
+    ]
+   },
+   "dive": {
+    "x": -1,
+    "y": -1
+   },
+   "enter": "",
+   "mood": "",
+   "sentences": [
+    {
+     "roman": "Is chapter mein seedhi line ka motion hai.",
+     "voice": "इस चैप्टर में सीधी लाइन का मोशन है।",
+     "pins": [
+      {
+       "label": "Chapter 2",
+       "x": 24.0,
+       "y": 5.5,
+       "card": false,
+       "bubble": false
+      }
+     ],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 44,
+      "y": 25,
+      "scale": 1.0
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [
+      {
+       "part": "bindu",
+       "do": "go",
+       "toward": [
+        37.5,
+        24.0
+       ],
+       "turns": 0,
+       "rider": "",
+       "with_part": "",
+       "follow": false
+      }
+     ],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "prerequisite",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "names": [
+      {
+       "on": "chapter",
+       "x": 24.0,
+       "y": 5.5,
+       "poly": [
+        [
+         40.0,
+         7.8
+        ],
+        [
+         39.8,
+         43.6
+        ],
+        [
+         39.2,
+         44.7
+        ],
+        [
+         15.2,
+         45.0
+        ],
+        [
+         8.4,
+         44.7
+        ],
+        [
+         8.0,
+         43.9
+        ],
+        [
+         8.0,
+         6.9
+        ],
+        [
+         16.1,
+         2.5
+        ],
+        [
+         32.0,
+         2.5
+        ]
+       ]
+      },
+      {
+       "on": "chapter",
+       "x": 24.0,
+       "y": 52.5,
+       "poly": [
+        [
+         40.0,
+         54.4
+        ],
+        [
+         40.0,
+         89.7
+        ],
+        [
+         39.4,
+         91.7
+        ],
+        [
+         8.6,
+         91.9
+        ],
+        [
+         8.0,
+         91.1
+        ],
+        [
+         7.7,
+         54.4
+        ],
+        [
+         15.9,
+         49.4
+        ],
+        [
+         32.2,
+         49.4
+        ]
+       ]
+      },
+      {
+       "on": "chapter",
+       "x": 76.0,
+       "y": 50.0,
+       "poly": [
+        [
+         89.4,
+         48.9
+        ],
+        [
+         83.0,
+         39.7
+        ],
+        [
+         82.8,
+         45.0
+        ],
+        [
+         82.2,
+         45.8
+        ],
+        [
+         65.5,
+         45.8
+        ],
+        [
+         65.3,
+         52.8
+        ],
+        [
+         82.5,
+         52.5
+        ],
+        [
+         83.1,
+         53.3
+        ],
+        [
+         83.0,
+         57.2
+        ],
+        [
+         83.3,
+         58.1
+        ]
+       ]
+      },
+      {
+       "on": "chapter",
+       "x": 76.0,
+       "y": 14.0
+      },
+      {
+       "on": "seedhi",
+       "x": 14.0,
+       "y": 24.0,
+       "poly": [
+        [
+         39.8,
+         7.8
+        ],
+        [
+         39.8,
+         43.3
+        ],
+        [
+         39.4,
+         44.4
+        ],
+        [
+         8.6,
+         44.7
+        ],
+        [
+         8.0,
+         43.9
+        ],
+        [
+         8.0,
+         7.2
+        ],
+        [
+         15.9,
+         2.8
+        ],
+        [
+         32.3,
+         2.8
+        ]
+       ]
+      },
+      {
+       "on": "motion",
+       "x": 50.0,
+       "y": 66.0
+      }
+     ]
+    },
+    {
+     "roman": "Agle chapter mein ek plane, yaani samtal sateh, par motion hoga.",
+     "voice": "अगले चैप्टर में एक प्लेन, यानी समतल सतह, पर मोशन होगा।",
+     "pins": [
+      {
+       "label": "PLANE = samtal sateh",
+       "x": 24.0,
+       "y": 59.0,
+       "card": false,
+       "bubble": false,
+       "passing": true
+      }
+     ],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 37,
+      "y": 36,
+      "scale": 1.0
+     },
+     "moves": [
+      {
+       "what": "dot",
+       "colour": "pink",
+       "label": "",
+       "points": [
+        [
+         14.0,
+         75.0
+        ],
+        [
+         22.0,
+         75.0
+        ],
+        [
+         28.0,
+         72.5
+        ],
+        [
+         32.0,
+         68.0
+        ],
+        [
+         33.5,
+         63.5
+        ]
+       ],
+       "count": 1,
+       "ms": 3854,
+       "loop": false,
+       "to": "",
+       "by": "",
+       "size": 2.0
+      }
+     ],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "about": [
+      "dot"
+     ],
+     "names": [
+      {
+       "on": "samtal",
+       "x": 24.0,
+       "y": 59.0,
+       "poly": [
+        [
+         40.0,
+         54.4
+        ],
+        [
+         40.0,
+         89.7
+        ],
+        [
+         39.4,
+         91.7
+        ],
+        [
+         8.6,
+         91.9
+        ],
+        [
+         8.0,
+         91.1
+        ],
+        [
+         7.7,
+         54.4
+        ],
+        [
+         15.9,
+         49.4
+        ],
+        [
+         32.2,
+         49.4
+        ]
+       ]
+      },
+      {
+       "on": "motion",
+       "x": 50.0,
+       "y": 66.0
+      }
+     ]
+    },
+    {
+     "roman": "Uska naam hai Chapter 3, Motion in a Plane.",
+     "voice": "उसका नाम है चैप्टर थ्री, मोशन इन अ प्लेन।",
+     "pins": [
+      {
+       "label": "Chapter 3: Motion in a Plane",
+       "x": 37.7,
+       "y": 65.4,
+       "card": false,
+       "bubble": false
+      }
+     ],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 50,
+      "y": 50,
+      "scale": 1.0
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [
+      {
+       "id": "ring28",
+       "kind": "ring",
+       "points": [
+        [
+         24.0,
+         52.5
+        ],
+        [
+         33.0,
+         52.5
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "on": "Chapter",
+       "hand": true
+      }
+     ],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "names": [
+      {
+       "on": "Motion",
+       "x": 50.0,
+       "y": 66.0
+      }
+     ]
+    },
+    {
+     "roman": "In dono chapters ke motion ki wajah, yaani motion ko badalne wale force, Chapter 4, Laws of Motion, ka vishay hai.",
+     "voice": "इन दोनों चैप्टर्स के मोशन की वजह, यानी मोशन को बदलने वाले फ़ोर्स, चैप्टर फ़ोर, लॉज़ ऑफ़ मोशन, का विषय है।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 50,
+      "y": 50,
+      "scale": 1.0
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [
+      {
+       "part": "force_teer",
+       "do": "go",
+       "toward": [
+        76.0,
+        50.0
+       ],
+       "turns": 0,
+       "rider": "",
+       "with_part": "",
+       "follow": false
+      }
+     ],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [
+      {
+       "id": "teer29",
+       "kind": "arrow",
+       "points": [
+        [
+         34.0,
+         12.0
+        ],
+        [
+         64.0,
+         45.0
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "on": "Chapter",
+       "hand": true
+      },
+      {
+       "id": "teer29b",
+       "kind": "arrow",
+       "points": [
+        [
+         34.0,
+         53.0
+        ],
+        [
+         64.0,
+         53.0
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "on": "Chapter",
+       "hand": true
+      },
+      {
+       "id": "teer29t",
+       "kind": "text",
+       "points": [
+        [
+         74.0,
+         32.0
+        ]
+       ],
+       "text": "Chapter 4: Laws of Motion",
+       "style": "gold",
+       "on": "Laws"
+      }
+     ],
+     "unsketch": [
+      {
+       "id": "ring28",
+       "how": "fade",
+       "on": ""
+      }
+     ],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "names": [
+      {
+       "on": "chapters",
+       "x": 24.0,
+       "y": 5.5,
+       "poly": [
+        [
+         40.0,
+         7.8
+        ],
+        [
+         39.8,
+         43.6
+        ],
+        [
+         39.2,
+         44.7
+        ],
+        [
+         15.2,
+         45.0
+        ],
+        [
+         8.4,
+         44.7
+        ],
+        [
+         8.0,
+         43.9
+        ],
+        [
+         8.0,
+         6.9
+        ],
+        [
+         16.1,
+         2.5
+        ],
+        [
+         32.0,
+         2.5
+        ]
+       ]
+      },
+      {
+       "on": "chapters",
+       "x": 24.0,
+       "y": 52.5,
+       "poly": [
+        [
+         40.0,
+         54.4
+        ],
+        [
+         40.0,
+         89.7
+        ],
+        [
+         39.4,
+         91.7
+        ],
+        [
+         8.6,
+         91.9
+        ],
+        [
+         8.0,
+         91.1
+        ],
+        [
+         7.7,
+         54.4
+        ],
+        [
+         15.9,
+         49.4
+        ],
+        [
+         32.2,
+         49.4
+        ]
+       ]
+      },
+      {
+       "on": "chapters",
+       "x": 76.0,
+       "y": 50.0,
+       "poly": [
+        [
+         89.4,
+         48.9
+        ],
+        [
+         83.0,
+         39.7
+        ],
+        [
+         82.8,
+         45.0
+        ],
+        [
+         82.2,
+         45.8
+        ],
+        [
+         65.5,
+         45.8
+        ],
+        [
+         65.3,
+         52.8
+        ],
+        [
+         82.5,
+         52.5
+        ],
+        [
+         83.1,
+         53.3
+        ],
+        [
+         83.0,
+         57.2
+        ],
+        [
+         83.3,
+         58.1
+        ]
+       ]
+      },
+      {
+       "on": "chapters",
+       "x": 76.0,
+       "y": 14.0
+      },
+      {
+       "on": "motion",
+       "x": 50.0,
+       "y": 66.0
+      },
+      {
+       "on": "force",
+       "x": 75.0,
+       "y": 50.0,
+       "poly": [
+        [
+         89.4,
+         48.9
+        ],
+        [
+         83.0,
+         39.7
+        ],
+        [
+         82.8,
+         45.0
+        ],
+        [
+         82.2,
+         45.8
+        ],
+        [
+         65.5,
+         45.8
+        ],
+        [
+         65.3,
+         52.8
+        ],
+        [
+         82.5,
+         52.5
+        ],
+        [
+         83.1,
+         53.3
+        ],
+        [
+         83.0,
+         57.2
+        ],
+        [
+         83.3,
+         58.1
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "roman": "Wahan hum ise aage dekhenge.",
+     "voice": "वहाँ हम इसे आगे देखेंगे।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 76,
+      "y": 50,
+      "scale": 1.15
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [
+      {
+       "id": "chapter4area30",
+       "kind": "area",
+       "points": [[60.5, 27.5], [92.5, 27.5], [92.5, 72.5], [60.5, 72.5]],
+       "text": "",
+       "style": "gold",
+       "on": "Wahan"
+      },
+      {
+       "id": "chamak30",
+       "kind": "sparkle",
+       "points": [
+        [
+         76.0,
+         30.0
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "on": "aage"
+      }
+     ],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": []
+    }
+   ],
+   "abstract": true,
+   "frame": {
+    "things": [
+     [
+      8.0,
+      2.5,
+      40.0,
+      45.0
+     ],
+     [
+      7.7,
+      49.4,
+      40.0,
+      91.9
+     ],
+     [
+      65.3,
+      39.7,
+      89.4,
+      58.1
+     ],
+     [
+      25.3,
+      21.4,
+      26.7,
+      25.8
+     ],
+     [
+      9.4,
+      20.6,
+      12.8,
+      26.7
+     ],
+     [
+      8.0,
+      2.8,
+      39.8,
+      44.7
+     ],
+     [
+      8.0,
+      2.5,
+      40.0,
+      45.0
+     ],
+     [
+      7.7,
+      49.4,
+      40.0,
+      91.9
+     ],
+     [
+      9.8,
+      62.5,
+      38.0,
+      87.2
+     ],
+     [
+      9.8,
+      62.5,
+      38.0,
+      87.2
+     ],
+     [
+      65.3,
+      39.7,
+      89.4,
+      58.1
+     ],
+     [
+      8.8,
+      19.5,
+      13.3,
+      27.5
+     ],
+     [
+      64.0,
+      38.5,
+      91.0,
+      61.0
+     ]
+    ],
+    "subject": [
+     7.7,
+     2.5,
+     89.4,
+     91.9
+    ]
+   }
+  },
+  {
+   "id": "S17",
+   "title": "Manch: Uncle aur kisaan dono sach: reference point",
+   "key": "Toh ab shuruaat ka sawaal phir se: uncle aur kisaan mein se sach kaun bol raha tha?",
+   "covers": [],
+   "place": "Manch: Uncle aur kisaan dono sach: reference point",
+   "aside": true,
+   "analogy": false,
+   "visual": {
+    "type": "manch",
+    "manch": {
+     "gati": "keph102_2_1",
+     "jagah": "rail2",
+     "plate": "plate-rail2",
+     "from": 0,
+     "movers": [
+      {
+       "id": "aapki",
+       "cheez": "aapki",
+       "lane": "near",
+       "engine": "engine-red",
+       "coach": "coach-red",
+       "coach_m": 23.0,
+       "engine_m": 20.0,
+       "naam": "aapki train",
+       "colour": "#c62828",
+       "tags": {
+        "front": "engine",
+        "tail": "aakhri dibba"
+       }
+      }
+     ],
+     "fixtures": [],
+     "cams": [
+      {
+       "line": 0,
+       "mode": "follow",
+       "mover": "aapki",
+       "offset": -40,
+       "w": 220,
+       "ease": 1.2
+      },
+      {
+       "line": 2,
+       "mode": "ground",
+       "w": 220
+      },
+      {
+       "line": 3,
+       "mode": "ground",
+       "w": 220
+      }
+     ],
+     "views": [
+      {
+       "line": 0,
+       "text": "Aapki train se",
+       "colour": "#c62828"
+      },
+      {
+       "line": 2,
+       "text": "Kisaan ki nazar se",
+       "colour": "#2e7d32"
+      }
+     ],
+     "cards": [
+      {
+       "line": 2,
+       "text": "Uncle ki seat ke hisaab se aap ruke hue ho: velocity 0 · Kisaan ke khet ke hisaab se aap 100 km per ghanta par chal rahe …",
+       "x": 0.4,
+       "y": 0.24
+      }
+     ],
+     "marks": {
+      "number_line": {
+       "y": 0.78,
+       "zero": 0,
+       "step": 20,
+       "label": "0"
+      },
+      "clock": true,
+      "graph": {
+       "title": "x–t graph (gati model se)",
+       "big": [],
+       "vt": [],
+       "marks": []
+      }
+     },
+     "anchors": [
+      {
+       "line": 2,
+       "t": 3600.0
+      }
+     ],
+     "anchor": {
+      "line": 2,
+      "t": 3600.0
+     },
+     "numbers_from": 2,
+     "unit": "km/h",
+     "markers": [
+      {
+       "naam": "kisaan",
+       "x": 99700.0
+      }
+     ]
+    }
+   },
+   "enter": "",
+   "mood": "",
+   "sentences": [
+    {
+     "roman": "Toh ab shuruaat ka sawaal phir se: uncle aur kisaan mein se sach kaun bol raha tha?",
+     "voice": "तो अब शुरुआत का सवाल फिर से: अंकल और किसान में से सच कौन बोल रहा था?",
+     "zoom": {
+      "x": 50,
+      "y": 50,
+      "scale": 1.0
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "prerequisite",
+     "real_time": "",
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "stage_texts": [
+      "Aapki train se",
+      "aapki train",
+      "engine",
+      "aakhri dibba",
+      "kisaan"
+     ]
+    },
+    {
+     "roman": "Uncle aur kisaan dono sach bol rahe the.",
+     "voice": "अंकल और किसान दोनों सच बोल रहे थे।",
+     "zoom": {
+      "x": 50,
+      "y": 50,
+      "scale": 1.0
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "stage_texts": [
+      "Aapki train se",
+      "aapki train",
+      "engine",
+      "aakhri dibba",
+      "kisaan"
+     ]
+    },
+    {
+     "roman": "Aap ruke ho ya chal rahe ho, yeh reference point par tika hai: uncle ki seat ke hisaab se aap ruke hue ho, aur kisaan ke khet ke hisaab se 100 km per ghanta par chal rahe ho.",
+     "voice": "आप रुके हो या चल रहे हो, यह रेफ़रेंस पॉइंट पर टिका है: अंकल की सीट के हिसाब से आप रुके हुए हो, और किसान के खेत के हिसाब से सौ किलोमीटर प्रति घंटा पर चल रहे हो।",
+     "zoom": {
+      "x": 50,
+      "y": 50,
+      "scale": 1.0
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "prerequisite",
+     "real_time": "",
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "stage_texts": [
+      "Kisaan ki nazar se",
+      "aapki train: 100 km/h",
+      "Uncle ki seat ke hisaab se aap ruke hue ho: velocity 0 · Kisaan ke khet ke hisaab se aap 100 km per ghanta par chal rahe …",
+      "engine",
+      "aakhri dibba",
+      "kisaan"
+     ]
+    },
+    {
+     "roman": "Kyunki motion position ka time ke saath badalna hai, aur position hamesha kisi nishaan se naapi jaati hai.",
+     "voice": "क्योंकि मोशन पोज़ीशन का टाइम के साथ बदलना है, और पोज़ीशन हमेशा किसी निशान से नापी जाती है।",
+     "zoom": {
+      "x": 50,
+      "y": 50,
+      "scale": 1.0
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "prerequisite",
+     "real_time": "",
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "stage_texts": [
+      "Kisaan ki nazar se",
+      "aapki train: 100 km/h",
+      "Uncle ki seat ke hisaab se aap ruke hue ho: velocity 0 · Kisaan ke khet ke hisaab se aap 100 km per ghanta par chal rahe …",
+      "engine",
+      "aakhri dibba",
+      "kisaan"
+     ]
+    }
+   ],
+   "dive": {
+    "x": -1,
+    "y": -1
+   }
+  },
+  {
+   "id": "S18",
+   "title": "Kisaan ka khet",
+   "key": "Aur woh kisaan bhi, jo apne khet mein bilkul khada hai, chal raha hai.",
+   "covers": [],
+   "place": "Kisaan ka khet",
+   "aside": true,
+   "analogy": false,
+   "visual": {
+    "type": "photo",
+    "image_prompt": "16:9 photorealistic image divided into a 2 by 2 grid of four equal 16:9 panels with thin white gaps, like four frames of one camera rising straight up into the sky above the same spot, from the ground to space; natural colour, morning daylight, everything sharp. Panel 1 (top left): a real photograph at eye level of a farmer standing perfectly still in his green crop field on the flat plains of north India: a generic middle-aged man, not any real person, in a white dhoti and white kurta with a green turban, whole from head to feet, upright, facing the camera, arms at his sides, at x 34 from y 28 to y 74 of the panel; green crop all round him up to his knees; far behind him a railway track runs straight from left to right at y 50, empty, no train; flat fields and a clear sky behind. Nothing stands in front of him. Panel 2 (top right): the SAME place seen from straight above at about a hundred metres: the farmer a tiny figure in the middle of his green field, the field's edges, neighbouring fields in green and brown patches, the railway track a straight line across. Panel 3 (bottom left): the SAME place from very high, as from an aeroplane: many small fields, the track a thin line, a river, and at the top the horizon beginning to curve under a darkening blue sky. Panel 4 (bottom right): the SAME region seen from space: the round blue-green Earth with India in daylight, white clouds, its curved edge against black space. Where the names will sit, in percent of panel 1: Kisaan on the farmer at x 34 y 50; Khet on the green crop at x 66 y 68. The bottom 15 % of panel 1 is plain green crop. No text, no letters, no numbers, no logos anywhere, no captions.",
+    "svg": "",
+    "library": "",
+    "same_as": "",
+    "turn": 0,
+    "steps": [],
+    "parts": []
+   },
+   "dive": {
+    "x": -1,
+    "y": -1
+   },
+   "enter": "",
+   "mood": "",
+   "sentences": [
+    {
+     "roman": "Aur woh kisaan bhi, jo apne khet mein bilkul khada hai, chal raha hai.",
+     "voice": "और वह किसान भी, जो अपने खेत में बिल्कुल खड़ा है, चल रहा है।",
+     "pins": [
+      {
+       "label": "Khet",
+       "x": 70.0,
+       "y": 64.0,
+       "card": false,
+       "bubble": false
+      }
+     ],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 52,
+      "y": 60,
+      "scale": 1.1
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [
+      {
+       "id": "area35",
+       "kind": "area",
+       "points": [
+        [
+         35.5,
+         22.5
+        ],
+        [
+         33.0,
+         24.4
+        ],
+        [
+         33.8,
+         32.8
+        ],
+        [
+         30.6,
+         36.1
+        ],
+        [
+         29.1,
+         49.2
+        ],
+        [
+         29.4,
+         59.7
+        ],
+        [
+         31.2,
+         66.9
+        ],
+        [
+         30.9,
+         74.4
+        ],
+        [
+         32.0,
+         83.3
+        ],
+        [
+         32.7,
+         83.9
+        ],
+        [
+         33.8,
+         83.3
+        ],
+        [
+         35.0,
+         79.7
+        ],
+        [
+         36.2,
+         83.1
+        ],
+        [
+         37.7,
+         83.6
+        ],
+        [
+         38.9,
+         73.9
+        ],
+        [
+         38.9,
+         65.8
+        ],
+        [
+         39.5,
+         61.9
+        ],
+        [
+         40.8,
+         59.4
+        ],
+        [
+         40.8,
+         51.9
+        ],
+        [
+         41.2,
+         50.3
+        ],
+        [
+         39.8,
+         36.4
+        ],
+        [
+         36.6,
+         32.2
+        ],
+        [
+         37.8,
+         25.3
+        ],
+        [
+         36.9,
+         23.1
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "on": "kisaan"
+      }
+     ],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "names": [
+      {
+       "on": "kisaan",
+       "x": 35.0,
+       "y": 50.0,
+       "poly": [
+        [
+         35.5,
+         22.5
+        ],
+        [
+         33.0,
+         24.4
+        ],
+        [
+         33.8,
+         32.8
+        ],
+        [
+         30.6,
+         36.1
+        ],
+        [
+         29.1,
+         49.2
+        ],
+        [
+         29.4,
+         59.7
+        ],
+        [
+         31.2,
+         66.9
+        ],
+        [
+         30.9,
+         74.4
+        ],
+        [
+         32.0,
+         83.3
+        ],
+        [
+         32.7,
+         83.9
+        ],
+        [
+         33.8,
+         83.3
+        ],
+        [
+         35.0,
+         79.7
+        ],
+        [
+         36.2,
+         83.1
+        ],
+        [
+         37.7,
+         83.6
+        ],
+        [
+         38.9,
+         73.9
+        ],
+        [
+         38.9,
+         65.8
+        ],
+        [
+         39.5,
+         61.9
+        ],
+        [
+         40.8,
+         59.4
+        ],
+        [
+         40.8,
+         51.9
+        ],
+        [
+         41.2,
+         50.3
+        ],
+        [
+         39.8,
+         36.4
+        ],
+        [
+         36.6,
+         32.2
+        ],
+        [
+         37.8,
+         25.3
+        ],
+        [
+         36.9,
+         23.1
+        ]
+       ]
+      },
+      {
+       "on": "khet",
+       "x": 70.0,
+       "y": 70.0
+      }
+     ]
+    }
+   ],
+   "frame": {
+    "things": [
+     [
+      29.1,
+      22.5,
+      41.2,
+      83.9
+     ]
+    ],
+    "subject": [
+     29.1,
+     22.5,
+     41.2,
+     83.9
+    ]
+   }
+  },
+  {
+   "id": "S19",
+   "title": "Saur mandal",
+   "key": "Sun ke hisaab se woh Earth ke saath lagbhag 30 km har second se bhaag raha hai.",
+   "covers": [],
+   "place": "Saur mandal",
+   "aside": false,
+   "visual": {
+    "type": "cutaway",
+    "image_prompt": "16:9 photoreal space visualisation, like a planetarium view of the Sun and the Earth's yearly path, seen from slightly above the plane of the path. Deep black space with faint small stars; one slightly brighter distant star at x 92 y 8. The Sun at x 50 y 41: a glowing golden-orange ball about 12 % of the picture wide, its glow soft and close around it (no long rays, no lens flare across the picture). Around it the Earth's path: one thin, faint, clean white ellipse centred on the Sun, from x 12 to x 88 and from y 18 to y 64 (its near side at the bottom, y 64; its far side at the top, y 18), one continuous line, nothing on it but the Earth. The Earth sits on the near part of the path at x 31 y 61: a small blue-green globe about 5 % of the picture wide, blue oceans, green-brown land, white clouds, the Indian subcontinent on its face, North Pole at the top, softly lit all round so its whole disc is clear. Where the names will sit, in percent of the picture: Sun at x 50 y 41; Earth at x 31 y 61; Bindu at the Earth's own spot, x 31 y 61 (the Earth will shrink to a point there); Kisaan at India on the Earth's face, x 31.5 y 60; Naap ki lakeer across the Earth's disc from x 28.5 to x 33.5 at y 61, with open dark space just above the Earth (x 24 to 38, y 50 to 56) for its number; Earth ka raasta on the path's right side at x 88 y 41; Earth ka raasta par aage (Sun ke chaaron taraf) on the near side of the path right of the Earth at x 60 y 63; lagbhag 30 km har second in open dark space below the path at x 50 y 75; lagbhag 74 hazaar guna in open dark space at the top left, x 17 y 10. Keep those spaces empty. The bottom 15 % of the picture is plain dark space. No other planets, no moon, no text, no letters, no numbers, no labels, no arrows, no logos anywhere.",
+    "svg": "",
+    "library": "",
+    "same_as": "S2",
+    "turn": 0,
+    "steps": [],
+    "parts": [
+     {
+      "id": "earth",
+      "name": "Earth",
+      "looks": "small blue-green Earth globe on its path",
+      "seen": "front",
+      "state": 0
+     }
+    ]
+   },
+   "dive": {
+    "x": -1,
+    "y": -1
+   },
+   "enter": "",
+   "mood": "",
+   "sentences": [
+    {
+     "roman": "Sun ke hisaab se woh Earth ke saath lagbhag 30 km har second se bhaag raha hai.",
+     "voice": "सन के हिसाब से वह अर्थ के साथ लगभग तीस किलोमीटर हर सेकंड से भाग रहा है।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 50,
+      "y": 49,
+      "scale": 1.0
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [
+      {
+       "part": "earth",
+       "do": "go",
+       "toward": [
+        59.5,
+        70.7
+       ],
+       "turns": 0,
+       "rider": "",
+       "with_part": "",
+       "follow": false
+      }
+     ],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "lagbhag dedh mahine ka safar",
+     "to_step": -1,
+     "words": [],
+     "sketch": [
+      {
+       "id": "raftaar36",
+       "kind": "arrow",
+       "points": [[32, 77], [62, 77]],
+       "text": "lagbhag 30 km har second",
+       "style": "gold",
+       "colour": "green",
+       "on": "30",
+       "hand": true
+      },
+      {
+       "id": "kisaan36",
+       "kind": "text",
+       "points": [[59.5, 62]],
+       "text": "kisaan bhi saath",
+       "style": "gold",
+       "on": "saath"
+      }
+     ],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "names": [
+      {
+       "on": "Sun",
+       "x": 49.5,
+       "y": 46.0,
+       "poly": [
+        [
+         51.7,
+         57.5
+        ],
+        [
+         50.6,
+         57.8
+        ],
+        [
+         49.7,
+         58.1
+        ],
+        [
+         48.6,
+         57.8
+        ],
+        [
+         47.5,
+         57.2
+        ],
+        [
+         46.6,
+         56.7
+        ],
+        [
+         45.8,
+         55.6
+        ],
+        [
+         45.0,
+         54.4
+        ],
+        [
+         44.2,
+         52.8
+        ],
+        [
+         43.8,
+         51.4
+        ],
+        [
+         43.4,
+         49.7
+        ],
+        [
+         43.1,
+         47.8
+        ],
+        [
+         43.1,
+         45.8
+        ],
+        [
+         43.3,
+         44.2
+        ],
+        [
+         43.4,
+         42.2
+        ],
+        [
+         43.9,
+         40.6
+        ],
+        [
+         44.5,
+         39.2
+        ],
+        [
+         45.2,
+         37.8
+        ],
+        [
+         45.9,
+         36.4
+        ],
+        [
+         46.9,
+         35.6
+        ],
+        [
+         47.8,
+         35.0
+        ],
+        [
+         48.9,
+         34.4
+        ],
+        [
+         49.8,
+         34.4
+        ],
+        [
+         50.9,
+         34.4
+        ],
+        [
+         52.0,
+         35.0
+        ],
+        [
+         53.0,
+         35.8
+        ],
+        [
+         53.8,
+         36.7
+        ],
+        [
+         54.5,
+         38.1
+        ],
+        [
+         55.3,
+         39.4
+        ],
+        [
+         55.8,
+         41.1
+        ],
+        [
+         56.1,
+         42.8
+        ],
+        [
+         56.4,
+         44.4
+        ],
+        [
+         56.4,
+         46.4
+        ],
+        [
+         56.2,
+         48.3
+        ],
+        [
+         56.1,
+         50.0
+        ],
+        [
+         55.6,
+         51.7
+        ],
+        [
+         55.0,
+         53.3
+        ],
+        [
+         54.4,
+         54.7
+        ],
+        [
+         53.6,
+         55.8
+        ],
+        [
+         52.7,
+         56.7
+        ]
+       ]
+      },
+      {
+       "on": "Earth",
+       "x": 29.3,
+       "y": 68.0
+      }
+     ]
+    }
+   ],
+   "frame": {
+    "things": [
+     [
+      43.1,
+      34.4,
+      56.4,
+      58.1
+     ],
+     [
+      26.7,
+      63.1,
+      32.0,
+      72.5
+     ],
+     [
+      26.3,
+      62.5,
+      32.3,
+      73.5
+     ],
+     [
+      42.5,
+      33.5,
+      56.5,
+      59.0
+     ]
+    ],
+    "subject": [
+     26.7,
+     34.4,
+     56.4,
+     72.5
+    ]
+   }
+  },
+  {
+   "id": "S20",
+   "title": "Chapter ka naksha",
+   "key": "Is chapter ki teen shartein bhi yaad rakhein: raasta seedhi line ka, chalti cheez ek bindu, aur sirf chaal ka bayaan, us",
+   "covers": [],
+   "place": "Chapter ka naksha",
+   "aside": false,
+   "visual": {
+    "type": "cutaway",
+    "image_prompt": "16:9 clean photoreal 3D render on a plain soft light-grey background, even soft light, everything sharp: three thick white cards standing upright like big book-chapter cards, each with a small blank tab on its top edge, set well apart with clear space between them. Card A at the upper left (x 8 to 38, y 8 to 40), its tab at x 14 to 32, y 8 to 13. On card A: a short straight railway track (two steel rails on wooden sleepers) lying straight across it at y 24 from x 11 to x 35; a small glowing pink dot sits on the track's left end at x 12 y 23; below the track, at the card's lower right, a small black timetable board with thin yellow empty rows (x 26 to 36, y 29 to 38). Card B at the lower left (x 8 to 38, y 46 to 80), its tab at x 14 to 32, y 46 to 51. On card B: a smooth flat pale-blue square slab (a flat surface, like a tabletop) seen from slightly above in perspective, filling x 11 to 36, y 56 to 77, its near left corner at x 12 y 76 and its far right corner at x 35 y 58, with nothing on it. Card C on the right (x 58 to 90, y 22 to 64), its tab at x 64 to 84, y 22 to 27. On card C: a thick magenta 3D arrow lying level, pointing right, at x 64 to 84, y 40 to 50. Where the names will sit, in percent of the picture: Chapter 2 on card A's tab at x 23 y 10.5; Chapter 3 on card B's tab at x 23 y 48.5; Chapter 4 on card C's tab at x 74 y 24.5; Chapter ke nishaan in the open space above card C at x 74 y 14; Patri on the track at x 23 y 24; Bindu on the pink dot at x 12 y 23; seedhi line par baayein at the track's left end, x 12 y 23; daayein at the track's right end, x 34.5 y 24; Time table on the small board at x 31 y 33.5; PLANE = samtal sateh on card B between its tab and the slab at x 23 y 53.5; Chapter 3 ki sateh ka baayan kona at the slab's near left corner, x 12.5 y 75; daayan kona (mud kar) at the slab's far right corner, x 34.5 y 58.5; Chapter 3: Motion in a Plane in the open space right of card B at x 47 y 68; Force ka teer on the magenta arrow at x 74 y 45. Clear empty background between card A and card C (x 38 to 58, y 8 to 40), between card B and card C (x 38 to 58, y 44 to 80) and above card C (x 58 to 90, y 6 to 20). The bottom 15 % of the picture is plain background. No people, no text, no letters, no numbers, no labels, no logos anywhere; the magenta arrow is the only arrow.",
+    "svg": "",
+    "library": "",
+    "same_as": "S16",
+    "turn": 0,
+    "steps": [],
+    "parts": []
+   },
+   "dive": {
+    "x": -1,
+    "y": -1
+   },
+   "enter": "",
+   "mood": "",
+   "sentences": [
+    {
+     "roman": "Is chapter ki teen shartein bhi yaad rakhein: raasta seedhi line ka, chalti cheez ek bindu, aur sirf chaal ka bayaan, uski wajah nahi.",
+     "voice": "इस चैप्टर की तीन शर्तें भी याद रखें: रास्ता सीधी लाइन का, चलती चीज़ एक बिंदु, और सिर्फ़ चाल का बयान, उसकी वजह नहीं।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 50,
+      "y": 50,
+      "scale": 1.0
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "prerequisite",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [
+      {
+       "id": "shart1",
+       "kind": "text",
+       "points": [[26, 15]],
+       "text": "1 · seedhi line",
+       "style": "gold",
+       "on": "seedhi"
+      },
+      {
+       "id": "shart2",
+       "kind": "ring",
+       "points": [[11, 23.5], [14.5, 23.5]],
+       "text": "",
+       "style": "gold",
+       "on": "bindu",
+       "hand": true
+      },
+      {
+       "id": "shart2t",
+       "kind": "text",
+       "points": [[17, 33]],
+       "text": "2 · ek bindu",
+       "style": "gold",
+       "on": "bindu"
+      },
+      {
+       "id": "shart3",
+       "kind": "text",
+       "points": [[33.6, 47.5]],
+       "text": "3 · sirf bayaan",
+       "style": "gold",
+       "on": "bayaan"
+      },
+      {
+       "id": "cross37",
+       "kind": "icon",
+       "points": [
+        [
+         76.0,
+         50.0
+        ]
+       ],
+       "style": "red",
+       "on": "wajah",
+       "icon": "x",
+       "size": 6,
+       "text": ""
+      },
+      {
+       "id": "wajah37",
+       "kind": "text",
+       "points": [[76, 36]],
+       "text": "wajah nahi",
+       "style": "red",
+       "on": "wajah"
+      }
+     ],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "names": [
+      {
+       "on": "chapter",
+       "x": 24.0,
+       "y": 5.5,
+       "poly": [
+        [
+         40.0,
+         7.8
+        ],
+        [
+         39.8,
+         43.6
+        ],
+        [
+         39.2,
+         44.7
+        ],
+        [
+         15.2,
+         45.0
+        ],
+        [
+         8.4,
+         44.7
+        ],
+        [
+         8.0,
+         43.9
+        ],
+        [
+         8.0,
+         6.9
+        ],
+        [
+         16.1,
+         2.5
+        ],
+        [
+         32.0,
+         2.5
+        ]
+       ]
+      },
+      {
+       "on": "chapter",
+       "x": 24.0,
+       "y": 52.5,
+       "poly": [
+        [
+         40.0,
+         54.4
+        ],
+        [
+         40.0,
+         89.7
+        ],
+        [
+         39.4,
+         91.7
+        ],
+        [
+         8.6,
+         91.9
+        ],
+        [
+         8.0,
+         91.1
+        ],
+        [
+         7.7,
+         54.4
+        ],
+        [
+         15.9,
+         49.4
+        ],
+        [
+         32.2,
+         49.4
+        ]
+       ]
+      },
+      {
+       "on": "chapter",
+       "x": 76.0,
+       "y": 50.0,
+       "poly": [
+        [
+         89.4,
+         48.9
+        ],
+        [
+         83.0,
+         39.7
+        ],
+        [
+         82.8,
+         45.0
+        ],
+        [
+         82.2,
+         45.8
+        ],
+        [
+         65.5,
+         45.8
+        ],
+        [
+         65.3,
+         52.8
+        ],
+        [
+         82.5,
+         52.5
+        ],
+        [
+         83.1,
+         53.3
+        ],
+        [
+         83.0,
+         57.2
+        ],
+        [
+         83.3,
+         58.1
+        ]
+       ]
+      },
+      {
+       "on": "chapter",
+       "x": 76.0,
+       "y": 14.0
+      },
+      {
+       "on": "seedhi",
+       "x": 14.0,
+       "y": 24.0,
+       "poly": [
+        [
+         39.8,
+         7.8
+        ],
+        [
+         39.8,
+         43.3
+        ],
+        [
+         39.4,
+         44.4
+        ],
+        [
+         8.6,
+         44.7
+        ],
+        [
+         8.0,
+         43.9
+        ],
+        [
+         8.0,
+         7.2
+        ],
+        [
+         15.9,
+         2.8
+        ],
+        [
+         32.3,
+         2.8
+        ]
+       ]
+      },
+      {
+       "on": "bindu",
+       "x": 11.0,
+       "y": 23.5
+      }
+     ]
+    }
+   ],
+   "abstract": true,
+   "frame": {
+    "things": [
+     [
+      8.0,
+      2.5,
+      40.0,
+      45.0
+     ],
+     [
+      7.7,
+      49.4,
+      40.0,
+      91.9
+     ],
+     [
+      65.3,
+      39.7,
+      89.4,
+      58.1
+     ],
+     [
+      25.3,
+      21.4,
+      26.7,
+      25.8
+     ],
+     [
+      9.4,
+      20.6,
+      12.8,
+      26.7
+     ],
+     [
+      8.0,
+      2.8,
+      39.8,
+      44.7
+     ],
+     [
+      8.0,
+      2.5,
+      40.0,
+      45.0
+     ],
+     [
+      7.7,
+      49.4,
+      40.0,
+      91.9
+     ],
+     [
+      9.8,
+      62.5,
+      38.0,
+      87.2
+     ],
+     [
+      9.8,
+      62.5,
+      38.0,
+      87.2
+     ],
+     [
+      65.3,
+      39.7,
+      89.4,
+      58.1
+     ],
+     [
+      8.8,
+      19.5,
+      13.3,
+      27.5
+     ],
+     [
+      64.0,
+      38.5,
+      91.0,
+      61.0
+     ]
+    ],
+    "subject": [
+     7.7,
+     2.5,
+     89.4,
+     91.9
+    ]
+   }
+  },
+  {
+   "id": "S21",
+   "title": "Speedometer",
+   "key": "Ab ek nayi uljhan.",
+   "covers": [],
+   "place": "Speedometer",
+   "aside": true,
+   "analogy": false,
+   "visual": {
+    "type": "photo",
+    "image_prompt": "16:9 real photograph, close up, of a car's dashboard in soft dim light. On the left one large round speedometer seen exactly face-on, centred at x 33 y 43, about 30 % of the picture wide (y 16 to 70): a black dial with white tick marks only round its lower three quarters (no numbers on it), and one long thin red needle from a black centre hub, clearly separate from the dial, resting at the lowest tick at the lower left (pointing from the hub towards x 22 y 56). The rest of the dashboard to the right of the dial is plain, dark and empty (x 54 to 92, y 16 to 70): no other gauges, no screens, no lights, no arrows. Where the names will sit, in percent of the picture: Speedometer on the dial at x 33 y 43; Velocity ka teer in the empty dark space right of the dial at x 72 y 43. The bottom 15 % is plain dark dashboard. No text, no letters, no numbers, no logos anywhere.",
+    "svg": "",
+    "library": "",
+    "same_as": "",
+    "turn": 0,
+    "steps": [],
+    "parts": []
+   },
+   "dive": {
+    "x": -1,
+    "y": -1
+   },
+   "enter": "",
+   "mood": "",
+   "sentences": [
+    {
+     "roman": "Ab ek nayi uljhan.",
+     "voice": "अब एक नई उलझन।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 32,
+      "y": 46,
+      "scale": 1.25
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": []
+    }
+   ],
+   "frame": {
+    "things": [],
+    "subject": [
+     12.2,
+     9.7,
+     52.2,
+     81.4
+    ]
+   }
+  },
+  {
+   "id": "S22",
+   "title": "Do station ke beech",
+   "key": "Velocity naapne ke liye position ka badlav aur samay dono chahiye.",
+   "covers": [],
+   "place": "Do station ke beech",
+   "aside": true,
+   "analogy": false,
+   "visual": {
+    "type": "photo",
+    "image_prompt": "16:9 real photograph taken from far away with a long lens: a long straight railway track running exactly left to right across flat open green country, seen from the side, under a clear blue sky, natural daylight, everything sharp. The track runs across the whole picture at y 66. At the left a small country railway station (x 10 to 24, y 40 to 66): a low building with a round clock on its front wall at x 17 y 46 (the clock face plain white with only tick marks and two hands), a short platform behind the track, two generic waiting people standing on it well back from the edge, their faces turned towards the camera. At the right a second small station of the same kind (x 76 to 90, y 40 to 66) with two generic people standing well back on its platform. Between the two stations, on the open track with only fields and sky behind it, a short red passenger train with a yellow stripe (x 30 to 54, y 56 to 67): two coaches and a red electric engine at its right end facing right, whole, the engine's driver's cab window clearly visible at x 51 y 59. Where the names will sit, in percent of the picture: Train on its coaches at x 40 y 61; Ghadi on the station clock at x 17 y 46; Speedometer at the engine's cab window, x 51 y 59; Velocity ka teer in the open sky just above the train at x 42 y 46; teer hare velocity teer at the same arrow's tip at x 52 y 46; Naap ki lakeer along the open field just below the track, from x 30 to x 66 at y 74 (its middle x 48 y 74); dono in the open field below the left station at x 24 y 74. Clear open sky above the train (x 28 to 60, y 30 to 52) and open field below the track (x 24 to 70, y 70 to 80). Nothing stands in front of the train or the track between the stations: no poles, no fences, no trees, no people. The bottom 15 % is plain grass. No text, no letters, no numbers, no logos, no station names anywhere.",
+    "svg": "",
+    "library": "",
+    "same_as": "S12",
+    "turn": 0,
+    "steps": [],
+    "parts": []
+   },
+   "dive": {
+    "x": -1,
+    "y": -1
+   },
+   "enter": "",
+   "mood": "",
+   "sentences": [
+    {
+     "roman": "Velocity naapne ke liye position ka badlav aur samay dono chahiye.",
+     "voice": "वेलोसिटी नापने के लिए पोज़ीशन का बदलाव और समय दोनों चाहिए।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 50,
+      "y": 50,
+      "scale": 1.0
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "prerequisite",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [
+      {
+       "id": "naap39",
+       "kind": "measure",
+       "points": [[26, 72], [66, 72]],
+       "text": "position ka badlav",
+       "style": "gold",
+       "on": "position",
+       "hand": true
+      },
+      {
+       "id": "ghadi39",
+       "kind": "ring",
+       "points": [[10.8, 57.4], [13.8, 57.4]],
+       "text": "",
+       "style": "gold",
+       "on": "samay",
+       "hand": true
+      },
+      {
+       "id": "samay39",
+       "kind": "text",
+       "points": [[11, 47]],
+       "text": "samay",
+       "style": "gold",
+       "on": "samay"
+      },
+      {
+       "id": "velocity39",
+       "kind": "arrow",
+       "points": [[36, 48], [60, 48]],
+       "text": "velocity",
+       "style": "gold",
+       "colour": "green",
+       "on": "dono",
+       "hand": true
+      }
+     ],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "names": []
+    }
+   ],
+   "frame": {
+    "things": [
+     [
+      9.4,
+      54.7,
+      12.2,
+      60.0
+     ]
+    ],
+    "subject": [
+     9.4,
+     54.7,
+     12.2,
+     60.0
+    ]
+   }
+  },
+  {
+   "id": "S23",
+   "title": "Speedometer",
+   "key": "Par gaadi ka speedometer ek pal ki speed bata deta hai.",
+   "covers": [],
+   "place": "Speedometer",
+   "aside": true,
+   "analogy": false,
+   "visual": {
+    "type": "photo",
+    "image_prompt": "16:9 real photograph, close up, of a car's dashboard in soft dim light. On the left one large round speedometer seen exactly face-on, centred at x 33 y 43, about 30 % of the picture wide (y 16 to 70): a black dial with white tick marks only round its lower three quarters (no numbers on it), and one long thin red needle from a black centre hub, clearly separate from the dial, resting at the lowest tick at the lower left (pointing from the hub towards x 22 y 56). The rest of the dashboard to the right of the dial is plain, dark and empty (x 54 to 92, y 16 to 70): no other gauges, no screens, no lights, no arrows. Where the names will sit, in percent of the picture: Speedometer on the dial at x 33 y 43; Velocity ka teer in the empty dark space right of the dial at x 72 y 43. The bottom 15 % is plain dark dashboard. No text, no letters, no numbers, no logos anywhere.",
+    "svg": "",
+    "library": "",
+    "same_as": "S21",
+    "turn": 0,
+    "steps": [],
+    "parts": []
+   },
+   "dive": {
+    "x": -1,
+    "y": -1
+   },
+   "enter": "",
+   "mood": "",
+   "sentences": [
+    {
+     "roman": "Par gaadi ka speedometer ek pal ki speed bata deta hai.",
+     "voice": "पर गाड़ी का स्पीडोमीटर एक पल की स्पीड बता देता है।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 32,
+      "y": 46,
+      "scale": 1.25
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [
+      {
+       "id": "area40",
+       "kind": "area",
+       "points": [
+        [
+         48.1,
+         66.7
+        ],
+        [
+         46.1,
+         70.8
+        ],
+        [
+         43.6,
+         74.4
+        ],
+        [
+         40.9,
+         77.5
+        ],
+        [
+         38.0,
+         79.7
+        ],
+        [
+         34.8,
+         81.1
+        ],
+        [
+         31.7,
+         81.4
+        ],
+        [
+         28.6,
+         81.1
+        ],
+        [
+         25.6,
+         79.7
+        ],
+        [
+         22.7,
+         77.8
+        ],
+        [
+         20.0,
+         74.7
+        ],
+        [
+         17.7,
+         71.1
+        ],
+        [
+         15.8,
+         66.9
+        ],
+        [
+         14.1,
+         62.2
+        ],
+        [
+         13.0,
+         56.9
+        ],
+        [
+         12.3,
+         51.4
+        ],
+        [
+         12.2,
+         45.8
+        ],
+        [
+         12.5,
+         40.3
+        ],
+        [
+         13.3,
+         34.7
+        ],
+        [
+         14.5,
+         29.4
+        ],
+        [
+         16.1,
+         24.7
+        ],
+        [
+         18.3,
+         20.6
+        ],
+        [
+         20.6,
+         16.7
+        ],
+        [
+         23.4,
+         13.9
+        ],
+        [
+         26.2,
+         11.7
+        ],
+        [
+         29.4,
+         10.3
+        ],
+        [
+         32.5,
+         9.7
+        ],
+        [
+         35.6,
+         10.3
+        ],
+        [
+         38.8,
+         11.4
+        ],
+        [
+         41.6,
+         13.6
+        ],
+        [
+         44.2,
+         16.7
+        ],
+        [
+         46.6,
+         20.3
+        ],
+        [
+         48.6,
+         24.4
+        ],
+        [
+         50.2,
+         29.2
+        ],
+        [
+         51.2,
+         34.4
+        ],
+        [
+         52.0,
+         40.0
+        ],
+        [
+         52.2,
+         45.6
+        ],
+        [
+         51.9,
+         51.1
+        ],
+        [
+         51.1,
+         56.7
+        ],
+        [
+         49.8,
+         61.7
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "on": "speedometer"
+      }
+     ],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "names": [
+      {
+       "on": "speedometer",
+       "x": 32.5,
+       "y": 46.5,
+       "poly": [
+        [
+         48.1,
+         66.7
+        ],
+        [
+         46.1,
+         70.8
+        ],
+        [
+         43.6,
+         74.4
+        ],
+        [
+         40.9,
+         77.5
+        ],
+        [
+         38.0,
+         79.7
+        ],
+        [
+         34.8,
+         81.1
+        ],
+        [
+         31.7,
+         81.4
+        ],
+        [
+         28.6,
+         81.1
+        ],
+        [
+         25.6,
+         79.7
+        ],
+        [
+         22.7,
+         77.8
+        ],
+        [
+         20.0,
+         74.7
+        ],
+        [
+         17.7,
+         71.1
+        ],
+        [
+         15.8,
+         66.9
+        ],
+        [
+         14.1,
+         62.2
+        ],
+        [
+         13.0,
+         56.9
+        ],
+        [
+         12.3,
+         51.4
+        ],
+        [
+         12.2,
+         45.8
+        ],
+        [
+         12.5,
+         40.3
+        ],
+        [
+         13.3,
+         34.7
+        ],
+        [
+         14.5,
+         29.4
+        ],
+        [
+         16.1,
+         24.7
+        ],
+        [
+         18.3,
+         20.6
+        ],
+        [
+         20.6,
+         16.7
+        ],
+        [
+         23.4,
+         13.9
+        ],
+        [
+         26.2,
+         11.7
+        ],
+        [
+         29.4,
+         10.3
+        ],
+        [
+         32.5,
+         9.7
+        ],
+        [
+         35.6,
+         10.3
+        ],
+        [
+         38.8,
+         11.4
+        ],
+        [
+         41.6,
+         13.6
+        ],
+        [
+         44.2,
+         16.7
+        ],
+        [
+         46.6,
+         20.3
+        ],
+        [
+         48.6,
+         24.4
+        ],
+        [
+         50.2,
+         29.2
+        ],
+        [
+         51.2,
+         34.4
+        ],
+        [
+         52.0,
+         40.0
+        ],
+        [
+         52.2,
+         45.6
+        ],
+        [
+         51.9,
+         51.1
+        ],
+        [
+         51.1,
+         56.7
+        ],
+        [
+         49.8,
+         61.7
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "roman": "Speedometer disha nahi batata; us pal ki speed ke saath uski disha bhi jodo, tab woh us pal ki velocity banti hai.",
+     "voice": "स्पीडोमीटर दिशा नहीं बताता; उस पल की स्पीड के साथ उसकी दिशा भी जोड़ो, तब वह उस पल की वेलोसिटी बनती है।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 52,
+      "y": 46,
+      "scale": 1.1
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "prerequisite",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [
+      {
+       "id": "nahi41",
+       "kind": "text",
+       "points": [
+        [
+         70,
+         40
+        ]
+       ],
+       "text": "disha? ✕",
+       "style": "red",
+       "on": "nahi"
+      },
+      {
+       "id": "teer41",
+       "kind": "arrow",
+       "points": [
+        [
+         52,
+         46.5
+        ],
+        [
+         84,
+         46.5
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "colour": "green",
+       "on": "jodo",
+       "hand": true
+      },
+      {
+       "id": "teer41t",
+       "kind": "text",
+       "points": [
+        [
+         68,
+         56
+        ]
+       ],
+       "text": "speed + disha = velocity",
+       "style": "gold",
+       "on": "velocity"
+      }
+     ],
+     "unsketch": [
+      {
+       "id": "area40",
+       "how": "fade",
+       "on": ""
+      },
+      {
+       "id": "nahi41",
+       "how": "fade",
+       "on": "jodo"
+      }
+     ],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "names": [
+      {
+       "on": "Speedometer",
+       "x": 32.5,
+       "y": 46.5,
+       "poly": [
+        [
+         48.1,
+         66.7
+        ],
+        [
+         46.1,
+         70.8
+        ],
+        [
+         43.6,
+         74.4
+        ],
+        [
+         40.9,
+         77.5
+        ],
+        [
+         38.0,
+         79.7
+        ],
+        [
+         34.8,
+         81.1
+        ],
+        [
+         31.7,
+         81.4
+        ],
+        [
+         28.6,
+         81.1
+        ],
+        [
+         25.6,
+         79.7
+        ],
+        [
+         22.7,
+         77.8
+        ],
+        [
+         20.0,
+         74.7
+        ],
+        [
+         17.7,
+         71.1
+        ],
+        [
+         15.8,
+         66.9
+        ],
+        [
+         14.1,
+         62.2
+        ],
+        [
+         13.0,
+         56.9
+        ],
+        [
+         12.3,
+         51.4
+        ],
+        [
+         12.2,
+         45.8
+        ],
+        [
+         12.5,
+         40.3
+        ],
+        [
+         13.3,
+         34.7
+        ],
+        [
+         14.5,
+         29.4
+        ],
+        [
+         16.1,
+         24.7
+        ],
+        [
+         18.3,
+         20.6
+        ],
+        [
+         20.6,
+         16.7
+        ],
+        [
+         23.4,
+         13.9
+        ],
+        [
+         26.2,
+         11.7
+        ],
+        [
+         29.4,
+         10.3
+        ],
+        [
+         32.5,
+         9.7
+        ],
+        [
+         35.6,
+         10.3
+        ],
+        [
+         38.8,
+         11.4
+        ],
+        [
+         41.6,
+         13.6
+        ],
+        [
+         44.2,
+         16.7
+        ],
+        [
+         46.6,
+         20.3
+        ],
+        [
+         48.6,
+         24.4
+        ],
+        [
+         50.2,
+         29.2
+        ],
+        [
+         51.2,
+         34.4
+        ],
+        [
+         52.0,
+         40.0
+        ],
+        [
+         52.2,
+         45.6
+        ],
+        [
+         51.9,
+         51.1
+        ],
+        [
+         51.1,
+         56.7
+        ],
+        [
+         49.8,
+         61.7
+        ]
+       ]
+      },
+      {
+       "on": "velocity",
+       "x": 72.0,
+       "y": 46.0
+      }
+     ]
+    }
+   ],
+   "frame": {
+    "things": [],
+    "subject": [
+     12.2,
+     9.7,
+     52.2,
+     81.4
+    ]
+   }
+  },
+  {
+   "id": "S24",
+   "title": "Do station ke beech",
+   "key": "Par jis pal mein koi samay beeta hi nahi, us ek pal ki velocity aakhir nikaali kaise jaaye, yeh aage hum dekhenge.",
+   "covers": [],
+   "place": "Do station ke beech",
+   "aside": true,
+   "analogy": false,
+   "visual": {
+    "type": "photo",
+    "image_prompt": "16:9 real photograph taken from far away with a long lens: a long straight railway track running exactly left to right across flat open green country, seen from the side, under a clear blue sky, natural daylight, everything sharp. The track runs across the whole picture at y 66. At the left a small country railway station (x 10 to 24, y 40 to 66): a low building with a round clock on its front wall at x 17 y 46 (the clock face plain white with only tick marks and two hands), a short platform behind the track, two generic waiting people standing on it well back from the edge, their faces turned towards the camera. At the right a second small station of the same kind (x 76 to 90, y 40 to 66) with two generic people standing well back on its platform. Between the two stations, on the open track with only fields and sky behind it, a short red passenger train with a yellow stripe (x 30 to 54, y 56 to 67): two coaches and a red electric engine at its right end facing right, whole, the engine's driver's cab window clearly visible at x 51 y 59. Where the names will sit, in percent of the picture: Train on its coaches at x 40 y 61; Ghadi on the station clock at x 17 y 46; Speedometer at the engine's cab window, x 51 y 59; Velocity ka teer in the open sky just above the train at x 42 y 46; teer hare velocity teer at the same arrow's tip at x 52 y 46; Naap ki lakeer along the open field just below the track, from x 30 to x 66 at y 74 (its middle x 48 y 74); dono in the open field below the left station at x 24 y 74. Clear open sky above the train (x 28 to 60, y 30 to 52) and open field below the track (x 24 to 70, y 70 to 80). Nothing stands in front of the train or the track between the stations: no poles, no fences, no trees, no people. The bottom 15 % is plain grass. No text, no letters, no numbers, no logos, no station names anywhere.",
+    "svg": "",
+    "library": "",
+    "same_as": "S12",
+    "turn": 0,
+    "steps": [],
+    "parts": []
+   },
+   "dive": {
+    "x": -1,
+    "y": -1
+   },
+   "enter": "zoom_out",
+   "mood": "",
+   "sentences": [
+    {
+     "roman": "Par jis pal mein koi samay beeta hi nahi, us ek pal ki velocity aakhir nikaali kaise jaaye, yeh aage hum dekhenge.",
+     "voice": "पर जिस पल में कोई समय बीता ही नहीं, उस एक पल की वेलोसिटी आख़िर निकाली कैसे जाए, यह आगे हम देखेंगे।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 50,
+      "y": 50,
+      "scale": 1.0
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "hook",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [
+      {
+       "id": "naapbada42",
+       "kind": "measure",
+       "points": [[26, 72], [66, 72]],
+       "text": "",
+       "style": "gold",
+       "on": "pal",
+       "hand": true
+      },
+      {
+       "id": "naapchhota42",
+       "kind": "measure",
+       "points": [[45, 74], [47.5, 74]],
+       "text": "",
+       "style": "gold",
+       "on": "samay",
+       "hand": true
+      },
+      {
+       "id": "samay42",
+       "kind": "text",
+       "points": [[11, 47]],
+       "text": "samay → 0",
+       "style": "gold",
+       "on": "beeta"
+      },
+      {
+       "id": "khula42",
+       "kind": "text",
+       "points": [
+        [
+         50.0,
+         40.0
+        ]
+       ],
+       "text": "ek pal ki velocity = ?",
+       "style": "gold",
+       "on": "kaise"
+      }
+     ],
+     "unsketch": [
+      {
+       "id": "naapbada42",
+       "how": "fade",
+       "on": "samay"
+      }
+     ],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": []
+    }
+   ],
+   "frame": {
+    "things": [
+     [
+      9.4,
+      54.7,
+      12.2,
+      60.0
+     ]
+    ],
+    "subject": [
+     9.4,
+     54.7,
+     12.2,
+     60.0
+    ]
+   },
+   "enter_at": {
+    "x": 63,
+    "y": 59
+   }
+  }
+ ],
+ "cheezein": {
+  "roz.taraaju": {
+   "names": [
+    "Taraaju"
+   ],
+   "lines": [
+    1,
+    12
+   ]
+  },
+  "abstract.ghoomne-ka-teer": {
+   "names": [
+    "Ghoomne ka teer"
+   ],
+   "lines": [
+    1,
+    12
+   ]
+  },
+  "roz.ghadi": {
+   "names": [
+    "Ghadi"
+   ],
+   "lines": [
+    2,
+    21,
+    34,
+    39,
+    42
+   ]
+  },
+  "abstract.earth": {
+   "names": [
+    "Earth"
+   ],
+   "lines": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    36
+   ]
+  },
+  "abstract.sun": {
+   "names": [
+    "Sun"
+   ],
+   "lines": [
+    3,
+    5,
+    9,
+    10,
+    36
+   ]
+  },
+  "abstract.earth-ka-raasta": {
+   "names": [
+    "Earth ka raasta"
+   ],
+   "lines": [
+    3,
+    5,
+    6,
+    11,
+    36
+   ]
+  },
+  "abstract.naap-ki-lakeer": {
+   "names": [
+    "Naap ki lakeer"
+   ],
+   "lines": [
+    5,
+    34,
+    39,
+    42
+   ]
+  },
+  "abstract.bindu": {
+   "names": [
+    "Bindu"
+   ],
+   "lines": [
+    6,
+    7,
+    8,
+    10,
+    11,
+    26,
+    27,
+    37
+   ]
+  },
+  "abstract.axis-ki-line": {
+   "names": [
+    "Axis ki line"
+   ],
+   "lines": [
+    7
+   ]
+  },
+  "roz.time-table": {
+   "names": [
+    "Time table"
+   ],
+   "lines": [
+    13,
+    14,
+    15,
+    16,
+    18,
+    19,
+    37
+   ]
+  },
+  "abstract.velocity-ka-dabba": {
+   "names": [
+    "Velocity ka dabba"
+   ],
+   "lines": [
+    15,
+    22,
+    25
+   ]
+  },
+  "abstract.acceleration-ka-dabba": {
+   "names": [
+    "Acceleration ka dabba"
+   ],
+   "lines": [
+    15,
+    22,
+    25
+   ]
+  },
+  "roz.train": {
+   "names": [
+    "Train"
+   ],
+   "lines": [
+    16,
+    19,
+    21,
+    34
+   ]
+  },
+  "roz.engine": {
+   "names": [
+    "Engine"
+   ],
+   "lines": [
+    17,
+    18,
+    23,
+    24
+   ]
+  },
+  "roz.brake": {
+   "names": [
+    "Brake"
+   ],
+   "lines": [
+    17,
+    23
+   ]
+  },
+  "roz.signal": {
+   "names": [
+    "Signal"
+   ],
+   "lines": [
+    17,
+    18
+   ]
+  },
+  "roz.cinema-ki-reel": {
+   "names": [
+    "Cinema ki reel"
+   ],
+   "lines": [
+    20
+   ]
+  },
+  "abstract.velocity-ka-teer": {
+   "names": [
+    "Velocity ka teer"
+   ],
+   "lines": [
+    21,
+    39,
+    41,
+    42
+   ]
+  },
+  "abstract.position-ka-dabba": {
+   "names": [
+    "Position ka dabba"
+   ],
+   "lines": [
+    22,
+    25
+   ]
+  },
+  "abstract.force-ka-teer": {
+   "names": [
+    "Force ka teer"
+   ],
+   "lines": [
+    23,
+    24,
+    25,
+    29,
+    37
+   ]
+  },
+  "abstract.chapter-ke-nishaan": {
+   "names": [
+    "Chapter ke nishaan"
+   ],
+   "lines": [
+    26,
+    27,
+    28,
+    29,
+    30
+   ]
+  },
+  "roz.baccha": {
+   "names": [
+    "Baccha (aap)"
+   ],
+   "lines": [
+    31,
+    33
+   ]
+  },
+  "roz.uncle": {
+   "names": [
+    "Uncle"
+   ],
+   "lines": [
+    31,
+    32,
+    33
+   ]
+  },
+  "roz.kisaan": {
+   "names": [
+    "Kisaan"
+   ],
+   "lines": [
+    31,
+    32,
+    33,
+    35,
+    36
+   ]
+  },
+  "abstract.nishaan": {
+   "names": [
+    "Nishaan"
+   ],
+   "lines": [
+    33,
+    34
+   ]
+  },
+  "roz.khet": {
+   "names": [
+    "Khet"
+   ],
+   "lines": [
+    35
+   ]
+  },
+  "roz.patri": {
+   "names": [
+    "Patri"
+   ],
+   "lines": [
+    37
+   ]
+  },
+  "roz.speedometer": {
+   "names": [
+    "Speedometer"
+   ],
+   "lines": [
+    38,
+    40,
+    41
+   ]
+  }
+ }
+}

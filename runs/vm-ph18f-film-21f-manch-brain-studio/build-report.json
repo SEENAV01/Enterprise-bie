@@ -1,0 +1,48 @@
+{
+ "page": "/var/lib/bie/runs/ph18f-film-21f-manch/work/built/film.html",
+ "tall": "/var/lib/bie/runs/ph18f-film-21f-manch/work/built/tall.html",
+ "voice": "kokoro hf_alpha",
+ "problems": [
+  "there are 24 shots; this long film needs 5 to 23",
+  "S7 sentence 1: part 'Taraaju' glows here but the line does not name it (dikhaya = bola)",
+  "S15 sentence 1: part 'Acceleration ka dabba' gos here but the line does not name it (dikhaya = bola)",
+  "S15 sentence 1: part 'Force ka teer' gos here but the line does not name it (dikhaya = bola)",
+  "S16 sentence 1: part 'Bindu' gos here but the line does not name it (dikhaya = bola)",
+  "S10 sentence 2: unsketch 'sahi18' is not a sketch drawn earlier in this shot",
+  "S8 sentence 2: the line asks a question; in voice end the question with ? and start its answer as a new sentence (the voice pauses there)",
+  "S5 sentence 1: the line says something turns ('rotate'); show it turning: the turning part of the picture turns (acts: turn or spin), or a spin effect on a diagram",
+  "S5 sentence 2: the line says something turns ('Rotate'); show it turning: the turning part of the picture turns (acts: turn or spin), or a spin effect on a diagram"
+ ],
+ "dream_problems": [
+  "S10 sentence 2: unsketch 'sahi18' is not a sketch drawn earlier in this shot"
+ ],
+ "missing": [],
+ "no_english": [],
+ "parts": {
+  "wanted": 10,
+  "cut": 10,
+  "problems": []
+ },
+ "side_voices": 0,
+ "flip_books": 3,
+ "jumps": {
+  "earth-1|earth-2": {
+   "jump": 3.82,
+   "face": null,
+   "how": "film"
+  },
+  "earth-2|earth-3": {
+   "jump": 3.92,
+   "face": null,
+   "how": "film"
+  },
+  "earth-3|earth-4": {
+   "jump": 3.79,
+   "face": null,
+   "how": "film"
+  }
+ },
+ "cuts": [],
+ "minutes": 4.0,
+ "page_mb": 7.6
+}

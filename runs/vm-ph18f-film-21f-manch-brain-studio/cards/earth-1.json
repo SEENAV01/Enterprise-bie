@@ -1,0 +1,554 @@
+{
+ "schema": "bie.picture-card/1",
+ "id": "0f9f173c69d90ed6347c5ccd7c8e16fc66003546",
+ "picture": "earth-1",
+ "world": "Earth paas se",
+ "size": [
+  1280,
+  720
+ ],
+ "prompt": "16:9 photoreal space image divided into a 2 by 2 grid of four equal 16:9 panels with thin white gaps, like four frames of one film shot a moment apart. All four panels: the SAME view from the SAME fixed camera, the SAME light, the SAME Sun, the SAME upright line and the SAME pink dot in exactly the same places; between panels ONLY the Earth's surface turns a little about its upright axis (the land and the clouds slide a little from left to right across the face we see, as the real Earth turns west to east), and nothing else changes: the sunlight stays fixed, so the day half stays on the left and the night half stays on the right in every panel. In each panel, in percent of the panel: deep black space with faint small stars. The Sun at the far left at x 14 y 44: a glowing golden-orange ball about 10 % of the panel wide, whole, its glow soft and close (no rays across the picture, no lens flare). The Earth large in the middle, centred at x 54 y 44, filling y 14 to y 74 (about 34 % of the panel wide): a photoreal blue-green globe with blue oceans, green-brown land, mountains and white clouds, North Pole at the top, South Pole at the bottom, lit only by the Sun on the left: its left half in bright daylight, its right half in night with faint city lights, the line between day and night running straight down its middle from pole to pole. A thin straight white dashed line, the axis, runs exactly upright through both poles at x 54, from y 6 above the North Pole to y 82 below the South Pole, the same in all four panels. A small glowing pink dot, about 2 % of the panel wide, floats alone in dark space at x 85 y 44, right of the Earth. Panel 1 (top left): the Indian subcontinent is on the day half, left of the middle, at x 44 y 34, in bright sunlight. Panel 2 (top right): the Earth turned a little: India at x 48 y 34, still in daylight. Panel 3 (bottom left): turned a little more: India at x 53 y 34, right on the line between day and night, in evening light. Panel 4 (bottom right): turned a little more: India at x 58 y 34, just inside the night half, its cities' lights glowing faintly. Where the names will sit, in percent of each panel: Sun at x 14 y 44; Earth at x 54 y 44; Axis ki line on the dashed line above the North Pole at x 54 y 9; Bindu on the pink dot at x 85 y 44; Saur mandal in the open dark space at the upper right, x 86 y 14 (keep x 76 to 94, y 6 to 22 empty). The bottom 15 % of each panel is plain dark space. No other planets, no moon, no text, no letters, no numbers, no labels, no arrows, no logos anywhere, no captions.",
+ "naksha": {
+  "people": [],
+  "clear": {
+   "big": [
+    {
+     "at": [
+      17.2,
+      69.4
+     ],
+     "box": [
+      0.0,
+      63.9,
+      34.4,
+      75.0
+     ],
+     "busy": 0.104
+    },
+    {
+     "at": [
+      78.1,
+      11.1
+     ],
+     "box": [
+      60.9,
+      5.6,
+      95.3,
+      16.7
+     ],
+     "busy": 0.104
+    },
+    {
+     "at": [
+      82.8,
+      25.0
+     ],
+     "box": [
+      65.6,
+      19.4,
+      100.0,
+      30.6
+     ],
+     "busy": 0.117
+    },
+    {
+     "at": [
+      81.2,
+      75.0
+     ],
+     "box": [
+      64.1,
+      69.4,
+      98.4,
+      80.6
+     ],
+     "busy": 0.12
+    }
+   ],
+   "label": [
+    {
+     "at": [
+      7.8,
+      73.6
+     ],
+     "box": [
+      0.0,
+      69.4,
+      15.6,
+      77.8
+     ],
+     "busy": 0.058
+    },
+    {
+     "at": [
+      78.1,
+      15.3
+     ],
+     "box": [
+      70.3,
+      11.1,
+      85.9,
+      19.4
+     ],
+     "busy": 0.06
+    },
+    {
+     "at": [
+      9.4,
+      18.1
+     ],
+     "box": [
+      1.6,
+      13.9,
+      17.2,
+      22.2
+     ],
+     "busy": 0.066
+    },
+    {
+     "at": [
+      92.2,
+      23.6
+     ],
+     "box": [
+      84.4,
+      19.4,
+      100.0,
+      27.8
+     ],
+     "busy": 0.068
+    }
+   ],
+   "mark": [
+    {
+     "at": [
+      3.9,
+      76.4
+     ],
+     "box": [
+      0.0,
+      72.2,
+      7.8,
+      80.6
+     ],
+     "busy": 0.043
+    },
+    {
+     "at": [
+      3.9,
+      59.7
+     ],
+     "box": [
+      0.0,
+      55.6,
+      7.8,
+      63.9
+     ],
+     "busy": 0.049
+    },
+    {
+     "at": [
+      72.7,
+      65.3
+     ],
+     "box": [
+      68.8,
+      61.1,
+      76.6,
+      69.4
+     ],
+     "busy": 0.05
+    },
+    {
+     "at": [
+      74.2,
+      15.3
+     ],
+     "box": [
+      70.3,
+      11.1,
+      78.1,
+      19.4
+     ],
+     "busy": 0.05
+    }
+   ]
+  },
+  "at": {
+   "Earth": [
+    45,
+    47
+   ],
+   "Axis ki line": [
+    52,
+    6
+   ],
+   "Bindu": [
+    84,
+    44.5
+   ],
+   "Sun": [
+    12,
+    45
+   ]
+  },
+  "type": "cutaway",
+  "areas": {
+   "Axis ki line": {
+    "poly": [
+     [
+      29.2,
+      46.9
+     ],
+     [
+      29.2,
+      40.8
+     ],
+     [
+      29.8,
+      35.0
+     ],
+     [
+      30.9,
+      29.4
+     ],
+     [
+      32.3,
+      24.2
+     ],
+     [
+      34.4,
+      19.2
+     ],
+     [
+      36.7,
+      15.0
+     ],
+     [
+      39.4,
+      11.7
+     ],
+     [
+      42.2,
+      9.2
+     ],
+     [
+      45.3,
+      7.2
+     ],
+     [
+      48.6,
+      6.7
+     ],
+     [
+      51.7,
+      6.7
+     ],
+     [
+      55.0,
+      7.8
+     ],
+     [
+      58.0,
+      9.7
+     ],
+     [
+      60.8,
+      12.5
+     ],
+     [
+      63.4,
+      16.1
+     ],
+     [
+      65.6,
+      20.6
+     ],
+     [
+      67.5,
+      25.6
+     ],
+     [
+      68.9,
+      30.8
+     ],
+     [
+      69.8,
+      36.7
+     ],
+     [
+      70.3,
+      42.5
+     ],
+     [
+      70.3,
+      48.6
+     ],
+     [
+      69.7,
+      54.4
+     ],
+     [
+      68.8,
+      60.3
+     ],
+     [
+      67.2,
+      65.6
+     ],
+     [
+      65.2,
+      70.3
+     ],
+     [
+      63.0,
+      74.4
+     ],
+     [
+      60.3,
+      77.8
+     ],
+     [
+      57.3,
+      80.3
+     ],
+     [
+      54.2,
+      82.2
+     ],
+     [
+      51.1,
+      83.1
+     ],
+     [
+      47.8,
+      82.8
+     ],
+     [
+      44.7,
+      81.7
+     ],
+     [
+      41.6,
+      79.7
+     ],
+     [
+      38.8,
+      76.9
+     ],
+     [
+      36.1,
+      73.3
+     ],
+     [
+      33.9,
+      68.9
+     ],
+     [
+      32.0,
+      63.9
+     ],
+     [
+      30.6,
+      58.6
+     ],
+     [
+      29.7,
+      52.8
+     ]
+    ],
+    "box": [
+     29.2,
+     6.7,
+     70.3,
+     83.1
+    ],
+    "share": 9.5,
+    "by": "grow"
+   },
+   "Sun": {
+    "poly": [
+     [
+      12.2,
+      53.6
+     ],
+     [
+      11.4,
+      53.3
+     ],
+     [
+      10.6,
+      53.1
+     ],
+     [
+      9.8,
+      52.5
+     ],
+     [
+      9.2,
+      51.7
+     ],
+     [
+      8.6,
+      50.8
+     ],
+     [
+      8.1,
+      49.7
+     ],
+     [
+      7.7,
+      48.6
+     ],
+     [
+      7.3,
+      47.2
+     ],
+     [
+      7.2,
+      46.1
+     ],
+     [
+      7.2,
+      44.7
+     ],
+     [
+      7.2,
+      43.3
+     ],
+     [
+      7.3,
+      41.9
+     ],
+     [
+      7.7,
+      40.6
+     ],
+     [
+      8.1,
+      39.4
+     ],
+     [
+      8.6,
+      38.3
+     ],
+     [
+      9.2,
+      37.5
+     ],
+     [
+      10.0,
+      36.9
+     ],
+     [
+      10.6,
+      36.4
+     ],
+     [
+      11.4,
+      36.1
+     ],
+     [
+      12.2,
+      35.8
+     ],
+     [
+      13.0,
+      36.1
+     ],
+     [
+      13.8,
+      36.4
+     ],
+     [
+      14.5,
+      36.9
+     ],
+     [
+      15.2,
+      37.8
+     ],
+     [
+      15.8,
+      38.6
+     ],
+     [
+      16.2,
+      39.7
+     ],
+     [
+      16.7,
+      40.8
+     ],
+     [
+      17.0,
+      42.2
+     ],
+     [
+      17.2,
+      43.6
+     ],
+     [
+      17.2,
+      44.7
+     ],
+     [
+      17.2,
+      46.1
+     ],
+     [
+      17.0,
+      47.5
+     ],
+     [
+      16.7,
+      48.9
+     ],
+     [
+      16.2,
+      50.0
+     ],
+     [
+      15.8,
+      51.1
+     ],
+     [
+      15.2,
+      51.9
+     ],
+     [
+      14.4,
+      52.5
+     ],
+     [
+      13.8,
+      53.1
+     ],
+     [
+      13.0,
+      53.3
+     ]
+    ],
+    "box": [
+     7.2,
+     35.8,
+     17.2,
+     53.6
+    ],
+    "share": 1.4,
+    "by": "sam"
+   }
+  },
+  "areas_v": 5
+ },
+ "source": {
+  "faces": "aankh",
+  "clear": "aankh",
+  "at": "ai-place",
+  "type": "ai-place",
+  "areas": "aankh"
+ },
+ "used_in": [],
+ "verdicts": [],
+ "file": "pictures/earth-1.jpg"
+}

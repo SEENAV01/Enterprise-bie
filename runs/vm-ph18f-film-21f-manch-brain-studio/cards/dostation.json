@@ -1,0 +1,875 @@
+{
+ "schema": "bie.picture-card/1",
+ "id": "c1f4e0d63dc6993f22376ce8b362f7fef668872f",
+ "picture": "dostation",
+ "world": "Do station ke beech",
+ "size": [
+  1672,
+  941
+ ],
+ "prompt": "16:9 real photograph taken from far away with a long lens: a long straight railway track running exactly left to right across flat open green country, seen from the side, under a clear blue sky, natural daylight, everything sharp. The track runs across the whole picture at y 66. At the left a small country railway station (x 10 to 24, y 40 to 66): a low building with a round clock on its front wall at x 17 y 46 (the clock face plain white with only tick marks and two hands), a short platform behind the track, two generic waiting people standing on it well back from the edge, their faces turned towards the camera. At the right a second small station of the same kind (x 76 to 90, y 40 to 66) with two generic people standing well back on its platform. Between the two stations, on the open track with only fields and sky behind it, a short red passenger train with a yellow stripe (x 30 to 54, y 56 to 67): two coaches and a red electric engine at its right end facing right, whole, the engine's driver's cab window clearly visible at x 51 y 59. Where the names will sit, in percent of the picture: Train on its coaches at x 40 y 61; Ghadi on the station clock at x 17 y 46; Speedometer at the engine's cab window, x 51 y 59; Velocity ka teer in the open sky just above the train at x 42 y 46; teer hare velocity teer at the same arrow's tip at x 52 y 46; Naap ki lakeer along the open field just below the track, from x 30 to x 66 at y 74 (its middle x 48 y 74); dono in the open field below the left station at x 24 y 74. Clear open sky above the train (x 28 to 60, y 30 to 52) and open field below the track (x 24 to 70, y 70 to 80). Nothing stands in front of the train or the track between the stations: no poles, no fences, no trees, no people. The bottom 15 % is plain grass. No text, no letters, no numbers, no logos, no station names anywhere.",
+ "naksha": {
+  "people": [
+   {
+    "face": [
+     16.1,
+     58.2
+    ],
+    "mouth": [
+     16.1,
+     58.8
+    ],
+    "voice": "man",
+    "seen": "ai-place"
+   },
+   {
+    "face": [
+     82.5,
+     58.2
+    ],
+    "mouth": [
+     82.5,
+     58.8
+    ],
+    "voice": "man",
+    "seen": "ai-place"
+   }
+  ],
+  "clear": {
+   "big": [
+    {
+     "at": [
+      78.1,
+      38.9
+     ],
+     "box": [
+      60.9,
+      33.3,
+      95.3,
+      44.4
+     ],
+     "busy": 0.03
+    },
+    {
+     "at": [
+      40.6,
+      41.7
+     ],
+     "box": [
+      23.4,
+      36.1,
+      57.8,
+      47.2
+     ],
+     "busy": 0.03
+    },
+    {
+     "at": [
+      46.9,
+      25.0
+     ],
+     "box": [
+      29.7,
+      19.4,
+      64.1,
+      30.6
+     ],
+     "busy": 0.032
+    },
+    {
+     "at": [
+      73.4,
+      11.1
+     ],
+     "box": [
+      56.2,
+      5.6,
+      90.6,
+      16.7
+     ],
+     "busy": 0.033
+    }
+   ],
+   "label": [
+    {
+     "at": [
+      28.1,
+      48.6
+     ],
+     "box": [
+      20.3,
+      44.4,
+      35.9,
+      52.8
+     ],
+     "busy": 0.028
+    },
+    {
+     "at": [
+      60.9,
+      40.3
+     ],
+     "box": [
+      53.1,
+      36.1,
+      68.8,
+      44.4
+     ],
+     "busy": 0.029
+    },
+    {
+     "at": [
+      89.1,
+      40.3
+     ],
+     "box": [
+      81.2,
+      36.1,
+      96.9,
+      44.4
+     ],
+     "busy": 0.029
+    },
+    {
+     "at": [
+      15.6,
+      37.5
+     ],
+     "box": [
+      7.8,
+      33.3,
+      23.4,
+      41.7
+     ],
+     "busy": 0.029
+    }
+   ],
+   "mark": [
+    {
+     "at": [
+      72.7,
+      51.4
+     ],
+     "box": [
+      68.8,
+      47.2,
+      76.6,
+      55.6
+     ],
+     "busy": 0.027
+    },
+    {
+     "at": [
+      64.8,
+      43.1
+     ],
+     "box": [
+      60.9,
+      38.9,
+      68.8,
+      47.2
+     ],
+     "busy": 0.027
+    },
+    {
+     "at": [
+      72.7,
+      18.1
+     ],
+     "box": [
+      68.8,
+      13.9,
+      76.6,
+      22.2
+     ],
+     "busy": 0.027
+    },
+    {
+     "at": [
+      39.8,
+      40.3
+     ],
+     "box": [
+      35.9,
+      36.1,
+      43.8,
+      44.4
+     ],
+     "busy": 0.028
+    }
+   ]
+  },
+  "at": {
+   "Train": [
+    46,
+    61
+   ],
+   "Ghadi": [
+    10.8,
+    57.4
+   ],
+   "Speedometer": [
+    63.4,
+    58.6
+   ],
+   "Velocity ka teer": [
+    46,
+    48
+   ],
+   "teer hare velocity teer": [
+    56,
+    48
+   ],
+   "Naap ki lakeer": [
+    46,
+    73
+   ],
+   "dono": [
+    24,
+    74
+   ]
+  },
+  "type": "photo",
+  "areas": {
+   "Ghadi": {
+    "poly": [
+     [
+      12.2,
+      58.3
+     ],
+     [
+      12.0,
+      58.6
+     ],
+     [
+      12.0,
+      58.9
+     ],
+     [
+      11.9,
+      59.2
+     ],
+     [
+      11.7,
+      59.4
+     ],
+     [
+      11.4,
+      59.7
+     ],
+     [
+      11.2,
+      60.0
+     ],
+     [
+      11.1,
+      60.0
+     ],
+     [
+      10.8,
+      60.0
+     ],
+     [
+      10.6,
+      60.0
+     ],
+     [
+      10.3,
+      60.0
+     ],
+     [
+      10.2,
+      59.7
+     ],
+     [
+      10.0,
+      59.4
+     ],
+     [
+      9.8,
+      59.2
+     ],
+     [
+      9.7,
+      58.9
+     ],
+     [
+      9.5,
+      58.6
+     ],
+     [
+      9.5,
+      58.3
+     ],
+     [
+      9.5,
+      57.8
+     ],
+     [
+      9.4,
+      57.5
+     ],
+     [
+      9.5,
+      56.9
+     ],
+     [
+      9.5,
+      56.7
+     ],
+     [
+      9.7,
+      56.4
+     ],
+     [
+      9.7,
+      55.8
+     ],
+     [
+      9.8,
+      55.6
+     ],
+     [
+      10.0,
+      55.3
+     ],
+     [
+      10.3,
+      55.3
+     ],
+     [
+      10.5,
+      55.0
+     ],
+     [
+      10.6,
+      55.0
+     ],
+     [
+      10.9,
+      54.7
+     ],
+     [
+      11.1,
+      55.0
+     ],
+     [
+      11.4,
+      55.0
+     ],
+     [
+      11.6,
+      55.3
+     ],
+     [
+      11.7,
+      55.3
+     ],
+     [
+      11.9,
+      55.6
+     ],
+     [
+      12.0,
+      55.8
+     ],
+     [
+      12.2,
+      56.4
+     ],
+     [
+      12.2,
+      56.7
+     ],
+     [
+      12.2,
+      56.9
+     ],
+     [
+      12.2,
+      57.5
+     ],
+     [
+      12.2,
+      57.8
+     ]
+    ],
+    "box": [
+     9.4,
+     54.7,
+     12.2,
+     60.0
+    ],
+    "share": 0.1,
+    "by": "sam"
+   },
+   "Velocity ka teer": {
+    "poly": [
+     [
+      99.8,
+      16.1
+     ],
+     [
+      88.1,
+      12.5
+     ],
+     [
+      74.5,
+      17.5
+     ],
+     [
+      41.1,
+      19.2
+     ],
+     [
+      24.7,
+      15.8
+     ],
+     [
+      13.4,
+      18.1
+     ],
+     [
+      0.8,
+      13.6
+     ],
+     [
+      0.0,
+      61.7
+     ],
+     [
+      2.5,
+      61.7
+     ],
+     [
+      1.4,
+      52.8
+     ],
+     [
+      3.3,
+      49.2
+     ],
+     [
+      13.9,
+      48.6
+     ],
+     [
+      18.8,
+      54.2
+     ],
+     [
+      14.8,
+      56.1
+     ],
+     [
+      14.4,
+      61.7
+     ],
+     [
+      16.1,
+      58.3
+     ],
+     [
+      17.2,
+      61.7
+     ],
+     [
+      18.1,
+      58.6
+     ],
+     [
+      25.3,
+      61.7
+     ],
+     [
+      27.5,
+      55.8
+     ],
+     [
+      53.9,
+      56.7
+     ],
+     [
+      57.0,
+      52.2
+     ],
+     [
+      64.5,
+      55.8
+     ],
+     [
+      66.2,
+      61.4
+     ],
+     [
+      83.8,
+      61.4
+     ],
+     [
+      84.5,
+      58.3
+     ],
+     [
+      85.9,
+      61.4
+     ],
+     [
+      85.5,
+      56.1
+     ],
+     [
+      81.1,
+      54.2
+     ],
+     [
+      86.1,
+      48.6
+     ],
+     [
+      97.2,
+      49.2
+     ],
+     [
+      98.9,
+      53.1
+     ],
+     [
+      97.7,
+      61.1
+     ],
+     [
+      99.8,
+      61.4
+     ]
+    ],
+    "box": [
+     0.0,
+     12.5,
+     99.8,
+     61.7
+    ],
+    "share": 39.1,
+    "by": "grow"
+   },
+   "teer hare velocity teer": {
+    "poly": [
+     [
+      99.8,
+      17.2
+     ],
+     [
+      90.8,
+      14.4
+     ],
+     [
+      82.7,
+      18.3
+     ],
+     [
+      42.8,
+      21.9
+     ],
+     [
+      0.0,
+      18.9
+     ],
+     [
+      0.0,
+      61.7
+     ],
+     [
+      2.5,
+      61.7
+     ],
+     [
+      1.4,
+      52.8
+     ],
+     [
+      3.6,
+      48.9
+     ],
+     [
+      14.2,
+      48.9
+     ],
+     [
+      18.3,
+      53.6
+     ],
+     [
+      14.2,
+      57.2
+     ],
+     [
+      14.2,
+      61.7
+     ],
+     [
+      16.1,
+      58.3
+     ],
+     [
+      17.0,
+      61.7
+     ],
+     [
+      18.1,
+      58.6
+     ],
+     [
+      18.9,
+      61.4
+     ],
+     [
+      25.6,
+      61.4
+     ],
+     [
+      26.9,
+      56.1
+     ],
+     [
+      53.9,
+      56.7
+     ],
+     [
+      57.0,
+      52.2
+     ],
+     [
+      64.7,
+      56.1
+     ],
+     [
+      66.2,
+      61.4
+     ],
+     [
+      83.8,
+      61.4
+     ],
+     [
+      84.5,
+      58.3
+     ],
+     [
+      85.9,
+      61.4
+     ],
+     [
+      86.1,
+      56.9
+     ],
+     [
+      81.2,
+      54.2
+     ],
+     [
+      86.1,
+      48.6
+     ],
+     [
+      97.2,
+      49.2
+     ],
+     [
+      98.9,
+      53.1
+     ],
+     [
+      97.7,
+      61.4
+     ],
+     [
+      99.8,
+      61.4
+     ]
+    ],
+    "box": [
+     0.0,
+     14.4,
+     99.8,
+     61.7
+    ],
+    "share": 36.9,
+    "by": "grow"
+   },
+   "Naap ki lakeer": {
+    "poly": [
+     [
+      0.0,
+      69.2
+     ],
+     [
+      0.0,
+      96.9
+     ],
+     [
+      1.9,
+      99.7
+     ],
+     [
+      7.3,
+      99.7
+     ],
+     [
+      13.1,
+      94.4
+     ],
+     [
+      14.1,
+      96.7
+     ],
+     [
+      28.0,
+      95.0
+     ],
+     [
+      28.6,
+      98.9
+     ],
+     [
+      29.5,
+      95.3
+     ],
+     [
+      33.9,
+      97.5
+     ],
+     [
+      38.1,
+      93.6
+     ],
+     [
+      41.4,
+      97.2
+     ],
+     [
+      43.8,
+      92.5
+     ],
+     [
+      43.3,
+      96.4
+     ],
+     [
+      45.8,
+      95.8
+     ],
+     [
+      45.8,
+      99.7
+     ],
+     [
+      62.8,
+      99.7
+     ],
+     [
+      63.6,
+      95.3
+     ],
+     [
+      65.0,
+      99.7
+     ],
+     [
+      76.4,
+      99.7
+     ],
+     [
+      77.7,
+      95.6
+     ],
+     [
+      80.2,
+      99.7
+     ],
+     [
+      82.2,
+      91.4
+     ],
+     [
+      86.2,
+      96.1
+     ],
+     [
+      88.3,
+      90.3
+     ],
+     [
+      97.8,
+      92.8
+     ],
+     [
+      99.8,
+      90.0
+     ],
+     [
+      99.8,
+      82.8
+     ],
+     [
+      97.2,
+      79.2
+     ],
+     [
+      99.8,
+      77.5
+     ],
+     [
+      99.1,
+      69.2
+     ]
+    ],
+    "box": [
+     0.0,
+     69.2,
+     99.8,
+     99.7
+    ],
+    "share": 24.3,
+    "by": "grow"
+   },
+   "dono": {
+    "poly": [
+     [
+      99.8,
+      68.9
+     ],
+     [
+      99.8,
+      99.7
+     ],
+     [
+      0.0,
+      99.7
+     ],
+     [
+      0.0,
+      69.2
+     ]
+    ],
+    "box": [
+     0.0,
+     68.9,
+     99.8,
+     99.7
+    ],
+    "share": 30.5,
+    "by": "sam"
+   }
+  },
+  "areas_v": 5
+ },
+ "source": {
+  "faces": "aankh",
+  "clear": "aankh",
+  "at": "ai-place",
+  "type": "ai-place",
+  "areas": "aankh"
+ },
+ "used_in": [],
+ "verdicts": [],
+ "file": "pictures/dostation.jpg"
+}

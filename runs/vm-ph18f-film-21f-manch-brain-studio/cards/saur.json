@@ -1,0 +1,743 @@
+{
+ "schema": "bie.picture-card/1",
+ "id": "935442ab6eda31bcd096d30bdde1b86c762f371c",
+ "picture": "saur",
+ "world": "Saur mandal",
+ "size": [
+  1672,
+  941
+ ],
+ "prompt": "16:9 photoreal space visualisation, like a planetarium view of the Sun and the Earth's yearly path, seen from slightly above the plane of the path. Deep black space with faint small stars; one slightly brighter distant star at x 92 y 8. The Sun at x 50 y 41: a glowing golden-orange ball about 12 % of the picture wide, its glow soft and close around it (no long rays, no lens flare across the picture). Around it the Earth's path: one thin, faint, clean white ellipse centred on the Sun, from x 12 to x 88 and from y 18 to y 64 (its near side at the bottom, y 64; its far side at the top, y 18), one continuous line, nothing on it but the Earth. The Earth sits on the near part of the path at x 31 y 61: a small blue-green globe about 5 % of the picture wide, blue oceans, green-brown land, white clouds, the Indian subcontinent on its face, North Pole at the top, softly lit all round so its whole disc is clear. Where the names will sit, in percent of the picture: Sun at x 50 y 41; Earth at x 31 y 61; Bindu at the Earth's own spot, x 31 y 61 (the Earth will shrink to a point there); Kisaan at India on the Earth's face, x 31.5 y 60; Naap ki lakeer across the Earth's disc from x 28.5 to x 33.5 at y 61, with open dark space just above the Earth (x 24 to 38, y 50 to 56) for its number; Earth ka raasta on the path's right side at x 88 y 41; Earth ka raasta par aage (Sun ke chaaron taraf) on the near side of the path right of the Earth at x 60 y 63; lagbhag 30 km har second in open dark space below the path at x 50 y 75; lagbhag 74 hazaar guna in open dark space at the top left, x 17 y 10. Keep those spaces empty. The bottom 15 % of the picture is plain dark space. No other planets, no moon, no text, no letters, no numbers, no labels, no arrows, no logos anywhere.",
+ "naksha": {
+  "people": [],
+  "clear": {
+   "big": [
+    {
+     "at": [
+      67.2,
+      11.1
+     ],
+     "box": [
+      50.0,
+      5.6,
+      84.4,
+      16.7
+     ],
+     "busy": 0.033
+    },
+    {
+     "at": [
+      26.6,
+      11.1
+     ],
+     "box": [
+      9.4,
+      5.6,
+      43.8,
+      16.7
+     ],
+     "busy": 0.043
+    },
+    {
+     "at": [
+      82.8,
+      75.0
+     ],
+     "box": [
+      65.6,
+      69.4,
+      100.0,
+      80.6
+     ],
+     "busy": 0.18
+    },
+    {
+     "at": [
+      82.8,
+      52.8
+     ],
+     "box": [
+      65.6,
+      47.2,
+      100.0,
+      58.3
+     ],
+     "busy": 0.395
+    }
+   ],
+   "label": [
+    {
+     "at": [
+      64.1,
+      6.9
+     ],
+     "box": [
+      56.2,
+      2.8,
+      71.9,
+      11.1
+     ],
+     "busy": 0.02
+    },
+    {
+     "at": [
+      37.5,
+      9.7
+     ],
+     "box": [
+      29.7,
+      5.6,
+      45.3,
+      13.9
+     ],
+     "busy": 0.021
+    },
+    {
+     "at": [
+      7.8,
+      9.7
+     ],
+     "box": [
+      0.0,
+      5.6,
+      15.6,
+      13.9
+     ],
+     "busy": 0.022
+    },
+    {
+     "at": [
+      7.8,
+      68.1
+     ],
+     "box": [
+      0.0,
+      63.9,
+      15.6,
+      72.2
+     ],
+     "busy": 0.023
+    }
+   ],
+   "mark": [
+    {
+     "at": [
+      74.2,
+      15.3
+     ],
+     "box": [
+      70.3,
+      11.1,
+      78.1,
+      19.4
+     ],
+     "busy": 0.008
+    },
+    {
+     "at": [
+      10.2,
+      6.9
+     ],
+     "box": [
+      6.2,
+      2.8,
+      14.1,
+      11.1
+     ],
+     "busy": 0.012
+    },
+    {
+     "at": [
+      85.2,
+      73.6
+     ],
+     "box": [
+      81.2,
+      69.4,
+      89.1,
+      77.8
+     ],
+     "busy": 0.012
+    },
+    {
+     "at": [
+      19.5,
+      20.8
+     ],
+     "box": [
+      15.6,
+      16.7,
+      23.4,
+      25.0
+     ],
+     "busy": 0.012
+    }
+   ]
+  },
+  "at": {
+   "Sun": [
+    49.5,
+    46
+   ],
+   "Earth": [
+    29.3,
+    68
+   ],
+   "Bindu": [
+    29.3,
+    68
+   ],
+   "Kisaan": [
+    31,
+    66
+   ],
+   "Naap ki lakeer": [
+    [
+     26.7,
+     68
+    ],
+    [
+     32,
+     68
+    ]
+   ],
+   "Earth ka raasta": [
+    [
+     89.2,
+     46.5
+    ],
+    [
+     83.9,
+     34.0
+    ],
+    [
+     69.4,
+     24.9
+    ],
+    [
+     49.5,
+     21.5
+    ],
+    [
+     29.7,
+     24.9
+    ],
+    [
+     15.1,
+     34.0
+    ],
+    [
+     9.8,
+     46.5
+    ],
+    [
+     15.1,
+     59.0
+    ],
+    [
+     29.7,
+     68.1
+    ],
+    [
+     49.5,
+     71.5
+    ],
+    [
+     69.4,
+     68.1
+    ],
+    [
+     83.9,
+     59.0
+    ],
+    [
+     89.2,
+     46.5
+    ]
+   ],
+   "Earth ka raasta par aage (Sun ke chaaron taraf)": [
+    [
+     34.5,
+     69.6
+    ],
+    [
+     39.5,
+     70.7
+    ],
+    [
+     44.5,
+     71.3
+    ],
+    [
+     49.5,
+     71.5
+    ],
+    [
+     54.5,
+     71.3
+    ],
+    [
+     59.5,
+     70.7
+    ]
+   ],
+   "lagbhag 30 km har second": [
+    50,
+    78
+   ],
+   "lagbhag 74 hazaar guna": [
+    18,
+    10
+   ]
+  },
+  "parts": [
+   {
+    "id": "earth",
+    "name": "Earth",
+    "seen": "front",
+    "looks": "small blue-green Earth globe on its path",
+    "box": [
+     26.3,
+     62.5,
+     32.3,
+     73.5
+    ],
+    "inside": [
+     [
+      29.3,
+      68
+     ],
+     [
+      28.2,
+      66
+     ],
+     [
+      30.4,
+      70
+     ]
+    ],
+    "outside": [
+     [
+      23.2,
+      65.7
+     ],
+     [
+      36,
+      70.2
+     ],
+     [
+      29.3,
+      58
+     ],
+     [
+      29.3,
+      78
+     ]
+    ]
+   },
+   {
+    "id": "sun",
+    "name": "Sun",
+    "seen": "front",
+    "looks": "glowing golden-orange Sun",
+    "box": [
+     42.5,
+     33.5,
+     56.5,
+     59
+    ],
+    "inside": [
+     [
+      49.5,
+      46
+     ],
+     [
+      46,
+      40
+     ],
+     [
+      53,
+      52
+     ]
+    ],
+    "outside": [
+     [
+      49.5,
+      28
+     ],
+     [
+      62,
+      46
+     ],
+     [
+      37,
+      46
+     ],
+     [
+      49.5,
+      64
+     ]
+    ]
+   }
+  ],
+  "type": "cutaway",
+  "areas": {
+   "Sun": {
+    "poly": [
+     [
+      51.7,
+      57.5
+     ],
+     [
+      50.6,
+      57.8
+     ],
+     [
+      49.7,
+      58.1
+     ],
+     [
+      48.6,
+      57.8
+     ],
+     [
+      47.5,
+      57.2
+     ],
+     [
+      46.6,
+      56.7
+     ],
+     [
+      45.8,
+      55.6
+     ],
+     [
+      45.0,
+      54.4
+     ],
+     [
+      44.2,
+      52.8
+     ],
+     [
+      43.8,
+      51.4
+     ],
+     [
+      43.4,
+      49.7
+     ],
+     [
+      43.1,
+      47.8
+     ],
+     [
+      43.1,
+      45.8
+     ],
+     [
+      43.3,
+      44.2
+     ],
+     [
+      43.4,
+      42.2
+     ],
+     [
+      43.9,
+      40.6
+     ],
+     [
+      44.5,
+      39.2
+     ],
+     [
+      45.2,
+      37.8
+     ],
+     [
+      45.9,
+      36.4
+     ],
+     [
+      46.9,
+      35.6
+     ],
+     [
+      47.8,
+      35.0
+     ],
+     [
+      48.9,
+      34.4
+     ],
+     [
+      49.8,
+      34.4
+     ],
+     [
+      50.9,
+      34.4
+     ],
+     [
+      52.0,
+      35.0
+     ],
+     [
+      53.0,
+      35.8
+     ],
+     [
+      53.8,
+      36.7
+     ],
+     [
+      54.5,
+      38.1
+     ],
+     [
+      55.3,
+      39.4
+     ],
+     [
+      55.8,
+      41.1
+     ],
+     [
+      56.1,
+      42.8
+     ],
+     [
+      56.4,
+      44.4
+     ],
+     [
+      56.4,
+      46.4
+     ],
+     [
+      56.2,
+      48.3
+     ],
+     [
+      56.1,
+      50.0
+     ],
+     [
+      55.6,
+      51.7
+     ],
+     [
+      55.0,
+      53.3
+     ],
+     [
+      54.4,
+      54.7
+     ],
+     [
+      53.6,
+      55.8
+     ],
+     [
+      52.7,
+      56.7
+     ]
+    ],
+    "box": [
+     43.1,
+     34.4,
+     56.4,
+     58.1
+    ],
+    "share": 2.5,
+    "by": "sam"
+   },
+   "Kisaan": {
+    "poly": [
+     [
+      27.5,
+      71.1
+     ],
+     [
+      27.3,
+      70.6
+     ],
+     [
+      27.0,
+      70.0
+     ],
+     [
+      26.9,
+      69.4
+     ],
+     [
+      26.7,
+      68.6
+     ],
+     [
+      26.7,
+      67.8
+     ],
+     [
+      26.7,
+      67.2
+     ],
+     [
+      26.9,
+      66.4
+     ],
+     [
+      27.0,
+      65.8
+     ],
+     [
+      27.2,
+      65.0
+     ],
+     [
+      27.5,
+      64.4
+     ],
+     [
+      27.8,
+      64.2
+     ],
+     [
+      28.1,
+      63.6
+     ],
+     [
+      28.4,
+      63.3
+     ],
+     [
+      28.9,
+      63.1
+     ],
+     [
+      29.2,
+      63.1
+     ],
+     [
+      29.7,
+      63.1
+     ],
+     [
+      30.2,
+      63.3
+     ],
+     [
+      30.5,
+      63.6
+     ],
+     [
+      30.9,
+      63.9
+     ],
+     [
+      31.2,
+      64.4
+     ],
+     [
+      31.4,
+      65.0
+     ],
+     [
+      31.7,
+      65.6
+     ],
+     [
+      31.9,
+      66.4
+     ],
+     [
+      32.0,
+      66.9
+     ],
+     [
+      32.0,
+      67.8
+     ],
+     [
+      32.0,
+      68.6
+     ],
+     [
+      31.9,
+      69.2
+     ],
+     [
+      31.7,
+      70.0
+     ],
+     [
+      31.6,
+      70.6
+     ],
+     [
+      31.2,
+      71.1
+     ],
+     [
+      30.9,
+      71.7
+     ],
+     [
+      30.6,
+      71.9
+     ],
+     [
+      30.3,
+      72.2
+     ],
+     [
+      29.8,
+      72.5
+     ],
+     [
+      29.5,
+      72.5
+     ],
+     [
+      29.1,
+      72.5
+     ],
+     [
+      28.6,
+      72.5
+     ],
+     [
+      28.3,
+      72.2
+     ],
+     [
+      27.8,
+      71.7
+     ]
+    ],
+    "box": [
+     26.7,
+     63.1,
+     32.0,
+     72.5
+    ],
+    "share": 0.4,
+    "by": "sam"
+   }
+  },
+  "areas_v": 5
+ },
+ "source": {
+  "faces": "aankh",
+  "clear": "aankh",
+  "at": "ai-place",
+  "parts": "ai-place",
+  "type": "ai-place",
+  "areas": "aankh"
+ },
+ "used_in": [],
+ "verdicts": [],
+ "file": "pictures/saur.jpg"
+}

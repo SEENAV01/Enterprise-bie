@@ -1,0 +1,69 @@
+{
+ "gaps": [
+  "line 5: naapna, but the map gives no two levels to measure between",
+  "line 7: ghoomna, but no cut part of ['Earth', 'Axis ki line', 'Bindu'] in the map",
+  "line 8: ghoomna, but no cut part of ['Earth', 'Bindu'] in the map",
+  "line 9: ghoomna, but no cut part of ['Earth', 'Sun'] in the map",
+  "line 39: naapna, but the map gives no two levels to measure between",
+  "line 40: ghoomna, but no cut part of ['Speedometer'] in the map",
+  "line 41: judna, but its badlaav names nothing made ('speed ka number aur disha ka hara teer jud kar velocity bani')"
+ ],
+ "shots": 24,
+ "lines": 42,
+ "jagah": [
+  "L11: the name 'ek sawaal mein bindu' keeps off the picture's parts ([29.3, 68.0] -> [32.3, 68.0])",
+  "L28: the name 'Chapter 3: Motion in a Plane' points inside Chapter 3",
+  "L37: the name 'Bindu' points inside Bindu"
+ ],
+ "manch": [
+  "S17"
+ ],
+ "raftaar": {
+  "drishya_second": 11.1,
+  "sabse_lamba": 33.2
+ },
+ "missing_voices": 0,
+ "checks": {
+  "problems": [
+   "there are 24 shots; this long film needs 5 to 23",
+   "S6 sentence 1: labels 'ek sawaal mein bindu' and 'doosre mein nahi' are 4% apart, on top of each other; keep two labels (pins, and the end of a labelled move) at least 8% apart",
+   "S7 sentence 1: part 'Taraaju' spins here but the line does not name it (dikhaya = bola)",
+   "S13 sentence 1: part 'Position ka dabba' pushs here but the line does not name it (dikhaya = bola)",
+   "S15 sentence 1: part 'Position ka dabba' pushs here but the line does not name it (dikhaya = bola)",
+   "S16 sentence 1: part 'Bindu' gos here but the line does not name it (dikhaya = bola)",
+   "S7 sentence 1: the line only names taraaju and does not say it acts; light it (glow) instead of spin (rule E2)",
+   "S5 sentence 1: the chhaya asks this line to show a thing that turns (kriya ghoomna), but nothing on the screen moves or changes; show it (a move, a part's act, an effect, a step)",
+   "S23 sentence 1: the chhaya asks this line to show a thing that turns (kriya ghoomna), but nothing on the screen moves or changes; show it (a move, a part's act, an effect, a step)",
+   "S8 sentence 2: the line asks a question; in voice end the question with ? and start its answer as a new sentence (the voice pauses there)",
+   "S1 sentence 1: the line says something turns ('ghoomne'); show it turning: the turning part of the picture turns (acts: turn or spin), or a spin effect on a diagram",
+   "S5 sentence 1: the line says something turns ('rotate'); show it turning: the turning part of the picture turns (acts: turn or spin), or a spin effect on a diagram",
+   "S5 sentence 2: the line says something turns ('Rotate'); show it turning: the turning part of the picture turns (acts: turn or spin), or a spin effect on a diagram"
+  ],
+  "pictures": [
+   "shot S17: no picture in pictures.json",
+   "states S5: one picture for each of its 0 visual.steps",
+   "states S18: one picture for each of its 0 visual.steps"
+  ]
+ },
+ "fixes": [
+  "line 11 dekhna: 'split: baayein raaste par Earth bindu jaisi, ✓ \"revolution\"; daayein paas se ghoomti badi Earth, ✕ \"rotation\"' -> 'raaste par chalti Earth simat kar bindu jaisi ho, us par ✓ \"ek sawaal mein bindu\"; phir Earth apni axis par ghoome aur us par ✕ \"doosre mein nahi\"'",
+  "line 15 dekhna: 'board ke bagal mein hara velocity aur narangi acceleration dabba; time table mein unka koi khaana nahi; jagah aur samay ke khaanon se un dabbon tak teer' -> 'board ke bagal mein hara Velocity ka dabba aur narangi Acceleration ka dabba, khaali; Time table mein unka koi khaana nahi; Time table se Velocity ka dabba tak teer, aur Velocity ka dabba se Acceleration ka dabba tak'",
+  "line 25 raasta: 'ghere ke bahar → kona' -> 'Force ka teer → kona'",
+  "line 27 raasta: 'Chapter 3 ki sateh ka baayan kona → daayan kona (mud kar)' -> 'Bindu → Chapter 3 ki sateh ka baayan kona → daayan kona (mud kar)'",
+  "line 39 dekhna: 'patri par do jagahon ke beech naap ki lakeer (position ka badlav) aur ghadi (beeta samay); dono se teer hare velocity teer tak' -> 'patri par do jagahon ke beech Naap ki lakeer (position ka badlav) aur station ki Ghadi (beeta samay); Naap ki lakeer se Velocity ka teer tak teer, Ghadi se bhi'",
+  "line 40 dekhna: 'speedometer ki laal sui ghoom kar ek number par ruke, jaise 60; koi ghadi ya beeta samay nahi' -> 'speedometer ki laal sui ghoom kar dial ke ek nishaan par ruke; koi ghadi ya beeta samay nahi'"
+ ],
+ "sawaal": {
+  "asked": 35,
+  "passed": 29,
+  "failed": [
+   "L4: 'itni badi, bindu?' is on the screen — 'itni badi, bindu?' not shown",
+   "L5: '12,700 km' is on the screen — '12,700 km' not shown",
+   "L5: 'diameter' is on the screen — 'diameter' not shown",
+   "L5: '94 crore km' is on the screen — '94 crore km' not shown",
+   "L30: Chapter 4 lights as a whole — Chapter 4 not lit",
+   "L33: 'ruka' is on the screen — 'ruka' not shown"
+  ],
+  "unchecked": 57
+ }
+}

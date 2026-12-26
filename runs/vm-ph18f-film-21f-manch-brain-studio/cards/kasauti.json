@@ -1,0 +1,393 @@
+{
+ "schema": "bie.picture-card/1",
+ "id": "71e7a113e7eca83bf8b32de5e6b19c498acdf33b",
+ "picture": "kasauti",
+ "world": "Kasauti",
+ "size": [
+  1672,
+  941
+ ],
+ "prompt": "16:9 photoreal 3D render, like a museum display, on a plain soft light-grey background, even soft light, everything sharp. In the middle-left a polished brass two-pan balance scale seen exactly from the front, whole and upright: its central pillar at x 40 from y 24 down to a small round base at y 72, its straight beam level at y 30 from x 20 to x 60 with a small pointer at its centre, and two shallow brass pans hanging on thin chains, the left pan centred at x 22 y 58, the right pan centred at x 58 y 58. In the left pan a small blue-green ball (the moving thing); in the right pan a neatly coiled yellow measuring tape (the distance). On the right, standing apart from the scale with clear space between: at x 80 y 30 a bright yellow 3D curved arrow bent into almost a full circle (a sign for turning), about 12 % of the picture wide, standing on its edge facing the viewer; at x 80 y 64 a small round stopwatch with a black frame and a plain white dial with only tick marks and one thin hand, about 9 % of the picture wide. Where the names will sit, in percent of the picture: Taraaju on the balance scale at x 40 y 42; Ghoomne ka teer on the yellow curved arrow at x 80 y 30; Ghadi on the stopwatch at x 80 y 64. Clear empty background across the whole top (y 0 to 16) and between the scale and the two objects on the right. The bottom 15 % of the picture is plain background with nothing on it. No text, no letters, no numbers, no labels, no logos anywhere; the yellow curved arrow is the only arrow-shaped thing.",
+ "naksha": {
+  "people": [],
+  "clear": {
+   "big": [
+    {
+     "at": [
+      40.6,
+      11.1
+     ],
+     "box": [
+      23.4,
+      5.6,
+      57.8,
+      16.7
+     ],
+     "busy": 0.013
+    },
+    {
+     "at": [
+      79.7,
+      11.1
+     ],
+     "box": [
+      62.5,
+      5.6,
+      96.9,
+      16.7
+     ],
+     "busy": 0.017
+    },
+    {
+     "at": [
+      79.7,
+      38.9
+     ],
+     "box": [
+      62.5,
+      33.3,
+      96.9,
+      44.4
+     ],
+     "busy": 0.16
+    },
+    {
+     "at": [
+      78.1,
+      25.0
+     ],
+     "box": [
+      60.9,
+      19.4,
+      95.3,
+      30.6
+     ],
+     "busy": 0.338
+    }
+   ],
+   "label": [
+    {
+     "at": [
+      51.6,
+      15.3
+     ],
+     "box": [
+      43.8,
+      11.1,
+      59.4,
+      19.4
+     ],
+     "busy": 0.009
+    },
+    {
+     "at": [
+      10.9,
+      20.8
+     ],
+     "box": [
+      3.1,
+      16.7,
+      18.8,
+      25.0
+     ],
+     "busy": 0.011
+    },
+    {
+     "at": [
+      31.2,
+      12.5
+     ],
+     "box": [
+      23.4,
+      8.3,
+      39.1,
+      16.7
+     ],
+     "busy": 0.012
+    },
+    {
+     "at": [
+      89.1,
+      9.7
+     ],
+     "box": [
+      81.2,
+      5.6,
+      96.9,
+      13.9
+     ],
+     "busy": 0.012
+    }
+   ],
+   "mark": [
+    {
+     "at": [
+      50.8,
+      15.3
+     ],
+     "box": [
+      46.9,
+      11.1,
+      54.7,
+      19.4
+     ],
+     "busy": 0.006
+    },
+    {
+     "at": [
+      93.0,
+      62.5
+     ],
+     "box": [
+      89.1,
+      58.3,
+      96.9,
+      66.7
+     ],
+     "busy": 0.007
+    },
+    {
+     "at": [
+      7.0,
+      20.8
+     ],
+     "box": [
+      3.1,
+      16.7,
+      10.9,
+      25.0
+     ],
+     "busy": 0.008
+    },
+    {
+     "at": [
+      27.3,
+      18.1
+     ],
+     "box": [
+      23.4,
+      13.9,
+      31.2,
+      22.2
+     ],
+     "busy": 0.01
+    }
+   ]
+  },
+  "at": {
+   "Taraaju": [
+    35.5,
+    55
+   ],
+   "Ghoomne ka teer": [
+    74.2,
+    35
+   ],
+   "Ghadi": [
+    80.3,
+    70
+   ]
+  },
+  "parts": [
+   {
+    "id": "taraaju",
+    "name": "Taraaju",
+    "seen": "front",
+    "looks": "brass two-pan balance scale, a ball in its left pan and a coiled tape in its right pan",
+    "box": [
+     7.5,
+     18.5,
+     64,
+     84
+    ],
+    "inside": [
+     [
+      35.5,
+      55
+     ],
+     [
+      25,
+      30
+     ],
+     [
+      17,
+      66
+     ],
+     [
+      55,
+      66
+     ]
+    ],
+    "outside": [
+     [
+      42,
+      45
+     ],
+     [
+      28,
+      45
+     ],
+     [
+      50,
+      10
+     ],
+     [
+      70,
+      60
+     ]
+    ]
+   }
+  ],
+  "type": "cutaway",
+  "areas": {
+   "Ghoomne ka teer": {
+    "poly": [
+     [
+      79.5,
+      21.7
+     ],
+     [
+      76.6,
+      23.6
+     ],
+     [
+      74.7,
+      26.7
+     ],
+     [
+      73.1,
+      32.8
+     ],
+     [
+      73.1,
+      38.1
+     ],
+     [
+      74.5,
+      43.6
+     ],
+     [
+      76.4,
+      46.7
+     ],
+     [
+      78.9,
+      48.3
+     ],
+     [
+      81.7,
+      48.3
+     ],
+     [
+      84.2,
+      46.7
+     ],
+     [
+      86.1,
+      43.6
+     ],
+     [
+      87.3,
+      37.5
+     ],
+     [
+      86.1,
+      37.2
+     ],
+     [
+      84.8,
+      41.7
+     ],
+     [
+      83.1,
+      44.4
+     ],
+     [
+      80.9,
+      45.8
+     ],
+     [
+      78.9,
+      45.6
+     ],
+     [
+      76.9,
+      43.6
+     ],
+     [
+      75.2,
+      39.7
+     ],
+     [
+      74.7,
+      36.9
+     ],
+     [
+      75.0,
+      31.4
+     ],
+     [
+      77.3,
+      26.1
+     ],
+     [
+      79.7,
+      24.4
+     ],
+     [
+      81.9,
+      24.7
+     ],
+     [
+      83.6,
+      26.1
+     ],
+     [
+      84.1,
+      27.8
+     ],
+     [
+      83.4,
+      29.4
+     ],
+     [
+      87.0,
+      31.1
+     ],
+     [
+      86.9,
+      23.9
+     ],
+     [
+      85.8,
+      25.3
+     ],
+     [
+      83.0,
+      22.2
+     ]
+    ],
+    "box": [
+     73.1,
+     21.7,
+     87.3,
+     48.3
+    ],
+    "share": 1.3,
+    "by": "grow"
+   }
+  },
+  "areas_v": 5
+ },
+ "source": {
+  "faces": "aankh",
+  "clear": "aankh",
+  "at": "ai-place",
+  "parts": "ai-place",
+  "type": "ai-place",
+  "areas": "aankh"
+ },
+ "used_in": [],
+ "verdicts": [],
+ "file": "pictures/kasauti.jpg"
+}
