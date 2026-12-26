@@ -8224,3 +8224,43 @@ verdict on the page "Amino acid ka hissa".
 - **2.1's model written again** (job ph19-saancha-21-sthir, 37.9 minutes): 10 of its 14 scenes name what stands still
   there (stations, the bridge, the farmer), against 4 of 15. It had left out 18 of the held model's 69 facts; a model
   written again now keeps what the held one knew (`gati.milao`: 69 of 69). Lines on the stage: 88, before 93.
+
+## 27 December 2026: the thing cards' first BIE run (2.2b, job ph20-a), and Astra's Surface Lab
+
+### Research register: does a form that can use thing cards halve the first look's problems?
+
+1. **Problem and baseline.** The same as the entry above: 2.2b from its own plan, pictures and maps; 18 problems at the
+   first look without the form (k2a), 25 with the form alone (k2b). The bar, set before the run: 9 or fewer.
+2. **The run.** Job ph20-a on the code of PR #596, Claude plan, Rs 0, 46.4 minutes of work (59.3 with the queue).
+3. **Results.**
+
+   | | no form | form alone | form and cards |
+   | --- | --- | --- | --- |
+   | problems at the first look | 18 | 25 | 11 |
+   | in the measuring world (9 lines) | 5 | 11 | 1 |
+   | in the photo worlds (10 lines) | 6 | 7 | 3 |
+   | on the manch (12 lines, no cards) | 7 | 7 | 7 |
+   | problems at the first build | 5 | 3 | 6 |
+   | lines the review changed | 18 of 19 | 16 of 19 | 9 of 19 |
+   | review, minutes | 28.1 | 12.1 | 9.1 |
+   | writing the form, minutes | – | 12.9 | 23.4 |
+   | tokens, million | 42.7 | 38.6 | 36.3 |
+
+4. **The bar is narrowly not met as a whole; it is met where the cards are.** One run of each, so a difference of two or
+   three problems means little; 5 and 11 against 1 is the finding.
+5. **The measure changed between the runs:** the look now counts a changing card as movement. All seven manch problems and
+   most of the earlier runs' problems are "the screen stays still", so part of the fall is the measure.
+6. **BIE's own maker used the cards well:** five worlds, no form error, a number line laid on a painted scale, numbers tied
+   to each other (a ratio written as 3.84 + 0.02 times the square of the time, which is right).
+7. **What it did not fix, each with its cause in code:** a part's label comes up when the line holds any piece of its name
+   ("soch" in "sochte"); a painted bar contradicts the card that replaced it; code's chalk numbers stand beside the card
+   line's own; a card's change can end after its line; film_check's "nothing new" does not see a card's change; a bar
+   shows "0 s" below four decimals; the manch's lines 2 to 13 are one wide road with a small car and a small graph.
+
+### Astra's Surface Lab (task 1b; independent prototype, not BIE)
+
+- Five things whose surface changes by code from one frozen picture each: a leaf pore, a beaker, a dial, a heart valve, a
+  carrier protein. Checked independently: 135 of 135 checksums, no outside request, no error, HOLD works, the engine names
+  no thing. Outside the moving part no pixel changes, but for the carrier's membrane, which shifts and is squeezed.
+- **Verdict (Navin, 00:51) and choice (his to Claude):** NIYAM PH-8. Its idea, a picture opened by moving its two walls in a
+  shader, is written again in BIE (`khulna`) with BIE's own pictures; Astra's artwork is not used.
