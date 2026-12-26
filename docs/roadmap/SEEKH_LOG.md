@@ -8149,3 +8149,78 @@ verdict on the page "Amino acid ka hissa".
   - Parts that scale to a point, and a needle that turns about its hub (2.1f's needs).
   - The cutter's pantograph stub.
   - Navin's verdict on the manch's look.
+
+## 26 December 2026, evening: the fixed form (karo) measured, 2.2's seven parts, and the thing card
+
+- **A correction.** This log's and STATUS's earlier line "every job after the merge runs on the new main" is wrong. The
+  VM reads its queue once, moves its checkout to `main` only then, and runs that whole batch before it looks again: all
+  of 2.2's parts (jobs ph19a to ph19g) ran on the code before PR #590. Jobs are now queued in small batches.
+
+### Experiment record: does a fixed form for each line halve the first try's faults?
+
+1. **Problem.** BIE's code guessed each line's showing from the chhaya's free words, and the same kinds of fault came back
+   film after film (jobs ph18a to ph19c).
+2. **Hypothesis.** The maker writes each line's showing in twelve fixed words after mapping the pictures (`bie.karo/1`);
+   code checks and does exactly that. Bar set before the runs: the first look's problems halved.
+3. **Method.** Two parts, 2.1d and 2.2b, each remade twice from the same plan, pictures and maps: without the form (k1a,
+   k2a) and with it (k1b, k2b). One run each; the review is an AI's, so its numbers vary from run to run.
+4. **Results.**
+
+   | | 2.1d without | 2.1d with | 2.2b without | 2.2b with |
+   | --- | --- | --- | --- | --- |
+   | problems at the first look | 19 | 21 | 18 | 25 |
+   | problems at the first build | 1 | 1 | 5 | 3 |
+   | of code's marks, kept by the review | 35 % | 37 % | 23 % | 42 % |
+   | drawn lines the review changed | 6 of 7 | 5 of 7 | 18 of 19 | 16 of 19 |
+   | review, minutes | 12.3 | 8.6 | 28.1 | 12.1 |
+   | writing the form, minutes | – | 9.2 | – | 12.9 |
+   | tokens, million | 14.1 | 24.5 | 42.7 | 38.6 |
+
+5. **The bar was not met.** The form alone is not made the default.
+6. **What it did change:** no line moved the wrong thing. What was left was not a wrong instruction but a missing thing: a
+   bar that cannot shrink, a dot that cannot go to a number, arrows standing still in place of motion (22 of 2.2b's 25
+   problems are a still screen).
+7. **A fault of this experiment's own code:** PR #590's hold froze both trains for eight lines of 2.1d; fixed in PR #594.
+8. **Next experiment:** the form with things code can change (below), 2.2b again from its own pictures, same bar.
+
+### Astra's thing cards (independent prototype, not BIE)
+
+- Four things with typed properties and 21 named states in one offline page; a wrong instruction is refused with its
+  reason, a view code cannot make is a HOLD. Checked independently: 43 of 43 checksums, no outside request, no error,
+  11 to 63 ms a change.
+- Its limits: four cards only; the engine asks for a card by its number in about 29 places, so a fifth card needs new
+  code; the time a new card takes was not measured. Its own finding: an image model given the same reference changed a
+  guard cell's width by 9.65 %.
+- **Navin's verdict on its look (23:20):** not for films (NIYAM PH-8); the contract is kept.
+
+### The thing card in BIE (`bie/brain/vastu.py`, `vastu_card/`; level IMPLEMENTED, no BIE run yet)
+
+- **Why.** For 2.2b BIE asked an image model for a flat number line with a green bar, asked an AI step where they stood in
+  it, and could then only fade the bar. The review's words: "The Δt bar cannot shrink".
+- **The demand, counted.** In the chhayas of 2.1 to 2.4, 712 of 1,313 lines (54 %) and 92 of 221 places are measuring
+  worlds (the chhaya's scale "abstract"): graphs 297 lines, boards 186, lists 69, number lines 50, others 110. In Biology
+  12.2 and 12.6, 114 of 449 lines (25 %).
+- **What it is.** A thing is a file of data: typed properties with limits, pieces drawn from small expressions of them,
+  named places, named states, and the views code cannot make (HOLD). A thing can stand on another's values (a dot on a
+  number line, a chord on a graph), and a number can follow another thing's (`jod`: a meter reads the curve it stands
+  beside), so every frame is right and not only the ends. No engine code names a card.
+- **In the film line.** The fixed form's `duniya` gives a world its things and `badlo` changes them on their word. The
+  world's ground is made by code, its map is exact, nothing is asked of the image model, the place step or the eyes.
+  Before anything is built, code checks every line for a thing that leaves the picture, two words on each other, a value
+  outside its limits, and a curve that is no motion of the heading's model.
+- **Measured.** 16 cards. The drawing engine was frozen after 4; the other 12 were added as data with no engine change.
+  Claude's local preview of 2.2b's nine limit lines (hand-written form, no BIE run, no voice): 15 problems at the first
+  look, 2 after the faults it showed were fixed in code. Part of that fall is the look itself: a small thing on its way
+  now counts as movement, where the look had asked for a change over the whole frame.
+- **Prior work.** Declarative and parametric drawing is known (Vega, JSXGraph, Manim, Rive's state machines, spreadsheets'
+  linked cells). This is an application of it to BIE's films, not an invention.
+- **Not proved:** that BIE's own maker picks and sets the cards well. That is the next run.
+
+### Other changes from the same runs
+
+- Two rulers are no scale; a scale's numbers stay when a line ends; no outline round a caption or an abstract name; "dhai
+  hazaar saal pehle" is a date and no span; a said average is a chord on its own line; two marks said on one line take
+  turns.
+- **2.1's model written again** (job ph19-saancha-21-sthir, 37.9 minutes): 10 of its 14 scenes name what stands still
+  there (stations, the bridge, the farmer), against 4 of 15. It had left out 18 of the held model's 69 facts; a model
+  written again now keeps what the held one knew (`gati.milao`: 69 of 69). Lines on the stage: 88, before 93.
