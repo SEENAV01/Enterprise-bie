@@ -542,8 +542,10 @@ class TaughtByPh18d(unittest.TestCase):
         self.assertEqual(plan["sutra"], {"0": "−80 − 100 = ?"})
         fixed = dict(staged, lines=[dict(staged["lines"][0], dekhna='card "Aapke hisaab se: ? km/h"'), staged["lines"][1]])
         again = manch.reread(plan, fixed)
-        self.assertNotIn("0", again.get("sutra") or {})                                  # gave lines 12-13 away
+        self.assertEqual(again["sutra"], {"0": "Aapke hisaab se: ? km/h"})               # the old one gave lines 12-13 away
         self.assertEqual(again["dekha_se"], plan["dekha_se"])                            # the worlds stay
+        plain = dict(staged, lines=[dict(staged["lines"][0], dekhna="dono trainen milti"), staged["lines"][1]])
+        self.assertNotIn("0", manch.reread(plan, plain).get("sutra") or {})             # no rule left to write
 
 class Built(unittest.TestCase):
     def test_the_player_draws_the_stage_and_its_clock_runs(self):
