@@ -2055,6 +2055,8 @@ class LivingWorldAndQuestions(unittest.TestCase):
         data = studio_film.player_data(made, images={}, audio={}, chapter="Photosynthesis", question=QUESTION)
         self.assertEqual([s["path"] for s in data["shots"]], [["Thylakoid membrane"], ["Thylakoid membrane", "CF₀"], None])
         self.assertEqual([s["alive"] for s in data["shots"]], [True, True, False])
+        physics = studio_film.player_data(made, images={}, audio={}, chapter="Motion", question=dict(QUESTION, course="Class 11 Physics"))
+        self.assertEqual([s["alive"] for s in physics["shots"]], [False, False, False])   # a graph does not wave (job ph19c)
         page = (ROOT / "bie" / "brain" / "studio_player.html").read_text(encoding="utf-8")
         for needed in ("function aliveStep(", "function carry(", "function askStep(", "function setPath(",
                        "camTo(s.dive.x,s.dive.y,2,750)", "canvas.alive"):

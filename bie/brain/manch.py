@@ -691,26 +691,34 @@ def plan(question: dict, script: dict, course: str = "") -> dict:
             # line 5's 0 s, and the clock dropped every later moment)
             moments = [[f["lines"][-1], str(f.get("kitna"))] for f in facts
                        if f["lines"] and "kab" in (f.get("nikalo") or {}) and not SUPPOSE.search(str(f.get("kya") or ""))]
-            if not anchor and not moments:
-                # with no moment, a short window a line speaks of ("das second mein 280 metre", t 3600 to 3610) is that
-                # line's own time: it starts the window and the next line ends it (job ph18e's L17-L18, set by hand)
+            try:
+                ends = [(float(a), float(b)) for a, b in (gati.span(model, c) for c in d.get("cheez") or [])]
+            except (TypeError, ValueError, KeyError):
+                ends = []
+            whole = max((b - a for a, b in ends), default=0.0)
+            # the trip's end said as a sum ("Gaadi ko 4 ghante lage", 14400 s) is no moment of an early line: the clock
+            # started at the end of the 4 hours and the car drove on past 200 km (job ph19a, 2.2a line 34)
+            near_end = max((a + 0.98 * (b - a) for a, b in ends), default=None)    # the trip's last 2 %
+            moments = [m for m in moments if near_end is None or float(gati.num(m[1])) < near_end or m[0] == lines[-1]]
+            if not anchor and not moments and whole > 120.0:
+                # with no moment, inside a motion far too long to show (a short one replays whole), what a line says at
+                # a moment is that line's own time: a short window ("das second mein 280 metre", t 3600 to 3610) starts
+                # on its line and ends on the next (job ph18e's L17-L18, set by hand), a value at one time ("highway par
+                # sui 80", t 7000) is its line's moment (job ph19a's lines 36-39, set by hand)
                 for f in facts:
                     ask = f.get("nikalo") or {}
-                    span = ask.get("t") if isinstance(ask.get("t"), list) and len(ask.get("t")) == 2 else None
-                    if not (f["lines"] and span) or SUPPOSE.search(str(f.get("kya") or "")):
-                        continue
-                    try:
-                        t1, t2 = (float(gati.num(x)) for x in span)
-                    except (TypeError, ValueError, ZeroDivisionError):
+                    if not f["lines"] or SUPPOSE.search(str(f.get("kya") or "")):
                         continue
                     i = f["lines"][-1]
-                    try:                           # only inside a motion far too long to show (a short one replays whole)
-                        whole = max(float(b) - float(a) for a, b in (gati.span(model, c) for c in d.get("cheez") or []))
-                    except (TypeError, ValueError, KeyError):
-                        whole = 0.0
-                    if 0 < t2 - t1 <= 60 and whole > max(120.0, 10 * (t2 - t1)) and i + 1 in lines:
-                        moments = [[i, str(t1)], [i + 1, str(t2)]]
-                        break
+                    try:
+                        if isinstance(ask.get("t"), list) and len(ask["t"]) == 2:
+                            t1, t2 = (float(gati.num(x)) for x in ask["t"])
+                            if 0 < t2 - t1 <= 60 and whole > 10 * (t2 - t1) and i + 1 in lines:
+                                moments += [[i, str(t1)], [i + 1, str(t2)]]
+                        elif "t" in ask and {"x", "v", "chaal", "a"} & set(ask):
+                            moments.append([i, str(float(gati.num(ask["t"])))])
+                    except (TypeError, ValueError, ZeroDivisionError):
+                        continue
             scenes.append({"id": f"{name}#{k}", "naam": str(d.get("naam") or f"drishya {k + 1}"), "model": name,
                            "cheez": list(d.get("cheez") or []), "jagah": d["jagah"], "lines": lines, "anchor": anchor,
                            "facts": [f for f in facts if f["lines"]], "moments": moments,
@@ -718,24 +726,65 @@ def plan(question: dict, script: dict, course: str = "") -> dict:
     return {"scenes": scenes, "waiting": waiting} if scenes or waiting else {}
 
 
+SAID_TIMES = re.compile(r"(?i)((?:\d+(?:\.\d+)?\s*(?:aur|or|,|se|-|–|tak)\s*)*\d+(?:\.\d+)?)\s*(?:second|sec\b|s\b)")
+PAL_V = re.compile(r"(?i)pal\s+ki\s+(?:asli\s+)?(?:velocity|tezi|raftaar)|instantaneous|tangent")
+
+
+def said_marks(sentences: list, mover: str, span, have: list) -> list:
+    """The graph's marks a line asks for by the times it says, where the model's facts for them sit on other lines
+    (job ph19b, 2.2b: "Pehli click 3 second par ... doosri 5 second par", "Pehle 3.5 aur 4.5 second par, phir 3.9 aur
+    4.1 second par" drew nothing, because the model put its Table 2.1 facts on point k11): two times a line says are a
+    chord between them, one time is a point, and one time with "pal ki velocity" is the tangent there. Only inside the
+    mover's motion; a mark the facts already give is not drawn twice."""
+    if not mover or not span:
+        return []
+    lo, hi = float(span[0]), float(span[1])
+    out = []
+    seen = {(g.get("line"), g.get("kind"), g.get("t"), g.get("t1"), g.get("t2")) for g in have}
+    def add(g):
+        key = (g["line"], g["kind"], g.get("t"), g.get("t1"), g.get("t2"))
+        if key not in seen:
+            seen.add(key)
+            out.append(g)
+    for k, s in enumerate(sentences):
+        text = str(s.get("roman") or "")
+        # a moment ("3 second par", "4 second wale pal", "4 second ki taraf"), never a stretch of time ("un 2 second ki
+        # average velocity", "10 second mein")
+        groups = [[float(x) for x in re.findall(r"\d+(?:\.\d+)?", m.group(1))] for m in SAID_TIMES.finditer(text)
+                  if re.match(r"\s*(?:par\b|pe\b|wal[eai]\b|ki\s+taraf)", text[m.end():m.end() + 14], re.I)]
+        groups = [[x for x in g if lo <= x <= hi] for g in groups]
+        groups = [g for g in groups if g]
+        pairs = [g[:2] for g in groups if len(g) >= 2]
+        singles = [g[0] for g in groups if len(g) == 1]
+        if not pairs and len(singles) == 2:
+            pairs, singles = [singles], []
+        for a, b in pairs:
+            if a != b:
+                add({"line": k, "kind": "secant", "mover": mover, "t1": min(a, b), "t2": max(a, b)})
+        for t0 in singles:
+            add({"line": k, "kind": "tangent" if PAL_V.search(text) else "point", "mover": mover, "t": t0})
+    return out
+
+
 def forward(first, moments: list) -> list:
     """The clock's anchors, one per line, never going back in time as the lines go on: the scene's own anchor (t_par)
-    stays, a later line keeps its latest moment that is not before the last kept one, an earlier line its earliest that is
-    not after the next (job ph18e: 20 s at line 3 then 0 s at line 5, and the player dropped every later moment)."""
+    stays, a later line keeps its latest moment after the last kept one, an earlier line its earliest before the next (job ph18e: 20 s at line 3 then 0 s at line 5, and the player dropped every later moment)."""
     by_line = {}
     for k, t in moments:
         by_line.setdefault(k, []).append(t)
     kept = [first] if first else []
     last = first[1] if first else None
     for k in sorted(x for x in by_line if not first or x > first[0]):
-        ok = [t for t in by_line[k] if last is None or t >= last]
+        # a later line at the same moment would stop the clock between them (2.1b: a train frozen at 1 hour over five
+        # lines); the clock runs on from the earlier one instead
+        ok = [t for t in by_line[k] if last is None or t > last]
         if ok:
             kept.append((k, max(ok)))
             last = max(ok)
     if first:
         nxt = first[1]
         for k in sorted((x for x in by_line if x < first[0]), reverse=True):
-            ok = [t for t in by_line[k] if t <= nxt]
+            ok = [t for t in by_line[k] if t < nxt]
             if ok:
                 kept.append((k, min(ok)))
                 nxt = min(ok)
@@ -1095,6 +1144,11 @@ def apply(film: dict, the_plan: dict) -> dict:
         if anchors:
             scene_form["anchors"] = [{"line": k, "t": t} for k, t in anchors]
             scene_form["anchor"] = scene_form["anchors"][0]
+        if scene.get("cheez"):
+            try:
+                marks += said_marks(sentences, scene["cheez"][0], gati.span(model, scene["cheez"][0]), marks)
+            except (TypeError, ValueError, KeyError):
+                pass
         scene_form["marks"]["graph"].update(big=big, vt=vt, marks=marks)
         plus = [k for k, s in enumerate(sentences) if PLUS.search(str(s.get("roman") or "")) and
                 re.search(r"(?i)disha|taraf", str(s.get("roman") or ""))]
@@ -1156,9 +1210,12 @@ def apply(film: dict, the_plan: dict) -> dict:
         end_ = float(max(b for a, b in spans)) if spans else 0.0
         # an anchor that only says the scene starts at the motion's start is no anchor for this
         loose = not anchors or (len(anchors) == 1 and anchors[0][0] == 0 and abs(anchors[0][1] - start) < 1e-6)
-        short = loose and length < 0.6 * said                 # a short motion replays whole (below), told or not
+        # a short motion replays whole (below), told or not, anchored or not: 2.2b's car (x = 0.08 t³ for 6 s) was
+        # anchored at 3 s and then stood still at "0 m/s" for ten lines about its velocity at 4 s (job ph19b)
+        short = length < 0.6 * said
         if short:
-            pass
+            scene_form.pop("anchors", None)
+            scene_form.pop("anchor", None)
         elif not loose and upto is not None and upto > start + 1.0 and upto < end_ - 0.5:
             scene_form["hold"] = round(float(upto), 3)         # anchored: the clock stops at the last told moment
         elif loose and upto is not None and upto > start + 1.0 and upto < end_ - 0.5:
@@ -1196,6 +1253,21 @@ def apply(film: dict, the_plan: dict) -> dict:
                   and s["naam"] not in JAGAH_FIXTURES.get(scene["jagah"], {})]
         if marks_:
             scene_form["markers"] = marks_
+        if not short and not scene_form["fixtures"] and scene["jagah"] not in UP and movers and \
+                not any(c.get("mode") == "follow" for c in scene_form.get("cams") or []):
+            # a whole trip short enough for one near look is watched from one place with its origin and its marks in
+            # view (job ph19a, 2.2a: the camera followed the car 30 m wide, so the pole, O and the -20 m arrow's far
+            # end were never seen while the car went 20 → 50 → 30 m)
+            xs = [float(gati.x(model, m["cheez"], a + (b - a) * i / 40)) for m in movers
+                  for a, b in [gati.span(model, m["cheez"])] for i in range(41)]
+            xs += [mk["x"] for mk in marks_] + [0.0]
+            lo2, hi2 = min(xs), max(xs)
+            if 0 < (hi2 - lo2) + longest <= 120:
+                pad = max(4.0, 0.12 * (hi2 - lo2 + longest))
+                scene_form["cams"] = [{"line": 0, "mode": "fixed", "c": round((lo2 + hi2) / 2 + longest / 4, 1),
+                                       "w": round((hi2 - lo2) + longest + 2 * pad, 1)}]
+                scene_form["views"] = [{"line": 0, "text": "Zameen se", "colour": "#2e7d32"}]
+                scene_form["marks"].get("number_line", {}).setdefault("step", 10 if hi2 - lo2 > 30 else 5)
         if scene_form["fixtures"]:
             # a scene round a fixed thing is watched whole from one place: the bridge and its two ends in view while the
             # long train crosses it (a riding or cutting camera lost the bridge in 2.1e's first try)
