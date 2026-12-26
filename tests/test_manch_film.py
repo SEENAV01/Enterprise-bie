@@ -641,6 +641,40 @@ class TaughtByPh18e(unittest.TestCase):
         self.assertEqual(manch._card({"kya": "Das second mein (250/9 x 10 = 277.8 metre)", "kitna": "277.8", "ikai": "m"}),
                          "250/9 x 10 = 277.8 metre")
 
+class TaughtByPh19b(unittest.TestCase):
+    """Job ph19b (2.2b): a short motion replays though anchored, and a line's said moments draw their chords."""
+
+    def test_the_camera_clicks_draw_their_chords_and_the_car_keeps_moving(self):
+        from unittest import mock
+        from bie.brain import manch
+        from bie.brain.saancha import gati
+        model = {"schema": "bie.gati/1", "id": "c", "naam": "c", "heading": ["2.2"], "ikai": {"x": "m", "t": "s"},
+                 "cheezein": {"gaadi": {"naam": "Seedhi sadak par gaadi, x = 0.08 t³", "chhota": "gaadi"}},
+                 "gati": {"gaadi": [{"t": [0, 6], "x": ["0", "0", "0", "2/25"]}]},          # as BIE's 2.2 model writes it
+                 "drishya": [{"naam": "Do click", "cheez": ["gaadi"], "jagah": "sadak", "kahan": ["2.2-k4 lines 1-6"],
+                              "t_par": {"kahan": "2.2-k4 line 2", "t": "3"}}]}
+        self.assertEqual(gati.jaanch(model), [])
+        says = ["Sadak ke kinare ek camera hai, jo chalti gaadi ki do photo kheenchta hai.",
+                "Pehli click 3 second par hoti hai aur doosri 5 second par.",
+                "Toh Δx ÷ Δt un 2 second ki average velocity hai.",
+                "Pehle 3.5 aur 4.5 second par, phir 3.9 aur 4.1 second par.",
+                "Dekho, ek had ke baad gap aur chhota karo, tab bhi number lagbhag nahi badalta.",
+                "Wahi tika hua number 4 second wale pal ki velocity hai, aur aaj ki poori baat ki chaabi yahi hai."]
+        script = {"parts": [{"points": [{"id": "2.2-k4", "says": says}]}]}
+        question = {"heading": {"section": "2.2"}, "course": "Physics", "teacher_lines": [{"roman": x, "point": "2.2-k4"} for x in says]}
+        with mock.patch.object(gati, "sab", lambda: ["c"]), mock.patch.object(gati, "lao", lambda name: model):
+            plan = manch.plan(question, script, "Physics")
+            plan["dekha_se"] = {}
+            film = {"shots": [{"id": "S1", "place": manch.WORLD + "Do click", "visual": {"type": "photo"},
+                               "sentences": [{"roman": x} for x in says]}]}
+            form = manch.apply(film, plan)["shots"][0]["visual"]["manch"]
+        self.assertTrue(form.get("loop"))
+        self.assertNotIn("anchors", form)
+        marks = {(g["line"], g["kind"], g.get("t"), g.get("t1"), g.get("t2")) for g in form["marks"]["graph"]["marks"]}
+        self.assertTrue({(1, "secant", None, 3.0, 5.0), (3, "secant", None, 3.5, 4.5), (3, "secant", None, 3.9, 4.1),
+                         (5, "tangent", 4.0, None, None)} <= marks)
+        self.assertFalse([m for m in marks if m[0] == 2])                      # "un 2 second" is a stretch, no moment
+
 class Built(unittest.TestCase):
     def test_the_player_draws_the_stage_and_its_clock_runs(self):
         try:

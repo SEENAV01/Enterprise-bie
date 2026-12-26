@@ -718,6 +718,46 @@ def plan(question: dict, script: dict, course: str = "") -> dict:
     return {"scenes": scenes, "waiting": waiting} if scenes or waiting else {}
 
 
+SAID_TIMES = re.compile(r"(?i)((?:\d+(?:\.\d+)?\s*(?:aur|or|,|se|-|–|tak)\s*)*\d+(?:\.\d+)?)\s*(?:second|sec\b|s\b)")
+PAL_V = re.compile(r"(?i)pal\s+ki\s+(?:asli\s+)?(?:velocity|tezi|raftaar)|instantaneous|tangent")
+
+
+def said_marks(sentences: list, mover: str, span, have: list) -> list:
+    """The graph's marks a line asks for by the times it says, where the model's facts for them sit on other lines
+    (job ph19b, 2.2b: "Pehli click 3 second par ... doosri 5 second par", "Pehle 3.5 aur 4.5 second par, phir 3.9 aur
+    4.1 second par" drew nothing, because the model put its Table 2.1 facts on point k11): two times a line says are a
+    chord between them, one time is a point, and one time with "pal ki velocity" is the tangent there. Only inside the
+    mover's motion; a mark the facts already give is not drawn twice."""
+    if not mover or not span:
+        return []
+    lo, hi = float(span[0]), float(span[1])
+    out = []
+    seen = {(g.get("line"), g.get("kind"), g.get("t"), g.get("t1"), g.get("t2")) for g in have}
+    def add(g):
+        key = (g["line"], g["kind"], g.get("t"), g.get("t1"), g.get("t2"))
+        if key not in seen:
+            seen.add(key)
+            out.append(g)
+    for k, s in enumerate(sentences):
+        text = str(s.get("roman") or "")
+        # a moment ("3 second par", "4 second wale pal", "4 second ki taraf"), never a stretch of time ("un 2 second ki
+        # average velocity", "10 second mein")
+        groups = [[float(x) for x in re.findall(r"\d+(?:\.\d+)?", m.group(1))] for m in SAID_TIMES.finditer(text)
+                  if re.match(r"\s*(?:par\b|pe\b|wal[eai]\b|ki\s+taraf)", text[m.end():m.end() + 14], re.I)]
+        groups = [[x for x in g if lo <= x <= hi] for g in groups]
+        groups = [g for g in groups if g]
+        pairs = [g[:2] for g in groups if len(g) >= 2]
+        singles = [g[0] for g in groups if len(g) == 1]
+        if not pairs and len(singles) == 2:
+            pairs, singles = [singles], []
+        for a, b in pairs:
+            if a != b:
+                add({"line": k, "kind": "secant", "mover": mover, "t1": min(a, b), "t2": max(a, b)})
+        for t0 in singles:
+            add({"line": k, "kind": "tangent" if PAL_V.search(text) else "point", "mover": mover, "t": t0})
+    return out
+
+
 def forward(first, moments: list) -> list:
     """The clock's anchors, one per line, never going back in time as the lines go on: the scene's own anchor (t_par)
     stays, a later line keeps its latest moment that is not before the last kept one, an earlier line its earliest that is
@@ -1095,6 +1135,11 @@ def apply(film: dict, the_plan: dict) -> dict:
         if anchors:
             scene_form["anchors"] = [{"line": k, "t": t} for k, t in anchors]
             scene_form["anchor"] = scene_form["anchors"][0]
+        if scene.get("cheez"):
+            try:
+                marks += said_marks(sentences, scene["cheez"][0], gati.span(model, scene["cheez"][0]), marks)
+            except (TypeError, ValueError, KeyError):
+                pass
         scene_form["marks"]["graph"].update(big=big, vt=vt, marks=marks)
         plus = [k for k, s in enumerate(sentences) if PLUS.search(str(s.get("roman") or "")) and
                 re.search(r"(?i)disha|taraf", str(s.get("roman") or ""))]
@@ -1156,9 +1201,12 @@ def apply(film: dict, the_plan: dict) -> dict:
         end_ = float(max(b for a, b in spans)) if spans else 0.0
         # an anchor that only says the scene starts at the motion's start is no anchor for this
         loose = not anchors or (len(anchors) == 1 and anchors[0][0] == 0 and abs(anchors[0][1] - start) < 1e-6)
-        short = loose and length < 0.6 * said                 # a short motion replays whole (below), told or not
+        # a short motion replays whole (below), told or not, anchored or not: 2.2b's car (x = 0.08 t³ for 6 s) was
+        # anchored at 3 s and then stood still at "0 m/s" for ten lines about its velocity at 4 s (job ph19b)
+        short = length < 0.6 * said
         if short:
-            pass
+            scene_form.pop("anchors", None)
+            scene_form.pop("anchor", None)
         elif not loose and upto is not None and upto > start + 1.0 and upto < end_ - 0.5:
             scene_form["hold"] = round(float(upto), 3)         # anchored: the clock stops at the last told moment
         elif loose and upto is not None and upto > start + 1.0 and upto < end_ - 0.5:
