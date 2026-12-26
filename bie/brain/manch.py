@@ -31,11 +31,27 @@ PLATES = {
               "Single sleepers are too small to make out. Green wheat fields fill the bottom third in front of the line, "
               "flat fields with a few trees and electric poles beyond it, a wide pale blue sky above. The tracks are "
               "empty: no train, no people, no animals. " + NO_TEXT),
+    # a place where things go up and down: the height is the line of x (2.4's ball from a building, a falling stone)
+    "imarat": ("16:9 wide " + PHOTO + " The side of a plain six-storey concrete building in an Indian town, about 25 metres "
+               "tall, standing in the left third of the picture, its flat roof edge clear against the sky, seen from about 70 "
+               "metres away, level, so the frame shows about 55 metres from the ground to the top: the ground (a plain open "
+               "dusty plot) along the bottom tenth, the building rising from it, and a wide empty pale blue sky above and to "
+               "the right of it for the upper half of the picture. No people, no birds, no vehicles. " + NO_TEXT),
+    "sadak": ("16:9 wide " + PHOTO + " A straight two-lane road crossing flat farmland in North India, seen from the side "
+              "from about 60 metres away across a field, from a slightly raised viewpoint: the frame shows about 80 metres "
+              "of road from left to right. The grey asphalt road runs perfectly straight and level from the left edge to "
+              "the right edge, with a thin white line along its middle, its near edge at about 66 percent of the height "
+              "from the top and its far edge at about 60 percent. Green fields in front of it fill the bottom third, flat "
+              "fields with a few trees and electric poles beyond it, a wide pale blue sky above. The road is empty: no "
+              "vehicle, no people, no animals. " + NO_TEXT),
 }
+
+# how many metres across each plate shows (asked so in its prompt): the player draws a plate larger for a nearer look
+PLATE_SPAN_M = {"rail2": 150.0, "sadak": 80.0, "imarat": 55.0}   # imarat: metres from the ground line up
 
 # the plate each place is drawn on, and the picture of each fixed thing a place has (a bridge is the farmland's track with
 # the bridge's own spans standing from its start to its end)
-JAGAH_PLATE = {"rail2": "rail2", "pul": "rail2"}
+JAGAH_PLATE = {"rail2": "rail2", "pul": "rail2", "sadak": "sadak", "imarat": "imarat"}
 JAGAH_FIXTURES = {"pul": {"pul": "pul-span"}}
 SPAN_M = 50.0                    # the length of the one span a fixture's picture shows (asked so in its prompt)
 
@@ -68,6 +84,26 @@ MOVERS = {
                    "maroon band and a row of windows and two sliding doors, seen exactly from the side, perfectly level, "
                    "the whole car, bogies and wheels in view, no cab at either end. Alone on a plain pure white "
                    "background, no rails, no ground, no shadow, nothing else in the picture. " + NO_TEXT),
+    "car-red": ("Photorealistic side elevation of a small red hatchback car, seen exactly from the side, perfectly level, "
+                "facing right, the whole car and its four wheels' two visible wheels in view. Alone on a plain pure white "
+                "background, no road, no ground, no shadow, nothing else in the picture. " + NO_TEXT),
+    "car-blue": ("Photorealistic side elevation of a blue sedan car, seen exactly from the side, perfectly level, facing "
+                 "right, the whole car and its two visible wheels in view. Alone on a plain pure white background, no road, "
+                 "no ground, no shadow, nothing else in the picture. " + NO_TEXT),
+    "bus-yellow": ("Photorealistic side elevation of an Indian city bus painted yellow with a green band, a row of windows "
+                   "and two doors, seen exactly from the side, perfectly level, facing right, the whole bus and its wheels "
+                   "in view. Alone on a plain pure white background, no road, no ground, no shadow, nothing else in the "
+                   "picture. " + NO_TEXT),
+    "cycle-green": ("Photorealistic side view of a young man in a green shirt riding an ordinary black bicycle, seen exactly "
+                    "from the side, perfectly level, going right, the whole rider and both wheels in view. Alone on a plain "
+                    "pure white background, no road, no ground, no shadow, nothing else in the picture. " + NO_TEXT),
+    "ball-red": ("Photorealistic red cricket ball with its white stitched seam, seen from the side, sharp, alone on a plain "
+                 "pure white background, no shadow, nothing else in the picture. " + NO_TEXT),
+    # nothing white on a thing drawn on white (job manch-walker-a, 26 December 2026: the cut took the white kurta's
+    # shoulder for the ground)
+    "walker": ("Photorealistic side view of a young Indian man in a maroon shirt and dark grey trousers walking, seen exactly from the "
+               "side, perfectly level, going right, mid-stride, the whole figure from head to shoes in view. Alone on a plain "
+               "pure white background, no ground, no shadow, nothing else in the picture. " + NO_TEXT),
     "engine-blue": ("Photorealistic side elevation of a modern Indian electric locomotive painted blue with a white band, "
                     "seen exactly from the side, perfectly level, facing right with its driver's cab at the right end, the "
                     "whole body, bogies and wheels in view, a pantograph folded on the roof. Alone on a plain pure white "
@@ -154,7 +190,7 @@ def cut(image, box=None, tol: float = 28.0, feather: float = 1.2, strict: float 
 # real lengths in metres of the movers' pictures, so a train is put together to scale (an Indian coach about 23 m, an
 # electric locomotive about 20 m, a suburban car about 21 m)
 LENGTH_M = {"engine-red": 20.0, "coach-red": 23.0, "cab-yellow": 21.0, "car-yellow": 21.0, "engine-blue": 20.0,
-            "coach-blue": 23.0}
+            "coach-blue": 23.0, "car-red": 3.8, "car-blue": 4.6, "bus-yellow": 12.0, "cycle-green": 1.8, "walker": 0.6, "ball-red": 0.072}
 
 
 def to_length(sprite, metres: float, px_per_m: float):
@@ -219,6 +255,51 @@ def tracks(plate) -> list:
         if low - found[-1] < 0.03:
             out.append((found.pop(), low))
     return out
+
+
+def roof_row(plate, ground: float = 0.9) -> float:
+    """Where an upright place's building ends at the top, as a fraction of the plate's height: the first row from the top
+    where the left half differs from the sky (the top-right corner's colour) across a tenth of the width or more. The
+    building of job manch-imarat-a's plate ends at 0.13: the frame shows 29 m, not the 55 m asked."""
+    import numpy as np
+    from PIL import Image
+    im = (Image.open(plate) if not hasattr(plate, "convert") else plate).convert("RGB")
+    a = np.asarray(im).astype(np.float32)
+    h, w, _ = a.shape
+    sky = np.median(a[: max(2, h // 20), int(w * 0.85):].reshape(-1, 3), axis=0)
+    for y in range(int(0.02 * h), int(ground * h)):
+        row = a[y, : w // 2]
+        if (np.sqrt(((row - sky) ** 2).sum(axis=1)) > 40).mean() > 0.2:
+            return round(y / h, 4)
+    return round(ground * 0.2, 4)
+
+
+def road_lanes(plate, lanes: int = 2) -> dict:
+    """A road plate's lanes as wheel lines: the road is the widest band of rows that are grey (little colour) and of a
+    middle brightness across the whole width; a near-lane vehicle's wheels stand three quarters down the band, a far
+    lane's a third down."""
+    import numpy as np
+    from PIL import Image
+    im = (Image.open(plate) if not hasattr(plate, "convert") else plate).convert("HSV")
+    a = np.asarray(im).astype(np.float32)
+    sat, val = np.median(a[:, :, 1], axis=1), np.median(a[:, :, 2], axis=1)
+    grey = (sat < 50) & (val > 60) & (val < 200)
+    h = len(grey)
+    best, start = (0, 0), None
+    for y in range(int(0.3 * h), h):
+        if grey[y] and start is None:
+            start = y
+        if (not grey[y] or y == h - 1) and start is not None:
+            if y - start > best[1] - best[0]:
+                best = (start, y)
+            start = None
+    if best[1] - best[0] < 0.02 * h:
+        raise ValueError("no road found on the plate")
+    top, bottom = best[0] / h, best[1] / h
+    lines = {"near": round(top + 0.75 * (bottom - top), 4)}
+    if lanes > 1:
+        lines["far"] = round(top + 0.35 * (bottom - top), 4)
+    return lines
 
 
 def lay_tracks(plate, lanes: int = 2, scale: float = 0.85) -> tuple:
@@ -345,7 +426,19 @@ def stage(scene: dict, pictures: dict, model: dict | None = None) -> dict:
     model = model or gati.lao(scene["gati"])
     movers = scene.get("movers") or []
     lanes = len({m.get("lane", "near") for m in movers}) or 1
-    plate, lines, laid = lay_tracks(Image.open(pictures[scene["plate"]]), lanes)
+    if scene.get("jagah") in UP:                         # an upright place: x is the height above its ground line
+        plate = Image.open(pictures[scene["plate"]]).convert("RGB")
+        lines, laid = {"near": 0.9}, {"up": True}
+        # its building is as tall as the model says (a fixed thing "imarat", else where the first mover starts): the
+        # roof found on the plate, the plate drawn to that scale and the sky carried on above it
+        tall = [float(s["x"][1]) for s in scene.get("sthir") or [] if s.get("naam") == "imarat"] or \
+            [max(float(gati.x(model, m["cheez"], gati.span(model, m["cheez"])[0])), 0.0) for m in movers[:1]]
+        up = {"roof": roof_row(plate), "roof_m": tall[0] if tall and tall[0] > 0 else 25.0}
+    elif scene.get("jagah") == "sadak":                   # a road has lanes, not rails
+        plate = Image.open(pictures[scene["plate"]]).convert("RGB")
+        lines, laid = road_lanes(plate, lanes), {"road": True}
+    else:
+        plate, lines, laid = lay_tracks(Image.open(pictures[scene["plate"]]), lanes)
     out = []
     for n, m in enumerate(movers):
         engine = cut(Image.open(pictures[m["engine"]]))
@@ -353,36 +446,108 @@ def stage(scene: dict, pictures: dict, model: dict | None = None) -> dict:
         if m.get("coach"):
             strip = train(engine, cut(Image.open(pictures[m["coach"]])), length, PX_PER_M,
                           float(m.get("engine_m") or 20), float(m.get("coach_m") or 23))
-        else:                                       # one picture is the whole mover: a car, a ball, a runner
-            strip = to_length(engine, length, PX_PER_M)
-        out.append({"id": m["id"], "img": _uri(strip), "lane": m.get("lane", "near"), "length_m": strip.width / PX_PER_M,
-                    "naam": m.get("naam") or m["id"], "colour": m.get("colour") or COLOURS[n % len(COLOURS)]})
+            metres = strip.width / PX_PER_M
+        else:                                       # one picture is the whole mover: a car, a ball, a runner, kept
+            # at least 256 pixels across (a 4 m car seen 30 m wide is drawn 160 pixels long; a 7 cm ball larger than life)
+            strip, metres = to_length(engine, length, max(PX_PER_M, 256.0 / max(length, 1e-3))), length
+        out.append({"id": m["id"], "img": _uri(strip), "lane": m.get("lane", "near"), "length_m": metres,
+                    "naam": m.get("naam") or m["id"], "colour": m.get("colour") or COLOURS[n % len(COLOURS)],
+                    **({"tags": dict(m["tags"])} if m.get("tags") else {}), **({"turns": True} if m.get("turns") else {}),
+                    **({"faces": "left"} if m.get("faces") == "left" else {}),
+                    **({"anumaan": True} if m.get("anumaan") else {})})
     fixtures = []
     for f in scene.get("fixtures") or []:
         fixtures.append(dict(fixture_strip(Image.open(pictures[f["img"]]), float(f["x"][1]) - float(f["x"][0])),
                              naam=f.get("naam") or "", x0=float(f["x"][0]), x1=float(f["x"][1]), lane=f.get("lane", "near")))
-    width = round(plate.width * 720 / plate.height)
-    return {"plate": _uri(plate.resize((width, 720)), "JPEG"), "tracks": lines,
+    span = PLATE_SPAN_M.get(str(scene.get("plate") or "").replace("plate-", ""))
+    return {"plate": _uri(plate, "JPEG"), "tracks": lines, **({"plate_span": span} if span else {}),
             "layers": scene.get("layers") or default_layers(lines), "far_scale": float(scene.get("far_scale") or 0.85),
             "plate_c": float(scene.get("plate_c") or 0), "movers": out, "fixtures": fixtures,
             "gati": {m["id"]: pieces(model, m["cheez"]) for m in movers}, "from": float(scene.get("from") or 0),
             "cams": list(scene.get("cams") or []), "views": list(scene.get("views") or []),
             "cards": list(scene.get("cards") or []), "marks": dict(scene.get("marks") or {}), "laid": laid,
-            **({"anchor": dict(scene["anchor"])} if scene.get("anchor") else {})}
+            **({"anchor": dict(scene["anchor"])} if scene.get("anchor") else {}),
+            **({"anchors": [dict(a) for a in scene["anchors"]]} if scene.get("anchors") else {}),
+            **({"loop": True} if scene.get("loop") else {}), **({"unit": scene["unit"]} if scene.get("unit") else {}),
+            **({"axis": "y", **up} if scene.get("jagah") in UP else {})}
 
 
 # ---- the film line: which lines go on the manch, and the shots code writes for them -----------------------------------
 # a scene's trains: the first thing (the one the learner rides, near track) red, the next yellow (far track), then blue
 TRAIN_LOOKS = (("engine-red", "coach-red", "#c62828"), ("cab-yellow", "car-yellow", "#b07d00"),
                ("engine-blue", "coach-blue", "#1565c0"))
+# what a thing is, read from its name in the model, and how it is drawn: a train is an engine and coaches put together
+# to its length; a car, a bus or a cycle is one picture at its own real length (the model's lambai when it gives one);
+# each kind goes on the places it belongs to
+KINDS = {
+    "train": {"words": re.compile(r"(?i)\btrain|\brail\b|\bengine\b"), "looks": TRAIN_LOOKS},
+    "bus": {"words": re.compile(r"(?i)\bbus\b"), "looks": (("bus-yellow", None, "#b07d00"),)},
+    "cycle": {"words": re.compile(r"(?i)cycle|saikil|bicycle"), "looks": (("cycle-green", None, "#2e7d32"),)},
+    "car": {"words": re.compile(r"(?i)\bcar\b|\bkaar\b|\bgaadi\b"), "looks": (("car-red", None, "#c62828"),
+                                                                          ("car-blue", None, "#1565c0"))},
+    # a person walking or running (2.2g: home to the shop and back); a person turns round to walk back, a vehicle does not
+    "person": {"words": re.compile(r"(?i)\baadmi\b|\binsaan\b|\bladk[aie]\b|\bvyakti\b|\bperson\b|\brunner\b|"
+                                   r"\bdaudne wal|\bchalne wal|\bpaidal\b"), "looks": (("walker", None, "#6a1b9a"),),
+               "turns": True},
+}
+KINDS["ball"] = {"words": re.compile(r"(?i)\bgend\b|\bball\b|\bpatthar\b|\bstone\b|\bkankar\b"),
+                 "looks": (("ball-red", None, "#c62828"),)}
+JAGAH_KINDS = {"rail2": {"train"}, "pul": {"train"}, "sadak": {"car", "bus", "cycle", "person"}, "imarat": {"ball"}}
+UP = {"imarat"}                      # the places whose line of x runs up: the stage stands it on end
+
+
+def kind_of(naam: str) -> str | None:
+    """The kind of a moving thing from its name ("Aapki train (100 km per ghanta)" → "train"), or None."""
+    for kind, how in KINDS.items():
+        if how["words"].search(str(naam or "")):
+            return kind
+    return None
+
+
+def looks_for(model: dict, cheez: list) -> list:
+    """Each thing's look in a scene: (kind, first picture, second picture or None, colour), the n-th thing of a kind in
+    its n-th look; None for a thing BIE cannot draw yet."""
+    seen: dict = {}
+    out = []
+    for c in cheez:
+        kind = kind_of(((model.get("cheezein") or {}).get(c) or {}).get("naam"))
+        if not kind:
+            out.append(None)
+            continue
+        n = seen.get(kind, 0)
+        seen[kind] = n + 1
+        looks = KINDS[kind]["looks"]
+        out.append((kind,) + tuple(looks[n % len(looks)]))
+    return out
 # words too common in a line to say which mover it looks at ("disha" is in "apni train ki disha" and "usi disha mein")
 COMMON = {"disha", "mein", "train", "ghanta", "wahi", "kilometre", "metre", "second", "lambi", "chalti", "chalta", "wali",
           "wala", "aati", "jaati", "hota", "hoti", "par"}
 WORLD = "Manch: "                    # the chhaya world a scene's lines are moved to, so code's shots follow the scenes
+ON = re.compile(r"(?i)\bchadh|\bchadt|\bchadha|\bchadhe")              # gets on (a bridge)
+OFF = re.compile(r"(?i)\butar|us paar|\bpaar pahunch")                      # gets off, reaches the far end
 TAIL = re.compile(r"(?i)aakhri dibb|pichhl\w* (?:sir|dibb)|peeche ka sira|last coach")
 FRONT = re.compile(r"(?i)\bengine\b|aagl\w* sira|aage ka sira")
-RIDE = re.compile(r"(?i)khidki|andar|train se|apni train|aapki train|seat|dibb|saath chalt\w* camera|camera\W+(?:\w+\W+){0,3}saath")
+# "dibba" alone is not a ride: "aakhri dibba pul se utre" is watched from the ground (2.1e, 26 December 2026)
+RIDE = re.compile(r"(?i)khidki|train ke andar|dibbe? ke andar|andar se|train se|apni train|aapki train|seat|"
+                  r"saath chalt\w* camera|camera\W+(?:\w+\W+){0,3}saath")
 GROUND = re.compile(r"(?i)kisaan|khet|zameen|platform|station|patri ka|do patri|kinare")
+# a line that fixes the plus direction ("apni train ki disha ko plus maano"), one that says minus is the other way ("minus
+# yaani peeche ki taraf", "ulti disha"), and one that says the gap between two movers grows or shrinks ("har ghante woh
+# aapse 20 km aur peeche ho jaati hai"): the number line's + and − arrows, and a measure between the two fronts (2.1d's
+# review, job ph13d: lines 5 and 6 showed neither)
+PLUS = re.compile(r"(?i)\b(?:plus|positive|dhanaatmak|dhanatmak)\b")
+MINUS = re.compile(r"(?i)\bminus\b.{0,30}\bpeeche\b|\bminus\s+(?:yaani|matlab|ka matlab)\b|\bulti disha|\bdisha ulti")
+GAP = re.compile(r"(?i)peeche ho (?:jaat|gay|rah)|aage nikal|peeche reh|\bdoori\b|\bfaasl|\bfasl|\bgap\b")
+
+
+def off_stage_gaps(gaps: list, chhaya: dict) -> list:
+    """The form's gaps (what code could not show) less those of lines on the manch: the manch shows those lines itself, so
+    "the map of 'Manch: ...' has no place ..." is not a gap (job ph13d listed 34, every one a manch line's)."""
+    on = {str(r.get("n")) for r in chhaya.get("lines") or [] if str(r.get("duniya") or "").startswith(WORLD)}
+    def staged(g):
+        found = re.match(r"line (\S+?)[: ]", str(g))
+        return WORLD in str(g) or bool(found and found.group(1) in on)
+    return [g for g in gaps or [] if not staged(g)]
 
 
 def _norm(text: str) -> str:
@@ -418,6 +583,9 @@ def plan(question: dict, script: dict, course: str = "") -> dict:
             if not lines:
                 continue
             missing = [s.get("naam") for s in d.get("sthir") or [] if s.get("naam") not in JAGAH_FIXTURES.get(d.get("jagah"), {})]
+            drawn = looks_for(model, list(d.get("cheez") or [])[:2])
+            missing += [c for c, look in zip(d.get("cheez") or [], drawn)
+                        if not look or look[0] not in JAGAH_KINDS.get(d.get("jagah"), set())]
             if d.get("jagah") not in JAGAH_PLATE or missing:
                 waiting.append({"naam": d.get("naam"), "jagah": d.get("jagah"), "lines": lines})
                 continue
@@ -429,9 +597,12 @@ def plan(question: dict, script: dict, course: str = "") -> dict:
                     anchor = [first[0], str(d["t_par"].get("t"))]
             facts = [dict(f, lines=[i for i in lines if at[i] in set(gati.kahan_lines(f.get("kahan")))])
                      for f in model.get("likha") or [] if set(gati.kahan_lines(f.get("kahan"))) & shown]
+            # a fact that asks "when" (nikalo kab) is a moment of the motion its line says: it anchors the clock there
+            moments = [[f["lines"][-1], str(f.get("kitna"))] for f in facts
+                       if f["lines"] and "kab" in (f.get("nikalo") or {})]
             scenes.append({"id": f"{name}#{k}", "naam": str(d.get("naam") or f"drishya {k + 1}"), "model": name,
                            "cheez": list(d.get("cheez") or []), "jagah": d["jagah"], "lines": lines, "anchor": anchor,
-                           "facts": [f for f in facts if f["lines"]],
+                           "facts": [f for f in facts if f["lines"]], "moments": moments,
                            "sthir": [{"naam": s["naam"], "x": [float(gati.num(v)) for v in s["x"]]} for s in d.get("sthir") or []]})
     return {"scenes": scenes, "waiting": waiting} if scenes or waiting else {}
 
@@ -450,6 +621,7 @@ def on_stage(chhaya: dict, the_plan: dict) -> dict:
             if i < len(rows):
                 seen[str(i)] = rows[i]["dekha_se"] = str(rows[i].get("duniya") or "")
                 the_plan.setdefault("dekhna", {})[str(i)] = str(rows[i].get("dekhna") or "")
+                the_plan.setdefault("shape", {})[str(i)] = str(rows[i].get("shape") or "")
                 if rows[i].get("shape") == "sutra":            # a rule written on the screen: its quoted words
                     said = re.findall(r'"([^"]{3,80})"', str(rows[i].get("dekhna") or "") + " " + str(rows[i].get("badlaav") or ""))
                     rule = [x for x in said if re.search(r"[−=+×/-]", x)]
@@ -469,8 +641,9 @@ def pictures(the_plan: dict) -> list:
     for scene in the_plan.get("scenes") or []:
         ids.append("plate-" + JAGAH_PLATE[scene["jagah"]])
         ids += [JAGAH_FIXTURES[scene["jagah"]][s["naam"]] for s in scene.get("sthir") or []]
-        for n, _ in enumerate(scene["cheez"][:len(TRAIN_LOOKS)]):
-            ids += list(TRAIN_LOOKS[n][:2])
+        from .saancha import gati
+        for look in looks_for(gati.lao(scene["model"]), scene["cheez"][:2]):
+            ids += [x for x in look[1:3] if x]
     return prompts(list(dict.fromkeys(ids)))["prompts"]
 
 
@@ -478,6 +651,17 @@ def _short(naam: str) -> str:
     """A thing's name for its arrow: "Aapki train (100 km per ghanta)" → "aapki train"; at most four words."""
     base = re.split(r"[(,;:]", str(naam or ""))[0].strip().lower()
     return " ".join(base.split()[:4]) or "cheez"
+
+
+def _leftward(model: dict, c: str) -> bool:
+    """A vehicle that goes the minus way faces it: the train coming from the other side runs engine first, its body behind
+    its model front (2.1d, job ph13d: it ran cab-last, its body 220 m ahead of where the model put it)."""
+    from .saancha import gati
+    a, b = gati.span(model, c)
+    try:
+        return float(gati.x(model, c, b)) < float(gati.x(model, c, a))
+    except (TypeError, ValueError):
+        return False
 
 
 def _card(fact: dict) -> str:
@@ -523,21 +707,35 @@ def apply(film: dict, the_plan: dict) -> dict:
         model = gati.lao(scene["model"])
         things = model.get("cheezein") or {}
         movers = []
-        for n, c in enumerate(scene["cheez"][:2]):              # two tracks: near and far
-            engine, coach, colour = TRAIN_LOOKS[n]
-            movers.append({"id": c, "cheez": c, "lane": "near" if n == 0 else "far", "engine": engine, "coach": coach,
-                           "engine_m": LENGTH_M[engine], "coach_m": LENGTH_M[coach],
+        for n, (c, look) in enumerate(zip(scene["cheez"][:2], looks_for(model, scene["cheez"][:2]))):   # near and far lanes
+            kind, engine, coach, colour = look
+            movers.append({"id": c, "cheez": c, "lane": "near" if n == 0 else "far", "engine": engine,
+                           **({"turns": True} if KINDS[kind].get("turns") else {}),
+                           **({"anumaan": True} if (things.get(c) or {}).get("anumaan") else {}),
+                           **({"coach": coach, "coach_m": LENGTH_M[coach]} if coach else {"length_m": LENGTH_M[engine]}),
+                           "engine_m": LENGTH_M[engine],
                            "naam": str((things.get(c) or {}).get("chhota") or _short((things.get(c) or {}).get("naam") or c)),
-                           "colour": colour})
+                           "colour": colour, **({"faces": "left"} if _leftward(model, c) and not KINDS[kind].get("turns") else {})})
         rider = movers[0]["id"]
-        longest = max([float(gati.lambai(model, m["id"])) for m in movers] or [0])
-        wide = 120 if longest <= 300 else 220             # a 600 m train needs a wider look than a 260 m one
+        longest = max([float(gati.lambai(model, m["cheez"])) or float(m.get("length_m") or 0) for m in movers] or [0])
+        # a 600 m train needs a wider look than a 260 m one; cars and cycles a much nearer one
+        wide = 220 if longest > 300 else 120 if any(m.get("coach") for m in movers) else max(30, min(80, 8 * longest))
         cams, views, cards, last = [], [], [], None
         # the words only one mover's name has (four letters or more): a line that says them looks at that mover
         words = {m["id"]: set(re.findall(r"\w{4,}", _norm((things.get(m["id"]) or {}).get("naam")))) - COMMON for m in movers}
         own = {i: w - set().union(*(v for j, v in words.items() if j != i)) for i, w in words.items()}
         looks = the_plan.get("dekhna") or {}
         watched = None                                          # the movers the last ground camera looked at
+        # a line whose checked fact is between two movers (sapeksh_v: the other train seen from yours) looks at both:
+        # 2.1d's line 13 subtracts our train's 100 while only the opposite train was watched (job ph13d)
+        pairs = {}
+        for fact in scene.get("facts") or []:
+            between = [x for v in (fact.get("nikalo") or {}).values() for x in (v if isinstance(v, list) else [v])
+                       if isinstance(x, str) and x in [m["id"] for m in movers]]
+            if len(set(between)) > 1:
+                for i in fact["lines"]:
+                    if first_line <= i < line_no:
+                        pairs[i - first_line] = list(dict.fromkeys(between))
         for k in range(len(sentences)):
             seen = str(rows.get(str(first_line + k)) or "")
             shown = str(looks.get(str(first_line + k)) or "")
@@ -551,12 +749,20 @@ def apply(film: dict, the_plan: dict) -> dict:
             # spoken); a riding camera stays on until the line is seen from elsewhere
             # a long mover is looked at by the end the line speaks of: its last coach, or its engine
             end = "tail" if TAIL.search(said_text) else "front" if FRONT.search(said_text) else ""
+            gap = GAP.search(said_text) and len(movers) > 1   # the gap between the two fronts: both in view all along
+            if gap:
+                named = [m["id"] for m in movers[:2]]
+            elif k in pairs:
+                named = pairs[k]
             if mode == "ground":
                 cams.append(dict({"line": k, "mode": "ground", "w": wide}, **({"movers": named} if named else {}),
-                                 **({"look": end} if end and longest > 300 else {})))
+                                 **({"look": "fronts"} if gap else {"look": end} if end and longest > 300 else {})))
                 watched = named
             elif last != "follow":
-                cams.append({"line": k, "mode": "follow", "mover": rider, "offset": -40, "w": wide, "ease": 1.2})
+                # a riding camera keeps the other movers in its frame where they fit (2.1d line 9: the other train was
+                # 200-245 m behind, outside a fixed -40 m look, while the line spoke of it)
+                cams.append(dict({"line": k, "mode": "follow", "mover": rider, "offset": -40, "w": wide, "ease": 1.2},
+                                 **({"frame": [m["id"] for m in movers[1:]]} if len(movers) > 1 else {})))
             text = ("Kisaan ki nazar se" if re.search(r"(?i)kisaan", seen + " " + said_text) else "Zameen se") \
                 if mode == "ground" else movers[0]["naam"].capitalize() + " se"
             if not views or views[-1]["text"] != text:
@@ -579,26 +785,140 @@ def apply(film: dict, the_plan: dict) -> dict:
         cards.sort(key=lambda c: c["line"])
         for a, b in zip(cards, cards[1:]):               # one card at a time: each stays until the next comes
             a["until"] = b["line"]
-        scene_form = {"gati": scene["model"], "plate": "plate-" + JAGAH_PLATE[scene["jagah"]], "from": 0, "movers": movers,
+        scene_form = {"gati": scene["model"], "jagah": scene["jagah"], "plate": "plate-" + JAGAH_PLATE[scene["jagah"]],
+                      "from": 0, "movers": movers,
                       "fixtures": [{"naam": s["naam"], "img": JAGAH_FIXTURES[scene["jagah"]][s["naam"]], "x": s["x"],
                                     "lane": "near"} for s in scene.get("sthir") or []],
                       "cams": cams, "views": views, "cards": cards,
-                      "marks": {"number_line": {"y": 0.78, "zero": 0, "step": 20, "label": "0"}, "clock": True,
+                      "marks": {"number_line": {"y": 0.78, "zero": 0, "step": 20 if wide >= 100 else 10 if wide > 45 else 5,
+                                                "label": "0"}, "clock": True,
                                 "graph": {"title": "x–t graph (gati model se)"}}}
-        if scene.get("anchor") and first_line <= scene["anchor"][0] < line_no:
-            scene_form["anchor"] = {"line": scene["anchor"][0] - first_line, "t": float(gati.num(scene["anchor"][1]))}
+        # the graph: big on the lines about the graph, v-t on the lines about velocity against time, and each checked
+        # fact's own geometry on its line (a secant, a tangent, a point)
+        shapes = the_plan.get("shape") or {}
+        big = [k for k in range(len(sentences)) if shapes.get(str(first_line + k)) == "graph"
+               or re.search(r"(?i)graph", str(rows.get(str(first_line + k)) or ""))]
+        vt = [k for k in big if re.search(r"(?i)v\s*[-–]\s*t|velocity[- ]time", str(rows.get(str(first_line + k)) or "")
+                                          + " " + str(sentences[k].get("roman") or ""))]
+        marks = []
+        for fact in scene.get("facts") or []:
+            here = [i - first_line for i in fact["lines"] if first_line <= i < line_no]
+            ask = fact.get("nikalo") or {}
+            if not here:
+                continue
+            k = max(here, key=lambda j: len(re.findall(r"\d", str(sentences[j].get("roman") or ""))))
+            try:
+                if "secant" in ask and ask["secant"] in scene["cheez"]:
+                    tt, d = float(gati.num(ask["t"])), float(gati.num(ask["dt"]))
+                    marks.append({"line": k, "kind": "secant", "mover": ask["secant"], "t1": tt - d / 2, "t2": tt + d / 2})
+                elif "visthapan" in ask and ask["visthapan"] in scene["cheez"]:
+                    t1, t2 = (float(gati.num(x)) for x in ask["t"])
+                    marks.append({"line": k, "kind": "span", "mover": ask["visthapan"], "t1": t1, "t2": t2})
+                elif "ausat_v" in ask and ask["ausat_v"] in scene["cheez"]:
+                    t1, t2 = (float(gati.num(x)) for x in ask["t"])
+                    marks.append({"line": k, "kind": "secant", "mover": ask["ausat_v"], "t1": t1, "t2": t2})
+                elif "v" in ask and ask["v"] in scene["cheez"]:
+                    marks.append({"line": k, "kind": "tangent", "mover": ask["v"], "t": float(gati.num(ask["t"]))})
+                elif "x" in ask and ask["x"] in scene["cheez"] and "t" in ask:
+                    marks.append({"line": k, "kind": "point", "mover": ask["x"], "t": float(gati.num(ask["t"]))})
+                elif "kab" in ask and ask["kab"] in scene["cheez"]:
+                    marks.append({"line": k, "kind": "point", "mover": ask["kab"], "t": float(gati.num(fact["kitna"]))})
+            except (TypeError, ValueError, KeyError, ZeroDivisionError):
+                continue
+        moments = ([scene["anchor"]] if scene.get("anchor") else []) + list(scene.get("moments") or [])
+        anchors = sorted({(i - first_line, float(gati.num(t))) for i, t in moments if first_line <= i < line_no})
+        if anchors:
+            scene_form["anchors"] = [{"line": k, "t": t} for k, t in anchors]
+            scene_form["anchor"] = scene_form["anchors"][0]
+        scene_form["marks"]["graph"].update(big=big, vt=vt, marks=marks)
+        plus = [k for k, s in enumerate(sentences) if PLUS.search(str(s.get("roman") or "")) and
+                re.search(r"(?i)disha|taraf", str(s.get("roman") or ""))]
+        minus = [k for k, s in enumerate(sentences) if MINUS.search(str(s.get("roman") or ""))]
+        if plus or minus:
+            scene_form["marks"]["number_line"].update(plus=plus, minus=minus)
+        gaps = [k for k, s in enumerate(sentences) if GAP.search(str(s.get("roman") or ""))]
+        if gaps and len(movers) > 1:
+            scene_form["marks"]["gap"] = {"lines": gaps, "a": movers[0]["id"], "b": movers[1]["id"]}
+        # the book's limit table (Table 2.1) on the lines whose world is a table: a row for each secant a fact checks, in
+        # the order the lines say them, worked out by the model (gati.secant_table)
+        table_lines = [k for k in range(len(sentences)) if re.search(r"(?i)\btable\b", str(rows.get(str(first_line + k)) or ""))]
+        if table_lines:
+            table = []
+            # every secant the scene's facts check up to this shot's end: those said in an earlier shot are on the table
+            # from the start (line -1), so a table carried over two shots keeps its first rows
+            for fact in scene.get("facts") or []:
+                ask = fact.get("nikalo") or {}
+                if "secant" not in ask or ask["secant"] not in scene["cheez"] or not fact["lines"]:
+                    continue
+                said = [i for i in fact["lines"] if i < line_no]
+                if not said:
+                    continue
+                here = [i - first_line for i in said if i >= first_line]
+                k = max(here, key=lambda j: len(re.findall(r"\d", str(sentences[j].get("roman") or "")))) if here else -1
+                row = gati.secant_table(model, ask["secant"], ask["t"], (ask["dt"],))[0]
+                table.append({"line": k, "cells": [float(v) for v in row]})
+            table.sort(key=lambda r: (r["line"], -r["cells"][0]))
+            if table:
+                scene_form["marks"]["table"] = {"lines": table_lines, "rows": table}
+        # a motion much shorter than its lines (2.2's car moves 6 s under minutes of talk) replays, its graph whole
+        spans = [gati.span(model, m["cheez"]) for m in movers]
+        length = float(max(b for a, b in spans) - min(a for a, b in spans)) if spans else 0.0
+        said = sum(max(2.5, 0.075 * len(str(s.get("roman") or ""))) for s in sentences)
+        if not anchors and length < 0.6 * said:
+            scene_form["loop"] = True
+            # a replaying motion is watched whole from one place: the stretch it covers, with room on both sides
+            reach = [float(gati.x(model, m["cheez"], p)) for m in movers for p in gati.span(model, m["cheez"])]
+            lo, hi = min(reach), max(reach)
+            scene_form["cams"] = [{"line": 0, "mode": "fixed", "c": (lo + hi) / 2 + longest / 2,
+                                   "w": round(max(wide, 1.4 * (hi - lo + longest)), 1)}]
+            scene_form["views"] = [{"line": 0, "text": "Zameen se", "colour": "#2e7d32"}]
+        # the unit the script speaks: km per ghanta when a fact of the scene says it, else metres per second
+        scene_form["unit"] = "km/h" if any(re.search(r"(?i)\bkm\b", str(f.get("kya") or "")) for f in scene.get("facts") or []) \
+            or any(re.search(r"(?i)km per ghanta|km/h", str(s.get("roman") or "")) for s in sentences) else "m/s"
+        if scene["jagah"] in UP:                       # an upright place is watched whole from where it stands
+            scene_form["cams"] = [{"line": 0, "mode": "fixed", "c": 0, "w": PLATE_SPAN_M.get(scene["jagah"], 55.0)}]
+            scene_form["views"] = [{"line": 0, "text": "Zameen se", "colour": "#2e7d32"}]
+            scene_form["marks"].pop("number_line", None)
+        if scene_form["fixtures"]:
+            # a scene round a fixed thing is watched whole from one place: the bridge and its two ends in view while the
+            # long train crosses it (a riding or cutting camera lost the bridge in 2.1e's first try)
+            a = min(f["x"][0] for f in scene_form["fixtures"])
+            b = max(f["x"][1] for f in scene_form["fixtures"])
+            whole = {"mode": "fixed", "c": (a + b) / 2, "w": round((b - a) * 1.45)}
+            # ... and at a line that says one end of the train gets on or off it, a nearer look at that end of the bridge
+            cams2, last2 = [], None
+            for k, s in enumerate(sentences):
+                said = str(s.get("roman") or "")
+                end = a if ON.search(said) else b if OFF.search(said) else None
+                want = dict(whole) if end is None else {"mode": "fixed", "c": end, "w": 160, "ease": 0.8}
+                if want != last2:
+                    cams2.append(dict(want, line=k))
+                    last2 = want
+            scene_form["cams"] = cams2
+            scene_form["views"] = [{"line": 0, "text": "Zameen se", "colour": "#2e7d32"}]
+            scene_form["marks"]["number_line"]["step"] = 100
+        for m in movers:
+            if float(gati.lambai(model, m["cheez"])) > 300:           # a long thing's two ends are named on it
+                m["tags"] = {"front": "engine" if m.get("coach") else "aage", "tail": "aakhri dibba" if m.get("coach") else "peeche"}
         # what the stage shows on each line, as words BIE's checks and the chhaya's own exam read (the player draws
         # them on its canvas): the watcher's name, each mover's velocity as that watcher sees it, the cards so far
         def v_of(c):
             span = gati.span(model, c)
             return float(gati.v(model, c, span[0]))
         for k, s in enumerate(sentences):
-            cam = ([c for c in cams if c["line"] <= k] or [{"mode": "ground"}])[-1]
+            cam = ([c for c in scene_form["cams"] if c["line"] <= k] or [{"mode": "ground"}])[-1]
             ref = v_of(cam["mover"]) if cam["mode"] == "follow" else 0.0
-            view = ([v for v in views if v["line"] <= k] or [{"text": ""}])[-1]["text"]
-            labels = [f"{m['naam']}: " + ("aapke liye 0" if cam["mode"] == "follow" and cam["mover"] == m["id"]
-                                          else f"{round((v_of(m['id']) - ref) * 3.6)} km/h") for m in movers]
-            s["stage_texts"] = [view] + labels + [c["text"] for c in cards if c["line"] <= k < c.get("until", 10 ** 6)]
+            view = ([v for v in scene_form["views"] if v["line"] <= k] or [{"text": ""}])[-1]["text"]
+            labels = [m["naam"] if m.get("anumaan") else f"{m['naam']}: " +
+                      ("aapke liye 0" if cam["mode"] == "follow" and cam["mover"] == m["id"]
+                       else f"{round((v_of(m['id']) - ref) * 3.6)} km/h") for m in movers]
+            nl = scene_form["marks"].get("number_line") or {}
+            signs = (["+ disha"] if any(p <= k for p in nl.get("plus") or []) or k in (nl.get("minus") or []) else []) + \
+                (["− disha"] if k in (nl.get("minus") or []) else [])
+            gap = scene_form["marks"].get("gap") or {}
+            between = [f"doori: {movers[0]['naam']} se {movers[1]['naam']}"] if k in (gap.get("lines") or []) else []
+            s["stage_texts"] = [view] + labels + [c["text"] for c in cards if c["line"] <= k < c.get("until", 10 ** 6)] + \
+                [x for m in movers for x in (m.get("tags") or {}).values()] + signs + between
         shot["visual"] = {"type": "manch", "manch": scene_form}
         for field in ("parts", "figure", "split", "table", "frame", "dive", "enter_at"):
             shot.pop(field, None)

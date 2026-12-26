@@ -1307,44 +1307,146 @@ function msX(id,t){const P=MS.st.gati[id];if(!P||!P.length)return 0;const q=msPi
 function msV(id,t){const P=MS.st.gati[id];if(!P||!P.length)return 0;const sp=msSpan(P);if(t<sp[0]||t>sp[1])return 0;const q=msPiece(P,t);return msPoly(msDer(q[0][2]),q[1]);}
 function msAt(list,t){let k=-1;(list||[]).forEach((e,i)=>{if(t>=e.t)k=i;});return k;}
 function msTimes(list){return (list||[]).map(e=>Object.assign({},e,{t:(MS.starts[Math.max(0,Math.min(MS.starts.length-1,e.line|0))]||0)+(+e.at||0)}));}
-function msSeam(img){const c=document.createElement('canvas'),s=MSH/img.height,w=Math.round(img.width*s),o=Math.round(w*.12);
-  c.width=w-o;c.height=MSH;const g=c.getContext('2d');g.drawImage(img,0,0,w,MSH);
-  const tmp=document.createElement('canvas');tmp.width=o;tmp.height=MSH;const q=tmp.getContext('2d');q.drawImage(img,-(w-o),0,w,MSH);
-  const m=q.createLinearGradient(0,0,o,0);m.addColorStop(0,'rgba(0,0,0,1)');m.addColorStop(1,'rgba(0,0,0,0)');q.globalCompositeOperation='destination-in';q.fillStyle=m;q.fillRect(0,0,o,MSH);
-  g.drawImage(tmp,0,0);return c;}
+// the plate made seamless once, at its own resolution (at least the stage's height: a nearer look draws it larger)
+function msSeam(img){const H=Math.max(MSH,img.height),c=document.createElement('canvas'),s=H/img.height,w=Math.round(img.width*s),o=Math.round(w*.12);
+  c.width=w-o;c.height=H;const g=c.getContext('2d');g.drawImage(img,0,0,w,H);
+  const tmp=document.createElement('canvas');tmp.width=o;tmp.height=H;const q=tmp.getContext('2d');q.drawImage(img,-(w-o),0,w,H);
+  const m=q.createLinearGradient(0,0,o,0);m.addColorStop(0,'rgba(0,0,0,1)');m.addColorStop(1,'rgba(0,0,0,0)');q.globalCompositeOperation='destination-in';q.fillStyle=m;q.fillRect(0,0,o,H);
+  g.drawImage(tmp,0,0);c.k=H/MSH;return c;}
 // each band after the first fades in over a few rows at its top; one fill over the whole band, because destination-in
 // empties every pixel outside the shape it fills (manch.html, 26 December 2026)
-function msBands(seam){const L=MS.st.layers&&MS.st.layers.length?MS.st.layers:[{top:0,bottom:1,speed:1}],tw=seam.width,f=Math.round(MSH*.012);
-  return L.map((b,k)=>{const y0=Math.max(0,Math.round(b.top*MSH)-(k?f:0)),y1=Math.round(b.bottom*MSH),c=document.createElement('canvas');
+function msBands(seam){const L=MS.st.layers&&MS.st.layers.length?MS.st.layers:[{top:0,bottom:1,speed:1}],tw=seam.width,SH=seam.height,f=Math.round(SH*.012);
+  return L.map((b,k)=>{const y0=Math.max(0,Math.round(b.top*SH)-(k?f:0)),y1=Math.round(b.bottom*SH),c=document.createElement('canvas');
     c.width=tw;c.height=Math.max(1,y1-y0);const g=c.getContext('2d');g.drawImage(seam,0,y0,tw,y1-y0,0,0,tw,y1-y0);
     if(k){const m=g.createLinearGradient(0,0,0,c.height);m.addColorStop(0,'rgba(0,0,0,0)');m.addColorStop(Math.min(1,f/c.height),'rgba(0,0,0,1)');m.addColorStop(1,'rgba(0,0,0,1)');
       g.globalCompositeOperation='destination-in';g.fillStyle=m;g.fillRect(0,0,tw,c.height);}
-    return {c,y0,speed:+b.speed||1};});}
+    return {c,y0:y0/seam.k,k:seam.k,speed:+b.speed||1};});}
 function stageBuild(s){const st=s.stage,c=el('canvas','mstage');$('world').appendChild(c);
   MS={s,st,c,img:{},bands:null,starts:[],line0:+st.from||0,start:performance.now(),held:null};
-  let acc=+st.from||0;s.sentences.forEach(t=>{MS.starts.push(acc);acc+=(+t.dur||0)+(t.after!=null?+t.after:.45);});MS.end=acc;
-  // an anchor: this story second at the start of that line (the model's own moment, such as an engine reaching the bridge
-  // at t = 0, falls on the line that says it), the whole clock moved to match
-  if(st.anchor&&MS.starts[st.anchor.line|0]!=null){const d=(+st.anchor.t||0)-MS.starts[st.anchor.line|0];MS.starts=MS.starts.map(x=>x+d);MS.end+=d;MS.line0=MS.starts[0];}
+  // the voice's own clock: each line starts after the lines before it (voice and pause)
+  let acc=0;MS.voice=[];s.sentences.forEach(t=>{MS.voice.push(acc);acc+=(+t.dur||0)+(t.after!=null?+t.after:.45);});MS.voiceEnd=acc;
+  // story time from the voice's: anchors put the model's own moments on the lines that say them (an engine reaching the
+  // bridge at t = 0, its far end at 20 s, the last coach off at 50 s); between two anchors the story runs as fast as it
+  // must (a time-lapse the clock shows), before the first and after the last at its real pace; with none it starts at
+  // st.from
+  {let a=1e9,b=-1e9;for(const id in st.gati||{})for(const p of st.gati[id]){a=Math.min(a,p[0]);b=Math.max(b,p[1]);}MS.span=a<b?[a,b]:[0,1];}
+  const A=(st.anchors&&st.anchors.length?st.anchors:st.anchor?[st.anchor]:[]).filter(a=>MS.voice[a.line|0]!=null)
+    .map(a=>[MS.voice[a.line|0],+a.t||0]).sort((p,q)=>p[0]-q[0]).filter((p,i,arr)=>!i||p[0]>arr[i-1][0]&&p[1]>arr[i-1][1]);
+  // a scene never starts before its motion does: 2.1d's opposite train stood at "0 km/h" for 4 s before the model's first
+  // piece (job ph13d); its first line starts at the model's start and the stretch to the first anchor runs a little faster
+  if(A.length&&!st.loop&&A[0][0]>0&&A[0][1]-A[0][0]<MS.span[0]&&A[0][1]>MS.span[0])A.unshift([0,MS.span[0]]);
+  MS.at=v=>{if(!A.length)return (+st.from||0)+v;if(v<=A[0][0])return A[0][1]-(A[0][0]-v);
+    for(let i=1;i<A.length;i++)if(v<=A[i][0])return A[i-1][1]+(v-A[i-1][0])*(A[i][1]-A[i-1][1])/(A[i][0]-A[i-1][0]);
+    const L=A[A.length-1];return L[1]+(v-L[0]);};
+  // the motion's own span; a motion much shorter than its shot (2.2's car, 6 s) replays with a short pause, the graph
+  // drawing its whole curve faintly
+  if(st.loop){const plain=MS.at,L=MS.span[1]-MS.span[0]+1.5;MS.at=v=>{const x=plain(v)-MS.span[0];return MS.span[0]+Math.min(MS.span[1]-MS.span[0],((x%L)+L)%L);};}
+  MS.starts=MS.voice.map(v=>MS.at(v));MS.end=MS.at(MS.voiceEnd);MS.v0=0;MS.k=0;MS.line0=MS.starts[0];
+  if(st.loop)MS.end=MS.span[1];
   MS.cams=msTimes(st.cams);MS.views=msTimes(st.views);MS.cards=msTimes(st.cards);
   const my=MS,load=(k,u)=>{const m=new Image();m.onload=()=>{if(k==='plate'&&MS===my)my.bands=msBands(msSeam(m));};m.src=u||'';my.img[k]=m;};
   load('plate',st.plate);(st.movers||[]).forEach(m=>load(m.id,m.img));(st.fixtures||[]).forEach(f=>load('fx:'+f.naam,f.img));}
-function stageLine(k){if(!MS)return;MS.line0=MS.starts[k]!=null?MS.starts[k]:MS.line0;MS.start=performance.now();MS.held=null;}
-function stageTime(now){if(!MS)return 0;if(!playing){if(MS.held==null)MS.held=MS.line0+(now-MS.start)/1000;return MS.held;}
-  if(MS.held!=null){MS.line0=MS.held;MS.start=now;MS.held=null;}return MS.line0+(now-MS.start)/1000;}
+function stageLine(k){if(!MS)return;MS.k=k;MS.v0=MS.voice[k]!=null?MS.voice[k]:MS.v0;MS.start=performance.now();MS.held=null;}
+// the story second now: the voice's position (the line's start and the seconds since) through the anchors; held while
+// the film is stopped
+function stageTime(now){if(!MS)return 0;if(!playing){if(MS.held==null)MS.held=MS.v0+(now-MS.start)/1000;return MS.at(MS.held);}
+  if(MS.held!=null){MS.v0=MS.held;MS.start=now;MS.held=null;}return MS.at(MS.v0+(now-MS.start)/1000);}
 // a ground camera (mode "ground"; a watcher standing by the track) stands where the movers will be in the middle of its
 // stretch, so they cross the frame while its lines are spoken; each later ground camera is a cut to a new place along
+// a mover's way: +1 drawn facing right (its body behind its front, to the left), -1 facing left (a train coming from the
+// other side: its body to the right of its front)
+function msWay(id){return (((MS.st.movers||[]).find(m=>m.id===id)||{}).faces==='left')?-1:1;}
+// a look that shows several movers at once (from the times ts; base: the x the look moves with, a riding camera's mover):
+// their fronts where that needs little more than the look's own width; else where their bodies lie side by side (our
+// train's last coaches beside the other's engine: 2.1d line 9, job ph13d); else their fronts, or the gap between them,
+// up to wmax; null when nothing fits
+function msFrame(ids,ts,w,wmax,base,fronts){const L=id=>((MS.st.movers||[]).find(m=>m.id===id)||{}).length_m||0;let fl=1e9,fh=-1e9,il=-1e9,ih=1e9,gl=1e9,gh=-1e9;
+  for(const tt of ts){const b0=base?msX(base,tt):0;for(const id of ids){const x=msX(id,tt)-b0,d=msWay(id),m=Math.min(L(id),w*.3),lo=d>0?x-L(id):x,hi=d>0?x:x+L(id);
+    fl=Math.min(fl,d>0?x-m:x-10);fh=Math.max(fh,d>0?x+10:x+m);il=Math.max(il,lo);ih=Math.min(ih,hi);gl=Math.min(gl,hi);gh=Math.max(gh,lo);}}
+  if(fh-fl<=w*1.3)return {c:(fl+fh)/2,w:Math.max(w,fh-fl)};
+  if(ih-il>0&&!fronts)return {c:(il+ih)/2,w};
+  if(fh-fl<=wmax)return {c:(fl+fh)/2,w:fh-fl};
+  if(gh-gl+80<=wmax)return {c:(gl+gh)/2,w:Math.max(w,gh-gl+80)};return null;}
+// what of a mover a camera w metres wide should show: the stretch behind its front, as long as the mover or w*share
+function msSeen(id,t,w,share){const L=((MS.st.movers||[]).find(m=>m.id===id)||{}).length_m||0,x=msX(id,t),d=msWay(id)*Math.min(L,w*share);return d>0?[x-d,x]:[x,x-d];}
 function msGround(k,cs){const c=cs[k],t0=c.t,t1=k+1<cs.length?cs[k+1].t:MS.end,mid=(t0+t1)/2,ids=c.movers||(MS.st.movers||[]).map(m=>m.id);
   // a long mover is looked at by the end its line speaks of (look: "front", its engine; "tail", its last coach)
-  if(c._c==null){const L=id=>((MS.st.movers||[]).find(m=>m.id===id)||{}).length_m||0,w=+c.w||120;
-    c._c=ids.reduce((a,id)=>a+(c.look==='front'?msX(id,mid)-w*.15:c.look==='tail'?msX(id,mid)-L(id)+w*.15:msX(id,mid)-Math.min(L(id),w)/2),0)/Math.max(1,ids.length);}return c._c;}
+  if(c._c==null){const L=id=>((MS.st.movers||[]).find(m=>m.id===id)||{}).length_m||0,w=+c.w||120,W=msWay;
+    c._c=ids.reduce((a,id)=>a+(c.look==='front'?msX(id,mid)-W(id)*w*.15:c.look==='tail'?msX(id,mid)-W(id)*(L(id)-w*.15):msX(id,mid)-W(id)*Math.min(L(id),w)/2),0)/Math.max(1,ids.length);
+    c._w=w;
+    // two movers named on one line are both in view where they fit (2.1d line 13: a 120 m look on the approaching train
+    // only, the train it is measured against never came); else the first one
+    // a line about the gap between them keeps both fronts in view for the whole line (look "fronts")
+    if(ids.length>1&&(!c.look||c.look==='fronts')){const f=c.look==='fronts'?msFrame(ids,[t0,mid,t1],w,w*2.5,null,true):msFrame(ids,[mid],w,w*2.5);if(f){c._c=f.c;c._w=f.w;}else{const [a,b]=msSeen(ids[0],mid,w,.8);c._c=(a+b)/2;}}}
+  return c._c;}
+// a riding camera stays on its mover (the ground runs past) and keeps the others in frame where they fit: one offset and
+// one width for its whole stretch, from where they are at its start, middle and end
+function msRide(k,cs){const c=cs[k],w=+c.w||120;if(c._off==null){c._off=+c.offset||0;c._w=w;
+    if((c.frame||[]).length){const t0=c.t,t1=k+1<cs.length?cs[k+1].t:MS.end,f=msFrame([c.mover,...c.frame],[t0,(t0+t1)/2,t1],w,w*2.5,c.mover);
+      if(f){c._off=f.c;c._w=f.w;}}}
+  return c._off;}
 // a fixed thing (a bridge from 0 to 400 m) stands at its own place on its track, its deck on the track's line
 function msFixture(X,f,cam){const im=MS.img['fx:'+f.naam];if(!im||!im.naturalWidth)return;const s=f.lane==='far'?(+MS.st.far_scale||.86):1,pxm=MSW/cam.w*s;
-  const x0=MSW/2+(f.x0-cam.c)*MSW/cam.w,w=(f.x1-f.x0)*pxm,h=f.h_m*pxm,y=(MS.st.tracks||{})[f.lane]*MSH;if(x0>MSW+20||x0+w<-20)return;X.drawImage(im,x0,y-f.deck*h,w,h);}
+  const x0=MSW/2+(f.x0-cam.c)*MSW/cam.w,w=(f.x1-f.x0)*pxm,h=f.h_m*pxm*(MS.tall||1),y=msLane(f.lane);if(x0>MSW+20||x0+w<-20)return;
+  // under a bridge the ground is its river: from just under the deck down over the plate's ballast and verge, water in
+  // the colour of the picture's own river, darker at the top, with thin ripples that drift; its two ends faded into the
+  // banks; the span is drawn over it, piers standing in it (the picture's own rows, stretched or repeated, read as a
+  // wall in the wide view: 2.1e, 26 December 2026)
+  const top=y-f.deck*h,bot=top+h,from=top+h*Math.min(.98,f.deck+.06),down=Math.max(bot,y+MSH*.09*Math.min(1,MS.zoom||1));
+  if(down>from+1&&w>4){if(!f._rgb){const c=document.createElement('canvas');c.width=8;c.height=2;const q=c.getContext('2d');q.drawImage(im,0,im.naturalHeight*.95,im.naturalWidth,im.naturalHeight*.05,0,0,8,2);
+      const d=q.getImageData(0,0,8,2).data;let r=0,g=0,bl=0,n=0;for(let i=0;i<d.length;i+=4)if(d[i+3]>100){r+=d[i];g+=d[i+1];bl+=d[i+2];n++;}f._rgb=n?[r/n,g/n,bl/n]:[110,100,80];}
+    // the river's base, made once per size (not every frame): dark under the deck, the sky's light further out, the
+    // bridge's own reflection upside down and faint, its two ends faded into the banks (2.1e's wide look read the plain
+    // band as a grey slab)
+    const [r,g,bl]=f._rgb,H=down-from,key=Math.round(w/8)+'x'+Math.round(H/4);
+    if(f._wk!==key){const band=document.createElement('canvas');band.width=Math.max(2,Math.round(w));band.height=Math.max(2,Math.round(H));const q=band.getContext('2d'),c=v=>Math.max(0,Math.min(255,v))|0;
+      const gr=q.createLinearGradient(0,0,0,band.height);gr.addColorStop(0,`rgb(${c(r*.6)},${c(g*.62)},${c(bl*.66)})`);gr.addColorStop(.5,`rgb(${c(r*.9)},${c(g*.93)},${c(bl)})`);
+      gr.addColorStop(1,`rgb(${c(r*.9+28)},${c(g*.92+38)},${c(bl*.92+55)})`);q.fillStyle=gr;q.fillRect(0,0,band.width,band.height);
+      q.save();q.globalAlpha=.2;q.scale(1,-1);q.drawImage(im,0,0,im.naturalWidth,im.naturalHeight*Math.min(.98,f.deck+.06),0,-band.height*.9,band.width,band.height*.9);q.restore();
+      const fade=q.createLinearGradient(0,0,band.width,0),e=Math.min(.12,40/Math.max(1,w));fade.addColorStop(0,'rgba(0,0,0,0)');fade.addColorStop(e,'rgba(0,0,0,1)');fade.addColorStop(1-e,'rgba(0,0,0,1)');fade.addColorStop(1,'rgba(0,0,0,0)');
+      q.globalCompositeOperation='destination-in';q.fillStyle=fade;q.fillRect(0,0,band.width,band.height);f._wk=key;f._water=band;}
+    X.drawImage(f._water,x0,from,w,H);
+    // thin ripples drift on it, drawn on the frame itself, clipped inside its banks
+    X.save();X.beginPath();X.rect(x0+w*.05,from,w*.9,H);X.clip();X.lineWidth=1;const drift=(performance.now()/1000)%600,n=Math.min(180,Math.round(H*w/900)),k=Math.min(1,.4+w/700);
+    for(let i=0;i<n;i++){const yy=from+((i*37.7)%H),xx=x0+((i*131.3+drift*(6+i%5))%w),L=(12+(i*17)%40)*k;X.strokeStyle=i%2?'rgba(255,255,255,.22)':'rgba(0,0,0,.14)';
+      X.beginPath();X.moveTo(xx,yy);X.lineTo(xx+L,yy);X.stroke();}X.restore();}
+  X.drawImage(im,x0,top,w,h);}
 function msCam(t){const cs=MS.cams.length?MS.cams:[{t:0,mode:'fixed',c:0,w:120}];let k=Math.max(0,msAt(cs,t));
-  const one=(c,i)=>({c:c.mode==='follow'?msX(c.mover,t)+(+c.offset||0):c.mode==='ground'?msGround(i,cs):+c.c||0,w:+c.w||120,ride:c.mode==='follow'?c.mover:null});
+  const one=(c,i)=>({c:c.mode==='follow'?msX(c.mover,t)+msRide(i,cs):c.mode==='ground'?msGround(i,cs):+c.c||0,w:c._w||+c.w||120,ride:c.mode==='follow'?c.mover:null});
   const now=one(cs[k],k),ch=+cs[k].ease||0;if(!k||!ch||t>=cs[k].t+ch)return now;
   const before=one(cs[k-1],k-1),u=ease((t-cs[k].t)/ch);return {c:before.c+(now.c-before.c)*u,w:before.w+(now.w-before.w)*u,ride:u>.5?now.ride:before.ride};}
+// AN UPRIGHT PLACE (2.4's ball thrown up from a building): the plate stands still, x is the height above its ground line
+// (plate_span metres up the frame from it), each mover in its own column with a trail of where it has been, a velocity
+// arrow up or down, a height scale beside it, the graph and the cards as on any manch
+function msUpright(X,t){const st=MS.st,g=((st.tracks||{}).near||.9)*MSH,im=MS.img.plate;
+  // as much height as the motion reaches (the ball thrown up from 25 m goes to 45 m), the building at its model height:
+  // the plate drawn to that scale on its ground line, the sky and the ground carried on round it, its edges faded
+  if(MS.reach==null){let hi=0;for(const m of st.movers||[])for(let i=0;i<=60;i++)hi=Math.max(hi,msX(m.id,MS.span[0]+(MS.span[1]-MS.span[0])*i/60));MS.reach=hi;}
+  const roofM=+st.roof_m||25,roof=st.roof!=null?+st.roof:.13,span=Math.max(roofM*1.25,MS.reach*1.12,8),ppm=g/span;
+  if(im&&im.naturalWidth){if(!MS.upPlate){const c=document.createElement('canvas');c.width=im.naturalWidth;c.height=im.naturalHeight;const q=c.getContext('2d');q.drawImage(im,0,0);
+      const d=q.getImageData(0,0,c.width,c.height).data,px=(x,y)=>{const i=(y*c.width+x)*4;return [d[i],d[i+1],d[i+2]];};MS.sky=[px(c.width-4,3),px(c.width-4,Math.round(c.height*.5))];MS.dirt=px(c.width>>1,c.height-3);
+      const f=Math.round(c.width*.06);q.globalCompositeOperation='destination-in';const gx=q.createLinearGradient(0,0,c.width,0);gx.addColorStop(0,'rgba(0,0,0,0)');gx.addColorStop(f/c.width,'rgba(0,0,0,1)');
+      gx.addColorStop(1-f/c.width,'rgba(0,0,0,1)');gx.addColorStop(1,'rgba(0,0,0,0)');q.fillStyle=gx;q.fillRect(0,0,c.width,c.height);
+      const gy=q.createLinearGradient(0,0,0,c.height);gy.addColorStop(0,'rgba(0,0,0,0)');gy.addColorStop(.1,'rgba(0,0,0,1)');gy.addColorStop(1,'rgba(0,0,0,1)');q.fillStyle=gy;q.fillRect(0,0,c.width,c.height);MS.upPlate=c;}
+    const rgb=a=>`rgb(${a[0]},${a[1]},${a[2]})`,sk=X.createLinearGradient(0,0,0,g);sk.addColorStop(0,rgb(MS.sky[0]));sk.addColorStop(1,rgb(MS.sky[1]));X.fillStyle=sk;X.fillRect(0,0,MSW,g);
+    X.fillStyle=rgb(MS.dirt);X.fillRect(0,g,MSW,MSH-g);const k=roofM*ppm/((.9-roof)*im.naturalHeight),pw=im.naturalWidth*k,ph=im.naturalHeight*k;
+    X.drawImage(MS.upPlate,MSW*.42-40-pw*.33,g-ph*.9,pw,ph);}   // once, the building's right edge just left of the movers
+  const Y=x=>g-x*ppm;X.save();X.strokeStyle='rgba(15,16,20,.75)';X.fillStyle='rgba(255,255,255,.9)';X.font='700 14px Figtree, system-ui';X.textAlign='left';X.textBaseline='middle';
+  const col0=MSW*.42,sc=col0+(st.movers||[]).length*70+40,step=span>60?10:span>30?5:2;X.lineWidth=2;X.beginPath();X.moveTo(sc,Y(0));X.lineTo(sc,Y(span*.95));X.stroke();
+  for(let m=0;m<=span*.95;m+=step){X.beginPath();X.moveTo(sc-6,Y(m));X.lineTo(sc+6,Y(m));X.stroke();if(m%(step*2)===0){X.fillStyle='rgba(15,16,20,.85)';X.fillText(m+' m',sc+10,Y(m));}}
+  X.restore();
+  const ln=MS.k|0;(st.movers||[]).forEach((m,i)=>{const col=col0+i*70,im2=MS.img[m.id],x=msX(m.id,t),v=msV(m.id,t),size=Math.max(22,m.length_m*ppm);
+    X.fillStyle=m.colour;for(let j=1;j<=14;j++){const tt=t-j*.18;if(tt<MS.span[0])break;X.globalAlpha=.32*(1-j/15);X.beginPath();X.arc(col,Y(msX(m.id,tt)),size*.22,0,7);X.fill();}X.globalAlpha=1;
+    if(im2&&im2.naturalWidth)X.drawImage(im2,col-size/2,Y(x)-size/2,size,size);else{X.beginPath();X.arc(col,Y(x),size/2,0,7);X.fill();}
+    if(Math.abs(v)>.05){const L=Math.max(-150,Math.min(150,-v*7)),ax=col+size*.9;X.save();X.strokeStyle=m.colour;X.fillStyle=m.colour;X.lineWidth=6;X.beginPath();X.moveTo(ax,Y(x));X.lineTo(ax,Y(x)+L-Math.sign(L)*12);X.stroke();
+      X.beginPath();X.moveTo(ax,Y(x)+L);X.lineTo(ax-10,Y(x)+L-Math.sign(L)*18);X.lineTo(ax+10,Y(x)+L-Math.sign(L)*18);X.closePath();X.fill();X.restore();}
+    msLabel(X,col+size*.9+90,Y(x),m.anumaan?m.naam:m.naam+': '+(+Math.abs(v).toFixed(1))+' m/s '+(v>.05?'↑':v<-.05?'↓':''),m.colour,'#fff',17);});
+  const vs=(st.views||[]).filter(v=>(v.line|0)<=ln),vv=vs[vs.length-1];if(vv)msLabel(X,MSW-150,MSH*.62,vv.text,vv.colour||'#17181c','#fff',20);
+  if((st.marks||{}).clock&&!(st.movers||[]).every(m=>m.anumaan))msLabel(X,MSW-150,MSH*.62+44,'t = '+t.toFixed(1)+' s','#17181c','#fff',19);
+  for(const c of MS.cards)if(c.line<=ln&&(c.until==null||ln<c.until))msLabel(X,MSW*.72,MSH*.5,c.text,'#17181c','#fff',20);
+  msGraph(X,t);}
+// a lane's line on the screen, the plate drawn larger about the near lane's line (MS.zoom)
+function msLane(lane){const T=MS.st.tracks||{},yT=(T.near||.6)*MSH;return yT+((T[lane]!=null?T[lane]:T.near||.6)*MSH-yT)*(MS.zoom||1);}
 function msRR(X,x,y,w,h,r){X.beginPath();X.moveTo(x+r,y);X.arcTo(x+w,y,x+w,y+h,r);X.arcTo(x+w,y+h,x,y+h,r);X.arcTo(x,y+h,x,y,r);X.arcTo(x,y,x+w,y,r);X.closePath();}
 function msLabel(X,x,y,txt,bg,fg,size){X.font=`700 ${size||22}px Figtree, system-ui, sans-serif`;const w=X.measureText(txt).width+22;X.fillStyle=bg;msRR(X,x-w/2,y-18,w,36,10);X.fill();
   X.fillStyle=fg;X.textAlign='center';X.textBaseline='middle';X.fillText(txt,x,y+1);}
@@ -1352,49 +1454,131 @@ function msArrow(X,x,y,len,col,txt){const s=Math.sign(len)||1;X.save();X.shadowC
   if(Math.abs(len)>6){X.beginPath();X.moveTo(x,y);X.lineTo(x+len-s*16,y);X.stroke();X.beginPath();X.moveTo(x+len,y);X.lineTo(x+len-s*22,y-13);X.lineTo(x+len-s*22,y+13);X.closePath();X.fill();}
   else{X.beginPath();X.arc(x,y,8,0,7);X.fill();}X.restore();msLabel(X,x+len/2,y-32,txt,col,'#fff',20);}
 function msTrain(X,m,front,cam,v){const im=MS.img[m.id];if(!im||!im.naturalWidth)return null;const s=m.lane==='far'?(+MS.st.far_scale||.86):1,pxm=MSW/cam.w*s;
-  const w=m.length_m*pxm,h=im.naturalHeight*w/im.naturalWidth,x1=MSW/2+(front-cam.c)*MSW/cam.w,y=(MS.st.tracks||{})[m.lane]*MSH;
+  // a vehicle that goes the minus way (faces "left") is drawn mirrored, its front at the model's x and its body behind it
+  const w=m.length_m*pxm,h=im.naturalHeight*w/im.naturalWidth*(MS.tall||1),xf=MSW/2+(front-cam.c)*MSW/cam.w,y=msLane(m.lane),left=m.faces==='left',x1=left?xf+w:xf;
   if(x1<-20||x1-w>MSW+20)return null;X.fillStyle='rgba(0,0,0,.28)';X.beginPath();X.ellipse(x1-w/2,y+2,w/2,4*s,0,0,7);X.fill();
-  const bob=reduced?0:Math.sin(front*1.7)*.6*s;X.drawImage(im,x1-w,y-h+bob,w,h);
+  // a person going back turns round (a picture drawn facing right, mirrored); a vehicle backs up facing as it was
+  const bob=reduced?0:Math.sin(front*1.7)*.6*s,back=m.turns?v<-.05:left;
+  if(back){X.save();X.translate(2*x1-w,0);X.scale(-1,1);X.drawImage(im,x1-w,y-h+bob,w,h);X.restore();}else X.drawImage(im,x1-w,y-h+bob,w,h);
   // the wheels turn with the ground speed: the band of bogies blurs, however the camera moves
   if(Math.abs(v)>.5&&!reduced){const band=h*.17;X.save();X.beginPath();X.rect(x1-w,y-band+bob,w,band);X.clip();X.filter=`blur(${Math.min(3,Math.abs(v)/8).toFixed(1)}px)`;X.drawImage(im,x1-w,y-h+bob,w,h);X.restore();}
-  return {x0:x1-w,x1,top:y-h,y};}
+  // a long mover's two ends named (the 600 m train on the bridge: its engine, its last coach)
+  if(m.tags){X.font='700 15px Figtree, system-ui';X.textAlign='center';X.textBaseline='bottom';for(const [k,x] of [['front',xf],['tail',left?xf+w:xf-w]])if(m.tags[k]&&x>-40&&x<MSW+40){
+    X.fillStyle='rgba(15,16,20,.78)';const tw=X.measureText(m.tags[k]).width+12;msRR(X,x-tw/2,y-h-30,tw,22,6);X.fill();X.fillStyle='#fff';X.fillText(m.tags[k],x,y-h-12);
+    X.strokeStyle='rgba(15,16,20,.78)';X.lineWidth=2;X.beginPath();X.moveTo(x,y-h-8);X.lineTo(x,y-h+2);X.stroke();}}
+  return {x0:x1-w,x1,top:y-h,y,front:xf};}
 function msLine(X,cam){const NL=(MS.st.marks||{}).number_line;if(!NL)return;const y=(+NL.y||.78)*MSH,sx=x=>MSW/2+(x-cam.c)*MSW/cam.w;X.save();X.fillStyle='rgba(255,255,255,.82)';X.fillRect(0,y-4,MSW,40);
   X.strokeStyle='#17181c';X.lineWidth=3;X.beginPath();X.moveTo(0,y);X.lineTo(MSW,y);X.stroke();X.font='700 16px Figtree, system-ui';X.fillStyle='#17181c';X.textAlign='center';X.textBaseline='alphabetic';
-  const st=+NL.step||20,z0=+NL.zero||0;for(let m=Math.ceil((cam.c-cam.w/2-z0)/st)*st;m<=cam.c+cam.w/2-z0;m+=st){const p=sx(m+z0);X.fillRect(p-1.5,y-9,3,18);X.fillText((m>0?'+':'')+m+' m',p,y+30);}
+  // a step whose labels never run into each other: 2.1d's 700 m look wrote "+460 m+480 m..." over itself (job ph13d)
+  let st=+NL.step||20;for(const s of [1,2,5,10,20,50,100,200,500,1000,2000,5000,10000])if(s>=st){st=s;if(s*MSW/cam.w>=95)break;}
+  const z0=+NL.zero||0;for(let m=Math.ceil((cam.c-cam.w/2-z0)/st)*st;m<=cam.c+cam.w/2-z0;m+=st){const p=sx(m+z0);X.fillRect(p-1.5,y-9,3,18);X.fillText((m>0?'+':'')+m+' m',p,y+30);}
   const z=sx(z0);if(z>-30&&z<MSW+30){X.fillStyle='#2e7d32';X.beginPath();X.moveTo(z,y-30);X.lineTo(z+18,y-24);X.lineTo(z,y-18);X.fill();X.fillRect(z-1.5,y-32,3,30);}
-  X.restore();if(NL.label&&z>-30&&z<MSW+30)msLabel(X,z,y-48,NL.label,'#2e7d32','#fff',17);}
+  X.restore();if(NL.label&&z>-30&&z<MSW+30)msLabel(X,z,y-48,NL.label,'#2e7d32','#fff',17);
+  // the plus direction, once a line has fixed it, and the minus one on the lines that say it: arrows at the line's ends
+  const ln=MS.k|0,minus=(NL.minus||[]).includes(ln),plus=(NL.plus||[]).some(p=>p<=ln)||minus;
+  if(plus){msArrow(X,MSW-250,y-22,190,'#1565c0','+ disha');}if(minus){msArrow(X,250,y-22,-190,'#c62828','− disha');}}
+// the gap between two movers' fronts, on the lines that speak of it: a measure between them, its length as it changes
+function msGap(X,cam,boxes,t){const G=(MS.st.marks||{}).gap,ln=MS.k|0;if(!G||!(G.lines||[]).includes(ln))return;const A=boxes[G.a],B=boxes[G.b];if(!A||!B)return;
+  const d=Math.abs(msX(G.a,t)-msX(G.b,t)),y=Math.min(A.top,B.top)-26,pa=Math.max(8,Math.min(MSW-8,A.front)),pb=Math.max(8,Math.min(MSW-8,B.front));
+  X.save();X.strokeStyle='#17181c';X.lineWidth=3;X.setLineDash([8,6]);for(const p of [pa,pb]){X.beginPath();X.moveTo(p,y-12);X.lineTo(p,Math.max(A.top,B.top)+4);X.stroke();}X.setLineDash([]);
+  X.lineWidth=4;X.beginPath();X.moveTo(pa,y);X.lineTo(pb,y);X.stroke();for(const [p,q] of [[pa,pb],[pb,pa]]){const s=Math.sign(q-p)||1;X.beginPath();X.moveTo(p,y);X.lineTo(p+s*14,y-8);X.lineTo(p+s*14,y+8);X.closePath();X.fillStyle='#17181c';X.fill();}
+  X.restore();msLabel(X,Math.max(150,Math.min(MSW-150,(pa+pb)/2)),y-28,'doori: '+Math.round(d)+' m','#17181c','#fff',19);}
 // the x-t graph grows with the story: each mover's line up to now, a ring on its point, the events once they happen
-function msGraph(X,t){const G=(MS.st.marks||{}).graph;if(!G)return;const gx=MSW-410,gy=20,gw=390,gh=220;X.fillStyle='rgba(255,255,255,.94)';msRR(X,gx,gy,gw,gh,14);X.fill();
-  X.fillStyle='#17181c';X.font='800 17px Figtree, system-ui';X.textAlign='left';X.textBaseline='alphabetic';X.fillText(G.title||'x–t graph',gx+14,gy+24);
-  const ox=gx+46,oy=gy+gh-30,pw=gw-64,ph=gh-66;X.strokeStyle='#17181c';X.lineWidth=2;X.beginPath();X.moveTo(ox,gy+38);X.lineTo(ox,oy);X.lineTo(ox+pw,oy);X.stroke();
-  X.font='600 13px Figtree, system-ui';X.fillText('t (s)',ox+pw-28,oy+20);X.fillText('x (m)',gx+8,gy+48);
-  if(G._lo==null){if(G.x_min!=null&&G.x_max!=null){G._lo=+G.x_min;G._hi=+G.x_max;}else{let a=1e9,b=-1e9;   // the movers' own reach over the shot
-      for(const m of MS.st.movers||[])for(let i=0;i<=40;i++){const x=msX(m.id,MS.starts[0]+(MS.end-MS.starts[0])*i/40);a=Math.min(a,x);b=Math.max(b,x);}
-      const pad=Math.max(1,(b-a)*.06);G._lo=a-pad;G._hi=b+pad;}}
-  const t0=MS.starts[0]||0,T=Math.max(1,MS.end-t0),lo=G._lo,hi=G._hi,P=(tt,x)=>[ox+(tt-t0)/T*pw,oy-(x-lo)/(hi-lo||1)*ph];let lx=ox+8;
-  for(const m of MS.st.movers||[]){X.strokeStyle=m.colour;X.lineWidth=3.5;X.beginPath();const n=Math.max(2,Math.ceil((Math.min(t,MS.end)-t0)*6));
-    for(let i=0;i<=n;i++){const tt=t0+(Math.min(t,MS.end)-t0)*i/n,[px,py]=P(tt,msX(m.id,tt));i?X.lineTo(px,py):X.moveTo(px,py);}X.stroke();
-    const [px,py]=P(Math.min(t,MS.end),msX(m.id,t));X.fillStyle=m.colour;X.beginPath();X.arc(px,py,5.5,0,7);X.fill();X.strokeStyle=m.colour;X.lineWidth=2;X.beginPath();X.arc(px,py,10,0,7);X.stroke();
-    X.font='700 13px Figtree, system-ui';X.fillStyle=m.colour;X.fillText(m.naam,lx,gy+58);lx+=X.measureText(m.naam).width+18;}
+// the graph (BIE's graph kit on the manch; Astra's rules of 25 December: one instant everywhere, a ring on the mover's
+// point, a secant dashed and a tangent solid): small in the corner, or big on the lines that are about the graph; x-t, or
+// v-t on the lines about velocity against time; each checked fact draws its own geometry on its line (a secant over its
+// span, a tangent at its moment, a point), the newest strong and the older faint; a motion shorter than its shot draws
+// its whole curve faintly while the mover replays it
+function msGraph(X,t){const G=(MS.st.marks||{}).graph,TB=(MS.st.marks||{}).table;if(!G||TB&&(TB.lines||[]).includes(MS.k|0))return;   // the table stands alone
+  const k=MS.k|0,big=(G.big||[]).includes(k),vt=(G.vt||[]).includes(k);
+  const gx=big?40:MSW-410,gy=big?24:20,gw=big?760:390,gh=big?370:220,fs=big?1.25:1;X.fillStyle='rgba(255,255,255,.95)';msRR(X,gx,gy,gw,gh,14);X.fill();
+  X.fillStyle='#17181c';X.font=`800 ${17*fs|0}px Figtree, system-ui`;X.textAlign='left';X.textBaseline='alphabetic';X.fillText(vt?'v–t graph (gati model se)':(G.title||'x–t graph'),gx+14,gy+24*fs);
+  const ox=gx+52*fs,oy=gy+gh-32*fs,pw=gw-72*fs,ph=gh-74*fs;X.strokeStyle='#17181c';X.lineWidth=2;X.beginPath();X.moveTo(ox,gy+40*fs);X.lineTo(ox,oy);X.lineTo(ox+pw,oy);X.stroke();
+  X.font=`600 ${13*fs|0}px Figtree, system-ui`;X.fillText('t (s)',ox+pw-30*fs,oy+20*fs);X.fillText(vt?'v (m/s)':'x (m)',gx+8,gy+50*fs);
+  const span=MS.span,looped=!!MS.st.loop,t0=looped?span[0]:(MS.starts[0]||0),t1=looped?span[1]:MS.end,T=Math.max(1e-6,t1-t0),f=vt?msV:msX,key=vt?'_v':'_x';
+  if(G[key]==null){let a=1e9,b=-1e9;for(const m of MS.st.movers||[])for(let i=0;i<=60;i++){const y=f(m.id,t0+T*i/60);a=Math.min(a,y);b=Math.max(b,y);}
+    if(!vt&&G.x_min!=null&&G.x_max!=null){a=+G.x_min;b=+G.x_max;}if(vt){a=Math.min(a,0);}const pad=Math.max(.5,(b-a)*.08);G[key]=[a-pad,b+pad];}
+  const [lo,hi]=G[key],P=(tt,y)=>[ox+(tt-t0)/T*pw,oy-(y-lo)/(hi-lo||1)*ph],now=Math.min(Math.max(t,t0),t1);
+  // ticks on both axes, a few round numbers
+  const guessed=(MS.st.movers||[]).every(m=>m.anumaan);   // a shown-only motion: the graph's shape, no numbers
+  X.font=`600 ${11*fs|0}px Figtree, system-ui`;X.fillStyle=guessed?'rgba(0,0,0,0)':'#55585f';const nice=r=>{const s=Math.pow(10,Math.floor(Math.log10(r/4)));return [1,2,5,10].map(m=>m*s).find(m=>r/m<=6)||s;};
+  for(let v=Math.ceil(t0/nice(T))*nice(T);v<=t1+1e-9;v+=nice(T)){const [px]=P(v,lo);X.fillRect(px-.5,oy,1,5);X.textAlign='center';X.fillText(+v.toFixed(2)+'',px,oy+15*fs);}
+  for(let v=Math.ceil(lo/nice(hi-lo))*nice(hi-lo);v<=hi+1e-9;v+=nice(hi-lo)){const [,py]=P(t0,v);X.fillRect(ox-5,py-.5,5,1);X.textAlign='right';X.fillText(+v.toFixed(2)+'',ox-7,py+4);}
+  X.textAlign='left';let lx=ox+8;
+  for(const m of MS.st.movers||[]){if(looped){X.strokeStyle=m.colour;X.globalAlpha=.25;X.lineWidth=3;X.beginPath();for(let i=0;i<=80;i++){const tt=t0+T*i/80,[px,py]=P(tt,f(m.id,tt));i?X.lineTo(px,py):X.moveTo(px,py);}X.stroke();X.globalAlpha=1;}
+    X.strokeStyle=m.colour;X.lineWidth=3.5;X.beginPath();const n=Math.max(2,Math.ceil((now-t0)/T*80));
+    for(let i=0;i<=n;i++){const tt=t0+(now-t0)*i/n,[px,py]=P(tt,f(m.id,tt));i?X.lineTo(px,py):X.moveTo(px,py);}X.stroke();
+    const [px,py]=P(now,f(m.id,now));X.fillStyle=m.colour;X.beginPath();X.arc(px,py,5.5,0,7);X.fill();X.strokeStyle=m.colour;X.lineWidth=2;X.beginPath();X.arc(px,py,10,0,7);X.stroke();
+    X.font=`700 ${13*fs|0}px Figtree, system-ui`;X.fillStyle=m.colour;X.fillText(m.naam,lx,gy+(big?66:58));lx+=X.measureText(m.naam).width+18;}
+  if(!vt){const shown=(G.marks||[]).filter(g=>g.line<=k),last=shown.length?shown[shown.length-1]:null;   // the facts' geometry
+    for(const g of shown){const m=g.mover,strong=g===last||g.line===k;X.globalAlpha=strong?1:.35;X.strokeStyle='#17181c';X.fillStyle='#17181c';X.lineWidth=strong?2.5:1.5;
+      X.font=`700 ${13*fs|0}px Figtree, system-ui`;const fmt=v=>(+v.toFixed(2)+'').replace('-','−');
+      if(g.kind==='secant'){const x1=msX(m,g.t1),x2=msX(m,g.t2),s=(x2-x1)/((g.t2-g.t1)||1e-9),e=(g.t2-g.t1)*.35,[ax,ay]=P(g.t1-e,x1-s*e),[bx,by]=P(g.t2+e,x2+s*e);
+        X.setLineDash([7,5]);X.beginPath();X.moveTo(ax,ay);X.lineTo(bx,by);X.stroke();X.setLineDash([]);for(const [tt,xx] of [[g.t1,x1],[g.t2,x2]]){const [qx,qy]=P(tt,xx);X.beginPath();X.arc(qx,qy,4,0,7);X.fill();}
+        if(strong)X.fillText('Δx/Δt = '+fmt(s)+' m/s',Math.min(bx+6,gx+gw-170*fs),by-6);}
+      else if(g.kind==='tangent'){const x0=msX(m,g.t),s=msV(m,g.t),e=T*.12,[ax,ay]=P(g.t-e,x0-s*e),[bx,by]=P(g.t+e,x0+s*e);
+        X.beginPath();X.moveTo(ax,ay);X.lineTo(bx,by);X.stroke();const [qx,qy]=P(g.t,x0);X.beginPath();X.arc(qx,qy,5,0,7);X.fill();
+        if(strong)X.fillText('v = '+fmt(s)+' m/s',Math.min(bx+6,gx+gw-130*fs),by-6);}
+      else if(g.kind==='point'){const [qx,qy]=P(g.t,msX(m,g.t));X.beginPath();X.arc(qx,qy,6,0,7);X.stroke();X.setLineDash([3,4]);X.beginPath();X.moveTo(qx,qy);X.lineTo(qx,oy);X.moveTo(qx,qy);X.lineTo(ox,qy);X.stroke();X.setLineDash([]);
+        if(strong)X.fillText('t = '+fmt(g.t)+' s, x = '+fmt(msX(m,g.t))+' m',Math.min(qx+8,gx+gw-200*fs),qy-8);}
+      X.globalAlpha=1;}}
   for(const e of G.events||[])if(t>=e.t){const [px,py]=P(e.t,e.x);X.strokeStyle='#17181c';X.setLineDash([4,4]);X.lineWidth=1.5;X.beginPath();X.moveTo(px,py);X.lineTo(px,oy);X.stroke();X.setLineDash([]);
     X.fillStyle='#17181c';X.font='700 13px Figtree, system-ui';X.fillText(e.text,Math.min(px-30,gx+gw-150),py-8);}}
 function stageStep(now){if(!MS||!MS.c.isConnected)return;const W=$('world'),r=Math.min(2,window.devicePixelRatio||1),w=Math.round(W.clientWidth*r),h=Math.round(W.clientHeight*r);
   if(!w||!h)return;const C=MS.c;if(C.width!==w||C.height!==h){C.width=w;C.height=h;}const X=C.getContext('2d');X.setTransform(1,0,0,1,0,0);X.clearRect(0,0,w,h);
   X.setTransform(w/MSW,0,0,h/MSH,0,0);const t=stageTime(now),cam=msCam(t),pxm=MSW/cam.w,st=MS.st;
-  if(MS.bands){const tw=MS.bands[0].c.width;for(const b of MS.bands){let off=((cam.c-(+st.plate_c||0))*pxm*b.speed)%tw;if(off<0)off+=tw;for(let x=-off-tw;x<MSW+tw;x+=tw)X.drawImage(b.c,Math.round(x),b.y0);}}
+  if(st.axis==='y'){msUpright(X,t);return;}
+  // the plate shows plate_span metres across: a nearer look draws it larger, about the near lane's line, so a car keeps
+  // its true size against the road (a 4 m car on an 80 m plate seen 30 m wide; 26 December 2026); never smaller
+  // ... and a wider look draws it smaller, so the movers keep their size against it (2.1d's 240 m looks drew the trains
+  // thin against a 150 m field, job ph13d): the sky goes on above it and the field below. A scene round a fixed thing
+  // keeps the field whole: its 580 m look at a 400 m bridge drawn to scale left the bridge a grey line (2.1e)
+  // A scene round a fixed thing goes down only to half: and in a far look (the 400 m bridge seen 580 m wide) the fixed
+  // thing and the movers stand up to twice as tall as true, so the bridge and the train read (MS.tall)
+  const trueZ=(+st.plate_span||cam.w)/cam.w;MS.zoom=Math.max((st.fixtures||[]).length?.5:.3,trueZ);MS.tall=(st.fixtures||[]).length?Math.max(1,Math.min(2,MS.zoom/trueZ)):1;const Z=MS.zoom,yT=((st.tracks||{}).near||.6)*MSH;
+  if(MS.bands){const tw=MS.bands[0].c.width/MS.bands[0].k*Z,tiles=(b,fn)=>{let off=((cam.c-(+st.plate_c||0))*pxm*b.speed)%tw;if(off<0)off+=tw;for(let x=-off-tw;x<MSW+tw;x+=tw)fn(Math.round(x));};
+    for(const b of MS.bands){const y=yT+(b.y0-yT)*Z,h=b.c.height/b.k*Z;tiles(b,x=>X.drawImage(b.c,x,y,Math.ceil(tw)+1,h));}
+    if(Z<1){const b0=MS.bands[0],bl=MS.bands[MS.bands.length-1],yTop=yT+(b0.y0-yT)*Z,hb=bl.c.height/bl.k*Z,yBot=yT+(bl.y0-yT)*Z+hb;
+      if(yTop>0)tiles(b0,x=>X.drawImage(b0.c,0,0,b0.c.width,Math.max(2,Math.round(b0.c.height*.03)),x,0,Math.ceil(tw)+1,Math.ceil(yTop)+1));
+      for(let y=yBot-1;y<MSH;y+=hb*.4-1)tiles(bl,x=>X.drawImage(bl.c,0,Math.round(bl.c.height*.6),bl.c.width,Math.round(bl.c.height*.4),x,y,Math.ceil(tw)+1,hb*.4));}}
   for(const f of st.fixtures||[])msFixture(X,f,cam);
   const boxes={};for(const m of [...(st.movers||[])].sort((a,b)=>a.lane==='far'?-1:1))boxes[m.id]=msTrain(X,m,msX(m.id,t),cam,msV(m.id,t));
-  msLine(X,cam);
+  msLine(X,cam);msGap(X,cam,boxes,t);
   // velocities as the one who watches sees them: from the ground, or from the mover the camera rides
   const ref=cam.ride?msV(cam.ride,t):0,k=+(st.marks||{}).arrow_px_per_ms||5,G=(st.marks||{}).graph;
   for(const m of st.movers||[]){const b=boxes[m.id];if(!b)continue;const v=msV(m.id,t)-ref,kmh=Math.round(v*3.6);
-    const txt=m.naam+': '+(cam.ride===m.id?'aapke liye 0':kmh+' km/h');
+    // in the unit the script speaks (km per ghanta for the trains of 2.1, m/s for the car of 2.2)
+    // a motion the script shows without numbers (anumaan) is named, never numbered
+    const txt=m.anumaan?m.naam:m.naam+': '+(cam.ride===m.id?'aapke liye 0':st.unit==='m/s'?(+v.toFixed(1)+'').replace('-','−')+' m/s':kmh+' km/h');
     const ay=m.lane==='far'?b.top-30:b.y+52,right=G&&ay-60<250?MSW-560:MSW-170;   // a label never sits on the graph
     const mid=Math.max(170,Math.min(right,(Math.max(0,b.x0)+Math.min(MSW,b.x1))/2));msArrow(X,mid-v*k/2,ay,v*k,m.colour,txt);}
-  for(const c of MS.cards)if(t>=c.t&&t<(c.until!=null?MS.starts[c.until]||1e9:1e9)){X.globalAlpha=Math.min(1,(t-c.t)/.5);msLabel(X,(+c.x||.4)*MSW,(+c.y||.24)*MSH,c.text,'#17181c','#fff',+c.size||24);X.globalAlpha=1;}
-  const vk=msAt(MS.views,t);if(vk>=0){const v=MS.views[vk];msLabel(X,150,36,v.text,v.colour||'#17181c','#fff',22);}
-  if((st.marks||{}).clock)msLabel(X,150,82,'t = '+t.toFixed(1)+' s','#17181c','#fff',20);
-  msGraph(X,t);}
+  // cards and the watcher's name go by the line (a replaying motion's clock wraps); beside a big graph they stand on its
+  // right, smaller, a long card in two lines
+  const ln=MS.k|0,bigG=((st.marks||{}).graph&&((st.marks.graph.big||[]).includes(ln))),cx=bigG?1040:null,since=(performance.now()-MS.start)/1000,
+    onTable=((st.marks||{}).table&&(st.marks.table.lines||[]).includes(ln));   // on the table's lines its newest row is the card
+  if(!onTable)for(const c of MS.cards)if(c.line<=ln&&(c.until==null||ln<c.until)){X.globalAlpha=c.line===ln?Math.min(1,since/.5):1;
+    if(bigG){const words=String(c.text).split(' '),lines=[''];X.font='700 18px Figtree, system-ui';for(const w of words){const tryL=(lines[lines.length-1]+' '+w).trim();if(X.measureText(tryL).width>400&&lines[lines.length-1])lines.push(w);else lines[lines.length-1]=tryL;}
+      lines.slice(0,3).forEach((L,i)=>msLabel(X,cx,(+c.y||.24)*MSH+i*40,L,'#17181c','#fff',18));}
+    // a long card (two checked facts on one line) breaks into lines that stay clear of the small graph (2.1e)
+    else{const sz=+c.size||24,maxW=G?600:1000;X.font=`700 ${sz}px Figtree, system-ui, sans-serif`;const parts=String(c.text).split(' · '),lines=[];
+      for(const part of parts){let cur='';for(const w of part.split(' ')){const tryL=(cur+' '+w).trim();if(X.measureText(tryL).width>maxW&&cur){lines.push(cur);cur=w;}else cur=tryL;}lines.push(cur);}
+      lines.slice(0,4).forEach((L,i)=>msLabel(X,(+c.x||.4)*MSW,(+c.y||.24)*MSH+i*(sz+18),L,'#17181c','#fff',sz));}X.globalAlpha=1;}
+  const vs=(st.views||[]).filter(v=>(v.line|0)<=ln),v=onTable?null:vs[vs.length-1];if(v)msLabel(X,bigG?cx:150,bigG?MSH*.07:36,v.text,v.colour||'#17181c','#fff',22);
+  if((st.marks||{}).clock&&!onTable&&!(st.movers||[]).every(m=>m.anumaan))msLabel(X,bigG?cx:150,bigG?MSH*.07+46:82,'t = '+t.toFixed(1)+' s','#17181c','#fff',20);
+  msSpans(X,cam);msGraph(X,t);msTable(X);}
+// a displacement a fact checks: an arrow on the number line from where the mover was to where it got, and its Δx
+function msSpans(X,cam){const G=(MS.st.marks||{}).graph,NL=(MS.st.marks||{}).number_line;if(!G||!NL)return;const ln=MS.k|0,y=(+NL.y||.78)*MSH-14,sx=x=>MSW/2+(x-cam.c)*MSW/cam.w;
+  for(const g of (G.marks||[]).filter(g=>g.kind==='span'&&g.line<=ln)){const a=msX(g.mover,g.t1),b=msX(g.mover,g.t2),pa=sx(a),pb=sx(b),strong=g.line===ln;X.globalAlpha=strong?1:.4;
+    X.strokeStyle='#6a1b9a';X.fillStyle='#6a1b9a';X.lineWidth=5;X.beginPath();X.moveTo(pa,y);X.lineTo(pb-Math.sign(pb-pa)*12,y);X.stroke();
+    X.beginPath();X.moveTo(pb,y);X.lineTo(pb-Math.sign(pb-pa||1)*16,y-9);X.lineTo(pb-Math.sign(pb-pa||1)*16,y+9);X.closePath();X.fill();
+    if(strong)msLabel(X,Math.max(120,Math.min(MSW-120,(pa+pb)/2)),y-26,'Δx = '+(+(b-a).toFixed(2)+'').replace('-','−')+' m','#6a1b9a','#fff',18);X.globalAlpha=1;}}
+// the book's limit table: a row for each secant on the lines whose world is the table, the newest row lit
+function msTable(X){const T=(MS.st.marks||{}).table,ln=MS.k|0;if(!T||!(T.lines||[]).includes(ln))return;const rows=(T.rows||[]).filter(r=>r.line<=ln);
+  const head=['Δt (s)','t₁ (s)','t₂ (s)','x(t₁) (m)','x(t₂) (m)','Δx (m)','Δx/Δt (m/s)'],cw=128,x0=MSW/2-cw*3.5,y0=40,rh=40;
+  X.fillStyle='rgba(255,255,255,.96)';msRR(X,x0-10,y0-10,cw*7+20,rh*(rows.length+1)+20,12);X.fill();X.textAlign='center';X.textBaseline='middle';
+  X.font='800 16px Figtree, system-ui';X.fillStyle='#17181c';head.forEach((h,i)=>X.fillText(h,x0+cw*i+cw/2,y0+rh/2));
+  rows.forEach((r,j)=>{const last=j===rows.length-1;if(last){X.fillStyle='rgba(255,213,79,.45)';X.fillRect(x0,y0+rh*(j+1),cw*7,rh);}
+    X.fillStyle='#17181c';X.font=(last?'800 ':'600 ')+'16px Figtree, system-ui';r.cells.forEach((v,i)=>X.fillText((+v.toPrecision(6)+'').replace('-','−'),x0+cw*i+cw/2,y0+rh*(j+1)+rh/2));});}
 function clearShot(){clip=null;MS=null;actors=[];fields=[];fxc=null;labels=[];texts=[];parts={};riders=[];alive=null;if(ask){ask.card.remove();ask=null;}$('world').innerHTML='';$('ssvg').innerHTML='';$('labels').innerHTML='';}
 function placeSides(){document.querySelectorAll('#stage>.side').forEach(c=>{const a=Math.max(0,toScreen(+c.dataset.lo,50)[0]),b=Math.min(100,toScreen(+c.dataset.hi,50)[0]);
   c.style.left=((a+b)/2)+'%';c.style.opacity=b-a>=14?1:0;});}

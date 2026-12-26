@@ -185,6 +185,44 @@ class Fixture(unittest.TestCase):
         self.assertGreater(strip["h_m"], 10)
 
 
+def field_with_road(w=800, h=450, road=(0.6, 0.66)):
+    """A road plate: a noisy field, a grey asphalt band across it."""
+    import numpy as np
+    rng = np.random.default_rng(3)
+    a = (rng.normal(0, 14, (h, w, 3)) + (100, 150, 70)).clip(0, 255).astype("uint8")
+    im = Image.fromarray(a)
+    ImageDraw.Draw(im).rectangle((0, int(road[0] * h), w, int(road[1] * h)), fill=(105, 106, 108))
+    return im
+
+
+class Roof(unittest.TestCase):
+    def test_a_buildings_roof_is_found_against_the_sky(self):
+        im = Image.new("RGB", (800, 450), (150, 190, 235))
+        ImageDraw.Draw(im).rectangle((60, 90, 260, 405), fill=(200, 196, 188))       # the building, roof at 90 px
+        ImageDraw.Draw(im).rectangle((0, 405, 800, 450), fill=(180, 150, 110))        # the ground
+        self.assertLess(abs(manch.roof_row(im) - 90 / 450), 0.01)
+
+
+class Kinds(unittest.TestCase):
+    def test_a_things_kind_is_read_from_its_name_and_each_gets_its_own_look(self):
+        self.assertEqual([manch.kind_of(n) for n in ("Aapki train (100 km per ghanta)", "Car (Fig. 2.1)", "Bus (12 m)",
+                                                     "Cycle wala", "Ball (Example 2.3)", "Ghar se dukaan jaata aadmi")],
+                         ["train", "car", "bus", "cycle", "ball", "person"])
+        self.assertIsNone(manch.kind_of("Ruler (Example 2.7)"))
+        self.assertTrue(manch.KINDS["person"].get("turns"))                   # a person walking back turns round
+        model = {"cheezein": {"a": {"naam": "Car 1"}, "b": {"naam": "Car 2"}, "r": {"naam": "Ruler"}}}
+        looks = manch.looks_for(model, ["a", "b", "r"])
+        self.assertEqual([x[1] for x in looks[:2]], ["car-red", "car-blue"])
+        self.assertIsNone(looks[2])
+
+    def test_a_roads_lanes_are_found_on_its_plate(self):
+        lanes = manch.road_lanes(field_with_road())
+        self.assertLess(abs(lanes["near"] - (0.6 + 0.75 * 0.06)), 0.01)
+        self.assertLess(lanes["far"], lanes["near"])
+        with self.assertRaises(ValueError):
+            manch.road_lanes(field_with_road(road=(0.6, 0.6)))                 # a field with no road
+
+
 class Scene(unittest.TestCase):
     def test_every_frame_comes_from_the_gati_model(self):
         import film_manch

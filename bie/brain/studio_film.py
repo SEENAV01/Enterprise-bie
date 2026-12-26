@@ -1632,6 +1632,8 @@ def _shows_motion(shot: dict, sentence: dict, step_before=None) -> bool:
     flies, splits or joins."""
     if any(sentence.get(k) for k in ("moves", "effects", "reacts", "fuses", "grows", "cycles")):
         return True
+    if _on_manch(shot):                              # the manch's movers go on every line (bie/brain/manch.py)
+        return True
     if any(a.get("do") and a.get("do") != "glow" for a in sentence.get("acts") or []):
         return True
     if sentence.get("to_step") not in (None, "") and sentence.get("to_step") != step_before and \
@@ -1664,6 +1666,8 @@ def still_line_problems(film: dict) -> list:
     out = []
     for number, shot in enumerate(film.get("shots") or [], 1):
         sid = shot.get("id") or f"shot {number}"
+        if _on_manch(shot):          # the manch moves on every line (its movers, cameras, cards); the look checks its stills
+            continue
         names, last_zoom = set(), None
         for part in (shot.get("visual") or {}).get("parts") or []:
             names |= _tokens(part.get("name"))
@@ -1771,6 +1775,8 @@ def place_problems(film: dict) -> list:
     for number, shot in enumerate(shots, 1):
         sid = shot.get("id") or f"shot {number}"
         place = str(shot.get("place") or "").strip()
+        if _on_manch(shot):          # a manch shot's place is its scene's world ("Manch: <the scene's name>"), never shown
+            continue
         if not place or len(place.split()) > 5 or len(place) > 40:
             out.append(f"{sid}: place names what this picture shows in 1 to 4 words (\"Thylakoid\", \"ATP synthase\")")
             continue
@@ -2021,7 +2027,8 @@ def teaching_problems(film: dict, question: dict) -> list:
             # an aside is a photo of the analogy's own thing; a cutaway of it only when its inside is the lesson (the dam's
             # two water levels, an experiment's beakers: Navin, 2 December 2026, "10 mein se 10", as a chosen tool, never
             # a rule that replaces the photos)
-            if visual.get("type") != "photo" and not (visual.get("type") == "cutaway" and CUTAWAY_INSIDE.search(
+            # the photo-look manch is a photo of the example's own place with its movers on it (Navin, 25 December 2026)
+            if visual.get("type") not in ("photo", "manch") and not (visual.get("type") == "cutaway" and CUTAWAY_INSIDE.search(
                     visual.get("image_prompt") or "")):
                 out.append(f"{sid}: an aside is an everyday picture, a photo of the analogy's own thing")
             pins = [p.get("label") or "" for sentence in shot.get("sentences") or [] for p in sentence.get("pins") or []]
@@ -3546,13 +3553,19 @@ TIME_SAID = re.compile(r"(?i)\b(?:\d+(?:[.,]\d+)?|ek|do|teen|chaar|paanch|das|be
                        r"picosecond)\w*(?:\s+(?:ke|ka|ki)\s+\w+\s+hisse)?")
 
 
+RATE = re.compile(r"(?i)\b(?:per|prati)\s+\w+$")
+
+
 def time_mark(sentence: dict) -> str:
     """The corner mark of a line (N8): the director's real_time, else the time span the line itself says; "" else."""
     given = str(sentence.get("real_time") or "").strip()
     if given:
         return given[:60]
-    found = TIME_SAID.search(sentence.get("text") or sentence.get("roman") or "")
-    return found.group(0).strip() if found else ""
+    # a speed is no time span: "10 km per ghanta" (job ph13d's corner mark "Asli mein: 10 km per ghanta")
+    for found in TIME_SAID.finditer(sentence.get("text") or sentence.get("roman") or ""):
+        if not RATE.search(found.group(0)):
+            return found.group(0).strip()
+    return ""
 
 
 # N8's timeline band (Navin, 29 November 2026: "history and economics get a thin timeline band of years"): the subjects

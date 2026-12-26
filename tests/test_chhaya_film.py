@@ -322,6 +322,20 @@ class ANamedThingIsBorn(unittest.TestCase):
                          [("H", ["H+", "e-"])])
 
 
+class ACutPartOnAnArrowLine(unittest.TestCase):
+    """Job ph13d (2.1d, 26 December 2026), lines 20-21: a teer-bal line that rolls a ball drew two gold arrows and the
+    ball, a cut part of the picture, never moved."""
+
+    def test_the_ball_the_line_names_goes_its_road(self):
+        z = {"Train ke andar": {"at": {"bacche ki seat": [30, 70], "dibbe ka aagla sira": [80, 70]},
+                                "parts": [{"id": "gend", "name": "Gend", "box": [28, 66, 33, 72]}]}}
+        s, _ = written([{"n": 1, "duniya": "Train ke andar", "shape": "teer-bal", "kriya": "aana-jaana",
+                         "cheezein": ["Gend", "Baccha (aap)"], "raasta": "bacche ki seat → dibbe ka aagla sira",
+                         "dekhna": "baccha gend aage ludhkaye; gend par chhota hara teer"}], z,
+                       texts={1: "Chalti train mein aap ek gend aage ki taraf 10 km per ghanta se ludhkaate hain."})
+        self.assertIn("gend", [a.get("part") for a in s[0]["acts"]])           # the ball goes, not only an arrow
+
+
 class OneSpaceTwoNames(unittest.TestCase):
     """Job k12, L7 (Navin's blind A/B, 10 December 2026: "A mein placement of things ekdum perfect hai"): "Chloroplast mein
     H⁺ is gubbare ke andar, yaani lumen mein, jama hote hain" gathered twice, in the lumen and in the bucket's water by

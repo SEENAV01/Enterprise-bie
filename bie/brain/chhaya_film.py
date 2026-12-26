@@ -4983,8 +4983,10 @@ class Writer:
         dek = norm(row.get("dekhna"))
         if str(row.get("shape")) != "teer-bal" or not re.search(r"\bteer\b", dek) or "do teer" in dek:
             return False
-        if any(actor(c) and spoken(text, c) for c in row.get("cheezein") or []):
-            return False                                   # the line names what goes: it goes (journey)
+        # the line names what goes: it goes (journey); a cut part of the picture too (job ph13d, 2.1d lines 20-21: the
+        # ball the line rolls was drawn as two gold arrows, the ball never moved)
+        if any((actor(c) or part_of(world, c)) and spoken(text, c) for c in row.get("cheezein") or []):
+            return False
         stops = [st for st in self.route(world, row.get("raasta") or "") if len(st["points"]) >= 2]
         if not stops:
             return False
