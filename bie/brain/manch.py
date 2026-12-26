@@ -730,12 +730,17 @@ SAID_TIMES = re.compile(r"(?i)((?:\d+(?:\.\d+)?\s*(?:aur|or|,|se|-|–|tak)\s*)*
 PAL_V = re.compile(r"(?i)pal\s+ki\s+(?:asli\s+)?(?:velocity|tezi|raftaar)|instantaneous|tangent")
 
 
+AVERAGE = re.compile(r"(?i)average|ausat|÷|Δx\s*/\s*Δt|\bratio\b")
+
+
 def said_marks(sentences: list, mover: str, span, have: list) -> list:
     """The graph's marks a line asks for by the times it says, where the model's facts for them sit on other lines
     (job ph19b, 2.2b: "Pehli click 3 second par ... doosri 5 second par", "Pehle 3.5 aur 4.5 second par, phir 3.9 aur
-    4.1 second par" drew nothing, because the model put its Table 2.1 facts on point k11): two times a line says are a
-    chord between them, one time is a point, and one time with "pal ki velocity" is the tangent there. Only inside the
-    mover's motion; a mark the facts already give is not drawn twice."""
+    4.1 second par" drew nothing, because the model put its Table 2.1 facts on point k11): a pair of times said together
+    is a chord between them, one time is a point, and one time with "pal ki velocity" is the tangent there. Two moments
+    said apart (two clicks) are two points; their chord, and its number, waits for the line that says the average (jobs
+    ph19-k2a and k2b: "3.92" stood on the graph two lines before the teacher divided). Only inside the mover's motion;
+    a mark the facts already give is not drawn twice."""
     if not mover or not span:
         return []
     lo, hi = float(span[0]), float(span[1])
@@ -746,6 +751,7 @@ def said_marks(sentences: list, mover: str, span, have: list) -> list:
         if key not in seen:
             seen.add(key)
             out.append(g)
+    waiting = None
     for k, s in enumerate(sentences):
         text = str(s.get("roman") or "")
         # a moment ("3 second par", "4 second wale pal", "4 second ki taraf"), never a stretch of time ("un 2 second ki
@@ -756,8 +762,13 @@ def said_marks(sentences: list, mover: str, span, have: list) -> list:
         groups = [g for g in groups if g]
         pairs = [g[:2] for g in groups if len(g) >= 2]
         singles = [g[0] for g in groups if len(g) == 1]
-        if not pairs and len(singles) == 2:
-            pairs, singles = [singles], []
+        if waiting and AVERAGE.search(text):
+            add({"line": k, "kind": "secant", "mover": mover, "t1": waiting[0], "t2": waiting[1]})
+            waiting = None
+        if not pairs and len(singles) == 2 and singles[0] != singles[1]:
+            waiting = sorted(singles)
+            if AVERAGE.search(text):
+                pairs, singles, waiting = [waiting], [], None
         for a, b in pairs:
             if a != b:
                 add({"line": k, "kind": "secant", "mover": mover, "t1": min(a, b), "t2": max(a, b)})

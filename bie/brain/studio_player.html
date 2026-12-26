@@ -1535,7 +1535,12 @@ function msGraph(X,t){const G=(MS.st.marks||{}).graph,TB=(MS.st.marks||{}).table
   // model, Claude's preview of 2.1d)
   X.save();X.beginPath();X.rect(ox,gy+30*fs,pw,oy-gy-30*fs);X.clip();
   if(!vt){const shown=(G.marks||[]).filter(g=>g.line<=k&&g.t!==undefined?g.t>=t0-1e-6&&g.t<=t1+1e-6:g.line<=k),last=shown.length?shown[shown.length-1]:null;
-    for(const g of shown){const m=g.mover,strong=g===last||g.line===k;X.globalAlpha=strong?1:.35;X.strokeStyle='#17181c';X.fillStyle='#17181c';X.lineWidth=strong?2.5:1.5;
+    // two chords said on one line ("3.5 aur 4.5 ... phir 3.9 aur 4.1") take turns as it is spoken: both strong, their
+    // numbers printed over each other (jobs ph19-k2a and k2b, 2.2b L9)
+    const own=shown.filter(g=>g.line===k&&(g.kind==='secant'||g.kind==='tangent')),a0=MS.voice[k]||0,a1=MS.voice[k+1]!=null?MS.voice[k+1]:MS.voiceEnd,
+      at=MS.held!=null?MS.held:MS.v0+((MS.now||MS.start)-MS.start)/1000,turn=own.length>1?own[Math.max(0,Math.min(own.length-1,Math.floor((at-a0)/Math.max(.1,a1-a0)*own.length)))]:null;
+    for(const g of shown){if(turn&&own.includes(g)&&own.indexOf(g)>own.indexOf(turn))continue;
+      const m=g.mover,strong=turn&&own.includes(g)?g===turn:g===last||g.line===k;X.globalAlpha=strong?1:.35;X.strokeStyle='#17181c';X.fillStyle='#17181c';X.lineWidth=strong?2.5:1.5;
       X.font=`700 ${13*fs|0}px Figtree, system-ui`;const fmt=v=>(+v.toFixed(2)+'').replace('-','−'),sp=v=>msSpeed(v,fmt);
       if(g.kind==='secant'){const x1=msX(m,g.t1),x2=msX(m,g.t2),s=(x2-x1)/((g.t2-g.t1)||1e-9),e=(g.t2-g.t1)*.35,[ax,ay]=P(g.t1-e,x1-s*e),[bx,by]=P(g.t2+e,x2+s*e);
         X.setLineDash([7,5]);X.beginPath();X.moveTo(ax,ay);X.lineTo(bx,by);X.stroke();X.setLineDash([]);for(const [tt,xx] of [[g.t1,x1],[g.t2,x2]]){const [qx,qy]=P(tt,xx);X.beginPath();X.arc(qx,qy,4,0,7);X.fill();}
@@ -1549,7 +1554,7 @@ function msGraph(X,t){const G=(MS.st.marks||{}).graph,TB=(MS.st.marks||{}).table
   X.restore();
   for(const e of G.events||[])if(t>=e.t){const [px,py]=P(e.t,e.x);X.strokeStyle='#17181c';X.setLineDash([4,4]);X.lineWidth=1.5;X.beginPath();X.moveTo(px,py);X.lineTo(px,oy);X.stroke();X.setLineDash([]);
     X.fillStyle='#17181c';X.font='700 13px Figtree, system-ui';X.fillText(e.text,Math.min(px-30,gx+gw-150),py-8);}}
-function stageStep(now){if(!MS||!MS.c.isConnected)return;const W=$('world'),r=Math.min(2,window.devicePixelRatio||1),w=Math.round(W.clientWidth*r),h=Math.round(W.clientHeight*r);
+function stageStep(now){if(!MS||!MS.c.isConnected)return;MS.now=now;const W=$('world'),r=Math.min(2,window.devicePixelRatio||1),w=Math.round(W.clientWidth*r),h=Math.round(W.clientHeight*r);
   if(!w||!h)return;const C=MS.c;if(C.width!==w||C.height!==h){C.width=w;C.height=h;}const X=C.getContext('2d');X.setTransform(1,0,0,1,0,0);X.clearRect(0,0,w,h);
   X.setTransform(w/MSW,0,0,h/MSH,0,0);const t=stageTime(now),cam=msCam(t),pxm=MSW/cam.w,st=MS.st;
   if(st.axis==='y'){msUpright(X,t);return;}

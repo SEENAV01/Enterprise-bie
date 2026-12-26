@@ -3554,13 +3554,17 @@ def figure_name_pin(pin) -> bool:
 
 
 # a line that says a time span brings its own corner mark (N8): "ek second ke hazaarven hisse mein", "kai hafte"
-TIME_SAID = re.compile(r"(?i)\b(?:\d+(?:[.,]\d+)?|ek|do|teen|chaar|paanch|das|bees|sau|hazaar|lakh|karod|kuch|kai|aadha|aadhe)"
-                       r"\s+(?:\w+\s+){0,2}?(?:second|seconds|sekand|minute|minat|ghanta|ghante|ghanton|din|dinon|hafta|hafte|"
+# (all of a number of several words: "dhai hazaar saal" had been read as "hazaar saal", job ph19-k2b, 2.2b L16)
+TIME_SAID = re.compile(r"(?i)\b(?:(?:\d+(?:[.,]\d+)?|ek|do|teen|chaar|paanch|chhah|chhe|saat|aath|nau|das|gyarah|barah|pandrah|bees|"
+                       r"pachees|tees|chaalees|pachaas|saath|sattar|assi|nabbe|sau|hazaar|lakh|karod|arab|dhai|dedh|sava|"
+                       r"saadhe|paune|kuch|kai|aadha|aadhe)\s+)+(?:\w+\s+){0,2}?(?:second|seconds|sekand|minute|minat|ghanta|ghante|ghanton|din|dinon|hafta|hafte|"
                        r"hafton|mahina|mahine|mahinon|saal|saalon|varsh|millisecond|milliseconds|microsecond|nanosecond|"
                        r"picosecond)\w*(?:\s+(?:ke|ka|ki)\s+\w+\s+hisse)?")
 
 
 # "30 km har second" is a speed too (job ph18f, 2.1f line 36: "Asli mein: 30 km har second" in the corner)
+# "350 saal pehle", "do ghante baad": a date, when it was, not how long it takes; the mark says how long
+WHEN_SAID = re.compile(r"(?i)^\s*(?:pehle|pahle|baad|purana|purani|purane|ago|before|later)\b")
 RATE = re.compile(r"(?i)\b(?:per|prati|har)\s+\w+$")
 
 
@@ -3570,8 +3574,9 @@ def time_mark(sentence: dict) -> str:
     if given:
         return given[:60]
     # a speed is no time span: "10 km per ghanta" (job ph13d's corner mark "Asli mein: 10 km per ghanta")
-    for found in TIME_SAID.finditer(sentence.get("text") or sentence.get("roman") or ""):
-        if not RATE.search(found.group(0)):
+    said = sentence.get("text") or sentence.get("roman") or ""
+    for found in TIME_SAID.finditer(said):
+        if not RATE.search(found.group(0)) and not WHEN_SAID.match(said[found.end():]):
             return found.group(0).strip()
     return ""
 

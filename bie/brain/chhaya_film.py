@@ -1610,7 +1610,7 @@ class Writer:
                     {"x": _clip(at[0], 20, 80), "y": _clip(at[1], 20, 80), "scale": 1.4}
             if e.get("rahe"):
                 keep.append(sid)
-        self.fading = sorted({x["id"] for x in s["sketch"]} - set(keep))
+        self.fading = sorted({x["id"] for x in s["sketch"] if not x.get("keep")} - set(keep))   # a scale's numbers stay
         self.fade_next = set()
         marks(s)
         self.shot_pins += s["pins"]
@@ -2532,6 +2532,16 @@ class Writer:
             return None
         ticks.sort()
         lo, hi = ticks[0], ticks[-1]
+        # the numbers of one scale stand in one row (or column), evenly: "0 ka nishaan" of a Δt bar and "3.84", "3.92"
+        # of the ruler above it are two rulers, not one (jobs ph19b and ph19-k2b, 2.2b: 0 1 2 3 climbed the picture)
+        if len(ticks) > 2:
+            span = hi[0] - lo[0] or 1.0
+            for v, p in ticks[1:-1]:
+                u = (v - lo[0]) / span
+                if math.hypot(p[0] - lo[1][0] - u * (hi[1][0] - lo[1][0]), p[1] - lo[1][1] - u * (hi[1][1] - lo[1][1])) > 12:
+                    return None
+        if abs(hi[1][0] - lo[1][0]) > 8 and abs(hi[1][1] - lo[1][1]) > 8:
+            return None
         for a, b in zip(ticks, ticks[1:]):
             if a[0] <= value <= b[0]:
                 lo, hi = a, b
@@ -4353,7 +4363,14 @@ class Writer:
             on = next((w for w in re.findall(r"[\w⁺₀-₉ᵢ'-]+", text or "") if studio_film._tokens(w) & ((own & said) or ws)), "")
             if on and not any(n["on"] == on and math.hypot(n["x"] - places[name][0][0], n["y"] - places[name][0][1]) < 6 for n in out):
                 x, y = places[name][0][:2]
-                poly = self.area_mark(world, name)
+                # an abstract name or a caption is a place to write, not a thing: its grown area is the sky, a wall or a
+                # dark band, and an outline round it means nothing (jobs ph19b, ph19-k2a and k2b, L16 and L19)
+                bare_place = not part_of(world, name) and ("·" in name or str(
+                    (self.vastu.get(norm(name)) or {}).get("scale")) == "abstract")
+                poly = [] if bare_place else self.area_mark(world, name)
+                if poly and norm(name) not in self.vastu and not part_of(world, name) and \
+                        min(q[1] for q in poly) < 2 and max(q[1] for q in poly) > 98:
+                    poly = []                               # "calculus": the dark band between two men, top to bottom
                 out.append({"on": on, "x": round(float(x), 1), "y": round(float(y), 1),
                             **({"poly": [[round(float(v), 1) for v in q] for q in poly]} if poly else {})})
         order = [w.lower() for w in re.findall(r"[\w⁺₀-₉ᵢ'-]+", text or "")]
