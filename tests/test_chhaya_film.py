@@ -347,6 +347,53 @@ class ACutPartOnAnArrowLine(unittest.TestCase):
         self.assertEqual((act["with_part"], act["follow"]), ("train", False))
 
 
+    def test_a_train_going_to_a_stop_keeps_to_its_rails(self):
+        # job ph18c's review: aimed at the stop's point, the train's middle went there and it rose off its rails
+        z = {"Do station ke beech": {"at": {"pehla station": [15, 40], "agla station": [85, 40]},
+                                     "parts": [{"id": "local", "name": "Local train", "box": [10, 52, 40, 70],
+                                                "centre": [25, 62]}]}}
+        s, _ = written([{"n": 1, "duniya": "Do station ke beech", "shape": "ek baat", "kriya": "aana-jaana",
+                         "cheezein": ["Local train"], "raasta": "pehla station → agla station",
+                         "dekhna": "local train agle station tak chale"}], z,
+                       texts={1: "Local train agle station tak jaati hai."})
+        (act,) = [a for a in s[0]["acts"] if a.get("part") == "local"]
+        self.assertEqual(act["toward"], [85.0, 62.0])                            # along, at its own height
+
+    def test_the_part_the_dekhna_sends_goes_and_the_road_s_centre_never_pushes(self):
+        # job ph18f (2.1f): line 22 pushed the position box (first of cheezein) into the ring; line 36 pushed the Sun along
+        z = {"Teen dabbe": {"at": {"ghere ke bahar": [20, 50], "kinematics ka ghera": [60, 50]},
+                            "parts": [{"id": "pos", "name": "Position ka dabba", "box": [10, 20, 20, 30]},
+                                      {"id": "vel", "name": "Velocity ka dabba", "box": [22, 20, 32, 30]},
+                                      {"id": "acc", "name": "Acceleration ka dabba", "box": [34, 60, 44, 70]}]}}
+        s, _ = written([{"n": 1, "duniya": "Teen dabbe", "shape": "varg", "kriya": "aana-jaana",
+                         "cheezein": ["Position ka dabba", "Velocity ka dabba", "Acceleration ka dabba"],
+                         "raasta": "ghere ke bahar → kinematics ka ghera",
+                         "dekhna": "kinematics ka ghera bane; position aur velocity ke dabbe andar, narangi acceleration dabba bhi andar aa jaaye"}],
+                       z, texts={1: "Dhyan do, acceleration bhi kinematics ka hissa hai."})
+        self.assertEqual([a["part"] for a in s[0]["acts"] if a["do"] in ("go", "push")], ["acc"])
+        z = {"Sun ke chaaron taraf": {"at": {"Earth": [70, 50], "Earth ka raasta par aage (Sun ke chaaron taraf)": [50, 20]},
+                                      "parts": [{"id": "earth", "name": "Earth", "box": [66, 46, 74, 54]},
+                                                {"id": "sun", "name": "Sun", "box": [40, 40, 60, 60]}]}}
+        s, _ = written([{"n": 1, "duniya": "Sun ke chaaron taraf", "shape": "ek baat", "kriya": "le jaana",
+                         "cheezein": ["Earth", "Sun"], "raasta": "Earth → Earth ka raasta par aage (Sun ke chaaron taraf)",
+                         "dekhna": "Earth Sun ke chaaron taraf raaste par chale, kisaan ko saath le jaaye"}],
+                       z, texts={1: "Earth kisaan ko bhi saath le ja rahi hai."})
+        self.assertEqual([(a["part"], a["with_part"]) for a in s[0]["acts"] if a["do"] in ("go", "push")], [("earth", "")])
+
+class AQuotedQuestionWord(unittest.TestCase):
+    """Job ph18f (2.1f): "kab", "kahan", "kyon?" quoted in lines that ask nothing stood on the board to the film's end."""
+
+    def test_a_word_with_kab_in_it_is_no_board_question_unless_the_line_asks(self):
+        z = {"Time table": {"at": {"samay ka khaana": [30, 50], "station ka khaana": [70, 50]}}}
+        s, _ = written([{"n": 1, "duniya": "Time table", "shape": "varg", "kriya": "dikhna", "cheezein": ["Time table"],
+                         "dekhna": '"kab" samay wale khaane par aur "kahan" station ke naamon wale khaane par'}], z,
+                       texts={1: "Usme likha hota hai ki train kis station par kitne baje pahunchegi: yaani kab, aur kahan."})
+        self.assertEqual(s[0]["board"]["add"], [])
+        s, _ = written([{"n": 1, "duniya": "Time table", "shape": "ek baat", "kriya": "dikhna", "cheezein": ["Time table"],
+                         "dekhna": 'gold teer aage; "kab?" aur "kahan?"'}], z,
+                       texts={1: "To train kab aur kahan pahunchegi?"})
+        self.assertTrue(s[0]["board"]["add"])
+
 class TheBoardLetsGo(unittest.TestCase):
     """Job ph13d (2.1d): a question on the board leaves it when its answer comes a few lines later."""
 

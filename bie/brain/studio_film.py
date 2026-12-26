@@ -3554,7 +3554,8 @@ TIME_SAID = re.compile(r"(?i)\b(?:\d+(?:[.,]\d+)?|ek|do|teen|chaar|paanch|das|be
                        r"picosecond)\w*(?:\s+(?:ke|ka|ki)\s+\w+\s+hisse)?")
 
 
-RATE = re.compile(r"(?i)\b(?:per|prati)\s+\w+$")
+# "30 km har second" is a speed too (job ph18f, 2.1f line 36: "Asli mein: 30 km har second" in the corner)
+RATE = re.compile(r"(?i)\b(?:per|prati|har)\s+\w+$")
 
 
 def time_mark(sentence: dict) -> str:

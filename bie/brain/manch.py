@@ -540,6 +540,7 @@ def stage(scene: dict, pictures: dict, model: dict | None = None) -> dict:
             **({"numbers_from": int(scene["numbers_from"])} if scene.get("numbers_from") is not None else {}),
             **({"fit": [float(x) for x in scene["fit"]]} if scene.get("fit") else {}),
             **({"hold": float(scene["hold"])} if scene.get("hold") is not None else {}),
+            **({"dot": [int(k) for k in scene["dot"]]} if scene.get("dot") else {}),
             **({"axis": "y", **up} if scene.get("jagah") in UP else {})}
 
 
@@ -603,6 +604,8 @@ ON = re.compile(r"(?i)\bchadh|\bchadt|\bchadha|\bchadhe")              # gets on
 NOTE = re.compile(r"(?i)script kehti|gati se\b|galat andaaz|aam galti|\bgalat\b.*\bsoch")       # a fact that is a note
 OFF = re.compile(r"(?i)\butar|us paar|\bpaar pahunch")                      # gets off, reaches the far end
 TAIL = re.compile(r"(?i)aakhri dibb|pichhl\w* (?:sir|dibb)|peeche ka sira|last coach")
+BINDU = re.compile(r"(?i)\bbindu\b|point object")
+NOT_BINDU = re.compile(r"(?i)bindu\s+nahi|bindu\s+nahin|nahi\s+maan|nahin\s+maan|bindu\s+toot|approximation\s+nahi|achha\s+nahi")
 SUPPOSE = re.compile(r"(?i)\bmaan(?:o|\s+kar|\s+lo|\s+lein|\s+lijiye|te\s+hue)\b|\bagar\b|\bsocho\b|\bsuppose\b")
 FRONT = re.compile(r"(?i)\bengine\b|aagl\w* sira|aage ka sira")
 # "dibba" alone is not a ride: "aakhri dibba pul se utre" is watched from the ground (2.1e, 26 December 2026)
@@ -1098,6 +1101,14 @@ def apply(film: dict, the_plan: dict) -> dict:
         minus = [k for k, s in enumerate(sentences) if MINUS.search(str(s.get("roman") or ""))]
         if plus or minus:
             scene_form["marks"]["number_line"].update(plus=plus, minus=minus)
+        # a long mover taken as a point ("train ko bindu maano"): on that line it is drawn as a dot at its front, its body
+        # faint; "bindu nahi" brings the body back (2.1e: the chapter's point object, which the manch could not show,
+        # job ph18e's L29)
+        dots = [k for k, s in enumerate(sentences) if BINDU.search(str(s.get("roman") or ""))
+                and not NOT_BINDU.search(str(s.get("roman") or ""))]
+        if dots and any(m.get("coach") or float(gati.num((model.get("cheezein") or {}).get(m["cheez"], {}).get("lambai") or 0)) >= 20
+                        for m in movers):
+            scene_form["dot"] = dots
         gaps = [k for k, s in enumerate(sentences) if GAP.search(str(s.get("roman") or ""))]
         if gaps and len(movers) > 1:
             scene_form["marks"]["gap"] = {"lines": gaps, "a": movers[0]["id"], "b": movers[1]["id"]}
@@ -1203,6 +1214,22 @@ def apply(film: dict, the_plan: dict) -> dict:
             scene_form["cams"] = cams2
             scene_form["views"] = [{"line": 0, "text": "Zameen se", "colour": "#2e7d32"}]
             scene_form["marks"]["number_line"]["step"] = 100
+        A = scene_form.get("anchors") or []
+        C = scene_form.get("cams") or []
+        if A and A[0]["line"] > 0 and C and C[0].get("mode") == "fixed" and movers:
+            # the lines before the first anchor show the mover coming into the fixed look, not an empty place: the clock
+            # starts where its front is just inside the look's near edge (2.1e's bridge: three lines of an empty bridge
+            # while the train was 200-370 m off the left edge; the review set L28 at -6 s by hand)
+            lead = movers[0]["cheez"]
+            edge = float(C[0]["c"]) - float(C[0]["w"]) / 2
+            lo_t, hi_t = float(gati.span(model, lead)[0]), float(A[0]["t"])
+            if float(gati.x(model, lead, lo_t)) < edge < float(gati.x(model, lead, hi_t)):
+                for _ in range(40):
+                    mid = (lo_t + hi_t) / 2
+                    lo_t, hi_t = (mid, hi_t) if float(gati.x(model, lead, mid)) < edge else (lo_t, mid)
+                if hi_t < float(A[0]["t"]) - 0.5:
+                    scene_form["anchors"] = [{"line": 0, "t": round(hi_t, 2)}] + A
+                    scene_form["anchor"] = scene_form["anchors"][0]
         if movers and all(m.get("anumaan") for m in movers):
             # a motion the script shows without numbers has no ruler and no graph either (PH-5; job ph18a's road scene
             # put a number line and an x-t graph under a bus and a cycle the script gives no numbers for)
@@ -1231,7 +1258,7 @@ def apply(film: dict, the_plan: dict) -> dict:
             between = [f"doori: {movers[0]['naam']} se {movers[1]['naam']}"] if k in (gap.get("lines") or []) else []
             s["stage_texts"] = [view] + labels + [c["text"] for c in cards if c["line"] <= k < c.get("until", 10 ** 6)] + \
                 [x for m in movers for x in (m.get("tags") or {}).values()] + signs + between + \
-                [mk["naam"] for mk in scene_form.get("markers") or []]
+                [mk["naam"] for mk in scene_form.get("markers") or []] + (["bindu"] if k in (scene_form.get("dot") or []) else [])
         shot["visual"] = {"type": "manch", "manch": scene_form}
         for field in ("parts", "figure", "split", "table", "frame", "dive", "enter_at"):
             shot.pop(field, None)
