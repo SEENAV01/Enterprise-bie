@@ -1,0 +1,12 @@
+{
+ "schema": "bie.vastu-card/1", "id": "jeev.stoma", "naam": "Stoma",
+ "kya": "a leaf's stoma from above, its two guard cells and the pore between them; it opens and closes by its own number",
+ "shabd": ["stoma", "stomata", "guard cell", "guard cells", "randhra"],
+ "maan": {
+  "khula": {"type": "number", "default": 1, "min": 0, "max": 1, "kya": "how open its pore is: 1 as open as the picture, 0 closed"},
+  "chaudai": {"type": "number", "default": 100, "min": 20, "max": 100, "kya": "how wide its picture is on the screen, of 100"}},
+ "banao": [{"khulna": "stoma-khula", "box": ["-chaudai / 2", "-chaudai * 0.28125", "chaudai", "chaudai * 0.5625"], "kitna": "khula"}],
+ "jagah": {"beech": ["0", "0"], "baayin guard cell": ["-0.155 * chaudai", "0"], "daayin guard cell": ["0.155 * chaudai", "0"], "pore": ["0", "0"]},
+ "avastha": {"khula": {"khula": 1}, "aadha khula": {"khula": 0.5}, "band": {"khula": 0}},
+ "nayi_tasveer": ["bagal se", "patte ka cross-section"]
+}

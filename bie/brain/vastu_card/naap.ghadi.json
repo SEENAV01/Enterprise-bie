@@ -31,7 +31,7 @@
   },
   "rang": {
    "type": "color",
-   "default": "gold",
+   "default": "red",
    "kya": "its hand's colour"
   }
  },
@@ -40,33 +40,13 @@
  },
  "banao": [
   {
-   "rect": [
-    "-1.1",
-    "-10.9",
-    "2.2",
-    "2.4"
-   ],
-   "gol": 0.5,
-   "bhara": 1,
-   "rang": "grey"
-  },
-  {
-   "circle": [
-    "0",
-    "0",
-    "8.6"
-   ],
-   "bhara": 1,
-   "rang": "#f5f2ea"
-  },
-  {
-   "circle": [
-    "0",
-    "0",
-    "8.6"
-   ],
-   "mota": 0.9,
-   "rang": "grey"
+   "tasveer": "ghadi-dial",
+   "box": [
+    "-14.761",
+    "-14.761",
+    "29.523",
+    "29.523"
+   ]
   },
   {
    "dohrao": {
@@ -78,10 +58,10 @@
     "m": "mod(i, 5) == 0"
    },
    "line": [
-    "(7.4 - m * 0.8) * cos(b)",
-    "(7.4 - m * 0.8) * sin(b)",
-    "7.8 * cos(b)",
-    "7.8 * sin(b)"
+    "(7 - m * 0.9) * cos(b)",
+    "(7 - m * 0.9) * sin(b)",
+    "7.4 * cos(b)",
+    "7.4 * sin(b)"
    ],
    "mota": 0.2,
    "rang": "ink"
@@ -104,13 +84,13 @@
     "0.8"
    ],
    "bhara": 1,
-   "rang": "ink"
+   "rang": "#8d959c"
   },
   {
    "text": "{naam} = {pal|~2} s",
    "at": [
     "0",
-    "11.8"
+    "12.6"
    ],
    "size": 2.4,
    "rang": "white"
@@ -127,7 +107,7 @@
   ],
   "neeche": [
    "0",
-   "11"
+   "11.6"
   ]
  }
 }

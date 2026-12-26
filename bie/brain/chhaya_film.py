@@ -532,10 +532,20 @@ def off_the_model(now: dict, model: dict | None) -> list:
     return out
 
 
-def karo_problems(karo: dict, maps: dict, chhaya: dict, lines: list) -> list:
+def measuring(chhaya: dict) -> list:
+    """The film's worlds that only measure or count (the chhaya's scale "abstract": a graph, a number line, a board of
+    working): 54 % of Physics Chapter 2's lines stand in them (712 of 1,313, counted 26 December 2026). BIE's cards draw
+    them (bie/brain/vastu.py), so no picture is asked for and nothing in one has to be found."""
+    used = {norm(r.get("duniya")) for r in (chhaya or {}).get("lines") or []}
+    return [str(d.get("naam")) for d in (chhaya or {}).get("duniya") or []
+            if str(d.get("scale")) == "abstract" and norm(d.get("naam")) in used and not str(d.get("naam")).startswith("Manch: ")]
+
+
+def karo_problems(karo: dict, maps: dict, chhaya: dict, lines: list, only: list | None = None) -> list:
     """What is wrong in a karo form before anything is built: a verb outside the list, a name the line's picture does not
     have, a measuring thing that goes or pushes, words too long, a word to wait for that the line does not say, and a line
-    of a drawn world with no karo at all."""
+    of a drawn world with no karo at all. ``only``: the worlds the form is asked for (the measuring ones, each with its
+    things in "duniya"); the other worlds' lines are BIE's own to show."""
     worlds = {norm(k): v for k, v in (maps.get("worlds") or {}).items()}
     given = (karo or {}).get("lines") or {}
     out = []
@@ -552,11 +562,16 @@ def karo_problems(karo: dict, maps: dict, chhaya: dict, lines: list) -> list:
             out += [f"duniya {name!r}: {x} (its motions are in the task)" for x in off_the_model(now, motions(chhaya))]
         except vastu.VastuError as exc:
             out.append(f"duniya {name!r}: {exc}")
+    if only is not None:
+        have = {norm(k) for k in (karo or {}).get("duniya") or {}}
+        out += [f"duniya {x!r}: it has no drawn picture; give its things from the cards" for x in only if norm(x) not in have]
     for row in chhaya.get("lines") or []:
         n = int(row.get("n") or 0)
         place = str(row.get("duniya") or "")
         if place.startswith("Manch: "):
             continue                                   # the manch's own lines: its model shows them
+        if only is not None and norm(place) not in {norm(x) for x in only}:
+            continue
         world = worlds.get(norm(place))
         entries = given.get(str(n))
         if world is None:

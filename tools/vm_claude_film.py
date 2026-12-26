@@ -140,7 +140,8 @@ Step 1 of 3. Write, all inside {work}:
    cheezein to get two things moving.
 """
 PLAN_FORM_CODE = """2. pictures.json: {{"pictures": [{{"id": "...", "prompt": "...", "grid": false}}], "shots": {{"<shot id>": "<picture id>"
-   or "<picture id>-<frame 1-4>" for a frame of a grid}}}}, one picture for each shot of shots.json without same_as.
+   or "<picture id>-<frame 1-4>" for a frame of a grid}}}}, one picture for each shot of shots.json without same_as and
+   without "by": "cards" (BIE's code draws those itself).
    Prompts as the skill says (no text in a picture, generic people, a grid of four story frames where only heads move a
    little), and each prompt says where every name of its world in needs.json sits, in percent of the picture, each
    clearly apart and in view (a hidden name cannot be shown). Nothing stands in front of a thing a line moves (a pillar,
@@ -257,11 +258,19 @@ film shows too (a flow behind a line that does not name it, a molecule in a meet
 cut, no analogy pin) is the chhaya's choice: leave it. Reply in one line."""
 
 
-def karo_task(work: Path) -> str:
+# A fresh film's measuring worlds are drawn by BIE's cards, with no picture asked for (chhaya_film.measuring). Off until a
+# BIE run with the cards meets the bar set for the fixed form (the first look's problems halved on 2.2b): then on for all.
+FRESH_CARDS = False
+
+
+def karo_task(work: Path, only: list | None = None) -> str:
     """The maker's step for the fixed form (karo, the experiment of 26 December 2026): after mapping, each line's showing
-    in a few fixed words, which code does exactly and checks before the film is built."""
+    in a few fixed words, which code does exactly and checks before the film is built. ``only``: the worlds it is asked
+    for (a fresh film's measuring worlds)."""
     from bie.brain import chhaya_film, vastu
     verbs = "\n".join(f"   - {v}: {how}" for v, how in chhaya_film.KARO_VERBS.items())
+    which = ("does not begin\nwith \"Manch: \" (the manch shows those lines from the motion model)" if only is None else
+             "is one of these, drawn by\nBIE's code from its cards and by no picture: " + "; ".join(only))
     cards, moves = vastu.catalogue(), ""
     try:                                                 # the heading's own motions, so no graph's number is made up
         from bie.brain.saancha import gati
@@ -272,8 +281,7 @@ def karo_task(work: Path) -> str:
     except (OSError, ValueError, KeyError):
         moves = ""
     return (f"""The fixed form (karo). BIE's code will no longer guess a line's showing from the chhaya's dekhna; it does
-exactly what you write here and nothing else. For every line of {work}/chhaya.json whose world (duniya) does not begin
-with "Manch: " (the manch shows those lines from the motion model), write in {work}/karo.json what the line does on the
+exactly what you write here and nothing else. For every line of {work}/chhaya.json whose world (duniya) {which}, write in {work}/karo.json what the line does on the
 screen, in these words only:
 {verbs}
 Rules:
@@ -294,7 +302,9 @@ Rules:
      {{"naam": "number line", "card": "naap.rekha", "x": 50, "y": 36, "maan": {{"se": 3.8, "tak": 3.95, "kadam": 0.01}}}},
      {{"naam": "Ratio ka bindu", "card": "naap.bindu", "par": "number line", "maan": {{"maan": 3.92}}}}]}}}}
    tasveer: neela, slate or saanjh, a quiet ground made by code in place of the drawn picture; "" keeps the drawn picture
-   and puts the things on it (a speedometer beside a car, where the picture is empty). x and y: percent of the picture,
+   and puts the things on it (a speedometer beside a car, where the picture is empty). A scale painted in a picture (the
+   seconds under a road) gets a number line laid over it, so dots and bars can move on it: its x, y and chaudai from the
+   map's points of two of its marks, se and tak from their values, "ank": 0, the painted numbers staying. x and y: percent of the picture,
    the thing's own middle; a thing with "par" stands on that thing's values instead. At most 14 things. Give each thing the
    name the chhaya gives it. Everything stands inside the picture, no two words on each other: BIE's code checks it on
    every line. "dikhe": 0 keeps a thing unseen until a line changes it to 1 (every card has dikhe and size).
@@ -1202,6 +1212,7 @@ def run_film(args, *, run=subprocess.run, binary: str = "", client=None, image_r
                                           encoding="utf-8")
         chhaya_from = str(getattr(args, "chhaya", "") or "")
         form = str(getattr(args, "form", "") or "")
+        by_cards: list = []                              # a fresh film's measuring worlds, drawn by BIE's cards
         if form and (form != "code" or not chhaya_from or brain != "claude"):
             raise SystemExit("form: \"code\" only, for a film made from its chhaya with Claude as the maker")
         if chhaya_from:                                  # the film from its chhaya (a stage tags run): checked first
@@ -1229,6 +1240,11 @@ def run_film(args, *, run=subprocess.run, binary: str = "", client=None, image_r
             outline = chhaya_film.needs(shadow, [{"roman": str(x.get("roman") or "")}
                                                  for x in question.get("teacher_lines") or []])
             outline["worlds"] = {k: v for k, v in outline["worlds"].items() if not str(k).startswith("Manch: ")}
+            if form == "code" and FRESH_CARDS and not getattr(args, "resume_from", ""):
+                by_cards = chhaya_film.measuring(shadow)
+                gone = {chhaya_film.norm(x) for x in by_cards}
+                outline["worlds"] = {k: v for k, v in outline["worlds"].items() if chhaya_film.norm(k) not in gone}
+                outline["shots"] = [dict(x, by="cards") if chhaya_film.norm(x.get("world")) in gone else x for x in outline["shots"]]
             (work / "shots.json").write_text(json.dumps(outline["shots"], ensure_ascii=False, indent=1), encoding="utf-8")
             (work / "needs.json").write_text(json.dumps(outline["worlds"], ensure_ascii=False, indent=1), encoding="utf-8")
             summary["form"] = {"by": "code", "shots": len(outline["shots"]), "worlds": len(outline["worlds"])}
@@ -1403,11 +1419,12 @@ def run_film(args, *, run=subprocess.run, binary: str = "", client=None, image_r
                 step("place again", (AGAIN_CODE if form == "code" else AGAIN).format(**fill), placing(work, brain))
             done.append("place again")
         karo_on = "karo" in [x.strip() for x in str(getattr(args, "redo", "") or "").split(",")]
-        if form == "code" and karo_on and "review" not in done:
+        if form == "code" and (karo_on or by_cards) and "review" not in done:
             # the fixed form (karo, Navin 26 December 2026): the maker writes each line's showing in fixed words, code
             # checks the form before anything is built and hands its problems back once
             from bie.brain import chhaya_film
-            step("karo", karo_task(work))
+            only = None if karo_on else by_cards
+            step("karo", karo_task(work, only))
             said = [{"roman": str(x.get("roman") or "")} for x in question.get("teacher_lines") or []]
 
             def karo_found() -> list:
@@ -1415,7 +1432,7 @@ def run_film(args, *, run=subprocess.run, binary: str = "", client=None, image_r
                     else {"worlds": {}}
                 karo = json.loads((work / "karo.json").read_text(encoding="utf-8")) if (work / "karo.json").exists() \
                     else {}
-                return chhaya_film.karo_problems(karo, chhaya_film.clean_part_ids(maps_now), shadow, said)
+                return chhaya_film.karo_problems(karo, chhaya_film.clean_part_ids(maps_now), shadow, said, only)
             found = karo_found()
             summary["karo"] = {"problems": len(found)}
             if found:
