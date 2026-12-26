@@ -2470,3 +2470,47 @@ class TheTwelveSixForms(unittest.TestCase):
         self.assertEqual(chhaya_film.quoted(dek), [])
         self.assertEqual([q["text"] for q in chhaya_film.quoted("beech ka dabba 'Carbohydrates' roshan, 'Fats'.")],
                          ["Carbohydrates", "Fats"])
+
+
+class TheFixedForm(unittest.TestCase):
+    """The karo experiment (Navin, 26 December 2026, 19:04): a line the maker wrote in the fixed form is done exactly as
+    written, and the form is checked before anything is built."""
+
+    WORLD = {"Teen dabbe": {"at": {"ghere ke bahar": [20, 50], "kinematics ka ghera": [60, 50], "upar": [50, 10]},
+                            "parts": [{"id": "pos", "name": "Position ka dabba", "box": [10, 20, 20, 30]},
+                                      {"id": "acc", "name": "Acceleration ka dabba", "box": [34, 60, 44, 70]},
+                                      {"id": "ghadi", "name": "Ghadi", "box": [80, 10, 90, 20]}]}}
+    ROW = {"n": 1, "duniya": "Teen dabbe", "shape": "varg", "kriya": "aana-jaana",
+           "cheezein": ["Position ka dabba", "Acceleration ka dabba"], "raasta": "ghere ke bahar → kinematics ka ghera",
+           "dekhna": "position dabba andar, narangi acceleration dabba bhi andar aa jaaye; \"kab\" upar"}
+    TEXT = {1: "Dhyan do, acceleration bhi kinematics ka hissa hai."}
+
+    def test_code_does_what_the_form_says_and_guesses_nothing(self):
+        karo = [{"chale": "Acceleration ka dabba", "tak": "kinematics ka ghera", "shabd": "acceleration"},
+                {"likho": "a", "par": "Acceleration ka dabba"}, {"camera": "poora"}]
+        s, report = written([dict(self.ROW, karo=karo)], self.WORLD, texts=self.TEXT)
+        self.assertEqual([(a["part"], a["do"], a["toward"]) for a in s[0]["acts"]], [("acc", "go", [60.0, 50.0])])
+        self.assertEqual([(x["kind"], x["text"]) for x in s[0]["sketch"]], [("text", "a")])
+        self.assertEqual(s[0]["board"]["add"], [])                                   # "kab" was dekhna, not karo
+        self.assertEqual(s[0]["zoom"], {"x": 50, "y": 50, "scale": 1.0})
+        self.assertEqual(report["karo"], [1])
+
+    def test_the_form_is_checked_before_the_film_is_built(self):
+        chhaya = {"lines": [dict(self.ROW), dict(self.ROW, n=2), dict(self.ROW, n=3, duniya="Manch: Pul")]}
+        maps = {"worlds": self.WORLD}
+        lines = [{"roman": self.TEXT[1]}, {"roman": "Ghadi chalti hai."}, {"roman": "Train pul par."}]
+        karo = {"schema": chhaya_film.KARO, "lines": {
+            "1": [{"chale": "Ghadi", "tak": "upar"}, {"ghoome": "upar"}, {"likho": "x" * 50, "par": "Sooraj"},
+                  {"udo": "pos"}, {"chamke": "pos", "shabd": "velocity"}]}}
+        found = chhaya_film.karo_problems(karo, maps, chhaya, lines)
+        self.assertTrue(any("measures or shows" in x for x in found))                # job ph19a's stopwatch
+        self.assertTrue(any("'upar' is not a cut part" in x for x in found))
+        self.assertTrue(any("'Sooraj' is not in the picture" in x for x in found))
+        self.assertTrue(any("too long" in x for x in found))
+        self.assertTrue(any("one verb of" in x for x in found))
+        self.assertTrue(any("does not say 'velocity'" in x for x in found))
+        self.assertIn("line 2: no karo", found)
+        self.assertFalse([x for x in found if x.startswith("line 3")])               # the manch's own line
+        good = {"lines": {"1": [{"chale": "Acceleration ka dabba", "tak": "kinematics ka ghera"}],
+                          "2": [{"chamke": "Ghadi"}]}}
+        self.assertEqual(chhaya_film.karo_problems(good, maps, chhaya, lines), [])

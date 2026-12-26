@@ -237,6 +237,66 @@ the frame? Write {work}/review.md, line by line: what is wrong and what you chan
 flips.json (no new pictures) and run film_check. Add what you learned to {work}/YAADEIN_NEW.md. Reply in one line."""
 
 
+# what code's own film_check found after the review (Navin, 26 December 2026, option b: the review's session was refused
+# film_check when it typed the command another way, jobs ph16 to ph19; code runs it now and hands the result back once,
+# with no change to the commands the session may run)
+CHECKED = """BIE's code ran film_check on the film.json you fixed; the full result is in {work}/film-check.json. Your fixes
+brought {found} findings that were not there before the review:
+{listed}
+Fix in film.json, placed.json and flips.json (no new pictures) what is a real fault for a learner; a finding the golden
+film shows too (a flow behind a line that does not name it, a molecule in a meeting the line does not name, more than one
+cut, no analogy pin) is the chhaya's choice: leave it. Reply in one line."""
+
+
+def karo_task(work: Path) -> str:
+    """The maker's step for the fixed form (karo, the experiment of 26 December 2026): after mapping, each line's showing
+    in a few fixed words, which code does exactly and checks before the film is built."""
+    from bie.brain import chhaya_film
+    verbs = "\n".join(f"   - {v}: {how}" for v, how in chhaya_film.KARO_VERBS.items())
+    return (f"""The fixed form (karo). BIE's code will no longer guess a line's showing from the chhaya's dekhna; it does
+exactly what you write here and nothing else. For every line of {work}/chhaya.json whose world (duniya) does not begin
+with "Manch: " (the manch shows those lines from the motion model), write in {work}/karo.json what the line does on the
+screen, in these words only:
+{verbs}
+Rules:
+1. A name is a name of that line's world in {work}/maps.json: a key of its "at" or the name of one of its "parts".
+   chale, ghoome and ruke move cut parts ("parts"); a name of "at" can light up, carry words, be an end of an arrow or a
+   measure, or be where something goes.
+2. One verb in each entry, at most 6 entries a line; "shabd": the word of the line the thing happens on (a word the
+   line says); "rahe": true keeps a mark on the next lines (else it fades when the next line starts).
+3. A thing that measures or shows (a clock, a meter, a board, a camera, a scale) never goes and never pushes.
+4. Words by a thing, never on an empty place; likho at most 40 letters, bada at most 24. A word card (likho without
+   par) only for words the line says.
+5. Every line shows something on its word: when nothing moves, a chamke or a likho on the thing it speaks of.
+6. The chhaya's dekhna and fixes.json say what each line should show; write that, in this form.
+{{"schema": "bie.karo/1", "lines": {{"<line n>": [{{"chale": "...", "tak": "...", "shabd": "..."}}, ...]}}}}
+Reply in one line.""").replace("{{", "{").replace("}}", "}")
+
+
+KARO_FIX = """BIE's code checked {work}/karo.json and found {found} problems:
+{listed}
+Fix karo.json for these (the same words only). Reply in one line."""
+
+
+def film_check_here(work: Path, question: dict) -> dict:
+    """BIE's film_check on the work folder's film, run by code (not by the session) and kept as film-check.json."""
+    import film_check
+    film = json.loads((work / "film.json").read_text(encoding="utf-8"))
+    pictures = json.loads((work / "pictures.json").read_text(encoding="utf-8")) if (work / "pictures.json").exists() else None
+    found = film_check.check(film, question, pictures, folder=work)
+    (work / "film-check.json").write_text(json.dumps(found, ensure_ascii=False, indent=1), encoding="utf-8")
+    return found
+
+
+def check_lines(found: dict, before: dict | None = None, most: int = 25) -> list:
+    """film_check's findings as lines for the session (the kind, then the finding), only those not found before the
+    review: the review's own fixes are what it is asked to check, not the chhaya's choices code's form already had (a
+    planned film's rules, such as an aside's photo or a prerequisite line, fire on every code form)."""
+    old = set(check_lines(before, None, 10 ** 6)) if before else set()
+    lines = [f"- {k}: {x}" for k, v in found.items() if isinstance(v, list) and k != "notes" for x in v]
+    return [x for x in lines if x not in old][:most]
+
+
 AGAIN_FRESH = """Use the bie-scene-planner skill: read .claude/skills/bie-scene-planner/SKILL.md and the files it names first.{hold}
 Course: {course}. Language: {language}. This job goes on with the film of {film} ({title}) that an earlier session
 planned and placed; its work is in {work}: plan.md, film.json, pictures.json, placed.json, flips.json, english.json, the
@@ -274,7 +334,7 @@ KEPT_JPEG = "pictures-jpg"
 KEPT_CARDS = "kept-cards"      # a resumed run's pictures' own cards from the run it continues (aankh.lay reads them)
 # cf1r (3 December 2026): its review was done but its MP4's pictures ran up to 35 s behind the voice; a run that goes on
 # from a finished review only builds and plays the film again (with the watcher's clock), no new Claude session
-RESUMABLE = ("plan", "pictures", "place", "place again", "review")
+RESUMABLE = ("plan", "pictures", "place", "place again", "review", "karo")
 MADE_SCHEMA = "bie.claude-film-made/1"
 
 
@@ -880,6 +940,11 @@ def code_form(work: Path, shadow: dict, question: dict, passed: dict | None = No
         except ValueError as exc:
             fixed = [f"fixes.json not read: {exc}"]
     shadow = chhaya_film.close_ups(shadow, maps)     # a close-up the maps did not draw: its lines back in their world
+    if (work / "karo.json").exists():                # the maker's fixed form (karo): those lines are done as written
+        karo = (json.loads((work / "karo.json").read_text(encoding="utf-8")).get("lines") or {})
+        shadow = dict(shadow, lines=[dict(r, karo=karo[str(r.get("n"))]) if isinstance(karo.get(str(r.get("n"))), list)
+                                     and not str(r.get("duniya") or "").startswith("Manch: ") else r
+                                     for r in shadow.get("lines") or []])
     film, report = chhaya_film.write(shadow, maps, lines, title=str((question.get("heading") or {}).get("title") or ""),
                                      look=str(maps.get("look") or ""), flips=flips if isinstance(flips, dict) else {},
                                      states=drawn.get("states") if isinstance(drawn.get("states"), dict) else {})
@@ -1255,6 +1320,28 @@ def run_film(args, *, run=subprocess.run, binary: str = "", client=None, image_r
                 ruler(work)
                 step("place again", (AGAIN_CODE if form == "code" else AGAIN).format(**fill), placing(work, brain))
             done.append("place again")
+        karo_on = "karo" in [x.strip() for x in str(getattr(args, "redo", "") or "").split(",")]
+        if form == "code" and karo_on and "review" not in done:
+            # the fixed form (karo, Navin 26 December 2026): the maker writes each line's showing in fixed words, code
+            # checks the form before anything is built and hands its problems back once
+            from bie.brain import chhaya_film
+            step("karo", karo_task(work))
+            said = [{"roman": str(x.get("roman") or "")} for x in question.get("teacher_lines") or []]
+
+            def karo_found() -> list:
+                maps_now = json.loads((work / "maps.json").read_text(encoding="utf-8")) if (work / "maps.json").exists() \
+                    else {"worlds": {}}
+                karo = json.loads((work / "karo.json").read_text(encoding="utf-8")) if (work / "karo.json").exists() \
+                    else {}
+                return chhaya_film.karo_problems(karo, chhaya_film.clean_part_ids(maps_now), shadow, said)
+            found = karo_found()
+            summary["karo"] = {"problems": len(found)}
+            if found:
+                step("karo again", KARO_FIX.format(work=work, found=len(found),
+                                                   listed="\n".join(f"- {x}" for x in found[:40])))
+                found = karo_found()
+                summary["karo"]["problems_after"] = len(found)
+            (work / "karo-report.json").write_text(json.dumps(found, ensure_ascii=False, indent=1), encoding="utf-8")
         if form == "code" and "review" not in done:     # the almaari's cards and the eyes, then the form by code
             with timed(summary, "eyes"):
                 summary["almaari"] = lay_cards(work, python, run)
@@ -1329,8 +1416,26 @@ def run_film(args, *, run=subprocess.run, binary: str = "", client=None, image_r
             if brain == "codex":                 # a few big sheets, line by line, in place of every frame file
                 looked = [(f"frames sheet {p.stem}: every line's frames, labelled line and second", p)
                           for p in film_brain.sheets(work / "frames", work / "sheets")]
+            try:                                 # film_check on code's form before the review, for the review's own
+                before = film_check_here(work, question) if (work / "film.json").exists() else None   # fixes below
+            except Exception:
+                before = None
             step("review", REVIEW.format(**fill) + (REVIEW_CODE.format(**fill) if form == "code" else ""), looked)
             done.append("review")
+            # code runs film_check on the review's film itself and hands back once what the review's fixes brought
+            # (option b): no change to the commands the session may run
+            if (work / "film.json").exists():
+                try:
+                    checked = film_check_here(work, question)
+                    new = check_lines(checked, before, 10 ** 6)
+                    summary["film_check"] = {"before_review": (before or {}).get("found"),
+                                             "after_review": checked.get("found", 0), "new": len(new)}
+                    if new:
+                        step("check", CHECKED.format(work=work, found=len(new), listed="\n".join(new[:25])))
+                        summary["film_check"]["new_after_fix"] = len(check_lines(film_check_here(work, question), before,
+                                                                                 10 ** 6))
+                except Exception as exc:                 # the check is help, never the run's end
+                    summary["film_check"] = {"error": f"{type(exc).__name__}: {exc}"[:300]}
             built, watched, folder = make("2")
         summary.update(session_steps=len(summary["steps"]))
         page = Path(str(built.get("page") or ""))
