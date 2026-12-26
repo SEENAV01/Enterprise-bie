@@ -1,0 +1,465 @@
+{
+ "schema": "bie.picture-card/1",
+ "id": "66aa459b57bf16cd5f97a01fc20b86ec0cbd43f5",
+ "picture": "das-second",
+ "world": "Das second ka safar",
+ "size": [
+  1672,
+  941
+ ],
+ "prompt": "16:9 real photograph, natural colours, documentary quality, everything sharp, soft morning daylight from the left. A single straight railway track crossing flat North Indian farmland, seen exactly from the side from far away, from a slightly raised viewpoint, so the frame shows about 1200 metres of track from left to right. The track runs perfectly straight and level across the whole picture at y 60, its rails on a pale grey ballast bed. On it a long Indian Railways passenger train facing right: a red electric locomotive with a cream-yellow band at the right end, its front exactly at x 58, followed by about 25 red coaches with a cream-yellow band, the last coach ending at x 8, so the whole 600-metre train fills the left half as a long sharp red line with a clear outline against the plain fields behind it. The track ahead of the train, from x 58 to the right edge, is empty and clear. Green wheat fields in front of the track fill the bottom third; plain flat fields beyond it with a few small trees far away on the horizon at about y 45; a wide pale blue sky above. On the far side of the track at x 87 a tall slim grey post carries a round railway clock high up: its round white face turned straight to the camera at x 87 y 24 (about 8 % of the picture wide), black frame, black hands and one long red second hand, tick marks only, no numerals; the post goes down behind the track and is never in front of the train. Nothing stands in front of the train or the track: no poles, no wires, no trees, no signals, no people. The sky and far fields just above the track (x 36 to x 84, y 44 to y 54) are plain and open. No people, no animals, no other vehicles. No text, no letters, no numbers, no logos, no signs anywhere, no captions, no watermark.",
+ "naksha": {
+  "people": [],
+  "clear": {
+   "big": [
+    {
+     "at": [
+      20.3,
+      41.7
+     ],
+     "box": [
+      3.1,
+      36.1,
+      37.5,
+      47.2
+     ],
+     "busy": 0.029
+    },
+    {
+     "at": [
+      65.6,
+      36.1
+     ],
+     "box": [
+      48.4,
+      30.6,
+      82.8,
+      41.7
+     ],
+     "busy": 0.032
+    },
+    {
+     "at": [
+      59.4,
+      25.0
+     ],
+     "box": [
+      42.2,
+      19.4,
+      76.6,
+      30.6
+     ],
+     "busy": 0.032
+    },
+    {
+     "at": [
+      20.3,
+      27.8
+     ],
+     "box": [
+      3.1,
+      22.2,
+      37.5,
+      33.3
+     ],
+     "busy": 0.034
+    }
+   ],
+   "label": [
+    {
+     "at": [
+      10.9,
+      43.1
+     ],
+     "box": [
+      3.1,
+      38.9,
+      18.8,
+      47.2
+     ],
+     "busy": 0.027
+    },
+    {
+     "at": [
+      32.8,
+      43.1
+     ],
+     "box": [
+      25.0,
+      38.9,
+      40.6,
+      47.2
+     ],
+     "busy": 0.027
+    },
+    {
+     "at": [
+      15.6,
+      31.9
+     ],
+     "box": [
+      7.8,
+      27.8,
+      23.4,
+      36.1
+     ],
+     "busy": 0.028
+    },
+    {
+     "at": [
+      59.4,
+      31.9
+     ],
+     "box": [
+      51.6,
+      27.8,
+      67.2,
+      36.1
+     ],
+     "busy": 0.028
+    }
+   ],
+   "mark": [
+    {
+     "at": [
+      57.0,
+      31.9
+     ],
+     "box": [
+      53.1,
+      27.8,
+      60.9,
+      36.1
+     ],
+     "busy": 0.024
+    },
+    {
+     "at": [
+      28.9,
+      43.1
+     ],
+     "box": [
+      25.0,
+      38.9,
+      32.8,
+      47.2
+     ],
+     "busy": 0.026
+    },
+    {
+     "at": [
+      14.8,
+      43.1
+     ],
+     "box": [
+      10.9,
+      38.9,
+      18.8,
+      47.2
+     ],
+     "busy": 0.026
+    },
+    {
+     "at": [
+      11.7,
+      31.9
+     ],
+     "box": [
+      7.8,
+      27.8,
+      15.6,
+      36.1
+     ],
+     "busy": 0.026
+    }
+   ]
+  },
+  "at": {
+   "Train": [
+    32.0,
+    56.0
+   ],
+   "patri par 0 m": [
+    60.3,
+    58.0
+   ],
+   "patri par 280 m": [
+    86.4,
+    58.0
+   ],
+   "Naap ki lakeer": [
+    73.0,
+    51.0
+   ],
+   "Ghadi": [
+    88.0,
+    35.5
+   ],
+   "Bindu": [
+    58.0,
+    45.0
+   ],
+   "train ka bindu wala roop": [
+    44.0,
+    45.0
+   ]
+  },
+  "parts": [
+   {
+    "id": "train",
+    "name": "Train",
+    "seen": "side",
+    "looks": "a long red passenger train with a cream-yellow band, locomotive at the right end, on the straight track",
+    "box": [
+     3.5,
+     53.5,
+     60.8,
+     58.0
+    ],
+    "inside": [
+     [
+      10.0,
+      56.0
+     ],
+     [
+      25.0,
+      56.0
+     ],
+     [
+      40.0,
+      56.0
+     ],
+     [
+      52.0,
+      56.0
+     ],
+     [
+      58.0,
+      55.5
+     ]
+    ],
+    "outside": [
+     [
+      20.0,
+      52.5
+     ],
+     [
+      45.0,
+      52.5
+     ],
+     [
+      20.0,
+      59.5
+     ],
+     [
+      45.0,
+      59.5
+     ],
+     [
+      66.0,
+      56.0
+     ],
+     [
+      2.0,
+      56.0
+     ]
+    ]
+   },
+   {
+    "id": "ghadi",
+    "name": "Ghadi",
+    "seen": "front",
+    "looks": "the round white face of a railway clock on a post, black frame, black hands, red second hand",
+    "box": [
+     85.0,
+     30.0,
+     91.0,
+     41.0
+    ],
+    "inside": [
+     [
+      88.0,
+      35.5
+     ]
+    ],
+    "outside": [
+     [
+      88.0,
+      44.0
+     ],
+     [
+      83.5,
+      35.5
+     ],
+     [
+      92.5,
+      35.5
+     ],
+     [
+      88.0,
+      28.0
+     ]
+    ]
+   }
+  ],
+  "type": "photo",
+  "areas": {
+   "patri par 0 m": {
+    "poly": [
+     [
+      99.8,
+      59.2
+     ],
+     [
+      99.8,
+      57.5
+     ],
+     [
+      88.4,
+      57.5
+     ],
+     [
+      87.8,
+      53.1
+     ],
+     [
+      87.0,
+      57.5
+     ],
+     [
+      0.0,
+      57.5
+     ]
+    ],
+    "box": [
+     0.0,
+     53.1,
+     99.8,
+     59.2
+    ],
+    "share": 0.7,
+    "by": "grow"
+   },
+   "patri par 280 m": {
+    "poly": [
+     [
+      0.0,
+      57.8
+     ],
+     [
+      0.8,
+      59.7
+     ],
+     [
+      99.8,
+      59.4
+     ],
+     [
+      99.8,
+      57.8
+     ]
+    ],
+    "box": [
+     0.0,
+     57.8,
+     99.8,
+     59.7
+    ],
+    "share": 2.0,
+    "by": "sam"
+   },
+   "Naap ki lakeer": {
+    "poly": [
+     [
+      0.0,
+      7.8
+     ],
+     [
+      0.0,
+      52.5
+     ],
+     [
+      99.8,
+      52.2
+     ],
+     [
+      99.8,
+      16.1
+     ],
+     [
+      98.0,
+      13.9
+     ],
+     [
+      95.2,
+      16.4
+     ],
+     [
+      90.9,
+      14.2
+     ],
+     [
+      89.1,
+      16.9
+     ],
+     [
+      85.9,
+      14.2
+     ],
+     [
+      83.1,
+      16.7
+     ],
+     [
+      56.1,
+      13.3
+     ],
+     [
+      45.6,
+      15.8
+     ],
+     [
+      33.8,
+      11.9
+     ],
+     [
+      15.8,
+      12.5
+     ],
+     [
+      14.4,
+      10.0
+     ],
+     [
+      11.9,
+      12.2
+     ],
+     [
+      10.0,
+      9.4
+     ]
+    ],
+    "box": [
+     0.0,
+     7.8,
+     99.8,
+     52.5
+    ],
+    "share": 38.2,
+    "by": "grow"
+   }
+  },
+  "areas_v": 5
+ },
+ "source": {
+  "faces": "aankh",
+  "clear": "aankh",
+  "at": "ai-place",
+  "parts": "ai-place",
+  "type": "ai-place",
+  "areas": "aankh"
+ },
+ "used_in": [],
+ "verdicts": [],
+ "file": "pictures/das-second.jpg"
+}

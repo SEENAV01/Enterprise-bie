@@ -1,0 +1,253 @@
+{
+ "schema": "bie.picture-card/1",
+ "id": "2e62abe5ff079f7c5446f74b99feb6dac8c8c3be",
+ "picture": "phone-naqsha",
+ "world": "Phone ka naqsha",
+ "size": [
+  1672,
+  941
+ ],
+ "prompt": "16:9 real photograph, natural colours, documentary quality, everything sharp from near to far (deep focus), soft morning daylight from the left. In the lower middle of the picture a person's hand (only the hand and wrist, no face, no body) holds a black smartphone sideways (landscape), its screen facing the camera: the phone from x 30 to x 72 and from y 38 to y 74, the hand holding it from below, fingers under the phone's bottom edge, nothing over the screen. The phone's screen (x 33 to x 69, y 41 to y 71) shows a clean simple map with no words at all: pale cream land, a few thin light-grey roads, one thin blue river, and one dark grey railway line that runs across the whole screen, gently curving, from its left end at x 35 y 60 to its right end at x 67 y 50. On that railway line, near its left end, at x 38 y 59, one small bright pink round dot (about 1.5 % of the picture wide) with a soft pink glow. The rest of the line, from the dot to its right end, is clear. Behind the phone, in the upper part of the picture, a flat North Indian field, and crossing it on a straight level track at y 22, from x 8 to x 92, a long Indian Railways passenger train going right: a red electric locomotive with a cream-yellow band at its front (right) end at x 90, followed by many red coaches with a cream-yellow band and a row of windows, the whole train in view and sharp, the phone and the hand below it, covering none of it. A pale sky above the train (y 4 to y 17). Below the phone, plain field. No people other than the hand. No text, no letters, no numbers, no logos, no icons, no signs anywhere on the screen or in the picture, no captions, no watermark.",
+ "naksha": {
+  "people": [],
+  "clear": {
+   "big": [
+    {
+     "at": [
+      34.4,
+      8.3
+     ],
+     "box": [
+      17.2,
+      2.8,
+      51.6,
+      13.9
+     ],
+     "busy": 0.058
+    },
+    {
+     "at": [
+      79.7,
+      8.3
+     ],
+     "box": [
+      62.5,
+      2.8,
+      96.9,
+      13.9
+     ],
+     "busy": 0.087
+    },
+    {
+     "at": [
+      48.4,
+      47.2
+     ],
+     "box": [
+      31.2,
+      41.7,
+      65.6,
+      52.8
+     ],
+     "busy": 0.262
+    },
+    {
+     "at": [
+      57.8,
+      69.4
+     ],
+     "box": [
+      40.6,
+      63.9,
+      75.0,
+      75.0
+     ],
+     "busy": 0.453
+    }
+   ],
+   "label": [
+    {
+     "at": [
+      23.4,
+      9.7
+     ],
+     "box": [
+      15.6,
+      5.6,
+      31.2,
+      13.9
+     ],
+     "busy": 0.019
+    },
+    {
+     "at": [
+      51.6,
+      9.7
+     ],
+     "box": [
+      43.8,
+      5.6,
+      59.4,
+      13.9
+     ],
+     "busy": 0.02
+    },
+    {
+     "at": [
+      75.0,
+      9.7
+     ],
+     "box": [
+      67.2,
+      5.6,
+      82.8,
+      13.9
+     ],
+     "busy": 0.035
+    },
+    {
+     "at": [
+      43.8,
+      48.6
+     ],
+     "box": [
+      35.9,
+      44.4,
+      51.6,
+      52.8
+     ],
+     "busy": 0.095
+    }
+   ],
+   "mark": [
+    {
+     "at": [
+      21.1,
+      9.7
+     ],
+     "box": [
+      17.2,
+      5.6,
+      25.0,
+      13.9
+     ],
+     "busy": 0.016
+    },
+    {
+     "at": [
+      47.7,
+      9.7
+     ],
+     "box": [
+      43.8,
+      5.6,
+      51.6,
+      13.9
+     ],
+     "busy": 0.019
+    },
+    {
+     "at": [
+      30.5,
+      9.7
+     ],
+     "box": [
+      26.6,
+      5.6,
+      34.4,
+      13.9
+     ],
+     "busy": 0.02
+    },
+    {
+     "at": [
+      77.3,
+      9.7
+     ],
+     "box": [
+      73.4,
+      5.6,
+      81.2,
+      13.9
+     ],
+     "busy": 0.027
+    }
+   ]
+  },
+  "at": {
+   "Bindu": [
+    34.6,
+    66.0
+   ],
+   "naqshe ka bindu": [
+    34.6,
+    66.0
+   ],
+   "naqshe ki rail line par baayein": [
+    34.6,
+    66.0
+   ],
+   "daayein": [
+    71.5,
+    52.2
+   ],
+   "Phone": [
+    50.0,
+    58.0
+   ],
+   "Train": [
+    48.0,
+    22.0
+   ]
+  },
+  "parts": [
+   {
+    "id": "bindu",
+    "name": "Bindu",
+    "seen": "front",
+    "looks": "a small bright pink glowing dot on the phone map's rail line",
+    "box": [
+     33.2,
+     64.2,
+     36.2,
+     68.0
+    ],
+    "inside": [
+     [
+      34.6,
+      66.0
+     ]
+    ],
+    "outside": [
+     [
+      31.0,
+      67.6
+     ],
+     [
+      38.5,
+      64.8
+     ],
+     [
+      34.6,
+      62.0
+     ],
+     [
+      34.6,
+      70.5
+     ]
+    ]
+   }
+  ],
+  "type": "photo"
+ },
+ "source": {
+  "faces": "aankh",
+  "clear": "aankh",
+  "at": "ai-place",
+  "parts": "ai-place",
+  "type": "ai-place"
+ },
+ "used_in": [],
+ "verdicts": [],
+ "file": "pictures/phone-naqsha.jpg"
+}

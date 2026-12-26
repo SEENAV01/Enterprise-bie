@@ -1,0 +1,674 @@
+{
+ "schema": "bie.studio-run/1",
+ "section": "studio",
+ "stage": "film",
+ "status": "needs_fix",
+ "maker": "claude (Claude Code on Navin's Claude plan, the bie-scene-planner skill); pictures by Codex image_gen",
+ "brain": "claude",
+ "model": "opus, effort xhigh",
+ "cost": {
+  "total_inr": 0.0
+ },
+ "error": null,
+ "steps": [
+  {
+   "step": "plan",
+   "reply": "for this film.\n  - Lines 17-19 move the 600 m train 280 m by cutting it out of the photo and sliding it, which PH-3 says should happen on the manch instead. BIE has no manch scene for it yet: a 600 m train at 100 km/h for 10 s.\n  - BIE also has no balance that tips on the words.\n  - I gave no place to the names \"kam\" and \"zyada\", which come from ordinary words in lines 18 and 20.\n  - The river under the bridge flows towards the camera, not along the bridge.\n\nFiles are in `/var/lib/bie/runs/ph17-film-21e-manch/work/`:\n- `plan.md`\n- `fixes.json`\n- `pictures.json`\n- `english.json`\n- `voices.json`",
+   "turns": 53,
+   "usage": {
+    "input_tokens": 6494141,
+    "output_tokens": 92520
+   },
+   "turn_log": {
+    "calls": 44,
+    "tools": {
+     "Grep": 21,
+     "Read": 19,
+     "Bash": 5,
+     "Write": 5,
+     "Glob": 2
+    },
+    "reads": {
+     "bie/brain/chhaya_film.py": 6,
+     "tools/vm_claude_film.py": 2,
+     "bie/brain/manch.py": 2,
+     ".claude/skills/bie-scene-planner/SKILL.md": 1,
+     "work/chhaya.json": 1,
+     ".claude/skills/bie-scene-planner/references/film-verdicts.md": 1,
+     ".claude/skills/bie-scene-planner/references/yaadein.md": 1,
+     ".claude/skills/bie-scene-planner/references/golden-prompts.md": 1,
+     ".claude/skills/bie-scene-planner/references/tools.md": 1,
+     ".claude/skills/bie-scene-planner/references/kya-try-kiya.md": 1,
+     "work/pictures.json": 1,
+     "bie/brain/studio_voice.py": 1
+    },
+    "writes": {
+     "Write work/plan.md": 1,
+     "Write work/fixes.json": 1,
+     "Write work/pictures.json": 1,
+     "Write work/english.json": 1,
+     "Write work/voices.json": 1
+    },
+    "checks": 0,
+    "searches": {
+     "manch @ tools/vm_claude_film.py": 1,
+     "def plan_task|PLAN_CODE|Manch|manch shot @ tools/vm_claude_film.py": 1,
+     "^def |\"id\":|f\"manch|prompt @ bie/brain/manch.py": 1,
+     "Manch|manch @ bie/brain/chhaya_film.py": 1,
+     "WORLD = |def on_stage @ bie/brain/manch.py": 1,
+     "def code_form @ tools/vm_claude_film.py": 1,
+     "PH-\\d|manch @ docs/roadmap/NIYAM.md": 1,
+     "approved base|boundary|seema|Bharat ka naksha|India map|map  @ docs/roadmap/NIYAM.md": 1,
+     "approved base|India boundary|boundary source|Survey of India @ /var/lib/bie/repo": 1,
+     "wali taraf @ bie/brain/chhaya_film.py": 1,
+     "states @ bie/brain/chhaya_film.py": 1,
+     "roop badalna|def change_form|\"roop @ bie/brain/chhaya_film.py": 1,
+     "ghadi|Ghadi @ bie/brain/chhaya_film.py": 1,
+     "\"abstract\"|abstract\\. @ bie/brain/chhaya_film.py": 1,
+     "bharna-khaali|\"bharna @ bie/brain/chhaya_film.py": 1,
+     "\"ghoomna\"|ghoomna @ bie/brain/chhaya_film.py": 1,
+     "look|colour|room|subtitle @ .claude/skills/bie-scene-planner/references/golden-kaise-bana.md": 1,
+     "Devanagari @ bie/brain/studio_voice.py": 1,
+     "needs\\.json|names.*prompt|prompt.*names @ tools": 1,
+     "def apply_fixes @ bie/brain/chhaya_film.py": 1,
+     "^ \" @ /var/lib/bie/runs/ph17-film-21e-manch/work": 1
+    },
+    "read_in_pieces": {
+     "bie/brain/chhaya_film.py": 6,
+     "tools/vm_claude_film.py": 2,
+     "bie/brain/manch.py": 2,
+     "bie/brain/studio_voice.py": 1
+    },
+    "context": {
+     "first": 34322,
+     "last": 250673,
+     "max": 250673,
+     "per_call": [
+      34322,
+      48388,
+      58533,
+      59042,
+      73717,
+      74288,
+      96343,
+      102983,
+      103881,
+      110993,
+      111416,
+      120093,
+      121569,
+      129099,
+      129482,
+      129789,
+      130046,
+      132119,
+      134744,
+      135587,
+      137914,
+      139777,
+      142694,
+      146556,
+      151700,
+      153585,
+      155045,
+      159054,
+      160873,
+      162273,
+      165022,
+      168883,
+      179912,
+      181349,
+      193410,
+      194197,
+      206089,
+      209204,
+      228258,
+      233325,
+      238114,
+      249579,
+      250221,
+      250673
+     ]
+    }
+   },
+   "notional_usd": 4.984333199999999,
+   "split": {
+    "input_tokens": 88,
+    "cache_read_input_tokens": 6258826,
+    "cache_creation_input_tokens": 235227,
+    "output_tokens": 92520
+   }
+  },
+  {
+   "step": "place",
+   "reply": "I've mapped all 7 worlds in `maps.json` and asked for one redraw (`rail-naksha`), because the map draws Mumbai at y 83, under the subtitle band, and Delhi at y 7, against the top edge. It also draws its model train about 13 % of the picture long, which works against line 5's \"na ke barabar\". `flips.json` is empty, since no picture is a grid of story frames.",
+   "turns": 17,
+   "usage": {
+    "input_tokens": 2480182,
+    "output_tokens": 19629
+   },
+   "turn_log": {
+    "calls": 9,
+    "tools": {
+     "Read": 11,
+     "Write": 3,
+     "Glob": 1,
+     "Grep": 1
+    },
+    "reads": {
+     "work/pictures-report.json": 1,
+     "work/pictures/ruled/phone-naqsha.jpg": 1,
+     "work/pictures/ruled/rail-naksha.jpg": 1,
+     "work/pictures/ruled/taraaju.jpg": 1,
+     "work/pictures/ruled/das-second.jpg": 1,
+     "work/pictures/ruled/kankar-train.jpg": 1,
+     "work/pictures/ruled/lattu.jpg": 1,
+     "work/pictures/ruled/nadi-pul.jpg": 1,
+     "bie/brain/chhaya_film.py": 1,
+     "work/pictures/ruled/pul-span.jpg": 1,
+     "work/pictures/ruled/plate-rail2.jpg": 1
+    },
+    "writes": {
+     "Write work/maps.json": 1,
+     "Write work/flips.json": 1,
+     "Write work/redraw.json": 1
+    },
+    "checks": 0,
+    "searches": {
+     "get\\(\"flow\"\\)|\\[\"flow\"\\] @ bie/brain/chhaya_film.py": 1
+    },
+    "read_in_pieces": {
+     "bie/brain/chhaya_film.py": 1
+    },
+    "context": {
+     "first": 253883,
+     "last": 300934,
+     "max": 300934,
+     "per_call": [
+      253883,
+      258235,
+      262580,
+      268912,
+      277561,
+      282710,
+      284470,
+      290897,
+      300934
+     ]
+    }
+   },
+   "notional_usd": 6.2650538,
+   "split": {
+    "input_tokens": 18,
+    "cache_read_input_tokens": 2429903,
+    "cache_creation_input_tokens": 50261,
+    "output_tokens": 19629
+   }
+  },
+  {
+   "step": "place again",
+   "reply": "The redrawn rail map is right, so I mapped it again in `maps.json`. Mumbai is now at y 75, above the subtitle band, and Delhi is at y 10. The model train is about 7 % of the picture tall, half its old length, which no longer works against line 5. The other six worlds keep their maps, and `flips.json` stays empty.",
+   "turns": 4,
+   "usage": {
+    "input_tokens": 911756,
+    "output_tokens": 3088
+   },
+   "turn_log": {
+    "calls": 3,
+    "tools": {
+     "Read": 2,
+     "Edit": 1
+    },
+    "reads": {
+     "work/pictures/ruled/rail-naksha.jpg": 1,
+     "work/pictures-report.json": 1
+    },
+    "writes": {
+     "Edit work/maps.json": 1
+    },
+    "checks": 0,
+    "searches": {},
+    "read_in_pieces": {},
+    "context": {
+     "first": 301194,
+     "last": 306715,
+     "max": 306715,
+     "per_call": [
+      301194,
+      303847,
+      306715
+     ]
+    }
+   },
+   "notional_usd": 6.554287199999999,
+   "split": {
+    "input_tokens": 8,
+    "cache_read_input_tokens": 905967,
+    "cache_creation_input_tokens": 5781,
+    "output_tokens": 3088
+   }
+  },
+  {
+   "step": "review",
+   "reply": "I fixed faults on 25 of the 38 lines in `film.json` and `placed.json` (`flips.json` stays empty) — worst, S10 (lines 28-38) played black for 74 s (\"no track found on the plate\"), so it's now a to-scale strip over the bridge photo — but couldn't run film_check (refused under every Python path), so the JSON is checked only by searching for broken commas; the rest is in `review.md` and `YAADEIN_NEW.md`.",
+   "turns": 158,
+   "usage": {
+    "input_tokens": 42333978,
+    "output_tokens": 100959
+   },
+   "turn_log": {
+    "calls": 90,
+    "tools": {
+     "Edit": 62,
+     "Read": 57,
+     "Grep": 18,
+     "Bash": 10,
+     "Glob": 7,
+     "Write": 3
+    },
+    "reads": {
+     "work/film.json": 11,
+     "bie/brain/studio_player.html": 7,
+     "bie/brain/studio_film.py": 3,
+     "tools/vm_claude_film.py": 2,
+     "work/watch.json": 1,
+     "work/form-report.json": 1,
+     "work/frames/01-0002.0.jpg": 1,
+     "work/frames/02-0009.0.jpg": 1,
+     "work/frames/03-0018.0.jpg": 1,
+     "work/frames/02-0012.5.jpg": 1,
+     "work/frames/03-0015.5.jpg": 1,
+     "work/frames/03-0020.5.jpg": 1,
+     "work/build-report.json": 1,
+     "work/placed.json": 1,
+     "work/frames/28-0182.0.jpg": 1,
+     "work/frames/34-0225.0.jpg": 1,
+     "bie/brain/manch.py": 1,
+     "work/frames/04-0027.0.jpg": 1,
+     "work/frames/05-0036.0.jpg": 1,
+     "work/frames/06-0046.0.jpg": 1,
+     "work/frames/08-0056.0.jpg": 1,
+     "work/frames/10-0066.0.jpg": 1,
+     "work/frames/12-0077.5.jpg": 1,
+     "work/frames/09-0060.5.jpg": 1,
+     "work/frames/13-0083.0.jpg": 1
+    },
+    "writes": {
+     "Edit work/film.json": 60,
+     "Edit work/placed.json": 2,
+     "Write work/placed.json": 1,
+     "Write work/review.md": 1,
+     "Write work/YAADEIN_NEW.md": 1
+    },
+    "checks": 5,
+    "searches": {
+     "manch @ tools/film_build.py": 1,
+     "'leave'|\"leave\"|case 'leave'|leave: @ bie/brain/studio_player.html": 1,
+     "k==='dot'|kind==='dot'|'dot' @ bie/brain/studio_player.html": 1,
+     "'dot'\\)|=== ?'dot'|what==='drop'|m\\.what=== @ bie/brain/studio_player.html": 1,
+     "^const COL=|const COL=\\{ @ bie/brain/studio_player.html": 1,
+     "\"id\": \"S\\d+\"|\"roman\": @ work/film.json": 1,
+     "a\\.do==='spin'|do==='spin'|a\\.turns @ bie/brain/studio_player.html": 1,
+     "function actDo|acts\\|\\|\\[\\]\\)\\.forEach|\\.acts @ bie/brain/studio_player.html": 1,
+     "acts.*\\[\"at\"\\]|a\\[\"at\"\\]|for a in .*acts @ bie/brain/studio_film.py": 1,
+     "^def word_times @ bie/brain/studio_film.py": 1,
+     "ac\\.kind==='move' @ bie/brain/studio_player.html": 1,
+     "allowedTools|allowed|film_check @ tools/vm_claude_film.py": 1,
+     "\\}\\s*\\n\\s*\\{|\\]\\s*\\n\\s*\"|\\}\\s*\\n\\s*\" @ work/film.json": 1,
+     ",\\s*[\\]\\}] @ work/film.json": 1,
+     ",\\s*[\\]\\}]|\\}\\s*\\n\\s*\\{|\\]\\s*\\n\\s*\"|\\}\\s*\\n\\s*\" @ work/placed.json": 1,
+     "\"\\s*\\n\\s*\"|\\d\\s*\\n\\s*\"|true\\s*\\n\\s*\"|false\\s*\\n\\s*\" @ work/film.json": 1,
+     "\\}\\s*\\{|\\]\\s*\\[|\"\\s+\"|\\}\\s*\"[a-z_]+\":|\\]\\s*\"[a-z_]+\": @ work/film.json": 1,
+     "prerequisite @ bie/brain/studio_film.py": 1
+    },
+    "read_in_pieces": {
+     "work/film.json": 11,
+     "bie/brain/studio_player.html": 7,
+     "bie/brain/studio_film.py": 3,
+     "tools/vm_claude_film.py": 2,
+     "bie/brain/manch.py": 1
+    },
+    "context": {
+     "first": 308182,
+     "last": 559336,
+     "max": 559336,
+     "per_call": [
+      308182,
+      343387,
+      344706,
+      346083,
+      347284,
+      355299,
+      359121,
+      362108,
+      362941,
+      371527,
+      375368,
+      386917,
+      388230,
+      391008,
+      392190,
+      393241,
+      394855,
+      395844,
+      403456,
+      404861,
+      408467,
+      408748,
+      409255,
+      410696,
+      413338,
+      416988,
+      420117,
+      429602,
+      431317,
+      433429,
+      434408,
+      436692,
+      438309,
+      439823,
+      441639,
+      444970,
+      446760,
+      457844,
+      458515,
+      463661,
+      468324,
+      469994,
+      480955,
+      487801,
+      496538,
+      496968,
+      501320,
+      506351,
+      510453,
+      511027,
+      511786,
+      512643,
+      513437,
+      514176,
+      514631,
+      515068,
+      515493,
+      516093,
+      517633,
+      518874,
+      519767,
+      521364,
+      522774,
+      523494,
+      524613,
+      526561,
+      527327,
+      529162,
+      530825,
+      531652,
+      533828,
+      535363,
+      536728,
+      537727,
+      538236,
+      539845,
+      540563,
+      541136,
+      544767,
+      547256,
+      548443,
+      549230,
+      550270,
+      551058,
+      551442,
+      552403,
+      554241,
+      554889,
+      558927,
+      559336
+     ]
+    }
+   },
+   "notional_usd": 19.011390599999988,
+   "split": {
+    "input_tokens": 180,
+    "cache_read_input_tokens": 42081177,
+    "cache_creation_input_tokens": 252621,
+    "output_tokens": 100959
+   }
+  }
+ ],
+ "chhaya": {
+  "from": "https://raw.githubusercontent.com/SEENAV01/Enterprise-bie/blindtest-results/runs/vm-ph7-chhaya-21-brain-studio",
+  "lines": 38,
+  "worlds": 7,
+  "things": 15
+ },
+ "manch": {
+  "scenes": [
+   {
+    "naam": "600 metre ki train, 400 metre ka pul",
+    "lines": 11
+   }
+  ],
+  "waiting": []
+ },
+ "form": {
+  "by": "code",
+  "shots": 10,
+  "worlds": 7,
+  "gaps": 7,
+  "missing_voices": 0,
+  "checks": 8,
+  "unshown": [
+   "line 9: Taraaju goes somewhere, and the picture has no cut part of it; its road is drawn",
+   "line 10: bharna-khaali, but nothing of the kit fills and no water rises",
+   "line 12: bharna-khaali, but nothing of the kit fills and no water rises",
+   "line 13: bharna-khaali, but nothing of the kit fills and no water rises",
+   "line 18: naapna, but the map gives no two levels to measure between",
+   "line 19: tootna with no wrong idea drawn before it and nothing BIE can split",
+   "line 23: bharna-khaali, but nothing of the kit fills and no water rises"
+  ]
+ },
+ "tools": {
+  "python": "/var/lib/bie/voice-venv/bin/python",
+  "parts_extras": {
+   "installed": false
+  },
+  "three": "/var/lib/bie/film-tools/node_modules/three",
+  "mathjax": "/var/lib/bie/film-tools",
+  "opencv": "4.10.0",
+  "torch": "2.6.0+cpu",
+  "browser": "ok"
+ },
+ "held": [],
+ "times": {
+  "claude: plan": 15.46,
+  "codex: pictures": 7.31,
+  "pairs measured": 0.0,
+  "claude: place": 3.5,
+  "codex: pictures again": 1.36,
+  "claude: place again": 0.55,
+  "waited for the machine": 9.81,
+  "eyes": 0.4,
+  "code: form": 0.01,
+  "build 1": 1.88,
+  "look 1": 1.2,
+  "frames": 0.0,
+  "claude: review": 18.51,
+  "build 2": 0.6,
+  "look 2": 1.6,
+  "render mp4": 6.22,
+  "mp4": 0.47
+ },
+ "notional_usd": 36.8151,
+ "colour_key": {
+  "book": "",
+  "fixed": [],
+  "kosh": []
+ },
+ "pictures": {
+  "wanted": 11,
+  "made": 11,
+  "failed": [],
+  "redrawn": 1
+ },
+ "almaari": {
+  "from_almaari": 0,
+  "new_cards": 7,
+  "filled": [],
+  "missing": [],
+  "faces_by_eyes": true,
+  "sam": true
+ },
+ "sawaal": {
+  "asked": 32,
+  "passed": 24,
+  "failed": [
+   "L21: 'bindu nahi' is on the screen — 'bindu nahi' not shown",
+   "L28: '600 m' is on the screen — '600 m' not shown",
+   "L28: '400 m' is on the screen — '400 m' not shown",
+   "L28: '20 m har second' is on the screen — '20 m har second' not shown",
+   "L30: 'yahan utre tab paar' is on the screen — 'yahan utre tab paar' not shown",
+   "L31: '0 s' is on the screen — '0 s' not shown",
+   "L34: '1000 m' is on the screen — '1000 m' not shown",
+   "L35: '1000 ÷ 20 = 50 s' is on the screen — '1000 ÷ 20 = 50 s' not shown"
+  ],
+  "unchecked": 52
+ },
+ "first_build": {
+  "problems": [
+   "S8 sentence 1: 4 pins; at most 3 per sentence",
+   "S2 sentence 3: the line says a part 'chhod' but nothing moves; show it on the part (acts)",
+   "S2 sentence 5: part 'Train' leaves here but the line does not name it (dikhaya = bola)",
+   "S3: the photo asks for a 'model'; a photo shows the real thing where it is, at its real size (a real dam and its turbine, not a model of them)",
+   "no sentence is a prerequisite (what the learner must know first); every film has at least one"
+  ],
+  "dream_problems": [
+   "S10: the manch stage could not be made: ValueError: no track found on the plate"
+  ],
+  "missing": [
+   "S10"
+  ],
+  "cuts": [],
+  "minutes": 3.8
+ },
+ "frames": 505,
+ "session_steps": 4,
+ "mp4_how": "render",
+ "mp4_parts": {
+  "cut_at_shot": 6,
+  "seam": 1.91,
+  "redone": false,
+  "minutes": [
+   5.3,
+   4.45
+  ]
+ },
+ "problems": [
+  "S1 sentence 2: a move needs 2 to 6 points [x, y] in 0..100",
+  "S4 sentence 1: a move needs 2 to 6 points [x, y] in 0..100",
+  "S6 sentence 1: a move needs 2 to 6 points [x, y] in 0..100",
+  "S6 sentence 1: a move needs 2 to 6 points [x, y] in 0..100",
+  "S4 sentence 1: part 'Ghadi' spins here but the line does not name it (dikhaya = bola)",
+  "S3: the photo asks for a 'toy'; a photo shows the real thing where it is, at its real size (a real dam and its turbine, not a model of them)",
+  "S1 sentence 2: dot ends at 'daayein', which the line does not say; to is the place the line itself names (rule E1)",
+  "S4 sentence 1: dot ends at 'Mumbai', which the line does not say; to is the place the line itself names (rule E1)",
+  "S6 sentence 1: dot ends at 'Mumbai', which the line does not say; to is the place the line itself names (rule E1)",
+  "S6 sentence 1: dot ends at 'Mumbai', which the line does not say; to is the place the line itself names (rule E1)",
+  "S6 sentence 1: dot ends at 'Mumbai', which the line does not say; to is the place the line itself names (rule E1)",
+  "S10 sentence 6: dot ends at 'aage', which the line does not say; to is the place the line itself names (rule E1)",
+  "S10 sentence 7: dot ends at 'aage', which the line does not say; to is the place the line itself names (rule E1)",
+  "S10 sentence 8: dot ends at '1000 m', which the line does not say; to is the place the line itself names (rule E1)",
+  "S8: the aside maps the analogy in a pin (\"baandh = membrane\")",
+  "S10: place names what this picture shows in 1 to 4 words (\"Thylakoid\", \"ATP synthase\")",
+  "line 2 (S1): the screen stays still for 4.0 s",
+  "line 3 (S1): the screen stays still for 5.0 s",
+  "line 3 (S1): words cover each other: ?Par kya lagbhag 600 metre lambi train k / lagbhag 600 m",
+  "line 5 (S2): text outside the frame: raasta = train × 1062, raasta = train × 1150, raasta = train × 1238, raasta = train × 1327, raasta = train × 1415, raasta = train × 1504, raasta = train × 1592, raasta = train × 1681, raasta = train × 1769, raasta = train × 177, raasta = train × 1858, raasta = train × 1946, raasta = train × 2035, raasta = train × 2123, raasta = train × 2212, raasta = train × 2300, raasta = train × 265, raasta = train × 354, raasta = train × 442, raasta = train × 531, raasta = train × 619, raasta = train × 708, raasta = train × 796, raasta = train × 88, raasta = train × 885, raasta = train × 973",
+  "line 6 (S2): text outside the frame: raasta = train × 2300",
+  "line 6 (S2): the stroke raah4 runs through the word 'POINT OBJECT'",
+  "line 6 (S2): the stroke bindu6 runs through the word 'bas bindu'",
+  "line 7 (S2): the stroke raah4 runs through the word 'APPROXIMATION'",
+  "line 7 (S2): the stroke raah4 runs through the word 'POINT OBJECT'",
+  "line 7 (S2): the stroke bindu6 runs through the word 'bas bindu'",
+  "line 8 (S2): the stroke raah4 runs through the word 'APPROXIMATION'",
+  "line 11 (S3): the screen stays still for 3.5 s",
+  "line 13 (S3): the screen stays still for 6.0 s",
+  "line 16 (S4): words cover each other: Delhi / lagbhag sahi tasveer",
+  "line 17 (S5): the screen stays still for 6.5 s",
+  "line 18 (S5): the screen stays still for 5.5 s",
+  "line 20 (S6): words cover each other: Delhi / lagbhag sahi tasveer",
+  "line 20 (S6): a moving thing stays hidden under 'bindu' for 1.0 s",
+  "line 21 (S7): the screen stays still for 3.5 s",
+  "line 22 (S7): text outside the frame: chhoti cheez = bindu, kankar: bindu, train: nahi",
+  "line 23 (S7): text under the subtitle: chhoti cheez = bindu, kankar: bindu, train: nahi",
+  "line 24 (S8): the screen stays still for 3.5 s",
+  "line 25 (S8): the screen stays still for 4.0 s",
+  "line 28 (S10): the screen stays still for 8.5 s",
+  "line 29 (S10): the screen stays still for 4.5 s",
+  "line 30 (S10): the screen stays still for 3.5 s",
+  "line 31 (S10): the screen stays still for 3.5 s",
+  "line 32 (S10): the screen stays still for 7.0 s",
+  "line 33 (S10): the screen stays still for 7.5 s",
+  "line 33 (S10): the form moves something here, yet the screen moved on only 0 % of its frames and stood still 7.5 s",
+  "line 34 (S10): the screen stays still for 11.0 s",
+  "line 34 (S10): the stroke d2_34 runs through the word '400 m (pul)'",
+  "line 34 (S10): the form moves something here, yet the screen moved on only 4 % of its frames and stood still 11.0 s",
+  "line 35 (S10): words cover each other: 50 s / 600 m (train)",
+  "line 35 (S10): the stroke d2_34 runs through the word '400 m (pul)'",
+  "line 37 (S10): the screen stays still for 5.5 s",
+  "line 37 (S10): words cover each other: 50 s / chali doori 1000 m",
+  "line 38 (S10): the screen stays still for 4.5 s",
+  "line 38 (S10): words cover each other: 50 s / chali doori 1000 m",
+  "line 24 (S8): words that stand out too little from their ground (under 3:1): 'formula' 2:1",
+  "line 25 (S8): words that stand out too little from their ground (under 3:1): 'Bindu' 1.56:1",
+  "line 26 (S8): words that stand out too little from their ground (under 3:1): 'Bindu' 1.66:1",
+  "on a phone held upright the line's thing is under 40' on 6 of 8 lines: line 16 39.0', line 29 33.5', line 32 33.5', line 33 33.5', line 34 34.1', line 35 34.7'"
+ ],
+ "film": "h2-1e",
+ "played": true,
+ "for_navin": {
+  "ready": false,
+  "unshown": 7,
+  "problems": 59
+ },
+ "made": {
+  "schema": "bie.claude-film-made/1",
+  "done": [
+   "plan",
+   "pictures",
+   "place",
+   "place again",
+   "review"
+  ],
+  "pictures": [
+   "coach-red",
+   "das-second",
+   "engine-red",
+   "kankar-train",
+   "lattu",
+   "nadi-pul",
+   "phone-naqsha",
+   "plate-rail2",
+   "pul-span",
+   "rail-naksha",
+   "taraaju"
+  ],
+  "ids": {
+   "coach-red": "3c69c89c36a689dce8c9a7432799f3c353d8b7f7",
+   "das-second": "66aa459b57bf16cd5f97a01fc20b86ec0cbd43f5",
+   "engine-red": "d66ded953103195ccfb9a07dcb388f56c842f77a",
+   "kankar-train": "fd71386b1e130aadb302e0fab40bd304e6e84de2",
+   "lattu": "909bce2ac1198d56746b4cacc0d77e3ef63a4811",
+   "nadi-pul": "9a53421434b846aaac753f33d624fff108ef8029",
+   "phone-naqsha": "2e62abe5ff079f7c5446f74b99feb6dac8c8c3be",
+   "plate-rail2": "528eb5340eb83da0ae1872132fb9314fea111ca6",
+   "pul-span": "72c1df8fd90279000626108c8b82af6bbfddc841",
+   "rail-naksha": "8b5a1d5b87aebdb3f48f25fb45ee670425df5046",
+   "taraaju": "0b01cf0bcf678b076b59c90ce2f429f0c5f5193c"
+  }
+ },
+ "usage": {
+  "input_tokens": 52220057,
+  "output_tokens": 216196
+ },
+ "minutes": 69.1
+}

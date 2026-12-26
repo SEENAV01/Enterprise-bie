@@ -1,0 +1,154 @@
+{
+ "Phone ka naqsha": {
+  "names": [
+   "Bindu",
+   "daayein",
+   "naqshe ka bindu",
+   "naqshe ki rail line par baayein",
+   "Phone",
+   "Train"
+  ],
+  "people": false,
+  "parts": [
+   "Bindu"
+  ],
+  "levels": false,
+  "air": false,
+  "flow": "gaadi ka bindu naqshe ki line par chalta rahe",
+  "dive_from": "",
+  "turn_after": ""
+ },
+ "Rail ka naksha": {
+  "names": [
+   "Bindu",
+   "Car",
+   "Delhi",
+   "Ghadi",
+   "Hawai jahaaz",
+   "kam",
+   "kam wali taraf",
+   "Kota",
+   "lagbhag 1400 km",
+   "lagbhag sahi tasveer",
+   "Mumbai",
+   "Rail line",
+   "Train",
+   "zyada",
+   "zyada wali taraf"
+  ],
+  "people": false,
+  "parts": [
+   "Train",
+   "Bindu",
+   "Ghadi"
+  ],
+  "levels": false,
+  "air": false,
+  "flow": "",
+  "dive_from": "",
+  "turn_after": "Taraaju"
+ },
+ "Taraaju": {
+  "names": [
+   "aapke sawaal ka samay",
+   "baayein",
+   "bahut chhota",
+   "beech",
+   "daayein",
+   "Ghadi",
+   "kaanta (beech)",
+   "mota jawab",
+   "much smaller",
+   "palde wali ghadi",
+   "Rail line",
+   "sateek jawab",
+   "sawaal?",
+   "Taraaju",
+   "Train"
+  ],
+  "people": false,
+  "parts": [],
+  "levels": false,
+  "air": false,
+  "flow": "",
+  "dive_from": "",
+  "turn_after": ""
+ },
+ "Das second ka safar": {
+  "names": [
+   "Bindu",
+   "Ghadi",
+   "kam",
+   "kam wali taraf",
+   "Naap ki lakeer",
+   "patri par 0 m",
+   "patri par 280 m",
+   "Train",
+   "train ka bindu wala roop",
+   "zyada",
+   "zyada wali taraf"
+  ],
+  "people": false,
+  "parts": [
+   "Train",
+   "Ghadi"
+  ],
+  "levels": true,
+  "air": false,
+  "flow": "",
+  "dive_from": "",
+  "turn_after": ""
+ },
+ "Kankar aur train": {
+  "names": [
+   "Bindu",
+   "Kankar",
+   "Taraaju",
+   "Train"
+  ],
+  "people": false,
+  "parts": [],
+  "levels": false,
+  "air": false,
+  "flow": "",
+  "dive_from": "",
+  "turn_after": ""
+ },
+ "Lattu": {
+  "names": [
+   "aage",
+   "Bindu",
+   "Ghoomne ka teer",
+   "Lattu",
+   "lattu ka apni jagah ghoomna",
+   "lattu ki khadi line",
+   "neeche",
+   "peeche",
+   "upar"
+  ],
+  "people": false,
+  "parts": [
+   "Bindu",
+   "Ghoomne ka teer",
+   "Lattu"
+  ],
+  "levels": false,
+  "air": false,
+  "flow": "lattu apni axis par ghoomta rahe",
+  "dive_from": "",
+  "turn_after": ""
+ },
+ "Nadi ka pul": {
+  "names": [
+   "Pul",
+   "Train"
+  ],
+  "people": false,
+  "parts": [],
+  "levels": false,
+  "air": false,
+  "flow": "nadi ka paani pul ke neeche behta rahe",
+  "dive_from": "",
+  "turn_after": ""
+ }
+}

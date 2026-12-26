@@ -1,0 +1,60 @@
+{
+ "gaps": [
+  "line 9: Taraaju goes somewhere, and the picture has no cut part of it; its road is drawn",
+  "line 10: bharna-khaali, but nothing of the kit fills and no water rises",
+  "line 12: bharna-khaali, but nothing of the kit fills and no water rises",
+  "line 13: bharna-khaali, but nothing of the kit fills and no water rises",
+  "line 18: naapna, but the map gives no two levels to measure between",
+  "line 19: tootna with no wrong idea drawn before it and nothing BIE can split",
+  "line 23: bharna-khaali, but nothing of the kit fills and no water rises"
+ ],
+ "shots": 10,
+ "lines": 38,
+ "jagah": [
+  "L8: the name 'lagbhag sahi tasveer' keeps off the picture's parts ([70.0, 40.0] -> [66.9, 30.0])",
+  "L15: the name 'aapke sawaal ka samay' keeps off the picture's parts ([88.0, 70.0] -> [85.2, 60.0])",
+  "L26: the name 'bindu nahi' keeps off the picture's parts ([76.2, 52.8] -> [73.2, 52.8])"
+ ],
+ "manch": [
+  "S10"
+ ],
+ "raftaar": {
+  "drishya_second": 24.8,
+  "sabse_lamba": 76.3
+ },
+ "missing_voices": 0,
+ "checks": {
+  "problems": [
+   "S8 sentence 1: 4 pins; at most 3 per sentence",
+   "S2 sentence 3: the line says a part 'chhod' but nothing moves; show it on the part (acts)",
+   "S2 sentence 5: part 'Train' leaves here but the line does not name it (dikhaya = bola)",
+   "S3: the photo asks for a 'model'; a photo shows the real thing where it is, at its real size (a real dam and its turbine, not a model of them)",
+   "S3 sentence 1: the chhaya asks this line to show a thing that moves (kriya aana-jaana), but nothing on the screen moves or changes; show it (a move, a part's act, an effect, a step)",
+   "S3 sentence 4: the chhaya asks this line to show a thing that fills (kriya bharna-khaali), but nothing on the screen moves or changes; show it (a move, a part's act, an effect, a step)",
+   "no sentence is a prerequisite (what the learner must know first); every film has at least one"
+  ],
+  "pictures": [
+   "shot S10: no picture in pictures.json"
+  ]
+ },
+ "fixes": [
+  "line 9 dekhna: 'khaali taraaju ka kaanta idhar-udhar dagmagaye aur kisi taraf na tike; sawaal chaal se' -> 'taraaju ka kaanta idhar-udhar dagmagaye aur kisi taraf na tike; sawaal chaal se'",
+  "line 18 dekhna: '280 m ki lakeer train ki 600 m lambai ke bagal mein rakhi jaaye: lakeer train se chhoti; chhote taraaju ke dono palde lagbhag barabar' -> '280 m ki naap ki lakeer train ki 600 m lambai ke bagal mein rakhi jaaye: lakeer train se chhoti, train ki aadhi lambai se bhi chhoti; dono kuch sau metre ke, 1400 km jaisa bada farq nahi'",
+  "line 25 cheezein: ['Bindu', 'Ghoomne ka teer'] -> ['Ghoomne ka teer', 'Bindu']"
+ ],
+ "sawaal": {
+  "asked": 32,
+  "passed": 24,
+  "failed": [
+   "L21: 'bindu nahi' is on the screen — 'bindu nahi' not shown",
+   "L28: '600 m' is on the screen — '600 m' not shown",
+   "L28: '400 m' is on the screen — '400 m' not shown",
+   "L28: '20 m har second' is on the screen — '20 m har second' not shown",
+   "L30: 'yahan utre tab paar' is on the screen — 'yahan utre tab paar' not shown",
+   "L31: '0 s' is on the screen — '0 s' not shown",
+   "L34: '1000 m' is on the screen — '1000 m' not shown",
+   "L35: '1000 ÷ 20 = 50 s' is on the screen — '1000 ÷ 20 = 50 s' not shown"
+  ],
+  "unchecked": 52
+ }
+}

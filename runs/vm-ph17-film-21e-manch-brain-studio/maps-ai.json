@@ -1,0 +1,845 @@
+{
+ "schema": "bie.world-map/1",
+ "look": "Train: red locomotive and red coaches with a cream-yellow band (a small red model train on the map and the balance); Bindu: a small bright pink dot; Ghadi: round, black frame, white dial, one long second hand; Taraaju: old brass; Lattu: red and yellow pinwheel stripes; Ghoomne ka teer: a bright yellow ring arrow; Pul: grey steel truss on concrete piers over a brown river; Kankar: a smooth grey pebble",
+ "worlds": {
+  "Phone ka naqsha": {
+   "picture": "phone-naqsha",
+   "type": "photo",
+   "at": {
+    "Bindu": [
+     34.6,
+     66.0
+    ],
+    "naqshe ka bindu": [
+     34.6,
+     66.0
+    ],
+    "naqshe ki rail line par baayein": [
+     34.6,
+     66.0
+    ],
+    "daayein": [
+     71.5,
+     52.2
+    ],
+    "Phone": [
+     50.0,
+     58.0
+    ],
+    "Train": [
+     48.0,
+     22.0
+    ]
+   },
+   "clear": [
+    [
+     12,
+     45
+    ],
+    [
+     88,
+     45
+    ],
+    [
+     88,
+     70
+    ]
+   ],
+   "parts": [
+    {
+     "id": "bindu",
+     "name": "Bindu",
+     "seen": "front",
+     "looks": "a small bright pink glowing dot on the phone map's rail line",
+     "box": [
+      33.2,
+      64.2,
+      36.2,
+      68.0
+     ],
+     "inside": [
+      [
+       34.6,
+       66.0
+      ]
+     ],
+     "outside": [
+      [
+       31.0,
+       67.6
+      ],
+      [
+       38.5,
+       64.8
+      ],
+      [
+       34.6,
+       62.0
+      ],
+      [
+       34.6,
+       70.5
+      ]
+     ]
+    }
+   ]
+  },
+  "Rail ka naksha": {
+   "picture": "rail-naksha",
+   "type": "cutaway",
+   "at": {
+    "Delhi": [
+     59.5,
+     10.5
+    ],
+    "Bindu": [
+     59.8,
+     15.0
+    ],
+    "Train": [
+     58.5,
+     20.0
+    ],
+    "Car": [
+     48.5,
+     25.0
+    ],
+    "Hawai jahaaz": [
+     70.0,
+     25.0
+    ],
+    "Kota": [
+     52.0,
+     38.0
+    ],
+    "Mumbai": [
+     26.0,
+     75.0
+    ],
+    "Rail line": [
+     [
+      59.8,
+      15.0
+     ],
+     [
+      58.5,
+      20.0
+     ],
+     [
+      57.5,
+      24.0
+     ],
+     [
+      56.0,
+      30.0
+     ],
+     [
+      54.0,
+      35.0
+     ],
+     [
+      52.0,
+      38.0
+     ],
+     [
+      50.0,
+      42.0
+     ],
+     [
+      48.0,
+      47.0
+     ],
+     [
+      45.0,
+      53.0
+     ],
+     [
+      41.0,
+      57.5
+     ],
+     [
+      37.0,
+      59.5
+     ],
+     [
+      33.0,
+      63.0
+     ],
+     [
+      30.0,
+      67.0
+     ],
+     [
+      28.0,
+      71.0
+     ]
+    ],
+    "lagbhag 1400 km": [
+     66.0,
+     50.0
+    ],
+    "lagbhag sahi tasveer": [
+     70.0,
+     40.0
+    ],
+    "Ghadi": [
+     91.5,
+     30.5
+    ]
+   },
+   "clear": [
+    [
+     66,
+     50
+    ],
+    [
+     72,
+     64
+    ],
+    [
+     20,
+     20
+    ]
+   ],
+   "parts": [
+    {
+     "id": "train",
+     "name": "Train",
+     "seen": "",
+     "looks": "a tiny red model train lying along the rail line just south of Delhi",
+     "box": [
+      56.5,
+      15.8,
+      60.5,
+      24.2
+     ],
+     "inside": [
+      [
+       59.3,
+       17.5
+      ],
+      [
+       58.5,
+       20.5
+      ],
+      [
+       57.8,
+       23.0
+      ]
+     ],
+     "outside": [
+      [
+       61.5,
+       20.0
+      ],
+      [
+       56.0,
+       19.0
+      ],
+      [
+       57.0,
+       26.5
+      ],
+      [
+       59.8,
+       15.0
+      ]
+     ]
+    },
+    {
+     "id": "bindu",
+     "name": "Bindu",
+     "seen": "front",
+     "looks": "a small bright pink dot on the rail line just below Delhi",
+     "box": [
+      59.0,
+      14.0,
+      60.6,
+      15.9
+     ],
+     "inside": [
+      [
+       59.8,
+       15.0
+      ]
+     ],
+     "outside": [
+      [
+       59.6,
+       17.0
+      ],
+      [
+       62.0,
+       15.0
+      ],
+      [
+       57.5,
+       15.0
+      ],
+      [
+       59.8,
+       12.5
+      ]
+     ]
+    },
+    {
+     "id": "ghadi",
+     "name": "Ghadi",
+     "seen": "front",
+     "looks": "the round face of a stopwatch lying face up on the table, black frame, white dial, one second hand",
+     "box": [
+      87.0,
+      22.0,
+      96.0,
+      38.5
+     ],
+     "inside": [
+      [
+       91.5,
+       30.5
+      ]
+     ],
+     "outside": [
+      [
+       91.5,
+       18.5
+      ],
+      [
+       85.5,
+       30.5
+      ],
+      [
+       98.0,
+       30.5
+      ],
+      [
+       91.5,
+       41.0
+      ]
+     ]
+    }
+   ]
+  },
+  "Taraaju": {
+   "picture": "taraaju",
+   "type": "photo",
+   "at": {
+    "kaanta (beech)": [
+     48.5,
+     11.0
+    ],
+    "beech": [
+     48.5,
+     11.0
+    ],
+    "baayein": [
+     43.0,
+     10.0
+    ],
+    "daayein": [
+     55.0,
+     10.0
+    ],
+    "Taraaju": [
+     46.3,
+     45.0
+    ],
+    "Train": [
+     23.0,
+     44.0
+    ],
+    "Rail line": [
+     65.0,
+     66.0
+    ],
+    "Ghadi": [
+     74.0,
+     62.0
+    ],
+    "palde wali ghadi": [
+     74.0,
+     62.0
+    ],
+    "much smaller": [
+     21.0,
+     61.0
+    ],
+    "bahut chhota": [
+     21.0,
+     68.0
+    ],
+    "sateek jawab": [
+     88.0,
+     18.0
+    ],
+    "sawaal?": [
+     88.0,
+     36.0
+    ],
+    "mota jawab": [
+     88.0,
+     54.0
+    ],
+    "aapke sawaal ka samay": [
+     88.0,
+     70.0
+    ]
+   },
+   "clear": [
+    [
+     10,
+     25
+    ],
+    [
+     88,
+     45
+    ],
+    [
+     30,
+     66
+    ]
+   ]
+  },
+  "Das second ka safar": {
+   "picture": "das-second",
+   "type": "photo",
+   "at": {
+    "Train": [
+     32.0,
+     56.0
+    ],
+    "patri par 0 m": [
+     60.3,
+     58.0
+    ],
+    "patri par 280 m": [
+     86.4,
+     58.0
+    ],
+    "Naap ki lakeer": [
+     73.0,
+     51.0
+    ],
+    "Ghadi": [
+     88.0,
+     35.5
+    ],
+    "Bindu": [
+     58.0,
+     45.0
+    ],
+    "train ka bindu wala roop": [
+     44.0,
+     45.0
+    ]
+   },
+   "clear": [
+    [
+     30,
+     25
+    ],
+    [
+     60,
+     25
+    ],
+    [
+     50,
+     72
+    ]
+   ],
+   "parts": [
+    {
+     "id": "train",
+     "name": "Train",
+     "seen": "side",
+     "looks": "a long red passenger train with a cream-yellow band, locomotive at the right end, on the straight track",
+     "box": [
+      3.5,
+      53.5,
+      60.8,
+      58.0
+     ],
+     "inside": [
+      [
+       10.0,
+       56.0
+      ],
+      [
+       25.0,
+       56.0
+      ],
+      [
+       40.0,
+       56.0
+      ],
+      [
+       52.0,
+       56.0
+      ],
+      [
+       58.0,
+       55.5
+      ]
+     ],
+     "outside": [
+      [
+       20.0,
+       52.5
+      ],
+      [
+       45.0,
+       52.5
+      ],
+      [
+       20.0,
+       59.5
+      ],
+      [
+       45.0,
+       59.5
+      ],
+      [
+       66.0,
+       56.0
+      ],
+      [
+       2.0,
+       56.0
+      ]
+     ]
+    },
+    {
+     "id": "ghadi",
+     "name": "Ghadi",
+     "seen": "front",
+     "looks": "the round white face of a railway clock on a post, black frame, black hands, red second hand",
+     "box": [
+      85.0,
+      30.0,
+      91.0,
+      41.0
+     ],
+     "inside": [
+      [
+       88.0,
+       35.5
+      ]
+     ],
+     "outside": [
+      [
+       88.0,
+       44.0
+      ],
+      [
+       83.5,
+       35.5
+      ],
+      [
+       92.5,
+       35.5
+      ],
+      [
+       88.0,
+       28.0
+      ]
+     ]
+    }
+   ]
+  },
+  "Kankar aur train": {
+   "picture": "kankar-train",
+   "type": "photo",
+   "at": {
+    "Kankar": [
+     12.5,
+     74.5
+    ],
+    "Taraaju": [
+     27.5,
+     64.0
+    ],
+    "Train": [
+     62.0,
+     50.0
+    ],
+    "Bindu": [
+     45.0,
+     20.0
+    ]
+   },
+   "clear": [
+    [
+     50,
+     15
+    ],
+    [
+     70,
+     25
+    ],
+    [
+     75,
+     72
+    ]
+   ]
+  },
+  "Lattu": {
+   "picture": "lattu",
+   "type": "photo",
+   "at": {
+    "Lattu": [
+     18.0,
+     56.0
+    ],
+    "lattu ki khadi line": [
+     23.3,
+     49.0
+    ],
+    "lattu ka apni jagah ghoomna": [
+     30.0,
+     36.0
+    ],
+    "Bindu": [
+     70.2,
+     49.8
+    ],
+    "Ghoomne ka teer": [
+     70.2,
+     34.4
+    ],
+    "peeche": [
+     56.0,
+     50.0
+    ],
+    "aage": [
+     84.5,
+     50.0
+    ],
+    "upar": [
+     70.2,
+     28.0
+    ],
+    "neeche": [
+     70.2,
+     71.5
+    ]
+   },
+   "clear": [
+    [
+     50,
+     15
+    ],
+    [
+     50,
+     82
+    ],
+    [
+     88,
+     20
+    ]
+   ],
+   "parts": [
+    {
+     "id": "lattu",
+     "name": "Lattu",
+     "seen": "front",
+     "looks": "a wooden spinning top seen from straight above: a round body with red and yellow pinwheel stripes and a dark knob at its centre",
+     "box": [
+      10.0,
+      25.0,
+      36.5,
+      73.0
+     ],
+     "inside": [
+      [
+       23.3,
+       49.0
+      ],
+      [
+       17.0,
+       38.0
+      ],
+      [
+       30.0,
+       60.0
+      ],
+      [
+       15.0,
+       56.0
+      ],
+      [
+       31.0,
+       38.0
+      ]
+     ],
+     "outside": [
+      [
+       5.0,
+       49.0
+      ],
+      [
+       42.0,
+       49.0
+      ],
+      [
+       23.5,
+       20.0
+      ],
+      [
+       23.5,
+       78.0
+      ]
+     ]
+    },
+    {
+     "id": "bindu",
+     "name": "Bindu",
+     "seen": "front",
+     "looks": "a small flat bright pink dot on the table, inside the yellow ring",
+     "box": [
+      68.7,
+      47.0,
+      71.7,
+      52.5
+     ],
+     "inside": [
+      [
+       70.2,
+       49.8
+      ]
+     ],
+     "outside": [
+      [
+       67.0,
+       49.8
+      ],
+      [
+       73.5,
+       49.8
+      ],
+      [
+       70.2,
+       45.0
+      ],
+      [
+       70.2,
+       55.0
+      ]
+     ]
+    },
+    {
+     "id": "ghoomne-ka-teer",
+     "name": "Ghoomne ka teer",
+     "seen": "front",
+     "looks": "a thin flat bright yellow ring with one arrowhead, laid on the table round the pink dot",
+     "box": [
+      61.2,
+      33.4,
+      79.6,
+      66.0
+     ],
+     "inside": [
+      [
+       61.9,
+       50.0
+      ],
+      [
+       78.5,
+       50.0
+      ],
+      [
+       70.2,
+       34.4
+      ],
+      [
+       70.2,
+       65.0
+      ],
+      [
+       77.5,
+       40.5
+      ]
+     ],
+     "outside": [
+      [
+       66.0,
+       49.8
+      ],
+      [
+       74.5,
+       49.8
+      ],
+      [
+       70.2,
+       49.8
+      ],
+      [
+       58.0,
+       50.0
+      ],
+      [
+       82.0,
+       50.0
+      ],
+      [
+       70.2,
+       30.0
+      ],
+      [
+       70.2,
+       70.0
+      ]
+     ]
+    }
+   ]
+  },
+  "Nadi ka pul": {
+   "picture": "nadi-pul",
+   "type": "photo",
+   "at": {
+    "Pul": [
+     61.0,
+     44.0
+    ],
+    "Train": [
+     13.0,
+     44.5
+    ]
+   },
+   "clear": [
+    [
+     50,
+     20
+    ],
+    [
+     20,
+     20
+    ],
+    [
+     80,
+     70
+    ]
+   ],
+   "flow": {
+    "what": "water",
+    "points": [
+     [
+      60.0,
+      52.0
+     ],
+     [
+      59.0,
+      62.0
+     ],
+     [
+      58.0,
+      72.0
+     ],
+     [
+      57.0,
+      80.0
+     ]
+    ]
+   }
+  }
+ }
+}

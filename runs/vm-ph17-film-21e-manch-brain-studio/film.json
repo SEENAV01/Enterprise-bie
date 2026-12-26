@@ -1,0 +1,3945 @@
+{
+ "title": "h2-1e",
+ "look": "Train: red locomotive and red coaches with a cream-yellow band (a small red model train on the map and the balance); Bindu: a small bright pink dot; Ghadi: round, black frame, white dial, one long second hand; Taraaju: old brass; Lattu: red and yellow pinwheel stripes; Ghoomne ka teer: a bright yellow ring arrow; Pul: grey steel truss on concrete piers over a brown river; Kankar: a smooth grey pebble",
+ "shots": [
+  {
+   "id": "S1",
+   "title": "Phone ka naqsha",
+   "key": "Ab isi train ko ek alag nazar se dekhte hain.",
+   "covers": [
+    0
+   ],
+   "place": "Phone ka naqsha",
+   "aside": true,
+   "analogy": true,
+   "visual": {
+    "type": "photo",
+    "image_prompt": "16:9 real photograph, natural colours, documentary quality, everything sharp from near to far (deep focus), soft morning daylight from the left. In the lower middle of the picture a person's hand (only the hand and wrist, no face, no body) holds a black smartphone sideways (landscape), its screen facing the camera: the phone from x 30 to x 72 and from y 38 to y 74, the hand holding it from below, fingers under the phone's bottom edge, nothing over the screen. The phone's screen (x 33 to x 69, y 41 to y 71) shows a clean simple map with no words at all: pale cream land, a few thin light-grey roads, one thin blue river, and one dark grey railway line that runs across the whole screen, gently curving, from its left end at x 35 y 60 to its right end at x 67 y 50. On that railway line, near its left end, at x 38 y 59, one small bright pink round dot (about 1.5 % of the picture wide) with a soft pink glow. The rest of the line, from the dot to its right end, is clear. Behind the phone, in the upper part of the picture, a flat North Indian field, and crossing it on a straight level track at y 22, from x 8 to x 92, a long Indian Railways passenger train going right: a red electric locomotive with a cream-yellow band at its front (right) end at x 90, followed by many red coaches with a cream-yellow band and a row of windows, the whole train in view and sharp, the phone and the hand below it, covering none of it. A pale sky above the train (y 4 to y 17). Below the phone, plain field. No people other than the hand. No text, no letters, no numbers, no logos, no icons, no signs anywhere on the screen or in the picture, no captions, no watermark.",
+    "svg": "",
+    "library": "",
+    "same_as": "",
+    "turn": 0,
+    "steps": [],
+    "parts": []
+   },
+   "dive": {
+    "x": -1,
+    "y": -1
+   },
+   "enter": "",
+   "mood": "",
+   "sentences": [
+    {
+     "roman": "Ab isi train ko ek alag nazar se dekhte hain.",
+     "voice": "अब इसी ट्रेन को एक अलग नज़र से देखते हैं।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 42,
+      "y": 62,
+      "scale": 1.25
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "prerequisite",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [
+      {"id": "train1", "kind": "ring", "points": [[87.0, 22.0], [92.0, 22.0]], "text": "", "style": "gold", "on": "train", "hand": true}
+     ],
+     "unsketch": [
+      {"id": "train1", "how": "fade", "on": "nazar"}
+     ],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "names": [
+      {
+       "on": "train",
+       "x": 48.0,
+       "y": 22.0
+      }
+     ]
+    },
+    {
+     "roman": "Phone par cab mangao, ya kisi train ka live status kholo, toh naqshe par poori gaadi bas ek chhote se nishaan ki tarah chalti dikhti hai.",
+     "voice": "फ़ोन पर कैब मँगाओ, या किसी ट्रेन का लाइव स्टेटस खोलो, तो नक़्शे पर पूरी गाड़ी बस एक छोटे से निशान की तरह चलती दिखती है।",
+     "pins": [
+      {
+       "label": "naqshe ka bindu = point object",
+       "x": 34.6,
+       "y": 62.0,
+       "card": false,
+       "bubble": false
+      }
+     ],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 42,
+      "y": 62,
+      "scale": 1.31
+     },
+     "moves": [
+      {"what": "dot", "colour": "gulabi", "label": "", "points": [[34.6, 66.0], [40.0, 64.6], [45.0, 64.0], [48.0, 62.5], [52.0, 60.2], [56.0, 58.0], [60.0, 57.0], [65.0, 55.0], [70.0, 53.0], [71.5, 52.2]], "count": 1, "ms": 6500, "loop": false, "to": "daayein", "by": "", "size": 2}
+     ],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "names": [
+      {
+       "on": "Phone",
+       "x": 50.0,
+       "y": 58.0
+      },
+      {
+       "on": "train",
+       "x": 48.0,
+       "y": 22.0
+      }
+     ]
+    },
+    {
+     "roman": "Par kya lagbhag 600 metre lambi train ko ek bindu dikhana sahi hai?",
+     "voice": "पर क्या लगभग छह सौ मीटर लंबी ट्रेन को एक बिंदु दिखाना सही है?",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 50,
+      "y": 50,
+      "scale": 1.0
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "hook",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [
+      {"id": "chinh3-0", "kind": "measure", "points": [[3.5, 15.5], [94.0, 15.5]], "text": "lagbhag 600 m", "style": "gold", "on": "600"},
+      {"id": "jod3", "kind": "arrow", "points": [[34.6, 63.0], [31.0, 45.0], [30.0, 28.0]], "text": "", "style": "gold", "on": "bindu", "hand": true},
+      {"id": "khula3", "kind": "icon", "points": [[36.5, 44.0]], "style": "gold", "on": "bindu", "icon": "sawaal", "size": 4, "text": ""}
+     ],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "names": [
+      {
+       "on": "train",
+       "x": 48.0,
+       "y": 22.0
+      },
+      {
+       "on": "bindu",
+       "x": 34.6,
+       "y": 66.0
+      }
+     ]
+    }
+   ],
+   "frame": {
+    "things": [
+     [
+      33.2,
+      64.2,
+      36.2,
+      68.0
+     ]
+    ],
+    "subject": null
+   }
+  },
+  {
+   "id": "S2",
+   "title": "Rail ka naksha",
+   "key": "Itni lambi train ko bindu dikhana is safar ke liye sahi hai, kyunki Delhi se Mumbai ka rail raasta lagbhag 1400 km ka ha",
+   "covers": [
+    0
+   ],
+   "place": "Rail ka naksha",
+   "aside": false,
+   "visual": {
+    "type": "cutaway",
+    "image_prompt": "16:9 photograph taken straight from above of a large physical relief map model of north-western and western India, like a museum terrain model, a matte painted surface with gentle real relief, soft even daylight, everything sharp. The model fills the picture from x 0 to x 80; to its right (x 80 to x 100) a strip of plain dark wooden table. On the model, the real landforms in natural colours: the flat green plain around Delhi near the top, the low brown Aravalli hills running diagonally below it, a tan sandy desert in the upper left, a green-brown plateau in the middle, and the blue Arabian Sea in the lower left, its natural coastline running from about x 30 y 52 down to x 40 y 86, sea to the left of it. NO country outline, NO state or international borders, NO boundary lines of any kind, no grid. Three cities as tiny clusters of white model buildings: Delhi near the top at x 65 y 11, Kota at x 55 y 38, Mumbai on the coast at x 37 y 74. One dark grey model railway line runs from Delhi down through Kota, then bends south-west to Mumbai (through about x 50 y 50 and x 42 y 62), clearly visible along its whole length. One thin pale grey road runs from Delhi to Mumbai well to the left (west) of the railway, through about x 54 y 25, x 46 y 40 and x 40 y 54, touching the railway only at the two cities. Three tiny model vehicles, each clearly apart from the others: a small red train (a red locomotive and a few red coaches with a cream-yellow band, about 3 % of the picture long) on the railway line just south of Delhi at x 61 y 21; a tiny white car on the road at x 53 y 27; a tiny white passenger plane with a blue stripe, seen from above with its small shadow below it, over the green plain at x 71 y 27, heading down-left towards Mumbai. One small bright pink round dot (about 1.2 % of the picture wide) on the railway line right at Delhi, at x 63 y 16. On the wooden table strip, a round stopwatch lying face up so its round face looks straight at the camera, black frame, white dial with tick marks and one long black second hand, no numerals, at x 88 y 24 (about 6 % of the picture wide). The land east of the railway from x 64 to x 78, y 36 to y 64 is plain and open, with no towns. No text, no letters, no numbers, no labels, no arrows, no logos anywhere, no captions, no watermark.",
+    "svg": "",
+    "library": "",
+    "same_as": "",
+    "turn": 0,
+    "steps": [],
+    "parts": []
+   },
+   "dive": {
+    "x": -1,
+    "y": -1
+   },
+   "enter": "",
+   "mood": "",
+   "sentences": [
+    {
+     "roman": "Itni lambi train ko bindu dikhana is safar ke liye sahi hai, kyunki Delhi se Mumbai ka rail raasta lagbhag 1400 km ka hai.",
+     "voice": "इतनी लंबी ट्रेन को बिंदु दिखाना इस सफ़र के लिए सही है, क्योंकि दिल्ली से मुंबई का रेल रास्ता लगभग चौदह सौ किलोमीटर का है।",
+     "pins": [
+      {"label": "Delhi", "x": 59.5, "y": 10.5, "card": false, "bubble": false},
+      {"label": "Mumbai", "x": 26.0, "y": 75.0, "card": false, "bubble": false}
+     ],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 48,
+      "y": 41,
+      "scale": 1.0
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [
+      {"id": "raah4", "kind": "line", "points": [[59.8, 15.0], [58.5, 20.0], [57.5, 24.0], [56.0, 30.0], [54.0, 35.0], [52.0, 38.0], [50.0, 42.0], [48.0, 47.0], [45.0, 53.0], [41.0, 57.5], [37.0, 59.5], [33.0, 63.0], [30.0, 67.0], [28.0, 71.0]], "text": "", "style": "gold", "on": "rail", "hand": true},
+      {"id": "raahT4", "kind": "text", "points": [[58.0, 50.0]], "text": "lagbhag 1400 km", "style": "gold", "on": "1400"}
+     ],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "names": [
+      {
+       "on": "train",
+       "x": 58.5,
+       "y": 20.0
+      },
+      {
+       "on": "bindu",
+       "x": 59.8,
+       "y": 15.0
+      },
+      {
+       "on": "sahi",
+       "x": 70.0,
+       "y": 40.0,
+       "poly": [
+        [
+         36.9,
+         0.0
+        ],
+        [
+         38.9,
+         3.3
+        ],
+        [
+         43.0,
+         0.6
+        ],
+        [
+         49.8,
+         12.8
+        ],
+        [
+         47.5,
+         20.0
+        ],
+        [
+         41.9,
+         23.1
+        ],
+        [
+         43.1,
+         29.2
+        ],
+        [
+         38.0,
+         35.6
+        ],
+        [
+         38.9,
+         39.2
+        ],
+        [
+         56.4,
+         12.8
+        ],
+        [
+         56.2,
+         9.2
+        ],
+        [
+         60.2,
+         7.8
+        ],
+        [
+         63.6,
+         12.2
+        ],
+        [
+         60.2,
+         16.7
+        ],
+        [
+         54.5,
+         40.3
+        ],
+        [
+         45.0,
+         51.9
+        ],
+        [
+         45.8,
+         56.1
+        ],
+        [
+         37.8,
+         60.0
+        ],
+        [
+         45.8,
+         57.5
+        ],
+        [
+         58.0,
+         63.9
+        ],
+        [
+         56.1,
+         68.1
+        ],
+        [
+         51.9,
+         68.6
+        ],
+        [
+         58.3,
+         78.9
+        ],
+        [
+         55.2,
+         79.7
+        ],
+        [
+         56.1,
+         83.6
+        ],
+        [
+         62.2,
+         83.3
+        ],
+        [
+         58.1,
+         81.1
+        ],
+        [
+         61.7,
+         76.9
+        ],
+        [
+         58.6,
+         72.8
+        ],
+        [
+         62.3,
+         67.8
+        ],
+        [
+         69.7,
+         70.6
+        ],
+        [
+         78.6,
+         60.8
+        ],
+        [
+         76.6,
+         56.9
+        ],
+        [
+         83.1,
+         55.8
+        ],
+        [
+         83.3,
+         10.6
+        ],
+        [
+         81.2,
+         9.2
+        ],
+        [
+         83.4,
+         0.0
+        ],
+        [
+         72.5,
+         2.5
+        ]
+       ]
+      },
+      {
+       "on": "Delhi",
+       "x": 59.5,
+       "y": 10.5
+      },
+      {
+       "on": "Mumbai",
+       "x": 26.0,
+       "y": 75.0,
+       "poly": [
+        [
+         57.7,
+         24.2
+        ],
+        [
+         55.2,
+         33.9
+        ],
+        [
+         52.3,
+         38.1
+        ],
+        [
+         50.9,
+         37.2
+        ],
+        [
+         49.8,
+         38.9
+        ],
+        [
+         51.2,
+         40.8
+        ],
+        [
+         49.1,
+         46.7
+        ],
+        [
+         45.2,
+         49.7
+        ],
+        [
+         41.9,
+         56.4
+        ],
+        [
+         35.6,
+         59.4
+        ],
+        [
+         31.7,
+         66.7
+        ],
+        [
+         27.5,
+         71.7
+        ],
+        [
+         26.6,
+         71.7
+        ],
+        [
+         26.9,
+         73.3
+        ],
+        [
+         26.2,
+         74.4
+        ],
+        [
+         23.8,
+         75.6
+        ],
+        [
+         24.2,
+         77.2
+        ],
+        [
+         26.1,
+         76.7
+        ],
+        [
+         27.0,
+         78.9
+        ],
+        [
+         28.3,
+         76.7
+        ],
+        [
+         28.4,
+         73.9
+        ],
+        [
+         27.7,
+         71.9
+        ],
+        [
+         31.4,
+         67.5
+        ],
+        [
+         36.4,
+         59.4
+        ],
+        [
+         41.9,
+         56.9
+        ],
+        [
+         45.5,
+         49.7
+        ],
+        [
+         50.0,
+         45.8
+        ],
+        [
+         51.7,
+         40.6
+        ],
+        [
+         54.1,
+         40.6
+        ],
+        [
+         53.9,
+         36.4
+        ],
+        [
+         56.2,
+         31.7
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "roman": "Yeh raasta train se lagbhag 2300 guna lamba hai, isliye itne lambe raaste par train ki lambai na ke barabar hai.",
+     "voice": "यह रास्ता ट्रेन से लगभग तेईस सौ गुना लंबा है, इसलिए इतने लंबे रास्ते पर ट्रेन की लंबाई न के बराबर है।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 50,
+      "y": 50,
+      "scale": 1.0
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [
+      {
+       "text": "raasta = train ×",
+       "do": "count",
+       "on": "2300",
+       "x": 84.0,
+       "y": 12.0,
+       "parts": [
+        "0",
+        "2300"
+       ],
+       "to": [],
+       "colour": "gold"
+      }
+     ],
+     "sketch": [],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "names": [
+      {
+       "on": "train",
+       "x": 58.5,
+       "y": 20.0
+      },
+      {
+       "on": "lagbhag",
+       "x": 66.0,
+       "y": 50.0,
+       "poly": [
+        [
+         35.9,
+         0.0
+        ],
+        [
+         44.2,
+         4.2
+        ],
+        [
+         36.6,
+         10.6
+        ],
+        [
+         41.9,
+         13.1
+        ],
+        [
+         46.1,
+         6.1
+        ],
+        [
+         49.7,
+         12.8
+        ],
+        [
+         47.7,
+         19.4
+        ],
+        [
+         41.7,
+         22.8
+        ],
+        [
+         43.0,
+         29.2
+        ],
+        [
+         38.6,
+         31.4
+        ],
+        [
+         38.8,
+         39.4
+        ],
+        [
+         57.8,
+         7.5
+        ],
+        [
+         63.1,
+         12.5
+        ],
+        [
+         54.1,
+         40.0
+        ],
+        [
+         42.2,
+         57.8
+        ],
+        [
+         36.6,
+         60.6
+        ],
+        [
+         53.3,
+         59.4
+        ],
+        [
+         55.5,
+         64.7
+        ],
+        [
+         51.2,
+         71.1
+        ],
+        [
+         49.4,
+         68.1
+        ],
+        [
+         34.4,
+         73.1
+        ],
+        [
+         36.6,
+         78.9
+        ],
+        [
+         41.6,
+         82.5
+        ],
+        [
+         45.3,
+         76.7
+        ],
+        [
+         65.5,
+         86.1
+        ],
+        [
+         66.4,
+         99.7
+        ],
+        [
+         75.3,
+         91.7
+        ],
+        [
+         76.6,
+         86.4
+        ],
+        [
+         69.2,
+         88.9
+        ],
+        [
+         65.9,
+         77.8
+        ],
+        [
+         59.1,
+         73.6
+        ],
+        [
+         62.7,
+         67.5
+        ],
+        [
+         71.4,
+         69.7
+        ],
+        [
+         79.7,
+         61.9
+        ],
+        [
+         78.0,
+         56.9
+        ],
+        [
+         83.3,
+         55.8
+        ],
+        [
+         83.4,
+         0.0
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "roman": "Isi tarah is chapter mein hum chalti cheezon ko point objects maanenge: aisi cheezein, jinka size chhod kar unhe bas ek bindu samjha jaaye.",
+     "voice": "इसी तरह इस चैप्टर में हम चलती चीज़ों को पॉइंट ऑब्जेक्ट्स मानेंगे: ऐसी चीज़ें, जिनका साइज़ छोड़ कर उन्हें बस एक बिंदु समझा जाए।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 58,
+      "y": 22,
+      "scale": 1.6
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [
+      {
+       "text": "raasta = train ×",
+       "do": "gone",
+       "on": "",
+       "x": 50,
+       "y": 14,
+       "parts": [],
+       "to": [],
+       "colour": ""
+      },
+      {
+       "text": "POINT OBJECT",
+       "do": "show",
+       "on": "point",
+       "x": 21.2,
+       "y": 63.9,
+       "parts": [],
+       "to": [],
+       "colour": ""
+      }
+     ],
+     "sketch": [
+      {"id": "size6", "kind": "ring", "points": [[58.5, 20.0], [62.5, 20.0]], "text": "", "style": "gold", "on": "size", "hand": true},
+      {"id": "sizeT6", "kind": "text", "points": [[66.5, 21.0]], "text": "size chhoda", "style": "gold", "on": "size"},
+      {"id": "bindu6", "kind": "arrow", "points": [[60.5, 17.5], [62.5, 15.5], [61.0, 15.0]], "text": "", "style": "gold", "on": "bindu", "hand": true},
+      {"id": "binduT6", "kind": "text", "points": [[65.5, 13.0]], "text": "bas bindu", "style": "gold", "on": "bindu"}
+     ],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "names": [
+      {
+       "on": "bindu",
+       "x": 59.8,
+       "y": 15.0
+      }
+     ]
+    },
+    {
+     "roman": "Yeh ek approximation hai.",
+     "voice": "यह एक अप्रॉक्सिमेशन है।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 58,
+      "y": 22,
+      "scale": 1.4
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [
+      {
+       "text": "POINT OBJECT",
+       "do": "gone",
+       "on": "",
+       "x": 50,
+       "y": 14,
+       "parts": [],
+       "to": [],
+       "colour": ""
+      },
+      {
+       "text": "APPROXIMATION",
+       "do": "show",
+       "on": "approximation",
+       "x": 22.8,
+       "y": 63.9,
+       "parts": [],
+       "to": [],
+       "colour": ""
+      }
+     ],
+     "sketch": [],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": []
+    },
+    {
+     "roman": "Approximation yaani ek chhoti baat chhod kar banayi gayi lagbhag sahi tasveer.",
+     "voice": "अप्रॉक्सिमेशन यानी एक छोटी बात छोड़ कर बनाई गई लगभग सही तस्वीर।",
+     "pins": [
+      {"label": "lagbhag sahi tasveer", "x": 59.8, "y": 15.0, "card": false, "bubble": false}
+     ],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 58,
+      "y": 22,
+      "scale": 1.4
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [
+      {
+       "text": "APPROXIMATION",
+       "do": "gone",
+       "on": "",
+       "x": 50,
+       "y": 14,
+       "parts": [],
+       "to": [],
+       "colour": ""
+      }
+     ],
+     "sketch": [],
+     "unsketch": [
+      {"id": "bindu6", "how": "fade", "on": ""},
+      {"id": "binduT6", "how": "fade", "on": ""}
+     ],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "names": [
+      {
+       "on": "sahi",
+       "x": 70.0,
+       "y": 40.0,
+       "poly": [
+        [
+         36.9,
+         0.0
+        ],
+        [
+         38.9,
+         3.3
+        ],
+        [
+         43.0,
+         0.6
+        ],
+        [
+         49.8,
+         12.8
+        ],
+        [
+         47.5,
+         20.0
+        ],
+        [
+         41.9,
+         23.1
+        ],
+        [
+         43.1,
+         29.2
+        ],
+        [
+         38.0,
+         35.6
+        ],
+        [
+         38.9,
+         39.2
+        ],
+        [
+         56.4,
+         12.8
+        ],
+        [
+         56.2,
+         9.2
+        ],
+        [
+         60.2,
+         7.8
+        ],
+        [
+         63.6,
+         12.2
+        ],
+        [
+         60.2,
+         16.7
+        ],
+        [
+         54.5,
+         40.3
+        ],
+        [
+         45.0,
+         51.9
+        ],
+        [
+         45.8,
+         56.1
+        ],
+        [
+         37.8,
+         60.0
+        ],
+        [
+         45.8,
+         57.5
+        ],
+        [
+         58.0,
+         63.9
+        ],
+        [
+         56.1,
+         68.1
+        ],
+        [
+         51.9,
+         68.6
+        ],
+        [
+         58.3,
+         78.9
+        ],
+        [
+         55.2,
+         79.7
+        ],
+        [
+         56.1,
+         83.6
+        ],
+        [
+         62.2,
+         83.3
+        ],
+        [
+         58.1,
+         81.1
+        ],
+        [
+         61.7,
+         76.9
+        ],
+        [
+         58.6,
+         72.8
+        ],
+        [
+         62.3,
+         67.8
+        ],
+        [
+         69.7,
+         70.6
+        ],
+        [
+         78.6,
+         60.8
+        ],
+        [
+         76.6,
+         56.9
+        ],
+        [
+         83.1,
+         55.8
+        ],
+        [
+         83.3,
+         10.6
+        ],
+        [
+         81.2,
+         9.2
+        ],
+        [
+         83.4,
+         0.0
+        ],
+        [
+         72.5,
+         2.5
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "frame": {
+    "things": [
+     [
+      49.7,
+      35.8,
+      54.2,
+      40.8
+     ],
+     [
+      23.8,
+      24.2,
+      57.7,
+      78.9
+     ],
+     [
+      56.5,
+      15.8,
+      60.5,
+      24.2
+     ],
+     [
+      59.0,
+      14.0,
+      60.6,
+      15.9
+     ],
+     [
+      87.0,
+      22.0,
+      96.0,
+      38.5
+     ]
+    ],
+    "subject": [
+     23.8,
+     24.2,
+     57.7,
+     78.9
+    ]
+   }
+  },
+  {
+   "id": "S3",
+   "title": "Taraaju",
+   "key": "Toh yeh chhoot kab tak theek hai?",
+   "covers": [
+    0
+   ],
+   "place": "Taraaju",
+   "aside": false,
+   "visual": {
+    "type": "photo",
+    "image_prompt": "16:9 real photograph, natural colours, everything sharp, soft daylight from the left. An old Indian brass two-pan balance (taraaju) standing on a plain wooden table in front of a plain pale cream wall, seen straight from the front, level with its beam. Its slim brass pillar stands at x 46 from its round base on the table (y 72) up to the pivot at y 21. A slim brass pointer needle rises from the pivot to its tip at x 47 y 11, leaning a little to the right. The straight brass beam is tipped down to the right: its left end high at x 24 y 16, its right end low at x 68 y 27. From each end three thin brass chains hang straight down to a round shallow brass pan, each pan about 14 % of the picture wide and fully in view: the LEFT pan hangs HIGH, centred at x 24 y 42, and holds only a small toy train (a red locomotive and one red coach with a cream-yellow band) at x 24 y 39; the RIGHT pan hangs LOW, centred at x 66 y 54, and holds a long piece of toy railway track coiled into a flat round spiral at x 63 y 51 and, beside it, a small round black-framed stopwatch standing upright with its round white face turned straight to the camera (tick marks and one long black second hand, no numerals) at x 71 y 49. The pans do not touch the table. The table top runs across from y 68; its front edge at y 84, plain dark wood below it. Plain empty wall, with nothing on it, in these places: below the high left pan (x 12 to x 36, y 52 to y 66), at the far right (x 80 to x 94, y 8 to y 64), and just left and right of the pointer's tip (x 38 to x 56, y 8 to y 15). Plain bare table in front of the right pan (x 62 to x 80, y 70 to y 78). No other objects. No people, no hands. No text, no letters, no numbers, no labels, no logos anywhere, no captions, no watermark.",
+    "svg": "",
+    "library": "",
+    "same_as": "",
+    "turn": 0,
+    "steps": [],
+    "parts": []
+   },
+   "dive": {
+    "x": -1,
+    "y": -1
+   },
+   "enter": "",
+   "mood": "",
+   "sentences": [
+    {
+     "roman": "Toh yeh chhoot kab tak theek hai?",
+     "voice": "तो यह छूट कब तक ठीक है?",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 46,
+      "y": 45,
+      "scale": 1.25
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "hook",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [
+      {"id": "raah9", "kind": "arrow", "points": [[43.0, 9.0], [48.5, 3.5], [54.5, 9.0]], "text": "", "style": "gold", "on": "kab", "hand": true}
+     ],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": []
+    },
+    {
+     "roman": "Yeh chhoot tab tak theek hai, jab tak cheez ka size uski chali hui doori se much smaller ho.",
+     "voice": "यह छूट तब तक ठीक है, जब तक चीज़ का साइज़ उसकी चली हुई दूरी से मच स्मॉलर हो।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 45,
+      "y": 52,
+      "scale": 1.1
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [
+      {"id": "size10", "kind": "text", "points": [[22.0, 58.0]], "text": "train ka size", "style": "gold", "on": "size"},
+      {"id": "doori10", "kind": "text", "points": [[88.0, 66.0]], "text": "chali hui doori", "style": "gold", "on": "doori"},
+      {"id": "niyam10", "kind": "formula", "points": [[78.0, 12.0]], "text": "\\text{size} \\ll \\text{doori}", "style": "gold", "on": "smaller"}
+     ],
+     "unsketch": [
+      {
+       "id": "raah9",
+       "how": "fade",
+       "on": ""
+      }
+     ],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "names": [
+      {
+       "on": "smaller",
+       "x": 21.0,
+       "y": 61.0
+      }
+     ]
+    },
+    {
+     "roman": "Aur doori bhi woh, jo cheez ek reasonable duration of time mein chalti hai.",
+     "voice": "और दूरी भी वह, जो चीज़ एक रीज़नेबल ड्यूरेशन ऑफ़ टाइम में चलती है।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 60,
+      "y": 54,
+      "scale": 1.25
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [
+      {"id": "ghadi11", "kind": "ring", "points": [[74.0, 62.0], [78.0, 62.0]], "text": "", "style": "gold", "on": "reasonable", "hand": true},
+      {"id": "ghadiT11", "kind": "text", "points": [[88.0, 56.0]], "text": "is samay mein", "style": "gold", "on": "reasonable"}
+     ],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [{"kind": "tick", "on": "duration"}],
+     "voices": []
+    },
+    {
+     "roman": "Much smaller yaani thoda sa nahi, bahut chhota.",
+     "voice": "मच स्मॉलर यानी थोड़ा सा नहीं, बहुत छोटा।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 46,
+      "y": 45,
+      "scale": 1.25
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [
+      {"id": "thoda12", "kind": "text", "points": [[19.0, 61.0]], "text": "thoda sa chhota", "style": "gold", "on": "thoda"},
+      {"id": "cross12", "kind": "icon", "points": [[31.5, 61.0]], "style": "red", "on": "thoda", "icon": "x", "size": 4, "text": ""},
+      {"id": "bahut12", "kind": "text", "points": [[19.0, 68.0]], "text": "bahut chhota", "style": "gold", "on": "bahut"},
+      {"id": "sahi12", "kind": "icon", "points": [[29.5, 68.0]], "style": "gold", "on": "bahut", "icon": "check", "size": 4, "text": "", "colour": "green"}
+     ],
+     "unsketch": [
+      {"id": "size10", "how": "fade", "on": ""}
+     ],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "names": [
+      {
+       "on": "smaller",
+       "x": 21.0,
+       "y": 61.0
+      },
+      {
+       "on": "bahut",
+       "x": 21.0,
+       "y": 68.0
+      }
+     ]
+    },
+    {
+     "roman": "Iski koi tay seema nahi hai: size chali hui doori ke saamne jitna chhota, yeh approximation utna hi achha.",
+     "voice": "इसकी कोई तय सीमा नहीं है: साइज़ चली हुई दूरी के सामने जितना छोटा, यह अप्रॉक्सिमेशन उतना ही अच्छा।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 46,
+      "y": 45,
+      "scale": 1.31
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [
+      {"id": "seema13", "kind": "line", "points": [[8.0, 32.0], [40.0, 32.0]], "text": "tay seema?", "style": "red", "on": "seema", "hand": true},
+      {"id": "achha13", "kind": "arrow", "points": [[93.0, 62.0], [93.0, 14.0]], "text": "", "style": "gold", "colour": "green", "on": "achha", "hand": true},
+      {"id": "achhaT13", "kind": "text", "points": [[85.0, 9.0]], "text": "aur achha", "style": "gold", "on": "achha"}
+     ],
+     "unsketch": [
+      {
+       "id": "cross12",
+       "how": "fade",
+       "on": ""
+      },
+      {
+       "id": "sahi12",
+       "how": "fade",
+       "on": ""
+      },
+      {"id": "thoda12", "how": "fade", "on": ""},
+      {"id": "bahut12", "how": "fade", "on": ""},
+      {"id": "niyam10", "how": "fade", "on": ""},
+      {"id": "doori10", "how": "fade", "on": ""},
+      {"id": "ghadiT11", "how": "fade", "on": ""},
+      {"id": "seema13", "how": "fade", "on": "nahi"}
+     ],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": []
+    },
+    {
+     "roman": "Kitna chhota kaafi hai, yeh sawaal par tika hai, aur is par ki jawab kitna sateek chahiye.",
+     "voice": "कितना छोटा काफ़ी है, यह सवाल पर टिका है, और इस पर कि जवाब कितना सटीक चाहिए।",
+     "pins": [
+      {"label": "mota jawab", "x": 93.0, "y": 54.0, "card": false, "bubble": false, "passing": true},
+      {"label": "sateek jawab", "x": 93.0, "y": 20.0, "card": false, "bubble": false, "passing": true},
+      {"label": "sawaal?", "x": 93.0, "y": 37.0, "card": false, "bubble": false, "passing": true}
+     ],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 46,
+      "y": 45,
+      "scale": 1.05
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "names": [
+      {
+       "on": "sawaal",
+       "x": 88.0,
+       "y": 36.0
+      },
+      {
+       "on": "sateek",
+       "x": 88.0,
+       "y": 18.0
+      }
+     ]
+    },
+    {
+     "roman": "Aur reasonable duration yaani woh samay, jiske baare mein aapka sawaal hai.",
+     "voice": "और रीज़नेबल ड्यूरेशन यानी वह समय, जिसके बारे में आपका सवाल है।",
+     "pins": [
+      {
+       "label": "aapke sawaal ka samay",
+       "x": 85.2,
+       "y": 60.0,
+       "card": false,
+       "bubble": false,
+       "passing": true
+      }
+     ],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 60,
+      "y": 54,
+      "scale": 1.25
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [
+      {
+       "id": "likh15-reasonable",
+       "kind": "text",
+       "points": [
+        [
+         64.0,
+         58.0
+        ]
+       ],
+       "text": "reasonable duration",
+       "style": "gold",
+       "on": "reasonable"
+      }
+     ],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "names": [
+      {
+       "on": "samay",
+       "x": 88.0,
+       "y": 70.0
+      },
+      {
+       "on": "sawaal",
+       "x": 88.0,
+       "y": 36.0
+      }
+     ]
+    }
+   ],
+   "abstract": true,
+   "frame": {
+    "things": [
+     [
+      59.5,
+      61.1,
+      71.2,
+      70.6
+     ],
+     [
+      71.2,
+      58.6,
+      77.0,
+      70.3
+     ],
+     [
+      71.2,
+      58.6,
+      77.0,
+      70.3
+     ]
+    ],
+    "subject": [
+     59.5,
+     58.6,
+     77.0,
+     70.6
+    ]
+   }
+  },
+  {
+   "id": "S4",
+   "title": "Rail ka naksha",
+   "key": "Sawaal poore din ke safar ka ho, toh train 1400 km chalti hai, aur woh bindu hai.",
+   "covers": [
+    0
+   ],
+   "place": "Rail ka naksha",
+   "aside": false,
+   "visual": {
+    "type": "cutaway",
+    "image_prompt": "16:9 photograph taken straight from above of a large physical relief map model of north-western and western India, like a museum terrain model, a matte painted surface with gentle real relief, soft even daylight, everything sharp. The model fills the picture from x 0 to x 80; to its right (x 80 to x 100) a strip of plain dark wooden table. On the model, the real landforms in natural colours: the flat green plain around Delhi near the top, the low brown Aravalli hills running diagonally below it, a tan sandy desert in the upper left, a green-brown plateau in the middle, and the blue Arabian Sea in the lower left, its natural coastline running from about x 30 y 52 down to x 40 y 86, sea to the left of it. NO country outline, NO state or international borders, NO boundary lines of any kind, no grid. Three cities as tiny clusters of white model buildings: Delhi near the top at x 65 y 11, Kota at x 55 y 38, Mumbai on the coast at x 37 y 74. One dark grey model railway line runs from Delhi down through Kota, then bends south-west to Mumbai (through about x 50 y 50 and x 42 y 62), clearly visible along its whole length. One thin pale grey road runs from Delhi to Mumbai well to the left (west) of the railway, through about x 54 y 25, x 46 y 40 and x 40 y 54, touching the railway only at the two cities. Three tiny model vehicles, each clearly apart from the others: a small red train (a red locomotive and a few red coaches with a cream-yellow band, about 3 % of the picture long) on the railway line just south of Delhi at x 61 y 21; a tiny white car on the road at x 53 y 27; a tiny white passenger plane with a blue stripe, seen from above with its small shadow below it, over the green plain at x 71 y 27, heading down-left towards Mumbai. One small bright pink round dot (about 1.2 % of the picture wide) on the railway line right at Delhi, at x 63 y 16. On the wooden table strip, a round stopwatch lying face up so its round face looks straight at the camera, black frame, white dial with tick marks and one long black second hand, no numerals, at x 88 y 24 (about 6 % of the picture wide). The land east of the railway from x 64 to x 78, y 36 to y 64 is plain and open, with no towns. No text, no letters, no numbers, no labels, no arrows, no logos anywhere, no captions, no watermark.",
+    "svg": "",
+    "library": "",
+    "same_as": "S2",
+    "turn": 0,
+    "steps": [],
+    "parts": [
+     {
+      "id": "ghadi",
+      "name": "Ghadi",
+      "looks": "the round face of a stopwatch lying face up on the table, black frame, white dial, one second hand",
+      "seen": "front",
+      "state": 0
+     }
+    ]
+   },
+   "dive": {
+    "x": -1,
+    "y": -1
+   },
+   "enter": "",
+   "mood": "",
+   "sentences": [
+    {
+     "roman": "Sawaal poore din ke safar ka ho, toh train 1400 km chalti hai, aur woh bindu hai.",
+     "voice": "सवाल पूरे दिन के सफ़र का हो, तो ट्रेन चौदह सौ किलोमीटर चलती है, और वह बिंदु है।",
+     "pins": [
+      {"label": "bindu", "x": 28.0, "y": 71.0, "card": false, "bubble": false}
+     ],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 51,
+      "y": 40,
+      "scale": 1.0
+     },
+     "moves": [
+      {"what": "dot", "colour": "gulabi", "label": "", "points": [[59.8, 15.0], [58.5, 20.0], [57.5, 24.0], [56.0, 30.0], [54.0, 35.0], [52.0, 38.0], [50.0, 42.0], [48.0, 47.0], [45.0, 53.0], [41.0, 57.5], [37.0, 59.5], [33.0, 63.0], [30.0, 67.0], [28.0, 71.0]], "count": 1, "ms": 4800, "loop": false, "to": "Mumbai", "by": "", "size": 2, "stay": true}
+     ],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [
+      {"part": "ghadi", "do": "spin", "toward": [], "turns": 0, "rider": "", "with_part": "", "follow": false}
+     ],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [
+      {
+       "id": "sahi16",
+       "kind": "icon",
+       "points": [
+        [
+         34.0,
+         72.0
+        ]
+       ],
+       "style": "gold",
+       "on": "bindu",
+       "icon": "check",
+       "size": 5,
+       "text": "",
+       "colour": "green"
+      }
+     ],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "names": [
+      {
+       "on": "train",
+       "x": 58.5,
+       "y": 20.0
+      },
+      {
+       "on": "bindu",
+       "x": 59.8,
+       "y": 15.0
+      }
+     ]
+    }
+   ],
+   "frame": {
+    "things": [
+     [
+      49.7,
+      35.8,
+      54.2,
+      40.8
+     ],
+     [
+      23.8,
+      24.2,
+      57.7,
+      78.9
+     ],
+     [
+      56.5,
+      15.8,
+      60.5,
+      24.2
+     ],
+     [
+      59.0,
+      14.0,
+      60.6,
+      15.9
+     ],
+     [
+      87.0,
+      22.0,
+      96.0,
+      38.5
+     ]
+    ],
+    "subject": [
+     23.8,
+     24.2,
+     57.7,
+     78.9
+    ]
+   }
+  },
+  {
+   "id": "S5",
+   "title": "Das second ka safar",
+   "key": "Par sawaal sirf das second ka ho, toh 100 km per ghanta wali train lagbhag 280 metre hi chalti hai.",
+   "covers": [
+    0
+   ],
+   "place": "Das second ka safar",
+   "aside": true,
+   "analogy": false,
+   "visual": {
+    "type": "photo",
+    "image_prompt": "16:9 real photograph, natural colours, documentary quality, everything sharp, soft morning daylight from the left. A single straight railway track crossing flat North Indian farmland, seen exactly from the side from far away, from a slightly raised viewpoint, so the frame shows about 1200 metres of track from left to right. The track runs perfectly straight and level across the whole picture at y 60, its rails on a pale grey ballast bed. On it a long Indian Railways passenger train facing right: a red electric locomotive with a cream-yellow band at the right end, its front exactly at x 58, followed by about 25 red coaches with a cream-yellow band, the last coach ending at x 8, so the whole 600-metre train fills the left half as a long sharp red line with a clear outline against the plain fields behind it. The track ahead of the train, from x 58 to the right edge, is empty and clear. Green wheat fields in front of the track fill the bottom third; plain flat fields beyond it with a few small trees far away on the horizon at about y 45; a wide pale blue sky above. On the far side of the track at x 87 a tall slim grey post carries a round railway clock high up: its round white face turned straight to the camera at x 87 y 24 (about 8 % of the picture wide), black frame, black hands and one long red second hand, tick marks only, no numerals; the post goes down behind the track and is never in front of the train. Nothing stands in front of the train or the track: no poles, no wires, no trees, no signals, no people. The sky and far fields just above the track (x 36 to x 84, y 44 to y 54) are plain and open. No people, no animals, no other vehicles. No text, no letters, no numbers, no logos, no signs anywhere, no captions, no watermark.",
+    "svg": "",
+    "library": "",
+    "same_as": "",
+    "turn": 0,
+    "steps": [],
+    "parts": [
+     {
+      "id": "train",
+      "name": "Train",
+      "looks": "a long red passenger train with a cream-yellow band, locomotive at the right end, on the straight track",
+      "seen": "side",
+      "state": 0
+     },
+     {
+      "id": "ghadi",
+      "name": "Ghadi",
+      "looks": "the round white face of a railway clock on a post, black frame, black hands, red second hand",
+      "seen": "front",
+      "state": 0
+     }
+    ]
+   },
+   "dive": {
+    "x": -1,
+    "y": -1
+   },
+   "enter": "",
+   "mood": "",
+   "sentences": [
+    {
+     "roman": "Par sawaal sirf das second ka ho, toh 100 km per ghanta wali train lagbhag 280 metre hi chalti hai.",
+     "voice": "पर सवाल सिर्फ़ दस सेकंड का हो, तो सौ किलोमीटर पर घंटा वाली ट्रेन लगभग दो सौ अस्सी मीटर ही चलती है।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 64,
+      "y": 48,
+      "scale": 1.0
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [
+      {"part": "ghadi", "do": "spin", "toward": [], "turns": 0, "rider": "", "with_part": "", "follow": false},
+      {"part": "train", "do": "go", "toward": [59.5, 56.0], "turns": 0, "rider": "", "with_part": "", "follow": false}
+     ],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [
+      {"id": "chinh17-0", "kind": "measure", "points": [[61.4, 51.0], [88.7, 51.0]], "text": "280 m", "style": "gold", "on": "280"}
+     ],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "names": [
+      {
+       "on": "train",
+       "x": 32.0,
+       "y": 56.0
+      }
+     ]
+    },
+    {
+     "roman": "Yeh uski apni lambai se bhi kam hai; yahan size aur chali hui doori lagbhag ek hi naap ke hain.",
+     "voice": "यह उसकी अपनी लंबाई से भी कम है; यहाँ साइज़ और चली हुई दूरी लगभग एक ही नाप के हैं।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 52,
+      "y": 54,
+      "scale": 1.1
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [
+      {"part": "ghadi", "do": "stop", "toward": [], "turns": 0, "rider": "", "with_part": "", "follow": false}
+     ],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [
+      {"id": "lambai18", "kind": "measure", "points": [[30.1, 62.0], [88.7, 62.0]], "text": "train ki lambai 600 m", "style": "red", "on": "lambai"},
+      {"id": "ring18", "kind": "ring", "points": [[75.0, 51.0], [79.0, 51.0]], "text": "", "style": "gold", "on": "naap", "hand": true}
+     ],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "names": [
+      {
+       "on": "naap",
+       "x": 73.0,
+       "y": 51.0
+      }
+     ]
+    },
+    {
+     "roman": "Toh tab train ko bindu maanna achha approximation nahi rehta.",
+     "voice": "तो तब ट्रेन को बिंदु मानना अच्छा अप्रॉक्सिमेशन नहीं रहता।",
+     "pins": [
+      {"label": "bindu nahi", "x": 59.4, "y": 55.5, "card": false, "bubble": false, "passing": true}
+     ],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 45,
+      "y": 50,
+      "scale": 1.25
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [
+      {
+       "id": "cross19",
+       "kind": "icon",
+       "points": [
+        [
+         59.4,
+         56.0
+        ]
+       ],
+       "style": "red",
+       "on": "achha",
+       "icon": "x",
+       "size": 6,
+       "text": ""
+      }
+     ],
+     "unsketch": [
+      {
+       "id": "ring18",
+       "how": "fade",
+       "on": ""
+      }
+     ],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [
+      {
+       "kind": "glass",
+       "on": "achha"
+      }
+     ],
+     "voices": [],
+     "names": [
+      {
+       "on": "train",
+       "x": 32.0,
+       "y": 56.0
+      },
+      {
+       "on": "bindu",
+       "x": 58.0,
+       "y": 45.0
+      }
+     ]
+    }
+   ],
+   "frame": {
+    "things": [
+     [
+      3.5,
+      53.5,
+      60.8,
+      58.0
+     ],
+     [
+      85.0,
+      30.0,
+      91.0,
+      41.0
+     ]
+    ],
+    "subject": null
+   }
+  },
+  {
+   "id": "S6",
+   "title": "Rail ka naksha",
+   "key": "Achhi baat yeh hai ki asal zindagi ki bahut si haalaton mein size chhoda ja sakta hai, aur cheez ko point-like maanne se",
+   "covers": [
+    0
+   ],
+   "place": "Rail ka naksha",
+   "aside": false,
+   "visual": {
+    "type": "cutaway",
+    "image_prompt": "16:9 photograph taken straight from above of a large physical relief map model of north-western and western India, like a museum terrain model, a matte painted surface with gentle real relief, soft even daylight, everything sharp. The model fills the picture from x 0 to x 80; to its right (x 80 to x 100) a strip of plain dark wooden table. On the model, the real landforms in natural colours: the flat green plain around Delhi near the top, the low brown Aravalli hills running diagonally below it, a tan sandy desert in the upper left, a green-brown plateau in the middle, and the blue Arabian Sea in the lower left, its natural coastline running from about x 30 y 52 down to x 40 y 86, sea to the left of it. NO country outline, NO state or international borders, NO boundary lines of any kind, no grid. Three cities as tiny clusters of white model buildings: Delhi near the top at x 65 y 11, Kota at x 55 y 38, Mumbai on the coast at x 37 y 74. One dark grey model railway line runs from Delhi down through Kota, then bends south-west to Mumbai (through about x 50 y 50 and x 42 y 62), clearly visible along its whole length. One thin pale grey road runs from Delhi to Mumbai well to the left (west) of the railway, through about x 54 y 25, x 46 y 40 and x 40 y 54, touching the railway only at the two cities. Three tiny model vehicles, each clearly apart from the others: a small red train (a red locomotive and a few red coaches with a cream-yellow band, about 3 % of the picture long) on the railway line just south of Delhi at x 61 y 21; a tiny white car on the road at x 53 y 27; a tiny white passenger plane with a blue stripe, seen from above with its small shadow below it, over the green plain at x 71 y 27, heading down-left towards Mumbai. One small bright pink round dot (about 1.2 % of the picture wide) on the railway line right at Delhi, at x 63 y 16. On the wooden table strip, a round stopwatch lying face up so its round face looks straight at the camera, black frame, white dial with tick marks and one long black second hand, no numerals, at x 88 y 24 (about 6 % of the picture wide). The land east of the railway from x 64 to x 78, y 36 to y 64 is plain and open, with no towns. No text, no letters, no numbers, no labels, no arrows, no logos anywhere, no captions, no watermark.",
+    "svg": "",
+    "library": "",
+    "same_as": "S2",
+    "turn": 0,
+    "steps": [],
+    "parts": []
+   },
+   "dive": {
+    "x": -1,
+    "y": -1
+   },
+   "enter": "",
+   "mood": "",
+   "sentences": [
+    {
+     "roman": "Achhi baat yeh hai ki asal zindagi ki bahut si haalaton mein size chhoda ja sakta hai, aur cheez ko point-like maanne se zyada galti nahi hoti.",
+     "voice": "अच्छी बात यह है कि असल ज़िंदगी की बहुत सी हालतों में साइज़ छोड़ा जा सकता है, और चीज़ को पॉइंट-लाइक मानने से ज़्यादा ग़लती नहीं होती।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 50,
+      "y": 50,
+      "scale": 1.0
+     },
+     "moves": [
+      {"what": "dot", "colour": "gulabi", "label": "", "points": [[58.5, 20.0], [56.0, 30.0], [52.0, 38.0], [48.0, 47.0], [41.0, 57.5], [33.0, 63.0], [28.0, 71.0]], "count": 1, "ms": 6500, "loop": false, "to": "Mumbai", "by": "", "size": 2},
+      {"what": "dot", "colour": "gulabi", "label": "", "points": [[48.5, 25.0], [42.0, 33.0], [38.0, 39.0], [33.0, 47.0], [29.0, 54.0], [27.0, 60.0], [26.5, 66.0], [26.0, 72.0]], "count": 1, "ms": 6500, "loop": false, "to": "Mumbai", "by": "", "size": 2},
+      {"what": "dot", "colour": "gulabi", "label": "", "points": [[70.0, 25.0], [55.0, 42.0], [40.0, 58.0], [27.0, 73.0]], "count": 1, "ms": 6500, "loop": false, "to": "Mumbai", "by": "", "size": 2}
+     ],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [
+      {"id": "sahi20a", "kind": "icon", "points": [[62.5, 20.0]], "style": "gold", "on": "point-like", "icon": "check", "size": 4, "text": "", "colour": "green"},
+      {"id": "sahi20b", "kind": "icon", "points": [[45.0, 22.5]], "style": "gold", "on": "point-like", "icon": "check", "size": 4, "text": "", "colour": "green"},
+      {"id": "sahi20c", "kind": "icon", "points": [[75.0, 21.0]], "style": "gold", "on": "point-like", "icon": "check", "size": 4, "text": "", "colour": "green"}
+     ],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": []
+    }
+   ],
+   "frame": {
+    "things": [
+     [
+      49.7,
+      35.8,
+      54.2,
+      40.8
+     ],
+     [
+      23.8,
+      24.2,
+      57.7,
+      78.9
+     ],
+     [
+      56.5,
+      15.8,
+      60.5,
+      24.2
+     ],
+     [
+      59.0,
+      14.0,
+      60.6,
+      15.9
+     ],
+     [
+      87.0,
+      22.0,
+      96.0,
+      38.5
+     ]
+    ],
+    "subject": [
+     23.8,
+     24.2,
+     57.7,
+     78.9
+    ]
+   }
+  },
+  {
+   "id": "S7",
+   "title": "Kankar aur train",
+   "key": "Aksar hum sochte hain ki point object matlab koi chhoti si cheez, jaise kankar.",
+   "covers": [
+    0
+   ],
+   "place": "Kankar aur train",
+   "aside": true,
+   "analogy": false,
+   "visual": {
+    "type": "photo",
+    "image_prompt": "16:9 real photograph, natural colours, everything sharp from near to far (deep focus), soft morning daylight from the left. On the left, close to the camera, the top of a plain light wooden table on an open verandah fills the lower left of the picture (x 0 to x 46, from y 56 down to the bottom); its front edge at y 84. On the table: one small smooth grey pebble at x 16 y 64 (about 3 % of the picture wide) with plain bare table all round it, and a small brass two-pan balance standing at x 34 y 54, about 12 % of the picture wide, its beam level and both its pans empty and at the same height. Beyond the table the verandah opens onto a wide flat green field. Far away across the field, a straight level railway track runs from x 46 to the right edge at y 50, and on it a long Indian Railways passenger train facing right: a red electric locomotive with a cream-yellow band at its front at x 90, followed by many red coaches with a cream-yellow band, its last coach at x 54; the whole train in view and sharp, nothing in front of it. A wide pale blue sky above; the upper middle of the sky (x 22 to x 72, y 6 to y 32) plain and clear. No people, no hands. No text, no letters, no numbers, no logos, no signs anywhere, no captions, no watermark.",
+    "svg": "",
+    "library": "",
+    "same_as": "",
+    "turn": 0,
+    "steps": [],
+    "parts": []
+   },
+   "dive": {
+    "x": -1,
+    "y": -1
+   },
+   "enter": "",
+   "mood": "",
+   "sentences": [
+    {
+     "roman": "Aksar hum sochte hain ki point object matlab koi chhoti si cheez, jaise kankar.",
+     "voice": "अक्सर हम सोचते हैं कि पॉइंट ऑब्जेक्ट मतलब कोई छोटी सी चीज़, जैसे कंकड़।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 40,
+      "y": 48,
+      "scale": 1.1
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [
+      {"id": "soch21", "kind": "cloud", "points": [[46, 4], [90, 30], [20, 66]], "text": "", "style": "thought", "on": "sochte"},
+      {"id": "soch21", "kind": "text", "points": [[68.0, 13.0]], "text": "chhoti cheez = bindu", "style": "thought", "on": "chhoti"},
+      {"id": "soch21", "kind": "text", "points": [[68.0, 21.0]], "text": "kankar: bindu, train: nahi", "style": "thought", "on": "kankar"},
+      {
+       "id": "ring21",
+       "kind": "ring",
+       "points": [
+        [
+         12.5,
+         74.5
+        ],
+        [
+         19.0,
+         74.5
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "on": "kankar",
+       "hand": true
+      }
+     ],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "names": [
+      {
+       "on": "kankar",
+       "x": 12.5,
+       "y": 74.5
+      }
+     ]
+    },
+    {
+     "roman": "Par aisa nahi hai.",
+     "voice": "पर ऐसा नहीं है।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 20,
+      "y": 74,
+      "scale": 1.0
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [
+      {
+       "id": "cross22",
+       "kind": "icon",
+       "points": [
+        [
+         12.5,
+         76.5
+        ]
+       ],
+       "style": "red",
+       "on": "nahi",
+       "icon": "x",
+       "size": 6,
+       "text": ""
+      }
+     ],
+     "unsketch": [
+      {
+       "id": "soch21",
+       "how": "shatter",
+       "on": "nahi"
+      },
+      {
+       "id": "ring21",
+       "how": "fade",
+       "on": ""
+      }
+     ],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [
+      {
+       "kind": "glass",
+       "on": "nahi"
+      }
+     ],
+     "voices": []
+    },
+    {
+     "roman": "Faisla size akele se nahi, size aur chali hui doori ki tulna se hota hai.",
+     "voice": "फ़ैसला साइज़ अकेले से नहीं, साइज़ और चली हुई दूरी की तुलना से होता है।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 34,
+      "y": 63,
+      "scale": 1.1
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [
+      {"id": "khisak23", "kind": "arrow", "points": [[10.5, 78.5], [18.5, 78.5]], "text": "", "style": "gold", "on": "size", "hand": true},
+      {"id": "kankarF23", "kind": "formula", "points": [[13.0, 59.0]], "text": "\\text{size} \\approx \\text{doori}", "style": "gold", "on": "size"},
+      {"id": "trainF23", "kind": "formula", "points": [[62.0, 38.0]], "text": "\\text{size} \\ll \\text{doori}", "style": "gold", "on": "tulna"},
+      {
+       "id": "sahi23",
+       "kind": "icon",
+       "points": [
+        [
+         62.0,
+         44.0
+        ]
+       ],
+       "style": "gold",
+       "on": "tulna",
+       "icon": "check",
+       "size": 5,
+       "text": "",
+       "colour": "green"
+      }
+     ],
+     "unsketch": [
+      {
+       "id": "cross22",
+       "how": "fade",
+       "on": ""
+      }
+     ],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": []
+    }
+   ],
+   "frame": {
+    "things": [
+     [
+      10.6,
+      73.1,
+      14.7,
+      76.4
+     ],
+     [
+      25.2,
+      55.0,
+      30.2,
+      75.6
+     ]
+    ],
+    "subject": [
+     10.6,
+     55.0,
+     30.2,
+     76.4
+    ]
+   }
+  },
+  {
+   "id": "S8",
+   "title": "Lattu",
+   "key": "Ek aur baat: bindu ka na koi aage-peeche hota hai, na upar-neeche.",
+   "covers": [
+    0
+   ],
+   "place": "Lattu",
+   "aside": true,
+   "analogy": true,
+   "visual": {
+    "type": "photo",
+    "image_prompt": "16:9 real photograph taken straight from above (top-down) of a plain light wooden table top filling the whole picture, soft even daylight, everything sharp. On the left, a traditional Indian wooden spinning top (lattu) standing upright on its tip and seen from straight above, so its body is a perfect circle facing the camera: centred at x 30 y 46, about 20 % of the picture wide, painted with bold red and yellow stripes that curve out from its centre like a pinwheel, a small round dark-wood knob at the exact centre, and a soft round shadow just beside its rim so it reads as standing on its point. On the right, on bare table, one small flat bright pink round dot like a round sticker at x 70 y 46 (about 2 % of the picture wide), and around it one thin flat bright yellow circular arrow laid on the table like a ring of yellow tape: a ring of radius about 6 % of the picture width centred exactly on the dot, with a single arrowhead, nothing inside the ring but the dot. The table is bare and plain all round the ring (x 54 to x 88, y 20 to y 72) and all round the top. No other objects, no string, no hands, no people. No text, no letters, no numbers, no logos anywhere, no captions, no watermark.",
+    "svg": "",
+    "library": "",
+    "same_as": "",
+    "turn": 0,
+    "steps": [],
+    "parts": [
+     {
+      "id": "lattu",
+      "name": "Lattu",
+      "looks": "a wooden spinning top seen from straight above: a round body with red and yellow pinwheel stripes and a dark knob at its centre",
+      "seen": "front",
+      "state": 0
+     },
+     {
+      "id": "ghoomne_ka_teer",
+      "name": "Ghoomne ka teer",
+      "looks": "a thin flat bright yellow ring with one arrowhead, laid on the table round the pink dot",
+      "seen": "front",
+      "state": 0
+     }
+    ]
+   },
+   "dive": {
+    "x": -1,
+    "y": -1
+   },
+   "enter": "",
+   "mood": "",
+   "sentences": [
+    {
+     "roman": "Ek aur baat: bindu ka na koi aage-peeche hota hai, na upar-neeche.",
+     "voice": "एक और बात: बिंदु का न कोई आगे-पीछे होता है, न ऊपर-नीचे।",
+     "pins": [
+      {"label": "Bindu", "x": 70.2, "y": 49.8, "card": false, "bubble": false}
+     ],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 70,
+      "y": 50,
+      "scale": 1.25
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [
+      {"id": "aage24", "kind": "text", "points": [[85.0, 50.5]], "text": "aage?", "style": "gold", "on": "aage-peeche"},
+      {"id": "peeche24", "kind": "text", "points": [[55.0, 50.5]], "text": "peeche?", "style": "gold", "on": "aage-peeche"},
+      {"id": "upar24", "kind": "text", "points": [[70.2, 29.0]], "text": "upar?", "style": "gold", "on": "upar-neeche"},
+      {"id": "neeche24", "kind": "text", "points": [[70.2, 71.5]], "text": "neeche?", "style": "gold", "on": "upar-neeche"}
+     ],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "names": [
+      {
+       "on": "bindu",
+       "x": 70.2,
+       "y": 49.8
+      },
+      {
+       "on": "aage-peeche",
+       "x": 56.0,
+       "y": 50.0,
+       "poly": [
+        [
+         0.0,
+         55.3
+        ],
+        [
+         2.5,
+         61.9
+        ],
+        [
+         0.0,
+         73.6
+        ],
+        [
+         3.1,
+         74.4
+        ],
+        [
+         0.0,
+         80.0
+        ],
+        [
+         20.6,
+         87.8
+        ],
+        [
+         18.6,
+         93.3
+        ],
+        [
+         23.8,
+         89.2
+        ],
+        [
+         23.1,
+         93.1
+        ],
+        [
+         48.1,
+         99.7
+        ],
+        [
+         55.9,
+         96.1
+        ],
+        [
+         99.8,
+         99.7
+        ],
+        [
+         99.8,
+         84.2
+        ],
+        [
+         94.1,
+         83.6
+        ],
+        [
+         99.8,
+         81.4
+        ],
+        [
+         99.8,
+         63.9
+        ],
+        [
+         87.8,
+         57.8
+        ],
+        [
+         99.7,
+         55.0
+        ],
+        [
+         88.9,
+         51.9
+        ],
+        [
+         99.8,
+         51.7
+        ],
+        [
+         99.8,
+         43.6
+        ],
+        [
+         86.1,
+         36.9
+        ],
+        [
+         98.1,
+         35.3
+        ],
+        [
+         63.7,
+         26.9
+        ],
+        [
+         47.8,
+         34.7
+        ],
+        [
+         25.6,
+         25.6
+        ],
+        [
+         39.1,
+         37.8
+        ],
+        [
+         43.3,
+         55.6
+        ],
+        [
+         38.3,
+         78.9
+        ],
+        [
+         31.6,
+         84.7
+        ],
+        [
+         17.2,
+         72.5
+        ],
+        [
+         10.2,
+         50.3
+        ],
+        [
+         2.7,
+         51.9
+        ],
+        [
+         9.5,
+         53.1
+        ],
+        [
+         6.1,
+         56.7
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "roman": "Isliye kisi cheez ka ghoomna ya palatna bindu se nahi dikhaya ja sakta.",
+     "voice": "इसलिए किसी चीज़ का घूमना या पलटना बिंदु से नहीं दिखाया जा सकता।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 70,
+      "y": 42,
+      "scale": 1.25
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [
+      {
+       "part": "ghoomne_ka_teer",
+       "do": "spin",
+       "toward": [],
+       "turns": 0,
+       "rider": "",
+       "with_part": "",
+       "follow": false
+      }
+     ],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [
+      {"id": "badla25", "kind": "text", "points": [[70.2, 74.0]], "text": "bindu: kuch nahi badla", "style": "gold", "on": "nahi"}
+     ],
+     "unsketch": [
+      {"id": "aage24", "how": "fade", "on": ""},
+      {"id": "peeche24", "how": "fade", "on": ""},
+      {"id": "upar24", "how": "fade", "on": ""},
+      {"id": "neeche24", "how": "fade", "on": ""}
+     ],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "names": [
+      {
+       "on": "ghoomna",
+       "x": 30.0,
+       "y": 36.0,
+       "poly": [
+        [
+         24.2,
+         25.8
+        ],
+        [
+         24.1,
+         26.1
+        ],
+        [
+         25.0,
+         27.8
+        ],
+        [
+         25.8,
+         30.6
+        ],
+        [
+         26.2,
+         33.3
+        ],
+        [
+         26.2,
+         38.3
+        ],
+        [
+         25.5,
+         42.8
+        ],
+        [
+         24.7,
+         45.0
+        ],
+        [
+         25.5,
+         46.1
+        ],
+        [
+         25.8,
+         46.1
+        ],
+        [
+         27.2,
+         44.4
+        ],
+        [
+         28.9,
+         41.4
+        ],
+        [
+         29.5,
+         39.7
+        ],
+        [
+         30.5,
+         35.3
+        ],
+        [
+         30.5,
+         31.7
+        ],
+        [
+         29.8,
+         29.4
+        ],
+        [
+         28.4,
+         27.8
+        ],
+        [
+         26.9,
+         26.7
+        ]
+       ]
+      },
+      {
+       "on": "bindu",
+       "x": 70.2,
+       "y": 49.8
+      }
+     ]
+    },
+    {
+     "roman": "Isliye ghoomte lattu ki baat karni ho, toh chhota sa lattu bhi bindu nahi rehta.",
+     "voice": "इसलिए घूमते लट्टू की बात करनी हो, तो छोटा सा लट्टू भी बिंदु नहीं रहता।",
+     "pins": [
+      {
+       "label": "bindu nahi",
+       "x": 73.2,
+       "y": 52.8,
+       "card": false,
+       "bubble": false,
+       "passing": true
+      }
+     ],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 44,
+      "y": 53,
+      "scale": 1.1
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [
+      {
+       "part": "lattu",
+       "do": "spin",
+       "toward": [],
+       "turns": 0,
+       "rider": "",
+       "with_part": "",
+       "follow": false
+      }
+     ],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [
+      {
+       "id": "cross26",
+       "kind": "icon",
+       "points": [
+        [
+         70.2,
+         51.8
+        ]
+       ],
+       "style": "red",
+       "on": "bindu",
+       "icon": "x",
+       "size": 6,
+       "text": ""
+      }
+     ],
+     "unsketch": [
+      {"id": "badla25", "how": "fade", "on": ""}
+     ],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "names": [
+      {
+       "on": "lattu",
+       "x": 18.0,
+       "y": 56.0,
+       "poly": [
+        [
+         20.3,
+         49.4
+        ],
+        [
+         19.1,
+         49.4
+        ],
+        [
+         18.4,
+         50.0
+        ],
+        [
+         18.0,
+         50.0
+        ],
+        [
+         16.4,
+         51.4
+        ],
+        [
+         14.7,
+         53.9
+        ],
+        [
+         13.3,
+         57.8
+        ],
+        [
+         13.0,
+         59.7
+        ],
+        [
+         13.0,
+         61.1
+        ],
+        [
+         12.8,
+         61.4
+        ],
+        [
+         13.0,
+         62.2
+        ],
+        [
+         14.2,
+         65.0
+        ],
+        [
+         15.2,
+         66.4
+        ],
+        [
+         16.2,
+         67.2
+        ],
+        [
+         16.2,
+         65.8
+        ],
+        [
+         16.1,
+         65.6
+        ],
+        [
+         16.2,
+         62.5
+        ],
+        [
+         16.9,
+         59.2
+        ],
+        [
+         17.3,
+         57.5
+        ],
+        [
+         18.6,
+         54.4
+        ],
+        [
+         20.5,
+         51.4
+        ]
+       ]
+      },
+      {
+       "on": "bindu",
+       "x": 70.2,
+       "y": 49.8
+      }
+     ]
+    }
+   ],
+   "frame": {
+    "things": [
+     [
+      12.8,
+      49.4,
+      20.5,
+      67.2
+     ],
+     [
+      20.6,
+      44.7,
+      25.9,
+      54.4
+     ],
+     [
+      24.1,
+      25.8,
+      30.5,
+      46.1
+     ],
+     [
+      68.9,
+      47.5,
+      71.6,
+      51.9
+     ],
+     [
+      61.6,
+      33.6,
+      78.9,
+      65.3
+     ],
+     [
+      10.0,
+      25.0,
+      36.5,
+      73.0
+     ],
+     [
+      68.7,
+      47.0,
+      71.7,
+      52.5
+     ],
+     [
+      61.2,
+      33.4,
+      79.6,
+      66.0
+     ]
+    ],
+    "subject": [
+     12.8,
+     25.8,
+     78.9,
+     67.2
+    ]
+   }
+  },
+  {
+   "id": "S9",
+   "title": "Nadi ka pul",
+   "key": "Ab ek aisa sawaal dekhte hain, jisme train ki lambai chhodna bhaari padta hai.",
+   "covers": [],
+   "place": "Nadi ka pul",
+   "aside": true,
+   "analogy": false,
+   "visual": {
+    "type": "photo",
+    "image_prompt": "16:9 real photograph, natural colours, documentary quality, everything sharp, soft morning daylight from the left. A steel through-truss railway bridge in India crossing a wide calm brown river, seen exactly from the side and level, from downstream on the river, from far away, so the frame shows about 800 metres from left to right. The bridge: eight equal grey steel triangular truss spans on concrete piers standing in the water, its straight track deck at y 52, from its start on the left bank at x 42 to its end on the far bank at x 90. The river's flat brown water fills the picture below the bridge from x 38 to the right edge and down to the bottom of the picture, flowing towards the camera, with soft ripples. Low green banks on the left (x 0 to x 42) and on the far right (x 90 to x 100). On the left bank, flat green farmland and a straight level railway track at y 52 leading onto the bridge; on that track a long Indian Railways passenger train coming from the left towards the bridge: a red electric locomotive with a cream-yellow band at its front (facing right) at x 38, just before the bridge, followed by many red coaches with a cream-yellow band that run back to the left edge of the picture and on beyond it. A wide pale blue sky above, a few trees far behind. Nothing in front of the train or the bridge: no poles, no wires, no boats, no people. No text, no letters, no numbers, no logos, no signs anywhere, no captions, no watermark.",
+    "svg": "",
+    "library": "",
+    "same_as": "",
+    "turn": 0,
+    "steps": [],
+    "parts": []
+   },
+   "dive": {
+    "x": -1,
+    "y": -1
+   },
+   "enter": "",
+   "mood": "",
+   "sentences": [
+    {
+     "roman": "Ab ek aisa sawaal dekhte hain, jisme train ki lambai chhodna bhaari padta hai.",
+     "voice": "अब एक ऐसा सवाल देखते हैं, जिसमें ट्रेन की लंबाई छोड़ना भारी पड़ता है।",
+     "pins": [
+      {
+       "label": "Train",
+       "x": 13.0,
+       "y": 38.5,
+       "card": false,
+       "bubble": false
+      }
+     ],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 37,
+      "y": 44,
+      "scale": 1.1
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [
+      {
+       "id": "ring27",
+       "kind": "ring",
+       "points": [
+        [
+         13.0,
+         44.5
+        ],
+        [
+         19.5,
+         44.5
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "on": "train",
+       "hand": true
+      }
+     ],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "hush": true,
+     "names": [
+      {
+       "on": "train",
+       "x": 13.0,
+       "y": 44.5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "S10",
+   "title": "Manch: 600 metre ki train, 400 metre ka pul",
+   "key": "Ek train 600 metre lambi hai, aur woh 400 metre lambe pul ko paar kar rahi hai; woh har second 20 metre chalti hai.",
+   "covers": [],
+   "place": "Manch: 600 metre ki train, 400 metre ka pul",
+   "aside": true,
+   "analogy": false,
+   "visual": {
+    "type": "photo",
+    "image_prompt": "16:9 real photograph, natural colours, documentary quality, everything sharp, soft morning daylight from the left. A steel through-truss railway bridge in India crossing a wide calm brown river, seen exactly from the side and level, from downstream on the river, from far away, so the frame shows about 800 metres from left to right. The bridge: eight equal grey steel triangular truss spans on concrete piers standing in the water, its straight track deck at y 52, from its start on the left bank at x 42 to its end on the far bank at x 90. The river's flat brown water fills the picture below the bridge from x 38 to the right edge and down to the bottom of the picture, flowing towards the camera, with soft ripples. Low green banks on the left (x 0 to x 42) and on the far right (x 90 to x 100). On the left bank, flat green farmland and a straight level railway track at y 52 leading onto the bridge; on that track a long Indian Railways passenger train coming from the left towards the bridge: a red electric locomotive with a cream-yellow band at its front (facing right) at x 38, just before the bridge, followed by many red coaches with a cream-yellow band that run back to the left edge of the picture and on beyond it. A wide pale blue sky above, a few trees far behind. Nothing in front of the train or the bridge: no poles, no wires, no boats, no people. No text, no letters, no numbers, no logos, no signs anywhere, no captions, no watermark.",
+    "svg": "",
+    "library": "",
+    "same_as": "S9",
+    "turn": 0,
+    "steps": [],
+    "parts": [],
+    "was_manch": {
+     "gati": "keph102_2_1",
+     "jagah": "pul",
+     "plate": "plate-rail2",
+     "from": 0,
+     "movers": [
+      {
+       "id": "pul_train",
+       "cheez": "pul_train",
+       "lane": "near",
+       "engine": "engine-red",
+       "coach": "coach-red",
+       "coach_m": 23.0,
+       "engine_m": 20.0,
+       "naam": "train",
+       "colour": "#c62828",
+       "tags": {
+        "front": "engine",
+        "tail": "aakhri dibba"
+       }
+      }
+     ],
+     "fixtures": [
+      {
+       "naam": "pul",
+       "img": "pul-span",
+       "x": [
+        0.0,
+        400.0
+       ],
+       "lane": "near"
+      }
+     ],
+     "cams": [
+      {
+       "mode": "fixed",
+       "c": 200.0,
+       "w": 580,
+       "line": 0
+      },
+      {
+       "mode": "fixed",
+       "c": 400.0,
+       "w": 160,
+       "ease": 0.8,
+       "line": 2
+      },
+      {
+       "mode": "fixed",
+       "c": 0.0,
+       "w": 160,
+       "ease": 0.8,
+       "line": 3
+      },
+      {
+       "mode": "fixed",
+       "c": 400.0,
+       "w": 160,
+       "ease": 0.8,
+       "line": 4
+      },
+      {
+       "mode": "fixed",
+       "c": 0.0,
+       "w": 160,
+       "ease": 0.8,
+       "line": 5
+      },
+      {
+       "mode": "fixed",
+       "c": 400.0,
+       "w": 160,
+       "ease": 0.8,
+       "line": 6
+      },
+      {
+       "mode": "fixed",
+       "c": 200.0,
+       "w": 580,
+       "line": 7
+      }
+     ],
+     "views": [
+      {
+       "line": 0,
+       "text": "Zameen se",
+       "colour": "#2e7d32"
+      }
+     ],
+     "cards": [
+      {
+       "line": 4,
+       "text": "engine pul ke us paar pahunchta hai: 20 s · tab aakhri dibba pul se peeche: −200 m",
+       "x": 0.4,
+       "y": 0.24,
+       "until": 5
+      },
+      {
+       "line": 5,
+       "text": "aakhri dibba pul par chadhta hai: 30 s",
+       "x": 0.4,
+       "y": 0.24,
+       "until": 7
+      },
+      {
+       "line": 7,
+       "text": "aakhri dibba pul se utarta hai: 50 s",
+       "x": 0.4,
+       "y": 0.24
+      }
+     ],
+     "marks": {
+      "number_line": {
+       "y": 0.78,
+       "zero": 0,
+       "step": 100,
+       "label": "0"
+      },
+      "clock": true,
+      "graph": {
+       "title": "x–t graph (gati model se)",
+       "big": [],
+       "vt": [],
+       "marks": [
+        {
+         "line": 4,
+         "kind": "point",
+         "mover": "pul_train",
+         "t": 20.0
+        },
+        {
+         "line": 5,
+         "kind": "point",
+         "mover": "pul_train",
+         "t": 30.0
+        },
+        {
+         "line": 7,
+         "kind": "point",
+         "mover": "pul_train",
+         "t": 50.0
+        }
+       ]
+      }
+     },
+     "anchors": [
+      {
+       "line": 3,
+       "t": 0.0
+      },
+      {
+       "line": 4,
+       "t": 20.0
+      },
+      {
+       "line": 5,
+       "t": 30.0
+      },
+      {
+       "line": 7,
+       "t": 50.0
+      }
+     ],
+     "anchor": {
+      "line": 3,
+      "t": 0.0
+     },
+     "unit": "m/s"
+    }
+   },
+   "enter": "",
+   "mood": "",
+   "sentences": [
+    {
+     "roman": "Ek train 600 metre lambi hai, aur woh 400 metre lambe pul ko paar kar rahi hai; woh har second 20 metre chalti hai.",
+     "voice": "एक ट्रेन छह सौ मीटर लंबी है, और वह चार सौ मीटर लंबे पुल को पार कर रही है; वह हर सेकंड बीस मीटर चलती है।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {"x": 50, "y": 50, "scale": 1.0},
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {"x": 50, "y": 86, "groups": [], "then": []},
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [
+      {"id": "patri28", "kind": "line", "points": [[3, 71.2], [97, 71.2]], "text": "", "style": "chalk", "on": "train"},
+      {"id": "train28", "kind": "line", "points": [[6, 70], [39, 70]], "text": "", "style": "red", "on": "600"},
+      {"id": "lambai28", "kind": "measure", "points": [[6, 65], [39, 65]], "text": "train 600 m", "style": "red", "on": "600"},
+      {"id": "pul28", "kind": "measure", "points": [[39, 75.5], [61, 75.5]], "text": "pul 400 m", "style": "chalk", "on": "400"},
+      {"id": "chaal28", "kind": "arrow", "points": [[40, 66.5], [47, 66.5]], "text": "20 m har second", "style": "gold", "on": "har"}
+     ],
+     "unsketch": [],
+     "board": {"add": [], "lit": ""},
+     "sounds": [],
+     "voices": []
+    },
+    {
+     "roman": "Train ko bindu maano, toh use bas pul ke 400 metre chalne hain, yaani 20 second.",
+     "voice": "ट्रेन को बिंदु मानो, तो उसे बस पुल के चार सौ मीटर चलने हैं, यानी बीस सेकंड।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {"x": 50, "y": 50, "scale": 1.0},
+     "moves": [
+      {"what": "dot", "colour": "gulabi", "label": "", "points": [[39, 70], [50, 70], [61, 70]], "count": 1, "ms": 3200, "loop": false, "to": "pul ka us paar", "by": "", "size": 2}
+     ],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {"x": 50, "y": 86, "groups": [], "then": []},
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [
+      {"id": "ghadi29", "kind": "icon", "points": [[91, 55.5]], "style": "gold", "on": "bindu", "icon": "clock", "size": 4, "text": ""},
+      {"id": "samay29", "kind": "text", "points": [[91, 62]], "text": "0 → 20 s", "style": "gold", "on": "20"}
+     ],
+     "unsketch": [
+      {"id": "train28", "how": "fade", "on": "bindu"},
+      {"id": "lambai28", "how": "fade", "on": "bindu"},
+      {"id": "chaal28", "how": "fade", "on": "bindu"}
+     ],
+     "board": {"add": [], "lit": ""},
+     "sounds": [{"kind": "tick", "on": "20"}],
+     "voices": []
+    },
+    {
+     "roman": "Par pul tab paar hua kehlata hai jab aakhri dibba bhi pul se utar jaaye.",
+     "voice": "पर पुल तब पार हुआ कहलाता है जब आख़िरी डिब्बा भी पुल से उतर जाए।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {"x": 50, "y": 50, "scale": 1.0},
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {"x": 50, "y": 86, "groups": [], "then": []},
+     "teaches": [],
+     "beyond": "",
+     "part": "use",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [
+      {"id": "train30", "kind": "line", "points": [[6, 70], [39, 70]], "text": "", "style": "red", "on": "pul"},
+      {"id": "dibba30", "kind": "ring", "points": [[6.5, 70], [9, 70]], "text": "", "style": "gold", "on": "aakhri", "hand": true},
+      {"id": "dibbaT30", "kind": "text", "points": [[10, 76]], "text": "aakhri dibba", "style": "gold", "on": "aakhri"},
+      {"id": "paar30", "kind": "arrow", "points": [[67, 61], [61.5, 68.5]], "text": "", "style": "gold", "on": "utar", "hand": true},
+      {"id": "paarT30", "kind": "text", "points": [[76, 59]], "text": "yahan se utre, tab paar", "style": "gold", "on": "utar"}
+     ],
+     "unsketch": [
+      {"id": "samay29", "how": "fade", "on": ""}
+     ],
+     "board": {"add": [], "lit": ""},
+     "sounds": [],
+     "voices": []
+    },
+    {
+     "roman": "Engine pul par chadhta hai, tab ghadi 0 second par hai.",
+     "voice": "इंजन पुल पर चढ़ता है, तब घड़ी शून्य सेकंड पर है।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {"x": 50, "y": 50, "scale": 1.0},
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {"x": 50, "y": 86, "groups": [], "then": []},
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [
+      {"id": "engine31", "kind": "ring", "points": [[39, 70], [41.5, 70]], "text": "", "style": "gold", "on": "engine", "hand": true},
+      {"id": "engineT31", "kind": "text", "points": [[39, 64.5]], "text": "engine", "style": "gold", "on": "engine"},
+      {"id": "engineP31", "kind": "ring", "points": [[25.5, 44.5], [29, 44.5]], "text": "", "style": "gold", "on": "engine", "hand": true},
+      {"id": "samay31", "kind": "text", "points": [[91, 62]], "text": "0 s", "style": "gold", "on": "0"}
+     ],
+     "unsketch": [
+      {"id": "dibba30", "how": "fade", "on": ""},
+      {"id": "dibbaT30", "how": "fade", "on": ""},
+      {"id": "paar30", "how": "fade", "on": ""},
+      {"id": "paarT30", "how": "fade", "on": ""}
+     ],
+     "board": {"add": [], "lit": ""},
+     "sounds": [{"kind": "tick", "on": "0"}],
+     "voices": []
+    },
+    {
+     "roman": "20 second mein engine pul ke us paar pahunch jaata hai, par tab aakhri dibba pul se abhi 200 metre peeche hai.",
+     "voice": "बीस सेकंड में इंजन पुल के उस पार पहुँच जाता है, पर तब आख़िरी डिब्बा पुल से अभी दो सौ मीटर पीछे है।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {"x": 50, "y": 50, "scale": 1.0},
+     "moves": [
+      {"what": "dot", "colour": "red", "label": "", "points": [[39, 70], [50, 70], [61, 70]], "count": 1, "ms": 3000, "loop": false, "to": "pul ka us paar", "by": "", "size": 2},
+      {"what": "dot", "colour": "gold", "label": "", "points": [[6, 70], [17, 70], [28, 70]], "count": 1, "ms": 3000, "loop": false, "to": "pul se pehle", "by": "", "size": 2}
+     ],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {"x": 50, "y": 86, "groups": [], "then": []},
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [
+      {"id": "train32", "kind": "line", "points": [[28, 70], [61, 70]], "text": "", "style": "red", "on": "aakhri"},
+      {"id": "peeche32", "kind": "measure", "points": [[28, 65], [39, 65]], "text": "200 m", "style": "gold", "on": "200"},
+      {"id": "samay32", "kind": "text", "points": [[91, 62]], "text": "20 s", "style": "gold", "on": "20"}
+     ],
+     "unsketch": [
+      {"id": "train30", "how": "fade", "on": ""},
+      {"id": "engine31", "how": "fade", "on": ""},
+      {"id": "engineT31", "how": "fade", "on": ""},
+      {"id": "engineP31", "how": "fade", "on": ""},
+      {"id": "samay31", "how": "fade", "on": ""}
+     ],
+     "board": {"add": [], "lit": ""},
+     "sounds": [{"kind": "tick", "on": "20"}],
+     "voices": []
+    },
+    {
+     "roman": "Aakhri dibba 30 second par pul par chadhta hai, aur use bhi poora 400 metre ka pul paar karna hai.",
+     "voice": "आख़िरी डिब्बा तीस सेकंड पर पुल पर चढ़ता है, और उसे भी पूरा चार सौ मीटर का पुल पार करना है।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {"x": 50, "y": 50, "scale": 1.0},
+     "moves": [
+      {"what": "dot", "colour": "red", "label": "", "points": [[61, 70], [66.5, 70], [72, 70]], "count": 1, "ms": 2600, "loop": false, "to": "aage", "by": "", "size": 2},
+      {"what": "dot", "colour": "gold", "label": "", "points": [[28, 70], [33.5, 70], [39, 70]], "count": 1, "ms": 2600, "loop": false, "to": "pul ka shuru", "by": "", "size": 2}
+     ],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {"x": 50, "y": 86, "groups": [], "then": []},
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [
+      {"id": "train33", "kind": "line", "points": [[39, 70], [72, 70]], "text": "", "style": "red", "on": "chadhta"},
+      {"id": "dibba33", "kind": "ring", "points": [[39, 70], [41.5, 70]], "text": "", "style": "gold", "on": "chadhta", "hand": true},
+      {"id": "pul33", "kind": "measure", "points": [[39, 65], [61, 65]], "text": "poora 400 m", "style": "gold", "on": "400"},
+      {"id": "samay33", "kind": "text", "points": [[91, 62]], "text": "30 s", "style": "gold", "on": "30"}
+     ],
+     "unsketch": [
+      {"id": "train32", "how": "fade", "on": ""},
+      {"id": "peeche32", "how": "fade", "on": ""},
+      {"id": "samay32", "how": "fade", "on": ""}
+     ],
+     "board": {"add": [], "lit": ""},
+     "sounds": [{"kind": "tick", "on": "30"}],
+     "voices": []
+    },
+    {
+     "roman": "Yaani aakhri dibbe ke utarne tak engine ko do doori chalni padti hai: pul ke 400 metre, aur train ki apni lambai ke 600 metre, kul 1000 metre.",
+     "voice": "यानी आख़िरी डिब्बे के उतरने तक इंजन को दो दूरी चलनी पड़ती है: पुल के चार सौ मीटर, और ट्रेन की अपनी लंबाई के छह सौ मीटर, कुल एक हज़ार मीटर।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {"x": 50, "y": 50, "scale": 1.0},
+     "moves": [
+      {"what": "dot", "colour": "red", "label": "", "points": [[72, 70], [83, 70], [94, 70]], "count": 1, "ms": 3000, "loop": false, "to": "aage", "by": "", "size": 2},
+      {"what": "dot", "colour": "gold", "label": "", "points": [[39, 70], [50, 70], [61, 70]], "count": 1, "ms": 3000, "loop": false, "to": "pul ka us paar", "by": "", "size": 2}
+     ],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {"x": 50, "y": 86, "groups": [], "then": []},
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [
+      {"id": "train34", "kind": "line", "points": [[61, 70], [94, 70]], "text": "", "style": "red", "on": "utarne"},
+      {"id": "d1_34", "kind": "measure", "points": [[39, 65], [61, 65]], "text": "400 m (pul)", "style": "chalk", "on": "400"},
+      {"id": "d2_34", "kind": "measure", "points": [[61, 65], [94, 65]], "text": "600 m (train)", "style": "gold", "on": "600"},
+      {"id": "kul34", "kind": "formula", "points": [[70, 58]], "text": "400 + 600 = 1000\\ \\text{m}", "style": "gold", "on": "kul"}
+     ],
+     "unsketch": [
+      {"id": "train33", "how": "fade", "on": ""},
+      {"id": "dibba33", "how": "fade", "on": ""},
+      {"id": "pul33", "how": "fade", "on": ""},
+      {"id": "samay33", "how": "fade", "on": ""}
+     ],
+     "board": {"add": [], "lit": ""},
+     "sounds": [],
+     "voices": []
+    },
+    {
+     "roman": "20 metre har second ki chaal se 1000 metre chalne mein 50 second lagte hain.",
+     "voice": "बीस मीटर हर सेकंड की चाल से एक हज़ार मीटर चलने में पचास सेकंड लगते हैं।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {"x": 50, "y": 50, "scale": 1.0},
+     "moves": [
+      {"what": "dot", "colour": "red", "label": "", "points": [[39, 76.5], [61, 76.5], [94, 76.5]], "count": 1, "ms": 5200, "loop": false, "to": "1000 m", "by": "", "size": 2}
+     ],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {"x": 50, "y": 86, "groups": [], "then": []},
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [
+      {"id": "bhaag35", "kind": "formula", "points": [[40, 58]], "text": "1000 \\div 20 = 50\\ \\text{s}", "style": "gold", "on": "50"},
+      {"id": "samay35", "kind": "text", "points": [[91, 62]], "text": "50 s", "style": "gold", "on": "50"}
+     ],
+     "unsketch": [],
+     "board": {"add": [], "lit": ""},
+     "sounds": [{"kind": "tick", "on": "50"}],
+     "voices": []
+    },
+    {
+     "roman": "20 aur 50 second ka farq bahut bada hai.",
+     "voice": "बीस और पचास सेकंड का फ़र्क़ बहुत बड़ा है।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {"x": 50, "y": 50, "scale": 1.0},
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {"x": 50, "y": 86, "groups": [], "then": []},
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [
+      {"id": "bar20_36", "kind": "measure", "points": [[8, 57], [23, 57]], "text": "20 s: bindu maana", "style": "gold", "colour": "gulabi", "on": "20"},
+      {"id": "bar50_36", "kind": "measure", "points": [[8, 63], [45.5, 63]], "text": "50 s: asli train", "style": "red", "on": "50"}
+     ],
+     "unsketch": [
+      {"id": "kul34", "how": "fade", "on": ""},
+      {"id": "bhaag35", "how": "fade", "on": ""},
+      {"id": "d1_34", "how": "fade", "on": ""},
+      {"id": "d2_34", "how": "fade", "on": ""}
+     ],
+     "board": {"add": [], "lit": ""},
+     "sounds": [],
+     "voices": []
+    },
+    {
+     "roman": "Yahan train ki lambai, 600 metre, uski chali hui doori ke aadhe se bhi zyada hai.",
+     "voice": "यहाँ ट्रेन की लंबाई, छह सौ मीटर, उसकी चली हुई दूरी के आधे से भी ज़्यादा है।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {"x": 50, "y": 50, "scale": 1.0},
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {"x": 50, "y": 86, "groups": [], "then": []},
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [
+      {"id": "doori37", "kind": "measure", "points": [[39, 65], [94, 65]], "text": "", "style": "chalk", "on": "doori"},
+      {"id": "dooriT37", "kind": "text", "points": [[84, 60.5]], "text": "chali doori 1000 m", "style": "chalk", "on": "doori"},
+      {"id": "aadha37", "kind": "line", "points": [[66.5, 62.5], [66.5, 67.5]], "text": "", "style": "gold", "on": "aadhe"},
+      {"id": "aadhaT37", "kind": "text", "points": [[66.5, 58.5]], "text": "aadha: 500 m", "style": "gold", "on": "aadhe"},
+      {"id": "lambai37", "kind": "measure", "points": [[39, 78], [72, 78]], "text": "train 600 m", "style": "red", "on": "600"}
+     ],
+     "unsketch": [
+      {"id": "bar20_36", "how": "fade", "on": ""},
+      {"id": "bar50_36", "how": "fade", "on": ""},
+      {"id": "pul28", "how": "fade", "on": ""}
+     ],
+     "board": {"add": [], "lit": ""},
+     "sounds": [],
+     "voices": []
+    },
+    {
+     "roman": "Isliye is sawaal mein woh bindu nahi hai.",
+     "voice": "इसलिए इस सवाल में वह बिंदु नहीं है।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {"x": 50, "y": 50, "scale": 1.0},
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {"x": 50, "y": 86, "groups": [], "then": []},
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [
+      {"id": "cross38", "kind": "icon", "points": [[77.5, 70]], "style": "red", "on": "bindu", "icon": "x", "size": 5, "text": ""},
+      {"id": "crossT38", "kind": "text", "points": [[77.5, 75.5]], "text": "bindu nahi", "style": "gold", "on": "nahi"}
+     ],
+     "unsketch": [],
+     "board": {"add": [], "lit": ""},
+     "sounds": [{"kind": "glass", "on": "nahi"}],
+     "voices": []
+    }
+   ],
+   "dive": {
+    "x": -1,
+    "y": -1
+   }
+  }
+ ],
+ "cheezein": {
+  "roz.phone": {
+   "names": [
+    "Phone"
+   ],
+   "lines": [
+    1,
+    2
+   ]
+  },
+  "abstract.bindu": {
+   "names": [
+    "Bindu"
+   ],
+   "lines": [
+    1,
+    2,
+    3,
+    4,
+    6,
+    7,
+    8,
+    16,
+    19,
+    20,
+    21,
+    24,
+    25,
+    26,
+    29,
+    36,
+    38
+   ]
+  },
+  "roz.train": {
+   "names": [
+    "Train"
+   ],
+   "lines": [
+    3,
+    4,
+    5,
+    6,
+    8,
+    10,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    23,
+    27,
+    28,
+    30,
+    36,
+    37,
+    38
+   ]
+  },
+  "abstract.rail-line": {
+   "names": [
+    "Rail line"
+   ],
+   "lines": [
+    4,
+    5,
+    10,
+    16
+   ]
+  },
+  "roz.taraaju": {
+   "names": [
+    "Taraaju"
+   ],
+   "lines": [
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    23,
+    38
+   ]
+  },
+  "roz.ghadi": {
+   "names": [
+    "Ghadi"
+   ],
+   "lines": [
+    11,
+    15,
+    16,
+    17,
+    29,
+    31,
+    32,
+    33,
+    35,
+    36
+   ]
+  },
+  "abstract.naap-ki-lakeer": {
+   "names": [
+    "Naap ki lakeer"
+   ],
+   "lines": [
+    17,
+    18,
+    28,
+    32,
+    34,
+    37
+   ]
+  },
+  "roz.hawai-jahaaz": {
+   "names": [
+    "Hawai jahaaz"
+   ],
+   "lines": [
+    20
+   ]
+  },
+  "roz.car": {
+   "names": [
+    "Car"
+   ],
+   "lines": [
+    20
+   ]
+  },
+  "roz.kankar": {
+   "names": [
+    "Kankar"
+   ],
+   "lines": [
+    21,
+    22,
+    23
+   ]
+  },
+  "abstract.ghoomne-ka-teer": {
+   "names": [
+    "Ghoomne ka teer"
+   ],
+   "lines": [
+    25
+   ]
+  },
+  "roz.lattu": {
+   "names": [
+    "Lattu"
+   ],
+   "lines": [
+    26
+   ]
+  },
+  "roz.pul": {
+   "names": [
+    "Pul"
+   ],
+   "lines": [
+    27,
+    28,
+    29,
+    30,
+    31,
+    33,
+    34
+   ]
+  },
+  "roz.aakhri-dibba": {
+   "names": [
+    "Aakhri dibba"
+   ],
+   "lines": [
+    30,
+    32,
+    33,
+    34,
+    35
+   ]
+  },
+  "roz.engine": {
+   "names": [
+    "Engine"
+   ],
+   "lines": [
+    31,
+    32,
+    34,
+    35
+   ]
+  }
+ }
+}
