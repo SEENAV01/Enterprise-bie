@@ -322,7 +322,8 @@ sit), shots.json, needs.json, the chhaya in chhaya.json, the script's lines in l
 PUBLISH = ("plan.md", "film.json", "pictures.json", "placed.json", "flips.json", "redraw.json", "review.md", "english.json",
            "YAADEIN_NEW.md", "pictures-report.json", "build-report.json", "watch.json", "lines.md", "chhaya.json",
            "shots.json", "needs.json", "maps.json", "voices.json", "form-report.json", "maps-ai.json", "eyes.json",
-           "sawaal.json", "fixes.json")
+           "sawaal.json", "fixes.json", "karo.json", "karo-report.json", "film-check.json", "film-code.json",
+           "watch-1.json")
 TAKE_BACK = ("plan.md", "film.json", "pictures.json", "english.json", "placed.json", "flips.json", "redraw.json",
              "pictures-report.json", "review.md", "YAADEIN_NEW.md", "chhaya.json", "shots.json", "needs.json", "maps.json",
              "voices.json", "form-report.json", "maps-ai.json", "fixes.json")
@@ -1409,6 +1410,12 @@ def run_film(args, *, run=subprocess.run, binary: str = "", client=None, image_r
 
         built, watched, folder = make("1")
         summary["first_build"] = {k: built.get(k) for k in ("problems", "dream_problems", "missing", "cuts", "minutes")}
+        # what the first look found and code's own form, kept beside the review's (the fixed-form experiment measures the
+        # first try: the problems before any AI repair, and which lines the review had to change)
+        summary["first_look"] = {"problems": len(watched.get("problems") or [])}
+        shutil.copyfile(work / "watch.json", work / "watch-1.json") if (work / "watch.json").exists() else None
+        if (work / "film.json").exists() and "review" not in done:
+            shutil.copyfile(work / "film.json", work / "film-code.json")
         if ((folder / "frames").is_dir() or (folder / "film.mp4").exists()) and "review" not in done and not no_review:
             with timed(summary, "frames"):
                 summary["frames"] = frames_here(folder)
