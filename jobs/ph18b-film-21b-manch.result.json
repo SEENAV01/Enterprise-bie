@@ -1,0 +1,23 @@
+{
+ "cost_inr": 0.0,
+ "error": null,
+ "exit_code": 0,
+ "failed_parts": null,
+ "finished_at": 1798269863.2089908,
+ "ganit": {
+  "ready": true
+ },
+ "job": "ph18b-film-21b-manch",
+ "map_status": null,
+ "minutes": 80.6,
+ "ocr": {
+  "how": "unpacked earlier",
+  "version": "tesseract 5.3.4"
+ },
+ "plan_usage_after": null,
+ "quality": null,
+ "results": "blindtest-results:runs/vm-ph18b-film-21b-manch-brain-studio",
+ "started_at": 1798265027.817466,
+ "status": "needs_fix",
+ "stop_reason": null
+}
