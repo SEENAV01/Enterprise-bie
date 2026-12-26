@@ -237,6 +237,15 @@ the frame? Write {work}/review.md, line by line: what is wrong and what you chan
 flips.json (no new pictures) and run film_check. Add what you learned to {work}/YAADEIN_NEW.md. Reply in one line."""
 
 
+REVIEW_THINGS = """
+
+Some shots are drawn by code from cards (shot "vastu": the things as the shot opens; sentence "badlo": what changes on it,
+each {"thing", "maan": {property: value}, "on": word, "ms"}). Correct them there: a wrong number, a late change, a thing to
+move (its x and y are in the player's unit, 100 across and 56.25 down) or to hide ("dikhe": 0). A change stays on the
+shot's later lines; a later shot of the same world opens with its own "vastu". Never paint over a card with a sketch to
+hide a wrong number: change the number."""
+
+
 # what code's own film_check found after the review (Navin, 26 December 2026, option b: the review's session was refused
 # film_check when it typed the command another way, jobs ph16 to ph19; code runs it now and hands the result back once,
 # with no change to the commands the session may run)
@@ -251,8 +260,9 @@ cut, no analogy pin) is the chhaya's choice: leave it. Reply in one line."""
 def karo_task(work: Path) -> str:
     """The maker's step for the fixed form (karo, the experiment of 26 December 2026): after mapping, each line's showing
     in a few fixed words, which code does exactly and checks before the film is built."""
-    from bie.brain import chhaya_film
+    from bie.brain import chhaya_film, vastu
     verbs = "\n".join(f"   - {v}: {how}" for v, how in chhaya_film.KARO_VERBS.items())
+    cards = vastu.catalogue()
     return (f"""The fixed form (karo). BIE's code will no longer guess a line's showing from the chhaya's dekhna; it does
 exactly what you write here and nothing else. For every line of {work}/chhaya.json whose world (duniya) does not begin
 with "Manch: " (the manch shows those lines from the motion model), write in {work}/karo.json what the line does on the
@@ -269,8 +279,26 @@ Rules:
    par) only for words the line says.
 5. Every line shows something on its word: when nothing moves, a chamke or a likho on the thing it speaks of.
 6. The chhaya's dekhna and fixes.json say what each line should show; write that, in this form.
-{{"schema": "bie.karo/1", "lines": {{"<line n>": [{{"chale": "...", "tak": "...", "shabd": "..."}}, ...]}}}}
-Reply in one line.""").replace("{{", "{").replace("}}", "}")
+7. Things drawn by code. A world that only measures or counts (a number line, a bar, a graph, a meter, a worked fraction:
+   the chhaya's scale "abstract") is made of BIE's own cards, not of its drawn picture: a painted bar cannot shrink, a
+   card's bar can. Give it in "duniya", under the world's own name:
+   {{"Limit ki patti": {{"tasveer": "neela", "cheezein": [
+     {{"naam": "number line", "card": "naap.rekha", "x": 50, "y": 36, "maan": {{"se": 3.8, "tak": 3.95, "kadam": 0.01}}}},
+     {{"naam": "Ratio ka bindu", "card": "naap.bindu", "par": "number line", "maan": {{"maan": 3.92}}}}]}}}}
+   tasveer: neela, slate or saanjh, a quiet ground made by code in place of the drawn picture; "" keeps the drawn picture
+   and puts the things on it (a speedometer beside a car, where the picture is empty). x and y: percent of the picture,
+   the thing's own middle; a thing with "par" stands on that thing's values instead. At most 14 things. Give each thing the
+   name the chhaya gives it. Everything stands inside the picture, no two words on each other: BIE's code checks it on
+   every line. "dikhe": 0 keeps a thing unseen until a line changes it to 1 (every card has dikhe and size).
+   On its lines, badlo changes a thing by its real numbers (the model's and the script's, never invented): a gap that
+   closes is {{"badlo": "Δt patti", "maan": {{"lambai": 0.1}}}}, a number that nears a limit is the dot's maan, zooming in
+   is the number line's se, tak and kadam. A thing keeps its change on the next lines. In the other verbs a thing's name
+   is a place, and so are "<thing>: <one of its places>" and "<number line>: <a value>" ("number line: 3.84").
+   The cards:
+{cards}
+   A thing none of these cards can show stays on the drawn picture; say in your reply which card is missing.
+{{"schema": "bie.karo/1", "duniya": {{}}, "lines": {{"<line n>": [{{"chale": "...", "tak": "...", "shabd": "..."}}, ...]}}}}
+Reply in one line.""")
 
 
 KARO_FIX = """BIE's code checked {work}/karo.json and found {found} problems:
@@ -1048,6 +1076,48 @@ def lay_cards(work: Path, python: str, run=subprocess.run) -> dict:
             "faces_by_eyes": bool(report.get("faces_by_eyes")), "sam": bool(report.get("sam"))}
 
 
+def lay_things(work: Path) -> dict:
+    """The worlds the fixed form gives to cards (karo.json's "duniya", bie/brain/vastu.py) put in this run's maps: the
+    ground made by code as their picture, every place known exactly, nothing for the eyes to find. A world on its drawn
+    picture ("tasveer": "") keeps it and gets the things' places beside its own."""
+    from bie.brain import chhaya_film, vastu
+    try:
+        given = json.loads((work / "karo.json").read_text(encoding="utf-8")).get("duniya") or {}
+    except (OSError, ValueError, AttributeError):
+        given = {}
+    if not given:
+        return {}
+    maps = json.loads((work / "maps.json").read_text(encoding="utf-8")) if (work / "maps.json").exists() else {"worlds": {}}
+    pictures = json.loads((work / "pictures.json").read_text(encoding="utf-8")) if (work / "pictures.json").exists() else {}
+    shots = json.loads((work / "shots.json").read_text(encoding="utf-8")) if (work / "shots.json").exists() else []
+    known = {chhaya_film.norm(k): k for k in maps.setdefault("worlds", {})}
+    laid, refused = {}, []
+    for name, spec in given.items():
+        try:
+            now = vastu.things(spec if isinstance(spec, dict) else {})
+        except vastu.VastuError as exc:                 # a world that cannot be drawn keeps its drawn picture
+            refused.append(f"{name}: {exc}")
+            continue
+        key = known.get(chhaya_film.norm(name), name)
+        world = chhaya_film.things_world(maps["worlds"].get(key) or {}, spec, now)
+        world.pop("vastu_now")
+        if spec.get("tasveer"):
+            pid = "vastu-" + (re.sub(r"[^a-z0-9]+", "-", key.lower()).strip("-")[:40] or "duniya")
+            (work / "pictures").mkdir(parents=True, exist_ok=True)
+            vastu.plate(str(spec["tasveer"])).save(work / "pictures" / f"{pid}.png")
+            pictures["pictures"] = [p for p in pictures.get("pictures") or [] if p.get("id") != pid] + \
+                [{"id": pid, "prompt": "", "grid": False, "by": "code"}]
+            for shot in shots:
+                if chhaya_film.norm(shot.get("place") or shot.get("world")) == chhaya_film.norm(key):
+                    pictures.setdefault("shots", {})[str(shot.get("id"))] = pid
+            world = {"type": "cutaway", "picture": pid, "at": world["at"], "areas": {}, "parts": [], "vastu": spec}
+        maps["worlds"][key] = world
+        laid[key] = len(now)
+    (work / "maps.json").write_text(json.dumps(maps, ensure_ascii=False, indent=1), encoding="utf-8")
+    (work / "pictures.json").write_text(json.dumps(pictures, ensure_ascii=False, indent=1), encoding="utf-8")
+    return {"worlds": laid, **({"refused": refused} if refused else {})}
+
+
 def frames_of(mp4: Path, watch: dict, folder: Path, run=subprocess.run) -> int:
     """Frames of every line from the film's MP4: one a second, two a second on lines that move; 640 px wide."""
     folder.mkdir(parents=True, exist_ok=True)
@@ -1346,6 +1416,9 @@ def run_film(args, *, run=subprocess.run, binary: str = "", client=None, image_r
         if form == "code" and "review" not in done:     # the almaari's cards and the eyes, then the form by code
             with timed(summary, "eyes"):
                 summary["almaari"] = lay_cards(work, python, run)
+            things = lay_things(work)                    # the worlds made of cards (bie/brain/vastu.py), over the eyes' maps
+            if things:
+                summary["things"] = things
         if form == "code" and "review" not in done:     # code writes the form from the chhaya and the maps
             with timed(summary, "code: form"):
                 written = code_form(work, shadow, question, passed=passed, again=again)
@@ -1427,7 +1500,8 @@ def run_film(args, *, run=subprocess.run, binary: str = "", client=None, image_r
                 before = film_check_here(work, question) if (work / "film.json").exists() else None   # fixes below
             except Exception:
                 before = None
-            step("review", REVIEW.format(**fill) + (REVIEW_CODE.format(**fill) if form == "code" else ""), looked)
+            step("review", REVIEW.format(**fill) + (REVIEW_CODE.format(**fill) if form == "code" else "")
+                 + (REVIEW_THINGS if summary.get("things") else ""), looked)
             done.append("review")
             # code runs film_check on the review's film itself and hands back once what the review's fixes brought
             # (option b): no change to the commands the session may run

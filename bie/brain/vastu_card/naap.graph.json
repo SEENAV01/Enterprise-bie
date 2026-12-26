@@ -101,7 +101,9 @@
  },
  "naksha": {
   "X": "(v - x_se) / (x_tak - x_se) * chaudai - chaudai / 2",
-  "Y": "unchai / 2 - (v - y_se) / (y_tak - y_se) * unchai"
+  "Y": "unchai / 2 - (v - y_se) / (y_tak - y_se) * unchai",
+  "XL": "-chaudai / 2",
+  "XH": "chaudai / 2"
  },
  "banao": [
   {

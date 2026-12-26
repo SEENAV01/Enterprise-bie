@@ -3022,6 +3022,8 @@ def player_data(film: dict, *, images: dict, audio: dict, chapter: str, question
                 sentences[-1]["named"] = on_times(sentence["names"], text, seconds)
                 sentences[-1]["track"] = sorted(sentences[-1]["track"] + quiet_turns(sentences[-1], sentences[-1]["named"]),
                                                 key=lambda c: c["at"])
+            if shot.get("whole"):                # a world of things on a plain ground: no lean, no light, all of it seen
+                sentences[-1]["track"] = []
             gap = next(after, 0.0)
             if sentence.get("badle"):        # the change finishes on screen before the next line begins (a learner
                 gap = max(gap, 1.6)          # watching a molecule change needs it whole: 12.6c's lines are 4 s)

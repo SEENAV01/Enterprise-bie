@@ -13,7 +13,7 @@ card by name, so a new thing needs a new file and no new code:
 - ``banao``: what is drawn, in order: line, rect, circle, poly, curve and text, every number a small expression of the
   properties ("(maan - se) / (tak - se) * chaudai"); ``dohrao`` repeats a piece, ``kab`` shows it only when true;
 - ``naksha``: for a thing others stand on (a number line, a graph): X(v) and Y(v), where a value is on it, so a dot or a
-  bar whose ``par`` is that thing goes to 3.84 by saying 3.84;
+  bar whose ``par`` is that thing goes to 3.84 by saying 3.84; XL and XH, its two ends, which nothing on it runs past;
 - ``jagah``: its named places (its tip, its value), for words, arrows and the camera;
 - ``avastha``: named states, each a set of properties; ``nayi_tasveer``: the views code cannot make: asked for, they are
   refused with the reason (HOLD), never guessed.
@@ -304,7 +304,8 @@ def card_problems(card: dict) -> list:
 
 
 # ---- drawing ------------------------------------------------------------------------------------------------------------
-STAND_IN = {"X": lambda v: float(v), "Y": lambda v: 0.0}        # a plain scale, to check a card that stands on another
+STAND_IN = {"X": lambda v: float(v), "Y": lambda v: 0.0, "XL": lambda v: -1e9, "XH": lambda v: 1e9}   # a plain scale, to
+#                                                                        check a card that stands on another
 
 
 def env_of(card: dict, props: dict, parent: dict | None = None, t: float = 0.0) -> dict:
@@ -491,24 +492,8 @@ def places(spec: dict) -> dict:
 def outside(world: dict) -> list:
     """The things whose drawing leaves the picture as they stand now (a number line longer than the frame)."""
     out = []
-    for naam, thing in world.items():
-        x, y, size, on = _chain(world, thing)
-        if not thing["maan"].get("dikhe", 1):
-            continue
-        xs, ys = [], []
-        for g in draw(thing["card"], thing["maan"], on):
-            a = g["at"]
-            if g["kind"] == "rect":
-                xs += [a[0], a[0] + a[2]]
-                ys += [a[1], a[1] + a[3]]
-            elif g["kind"] == "circle":
-                xs += [a[0] - a[2], a[0] + a[2]]
-                ys += [a[1] - a[2], a[1] + a[2]]
-            else:
-                xs += a[0::2]
-                ys += a[1::2]
-        if xs and (min(xs) * size + x < 0.5 or max(xs) * size + x > 99.5 or min(ys) * size + y < 0.5
-                   or max(ys) * size + y > HIGH - 0.5):
+    for naam, _, x0, y0, x1, y1 in boxes(world):
+        if naam not in out and (x0 < 0.5 or x1 > 99.5 or y0 < 0.5 or y1 > HIGH - 0.5):
             out.append(naam)
     return out
 
@@ -516,22 +501,51 @@ def outside(world: dict) -> list:
 LETTER = 0.56                      # a letter's width as a share of its size (Figtree bold, measured over the cards' words)
 
 
-def crowded(world: dict) -> list:
-    """The pairs of words that stand on each other as the world stands now: ("3.8402" of the dot, "3.84" of the mark)."""
-    boxes = []
+def boxes(world: dict) -> list:
+    """What stands in the picture now as boxes in the world's unit: (thing, its words or "", x0, y0, x1, y1)."""
+    out = []
     for naam, thing in world.items():
         if not thing["maan"].get("dikhe", 1):
             continue
         x, y, size, on = _chain(world, thing)
         for g in draw(thing["card"], thing["maan"], on):
-            if g["kind"] != "text":
-                continue
-            w, h = LETTER * g["size"] * len(g["text"]) * size, g["size"] * 0.8 * size
-            left = x + g["at"][0] * size - {"middle": w / 2, "end": w}.get(g["anchor"], 0.0)
-            boxes.append((naam, g["text"], left, y + g["at"][1] * size - h, left + w, y + g["at"][1] * size))
-    out = []
-    for i, a in enumerate(boxes):
-        for b in boxes[i + 1:]:
+            a, pad = g["at"], g.get("mota", 0.0) / 2
+            if g["kind"] == "text":
+                w, h = LETTER * g["size"] * len(g["text"]), g["size"] * 0.8
+                left = a[0] - {"middle": w / 2, "end": w}.get(g["anchor"], 0.0)
+                b = (left, a[1] - h, left + w, a[1])
+            elif g["kind"] == "rect":
+                b = (a[0], a[1], a[0] + a[2], a[1] + a[3])
+            elif g["kind"] == "circle":
+                b = (a[0] - a[2], a[1] - a[2], a[0] + a[2], a[1] + a[2])
+            else:
+                b = (min(a[0::2]) - pad, min(a[1::2]) - pad, max(a[0::2]) + pad, max(a[1::2]) + pad)
+            out.append((naam, g.get("text", ""), x + b[0] * size, y + b[1] * size, x + b[2] * size, y + b[3] * size))
+    return out
+
+
+def free_place(world: dict, wide: float, high: float, tries: list, taken: list = ()) -> list:
+    """The first of ``tries`` (percent [x, y], the middle of a word) where a word of this size stands on nothing; the one
+    that covers least when none is clear. ``taken``: boxes of words already put there, in the world's unit."""
+    full = [b[2:] for b in boxes(world)] + [tuple(b) for b in taken]
+    best, least = None, None
+    for x, y in tries:
+        cx = max(wide / 2 + 1, min(99 - wide / 2, float(x)))
+        cy = max(high / 2 + 1.2, min(HIGH * 0.86 - high / 2, float(y) * HIGH / 100))      # the subtitle has the foot
+        a = (cx - wide / 2, cy - high / 2, cx + wide / 2, cy + high / 2)
+        over = sum(max(0.0, min(a[2], b[2]) - max(a[0], b[0])) * max(0.0, min(a[3], b[3]) - max(a[1], b[1])) for b in full)
+        if least is None or over < least - 1e-9:
+            best, least = [round(cx, 2), round(cy * 100 / HIGH, 2)], over
+        if over <= 0:
+            break
+    return best
+
+
+def crowded(world: dict) -> list:
+    """The pairs of words that stand on each other as the world stands now: ("3.8402" of the dot, "3.84" of the mark)."""
+    said, out = [b for b in boxes(world) if b[1]], []
+    for i, a in enumerate(said):
+        for b in said[i + 1:]:
             if a[0] != b[0] and min(a[4], b[4]) - max(a[2], b[2]) > 0.3 and min(a[5], b[5]) - max(a[3], b[3]) > 0.3:
                 out.append((f"{a[0]}: {a[1]!r}", f"{b[0]}: {b[1]!r}"))
     return out
@@ -548,6 +562,23 @@ def cards_of(ids) -> dict:
     keep = ("id", "maan", "banao", "naksha", "hisaab", "jagah")
     lib = cards()
     return {i: {k: lib[i][k] for k in keep if k in lib[i]} for i in sorted(set(ids)) if i in lib}
+
+
+def catalogue() -> str:
+    """The cards in words, for the maker who picks them: what each is, its properties with their limits, its places."""
+    out = []
+    for card in cards().values():
+        props = []
+        for name, spec in (card.get("maan") or {}).items():
+            kind = f"{spec['min']:g} to {spec['max']:g}, " if spec["type"] == "number" and abs(spec["max"]) < 1e5 else \
+                "a colour, " if spec["type"] == "color" else "words, " if spec["type"] == "text" else ""
+            shown = json.dumps(spec["default"], ensure_ascii=False)
+            props.append(f"{name} ({kind}{shown} unless given): {spec['kya']}")
+        out.append(f"- {card['id']}: {card['kya']}." + (" Stands on another thing (par)." if card.get("chahiye_par") else "")
+                   + (" Others stand on its values." if card.get("naksha") else "") + "\n    " + "\n    ".join(props)
+                   + (f"\n    places: {', '.join(card.get('jagah') or {})}" if card.get("jagah") else "")
+                   + (f"\n    states: {', '.join(card['avastha'])}" if card.get("avastha") else ""))
+    return "\n".join(out)
 
 
 def plate(kind: str = "neela", wide: int = 1672, high: int = 941):

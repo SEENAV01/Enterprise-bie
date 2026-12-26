@@ -1,0 +1,176 @@
+{
+ "schema": "bie.vastu-card/1",
+ "id": "naap.kshetra",
+ "naam": "Graph ke neeche ka area",
+ "kya": "the area between the straight line y = y0 + m x and the axis, from se to tak, whole or cut into thin strips; it fills as tak grows",
+ "shabd": [
+  "area",
+  "kshetra",
+  "calculus ke tukde",
+  "patli pattiyan",
+  "bhara aayat"
+ ],
+ "chahiye_par": true,
+ "maan": {
+  "y0": {
+   "type": "number",
+   "default": 0,
+   "min": -1000000.0,
+   "max": 1000000.0,
+   "kya": "the line's value at x = 0"
+  },
+  "m": {
+   "type": "number",
+   "default": 2,
+   "min": -1000000.0,
+   "max": 1000000.0,
+   "kya": "the line's slope"
+  },
+  "se": {
+   "type": "number",
+   "default": 0,
+   "min": -1000000.0,
+   "max": 1000000.0,
+   "kya": "where it starts"
+  },
+  "tak": {
+   "type": "number",
+   "default": 4,
+   "min": -1000000.0,
+   "max": 1000000.0,
+   "kya": "where it ends"
+  },
+  "tukde": {
+   "type": "number",
+   "default": 1,
+   "min": 1,
+   "max": 60,
+   "kya": "into how many strips it is cut (1: whole)",
+   "badle": "log"
+  },
+  "naam": {
+   "type": "text",
+   "default": "",
+   "max": 32,
+   "kya": "its words, in its middle"
+  },
+  "rang": {
+   "type": "color",
+   "default": "gold",
+   "kya": "its colour"
+  }
+ },
+ "hisaab": {
+  "n": "round(tukde)",
+  "h": "(tak - se) / n",
+  "whole": "n == 1"
+ },
+ "banao": [
+  {
+   "kab": "whole",
+   "op": 0.42,
+   "poly": [
+    [
+     "X(se)",
+     "Y(0)"
+    ],
+    [
+     "X(se)",
+     "Y(y0 + m * se)"
+    ],
+    [
+     "X(tak)",
+     "Y(y0 + m * tak)"
+    ],
+    [
+     "X(tak)",
+     "Y(0)"
+    ]
+   ],
+   "bhara": 1,
+   "rang": "rang"
+  },
+  {
+   "dohrao": {
+    "i": "i",
+    "n": "n"
+   },
+   "kab": "1 - whole",
+   "op": 0.42,
+   "mano": {
+    "a": "se + i * h",
+    "v": "y0 + m * (a + h / 2)"
+   },
+   "poly": [
+    [
+     "X(a)",
+     "Y(0)"
+    ],
+    [
+     "X(a)",
+     "Y(v)"
+    ],
+    [
+     "X(a + h)",
+     "Y(v)"
+    ],
+    [
+     "X(a + h)",
+     "Y(0)"
+    ]
+   ],
+   "bhara": 1,
+   "rang": "rang"
+  },
+  {
+   "dohrao": {
+    "i": "i",
+    "n": "n"
+   },
+   "kab": "1 - whole",
+   "mano": {
+    "a": "se + i * h",
+    "v": "y0 + m * (a + h / 2)"
+   },
+   "poly": [
+    [
+     "X(a)",
+     "Y(0)"
+    ],
+    [
+     "X(a)",
+     "Y(v)"
+    ],
+    [
+     "X(a + h)",
+     "Y(v)"
+    ],
+    [
+     "X(a + h)",
+     "Y(0)"
+    ]
+   ],
+   "mota": 0.2,
+   "rang": "rang"
+  },
+  {
+   "text": "{naam}",
+   "at": [
+    "X((se + tak) / 2)",
+    "Y((y0 + m * (se + tak) / 2) * 0.42) + 0.7"
+   ],
+   "size": 2.1,
+   "rang": "white"
+  }
+ ],
+ "jagah": {
+  "beech": [
+   "X((se + tak) / 2)",
+   "Y((y0 + m * (se + tak) / 2) / 2)"
+  ],
+  "upar": [
+   "X((se + tak) / 2)",
+   "Y(y0 + m * (se + tak) / 2)"
+  ]
+ }
+}

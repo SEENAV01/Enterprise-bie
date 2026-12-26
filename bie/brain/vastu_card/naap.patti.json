@@ -59,8 +59,8 @@
   }
  },
  "hisaab": {
-  "x0": "X(shuru)",
-  "x1": "X(shuru + lambai)",
+  "x0": "clamp(X(shuru), XL(0), XH(0))",
+  "x1": "clamp(X(shuru + lambai), XL(0), XH(0) + 1.4)",
   "w": "max(0.18, x1 - x0)",
   "ym": "-mota / 2 - 1.1",
   "xt": "max(x0 + 0.1, (x0 + x1) / 2)",

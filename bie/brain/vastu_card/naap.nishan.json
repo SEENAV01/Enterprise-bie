@@ -45,7 +45,8 @@
   }
  },
  "hisaab": {
-  "x": "X(maan)"
+  "x": "X(maan)",
+  "andar": "(x >= XL(0) - 0.5) * (x <= XH(0) + 0.5)"
  },
  "banao": [
   {
@@ -57,7 +58,8 @@
    ],
    "mota": 0.42,
    "rang": "rang",
-   "chamak": 1
+   "chamak": 1,
+   "kab": "andar"
   },
   {
    "poly": [
@@ -75,10 +77,11 @@
     ]
    ],
    "rang": "rang",
-   "bhara": 1
+   "bhara": 1,
+   "kab": "andar"
   },
   {
-   "kab": "ank",
+   "kab": "andar * (ank)",
    "text": "{maan|~4}",
    "at": [
     "x",
@@ -94,7 +97,8 @@
     "-lamba - 1.1 - ank * 2.8"
    ],
    "size": 2.6,
-   "rang": "rang"
+   "rang": "rang",
+   "kab": "andar"
   }
  ],
  "jagah": {

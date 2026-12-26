@@ -61,7 +61,8 @@
  "hisaab": {
   "x": "X(maan)",
   "y": "Y(uncha)",
-  "ya": "agar(ank_neeche, y + 6.6, y - bada - 1.5)"
+  "ya": "agar(ank_neeche, y + 6.6, y - bada - 1.5)",
+  "andar": "(x >= XL(0) - 0.5) * (x <= XH(0) + 0.5)"
  },
  "banao": [
   {
@@ -72,7 +73,8 @@
    ],
    "op": 0.22,
    "rang": "rang",
-   "bhara": 1
+   "bhara": 1,
+   "kab": "andar"
   },
   {
    "circle": [
@@ -82,10 +84,11 @@
    ],
    "bhara": 1,
    "chamak": 1,
-   "rang": "rang"
+   "rang": "rang",
+   "kab": "andar"
   },
   {
-   "kab": "ank",
+   "kab": "andar * (ank)",
    "text": "{maan|~4}",
    "at": [
     "x",
@@ -101,7 +104,8 @@
     "agar(ank_neeche, ya + ank * 2.6, ya - ank * 2.6)"
    ],
    "size": 2.1,
-   "rang": "rang"
+   "rang": "rang",
+   "kab": "andar"
   }
  ],
  "jagah": {
