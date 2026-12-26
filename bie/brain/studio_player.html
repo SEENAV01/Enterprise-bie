@@ -1669,7 +1669,7 @@ function thPaint(it,G){const box=it.g,f=v=>(+v).toFixed(3);let j=0;
 function thShade(c){if(!/^#[0-9a-f]{6}$/i.test(c))return c;const id='ths'+c.slice(1);if(!wsvg.querySelector('#'+id)){const d=wsvg.querySelector('defs'),g=sv('linearGradient',{id,x1:0,y1:0,x2:0,y2:1},d);
   [[0,mixHex(c,'#ffffff',.45)],[.35,c],[1,mixHex(c,'#000000',.28)]].forEach(([o,k])=>sv('stop',{offset:o,'stop-color':k},g));}return`url(#${id})`;}
 function thingsBuild(s){TH=null;const V=s.vastu||[];if(!V.length||!F.vastu)return;TH={s,items:{},order:[],t0:performance.now()};const box=sv('g',{class:'things'},wsvg);
-  for(const x of V){const C=F.vastu[x.card];if(!C)continue;const it={naam:x.naam,C,par:x.par||'',x:x.x,y:x.y,dx:x.dx||0,dy:x.dy||0,now:Object.assign({},x.maan),tw:{},dirty:true,g:sv('g',{},box),lives:/\bt\b/.test(JSON.stringify(C.banao)+JSON.stringify(C.hisaab||{}))};
+  for(const x of V){const C=F.vastu[x.card];if(!C)continue;const it={naam:x.naam,C,par:x.par||'',x:x.x,y:x.y,dx:x.dx||0,dy:x.dy||0,now:Object.assign({},x.maan),jod:x.jod||{},tw:{},dirty:true,g:sv('g',{},box),lives:/\bt\b/.test(JSON.stringify(C.banao)+JSON.stringify(C.hisaab||{}))};
     it.g.dataset.naam=x.naam;TH.items[x.naam]=it;TH.order.push(it);}thingsStep(performance.now());}
 function thingsSet(b,now,instant){const it=TH&&TH.items[b.thing];if(!it)return;const P=it.C.maan||{};let big=false;it.dirty=true;
   for(const k in b.maan){const v=b.maan[k];if(typeof v!=='number'||typeof it.now[k]!=='number'||instant||reduced){it.now[k]=v;delete it.tw[k];continue;}
@@ -1680,6 +1680,8 @@ function thMix(a,b,u,spec){return spec&&spec.badle==='log'&&a>0&&b>0&&(b/a>3||a/
 function thingsStep(now){if(!TH||!wsvg)return;const done={};
   for(const it of TH.order){const up=it.par?done[it.par]:null;let fresh=it.dirty||it.lives||!!(up&&up.fresh);
     for(const k in it.tw){const w=it.tw[k],u=Math.max(0,Math.min(1,(now-w.t0)/w.ms));it.now[k]=u>=1?w.b:thMix(w.a,w.b,ease(u),w.P);fresh=true;if(u>=1)delete it.tw[k];}
+    // a number that follows another thing's is worked out from it at every frame (vastu.follow): one truth, not two clocks
+    for(const k in it.jod){const L=it.jod[k],e={};L.refs.forEach((r,i)=>{const o=TH.items[r[0]];e['r'+i]=o?o.now[r[1]]:0;});const v=thNum(L.e,e);if(v!==it.now[k]){it.now[k]=v;fresh=true;}}
     const going=Object.keys(it.tw),badal=going.some(k=>k!=='dikhe'&&k!=='size'),size=(up?up.size:1)*(it.now.size==null?1:it.now.size),x=(up?up.x:it.x)+it.dx*(up?up.size:1),y=(up?up.y:it.y)+it.dy*(up?up.size:1);
     const st=done[it.naam]={fresh,x,y,size};if(fresh||!it.env){it.env=thEnv(it.C,it.now,up?up.on:null,(now-TH.t0)/1000,badal||!!(up&&up.badal));}st.badal=badal||!!(up&&up.badal);st.on=thScale(it.C,it.env);
     if(fresh){it.g.setAttribute('transform',`translate(${x.toFixed(3)} ${y.toFixed(3)}) scale(${size.toFixed(4)})`);it.g.style.opacity=it.now.dikhe==null?1:it.now.dikhe;if(it.now.dikhe!==0)thPaint(it,thDraw(it.C,it.env));it.dirty=going.length>0;}}}

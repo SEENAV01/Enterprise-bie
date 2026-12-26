@@ -389,6 +389,43 @@ PLATES = {"neela": ((9, 24, 40), (24, 58, 84)), "slate": ((22, 27, 31), (52, 63,
 MOST = 14                          # the most things in one world
 
 
+LINK = re.compile(r"\{([^{}]+?)\.([a-z][a-z0-9_]*)\}")
+
+
+def linked(naam: str, card: dict, given: dict, world: dict) -> dict:
+    """The properties that follow other things' (``jod``): {"maan": "0.24 * pow({vakra.tak}, 2)"} makes the meter's value
+    the speed at the moment the curve has reached, at every frame. Two numbers moved side by side by their own clocks are
+    each right only at their ends (Claude's preview, 26 December 2026: the meter read 5.6 m/s where x = 0.08 t³ gives
+    3.84); a link says the same thing once. Only things before it, only numbers."""
+    out = {}
+    for prop, said in (given or {}).items():
+        spec = properties(card).get(prop)
+        if not spec or spec["type"] != "number":
+            raise VastuError(f"{naam}: jod {prop!r} is not a number of this card")
+        refs = []
+
+        def ref(m):
+            thing, of = m.group(1).strip(), m.group(2)
+            if thing not in world or (properties(world[thing]["card"]).get(of) or {}).get("type") != "number":
+                raise VastuError(f"{naam}: jod {prop}: {m.group(0)} is not a number of a thing before it")
+            refs.append([thing, of])
+            return f" r{len(refs) - 1} "
+        expr = LINK.sub(ref, str(said))
+        if not refs:
+            raise VastuError(f"{naam}: jod {prop} names no other thing ({{thing.property}})")
+        parse(expr)
+        out[prop] = {"e": expr, "refs": refs}
+    return out
+
+
+def follow(world: dict) -> None:
+    """Every linked property worked out again, in the things' own order, inside its limits."""
+    for naam, thing in world.items():
+        for prop, link in thing["jod"].items():
+            got = value(link["e"], {f"r{i}": world[a]["maan"][b] for i, (a, b) in enumerate(link["refs"])})
+            thing["maan"].update(checked(thing["card"], {prop: got}, naam))
+
+
 def things(spec: dict) -> dict:
     """The world's things by name, each with its card, its parent and its first properties; what is wrong is refused."""
     lib, out = cards(), {}
@@ -402,7 +439,7 @@ def things(spec: dict) -> dict:
         card = lib.get(str(x.get("card") or ""))
         if not card:
             raise VastuError(f"{naam}: no card {x.get('card')!r} (there are {', '.join(lib)}); HOLD: it needs a new card")
-        extra = set(x) - {"naam", "card", "par", "x", "y", "dx", "dy", "maan", "avastha"}
+        extra = set(x) - {"naam", "card", "par", "x", "y", "dx", "dy", "maan", "avastha", "jod"}
         if extra:
             raise VastuError(f"{naam}: {', '.join(sorted(extra))} is not a field of a thing")
         par = str(x.get("par") or "")
@@ -418,7 +455,9 @@ def things(spec: dict) -> dict:
         props = dict(defaults(card), **(state(card, x["avastha"]) if x.get("avastha") else {}))
         props.update(checked(card, x.get("maan") or {}, naam))
         out[naam] = {"naam": naam, "card": card, "par": par, "x": float(x.get("x", 50)), "y": float(x.get("y", 50)) * HIGH / 100,
-                     "dx": float(x.get("dx") or 0), "dy": float(x.get("dy") or 0), "maan": props}
+                     "dx": float(x.get("dx") or 0), "dy": float(x.get("dy") or 0), "maan": props,
+                     "jod": linked(naam, card, x.get("jod") or {}, out)}
+    follow(out)
     return out
 
 
@@ -473,7 +512,11 @@ def change(world: dict, name: str, maan: dict | None = None, avastha: str = "") 
     new = dict(state(card, avastha) if avastha else {}, **checked(card, maan or {}, naam))
     if not new:
         raise VastuError(f"{naam}: say what changes (maan or avastha)")
+    tied = sorted(set(new) & set(world[naam]["jod"]))
+    if tied:
+        raise VastuError(f"{naam}: {', '.join(tied)} follows {world[naam]['jod'][tied[0]]['refs'][0][0]!r} (jod): change that")
     world[naam]["maan"].update(new)
+    follow(world)
     draw(card, world[naam]["maan"], _chain(world, world[naam])[3])      # it can be drawn there, or the change is refused
     return {"thing": naam, "maan": new}
 
@@ -554,7 +597,7 @@ def crowded(world: dict) -> list:
 def for_player(spec: dict) -> list:
     """The world's things as the player takes them: their card's id, their place and their properties now."""
     return [{"naam": t["naam"], "card": t["card"]["id"], "par": t["par"], "x": t["x"], "y": t["y"], "dx": t["dx"],
-             "dy": t["dy"], "maan": dict(t["maan"])} for t in (spec if "cheezein" not in spec else things(spec)).values()]
+             "dy": t["dy"], "maan": dict(t["maan"]), **({"jod": t["jod"]} if t.get("jod") else {})} for t in (spec if "cheezein" not in spec else things(spec)).values()]
 
 
 def cards_of(ids) -> dict:

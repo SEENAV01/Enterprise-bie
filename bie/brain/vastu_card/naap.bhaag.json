@@ -129,7 +129,8 @@
     "-1.6"
    ],
    "size": 2.7,
-   "rang": "white"
+   "rang": "white",
+   "op": "1 - 0.7 * badal"
   },
   {
    "line": [
@@ -148,7 +149,8 @@
     "3.9"
    ],
    "size": 2.7,
-   "rang": "white"
+   "rang": "white",
+   "op": "1 - 0.7 * badal"
   },
   {
    "text": "=",
@@ -160,7 +162,7 @@
    "rang": "white"
   },
   {
-   "kab": "jawab",
+   "kab": "jawab * (1 - badal)",
    "text": "{r|~4} {ikai}",
    "at": [
     "6.2",
@@ -171,7 +173,7 @@
    "anchor": "start"
   },
   {
-   "kab": "1 - jawab",
+   "kab": "agar(jawab, badal, 1)",
    "text": "?",
    "at": [
     "10",

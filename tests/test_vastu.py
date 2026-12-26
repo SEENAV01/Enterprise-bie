@@ -103,6 +103,21 @@ class AWorldOfThings(unittest.TestCase):
         self.assertEqual(vastu.outside(w), ["number line"])
         self.assertEqual(vastu.outside(vastu.things(LIMIT)), [])
 
+    def test_numbers_that_belong_together_are_one_truth(self):
+        """Claude's preview, 26 December 2026: a meter moved beside its curve read 5.6 m/s at 4 s, where x = 0.08 t³ gives
+        3.84; tied to the curve it is right at every moment."""
+        graph = [{"naam": "graph", "card": "naap.graph", "x": 32, "y": 44}, {"naam": "vakra", "card": "naap.vakra", "par": "graph"}]
+        meter = {"naam": "meter", "card": "naap.meter", "x": 82, "y": 64, "maan": {"tak": 9}, "jod": {"maan": "0.24 * pow({vakra.tak}, 2)"}}
+        w = vastu.things({"cheezein": graph + [meter]})
+        vastu.change(w, "vakra", {"tak": 4})
+        self.assertAlmostEqual(w["meter"]["maan"]["maan"], 3.84)
+        with self.assertRaises(vastu.VastuError) as got:
+            vastu.change(w, "meter", {"maan": 5})
+        self.assertIn("follows", str(got.exception))
+        for bad in ({"maan": "{koi.tak}"}, {"maan": "3"}, {"rang": "{vakra.tak}"}, {"maan": "{vakra.naam}"}):
+            with self.assertRaises(vastu.VastuError):
+                vastu.things({"cheezein": graph + [dict(meter, jod=bad)]})
+
     def test_nothing_on_a_scale_runs_past_its_ends(self):
         """Claude's preview of 2.2b, L30: the line zoomed out while the bar was still long, and the bar left the picture."""
         w = vastu.things(LIMIT)
@@ -194,6 +209,17 @@ class OnTheScreen(unittest.TestCase):
                     self.assertAlmostEqual(x, y, delta=1e-6 * max(1, abs(x)), msg=case["id"] + " " + case["of"])
         self.assertEqual(self.errors, [])
 
+    def test_a_tied_number_is_right_on_the_way_too(self):
+        got = self.tab.evaluate("""()=>{const G={x_se:0,x_tak:6,x_kadam:1,y_se:0,y_tak:20,y_kadam:5};
+            const it=(naam,maan,jod)=>({naam,C:{maan:{},banao:[]},par:'',x:0,y:0,dx:0,dy:0,now:maan,jod:jod||{},tw:{},dirty:true,g:document.createElementNS(NS,'g')});
+            const keep=TH,a=it('vakra',{tak:0}),b=it('meter',{maan:0},{maan:{e:'0.24 * pow( r0 , 2)',refs:[['vakra','tak']]}});
+            TH={s:null,items:{vakra:a,meter:b},order:[a,b],t0:0};const now=performance.now(),out=[];
+            thingsSet({thing:'vakra',maan:{tak:6},ms:1000},now);
+            for(const u of [.2,.5,.8,1.1]){thingsStep(now+u*1000);out.push([a.now.tak,b.now.maan]);}TH=keep;return out;}""")
+        for tak, maan in got:
+            self.assertAlmostEqual(maan, 0.24 * tak ** 2, places=9)
+        self.assertTrue(0 < got[0][0] < got[1][0] < got[2][0] < got[3][0] == 6)
+
     def test_the_bar_shrinks_on_the_screen_while_the_line_is_said(self):
         self.tab.evaluate("()=>{show(0,0);}")
         wide = lambda: self.tab.evaluate("()=>document.querySelector('g.things g[data-naam=\"Δt patti\"] rect').getBoundingClientRect().width")
@@ -268,6 +294,11 @@ class InTheFixedForm(unittest.TestCase):
         self.assertEqual(report["karo"], [1, 2, 3])
         self.assertTrue(first["whole"] and last["whole"] and not road.get("whole"))
         self.assertEqual({s["zoom"]["scale"] for s in first["sentences"] + last["sentences"]}, {1.0})   # its ends in view
+        from bie.brain import studio_film
+        first["sentences"][0]["roman"] = "Dono pal paas aate hain: 2 second se 0.2 second."
+        data = studio_film.player_data(film, images={}, audio={}, chapter="", question={})
+        self.assertNotIn("when", data["shots"][0]["sentences"][0])         # a graph has its own seconds
+        self.assertEqual(set(data["vastu"]), {"naap.rekha", "naap.nishan", "naap.bindu", "naap.patti"})
 
     def test_a_big_word_stands_clear_and_goes_with_its_line(self):
         """The same preview, L23 to L30: LIMIT stayed for seven lines and INFINITESIMALLY SMALL came down on the mark."""

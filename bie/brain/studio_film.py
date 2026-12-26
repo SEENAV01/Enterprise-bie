@@ -3058,6 +3058,7 @@ def player_data(film: dict, *, images: dict, audio: dict, chapter: str, question
                       **({"stage": stages[shot.get("id")]} if (stages or {}).get(shot.get("id")) else {}),
                       # the things code draws on this picture, as they stand when the shot opens (bie/brain/vastu.py)
                       **({"vastu": shot["vastu"]} if shot.get("vastu") else {}),
+                      **({"whole": True} if shot.get("whole") else {}),
                       **({"depth": maps} if maps and visual.get("type") == "photo" else {}),
                       **({"tweens": [list(t) for t in (tweens or {}).get(shot.get("id"))]}
                          if (tweens or {}).get(shot.get("id")) else {}),
@@ -3709,7 +3710,8 @@ def finish_for_player(data: dict) -> dict:
             if think_question(t.get("text") or ""):
                 t["think"] = True
             when = time_mark(t)
-            if when:
+            if when and (not shot.get("whole") or str(t.get("real_time") or "").strip()):
+                # no "Asli mein: 2 second" over a graph that has its own seconds (a world of things, bie/brain/vastu.py)
                 t["when"] = when
             lines.append((t, {"text": t.get("text") or "", "dur": float(t.get("dur") or 0),
                               "shot_start": k == 0 and bool(lines), "dive": bool(shot.get("dive"))}))

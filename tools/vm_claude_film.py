@@ -292,7 +292,10 @@ Rules:
    every line. "dikhe": 0 keeps a thing unseen until a line changes it to 1 (every card has dikhe and size).
    On its lines, badlo changes a thing by its real numbers (the model's and the script's, never invented): a gap that
    closes is {{"badlo": "Δt patti", "maan": {{"lambai": 0.1}}}}, a number that nears a limit is the dot's maan, zooming in
-   is the number line's se, tak and kadam. A thing keeps its change on the next lines. In the other verbs a thing's name
+   is the number line's se, tak and kadam. A thing keeps its change on the next lines. Two numbers that belong together
+   (a meter and the curve it reads, a fraction and the chord it works out) are tied, not moved side by side: "jod" on the
+   later thing gives its property from the earlier one's, {{"naam": "meter", "card": "naap.meter", "x": 82, "y": 64, "jod":
+   {{"maan": "0.24 * pow({{vakra.tak}}, 2)"}}}} for x = 0.08 t³; badlo then changes the curve alone and the meter follows. In the other verbs a thing's name
    is a place, and so are "<thing>: <one of its places>" and "<number line>: <a value>" ("number line: 3.84").
    The cards:
 {cards}
