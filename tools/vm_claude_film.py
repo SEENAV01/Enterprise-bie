@@ -262,7 +262,15 @@ def karo_task(work: Path) -> str:
     in a few fixed words, which code does exactly and checks before the film is built."""
     from bie.brain import chhaya_film, vastu
     verbs = "\n".join(f"   - {v}: {how}" for v, how in chhaya_film.KARO_VERBS.items())
-    cards = vastu.catalogue()
+    cards, moves = vastu.catalogue(), ""
+    try:                                                 # the heading's own motions, so no graph's number is made up
+        from bie.brain.saancha import gati
+        model = chhaya_film.motions(json.loads((work / "chhaya.json").read_text(encoding="utf-8")))
+        if model:
+            moves = "\n   This heading's motions, from BIE's checked model; a curve, a slope or a meter takes its numbers from here:\n" + \
+                "\n".join(f"   - {x}" for x in gati.sutr(model))
+    except (OSError, ValueError, KeyError):
+        moves = ""
     return (f"""The fixed form (karo). BIE's code will no longer guess a line's showing from the chhaya's dekhna; it does
 exactly what you write here and nothing else. For every line of {work}/chhaya.json whose world (duniya) does not begin
 with "Manch: " (the manch shows those lines from the motion model), write in {work}/karo.json what the line does on the
@@ -298,7 +306,7 @@ Rules:
    {{"maan": "0.24 * pow({{vakra.tak}}, 2)"}}}} for x = 0.08 t³; badlo then changes the curve alone and the meter follows. In the other verbs a thing's name
    is a place, and so are "<thing>: <one of its places>" and "<number line>: <a value>" ("number line: 3.84").
    The cards:
-{cards}
+{cards}{moves}
    A thing none of these cards can show stays on the drawn picture; say in your reply which card is missing.
 {{"schema": "bie.karo/1", "duniya": {{}}, "lines": {{"<line n>": [{{"chale": "...", "tak": "...", "shabd": "..."}}, ...]}}}}
 Reply in one line.""")

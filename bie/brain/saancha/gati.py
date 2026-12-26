@@ -101,6 +101,44 @@ def tukde(model: dict, cheez: str) -> list:
     return out
 
 
+def _likho(poly: list) -> str:
+    """A polynomial of t as it is written: "2.16 + 3 t − 0.5 t²"; a number of a third is given to four places."""
+    out = ""
+    for k, c in enumerate(poly):
+        if c == 0:
+            continue
+        said = f"{abs(float(c)):.4f}".rstrip("0").rstrip(".")
+        power = ["", " t", " t²", " t³"][k] if k < 4 else f" t^{k}"
+        out += (" − " if c < 0 else " + ") if out else ("−" if c < 0 else "")
+        out += said + power
+    return out or "0"
+
+
+def sutr(model: dict, pieces: int = 4) -> list:
+    """The model's motions as formulas, a line for each thing: "gaadi (Fig. 2.1 wali gaadi): 0 to 6 s: x = 0.08 t³,
+    v = 0.24 t²": what a graph or a meter of the film takes its numbers from (bie/brain/vastu.py's cards). A thing's first
+    ``pieces`` pieces; a long journey says how many more it has."""
+    out = []
+    for cheez in model.get("gati") or {}:
+        c, parts = (model.get("cheezein") or {}).get(cheez) or {}, tukde(model, cheez)
+        said = "; ".join(f"{float(t0):g} to {float(t1):g} s: x = {_likho(p)}, v = {_likho(_der(p))}" for t0, t1, p, _ in parts[:pieces])
+        out.append(f"{cheez} ({str(c.get('naam') or '')[:60].strip()}): {said}" + (f"; and {len(parts) - pieces} more pieces" if len(parts) > pieces else ""))
+    return out
+
+
+def hai(model: dict, poly: list) -> str:
+    """Which motion of the model this polynomial of t is ("gaadi: x", "gaadi: v", "gaadi: a"), or "" when none."""
+    want = [float(c) for c in poly]
+    for cheez in model.get("gati") or {}:
+        for _, _, p, _ in tukde(model, cheez):
+            for what, have in (("x", p), ("v", _der(p)), ("a", _der(_der(p)))):
+                n = max(len(want), len(have))
+                if all(abs((want + [0.0] * n)[i] - float((list(have) + [Fraction(0)] * n)[i])) <= 1e-3 * max(1.0, abs(float((list(have) + [Fraction(0)] * n)[i])))
+                       for i in range(n)):
+                    return f"{cheez}: {what}"
+    return ""
+
+
 def _piece(model: dict, cheez: str, t) -> tuple:
     t = num(t)
     parts = tukde(model, cheez)

@@ -511,6 +511,27 @@ def karo_point(world: dict, name) -> list:
     return list(got[0]) if got else []
 
 
+def motions(chhaya: dict) -> dict | None:
+    """The heading's own motion model (``saancha.gati``), or None: what its graphs and meters take their numbers from."""
+    from .saancha import gati
+    heading = str(chhaya.get("heading") or "").strip()
+    return next((m for m in map(gati.lao, gati.sab()) if heading in (m.get("heading") or [])), None)
+
+
+def off_the_model(now: dict, model: dict | None) -> list:
+    """The curves of a world of things that are no motion of the heading's model: a number made up looks as true on a graph
+    as the book's own. Level and straight lines through a motion's points are the teacher's own, so only a curve that
+    bends is asked about."""
+    from .saancha import gati
+    out = []
+    for naam, thing in (now or {}).items():
+        names = (thing["card"].get("sach") or {}).get("poly")
+        poly = [float(thing["maan"][k]) for k in names] if names and model else []
+        if poly and any(poly[2:]) and not gati.hai(model, poly):
+            out.append(f"{naam}: {gati._likho([gati.num(repr(c)) for c in poly])} is no motion of the heading's model")
+    return out
+
+
 def karo_problems(karo: dict, maps: dict, chhaya: dict, lines: list) -> list:
     """What is wrong in a karo form before anything is built: a verb outside the list, a name the line's picture does not
     have, a measuring thing that goes or pushes, words too long, a word to wait for that the line does not say, and a line
@@ -528,6 +549,7 @@ def karo_problems(karo: dict, maps: dict, chhaya: dict, lines: list) -> list:
             worlds[norm(name)] = things_world(worlds.get(norm(name)) or {}, spec, now)
             out += [f"duniya {name!r}: {x} leaves the picture" for x in vastu.outside(now)]
             out += [f"duniya {name!r}: {a} and {b} stand on each other" for a, b in vastu.crowded(now)]
+            out += [f"duniya {name!r}: {x} (its motions are in the task)" for x in off_the_model(now, motions(chhaya))]
         except vastu.VastuError as exc:
             out.append(f"duniya {name!r}: {exc}")
     for row in chhaya.get("lines") or []:

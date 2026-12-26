@@ -284,6 +284,19 @@ class InTheFixedForm(unittest.TestCase):
                                                                         {"badlo": "Ratio ka bindu", "maan": {"maan": 3.8402}}])))
         self.assertIn("goes to a value", " ".join(self.problems(l2=[{"chale": "Ratio ka bindu", "tak": "samay ki line"}])))
 
+    def test_a_curve_that_is_no_motion_of_the_heading_is_asked_about(self):
+        """A graph's number made up looks as true as the book's: 2.2's gaadi is x = 0.08 t³ in BIE's checked model."""
+        from bie.brain import chhaya_film
+        from bie.brain.saancha import gati
+        model = chhaya_film.motions({"heading": "2.2"})
+        self.assertTrue(any("x = 0.08 t³, v = 0.24 t²" in x for x in gati.sutr(model)), gati.sutr(model)[:9])
+        self.assertIsNone(chhaya_film.motions({"heading": "9.9"}))
+        graph = {"naam": "graph", "card": "naap.graph", "x": 32, "y": 44}
+        for maan, wrong in (({"d": 0.08}, False), ({"c": 0.24, "d": 0}, False), ({"d": 0.09}, True), ({"b": 3, "d": 0}, False)):
+            w = vastu.things({"cheezein": [graph, {"naam": "vakra", "card": "naap.vakra", "par": "graph", "maan": maan}]})
+            self.assertEqual(bool(chhaya_film.off_the_model(w, model)), wrong, maan)
+        self.assertEqual(chhaya_film.off_the_model(w, None), [])
+
     def test_code_writes_the_changes_and_each_shot_opens_as_the_last_one_left_it(self):
         from bie.brain import chhaya_film, vastu as v
         maps = {"worlds": {"Limit ki patti": {"type": "cutaway", "picture": "vastu-limit", "at": v.places(LIMIT), "areas": {},
