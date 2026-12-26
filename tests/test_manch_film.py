@@ -565,6 +565,50 @@ class TaughtByPh18d(unittest.TestCase):
         plain = dict(staged, lines=[dict(staged["lines"][0], dekhna="dono trainen milti"), staged["lines"][1]])
         self.assertNotIn("0", manch.reread(plan, plain).get("sutra") or {})             # no rule left to write
 
+class TaughtByPh18e(unittest.TestCase):
+    """Job ph18e (2.1e): the clock goes forward with the lines; a comparison is not a ride; a sum is a card's working."""
+
+    def test_the_clock_never_goes_back_and_a_supposition_is_no_moment(self):
+        from bie.brain import manch
+        # the bridge: t_par 0 s at line 3; a supposition's 20 s at line 1 must not stand before it
+        self.assertEqual(manch.forward((3, 0.0), [(1, 20.0), (4, 20.0), (5, 30.0), (7, 50.0), (8, 20.0), (8, 50.0)]),
+                         [(3, 0.0), (4, 20.0), (5, 30.0), (7, 50.0), (8, 50.0)])
+        self.assertEqual(manch.forward(None, [(2, 5.0), (3, 1.0), (4, 9.0)]), [(2, 5.0), (4, 9.0)])
+        self.assertTrue(manch.SUPPOSE.search("Bindu maan kar 400 metre, yaani 20 second"))
+        self.assertTrue(manch.SUPPOSE.search("Train ko bindu maano toh"))
+        self.assertFalse(manch.SUPPOSE.search("Engine pul par chadhta hai, tab ghadi 0 second par hai"))
+
+    def test_a_comparison_with_the_train_does_not_ride_it(self):
+        from bie.brain import manch
+        self.assertFalse(manch.RIDE.search("280 m ki lakeer train ki 600 m lambai ke bagal mein: lakeer train se chhoti"))
+        self.assertTrue(manch.RIDE.search("train se bahar dekho"))
+
+    def test_a_short_window_inside_a_long_trip_is_its_lines_own_time(self):
+        from unittest import mock
+        from bie.brain import manch
+        from bie.brain.saancha import gati
+        model = {"schema": "bie.gati/1", "id": "w", "naam": "w", "heading": ["2.1"], "ikai": {"x": "m", "t": "s"},
+                 "cheezein": {"aapki": {"naam": "Aapki train, 100 km per ghanta", "chhota": "aapki train", "lambai": "600"}},
+                 "gati": {"aapki": [{"t": [0, 50400], "x0": 0, "v0": "250/9", "a": 0}]},
+                 "likha": [{"kya": "Das second mein train lagbhag 280 metre", "kitna": "277.8", "ikai": "m", "chhoot": "0.05",
+                            "kahan": "2.1-k7 line 2", "nikalo": {"doori": "aapki", "t": [3600, 3610]}}],
+                 "drishya": [{"naam": "Das second", "cheez": ["aapki"], "jagah": "rail2", "kahan": ["2.1-k7 lines 1-3"]}]}
+        self.assertEqual(gati.jaanch(model), [])
+        says = ["Ab sirf das second dekho.", "Das second mein train lagbhag 280 metre chalti hai.", "Apni lambai se bhi kam."]
+        script = {"parts": [{"points": [{"id": "2.1-k7", "says": says}]}]}
+        question = {"heading": {"section": "2.1"}, "course": "Physics", "teacher_lines": [{"roman": x, "point": "2.1-k7"} for x in says]}
+        with mock.patch.object(gati, "sab", lambda: ["w"]), mock.patch.object(gati, "lao", lambda name: model):
+            plan = manch.plan(question, script, "Physics")
+            self.assertEqual(plan["scenes"][0]["moments"], [[1, "3600.0"], [2, "3610.0"]])
+
+    def test_only_a_sum_in_brackets_is_a_cards_working(self):
+        from bie.brain import manch
+        self.assertEqual(manch._card({"kya": "Engine pul par chadhta hai (x = 0), tab ghadi 0 second par hai", "kitna": "0",
+                                      "ikai": "s", "nikalo": {"kab": "t", "x": 0}}),
+                         "Engine pul par chadhta hai, tab ghadi 0 second par hai")
+        self.assertEqual(manch._card({"kya": "Das second mein (250/9 x 10 = 277.8 metre)", "kitna": "277.8", "ikai": "m"}),
+                         "250/9 x 10 = 277.8 metre")
+
 class Built(unittest.TestCase):
     def test_the_player_draws_the_stage_and_its_clock_runs(self):
         try:

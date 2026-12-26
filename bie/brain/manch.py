@@ -603,9 +603,12 @@ ON = re.compile(r"(?i)\bchadh|\bchadt|\bchadha|\bchadhe")              # gets on
 NOTE = re.compile(r"(?i)script kehti|gati se\b|galat andaaz|aam galti|\bgalat\b.*\bsoch")       # a fact that is a note
 OFF = re.compile(r"(?i)\butar|us paar|\bpaar pahunch")                      # gets off, reaches the far end
 TAIL = re.compile(r"(?i)aakhri dibb|pichhl\w* (?:sir|dibb)|peeche ka sira|last coach")
+SUPPOSE = re.compile(r"(?i)\bmaan(?:o|\s+kar|\s+lo|\s+lein|\s+lijiye|te\s+hue)\b|\bagar\b|\bsocho\b|\bsuppose\b")
 FRONT = re.compile(r"(?i)\bengine\b|aagl\w* sira|aage ka sira")
 # "dibba" alone is not a ride: "aakhri dibba pul se utre" is watched from the ground (2.1e, 26 December 2026)
-RIDE = re.compile(r"(?i)khidki|train ke andar|dibbe? ke andar|andar se|train se|apni train|aapki train|seat|"
+# "train se chhoti" compares, it does not ride (2.1e's L18: "lakeer train se chhoti" put the camera on the train)
+RIDE = re.compile(r"(?i)khidki|train ke andar|dibbe? ke andar|andar se|"
+                  r"train se(?!\s+(?:chhot|bad[ae]|badi|lamb|kam\b|zyad|aage|peeche|door|pehle))|apni train|aapki train|seat|"
                   r"saath chalt\w* camera|camera\W+(?:\w+\W+){0,3}saath")
 GROUND = re.compile(r"(?i)kisaan|khet|zameen|platform|station|patri ka|do patri|kinare")
 # a line that fixes the plus direction ("apni train ki disha ko plus maano"), one that says minus is the other way ("minus
@@ -680,14 +683,60 @@ def plan(question: dict, script: dict, course: str = "") -> dict:
                     anchor = [first[0], str(d["t_par"].get("t"))]
             facts = [dict(f, lines=[i for i in lines if at[i] in set(gati.kahan_lines(f.get("kahan")))])
                      for f in model.get("likha") or [] if set(gati.kahan_lines(f.get("kahan"))) & shown]
-            # a fact that asks "when" (nikalo kab) is a moment of the motion its line says: it anchors the clock there
+            # a fact that asks "when" (nikalo kab) is a moment of the motion its line says: it anchors the clock there;
+            # never a supposition ("bindu maan kar 400 metre, yaani 20 second": job ph18e anchored it at 20 s before
+            # line 5's 0 s, and the clock dropped every later moment)
             moments = [[f["lines"][-1], str(f.get("kitna"))] for f in facts
-                       if f["lines"] and "kab" in (f.get("nikalo") or {})]
+                       if f["lines"] and "kab" in (f.get("nikalo") or {}) and not SUPPOSE.search(str(f.get("kya") or ""))]
+            if not anchor and not moments:
+                # with no moment, a short window a line speaks of ("das second mein 280 metre", t 3600 to 3610) is that
+                # line's own time: it starts the window and the next line ends it (job ph18e's L17-L18, set by hand)
+                for f in facts:
+                    ask = f.get("nikalo") or {}
+                    span = ask.get("t") if isinstance(ask.get("t"), list) and len(ask.get("t")) == 2 else None
+                    if not (f["lines"] and span) or SUPPOSE.search(str(f.get("kya") or "")):
+                        continue
+                    try:
+                        t1, t2 = (float(gati.num(x)) for x in span)
+                    except (TypeError, ValueError, ZeroDivisionError):
+                        continue
+                    i = f["lines"][-1]
+                    try:                           # only inside a motion far too long to show (a short one replays whole)
+                        whole = max(float(b) - float(a) for a, b in (gati.span(model, c) for c in d.get("cheez") or []))
+                    except (TypeError, ValueError, KeyError):
+                        whole = 0.0
+                    if 0 < t2 - t1 <= 60 and whole > max(120.0, 10 * (t2 - t1)) and i + 1 in lines:
+                        moments = [[i, str(t1)], [i + 1, str(t2)]]
+                        break
             scenes.append({"id": f"{name}#{k}", "naam": str(d.get("naam") or f"drishya {k + 1}"), "model": name,
                            "cheez": list(d.get("cheez") or []), "jagah": d["jagah"], "lines": lines, "anchor": anchor,
                            "facts": [f for f in facts if f["lines"]], "moments": moments,
                            "sthir": [{"naam": s["naam"], "x": [float(gati.num(v)) for v in s["x"]]} for s in d.get("sthir") or []]})
     return {"scenes": scenes, "waiting": waiting} if scenes or waiting else {}
+
+
+def forward(first, moments: list) -> list:
+    """The clock's anchors, one per line, never going back in time as the lines go on: the scene's own anchor (t_par)
+    stays, a later line keeps its latest moment that is not before the last kept one, an earlier line its earliest that is
+    not after the next (job ph18e: 20 s at line 3 then 0 s at line 5, and the player dropped every later moment)."""
+    by_line = {}
+    for k, t in moments:
+        by_line.setdefault(k, []).append(t)
+    kept = [first] if first else []
+    last = first[1] if first else None
+    for k in sorted(x for x in by_line if not first or x > first[0]):
+        ok = [t for t in by_line[k] if last is None or t >= last]
+        if ok:
+            kept.append((k, max(ok)))
+            last = max(ok)
+    if first:
+        nxt = first[1]
+        for k in sorted((x for x in by_line if x < first[0]), reverse=True):
+            ok = [t for t in by_line[k] if t <= nxt]
+            if ok:
+                kept.append((k, min(ok)))
+                nxt = min(ok)
+    return sorted(kept)
 
 
 def read_line(the_plan: dict, i: int, row: dict) -> None:
@@ -819,7 +868,10 @@ def _card(fact: dict, unit: str = "") -> str:
     is and its value ("engine pul ke us paar pahunchta hai: 20 s")."""
     from .saancha import gati
     kya = str(fact.get("kya") or "")
-    inside = [x for x in re.findall(r"\(([^()]*[0-9][^()]*)\)", kya) if "=" in x]
+    # working is a sum ("250/9 x 10 = 277.8"); "(x = 0)" only names a place and is not a card (job ph18e's bridge cards
+    # read "x = 0", "x = 400")
+    inside = [x for x in re.findall(r"\(([^()]*[0-9][^()]*)\)", kya)
+              if "=" in x and re.search(r"\d\s*[-−+×x*/÷]\s*\d", x)]
     if inside:
         return inside[-1].strip()[:70]
     plain = re.sub(r"\s*\([^()]*\)", "", kya).strip()
@@ -1033,8 +1085,10 @@ def apply(film: dict, the_plan: dict) -> dict:
                     marks.append({"line": k, "kind": "point", "mover": ask["kab"], "t": float(gati.num(fact["kitna"]))})
             except (TypeError, ValueError, KeyError, ZeroDivisionError):
                 continue
-        moments = ([scene["anchor"]] if scene.get("anchor") else []) + list(scene.get("moments") or [])
-        anchors = sorted({(i - first_line, float(gati.num(t))) for i, t in moments if first_line <= i < line_no})
+        moments = [(i - first_line, float(gati.num(t))) for i, t in list(scene.get("moments") or []) if first_line <= i < line_no]
+        first = scene.get("anchor")
+        first = (first[0] - first_line, float(gati.num(first[1]))) if first and first_line <= first[0] < line_no else None
+        anchors = forward(first, moments)
         if anchors:
             scene_form["anchors"] = [{"line": k, "t": t} for k, t in anchors]
             scene_form["anchor"] = scene_form["anchors"][0]
