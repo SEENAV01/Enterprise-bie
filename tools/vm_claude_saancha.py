@@ -152,8 +152,9 @@ The form (schema "bie.gati/1"):
   these), "kahan" (the lines
   it covers: ["<point id> lines <a>-<b>"]), and when the script ties a moment of the motion to a line (an engine reaching
   the bridge when the clock reads 0), "t_par": {{"kahan": "<point id> line <n>", "t": "<the model's time then>"}}; a
-  thing that stands still in the scene (a bridge, a building's roof) as "sthir": [{{"naam": "pul", "x": ["<from>",
-  "<to>"]}}] or [{{"naam": "imarat", "x": ["0", "<its height>"]}}]. Leave out a stretch that happens nowhere among these
+  thing that stands still in the scene (a bridge, a building's roof, and every named place the lines measure from or
+  stop at: a station, a pole, a farmer standing by the track) as "sthir": [{{"naam": "pul", "x": ["<from>", "<to>"]}}],
+  [{{"naam": "Kota station", "x": ["<from>", "<to>"]}}] or [{{"naam": "imarat", "x": ["0", "<its height>"]}}]. Leave out a stretch that happens nowhere among these
   places (a ball rolling inside a coach).
 Choose x = 0 and the start times so that the script's own story reads true (a train that reaches a bridge after some
 seconds starts that far back). Never bend a motion to reach a number: if the script's number cannot come out of a true

@@ -763,13 +763,36 @@ def _card(fact: dict, unit: str = "") -> str:
         # and a number its words already say is not said twice ("Aapki train 100 km per ghanta")
         if fact.get("ikai") == "m/s" and (unit == "km/h" or re.search(r"(?i)km per ghanta|km/h|km\s*h\b|har ghante[^.]*\bkm\b", kya)):
             value, fact = value * 3.6, dict(fact, ikai="km/h")
+        # a long way in a km scene in km ("200000 m" is "200 km")
+        if fact.get("ikai") == "m" and abs(value) >= 1000 and (unit == "km/h" or re.search(r"(?i)\bkm\b", kya)):
+            value, fact = value / 1000, dict(fact, ikai="km")
         said = re.findall(r"−?-?\d+(?:\.\d+)?", plain.replace("−", "-"))
         if any(abs(abs(float(x)) - abs(value)) < 0.01 * max(1.0, abs(value)) for x in said):
-            return plain.rstrip(" :;,")
+            return plain.rstrip(" :;,") + _at(fact, plain)
         shown = (f"{value:.2f}".rstrip("0").rstrip(".") or "0").replace("-", "−")
     except (TypeError, ValueError, ZeroDivisionError):
         shown = str(fact.get("kitna") or "")
-    return f"{plain}: {shown} {fact.get('ikai') or ''}".strip()
+    return f"{plain}: {shown} {fact.get('ikai') or ''}".strip() + _at(fact, plain)
+
+
+def _at(fact: dict, plain: str) -> str:
+    """When a card's number is the motion at a moment the stage may not be showing (a position after two hours, while
+    the stage plays seconds: job ph18b, "Delhi station se 200 km aage" over a train at 1.2 km), the card names that
+    moment, unless its words already say a time."""
+    from .saancha import gati
+    ask = fact.get("nikalo") or {}
+    if not ({"x", "v", "chaal"} & set(ask)) or "t" not in ask or isinstance(ask.get("t"), list) or \
+            re.search(r"(?i)\bghant|\bminat|\bminute|\bsecond\b|\bsekand|\bbaad\b|\bpar\b.*\bs\b", plain):
+        return ""
+    try:
+        tt = float(gati.num(ask["t"]))
+    except (TypeError, ValueError, ZeroDivisionError):
+        return ""
+    if tt >= 3600:
+        return f" ({tt / 3600:g} ghante par)"
+    if tt >= 120:
+        return f" ({tt / 60:g} minute par)"
+    return f" (t = {tt:g} s par)" if tt else ""
 
 
 PICTURE_FIELDS = ("pins", "arrows", "moves", "acts", "focus", "sketch", "unsketch", "words", "reacts", "cycles", "grows",

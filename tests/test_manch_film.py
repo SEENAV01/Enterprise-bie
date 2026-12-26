@@ -455,8 +455,12 @@ class BIEsOwnModels(unittest.TestCase):
         self.assertIn("kisaan", shot["sentences"][2]["stage_texts"])
         self.assertEqual(form["movers"][0]["engine"], "engine-red")
         from bie.brain import manch
-        self.assertEqual(manch._card({"kya": "Position ka udaharan, Delhi station se 200 km aage: aapki train ka engine 2 "
-                                             "ghante baad", "kitna": "200000", "ikai": "m"})[-10:], ": 200000 m")   # the number kept
+        card = manch._card({"kya": "Position ka udaharan, Delhi station se 200 km aage: aapki train ka engine 2 ghante baad",
+                            "kitna": "200000", "ikai": "m", "nikalo": {"x": "gaadi", "t": "7200"}})
+        self.assertTrue(card.endswith("2 ghante baad") and "…" not in card, card)  # whole, its 200 km already said
+        self.assertEqual(manch._card({"kya": "Position ka udaharan, Delhi station se aage", "kitna": "200000", "ikai": "m",
+                                      "nikalo": {"x": "gaadi", "t": "7200"}}, "km/h"),
+                         "Position ka udaharan, Delhi station se aage: 200 km (2 ghante par)")   # job ph18b: the moment named
 
 class TaughtByPh16(unittest.TestCase):
     """Job ph16 (2.1d made again, 26 December 2026) and Claude's preview of 2.1d from BIE's own model."""
