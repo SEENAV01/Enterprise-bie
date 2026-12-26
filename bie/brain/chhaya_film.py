@@ -462,6 +462,8 @@ def mover(line: dict, vastu: dict, made=(), ends=()) -> str:
     return kit[0] if kit else ""
 
 
+# the dekhna's word for a part going (a narrower list than GOES above, for choosing which part goes)
+PART_GOES = re.compile(r"(?i)\baa\s+jaa\w*|\bjaaye\b|\bsarak|\bchale\b|\bchalti\b|\bghus|\bpahunch|\bbadh\w*\s+jaa|\brakh[ae]\s+jaa|\bude\b")
 ON_WHEELS = re.compile(r"(?i)\btrain\b|\bgaadi\b|\brail\b|\bengine\b|\bcar\b|\bbus\b|\btruck\b|\bcycle\b|\bscooter\b|"
                        r"\bbike\b|\bauto\b|\btram\b|\bmetro\b|\blocal\b")
 
@@ -2709,9 +2711,28 @@ class Writer:
         if parts and not who:
             goal = stretches[0]["points"][-1] if stretches and stretches[0]["points"] else None
             back = any(st["back"] for st in stretches)
+            if len(parts) > 1:
+                # the part that goes is the one the dekhna names just before its going ("position aur velocity ke dabbe
+                # andar, narangi acceleration dabba bhi andar aa jaaye"), not the first of cheezein (job ph18f, 2.1f
+                # line 22 pushed the position box into the ring and left acceleration out)
+                goes_at = [m.start() for m in PART_GOES.finditer(dek)]
+                part_words = {id(p): set(re.findall(r"\w{3,}", norm(p.get("name")))) for p in parts}
+                def named_before(p):
+                    # a part is known by its own words, not those it shares ("Position ka dabba", "Velocity ka dabba")
+                    own_words = part_words[id(p)] - set().union(*[w for k, w in part_words.items() if k != id(p)])
+                    hits = [g - m.end() for g in goes_at for w in own_words
+                            for m in re.finditer(r"(?<!\w)" + re.escape(w) + r"(?!\w)", dek.lower()) if 0 <= g - m.end() <= 60]
+                    return min(hits) if hits else 10 ** 6
+                sent = min(parts, key=named_before)
+                if named_before(sent) < 10 ** 6 and named_before(parts[0]) >= 10 ** 6:    # the chosen mover is kept when it is named so
+                    parts = [sent] + [p for p in parts if p is not sent]
             # a second cut part pushes or carries the first only when the line says so (job ph18a: two things on one
-            # road, the second was taken as the first one's rider and nothing went its own way)
-            pusher = parts[1] if len(parts) > 1 and CARRIED.search(dek + " " + norm(text)) else {}
+            # road, the second was taken as the first one's rider and nothing went its own way), and never the thing
+            # the road goes round or along (job ph18f, 2.1f line 36: the Sun pushed along with the Earth round itself)
+            route_words = norm(row.get("raasta"))
+            pusher = parts[1] if len(parts) > 1 and CARRIED.search(dek + " " + norm(text)) and not (
+                norm(parts[1].get("name")) and re.search(r"(?<!\w)" + re.escape(norm(parts[1].get("name")).split()[-1]) + r"(?!\w)",
+                                                         route_words)) else {}
             do = "try" if back else ("push" if pusher else "go")
             # a "pusher" many times the thing's size carries it (the train the ball rolls in): the camera stays whole so
             # both are seen going; a close follow saw only the ball (job ph13d, 2.1d line 21)
@@ -4157,6 +4178,10 @@ class Writer:
         words = quoted(dek)
         last = ""
         told = [m.span() for pattern in (self.SPLIT, self.FLY, self.JOIN, self.SPLIT_FLY) for m in pattern.finditer(dek)]
+        # a quoted word with kab, kahan or kyon in it goes to the board as a question only when the line asks one or
+        # points forward (job ph18f, 2.1f: "kab", "kahan", "kyon?", "sawaal kya hai?" stood on the board from line 12 to
+        # the end, over cards and arrows, though no line asked them)
+        asks = "?" in str(text or "") or "ishaara" in (kaam or [])
         for k, q in enumerate(words):
             t, kind = q["text"], q["kind"]
             if any(norm(x.get("text")) == norm(t) for x in s["sketch"] if x.get("kind") in ("text", "arrow")):
@@ -4177,7 +4202,7 @@ class Writer:
                     s["pins"].append({"label": t, "x": CARD_AT, "y": CARD_Y, "card": True, "bubble": False})
                 else:
                     self.gaps.append(f"line {n}: card {t!r} is not said in the line (dikhaya = bola)")
-            elif QUESTION.search(t) and kind in ("", "teer"):
+            elif QUESTION.search(t) and kind in ("", "teer") and asks:
                 self.forward(s, row, world, word, [w["text"] for w in words if QUESTION.search(w["text"])])
                 break
             elif any(a <= q["at"] < b for a, b in told):
@@ -4215,7 +4240,7 @@ class Writer:
                 self.never(s, row, world, word, t)
             elif "galatfahmi" in kaam:
                 self.thought(s, t, row, world, word)
-            elif QUESTION.search(t):
+            elif QUESTION.search(t) and asks:
                 self.forward(s, row, world, word, [w["text"] for w in words if QUESTION.search(w["text"])])
                 break
             elif t.strip() == "?":

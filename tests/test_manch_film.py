@@ -416,6 +416,7 @@ class TaughtByPh13d(unittest.TestCase):
         self.assertFalse([p for p in studio_film.teaching_problems(film, {}) if "everyday picture" in p])
         self.assertEqual(studio_film.time_mark({"roman": "Gend 10 km per ghanta se aage ludhkaiye."}), "")
         self.assertEqual(studio_film.time_mark({"roman": "Isme kai hafte lagte hain."}), "kai hafte")
+        self.assertEqual(studio_film.time_mark({"roman": "Earth lagbhag 30 km har second chalti hai."}), "")   # job ph18f
 
     def test_a_card_whose_words_say_behind_gives_the_distance_alone(self):
         from bie.brain import manch
