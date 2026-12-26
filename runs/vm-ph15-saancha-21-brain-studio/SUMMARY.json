@@ -1,0 +1,50 @@
+{
+ "schema": "bie.studio-run/1",
+ "section": "studio",
+ "stage": "saancha",
+ "status": "ok",
+ "maker": "claude (Claude Code on Navin's Claude plan): BIE's writer writing a heading's shared model",
+ "model": "opus, effort xhigh",
+ "cost": {
+  "total_inr": 0.0
+ },
+ "error": null,
+ "steps": [
+  {
+   "round": 0,
+   "turns": 3,
+   "usage": {
+    "input_tokens": 325452,
+    "output_tokens": 95381
+   },
+   "problems": 0,
+   "minutes": 14.4
+  }
+ ],
+ "film": "h2-1",
+ "heading": "2.1",
+ "held": [
+  "bie/brain/saancha/gati_namune/keph102_2_1.json"
+ ],
+ "kind": "gati",
+ "cheezein": 15,
+ "likha": 68,
+ "kitab": 1,
+ "mel": {
+  "keph102_2_1": {
+   "facts": [
+    6,
+    6
+   ],
+   "kam": [],
+   "naye": 57
+  }
+ },
+ "problems": [],
+ "rounds": 1,
+ "usage": {
+  "input_tokens": 325452,
+  "output_tokens": 95381
+ },
+ "minutes": 14.5
+}

@@ -1,0 +1,167 @@
+{
+ "schema": "bie.istemal-run/1",
+ "how": "sys.monitoring",
+ "python": "3.12.3",
+ "ran": {
+  "bie/__init__.py": [
+   "<module>"
+  ],
+  "bie/brain/__init__.py": [
+   "<module>"
+  ],
+  "bie/brain/bole_naam.py": [
+   "<module>"
+  ],
+  "bie/brain/chapter_file.py": [
+   "<module>"
+  ],
+  "bie/brain/film_frame.py": [
+   "<module>"
+  ],
+  "bie/brain/kriya_kosh.py": [
+   "<genexpr>",
+   "<module>",
+   "_english"
+  ],
+  "bie/brain/naam.py": [
+   "<module>"
+  ],
+  "bie/brain/pehchaan.py": [
+   "<module>"
+  ],
+  "bie/brain/reading.py": [
+   "<module>",
+   "Glyph",
+   "Line",
+   "PageReading",
+   "Piece"
+  ],
+  "bie/brain/saancha/__init__.py": [
+   "<module>",
+   "lao",
+   "sab",
+   "sab.<locals>.<genexpr>"
+  ],
+  "bie/brain/saancha/gati.py": [
+   "<module>",
+   "_der",
+   "_facts",
+   "_piece",
+   "_roots",
+   "_roots.<locals>.<lambda>",
+   "_shift",
+   "_val",
+   "a",
+   "drishya_problems",
+   "drishya_problems.<locals>.<genexpr>",
+   "jaanch",
+   "kahan_lines",
+   "kahan_problems",
+   "lambai",
+   "lao",
+   "mel",
+   "mel.<locals>.<genexpr>",
+   "mel.<locals>.<genexpr>.<genexpr>",
+   "mel.<locals>.same",
+   "nikalo",
+   "nikalo.<locals>.<genexpr>",
+   "num",
+   "path",
+   "path.<locals>.<genexpr>",
+   "sab",
+   "sab.<locals>.<genexpr>",
+   "tukde",
+   "tukde.<locals>.<genexpr>",
+   "v",
+   "x"
+  ],
+  "bie/brain/saancha/likho.py": [
+   "<module>"
+  ],
+  "bie/brain/saancha/sawaal.py": [
+   "<module>"
+  ],
+  "bie/brain/studio.py": [
+   "<module>",
+   "_arr",
+   "_obj"
+  ],
+  "bie/brain/studio_book.py": [
+   "<module>",
+   "_arr",
+   "_obj"
+  ],
+  "bie/brain/studio_film.py": [
+   "<genexpr>",
+   "<module>",
+   "_arr",
+   "_obj"
+  ],
+  "bie/brain/studio_naksha.py": [
+   "<module>",
+   "_arr",
+   "_obj"
+  ],
+  "bie/brain/studio_script.py": [
+   "<genexpr>",
+   "<module>",
+   "_arr",
+   "_obj",
+   "sentences"
+  ],
+  "bie/brain/studio_voice.py": [
+   "<module>",
+   "IndicEngine",
+   "KokoroEngine",
+   "Tone",
+   "Voice"
+  ],
+  "tools/istemal.py": [
+   "Trace.stop",
+   "Trace.write",
+   "traced.<locals>.<lambda>",
+   "traced.<locals>.<lambda>.<locals>.<genexpr>"
+  ],
+  "tools/saancha_page.py": [
+   "<module>"
+  ],
+  "tools/vm_claude.py": [
+   "<module>",
+   "Limit",
+   "call_writer",
+   "environment",
+   "main",
+   "read_result",
+   "refused",
+   "refused.<locals>.<genexpr>",
+   "usage_of"
+  ],
+  "tools/vm_claude_saancha.py": [
+   "<module>",
+   "_run_gati",
+   "_run_gati.<locals>.<genexpr>",
+   "_run_gati.<locals>.<genexpr>.<genexpr>",
+   "gati_problems",
+   "held",
+   "held_gati",
+   "is_motion",
+   "run_saancha",
+   "run_saancha.<locals>.<genexpr>",
+   "script_points",
+   "section_of"
+  ],
+  "tools/vm_claude_tags.py": [
+   "<module>",
+   "command",
+   "read_json"
+  ],
+  "tools/vm_studio.py": [
+   "<module>",
+   "_Done",
+   "read_bytes",
+   "read_json"
+  ]
+ },
+ "stage": "saancha",
+ "entry": "vm_claude.py"
+}
