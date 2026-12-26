@@ -78,17 +78,20 @@ def opening(picture, at: list, dark: float = 0.5) -> dict:
 
 
 def put_opening(picture: Path, name: str, job: str, prompt: str, at: list, reach: float, folder: Path | None = None) -> dict:
-    """A picture of something open, whole (not cut out), with its walls found: code then closes and opens it."""
+    """A picture of something open, whole (not cut out), with its walls found: code then closes and opens it. ``at``: a
+    point in the dark of each opening (one, or two one over the other)."""
     from PIL import Image
 
     from bie.brain import vastu
     folder = folder or vastu.PICTURES
     folder.mkdir(parents=True, exist_ok=True)
     im = Image.open(picture).convert("RGB")
-    found = opening(im, at)
+    found = sorted((opening(im, p) for p in at), key=lambda o: o["profile"][0][0])
+    if len(found) > 2 or any(a["profile"][-1][0] > b["profile"][0][0] for a, b in zip(found, found[1:])):
+        raise SystemExit("at most two openings, one over the other")
     path = folder / f"{name}.webp"
     im.resize((1280, round(im.height * 1280 / im.width)), Image.LANCZOS).save(path, "WEBP", quality=86, method=6)
-    return record(folder, name, path, job, prompt, {"size": list(Image.open(path).size), "khulna": dict(found, reach=reach)})
+    return record(folder, name, path, job, prompt, {"size": list(Image.open(path).size), "khulna": {"openings": found, "reach": reach}})
 
 
 def record(folder: Path, name: str, path: Path, job: str, prompt: str, more: dict) -> dict:
@@ -129,12 +132,12 @@ if __name__ == "__main__":
     ask.add_argument("--job", required=True)
     ask.add_argument("--prompts", required=True)
     ask.add_argument("--gol", action="store_true", help="a round face: its middle set in the middle, its radius kept")
-    ask.add_argument("--khulna", help="x,y in percent: a point in the dark of an opening; its walls are found")
+    ask.add_argument("--khulna", action="append", help="x,y in percent: a point in the dark of an opening; its walls are found")
     ask.add_argument("--reach", type=float, default=0.24, help="how far from the opening its walls move, a share of the width")
     a = ask.parse_args()
     said = {p["id"]: p["prompt"] for p in json.loads(Path(a.prompts).read_text(encoding="utf-8"))["prompts"]}
     if a.khulna:
-        got = put_opening(Path(a.picture), a.name, a.job, said[a.name], [float(v) for v in a.khulna.split(",")], a.reach)
+        got = put_opening(Path(a.picture), a.name, a.job, said[a.name], [[float(v) for v in p.split(",")] for p in a.khulna], a.reach)
     else:
         got = put(Path(a.picture), a.name, a.job, said[a.name], a.gol)
     print(json.dumps(got, ensure_ascii=False, indent=1))

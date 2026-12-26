@@ -285,7 +285,8 @@ def card_problems(card: dict) -> list:
             out.append(f"a piece draws one of {', '.join(SHAPES)}: {json.dumps(piece)[:80]}")
         elif ("tasveer" in piece or "khulna" in piece) and not picture(piece.get("tasveer") or piece["khulna"]):
             out.append(f"no picture {(piece.get('tasveer') or piece['khulna'])!r} in vastu_card/tasveer with where it came from")
-        elif "khulna" in piece and not walls(piece["khulna"]):
+        elif "khulna" in piece and len(walls(piece["khulna"]).get("openings") or []) != \
+                (len(piece["kitna"]) if isinstance(piece.get("kitna"), list) else 1):
             out.append(f"the walls of {piece['khulna']!r}'s opening are not known (tools/vastu_tasveer.py --khulna)")
     if out:
         return out
@@ -314,7 +315,8 @@ def card_problems(card: dict) -> list:
 
 
 def walls(name: str) -> dict:
-    """An open thing's two walls as found in its picture: {"profile": [[y, left, right]], "axis", "reach"}, in shares."""
+    """An open thing's walls as found in its picture: {"openings": [{"profile": [[y, left, right]], "axis"}], "reach"}, in
+    shares of the picture; one opening (a stoma) or two, one over the other (a carrier protein, open at both ends)."""
     try:
         return dict(json.loads((PICTURES / "kahan_se.json").read_text(encoding="utf-8"))[str(name)].get("khulna") or {})
     except (OSError, ValueError, KeyError):
@@ -386,8 +388,9 @@ def draw(card: dict, props: dict, parent: dict | None = None, t: float = 0.0) ->
                 got["at"] = [value(x, e) for x in piece[kind]]
             elif kind in ("tasveer", "khulna"):
                 got["at"], got["src"] = [value(x, e) for x in piece["box"]], piece[kind]
-                if kind == "khulna":                     # 1 as open as its picture, 0 closed
-                    got["khula"] = max(0.0, min(1.0, value(piece["kitna"], e)))
+                if kind == "khulna":                     # 1 as open as its picture, 0 closed; one number for each opening
+                    ask = piece["kitna"] if isinstance(piece["kitna"], list) else [piece["kitna"]]
+                    got["khula"] = [max(0.0, min(1.0, value(x, e))) for x in ask]
             elif kind == "poly":
                 got["at"] = [value(x, e) for q in piece["poly"] for x in q]
             elif kind == "curve":
@@ -404,11 +407,13 @@ def draw(card: dict, props: dict, parent: dict | None = None, t: float = 0.0) ->
                 got["anchor"] = piece.get("anchor", "middle")
                 if not got["text"]:
                     continue
-            for key in ("mota", "gol", "chamak", "bhara", "ghoom"):
+            for key in ("mota", "gol", "chamak", "bhara", "ghoom", "dhundh"):
                 if key in piece:
                     got[key] = value(piece[key], e)
             if "dhuri" in piece:
                 got["dhuri"] = [value(x, e) for x in piece["dhuri"]]
+            if piece.get("milao") in ("multiply", "screen"):      # how it lies on the picture under it: a liquid's colour, a light
+                got["milao"] = piece["milao"]
             if piece.get("tapka"):
                 got["tapka"] = [float(x) for x in piece["tapka"]]
             out.append(got)

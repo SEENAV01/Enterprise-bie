@@ -1645,12 +1645,12 @@ function thDraw(C,e0){const out=[];for(const p of C.banao){const D=p.dohrao,n=D?
   for(let i=0;i<n;i++){const e=Object.assign({},e0);if(D)e[D.i]=i;for(const k in p.mano||{})e[k]=thNum(p.mano[k],e);if('kab' in p&&!thNum(p.kab,e))continue;
     const op=Math.max(0,Math.min(1,thNum(p.op==null?1:p.op,e)));if(op<=0)continue;const kind=THS.find(k=>k in p),g={kind,op,rang:thColour(p.rang||'white',e)};
     if(kind==='poly')g.at=p.poly.flat().map(x=>thNum(x,e));
-    else if(kind==='tasveer'||kind==='khulna'){g.at=p.box.map(x=>thNum(x,e));g.src=p[kind];if(kind==='khulna')g.khula=Math.max(0,Math.min(1,thNum(p.kitna,e)));}
+    else if(kind==='tasveer'||kind==='khulna'){g.at=p.box.map(x=>thNum(x,e));g.src=p[kind];if(kind==='khulna')g.khula=[].concat(p.kitna).map(x=>Math.max(0,Math.min(1,thNum(x,e))));}
     else if(kind==='curve'){const c=p.curve,lo=thNum(c.se,e),hi=thNum(c.tak,e),m=Math.max(2,Math.min(200,Math.trunc(thNum(c.n==null?40:c.n,e))));g.at=[];
       for(let j=0;j<=m;j++){const s=Object.assign({},e,{[c.i||'u']:lo+(hi-lo)*j/m});g.at.push(thNum(c.x,s),thNum(c.y,s));}}
     else if(kind==='text'){g.at=p.at.map(x=>thNum(x,e));g.text=thWords(p.text,e);g.size=thNum(p.size==null?2.2:p.size,e);g.anchor=p.anchor||'middle';if(!g.text)continue;}
     else g.at=p[kind].map(x=>thNum(x,e));
-    for(const k of ['mota','gol','chamak','bhara','ghoom'])if(k in p)g[k]=thNum(p[k],e);if(p.dhuri)g.dhuri=p.dhuri.map(x=>thNum(x,e));if(p.tapka)g.tapka=p.tapka;out.push(g);}}
+    for(const k of ['mota','gol','chamak','bhara','ghoom','dhundh'])if(k in p)g[k]=thNum(p[k],e);if(p.dhuri)g.dhuri=p.dhuri.map(x=>thNum(x,e));if(p.milao==='multiply'||p.milao==='screen')g.milao=p.milao;if(p.tapka)g.tapka=p.tapka;out.push(g);}}
   return out;}
 let TH=null;
 function thPaint(it,G){const box=it.g,f=v=>(+v).toFixed(3);let j=0;
@@ -1666,32 +1666,33 @@ function thPaint(it,G){const box=it.g,f=v=>(+v).toFixed(3);let j=0;
     if(tag==='image'||tag==='foreignObject');else if(tag==='text'){A.fill=c;A.stroke='rgba(6,14,24,.75)';}
     else if(q.bhara){A.fill=tag==='rect'&&q.bhara?thShade(c):c;A.stroke='none';}else{A.fill='none';A.stroke=c;A['stroke-width']=f(q.mota||.3);A['stroke-linecap']='round';A['stroke-linejoin']='round';}
     if(q.tapka)A['stroke-dasharray']=q.tapka.join(' ');if(q.ghoom)A.transform=`rotate(${f(q.ghoom)} ${f((q.dhuri||[0,0])[0])} ${f((q.dhuri||[0,0])[1])})`;
-    A.opacity=q.op;A.style=q.chamak?`filter:drop-shadow(0 0 ${f(.7*q.chamak)}px ${c})`:'';
+    A.opacity=q.op;A.style=(q.chamak?`filter:drop-shadow(0 0 ${f(.7*q.chamak)}px ${c});`:q.dhundh?`filter:blur(${f(q.dhundh)}px);`:'')+(q.milao?`mix-blend-mode:${q.milao};`:'');
     const was=e._a||{};for(const k in was)if(!(k in A))e.removeAttribute(k);for(const k in A)if(was[k]!==A[k])e.setAttribute(k,A[k]);e._a=A;}
   while(box.childNodes.length>j)box.lastChild.remove();}
 // one picture of a thing standing open, closed and opened by code: each row's two walls go towards the line they close on,
 // what is near a wall goes with it whole, farther on it eases to nothing, and beyond its reach no pixel moves (the way of
 // Astra's route A, 27 December 2026; one picture, no drift). The graphics chip does it, so a tablet keeps its pace.
-const THW='precision highp float;varying vec2 v;uniform sampler2D t,p;uniform vec2 y,ax;uniform float q,reach,asp;'+
+const THW='precision highp float;varying vec2 v;uniform sampler2D t,p;uniform vec4 y,ax;uniform vec2 q2;uniform float reach;'+
   'float un(vec2 c){return c.x*255./256.+c.y*255./65536.;}'+
-  'void main(){vec2 s=v;float sh=1.;if(v.y>y.x&&v.y<y.y){float u=(v.y-y.x)/(y.y-y.x);vec4 r=texture2D(p,vec2(u*(255./256.)+.5/256.,.5));float L=un(r.rg),R=un(r.ba),c=mix(ax.x,ax.y,u);'+
+  'void go(vec2 y,vec2 ax,float q,float line,inout vec2 s,inout float sh){if(v.y>y.x&&v.y<y.y){float u=(v.y-y.x)/(y.y-y.x);vec4 r=texture2D(p,vec2(u*(255./256.)+.5/256.,line));float L=un(r.rg),R=un(r.ba),c=mix(ax.x,ax.y,u);'+
   'float lo=L+(c-L)*q,hi=R-(R-c)*q,near=.012;if(v.x<lo||v.x>hi){float side=v.x>hi?1.:-1.,d=side>0.?v.x-hi:lo-v.x,k=side>0.?R-c:c-L;float w=1.-smoothstep(reach*.3,reach,d);'+
-  's.x=v.x+side*k*q*w;sh=1.-.45*q*(1.-smoothstep(0.,near,d))*smoothstep(0.,.03,k);}else{sh=1.-.5*q*smoothstep(0.,.03,R-L);}}gl_FragColor=vec4(texture2D(t,s).rgb*sh,1.);}';
+  's.x=v.x+side*k*q*w;sh=1.-.45*q*(1.-smoothstep(0.,near,d))*smoothstep(0.,.03,k);}else{sh=1.-.5*q*smoothstep(0.,.03,R-L);}}}'+
+  'void main(){vec2 s=v;float sh=1.;go(y.xy,ax.xy,q2.x,.25,s,sh);go(y.zw,ax.zw,q2.y,.75,s,sh);gl_FragColor=vec4(texture2D(t,s).rgb*sh,1.);}';
 function thWalls(host,it,q){let D=host._w;if(!D){D=host._w={need:1};const cv=document.createElement('canvas');cv.style.cssText='width:100%;height:100%;display:block';host.appendChild(cv);
     const W=(it.C.khulna||{})[q.src],im=new Image();let gl=null;try{gl=cv.getContext('webgl',{preserveDrawingBuffer:true});}catch(e){}
     im.onload=()=>{cv.width=im.naturalWidth;cv.height=im.naturalHeight;if(!gl||!W){const x=cv.getContext('2d');if(x)x.drawImage(im,0,0);return;}   // no graphics chip: the picture as it was taken, open
       const mk=(k,s)=>{const o=gl.createShader(k);gl.shaderSource(o,s);gl.compileShader(o);return o;},pr=gl.createProgram();
       gl.attachShader(pr,mk(gl.VERTEX_SHADER,'attribute vec2 a;varying vec2 v;void main(){v=vec2(a.x*.5+.5,.5-a.y*.5);gl_Position=vec4(a,0.,1.);}'));gl.attachShader(pr,mk(gl.FRAGMENT_SHADER,THW));gl.linkProgram(pr);gl.useProgram(pr);
       gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);const a=gl.getAttribLocation(pr,'a');gl.enableVertexAttribArray(a);gl.vertexAttribPointer(a,2,gl.FLOAT,false,0,0);
-      const P=W.profile,y0=P[0][0],y1=P[P.length-1][0],row=new Uint8Array(1024);let j=1;
+      const row=new Uint8Array(2048),ys=[2,2,2,2],axs=[0,0,0,0];(W.openings||[]).slice(0,2).forEach((O,k)=>{const P=O.profile,y0=P[0][0],y1=P[P.length-1][0];let j=1;ys[k*2]=y0;ys[k*2+1]=y1;axs[k*2]=O.axis[0][1];axs[k*2+1]=O.axis[1][1];
       for(let i=0;i<256;i++){const y=y0+(y1-y0)*i/255;while(j<P.length-1&&P[j][0]<y)j++;const A=P[j-1],B=P[j],u=Math.max(0,Math.min(1,(y-A[0])/((B[0]-A[0])||1)));
-        [1,2].forEach((c,n)=>{const z=Math.round((A[c]+(B[c]-A[c])*u)*65535);row[i*4+n*2]=z>>8;row[i*4+n*2+1]=z&255;});}
+        [1,2].forEach((c,n)=>{const z=Math.round((A[c]+(B[c]-A[c])*u)*65535);row[k*1024+i*4+n*2]=z>>8;row[k*1024+i*4+n*2+1]=z&255;});}});
       const tex=(n,put,fil)=>{gl.activeTexture(gl.TEXTURE0+n);gl.bindTexture(gl.TEXTURE_2D,gl.createTexture());put();[gl.TEXTURE_MIN_FILTER,gl.TEXTURE_MAG_FILTER].forEach(k=>gl.texParameteri(gl.TEXTURE_2D,k,fil));[gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T].forEach(k=>gl.texParameteri(gl.TEXTURE_2D,k,gl.CLAMP_TO_EDGE));};
-      tex(0,()=>gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,im),gl.LINEAR);tex(1,()=>gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,256,1,0,gl.RGBA,gl.UNSIGNED_BYTE,row),gl.NEAREST);
-      const U=n=>gl.getUniformLocation(pr,n);gl.uniform1i(U('t'),0);gl.uniform1i(U('p'),1);gl.uniform2f(U('y'),y0,y1);gl.uniform2f(U('ax'),W.axis[0][1],W.axis[1][1]);gl.uniform1f(U('reach'),+W.reach||.24);
-      gl.viewport(0,0,cv.width,cv.height);D.gl=gl;D.q=U('q');D.need=0;D.go();};
-    D.go=()=>{if(D.need)return;D.gl.uniform1f(D.q,1-D.open);D.gl.drawArrays(D.gl.TRIANGLE_STRIP,0,4);};im.src=(it.C.tasveer||{})[q.src]||'';}
-  if(D.open!==q.khula){D.open=q.khula;D.go();}}
+      tex(0,()=>gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,im),gl.LINEAR);tex(1,()=>gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,256,2,0,gl.RGBA,gl.UNSIGNED_BYTE,row),gl.NEAREST);
+      const U=n=>gl.getUniformLocation(pr,n);gl.uniform1i(U('t'),0);gl.uniform1i(U('p'),1);gl.uniform4f(U('y'),...ys);gl.uniform4f(U('ax'),...axs);gl.uniform1f(U('reach'),+W.reach||.24);
+      gl.viewport(0,0,cv.width,cv.height);D.gl=gl;D.q=U('q2');D.need=0;D.go();};
+    D.go=()=>{if(D.need)return;D.gl.uniform2f(D.q,1-D.open[0],1-(D.open.length>1?D.open[1]:1));D.gl.drawArrays(D.gl.TRIANGLE_STRIP,0,4);};im.src=(it.C.tasveer||{})[q.src]||'';}
+  if(String(D.open)!==String(q.khula)){D.open=q.khula;D.go();}}
 // a bar has a body: light on its upper edge, its own colour, a little darker below
 function thShade(c){if(!/^#[0-9a-f]{6}$/i.test(c))return c;const id='ths'+c.slice(1);if(!wsvg.querySelector('#'+id)){const d=wsvg.querySelector('defs'),g=sv('linearGradient',{id,x1:0,y1:0,x2:0,y2:1},d);
   [[0,mixHex(c,'#ffffff',.45)],[.35,c],[1,mixHex(c,'#000000',.28)]].forEach(([o,k])=>sv('stop',{offset:o,'stop-color':k},g));}return`url(#${id})`;}
