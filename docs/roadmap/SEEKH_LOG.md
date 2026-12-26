@@ -8091,3 +8091,61 @@ verdict on the page "Amino acid ka hissa".
   25 → 93 of 215, 2.2 0 → 53 of 266; job ph16's problems 21 → 7 against ph13d (before PR #588's fixes).
 - **Not proved yet:** the films made from BIE's models (after PR #588); Navin's verdict on the manch's look.
 
+## 26 December 2026, day: 2.1's six film parts from BIE's own model, and what they taught
+
+- **Runs:** ph18a to ph18f (stage `film`, form `code`; 2.1's six parts from BIE's own gati model, `gati_namune/keph102_2_1.json`, job ph15), all needs_fix:
+
+  | Part | Minutes | Problems |
+  | --- | --- | --- |
+  | a | 66 | not recorded |
+  | b | 68.6 | 21 |
+  | c | 87.9 | 37 |
+  | d | 56.2 | 2 (its blocker below) |
+  | e | 82.1 | 24 |
+  | f | 80.3 | 25 |
+
+- **What they taught, and what changed in BIE (PR #590 and the follow-up branch `manch-ph18f`):**
+  - **The road (2.1a).**
+    - The finder read lane markings as the road's edge. Road lanes are now grey rows with steady brightness, bridged across their markings.
+    - A shrunk plate's sky is filled with the flat sky colour.
+    - A shown-only motion has no ruler and no graph.
+    - A ball rolling in a train is pushed only when the line says it is carried.
+  - **Cards (2.1b).**
+    - A card says "200 km", not "200000 m".
+    - A fact at a moment the stage may not be showing names that moment: "(2 ghante par)".
+    - BIE's model writer is asked for every named place (station, pole, farmer) as a fixed thing.
+  - **The clock keeps to the script (2.1c).** The cards said "3 second mein 4.5 metre" while the clock ran on to 54 s.
+    - With no anchor, the voice runs over the stretch the scene's facts tell: slow motion when it is short, a time-lapse when the shown-only motion is long.
+    - An anchored scene stops at the last told moment.
+    - A note about the script ("Aam galat andaaza: script kehti hai …") is never a card.
+    - The stage's words use the scene's unit.
+    - A line of boxes or a school inside a motion scene stays in its own world (`manch.elsewhere`).
+  - **Two lanes stay two (2.1d's blocker).** Both trains stood on one pair of rails in all three scenes. After laying a far track, a second search found only the laid one and used it as near too.
+    - The plate's own track now stays near, and the laid band is far.
+    - The planner's fixes reach the manch's written rules (`manch.reread`).
+    - The graph's tangent speaks the scene's unit.
+    - The writer is asked for fact words of at most 60 letters.
+  - **The clock goes forward (2.1e).** A supposition ("bindu maan kar … 20 second") was anchored before line 5's 0 s, and the player dropped every later moment.
+    - Suppositions are never moments. One anchor per line, never back in time (`manch.forward`).
+    - A short window in a very long trip is its line's own time.
+    - "train se chhoti" is not a ride.
+    - Only a sum in brackets is a card's working.
+  - **The board and the part that goes (2.1f).**
+    - Quoted words with kab, kahan or kyon go to the board only when the line asks a question or points forward.
+    - The part that goes is the one the dekhna names going, not the first of cheezein.
+    - The thing a road goes round never pushes.
+    - "30 km har second" is a speed, not a time span.
+  - **On the follow-up branch:**
+    - The point object is drawn as a dot ("bindu").
+    - The bridge starts with the train coming into the look.
+    - A vehicle going to a stop keeps to its rails.
+- **Measured:**
+  - 2.1e's bridge anchors went from 15.6 → 20 → 20 → 20 s to 0, 20, 30, 50 s, each on the line that says it.
+  - `manch.elsewhere` on 2.1a–d's chhayas moves out exactly 2.1c's L28–30 and 2.1b's lines inside the train and on the board, and nothing from 2.1a or 2.1d.
+  - Laid tracks on 2.1d's plate: near 0.571, far 0.495, where both had been at 0.494.
+- **Not proved yet:**
+  - The films made again with these fixes.
+  - The old path's journey still sends a cut part only to its last stop.
+  - Parts that scale to a point, and a needle that turns about its hub (2.1f's needs).
+  - The cutter's pantograph stub.
+  - Navin's verdict on the manch's look.
