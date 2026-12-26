@@ -1,0 +1,186 @@
+{
+ "Earth paas se": {
+  "names": [
+   "Axis ki line",
+   "Earth",
+   "Earth rotates · 24 ghante",
+   "Ghadi",
+   "Ghoomne ka teer",
+   "Lattu",
+   "Train"
+  ],
+  "people": false,
+  "parts": [
+   "Earth",
+   "Axis ki line",
+   "Ghadi",
+   "Lattu",
+   "Ghoomne ka teer"
+  ],
+  "levels": false,
+  "air": false,
+  "flow": "Earth apni axis par ghoomti rahe (saamne se)",
+  "dive_from": "",
+  "turn_after": "Lattu"
+ },
+ "Lattu": {
+  "names": [
+   "Axis ki line",
+   "Lattu",
+   "lattu ka apni jagah ghoomna",
+   "lattu ki khadi line"
+  ],
+  "people": false,
+  "parts": [
+   "Lattu",
+   "Axis ki line"
+  ],
+  "levels": false,
+  "air": false,
+  "flow": "lattu apni axis par ghoomta rahe",
+  "dive_from": "",
+  "turn_after": ""
+ },
+ "Saur mandal": {
+  "names": [
+   "+ 4 minute",
+   "23 ghante 56 minute",
+   "24 ghante",
+   "Axis ki line",
+   "Door ka taara",
+   "Earth",
+   "Earth (shuru ki jagah)",
+   "Earth (shuru)",
+   "Earth ka raasta",
+   "Earth ka raasta par thoda aage",
+   "Earth revolves round the Sun · 1 saal",
+   "Ghadi",
+   "Ghoomne ka teer",
+   "REVOLVES = kisi aur ke chaaron taraf",
+   "ROTATES = apni axis par",
+   "Sun",
+   "Sun ke chaaron taraf",
+   "wahi jagah"
+  ],
+  "people": false,
+  "parts": [
+   "Earth",
+   "Sun",
+   "Axis ki line",
+   "Earth ka raasta",
+   "Door ka taara",
+   "Ghadi",
+   "Ghoomne ka teer"
+  ],
+  "levels": false,
+  "air": false,
+  "flow": "Earth apni axis par ghoomti rahe aur apne raaste par Sun ke chaaron taraf chalti rahe",
+  "dive_from": "",
+  "turn_after": ""
+ },
+ "Milky Way ke andar": {
+  "names": [
+   "galaxy ka kendra ke chaaron taraf aage",
+   "Milky Way",
+   "Saur mandal",
+   "Sun",
+   "Sun ki jagah",
+   "Taare"
+  ],
+  "people": false,
+  "parts": [
+   "Sun",
+   "Milky Way"
+  ],
+  "levels": false,
+  "air": false,
+  "flow": "Sun galaxy ke kendra ke chaaron taraf aage chalta rahe; baahein dheere ghoomein",
+  "dive_from": "",
+  "turn_after": ""
+ },
+ "Local group": {
+  "names": [
+   "Andromeda",
+   "Chhoti galaxiyan",
+   "local group ke beech aage",
+   "Milky Way"
+  ],
+  "people": false,
+  "parts": [
+   "Milky Way",
+   "Andromeda",
+   "Chhoti galaxiyan"
+  ],
+  "levels": false,
+  "air": false,
+  "flow": "saari galaxiyan dheere-dheere chalti rahein",
+  "dive_from": "",
+  "turn_after": ""
+ },
+ "Saans se galaxy tak": {
+  "names": [
+   "Earth",
+   "galaxy (har khaana apni chaal mein)",
+   "Lungs",
+   "Milky Way",
+   "saans",
+   "Sun",
+   "train"
+  ],
+  "people": false,
+  "parts": [
+   "Train",
+   "Earth",
+   "Milky Way",
+   "Lungs"
+  ],
+  "levels": false,
+  "air": false,
+  "flow": "har khaane ki cheez apni chaal mein chalti rahe",
+  "dive_from": "",
+  "turn_after": ""
+ },
+ "Patri ka safar": {
+  "names": [
+   "Patri",
+   "Train"
+  ],
+  "people": false,
+  "parts": [],
+  "levels": false,
+  "air": false,
+  "flow": "jab train chale, kinare ke khambe aur ped peeche chhoot-te rahein",
+  "dive_from": "",
+  "turn_after": ""
+ },
+ "Rail ka naksha": {
+  "names": [
+   "Nishaan"
+  ],
+  "people": false,
+  "parts": [],
+  "levels": false,
+  "air": false,
+  "flow": "",
+  "dive_from": "",
+  "turn_after": ""
+ },
+ "Kisaan ka khet": {
+  "names": [
+   "Baccha (aap)",
+   "chalta",
+   "Kisaan",
+   "Nishaan",
+   "ruka",
+   "Train",
+   "Uncle"
+  ],
+  "people": true,
+  "parts": [],
+  "levels": false,
+  "air": false,
+  "flow": "jab train ho, patri par baayein se daayein guzarti rahe; fasal hawa mein halki hile",
+  "dive_from": "",
+  "turn_after": ""
+ }
+}

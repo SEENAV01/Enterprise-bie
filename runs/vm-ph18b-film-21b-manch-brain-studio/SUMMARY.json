@@ -1,0 +1,683 @@
+{
+ "schema": "bie.studio-run/1",
+ "section": "studio",
+ "stage": "film",
+ "status": "needs_fix",
+ "maker": "claude (Claude Code on Navin's Claude plan, the bie-scene-planner skill); pictures by Codex image_gen",
+ "brain": "claude",
+ "model": "opus, effort xhigh",
+ "cost": {
+  "total_inr": 0.0
+ },
+ "error": null,
+ "steps": [
+  {
+   "step": "plan",
+   "reply": "s S9, S11 and S13. Two lines are fixed in fixes.json: line 20's raasta would have sent the lungs or the train through all five boxes, so it is now empty and the missing Sun is added to its cheezein; line 28 implied Kota is 200 km from Delhi when it is about 460 km by rail. plan.md also notes that the India map is drawn without borders (no approved base), and that both Earths are lit evenly with upright axes so BIE's spin stays true. Python was blocked here, so I checked the json by search only: english.json and voices.json each have 46 entries and four spot-checked keys match lines.md exactly.",
+   "turns": 59,
+   "usage": {
+    "input_tokens": 7529364,
+    "output_tokens": 78923
+   },
+   "turn_log": {
+    "calls": 52,
+    "tools": {
+     "Grep": 29,
+     "Read": 15,
+     "Bash": 7,
+     "Write": 5,
+     "Glob": 2
+    },
+    "reads": {
+     "tools/vm_claude_film.py": 3,
+     "bie/brain/chhaya_film.py": 3,
+     "bie/brain/manch.py": 2,
+     ".claude/skills/bie-scene-planner/SKILL.md": 1,
+     "work/chhaya.json": 1,
+     ".claude/skills/bie-scene-planner/references/yaadein.md": 1,
+     ".claude/skills/bie-scene-planner/references/film-verdicts.md": 1,
+     ".claude/skills/bie-scene-planner/references/golden-prompts.md": 1,
+     "tools/film_check.py": 1,
+     "bie/brain/studio_player.html": 1
+    },
+    "writes": {
+     "Write work/plan.md": 1,
+     "Write work/fixes.json": 1,
+     "Write work/pictures.json": 1,
+     "Write work/english.json": 1,
+     "Write work/voices.json": 1
+    },
+    "checks": 0,
+    "searches": {
+     "PH-[0-9] @ docs/roadmap/NIYAM.md": 1,
+     "manch @ tools/vm_claude_film.py": 1,
+     "def pictures|def apply|manch_pictures|\"plate\"|def plan\\( @ bie/brain/manch.py": 1,
+     "Manch|manch shot|world starts with @ tools/vm_claude_film.py": 1,
+     "Manch: |manch @ bie/brain/chhaya_film.py": 1,
+     "Manch|manch @ tools/film_check.py": 1,
+     "shots\\.json|needs\\.json|same_as|names of its world|in view @ tools/film_check.py": 1,
+     "pictures\\.get\\(\"shots\"\\)|\\[\"shots\"\\]\\.get|picture_of|def sho @ /var/lib/bie/repo": 1,
+     "PLAN_CODE|def plan_task @ tools/vm_claude_film.py": 1,
+     "picture_problems\\( @ tools": 1,
+     "keph|physics|Physics @ bie/brain/rang_kunji.py": 1,
+     "def book_of|BOOKS|json @ bie/brain/rang_kunji.py": 1,
+     "\"mitna\" @ bie/brain": 1,
+     "\"side\" @ bie/brain/chhaya_film.py": 1,
+     "seen.{0,30}(front|side)|globe|roll|\"spin\" @ bie/brain/chhaya_film.py": 1,
+     "seen @ bie/brain/studio_player.html": 1,
+     "ghadi|clock @ bie/brain/chhaya_film.py": 1,
+     "approved base|naksha @ docs/roadmap/NIYAM.md": 1,
+     ".{0,250}naksha.{0,250} @ docs/roadmap/NIYAM.md": 1,
+     "approved base @ /var/lib/bie/repo": 1,
+     "approved base @ bie/brain/sawaal_suchi.json": 1,
+     "kriya == \"aana-jaana\"|def apply_fixes @ bie/brain/chhaya_film.py": 1,
+     "\"aana-jaana\" @ bie/brain/chhaya_film.py": 1,
+     "Devanagari|devanagari @ bie/brain/chhaya_film.py": 1,
+     "\"voice\": \"[^\"]*[0-9] @ bie/brain/namuna": 1
+    },
+    "read_in_pieces": {
+     "tools/vm_claude_film.py": 3,
+     "bie/brain/chhaya_film.py": 3,
+     "bie/brain/manch.py": 2,
+     "tools/film_check.py": 1,
+     "bie/brain/studio_player.html": 1
+    },
+    "context": {
+     "first": 34363,
+     "last": 222871,
+     "max": 222871,
+     "per_call": [
+      34363,
+      47699,
+      58243,
+      62690,
+      84544,
+      85237,
+      107949,
+      108967,
+      111478,
+      112478,
+      118401,
+      118987,
+      119608,
+      121897,
+      122268,
+      122536,
+      122685,
+      123010,
+      123668,
+      126110,
+      128523,
+      128859,
+      133157,
+      135587,
+      135978,
+      136734,
+      148186,
+      151310,
+      151813,
+      153077,
+      154920,
+      155441,
+      156834,
+      158266,
+      166772,
+      166960,
+      167157,
+      167446,
+      167710,
+      182290,
+      183559,
+      185057,
+      193247,
+      193452,
+      193635,
+      194382,
+      196550,
+      220801,
+      221514,
+      221970,
+      222488,
+      222871
+     ]
+    }
+   },
+   "notional_usd": 4.702643000000001,
+   "split": {
+    "input_tokens": 104,
+    "cache_read_input_tokens": 7321835,
+    "cache_creation_input_tokens": 207425,
+    "output_tokens": 78923
+   }
+  },
+  {
+   "step": "place",
+   "reply": "Wrote maps.json for all 9 worlds (no \"flow\" anywhere, since BIE draws flows as looping dots and these motions are spins and slides) and an empty flips.json (no grids); redraw.json asks for `milkyway` again, smaller with a brighter Sun so the camera can lean in on line 15, and I left the lattu's tip under the subtitle (y 88) as a minor fault.",
+   "turns": 18,
+   "usage": {
+    "input_tokens": 2233865,
+    "output_tokens": 27836
+   },
+   "turn_log": {
+    "calls": 9,
+    "tools": {
+     "Read": 11,
+     "Write": 3,
+     "Glob": 1,
+     "Grep": 1,
+     "Edit": 1
+    },
+    "reads": {
+     "work/pictures-report.json": 1,
+     "work/pictures/ruled/earth.jpg": 1,
+     "work/pictures/ruled/lattu.jpg": 1,
+     "work/pictures/ruled/saur.jpg": 1,
+     "work/pictures/ruled/milkyway.jpg": 1,
+     "work/pictures/ruled/localgroup.jpg": 1,
+     "work/pictures/ruled/seedhi.jpg": 1,
+     "work/pictures/ruled/patri.jpg": 1,
+     "work/pictures/ruled/naksha.jpg": 1,
+     "work/pictures/ruled/khet.jpg": 1,
+     "bie/brain/chhaya_film.py": 1
+    },
+    "writes": {
+     "Write work/maps.json": 1,
+     "Write work/flips.json": 1,
+     "Write work/redraw.json": 1,
+     "Edit work/plan.md": 1
+    },
+    "checks": 0,
+    "searches": {
+     "\\.get\\(\"flow\"\\) @ bie/brain/chhaya_film.py": 1
+    },
+    "read_in_pieces": {
+     "bie/brain/chhaya_film.py": 1
+    },
+    "context": {
+     "first": 224563,
+     "last": 277248,
+     "max": 277248,
+     "per_call": [
+      224563,
+      226246,
+      232721,
+      239730,
+      248338,
+      253666,
+      255506,
+      275847,
+      277248
+     ]
+    }
+   },
+   "notional_usd": 6.130345000000001,
+   "split": {
+    "input_tokens": 18,
+    "cache_read_input_tokens": 2179470,
+    "cache_creation_input_tokens": 54377,
+    "output_tokens": 27836
+   }
+  },
+  {
+   "step": "place again",
+   "reply": "Mapped the redrawn `milkyway` again: it now fits with room on every side (x 31–69, y 10–75), so the camera can lean in, but the Sun came out about 1.3 % wide instead of the 2.5 % asked, so line 15 still needs the camera close on it. The Sun is at (56.7, 57.2), its \"aage\" point clockwise at (51.4, 61); the other worlds keep their maps and flips.json stays empty (no grids).",
+   "turns": 5,
+   "usage": {
+    "input_tokens": 848902,
+    "output_tokens": 3162
+   },
+   "turn_log": {
+    "calls": 3,
+    "tools": {
+     "Read": 2,
+     "Edit": 2
+    },
+    "reads": {
+     "work/pictures/ruled/milkyway.jpg": 1,
+     "work/pictures-report.json": 1
+    },
+    "writes": {
+     "Edit work/maps.json": 1,
+     "Edit work/plan.md": 1
+    },
+    "checks": 0,
+    "searches": {},
+    "read_in_pieces": {},
+    "context": {
+     "first": 278308,
+     "last": 286795,
+     "max": 286795,
+     "per_call": [
+      278308,
+      283799,
+      286795
+     ]
+    }
+   },
+   "notional_usd": 6.4378548,
+   "split": {
+    "input_tokens": 6,
+    "cache_read_input_tokens": 839349,
+    "cache_creation_input_tokens": 9547,
+    "output_tokens": 3162
+   }
+  },
+  {
+   "step": "review",
+   "reply": "ng axis lines (lines 2–3), cleared misplaced and stray labels (lines 1–13), let the galaxy turn so its Sun goes round the centre (line 15), removed the doubled Andromeda (line 18), made the twisting lungs breathe (line 20), and crossed out both flags on line 43. film_check finds only the three manch shots \"without a picture\", which is the check not knowing the manch. The manch itself still runs the train through the \"one photo\" lines 22–24, has no uncle, farmer or station names, and its line-28 card (200 km) disagrees with its number line (about 1,200 m); those need BIE's code, not hand edits.",
+   "turns": 194,
+   "usage": {
+    "input_tokens": 45947174,
+    "output_tokens": 85469
+   },
+   "turn_log": {
+    "calls": 106,
+    "tools": {
+     "Read": 97,
+     "Edit": 58,
+     "Grep": 30,
+     "Bash": 4,
+     "Glob": 2,
+     "Write": 2
+    },
+    "reads": {
+     "work/film.json": 32,
+     "bie/brain/studio_film.py": 5,
+     "bie/brain/studio_player.html": 3,
+     "tools/vm_claude_film.py": 2,
+     "work/watch.json": 1,
+     "work/form-report.json": 1,
+     "work/frames/01-0003.0.jpg": 1,
+     "work/frames/01-0005.0.jpg": 1,
+     "work/frames/02-0010.0.jpg": 1,
+     "work/frames/02-0014.0.jpg": 1,
+     "work/frames/03-0019.0.jpg": 1,
+     "work/frames/04-0024.0.jpg": 1,
+     "work/frames/04-0027.0.jpg": 1,
+     "work/frames/05-0031.0.jpg": 1,
+     "work/frames/06-0035.0.jpg": 1,
+     "work/placed.json": 1,
+     "work/frames/07-0038.0.jpg": 1,
+     "work/frames/07-0040.0.jpg": 1,
+     "work/frames/07-0043.0.jpg": 1,
+     "work/frames/08-0047.0.jpg": 1,
+     "work/frames/08-0050.0.jpg": 1,
+     "work/frames/09-0056.0.jpg": 1,
+     "work/frames/10-0068.0.jpg": 1,
+     "work/frames/11-0077.0.jpg": 1,
+     "work/frames/12-0083.0.jpg": 1
+    },
+    "writes": {
+     "Edit work/film.json": 52,
+     "Edit work/placed.json": 4,
+     "Edit work/maps.json": 2,
+     "Write work/review.md": 1,
+     "Write work/YAADEIN_NEW.md": 1
+    },
+    "checks": 4,
+    "searches": {
+     "\"id\": \"S\\d+\" @ work/film.json": 1,
+     "SKETCH_KINDS|SKETCHES\\s*=|\"dashed\"|kind.{0,20}in \\( @ bie/brain/studio_film.py": 1,
+     "\"roman\"|\"label\"|\"text\"|\"do\": \"|\"kind\"|\"on\": \"|\"x\"|\"y\"|\"scale @ work/film.json": 1,
+     "\"acts\": _arr|ACT_DOES|\"path\"|\"via\" @ bie/brain/studio_film.py": 1,
+     "^DOES\\s*= @ bie/brain/studio_film.py": 1,
+     "toward\\.length|toward\\[2\\]|a\\.toward @ bie/brain/studio_player.html": 1,
+     "doAct\\( @ bie/brain/studio_player.html": 1,
+     "kind:'act' @ bie/brain/studio_player.html": 1,
+     "def _obj|additionalProperties @ bie/brain/studio_film.py": 1,
+     "named @ tools/film_build.py": 1,
+     "\\[\"acts\"\\]|get\\(\"acts\"\\) @ bie/brain/studio_film.py": 1,
+     "def act_times @ bie/brain/studio_film.py": 1,
+     "\\.moving|moving: @ bie/brain/studio_player.html": 1,
+     "^ACTORS\\s*= @ bie/brain/studio_film.py": 1,
+     "^SPRITES\\s*= @ bie/brain/studio_film.py": 1,
+     "freeze|photo|still|pause|\"hold\"|ruko @ bie/brain/manch.py": 1,
+     "M\\.(\\w+) @ bie/brain/studio_player.html": 1,
+     "\\b(?:M|man|mc)\\.(cams|views|cards|marks|from|moments|clock|n @ bie/brain/studio_player.html": 1,
+     "\"id\": \"(area13|exam13|chamak13)\" @ work/film.json": 1,
+     "\"id\": \"chamak42\",\\s*\\n\\s*\"how\": \"fade\" @ work/film.json": 1,
+     "\"id\": \"sun\" @ work/maps.json": 1,
+     "film_check\\.py[^\"\\n]* @ tools/vm_claude_film.py": 1,
+     "/python[0-9.]*\\b @ work/spec.json": 1,
+     "/var/lib/bie/[\\w.-]+/bin/python[0-9.]* @ tools": 1,
+     "python @ /var/lib/bie/runs/ph18b-film-21b-manch/ISTEMAL-aankh-3410220.json": 1
+    },
+    "read_in_pieces": {
+     "work/film.json": 32,
+     "bie/brain/studio_film.py": 5,
+     "bie/brain/studio_player.html": 3,
+     "tools/vm_claude_film.py": 2,
+     "work/maps.json": 1
+    },
+    "context": {
+     "first": 288307,
+     "last": 511084,
+     "max": 511084,
+     "per_call": [
+      288307,
+      328806,
+      329232,
+      336786,
+      338502,
+      339535,
+      340937,
+      343187,
+      354602,
+      358357,
+      363943,
+      366240,
+      368375,
+      371344,
+      372290,
+      372904,
+      373375,
+      375796,
+      376703,
+      376914,
+      377875,
+      379488,
+      381225,
+      382463,
+      384135,
+      385237,
+      389992,
+      392303,
+      394838,
+      395192,
+      399604,
+      402162,
+      403719,
+      404023,
+      405611,
+      410596,
+      414453,
+      418494,
+      424439,
+      425136,
+      425296,
+      425562,
+      427969,
+      429723,
+      432316,
+      434292,
+      440608,
+      441470,
+      442417,
+      442756,
+      444197,
+      444607,
+      444990,
+      445437,
+      445908,
+      446743,
+      447642,
+      448989,
+      449326,
+      449913,
+      451282,
+      451833,
+      453362,
+      454356,
+      454699,
+      457239,
+      459293,
+      460196,
+      461991,
+      462490,
+      465478,
+      466740,
+      468966,
+      469846,
+      470697,
+      472670,
+      473297,
+      476945,
+      479424,
+      479789,
+      480088,
+      480753,
+      481173,
+      481770,
+      482159,
+      482620,
+      482934,
+      483577,
+      484298,
+      488714,
+      489263,
+      489792,
+      489957,
+      490178,
+      490857,
+      496956,
+      498068,
+      498776,
+      499281,
+      500742,
+      501341,
+      502013,
+      503099,
+      503853,
+      505954,
+      511084
+     ]
+    }
+   },
+   "notional_usd": 19.0869294,
+   "split": {
+    "input_tokens": 212,
+    "cache_read_input_tokens": 45722673,
+    "cache_creation_input_tokens": 224289,
+    "output_tokens": 85469
+   }
+  }
+ ],
+ "chhaya": {
+  "from": "https://raw.githubusercontent.com/SEENAV01/Enterprise-bie/blindtest-results/runs/vm-ph7-chhaya-21-brain-studio",
+  "lines": 46,
+  "worlds": 13,
+  "things": 23
+ },
+ "manch": {
+  "scenes": [
+   {
+    "naam": "Do photo: train Kota par, phir Kota se aage",
+    "lines": 9
+   },
+   {
+    "naam": "Uncle ke nishaan se ruke, kisaan ke nishaan se har second 28 metre",
+    "lines": 10
+   },
+   {
+    "naam": "Subah Delhi par, Agra jaakar laut aayi, shaam ko phir Delhi par",
+    "lines": 3
+   }
+  ],
+  "waiting": []
+ },
+ "form": {
+  "by": "code",
+  "shots": 13,
+  "worlds": 9,
+  "gaps": 3,
+  "missing_voices": 0,
+  "checks": 7,
+  "unshown": [
+   "line 31: screen words 'ruke ya chal rahe?': no table says how to show them",
+   "line 43: mitna, but its badlaav names none of ['Nishaan', 'Train', 'Baccha (aap)']",
+   "line 43: screen words 'kiske hisaab se?': no table says how to show them"
+  ]
+ },
+ "times": {
+  "waited for the machine": 3.85,
+  "claude: plan": 13.09,
+  "codex: pictures": 11.96,
+  "pairs measured": 0.0,
+  "claude: place": 4.85,
+  "codex: pictures again": 0.82,
+  "claude: place again": 0.59,
+  "eyes": 0.72,
+  "code: form": 0.01,
+  "build 1": 2.46,
+  "look 1": 1.95,
+  "frames": 0.0,
+  "claude: review": 16.39,
+  "build 2": 1.38,
+  "look 2": 2.16,
+  "render mp4": 7.55,
+  "mp4": 0.61
+ },
+ "tools": {
+  "python": "/var/lib/bie/voice-venv/bin/python",
+  "parts_extras": {
+   "installed": false
+  },
+  "three": "/var/lib/bie/film-tools/node_modules/three",
+  "mathjax": "/var/lib/bie/film-tools",
+  "opencv": "4.10.0",
+  "torch": "2.6.0+cpu",
+  "browser": "ok"
+ },
+ "held": [],
+ "notional_usd": 36.3577,
+ "colour_key": {
+  "book": "",
+  "fixed": [],
+  "kosh": []
+ },
+ "pictures": {
+  "wanted": 12,
+  "made": 12,
+  "failed": [],
+  "redrawn": 1
+ },
+ "almaari": {
+  "from_almaari": 0,
+  "new_cards": 9,
+  "filled": [],
+  "missing": [],
+  "faces_by_eyes": true,
+  "sam": true
+ },
+ "sawaal": {
+  "asked": 47,
+  "passed": 30,
+  "failed": [
+   "L22: 'Kota' is on the screen — 'Kota' not shown",
+   "L24: 'Kota' is on the screen — 'Kota' not shown",
+   "L24: 'chal rahi?' is on the screen — 'chal rahi?' not shown",
+   "L24: 'khadi?' is on the screen — 'khadi?' not shown",
+   "L25: 'chal rahi thi' is on the screen — 'chal rahi thi' not shown",
+   "L27: 'POSITION' is on the screen — 'POSITION' not shown",
+   "L30: 'chal rahi' is on the screen — 'chal rahi' not shown",
+   "L30: 'ruki (is nishaan se)' is on the screen — 'ruki (is nishaan se)' not shown",
+   "L31: 'ruke ya chal rahe?' is on the screen — 'ruke ya chal rahe?' not shown",
+   "L34: 'ruka' is on the screen — 'ruka' not shown",
+   "L37: '1,00,000 m' is on the screen — '1,00,000 m' not shown",
+   "L37: '1 ghanta' is on the screen — '1 ghanta' not shown",
+   "L38: '≈ 28 m har second' is on the screen — '≈ 28 m har second' not shown",
+   "L38: '28 m/s' is on the screen — '28 m/s' not shown",
+   "L40: 'ruka' is on the screen — 'ruka' not shown",
+   "L40: 'chal raha' is on the screen — 'chal raha' not shown",
+   "L43: 'kiske hisaab se?' is on the screen — 'kiske hisaab se?' not shown"
+  ],
+  "unchecked": 62
+ },
+ "first_build": {
+  "problems": [
+   "S3 sentence 3: part 'Earth' spins here but the line does not name it (dikhaya = bola)",
+   "S7 sentence 1: part 'Lungs' spins here but the line does not name it (dikhaya = bola)",
+   "S5 sentence 3: the line only names milkyway and does not say it acts; light it (glow) instead of squeeze (rule E2)",
+   "no sentence is a prerequisite (what the learner must know first); every film has at least one"
+  ],
+  "dream_problems": [],
+  "missing": [],
+  "cuts": [],
+  "minutes": 4.4
+ },
+ "frames": 588,
+ "session_steps": 4,
+ "mp4_how": "render",
+ "mp4_parts": {
+  "cut_at_shot": 8,
+  "seam": 4.28,
+  "redone": false,
+  "minutes": [
+   6.21,
+   6.32
+  ]
+ },
+ "problems": [
+  "line 2 (S2): the screen stays still for 6.5 s",
+  "line 2 (S2): words cover each other: AXIS / khadi line = Earth ki axis",
+  "line 5 (S3): words cover each other: Lattu / ROTATION",
+  "line 9 (S4): the screen stays still for 4.5 s",
+  "line 11 (S4): the screen stays still for 5.0 s",
+  "line 12 (S4): the screen stays still for 3.5 s",
+  "line 12 (S4): words cover each other: Sun ki disha / taare ki disha",
+  "line 12 (S4): the stroke taaredisha12 runs through the word 'Sun ki disha'",
+  "line 13 (S4): the screen stays still for 4.5 s",
+  "line 21 (S8): the screen stays still for 5.0 s",
+  "line 22 (S9): the screen stays still for 5.5 s",
+  "line 26 (S9): the screen stays still for 5.0 s",
+  "line 27 (S9): the screen stays still for 3.5 s",
+  "line 36 (S11): the screen stays still for 4.5 s",
+  "line 38 (S11): the screen stays still for 5.0 s",
+  "line 39 (S11): the screen stays still for 4.5 s",
+  "line 42 (S12): the screen stays still for 4.5 s",
+  "line 43 (S12): the screen stays still for 6.0 s",
+  "line 44 (S13): the screen stays still for 4.0 s",
+  "line 45 (S13): the screen stays still for 4.0 s",
+  "line 46 (S13): the screen stays still for 8.0 s"
+ ],
+ "film": "h2-1b",
+ "played": true,
+ "for_navin": {
+  "ready": false,
+  "unshown": 3,
+  "problems": 21
+ },
+ "made": {
+  "schema": "bie.claude-film-made/1",
+  "done": [
+   "plan",
+   "pictures",
+   "place",
+   "place again",
+   "review"
+  ],
+  "pictures": [
+   "coach-red",
+   "earth",
+   "engine-red",
+   "khet",
+   "lattu",
+   "localgroup",
+   "milkyway",
+   "naksha",
+   "patri",
+   "plate-rail2",
+   "saur",
+   "seedhi"
+  ],
+  "ids": {
+   "coach-red": "59cb6dfd1fb81faee1443b2f128a6a9401be88c3",
+   "earth": "0852009c0c4d0c6c033674702e33773a6a7a238a",
+   "engine-red": "25f5362d5095b541833011c65ff16071efc32e75",
+   "khet": "7ee018eb93eb5f966d63b42af2f37bcd1e3675bd",
+   "lattu": "7e1cd24281a3aecd6c306f87bf292ffd324296e1",
+   "localgroup": "d3762de31635b938ae075d848b54c4c1d84589a5",
+   "milkyway": "73df4937e222316ac30e9815e8e46071eeefd90e",
+   "naksha": "9341116ad4ae1b50fcdc78fda4fb3137d8ab30de",
+   "patri": "e108951609c771c64e8a57363828e460f28eb94b",
+   "plate-rail2": "0351037bc8a23a91f843766cf051887a7b6e5311",
+   "saur": "5aa716282637bcde400aa9959a64b94352e00e6d",
+   "seedhi": "5bf43c375c1205bfb8baea0718c19c6174d239d9"
+  }
+ },
+ "usage": {
+  "input_tokens": 56559305,
+  "output_tokens": 195390
+ },
+ "minutes": 68.6
+}

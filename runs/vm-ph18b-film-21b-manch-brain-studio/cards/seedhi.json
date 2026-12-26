@@ -1,0 +1,845 @@
+{
+ "schema": "bie.picture-card/1",
+ "id": "5bf43c375c1205bfb8baea0718c19c6174d239d9",
+ "picture": "seedhi",
+ "world": "Saans se galaxy tak",
+ "size": [
+  1672,
+  941
+ ],
+ "prompt": "16:9 photoreal picture made of five tall panels side by side in one row, like five frames of a film strip, with thin dark-grey gaps between them, on a plain deep charcoal background. The panels go from small things to big things, left to right, each from y 14 to y 76 of the picture: panel 1 from x 3 to x 20.5, panel 2 from x 22 to x 39.5, panel 3 from x 41 to x 58.5, panel 4 from x 60 to x 77.5, panel 5 from x 79 to x 96.5. Panel 1: a realistic anatomical model of a pair of soft pink human lungs with the windpipe rising from them, like a medical textbook illustration, on a dark blue-grey ground: the lungs whole in the middle of the panel (x 6 to 18, y 36 to 66) and the windpipe's top at x 12 y 22. Panel 2: a real photograph of a red Indian passenger train with a yellow stripe running on a straight track through green fields, seen from the front and side, the engine and first coaches whole in the middle of the panel (x 24 to 38, y 36 to 60), sky above. Panel 3: the whole planet Earth in black space, its axis upright, blue oceans and green-brown land, lit evenly, its round disc in the middle of the panel (x 43 to 56.5, y 33 to 57). Panel 4: the Sun, a bright golden-orange ball with a granular surface and a thin corona, in black space, its round disc in the middle (x 62 to 75.5, y 33 to 57), no big glow. Panel 5: a spiral galaxy seen exactly face-on, a round disc of milky blue-white arms around a golden centre, in black space, in the middle of the panel (x 81 to 94.5, y 33 to 57), the panel's top (x 88, y 18 to 28) plain black. Each thing whole inside its panel with room around it, nothing crossing a panel's edge. The bottom 15 % of the picture (below y 82) plain charcoal. No people. No text, no letters, no numbers, no labels, no arrows, no logos anywhere.",
+ "naksha": {
+  "people": [],
+  "clear": {
+   "big": [
+    {
+     "at": [
+      20.3,
+      8.3
+     ],
+     "box": [
+      3.1,
+      2.8,
+      37.5,
+      13.9
+     ],
+     "busy": 0.053
+    },
+    {
+     "at": [
+      79.7,
+      8.3
+     ],
+     "box": [
+      62.5,
+      2.8,
+      96.9,
+      13.9
+     ],
+     "busy": 0.053
+    },
+    {
+     "at": [
+      79.7,
+      25.0
+     ],
+     "box": [
+      62.5,
+      19.4,
+      96.9,
+      30.6
+     ],
+     "busy": 0.255
+    },
+    {
+     "at": [
+      79.7,
+      72.2
+     ],
+     "box": [
+      62.5,
+      66.7,
+      96.9,
+      77.8
+     ],
+     "busy": 0.27
+    }
+   ],
+   "label": [
+    {
+     "at": [
+      67.2,
+      6.9
+     ],
+     "box": [
+      59.4,
+      2.8,
+      75.0,
+      11.1
+     ],
+     "busy": 0.02
+    },
+    {
+     "at": [
+      45.3,
+      6.9
+     ],
+     "box": [
+      37.5,
+      2.8,
+      53.1,
+      11.1
+     ],
+     "busy": 0.021
+    },
+    {
+     "at": [
+      17.2,
+      6.9
+     ],
+     "box": [
+      9.4,
+      2.8,
+      25.0,
+      11.1
+     ],
+     "busy": 0.021
+    },
+    {
+     "at": [
+      89.1,
+      6.9
+     ],
+     "box": [
+      81.2,
+      2.8,
+      96.9,
+      11.1
+     ],
+     "busy": 0.028
+    }
+   ],
+   "mark": [
+    {
+     "at": [
+      86.7,
+      23.6
+     ],
+     "box": [
+      82.8,
+      19.4,
+      90.6,
+      27.8
+     ],
+     "busy": 0.0
+    },
+    {
+     "at": [
+      93.0,
+      73.6
+     ],
+     "box": [
+      89.1,
+      69.4,
+      96.9,
+      77.8
+     ],
+     "busy": 0.007
+    },
+    {
+     "at": [
+      7.0,
+      6.9
+     ],
+     "box": [
+      3.1,
+      2.8,
+      10.9,
+      11.1
+     ],
+     "busy": 0.016
+    },
+    {
+     "at": [
+      21.1,
+      6.9
+     ],
+     "box": [
+      17.2,
+      2.8,
+      25.0,
+      11.1
+     ],
+     "busy": 0.017
+    }
+   ]
+  },
+  "at": {
+   "saans": [
+    10,
+    26
+   ],
+   "Lungs": [
+    10,
+    56
+   ],
+   "train": [
+    29,
+    52
+   ],
+   "Earth": [
+    50,
+    49.5
+   ],
+   "Sun": [
+    69.8,
+    49.5
+   ],
+   "Milky Way": [
+    89.8,
+    48.5
+   ],
+   "galaxy (har khaana apni chaal mein)": [
+    89.8,
+    24
+   ]
+  },
+  "parts": [
+   {
+    "id": "lungs",
+    "name": "Lungs",
+    "seen": "front",
+    "looks": "a pair of soft pink human lungs below the windpipe",
+    "box": [
+     1.8,
+     39.5,
+     18.8,
+     69
+    ],
+    "inside": [
+     [
+      6,
+      55
+     ],
+     [
+      14,
+      55
+     ],
+     [
+      10,
+      46
+     ],
+     [
+      5,
+      64
+     ],
+     [
+      15,
+      64
+     ]
+    ],
+    "outside": [
+     [
+      10,
+      73
+     ],
+     [
+      3,
+      73
+     ],
+     [
+      17,
+      73
+     ],
+     [
+      1.3,
+      50
+     ],
+     [
+      5,
+      37
+     ],
+     [
+      15,
+      37
+     ]
+    ]
+   },
+   {
+    "id": "train",
+    "name": "Train",
+    "seen": "",
+    "looks": "a red Indian electric engine with a yellow stripe and its coaches",
+    "box": [
+     23,
+     38,
+     39.8,
+     63.5
+    ],
+    "inside": [
+     [
+      28.5,
+      51
+     ],
+     [
+      34,
+      50
+     ],
+     [
+      37,
+      52
+     ],
+     [
+      26,
+      47
+     ]
+    ],
+    "outside": [
+     [
+      25,
+      35
+     ],
+     [
+      24,
+      66
+     ],
+     [
+      38,
+      66
+     ],
+     [
+      21.5,
+      52
+     ]
+    ]
+   },
+   {
+    "id": "earth",
+    "name": "Earth",
+    "seen": "side",
+    "looks": "the whole Earth, axis upright, Americas and Africa facing",
+    "box": [
+     41.5,
+     34,
+     58.8,
+     65.5
+    ],
+    "inside": [
+     [
+      50,
+      49.5
+     ],
+     [
+      45,
+      42
+     ],
+     [
+      55,
+      57
+     ],
+     [
+      45,
+      57
+     ],
+     [
+      55,
+      42
+     ]
+    ],
+    "outside": [
+     [
+      50,
+      32
+     ],
+     [
+      50,
+      67.5
+     ],
+     [
+      43,
+      36
+     ],
+     [
+      57,
+      63
+     ],
+     [
+      43,
+      63
+     ],
+     [
+      57,
+      36
+     ]
+    ]
+   },
+   {
+    "id": "milkyway",
+    "name": "Milky Way",
+    "seen": "front",
+    "looks": "a spiral galaxy seen face-on",
+    "box": [
+     80.5,
+     30,
+     99,
+     67.5
+    ],
+    "inside": [
+     [
+      89.8,
+      48.5
+     ],
+     [
+      85,
+      40
+     ],
+     [
+      94,
+      57
+     ],
+     [
+      85,
+      57
+     ],
+     [
+      94,
+      40
+     ]
+    ],
+    "outside": [
+     [
+      89.8,
+      28
+     ],
+     [
+      89.8,
+      70
+     ],
+     [
+      82,
+      33
+     ],
+     [
+      97.5,
+      64
+     ]
+    ]
+   }
+  ],
+  "type": "cutaway",
+  "areas": {
+   "Lungs": {
+    "poly": [
+     [
+      19.7,
+      16.4
+     ],
+     [
+      19.7,
+      80.3
+     ],
+     [
+      0.8,
+      80.6
+     ],
+     [
+      0.8,
+      16.4
+     ]
+    ],
+    "box": [
+     0.8,
+     16.4,
+     19.7,
+     80.6
+    ],
+    "share": 8.6,
+    "by": "sam"
+   },
+   "Earth": {
+    "poly": [
+     [
+      50.9,
+      65.0
+     ],
+     [
+      49.5,
+      65.0
+     ],
+     [
+      48.1,
+      64.7
+     ],
+     [
+      46.9,
+      63.9
+     ],
+     [
+      45.8,
+      62.8
+     ],
+     [
+      44.5,
+      61.4
+     ],
+     [
+      43.6,
+      59.7
+     ],
+     [
+      42.8,
+      58.1
+     ],
+     [
+      42.2,
+      55.8
+     ],
+     [
+      41.7,
+      53.6
+     ],
+     [
+      41.6,
+      51.4
+     ],
+     [
+      41.6,
+      48.9
+     ],
+     [
+      41.7,
+      46.4
+     ],
+     [
+      42.0,
+      44.2
+     ],
+     [
+      42.7,
+      42.2
+     ],
+     [
+      43.4,
+      40.3
+     ],
+     [
+      44.4,
+      38.3
+     ],
+     [
+      45.5,
+      36.9
+     ],
+     [
+      46.7,
+      35.8
+     ],
+     [
+      48.0,
+      35.3
+     ],
+     [
+      49.2,
+      34.7
+     ],
+     [
+      50.6,
+      34.7
+     ],
+     [
+      51.9,
+      35.0
+     ],
+     [
+      53.3,
+      35.8
+     ],
+     [
+      54.4,
+      36.7
+     ],
+     [
+      55.5,
+      38.1
+     ],
+     [
+      56.6,
+      39.7
+     ],
+     [
+      57.3,
+      41.7
+     ],
+     [
+      58.0,
+      43.9
+     ],
+     [
+      58.4,
+      46.1
+     ],
+     [
+      58.6,
+      48.3
+     ],
+     [
+      58.6,
+      50.8
+     ],
+     [
+      58.4,
+      53.1
+     ],
+     [
+      58.0,
+      55.3
+     ],
+     [
+      57.5,
+      57.5
+     ],
+     [
+      56.7,
+      59.4
+     ],
+     [
+      55.8,
+      61.1
+     ],
+     [
+      54.7,
+      62.5
+     ],
+     [
+      53.4,
+      63.6
+     ],
+     [
+      52.2,
+      64.4
+     ]
+    ],
+    "box": [
+     41.6,
+     34.7,
+     58.6,
+     65.0
+    ],
+    "share": 4.1,
+    "by": "sam"
+   },
+   "Sun": {
+    "poly": [
+     [
+      77.8,
+      49.7
+     ],
+     [
+      77.7,
+      51.9
+     ],
+     [
+      77.3,
+      54.2
+     ],
+     [
+      76.9,
+      56.4
+     ],
+     [
+      76.2,
+      58.3
+     ],
+     [
+      75.5,
+      60.0
+     ],
+     [
+      74.5,
+      61.4
+     ],
+     [
+      73.4,
+      62.5
+     ],
+     [
+      72.2,
+      63.3
+     ],
+     [
+      71.1,
+      63.9
+     ],
+     [
+      69.8,
+      63.9
+     ],
+     [
+      68.6,
+      63.9
+     ],
+     [
+      67.3,
+      63.3
+     ],
+     [
+      66.2,
+      62.2
+     ],
+     [
+      65.2,
+      61.1
+     ],
+     [
+      64.2,
+      59.7
+     ],
+     [
+      63.4,
+      57.8
+     ],
+     [
+      62.8,
+      55.8
+     ],
+     [
+      62.3,
+      53.9
+     ],
+     [
+      62.0,
+      51.7
+     ],
+     [
+      62.0,
+      49.4
+     ],
+     [
+      62.2,
+      47.2
+     ],
+     [
+      62.5,
+      45.0
+     ],
+     [
+      63.0,
+      42.8
+     ],
+     [
+      63.6,
+      40.8
+     ],
+     [
+      64.4,
+      39.2
+     ],
+     [
+      65.3,
+      37.8
+     ],
+     [
+      66.4,
+      36.7
+     ],
+     [
+      67.7,
+      35.8
+     ],
+     [
+      68.8,
+      35.3
+     ],
+     [
+      70.0,
+      35.0
+     ],
+     [
+      71.2,
+      35.3
+     ],
+     [
+      72.5,
+      35.8
+     ],
+     [
+      73.6,
+      36.7
+     ],
+     [
+      74.7,
+      38.1
+     ],
+     [
+      75.6,
+      39.4
+     ],
+     [
+      76.4,
+      41.1
+     ],
+     [
+      77.0,
+      43.1
+     ],
+     [
+      77.5,
+      45.3
+     ],
+     [
+      77.7,
+      47.5
+     ]
+    ],
+    "box": [
+     62.0,
+     35.0,
+     77.8,
+     63.9
+    ],
+    "share": 2.3,
+    "by": "grow"
+   },
+   "galaxy (har khaana apni chaal mein)": {
+    "poly": [
+     [
+      99.1,
+      16.4
+     ],
+     [
+      99.1,
+      80.0
+     ],
+     [
+      80.5,
+      80.3
+     ],
+     [
+      80.3,
+      16.7
+     ]
+    ],
+    "box": [
+     80.3,
+     16.4,
+     99.1,
+     80.3
+    ],
+    "share": 8.2,
+    "by": "grow"
+   }
+  },
+  "areas_v": 5
+ },
+ "source": {
+  "faces": "aankh",
+  "clear": "aankh",
+  "at": "ai-place",
+  "parts": "ai-place",
+  "type": "ai-place",
+  "areas": "aankh"
+ },
+ "used_in": [],
+ "verdicts": [],
+ "file": "pictures/seedhi.jpg"
+}

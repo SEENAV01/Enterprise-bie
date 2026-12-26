@@ -1,0 +1,521 @@
+{
+ "schema": "bie.picture-card/1",
+ "id": "d3762de31635b938ae075d848b54c4c1d84589a5",
+ "picture": "localgroup",
+ "world": "Local group",
+ "size": [
+  1672,
+  941
+ ],
+ "prompt": "16:9 photoreal space render, like a NASA visualisation, of a group of galaxies seen from very far away in deep black space. On the left, a barred spiral galaxy seen exactly face-on, a round disc (it will be turned flat about its centre), centre at x 24 y 46, from x 15.5 to x 32.5 and from y 31 to y 61, milky blue-white arms around a warm golden centre. On the right, a larger spiral galaxy seen tilted, an oval disc with a soft lavender-white glow, its bright golden-white core and dark dust lanes clear, centre at x 72 y 40, from x 58 to x 86 and from y 28 to y 52. Between and around them about twenty small faint fuzzy dwarf galaxies, grey-blue smudges and small irregular patches, each 1 to 3 % of the picture wide, scattered and clearly apart, none touching or overlapping the two big galaxies: a small cluster of four of them at the top middle (around x 48, y 18), and others at about x 10 y 16, x 34 y 24, x 64 y 14, x 92 y 16, x 40 y 66, x 58 y 70, x 88 y 64 and x 8 y 72. The space between the two big galaxies, on the line from the left one to the right one (x 36 to 56, y 38 to 50), is open black space. Faint distant background stars only. Nothing in front of the galaxies. The bottom 15 % plain black space. No text, no letters, no numbers, no labels, no arrows, no logos anywhere.",
+ "naksha": {
+  "people": [],
+  "clear": {
+   "big": [
+    {
+     "at": [
+      48.4,
+      36.1
+     ],
+     "box": [
+      31.2,
+      30.6,
+      65.6,
+      41.7
+     ],
+     "busy": 0.212
+    },
+    {
+     "at": [
+      28.1,
+      5.6
+     ],
+     "box": [
+      10.9,
+      0.0,
+      45.3,
+      11.1
+     ],
+     "busy": 0.226
+    },
+    {
+     "at": [
+      34.4,
+      75.0
+     ],
+     "box": [
+      17.2,
+      69.4,
+      51.6,
+      80.6
+     ],
+     "busy": 0.264
+    },
+    {
+     "at": [
+      82.8,
+      75.0
+     ],
+     "box": [
+      65.6,
+      69.4,
+      100.0,
+      80.6
+     ],
+     "busy": 0.335
+    }
+   ],
+   "label": [
+    {
+     "at": [
+      43.8,
+      43.1
+     ],
+     "box": [
+      35.9,
+      38.9,
+      51.6,
+      47.2
+     ],
+     "busy": 0.027
+    },
+    {
+     "at": [
+      43.8,
+      54.2
+     ],
+     "box": [
+      35.9,
+      50.0,
+      51.6,
+      58.3
+     ],
+     "busy": 0.052
+    },
+    {
+     "at": [
+      40.6,
+      29.2
+     ],
+     "box": [
+      32.8,
+      25.0,
+      48.4,
+      33.3
+     ],
+     "busy": 0.055
+    },
+    {
+     "at": [
+      45.3,
+      73.6
+     ],
+     "box": [
+      37.5,
+      69.4,
+      53.1,
+      77.8
+     ],
+     "busy": 0.056
+    }
+   ],
+   "mark": [
+    {
+     "at": [
+      39.8,
+      43.1
+     ],
+     "box": [
+      35.9,
+      38.9,
+      43.8,
+      47.2
+     ],
+     "busy": 0.015
+    },
+    {
+     "at": [
+      47.7,
+      51.4
+     ],
+     "box": [
+      43.8,
+      47.2,
+      51.6,
+      55.6
+     ],
+     "busy": 0.031
+    },
+    {
+     "at": [
+      47.7,
+      73.6
+     ],
+     "box": [
+      43.8,
+      69.4,
+      51.6,
+      77.8
+     ],
+     "busy": 0.037
+    },
+    {
+     "at": [
+      18.0,
+      76.4
+     ],
+     "box": [
+      14.1,
+      72.2,
+      21.9,
+      80.6
+     ],
+     "busy": 0.039
+    }
+   ]
+  },
+  "at": {
+   "Milky Way": [
+    20,
+    42.5
+   ],
+   "Andromeda": [
+    74,
+    44.5
+   ],
+   "Chhoti galaxiyan": [
+    47.5,
+    15.5
+   ],
+   "local group ke beech aage": [
+    40,
+    44
+   ]
+  },
+  "parts": [
+   {
+    "id": "milkyway",
+    "name": "Milky Way",
+    "seen": "front",
+    "looks": "a barred spiral galaxy seen face-on, round",
+    "box": [
+     8.5,
+     24,
+     31.5,
+     65
+    ],
+    "inside": [
+     [
+      20,
+      42.5
+     ],
+     [
+      14,
+      35
+     ],
+     [
+      26,
+      52
+     ],
+     [
+      26,
+      33
+     ],
+     [
+      14,
+      54
+     ]
+    ],
+    "outside": [
+     [
+      7,
+      42.5
+     ],
+     [
+      33,
+      42.5
+     ],
+     [
+      20,
+      22.5
+     ],
+     [
+      20,
+      66.5
+     ],
+     [
+      10,
+      28
+     ],
+     [
+      30,
+      60
+     ]
+    ]
+   },
+   {
+    "id": "andromeda",
+    "name": "Andromeda",
+    "seen": "",
+    "looks": "a larger tilted spiral galaxy, lavender-white with a golden core",
+    "box": [
+     55,
+     26,
+     95.5,
+     61.5
+    ],
+    "inside": [
+     [
+      74,
+      44.5
+     ],
+     [
+      64,
+      52
+     ],
+     [
+      86,
+      36
+     ],
+     [
+      70,
+      40
+     ],
+     [
+      80,
+      50
+     ]
+    ],
+    "outside": [
+     [
+      54,
+      44
+     ],
+     [
+      64,
+      33
+     ],
+     [
+      92,
+      54
+     ],
+     [
+      80,
+      62
+     ],
+     [
+      74,
+      25
+     ]
+    ]
+   },
+   {
+    "id": "chhoti",
+    "name": "Chhoti galaxiyan",
+    "seen": "",
+    "looks": "a small cluster of four faint dwarf galaxies",
+    "box": [
+     42,
+     8.5,
+     53,
+     22.5
+    ],
+    "inside": [
+     [
+      44,
+      15.5
+     ],
+     [
+      48,
+      10.5
+     ],
+     [
+      50.5,
+      15.5
+     ],
+     [
+      47.5,
+      20.5
+     ]
+    ],
+    "outside": [
+     [
+      40,
+      15
+     ],
+     [
+      55,
+      15
+     ],
+     [
+      47,
+      6.5
+     ],
+     [
+      47,
+      24.5
+     ]
+    ]
+   }
+  ],
+  "type": "cutaway",
+  "areas": {
+   "Andromeda": {
+    "poly": [
+     [
+      76.7,
+      42.8
+     ],
+     [
+      76.6,
+      42.2
+     ],
+     [
+      76.2,
+      41.9
+     ],
+     [
+      75.5,
+      41.9
+     ],
+     [
+      75.2,
+      41.7
+     ],
+     [
+      74.8,
+      41.1
+     ],
+     [
+      74.8,
+      40.8
+     ],
+     [
+      74.4,
+      40.8
+     ],
+     [
+      73.3,
+      42.2
+     ],
+     [
+      72.5,
+      42.2
+     ],
+     [
+      71.7,
+      43.3
+     ],
+     [
+      71.4,
+      43.6
+     ],
+     [
+      70.9,
+      43.6
+     ],
+     [
+      70.9,
+      43.9
+     ],
+     [
+      70.6,
+      44.4
+     ],
+     [
+      70.5,
+      44.4
+     ],
+     [
+      70.5,
+      44.7
+     ],
+     [
+      69.8,
+      45.8
+     ],
+     [
+      69.7,
+      45.8
+     ],
+     [
+      69.7,
+      46.7
+     ],
+     [
+      70.0,
+      46.4
+     ],
+     [
+      70.6,
+      47.2
+     ],
+     [
+      70.9,
+      47.2
+     ],
+     [
+      71.1,
+      47.5
+     ],
+     [
+      72.7,
+      47.5
+     ],
+     [
+      73.1,
+      46.9
+     ],
+     [
+      73.8,
+      46.9
+     ],
+     [
+      74.7,
+      46.1
+     ],
+     [
+      75.3,
+      46.1
+     ],
+     [
+      76.1,
+      44.7
+     ],
+     [
+      76.2,
+      44.7
+     ],
+     [
+      76.4,
+      44.2
+     ],
+     [
+      76.4,
+      43.6
+     ]
+    ],
+    "box": [
+     69.7,
+     40.8,
+     76.7,
+     47.5
+    ],
+    "share": 0.3,
+    "by": "sam"
+   }
+  },
+  "areas_v": 5
+ },
+ "source": {
+  "faces": "aankh",
+  "clear": "aankh",
+  "at": "ai-place",
+  "parts": "ai-place",
+  "type": "ai-place",
+  "areas": "aankh"
+ },
+ "used_in": [],
+ "verdicts": [],
+ "file": "pictures/localgroup.jpg"
+}

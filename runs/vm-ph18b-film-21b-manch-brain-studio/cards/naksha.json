@@ -1,0 +1,290 @@
+{
+ "schema": "bie.picture-card/1",
+ "id": "9341116ad4ae1b50fcdc78fda4fb3137d8ab30de",
+ "picture": "naksha",
+ "world": "Rail ka naksha",
+ "size": [
+  1672,
+  941
+ ],
+ "prompt": "16:9 top-down shaded-relief map in natural colours, like a clean atlas page, of a stretch of the flat north Indian plains: soft green and light-brown farmland, one winding blue river running from the top down to the right, faint low hills at the lower left. No country outline, no state or national borders, no coast, no roads other than the railway. A thin dark railway line with small cross ties starts at a large city at the top (a grey cluster of buildings centred at x 38 y 20) and runs south down the map: through a small town at x 44 y 40, where one branch turns to a city at the right (x 60 y 48), while the main line goes on down to the left and leaves the map at x 22 y 80. At the top city's station on the railway line, a small purple flag on a thin pin stands upright, clearly visible (the pin's foot at x 38 y 22, the flag cloth from x 38 to x 42 and from y 12 to y 16). The open farmland to the right of the flag (x 50 to 92, y 8 to 30) is clear and calm, for words. Even light, everything sharp, the bottom 15 % plain farmland. No text, no letters, no numbers, no labels, no names, no arrows, no logos anywhere.",
+ "naksha": {
+  "people": [],
+  "clear": {
+   "big": [
+    {
+     "at": [
+      70.3,
+      11.1
+     ],
+     "box": [
+      53.1,
+      5.6,
+      87.5,
+      16.7
+     ],
+     "busy": 0.476
+    },
+    {
+     "at": [
+      79.7,
+      25.0
+     ],
+     "box": [
+      62.5,
+      19.4,
+      96.9,
+      30.6
+     ],
+     "busy": 0.529
+    },
+    {
+     "at": [
+      26.6,
+      52.8
+     ],
+     "box": [
+      9.4,
+      47.2,
+      43.8,
+      58.3
+     ],
+     "busy": 0.896
+    },
+    {
+     "at": [
+      81.2,
+      72.2
+     ],
+     "box": [
+      64.1,
+      66.7,
+      98.4,
+      77.8
+     ],
+     "busy": 0.899
+    }
+   ],
+   "label": [
+    {
+     "at": [
+      71.9,
+      26.4
+     ],
+     "box": [
+      64.1,
+      22.2,
+      79.7,
+      30.6
+     ],
+     "busy": 0.389
+    },
+    {
+     "at": [
+      89.1,
+      23.6
+     ],
+     "box": [
+      81.2,
+      19.4,
+      96.9,
+      27.8
+     ],
+     "busy": 0.397
+    },
+    {
+     "at": [
+      71.9,
+      15.3
+     ],
+     "box": [
+      64.1,
+      11.1,
+      79.7,
+      19.4
+     ],
+     "busy": 0.407
+    },
+    {
+     "at": [
+      89.1,
+      12.5
+     ],
+     "box": [
+      81.2,
+      8.3,
+      96.9,
+      16.7
+     ],
+     "busy": 0.478
+    }
+   ],
+   "mark": [
+    {
+     "at": [
+      68.0,
+      26.4
+     ],
+     "box": [
+      64.1,
+      22.2,
+      71.9,
+      30.6
+     ],
+     "busy": 0.354
+    },
+    {
+     "at": [
+      91.4,
+      20.8
+     ],
+     "box": [
+      87.5,
+      16.7,
+      95.3,
+      25.0
+     ],
+     "busy": 0.368
+    },
+    {
+     "at": [
+      93.0,
+      9.7
+     ],
+     "box": [
+      89.1,
+      5.6,
+      96.9,
+      13.9
+     ],
+     "busy": 0.389
+    },
+    {
+     "at": [
+      80.5,
+      18.1
+     ],
+     "box": [
+      76.6,
+      13.9,
+      84.4,
+      22.2
+     ],
+     "busy": 0.39
+    }
+   ]
+  },
+  "at": {
+   "Nishaan": [
+    37,
+    12
+   ]
+  },
+  "type": "cutaway",
+  "areas": {
+   "Nishaan": {
+    "poly": [
+     [
+      35.2,
+      10.0
+     ],
+     [
+      35.2,
+      14.2
+     ],
+     [
+      35.8,
+      14.2
+     ],
+     [
+      35.9,
+      13.9
+     ],
+     [
+      36.9,
+      13.9
+     ],
+     [
+      37.0,
+      13.6
+     ],
+     [
+      37.7,
+      13.6
+     ],
+     [
+      37.8,
+      13.9
+     ],
+     [
+      39.5,
+      13.9
+     ],
+     [
+      39.5,
+      10.6
+     ],
+     [
+      38.6,
+      10.6
+     ],
+     [
+      38.4,
+      10.8
+     ],
+     [
+      38.3,
+      10.6
+     ],
+     [
+      37.0,
+      10.6
+     ],
+     [
+      36.9,
+      10.3
+     ],
+     [
+      36.6,
+      10.3
+     ],
+     [
+      36.4,
+      10.0
+     ],
+     [
+      35.6,
+      10.0
+     ],
+     [
+      35.5,
+      9.7
+     ],
+     [
+      35.3,
+      9.7
+     ]
+    ],
+    "box": [
+     35.2,
+     9.7,
+     39.5,
+     14.2
+    ],
+    "share": 0.2,
+    "by": "sam"
+   }
+  },
+  "areas_v": 5
+ },
+ "source": {
+  "faces": "aankh",
+  "clear": "aankh",
+  "at": "ai-place",
+  "type": "ai-place",
+  "areas": "aankh"
+ },
+ "used_in": [],
+ "verdicts": [],
+ "file": "pictures/naksha.jpg"
+}

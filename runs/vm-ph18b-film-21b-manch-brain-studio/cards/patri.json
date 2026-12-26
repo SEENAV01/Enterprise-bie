@@ -1,0 +1,208 @@
+{
+ "schema": "bie.picture-card/1",
+ "id": "e108951609c771c64e8a57363828e460f28eb94b",
+ "picture": "patri",
+ "world": "Patri ka safar",
+ "size": [
+  1672,
+  941
+ ],
+ "prompt": "16:9 real photograph, a wide side view of a single straight railway track running across the whole picture from left to right through the Indian countryside on a sunny morning: two steel rails on concrete sleepers on grey ballast, the rails at y 60, from x 0 to x 100. On the track in the middle, a red Indian passenger train with a yellow stripe along its side, seen exactly from the side, running from left to right: its engine at the right (its front at x 78) and four coaches behind it back to x 18, the train's body from y 38 to y 60, every window and wheel sharp, the whole train in view. Behind the track (further from the camera, never in front of the train): on the far left a small station platform with a tin roof (x 0 to 14), in the middle open green and yellow fields with a few trees, on the right the low houses at the edge of a town (x 84 to 100); a row of poles and trees stands only behind the track, no wires crossing the train. Between the camera and the train only a strip of dry grass and earth (y 64 to 100) with nothing standing on it: no poles, no signs, no people. Soft blue sky above (y 0 to 36). The bottom 15 % plain grass. No text, no letters, no numbers, no logos anywhere.",
+ "naksha": {
+  "people": [],
+  "clear": {
+   "big": [
+    {
+     "at": [
+      79.7,
+      16.7
+     ],
+     "box": [
+      62.5,
+      11.1,
+      96.9,
+      22.2
+     ],
+     "busy": 0.025
+    },
+    {
+     "at": [
+      42.2,
+      25.0
+     ],
+     "box": [
+      25.0,
+      19.4,
+      59.4,
+      30.6
+     ],
+     "busy": 0.026
+    },
+    {
+     "at": [
+      20.3,
+      11.1
+     ],
+     "box": [
+      3.1,
+      5.6,
+      37.5,
+      16.7
+     ],
+     "busy": 0.028
+    },
+    {
+     "at": [
+      79.7,
+      27.8
+     ],
+     "box": [
+      62.5,
+      22.2,
+      96.9,
+      33.3
+     ],
+     "busy": 0.366
+    }
+   ],
+   "label": [
+    {
+     "at": [
+      87.5,
+      18.1
+     ],
+     "box": [
+      79.7,
+      13.9,
+      95.3,
+      22.2
+     ],
+     "busy": 0.023
+    },
+    {
+     "at": [
+      89.1,
+      29.2
+     ],
+     "box": [
+      81.2,
+      25.0,
+      96.9,
+      33.3
+     ],
+     "busy": 0.023
+    },
+    {
+     "at": [
+      29.7,
+      20.8
+     ],
+     "box": [
+      21.9,
+      16.7,
+      37.5,
+      25.0
+     ],
+     "busy": 0.024
+    },
+    {
+     "at": [
+      48.4,
+      26.4
+     ],
+     "box": [
+      40.6,
+      22.2,
+      56.2,
+      30.6
+     ],
+     "busy": 0.025
+    }
+   ],
+   "mark": [
+    {
+     "at": [
+      93.0,
+      18.1
+     ],
+     "box": [
+      89.1,
+      13.9,
+      96.9,
+      22.2
+     ],
+     "busy": 0.021
+    },
+    {
+     "at": [
+      52.3,
+      29.2
+     ],
+     "box": [
+      48.4,
+      25.0,
+      56.2,
+      33.3
+     ],
+     "busy": 0.021
+    },
+    {
+     "at": [
+      78.9,
+      18.1
+     ],
+     "box": [
+      75.0,
+      13.9,
+      82.8,
+      22.2
+     ],
+     "busy": 0.022
+    },
+    {
+     "at": [
+      78.9,
+      26.4
+     ],
+     "box": [
+      75.0,
+      22.2,
+      82.8,
+      30.6
+     ],
+     "busy": 0.022
+    }
+   ]
+  },
+  "at": {
+   "Train": [
+    55,
+    52
+   ],
+   "Patri": [
+    [
+     3,
+     58.5
+    ],
+    [
+     50,
+     58.5
+    ],
+    [
+     97,
+     58.5
+    ]
+   ]
+  },
+  "type": "photo"
+ },
+ "source": {
+  "faces": "aankh",
+  "clear": "aankh",
+  "at": "ai-place",
+  "type": "ai-place"
+ },
+ "used_in": [],
+ "verdicts": [],
+ "file": "pictures/patri.jpg"
+}

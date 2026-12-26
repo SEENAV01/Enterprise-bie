@@ -1,0 +1,663 @@
+{
+ "schema": "bie.picture-card/1",
+ "id": "0852009c0c4d0c6c033674702e33773a6a7a238a",
+ "picture": "earth",
+ "world": "Earth paas se",
+ "size": [
+  1672,
+  941
+ ],
+ "prompt": "16:9 photoreal space render, like a NASA visualisation: the whole planet Earth seen from the front in deep black space with a few faint distant stars. The Earth is a large sphere, centre at x 37 y 44 of the picture, its disc from x 20 to x 54 and from y 14 to y 74; its axis exactly upright: the North Pole at the very top of the disc (x 37, y 14), the South Pole at the very bottom (x 37, y 74), the equator level across the middle at y 44. Blue oceans, green-brown land, a few thin white clouds that leave the land readable; India faces the viewer, a little above the equator just right of the centre line (India's middle at x 40, y 33), the Indian Ocean below it (x 38, y 56). The whole Earth is lit evenly and softly from the front: no dark night half, no shadow line, no glow or halo around it, its edge crisp. On the right, in the same black space at the height of the Earth's middle, a small wooden spinning top (lattu) floats upright as if spinning on its tip: its body from x 72 to x 80 and from y 34 to y 56, a short round stem on top (x 76, y 30 to 34) and its pointed metal tip below (x 76, y 56 to 60), painted with bright red and yellow stripes that run from the stem down to the tip (like the segments of a beach ball, so its turning shows), its axis exactly upright, sharp and still, no motion blur. Empty black space kept clear for marks added later: above the North Pole (x 37, y 6 to 12) and below the South Pole (x 37, y 76 to 80) for the two ends of the axis line; just right of the Earth's edge at the equator (x 56, y 40) for a curved turn arrow; the upper right (x 80 to 94, y 8 to 22) for a clock; the right below the top (x 66 to 94, y 64 to 76) for a line of words. Nothing in front of the Earth or the top, nothing touching them. The bottom 15 % plain black space. No text, no letters, no numbers, no labels, no arrows, no lines, no logos anywhere.",
+ "naksha": {
+  "people": [],
+  "clear": {
+   "big": [
+    {
+     "at": [
+      82.8,
+      16.7
+     ],
+     "box": [
+      65.6,
+      11.1,
+      100.0,
+      22.2
+     ],
+     "busy": 0.004
+    },
+    {
+     "at": [
+      82.8,
+      72.2
+     ],
+     "box": [
+      65.6,
+      66.7,
+      100.0,
+      77.8
+     ],
+     "busy": 0.01
+    },
+    {
+     "at": [
+      17.2,
+      5.6
+     ],
+     "box": [
+      0.0,
+      0.0,
+      34.4,
+      11.1
+     ],
+     "busy": 0.054
+    },
+    {
+     "at": [
+      78.1,
+      27.8
+     ],
+     "box": [
+      60.9,
+      22.2,
+      95.3,
+      33.3
+     ],
+     "busy": 0.521
+    }
+   ],
+   "label": [
+    {
+     "at": [
+      92.2,
+      18.1
+     ],
+     "box": [
+      84.4,
+      13.9,
+      100.0,
+      22.2
+     ],
+     "busy": 0.0
+    },
+    {
+     "at": [
+      67.2,
+      4.2
+     ],
+     "box": [
+      59.4,
+      0.0,
+      75.0,
+      8.3
+     ],
+     "busy": 0.0
+    },
+    {
+     "at": [
+      75.0,
+      76.4
+     ],
+     "box": [
+      67.2,
+      72.2,
+      82.8,
+      80.6
+     ],
+     "busy": 0.0
+    },
+    {
+     "at": [
+      92.2,
+      26.4
+     ],
+     "box": [
+      84.4,
+      22.2,
+      100.0,
+      30.6
+     ],
+     "busy": 0.0
+    }
+   ],
+   "mark": [
+    {
+     "at": [
+      68.0,
+      62.5
+     ],
+     "box": [
+      64.1,
+      58.3,
+      71.9,
+      66.7
+     ],
+     "busy": -0.0
+    },
+    {
+     "at": [
+      63.3,
+      29.2
+     ],
+     "box": [
+      59.4,
+      25.0,
+      67.2,
+      33.3
+     ],
+     "busy": -0.0
+    },
+    {
+     "at": [
+      77.3,
+      76.4
+     ],
+     "box": [
+      73.4,
+      72.2,
+      81.2,
+      80.6
+     ],
+     "busy": 0.0
+    },
+    {
+     "at": [
+      91.4,
+      70.8
+     ],
+     "box": [
+      87.5,
+      66.7,
+      95.3,
+      75.0
+     ],
+     "busy": 0.0
+    }
+   ]
+  },
+  "at": {
+   "Earth": [
+    35,
+    57
+   ],
+   "Train": [
+    37,
+    38
+   ],
+   "Axis ki line": [
+    [
+     37.5,
+     8
+    ],
+    [
+     37.5,
+     13
+    ],
+    [
+     37.5,
+     47
+    ],
+    [
+     37.5,
+     81
+    ]
+   ],
+   "Lattu": [
+    75.5,
+    47
+   ],
+   "Ghoomne ka teer": [
+    59.5,
+    44
+   ],
+   "Ghadi": [
+    88,
+    14
+   ],
+   "Earth rotates · 24 ghante": [
+    79,
+    74
+   ]
+  },
+  "parts": [
+   {
+    "id": "earth",
+    "name": "Earth",
+    "seen": "side",
+    "looks": "the whole Earth seen from the front, axis upright, India facing, evenly lit",
+    "box": [
+     17.5,
+     12.5,
+     57,
+     82
+    ],
+    "inside": [
+     [
+      37,
+      47
+     ],
+     [
+      28,
+      30
+     ],
+     [
+      47,
+      62
+     ],
+     [
+      24,
+      60
+     ],
+     [
+      48,
+      28
+     ],
+     [
+      37,
+      16
+     ],
+     [
+      37,
+      78
+     ]
+    ],
+    "outside": [
+     [
+      15.5,
+      47
+     ],
+     [
+      59,
+      47
+     ],
+     [
+      37.5,
+      10.5
+     ],
+     [
+      22,
+      18
+     ],
+     [
+      52,
+      18
+     ],
+     [
+      22,
+      76
+     ],
+     [
+      52,
+      76
+     ]
+    ]
+   },
+   {
+    "id": "lattu",
+    "name": "Lattu",
+    "seen": "side",
+    "looks": "a small red and yellow striped wooden top, upright on its metal tip",
+    "box": [
+     69.5,
+     31,
+     81.5,
+     65
+    ],
+    "inside": [
+     [
+      75.5,
+      47
+     ],
+     [
+      75.5,
+      34
+     ],
+     [
+      75.5,
+      60
+     ],
+     [
+      72,
+      45
+     ],
+     [
+      79,
+      45
+     ]
+    ],
+    "outside": [
+     [
+      67.5,
+      47
+     ],
+     [
+      83.5,
+      47
+     ],
+     [
+      75.5,
+      29
+     ],
+     [
+      75.5,
+      67
+     ],
+     [
+      72,
+      36
+     ],
+     [
+      79,
+      36
+     ],
+     [
+      72,
+      60
+     ],
+     [
+      79,
+      60
+     ]
+    ]
+   }
+  ],
+  "type": "cutaway",
+  "areas": {
+   "Earth": {
+    "poly": [
+     [
+      55.6,
+      54.2
+     ],
+     [
+      54.7,
+      59.2
+     ],
+     [
+      53.4,
+      64.2
+     ],
+     [
+      51.7,
+      68.6
+     ],
+     [
+      49.7,
+      72.5
+     ],
+     [
+      47.3,
+      75.6
+     ],
+     [
+      44.7,
+      78.3
+     ],
+     [
+      41.9,
+      80.0
+     ],
+     [
+      38.9,
+      81.1
+     ],
+     [
+      35.9,
+      81.1
+     ],
+     [
+      33.0,
+      80.6
+     ],
+     [
+      30.2,
+      78.9
+     ],
+     [
+      27.5,
+      76.7
+     ],
+     [
+      25.0,
+      73.6
+     ],
+     [
+      22.8,
+      70.0
+     ],
+     [
+      20.9,
+      65.8
+     ],
+     [
+      19.5,
+      61.1
+     ],
+     [
+      18.6,
+      56.1
+     ],
+     [
+      18.1,
+      50.8
+     ],
+     [
+      18.0,
+      45.6
+     ],
+     [
+      18.4,
+      40.0
+     ],
+     [
+      19.2,
+      35.0
+     ],
+     [
+      20.5,
+      30.3
+     ],
+     [
+      22.2,
+      25.8
+     ],
+     [
+      24.2,
+      21.9
+     ],
+     [
+      26.6,
+      18.6
+     ],
+     [
+      29.2,
+      15.8
+     ],
+     [
+      32.0,
+      14.2
+     ],
+     [
+      35.0,
+      13.1
+     ],
+     [
+      38.0,
+      13.1
+     ],
+     [
+      40.9,
+      13.6
+     ],
+     [
+      43.8,
+      15.3
+     ],
+     [
+      46.6,
+      17.5
+     ],
+     [
+      48.9,
+      20.6
+     ],
+     [
+      51.1,
+      24.2
+     ],
+     [
+      53.0,
+      28.3
+     ],
+     [
+      54.4,
+      33.1
+     ],
+     [
+      55.3,
+      38.1
+     ],
+     [
+      55.9,
+      43.3
+     ],
+     [
+      55.9,
+      48.9
+     ]
+    ],
+    "box": [
+     18.0,
+     13.1,
+     55.9,
+     81.1
+    ],
+    "share": 20.5,
+    "by": "sam"
+   },
+   "Lattu": {
+    "poly": [
+     [
+      76.1,
+      39.2
+     ],
+     [
+      75.8,
+      39.2
+     ],
+     [
+      75.6,
+      39.4
+     ],
+     [
+      75.6,
+      40.3
+     ],
+     [
+      75.3,
+      41.7
+     ],
+     [
+      75.3,
+      45.3
+     ],
+     [
+      75.2,
+      45.6
+     ],
+     [
+      75.3,
+      53.1
+     ],
+     [
+      75.5,
+      53.3
+     ],
+     [
+      75.6,
+      58.9
+     ],
+     [
+      75.8,
+      59.2
+     ],
+     [
+      75.9,
+      59.2
+     ],
+     [
+      75.9,
+      57.5
+     ],
+     [
+      76.1,
+      57.2
+     ],
+     [
+      76.1,
+      56.4
+     ],
+     [
+      76.4,
+      55.6
+     ],
+     [
+      76.4,
+      53.9
+     ],
+     [
+      76.7,
+      52.8
+     ],
+     [
+      76.7,
+      51.7
+     ],
+     [
+      76.9,
+      51.4
+     ],
+     [
+      77.0,
+      49.4
+     ],
+     [
+      77.2,
+      49.2
+     ],
+     [
+      77.2,
+      43.6
+     ],
+     [
+      76.9,
+      42.5
+     ],
+     [
+      76.7,
+      40.8
+     ]
+    ],
+    "box": [
+     75.2,
+     39.2,
+     77.2,
+     59.2
+    ],
+    "share": 0.3,
+    "by": "sam"
+   }
+  },
+  "areas_v": 5
+ },
+ "source": {
+  "faces": "aankh",
+  "clear": "aankh",
+  "at": "ai-place",
+  "parts": "ai-place",
+  "type": "ai-place",
+  "areas": "aankh"
+ },
+ "used_in": [],
+ "verdicts": [],
+ "file": "pictures/earth.jpg"
+}

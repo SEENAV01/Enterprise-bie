@@ -1,0 +1,68 @@
+{
+ "gaps": [
+  "line 31: screen words 'ruke ya chal rahe?': no table says how to show them",
+  "line 43: mitna, but its badlaav names none of ['Nishaan', 'Train', 'Baccha (aap)']",
+  "line 43: screen words 'kiske hisaab se?': no table says how to show them"
+ ],
+ "shots": 13,
+ "lines": 46,
+ "jagah": [
+  "L6: the name 'Earth rotates · 24 ghante' points inside Earth",
+  "L6: the name 'Earth rotates · 24 ghante' keeps off the picture's parts ([48.0, 57.1] -> [42.0, 61.1])",
+  "L8: the name 'Earth revolves round the Sun · 1 saal' points inside Earth",
+  "L9: the name 'REVOLVES = kisi aur ke chaaron taraf' keeps off the picture's parts ([88.0, 50.0] -> [91.0, 50.0])",
+  "L12: the name '+ 4 minute' keeps off the picture's parts ([80.0, 72.0] -> [83.0, 72.0])"
+ ],
+ "manch": [
+  "S9",
+  "S11",
+  "S13"
+ ],
+ "raftaar": {
+  "drishya_second": 22.6,
+  "sabse_lamba": 66.4
+ },
+ "missing_voices": 0,
+ "checks": {
+  "problems": [
+   "S3 sentence 3: part 'Earth' spins here but the line does not name it (dikhaya = bola)",
+   "S7 sentence 1: part 'Lungs' spins here but the line does not name it (dikhaya = bola)",
+   "S5 sentence 3: the line only names milkyway and does not say it acts; light it (glow) instead of squeeze (rule E2)",
+   "no sentence is a prerequisite (what the learner must know first); every film has at least one"
+  ],
+  "pictures": [
+   "shot S9: no picture in pictures.json",
+   "shot S11: no picture in pictures.json",
+   "shot S13: no picture in pictures.json"
+  ]
+ },
+ "fixes": [
+  "line 20 raasta: 'saans → train → Earth → Sun → galaxy (har khaana apni chaal mein)' -> ''",
+  "line 20 cheezein: ['Lungs', 'Train', 'Earth', 'Milky Way'] -> ['Lungs', 'Train', 'Earth', 'Sun', 'Milky Way']",
+  "line 28 dekhna: 'Delhi par nishaan ka baingani jhanda; wahan se rail line ke saath naap ki lakeer train tak khinche, upar \"200 km\": number 200 aur unit km alag dikhein' -> 'Delhi par nishaan ka baingani jhanda; train rail line par Delhi se 200 km aage ki jagah par (Kota se kaafi pehle: Kota Delhi se lagbhag 460 km door hai); wahan tak rail line ke saath naap ki lakeer khinche, upar \"200 km\": number 200 aur unit km alag dikhein'"
+ ],
+ "sawaal": {
+  "asked": 47,
+  "passed": 30,
+  "failed": [
+   "L22: 'Kota' is on the screen — 'Kota' not shown",
+   "L24: 'Kota' is on the screen — 'Kota' not shown",
+   "L24: 'chal rahi?' is on the screen — 'chal rahi?' not shown",
+   "L24: 'khadi?' is on the screen — 'khadi?' not shown",
+   "L25: 'chal rahi thi' is on the screen — 'chal rahi thi' not shown",
+   "L27: 'POSITION' is on the screen — 'POSITION' not shown",
+   "L30: 'chal rahi' is on the screen — 'chal rahi' not shown",
+   "L30: 'ruki (is nishaan se)' is on the screen — 'ruki (is nishaan se)' not shown",
+   "L31: 'ruke ya chal rahe?' is on the screen — 'ruke ya chal rahe?' not shown",
+   "L34: 'ruka' is on the screen — 'ruka' not shown",
+   "L37: '1,00,000 m' is on the screen — '1,00,000 m' not shown",
+   "L37: '1 ghanta' is on the screen — '1 ghanta' not shown",
+   "L38: '≈ 28 m har second' is on the screen — '≈ 28 m har second' not shown",
+   "L38: '28 m/s' is on the screen — '28 m/s' not shown",
+   "L40: 'ruka' is on the screen — 'ruka' not shown",
+   "L40: 'chal raha' is on the screen — 'chal raha' not shown",
+   "L43: 'kiske hisaab se?' is on the screen — 'kiske hisaab se?' not shown"
+  ],
+  "unchecked": 62
+ }
+}
