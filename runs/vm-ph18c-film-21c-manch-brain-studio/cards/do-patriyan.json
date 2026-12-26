@@ -1,0 +1,636 @@
+{
+ "schema": "bie.picture-card/1",
+ "id": "9cefc35f23845605d01173d4febcda423a414e72",
+ "picture": "do-patriyan",
+ "world": "Do patriyan",
+ "size": [
+  1672,
+  941
+ ],
+ "prompt": "16:9 wide real photograph, natural colours, documentary quality, everything sharp, soft morning daylight from the left. Two separate straight railway tracks run side by side, perfectly straight and level from the left edge to the right edge, across flat green farmland in North India, seen from the side from a raised viewpoint, as from a low hill, so both tracks and both trains are fully in view: the near track's rails at y 72, the far track's rails at y 53, a strip of green grass between the two tracks. Both tracks run in empty from the left edge (x 0 to 10, their left ends at x 6, y 62). On the near track, drawn whole: a red Indian passenger train facing right, a red electric locomotive with a cream band at its right end and four red coaches with a cream band and a row of windows on the side facing us, from x 12 to x 50, its body from y 61 to y 72 (its middle at x 31, y 66). On the far track, drawn whole and wholly visible above the red train, never hidden by it: a yellow Indian passenger train facing right, a yellow locomotive with a maroon band and four yellow coaches with a maroon band, from x 16 to x 54, its body from y 43 to y 53 (its middle at x 35, y 48). The two trains are wholly separate, the grass strip between them, nothing overlapping. To the right of both trains the two tracks run on empty to the right edge (x 56 to 100, the tracks' right ends at x 92, y 62). Open clear air above the yellow train (x 16 to 60, y 32 to 41). Nothing stands in front of either train: no pole, no tree, no person, no fence; a few trees and electric poles stand only far behind the far track. A wide clear pale sky with distant fields in the upper part (y 3 to 28, its right side clear at x 74, y 14). The bottom 15 % is plain green wheat field. No people. No text, no letters, no numbers, no logos, no signs anywhere, no captions, no watermark.",
+ "naksha": {
+  "people": [],
+  "clear": {
+   "big": [
+    {
+     "at": [
+      21.9,
+      25.0
+     ],
+     "box": [
+      4.7,
+      19.4,
+      39.1,
+      30.6
+     ],
+     "busy": 0.022
+    },
+    {
+     "at": [
+      78.1,
+      11.1
+     ],
+     "box": [
+      60.9,
+      5.6,
+      95.3,
+      16.7
+     ],
+     "busy": 0.023
+    },
+    {
+     "at": [
+      70.3,
+      25.0
+     ],
+     "box": [
+      53.1,
+      19.4,
+      87.5,
+      30.6
+     ],
+     "busy": 0.024
+    },
+    {
+     "at": [
+      42.2,
+      11.1
+     ],
+     "box": [
+      25.0,
+      5.6,
+      59.4,
+      16.7
+     ],
+     "busy": 0.027
+    }
+   ],
+   "label": [
+    {
+     "at": [
+      12.5,
+      20.8
+     ],
+     "box": [
+      4.7,
+      16.7,
+      20.3,
+      25.0
+     ],
+     "busy": 0.019
+    },
+    {
+     "at": [
+      45.3,
+      9.7
+     ],
+     "box": [
+      37.5,
+      5.6,
+      53.1,
+      13.9
+     ],
+     "busy": 0.02
+    },
+    {
+     "at": [
+      28.1,
+      23.6
+     ],
+     "box": [
+      20.3,
+      19.4,
+      35.9,
+      27.8
+     ],
+     "busy": 0.021
+    },
+    {
+     "at": [
+      68.8,
+      15.3
+     ],
+     "box": [
+      60.9,
+      11.1,
+      76.6,
+      19.4
+     ],
+     "busy": 0.021
+    }
+   ],
+   "mark": [
+    {
+     "at": [
+      13.3,
+      20.8
+     ],
+     "box": [
+      9.4,
+      16.7,
+      17.2,
+      25.0
+     ],
+     "busy": 0.017
+    },
+    {
+     "at": [
+      69.5,
+      18.1
+     ],
+     "box": [
+      65.6,
+      13.9,
+      73.4,
+      22.2
+     ],
+     "busy": 0.018
+    },
+    {
+     "at": [
+      91.4,
+      15.3
+     ],
+     "box": [
+      87.5,
+      11.1,
+      95.3,
+      19.4
+     ],
+     "busy": 0.019
+    },
+    {
+     "at": [
+      46.1,
+      9.7
+     ],
+     "box": [
+      42.2,
+      5.6,
+      50.0,
+      13.9
+     ],
+     "busy": 0.019
+    }
+   ]
+  },
+  "at": {
+   "daayein": [
+    92,
+    64
+   ],
+   "dono patriyan par baayein": [
+    [
+     6,
+     57.5
+    ],
+    [
+     2,
+     71
+    ]
+   ],
+   "Doosri train": [
+    42.7,
+    53.5
+   ],
+   "relative velocity": [
+    60,
+    18
+   ],
+   "Train": [
+    41.5,
+    66.5
+   ],
+   "Velocity ka teer": [
+    48,
+    44
+   ]
+  },
+  "paths": {
+   "dono patriyan par baayein → daayein": [
+    [
+     41.5,
+     64.1
+    ],
+    [
+     55,
+     64.1
+    ]
+   ]
+  },
+  "parts": [
+   {
+    "id": "laal",
+    "name": "Train",
+    "seen": "side",
+    "looks": "red passenger train on the near track: a red electric locomotive with a cream band and four red coaches, facing right",
+    "box": [
+     3.8,
+     57,
+     79.2,
+     71.2
+    ],
+    "inside": [
+     [
+      8,
+      66.5
+     ],
+     [
+      18,
+      66.5
+     ],
+     [
+      32,
+      66.5
+     ],
+     [
+      46,
+      66.5
+     ],
+     [
+      60,
+      66.5
+     ],
+     [
+      70,
+      66
+     ],
+     [
+      76,
+      66.5
+     ]
+    ],
+    "outside": [
+     [
+      40,
+      60
+     ],
+     [
+      40,
+      73
+     ],
+     [
+      82,
+      66
+     ],
+     [
+      2,
+      66
+     ]
+    ]
+   },
+   {
+    "id": "peeli",
+    "name": "Doosri train",
+    "seen": "side",
+    "looks": "yellow passenger train on the far track: a yellow locomotive and four yellow coaches with a maroon band, facing right",
+    "box": [
+     11.2,
+     45.8,
+     74.2,
+     57.2
+    ],
+    "inside": [
+     [
+      15,
+      53.5
+     ],
+     [
+      25,
+      53.5
+     ],
+     [
+      37,
+      53.5
+     ],
+     [
+      49,
+      53.5
+     ],
+     [
+      61,
+      53.5
+     ],
+     [
+      68,
+      53.5
+     ],
+     [
+      72,
+      54
+     ]
+    ],
+    "outside": [
+     [
+      40,
+      48
+     ],
+     [
+      40,
+      58.6
+     ],
+     [
+      77,
+      53
+     ],
+     [
+      9,
+      53
+     ]
+    ]
+   }
+  ],
+  "type": "photo",
+  "areas": {
+   "daayein": {
+    "poly": [
+     [
+      99.8,
+      69.4
+     ],
+     [
+      99.8,
+      59.2
+     ],
+     [
+      91.7,
+      59.7
+     ],
+     [
+      85.6,
+      58.9
+     ],
+     [
+      80.3,
+      59.2
+     ],
+     [
+      78.9,
+      60.0
+     ],
+     [
+      77.8,
+      59.2
+     ],
+     [
+      67.8,
+      59.4
+     ],
+     [
+      67.2,
+      60.8
+     ],
+     [
+      68.3,
+      61.9
+     ],
+     [
+      68.9,
+      61.1
+     ],
+     [
+      73.0,
+      60.3
+     ],
+     [
+      75.3,
+      61.4
+     ],
+     [
+      76.1,
+      60.8
+     ],
+     [
+      78.0,
+      62.8
+     ],
+     [
+      78.8,
+      67.5
+     ],
+     [
+      80.8,
+      69.2
+     ],
+     [
+      95.5,
+      68.6
+     ],
+     [
+      97.3,
+      69.7
+     ]
+    ],
+    "box": [
+     67.2,
+     58.9,
+     99.8,
+     69.7
+    ],
+    "share": 2.3,
+    "by": "grow"
+   },
+   "relative velocity": {
+    "poly": [
+     [
+      99.8,
+      0.0
+     ],
+     [
+      99.8,
+      38.6
+     ],
+     [
+      98.0,
+      41.7
+     ],
+     [
+      21.9,
+      42.8
+     ],
+     [
+      0.0,
+      23.9
+     ],
+     [
+      0.0,
+      0.0
+     ]
+    ],
+    "box": [
+     0.0,
+     0.0,
+     99.8,
+     42.8
+    ],
+    "share": 40.0,
+    "by": "grow"
+   },
+   "Velocity ka teer": {
+    "poly": [
+     [
+      0.0,
+      46.1
+     ],
+     [
+      2.5,
+      41.4
+     ],
+     [
+      4.4,
+      46.1
+     ],
+     [
+      6.6,
+      45.8
+     ],
+     [
+      6.7,
+      41.9
+     ],
+     [
+      8.9,
+      40.8
+     ],
+     [
+      10.0,
+      45.8
+     ],
+     [
+      14.7,
+      45.8
+     ],
+     [
+      15.5,
+      39.7
+     ],
+     [
+      18.6,
+      41.7
+     ],
+     [
+      19.8,
+      37.2
+     ],
+     [
+      21.7,
+      39.2
+     ],
+     [
+      20.2,
+      45.8
+     ],
+     [
+      25.2,
+      46.1
+     ],
+     [
+      25.5,
+      41.1
+     ],
+     [
+      28.0,
+      46.1
+     ],
+     [
+      35.2,
+      43.9
+     ],
+     [
+      35.3,
+      45.8
+     ],
+     [
+      84.5,
+      45.8
+     ],
+     [
+      88.1,
+      39.7
+     ],
+     [
+      90.2,
+      41.7
+     ],
+     [
+      89.5,
+      45.8
+     ],
+     [
+      99.2,
+      45.6
+     ],
+     [
+      97.8,
+      43.3
+     ],
+     [
+      99.8,
+      38.9
+     ],
+     [
+      92.7,
+      42.8
+     ],
+     [
+      88.1,
+      39.4
+     ],
+     [
+      83.1,
+      42.8
+     ],
+     [
+      28.7,
+      43.3
+     ],
+     [
+      25.9,
+      40.6
+     ],
+     [
+      22.5,
+      42.2
+     ],
+     [
+      21.9,
+      38.3
+     ],
+     [
+      19.5,
+      36.9
+     ],
+     [
+      13.0,
+      42.8
+     ],
+     [
+      0.0,
+      42.2
+     ]
+    ],
+    "box": [
+     0.0,
+     36.9,
+     99.8,
+     46.1
+    ],
+    "share": 2.9,
+    "by": "grow"
+   }
+  },
+  "areas_v": 5
+ },
+ "source": {
+  "faces": "aankh",
+  "clear": "aankh",
+  "at": "ai-place",
+  "paths": "ai-place",
+  "parts": "ai-place",
+  "type": "ai-place",
+  "areas": "aankh"
+ },
+ "used_in": [],
+ "verdicts": [],
+ "file": "pictures/do-patriyan.jpg"
+}

@@ -1,0 +1,708 @@
+{
+ "schema": "bie.picture-card/1",
+ "id": "f6d0ed40fda742135936c61d24075a7b30aba30d",
+ "picture": "kisaan-khet",
+ "world": "Kisaan ka khet",
+ "size": [
+  1672,
+  941
+ ],
+ "prompt": "16:9 wide photoreal image, natural colours, soft morning daylight from the left, everything sharp, like a real photograph with one clean cutaway. A straight railway track runs perfectly level from the left edge to the right edge at y 52, seen from the side across a green wheat field in North India. On it stands a red Indian passenger train facing right, a red electric locomotive with a cream band at its right end (x 80 to 92) and red coaches with a cream band (x 18 to 80), its body from y 26 to y 52. The near side wall of the middle coach (x 46 to 78) is cut away cleanly, like a cutaway film set, so its inside is seen in daylight: two facing seats; on the left seat a generic Indian uncle in his fifties (not any real or famous person) in a white kurta, sitting, smiling, his face clearly visible at x 54, y 37; on the right seat, facing him, a generic Indian boy of about 11 in a yellow t-shirt, sitting still, his face clearly visible at x 68, y 39; a small purple flag fixed on the coach's inside back wall between them at x 61, y 32. The other coaches have whole closed walls and windows. In the front, in the wheat field at the lower left, a generic Indian farmer (not any real or famous person) standing still, full figure, in a white dhoti and white shirt with a green turban, at x 16 (his head at y 57, his face clearly visible at x 16, y 60, turned towards the train; his feet at y 82); beside him at x 25 a small purple flag on a thin pole planted in the field, its cloth at y 60 to 65. The farmer and his flag stand wholly below the track and never overlap the train. Open clear sky above the train (y 4 to 22). The bottom 15 % is plain wheat field. No other people. No text, no letters, no numbers, no logos, no signs anywhere, no captions, no watermark.",
+ "naksha": {
+  "people": [
+   {
+    "face": [
+     15.4,
+     60.3
+    ],
+    "box": [
+     14.7,
+     58.3,
+     16.2,
+     62.3
+    ],
+    "mouth": [
+     15.9,
+     61.3
+    ],
+    "voice": "",
+    "score": 0.85,
+    "seen": "aankh"
+   },
+   {
+    "face": [
+     51.8,
+     46.3
+    ],
+    "box": [
+     51.1,
+     44.8,
+     52.4,
+     47.8
+    ],
+    "mouth": [
+     52.1,
+     47.1
+    ],
+    "voice": "",
+    "score": 0.88,
+    "seen": "aankh"
+   },
+   {
+    "face": [
+     66.4,
+     48.0
+    ],
+    "box": [
+     65.9,
+     46.5,
+     66.9,
+     49.4
+    ],
+    "mouth": [
+     66.2,
+     48.7
+    ],
+    "voice": "",
+    "score": 0.87,
+    "seen": "aankh"
+   }
+  ],
+  "clear": {
+   "big": [
+    {
+     "at": [
+      20.3,
+      27.8
+     ],
+     "box": [
+      3.1,
+      22.2,
+      37.5,
+      33.3
+     ],
+     "busy": 0.021
+    },
+    {
+     "at": [
+      20.3,
+      11.1
+     ],
+     "box": [
+      3.1,
+      5.6,
+      37.5,
+      16.7
+     ],
+     "busy": 0.021
+    },
+    {
+     "at": [
+      70.3,
+      22.2
+     ],
+     "box": [
+      53.1,
+      16.7,
+      87.5,
+      27.8
+     ],
+     "busy": 0.021
+    },
+    {
+     "at": [
+      62.5,
+      11.1
+     ],
+     "box": [
+      45.3,
+      5.6,
+      79.7,
+      16.7
+     ],
+     "busy": 0.022
+    }
+   ],
+   "label": [
+    {
+     "at": [
+      53.1,
+      26.4
+     ],
+     "box": [
+      45.3,
+      22.2,
+      60.9,
+      30.6
+     ],
+     "busy": 0.019
+    },
+    {
+     "at": [
+      10.9,
+      12.5
+     ],
+     "box": [
+      3.1,
+      8.3,
+      18.8,
+      16.7
+     ],
+     "busy": 0.019
+    },
+    {
+     "at": [
+      10.9,
+      29.2
+     ],
+     "box": [
+      3.1,
+      25.0,
+      18.8,
+      33.3
+     ],
+     "busy": 0.019
+    },
+    {
+     "at": [
+      29.7,
+      20.8
+     ],
+     "box": [
+      21.9,
+      16.7,
+      37.5,
+      25.0
+     ],
+     "busy": 0.02
+    }
+   ],
+   "mark": [
+    {
+     "at": [
+      8.6,
+      9.7
+     ],
+     "box": [
+      4.7,
+      5.6,
+      12.5,
+      13.9
+     ],
+     "busy": 0.016
+    },
+    {
+     "at": [
+      10.2,
+      26.4
+     ],
+     "box": [
+      6.2,
+      22.2,
+      14.1,
+      30.6
+     ],
+     "busy": 0.017
+    },
+    {
+     "at": [
+      60.2,
+      18.1
+     ],
+     "box": [
+      56.2,
+      13.9,
+      64.1,
+      22.2
+     ],
+     "busy": 0.017
+    },
+    {
+     "at": [
+      50.8,
+      26.4
+     ],
+     "box": [
+      46.9,
+      22.2,
+      54.7,
+      30.6
+     ],
+     "busy": 0.018
+    }
+   ]
+  },
+  "at": {
+   "Baccha (aap)": [
+    66.5,
+    51
+   ],
+   "Kisaan": [
+    14.5,
+    75
+   ],
+   "Nishaan": [
+    24.4,
+    70.5
+   ],
+   "Uncle": [
+    52.5,
+    50
+   ],
+   "uncle ka nishaan": [
+    60,
+    46.2
+   ]
+  },
+  "type": "cutaway",
+  "areas": {
+   "Baccha (aap)": {
+    "poly": [
+     [
+      66.2,
+      52.5
+     ],
+     [
+      66.2,
+      52.2
+     ],
+     [
+      66.2,
+      51.7
+     ],
+     [
+      66.4,
+      51.1
+     ],
+     [
+      66.4,
+      50.8
+     ],
+     [
+      66.6,
+      50.3
+     ],
+     [
+      66.6,
+      50.0
+     ],
+     [
+      66.7,
+      49.7
+     ],
+     [
+      66.9,
+      49.4
+     ],
+     [
+      67.0,
+      49.4
+     ],
+     [
+      67.2,
+      49.4
+     ],
+     [
+      67.3,
+      49.4
+     ],
+     [
+      67.5,
+      49.4
+     ],
+     [
+      67.7,
+      49.7
+     ],
+     [
+      67.8,
+      50.0
+     ],
+     [
+      68.0,
+      50.3
+     ],
+     [
+      68.1,
+      50.6
+     ],
+     [
+      68.1,
+      51.1
+     ],
+     [
+      68.3,
+      51.4
+     ],
+     [
+      68.3,
+      51.9
+     ],
+     [
+      68.3,
+      52.5
+     ],
+     [
+      68.3,
+      53.1
+     ],
+     [
+      68.3,
+      53.6
+     ],
+     [
+      68.3,
+      53.9
+     ],
+     [
+      68.1,
+      54.4
+     ],
+     [
+      68.0,
+      54.7
+     ],
+     [
+      68.0,
+      55.3
+     ],
+     [
+      67.8,
+      55.6
+     ],
+     [
+      67.7,
+      55.6
+     ],
+     [
+      67.5,
+      55.8
+     ],
+     [
+      67.3,
+      55.8
+     ],
+     [
+      67.2,
+      55.8
+     ],
+     [
+      67.0,
+      55.6
+     ],
+     [
+      66.9,
+      55.6
+     ],
+     [
+      66.7,
+      55.3
+     ],
+     [
+      66.6,
+      55.0
+     ],
+     [
+      66.4,
+      54.4
+     ],
+     [
+      66.4,
+      54.2
+     ],
+     [
+      66.2,
+      53.6
+     ],
+     [
+      66.2,
+      53.1
+     ]
+    ],
+    "box": [
+     66.2,
+     49.4,
+     68.3,
+     55.8
+    ],
+    "share": 0.1,
+    "by": "sam"
+   },
+   "Nishaan": {
+    "poly": [
+     [
+      22.7,
+      67.5
+     ],
+     [
+      22.7,
+      69.2
+     ],
+     [
+      22.5,
+      69.4
+     ],
+     [
+      22.5,
+      72.8
+     ],
+     [
+      23.1,
+      72.8
+     ],
+     [
+      23.3,
+      73.1
+     ],
+     [
+      24.4,
+      73.1
+     ],
+     [
+      24.5,
+      73.3
+     ],
+     [
+      25.5,
+      73.3
+     ],
+     [
+      25.6,
+      73.6
+     ],
+     [
+      26.2,
+      73.6
+     ],
+     [
+      26.2,
+      73.3
+     ],
+     [
+      25.9,
+      72.5
+     ],
+     [
+      25.9,
+      71.4
+     ],
+     [
+      26.2,
+      70.6
+     ],
+     [
+      26.2,
+      69.7
+     ],
+     [
+      26.1,
+      69.7
+     ],
+     [
+      25.9,
+      69.4
+     ],
+     [
+      25.5,
+      69.4
+     ],
+     [
+      25.3,
+      69.2
+     ],
+     [
+      25.2,
+      69.2
+     ],
+     [
+      25.0,
+      68.9
+     ],
+     [
+      24.7,
+      68.9
+     ],
+     [
+      23.9,
+      68.1
+     ],
+     [
+      23.4,
+      68.1
+     ],
+     [
+      23.0,
+      67.5
+     ]
+    ],
+    "box": [
+     22.5,
+     67.5,
+     26.2,
+     73.6
+    ],
+    "share": 0.2,
+    "by": "sam"
+   },
+   "Uncle": {
+    "poly": [
+     [
+      65.8,
+      51.9
+     ],
+     [
+      63.9,
+      50.8
+     ],
+     [
+      63.3,
+      51.4
+     ],
+     [
+      62.7,
+      50.6
+     ],
+     [
+      62.7,
+      45.8
+     ],
+     [
+      62.0,
+      46.9
+     ],
+     [
+      61.3,
+      45.3
+     ],
+     [
+      60.9,
+      47.8
+     ],
+     [
+      59.1,
+      48.1
+     ],
+     [
+      58.4,
+      47.2
+     ],
+     [
+      58.4,
+      45.3
+     ],
+     [
+      57.7,
+      46.9
+     ],
+     [
+      56.9,
+      45.8
+     ],
+     [
+      56.1,
+      46.4
+     ],
+     [
+      56.2,
+      50.3
+     ],
+     [
+      55.6,
+      51.1
+     ],
+     [
+      53.3,
+      51.4
+     ],
+     [
+      52.7,
+      50.6
+     ],
+     [
+      52.2,
+      48.1
+     ],
+     [
+      51.4,
+      48.1
+     ],
+     [
+      52.3,
+      49.4
+     ],
+     [
+      53.4,
+      52.8
+     ],
+     [
+      54.7,
+      52.8
+     ],
+     [
+      55.3,
+      53.6
+     ],
+     [
+      55.5,
+      55.6
+     ],
+     [
+      55.2,
+      56.1
+     ],
+     [
+      53.8,
+      56.4
+     ],
+     [
+      52.8,
+      55.3
+     ],
+     [
+      52.2,
+      56.1
+     ],
+     [
+      47.8,
+      56.4
+     ],
+     [
+      63.6,
+      56.4
+     ],
+     [
+      63.4,
+      55.3
+     ],
+     [
+      64.1,
+      54.4
+     ],
+     [
+      65.2,
+      54.4
+     ]
+    ],
+    "box": [
+     47.8,
+     45.3,
+     65.8,
+     56.4
+    ],
+    "share": 0.7,
+    "by": "grow"
+   }
+  },
+  "areas_v": 5
+ },
+ "source": {
+  "faces": "aankh",
+  "clear": "aankh",
+  "at": "ai-place",
+  "type": "ai-place",
+  "areas": "aankh"
+ },
+ "used_in": [],
+ "verdicts": [],
+ "file": "pictures/kisaan-khet.jpg"
+}

@@ -1,0 +1,26 @@
+{
+ "lines": {
+  "6": {
+   "raasta": "patri ka nishaan → khula maidaan",
+   "why": "Line 2 shows the train slowing near the town; one fixed '100 km per ghanta' fits only its steady run in the open field"
+  },
+  "8": {
+   "raasta": "khula maidaan → shehar ke paas",
+   "why": "After line 6 the train stands in the open field; going there again leaves it still, so it goes on forwards"
+  },
+  "9": {
+   "badlaav": "hara teer chhote se lamba hua (raftaar badli)",
+   "dekhna": "bade shabd \"ACCELERATION\"; train pehle station se nikal kar tez ho, uska hara velocity teer har second thoda lamba ho; har badlaav par narangi chamak",
+   "why": "On a straight track a train's velocity cannot turn; a bending arrow is false (the change of direction is the ball's, line 10)"
+  },
+  "33": {
+   "badlaav": "soch ki 1, 1, 1, 1 wali pankti tooti; asli pankti 3, 2, 1, 0",
+   "dekhna": "\"Par\" par soch wali pankti laal ✕ se toote; asli pankti 3, 2, 1, 0 m/s har second badalti dikhe aur khaanon ke beech \"−1, −1, −1\" ek jaisa chamke",
+   "why": "This scene's train slows (3, 2, 1, 0 m/s, acceleration −1 m/s² in BIE's model); 0, 1, 2, 3 and +1 belong to the starting train"
+  },
+  "38": {
+   "dekhna": "dono trainein ek hi taraf chalein, peeli train laal se thodi tez, dheere-dheere aage nikalti jaaye; laal train ki khidki se nazar ki lakeer peeli train tak; peeli train par chhota hara teer aage ki or, jo khidki se dikhti velocity bataye; bade shabd \"RELATIVE VELOCITY\"",
+   "why": "A small arrow seen from the red window is true only if the yellow train is a little faster; at the same speed it would look still"
+  }
+ }
+}

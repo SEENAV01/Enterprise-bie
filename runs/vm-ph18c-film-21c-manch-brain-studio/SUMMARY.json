@@ -1,0 +1,628 @@
+{
+ "schema": "bie.studio-run/1",
+ "section": "studio",
+ "stage": "film",
+ "status": "needs_fix",
+ "maker": "claude (Claude Code on Navin's Claude plan, the bie-scene-planner skill); pictures by Codex image_gen",
+ "brain": "claude",
+ "model": "opus, effort xhigh",
+ "cost": {
+  "total_inr": 0.0
+ },
+ "error": null,
+ "steps": [
+  {
+   "step": "plan",
+   "reply": "(S5), `do-patriyan` (S12) and `kisaan-khet` (S13); the four manch shots use the manch's own pictures, and the JSON could not be run through a parser here (shell blocked; 7 keys spot-checked) — the lines noted in `fixes.json` are 6 (the train no longer jumps back or shows one speed while slowing), 8, 9 (on a straight track the velocity arrow cannot bend), 33 (the slowing train is 3, 2, 1, 0 with −1, not +1) and 38 (the yellow train must be a bit faster for the small arrow to be true), and `plan.md` also notes what the review must fix on lines 2, 10, 36–38 and on the manch lines 17–18 and 28–30.",
+   "turns": 54,
+   "usage": {
+    "input_tokens": 5911241,
+    "output_tokens": 82359
+   },
+   "turn_log": {
+    "calls": 39,
+    "tools": {
+     "Read": 24,
+     "Grep": 17,
+     "Bash": 5,
+     "Write": 5,
+     "Glob": 2
+    },
+    "reads": {
+     "bie/brain/chhaya_film.py": 8,
+     "tools/vm_claude_film.py": 5,
+     "bie/brain/manch.py": 3,
+     ".claude/skills/bie-scene-planner/SKILL.md": 1,
+     ".claude/skills/bie-scene-planner/references/film-verdicts.md": 1,
+     ".claude/skills/bie-scene-planner/references/yaadein.md": 1,
+     ".claude/skills/bie-scene-planner/references/tools.md": 1,
+     ".claude/skills/bie-scene-planner/references/golden-prompts.md": 1,
+     ".claude/skills/bie-scene-planner/references/kya-try-kiya.md": 1,
+     "docs/roadmap/NIYAM.md": 1,
+     "bie/brain/studio_player.html": 1
+    },
+    "writes": {
+     "Write work/plan.md": 1,
+     "Write work/fixes.json": 1,
+     "Write work/pictures.json": 1,
+     "Write work/english.json": 1,
+     "Write work/voices.json": 1
+    },
+    "checks": 0,
+    "searches": {
+     "PH-[0-9] @ docs/roadmap/NIYAM.md": 1,
+     "manch @ tools/vm_claude_film.py": 1,
+     "def plan_task|def pictures|def colour_key|PLAN_CODE|grid @ tools/vm_claude_film.py": 1,
+     "^def pictures @ bie/brain/manch.py": 1,
+     "Manch: |manch @ bie/brain/chhaya_film.py": 1,
+     "^def (needs|_roads|roads|_raasta|close_ups) @ bie/brain/chhaya_film.py": 1,
+     "\\[\"people\"\\]\\s*=|\"people\": True|people = True|wants\\[.*peopl @ bie/brain/chhaya_film.py": 1,
+     "people @ bie/brain/chhaya_film.py": 1,
+     "def (travel|_mover|mover|road_thing|who_goes|goer|traveller) @ bie/brain/chhaya_film.py": 1,
+     "raasta @ bie/brain/chhaya_film.py": 1,
+     "apply_fixes|fixes.json @ tools/vm_claude_film.py": 1,
+     "dekhna|def apply|def on_stage|def plan\\b @ bie/brain/manch.py": 1,
+     "need\\(\"levels\"\\) @ bie/brain/chhaya_film.py": 1,
+     "keph|physics|Physics @ bie/brain/rang_kunji.py": 1,
+     "'go'|\"go\" @ bie/brain/studio_player.html": 1,
+     "^\\d+\\. (Par 3 second mein woh 4\\.5 metre gayi: 0, 1, 2 aur 3 @ work/lines.md": 1,
+     "^ \" @ /var/lib/bie/runs/ph18c-film-21c-manch/work": 1
+    },
+    "read_in_pieces": {
+     "bie/brain/chhaya_film.py": 8,
+     "tools/vm_claude_film.py": 5,
+     "bie/brain/manch.py": 3,
+     "docs/roadmap/NIYAM.md": 1,
+     "bie/brain/studio_player.html": 1
+    },
+    "context": {
+     "first": 34363,
+     "last": 240229,
+     "max": 240229,
+     "per_call": [
+      34363,
+      47699,
+      56490,
+      72066,
+      77845,
+      93086,
+      107145,
+      107644,
+      108529,
+      113053,
+      114036,
+      119990,
+      122710,
+      128966,
+      131023,
+      131690,
+      132333,
+      140533,
+      141829,
+      143815,
+      150457,
+      159600,
+      162991,
+      167647,
+      175070,
+      175792,
+      181696,
+      192339,
+      196227,
+      196667,
+      197751,
+      213759,
+      215797,
+      225549,
+      226451,
+      230568,
+      238542,
+      239264,
+      240229
+     ]
+    }
+   },
+   "notional_usd": 4.503198999999999,
+   "split": {
+    "input_tokens": 78,
+    "cache_read_input_tokens": 5696615,
+    "cache_creation_input_tokens": 214548,
+    "output_tokens": 82359
+   }
+  },
+  {
+   "step": "place",
+   "reply": "I mapped all 6 worlds in `maps.json` with no redraw needed (cut parts: the train in three worlds, both trains in Do patriyan, and the ball; the station clock is left uncut on purpose, because line 1's move would drag it along with the train); `flips.json` is empty because no picture is a grid, and `plan.md` now notes what the review must add (the ball's up-and-down, the farmer and uncle lines on line 37) and that the JSON files could not be parsed here because the shell is blocked.",
+   "turns": 27,
+   "usage": {
+    "input_tokens": 4301440,
+    "output_tokens": 26189
+   },
+   "turn_log": {
+    "calls": 16,
+    "tools": {
+     "Read": 14,
+     "Grep": 8,
+     "Write": 2,
+     "Glob": 1,
+     "Edit": 1
+    },
+    "reads": {
+     "bie/brain/studio_player.html": 2,
+     "work/pictures-report.json": 1,
+     "work/pictures/ruled/patri-safar.jpg": 1,
+     "work/pictures/patri-safar.png": 1,
+     "work/pictures/ruled/teen-dabbe.jpg": 1,
+     "work/pictures/ruled/do-station.jpg": 1,
+     "work/pictures/ruled/gend.jpg": 1,
+     "work/pictures/ruled/do-patriyan.jpg": 1,
+     "work/pictures/ruled/kisaan-khet.jpg": 1,
+     "bie/brain/chhaya_film.py": 1,
+     "work/pictures/ruled/plate-rail2.jpg": 1,
+     "work/pictures/engine-red.png": 1,
+     "work/pictures/coach-red.png": 1
+    },
+    "writes": {
+     "Write work/maps.json": 1,
+     "Write work/flips.json": 1,
+     "Edit work/plan.md": 1
+    },
+    "checks": 0,
+    "searches": {
+     "a\\.do==='spin'|do==='stop' @ bie/brain/studio_player.html": 1,
+     "p-spin|p-wheel\\b|transform-origin @ bie/brain/studio_player.html": 1,
+     "c:\\[|\\.c=\\[|box: @ bie/brain/studio_player.html": 1,
+     "\"paths\"|paths @ bie/brain/chhaya_film.py": 1,
+     "^def (norm|points_of|find|part_of)\\b @ bie/brain/chhaya_film.py": 1,
+     "\\btik\\b|tik kar|ghadi @ bie/brain/chhaya_film.py": 1,
+     "MOVES_ITSELF =|SPINS|ghoom @ bie/brain/chhaya_film.py": 1,
+     "== \"photo\"|\"photo\"\\) @ bie/brain/chhaya_film.py": 1
+    },
+    "read_in_pieces": {
+     "bie/brain/studio_player.html": 2,
+     "bie/brain/chhaya_film.py": 1
+    },
+    "context": {
+     "first": 242743,
+     "last": 300826,
+     "max": 300826,
+     "per_call": [
+      242743,
+      246898,
+      251217,
+      253295,
+      254698,
+      256503,
+      257522,
+      260546,
+      262169,
+      264065,
+      277102,
+      284748,
+      292344,
+      296800,
+      299964,
+      300826
+     ]
+    }
+   },
+   "notional_usd": 6.360045199999997,
+   "split": {
+    "input_tokens": 32,
+    "cache_read_input_tokens": 4240811,
+    "cache_creation_input_tokens": 60597,
+    "output_tokens": 26189
+   }
+  },
+  {
+   "step": "review",
+   "reply": "I fixed film.json, placed.json and maps.json for all 38 lines (flips.json stays empty), and wrote review.md and YAADEIN_NEW.md. film_check now leaves one finding, line 18's \"ghoomti\": I left it on purpose, because a spin effect would show something false and the manch cannot draw a curve. The fixes for the two causes (trains floating ~2 % above their rails; the yellow train left as a copy) and for the clock that ran past \"3 s · 4.5 m\" up to 15 m/s are not yet seen on screen until BIE builds the film again.",
+   "turns": 184,
+   "usage": {
+    "input_tokens": 46458435,
+    "output_tokens": 122174
+   },
+   "turn_log": {
+    "calls": 94,
+    "tools": {
+     "Read": 75,
+     "Edit": 69,
+     "Grep": 25,
+     "Bash": 10,
+     "Glob": 2,
+     "Write": 2
+    },
+    "reads": {
+     "work/film.json": 12,
+     "bie/brain/studio_player.html": 4,
+     "bie/brain/studio_film.py": 3,
+     "work/placed.json": 2,
+     "tools/vm_studio.py": 2,
+     "work/form-report.json": 1,
+     "work/watch.json": 1,
+     "work/maps.json": 1,
+     "work/frames/01-0000.1.jpg": 1,
+     "work/frames/01-0003.0.jpg": 1,
+     "work/built/parts/result.json": 1,
+     "work/built/parts/S1-plate.png": 1,
+     "work/built/parts/S12-plate.png": 1,
+     "work/built/parts/S1-rail.png": 1,
+     "work/frames/36-0247.5.jpg": 1,
+     "work/frames/36-0251.0.jpg": 1,
+     "work/frames/38-0270.0.jpg": 1,
+     "bie/brain/picture_parts.py": 1,
+     "work/frames/02-0006.0.jpg": 1,
+     "work/frames/02-0008.0.jpg": 1,
+     "work/frames/02-0012.0.jpg": 1,
+     "work/frames/03-0016.0.jpg": 1,
+     "work/frames/04-0025.0.jpg": 1,
+     "work/frames/05-0033.5.jpg": 1,
+     "work/frames/06-0037.5.jpg": 1
+    },
+    "writes": {
+     "Edit work/film.json": 64,
+     "Edit work/maps.json": 4,
+     "Edit work/placed.json": 1,
+     "Write work/review.md": 1,
+     "Write work/YAADEIN_NEW.md": 1
+    },
+    "checks": 5,
+    "searches": {
+     "\"problems\"|\"dream_problems\"|\"missing\"|\"cuts\"|\"parts\" @ work/build-report.json": 1,
+     "with_part|def kept_cut|def apply_plates|moving_parts|plated @ tools/film_build.py": 1,
+     "with_part|def apply_plates|def plate_for|moves_parts|def mov @ tools/vm_studio.py": 1,
+     "def cut_parts|still_parts|def movers_of|plate_ids|keep_still @ tools/vm_studio.py": 1,
+     "plate @ bie/brain/picture_parts.py": 1,
+     "def part_requests|def acted_parts|MOVING_ACTS|\"moves\": @ bie/brain/studio_film.py": 1,
+     "a\\.with\\b|\\.with\\)|with: @ bie/brain/studio_player.html": 1,
+     "^UNCOVERS|UNCOVERS = @ bie/brain/studio_film.py": 1,
+     "manch @ bie/brain/studio_player.html": 1,
+     "manch @ bie/brain/studio_film.py": 1,
+     "do==='split'|'split'|do==='join'|do==='fly' @ bie/brain/studio_player.html": 1,
+     "anchors @ bie/brain/studio_player.html": 1,
+     "anchors|def stage_clock|def clock_of|def _clock @ bie/brain/manch.py": 1,
+     "\\.look|c\\.w\\b|look===' @ bie/brain/studio_player.html": 1,
+     "local|dheemi|gaadi @ bie/brain/saancha/gati_namune/keph102_2_1.json": 1,
+     "film_check|allowedTools|Bash\\( @ tools/vm_claude_film.py": 1,
+     "\"python\" @ work/spec.json": 1,
+     "ExecStart|/usr/bin/python3|bie-venv|venv/bin/python @ tools": 1,
+     "ExecStart|python3 -B|/usr/bin/python @ scripts": 1,
+     "ExecStart= @ /var/lib/bie/repo": 1,
+     "\"icon\"|kind == \"icon\"|'icon' @ bie/brain/studio_film.py": 1,
+     "\"sketch\": _arr @ bie/brain/studio_film.py": 1,
+     "big words are on @ bie/brain/studio_film.py": 1,
+     "worded @ bie/brain/studio_film.py": 1,
+     "\"by\": \"planner\"|dono patriyan par baayein → daayein|khula ma @ work/maps.json": 1
+    },
+    "read_in_pieces": {
+     "work/film.json": 12,
+     "bie/brain/studio_player.html": 4,
+     "bie/brain/studio_film.py": 3,
+     "tools/vm_studio.py": 2,
+     "bie/brain/picture_parts.py": 1,
+     "bie/brain/saancha/gati_namune/keph102_2_1.json": 1,
+     "work/placed.json": 1
+    },
+    "context": {
+     "first": 302475,
+     "last": 599378,
+     "max": 599378,
+     "per_call": [
+      302475,
+      352761,
+      353835,
+      354510,
+      359293,
+      368137,
+      374511,
+      382252,
+      391681,
+      400621,
+      404603,
+      405451,
+      405837,
+      407031,
+      411888,
+      418267,
+      419515,
+      420834,
+      423373,
+      423677,
+      426158,
+      426758,
+      428625,
+      432242,
+      433582,
+      434606,
+      435543,
+      439091,
+      441680,
+      447468,
+      451177,
+      457437,
+      461814,
+      462979,
+      470170,
+      471725,
+      472606,
+      473521,
+      475469,
+      479456,
+      482638,
+      485603,
+      489548,
+      493505,
+      499236,
+      500678,
+      503371,
+      504304,
+      523947,
+      524728,
+      525545,
+      530237,
+      530891,
+      531073,
+      531292,
+      532010,
+      535743,
+      537175,
+      538340,
+      539761,
+      540844,
+      542747,
+      544312,
+      546898,
+      547825,
+      549172,
+      549613,
+      550548,
+      552381,
+      553480,
+      554473,
+      555509,
+      556909,
+      561882,
+      565139,
+      567129,
+      569628,
+      571100,
+      572387,
+      573447,
+      575419,
+      576565,
+      577216,
+      578961,
+      580231,
+      582025,
+      582644,
+      584989,
+      586351,
+      589174,
+      591781,
+      592654,
+      593340,
+      599378
+     ]
+    }
+   },
+   "notional_usd": 20.4246322,
+   "split": {
+    "input_tokens": 188,
+    "cache_read_input_tokens": 46159695,
+    "cache_creation_input_tokens": 298552,
+    "output_tokens": 122174
+   }
+  }
+ ],
+ "chhaya": {
+  "from": "https://raw.githubusercontent.com/SEENAV01/Enterprise-bie/blindtest-results/runs/vm-ph7-chhaya-21-brain-studio",
+  "lines": 38,
+  "worlds": 10,
+  "things": 21
+ },
+ "manch": {
+  "scenes": [
+   {
+    "naam": "Station se nikal kar tez hoti, agle station ke paas dheemi hoti train",
+    "lines": 3
+   },
+   {
+    "naam": "Seedhi patri par daudti train: rectilinear motion",
+    "lines": 8
+   },
+   {
+    "naam": "Station se chali gaadi: velocity 0, 1, 2, 3",
+    "lines": 8
+   },
+   {
+    "naam": "Dheemi hoti train: velocity 3, 2, 1, 0",
+    "lines": 3
+   }
+  ],
+  "waiting": []
+ },
+ "form": {
+  "by": "code",
+  "shots": 14,
+  "worlds": 6,
+  "gaps": 3,
+  "missing_voices": 0,
+  "checks": 7,
+  "unshown": [
+   "line 6: screen words '100 km per ghanta': no table says how to show them",
+   "line 7: screen words '100 km per ghanta': no table says how to show them",
+   "line 37: naapna, but the map gives no two levels to measure between"
+  ]
+ },
+ "tools": {
+  "python": "/var/lib/bie/voice-venv/bin/python",
+  "parts_extras": {
+   "installed": false
+  },
+  "three": "/var/lib/bie/film-tools/node_modules/three",
+  "mathjax": "/var/lib/bie/film-tools",
+  "opencv": "4.10.0",
+  "torch": "2.6.0+cpu",
+  "browser": "ok"
+ },
+ "held": [],
+ "times": {
+  "claude: plan": 13.71,
+  "codex: pictures": 13.75,
+  "pairs measured": 0.0,
+  "claude: place": 5.03,
+  "waited for the machine": 8.08,
+  "eyes": 0.36,
+  "code: form": 0.0,
+  "build 1": 2.22,
+  "look 1": 1.38,
+  "frames": 0.0,
+  "claude: review": 22.68,
+  "build 2": 1.25,
+  "look 2": 1.43,
+  "render mp4": 17.22,
+  "mp4": 0.54
+ },
+ "notional_usd": 31.2878,
+ "colour_key": {
+  "book": "",
+  "fixed": [],
+  "kosh": []
+ },
+ "pictures": {
+  "wanted": 9,
+  "made": 9,
+  "failed": []
+ },
+ "almaari": {
+  "from_almaari": 0,
+  "new_cards": 6,
+  "filled": [],
+  "missing": [],
+  "faces_by_eyes": true,
+  "sam": true
+ },
+ "sawaal": {
+  "asked": 32,
+  "passed": 12,
+  "failed": [
+   "L6: '100 km per ghanta' is on the screen — '100 km per ghanta' not shown",
+   "L7: '100 km per ghanta' is on the screen — '100 km per ghanta' not shown",
+   "L13: 'velocity badli' is on the screen — 'velocity badli' not shown",
+   "L13: 'acceleration' is on the screen — 'acceleration' not shown",
+   "L15: 'sirf seedhi line' is on the screen — 'sirf seedhi line' not shown",
+   "L16: 'RECTILINEAR' is on the screen — 'RECTILINEAR' not shown",
+   "L16: 'RECTI' is on the screen — 'RECTI' not shown",
+   "L16: 'LINEAR' is on the screen — 'LINEAR' not shown",
+   "L18: 'rectilinear nahi' is on the screen — 'rectilinear nahi' not shown",
+   "L19: 'Seedhi line hi kyon?' is on the screen — 'Seedhi line hi kyon?' not shown",
+   "L20: '+30 m' is on the screen — '+30 m' not shown",
+   "L21: 'aur +1, +2, +3; baayein' is on the screen — 'aur +1, +2, +3; baayein' not shown",
+   "L22: 'rectilinear' is on the screen — 'rectilinear' not shown",
+   "L25: '3 m?' is on the screen — '3 m?' not shown",
+   "L26: '3 m' is on the screen — '3 m' not shown",
+   "L28: 'position (m)' is on the screen — 'position (m)' not shown",
+   "L28: 'velocity (m/s)' is on the screen — 'velocity (m/s)' not shown",
+   "L28: 'acceleration (m/s²)' is on the screen — 'acceleration (m/s²)' not shown",
+   "L29: 'aaye: 1, 1, 1; bade shabd' is on the screen — 'aaye: 1, 1, 1; bade shabd' not shown",
+   "L30: 'UNIFORM = ek jaisa' is on the screen — 'UNIFORM = ek jaisa' not shown"
+  ],
+  "unchecked": 58
+ },
+ "first_build": {
+  "problems": [
+   "S3 sentence 2: the line says a part 'judti' but nothing moves; show it on the part (acts)",
+   "S8 sentence 4: the line says something turns ('ghoomti'); show it turning: the turning part of the picture turns (acts: turn or spin), or a spin effect on a diagram"
+  ],
+  "dream_problems": [],
+  "missing": [],
+  "cuts": [],
+  "minutes": 4.1
+ },
+ "frames": 549,
+ "session_steps": 3,
+ "mp4_how": "render",
+ "mp4_parts": null,
+ "problems": [
+  "S8 sentence 4: the line says something turns ('ghoomti'); show it turning: the turning part of the picture turns (acts: turn or spin), or a spin effect on a diagram",
+  "line 1 (S1): the screen stays still for 3.5 s",
+  "line 1 (S1): the form moves something here, yet the screen moved on only 0 % of its frames and stood still 3.5 s",
+  "line 2 (S1): the screen stays still for 4.5 s",
+  "line 3 (S1): the screen stays still for 5.0 s",
+  "line 4 (S1): the screen stays still for 9.0 s",
+  "line 4 (S1): the stroke gap3a runs through the word '0 s'",
+  "line 4 (S1): the stroke gap3a runs through the word '1 s'",
+  "line 4 (S1): the stroke gap3b runs through the word '5 s'",
+  "line 7 (S3): the screen stays still for 5.5 s",
+  "line 8 (S3): the screen stays still for 7.0 s",
+  "line 8 (S3): the form moves something here, yet the screen moved on only 0 % of its frames and stood still 7.0 s",
+  "line 9 (S4): the screen stays still for 10.5 s",
+  "line 10 (S5): the screen stays still for 6.5 s",
+  "line 15 (S8): the screen stays still for 5.5 s",
+  "line 16 (S8): words cover each other: RECTI = seedha / RECTILINEAR",
+  "line 17 (S8): words cover each other: RECTI = seedha / RECTILINEAR",
+  "line 18 (S8): the screen stays still for 4.0 s",
+  "line 21 (S8): the screen stays still for 5.0 s",
+  "line 23 (S9): the screen stays still for 6.0 s",
+  "line 24 (S9): the screen stays still for 7.0 s",
+  "line 25 (S9): the screen stays still for 4.0 s",
+  "line 26 (S9): the screen stays still for 8.5 s",
+  "line 27 (S9): the screen stays still for 3.5 s",
+  "line 28 (S9): the screen stays still for 11.0 s",
+  "line 29 (S9): the screen stays still for 6.5 s",
+  "line 31 (S10): the screen stays still for 4.0 s",
+  "line 32 (S10): the screen stays still for 5.5 s",
+  "line 33 (S10): the screen stays still for 6.0 s",
+  "line 36 (S12): the screen stays still for 5.0 s",
+  "line 37 (S13): the screen stays still for 8.0 s",
+  "line 37 (S13): the stroke naap37a runs through the word 'kisaan ke nishaan se: chalta'",
+  "line 38 (S14): the screen stays still for 7.0 s",
+  "line 16 (S8): words that stand out too little from their ground (under 3:1): 'LINEAR = line wala' 2.85:1",
+  "line 17 (S8): words that stand out too little from their ground (under 3:1): 'LINEAR = line wala' 2.43:1",
+  "line 28 (S9): words that stand out too little from their ground (under 3:1): 'acceleration (m/s²)' 2.09:1",
+  "line 29 (S9): words that stand out too little from their ground (under 3:1): 'acceleration (m/s²)' 2.16:1"
+ ],
+ "film": "h2-1c",
+ "played": true,
+ "for_navin": {
+  "ready": false,
+  "unshown": 3,
+  "problems": 37
+ },
+ "made": {
+  "schema": "bie.claude-film-made/1",
+  "done": [
+   "plan",
+   "pictures",
+   "place",
+   "review"
+  ],
+  "pictures": [
+   "coach-red",
+   "do-patriyan",
+   "do-station",
+   "engine-red",
+   "gend",
+   "kisaan-khet",
+   "patri-safar",
+   "plate-rail2",
+   "teen-dabbe"
+  ],
+  "ids": {
+   "coach-red": "18bcd187a89b0545de2ae752822ddc4e2c434d66",
+   "do-patriyan": "9cefc35f23845605d01173d4febcda423a414e72",
+   "do-station": "05234004954ceee64ac406378e138ffafed64d1e",
+   "engine-red": "89cac0beac0e290c2be47c977e07107faf6879fb",
+   "gend": "14b982072af1dd0301624f936a9d906b876ec499",
+   "kisaan-khet": "f6d0ed40fda742135936c61d24075a7b30aba30d",
+   "patri-safar": "c94721a5271e57b1496e06f057da8956d6114c4b",
+   "plate-rail2": "377d27a28a608697b2b5f96cc7d51790c73a1aaa",
+   "teen-dabbe": "e0996b42745f1ee156205aef77e6ff5f628ef07a"
+  }
+ },
+ "usage": {
+  "input_tokens": 56671116,
+  "output_tokens": 230722
+ },
+ "minutes": 87.9
+}

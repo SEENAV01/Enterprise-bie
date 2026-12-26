@@ -1,0 +1,418 @@
+{
+ "schema": "bie.picture-card/1",
+ "id": "05234004954ceee64ac406378e138ffafed64d1e",
+ "picture": "do-station",
+ "world": "Do station ke beech",
+ "size": [
+  1672,
+  941
+ ],
+ "prompt": "16:9 wide real photograph, natural colours, documentary quality, everything sharp, soft morning daylight from the left. One straight railway track in North India seen exactly from the side, from a slightly raised viewpoint across a field, running perfectly straight and level from the left edge to the right edge, its rails at y 66 on a pale grey ballast bed. At the left (x 8 to 26) a small country railway station, a low platform on the FAR side of the track with a plain shelter roof on thin posts behind its edge. At the right (x 74 to 92) a second small station of the same kind, its platform on the far side; on that platform, standing well back from its edge, three generic Indian passengers (a man in a shirt and trousers, a woman in a salwar kameez and a boy; ordinary people, not any real or famous person) at x 78, x 83 and x 88, seen from the front, full figure, their faces clearly visible at y 48, looking towards the left. Between the two stations a long open stretch of straight track through flat green farmland, a few trees and electric poles standing only well behind the track. On the track, drawn whole and clearly apart from everything: a short Indian passenger train facing right, a red electric locomotive with a cream band at its right end and four red coaches with a cream band and a row of windows, from x 14 to x 42, its body from y 55 to y 66 (its middle at x 28, y 60), just leaving the left station. Nothing at all stands in front of the train or between the camera and the track: no pole, no tree, no person, no fence, no near platform; everything stands behind the track. Open clear pale blue sky above the train and the long track (x 12 to 72, y 12 to 48). The bottom 15 % of the picture is plain green grass. No text, no letters, no numbers, no logos, no signs, no name boards anywhere, no captions, no watermark.",
+ "naksha": {
+  "people": [
+   {
+    "face": [
+     85,
+     52.6
+    ],
+    "mouth": [
+     85,
+     53.5
+    ],
+    "voice": "man",
+    "seen": "ai-place"
+   },
+   {
+    "face": [
+     92.6,
+     55
+    ],
+    "mouth": [
+     92.6,
+     55.7
+    ],
+    "voice": "man2",
+    "seen": "ai-place"
+   }
+  ],
+  "clear": {
+   "big": [
+    {
+     "at": [
+      21.9,
+      27.8
+     ],
+     "box": [
+      4.7,
+      22.2,
+      39.1,
+      33.3
+     ],
+     "busy": 0.021
+    },
+    {
+     "at": [
+      59.4,
+      30.6
+     ],
+     "box": [
+      42.2,
+      25.0,
+      76.6,
+      36.1
+     ],
+     "busy": 0.023
+    },
+    {
+     "at": [
+      79.7,
+      16.7
+     ],
+     "box": [
+      62.5,
+      11.1,
+      96.9,
+      22.2
+     ],
+     "busy": 0.025
+    },
+    {
+     "at": [
+      45.3,
+      13.9
+     ],
+     "box": [
+      28.1,
+      8.3,
+      62.5,
+      19.4
+     ],
+     "busy": 0.027
+    }
+   ],
+   "label": [
+    {
+     "at": [
+      23.4,
+      29.2
+     ],
+     "box": [
+      15.6,
+      25.0,
+      31.2,
+      33.3
+     ],
+     "busy": 0.019
+    },
+    {
+     "at": [
+      53.1,
+      31.9
+     ],
+     "box": [
+      45.3,
+      27.8,
+      60.9,
+      36.1
+     ],
+     "busy": 0.021
+    },
+    {
+     "at": [
+      25.0,
+      37.5
+     ],
+     "box": [
+      17.2,
+      33.3,
+      32.8,
+      41.7
+     ],
+     "busy": 0.021
+    },
+    {
+     "at": [
+      70.3,
+      31.9
+     ],
+     "box": [
+      62.5,
+      27.8,
+      78.1,
+      36.1
+     ],
+     "busy": 0.022
+    }
+   ],
+   "mark": [
+    {
+     "at": [
+      25.8,
+      29.2
+     ],
+     "box": [
+      21.9,
+      25.0,
+      29.7,
+      33.3
+     ],
+     "busy": 0.017
+    },
+    {
+     "at": [
+      91.4,
+      29.2
+     ],
+     "box": [
+      87.5,
+      25.0,
+      95.3,
+      33.3
+     ],
+     "busy": 0.017
+    },
+    {
+     "at": [
+      16.4,
+      29.2
+     ],
+     "box": [
+      12.5,
+      25.0,
+      20.3,
+      33.3
+     ],
+     "busy": 0.019
+    },
+    {
+     "at": [
+      27.3,
+      37.5
+     ],
+     "box": [
+      23.4,
+      33.3,
+      31.2,
+      41.7
+     ],
+     "busy": 0.02
+    }
+   ]
+  },
+  "at": {
+   "Train": [
+    29.8,
+    58.5
+   ],
+   "Velocity ka teer": [
+    30,
+    46
+   ]
+  },
+  "parts": [
+   {
+    "id": "rail",
+    "name": "Train",
+    "seen": "side",
+    "looks": "red passenger train: a red electric locomotive with a cream band and four red coaches, facing right",
+    "box": [
+     9.6,
+     51.6,
+     50,
+     64.4
+    ],
+    "inside": [
+     [
+      13,
+      59
+     ],
+     [
+      20,
+      59
+     ],
+     [
+      27,
+      59
+     ],
+     [
+      34,
+      59
+     ],
+     [
+      41,
+      59
+     ],
+     [
+      46,
+      59.5
+     ]
+    ],
+    "outside": [
+     [
+      25,
+      53.5
+     ],
+     [
+      52,
+      60
+     ],
+     [
+      30,
+      66.5
+     ],
+     [
+      7,
+      58
+     ]
+    ]
+   }
+  ],
+  "type": "photo",
+  "areas": {
+   "Velocity ka teer": {
+    "poly": [
+     [
+      0.0,
+      3.1
+     ],
+     [
+      0.0,
+      44.4
+     ],
+     [
+      7.5,
+      36.9
+     ],
+     [
+      21.6,
+      50.3
+     ],
+     [
+      24.5,
+      46.4
+     ],
+     [
+      29.5,
+      50.3
+     ],
+     [
+      28.6,
+      54.2
+     ],
+     [
+      42.7,
+      53.9
+     ],
+     [
+      41.9,
+      50.0
+     ],
+     [
+      44.8,
+      46.4
+     ],
+     [
+      47.2,
+      48.9
+     ],
+     [
+      46.7,
+      53.3
+     ],
+     [
+      50.0,
+      54.2
+     ],
+     [
+      51.6,
+      51.7
+     ],
+     [
+      56.6,
+      53.9
+     ],
+     [
+      58.9,
+      50.6
+     ],
+     [
+      61.7,
+      54.4
+     ],
+     [
+      71.6,
+      54.4
+     ],
+     [
+      75.5,
+      50.8
+     ],
+     [
+      77.2,
+      51.9
+     ],
+     [
+      76.4,
+      54.4
+     ],
+     [
+      79.4,
+      54.4
+     ],
+     [
+      77.7,
+      50.6
+     ],
+     [
+      79.2,
+      46.4
+     ],
+     [
+      88.1,
+      46.7
+     ],
+     [
+      95.5,
+      41.1
+     ],
+     [
+      99.8,
+      49.7
+     ],
+     [
+      99.4,
+      10.3
+     ],
+     [
+      83.1,
+      11.7
+     ],
+     [
+      81.2,
+      9.2
+     ]
+    ],
+    "box": [
+     0.0,
+     3.1,
+     99.8,
+     54.4
+    ],
+    "share": 41.0,
+    "by": "grow"
+   }
+  },
+  "areas_v": 5
+ },
+ "source": {
+  "faces": "aankh",
+  "clear": "aankh",
+  "at": "ai-place",
+  "parts": "ai-place",
+  "type": "ai-place",
+  "areas": "aankh"
+ },
+ "used_in": [],
+ "verdicts": [],
+ "file": "pictures/do-station.jpg"
+}

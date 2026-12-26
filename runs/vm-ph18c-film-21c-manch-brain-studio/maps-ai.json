@@ -1,0 +1,677 @@
+{
+ "schema": "bie.world-map/1",
+ "worlds": {
+  "Patri ka safar": {
+   "picture": "patri-safar",
+   "type": "photo",
+   "at": {
+    "Ghadi": [
+     89.5,
+     30.5
+    ],
+    "khula maidaan": [
+     28,
+     59
+    ],
+    "Nishaan": [
+     3.5,
+     58.5
+    ],
+    "Patri": [
+     50,
+     69.8
+    ],
+    "patri ka nishaan": [
+     2.8,
+     67
+    ],
+    "shehar ke paas": [
+     66,
+     57
+    ],
+    "station": [
+     86,
+     61
+    ],
+    "Train": [
+     27.3,
+     65.5
+    ],
+    "Velocity ka teer": [
+     27,
+     52
+    ]
+   },
+   "paths": {
+    "patri ka nishaan → khula maidaan": [
+     [
+      27.3,
+      63.7
+     ],
+     [
+      40,
+      63.7
+     ]
+    ],
+    "khula maidaan → shehar ke paas → station": [
+     [
+      40,
+      63.7
+     ],
+     [
+      58,
+      63.7
+     ],
+     [
+      77.5,
+      63.7
+     ]
+    ],
+    "khula maidaan → shehar ke paas": [
+     [
+      40,
+      63.7
+     ],
+     [
+      58,
+      63.7
+     ]
+    ]
+   },
+   "clear": [
+    [
+     30,
+     20
+    ],
+    [
+     58,
+     26
+    ],
+    [
+     68,
+     42
+    ]
+   ],
+   "parts": [
+    {
+     "id": "rail",
+     "name": "Train",
+     "seen": "side",
+     "looks": "red passenger train: a red electric locomotive with a cream band and four red coaches, facing right",
+     "box": [
+      6.4,
+      57.2,
+      48.2,
+      70.2
+     ],
+     "inside": [
+      [
+       10,
+       65
+      ],
+      [
+       17,
+       65
+      ],
+      [
+       24,
+       65
+      ],
+      [
+       31,
+       65
+      ],
+      [
+       38,
+       65
+      ],
+      [
+       44,
+       66
+      ]
+     ],
+     "outside": [
+      [
+       3.5,
+       58.5
+      ],
+      [
+       27,
+       59
+      ],
+      [
+       27,
+       72.5
+      ],
+      [
+       52,
+       65
+      ],
+      [
+       4.5,
+       66
+      ]
+     ]
+    }
+   ]
+  },
+  "Teen dabbe": {
+   "picture": "teen-dabbe",
+   "type": "cutaway",
+   "at": {
+    "acceleration": [
+     81.5,
+     12
+    ],
+    "Acceleration ka dabba": [
+     81.5,
+     44
+    ],
+    "dono": [
+     [
+      50,
+      44
+     ],
+     [
+      81.5,
+      44
+     ]
+    ],
+    "Equations ka dabba": [
+     83.5,
+     79
+    ],
+    "Position ka dabba": [
+     18,
+     44
+    ],
+    "simple equations": [
+     83.5,
+     72.5
+    ],
+    "train ka chhote nishaan": [
+     30,
+     80
+    ],
+    "Velocity ka dabba": [
+     50,
+     44
+    ]
+   },
+   "clear": [
+    [
+     50,
+     10
+    ],
+    [
+     20,
+     11
+    ],
+    [
+     58,
+     73
+    ]
+   ]
+  },
+  "Do station ke beech": {
+   "picture": "do-station",
+   "type": "photo",
+   "at": {
+    "Train": [
+     29.8,
+     58.5
+    ],
+    "Velocity ka teer": [
+     30,
+     46
+    ]
+   },
+   "people": [
+    {
+     "face": [
+      85,
+      52.6
+     ],
+     "mouth": [
+      85,
+      53.5
+     ],
+     "voice": "man"
+    },
+    {
+     "face": [
+      89,
+      53
+     ],
+     "mouth": [
+      89,
+      53.8
+     ],
+     "voice": "woman"
+    },
+    {
+     "face": [
+      92.6,
+      55
+     ],
+     "mouth": [
+      92.6,
+      55.7
+     ],
+     "voice": "man2"
+    }
+   ],
+   "clear": [
+    [
+     30,
+     25
+    ],
+    [
+     58,
+     30
+    ],
+    [
+     56,
+     44
+    ]
+   ],
+   "parts": [
+    {
+     "id": "rail",
+     "name": "Train",
+     "seen": "side",
+     "looks": "red passenger train: a red electric locomotive with a cream band and four red coaches, facing right",
+     "box": [
+      9.6,
+      51.6,
+      50,
+      64.4
+     ],
+     "inside": [
+      [
+       13,
+       59
+      ],
+      [
+       20,
+       59
+      ],
+      [
+       27,
+       59
+      ],
+      [
+       34,
+       59
+      ],
+      [
+       41,
+       59
+      ],
+      [
+       46,
+       59.5
+      ]
+     ],
+     "outside": [
+      [
+       25,
+       53.5
+      ],
+      [
+       52,
+       60
+      ],
+      [
+       30,
+       66.5
+      ],
+      [
+       7,
+       58
+      ]
+     ]
+    }
+   ]
+  },
+  "Gend ka uchhaal": {
+   "picture": "gend",
+   "type": "photo",
+   "at": {
+    "chotti": [
+     47.8,
+     8
+    ],
+    "Gend": [
+     47.8,
+     43.4
+    ],
+    "haath": [
+     47.8,
+     45.8
+    ],
+    "Velocity ka teer": [
+     55,
+     28
+    ]
+   },
+   "paths": {
+    "haath → chotti → haath": [
+     [
+      47.8,
+      43.4
+     ],
+     [
+      47.8,
+      8
+     ],
+     [
+      47.8,
+      43.4
+     ]
+    ]
+   },
+   "people": [
+    {
+     "face": [
+      37.2,
+      27.5
+     ],
+     "mouth": [
+      37.9,
+      29.8
+     ],
+     "voice": "man2"
+    }
+   ],
+   "clear": [
+    [
+     72,
+     18
+    ],
+    [
+     76,
+     38
+    ],
+    [
+     18,
+     14
+    ]
+   ],
+   "parts": [
+    {
+     "id": "gend",
+     "name": "Gend",
+     "seen": "front",
+     "looks": "white tennis ball resting on the boy's open palm",
+     "box": [
+      46.4,
+      41.6,
+      49.2,
+      45.2
+     ],
+     "inside": [
+      [
+       47.8,
+       43.4
+      ],
+      [
+       47.3,
+       42.9
+      ],
+      [
+       48.3,
+       43.9
+      ]
+     ],
+     "outside": [
+      [
+       47,
+       46.2
+      ],
+      [
+       50.5,
+       45.8
+      ],
+      [
+       47.8,
+       40.4
+      ],
+      [
+       45.4,
+       43.5
+      ],
+      [
+       50.2,
+       42.6
+      ]
+     ]
+    }
+   ]
+  },
+  "Do patriyan": {
+   "picture": "do-patriyan",
+   "type": "photo",
+   "at": {
+    "daayein": [
+     92,
+     64
+    ],
+    "dono patriyan par baayein": [
+     [
+      6,
+      57.5
+     ],
+     [
+      2,
+      71
+     ]
+    ],
+    "Doosri train": [
+     42.7,
+     53.5
+    ],
+    "relative velocity": [
+     60,
+     18
+    ],
+    "Train": [
+     41.5,
+     66.5
+    ],
+    "Velocity ka teer": [
+     48,
+     44
+    ]
+   },
+   "paths": {
+    "dono patriyan par baayein → daayein": [
+     [
+      41.5,
+      64.1
+     ],
+     [
+      55,
+      64.1
+     ]
+    ]
+   },
+   "clear": [
+    [
+     28,
+     15
+    ],
+    [
+     72,
+     22
+    ],
+    [
+     88,
+     10
+    ]
+   ],
+   "parts": [
+    {
+     "id": "laal",
+     "name": "Train",
+     "seen": "side",
+     "looks": "red passenger train on the near track: a red electric locomotive with a cream band and four red coaches, facing right",
+     "box": [
+      3.8,
+      57,
+      79.2,
+      71.2
+     ],
+     "inside": [
+      [
+       8,
+       66.5
+      ],
+      [
+       18,
+       66.5
+      ],
+      [
+       32,
+       66.5
+      ],
+      [
+       46,
+       66.5
+      ],
+      [
+       60,
+       66.5
+      ],
+      [
+       70,
+       66
+      ],
+      [
+       76,
+       66.5
+      ]
+     ],
+     "outside": [
+      [
+       40,
+       60
+      ],
+      [
+       40,
+       73
+      ],
+      [
+       82,
+       66
+      ],
+      [
+       2,
+       66
+      ]
+     ]
+    },
+    {
+     "id": "peeli",
+     "name": "Doosri train",
+     "seen": "side",
+     "looks": "yellow passenger train on the far track: a yellow locomotive and four yellow coaches with a maroon band, facing right",
+     "box": [
+      11.2,
+      45.8,
+      74.2,
+      57.2
+     ],
+     "inside": [
+      [
+       15,
+       53.5
+      ],
+      [
+       25,
+       53.5
+      ],
+      [
+       37,
+       53.5
+      ],
+      [
+       49,
+       53.5
+      ],
+      [
+       61,
+       53.5
+      ],
+      [
+       68,
+       53.5
+      ],
+      [
+       72,
+       54
+      ]
+     ],
+     "outside": [
+      [
+       40,
+       48
+      ],
+      [
+       40,
+       58.6
+      ],
+      [
+       77,
+       53
+      ],
+      [
+       9,
+       53
+      ]
+     ]
+    }
+   ]
+  },
+  "Kisaan ka khet": {
+   "picture": "kisaan-khet",
+   "type": "cutaway",
+   "at": {
+    "Baccha (aap)": [
+     66.5,
+     51
+    ],
+    "Kisaan": [
+     14.5,
+     75
+    ],
+    "Nishaan": [
+     24.4,
+     70.5
+    ],
+    "Uncle": [
+     52.5,
+     50
+    ],
+    "uncle ka nishaan": [
+     60,
+     46.2
+    ]
+   },
+   "clear": [
+    [
+     25,
+     15
+    ],
+    [
+     55,
+     20
+    ],
+    [
+     80,
+     14
+    ]
+   ]
+  }
+ }
+}

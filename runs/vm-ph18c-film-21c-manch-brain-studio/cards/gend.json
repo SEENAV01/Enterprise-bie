@@ -1,0 +1,526 @@
+{
+ "schema": "bie.picture-card/1",
+ "id": "14b982072af1dd0301624f936a9d906b876ec499",
+ "picture": "gend",
+ "world": "Gend ka uchhaal",
+ "size": [
+  1672,
+  941
+ ],
+ "prompt": "16:9 real photograph, natural colours, everything sharp, soft daylight. A wide open courtyard (aangan) of an Indian house seen from the side at standing height: a plain warm ochre wall along the back up to y 40, a deep clear blue sky above it. A generic Indian boy of about 12 (not any real or famous person), in a yellow t-shirt and dark shorts, stands left of the middle (his body from x 28 to x 44, his head from y 24 to y 36, his feet at y 84), seen from the side and a little from the front, his face clearly visible at x 36, y 30, mouth closed, looking up. His right forearm is held out to his right, elbow bent, the hand open and flat with its palm facing up at x 56, y 58, and on top of the flat palm rests one bright white tennis ball, the whole ball visible above the fingers (ball at x 56, y 55), the fingers flat, not curled round it. Straight above the ball, from the ball up to the top of the picture (x 48 to 64, y 4 to 52), there is only clear empty air and sky: nothing hangs or stands there, no branch, no wire, no roof edge, no bird (the top of the ball's climb at x 56, y 10). Clear empty air also to the right of the ball's path (x 62 to 90, y 12 to 70). The bottom 15 % is the plain stone floor of the courtyard. No other people. No text, no letters, no numbers, no logos anywhere, no captions, no watermark.",
+ "naksha": {
+  "people": [
+   {
+    "face": [
+     37.3,
+     27.5
+    ],
+    "box": [
+     35.7,
+     23.6,
+     39.0,
+     31.3
+    ],
+    "mouth": [
+     38.2,
+     28.9
+    ],
+    "voice": "man2",
+    "score": 0.9,
+    "seen": "aankh"
+   }
+  ],
+  "clear": {
+   "big": [
+    {
+     "at": [
+      79.7,
+      16.7
+     ],
+     "box": [
+      62.5,
+      11.1,
+      96.9,
+      22.2
+     ],
+     "busy": 0.042
+    },
+    {
+     "at": [
+      43.8,
+      11.1
+     ],
+     "box": [
+      26.6,
+      5.6,
+      60.9,
+      16.7
+     ],
+     "busy": 0.042
+    },
+    {
+     "at": [
+      79.7,
+      38.9
+     ],
+     "box": [
+      62.5,
+      33.3,
+      96.9,
+      44.4
+     ],
+     "busy": 0.042
+    },
+    {
+     "at": [
+      68.8,
+      66.7
+     ],
+     "box": [
+      51.6,
+      61.1,
+      85.9,
+      72.2
+     ],
+     "busy": 0.125
+    }
+   ],
+   "label": [
+    {
+     "at": [
+      56.2,
+      9.7
+     ],
+     "box": [
+      48.4,
+      5.6,
+      64.1,
+      13.9
+     ],
+     "busy": 0.039
+    },
+    {
+     "at": [
+      64.1,
+      45.8
+     ],
+     "box": [
+      56.2,
+      41.7,
+      71.9,
+      50.0
+     ],
+     "busy": 0.039
+    },
+    {
+     "at": [
+      85.9,
+      45.8
+     ],
+     "box": [
+      78.1,
+      41.7,
+      93.8,
+      50.0
+     ],
+     "busy": 0.04
+    },
+    {
+     "at": [
+      32.8,
+      9.7
+     ],
+     "box": [
+      25.0,
+      5.6,
+      40.6,
+      13.9
+     ],
+     "busy": 0.04
+    }
+   ],
+   "mark": [
+    {
+     "at": [
+      91.4,
+      37.5
+     ],
+     "box": [
+      87.5,
+      33.3,
+      95.3,
+      41.7
+     ],
+     "busy": 0.037
+    },
+    {
+     "at": [
+      52.3,
+      9.7
+     ],
+     "box": [
+      48.4,
+      5.6,
+      56.2,
+      13.9
+     ],
+     "busy": 0.037
+    },
+    {
+     "at": [
+      64.8,
+      45.8
+     ],
+     "box": [
+      60.9,
+      41.7,
+      68.8,
+      50.0
+     ],
+     "busy": 0.037
+    },
+    {
+     "at": [
+      75.8,
+      40.3
+     ],
+     "box": [
+      71.9,
+      36.1,
+      79.7,
+      44.4
+     ],
+     "busy": 0.038
+    }
+   ]
+  },
+  "at": {
+   "chotti": [
+    47.8,
+    8
+   ],
+   "Gend": [
+    47.8,
+    43.4
+   ],
+   "haath": [
+    47.8,
+    45.8
+   ],
+   "Velocity ka teer": [
+    55,
+    28
+   ]
+  },
+  "paths": {
+   "haath → chotti → haath": [
+    [
+     47.8,
+     43.4
+    ],
+    [
+     47.8,
+     8
+    ],
+    [
+     47.8,
+     43.4
+    ]
+   ]
+  },
+  "parts": [
+   {
+    "id": "gend",
+    "name": "Gend",
+    "seen": "front",
+    "looks": "white tennis ball resting on the boy's open palm",
+    "box": [
+     46.4,
+     41.6,
+     49.2,
+     45.2
+    ],
+    "inside": [
+     [
+      47.8,
+      43.4
+     ],
+     [
+      47.3,
+      42.9
+     ],
+     [
+      48.3,
+      43.9
+     ]
+    ],
+    "outside": [
+     [
+      47,
+      46.2
+     ],
+     [
+      50.5,
+      45.8
+     ],
+     [
+      47.8,
+      40.4
+     ],
+     [
+      45.4,
+      43.5
+     ],
+     [
+      50.2,
+      42.6
+     ]
+    ]
+   }
+  ],
+  "type": "photo",
+  "areas": {
+   "chotti": {
+    "poly": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      41.1
+     ],
+     [
+      8.1,
+      35.6
+     ],
+     [
+      13.8,
+      37.8
+     ],
+     [
+      29.1,
+      35.8
+     ],
+     [
+      31.6,
+      38.9
+     ],
+     [
+      34.4,
+      33.9
+     ],
+     [
+      32.0,
+      29.2
+     ],
+     [
+      32.5,
+      24.7
+     ],
+     [
+      36.7,
+      21.7
+     ],
+     [
+      39.1,
+      28.1
+     ],
+     [
+      37.7,
+      34.7
+     ],
+     [
+      40.3,
+      41.1
+     ],
+     [
+      45.3,
+      38.3
+     ],
+     [
+      50.2,
+      41.4
+     ],
+     [
+      57.5,
+      39.4
+     ],
+     [
+      76.9,
+      44.2
+     ],
+     [
+      82.8,
+      41.9
+     ],
+     [
+      91.1,
+      45.6
+     ],
+     [
+      94.7,
+      51.4
+     ],
+     [
+      99.8,
+      51.1
+     ],
+     [
+      99.8,
+      0.0
+     ]
+    ],
+    "box": [
+     0.0,
+     0.0,
+     99.8,
+     51.4
+    ],
+    "share": 39.9,
+    "by": "grow"
+   },
+   "Velocity ka teer": {
+    "poly": [
+     [
+      0.0,
+      5.0
+     ],
+     [
+      0.0,
+      45.0
+     ],
+     [
+      13.3,
+      41.4
+     ],
+     [
+      30.3,
+      42.5
+     ],
+     [
+      34.4,
+      33.9
+     ],
+     [
+      31.9,
+      28.9
+     ],
+     [
+      32.3,
+      24.7
+     ],
+     [
+      36.7,
+      21.4
+     ],
+     [
+      39.1,
+      28.3
+     ],
+     [
+      37.7,
+      35.0
+     ],
+     [
+      41.2,
+      46.9
+     ],
+     [
+      48.1,
+      41.1
+     ],
+     [
+      49.7,
+      45.6
+     ],
+     [
+      46.1,
+      47.2
+     ],
+     [
+      61.7,
+      45.3
+     ],
+     [
+      63.6,
+      48.6
+     ],
+     [
+      66.4,
+      45.6
+     ],
+     [
+      74.2,
+      50.0
+     ],
+     [
+      75.3,
+      53.9
+     ],
+     [
+      99.8,
+      54.4
+     ],
+     [
+      99.8,
+      10.8
+     ],
+     [
+      73.4,
+      13.6
+     ],
+     [
+      68.9,
+      10.3
+     ],
+     [
+      62.0,
+      13.1
+     ],
+     [
+      48.6,
+      7.8
+     ],
+     [
+      33.1,
+      9.4
+     ],
+     [
+      31.6,
+      6.1
+     ],
+     [
+      22.8,
+      8.3
+     ],
+     [
+      11.2,
+      4.2
+     ]
+    ],
+    "box": [
+     0.0,
+     4.2,
+     99.8,
+     54.4
+    ],
+    "share": 36.0,
+    "by": "grow"
+   }
+  },
+  "areas_v": 5
+ },
+ "source": {
+  "faces": "aankh",
+  "clear": "aankh",
+  "at": "ai-place",
+  "paths": "ai-place",
+  "parts": "ai-place",
+  "type": "ai-place",
+  "areas": "aankh"
+ },
+ "used_in": [],
+ "verdicts": [],
+ "file": "pictures/gend.jpg"
+}

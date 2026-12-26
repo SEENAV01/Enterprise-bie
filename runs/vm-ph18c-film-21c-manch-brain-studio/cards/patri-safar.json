@@ -1,0 +1,646 @@
+{
+ "schema": "bie.picture-card/1",
+ "id": "c94721a5271e57b1496e06f057da8956d6114c4b",
+ "picture": "patri-safar",
+ "world": "Patri ka safar",
+ "size": [
+  1672,
+  941
+ ],
+ "prompt": "16:9 wide real photograph, natural colours, documentary quality, everything sharp, soft morning daylight from the left. One straight railway track in North India seen exactly from the side, from a slightly raised viewpoint across a field, running perfectly straight and level from the left edge to the right edge, its rails at y 64 on a pale grey ballast bed (the track's middle at x 50, y 64). Along the track, from left to right, each clearly apart and fully in view: at x 10 a small purple flag on a thin pole standing just BEHIND the far rail, its cloth at y 46 to 52 (the reference mark on the track); from x 20 to x 54 open flat green farmland on both sides of the track, a few trees and thin electric poles standing only well behind the track (the open countryside, its middle at x 38, y 56); from x 57 to x 74 the edge of a small Indian town, low two-storey houses standing behind the track (its middle at x 65, y 50); from x 77 to x 92 a small country railway station, a low platform on the FAR side of the track with a plain sloping shelter roof on thin posts behind the platform edge (its middle at x 84, y 56), and high above the shelter, at x 86, y 22, a large round station clock on its own tall post, seen exactly face-on: black frame, plain white dial with tick marks only, black hour and minute hands and one long thin red second hand, the dial about 8 % of the picture wide, sky all round it. On the track, drawn whole and clearly apart from everything: a short Indian passenger train facing right, a red electric locomotive with a cream band at its right end and four red coaches with a cream band and a row of windows, from x 14 to x 42, its body from y 53 to y 64, just right of the flag, every wheel on the rails. Nothing at all stands in front of the train or between the camera and the track: no pole, no tree, no person, no fence, no near platform; every pole, tree, house, the flag and the station stand behind the track. Open clear pale blue sky above the train and the field (x 12 to 56, y 10 to 46). The bottom 15 % of the picture is plain green grass. No people. No text, no letters, no numbers, no logos, no signs, no name boards anywhere, no captions, no watermark.",
+ "naksha": {
+  "people": [],
+  "clear": {
+   "big": [
+    {
+     "at": [
+      35.9,
+      44.4
+     ],
+     "box": [
+      18.8,
+      38.9,
+      53.1,
+      50.0
+     ],
+     "busy": 0.022
+    },
+    {
+     "at": [
+      25.0,
+      11.1
+     ],
+     "box": [
+      7.8,
+      5.6,
+      42.2,
+      16.7
+     ],
+     "busy": 0.022
+    },
+    {
+     "at": [
+      60.9,
+      22.2
+     ],
+     "box": [
+      43.8,
+      16.7,
+      78.1,
+      27.8
+     ],
+     "busy": 0.022
+    },
+    {
+     "at": [
+      20.3,
+      33.3
+     ],
+     "box": [
+      3.1,
+      27.8,
+      37.5,
+      38.9
+     ],
+     "busy": 0.023
+    }
+   ],
+   "label": [
+    {
+     "at": [
+      10.9,
+      34.7
+     ],
+     "box": [
+      3.1,
+      30.6,
+      18.8,
+      38.9
+     ],
+     "busy": 0.02
+    },
+    {
+     "at": [
+      29.7,
+      43.1
+     ],
+     "box": [
+      21.9,
+      38.9,
+      37.5,
+      47.2
+     ],
+     "busy": 0.02
+    },
+    {
+     "at": [
+      15.6,
+      9.7
+     ],
+     "box": [
+      7.8,
+      5.6,
+      23.4,
+      13.9
+     ],
+     "busy": 0.02
+    },
+    {
+     "at": [
+      39.1,
+      15.3
+     ],
+     "box": [
+      31.2,
+      11.1,
+      46.9,
+      19.4
+     ],
+     "busy": 0.02
+    }
+   ],
+   "mark": [
+    {
+     "at": [
+      44.5,
+      45.8
+     ],
+     "box": [
+      40.6,
+      41.7,
+      48.4,
+      50.0
+     ],
+     "busy": 0.018
+    },
+    {
+     "at": [
+      7.0,
+      34.7
+     ],
+     "box": [
+      3.1,
+      30.6,
+      10.9,
+      38.9
+     ],
+     "busy": 0.018
+    },
+    {
+     "at": [
+      14.8,
+      9.7
+     ],
+     "box": [
+      10.9,
+      5.6,
+      18.8,
+      13.9
+     ],
+     "busy": 0.019
+    },
+    {
+     "at": [
+      25.8,
+      37.5
+     ],
+     "box": [
+      21.9,
+      33.3,
+      29.7,
+      41.7
+     ],
+     "busy": 0.019
+    }
+   ]
+  },
+  "at": {
+   "Ghadi": [
+    89.5,
+    30.5
+   ],
+   "khula maidaan": [
+    28,
+    59
+   ],
+   "Nishaan": [
+    3.5,
+    58.5
+   ],
+   "Patri": [
+    50,
+    69.8
+   ],
+   "patri ka nishaan": [
+    2.8,
+    67
+   ],
+   "shehar ke paas": [
+    66,
+    57
+   ],
+   "station": [
+    86,
+    61
+   ],
+   "Train": [
+    27.3,
+    65.5
+   ],
+   "Velocity ka teer": [
+    27,
+    52
+   ]
+  },
+  "paths": {
+   "patri ka nishaan → khula maidaan": [
+    [
+     27.3,
+     63.7
+    ],
+    [
+     40,
+     63.7
+    ]
+   ],
+   "khula maidaan → shehar ke paas → station": [
+    [
+     40,
+     63.7
+    ],
+    [
+     58,
+     63.7
+    ],
+    [
+     77.5,
+     63.7
+    ]
+   ],
+   "khula maidaan → shehar ke paas": [
+    [
+     40,
+     63.7
+    ],
+    [
+     58,
+     63.7
+    ]
+   ]
+  },
+  "parts": [
+   {
+    "id": "rail",
+    "name": "Train",
+    "seen": "side",
+    "looks": "red passenger train: a red electric locomotive with a cream band and four red coaches, facing right",
+    "box": [
+     6.4,
+     57.2,
+     48.2,
+     70.2
+    ],
+    "inside": [
+     [
+      10,
+      65
+     ],
+     [
+      17,
+      65
+     ],
+     [
+      24,
+      65
+     ],
+     [
+      31,
+      65
+     ],
+     [
+      38,
+      65
+     ],
+     [
+      44,
+      66
+     ]
+    ],
+    "outside": [
+     [
+      3.5,
+      58.5
+     ],
+     [
+      27,
+      59
+     ],
+     [
+      27,
+      72.5
+     ],
+     [
+      52,
+      65
+     ],
+     [
+      4.5,
+      66
+     ]
+    ]
+   }
+  ],
+  "type": "photo",
+  "areas": {
+   "khula maidaan": {
+    "poly": [
+     [
+      23.8,
+      59.7
+     ],
+     [
+      46.7,
+      60.0
+     ],
+     [
+      45.8,
+      56.7
+     ],
+     [
+      45.3,
+      56.9
+     ],
+     [
+      45.3,
+      58.3
+     ],
+     [
+      44.7,
+      59.2
+     ],
+     [
+      43.0,
+      58.3
+     ],
+     [
+      41.1,
+      58.9
+     ],
+     [
+      40.5,
+      58.1
+     ],
+     [
+      40.3,
+      56.7
+     ],
+     [
+      39.5,
+      56.9
+     ],
+     [
+      39.5,
+      57.8
+     ],
+     [
+      38.8,
+      58.9
+     ],
+     [
+      35.9,
+      57.8
+     ],
+     [
+      32.0,
+      58.9
+     ],
+     [
+      30.0,
+      58.1
+     ],
+     [
+      29.4,
+      58.6
+     ],
+     [
+      28.4,
+      58.1
+     ],
+     [
+      27.2,
+      58.6
+     ],
+     [
+      26.1,
+      58.3
+     ],
+     [
+      25.5,
+      57.5
+     ],
+     [
+      25.3,
+      56.1
+     ],
+     [
+      24.4,
+      56.7
+     ],
+     [
+      24.8,
+      58.6
+     ]
+    ],
+    "box": [
+     23.8,
+     56.1,
+     46.7,
+     60.0
+    ],
+    "share": 0.4,
+    "by": "grow"
+   },
+   "Patri": {
+    "poly": [
+     [
+      0.0,
+      69.7
+     ],
+     [
+      0.0,
+      73.6
+     ],
+     [
+      3.1,
+      74.2
+     ],
+     [
+      99.8,
+      73.6
+     ],
+     [
+      99.8,
+      69.7
+     ]
+    ],
+    "box": [
+     0.0,
+     69.7,
+     99.8,
+     74.2
+    ],
+    "share": 4.4,
+    "by": "sam"
+   },
+   "Velocity ka teer": {
+    "poly": [
+     [
+      0.0,
+      5.0
+     ],
+     [
+      0.0,
+      57.8
+     ],
+     [
+      5.2,
+      57.8
+     ],
+     [
+      5.2,
+      52.5
+     ],
+     [
+      9.5,
+      49.2
+     ],
+     [
+      12.5,
+      51.7
+     ],
+     [
+      13.0,
+      58.1
+     ],
+     [
+      19.8,
+      57.5
+     ],
+     [
+      23.0,
+      53.1
+     ],
+     [
+      25.6,
+      57.8
+     ],
+     [
+      46.6,
+      58.1
+     ],
+     [
+      48.3,
+      54.4
+     ],
+     [
+      52.0,
+      58.1
+     ],
+     [
+      55.0,
+      52.8
+     ],
+     [
+      59.4,
+      55.3
+     ],
+     [
+      65.0,
+      51.1
+     ],
+     [
+      68.6,
+      55.6
+     ],
+     [
+      76.9,
+      55.3
+     ],
+     [
+      79.4,
+      49.4
+     ],
+     [
+      88.8,
+      52.8
+     ],
+     [
+      88.8,
+      39.7
+     ],
+     [
+      84.8,
+      32.5
+     ],
+     [
+      88.4,
+      21.7
+     ],
+     [
+      92.3,
+      23.3
+     ],
+     [
+      94.2,
+      30.0
+     ],
+     [
+      90.0,
+      40.0
+     ],
+     [
+      90.0,
+      52.8
+     ],
+     [
+      97.8,
+      49.2
+     ],
+     [
+      99.8,
+      51.7
+     ],
+     [
+      99.4,
+      19.2
+     ],
+     [
+      96.1,
+      22.5
+     ],
+     [
+      90.9,
+      18.9
+     ],
+     [
+      59.2,
+      22.5
+     ],
+     [
+      57.0,
+      17.8
+     ],
+     [
+      53.8,
+      21.4
+     ],
+     [
+      28.3,
+      16.4
+     ],
+     [
+      26.9,
+      11.9
+     ],
+     [
+      11.2,
+      12.5
+     ],
+     [
+      11.4,
+      9.2
+     ],
+     [
+      6.4,
+      8.6
+     ],
+     [
+      4.5,
+      4.4
+     ]
+    ],
+    "box": [
+     0.0,
+     4.4,
+     99.8,
+     58.1
+    ],
+    "share": 35.8,
+    "by": "grow"
+   }
+  },
+  "areas_v": 5
+ },
+ "source": {
+  "faces": "aankh",
+  "clear": "aankh",
+  "at": "ai-place",
+  "paths": "ai-place",
+  "parts": "ai-place",
+  "type": "ai-place",
+  "areas": "aankh"
+ },
+ "used_in": [],
+ "verdicts": [],
+ "file": "pictures/patri-safar.jpg"
+}

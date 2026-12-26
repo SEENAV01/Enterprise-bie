@@ -1,0 +1,3091 @@
+{
+ "title": "h2-1c",
+ "look": "one look across the film: photoreal structural-biology cutaways for molecules, real photographs for people and everyday places, soft natural light",
+ "shots": [
+  {
+   "id": "S1",
+   "title": "Patri ka safar",
+   "key": "Humne dekha ki position badle, toh motion hai.",
+   "covers": [
+    0,
+    1
+   ],
+   "place": "Patri ka safar",
+   "aside": true,
+   "analogy": false,
+   "visual": {
+    "type": "photo",
+    "image_prompt": "16:9 wide real photograph, natural colours, documentary quality, everything sharp, soft morning daylight from the left. One straight railway track in North India seen exactly from the side, from a slightly raised viewpoint across a field, running perfectly straight and level from the left edge to the right edge, its rails at y 64 on a pale grey ballast bed (the track's middle at x 50, y 64). Along the track, from left to right, each clearly apart and fully in view: at x 10 a small purple flag on a thin pole standing just BEHIND the far rail, its cloth at y 46 to 52 (the reference mark on the track); from x 20 to x 54 open flat green farmland on both sides of the track, a few trees and thin electric poles standing only well behind the track (the open countryside, its middle at x 38, y 56); from x 57 to x 74 the edge of a small Indian town, low two-storey houses standing behind the track (its middle at x 65, y 50); from x 77 to x 92 a small country railway station, a low platform on the FAR side of the track with a plain sloping shelter roof on thin posts behind the platform edge (its middle at x 84, y 56), and high above the shelter, at x 86, y 22, a large round station clock on its own tall post, seen exactly face-on: black frame, plain white dial with tick marks only, black hour and minute hands and one long thin red second hand, the dial about 8 % of the picture wide, sky all round it. On the track, drawn whole and clearly apart from everything: a short Indian passenger train facing right, a red electric locomotive with a cream band at its right end and four red coaches with a cream band and a row of windows, from x 14 to x 42, its body from y 53 to y 64, just right of the flag, every wheel on the rails. Nothing at all stands in front of the train or between the camera and the track: no pole, no tree, no person, no fence, no near platform; every pole, tree, house, the flag and the station stand behind the track. Open clear pale blue sky above the train and the field (x 12 to 56, y 10 to 46). The bottom 15 % of the picture is plain green grass. No people. No text, no letters, no numbers, no logos, no signs, no name boards anywhere, no captions, no watermark.",
+    "svg": "",
+    "library": "",
+    "same_as": "",
+    "turn": 0,
+    "steps": [],
+    "parts": [
+     {
+      "id": "rail",
+      "name": "Train",
+      "looks": "red passenger train: a red electric locomotive with a cream band and four red coaches, facing right",
+      "seen": "side",
+      "state": 0
+     }
+    ]
+   },
+   "dive": {
+    "x": -1,
+    "y": -1
+   },
+   "enter": "",
+   "mood": "",
+   "sentences": [
+    {
+     "roman": "Humne dekha ki position badle, toh motion hai.",
+     "voice": "हमने देखा कि पोज़िशन बदले, तो मोशन है।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 40,
+      "y": 52,
+      "scale": 1.0
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [
+      {
+       "part": "rail",
+       "do": "go",
+       "toward": [
+        40.0,
+        65.8
+       ],
+       "turns": 0,
+       "rider": "",
+       "with_part": "",
+       "follow": false
+      }
+     ],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "prerequisite",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [{"kind": "tick", "on": "position"}],
+     "voices": []
+    },
+    {
+     "roman": "Par badalne ke dhang alag-alag hain: khule maidaan mein train tez bhaagti hai, shehar ke paas dheere chalti hai, aur station par ruk jaati hai.",
+     "voice": "पर बदलने के ढंग अलग-अलग हैं: खुले मैदान में ट्रेन तेज़ भागती है, शहर के पास धीरे चलती है, और स्टेशन पर रुक जाती है।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 54,
+      "y": 65,
+      "scale": 1.0
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [
+      {"part": "rail", "do": "go", "toward": [62.0, 65.8], "turns": 0, "rider": "", "with_part": "", "follow": false},
+      {"part": "rail", "do": "go", "toward": [67.0, 65.8], "turns": 0, "rider": "", "with_part": "", "follow": false},
+      {"part": "rail", "do": "go", "toward": [72.0, 65.8], "turns": 0, "rider": "", "with_part": "", "follow": false}
+     ],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "names": [
+      {
+       "on": "maidaan",
+       "x": 28.0,
+       "y": 59.0,
+       "poly": [
+        [
+         23.8,
+         59.7
+        ],
+        [
+         46.7,
+         60.0
+        ],
+        [
+         45.8,
+         56.7
+        ],
+        [
+         45.3,
+         56.9
+        ],
+        [
+         45.3,
+         58.3
+        ],
+        [
+         44.7,
+         59.2
+        ],
+        [
+         43.0,
+         58.3
+        ],
+        [
+         41.1,
+         58.9
+        ],
+        [
+         40.5,
+         58.1
+        ],
+        [
+         40.3,
+         56.7
+        ],
+        [
+         39.5,
+         56.9
+        ],
+        [
+         39.5,
+         57.8
+        ],
+        [
+         38.8,
+         58.9
+        ],
+        [
+         35.9,
+         57.8
+        ],
+        [
+         32.0,
+         58.9
+        ],
+        [
+         30.0,
+         58.1
+        ],
+        [
+         29.4,
+         58.6
+        ],
+        [
+         28.4,
+         58.1
+        ],
+        [
+         27.2,
+         58.6
+        ],
+        [
+         26.1,
+         58.3
+        ],
+        [
+         25.5,
+         57.5
+        ],
+        [
+         25.3,
+         56.1
+        ],
+        [
+         24.4,
+         56.7
+        ],
+        [
+         24.8,
+         58.6
+        ]
+       ]
+      },
+      {
+       "on": "train",
+       "x": 27.3,
+       "y": 65.5
+      },
+      {
+       "on": "shehar",
+       "x": 66.0,
+       "y": 57.0
+      },
+      {
+       "on": "station",
+       "x": 86.0,
+       "y": 61.0
+      }
+     ]
+    },
+    {
+     "roman": "Toh agla sawaal uthta hai: position time ke saath badalti kaise hai?",
+     "voice": "तो अगला सवाल उठता है: पोज़िशन टाइम के साथ बदलती कैसे है?",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 56,
+      "y": 55,
+      "scale": 1.0
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "hook",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [
+      {"id": "nis0", "kind": "dot", "points": [[27.5, 72.5]], "text": "", "style": "ink", "on": "position", "colour": "#7b1fa2"},
+      {"id": "nis1", "kind": "dot", "points": [[38.0, 72.5]], "text": "", "style": "ink", "on": "position", "colour": "#7b1fa2"},
+      {"id": "nis2", "kind": "dot", "points": [[48.5, 72.5]], "text": "", "style": "ink", "on": "position", "colour": "#7b1fa2"},
+      {"id": "nis3", "kind": "dot", "points": [[59.0, 72.5]], "text": "", "style": "ink", "on": "position", "colour": "#7b1fa2"},
+      {"id": "nis4", "kind": "dot", "points": [[64.0, 72.5]], "text": "", "style": "ink", "on": "time", "colour": "#7b1fa2"},
+      {"id": "nis5", "kind": "dot", "points": [[68.0, 72.5]], "text": "", "style": "ink", "on": "time", "colour": "#7b1fa2"},
+      {"id": "nis6", "kind": "dot", "points": [[71.0, 72.5]], "text": "", "style": "ink", "on": "badalti", "colour": "#7b1fa2"},
+      {"id": "nis7", "kind": "dot", "points": [[72.0, 72.5]], "text": "", "style": "ink", "on": "badalti", "colour": "#7b1fa2"},
+      {"id": "nis8", "kind": "ring", "points": [[72.0, 72.5], [73.4, 72.5]], "text": "", "style": "ink", "on": "badalti", "colour": "#7b1fa2"},
+      {"id": "gap3a", "kind": "measure", "points": [[27.5, 75.0], [38.0, 75.0]], "text": "", "style": "gold", "on": "kaise", "hand": true},
+      {"id": "gap3b", "kind": "measure", "points": [[64.0, 75.0], [68.0, 75.0]], "text": "", "style": "gold", "on": "kaise", "hand": true}
+     ],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": []
+    },
+    {
+     "roman": "Position time ke saath kaise badalti hai, ise theek-theek batana hi motion ko describe karna hai, aur is chapter mein hum yahi seekhenge.",
+     "voice": "पोज़िशन टाइम के साथ कैसे बदलती है, इसे ठीक-ठीक बताना ही मोशन को डिस्क्राइब करना है, और इस चैप्टर में हम यही सीखेंगे।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 40,
+      "y": 52,
+      "scale": 1.0
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [
+      {"text": "DESCRIBE = har second, kahan", "do": "show", "on": "describe", "x": 50, "y": 16, "parts": [], "to": [], "colour": ""}
+     ],
+     "sketch": [
+      {"id": "sam0", "kind": "text", "points": [[27.5, 77.0]], "text": "0 s", "style": "gold", "on": "batana"},
+      {"id": "sam1", "kind": "text", "points": [[38.0, 77.0]], "text": "1 s", "style": "gold", "on": "batana"},
+      {"id": "sam2", "kind": "text", "points": [[48.5, 77.0]], "text": "2 s", "style": "gold", "on": "batana"},
+      {"id": "sam3", "kind": "text", "points": [[59.0, 77.0]], "text": "3 s", "style": "gold", "on": "batana"},
+      {"id": "sam4", "kind": "text", "points": [[64.0, 80.5]], "text": "4 s", "style": "gold", "on": "describe"},
+      {"id": "sam5", "kind": "text", "points": [[68.0, 77.0]], "text": "5 s", "style": "gold", "on": "describe"},
+      {"id": "sam6", "kind": "text", "points": [[71.0, 80.5]], "text": "6 s", "style": "gold", "on": "describe"},
+      {"id": "sam7", "kind": "text", "points": [[75.5, 77.0]], "text": "7 s, 8 s", "style": "gold", "on": "describe"}
+     ],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": []
+    }
+   ],
+   "frame": {
+    "things": [
+     [
+      23.8,
+      56.1,
+      46.7,
+      60.0
+     ],
+     [
+      6.4,
+      57.2,
+      48.2,
+      70.2
+     ]
+    ],
+    "subject": [
+     23.8,
+     56.1,
+     46.7,
+     60.0
+    ]
+   }
+  },
+  {
+   "id": "S2",
+   "title": "Teen dabbe",
+   "key": "Iske liye do auzaar banenge: velocity aur acceleration.",
+   "covers": [
+    0,
+    1
+   ],
+   "place": "Teen dabbe",
+   "aside": false,
+   "visual": {
+    "type": "cutaway",
+    "image_prompt": "16:9 photoreal studio photograph on a plain soft light-grey seamless background, soft even daylight, gentle soft shadows, everything sharp, matte surfaces, not glossy. Three large closed cube-shaped boxes of matte painted wood stand in one row across the upper middle, clearly apart with gaps between them, each with a plain flat front face with nothing on it: a deep blue box (x 12 to 32, y 16 to 50, its middle at x 22, y 33), a green box (x 40 to 60, y 16 to 50, its middle at x 50, y 33) and an orange box (x 68 to 88, y 16 to 50, its middle at x 78, y 33). Plain empty background above each box (y 3 to 13). In front of the orange box, on the floor at the lower right (x 70 to 88, y 60 to 78), a small closed golden box like a jewellery chest, its hinged lid shut, plain, nothing on it (its lid's top at x 79, y 62, its middle at x 79, y 70). At the lower left (x 12 to 44, y 64 to 74), a small model of a short straight railway track lying from left to right, a tiny red train at its left end and four tiny purple marker flags standing along the track at growing gaps (the train's position marks, their middle at x 30, y 68). The floor between the model track and the green and orange boxes (x 30 to 66, y 52 to 62) is plain and empty, for arrows drawn later. The bottom 15 % is plain light-grey floor. No people. No text, no letters, no numbers, no logos anywhere, no captions, no watermark.",
+    "svg": "",
+    "library": "",
+    "same_as": "",
+    "turn": 0,
+    "steps": [],
+    "parts": []
+   },
+   "dive": {
+    "x": -1,
+    "y": -1
+   },
+   "enter": "",
+   "mood": "",
+   "sentences": [
+    {
+     "roman": "Iske liye do auzaar banenge: velocity aur acceleration.",
+     "voice": "इसके लिए दो औज़ार बनेंगे: वेलोसिटी और एक्सेलरेशन।",
+     "pins": [
+      {"label": "velocity", "x": 50.0, "y": 44.0, "card": false, "bubble": false},
+      {"label": "acceleration", "x": 81.5, "y": 44.0, "card": false, "bubble": false}
+     ],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 50,
+      "y": 50,
+      "scale": 1.0
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [
+      {"text": "VELOCITY", "do": "show", "on": "velocity", "x": 50, "y": 11, "parts": [], "to": [], "colour": "#2e7d32"},
+      {"text": "ACCELERATION", "do": "show", "on": "acceleration", "x": 81, "y": 11, "parts": [], "to": [], "colour": "#ef6c00"}
+     ],
+     "sketch": [
+      {"id": "teer5a", "kind": "arrow", "points": [[30.0, 77.0], [50.0, 64.0]], "text": "", "style": "gold", "on": "velocity", "hand": true},
+      {"id": "teer5b", "kind": "arrow", "points": [[30.0, 77.0], [79.0, 64.0]], "text": "", "style": "gold", "on": "acceleration", "hand": true}
+     ],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "names": [
+      {
+       "on": "velocity",
+       "x": 50.0,
+       "y": 44.0,
+       "poly": [
+        [
+         60.8,
+         25.0
+        ],
+        [
+         60.6,
+         62.2
+        ],
+        [
+         38.9,
+         61.9
+        ],
+        [
+         38.9,
+         25.0
+        ]
+       ]
+      },
+      {
+       "on": "acceleration",
+       "x": 81.5,
+       "y": 44.0,
+       "poly": [[92.5, 25.0], [92.3, 61.9], [70.9, 61.7], [71.1, 25.0]]
+      }
+     ]
+    }
+   ],
+   "abstract": true,
+   "frame": {
+    "things": [
+     [
+      70.9,
+      25.0,
+      92.5,
+      61.9
+     ],
+     [
+      76.6,
+      74.4,
+      91.7,
+      86.7
+     ],
+     [
+      7.2,
+      25.0,
+      28.9,
+      61.9
+     ],
+     [
+      75.6,
+      69.2,
+      91.7,
+      78.3
+     ],
+     [
+      38.9,
+      25.0,
+      60.8,
+      62.2
+     ]
+    ],
+    "subject": [
+     7.2,
+     25.0,
+     92.5,
+     86.7
+    ]
+   }
+  },
+  {
+   "id": "S3",
+   "title": "Patri ka safar",
+   "key": "Speed yaani raftaar: cheez kitni tez chal rahi hai.",
+   "covers": [
+    0,
+    1
+   ],
+   "place": "Patri ka safar",
+   "aside": true,
+   "analogy": false,
+   "visual": {
+    "type": "photo",
+    "image_prompt": "16:9 wide real photograph, natural colours, documentary quality, everything sharp, soft morning daylight from the left. One straight railway track in North India seen exactly from the side, from a slightly raised viewpoint across a field, running perfectly straight and level from the left edge to the right edge, its rails at y 64 on a pale grey ballast bed (the track's middle at x 50, y 64). Along the track, from left to right, each clearly apart and fully in view: at x 10 a small purple flag on a thin pole standing just BEHIND the far rail, its cloth at y 46 to 52 (the reference mark on the track); from x 20 to x 54 open flat green farmland on both sides of the track, a few trees and thin electric poles standing only well behind the track (the open countryside, its middle at x 38, y 56); from x 57 to x 74 the edge of a small Indian town, low two-storey houses standing behind the track (its middle at x 65, y 50); from x 77 to x 92 a small country railway station, a low platform on the FAR side of the track with a plain sloping shelter roof on thin posts behind the platform edge (its middle at x 84, y 56), and high above the shelter, at x 86, y 22, a large round station clock on its own tall post, seen exactly face-on: black frame, plain white dial with tick marks only, black hour and minute hands and one long thin red second hand, the dial about 8 % of the picture wide, sky all round it. On the track, drawn whole and clearly apart from everything: a short Indian passenger train facing right, a red electric locomotive with a cream band at its right end and four red coaches with a cream band and a row of windows, from x 14 to x 42, its body from y 53 to y 64, just right of the flag, every wheel on the rails. Nothing at all stands in front of the train or between the camera and the track: no pole, no tree, no person, no fence, no near platform; every pole, tree, house, the flag and the station stand behind the track. Open clear pale blue sky above the train and the field (x 12 to 56, y 10 to 46). The bottom 15 % of the picture is plain green grass. No people. No text, no letters, no numbers, no logos, no signs, no name boards anywhere, no captions, no watermark.",
+    "svg": "",
+    "library": "",
+    "same_as": "S1",
+    "turn": 0,
+    "steps": [],
+    "parts": [
+     {
+      "id": "rail",
+      "name": "Train",
+      "looks": "red passenger train: a red electric locomotive with a cream band and four red coaches, facing right",
+      "seen": "side",
+      "state": 0
+     }
+    ]
+   },
+   "dive": {
+    "x": -1,
+    "y": -1
+   },
+   "enter": "",
+   "mood": "",
+   "sentences": [
+    {
+     "roman": "Speed yaani raftaar: cheez kitni tez chal rahi hai.",
+     "voice": "स्पीड यानी रफ़्तार: चीज़ कितनी तेज़ चल रही है।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 50,
+      "y": 50,
+      "scale": 1.06
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [
+      {
+       "part": "rail",
+       "do": "go",
+       "toward": [
+        40.0,
+        65.8
+       ],
+       "turns": 0,
+       "rider": "",
+       "with_part": "",
+       "follow": false
+      }
+     ],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [
+      {
+       "text": "SPEED = raftaar",
+       "do": "show",
+       "on": "Speed",
+       "x": 50.0,
+       "y": 14.0,
+       "parts": [],
+       "to": [],
+       "colour": ""
+      }
+     ],
+     "sketch": [],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": []
+    },
+    {
+     "roman": "Velocity mein iske saath disha bhi judti hai: kitni tez, aur kis taraf.",
+     "voice": "वेलोसिटी में इसके साथ दिशा भी जुड़ती है: कितनी तेज़, और किस तरफ़।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 50,
+      "y": 50,
+      "scale": 1.0
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [
+      {"part": "rail", "do": "glow", "toward": [], "turns": 0, "rider": "", "with_part": "", "follow": false}
+     ],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [
+      {"id": "teer7", "kind": "arrow", "points": [[30.0, 54.0], [58.0, 54.0]], "text": "", "style": "gold", "on": "disha", "hand": true, "colour": "#2e7d32"},
+      {"id": "teer7t", "kind": "text", "points": [[44.0, 47.0]], "text": "VELOCITY = speed + disha", "style": "gold", "on": "disha"}
+     ],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": []
+    },
+    {
+     "roman": "Toh velocity batati hai ki position kitni tezi se badal rahi hai, aur kis disha mein.",
+     "voice": "तो वेलोसिटी बताती है कि पोज़िशन कितनी तेज़ी से बदल रही है, और किस दिशा में।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 50,
+      "y": 55,
+      "scale": 1.0
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [
+      {"part": "rail", "do": "go", "toward": [58.0, 65.8], "turns": 0, "rider": "", "with_part": "", "follow": false}
+     ],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [
+      {"id": "nis8a", "kind": "dot", "points": [[40.0, 72.5]], "text": "", "style": "ink", "on": "velocity", "colour": "#7b1fa2"},
+      {"id": "nis8b", "kind": "dot", "points": [[46.0, 72.5]], "text": "", "style": "ink", "on": "position", "colour": "#7b1fa2"},
+      {"id": "nis8c", "kind": "dot", "points": [[52.0, 72.5]], "text": "", "style": "ink", "on": "tezi", "colour": "#7b1fa2"},
+      {"id": "nis8d", "kind": "dot", "points": [[58.0, 72.5]], "text": "", "style": "ink", "on": "badal", "colour": "#7b1fa2"},
+      {"id": "teer8", "kind": "arrow", "points": [[50.0, 54.0], [76.0, 54.0]], "text": "", "style": "gold", "on": "disha", "hand": true, "colour": "#2e7d32"}
+     ],
+     "unsketch": [
+      {"id": "teer7", "how": "fade", "on": ""}
+     ],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": []
+    }
+   ],
+   "frame": {
+    "things": [
+     [
+      23.8,
+      56.1,
+      46.7,
+      60.0
+     ],
+     [
+      6.4,
+      57.2,
+      48.2,
+      70.2
+     ]
+    ],
+    "subject": [
+     23.8,
+     56.1,
+     46.7,
+     60.0
+    ]
+   }
+  },
+  {
+   "id": "S4",
+   "title": "Do station ke beech",
+   "key": "Acceleration ek kadam aage ki baat hai: yeh batata hai ki velocity khud time ke saath kitni tezi se badal rahi hai, chah",
+   "covers": [
+    0,
+    1
+   ],
+   "place": "Do station ke beech",
+   "aside": true,
+   "analogy": false,
+   "visual": {
+    "type": "photo",
+    "image_prompt": "16:9 wide real photograph, natural colours, documentary quality, everything sharp, soft morning daylight from the left. One straight railway track in North India seen exactly from the side, from a slightly raised viewpoint across a field, running perfectly straight and level from the left edge to the right edge, its rails at y 66 on a pale grey ballast bed. At the left (x 8 to 26) a small country railway station, a low platform on the FAR side of the track with a plain shelter roof on thin posts behind its edge. At the right (x 74 to 92) a second small station of the same kind, its platform on the far side; on that platform, standing well back from its edge, three generic Indian passengers (a man in a shirt and trousers, a woman in a salwar kameez and a boy; ordinary people, not any real or famous person) at x 78, x 83 and x 88, seen from the front, full figure, their faces clearly visible at y 48, looking towards the left. Between the two stations a long open stretch of straight track through flat green farmland, a few trees and electric poles standing only well behind the track. On the track, drawn whole and clearly apart from everything: a short Indian passenger train facing right, a red electric locomotive with a cream band at its right end and four red coaches with a cream band and a row of windows, from x 14 to x 42, its body from y 55 to y 66 (its middle at x 28, y 60), just leaving the left station. Nothing at all stands in front of the train or between the camera and the track: no pole, no tree, no person, no fence, no near platform; everything stands behind the track. Open clear pale blue sky above the train and the long track (x 12 to 72, y 12 to 48). The bottom 15 % of the picture is plain green grass. No text, no letters, no numbers, no logos, no signs, no name boards anywhere, no captions, no watermark.",
+    "svg": "",
+    "library": "",
+    "same_as": "",
+    "turn": 0,
+    "steps": [],
+    "parts": [
+     {"id": "rail", "name": "Train", "looks": "red passenger train: a red electric locomotive with a cream band and four red coaches, facing right", "seen": "side", "state": 0}
+    ]
+   },
+   "dive": {
+    "x": -1,
+    "y": -1
+   },
+   "enter": "",
+   "mood": "",
+   "sentences": [
+    {
+     "roman": "Acceleration ek kadam aage ki baat hai: yeh batata hai ki velocity khud time ke saath kitni tezi se badal rahi hai, chahe uski raftaar badle ya disha.",
+     "voice": "एक्सेलरेशन एक कदम आगे की बात है: यह बताता है कि वेलोसिटी ख़ुद टाइम के साथ कितनी तेज़ी से बदल रही है, चाहे उसकी रफ़्तार बदले या दिशा।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 50,
+      "y": 50,
+      "scale": 1.0
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [
+      {"part": "rail", "do": "go", "toward": [36.5, 59.7], "turns": 0, "rider": "", "with_part": "", "follow": false},
+      {"part": "rail", "do": "go", "toward": [52.0, 59.7], "turns": 0, "rider": "", "with_part": "", "follow": false}
+     ],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [
+      {
+       "text": "ACCELERATION",
+       "do": "show",
+       "on": "Acceleration",
+       "x": 50.0,
+       "y": 14.0,
+       "parts": [],
+       "to": [],
+       "colour": ""
+      }
+     ],
+     "sketch": [
+      {"id": "teer9a", "kind": "arrow", "points": [[32.0, 49.0], [40.0, 49.0]], "text": "", "style": "gold", "on": "baat", "hand": true, "colour": "#2e7d32"},
+      {"id": "teer9b", "kind": "arrow", "points": [[44.0, 49.0], [66.0, 49.0]], "text": "", "style": "gold", "on": "badal", "hand": true, "colour": "#2e7d32"},
+      {"id": "chamak9", "kind": "sparkle", "points": [[66.0, 49.0]], "text": "", "style": "gold", "on": "badal", "colour": "#ef6c00"},
+      {"id": "chamak9b", "kind": "sparkle", "points": [[55.0, 49.0]], "text": "", "style": "gold", "on": "raftaar", "colour": "#ef6c00"}
+     ],
+     "unsketch": [
+      {"id": "teer9a", "how": "fade", "on": "velocity"}
+     ],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [
+      {
+       "kind": "whoosh",
+       "on": "kitni"
+      }
+     ],
+     "voices": []
+    }
+   ],
+   "frame": {
+    "things": [
+     [
+      9.6,
+      51.6,
+      50.0,
+      64.4
+     ]
+    ],
+    "subject": null
+   }
+  },
+  {
+   "id": "S5",
+   "title": "Gend ka uchhaal",
+   "key": "Seedha upar phenki gend chotti par ek pal rukti hai aur phir neeche lautti hai: uski disha palat gayi, toh velocity badl",
+   "covers": [
+    0,
+    1
+   ],
+   "place": "Gend ka uchhaal",
+   "aside": true,
+   "analogy": false,
+   "visual": {
+    "type": "photo",
+    "image_prompt": "16:9 real photograph, natural colours, everything sharp, soft daylight. A wide open courtyard (aangan) of an Indian house seen from the side at standing height: a plain warm ochre wall along the back up to y 40, a deep clear blue sky above it. A generic Indian boy of about 12 (not any real or famous person), in a yellow t-shirt and dark shorts, stands left of the middle (his body from x 28 to x 44, his head from y 24 to y 36, his feet at y 84), seen from the side and a little from the front, his face clearly visible at x 36, y 30, mouth closed, looking up. His right forearm is held out to his right, elbow bent, the hand open and flat with its palm facing up at x 56, y 58, and on top of the flat palm rests one bright white tennis ball, the whole ball visible above the fingers (ball at x 56, y 55), the fingers flat, not curled round it. Straight above the ball, from the ball up to the top of the picture (x 48 to 64, y 4 to 52), there is only clear empty air and sky: nothing hangs or stands there, no branch, no wire, no roof edge, no bird (the top of the ball's climb at x 56, y 10). Clear empty air also to the right of the ball's path (x 62 to 90, y 12 to 70). The bottom 15 % is the plain stone floor of the courtyard. No other people. No text, no letters, no numbers, no logos anywhere, no captions, no watermark.",
+    "svg": "",
+    "library": "",
+    "same_as": "",
+    "turn": 0,
+    "steps": [],
+    "parts": [
+     {
+      "id": "gend",
+      "name": "Gend",
+      "looks": "white tennis ball resting on the boy's open palm",
+      "seen": "front",
+      "state": 0
+     }
+    ]
+   },
+   "dive": {
+    "x": -1,
+    "y": -1
+   },
+   "enter": "",
+   "mood": "",
+   "sentences": [
+    {
+     "roman": "Seedha upar phenki gend chotti par ek pal rukti hai aur phir neeche lautti hai: uski disha palat gayi, toh velocity badli, aur yahan bhi acceleration hai.",
+     "voice": "सीधा ऊपर फेंकी गेंद चोटी पर एक पल रुकती है और फिर नीचे लौटती है: उसकी दिशा पलट गई, तो वेलोसिटी बदली, और यहाँ भी एक्सेलरेशन है।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 50,
+      "y": 45,
+      "scale": 1.0
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [
+      {"part": "gend", "do": "go", "toward": [47.81, 9.0], "turns": 0, "rider": "", "with_part": "", "follow": false},
+      {"part": "gend", "do": "go", "toward": [47.81, 43.59], "turns": 0, "rider": "", "with_part": "", "follow": false}
+     ],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [
+      {"id": "up1", "kind": "arrow", "points": [[53.5, 41.0], [53.5, 27.0]], "text": "", "style": "gold", "on": "upar", "hand": true, "colour": "#2e7d32"},
+      {"id": "up2", "kind": "arrow", "points": [[53.5, 20.0], [53.5, 15.0]], "text": "", "style": "gold", "on": "chotti", "hand": true, "colour": "#2e7d32"},
+      {"id": "dn1", "kind": "arrow", "points": [[53.5, 14.0], [53.5, 20.0]], "text": "", "style": "gold", "on": "neeche", "hand": true, "colour": "#2e7d32"},
+      {"id": "dn2", "kind": "arrow", "points": [[53.5, 26.0], [53.5, 41.0]], "text": "", "style": "gold", "on": "lautti", "hand": true, "colour": "#2e7d32"},
+      {"id": "chamak10", "kind": "sparkle", "points": [[47.8, 9.0]], "text": "", "style": "gold", "on": "palat", "colour": "#ef6c00"}
+     ],
+     "unsketch": [
+      {"id": "up1", "how": "fade", "on": "chotti"},
+      {"id": "up2", "how": "fade", "on": "pal"},
+      {"id": "dn1", "how": "fade", "on": "lautti"}
+     ],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": []
+    }
+   ],
+   "frame": {
+    "things": [
+     [
+      46.4,
+      41.6,
+      49.2,
+      45.2
+     ]
+    ],
+    "subject": null
+   }
+  },
+  {
+   "id": "S6",
+   "title": "Manch: Station se nikal kar tez hoti, agle station ke paas dheemi hoti train",
+   "key": "Station se nikalti train har pal thodi tez hoti jaati hai, toh uski velocity badal rahi hai.",
+   "covers": [
+    0,
+    1
+   ],
+   "place": "Manch: Station se nikal kar tez hoti, agle station ke paas dheemi hoti train",
+   "aside": true,
+   "analogy": false,
+   "visual": {
+    "type": "manch",
+    "manch": {
+     "gati": "keph102_2_1",
+     "jagah": "rail2",
+     "plate": "plate-rail2",
+     "from": 0,
+     "movers": [
+      {
+       "id": "local",
+       "cheez": "local",
+       "lane": "near",
+       "engine": "engine-red",
+       "anumaan": true,
+       "coach": "coach-red",
+       "coach_m": 23.0,
+       "engine_m": 20.0,
+       "naam": "local train",
+       "colour": "#c62828",
+       "train_m": 230.0
+      }
+     ],
+     "fixtures": [],
+     "cams": [
+      {
+       "line": 0,
+       "mode": "ground",
+       "w": 120,
+       "movers": [
+        "local"
+       ]
+      },
+      {
+       "line": 1,
+       "mode": "ground",
+       "w": 120,
+       "movers": [
+        "local"
+       ]
+      },
+      {
+       "line": 2,
+       "mode": "ground",
+       "w": 120,
+       "movers": [
+        "local"
+       ]
+      }
+     ],
+     "views": [
+      {
+       "line": 0,
+       "text": "Zameen se",
+       "colour": "#2e7d32"
+      }
+     ],
+     "cards": [
+      {"line": 2, "text": "Velocity badli → acceleration", "x": 0.4, "y": 0.24}
+     ],
+     "marks": {
+      "number_line": {
+       "y": 0.78,
+       "zero": 0,
+       "step": 20,
+       "label": "0"
+      },
+      "clock": true,
+      "graph": {
+       "title": "x–t graph (gati model se)",
+       "big": [],
+       "vt": [],
+       "marks": []
+      }
+     },
+     "anchors": [
+      {"line": 0, "t": 0.0},
+      {"line": 1, "t": 40.0},
+      {"line": 2, "t": 118.0}
+     ],
+     "anchor": {
+      "line": 0,
+      "t": 0.0
+     },
+     "numbers_from": 3,
+     "unit": "m/s"
+    }
+   },
+   "enter": "",
+   "mood": "",
+   "sentences": [
+    {
+     "roman": "Station se nikalti train har pal thodi tez hoti jaati hai, toh uski velocity badal rahi hai.",
+     "voice": "स्टेशन से निकलती ट्रेन हर पल थोड़ी तेज़ होती जाती है, तो उसकी वेलोसिटी बदल रही है।",
+     "zoom": {
+      "x": 50,
+      "y": 50,
+      "scale": 1.0
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [
+      {
+       "kind": "whoosh",
+       "on": "thodi"
+      }
+     ],
+     "voices": [],
+     "stage_texts": [
+      "Zameen se",
+      "local train"
+     ]
+    },
+    {
+     "roman": "Agle station ke paas woh dheemi hoti hai.",
+     "voice": "अगले स्टेशन के पास वो धीमी होती है।",
+     "zoom": {
+      "x": 50,
+      "y": 50,
+      "scale": 1.0
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "stage_texts": [
+      "Zameen se",
+      "local train"
+     ]
+    },
+    {
+     "roman": "Tab bhi velocity badalti hai, toh tab bhi acceleration hai.",
+     "voice": "तब भी वेलोसिटी बदलती है, तो तब भी एक्सेलरेशन है।",
+     "zoom": {
+      "x": 50,
+      "y": 50,
+      "scale": 1.0
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [
+      {
+       "kind": "chime",
+       "on": "Tab"
+      }
+     ],
+     "voices": [],
+     "stage_texts": [
+      "Zameen se",
+      "local train"
+     ]
+    }
+   ],
+   "dive": {
+    "x": -1,
+    "y": -1
+   }
+  },
+  {
+   "id": "S7",
+   "title": "Teen dabbe",
+   "key": "Inhe theek-theek kaise naapte hain, yeh aage hum dekhenge.",
+   "covers": [
+    0,
+    1
+   ],
+   "place": "Teen dabbe",
+   "aside": false,
+   "visual": {
+    "type": "cutaway",
+    "image_prompt": "16:9 photoreal studio photograph on a plain soft light-grey seamless background, soft even daylight, gentle soft shadows, everything sharp, matte surfaces, not glossy. Three large closed cube-shaped boxes of matte painted wood stand in one row across the upper middle, clearly apart with gaps between them, each with a plain flat front face with nothing on it: a deep blue box (x 12 to 32, y 16 to 50, its middle at x 22, y 33), a green box (x 40 to 60, y 16 to 50, its middle at x 50, y 33) and an orange box (x 68 to 88, y 16 to 50, its middle at x 78, y 33). Plain empty background above each box (y 3 to 13). In front of the orange box, on the floor at the lower right (x 70 to 88, y 60 to 78), a small closed golden box like a jewellery chest, its hinged lid shut, plain, nothing on it (its lid's top at x 79, y 62, its middle at x 79, y 70). At the lower left (x 12 to 44, y 64 to 74), a small model of a short straight railway track lying from left to right, a tiny red train at its left end and four tiny purple marker flags standing along the track at growing gaps (the train's position marks, their middle at x 30, y 68). The floor between the model track and the green and orange boxes (x 30 to 66, y 52 to 62) is plain and empty, for arrows drawn later. The bottom 15 % is plain light-grey floor. No people. No text, no letters, no numbers, no logos anywhere, no captions, no watermark.",
+    "svg": "",
+    "library": "",
+    "same_as": "S2",
+    "turn": 0,
+    "steps": [],
+    "parts": []
+   },
+   "dive": {
+    "x": -1,
+    "y": -1
+   },
+   "enter": "",
+   "mood": "",
+   "sentences": [
+    {
+     "roman": "Inhe theek-theek kaise naapte hain, yeh aage hum dekhenge.",
+     "voice": "इन्हें ठीक-ठीक कैसे नापते हैं, यह आगे हम देखेंगे।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 66,
+      "y": 44,
+      "scale": 1.1
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [
+      {"id": "naap14a", "kind": "icon", "points": [[50.0, 34.0]], "icon": "sawaal", "text": "", "style": "gold", "on": "naapte", "size": 6},
+      {"id": "naap14b", "kind": "icon", "points": [[81.5, 34.0]], "icon": "sawaal", "text": "", "style": "gold", "on": "naapte", "size": 6},
+      {"id": "aage14", "kind": "arrow", "points": [[48.0, 69.0], [70.0, 69.0]], "text": "", "style": "gold", "on": "aage", "hand": true}
+     ],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": []
+    }
+   ],
+   "abstract": true,
+   "frame": {
+    "things": [
+     [
+      70.9,
+      25.0,
+      92.5,
+      61.9
+     ],
+     [
+      76.6,
+      74.4,
+      91.7,
+      86.7
+     ],
+     [
+      7.2,
+      25.0,
+      28.9,
+      61.9
+     ],
+     [
+      75.6,
+      69.2,
+      91.7,
+      78.3
+     ],
+     [
+      38.9,
+      25.0,
+      60.8,
+      62.2
+     ]
+    ],
+    "subject": [
+     7.2,
+     25.0,
+     92.5,
+     86.7
+    ]
+   }
+  },
+  {
+   "id": "S8",
+   "title": "Manch: Seedhi patri par daudti train: rectilinear motion",
+   "key": "Ab ek shart: is chapter mein hum sirf seedhi line par chalne wali cheezon ko padhenge.",
+   "covers": [
+    0,
+    1
+   ],
+   "place": "Manch: Seedhi patri par daudti train: rectilinear motion",
+   "aside": true,
+   "analogy": false,
+   "visual": {
+    "type": "manch",
+    "manch": {
+     "gati": "keph102_2_1",
+     "jagah": "rail2",
+     "plate": "plate-rail2",
+     "from": 0,
+     "movers": [
+      {
+       "id": "aapki",
+       "cheez": "aapki",
+       "lane": "near",
+       "engine": "engine-red",
+       "coach": "coach-red",
+       "coach_m": 23.0,
+       "engine_m": 20.0,
+       "naam": "aapki train",
+       "colour": "#c62828",
+       "tags": {
+        "front": "engine",
+        "tail": "aakhri dibba"
+       }
+      }
+     ],
+     "fixtures": [],
+     "cams": [
+      {
+       "line": 0,
+       "mode": "ground",
+       "w": 220
+      },
+      {
+       "line": 1,
+       "mode": "ground",
+       "w": 220
+      },
+      {
+       "line": 2,
+       "mode": "ground",
+       "w": 220
+      },
+      {
+       "line": 3,
+       "mode": "ground",
+       "w": 220
+      },
+      {
+       "line": 4,
+       "mode": "ground",
+       "w": 220
+      },
+      {
+       "line": 5,
+       "mode": "ground",
+       "w": 220
+      },
+      {
+       "line": 6,
+       "mode": "ground",
+       "w": 220
+      },
+      {
+       "line": 7,
+       "mode": "ground",
+       "w": 220
+      }
+     ],
+     "views": [
+      {
+       "line": 0,
+       "text": "Zameen se",
+       "colour": "#2e7d32"
+      }
+     ],
+     "cards": [
+      {"line": 0, "text": "Sirf seedhi line", "x": 0.4, "y": 0.24, "until": 1},
+      {"line": 2, "text": "Seedhi patri par train ✓ · seedha upar-neeche gend ✓", "x": 0.4, "y": 0.24, "until": 3},
+      {"line": 3, "text": "Mudta raasta: rectilinear nahi ✕", "x": 0.4, "y": 0.24, "until": 4},
+      {"line": 5, "text": "Bas ek number: nishaan se kitne metre, kis taraf", "x": 0.4, "y": 0.24, "until": 6},
+      {"line": 6, "text": "+ ek taraf, − doosri taraf", "x": 0.4, "y": 0.24, "until": 7},
+      {"line": 7, "text": "Raasta seedha → rectilinear (tez, dheemi ya ruki)", "x": 0.4, "y": 0.24}
+     ],
+     "marks": {
+      "number_line": {
+       "y": 0.78,
+       "zero": 0,
+       "step": 20,
+       "label": "0",
+       "plus": [
+        6
+       ],
+       "minus": [
+        6
+       ]
+      },
+      "clock": true,
+      "graph": {
+       "title": "x–t graph (gati model se)",
+       "big": [],
+       "vt": [],
+       "marks": []
+      }
+     },
+     "numbers_from": 8,
+     "unit": "m/s"
+    }
+   },
+   "enter": "",
+   "mood": "",
+   "sentences": [
+    {
+     "roman": "Ab ek shart: is chapter mein hum sirf seedhi line par chalne wali cheezon ko padhenge.",
+     "voice": "अब एक शर्त: इस चैप्टर में हम सिर्फ़ सीधी लाइन पर चलने वाली चीज़ों को पढ़ेंगे।",
+     "zoom": {
+      "x": 50,
+      "y": 50,
+      "scale": 1.0
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "stage_texts": [
+      "Zameen se",
+      "aapki train",
+      "engine",
+      "aakhri dibba"
+     ]
+    },
+    {
+     "roman": "Seedhi line par chalne ko rectilinear motion kehte hain: recti yaani seedha, aur linear yaani line wala.",
+     "voice": "सीधी लाइन पर चलने को रेक्टिलिनियर मोशन कहते हैं: रेक्टि यानी सीधा, और लीनियर यानी लाइन वाला।",
+     "words": [
+      {"text": "RECTILINEAR", "do": "show", "on": "rectilinear", "x": 40, "y": 42, "parts": [], "to": [], "colour": ""},
+      {"text": "RECTILINEAR", "do": "split", "on": "seedha", "x": 40, "y": 42, "parts": ["RECTI = seedha", "LINEAR = line wala"], "to": [], "colour": ""}
+     ],
+     "zoom": {
+      "x": 50,
+      "y": 50,
+      "scale": 1.0
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [
+      {
+       "kind": "glass",
+       "on": "rectilinear"
+      }
+     ],
+     "voices": [],
+     "stage_texts": [
+      "Zameen se",
+      "aapki train",
+      "engine",
+      "aakhri dibba"
+     ]
+    },
+    {
+     "roman": "Seedhi patri par daudti train rectilinear motion mein hai, aur seedha upar jaakar wapas girti gend bhi.",
+     "voice": "सीधी पटरी पर दौड़ती ट्रेन रेक्टिलिनियर मोशन में है, और सीधा ऊपर जाकर वापस गिरती गेंद भी।",
+     "words": [
+      {"text": "RECTI = seedha", "do": "gone", "on": "Seedhi", "x": 40, "y": 42, "parts": [], "to": [], "colour": ""},
+      {"text": "LINEAR = line wala", "do": "gone", "on": "Seedhi", "x": 40, "y": 42, "parts": [], "to": [], "colour": ""}
+     ],
+     "zoom": {
+      "x": 50,
+      "y": 50,
+      "scale": 1.0
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "stage_texts": [
+      "Zameen se",
+      "aapki train",
+      "engine",
+      "aakhri dibba"
+     ]
+    },
+    {
+     "roman": "Mod par ghoomti train nahi, kyunki uska raasta mud jaata hai.",
+     "voice": "मोड़ पर घूमती ट्रेन नहीं, क्योंकि उसका रास्ता मुड़ जाता है।",
+     "zoom": {
+      "x": 50,
+      "y": 50,
+      "scale": 1.0
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "stage_texts": [
+      "Zameen se",
+      "aapki train",
+      "engine",
+      "aakhri dibba"
+     ]
+    },
+    {
+     "roman": "Seedhi line hi kyon?",
+     "voice": "सीधी लाइन ही क्यों?",
+     "zoom": {
+      "x": 50,
+      "y": 50,
+      "scale": 1.0
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "stage_texts": [
+      "Zameen se",
+      "aapki train",
+      "engine",
+      "aakhri dibba"
+     ]
+    },
+    {
+     "roman": "Seedhi line isliye, kyunki us par position batane ke liye bas ek number kaafi hai: nishaan se kitne metre, aur kis taraf.",
+     "voice": "सीधी लाइन इसलिए, क्योंकि उस पर पोज़िशन बताने के लिए बस एक नंबर काफ़ी है: निशान से कितने मीटर, और किस तरफ़।",
+     "zoom": {
+      "x": 50,
+      "y": 50,
+      "scale": 1.0
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "stage_texts": [
+      "Zameen se",
+      "aapki train",
+      "engine",
+      "aakhri dibba"
+     ]
+    },
+    {
+     "roman": "Ek taraf ko hum plus kehte hain aur doosri ko minus, bilkul number line ki tarah.",
+     "voice": "एक तरफ़ को हम प्लस कहते हैं और दूसरी को माइनस, बिल्कुल नंबर लाइन की तरह।",
+     "zoom": {
+      "x": 50,
+      "y": 50,
+      "scale": 1.0
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "stage_texts": [
+      "Zameen se",
+      "aapki train",
+      "engine",
+      "aakhri dibba",
+      "+ disha"
+     ]
+    },
+    {
+     "roman": "Dhyan do, seedhi patri par train tez ho, dheemi ho ya ruke, motion rectilinear hi rehta hai, kyunki raasta seedha hai.",
+     "voice": "ध्यान दो, सीधी पटरी पर ट्रेन तेज़ हो, धीमी हो या रुके, मोशन रेक्टिलिनियर ही रहता है, क्योंकि रास्ता सीधा है।",
+     "zoom": {
+      "x": 50,
+      "y": 50,
+      "scale": 1.0
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [
+      {
+       "kind": "chime",
+       "on": "tez"
+      }
+     ],
+     "voices": [],
+     "stage_texts": [
+      "Zameen se",
+      "aapki train",
+      "engine",
+      "aakhri dibba",
+      "+ disha"
+     ]
+    }
+   ],
+   "dive": {
+    "x": -1,
+    "y": -1
+   }
+  },
+  {
+   "id": "S9",
+   "title": "Manch: Station se chali gaadi: velocity 0, 1, 2, 3",
+   "key": "Ab socho, station par ruki ek gaadi chal padti hai, aur uski velocity har second barabar 1 metre per second badhti hai: ",
+   "covers": [
+    0,
+    1
+   ],
+   "place": "Manch: Station se chali gaadi: velocity 0, 1, 2, 3",
+   "aside": true,
+   "analogy": false,
+   "visual": {
+    "type": "manch",
+    "manch": {
+     "gati": "keph102_2_1",
+     "jagah": "rail2",
+     "plate": "plate-rail2",
+     "from": 0,
+     "movers": [
+      {
+       "id": "gaadi",
+       "cheez": "gaadi",
+       "lane": "near",
+       "engine": "engine-red",
+       "coach": "coach-red",
+       "coach_m": 23.0,
+       "engine_m": 20.0,
+       "naam": "gaadi",
+       "colour": "#c62828",
+       "train_m": 230.0
+      }
+     ],
+     "fixtures": [],
+     "cams": [
+      {
+       "line": 0,
+       "mode": "ground",
+       "w": 40,
+       "look": "front",
+       "movers": [
+        "gaadi"
+       ]
+      },
+      {
+       "line": 1,
+       "mode": "ground",
+       "w": 40,
+       "look": "front",
+       "movers": [
+        "gaadi"
+       ]
+      },
+      {
+       "line": 2,
+       "mode": "ground",
+       "w": 40,
+       "look": "front",
+       "movers": [
+        "gaadi"
+       ]
+      },
+      {
+       "line": 3,
+       "mode": "ground",
+       "w": 40,
+       "look": "front",
+       "movers": [
+        "gaadi"
+       ]
+      },
+      {
+       "line": 4,
+       "mode": "ground",
+       "w": 40,
+       "look": "front",
+       "movers": [
+        "gaadi"
+       ]
+      },
+      {
+       "line": 5,
+       "mode": "ground",
+       "w": 40,
+       "look": "front",
+       "movers": [
+        "gaadi"
+       ]
+      },
+      {
+       "line": 6,
+       "mode": "ground",
+       "w": 40,
+       "look": "front",
+       "movers": [
+        "gaadi"
+       ]
+      },
+      {
+       "line": 7,
+       "mode": "ground",
+       "w": 40,
+       "look": "front",
+       "movers": [
+        "gaadi"
+       ]
+      }
+     ],
+     "views": [
+      {
+       "line": 0,
+       "text": "Zameen se",
+       "colour": "#2e7d32"
+      }
+     ],
+     "cards": [
+      {"line": 0, "text": "Velocity har second +1 m/s: 0, 1, 2, 3 m/s", "x": 0.4, "y": 0.24, "until": 1},
+      {"line": 2, "text": "Socha: har second 1 m, toh 3 s mein 3 m?", "x": 0.4, "y": 0.24, "until": 3},
+      {"line": 3, "text": "0 s → 0 m · 1 s → 0.5 m · 2 s → 2 m · 3 s → 4.5 m", "x": 0.4, "y": 0.24, "until": 4},
+      {"line": 4, "text": "Har second +1 m/s velocity mein judta hai, doori mein nahi", "x": 0.4, "y": 0.24, "until": 5},
+      {"line": 7, "text": "Uniform = constant: school uniform sabke liye ek jaisi, yahan har second ek jaisa", "x": 0.4, "y": 0.24}
+     ],
+     "marks": {
+      "number_line": {
+       "y": 0.78,
+       "zero": 0,
+       "step": 2,
+       "label": "0"
+      },
+      "clock": true,
+      "graph": {
+       "title": "x–t graph (gati model se)",
+       "big": [],
+       "vt": [],
+       "marks": [
+        {
+         "line": 0,
+         "kind": "tangent",
+         "mover": "gaadi",
+         "t": 0.0
+        },
+        {
+         "line": 0,
+         "kind": "tangent",
+         "mover": "gaadi",
+         "t": 1.0
+        },
+        {
+         "line": 0,
+         "kind": "tangent",
+         "mover": "gaadi",
+         "t": 2.0
+        },
+        {
+         "line": 0,
+         "kind": "tangent",
+         "mover": "gaadi",
+         "t": 3.0
+        },
+        {
+         "line": 1,
+         "kind": "point",
+         "mover": "gaadi",
+         "t": 3.0
+        }
+       ]
+      }
+     },
+     "anchors": [
+      {"line": 0, "t": 0.0},
+      {"line": 1, "t": 3.0},
+      {"line": 2, "t": 3.01},
+      {"line": 3, "t": 3.02},
+      {"line": 4, "t": 3.03},
+      {"line": 5, "t": 3.04},
+      {"line": 6, "t": 3.05},
+      {"line": 7, "t": 3.06}
+     ],
+     "anchor": {
+      "line": 0,
+      "t": 0.0
+     },
+     "numbers_from": 0,
+     "unit": "m/s"
+    }
+   },
+   "enter": "",
+   "mood": "",
+   "sentences": [
+    {
+     "roman": "Ab socho, station par ruki ek gaadi chal padti hai, aur uski velocity har second barabar 1 metre per second badhti hai: 0, phir 1, phir 2, phir 3.",
+     "voice": "अब सोचो, स्टेशन पर रुकी एक गाड़ी चल पड़ती है, और उसकी वेलोसिटी हर सेकंड बराबर एक मीटर पर सेकंड बढ़ती है: ज़ीरो, फिर एक, फिर दो, फिर तीन।",
+     "zoom": {
+      "x": 50,
+      "y": 50,
+      "scale": 1.0
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "stage_texts": [
+      "Zameen se",
+      "gaadi: 0 km/h",
+      "Station par ruki gaadi chal padti hai: 0 second par velocity 0 · Velocity har second barabar 1 metre per second badhti hai …"
+     ]
+    },
+    {
+     "roman": "Pehle khud andaaza lagao: 3 second mein woh kitni door gayi?",
+     "voice": "पहले ख़ुद अंदाज़ा लगाओ: तीन सेकंड में वो कितनी दूर गई?",
+     "zoom": {
+      "x": 50,
+      "y": 50,
+      "scale": 1.0
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "stage_texts": [
+      "Zameen se",
+      "gaadi: 0 km/h",
+      "Andaaze ka sawaal itne samay ki doori poochhta hai: 3 second"
+     ]
+    },
+    {
+     "roman": "Aapne socha hoga 3 metre, jaise har second 1 metre.",
+     "voice": "आपने सोचा होगा तीन मीटर, जैसे हर सेकंड एक मीटर।",
+     "zoom": {
+      "x": 50,
+      "y": 50,
+      "scale": 1.0
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "stage_texts": [
+      "Zameen se",
+      "gaadi: 0 km/h",
+      "Aam galat andaaza: script kehti hai aapne socha hoga 3 metre …: 4.5 m"
+     ]
+    },
+    {
+     "roman": "Par 3 second mein woh 4.5 metre gayi: 0, 1, 2 aur 3 second par woh 0, 0.5, 2 aur 4.5 metre par thi.",
+     "voice": "पर तीन सेकंड में वो साढ़े चार मीटर गई: ज़ीरो, एक, दो और तीन सेकंड पर वो ज़ीरो, आधे, दो और साढ़े चार मीटर पर थी।",
+     "zoom": {
+      "x": 50,
+      "y": 50,
+      "scale": 1.0
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [
+      {
+       "kind": "glass",
+       "on": "4"
+      }
+     ],
+     "voices": [],
+     "stage_texts": [
+      "Zameen se",
+      "gaadi: 0 km/h",
+      "0 second par gaadi 0 metre par · 3 second mein gaadi 4.5 metre gayi"
+     ]
+    },
+    {
+     "roman": "Har second 1 velocity mein judta hai, doori mein nahi.",
+     "voice": "हर सेकंड एक वेलोसिटी में जुड़ता है, दूरी में नहीं।",
+     "zoom": {
+      "x": 50,
+      "y": 50,
+      "scale": 1.0
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "stage_texts": [
+      "Zameen se",
+      "gaadi: 0 km/h",
+      "Har second 1 velocity mein judta hai, doori mein nahi …"
+     ]
+    },
+    {
+     "roman": "Yaani position, velocity aur acceleration teen alag cheezein hain, aur unki units bhi alag: metre, metre per second, aur metre per second per second.",
+     "voice": "यानी पोज़िशन, वेलोसिटी और एक्सेलरेशन तीन अलग चीज़ें हैं, और उनकी यूनिट्स भी अलग: मीटर, मीटर पर सेकंड, और मीटर पर सेकंड पर सेकंड।",
+     "words": [
+      {"text": "position (m)", "do": "show", "on": "position", "x": 18, "y": 44, "parts": [], "to": [], "colour": "#1565c0"},
+      {"text": "velocity (m/s)", "do": "show", "on": "velocity", "x": 45, "y": 44, "parts": [], "to": [], "colour": "#2e7d32"},
+      {"text": "acceleration (m/s²)", "do": "show", "on": "acceleration", "x": 74, "y": 44, "parts": [], "to": [], "colour": "#ef6c00"}
+     ],
+     "zoom": {
+      "x": 50,
+      "y": 50,
+      "scale": 1.0
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "stage_texts": [
+      "Zameen se",
+      "gaadi: 0 km/h",
+      "Har second 1 velocity mein judta hai, doori mein nahi …"
+     ]
+    },
+    {
+     "roman": "Yahan acceleration har second ek jaisa raha; ek jaise acceleration ko uniform acceleration kehte hain.",
+     "voice": "यहाँ एक्सेलरेशन हर सेकंड एक जैसा रहा; एक जैसे एक्सेलरेशन को यूनिफ़ॉर्म एक्सेलरेशन कहते हैं।",
+     "words": [
+      {"text": "position (m)", "do": "gone", "on": "Yahan", "x": 18, "y": 44, "parts": [], "to": [], "colour": ""},
+      {"text": "velocity (m/s)", "do": "gone", "on": "Yahan", "x": 45, "y": 44, "parts": [], "to": [], "colour": ""},
+      {"text": "acceleration (m/s²)", "do": "gone", "on": "Yahan", "x": 74, "y": 44, "parts": [], "to": [], "colour": ""},
+      {"text": "UNIFORM ACCELERATION", "do": "show", "on": "uniform", "x": 40, "y": 44, "parts": [], "to": [], "colour": "#ef6c00"}
+     ],
+     "zoom": {
+      "x": 50,
+      "y": 50,
+      "scale": 1.0
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "stage_texts": [
+      "Zameen se",
+      "gaadi: 0 km/h",
+      "Har second 1 velocity mein judta hai, doori mein nahi …"
+     ]
+    },
+    {
+     "roman": "Uniform yaani constant: school uniform mein iska matlab sabke liye ek jaisi, yahan har second ek jaisa.",
+     "voice": "यूनिफ़ॉर्म यानी कॉन्स्टेंट: स्कूल यूनिफ़ॉर्म में इसका मतलब सबके लिए एक जैसी, यहाँ हर सेकंड एक जैसा।",
+     "zoom": {
+      "x": 50,
+      "y": 50,
+      "scale": 1.0
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "use",
+     "real_time": "",
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "stage_texts": [
+      "Zameen se",
+      "gaadi: 0 km/h",
+      "Har second 1 velocity mein judta hai, doori mein nahi …"
+     ]
+    }
+   ],
+   "dive": {
+    "x": -1,
+    "y": -1
+   }
+  },
+  {
+   "id": "S10",
+   "title": "Manch: Dheemi hoti train: velocity 3, 2, 1, 0",
+   "key": "Dheemi hoti train ki velocity har second barabar ghate, jaise 3, 2, 1, 0, toh woh bhi uniform acceleration hai.",
+   "covers": [
+    0,
+    1
+   ],
+   "place": "Manch: Dheemi hoti train: velocity 3, 2, 1, 0",
+   "aside": true,
+   "analogy": false,
+   "visual": {
+    "type": "manch",
+    "manch": {
+     "gati": "keph102_2_1",
+     "jagah": "rail2",
+     "plate": "plate-rail2",
+     "from": 0,
+     "movers": [
+      {
+       "id": "dheemi",
+       "cheez": "dheemi",
+       "lane": "near",
+       "engine": "engine-red",
+       "coach": "coach-red",
+       "coach_m": 23.0,
+       "engine_m": 20.0,
+       "naam": "dheemi train",
+       "colour": "#c62828",
+       "train_m": 230.0
+      }
+     ],
+     "fixtures": [],
+     "cams": [
+      {
+       "line": 0,
+       "mode": "ground",
+       "w": 40,
+       "look": "front",
+       "movers": [
+        "dheemi"
+       ]
+      },
+      {
+       "line": 1,
+       "mode": "ground",
+       "w": 40,
+       "look": "front",
+       "movers": [
+        "dheemi"
+       ]
+      },
+      {
+       "line": 2,
+       "mode": "ground",
+       "w": 40,
+       "look": "front",
+       "movers": [
+        "dheemi"
+       ]
+      }
+     ],
+     "views": [
+      {
+       "line": 0,
+       "text": "Zameen se",
+       "colour": "#2e7d32"
+      }
+     ],
+     "cards": [
+      {"line": 0, "text": "Velocity har second −1 m/s: 3, 2, 1, 0 m/s", "x": 0.4, "y": 0.24, "until": 1},
+      {"line": 1, "text": "Galat soch: uniform acceleration = ek jaisi velocity?", "x": 0.4, "y": 0.24, "until": 2},
+      {"line": 2, "text": "Velocity badli: 3 → 2 → 1 → 0 m/s · ek jaisa sirf badalne ki raftaar: har second −1 m/s", "x": 0.4, "y": 0.24}
+     ],
+     "marks": {
+      "number_line": {
+       "y": 0.78,
+       "zero": 0,
+       "step": 2,
+       "label": "0"
+      },
+      "clock": true,
+      "graph": {
+       "title": "x–t graph (gati model se)",
+       "big": [],
+       "vt": [],
+       "marks": [
+        {
+         "line": 0,
+         "kind": "tangent",
+         "mover": "dheemi",
+         "t": 0.0
+        },
+        {
+         "line": 0,
+         "kind": "tangent",
+         "mover": "dheemi",
+         "t": 1.0
+        },
+        {
+         "line": 0,
+         "kind": "tangent",
+         "mover": "dheemi",
+         "t": 2.0
+        },
+        {
+         "line": 0,
+         "kind": "tangent",
+         "mover": "dheemi",
+         "t": 3.0
+        }
+       ]
+      }
+     },
+     "anchors": [
+      {"line": 0, "t": 0.0},
+      {"line": 1, "t": 3.0},
+      {"line": 2, "t": 3.01}
+     ],
+     "anchor": {
+      "line": 0,
+      "t": 0.0
+     },
+     "numbers_from": 0,
+     "unit": "m/s"
+    }
+   },
+   "enter": "",
+   "mood": "",
+   "sentences": [
+    {
+     "roman": "Dheemi hoti train ki velocity har second barabar ghate, jaise 3, 2, 1, 0, toh woh bhi uniform acceleration hai.",
+     "voice": "धीमी होती ट्रेन की वेलोसिटी हर सेकंड बराबर घटे, जैसे तीन, दो, एक, ज़ीरो, तो वो भी यूनिफ़ॉर्म एक्सेलरेशन है।",
+     "zoom": {
+      "x": 50,
+      "y": 50,
+      "scale": 1.0
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "stage_texts": [
+      "Zameen se",
+      "dheemi train: 11 km/h",
+      "Dheemi hoti train: 0 second par velocity 3 metre per second · Velocity har second barabar 1 metre per second ghatti hai …"
+     ]
+    },
+    {
+     "roman": "Aksar bacche uniform acceleration ko ek jaisi velocity samajh lete hain.",
+     "voice": "अक्सर बच्चे यूनिफ़ॉर्म एक्सेलरेशन को एक जैसी वेलोसिटी समझ लेते हैं।",
+     "zoom": {
+      "x": 50,
+      "y": 50,
+      "scale": 1.0
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "stage_texts": [
+      "Zameen se",
+      "dheemi train: 11 km/h",
+      "Dheemi hoti train: 0 second par velocity 3 metre per second · Velocity har second barabar 1 metre per second ghatti hai …"
+     ]
+    },
+    {
+     "roman": "Par yahan velocity toh har second badal rahi hai; ek jaisi sirf uske badalne ki raftaar hai.",
+     "voice": "पर यहाँ वेलोसिटी तो हर सेकंड बदल रही है; एक जैसी सिर्फ़ उसके बदलने की रफ़्तार है।",
+     "zoom": {
+      "x": 50,
+      "y": 50,
+      "scale": 1.0
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [
+      {
+       "kind": "glass",
+       "on": "Par"
+      }
+     ],
+     "voices": [],
+     "stage_texts": [
+      "Zameen se",
+      "dheemi train: 11 km/h",
+      "Dheemi hoti train: 0 second par velocity 3 metre per second · Velocity har second barabar 1 metre per second ghatti hai …"
+     ]
+    }
+   ],
+   "dive": {
+    "x": -1,
+    "y": -1
+   }
+  },
+  {
+   "id": "S11",
+   "title": "Teen dabbe",
+   "key": "Seedhi line par uniform acceleration wale motion ke liye kuch simple equations mil jaati hain.",
+   "covers": [
+    0,
+    1
+   ],
+   "place": "Teen dabbe",
+   "aside": false,
+   "visual": {
+    "type": "cutaway",
+    "image_prompt": "16:9 photoreal studio photograph on a plain soft light-grey seamless background, soft even daylight, gentle soft shadows, everything sharp, matte surfaces, not glossy. Three large closed cube-shaped boxes of matte painted wood stand in one row across the upper middle, clearly apart with gaps between them, each with a plain flat front face with nothing on it: a deep blue box (x 12 to 32, y 16 to 50, its middle at x 22, y 33), a green box (x 40 to 60, y 16 to 50, its middle at x 50, y 33) and an orange box (x 68 to 88, y 16 to 50, its middle at x 78, y 33). Plain empty background above each box (y 3 to 13). In front of the orange box, on the floor at the lower right (x 70 to 88, y 60 to 78), a small closed golden box like a jewellery chest, its hinged lid shut, plain, nothing on it (its lid's top at x 79, y 62, its middle at x 79, y 70). At the lower left (x 12 to 44, y 64 to 74), a small model of a short straight railway track lying from left to right, a tiny red train at its left end and four tiny purple marker flags standing along the track at growing gaps (the train's position marks, their middle at x 30, y 68). The floor between the model track and the green and orange boxes (x 30 to 66, y 52 to 62) is plain and empty, for arrows drawn later. The bottom 15 % is plain light-grey floor. No people. No text, no letters, no numbers, no logos anywhere, no captions, no watermark.",
+    "svg": "",
+    "library": "",
+    "same_as": "S2",
+    "turn": 0,
+    "steps": [],
+    "parts": []
+   },
+   "dive": {
+    "x": -1,
+    "y": -1
+   },
+   "enter": "",
+   "mood": "",
+   "sentences": [
+    {
+     "roman": "Seedhi line par uniform acceleration wale motion ke liye kuch simple equations mil jaati hain.",
+     "voice": "सीधी लाइन पर यूनिफ़ॉर्म एक्सेलरेशन वाले मोशन के लिए कुछ सिंपल इक्वेशन्स मिल जाती हैं।",
+     "pins": [
+      {
+       "label": "simple equations",
+       "x": 83.5,
+       "y": 72.5,
+       "card": false,
+       "bubble": false,
+       "passing": true
+      }
+     ],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 58,
+      "y": 53,
+      "scale": 1.0
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [
+      {
+       "id": "area34",
+       "kind": "area",
+       "points": [
+        [
+         91.7,
+         77.8
+        ],
+        [
+         89.4,
+         78.3
+        ],
+        [
+         79.1,
+         78.3
+        ],
+        [
+         76.7,
+         77.8
+        ],
+        [
+         75.6,
+         69.4
+        ],
+        [
+         89.5,
+         69.2
+        ],
+        [
+         90.0,
+         69.7
+        ],
+        [
+         91.7,
+         74.4
+        ]
+       ],
+       "text": "",
+       "style": "gold",
+       "on": "simple"
+      }
+     ],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "names": [
+      {
+       "on": "acceleration",
+       "x": 81.5,
+       "y": 44.0,
+       "poly": [[92.5, 25.0], [92.3, 61.9], [70.9, 61.7], [71.1, 25.0]]
+      },
+      {
+       "on": "simple",
+       "x": 83.5,
+       "y": 72.5,
+       "poly": [
+        [
+         91.7,
+         77.8
+        ],
+        [
+         89.4,
+         78.3
+        ],
+        [
+         79.1,
+         78.3
+        ],
+        [
+         76.7,
+         77.8
+        ],
+        [
+         75.6,
+         69.4
+        ],
+        [
+         89.5,
+         69.2
+        ],
+        [
+         90.0,
+         69.7
+        ],
+        [
+         91.7,
+         74.4
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "roman": "Inhe hum aage dekhenge.",
+     "voice": "इन्हें हम आगे देखेंगे।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 80,
+      "y": 75,
+      "scale": 1.25
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [
+      {"id": "taala35", "kind": "icon", "points": [[83.5, 73.0]], "icon": "taala", "text": "", "style": "gold", "on": "aage", "size": 5}
+     ],
+     "unsketch": [
+      {
+       "id": "area34",
+       "how": "fade",
+       "on": ""
+      }
+     ],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": []
+    }
+   ],
+   "abstract": true,
+   "frame": {
+    "things": [
+     [
+      70.9,
+      25.0,
+      92.5,
+      61.9
+     ],
+     [
+      76.6,
+      74.4,
+      91.7,
+      86.7
+     ],
+     [
+      7.2,
+      25.0,
+      28.9,
+      61.9
+     ],
+     [
+      75.6,
+      69.2,
+      91.7,
+      78.3
+     ],
+     [
+      38.9,
+      25.0,
+      60.8,
+      62.2
+     ]
+    ],
+    "subject": [
+     7.2,
+     25.0,
+     92.5,
+     86.7
+    ]
+   }
+  },
+  {
+   "id": "S12",
+   "title": "Do patriyan",
+   "key": "Aur aakhir mein, motion ke relative nature ko samajhne ke liye relative velocity ka concept aata hai.",
+   "covers": [
+    0,
+    1
+   ],
+   "place": "Do patriyan",
+   "aside": true,
+   "analogy": false,
+   "visual": {
+    "type": "photo",
+    "image_prompt": "16:9 wide real photograph, natural colours, documentary quality, everything sharp, soft morning daylight from the left. Two separate straight railway tracks run side by side, perfectly straight and level from the left edge to the right edge, across flat green farmland in North India, seen from the side from a raised viewpoint, as from a low hill, so both tracks and both trains are fully in view: the near track's rails at y 72, the far track's rails at y 53, a strip of green grass between the two tracks. Both tracks run in empty from the left edge (x 0 to 10, their left ends at x 6, y 62). On the near track, drawn whole: a red Indian passenger train facing right, a red electric locomotive with a cream band at its right end and four red coaches with a cream band and a row of windows on the side facing us, from x 12 to x 50, its body from y 61 to y 72 (its middle at x 31, y 66). On the far track, drawn whole and wholly visible above the red train, never hidden by it: a yellow Indian passenger train facing right, a yellow locomotive with a maroon band and four yellow coaches with a maroon band, from x 16 to x 54, its body from y 43 to y 53 (its middle at x 35, y 48). The two trains are wholly separate, the grass strip between them, nothing overlapping. To the right of both trains the two tracks run on empty to the right edge (x 56 to 100, the tracks' right ends at x 92, y 62). Open clear air above the yellow train (x 16 to 60, y 32 to 41). Nothing stands in front of either train: no pole, no tree, no person, no fence; a few trees and electric poles stand only far behind the far track. A wide clear pale sky with distant fields in the upper part (y 3 to 28, its right side clear at x 74, y 14). The bottom 15 % is plain green wheat field. No people. No text, no letters, no numbers, no logos, no signs anywhere, no captions, no watermark.",
+    "svg": "",
+    "library": "",
+    "same_as": "",
+    "turn": 0,
+    "steps": [],
+    "parts": [
+     {
+      "id": "laal",
+      "name": "Train",
+      "looks": "red passenger train on the near track: a red electric locomotive with a cream band and four red coaches, facing right",
+      "seen": "side",
+      "state": 0
+     },
+     {
+      "id": "peeli",
+      "name": "Doosri train",
+      "looks": "yellow passenger train on the far track: a yellow locomotive and four yellow coaches with a maroon band, facing right",
+      "seen": "side",
+      "state": 0
+     }
+    ]
+   },
+   "dive": {
+    "x": -1,
+    "y": -1
+   },
+   "enter": "",
+   "mood": "",
+   "sentences": [
+    {
+     "roman": "Aur aakhir mein, motion ke relative nature ko samajhne ke liye relative velocity ka concept aata hai.",
+     "voice": "और आख़िर में, मोशन के रिलेटिव नेचर को समझने के लिए रिलेटिव वेलोसिटी का कॉन्सेप्ट आता है।",
+     "pins": [
+      {
+       "label": "relative velocity",
+       "x": 60.0,
+       "y": 18.0,
+       "card": false,
+       "bubble": false,
+       "passing": true
+      }
+     ],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 50,
+      "y": 55,
+      "scale": 1.0
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [
+      {"part": "laal", "do": "push", "toward": [55.0, 66.28], "turns": 0, "rider": "", "with_part": "peeli", "follow": false},
+      {"part": "peeli", "do": "go", "toward": [56.31, 53.24], "turns": 0, "rider": "", "with_part": "", "follow": false}
+     ],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [],
+     "sketch": [],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": [],
+     "names": [
+      {
+       "on": "relative",
+       "x": 60.0,
+       "y": 18.0
+      }
+     ]
+    }
+   ],
+   "frame": {
+    "things": [
+     [
+      3.8,
+      57.0,
+      79.2,
+      71.2
+     ],
+     [
+      11.2,
+      45.8,
+      74.2,
+      57.2
+     ]
+    ],
+    "subject": null
+   }
+  },
+  {
+   "id": "S13",
+   "title": "Kisaan ka khet",
+   "key": "Relative nature wahi baat hai jo humne train mein dekhi: chalna ya rukna is par tika hai ki kis nishaan se dekh rahe ho.",
+   "covers": [
+    0,
+    1
+   ],
+   "place": "Kisaan ka khet",
+   "aside": true,
+   "analogy": false,
+   "visual": {
+    "type": "cutaway",
+    "image_prompt": "16:9 wide photoreal image, natural colours, soft morning daylight from the left, everything sharp, like a real photograph with one clean cutaway. A straight railway track runs perfectly level from the left edge to the right edge at y 52, seen from the side across a green wheat field in North India. On it stands a red Indian passenger train facing right, a red electric locomotive with a cream band at its right end (x 80 to 92) and red coaches with a cream band (x 18 to 80), its body from y 26 to y 52. The near side wall of the middle coach (x 46 to 78) is cut away cleanly, like a cutaway film set, so its inside is seen in daylight: two facing seats; on the left seat a generic Indian uncle in his fifties (not any real or famous person) in a white kurta, sitting, smiling, his face clearly visible at x 54, y 37; on the right seat, facing him, a generic Indian boy of about 11 in a yellow t-shirt, sitting still, his face clearly visible at x 68, y 39; a small purple flag fixed on the coach's inside back wall between them at x 61, y 32. The other coaches have whole closed walls and windows. In the front, in the wheat field at the lower left, a generic Indian farmer (not any real or famous person) standing still, full figure, in a white dhoti and white shirt with a green turban, at x 16 (his head at y 57, his face clearly visible at x 16, y 60, turned towards the train; his feet at y 82); beside him at x 25 a small purple flag on a thin pole planted in the field, its cloth at y 60 to 65. The farmer and his flag stand wholly below the track and never overlap the train. Open clear sky above the train (y 4 to 22). The bottom 15 % is plain wheat field. No other people. No text, no letters, no numbers, no logos, no signs anywhere, no captions, no watermark.",
+    "svg": "",
+    "library": "",
+    "same_as": "",
+    "turn": 0,
+    "steps": [],
+    "parts": []
+   },
+   "dive": {
+    "x": -1,
+    "y": -1
+   },
+   "enter": "",
+   "mood": "",
+   "sentences": [
+    {
+     "roman": "Relative nature wahi baat hai jo humne train mein dekhi: chalna ya rukna is par tika hai ki kis nishaan se dekh rahe ho.",
+     "voice": "रिलेटिव नेचर वही बात है जो हमने ट्रेन में देखी: चलना या रुकना इस पर टिका है कि किस निशान से देख रहे हो।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 50,
+      "y": 50,
+      "scale": 1.0
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "prerequisite",
+     "real_time": "",
+     "to_step": -1,
+     "words": [
+      {
+       "text": "relative",
+       "do": "show",
+       "on": "Relative",
+       "x": 20.3,
+       "y": 27.8,
+       "parts": [],
+       "to": [],
+       "colour": ""
+      }
+     ],
+     "sketch": [
+      {"id": "naap37a", "kind": "measure", "points": [[25.0, 67.5], [66.4, 50.5]], "text": "", "style": "gold", "on": "chalna", "hand": true},
+      {"id": "naap37at", "kind": "text", "points": [[46.0, 66.0]], "text": "kisaan ke nishaan se: chalta", "style": "gold", "on": "chalna"},
+      {"id": "naap37b", "kind": "measure", "points": [[60.0, 46.5], [66.0, 48.5]], "text": "", "style": "gold", "on": "rukna", "hand": true},
+      {"id": "naap37bt", "kind": "text", "points": [[63.0, 33.0]], "text": "uncle ke nishaan se: ruka", "style": "gold", "on": "rukna"}
+     ],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [],
+     "voices": []
+    }
+   ],
+   "frame": {
+    "things": [
+     [
+      66.2,
+      49.4,
+      68.3,
+      55.8
+     ],
+     [
+      22.5,
+      67.5,
+      26.2,
+      73.6
+     ],
+     [
+      47.8,
+      45.3,
+      65.8,
+      56.4
+     ]
+    ],
+    "subject": [
+     22.5,
+     45.3,
+     68.3,
+     73.6
+    ]
+   }
+  },
+  {
+   "id": "S14",
+   "title": "Do patriyan",
+   "key": "Relative velocity yaani ek chalti cheez doosri chalti cheez se dekhne par kitni velocity se chalti dikhti hai.",
+   "covers": [
+    0,
+    1
+   ],
+   "place": "Do patriyan",
+   "aside": true,
+   "analogy": false,
+   "visual": {
+    "type": "photo",
+    "image_prompt": "16:9 wide real photograph, natural colours, documentary quality, everything sharp, soft morning daylight from the left. Two separate straight railway tracks run side by side, perfectly straight and level from the left edge to the right edge, across flat green farmland in North India, seen from the side from a raised viewpoint, as from a low hill, so both tracks and both trains are fully in view: the near track's rails at y 72, the far track's rails at y 53, a strip of green grass between the two tracks. Both tracks run in empty from the left edge (x 0 to 10, their left ends at x 6, y 62). On the near track, drawn whole: a red Indian passenger train facing right, a red electric locomotive with a cream band at its right end and four red coaches with a cream band and a row of windows on the side facing us, from x 12 to x 50, its body from y 61 to y 72 (its middle at x 31, y 66). On the far track, drawn whole and wholly visible above the red train, never hidden by it: a yellow Indian passenger train facing right, a yellow locomotive with a maroon band and four yellow coaches with a maroon band, from x 16 to x 54, its body from y 43 to y 53 (its middle at x 35, y 48). The two trains are wholly separate, the grass strip between them, nothing overlapping. To the right of both trains the two tracks run on empty to the right edge (x 56 to 100, the tracks' right ends at x 92, y 62). Open clear air above the yellow train (x 16 to 60, y 32 to 41). Nothing stands in front of either train: no pole, no tree, no person, no fence; a few trees and electric poles stand only far behind the far track. A wide clear pale sky with distant fields in the upper part (y 3 to 28, its right side clear at x 74, y 14). The bottom 15 % is plain green wheat field. No people. No text, no letters, no numbers, no logos, no signs anywhere, no captions, no watermark.",
+    "svg": "",
+    "library": "",
+    "same_as": "S12",
+    "turn": 0,
+    "steps": [],
+    "parts": [
+     {
+      "id": "laal",
+      "name": "Train",
+      "looks": "red passenger train on the near track: a red electric locomotive with a cream band and four red coaches, facing right",
+      "seen": "side",
+      "state": 0
+     },
+     {
+      "id": "peeli",
+      "name": "Doosri train",
+      "looks": "yellow passenger train on the far track: a yellow locomotive and four yellow coaches with a maroon band, facing right",
+      "seen": "side",
+      "state": 0
+     }
+    ]
+   },
+   "dive": {
+    "x": -1,
+    "y": -1
+   },
+   "enter": "",
+   "mood": "",
+   "sentences": [
+    {
+     "roman": "Relative velocity yaani ek chalti cheez doosri chalti cheez se dekhne par kitni velocity se chalti dikhti hai.",
+     "voice": "रिलेटिव वेलोसिटी यानी एक चलती चीज़ दूसरी चलती चीज़ से देखने पर कितनी वेलोसिटी से चलती दिखती है।",
+     "pins": [],
+     "arrows": [],
+     "effects": [],
+     "focus": [],
+     "zoom": {
+      "x": 50,
+      "y": 50,
+      "scale": 1.0
+     },
+     "moves": [],
+     "grows": [],
+     "fuses": [],
+     "reacts": [],
+     "cycles": [],
+     "acts": [
+      {"part": "laal", "do": "push", "toward": [47.73, 66.28], "turns": 0, "rider": "", "with_part": "peeli", "follow": false},
+      {"part": "peeli", "do": "go", "toward": [61.04, 53.24], "turns": 0, "rider": "", "with_part": "", "follow": false},
+      {"part": "laal", "do": "go", "toward": [53.73, 66.28], "turns": 0, "rider": "", "with_part": "", "follow": false}
+     ],
+     "step": 0,
+     "count": {
+      "x": 50,
+      "y": 86,
+      "groups": [],
+      "then": []
+     },
+     "teaches": [],
+     "beyond": "",
+     "part": "concept",
+     "real_time": "",
+     "to_step": -1,
+     "words": [
+      {
+       "text": "RELATIVE VELOCITY",
+       "do": "show",
+       "on": "Relative",
+       "x": 50.0,
+       "y": 14.0,
+       "parts": [],
+       "to": [],
+       "colour": ""
+      }
+     ],
+     "sketch": [
+      {"id": "nazar38", "kind": "line", "points": [[60.0, 64.5], [64.0, 52.0]], "text": "", "style": "gold", "on": "dekhne", "hand": true},
+      {"id": "teer38", "kind": "arrow", "points": [[66.0, 43.0], [73.0, 43.0]], "text": "", "style": "gold", "on": "dikhti", "hand": true, "colour": "#2e7d32"},
+      {"id": "teer38t", "kind": "text", "points": [[69.5, 38.5]], "text": "laal train se", "style": "gold", "on": "dikhti"}
+     ],
+     "unsketch": [],
+     "board": {
+      "add": [],
+      "lit": ""
+     },
+     "sounds": [
+      {
+       "kind": "whoosh",
+       "on": "doosri"
+      }
+     ],
+     "voices": []
+    }
+   ],
+   "frame": {
+    "things": [
+     [
+      3.8,
+      57.0,
+      79.2,
+      71.2
+     ],
+     [
+      11.2,
+      45.8,
+      74.2,
+      57.2
+     ]
+    ],
+    "subject": null
+   }
+  }
+ ],
+ "cheezein": {
+  "roz.train": {
+   "names": [
+    "Train"
+   ],
+   "lines": [
+    1,
+    2,
+    3,
+    4,
+    6,
+    7,
+    8,
+    9,
+    11,
+    12,
+    13,
+    15,
+    16,
+    17,
+    18,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    31,
+    32,
+    36,
+    38
+   ]
+  },
+  "abstract.nishaan": {
+   "names": [
+    "Nishaan"
+   ],
+   "lines": [
+    1,
+    4,
+    8,
+    20,
+    21,
+    37
+   ]
+  },
+  "roz.ghadi": {
+   "names": [
+    "Ghadi"
+   ],
+   "lines": [
+    1,
+    3,
+    4,
+    23,
+    24,
+    26,
+    29,
+    31
+   ]
+  },
+  "roz.patri": {
+   "names": [
+    "Patri"
+   ],
+   "lines": [
+    2,
+    3,
+    15,
+    16,
+    17,
+    19,
+    22
+   ]
+  },
+  "roz.station": {
+   "names": [
+    "Station"
+   ],
+   "lines": [
+    2,
+    11,
+    12
+   ]
+  },
+  "abstract.velocity-ka-dabba": {
+   "names": [
+    "Velocity ka dabba"
+   ],
+   "lines": [
+    5,
+    14,
+    28,
+    34
+   ]
+  },
+  "abstract.acceleration-ka-dabba": {
+   "names": [
+    "Acceleration ka dabba"
+   ],
+   "lines": [
+    5,
+    14,
+    28,
+    29,
+    30,
+    31,
+    33,
+    34
+   ]
+  },
+  "abstract.velocity-ka-teer": {
+   "names": [
+    "Velocity ka teer"
+   ],
+   "lines": [
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    38
+   ]
+  },
+  "roz.gend": {
+   "names": [
+    "Gend"
+   ],
+   "lines": [
+    10,
+    17
+   ]
+  },
+  "roz.haath": {
+   "names": [
+    "Haath"
+   ],
+   "lines": [
+    10
+   ]
+  },
+  "roz.mudi-patri": {
+   "names": [
+    "Mudi patri"
+   ],
+   "lines": [
+    18,
+    19
+   ]
+  },
+  "abstract.number-line": {
+   "names": [
+    "Number line"
+   ],
+   "lines": [
+    20,
+    21
+   ]
+  },
+  "abstract.velocity-ki-pankti": {
+   "names": [
+    "Velocity ki pankti"
+   ],
+   "lines": [
+    23,
+    26,
+    27,
+    31,
+    32,
+    33
+   ]
+  },
+  "abstract.position-ki-pankti": {
+   "names": [
+    "Position ki pankti"
+   ],
+   "lines": [
+    24,
+    25,
+    26,
+    27
+   ]
+  },
+  "abstract.position-ka-dabba": {
+   "names": [
+    "Position ka dabba"
+   ],
+   "lines": [
+    28,
+    34
+   ]
+  },
+  "roz.school-uniform": {
+   "names": [
+    "School uniform"
+   ],
+   "lines": [
+    30
+   ]
+  },
+  "abstract.equations-ka-dabba": {
+   "names": [
+    "Equations ka dabba"
+   ],
+   "lines": [
+    34,
+    35
+   ]
+  },
+  "roz.doosri-train": {
+   "names": [
+    "Doosri train"
+   ],
+   "lines": [
+    36,
+    38
+   ]
+  },
+  "roz.uncle": {
+   "names": [
+    "Uncle"
+   ],
+   "lines": [
+    37
+   ]
+  },
+  "roz.kisaan": {
+   "names": [
+    "Kisaan"
+   ],
+   "lines": [
+    37
+   ]
+  },
+  "roz.baccha": {
+   "names": [
+    "Baccha (aap)"
+   ],
+   "lines": [
+    37
+   ]
+  }
+ }
+}

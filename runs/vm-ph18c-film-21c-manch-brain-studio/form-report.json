@@ -1,0 +1,70 @@
+{
+ "gaps": [
+  "line 6: screen words '100 km per ghanta': no table says how to show them",
+  "line 7: screen words '100 km per ghanta': no table says how to show them",
+  "line 37: naapna, but the map gives no two levels to measure between"
+ ],
+ "shots": 14,
+ "lines": 38,
+ "jagah": [],
+ "manch": [
+  "S6",
+  "S8",
+  "S9",
+  "S10"
+ ],
+ "raftaar": {
+  "drishya_second": 17.9,
+  "sabse_lamba": 57.8
+ },
+ "missing_voices": 0,
+ "checks": {
+  "problems": [
+   "S3 sentence 2: the line says a part 'judti' but nothing moves; show it on the part (acts)",
+   "S3 sentence 3: the chhaya asks this line to show a thing that moves (kriya aana-jaana), but nothing on the screen moves or changes; show it (a move, a part's act, an effect, a step)",
+   "S8 sentence 4: the line says something turns ('ghoomti'); show it turning: the turning part of the picture turns (acts: turn or spin), or a spin effect on a diagram"
+  ],
+  "pictures": [
+   "shot S6: no picture in pictures.json",
+   "shot S8: no picture in pictures.json",
+   "shot S9: no picture in pictures.json",
+   "shot S10: no picture in pictures.json"
+  ]
+ },
+ "fixes": [
+  "line 6 raasta: 'khula maidaan → shehar ke paas' -> 'patri ka nishaan → khula maidaan'",
+  "line 8 raasta: 'patri ka nishaan → khula maidaan' -> 'khula maidaan → shehar ke paas'",
+  "line 9 badlaav: 'hara teer chhote se lamba hua (raftaar badli), phir uski disha mudi (disha badli)' -> 'hara teer chhote se lamba hua (raftaar badli)'",
+  "line 9 dekhna: 'bade shabd \"ACCELERATION\"; hara velocity teer har second lamba ho, phir ek baar mud jaaye; dono badlaav par narangi chamak' -> 'bade shabd \"ACCELERATION\"; train pehle station se nikal kar tez ho, uska hara velocity teer har second thoda lamba ho; har badlaav par narangi chamak'",
+  "line 33 badlaav: 'soch ki 1, 1, 1, 1 wali pankti tooti; asli pankti 0, 1, 2, 3' -> 'soch ki 1, 1, 1, 1 wali pankti tooti; asli pankti 3, 2, 1, 0'",
+  "line 33 dekhna: '\"Par\" par soch wali pankti laal ✕ se toote; asli pankti 0, 1, 2, 3 badalti dikhe aur narangi dabbe mein 1, 1, 1 ek jaisa chamke' -> '\"Par\" par soch wali pankti laal ✕ se toote; asli pankti 3, 2, 1, 0 m/s har second badalti dikhe aur khaanon ke beech \"−1, −1, −1\" ek jaisa chamke'",
+  "line 38 dekhna: 'dono trainein chalein; laal train ki khidki se nazar ki lakeer peeli train tak; peeli train par chhota hara teer jo khidki se dikhti velocity bataye; bade shabd \"RELATIVE VELOCITY\"' -> 'dono trainein ek hi taraf chalein, peeli train laal se thodi tez, dheere-dheere aage nikalti jaaye; laal train ki khidki se nazar ki lakeer peeli train tak; peeli train par chhota hara teer aage ki or, jo khidki se dikhti velocity bataye; bade shabd \"RELATIVE VELOCITY\"'"
+ ],
+ "sawaal": {
+  "asked": 32,
+  "passed": 12,
+  "failed": [
+   "L6: '100 km per ghanta' is on the screen — '100 km per ghanta' not shown",
+   "L7: '100 km per ghanta' is on the screen — '100 km per ghanta' not shown",
+   "L13: 'velocity badli' is on the screen — 'velocity badli' not shown",
+   "L13: 'acceleration' is on the screen — 'acceleration' not shown",
+   "L15: 'sirf seedhi line' is on the screen — 'sirf seedhi line' not shown",
+   "L16: 'RECTILINEAR' is on the screen — 'RECTILINEAR' not shown",
+   "L16: 'RECTI' is on the screen — 'RECTI' not shown",
+   "L16: 'LINEAR' is on the screen — 'LINEAR' not shown",
+   "L18: 'rectilinear nahi' is on the screen — 'rectilinear nahi' not shown",
+   "L19: 'Seedhi line hi kyon?' is on the screen — 'Seedhi line hi kyon?' not shown",
+   "L20: '+30 m' is on the screen — '+30 m' not shown",
+   "L21: 'aur +1, +2, +3; baayein' is on the screen — 'aur +1, +2, +3; baayein' not shown",
+   "L22: 'rectilinear' is on the screen — 'rectilinear' not shown",
+   "L25: '3 m?' is on the screen — '3 m?' not shown",
+   "L26: '3 m' is on the screen — '3 m' not shown",
+   "L28: 'position (m)' is on the screen — 'position (m)' not shown",
+   "L28: 'velocity (m/s)' is on the screen — 'velocity (m/s)' not shown",
+   "L28: 'acceleration (m/s²)' is on the screen — 'acceleration (m/s²)' not shown",
+   "L29: 'aaye: 1, 1, 1; bade shabd' is on the screen — 'aaye: 1, 1, 1; bade shabd' not shown",
+   "L30: 'UNIFORM = ek jaisa' is on the screen — 'UNIFORM = ek jaisa' not shown"
+  ],
+  "unchecked": 58
+ }
+}
