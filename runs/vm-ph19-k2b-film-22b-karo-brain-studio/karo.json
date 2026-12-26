@@ -1,0 +1,117 @@
+{
+ "schema": "bie.karo/1",
+ "lines": {
+  "1": [
+   {"camera": "poora"},
+   {"chamke": "Camera", "shabd": "tarkeeb"}
+  ],
+  "14": [
+   {"camera": "poora"},
+   {"likho": "Δt = 0?", "par": "Purani soch", "shabd": "sochte"},
+   {"teer": ["3 s", "4 s"], "shabd": "zero", "rahe": true},
+   {"teer": ["5 s", "4 s"], "shabd": "zero", "rahe": true},
+   {"likho": "Δt = 0", "par": "4 s", "shabd": "rakh", "rahe": true}
+  ],
+  "15": [
+   {"camera": "poora"},
+   {"formula": "\\frac{\\Delta x}{\\Delta t} = \\frac{0}{0}", "par": "Purani soch", "shabd": "Δx"},
+   {"kaato": "Purani soch", "shabd": "matlab"},
+   {"kaato": "4 s", "shabd": "nahi"}
+  ],
+  "16": [
+   {"camera": "poora"},
+   {"likho": "Zeno · 2500 saal pehle", "par": "Zeno · lagbhag 2500 saal pehle", "shabd": "Zeno"}
+  ],
+  "17": [
+   {"camera": "poora"},
+   {"chale": "Zeno ka teer", "tak": "hawa ka raasta", "shabd": "Udta"},
+   {"likho": "har pal ek hi jagah", "par": "hawa ka raasta", "shabd": "tika"},
+   {"likho": "Chalta kab hai?", "shabd": "chalta"}
+  ],
+  "18": [
+   {"camera": "poora"},
+   {"chale": "Zeno ka teer", "tak": "nishana", "shabd": "chalta"},
+   {"bada": "CALCULUS", "shabd": "calculus"}
+  ],
+  "19": [
+   {"camera": "poora"},
+   {"likho": "calculus", "par": "calculus", "shabd": "Calculus"},
+   {"likho": "Newton aur Leibniz · 350 saal pehle", "shabd": "Newton"}
+  ],
+  "20": [
+   {"camera": "poora"},
+   {"likho": "Δt = 0", "par": "0 ka nishaan", "shabd": "zero"},
+   {"kaato": "0 ka nishaan", "shabd": "mat"},
+   {"teer": ["Δt patti", "sikudti hari patti"], "shabd": "taraf", "rahe": true}
+  ],
+  "21": [
+   {"camera": "poora"},
+   {"likho": "Δx/Δt = 3.92", "par": "3.92", "shabd": "Δx"},
+   {"likho": "?", "par": "khaali jagah (aage)", "shabd": "maan"},
+   {"teer": ["3.92", "khaali jagah (aage)"], "shabd": "pahunchta"}
+  ],
+  "22": [
+   {"camera": "poora"},
+   {"chamke": "Camera", "shabd": "camera"},
+   {"teer": ["3 s", "click ka beech ka gap"], "shabd": "chhota"},
+   {"teer": ["5 s", "click ke beech ka gap"], "shabd": "chhota"},
+   {"likho": "Δt = 0", "par": "4 s", "shabd": "zero"},
+   {"kaato": "4 s", "shabd": "nahi"}
+  ],
+  "23": [
+   {"camera": "poora"},
+   {"teer": ["3.92", "khaali jagah (aage)"], "shabd": "pahunchta"},
+   {"chamke": "3.84 ka nishaan", "shabd": "limit", "rahe": true},
+   {"likho": "3.84", "par": "Limit ka nishaan", "shabd": "limit", "rahe": true},
+   {"bada": "LIMIT", "shabd": "limit"}
+  ],
+  "24": [
+   {"camera": "poora"},
+   {"teer": ["3.92", "khaali jagah (aage)"], "shabd": "lagaataar"}
+  ],
+  "25": [
+   {"camera": "0 ka nishaan"},
+   {"likho": "Δt: 0.1 → 0.01 → 0.001 s", "par": "sikudti hari patti", "shabd": "chaaho"},
+   {"teer": ["Δt patti", "sikudti hari patti"], "shabd": "paas"}
+  ],
+  "26": [
+   {"camera": "0 ka nishaan"},
+   {"bada": "INFINITESIMALLY SMALL", "shabd": "infinitesimally"},
+   {"likho": "behisaab chhota", "par": "sikudti hari patti", "shabd": "behisaab"},
+   {"teer": ["behisaab chhota", "sikudti hari patti"], "shabd": "behisaab"}
+  ],
+  "27": [
+   {"camera": "poora"},
+   {"teer": ["3 s", "click ka beech ka gap"], "shabd": "aaspaas"},
+   {"teer": ["5 s", "click ke beech ka gap"], "shabd": "aaspaas"},
+   {"teer": ["Gaadi", "Velocity teer"], "shabd": "velocity"},
+   {"likho": "v = 3.84 m/s", "par": "Velocity teer", "shabd": "velocity"},
+   {"likho": "velocity = average ki limit", "shabd": "limit"}
+  ],
+  "28": [
+   {"camera": "poora"},
+   {"chamke": "3.84 ka nishaan", "shabd": "limit", "rahe": true},
+   {"teer": ["Δt patti", "sikudti hari patti"], "shabd": "Δt", "rahe": true},
+   {"likho": "infinitesimally small", "par": "sikudti hari patti", "shabd": "infinitesimally"},
+   {"teer": ["3.92", "khaali jagah (aage)"], "shabd": "small"}
+  ],
+  "29": [
+   {"camera": "0 ka nishaan"},
+   {"formula": "\\frac{0}{0}", "par": "behisaab chhota", "shabd": "0/0"},
+   {"kaato": "behisaab chhota", "shabd": "kabhi"}
+  ],
+  "30": [
+   {"camera": "poora"},
+   {"likho": "Δt = 1 s", "par": "Δt patti", "shabd": "asli"},
+   {"likho": "Δt = 0.1 s", "par": "sikudti hari patti", "shabd": "chhota"},
+   {"teer": ["3.92", "khaali jagah (aage)"], "shabd": "dekhte"},
+   {"likho": "3.86 → 3.8402", "par": "khaali jagah (aage)", "shabd": "jawab"}
+  ],
+  "31": [
+   {"camera": "poora"},
+   {"likho": "is pal: ek hi jagah", "par": "Zeno ka teer", "shabd": "khisakta"},
+   {"teer": ["Zeno ka teer", "hawa ka raasta"], "shabd": "velocity"},
+   {"likho": "v ≠ 0", "par": "hawa ka raasta", "shabd": "zero"}
+  ]
+ }
+}
