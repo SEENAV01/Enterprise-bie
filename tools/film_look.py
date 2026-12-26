@@ -122,7 +122,9 @@ SEE_JS = """() => { const R = r => [Math.round(r.left), Math.round(r.top), Math.
     const body = k === 'bubble' ? g.querySelector('rect') : g;      // a bubble's body, not its tail to the speaker
     const r = (body || g).getBoundingClientRect(); if (r.width && r.height) marks.push([g.dataset.id || '', k].concat(R(r))); });
   const st = document.getElementById('stage');
-  return {words, wordg, wordc, wordl, strokes, movers, parts: ps, things, kinds, marks, world: R(W),
+  // a thing of a card is changing now (bie/brain/vastu.py): a dot on its way along a number line, a bar that shrinks
+  const badal = typeof TH !== 'undefined' && TH && TH.order.some(it => (it.now.dikhe == null || it.now.dikhe > 0) && Object.keys(it.tw).length) ? 1 : 0;
+  return {words, wordg, wordc, wordl, strokes, movers, parts: ps, things, kinds, marks, badal, world: R(W),
           stage: st ? R(st.getBoundingClientRect()) : null}; }"""
 # one call a step: animations to film time, then the state and the screen checks
 STEP_JS = """() => { (""" + ANIM_JS + """)(); const s = window.BIEFilm.state(), a = window.BIEFilm.audit();
@@ -203,6 +205,9 @@ def look(page: Path, out: Path, every: float = EVERY, limit_s: float = 3600.0, s
     # frames, named <line>-<second>.jpg, and motion per line from the frames themselves
     prev = None
     still = {n: [0.0, 0.0] for n in order}            # (current still run, longest) per line
+    # a small thing on its way (a dot along a number line, its number counting) is movement a learner follows, though it
+    # changes too little of the whole frame for MOVE_DIFF (Claude's preview of 2.2b's limit lines, 26 December 2026)
+    changing = [r["film_t"] for r in rows if (r.get("see") or {}).get("badal")]
     moving = {n: [0, 0] for n in order}
     for t, _, _, im, _ in kept:
         n = next((k for k, (a, b) in order.items() if a <= t < b), None)
@@ -213,7 +218,7 @@ def look(page: Path, out: Path, every: float = EVERY, limit_s: float = 3600.0, s
         if prev is not None:
             diff = ImageStat.Stat(ImageChops.difference(small, prev)).mean[0]
             moving[n][1] += 1
-            if diff >= MOVE_DIFF:
+            if diff >= MOVE_DIFF or any(t - every < c <= t for c in changing):
                 moving[n][0] += 1
                 still[n][0] = 0.0
             else:

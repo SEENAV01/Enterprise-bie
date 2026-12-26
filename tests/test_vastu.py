@@ -1,0 +1,369 @@
+"""The thing cards (bie/brain/vastu.py): one card, any state its card allows, by code, with no new picture."""
+import json
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "tools"))
+
+from bie.brain import vastu  # noqa: E402
+
+LIMIT = {"tasveer": "neela", "cheezein": [
+    {"naam": "number line", "card": "naap.rekha", "x": 50, "y": 36, "maan": {"se": 3.8, "tak": 3.95, "kadam": 0.01, "naam": "Δx/Δt (m/s)"}},
+    {"naam": "Limit ka nishaan", "card": "naap.nishan", "par": "number line", "maan": {"maan": 3.84, "naam": "limit"}},
+    {"naam": "Ratio ka bindu", "card": "naap.bindu", "par": "number line", "maan": {"maan": 3.92}},
+    {"naam": "samay ki line", "card": "naap.rekha", "x": 50, "y": 74, "maan": {"se": 0, "tak": 1.2, "kadam": 0.2, "naam": "samay (s)"}},
+    {"naam": "Δt patti", "card": "naap.patti", "par": "samay ki line", "maan": {"lambai": 1, "naam": "Δt", "ikai": "s"}}]}
+
+
+class TheSmallLanguage(unittest.TestCase):
+    def test_it_works_out_numbers_and_refuses_the_rest(self):
+        for text, want in (("-2 * 3 + (4 - 1) / 2", -4.5), ("agar(a < 3, 1, 2)", 1), ("1 / 0", 0), ("mod(7, 5)", 2),
+                           ("2 - -1", 3), ("clamp(9, 0, 4)", 4), ("10 - 4 - 3", 3), ("round(2.5)", 3)):
+            self.assertAlmostEqual(vastu.value(text, {"a": 2}), want, places=9, msg=text)
+        for bad in ("__import__('os')", "a.b", "b + 1", "open(1)", "(1", "1 2", ""):
+            with self.assertRaises(vastu.VastuError, msg=bad):
+                vastu.value(bad, {"a": 2})
+
+    def test_words_carry_their_numbers(self):
+        env = {"naam": "Δt", "v": 0.1000001, "w": -3.92}
+        self.assertEqual(vastu.words("{naam} = {v|~4} s", env), "Δt = 0.1 s")
+        self.assertEqual(vastu.words("{w|2} {w|~1}", env), "−3.92 −3.9")
+
+
+class TheCards(unittest.TestCase):
+    def test_every_card_draws_at_every_limit(self):
+        self.assertIn("naap.rekha", vastu.cards())
+        for card in vastu.cards().values():
+            self.assertEqual(vastu.card_problems(card), [], card["id"])
+
+    def test_a_card_that_cannot_be_drawn_is_named(self):
+        good = vastu.cards()["naap.bindu"]
+        self.assertTrue(vastu.card_problems(dict(good, banao=[{"circle": ["x", "y", "nahi_hai"]}])))
+        self.assertTrue(vastu.card_problems(dict(good, maan={"maan": {"type": "number"}})))
+        self.assertTrue(vastu.card_problems(dict(good, banao=[{"image": "x"}])))
+
+    def test_no_engine_code_knows_a_card(self):
+        """Astra's first engine asked "is it card 2?" in 29 places, so a fifth card needed new code (26 December 2026)."""
+        player = (ROOT / "bie/brain/studio_player.html").read_text(encoding="utf-8")
+        for text in (player, (ROOT / "bie/brain/vastu.py").read_text(encoding="utf-8").split('"""', 2)[2]):
+            for card in vastu.cards():
+                self.assertNotIn(card, text)
+
+    def test_a_property_outside_the_card_is_refused_with_the_reason(self):
+        w = vastu.things(LIMIT)
+        for maan, says in (({"rang": "neon"}, "colour"), ({"lambai": -1}, "outside"), ({"udna": 1}, "no property"),
+                           ({"lambai": "chhota"}, "number")):
+            with self.assertRaises(vastu.VastuError) as got:
+                vastu.change(w, "Δt patti", maan)
+            self.assertIn(says, str(got.exception))
+        with self.assertRaises(vastu.VastuError) as got:
+            vastu.state(dict(vastu.cards()["naap.patti"], nayi_tasveer=["andar se"]), "andar se")
+        self.assertIn("HOLD", str(got.exception))
+
+
+class AWorldOfThings(unittest.TestCase):
+    def test_a_value_is_a_place(self):
+        """The dot's place, the ring's place and the tick 3.84 are one, by the number and not by an eye on a picture."""
+        w = vastu.things(LIMIT)
+        self.assertEqual(vastu.spot(w, "number line: 3.84")[0], vastu.spot(w, "Limit ka nishaan: neeche")[0])
+        vastu.change(w, "Ratio ka bindu", {"maan": 3.84})
+        self.assertEqual(vastu.spot(w, "Ratio ka bindu"), vastu.spot(w, "number line: 3.84"))
+        self.assertEqual(vastu.spot(w, "koi aur"), [])
+
+    def test_the_bar_shrinks_and_stays_seen(self):
+        """2.2b's L20 ("Δt ko zero mat banao, bas zero ki taraf le jao"): the painted bar could only fade."""
+        w = vastu.things(LIMIT)
+        seen = []
+        for long in (1, 0.1, 0.01, 0.001):
+            vastu.change(w, "Δt patti", {"lambai": long})
+            bar = [g for g in vastu.draw(w["Δt patti"]["card"], w["Δt patti"]["maan"], vastu._chain(w, w["Δt patti"])[3])
+                   if g["kind"] == "rect"][0]
+            seen.append(bar["at"][2])
+        self.assertEqual(seen, sorted(seen, reverse=True))
+        self.assertGreater(seen[-1], 0.1)
+        # and the camera's zoom is the line's own: 0 to 0.12 s, and the same bar is long again
+        vastu.change(w, "Δt patti", {"lambai": 0.1})
+        vastu.change(w, "samay ki line", {"tak": 0.12, "kadam": 0.02})
+        self.assertAlmostEqual(vastu.spot(w, "Δt patti: sira")[0], 12 + 76 * 0.1 / 0.12, places=1)
+
+    def test_a_wrong_world_is_refused(self):
+        one = LIMIT["cheezein"]
+        for spec, says in (([], "1 to"), ([dict(one[1])], "not a thing before it"), ([dict(one[0], card="naap.nahi")], "HOLD"),
+                           ([dict(one[0]), dict(one[0])], "its own naam"), ([dict(one[4], par="")], "stands on a scale"),
+                           ([dict(one[0]), dict(one[2]), dict(one[4], par="Ratio ka bindu")], "nothing can stand")):
+            with self.assertRaises(vastu.VastuError) as got:
+                vastu.things({"cheezein": spec})
+            self.assertIn(says, str(got.exception))
+
+    def test_a_drawing_that_leaves_the_picture_is_named(self):
+        w = vastu.things({"cheezein": [dict(LIMIT["cheezein"][0], x=80)]})
+        self.assertEqual(vastu.outside(w), ["number line"])
+        self.assertEqual(vastu.outside(vastu.things(LIMIT)), [])
+
+    def test_numbers_that_belong_together_are_one_truth(self):
+        """Claude's preview, 26 December 2026: a meter moved beside its curve read 5.6 m/s at 4 s, where x = 0.08 t³ gives
+        3.84; tied to the curve it is right at every moment."""
+        graph = [{"naam": "graph", "card": "naap.graph", "x": 32, "y": 44}, {"naam": "vakra", "card": "naap.vakra", "par": "graph"}]
+        meter = {"naam": "meter", "card": "naap.meter", "x": 82, "y": 64, "maan": {"tak": 9}, "jod": {"maan": "0.24 * pow({vakra.tak}, 2)"}}
+        w = vastu.things({"cheezein": graph + [meter]})
+        vastu.change(w, "vakra", {"tak": 4})
+        self.assertAlmostEqual(w["meter"]["maan"]["maan"], 3.84)
+        with self.assertRaises(vastu.VastuError) as got:
+            vastu.change(w, "meter", {"maan": 5})
+        self.assertIn("follows", str(got.exception))
+        for bad in ({"maan": "{koi.tak}"}, {"maan": "3"}, {"rang": "{vakra.tak}"}, {"maan": "{vakra.naam}"}):
+            with self.assertRaises(vastu.VastuError):
+                vastu.things({"cheezein": graph + [dict(meter, jod=bad)]})
+
+    def test_thin_strips_come_nearer_the_true_area(self):
+        """"Jitne patle tukde, utna sahi jawab" is true of strips as high as the line at their start, and false of strips
+        as high as its middle, which are exact at once: the card says which it draws."""
+        card = vastu.cards()["naap.kshetra"]
+        def area(n, kahan=0.0):
+            got = vastu.draw(card, {"m": 2, "tak": 5, "tukde": n, "kahan": kahan}, vastu.STAND_IN | {"Y": lambda v: float(v)})
+            return sum((g["at"][4] - g["at"][0]) * g["at"][3] for g in got if g["kind"] == "poly" and "bhara" in g)
+        off = [25 - area(n) for n in (2, 10, 50)]
+        self.assertTrue(off[0] > off[1] > off[2] > 0)
+        self.assertAlmostEqual(area(2, 0.5), 25)
+
+    def test_nothing_on_a_scale_runs_past_its_ends(self):
+        """Claude's preview of 2.2b, L30: the line zoomed out while the bar was still long, and the bar left the picture."""
+        w = vastu.things(LIMIT)
+        vastu.change(w, "samay ki line", {"tak": 0.12, "kadam": 0.02})        # the bar is 1 s long, the line 0.12 s
+        vastu.change(w, "number line", {"tak": 3.9})                          # and the dot's 3.92 is off its line
+        self.assertEqual(vastu.outside(w), [])
+        self.assertFalse([b for b in vastu.boxes(w) if b[0] == "Ratio ka bindu"])
+
+    def test_a_word_finds_a_clear_place_among_the_things(self):
+        w = vastu.things(LIMIT)
+        at = vastu.free_place(w, 30, 4, [[50, 66], [50, 9]])                   # on the bar's own number, or above it all
+        self.assertEqual(at, [50, 9])
+
+    def test_two_words_on_one_place_are_named(self):
+        w = vastu.things(LIMIT)
+        self.assertEqual(vastu.crowded(w), [])
+        vastu.change(w, "Limit ka nishaan", {"lamba": 2})
+        vastu.change(w, "Ratio ka bindu", {"maan": 3.8402})
+        self.assertTrue(vastu.crowded(w))
+        vastu.change(w, "Ratio ka bindu", {"ank_neeche": 1})
+        self.assertEqual(vastu.crowded(w), [])
+
+
+def film_of(world: dict, lines: list) -> dict:
+    """A small film of one world of things: lines are the changes of each sentence."""
+    s = [{"roman": f"Yeh line number {n} hai.", "voice": f"यह लाइन {n} है।", "pins": [], "arrows": [], "effects": [], "focus": [],
+          "zoom": {"x": 50, "y": 50, "scale": 1}, "moves": [], "grows": [], "fuses": [], "reacts": [], "cycles": [], "acts": [],
+          "step": 0, "count": {"x": 50, "y": 86, "groups": [], "then": []}, "teaches": [], "beyond": "", "part": "concept",
+          "real_time": "", "to_step": -1, "words": [], "sketch": [], "unsketch": [], "board": {"add": [], "lit": ""},
+          "sounds": [], "voices": [], "badlo": x} for n, x in enumerate(lines, 1)]
+    return {"title": "Limit", "look": "", "shots": [{"id": "S1", "title": "Limit ki patti", "key": "Limit", "covers": [0],
+            "place": "Limit ki patti", "aside": False, "visual": {"type": "cutaway", "image_prompt": "", "svg": "", "library": "",
+            "same_as": "", "turn": 0, "scene3d": "", "parts": [], "steps": []}, "dive": {"x": -1, "y": -1}, "enter": "",
+            "mood": "", "sentences": s, "vastu": vastu.for_player(world)}]}
+
+
+class OnTheScreen(unittest.TestCase):
+    """The player's engine in a real browser: the same numbers as Python's, and the change seen."""
+
+    @classmethod
+    def setUpClass(cls):
+        try:
+            from playwright.sync_api import sync_playwright
+        except ImportError:
+            raise unittest.SkipTest("playwright is not installed here")
+        import film_build
+        cls.dir = tempfile.TemporaryDirectory()
+        base = Path(cls.dir.name)
+        vastu.plate(LIMIT["tasveer"]).save(base / "plate.jpg", quality=90)
+        film = film_of(LIMIT, [[], [{"thing": "Δt patti", "maan": {"lambai": 0.1}, "on": "", "ms": 600}],
+                               [{"thing": "Ratio ka bindu", "maan": {"maan": 3.86}, "on": "", "ms": 600}]])
+        (base / "film.json").write_text(json.dumps(film, ensure_ascii=False), encoding="utf-8")
+        (base / "spec.json").write_text(json.dumps({"film": "film.json", "out": "out", "cache": "cache",
+                                                    "pictures": {"S1": "plate.jpg"}}), encoding="utf-8")
+        report = film_build.build(base / "spec.json")
+        cls.pw = sync_playwright().start()
+        cls.browser = cls.pw.chromium.launch()
+        cls.tab = cls.browser.new_page(viewport={"width": 1280, "height": 900})
+        cls.errors = []
+        cls.tab.on("pageerror", lambda e: cls.errors.append(str(e)))
+        cls.tab.goto(Path(report["page"]).as_uri())
+        cls.tab.wait_for_timeout(500)
+
+    @classmethod
+    def tearDownClass(cls):
+        if hasattr(cls, "browser"):
+            cls.browser.close()
+            cls.pw.stop()
+            cls.dir.cleanup()
+
+    def test_both_engines_give_one_answer(self):
+        cases = []
+        for card in vastu.cards().values():
+            base = vastu.defaults(card)
+            for name, spec in [("", {})] + list(card.get("maan", {}).items()):
+                for v in ([None] if not name else [spec.get("min"), spec.get("max"), spec.get("default")] if spec["type"] == "number"
+                          else ["Δt"] if spec["type"] == "text" else []):
+                    props = dict(base, **({name: v} if v is not None and name else {}))
+                    cases.append({"card": {k: card.get(k) for k in ("banao", "hisaab", "naksha")}, "props": props, "id": card["id"], "of": name})
+        got = self.tab.evaluate("""cs=>cs.map(c=>{const up={X:v=>v*2-7,Y:v=>-v,XL:v=>-40,XH:v=>40};const e=thEnv(c.card,c.props,up,1.25,0);return thDraw(c.card,e);})""", cases)
+        up = {"X": lambda v: v * 2 - 7, "Y": lambda v: -v, "XL": lambda v: -40.0, "XH": lambda v: 40.0}
+        self.assertGreater(len(cases), 30)
+        for case, theirs in zip(cases, got):
+            ours = vastu.draw(vastu.cards()[case["id"]], case["props"], up, t=1.25)
+            self.assertEqual(len(ours), len(theirs), case["id"] + " " + case["of"])
+            for a, b in zip(ours, theirs):
+                self.assertEqual((a["kind"], a["rang"], a.get("text")), (b["kind"], b["rang"], b.get("text")))
+                for x, y in zip(a["at"], b["at"]):
+                    self.assertAlmostEqual(x, y, delta=1e-6 * max(1, abs(x)), msg=case["id"] + " " + case["of"])
+        self.assertEqual(self.errors, [])
+
+    def test_a_tied_number_is_right_on_the_way_too(self):
+        got = self.tab.evaluate("""()=>{const G={x_se:0,x_tak:6,x_kadam:1,y_se:0,y_tak:20,y_kadam:5};
+            const it=(naam,maan,jod)=>({naam,C:{maan:{},banao:[]},par:'',x:0,y:0,dx:0,dy:0,now:maan,jod:jod||{},tw:{},dirty:true,g:document.createElementNS(NS,'g')});
+            const keep=TH,a=it('vakra',{tak:0}),b=it('meter',{maan:0},{maan:{e:'0.24 * pow( r0 , 2)',refs:[['vakra','tak']]}});
+            TH={s:null,items:{vakra:a,meter:b},order:[a,b],t0:0};const now=performance.now(),out=[];
+            thingsSet({thing:'vakra',maan:{tak:6},ms:1000},now);
+            for(const u of [.2,.5,.8,1.1]){thingsStep(now+u*1000);out.push([a.now.tak,b.now.maan]);}TH=keep;return out;}""")
+        for tak, maan in got:
+            self.assertAlmostEqual(maan, 0.24 * tak ** 2, places=9)
+        self.assertTrue(0 < got[0][0] < got[1][0] < got[2][0] < got[3][0] == 6)
+
+    def test_the_bar_shrinks_on_the_screen_while_the_line_is_said(self):
+        self.tab.evaluate("()=>{show(0,0);}")
+        wide = lambda: self.tab.evaluate("()=>document.querySelector('g.things g[data-naam=\"Δt patti\"] rect').getBoundingClientRect().width")
+        first = wide()
+        self.tab.evaluate("()=>sentence(1)")
+        self.tab.wait_for_timeout(600)
+        during = wide()
+        self.tab.wait_for_timeout(1400)
+        last = wide()
+        self.assertGreater(first, during)
+        self.assertGreater(during, last)
+        self.assertAlmostEqual(last / first, 0.1, delta=0.02)
+        said = self.tab.evaluate("()=>[...document.querySelectorAll('text.vtx')].map(e=>e.textContent)")
+        self.assertIn("Δt = 0.1 s", said)
+        self.assertEqual(self.errors, [])
+
+    def test_a_jump_into_the_shot_keeps_what_changed_before(self):
+        self.tab.evaluate("()=>show(0,2)")
+        self.tab.wait_for_timeout(1800)
+        said = self.tab.evaluate("()=>[...document.querySelectorAll('text.vtx')].map(e=>e.textContent)")
+        self.assertIn("Δt = 0.1 s", said)
+        self.assertIn("3.86", said)
+
+
+class InTheFixedForm(unittest.TestCase):
+    """The maker's form (karo) gives a world its things and changes them by their numbers; code checks and writes it."""
+    LINES = {1: "Δt ko zero mat banao, bas zero ki taraf le jao.", 2: "Ratio 3.84 ke paas aata hai: yahi limit hai.",
+             3: "Zero ke jitna paas chaaho, le jao."}
+    CHHAYA = {"schema": "bie.chhaya/1", "film": "2.2b", "heading": "9.9", "duniya": [{"naam": "Limit ki patti", "scale": "abstract"}],
+              "vastu_kosh": [], "lines": [{"n": n, "duniya": "Limit ki patti", "shape": "graph", "kriya": "bharna-khaali",
+                                           "cheezein": ["Δt patti"], "dekhna": "patti sikude"} for n in (1, 2, 3)]}
+    KARO = {"schema": "bie.karo/1", "duniya": {"Limit ki patti": LIMIT}, "lines": {
+        "1": [{"badlo": "Δt patti", "maan": {"lambai": 0.1}, "shabd": "taraf"}, {"kaato": "samay ki line: 0", "shabd": "mat"}],
+        "2": [{"chale": "Ratio ka bindu", "tak": "number line: 3.85", "shabd": "paas"}, {"chamke": "Limit ka nishaan: upar", "shabd": "limit"}],
+        "3": [{"badlo": "samay ki line", "maan": {"tak": 0.12, "kadam": 0.02}, "shabd": "paas"},
+              {"badlo": "Δt patti", "maan": {"lambai": 0.01}, "shabd": "jao"}]}}
+
+    def said(self):
+        return [{"roman": self.LINES[n], "voice": "यह लाइन है।"} for n in (1, 2, 3)]
+
+    def problems(self, **lines):
+        from bie.brain import chhaya_film
+        karo = dict(self.KARO, lines=dict(self.KARO["lines"], **{k[1:]: v for k, v in lines.items()}))
+        return chhaya_film.karo_problems(karo, {"worlds": {"Limit ki patti": {"at": {"3.84": [26, 33]}}}}, self.CHHAYA, self.said())
+
+    def test_a_good_form_has_no_problem_and_a_wrong_one_says_why(self):
+        self.assertEqual(self.problems(), [])
+        self.assertIn("outside", " ".join(self.problems(l1=[{"badlo": "Δt patti", "maan": {"lambai": -2}}])))
+        self.assertIn("not a thing", " ".join(self.problems(l1=[{"badlo": "hari patti", "maan": {"lambai": 1}}])))
+        self.assertIn("stand on each other", " ".join(self.problems(l2=[{"badlo": "Limit ka nishaan", "maan": {"lamba": 2}},
+                                                                        {"badlo": "Ratio ka bindu", "maan": {"maan": 3.8402}}])))
+        self.assertIn("goes to a value", " ".join(self.problems(l2=[{"chale": "Ratio ka bindu", "tak": "samay ki line"}])))
+
+    def test_a_curve_that_is_no_motion_of_the_heading_is_asked_about(self):
+        """A graph's number made up looks as true as the book's: 2.2's gaadi is x = 0.08 t³ in BIE's checked model."""
+        from bie.brain import chhaya_film
+        from bie.brain.saancha import gati
+        model = chhaya_film.motions({"heading": "2.2"})
+        self.assertTrue(any("x = 0.08 t³, v = 0.24 t²" in x for x in gati.sutr(model)), gati.sutr(model)[:9])
+        self.assertIsNone(chhaya_film.motions({"heading": "9.9"}))
+        graph = {"naam": "graph", "card": "naap.graph", "x": 32, "y": 44}
+        for maan, wrong in (({"d": 0.08}, False), ({"c": 0.24, "d": 0}, False), ({"d": 0.09}, True), ({"b": 3, "d": 0}, False)):
+            w = vastu.things({"cheezein": [graph, {"naam": "vakra", "card": "naap.vakra", "par": "graph", "maan": maan}]})
+            self.assertEqual(bool(chhaya_film.off_the_model(w, model)), wrong, maan)
+        self.assertEqual(chhaya_film.off_the_model(w, None), [])
+
+    def test_code_writes_the_changes_and_each_shot_opens_as_the_last_one_left_it(self):
+        from bie.brain import chhaya_film, vastu as v
+        maps = {"worlds": {"Limit ki patti": {"type": "cutaway", "picture": "vastu-limit", "at": v.places(LIMIT), "areas": {},
+                                              "parts": [], "vastu": LIMIT}, "Sadak": {"at": {"gaadi": [40, 40]}}}}
+        chhaya = dict(self.CHHAYA, duniya=self.CHHAYA["duniya"] + [{"naam": "Sadak", "scale": "roz"}], lines=[
+            dict(r, karo=self.KARO["lines"][str(r["n"])]) for r in self.CHHAYA["lines"][:1]]
+            + [dict(self.CHHAYA["lines"][1], duniya="Sadak", karo=[{"chamke": "gaadi"}])]
+            + [dict(self.CHHAYA["lines"][2], karo=self.KARO["lines"]["3"])])
+        film, report = chhaya_film.write(chhaya, maps, self.said())
+        first, road, last = film["shots"]
+        by = lambda shot, naam: next(x for x in shot["vastu"] if x["naam"] == naam)["maan"]
+        self.assertEqual(by(first, "Δt patti")["lambai"], 1)
+        self.assertEqual([(b["thing"], b["maan"], b["on"]) for b in first["sentences"][0]["badlo"]],
+                         [("Δt patti", {"lambai": 0.1}, "taraf")])
+        self.assertNotIn("vastu", road)
+        self.assertEqual(by(last, "Δt patti")["lambai"], 0.1)             # as line 1 left it
+        self.assertEqual([b["maan"] for b in last["sentences"][0]["badlo"]], [{"tak": 0.12, "kadam": 0.02}, {"lambai": 0.01}])
+        json.dumps(film)                                                  # the film is plain data
+        self.assertEqual(report["karo"], [1, 2, 3])
+        self.assertTrue(first["whole"] and last["whole"] and not road.get("whole"))
+        self.assertEqual({s["zoom"]["scale"] for s in first["sentences"] + last["sentences"]}, {1.0})   # its ends in view
+        from bie.brain import studio_film
+        first["sentences"][0]["roman"] = "Dono pal paas aate hain: 2 second se 0.2 second."
+        data = studio_film.player_data(film, images={}, audio={}, chapter="", question={})
+        self.assertNotIn("when", data["shots"][0]["sentences"][0])         # a graph has its own seconds
+        self.assertEqual(set(data["vastu"]), {"naap.rekha", "naap.nishan", "naap.bindu", "naap.patti"})
+
+    def test_a_big_word_stands_clear_and_goes_with_its_line(self):
+        """The same preview, L23 to L30: LIMIT stayed for seven lines and INFINITESIMALLY SMALL came down on the mark."""
+        from bie.brain import chhaya_film, vastu as v
+        maps = {"worlds": {"Limit ki patti": {"type": "cutaway", "picture": "x", "at": v.places(LIMIT), "vastu": LIMIT}}}
+        chhaya = dict(self.CHHAYA, lines=[dict(self.CHHAYA["lines"][0], karo=[{"bada": "LIMIT"}]),
+                                          dict(self.CHHAYA["lines"][1], karo=[{"chamke": "Limit ka nishaan"}])])
+        film, _ = chhaya_film.write(chhaya, maps, self.said()[:2])
+        a, b = [s for sh in film["shots"] for s in sh["sentences"]]
+        self.assertEqual([(w["text"], w["do"]) for w in a["words"] + b["words"]], [("LIMIT", "show"), ("LIMIT", "gone")])
+        self.assertLess(a["words"][0]["y"], 14)
+
+
+class LaidInTheRun(unittest.TestCase):
+    def test_the_worlds_ground_is_made_by_code_and_the_eyes_have_nothing_to_find(self):
+        import vm_claude_film
+        with tempfile.TemporaryDirectory() as d:
+            work = Path(d)
+            self.assertEqual(vm_claude_film.lay_things(work), {})         # no form: nothing changes
+            (work / "karo.json").write_text(json.dumps(InTheFixedForm.KARO, ensure_ascii=False), encoding="utf-8")
+            (work / "maps.json").write_text(json.dumps({"worlds": {"Limit ki patti": {"picture": "limit-patti", "at": {"3.84": [26, 33]},
+                                            "parts": [{"id": "dt_patti", "box": [1, 2, 3, 4]}]}}}), encoding="utf-8")
+            (work / "pictures.json").write_text(json.dumps({"pictures": [{"id": "limit-patti", "prompt": "x"}],
+                                                            "shots": {"S1": "limit-patti", "S2": "sadak"}}), encoding="utf-8")
+            (work / "shots.json").write_text(json.dumps([{"id": "S1", "world": "Limit ki patti"}, {"id": "S2", "world": "Sadak"}]),
+                                             encoding="utf-8")
+            self.assertEqual(vm_claude_film.lay_things(work), {"worlds": {"Limit ki patti": 5}})
+            world = json.loads((work / "maps.json").read_text(encoding="utf-8"))["worlds"]["Limit ki patti"]
+            shots = json.loads((work / "pictures.json").read_text(encoding="utf-8"))["shots"]
+            self.assertEqual((world["picture"], world["parts"], shots), ("vastu-limit-ki-patti", [], {"S1": "vastu-limit-ki-patti", "S2": "sadak"}))
+            self.assertNotIn("3.84", world["at"])
+            self.assertTrue((work / "pictures" / "vastu-limit-ki-patti.png").exists())
+
+    def test_the_makers_task_names_every_card_and_its_json_can_be_read(self):
+        import vm_claude_film
+        task = vm_claude_film.karo_task(Path("/w"))
+        for card in vastu.cards():
+            self.assertIn(f"- {card}:", task)
+        self.assertNotIn("{{", task)
+        self.assertEqual(json.loads(task.strip().splitlines()[-2].replace(", ...]", "]"))["schema"], "bie.karo/1")
+
+
+if __name__ == "__main__":
+    unittest.main()

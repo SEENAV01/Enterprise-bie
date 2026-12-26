@@ -1,0 +1,642 @@
+"""The thing card (vastu card): one card for a thing, and code shows it in any state its card allows, with no new picture.
+
+Why (26 December 2026). BIE asked an image model for a flat number line with a green bar on it, asked an AI step where the
+line and the bar stood in that picture, and could then only fade the bar, because a painted bar cannot shrink (jobs ph19b,
+ph19-k2a and k2b, 2.2b: the review's own words, "The Δt bar cannot shrink"). Navin, 26 December, 21:22: the library is
+about states and properties changed by code without AI; Astra's thing cards the same night showed the contract (a name,
+typed properties, named states, HOLD when a picture is truly needed), with an engine that knew each card by its number.
+
+A card is data only (``vastu_card/*.json``, ``bie.vastu-card/1``); this module and the player's ``things`` engine know no
+card by name, so a new thing needs a new file and no new code:
+
+- ``maan``: the properties code can change, each with a type, a default and limits (as ``saanche.py``'s manifest);
+- ``banao``: what is drawn, in order: line, rect, circle, poly, curve and text, every number a small expression of the
+  properties ("(maan - se) / (tak - se) * chaudai"); ``dohrao`` repeats a piece, ``kab`` shows it only when true;
+- ``naksha``: for a thing others stand on (a number line, a graph): X(v) and Y(v), where a value is on it, so a dot or a
+  bar whose ``par`` is that thing goes to 3.84 by saying 3.84; XL and XH, its two ends, which nothing on it runs past;
+- ``jagah``: its named places (its tip, its value), for words, arrows and the camera;
+- ``avastha``: named states, each a set of properties; ``nayi_tasveer``: the views code cannot make: asked for, they are
+  refused with the reason (HOLD), never guessed.
+
+Two kinds of thing (Navin's verdict on Astra's look, 26 December, 23:20: an illustration is below BIE's biology films):
+measuring things (a number line, a bar, a meter, an arrow, a graph) are drawn wholly by code; real things (a cell, a
+beaker, a train) keep a picture at the films' own level and code moves its parts.
+
+Coordinates are the film's: x 0 to 100 across the picture, y 0 to 56.25 down (the player's world svg); a thing's drawing is
+in the same unit from its own origin, times its ``size``.
+"""
+from __future__ import annotations
+
+import json
+import math
+import re
+from functools import lru_cache
+from pathlib import Path
+
+SCHEMA = "bie.vastu-card/1"
+CARDS = Path(__file__).resolve().parent / "vastu_card"
+TYPES = ("number", "text", "color", "choice")
+HIGH = 56.25                       # the world's height in its own unit
+COMMON = {"dikhe": {"type": "number", "default": 1, "min": 0, "max": 1, "kya": "seen (1) or not (0)"},
+          "size": {"type": "number", "default": 1, "min": 0.2, "max": 4, "kya": "how many times its drawn size"}}
+SHAPES = ("line", "rect", "circle", "poly", "curve", "text")
+COLOURS = ("white", "ink", "gold", "green", "blue", "red", "purple", "cyan", "grey")
+ID = re.compile(r"^[a-z][a-z0-9]*(?:\.[a-z0-9-]+)+$")
+MANY = 400                         # the most pieces one thing may draw
+
+
+class VastuError(ValueError):
+    """A card, a thing or a change that code refuses, with the reason."""
+
+
+# ---- expressions: the same small language in Python (checks, places) and in the player (every frame) ---------------------
+TOKEN = re.compile(r"\s*(?:(\d+(?:\.\d+)?(?:[eE][-+]?\d+)?)|([A-Za-z_]\w*)|(<=|>=|==|[-+*/(),<>]))")
+FUNCS = {"min": lambda *a: min(a), "max": lambda *a: max(a), "abs": abs, "floor": lambda v: float(math.floor(v)),
+         "ceil": lambda v: float(math.ceil(v)), "round": lambda v: float(math.floor(v + 0.5)),
+         "sqrt": lambda v: math.sqrt(max(0.0, v)), "sin": math.sin, "cos": math.cos, "atan2": math.atan2,
+         "log10": lambda v: math.log10(v) if v > 0 else -99.0, "pow": lambda a, b: _pow(a, b),
+         "mod": lambda a, b: a - b * math.floor(a / b) if b else 0.0,
+         "clamp": lambda v, a, b: max(a, min(b, v)), "agar": lambda c, a, b: a if c else b}
+
+
+def _pow(a: float, b: float) -> float:
+    try:
+        got = float(a) ** float(b)
+    except (ZeroDivisionError, OverflowError):
+        return 0.0
+    return got if isinstance(got, float) and math.isfinite(got) else 0.0
+
+
+@lru_cache(maxsize=4096)
+def parse(text: str):
+    """The expression as a nested tuple: ("n", 3.0), ("v", name), ("f", name, args), ("op", sign, a, b)."""
+    tokens, i, src = [], 0, str(text)
+    while i < len(src.rstrip()):
+        m = TOKEN.match(src, i)
+        if not m:
+            raise VastuError(f"cannot read {src!r} at {src[i:i + 10]!r}")
+        tokens.append(("n", float(m.group(1))) if m.group(1) else ("v", m.group(2)) if m.group(2) else ("o", m.group(3)))
+        i = m.end()
+    pos = 0
+
+    def peek(*signs):
+        return pos < len(tokens) and tokens[pos][0] == "o" and tokens[pos][1] in signs
+
+    def take():
+        nonlocal pos
+        if pos >= len(tokens):
+            raise VastuError(f"{src!r} ends too soon")
+        pos += 1
+        return tokens[pos - 1]
+
+    def compare():
+        a = total()
+        if peek("<", ">", "<=", ">=", "=="):
+            sign = take()[1]
+            return ("op", sign, a, total())
+        return a
+
+    def total():
+        a = product()
+        while peek("+", "-"):
+            sign = take()[1]
+            a = ("op", sign, a, product())
+        return a
+
+    def product():
+        a = unary()
+        while peek("*", "/"):
+            sign = take()[1]
+            a = ("op", sign, a, unary())
+        return a
+
+    def unary():
+        if peek("-"):
+            take()
+            return ("op", "-", ("n", 0.0), unary())
+        kind, value = take()
+        if kind == "n":
+            return ("n", value)
+        if kind == "v":
+            if not peek("("):
+                return ("v", value)
+            take()
+            args = []
+            if not peek(")"):
+                args.append(compare())
+                while peek(","):
+                    take()
+                    args.append(compare())
+            if not peek(")"):
+                raise VastuError(f"{src!r}: a bracket is not closed")
+            take()
+            return ("f", value, tuple(args))
+        if value == "(":
+            inner = compare()
+            if not peek(")"):
+                raise VastuError(f"{src!r}: a bracket is not closed")
+            take()
+            return inner
+        raise VastuError(f"{src!r}: {value!r} is out of place")
+
+    out = compare()
+    if pos != len(tokens):
+        raise VastuError(f"{src!r}: {tokens[pos][1]!r} is out of place")
+    return out
+
+
+def value(expr, env: dict) -> float:
+    """An expression's number with these names; a name the env does not hold is refused, a division by zero is 0."""
+    if isinstance(expr, bool):
+        return float(expr)
+    if isinstance(expr, (int, float)):
+        return float(expr)
+    return float(_value(parse(str(expr)), env))
+
+
+def _value(node, env):
+    kind = node[0]
+    if kind == "n":
+        return node[1]
+    if kind == "v":
+        if node[1] == "pi":
+            return math.pi
+        got = env.get(node[1])
+        if not isinstance(got, (int, float)):
+            raise VastuError(f"no number is named {node[1]!r}")
+        return float(got)
+    if kind == "f":
+        fn = FUNCS.get(node[1]) or env.get(node[1])
+        if not callable(fn):
+            raise VastuError(f"no function is named {node[1]!r}")
+        return float(fn(*[_value(a, env) for a in node[2]]))
+    a, b = _value(node[2], env), _value(node[3], env)
+    sign = node[1]
+    if sign == "/":
+        return a / b if b else 0.0
+    return {"+": lambda: a + b, "-": lambda: a - b, "*": lambda: a * b, "<": lambda: float(a < b - 1e-12),
+            ">": lambda: float(a > b + 1e-12), "<=": lambda: float(a <= b + 1e-12), ">=": lambda: float(a >= b - 1e-12),
+            "==": lambda: float(abs(a - b) < 1e-9)}[sign]()
+
+
+HOLE = re.compile(r"\{([^{}|]+)(?:\|(~?)(\d))?\}")
+
+
+def words(template: str, env: dict) -> str:
+    """A text with its holes filled: "{naam}" a word, "{maan|2}" two decimals, "{maan|~3}" at most three."""
+    def fill(m):
+        name = m.group(1).strip()
+        if isinstance(env.get(name), str):
+            return env[name]
+        got, places = value(name, env), int(m.group(3) or 0)
+        said = f"{abs(got) + 0.0:.{places}f}" if m.group(3) else f"{abs(got):g}"
+        if m.group(2) and "." in said:
+            said = said.rstrip("0").rstrip(".")
+        return ("\u2212" if got < 0 and float(said) else "") + said
+    return HOLE.sub(fill, str(template))
+
+
+# ---- the cards ----------------------------------------------------------------------------------------------------------
+@lru_cache(maxsize=2)
+def cards(folder: str = "") -> dict:
+    """Every card by its id, each checked; a card that code cannot draw is an error here, not on the screen."""
+    out = {}
+    for path in sorted(Path(folder or CARDS).glob("*.json")):
+        card = json.loads(path.read_text(encoding="utf-8"))
+        found = card_problems(card)
+        if found:
+            raise VastuError(f"{path.name}: " + "; ".join(found))
+        if card["id"] in out:
+            raise VastuError(f"{path.name}: {card['id']} is there twice")
+        out[card["id"]] = card
+    return out
+
+
+def properties(card: dict) -> dict:
+    return dict(COMMON, **(card.get("maan") or {}))
+
+
+def checked(card: dict, given: dict, what: str = "") -> dict:
+    """The given properties, each of its type and inside its limits; anything else is refused with the reason."""
+    out, known = {}, properties(card)
+    where = what or card.get("naam") or card.get("id")
+    for name, v in (given or {}).items():
+        spec = known.get(name)
+        if not spec:
+            raise VastuError(f"{where}: no property {name!r} (it has {', '.join(sorted(known))})")
+        if spec["type"] == "number":
+            if isinstance(v, bool) or not isinstance(v, (int, float)) or not math.isfinite(v):
+                raise VastuError(f"{where}: {name} is a number, not {v!r}")
+            lo, hi = spec.get("min"), spec.get("max")
+            if (lo is not None and v < lo) or (hi is not None and v > hi):
+                raise VastuError(f"{where}: {name} is {v}, outside {lo} to {hi}")
+        elif spec["type"] == "color":
+            if v not in COLOURS and not re.fullmatch(r"#[0-9a-fA-F]{6}", str(v)):
+                raise VastuError(f"{where}: {name} is a colour ({', '.join(COLOURS)} or #rrggbb), not {v!r}")
+        elif spec["type"] == "choice" and v not in spec["choices"]:
+            raise VastuError(f"{where}: {name} is one of {', '.join(spec['choices'])}, not {v!r}")
+        elif spec["type"] == "text" and (not isinstance(v, str) or len(v) > int(spec.get("max") or 40)):
+            raise VastuError(f"{where}: {name} is a text of at most {spec.get('max') or 40} letters")
+        out[name] = v
+    return out
+
+
+def state(card: dict, name: str) -> dict:
+    """A named state's properties; a view only a picture can give is refused (HOLD)."""
+    said = str(name or "").strip().lower()
+    got = {k.lower(): v for k, v in (card.get("avastha") or {}).items()}
+    if said in got:
+        return checked(card, got[said])
+    if said in {str(x).lower() for x in card.get("nayi_tasveer") or []}:
+        raise VastuError(f"HOLD: {card.get('naam')} {name!r}: code cannot make this view, it needs a new picture")
+    raise VastuError(f"{card.get('naam')}: no state {name!r} (it has {', '.join(card.get('avastha') or {}) or 'none'})")
+
+
+def defaults(card: dict) -> dict:
+    return {k: v["default"] for k, v in properties(card).items()}
+
+
+def card_problems(card: dict) -> list:
+    """What is wrong in a card, found by drawing it: its fields, and every property at its least, default and most."""
+    out = []
+    if card.get("schema") != SCHEMA:
+        return [f"schema is {SCHEMA}"]
+    if not ID.match(str(card.get("id") or "")):
+        out.append("id is like group.name (small letters)")
+    for key in ("naam", "kya", "banao"):
+        if not card.get(key):
+            out.append(f"{key} is missing")
+    for name, spec in (card.get("maan") or {}).items():
+        if not re.fullmatch(r"[a-z][a-z0-9_]*", name) or name in COMMON or name in FUNCS:
+            out.append(f"property name {name!r}")
+        if spec.get("type") not in TYPES or "default" not in spec or not spec.get("kya"):
+            out.append(f"{name}: a type of {', '.join(TYPES)}, a default and kya")
+            continue
+        if spec["type"] == "choice" and spec["default"] not in (spec.get("choices") or []):
+            out.append(f"{name}: its default is one of its choices")
+    for piece in card.get("banao") or []:
+        if len([k for k in piece if k in SHAPES]) != 1:
+            out.append(f"a piece draws one of {', '.join(SHAPES)}: {json.dumps(piece)[:80]}")
+    if out:
+        return out
+    base = defaults(card)
+    tries = [base]
+    for name, spec in properties(card).items():
+        if spec["type"] == "number":
+            tries += [dict(base, **{name: spec[k]}) for k in ("min", "max") if spec.get(k) is not None]
+        elif spec["type"] == "choice":
+            tries += [dict(base, **{name: c}) for c in spec["choices"]]
+    for name in card.get("avastha") or {}:
+        try:
+            tries.append(dict(base, **state(card, name)))
+        except VastuError as exc:
+            out.append(str(exc))
+    for props in tries:
+        try:
+            checked(card, props)
+            draw(card, props, parent=STAND_IN if card.get("chahiye_par") else None)
+            for place in card.get("jagah") or {}:
+                where(card, props, place, parent=STAND_IN if card.get("chahiye_par") else None)
+        except VastuError as exc:
+            out.append(f"at {({k: v for k, v in props.items() if base.get(k) != v}) or 'its defaults'}: {exc}")
+            break
+    return out
+
+
+# ---- drawing ------------------------------------------------------------------------------------------------------------
+STAND_IN = {"X": lambda v: float(v), "Y": lambda v: 0.0, "XL": lambda v: -1e9, "XH": lambda v: 1e9}   # a plain scale, to
+#                                                                        check a card that stands on another
+
+
+def env_of(card: dict, props: dict, parent: dict | None = None, t: float = 0.0) -> dict:
+    env = dict(defaults(card), **props)
+    env["t"], env["badal"] = float(t), 0.0                      # seconds of the shot; 1 while a number of it changes
+    env.update(parent or {})
+    for name, expr in (card.get("hisaab") or {}).items():       # its own worked-out numbers, in order
+        env[name] = value(expr, env)
+    return env
+
+
+def naksha(card: dict, props: dict, parent: dict | None = None) -> dict:
+    """Where a value stands on this thing, for the things on it: {"X": fn, "Y": fn}; {} when nothing stands on it."""
+    env, out = env_of(card, props, parent), {}
+    for axis, expr in (card.get("naksha") or {}).items():
+        out[axis] = (lambda e: lambda v: value(e, dict(env, v=float(v))))(expr)
+    return out
+
+
+def where(card: dict, props: dict, place: str = "", parent: dict | None = None) -> list:
+    """A named place of the thing, from its own origin in the world's unit: [x, y]."""
+    spots = card.get("jagah") or {}
+    got = spots.get(place) if place else spots.get("beech") or next(iter(spots.values()), ["0", "0"])
+    if got is None:
+        raise VastuError(f"{card.get('naam')}: no place {place!r} (it has {', '.join(spots)})")
+    env = env_of(card, props, parent)
+    return [value(got[0], env), value(got[1], env)]
+
+
+def draw(card: dict, props: dict, parent: dict | None = None, t: float = 0.0) -> list:
+    """The thing's pieces with every number worked out, as the player draws them; the player's own answer is tested against
+    this one (tests/test_vastu.py), so what the checks measure is what the learner sees."""
+    env, out = env_of(card, props, parent, t), []
+    for piece in card["banao"]:
+        again = piece.get("dohrao")
+        turns = range(max(0, min(MANY, int(value(again["n"], env))))) if again else (0,)
+        for i in turns:
+            e = dict(env, **({again["i"]: float(i)} if again else {}))
+            for name, expr in (piece.get("mano") or {}).items():
+                e[name] = value(expr, e)
+            if "kab" in piece and not value(piece["kab"], e):
+                continue
+            op = max(0.0, min(1.0, value(piece.get("op", 1), e)))
+            if op <= 0:
+                continue
+            kind = next(k for k in SHAPES if k in piece)
+            got = {"kind": kind, "op": op, "rang": colour(piece.get("rang", "white"), e)}
+            if kind in ("line", "rect", "circle"):
+                got["at"] = [value(x, e) for x in piece[kind]]
+            elif kind == "poly":
+                got["at"] = [value(x, e) for q in piece["poly"] for x in q]
+            elif kind == "curve":
+                c = piece["curve"]
+                lo, hi, n = value(c["se"], e), value(c["tak"], e), max(2, min(200, int(value(c.get("n", 40), e))))
+                got["at"] = []
+                for j in range(n + 1):
+                    step = dict(e, **{c.get("i", "u"): lo + (hi - lo) * j / n})
+                    got["at"] += [value(c["x"], step), value(c["y"], step)]
+            else:
+                got["at"] = [value(x, e) for x in piece["at"]]
+                got["text"] = words(piece["text"], e)
+                got["size"] = value(piece.get("size", 2.2), e)
+                got["anchor"] = piece.get("anchor", "middle")
+                if not got["text"]:
+                    continue
+            for key in ("mota", "gol", "chamak", "bhara", "ghoom"):
+                if key in piece:
+                    got[key] = value(piece[key], e)
+            if "dhuri" in piece:
+                got["dhuri"] = [value(x, e) for x in piece["dhuri"]]
+            if piece.get("tapka"):
+                got["tapka"] = [float(x) for x in piece["tapka"]]
+            out.append(got)
+    if len(out) > MANY:
+        raise VastuError(f"{card.get('naam')}: {len(out)} pieces, more than {MANY}")
+    return out
+
+
+# ---- a world made of things: no picture is asked for, and every place is known exactly -----------------------------------
+PLATES = {"neela": ((9, 24, 40), (24, 58, 84)), "slate": ((22, 27, 31), (52, 63, 70)), "saanjh": ((30, 22, 40), (74, 52, 84))}
+MOST = 14                          # the most things in one world
+
+
+LINK = re.compile(r"\{([^{}]+?)\.([a-z][a-z0-9_]*)\}")
+
+
+def linked(naam: str, card: dict, given: dict, world: dict) -> dict:
+    """The properties that follow other things' (``jod``): {"maan": "0.24 * pow({vakra.tak}, 2)"} makes the meter's value
+    the speed at the moment the curve has reached, at every frame. Two numbers moved side by side by their own clocks are
+    each right only at their ends (Claude's preview, 26 December 2026: the meter read 5.6 m/s where x = 0.08 t³ gives
+    3.84); a link says the same thing once. Only things before it, only numbers."""
+    out = {}
+    for prop, said in (given or {}).items():
+        spec = properties(card).get(prop)
+        if not spec or spec["type"] != "number":
+            raise VastuError(f"{naam}: jod {prop!r} is not a number of this card")
+        refs = []
+
+        def ref(m):
+            thing, of = m.group(1).strip(), m.group(2)
+            if thing not in world or (properties(world[thing]["card"]).get(of) or {}).get("type") != "number":
+                raise VastuError(f"{naam}: jod {prop}: {m.group(0)} is not a number of a thing before it")
+            refs.append([thing, of])
+            return f" r{len(refs) - 1} "
+        expr = LINK.sub(ref, str(said))
+        if not refs:
+            raise VastuError(f"{naam}: jod {prop} names no other thing ({{thing.property}})")
+        parse(expr)
+        out[prop] = {"e": expr, "refs": refs}
+    return out
+
+
+def follow(world: dict) -> None:
+    """Every linked property worked out again, in the things' own order, inside its limits."""
+    for naam, thing in world.items():
+        for prop, link in thing["jod"].items():
+            got = value(link["e"], {f"r{i}": world[a]["maan"][b] for i, (a, b) in enumerate(link["refs"])})
+            thing["maan"].update(checked(thing["card"], {prop: got}, naam))
+
+
+def things(spec: dict) -> dict:
+    """The world's things by name, each with its card, its parent and its first properties; what is wrong is refused."""
+    lib, out = cards(), {}
+    given = (spec or {}).get("cheezein") or []
+    if not isinstance(given, list) or not given or len(given) > MOST:
+        raise VastuError(f"cheezein is a list of 1 to {MOST} things")
+    for x in given:
+        naam = str((x or {}).get("naam") or "").strip()
+        if not naam or naam in out or ":" in naam:
+            raise VastuError(f"a thing needs its own naam (without a colon): {naam!r}")
+        card = lib.get(str(x.get("card") or ""))
+        if not card:
+            raise VastuError(f"{naam}: no card {x.get('card')!r} (there are {', '.join(lib)}); HOLD: it needs a new card")
+        extra = set(x) - {"naam", "card", "par", "x", "y", "dx", "dy", "maan", "avastha", "jod"}
+        if extra:
+            raise VastuError(f"{naam}: {', '.join(sorted(extra))} is not a field of a thing")
+        par = str(x.get("par") or "")
+        if par and par not in out:
+            raise VastuError(f"{naam}: it stands on {par!r}, which is not a thing before it")
+        if par and not out[par]["card"].get("naksha"):
+            raise VastuError(f"{naam}: nothing can stand on {par!r}, its card has no naksha")
+        if card.get("chahiye_par") and not par:
+            raise VastuError(f"{naam}: a {card['naam']} stands on a scale: give par")
+        for key, hi in (("x", 100), ("y", 100)):
+            if not par and not 0 <= float(x.get(key, 50)) <= hi:
+                raise VastuError(f"{naam}: {key} is 0 to {hi} across the picture")
+        props = dict(defaults(card), **(state(card, x["avastha"]) if x.get("avastha") else {}))
+        props.update(checked(card, x.get("maan") or {}, naam))
+        out[naam] = {"naam": naam, "card": card, "par": par, "x": float(x.get("x", 50)), "y": float(x.get("y", 50)) * HIGH / 100,
+                     "dx": float(x.get("dx") or 0), "dy": float(x.get("dy") or 0), "maan": props,
+                     "jod": linked(naam, card, x.get("jod") or {}, out)}
+    follow(out)
+    return out
+
+
+def named(world: dict, name: str) -> tuple:
+    """(thing, place or value) that a name means: "Δt patti", "Δt patti: sira", "number line: 3.84"; ("", "") when none."""
+    said = str(name or "").strip()
+    low = {k.lower(): k for k in world}
+    if said.lower() in low:
+        return low[said.lower()], ""
+    head, _, tail = said.partition(":")
+    if tail and head.strip().lower() in low:
+        return low[head.strip().lower()], tail.strip()
+    return "", ""
+
+
+def _chain(world: dict, thing: dict) -> tuple:
+    """A thing's origin and size in the world's unit, and what it stands on."""
+    if not thing["par"]:
+        return thing["x"] + thing["dx"], thing["y"] + thing["dy"], float(thing["maan"].get("size", 1)), {}
+    up = world[thing["par"]]
+    x, y, size, on = _chain(world, up)
+    return x + thing["dx"] * size, y + thing["dy"] * size, size * float(thing["maan"].get("size", 1)), \
+        naksha(up["card"], up["maan"], on)
+
+
+def spot(world: dict, name: str) -> list:
+    """Where a name is in the picture now, in percent [x, y] (0 to 100 both ways); [] when the world has no such name."""
+    naam, tail = named(world, name)
+    if not naam:
+        return []
+    thing = world[naam]
+    x, y, size, on = _chain(world, thing)
+    try:
+        if tail and re.fullmatch(r"[-\u2212]?\d+(?:\.\d+)?", tail):
+            maps = naksha(thing["card"], thing["maan"], on)
+            if "X" not in maps:
+                return []
+            at = [maps["X"](float(tail.replace("\u2212", "-"))), 0.0]
+        else:
+            at = where(thing["card"], thing["maan"], tail, on)
+    except VastuError:
+        return []
+    return [round(x + at[0] * size, 2), round((y + at[1] * size) * 100 / HIGH, 2)]
+
+
+def change(world: dict, name: str, maan: dict | None = None, avastha: str = "") -> dict:
+    """What a line changes on a thing, checked (the thing keeps it for the next lines): {"thing", "maan"}."""
+    naam, tail = named(world, name)
+    if not naam or tail:
+        raise VastuError(f"{name!r} is not a thing of this world (it has {', '.join(world)})")
+    card = world[naam]["card"]
+    new = dict(state(card, avastha) if avastha else {}, **checked(card, maan or {}, naam))
+    if not new:
+        raise VastuError(f"{naam}: say what changes (maan or avastha)")
+    tied = sorted(set(new) & set(world[naam]["jod"]))
+    if tied:
+        raise VastuError(f"{naam}: {', '.join(tied)} follows {world[naam]['jod'][tied[0]]['refs'][0][0]!r} (jod): change that")
+    world[naam]["maan"].update(new)
+    follow(world)
+    draw(card, world[naam]["maan"], _chain(world, world[naam])[3])      # it can be drawn there, or the change is refused
+    return {"thing": naam, "maan": new}
+
+
+def places(spec: dict) -> dict:
+    """The world's map, as the place step would write it, known exactly: every thing and each of its places."""
+    world, out = things(spec), {}
+    for naam, thing in world.items():
+        out[naam] = spot(world, naam)
+        for place in thing["card"].get("jagah") or {}:
+            if place != "beech":
+                out[f"{naam}: {place}"] = spot(world, f"{naam}: {place}")
+    return {k: v for k, v in out.items() if v}
+
+
+def outside(world: dict) -> list:
+    """The things whose drawing leaves the picture as they stand now (a number line longer than the frame)."""
+    out = []
+    for naam, _, x0, y0, x1, y1 in boxes(world):
+        if naam not in out and (x0 < 0.5 or x1 > 99.5 or y0 < 0.5 or y1 > HIGH - 0.5):
+            out.append(naam)
+    return out
+
+
+LETTER = 0.56                      # a letter's width as a share of its size (Figtree bold, measured over the cards' words)
+
+
+def boxes(world: dict) -> list:
+    """What stands in the picture now as boxes in the world's unit: (thing, its words or "", x0, y0, x1, y1)."""
+    out = []
+    for naam, thing in world.items():
+        if not thing["maan"].get("dikhe", 1):
+            continue
+        x, y, size, on = _chain(world, thing)
+        for g in draw(thing["card"], thing["maan"], on):
+            a, pad = g["at"], g.get("mota", 0.0) / 2
+            if g["kind"] == "text":
+                w, h = LETTER * g["size"] * len(g["text"]), g["size"] * 0.8
+                left = a[0] - {"middle": w / 2, "end": w}.get(g["anchor"], 0.0)
+                b = (left, a[1] - h, left + w, a[1])
+            elif g["kind"] == "rect":
+                b = (a[0], a[1], a[0] + a[2], a[1] + a[3])
+            elif g["kind"] == "circle":
+                b = (a[0] - a[2], a[1] - a[2], a[0] + a[2], a[1] + a[2])
+            else:
+                b = (min(a[0::2]) - pad, min(a[1::2]) - pad, max(a[0::2]) + pad, max(a[1::2]) + pad)
+            out.append((naam, g.get("text", ""), x + b[0] * size, y + b[1] * size, x + b[2] * size, y + b[3] * size))
+    return out
+
+
+def free_place(world: dict, wide: float, high: float, tries: list, taken: list = ()) -> list:
+    """The first of ``tries`` (percent [x, y], the middle of a word) where a word of this size stands on nothing; the one
+    that covers least when none is clear. ``taken``: boxes of words already put there, in the world's unit."""
+    full = [b[2:] for b in boxes(world)] + [tuple(b) for b in taken]
+    best, least = None, None
+    for x, y in tries:
+        cx = max(wide / 2 + 1, min(99 - wide / 2, float(x)))
+        cy = max(high / 2 + 1.2, min(HIGH * 0.86 - high / 2, float(y) * HIGH / 100))      # the subtitle has the foot
+        a = (cx - wide / 2, cy - high / 2, cx + wide / 2, cy + high / 2)
+        over = sum(max(0.0, min(a[2], b[2]) - max(a[0], b[0])) * max(0.0, min(a[3], b[3]) - max(a[1], b[1])) for b in full)
+        if least is None or over < least - 1e-9:
+            best, least = [round(cx, 2), round(cy * 100 / HIGH, 2)], over
+        if over <= 0:
+            break
+    return best
+
+
+def crowded(world: dict) -> list:
+    """The pairs of words that stand on each other as the world stands now: ("3.8402" of the dot, "3.84" of the mark)."""
+    said, out = [b for b in boxes(world) if b[1]], []
+    for i, a in enumerate(said):
+        for b in said[i + 1:]:
+            if a[0] != b[0] and min(a[4], b[4]) - max(a[2], b[2]) > 0.3 and min(a[5], b[5]) - max(a[3], b[3]) > 0.3:
+                out.append((f"{a[0]}: {a[1]!r}", f"{b[0]}: {b[1]!r}"))
+    return out
+
+
+def for_player(spec: dict) -> list:
+    """The world's things as the player takes them: their card's id, their place and their properties now."""
+    return [{"naam": t["naam"], "card": t["card"]["id"], "par": t["par"], "x": t["x"], "y": t["y"], "dx": t["dx"],
+             "dy": t["dy"], "maan": dict(t["maan"]), **({"jod": t["jod"]} if t.get("jod") else {})} for t in (spec if "cheezein" not in spec else things(spec)).values()]
+
+
+def cards_of(ids) -> dict:
+    """The cards the player needs, with only what it draws from."""
+    keep = ("id", "maan", "banao", "naksha", "hisaab", "jagah")
+    lib = cards()
+    return {i: {k: lib[i][k] for k in keep if k in lib[i]} for i in sorted(set(ids)) if i in lib}
+
+
+def catalogue() -> str:
+    """The cards in words, for the maker who picks them: what each is, its properties with their limits, its places."""
+    out = []
+    for card in cards().values():
+        props = []
+        for name, spec in (card.get("maan") or {}).items():
+            kind = f"{spec['min']:g} to {spec['max']:g}, " if spec["type"] == "number" and abs(spec["max"]) < 1e5 else \
+                "a colour, " if spec["type"] == "color" else "words, " if spec["type"] == "text" else ""
+            shown = json.dumps(spec["default"], ensure_ascii=False)
+            props.append(f"{name} ({kind}{shown} unless given): {spec['kya']}")
+        out.append(f"- {card['id']}: {card['kya']}." + (" Stands on another thing (par)." if card.get("chahiye_par") else "")
+                   + (" Others stand on its values." if card.get("naksha") else "") + "\n    " + "\n    ".join(props)
+                   + (f"\n    places: {', '.join(card.get('jagah') or {})}" if card.get("jagah") else "")
+                   + (f"\n    states: {', '.join(card['avastha'])}" if card.get("avastha") else ""))
+    return "\n".join(out)
+
+
+def plate(kind: str = "neela", wide: int = 1672, high: int = 941):
+    """A quiet ground for a world of things, made by code: a soft light in the middle, a fine grain so no bands show."""
+    import numpy as np
+    from PIL import Image
+    dark, light = (np.array(c, dtype=float) for c in PLATES.get(kind) or PLATES["neela"])
+    y, x = np.mgrid[0:high, 0:wide]
+    far = np.sqrt(((x / wide - 0.5) / 0.75) ** 2 + ((y / high - 0.42) / 0.8) ** 2)
+    k = np.clip(1 - far, 0, 1) ** 1.4
+    grain = np.random.default_rng(7).normal(0, 1.6, (high, wide))
+    out = dark + (light - dark) * k[..., None] + grain[..., None]
+    return Image.fromarray(np.clip(out, 0, 255).astype("uint8"), "RGB")
+
+
+def colour(name, env: dict) -> str:
+    got = env.get(name) if isinstance(env.get(name), str) else name
+    return str(got)

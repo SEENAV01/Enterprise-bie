@@ -101,6 +101,44 @@ def tukde(model: dict, cheez: str) -> list:
     return out
 
 
+def _likho(poly: list) -> str:
+    """A polynomial of t as it is written: "2.16 + 3 t − 0.5 t²"; a number of a third is given to four places."""
+    out = ""
+    for k, c in enumerate(poly):
+        if c == 0:
+            continue
+        said = f"{abs(float(c)):.4f}".rstrip("0").rstrip(".")
+        power = ["", " t", " t²", " t³"][k] if k < 4 else f" t^{k}"
+        out += (" − " if c < 0 else " + ") if out else ("−" if c < 0 else "")
+        out += said + power
+    return out or "0"
+
+
+def sutr(model: dict, pieces: int = 4) -> list:
+    """The model's motions as formulas, a line for each thing: "gaadi (Fig. 2.1 wali gaadi): 0 to 6 s: x = 0.08 t³,
+    v = 0.24 t²": what a graph or a meter of the film takes its numbers from (bie/brain/vastu.py's cards). A thing's first
+    ``pieces`` pieces; a long journey says how many more it has."""
+    out = []
+    for cheez in model.get("gati") or {}:
+        c, parts = (model.get("cheezein") or {}).get(cheez) or {}, tukde(model, cheez)
+        said = "; ".join(f"{float(t0):g} to {float(t1):g} s: x = {_likho(p)}, v = {_likho(_der(p))}" for t0, t1, p, _ in parts[:pieces])
+        out.append(f"{cheez} ({str(c.get('naam') or '')[:60].strip()}): {said}" + (f"; and {len(parts) - pieces} more pieces" if len(parts) > pieces else ""))
+    return out
+
+
+def hai(model: dict, poly: list) -> str:
+    """Which motion of the model this polynomial of t is ("gaadi: x", "gaadi: v", "gaadi: a"), or "" when none."""
+    want = [float(c) for c in poly]
+    for cheez in model.get("gati") or {}:
+        for _, _, p, _ in tukde(model, cheez):
+            for what, have in (("x", p), ("v", _der(p)), ("a", _der(_der(p)))):
+                n = max(len(want), len(have))
+                if all(abs((want + [0.0] * n)[i] - float((list(have) + [Fraction(0)] * n)[i])) <= 1e-3 * max(1.0, abs(float((list(have) + [Fraction(0)] * n)[i])))
+                       for i in range(n)):
+                    return f"{cheez}: {what}"
+    return ""
+
+
 def _piece(model: dict, cheez: str, t) -> tuple:
     t = num(t)
     parts = tukde(model, cheez)
@@ -355,6 +393,37 @@ def mel(theirs: dict, ours: dict) -> dict:
     met = [f for f in a if any(same(f, g) for g in b)]
     return {"facts": [len(met), len(a)], "kam": [f[4] for f in a if f not in met],
             "naye": sum(1 for g in b if not any(same(f, g) for f in a))}
+
+
+def milao(new: dict, old: dict) -> dict:
+    """A heading's model written again, with what the held one knew and the new one leaves out: each of ``old``'s facts
+    that ``new`` lacks (``mel``) comes in with the thing it is about (its motion as it was, under its own name, or the
+    new model's thing that moves just so). The new model's scenes and numbers stand; nothing BIE had checked is lost by
+    writing a model again (job ph19-saancha-21-sthir: 14 scenes with their stations, and 18 of 69 facts gone, the
+    Earth's among them)."""
+    out = json.loads(json.dumps(new))
+    lacks, moves = set(mel(old, new)["kam"]), old.get("gati") or {}
+    def like(cheez):
+        mine = tukde(old, cheez)
+        for c in out.get("gati") or {}:
+            if tukde(out, c) == mine and lambai(out, c) == lambai(old, c):
+                return c
+        name = cheez if cheez not in out["gati"] else cheez + "_pehle"
+        out["gati"][name] = moves[cheez]
+        out["cheezein"][name] = (old.get("cheezein") or {}).get(cheez) or {"naam": cheez}
+        return name
+    def named(x):
+        return [named(v) for v in x] if isinstance(x, list) else {k: named(v) for k, v in x.items()} if isinstance(x, dict) \
+            else like(x) if isinstance(x, str) and x in moves else x
+    for part in ("likha", "kitab"):
+        for f in old.get(part) or []:
+            if str(f.get("kya") or "") not in lacks:
+                continue
+            before = json.loads(json.dumps(out))
+            out.setdefault(part, []).append(dict(f, nikalo=named(f.get("nikalo") or {})))
+            if jaanch(out):                              # a fact the merged model cannot say stays out
+                out = before
+    return out
 
 
 # ---- scenes: which things move together where, and on which lines of the script (the photo-look manch) -------------

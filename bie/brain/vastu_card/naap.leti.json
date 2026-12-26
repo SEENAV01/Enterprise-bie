@@ -1,0 +1,94 @@
+{
+ "schema": "bie.vastu-card/1",
+ "id": "naap.leti",
+ "naam": "Leti rekha",
+ "kya": "a level line across a graph at one value (an average, a limit, a constant velocity)",
+ "shabd": [
+  "average ki leti line",
+  "leti line",
+  "constant",
+  "level"
+ ],
+ "chahiye_par": true,
+ "maan": {
+  "maan": {
+   "type": "number",
+   "default": 5,
+   "min": -1000000.0,
+   "max": 1000000.0,
+   "kya": "the value it stands at"
+  },
+  "naam": {
+   "type": "text",
+   "default": "average",
+   "max": 24,
+   "kya": "its word, at its right end"
+  },
+  "ank": {
+   "type": "number",
+   "default": 1,
+   "min": 0,
+   "max": 1,
+   "kya": "its number after its word (1) or not (0)"
+  },
+  "ikai": {
+   "type": "text",
+   "default": "m/s",
+   "max": 12,
+   "kya": "its unit"
+  },
+  "rang": {
+   "type": "color",
+   "default": "gold",
+   "kya": "its colour"
+  }
+ },
+ "banao": [
+  {
+   "line": [
+    "XL(0)",
+    "Y(maan)",
+    "XH(0)",
+    "Y(maan)"
+   ],
+   "mota": 0.36,
+   "rang": "rang",
+   "tapka": [
+    1.4,
+    1
+   ]
+  },
+  {
+   "kab": "ank",
+   "text": "{naam} = {maan|~2} {ikai}",
+   "at": [
+    "XH(0) - 0.4",
+    "Y(maan) - 0.9"
+   ],
+   "size": 2,
+   "anchor": "end",
+   "rang": "rang"
+  },
+  {
+   "kab": "1 - ank",
+   "text": "{naam}",
+   "at": [
+    "XH(0) - 0.4",
+    "Y(maan) - 0.9"
+   ],
+   "size": 2,
+   "anchor": "end",
+   "rang": "rang"
+  }
+ ],
+ "jagah": {
+  "beech": [
+   "0",
+   "Y(maan)"
+  ],
+  "daayan sira": [
+   "XH(0)",
+   "Y(maan)"
+  ]
+ }
+}

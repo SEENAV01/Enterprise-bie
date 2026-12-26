@@ -85,6 +85,8 @@ def picture_problems(pictures: dict, film: dict) -> list:
         if pid in names:
             out.append(f"picture {pid}: named twice")
         names.add(pid)
+        if p.get("by") == "code":                        # a ground made by code for a world of things: no one draws it
+            continue
         if len(str(p.get("prompt") or "")) < 40:
             out.append(f"picture {pid}: its prompt is too short to draw from")
         molecular, toy = MOLECULAR.search(str(p.get("prompt") or "")), toy_look(str(p.get("prompt") or ""))

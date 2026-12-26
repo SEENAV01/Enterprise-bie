@@ -1,0 +1,118 @@
+{
+ "schema": "bie.vastu-card/1",
+ "id": "naap.dabba",
+ "naam": "Naam ka dabba",
+ "kya": "a box with a word and a line under it (one of three kinds, a term and its meaning); it can light up",
+ "shabd": [
+  "dabba",
+  "khaana",
+  "kasauti",
+  "box"
+ ],
+ "maan": {
+  "naam": {
+   "type": "text",
+   "default": "",
+   "max": 24,
+   "kya": "its word"
+  },
+  "neeche": {
+   "type": "text",
+   "default": "",
+   "max": 40,
+   "kya": "the smaller line under it"
+  },
+  "chaudai": {
+   "type": "number",
+   "default": 24,
+   "min": 8,
+   "max": 90,
+   "kya": "its width"
+  },
+  "unchai": {
+   "type": "number",
+   "default": 11,
+   "min": 5,
+   "max": 40,
+   "kya": "its height"
+  },
+  "roshan": {
+   "type": "number",
+   "default": 0,
+   "min": 0,
+   "max": 1,
+   "kya": "lit (1) or quiet (0)"
+  },
+  "rang": {
+   "type": "color",
+   "default": "cyan",
+   "kya": "its colour"
+  }
+ },
+ "banao": [
+  {
+   "rect": [
+    "-chaudai / 2",
+    "-unchai / 2",
+    "chaudai",
+    "unchai"
+   ],
+   "gol": 1.6,
+   "bhara": 1,
+   "rang": "#0b1622",
+   "op": 0.7
+  },
+  {
+   "rect": [
+    "-chaudai / 2",
+    "-unchai / 2",
+    "chaudai",
+    "unchai"
+   ],
+   "gol": 1.6,
+   "mota": "0.3 + roshan * 0.35",
+   "rang": "rang",
+   "chamak": "roshan"
+  },
+  {
+   "text": "{naam}",
+   "at": [
+    "0",
+    "agar(unchai > 9, -0.4, 0.9)"
+   ],
+   "size": 2.8,
+   "rang": "white"
+  },
+  {
+   "text": "{neeche}",
+   "at": [
+    "0",
+    "3.1"
+   ],
+   "size": 1.8,
+   "rang": "grey"
+  }
+ ],
+ "jagah": {
+  "beech": [
+   "0",
+   "0"
+  ],
+  "upar": [
+   "0",
+   "-unchai / 2"
+  ],
+  "neeche": [
+   "0",
+   "unchai / 2"
+  ],
+  "baayan sira": [
+   "-chaudai / 2",
+   "0"
+  ],
+  "daayan sira": [
+   "chaudai / 2",
+   "0"
+  ]
+ }
+}

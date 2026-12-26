@@ -1,0 +1,159 @@
+{
+ "schema": "bie.vastu-card/1",
+ "id": "naap.tukde",
+ "naam": "Tooti rekha",
+ "kya": "a line of straight pieces through 2 to 5 corners of a graph, drawn up to tak (a v–t graph that rises, stays level and falls)",
+ "shabd": [
+  "v–t line",
+  "seedhi rekha",
+  "graph ki line",
+  "tukde"
+ ],
+ "chahiye_par": true,
+ "maan": {
+  "x1": {
+   "type": "number",
+   "default": 0,
+   "min": -1000000.0,
+   "max": 1000000.0,
+   "kya": "corner 1, its value along"
+  },
+  "y1": {
+   "type": "number",
+   "default": 0,
+   "min": -1000000.0,
+   "max": 1000000.0,
+   "kya": "corner 1, its value up"
+  },
+  "x2": {
+   "type": "number",
+   "default": 2,
+   "min": -1000000.0,
+   "max": 1000000.0,
+   "kya": "corner 2, its value along"
+  },
+  "y2": {
+   "type": "number",
+   "default": 10,
+   "min": -1000000.0,
+   "max": 1000000.0,
+   "kya": "corner 2, its value up"
+  },
+  "x3": {
+   "type": "number",
+   "default": 6,
+   "min": -1000000.0,
+   "max": 1000000.0,
+   "kya": "corner 3, its value along"
+  },
+  "y3": {
+   "type": "number",
+   "default": 10,
+   "min": -1000000.0,
+   "max": 1000000.0,
+   "kya": "corner 3, its value up"
+  },
+  "x4": {
+   "type": "number",
+   "default": 8,
+   "min": -1000000.0,
+   "max": 1000000.0,
+   "kya": "corner 4, its value along"
+  },
+  "y4": {
+   "type": "number",
+   "default": 0,
+   "min": -1000000.0,
+   "max": 1000000.0,
+   "kya": "corner 4, its value up"
+  },
+  "x5": {
+   "type": "number",
+   "default": 8,
+   "min": -1000000.0,
+   "max": 1000000.0,
+   "kya": "corner 5, its value along"
+  },
+  "y5": {
+   "type": "number",
+   "default": 0,
+   "min": -1000000.0,
+   "max": 1000000.0,
+   "kya": "corner 5, its value up"
+  },
+  "kone": {
+   "type": "number",
+   "default": 4,
+   "min": 2,
+   "max": 5,
+   "kya": "how many corners it has"
+  },
+  "tak": {
+   "type": "number",
+   "default": 1000000.0,
+   "min": -1000000.0,
+   "max": 1000000.0,
+   "kya": "how far along it is drawn (all of it unless given)"
+  },
+  "naam": {
+   "type": "text",
+   "default": "",
+   "max": 24,
+   "kya": "its name, over its middle corner"
+  },
+  "rang": {
+   "type": "color",
+   "default": "cyan",
+   "kya": "its colour"
+  }
+ },
+ "hisaab": {
+  "n": "round(kone)"
+ },
+ "banao": [
+  {
+   "dohrao": {
+    "i": "i",
+    "n": "n - 1"
+   },
+   "mano": {
+    "xa": "agar(i == 0, x1, agar(i == 1, x2, agar(i == 2, x3, x4)))",
+    "ya": "agar(i == 0, y1, agar(i == 1, y2, agar(i == 2, y3, y4)))",
+    "xb": "agar(i == 0, x2, agar(i == 1, x3, agar(i == 2, x4, x5)))",
+    "yb": "agar(i == 0, y2, agar(i == 1, y3, agar(i == 2, y4, y5)))",
+    "e": "min(xb, max(xa, tak))",
+    "ye": "ya + (yb - ya) * (e - xa) / (xb - xa)"
+   },
+   "kab": "tak > xa",
+   "line": [
+    "X(xa)",
+    "Y(ya)",
+    "X(e)",
+    "Y(ye)"
+   ],
+   "mota": 0.6,
+   "rang": "rang",
+   "chamak": 0.7
+  },
+  {
+   "text": "{naam}",
+   "at": [
+    "X(x2) + 1",
+    "Y(y2) - 1.6"
+   ],
+   "size": 2.1,
+   "anchor": "start",
+   "rang": "rang"
+  }
+ ],
+ "jagah": {
+  "beech": [
+   "X(x2)",
+   "Y(y2)"
+  ],
+  "shuru": [
+   "X(x1)",
+   "Y(y1)"
+  ]
+ }
+}

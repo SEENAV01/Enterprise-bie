@@ -1028,7 +1028,7 @@ def svg_ids(svg: str) -> set:
         return set()
 
 
-MOTION = ("moves", "grows", "fuses", "reacts", "cycles", "acts")
+MOTION = ("moves", "grows", "fuses", "reacts", "cycles", "acts", "badlo")      # badlo: a thing's card changes (vastu.py)
 
 
 def moves(sentence: dict) -> bool:
@@ -1630,7 +1630,7 @@ def _shows_motion(shot: dict, sentence: dict, step_before=None) -> bool:
     """Something on the screen moves or changes on this line: a move, an act other than a glow, an effect, a reaction, a
     joining, a growing, a cycle, a step picture other than the one already shown, a 3D clip of the shot, or a word that
     flies, splits or joins."""
-    if any(sentence.get(k) for k in ("moves", "effects", "reacts", "fuses", "grows", "cycles")):
+    if any(sentence.get(k) for k in ("moves", "effects", "reacts", "fuses", "grows", "cycles", "badlo")):
         return True
     if _on_manch(shot):                              # the manch's movers go on every line (bie/brain/manch.py)
         return True
@@ -2157,7 +2157,7 @@ CROSS = re.compile(r"[\u2715\u2716\u274c\u2717]|\b(?:nahi|nahin|galat|wrong|not)
 
 def _does_something(sentence: dict) -> bool:
     return bool(sentence.get("reacts") or sentence.get("moves") or sentence.get("acts") or sentence.get("fuses")
-                or sentence.get("grows") or sentence.get("cycles") or sentence.get("effects"))
+                or sentence.get("grows") or sentence.get("cycles") or sentence.get("effects") or sentence.get("badlo"))
 
 
 def _crowd(sentence: dict) -> bool:
@@ -2975,7 +2975,7 @@ def player_data(film: dict, *, images: dict, audio: dict, chapter: str, question
             shrink = sentence.get("shrink") or {}
             if shrink and 0.2 <= float(shrink.get("scale") or 0) < 1:   # the picture goes small to a corner (job k7, L15)
                 sentences[-1]["shrink"] = {"x": float(shrink["x"]), "y": float(shrink["y"]), "scale": float(shrink["scale"])}
-            for field in ("words", "sketch", "unsketch", "sounds", "voices"):
+            for field in ("words", "sketch", "unsketch", "sounds", "voices", "badlo"):   # badlo: a thing's card changes
                 if sentence.get(field):
                     sentences[-1][field] = on_times(sentence[field], text, seconds)
             for field in ("badle", "milao", "socho"):   # a change atom by atom, two molecules side by side, the
@@ -3022,6 +3022,8 @@ def player_data(film: dict, *, images: dict, audio: dict, chapter: str, question
                 sentences[-1]["named"] = on_times(sentence["names"], text, seconds)
                 sentences[-1]["track"] = sorted(sentences[-1]["track"] + quiet_turns(sentences[-1], sentences[-1]["named"]),
                                                 key=lambda c: c["at"])
+            if shot.get("whole"):                # a world of things on a plain ground: no lean, no light, all of it seen
+                sentences[-1]["track"] = []
             gap = next(after, 0.0)
             if sentence.get("badle"):        # the change finishes on screen before the next line begins (a learner
                 gap = max(gap, 1.6)          # watching a molecule change needs it whole: 12.6c's lines are 4 s)
@@ -3054,6 +3056,9 @@ def player_data(film: dict, *, images: dict, audio: dict, chapter: str, question
                       **({"aside": True} if shot.get("aside") else {}),   # the board of open questions hides on a story
                       # the photo-look manch, drawn live by the player from its gati pieces (bie/brain/manch.py)
                       **({"stage": stages[shot.get("id")]} if (stages or {}).get(shot.get("id")) else {}),
+                      # the things code draws on this picture, as they stand when the shot opens (bie/brain/vastu.py)
+                      **({"vastu": shot["vastu"]} if shot.get("vastu") else {}),
+                      **({"whole": True} if shot.get("whole") else {}),
                       **({"depth": maps} if maps and visual.get("type") == "photo" else {}),
                       **({"tweens": [list(t) for t in (tweens or {}).get(shot.get("id"))]}
                          if (tweens or {}).get(shot.get("id")) else {}),
@@ -3061,6 +3066,10 @@ def player_data(film: dict, *, images: dict, audio: dict, chapter: str, question
     data = finish_for_player({"title": film.get("title") or question.get("question"), "question": question.get("question"),
                               "qid": question.get("id"), "chapter": chapter, "tint": tint, "shots": shots,
                               "kit": kit_for(shots), **({"sound": sounds} if sounds else {})})
+    used = [x["card"] for shot in shots for x in shot.get("vastu") or []]
+    if used:
+        from . import vastu
+        data["vastu"] = vastu.cards_of(used)
     return with_cupboard(data, formulas)
 
 
@@ -3241,7 +3250,7 @@ def steady_camera(sentences: list) -> list:
         want = _zoom(sentence.get("zoom"))
         # a line that draws something new (a lens searching, a thought, a big word) brings something to look at too
         new = any(sentence.get(k) for k in ("pins", "moves", "reacts", "acts", "focus", "cycles", "fuses", "sketch",
-                                             "words")) or sentence.get("step")
+                                             "words", "badlo")) or sentence.get("step")
         question = (sentence.get("roman") or "").rstrip().endswith("?")
         small = abs(want[2] - last[2]) < SCALE_STEP - 1e-9 and (want[2] <= 1.0 or math.hypot(want[0] - last[0], want[1] - last[1]) < 5)
         keep = last if (question or not new or small) else want
@@ -3381,6 +3390,8 @@ def busy_times(t: dict, dur: float) -> list:
         if not m.get("loop"):                               # a running flow of specks does not carry a line by itself
             at = float(m.get("at") if m.get("at") is not None else 0.3)
             out.append((at, at + max(0.8, float(m.get("ms") or 2000) / 1000)))
+    for b in t.get("badlo") or []:                          # a thing's card changes over its own time
+        out.append((float(b.get("at") or 0.3), float(b.get("at") or 0.3) + float(b.get("ms") or 1200) / 1000))
     for r in t.get("reacts") or []:
         out.append((float(r.get("delay") or 0.3), float(r.get("delay") or 0.3) + 2.6))
     for x in (t.get("grows") or []) + (t.get("fuses") or []) + (t.get("bhaav") or []) + (t.get("cycles") or []):
@@ -3554,13 +3565,17 @@ def figure_name_pin(pin) -> bool:
 
 
 # a line that says a time span brings its own corner mark (N8): "ek second ke hazaarven hisse mein", "kai hafte"
-TIME_SAID = re.compile(r"(?i)\b(?:\d+(?:[.,]\d+)?|ek|do|teen|chaar|paanch|das|bees|sau|hazaar|lakh|karod|kuch|kai|aadha|aadhe)"
-                       r"\s+(?:\w+\s+){0,2}?(?:second|seconds|sekand|minute|minat|ghanta|ghante|ghanton|din|dinon|hafta|hafte|"
+# (all of a number of several words: "dhai hazaar saal" had been read as "hazaar saal", job ph19-k2b, 2.2b L16)
+TIME_SAID = re.compile(r"(?i)\b(?:(?:\d+(?:[.,]\d+)?|ek|do|teen|chaar|paanch|chhah|chhe|saat|aath|nau|das|gyarah|barah|pandrah|bees|"
+                       r"pachees|tees|chaalees|pachaas|saath|sattar|assi|nabbe|sau|hazaar|lakh|karod|arab|dhai|dedh|sava|"
+                       r"saadhe|paune|kuch|kai|aadha|aadhe)\s+)+(?:\w+\s+){0,2}?(?:second|seconds|sekand|minute|minat|ghanta|ghante|ghanton|din|dinon|hafta|hafte|"
                        r"hafton|mahina|mahine|mahinon|saal|saalon|varsh|millisecond|milliseconds|microsecond|nanosecond|"
                        r"picosecond)\w*(?:\s+(?:ke|ka|ki)\s+\w+\s+hisse)?")
 
 
 # "30 km har second" is a speed too (job ph18f, 2.1f line 36: "Asli mein: 30 km har second" in the corner)
+# "350 saal pehle", "do ghante baad": a date, when it was, not how long it takes; the mark says how long
+WHEN_SAID = re.compile(r"(?i)^\s*(?:pehle|pahle|baad|purana|purani|purane|ago|before|later)\b")
 RATE = re.compile(r"(?i)\b(?:per|prati|har)\s+\w+$")
 
 
@@ -3570,8 +3585,9 @@ def time_mark(sentence: dict) -> str:
     if given:
         return given[:60]
     # a speed is no time span: "10 km per ghanta" (job ph13d's corner mark "Asli mein: 10 km per ghanta")
-    for found in TIME_SAID.finditer(sentence.get("text") or sentence.get("roman") or ""):
-        if not RATE.search(found.group(0)):
+    said = sentence.get("text") or sentence.get("roman") or ""
+    for found in TIME_SAID.finditer(said):
+        if not RATE.search(found.group(0)) and not WHEN_SAID.match(said[found.end():]):
             return found.group(0).strip()
     return ""
 
@@ -3694,7 +3710,8 @@ def finish_for_player(data: dict) -> dict:
             if think_question(t.get("text") or ""):
                 t["think"] = True
             when = time_mark(t)
-            if when:
+            if when and (not shot.get("whole") or str(t.get("real_time") or "").strip()):
+                # no "Asli mein: 2 second" over a graph that has its own seconds (a world of things, bie/brain/vastu.py)
                 t["when"] = when
             lines.append((t, {"text": t.get("text") or "", "dur": float(t.get("dur") or 0),
                               "shot_start": k == 0 and bool(lines), "dive": bool(shot.get("dive"))}))

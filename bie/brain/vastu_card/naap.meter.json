@@ -1,0 +1,193 @@
+{
+ "schema": "bie.vastu-card/1",
+ "id": "naap.meter",
+ "naam": "Meter (speedometer)",
+ "kya": "a round meter whose needle turns about its own middle to its value",
+ "shabd": [
+  "meter",
+  "speedometer",
+  "sui",
+  "gauge"
+ ],
+ "maan": {
+  "maan": {
+   "type": "number",
+   "default": 0,
+   "min": -1000000.0,
+   "max": 1000000.0,
+   "kya": "the value the needle shows"
+  },
+  "se": {
+   "type": "number",
+   "default": 0,
+   "min": -1000000.0,
+   "max": 1000000.0,
+   "kya": "the least value on its face"
+  },
+  "tak": {
+   "type": "number",
+   "default": 120,
+   "min": -1000000.0,
+   "max": 1000000.0,
+   "kya": "the most value on its face"
+  },
+  "kadam": {
+   "type": "number",
+   "default": 20,
+   "min": 1e-06,
+   "max": 1000000.0,
+   "kya": "the step between its numbers"
+  },
+  "ikai": {
+   "type": "text",
+   "default": "km/h",
+   "max": 12,
+   "kya": "its unit"
+  },
+  "naam": {
+   "type": "text",
+   "default": "",
+   "max": 24,
+   "kya": "its name, under it"
+  },
+  "rang": {
+   "type": "color",
+   "default": "red",
+   "kya": "the needle's colour"
+  }
+ },
+ "hisaab": {
+  "n": "min(13, floor((tak - se) / kadam + 0.0001) + 1)",
+  "a": "(150 + 240 * clamp((maan - se) / (tak - se), 0, 1)) * pi / 180"
+ },
+ "banao": [
+  {
+   "circle": [
+    "0",
+    "0",
+    "10.6"
+   ],
+   "bhara": 1,
+   "rang": "#0e1720"
+  },
+  {
+   "circle": [
+    "0",
+    "0",
+    "10.6"
+   ],
+   "mota": 0.5,
+   "rang": "grey"
+  },
+  {
+   "curve": {
+    "i": "u",
+    "se": "150",
+    "tak": "390",
+    "n": 60,
+    "x": "9.6 * cos(u * pi / 180)",
+    "y": "9.6 * sin(u * pi / 180)"
+   },
+   "mota": 0.22,
+   "rang": "white"
+  },
+  {
+   "dohrao": {
+    "i": "i",
+    "n": "n"
+   },
+   "mano": {
+    "b": "(150 + 240 * i * kadam / (tak - se)) * pi / 180"
+   },
+   "line": [
+    "8.5 * cos(b)",
+    "8.5 * sin(b)",
+    "9.6 * cos(b)",
+    "9.6 * sin(b)"
+   ],
+   "mota": 0.32,
+   "rang": "white"
+  },
+  {
+   "dohrao": {
+    "i": "i",
+    "n": "n"
+   },
+   "mano": {
+    "b": "(150 + 240 * i * kadam / (tak - se)) * pi / 180",
+    "v": "se + i * kadam"
+   },
+   "text": "{v|~2}",
+   "at": [
+    "6.8 * cos(b)",
+    "6.8 * sin(b) + 0.5"
+   ],
+   "size": 1.5,
+   "rang": "white"
+  },
+  {
+   "poly": [
+    [
+     "0.55 * cos(a + pi / 2)",
+     "0.55 * sin(a + pi / 2)"
+    ],
+    [
+     "5.8 * cos(a)",
+     "5.8 * sin(a)"
+    ],
+    [
+     "0.55 * cos(a - pi / 2)",
+     "0.55 * sin(a - pi / 2)"
+    ],
+    [
+     "-1.6 * cos(a)",
+     "-1.6 * sin(a)"
+    ]
+   ],
+   "bhara": 1,
+   "chamak": 1,
+   "rang": "rang"
+  },
+  {
+   "circle": [
+    "0",
+    "0",
+    "0.9"
+   ],
+   "bhara": 1,
+   "rang": "white"
+  },
+  {
+   "text": "{maan|~2} {ikai}",
+   "at": [
+    "0",
+    "6.2"
+   ],
+   "size": 2,
+   "rang": "white"
+  },
+  {
+   "text": "{naam}",
+   "at": [
+    "0",
+    "13.4"
+   ],
+   "size": 2,
+   "rang": "white"
+  }
+ ],
+ "jagah": {
+  "beech": [
+   "0",
+   "0"
+  ],
+  "sui": [
+   "5.6 * cos(a)",
+   "5.6 * sin(a)"
+  ],
+  "upar": [
+   "0",
+   "-12"
+  ]
+ }
+}

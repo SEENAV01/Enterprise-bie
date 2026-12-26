@@ -1,0 +1,153 @@
+{
+ "schema": "bie.vastu-card/1",
+ "id": "naap.vakra",
+ "naam": "Graph ki rekha",
+ "kya": "the curve y = a + b x + c x² + d x³ on a graph, drawn from se up to tak, so it grows as tak grows",
+ "shabd": [
+  "curve",
+  "vakra",
+  "rekha",
+  "graph line"
+ ],
+ "chahiye_par": true,
+ "maan": {
+  "a": {
+   "type": "number",
+   "default": 0,
+   "min": -1000000.0,
+   "max": 1000000.0,
+   "kya": "its constant"
+  },
+  "b": {
+   "type": "number",
+   "default": 0,
+   "min": -1000000.0,
+   "max": 1000000.0,
+   "kya": "times x"
+  },
+  "c": {
+   "type": "number",
+   "default": 0,
+   "min": -1000000.0,
+   "max": 1000000.0,
+   "kya": "times x²"
+  },
+  "d": {
+   "type": "number",
+   "default": 0.08,
+   "min": -1000000.0,
+   "max": 1000000.0,
+   "kya": "times x³"
+  },
+  "se": {
+   "type": "number",
+   "default": 0,
+   "min": -1000000.0,
+   "max": 1000000.0,
+   "kya": "where it starts"
+  },
+  "tak": {
+   "type": "number",
+   "default": 5,
+   "min": -1000000.0,
+   "max": 1000000.0,
+   "kya": "how far it is drawn"
+  },
+  "naam": {
+   "type": "text",
+   "default": "",
+   "max": 24,
+   "kya": "its name, at its end"
+  },
+  "bharo": {
+   "type": "number",
+   "default": 0,
+   "min": 0,
+   "max": 1,
+   "kya": "the area under it filled (1) or not (0)"
+  },
+  "rang": {
+   "type": "color",
+   "default": "cyan",
+   "kya": "its colour"
+  }
+ },
+ "hisaab": {
+  "ex": "X(tak)",
+  "ey": "Y(a + b * tak + c * tak * tak + d * pow(tak, 3))"
+ },
+ "banao": [
+  {
+   "dohrao": {
+    "i": "i",
+    "n": "bharo * 60"
+   },
+   "mano": {
+    "p": "se + (tak - se) * i / 60",
+    "q": "se + (tak - se) * (i + 1) / 60"
+   },
+   "op": 0.3,
+   "poly": [
+    [
+     "X(p)",
+     "Y(0)"
+    ],
+    [
+     "X(p)",
+     "Y(a + b * p + c * p * p + d * pow(p, 3))"
+    ],
+    [
+     "X(q)",
+     "Y(a + b * q + c * q * q + d * pow(q, 3))"
+    ],
+    [
+     "X(q)",
+     "Y(0)"
+    ]
+   ],
+   "bhara": 1,
+   "rang": "rang"
+  },
+  {
+   "curve": {
+    "i": "u",
+    "se": "se",
+    "tak": "tak",
+    "n": 80,
+    "x": "X(u)",
+    "y": "Y(a + b * u + c * u * u + d * pow(u, 3))"
+   },
+   "mota": 0.6,
+   "rang": "rang",
+   "chamak": 0.7
+  },
+  {
+   "text": "{naam}",
+   "at": [
+    "ex + 1.2",
+    "ey - 0.8"
+   ],
+   "size": 2.1,
+   "anchor": "start",
+   "rang": "rang"
+  }
+ ],
+ "jagah": {
+  "beech": [
+   "X((se + tak) / 2)",
+   "Y(a + b * (se + tak) / 2 + c * pow((se + tak) / 2, 2) + d * pow((se + tak) / 2, 3))"
+  ],
+  "sira": [
+   "ex",
+   "ey"
+  ]
+ },
+ "sach": {
+  "poly": [
+   "a",
+   "b",
+   "c",
+   "d"
+  ]
+ }
+}

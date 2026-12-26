@@ -1,0 +1,133 @@
+{
+ "schema": "bie.vastu-card/1",
+ "id": "naap.ghadi",
+ "naam": "Stopwatch",
+ "kya": "a stopwatch whose hand goes round as its seconds pass",
+ "shabd": [
+  "ghadi",
+  "stopwatch",
+  "samay"
+ ],
+ "maan": {
+  "pal": {
+   "type": "number",
+   "default": 0,
+   "min": 0,
+   "max": 1000000.0,
+   "kya": "the seconds it shows"
+  },
+  "chakkar": {
+   "type": "number",
+   "default": 60,
+   "min": 1,
+   "max": 3600,
+   "kya": "the seconds of one round of its hand"
+  },
+  "naam": {
+   "type": "text",
+   "default": "t",
+   "max": 8,
+   "kya": "the name before its number"
+  },
+  "rang": {
+   "type": "color",
+   "default": "gold",
+   "kya": "its hand's colour"
+  }
+ },
+ "hisaab": {
+  "a": "(mod(pal, chakkar) / chakkar * 360 - 90) * pi / 180"
+ },
+ "banao": [
+  {
+   "rect": [
+    "-1.1",
+    "-10.9",
+    "2.2",
+    "2.4"
+   ],
+   "gol": 0.5,
+   "bhara": 1,
+   "rang": "grey"
+  },
+  {
+   "circle": [
+    "0",
+    "0",
+    "8.6"
+   ],
+   "bhara": 1,
+   "rang": "#f5f2ea"
+  },
+  {
+   "circle": [
+    "0",
+    "0",
+    "8.6"
+   ],
+   "mota": 0.9,
+   "rang": "grey"
+  },
+  {
+   "dohrao": {
+    "i": "i",
+    "n": "60"
+   },
+   "mano": {
+    "b": "i * 6 * pi / 180",
+    "m": "mod(i, 5) == 0"
+   },
+   "line": [
+    "(7.4 - m * 0.8) * cos(b)",
+    "(7.4 - m * 0.8) * sin(b)",
+    "7.8 * cos(b)",
+    "7.8 * sin(b)"
+   ],
+   "mota": 0.2,
+   "rang": "ink"
+  },
+  {
+   "line": [
+    "-1.4 * cos(a)",
+    "-1.4 * sin(a)",
+    "6.6 * cos(a)",
+    "6.6 * sin(a)"
+   ],
+   "mota": 0.55,
+   "rang": "rang",
+   "chamak": 0.6
+  },
+  {
+   "circle": [
+    "0",
+    "0",
+    "0.8"
+   ],
+   "bhara": 1,
+   "rang": "ink"
+  },
+  {
+   "text": "{naam} = {pal|~2} s",
+   "at": [
+    "0",
+    "11.8"
+   ],
+   "size": 2.4,
+   "rang": "white"
+  }
+ ],
+ "jagah": {
+  "beech": [
+   "0",
+   "0"
+  ],
+  "sui": [
+   "6 * cos(a)",
+   "6 * sin(a)"
+  ],
+  "neeche": [
+   "0",
+   "11"
+  ]
+ }
+}

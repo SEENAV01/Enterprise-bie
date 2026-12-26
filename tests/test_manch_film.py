@@ -417,6 +417,10 @@ class TaughtByPh13d(unittest.TestCase):
         self.assertEqual(studio_film.time_mark({"roman": "Gend 10 km per ghanta se aage ludhkaiye."}), "")
         self.assertEqual(studio_film.time_mark({"roman": "Isme kai hafte lagte hain."}), "kai hafte")
         self.assertEqual(studio_film.time_mark({"roman": "Earth lagbhag 30 km har second chalti hai."}), "")   # job ph18f
+        # a date is no span, and a number of two words is read whole (job ph19-k2b: "Asli mein: hazaar saal")
+        self.assertEqual(studio_film.time_mark({"roman": "Lagbhag dhai hazaar saal pehle Zeno ne poocha."}), "")
+        self.assertEqual(studio_film.time_mark({"roman": "350 saal pehle Newton aur Leibniz ne calculus banaya."}), "")
+        self.assertEqual(studio_film.time_mark({"roman": "Pahad ko banne mein dhai hazaar saal lage."}), "dhai hazaar saal")
 
     def test_a_card_whose_words_say_behind_gives_the_distance_alone(self):
         from bie.brain import manch
@@ -681,9 +685,11 @@ class TaughtByPh19b(unittest.TestCase):
         self.assertTrue(form.get("loop"))
         self.assertNotIn("anchors", form)
         marks = {(g["line"], g["kind"], g.get("t"), g.get("t1"), g.get("t2")) for g in form["marks"]["graph"]["marks"]}
-        self.assertTrue({(1, "secant", None, 3.0, 5.0), (3, "secant", None, 3.5, 4.5), (3, "secant", None, 3.9, 4.1),
-                         (5, "tangent", 4.0, None, None)} <= marks)
-        self.assertFalse([m for m in marks if m[0] == 2])                      # "un 2 second" is a stretch, no moment
+        self.assertTrue({(1, "point", 3.0, None, None), (1, "point", 5.0, None, None),            # two clicks, two points
+                         (2, "secant", None, 3.0, 5.0),            # their chord on the line that says the average (k2a, k2b)
+                         (3, "secant", None, 3.5, 4.5), (3, "secant", None, 3.9, 4.1), (5, "tangent", 4.0, None, None)} <= marks)
+        self.assertNotIn((1, "secant", None, 3.0, 5.0), marks)
+        self.assertFalse([m for m in marks if m[0] == 2 and m[1] != "secant"])                      # "un 2 second" is a stretch, no moment
 
 class TaughtByPh19a(unittest.TestCase):
     """Job ph19a (2.2a): the pole's short trip watched from one place; the highway's clock not started at its end."""
@@ -807,6 +813,41 @@ class Built(unittest.TestCase):
             self.assertGreaterEqual(got["start"], got["from"])          # never before the model's first piece
             self.assertAlmostEqual(got["front"], got["x0"], delta=1)       # facing left: its front is its left end
             self.assertIsNotNone(got["wide"])
+
+    def test_two_marks_said_on_one_line_take_turns(self):
+        """Jobs ph19-k2a and k2b (2.2b L9): the averages of 3.5-4.5 s and 3.9-4.1 s were printed over each other."""
+        try:
+            from playwright.sync_api import sync_playwright
+        except ImportError:
+            self.skipTest("playwright is not installed here")
+        import film_build
+        mover = SCENE["movers"][1]["id"]
+        graph = {"movers": [mover], "from": 0, "marks": [{"line": 1, "kind": "secant", "mover": mover, "t1": 0.5, "t2": 3.5},
+                                                         {"line": 1, "kind": "tangent", "mover": mover, "t": 2.0}]}
+        with tempfile.TemporaryDirectory() as d:
+            base = Path(d)
+            pics = pictures_in(base)
+            (base / "film.json").write_text(json.dumps(film_with(dict(SCENE, marks=dict(SCENE.get("marks") or {}))), ensure_ascii=False), encoding="utf-8")
+            (base / "spec.json").write_text(json.dumps({"film": "film.json", "out": "out", "cache": "cache",
+                                                        "manch_pictures": {k: p.name for k, p in pics.items()}}), encoding="utf-8")
+            report = film_build.build(base / "spec.json")
+            with sync_playwright() as pw:
+                browser = pw.chromium.launch()
+                tab = browser.new_page(viewport={"width": 1280, "height": 900})
+                errors = []
+                tab.on("pageerror", lambda e: errors.append(str(e)))
+                tab.goto(Path(report["page"]).as_uri())
+                tab.wait_for_timeout(600)
+                tab.click("#play")
+                time.sleep(0.5)
+                got = tab.evaluate("""(graph)=>{const X=document.createElement('canvas').getContext('2d'),said=[];
+                    const real=X.fillText.bind(X);X.fillText=(s,...r)=>{said.push(String(s));real(s,...r);};
+                    MS.st.marks={graph};MS.k=1;const a=MS.voice[1],b=MS.voice[2]!=null?MS.voice[2]:MS.voiceEnd,out=[];
+                    for(const p of [.1,.9]){MS.held=a+(b-a)*p;said.length=0;msGraph(X,MS.at(MS.held));out.push(said.filter(s=>/^(Δx|v =)/.test(s)).slice());}
+                    return out;}""", graph)
+                browser.close()
+            self.assertEqual(errors, [])
+            self.assertEqual([[w.split(" = ")[0] for w in x] for x in got], [["Δx/Δt"], ["v"]])
 
 
 if __name__ == "__main__":

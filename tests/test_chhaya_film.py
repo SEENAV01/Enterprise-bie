@@ -2515,3 +2515,38 @@ class TheFixedForm(unittest.TestCase):
         good = {"lines": {"1": [{"chale": "Acceleration ka dabba", "tak": "kinematics ka ghera"}],
                           "2": [{"chamke": "Ghadi"}]}}
         self.assertEqual(chhaya_film.karo_problems(good, maps, chhaya, lines), [])
+
+
+class TwoRulersAreNoScale(unittest.TestCase):
+    """Jobs ph19b and ph19-k2b (2.2b): "0 ka nishaan" of the Δt bar and "3.84", "3.92" of the ruler above it were read as
+    one scale, and 0 1 2 3 climbed the picture; the grown areas of a caption and of an abstract name were outlined."""
+
+    ROW = {"n": 1, "duniya": "Limit ki patti", "shape": "ek baat", "kriya": "dikhna", "cheezein": ["Ratio"], "dekhna": "ratio"}
+
+    def numbers(self, at):
+        s, _ = written([dict(self.ROW)], {"Limit ki patti": {"at": at}}, texts={1: "Ratio 3.84 ke paas aata hai."})
+        return [x["text"] for x in s[0]["sketch"] if x["id"].startswith("ank")]
+
+    def test_numbers_of_two_rulers_are_not_written_as_one(self):
+        self.assertEqual(self.numbers({"0 ka nishaan": [16, 64.5], "3.84 ka nishaan": [26, 33.7], "3.92": [73.9, 33.7]}), [])
+        self.assertEqual(self.numbers({"3 s": [37.6, 71.6], "4 s": [54.1, 71.6], "5 s": [70.6, 71.6]}), ["3", "4", "5"])
+
+    def test_a_scales_numbers_stay_when_a_karo_line_ends(self):
+        z = {"Sadak": {"at": {"3 s": [37.6, 71.6], "4 s": [54.1, 71.6], "5 s": [70.6, 71.6]}}}
+        rows = [dict(self.ROW, n=n, duniya="Sadak", karo=[{"chamke": "4 s"}]) for n in (1, 2)]
+        s, _ = written(rows, z, texts={1: "Char second.", 2: "Phir wahi."})
+        gone = {u["id"] for u in s[1]["unsketch"]}
+        self.assertIn("karo1-0", gone)
+        self.assertFalse([i for i in gone if i.startswith("ank")])
+
+    def test_a_caption_or_an_abstract_name_is_not_outlined(self):
+        sky = [[0, 0], [100, 0], [100, 40], [0, 40]]
+        band = [[45, 0], [55, 0], [55, 99], [45, 99]]
+        man = [[20, 20], [30, 20], [30, 60], [20, 60]]
+        z = {"Zeno": {"at": {"Zeno": [25, 40], "Zeno · lagbhag 2500 saal pehle": [20, 15], "calculus": [50, 30]},
+                      "areas": {k: {"poly": p, "share": 6, "box": [min(x for x, _ in p), min(y for _, y in p), max(x for x, _ in p), max(y for _, y in p)]}
+                                for k, p in (("Zeno", man), ("Zeno · lagbhag 2500 saal pehle", sky), ("calculus", band))}}}
+        s, _ = written([dict(self.ROW, duniya="Zeno", cheezein=["Zeno"])], z, vastu=[{"naam": "Zeno", "scale": "roz"}],
+                       texts={1: "Lagbhag 2500 saal pehle Zeno, aur baad mein calculus."})
+        drawn = {n["on"]: bool(n.get("poly")) for n in s[0].get("names") or []}
+        self.assertFalse(drawn.get("Lagbhag") or drawn.get("calculus"))
