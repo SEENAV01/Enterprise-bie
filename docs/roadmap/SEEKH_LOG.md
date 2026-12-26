@@ -8016,3 +8016,50 @@ verdict on the page "Amino acid ka hissa".
   is on the sentence (film_check reads chhaya.json, PR #575); a film with no chhaya is not checked.
 - **Measured:** on the four films' forms 3, 0, 2 and 1 lines. The larger gap was on the screen, not in the form (parts
   the form moved stood still when their cut failed); that is the 2D stage's work (moving things drawn by code).
+
+
+## 26 December 2026, night: the photo-look manch (NIYAM PH-3), what each run taught
+
+- **Runs:** picture jobs manch-k6-a, -b, -c, -d (plate and trains), manch-pul-a (bridge span), manch-sadak-a, -b (road,
+  cars, bus, cycle), manch-walker-a, manch-imarat-a; offline builds of 2.1d and 2.1e from job ph7's chhaya and job
+  ph3f's script; previews of 2.2d and 2.2e on Claude's preview model (not BIE's).
+- **What they taught, and what changed in BIE:**
+  - Two picture jobs at once took the same new file from Codex's shared folder (the plate was lost): a lock in
+    `CODEX_HOME` makes them take turns (PR #582).
+  - Asked "from a field", Codex drew one track from about 10 m away (sleepers a hand apart): the plate prompt now asks
+    its scale in metres, and when one track comes where two were asked, code lays the second from the plate's own
+    (`manch.lay_tracks`).
+  - The first rail finder took the ballast's stones for rails: rails are now found as thin dark lines across the plate.
+  - A band's fade emptied the band (canvas `destination-in` clears outside the filled shape): black track and smeared
+    labels; fixed, and a render test fails with the bug back in.
+  - The canonical gate's machine has no scipy (PR #584's gate): regions are found by Pillow's flood fill there (a first
+    pixel-by-pixel try took 43 s on one picture); PR #584 was closed into #585.
+  - A whole shot on a fixed ground camera lost the trains after about 12 s; a ground camera is now placed per line where
+    the movers will cross, looking at the mover the line names; a window rides the train.
+  - Stretching or repeating the bridge picture's own water rows read as a wall; the river is drawn in code in the
+    picture's water colour.
+  - The voice told 50 s of the bridge in 25 s: the clock now follows the model's moments (PH-4).
+  - A white kurta on a white ground lost its shoulder in the cut: prompts for things drawn on white ask for no white
+    clothes.
+- **Measured:** the chhaya's own exam on 2.1d's lines 1–15: 6 of 8 the old way, 8 of 8 on the manch (the stage's words
+  read by `imtihaan`); 2.2's chhaya asks for a graph or a table on 116 of its 266 lines, the gap the graph kit fills;
+  pages: 2.1d's two manch shots 2.1 MB, 2.1e's bridge 1.7 MB (photos and movers once, no frames).
+- **Job ph13d (BIE's first manch film, 2.1d, needs_fix, 55.7 min) taught, and what changed (branch `manch-ph13d`):**
+  - The train from the other side ran cab-last, its body 220 m ahead of its model front: a vehicle going the minus way
+    faces it (`manch._leftward`, `faces: left`; the player mirrors it with its body behind its front).
+  - The scene started 4 s before its model (the train stood at "0 km/h"): the player never starts a scene before the
+    model's first piece.
+  - A riding camera at a fixed −40 m lost the other train (line 9), a ground camera watched one train of two (line 13):
+    `msFrame` keeps several movers in view (their fronts, else where their bodies lie side by side, else the gap); a
+    riding camera frames the others; a line on a fact between two movers (`sapeksh_v`) watches both.
+  - A 240–700 m look drew the trains thin against a 150 m field and wrote the ruler's labels over each other: the field
+    is drawn smaller too (down to 0.3, the sky and the field carried on) and the ruler's step reads.
+  - Lines 5 and 6 showed neither the growing gap nor the plus direction: a measure between the two fronts with its live
+    length, and the number line's "+ disha" and "− disha" arrows.
+  - BIE's checks misread manch shots ("nothing new on the picture" on every line, the place's length, "an aside is a
+    photo": 17 of the 21 problems) and the form listed 34 manch lines as gaps: exempt where the manch shows the line.
+  - The corner mark read "10 km per ghanta" as a time span: a speed is not one.
+  - The VM's reviewer could not run Bash (film_check) and widened line 13's look to 700 m blind: code now frames it.
+- **Measured:** on job ph13d's own inputs through BIE's code form: gaps 34 → 1, BIE's film problems 17 → 0; the film
+  suites and the passed-output suites pass.
+- **Not proved yet:** the fixed film made again on the VM; Navin's verdict on the manch's look.
