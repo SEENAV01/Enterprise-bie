@@ -1,0 +1,526 @@
+{
+ "schema": "bie.picture-card/1",
+ "id": "aa0f5b28a9cef11a943cecc32f9e508637910ad2",
+ "picture": "camera-sadak",
+ "world": "Camera wali sadak",
+ "size": [
+  1672,
+  941
+ ],
+ "prompt": "16:9 real photograph, exact side view, of a straight flat grey asphalt road running left to right across the whole width, its surface from y 48 to y 62, with a dashed white centre stripe, green grass verges and a clear pale sky. A small red hatchback car seen exactly from the side, facing RIGHT, at the left part of the road, its body from x 18 to x 28 and y 51 to y 60 (centre x 23 y 56), whole and sharp; the road ahead of it to the right is open and empty. On the far grass verge, behind the road at the right, a black camera on a tall tripod, the camera body at x 84 y 38, its lens turned towards the road, the tripod's feet on the far verge at y 47; nothing else stands on the verges and nothing stands in front of the road. On the near grass verge just below the road, a long straight white measuring tape lying flat from x 15 to x 85 at y 68 to y 70, with nine evenly spaced short black tick marks (at x 15, 23.75, 32.5, 41.25, 50, 58.75, 67.5, 76.25, 85; the ones at x 32.5, 50 and 67.5 a little longer). Below the tape, open grass to y 82. In the sky along the top, three small flat clean graphic panels, clearly apart: at the upper left (x 10 to 28, y 8 to 26) a small white card with a pictogram of a graph (two black axes and one rising blue curve); at the upper middle two small photo prints side by side (x 35 to 48 and x 52 to 65, y 9 to 24), each showing the same red car on the same road from the side, in the right print the car a little further right; at the upper right (x 72 to 90, y 8 to 26) a small white card with an empty table grid (thin black lines, empty cells). The bottom 15 % is plain grass. Natural daylight, everything sharp. No people. Places only (nothing written there): Camera at x 84 y 38; 3 s, 4 s, 5 s on the tape at x 32.5 y 69, x 50 y 69, x 67.5 y 69; camera ki do click at x 32.5 y 69 and x 67.5 y 69; click ke beech ka gap above the tape at x 58 y 65.5, click ka beech ka gap at x 42 y 65.5; click ka 4 s ki or paas aana below the tape at x 44 y 73; tika hua number on the open grass at x 50 y 77; do photo mein gaadi ka khiskaav just below the two prints at x 50 y 27; gaadi ka khiskaav on the road just ahead of the car at x 33 y 52; Position-time graph, the left card, x 19 y 17; Table 2.1, the right card, x 81 y 17. These names only say where things are: none of them is written in the picture. No text, no letters, no numbers, no arrows, no logos anywhere.",
+ "naksha": {
+  "people": [],
+  "clear": {
+   "big": [
+    {
+     "at": [
+      43.8,
+      36.1
+     ],
+     "box": [
+      26.6,
+      30.6,
+      60.9,
+      41.7
+     ],
+     "busy": 0.019
+    },
+    {
+     "at": [
+      57.8,
+      8.3
+     ],
+     "box": [
+      40.6,
+      2.8,
+      75.0,
+      13.9
+     ],
+     "busy": 0.202
+    },
+    {
+     "at": [
+      78.1,
+      36.1
+     ],
+     "box": [
+      60.9,
+      30.6,
+      95.3,
+      41.7
+     ],
+     "busy": 0.248
+    },
+    {
+     "at": [
+      18.8,
+      72.2
+     ],
+     "box": [
+      1.6,
+      66.7,
+      35.9,
+      77.8
+     ],
+     "busy": 0.381
+    }
+   ],
+   "label": [
+    {
+     "at": [
+      15.6,
+      37.5
+     ],
+     "box": [
+      7.8,
+      33.3,
+      23.4,
+      41.7
+     ],
+     "busy": 0.016
+    },
+    {
+     "at": [
+      46.9,
+      34.7
+     ],
+     "box": [
+      39.1,
+      30.6,
+      54.7,
+      38.9
+     ],
+     "busy": 0.017
+    },
+    {
+     "at": [
+      64.1,
+      34.7
+     ],
+     "box": [
+      56.2,
+      30.6,
+      71.9,
+      38.9
+     ],
+     "busy": 0.019
+    },
+    {
+     "at": [
+      31.2,
+      37.5
+     ],
+     "box": [
+      23.4,
+      33.3,
+      39.1,
+      41.7
+     ],
+     "busy": 0.019
+    }
+   ],
+   "mark": [
+    {
+     "at": [
+      11.7,
+      37.5
+     ],
+     "box": [
+      7.8,
+      33.3,
+      15.6,
+      41.7
+     ],
+     "busy": 0.014
+    },
+    {
+     "at": [
+      44.5,
+      34.7
+     ],
+     "box": [
+      40.6,
+      30.6,
+      48.4,
+      38.9
+     ],
+     "busy": 0.016
+    },
+    {
+     "at": [
+      25.8,
+      37.5
+     ],
+     "box": [
+      21.9,
+      33.3,
+      29.7,
+      41.7
+     ],
+     "busy": 0.016
+    },
+    {
+     "at": [
+      57.0,
+      34.7
+     ],
+     "box": [
+      53.1,
+      30.6,
+      60.9,
+      38.9
+     ],
+     "busy": 0.017
+    }
+   ]
+  },
+  "at": {
+   "Camera": [
+    88,
+    43
+   ],
+   "3 s": [
+    30.7,
+    79
+   ],
+   "4 s": [
+    50,
+    79
+   ],
+   "5 s": [
+    69.3,
+    79
+   ],
+   "camera ki do click": [
+    [
+     30.7,
+     79
+    ],
+    [
+     69.3,
+     79
+    ]
+   ],
+   "click ka 4 s ki or paas aana": [
+    45,
+    79
+   ],
+   "click ke beech ka gap": [
+    60,
+    75.5
+   ],
+   "click ka beech ka gap": [
+    40,
+    75.5
+   ],
+   "do photo mein gaadi ka khiskaav": [
+    50,
+    30
+   ],
+   "gaadi ka khiskaav": [
+    31,
+    58
+   ],
+   "Position-time graph": [
+    17.5,
+    18
+   ],
+   "Table 2.1": [
+    86,
+    18
+   ],
+   "tika hua number": [
+    50,
+    40
+   ]
+  },
+  "flow": {
+   "what": "gaadi",
+   "points": [
+    [
+     28,
+     67
+    ],
+    [
+     50,
+     67
+    ],
+    [
+     72,
+     67
+    ],
+    [
+     94,
+     67
+    ]
+   ]
+  },
+  "type": "photo",
+  "areas": {
+   "click ka 4 s ki or paas aana": {
+    "poly": [
+     [
+      49.8,
+      77.8
+     ],
+     [
+      49.8,
+      79.4
+     ],
+     [
+      40.6,
+      79.4
+     ],
+     [
+      40.5,
+      79.2
+     ],
+     [
+      40.5,
+      78.1
+     ],
+     [
+      41.1,
+      77.5
+     ],
+     [
+      49.7,
+      77.5
+     ]
+    ],
+    "box": [
+     40.5,
+     77.5,
+     49.8,
+     79.4
+    ],
+    "share": 0.2,
+    "by": "sam"
+   },
+   "click ke beech ka gap": {
+    "poly": [
+     [
+      99.8,
+      73.1
+     ],
+     [
+      99.8,
+      99.7
+     ],
+     [
+      0.0,
+      99.7
+     ],
+     [
+      0.0,
+      73.3
+     ]
+    ],
+    "box": [
+     0.0,
+     73.1,
+     99.8,
+     99.7
+    ],
+    "share": 24.1,
+    "by": "grow"
+   },
+   "click ka beech ka gap": {
+    "poly": [
+     [
+      99.8,
+      73.1
+     ],
+     [
+      99.8,
+      99.7
+     ],
+     [
+      0.0,
+      99.7
+     ],
+     [
+      0.0,
+      73.6
+     ]
+    ],
+    "box": [
+     0.0,
+     73.1,
+     99.8,
+     99.7
+    ],
+    "share": 23.5,
+    "by": "grow"
+   },
+   "do photo mein gaadi ka khiskaav": {
+    "poly": [
+     [
+      99.8,
+      0.0
+     ],
+     [
+      99.5,
+      51.1
+     ],
+     [
+      0.0,
+      52.5
+     ],
+     [
+      0.0,
+      0.0
+     ]
+    ],
+    "box": [
+     0.0,
+     0.0,
+     99.8,
+     52.5
+    ],
+    "share": 40.7,
+    "by": "grow"
+   },
+   "gaadi ka khiskaav": {
+    "poly": [
+     [
+      20.0,
+      53.9
+     ],
+     [
+      24.7,
+      57.5
+     ],
+     [
+      25.9,
+      61.4
+     ],
+     [
+      85.3,
+      61.7
+     ],
+     [
+      87.2,
+      54.2
+     ],
+     [
+      76.9,
+      52.8
+     ]
+    ],
+    "box": [
+     20.0,
+     52.8,
+     87.2,
+     61.7
+    ],
+    "share": 5.2,
+    "by": "grow"
+   },
+   "Position-time graph": {
+    "poly": [
+     [
+      26.2,
+      7.8
+     ],
+     [
+      26.1,
+      28.6
+     ],
+     [
+      8.9,
+      28.3
+     ],
+     [
+      8.9,
+      7.8
+     ]
+    ],
+    "box": [
+     8.9,
+     7.8,
+     26.2,
+     28.6
+    ],
+    "share": 3.2,
+    "by": "grow"
+   },
+   "Table 2.1": {
+    "poly": [
+     [
+      95.9,
+      9.4
+     ],
+     [
+      95.8,
+      26.1
+     ],
+     [
+      76.2,
+      26.1
+     ],
+     [
+      75.9,
+      25.6
+     ],
+     [
+      75.9,
+      9.7
+     ],
+     [
+      76.4,
+      9.2
+     ]
+    ],
+    "box": [
+     75.9,
+     9.2,
+     95.9,
+     26.1
+    ],
+    "share": 1.2,
+    "by": "grow"
+   },
+   "tika hua number": {
+    "poly": [
+     [
+      99.8,
+      0.0
+     ],
+     [
+      99.5,
+      51.1
+     ],
+     [
+      0.0,
+      52.5
+     ],
+     [
+      0.0,
+      0.0
+     ]
+    ],
+    "box": [
+     0.0,
+     0.0,
+     99.8,
+     52.5
+    ],
+    "share": 41.1,
+    "by": "grow"
+   }
+  },
+  "areas_v": 5
+ },
+ "source": {
+  "faces": "aankh",
+  "clear": "aankh",
+  "at": "ai-place",
+  "flow": "ai-place",
+  "type": "ai-place",
+  "areas": "aankh"
+ },
+ "used_in": [],
+ "verdicts": [],
+ "file": "pictures/camera-sadak.jpg"
+}

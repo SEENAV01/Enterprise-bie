@@ -1,0 +1,710 @@
+{
+ "schema": "bie.picture-card/1",
+ "id": "ea487060e750861192b4e993f5ad0ac6c3eb3579",
+ "picture": "pahaadi-sadak",
+ "world": "Pahaadi sadak",
+ "size": [
+  1672,
+  941
+ ],
+ "prompt": "16:9 real photograph, exact side view, of a straight paved grey road climbing a smooth green grassy hill at a gentle, constant slope of exactly 1 in 10, true to scale: the road's top surface is one straight line from x 12 y 70 at the bottom of the slope (left) to x 84 y 57 at the top of the slope (right); left of x 12 the ground is flat at y 70, right of x 84 the road levels off on the flat hilltop. Below the road the hillside is smooth open short grass with nothing on it, from the road down to y 82, and the grassy bank under the hilltop at the right is smooth and open. A man in a plain blue shirt and dark trousers (a generic person, not any real person), seen exactly from the side, facing right, walking up the road at the bottom of the slope: his feet on the road at x 15 y 69.5, his head at about y 58, his whole body sharp and in view, only sky and road around him. Nothing stands on or beside the road along its whole length: no poles, signs, trees, rocks, fences or other people in front of the road or the man. Clear blue sky with a few soft clouds; the sky at the upper middle (x 25 to 75, y 8 to 40) open. The bottom 15 % is plain grass. Natural daylight, everything sharp. Places only (nothing drawn or written there): dhalaan ke neeche at x 12 y 70; dhalaan ke upar (100 m aage, 10 m upar) at x 84 y 57; Paidal yatri, the man, at x 15 y 64; Pahaadi sadak, the road's middle, at x 48 y 63.5; Slope ka tikona, the triangle under the road with corners x 12 y 70, x 84 y 70 and x 84 y 57, its middle at x 60 y 66; aage at x 30 y 74 and 100 m aage at x 60 y 74, under its flat side; upar at x 89 y 60 and 10 m upar at x 89 y 67, beside its upright side; slope = 10 ÷ 100 in the open sky at x 50 y 24. These names only say where things are: none of them is written or drawn in the picture. No text, no letters, no numbers, no arrows, no lines, no logos anywhere.",
+ "naksha": {
+  "people": [],
+  "clear": {
+   "big": [
+    {
+     "at": [
+      79.7,
+      44.4
+     ],
+     "box": [
+      62.5,
+      38.9,
+      96.9,
+      50.0
+     ],
+     "busy": 0.065
+    },
+    {
+     "at": [
+      50.0,
+      30.6
+     ],
+     "box": [
+      32.8,
+      25.0,
+      67.2,
+      36.1
+     ],
+     "busy": 0.066
+    },
+    {
+     "at": [
+      65.6,
+      16.7
+     ],
+     "box": [
+      48.4,
+      11.1,
+      82.8,
+      22.2
+     ],
+     "busy": 0.067
+    },
+    {
+     "at": [
+      25.0,
+      19.4
+     ],
+     "box": [
+      7.8,
+      13.9,
+      42.2,
+      25.0
+     ],
+     "busy": 0.068
+    }
+   ],
+   "label": [
+    {
+     "at": [
+      51.6,
+      54.2
+     ],
+     "box": [
+      43.8,
+      50.0,
+      59.4,
+      58.3
+     ],
+     "busy": 0.058
+    },
+    {
+     "at": [
+      84.4,
+      43.1
+     ],
+     "box": [
+      76.6,
+      38.9,
+      92.2,
+      47.2
+     ],
+     "busy": 0.061
+    },
+    {
+     "at": [
+      68.8,
+      23.6
+     ],
+     "box": [
+      60.9,
+      19.4,
+      76.6,
+      27.8
+     ],
+     "busy": 0.062
+    },
+    {
+     "at": [
+      45.3,
+      29.2
+     ],
+     "box": [
+      37.5,
+      25.0,
+      53.1,
+      33.3
+     ],
+     "busy": 0.062
+    }
+   ],
+   "mark": [
+    {
+     "at": [
+      22.7,
+      56.9
+     ],
+     "box": [
+      18.8,
+      52.8,
+      26.6,
+      61.1
+     ],
+     "busy": 0.055
+    },
+    {
+     "at": [
+      47.7,
+      54.2
+     ],
+     "box": [
+      43.8,
+      50.0,
+      51.6,
+      58.3
+     ],
+     "busy": 0.056
+    },
+    {
+     "at": [
+      7.0,
+      23.6
+     ],
+     "box": [
+      3.1,
+      19.4,
+      10.9,
+      27.8
+     ],
+     "busy": 0.056
+    },
+    {
+     "at": [
+      33.6,
+      59.7
+     ],
+     "box": [
+      29.7,
+      55.6,
+      37.5,
+      63.9
+     ],
+     "busy": 0.058
+    }
+   ]
+  },
+  "at": {
+   "dhalaan ke neeche": [
+    10,
+    74.5
+   ],
+   "dhalaan ke upar (100 m aage, 10 m upar)": [
+    88,
+    56
+   ],
+   "Paidal yatri": [
+    15,
+    63
+   ],
+   "Pahaadi sadak": [
+    50,
+    65
+   ],
+   "Slope ka tikona": [
+    62,
+    68.5
+   ],
+   "aage": [
+    30,
+    78
+   ],
+   "100 m aage": [
+    60,
+    78
+   ],
+   "upar": [
+    91,
+    62
+   ],
+   "10 m upar": [
+    91,
+    69
+   ],
+   "slope = 10 ÷ 100": [
+    50,
+    22
+   ]
+  },
+  "parts": [
+   {
+    "id": "yatri",
+    "name": "Paidal yatri",
+    "seen": "side",
+    "looks": "neeli kameez wala aadmi, bagal se, daayein ki or chalta",
+    "box": [
+     10.8,
+     51.8,
+     18.6,
+     74.2
+    ],
+    "inside": [
+     [
+      15.2,
+      55
+     ],
+     [
+      14.6,
+      61
+     ],
+     [
+      13.4,
+      69
+     ],
+     [
+      16.8,
+      70
+     ]
+    ],
+    "outside": [
+     [
+      9.5,
+      58
+     ],
+     [
+      20.5,
+      58
+     ],
+     [
+      15,
+      49.5
+     ],
+     [
+      21,
+      72
+     ]
+    ]
+   }
+  ],
+  "levels": {
+   "dhalaan ke neeche": 74.5,
+   "dhalaan ke upar": 56
+  },
+  "type": "photo",
+  "areas": {
+   "dhalaan ke neeche": {
+    "poly": [
+     [
+      97.8,
+      56.1
+     ],
+     [
+      81.7,
+      56.7
+     ],
+     [
+      13.3,
+      74.2
+     ],
+     [
+      85.8,
+      57.2
+     ]
+    ],
+    "box": [
+     13.3,
+     56.1,
+     97.8,
+     74.2
+    ],
+    "share": 1.6,
+    "by": "sam"
+   },
+   "dhalaan ke upar (100 m aage, 10 m upar)": {
+    "poly": [
+     [
+      98.4,
+      55.8
+     ],
+     [
+      81.9,
+      56.7
+     ],
+     [
+      13.3,
+      74.4
+     ],
+     [
+      85.9,
+      57.2
+     ]
+    ],
+    "box": [
+     13.3,
+     55.8,
+     98.4,
+     74.4
+    ],
+    "share": 1.5,
+    "by": "sam"
+   },
+   "Paidal yatri": {
+    "poly": [
+     [
+      14.5,
+      55.8
+     ],
+     [
+      14.4,
+      56.1
+     ],
+     [
+      14.2,
+      56.1
+     ],
+     [
+      14.2,
+      56.4
+     ],
+     [
+      13.9,
+      56.9
+     ],
+     [
+      13.9,
+      57.2
+     ],
+     [
+      13.8,
+      57.5
+     ],
+     [
+      13.8,
+      58.1
+     ],
+     [
+      13.6,
+      58.3
+     ],
+     [
+      13.6,
+      60.0
+     ],
+     [
+      13.4,
+      60.3
+     ],
+     [
+      13.4,
+      61.9
+     ],
+     [
+      13.3,
+      62.2
+     ],
+     [
+      13.3,
+      63.6
+     ],
+     [
+      13.8,
+      63.6
+     ],
+     [
+      13.9,
+      63.9
+     ],
+     [
+      15.3,
+      63.9
+     ],
+     [
+      15.3,
+      62.2
+     ],
+     [
+      14.7,
+      61.1
+     ],
+     [
+      14.7,
+      60.3
+     ],
+     [
+      15.5,
+      59.2
+     ],
+     [
+      15.5,
+      57.5
+     ],
+     [
+      15.3,
+      57.2
+     ],
+     [
+      15.3,
+      56.7
+     ],
+     [
+      15.0,
+      56.1
+     ]
+    ],
+    "box": [
+     13.3,
+     55.8,
+     15.5,
+     63.9
+    ],
+    "share": 0.1,
+    "by": "sam"
+   },
+   "Pahaadi sadak": {
+    "poly": [
+     [
+      98.3,
+      56.1
+     ],
+     [
+      82.0,
+      56.7
+     ],
+     [
+      13.1,
+      73.6
+     ],
+     [
+      19.4,
+      73.6
+     ],
+     [
+      85.8,
+      57.2
+     ]
+    ],
+    "box": [
+     13.1,
+     56.1,
+     98.3,
+     73.6
+    ],
+    "share": 1.5,
+    "by": "sam"
+   },
+   "Slope ka tikona": {
+    "poly": [
+     [
+      99.8,
+      56.4
+     ],
+     [
+      99.8,
+      99.7
+     ],
+     [
+      0.0,
+      99.7
+     ],
+     [
+      0.0,
+      76.1
+     ]
+    ],
+    "box": [
+     0.0,
+     56.4,
+     99.8,
+     99.7
+    ],
+    "share": 33.4,
+    "by": "grow"
+   },
+   "aage": {
+    "poly": [
+     [
+      99.8,
+      56.4
+     ],
+     [
+      99.8,
+      99.7
+     ],
+     [
+      0.0,
+      99.7
+     ],
+     [
+      0.0,
+      76.1
+     ]
+    ],
+    "box": [
+     0.0,
+     56.4,
+     99.8,
+     99.7
+    ],
+    "share": 33.5,
+    "by": "grow"
+   },
+   "100 m aage": {
+    "poly": [
+     [
+      99.8,
+      56.4
+     ],
+     [
+      99.8,
+      99.7
+     ],
+     [
+      0.0,
+      99.7
+     ],
+     [
+      0.0,
+      76.4
+     ]
+    ],
+    "box": [
+     0.0,
+     56.4,
+     99.8,
+     99.7
+    ],
+    "share": 33.2,
+    "by": "grow"
+   },
+   "upar": {
+    "poly": [
+     [
+      99.8,
+      56.4
+     ],
+     [
+      99.8,
+      99.7
+     ],
+     [
+      0.0,
+      99.7
+     ],
+     [
+      0.0,
+      76.1
+     ]
+    ],
+    "box": [
+     0.0,
+     56.4,
+     99.8,
+     99.7
+    ],
+    "share": 33.5,
+    "by": "grow"
+   },
+   "10 m upar": {
+    "poly": [
+     [
+      99.8,
+      56.4
+     ],
+     [
+      99.8,
+      99.7
+     ],
+     [
+      0.0,
+      99.7
+     ],
+     [
+      0.0,
+      76.1
+     ]
+    ],
+    "box": [
+     0.0,
+     56.4,
+     99.8,
+     99.7
+    ],
+    "share": 33.5,
+    "by": "grow"
+   },
+   "slope = 10 ÷ 100": {
+    "poly": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      36.9
+     ],
+     [
+      16.2,
+      33.3
+     ],
+     [
+      19.1,
+      40.3
+     ],
+     [
+      1.2,
+      48.9
+     ],
+     [
+      7.5,
+      54.4
+     ],
+     [
+      13.0,
+      52.8
+     ],
+     [
+      13.6,
+      57.5
+     ],
+     [
+      16.7,
+      50.0
+     ],
+     [
+      27.3,
+      50.3
+     ],
+     [
+      34.1,
+      39.4
+     ],
+     [
+      44.4,
+      39.7
+     ],
+     [
+      49.7,
+      43.9
+     ],
+     [
+      47.2,
+      47.8
+     ],
+     [
+      50.0,
+      50.3
+     ],
+     [
+      99.8,
+      46.7
+     ],
+     [
+      99.8,
+      0.0
+     ]
+    ],
+    "box": [
+     0.0,
+     0.0,
+     99.8,
+     57.5
+    ],
+    "share": 44.4,
+    "by": "grow"
+   }
+  },
+  "areas_v": 5
+ },
+ "source": {
+  "faces": "aankh",
+  "clear": "aankh",
+  "at": "ai-place",
+  "parts": "ai-place",
+  "levels": "ai-place",
+  "type": "ai-place",
+  "areas": "aankh"
+ },
+ "used_in": [],
+ "verdicts": [],
+ "file": "pictures/pahaadi-sadak.jpg"
+}

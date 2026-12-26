@@ -1,0 +1,59 @@
+{
+ "gaps": [
+  "line 7: screen words '=': no table says how to show them",
+  "line 9: naapna, but the map gives no two levels to measure between",
+  "line 13: screen words '= ?': no table says how to show them",
+  "line 14: a graph is asked for but no curve in graph_data fits",
+  "line 17: card 'v' is not said in the line (dikhaya = bola)",
+  "line 18: Camera goes somewhere, and the picture has no cut part of it; its road is drawn",
+  "line 18: a graph is asked for but no curve in graph_data fits",
+  "line 25: a graph is asked for but no curve in graph_data fits",
+  "line 27: a graph is asked for but no curve in graph_data fits",
+  "line 28: a graph is asked for but no curve in graph_data fits",
+  "line 29: a graph is asked for but no curve in graph_data fits",
+  "line 32: a graph is asked for but no curve in graph_data fits"
+ ],
+ "shots": 10,
+ "lines": 34,
+ "jagah": [
+  "L26: the name 'm' keeps off the picture's parts ([70.5, 57.5] -> [73.5, 57.5])",
+  "L31: the name 'Δt patti' keeps off the picture's parts ([33.3, 64.0] -> [33.3, 61.0])",
+  "L32: the name 'P₁ aur P₂' keeps off the picture's parts ([33.3, 57.6] -> [27.299999999999997, 63.6])",
+  "L34: the name '3.92 m s⁻¹ = average (3–5 s)' points inside m s⁻¹"
+ ],
+ "manch": [
+  "S6"
+ ],
+ "raftaar": {
+  "drishya_second": 23.0,
+  "sabse_lamba": 63.1
+ },
+ "missing_voices": 0,
+ "checks": {
+  "problems": [
+   "S8 sentence 2: labels 'm' and 'm s⁻¹' are 6% apart, on top of each other; keep two labels (pins, and the end of a labelled move) at least 8% apart",
+   "S4 sentence 4: part 'Limit ka sawaal' pushs here but the line does not name it (dikhaya = bola)",
+   "S5 sentence 1: the chhaya asks this line to show a thing that moves (kriya aana-jaana), but nothing on the screen moves or changes; show it (a move, a part's act, an effect, a step)"
+  ],
+  "pictures": [
+   "shot S6: no picture in pictures.json"
+  ]
+ },
+ "fixes": [
+  "line 12 dekhna: \"gaadi ki halki parchhaai usi raftaar se 1 second aage jaaye; gaadi aur parchhaai ke beech 'dx/dt × 1 s'\" -> \"gaadi khud isi raftaar se 1 second aage chale aur ghadi ki hari sui 1 s ghoome; +20 m se aage tak naap 'dx/dt × 1 s'\"",
+  "line 25 dekhna: \"graph ki ek seedhi rekha par tikona: khadi narangi bhuja 'Δx', leti hari 'Δt'; 'slope = Δx/Δt = average velocity'\" -> \"curve ke do bindu jodti ek seedhi rekha par tikona: khadi narangi bhuja 'Δx', leti hari 'Δt'; 'slope = Δx/Δt = average velocity'\"",
+  "line 27 badlaav: 'scale khinchne se rekha ka kona badla, Δx/Δt wahi raha' -> 't ka scale badalne se rekha ka kona badla, Δx/Δt wahi raha'",
+  "line 27 dekhna: \"ek hi rekha do graph par alag scale se: chaanda dono par alag kona dikhaye, par dono tikonon par Δx/Δt ka number ek hi; 'kona ✕, Δx/Δt ✓'\" -> \"usi graph par usi tikone ki nakal, t ka scale badal kar: leti hari bhuja aadhi lambi (wahi Δt ab aadhe kaagaz par), khadi narangi bhuja wahi Δx; chaanda dono par alag kona dikhaye, par dono tikonon par Δx/Δt ka number ek hi; 'kona ✕, Δx/Δt ✓'\""
+ ],
+ "sawaal": {
+  "asked": 32,
+  "passed": 28,
+  "failed": [
+   "L18: the camera comes close — camera at 1.00",
+   "L21: 'aur khadi axis par' is on the screen — 'aur khadi axis par' not shown",
+   "L26: ', hari par' is on the screen — ', hari par' not shown",
+   "L26: '; dono ud kar' is on the screen — '; dono ud kar' not shown"
+  ],
+  "unchecked": 41
+ }
+}

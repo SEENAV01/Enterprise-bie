@@ -1,0 +1,633 @@
+{
+ "schema": "bie.studio-run/1",
+ "section": "studio",
+ "stage": "film",
+ "status": "needs_fix",
+ "maker": "claude (Claude Code on Navin's Claude plan, the bie-scene-planner skill); pictures by Codex image_gen",
+ "brain": "claude",
+ "model": "opus, effort xhigh",
+ "cost": {
+  "total_inr": 0.0
+ },
+ "error": null,
+ "steps": [
+  {
+   "step": "plan",
+   "reply": "6 gets none because it is the manch's own stage. Chhaya lines fixed in fixes.json: 12 (the \"parchhaai\" car is not a thing in that world, so the car itself goes on for 1 s), 25 (the slope triangle must sit on a line joining two points of the car's own curve) and 27 (a second graph at another scale can't be drawn in one picture, so the triangle is copied on the same graph with its t-side squeezed); a note for the writer on line 9 (strictly Δx ≈ (dx/dt)·Δt); all 34 lines' English and Devanagari match the script word for word, checked by pattern search only because running Python was blocked here.",
+   "turns": 66,
+   "usage": {
+    "input_tokens": 8108620,
+    "output_tokens": 99112
+   },
+   "turn_log": {
+    "calls": 47,
+    "tools": {
+     "Read": 25,
+     "Grep": 24,
+     "Bash": 6,
+     "Write": 6,
+     "Glob": 4
+    },
+    "reads": {
+     "bie/brain/chhaya_film.py": 4,
+     "tools/vm_claude_film.py": 2,
+     ".claude/skills/bie-scene-planner/SKILL.md": 1,
+     "work/lines.md": 1,
+     "work/chhaya.json": 1,
+     "work/shots.json": 1,
+     "work/needs.json": 1,
+     "work/manch.json": 1,
+     "work/book.md": 1,
+     "work/question.json": 1,
+     "work/chapter.txt": 1,
+     ".claude/skills/bie-scene-planner/references/film-verdicts.md": 1,
+     ".claude/skills/bie-scene-planner/references/yaadein.md": 1,
+     ".claude/skills/bie-scene-planner/references/tools.md": 1,
+     ".claude/skills/bie-scene-planner/references/golden-prompts.md": 1,
+     ".claude/skills/bie-scene-planner/references/kya-try-kiya.md": 1,
+     ".claude/skills/bie-scene-planner/references/golden-kaise-bana.md": 1,
+     ".claude/skills/bie-scene-planner/references/tippani-se-seekh.md": 1,
+     "bie/brain/manch.py": 1,
+     "/var/lib/bie/runs/ph19b-film-22b-manch/pictures.json": 1,
+     "bie/brain/graph_data.py": 1
+    },
+    "writes": {
+     "Write work/pictures.json": 2,
+     "Write work/plan.md": 1,
+     "Write work/fixes.json": 1,
+     "Write work/english.json": 1,
+     "Write work/voices.json": 1
+    },
+    "checks": 0,
+    "searches": {
+     "manch|fixes\\.json|voices\\.json|needs\\.json @ tools/vm_claude_film.py": 1,
+     "^def |pictures\\.json|\"shots\" @ bie/brain/manch.py": 1,
+     "manch @ bie/brain/chhaya_film.py": 1,
+     "def colour_key @ tools/vm_claude_film.py": 1,
+     "physics|Physics|BOOKS|KEYS @ bie/brain/rang_kunji.py": 1,
+     "^\\| ?PH-|PH-\\d @ docs/roadmap/NIYAM.md": 1,
+     "parchha|ghost|chord|tangent|secant|graph @ bie/brain/chhaya_film.py": 1,
+     "^def |^[A-Z_]+ = |0\\.08|keph102 @ bie/brain/graph_data.py": 1,
+     "to_step|\"steps\"|states @ bie/brain/chhaya_film.py": 1,
+     "def apply_fixes @ bie/brain/chhaya_film.py": 1,
+     "def background|peeche_chalti|def flow @ bie/brain/chhaya_film.py": 1,
+     "manch @ bie/brain/studio_film.py": 1,
+     "tikon|slope @ bie/brain/chhaya_film.py": 1,
+     "dikhaya = bola|dikhaya=bola @ docs/roadmap/NIYAM.md": 1,
+     ".{0,200}dikhaya = bola.{0,400} @ docs/roadmap/NIYAM.md": 1,
+     ".{0,300}(bola|said|says)\\b.{0,50}(screen|dikh).{0,300} @ docs/roadmap/NIYAM.md": 1,
+     "^\\| (F-0a|D1-06|S-10|G2|G3)  @ docs/roadmap/NIYAM.md": 1,
+     "\"(Hum likhte hain: v = lim Δt→0 Δx/Δt\\.|lim ke neeche ka Δt→ @ /var/lib/bie/runs/ph19c-film-22c-manch/work": 1,
+     "(lagbhag \\(dx/dt\\) × dt hota hai\\.\":|toh uska slope 10 ÷ 100 @ /var/lib/bie/runs/ph19c-film-22c-manch/work": 1,
+     "(lagbhag \\(dx/dt\\) × dt hota hai\\.$|toh uska slope 10 ÷ 100  @ work/lines.md": 1,
+     "^ \"(Ab is limit ko likhna seekhte hain, kyunki exam mein yah @ /var/lib/bie/runs/ph19c-film-22c-manch/work": 1,
+     "^ \"(Yeh wahi camera ke click paas laana hai, bas ek baar gra @ /var/lib/bie/runs/ph19c-film-22c-manch/work": 1,
+     "^\\d+\\. (Ab is limit ko likhna seekhte hain, kyunki exam mein @ work/lines.md": 1,
+     "^   \"prompt\": \"[^\"]*\"$ @ work/pictures.json": 1
+    },
+    "read_in_pieces": {
+     "bie/brain/chhaya_film.py": 4,
+     "tools/vm_claude_film.py": 2,
+     "bie/brain/manch.py": 1,
+     "bie/brain/graph_data.py": 1
+    },
+    "context": {
+     "first": 37097,
+     "last": 266250,
+     "max": 266250,
+     "per_call": [
+      37097,
+      48353,
+      73627,
+      74047,
+      74397,
+      89456,
+      107380,
+      121497,
+      123402,
+      130465,
+      137464,
+      138608,
+      145384,
+      148884,
+      151732,
+      152933,
+      153708,
+      154571,
+      157393,
+      158240,
+      161723,
+      164639,
+      165682,
+      166267,
+      169118,
+      171501,
+      175159,
+      181097,
+      185039,
+      186787,
+      192828,
+      194482,
+      194931,
+      195250,
+      195490,
+      196030,
+      239268,
+      245024,
+      252188,
+      258994,
+      259726,
+      260407,
+      261017,
+      261575,
+      263889,
+      265621,
+      266250
+     ]
+    }
+   },
+   "notional_usd": 5.560592400000001,
+   "split": {
+    "input_tokens": 94,
+    "cache_read_input_tokens": 7857722,
+    "cache_creation_input_tokens": 250804,
+    "output_tokens": 99112
+   }
+  },
+  {
+   "step": "place",
+   "reply": ".json. The x-t graph filled the whole frame, putting P₁ and the time axis under the subtitle. The two-roads picture put its destination plaza (where the \"v\" card ends up on line 17) under the subtitle too. The other 5 pictures are right and mapped with their moving parts: both red cars, the stopwatch dial, the walker, the orange displacement arrow and the \"v = ?\" card. flips.json is empty because there are no story frames. Two small faults I accepted to save redraws: the road's tick marks in seedhi-sadak sit partly under the subtitle, and the hill road climbs about 1 in 7.5 instead of 1 in 10.",
+   "turns": 17,
+   "usage": {
+    "input_tokens": 2912646,
+    "output_tokens": 21699
+   },
+   "turn_log": {
+    "calls": 10,
+    "tools": {
+     "Read": 11,
+     "Write": 3,
+     "Glob": 1,
+     "Grep": 1
+    },
+    "reads": {
+     "bie/brain/chhaya_film.py": 2,
+     "work/pictures-report.json": 1,
+     "work/pictures/ruled/sutra-board.jpg": 1,
+     "work/pictures/ruled/seedhi-sadak.jpg": 1,
+     "work/pictures/ruled/do-raaste.jpg": 1,
+     "work/pictures/ruled/camera-sadak.jpg": 1,
+     "work/pictures/ruled/pahaadi-sadak.jpg": 1,
+     "work/pictures/ruled/xt-graph.jpg": 1,
+     "work/pictures/ruled/sadak-graph.jpg": 1,
+     "work/pictures/ruled/plate-sadak.jpg": 1
+    },
+    "writes": {
+     "Write work/redraw.json": 1,
+     "Write work/maps.json": 1,
+     "Write work/flips.json": 1
+    },
+    "checks": 0,
+    "searches": {
+     "\\\"levels\\\"|levels\\)|\\.get\\(\"levels\" @ bie/brain/chhaya_film.py": 1
+    },
+    "read_in_pieces": {
+     "bie/brain/chhaya_film.py": 2
+    },
+    "context": {
+     "first": 268780,
+     "last": 313014,
+     "max": 313014,
+     "per_call": [
+      268780,
+      273054,
+      277446,
+      283543,
+      290465,
+      296753,
+      300848,
+      302697,
+      306046,
+      313014
+     ]
+    }
+   },
+   "notional_usd": 6.9419368000000015,
+   "split": {
+    "input_tokens": 20,
+    "cache_read_input_tokens": 2865862,
+    "cache_creation_input_tokens": 46764,
+    "output_tokens": 21699
+   }
+  },
+  {
+   "step": "place again",
+   "reply": "I've mapped both redrawn pictures again in maps.json, and both are now usable. The x-t graph fits inside its margins now. P (4 s), P₁ (3 s) and P₂ (5 s) sit on the curve at x 50.3/33.3/67.4, the time axis is at y 70 above the subtitle, and the curve still matches x = 0.08t³. In the two-roads picture the destination plaza's centre is at y 76.5, above the subtitle. Its lower edge still runs under the subtitle and its top is close to the frame, but the card's stop is visible. flips.json is unchanged (no story frames), and the other five worlds keep their earlier points.",
+   "turns": 6,
+   "usage": {
+    "input_tokens": 962569,
+    "output_tokens": 5089
+   },
+   "turn_log": {
+    "calls": 3,
+    "tools": {
+     "Read": 3,
+     "Edit": 2
+    },
+    "reads": {
+     "work/pictures-report.json": 1,
+     "work/pictures/ruled/xt-graph.jpg": 1,
+     "work/pictures/ruled/do-raaste.jpg": 1
+    },
+    "writes": {
+     "Edit work/maps.json": 2
+    },
+    "checks": 0,
+    "searches": {},
+    "read_in_pieces": {},
+    "context": {
+     "first": 314195,
+     "last": 326563,
+     "max": 326563,
+     "per_call": [
+      314195,
+      321811,
+      326563
+     ]
+    }
+   },
+   "notional_usd": 7.341935600000001,
+   "split": {
+    "input_tokens": 6,
+    "cache_read_input_tokens": 949014,
+    "cache_creation_input_tokens": 13549,
+    "output_tokens": 5089
+   }
+  },
+  {
+   "step": "review",
+   "reply": "ked on both roads. The Δt bands sit on the ruler.\n- **Camera road (18):** the click marks slide towards 4 s.\n- **Hill (23–24):** a triangle on the road itself, and the walker stays on the road.\n- **Graph (25–34):** the chord and Δx/Δt triangle, the copy triangle at a changed scale, and P, P₁, P₂. Labels no longer carry over from S8 into S10.\n- **Line 28:** the car drives to O and the orange arrow stays put.\n\nThe graph still looks bent in the frames although the picture is straight, and I couldn't find the cause, so it's left for BIE. Details are in review.md, and the lessons in YAADEIN_NEW.md.",
+   "turns": 118,
+   "usage": {
+    "input_tokens": 26968738,
+    "output_tokens": 101912
+   },
+   "turn_log": {
+    "calls": 61,
+    "tools": {
+     "Read": 52,
+     "Edit": 31,
+     "Grep": 19,
+     "Bash": 8,
+     "Glob": 4,
+     "Write": 3
+    },
+    "reads": {
+     "work/film.json": 9,
+     "work/form-report.json": 1,
+     "work/watch.json": 1,
+     "work/frames/02-0011.0.jpg": 1,
+     "work/frames/06-0037.0.jpg": 1,
+     "bie/brain/studio_film.py": 1,
+     "bie/brain/studio_player.html": 1,
+     "bie/brain/film_almaari.py": 1,
+     "bie/brain/almaari/formula.cjs": 1,
+     "work/frames/08-0052.0.jpg": 1,
+     "work/frames/09-0062.0.jpg": 1,
+     "work/frames/10-0069.0.jpg": 1,
+     "work/frames/11-0076.0.jpg": 1,
+     "work/frames/12-0086.0.jpg": 1,
+     "work/frames/12-0080.0.jpg": 1,
+     "work/frames/12-0083.5.jpg": 1,
+     "work/frames/12-0088.0.jpg": 1,
+     "work/frames/12-0085.5.jpg": 1,
+     "work/frames/13-0092.0.jpg": 1,
+     "work/frames/14-0100.0.jpg": 1,
+     "work/frames/15-0104.5.jpg": 1,
+     "work/frames/16-0113.5.jpg": 1,
+     "work/frames/17-0122.0.jpg": 1,
+     "work/frames/18-0127.0.jpg": 1,
+     "work/frames/19-0136.0.jpg": 1
+    },
+    "writes": {
+     "Edit work/film.json": 27,
+     "Edit work/maps.json": 4,
+     "Write work/film.json": 1,
+     "Write work/review.md": 1,
+     "Write work/YAADEIN_NEW.md": 1
+    },
+    "checks": 8,
+    "searches": {
+     "formula @ bie/brain/studio_film.py": 1,
+     "formula @ bie/brain/studio_player.html": 1,
+     "def .*formula|mathjax|MathJax|packages @ bie/brain/film_almaari.py": 1,
+     "^HERE|HERE = @ bie/brain/film_almaari.py": 1,
+     "^  \\{|\"id\": \"S\\d+\"|\"roman\":  @ work/film.json": 1,
+     "feDisplacement|feTurbulence|wobble|breath @ bie/brain/studio_player.html": 1,
+     "depth|parallax|\\.abstract|abstract @ bie/brain/studio_player.html": 1,
+     "abstract|wav|warp|S8 @ work/build-report.json": 1,
+     "\"abstract\" @ tools/film_build.py": 1,
+     "abstract @ bie/brain": 1,
+     "allowedTools|allowed|film_check @ tools/vm_claude_film.py": 1,
+     "python @ work/spec.json": 1,
+     "python|executable @ /var/lib/bie/runs/ph19c-film-22c-manch/ISTEMAL-aankh-3433610.json": 1,
+     "ExecStart|venv/bin/python|/usr/bin/python @ /var/lib/bie/repo": 1,
+     "ExecStart|python3?  @ /var/lib/bie/repo": 1,
+     "SKCOL\\s*=|const SKCOL|kind==='text' @ bie/brain/studio_player.html": 1,
+     "\\.skt[\\s.{]|\\.skt\\. @ bie/brain/studio_player.html": 1,
+     "\"dot\" @ bie/brain/studio_film.py": 1,
+     "dhalaan|Slope ka tikona|upar|aage|levels @ work/maps.json": 1
+    },
+    "read_in_pieces": {
+     "work/film.json": 9,
+     "bie/brain/studio_film.py": 1,
+     "bie/brain/studio_player.html": 1,
+     "bie/brain/film_almaari.py": 1,
+     "work/maps.json": 1
+    },
+    "context": {
+     "first": 328174,
+     "last": 552349,
+     "max": 552349,
+     "per_call": [
+      328174,
+      363183,
+      368199,
+      369136,
+      369775,
+      372756,
+      373232,
+      374068,
+      375142,
+      377062,
+      377161,
+      377335,
+      377978,
+      382015,
+      383676,
+      385107,
+      387368,
+      393459,
+      395453,
+      398308,
+      405865,
+      414384,
+      416388,
+      417536,
+      419161,
+      423543,
+      425916,
+      433464,
+      435562,
+      436192,
+      436693,
+      437516,
+      438240,
+      441182,
+      445320,
+      455194,
+      456955,
+      457393,
+      458227,
+      462670,
+      463071,
+      463684,
+      464172,
+      464398,
+      464912,
+      477058,
+      477463,
+      484408,
+      489254,
+      522116,
+      523424,
+      531863,
+      534018,
+      535578,
+      539598,
+      541016,
+      542976,
+      549891,
+      550420,
+      551081,
+      552349
+     ]
+    }
+   },
+   "notional_usd": 16.53551760000001,
+   "split": {
+    "input_tokens": 122,
+    "cache_read_input_tokens": 26742830,
+    "cache_creation_input_tokens": 225786,
+    "output_tokens": 101912
+   }
+  }
+ ],
+ "chhaya": {
+  "from": "https://raw.githubusercontent.com/SEENAV01/Enterprise-bie/blindtest-results/runs/vm-ph10-chhaya-22-brain-studio",
+  "lines": 34,
+  "worlds": 7,
+  "things": 19
+ },
+ "manch": {
+  "scenes": [
+   {
+    "naam": "Seedhi sadak par gaadi: har pal uski position",
+    "lines": 4
+   }
+  ],
+  "waiting": []
+ },
+ "form": {
+  "by": "code",
+  "shots": 10,
+  "worlds": 7,
+  "gaps": 12,
+  "missing_voices": 0,
+  "checks": 4,
+  "unshown": [
+   "line 7: screen words '=': no table says how to show them",
+   "line 9: naapna, but the map gives no two levels to measure between",
+   "line 13: screen words '= ?': no table says how to show them",
+   "line 14: a graph is asked for but no curve in graph_data fits",
+   "line 17: card 'v' is not said in the line (dikhaya = bola)",
+   "line 18: Camera goes somewhere, and the picture has no cut part of it; its road is drawn",
+   "line 18: a graph is asked for but no curve in graph_data fits",
+   "line 25: a graph is asked for but no curve in graph_data fits",
+   "line 27: a graph is asked for but no curve in graph_data fits",
+   "line 28: a graph is asked for but no curve in graph_data fits",
+   "line 29: a graph is asked for but no curve in graph_data fits",
+   "line 32: a graph is asked for but no curve in graph_data fits"
+  ]
+ },
+ "tools": {
+  "python": "/var/lib/bie/voice-venv/bin/python",
+  "parts_extras": {
+   "installed": false
+  },
+  "three": "/var/lib/bie/film-tools/node_modules/three",
+  "mathjax": "/var/lib/bie/film-tools",
+  "opencv": "4.10.0",
+  "torch": "2.6.0+cpu",
+  "browser": "ok"
+ },
+ "held": [],
+ "times": {
+  "claude: plan": 16.71,
+  "codex: pictures": 6.45,
+  "pairs measured": 0.0,
+  "claude: place": 3.8,
+  "codex: pictures again": 1.94,
+  "claude: place again": 0.72,
+  "eyes": 0.55,
+  "code: form": 0.01,
+  "build 1": 2.06,
+  "look 1": 1.52,
+  "frames": 0.0,
+  "claude: review": 14.22,
+  "build 2": 0.12,
+  "look 2": 1.54,
+  "render mp4": 5.44,
+  "mp4": 0.43
+ },
+ "notional_usd": 36.3799,
+ "colour_key": {
+  "book": "",
+  "fixed": [],
+  "kosh": []
+ },
+ "pictures": {
+  "wanted": 9,
+  "made": 9,
+  "failed": [],
+  "redrawn": 2
+ },
+ "almaari": {
+  "from_almaari": 0,
+  "new_cards": 7,
+  "filled": [],
+  "missing": [],
+  "faces_by_eyes": true,
+  "sam": true
+ },
+ "sawaal": {
+  "asked": 32,
+  "passed": 28,
+  "failed": [
+   "L18: the camera comes close — camera at 1.00",
+   "L21: 'aur khadi axis par' is on the screen — 'aur khadi axis par' not shown",
+   "L26: ', hari par' is on the screen — ', hari par' not shown",
+   "L26: '; dono ud kar' is on the screen — '; dono ud kar' not shown"
+  ],
+  "unchecked": 41
+ },
+ "first_build": {
+  "problems": [
+   "S8 sentence 2: labels 'm' and 'm s⁻¹' are 6% apart, on top of each other; keep two labels (pins, and the end of a labelled move) at least 8% apart",
+   "S4 sentence 4: part 'Limit ka sawaal' pushs here but the line does not name it (dikhaya = bola)"
+  ],
+  "dream_problems": [],
+  "missing": [],
+  "cuts": [],
+  "minutes": 3.8
+ },
+ "frames": 502,
+ "session_steps": 4,
+ "mp4_how": "render",
+ "mp4_parts": {
+  "cut_at_shot": 4,
+  "seam": 0.18,
+  "redone": false,
+  "minutes": [
+   3.82,
+   4.53
+  ]
+ },
+ "problems": [
+  "line 1 (S1): the screen stays still for 4.0 s",
+  "line 2 (S1): the screen stays still for 5.0 s",
+  "line 3 (S1): the screen stays still for 6.5 s",
+  "line 4 (S1): the screen stays still for 7.0 s",
+  "line 5 (S1): the screen stays still for 4.5 s",
+  "line 6 (S1): the screen stays still for 8.0 s",
+  "line 7 (S1): the screen stays still for 6.0 s",
+  "line 8 (S1): the screen stays still for 6.5 s",
+  "line 9 (S1): the screen stays still for 5.0 s",
+  "line 10 (S1): the screen stays still for 4.5 s",
+  "line 10 (S1): words cover each other: coefficient = gunak / formula",
+  "line 11 (S2): the screen stays still for 8.0 s",
+  "line 12 (S2): the screen stays still for 4.0 s",
+  "line 13 (S3): the screen stays still for 5.0 s",
+  "line 14 (S4): the screen stays still for 6.5 s",
+  "line 16 (S4): the screen stays still for 5.0 s",
+  "line 16 (S4): words cover each other: 4 s / formula",
+  "line 17 (S4): the screen stays still for 5.5 s",
+  "line 17 (S4): words cover each other: 4 s / formula",
+  "line 19 (S6): the screen stays still for 4.0 s",
+  "line 20 (S6): the screen stays still for 3.5 s",
+  "line 23 (S7): the screen stays still for 5.5 s",
+  "line 25 (S8): the screen stays still for 6.5 s",
+  "line 26 (S8): the screen stays still for 7.0 s",
+  "line 27 (S8): the screen stays still for 7.0 s",
+  "line 28 (S9): the screen stays still for 4.5 s",
+  "line 29 (S10): the screen stays still for 6.0 s",
+  "line 30 (S10): the screen stays still for 9.0 s",
+  "line 32 (S10): the screen stays still for 7.5 s",
+  "line 33 (S10): the screen stays still for 3.5 s",
+  "line 23 (S7): words that stand out too little from their ground (under 3:1): 'upar' 1.88:1, 'aage' 1.98:1",
+  "line 24 (S7): words that stand out too little from their ground (under 3:1): 'upar' 1.88:1, 'aage' 2.09:1",
+  "line 27 (S8): words that stand out too little from their ground (under 3:1): 'scale badlo' 1.3:1",
+  "line 28 (S9): words that stand out too little from their ground (under 3:1): 'slope −   velocity −' 1.23:1",
+  "line 29 (S10): words that stand out too little from their ground (under 3:1): '4 s' 1.98:1",
+  "line 30 (S10): words that stand out too little from their ground (under 3:1): '4 s' 1.17:1, '3 s' 2.88:1",
+  "line 31 (S10): words that stand out too little from their ground (under 3:1): 'CENTRED AT t = 4 s' 1.18:1, '4 s' 1.25:1",
+  "line 32 (S10): words that stand out too little from their ground (under 3:1): 'CENTRED AT t = 4 s' 1.08:1, 'P₁' 1.22:1, 'P₂' 1.22:1, '4 s' 1.94:1, '3 s' 2.85:1",
+  "line 33 (S10): words that stand out too little from their ground (under 3:1): 'P₂' 1.14:1, 'P₁' 1.16:1, 'chord / secant' 1.24:1, 'SECANT' 1.31:1, 'CHORD' 1.49:1, '4 s' 1.9:1, '3 s' 2.78:1, '5 s' 2.94:1",
+  "line 34 (S10): words that stand out too little from their ground (under 3:1): 'P₂' 1.11:1, 'CHORD' 1.19:1, 'SECANT' 1.27:1, 'P₁' 1.32:1, '4 s ki velocity ✕' 1.42:1, '4 s' 1.8:1, '5 s' 2.58:1, '3 s' 2.76:1",
+  "on a phone held upright the line's thing is under 40' on 1 of 1 lines: line 18 35.3'"
+ ],
+ "film": "h2-2c",
+ "played": true,
+ "for_navin": {
+  "ready": false,
+  "unshown": 12,
+  "problems": 41
+ },
+ "made": {
+  "schema": "bie.claude-film-made/1",
+  "done": [
+   "plan",
+   "pictures",
+   "place",
+   "place again",
+   "review"
+  ],
+  "pictures": [
+   "camera-sadak",
+   "car-red",
+   "do-raaste",
+   "pahaadi-sadak",
+   "plate-sadak",
+   "sadak-graph",
+   "seedhi-sadak",
+   "sutra-board",
+   "xt-graph"
+  ],
+  "ids": {
+   "camera-sadak": "aa0f5b28a9cef11a943cecc32f9e508637910ad2",
+   "car-red": "dae4fa84de1f5cce5265bed450016bd23bd2046a",
+   "do-raaste": "ef74a9357ce71224d9ed406151411b578dc7c43f",
+   "pahaadi-sadak": "ea487060e750861192b4e993f5ad0ac6c3eb3579",
+   "plate-sadak": "0b9e3f0d2994949d1f2924f7a96b9a3af87502d6",
+   "sadak-graph": "980ee7a8054c6a4d9b66eb55922762847b35e143",
+   "seedhi-sadak": "ec8119a1167ba70cd50f42078eee6f65b366827a",
+   "sutra-board": "0a2db7a34f12a6006401e76be8fcf52d1015be4b",
+   "xt-graph": "e3aea563f0c1b66af1f8141a8b5a325950b2d86f"
+  }
+ },
+ "usage": {
+  "input_tokens": 38952573,
+  "output_tokens": 227812
+ },
+ "minutes": 55.8
+}

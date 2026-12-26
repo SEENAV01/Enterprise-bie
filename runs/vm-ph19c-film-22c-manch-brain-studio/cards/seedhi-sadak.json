@@ -1,0 +1,533 @@
+{
+ "schema": "bie.picture-card/1",
+ "id": "ec8119a1167ba70cd50f42078eee6f65b366827a",
+ "picture": "seedhi-sadak",
+ "world": "Seedhi sadak",
+ "size": [
+  1672,
+  941
+ ],
+ "prompt": "16:9 real photograph, exact side view, of a straight flat grey asphalt road running left to right across the whole width, its surface from y 58 to y 70, with a dashed white centre stripe; flat green grass on both sides, a soft distant tree line low on the horizon at y 40 to 46, and clear pale blue sky above. Along the road's near edge, small white painted tick marks evenly spaced every 11.5 % of the width (at x 12, 23.5, 35, 46.5, 58, 69.5, 81), every second one a little longer (x 12, 35, 58, 81): a number line on the road, its zero at x 12. On the far grass verge at x 12 a single slim grey electric pole standing from its base at y 58 up to y 40, behind the road (the origin); nothing else stands on the verges. A small red hatchback car seen exactly from the side, facing RIGHT, its two visible wheels on the road at y 68, its body from x 53 to x 63 and from y 60 to y 68 (centre x 58 y 64, right over the tick at x 58); the car whole and sharp, nothing in front of it and nothing on the road ahead of it. The road ahead from x 64 to x 88 is open and empty. In the sky at the upper left, as a clean graphic element, a chrome stopwatch shown exactly face-on, round, its centre at x 14 y 20 and about 10 % of the picture wide (x 9 to 19, y 11 to 29): a plain white dial with small black tick marks only, one long green hand pointing straight up to 12, a small crown button on top. The sky at the upper middle (x 28 to 86, y 6 to 34) is empty. The bottom 15 % is plain grass. Natural daylight, everything sharp. No people. Places only (nothing drawn or written there): Gaadi at x 58 y 64; +20 m at the tick x 58 y 70; aage at the tick x 81 y 70; the Velocity teer (the teer) in the clear air just ahead of the car's front, x 64 to 72, y 62 to 66, its point at x 68 y 64; Ghadi at x 14 y 20. These names only say where things are: none of them is written in the picture. No text, no letters, no numbers, no arrows, no logos anywhere.",
+ "naksha": {
+  "people": [],
+  "clear": {
+   "big": [
+    {
+     "at": [
+      35.9,
+      52.8
+     ],
+     "box": [
+      18.8,
+      47.2,
+      53.1,
+      58.3
+     ],
+     "busy": 0.033
+    },
+    {
+     "at": [
+      37.5,
+      36.1
+     ],
+     "box": [
+      20.3,
+      30.6,
+      54.7,
+      41.7
+     ],
+     "busy": 0.034
+    },
+    {
+     "at": [
+      50.0,
+      11.1
+     ],
+     "box": [
+      32.8,
+      5.6,
+      67.2,
+      16.7
+     ],
+     "busy": 0.034
+    },
+    {
+     "at": [
+      78.1,
+      30.6
+     ],
+     "box": [
+      60.9,
+      25.0,
+      95.3,
+      36.1
+     ],
+     "busy": 0.036
+    }
+   ],
+   "label": [
+    {
+     "at": [
+      28.1,
+      54.2
+     ],
+     "box": [
+      20.3,
+      50.0,
+      35.9,
+      58.3
+     ],
+     "busy": 0.031
+    },
+    {
+     "at": [
+      56.2,
+      54.2
+     ],
+     "box": [
+      48.4,
+      50.0,
+      64.1,
+      58.3
+     ],
+     "busy": 0.031
+    },
+    {
+     "at": [
+      57.8,
+      9.7
+     ],
+     "box": [
+      50.0,
+      5.6,
+      65.6,
+      13.9
+     ],
+     "busy": 0.032
+    },
+    {
+     "at": [
+      43.8,
+      37.5
+     ],
+     "box": [
+      35.9,
+      33.3,
+      51.6,
+      41.7
+     ],
+     "busy": 0.032
+    }
+   ],
+   "mark": [
+    {
+     "at": [
+      49.2,
+      54.2
+     ],
+     "box": [
+      45.3,
+      50.0,
+      53.1,
+      58.3
+     ],
+     "busy": 0.026
+    },
+    {
+     "at": [
+      25.8,
+      54.2
+     ],
+     "box": [
+      21.9,
+      50.0,
+      29.7,
+      58.3
+     ],
+     "busy": 0.029
+    },
+    {
+     "at": [
+      63.3,
+      54.2
+     ],
+     "box": [
+      59.4,
+      50.0,
+      67.2,
+      58.3
+     ],
+     "busy": 0.03
+    },
+    {
+     "at": [
+      75.8,
+      37.5
+     ],
+     "box": [
+      71.9,
+      33.3,
+      79.7,
+      41.7
+     ],
+     "busy": 0.03
+    }
+   ]
+  },
+  "at": {
+   "Gaadi": [
+    59,
+    71
+   ],
+   "+20 m": [
+    61.8,
+    79
+   ],
+   "aage": [
+    86.7,
+    79
+   ],
+   "Velocity teer": [
+    72.5,
+    71
+   ],
+   "teer": [
+    74,
+    68.5
+   ],
+   "Ghadi": [
+    14,
+    25
+   ]
+  },
+  "parts": [
+   {
+    "id": "gaadi",
+    "name": "Gaadi",
+    "seen": "side",
+    "looks": "laal hatchback car, bagal se, daayein ki or mukh",
+    "box": [
+     50.3,
+     63.5,
+     68.3,
+     78.5
+    ],
+    "inside": [
+     [
+      55,
+      70
+     ],
+     [
+      62,
+      68
+     ],
+     [
+      66.5,
+      73
+     ],
+     [
+      53.5,
+      75
+     ]
+    ],
+    "outside": [
+     [
+      59,
+      61
+     ],
+     [
+      46,
+      73
+     ],
+     [
+      71,
+      74
+     ],
+     [
+      59,
+      80.5
+     ]
+    ]
+   },
+   {
+    "id": "ghadi",
+    "name": "Ghadi",
+    "seen": "front",
+    "looks": "stopwatch ka gol dial, saamne se, hari sui 12 par",
+    "box": [
+     8.6,
+     14.8,
+     19.3,
+     35.2
+    ],
+    "inside": [
+     [
+      14,
+      25
+     ],
+     [
+      14,
+      18
+     ],
+     [
+      11,
+      29
+     ],
+     [
+      17,
+      22
+     ]
+    ],
+    "outside": [
+     [
+      14,
+      12
+     ],
+     [
+      6.5,
+      25
+     ],
+     [
+      21.5,
+      25
+     ],
+     [
+      14,
+      37.5
+     ]
+    ]
+   }
+  ],
+  "type": "photo",
+  "areas": {
+   "Gaadi": {
+    "poly": [
+     [
+      58.1,
+      66.1
+     ],
+     [
+      58.8,
+      66.1
+     ],
+     [
+      60.0,
+      66.7
+     ],
+     [
+      61.1,
+      67.5
+     ],
+     [
+      62.0,
+      68.6
+     ],
+     [
+      63.0,
+      70.3
+     ],
+     [
+      63.1,
+      71.1
+     ],
+     [
+      63.0,
+      76.1
+     ],
+     [
+      62.8,
+      76.4
+     ],
+     [
+      58.6,
+      76.1
+     ],
+     [
+      58.1,
+      75.6
+     ],
+     [
+      58.0,
+      70.0
+     ]
+    ],
+    "box": [
+     58.0,
+     66.1,
+     63.1,
+     76.4
+    ],
+    "share": 0.4,
+    "by": "sam"
+   },
+   "+20 m": {
+    "poly": [
+     [
+      0.0,
+      75.6
+     ],
+     [
+      0.0,
+      83.1
+     ],
+     [
+      99.8,
+      83.3
+     ],
+     [
+      99.8,
+      75.6
+     ],
+     [
+      68.1,
+      75.6
+     ],
+     [
+      66.2,
+      78.3
+     ],
+     [
+      51.7,
+      78.3
+     ],
+     [
+      50.8,
+      75.3
+     ]
+    ],
+    "box": [
+     0.0,
+     75.3,
+     99.8,
+     83.3
+    ],
+    "share": 7.2,
+    "by": "grow"
+   },
+   "aage": {
+    "poly": [
+     [
+      0.0,
+      75.6
+     ],
+     [
+      0.0,
+      83.1
+     ],
+     [
+      99.8,
+      83.3
+     ],
+     [
+      99.8,
+      75.6
+     ],
+     [
+      68.1,
+      75.6
+     ],
+     [
+      66.2,
+      78.3
+     ],
+     [
+      51.7,
+      78.3
+     ],
+     [
+      50.8,
+      75.3
+     ]
+    ],
+    "box": [
+     0.0,
+     75.3,
+     99.8,
+     83.3
+    ],
+    "share": 7.2,
+    "by": "grow"
+   },
+   "Velocity teer": {
+    "poly": [
+     [
+      63.3,
+      67.5
+     ],
+     [
+      99.8,
+      67.8
+     ],
+     [
+      99.8,
+      74.4
+     ],
+     [
+      69.1,
+      74.7
+     ],
+     [
+      68.3,
+      74.4
+     ]
+    ],
+    "box": [
+     63.3,
+     67.5,
+     99.8,
+     74.7
+    ],
+    "share": 2.4,
+    "by": "grow"
+   },
+   "teer": {
+    "poly": [
+     [
+      63.0,
+      67.5
+     ],
+     [
+      67.3,
+      70.3
+     ],
+     [
+      68.3,
+      72.8
+     ],
+     [
+      68.3,
+      74.7
+     ],
+     [
+      99.8,
+      74.7
+     ],
+     [
+      99.8,
+      67.5
+     ]
+    ],
+    "box": [
+     63.0,
+     67.5,
+     99.8,
+     74.7
+    ],
+    "share": 2.5,
+    "by": "grow"
+   }
+  },
+  "areas_v": 5
+ },
+ "source": {
+  "faces": "aankh",
+  "clear": "aankh",
+  "at": "ai-place",
+  "parts": "ai-place",
+  "type": "ai-place",
+  "areas": "aankh"
+ },
+ "used_in": [],
+ "verdicts": [],
+ "file": "pictures/seedhi-sadak.jpg"
+}
