@@ -1,0 +1,202 @@
+{
+ "schema": "bie.vastu-card/1",
+ "id": "naap.bhaag",
+ "naam": "Bhaag (zinda hisaab)",
+ "kya": "a fraction with its real numbers and its answer, worked out again as they change",
+ "shabd": [
+  "ratio",
+  "bhaag",
+  "average ka number",
+  "hisaab"
+ ],
+ "maan": {
+  "upar_naam": {
+   "type": "text",
+   "default": "Δx",
+   "max": 8,
+   "kya": "the name over the line"
+  },
+  "neeche_naam": {
+   "type": "text",
+   "default": "Δt",
+   "max": 8,
+   "kya": "the name under the line"
+  },
+  "upar": {
+   "type": "number",
+   "default": 7.84,
+   "min": -1000000.0,
+   "max": 1000000.0,
+   "kya": "the number over the line",
+   "badle": "log"
+  },
+  "neeche": {
+   "type": "number",
+   "default": 2,
+   "min": -1000000.0,
+   "max": 1000000.0,
+   "kya": "the number under the line",
+   "badle": "log"
+  },
+  "upar_ikai": {
+   "type": "text",
+   "default": "m",
+   "max": 8,
+   "kya": "its unit"
+  },
+  "neeche_ikai": {
+   "type": "text",
+   "default": "s",
+   "max": 8,
+   "kya": "its unit"
+  },
+  "ikai": {
+   "type": "text",
+   "default": "m/s",
+   "max": 12,
+   "kya": "the answer's unit"
+  },
+  "jawab": {
+   "type": "number",
+   "default": 1,
+   "min": 0,
+   "max": 1,
+   "kya": "the answer written (1) or a ? in its place (0)"
+  },
+  "rang": {
+   "type": "color",
+   "default": "gold",
+   "kya": "the answer's colour"
+  }
+ },
+ "hisaab": {
+  "r": "upar / neeche"
+ },
+ "banao": [
+  {
+   "rect": [
+    "-27",
+    "-6.4",
+    "54",
+    "12.8"
+   ],
+   "gol": 2,
+   "bhara": 1,
+   "rang": "#0b1622",
+   "op": 0.62
+  },
+  {
+   "text": "{upar_naam}",
+   "at": [
+    "-21.4",
+    "-1.6"
+   ],
+   "size": 3,
+   "rang": "white"
+  },
+  {
+   "line": [
+    "-24",
+    "0",
+    "-18.8",
+    "0"
+   ],
+   "mota": 0.3,
+   "rang": "white"
+  },
+  {
+   "text": "{neeche_naam}",
+   "at": [
+    "-21.4",
+    "3.9"
+   ],
+   "size": 3,
+   "rang": "white"
+  },
+  {
+   "text": "=",
+   "at": [
+    "-16",
+    "0.9"
+   ],
+   "size": 3,
+   "rang": "white"
+  },
+  {
+   "text": "{upar|~4} {upar_ikai}",
+   "at": [
+    "-6",
+    "-1.6"
+   ],
+   "size": 2.7,
+   "rang": "white"
+  },
+  {
+   "line": [
+    "-12.6",
+    "0",
+    "0.6",
+    "0"
+   ],
+   "mota": 0.3,
+   "rang": "white"
+  },
+  {
+   "text": "{neeche|~4} {neeche_ikai}",
+   "at": [
+    "-6",
+    "3.9"
+   ],
+   "size": 2.7,
+   "rang": "white"
+  },
+  {
+   "text": "=",
+   "at": [
+    "3.6",
+    "0.9"
+   ],
+   "size": 3,
+   "rang": "white"
+  },
+  {
+   "kab": "jawab",
+   "text": "{r|~4} {ikai}",
+   "at": [
+    "6.2",
+    "1.1"
+   ],
+   "size": 3.1,
+   "rang": "rang",
+   "anchor": "start"
+  },
+  {
+   "kab": "1 - jawab",
+   "text": "?",
+   "at": [
+    "10",
+    "1.3"
+   ],
+   "size": 4,
+   "rang": "rang"
+  }
+ ],
+ "jagah": {
+  "beech": [
+   "0",
+   "0"
+  ],
+  "upar": [
+   "-6",
+   "-2.4"
+  ],
+  "neeche": [
+   "-6",
+   "3"
+  ],
+  "jawab": [
+   "14",
+   "0"
+  ]
+ }
+}
