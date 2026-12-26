@@ -82,6 +82,9 @@ class FilmCheck(unittest.TestCase):
         self.assertTrue(found["lines"])
         self.assertIn("shot S1: no picture in pictures.json", found["pictures"])
         self.assertFalse([p for p in found["pictures"] if "S2" in p])          # the same picture again needs none
+        film["shots"].append({"id": "M1", "visual": {"type": "manch", "manch": {}}, "sentences": []})
+        self.assertFalse([p for p in film_check.check(film, q, {"pictures": [], "shots": {}})["pictures"] if "M1" in p])
+        film["shots"].pop()                                                    # a manch shot draws its own (jobs ph18, ph19)
         good = film_check.picture_problems({"pictures": [{"id": "lab", "prompt": "x" * 50, "grid": True}],
                                             "shots": {"S1": "lab-3"}}, film)
         self.assertEqual(good, [])
