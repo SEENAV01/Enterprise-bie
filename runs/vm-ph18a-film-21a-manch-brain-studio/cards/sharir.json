@@ -1,0 +1,630 @@
+{
+ "schema": "bie.picture-card/1",
+ "id": "985e7ced7cdfb1c5cf52ac1f787e228a49ed5df0",
+ "picture": "sharir",
+ "world": "Sote bacche ka sharir",
+ "size": [
+  1672,
+  941
+ ],
+ "prompt": "16:9 photoreal anatomical cutaway illustration, as in a university biology textbook, matte natural textures (soft, slightly irregular, faintly translucent tissue), gentle natural light, no gloss, no glow, no light rays. A generic boy of about 11 (short black hair, a plain yellow t-shirt, dark shorts) asleep, sitting on a plain blue seat, seen from the front, from head to knees, centred and whole on a calm plain soft grey-blue background with room on every side. His head at x 50 y 15 (the top of his hair at y 7), tilted a little to one side, eyes closed, mouth closed; his face, hair and head are normal, not cut. From the neck down his chest, belly, arms and legs are a see-through cutaway: the t-shirt and skin faint and translucent, the organs and vessels inside clearly visible in their true anatomical shape and place: his nose at x 50 y 16; from the back of the nose and throat the windpipe (trachea) runs down the neck from x 50 y 23 to x 50 y 31 and branches into the two lungs; two soft pink lungs fill the chest, the one on the viewer's left centred at x 42 y 40, the one on the viewer's right at x 58 y 40, each fully visible; the deep red fist-sized heart between the lungs, a little to the viewer's right, at x 53 y 45, clearly seen; bright red arteries leave the heart (the arch of the aorta just above it) and branch down both arms to the hands and down the belly into both legs, one red artery clearly seen along the arm on the viewer's left at x 31 y 50 and in the thigh on the viewer's left at x 43 y 70; deep blue veins run beside them back up to the heart, one blue vein clearly seen along the arm on the viewer's right at x 69 y 50. His two hands rest on his lap at x 36 y 64 and x 64 y 64; his thighs and knees x 38 to 62, y 62 to 78, the knee on the viewer's right at x 58 y 75, the red and blue vessels visible in them. No air, no arrows and no loose particles are drawn. Plain background left and right of him (x 4 to 20 and x 80 to 96) and above his head; the bottom 15 % the plain seat base. No text, no letters, no numbers, no labels, no arrows, no logos anywhere.",
+ "naksha": {
+  "people": [
+   {
+    "face": [
+     49.4,
+     16.1
+    ],
+    "box": [
+     44.6,
+     6.7,
+     54.2,
+     25.6
+    ],
+    "mouth": [
+     50.5,
+     21.1
+    ],
+    "voice": "",
+    "score": 0.93,
+    "seen": "aankh"
+   }
+  ],
+  "clear": {
+   "big": [],
+   "label": [
+    {
+     "at": [
+      89.1,
+      54.2
+     ],
+     "box": [
+      81.2,
+      50.0,
+      96.9,
+      58.3
+     ],
+     "busy": 0.03
+    },
+    {
+     "at": [
+      89.1,
+      12.5
+     ],
+     "box": [
+      81.2,
+      8.3,
+      96.9,
+      16.7
+     ],
+     "busy": 0.031
+    },
+    {
+     "at": [
+      15.6,
+      43.1
+     ],
+     "box": [
+      7.8,
+      38.9,
+      23.4,
+      47.2
+     ],
+     "busy": 0.032
+    },
+    {
+     "at": [
+      14.1,
+      59.7
+     ],
+     "box": [
+      6.2,
+      55.6,
+      21.9,
+      63.9
+     ],
+     "busy": 0.032
+    }
+   ],
+   "mark": [
+    {
+     "at": [
+      7.0,
+      20.8
+     ],
+     "box": [
+      3.1,
+      16.7,
+      10.9,
+      25.0
+     ],
+     "busy": 0.025
+    },
+    {
+     "at": [
+      85.2,
+      54.2
+     ],
+     "box": [
+      81.2,
+      50.0,
+      89.1,
+      58.3
+     ],
+     "busy": 0.028
+    },
+    {
+     "at": [
+      85.2,
+      73.6
+     ],
+     "box": [
+      81.2,
+      69.4,
+      89.1,
+      77.8
+     ],
+     "busy": 0.028
+    },
+    {
+     "at": [
+      11.7,
+      54.2
+     ],
+     "box": [
+      7.8,
+      50.0,
+      15.6,
+      58.3
+     ],
+     "busy": 0.028
+    }
+   ]
+  },
+  "at": {
+   "Baccha (aap)": [
+    46.0,
+    66.0
+   ],
+   "naak": [
+    49.2,
+    17.5
+   ],
+   "Hawa": [
+    49.2,
+    18.5
+   ],
+   "saans ki nali": [
+    51.1,
+    32.0
+   ],
+   "Lungs": [
+    46.5,
+    48.0
+   ],
+   "Heart": [
+    53.2,
+    48.4
+   ],
+   "khoon heart": [
+    53.5,
+    47.0
+   ],
+   "Khoon": [
+    52.0,
+    62.0
+   ],
+   "arteries": [
+    [
+     52.6,
+     42.0
+    ],
+    [
+     47.2,
+     35.5
+    ],
+    [
+     42.0,
+     37.0
+    ],
+    [
+     39.3,
+     48.0
+    ],
+    [
+     38.3,
+     59.5
+    ],
+    [
+     39.4,
+     69.0
+    ],
+    [
+     41.3,
+     76.5
+    ]
+   ],
+   "sharir ke ang (haath-pair)": [
+    41.9,
+    78.0
+   ],
+   "haath-pair": [
+    57.7,
+    78.5
+   ],
+   "veins": [
+    [
+     41.6,
+     77.0
+    ],
+    [
+     40.5,
+     74.2
+    ],
+    [
+     38.9,
+     64.0
+    ],
+    [
+     39.2,
+     50.0
+    ],
+    [
+     42.0,
+     38.8
+    ],
+    [
+     47.2,
+     37.6
+    ],
+    [
+     50.6,
+     40.5
+    ],
+    [
+     53.6,
+     44.6
+    ]
+   ]
+  },
+  "flow": {
+   "what": "khoon",
+   "points": [
+    [
+     53.2,
+     46.0
+    ],
+    [
+     52.6,
+     42.0
+    ],
+    [
+     47.2,
+     35.5
+    ],
+    [
+     42.0,
+     37.0
+    ],
+    [
+     39.3,
+     48.0
+    ],
+    [
+     38.3,
+     59.5
+    ],
+    [
+     39.4,
+     69.0
+    ],
+    [
+     41.3,
+     76.5
+    ],
+    [
+     40.5,
+     74.2
+    ],
+    [
+     38.9,
+     64.0
+    ],
+    [
+     39.2,
+     50.0
+    ],
+    [
+     42.0,
+     38.8
+    ],
+    [
+     47.2,
+     37.6
+    ],
+    [
+     50.6,
+     40.5
+    ],
+    [
+     53.2,
+     46.0
+    ]
+   ]
+  },
+  "parts": [
+   {
+    "id": "lungs",
+    "name": "Lungs",
+    "seen": "front",
+    "looks": "seene mein do halke gulabi lungs, saans ki nali se jude",
+    "box": [
+     43.0,
+     37.0,
+     60.0,
+     62.0
+    ],
+    "inside": [
+     [
+      46.5,
+      46.0
+     ],
+     [
+      46.0,
+      55.0
+     ],
+     [
+      58.0,
+      53.0
+     ],
+     [
+      58.0,
+      42.0
+     ]
+    ],
+    "outside": [
+     [
+      53.2,
+      48.4
+     ],
+     [
+      51.1,
+      35.0
+     ],
+     [
+      41.0,
+      50.0
+     ],
+     [
+      62.0,
+      50.0
+     ],
+     [
+      51.5,
+      60.0
+     ]
+    ]
+   },
+   {
+    "id": "heart",
+    "name": "Heart",
+    "seen": "front",
+    "looks": "lungs ke beech gehra laal muthi jitna heart",
+    "box": [
+     50.5,
+     41.0,
+     56.5,
+     56.0
+    ],
+    "inside": [
+     [
+      53.2,
+      48.4
+     ],
+     [
+      52.0,
+      52.0
+     ],
+     [
+      54.5,
+      45.0
+     ]
+    ],
+    "outside": [
+     [
+      49.0,
+      48.0
+     ],
+     [
+      58.5,
+      48.0
+     ],
+     [
+      53.5,
+      39.0
+     ],
+     [
+      53.0,
+      58.0
+     ]
+    ]
+   }
+  ],
+  "type": "cutaway",
+  "areas": {
+   "Lungs": {
+    "poly": [
+     [
+      49.1,
+      36.9
+     ],
+     [
+      49.7,
+      38.9
+     ],
+     [
+      50.0,
+      41.1
+     ],
+     [
+      50.0,
+      50.8
+     ],
+     [
+      49.8,
+      51.7
+     ],
+     [
+      49.1,
+      52.8
+     ],
+     [
+      43.3,
+      56.7
+     ],
+     [
+      43.3,
+      50.3
+     ],
+     [
+      43.4,
+      48.6
+     ],
+     [
+      44.2,
+      43.9
+     ],
+     [
+      45.5,
+      40.0
+     ],
+     [
+      47.8,
+      36.7
+     ]
+    ],
+    "box": [
+     43.3,
+     36.7,
+     50.0,
+     56.7
+    ],
+    "share": 0.9,
+    "by": "grow"
+   },
+   "haath-pair": {
+    "poly": [
+     [
+      60.3,
+      67.2
+     ],
+     [
+      59.8,
+      67.2
+     ],
+     [
+      59.4,
+      69.7
+     ],
+     [
+      58.0,
+      72.2
+     ],
+     [
+      58.0,
+      72.8
+     ],
+     [
+      57.7,
+      73.3
+     ],
+     [
+      56.2,
+      74.4
+     ],
+     [
+      54.7,
+      76.9
+     ],
+     [
+      54.7,
+      78.1
+     ],
+     [
+      54.4,
+      78.6
+     ],
+     [
+      54.4,
+      79.4
+     ],
+     [
+      54.1,
+      80.6
+     ],
+     [
+      54.1,
+      81.4
+     ],
+     [
+      54.7,
+      82.2
+     ],
+     [
+      54.7,
+      82.8
+     ],
+     [
+      56.6,
+      83.1
+     ],
+     [
+      57.5,
+      82.2
+     ],
+     [
+      58.0,
+      82.5
+     ],
+     [
+      59.1,
+      81.1
+     ],
+     [
+      60.2,
+      81.4
+     ],
+     [
+      60.8,
+      78.6
+     ],
+     [
+      60.8,
+      76.9
+     ],
+     [
+      60.5,
+      75.6
+     ],
+     [
+      60.5,
+      75.0
+     ],
+     [
+      60.8,
+      74.4
+     ],
+     [
+      60.2,
+      74.4
+     ],
+     [
+      59.1,
+      73.6
+     ],
+     [
+      58.8,
+      73.1
+     ],
+     [
+      58.8,
+      72.2
+     ],
+     [
+      59.2,
+      71.7
+     ],
+     [
+      59.2,
+      71.1
+     ],
+     [
+      60.0,
+      69.7
+     ]
+    ],
+    "box": [
+     54.1,
+     67.2,
+     60.8,
+     83.1
+    ],
+    "share": 0.7,
+    "by": "sam"
+   }
+  },
+  "areas_v": 5
+ },
+ "source": {
+  "faces": "aankh",
+  "clear": "aankh",
+  "at": "ai-place",
+  "flow": "ai-place",
+  "parts": "ai-place",
+  "type": "ai-place",
+  "areas": "aankh"
+ },
+ "used_in": [],
+ "verdicts": [],
+ "file": "pictures/sharir.jpg"
+}

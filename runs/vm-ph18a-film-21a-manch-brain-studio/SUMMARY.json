@@ -1,0 +1,574 @@
+{
+ "schema": "bie.studio-run/1",
+ "section": "studio",
+ "stage": "film",
+ "status": "needs_fix",
+ "maker": "claude (Claude Code on Navin's Claude plan, the bie-scene-planner skill); pictures by Codex image_gen",
+ "brain": "claude",
+ "model": "opus, effort xhigh",
+ "cost": {
+  "total_inr": 0.0
+ },
+ "error": null,
+ "steps": [
+  {
+   "step": "plan",
+   "reply": "ck and the clock. Both stay in place for line 4.\n- **Line 4:** the dot now runs along the stick (from \"patti ka shuru\" to \"patti ka aakhri sira\") instead of flying to the clock. These two places are new, so step 2 must put them in maps.json; otherwise the dot won't move.\n- **Line 24:** shown on the one child in the picture, not two children side by side.\n\n**Not shown:** the manch's road scene (lines 14–18) has only the bus and the cycle. The walking man, running children, falling leaves, dam water, cars, plane, passengers and the AUTO/MOBILE word are missing; plan.md lists them for the review.",
+   "turns": 43,
+   "usage": {
+    "input_tokens": 4324573,
+    "output_tokens": 63813
+   },
+   "turn_log": {
+    "calls": 29,
+    "tools": {
+     "Read": 19,
+     "Grep": 10,
+     "Bash": 7,
+     "Write": 5,
+     "Glob": 1
+    },
+    "reads": {
+     "tools/vm_claude_film.py": 4,
+     "bie/brain/chhaya_film.py": 3,
+     "bie/brain/manch.py": 2,
+     ".claude/skills/bie-scene-planner/SKILL.md": 1,
+     "work/chhaya.json": 1,
+     ".claude/skills/bie-scene-planner/references/film-verdicts.md": 1,
+     ".claude/skills/bie-scene-planner/references/yaadein.md": 1,
+     ".claude/skills/bie-scene-planner/references/tools.md": 1,
+     ".claude/skills/bie-scene-planner/references/kya-try-kiya.md": 1,
+     ".claude/skills/bie-scene-planner/references/golden-prompts.md": 1,
+     ".claude/skills/bie-scene-planner/references/tippani-se-seekh.md": 1,
+     ".claude/skills/bie-scene-planner/references/golden-kaise-bana.md": 1,
+     ".claude/skills/bie-scene-planner/references/vyakaran.md": 1
+    },
+    "writes": {
+     "Write work/plan.md": 1,
+     "Write work/fixes.json": 1,
+     "Write work/pictures.json": 1,
+     "Write work/english.json": 1,
+     "Write work/voices.json": 1
+    },
+    "checks": 0,
+    "searches": {
+     "PH-\\d @ docs/roadmap/NIYAM.md": 1,
+     "manch @ tools/vm_claude_film.py": 1,
+     "def plan_task|manch shot|Manch: |manch_pictures @ tools/vm_claude_film.py": 1,
+     "^def |\"Manch: |plate @ bie/brain/manch.py": 1,
+     "\\[\"shots\"\\]|get\\(\"shots\"\\)|pictures\\.json @ tools/vm_claude_film.py": 1,
+     "states|flips @ bie/brain/chhaya_film.py": 1,
+     "kam wali taraf|zyada wali taraf @ bie/brain": 1,
+     "def needs @ bie/brain/chhaya_film.py": 1,
+     "def apply_fixes @ bie/brain/chhaya_film.py": 1,
+     "^ \"[A-Z] @ /var/lib/bie/runs/ph18a-film-21a-manch/work": 1
+    },
+    "read_in_pieces": {
+     "tools/vm_claude_film.py": 4,
+     "bie/brain/chhaya_film.py": 3,
+     "bie/brain/manch.py": 2
+    },
+    "context": {
+     "first": 37090,
+     "last": 233407,
+     "max": 233407,
+     "per_call": [
+      37090,
+      48343,
+      57804,
+      58218,
+      73410,
+      94985,
+      123143,
+      124160,
+      127520,
+      127805,
+      128145,
+      129063,
+      135944,
+      139463,
+      154696,
+      158712,
+      162129,
+      166439,
+      173229,
+      175165,
+      178191,
+      184822,
+      204614,
+      211304,
+      223559,
+      227733,
+      232388,
+      233092,
+      233407
+     ]
+    }
+   },
+   "notional_usd": 3.8574028,
+   "split": {
+    "input_tokens": 58,
+    "cache_read_input_tokens": 4104514,
+    "cache_creation_input_tokens": 220001,
+    "output_tokens": 63813
+   }
+  },
+  {
+   "step": "place",
+   "reply": "*\n  - the train\n  - the walking man, the car and the plane outside the window\n  - the dot on the stick\n  - Earth and the Sun\n  - the stopwatch's second hand, though BIE may only add a shine to it rather than turn it\n- **Left out on purpose:**\n  - \"kam\"/\"zyada\" names on the first picture (they come from \"sabse zyada kaam\")\n  - the background motion at the station: the camera stands on the ground there, so the trees should not move\n- **Stick picture:** the stick and the stopwatch sit close to the picture's edges, so BIE can't move the camera in on lines 1–4. I kept it rather than spend a redraw.",
+   "turns": 18,
+   "usage": {
+    "input_tokens": 2792141,
+    "output_tokens": 21407
+   },
+   "turn_log": {
+    "calls": 11,
+    "tools": {
+     "Read": 9,
+     "Grep": 4,
+     "Write": 3,
+     "Glob": 1
+    },
+    "reads": {
+     "work/pictures-report.json": 1,
+     "work/pictures/ruled/naap.jpg": 1,
+     "work/pictures/ruled/station.jpg": 1,
+     "work/pictures/ruled/khidki.jpg": 1,
+     "work/pictures/ruled/andar-1.jpg": 1,
+     "work/pictures/ruled/andar-4.jpg": 1,
+     "work/pictures/ruled/saur.jpg": 1,
+     "work/pictures/andar-3.png": 1,
+     "work/pictures/andar-2.png": 1
+    },
+    "writes": {
+     "Write work/redraw.json": 1,
+     "Write work/flips.json": 1,
+     "Write work/maps.json": 1
+    },
+    "checks": 0,
+    "searches": {
+     "\"disc\"|pivot|\\[\"toward\"\\] @ bie/brain/chhaya_film.py": 1,
+     "disc @ bie/brain": 1,
+     "\"spin\" @ bie/brain/chhaya_film.py": 1,
+     "spin @ bie/brain/studio_player.html": 1
+    },
+    "read_in_pieces": {},
+    "context": {
+     "first": 235521,
+     "last": 274137,
+     "max": 274137,
+     "per_call": [
+      235521,
+      237543,
+      244233,
+      249023,
+      251713,
+      256660,
+      257283,
+      258360,
+      260494,
+      267174,
+      274137
+     ]
+    }
+   },
+   "notional_usd": 5.1617486,
+   "split": {
+    "input_tokens": 22,
+    "cache_read_input_tokens": 2751389,
+    "cache_creation_input_tokens": 40730,
+    "output_tokens": 21407
+   }
+  },
+  {
+   "step": "place again",
+   "reply": "ir (line 21):** its route goes nose → windpipe → lungs and back.\n- **Blood (line 22–23):** its route goes heart → artery down the arm on the viewer's left → hand → vein back up to the heart.\n- **Two extra moving parts:** I added the lungs and the heart, which BIE's list didn't ask for, so they can swell and beat. The lung part's box overlaps the heart, so the review should check that the lungs don't cover the heart when they swell.\n- **Subtitle:** in the new picture the knees and legs sit under the subtitle. I placed the \"haath-pair\" (limbs) points on the hands, at y 78, so they stay above it.",
+   "turns": 4,
+   "usage": {
+    "input_tokens": 1122707,
+    "output_tokens": 5967
+   },
+   "turn_log": {
+    "calls": 4,
+    "tools": {
+     "Read": 2,
+     "Edit": 1
+    },
+    "reads": {
+     "work/pictures-report.json": 1,
+     "work/pictures/ruled/sharir.jpg": 1
+    },
+    "writes": {
+     "Edit work/maps.json": 1
+    },
+    "checks": 0,
+    "searches": {},
+    "read_in_pieces": {},
+    "context": {
+     "first": 275582,
+     "last": 286757,
+     "max": 286757,
+     "per_call": [
+      275582,
+      279110,
+      281258,
+      286757
+     ]
+    }
+   },
+   "notional_usd": 5.6040964,
+   "split": {
+    "input_tokens": 8,
+    "cache_read_input_tokens": 1110079,
+    "cache_creation_input_tokens": 12620,
+    "output_tokens": 5967
+   }
+  },
+  {
+   "step": "review",
+   "reply": "hole picture into a corner;\n  - line 24 writes \"motion = sirf chalna-daudna\" and crosses it, instead of a lone ✕ on the belly;\n  - the uncle's and farmer's words are cut to six words or fewer.\n\n**Still weak:**\n- Lines 6–12 never show the boy, the uncle or the farmer as people; the farmer is only a flag.\n- No picture has the children, the cycle or the bus.\n- The lungs stretch taller and narrower rather than swelling, and may briefly cover the heart.\n- The line 4 marks are timed on words, so one could appear ahead of the dot.\n- Lines 14–18 cut back and forth between two views of the same window.",
+   "turns": 79,
+   "usage": {
+    "input_tokens": 17633982,
+    "output_tokens": 66494
+   },
+   "turn_log": {
+    "calls": 44,
+    "tools": {
+     "Read": 34,
+     "Edit": 32,
+     "Grep": 5,
+     "Write": 3,
+     "Glob": 2,
+     "Bash": 2
+    },
+    "reads": {
+     "work/film.json": 7,
+     "work/watch.json": 1,
+     "work/form-report.json": 1,
+     "work/frames/01-0005.0.jpg": 1,
+     "work/frames/02-0011.0.jpg": 1,
+     "work/frames/03-0015.0.jpg": 1,
+     "work/frames/04-0020.0.jpg": 1,
+     "work/frames/04-0023.5.jpg": 1,
+     "work/frames/05-0026.5.jpg": 1,
+     "work/frames/07-0039.5.jpg": 1,
+     "work/frames/09-0054.0.jpg": 1,
+     "work/frames/13-0081.0.jpg": 1,
+     "work/frames/15-0093.0.jpg": 1,
+     "work/frames/17-0106.0.jpg": 1,
+     "work/frames/14-0086.0.jpg": 1,
+     "work/frames/18-0113.0.jpg": 1,
+     "work/frames/19-0118.0.jpg": 1,
+     "work/frames/19-0122.0.jpg": 1,
+     "work/frames/21-0132.0.jpg": 1,
+     "work/frames/22-0139.0.jpg": 1,
+     "work/frames/24-0153.0.jpg": 1,
+     "work/frames/25-0160.0.jpg": 1,
+     "work/frames/26-0165.5.jpg": 1,
+     "work/frames/06-0030.0.jpg": 1,
+     "work/frames/12-0075.0.jpg": 1
+    },
+    "writes": {
+     "Edit work/film.json": 28,
+     "Edit work/maps.json": 3,
+     "Write work/placed.json": 1,
+     "Edit work/pictures.json": 1,
+     "Write work/review.md": 1,
+     "Write work/YAADEIN_NEW.md": 1
+    },
+    "checks": 2,
+    "searches": {
+     "a\\.do==='(stretch|squeeze|go)' @ bie/brain/studio_player.html": 1,
+     "\"split\"|'split'|do==='fly'|w\\.do== @ bie/brain/studio_player.html": 1,
+     "function squash @ bie/brain/studio_player.html": 1,
+     "\"Khidki\" @ work/maps.json": 1,
+     "^   \"id\": \"S|\"same_as\": \"S|REPLACE @ work/film.json": 1
+    },
+    "read_in_pieces": {
+     "work/film.json": 6,
+     "bie/brain/studio_player.html": 1,
+     "work/maps.json": 1
+    },
+    "context": {
+     "first": 288477,
+     "last": 442699,
+     "max": 442699,
+     "per_call": [
+      288477,
+      315838,
+      343901,
+      352234,
+      359271,
+      363195,
+      364965,
+      369358,
+      371232,
+      372803,
+      374004,
+      380461,
+      382220,
+      391414,
+      393550,
+      394055,
+      396118,
+      397687,
+      399081,
+      399741,
+      401414,
+      402553,
+      404722,
+      413764,
+      414016,
+      417831,
+      420841,
+      421779,
+      422659,
+      424305,
+      425943,
+      427851,
+      428726,
+      431013,
+      431257,
+      432798,
+      433780,
+      434508,
+      435010,
+      435462,
+      437310,
+      441880,
+      442256,
+      442699
+     ]
+    }
+   },
+   "notional_usd": 11.677454800000001,
+   "split": {
+    "input_tokens": 88,
+    "cache_read_input_tokens": 17477952,
+    "cache_creation_input_tokens": 155942,
+    "output_tokens": 66494
+   }
+  }
+ ],
+ "chhaya": {
+  "from": "https://raw.githubusercontent.com/SEENAV01/Enterprise-bie/blindtest-results/runs/vm-ph7-chhaya-21-brain-studio",
+  "lines": 26,
+  "worlds": 7,
+  "things": 29
+ },
+ "manch": {
+  "scenes": [
+   {
+    "naam": "Aap train mein chupchaap, uncle saamne, bahar khet mein kisaan",
+    "lines": 7
+   },
+   {
+    "naam": "Khidki ke bahar: sadak par bus aur cycle wala",
+    "lines": 5
+   }
+  ],
+  "waiting": []
+ },
+ "form": {
+  "by": "code",
+  "shots": 9,
+  "worlds": 6,
+  "gaps": 4,
+  "missing_voices": 0,
+  "checks": 14,
+  "unshown": [
+   "line 1: naapna, but the map gives no two levels to measure between",
+   "line 1: card '1 m' is not said in the line (dikhaya = bola)",
+   "line 1: card '10 s' is not said in the line (dikhaya = bola)",
+   "line 3: card '1 m' is not said in the line (dikhaya = bola)"
+  ]
+ },
+ "tools": {
+  "python": "/var/lib/bie/voice-venv/bin/python",
+  "parts_extras": {
+   "installed": false
+  },
+  "three": "/var/lib/bie/film-tools/node_modules/three",
+  "mathjax": "/var/lib/bie/film-tools",
+  "opencv": "4.10.0",
+  "torch": "2.6.0+cpu",
+  "browser": "ok"
+ },
+ "held": [],
+ "times": {
+  "claude: plan": 10.69,
+  "codex: pictures": 9.4,
+  "pairs measured": 0.05,
+  "claude: place": 4.02,
+  "codex: pictures again": 1.44,
+  "claude: place again": 1.14,
+  "eyes": 0.63,
+  "code: form": 0.0,
+  "in-between frames 1": 2.83,
+  "build 1": 1.92,
+  "waited for the machine": 3.8,
+  "look 1": 0.99,
+  "frames": 0.0,
+  "claude: review": 11.95,
+  "in-between frames 2": 0.0,
+  "build 2": 1.18,
+  "look 2": 0.97,
+  "render mp4": 14.35,
+  "mp4": 0.37
+ },
+ "notional_usd": 26.3007,
+ "colour_key": {
+  "book": "",
+  "fixed": [],
+  "kosh": []
+ },
+ "pictures": {
+  "wanted": 12,
+  "made": 11,
+  "failed": [
+   "sharir"
+  ],
+  "redrawn": 1
+ },
+ "almaari": {
+  "from_almaari": 0,
+  "new_cards": 6,
+  "filled": [],
+  "missing": [],
+  "faces_by_eyes": true,
+  "sam": true
+ },
+ "sawaal": {
+  "asked": 21,
+  "passed": 9,
+  "failed": [
+   "L1: '1 m' is on the screen — '1 m' not shown",
+   "L1: '10 s' is on the screen — '10 s' not shown",
+   "L3: '1 m' is on the screen — '1 m' not shown",
+   "L6: 'Delhi → Mumbai' is on the screen — 'Delhi → Mumbai' not shown",
+   "L11: 'Aaj ka sawaal: ruke ho ya chal rahe ho?' is on the screen — 'Aaj ka sawaal: ruke ho ya chal rahe ho?' not shown",
+   "L12: 'hile tak nahi' is on the screen — 'hile tak nahi' not shown",
+   "L12: '100 km/h' is on the screen — '100 km/h' not shown",
+   "L12: '; teer khaali jagah ki or:' is on the screen — '; teer khaali jagah ki or:' not shown",
+   "L15: 'dam' is on the screen — 'dam' not shown",
+   "L17: 'AUTOMOBILE' is on the screen — 'AUTOMOBILE' not shown",
+   "L17: 'AUTO' is on the screen — 'AUTO' not shown",
+   "L17: 'MOBILE' is on the screen — 'MOBILE' not shown"
+  ],
+  "unchecked": 45
+ },
+ "first_build": {
+  "problems": [
+   "S1: part 'bindu' (Bindu) is not drawn by the image_prompt; describe it there as its own clearly separate shape",
+   "S1 sentence 4: part 'Ghadi' pushs here but the line does not name it (dikhaya = bola)",
+   "S8: part 'chalta_aadmi' (Chalta aadmi) is named as a job or a group ('chalta'); a part is ONE real thing in the picture (one protein, a ring, a stalk, a wheel, one molecule), named by what it is",
+   "S8: part 'chalta_aadmi' (Chalta aadmi) is not drawn by the image_prompt; describe it there as its own clearly separate shape",
+   "S8: part 'car' (Car) is not drawn by the image_prompt; describe it there as its own clearly separate shape",
+   "S9: part 'sun' (Sun) is not drawn by the image_prompt; describe it there as its own clearly separate shape",
+   "S9 sentence 1: part 'Earth' pushs here but the line does not name it (dikhaya = bola)",
+   "S3 sentence 2: a voice is who (man, man2, woman, woman2, electron, proton, wall) saying a few words (1 to 6)",
+   "S3 sentence 4: a voice is who (man, man2, woman, woman2, electron, proton, wall) saying a few words (1 to 6)",
+   "S9 sentence 1: the line only names earth and does not say it acts; light it (glow) instead of push (rule E2)"
+  ],
+  "dream_problems": [
+   "S3 sentence 2: a voice is who (man, man2, woman, woman2, electron, proton, wall) saying a few words (1 to 6)",
+   "S3 sentence 4: a voice is who (man, man2, woman, woman2, electron, proton, wall) saying a few words (1 to 6)"
+  ],
+  "missing": [],
+  "cuts": [
+   "andar-3|andar-4"
+  ],
+  "minutes": 2.3
+ },
+ "frames": 336,
+ "session_steps": 4,
+ "mp4_how": "render",
+ "mp4_parts": "redone in one browser: the two halves showed an empty stage at [[24.5, 27.0], [27.5, 54.0], [62.5, 74.0]]",
+ "problems": [
+  "S7 sentence 2: a move needs 2 to 6 points [x, y] in 0..100",
+  "S7 sentence 3: a move needs 2 to 6 points [x, y] in 0..100",
+  "S7 sentence 4: a move needs 2 to 6 points [x, y] in 0..100",
+  "S7 sentence 4: a move needs 2 to 6 points [x, y] in 0..100",
+  "S7 sentence 5: a move needs 2 to 6 points [x, y] in 0..100",
+  "S7 sentence 5: a move needs 2 to 6 points [x, y] in 0..100",
+  "S1: part 'bindu' (Bindu) is not drawn by the image_prompt; describe it there as its own clearly separate shape",
+  "S1 sentence 4: part 'Bindu' gos here but the line does not name it (dikhaya = bola)",
+  "S5: part 'chalta_aadmi' (Chalta aadmi) is named as a job or a group ('chalta'); a part is ONE real thing in the picture (one protein, a ring, a stalk, a wheel, one molecule), named by what it is",
+  "S5: part 'chalta_aadmi' (Chalta aadmi) is not drawn by the image_prompt; describe it there as its own clearly separate shape",
+  "S5c: part 'car' (Car) is not drawn by the image_prompt; describe it there as its own clearly separate shape",
+  "S7 sentence 2: stretch on 'lungs' needs toward [x, y] in 0..100 (where it closes, slides or goes)",
+  "S8: part 'chalta_aadmi' (Chalta aadmi) is named as a job or a group ('chalta'); a part is ONE real thing in the picture (one protein, a ring, a stalk, a wheel, one molecule), named by what it is",
+  "S8: part 'chalta_aadmi' (Chalta aadmi) is not drawn by the image_prompt; describe it there as its own clearly separate shape",
+  "S8: part 'car' (Car) is not drawn by the image_prompt; describe it there as its own clearly separate shape",
+  "S9 sentence 1: part 'Earth' gos here but the line does not name it (dikhaya = bola)",
+  "S9 sentence 1: part 'Earth' spins here but the line does not name it (dikhaya = bola)",
+  "S9 sentence 1: the line only names earth and does not say it acts; light it (glow) instead of go (rule E2)",
+  "S9 sentence 1: the line only names earth and does not say it acts; light it (glow) instead of spin (rule E2)",
+  "S5: place names what this picture shows in 1 to 4 words (\"Thylakoid\", \"ATP synthase\")",
+  "S5c: place names what this picture shows in 1 to 4 words (\"Thylakoid\", \"ATP synthase\")",
+  "line 1 (S1): the screen stays still for 6.0 s",
+  "line 4 (S1): the screen stays still for 5.5 s",
+  "line 8 (S3): the screen stays still for 3.5 s",
+  "line 16 (S5c): the screen stays still for 4.5 s",
+  "line 17 (S5c): the screen stays still for 5.0 s",
+  "line 20 (S7): the screen stays still for 4.5 s",
+  "line 24 (S7): words that stand out too little from their ground (under 3:1): 'Heart' 2.66:1"
+ ],
+ "film": "h2-1a",
+ "played": true,
+ "for_navin": {
+  "ready": false,
+  "unshown": 4,
+  "problems": 28
+ },
+ "made": {
+  "schema": "bie.claude-film-made/1",
+  "done": [
+   "plan",
+   "pictures",
+   "place",
+   "place again",
+   "review"
+  ],
+  "pictures": [
+   "andar-1",
+   "andar-2",
+   "andar-3",
+   "andar-4",
+   "bus-yellow",
+   "coach-red",
+   "cycle-green",
+   "engine-red",
+   "khidki",
+   "naap",
+   "plate-rail2",
+   "plate-sadak",
+   "saur",
+   "sharir",
+   "station"
+  ],
+  "ids": {
+   "andar-1": "13a59afbf74aca8e869a5a6f17881dc2b2f72ac6",
+   "andar-2": "609749297c6ed0fe3a6e175c94ba21ab92a1876b",
+   "andar-3": "cd8b2268a2f95265edbfeae784197a7d84f70c9a",
+   "andar-4": "86e2e42d5f3b3a5de4a0b5e4e6d067ef1a3c1a9e",
+   "bus-yellow": "5ff5a622f5c5312c0d49c1e5115cf67713020b25",
+   "coach-red": "c43c38e9de53ab990c62e51bf04eb05568ab9898",
+   "cycle-green": "d06b99d136c9007ce9facdd4323ec44bb0a59910",
+   "engine-red": "c7257d1ece74939b7b74e2faa2ffd790cb379756",
+   "khidki": "94aef36e99f29f307445ff06dfb05bce6116f405",
+   "naap": "254644660b4ea7e03839118dda1cd03800e31b77",
+   "plate-rail2": "83dae12b175ea59269efb87eb262f3865b15829a",
+   "plate-sadak": "d412084242ed4be6a5b9600664d193a58d259660",
+   "saur": "3c60bf2cf34fb9bbc4a7fa1f272b248a85d9a2af",
+   "sharir": "985e7ced7cdfb1c5cf52ac1f787e228a49ed5df0",
+   "station": "59429a788eec484ab3875e5af2ac9766a5c5744c"
+  }
+ },
+ "usage": {
+  "input_tokens": 25873403,
+  "output_tokens": 157681
+ },
+ "minutes": 66.2
+}

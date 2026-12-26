@@ -1,0 +1,897 @@
+{
+ "schema": "bie.line-tags/1",
+ "film": "h2-1a",
+ "heading": "2.1",
+ "duniya": [
+  {
+   "naam": "Pichhle chapter ki jhalak",
+   "scale": "abstract",
+   "jagahen": [
+    "beech (card)",
+    "baayein (metre ki patti)",
+    "daayein (ghadi)",
+    "upar ka kona"
+   ],
+   "cheezon_ki_jagah": "Saaf safed peeche: beech mein naap ke card (\"5 m\", \"10 s\"), baayein metre ki patti, daayein second ki ghadi.",
+   "misaal_ka_mel": "",
+   "peeche_chalti": "ghadi ki second ki sui tik-tik chalti rahe"
+  },
+  {
+   "naam": "Patri ka safar",
+   "scale": "roz",
+   "jagahen": [
+    "station",
+    "khula maidaan",
+    "shehar ke paas",
+    "patri ka nishaan"
+   ],
+   "cheezon_ki_jagah": "Ek hi patri bagal se, baayein se daayein: pehle station, phir khula maidaan, phir shehar ke makaan; patri ke kinare ek nishaan ka jhanda.",
+   "misaal_ka_mel": "",
+   "peeche_chalti": "jab train chale, kinare ke khambe aur ped peeche chhoot-te rahein"
+  },
+  {
+   "naam": "Train ke andar",
+   "scale": "roz",
+   "jagahen": [
+    "bacche ki seat",
+    "uncle ki seat",
+    "khidki",
+    "dibbe ka farsh",
+    "dibbe ka aagla sira"
+   ],
+   "cheezon_ki_jagah": "Dibba andar se, bagal se: baayein khidki ke paas seat par baccha, daayein saamne ki seat par uncle; peeche khidki, jisme bahar khet aur door kisaan dikh sake.",
+   "misaal_ka_mel": "",
+   "peeche_chalti": "khidki ke bahar khet, khambe aur ped peeche ki or bhaagte rahein: train chal rahi hai"
+  },
+  {
+   "naam": "Kisaan ka khet",
+   "scale": "roz",
+   "jagahen": [
+    "khet",
+    "khet ke saamne ka nishaan",
+    "patri (baayein)",
+    "patri (daayein)",
+    "dibbe ke andar (kata hua)"
+   ],
+   "cheezon_ki_jagah": "Aage khet mein kisaan khada; peeche patri baayein se daayein; patri ke kinare khet ke saamne nishaan ka jhanda; guzarti train ka ek dibba aadha kata, andar uncle aur baccha dikhein.",
+   "misaal_ka_mel": "",
+   "peeche_chalti": "jab train ho, patri par baayein se daayein guzarti rahe; fasal hawa mein halki hile"
+  },
+  {
+   "naam": "Khidki ke bahar",
+   "scale": "roz",
+   "jagahen": [
+    "pagdandi",
+    "ped",
+    "zameen",
+    "baandh ke upar",
+    "baandh ke neeche",
+    "sadak",
+    "bus stop",
+    "door ka gaon",
+    "aasmaan"
+   ],
+   "cheezon_ki_jagah": "Khidki ke frame se bahar ka gaon: neeche pagdandi, beech mein ped, door baandh; uske aage sadak aur bus stop, door gaon; upar khula aasmaan.",
+   "misaal_ka_mel": "",
+   "peeche_chalti": "jo cheez ek baar aa gayi woh apni chaal mein chalti rahe: aadmi, bacche, cycle, girte patte, baandh ka paani, gaadiyan, jahaaz"
+  },
+  {
+   "naam": "Sote bacche ka sharir",
+   "scale": "sharir",
+   "jagahen": [
+    "naak",
+    "saans ki nali",
+    "lungs",
+    "heart",
+    "arteries",
+    "sharir ke ang (haath-pair)",
+    "veins"
+   ],
+   "cheezon_ki_jagah": "Seat par soya baccha bagal se; seene aur sharir ka cutaway: beech mein do lungs, unke beech heart; laal arteries heart se haath-pair tak, neeli veins wapas heart tak.",
+   "misaal_ka_mel": "",
+   "peeche_chalti": "hawa naak se lungs tak andar-bahar aur khoon heart → arteries → sharir ke ang → veins → heart lagaatar behta rahe"
+  },
+  {
+   "naam": "Saur mandal",
+   "scale": "antariksh",
+   "jagahen": [
+    "Sun",
+    "Earth ka raasta",
+    "Earth",
+    "door ka taara"
+   ],
+   "cheezon_ki_jagah": "Thoda upar se: beech mein Sun, chaaron taraf Earth ka raasta, Earth us par; ek kone mein door ka taara.",
+   "misaal_ka_mel": "",
+   "peeche_chalti": "Earth apni axis par ghoomti rahe aur apne raaste par Sun ke chaaron taraf chalti rahe"
+  },
+  {
+   "naam": "Manch: Aap train mein chupchaap, uncle saamne, bahar khet mein kisaan",
+   "scale": "roz",
+   "jagahen": [],
+   "cheezon_ki_jagah": "the photo-look manch (bie/brain/manch.py)",
+   "misaal_ka_mel": "",
+   "peeche_chalti": ""
+  },
+  {
+   "naam": "Manch: Khidki ke bahar: sadak par bus aur cycle wala",
+   "scale": "roz",
+   "jagahen": [],
+   "cheezon_ki_jagah": "the photo-look manch (bie/brain/manch.py)",
+   "misaal_ka_mel": "",
+   "peeche_chalti": ""
+  }
+ ],
+ "vastu_kosh": [
+  {
+   "naam": "Naap ka card",
+   "asli_shakal": "chhota card jisme pehle number, phir unit: \"5 m\", \"10 s\"",
+   "rang": "safed card, number kaala, unit neela",
+   "hilte_hisse": "number aur unit alag aakar judte hain",
+   "duniya": "Pichhle chapter ki jhalak",
+   "scale": "abstract",
+   "asli_naap": "nahi (likhaai)",
+   "id": "abstract.naap-ka-card"
+  },
+  {
+   "naam": "Metre ki patti",
+   "asli_shakal": "lakdi ki seedhi patti, cm aur m ke nishaan",
+   "rang": "halka bhoora",
+   "hilte_hisse": "nahi",
+   "duniya": "Pichhle chapter ki jhalak",
+   "scale": "lab",
+   "asli_naap": "1 m lambi",
+   "id": "abstract.metre-ki-patti"
+  },
+  {
+   "naam": "Ghadi",
+   "asli_shakal": "gol stopwatch, second ki sui aur number",
+   "rang": "kaala frame, safed dial",
+   "hilte_hisse": "sui ghoomti hai (saamne se), number badalte hain",
+   "duniya": "Pichhle chapter ki jhalak",
+   "scale": "roz",
+   "asli_naap": "lagbhag 5 cm",
+   "id": "roz.ghadi"
+  },
+  {
+   "naam": "Bindu",
+   "asli_shakal": "chhota gol bindu, jiska koi hissa ya kinara nahi",
+   "rang": "gulabi, chamakta",
+   "hilte_hisse": "raaste par chalta hai; ghoomta hua dikh nahi sakta",
+   "duniya": "Rail ka naksha",
+   "scale": "abstract",
+   "asli_naap": "nahi (koi size nahi)",
+   "id": "abstract.bindu"
+  },
+  {
+   "naam": "Train",
+   "asli_shakal": "lambi passenger train: aage engine, peeche kai dibbe aur khidkiyan",
+   "rang": "laal dibbe, peeli patti",
+   "hilte_hisse": "pahiye ghoomte hain (saamne se), patri par chalti, tez-dheemi hoti, rukti",
+   "duniya": "Patri ka safar",
+   "scale": "roz",
+   "asli_naap": "lagbhag 600 m lambi",
+   "id": "roz.train"
+  },
+  {
+   "naam": "Patri",
+   "asli_shakal": "seedhi rail patri: do lohe ki pattiyan, beech mein slipper",
+   "rang": "dhaatu dhoosar",
+   "hilte_hisse": "nahi",
+   "duniya": "Patri ka safar",
+   "scale": "roz",
+   "asli_naap": "pattiyon ke beech lagbhag 1.7 m",
+   "id": "roz.patri"
+  },
+  {
+   "naam": "Baccha (aap)",
+   "asli_shakal": "train ki seat par baitha 10-12 saal ka baccha",
+   "rang": "peeli t-shirt",
+   "hilte_hisse": "chupchaap baitha rehta, aankhein band karke sota, gend ludhkata",
+   "duniya": "Train ke andar",
+   "scale": "roz",
+   "asli_naap": "lagbhag 1.4 m",
+   "id": "roz.baccha"
+  },
+  {
+   "naam": "Uncle",
+   "asli_shakal": "saamne ki seat par baithe muskurate uncle",
+   "rang": "safed kurta",
+   "hilte_hisse": "muskurate, bolte",
+   "duniya": "Train ke andar",
+   "scale": "roz",
+   "asli_naap": "insaan jitne",
+   "id": "roz.uncle"
+  },
+  {
+   "naam": "Kisaan",
+   "asli_shakal": "khet mein khada kisaan, sir par pagdi",
+   "rang": "safed dhoti, hari pagdi",
+   "hilte_hisse": "sir ghuma kar train dekhta, bolta; khud sthir khada",
+   "duniya": "Kisaan ka khet",
+   "scale": "roz",
+   "asli_naap": "insaan jitna",
+   "id": "roz.kisaan"
+  },
+  {
+   "naam": "Seat",
+   "asli_shakal": "train ki gaddi wali seat",
+   "rang": "neeli gaddi",
+   "hilte_hisse": "nahi",
+   "duniya": "Train ke andar",
+   "scale": "roz",
+   "asli_naap": "lagbhag 1 m chaudi",
+   "id": "roz.seat"
+  },
+  {
+   "naam": "Khet",
+   "asli_shakal": "hari fasal wala khet, patri ke kinare",
+   "rang": "hara",
+   "hilte_hisse": "fasal hawa mein halki hilti",
+   "duniya": "Kisaan ka khet",
+   "scale": "roz",
+   "asli_naap": "kai sau metre",
+   "id": "roz.khet"
+  },
+  {
+   "naam": "Khidki",
+   "asli_shakal": "train ki khidki ka frame, lohe ki salakhein",
+   "rang": "dhoosar frame",
+   "hilte_hisse": "nahi",
+   "duniya": "Train ke andar",
+   "scale": "roz",
+   "asli_naap": "lagbhag 1 m",
+   "id": "roz.khidki"
+  },
+  {
+   "naam": "Chalta aadmi",
+   "asli_shakal": "pagdandi par chalta aadmi",
+   "rang": "bhoora kurta",
+   "hilte_hisse": "pair chalte, haath hilte",
+   "duniya": "Khidki ke bahar",
+   "scale": "roz",
+   "asli_naap": "insaan jitna",
+   "id": "roz.chalta-aadmi"
+  },
+  {
+   "naam": "Daudte bacche",
+   "asli_shakal": "pagdandi par daudte teen-chaar bacche",
+   "rang": "rang-birange kapde",
+   "hilte_hisse": "daudte hain",
+   "duniya": "Khidki ke bahar",
+   "scale": "roz",
+   "asli_naap": "insaan jitne",
+   "id": "roz.daudte-bacche"
+  },
+  {
+   "naam": "Cycle wala ladka",
+   "asli_shakal": "cycle chalata ladka",
+   "rang": "neeli cycle",
+   "hilte_hisse": "pahiye ghoomte (saamne se), pedal chalte",
+   "duniya": "Khidki ke bahar",
+   "scale": "roz",
+   "asli_naap": "cycle lagbhag 1.7 m",
+   "id": "roz.cycle-wala-ladka"
+  },
+  {
+   "naam": "Ped ke patte",
+   "asli_shakal": "ped aur uski daal se girte patte",
+   "rang": "hare-peele patte",
+   "hilte_hisse": "patte hil-hil kar neeche girte",
+   "duniya": "Khidki ke bahar",
+   "scale": "roz",
+   "asli_naap": "patta lagbhag 10 cm",
+   "id": "roz.ped-ke-patte"
+  },
+  {
+   "naam": "Baandh ka paani",
+   "asli_shakal": "baandh (dam) ki deewaar se neeche girta paani",
+   "rang": "neela-safed",
+   "hilte_hisse": "neeche behta hai",
+   "duniya": "Khidki ke bahar",
+   "scale": "roz",
+   "asli_naap": "baandh dasiyon metre ooncha",
+   "id": "roz.baandh-ka-paani"
+  },
+  {
+   "naam": "Car",
+   "asli_shakal": "sadak par chalti car",
+   "rang": "safed",
+   "hilte_hisse": "pahiye ghoomte, aage chalti",
+   "duniya": "Khidki ke bahar",
+   "scale": "roz",
+   "asli_naap": "lagbhag 4 m",
+   "id": "roz.car"
+  },
+  {
+   "naam": "Bus",
+   "asli_shakal": "sadak par chalti bus",
+   "rang": "hari-peeli",
+   "hilte_hisse": "pahiye ghoomte, darwaaza khulta, aage chalti",
+   "duniya": "Khidki ke bahar",
+   "scale": "roz",
+   "asli_naap": "lagbhag 12 m",
+   "id": "roz.bus"
+  },
+  {
+   "naam": "Hawai jahaaz",
+   "asli_shakal": "aasmaan mein udta passenger jahaaz",
+   "rang": "safed, neeli patti",
+   "hilte_hisse": "aage udta hai",
+   "duniya": "Khidki ke bahar",
+   "scale": "roz",
+   "asli_naap": "lagbhag 40 m",
+   "id": "roz.hawai-jahaaz"
+  },
+  {
+   "naam": "Yaatri",
+   "asli_shakal": "bus stop par bag liye khade log",
+   "rang": "rang-birange kapde",
+   "hilte_hisse": "bus mein chadhte, utarte",
+   "duniya": "Khidki ke bahar",
+   "scale": "roz",
+   "asli_naap": "insaan jitne",
+   "id": "roz.yaatri"
+  },
+  {
+   "naam": "Lungs",
+   "asli_shakal": "seene mein do phephde, saans ki nali se jude",
+   "rang": "halka gulabi",
+   "hilte_hisse": "phoolte aur sikudte",
+   "duniya": "Sote bacche ka sharir",
+   "scale": "sharir",
+   "asli_naap": "har ek lagbhag 25 cm (bade insaan mein)",
+   "id": "sharir.lungs"
+  },
+  {
+   "naam": "Hawa",
+   "asli_shakal": "saans ki hawa ki halki dhaara",
+   "rang": "halka safed-neela",
+   "hilte_hisse": "naak se andar jaati, bahar aati",
+   "duniya": "Sote bacche ka sharir",
+   "scale": "sharir",
+   "asli_naap": "nahi (hawa)",
+   "id": "sharir.hawa"
+  },
+  {
+   "naam": "Heart",
+   "asli_shakal": "seene mein muthi jaisa dil",
+   "rang": "gehra laal",
+   "hilte_hisse": "dhadakta hai",
+   "duniya": "Sote bacche ka sharir",
+   "scale": "sharir",
+   "asli_naap": "muthi jitna, lagbhag 12 cm",
+   "id": "sharir.heart"
+  },
+  {
+   "naam": "Arteries",
+   "asli_shakal": "heart se nikal kar sharir mein jaati khoon ki naliyan",
+   "rang": "laal",
+   "hilte_hisse": "andar khoon behta",
+   "duniya": "Sote bacche ka sharir",
+   "scale": "sharir",
+   "asli_naap": "sabse moti lagbhag 2.5 cm",
+   "id": "sharir.arteries"
+  },
+  {
+   "naam": "Veins",
+   "asli_shakal": "sharir se heart tak lautti khoon ki naliyan",
+   "rang": "neeli",
+   "hilte_hisse": "andar khoon behta",
+   "duniya": "Sote bacche ka sharir",
+   "scale": "sharir",
+   "asli_naap": "sabse moti lagbhag 2-3 cm",
+   "id": "sharir.veins"
+  },
+  {
+   "naam": "Khoon",
+   "asli_shakal": "naliyon mein behte laal kan",
+   "rang": "laal",
+   "hilte_hisse": "lagaatar behta hai",
+   "duniya": "Sote bacche ka sharir",
+   "scale": "sharir",
+   "asli_naap": "laal kan lagbhag 7 µm",
+   "id": "sharir.khoon"
+  },
+  {
+   "naam": "Earth",
+   "asli_shakal": "gol Earth: samundar, zameen, baadal; Bharat dikhe",
+   "rang": "neela-hara",
+   "hilte_hisse": "apni axis par ghoomti (saamne se); Sun ke chaaron taraf raaste par chalti",
+   "duniya": "Saur mandal",
+   "scale": "dharti",
+   "asli_naap": "vyas lagbhag 12,700 km",
+   "id": "abstract.earth"
+  },
+  {
+   "naam": "Sun",
+   "asli_shakal": "chamakta aag ka gola",
+   "rang": "sunehra-narangi",
+   "hilte_hisse": "chamakta; Milky Way mein aage chalta",
+   "duniya": "Saur mandal",
+   "scale": "antariksh",
+   "asli_naap": "vyas lagbhag 14 lakh km",
+   "id": "abstract.sun"
+  }
+ ],
+ "lines": [
+  {
+   "n": 1,
+   "kaam": [
+    "yaad"
+   ],
+   "shape": "ek baat",
+   "duniya": "Pichhle chapter ki jhalak",
+   "cheezein": [
+    "Naap ka card",
+    "Metre ki patti",
+    "Ghadi"
+   ],
+   "kriya": "naapna",
+   "shabd": "naapna",
+   "raasta": "",
+   "badlaav": "",
+   "dekhna": "metre ki patti se ek lambai naapi jaaye aur card bane \"5 m\": pehle number 5, phir unit m; ghadi se card \"10 s\""
+  },
+  {
+   "n": 2,
+   "kaam": [
+    "daava",
+    "yaad"
+   ],
+   "shape": "tulna",
+   "duniya": "Pichhle chapter ki jhalak",
+   "cheezein": [
+    "Metre ki patti",
+    "Ghadi"
+   ],
+   "kriya": "chamakna",
+   "shabd": "SI unit",
+   "raasta": "",
+   "badlaav": "",
+   "dekhna": "baayein metre ki patti par \"lambai: metre (m)\", daayein ghadi par \"samay: second (s)\"; dono saath chamkein"
+  },
+  {
+   "n": 3,
+   "kaam": [
+    "samjhaana"
+   ],
+   "shape": "ek baat",
+   "duniya": "Pichhle chapter ki jhalak",
+   "cheezein": [
+    "Metre ki patti",
+    "Ghadi"
+   ],
+   "kriya": "aana-jaana",
+   "shabd": "do naap",
+   "raasta": "beech → upar ka kona",
+   "badlaav": "",
+   "dekhna": "metre ki patti aur ghadi chhote hokar upar ke kone mein jaa baithein, aage saath rahein"
+  },
+  {
+   "n": 4,
+   "kaam": [
+    "ishaara"
+   ],
+   "shape": "kram",
+   "duniya": "Pichhle chapter ki jhalak",
+   "cheezein": [
+    "Metre ki patti",
+    "Ghadi",
+    "Bindu"
+   ],
+   "kriya": "aana-jaana",
+   "shabd": "chaal ki kahani",
+   "raasta": "baayein (metre ki patti) → daayein (ghadi)",
+   "badlaav": "",
+   "dekhna": "patti par ek bindu aage badhe aur ghadi saath tik kare; har tik par bindu ki jagah ka chhota nishaan peeche chhoote: jagah aur samay se chaal ki kahani"
+  },
+  {
+   "n": 5,
+   "kaam": [
+    "kahani"
+   ],
+   "shape": "ek baat",
+   "duniya": "Patri ka safar",
+   "cheezein": [
+    "Train",
+    "Patri"
+   ],
+   "kriya": "aana-jaana",
+   "shabd": "safar",
+   "raasta": "station → khula maidaan",
+   "badlaav": "",
+   "dekhna": "laal train station se nikal kar patri par khule maidaan ki or chal pade"
+  },
+  {
+   "n": 6,
+   "kaam": [
+    "kahani"
+   ],
+   "shape": "ek baat",
+   "duniya": "Manch: Aap train mein chupchaap, uncle saamne, bahar khet mein kisaan",
+   "cheezein": [
+    "Baccha (aap)",
+    "Seat",
+    "Khidki"
+   ],
+   "kriya": "dikhna",
+   "shabd": "chupchaap baithe",
+   "raasta": "",
+   "badlaav": "",
+   "dekhna": "dibbe par board \"Delhi → Mumbai\"; khidki ke paas seat par baccha bilkul sthir baitha, khidki ke bahar khet peeche bhaagte",
+   "dekha_se": "Train ke andar"
+  },
+  {
+   "n": 7,
+   "kaam": [
+    "kahani"
+   ],
+   "shape": "ek baat",
+   "duniya": "Manch: Aap train mein chupchaap, uncle saamne, bahar khet mein kisaan",
+   "cheezein": [
+    "Uncle",
+    "Baccha (aap)",
+    "Ghadi"
+   ],
+   "kriya": "dikhna",
+   "shabd": "muskura kar kehte",
+   "raasta": "",
+   "badlaav": "",
+   "dekhna": "saamne ki seat par uncle muskurayein; bubble \"Beta, tum toh ghante bhar se hile tak nahi!\", aawaaz teacher ki line ke baad; baccha apni jagah par hi",
+   "dekha_se": "Train ke andar"
+  },
+  {
+   "n": 8,
+   "kaam": [
+    "kahani"
+   ],
+   "shape": "ek baat",
+   "duniya": "Manch: Aap train mein chupchaap, uncle saamne, bahar khet mein kisaan",
+   "cheezein": [
+    "Kisaan",
+    "Khet",
+    "Patri"
+   ],
+   "kriya": "dikhna",
+   "shabd": "kisaan khada",
+   "raasta": "",
+   "badlaav": "",
+   "dekhna": "hare khet mein kisaan sthir khada; uske peeche patri",
+   "dekha_se": "Kisaan ka khet"
+  },
+  {
+   "n": 9,
+   "kaam": [
+    "kahani"
+   ],
+   "shape": "ek baat",
+   "duniya": "Manch: Aap train mein chupchaap, uncle saamne, bahar khet mein kisaan",
+   "cheezein": [
+    "Kisaan",
+    "Train",
+    "Baccha (aap)"
+   ],
+   "kriya": "aana-jaana",
+   "shabd": "Guzarti train",
+   "raasta": "patri (baayein) → patri (daayein)",
+   "badlaav": "",
+   "dekhna": "train kisaan ke saamne se tez guzre, ek khidki mein baccha dikhe; kisaan ka bubble \"Woh baccha toh 100 km per ghanta se bhaag raha hai!\", aawaaz line ke baad",
+   "dekha_se": "Kisaan ka khet"
+  },
+  {
+   "n": 10,
+   "kaam": [
+    "sawaal"
+   ],
+   "shape": "tulna",
+   "duniya": "Manch: Aap train mein chupchaap, uncle saamne, bahar khet mein kisaan",
+   "cheezein": [
+    "Baccha (aap)",
+    "Uncle",
+    "Kisaan",
+    "Train"
+   ],
+   "kriya": "aana-jaana",
+   "shabd": "chal rahe ho",
+   "raasta": "daayein taraf: patri (baayein) → patri (daayein)",
+   "badlaav": "",
+   "dekhna": "split: baayein dibbe ke andar baccha uncle ke saamne bilkul sthir; daayein kisaan ki nazar se wahi baccha khidki mein train ke saath bhaagta; dono ke beech \"?\"",
+   "naya": "do duniyaon (Train ke andar, Kisaan ka khet) ka ek frame mein split screen: ek hi baccha andar se ruka, bahar se bhaagta",
+   "dekha_se": "Train ke andar"
+  },
+  {
+   "n": 11,
+   "kaam": [
+    "sawaal"
+   ],
+   "shape": "ek baat",
+   "duniya": "Manch: Aap train mein chupchaap, uncle saamne, bahar khet mein kisaan",
+   "cheezein": [
+    "Baccha (aap)"
+   ],
+   "kriya": "bas dikhana",
+   "shabd": "aaj ka sawaal",
+   "raasta": "",
+   "badlaav": "",
+   "dekhna": "card \"Aaj ka sawaal: ruke ho ya chal rahe ho?\" seat par baithe bacche ke upar",
+   "dekha_se": "Train ke andar"
+  },
+  {
+   "n": 12,
+   "kaam": [
+    "ishaara"
+   ],
+   "shape": "tulna",
+   "duniya": "Manch: Aap train mein chupchaap, uncle saamne, bahar khet mein kisaan",
+   "cheezein": [
+    "Uncle",
+    "Kisaan",
+    "Baccha (aap)"
+   ],
+   "kriya": "dikhna",
+   "shabd": "sach kaun",
+   "raasta": "",
+   "badlaav": "",
+   "dekhna": "uncle ka bubble \"hile tak nahi\", khidki ke bahar kisaan ka \"100 km/h\"; beech \"?\"; teer khaali jagah ki or: \"motion ki pehli baat\"",
+   "dekha_se": "Train ke andar"
+  },
+  {
+   "n": 13,
+   "kaam": [
+    "samjhaana"
+   ],
+   "shape": "ek baat",
+   "duniya": "Khidki ke bahar",
+   "cheezein": [
+    "Khidki"
+   ],
+   "kriya": "dikhna",
+   "shabd": "khidki se bahar",
+   "raasta": "",
+   "badlaav": "",
+   "dekhna": "camera bacche ke kandhe ke upar se khidki tak jaaye aur bahar ka gaon khule"
+  },
+  {
+   "n": 14,
+   "kaam": [
+    "misaal"
+   ],
+   "shape": "kram",
+   "duniya": "Manch: Khidki ke bahar: sadak par bus aur cycle wala",
+   "cheezein": [
+    "Chalta aadmi",
+    "Daudte bacche",
+    "Cycle wala ladka"
+   ],
+   "kriya": "aana-jaana",
+   "shabd": "chal raha",
+   "raasta": "pagdandi par baayein → daayein",
+   "badlaav": "",
+   "dekhna": "pagdandi par pehle aadmi chale, phir bacche daudein, phir ladka cycle chalaye, har ek apne shabd par; cycle ke pahiye ghoomein",
+   "dekha_se": "Khidki ke bahar"
+  },
+  {
+   "n": 15,
+   "kaam": [
+    "misaal",
+    "matlab"
+   ],
+   "shape": "kram",
+   "duniya": "Manch: Khidki ke bahar: sadak par bus aur cycle wala",
+   "cheezein": [
+    "Ped ke patte",
+    "Baandh ka paani"
+   ],
+   "kriya": "aana-jaana",
+   "shabd": "gir rahe",
+   "raasta": "ped → zameen; baandh ke upar → baandh ke neeche",
+   "badlaav": "",
+   "dekhna": "ped se patte hil-hil kar zameen par girein; door baandh se paani neeche behe, shabd \"dam\" baandh par ude",
+   "dekha_se": "Khidki ke bahar"
+  },
+  {
+   "n": 16,
+   "kaam": [
+    "misaal"
+   ],
+   "shape": "kram",
+   "duniya": "Manch: Khidki ke bahar: sadak par bus aur cycle wala",
+   "cheezein": [
+    "Car",
+    "Bus",
+    "Hawai jahaaz"
+   ],
+   "kriya": "aana-jaana",
+   "shabd": "daud rahi",
+   "raasta": "sadak par baayein → daayein; aasmaan mein baayein → daayein",
+   "badlaav": "",
+   "dekhna": "sadak par car aur bus chalein, pahiye ghoomein; upar aasmaan mein jahaaz aage ude",
+   "dekha_se": "Khidki ke bahar"
+  },
+  {
+   "n": 17,
+   "kaam": [
+    "naya shabd",
+    "matlab"
+   ],
+   "shape": "ek baat",
+   "duniya": "Manch: Khidki ke bahar: sadak par bus aur cycle wala",
+   "cheezein": [
+    "Car",
+    "Bus"
+   ],
+   "kriya": "dikhna",
+   "shabd": "automobiles",
+   "raasta": "",
+   "badlaav": "",
+   "dekhna": "bade shabd \"AUTOMOBILE\" do tukdon mein tootein: \"AUTO\" (khud) car ke engine ki jagah par, \"MOBILE\" (chalne wala) bus ke ghoomte pahiyon par ude; phir jud jaayein",
+   "dekha_se": "Khidki ke bahar"
+  },
+  {
+   "n": 18,
+   "kaam": [
+    "misaal"
+   ],
+   "shape": "kram",
+   "duniya": "Manch: Khidki ke bahar: sadak par bus aur cycle wala",
+   "cheezein": [
+    "Bus",
+    "Yaatri",
+    "Hawai jahaaz"
+   ],
+   "kriya": "le jaana",
+   "shabd": "le jaate",
+   "raasta": "bus stop → sadak → door ka gaon; aasmaan mein baayein → daayein",
+   "badlaav": "",
+   "dekhna": "bus stop par yaatri bus mein chadhein, bus unhe sadak par door gaon tak le jaaye aur woh utrein; upar jahaaz bhi logon ko le kar aage ude",
+   "dekha_se": "Khidki ke bahar"
+  },
+  {
+   "n": 19,
+   "kaam": [
+    "kahani"
+   ],
+   "shape": "ek baat",
+   "duniya": "Train ke andar",
+   "cheezein": [
+    "Baccha (aap)",
+    "Seat"
+   ],
+   "kriya": "khulna-band",
+   "shabd": "so gaye",
+   "raasta": "",
+   "badlaav": "baccha jaagta se soya: aankhein band, sir seat par tik gaya",
+   "dekhna": "seat par bacche ki aankhein dheere band hon, sir seat se tik jaaye; khidki ke bahar drishya bhaagta rahe"
+  },
+  {
+   "n": 20,
+   "kaam": [
+    "sawaal"
+   ],
+   "shape": "ek baat",
+   "duniya": "Sote bacche ka sharir",
+   "cheezein": [
+    "Baccha (aap)",
+    "Lungs",
+    "Heart"
+   ],
+   "kriya": "dhoondhna",
+   "shabd": "andar",
+   "raasta": "",
+   "badlaav": "",
+   "dekhna": "soye bacche ke seene par magnifier ghoome, andar jhaank kar chalti cheez dhoondhe; tasveer ek pal thami si; sawaal chaal se"
+  },
+  {
+   "n": 21,
+   "kaam": [
+    "jawab"
+   ],
+   "shape": "kram",
+   "duniya": "Sote bacche ka sharir",
+   "cheezein": [
+    "Lungs",
+    "Hawa"
+   ],
+   "kriya": "bharna-khaali",
+   "shabd": "hawa andar jaati",
+   "raasta": "naak → saans ki nali → lungs → saans ki nali → naak",
+   "badlaav": "hawa andar: lungs phoole; hawa bahar: lungs sikude; baar-baar",
+   "dekhna": "cutaway mein hawa naak se lungs tak jaaye aur lungs phoolein; phir hawa bahar aaye aur lungs sikudein; yeh chalta rahe"
+  },
+  {
+   "n": 22,
+   "kaam": [
+    "samjhaana",
+    "matlab"
+   ],
+   "shape": "chakkar",
+   "duniya": "Sote bacche ka sharir",
+   "cheezein": [
+    "Khoon",
+    "Arteries",
+    "Veins",
+    "Heart"
+   ],
+   "kriya": "aana-jaana",
+   "shabd": "behta rehta",
+   "raasta": "heart → arteries → sharir ke ang (haath-pair) → veins → heart",
+   "badlaav": "",
+   "dekhna": "laal arteries aur neeli veins chamkein, unme khoon ke kan lagaatar behte rahein; shabd \"khoon ki naliyan\" naliyon par ude"
+  },
+  {
+   "n": 23,
+   "kaam": [
+    "samjhaana"
+   ],
+   "shape": "chakkar",
+   "duniya": "Sote bacche ka sharir",
+   "cheezein": [
+    "Heart",
+    "Arteries",
+    "Veins",
+    "Khoon"
+   ],
+   "kriya": "le jaana",
+   "shabd": "le jaati",
+   "raasta": "heart → arteries → sharir ke ang (haath-pair) → veins → heart",
+   "badlaav": "",
+   "dekhna": "heart dhadke; laal arteries mein khoon heart se haath-pair tak jaaye, neeli veins mein wapas heart tak aaye; teer heart se nikal kar heart par laute"
+  },
+  {
+   "n": 24,
+   "kaam": [
+    "daava",
+    "matlab"
+   ],
+   "shape": "tulna",
+   "duniya": "Sote bacche ka sharir",
+   "cheezein": [
+    "Baccha (aap)",
+    "Lungs",
+    "Khoon"
+   ],
+   "kriya": "aana-jaana",
+   "shabd": "andar se chal raha",
+   "raasta": "heart → arteries → veins → heart; naak → lungs → naak",
+   "badlaav": "",
+   "dekhna": "baayein soya baccha bahar se bilkul sthir; daayein usi ka cutaway, saans aur khoon chalte; \"motion = sirf chalna-daudna\" par ✕"
+  },
+  {
+   "n": 25,
+   "kaam": [
+    "daava"
+   ],
+   "shape": "ek baat",
+   "duniya": "Train ke andar",
+   "cheezein": [
+    "Baccha (aap)",
+    "Chalta aadmi",
+    "Car",
+    "Hawai jahaaz"
+   ],
+   "kriya": "aana-jaana",
+   "shabd": "chaaron taraf",
+   "raasta": "khidki ke bahar baayein → khidki ke bahar daayein",
+   "badlaav": "",
+   "dekhna": "khidki ke bahar saari chalti cheezein ek saath chalein (aadmi, bacche, cycle, patte, paani, gaadiyan, jahaaz); phir soye bacche ke andar saans aur khoon chamkein",
+   "naya": "ek frame mein bahar ka chalta gaon aur bacche ke sharir ka cutaway saath (bahar aur andar ek saath) ka saancha"
+  },
+  {
+   "n": 26,
+   "kaam": [
+    "ishaara"
+   ],
+   "shape": "ek baat",
+   "duniya": "Saur mandal",
+   "cheezein": [
+    "Earth",
+    "Sun"
+   ],
+   "kriya": "aana-jaana",
+   "shabd": "brahmaand",
+   "raasta": "Earth → Earth ka raasta par aage",
+   "badlaav": "",
+   "dekhna": "camera train se upar uthe, Earth tak aur phir antariksh mein bahar; Earth Sun ke chaaron taraf chalti dikhe; aage ka sawaal khula"
+  }
+ ]
+}

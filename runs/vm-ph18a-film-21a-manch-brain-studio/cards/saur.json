@@ -1,0 +1,709 @@
+{
+ "schema": "bie.picture-card/1",
+ "id": "3c60bf2cf34fb9bbc4a7fa1f272b248a85d9a2af",
+ "picture": "saur",
+ "world": "Saur mandal",
+ "size": [
+  1672,
+  941
+ ],
+ "prompt": "16:9 photoreal space illustration, natural colours, the deep black of space with a few faint far stars, gentle light, no lens flare, no light rays, everything sharp. Seen from high above the plane of the Earth's path, looking down at about 60 degrees, so the path is a wide, slightly flattened ellipse. The Sun, a bright golden-orange ball of hot glowing gas with a softly mottled surface, whole, at the middle at x 46 y 44, about 18 % of the picture's height across. Around it the Earth's path, a very faint thin pale-blue dotted ellipse from x 8 to x 84 and from y 20 to y 68, centred on the Sun. On the near right part of the path the Earth, a blue-green globe with white clouds, oceans and land, a perfect circle about 13 % of the picture's height across, its centre at x 70 y 62, drawn with its north pole facing the camera straight on (the white Arctic at the middle of its disc) and the Indian subcontinent visible near the lower edge of its disc at x 70 y 66; the whole globe evenly and softly lit, with no dark night half. The path ahead of the Earth, at x 82 y 52, is clear and empty. No other planets, no moon, nothing in front of the Sun or the Earth; the bottom 15 % of the picture plain dark space. No text, no letters, no numbers, no labels, no arrows, no logos anywhere.",
+ "naksha": {
+  "people": [],
+  "clear": {
+   "big": [
+    {
+     "at": [
+      17.2,
+      75.0
+     ],
+     "box": [
+      0.0,
+      69.4,
+      34.4,
+      80.6
+     ],
+     "busy": 0.0
+    },
+    {
+     "at": [
+      45.3,
+      5.6
+     ],
+     "box": [
+      28.1,
+      0.0,
+      62.5,
+      11.1
+     ],
+     "busy": 0.0
+    },
+    {
+     "at": [
+      79.7,
+      8.3
+     ],
+     "box": [
+      62.5,
+      2.8,
+      96.9,
+      13.9
+     ],
+     "busy": 0.009
+    },
+    {
+     "at": [
+      17.2,
+      36.1
+     ],
+     "box": [
+      0.0,
+      30.6,
+      34.4,
+      41.7
+     ],
+     "busy": 0.086
+    }
+   ],
+   "label": [
+    {
+     "at": [
+      92.2,
+      56.9
+     ],
+     "box": [
+      84.4,
+      52.8,
+      100.0,
+      61.1
+     ],
+     "busy": -0.0
+    },
+    {
+     "at": [
+      85.9,
+      65.3
+     ],
+     "box": [
+      78.1,
+      61.1,
+      93.8,
+      69.4
+     ],
+     "busy": -0.0
+    },
+    {
+     "at": [
+      67.2,
+      31.9
+     ],
+     "box": [
+      59.4,
+      27.8,
+      75.0,
+      36.1
+     ],
+     "busy": -0.0
+    },
+    {
+     "at": [
+      92.2,
+      23.6
+     ],
+     "box": [
+      84.4,
+      19.4,
+      100.0,
+      27.8
+     ],
+     "busy": -0.0
+    }
+   ],
+   "mark": [
+    {
+     "at": [
+      86.7,
+      59.7
+     ],
+     "box": [
+      82.8,
+      55.6,
+      90.6,
+      63.9
+     ],
+     "busy": -0.0
+    },
+    {
+     "at": [
+      93.0,
+      40.3
+     ],
+     "box": [
+      89.1,
+      36.1,
+      96.9,
+      44.4
+     ],
+     "busy": -0.0
+    },
+    {
+     "at": [
+      96.1,
+      56.9
+     ],
+     "box": [
+      92.2,
+      52.8,
+      100.0,
+      61.1
+     ],
+     "busy": -0.0
+    },
+    {
+     "at": [
+      71.1,
+      31.9
+     ],
+     "box": [
+      67.2,
+      27.8,
+      75.0,
+      36.1
+     ],
+     "busy": -0.0
+    }
+   ]
+  },
+  "at": {
+   "Sun": [
+    47.0,
+    40.4
+   ],
+   "Earth": [
+    67.8,
+    60.5
+   ],
+   "Earth ka raasta par aage": [
+    80.0,
+    55.0
+   ],
+   "Train ke andar": [
+    68.2,
+    68.0
+   ]
+  },
+  "flow": {
+   "what": "Earth",
+   "points": [
+    [
+     67.9,
+     62.4
+    ],
+    [
+     81.3,
+     53.7
+    ],
+    [
+     86.6,
+     41.2
+    ],
+    [
+     81.3,
+     28.7
+    ],
+    [
+     66.8,
+     19.5
+    ],
+    [
+     47.0,
+     16.2
+    ],
+    [
+     27.2,
+     19.5
+    ],
+    [
+     12.7,
+     28.7
+    ],
+    [
+     7.5,
+     41.2
+    ],
+    [
+     12.7,
+     53.7
+    ],
+    [
+     27.2,
+     62.9
+    ],
+    [
+     47.0,
+     66.2
+    ],
+    [
+     66.8,
+     62.9
+    ]
+   ]
+  },
+  "parts": [
+   {
+    "id": "earth",
+    "name": "Earth",
+    "seen": "front",
+    "disc": true,
+    "looks": "neela-hara gol Earth, north pole camera ki taraf, Bharat neeche ke kinare par",
+    "box": [
+     62.1,
+     50.2,
+     73.5,
+     70.9
+    ],
+    "inside": [
+     [
+      67.8,
+      60.5
+     ],
+     [
+      65.0,
+      56.0
+     ],
+     [
+      70.5,
+      65.0
+     ],
+     [
+      68.0,
+      57.9
+     ]
+    ],
+    "outside": [
+     [
+      60.0,
+      60.5
+     ],
+     [
+      76.0,
+      60.5
+     ],
+     [
+      67.8,
+      47.5
+     ],
+     [
+      67.8,
+      73.5
+     ]
+    ]
+   },
+   {
+    "id": "sun",
+    "name": "Sun",
+    "seen": "front",
+    "disc": true,
+    "looks": "chamakta sunehra-narangi aag ka gola",
+    "box": [
+     38.7,
+     25.5,
+     55.3,
+     55.3
+    ],
+    "inside": [
+     [
+      47.0,
+      40.4
+     ],
+     [
+      43.0,
+      35.0
+     ],
+     [
+      51.0,
+      46.0
+     ]
+    ],
+    "outside": [
+     [
+      35.5,
+      40.4
+     ],
+     [
+      58.5,
+      40.4
+     ],
+     [
+      47.0,
+      22.0
+     ],
+     [
+      47.0,
+      58.5
+     ]
+    ]
+   }
+  ],
+  "type": "cutaway",
+  "areas": {
+   "Sun": {
+    "poly": [
+     [
+      48.6,
+      55.0
+     ],
+     [
+      47.3,
+      55.3
+     ],
+     [
+      45.9,
+      55.0
+     ],
+     [
+      44.7,
+      54.7
+     ],
+     [
+      43.4,
+      53.9
+     ],
+     [
+      42.3,
+      52.8
+     ],
+     [
+      41.4,
+      51.1
+     ],
+     [
+      40.5,
+      49.4
+     ],
+     [
+      39.7,
+      47.5
+     ],
+     [
+      39.2,
+      45.6
+     ],
+     [
+      38.9,
+      43.3
+     ],
+     [
+      38.8,
+      41.1
+     ],
+     [
+      38.8,
+      38.6
+     ],
+     [
+      39.1,
+      36.4
+     ],
+     [
+      39.5,
+      34.2
+     ],
+     [
+      40.2,
+      32.2
+     ],
+     [
+      40.9,
+      30.3
+     ],
+     [
+      41.9,
+      28.9
+     ],
+     [
+      43.0,
+      27.5
+     ],
+     [
+      44.2,
+      26.7
+     ],
+     [
+      45.5,
+      25.8
+     ],
+     [
+      46.7,
+      25.6
+     ],
+     [
+      48.0,
+      25.8
+     ],
+     [
+      49.2,
+      26.1
+     ],
+     [
+      50.5,
+      26.9
+     ],
+     [
+      51.7,
+      28.1
+     ],
+     [
+      52.7,
+      29.7
+     ],
+     [
+      53.6,
+      31.4
+     ],
+     [
+      54.2,
+      33.3
+     ],
+     [
+      54.8,
+      35.3
+     ],
+     [
+      55.2,
+      37.5
+     ],
+     [
+      55.3,
+      40.0
+     ],
+     [
+      55.3,
+      42.2
+     ],
+     [
+      55.0,
+      44.4
+     ],
+     [
+      54.5,
+      46.7
+     ],
+     [
+      53.9,
+      48.6
+     ],
+     [
+      53.1,
+      50.6
+     ],
+     [
+      52.2,
+      51.9
+     ],
+     [
+      51.1,
+      53.3
+     ],
+     [
+      49.8,
+      54.2
+     ]
+    ],
+    "box": [
+     38.8,
+     25.6,
+     55.3,
+     55.3
+    ],
+    "share": 3.9,
+    "by": "sam"
+   },
+   "Earth": {
+    "poly": [
+     [
+      68.8,
+      60.8
+     ],
+     [
+      68.4,
+      60.8
+     ],
+     [
+      68.3,
+      61.1
+     ],
+     [
+      68.0,
+      61.1
+     ],
+     [
+      67.7,
+      61.1
+     ],
+     [
+      67.5,
+      61.1
+     ],
+     [
+      67.2,
+      60.8
+     ],
+     [
+      67.0,
+      60.6
+     ],
+     [
+      66.7,
+      60.3
+     ],
+     [
+      66.6,
+      60.0
+     ],
+     [
+      66.4,
+      59.7
+     ],
+     [
+      66.4,
+      59.2
+     ],
+     [
+      66.4,
+      58.9
+     ],
+     [
+      66.2,
+      58.3
+     ],
+     [
+      66.4,
+      58.1
+     ],
+     [
+      66.4,
+      57.5
+     ],
+     [
+      66.6,
+      56.9
+     ],
+     [
+      66.7,
+      56.7
+     ],
+     [
+      66.9,
+      56.4
+     ],
+     [
+      67.0,
+      56.1
+     ],
+     [
+      67.3,
+      55.8
+     ],
+     [
+      67.5,
+      55.6
+     ],
+     [
+      67.8,
+      55.6
+     ],
+     [
+      68.1,
+      55.3
+     ],
+     [
+      68.4,
+      55.6
+     ],
+     [
+      68.6,
+      55.6
+     ],
+     [
+      68.9,
+      55.6
+     ],
+     [
+      69.1,
+      55.8
+     ],
+     [
+      69.2,
+      56.1
+     ],
+     [
+      69.5,
+      56.4
+     ],
+     [
+      69.5,
+      56.9
+     ],
+     [
+      69.7,
+      57.2
+     ],
+     [
+      69.7,
+      57.8
+     ],
+     [
+      69.7,
+      58.1
+     ],
+     [
+      69.7,
+      58.6
+     ],
+     [
+      69.7,
+      58.9
+     ],
+     [
+      69.5,
+      59.4
+     ],
+     [
+      69.4,
+      59.7
+     ],
+     [
+      69.2,
+      60.3
+     ],
+     [
+      68.9,
+      60.6
+     ]
+    ],
+    "box": [
+     66.2,
+     55.3,
+     69.7,
+     61.1
+    ],
+    "share": 0.2,
+    "by": "sam"
+   }
+  },
+  "areas_v": 5
+ },
+ "source": {
+  "faces": "aankh",
+  "clear": "aankh",
+  "at": "ai-place",
+  "flow": "ai-place",
+  "parts": "ai-place",
+  "type": "ai-place",
+  "areas": "aankh"
+ },
+ "used_in": [],
+ "verdicts": [],
+ "file": "pictures/saur.jpg"
+}

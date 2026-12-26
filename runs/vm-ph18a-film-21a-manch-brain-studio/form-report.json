@@ -1,0 +1,70 @@
+{
+ "gaps": [
+  "line 1: naapna, but the map gives no two levels to measure between",
+  "line 1: card '1 m' is not said in the line (dikhaya = bola)",
+  "line 1: card '10 s' is not said in the line (dikhaya = bola)",
+  "line 3: card '1 m' is not said in the line (dikhaya = bola)"
+ ],
+ "shots": 9,
+ "lines": 26,
+ "jagah": [
+  "L2: the name 'lambai: metre (m)' keeps off the picture's parts ([26.5, 62.0] -> [26.5, 65.0])"
+ ],
+ "manch": [
+  "S3",
+  "S5"
+ ],
+ "raftaar": {
+  "drishya_second": 17.7,
+  "sabse_lamba": 43.9
+ },
+ "missing_voices": 0,
+ "checks": {
+  "problems": [
+   "S1: part 'bindu' (Bindu) is not drawn by the image_prompt; describe it there as its own clearly separate shape",
+   "S1 sentence 4: part 'Ghadi' pushs here but the line does not name it (dikhaya = bola)",
+   "S8: part 'chalta_aadmi' (Chalta aadmi) is named as a job or a group ('chalta'); a part is ONE real thing in the picture (one protein, a ring, a stalk, a wheel, one molecule), named by what it is",
+   "S8: part 'chalta_aadmi' (Chalta aadmi) is not drawn by the image_prompt; describe it there as its own clearly separate shape",
+   "S8: part 'car' (Car) is not drawn by the image_prompt; describe it there as its own clearly separate shape",
+   "S9: part 'sun' (Sun) is not drawn by the image_prompt; describe it there as its own clearly separate shape",
+   "S9 sentence 1: part 'Earth' pushs here but the line does not name it (dikhaya = bola)",
+   "S3 sentence 2: a voice is who (man, man2, woman, woman2, electron, proton, wall) saying a few words (1 to 6)",
+   "S3 sentence 4: a voice is who (man, man2, woman, woman2, electron, proton, wall) saying a few words (1 to 6)",
+   "S6 sentence 1: the chhaya asks this line to show a thing that opens (kriya khulna-band), but nothing on the screen moves or changes; show it (a move, a part's act, an effect, a step)"
+  ],
+  "dream_problems": [
+   "S3 sentence 2: a voice is who (man, man2, woman, woman2, electron, proton, wall) saying a few words (1 to 6)",
+   "S3 sentence 4: a voice is who (man, man2, woman, woman2, electron, proton, wall) saying a few words (1 to 6)"
+  ],
+  "pictures": [
+   "shot S3: no picture in pictures.json",
+   "shot S5: no picture in pictures.json"
+  ]
+ },
+ "fixes": [
+  "line 1 dekhna: 'metre ki patti se ek lambai naapi jaaye aur card bane \"5 m\": pehle number 5, phir unit m; ghadi se card \"10 s\"' -> 'metre ki patti se ek lambai naapi jaaye aur card bane \"1 m\": pehle number 1, phir unit m; ghadi se card \"10 s\"'",
+  "line 3 cheezein: ['Metre ki patti', 'Ghadi'] -> ['Naap ka card']",
+  "line 3 dekhna: 'metre ki patti aur ghadi chhote hokar upar ke kone mein jaa baithein, aage saath rahein' -> 'beech ke dono naap ke card (\"1 m\", \"10 s\") chhote hokar upar ke kone mein jaa baithein, aage saath rahein; metre ki patti aur ghadi apni jagah par rahein'",
+  "line 4 raasta: 'baayein (metre ki patti) → daayein (ghadi)' -> 'patti ka shuru → patti ka aakhri sira'",
+  "line 24 dekhna: 'baayein soya baccha bahar se bilkul sthir; daayein usi ka cutaway, saans aur khoon chalte; \"motion = sirf chalna-daudna\" par ✕' -> 'soya baccha bahar se bilkul sthir dikhe (chehra, band aankhein, haath-pair nahi hilte); usi ke sharir ke cutaway mein saans aur khoon chalte rahein; \"motion = sirf chalna-daudna\" par ✕'"
+ ],
+ "sawaal": {
+  "asked": 21,
+  "passed": 9,
+  "failed": [
+   "L1: '1 m' is on the screen — '1 m' not shown",
+   "L1: '10 s' is on the screen — '10 s' not shown",
+   "L3: '1 m' is on the screen — '1 m' not shown",
+   "L6: 'Delhi → Mumbai' is on the screen — 'Delhi → Mumbai' not shown",
+   "L11: 'Aaj ka sawaal: ruke ho ya chal rahe ho?' is on the screen — 'Aaj ka sawaal: ruke ho ya chal rahe ho?' not shown",
+   "L12: 'hile tak nahi' is on the screen — 'hile tak nahi' not shown",
+   "L12: '100 km/h' is on the screen — '100 km/h' not shown",
+   "L12: '; teer khaali jagah ki or:' is on the screen — '; teer khaali jagah ki or:' not shown",
+   "L15: 'dam' is on the screen — 'dam' not shown",
+   "L17: 'AUTOMOBILE' is on the screen — 'AUTOMOBILE' not shown",
+   "L17: 'AUTO' is on the screen — 'AUTO' not shown",
+   "L17: 'MOBILE' is on the screen — 'MOBILE' not shown"
+  ],
+  "unchecked": 45
+ }
+}

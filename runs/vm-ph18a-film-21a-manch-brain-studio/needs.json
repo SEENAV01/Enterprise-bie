@@ -1,0 +1,125 @@
+{
+ "Pichhle chapter ki jhalak": {
+  "names": [
+   "baayein (metre ki patti)",
+   "beech",
+   "Bindu",
+   "daayein (ghadi)",
+   "Ghadi",
+   "kam",
+   "kam wali taraf",
+   "lambai: metre (m)",
+   "Metre ki patti",
+   "Naap ka card",
+   "samay: second (s)",
+   "upar ka kona",
+   "zyada",
+   "zyada wali taraf"
+  ],
+  "people": false,
+  "parts": [
+   "Ghadi",
+   "Bindu"
+  ],
+  "levels": true,
+  "air": false,
+  "flow": "ghadi ki second ki sui tik-tik chalti rahe",
+  "dive_from": "",
+  "turn_after": ""
+ },
+ "Patri ka safar": {
+  "names": [
+   "khula maidaan",
+   "Patri",
+   "station",
+   "Train"
+  ],
+  "people": true,
+  "parts": [
+   "Train"
+  ],
+  "levels": false,
+  "air": false,
+  "flow": "jab train chale, kinare ke khambe aur ped peeche chhoot-te rahein",
+  "dive_from": "",
+  "turn_after": ""
+ },
+ "Khidki ke bahar": {
+  "names": [
+   "Khidki"
+  ],
+  "people": false,
+  "parts": [],
+  "levels": false,
+  "air": false,
+  "flow": "jo cheez ek baar aa gayi woh apni chaal mein chalti rahe: aadmi, bacche, cycle, girte patte, baandh ka paani, gaadiyan, jahaaz",
+  "dive_from": "",
+  "turn_after": ""
+ },
+ "Train ke andar": {
+  "names": [
+   "Baccha (aap)",
+   "Car",
+   "Chalta aadmi",
+   "Hawai jahaaz",
+   "khidki ke bahar baayein",
+   "khidki ke bahar daayein",
+   "Seat"
+  ],
+  "people": true,
+  "parts": [
+   "Baccha (aap)",
+   "Chalta aadmi",
+   "Car",
+   "Hawai jahaaz"
+  ],
+  "levels": false,
+  "air": false,
+  "flow": "khidki ke bahar khet, khambe aur ped peeche ki or bhaagte rahein: train chal rahi hai",
+  "dive_from": "",
+  "turn_after": ""
+ },
+ "Sote bacche ka sharir": {
+  "names": [
+   "arteries",
+   "Baccha (aap)",
+   "haath-pair",
+   "Hawa",
+   "Heart",
+   "Khoon",
+   "khoon heart",
+   "Lungs",
+   "naak",
+   "saans ki nali",
+   "sharir ke ang (haath-pair)",
+   "veins"
+  ],
+  "people": false,
+  "parts": [
+   "Hawa"
+  ],
+  "levels": false,
+  "air": false,
+  "flow": "hawa naak se lungs tak andar-bahar aur khoon heart → arteries → sharir ke ang → veins → heart lagaatar behta rahe",
+  "dive_from": "",
+  "turn_after": ""
+ },
+ "Saur mandal": {
+  "names": [
+   "Earth",
+   "Earth ka raasta par aage",
+   "Sun",
+   "Train ke andar"
+  ],
+  "people": false,
+  "parts": [
+   "Earth",
+   "Sun"
+  ],
+  "levels": false,
+  "air": false,
+  "flow": "Earth apni axis par ghoomti rahe aur apne raaste par Sun ke chaaron taraf chalti rahe",
+  "dive_from": "",
+  "turn_after": ""
+ }
+}

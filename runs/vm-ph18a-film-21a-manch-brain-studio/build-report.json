@@ -1,0 +1,60 @@
+{
+ "page": "/var/lib/bie/runs/ph18a-film-21a-manch/work/built/film.html",
+ "tall": "/var/lib/bie/runs/ph18a-film-21a-manch/work/built/tall.html",
+ "voice": "kokoro hf_alpha",
+ "problems": [
+  "S7 sentence 2: a move needs 2 to 6 points [x, y] in 0..100",
+  "S7 sentence 3: a move needs 2 to 6 points [x, y] in 0..100",
+  "S7 sentence 4: a move needs 2 to 6 points [x, y] in 0..100",
+  "S7 sentence 4: a move needs 2 to 6 points [x, y] in 0..100",
+  "S7 sentence 5: a move needs 2 to 6 points [x, y] in 0..100",
+  "S7 sentence 5: a move needs 2 to 6 points [x, y] in 0..100",
+  "S1: part 'bindu' (Bindu) is not drawn by the image_prompt; describe it there as its own clearly separate shape",
+  "S1 sentence 4: part 'Bindu' gos here but the line does not name it (dikhaya = bola)",
+  "S5: part 'chalta_aadmi' (Chalta aadmi) is named as a job or a group ('chalta'); a part is ONE real thing in the picture (one protein, a ring, a stalk, a wheel, one molecule), named by what it is",
+  "S5: part 'chalta_aadmi' (Chalta aadmi) is not drawn by the image_prompt; describe it there as its own clearly separate shape",
+  "S5c: part 'car' (Car) is not drawn by the image_prompt; describe it there as its own clearly separate shape",
+  "S7 sentence 2: stretch on 'lungs' needs toward [x, y] in 0..100 (where it closes, slides or goes)",
+  "S8: part 'chalta_aadmi' (Chalta aadmi) is named as a job or a group ('chalta'); a part is ONE real thing in the picture (one protein, a ring, a stalk, a wheel, one molecule), named by what it is",
+  "S8: part 'chalta_aadmi' (Chalta aadmi) is not drawn by the image_prompt; describe it there as its own clearly separate shape",
+  "S8: part 'car' (Car) is not drawn by the image_prompt; describe it there as its own clearly separate shape",
+  "S9 sentence 1: part 'Earth' gos here but the line does not name it (dikhaya = bola)",
+  "S9 sentence 1: part 'Earth' spins here but the line does not name it (dikhaya = bola)",
+  "S9 sentence 1: the line only names earth and does not say it acts; light it (glow) instead of go (rule E2)",
+  "S9 sentence 1: the line only names earth and does not say it acts; light it (glow) instead of spin (rule E2)",
+  "S5: place names what this picture shows in 1 to 4 words (\"Thylakoid\", \"ATP synthase\")",
+  "S5c: place names what this picture shows in 1 to 4 words (\"Thylakoid\", \"ATP synthase\")"
+ ],
+ "dream_problems": [],
+ "missing": [],
+ "no_english": [],
+ "parts": {
+  "wanted": 11,
+  "cut": 10,
+  "problems": []
+ },
+ "side_voices": 2,
+ "flip_books": 1,
+ "jumps": {
+  "andar-1|andar-2": {
+   "jump": 3.91,
+   "face": 5.4,
+   "how": "film"
+  },
+  "andar-2|andar-3": {
+   "jump": 5.47,
+   "face": 7.6,
+   "how": "film"
+  },
+  "andar-3|andar-4": {
+   "jump": 6.08,
+   "face": 37.5,
+   "how": "cut"
+  }
+ },
+ "cuts": [
+  "andar-3|andar-4"
+ ],
+ "minutes": 2.3,
+ "page_mb": 5.0
+}

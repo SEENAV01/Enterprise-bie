@@ -1,0 +1,68 @@
+{
+ "made": {
+  "naap": [
+   "naap.png"
+  ],
+  "station": [
+   "station.png"
+  ],
+  "khidki": [
+   "khidki.png"
+  ],
+  "andar": [
+   "andar-1.png",
+   "andar-2.png",
+   "andar-3.png",
+   "andar-4.png"
+  ],
+  "saur": [
+   "saur.png"
+  ],
+  "plate-rail2": [
+   "plate-rail2.png"
+  ],
+  "engine-red": [
+   "engine-red.png"
+  ],
+  "coach-red": [
+   "coach-red.png"
+  ],
+  "plate-sadak": [
+   "plate-sadak.png"
+  ],
+  "bus-yellow": [
+   "bus-yellow.png"
+  ],
+  "cycle-green": [
+   "cycle-green.png"
+  ],
+  "sharir": [
+   "sharir.png"
+  ]
+ },
+ "failed": [],
+ "pairs": {
+  "andar-1|andar-2": {
+   "jump": 3.91,
+   "face": 5.4
+  },
+  "andar-2|andar-3": {
+   "jump": 5.47,
+   "face": 7.6
+  },
+  "andar-3|andar-4": {
+   "jump": 6.08,
+   "face": 37.5
+  }
+ },
+ "room": {
+  "naap.png": [
+   "left",
+   "right"
+  ],
+  "cycle-green.png": [
+   "top",
+   "bottom"
+  ]
+ }
+}

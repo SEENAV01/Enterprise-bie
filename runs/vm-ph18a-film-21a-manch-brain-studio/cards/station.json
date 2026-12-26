@@ -1,0 +1,550 @@
+{
+ "schema": "bie.picture-card/1",
+ "id": "59429a788eec484ab3875e5af2ac9766a5c5744c",
+ "picture": "station",
+ "world": "Patri ka safar",
+ "size": [
+  1672,
+  941
+ ],
+ "prompt": "16:9 wide real photograph, natural colours, documentary quality, everything sharp, soft morning daylight from the left. A small country railway station in North India seen exactly from the side and level, from about 60 metres away. One straight railway track runs perfectly level from the left edge to the right edge at y 72 to 75 on a pale grey ballast bed (the track's middle at x 80 y 74). Behind the track on the LEFT (x 2 to 34): a low open station platform and a small cream-and-red station building, its middle at x 18 y 48, with no roof over the platform, no pillars and no poles; two generic passengers with bags stand on the platform at x 4 to 9, y 46 to 60, whole and in view, faces towards the camera. On the track a whole short passenger train stands still at the platform, facing right: a modern Indian electric locomotive painted red with a cream band at the right end (x 50 to 60), its driver's cab at the right, and four Indian Railways coaches painted red with a cream band and a row of windows behind it (x 12 to 50); the whole train from x 12 to x 60, y 52 to 72, its middle at x 36 y 62, bogies and wheels in view. To the RIGHT of the train (x 62 to 98) the same track runs on, empty, through wide open flat farmland: an open field of green and gold crops, its middle at x 82 y 60, a few trees far behind and a far line of small town houses at the right edge. A wide pale blue sky above. NOTHING stands in front of the train or between it and the camera: no poles, no signals, no people, no fence, no platform on the near side; in front of the track only low plain gravel and short grass (y 76 to 100). No text, no letters, no numbers, no signboards, no logos anywhere.",
+ "naksha": {
+  "people": [
+   {
+    "face": [
+     6.5,
+     54.2
+    ],
+    "mouth": [
+     6.5,
+     55.0
+    ],
+    "voice": "man",
+    "seen": "ai-place"
+   }
+  ],
+  "clear": {
+   "big": [
+    {
+     "at": [
+      79.7,
+      30.6
+     ],
+     "box": [
+      62.5,
+      25.0,
+      96.9,
+      36.1
+     ],
+     "busy": 0.022
+    },
+    {
+     "at": [
+      32.8,
+      25.0
+     ],
+     "box": [
+      15.6,
+      19.4,
+      50.0,
+      30.6
+     ],
+     "busy": 0.022
+    },
+    {
+     "at": [
+      79.7,
+      13.9
+     ],
+     "box": [
+      62.5,
+      8.3,
+      96.9,
+      19.4
+     ],
+     "busy": 0.023
+    },
+    {
+     "at": [
+      34.4,
+      11.1
+     ],
+     "box": [
+      17.2,
+      5.6,
+      51.6,
+      16.7
+     ],
+     "busy": 0.023
+    }
+   ],
+   "label": [
+    {
+     "at": [
+      89.1,
+      34.7
+     ],
+     "box": [
+      81.2,
+      30.6,
+      96.9,
+      38.9
+     ],
+     "busy": 0.02
+    },
+    {
+     "at": [
+      26.6,
+      29.2
+     ],
+     "box": [
+      18.8,
+      25.0,
+      34.4,
+      33.3
+     ],
+     "busy": 0.02
+    },
+    {
+     "at": [
+      60.9,
+      29.2
+     ],
+     "box": [
+      53.1,
+      25.0,
+      68.8,
+      33.3
+     ],
+     "busy": 0.021
+    },
+    {
+     "at": [
+      43.8,
+      26.4
+     ],
+     "box": [
+      35.9,
+      22.2,
+      51.6,
+      30.6
+     ],
+     "busy": 0.021
+    }
+   ],
+   "mark": [
+    {
+     "at": [
+      41.4,
+      26.4
+     ],
+     "box": [
+      37.5,
+      22.2,
+      45.3,
+      30.6
+     ],
+     "busy": 0.018
+    },
+    {
+     "at": [
+      27.3,
+      29.2
+     ],
+     "box": [
+      23.4,
+      25.0,
+      31.2,
+      33.3
+     ],
+     "busy": 0.019
+    },
+    {
+     "at": [
+      86.7,
+      34.7
+     ],
+     "box": [
+      82.8,
+      30.6,
+      90.6,
+      38.9
+     ],
+     "busy": 0.019
+    },
+    {
+     "at": [
+      57.0,
+      29.2
+     ],
+     "box": [
+      53.1,
+      25.0,
+      60.9,
+      33.3
+     ],
+     "busy": 0.019
+    }
+   ]
+  },
+  "at": {
+   "station": [
+    8.5,
+    53.0
+   ],
+   "Train": [
+    45.0,
+    55.0
+   ],
+   "Patri": [
+    88.0,
+    63.0
+   ],
+   "khula maidaan": [
+    88.0,
+    57.5
+   ]
+  },
+  "parts": [
+   {
+    "id": "train",
+    "name": "Train",
+    "seen": "side",
+    "looks": "laal passenger train, cream patti, chaar dibbe aur daayein engine",
+    "box": [
+     13.0,
+     45.5,
+     78.6,
+     62.8
+    ],
+    "inside": [
+     [
+      20.0,
+      54.0
+     ],
+     [
+      35.0,
+      54.0
+     ],
+     [
+      50.0,
+      54.0
+     ],
+     [
+      62.0,
+      52.0
+     ],
+     [
+      72.0,
+      55.0
+     ],
+     [
+      68.0,
+      47.5
+     ]
+    ],
+    "outside": [
+     [
+      8.5,
+      52.0
+     ],
+     [
+      25.0,
+      44.0
+     ],
+     [
+      36.0,
+      47.5
+     ],
+     [
+      84.0,
+      56.0
+     ],
+     [
+      45.0,
+      65.5
+     ],
+     [
+      45.0,
+      40.0
+     ]
+    ]
+   }
+  ],
+  "type": "photo",
+  "areas": {
+   "station": {
+    "poly": [
+     [
+      1.1,
+      49.7
+     ],
+     [
+      1.1,
+      58.6
+     ],
+     [
+      0.0,
+      60.3
+     ],
+     [
+      0.0,
+      62.2
+     ],
+     [
+      1.1,
+      61.1
+     ],
+     [
+      3.9,
+      62.2
+     ],
+     [
+      4.5,
+      60.8
+     ],
+     [
+      7.0,
+      62.2
+     ],
+     [
+      8.4,
+      60.8
+     ],
+     [
+      7.8,
+      59.2
+     ],
+     [
+      6.2,
+      60.8
+     ],
+     [
+      5.0,
+      58.6
+     ],
+     [
+      5.6,
+      56.1
+     ],
+     [
+      4.7,
+      58.3
+     ],
+     [
+      1.4,
+      58.1
+     ],
+     [
+      1.1,
+      50.6
+     ],
+     [
+      1.7,
+      49.7
+     ],
+     [
+      5.5,
+      50.0
+     ],
+     [
+      5.8,
+      55.0
+     ],
+     [
+      6.1,
+      51.1
+     ],
+     [
+      8.1,
+      51.1
+     ],
+     [
+      8.4,
+      56.1
+     ],
+     [
+      9.8,
+      51.1
+     ],
+     [
+      11.7,
+      51.1
+     ],
+     [
+      12.0,
+      58.3
+     ],
+     [
+      10.2,
+      59.2
+     ],
+     [
+      9.5,
+      61.1
+     ],
+     [
+      9.8,
+      62.2
+     ],
+     [
+      11.1,
+      61.1
+     ],
+     [
+      12.2,
+      62.2
+     ],
+     [
+      13.0,
+      60.6
+     ],
+     [
+      13.4,
+      51.1
+     ],
+     [
+      13.0,
+      49.4
+     ]
+    ],
+    "box": [
+     0.0,
+     49.4,
+     13.4,
+     62.2
+    ],
+    "share": 0.5,
+    "by": "grow"
+   },
+   "Patri": {
+    "poly": [
+     [
+      99.8,
+      62.5
+     ],
+     [
+      0.0,
+      62.8
+     ],
+     [
+      0.0,
+      67.2
+     ],
+     [
+      99.8,
+      66.9
+     ]
+    ],
+    "box": [
+     0.0,
+     62.5,
+     99.8,
+     67.2
+    ],
+    "share": 4.1,
+    "by": "sam"
+   },
+   "khula maidaan": {
+    "poly": [
+     [
+      77.7,
+      60.6
+     ],
+     [
+      77.7,
+      62.2
+     ],
+     [
+      85.3,
+      61.9
+     ],
+     [
+      85.3,
+      61.1
+     ],
+     [
+      85.9,
+      60.3
+     ],
+     [
+      86.7,
+      61.1
+     ],
+     [
+      86.7,
+      62.2
+     ],
+     [
+      93.9,
+      61.9
+     ],
+     [
+      94.5,
+      61.1
+     ],
+     [
+      95.2,
+      61.7
+     ],
+     [
+      95.8,
+      60.8
+     ],
+     [
+      96.2,
+      61.4
+     ],
+     [
+      96.9,
+      60.8
+     ],
+     [
+      97.5,
+      61.9
+     ],
+     [
+      99.8,
+      61.9
+     ],
+     [
+      99.8,
+      56.9
+     ],
+     [
+      78.1,
+      56.7
+     ],
+     [
+      77.8,
+      58.1
+     ],
+     [
+      78.4,
+      59.4
+     ]
+    ],
+    "box": [
+     77.7,
+     56.7,
+     99.8,
+     62.2
+    ],
+    "share": 1.0,
+    "by": "grow"
+   }
+  },
+  "areas_v": 5
+ },
+ "source": {
+  "faces": "aankh",
+  "clear": "aankh",
+  "at": "ai-place",
+  "parts": "ai-place",
+  "type": "ai-place",
+  "areas": "aankh"
+ },
+ "used_in": [],
+ "verdicts": [],
+ "file": "pictures/station.jpg"
+}
