@@ -1,0 +1,333 @@
+{
+ "schema": "bie.picture-card/1",
+ "id": "0ddd8f9f291b0f605b4b8639be52024a63273138",
+ "picture": "limit-patti",
+ "world": "Limit ki patti",
+ "size": [
+  1672,
+  941
+ ],
+ "prompt": "16:9 clean minimal explainer diagram on a plain deep navy-blue matte background, flat and crisp like a well-made physics teaching graphic, no texture, no glow, no people, no objects. UPPER: one thin straight white horizontal number line at y 34 from x 10 to x 90, with 13 short evenly spaced white tick marks at x 10, 16.7, 23.3, 30, 36.7, 43.3, 50, 56.7, 63.3, 70, 76.7, 83.3 and 90; the tick at x 23.3 a little taller than the rest. LOWER: a second thin straight white horizontal line at y 66 from x 10 to x 90, with one short upright white zero mark at its left end (x 12, y 62 to 70); lying on this line a flat bright green bar with rounded ends, its left end at the zero mark, from x 12 to x 82 (y 63.5 to 68.5). Everything else plain navy: the whole band above the number line (y 4 to 28), the space between the two lines and the bottom (y 72 to 100). Places, for BIE's own labels and marks (write none of these words in the picture): Ratio ka bindu at x 77, y 34 (on the number line); 3.92 at x 77, y 41 (under its tick); khaali jagah (aage) at x 30, y 34 (the tick just right of the taller one); 3.84 ka nishaan at x 23, y 34 (the taller tick); Limit ka nishaan at x 23, y 25 (just above the taller tick); Δt patti at x 56, y 66 (on the green bar); sikudti hari patti at x 20, y 66 (the bar's left end); behisaab chhota at x 20, y 56 (just above the bar's left end); the zero mark at x 12, y 70. No text, no letters, no numbers, no symbols, no arrows, no dots, no logos anywhere.",
+ "naksha": {
+  "people": [],
+  "clear": {
+   "big": [
+    {
+     "at": [
+      20.3,
+      75.0
+     ],
+     "box": [
+      3.1,
+      69.4,
+      37.5,
+      80.6
+     ],
+     "busy": 0.002
+    },
+    {
+     "at": [
+      54.7,
+      72.2
+     ],
+     "box": [
+      37.5,
+      66.7,
+      71.9,
+      77.8
+     ],
+     "busy": 0.005
+    },
+    {
+     "at": [
+      42.2,
+      50.0
+     ],
+     "box": [
+      25.0,
+      44.4,
+      59.4,
+      55.6
+     ],
+     "busy": 0.007
+    },
+    {
+     "at": [
+      79.7,
+      44.4
+     ],
+     "box": [
+      62.5,
+      38.9,
+      96.9,
+      50.0
+     ],
+     "busy": 0.008
+    }
+   ],
+   "label": [
+    {
+     "at": [
+      10.9,
+      73.6
+     ],
+     "box": [
+      3.1,
+      69.4,
+      18.8,
+      77.8
+     ],
+     "busy": 0.001
+    },
+    {
+     "at": [
+      48.4,
+      51.4
+     ],
+     "box": [
+      40.6,
+      47.2,
+      56.2,
+      55.6
+     ],
+     "busy": 0.001
+    },
+    {
+     "at": [
+      82.8,
+      73.6
+     ],
+     "box": [
+      75.0,
+      69.4,
+      90.6,
+      77.8
+     ],
+     "busy": 0.001
+    },
+    {
+     "at": [
+      57.8,
+      73.6
+     ],
+     "box": [
+      50.0,
+      69.4,
+      65.6,
+      77.8
+     ],
+     "busy": 0.002
+    }
+   ],
+   "mark": [
+    {
+     "at": [
+      7.0,
+      70.8
+     ],
+     "box": [
+      3.1,
+      66.7,
+      10.9,
+      75.0
+     ],
+     "busy": 0.0
+    },
+    {
+     "at": [
+      8.6,
+      56.9
+     ],
+     "box": [
+      4.7,
+      52.8,
+      12.5,
+      61.1
+     ],
+     "busy": 0.0
+    },
+    {
+     "at": [
+      14.8,
+      73.6
+     ],
+     "box": [
+      10.9,
+      69.4,
+      18.8,
+      77.8
+     ],
+     "busy": 0.001
+    },
+    {
+     "at": [
+      41.4,
+      48.6
+     ],
+     "box": [
+      37.5,
+      44.4,
+      45.3,
+      52.8
+     ],
+     "busy": 0.001
+    }
+   ]
+  },
+  "at": {
+   "Ratio ka bindu": [
+    73.9,
+    33.7
+   ],
+   "3.92": [
+    73.9,
+    33.7
+   ],
+   "khaali jagah (aage)": [
+    32.0,
+    33.7
+   ],
+   "3.84 ka nishaan": [
+    26.0,
+    33.7
+   ],
+   "Limit ka nishaan": [
+    26.0,
+    28.5
+   ],
+   "Δt patti": [
+    47,
+    61.4
+   ],
+   "sikudti hari patti": [
+    21,
+    61.4
+   ],
+   "behisaab chhota": [
+    21,
+    54
+   ],
+   "0 ka nishaan": [
+    16.0,
+    64.5
+   ]
+  },
+  "parts": [
+   {
+    "id": "dt-patti",
+    "name": "Δt patti",
+    "seen": "front",
+    "looks": "gol kinaron wali chamakti hari patti, baayein 0 ke nishaan se daayein tak",
+    "box": [
+     15.8,
+     59.7,
+     78.4,
+     63.2
+    ],
+    "inside": [
+     [
+      22,
+      61.4
+     ],
+     [
+      47,
+      61.4
+     ],
+     [
+      74,
+      61.4
+     ]
+    ],
+    "outside": [
+     [
+      47,
+      57.5
+     ],
+     [
+      47,
+      66
+     ],
+     [
+      16.0,
+      58.4
+     ],
+     [
+      82,
+      61.4
+     ]
+    ]
+   }
+  ],
+  "type": "cutaway",
+  "areas": {
+   "Δt patti": {
+    "poly": [
+     [
+      77.8,
+      60.8
+     ],
+     [
+      77.3,
+      62.5
+     ],
+     [
+      16.2,
+      62.2
+     ],
+     [
+      16.2,
+      60.3
+     ]
+    ],
+    "box": [
+     16.2,
+     60.3,
+     77.8,
+     62.5
+    ],
+    "share": 1.5,
+    "by": "grow"
+   },
+   "sikudti hari patti": {
+    "poly": [
+     [
+      77.8,
+      60.8
+     ],
+     [
+      77.3,
+      62.5
+     ],
+     [
+      16.2,
+      62.2
+     ],
+     [
+      16.2,
+      60.3
+     ]
+    ],
+    "box": [
+     16.2,
+     60.3,
+     77.8,
+     62.5
+    ],
+    "share": 1.5,
+    "by": "grow"
+   }
+  },
+  "areas_v": 5
+ },
+ "source": {
+  "faces": "aankh",
+  "clear": "aankh",
+  "at": "ai-place",
+  "parts": "ai-place",
+  "type": "ai-place",
+  "areas": "aankh"
+ },
+ "used_in": [],
+ "verdicts": [],
+ "file": "pictures/limit-patti.jpg"
+}

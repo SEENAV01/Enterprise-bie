@@ -1,0 +1,552 @@
+{
+ "schema": "bie.world-map/1",
+ "worlds": {
+  "Camera wali sadak": {
+   "picture": "sadak",
+   "type": "photo",
+   "at": {
+    "3 s": [
+     37.6,
+     71.6
+    ],
+    "4 s": [
+     54.1,
+     71.6
+    ],
+    "5 s": [
+     70.6,
+     71.6
+    ],
+    "Average ka number": [
+     48,
+     79
+    ],
+    "tika hua number": [
+     64,
+     79
+    ],
+    "Camera": [
+     9,
+     63.5
+    ],
+    "camera ki do click": [
+     [
+      37.6,
+      70.6
+     ],
+     [
+      70.6,
+      70.6
+     ]
+    ],
+    "click ka 4 s ki or paas aana": [
+     46,
+     74.5
+    ],
+    "click ka beech ka gap": [
+     46,
+     67.9
+    ],
+    "click ke beech ka gap": [
+     62,
+     67.9
+    ],
+    "Δt patti": [
+     54,
+     67.9
+    ],
+    "do photo mein gaadi ka khiskaav": [
+     [
+      22.5,
+      22.3
+     ],
+     [
+      66,
+      22.3
+     ]
+    ],
+    "gaadi ka khiskaav": [
+     24,
+     55.5
+    ],
+    "Photo": [
+     58.7,
+     18.5
+    ],
+    "Purani soch": [
+     85,
+     18.5
+    ],
+    "Seedhi sadak": [
+     80,
+     55.5
+    ],
+    "Velocity teer": [
+     53,
+     48
+    ],
+    "Gaadi": [
+     40,
+     48
+    ]
+   },
+   "painted": [],
+   "clear": [
+    [
+     30,
+     36
+    ],
+    [
+     60,
+     36
+    ],
+    [
+     82,
+     78
+    ]
+   ],
+   "parts": [
+    {
+     "id": "purani-soch",
+     "name": "Purani soch",
+     "seen": "front",
+     "looks": "halka dhoosar paardarshi soch ka badal, andar dhundhli laal gaadi",
+     "box": [
+      73.5,
+      4.5,
+      96.6,
+      32.6
+     ],
+     "inside": [
+      [
+       85,
+       18
+      ],
+      [
+       80,
+       11
+      ],
+      [
+       90,
+       26
+      ]
+     ],
+     "outside": [
+      [
+       71,
+       18
+      ],
+      [
+       98.5,
+       18
+      ],
+      [
+       85,
+       36
+      ],
+      [
+       85,
+       2
+      ]
+     ]
+    },
+    {
+     "id": "photo",
+     "name": "Photo",
+     "seen": "front",
+     "looks": "safed kinare wali doosri photo, andar sadak aur daayein laal gaadi",
+     "box": [
+      46.9,
+      5.5,
+      70.5,
+      31.9
+     ],
+     "inside": [
+      [
+       58.7,
+       10
+      ],
+      [
+       58.7,
+       27
+      ],
+      [
+       66,
+       22.3
+      ],
+      [
+       52,
+       22
+      ]
+     ],
+     "outside": [
+      [
+       44.3,
+       18
+      ],
+      [
+       73,
+       18
+      ],
+      [
+       58.7,
+       34.5
+      ],
+      [
+       58.7,
+       3
+      ]
+     ]
+    },
+    {
+     "id": "dt-patti",
+     "name": "Δt patti",
+     "seen": "front",
+     "looks": "samay rekha ke theek upar chamakti hari patti, 3 s ke nishaan se 5 s ke nishaan tak",
+     "box": [
+      37.3,
+      66.6,
+      70.9,
+      69.2
+     ],
+     "inside": [
+      [
+       42,
+       67.9
+      ],
+      [
+       54,
+       67.9
+      ],
+      [
+       66,
+       67.9
+      ]
+     ],
+     "outside": [
+      [
+       54,
+       64.5
+      ],
+      [
+       54,
+       71.6
+      ],
+      [
+       35.5,
+       67.9
+      ],
+      [
+       73,
+       67.9
+      ]
+     ]
+    }
+   ]
+  },
+  "Zeno ka Yunan": {
+   "picture": "zeno-chowk-1",
+   "type": "photo",
+   "at": {
+    "Zeno": [
+     60.5,
+     26
+    ],
+    "Zeno · lagbhag 2500 saal pehle": [
+     20,
+     15
+    ]
+   },
+   "people": [
+    {
+     "face": [
+      60.5,
+      26
+     ],
+     "mouth": [
+      61,
+      32
+     ],
+     "voice": "man"
+    }
+   ],
+   "painted": [],
+   "clear": [
+    [
+     20,
+     15
+    ],
+    [
+     36,
+     8
+    ],
+    [
+     18,
+     76
+    ]
+   ],
+   "parts": []
+  },
+  "Zeno ka teer": {
+   "picture": "zeno-teer",
+   "type": "photo",
+   "at": {
+    "kaman": [
+     20.4,
+     47
+    ],
+    "Zeno ka teer": [
+     31,
+     47
+    ],
+    "Velocity teer": [
+     31,
+     41
+    ],
+    "hawa ka raasta": [
+     62,
+     49
+    ],
+    "nishana": [
+     90.6,
+     52.5
+    ]
+   },
+   "people": [
+    {
+     "face": [
+      57,
+      73
+     ],
+     "mouth": [
+      57,
+      79
+     ],
+     "voice": "man"
+    }
+   ],
+   "painted": [],
+   "clear": [
+    [
+     50,
+     14
+    ],
+    [
+     32,
+     24
+    ],
+    [
+     72,
+     30
+    ]
+   ],
+   "parts": [
+    {
+     "id": "zeno-ka-teer",
+     "name": "Zeno ka teer",
+     "seen": "side",
+     "looks": "lakdi ka teer, peeche safed pankh, nok daayein ki or, hawa mein seedha",
+     "box": [
+      25,
+      45.5,
+      37.3,
+      48.5
+     ],
+     "inside": [
+      [
+       26.7,
+       46.9
+      ],
+      [
+       31,
+       47
+      ],
+      [
+       35.5,
+       47
+      ]
+     ],
+     "outside": [
+      [
+       31,
+       43.5
+      ],
+      [
+       31,
+       51
+      ],
+      [
+       23.5,
+       47
+      ],
+      [
+       39.5,
+       47
+      ]
+     ]
+    }
+   ]
+  },
+  "Newton aur Leibniz": {
+   "picture": "newton-leibniz",
+   "type": "photo",
+   "at": {
+    "Newton": [
+     26.5,
+     29
+    ],
+    "Leibniz": [
+     74,
+     31
+    ],
+    "calculus": [
+     50,
+     30
+    ]
+   },
+   "people": [
+    {
+     "face": [
+      26.5,
+      29
+     ],
+     "mouth": [
+      27.2,
+      35
+     ],
+     "voice": "man"
+    },
+    {
+     "face": [
+      74,
+      31
+     ],
+     "mouth": [
+      74.5,
+      37
+     ],
+     "voice": "man2"
+    }
+   ],
+   "painted": [],
+   "clear": [
+    [
+     50,
+     14
+    ],
+    [
+     50,
+     50
+    ],
+    [
+     50,
+     76
+    ]
+   ],
+   "parts": []
+  },
+  "Limit ki patti": {
+   "picture": "limit-patti",
+   "type": "cutaway",
+   "at": {
+    "Ratio ka bindu": [
+     73.9,
+     33.7
+    ],
+    "3.92": [
+     73.9,
+     33.7
+    ],
+    "khaali jagah (aage)": [
+     32.0,
+     33.7
+    ],
+    "3.84 ka nishaan": [
+     26.0,
+     33.7
+    ],
+    "Limit ka nishaan": [
+     26.0,
+     28.5
+    ],
+    "Δt patti": [
+     47,
+     61.4
+    ],
+    "sikudti hari patti": [
+     21,
+     61.4
+    ],
+    "behisaab chhota": [
+     21,
+     54
+    ],
+    "0 ka nishaan": [
+     16.0,
+     64.5
+    ]
+   },
+   "painted": [],
+   "clear": [
+    [
+     50,
+     14
+    ],
+    [
+     50,
+     47
+    ],
+    [
+     50,
+     75
+    ]
+   ],
+   "parts": [
+    {
+     "id": "dt-patti",
+     "name": "Δt patti",
+     "seen": "front",
+     "looks": "gol kinaron wali chamakti hari patti, baayein 0 ke nishaan se daayein tak",
+     "box": [
+      15.8,
+      59.7,
+      78.4,
+      63.2
+     ],
+     "inside": [
+      [
+       22,
+       61.4
+      ],
+      [
+       47,
+       61.4
+      ],
+      [
+       74,
+       61.4
+      ]
+     ],
+     "outside": [
+      [
+       47,
+       57.5
+      ],
+      [
+       47,
+       66
+      ],
+      [
+       16.0,
+       58.4
+      ],
+      [
+       82,
+       61.4
+      ]
+     ]
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,55 @@
+{
+ "gaps": [
+  "line 20: bharna-khaali, but nothing of the kit fills and no water rises",
+  "line 25: bharna-khaali, but nothing of the kit fills and no water rises",
+  "line 27: Camera goes somewhere, and the picture has no cut part of it; its road is drawn",
+  "line 28: bharna-khaali, but nothing of the kit fills and no water rises",
+  "line 29: mitna, but its badlaav names none of ['Δt patti']"
+ ],
+ "shots": 12,
+ "lines": 31,
+ "jagah": [
+  "L27: the name 'gaadi ka khiskaav = Δx' points inside gaadi ka khiskaav"
+ ],
+ "manch": [
+  "S2"
+ ],
+ "raftaar": {
+  "drishya_second": 15.1,
+  "sabse_lamba": 72.5
+ },
+ "missing_voices": 0,
+ "checks": {
+  "problems": [
+   "S10 sentence 1: pin 'gaadi ka khiskaav = Δx' is not spoken in this sentence (dikhaya = bola)",
+   "S7 sentence 1: the chhaya asks this line to show a thing that fills (kriya bharna-khaali), but nothing on the screen moves or changes; show it (a move, a part's act, an effect, a step)",
+   "S9 sentence 2: the chhaya asks this line to show a thing that moves (kriya aana-jaana), but nothing on the screen moves or changes; show it (a move, a part's act, an effect, a step)",
+   "S10 sentence 1: the chhaya asks this line to show a thing that moves (kriya aana-jaana), but nothing on the screen moves or changes; show it (a move, a part's act, an effect, a step)",
+   "S11 sentence 1: the chhaya asks this line to show a thing that fills (kriya bharna-khaali), but nothing on the screen moves or changes; show it (a move, a part's act, an effect, a step)",
+   "no sentence is a prerequisite (what the learner must know first); every film has at least one",
+   "S1: the aside maps the analogy in a pin (\"baandh = membrane\")",
+   "S3: the aside maps the analogy in a pin (\"baandh = membrane\")"
+  ]
+ },
+ "fixes": [
+  "line 10 dekhna: \"bade gap ke dauraan gaadi ke chhote speedometer ki sui ka jhool bada; gap chhota hote hi jhool chhota, sui lagbhag sthir; beech mein teer 'gap chhota → badlaav kam'\" -> \"bade gap (3 s se 5 s) ke dauraan gaadi ke chhote speedometer ki sui ek hi taraf badi doori tak chadhe (gaadi lagaataar tez hoti hai); gap chhota (3.9 s se 4.1 s) hote hi sui bas zara si chadhe, lagbhag sthir; sui kabhi wapas na aaye; beech mein teer 'gap chhota → badlaav kam'\"",
+  "line 19 dekhna: \"do alag khaane: baayein Newton, daayein Leibniz (asli purane chitra); beech mein 'calculus'; samay patti par lagbhag 350 saal pehle\" -> \"do alag khaane: baayein Newton (1680 ke aaspaas England ka padhne ka kamra), daayein Leibniz (Germany ka kamra), dono us samay ke kapdon mein, chehre bane hue (kisi asli chitra ki nakal nahi); beech mein 'calculus'; samay patti par lagbhag 350 saal pehle\"",
+  "line 24 raasta: '3.92 → 3.84 ka nishaan' -> '3.92 → khaali jagah (aage)'",
+  "line 28 dekhna: 'hari Δt patti behisaab chhoti ho; usi ke saath bindu sunehre nishaan par aa tike' -> 'hari Δt patti behisaab chhoti ho, par 0 se pehle ek patli jhiri hamesha bache; usi ke saath bindu sunehre nishaan ke behad paas aaye, baal barabar door, use chhue nahi; sunehra nishaan chamke'",
+  "line 30 raasta: '3.92 → 3.84 ka nishaan' -> '3.92 → khaali jagah (aage)'"
+ ],
+ "sawaal": {
+  "asked": 19,
+  "passed": 12,
+  "failed": [
+   "L4: 'Δx' is on the screen — 'Δx' not shown",
+   "L4: 'Δt' is on the screen — 'Δt' not shown",
+   "L5: '3.92 m s⁻¹' is on the screen — '3.92 m s⁻¹' not shown",
+   "L5: '2 s ki average velocity' is on the screen — '2 s ki average velocity' not shown",
+   "L10: 'gap chhota → badlaav kam' is on the screen — 'gap chhota → badlaav kam' not shown",
+   "L13: '4 s ki velocity' is on the screen — '4 s ki velocity' not shown",
+   "L15: 'Δx = 0' is on the screen — 'Δx = 0' not shown"
+  ],
+  "unchecked": 51
+ }
+}

@@ -1,0 +1,278 @@
+{
+ "schema": "bie.picture-card/1",
+ "id": "0ae04675bc1223e888fef9c65208781cd91a0e38",
+ "picture": "zeno-chowk-1",
+ "world": "Zeno ka Yunan",
+ "size": [
+  1280,
+  720
+ ],
+ "prompt": "16:9 photorealistic image divided into a 2 by 2 grid of four equal 16:9 panels with thin white gaps, like four frames of one film shot a split second apart. All four panels: the SAME place from the SAME fixed camera position and framing, the SAME man with the SAME face, clothes, hands and place, the same light. Between panels only his HEAD moves, and only a LITTLE (a slight lift or tilt, a small change of expression); his hands, the scroll, his body and every object stay exactly where they are; nothing appears or disappears. A generic man, not any real or famous person, not copied from any statue or painting. Photorealistic like a still from a careful historical film, natural colour, warm soft afternoon light, slight film grain. The place: the stone-paved public square of an ancient Greek town about 2,500 years ago, a long stone colonnade with plain columns across the background, a low plain stone wall on the left, pale sky above; no other people. The man: a Greek thinker of about forty, short dark curly hair and a short dark beard, a plain white himation draped over one shoulder, standing a little right of centre, seen from the waist up, his face three-quarter towards the viewer and fully visible (head at x 56 to 64, y 22 to 40 of each panel), both hands holding a rolled scroll in front of his waist. The upper left of each panel (x 4 to 40, y 6 to 34) is plain stone wall and soft sky, empty. Places, for BIE's own labels (write none of these words in the picture): Zeno at x 60, y 32 (his face); Zeno · lagbhag 2500 saal pehle at x 22, y 20 (the empty upper left). Panel 1: he looks down at the paving, thoughtful, mouth closed. Panel 2: he lifts his eyes a little. Panel 3: his head lifted a little more, looking towards the viewer, eyebrows slightly raised. Panel 4: the same, his lips parted a little as if about to ask a question. No text, no letters, no numbers, no inscriptions, no logos anywhere, no captions.",
+ "naksha": {
+  "people": [
+   {
+    "face": [
+     60.2,
+     27.4
+    ],
+    "box": [
+     54.3,
+     14.0,
+     66.1,
+     40.9
+    ],
+    "mouth": [
+     60.1,
+     34.7
+    ],
+    "voice": "man",
+    "score": 0.92,
+    "seen": "aankh"
+   }
+  ],
+  "clear": {
+   "big": [
+    {
+     "at": [
+      20.3,
+      13.9
+     ],
+     "box": [
+      3.1,
+      8.3,
+      37.5,
+      19.4
+     ],
+     "busy": 0.043
+    },
+    {
+     "at": [
+      21.9,
+      72.2
+     ],
+     "box": [
+      4.7,
+      66.7,
+      39.1,
+      77.8
+     ],
+     "busy": 0.469
+    },
+    {
+     "at": [
+      18.8,
+      25.0
+     ],
+     "box": [
+      1.6,
+      19.4,
+      35.9,
+      30.6
+     ],
+     "busy": 0.647
+    },
+    {
+     "at": [
+      20.3,
+      61.1
+     ],
+     "box": [
+      3.1,
+      55.6,
+      37.5,
+      66.7
+     ],
+     "busy": 0.743
+    }
+   ],
+   "label": [
+    {
+     "at": [
+      14.1,
+      12.5
+     ],
+     "box": [
+      6.2,
+      8.3,
+      21.9,
+      16.7
+     ],
+     "busy": 0.04
+    },
+    {
+     "at": [
+      10.9,
+      23.6
+     ],
+     "box": [
+      3.1,
+      19.4,
+      18.8,
+      27.8
+     ],
+     "busy": 0.041
+    },
+    {
+     "at": [
+      31.2,
+      9.7
+     ],
+     "box": [
+      23.4,
+      5.6,
+      39.1,
+      13.9
+     ],
+     "busy": 0.043
+    },
+    {
+     "at": [
+      31.2,
+      70.8
+     ],
+     "box": [
+      23.4,
+      66.7,
+      39.1,
+      75.0
+     ],
+     "busy": 0.387
+    }
+   ],
+   "mark": [
+    {
+     "at": [
+      13.3,
+      29.2
+     ],
+     "box": [
+      9.4,
+      25.0,
+      17.2,
+      33.3
+     ],
+     "busy": 0.037
+    },
+    {
+     "at": [
+      13.3,
+      12.5
+     ],
+     "box": [
+      9.4,
+      8.3,
+      17.2,
+      16.7
+     ],
+     "busy": 0.038
+    },
+    {
+     "at": [
+      28.9,
+      15.3
+     ],
+     "box": [
+      25.0,
+      11.1,
+      32.8,
+      19.4
+     ],
+     "busy": 0.041
+    },
+    {
+     "at": [
+      5.5,
+      18.1
+     ],
+     "box": [
+      1.6,
+      13.9,
+      9.4,
+      22.2
+     ],
+     "busy": 0.098
+    }
+   ]
+  },
+  "at": {
+   "Zeno": [
+    60.5,
+    26
+   ],
+   "Zeno · lagbhag 2500 saal pehle": [
+    20,
+    15
+   ]
+  },
+  "type": "photo",
+  "areas": {
+   "Zeno · lagbhag 2500 saal pehle": {
+    "poly": [
+     [
+      0.0,
+      36.7
+     ],
+     [
+      20.0,
+      38.9
+     ],
+     [
+      19.7,
+      28.9
+     ],
+     [
+      50.6,
+      18.6
+     ],
+     [
+      53.1,
+      7.2
+     ],
+     [
+      58.3,
+      2.2
+     ],
+     [
+      62.2,
+      1.9
+     ],
+     [
+      69.1,
+      11.4
+     ],
+     [
+      99.7,
+      3.3
+     ],
+     [
+      99.8,
+      0.0
+     ],
+     [
+      0.0,
+      0.0
+     ]
+    ],
+    "box": [
+     0.0,
+     0.0,
+     99.8,
+     38.9
+    ],
+    "share": 18.3,
+    "by": "grow"
+   }
+  },
+  "areas_v": 5
+ },
+ "source": {
+  "faces": "aankh",
+  "clear": "aankh",
+  "at": "ai-place",
+  "type": "ai-place",
+  "areas": "aankh"
+ },
+ "used_in": [],
+ "verdicts": [],
+ "file": "pictures/zeno-chowk-1.jpg"
+}

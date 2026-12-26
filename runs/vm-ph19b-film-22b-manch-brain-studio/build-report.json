@@ -1,0 +1,48 @@
+{
+ "page": "/var/lib/bie/runs/ph19b-film-22b-manch/work/built/film.html",
+ "tall": "/var/lib/bie/runs/ph19b-film-22b-manch/work/built/tall.html",
+ "voice": "kokoro hf_alpha",
+ "problems": [
+  "S9 sentence 2: move label 'Δx/Δt' is not spoken in this sentence (dikhaya = bola)",
+  "S7 sentence 1: part 'Δt patti' leaves here but the line does not name it (dikhaya = bola)",
+  "S9 sentence 1: part 'Δt patti' leaves here but the line does not name it (dikhaya = bola)",
+  "S11 sentence 1: part 'Δt patti' leaves here but the line does not name it (dikhaya = bola)",
+  "S7 sentence 2: dot ends at 'khaali jagah (aage)', which the line does not say; to is the place the line itself names (rule E1)",
+  "S9 sentence 2: dot ends at 'khaali jagah (aage)', which the line does not say; to is the place the line itself names (rule E1)",
+  "S11 sentence 1: dot ends at '3.84 ke behad paas', which the line does not say; to is the place the line itself names (rule E1)",
+  "S8 sentence 1: the line only names dt_patti and does not say it acts; light it (glow) instead of leave (rule E2)",
+  "S1: the aside maps the analogy in a pin (\"baandh = membrane\")",
+  "S3: the aside maps the analogy in a pin (\"baandh = membrane\")",
+  "S10: the aside maps the analogy in a pin (\"baandh = membrane\")"
+ ],
+ "dream_problems": [],
+ "missing": [],
+ "no_english": [],
+ "parts": {
+  "wanted": 6,
+  "cut": 6,
+  "problems": []
+ },
+ "side_voices": 1,
+ "flip_books": 1,
+ "jumps": {
+  "zeno-chowk-1|zeno-chowk-2": {
+   "jump": 3.2,
+   "face": 9.0,
+   "how": "film"
+  },
+  "zeno-chowk-2|zeno-chowk-3": {
+   "jump": 4.0,
+   "face": 8.6,
+   "how": "film"
+  },
+  "zeno-chowk-3|zeno-chowk-4": {
+   "jump": 3.24,
+   "face": 5.3,
+   "how": "film"
+  }
+ },
+ "cuts": [],
+ "minutes": 2.9,
+ "page_mb": 6.0
+}

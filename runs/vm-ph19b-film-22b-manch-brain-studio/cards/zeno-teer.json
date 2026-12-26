@@ -1,0 +1,752 @@
+{
+ "schema": "bie.picture-card/1",
+ "id": "ff29641f120bed41f0ed39659122cdb16c30fe45",
+ "picture": "zeno-teer",
+ "world": "Zeno ka teer",
+ "size": [
+  1672,
+  941
+ ],
+ "prompt": "16:9 photorealistic image, like a still from a careful historical film, natural colour, soft clear daylight, everything sharp: an open grassy field in ancient Greece seen from the side, low hills far away, a wide clear pale-blue sky. LEFT (x 3 to 16, y 22 to 66): a generic ancient Greek archer seen side-on, in a short plain tunic, his bow raised at x 12 to 16, y 26 to 50, the string just released. Just to the right of the bow and clearly apart from it, one wooden arrow with white feather fletching flies level, pointing right, at x 22 to 34, y 37 to 39, alone against clear sky. FAR RIGHT (x 82 to 93, y 22 to 56): a round straw archery target with painted coloured rings on a simple wooden stand, its face turned towards the archer. Between the arrow and the target (x 34 to 82, y 26 to 48) only open clear sky: nothing in it. The top band of the sky (y 3 to 20) clear and empty. In the foreground a little right of centre (x 46 to 64, from y 50 down to the bottom): a generic Greek thinker of about forty (not any real or famous person, not copied from any statue), short dark curly hair and a short dark beard, a plain white himation, seen from the waist up, his face three-quarter towards the viewer and fully visible at x 52 to 58, y 52 to 62, looking up towards the arrow, mouth closed; his head stays below the arrow's path. Places, for BIE's own labels (write none of these words in the picture): kaman at x 14, y 38 (the bow); Zeno ka teer at x 28, y 38 (the arrow); Velocity teer at x 28, y 30 (clear sky just above the arrow); hawa ka raasta at x 58, y 37 (the open air of the path); nishana at x 87, y 39 (the target's centre); the thinker's face at x 55, y 57 and his mouth at x 55, y 60. Nothing stands in front of the arrow's path from the bow to the target. No text, no letters, no numbers, no logos anywhere, no captions.",
+ "naksha": {
+  "people": [
+   {
+    "face": [
+     57.1,
+     74.0
+    ],
+    "box": [
+     54.0,
+     67.4,
+     60.1,
+     80.7
+    ],
+    "mouth": [
+     56.4,
+     77.1
+    ],
+    "voice": "man",
+    "score": 0.93,
+    "seen": "aankh"
+   },
+   {
+    "face": [
+     8.7,
+     42.8
+    ],
+    "box": [
+     7.5,
+     39.0,
+     9.9,
+     46.7
+    ],
+    "mouth": [
+     9.4,
+     44.9
+    ],
+    "voice": "",
+    "score": 0.9,
+    "seen": "aankh"
+   }
+  ],
+  "clear": {
+   "big": [
+    {
+     "at": [
+      65.6,
+      52.8
+     ],
+     "box": [
+      48.4,
+      47.2,
+      82.8,
+      58.3
+     ],
+     "busy": 0.027
+    },
+    {
+     "at": [
+      56.2,
+      38.9
+     ],
+     "box": [
+      39.1,
+      33.3,
+      73.4,
+      44.4
+     ],
+     "busy": 0.027
+    },
+    {
+     "at": [
+      43.8,
+      16.7
+     ],
+     "box": [
+      26.6,
+      11.1,
+      60.9,
+      22.2
+     ],
+     "busy": 0.029
+    },
+    {
+     "at": [
+      78.1,
+      16.7
+     ],
+     "box": [
+      60.9,
+      11.1,
+      95.3,
+      22.2
+     ],
+     "busy": 0.031
+    }
+   ],
+   "label": [
+    {
+     "at": [
+      46.9,
+      37.5
+     ],
+     "box": [
+      39.1,
+      33.3,
+      54.7,
+      41.7
+     ],
+     "busy": 0.025
+    },
+    {
+     "at": [
+      75.0,
+      54.2
+     ],
+     "box": [
+      67.2,
+      50.0,
+      82.8,
+      58.3
+     ],
+     "busy": 0.026
+    },
+    {
+     "at": [
+      65.6,
+      37.5
+     ],
+     "box": [
+      57.8,
+      33.3,
+      73.4,
+      41.7
+     ],
+     "busy": 0.026
+    },
+    {
+     "at": [
+      34.4,
+      56.9
+     ],
+     "box": [
+      26.6,
+      52.8,
+      42.2,
+      61.1
+     ],
+     "busy": 0.026
+    }
+   ],
+   "mark": [
+    {
+     "at": [
+      57.0,
+      48.6
+     ],
+     "box": [
+      53.1,
+      44.4,
+      60.9,
+      52.8
+     ],
+     "busy": 0.023
+    },
+    {
+     "at": [
+      46.1,
+      37.5
+     ],
+     "box": [
+      42.2,
+      33.3,
+      50.0,
+      41.7
+     ],
+     "busy": 0.024
+    },
+    {
+     "at": [
+      61.7,
+      37.5
+     ],
+     "box": [
+      57.8,
+      33.3,
+      65.6,
+      41.7
+     ],
+     "busy": 0.024
+    },
+    {
+     "at": [
+      78.9,
+      54.2
+     ],
+     "box": [
+      75.0,
+      50.0,
+      82.8,
+      58.3
+     ],
+     "busy": 0.024
+    }
+   ]
+  },
+  "at": {
+   "kaman": [
+    20.4,
+    47
+   ],
+   "Zeno ka teer": [
+    31,
+    47
+   ],
+   "Velocity teer": [
+    31,
+    41
+   ],
+   "hawa ka raasta": [
+    62,
+    49
+   ],
+   "nishana": [
+    90.6,
+    52.5
+   ]
+  },
+  "parts": [
+   {
+    "id": "zeno-ka-teer",
+    "name": "Zeno ka teer",
+    "seen": "side",
+    "looks": "lakdi ka teer, peeche safed pankh, nok daayein ki or, hawa mein seedha",
+    "box": [
+     25,
+     45.5,
+     37.3,
+     48.5
+    ],
+    "inside": [
+     [
+      26.7,
+      46.9
+     ],
+     [
+      31,
+      47
+     ],
+     [
+      35.5,
+      47
+     ]
+    ],
+    "outside": [
+     [
+      31,
+      43.5
+     ],
+     [
+      31,
+      51
+     ],
+     [
+      23.5,
+      47
+     ],
+     [
+      39.5,
+      47
+     ]
+    ]
+   }
+  ],
+  "type": "photo",
+  "areas": {
+   "kaman": {
+    "poly": [
+     [
+      15.9,
+      25.0
+     ],
+     [
+      16.1,
+      27.5
+     ],
+     [
+      18.8,
+      35.0
+     ],
+     [
+      18.9,
+      36.4
+     ],
+     [
+      19.2,
+      36.9
+     ],
+     [
+      19.2,
+      37.8
+     ],
+     [
+      19.5,
+      38.6
+     ],
+     [
+      19.8,
+      42.8
+     ],
+     [
+      20.0,
+      43.1
+     ],
+     [
+      20.0,
+      47.8
+     ],
+     [
+      20.8,
+      47.8
+     ],
+     [
+      20.6,
+      47.5
+     ],
+     [
+      20.6,
+      42.8
+     ],
+     [
+      19.7,
+      36.7
+     ],
+     [
+      19.4,
+      36.1
+     ],
+     [
+      19.4,
+      35.3
+     ],
+     [
+      18.6,
+      33.3
+     ],
+     [
+      18.6,
+      32.8
+     ],
+     [
+      18.1,
+      31.9
+     ],
+     [
+      17.0,
+      28.9
+     ],
+     [
+      17.0,
+      28.3
+     ],
+     [
+      16.4,
+      26.9
+     ],
+     [
+      16.2,
+      25.3
+     ]
+    ],
+    "box": [
+     15.9,
+     25.0,
+     20.8,
+     47.8
+    ],
+    "share": 0.3,
+    "by": "sam"
+   },
+   "Zeno ka teer": {
+    "poly": [
+     [
+      25.5,
+      46.9
+     ],
+     [
+      25.8,
+      48.1
+     ],
+     [
+      27.0,
+      48.1
+     ],
+     [
+      27.2,
+      47.8
+     ],
+     [
+      27.7,
+      47.8
+     ],
+     [
+      28.1,
+      47.2
+     ],
+     [
+      36.4,
+      47.2
+     ],
+     [
+      36.6,
+      46.9
+     ],
+     [
+      36.2,
+      46.7
+     ],
+     [
+      35.6,
+      46.7
+     ],
+     [
+      35.5,
+      46.9
+     ],
+     [
+      35.2,
+      46.9
+     ],
+     [
+      35.0,
+      46.7
+     ],
+     [
+      34.7,
+      46.9
+     ],
+     [
+      28.4,
+      46.9
+     ],
+     [
+      27.0,
+      45.8
+     ],
+     [
+      25.8,
+      45.8
+     ]
+    ],
+    "box": [
+     25.5,
+     45.8,
+     36.6,
+     48.1
+    ],
+    "share": 0.1,
+    "by": "sam"
+   },
+   "hawa ka raasta": {
+    "poly": [
+     [
+      0.0,
+      23.6
+     ],
+     [
+      0.0,
+      45.8
+     ],
+     [
+      3.8,
+      46.4
+     ],
+     [
+      3.3,
+      38.3
+     ],
+     [
+      8.8,
+      35.3
+     ],
+     [
+      11.1,
+      49.4
+     ],
+     [
+      19.5,
+      47.5
+     ],
+     [
+      16.6,
+      24.7
+     ],
+     [
+      21.6,
+      48.6
+     ],
+     [
+      19.2,
+      73.6
+     ],
+     [
+      53.1,
+      71.7
+     ],
+     [
+      58.3,
+      63.9
+     ],
+     [
+      62.8,
+      72.5
+     ],
+     [
+      86.7,
+      72.5
+     ],
+     [
+      86.4,
+      46.9
+     ],
+     [
+      93.0,
+      35.8
+     ],
+     [
+      96.1,
+      37.5
+     ],
+     [
+      96.6,
+      56.1
+     ],
+     [
+      99.8,
+      72.5
+     ],
+     [
+      99.4,
+      23.9
+     ],
+     [
+      42.0,
+      17.2
+     ]
+    ],
+    "box": [
+     0.0,
+     17.2,
+     99.8,
+     73.6
+    ],
+    "share": 41.6,
+    "by": "grow"
+   },
+   "nishana": {
+    "poly": [
+     [
+      91.7,
+      52.8
+     ],
+     [
+      91.6,
+      53.3
+     ],
+     [
+      91.6,
+      53.9
+     ],
+     [
+      91.4,
+      54.4
+     ],
+     [
+      91.2,
+      55.0
+     ],
+     [
+      91.1,
+      55.3
+     ],
+     [
+      90.9,
+      55.6
+     ],
+     [
+      90.8,
+      55.8
+     ],
+     [
+      90.5,
+      56.1
+     ],
+     [
+      90.3,
+      56.1
+     ],
+     [
+      90.2,
+      56.1
+     ],
+     [
+      90.0,
+      56.1
+     ],
+     [
+      89.8,
+      55.8
+     ],
+     [
+      89.7,
+      55.6
+     ],
+     [
+      89.5,
+      55.3
+     ],
+     [
+      89.5,
+      54.7
+     ],
+     [
+      89.4,
+      54.2
+     ],
+     [
+      89.4,
+      53.6
+     ],
+     [
+      89.4,
+      53.1
+     ],
+     [
+      89.4,
+      52.5
+     ],
+     [
+      89.4,
+      51.9
+     ],
+     [
+      89.5,
+      51.4
+     ],
+     [
+      89.7,
+      50.8
+     ],
+     [
+      89.7,
+      50.3
+     ],
+     [
+      89.8,
+      49.7
+     ],
+     [
+      90.0,
+      49.4
+     ],
+     [
+      90.3,
+      48.9
+     ],
+     [
+      90.5,
+      48.6
+     ],
+     [
+      90.6,
+      48.6
+     ],
+     [
+      90.8,
+      48.6
+     ],
+     [
+      90.9,
+      48.6
+     ],
+     [
+      91.2,
+      48.6
+     ],
+     [
+      91.4,
+      48.9
+     ],
+     [
+      91.4,
+      49.2
+     ],
+     [
+      91.6,
+      49.4
+     ],
+     [
+      91.7,
+      50.0
+     ],
+     [
+      91.7,
+      50.3
+     ],
+     [
+      91.7,
+      50.8
+     ],
+     [
+      91.7,
+      51.4
+     ],
+     [
+      91.7,
+      52.2
+     ]
+    ],
+    "box": [
+     89.4,
+     48.6,
+     91.7,
+     56.1
+    ],
+    "share": 0.2,
+    "by": "sam"
+   }
+  },
+  "areas_v": 5
+ },
+ "source": {
+  "faces": "aankh",
+  "clear": "aankh",
+  "at": "ai-place",
+  "parts": "ai-place",
+  "type": "ai-place",
+  "areas": "aankh"
+ },
+ "used_in": [],
+ "verdicts": [],
+ "file": "pictures/zeno-teer.jpg"
+}

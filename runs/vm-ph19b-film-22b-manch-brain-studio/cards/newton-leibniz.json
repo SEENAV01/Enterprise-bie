@@ -1,0 +1,474 @@
+{
+ "schema": "bie.picture-card/1",
+ "id": "0cadb1f9e5b07b1532843a09061167bbf0e67de4",
+ "picture": "newton-leibniz",
+ "world": "Newton aur Leibniz",
+ "size": [
+  1672,
+  941
+ ],
+ "prompt": "16:9 photorealistic image, like two stills from a careful historical film placed side by side, natural colour, warm candle and window light, slight film grain. A plain dark charcoal vertical band runs down the middle (x 44 to 56, top to bottom, empty) and splits the picture into two scenes. LEFT scene (x 0 to 44): an English scholar's study of the 1680s: a wooden desk with blank sheets of paper, a quill in an inkpot, a lit candle, a few leather books with plain spines, a small leaded window with grey daylight behind. At the desk a generic man of about forty (not any real or famous person, not copied from any portrait): long shoulder-length light-brown curly hair, a dark coat with a plain white neckcloth, writing with the quill, his face three-quarter towards the viewer and fully visible at x 18 to 28, y 22 to 42. RIGHT scene (x 56 to 100): a German scholar's study of the 1680s: a wooden desk with blank sheets, a quill, an oil lamp, shelves of books with plain spines. At the desk a generic man of about thirty-five (not any real or famous person, not copied from any portrait): a long dark curly wig, a brown coat with a lace neckcloth, writing, his face three-quarter towards the viewer and fully visible at x 72 to 82, y 22 to 42. Both faces well lit and sharp; every paper blank. Places, for BIE's own labels (write none of these words in the picture): Newton at x 23, y 32 (the left man's face); Leibniz at x 77, y 32 (the right man's face); calculus at x 50, y 32 (the dark middle band). No text, no letters, no numbers, no formulas, no symbols, no logos anywhere, no captions.",
+ "naksha": {
+  "people": [
+   {
+    "face": [
+     25.8,
+     28.4
+    ],
+    "box": [
+     21.0,
+     17.3,
+     30.5,
+     39.6
+    ],
+    "mouth": [
+     25.9,
+     34.2
+    ],
+    "voice": "man",
+    "score": 0.94,
+    "seen": "aankh"
+   },
+   {
+    "face": [
+     75.0,
+     31.0
+    ],
+    "box": [
+     70.6,
+     20.4,
+     79.4,
+     41.5
+    ],
+    "mouth": [
+     74.8,
+     36.6
+    ],
+    "voice": "man2",
+    "score": 0.93,
+    "seen": "aankh"
+   }
+  ],
+  "clear": {
+   "big": [
+    {
+     "at": [
+      62.5,
+      5.6
+     ],
+     "box": [
+      45.3,
+      0.0,
+      79.7,
+      11.1
+     ],
+     "busy": 0.495
+    }
+   ],
+   "label": [
+    {
+     "at": [
+      53.1,
+      4.2
+     ],
+     "box": [
+      45.3,
+      0.0,
+      60.9,
+      8.3
+     ],
+     "busy": 0.341
+    },
+    {
+     "at": [
+      50.0,
+      65.3
+     ],
+     "box": [
+      42.2,
+      61.1,
+      57.8,
+      69.4
+     ],
+     "busy": 0.346
+    },
+    {
+     "at": [
+      50.0,
+      48.6
+     ],
+     "box": [
+      42.2,
+      44.4,
+      57.8,
+      52.8
+     ],
+     "busy": 0.351
+    },
+    {
+     "at": [
+      15.6,
+      4.2
+     ],
+     "box": [
+      7.8,
+      0.0,
+      23.4,
+      8.3
+     ],
+     "busy": 0.441
+    }
+   ],
+   "mark": [
+    {
+     "at": [
+      49.2,
+      54.2
+     ],
+     "box": [
+      45.3,
+      50.0,
+      53.1,
+      58.3
+     ],
+     "busy": 0.028
+    },
+    {
+     "at": [
+      50.8,
+      12.5
+     ],
+     "box": [
+      46.9,
+      8.3,
+      54.7,
+      16.7
+     ],
+     "busy": 0.038
+    },
+    {
+     "at": [
+      50.8,
+      70.8
+     ],
+     "box": [
+      46.9,
+      66.7,
+      54.7,
+      75.0
+     ],
+     "busy": 0.041
+    },
+    {
+     "at": [
+      50.8,
+      31.9
+     ],
+     "box": [
+      46.9,
+      27.8,
+      54.7,
+      36.1
+     ],
+     "busy": 0.048
+    }
+   ]
+  },
+  "at": {
+   "Newton": [
+    26.5,
+    29
+   ],
+   "Leibniz": [
+    74,
+    31
+   ],
+   "calculus": [
+    50,
+    30
+   ]
+  },
+  "type": "photo",
+  "areas": {
+   "Newton": {
+    "poly": [
+     [
+      29.5,
+      19.2
+     ],
+     [
+      30.5,
+      22.2
+     ],
+     [
+      30.5,
+      26.4
+     ],
+     [
+      28.7,
+      35.3
+     ],
+     [
+      27.2,
+      39.4
+     ],
+     [
+      25.2,
+      41.9
+     ],
+     [
+      24.1,
+      41.9
+     ],
+     [
+      21.9,
+      38.6
+     ],
+     [
+      21.1,
+      35.3
+     ],
+     [
+      20.8,
+      32.5
+     ],
+     [
+      20.9,
+      30.0
+     ],
+     [
+      23.4,
+      18.1
+     ],
+     [
+      23.8,
+      17.2
+     ],
+     [
+      25.2,
+      17.2
+     ]
+    ],
+    "box": [
+     20.8,
+     17.2,
+     30.5,
+     41.9
+    ],
+    "share": 1.7,
+    "by": "sam"
+   },
+   "Leibniz": {
+    "poly": [
+     [
+      71.6,
+      33.9
+     ],
+     [
+      71.1,
+      31.9
+     ],
+     [
+      70.8,
+      30.0
+     ],
+     [
+      70.6,
+      28.1
+     ],
+     [
+      70.5,
+      26.1
+     ],
+     [
+      70.5,
+      24.4
+     ],
+     [
+      70.6,
+      23.1
+     ],
+     [
+      70.9,
+      21.7
+     ],
+     [
+      71.2,
+      20.6
+     ],
+     [
+      71.7,
+      19.7
+     ],
+     [
+      72.2,
+      19.2
+     ],
+     [
+      72.8,
+      18.6
+     ],
+     [
+      73.4,
+      18.9
+     ],
+     [
+      74.2,
+      19.2
+     ],
+     [
+      74.8,
+      19.7
+     ],
+     [
+      75.6,
+      20.6
+     ],
+     [
+      76.2,
+      21.7
+     ],
+     [
+      77.0,
+      23.1
+     ],
+     [
+      77.7,
+      24.7
+     ],
+     [
+      78.3,
+      26.4
+     ],
+     [
+      78.8,
+      28.3
+     ],
+     [
+      79.1,
+      30.3
+     ],
+     [
+      79.4,
+      32.2
+     ],
+     [
+      79.7,
+      34.2
+     ],
+     [
+      79.7,
+      35.8
+     ],
+     [
+      79.7,
+      37.5
+     ],
+     [
+      79.5,
+      39.2
+     ],
+     [
+      79.4,
+      40.6
+     ],
+     [
+      79.1,
+      41.7
+     ],
+     [
+      78.6,
+      42.5
+     ],
+     [
+      78.0,
+      43.1
+     ],
+     [
+      77.5,
+      43.3
+     ],
+     [
+      76.7,
+      43.3
+     ],
+     [
+      76.1,
+      43.1
+     ],
+     [
+      75.3,
+      42.5
+     ],
+     [
+      74.7,
+      41.4
+     ],
+     [
+      73.9,
+      40.3
+     ],
+     [
+      73.3,
+      38.9
+     ],
+     [
+      72.7,
+      37.5
+     ],
+     [
+      72.0,
+      35.6
+     ]
+    ],
+    "box": [
+     70.5,
+     18.6,
+     79.7,
+     43.3
+    ],
+    "share": 1.6,
+    "by": "sam"
+   },
+   "calculus": {
+    "poly": [
+     [
+      54.7,
+      0.0
+     ],
+     [
+      54.8,
+      99.2
+     ],
+     [
+      45.2,
+      99.7
+     ],
+     [
+      45.2,
+      0.0
+     ]
+    ],
+    "box": [
+     45.2,
+     0.0,
+     54.8,
+     99.7
+    ],
+    "share": 9.7,
+    "by": "sam"
+   }
+  },
+  "areas_v": 5
+ },
+ "source": {
+  "faces": "aankh",
+  "clear": "aankh",
+  "at": "ai-place",
+  "type": "ai-place",
+  "areas": "aankh"
+ },
+ "used_in": [],
+ "verdicts": [],
+ "file": "pictures/newton-leibniz.jpg"
+}
