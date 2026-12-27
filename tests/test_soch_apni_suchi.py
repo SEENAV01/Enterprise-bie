@@ -226,7 +226,7 @@ class LikhneWale(unittest.TestCase):
         held = {"soch.json": {"films": {"h2-2x": {"lines": []}}}, "tags-h2-2x.json": {"heading": "2.2", "vastu_kosh": [], "duniya": [], "lines": [{"n": 1}]}}
         def read(base, name):
             if name not in held:
-                raise SystemExit(f"{name}: not there")
+                raise OSError(f"HTTP Error 404: {name}")      # as a web address answers
             return held[name]
         with tempfile.TemporaryDirectory() as folder:
             self.assertEqual(vm_claude_tags.pichhla("run", Path(folder), ["h2-2x"], read), ["h2-2x"])

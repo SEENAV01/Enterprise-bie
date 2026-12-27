@@ -371,7 +371,7 @@ def pichhla(base: str, work: Path, films: list, read) -> list:
     def maybe(name):
         try:
             return read(base, name)
-        except SystemExit:
+        except (Exception, SystemExit):              # not there: a web address answers with an HTTP error, a folder with its own
             return {}
     bundle, soch = maybe("chhaya.json"), read(base, "soch.json")
     held, kosh = [], {}
