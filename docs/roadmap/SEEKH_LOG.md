@@ -8550,3 +8550,43 @@ from the line. The faults were planted by hand; it has not read a form BIE fille
   code catch it, and let the AI read only what is left.
 - **A slip of Claude's:** one sentence of the private bank stood in a test on a public branch for about ten minutes. It was taken out; the branch's
   history still holds it, and that one form counts as open from now on. Tests for a rule are written with sentences of our own.
+
+## 27 December 2026, 21:45: the form filled by BIE for the first time, how much thinking it needs, and eight processes in BIE's own form
+
+**One part of 2.2 (42 lines), the same code, two efforts** (VM jobs `ph26-a`, `ph26-b`).
+
+| | xhigh | medium |
+| --- | --- | --- |
+| Writer's time | 22.5 min | 7.1 min |
+| Output tokens | 160,000 | 51,000 |
+| Moments on their words | 125 | 102 |
+| What the line leaves unsaid | 81 | 62 |
+
+- **Read by Claude on 18 lines:** most are equal; 3 or 4 are better at xhigh; medium has one slip ("tez-dheemi hui" of a car that only speeds up). Medium is used from now on.
+- **Against Claude's sample (18 lines):** 6 better, 6 equal, 5 worse, 1 incomplete in both. Claude's own sample had a fault BIE's did not: it showed
+  the answer 3.92 before the table that leads to it.
+- **What was missing is now asked for by code (#622):** how far or how many, on 4 of 18 lines; words the learner does not use, in 11 places. Not caught by code: a
+  picture that says something false (a magnifier over an instant); only the writer is told.
+- **The speed is not enough:** a chapter of 3,500 lines would take about 10 hours. Next: code fills what a model already knows, two or three parts run side by side.
+
+**Ten minutes were lost at the end of every VM job.** `ph26-b` took 20.4 minutes for 7.1 of writing; `ph25-e` 12.5 for 1.1. To add one folder the runner fetched the
+whole results branch (6.2 GB, 18,459 files). PR #623 fetches the list of files only: one second for the same commit prepared here (not measured on the VM yet).
+
+**Eight processes in `bie.saancha/1` (GPT-6.3 Astra; an answer key, private).** All eight pass BIE's checks; Claude checked their science and found no error in what they claim. The heights of the tides in one are set numbers, not a proof.
+
+| Wrong models made on purpose | caught before | caught with PR #624 |
+| --- | --- | --- |
+| Astra's 40 | 28 | 40 |
+| every single wreck code can make (598) | 424 | 584 |
+| of these, the wrong actor (150) | 80 | 139 |
+| of these, the wrong place (289) | 192 | 286 |
+| false alarms on 10 right models | 0 | 0 |
+
+- **What changed:** a step names who does it and the code holds that against where the actor stands; a model says what must be true at its end; "neutral" is a charge.
+- **It found a fault of our own:** the respiration model gave one water and one NAD⁺ to several amino acids, so only the first step ever ran. Corrected in #624.
+- **A limit:** only 21 of 61 Biology lines are a step of a process. The others (a definition, a comparison, a question) need a small list of kinds from which the AI
+  chooses and code writes; that is Astra's fourth task.
+
+**A rule written as "all but these" fails on what nobody listed.** The swell of a living picture was allowed for everything except a list of lifeless things, so a road and a
+board waved. It is now allowed only for a living thing in a course about the living (#625).
+
