@@ -8295,3 +8295,64 @@ as one body, with the ground beyond it taking up the difference and the membrane
 a browser test finds not one changed pixel in the membrane beside it. The beaker's liquid is laid on the photo by
 multiplying, so the glass's own light stays on it: it does not look flat.
 
+## 27 December 2026, 06:30: jobs ph21-a and ph21-b, and what the second pair of card films taught (PR #602)
+
+| | 2.2b (ph21-a) | 2.2e (ph21-b) |
+| --- | --- | --- |
+| used for making the cards? | yes, its earlier runs | no |
+| bar, written before the run | 9 or fewer | 12 or fewer, no number over a number |
+| problems at the first look | **4: met** | **63: not met** |
+| before the cards | 18; form alone 25; first cards 11 | 138 after its review (job ph19e) |
+| after the review | 8 (3 pins by choice, 5 still) | 25 (24 still, 1 pin) |
+| lines the review changed | 12 of 19 | 17 of 40 |
+| minutes, tokens | 60.3, 36.2 M | 53.5, 42.8 M |
+
+**Faults and what each became in code** (each with a test):
+
+| Fault | Now |
+| --- | --- |
+| 2.2e: 31 arrows from the working to a table's box, through the graph's and the table's numbers | `vastu.crossed`: a stroke that would run through the world's words becomes a ring at its target |
+| 2.2e: BIE's question card stood on the bar's own number | `under_the_question`: the form's check names what stands in the top 16 % on a line that asks |
+| A bar was at its value before the voice said it | `dheere`: an amount arrives as its number is said |
+| A number written into a table came without being seen | it comes in gold, a little larger, and settles |
+| 2.2b: the road's box read 3.84 m/s at Δt = 0.2 s where the script says 3.8408: the limit itself, on the lines that say it only comes nearer | `msPlaces`: decimals enough to stand apart from the limit, four at most |
+| "≠" came out as "=" and a loose stroke on the studio machine | five signs of Open Sans Bold (SIL OFL 1.1, 1.6 kB) in the page |
+| A gold ring over Zeno's, Newton's and Leibniz's faces | no ring on a face; the name instead |
+
+**Limits.** The look now counts a freshly written word as change, so part of 63 → 6 on the replay is the measure (11 by the
+old count). One run of each part.
+
+## 27 December 2026, 06:30: Astra's science review of Chapter 2's scripts, and what it says about BIE's checks
+
+- **What came:** `BIE-Physics-02` (Astra's independent review and prototype, not BIE): 1,141 claim sentences of the four
+  passed scripts, each graded; two working checkers (units with Pint; graphs from exact polynomials); a form for a fact.
+- **Checked by Claude:** the four scripts are the passed runs, byte for byte; its 29 tests and its counts (169 decided, 2
+  failed) come out the same here. Its review grades are its own reading, not the checkers' result: 7 of its 9 "wrong"
+  lines were found by reading.
+- **The nine "wrong" lines, Claude's own judgement:**
+
+| Line | Judgement |
+| --- | --- |
+| 2.1-k10: velocity and acceleration of each moment from a time table | wrong: only the average between two stations comes |
+| 2.2-k16: when velocity changes, "yeh dono alag nikalte hain" | wrong as said: at some moment they are equal |
+| 2.2-k18 (two lines): near a moment the thing cannot turn | wrong at the turn itself; right for a moment of motion, and line 13 has the turn |
+| 2.4-k20: "velocity har second badhti hai" with up plus | wrong: speed grows; the script's own k19 says it right |
+| 2.4-k26: "g metre mein hai" | wrong unit |
+| 2.4-k7: any three of the five give the other two | true with a condition: sometimes two answers |
+| 2.4-k13: with a zero too, the ball would stay | true with a condition: if it stayed zero |
+| 2.1-k3: "exam ke liye 24 ghante hi yaad rakho" | right in its place: two lines earlier the script gives 23 h 56 min and why |
+
+- **From the 117 "imprecise" lines** Claude takes three: 2.3 squared is 5.3, not 5.2 (2.4-k24); a hidden condition in the
+  70 m example (2.4-k5); velocity for speed on the way down (2.4-k16). Most of the rest ask for a caution a class does not need, or
+  differ from the book's own words; they stay, since a reviewer's findings never rewrite an approved script (S-18).
+- **What it means:** Claude wrote and checked these scripts and missed six wrong sentences, in five places, among about 1,100. Number checks
+  passed on all of them: the faults are in words (a scope, a sign, a unit), so more number checks will not find them. The
+  second reader stays (Navin, 24 December, 20:23: the science check is the two AIs').
+- **Taken into BIE:** units in `gati.jaanch` and a tolerance by the number's own size (PR #603). **Kept as an idea:** the
+  writer gives each claim's condition, quantity and unit with the script (Astra's form and rule S-20's fields are one
+  thing), so that code can hold a later line against an earlier one. The test for it is ready: do these records catch the
+  eleven lines above? **Not taken yet:** Pint; one
+  function reads the units of a motion, and a library comes when Heat or Chemistry needs one.
+- **Astra's Lab 03 and Lab 04** (bonds; an enzyme that closes): checked; the ways worth having are one real ball tinted by
+  code for every element, an enzyme closing with BIE's own `khulna`, and cut edges cleaned of the ground's colour. BIE's
+  own two pictures are drawn (job vastu-goli-a, ok); the bond as a pipe and the broken faces are not taken.
