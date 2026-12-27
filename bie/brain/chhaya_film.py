@@ -1781,6 +1781,7 @@ class Writer:
                        for t, x, y in self.big_here]
         self.big_here = []
         standing = {(b[0], b[1]) for b in vastu.boxes({k: dict(v, maan=dict(v["maan"], dikhe=1)) for k, v in now.items()}) if b[1]}
+        stood = [tuple(b[2:]) for b in vastu.boxes(now) if b[1]]           # the words here as the line begins: they go only as it is said
         changed, put = set(), []                        # put: the words this line writes, so the next ones keep off them
         for k, e in enumerate(row.get("karo") or []):   # the world's own things change first: marks go where they go
             got = things_change(now, e) if isinstance(e, dict) else None
@@ -1816,7 +1817,7 @@ class Writer:
         def clear(words, tries, size):
             """Where words stand clear of the world's things (its numbers, its bar): only in a world of things."""
             w, h = vastu.LETTER * size * len(words) + 0.6, size * 1.1
-            at = vastu.free_place(now, w, h, tries, put)
+            at = vastu.free_place(now, w, h, tries, put + stood, vastu.ASK_FOOT * vastu.HIGH / 100 if "?" in text else 1.2)
             put.append((at[0] - w / 2, at[1] * vastu.HIGH / 100 - h / 2, at[0] + w / 2, at[1] * vastu.HIGH / 100 + h / 2))
             return at
         for k, e in enumerate(row.get("karo") or []):

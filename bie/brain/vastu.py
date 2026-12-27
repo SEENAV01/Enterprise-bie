@@ -642,21 +642,85 @@ def boxes(world: dict) -> list:
     return out
 
 
-def free_place(world: dict, wide: float, high: float, tries: list, taken: list = ()) -> list:
-    """The first of ``tries`` (percent [x, y], the middle of a word) where a word of this size stands on nothing; the one
-    that covers least when none is clear. ``taken``: boxes of words already put there, in the world's unit."""
-    full = [b[2:] for b in boxes(world)] + [tuple(b) for b in taken]
-    best, least = None, None
-    for x, y in tries:
+FAINT = 0.3                        # a grid line or a light fill: words may stand on it
+APART = 0.5                        # the least room a written word keeps from the strokes and words round it
+
+
+def standing_on(world: dict) -> tuple:
+    """What a word may not stand on, in the world's unit: (the boxes of words, solid shapes and pictures; the strokes, each
+    as its short straight pieces). A curve is its own line, not the box round it: a graph's curve has a box as large as the
+    graph, so every place in it counted as taken and 17 of 2.2d's 28 first problems were words put on the axis's numbers
+    (job ph24-a, 27 December 2026)."""
+    solid, strokes = [], []
+    for naam, thing in world.items():
+        if not thing["maan"].get("dikhe", 1):
+            continue
+        x, y, size, on = _chain(world, thing)
+        for g in draw(thing["card"], thing["maan"], on):
+            if g["op"] < FAINT:
+                continue
+            a, pad = [(x if i % 2 == 0 else y) + v * size for i, v in enumerate(g["at"])], g.get("mota", 0.0) / 2 * size
+            if g["kind"] == "text":
+                w, h = LETTER * g["size"] * len(g["text"]) * size, g["size"] * 0.8 * size
+                left = a[0] - {"middle": w / 2, "end": w}.get(g["anchor"], 0.0)
+                solid.append((left, a[1] - h, left + w, a[1]))
+            elif g["kind"] in ("rect", "tasveer", "khulna"):
+                w, h = g["at"][2] * size, g["at"][3] * size
+                solid.append((a[0], a[1], a[0] + w, a[1] + h))
+            elif g["kind"] == "circle":
+                r = g["at"][2] * size
+                solid.append((a[0] - r, a[1] - r, a[0] + r, a[1] + r))
+            elif g["kind"] == "poly" and g.get("bhara"):
+                solid.append((min(a[0::2]), min(a[1::2]), max(a[0::2]), max(a[1::2])))
+            else:
+                dots = list(zip(a[0::2], a[1::2])) + ([(a[0], a[1])] if g["kind"] == "poly" else [])
+                strokes += [(p[0], p[1], q[0], q[1], pad) for p, q in zip(dots, dots[1:])]
+    return solid, strokes
+
+
+def _inside(stroke: tuple, box: tuple) -> float:
+    """How much of a straight stroke lies in a box (Liang and Barsky)."""
+    ax, ay, bx, by, pad = stroke
+    lo, hi = 0.0, 1.0
+    for p, q0, q1 in ((bx - ax, box[0] - pad - ax, box[2] + pad - ax), (by - ay, box[1] - pad - ay, box[3] + pad - ay)):
+        if abs(p) < 1e-9:
+            if q0 > 0 or q1 < 0:
+                return 0.0
+            continue
+        s, e = sorted((q0 / p, q1 / p))
+        lo, hi = max(lo, s), min(hi, e)
+    return max(0.0, hi - lo) * math.hypot(bx - ax, by - ay)
+
+
+def free_place(world: dict, wide: float, high: float, tries: list, taken: list = (), upar: float = 1.2) -> list:
+    """Where a word of this size stands on nothing: the first of ``tries`` (percent [x, y], its middle) that is clear, else
+    the clear place nearest the first of them, looked for over the whole picture; the place that covers least when none is
+    clear, and never a word while a stroke would do. ``taken``: boxes of words already put there, in the world's unit;
+    ``upar``: the height, in the same unit, that the top of the picture is kept for (a question line's card)."""
+    solid, strokes = standing_on(world)
+    solid += [tuple(b) for b in taken]
+
+    def at(x, y):
         cx = max(wide / 2 + 1, min(99 - wide / 2, float(x)))
-        cy = max(high / 2 + 1.2, min(HIGH * 0.86 - high / 2, float(y) * HIGH / 100))      # the subtitle has the foot
-        a = (cx - wide / 2, cy - high / 2, cx + wide / 2, cy + high / 2)
-        over = sum(max(0.0, min(a[2], b[2]) - max(a[0], b[0])) * max(0.0, min(a[3], b[3]) - max(a[1], b[1])) for b in full)
-        if least is None or over < least - 1e-9:
-            best, least = [round(cx, 2), round(cy * 100 / HIGH, 2)], over
-        if over <= 0:
+        cy = max(high / 2 + upar, min(HIGH * 0.86 - high / 2, float(y) * HIGH / 100))      # the subtitle has the foot
+        a = (cx - wide / 2 - APART, cy - high / 2 - APART, cx + wide / 2 + APART, cy + high / 2 + APART)
+        over = sum(max(0.0, min(a[2], b[2]) - max(a[0], b[0])) * max(0.0, min(a[3], b[3]) - max(a[1], b[1])) for b in solid)
+        return over * 10 + sum(_inside(s, a) for s in strokes), cx, cy
+
+    best = None
+    for x, y in tries:
+        got = at(x, y)
+        if best is None or got[0] < best[0] - 1e-9:
+            best = got
+        if got[0] <= 0:
             break
-    return best
+    if best[0] > 0:
+        _, nx, ny = at(*tries[0])
+        near = lambda q: math.hypot(q[1] - nx, (q[2] - ny) * 1.6)         # a word beside its thing reads as its name; far above, not
+        spots = [at(x, y) for x in range(4, 97, 2) for y in range(4, 87, 2)]
+        clear = [q for q in spots if q[0] <= 0]
+        best = min(clear, key=near) if clear else min([best, *spots], key=lambda q: (round(q[0], 1), near(q)))
+    return [round(best[1], 2), round(best[2] * 100 / HIGH, 2)]
 
 
 def crossed(world: dict, a: list, b: list) -> list:

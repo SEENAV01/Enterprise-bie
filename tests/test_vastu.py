@@ -1,5 +1,6 @@
 """The thing cards (bie/brain/vastu.py): one card, any state its card allows, by code, with no new picture."""
 import json
+import math
 import sys
 import tempfile
 import unittest
@@ -160,6 +161,53 @@ class AWorldOfThings(unittest.TestCase):
         w = vastu.things(LIMIT)
         at = vastu.free_place(w, 30, 4, [[50, 66], [50, 9]])                   # on the bar's own number, or above it all
         self.assertEqual(at, [50, 9])
+
+    GRAPH = {"tasveer": "neela", "cheezein": [
+        {"naam": "graph", "card": "naap.graph", "x": 50, "y": 36, "maan": {"x_se": 2, "x_tak": 6, "x_kadam": 0.5, "y_se": 0, "y_tak": 20,
+                                                                         "y_kadam": 2, "chaudai": 64, "unchai": 30}},
+        {"naam": "Curve", "card": "naap.vakra", "par": "graph", "maan": {"d": 0.08, "se": 2, "tak": 6}},
+        {"naam": "P", "card": "naap.bindu", "par": "graph", "maan": {"maan": 4, "uncha": 5.12, "naam": "P", "ank": 0}}]}
+
+    def test_a_curve_is_its_line_not_the_box_round_it(self):
+        """Job ph24-a (2.2d, 27 December 2026): every place in the graph counted as taken, so words went onto the axis's
+        numbers, 14 times in one film."""
+        w = vastu.things(self.GRAPH)
+        x, y = vastu.spot(w, "P")
+        for said in ("v (4 s) = tangent ka slope", "thodi kam jhuki", "average (3.5–4.5 s)"):
+            wide, high = vastu.LETTER * 2.1 * len(said) + 0.6, 2.3
+            at = vastu.free_place(w, wide, high, [[x, y - 8], [x, y + 11], [x + 12, y - 8]])
+            cx, cy = at[0], at[1] * vastu.HIGH / 100
+            box = (cx - wide / 2, cy - high / 2, cx + wide / 2, cy + high / 2)
+            solid, strokes = vastu.standing_on(w)
+            self.assertFalse([b for b in solid if min(box[2], b[2]) > max(box[0], b[0]) and min(box[3], b[3]) > max(box[1], b[1])], said)
+            self.assertFalse([s for s in strokes if vastu._inside(s, box)], said)
+            self.assertLess(math.hypot(cx - x, cy - y * vastu.HIGH / 100), 22, said)          # and still beside its thing
+
+    def test_a_word_on_a_line_that_asks_keeps_off_the_question_card(self):
+        w = vastu.things(self.GRAPH)
+        self.assertLess(vastu.free_place(w, 20, 3, [[50, 4]])[1], 12)
+        foot = vastu.ASK_FOOT * vastu.HIGH / 100
+        self.assertGreaterEqual(vastu.free_place(w, 20, 3, [[50, 4]], (), foot)[1] * vastu.HIGH / 100 - 1.5, foot - 0.01)
+
+    def test_every_number_of_the_vertical_axis_is_written(self):
+        """Time from 2 s: the 2 of "har 2 m par ek nishaan" was left out, being the time axis's first number (ph24-a)."""
+        said = lambda maan: [g["text"] for g in vastu.draw(vastu.cards()["naap.graph"], maan) if g["kind"] == "text" and g["anchor"] == "end"]
+        self.assertEqual(said(self.GRAPH["cheezein"][0]["maan"])[:3], ["0", "2", "4"])
+        self.assertNotIn("0", said({"x_se": 0, "x_tak": 6, "y_se": 0, "y_tak": 20}))          # one 0 at the corner is enough
+        self.assertIn("0", said({"x_se": 0, "x_tak": 6, "y_se": -10, "y_tak": 10}))
+
+    def test_a_narrow_bar_has_its_name_beside_it(self):
+        """The name stood above the bar, tied to it by a small line, and lay on the number over it (ph24-a, lines 21 to 24)."""
+        def bar(shuru, lambai):
+            w = vastu.things({"tasveer": "neela", "cheezein": [self.GRAPH["cheezein"][0], {"naam": "Δt patti", "card": "naap.patti", "par": "graph",
+                              "dy": 25, "maan": {"shuru": shuru, "lambai": lambai, "mota": 2, "naam": "Δt", "ikai": "s"}}]})
+            b = {bool(x[1]): x for x in vastu.boxes(w) if x[0] == "Δt patti"}
+            self.assertEqual(vastu.crowded(w), [])
+            return b[False], b[True]
+        for shuru, lambai, side in ((3.75, 0.5, 1), (3.995, 0.01, 1), (5.7, 0.3, -1)):
+            green, name = bar(shuru, lambai)
+            self.assertGreater((name[2] - green[4]) * side if side > 0 else green[2] - name[4], 0.5)
+            self.assertLess(abs((name[3] + name[5]) / 2 - (green[3] + green[5]) / 2), 1.0)
 
     def test_two_words_on_one_place_are_named(self):
         w = vastu.things(LIMIT)

@@ -81,17 +81,6 @@
    "rang": "rang"
   },
   {
-   "kab": "ank * chhota",
-   "line": [
-    "x0 + w / 2",
-    "ym - mota / 2 - 0.4",
-    "x0 + w / 2 + 1.6",
-    "ym - mota / 2 - 2"
-   ],
-   "mota": 0.2,
-   "rang": "rang"
-  },
-  {
    "kab": "ank * (1 - chhota)",
    "text": "{naam} = {lambai|~4} {ikai}",
    "at": [
@@ -102,14 +91,25 @@
    "rang": "white"
   },
   {
-   "kab": "ank * chhota",
+   "kab": "ank * chhota * (XH(0) + 8 - x1 >= 14)",
    "text": "{naam} = {lambai|~4} {ikai}",
    "at": [
-    "x0 + w / 2 + 2",
-    "ym - mota / 2 - 1.9"
+    "x1 + 1.4",
+    "ym + 0.85"
    ],
    "size": 2.5,
    "anchor": "start",
+   "rang": "white"
+  },
+  {
+   "kab": "ank * chhota * (XH(0) + 8 - x1 < 14)",
+   "text": "{naam} = {lambai|~4} {ikai}",
+   "at": [
+    "x0 - 1.4",
+    "ym + 0.85"
+   ],
+   "size": 2.5,
+   "anchor": "end",
    "rang": "white"
   }
  ],
