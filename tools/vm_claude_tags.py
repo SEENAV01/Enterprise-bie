@@ -152,6 +152,11 @@ EXAMPLE of a soch (a few lines of {example_name}, another heading; learn how it 
 SOCH_MODEL = """
 THE HEADING'S MOTION MODEL (one motion, held by BIE as data: ask it, never work a number out yourself):
 {model}
+Because this heading has one, each soch file also has "kiska", beside "lines": for every vastu-kosh name that stands in this
+film's pal, whose it is: a thing of the model above, or "" when it is nobody's motion ({{"Curve": "gaadi", "Velocity teer": "cheez",
+"Newton": ""}}). A graph, a chord, an arrow, a speedometer, a table and a formula card do not say it themselves, and BIE draws them
+from the motion of the thing you name. Where one name is another thing's on a line, that moment carries its own "kiska"
+("Gaadi" is one car in the first story and another in the next). Name the thing the line speaks of, never the last one.
 """
 
 MODEL = """

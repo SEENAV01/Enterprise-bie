@@ -21,7 +21,7 @@ def moment(word, what="Chord", act="chamakna", seen="chord chamke"):
 
 
 def right() -> dict:
-    return {"schema": soch.SCHEMA, "film": "h2-2x", "lines": [
+    return {"schema": soch.SCHEMA, "film": "h2-2x", "kiska": {"Gaadi": "gaadi", "Chord": "gaadi"}, "lines": [
         {"n": 1, "ankahi": ["Photo 3 s aur 5 s ki hain; slope 3.92 m/s hai."], "kise": {"dono": "3 s wali photo aur 5 s wali photo"},
          "pal": [moment("photo", "Gaadi", "dikhna", "do photo"), moment("slope", seen="3.92 m/s likha aaye")],
          "maan": [{"kya": "bada average", "puch": {"ausat_v": "gaadi", "t": [3, 5]}, "likho": "3.92 m/s", "screen": True}]},
@@ -147,6 +147,20 @@ class Soch(unittest.TestCase):
         form["lines"].append({"n": 4, "ankahi": [], "kise": {}, "maan": [], "pal": [moment("nikli", "Gaadi", "naapna", "meter khule: 3.84 m/s")]})
         self.assertEqual(soch.check(form, tags, texts, [*POINTS, "2.2-k2"], self.model), [])
         self.assertIn("before he has found it", self.wrong(lambda f: f["baatein"][1]["khel"].update(lakshya="3.84 m/s speed pakdo.")))
+
+    def test_whose_each_thing_is_is_said_and_never_guessed(self):
+        # 2.2f: the ball's lines, and "Graph", "Teer" that name nobody: a join that kept the last thing drew the car's graph
+        self.assertIn("kiska: an object that says whose each thing is", self.wrong(lambda f: f.pop("kiska")))
+        self.assertIn("kiska: whose are Chord?", self.wrong(lambda f: f["kiska"].pop("Chord")))
+        self.assertIn("kiska: Chord: 'gola' is not a thing of the motion model", self.wrong(lambda f: f["kiska"].update(Chord="gola")))
+        self.assertIn("line 1: kiska 'gola' is not", self.wrong(lambda f: f["lines"][0]["pal"][0].update(kiska="gola")))
+        ball = lambda f: f["lines"][0]["pal"][0].update(kiska="cheez") or f["lines"][0]["pal"][1].update(kiska="cheez")
+        self.assertIn("line 1: maan bada average asks about gaadi, and what the line shows is cheez's", self.wrong(ball))
+        self.assertEqual(self.wrong(lambda f: f["lines"][1]["pal"][0].update(kiska="cheez")), "")      # another's on one line, said there
+        self.assertIn("what the line shows is nobody's", self.wrong(lambda f: f["kiska"].update(Gaadi="", Chord="")))
+        self.assertEqual(soch.malik({"kiska": {"Teer": "plus"}}, {"cheez": "Teer"}), "plus")
+        self.assertEqual(soch.malik({"kiska": {"Teer": "plus"}}, {"cheez": "Teer", "kiska": "minus"}), "minus")
+        self.assertEqual(soch.malik_problems({"lines": [{"n": 1, "pal": [{"cheez": "Mitochondria"}]}]}, None), [])    # no motion, nothing asked
 
     def test_a_number_the_voice_says_is_seen(self):
         def lost(line, *moments, maan=(), dekhna=""):

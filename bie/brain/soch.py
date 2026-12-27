@@ -15,6 +15,11 @@ he does with it in a game, or where it goes in the notes. Each maker had to gues
   ``kyun`` (why it is true), ``galat`` (the wrong thought and what breaks it), ``khel`` (what the learner does, each
   wrong try with its own reason, the same idea asked again; or why no game) and ``notes`` (which kinds of box it becomes).
 
+A heading with a motion model says one thing more: ``kiska``, whose each thing of the film is ({"Curve": "gaadi", "Velocity teer":
+"cheez", "Newton": ""}), and on a moment whose it is there when it differs. "Graph", "Teer" and "Speedometer" do not say it
+themselves; 58 of 71 lines of 2.2f and 2.2g could not be joined to a motion for want of it, and a join that guesses puts the car's
+graph under the ball's line (Astra's sixth task, 27 December 2026).
+
 The writer never works a number out for BIE: it says how (an ask of the heading's motion model, or a sum) and code works
 it out. ``check`` names every way the form is incomplete or wrong. It cannot tell whether a reason is good teaching; that
 stays with a reader. No AI is asked here, and nothing is written for one chapter or one subject. ``shart``, a reason for
@@ -489,6 +494,40 @@ def baat_problems(baat: dict, lines: dict, chaal: set, khaana: set, hidden: list
     return out
 
 
+def malik(soch: dict, moment: dict) -> str:
+    """Whose this moment's thing is, a thing of the heading's motion model, or "" when it is nobody's motion."""
+    own = moment.get("kiska")
+    return str(own if own is not None else (soch.get("kiska") or {}).get(moment.get("cheez")) or "")
+
+
+def malik_problems(soch: dict, model: dict | None) -> list:
+    """What is not said, or said wrong, of whose each thing is; and a line that asks about one thing while everything it shows
+    is another's. Only where the heading has a motion model: elsewhere there is nobody to name."""
+    from .saancha import gati
+    movers = list((model or {}).get("gati") or {})
+    if not movers:
+        return []
+    said, rows = soch.get("kiska"), [r for r in soch.get("lines") or [] if isinstance(r, dict)]
+    who = f"a thing of the motion model ({', '.join(movers)}), or \"\" for one that is nobody's motion"
+    moments = {id(r): [p for p in r.get("pal") or [] if isinstance(p, dict)] for r in rows}
+    used = list(dict.fromkeys(str(p.get("cheez")) for r in rows for p in moments[id(r)] if p.get("cheez")))
+    if not isinstance(said, dict):
+        return [f"kiska: an object that says whose each thing is, {who}: {', '.join(used)}"]
+    out, left = [], [c for c in used if not isinstance(said.get(c), str)]
+    if left:
+        out.append(f"kiska: whose are {', '.join(left)}? each is {who}")
+    out += [f"kiska: {c}: {w!r} is not {who}" for c, w in said.items() if w and w not in movers]
+    for r in rows:
+        out += [f"line {r.get('n')}: kiska {p['kiska']!r} is not {who}" for p in moments[id(r)] if p.get("kiska") and p["kiska"] not in movers]
+        there = {malik(soch, p) for p in moments[id(r)]} - {""}
+        for entry in [e for e in r.get("maan") or [] if isinstance(e, dict) and isinstance(e.get("puch"), dict)]:
+            asked = {c for v in entry["puch"].values() for c in (v if isinstance(v, list) else [v]) if c in movers}
+            if asked and not asked & there:
+                out.append(f"line {r.get('n')}: maan {entry.get('kya')} asks about {', '.join(sorted(asked))}, and what the line shows is "
+                           + (f"{', '.join(sorted(there))}'s" if there else "nobody's") + ": say in kiska whose it is, or ask about the thing that is shown")
+    return list(dict.fromkeys(out))
+
+
 def khokhla(rows: list, texts: list) -> list:
     """A form that is filled but not thought out (another AI's filling of 2.2, 27 December 2026: one sentence stood on 200 of
     201 lines, and every check of its own passed it): one picture on many lines, one unsaid thing on two lines, or the
@@ -568,7 +607,7 @@ def check(soch: dict, tags: dict, texts: list, points: list, model: dict | None 
             if any(_same(q, s) for t in seen for s in numbers(t)):
                 own.append(f"{value} is held back since line {since}, and this line's picture shows it")
         out += [f"line {n}: {p}" for p in dict.fromkeys(own)]
-    out += khokhla(given, texts)
+    out += khokhla(given, texts) + malik_problems(soch, model)
     whose, said = {}, soch.get("baatein") or []
     for n, point in enumerate(points, 1):
         if point:
