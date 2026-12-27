@@ -1,0 +1,25 @@
+{
+ "job": "bie.vm-job/1",
+ "section": "studio",
+ "stage": "script",
+ "maker": "claude",
+ "from_run": "https://raw.githubusercontent.com/SEENAV01/Enterprise-bie/blindtest-results/runs/vm-ph4-motion-22-fresh-brain-studio",
+ "chapter_map": "https://raw.githubusercontent.com/SEENAV01/Enterprise-bie/blindtest-results/runs/vm-ph2b-motion-naksha-brain-studio",
+ "course": "NEET / JEE + Class 11 Physics (NCERT), Chapter 2: Motion in a Straight Line",
+ "language": "Hinglish",
+ "max_inr": 1,
+ "id": "ph22-b-script-22-science",
+ "videos": "h2-2",
+ "fresh": true,
+ "fixes": {
+  "h2-2": {
+   "finding": "Navin passed this script on 25 December 2026; its story, misaal, order and voice stay. An independent science check (Astra, 27 December 2026; each finding checked again by Claude) found only the sentences below. Change as few words as you can, one line for one line (no line added or taken out, so that the numbers' records keep their places). 2.2-k16 line 6: 'tab yeh dono alag nikalte hain' is too wide: even when velocity changes, at some moment it does equal the average (this script's 2.4 uses exactly that for constant acceleration). Say that then the velocity of EVERY moment is no longer equal to the average. 2.2-k18 lines 11 and 12: 'itne chhote samay mein cheez mud hi nahi paati' is not true at the turning moment itself, which line 13 rightly treats apart: round the turn every interval, however small, holds the turn. Say it of a moment when the thing is moving (velocity not zero): near it a small enough interval holds no turn, so path length and the magnitude of displacement are equal there; line 13 then completes the turning moment, as it already does.",
+   "lines": [
+    "Par jab velocity badalti hai, jaise hamari pehli gaadi mein, tab yeh dono alag nikalte hain.",
+    "Aapne socha hoga ki ek pal ke aaspaas itne chhote samay mein cheez mud hi nahi paati, aur yahi asli wajah hai.",
+    "Speed aur velocity dono limit se nikalti hain, jab Δt zero ki taraf jaata hai. Itne chhote interval mein path length aur displacement ka magnitude barabar ho jaate hain, isliye unki limit bhi barabar hai."
+   ]
+  }
+ },
+ "note": "Science check of the four passed scripts (Astra's Prompt 3, checked by Claude): only these sentences, under the line guard; the passed script stays the film's source until Navin has seen the lines."
+}

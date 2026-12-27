@@ -1,0 +1,23 @@
+{
+ "job": "bie.vm-job/1",
+ "section": "studio",
+ "stage": "script",
+ "maker": "claude",
+ "from_run": "https://raw.githubusercontent.com/SEENAV01/Enterprise-bie/blindtest-results/runs/vm-ph3f-motion-21-fresh-fix-brain-studio",
+ "chapter_map": "https://raw.githubusercontent.com/SEENAV01/Enterprise-bie/blindtest-results/runs/vm-ph2b-motion-naksha-brain-studio",
+ "course": "NEET / JEE + Class 11 Physics (NCERT), Chapter 2: Motion in a Straight Line",
+ "language": "Hinglish",
+ "max_inr": 1,
+ "id": "ph22-a-script-21-science",
+ "videos": "h2-1",
+ "fresh": true,
+ "fixes": {
+  "h2-1": {
+   "finding": "Navin passed this script on 25 December 2026; its story, misaal, order and voice stay. An independent science check (Astra, 27 December 2026; each finding checked again by Claude) found only the sentences below. Change as few words as you can, one line for one line (no line added or taken out, so that the numbers' records keep their places). 2.1-k10 line 2: a time table gives places and times; from them only the AVERAGE velocity between two stations comes, not the velocity or acceleration of each moment (two different motions can pass the same stations at the same times). Say that of the line's second sentence.",
+   "lines": [
+    "Usme likha hota hai ki train kis station par kitne baje pahunchegi: yaani kab, aur kahan. Velocity aur acceleration usme likhe nahi hote; unhe inhi jagahon aur samayon se nikaala jaata hai."
+   ]
+  }
+ },
+ "note": "Science check of the four passed scripts (Astra's Prompt 3, checked by Claude): only these sentences, under the line guard; the passed script stays the film's source until Navin has seen the lines."
+}

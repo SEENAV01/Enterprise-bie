@@ -1,0 +1,29 @@
+{
+ "job": "bie.vm-job/1",
+ "section": "studio",
+ "stage": "script",
+ "maker": "claude",
+ "from_run": "https://raw.githubusercontent.com/SEENAV01/Enterprise-bie/blindtest-results/runs/vm-ph5-motion-24-fresh-brain-studio",
+ "chapter_map": "https://raw.githubusercontent.com/SEENAV01/Enterprise-bie/blindtest-results/runs/vm-ph2b-motion-naksha-brain-studio",
+ "course": "NEET / JEE + Class 11 Physics (NCERT), Chapter 2: Motion in a Straight Line",
+ "language": "Hinglish",
+ "max_inr": 1,
+ "id": "ph22-c-script-24-science",
+ "videos": "h2-4",
+ "fresh": true,
+ "fixes": {
+  "h2-4": {
+   "finding": "Navin passed this script on 25 December 2026; its story, misaal, order and voice stay. An independent science check (Astra, 27 December 2026; each finding checked again by Claude) found only the sentences below. Change as few words as you can, one line for one line (no line added or taken out, so that the numbers' records keep their places). 2.4-k5 line 10: the 10 m of the first second in line 11 needs its velocity to rise evenly from 0 to 20; say 'barabar badhte hue' (or the like). 2.4-k7 line 12: any three of the five do not always give ONE answer: with v₀, a and x there can be two times (a ball passes 15 m going up and coming down). Keep the useful rule and add in a few words that sometimes two answers come and the question tells which one fits. 2.4-k13 line 12: a zero for one moment would not hold the ball there; it would stay only if a became zero AND stayed zero. A word or two is enough ('zero hi rehta'). 2.4-k16 line 2: up is plus here, so the velocity at that moment is −20 m/s; 20 m/s is its speed. Say speed (the next sentence gives the direction). 2.4-k20 line 12: up is plus and the graph goes to −49 m/s, so the velocity goes down (more and more minus) while the SPEED grows; the graph bends because the speed grows. Say speed, not velocity (this script's own k19 line 8 says it right). 2.4-k24 line 3: 2.3 squared is 5.3 (5.29), not 5.2; the 5.2 is (25/11) squared. Say 2.27 guna and its square, or keep the unrounded ratio, so that the learner's own sum agrees. 2.4-k26 line 4: 'g metre mein hai' is wrong: g is in m/s². Say that g's unit m/s² has metre in it, so the length too goes in metre: 21.0 cm = 0.210 m.",
+   "lines": [
+    "Ek doosri gaadi socho: woh pehle second mein 0 se 20 m/s pakad leti hai. Phir teen second 20 par hi chalti hai.",
+    "Paanch mein se koi teen cheezein pata hon, toh baaki do nikal aati hain.",
+    "Par us pal bhi a zero nahi hota; woh tab bhi −10 m/s² hai. Agar a bhi zero ho jaata, toh ball wahin hawa mein ruki reh jaati.",
+    "Us waqt uski velocity 20 m/s hai, theek utni jitni se woh phenki gayi thi. Bas disha ab neeche ki hai.",
+    "Phir woh tedhi kyon hoti jaati hai? Woh isliye tedhi hoti jaati hai, kyunki velocity har second badhti hai, toh har agle second zyada doori tay hoti hai.",
+    "Haan, yeh square wale niyam se lagbhag mel khata hai. 11 se 25 m/s par velocity lagbhag 2.3 guna hui, aur 2.3 ka square lagbhag 5.2 hai.",
+    "Pehle units milao: g metre mein hai, toh 21.0 cm ko 0.21 m likho."
+   ]
+  }
+ },
+ "note": "Science check of the four passed scripts (Astra's Prompt 3, checked by Claude): only these sentences, under the line guard; the passed script stays the film's source until Navin has seen the lines."
+}
