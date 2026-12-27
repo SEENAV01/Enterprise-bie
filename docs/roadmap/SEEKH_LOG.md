@@ -8739,3 +8739,16 @@ for their line though every number on them was right:
   state is not the film: two faults (a ring over the place where P would be, a cross that came before the graph had opened) showed only in motion.
 - `tools/kachcha_film.py`: signs wait till what they stand on has come to rest; a narrow screen shows the script as a list with ✓ and ✗.
 - **Limits:** the lists of things are still Claude's sample; lines in other worlds (roads, pictures) are not in this film; six lines were watched in motion, the others at their end. Maturity: IMPLEMENTED.
+
+## 28 December 2026, 02:15: a number that belongs to the line before (Navin, 01:39, on 2.2d line 24)
+
+**What he saw:** "Har interval t₁ = t − Δt/2 par shuru hota hai" over "Δt = 0.01 s", the last value of line 23, a bar too thin to have two ends. Code had marked the line as not done, for another
+reason (t₁ and t₂ written nowhere), and still showed the wrong number.
+
+- **Every number that stands on a screen without being said on its line was listed: 32 lines.** Most belong there (the same interval goes on). Three did not: 2.2d 24, and 2.2g 22 and 23, where "Δt = 2 s"
+  came out of the list of things and neither the voice nor the form had ever given it.
+- **Now:** a line about every interval, or any moment, shows a bar wide enough to see, with its name only, and the form's words at its two ends; a number is written only once the voice or the form
+  has given it; "Δt = 2.0 s, 1.0 s, 0.5 s, 0.1 s aur 0.01 s" is a bar that steps through each as it is said; a table does not leave for lines that come back to it soon (half the picture stood empty);
+  a full board drops the line the voice says nothing of, not the formula it is explaining.
+- **A fault of this very change, found by looking at every line again:** the fifth column was spoken of and the third one lit, and the line was called done. The lit column is now held to the one the voice names.
+- **The count:** 102 of 161 (97 before).

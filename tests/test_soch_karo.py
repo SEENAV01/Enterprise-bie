@@ -133,7 +133,7 @@ class SochKaro(unittest.TestCase):
         _, left, at = film(rows, board)
         self.assertEqual(list(left), [2])
         self.assertIn("say in tak the very line that is written on Board", left[2][0])
-        self.assertEqual((at[4]["Board"]["p1"], at[4]["Board"]["p2"], at[4]["Board"]["roshan_p"]), ("v = u + 2 t", "t = 3", 2))
+        self.assertEqual((at[4]["Board"]["p1"], at[4]["Board"]["p2"], at[4]["Board"]["roshan_p"]), ("v = u + at", "v = u + 2 t", 3))      # it is given as many lines as its point writes: the formula stays
 
     def test_the_wrong_things_graph_and_a_missing_thing_are_named(self):
         form_line = [("Gola 4 s par kahan hai", pal("Gola", "Curve", "chamakna"))]
@@ -275,6 +275,48 @@ class SochKaro(unittest.TestCase):
         self.assertFalse([e for e in entries["1"] if e.get("chamke")])                                      # a ring at a curve's middle points at a point
         self.assertIn({"kaato": "Chord AB: sira", "shabd": "chord AB"}, entries["2"])
         self.assertIn({"likho": "✕ 4 s ki velocity", "par": "P", "shabd": "velocity"}, entries["3"])        # the words are crossed, not the point
+
+    # Navin, 28 December 2026, 01:39, on 2.2d line 24: "Same delta t = 0.01 sec screen par rehta hai wali galti shayad yha bhi hai"
+    def test_a_line_about_every_interval_carries_no_ones_number(self):
+        rows = [("Ab interval lo: Δt = 2.0 s, 1.0 s, 0.5 s, 0.1 s aur 0.01 s", pal("Δt = 2.0 s", "Interval", "roop badalna", "patti 2.0 se 0.01 s tak ek ke andar ek", "Δt = 0.01 s")),
+                ("Har interval t₁ = t − Δt/2 par shuru hota hai, aur t₂ = t + Δt/2 par khatam", pal("t₁ = t − Δt/2", "Interval", "dikhna", "patti ke baayein sire par t₁ = t − Δt/2"),
+                 pal("t₂ = t + Δt/2", "Interval", "dikhna", "daayein sire par t₂ = t + Δt/2")),
+                ("Ab Δt = 0.5 s wala dekho", pal("Δt = 0.5 s", "Interval", "roop badalna", "patti sikude", "Δt = 0.5 s"))]
+        entries, left, at = film(rows)
+        self.assertEqual(left, {})
+        self.assertEqual([(e["shabd"], e["maan"]["lambai"]) for e in entries["1"] if "lambai" in (e.get("maan") or {})], [("1.0 s", 1.0), ("0.5 s", 0.5), ("0.1 s", 0.1), ("0.01 s", 0.01)])      # it comes 2 s wide
+        self.assertEqual((at[2]["Interval"]["sirf_naam"], at[2]["Interval"]["lambai"]), (1, 2.0))            # one wide enough to see its two ends, and only its name
+        self.assertEqual([(e["likho"], e["par"]) for e in entries["2"] if e.get("likho")], [("t₁ = t − Δt/2", "Interval: shuru"), ("t₂ = t + Δt/2", "Interval: sira")])
+        self.assertEqual((at[3]["Interval"]["sirf_naam"], at[3]["Interval"]["lambai"]), (0, 0.5))
+
+    def test_a_number_nobody_has_given_is_not_written(self):
+        # 2.2g lines 22 and 23: "chhota interval lo" over "Δt = 2 s", a number out of the list of things
+        rows = [("Pal ke dono taraf barabar, chhota interval lo", pal("dono taraf", "Interval", "dikhna", "P ke dono taraf barabar patti")),
+                ("Us interval ki average velocity nikalo", pal("average velocity", "Chord AB", "naapna", "chord par Δx/Δt ki seedhi")),
+                ("Jaise Δt = 2 s par", pal("Δt = 2 s", "Interval", "chamakna", "patti chamke"), pal("par", "Chord AB", "naapna", "chord par seedhi"))]
+        _, _, at = film(rows)
+        self.assertEqual((at[1]["Interval"]["sirf_naam"], at[2]["Tikona"]["dikhe"], at[2]["Tikona"]["ank"]), (1, 1, 0))
+        self.assertEqual((at[3]["Interval"]["sirf_naam"], at[3]["Tikona"]["ank"]), (0, 1))
+
+    def test_a_table_does_not_blink_and_two_columns_are_lit_in_turn(self):
+        name = "Table 1"
+        things = [{"naam": "Table", "card": "naap.talika", "maan": {"khaane": 3, "panktiyan": 2, "naam": "Δt | t₁ | t₂", "p1": "2.0 | 3.0 | 5.0", "p2": "1.0 | 3.5 | 4.5"}},
+                  {"naam": "Card", "card": "naap.board", "maan": {"panktiyan": 3}}]
+        rows = [("Yeh khaali table hai", pal("khaali table", "Table", "dikhna", "khaali table")),
+                ("Formula hai x = 0.08 t³, x metre mein", pal("x = 0.08 t³", "Card", "dikhna", "card: x = 0.08 t³"), pal("metre", "Card", "dikhna", "x ke saath m, t ke saath s")),
+                ("Doosre aur teesre mein t₁ aur t₂ hain", pal("t₁ aur t₂", "Table", "chamakna", "doosra t₁ (s), teesra t₂ (s) chamke"))]
+        entries, left, at = film(rows, things, name, points=["k1", "k2", "k2"])
+        self.assertEqual((left, [at[n]["Table"]["dikhe"] for n in (1, 2, 3)], at[2]["Card"]["p2"]), ({}, [1, 1, 1], "x (m), t (s)"))
+        self.assertEqual([e["maan"]["roshan_k"] for e in entries["3"] if "roshan_k" in (e.get("maan") or {})], [2, 3])
+
+    def test_the_column_the_voice_names_is_the_one_that_is_lit(self):
+        name = "Table 1"
+        things = [{"naam": "Table", "card": "naap.talika", "maan": {"khaane": 5, "panktiyan": 2, "naam": "Δt | t₁ | t₂ | x(t₁) | x(t₂)", "p1": "2.0 | 3.0 | 5.0 | 2.16 | 10.0", "p2": "1.0 | 3.5 | 4.5 | 3.43 | 7.29", "dikhe": 1}}]
+        line = "Chauthe aur paanchve column mein positions hain: x(t₁) = 0.08 t₁³ aur x(t₂) = 0.08 t₂³"
+        entries, left, _ = film([(line, pal("x(t₁) = 0.08 t₁³", "Table", "chamakna", "chautha column x(t₁) (m) apne formula ke saath"), pal("x(t₂) = 0.08 t₂³", "Table", "chamakna", "paanchva column x(t₂) (m)"))], things, name)
+        self.assertEqual((left, [e["maan"]["roshan_k"] for e in entries["1"] if "roshan_k" in (e.get("maan") or {})]), ({}, [4, 5]))
+        _, left, _ = film([(line, pal("x(t₂) = 0.08 t₂³", "Table", "chamakna", "teesra column chamke"))], things, name)
+        self.assertIn("the voice speaks of column 4, 5 and what is lit is 3", left[1])
 
     def test_everything_stands_in_the_picture_without_words_on_words(self):
         for things in (THINGS, [{"naam": "Board", "card": "naap.board", "maan": {"panktiyan": 3}},

@@ -300,6 +300,12 @@ def zoom(world: dict, naam: str, times: float, first: dict) -> list:
     return out
 
 
+def soch_place(text: str, word: str) -> int:
+    """Where a moment's word stands in its line; the beginning when it is not found."""
+    from . import sawaal
+    return max(0, sawaal._plain(text).find(sawaal._plain(word or "")))
+
+
 def lines(form: dict, spec: dict, rows: list, texts: list) -> tuple:
     """({"n": [entries of the film form]}, report): each moment of the soch in the film form's words, on what stands then.
     ``rows`` are the soch's lines of this world; a line of another world is left to whoever shows it."""
@@ -384,8 +390,8 @@ def lines(form: dict, spec: dict, rows: list, texts: list) -> tuple:
             if rekha and (verb == "chamakna" or (len(entries) == before and not times and not one.get("tak") and not one.get("likhna") and verb != "mitna")):
                 put(naam, {"roshan": 1}, word)         # a line glows whole; a ring at its middle points at another point (28 December 2026)
                 lit.append(naam)
-            elif world[naam]["card"]["id"] in ("naap.board", "naap.talika") and one.get("tak"):
-                pass
+            elif world[naam]["card"]["id"] in ("naap.board", "naap.talika") and (one.get("tak") or verb == "dikhna" and re.search(r"(?i)\bkhaali\b", str(one.get("dekha") or one.get("dikhe") or ""))):
+                pass                                   # "khaali table": it stands there, empty, as it is asked for
             elif world[naam]["card"]["id"] in ("naap.board", "naap.talika") and not one.get("tak") and not one.get("likhna") and was == world[naam]["maan"] and verb != "mitna":
                 report.append(f"line {n}: {word!r}: nothing on {naam} is written or lit: say which line or box")      # a ring round the middle of a board says nothing
             elif verb == "chamakna" or (len(entries) == before and not times and not one.get("tak") and not one.get("likhna") and verb != "mitna"):
@@ -408,6 +414,13 @@ def lines(form: dict, spec: dict, rows: list, texts: list) -> tuple:
         def kept(now):
             """A number the form keeps from the learner for now (``screen`` false): he is to find it himself later."""
             return now is not None and any(abs(now - float(v)) <= 0.5 * 10 ** -len(f"{float(v)}".partition(".")[2]) + 1e-9 for v, _ in held)
+        def unsaid(v):
+            """A number neither the voice nor the form has given up to this line, or any number on a line about every interval."""
+            return "kahe" in row and (row.get("aam") or not any(abs(abs(v) - q) < 1e-6 for q in row["kahe"]))
+        for naam, x in world.items():                  # "har interval t₁ par shuru hota hai" over "Δt = 0.01 s", left from the line before (Navin, 28 December 2026)
+            if x["card"]["id"] == "naap.patti" and _shown(world, naam) and x["maan"].get("naam"):
+                only = 1 if unsaid(float(x["maan"]["lambai"])) else 0       # an old number goes before the bar moves; a new one is said with it
+                put(naam, {"sirf_naam": only}, first_word if only else next((e["shabd"] for e in entries if e.get("badlo") == naam), first_word))
         for naam, x in world.items():                  # a triangle's two sides give its slope away: they carry only their names then
             if x["card"]["id"] == "naap.tikona" and _shown(world, naam):
                 aage, upar = (float(x["maan"][f"{k}2"]) - float(x["maan"][f"{k}1"]) for k in "xy")
@@ -420,7 +433,7 @@ def lines(form: dict, spec: dict, rows: list, texts: list) -> tuple:
                     put(naam, {"aage_naam": "dt", "upar_naam": "dx"}, own)
                 if not upar and aage:                  # a level line: there is no side to draw, so it is said
                     put(naam, {"upar_naam": f"{str(x['maan']['upar_naam']).split(' = ')[0]} = 0"}, own)
-                put(naam, {"ank": 0 if bare or tiny or kept(upar) or aage and kept(upar / aage) else 1}, own)
+                put(naam, {"ank": 0 if bare or tiny or unsaid(aage) and unsaid(upar) and unsaid(upar / aage if aage else 0) or kept(upar) or aage and kept(upar / aage) else 1}, own)
         for naam, x in world.items():                  # a dot's number and its mark's stand over one place: the dot's goes under the line
             if x["card"]["id"] == "naap.bindu" and _shown(world, naam) and world[x["par"]]["card"]["id"] == "naap.rekha":
                 on = world[x["par"]]["maan"]
@@ -434,6 +447,8 @@ def lines(form: dict, spec: dict, rows: list, texts: list) -> tuple:
                         e["maan"].pop("ank")
                 vastu.change(world, naam, {"ank": 0})
                 entries.insert(0, {"badlo": naam, "maan": {"ank": 0}, "shabd": row["pal"][0].get("shabd")})
+        order = {id(e): (soch_place(text, e.get("shabd")), i) for i, e in enumerate(entries)}
+        entries.sort(key=lambda e: order[id(e)])       # as the words are said
         out[str(n)] = [e for e in entries if e.get("maan") != {}]
     return out, report
 

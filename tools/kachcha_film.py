@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import sys
 import urllib.request
 from pathlib import Path
@@ -79,6 +80,8 @@ def scenes(film: str, title: str, lines: list, tags: dict, got: dict) -> dict:
                 continue
             if e.get("likho"):
                 wide, high = vastu.LETTER * 2.4 * len(e["likho"]) + 0.6, 2.7
+                side = -1 if re.search(r":\s*(?:shuru|pehla)$", named) else 1 if re.search(r":\s*(?:sira|doosra)$", named) else 0
+                place = [min(max(place[0] + side * (wide / 2 - 1), wide / 2 + 1), 99 - wide / 2), place[1]]      # an end's words run outward from it
                 x, y = vastu.free_place(world, wide, high, [[place[0], place[1] - 8], [place[0], place[1] + 8], [place[0] + 14, place[1]]], put)
                 put.append((x - wide / 2, y * vastu.HIGH / 100 - high / 2, x + wide / 2, y * vastu.HIGH / 100 + high / 2))
                 marks.append({"kind": "likho", "words": e["likho"], "x": x, "y": round(y * vastu.HIGH / 100 + 0.8, 2), "at": at})
