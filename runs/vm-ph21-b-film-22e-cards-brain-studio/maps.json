@@ -1,0 +1,1976 @@
+{
+ "schema": "bie.world-map/1",
+ "look": "Abstract worlds are clean flat textbook figures on matte off-white paper with charcoal lines: the x = 0.08 t³ curve deep blue, P a black dot, P₁ P₂ Q₁ Q₂ amber dots, the tangent violet, Δt bands green, the limit mark gold. The car is a small red hatchback; the speedometer has a black face and a red needle; the signal's green lamp is lit.",
+ "worlds": {
+  "Position-time graph": {
+   "type": "cutaway",
+   "picture": "vastu-position-time-graph",
+   "at": {
+    "graph": [
+     62.0,
+     41.0
+    ],
+    "graph: mool": [
+     40.0,
+     71.22
+    ],
+    "graph: upar": [
+     62.0,
+     7.22
+    ],
+    "Curve": [
+     40.0,
+     71.22
+    ],
+    "Curve: sira": [
+     40.0,
+     71.22
+    ],
+    "Tangent": [
+     69.33,
+     55.75
+    ],
+    "Tangent: pehla": [
+     69.33,
+     55.75
+    ],
+    "Tangent: doosra": [
+     69.33,
+     55.75
+    ],
+    "P": [
+     69.33,
+     55.75
+    ],
+    "P: upar": [
+     69.33,
+     50.42
+    ],
+    "do second ka bindu": [
+     54.67,
+     69.29
+    ],
+    "do second ka bindu: upar": [
+     54.67,
+     63.95
+    ],
+    "Sutra": [
+     18.0,
+     21.33
+    ],
+    "Sutra: upar": [
+     18.0,
+     11.55
+    ],
+    "Sutra: neeche": [
+     18.0,
+     31.11
+    ],
+    "Sutra: baayan sira": [
+     2.0,
+     21.33
+    ],
+    "Sutra: daayan sira": [
+     34.0,
+     21.33
+    ]
+   },
+   "areas": {},
+   "parts": [],
+   "vastu": {
+    "tasveer": "neela",
+    "cheezein": [
+     {
+      "naam": "graph",
+      "card": "naap.graph",
+      "x": 62,
+      "y": 41,
+      "maan": {
+       "x_se": 0,
+       "x_tak": 6,
+       "x_kadam": 1,
+       "y_se": 0,
+       "y_tak": 20,
+       "y_kadam": 5,
+       "chaudai": 44,
+       "unchai": 34,
+       "x_naam": "t (s)",
+       "y_naam": "x (m)",
+       "jaali": 1
+      }
+     },
+     {
+      "naam": "Curve",
+      "card": "naap.vakra",
+      "par": "graph",
+      "maan": {
+       "a": 0,
+       "b": 0,
+       "c": 0,
+       "d": 0.08,
+       "se": 0,
+       "tak": 0,
+       "rang": "cyan"
+      }
+     },
+     {
+      "naam": "Tangent",
+      "card": "naap.jeeva",
+      "par": "graph",
+      "maan": {
+       "a": 0,
+       "b": 0,
+       "c": 0,
+       "d": 0.08,
+       "beech": 4,
+       "gap": 0,
+       "lamba": 1.2,
+       "ank": 1,
+       "ikai": "m/s",
+       "rang": "purple",
+       "dikhe": 0
+      }
+     },
+     {
+      "naam": "P",
+      "card": "naap.bindu",
+      "par": "graph",
+      "maan": {
+       "ank": 0,
+       "naam": "P",
+       "bada": 1,
+       "rang": "white",
+       "dikhe": 0
+      },
+      "jod": {
+       "maan": "{Tangent.beech}",
+       "uncha": "0.08 * pow({Tangent.beech}, 3)"
+      }
+     },
+     {
+      "naam": "do second ka bindu",
+      "card": "naap.bindu",
+      "par": "graph",
+      "maan": {
+       "maan": 2,
+       "uncha": 0.64,
+       "ank": 0,
+       "naam": "(2 s, 0.64 m)",
+       "bada": 1,
+       "rang": "gold",
+       "dikhe": 0
+      }
+     },
+     {
+      "naam": "Sutra",
+      "card": "naap.dabba",
+      "x": 18,
+      "y": 21.33,
+      "maan": {
+       "naam": "",
+       "neeche": "",
+       "chaudai": 32,
+       "unchai": 11,
+       "rang": "gold",
+       "dikhe": 0
+      }
+     }
+    ]
+   }
+  },
+  "Table 2.1": {
+   "type": "cutaway",
+   "picture": "vastu-table-2-1",
+   "at": {
+    "chhota graph": [
+     84.0,
+     53.33
+    ],
+    "chhota graph: mool": [
+     73.0,
+     71.11
+    ],
+    "chhota graph: upar": [
+     84.0,
+     32.0
+    ],
+    "curve": [
+     84.0,
+     62.01
+    ],
+    "curve: sira": [
+     95.0,
+     40.39
+    ],
+    "Chord": [
+     84.0,
+     60.3
+    ],
+    "Chord: pehla": [
+     78.5,
+     67.27
+    ],
+    "Chord: doosra": [
+     89.5,
+     53.33
+    ],
+    "t₁ ka bindu": [
+     78.5,
+     67.27
+    ],
+    "t₁ ka bindu: upar": [
+     78.5,
+     62.29
+    ],
+    "t₂ ka bindu": [
+     89.5,
+     53.33
+    ],
+    "t₂ ka bindu: upar": [
+     89.5,
+     48.35
+    ],
+    "P": [
+     84.0,
+     62.01
+    ],
+    "P: upar": [
+     84.0,
+     57.03
+    ],
+    "samay patti": [
+     33.0,
+     23.11
+    ],
+    "samay patti: baayan sira": [
+     8.0,
+     23.11
+    ],
+    "samay patti: daayan sira": [
+     58.0,
+     23.11
+    ],
+    "Δt patti": [
+     33.0,
+     18.84
+    ],
+    "Δt patti: shuru": [
+     16.33,
+     18.84
+    ],
+    "Δt patti: sira": [
+     49.67,
+     18.84
+    ],
+    "Table 2.1": [
+     35.0,
+     56.66
+    ],
+    "Table 2.1: upar": [
+     35.0,
+     33.78
+    ],
+    "Table 2.1: neeche": [
+     35.0,
+     79.54
+    ],
+    "Table 2.1: roshan khaana": [
+     6.71,
+     44.34
+    ],
+    "Table 2.1: aakhri khaana": [
+     63.29,
+     44.34
+    ],
+    "Table 2.1: daayein": [
+     68.0,
+     56.66
+    ],
+    "Table 2.1: baayein": [
+     2.0,
+     56.66
+    ],
+    "Sutra": [
+     80.0,
+     14.22
+    ],
+    "Sutra: upar": [
+     80.0,
+     5.33
+    ],
+    "Sutra: neeche": [
+     80.0,
+     23.11
+    ],
+    "Sutra: baayan sira": [
+     62.0,
+     14.22
+    ],
+    "Sutra: daayan sira": [
+     98.0,
+     14.22
+    ],
+    "Ruko ka nishaan": [
+     71.0,
+     14.22
+    ],
+    "Ruko ka nishaan: upar": [
+     71.0,
+     6.22
+    ],
+    "Ruko ka nishaan: neeche": [
+     71.0,
+     22.22
+    ],
+    "Ruko ka nishaan: baayan sira": [
+     63.0,
+     14.22
+    ],
+    "Ruko ka nishaan: daayan sira": [
+     79.0,
+     14.22
+    ],
+    "ghadi": [
+     89.0,
+     14.22
+    ],
+    "ghadi: sui": [
+     89.0,
+     9.95
+    ],
+    "ghadi: neeche": [
+     89.0,
+     22.47
+    ]
+   },
+   "areas": {},
+   "parts": [],
+   "vastu": {
+    "tasveer": "neela",
+    "cheezein": [
+     {
+      "naam": "chhota graph",
+      "card": "naap.graph",
+      "x": 84,
+      "y": 53.33,
+      "maan": {
+       "x_se": 2,
+       "x_tak": 6,
+       "x_kadam": 1,
+       "y_se": 0,
+       "y_tak": 20,
+       "y_kadam": 5,
+       "chaudai": 22,
+       "unchai": 20,
+       "x_naam": "t (s)",
+       "y_naam": "x (m)",
+       "jaali": 1,
+       "dikhe": 0
+      }
+     },
+     {
+      "naam": "curve",
+      "card": "naap.vakra",
+      "par": "chhota graph",
+      "maan": {
+       "a": 0,
+       "b": 0,
+       "c": 0,
+       "d": 0.08,
+       "se": 2,
+       "tak": 6,
+       "rang": "cyan",
+       "dikhe": 0
+      }
+     },
+     {
+      "naam": "Chord",
+      "card": "naap.jeeva",
+      "par": "chhota graph",
+      "maan": {
+       "a": 0,
+       "b": 0,
+       "c": 0,
+       "d": 0.08,
+       "beech": 4,
+       "gap": 2,
+       "lamba": 0.5,
+       "ank": 0,
+       "rang": "gold",
+       "dikhe": 0
+      }
+     },
+     {
+      "naam": "t₁ ka bindu",
+      "card": "naap.bindu",
+      "par": "chhota graph",
+      "maan": {
+       "ank": 0,
+       "naam": "",
+       "bada": 0.8,
+       "rang": "gold",
+       "dikhe": 0
+      },
+      "jod": {
+       "maan": "{Chord.beech} - {Chord.gap} / 2",
+       "uncha": "0.08 * pow({Chord.beech} - {Chord.gap} / 2, 3)"
+      }
+     },
+     {
+      "naam": "t₂ ka bindu",
+      "card": "naap.bindu",
+      "par": "chhota graph",
+      "maan": {
+       "ank": 0,
+       "naam": "",
+       "bada": 0.8,
+       "rang": "gold",
+       "dikhe": 0
+      },
+      "jod": {
+       "maan": "{Chord.beech} + {Chord.gap} / 2",
+       "uncha": "0.08 * pow({Chord.beech} + {Chord.gap} / 2, 3)"
+      }
+     },
+     {
+      "naam": "P",
+      "card": "naap.bindu",
+      "par": "chhota graph",
+      "maan": {
+       "maan": 4,
+       "uncha": 5.12,
+       "ank": 0,
+       "naam": "P",
+       "bada": 0.8,
+       "rang": "white",
+       "dikhe": 0
+      }
+     },
+     {
+      "naam": "samay patti",
+      "card": "naap.rekha",
+      "x": 33,
+      "y": 23.11,
+      "maan": {
+       "se": 2.5,
+       "tak": 5.5,
+       "kadam": 0.5,
+       "chaudai": 50,
+       "naam": "t (s)",
+       "dikhe": 0
+      }
+     },
+     {
+      "naam": "Δt patti",
+      "card": "naap.patti",
+      "par": "samay patti",
+      "maan": {
+       "naam": "Δt",
+       "ikai": "s",
+       "rang": "green",
+       "dikhe": 0
+      },
+      "jod": {
+       "lambai": "{Chord.gap}",
+       "shuru": "{Chord.beech} - {Chord.gap} / 2"
+      }
+     },
+     {
+      "naam": "Table 2.1",
+      "card": "naap.talika",
+      "x": 35,
+      "y": 56.66,
+      "maan": {
+       "khaane": 7,
+       "panktiyan": 6,
+       "chaudai": 66,
+       "unchai": 3.6,
+       "aks": 1.65,
+       "rang": "gold",
+       "dikhe": 0
+      }
+     },
+     {
+      "naam": "Sutra",
+      "card": "naap.dabba",
+      "x": 80,
+      "y": 14.22,
+      "maan": {
+       "naam": "",
+       "neeche": "",
+       "chaudai": 36,
+       "unchai": 10,
+       "rang": "gold",
+       "dikhe": 0
+      }
+     },
+     {
+      "naam": "Ruko ka nishaan",
+      "card": "naap.dabba",
+      "x": 71,
+      "y": 14.22,
+      "maan": {
+       "naam": "RUKO",
+       "neeche": "pehle khud socho",
+       "chaudai": 16,
+       "unchai": 9,
+       "roshan": 1,
+       "rang": "red",
+       "dikhe": 0
+      }
+     },
+     {
+      "naam": "ghadi",
+      "card": "naap.ghadi",
+      "x": 89,
+      "y": 14.22,
+      "maan": {
+       "pal": 0,
+       "chakkar": 60,
+       "naam": "t",
+       "size": 0.4,
+       "dikhe": 0
+      }
+     }
+    ]
+   }
+  },
+  "Limit ki patti": {
+   "type": "cutaway",
+   "picture": "vastu-limit-ki-patti",
+   "at": {
+    "number line": [
+     61.0,
+     40.0
+    ],
+    "number line: baayan sira": [
+     29.0,
+     40.0
+    ],
+    "number line: daayan sira": [
+     93.0,
+     40.0
+    ],
+    "samay ki line": [
+     61.0,
+     72.0
+    ],
+    "samay ki line: baayan sira": [
+     29.0,
+     72.0
+    ],
+    "samay ki line: daayan sira": [
+     93.0,
+     72.0
+    ],
+    "Δt patti": [
+     61.0,
+     67.73
+    ],
+    "Δt patti: shuru": [
+     29.0,
+     67.73
+    ],
+    "Δt patti: sira": [
+     93.0,
+     67.73
+    ],
+    "Limit ka nishaan": [
+     46.07,
+     35.56
+    ],
+    "Limit ka nishaan: upar": [
+     46.07,
+     25.78
+    ],
+    "Limit ka nishaan: neeche": [
+     46.07,
+     40.0
+    ],
+    "Ratio ka bindu": [
+     80.2,
+     40.0
+    ],
+    "Ratio ka bindu: upar": [
+     80.2,
+     34.49
+    ],
+    "Table 2.1": [
+     13.0,
+     47.0
+    ],
+    "Table 2.1: upar": [
+     13.0,
+     20.31
+    ],
+    "Table 2.1: neeche": [
+     13.0,
+     73.69
+    ],
+    "Table 2.1: roshan khaana": [
+     7.5,
+     32.63
+    ],
+    "Table 2.1: aakhri khaana": [
+     18.5,
+     32.63
+    ],
+    "Table 2.1: daayein": [
+     24.0,
+     47.0
+    ],
+    "Table 2.1: baayein": [
+     2.0,
+     47.0
+    ]
+   },
+   "areas": {},
+   "parts": [],
+   "vastu": {
+    "tasveer": "neela",
+    "cheezein": [
+     {
+      "naam": "number line",
+      "card": "naap.rekha",
+      "x": 61,
+      "y": 40,
+      "maan": {
+       "se": 3.8,
+       "tak": 3.95,
+       "kadam": 0.01,
+       "chaudai": 64,
+       "naam": "Δx/Δt (m/s)"
+      }
+     },
+     {
+      "naam": "samay ki line",
+      "card": "naap.rekha",
+      "x": 61,
+      "y": 72,
+      "maan": {
+       "se": 0,
+       "tak": 2,
+       "kadam": 0.5,
+       "chaudai": 64,
+       "naam": "Δt (s)"
+      }
+     },
+     {
+      "naam": "Δt patti",
+      "card": "naap.patti",
+      "par": "samay ki line",
+      "maan": {
+       "shuru": 0,
+       "lambai": 2,
+       "naam": "Δt",
+       "ikai": "s",
+       "rang": "green"
+      }
+     },
+     {
+      "naam": "Limit ka nishaan",
+      "card": "naap.nishan",
+      "par": "number line",
+      "maan": {
+       "maan": 3.84,
+       "naam": "",
+       "ank": 1,
+       "lamba": 5,
+       "rang": "gold",
+       "dikhe": 0
+      }
+     },
+     {
+      "naam": "Ratio ka bindu",
+      "card": "naap.bindu",
+      "par": "number line",
+      "maan": {
+       "ank": 1,
+       "ank_neeche": 1,
+       "bada": 1.1,
+       "rang": "white"
+      },
+      "jod": {
+       "maan": "3.84 + 0.02 * pow({Δt patti.lambai}, 2)"
+      }
+     },
+     {
+      "naam": "Table 2.1",
+      "card": "naap.talika",
+      "x": 13,
+      "y": 47,
+      "maan": {
+       "khaane": 2,
+       "panktiyan": 6,
+       "chaudai": 22,
+       "unchai": 4.2,
+       "aks": 1.9,
+       "naam": "Δt (s)|Δx/Δt (m/s)",
+       "p1": "2.0|3.92",
+       "p2": "1.0|3.86",
+       "p3": "0.5|3.845",
+       "p4": "0.1|3.8402",
+       "p5": "0.01|3.8400",
+       "roshan_p": 1,
+       "rang": "gold"
+      }
+     }
+    ]
+   }
+  },
+  "Camera wali sadak": {
+   "picture": "camera-road",
+   "type": "photo",
+   "at": {
+    "Camera": [
+     80.1,
+     36.7
+    ],
+    "3 s": [
+     31.0,
+     70.0
+    ],
+    "4 s": [
+     50.0,
+     70.0
+    ],
+    "5 s": [
+     69.0,
+     70.0
+    ],
+    "camera ki do click": [
+     [
+      31.0,
+      70.0
+     ],
+     [
+      69.0,
+      70.0
+     ]
+    ],
+    "click ke beech ka gap": [
+     40.0,
+     70.0
+    ],
+    "click ka beech ka gap": [
+     40.0,
+     70.0
+    ],
+    "click ka 4 s ki or paas aana": [
+     60.0,
+     70.0
+    ],
+    "do photo mein gaadi ka khiskaav": [
+     40.0,
+     10.0
+    ],
+    "gaadi ka khiskaav": [
+     60.0,
+     10.0
+    ],
+    "Average ka number": [
+     50.0,
+     15.0
+    ],
+    "tika hua number": [
+     86.0,
+     74.0
+    ],
+    "Gaadi": [
+     28.0,
+     50.0
+    ],
+    "samay patti": [
+     50.0,
+     70.0
+    ],
+    "samay patti: baayan sira": [
+     30.0,
+     70.0
+    ],
+    "samay patti: daayan sira": [
+     70.0,
+     70.0
+    ],
+    "pehli click": [
+     30.0,
+     70.0
+    ],
+    "pehli click: upar": [
+     30.0,
+     64.31
+    ],
+    "doosri click": [
+     70.0,
+     70.0
+    ],
+    "doosri click: upar": [
+     70.0,
+     64.31
+    ],
+    "Average ka number: upar": [
+     45.2,
+     11.59
+    ],
+    "Average ka number: neeche": [
+     45.2,
+     19.27
+    ],
+    "Average ka number: jawab": [
+     61.2,
+     15.0
+    ]
+   },
+   "clear": [
+    [
+     29.7,
+     11.1
+    ],
+    [
+     76.6,
+     11.1
+    ],
+    [
+     31.2,
+     75.0
+    ],
+    [
+     71.9,
+     75.0
+    ]
+   ],
+   "people": [],
+   "areas": {
+    "3 s": {
+     "poly": [
+      [
+       99.8,
+       65.6
+      ],
+      [
+       99.8,
+       99.7
+      ],
+      [
+       0.0,
+       99.7
+      ],
+      [
+       0.0,
+       65.6
+      ]
+     ],
+     "box": [
+      0.0,
+      65.6,
+      99.8,
+      99.7
+     ],
+     "share": 34.4,
+     "by": "grow"
+    },
+    "4 s": {
+     "poly": [
+      [
+       99.8,
+       65.3
+      ],
+      [
+       99.8,
+       99.7
+      ],
+      [
+       0.0,
+       99.7
+      ],
+      [
+       0.0,
+       65.3
+      ]
+     ],
+     "box": [
+      0.0,
+      65.3,
+      99.8,
+      99.7
+     ],
+     "share": 34.4,
+     "by": "grow"
+    },
+    "5 s": {
+     "poly": [
+      [
+       99.8,
+       65.3
+      ],
+      [
+       99.8,
+       99.7
+      ],
+      [
+       0.0,
+       99.7
+      ],
+      [
+       0.0,
+       65.3
+      ]
+     ],
+     "box": [
+      0.0,
+      65.3,
+      99.8,
+      99.7
+     ],
+     "share": 34.4,
+     "by": "grow"
+    },
+    "click ke beech ka gap": {
+     "poly": [
+      [
+       99.8,
+       65.6
+      ],
+      [
+       99.8,
+       99.7
+      ],
+      [
+       0.0,
+       99.7
+      ],
+      [
+       0.0,
+       65.6
+      ]
+     ],
+     "box": [
+      0.0,
+      65.6,
+      99.8,
+      99.7
+     ],
+     "share": 34.4,
+     "by": "grow"
+    },
+    "click ka beech ka gap": {
+     "poly": [
+      [
+       99.8,
+       65.6
+      ],
+      [
+       99.8,
+       99.7
+      ],
+      [
+       0.0,
+       99.7
+      ],
+      [
+       0.0,
+       65.6
+      ]
+     ],
+     "box": [
+      0.0,
+      65.6,
+      99.8,
+      99.7
+     ],
+     "share": 34.4,
+     "by": "grow"
+    },
+    "click ka 4 s ki or paas aana": {
+     "poly": [
+      [
+       99.8,
+       65.3
+      ],
+      [
+       99.8,
+       99.7
+      ],
+      [
+       0.0,
+       99.7
+      ],
+      [
+       0.0,
+       65.3
+      ]
+     ],
+     "box": [
+      0.0,
+      65.3,
+      99.8,
+      99.7
+     ],
+     "share": 34.4,
+     "by": "grow"
+    },
+    "do photo mein gaadi ka khiskaav": {
+     "poly": [
+      [
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       24.2
+      ],
+      [
+       8.4,
+       18.3
+      ],
+      [
+       10.6,
+       21.1
+      ],
+      [
+       9.5,
+       24.4
+      ],
+      [
+       16.2,
+       20.6
+      ],
+      [
+       26.7,
+       21.9
+      ],
+      [
+       26.9,
+       26.7
+      ],
+      [
+       29.7,
+       26.9
+      ],
+      [
+       28.3,
+       30.8
+      ],
+      [
+       32.2,
+       32.5
+      ],
+      [
+       34.4,
+       27.5
+      ],
+      [
+       36.7,
+       31.7
+      ],
+      [
+       42.2,
+       27.2
+      ],
+      [
+       43.0,
+       33.9
+      ],
+      [
+       46.6,
+       21.7
+      ],
+      [
+       50.9,
+       22.5
+      ],
+      [
+       53.1,
+       17.8
+      ],
+      [
+       54.5,
+       23.3
+      ],
+      [
+       58.9,
+       21.7
+      ],
+      [
+       58.3,
+       25.3
+      ],
+      [
+       64.2,
+       32.5
+      ],
+      [
+       69.4,
+       28.1
+      ],
+      [
+       77.8,
+       37.5
+      ],
+      [
+       81.7,
+       28.6
+      ],
+      [
+       91.7,
+       33.1
+      ],
+      [
+       91.7,
+       28.1
+      ],
+      [
+       97.0,
+       25.8
+      ],
+      [
+       97.8,
+       33.9
+      ],
+      [
+       99.8,
+       28.1
+      ],
+      [
+       99.8,
+       0.0
+      ]
+     ],
+     "box": [
+      0.0,
+      0.0,
+      99.8,
+      37.5
+     ],
+     "share": 26.7,
+     "by": "grow"
+    },
+    "gaadi ka khiskaav": {
+     "poly": [
+      [
+       0.0,
+       0.0
+      ],
+      [
+       0.0,
+       24.2
+      ],
+      [
+       8.4,
+       18.3
+      ],
+      [
+       10.6,
+       21.1
+      ],
+      [
+       9.5,
+       24.4
+      ],
+      [
+       16.2,
+       20.6
+      ],
+      [
+       26.7,
+       21.9
+      ],
+      [
+       26.9,
+       26.7
+      ],
+      [
+       29.8,
+       27.2
+      ],
+      [
+       28.3,
+       30.8
+      ],
+      [
+       32.2,
+       32.5
+      ],
+      [
+       35.9,
+       27.5
+      ],
+      [
+       36.7,
+       31.7
+      ],
+      [
+       42.2,
+       27.2
+      ],
+      [
+       43.0,
+       33.9
+      ],
+      [
+       46.6,
+       21.7
+      ],
+      [
+       50.9,
+       22.5
+      ],
+      [
+       53.1,
+       17.8
+      ],
+      [
+       54.5,
+       23.3
+      ],
+      [
+       58.9,
+       21.7
+      ],
+      [
+       58.3,
+       25.3
+      ],
+      [
+       64.2,
+       32.5
+      ],
+      [
+       69.4,
+       28.1
+      ],
+      [
+       77.8,
+       37.5
+      ],
+      [
+       81.7,
+       28.6
+      ],
+      [
+       91.7,
+       33.1
+      ],
+      [
+       91.7,
+       28.1
+      ],
+      [
+       97.0,
+       25.8
+      ],
+      [
+       97.8,
+       33.9
+      ],
+      [
+       99.8,
+       28.1
+      ],
+      [
+       99.8,
+       0.0
+      ]
+     ],
+     "box": [
+      0.0,
+      0.0,
+      99.8,
+      37.5
+     ],
+     "share": 26.7,
+     "by": "grow"
+    },
+    "Average ka number": {
+     "poly": [
+      [
+       99.8,
+       65.6
+      ],
+      [
+       99.8,
+       99.7
+      ],
+      [
+       0.0,
+       99.7
+      ],
+      [
+       0.0,
+       65.6
+      ]
+     ],
+     "box": [
+      0.0,
+      65.6,
+      99.8,
+      99.7
+     ],
+     "share": 34.4,
+     "by": "grow"
+    },
+    "tika hua number": {
+     "poly": [
+      [
+       99.8,
+       65.6
+      ],
+      [
+       99.8,
+       99.7
+      ],
+      [
+       0.0,
+       99.7
+      ],
+      [
+       0.0,
+       65.6
+      ]
+     ],
+     "box": [
+      0.0,
+      65.6,
+      99.8,
+      99.7
+     ],
+     "share": 34.4,
+     "by": "grow"
+    },
+    "Gaadi": {
+     "poly": [
+      [
+       25.6,
+       46.9
+      ],
+      [
+       30.2,
+       47.2
+      ],
+      [
+       33.1,
+       47.8
+      ],
+      [
+       33.4,
+       50.6
+      ],
+      [
+       33.4,
+       52.2
+      ],
+      [
+       33.1,
+       55.6
+      ],
+      [
+       32.7,
+       56.9
+      ],
+      [
+       25.9,
+       56.4
+      ],
+      [
+       25.8,
+       56.1
+      ]
+     ],
+     "box": [
+      25.6,
+      46.9,
+      33.4,
+      56.9
+     ],
+     "share": 0.7,
+     "by": "sam"
+    }
+   },
+   "parts": [],
+   "hidden": [],
+   "vastu": {
+    "tasveer": "",
+    "cheezein": [
+     {
+      "naam": "samay patti",
+      "card": "naap.rekha",
+      "x": 50,
+      "y": 70,
+      "maan": {
+       "se": 3,
+       "tak": 5,
+       "kadam": 0.5,
+       "chaudai": 40,
+       "naam": "t (s)"
+      }
+     },
+     {
+      "naam": "pehli click",
+      "card": "naap.bindu",
+      "par": "samay patti",
+      "maan": {
+       "maan": 3,
+       "ank": 0,
+       "bada": 1.2,
+       "rang": "gold"
+      }
+     },
+     {
+      "naam": "doosri click",
+      "card": "naap.bindu",
+      "par": "samay patti",
+      "maan": {
+       "ank": 0,
+       "bada": 1.2,
+       "rang": "gold"
+      },
+      "jod": {
+       "maan": "8 - {pehli click.maan}"
+      }
+     },
+     {
+      "naam": "Average ka number",
+      "card": "naap.bhaag",
+      "x": 50,
+      "y": 15,
+      "maan": {
+       "size": 0.8,
+       "upar_naam": "Δx",
+       "neeche_naam": "Δt",
+       "upar_ikai": "m",
+       "neeche_ikai": "s",
+       "ikai": "m/s"
+      },
+      "jod": {
+       "upar": "0.08 * (pow({doosri click.maan}, 3) - pow({pehli click.maan}, 3))",
+       "neeche": "{doosri click.maan} - {pehli click.maan}"
+      }
+     }
+    ]
+   }
+  },
+  "Gaadi ka dashboard": {
+   "picture": "dashboard",
+   "type": "photo",
+   "at": {
+    "Speedometer": [
+     49.9,
+     69.8
+    ],
+    "Traffic signal": [
+     19.3,
+     16.6
+    ],
+    "Speedometer: sui": [
+     45.05,
+     74.78
+    ],
+    "Speedometer: upar": [
+     49.9,
+     48.47
+    ]
+   },
+   "parts": [
+    {
+     "id": "traffic-signal",
+     "name": "Traffic signal",
+     "seen": "front",
+     "looks": "black signal box with three round lamps, red and amber dark, the bottom green lamp lit",
+     "box": [
+      15.6,
+      3.0,
+      23.0,
+      30.0
+     ],
+     "inside": [
+      [
+       19.4,
+       8.5
+      ],
+      [
+       19.4,
+       16.5
+      ],
+      [
+       19.4,
+       24.4
+      ]
+     ],
+     "outside": [
+      [
+       13.5,
+       20.0
+      ],
+      [
+       25.5,
+       12.0
+      ],
+      [
+       17.4,
+       38.0
+      ]
+     ]
+    }
+   ],
+   "clear": [
+    [
+     50.0,
+     66.7
+    ],
+    [
+     53.1,
+     38.9
+    ],
+    [
+     82.8,
+     52.8
+    ],
+    [
+     17.2,
+     52.8
+    ]
+   ],
+   "people": [],
+   "areas": {
+    "Speedometer": {
+     "poly": [
+      [
+       58.6,
+       70.0
+      ],
+      [
+       58.3,
+       72.5
+      ],
+      [
+       57.8,
+       75.0
+      ],
+      [
+       57.0,
+       77.2
+      ],
+      [
+       56.1,
+       79.2
+      ],
+      [
+       55.0,
+       80.6
+      ],
+      [
+       53.8,
+       81.9
+      ],
+      [
+       52.5,
+       83.1
+      ],
+      [
+       51.1,
+       83.6
+      ],
+      [
+       49.7,
+       83.6
+      ],
+      [
+       48.3,
+       83.3
+      ],
+      [
+       46.9,
+       82.8
+      ],
+      [
+       45.6,
+       81.9
+      ],
+      [
+       44.4,
+       80.6
+      ],
+      [
+       43.3,
+       78.9
+      ],
+      [
+       42.5,
+       76.9
+      ],
+      [
+       41.7,
+       74.7
+      ],
+      [
+       41.2,
+       72.2
+      ],
+      [
+       40.9,
+       69.7
+      ],
+      [
+       40.8,
+       67.2
+      ],
+      [
+       40.9,
+       64.7
+      ],
+      [
+       41.2,
+       62.2
+      ],
+      [
+       41.9,
+       60.0
+      ],
+      [
+       42.7,
+       57.8
+      ],
+      [
+       43.6,
+       55.8
+      ],
+      [
+       44.7,
+       54.2
+      ],
+      [
+       45.8,
+       52.8
+      ],
+      [
+       47.2,
+       51.9
+      ],
+      [
+       48.6,
+       51.4
+      ],
+      [
+       50.0,
+       51.1
+      ],
+      [
+       51.4,
+       51.4
+      ],
+      [
+       52.7,
+       51.9
+      ],
+      [
+       54.1,
+       53.1
+      ],
+      [
+       55.2,
+       54.4
+      ],
+      [
+       56.2,
+       56.1
+      ],
+      [
+       57.2,
+       58.1
+      ],
+      [
+       57.8,
+       60.3
+      ],
+      [
+       58.4,
+       62.5
+      ],
+      [
+       58.8,
+       65.0
+      ],
+      [
+       58.8,
+       67.5
+      ]
+     ],
+     "box": [
+      40.8,
+      51.1,
+      58.8,
+      83.6
+     ],
+     "share": 4.2,
+     "by": "grow"
+    },
+    "Traffic signal": {
+     "poly": [
+      [
+       19.1,
+       19.7
+      ],
+      [
+       18.8,
+       19.4
+      ],
+      [
+       18.6,
+       19.2
+      ],
+      [
+       18.3,
+       18.9
+      ],
+      [
+       18.1,
+       18.6
+      ],
+      [
+       18.0,
+       18.3
+      ],
+      [
+       17.8,
+       17.8
+      ],
+      [
+       17.7,
+       17.5
+      ],
+      [
+       17.7,
+       16.9
+      ],
+      [
+       17.7,
+       16.7
+      ],
+      [
+       17.7,
+       16.1
+      ],
+      [
+       17.8,
+       15.6
+      ],
+      [
+       17.8,
+       15.3
+      ],
+      [
+       18.0,
+       14.7
+      ],
+      [
+       18.3,
+       14.4
+      ],
+      [
+       18.4,
+       14.2
+      ],
+      [
+       18.8,
+       14.2
+      ],
+      [
+       18.9,
+       13.9
+      ],
+      [
+       19.2,
+       13.9
+      ],
+      [
+       19.5,
+       13.9
+      ],
+      [
+       19.7,
+       13.9
+      ],
+      [
+       20.0,
+       13.9
+      ],
+      [
+       20.3,
+       14.2
+      ],
+      [
+       20.5,
+       14.4
+      ],
+      [
+       20.6,
+       14.7
+      ],
+      [
+       20.8,
+       15.3
+      ],
+      [
+       20.9,
+       15.6
+      ],
+      [
+       21.1,
+       16.1
+      ],
+      [
+       21.1,
+       16.4
+      ],
+      [
+       21.1,
+       16.9
+      ],
+      [
+       21.1,
+       17.5
+      ],
+      [
+       21.1,
+       17.8
+      ],
+      [
+       20.9,
+       18.3
+      ],
+      [
+       20.8,
+       18.6
+      ],
+      [
+       20.6,
+       18.9
+      ],
+      [
+       20.3,
+       19.2
+      ],
+      [
+       20.2,
+       19.4
+      ],
+      [
+       19.8,
+       19.4
+      ],
+      [
+       19.5,
+       19.7
+      ],
+      [
+       19.4,
+       19.7
+      ]
+     ],
+     "box": [
+      17.7,
+      13.9,
+      21.1,
+      19.7
+     ],
+     "share": 0.2,
+     "by": "sam"
+    }
+   },
+   "hidden": [
+    {
+     "id": "speedometer",
+     "name": "Speedometer",
+     "seen": "front",
+     "looks": "the thin red needle of the speedometer with its round hub, from the dial's centre down-left to the zero tick (the box is centred on the hub, the needle's pivot)",
+     "box": [
+      42.4,
+      62.9,
+      57.4,
+      76.7
+     ],
+     "inside": [
+      [
+       49.9,
+       69.8
+      ],
+      [
+       48.2,
+       71.4
+      ],
+      [
+       46.5,
+       73.1
+      ],
+      [
+       44.8,
+       74.7
+      ]
+     ],
+     "outside": [
+      [
+       44.0,
+       70.5
+      ],
+      [
+       48.5,
+       76.5
+      ],
+      [
+       53.5,
+       72.0
+      ],
+      [
+       49.9,
+       64.0
+      ]
+     ]
+    }
+   ],
+   "vastu": {
+    "tasveer": "",
+    "chhupao": [
+     "Speedometer"
+    ],
+    "cheezein": [
+     {
+      "naam": "Speedometer",
+      "card": "naap.meter",
+      "x": 49.9,
+      "y": 69.8,
+      "maan": {
+       "maan": 0,
+       "se": 0,
+       "tak": 160,
+       "kadam": 20,
+       "ikai": "km/h",
+       "rang": "red"
+      }
+     }
+    ]
+   }
+  }
+ },
+ "cards": {
+  "graph": {
+   "id": "a61a96e5989436d26020debffe199847bf5d39aa",
+   "from": "almaari"
+  },
+  "table": {
+   "id": "d82973b175059f520062e199956ec605da60b00b",
+   "from": "almaari"
+  },
+  "limit": {
+   "id": "6d2977f4e373d49a397ab8d5686631b44ffa18eb",
+   "from": "almaari"
+  },
+  "camera-road": {
+   "id": "2a32f7c7844200d04ede62558b48f41f62fa9f70",
+   "from": "almaari"
+  },
+  "dashboard": {
+   "id": "1976bc20ceca2f2f742bd668722dd3bd17716ffe",
+   "from": "almaari"
+  }
+ }
+}

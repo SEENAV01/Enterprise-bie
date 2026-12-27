@@ -1,0 +1,351 @@
+{
+ "schema": "bie.karo/1",
+ "duniya": {
+  "Position-time graph": {
+   "tasveer": "neela",
+   "cheezein": [
+    {"naam": "graph", "card": "naap.graph", "x": 62, "y": 41,
+     "maan": {"x_se": 0, "x_tak": 6, "x_kadam": 1, "y_se": 0, "y_tak": 20, "y_kadam": 5, "chaudai": 44, "unchai": 34,
+              "x_naam": "t (s)", "y_naam": "x (m)", "jaali": 1}},
+    {"naam": "Curve", "card": "naap.vakra", "par": "graph",
+     "maan": {"a": 0, "b": 0, "c": 0, "d": 0.08, "se": 0, "tak": 0, "rang": "cyan"}},
+    {"naam": "Tangent", "card": "naap.jeeva", "par": "graph",
+     "maan": {"a": 0, "b": 0, "c": 0, "d": 0.08, "beech": 4, "gap": 0, "lamba": 1.2, "ank": 1, "ikai": "m/s", "rang": "purple", "dikhe": 0}},
+    {"naam": "P", "card": "naap.bindu", "par": "graph",
+     "maan": {"ank": 0, "naam": "P", "bada": 1, "rang": "white", "dikhe": 0},
+     "jod": {"maan": "{Tangent.beech}", "uncha": "0.08 * pow({Tangent.beech}, 3)"}},
+    {"naam": "do second ka bindu", "card": "naap.bindu", "par": "graph",
+     "maan": {"maan": 2, "uncha": 0.64, "ank": 0, "naam": "(2 s, 0.64 m)", "bada": 1, "rang": "gold", "dikhe": 0}},
+    {"naam": "Sutra", "card": "naap.dabba", "x": 18, "y": 21.33,
+     "maan": {"naam": "", "neeche": "", "chaudai": 32, "unchai": 11, "rang": "gold", "dikhe": 0}}
+   ]
+  },
+  "Table 2.1": {
+   "tasveer": "neela",
+   "cheezein": [
+    {"naam": "chhota graph", "card": "naap.graph", "x": 84, "y": 53.33,
+     "maan": {"x_se": 2, "x_tak": 6, "x_kadam": 1, "y_se": 0, "y_tak": 20, "y_kadam": 5, "chaudai": 22, "unchai": 20,
+              "x_naam": "t (s)", "y_naam": "x (m)", "jaali": 1, "dikhe": 0}},
+    {"naam": "curve", "card": "naap.vakra", "par": "chhota graph",
+     "maan": {"a": 0, "b": 0, "c": 0, "d": 0.08, "se": 2, "tak": 6, "rang": "cyan", "dikhe": 0}},
+    {"naam": "Chord", "card": "naap.jeeva", "par": "chhota graph",
+     "maan": {"a": 0, "b": 0, "c": 0, "d": 0.08, "beech": 4, "gap": 2, "lamba": 0.5, "ank": 0, "rang": "gold", "dikhe": 0}},
+    {"naam": "t₁ ka bindu", "card": "naap.bindu", "par": "chhota graph",
+     "maan": {"ank": 0, "naam": "", "bada": 0.8, "rang": "gold", "dikhe": 0},
+     "jod": {"maan": "{Chord.beech} - {Chord.gap} / 2", "uncha": "0.08 * pow({Chord.beech} - {Chord.gap} / 2, 3)"}},
+    {"naam": "t₂ ka bindu", "card": "naap.bindu", "par": "chhota graph",
+     "maan": {"ank": 0, "naam": "", "bada": 0.8, "rang": "gold", "dikhe": 0},
+     "jod": {"maan": "{Chord.beech} + {Chord.gap} / 2", "uncha": "0.08 * pow({Chord.beech} + {Chord.gap} / 2, 3)"}},
+    {"naam": "P", "card": "naap.bindu", "par": "chhota graph",
+     "maan": {"maan": 4, "uncha": 5.12, "ank": 0, "naam": "P", "bada": 0.8, "rang": "white", "dikhe": 0}},
+    {"naam": "samay patti", "card": "naap.rekha", "x": 33, "y": 23.11,
+     "maan": {"se": 2.5, "tak": 5.5, "kadam": 0.5, "chaudai": 50, "naam": "t (s)", "dikhe": 0}},
+    {"naam": "Δt patti", "card": "naap.patti", "par": "samay patti",
+     "maan": {"naam": "Δt", "ikai": "s", "rang": "green", "dikhe": 0},
+     "jod": {"lambai": "{Chord.gap}", "shuru": "{Chord.beech} - {Chord.gap} / 2"}},
+    {"naam": "Table 2.1", "card": "naap.talika", "x": 35, "y": 56.66,
+     "maan": {"khaane": 7, "panktiyan": 6, "chaudai": 66, "unchai": 3.6, "aks": 1.65, "rang": "gold", "dikhe": 0}},
+    {"naam": "Sutra", "card": "naap.dabba", "x": 80, "y": 14.22,
+     "maan": {"naam": "", "neeche": "", "chaudai": 36, "unchai": 10, "rang": "gold", "dikhe": 0}},
+    {"naam": "Ruko ka nishaan", "card": "naap.dabba", "x": 71, "y": 14.22,
+     "maan": {"naam": "RUKO", "neeche": "pehle khud socho", "chaudai": 16, "unchai": 9, "roshan": 1, "rang": "red", "dikhe": 0}},
+    {"naam": "ghadi", "card": "naap.ghadi", "x": 89, "y": 14.22,
+     "maan": {"pal": 0, "chakkar": 60, "naam": "t", "size": 0.4, "dikhe": 0}}
+   ]
+  },
+  "Limit ki patti": {
+   "tasveer": "neela",
+   "cheezein": [
+    {"naam": "number line", "card": "naap.rekha", "x": 61, "y": 40,
+     "maan": {"se": 3.8, "tak": 3.95, "kadam": 0.01, "chaudai": 64, "naam": "Δx/Δt (m/s)"}},
+    {"naam": "samay ki line", "card": "naap.rekha", "x": 61, "y": 72,
+     "maan": {"se": 0, "tak": 2, "kadam": 0.5, "chaudai": 64, "naam": "Δt (s)"}},
+    {"naam": "Δt patti", "card": "naap.patti", "par": "samay ki line",
+     "maan": {"shuru": 0, "lambai": 2, "naam": "Δt", "ikai": "s", "rang": "green"}},
+    {"naam": "Limit ka nishaan", "card": "naap.nishan", "par": "number line",
+     "maan": {"maan": 3.84, "naam": "", "ank": 1, "lamba": 5, "rang": "gold", "dikhe": 0}},
+    {"naam": "Ratio ka bindu", "card": "naap.bindu", "par": "number line",
+     "maan": {"ank": 1, "ank_neeche": 1, "bada": 1.1, "rang": "white"},
+     "jod": {"maan": "3.84 + 0.02 * pow({Δt patti.lambai}, 2)"}},
+    {"naam": "Table 2.1", "card": "naap.talika", "x": 13, "y": 47,
+     "maan": {"khaane": 2, "panktiyan": 6, "chaudai": 22, "unchai": 4.2, "aks": 1.9, "naam": "Δt (s)|Δx/Δt (m/s)",
+              "p1": "2.0|3.92", "p2": "1.0|3.86", "p3": "0.5|3.845", "p4": "0.1|3.8402", "p5": "0.01|3.8400",
+              "roshan_p": 1, "rang": "gold"}}
+   ]
+  },
+  "Camera wali sadak": {
+   "tasveer": "",
+   "cheezein": [
+    {"naam": "samay patti", "card": "naap.rekha", "x": 50, "y": 70,
+     "maan": {"se": 3, "tak": 5, "kadam": 0.5, "chaudai": 40, "naam": "t (s)"}},
+    {"naam": "pehli click", "card": "naap.bindu", "par": "samay patti",
+     "maan": {"maan": 3, "ank": 0, "bada": 1.2, "rang": "gold"}},
+    {"naam": "doosri click", "card": "naap.bindu", "par": "samay patti",
+     "maan": {"ank": 0, "bada": 1.2, "rang": "gold"},
+     "jod": {"maan": "8 - {pehli click.maan}"}},
+    {"naam": "Average ka number", "card": "naap.bhaag", "x": 50, "y": 15,
+     "maan": {"size": 0.8, "upar_naam": "Δx", "neeche_naam": "Δt", "upar_ikai": "m", "neeche_ikai": "s", "ikai": "m/s"},
+     "jod": {"upar": "0.08 * (pow({doosri click.maan}, 3) - pow({pehli click.maan}, 3))",
+             "neeche": "{doosri click.maan} - {pehli click.maan}"}}
+   ]
+  },
+  "Gaadi ka dashboard": {
+   "tasveer": "",
+   "chhupao": ["Speedometer"],
+   "cheezein": [
+    {"naam": "Speedometer", "card": "naap.meter", "x": 49.9, "y": 69.8,
+     "maan": {"maan": 0, "se": 0, "tak": 160, "kadam": 20, "ikai": "km/h", "rang": "red"}}
+   ]
+  }
+ },
+ "lines": {
+  "1": [
+   {"badlo": "Curve", "maan": {"tak": 6}, "shabd": "position"},
+   {"badlo": "Sutra", "maan": {"dikhe": 1, "naam": "x = 0.08 t³", "neeche": "x metre mein, t second mein"}, "shabd": "formula"},
+   {"chamke": "Curve: sira", "shabd": "formula"}
+  ],
+  "2": [
+   {"badlo": "Sutra", "maan": {"naam": "t³ = t × t × t", "neeche": "t ka cube"}, "shabd": "yaani"},
+   {"chamke": "Sutra", "shabd": "cube"}
+  ],
+  "3": [
+   {"badlo": "Sutra", "maan": {"naam": "0.08 × 8 = 0.64 m", "neeche": "t = 2 s: t³ = 2 × 2 × 2 = 8"}, "shabd": "Jaise"},
+   {"badlo": "do second ka bindu", "maan": {"dikhe": 1}, "shabd": "64"},
+   {"teer": ["Sutra: daayan sira", "do second ka bindu"], "shabd": "64"}
+  ],
+  "4": [
+   {"bada": "NUMERICAL METHOD", "shabd": "numerical"},
+   {"badlo": "Table 2.1", "maan": {"dikhe": 1}, "shabd": "numbers"}
+  ],
+  "5": [
+   {"badlo": "samay patti", "maan": {"dikhe": 1}, "shabd": "Ab"},
+   {"chamke": "samay patti: 4", "shabd": "dono"},
+   {"badlo": "Δt patti", "maan": {"dikhe": 1}, "shabd": "barabar"},
+   {"badlo": "Chord", "maan": {"gap": 0.01}, "shabd": "interval"}
+  ],
+  "6": [
+   {"badlo": "Chord", "maan": {"gap": 2}, "shabd": "Har"},
+   {"chamke": "Δt patti: shuru", "shabd": "shuru"},
+   {"likho": "t₁ = t − Δt/2", "par": "Δt patti: shuru", "shabd": "shuru"},
+   {"chamke": "Δt patti: sira", "shabd": "khatam"},
+   {"likho": "t₂ = t + Δt/2", "par": "Δt patti: sira", "shabd": "khatam"}
+  ],
+  "7": [
+   {"chamke": "Table 2.1", "shabd": "table"},
+   {"badlo": "Table 2.1", "maan": {"roshan_k": 1}, "shabd": "column-dar-column"},
+   {"badlo": "Table 2.1", "maan": {"roshan_k": 7}, "shabd": "bharte"}
+  ],
+  "8": [
+   {"badlo": "Table 2.1", "maan": {"naam": "Δt (s)||||||", "roshan_k": 1, "p1": "2.0", "p2": "1.0", "p3": "0.5", "p4": "0.1", "p5": "0.01"}, "shabd": "Pehle"},
+   {"badlo": "Table 2.1", "maan": {"naam": "Δt (s)|t₁ (s)|||||", "roshan_k": 2}, "shabd": "doosre"},
+   {"badlo": "Table 2.1", "maan": {"naam": "Δt (s)|t₁ (s)|t₂ (s)||||", "roshan_k": 3}, "shabd": "teesre"}
+  ],
+  "9": [
+   {"badlo": "Table 2.1", "maan": {"naam": "Δt (s)|t₁ (s)|t₂ (s)|x(t₁) (m)|||", "roshan_k": 4}, "shabd": "Chauthe"},
+   {"badlo": "Table 2.1", "maan": {"naam": "Δt (s)|t₁ (s)|t₂ (s)|x(t₁) (m)|x(t₂) (m)||", "roshan_k": 5}, "shabd": "paanchve"},
+   {"badlo": "Sutra", "maan": {"dikhe": 1, "naam": "x(t₁) = 0.08 t₁³", "neeche": "x(t₂) = 0.08 t₂³"}, "shabd": "positions"},
+   {"badlo": "chhota graph", "maan": {"dikhe": 1}, "shabd": "positions"},
+   {"badlo": "curve", "maan": {"dikhe": 1}, "shabd": "positions"},
+   {"badlo": "P", "maan": {"dikhe": 1}, "shabd": "positions"}
+  ],
+  "10": [
+   {"badlo": "Table 2.1", "maan": {"naam": "Δt (s)|t₁ (s)|t₂ (s)|x(t₁) (m)|x(t₂) (m)|Δx (m)|", "roshan_k": 6}, "shabd": "Chhathe"},
+   {"badlo": "Sutra", "maan": {"naam": "Δx = x(t₂) − x(t₁)", "neeche": ""}, "shabd": "Chhathe"},
+   {"badlo": "Table 2.1", "maan": {"naam": "Δt (s)|t₁ (s)|t₂ (s)|x(t₁) (m)|x(t₂) (m)|Δx (m)|Δx/Δt (m/s)", "roshan_k": 7}, "shabd": "saatve"},
+   {"badlo": "Sutra", "maan": {"naam": "Δx/Δt", "neeche": "us interval ki average velocity"}, "shabd": "average"}
+  ],
+  "11": [
+   {"badlo": "Table 2.1", "maan": {"p1": "2.0|3.0|5.0", "roshan_p": 1, "roshan_k": 0}, "shabd": "Pehli"},
+   {"badlo": "Sutra", "maan": {"naam": "t₁ = 3.0 s, t₂ = 5.0 s", "neeche": "t = 4.0 s, Δt/2 = 1.0 s"}, "shabd": "toh"},
+   {"badlo": "t₁ ka bindu", "maan": {"dikhe": 1, "naam": "P₁"}, "shabd": "t₁"},
+   {"badlo": "t₂ ka bindu", "maan": {"dikhe": 1, "naam": "P₂"}, "shabd": "t₂"}
+  ],
+  "12": [
+   {"badlo": "Sutra", "maan": {"naam": "0.08 × 27 = 2.16 m", "neeche": "x(t₁) = 0.08 × 3.0³"}, "shabd": "Ab"},
+   {"chamke": "t₁ ka bindu", "shabd": "t₁"},
+   {"badlo": "Table 2.1", "maan": {"p1": "2.0|3.0|5.0|2.16", "roshan_k": 4}, "shabd": "16"},
+   {"teer": ["Sutra", "Table 2.1: roshan khaana"], "shabd": "16"}
+  ],
+  "13": [
+   {"badlo": "Sutra", "maan": {"naam": "0.08 × 125 = 10.0 m", "neeche": "x(t₂) = 0.08 × 5.0³"}, "shabd": "Aur"},
+   {"chamke": "t₂ ka bindu", "shabd": "t₂"},
+   {"badlo": "Table 2.1", "maan": {"p1": "2.0|3.0|5.0|2.16|10.0", "roshan_k": 5}, "shabd": "10"},
+   {"teer": ["Sutra", "Table 2.1: roshan khaana"], "shabd": "10"}
+  ],
+  "14": [
+   {"badlo": "Sutra", "maan": {"naam": "10.0 − 2.16 = 7.84 m", "neeche": "Δx = x(t₂) − x(t₁)"}, "shabd": "Toh"},
+   {"badlo": "Table 2.1", "maan": {"p1": "2.0|3.0|5.0|2.16|10.0|7.84", "roshan_k": 6}, "shabd": "84"},
+   {"badlo": "Sutra", "maan": {"naam": "7.84 ÷ 2.0 = 3.92 m/s", "neeche": "Δx/Δt"}, "shabd": "aur"},
+   {"badlo": "Table 2.1", "maan": {"p1": "2.0|3.0|5.0|2.16|10.0|7.84|3.92", "roshan_k": 7}, "shabd": "92"},
+   {"badlo": "Chord", "maan": {"dikhe": 1}, "shabd": "92"},
+   {"teer": ["Sutra", "Table 2.1: roshan khaana"], "shabd": "92"}
+  ],
+  "15": [
+   {"badlo": "Chord", "maan": {"gap": 1}, "shabd": "Doosri"},
+   {"badlo": "Table 2.1", "maan": {"p2": "1.0|3.5|4.5", "roshan_p": 2, "roshan_k": 0}, "shabd": "Doosri"},
+   {"badlo": "Sutra", "maan": {"naam": "t₁ = 3.5 s, t₂ = 4.5 s", "neeche": "Δt/2 = 0.5 s"}, "shabd": "toh"},
+   {"badlo": "t₁ ka bindu", "maan": {"naam": "Q₁"}, "shabd": "t₁"},
+   {"badlo": "t₂ ka bindu", "maan": {"naam": "Q₂"}, "shabd": "t₂"}
+  ],
+  "16": [
+   {"badlo": "Table 2.1", "maan": {"p2": "1.0|3.5|4.5|3.43", "roshan_k": 4}, "shabd": "43"},
+   {"badlo": "Table 2.1", "maan": {"p2": "1.0|3.5|4.5|3.43|7.29", "roshan_k": 5}, "shabd": "29"},
+   {"badlo": "Sutra", "maan": {"naam": "7.29 − 3.43 = 3.86 m", "neeche": "3.86 ÷ 1.0 = 3.86 m/s"}, "shabd": "hain"},
+   {"badlo": "Table 2.1", "maan": {"p2": "1.0|3.5|4.5|3.43|7.29|3.86", "roshan_k": 6}, "shabd": "86"},
+   {"badlo": "Table 2.1", "maan": {"p2": "1.0|3.5|4.5|3.43|7.29|3.86|3.86", "roshan_k": 7}, "shabd": "average"},
+   {"teer": ["Sutra", "Table 2.1: roshan khaana"], "shabd": "average"}
+  ],
+  "17": [
+   {"badlo": "t₁ ka bindu", "maan": {"naam": ""}, "shabd": "Ab"},
+   {"badlo": "t₂ ka bindu", "maan": {"naam": ""}, "shabd": "Ab"},
+   {"badlo": "Chord", "maan": {"gap": 0.5}, "shabd": "teesri"},
+   {"badlo": "Table 2.1", "maan": {"p3": "0.5|3.75|4.25", "roshan_p": 3, "roshan_k": 0}, "shabd": "teesri"},
+   {"badlo": "Sutra", "maan": {"naam": "t₁ = 3.75 s, t₂ = 4.25 s", "neeche": "Δt = 0.5 s"}, "shabd": "dekho"}
+  ],
+  "18": [
+   {"badlo": "Sutra", "maan": {"naam": "0.08 × 3.75³ = 4.21875", "neeche": "0.08 × 4.25³ = 6.14125"}, "shabd": "gaadi"},
+   {"badlo": "Table 2.1", "maan": {"p3": "0.5|3.75|4.25|4.21875", "roshan_k": 4}, "shabd": "21875"},
+   {"badlo": "Table 2.1", "maan": {"p3": "0.5|3.75|4.25|4.21875|6.14125", "roshan_k": 5}, "shabd": "14125"},
+   {"teer": ["Sutra", "Table 2.1: roshan khaana"], "shabd": "14125"}
+  ],
+  "19": [
+   {"badlo": "Sutra", "maan": {"naam": "Δx = 1.9225 m", "neeche": "6.14125 − 4.21875 = 1.9225"}, "shabd": "9225"},
+   {"badlo": "Table 2.1", "maan": {"p3": "0.5|3.75|4.25|4.21875|6.14125|1.9225", "roshan_k": 6}, "shabd": "9225"},
+   {"badlo": "Sutra", "maan": {"naam": "1.9225 ÷ 0.5 = 3.845", "neeche": "Δx/Δt = 3.845 m/s"}, "shabd": "bhaag"},
+   {"badlo": "Table 2.1", "maan": {"p3": "0.5|3.75|4.25|4.21875|6.14125|1.9225|3.845", "roshan_k": 7}, "shabd": "845"},
+   {"teer": ["Sutra", "Table 2.1: roshan khaana"], "shabd": "845"}
+  ],
+  "20": [
+   {"badlo": "Chord", "maan": {"gap": 0.1}, "shabd": "Chauthi"},
+   {"badlo": "Table 2.1", "maan": {"p4": "0.1|3.95|4.05", "roshan_p": 4, "roshan_k": 0}, "shabd": "Chauthi"},
+   {"badlo": "Sutra", "maan": {"naam": "t₁ = 3.95 s, t₂ = 4.05 s", "neeche": "Δt = 0.1 s"}, "shabd": "hamara"}
+  ],
+  "21": [
+   {"badlo": "Table 2.1", "maan": {"p4": "0.1|3.95|4.05|4.93039", "roshan_k": 4}, "shabd": "93039"},
+   {"badlo": "Table 2.1", "maan": {"p4": "0.1|3.95|4.05|4.93039|5.31441", "roshan_k": 5}, "shabd": "31441"},
+   {"badlo": "Sutra", "maan": {"naam": "0.38402 ÷ 0.1 = 3.8402", "neeche": "5.31441 − 4.93039 = 0.38402"}, "shabd": "farq"},
+   {"badlo": "Table 2.1", "maan": {"p4": "0.1|3.95|4.05|4.93039|5.31441|0.38402", "roshan_k": 6}, "shabd": "38402"},
+   {"badlo": "Table 2.1", "maan": {"p4": "0.1|3.95|4.05|4.93039|5.31441|0.38402|3.8402", "roshan_k": 7}, "shabd": "average"},
+   {"teer": ["Sutra", "Table 2.1: roshan khaana"], "shabd": "average"}
+  ],
+  "22": [
+   {"badlo": "Chord", "maan": {"gap": 0.01}, "shabd": "Aakhri"},
+   {"badlo": "Table 2.1", "maan": {"roshan_p": 5, "roshan_k": 0}, "shabd": "Aakhri"},
+   {"chamke": "Δt patti", "shabd": "sirf"},
+   {"badlo": "Table 2.1", "maan": {"p5": "0.01|3.995|4.005"}, "shabd": "yaani"},
+   {"badlo": "Sutra", "maan": {"naam": "Δt = 0.01 s", "neeche": "t₁ = 3.995 s, t₂ = 4.005 s"}, "shabd": "yaani"}
+  ],
+  "23": [
+   {"badlo": "Table 2.1", "maan": {"p5": "0.01|3.995|4.005|5.100824", "roshan_k": 4}, "shabd": "100824"},
+   {"badlo": "Table 2.1", "maan": {"p5": "0.01|3.995|4.005|5.100824|5.139224", "roshan_k": 5}, "shabd": "139224"},
+   {"badlo": "Sutra", "maan": {"naam": "0.0384 ÷ 0.01 = 3.8400", "neeche": "5.139224 − 5.100824 = 0.0384"}, "shabd": "toh"},
+   {"badlo": "Table 2.1", "maan": {"p5": "0.01|3.995|4.005|5.100824|5.139224|0.0384", "roshan_k": 6}, "shabd": "0384"},
+   {"badlo": "Table 2.1", "maan": {"p5": "0.01|3.995|4.005|5.100824|5.139224|0.0384|3.8400", "roshan_k": 7}, "shabd": "8400"},
+   {"teer": ["Sutra", "Table 2.1: roshan khaana"], "shabd": "8400"}
+  ],
+  "24": [
+   {"badlo": "Table 2.1", "maan": {"roshan_p": 0, "roshan_k": 6}, "shabd": "subtraction"},
+   {"badlo": "Sutra", "maan": {"naam": "Δx = x(t₂) − x(t₁)", "neeche": "subtraction"}, "shabd": "subtraction"},
+   {"badlo": "Table 2.1", "maan": {"roshan_k": 7}, "shabd": "division"},
+   {"badlo": "Sutra", "maan": {"naam": "Δx/Δt = Δx ÷ Δt", "neeche": "division"}, "shabd": "division"},
+   {"badlo": "Table 2.1", "maan": {"roshan_k": 1, "roshan_p": 1}, "shabd": "bas"},
+   {"badlo": "Table 2.1", "maan": {"roshan_p": 5}, "shabd": "chhota"}
+  ],
+  "25": [
+   {"badlo": "Sutra", "maan": {"dikhe": 0}, "shabd": "Ruko"},
+   {"badlo": "Ruko ka nishaan", "maan": {"dikhe": 1}, "shabd": "Ruko"},
+   {"badlo": "Table 2.1", "maan": {"roshan_p": 6, "roshan_k": 7}, "shabd": "pehle"},
+   {"badlo": "ghadi", "maan": {"dikhe": 1}, "shabd": "pehle"},
+   {"badlo": "ghadi", "maan": {"pal": 10}, "shabd": "socho"}
+  ],
+  "26": [
+   {"badlo": "Table 2.1", "maan": {"roshan_p": 5}, "shabd": "86"},
+   {"badlo": "Δt patti", "maan": {"lambai": 1}, "shabd": "86"},
+   {"badlo": "Δt patti", "maan": {"lambai": 0.5}, "shabd": "845"},
+   {"badlo": "Δt patti", "maan": {"lambai": 0.1}, "shabd": "8402"},
+   {"badlo": "Δt patti", "maan": {"lambai": 0.01}, "shabd": "8400"},
+   {"badlo": "Ratio ka bindu", "maan": {"ank": 0, "naam": "3.8400"}, "shabd": "8400"}
+  ],
+  "27": [
+   {"badlo": "Ruko ka nishaan", "maan": {"dikhe": 0}, "shabd": "Aur"},
+   {"badlo": "ghadi", "maan": {"dikhe": 0}, "shabd": "Aur"},
+   {"badlo": "Table 2.1", "maan": {"p6": "0.001", "roshan_p": 6, "roshan_k": 7}, "shabd": "agli"},
+   {"chamke": "Table 2.1: aakhri khaana", "shabd": "maan"}
+  ],
+  "28": [
+   {"badlo": "Limit ka nishaan", "maan": {"dikhe": 1}, "shabd": "84"},
+   {"chamke": "Limit ka nishaan", "shabd": "taraf"},
+   {"likho": "✓", "par": "Limit ka nishaan", "shabd": "sahi"}
+  ],
+  "29": [
+   {"badlo": "Δt patti", "maan": {"lambai": 0.001}, "shabd": "001"},
+   {"badlo": "Ratio ka bindu", "maan": {"naam": "3.84000002"}, "shabd": "84000002"},
+   {"badlo": "Table 2.1", "maan": {"p6": "0.001|3.84000002", "roshan_p": 6}, "shabd": "84000002"},
+   {"badlo": "number line", "maan": {"se": 3.835, "tak": 3.85, "kadam": 0.001}, "shabd": "paas"},
+   {"likho": "≠ 3.84", "par": "Ratio ka bindu", "shabd": "nahi"}
+  ],
+  "30": [
+   {"badlo": "number line", "maan": {"se": 3.8, "tak": 3.95, "kadam": 0.01}, "shabd": "gaadi"},
+   {"badlo": "Ratio ka bindu", "maan": {"naam": ""}, "shabd": "gaadi"},
+   {"badlo": "Δt patti", "maan": {"lambai": 2}, "shabd": "asli"},
+   {"likho": "hamesha 3.84 se upar", "par": "Ratio ka bindu", "shabd": "upar"},
+   {"badlo": "Limit ka nishaan", "maan": {"naam": "limit"}, "shabd": "limit"},
+   {"chamke": "Limit ka nishaan", "shabd": "limit"}
+  ],
+  "31": [
+   {"badlo": "Table 2.1", "maan": {"p6": "0.001|3.9995|4.0005||||3.84000002", "roshan_p": 1, "roshan_k": 1}, "shabd": "Table"},
+   {"badlo": "Chord", "maan": {"gap": 2}, "shabd": "Table"},
+   {"badlo": "Table 2.1", "maan": {"roshan_p": 5}, "shabd": "ghatkar"},
+   {"badlo": "Chord", "maan": {"gap": 0.01}, "shabd": "ghatkar"}
+  ],
+  "32": [
+   {"badlo": "Table 2.1", "maan": {"roshan_p": 1, "roshan_k": 7}, "shabd": "Saath"},
+   {"badlo": "Table 2.1", "maan": {"roshan_p": 5}, "shabd": "average"},
+   {"badlo": "Sutra", "maan": {"dikhe": 1, "naam": "Δx/Δt → 3.84 m/s", "neeche": "3.92, 3.86, 3.845, 3.8402, 3.8400"}, "shabd": "84"},
+   {"teer": ["Table 2.1: roshan khaana", "Sutra"], "shabd": "pahunchti"}
+  ],
+  "33": [
+   {"chamke": "Camera", "shabd": "click"},
+   {"badlo": "pehli click", "maan": {"maan": 3.995}, "shabd": "paas"},
+   {"chamke": "Average ka number: jawab", "shabd": "jamta"}
+  ],
+  "34": [
+   {"bada": "LIMITING VALUE", "shabd": "limiting"},
+   {"chamke": "Limit ka nishaan", "shabd": "limiting"},
+   {"chamke": "Ratio ka bindu", "shabd": "ratio"},
+   {"badlo": "Δt patti", "maan": {"lambai": 0.001}, "shabd": "pahunchta"}
+  ],
+  "35": [
+   {"badlo": "do second ka bindu", "maan": {"dikhe": 0}, "shabd": "Toh"},
+   {"badlo": "P", "maan": {"dikhe": 1}, "shabd": "gaadi"},
+   {"badlo": "Tangent", "maan": {"dikhe": 1}, "shabd": "velocity"},
+   {"chamke": "Tangent", "shabd": "84"},
+   {"badlo": "Sutra", "maan": {"naam": "v = dx/dt = 3.84 m/s", "neeche": "t = 4.0 s par"}, "shabd": "dx"}
+  ],
+  "36": [
+   {"badlo": "Table 2.1", "maan": {"roshan_p": 5, "roshan_k": 0}, "shabd": "aakhri"},
+   {"chamke": "Table 2.1: aakhri khaana", "shabd": "8400"},
+   {"chamke": "Δt patti", "shabd": "01"},
+   {"badlo": "Sutra", "maan": {"naam": "3.8400 = ek average", "neeche": "Δt = 0.01 s ka"}, "shabd": "average"}
+  ],
+  "37": [
+   {"badlo": "Sutra", "maan": {"naam": "3.840002", "neeche": "poore ankon tak"}, "shabd": "840002"},
+   {"badlo": "Sutra", "maan": {"naam": "3.840002 ≈ 3.8400", "neeche": "round karke chhota"}, "shabd": "round"},
+   {"teer": ["Sutra", "Table 2.1: aakhri khaana"], "shabd": "round"},
+   {"chamke": "Table 2.1: aakhri khaana", "shabd": "chhota"}
+  ],
+  "38": [
+   {"chamke": "Speedometer", "shabd": "theek"}
+  ],
+  "39": [
+   {"formula": "3.84\\ \\text{m s}^{-1} \\times 3.6 \\approx 13.8\\ \\text{km/h}", "par": "Speedometer: upar", "shabd": "Haan"},
+   {"badlo": "Speedometer", "maan": {"maan": 13.8}, "shabd": "13"},
+   {"chamke": "Traffic signal", "shabd": "chal"}
+  ],
+  "40": [
+   {"badlo": "Tangent", "maan": {"beech": 5}, "shabd": "kisi"},
+   {"badlo": "Sutra", "maan": {"naam": "har pal: v = dx/dt", "neeche": "Δt → 0 wali table se"}, "shabd": "table"},
+   {"badlo": "Tangent", "maan": {"beech": 2.5}, "shabd": "velocity"}
+  ]
+ }
+}
