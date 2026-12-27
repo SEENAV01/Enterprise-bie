@@ -285,6 +285,21 @@ class OnTheScreen(unittest.TestCase):
         self.assertEqual(len({x[2] for x in got}), 1)                          # the membrane beside it: not one pixel moved
         self.assertEqual(self.errors, [])
 
+    def test_an_enzymes_pocket_shuts_its_mouth_and_keeps_its_room(self):
+        """BIE's own picture (job vastu-goli-a), its walls on a hinge at the pocket's floor (``kabza``)."""
+        card = vastu.cards_of(["jeev.enzyme"])["jeev.enzyme"]
+        got = self.tab.evaluate("""async(C)=>{const g=document.createElementNS(NS,'g'),out=[];wsvg.appendChild(g);const it={C,g};
+            const say=u=>thPaint(it,thDraw(C,thEnv(C,{khula:u,chaudai:100},null,0,0)));say(1);
+            const fo=g.querySelector('foreignObject');for(let i=0;i<60&&fo._w.need;i++)await new Promise(r=>setTimeout(r,50));
+            for(const u of [1,.5,0]){say(u);const {gl}=fo._w,w=gl.drawingBufferWidth,h=gl.drawingBufferHeight,low=new Uint8Array(4*w*(h*.38|0));
+              const dark=y=>{const r=new Uint8Array(w*4);gl.readPixels(0,h-1-(h*y|0),w,1,gl.RGBA,gl.UNSIGNED_BYTE,r);let d=0;for(let i=w*.38|0;i<w*.62;i++)if(r[i*4+1]<60)d++;return d/w;};
+              gl.readPixels(0,0,w,h*.38|0,gl.RGBA,gl.UNSIGNED_BYTE,low);let sum=0;for(const v of low)sum=(sum*31+v)%1000003;out.push([dark(.08),dark(.45),sum]);}g.remove();return out;}""", card)
+        wide, half, shut = got
+        self.assertTrue(wide[0] > 0.12 and half[0] < 0.75 * wide[0] and shut[0] < 0.035, got)     # its mouth shuts
+        self.assertGreater(shut[1], 0.5 * wide[1], got)                         # its room stays, for what it holds
+        self.assertEqual(len({x[2] for x in got}), 1)                           # below its floor not one pixel moves: no cut line
+        self.assertEqual(self.errors, [])
+
     def test_a_tied_number_is_right_on_the_way_too(self):
         got = self.tab.evaluate("""()=>{const G={x_se:0,x_tak:6,x_kadam:1,y_se:0,y_tak:20,y_kadam:5};
             const it=(naam,maan,jod)=>({naam,C:{maan:{},banao:[]},par:'',x:0,y:0,dx:0,dy:0,now:maan,jod:jod||{},tw:{},dirty:true,g:document.createElementNS(NS,'g')});

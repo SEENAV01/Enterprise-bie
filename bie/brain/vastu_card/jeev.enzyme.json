@@ -1,0 +1,81 @@
+{
+ "schema": "bie.vastu-card/1",
+ "id": "jeev.enzyme",
+ "naam": "Enzyme",
+ "kya": "an enzyme with its active site open at the top; it closes on what comes into it and opens again to let it go (the thing itself comes and goes as the film's own molecules)",
+ "shabd": [
+  "enzyme",
+  "active site",
+  "induced fit",
+  "enzyme-substrate complex",
+  "ES complex",
+  "apoenzyme",
+  "holoenzyme"
+ ],
+ "maan": {
+  "khula": {
+   "type": "number",
+   "default": 1,
+   "min": 0,
+   "max": 1,
+   "kya": "how open its active site is: 1 open as in the picture, 0 closed; 0.45 holds a small molecule in it"
+  },
+  "chaudai": {
+   "type": "number",
+   "default": 100,
+   "min": 20,
+   "max": 100,
+   "kya": "how wide its picture is on the screen, of 100"
+  }
+ },
+ "banao": [
+  {
+   "khulna": "enzyme-khula",
+   "box": [
+    "-chaudai / 2",
+    "-chaudai * 0.28125",
+    "chaudai",
+    "chaudai * 0.5625"
+   ],
+   "kitna": "khula"
+  }
+ ],
+ "jagah": {
+  "beech": [
+   "0",
+   "0.05 * chaudai"
+  ],
+  "active site": [
+   "0",
+   "-0.09 * chaudai"
+  ],
+  "munh": [
+   "0",
+   "-0.24 * chaudai"
+  ],
+  "upar": [
+   "0",
+   "-0.265 * chaudai"
+  ],
+  "neeche": [
+   "0",
+   "0.26 * chaudai"
+  ]
+ },
+ "avastha": {
+  "khula": {
+   "khula": 1
+  },
+  "pakad liya": {
+   "khula": 0.45
+  },
+  "band": {
+   "khula": 0
+  }
+ },
+ "nayi_tasveer": [
+  "upar se",
+  "ribbon",
+  "andar ka cross-section"
+ ]
+}

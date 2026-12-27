@@ -48,7 +48,7 @@ import xml.etree.ElementTree as ET
 from collections import Counter
 from pathlib import Path
 
-from . import bole_naam, film_frame, kriya_kosh
+from . import bole_naam, film_frame, goli, kriya_kosh
 from . import studio as studio_terms
 from .studio import SOURCE_WORDS, parse
 from .studio_voice import unsaid
@@ -4391,7 +4391,10 @@ def kit_for(shots: list) -> dict:
                 for station in cycle.get("stations") or []:
                     used.update([station.get("becomes")] + list(station.get("takes") or []) + list(station.get("gives") or []))
             used.update(a.get("rider") for a in sentence.get("acts") or [] if a.get("rider"))
-    return {"elements": KIT["elements"], "molecules": {k: v for k, v in KIT["molecules"].items() if k in used}}
+    mine = {k: v for k, v in KIT["molecules"].items() if k in used}
+    changing = [change.get(side) or {} for shot in shots for sentence in shot.get("sentences") or []      # drawn from their own atoms
+                for change in (sentence.get("badle") or []) + (sentence.get("milao") or []) for side in ("a", "b")]
+    return {"elements": KIT["elements"], "molecules": mine, "goli": goli.balls(KIT["elements"], [*mine.values(), *changing])}
 
 
 def html(data: dict, template: str) -> str:
