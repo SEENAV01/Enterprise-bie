@@ -38,7 +38,7 @@ def in_names(model: dict) -> dict:
     return {"schema": likho.DRAFT, "naam": model["naam"], "srot": "NCERT", "had": "raftaar nahi",
             "jagahen": {v["naam"]: ({"beech": [p[b] for b in v["beech"]]} if v.get("beech") else {}) for v in model["jagahen"].values()},
             "cheezein": {v["naam"]: {k: v[k] for k in v if k != "naam"} for v in model["cheezein"].values()},
-            "shuru": side(model["shuru"]),
+            "shuru": side(model["shuru"]), "nateeja": list(side({k: 1 for k in model["nateeja"]})),
             "kadam": [dict({k: s[k] for k in ("naam", "kitab", "kehna")}, kaun=t[s["kaun"]], leta=side(s["leta"]), deta=side(s["deta"]),
                            electron={"se": t[s["electron"]["se"]], "ko": t[s["electron"]["ko"]], "n": s["electron"]["n"]} if s.get("electron") else {})
                       for s in model["kadam"]],

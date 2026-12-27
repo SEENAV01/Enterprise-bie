@@ -47,7 +47,8 @@ def bano(draft: dict, heading: str, items: dict | None = None) -> tuple:
     wrong = []
     if not isinstance(draft, dict) or draft.get("schema") != DRAFT:
         return {}, [f"the file is not a {DRAFT} object"]
-    for field, kind in (("jagahen", dict), ("cheezein", dict), ("shuru", dict), ("kadam", list), ("kitab", list), ("agar", list)):
+    for field, kind in (("jagahen", dict), ("cheezein", dict), ("shuru", dict), ("kadam", list), ("kitab", list), ("agar", list),
+                        ("nateeja", list)):
         if not isinstance(draft.get(field), kind):
             wrong.append(f"{field} is missing or not a {kind.__name__}")
     if wrong:
@@ -70,11 +71,12 @@ def bano(draft: dict, heading: str, items: dict | None = None) -> tuple:
     model = {"schema": SCHEMA, "id": f"h{heading.replace('.', '-')}", "naam": str(draft.get("naam") or ""), "heading": [heading],
              "srot": {"kitab": str(draft.get("srot") or "")}, "had": str(draft.get("had") or ""),
              "jagahen": {places[n]: dict({"naam": n}, **({"beech": [places.get(b, b) for b in v["beech"]]}
-                                                        if isinstance(v, dict) and v.get("beech") else {}))
+                                                        if isinstance(v, dict) and v.get("beech") else {}),
+                                      **({"neutral": True} if isinstance(v, dict) and v.get("neutral") else {}))
                          for n, v in draft["jagahen"].items()},
              "cheezein": {things[n]: dict({"naam": n}, **{k: v[k] for k in THING if isinstance(v, dict) and v.get(k) not in (None, "", False)})
                           for n, v in draft["cheezein"].items()},
-             "shuru": side(draft["shuru"]), "kadam": [], "kitab": [], "agar": []}
+             "shuru": side(draft["shuru"]), "nateeja": [key(k) for k in draft["nateeja"]], "kadam": [], "kitab": [], "agar": []}
     for i, s in enumerate(draft["kadam"], 1):
         s = s if isinstance(s, dict) else {}
         step = {"id": pehchaan.slug(s.get("naam") or f"kadam {i}"), "naam": str(s.get("naam") or ""), "kitab": str(s.get("kitab") or ""),
