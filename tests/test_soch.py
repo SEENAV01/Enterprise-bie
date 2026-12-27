@@ -25,7 +25,7 @@ def right() -> dict:
         {"n": 1, "ankahi": ["Photo 3 s aur 5 s ki hain; slope 3.92 m/s hai."], "kise": {"dono": "3 s wali photo aur 5 s wali photo"},
          "pal": [moment("photo", "Gaadi", "dikhna", "do photo"), moment("slope", seen="3.92 m/s likha aaye")],
          "maan": [{"kya": "bada average", "puch": {"ausat_v": "gaadi", "t": [3, 5]}, "likho": "3.92 m/s", "screen": True}]},
-        {"n": 2, "ankahi": [], "kise": {}, "pal": [moment("gap", act="aana-jaana", seen="dono sire andar aayein")], "maan": []},
+        {"n": 2, "ankahi": [], "kise": {}, "pal": [dict(moment("gap", act="aana-jaana", seen="dono sire andar aayein"), tak="4 s ke paas: 0.1 s ka gap", chuna="line par dono sire abhi bhi alag dikhein")], "maan": []},
         {"n": 3, "ankahi": ["Jawab 3.84 m/s hai; abhi sirf ?"], "kise": {}, "pal": [moment("4 s", "Gaadi", "dikhna", "meter dhaka, upar ?")],
          "maan": [{"kya": "velocity (4 s)", "puch": {"v": "gaadi", "t": 4}, "likho": "3.84 m/s", "screen": False}]}],
         "baatein": [
@@ -52,6 +52,28 @@ class Soch(unittest.TestCase):
     def test_a_whole_form_passes(self):
         self.assertEqual(soch.check(right(), TAGS, TEXTS, POINTS, self.model), [])
         self.assertEqual(soch.ginti(right())["chhupe"], 1)
+
+    def test_a_thing_that_moves_says_how_far(self):
+        # BIE's first filling (27 December 2026): "patti kai kadamon mein sikude" left the maker to guess how small
+        tak = lambda **new: self.wrong(lambda f: f["lines"][1]["pal"][0].update(new))
+        self.assertIn("aana-jaana needs tak", tak(tak=""))
+        self.assertIn("leaves the maker to guess", tak(tak="kai kadamon mein aur chhota"))
+        self.assertIn("0.1 s in tak is worked out nowhere", tak(chuna=""))
+        self.assertEqual(tak(tak="Khamba", chuna=""), "")                       # a named place is enough
+        self.assertEqual(tak(tak="4 s", chuna=""), "")                           # so is a number the film already has
+        self.assertEqual(self.wrong(lambda f: f["lines"][1]["pal"][0].update(kriya="chamakna", tak="", chuna="")), "")
+
+    def test_what_a_learner_reads_is_in_the_words_he_knows(self):
+        self.assertIn("'bindu': say point", self.wrong(lambda f: f["baatein"][0]["notes"][0].update(kya="do bindu, unki chord")))
+        self.assertIn("say slope", self.wrong(lambda f: f["baatein"][1]["khel"].update(sahi="line ka jhukaav meter se milta hai")))
+
+    def test_a_condition_the_line_states_is_in_the_shart(self):
+        lines = {7: "Yeh formula sirf patle lens par sach hai."}
+        self.assertEqual(soch.gum_shart("lens patla ho; doori lens ke beech se", {7: "Yeh formula sirf patla lens par sach hai."}), [])
+        self.assertEqual(soch.gum_shart("roshni axis ke paas chale", lines), [(7, "patle lens")])
+        self.assertEqual(soch.gum_shart("roshni ho", {1: "Starch sirf hare hisson mein bana.", 2: "Enzyme sirf apne substrate par hi kaam karta hai."}),
+                         [(2, "apne substrate")])
+        self.assertEqual(soch.gum_shart("", {1: "Meter sirf speed batata hai, direction nahi."}), [])
 
     def test_the_book_tells_which_heading_2_2_it_is(self):
         self.assertEqual(self.model["id"], gati.lao("keph102_2_2")["id"])
