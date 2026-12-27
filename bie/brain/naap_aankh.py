@@ -324,6 +324,51 @@ def _together(have, want, near: float) -> bool:
     return abs(have - want) <= near if not isinstance(have, tuple) else all(abs(a - b) <= near for a, b in zip(have, want))
 
 
+def khade(world: dict) -> list:
+    """Every value a thing on the screen stands at or spans, with the unit its scale is written in: [(value, unit, thing)]. A
+    scale's own numbers are not among them: 3 is printed on the axis whether or not anything stands there."""
+    out, unit = [], {}
+    for naam, one in padho(world).items():
+        if one["card"] in ("naap.graph", "naap.rekha"):
+            maan = world[naam]["maan"]
+            names = (maan.get("x_naam"), maan.get("y_naam")) if one["card"] == "naap.graph" else (maan.get("naam"), "")
+            unit[naam] = [(re.findall(r"\(([^)]*)\)", str(n or "")) or [""])[-1] for n in names]
+            continue
+        x, y = unit.get(one["par"]) or ("", "")
+        pts = [one["bindu"]] if "bindu" in one else (one.get("sire") or []) + (one.get("kone") or [])
+        out += [(p[0], x, naam) for p in pts] + [(p[1], y, naam) for p in pts if p[1] is not None]
+        ends = [q[0] for q in (one.get("sire") or [])]
+        out += [(ends[1] - ends[0], x, naam)] if len(ends) == 2 else []
+        if "patti" in one:
+            a, b = one["patti"]
+            out += [(a, x, naam), (b, x, naam), (b - a, x, naam)]
+        if one["card"] in ("naap.khadi", "naap.gaadi", "naap.nishan"):
+            out.append((float(world[naam]["maan"]["maan"]), x, naam))
+        out += [(v, "", naam) for _, v in one["likha"]]
+    return out
+
+
+def bola_khada(world: dict, line: str, scales_too: bool = False, before: list = ()) -> list:
+    """The quantities the voice says that a thing on this world's scales could stand at and none does ("3 s se 5 s" said over a
+    bar from 3.5 to 4.5). ``scales_too``: the line speaks of the axes themselves, so their own numbers count."""
+    from . import soch
+    stand, near, units = khade(world) + list(before), {}, set()
+    for naam, one in padho(world).items():
+        for axis, (lo, hi) in (one.get("scale") or {}).items():
+            maan = world[naam]["maan"]
+            u = (re.findall(r"\(([^)]*)\)", str(maan.get(f"{axis}_naam") or maan.get("naam") or "")) or [""])[-1]
+            if u:
+                units.add(u)
+                near[u] = max(near.get(u, 0.0), (hi - lo) * NEAR * 2)
+                if scales_too:
+                    stand += [(lo, u, naam), (hi, u, naam)] + [(float(maan.get(k) or 0), u, naam) for k in (f"{axis}_kadam", "kadam") if maan.get(k)]
+    out = []
+    for value, u in soch.numbers(line + " "):
+        if u in units and not any((w == u or not w) and abs(abs(float(value)) - abs(v)) <= max(near.get(u, 0), 1e-9) for v, w, _ in stand):
+            out.append(f"{float(value):g} {u}")
+    return list(dict.fromkeys(out))
+
+
 def jaanch(spec: dict, changes: dict, rows: list, model: dict, kiski: dict | None = None) -> list:
     """A film's measuring world walked through line by line: what each line asked for (the soch's ``maan`` with ``puch``)
     against what stands on the screen when the line ends. ``changes``: the film form's lines, {"4": [{"badlo", "maan"}]}."""

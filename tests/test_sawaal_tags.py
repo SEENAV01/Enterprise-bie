@@ -378,6 +378,23 @@ class Stage(unittest.TestCase):
         self.assertNotIn("APNE AAP NAHI", calls[0].split("THE PROBLEMS:")[1])
         self.assertEqual(after["lines"][1:], before["lines"][1:])                       # the rest stands as it was
 
+    def test_what_code_cannot_draw_from_the_form_is_told_once(self):
+        # 28 December 2026: the measuring worlds are drawn by code; the writer hears once what the form does not say, a maker gets the rest
+        from unittest import mock
+        from bie.brain import soch_karo
+        from bie.brain.saancha import gati
+        got = {"karo": {}, "bane": [1], "baaki": {2: ["'gap': say in tak the very line that is written on Board, not 'kuchh likha aaye'"]}, "naapne": 2}
+        with mock.patch.object(soch_karo, "likho", return_value=got):
+            with mock.patch.object(gati, "for_heading", return_value=None) as asked:
+                def spoil(film):
+                    film["kiska"] = {"Patta": ""}
+                    asked.return_value = gati.lao("keph102_2_2")
+                calls, summary, _, _ = self._again(spoil)
+        self.assertEqual((summary["status"], len(calls)), ("ok", 1), summary.get("error"))
+        self.assertIn("These lines it could not draw as you mean them", calls[0])
+        self.assertIn("soch-h11-6.json line 2: 'gap': say in tak", calls[0])
+        self.assertEqual(summary["karo"], {"h11-6": {"naapne": 2, "bane": 1, "baaki": {2: got["baaki"][2]}}})
+
     def test_a_filling_with_nothing_wrong_costs_no_writer(self):
         calls, summary, before, after = self._again(lambda film: None)
         self.assertEqual((summary["status"], calls, summary["rounds"]), ("ok", [], 0), summary.get("error"))

@@ -103,7 +103,9 @@
   "X": "(v - x_se) / (x_tak - x_se) * chaudai - chaudai / 2",
   "Y": "unchai / 2 - (v - y_se) / (y_tak - y_se) * unchai",
   "XL": "-chaudai / 2",
-  "XH": "chaudai / 2"
+  "XH": "chaudai / 2",
+  "YL": "unchai / 2",
+  "YH": "-unchai / 2"
  },
  "banao": [
   {
@@ -271,6 +273,14 @@
   "upar": [
    "0",
    "-N - 2"
+  ],
+  "x axis": [
+   "-L - 1",
+   "y0"
+  ],
+  "y axis": [
+   "L",
+   "-N"
   ]
  }
 }

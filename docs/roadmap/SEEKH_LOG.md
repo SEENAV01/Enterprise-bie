@@ -8680,11 +8680,36 @@ the last thing went on. The ball's line stood over the car's graph, every number
 - **Seen in BIE's own meter:** with a step that is not a round one (1.44, 0.05) its numbers touch the marks, and `vastu.crowded` does not say so. A round step avoids it; noted, not mended.
 - **Maturity:** IMPLEMENTED (joined to the prototype `soch_film.banao`, to no stage).
 
-## 28 December 2026, 00:30: the form says whose each thing is
+## 28 December 2026, 00:50: the form says whose each thing is
 
 - **Why:** "Graph", "Velocity teer" and "Speedometer" name nobody. 58 of 71 lines of 2.2f and 2.2g could not be joined to a motion, and where the join guessed, it kept the last thing.
 - **What:** in a heading with a motion model each film's form has `kiska`, {"Curve": "gaadi", "Velocity teer": "cheez", "Newton": ""}, and a moment carries its own where it
   differs (NIYAM TG-13). Missing names, unknown things, and a line that asks about one thing while it shows another's are sent back (`soch.malik_problems`).
 - **What it costs the writer:** all of 2.2 has 125 names in seven films, one short answer each, not one per line.
 - **Not measured yet:** BIE's writer has not filled it. The next job (2.2's form mended) asks for it.
+
+## 28 December 2026, 01:00: code writes the film form of the measuring worlds
+
+**The promise (4 December, again 27 December):** the AI says which thing, what and on which word; code writes the film form. 173 of 2.2's 269 lines (64 %) stand in worlds that only
+measure. `bie/brain/soch_karo.py` writes their fixed form (`bie.karo/1`) from the soch; what the form lacked is one list per world (`saamaan`: the things that stand there, each with its card).
+
+Tried on BIE's own filling of 2.2 (job ph27-a), with the lists and owners written by Claude as a sample, no AI asked:
+
+| 161 lines with a list | done by code, by its own count |
+| --- | --- |
+| first try | 33 of 65 (graphs only) |
+| after the drawings were looked at and the checks tightened | 99 of 161 |
+
+- **Its own count was wrong three times, and only looking showed it.** (1) "Δt = 2 s, 3 s se 5 s" stood over a bar left at 1 s, all checks green: now every quantity the voice says must be
+  where something stands (`naap_aankh.bola_khada`). (2) A board carried "kitaab mein band, teer aage", guessed from the picture's description: now a board carries only what the
+  form says in so many words. (3) "T₁ ... T₂" over a tangent with neither name on it: now a name the voice says must be written. The count fell from 113 to 99 by these.
+- **What came out right, seen by eye:** chord P₁P₂ giving way to Q₁Q₂ and turning into the tangent; going 100 times nearer and opening again; the book's Table 2.1 opened box by box
+  as the voice says each number (its rows come once, in the list, and are held to the motion model); the car on its own road beside the graph (NIYAM PH-10, new card `naap.gaadi`).
+- **Rules that came of it:** a new teaching point begins with its own things; one line stands on a graph at a time unless the voice names two; what nobody speaks of leaves; every
+  thing is placed by its measured height, not by a guess; two new cards (`naap.khadi`, `naap.gaadi`), a world holds 20 things (14 before).
+- **The raw film (promised 27 December):** `tools/kachcha_film.py` plays these lines at once from the form, with the player's own drawing code, before any picture or voice. The fifth
+  fault was found in it: "chord ... do points ke beech ka average" over a chord 0.01 s wide, 100 times enlarged; a chord that comes back by its name is that chord again.
+- **What is left to a maker, with reasons:** a camera, a zoom lens, a second graph in one world, a line that falls while the form's words only describe it, two moments of one dot at once.
+- **Limits:** the lists are Claude's sample, not BIE's; the end of each line was looked at, not the motion between; no film was made. The stage now asks BIE's writer for the
+  lists and tells it once what code could not draw. Maturity: IMPLEMENTED; the film stage does not read it yet.
 

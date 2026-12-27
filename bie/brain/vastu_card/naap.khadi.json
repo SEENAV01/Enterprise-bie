@@ -1,0 +1,79 @@
+{
+ "schema": "bie.vastu-card/1",
+ "id": "naap.khadi",
+ "naam": "Khadi lakeer",
+ "kya": "an upright line across a graph at one value of its level axis (a moment); it goes along the axis, and what stands at that moment is read off it",
+ "shabd": [
+  "khadi lakeer",
+  "time ki khadi lakeer",
+  "cursor",
+  "pal ki lakeer"
+ ],
+ "chahiye_par": true,
+ "maan": {
+  "maan": {
+   "type": "number",
+   "default": 0,
+   "min": -1000000.0,
+   "max": 1000000.0,
+   "kya": "the value it stands at",
+   "dheere": true
+  },
+  "naam": {
+   "type": "text",
+   "default": "",
+   "max": 24,
+   "kya": "its word, at its top"
+  },
+  "rang": {
+   "type": "color",
+   "default": "grey",
+   "kya": "its colour"
+  }
+ },
+ "hisaab": {
+  "x": "X(maan)",
+  "andar": "(x >= XL(0) - 0.5) * (x <= XH(0) + 0.5)"
+ },
+ "banao": [
+  {
+   "line": [
+    "x",
+    "YL(0)",
+    "x",
+    "YH(0)"
+   ],
+   "mota": 0.3,
+   "rang": "rang",
+   "tapka": [
+    1.2,
+    0.9
+   ],
+   "kab": "andar"
+  },
+  {
+   "text": "{naam}",
+   "at": [
+    "x",
+    "YH(0) - 1"
+   ],
+   "size": 2,
+   "rang": "rang",
+   "kab": "andar"
+  }
+ ],
+ "jagah": {
+  "beech": [
+   "x",
+   "0"
+  ],
+  "neeche": [
+   "x",
+   "YL(0)"
+  ],
+  "upar": [
+   "x",
+   "YH(0)"
+  ]
+ }
+}

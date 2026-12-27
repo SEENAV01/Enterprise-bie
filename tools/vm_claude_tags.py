@@ -41,7 +41,7 @@ if str(ROOT / "tools") not in sys.path:
 
 MAKER = "claude (Claude Code on Navin's Claude plan): BIE's writer writing the chhaya with the sawaal-suchi"
 MAX_ROUNDS = 3
-PUBLISH = ("tags.json", "lines.md", "check.json", "chhaya.json", "board.html", "soch.json")
+PUBLISH = ("tags.json", "lines.md", "check.json", "chhaya.json", "board.html", "soch.json", "soch-karo.json")
 EXAMPLES = ("11.6.3a", "11.6.3c")          # the golden first; the other when the golden is the heading under test
 
 TASK = """You are BIE's writer. Write the chhaya of heading {title} ({films_note}): for every teacher line, the answers of
@@ -157,7 +157,32 @@ film's pal, whose it is: a thing of the model above, or "" when it is nobody's m
 "Newton": ""}}). A graph, a chord, an arrow, a speedometer, a table and a formula card do not say it themselves, and BIE draws them
 from the motion of the thing you name. Where one name is another thing's on a line, that moment carries its own "kiska"
 ("Gaadi" is one car in the first story and another in the next). Name the thing the line speaks of, never the last one.
+
+BIE'S CODE DRAWS THE MEASURING WORLDS ITSELF from this form (a world of scale "abstract": a graph, a number line, a table, a board, an
+arrow); no maker comes between. So each soch file also has "saamaan": for every such world of the film, the things that stand there:
+{{"<the world's name>": [{{"naam": a vastu-kosh name (or a helper's own: a road, a triangle), "card": a card below, "par": the graph or number line it stands on, "saath": the
+chord it belongs to, "kahan": "pehla", "beech", "doosra", "slope" or a number, "maan": {{how it stands at the start}}}}]}}. Every name the
+world's pal use is in it. A graph and a number line come before what stands on them. A curve needs no numbers (its motion is its kiska's);
+a chord needs "beech" and "gap" (a tangent is a chord with gap 0); its two ends are dots with "saath" and "kahan"; its interval a
+naap.patti and its triangle a naap.tikona with "saath". A table is given whole, every row ("p1": "2.0 | 3.0 | 5.0"); BIE opens a box when
+the voice says its number. An everyday example beside a graph is a naap.gaadi on its own naap.rekha. Example:
+{{"Position-time graph": [{{"naam": "Graph ke axes", "card": "naap.graph", "maan": {{"x_se": 0, "x_tak": 4, "y_se": 0, "y_tak": 40, "x_naam": "t (s)",
+"y_naam": "x (m)"}}}}, {{"naam": "Curve", "card": "naap.vakra", "par": "Graph ke axes"}}, {{"naam": "Chord AB", "card": "naap.jeeva", "par":
+"Graph ke axes", "maan": {{"beech": 2, "gap": 1}}}}, {{"naam": "A", "card": "naap.bindu", "par": "Graph ke axes", "saath": "Chord AB", "kahan": "pehla"}}]}}
+In these worlds code reads your words exactly: "tak" of a chord or its bar is a gap ("Δt = 1 s"), its two ends ("3.5 s se 4.5 s") or
+another chord's name; of a dot, a car or an arrow a value, a moment ("t = 4 s wali jagah") or a mark's name; of a board the very line
+that is written there; of a table the box, row or column; "100 guna zoom, P" goes nearer to P. In dikhe, "bade shabd X" (at most 24
+letters), "label: X", ✕ and ✓ are written as they are. What dikhe says and tak does not (a line that falls instead of rising) is not
+drawn: give it as a thing of its own.
+CARDS:
+{cards}
 """
+
+LIKHA_NAHI = """BIE's code drew the measuring worlds from your form in {work}. These lines it could not draw as you mean them; the reason stands
+after each:
+{problems}
+Where the form can say it (a tak, a thing missing from saamaan, a card), say it, in the file it names. Where no card can show it, leave
+it: a maker will draw that line. Change only these lines and saamaan, and reply DONE."""
 
 MODEL = """
 THE HEADING'S CHECKED MODEL (what takes part in each step, how many and where; BIE holds every hisaab to it, so take your
@@ -213,7 +238,7 @@ def brief_lists(lists: dict) -> str:
 def soch_task(lists: dict, model: dict | None, example_name: str) -> str:
     """The soch's part of the task: what each field asks, the learner's moves and the notes' boxes, an example of another
     heading, and how to ask the heading's motion model when it has one."""
-    from bie.brain import sawaal
+    from bie.brain import sawaal, soch_karo
     from bie.brain.saancha import gati
     path = sawaal.NAMUNA_TAGS / f"soch-{example_name}.json"
     rows = {key: "\n".join(f"  {e['naam']}: {e.get('pehchaan', '')}" for e in lists.get(key) or []) for key in ("chaal", "khaana")}
@@ -224,7 +249,7 @@ def soch_task(lists: dict, model: dict | None, example_name: str) -> str:
     return SOCH.format(lists=f"CHAAL (only these names):\n{rows['chaal']}\n\nKHAANA (only these names):\n{rows['khaana']}",
                        amount=", ".join(e["naam"] for e in lists.get("kriya") or [] if e.get("kitna")),
                        example_name=example_name or "-", example=example,
-                       model=SOCH_MODEL.format(model=gati.puchne_ke_tareeke(model)) if model else "")
+                       model=SOCH_MODEL.format(model=gati.puchne_ke_tareeke(model), cards=soch_karo.card_suchi()) if model else "")
 
 
 def held(film_id: str) -> list:
@@ -361,7 +386,7 @@ def run_tags(args, *, run=None, binary: str = "") -> dict:
     import vm_claude
     import vm_studio
     import chhaya_board
-    from bie.brain import chhaya, pehchaan, saancha, sawaal, soch, studio_script
+    from bie.brain import chhaya, pehchaan, saancha, sawaal, soch, soch_karo, studio_script
     from bie.brain.saancha import gati
     run = run or subprocess.run
     out = Path(args.out)
@@ -415,8 +440,9 @@ def run_tags(args, *, run=None, binary: str = "") -> dict:
                     lines=heading_lines(questions), files=", ".join(f"lines-{f}.json" for f in films))
         env = vm_claude.environment()
         binary = binary or shutil.which("claude") or "claude"
-        session, problems = "", []
+        session, problems, left = "", [], []
         kosh, parts, thought = None, {}, {}
+        drawn, told = {}, False
         def jaancho() -> list:
             """Reads what stands in the work folder and names every problem in it."""
             nonlocal kosh, parts, thought
@@ -430,7 +456,18 @@ def run_tags(args, *, run=None, binary: str = "") -> dict:
                 joined = chhaya.films(kosh, parts)
                 found += [f"soch-{f}.json {m}" for f, t in thought.items() if f in joined
                           for m in soch.check(t, joined[f], texts[f], points[f], motion)]
+                if motion:
+                    found += [f"soch-{f}.json {m}" for f, t in thought.items() if f in joined for m in soch_karo.saamaan_problems(t, joined[f], motion)]
             return found
+
+        def banao() -> list:
+            """The measuring worlds drawn by code from the form as it stands, and every line it could not draw, with why."""
+            drawn.clear()
+            joined = chhaya.films(kosh, parts) if motion and kosh is not None else {}
+            for f, t in thought.items():
+                if f in joined:
+                    drawn[f] = soch_karo.likho(t, joined[f], texts[f], motion, points[f])
+            return [f"soch-{f}.json line {n}: {w}" for f, d in drawn.items() for n, why in d["baaki"].items() for w in why]
         first = 0
         if getattr(args, "chhaya", ""):               # an earlier filling: only what the checks of today find is written again
             back = pichhla(args.chhaya, work, films, vm_studio.read_json)
@@ -438,9 +475,14 @@ def run_tags(args, *, run=None, binary: str = "") -> dict:
                 raise SystemExit(f"chhaya: that run holds no filling of {', '.join(f for f in films if f not in back)}")
             problems = jaancho()
             summary["sudhaar"] = {"from": args.chhaya, "problems": len(problems), "found": problems[:200]}
-            first = 0 if problems else MAX_ROUNDS + 1
+            first = 0 if problems or banao() else MAX_ROUNDS + 1
         for round_no in range(first, MAX_ROUNDS + 1):
-            if round_no == 0 and "sudhaar" in summary:
+            if round_no and not problems:                 # the form is right; what code could not draw from it is told once
+                task = LIKHA_NAHI.format(work=work, problems="\n".join(f"- {p}" for p in left[:120]))
+            elif round_no == 0 and "sudhaar" in summary and not problems:
+                left, told = banao(), True
+                task = LIKHA_NAHI.format(work=work, problems="\n".join(f"- {p}" for p in left[:120]))
+            elif round_no == 0 and "sudhaar" in summary:
                 named = [q for q, f in zip(questions, films) if any(re.search(rf"\b{re.escape(f)}\b", p) for p in problems)]
                 task = SUDHAAR.format(work=work, title=fill["title"], films_note=fill["films_note"], lists=fill["lists"], soch=fill["soch"],
                                       lines=heading_lines(named or questions), problems="\n".join(f"- {p}" for p in problems))
@@ -463,7 +505,10 @@ def run_tags(args, *, run=None, binary: str = "") -> dict:
                                      "minutes": round((time.time() - step_started) / 60, 1), "problems": len(problems),
                                      "reply": str(result.get("result") or "")[-300:]})
             if not problems:
-                break
+                left = banao()
+                if told or not left or round_no == MAX_ROUNDS:
+                    break
+                told = True
         (work / "check.json").write_text(json.dumps({"problems": problems}, ensure_ascii=False, indent=1),
                                          encoding="utf-8")
         if kosh is not None:
@@ -483,6 +528,11 @@ def run_tags(args, *, run=None, binary: str = "") -> dict:
                                                         "motion": summary["motion"], "films": thought}, ensure_ascii=False,
                                                        indent=1), encoding="utf-8")
             summary["soch"] = {f: soch.ginti(t) for f, t in thought.items()}
+            if motion:
+                left = banao()
+                summary["karo"] = {f: {"naapne": d["naapne"], "bane": len(d["bane"]), "baaki": d["baaki"]} for f, d in drawn.items()}
+                (work / "soch-karo.json").write_text(json.dumps({"schema": "bie.soch-karo/1", "heading": fill["heading"], "films": drawn},
+                                                               ensure_ascii=False, indent=1), encoding="utf-8")
             (work / "chhaya.json").write_text(json.dumps(bundle, ensure_ascii=False, indent=1), encoding="utf-8")
             summary["jaan"] = bundle["jaan"]
         summary.update(status="ok" if not problems else "needs_fix", problems=problems, rounds=len(summary["steps"]),

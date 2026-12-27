@@ -1,0 +1,170 @@
+"""Kachcha film: a film's measuring lines as code wrote them, played at once from the form, before any picture, voice or film is
+made (promised to Navin on 27 December 2026: "Tasveer aur AI ke bina ek saadi film, taaki galti pehle hi dikh jaaye").
+
+    python tools/kachcha_film.py --run <a tags run's folder or raw address> --out kachcha.html [--films h2-2d,h2-2c]
+
+It reads the run's ``soch-karo.json`` (``bie.brain.soch_karo``) and ``chhaya.json``. The things are drawn by the film player's
+own code, cut from ``studio_player.html``, so what is seen here is what the film will draw; the words of a line stand under
+it, and the time of a line is guessed from its length (there is no voice). A line code could not write is shown as it was left,
+with the reason, so nobody takes it for done. Nothing is asked of an AI and nothing is fetched by the page."""
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+import urllib.request
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+FROM, TO = "// ---- things: a thing's card drawn", "function clearShot()"
+A_WORD = 0.40                      # seconds a word takes to say, about
+
+
+def player_code() -> str:
+    """The film player's own drawing of the cards, word for word."""
+    page = (ROOT / "bie" / "brain" / "studio_player.html").read_text(encoding="utf-8")
+    return page[page.index(FROM):page.index(TO)]
+
+
+def when(text: str, word: str) -> float:
+    """How far into a line its word is said, 0 to 1."""
+    from bie.brain import sawaal
+    line, said = sawaal._plain(text), sawaal._plain(word)
+    at = line.find(said) if said else -1
+    return round(at / max(1, len(line)), 3) if at >= 0 else 0.0
+
+
+def scenes(film: str, title: str, lines: list, tags: dict, got: dict) -> dict:
+    """One film's measuring lines for the page: its worlds, and each line's changes and marks on their words."""
+    from bie.brain import vastu
+    worlds = {name: vastu.things(spec) for name, spec in got["karo"]["duniya"].items()}
+    start = {name: vastu.for_player(spec) for name, spec in got["karo"]["duniya"].items()}
+    why, out = {int(k): v for k, v in got["baaki"].items()}, []
+    for row in tags["lines"]:
+        n, name = int(row["n"]), row["duniya"]
+        if name not in worlds:
+            continue
+        world, text, moves, marks, put = worlds[name], lines[n - 1], [], [], []
+        entries = got["karo"]["lines"].get(str(n)) or []
+        for e in entries:
+            if e.get("badlo") and e.get("maan"):
+                vastu.change(world, e["badlo"], e["maan"])
+                moves.append({"thing": e["badlo"], "maan": e["maan"], "at": when(text, e.get("shabd"))})
+        for e in entries:
+            at = when(text, e.get("shabd"))
+            if e.get("bada"):
+                marks.append({"kind": "bada", "words": e["bada"], "x": 50, "y": 4.6, "at": at})
+                continue
+            place = vastu.spot(world, e.get("chamke") or e.get("kaato") or e.get("par") or "")
+            if not place:
+                continue
+            if e.get("likho"):
+                wide, high = vastu.LETTER * 2.4 * len(e["likho"]) + 0.6, 2.7
+                x, y = vastu.free_place(world, wide, high, [[place[0], place[1] - 8], [place[0], place[1] + 8], [place[0] + 14, place[1]]], put)
+                put.append((x - wide / 2, y * vastu.HIGH / 100 - high / 2, x + wide / 2, y * vastu.HIGH / 100 + high / 2))
+                marks.append({"kind": "likho", "words": e["likho"], "x": x, "y": round(y * vastu.HIGH / 100 + 0.8, 2), "at": at})
+            else:
+                marks.append({"kind": "kaato" if e.get("kaato") else "chamke", "x": place[0], "y": round(place[1] * vastu.HIGH / 100, 2), "at": at})
+        out.append({"n": n, "text": text, "duniya": name, "ms": round(max(2.4, A_WORD * len(text.split())) * 1000), "badlo": moves, "nishaan": marks, "why": why.get(n) or []})
+    return {"film": film, "title": title, "duniya": start, "lines": out}
+
+
+def page(films: list, title: str = "Kachcha film", note: str = "") -> str:
+    """The whole page, with everything it needs in it."""
+    from bie.brain import vastu
+    ids = sorted({x["card"] for f in films for w in f["duniya"].values() for x in w})
+    data = json.dumps({"vastu": vastu.cards_of(ids), "films": films, "note": note}, ensure_ascii=False).replace("<", "\\u003c")
+    return PAGE.replace("@@TITLE@@", title).replace("@@HIGH@@", str(vastu.HIGH)).replace("@@CODE@@", player_code()).replace("@@DATA@@", data)
+
+
+PAGE = r"""<title>@@TITLE@@</title><meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* VOICE work  IDEA a projectionist's test reel: the picture, its line, and a strip of frames with the bad ones marked
+   PICTURE the film itself, as large as the screen lets it  COLOUR night blue ground, chalk white, gold, red for what is left
+   TYPE system sans, heavy  LAYOUT picture on top, line under it, strip and buttons at the foot */
+:root{--g:#0b1a28;--p:#13293c;--t:#f5f2ea;--s:#a9bccb;--l:#2a465c;--go:#f2c75c;--no:#ff8d7c;--ok:#77d98a}
+*{box-sizing:border-box}html,body{height:100%}body{margin:0;background:var(--g);color:var(--t);font:500 17px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;display:flex;flex-direction:column;
+padding-left:max(12px,env(safe-area-inset-left,0px));padding-right:max(12px,env(safe-area-inset-right,0px))}
+header{display:flex;gap:10px;align-items:center;padding:8px 0;flex-wrap:wrap}h1{font-size:19px;margin:0;font-weight:750;line-height:1.2}select,button{font:inherit;font-weight:650;color:var(--t);background:var(--p);border:1px solid var(--l);border-radius:9px;min-height:44px;padding:0 14px;max-width:100%}
+header select{margin-left:auto}main{flex:1 1 0;min-height:120px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+#pic{flex:none;background:radial-gradient(ellipse at 50% 42%,#1b3f5a,#0a1826 78%);border-radius:10px;overflow:hidden;position:relative}
+#pic svg{width:100%;height:100%;display:block;font-family:Figtree,system-ui,sans-serif;font-weight:750}.vtx{paint-order:stroke;stroke-width:.28px}
+#line{min-height:62px;padding:8px 0 2px;text-align:center;font-size:clamp(16px,2.1vw,21px);max-width:1100px;margin:0 auto;width:100%}#line b{color:var(--go)}
+#why{color:var(--no);font-size:15px;text-align:center;min-height:22px;max-width:1100px;margin:0 auto 4px;width:100%}
+#strip{display:flex;gap:4px;flex-wrap:wrap;justify-content:center;max-height:96px;overflow-y:auto;padding:4px 0}#strip button{min-height:34px;min-width:38px;padding:0 6px;font-size:14px;border-radius:7px}#strip .no{color:var(--no);border-style:dashed}#strip .now{background:var(--go);color:#14202b;border-color:var(--go)}
+footer{display:flex;gap:8px;justify-content:center;align-items:center;padding:4px 0 max(10px,env(safe-area-inset-bottom,0px));flex-wrap:wrap}footer small{color:var(--s);font-size:14px;flex-basis:100%;text-align:center}
+@media (max-height:520px) and (min-width:640px){body{display:grid;grid-template-columns:minmax(0,1fr) 250px;grid-template-rows:auto 1fr auto auto auto;column-gap:14px}main{grid-row:1/-1;height:100%}
+header,#line,#why,#strip,footer{grid-column:2}#line{text-align:left;font-size:16px;overflow-y:auto;min-height:0}#why{text-align:left;font-size:14px}#strip{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start}footer small{display:none}h1{display:none}header select{margin:0}footer button{padding:0 10px}}
+@media (max-width:639px){#strip{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start}main{flex:0 0 auto}#line{flex:1}}
+button:focus-visible,select:focus-visible{outline:3px solid var(--go);outline-offset:2px}.mark{transition:opacity .35s}
+</style>
+<header><h1>@@TITLE@@</h1><select id="which" aria-label="Kaunsa hissa"></select></header>
+<main><div id="pic"><svg id="wsvg" viewBox="0 0 100 @@HIGH@@" role="img" aria-label="film"><defs></defs></svg></div></main>
+<div id="line" aria-live="polite"></div><div id="why"></div><div id="strip"></div>
+<footer><button id="prev">Pichhli</button><button id="play">Chalao</button><button id="next">Agli</button><small id="note"></small></footer>
+<script type="application/json" id="data">@@DATA@@</script>
+<script>
+const F=JSON.parse(document.getElementById('data').textContent),$=i=>document.getElementById(i),wsvg=$('wsvg'),NS='http://www.w3.org/2000/svg';
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches,ease=u=>u<.5?4*u*u*u:1-Math.pow(-2*u+2,3)/2,dreamEvent=()=>{};let si=0;F.shots=[];
+function sv(t,a,p){const e=document.createElementNS(NS,t);for(const k in a||{})e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e;}
+function mixHex(a,b,u){const h=s=>[1,3,5].map(i=>parseInt(s.slice(i,i+2),16)),A=h(a),B=h(b);return'#'+A.map((v,i)=>Math.round(v+(B[i]-v)*u).toString(16).padStart(2,'0')).join('');}
+@@CODE@@
+function fit(){const m=document.querySelector('main'),w=m.clientWidth,h=innerWidth<640?1e9:m.clientHeight,k=Math.min(w,h*16/9);$('pic').style.width=k+'px';$('pic').style.height=k*9/16+'px';}
+addEventListener('resize',fit);
+let fi=0,li=0,t0=0,playing=false,fired=0,marks=null,world='';
+const film=()=>F.films[fi],line=()=>film().lines[li];
+function clearMarks(){if(marks)marks.remove();marks=sv('g',{class:'marks'},wsvg);}
+function mark(m){const g=sv('g',{class:'mark',opacity:0},marks);
+  if(m.kind==='bada'||m.kind==='likho'){const t=sv('text',{x:m.x,y:m.y,'text-anchor':'middle','font-size':m.kind==='bada'?4:2.4,fill:m.kind==='bada'?'#f2c75c':'#ffe9a8',stroke:'rgba(6,14,24,.75)',class:'vtx'},g);t.textContent=m.words;}
+  else if(m.kind==='kaato')sv('path',{d:`M${m.x-3} ${m.y-3}L${m.x+3} ${m.y+3}M${m.x+3} ${m.y-3}L${m.x-3} ${m.y+3}`,stroke:'#ff6a55','stroke-width':.9,'stroke-linecap':'round',fill:'none'},g);
+  else sv('circle',{cx:m.x,cy:m.y,r:3.1,fill:'none',stroke:'#f2c75c','stroke-width':.42},g);
+  requestAnimationFrame(()=>g.setAttribute('opacity',1));}
+function build(){document.querySelectorAll('#wsvg .things').forEach(e=>e.remove());world=line().duniya;thingsBuild({vastu:film().duniya[world]});
+  for(const l of film().lines.slice(0,li))if(l.duniya===world)for(const b of l.badlo)thingsSet(b,performance.now(),true);thingsStep(performance.now());}
+function show(i,fresh){li=Math.max(0,Math.min(film().lines.length-1,i));if(fresh||line().duniya!==world)build();clearMarks();fired=0;t0=performance.now();
+  const L=line();$('line').textContent='';const b=document.createElement('b');b.textContent=L.n+'. ';$('line').append(b,L.text);$('why').textContent=L.why.length?'Code ne nahi banayi: '+L.why[0]:'';
+  [...$('strip').children].forEach((c,j)=>{c.classList.toggle('now',j===li);if(j===li)c.scrollIntoView({block:'nearest',inline:'nearest'});});}
+function strip(){$('strip').textContent='';film().lines.forEach((l,j)=>{const b=document.createElement('button');b.textContent=l.n;b.className=l.why.length?'no':'';b.onclick=()=>{play(false);show(j,true);};$('strip').appendChild(b);});}
+function play(on){playing=on;$('play').textContent=on?'Roko':'Chalao';}
+$('prev').onclick=()=>{play(false);show(li-1,true);};$('next').onclick=()=>{play(false);show(li+1);};$('play').onclick=()=>{if(!playing&&li===film().lines.length-1)show(0,true);else if(!playing)show(li,true);play(!playing);};
+$('which').onchange=e=>{fi=+e.target.value;li=0;strip();show(0,true);};
+addEventListener('keydown',e=>{if(e.target.tagName==='SELECT')return;if(e.key==='ArrowRight')$('next').click();else if(e.key==='ArrowLeft')$('prev').click();else if(e.key===' '&&e.target.tagName!=='BUTTON'){e.preventDefault();$('play').click();}});
+F.films.forEach((f,i)=>{const o=document.createElement('option');o.value=i;const done=f.lines.filter(l=>!l.why.length).length;o.textContent=`${f.title} · ${f.lines.length} mein ${done}`;$('which').appendChild(o);});
+$('note').textContent=F.note;
+function tick(){const now=performance.now(),L=line(),u=(now-t0)/L.ms,all=[...L.badlo.map(b=>({at:b.at,b})),...L.nishaan.map(m=>({at:Math.min(.92,m.at+.02),m}))].sort((a,b)=>a.at-b.at);
+  while(fired<all.length&&all[fired].at*.85<=u){const x=all[fired++];if(x.b)thingsSet(Object.assign({ms:Math.max(700,Math.min(1800,L.ms*.35))},x.b),now);else mark(x.m);}
+  thingsStep(now);if(playing&&now-t0>L.ms+700){if(li<film().lines.length-1)show(li+1);else play(false);}requestAnimationFrame(tick);}
+fit();strip();show(0,true);requestAnimationFrame(tick);
+</script>
+"""
+
+
+def read(base: str, name: str) -> dict:
+    if base.startswith("https://"):
+        with urllib.request.urlopen(f"{base.rstrip('/')}/{name}", timeout=60) as got:
+            return json.loads(got.read().decode("utf-8"))
+    return json.loads((Path(base) / name).read_text(encoding="utf-8"))
+
+
+def main(argv=None) -> int:
+    ask = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    ask.add_argument("--run", required=True)
+    ask.add_argument("--out", required=True)
+    ask.add_argument("--films", default="")
+    args = ask.parse_args(argv)
+    chhaya, drawn = read(args.run, "chhaya.json")["films"], read(args.run, "soch-karo.json")["films"]
+    wanted = [f.strip() for f in args.films.split(",") if f.strip()] or list(drawn)
+    films = [scenes(f, chhaya[f].get("title") or f, chhaya[f]["lines"], chhaya[f]["tags"], drawn[f]) for f in wanted if drawn.get(f)]
+    films = [f for f in films if f["lines"]]
+    if not films:
+        raise SystemExit("this run holds no measuring lines written by code")
+    Path(args.out).write_text(page(films), encoding="utf-8")
+    print(json.dumps({f["film"]: [len(f["lines"]), sum(not l["why"] for l in f["lines"])] for f in films}))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
