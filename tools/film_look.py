@@ -138,6 +138,14 @@ COVER_S = 0.8               # two words covering each other this long in a line 
                             # to 7.8 s; the golden's question card met a fading map word for 0.6 s (line 7)
 
 
+def drives(before, after) -> bool:
+    """Something small moved between two frames of a road scene: at least one pixel in 2,500 changed clearly."""
+    from PIL import ImageChops
+    a, b = (x.convert("L").resize((640, 360)) for x in (before, after))
+    seen = ImageChops.difference(a, b).histogram()
+    return sum(seen[25:]) >= 640 * 360 / 2500
+
+
 def look(page: Path, out: Path, every: float = EVERY, limit_s: float = 3600.0, steps: bool = False) -> dict:
     """Run the film on its own clock and keep a frame every ``every`` film seconds, with the screen checks."""
     from playwright.sync_api import sync_playwright
@@ -179,7 +187,7 @@ def look(page: Path, out: Path, every: float = EVERY, limit_s: float = 3600.0, s
             if not row["playing"] and film_t > 3:
                 break
         events = tab.evaluate("() => window.BIEFilm.events")
-        data = tab.evaluate("() => F.shots.map(s => ({id: s.id, place: s.place || '', sentences: (s.sentences || []).map(t => ({text: t.text || '', "
+        data = tab.evaluate("() => F.shots.map(s => ({id: s.id, place: s.place || '', manch: s.type === 'manch' && !!s.stage, sentences: (s.sentences || []).map(t => ({text: t.text || '', "
                             "dur: +t.dur || 0, moves: (t.moves || []).map(m => ({what: m.what || ''})), "
                             "acts: (t.acts || []).map(a => ({do: a.do || ''}))}))}))")
         ctx.close()
@@ -207,7 +215,10 @@ def look(page: Path, out: Path, every: float = EVERY, limit_s: float = 3600.0, s
                       "outside": outside, "under": under, "ghost": ghost})
         order[n] = (a, end)
     # frames, named <line>-<second>.jpg, and motion per line from the frames themselves
-    prev = None
+    prev = scene = None
+    # the road scene is painted on a canvas: its car and its graph's dot are no words, marks or cards of the page, and a
+    # small car changes too little of the frame, so ten lines of a driving car were called still (jobs ph24-a and ph24-b)
+    roads = {line["n"] for line in lines if any(s["id"] == line["shot"] and s.get("manch") for s in data)}
     still = {n: [0.0, 0.0] for n in order}            # (current still run, longest) per line
     # a small thing on its way (a dot along a number line, its number counting) is movement a learner follows, though it
     # changes too little of the whole frame for MOVE_DIFF (Claude's preview of 2.2b's limit lines, 26 December 2026)
@@ -227,13 +238,14 @@ def look(page: Path, out: Path, every: float = EVERY, limit_s: float = 3600.0, s
         if prev is not None:
             diff = ImageStat.Stat(ImageChops.difference(small, prev)).mean[0]
             moving[n][1] += 1
-            if diff >= MOVE_DIFF or any(t - every < c <= t for c in changing):
+            if diff >= MOVE_DIFF or any(t - every < c <= t for c in changing) or \
+                    (n in roads and scene is not None and drives(scene, im)):
                 moving[n][0] += 1
                 still[n][0] = 0.0
             else:
                 still[n][0] += every
                 still[n][1] = max(still[n][1], still[n][0])
-        prev = small
+        prev, scene = small, im
     # the galti-suchi's detectors (film_faults)
     step_s = STEP_MS / 1000
     for line in lines:

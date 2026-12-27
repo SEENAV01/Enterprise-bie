@@ -1340,7 +1340,7 @@ def apply(film: dict, the_plan: dict) -> dict:
             # a replaying motion is watched whole from one place: the stretch it covers, with room on both sides
             a_, b_ = replayed(marks, start, end_)
             if (a_, b_) != (start, end_):
-                scene_form["loop_from"], scene_form["loop_to"] = round(a_, 3), round(b_, 3)
+                scene_form["loop_from"], scene_form["loop_to"] = round(float(a_), 3), round(float(b_), 3)   # job ph24-b: 0 as a Fraction
             reach = [float(gati.x(model, m["cheez"], min(max(p, float(gati.span(model, m["cheez"])[0])),
                                                              float(gati.span(model, m["cheez"])[1])))) for m in movers for p in (a_, b_)]
             lo, hi = min(reach), max(reach)
