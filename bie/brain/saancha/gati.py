@@ -36,7 +36,7 @@ HERE = Path(__file__).resolve().parent / "gati_namune"
 SCHEMA = "bie.gati/1"
 # the places a scene of the model is shown in (bie/brain/manch.py PLATES; the photo-look manch, 25 December 2026)
 JAGAH = ("rail2", "pul", "sadak", "imarat")
-CHHOOT = Fraction(1, 100)          # a book number agrees when within 1 % (or the fact's own "chhoot")
+CHHOOT = Fraction(1, 100)          # a book number agrees within 1 % of itself or half its last place (or the fact's own "chhoot")
 
 
 def num(value) -> Fraction:
@@ -276,6 +276,43 @@ def nikalo(model: dict, ask: dict):
     raise ValueError(f"cannot work out {ask}")
 
 
+# what each asked quantity is measured in: x (a place or a length), t (a time), v or a
+KIS_IKAI = {"x": "x", "visthapan": "x", "doori": "x", "ucchtam": "x", "pichhla_sira": "x", "kab": "t", "rukna": "t", "v": "v",
+            "chaal": "v", "ausat_v": "v", "ausat_chaal": "v", "secant": "v", "sapeksh_v": "v", "a": "a"}
+
+
+def _ikai(text) -> str:
+    """A unit in one spelling: "m s⁻²", "m/s^2" and "m/s²" are the same."""
+    s = str(text or "").strip().replace("−", "-").replace("⁻", "-").replace("²", "2").replace("¹", "1").replace("^", "").replace("·", " ")
+    s = "/".join(part.strip() for part in s.split("/"))
+    s = s.replace("/s/s", "/s2")
+    if not s:
+        return ""
+    head, *rest = s.split()
+    for part in rest:                                          # "m s-2" is "m/s2"
+        head += "/" + part.replace("-1", "").replace("-", "") if "-" in part else " " + part
+    return head
+
+
+def ikai_of(model: dict, ask: dict) -> str:
+    """The unit the model gives this asked quantity in ("m/s²" for an acceleration, in metres and seconds)."""
+    units = model.get("ikai") or {}
+    want = next((KIS_IKAI[k] for k in ask if k in KIS_IKAI and not (k == "x" and "kab" in ask)), "")
+    lena, samay = str(units.get("x") or ""), str(units.get("t") or "")
+    return str(units.get(want) or "") or {"v": f"{lena}/{samay}", "a": f"{lena}/{samay}²"}.get(want, "")
+
+
+def _gap_ok(fact: dict, want: Fraction, gap: Fraction) -> bool:
+    """Near enough: the fact's own ``chhoot``, or 1 % of the number itself or half of its last written place ("3.84" is
+    any number that rounds to it). Before 27 December 2026 a number under 1 was let off by a hundredth, a quarter of
+    0.04 (Astra's reading of this function)."""
+    if fact.get("chhoot") not in (None, ""):
+        return gap <= num(fact["chhoot"]) * max(abs(want), Fraction(1))
+    said = str(fact.get("kitna")).strip()
+    half = Fraction(0) if "/" in said or "e" in said.lower() else Fraction(1, 2 * 10 ** (len(said.partition(".")[2])))
+    return gap <= max(CHHOOT * abs(want), half)
+
+
 def lambai(model: dict, cheez: str) -> Fraction:
     """A thing's own length (``cheezein[c].lambai``, in the model's unit of x); 0 for a point object."""
     return num(((model.get("cheezein") or {}).get(cheez) or {}).get("lambai") or 0)
@@ -329,9 +366,11 @@ def jaanch(model: dict) -> list:
             wrong.append(f"\"{name}\": never happens in the motion")
             continue
         want = num(f["kitna"])
-        tol = num(f.get("chhoot", CHHOOT))
+        unit = ikai_of(model, f["nikalo"])
+        if unit and _ikai(f.get("ikai")) != _ikai(unit):         # the right number in a wrong unit (Astra's challenge, 27 December
+            wrong.append(f"\"{name}\": its unit is {f.get('ikai') or 'not said'}; this quantity is in {unit}")      # 2026: "2 kg" passed)
         gap = abs(Fraction(got) - want) if isinstance(got, Fraction) else Fraction(abs(got - float(want))).limit_denominator(10 ** 9)
-        if gap > tol * max(abs(want), Fraction(1)):
+        if not _gap_ok(f, want, gap):
             wrong.append(f"\"{name}\": {f.get('kahan')} says {f['kitna']} {f.get('ikai', '')}, the motion gives {float(got):.6g}".rstrip())
     wrong += drishya_problems(model)
     return wrong

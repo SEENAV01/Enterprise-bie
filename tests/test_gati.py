@@ -120,6 +120,26 @@ class TheCheck(unittest.TestCase):
             wrong = gati.jaanch(m)
             self.assertTrue(any(words in w for w in wrong), (words, wrong))
 
+    def test_a_right_number_in_a_wrong_unit_is_told(self):
+        """Astra's challenge of 27 December 2026: 2.4's "2 s" written as "2 kg" passed."""
+        import copy
+        model = copy.deepcopy(gati.lao("keph102_2_4"))
+        model["kitab"][0]["ikai"] = "kg"
+        self.assertTrue(any("its unit is kg; this quantity is in s" in x for x in gati.jaanch(model)), gati.jaanch(model))
+        model["kitab"][0].pop("ikai")
+        self.assertTrue(any("not said" in x for x in gati.jaanch(model)))
+        self.assertEqual({gati._ikai(u) for u in ("m/s²", "m s⁻²", "m/s^2", "m s-2", "m/s/s")}, {"m/s2"})
+        self.assertEqual(gati._ikai("m s⁻¹"), gati._ikai("m/s"))
+        self.assertNotEqual(gati._ikai("km/h"), gati._ikai("m/s"))
+
+    def test_a_small_number_is_held_to_its_own_size(self):
+        """0.0384 m was let off by a hundredth of a metre, a quarter of itself; now by 1 % or half its last place."""
+        fact = lambda kitna, **more: gati._gap_ok(dict({"kitna": kitna}, **more), gati.num(kitna), abs(gati.num("0.03840002") - gati.num(kitna)))
+        self.assertTrue(fact("0.0384"))
+        self.assertTrue(fact("0.04"))                      # what 0.0384 rounds to
+        self.assertFalse(fact("0.045"))
+        self.assertTrue(fact("0.045", chhoot="0.01"))      # the fact's own word still counts
+
     def test_an_idealised_kink_is_allowed_only_when_marked(self):
         m = model(kan=[{"t": [0, 1], "x0": 0, "v0": 2}, {"t": [1, 2], "v0": -1, "jhatka": True}])
         self.assertEqual(gati.jaanch(m), [])
