@@ -24,6 +24,7 @@ each wrong try, the question asked again and units worked out with the number co
 from __future__ import annotations
 
 import ast
+import math
 import operator
 import re
 from fractions import Fraction
@@ -61,17 +62,55 @@ CHUNA_WORDS = 15
 SAME_PICTURE = 3                   # one sentence of what is seen standing on this many lines is a form filled, not a line thought out
 
 
+NAMED = re.compile(r"(?i)\b(?:table|fig(?:ure)?|example|eq(?:uation)?|section|chapter|unit|level)\.?\s*\(?\d+(?:\.\d+)*[a-z]?\)?")
+AKELA = re.compile(r"(?<![\w./^₀-₉⁰¹²³⁴-⁹])(\d+(?:,\d{2,3})*(?:\.\d+)?)(?![\w²³₀-₉]|\.\d)")      # a number standing by itself
+
+
 def numbers(text: str) -> list:
     """The quantities a sentence states: [(value, unit)], a number with a decimal point or a unit. "Table 2.1", "Fig. 2.1"
     and a heading's number are names, not quantities."""
-    text = re.sub(r"(?i)\b(?:table|fig(?:ure)?|example|eq(?:uation)?|section|chapter|unit|level)\.?\s*\(?\d+(?:\.\d+)*[a-z]?\)?", " ",
-                  str(text or ""))
+    text = NAMED.sub(" ", str(text or ""))
     out = []
     for found in NUMBER.finditer(text):
         said, unit = found.group(1).replace("−", "-").replace(",", ""), found.group(2) or ""
         if unit or "." in said:
             out.append((Fraction(said), unit))
     return out
+
+
+def ank(text: str) -> list:
+    """Every number written in figures, with its unit when it has one ("18 hue", "45 m"), less the ones that are part of a
+    name, a power or a formula's letters ("Table 2.1", "v²", "0.08 t³", "Δt/2") and a bare 0."""
+    out = numbers(text)
+    text = NAMED.sub(" ", str(text or ""))
+    for found in AKELA.finditer(text):
+        value = Fraction(found.group(1).replace(",", ""))
+        if value and not any(_close(value, abs(v)) for v, _ in out):
+            out.append((value, ""))
+    def formula(value) -> bool:                    # "0.08 t³" and "2 t₁" are a formula's letters; "400 m²" is a quantity
+        beside = re.search(rf"(?<![\d.]){re.escape(_as_said(value))}0*\s*([a-zA-Z])(?:[₀-₉]+[²³]?|[²³])", text)
+        return bool(beside) and ikai(beside.group(1)) is None
+    return [q for q in out if not formula(q[0])]
+
+
+def _as_said(value: Fraction) -> str:
+    return f"{float(abs(value)):g}"
+
+
+def bola_nahi_dikha(row: dict, tag: dict, line: str) -> list:
+    """The numbers the voice says on this line that nothing on the screen shows (NIYAM F-0a, dikhaya = bola). A word that is
+    itself the number counts as shown, unless its own picture shows another one of its unit: "45 m" said over a sum that ends in 20 m is
+    how a right sum of the wrong height was let through (Astra's fourth task, 27 December 2026)."""
+    seen = [q for k in ("dekhna", "raasta", "badlaav") for q in ank(f"{tag.get(k) or ''} ")]
+    for one in [p for p in row.get("pal") or [] if isinstance(p, dict)]:
+        own = [q for k in ("dikhe", "se", "tak") for q in ank(f"{one.get(k) or ''} ")]
+        seen += own + [q for q in ank(f"{one.get('shabd') or ''} ") if not any((q[1] and ikai(q[1])) == (o[1] and ikai(o[1])) for o in own)]
+    for entry in [e for e in row.get("maan") or [] if isinstance(e, dict) and e.get("screen") is True]:
+        seen += ank(f"{entry.get('likho') or ''} ") + [(Fraction(n), "") for n in re.findall(r"\d+(?:\.\d+)?", str(entry.get("hisaab") or ""))]
+        for asked in (entry.get("puch") or {}).values() if isinstance(entry.get("puch"), dict) else ():
+            seen += [(Fraction(str(n)), "") for n in (asked if isinstance(asked, list) else [asked])
+                     if not isinstance(n, bool) and re.fullmatch(r"\d+(?:\.\d+)?", str(n))]
+    return [f"{_as_said(v)}{' ' + u if u else ''}" for v, u in ank(line + " ") if not any(_close(abs(v), abs(s)) for s, _ in seen)]
 
 
 def ikai(text: str) -> tuple | None:
@@ -94,7 +133,7 @@ def ikai(text: str) -> tuple | None:
 def ganit(text: str) -> tuple:
     """A sum written out, worked out exactly with its units: "7.84 m ÷ 2 s" is (98/25, {"L": 1, "T": -1}), in base units.
     The second is None when no number carries a unit. Unlike units are not added; anything but numbers, units and
-    + − × ÷ ^ ( ) is refused."""
+    + − × ÷ ^ √ ( ) is refused."""
     parts, named = [], []
 
     def keep(found):
@@ -104,6 +143,8 @@ def ganit(text: str) -> tuple:
         return f" q{len(parts) - 1} "
     said = str(text or "").split("=")[0].replace("–", "-").replace("−", "-").replace("×", "*").replace("÷", "/")
     said = re.sub(r"(?<=[\d)a-zA-Z²³¹%])\s*-\s*(?=[\d(])", " - ", said)              # "4 - 0.2" and "4-0.2" are the same sum
+    said = re.sub(r"√\s*(\d+(?:\.\d+)?|\((?:[^()]|\([^()]*\))*\))", r"(\1)^0.5", said)                 # √2 and √(2 m ÷ 5 m/s²)
+    said = re.sub(r"(?<=[\d)])\s*(?:\^|\*\*)\s*(?:0\.5(?!\d)|\(\s*1\s*/\s*2\s*\))", "**half ", said)             # a square root
     said = re.sub(r"(?<=[\d)])\s*(?:\^|\*\*)\s*(\d+)", lambda m: f"**p{m.group(1)}", said)      # a power of a number; m/s^2 is a unit
     said = NUMBER.sub(keep, re.sub(r"- (?=\d)", "- + ", said)).replace("- +", "-")
 
@@ -120,6 +161,11 @@ def ganit(text: str) -> tuple:
             if power > 12:
                 raise ValueError("a power is a small whole number")
             return value ** power, {b: n * power for b, n in unit.items() if n * power}
+        if isinstance(node, ast.BinOp) and isinstance(node.op, ast.Pow) and isinstance(node.right, ast.Name) and node.right.id == "half":
+            value, unit = go(node.left)
+            if value < 0 or any(n % 2 for n in unit.values()):
+                raise ValueError(f"{text!r} takes the root of {'a minus number' if value < 0 else 'a unit that has none'}")
+            return Fraction(math.sqrt(value)), {b: n // 2 for b, n in unit.items()}
         if isinstance(node, ast.BinOp) and type(node.op) in OPS and not isinstance(node.op, ast.Pow):
             (a, one), (b, two) = go(node.left), go(node.right)
             if isinstance(node.op, (ast.Add, ast.Sub)):
@@ -129,11 +175,11 @@ def ganit(text: str) -> tuple:
             sign = 1 if isinstance(node.op, ast.Mult) else -1
             both = {k: one.get(k, 0) + sign * two.get(k, 0) for k in {**one, **two}}
             return Fraction(OPS[type(node.op)](a, b)), {k: n for k, n in both.items() if n}
-        raise ValueError("only numbers, units and + − × ÷ ^ ( )")
+        raise ValueError("only numbers, units and + − × ÷ ^ √ ( )")
     try:
         value, unit = go(ast.parse(said.strip(), mode="eval"))
     except (SyntaxError, ZeroDivisionError, TypeError) as exc:
-        raise ValueError(f"{type(exc).__name__}: only numbers, units and + − × ÷ ^ ( )") from None
+        raise ValueError(f"{type(exc).__name__}: only numbers, units and + − × ÷ ^ √ ( )") from None
     return value, (unit if any(named) else None)
 
 
@@ -305,7 +351,8 @@ def line_problems(row: dict, tag: dict, text: str, kosh: set, kriya: set, model:
         for one in unsaid:
             out += _short("ankahi", "a sentence", one, ANKAHI_WORDS)
     points_at = row.get("kise") if isinstance(row.get("kise"), dict) else {}
-    for word in dict.fromkeys(w for w in _run(text) if w in KISE):
+    around = re.sub(r"(?i)\bchaaro(?:n)?\s+(?:taraf|or|ore)\b", " ", text)          # "all around" is not four things
+    for word in dict.fromkeys(w for w in _run(around) if w in KISE):
         named = str(points_at.get(word) or "").strip()
         if not named:
             out.append(f'kise: the line says "{word}"; name what it points at')
@@ -488,6 +535,10 @@ def check(soch: dict, tags: dict, texts: list, points: list, model: dict | None 
     for row in sorted((r for r in given if r.get("n") in range(1, len(texts) + 1)), key=lambda r: r["n"]):
         n = row["n"]
         own = line_problems(row, rows.get(n) or {}, texts[n - 1], kosh, kriya, model)
+        unseen = bola_nahi_dikha(row, rows.get(n) or {}, texts[n - 1])
+        if unseen:
+            own.append(f"the voice says {', '.join(dict.fromkeys(unseen))} and nothing shows it: put it in the picture of the word that says it "
+                       "(dikhe, se, tak) or in maan (dikhaya = bola)")
         seen = [str(p.get("dikhe") or "") for p in row.get("pal") or [] if isinstance(p, dict)] + [str((rows.get(n) or {}).get("dekhna") or "")]
         for text in [*_texts(row.get("ankahi")), *seen]:
             lost = anjaan(text, known)
