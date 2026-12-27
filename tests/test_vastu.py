@@ -1,5 +1,6 @@
 """The thing cards (bie/brain/vastu.py): one card, any state its card allows, by code, with no new picture."""
 import json
+import math
 import sys
 import tempfile
 import unittest
@@ -160,6 +161,53 @@ class AWorldOfThings(unittest.TestCase):
         w = vastu.things(LIMIT)
         at = vastu.free_place(w, 30, 4, [[50, 66], [50, 9]])                   # on the bar's own number, or above it all
         self.assertEqual(at, [50, 9])
+
+    GRAPH = {"tasveer": "neela", "cheezein": [
+        {"naam": "graph", "card": "naap.graph", "x": 50, "y": 36, "maan": {"x_se": 2, "x_tak": 6, "x_kadam": 0.5, "y_se": 0, "y_tak": 20,
+                                                                         "y_kadam": 2, "chaudai": 64, "unchai": 30}},
+        {"naam": "Curve", "card": "naap.vakra", "par": "graph", "maan": {"d": 0.08, "se": 2, "tak": 6}},
+        {"naam": "P", "card": "naap.bindu", "par": "graph", "maan": {"maan": 4, "uncha": 5.12, "naam": "P", "ank": 0}}]}
+
+    def test_a_curve_is_its_line_not_the_box_round_it(self):
+        """Job ph24-a (2.2d, 27 December 2026): every place in the graph counted as taken, so words went onto the axis's
+        numbers, 14 times in one film."""
+        w = vastu.things(self.GRAPH)
+        x, y = vastu.spot(w, "P")
+        for said in ("v (4 s) = tangent ka slope", "thodi kam jhuki", "average (3.5–4.5 s)"):
+            wide, high = vastu.LETTER * 2.1 * len(said) + 0.6, 2.3
+            at = vastu.free_place(w, wide, high, [[x, y - 8], [x, y + 11], [x + 12, y - 8]])
+            cx, cy = at[0], at[1] * vastu.HIGH / 100
+            box = (cx - wide / 2, cy - high / 2, cx + wide / 2, cy + high / 2)
+            solid, strokes = vastu.standing_on(w)
+            self.assertFalse([b for b in solid if min(box[2], b[2]) > max(box[0], b[0]) and min(box[3], b[3]) > max(box[1], b[1])], said)
+            self.assertFalse([s for s in strokes if vastu._inside(s, box)], said)
+            self.assertLess(math.hypot(cx - x, cy - y * vastu.HIGH / 100), 22, said)          # and still beside its thing
+
+    def test_a_word_on_a_line_that_asks_keeps_off_the_question_card(self):
+        w = vastu.things(self.GRAPH)
+        self.assertLess(vastu.free_place(w, 20, 3, [[50, 4]])[1], 12)
+        foot = vastu.ASK_FOOT * vastu.HIGH / 100
+        self.assertGreaterEqual(vastu.free_place(w, 20, 3, [[50, 4]], (), foot)[1] * vastu.HIGH / 100 - 1.5, foot - 0.01)
+
+    def test_every_number_of_the_vertical_axis_is_written(self):
+        """Time from 2 s: the 2 of "har 2 m par ek nishaan" was left out, being the time axis's first number (ph24-a)."""
+        said = lambda maan: [g["text"] for g in vastu.draw(vastu.cards()["naap.graph"], maan) if g["kind"] == "text" and g["anchor"] == "end"]
+        self.assertEqual(said(self.GRAPH["cheezein"][0]["maan"])[:3], ["0", "2", "4"])
+        self.assertNotIn("0", said({"x_se": 0, "x_tak": 6, "y_se": 0, "y_tak": 20}))          # one 0 at the corner is enough
+        self.assertIn("0", said({"x_se": 0, "x_tak": 6, "y_se": -10, "y_tak": 10}))
+
+    def test_a_narrow_bar_has_its_name_beside_it(self):
+        """The name stood above the bar, tied to it by a small line, and lay on the number over it (ph24-a, lines 21 to 24)."""
+        def bar(shuru, lambai):
+            w = vastu.things({"tasveer": "neela", "cheezein": [self.GRAPH["cheezein"][0], {"naam": "Δt patti", "card": "naap.patti", "par": "graph",
+                              "dy": 25, "maan": {"shuru": shuru, "lambai": lambai, "mota": 2, "naam": "Δt", "ikai": "s"}}]})
+            b = {bool(x[1]): x for x in vastu.boxes(w) if x[0] == "Δt patti"}
+            self.assertEqual(vastu.crowded(w), [])
+            return b[False], b[True]
+        for shuru, lambai, side in ((3.75, 0.5, 1), (3.995, 0.01, 1), (5.7, 0.3, -1)):
+            green, name = bar(shuru, lambai)
+            self.assertGreater((name[2] - green[4]) * side if side > 0 else green[2] - name[4], 0.5)
+            self.assertLess(abs((name[3] + name[5]) / 2 - (green[3] + green[5]) / 2), 1.0)
 
     def test_two_words_on_one_place_are_named(self):
         w = vastu.things(LIMIT)
@@ -558,6 +606,53 @@ class InTheFixedForm(unittest.TestCase):
         one, two = [x for s in self.world_of(self.TIKONA, lines) for x in s["sentences"]]
         self.assertEqual([u["bola"] for u in one.get("ungli") or []], ["Δx", "Δt"])
         self.assertNotIn("2", [u["bola"] for u in two.get("ungli") or []])            # not the time axis's own 2
+
+    PH24 = [{"naam": "graph", "card": "naap.graph", "x": 50, "y": 36, "maan": {"x_se": 2, "x_tak": 6, "x_kadam": 0.5, "y_se": 0, "y_tak": 20,
+                                                                             "y_kadam": 2, "chaudai": 64, "unchai": 30}},
+            {"naam": "bindu", "card": "naap.bindu", "par": "graph", "maan": {"maan": 2, "uncha": 0, "ank": 0}},
+            {"naam": "tikona", "card": "naap.tikona", "par": "graph", "maan": {"dikhe": 0}}]
+
+    def test_the_finger_goes_to_the_axis_the_line_speaks_of(self):
+        """Job ph24-a (2.2d, lines 2, 11 and 12): "t = 3 s par", "har 2 m par ek nishaan" over a graph that stood still."""
+        show = {"karo": [{"badlo": "bindu", "maan": {"dikhe": 1}, "shabd": "yeh"}]}
+        lines = [(show, "Dekho, yeh P₁ hai, t = 3 s par, aur P₂, t = 4.5 s par: 1.5 s ka interval."),
+                 (show, "Vertical axis x(m) hai, yeh har 2 m par ek nishaan."), (show, "Ab yeh 5 s ka interval lo, v = 4 m/s.")]
+        one, two, three = [x for s in self.world_of(self.PH24, lines) for x in s["sentences"]]
+        rings = lambda s: [(x["on"], x["points"][0]) for x in s["sketch"] if x["kind"] == "ring"]
+        w = vastu.things({"cheezein": self.PH24})
+        self.assertEqual([r[0] for r in rings(one)], ["3", "4.5"])                       # never the bare 1.5 s
+        for (_, at), value in zip(rings(one), ("3", "4.5")):
+            self.assertAlmostEqual(at[0], vastu.spot(w, f"graph: {value}")[0], delta=0.3)
+        self.assertTrue(all(r[1][0] < 20 for r in rings(two)) and len(rings(two)) == 2)   # two marks of the vertical axis
+        self.assertEqual([(u["bola"], u["on"]) for u in two["ungli"]], [("x (m)", "x(m)")])
+        self.assertEqual(rings(three), [])
+
+    def test_an_axis_is_looked_at_whole(self):
+        """Line 33: a closer look at P cut the axis's 20 and its name off the picture."""
+        (s,) = [x for sh in self.world_of(self.PH24, [({"karo": [{"camera": "bindu", "shabd": "paas"}]}, "Lines paas aati hain.")]) for x in sh["sentences"]]
+        self.assertEqual(s["zoom"]["scale"], 1.0)
+        self.assertEqual([x["kind"] for x in s["sketch"]], ["ring"])
+
+    def test_a_change_no_one_sees_is_named(self):
+        """Line 20: the slope's triangle got its numbers while it was hidden, so 4 s passed with nothing on the screen."""
+        from bie.brain import chhaya_film
+        chhaya = {"heading": "", "duniya": [{"naam": "G", "scale": "abstract"}], "lines": [{"n": 1, "duniya": "G", "kriya": "", "dekhna": "x"}]}
+        maps = {"worlds": {"G": {}}}
+        ask = lambda maan: chhaya_film.karo_problems({"duniya": {"G": {"tasveer": "neela", "cheezein": self.PH24}}, "lines": {"1": [
+            {"badlo": "tikona", "maan": maan, "shabd": "slope"}]}}, maps, chhaya, [{"roman": "Iska slope dekho."}])
+        self.assertTrue([x for x in ask({"x2": 3}) if "while it is hidden" in x])
+        self.assertFalse([x for x in ask({"x2": 3, "dikhe": 1}) if "while it is hidden" in x])
+
+    def test_a_slow_amount_goes_on_while_the_voice_does(self):
+        """Line 9: the dot was along the whole curve in 2.6 s of a line of 7, and 4.5 s stood still after it."""
+        from bie.brain import studio_film
+        dot = {"thing": "bindu", "maan": {"maan": 6}, "at": 0.8, "ms": 2600, "dheere": True}
+        said = "Isliye har t ke upar curve ka ek hi point hai, kyunki ek pal mein gaadi ek hi position par ho sakti hai."
+        alone = studio_film.in_the_line([dot], 7.2, said)[0]
+        self.assertGreater(alone["ms"], 5000)
+        self.assertLess(alone["at"] + alone["ms"] / 1000, 7.2)
+        self.assertEqual(studio_film.in_the_line([dot], 7.2, said, [4.0])[0]["ms"], 2600)              # a mark comes at 4 s: no quiet to fill
+        self.assertEqual(studio_film.in_the_line([dict(dot, dheere=False)], 7.2, said)[0]["ms"], 2600)
 
     def test_a_world_that_comes_back_opens_as_its_line_needs_it(self):
         """Job ph23-b (2.2c, line 29): the scale and the chord of an earlier shot were undone one by one under the new line."""

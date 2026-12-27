@@ -227,7 +227,7 @@
     "v": "y_se + i * y_kadam",
     "y": "N - i * y_kadam / (y_tak - y_se) * unchai"
    },
-   "kab": "(v == x_se) == 0",
+   "kab": "(i == 0) * (v == x_se) == 0",
    "op": "1 - badal",
    "text": "{v|~3}",
    "at": [
