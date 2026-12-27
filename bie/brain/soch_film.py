@@ -294,6 +294,22 @@ def lines(form: dict, spec: dict, rows: list, texts: list) -> tuple:
     return out, report
 
 
+def banao(cheezein: list, rows: list, texts: list, model: dict | None = None, tasveer: str = "neela") -> dict:
+    """The whole step for one measuring world: {"vastu": its things, "n": the film form's lines, "rok": what stops it}. The
+    form is made here and then read back by an eye that knows nothing of how it was made (``naap_aankh``): a line that
+    asks about the ball while the car's graph stands there is stopped, though every number on that graph is right
+    (28 December 2026; Astra's Kaam 6 passed 42 such lines of 151)."""
+    from . import naap_aankh
+    spec = duniya(cheezein, model, rows, tasveer)
+    got, rok = lines({}, spec, rows, texts)
+    owner = {x["naam"]: x["gati"] for x in cheezein if x.get("gati") and x.get("card") != "naap.vakra"}
+    unknown = sorted({x["gati"] for x in cheezein if x.get("gati")} - set((model or {}).get("gati") or {}))
+    rok += [f"{g!r} is not a thing of the heading's motion model" for g in unknown]
+    if model:
+        rok += naap_aankh.jaanch(spec, got, rows, model, owner)
+    return {"vastu": spec, "n": got, "rok": rok}
+
+
 def by_hand(form: dict) -> int:
     """How many numbers somebody typed in a film form: the measure this module is for (2.2d's 18 lines had 53)."""
     return len(re.findall(r"(?<![\w.])[-−]?\d+(?:\.\d+)?", json.dumps(form, ensure_ascii=False)))
