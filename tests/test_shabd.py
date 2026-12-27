@@ -4,7 +4,7 @@ import json
 import unittest
 from pathlib import Path
 
-from bie.brain import shabd, studio_script
+from bie.brain import naye_shabd, shabd, studio_script
 from tests.test_studio_naksha import chapter
 from tests.test_studio_script import parts
 
@@ -79,6 +79,55 @@ class EnglishFirst(unittest.TestCase):
         part["points"][0]["says"][0] += " Is maan ko yaad rakho."
         found = studio_script.problems(part, heading, ch, [], [])
         self.assertTrue([x for x in found if "'maan' for a number: say value (S-21" in x], found)
+
+
+class NewWords(unittest.TestCase):
+    """A script reworded after its films were planned: 2.2's 266 sentences became 269 and four of its seven parts moved."""
+    OLD = [["Ek ball upar phenko.", "Woh dheere hoti jaati hai.", "Phir woh mudti hai aur neeche aati hai."],
+           ["Ab graph dekho.", "Leti axis par samay hai."]]
+    NEW = [("k1", ["Ek ball upar phenko.", "Woh dheere hoti jaati hai."]),
+           ("k2", ["Phir uski direction reverse hoti hai.", "Tab woh neeche aati hai."]),
+           ("k3", ["Ab graph dekho.", "Horizontal axis par time hai."])]
+
+    def test_each_new_line_finds_the_line_it_says_again(self):
+        old = [x for film in self.OLD for x in film]
+        self.assertEqual(naye_shabd.pair(old, [x for _, lines in self.NEW for x in lines]), [0, 1, 2, 2, 3, 4])
+        self.assertEqual(naye_shabd.pair(old, old), [0, 1, 2, 3, 4])
+
+    def test_the_films_stay_where_they_were_planned(self):
+        self.assertEqual(naye_shabd.cuts(self.NEW, self.OLD), ["k1", "k3"])
+        self.assertEqual(naye_shabd.cuts(self.NEW, []), [])
+
+    def test_a_split_line_keeps_its_world_and_moves_nothing_twice(self):
+        rows = [{"n": n, "says": x, "duniya": "Maidan", "kriya": "girna", "raasta": "upar → neeche", "shabd": "mudti", "dekhna": "d"}
+                for n, x in enumerate(self.OLD[0], 1)]
+        new = [x for _, lines in self.NEW[:2] for x in lines]
+        out, changed, number = naye_shabd.carry(rows, new)
+        self.assertEqual([r["n"] for r in out], [1, 2, 3, 4])
+        self.assertEqual([r["raasta"] for r in out], ["upar → neeche"] * 3 + [""])
+        self.assertEqual({r["duniya"] for r in out}, {"Maidan"})
+        self.assertEqual((changed, number), ([3, 4], {1: 1, 2: 2, 3: 3}))
+
+    def test_a_models_line_numbers_still_hold(self):
+        lines = [{"roman": x, "point": pid} for pid, said in (("k1", ["Ek ball upar phenko.", "Woh dheere hoti jaati hai. "]),
+                                                              ("k2", ["Phir uski direction reverse hoti hai.", "Tab woh neeche aati hai."]))
+                 for x in said]
+        rows = [{"says": x} for x in self.OLD[0]]
+        self.assertEqual(naye_shabd.was(lines, rows), [1, 2, 1, 1])
+
+    def test_another_films_lines_are_not_these_reworded(self):
+        self.assertGreater(naye_shabd.likeness(self.OLD[1], self.NEW[2][1]), 0.6)
+        self.assertLess(naye_shabd.likeness(self.OLD[0], ["Chlorophyll hara hota hai.", "Patti mein paani hai."]), 0.4)
+
+    def test_a_heading_is_cut_where_its_films_were(self):
+        script = {"chapter_title": "T", "parts": copy.deepcopy(parts())}
+        part = next(p for p in script["parts"] if p.get("section") == "11.6")
+        told = [p["id"] for p in part["points"] if studio_script.sentences(p)]
+        self.assertGreater(len(told), 1)
+        films = lambda cuts: [q["teacher_lines"][0]["point"] for q in
+                              studio_script.film_questions(script, chapter(), None, wanted=["11.6"], cuts=cuts)["questions"]]
+        self.assertEqual(films({"11.6": [told[0], told[1]]}), [told[0], told[1]])
+        self.assertEqual(films({"11.6": [told[1]]}), films(None))          # cuts that do not open the heading are not its own
 
 
 if __name__ == "__main__":

@@ -246,13 +246,13 @@ PRINTED_LABEL = re.compile(r"(?i)\b(?:us|is|iske|uske|jis|un|in|chitra\s+ke|figu
                            r"ke\s+neeche|ke\s+upar)\s+(?:\S+\s+){0,6}likh(?:a|i|e)\s+(?:hai|hain|tha|thi|the)\b|\blikha\s+hai\s*:"
                            r"|\b(?:paas|taraf|kinare)\s+likh(?:a|i|e)\s+(?:hai|hain|tha|thi|the)\b"
                            r"|\bfigure\s+mein\s+(?:\S+\s+){0,4}likh(?:a|i|e)\s+(?:hai|hain|tha|thi|the)\b"
-                           r"|\b(?:khaane|column|row|dabbe|rekha)\s+(?:ke\s+)?(?:par|mein|upar|neeche)\s+likh(?:a|i|e)\s+(?:hai|hain|tha|thi|the)\b"
+                           r"|\b(?:khaane|column|row|dabbe|rekha|line)\s+(?:ke\s+)?(?:par|mein|upar|neeche)\s+likh(?:a|i|e)\s+(?:hai|hain|tha|thi|the)\b"
                            r"|\bpar\s+(?:aap\s+)?padh(?:oge|enge|ogi)\b")
 FINGER = re.compile(r"(?i)\bungli\s+(?:se\s+)?(?:rakh|rakho|rakhkar|rakh\s+kar|aage|neeche|upar|le\s+chal|ghuma|curve|chala|paka?d|phira)")
 # in a figure walk any printed word read out is the book's label ("rekha par likha hai Stromal lamella", "neeche likha hai D")
 WRITTEN = re.compile(r"(?i)\blikh(?:a|i|e)\s+(?:hai|hain|tha|thi|the|hua|hui|hue)\b|\blikhe\s+hain\b")
 FIGURE_COLOUR = re.compile(r"(?i)\b(?:gulabi|peel[aie]|har[aie]|laal|neel[aie]|naarangi|narangi|bhoor[aie]|kaal[aie]|baingani|"
-                           r"safed)(?:[\s,-]+\w+){0,2}?[\s,-]+(?:rang|teer|tir|gola|gole|daana|dabba|box|oval|rekha|bindu|"
+                           r"safed)(?:[\s,-]+\w+){0,2}?[\s,-]+(?:rang|teer|tir|gola|gole|daana|dabba|box|oval|rekha|bindu|point|"
                            r"boond|patti|line|curve|zigzag)\b")
 # slips the four teachers made that BIE must never make (the teacher study): (name, pattern, flagged only when the
 # sentence has no negation, the correct form)
@@ -1843,14 +1843,16 @@ def _cut(points: list) -> list:
     return [points[j:i] for j, i in reversed(cuts)]
 
 
-def film_questions(script: dict, chapter: dict, naksha: dict | None = None, wanted: list | None = None) -> dict:
+def film_questions(script: dict, chapter: dict, naksha: dict | None = None, wanted: list | None = None,
+                   cuts: dict | None = None) -> dict:
     """The script cut into films, first slice (Navin, 22 November 2026: "phir video maker us script ke hisab se poore
     chapter ko video ke tukdon mein baantega"): one film per heading, its narration the heading's script lines in order
     (the films stage's teacher lines, with each point's kind and screen line as the note), its points the heading's items
     (their blocks give the book lines). The film says the script's lines as written and nothing else (Navin, 26 November
     2026, B8: "koi chhut nahi"): no opening question is put in front of them; the film's question (its title, never
     spoken) is the heading's goal when it asks, else the plan's question for the heading (shape B, one heading one film;
-    else shape A's first), else the script's first question. ``wanted``: film ids or headings."""
+    else shape A's first), else the script's first question. ``wanted``: film ids or headings. ``cuts``: {section: the
+    first point of each film} for a heading whose films were planned before its lines were reworded (naye_shabd.cuts)."""
     items = chapter.get("items") or {}
     shape_a, shape_b = {}, {}
     for f in ((naksha or {}).get("A") or {}).get("films") or []:              # shape A: question-wise films in a heading
@@ -1863,7 +1865,11 @@ def film_questions(script: dict, chapter: dict, naksha: dict | None = None, want
     out = []
     for part in script.get("parts") or []:
         section = part.get("section") or ""
-        pieces = _cut([p for p in part.get("points") or [] if sentences(p)])
+        told = [p for p in part.get("points") or [] if sentences(p)]
+        pieces, starts = _cut(told), (cuts or {}).get(section) or []
+        at = [n for n, p in enumerate(told) if p.get("id") in starts]
+        if at and at[0] == 0 and len(at) == len(starts):      # its films stay where they were planned
+            pieces = [told[a:b] for a, b in zip(at, at[1:] + [len(told)])]
         for number, chunk in enumerate(pieces):
             fid = film_id(section, number, len(pieces))
             if wanted and fid not in wanted and section not in wanted and film_id(section) not in wanted:

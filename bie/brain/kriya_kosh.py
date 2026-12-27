@@ -80,7 +80,7 @@ IRREGULAR = r"gaya|gayi|gaye|gayin|gai|aaya|aayi|aaye|aayin|aai|aate|aata|aati|a
 CHANGE = (r"(?:tez|dheem\w*|dheer\w*|kam|zyada|jyada|chhot\w*|bad\w*|garam|thanda|ulta|seedh\w*|khaali|band|ikattha|"
           r"jama|alag)\s+(?:ho|kar)\w*(?:\s+(?:rah|ja|jaa|ga|chuk)\w*)?")
 TURN = r"chakkar\s+laga\w*|paar\s+kar\w*|peeche\s+(?:chhod|reh)\w*|aage\s+nikal\w*"
-MOTION = r"motion|gati|raftaar|velocity|speed|acceleration|retardation|displacement|vistha\w*|chakkar|rotat\w*|revol\w*"
+MOTION = r"motion|gati|raftaar|reverse\w*|velocity|speed|acceleration|retardation|displacement|vistha\w*|chakkar|rotat\w*|revol\w*"
 HINDI_MOVING = re.compile(r"(?i)\b(?:(?:" + "|".join(sorted(ROOTS, key=len, reverse=True)) + r")" + TAILS + AFTER +
                           r"|" + IRREGULAR + r"|" + CHANGE + r"|" + TURN + r"|" + MOTION + r")\b")
 USEFUL = re.compile(r"(?i)\bkaam\s+a\w*\b")     # "kaam aayenge": of use, not coming

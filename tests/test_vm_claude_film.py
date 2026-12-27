@@ -1409,9 +1409,25 @@ class AlmaariFilm(ChhayaRuns, unittest.TestCase):
             for stem in ("dam", "membrane"):                                         # no picture is drawn again
                 self.assertEqual((tmp / "out2" / "pictures" / f"{stem}.jpg").read_bytes(),
                                  (tmp / "out1" / "pictures" / f"{stem}.jpg").read_bytes())
+            # a chhaya that keeps the lines it was made on is carried over to them, a sentence more included
+            tags = json.loads((tmp / "tags" / "tags-h11-6.json").read_text(encoding="utf-8"))
+            old = [s["roman"] for shot in json.loads((tmp / "out1" / "film.json").read_text(encoding="utf-8"))["shots"]
+                   for s in shot["sentences"]]
+            for row, line in zip(tags["lines"], old):
+                row["says"] = line
+            (tmp / "tags" / "tags-h11-6.json").write_text(json.dumps(tags, ensure_ascii=False), encoding="utf-8")
+            (tmp / "tags" / "SUMMARY.json").write_text(json.dumps({"films": ["h11-6"]}), encoding="utf-8")
+            point["says"][0], point["english"][0] = old[0] + " Yeh dhyan rakho.", old[0] + " Keep this in mind."
+            (tmp / "run" / "script.json").write_text(json.dumps(script), encoding="utf-8")
+            more, said = self._run(tmp, tmp / "out4", resume=str(tmp / "out1"), no_review=True)
+            self.assertIsNone(more["error"], more)
+            self.assertEqual(more["chhaya"]["carried"], [2])
+            self.assertEqual(more["reworded"], {"lines": [2]})
+            rows = json.loads((tmp / "out4" / "chhaya.json").read_text(encoding="utf-8"))["lines"]
+            self.assertEqual((len(rows), rows[1]["duniya"], rows[1]["raasta"]), (len(old) + 1, rows[0]["duniya"], ""))
             silent, _ = self._run(tmp, tmp / "out3", resume=str(tmp / "out1"), no_review=True,
                                   said={"tasks": [], "looks": [], "eyes": [], "writes": False})
-            self.assertIn("lines 1 have no voice", silent["error"])                  # never a film with a silent line
+            self.assertIn("lines 2 have no voice", silent["error"])                  # never a film with a silent line
 
     def test_a_continued_film_keeps_its_own_picture_cards(self):
         # job b6b (11 December 2026): the eyes, run again on b2's pictures, grew L4's "Thylakoid membrane" where b2's
