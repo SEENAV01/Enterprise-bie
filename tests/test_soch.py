@@ -53,6 +53,14 @@ class Soch(unittest.TestCase):
         self.assertEqual(soch.check(right(), TAGS, TEXTS, POINTS, self.model), [])
         self.assertEqual(soch.ginti(right())["chhupe"], 1)
 
+    def test_a_condition_the_line_states_is_in_the_shart(self):
+        lines = {7: "Yaad rakho: yeh equations sirf constant acceleration par chalti hain."}
+        self.assertEqual(soch.gum_shart("acceleration poore interval mein constant ho", lines), [])
+        self.assertEqual(soch.gum_shart("positive direction ek baar chun li ho", lines), [(7, "constant acceleration")])
+        self.assertEqual(soch.gum_shart("roshni ho", {1: "Starch sirf hare hisson mein bana.", 2: "Enzyme sirf apne substrate par hi kaam karta hai."}),
+                         [(2, "apne substrate")])
+        self.assertEqual(soch.gum_shart("", {1: "Meter sirf speed batata hai, direction nahi."}), [])
+
     def test_the_book_tells_which_heading_2_2_it_is(self):
         self.assertEqual(self.model["id"], gati.lao("keph102_2_2")["id"])
         self.assertIsNone(gati.for_heading("2.2", "Class 11 Chemistry (NCERT), Chapter 2: Structure of Atom"))
