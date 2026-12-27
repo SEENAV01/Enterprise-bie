@@ -150,6 +150,7 @@ class Soch(unittest.TestCase):
         self.assertEqual(lost("Ab 18 bulbule nikle.", moment("bulbule", seen="bulbule upar jaayein"), dekhna="ginti 18 par"), [])
         self.assertEqual(lost("Gaadi 3 s par thi.", moment("Gaadi", seen="gaadi ruke"), maan=[{"puch": {"x": "gaadi", "t": 3}, "likho": "2.16 m", "screen": True}]), [])
         self.assertEqual(lost("Uska jawab 12 m hai.", moment("jawab", seen="? hate"), maan=[{"hisaab": "12 m", "likho": "12 m", "screen": False}]), ["12 m"])
+        self.assertEqual(lost("20 ka square 400 hua.", moment("square", seen="20 × 20, phir 400 m²/s²")), [])
         # not numbers of the story: a name, a power, a formula's letters, a bare 0
         self.assertEqual(lost("Table 2.1 mein x = 0.08 t³ aur Δt/2 hai, v₀² bhi; CO₂ aur C₄ 0 se chalte hain.", moment("mein")), [])
         texts = ["3 s aur 5 s ki photo ke beech gaadi ka slope hi average velocity hai.", *TEXTS[1:]]

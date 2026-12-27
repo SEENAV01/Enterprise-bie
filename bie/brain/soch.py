@@ -86,7 +86,10 @@ def ank(text: str) -> list:
         value = Fraction(found.group(1).replace(",", ""))
         if value and not any(_close(value, abs(v)) for v, _ in out):
             out.append((value, ""))
-    return [q for q in out if not re.search(rf"(?<![\d.]){re.escape(_as_said(q[0]))}0*\s*(?:[a-zA-Z][₀-₉]?[²³]|[a-zA-Z][₀-₉])", text)]
+    def formula(value) -> bool:                    # "0.08 t³" and "2 t₁" are a formula's letters; "400 m²" is a quantity
+        beside = re.search(rf"(?<![\d.]){re.escape(_as_said(value))}0*\s*([a-zA-Z])(?:[₀-₉]+[²³]?|[²³])", text)
+        return bool(beside) and ikai(beside.group(1)) is None
+    return [q for q in out if not formula(q[0])]
 
 
 def _as_said(value: Fraction) -> str:
