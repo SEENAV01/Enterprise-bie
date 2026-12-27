@@ -8590,6 +8590,25 @@ whole results branch (6.2 GB, 18,459 files). PR #623 fetches the list of files o
 **A rule written as "all but these" fails on what nobody listed.** The swell of a living picture was allowed for everything except a list of lifeless things, so a road and a
 board waved. It is now allowed only for a living thing in a course about the living (#625).
 
+## 27 December 2026, 22:30: three jobs of a line that BIE's list did not have
+
+Another AI's fourth task (GPT-6.3 Astra) sorted 118 script lines into seven kinds. Claude first refused them: "BIE has sixteen already". Navin asked (22:16) whether they
+are of no use at all. Set beside each other name by name, the refusal was half wrong.
+
+| Its kind | In BIE's list |
+| --- | --- |
+| Sawaal, Naam, Wajah, Misaal | there (sawaal, naya shabd and matlab, kyun, misaal) |
+| Hisaab (a number got from numbers), Tulna (two things on one measure), Sthiti (where, what at the start, where zero is) | not there as a line's job |
+
+- **Why nobody saw it:** the list was drawn from Biology, where 16 of 93 lines of the two example forms are only "samjhaana" (a plain step). On film 2.2d (Physics) it is
+  25 of 42, more than half: the writer had no better name, so neither code nor the film's maker learned what the line does.
+- **Taken:** the three, with sharper meanings (sthiti holds zero and the direction of plus; a movement is not a sthiti, where its own second reader disagreed). A line of BIE
+  may have two jobs, which settles five of that reader's twelve disagreements.
+- **Checked by code only where a line leaves no doubt:** a sum with its figures, a zero being set, a film most of whose lines are "samjhaana". Code alone recognises 7 of the
+  18 sums, so the naming stays the AI's: one word, not a sentence.
+- **Not measured yet:** whether films get better by it. The first filling with the new names will show how many lines stay "samjhaana".
+- **The lesson for reviews:** a count (16 against 7) is not a comparison.
+
 ## 27 December 2026, 22:50: all of heading 2.2 through the form (269 lines, one sitting)
 
 VM job `ph27-a-soch-22`, effort medium, the seven film parts of 2.2 together. Read line by line by Claude.
@@ -8636,4 +8655,36 @@ cell in salt water, and why air does not rush upwards. The eight models stay out
 - **Still open:** a measure whose zero is wrong in both places it is written (133 of its 661 faults, not counted above) passes; only reading against the source finds it.
 - **How far it reaches:** 11 of 42 lines on light and photosynthesis get something from it (a slope, a plateau). Most lines need words and pictures, not a curve.
 - **Not joined yet:** no stage writes such a model, and the form (`soch`) does not ask it. Maturity: IMPLEMENTED.
+
+## 28 December 2026, 00:35: the right thing first, then the right number
+
+Another AI's sixth task (GPT-6.3 Astra) joined one motion to a graph, a road, arrows, a meter and a table for 151 real lines of 2.2's form, with a second program that reads the
+screen. Its own words: "42 lines mein screen ki jaanch pass hui, lekin script ke hisaab se galat cheez dikh rahi thi." It scored itself 22 whole, 61 half, 68 not.
+
+**Checked by Claude:** its reader run again on 213 requests at six screen sizes: no difference. The 42 come from one habit: a name the join did not know was passed over and
+the last thing went on. The ball's line stood over the car's graph, every number on it true.
+
+**BIE had the same hole.** `chhaya_film.off_the_model` asks whether a curve is a motion of *some* thing of the heading.
+
+| Scenes and faults made by code (motion models of 2.1, 2.2, 2.4) | old check | `naap_aankh` (PR #634) |
+| --- | --- | --- |
+| another thing of the same heading on the graph (214) | 0 stopped | 209; the other 5 are the same curve |
+| the moment moved by 13 % of the graph (726) | not looked at | 726 |
+| the gap changed so that an eye sees it (132) | not looked at | 132 |
+| right scenes (726) | | 0 false alarms |
+
+- **How it looks:** from the drawn marks alone (the scale from its printed numbers, a slope from the line's ends, a meter from its needle), never from the values the card was
+  given. It names whose motion a curve is from its shape, then answers the form's question in order: the thing, the moment, the number, the side.
+- **Not taken, compared name by name:** a table that opens box by box, going nearer on a graph, the triangle tied to its chord, the drawing of the cards. BIE has them.
+- **What the form lacks:** 58 of 71 lines of 2.2f and 2.2g could not be joined, because "Graph" or "Velocity teer" does not say whose it is. That is the form's gap, not the join's.
+- **Seen in BIE's own meter:** with a step that is not a round one (1.44, 0.05) its numbers touch the marks, and `vastu.crowded` does not say so. A round step avoids it; noted, not mended.
+- **Maturity:** IMPLEMENTED (joined to the prototype `soch_film.banao`, to no stage).
+
+## 28 December 2026, 00:30: the form says whose each thing is
+
+- **Why:** "Graph", "Velocity teer" and "Speedometer" name nobody. 58 of 71 lines of 2.2f and 2.2g could not be joined to a motion, and where the join guessed, it kept the last thing.
+- **What:** in a heading with a motion model each film's form has `kiska`, {"Curve": "gaadi", "Velocity teer": "cheez", "Newton": ""}, and a moment carries its own where it
+  differs (NIYAM TG-13). Missing names, unknown things, and a line that asks about one thing while it shows another's are sent back (`soch.malik_problems`).
+- **What it costs the writer:** all of 2.2 has 125 names in seven films, one short answer each, not one per line.
+- **Not measured yet:** BIE's writer has not filled it. The next job (2.2's form mended) asks for it.
 
