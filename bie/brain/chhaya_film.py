@@ -1908,7 +1908,9 @@ class Writer:
                         s["pins"].append({"label": str(what)[:24], "x": _clip(face[0]), "y": _clip(face[1] + 20, 4, BAND_TOP),
                                           "card": False, "bubble": False})
                     continue
-                wide = 2.8 if now and vastu.named(now, str(what))[0] else 4          # a ring of 4 took in the mark beside the dot
+                on_it = now[vastu.named(now, str(what))[0]] if now and vastu.named(now, str(what))[0] else {}
+                wide = 2.0 if on_it and on_it["card"]["id"] in ("naap.bindu", "naap.jeeva") else 2.8 if on_it else 4
+                # 4 took in the mark beside the dot, 2.8 ran through the dot's own name (P₁, 3.86) above it
                 s["sketch"].append(dict(sk(sid, "ring", [[at[0], at[1]], [_clip(at[0] + wide), at[1]]], "gold", on), **waits(what)))
             elif verb == "likho":
                 where = here(e.get("par")) if e.get("par") and norm(e["par"]) != "upar" else []
