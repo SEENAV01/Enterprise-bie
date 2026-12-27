@@ -63,6 +63,35 @@ def sab() -> list:
     return sorted(p.stem for p in HERE.glob("*.json"))
 
 
+# NCERT's own book codes, the start of a model's id: heading 2.2 is in more than one book
+KITAB = {"keph": ("11", "physics"), "leph": ("12", "physics"), "kech": ("11", "chemistry"), "lech": ("12", "chemistry"),
+         "kebo": ("11", "biology"), "lebo": ("12", "biology"), "kegy": ("11", "geography"), "legy": ("12", "geography")}
+
+
+def for_heading(heading: str, course: str) -> dict | None:
+    """The motion model of a heading, the book told from the course's name ("Class 11 Physics (NCERT), Chapter 2"), or None."""
+    said = str(course or "").lower()
+    for name in sab():
+        model, book = lao(name), KITAB.get(name[:4])
+        if heading in (model.get("heading") or []) and book and all(w in said for w in book):
+            return model
+    return None
+
+
+def puchne_ke_tareeke(model: dict) -> str:
+    """How a writer asks this model for a number: its things, their formulas, and the kinds of ask (``nikalo``)."""
+    unit = model.get("ikai") or {}
+    return ("Things and motions (x in {x}, t in {t}):\n".format(x=unit.get("x", "m"), t=unit.get("t", "s"))
+            + "\n".join("  " + line for line in sutr(model))
+            + "\nAsks: " + "; ".join(('{"x": thing, "t": T} where it is', '{"v": thing, "t": T} velocity at T',
+                                      '{"a": thing, "t": T}', '{"chaal": thing, "t": T} speed at T',
+                                      '{"ausat_v": thing, "t": [T1, T2]} average velocity', '{"ausat_chaal": thing, "t": [T1, T2]}',
+                                      '{"doori": thing, "t": [T1, T2]} path length', '{"visthapan": thing, "t": [T1, T2]} displacement',
+                                      '{"secant": thing, "t": T, "dt": d} average over a gap d with T in its middle',
+                                      '{"kab": thing, "x": X} when it reaches X', '{"rukna": thing} when it stops',
+                                      '{"ucchtam": thing} the largest x', '{"sapeksh_v": [b, a], "t": T} b as seen from a')))
+
+
 # ---- polynomials in t, exact -----------------------------------------------------------------------------------
 def _val(poly: list, t: Fraction) -> Fraction:
     out = Fraction(0)

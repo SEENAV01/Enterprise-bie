@@ -3,6 +3,7 @@ a heading's tags checked against them, a film read back into the same words, a w
 the stage that has BIE's writer tag a heading with its golden held back. Offline: Claude is a stand-in."""
 import argparse
 import json
+import re
 import sys
 import tempfile
 import unittest
@@ -234,13 +235,15 @@ class Stage(unittest.TestCase):
                 task, work = cmd[2], out / "work"
                 calls.append(task)
                 cmds.append(cmd)
-                films, lines, film = {}, [], None
+                films, points, film = {}, {}, None
                 for row in (work / "lines.md").read_text(encoding="utf-8").splitlines():
                     if row.startswith("== "):
                         film = row[3:].split(":", 1)[0]
-                        films[film] = []
+                        films[film], points[film] = [], []
                     elif row[:1].isdigit():
-                        films[film].append(row.split(". ", 1)[1])
+                        point, said = re.match(r"\d+\. (?:\[(.+?)\] )?(.*)", row).groups()
+                        films[film].append(said)
+                        points[film] += [point] if point and point not in points[film] else []
                 kosh = {"schema": "bie.chhaya-kosh/1", "heading": "11.6", "vastu_kosh": [
                     {"naam": "Patta", "asli_shakal": "hara patta", "rang": "hara", "hilte_hisse": "nahi", "duniya": "Bagicha",
                      "scale": "sharir", "asli_naap": "10 cm"}],
@@ -249,7 +252,7 @@ class Stage(unittest.TestCase):
                 (work / "kosh.json").write_text(json.dumps(kosh, ensure_ascii=False), encoding="utf-8")
                 for fid, texts in films.items():
                     rows = [{"n": n, "kaam": ["samjhaana"], "shape": "ek baat", "duniya": "Bagicha", "cheezein": ["Patta"],
-                             "kriya": "bas dikhana", "shabd": text.split()[0], "raasta": "", "badlaav": "",
+                             "kriya": "bas dikhana", "shabd": text.split()[-1].strip(".?!"), "raasta": "", "badlaav": "",
                              "dekhna": "patta dikhe"} for n, text in enumerate(texts, 1)]
                     if len(calls) == 1:
                         rows[0]["kaam"] = ["padhana"]          # the first answer breaks the list once
@@ -257,6 +260,16 @@ class Stage(unittest.TestCase):
                         rows[0]["naya"] = "patte ki naso mein paani chadhne ka naya saancha"
                     (work / f"lines-{fid}.json").write_text(json.dumps({"schema": "bie.chhaya-lines/1", "film": fid,
                                                                         "lines": rows}, ensure_ascii=False), encoding="utf-8")
+                    # the soch, written in the same sitting (27 December 2026); the first answer forgets it
+                    thought = {"schema": "bie.chhaya-soch/1", "film": fid, "lines": [
+                        {"n": n, "ankahi": [], "kise": {w: "Patta aur ped" for w in ("dono", "wahi", "yahi", "usi", "isi")
+                                                        if w in text.lower().split()},
+                         "pal": [{"shabd": text.split()[-1].strip(".?!"), "cheez": "Patta", "kriya": "bas dikhana", "dikhe": f"patta {n} dikhe"}],
+                         "maan": []} for n, text in enumerate(texts, 1)],
+                        "baatein": [{"point": p, "shart": "", "kyun": [], "galat": [], "khel": {"nahi": "sirf jaanch ka namuna"},
+                                     "notes": [{"khaana": "chitra", "kya": "ek patta"}]} for p in points[fid]]}
+                    if len(calls) > 1:
+                        (work / f"soch-{fid}.json").write_text(json.dumps(thought, ensure_ascii=False), encoding="utf-8")
                 return argparse.Namespace(returncode=0, stdout=json.dumps({"result": "DONE", "session_id": "s1",
                                                                             "num_turns": 3}), stderr="")
             args = argparse.Namespace(out=str(out), from_run=str(run_dir), chapter_map="", videos="h11-6", course="NEET")
@@ -271,9 +284,14 @@ class Stage(unittest.TestCase):
             self.assertIn("shows that experiment being done", calls[0])
             self.assertIn("11.6.3a", summary["example"])                  # the golden's chhaya is the example
             self.assertIn("kaam must be one or two", calls[1])
+            self.assertIn("THE SOCH", calls[0])                           # one form for film, game and notes
+            self.assertIn("pal chuno", calls[0])                          # the learner's moves are in the message
+            self.assertIn("APNE AAP NAHI", calls[0])                      # and another heading's thinking as the example
+            self.assertNotIn("MOTION MODEL", calls[0])                    # a heading with no motion is not told of one
+            self.assertIn("soch-h11-6.json was not written", calls[1])
             allowed = cmds[0][cmds[0].index("--allowedTools") + 1:cmds[0].index("--disallowedTools")]
             self.assertFalse([a for a in allowed if a.startswith(("Read(/" + str(ROOT) + "/**", "Glob", "Grep", "Bash"))])
-            for name in ("tags.json", "lines.md", "chhaya.json", "board.html", "tags-h11-6.json"):
+            for name in ("tags.json", "lines.md", "chhaya.json", "board.html", "tags-h11-6.json", "soch.json"):
                 self.assertTrue((out / name).exists(), name)
             self.assertFalse((out / "work").exists())
             saved = json.loads((out / "SUMMARY.json").read_text(encoding="utf-8"))

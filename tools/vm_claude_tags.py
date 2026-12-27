@@ -10,6 +10,11 @@ teacher lines of every film. It writes the heading's things and worlds once (``k
 gives the problems back, at most ``MAX_ROUNDS`` times, and publishes each film's tags, the chhaya bundle and its rough
 storyboard (``tools/chhaya_board.py``).
 
+In the same sitting it writes each film's soch (``bie.brain.soch``; Navin, 27 December 2026, his yes to the sample "Chord se
+tangent": one form for film, game and notes): what each line leaves unsaid, every moment on its word, each number with its
+working, and per teaching point the reason, the wrong thought, the learner's move and the notes' boxes. BIE works every
+number out and sends back what is missing or wrong; ``soch.json`` is published beside the chhaya.
+
 Navin, 6 December 2026: "Chhaya extra bojh na bane balki aage ka poora time aur tokens bachaye". So the writer reads no
 file: what it needs is in the message, its tools are writing and editing in its work folder and reading back what it
 wrote. This machine's sign-ins, keys, the chat copy, ``/etc`` and ``/root`` are refused, and so are the golden film of a
@@ -32,7 +37,7 @@ if str(ROOT / "tools") not in sys.path:
 
 MAKER = "claude (Claude Code on Navin's Claude plan): BIE's writer writing the chhaya with the sawaal-suchi"
 MAX_ROUNDS = 3
-PUBLISH = ("tags.json", "lines.md", "check.json", "chhaya.json", "board.html")
+PUBLISH = ("tags.json", "lines.md", "check.json", "chhaya.json", "board.html", "soch.json")
 EXAMPLES = ("11.6.3a", "11.6.3c")          # the golden first; the other when the golden is the heading under test
 
 TASK = """You are BIE's writer. Write the chhaya of heading {title} ({films_note}): for every teacher line, the answers of
@@ -73,7 +78,8 @@ EXAMPLE: the chhaya of another heading ({example_name}, a passed film, tagged li
 BOOK ITEMS this heading teaches:
 {book}
 {model}
-TEACHER LINES ({n} in all; n starts at 1 in each film):
+{soch}
+TEACHER LINES ({n} in all; n starts at 1 in each film; [2.2-k3] in front of a line is its teaching point):
 {lines}
 
 WRITE in {work}:
@@ -81,8 +87,54 @@ WRITE in {work}:
    thing and every picture world of the whole heading, once (the same thing keeps one name and one colour in every film);
 2. then, film by film, one file each: {files}; each {{"schema": "bie.chhaya-lines/1", "film": "<film>", "lines": [...]}}
    with one entry per teacher line of that film: n, kaam, shape, duniya, cheezein, kriya, shabd, raasta, badlaav, hisaab
-   (when it is due), dekhna, and naya only when needed.
+   (when it is due), dekhna, and naya only when needed;
+3. for each film its soch, one file each: {soch_files}.
 When every file is written, reply DONE."""
+
+SOCH = """THE SOCH (what each line means, thought out once: BIE makes the film, the game and the notes from this one form, and nobody
+after you will think about the line again). One file per film:
+{{"schema": "bie.chhaya-soch/1", "film": "<film>", "lines": [...], "baatein": [...]}}
+
+"lines": one entry per teacher line: {{"n", "ankahi", "kise", "pal", "maan"}}
+- ankahi: up to 3 short sentences: what the line itself does NOT say and the picture must have right. Ask: exactly which two
+  points, from where to where, how much, on whose scale, seen by whom, what stays still, what must NOT be shown yet, what
+  the picture would wrongly suggest. Never say the line again. [] when it leaves nothing unsaid.
+- kise: only for "dono", "teeno", "chaaron", "wahi", "yahi", "usi", "isi": what the word points at, by name
+  ({{"dono": "A aur B"}}). {{}} when the line has none.
+- pal: 1 to 4 moments, in the order spoken: {{"shabd": the line's own word or words, "cheez": a vastu-kosh name, "kriya": a
+  KRIYA name, "dikhe": what is seen then, at most 18 words}}. A thing happens on the word that says it, never before. One of
+  them is on the word of the line's own kriya. A long line with one moment leaves the screen still: look for the next one.
+- maan: every number the picture needs that the line does not say: {{"kya": what it is of, "puch": an ask of the heading's
+  model, or "hisaab": a sum with its units ("0.1 mol/L * 10 mL", "200 km / 4 h"), "likho": as it is written, with its
+  unit, "screen": true, or false when it must stay hidden (the learner is asked for it later)}}. BIE works each one out,
+  number and unit; a number in ankahi, dikhe, dekhna, kyun, galat, khel or notes that neither a line nor maan accounts
+  for is sent back.
+Think of every line by itself. One picture written on many lines, or every line changing only at its first word, is a form
+filled and not thought out, and is sent back.
+
+"baatein": one entry per teaching point: {{"point", "shart", "kyun", "galat", "khel", "notes"}}
+- shart: one sentence: when this is true, what it is measured from, which way is plus ("" for a story, a recall or a link).
+- kyun: [{{"n": line, "baat": why it is true}}], the cause, only where a line states a thing without its reason.
+- galat: [{{"n": line, "soch": the wrong thought a learner really has here, "sach": the case or picture that breaks it}}].
+- khel: the learner's own move: {{"chaal": a CHAAL name, "lakshya": the aim, one plain sentence of at most 16 words, "badle":
+  what he changes with his hand, "sahi": what the world then does when he is right, "galtiyan": at least two wrong tries a
+  learner really makes, each {{"kare": what he does, "dikhe": what the WORLD then does (it runs, spills, misses, stops:
+  never only a message), "wajah": why it was wrong}}, "phir": the same idea asked again with one thing changed}}. The aim
+  never gives away a number he has to find. A point
+  that is only a link, a recall or a story gets {{"nahi": "why no game here"}}; never invent a game to fill the box.
+- notes: [{{"khaana": a KHAANA name, "kya": what goes in it, at most 30 words}}]: the same idea for a reader who has not seen
+  the film, said another way: eight words of the script in a row are sent back.
+
+{lists}
+
+EXAMPLE of a soch (a few lines of {example_name}, another heading; learn how it thinks, never copy):
+{example}
+{model}"""
+
+SOCH_MODEL = """
+THE HEADING'S MOTION MODEL (one motion, held by BIE as data: ask it, never work a number out yourself):
+{model}
+"""
 
 MODEL = """
 THE HEADING'S CHECKED MODEL (what takes part in each step, how many and where; BIE holds every hisaab to it, so take your
@@ -92,8 +144,8 @@ counts from here and never work them out again):
 
 AGAIN = """BIE checked the chhaya in {work} against the sawaal-suchi and found these problems:
 {problems}
-Fix every one in the file it names (kosh.json for vastu_kosh and duniya, lines-<film>.json for a film's line; change only
-what a problem names) and reply DONE."""
+Fix every one in the file it names (kosh.json for vastu_kosh and duniya, lines-<film>.json for a film's line,
+soch-<film>.json for its soch; change only what a problem names) and reply DONE."""
 
 
 def brief_lists(lists: dict) -> str:
@@ -114,6 +166,22 @@ def brief_lists(lists: dict) -> str:
     out.append("BIE'S CODE WORKS THESE OUT ITSELF (never tag them):\n" +
                "\n".join(f"  {c['cheez']}: from {c['kahan_se']}" for c in lists.get("code_khud") or []))
     return "\n\n".join(out)
+
+
+def soch_task(lists: dict, model: dict | None, example_name: str) -> str:
+    """The soch's part of the task: what each field asks, the learner's moves and the notes' boxes, an example of another
+    heading, and how to ask the heading's motion model when it has one."""
+    from bie.brain import sawaal
+    from bie.brain.saancha import gati
+    path = sawaal.NAMUNA_TAGS / f"soch-{example_name}.json"
+    rows = {key: "\n".join(f"  {e['naam']}: {e.get('pehchaan', '')}" for e in lists.get(key) or []) for key in ("chaal", "khaana")}
+    example = "(none)"
+    if example_name and path.exists():
+        data = json.loads(path.read_text(encoding="utf-8"))
+        example = json.dumps({k: data[k] for k in ("lines", "baatein")}, ensure_ascii=False, separators=(",", ":"))
+    return SOCH.format(lists=f"CHAAL (only these names):\n{rows['chaal']}\n\nKHAANA (only these names):\n{rows['khaana']}",
+                       example_name=example_name or "-", example=example,
+                       model=SOCH_MODEL.format(model=gati.puchne_ke_tareeke(model)) if model else "")
 
 
 def held(film_id: str) -> list:
@@ -163,12 +231,18 @@ def line_texts(question: dict) -> list:
     return [line if isinstance(line, str) else line.get("roman") or "" for line in question.get("teacher_lines") or []]
 
 
+def line_points(question: dict) -> list:
+    """The script's teaching point of each line ("2.2-k10"), "" where a line carries none."""
+    return ["" if isinstance(line, str) else str(line.get("point") or "") for line in question.get("teacher_lines") or []]
+
+
 def lines_md(question: dict) -> str:
     out = []
     for n, line in enumerate(question.get("teacher_lines") or [], 1):
         text = line if isinstance(line, str) else line.get("roman") or ""
         note = "" if isinstance(line, str) else str(line.get("note") or "")
-        out.append(f"{n}. {text}" + (f"\n   ({note})" if note else ""))
+        point = "" if isinstance(line, str) else str(line.get("point") or "")
+        out.append(f"{n}. " + (f"[{point}] " if point else "") + text + (f"\n   ({note})" if note else ""))
     return "\n".join(out) + "\n"
 
 
@@ -191,6 +265,19 @@ def read_json(path: Path, label: str) -> tuple:
         return None, [f"{label} is not JSON: {exc}"]
 
 
+def read_soch(work: Path, films: list) -> tuple:
+    """({film: its soch}, problems reading them)."""
+    out, problems = {}, []
+    for film in films:
+        part, more = read_json(work / f"soch-{film}.json", f"soch-{film}.json")
+        problems += more
+        if isinstance(part, dict):
+            out[film] = part
+        elif part is not None:
+            problems.append(f"soch-{film}.json is not an object")
+    return out, problems
+
+
 def read_chhaya(work: Path, films: list) -> tuple:
     """(kosh, {film: lines file}, problems reading them)."""
     kosh, problems = read_json(work / "kosh.json", "kosh.json")
@@ -208,7 +295,8 @@ def run_tags(args, *, run=None, binary: str = "") -> dict:
     import vm_claude
     import vm_studio
     import chhaya_board
-    from bie.brain import chhaya, pehchaan, saancha, sawaal, studio_script
+    from bie.brain import chhaya, pehchaan, saancha, sawaal, soch, studio_script
+    from bie.brain.saancha import gati
     run = run or subprocess.run
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
@@ -231,6 +319,7 @@ def run_tags(args, *, run=None, binary: str = "") -> dict:
             raise SystemExit(f"videos: {args.videos!r} names no film of this script")
         films = [film_id_of(q) for q in questions]
         texts = {film_id_of(q): line_texts(q) for q in questions}
+        points = {film_id_of(q): line_points(q) for q in questions}
         items = chapter.get("items") or {}
         taught = []
         for q in questions:
@@ -249,7 +338,10 @@ def run_tags(args, *, run=None, binary: str = "") -> dict:
         summary["example"] = example_name
         n_all = sum(len(t) for t in texts.values())
         known = saancha.for_heading(heading.get("section") or "")     # the heading's one checked model, where it has one
-        fill = dict(work=work, title=heading.get("title") or args.videos, heading=heading.get("section") or args.videos,
+        motion = gati.for_heading(heading.get("section") or "", args.course)  # and its one motion, where it has one
+        summary["motion"] = (motion or {}).get("id") or ""
+        fill = dict(work=work, soch=soch_task(sawaal.load(), motion, example_name),
+                    soch_files=", ".join(f"soch-{f}.json" for f in films), title=heading.get("title") or args.videos, heading=heading.get("section") or args.videos,
                     films_note=", ".join(f"{f} ({len(texts[f])} lines)" for f in films), n=n_all,
                     lists=brief_lists(sawaal.load()), example_name=example_name, example=example,
                     book="\n\n".join(f"[{i}] {items[i].get('content', '')}" for i in taught) or "(none)",
@@ -258,7 +350,7 @@ def run_tags(args, *, run=None, binary: str = "") -> dict:
         env = vm_claude.environment()
         binary = binary or shutil.which("claude") or "claude"
         session, problems = "", []
-        kosh, parts = None, {}
+        kosh, parts, thought = None, {}, {}
         for round_no in range(MAX_ROUNDS + 1):
             task = TASK.format(**fill) if round_no == 0 else AGAIN.format(work=work, problems="\n".join(
                 f"- {p}" for p in problems[:80]))
@@ -277,6 +369,11 @@ def run_tags(args, *, run=None, binary: str = "") -> dict:
                 problems += chhaya.check_heading(kosh, parts, texts)
                 if known:
                     problems += [f"lines-{f}.json {m}" for f, part in parts.items() for m in saancha.film_jaanch(part, fill["heading"])]
+                thought, more = read_soch(work, films)
+                problems += more
+                joined = chhaya.films(kosh, parts)
+                problems += [f"soch-{f}.json {m}" for f, t in thought.items() if f in joined
+                             for m in soch.check(t, joined[f], texts[f], points[f], motion)]
             summary["steps"].append({"round": round_no, "turns": result.get("num_turns"), "usage": got,
                                      "minutes": round((time.time() - step_started) / 60, 1), "problems": len(problems),
                                      "reply": str(result.get("result") or "")[-300:]})
@@ -297,6 +394,10 @@ def run_tags(args, *, run=None, binary: str = "") -> dict:
                       "problems": problems, "jaan": chhaya.jaan(list(tags_by_film.values())),
                       "almaari": chhaya.almaari(kosh), "naye": chhaya.naye(tags_by_film),
                       "pehchaan": pehchaan.clashes(kosh)}         # one thing under two names, or a wrong structure: said
+            (work / "soch.json").write_text(json.dumps({"schema": "bie.soch-heading/1", "heading": fill["heading"],
+                                                        "motion": summary["motion"], "films": thought}, ensure_ascii=False,
+                                                       indent=1), encoding="utf-8")
+            summary["soch"] = {f: soch.ginti(t) for f, t in thought.items()}
             (work / "chhaya.json").write_text(json.dumps(bundle, ensure_ascii=False, indent=1), encoding="utf-8")
             summary["jaan"] = bundle["jaan"]
         summary.update(status="ok" if not problems else "needs_fix", problems=problems, rounds=len(summary["steps"]),
