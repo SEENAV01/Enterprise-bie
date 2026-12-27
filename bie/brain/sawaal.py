@@ -67,7 +67,7 @@ def _plain(text: str) -> str:
 
 _ANK = r"\d+(?:[.,]\d+)*"
 HISAAB = re.compile(rf"{_ANK}[^\d=.?!]{{0,24}}?(?:[×÷*/]|\b(?:bata|guna|minus|into|bhaag|ghata|jod\w*)\b|\s[+−-]\s)[^\d=.?!]{{0,14}}?{_ANK}", re.I)
-AARAMBH = re.compile(r"(?i)\b(?:plus|positive|zero)\s+(?:lo|lekar|maano|maan kar|rakho)\b|\bko\s+(?:plus|positive)\s+(?:lo|lekar|maano|rakho)\b|\bt\s*=\s*0\b(?!\s+se)")
+AARAMBH = re.compile(r"(?i)\b(?:plus|positive|zero)\s+(?:lo|lekar|maano|maan kar|rakho)\b|\bko\s+(?:plus|positive)\s+(?:lo|lekar|maano|rakho)\b|\b(?:wahi|wahin|yahi|yahin|(?:us|is) pal ko|ise)\s+t\s*=\s*0\b")
 MIN_ROWS = 12
 
 
@@ -149,7 +149,8 @@ def check(tags: dict, lines: list, lists: dict | None = None) -> list:
     dup = sorted({n for n in numbers if numbers.count(n) > 1 and n in want})
     if dup:
         problems.append(f"lines twice: {dup}")
-    problems += kaam_problems(given, lines)
+    film = str(tags.get("film") or "").strip()
+    problems += [p if p.startswith("line") or not film else f"{film} {p}" for p in kaam_problems(given, lines)]
     for row in given:
         n = row.get("n")
         if n not in want:

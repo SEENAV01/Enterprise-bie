@@ -62,6 +62,7 @@ class Lists(unittest.TestCase):
         self.assertIn("sthiti", said("Upar ki direction ko plus lo.", "samjhaana"))
         self.assertIn("sthiti", said("Jis pal gend chali, wahi t = 0 hai.", "matlab"))
         self.assertEqual(said("Upar ki direction ko plus lo.", "sthiti"), "")
+        self.assertEqual(said("t = 0 par gola kahan tha?", "sawaal"), "")               # a moment named, not a zero being set (2.2f, lines 4, 6, 10)
         rows = [{"n": n, "kaam": ["samjhaana"]} for n in range(1, 13)]
         self.assertIn("12 of 12 lines are only samjhaana", " ".join(sawaal.kaam_problems(rows, ["Patti hari hai."] * 12)))
         for row in rows[:6]:
@@ -238,60 +239,65 @@ class Stage(unittest.TestCase):
         self.assertNotIn(f"Read(/{NAMUNA})", refused)                    # another heading's example: the level to learn
         self.assertIn(f"Read(/{NAMUNA})", sum((["Read(/%s)" % p] for p in vm_claude_tags.held("h11-6-3c")), []))
 
+    def _made(self, tmp: Path) -> tuple:
+        """The stage run once over a small script, its writer played here: (summary, the messages, the calls, the run's folder)."""
+        run_dir = tmp / "run"
+        run_dir.mkdir()
+        (run_dir / "chapter_map.json").write_text(json.dumps(chapter()), encoding="utf-8")
+        (run_dir / "script.json").write_text(json.dumps({"chapter_title": "T", "parts": parts()}), encoding="utf-8")
+        out = tmp / "out"
+        calls, cmds = [], []
+
+        def fake_run(cmd, **kw):
+            task, work = cmd[2], out / "work"
+            calls.append(task)
+            cmds.append(cmd)
+            films, points, film = {}, {}, None
+            for row in (work / "lines.md").read_text(encoding="utf-8").splitlines():
+                if row.startswith("== "):
+                    film = row[3:].split(":", 1)[0]
+                    films[film], points[film] = [], []
+                elif row[:1].isdigit():
+                    point, said = re.match(r"\d+\. (?:\[(.+?)\] )?(.*)", row).groups()
+                    films[film].append(said)
+                    points[film] += [point] if point and point not in points[film] else []
+            kosh = {"schema": "bie.chhaya-kosh/1", "heading": "11.6", "vastu_kosh": [
+                {"naam": "Patta", "asli_shakal": "hara patta", "rang": "hara", "hilte_hisse": "nahi", "duniya": "Bagicha",
+                 "scale": "sharir", "asli_naap": "10 cm"}],
+                "duniya": [{"naam": "Bagicha", "scale": "roz", "jagahen": ["ped"], "cheezon_ki_jagah": "beech mein ped",
+                            "misaal_ka_mel": "", "peeche_chalti": ""}]}
+            (work / "kosh.json").write_text(json.dumps(kosh, ensure_ascii=False), encoding="utf-8")
+            for fid, texts in films.items():
+                rows = [{"n": n, "kaam": ["samjhaana"], "shape": "ek baat", "duniya": "Bagicha", "cheezein": ["Patta"],
+                         "kriya": "bas dikhana", "shabd": text.split()[-1].strip(".?!"), "raasta": "", "badlaav": "",
+                         "dekhna": "patta dikhe"} for n, text in enumerate(texts, 1)]
+                if len(calls) == 1:
+                    rows[0]["kaam"] = ["padhana"]          # the first answer breaks the list once
+                if len(calls) == 2:
+                    rows[0]["naya"] = "patte ki naso mein paani chadhne ka naya saancha"
+                (work / f"lines-{fid}.json").write_text(json.dumps({"schema": "bie.chhaya-lines/1", "film": fid,
+                                                                    "lines": rows}, ensure_ascii=False), encoding="utf-8")
+                # the soch, written in the same sitting (27 December 2026); the first answer forgets it
+                thought = {"schema": "bie.chhaya-soch/1", "film": fid, "lines": [
+                    {"n": n, "ankahi": [], "kise": {w: "Patta aur ped" for w in ("dono", "wahi", "yahi", "usi", "isi")
+                                                    if w in text.lower().split()},
+                     "pal": [{"shabd": text.split()[-1].strip(".?!"), "cheez": "Patta", "kriya": "bas dikhana", "dikhe": f"patta {n} dikhe"}],
+                     "maan": []} for n, text in enumerate(texts, 1)],
+                    "baatein": [{"point": p, "shart": "", "kyun": [], "galat": [], "khel": {"nahi": "sirf jaanch ka namuna"},
+                                 "notes": [{"khaana": "chitra", "kya": "ek patta"}]} for p in points[fid]]}
+                if len(calls) > 1:
+                    (work / f"soch-{fid}.json").write_text(json.dumps(thought, ensure_ascii=False), encoding="utf-8")
+            return argparse.Namespace(returncode=0, stdout=json.dumps({"result": "DONE", "session_id": "s1",
+                                                                        "num_turns": 3}), stderr="")
+        args = argparse.Namespace(out=str(out), from_run=str(run_dir), chapter_map="", videos="h11-6", course="NEET")
+        summary = vm_claude_tags.run_tags(args, run=fake_run, binary="claude")
+        return summary, calls, cmds, out
+
     def test_the_stage_checks_the_writers_chhaya_and_gives_the_problems_back(self):
         # Navin, 6 December 2026: everything in one message, the heading's things once, one lines file per film
         with tempfile.TemporaryDirectory() as tmp:
             tmp = Path(tmp)
-            run_dir = tmp / "run"
-            run_dir.mkdir()
-            (run_dir / "chapter_map.json").write_text(json.dumps(chapter()), encoding="utf-8")
-            (run_dir / "script.json").write_text(json.dumps({"chapter_title": "T", "parts": parts()}), encoding="utf-8")
-            out = tmp / "out"
-            calls, cmds = [], []
-
-            def fake_run(cmd, **kw):
-                task, work = cmd[2], out / "work"
-                calls.append(task)
-                cmds.append(cmd)
-                films, points, film = {}, {}, None
-                for row in (work / "lines.md").read_text(encoding="utf-8").splitlines():
-                    if row.startswith("== "):
-                        film = row[3:].split(":", 1)[0]
-                        films[film], points[film] = [], []
-                    elif row[:1].isdigit():
-                        point, said = re.match(r"\d+\. (?:\[(.+?)\] )?(.*)", row).groups()
-                        films[film].append(said)
-                        points[film] += [point] if point and point not in points[film] else []
-                kosh = {"schema": "bie.chhaya-kosh/1", "heading": "11.6", "vastu_kosh": [
-                    {"naam": "Patta", "asli_shakal": "hara patta", "rang": "hara", "hilte_hisse": "nahi", "duniya": "Bagicha",
-                     "scale": "sharir", "asli_naap": "10 cm"}],
-                    "duniya": [{"naam": "Bagicha", "scale": "roz", "jagahen": ["ped"], "cheezon_ki_jagah": "beech mein ped",
-                                "misaal_ka_mel": "", "peeche_chalti": ""}]}
-                (work / "kosh.json").write_text(json.dumps(kosh, ensure_ascii=False), encoding="utf-8")
-                for fid, texts in films.items():
-                    rows = [{"n": n, "kaam": ["samjhaana"], "shape": "ek baat", "duniya": "Bagicha", "cheezein": ["Patta"],
-                             "kriya": "bas dikhana", "shabd": text.split()[-1].strip(".?!"), "raasta": "", "badlaav": "",
-                             "dekhna": "patta dikhe"} for n, text in enumerate(texts, 1)]
-                    if len(calls) == 1:
-                        rows[0]["kaam"] = ["padhana"]          # the first answer breaks the list once
-                    if len(calls) == 2:
-                        rows[0]["naya"] = "patte ki naso mein paani chadhne ka naya saancha"
-                    (work / f"lines-{fid}.json").write_text(json.dumps({"schema": "bie.chhaya-lines/1", "film": fid,
-                                                                        "lines": rows}, ensure_ascii=False), encoding="utf-8")
-                    # the soch, written in the same sitting (27 December 2026); the first answer forgets it
-                    thought = {"schema": "bie.chhaya-soch/1", "film": fid, "lines": [
-                        {"n": n, "ankahi": [], "kise": {w: "Patta aur ped" for w in ("dono", "wahi", "yahi", "usi", "isi")
-                                                        if w in text.lower().split()},
-                         "pal": [{"shabd": text.split()[-1].strip(".?!"), "cheez": "Patta", "kriya": "bas dikhana", "dikhe": f"patta {n} dikhe"}],
-                         "maan": []} for n, text in enumerate(texts, 1)],
-                        "baatein": [{"point": p, "shart": "", "kyun": [], "galat": [], "khel": {"nahi": "sirf jaanch ka namuna"},
-                                     "notes": [{"khaana": "chitra", "kya": "ek patta"}]} for p in points[fid]]}
-                    if len(calls) > 1:
-                        (work / f"soch-{fid}.json").write_text(json.dumps(thought, ensure_ascii=False), encoding="utf-8")
-                return argparse.Namespace(returncode=0, stdout=json.dumps({"result": "DONE", "session_id": "s1",
-                                                                            "num_turns": 3}), stderr="")
-            args = argparse.Namespace(out=str(out), from_run=str(run_dir), chapter_map="", videos="h11-6", course="NEET")
-            summary = vm_claude_tags.run_tags(args, run=fake_run, binary="claude")
+            summary, calls, cmds, out = self._made(tmp)
             self.assertEqual(summary["status"], "ok", summary.get("error"))
             self.assertEqual(summary["rounds"], 2)
             self.assertIn("samjhaana", calls[0])                          # the lists are in the message
@@ -318,6 +324,65 @@ class Stage(unittest.TestCase):
             board = (out / "board.html").read_text(encoding="utf-8")
             self.assertIn("<svg", board)
             self.assertIn("patta dikhe", board)
+    def test_an_earlier_filling_is_mended_not_written_again(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp = Path(tmp)
+            work = tmp / "w"
+            work.mkdir()
+            old = tmp / "old"
+            old.mkdir()
+            kosh = [{"naam": "Patta", "rang": "hara", "id": "patta"}]
+            lines = [{"n": 1, "kaam": ["samjhaana"], "dekhna": "patta dikhe"}]
+            films = {f: {"title": "", "lines": ["Patta hara hai."], "tags": {"heading": "11.6", "vastu_kosh": kosh, "duniya": [{"naam": "Bagicha"}],
+                                                                             "lines": lines}} for f in ("h1a", "h1b")}
+            (old / "chhaya.json").write_text(json.dumps({"films": films}), encoding="utf-8")
+            (old / "soch.json").write_text(json.dumps({"films": {"h1a": {"film": "h1a", "lines": []}}}), encoding="utf-8")
+
+            def read(base, name):
+                return json.loads((Path(base) / name).read_text(encoding="utf-8"))
+            self.assertEqual(vm_claude_tags.pichhla(str(old), work, ["h1a", "h1b"], read), ["h1a"])       # h1b has no soch: it is not held
+            self.assertEqual(json.loads((work / "lines-h1a.json").read_text())["lines"], lines)
+            self.assertNotIn("id", json.loads((work / "kosh.json").read_text())["vastu_kosh"][0])          # code gives the ids again
+
+    def _again(self, spoil):
+        """One filling made by the stage, spoiled by ``spoil``, then given back to the stage as ``chhaya``."""
+        calls = []
+        with tempfile.TemporaryDirectory() as tmp:
+            first = self._made(Path(tmp))[3]
+            soch_path = first / "soch.json"
+            data = json.loads(soch_path.read_text(encoding="utf-8"))
+            film = data["films"]["h11-6"]
+            spoil(film)
+            soch_path.write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
+
+            def fake_run(cmd, **kwargs):
+                task = cmd[cmd.index("-p") + 1]
+                calls.append(task)
+                work = Path(cmd[cmd.index("--add-dir") + 1])
+                path = work / "soch-h11-6.json"
+                now = json.loads(path.read_text(encoding="utf-8"))
+                now["lines"][0]["pal"][0]["dikhe"] = "patta theek dikhe"
+                path.write_text(json.dumps(now, ensure_ascii=False), encoding="utf-8")
+                return argparse.Namespace(returncode=0, stdout=json.dumps({"result": "DONE", "session_id": "s2", "num_turns": 2}), stderr="")
+            args = argparse.Namespace(out=str(Path(tmp) / "out2"), from_run=str(Path(tmp) / "run"), chapter_map="", videos="h11-6", course="NEET",
+                                      chhaya=str(first))
+            summary = vm_claude_tags.run_tags(args, run=fake_run, binary="claude")
+            after = json.loads((Path(tmp) / "out2" / "soch.json").read_text(encoding="utf-8"))["films"]["h11-6"]
+        return calls, summary, film, after
+
+    def test_only_what_todays_checks_find_goes_back_to_the_writer(self):
+        calls, summary, before, after = self._again(lambda film: film["lines"][0]["pal"][0].update(dikhe=""))
+        self.assertEqual((summary["status"], len(calls), summary["sudhaar"]["problems"]), ("ok", 1, 1), summary.get("error"))
+        self.assertIn("written already", calls[0])
+        self.assertIn("soch-h11-6.json line 1", calls[0])
+        self.assertNotIn("APNE AAP NAHI", calls[0].split("THE PROBLEMS:")[1])
+        self.assertEqual(after["lines"][1:], before["lines"][1:])                       # the rest stands as it was
+
+    def test_a_filling_with_nothing_wrong_costs_no_writer(self):
+        calls, summary, before, after = self._again(lambda film: None)
+        self.assertEqual((summary["status"], calls, summary["rounds"]), ("ok", [], 0), summary.get("error"))
+        self.assertEqual(after, before)
+
 
 if __name__ == "__main__":
     unittest.main()

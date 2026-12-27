@@ -95,6 +95,11 @@ class Soch(unittest.TestCase):
         self.assertEqual(soch.ganit("7.84 ÷ 2"), (Fraction("3.92"), None))
         self.assertEqual(soch.ganit("0.08 m/s^3 × (4 s)^3 - 5 m"), (Fraction("0.12"), {"L": 1}))
         self.assertEqual(soch.ganit("4-0.2"), soch.ganit("4 − 0.2"))
+        self.assertEqual(soch.ganit("√(2 × 45 m ÷ 10 m/s²)"), (Fraction(3), {"T": 1}))              # a root, and of the unit too
+        self.assertAlmostEqual(float(soch.ganit("(3.92 m/s ÷ 0.24 m/s^3) ^ 0.5")[0]), 4.0415, 4)
+        for bad in ("(9 m) ^ 0.5", "(-4) ^ (1/2)"):
+            with self.assertRaises(ValueError):
+                soch.ganit(bad)
         for bad in ("__import__('os')", "a + 1", "9^9^9", "1 ÷ 0", ""):
             with self.assertRaises(ValueError):
                 soch.ganit(bad)

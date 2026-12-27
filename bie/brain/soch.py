@@ -24,6 +24,7 @@ each wrong try, the question asked again and units worked out with the number co
 from __future__ import annotations
 
 import ast
+import math
 import operator
 import re
 from fractions import Fraction
@@ -132,7 +133,7 @@ def ikai(text: str) -> tuple | None:
 def ganit(text: str) -> tuple:
     """A sum written out, worked out exactly with its units: "7.84 m ÷ 2 s" is (98/25, {"L": 1, "T": -1}), in base units.
     The second is None when no number carries a unit. Unlike units are not added; anything but numbers, units and
-    + − × ÷ ^ ( ) is refused."""
+    + − × ÷ ^ √ ( ) is refused."""
     parts, named = [], []
 
     def keep(found):
@@ -142,6 +143,8 @@ def ganit(text: str) -> tuple:
         return f" q{len(parts) - 1} "
     said = str(text or "").split("=")[0].replace("–", "-").replace("−", "-").replace("×", "*").replace("÷", "/")
     said = re.sub(r"(?<=[\d)a-zA-Z²³¹%])\s*-\s*(?=[\d(])", " - ", said)              # "4 - 0.2" and "4-0.2" are the same sum
+    said = re.sub(r"√\s*(\d+(?:\.\d+)?|\((?:[^()]|\([^()]*\))*\))", r"(\1)^0.5", said)                 # √2 and √(2 m ÷ 5 m/s²)
+    said = re.sub(r"(?<=[\d)])\s*(?:\^|\*\*)\s*(?:0\.5(?!\d)|\(\s*1\s*/\s*2\s*\))", "**half ", said)             # a square root
     said = re.sub(r"(?<=[\d)])\s*(?:\^|\*\*)\s*(\d+)", lambda m: f"**p{m.group(1)}", said)      # a power of a number; m/s^2 is a unit
     said = NUMBER.sub(keep, re.sub(r"- (?=\d)", "- + ", said)).replace("- +", "-")
 
@@ -158,6 +161,11 @@ def ganit(text: str) -> tuple:
             if power > 12:
                 raise ValueError("a power is a small whole number")
             return value ** power, {b: n * power for b, n in unit.items() if n * power}
+        if isinstance(node, ast.BinOp) and isinstance(node.op, ast.Pow) and isinstance(node.right, ast.Name) and node.right.id == "half":
+            value, unit = go(node.left)
+            if value < 0 or any(n % 2 for n in unit.values()):
+                raise ValueError(f"{text!r} takes the root of {'a minus number' if value < 0 else 'a unit that has none'}")
+            return Fraction(math.sqrt(value)), {b: n // 2 for b, n in unit.items()}
         if isinstance(node, ast.BinOp) and type(node.op) in OPS and not isinstance(node.op, ast.Pow):
             (a, one), (b, two) = go(node.left), go(node.right)
             if isinstance(node.op, (ast.Add, ast.Sub)):
@@ -167,11 +175,11 @@ def ganit(text: str) -> tuple:
             sign = 1 if isinstance(node.op, ast.Mult) else -1
             both = {k: one.get(k, 0) + sign * two.get(k, 0) for k in {**one, **two}}
             return Fraction(OPS[type(node.op)](a, b)), {k: n for k, n in both.items() if n}
-        raise ValueError("only numbers, units and + − × ÷ ^ ( )")
+        raise ValueError("only numbers, units and + − × ÷ ^ √ ( )")
     try:
         value, unit = go(ast.parse(said.strip(), mode="eval"))
     except (SyntaxError, ZeroDivisionError, TypeError) as exc:
-        raise ValueError(f"{type(exc).__name__}: only numbers, units and + − × ÷ ^ ( )") from None
+        raise ValueError(f"{type(exc).__name__}: only numbers, units and + − × ÷ ^ √ ( )") from None
     return value, (unit if any(named) else None)
 
 
