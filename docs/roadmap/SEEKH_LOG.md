@@ -8612,3 +8612,28 @@ VM job `ph27-a-soch-22`, effort medium, the seven film parts of 2.2 together. Re
 - **A better check must not cost the writing twice.** The stage can now take an earlier filling and give the writer only what today's checks name (`soch-sudhaar`; the job form's
   one-line change, PR #630, waits for Navin's yes).
 
+## 27 December 2026, 23:20: a third model, for what changes at every moment
+
+BIE had a model for steps (`saancha`) and one for motion (`gati`), none for what changes smoothly: concentration, pressure, temperature, a rate. Another AI's fifth task
+(GPT-6.3 Astra) built one engine and eight processes of four books on it: gas between two vessels, H₂ + I₂ ⇌ 2HI, cooling, alveoli and blood, an enzyme, the heart, a red
+cell in salt water, and why air does not rush upwards. The eight models stay out of this repository (the answer key for BIE's own writer).
+
+**Checked by Claude:** its engine run again; the equilibrium against an independent solver (the same to eight digits, K = 57); the cooling example: K from 94 to 86 °C alone gives
+41.96 s for 71 to 69 °C, the book says 42 s. That second number was not set by anybody.
+
+| Wrong models made by code, one fault each, on its eight models | its checks | BIE's own version (`bie/brain/saancha/dhaara.py`) |
+| --- | --- | --- |
+| a flow tied to the wrong vessel (104) | 45 | 104 |
+| a flow turned round (21) | 18 | 21 |
+| a wrong law, unit, k, gate, stock (246) | 237 | 243 |
+| all (371) | 300 | 368 |
+| false alarms on 10 right models and 16 changed ones | 0 | 0 |
+
+- **What closed the gap is one idea, not more rules:** what drives a flow is moved by that flow. A difference shrinks as it is used up and feels both ends; a law that runs on a
+  stock uses that stock. In a closed loop (the heart) every total is kept even when blood goes to the wrong chamber; this sees it.
+- **Two AIs who read the same page agreed on every direction, start and valve, and on no speed.** The books do not give the speeds, so each chose its own. Hence
+  `likh_sakte`: a number that rests on a chosen one is never written on the learner's screen; the curve's shape is.
+- **Still open:** a measure whose zero is wrong in both places it is written (133 of its 661 faults, not counted above) passes; only reading against the source finds it.
+- **How far it reaches:** 11 of 42 lines on light and photosynthesis get something from it (a slope, a plateau). Most lines need words and pictures, not a curve.
+- **Not joined yet:** no stage writes such a model, and the form (`soch`) does not ask it. Maturity: IMPLEMENTED.
+
