@@ -356,6 +356,28 @@ def gum_shart(shart: str, lines: dict) -> list:
     return out
 
 
+GANIT = re.compile(r"\b(?:chord|tangent|graph|derivative)s?\b", re.I)     # words of mathematics alone: a hill has a slope, a road a curve
+
+
+def _ganit(game: dict) -> list:
+    """A game is played first in the example the learner knows, then seen once with the eye of mathematics (NIYAM TG-12)."""
+    second, first = game.get("ganit"), str(game.get("lakshya") or "")
+    if not isinstance(second, dict):
+        return ['khel: ganit: the same idea once more on its graph, formula or drawing, {lakshya, badle, sahi}, or {"nahi": why it has none}']
+    if str(second.get("nahi") or "").strip():
+        return _short("khel: ganit", "nahi", second["nahi"], BAAT_WORDS)
+    out = _short("khel: ganit", "lakshya", second.get("lakshya"), AIM_WORDS)
+    for field in ("badle", "sahi"):
+        out += _short("khel: ganit", field, second.get(field), BAAT_WORDS)
+    seen = GANIT.search(first)
+    if seen:
+        out.append(f"khel: lakshya says {seen.group()!r}: the first aim is in the example the learner knows (the car, the dam, the shop); "
+                   "its graph or formula is the second step, ganit")
+    if first and sawaal._plain(first) == sawaal._plain(second.get("lakshya")):
+        out.append("khel: ganit has the same lakshya as the first step: say what he does on the graph or formula")
+    return out
+
+
 def baat_problems(baat: dict, lines: dict, chaal: set, khaana: set, hidden: list) -> list:
     """What is wrong with one teaching point's thinking: ``lines`` is {n: text} of the point, ``hidden`` the numbers its
     lines hold back, [((value, unit), as written)]."""
@@ -392,6 +414,7 @@ def baat_problems(baat: dict, lines: dict, chaal: set, khaana: set, hidden: list
         for field, what in (("badle", "what the learner changes with his hand"), ("sahi", "what the world does when he is right"),
                             ("phir", "the same idea asked again with one thing changed")):
             out += _short("khel", f"{field} ({what})", game.get(field), BAAT_WORDS)
+        out += _ganit(game)
         slips = [g for g in game.get("galtiyan") or [] if isinstance(g, dict)] if isinstance(game.get("galtiyan"), list) else []
         if len(slips) < 2:
             out.append("khel: galtiyan: at least two wrong tries a learner really makes, each {kare, dikhe, wajah}")

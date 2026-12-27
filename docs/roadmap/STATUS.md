@@ -21,6 +21,9 @@ Updated: 27 December 2026, 21:45 (the form asks how far and how many; all of 2.2
 - **Navin, 21:23: every task of the first prompts file and every new one born from a result is to be done; when and in how many parts is Claude's.**
   The ledger: 323 tasks in 36 coming parts and 3 done, each number in exactly one part, checked by code: 7 done, 26 half, 290 to come (project
   doc `claude/astra-hisaab.md`, page "Astra ke kaam ka hisaab").
+- **Navin, 21:52, after playing both small games (Claude's sample "Do khel, ek baat"):** the photo game is the one for understanding by playing and by
+  example, the tangent game for seeing it with the eye of mathematics. Both have their place, in that order (NIYAM TG-12); the form now asks for both.
+- **Navin, 21:52, on Astra's work:** "aise hi prompt likhte jao aur aise likhte likhte sab kaam pure kar lo". One result, then the next prompt, from the ledger.
 - **The "0 of 7" line is retired** (Navin, 19:21: he had not seen those films). A film count is told when a new film is made; the code's count and
   his verdict are told apart. The count itself was wrong too: 7 runs were 5 parts, and one run (2.2b's second) was within its limit.
 

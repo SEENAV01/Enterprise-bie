@@ -36,6 +36,8 @@ def right() -> dict:
              "shart": "gap ghate, par zero na ho",
              "khel": {"chaal": "pal chuno", "lakshya": "4 s wali speed pakdo, sirf do photo se.", "badle": "dono photo ka samay",
                       "sahi": "gaadi chalti hai aur meter khulkar wahi number dikhata hai", "phir": "ab khamba 5 s par hai",
+                      "ganit": {"lakshya": "Chord ke dono sire P ke paas lao, P ko chhode bina.", "badle": "chord ke dono sire, ungli se",
+                                "sahi": "zoom par chord aur curve ek ho jaate hain"},
                       "galtiyan": [{"kare": "dono photo khambe ke baad", "dikhe": "gaadi aage nikli, number bada", "wajah": "4 s beech mein nahi"},
                                    {"kare": "photo bahut door", "dikhe": "khambe par number alag", "wajah": "gap bada, beech mein speed badli"}]},
              "notes": [{"khaana": "khud chalao", "kya": "gap ka slider"}]}]}
@@ -144,6 +146,15 @@ class Soch(unittest.TestCase):
         self.assertIn("what the world then does", self.wrong(lambda f: f["baatein"][1]["khel"]["galtiyan"][0].update(dikhe="")))
         self.assertIn("its own wajah", self.wrong(lambda f: f["baatein"][1]["khel"]["galtiyan"][0].update(wajah="gap bada, beech mein speed badli")))
         self.assertIn("asked again", self.wrong(lambda f: f["baatein"][1]["khel"].pop("phir")))
+
+    def test_a_game_is_played_in_an_example_first_and_seen_in_mathematics_second(self):
+        def khel(**new):
+            return self.wrong(lambda f: f["baatein"][1]["khel"].update(**new))
+        self.assertIn("once more on its graph", self.wrong(lambda f: f["baatein"][1]["khel"].pop("ganit")))
+        self.assertIn("lakshya says 'Chord'", khel(lakshya="Chord ko P par tangent bana do, P ko chhode bina."))
+        self.assertIn("ganit lakshya", khel(ganit={"badle": "x", "sahi": "y"}).replace("ganit: ", "ganit "))
+        self.assertIn("same lakshya", khel(ganit={"lakshya": "4 s wali speed pakdo, sirf do photo se.", "badle": "photo", "sahi": "meter khulta hai"}))
+        self.assertEqual(khel(ganit={"nahi": "is baat ka koi graph ya formula nahi"}), "")
         self.assertIn("shart is empty", self.wrong(lambda f: f["baatein"][1].update(shart="")))
         self.assertIn("is not in the list", self.wrong(lambda f: f["baatein"][1]["khel"].update(chaal="tap karo")))
 
