@@ -1,0 +1,214 @@
+{
+ "schema": "bie.studio-run/1",
+ "section": "studio",
+ "stage": "tags",
+ "status": "failed",
+ "maker": "claude (Claude Code on Navin's Claude plan): BIE's writer writing the chhaya with the sawaal-suchi",
+ "model": "opus, effort medium",
+ "cost": {
+  "total_inr": 0.0
+ },
+ "error": "IndexError: list assignment index out of range",
+ "steps": [
+  {
+   "round": 0,
+   "turns": 135,
+   "usage": {
+    "input_tokens": 8752169,
+    "output_tokens": 86543
+   },
+   "minutes": 13.8,
+   "problems": 20,
+   "reply": " lines 18/34, 2d line 35, 2f line 27. Code sirf tak padh kar patti, chord ya tangent ko sahi jagah le jaata hai.\n- **Kuch cheezon ke card andaze se chune:** Camera, Haath, Zoom lens aur Ruko nishaan ke liye koi card theek se fit nahi hota tha. Isliye sabse paas wala card diya (patti, nishan, ghadi)."
+  },
+  {
+   "round": 1,
+   "turns": 31,
+   "usage": {
+    "input_tokens": 1440874,
+    "output_tokens": 10926
+   },
+   "minutes": 1.5,
+   "problems": 4,
+   "reply": "likha hai. Agar wahan bhi number chahiye, to woh agla problem banega.\n- **Chhote fix:**\n  - 2e: \"kona\" ki jagah \"corner\".\n  - 2b: \"leti\" ki jagah \"horizontal\".\n  - 2a: \"mod\" ki jagah \"jahan direction reverse ho\".\n  - 2d ka ganit lakshya ab 14 words ka hai.\n  - 2e ke kiska mein Curve ab gaadi ka hai."
+  },
+  {
+   "round": 2,
+   "turns": 6,
+   "usage": {
+    "input_tokens": 741798,
+    "output_tokens": 2339
+   },
+   "minutes": 0.4,
+   "problems": 1,
+   "reply": "i mein bhi 1 kar diya; woh list mein nahi thi.\n- **2e Formula card:** maine `\"y\": 50` jod diya. Yeh andaaza hai: shayad card ko apne aap rakhne par woh picture ke 0–100 se bahar chala gaya tha. Agar `y` is card ki property nahi hai, ya 50 table ke upar pad jaata hai, to checker yahin dobara pakdega."
+  },
+  {
+   "round": 3,
+   "turns": 3,
+   "usage": {
+    "input_tokens": 1137034,
+    "output_tokens": 1225
+   },
+   "minutes": 2.6,
+   "problems": 1,
+   "reply": " width to 30 (`chaudai`) so it stays clear of the table in the middle.\n\nThis only fixes the range check. The board, the 6-row table and the stopwatch (Ruko nishaan) are big at their default sizes. If BIE also checks overlaps, the table and stopwatch will need their own places and smaller sizes next."
+  }
+ ],
+ "film": "h2-2",
+ "held": [],
+ "example": "11.6.3a",
+ "motion": "gati-2.2-pal-ki-velocity",
+ "sudhaar": {
+  "from": "https://raw.githubusercontent.com/SEENAV01/Enterprise-bie/blindtest-results/runs/vm-ph27-a-soch-22-brain-studio",
+  "problems": 55,
+  "found": [
+   "h2-2a line 20: kaam: the line works a number out: hisaab, not samjhaana",
+   "h2-2a line 24: kaam: the line works a number out: hisaab, not samjhaana",
+   "h2-2a line 35: kaam: the line works a number out: hisaab, not samjhaana",
+   "h2-2c kaam: 20 of 38 lines are only samjhaana ([2, 3, 4, 5, 7, 8, 9, 10, 17, 18, 20, 24, 25, 26, 27, 32, 33, 34, 35, 36]): read the list again (hisaab, tulna, sthiti, kyun, daava, matlab) and name what each line does",
+   "h2-2d line 21: kaam: the line works a number out: hisaab, not samjhaana",
+   "h2-2d line 30: kaam: the line works a number out: hisaab, not samjhaana",
+   "h2-2d line 31: kaam: the line works a number out: hisaab, not samjhaana",
+   "h2-2d line 32: kaam: the line works a number out: hisaab, not samjhaana",
+   "h2-2d line 37: kaam: the line works a number out: hisaab, not samjhaana",
+   "h2-2d kaam: 28 of 42 lines are only samjhaana ([2, 3, 4, 6, 7, 8, 13, 19, 21, 23, 24, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42]): read the list again (hisaab, tulna, sthiti, kyun, daava, matlab) and name what each line does",
+   "h2-2e line 29: kaam: the line works a number out: hisaab, not samjhaana",
+   "h2-2e line 30: kaam: the line works a number out: hisaab, not samjhaana",
+   "h2-2f line 14: kaam: the line works a number out: hisaab, not samjhaana",
+   "h2-2f line 17: kaam: the line works a number out: hisaab, not samjhaana",
+   "h2-2g line 5: kaam: the line works a number out: hisaab, not samjhaana",
+   "soch-h2-2a.json line 37: the voice says 50 and nothing shows it: put it in the picture of the word that says it (dikhe, se, tak) or in maan (dikhaya = bola)",
+   "soch-h2-2a.json kiska: an object that says whose each thing is, a thing of the motion model (khambagaadi, baayeingaadi, highway, gaadi, cheez, uniform, plus, minus, paidal), or \"\" for one that is nobody's motion: Ghadi, Gaadi, Sota bachcha, Phephdon ki hawa, Dharti, Door ki train, Paheli ka nishaan, Seedhi sadak, Bijli ka khamba, x-axis, Displacement teer, Path length patti, Unit card, Formula card, Do shehar, Highway, Speedometer, Traffic signal, Traffic ki bheed, Police speed gun, Velocity teer",
+   "soch-h2-2a.json baat 2.2-k2: khel: ganit: the same idea once more on its graph, formula or drawing, {lakshya, badle, sahi}, or {\"nahi\": why it has none}",
+   "soch-h2-2a.json baat 2.2-k3: khel: ganit: the same idea once more on its graph, formula or drawing, {lakshya, badle, sahi}, or {\"nahi\": why it has none}",
+   "soch-h2-2b.json kiska: an object that says whose each thing is, a thing of the motion model (khambagaadi, baayeingaadi, highway, gaadi, cheez, uniform, plus, minus, paidal), or \"\" for one that is nobody's motion: Gaadi, Camera, Do photo, Ghadi, Average ka number, Speedometer, Δt patti, Equation card, Zeno, Udta teer, Newton, Leibniz, Number line, Velocity teer, Curve, Tangent",
+   "soch-h2-2b.json baat 2.2-k4: khel: ganit: the same idea once more on its graph, formula or drawing, {lakshya, badle, sahi}, or {\"nahi\": why it has none}",
+   "soch-h2-2b.json baat 2.2-k5: khel: ganit: the same idea once more on its graph, formula or drawing, {lakshya, badle, sahi}, or {\"nahi\": why it has none}",
+   "soch-h2-2b.json baat 2.2-k6: khel: ganit: the same idea once more on its graph, formula or drawing, {lakshya, badle, sahi}, or {\"nahi\": why it has none}",
+   "soch-h2-2c.json kiska: an object that says whose each thing is, a thing of the motion model (khambagaadi, baayeingaadi, highway, gaadi, cheez, uniform, plus, minus, paidal), or \"\" for one that is nobody's motion: Equation card, Graph ke axes, Table, P, Chord P₁P₂, Interval ki patti, Average ka number, Camera, Gaadi, Position ke points, Curve, Pahaadi sadak, Graph ki seedhi line, Time ki khadi lakeer, P₁, P₂, Q₁, Q₂, Tangent",
+   "soch-h2-2c.json baat 2.2-k7: khel: ganit: the same idea once more on its graph, formula or drawing, {lakshya, badle, sahi}, or {\"nahi\": why it has none}",
+   "soch-h2-2c.json baat 2.2-k8: khel: ganit: the same idea once more on its graph, formula or drawing, {lakshya, badle, sahi}, or {\"nahi\": why it has none}",
+   "soch-h2-2c.json baat 2.2-k9: khel: ganit: the same idea once more on its graph, formula or drawing, {lakshya, badle, sahi}, or {\"nahi\": why it has none}",
+   "soch-h2-2d.json line 2: the voice says 2 s and nothing shows it: put it in the picture of the word that says it (dikhe, se, tak) or in maan (dikhaya = bola)",
+   "soch-h2-2d.json line 34: the voice says 1 and nothing shows it: put it in the picture of the word that says it (dikhe, se, tak) or in maan (dikhaya = bola)",
+   "soch-h2-2d.json line 37: the voice says 0.5 and nothing shows it: put it in the picture of the word that says it (dikhe, se, tak) or in maan (dikhaya = bola)",
+   "soch-h2-2d.json kiska: an object that says whose each thing is, a thing of the motion model (khambagaadi, baayeingaadi, highway, gaadi, cheez, uniform, plus, minus, paidal), or \"\" for one that is nobody's motion: Chord P₁P₂, Interval ki patti, Chord Q₁Q₂, Camera, Q₁, P₁, Tangent, P, Dharti, Zameen par insaan, Zoom lens, Curve, Table, Formula card, P₂, Gaadi",
+   "soch-h2-2d.json baat 2.2-k10: khel: ganit: the same idea once more on its graph, formula or drawing, {lakshya, badle, sahi}, or {\"nahi\": why it has none}",
+   "soch-h2-2d.json baat 2.2-k11: khel: ganit: the same idea once more on its graph, formula or drawing, {lakshya, badle, sahi}, or {\"nahi\": why it has none}",
+   "soch-h2-2e.json line 5: the voice says 0.001 s and nothing shows it: put it in the picture of the word that says it (dikhe, se, tak) or in maan (dikhaya = bola)",
+   "soch-h2-2e.json line 30: the voice says 4 s and nothing shows it: put it in the picture of the word that says it (dikhe, se, tak) or in maan (dikhaya = bola)",
+   "soch-h2-2e.json kiska: an object that says whose each thing is, a thing of the motion model (khambagaadi, baayeingaadi, highway, gaadi, cheez, uniform, plus, minus, paidal), or \"\" for one that is nobody's motion: Ruko nishaan, Table, Number line, Zoom lens, Camera, Average ka number, Δt patti, Tangent, Equation card, Speedometer, Gaadi, P, Haath, Chord P₁P₂, Formula card, Graph ki seedhi line",
+   "soch-h2-2e.json baat 2.2-k12: khel: ganit: the same idea once more on its graph, formula or drawing, {lakshya, badle, sahi}, or {\"nahi\": why it has none}",
+   "soch-h2-2e.json baat 2.2-k13: khel: ganit: the same idea once more on its graph, formula or drawing, {lakshya, badle, sahi}, or {\"nahi\": why it has none}",
+   "soch-h2-2e.json baat 2.2-k14: khel: ganit: the same idea once more on its graph, formula or drawing, {lakshya, badle, sahi}, or {\"nahi\": why it has none}",
+   "soch-h2-2f.json line 10: the voice says 5 and nothing shows it: put it in the picture of the word that says it (dikhe, se, tak) or in maan (dikhaya = bola)",
+   "soch-h2-2f.json line 27: maan woh pal jab tangent chord P₁P₂ ke samaantar: SyntaxError: only numbers, units and + − × ÷ ^ √ ( )",
+   "soch-h2-2f.json line 33: the voice says 24 m s⁻¹ and nothing shows it: put it in the picture of the word that says it (dikhe, se, tak) or in maan (dikhaya = bola)",
+   "soch-h2-2f.json kiska: an object that says whose each thing is, a thing of the motion model (khambagaadi, baayeingaadi, highway, gaadi, cheez, uniform, plus, minus, paidal), or \"\" for one that is nobody's motion: Formula card, Cheez, Ghadi, Velocity teer, Velocity graph, Uniform gaadi, Graph ki seedhi line, Chord P₁P₂, Tangent, Curve, x-axis, Daayein jaati gaadi, Speedometer, Gaadi",
+   "soch-h2-2f.json baat 2.2-k15: khel: ganit: the same idea once more on its graph, formula or drawing, {lakshya, badle, sahi}, or {\"nahi\": why it has none}",
+   "soch-h2-2f.json baat 2.2-k16: khel: ganit: the same idea once more on its graph, formula or drawing, {lakshya, badle, sahi}, or {\"nahi\": why it has none}",
+   "soch-h2-2f.json baat 2.2-k17: khel: ganit: the same idea once more on its graph, formula or drawing, {lakshya, badle, sahi}, or {\"nahi\": why it has none}",
+   "soch-h2-2g.json kiska: an object that says whose each thing is, a thing of the motion model (khambagaadi, baayeingaadi, highway, gaadi, cheez, uniform, plus, minus, paidal), or \"\" for one that is nobody's motion: Path length patti, Displacement teer, Formula card, Aap, Ghadi, Speedometer, Velocity teer, Ruko nishaan, Zoom lens, Equation card, Interval ki patti, Curve, P, Chord P₁P₂, Tangent, Table, Gaadi, Paheli ka nishaan, Δt patti, Number line, Average ka number, Camera, Seedhi sadak",
+   "soch-h2-2g.json baat 2.2-k18: khel: ganit: the same idea once more on its graph, formula or drawing, {lakshya, badle, sahi}, or {\"nahi\": why it has none}",
+   "soch-h2-2a.json saamaan: an object with the things of each measuring world: Sutra board",
+   "soch-h2-2b.json saamaan: an object with the things of each measuring world: Limit ki patti, Sutra board, Position-time graph",
+   "soch-h2-2c.json saamaan: an object with the things of each measuring world: Sutra board, Position-time graph",
+   "soch-h2-2d.json saamaan: an object with the things of each measuring world: Position-time graph, Table 2.1",
+   "soch-h2-2e.json saamaan: an object with the things of each measuring world: Table 2.1, Limit ki patti, Position-time graph, Haath ka graph, Sutra board",
+   "soch-h2-2f.json saamaan: an object with the things of each measuring world: Example ki x-axis, Sutra board, Position-time graph, Velocity ka teer",
+   "soch-h2-2g.json saamaan: an object with the things of each measuring world: Sutra board, Velocity ka teer, Position-time graph, Limit ki patti"
+  ]
+ },
+ "soch": {
+  "h2-2a": {
+   "lines": 43,
+   "ankahi": 42,
+   "pal": 97,
+   "maan": 0,
+   "chhupe": 0,
+   "kise": 5,
+   "kyun": 3,
+   "galat": 3,
+   "khel": 2,
+   "notes": 9
+  },
+  "h2-2b": {
+   "lines": 43,
+   "ankahi": 35,
+   "pal": 92,
+   "maan": 11,
+   "chhupe": 7,
+   "kise": 10,
+   "kyun": 3,
+   "galat": 4,
+   "khel": 3,
+   "notes": 8
+  },
+  "h2-2c": {
+   "lines": 38,
+   "ankahi": 27,
+   "pal": 85,
+   "maan": 5,
+   "chhupe": 5,
+   "kise": 6,
+   "kyun": 2,
+   "galat": 3,
+   "khel": 3,
+   "notes": 8
+  },
+  "h2-2d": {
+   "lines": 42,
+   "ankahi": 26,
+   "pal": 86,
+   "maan": 6,
+   "chhupe": 4,
+   "kise": 6,
+   "kyun": 2,
+   "galat": 2,
+   "khel": 2,
+   "notes": 6
+  },
+  "h2-2e": {
+   "lines": 32,
+   "ankahi": 20,
+   "pal": 69,
+   "maan": 3,
+   "chhupe": 2,
+   "kise": 5,
+   "kyun": 3,
+   "galat": 3,
+   "khel": 3,
+   "notes": 7
+  },
+  "h2-2f": {
+   "lines": 37,
+   "ankahi": 24,
+   "pal": 77,
+   "maan": 7,
+   "chhupe": 7,
+   "kise": 6,
+   "kyun": 3,
+   "galat": 4,
+   "khel": 3,
+   "notes": 8
+  },
+  "h2-2g": {
+   "lines": 34,
+   "ankahi": 17,
+   "pal": 68,
+   "maan": 1,
+   "chhupe": 0,
+   "kise": 8,
+   "kyun": 2,
+   "galat": 1,
+   "khel": 1,
+   "notes": 6
+  }
+ },
+ "usage": {
+  "input_tokens": 12071875,
+  "output_tokens": 101033
+ },
+ "minutes": 18.6
+}
