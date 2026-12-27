@@ -1,0 +1,1305 @@
+{
+ "schema": "bie.soch-heading/1",
+ "heading": "2.2",
+ "motion": "gati-2.2-pal-ki-velocity",
+ "films": {
+  "h2-2d": {
+   "schema": "bie.chhaya-soch/1",
+   "film": "h2-2d",
+   "lines": [
+    {
+     "n": 1,
+     "ankahi": [
+      "P₁ t = 3 s par aur P₂ t = 5 s par, dono curve par; P (t = 4 s) theek beech mein.",
+      "Slope = Δx/Δt, chord ke neeche ke tikone se; is line par koi number na likho."
+     ],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "P₁P₂",
+       "cheez": "Chord P₁P₂",
+       "kriya": "dikhna",
+       "dikhe": "curve par P₁ aur P₂ ko jodti narangi chord"
+      },
+      {
+       "shabd": "slope",
+       "cheez": "Slope ka tikona",
+       "kriya": "naapna",
+       "dikhe": "chord ke neeche Δt aur Δx ka tikona bane"
+      },
+      {
+       "shabd": "3 s se 5 s",
+       "cheez": "Camera ke click",
+       "kriya": "chamakna",
+       "dikhe": "t-axis par 3 s aur 5 s ke nishaan chamkein"
+      }
+     ],
+     "maan": [
+      {
+       "kya": "P₁P₂ ka slope (chord ki jhukaav ke liye)",
+       "puch": {
+        "secant": "gaadi",
+        "t": 4,
+        "dt": 2
+       },
+       "likho": "3.92 m s⁻¹",
+       "screen": false
+      },
+      {
+       "kya": "P₁ par x",
+       "puch": {
+        "x": "gaadi",
+        "t": 3
+       },
+       "likho": "2.16 m",
+       "screen": false
+      },
+      {
+       "kya": "P₂ par x",
+       "puch": {
+        "x": "gaadi",
+        "t": 5
+       },
+       "likho": "10.0 m",
+       "screen": false
+      }
+     ]
+    },
+    {
+     "n": 2,
+     "ankahi": [
+      "Interval ka beech t = 4 s par hi tikta hai; dono sire aadha-aadha andar aate hain.",
+      "Curve wahi rehta hai; sirf t-axis par interval chhota hota hai."
+     ],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "ghataakar",
+       "cheez": "Camera ke click",
+       "kriya": "aana-jaana",
+       "dikhe": "dono click-nishaan 4 s ki taraf barabar khisakein"
+      },
+      {
+       "shabd": "3.5 s se 4.5 s",
+       "cheez": "Camera ke click",
+       "kriya": "dikhna",
+       "dikhe": "nishaan 3.5 s aur 4.5 s par rukein, beech patti par Δt = 1 s"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 3,
+     "ankahi": [
+      "Q₁ aur Q₂ bhi curve par hi hain, 3.5 s aur 4.5 s ke theek upar.",
+      "P₁P₂ poori gayab nahi: halki parchhaai rahe, taaki agli line tulna kar sake."
+     ],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "P₁P₂ ki jagah",
+       "cheez": "Chord P₁P₂",
+       "kriya": "mitna",
+       "dikhe": "narangi chord halki parchhaai ban jaaye"
+      },
+      {
+       "shabd": "Q₁Q₂",
+       "cheez": "Chord Q₁Q₂",
+       "kriya": "dikhna",
+       "dikhe": "Q₁ aur Q₂ ko jodti peeli chord ban jaaye"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 4,
+     "ankahi": [
+      "Kam jhuki kyunki curve upar mudta hai: chhota interval chord ko 5 s ke tez hisse se door rakhta hai.",
+      "Dono slope ke number abhi chhupe; table unhe baad mein kholegi."
+     ],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "slope",
+       "cheez": "Slope ka tikona",
+       "kriya": "naapna",
+       "dikhe": "Q₁Q₂ ke neeche apna chhota Δx/Δt tikona"
+      },
+      {
+       "shabd": "thodi kam jhuki",
+       "cheez": "Chord Q₁Q₂",
+       "kriya": "chamakna",
+       "dikhe": "dono chords saath; peeli wali thodi kam jhuki chamke"
+      }
+     ],
+     "maan": [
+      {
+       "kya": "Q₁Q₂ ka slope",
+       "puch": {
+        "secant": "gaadi",
+        "t": 4,
+        "dt": 1
+       },
+       "likho": "3.86 m s⁻¹",
+       "screen": false
+      },
+      {
+       "kya": "P₁P₂ ka slope",
+       "puch": {
+        "secant": "gaadi",
+        "t": 4,
+        "dt": 2
+       },
+       "likho": "3.92 m s⁻¹",
+       "screen": false
+      }
+     ]
+    },
+    {
+     "n": 5,
+     "ankahi": [
+      "Ek click = ek pal par gaadi ki jagah ka photo; do click ke beech ka samay Δt hai.",
+      "Sire curve par hi chalte hain, curve se hat kar nahi."
+     ],
+     "kise": {
+      "dono": "chord ke dono sire (Q₁ aur Q₂)"
+     },
+     "pal": [
+      {
+       "shabd": "camera ke click",
+       "cheez": "Camera ke click",
+       "kriya": "dikhna",
+       "dikhe": "t-axis par do shutter-nishaan, har ek se curve tak dotted lakeer"
+      },
+      {
+       "shabd": "click paas aaye",
+       "cheez": "Camera ke click",
+       "kriya": "aana-jaana",
+       "dikhe": "dono shutter-nishaan 4 s ki taraf khisakein"
+      },
+      {
+       "shabd": "khisak aaye",
+       "cheez": "Chord Q₁Q₂",
+       "kriya": "aana-jaana",
+       "dikhe": "chord ke dono sire curve par chal kar P ke paas aayein"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 6,
+     "ankahi": [
+      "Har baar dono click barabar andar aayein; P beech mein hi rahe.",
+      "Purani chords halki parchhaai bani rahein, taaki ghatna dikhe."
+     ],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "Δt",
+       "cheez": "Camera ke click",
+       "kriya": "chamakna",
+       "dikhe": "dono click ke beech ki narangi Δt patti chamke"
+      },
+      {
+       "shabd": "aur chhota",
+       "cheez": "Chhoti chord",
+       "kriya": "aana-jaana",
+       "dikhe": "click aur paas; har baar nayi chhoti chord, pichhli halki"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 7,
+     "ankahi": [
+      "Sire P par pahunchte nahi, bas paas se paas aate hain.",
+      "Lakeer ka jhukaav har kadam par kam badalta hai aur ek jhukaav par tikne lagta hai."
+     ],
+     "kise": {
+      "dono": "chord ke dono sire (pehle P₁ aur P₂)"
+     },
+     "pal": [
+      {
+       "shabd": "chipakte",
+       "cheez": "Chhoti chord",
+       "kriya": "aana-jaana",
+       "dikhe": "dono sire P ke bilkul paas sat jaayein"
+      },
+      {
+       "shabd": "bas chhoone",
+       "cheez": "Point P",
+       "kriya": "chamakna",
+       "dikhe": "lakeer curve ko sirf P par chhooye, P chamke"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 8,
+     "ankahi": [
+      "Δt → 0 ka matlab zero ke paas jaana, zero ho jaana nahi; Δt zero ho to chord hi nahi bachti.",
+      "Tangent curve ko P par kaat'ti nahi, sirf chhooti hai."
+     ],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "Δt → 0",
+       "cheez": "Camera ke click",
+       "kriya": "dikhna",
+       "dikhe": "likha aaye Δt → 0; dono click lagbhag ek jagah"
+      },
+      {
+       "shabd": "tangent ban jaati",
+       "cheez": "Tangent T₁T₂",
+       "kriya": "roop badalna",
+       "dikhe": "chord hari tangent T₁T₂ ban jaaye, P par curve ko chhooti"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 9,
+     "ankahi": [
+      "Yeh ek pal ki velocity hai, kisi interval ki nahi.",
+      "Number abhi na likho; aage table use dhoondhegi."
+     ],
+     "kise": {
+      "usi": "P par bana tangent T₁T₂"
+     },
+     "pal": [
+      {
+       "shabd": "t = 4 s",
+       "cheez": "Point P",
+       "kriya": "chamakna",
+       "dikhe": "P aur t-axis par 4 s ka nishaan chamke"
+      },
+      {
+       "shabd": "slope",
+       "cheez": "Slope ka tikona",
+       "kriya": "naapna",
+       "dikhe": "tangent ke neeche tikona; label: v = tangent ka slope"
+      }
+     ],
+     "maan": [
+      {
+       "kya": "t = 4 s par gaadi ki velocity",
+       "puch": {
+        "v": "gaadi",
+        "t": 4
+       },
+       "likho": "3.84 m s⁻¹",
+       "screen": false
+      }
+     ]
+    },
+    {
+     "n": 10,
+     "ankahi": [
+      "Dharti sach mein gol hai: poora gola saaf gol dikhe.",
+      "Insaan Dharti ke saamne bahut chhota; zameen ka tukda insaan ke paimane par."
+     ],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "Dharti gol hai",
+       "cheez": "Dharti",
+       "kriya": "dikhna",
+       "dikhe": "antariksh se poori gol Dharti"
+      },
+      {
+       "shabd": "khade hokar",
+       "cheez": "Insaan",
+       "kriya": "dikhna",
+       "dikhe": "camera neeche aaye: Dharti par khada chhota insaan"
+      },
+      {
+       "shabd": "seedhi lagti",
+       "cheez": "Zameen ka tukda",
+       "kriya": "chamakna",
+       "dikhe": "pairon ke neeche ki zameen bilkul sapaat dikhe"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 11,
+     "ankahi": [
+      "Golai gayab nahi hoti; dekha gaya hissa itna chhota hai ki uska mod aankh nahi pakadti."
+     ],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "bahut chhota hissa",
+       "cheez": "Zameen ka tukda",
+       "kriya": "chamakna",
+       "dikhe": "gole par insaan ke aas-paas ka chhota tukda chamke"
+      },
+      {
+       "shabd": "dekhte",
+       "cheez": "Insaan",
+       "kriya": "dikhna",
+       "dikhe": "teer: chhota hissa → seedha lage"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 12,
+     "ankahi": [
+      "Zoom sirf P par, curve ke kisi aur bindu par nahi.",
+      "Har zoom ke saath axes ka paimana bhi bada ho, warna curve bas mota lagega."
+     ],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "curve",
+       "cheez": "x-t graph",
+       "kriya": "dikhna",
+       "dikhe": "wapas x-t graph, P chamakta hua"
+      },
+      {
+       "shabd": "zoom karte jao",
+       "cheez": "Magnifier",
+       "kriya": "dhoondhna",
+       "dikhe": "zoom khidki P par aaye, andar curve ka tukda baar-baar bada ho"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 13,
+     "ankahi": [
+      "Seedha lagna zoom ka asar hai; curve khud nahi badalta.",
+      "Tangent P par pehle se hari ho; zoom mein curve usi se mil jaaye."
+     ],
+     "kise": {
+      "wahi": "zoom mein dikhi seedhi line"
+     },
+     "pal": [
+      {
+       "shabd": "seedhi line jaisa",
+       "cheez": "x-t graph",
+       "kriya": "roop badalna",
+       "dikhe": "zoom khidki mein mudi curve seedhi lakeer jaisi ho jaaye"
+      },
+      {
+       "shabd": "tangent",
+       "cheez": "Tangent T₁T₂",
+       "kriya": "chamakna",
+       "dikhe": "hari tangent us seedhi lakeer par baith jaaye, dono ek"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 14,
+     "ankahi": [
+      "Chord ke liye do bindu chahiye; ek bindu par chord banti hi nahi."
+     ],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "tangent ka slope",
+       "cheez": "Tangent T₁T₂",
+       "kriya": "chamakna",
+       "dikhe": "hari tangent par ✓"
+      },
+      {
+       "shabd": "chord ka nahi",
+       "cheez": "Chord P₁P₂",
+       "kriya": "mitna",
+       "dikhe": "narangi chord par ✕, phir halki pad jaaye"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 15,
+     "ankahi": [
+      "Ausat P₁ se P₂ tak poore samay ka hai; beech mein gaadi tez-dheemi hui, chord yeh nahi batati."
+     ],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "do points",
+       "cheez": "Chord P₁P₂",
+       "kriya": "chamakna",
+       "dikhe": "P₁ aur P₂ dono sire chamkein"
+      },
+      {
+       "shabd": "average",
+       "cheez": "Slope ka tikona",
+       "kriya": "naapna",
+       "dikhe": "chord ke neeche tikona, label: average"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 16,
+     "ankahi": [
+      "Mushkil idea mein nahi, tasveer mein hai: chords ek doosre ke upar chadh jaati hain."
+     ],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "limit ka yeh process",
+       "cheez": "Chhoti chord",
+       "kriya": "dikhna",
+       "dikhe": "chords ek ke baad ek tezi se P par simatein"
+      },
+      {
+       "shabd": "ghataate jaana",
+       "cheez": "Camera ke click",
+       "kriya": "aana-jaana",
+       "dikhe": "click baar-baar aur paas aayein"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 17,
+     "ankahi": [
+      "Farq hai, par aankh aur screen ke pixel se chhota; isliye numbers chahiye."
+     ],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "itni paas",
+       "cheez": "Chhoti chord",
+       "kriya": "dikhna",
+       "dikhe": "aakhri chords aur tangent ek hi moti lakeer lagein"
+      },
+      {
+       "shabd": "farq nahi pakad",
+       "cheez": "Magnifier",
+       "kriya": "dhoondhna",
+       "dikhe": "magnifier lakeeron par ghoome, phir bhi alag na dikhein"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 18,
+     "ankahi": [
+      "Raasta badla, sawaal wahi: t = 4 s par velocity kitni."
+     ],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "doosra raasta",
+       "cheez": "x-t graph",
+       "kriya": "aana-jaana",
+       "dikhe": "graph chhota hokar daayein kone mein sarke"
+      },
+      {
+       "shabd": "numbers wala",
+       "cheez": "Hisaab ki table",
+       "kriya": "dikhna",
+       "dikhe": "beech mein khaali table aaye"
+      },
+      {
+       "shabd": "saaf dikhta",
+       "cheez": "Hisaab ki table",
+       "kriya": "chamakna",
+       "dikhe": "khaali aakhri column halka chamke"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 19,
+     "ankahi": [
+      "Yeh wahi graph wali gaadi hai, jo x = 0 se abhi-abhi chali.",
+      "x khambe O se naapa, aage ki taraf plus."
+     ],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "Is gaadi",
+       "cheez": "Gaadi",
+       "kriya": "aana-jaana",
+       "dikhe": "gaadi O se seedhi sadak par badhti raftaar se chale"
+      },
+      {
+       "shabd": "x = 0.08 t³",
+       "cheez": "Position ka formula",
+       "kriya": "dikhna",
+       "dikhe": "upar formula likha aaye"
+      },
+      {
+       "shabd": "metre",
+       "cheez": "Position ka formula",
+       "kriya": "chamakna",
+       "dikhe": "x ke neeche m aur t ke neeche s chamke"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 20,
+     "ankahi": [
+      "Cube sirf t ka hai; 0.08 baad mein guna hota hai, uska cube nahi."
+     ],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "t³",
+       "cheez": "Position ka formula",
+       "kriya": "chamakna",
+       "dikhe": "formula mein t³ chamke"
+      },
+      {
+       "shabd": "t × t × t",
+       "cheez": "Position ka formula",
+       "kriya": "roop badalna",
+       "dikhe": "t³ khul kar t × t × t ban jaaye"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 21,
+     "ankahi": [
+      "Pehle t ka cube (2 × 2 × 2 = 8), phir 0.08 se guna.",
+      "0.64 m khambe O se aage ki doori hai."
+     ],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "t = 2 s",
+       "cheez": "Gaadi",
+       "kriya": "aana-jaana",
+       "dikhe": "gaadi chale, ghadi 2 s par pahunche"
+      },
+      {
+       "shabd": "0.08 × 8",
+       "cheez": "Position ka formula",
+       "kriya": "dikhna",
+       "dikhe": "patti par 2 × 2 × 2 = 8, phir 0.08 × 8"
+      },
+      {
+       "shabd": "0.64 m",
+       "cheez": "Sadak",
+       "kriya": "naapna",
+       "dikhe": "O se gaadi tak naap ki lakeer: 0.64 m"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 22,
+     "ankahi": [
+      "Koi naya formula nahi; wahi limit, graph ki jagah sankhyaon se."
+     ],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "chhote interval",
+       "cheez": "Hisaab ki table",
+       "kriya": "dikhna",
+       "dikhe": "table ki rows ke saath upar se neeche ghatta Δt teer"
+      },
+      {
+       "shabd": "numerical method",
+       "cheez": "Hisaab ki table",
+       "kriya": "dikhna",
+       "dikhe": "bade shabd NUMERICAL METHOD; NUMERICAL ud kar table ke khaanon par"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 23,
+     "ankahi": [
+      "Har interval ka beech 4.0 s par; sabse bada pehle, sabse chhota aakhir mein.",
+      "0.01 s ki patti axis par dikhegi nahi; use zoom ghere mein dikhao."
+     ],
+     "kise": {
+      "dono": "t = 4.0 s se pehle aur baad"
+     },
+     "pal": [
+      {
+       "shabd": "t = 4.0 s",
+       "cheez": "Point P",
+       "kriya": "chamakna",
+       "dikhe": "t-axis par 4.0 s chamke"
+      },
+      {
+       "shabd": "barabar interval",
+       "cheez": "Camera ke click",
+       "kriya": "naapna",
+       "dikhe": "4.0 s ke dono taraf barabar lambi patti"
+      },
+      {
+       "shabd": "2.0 s, 1.0 s, 0.5 s, 0.1 s",
+       "cheez": "Camera ke click",
+       "kriya": "dikhna",
+       "dikhe": "ek ke andar ek chaar pattiyan, har ek apne number par"
+      },
+      {
+       "shabd": "0.01 s",
+       "cheez": "Camera ke click",
+       "kriya": "dikhna",
+       "dikhe": "sabse chhoti patti zoom ghere mein"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 24,
+     "ankahi": [
+      "Aadha Δt baayein, aadha daayein; poora Δt ek taraf nahi."
+     ],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "t₁ = t − Δt/2",
+       "cheez": "Camera ke click",
+       "kriya": "naapna",
+       "dikhe": "4.0 s se baayein aadhe Δt ki naap, wahan label t₁"
+      },
+      {
+       "shabd": "t₂ = t + Δt/2",
+       "cheez": "Camera ke click",
+       "kriya": "naapna",
+       "dikhe": "4.0 s se daayein aadhe Δt ki naap, wahan label t₂"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 25,
+     "ankahi": [
+      "Table pehle poori khaali; koi number pehle se na dikhe."
+     ],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "is table",
+       "cheez": "Hisaab ki table",
+       "kriya": "dikhna",
+       "dikhe": "beech mein khaali table"
+      },
+      {
+       "shabd": "column-dar-column",
+       "cheez": "Hisaab ki table",
+       "kriya": "chamakna",
+       "dikhe": "column baayein se daayein ek-ek kar chamkein"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 26,
+     "ankahi": [
+      "(s) unit hai, koi number nahi.",
+      "Sirf sir likhe jaayein; rows abhi khaali."
+     ],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "Δt (s)",
+       "cheez": "Hisaab ki table",
+       "kriya": "dikhna",
+       "dikhe": "pehle column ke sir par Δt (s)"
+      },
+      {
+       "shabd": "t₁ aur t₂",
+       "cheez": "Hisaab ki table",
+       "kriya": "dikhna",
+       "dikhe": "doosre aur teesre sir par t₁ (s), t₂ (s)"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 27,
+     "ankahi": [
+      "Ye positions metre mein, khambe O se."
+     ],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "x(t₁) = 0.08 t₁³",
+       "cheez": "Hisaab ki table",
+       "kriya": "dikhna",
+       "dikhe": "chauthe sir par x(t₁) (m), neeche uska formula"
+      },
+      {
+       "shabd": "x(t₂) = 0.08 t₂³",
+       "cheez": "Position ka formula",
+       "kriya": "dikhna",
+       "dikhe": "paanchve sir par x(t₂) (m), neeche uska formula"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 28,
+     "ankahi": [
+      "Δx = baad ki position minus pehle ki; ulta ghataane se minus aata.",
+      "Yahi aakhri column kone ke graph par chord ka slope hai."
+     ],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "Δx = x(t₂) − x(t₁)",
+       "cheez": "Hisaab ki table",
+       "kriya": "dikhna",
+       "dikhe": "chhathe sir par Δx (m)"
+      },
+      {
+       "shabd": "Δx/Δt",
+       "cheez": "Hisaab ki table",
+       "kriya": "dikhna",
+       "dikhe": "saatve sir par Δx/Δt (m s⁻¹), hara"
+      },
+      {
+       "shabd": "average velocity",
+       "cheez": "Chord P₁P₂",
+       "kriya": "chamakna",
+       "dikhe": "kone ke graph par chord chamke"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 29,
+     "ankahi": [
+      "Yahi row graph ki P₁P₂ hai."
+     ],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "Δt = 2.0 s",
+       "cheez": "Hisaab ki table",
+       "kriya": "dikhna",
+       "dikhe": "pehli row ke pehle khaane mein 2.0"
+      },
+      {
+       "shabd": "t₁ = 3.0 s aur t₂ = 5.0 s",
+       "cheez": "Chord P₁P₂",
+       "kriya": "dikhna",
+       "dikhe": "khaane 3.0 aur 5.0 bharein; kone ke graph par P₁P₂"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 30,
+     "ankahi": [
+      "27 yaani t₁ ka cube: 3 × 3 × 3."
+     ],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "x(t₁)",
+       "cheez": "Hisaab ki table",
+       "kriya": "chamakna",
+       "dikhe": "pehli row ka chautha khaana chamke"
+      },
+      {
+       "shabd": "0.08 × 27",
+       "cheez": "Position ka formula",
+       "kriya": "dikhna",
+       "dikhe": "patti par 3 × 3 × 3 = 27, phir 0.08 × 27"
+      },
+      {
+       "shabd": "2.16 m",
+       "cheez": "Hisaab ki table",
+       "kriya": "dikhna",
+       "dikhe": "khaane mein 2.16 likha jaaye"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 31,
+     "ankahi": [
+      "125 yaani t₂ ka cube: 5 × 5 × 5."
+     ],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "x(t₂)",
+       "cheez": "Hisaab ki table",
+       "kriya": "chamakna",
+       "dikhe": "pehli row ka paanchva khaana chamke"
+      },
+      {
+       "shabd": "0.08 × 125",
+       "cheez": "Position ka formula",
+       "kriya": "dikhna",
+       "dikhe": "patti par 5 × 5 × 5 = 125, phir 0.08 × 125"
+      },
+      {
+       "shabd": "10.0 m",
+       "cheez": "Hisaab ki table",
+       "kriya": "dikhna",
+       "dikhe": "khaane mein 10.0 likha jaaye"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 32,
+     "ankahi": [
+      "Yahi 3.92 graph par P₁P₂ ka slope hai, jo pehli line mein chhupa tha."
+     ],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "Δx = 10.0 − 2.16",
+       "cheez": "Hisaab ki table",
+       "kriya": "dikhna",
+       "dikhe": "patti par ghatana; chhathe khaane mein 7.84"
+      },
+      {
+       "shabd": "7.84 ÷ 2.0",
+       "cheez": "Hisaab ki table",
+       "kriya": "dikhna",
+       "dikhe": "patti par bhaag; saatve khaane mein 3.92"
+      },
+      {
+       "shabd": "3.92 m s⁻¹",
+       "cheez": "Chord P₁P₂",
+       "kriya": "chamakna",
+       "dikhe": "kone ke graph par P₁P₂ chamke, label 3.92"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 33,
+     "ankahi": [
+      "Yahi row graph ki Q₁Q₂ hai."
+     ],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "Δt = 1.0 s",
+       "cheez": "Hisaab ki table",
+       "kriya": "dikhna",
+       "dikhe": "doosri row ke pehle khaane mein 1.0"
+      },
+      {
+       "shabd": "t₁ = 3.5 s aur t₂ = 4.5 s",
+       "cheez": "Chord Q₁Q₂",
+       "kriya": "dikhna",
+       "dikhe": "khaane 3.5, 4.5 bharein; kone mein Q₁Q₂"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 34,
+     "ankahi": [
+      "1 s se bhaag dene par number wahi rehta hai, bas unit m se m s⁻¹ ho jaati hai.",
+      "3.86 pichhli row ke 3.92 se thoda kam: chord kam jhuki."
+     ],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "3.43 m aur 7.29 m",
+       "cheez": "Hisaab ki table",
+       "kriya": "dikhna",
+       "dikhe": "doosri row mein 3.43 aur 7.29 likhe jaayein"
+      },
+      {
+       "shabd": "Δx = 3.86 m",
+       "cheez": "Hisaab ki table",
+       "kriya": "dikhna",
+       "dikhe": "chhathe khaane mein 3.86"
+      },
+      {
+       "shabd": "3.86 m s⁻¹",
+       "cheez": "Chord Q₁Q₂",
+       "kriya": "dikhna",
+       "dikhe": "saatve khaane mein 3.86; kone mein Q₁Q₂ chamke"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 35,
+     "ankahi": [
+      "Is row ke t₁ aur t₂ line nahi bolti; woh 4.0 s se aadha Δt peeche aur aage hain."
+     ],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "teesri row",
+       "cheez": "Hisaab ki table",
+       "kriya": "chamakna",
+       "dikhe": "teesri row chamke"
+      },
+      {
+       "shabd": "Δt = 0.5 s",
+       "cheez": "Hisaab ki table",
+       "kriya": "dikhna",
+       "dikhe": "pehle khaane mein 0.5, phir t₁ 3.75 aur t₂ 4.25"
+      }
+     ],
+     "maan": [
+      {
+       "kya": "teesri row ka t₁",
+       "hisaab": "4.0 s - 0.5 s / 2",
+       "likho": "3.75 s",
+       "screen": true
+      },
+      {
+       "kya": "teesri row ka t₂",
+       "hisaab": "4.0 s + 0.5 s / 2",
+       "likho": "4.25 s",
+       "screen": true
+      }
+     ]
+    },
+    {
+     "n": 36,
+     "ankahi": [
+      "Positions ab zyada dashamlav tak, taaki chhota farq na chhoote; ise gol na karo."
+     ],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "4.21875 m",
+       "cheez": "Hisaab ki table",
+       "kriya": "dikhna",
+       "dikhe": "chauthe khaane mein 4.21875"
+      },
+      {
+       "shabd": "6.14125 m",
+       "cheez": "Hisaab ki table",
+       "kriya": "dikhna",
+       "dikhe": "paanchve khaane mein 6.14125"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 37,
+     "ankahi": [
+      "0.5 se bhaag = 2 se guna; isliye ratio Δx ka dugna."
+     ],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "Δx = 1.9225 m",
+       "cheez": "Hisaab ki table",
+       "kriya": "dikhna",
+       "dikhe": "patti par 6.14125 − 4.21875; chhathe khaane mein 1.9225"
+      },
+      {
+       "shabd": "3.845 m s⁻¹",
+       "cheez": "Chhoti chord",
+       "kriya": "dikhna",
+       "dikhe": "saatve khaane mein 3.845; kone ki chord aur kam jhuke"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 38,
+     "ankahi": [
+      "Is row ke t₁ aur t₂ line nahi bolti; aadha Δt dono taraf."
+     ],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "Chauthi row",
+       "cheez": "Hisaab ki table",
+       "kriya": "chamakna",
+       "dikhe": "chauthi row chamke"
+      },
+      {
+       "shabd": "Δt = 0.1 s",
+       "cheez": "Hisaab ki table",
+       "kriya": "dikhna",
+       "dikhe": "khaane 0.1, 3.95, 4.05 bharein; kone ki chord tangent ke paas"
+      }
+     ],
+     "maan": [
+      {
+       "kya": "chauthi row ka t₁",
+       "hisaab": "4.0 s - 0.1 s / 2",
+       "likho": "3.95 s",
+       "screen": true
+      },
+      {
+       "kya": "chauthi row ka t₂",
+       "hisaab": "4.0 s + 0.1 s / 2",
+       "likho": "4.05 s",
+       "screen": true
+      }
+     ]
+    },
+    {
+     "n": 39,
+     "ankahi": [
+      "3.8402 aur 3.845 ka farq ab bahut chhota; number tikne laga hai."
+     ],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "4.93039 m aur 5.31441 m",
+       "cheez": "Hisaab ki table",
+       "kriya": "dikhna",
+       "dikhe": "chauthi row mein 4.93039 aur 5.31441, lambe dashamlav ke saath"
+      },
+      {
+       "shabd": "farq 0.38402 m",
+       "cheez": "Hisaab ki table",
+       "kriya": "dikhna",
+       "dikhe": "chhathe khaane mein 0.38402"
+      },
+      {
+       "shabd": "3.8402 m s⁻¹",
+       "cheez": "Hisaab ki table",
+       "kriya": "dikhna",
+       "dikhe": "saatve khaane mein 3.8402"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 40,
+     "ankahi": [
+      "Itne chhote interval par graph mein chord aur tangent alag nahi dikhte; farq sirf numbers mein."
+     ],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "Aakhri row",
+       "cheez": "Hisaab ki table",
+       "kriya": "chamakna",
+       "dikhe": "aakhri row chamke"
+      },
+      {
+       "shabd": "0.01 s",
+       "cheez": "Hisaab ki table",
+       "kriya": "dikhna",
+       "dikhe": "pehle khaane mein 0.01"
+      },
+      {
+       "shabd": "3.995 s se 4.005 s",
+       "cheez": "Camera ke click",
+       "kriya": "dikhna",
+       "dikhe": "khaane 3.995 aur 4.005; zoom ghere mein dono click lagbhag ek"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 41,
+     "ankahi": [
+      "Line ka 0.0384 gol kiya hua hai; ratio 3.8400 pichhli row ke 3.8402 se bas zara kam.",
+      "Yahi tika hua number t = 4 s ki velocity ke sabse paas hai."
+     ],
+     "kise": {},
+     "pal": [
+      {
+       "shabd": "5.100824 m se 5.139224 m",
+       "cheez": "Hisaab ki table",
+       "kriya": "dikhna",
+       "dikhe": "aakhri row mein 5.100824 aur 5.139224; dono lagbhag barabar dikhein"
+      },
+      {
+       "shabd": "Δx = 0.0384 m",
+       "cheez": "Hisaab ki table",
+       "kriya": "dikhna",
+       "dikhe": "chhathe khaane mein 0.0384"
+      },
+      {
+       "shabd": "3.8400 m s⁻¹",
+       "cheez": "Tangent T₁T₂",
+       "kriya": "chamakna",
+       "dikhe": "saatve khaane mein 3.8400; aakhri column ke paanchon number ek saath chamkein"
+      }
+     ],
+     "maan": []
+    },
+    {
+     "n": 42,
+     "ankahi": [
+      "Line nahi kehti, par table dikhati hai: Δt ghatne par aakhri column ek number par tikta hai, wahi t = 4 s ki velocity.",
+      "Gaadi aur formula wahi; badla sirf Δt."
+     ],
+     "kise": {
+      "wahi": "subtraction se Δx aur Δt se division"
+     },
+     "pal": [
+      {
+       "shabd": "wahi do kaam",
+       "cheez": "Hisaab ki table",
+       "kriya": "chamakna",
+       "dikhe": "har row ke Δx aur Δx/Δt khaane ek saath halke chamkein"
+      },
+      {
+       "shabd": "subtraction se Δx",
+       "cheez": "Hisaab ki table",
+       "kriya": "chamakna",
+       "dikhe": "Δx column upar se neeche row-dar-row chamke"
+      },
+      {
+       "shabd": "Δt se division",
+       "cheez": "Hisaab ki table",
+       "kriya": "chamakna",
+       "dikhe": "Δx/Δt column upar se neeche row-dar-row chamke"
+      },
+      {
+       "shabd": "chhota hota gaya",
+       "cheez": "Chhoti chord",
+       "kriya": "aana-jaana",
+       "dikhe": "Δt column par ghatta teer; kone ki chord tangent par simte"
+      }
+     ],
+     "maan": []
+    }
+   ],
+   "baatein": [
+    {
+     "point": "2.2-k10",
+     "shart": "Tab sach jab x-t curve P ke aas-paas chikna ho (koi kona ya jhatka nahi); x khambe O se, aage ki taraf plus, isliye upar chadhti tangent = plus velocity.",
+     "kyun": [
+      {
+       "n": 4,
+       "baat": "Curve upar mudta hai; chhota interval 5 s ke paas wale tez chadhte hisse ko chhod deta hai, isliye chord kam jhukti hai."
+      },
+      {
+       "n": 9,
+       "baat": "Velocity ek pal ki baat hai; Δt jitna chhota, ausat utna us pal ke paas, aur limit mein chord tangent ban jaati hai."
+      },
+      {
+       "n": 13,
+       "baat": "Har chikna curve kaafi paas se dekhne par lagbhag seedha hota hai; us seedhe tukde ki disha hi tangent hai."
+      }
+     ],
+     "galat": [
+      {
+       "n": 14,
+       "soch": "Kisi bhi chord ka slope us pal ki velocity hai.",
+       "sach": "Δt = 2.0 s ki chord 3.92 deti hai aur Δt = 0.01 s ki 3.8400: dono pal ek, jawab alag, to badi chord pal ki velocity nahi."
+      },
+      {
+       "n": 8,
+       "soch": "Limit mein Δt ko seedha zero rakh do.",
+       "sach": "Δt zero to dono click ek jagah: na chord banti, na Δx/Δt; 0 ÷ 0 kuch nahi batata."
+      }
+     ],
+     "khel": {
+      "chaal": "khud badlo",
+      "lakshya": "P par gaadi ki us pal ki velocity wali lakeer bana kar dikhao.",
+      "badle": "Δt ka slider: dono camera click ki doori ungli se",
+      "sahi": "chord ke sire P se chipakte hain, lakeer hari tangent ban jaati hai, aur speedometer ki sui uske slope se mil jaati hai",
+      "galtiyan": [
+       {
+        "kare": "Δt bada kar deta hai",
+        "dikhe": "chord curve ko door-door kaat'ti hai, zyada jhukti hai; speedometer ki sui aur lakeer ka slope alag rehte hain",
+        "wajah": "bada Δt lambe samay ka ausat deta hai, ek pal ka nahi"
+       },
+       {
+        "kare": "sirf ek click P par laata hai, doosra door chhod deta hai",
+        "dikhe": "lakeer P se nikal kar curve ko doosri jagah kaat'ti hai, tangent nahi banti",
+        "wajah": "interval P ke dono taraf barabar simatna chahiye"
+       },
+       {
+        "kare": "slider bilkul zero par le jaata hai",
+        "dikhe": "dono click ek ho jaate hain aur lakeer gayab, Δx/Δt khaana khaali",
+        "wajah": "limit zero ke paas jaana hai, zero par 0 ÷ 0 ho jaata hai"
+       }
+      ],
+      "phir": "ab P ko t = 2 s par le jao: wahan tangent zyada jhukegi ya kam?"
+     },
+     "notes": [
+      {
+       "khaana": "seedhi baat",
+       "kya": "Kisi pal ki velocity = x-t curve ke us bindu par khinchi tangent ka slope. Chord do palon ke beech sirf ausat deti hai."
+      },
+      {
+       "khaana": "chitra",
+       "kya": "Curve par P; uske dono taraf simatti chords P₁P₂ aur Q₁Q₂, aakhir mein P ko bas chhooti hari tangent."
+      },
+      {
+       "khaana": "tulna",
+       "kya": "Chord: do bindu, ausat velocity, Δt bada. Tangent: ek bindu, us pal ki velocity, Δt → 0."
+      },
+      {
+       "khaana": "doubt",
+       "kya": "Δt ko seedha zero kyun na karein? Tab Δx bhi zero aur 0 ÷ 0 kuch nahi batata; isliye zero ke paas le jaakar dekhte hain."
+      }
+     ]
+    },
+    {
+     "point": "2.2-k11",
+     "shart": "Har interval t = 4.0 s ke dono taraf barabar ho; x metre mein khambe O se, t second mein, aage plus.",
+     "kyun": [
+      {
+       "n": 42,
+       "baat": "Δx aur Δt dono saath ghatte hain, isliye unka ratio zero nahi hota balki ek number ke paas tikta hai; wahi us pal ki velocity hai."
+      },
+      {
+       "n": 34,
+       "baat": "Δt = 1 s hone se bhaag dene par number nahi badalta."
+      }
+     ],
+     "galat": [
+      {
+       "n": 42,
+       "soch": "Δt chhota to Δx/Δt bhi chhota hota jaayega, aakhir mein zero.",
+       "sach": "Table ka aakhri column 3.92 se 3.8400 tak bas thoda ghatta hai aur tik jaata hai; Δx bhi saath mein chhota hua."
+      },
+      {
+       "n": 24,
+       "soch": "t₁ = t − Δt, yaani poora interval 4.0 s se pehle.",
+       "sach": "Δt = 2.0 s ki row mein t₁ = 3.0 s aur t₂ = 5.0 s: aadha-aadha dono taraf."
+      }
+     ],
+     "khel": {
+      "chaal": "pehle socho",
+      "lakshya": "Agli chhoti row ka Δx/Δt khulne se pehle apna andaza lagao.",
+      "badle": "agli row ke Δx/Δt khaane mein apna andaza, ungli se dial ghuma kar",
+      "sahi": "row khud bharti hai, number pichhli row ke bahut paas aata hai aur kone ke graph par chord tangent se lag jaati hai",
+      "galtiyan": [
+       {
+        "kare": "andaza lagata hai ki Δt chhota to ratio lagbhag zero",
+        "dikhe": "row bharti hai aur number pichhle jaisa nikalta hai; kone ki chord sapaat nahi hoti, tangent par chadh jaati hai",
+        "wajah": "Δx bhi Δt ke saath ghatta hai, ratio tikta hai"
+       },
+       {
+        "kare": "Δx column ke number ko hi velocity samajh kar bharta hai",
+        "dikhe": "uska dial tezi se neeche girta hai jabki gaadi ki speedometer sui wahi rehti hai; kone ki chord ka slope mel nahi khaata",
+        "wajah": "velocity Δx nahi, Δx ko Δt se bhaag hai"
+       },
+       {
+        "kare": "t₁ = t − Δt rakh kar row bharta hai",
+        "dikhe": "interval P ke ek taraf khisak jaata hai, kone ki chord P ko beech mein nahi rakhti aur ratio alag aata hai",
+        "wajah": "interval t ke dono taraf aadha-aadha, isliye Δt/2"
+       }
+      ],
+      "phir": "ab t = 2 s ke aas-paas yahi rows bharo: ratio kis number ke paas tikega?"
+     },
+     "notes": [
+      {
+       "khaana": "kadam",
+       "kya": "t₁ aur t₂ nikalo, dono par formula se x, ghatao to Δx, phir Δt se bhaag; har chhote Δt ke liye dohrao."
+      },
+      {
+       "khaana": "table",
+       "kya": "Δt 2.0, 1.0, 0.5, 0.1, 0.01 s par ausat velocity: 3.92, 3.86, 3.845, 3.8402, 3.8400 m s⁻¹."
+      },
+      {
+       "khaana": "khud chalao",
+       "kya": "Δt ka dial ghatao; table ki nayi row aur kone ke graph par chord ek saath badlein."
+      },
+      {
+       "khaana": "exam",
+       "kya": "Jaal: t₁ ko t − Δt likhna; sahi t − Δt/2. Jawab tika hua ratio hai, Δx nahi."
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

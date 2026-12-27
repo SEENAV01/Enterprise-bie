@@ -1,0 +1,89 @@
+{
+ "schema": "bie.studio-run/1",
+ "section": "studio",
+ "stage": "tags",
+ "status": "ok",
+ "maker": "claude (Claude Code on Navin's Claude plan): BIE's writer writing the chhaya with the sawaal-suchi",
+ "model": "opus, effort medium",
+ "cost": {
+  "total_inr": 0.0
+ },
+ "error": null,
+ "steps": [
+  {
+   "round": 0,
+   "turns": 5,
+   "usage": {
+    "input_tokens": 370284,
+    "output_tokens": 47398
+   },
+   "minutes": 6.6,
+   "problems": 10,
+   "reply": " lines do not say these times, so I worked them out from the interval and show them on screen.\n  - **Games:** k10 uses \"khud badlo\", where the learner shrinks Δt until the chord becomes the tangent. k11 uses \"pehle socho\", where the learner guesses the next row's average velocity before it fills in."
+  },
+  {
+   "round": 1,
+   "turns": 9,
+   "usage": {
+    "input_tokens": 232587,
+    "output_tokens": 3539
+   },
+   "minutes": 0.5,
+   "problems": 0,
+   "reply": "er.\n- **Lines 34, 39, 41:** each one's first picture now names its own row and numbers. Line 34 fills 3.43 and 7.29, line 39 fills 4.93039 and 5.31441, and line 41 fills 5.100824 and 5.139224, which look almost the same.\n- **Game k10:** I cut \"sahi\" from 35 words down to 21; the meaning is the same."
+  }
+ ],
+ "film": "h2-2d",
+ "held": [],
+ "example": "11.6.3a",
+ "motion": "gati-2.2-pal-ki-velocity",
+ "soch": {
+  "h2-2d": {
+   "lines": 42,
+   "ankahi": 62,
+   "pal": 102,
+   "maan": 10,
+   "chhupe": 6,
+   "kise": 6,
+   "kyun": 5,
+   "galat": 4,
+   "khel": 2,
+   "notes": 8
+  }
+ },
+ "jaan": {
+  "lines": 42,
+  "happening": 29,
+  "happening_percent": 69.0,
+  "still": 13,
+  "trips": 8,
+  "changes": 22,
+  "worlds": 5,
+  "worlds_flowing": 2,
+  "asks": 0,
+  "asks_by_action": 0,
+  "misaal": 3,
+  "kahani": 0,
+  "prayog": 0,
+  "kriya": {
+   "dikhna": 21,
+   "naapna": 7,
+   "aana-jaana": 6,
+   "chamakna": 4,
+   "roop badalna": 3,
+   "dhoondhna": 1
+  },
+  "naye": 1
+ },
+ "problems": [],
+ "rounds": 2,
+ "lines": 42,
+ "films": [
+  "h2-2d"
+ ],
+ "usage": {
+  "input_tokens": 602871,
+  "output_tokens": 50937
+ },
+ "minutes": 7.1
+}
