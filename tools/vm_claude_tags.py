@@ -466,7 +466,7 @@ def run_tags(args, *, run=None, binary: str = "") -> dict:
             joined = chhaya.films(kosh, parts) if motion and kosh is not None else {}
             for f, t in thought.items():
                 if f in joined:
-                    drawn[f] = soch_karo.likho(t, joined[f], texts[f], motion, points[f])
+                    drawn[f] = soch_karo.likho(dict(t, rang=soch_karo.rango(list(thought.values()))), joined[f], texts[f], motion, points[f])
             return [f"soch-{f}.json line {n}: {w}" for f, d in drawn.items() for n, why in d["baaki"].items() for w in why]
         first = 0
         if getattr(args, "chhaya", ""):               # an earlier filling: only what the checks of today find is written again

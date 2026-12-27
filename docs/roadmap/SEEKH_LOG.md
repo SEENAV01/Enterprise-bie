@@ -8713,3 +8713,29 @@ Tried on BIE's own filling of 2.2 (job ph27-a), with the lists and owners writte
 - **Limits:** the lists are Claude's sample, not BIE's; the end of each line was looked at, not the motion between; no film was made. The stage now asks BIE's writer for the
   lists and tells it once what code could not draw. Maturity: IMPLEMENTED; the film stage does not read it yet.
 
+## 28 December 2026, 01:30: every line of 2.2's raw film read against its script
+
+**What Navin saw (01:04):** 2.2d line 12, "Waise hi curve ko P ke paas zoom karte jao", with "Δt = 1 s" on a triangle and "Δt = 0.01 s" under a bar. Each number was right for its own thing;
+both were left over from earlier lines, and the line speaks of neither.
+
+The end of every one of the 161 lines was then laid beside its script line, and lines 2, 8, 9, 12, 13 and 14 were watched while they move. Of the 99 lines code had called done, many were wrong
+for their line though every number on them was right:
+
+| Kind of fault | Example | Now |
+| --- | --- | --- |
+| Left over from an earlier line | the board "0/0 = ?" stood from 2.2b line 15 to 30 (a bug: the empty name counted as spoken of) | what is not spoken of leaves as the line begins |
+| One name, two values | 2.2d 9 and 12, 2.2g 24 | `naap_aankh.ek_naam` stops it |
+| A bar that says another width than its chord | 2.2d 7, 13, 15, 32 to 36; 2.2c 35 | the bar goes along or leaves; `alag_chaudai` stops it |
+| A number given away | 2.2d 9: the form says 3.84 is not to be written yet, and the triangle wrote it | its sides carry only their names |
+| The wrong place or time | 2.2c 30: the line at 4 s, the car at 17.28 m, which is 6 s; 2.2g 29: "wahi velocity" over 3.92 | the car follows the line on its graph; the number comes to rest at the limit's mark |
+| The wrong shape | 2.2e 24: "jo badalta hi nahi" over a rising line | a straight line lies as the form says |
+| Said and not written | 2.2f 13: two formulas said, one written; "|v| = speed" came out as "v = speed" | both are written; signs the voice says must be seen |
+| A sign on the wrong thing | the cross for the chord stood on P; a ring at a curve's middle pointed at a point | a line glows whole; a cross stands at its end |
+| Called done and nothing seen | 2.2d 4: the slope of Q₁Q₂ measured, and no triangle listed | a measured slope brings its own triangle |
+
+- **Read by the new checks, the old film has 12 such lines of the first two kinds; the old count called 11 of them done.**
+- **The count went 99, then 86 as the checks were tightened, then 97 of 161 as the causes were mended.** The number hardly moved; what it means did.
+- **The lesson:** checks that ask "is each number right" pass a screen that is wrong for its line. The question that finds the fault is Navin's: is this what the line is explaining. And an end
+  state is not the film: two faults (a ring over the place where P would be, a cross that came before the graph had opened) showed only in motion.
+- `tools/kachcha_film.py`: signs wait till what they stand on has come to rest; a narrow screen shows the script as a list with ✓ and ✗.
+- **Limits:** the lists of things are still Claude's sample; lines in other worlds (roads, pictures) are not in this film; six lines were watched in motion, the others at their end. Maturity: IMPLEMENTED.

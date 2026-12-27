@@ -48,17 +48,33 @@ def scenes(film: str, title: str, lines: list, tags: dict, got: dict) -> dict:
         if name not in worlds:
             continue
         world, text, moves, marks, put = worlds[name], lines[n - 1], [], [], []
-        entries = got["karo"]["lines"].get(str(n)) or []
-        for e in entries:
-            if e.get("badlo") and e.get("maan"):
-                vastu.change(world, e["badlo"], e["maan"])
-                moves.append({"thing": e["badlo"], "maan": e["maan"], "at": when(text, e.get("shabd"))})
+        entries = sorted(got["karo"]["lines"].get(str(n)) or [], key=lambda e: when(text, e.get("shabd")))       # as they happen, the words in their order
+        def touches(e, naam):
+            """Whether a change moves the thing a sign stands on: itself, what it stands on, or what it is tied to."""
+            thing = world.get(naam) or {"par": "", "jod": {}}
+            return e.get("badlo") in {naam, thing["par"]} | {q[0] for x in thing["jod"].values() for q in x["refs"]}
+        moving = [e for e in entries if e.get("badlo") and e.get("maan")]
         for e in entries:
             at = when(text, e.get("shabd"))
+            for m in [m for m in moving if when(text, m.get("shabd")) <= at and not m.get("_done")]:
+                m["_done"] = True
+                vastu.change(world, m["badlo"], m["maan"])
+                moves.append({"thing": m["badlo"], "maan": m["maan"], "at": when(text, m.get("shabd"))})
+            if e in moving:
+                continue
             if e.get("bada"):
                 marks.append({"kind": "bada", "words": e["bada"], "x": 50, "y": 4.6, "at": at})
                 continue
-            place = vastu.spot(world, e.get("chamke") or e.get("kaato") or e.get("par") or "")
+            named = str(e.get("chamke") or e.get("kaato") or e.get("par") or "")
+            naam, _ = vastu.named(world, named)
+            later = [when(text, m.get("shabd")) for m in moving if not m.get("_done") and touches(m, naam)]
+            if later and not e.get("chamke"):              # a sign that stays waits for the last move of what it stands on
+                at = max(later)
+                for m in [m for m in moving if when(text, m.get("shabd")) <= at and not m.get("_done")]:
+                    m["_done"] = True
+                    vastu.change(world, m["badlo"], m["maan"])
+                    moves.append({"thing": m["badlo"], "maan": m["maan"], "at": when(text, m.get("shabd"))})
+            place = vastu.spot(world, named)
             if not place:
                 continue
             if e.get("likho"):
@@ -66,8 +82,10 @@ def scenes(film: str, title: str, lines: list, tags: dict, got: dict) -> dict:
                 x, y = vastu.free_place(world, wide, high, [[place[0], place[1] - 8], [place[0], place[1] + 8], [place[0] + 14, place[1]]], put)
                 put.append((x - wide / 2, y * vastu.HIGH / 100 - high / 2, x + wide / 2, y * vastu.HIGH / 100 + high / 2))
                 marks.append({"kind": "likho", "words": e["likho"], "x": x, "y": round(y * vastu.HIGH / 100 + 0.8, 2), "at": at})
-            else:
-                marks.append({"kind": "kaato" if e.get("kaato") else "chamke", "x": place[0], "y": round(place[1] * vastu.HIGH / 100, 2), "at": at})
+            else:                                          # a ring is a flash: it goes when what it is on begins to move
+                marks.append(dict({"kind": "kaato" if e.get("kaato") else "chamke", "x": place[0], "y": round(place[1] * vastu.HIGH / 100, 2), "at": at}, **({"tak": min(later)} if later else {})))
+        for m in moving:
+            m.pop("_done", None)
         out.append({"n": n, "text": text, "duniya": name, "ms": round(max(2.4, A_WORD * len(text.split())) * 1000), "badlo": moves, "nishaan": marks, "why": why.get(n) or []})
     return {"film": film, "title": title, "duniya": start, "lines": out}
 
@@ -98,12 +116,14 @@ header select{margin-left:auto}main{flex:1 1 0;min-height:120px;display:flex;ali
 footer{display:flex;gap:8px;justify-content:center;align-items:center;padding:4px 0 max(10px,env(safe-area-inset-bottom,0px));flex-wrap:wrap}footer small{color:var(--s);font-size:14px;flex-basis:100%;text-align:center}
 @media (max-height:520px) and (min-width:640px){body{display:grid;grid-template-columns:minmax(0,1fr) 250px;grid-template-rows:auto 1fr auto auto auto;column-gap:14px}main{grid-row:1/-1;height:100%}
 header,#line,#why,#strip,footer{grid-column:2}#line{text-align:left;font-size:16px;overflow-y:auto;min-height:0}#why{text-align:left;font-size:14px}#strip{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start}footer small{display:none}h1{display:none}header select{margin:0}footer button{padding:0 10px}}
-@media (max-width:639px){#strip{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start}main{flex:0 0 auto}#line{flex:1}}
+#script{display:none;flex:1 1 0;min-height:0;overflow-y:auto;margin:6px 0;padding:0;list-style:none;border-top:1px solid var(--l)}#script button{display:flex;gap:10px;width:100%;text-align:left;font-weight:500;font-size:15.5px;line-height:1.4;padding:9px 6px;border:0;border-bottom:1px solid var(--l);border-radius:0;background:none}
+#script i{font-style:normal;font-weight:750;min-width:2.6em;color:var(--ok)}#script .no i{color:var(--no)}#script .now{background:var(--p);color:var(--go)}
+@media (max-width:639px){#strip{display:none}#script{display:block}main{flex:0 0 auto}#line{min-height:56px}}
 button:focus-visible,select:focus-visible{outline:3px solid var(--go);outline-offset:2px}.mark{transition:opacity .35s}
 </style>
 <header><h1>@@TITLE@@</h1><select id="which" aria-label="Kaunsa hissa"></select></header>
 <main><div id="pic"><svg id="wsvg" viewBox="0 0 100 @@HIGH@@" role="img" aria-label="film"><defs></defs></svg></div></main>
-<div id="line" aria-live="polite"></div><div id="why"></div><div id="strip"></div>
+<div id="line" aria-live="polite"></div><div id="why"></div><div id="strip"></div><ol id="script"></ol>
 <footer><button id="prev">Pichhli</button><button id="play">Chalao</button><button id="next">Agli</button><small id="note"></small></footer>
 <script type="application/json" id="data">@@DATA@@</script>
 <script>
@@ -114,20 +134,23 @@ function mixHex(a,b,u){const h=s=>[1,3,5].map(i=>parseInt(s.slice(i,i+2),16)),A=
 @@CODE@@
 function fit(){const m=document.querySelector('main'),w=m.clientWidth,h=innerWidth<640?1e9:m.clientHeight,k=Math.min(w,h*16/9);$('pic').style.width=k+'px';$('pic').style.height=k*9/16+'px';}
 addEventListener('resize',fit);
-let fi=0,li=0,t0=0,playing=false,fired=0,marks=null,world='';
+let fi=0,li=0,t0=0,playing=false,fired=0,marks=null,world='',still=0;
 const film=()=>F.films[fi],line=()=>film().lines[li];
 function clearMarks(){if(marks)marks.remove();marks=sv('g',{class:'marks'},wsvg);}
-function mark(m){const g=sv('g',{class:'mark',opacity:0},marks);
+function mark(m){const g=sv('g',m.tak==null?{class:'mark',opacity:0}:{class:'mark',opacity:0,'data-tak':m.tak},marks);
   if(m.kind==='bada'||m.kind==='likho'){const t=sv('text',{x:m.x,y:m.y,'text-anchor':'middle','font-size':m.kind==='bada'?4:2.4,fill:m.kind==='bada'?'#f2c75c':'#ffe9a8',stroke:'rgba(6,14,24,.75)',class:'vtx'},g);t.textContent=m.words;}
   else if(m.kind==='kaato')sv('path',{d:`M${m.x-3} ${m.y-3}L${m.x+3} ${m.y+3}M${m.x+3} ${m.y-3}L${m.x-3} ${m.y+3}`,stroke:'#ff6a55','stroke-width':.9,'stroke-linecap':'round',fill:'none'},g);
   else sv('circle',{cx:m.x,cy:m.y,r:3.1,fill:'none',stroke:'#f2c75c','stroke-width':.42},g);
   requestAnimationFrame(()=>g.setAttribute('opacity',1));}
 function build(){document.querySelectorAll('#wsvg .things').forEach(e=>e.remove());world=line().duniya;thingsBuild({vastu:film().duniya[world]});
   for(const l of film().lines.slice(0,li))if(l.duniya===world)for(const b of l.badlo)thingsSet(b,performance.now(),true);thingsStep(performance.now());}
-function show(i,fresh){li=Math.max(0,Math.min(film().lines.length-1,i));if(fresh||line().duniya!==world)build();clearMarks();fired=0;t0=performance.now();
+function show(i,fresh){li=Math.max(0,Math.min(film().lines.length-1,i));if(fresh||line().duniya!==world)build();clearMarks();fired=0;still=0;t0=performance.now();
   const L=line();$('line').textContent='';const b=document.createElement('b');b.textContent=L.n+'. ';$('line').append(b,L.text);$('why').textContent=L.why.length?'Code ne nahi banayi: '+L.why[0]:'';
-  [...$('strip').children].forEach((c,j)=>{c.classList.toggle('now',j===li);if(j===li)c.scrollIntoView({block:'nearest',inline:'nearest'});});}
-function strip(){$('strip').textContent='';film().lines.forEach((l,j)=>{const b=document.createElement('button');b.textContent=l.n;b.className=l.why.length?'no':'';b.onclick=()=>{play(false);show(j,true);};$('strip').appendChild(b);});}
+  [...$('strip').children].forEach((c,j)=>{c.classList.toggle('now',j===li);if(j===li)c.scrollIntoView({block:'nearest',inline:'nearest'});});
+  [...$('script').children].forEach((c,j)=>{c.firstChild.classList.toggle('now',j===li);if(j===li)c.scrollIntoView({block:'nearest'});});}
+function strip(){$('strip').textContent='';film().lines.forEach((l,j)=>{const b=document.createElement('button');b.textContent=l.n;b.className=l.why.length?'no':'';b.onclick=()=>{play(false);show(j,true);};$('strip').appendChild(b);});
+  $('script').textContent='';film().lines.forEach((l,j)=>{const b=document.createElement('button'),n=document.createElement('i'),t=document.createElement('span');n.textContent=l.n+(l.why.length?' ✗':' ✓');t.textContent=l.text;b.className=l.why.length?'no':'';b.append(n,t);
+    b.onclick=()=>{play(false);show(j,true);};const li_=document.createElement('li');li_.appendChild(b);$('script').appendChild(li_);});}
 function play(on){playing=on;$('play').textContent=on?'Roko':'Chalao';}
 $('prev').onclick=()=>{play(false);show(li-1,true);};$('next').onclick=()=>{play(false);show(li+1);};$('play').onclick=()=>{if(!playing&&li===film().lines.length-1)show(0,true);else if(!playing)show(li,true);play(!playing);};
 $('which').onchange=e=>{fi=+e.target.value;li=0;strip();show(0,true);};
@@ -135,8 +158,9 @@ addEventListener('keydown',e=>{if(e.target.tagName==='SELECT')return;if(e.key===
 F.films.forEach((f,i)=>{const o=document.createElement('option');o.value=i;const done=f.lines.filter(l=>!l.why.length).length;o.textContent=`${f.title} · ${f.lines.length} mein ${done}`;$('which').appendChild(o);});
 $('note').textContent=F.note;
 function tick(){const now=performance.now(),L=line(),u=(now-t0)/L.ms,all=[...L.badlo.map(b=>({at:b.at,b})),...L.nishaan.map(m=>({at:Math.min(.92,m.at+.02),m}))].sort((a,b)=>a.at-b.at);
-  while(fired<all.length&&all[fired].at*.85<=u){const x=all[fired++];if(x.b)thingsSet(Object.assign({ms:Math.max(700,Math.min(1800,L.ms*.35))},x.b),now);else mark(x.m);}
-  thingsStep(now);if(playing&&now-t0>L.ms+700){if(li<film().lines.length-1)show(li+1);else play(false);}requestAnimationFrame(tick);}
+  while(fired<all.length&&all[fired].at*.85<=u&&(all[fired].b||now>=still)){const x=all[fired++],ms=Math.max(700,Math.min(1800,L.ms*.35));if(x.b){thingsSet(Object.assign({ms},x.b),now);still=now+ms;}else mark(x.m);}
+  for(const g of marks.querySelectorAll('[data-tak]'))if(+g.dataset.tak*.85<=u){g.removeAttribute('data-tak');g.setAttribute('opacity',0);setTimeout(()=>g.remove(),350);}   // a sign waits till what it stands on has come to rest
+  thingsStep(now);if(playing&&now-t0>L.ms+700&&fired>=all.length&&now>=still+500){if(li<film().lines.length-1)show(li+1);else play(false);}requestAnimationFrame(tick);}
 fit();strip();show(0,true);requestAnimationFrame(tick);
 </script>
 """

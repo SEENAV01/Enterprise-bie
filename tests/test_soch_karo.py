@@ -3,7 +3,7 @@ locked: the film form is written by code). The faults named here were seen by ey
 import copy
 import unittest
 
-from bie.brain import soch_karo, vastu
+from bie.brain import naap_aankh, soch_film, soch_karo, vastu
 from bie.brain.saancha import gati
 
 G, W = "Graph ke axes", "Gati ka graph"
@@ -157,6 +157,124 @@ class SochKaro(unittest.TestCase):
         table = [{"naam": "Table", "card": "naap.talika", "maan": {"khaane": 5, "panktiyan": 1, "naam": "Δt | t₁ | t₂ | Δx | Δx/Δt", "p1": "2.0 | 3.0 | 5.0 | 7.84 | 3.84"}}]
         wrong = soch_karo.saamaan_problems(dict(form, kiska={"Table": "gaadi"}, saamaan={W: table}), tags, MODEL)
         self.assertIn("r is 3.84, the model gives 3.92", wrong[0])      # the limit's number in the average's box
+
+    # Navin, 28 December 2026, on 2.2d line 12: "do delta t ek ka maan 1 sec aur neeche 0.01 sec hai yeh sahi hai kya". The film's
+    # lines were then read against the script one by one; each fault found that way is one of the tests below.
+    def test_line_12_a_zoom_line_goes_nearer_and_no_old_interval_is_left_under_it(self):
+        rows = [("Jab Δt → 0, chord tangent ban jaati hai", pal("Δt → 0", "Interval", "roop badalna", "patti behisaab chhoti", "Δt = 0.01 s"),
+                 pal("tangent ban", "Tangent", "roop badalna", "chord ghoom kar tangent", "Tangent")),
+                ("Velocity usi tangent ka slope hai", pal("tangent ka slope", "Tangent", "naapna", "tangent par Δx aur Δt ki seedhi")),
+                ("Waise hi curve ko P ke paas zoom karte jao", pal("curve ko P", "Zoom lens", "dhoondhna", "magnifier P par ruke"), pal("zoom karte jao", "Curve", "dikhna", "har zoom par P ke paas ka curve bada")),
+                ("Woh seedhi line jaisa dikhta hai", pal("seedhi line", "Curve", "roop badalna", "curve seedha dikhe", "100 guna zoom"))]
+        entries, left, at = film(rows)
+        self.assertEqual(left, {})
+        self.assertEqual((at[1]["Interval"]["lambai"], at[2]["Interval"]["dikhe"]), (0.01, 0))              # the interval's bar goes when the interval is over
+        self.assertEqual((at[2]["Tikona Tangent"]["dikhe"], at[2]["Tikona Tangent"]["ank"]), (1, 0))        # a tangent's sides carry names, no width of ours
+        self.assertEqual((at[3]["Tikona Tangent"]["dikhe"], at[3]["P"]["dikhe"]), (0, 1))
+        wide = [round(at[n][G]["x_tak"] - at[n][G]["x_se"], 6) for n in (2, 3, 4)]
+        self.assertEqual(wide, [4, 0.4, 0.04])
+        self.assertIn({"chamke": "P", "shabd": "curve ko P"}, entries["3"])
+
+    def test_one_name_never_stands_with_two_values(self):
+        world = vastu.things(soch_film.duniya([dict(x, gati="gaadi") for x in THINGS if x["naam"] in (G, "Curve", "Tangent", "Chord AB")] +
+                                              [on("Tikona", "naap.tikona", saath="Tangent", chauda=1), on("Interval", "naap.patti", saath="Chord AB", alag=True, maan={"naam": "Δt", "ikai": "s", "lambai": 0.01})], MODEL))
+        for k, maan in (("Tangent", {"dikhe": 1}), ("Tikona", {"dikhe": 1}), ("Interval", {"dikhe": 1, "lambai": 0.01})):
+            vastu.change(world, k, maan)
+        self.assertEqual(naap_aankh.ek_naam(world, "Curve ko P ke paas zoom karte jao"), ["Δt has two values at once: 1 s on Tikona, 0.01 s on Interval"])
+        self.assertEqual(naap_aankh.ek_naam(world, "Δt = 1 s se 0.01 s tak"), [])                            # the voice compares the two
+
+    def test_the_bar_is_as_wide_as_the_chord_over_it(self):
+        rows = [("Δt = 0.5 s", pal("Δt = 0.5 s", "Interval", "roop badalna", "patti sikude", "Δt = 0.5 s"), pal("Δt", "Chord AB")),
+                ("Dono sire chipakte jaate hain", pal("chipakte", "A", "aana-jaana", "dono sire P se chipke", "0.1 s")),
+                ("Chord AB ab poori", pal("Chord AB", "Chord CD", "mitna"), pal("ab poori", "Chord AB", "roop badalna", "chord", "3 s se 5 s"))]
+        _, left, at = film(rows)
+        self.assertEqual((at[2]["Chord AB"]["gap"], at[2]["Interval"]["lambai"]), (0.1, 0.1))
+        self.assertEqual((at[3]["Chord AB"]["gap"], at[3]["Interval"]["lambai"]), (2.0, 2.0))
+        world = vastu.things(soch_film.duniya([dict(x, gati="gaadi") for x in THINGS if x["naam"] in (G, "Curve", "Chord AB")] + [on("Interval", "naap.patti", saath="Chord AB", alag=True)], MODEL))
+        for k, maan in (("Chord AB", {"dikhe": 1}), ("Interval", {"dikhe": 1, "lambai": 0.01})):
+            vastu.change(world, k, maan)
+        self.assertEqual(len(naap_aankh.alag_chaudai(world)), 1)
+        self.assertEqual(naap_aankh.alag_chaudai(world, {"Interval"}), [])                                  # the line that shortens it, before its chord follows
+
+    def test_a_number_the_learner_is_to_find_is_not_given_away_by_a_triangle(self):
+        form = {"kiska": {"Curve": "gaadi"}, "saamaan": {W: copy.deepcopy(THINGS)}, "lines": [
+            {"n": 1, "pal": [pal("slope", "Chord AB", "naapna", "chord par seedhi")], "maan": [{"kya": "slope", "puch": {"secant": "gaadi", "t": 4, "dt": 2}, "likho": "3.92 m s⁻¹", "screen": False}]},
+            {"n": 2, "pal": [pal("3.92", "Chord AB", "naapna", "chord par seedhi")], "maan": []}]}
+        tags = {"duniya": [{"naam": W, "scale": "abstract"}], "lines": [{"n": 1, "duniya": W}, {"n": 2, "duniya": W}]}
+        got = soch_karo.likho(form, tags, ["Chord AB ka slope nikalo", "Slope 3.92 m s⁻¹ aaya"], MODEL, ["k1", "k1"])
+        world = vastu.things(got["karo"]["duniya"][W])
+        for n, shown in (("1", 0), ("2", 1)):
+            for e in got["karo"]["lines"][n]:
+                if e.get("badlo"):
+                    vastu.change(world, e["badlo"], e["maan"])
+            self.assertEqual((world["Tikona"]["maan"]["dikhe"], world["Tikona"]["maan"]["ank"]), (1, shown))
+
+    def test_a_tangent_is_not_the_colour_of_its_curve_and_the_form_names_the_colour(self):
+        spec = soch_karo.ek_duniya(W, THINGS, [{"n": 1, "pal": [pal("tangent", "Tangent", "dikhna", "baingani tangent")]}, {"n": 2, "pal": [pal("chord", "Chord AB", "dikhna", "narangi chord")]}],
+                                   ["tangent", "chord"], {"kiska": {"Curve": "gaadi"}, "lines": [{"n": 1, "pal": [pal("tangent", "Tangent", "dikhna", "baingani tangent")]},
+                                                                                                 {"n": 2, "pal": [pal("chord", "Chord AB", "dikhna", "narangi chord")]}]}, MODEL)["vastu"]
+        rang = {x["naam"]: x["maan"].get("rang") for x in spec["cheezein"]}
+        self.assertEqual((rang["Curve"], rang["Tangent"], rang["Chord AB"]), ("cyan", "purple", "#ff9d3b"))
+        self.assertEqual(len({rang[k] for k in ("Curve", "Tangent", "Chord AB", "Chord CD")}), 4)
+
+    def test_the_car_is_where_it_is_at_the_moment_of_the_line_on_its_graph(self):
+        things = THINGS + [on("Khadi", "naap.khadi", maan={"maan": 4})]
+        rows = [("Gaadi chal rahi hai", pal("chal rahi", "Gaadi", "aana-jaana", "gaadi chale", "t = 6 s wali jagah")),
+                ("Curve batata hai ki kis pal gaadi kahan thi", pal("kis pal", "Khadi", "dikhna", "khadi lakeer"))]
+        _, left, at = film(rows, things, Khadi="gaadi")
+        self.assertEqual((left, round(at[1]["Gaadi"]["maan"], 2), round(at[2]["Gaadi"]["maan"], 2)), ({}, 17.28, 5.12))
+
+    def test_a_chord_never_hangs_without_its_curve_and_a_level_line_is_level(self):
+        things = [dict(x, maan={}) if x["naam"] == "Curve" else x for x in THINGS] + [on("Seedhi", "naap.tukde", maan={"x1": 2.5, "y1": 4, "x2": 5.5, "y2": 16, "kone": 2})]
+        rows = [("Yeh chord AB hai", pal("chord AB", "Chord AB")),
+                ("Jo badalta hi nahi, uski rate zero hai", pal("badalta hi nahi", "Seedhi", "dikhna", "seedhi horizontal line"), pal("rate zero", "Seedhi", "naapna", "line par Δx = 0")),
+                ("Line neeche gire toh slope minus", pal("neeche gire", "Seedhi", "dikhna", "neeche girti seedhi line"))]
+        _, left, at = film(rows, things)
+        self.assertEqual(left, {})
+        self.assertEqual((at[1]["Curve"]["dikhe"], at[2]["Curve"]["dikhe"]), (1, 0))                        # another motion's line has the graph to itself
+        self.assertEqual((at[2]["Seedhi"]["y1"], at[2]["Tikona Seedhi"]["upar_naam"]), (at[2]["Seedhi"]["y2"], "Δx = 0"))
+        self.assertGreater(at[3]["Seedhi"]["y1"], at[3]["Seedhi"]["y2"])
+
+    def test_a_board_is_completed_swapped_and_wiped_as_the_form_says(self):
+        name = "Sutra"
+        board = [{"naam": "Card", "card": "naap.board", "maan": {"panktiyan": 5}}]
+        rows = [("Speed yaani distance ÷ time", pal("Speed", "Card", "dikhna", "card par 'speed ='"), pal("distance ÷ time", "Card", "dikhna", "card poora: speed = distance ÷ time")),
+                ("Ise Δx/Δt likhte hain", pal("Δx/Δt", "Card", "dikhna", "'distance ÷ time' sikud kar Δx/Δt")),
+                ("Likhte hain v = lim Δt→0 Δx/Δt.", pal("v = lim", "Card", "dikhna", "'v = lim' likha jaaye"), pal("Δx/Δt", "Card", "dikhna", "neeche 'Δt→0', daayein 'Δx/Δt'")),
+                ("Uska magnitude speed hai", pal("speed", "Card", "dikhna", "neeche: |v| = speed")),
+                ("Ab x(4.0) = a + 16b aur x(2.0) = a + 4b", pal("x(4.0)", "Card", "dikhna", "x(4.0) = a + 16b aur x(2.0) = a + 4b")),
+                ("Do niyam yaad rakho", pal("Do niyam", "Card", "dikhna", "do khaali niyam card"))]
+        _, left, at = film(rows, board, name)
+        lines = lambda n: [at[n]["Card"][f"p{i}"] for i in range(1, 6) if at[n]["Card"][f"p{i}"]]
+        self.assertEqual(left, {})
+        self.assertEqual((lines(1), lines(2)), (["speed = distance ÷ time"], ["speed = Δx/Δt"]))
+        self.assertEqual(lines(3)[-1], "v = lim Δt→0 Δx/Δt")
+        self.assertEqual(lines(4)[-1], "∣v∣ = speed")                                                       # a plain bar would part the line, and |v| came out as v
+        self.assertEqual((lines(5)[-2:], lines(6)), (["x(4.0) = a + 16b", "x(2.0) = a + 4b"], []))
+        _, left, _ = film([("Ab x(4.0) = a + 16b aur x(2.0) = a + 4b", pal("x(4.0) = a + 16b", "Card", "dikhna", ""))], board, name)
+        self.assertIn("the voice says x(2.0) and it is written nowhere", left[1])
+        _, left, _ = film([("Yeh limit hai", pal("limit", "Card", "dikhna", "card: a = b")), ("Isi ko padhte hain", pal("padhte", "Card", "chamakna", "'lim' chamke"))], board, name)
+        self.assertIn(2, left)                                                                              # what is not on the board cannot be lit
+
+    def test_it_comes_to_rest_at_the_limits_mark(self):
+        name = "Patti"
+        things = [{"naam": "Line", "card": "naap.rekha", "maan": {"se": 3.8, "tak": 3.95, "kadam": 0.05, "naam": "Δx/Δt (m/s)", "dikhe": 1}},
+                  {"naam": "Number", "card": "naap.bindu", "par": "Line", "maan": {"maan": 3.92, "ank": 1, "dikhe": 1}},
+                  {"naam": "limit ka nishaan", "card": "naap.nishan", "par": "Line", "maan": {"maan": 3.84, "naam": "limit", "ank": 1}}]
+        _, left, at = film([("Jis value par tikta hai, wahi velocity hai", pal("tikta", "Line", "chamakna", "number line par number tike"), pal("wahi velocity", "Number", "dikhna", "label: velocity"))], things, name)
+        self.assertEqual((left, at[1]["Number"]["maan"], at[1]["limit ka nishaan"]["dikhe"], at[1]["Number"]["ank_neeche"]), ({}, 3.84, 1, 1))
+        _, left, _ = film([("Yeh number 3.84 ki taraf ja rahe hain", pal("number", "Line", "dikhna", "number line par paanchon number ke nishaan"))], things, name)
+        self.assertIn("5 marks are asked for on Line and 2 are listed", left[1][0])
+
+    def test_a_line_glows_whole_and_a_cross_stands_at_its_end(self):
+        rows = [("Yeh curve dekho", pal("curve", "Curve", "chamakna", "curve chamke")),
+                ("Slope tangent ka hai, chord AB ka nahi", pal("tangent", "Tangent", "dikhna", "tangent"), pal("chord AB", "Chord AB", "dikhna", "chord par ✕")),
+                ("P par '4 s ki velocity' nahi", pal("velocity", "P", "dikhna", "'4 s ki velocity' par ✕"))]
+        entries, _, at = film(rows)
+        self.assertEqual((at[1]["Curve"]["roshan"], at[2]["Curve"]["roshan"]), (1, 0))
+        self.assertFalse([e for e in entries["1"] if e.get("chamke")])                                      # a ring at a curve's middle points at a point
+        self.assertIn({"kaato": "Chord AB: sira", "shabd": "chord AB"}, entries["2"])
+        self.assertIn({"likho": "✕ 4 s ki velocity", "par": "P", "shabd": "velocity"}, entries["3"])        # the words are crossed, not the point
 
     def test_everything_stands_in_the_picture_without_words_on_words(self):
         for things in (THINGS, [{"naam": "Board", "card": "naap.board", "maan": {"panktiyan": 3}},

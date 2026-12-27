@@ -369,6 +369,41 @@ def bola_khada(world: dict, line: str, scales_too: bool = False, before: list = 
     return list(dict.fromkeys(out))
 
 
+EK = re.compile(r"\s*([^=:|]{1,12}?)\s*=\s*([-−]?\d+(?:\.\d+)?)\s*([^\d\s=]\S{0,7})?\s*")
+
+
+def ek_naam(world: dict, line: str) -> list:
+    """One name written with two values at once: "Δt = 1 s" on a triangle over "Δt = 0.01 s" under a bar. Each number is right
+    for its own thing, and a learner reads one name with two answers (Navin, 28 December 2026, 2.2d line 12: "do delta t ek ka
+    maan 1 sec aur neeche 0.01 sec"). Two things may carry one name with two values only on a line whose voice says both."""
+    from . import soch
+    seen: dict = {}
+    for naam, thing in world.items():
+        if float(thing["maan"].get("dikhe", 1) or 0) and thing["card"]["id"] != "naap.talika":
+            for g in _marks(world, naam):
+                got = EK.fullmatch(g.get("text", "")) if g["kind"] == "text" and float(g.get("op", 1)) > 0 else None
+                if got:
+                    seen.setdefault(got[1], {}).setdefault(_num(got[2]), []).append((naam, f"{got[2]} {got[3] or ''}".strip()))
+    spoken, out = [float(v) for v, _ in soch.ank(line + " ")], []
+    for name, values in seen.items():
+        if len(values) > 1 and len({k for v in values.values() for k, _ in v}) > 1 and not all(any(abs(v - q) < 1e-9 for q in spoken) for v in values):
+            out.append(f"{name} has two values at once: " + ", ".join(f"{w} on {k}" for v in values.values() for k, w in v[:1]))
+    return out
+
+
+def alag_chaudai(world: dict, spoken: set = frozenset()) -> list:
+    """A bar that says how wide an interval is, on a graph whose chord spans another one, on a line that does not speak of the bar."""
+    seen, out = padho(world), []
+    for naam, one in seen.items():
+        if "patti" not in one or naam in spoken or (seen.get(one["par"]) or {}).get("card") != "naap.graph":
+            continue
+        wide = [abs(o["sire"][1][0] - o["sire"][0][0]) for o in seen.values() if o["card"] == "naap.jeeva" and o["par"] == one["par"] and len(o.get("sire") or []) == 2]
+        long, near = abs(one["patti"][1] - one["patti"][0]), 2 * one["tol"][0]
+        if wide and not any(abs(w - long) <= max(near, 0.02 * w) for w in wide):
+            out.append(f"{naam} spans {long:.3g} while the chord over it spans {', '.join(f'{w:.3g}' for w in wide)}")
+    return out
+
+
 def jaanch(spec: dict, changes: dict, rows: list, model: dict, kiski: dict | None = None) -> list:
     """A film's measuring world walked through line by line: what each line asked for (the soch's ``maan`` with ``puch``)
     against what stands on the screen when the line ends. ``changes``: the film form's lines, {"4": [{"badlo", "maan"}]}."""
